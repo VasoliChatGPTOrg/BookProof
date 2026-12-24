@@ -124,7 +124,7 @@
 2824	Ƙaʼidodin canji
 2825	Canza {0}
 2826	{0} ({1}): ba a karɓi ƙimar {2} ba, don haka filin yana gado
-2827	{0}: ba a tallafa wa saitin ba, an riƙe shi yadda yake
+2827	{0}: ba a goyon bayan saitin, an riƙe shi yadda yake
 2828	Waɗannan filaye ba su da tasiri a nan kuma ana mayar da su yadda suke a lokacin fitarwa. Zaɓi ƙimar da aka ƙi don nuna filinta; Enter yana kaiwa gare shi.
 2829	Abin da aka gano a furofayil ({0})
 2830	Ƙungiyar saitunan bugawa
@@ -143,7 +143,7 @@
 2843	An ajiye a furofayil ɗin bugawa “{0}”. Ana shimfiɗa bugawar Gyararre da waɗannan saituna, sai dai waɗanda filinsu ya ce bugawa ba ta aiwatar da su tukuna.
 2844	Warware canjin saitin bugawa
 2845	Warware canjin saitin bugawa: {0}
-2846	{0}: ba a tallafa masa, an riƙe shi yadda yake
+2846	{0}: ba a goyon bayansa, an riƙe shi yadda yake
 2847	Wuraren da babu shafi: {0}.
 2848	Ana buga shafukan a {0} % na girmansu don su daidaita da falle.
 2849	Dami na ƙarshe yana da shafuka {0} cikin {1}.
@@ -213,7 +213,7 @@
 2913	Babu font da ke da siffar “{0}” (U+{1}); shafin yana nuna akwati marar komai a wurinsa.
 2914	Furofayil ɗin ya nemi PDF/UA-1, wanda yake buƙatar harshen rubutun, amma littafin da furofayil ɗin ba su bayyana shi ba; fayil ɗin yana da tambura amma bai ce ya cika PDF/UA-1 ba.
 2915	{0} Bugawar ba ta amfani da wannan fayil ɗin font na littafin, tana rubuta rubutunsa da font na madadi.
-2916	Ba za a iya amfani da fayil ɗin font “{0}” na littafin ba: ya lalace, an ɓoye shi, ko nauʼin da BookProof ba ya tallafawa ne. Bugawar tana rubuta rubutunsa da font na madadi.
+2916	Ba za a iya amfani da fayil ɗin font “{0}” na littafin ba: ya lalace, an ɓoye shi, ko nauʼin da BookProof ba ya goyon baya ne. Bugawar tana rubuta rubutunsa da font na madadi.
 2917	Fayil ɗin font “{0}” na littafin bai bayyana haƙƙin sakawa da BookProof zai iya karantawa ba. Bugawar tana amfani da shi ba tare da tabbatar da cewa lasisinsa ya yarda a saka shi ba.
 2918	Shigarwar abubuwan ciki “{0}” ba ta kai koʼina ba a littafin da aka buga; ba ta da shafi.
 2919	Matatar abubuwan ciki “{0}” ba furucin regex da za a iya amfani da shi ba ne; ba a cire wata shigarwa ba.
@@ -245,7 +245,7 @@
 2945	Hasashe bai iya karanta {0} ba; ana buga shi yadda aka rubuta shi.
 2946	Shigar layukan da aka buga sun zauna yadda aka rubuta su a bugawar, domin ba a iya saita shigar layinsu na CSS ba: {0}
 2947	Shawarwarin hasashe da ba su da ƙarfin da za a aiwatar da su a bugawa ba tare da kulawa ba: {0}; duba su da Aikin hasashe.
-2948	Ƙaʼidodin rubutu kawai a furofayil ɗin bugawa ne suke tallafa wa furucin regex.
+2948	Ƙaʼidodin rubutu kawai a furofayil ɗin bugawa ne suke goyon bayan furucin regex.
 2949	Ƙaʼidar bugawa {0}
 2950	Ba a aiwatar da ƙaʼidar bugawa {0} ba. {1}
 2951	Kan shafi ko ƙasan shafi bai shiga ba: gefen ba shi da wurinsa a nisan da aka saita, ko rubutunsa ya fi wurin rubutu faɗi.
@@ -297,4 +297,4 @@
 2997	Fara buɗe EPUB na Gyararre.
 2998	Fara buɗe Gyararre.
 2999	Gyararre, daftarori ko furofayil ɗin ya canza. Sake duba samfotin ingantawa.
-3000	Ba a tallafa wa faɗin kwatantawar aikin. Ba a buɗe aikin ko canza shi ba.
+3000	Ba a goyon bayan faɗin kwatantawar aikin. Ba a buɗe aikin ko canza shi ba.

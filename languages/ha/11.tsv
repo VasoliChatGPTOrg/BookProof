@@ -6,17 +6,17 @@
 3006	Haɗin shafukan aikin yana da angar daidaita awo marar ƙima. Ba a buɗe aikin ko canza shi ba.
 3007	Halin bitar aikin ya ɓace ko ba shi da inganci (Options, Profile, Mapping ko Reviewed). Ba a buɗe aikin ko canza shi ba.
 3008	Furofayil ɗin tantancewa na aikin ba shi da inganci: {0} Ba a buɗe aikin ko canza shi ba.
-3009	Sigar aikin ta ɓace ko ba ta da inganci. BookProof yana tallafa wa sigogin aiki 1 da 2.
-3010	Ba a tallafa wa sigar aiki {0}. Wannan BookProof yana tallafa wa sigogi 1 da 2. Buɗe shi da sigar BookProof da ta dace; fayil ɗin da filin aiki na yanzu ba su canza ba.
+3009	Sigar aikin ta ɓace ko ba ta da inganci. BookProof yana goyon bayan sigogin aiki 1 da 2.
+3010	Ba a goyon bayan sigar aiki {0}. Wannan BookProof yana goyon bayan sigogi 1 da 2. Buɗe shi da sigar BookProof da ta dace; fayil ɗin da filin aiki na yanzu ba su canza ba.
 3011	Tushen ya canza bayan samfotin. Buɗe sabon samfoti kafin aiwatar da gyare-gyare.
 3012	Asali na karatu kawai ne.
 3013	Dole manifest na aikin ya zama abun JSON.
 3014	Gyararre ya canza yayin aiwatar da daftarori; sake gwadawa da littafin yanzu.
 3015	Dole Gyararre ya zama EPUB.
 3016	Zaman ya canza yayin maido da tarihi. An riƙe aikinku na yanzu.
-3017	Ba a tallafa wa saitunan tsayar da faneloli; an maido da tsoffin ƙimomin kayan aiki masu aminci. Ajiye kwafin dacewa.
-3018	Ba a tallafa wa shimfiɗar filin aiki da aka ajiye; an maido da tsoffin ƙimomi masu aminci don wannan shimfiɗa.
-3019	Ba a tallafa wa sigar saitunan filin aiki; an maido da nunin tsoho.
+3017	Ba a goyon bayan saitunan tsayar da faneloli; an maido da tsoffin ƙimomin kayan aiki masu aminci. Ajiye kwafin dacewa.
+3018	Ba a goyon bayan shimfiɗar filin aiki da aka ajiye; an maido da tsoffin ƙimomi masu aminci don wannan shimfiɗa.
+3019	Ba a goyon bayan sigar saitunan filin aiki; an maido da nunin tsoho.
 3020	Ba a iya maido da saitunan filin aiki gaba ɗaya ba. Ajiye kwafin dacewa da wani sunan fayil; dole aikin na asali ya zauna yadda yake.
 3021	Kunna gyara kai-tsaye ga kalmomin da ake bugawa
 3022	Gyara kuma kafin alamar rubutu da ake bugawa
@@ -130,7 +130,7 @@
 3130	Gyara kalmar da aka buga
 3131	Zaɓi makomar da ta ƙare da .bookproofdict.
 3132	Dacewar aikatau da mai yi a “{0}”. Aikatau da aka ba da shawara “{1}”.
-3133	Zaɓi fayil ɗin ƙamus na BookProof da ake tallafawa.
+3133	Zaɓi fayil ɗin ƙamus na BookProof da ake goyon baya.
 3134	Zaɓi makomar ƙamus daban da aikin da fayilolin shigarwarsa.
 3135	Fayil ɗin ƙamus babu komai a ciki ko ya wuce iyakar girma.
 3136	{0} → {1}

@@ -30,7 +30,7 @@
 2130	CSS na bugawa kawai yana da yanki, rubutu, sharhi ko baka da ba a rufe ba; ba a yi amfani da shi ba ko kaɗan.
 2131	CSS na bugawa kawai, layi {0}: ba a amfani da “{1}”, domin CSS na bugawa kawai ba ya kiran wani fayil.
 2132	CSS na bugawa kawai, layi {0}: ba a amfani da {1}. CSS na bugawa kawai yana karɓar ƙaʼidodin salo, @media, @supports da @page.
-2133	CSS na bugawa kawai, layi {0}: ba a amfani da “{1}”, domin zai iya gudanar da skript ko yana ɓoye ƙimarsa a bayan jerin haruffan “escape”.
+2133	CSS na bugawa kawai, layi {0}: ba a amfani da “{1}”, domin zai iya gudanar da skript ko yana ɓoye ƙimarsa a bayan alamar gujewa.
 2134	CSS na bugawa kawai ya wuce haruffa {0}; ba a yi amfani da shi ba ko kaɗan.
 2135	Taswirar shafuka, layi {0}: “{1}” ba daidaitawa ba ce; rubuta center, outside ko inside.
 2136	Taswirar shafuka, layi {0}: “{1}” ba lakabin shafin farko ba ne: rubuta none, lamba har zuwa {2} ko lambar Roma har zuwa {3}, ana iya sa ɗafa-goshi a gaba; ɗafa-goshin da ke gaban lambar Roma yana ƙarewa da abin da ba harafi ba.
@@ -66,7 +66,7 @@
 2166	Shafi {0} na fayil ɗin girmansa {1} ne; furofayil ɗin ya nemi mm {2} × {3}.
 2167	Teburan fayil mai tambura da ba su da akwatin kai: {0}.
 2168	Fayil ɗin yana da tambura: ɓangarorin tsari {0} ({1}).
-2169	Bangon da aka saka yana buƙatar ingantaccen sunan fayil da hoton da ake tallafawa wanda bai wuce MiB 1 ba.
+2169	Bangon da aka saka yana buƙatar ingantaccen sunan fayil da hoton da ake goyon baya wanda bai wuce MiB 1 ba.
 2170	Ranar wallafa “{0}” ba kwanan wata kamar 2026-05-01 ba ce. PDF bai bayyana ranar wallafa ba.
 2171	Ba a faɗi shafukan da aka zaɓa ba. Ambace su a kewayon shafuka na musamman, kamar 5-9, 12 ko 20-, ko zaɓi duk shafuka.
 2172	“{0}” a kewayon shafuka na musamman bai ambaci shafi ba. Faɗi lambobin shafi da kewayo, kamar 5-9, 12 ko 20-.
@@ -97,7 +97,7 @@
 2197	Ƙaʼidodin canji na furofayil ɗin bugawa ba su da inganci.
 2198	Dole a ajiye rahoton bugawa a fayil daban da littafi ko tushen da ke buɗe.
 2199	Ba za a iya riƙe furofayilolin bugawa fiye da {0} ba.
-2200	Ba a tallafa wa fayilolin furofayil na bugawa na siga {0}.
+2200	Ba a goyon bayan fayilolin furofayil na bugawa na siga {0}.
 2201	Dole kowane gefe na musamman ya kasance tsakanin mikromita 0 da {0}.
 2202	Wannan kwamfuta ba ta da sabis na firinta.
 2203	Firintar ba ta karɓi bugawar ba: {0}

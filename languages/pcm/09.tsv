@@ -264,7 +264,7 @@
 2664	On heuristic processing
 2665	Divide word as di language want
 2666	Arrange page for sheet
-2667	First-line indent
+2667	First line indent
 2668	Heading for index
 2669	Di heading for printed index wey no get im own index section inside di book and wey stand afta di last document. Index wey dey di book own section go keep di heading of dat section. If you no set am, di heading na di word for index for di output language. If e dey empty, no heading go print.
 2670	{0} from di book CSS

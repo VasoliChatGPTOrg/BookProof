@@ -12,22 +12,22 @@
 1512	Mark for paragraph
 1513	Arrow wey face right
 1514	Search symbol dem
-1515	Section sign
-1516	Trademark sign
+1515	Sign for section
+1516	Sign for trademark
 1517	{0} ({1})
 1518	No XHTML, inline SVG or embedded stylesheet of di book dey point to dis user style dem. Na only style wey you tick go comot, for one step wey Undo fit reverse.
 1519	We don comot {0} unused style; Undo go bring dem back.
 1520	We no fit read di reference dem for {0}, and dem fit still dey use dis style dem. We go keep dem unless you tick dem.
 1521	Update evri paragraph wey dey use dis style. Export dey use CSS class wey you fit use again.
-1522	Update named style
+1522	Update di named style
 1523	Update {0} make e match wetin you select
-1524	Apply to book
+1524	Apply am to di book
 1525	Book theme dem wey dey
 1526	Accent
 1527	Heading dem
 1528	Enta hexadecimal color wey get six digit for each role.
 1529	Link dem
-1530	Page background
+1530	Background of page
 1531	Main text
 1532	Book color {0} don apply; design wey you apply later go keep dem.
 1533	Design {0} don export go {1}.
@@ -37,8 +37,8 @@
 1537	Design “{0}” wit {1} style go save as new definition; di style dem wey di book don apply no go change.
 1538	Design {0} don import.
 1539	Design don change name to {0}.
-1540	Palette name
-1541	Book color preview
+1540	Name of palette
+1541	Preview of book color
 1542	Book theme don apply to di named style dem of di EPUB. Local formatting and author CSS wey you import still dey. You fit Undo am.
 1543	Di saved book theme don comot. Di text formatting wey dey now no change; you fit Undo am.
 1544	Name for saved style set
@@ -47,29 +47,29 @@
 1547	Dis theme dem dey change di named style definition of di EPUB only wen you apply one. Save dey capture di style dem wey di book get now; if you delete saved set, di CSS wey don apply no go change. How di app look and how you want reading na separate tin.
 1548	Di book own palette don comot; di color dem dey follow di design wey don apply.
 1549	Your own palette
-1550	Delete saved theme
+1550	Delete theme wey you save
 1551	Main text font
 1552	Main text: {0}
-1553	Page layout
-1554	Paper color
+1553	Layout of page
+1554	Color of paper
 1555	Part dem of di design
 1556	Choose one part of di book and set im own value dem. If field empty, na di book go decide di property; wen you save, di design go store but e no go apply.
-1557	First line indent
+1557	First-line indent
 1558	Example paragraph
 1559	Chapter I
 1560	1. Footnote
 1561	One quotation
-1562	Generated CSS
-1563	Import design
+1562	CSS wey we generate
+1563	Import one design
 1564	Inherit am
 1565	Copy of {0}
-1566	Saved book theme
+1566	Book theme wey you save
 1567	New style
 1568	Di original style of di book don come back; text wey you edit since den still dey.
 1569	See book design first
-1570	Save and apply
+1570	Save am and apply am
 1571	Save di style dem wey dey now as new theme
-1572	Text color
+1572	Color of text
 1573	Weight
 1574	Academic
 1575	Palette wey get dis name don already dey.
@@ -100,7 +100,7 @@
 1600	Choose at least one style to join, wey no be di style wey go remain.
 1601	{0} ({1})
 1602	No element for di scope wey you choose fit take di replacement style.
-1603	Choose at least one style to import.
+1603	You must choose at least one style to import.
 1604	{0} no fit import dat way; add copy or skip am.
 1605	Apply di draft dem of {0} or throw dem away bifor you replace di style there.
 1606	We no fit read di style library: e need definition wey each get im own identity and wey use CSS wey we support.
@@ -117,17 +117,17 @@
 1617	{0}: {1}
 1618	e inherit {0} from {1}
 1619	dem specify {0}
-1620	Paragraph formatting
-1621	Import book design
+1620	Formatting for paragraph
+1621	Import design for book
 1622	Style dem
-1623	Create style
+1623	Create new style
 1624	Font size
 1625	Font style
-1626	Edit theme
+1626	Edit dis theme
 1627	New theme
 1628	Stylesheet
 1629	Special character dem…
-1630	Clear formatting
+1630	Clear di formatting
 1631	Color dem
 1632	Set your own color
 1633	Use design color
@@ -142,17 +142,17 @@
 1642	Clean empty space
 1643	don apply: {0} {{ {1} }} · {2}:{3}
 1644	anoda one override am: {0} {{ {1} }} · {2}:{3}
-1645	{0}, computed {1}, specified {2} {3}
+1645	{0}, wetin e calculate: {1}, wetin dem specify: {2} {3}
 1646	Open di rule: {0}
 1647	Change style…
 1648	Apply color dem
 1649	Apply book color
-1650	Reduce font size
-1651	Increase font size
+1650	Make font small
+1651	Make font big
 1652	Small big-letter
 1653	Turn repeated paragraph pattern wey you approve to style
 1654	{0} paragraph wey match
-1655	Optimized style
+1655	Style wey don optimize
 1656	No repeated paragraph pattern dey wey fit turn to style safely for dis scope.
 1657	Choose correct optimization scope and mode.
 1658	Select one pattern wey we offer and approve name for im new style.
@@ -160,7 +160,7 @@
 1660	Heading {0}
 1661	Your own
 1662	Set your own book color
-1663	Export book design
+1663	Export di book design
 1664	Change name of book design
 1665	Bring original book design back
 1666	Page break
@@ -187,8 +187,8 @@
 1687	Module dem put command "{0}" more than one time for "{1}".
 1688	Choose document capability for di command.
 1689	More than one handler claim di document capability "{0}" for dis command.
-1690	Any text
-1691	Book structure
+1690	Any kind text
+1691	Structure of book
 1692	.NET regex
 1693	Find am
 1694	Find am…
@@ -203,8 +203,8 @@
 1703	Rendered text
 1704	Wetin Find see
 1705	{0} · {1}{2} result · {3}
-1706	Revision EPUB
-1707	{0} · {1} · {2} · Unicode, no normalization
+1706	EPUB of Revision
+1707	{0} · {1} · {2} · Unicode, e no dey normalize
 1708	 · {0}
 1709	 · {0} resource wey we skip
 1710	 · {0} match dey cross file/generated boundary or dem no get source range wey sure
@@ -212,7 +212,7 @@
 1712	No mind letter case
 1713	Exact text
 1714	Follow letter case
-1715	Next result
+1715	Di next result
 1716	See replacement first
 1717	See all replacement first
 1718	Result bifor
@@ -221,19 +221,19 @@
 1721	Replace am…
 1722	Replacement na exact text. We no support regex capture/context substitution. Rendered replacement dey keep inline structure and dey escape di text wey you put; raw source must remain correct XHTML.
 1723	Replacement tool dem
-1724	Revision source
+1724	Source of Revision
 1725	Action dem
 1726	All of dem
 1727	File dem
 1728	Which kind text to search
 1729	Wia to search
 1730	Select wia to search and enta text.
-1731	Undo replacement
+1731	Undo di replacement
 1732	Unicode · e no dey comot accent or do normalization
 1733	Complete word
 1734	Column
-1735	Go to line
-1736	Go to source line
+1735	Go to di line
+1736	Go to di source line
 1737	Line
 1738	Source column
 1739	Source line
@@ -248,13 +248,13 @@
 1748	Open {0} wide
 1749	Close {0} small
 1750	Show dis chapter
-1751	Go to chapter or section
+1751	Go to di chapter or section
 1752	Revision wey you fit edit
 1753	{0} · {1} · {2} · {3} · {4:N0} byte wey don apply
 1754	Filter contents list
 1755	Font dem
 1756	Go to reference
-1757	Go to note
+1757	Go to di note
 1758	Image dem
 1759	No earlier place dey for di contents list history.
 1760	No later place dey for di contents list history.
@@ -289,7 +289,7 @@
 1789	{0} · enta text. {1} search · {2}
 1790	Raw source
 1791	Rendered text for proofreading
-1792	Revision EPUB
+1792	EPUB of Revision
 1793	Search result don change; run Find again.
 1794	We dey search… · e dey work for your own machine
 1795	{0} · {1} · match for rendered text · {2} · source {3}:{4}

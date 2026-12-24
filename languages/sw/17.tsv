@@ -200,8 +200,8 @@
 5000	Panua herufi unganishi ya uwasilishaji
 5001	Unganisha mstari ambao huenda ulikatwa na OCR
 5002	Weka kiteuzi kimoja katika maandishi makuu ya XHTML ili uingize herufi hii.
-5003	Uakifishaji wa kawaida
-5004	Zimeachwa zilivyoandikwa: alama za kunukuu za lugha ya maandishi haya hazijulikani. Tangaza lugha au uchague uakifishaji wa kawaida.
+5003	Uakifishaji sahili
+5004	Zimeachwa zilivyoandikwa: alama za kunukuu za lugha ya maandishi haya hazijulikani. Tangaza lugha au uchague uakifishaji sahili.
 5005	Imeachwa ilivyoandikwa: alama hii ya kunukuu haina jozi, au inaweza kufungua au kufunga dondoo.
 5006	Ondoa kistariungio cha hiari
 5007	Chagua waziwazi kaida ya alama za kunukuu kwa lugha hii.
@@ -218,7 +218,7 @@
 5018	Apostrofi iliyonyooka
 5019	Alama ya kunukuu iliyonyooka
 5020	Nukta tatu
-5021	Chagua nafasi isiyokatika au kistariungio laini cha hiari.
+5021	Chagua nafasi isiyogawanyika au kistariungio laini cha hiari.
 5022	Sanifisha nafasi tupu
 5023	Leseni iliyojumuishwa na programu haipo.
 5024	Mwonekano: {0} · uchakataji wa ndani ya kifaa
@@ -232,7 +232,7 @@
 5032	Imeshindwa kwenda kwenye badiliko: {0}
 5033	 · chanzo kilichokaguliwa kimechaguliwa
 5034	Mwonekano wa chanzo ghafi. Mabadiliko ya kisemantiki yanatajwa katika Mabadiliko; tumia Usanifu au Mgawanyo kwa alama za tofauti zinazoonekana.
-5035	Mtiririko endelevu wa kihariri hauna namba ya laha iliyoonyeshwa.
+5035	Mtiririko endelevu wa kihariri hauna nambari ya laha iliyoonyeshwa.
 5036	Imeshindwa kufungua rasilimali: {0}
 5037	Onyesho
 5038	Onyesho halikuweza kupakiwa: {0}
@@ -272,7 +272,7 @@
 5072	Ukuzaji wa PDF
 5073	package.opf
 5074	PDF · {0} · Kusoma tu · Ukurasa wa PDF {1} kati ya {2} · {3}
-5075	PDF ya pande tatu
+5075	PDF ya pande 3
 5076	BookProof · Hakikisho la usanifu
 5077	Nakala ya hali ya mradi imehifadhiwa; mabadiliko mapya zaidi hayajahifadhiwa
 5078	Asilia ya kusoma tu
@@ -287,12 +287,12 @@
 5087	EPUB YA MAREKEBISHO
 5088	Hifadhi kama
 5089	Hifadhi mradi, kisha ufunge
-5090	Ungependa kuhifadhi mradi wa sasa kabla ya kuendelea? Hifadhi hujumuisha rasimu zote za chanzo. Tupa huondoa rasimu zote za chanzo zisizotekelezwa katika faili zilizo wazi na zisizotumika. Ghairi huhifadhi kipindi cha sasa.
-5091	Ungependa kuhifadhi mradi wa sasa kabla ya kubadilisha PDF? Kubadilisha bila kuhifadhi huacha rasimu zote za kitabu, lakini huweka upya urekebishaji na uthibitisho wa PDF kwa skani mpya.
+5090	Ungependa kuhifadhi mradi wa sasa kabla ya kuendelea? Hifadhi hujumuisha rasimu zote za chanzo. Tupa huondoa rasimu zote za chanzo zisizotekelezwa katika faili zilizo wazi na zisizotumika. Ghairi huacha kipindi cha sasa kama kilivyo.
+5091	Ungependa kuhifadhi mradi wa sasa kabla ya kubadilisha PDF? Kubadilisha bila kuhifadhi hubakisha rasimu zote za kitabu, lakini huweka upya kalibrisho na uthibitisho wa PDF kwa skani mpya.
 5092	Gawa kitabu katika kurasa zake zilizochapwa kwa alama zake za kurasa; kitabu kisicho na alama hubaki laha moja
 5093	Onyesha rula ya hiari
 5094	 · ukunjaji/ulinganishaji haupatikani
-5095	Safu za vyanzo zimesawazishwa
+5095	Upana wa safu za vyanzo umesawazishwa
 5096	 · kikomo ni maeneo {0}
 5097	Ukunjaji wa chanzo umesasishwa · maandishi ya kitabu na historia ya rasimu hazijabadilika{0}
 5098	{0} · {1} · Chanzo {2}:{3}

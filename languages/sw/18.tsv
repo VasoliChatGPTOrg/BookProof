@@ -16,7 +16,7 @@
 5116	Amri hii haipatikani kwa chanzo kilichochaguliwa.
 5117	Badilisha…
 5118	Picha haiwezi kusimbuliwa.
-5119	Miongozo ya kuangalia tu: · nafasi, → kichupo, ° nafasi isiyokatika, ¬ kistariungio laini, ↵ kigawa mstari, ¶ mwisho wa aya. Kunakili na kusafirisha huhifadhi maandishi halisi.
+5119	Miongozo ya kuangalia tu: · nafasi, → kichupo, ° nafasi isiyogawanyika, ¬ kistariungio laini, ↵ kigawa mstari, ¶ mwisho wa aya. Kunakili na kusafirisha huhifadhi maandishi halisi.
 5120	{0} · {1} · {2}:{3}
 5121	{0} · {1}
 5122	Lugha ya kiolesura: {0} · nafasi ya kazi iliyo wazi sasa inaitumia · lugha ya kitabu haijabadilika
@@ -51,7 +51,7 @@
 5151	Utepe
 5152	Hakuna maandishi yaliyochaguliwa
 5153	Hupigia mstari maandishi yaliyoumbizwa moja kwa moja, kwa atributi ya style au klasi ya umbizo iliyozalishwa, tofauti na maandishi yanayorithi tu mitindo yenye majina. Alama hizi haziingii kamwe katika kitabu.
-5154	Hutia alama maandishi yanayotofautiana kati ya vitabu vinavyolinganishwa. Kuzima alama huacha ulinganisho, vichujio vyake na badiliko lililochaguliwa; alama haziingii kamwe katika kitabu.
+5154	Hutia alama maandishi yanayotofautiana kati ya vitabu vinavyolinganishwa. Kuzima alama hubakisha ulinganisho, vichujio vyake na badiliko lililochaguliwa; alama haziingii kamwe katika kitabu.
 5155	Ungependa kuondoa {0} kwenye mradi?
 5156	Sasisha rekodi kutoka Zotero
 5157	Kimo cha mstari
@@ -66,7 +66,7 @@
 5166	Mitindo / Taipografia
 5167	Marejeleo / Utafiti
 5168	Ufikivu
-5169	Uendeshaji otomatiki
+5169	Otomatiki
 5170	Kisanifu nafasi ya kazi
 5171	Nafasi ya kazi ya {0}
 5172	Nafasi ya kazi ya {0} tayari iko wazi.
@@ -75,14 +75,14 @@
 5175	Usajili wa menyu ya programu kwa {0} ni batili au umerudiwa.
 5176	Usajili wa utepe kwa {0} ni batili au umerudiwa.
 5177	Usajili wa nafasi ya kazi kwa {0} haupo, umerudiwa au ni batili.
-5178	Nafasi ya kazi yenye jina {0}, au yenye utambulisho huohuo, tayari imehifadhiwa. Ungependa kuibadilisha, au kuhifadhi zote mbili kwa jina lenye namba?
+5178	Nafasi ya kazi yenye jina {0}, au yenye utambulisho huohuo, tayari imehifadhiwa. Ungependa kuibadilisha, au kuhifadhi zote mbili kwa jina lenye nambari?
 5179	Badilisha
 5180	Hifadhi zote mbili
 5181	Pendekeza majina, atributi, klasi, ID na viungo vya XHTML unapoandika tagi. Hakuna kinachoingizwa hadi uchague pendekezo; {0}+Space huomba mapendekezo wakati wote.
 5182	Uanzishaji wa kwanza kwenye macOS: endesha BookProof.sh katika Terminal. Muundo huu hauna saini ya Apple Developer ID na haujathibitishwa na Apple. macOS inaweza kusema kwamba programu iliyopakuliwa isiyotiwa saini imeharibika. Kianzishi hukagua faili zote za programu zilizofungashwa, kisha huuliza kabla ya kuondoa karantini kwenye BookProof.app hii tu. Idhinisha tu upakuaji ambao unaamini chanzo chake. Baada ya idhini, BookProof.app inaweza kufunguliwa kama kawaida.
 5183	Wasifu
 5184	Usanidi wa ukurasa
-5185	Ujalidi
+5185	Jalidi
 5186	Safu wima
 5187	Hakikisho
 5188	Mipangilio
@@ -92,7 +92,7 @@
 5192	Mtiririko wa maandishi
 5193	CSS na mitindo
 5194	Maandishi
-5195	Kanuni za kukisia
+5195	Heuristiki
 5196	Muundo
 5197	Geuza
 5198	Ukaguzi
@@ -100,7 +100,7 @@
 5200	Yaliyomo na faharasa
 5201	Vijajuu na vijachini
 5202	Matokeo
-5203	Laha na ujalidi
+5203	Laha na jalidi
 5204	Masafa ya kuchapa
 5205	Ukaguzi kabla ya kuchapa
 5206	Chapa
@@ -196,14 +196,14 @@
 5296	Neno {0} lina vibadala vinavyopingana kwa {1}.
 5297	Chora kwenye aya ili uongeze wino.
 5298	Weka lugha halali, neno moja la chanzo na kibadala kinachoweza kutumika.
-5299	Maneno ya kufungamanisha lazima yasiwe tupu wala kuwa na nafasi tupu.
+5299	Maneno ya kufunga lazima yasiwe tupu wala kuwa na nafasi tupu.
 5300	Weka istilahi isiyo tupu yenye herufi.
 5301	Mipangilio ya masahihisho ya taipografia ni batili.
 5302	Weka ruwaza halisi isiyo tupu na kibadala halali kwa kutumia zamani => mpya.
 5303	Jambo lililobainika halipendekezi kibadala hiki.
 5304	Chagua kwanza maandishi ya kuwekea kidokezo.
 5305	Chagua waziwazi angalau sahihisho moja kabla ya kuhakiki.
-5306	Chagua tagi halali ya lugha kwa masahihisho ya alama za kunukuu, ufungamanishaji wa maneno au OCR.
+5306	Chagua tagi halali ya lugha kwa masahihisho ya alama za kunukuu, ufungaji wa maneno au OCR.
 5307	Hifadhi ya vitambulisho vya siri ya mfumo imekataa au imeshindwa kutimiza ombi.
 5308	Hifadhi ya vitambulisho vya siri ya mfumo haikujibu kwa wakati.
 5309	Jina la kitambulisho cha siri huwa na herufi za ASCII, tarakimu, vistariungio, mistari ya chini au nukta 1 hadi 64.

@@ -142,7 +142,7 @@
 442	Put for right
 443	Apply to draft dem
 444	Export am as EPUB
-445	First open revision EPUB.
+445	Open one Revision EPUB first.
 446	Change name
 447	Validation
 448	Alignment
@@ -220,7 +220,7 @@
 520	language no dey set
 521	Type one word, or put di cursor inside one word bifor you open di dictionary.
 522	{0} — {1} ({2})\n{3}
-523	exact same word
+523	exact same
 524	different letter case
 525	form of di word
 526	oda script
