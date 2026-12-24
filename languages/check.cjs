@@ -1,8 +1,10 @@
 // node check.cjs <tag> [block ...]: what is missing or wrong in the blocks of a language. "HINT" lines are only to be looked at.
+// Spaces at the beginning and the end of a text are taken from English and written back into the block, because tools like to drop them.
 const fs = require( 'node:fs' ), path = require( 'node:path' );
 const root = __dirname, [ tag, ...wanted ] = process.argv.slice( 2 );
 const blocks = fs.readdirSync( path.join( root, 'source' ) ).filter( name => /^\d\d\.txt$/.test( name ) ).map( name => name.slice( 0, 2 ) );
 const items = text => ( text.match( /\{\{|\}\}|\{\d+[^{}]*\}/g ) ?? [] ).sort().join( ' ' );
+const edges = ( text, english ) => english.trim() === '' ? english : english.match( /^\s*/ )[ 0 ] + text.trim() + english.match( /\s*$/ )[ 0 ];
 const breaks = text => ( text.match( /\\n|\\t/g ) ?? [] ).join( '' );
 const problems = [], hints = [], byEnglish = new Map();
 let total = 0, done = 0, copied = 0;
@@ -17,8 +19,15 @@ for ( const block of wanted.length ? wanted.map( name => name.padStart( 2, '0' )
     total += source.size;
     const file = path.join( root, tag, block + '.tsv' );
     if ( !fs.existsSync( file ) ) { problems.push( `${block}: the file ${tag}/${block}.tsv is missing` ); continue; }
-    const seen = new Set();
-    for ( const line of fs.readFileSync( file, 'utf8' ).replace( /\r/g, '' ).split( '\n' ).filter( line => line !== '' ) )
+    const seen = new Set(), before = fs.readFileSync( file, 'utf8' );
+    const lines = before.replace( /\r/g, '' ).split( '\n' ).filter( line => line !== '' ).map( line =>
+    {
+        const at = line.indexOf( '\t' ), entry = source.get( line.slice( 0, at ) );
+        if ( at < 0 && source.get( line.trim() )?.english.trim() === '' ) return `${line.trim()}\t${source.get( line.trim() ).english}`;
+        return entry && ( line.slice( at + 1 ).trim() !== '' || entry.english.trim() === '' ) ? line.slice( 0, at + 1 ) + edges( line.slice( at + 1 ), entry.english ) : line;
+    } );
+    if ( lines.join( '\n' ) + '\n' !== before ) fs.writeFileSync( file, lines.join( '\n' ) + '\n' );
+    for ( const line of lines )
     {
         const at = line.indexOf( '\t' ), number = line.slice( 0, at ), text = line.slice( at + 1 ), entry = source.get( number );
         const wrong = what => problems.push( `${block}/${number || line.slice( 0, 30 )}: ${what} | ${entry?.english ?? ''} | ${text}`.slice( 0, 330 ) );
@@ -34,7 +43,6 @@ for ( const block of wanted.length ? wanted.map( name => name.padStart( 2, '0' )
         if ( text.includes( '\t' ) ) wrong( 'a tab inside the translation' );
         if ( /[\u2066-\u2069]/.test( text ) ) wrong( 'isolates are added later, leave them out' );
         if ( /\b(?:Ctrl|Cmd|Alt)\+\w|Ctrl\/Cmd/.test( text ) ) wrong( 'spells out a shortcut' );
-        if ( /^\s/.test( text ) !== /^\s/.test( english ) || /\s$/.test( text ) !== /\s$/.test( english ) ) wrong( 'space at the beginning or end differs' );
         if ( text === english ) copied ++;
         if ( english.endsWith( '…' ) !== /(…|⋯|\.\.\.|……)$/.test( text ) ) hints.push( `${block}/${number} ellipsis: ${english} | ${text}` );
         if ( english.length <= 24 && /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\P{L}]*$/u.test( text ) && text.length > english.length * 1.7 + 6 ) hints.push( `${block}/${number} long caption: ${english} | ${text}` );
@@ -45,7 +53,8 @@ for ( const block of wanted.length ? wanted.map( name => name.padStart( 2, '0' )
     if ( missing.length ) problems.push( `${block}: missing ${missing.length}: ${missing.slice( 0, 25 ).join( ' ' )}` );
 }
 for ( const [ english, texts ] of byEnglish ) if ( texts.size > 1 ) hints.push( `one English text, several translations: ${english} | ${[ ...texts ].map( ( [ text, where ] ) => `${text} (${where.join( ', ' )})` ).join( ' | ' )}` );
-if ( copied > done * 0.1 ) problems.push( `${copied} of ${done} entries repeat English; at most 10 % may` );
+const share = tag === 'pcm' ? 0.25 : 0.1; // Nigerian Pidgin takes most of its technical words from English.
+if ( copied > done * share ) problems.push( `${copied} of ${done} entries repeat English; at most ${share * 100} % may` );
 console.log( problems.slice( 0, 60 ).join( '\n' ) );
 console.log( hints.slice( 0, 60 ).map( hint => 'HINT ' + hint.slice( 0, 330 ) ).join( '\n' ) );
 console.log( `${tag}: ${done} of ${total} entries, ${problems.length} problems, ${hints.length} hints, ${copied} equal to English` );

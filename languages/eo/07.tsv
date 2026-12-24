@@ -128,7 +128,7 @@
 1928	PDF-kontrolo forviŝita
 1929	 {0}.
 1930	Neniu PDF estas ŝargita. Malfermu la fontan skanaĵon kiel nurlegan referencon.
-1931	Nurlega PDF-antaŭrigardo · fizika paĝo {0} el {1}. {2}.
+1931	Nurlega PDF-antaŭrigardo · fizika paĝo {0} el {1}. {2}. 
 1932	Neniu referenca ortangulo.
 1933	Mana referenca ortangulo; neniu kontrolo registrita.
 1934	{0} · PDF-paĝo {1} el {2} · {3}
@@ -138,7 +138,7 @@
 1938	 La streklinia ortangulo markas la lokon, kie la montrata referenca etikedo estis legita.
 1939	Mana referenca ortangulo. Ĝi markas neniun ŝanĝon kiel kontrolitan.
 1940	Ne eblis legi la tekstotavolon de la PDF; la skanaĵo sinkroniĝas nur per kalibritaj paĝomarkiloj.
-1941	Nurlega PDF-paĝo {0}.
+1941	Nurlega PDF-paĝo {0}. 
 1942	La PDF ŝanĝiĝis aŭ la ortangulo estas nevalida. Elektu la referencan regionon denove.
 1943	Kontroli elektitan ŝanĝon kontraŭ PDF
 1944	Eksplicitaj ankroj: {0}. Elektu vicon por ĝustigi aŭ forigi ankron.

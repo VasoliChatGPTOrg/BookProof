@@ -112,8 +112,8 @@
 112	uhakika wa wastani
 113	− {0}
 114	+ {0}
-115
-116	;
+115	 
+116	; 
 117	{0}: {1}
 118	Hupendekeza marekebisho ya maandishi ya OCR katika kila hati ya maudhui ya Marekebisho. Kila kanuni imezimwa hadi uiwashe, na hupendekeza badiliko pale tu ushahidi unapoliunga mkono. Madokezo, viungo na alama tupu zenye maana hubaki. Hakikisho husoma nakala za Marekebisho na rasimu zake halali. Kagua kila pendekezo pamoja na ushahidi wake, kisha utekeleze yaliyokubaliwa kama hatua moja inayoweza kutenduliwa. Asilia haibadilishwi kamwe.
 119	Tahajia ya ASCII (hupoteza taarifa)
@@ -144,7 +144,7 @@
 144	kigawa ukurasa kabla
 145	huanza kwenye ukurasa wa kulia
 146	huanza kwenye ukurasa wa kushoto
-147	 /
+147	 / 
 148	Ulinganifu {0}: {1} katika {2}, mstari {3}, safu wima {4}, kipengele <{5}>, nanga #{6}. Chanzo kinaonyeshwa kama kilivyoandikwa; kitabu hakibadilishwi.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Hakiki mipangilio ili uone inalingana na nini. Hakikisho halibadilishi chochote.
@@ -168,7 +168,7 @@
 168	{0} (linategemea badiliko lililokataliwa)
 169	{0} (jipya)
 170	{0}. {1} · {2}: “{3}” → “{4}”
-171	;
+171	; 
 172	Hati zinazobadilishwa na mpango
 173	Mabadiliko yaliyopendekezwa
 174	Hayapendekezwi tena baada ya kukataliwa kwa awali: {0}
