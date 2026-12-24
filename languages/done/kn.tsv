@@ -1542,7 +1542,7 @@ FormattingText.BookPalettePreview	ಪುಸ್ತಕದ ಬಣ್ಣಗಳ ಪ�
 FormattingText.BookThemeApplied	EPUB ನ ಹೆಸರಿಸಿದ ಶೈಲಿಗಳಿಗೆ ಪುಸ್ತಕದ ಥೀಮ್ ಅನ್ವಯಿಸಲಾಗಿದೆ. ಸ್ಥಳೀಯ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಮತ್ತು ಆಮದು ಮಾಡಿದ ಲೇಖಕರ CSS ಉಳಿದಿವೆ. ಅನ್‌ಡು ಲಭ್ಯವಿದೆ.
 FormattingText.BookThemeDeleted	ಉಳಿಸಿದ ಪುಸ್ತಕದ ಥೀಮ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಪಠ್ಯದ ಪ್ರಸ್ತುತ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಬದಲಾಗಿಲ್ಲ; ಅನ್‌ಡು ಲಭ್ಯವಿದೆ.
 FormattingText.BookThemeName	ಉಳಿಸಿದ ಶೈಲಿಗಳ ಸೆಟ್‌ನ ಹೆಸರು
-FormattingText.BookThemePreviewSummary	ಈ ಸೆಟ್‌ನಲ್ಲಿರುವ ಶೈಲಿ ವ್ಯಾಖ್ಯಾನಗಳು: {0}. ಅನ್ವಯಿಸಿದರೆ ಈ ಹಂಚಿಕೊಂಡ ವ್ಯಾಖ್ಯಾನಗಳು ಇಡೀ ಪುಸ್ತಕದಲ್ಲಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತವೆ; ಸ್ಥಳೀಯ ಓವರ್‌ರೈಡ್‌ಗಳು ಮತ್ತು ಆಮದು ಮಾಡಿದ CSS ಉಳಿಯುತ್ತವೆ.
+FormattingText.BookThemePreviewSummary	ಈ ಸೆಟ್‌ನಲ್ಲಿರುವ ಶೈಲಿ ವ್ಯಾಖ್ಯಾನಗಳು: {0}. ಅನ್ವಯಿಸಿದರೆ ಈ ಹಂಚಿಕೊಂಡ ವ್ಯಾಖ್ಯಾನಗಳು ಇಡೀ ಪುಸ್ತಕದಲ್ಲಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತವೆ; ಸ್ಥಳೀಯ ಶೈಲಿ ಬದಲಿಗಳು ಮತ್ತು ಆಮದು ಮಾಡಿದ CSS ಉಳಿಯುತ್ತವೆ.
 FormattingText.BookThemeSaved	ಹೆಸರಿಸಿದ ಶೈಲಿಗಳ ಪ್ರಸ್ತುತ ಸೆಟ್ ಅನ್ನು ಈ EPUB ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಅನ್‌ಡು ಲಭ್ಯವಿದೆ.
 FormattingText.BookThemesExplanation	ನೀವು ಅನ್ವಯಿಸಿದಾಗ ಮಾತ್ರ ಈ ಥೀಮ್‌ಗಳು EPUB ನ ಹೆಸರಿಸಿದ ಶೈಲಿಗಳ ವ್ಯಾಖ್ಯಾನಗಳನ್ನು ಬದಲಾಯಿಸುತ್ತವೆ. ಉಳಿಸಿದಾಗ BookProof ನಿರ್ವಹಿಸುವ ಪ್ರಸ್ತುತ ಶೈಲಿಗಳು ಸೇರುತ್ತವೆ; ಉಳಿಸಿದ ಸೆಟ್ ಅನ್ನು ಅಳಿಸಿದರೂ ಅನ್ವಯಿಸಿದ CSS ಹಾಗೆಯೇ ಇರುತ್ತದೆ. ಅಪ್ಲಿಕೇಶನ್‌ನ ನೋಟ ಮತ್ತು ಓದುವ ಆದ್ಯತೆಗಳು ಇದರಿಂದ ಪ್ರತ್ಯೇಕ.
 FormattingText.BookUsesDesignColors	ಪುಸ್ತಕದ ಸ್ವಂತ ಪ್ಯಾಲೆಟ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ; ಬಣ್ಣಗಳು ಅನ್ವಯಿಸಿದ ವಿನ್ಯಾಸವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.
@@ -3207,7 +3207,7 @@ ReadingText.AnnotationColorBlue	ನೀಲಿ
 ReadingText.AnnotationColorGreen	ಹಸಿರು
 ReadingText.AnnotationColorPink	ಗುಲಾಬಿ
 ReadingText.AnnotationColorYellow	ಹಳದಿ
-ReadingText.AnnotationNoteExcerpt	ಅನೋಟೇಟ್ ಮಾಡಿದ ಪಠ್ಯ: “{0}”
+ReadingText.AnnotationNoteExcerpt	ಅನೋಟೇಶನ್ ಇರುವ ಪಠ್ಯ: “{0}”
 ReadingText.AnnotationNoteText	ಟಿಪ್ಪಣಿ
 ReadingText.BookmarkName	ಬುಕ್‌ಮಾರ್ಕ್ ಹೆಸರು
 ReadingText.CleanReadingLeave	ಸ್ವಚ್ಛ ಪರದೆಯಿಂದ ಹೊರಬನ್ನಿ
@@ -3243,12 +3243,12 @@ ReadingText.SourcePagesUnresolved	ಎಲ್ಲಿಗೂ ಕರೆದೊಯ್ಯ
 ReadingText.FilterBookmarks	ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ
 ReadingText.RibbonBookmarks	ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು
 ReadingText.AnnotationAdded	“{0}” ಗೆ ಅನೋಟೇಶನ್ ಸೇರಿಸಲಾಗಿದೆ; ಪುಸ್ತಕ ಬದಲಾಗಿಲ್ಲ.
-ReadingText.AnnotationAmbiguous	ಅನೋಟೇಟ್ ಮಾಡಿದ ಪಠ್ಯ ಹಲವು ಕಡೆ ಇದೆ; ಅತ್ಯಂತ ಸಮೀಪದ್ದನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.
+ReadingText.AnnotationAmbiguous	ಅನೋಟೇಶನ್ ಇರುವ ಪಠ್ಯ ಹಲವು ಕಡೆ ಇದೆ; ಅತ್ಯಂತ ಸಮೀಪದ್ದನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.
 ReadingText.AnnotationEdited	“{0}” ಮೇಲಿನ ಅನೋಟೇಶನ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಿದೆ.
 ReadingText.AnnotationFilter	ಅನೋಟೇಶನ್‌ಗಳನ್ನು ಹುಡುಕಿ
 ReadingText.AnnotationOpened	“{0}” ಮೇಲಿನ ಅನೋಟೇಶನ್ ತೆರೆಯಲಾಗಿದೆ.
 ReadingText.AnnotationRemoved	“{0}” ಮೇಲಿನ ಅನೋಟೇಶನ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.
-ReadingText.AnnotationTextMissing	ಅನೋಟೇಟ್ ಮಾಡಿದ ಪಠ್ಯ “{0}” ಈಗ {1} ನಲ್ಲಿ ಇಲ್ಲ.
+ReadingText.AnnotationTextMissing	ಅನೋಟೇಶನ್ ಇರುವ ಪಠ್ಯ “{0}” ಈಗ {1} ನಲ್ಲಿ ಇಲ್ಲ.
 ReadingText.BookmarkAdded	ಬುಕ್‌ಮಾರ್ಕ್ ಸೇರಿಸಲಾಗಿದೆ: {0}
 ReadingText.BookmarkAmbiguous	ಹಲವು ಹೊಂದಿಕೆಗಳು
 ReadingText.BookmarkAmbiguousTarget	{1} ನಲ್ಲಿ ಹಲವು ಸ್ಥಳಗಳು “{0}” ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ; ಅತ್ಯಂತ ಸಮೀಪದ್ದನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ, ಬುಕ್‌ಮಾರ್ಕ್ ಬದಲಾಗಿಲ್ಲ.

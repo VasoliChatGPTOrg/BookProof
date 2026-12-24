@@ -289,3 +289,8 @@ Underline	अधोरेखा
 ! Comment, prefix, root, namespace	टीका; उपसर्गः; आदितत्त्वम्; नामक्षेत्रम्
 ! Space, address, encoding	whitespace रिक्तस्थानम्; web address जालस्थानम्; encoding अक्षरसङ्केतनम्
 ! Body, breaks	body प्रलेखदेहः; line break पङ्क्तिभङ्गः; section break प्रकरणभङ्गः; thematic break विषयभङ्गः
+! Editable, click, press	सम्पादनयोग्यम्; पिञ्ज्यताम्, पिञ्जनम्; कुञ्चिका नुद्यताम्
+! Ink stroke, eraser, ruler, pin	मसीरेखा; मार्जनी; मानदण्डः; कील्यताम्, unpin कीलनम् अपनीयताम्
+! Serif, sans, monospace	कोटियुतम्; कोटिरहितम्; समविस्तारम्
+! Navigation document, file extension, media overlay	सञ्चारप्रलेखः; प्रत्ययः; श्रव्यानुगमः
+! Float, redock	पृथक्क्रियताम्; पुनर्योज्यताम्

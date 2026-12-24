@@ -77,3 +77,5 @@
 | पृष्ठनिवेशनम् | imposition | “placing of pages” |
 | पोटलिका | package (EPUB) | classical “bundle” |
 | विषयभङ्गः | thematic break | “break of the subject” |
+| पिञ्ज्यताम् | click | denominative of पिञ्जः “button” |
+| मार्जनी | eraser | classical “broom”, from mṛj “wipe” |
