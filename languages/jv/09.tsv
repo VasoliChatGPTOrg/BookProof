@@ -96,7 +96,7 @@
 2496	Buku · longgar
 2497	Tanpa pinggir
 2498	Ngisor
-2499	Sangangan klasik
+2499	Prasanga klasik
 2500	Khusus
 2501	Margin khusus…
 2502	Margin khusus ambane paling akeh {0:0.###} {1}. Pilih prasetel liyane kanggo ngedit pinggire.
@@ -160,7 +160,7 @@
 2560	{0} %
 2561	Sisih lembar ora bisa ditampilake: kaca ing siji sisih mbutuhake {0} × {1} mm bareng luwihan kethoke, nanging lembar nyetak {2} × {3} mm.
 2562	Lembar {0} saka {1}, {2}
-2563	Kateren {0} kaca ora bisa digawe saka lembar tekuk wutuh sing saben siji isi patang kaca. Pilih kelipatan papat.
+2563	Kateren {0} kaca ora bisa digawe saka lembar tekuk wutuh sing saben siji isi patang kaca. Pilih cacah kaca sing bisa dipara papat.
 2564	Teks tekan pinggir sing ora bisa dicetak printer, yen kaca dicetak ing kertas ukurane dhewe. Pilih margin sing luwih amba utawa lembar sing luwih gedhe.
 2565	Geseran ganjil/genep mindhah area teks ngliwati pinggir kaca.
 2566	Kaca cetakan
@@ -177,7 +177,7 @@
 2577	Cetakan ora bisa nggunakake nilai saka: {0}.
 2578	Perataan
 2579	Isi teks alternatif sing ilang saka metadata gambar
-2580	Geseran mburi mendatar
+2580	Geseran mburi nyamping
 2581	Kalibrasi printer kanggo sisih mburi: cetak lembar uji, ukur sepira geseran sisih mburi saka sisih ngarep, banjur lebokake jarak kosok baline. Nilai positif mindhah nengen lan mudhun miturut cetakan sisih mburi.
 2582	Geseran mburi mudhun
 2583	Pinggir jilidan
@@ -208,7 +208,7 @@
 2608	Jaga rasio aspek sampul
 2609	Ngepasake gambar pangganti ing area teks kanthi proporsine; yen mati, gambar ngebaki area. Kaca sampul buku dhewe dicetak miturut gaya buku.
 2610	Gambar sampul pangganti
-2611	File PNG, JPEG, GIF utawa WebP ing komputer iki, mung digunakake ing cetakan: profil nyimpen jalure, lan gambar ora disalin menyang proyek utawa EPUB. Sampul buku ing ruang kerja Penerbitan ngowahi sampul buku dhewe.
+2611	File PNG, JPEG, GIF utawa WebP ing komputer iki, mung digunakake ing cetakan: profil nyimpen jalure, lan gambar ora disalin menyang proyek utawa EPUB. Sampul buku ing ruang kerja Panerbitan ngowahi sampul buku dhewe.
 2612	Sampul
 2613	Geseran saben lembar
 2614	Tandha kethok lan tekuk
@@ -246,11 +246,11 @@
 2646	Panomeran cathetan sikil
 2647	Cathetan sikil
 2648	Irah-irahan cathetan
-2649	Geseran ngarep mendatar
+2649	Geseran ngarep nyamping
 2650	Kalibrasi printer: mindhah sisih ngarep saben lembar nalika dicetak, kanggo ngimbangi panggonan sing dipilih printer. Nilai positif mindhah nengen lan mudhun.
 2651	Geseran ngarep mudhun
 2652	Angka Romawi ing bagean ngarep
-2653	Kaca mendatar
+2653	Kaca nyamping
 2654	Digunakake imposisi N kaca: pira kaca sing jejer ing saben sisih lembar.
 2655	Kaca mudhun
 2656	Digunakake imposisi N kaca: pira larik kaca ing saben sisih lembar.

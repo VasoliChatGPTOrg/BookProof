@@ -90,7 +90,7 @@
 690	PDF: ora ana jangkar kaca sing ketemu kanggo owahan iki
 691	{0}: pilihan terus ngluwihi rentang sumber iki
 692	Salin teks sing dipilih
-693	Dokumen owah ing tampilan liya; bukak maneh paragraf iki sadurunge ngedit.
+693	Dokumen owah ing tampilan liya; buka maneh paragraf iki sadurunge ngedit.
 694	{0} · Pratinjau nampilake XHTML valid pungkasan. Dandani kesalahan sumber kanggo nerusake ngedit ing Desain.
 695	Asli mung diwaca · {0}. Pilih teks kanggo disalin nganggo {1} utawa menu konteks. Isi buku ora bisa diedit ing kene.
 696	Pilih paragraf
@@ -132,7 +132,7 @@
 732	EPUB saiki
 733	Ora ana dokumen sing dibukak. Pilih sumber daya saka Buku.
 734	Ora ana {0} sing dimuat
-735	Bukak {0}
+735	Buka {0}
 736	EPUB ASLI
 737	OCR ASLI
 738	asli
@@ -142,7 +142,7 @@
 742	Tampilan aktif. 
 743	 (aktif)
 744	Tampilake sumber daya saiki minangka kode sumber.
-745	Pratinjau buku nganggo tipografi lan werna sing didhukung. Bukak Kode utawa Pisah kanggo XHTML lan CSS sing jangkep. Skrip buku tetep ora lumaku ing Desain.
+745	Pratinjau buku nganggo tipografi lan werna sing didhukung. Buka Kode utawa Pisah kanggo XHTML lan CSS sing jangkep. Skrip buku tetep ora lumaku ing Desain.
 746	 Pilih sumber daya HTML dhisik.
 747	Tampilake Kode lan Desain sing kagandheng kanggo HTML saiki.
 748	Tampilan {0}{1}
@@ -161,7 +161,7 @@
 761	Pindhah menyang Desain utawa Pisah kanggo nampilake format langsung.
 762	Kertas lan zoom dokumen direset
 763	Preferensi tampilan dokumen dianyari · isi EPUB ora owah
-764	Tampilan kabeh EPUB
+764	Tampilan EPUB wutuh
 765	Tandha format
 766	Tandha format didhelikake; isi buku ora owah.
 767	Tandha format ditampilake; isi buku ora owah.
@@ -171,9 +171,9 @@
 771	Tab dokumen sabanjure
 772	Tandha beda OCR nampilake bandhingan; pindhah menyang Bandhingake.
 773	Pindhah menyang Desain utawa Pisah kanggo nampilake tandha beda OCR.
-774	Bukak dokumen liya kanggo ganti tab.
+774	Buka dokumen liya kanggo ganti tab.
 775	Dhelikake pamedhot kaca
-776	Pamedhot kaca minangka garis lurus
+776	Pamedhot kaca minangka garis biasa
 777	Pamedhot kaca minangka garis zigzag
 778	Kaca
 779	Kaca kasedhiya ing tampilan Desain utawa Pisah. Kode nggunakake baris sumber sing nyambung.
@@ -215,7 +215,7 @@
 815	Ora ana dokumen sing dipilih
 816	Pisah
 817	Pilih teks ing Kode utawa Desain kanggo nyalin utawa ngethok.
-818	Bukak paragraf kanggo diedit, utawa gunakake Kode, kanggo ngethok teks.
+818	Buka paragraf kanggo diedit, utawa gunakake Kode, kanggo ngethok teks.
 819	Teks sing dipilih dikethok menyang papan klip.
 820	Teks sing dipilih disalin menyang papan klip.
 821	Papan klip
@@ -269,11 +269,11 @@
 869	Ketik label kanggo entri.
 870	Pilih dokumen utawa fragmen sing dituju link entri iki.
 871	Tetepake ekstensi {0} supaya jinis file ora owah.
-872	Bukak EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
-873	Bukak EPUB revisi kanggo ngedit metadata pakete.
+872	Buka EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
+873	Buka EPUB revisi kanggo ngedit metadata pakete.
 874	Nambah daptar kaca mbutuhake dokumen navigasi lan buku sing durung duwe nomer kaca.
 875	Kaca {0} ora bisa ditrapake: {1}
-876	Kaca {0} kadhaptar luwih saka sepisan.
+876	Kaca {0} kadaptar luwih saka sepisan.
 877	#{0} ing {1} dudu tetenger kaca.
 878	{0} dadi target luwih saka siji kaca.
 879	Pamedhot bagean dipasang ing antarane blok tingkat paling ndhuwur ing body, utawa ing wiwitan utawa pungkasane, lan kudu ana isi ing loro sisihe.
@@ -283,14 +283,14 @@
 883	{1} ora duwe elemen kanthi ID {0}.
 884	{0}: “{1}” ora duwe ID kanggo digandheng
 885	{0} dudu dokumen konten.
-886	{0} ora ana ing spine, mula pamaca ora bisa nggayuh miturut urutan maca.
+886	{0} ora ana ing spine, mula pamaca ora bisa tekan kono yen manut urutan maca.
 887	{0} ora bisa dipindhah luwih adoh ing spine.
 888	{0} duwe overlay media sing macakake isine, mula isine ora bisa dipindhah menyang dokumen tanpa overlay iku.
 889	{0} ora duwe body sing bisa ngemot isi.
 890	{0} ora ana ing spine.
 891	{0} iku dokumen pisanan ing urutan maca.
 892	{0} iku dokumen pungkasan ing urutan maca.
-893	{0} ora nggunakake {1}, sing dibutuhake isi {2} supaya tetep katon lan lumaku padha. Tambahna dhisik ing kana.
+893	{0} ora nggunakake {1}, sing dibutuhake isi {2} supaya tetep katon lan lumaku padha. Tambahake dhisik ing kana.
 894	{0} kudu nyisakake paling ora siji blok. Gabung dokumen kanggo mindhah kabeh.
 895	Ater-ater {0} duwe teges liya ing {1}, mula isi iki ora bisa dipindhah mrana.
 896	{0} kalebu wadhah EPUB lan ora bisa diganti jenenge utawa dicopot.

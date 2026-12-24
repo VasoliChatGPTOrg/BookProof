@@ -7,14 +7,14 @@
 1207	Laporan validasi BookProof
 1208	Validasi EPUB
 1209	Edit profil validasi…
-1210	Bukak masalah validasi sadurunge ing daptar
-1211	Bukak masalah validasi sabanjure ing daptar
+1210	Buka masalah validasi sadurunge ing daptar
+1211	Buka masalah validasi sabanjure ing daptar
 1212	Ora ana masalah validasi ing daptar. Lakokake Validasi utawa pilih tingkat utawa kategori liya.
 1213	Ora ana temuan aksesibilitas ing daptar. Lakokake audit aksesibilitas utawa owahi saringan.
-1214	Dhaptar masalah validasi saka kabeh tingkat
-1215	Dhaptar mung kesalahan validasi
-1216	Dhaptar mung pepeling validasi
-1217	Dhaptar mung saran validasi
+1214	Tampilake masalah validasi saka kabeh tingkat
+1215	Tampilake mung kesalahan validasi
+1216	Tampilake mung pepeling validasi
+1217	Tampilake mung saran validasi
 1218	Lakokake EPUBCheck
 1219	EPUBCheck ora kalebu ing versi program iki. Pamriksan internal BookProof dudu EPUBCheck lan ora tau nglapurake asile; lakokake EPUBCheck kanthi kapisah sadurunge nerbitake.
 1220	Batalake validasi sing lagi mlaku
@@ -56,7 +56,7 @@
 1256	Trapake ing paragraf sing dipilih
 1257	Trapake koreksi sing wis ditinjau
 1258	Kaitake tembung sing disetel karo tembung sabanjure nganggo spasi tanpa pedhot
-1259	Isian kosong diwarisake saka buku. Deklarasi inline sing wis ana lan aturan !important bisa ngalahake gaya kanthi jeneng.
+1259	Isian kosong marisi nilai saka buku. Deklarasi inline sing wis ana lan aturan !important bisa ngalahake gaya kanthi jeneng.
 1260	Jeneng desain
 1261	Burgundi
 1262	Tinta klasik
@@ -65,8 +65,8 @@
 1265	Samodra
 1266	Kantor
 1267	Watu wedhi
-1268	Watu tulis
-1269	Buku utawa draf-draf owah nalika dialog gaya isih dibukak. Bukak dialog maneh kanggo ninjau gaya saiki.
+1268	Sabak
+1269	Buku utawa draf-draf owah nalika dialog gaya isih dibukak. Buka dialog maneh kanggo ninjau gaya saiki.
 1270	Jlajahi tema…
 1271	Owahi…
 1272	{0}   {1} ({2})
@@ -81,7 +81,7 @@
 1281	Biru tuwa
 1282	Ijo tuwa
 1283	Abang tuwa
-1284	Abu-abu
+1284	Klawu
 1285	Format inline sing disalin ditrapake ing teks draf sing dipilih.
 1286	Gawe gaya
 1287	Gawe desain buku
@@ -100,7 +100,7 @@
 1300	Busak {0}
 1301	Format langsung ditrapake ing paragraf sing dipilih.
 1302	Paragraf sing dipilih: {0}. Mung properti sing dicenthang sing owah. Properti sing ora dicenthang lan gaya kanthi jeneng sing dienggo bareng njaga nilaine. Ketik dawa CSS bareng satuane yen dibutuhake.
-1303	Pilihan paragraf utawa sumbere owah nalika dialog isih dibukak. Bukak format paragraf maneh kanggo pilihan saiki.
+1303	Pilihan paragraf utawa sumbere owah nalika dialog isih dibukak. Buka format paragraf maneh kanggo pilihan saiki.
 1304	Duplikat {0}…
 1305	Tandha pisah em (—)
 1306	Tandha pisah en (–)
@@ -121,16 +121,16 @@
 1321	Tambah {0}
 1322	Format inline langsung diresiki ing draf aktif.
 1323	Format inline disalin. Pilih teks target lan pilih Trapake format inline sing disalin.
-1324	Format inline dianyari ing draf bebarengan. Bisa diwurungake; trapake kanggo netepake.
+1324	Format inline dianyari ing draf sing dienggo bareng. Bisa diwurungake; trapake kanggo netepake.
 1325	 · elemen {0}
 1326	Ketik titik kode Unicode sing bisa disimpen XHTML.
 1327	[ora katon]
-1328	Sambung pedhotan baris OCR sing mungkin
+1328	Sambung baris OCR sing kayane pedhot
 1329	Tetepake tag sing wis ana
 1330	Inden kiwa
 1331	Jarak baris paragraf sing dipilih diowahi · Wurungake mulihake
 1332	Dobel
-1333	Siji
+1333	Tunggal
 1334	Tandha petik ngisor/ndhuwur
 1335	Atur gaya
 1336	Campuran
@@ -155,13 +155,13 @@
 1355	Sadurunge
 1356	Reresik ngati-ati
 1357	Satokake format gawean program
-1358	Kabeh EPUB
-1359	Pratinjau reresik gaya gawean program ing cakupan sing dipilih. Gaya panulis, semantik lan teks dijaga. Kasus sing ora mesthi dilewati. Mode refaktor ngusulake gaya kanthi jeneng lan mesthi njaluk persetujuan.
+1358	EPUB wutuh
+1359	Pratinjau reresik gaya gawean program ing cakupan sing dipilih. Gaya panulis, semantik lan teks dijaga. Kasus sing ora mesthi dilewati. Mode refaktor ngusulake gaya kanthi jeneng lan mesthi njaluk idin.
 1360	Mode optimalisasi
 1361	Nyiapake pratinjau optimalisasi gaya…
 1362	Tinjau owahan sumber sing diusulake kanthi pas. Batal njaga revisi ora owah. Trapake netepake kabeh bebarengan; Wurungake mulihake revisi sadurunge.
 1363	Saran refaktor
-1364	Pilih pola paragraf sing mbaleni lan setujoni jeneng gayane sing anyar. Pratinjau nampilake CSS bareng lan owahan XHTML sing pas. CSS sing diimpor tetep wutuh. Trapake nggawe siji transaksi sing bisa diwurungake.
+1364	Pilih pola paragraf sing mbaleni lan setujoni jeneng gayane sing anyar. Pratinjau nampilake CSS sing dienggo bareng lan owahan XHTML sing pas. CSS sing diimpor tetep wutuh. Trapake nggawe siji transaksi sing bisa diwurungake.
 1365	Cakupan
 1366	Jeneng kanggo gaya sing disetujoni
 1367	Properti sing dicopot: {0} · Span sing dicopot: {1} · Span sing digabung: {2} · Aturan nganggur sing dicopot: {3} · Pola sing disatokake: {4} · Dilewati: {5}
@@ -246,7 +246,7 @@
 1446	Ora ana lembar gaya ing buku sing nemtokake kelas iki.
 1447	Katalog gaya ora duwe gaya kanggo kelas iki, mula diedit ing lembar gayane.
 1448	Ora ana elemen sing nganggo kelas iki, mula ora ana efek sing bisa ditampilake.
-1449	Bukak aturan
+1449	Buka aturan
 1450	{0} dibukak saka inventaris kelas.
 1451	{0} ana kesalahane utawa wis owah wiwit kelas diwaca, mula ora ana sing dibukak.
 1452	{0} · {1} · {2} · {3}:{4}
@@ -283,8 +283,8 @@
 1483	Referensi sing bakal diganti: {0}; sing dijaga: {1}.
 1484	Nganggo gaya
 1485	{0} (gaya saiki nggunakake {1})
-1486	Anyari gaya bareng {0} ({1}) saka paragraf sing dipilih: {2}. Elemen sing nggunakake ing kabeh buku: {3}. Mung properti lokal sing dicenthang sing dilebokake ing gaya; isian campuran mbutuhake nilai sing cetha. Setelan lokal sing mandhiri tetep. Batal njaga buku ora owah.
-1487	Buku owah nalika panggunaan gaya isih dibukak; bukak Panggunaan gaya maneh.
+1486	Anyari gaya {0} ({1}) sing dienggo bareng, dijupuk saka paragraf sing dipilih: {2}. Elemen sing nggunakake ing saindenging buku: {3}. Mung properti lokal sing dicenthang sing dilebokake ing gaya; isian campuran mbutuhake nilai sing cetha. Setelan lokal sing mandhiri tetep. Batal njaga buku ora owah.
+1487	Buku owah nalika panggunaan gaya isih dibukak; buka Panggunaan gaya maneh.
 1488	Paragraf sing nggunakake {0}: {1}
 1489	Ngetung saben elemen buku sing ditetepake sing nganggo kelas saben gaya, kalebu panggunaan inline lan elemen kanthi sawetara kelas. Paragraf tanpa kelas gaya nggunakake gaya default saka tage.
 1490	Gaya iki ora digunakake ing buku.
@@ -294,7 +294,7 @@
 1494	Elemen sing nggunakake ing buku iki: {0}; nyimpen bakal ngowahi kabeh.
 1495	Definisi gaya sing diimpor saka {1}: {0}; Wurungake nyopot maneh.
 1496	Gaya sing digabung menyang {1}: {0}; referensi sing dipindhah: {2}. Wurungake mulihake.
-1497	Pangadilan rasa\nGaya kanthi jeneng njaga buku panjenengan tetep seragam.
+1497	Panimbang rasa\nGaya kanthi jeneng njaga buku panjenengan tetep seragam.
 1498	{0} → {1} · {2}
 1499	Owahan mung dilakokake sawise Pratinjau lan Trapake. Pilih basa kanggo tandha petik, kaitan tembung lan aturan OCR; basa liya sing diwenehi tag tetep wutuh. Teks tanpa label nganggo basa sing dipilih. Inggris, Serbia, Jerman lan Prancis duwe aturan tandha petik default. Kode, referensi lan markup dilindhungi.
 1500	Tag basa

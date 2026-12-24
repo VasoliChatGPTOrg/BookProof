@@ -4,21 +4,21 @@
 3904	Ngenteni
 3905	Owahan katon sadurunge ({0})
 3906	Nyalin teks Asli menyang revisi (Asli → Revisi); Asli ora tau owah.
-3907	Pulihake asli
+3907	Pulihake teks asli
 3908	Wis ditinjau
 3909	Gandhengake gulungan Kode lan Desain
 3910	Gandhengake area tampilan ing njero sumber iki. Ngowahi preferensi iki njaga posisi loro-lorone.
 3911	Sinkron
 3912	{0} · {1}. {2}
-3913	“Sinkronake saiki” ngratakake saka panel aktif. Panel sing ora dilebokake tetep mandhiri.
+3913	“Sinkronake saiki” nglarasake saka panel aktif. Panel sing ora dilebokake tetep mandhiri.
 3914	Dikunci
 3915	Manual
 3916	Sinkronake saiki
-3917	Ratakake sumber sing dipilih saka panel aktif.
+3917	Larasake sumber sing dipilih saka panel aktif.
 3918	Opsi sinkronisasi
 3919	A=A
 3920	Owahan: {0} · pangolahan lokal
-3921	Owahan sing dipilih wis ora nduweni jangkar asli sing unik. Pilih owahan saiki.
+3921	Owahan sing dipilih wis ora nduweni jangkar asli sing unik. Pilih owahan sing isih ana.
 3922	Navigasi ing sumber sing dipilih dituruti kanthi otomatis.
 3923	Posisi tetep mandhiri nganti “Sinkronake saiki”.
 3924	Sinkronisasi {0} · {1}
@@ -55,8 +55,8 @@
 3955	Tampa potongan sing katon ing file sing dipilih…
 3956	Tampa antrean Owahan sing katon…
 3957	Pilih owahan katon sing nduweni file sumber sadurunge mratinjau cakupan iki.
-3958	Trapake koreksi sing ngenteni utawa pulihake teks Revisine sadurunge nampa rombongan.
-3959	Bandhingan utawa cakupan rombongan owah. Bukak maneh pratinjau rombongan.
+3958	Trapake koreksi sing ngenteni utawa pulihake teks Revisine sadurunge nampa klompok.
+3959	Bandhingan utawa cakupan klompok owah. Bukak maneh pratinjau klompok.
 3960	Tingkat rincian teks
 3961	Konfirmasi owahan
 3962	Edit manual
@@ -83,19 +83,19 @@
 3983	Entri ruang kerja “{0}” ora valid.
 3984	Ruang kerja iki ora nampilake tab pita.
 3985	Ruang kerja iki kabukak ing tab “{0}”, sing ora ditampilake.
-3986	Tata letak ruang kerja iki ora cocog karo jinis garapane.
+3986	Tata letak ruang kerja iki ora cocok karo jinis garapane.
 3987	Ruang kerja, tab pita utawa grup mbutuhake jeneng paling dawa {0} karakter.
 3988	Trapake draf
 3989	Resiki HTML
 3990	Terusan
 3991	Kertas dokumen peteng
 3992	Buwang draf
-3993	Kabeh EPUB
+3993	EPUB wutuh
 3994	Cathetan sikil
 3995	HTML
 3996	Gambar
 3997	Link
-3998	Penyajian
+3998	Panyajian
 3999	Pamriksan basa
 4000	Ganti ukuran kolom sumber…
 4001	Garisan
@@ -121,7 +121,7 @@
 4021	EPUB 2
 4022	JSON
 4023	Ekspor laporan
-4024	Cakupan priksa
+4024	Cakupan pamriksan
 4025	Pamriksan
 4026	Basa pilihan
 4027	Tambah tembung
@@ -130,9 +130,9 @@
 4030	Koreksi otomatis
 4031	Benerake kesalahan OCR
 4032	Normalake tipografi
-4033	Ngresiki
+4033	Reresik
 4034	Opsi…
-4035	Ngresiki teks
+4035	Reresik teks
 4036	Masalah sadurunge
 4037	Masalah sabanjure
 4038	Temuan
@@ -154,7 +154,7 @@
 4054	Panyuntingan sumber
 4055	Koreksi cetakan
 4056	Bandhingan lengkap
-4057	Tata letak siap pakai
+4057	Prasetel tata letak
 4058	Sisipake larik
 4059	Busak larik
 4060	Sisipake kolom
@@ -204,7 +204,7 @@
 4104	Tambah kolom sadurunge
 4105	Tambah larik ing ndhuwur
 4106	Tambah larik ing ngisor
-4107	Jangkar dadi target link ing {0}. ID-ne kudu unik ing dokumen iki; teks lan ID ing sakiwa-tengene ora owah.
+4107	Jangkar dadi target link ing {0}. ID iki kudu unik ing dokumen iki; teks lan ID ing sakiwa-tengene ora owah.
 4108	ID jangkar
 4109	Trapake cathetan sikil
 4110	Trapake gambar
@@ -223,7 +223,7 @@
 4123	Label link bali
 4124	Teks cathetan sikil
 4125	Gawe utawa edit referensi cathetan, isine lan link bali loro-lorone bebarengan. Draf valid sing ngenteni ditrapake dhisik minangka langkah kapisah sing bisa diwurungake. Format inline lan ID sing wis ana tetep dijaga.
-4126	Nomer manut urutan maca ing spine; cathetan sing dirujuk kaping pirang-pirang tetep nduweni siji nomer lan link baline nampilake nomer kuwi. Copot tandha ing larik kanggo njaga labele. Simbol tanpa angka ora tau diowahi.
+4126	Nomer manut urutan maca ing spine; cathetan sing dirujuk ping pirang-pirang tetep nduweni siji nomer lan link baline nampilake nomer kuwi. Copot tandha ing larik kanggo njaga labele. Simbol tanpa angka ora tau diowahi.
 4127	{0}: {1} → {2} (link bali: {3})
 4128	Referensi anomer miturut urutan maca: {0}; label sing owah: {1}.
 4129	Label referensi
@@ -235,7 +235,7 @@
 4135	Ngimpor utawa ndaptar gambar nganyari manifes EPUB lan nrapake draf valid sing ngenteni minangka langkah kapisah sing bisa diwurungake. Draf sing ora valid ngalangi impor lan tetep wutuh.
 4136	Amba ing piksel (kosong kanggo otomatis)
 4137	Impor file gambar
-4138	Indeks ing {0} wis ngemot istilah iki kanthi cacah lokator {1}; panggonan iki dadi sabanjure.
+4138	Indeks ing {0} wis ngemot istilah iki kanthi cacah lokator {1}; panggonan iki dadi lokator sabanjure.
 4139	Entri anyar kanggo istilah iki ditambahake menyang indeks ing {0}.
 4140	Istilah indeks
 4141	Sisipake

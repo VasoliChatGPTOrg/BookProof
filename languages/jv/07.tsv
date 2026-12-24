@@ -68,7 +68,7 @@
 1868	Pilih referensi cathetan, isi cathetan sikil utawa link bali sing valid.
 1869	Link cathetan sikil kudu nuju ID unik ing sumber daya XHTML lokal.
 1870	Lebokake label referensi, teks cathetan sikil lan label link bali.
-1871	Revisi ora duwe referensi cathetan bernomer sing bisa dinomeri maneh.
+1871	Revisi ora duwe referensi cathetan kanthi nomer sing bisa dinomeri maneh.
 1872	Pilih istilah sing arep dilebokake ing indeks.
 1873	Buku ora duwe istilah indeks sing ditandhani.
 1874	Ora ana PDF sing disambungake menyang perender.
@@ -80,7 +80,7 @@
 1880	Lebokake PDF ing grup sinkron
 1881	Ora ana PDF sing dimuat.
 1882	Ora ana kaca sumber sing dipilih
-1883	Pratinjau opsional mung diwaca saka kaca PDF fisik saiki. Bebere kanggo referensi ringkes utawa gunakake 3 arah kanggo kolom sumber wutuh.
+1883	Pratinjau opsional mung diwaca saka kaca PDF fisik saiki. Beberake kanggo referensi ringkes utawa gunakake 3 arah kanggo kolom sumber wutuh.
 1884	Tetenger EPUB asli kanggo kalibrasi PDF
 1885	Sumber PDF
 1886	Pratinjau sumber PDF
@@ -135,10 +135,10 @@
 1935	Pratinjau PDF ora kasedhiya.
 1936	Werna wengi (mung tampilan; pateni kanggo mriksa werna pindaian asli)
 1937	Werna pindaian asli
-1938	 Kothak garis pedhot nandhani panggonan label referensi sing ditampilake diwaca.
+1938	 Kothak garis pedhot nandhani panggonan asale label referensi sing ditampilake.
 1939	Kothak referensi manual. Iki ora nandhani owahan apa wae minangka wis diverifikasi.
 1940	Lapisan teks PDF ora bisa diwaca; pindaian mung disinkronake nganggo tetenger kaca sing wis dikalibrasi.
-1941	Kaca PDF mung diwaca {0}. 
+1941	Kaca PDF {0}, mung diwaca. 
 1942	PDF owah utawa kothake ora valid. Pilih maneh wilayah referensi.
 1943	Verifikasi owahan sing dipilih karo PDF
 1944	Jangkar eksplisit: {0}. Pilih larik kanggo nyetel utawa nyopot.
@@ -173,7 +173,7 @@
 1973	PDF diganti · kalibrasi direset kanggo pindaian anyar
 1974	PDF pindaian dicopot saka proyek; simpen supaya owahan iki tetep.
 1975	Copot jangkar
-1976	Pindaian, kalibrasi kaca, kothak lan verifikasine metu saka proyek lan bandhingan bali dadi rong buku. Loro bukune lan file PDF ing dhisk ora owah.
+1976	Pindaian, kalibrasi kaca, kothak lan verifikasine metu saka proyek lan bandhingan bali dadi rong buku. Loro bukune lan file PDF ing disk ora owah.
 1977	Reset jangkar
 1978	Setel / anyari jangkar
 1979	Verifikasi owahan sing dipilih
@@ -187,7 +187,7 @@
 1987	Copot jangkar kaca PDF
 1988	Render maneh kaca PDF iki
 1989	Reset jangkar kaca PDF
-1990	Pilih owahan sing ditetepake dhisik.
+1990	Pilih dhisik owahan sing wis ditetepake.
 1991	Pilih dhisik tetenger kaca asli utawa owahan sing kaca sumbere dingerteni.
 1992	Pilih dhisik tetenger kaca asli sing ora ambigu.
 1993	Setel kothak referensi PDF
@@ -280,7 +280,7 @@
 2080	Owahan {0} maca teks sing ditulis owahan {1}. Tampa uga owahan {1}, utawa ora usah nyertakake owahan {0}.
 2081	Saben dokumen mbutuhake jalur dhewe.
 2082	Saben aturan transformasi mbutuhake ID dhewe sing dawane paling akeh {0} aksara, angka, tandha hubung utawa garis ngisor.
-2083	Ora ana aturan sing ID-ne {0}
+2083	Ora ana aturan sing duwe ID {0}
 2084	Ekspresi reguler ing aturan “{0}” ora valid ing cedhak karakter {1}.
 2085	Aturan “{0}” mung ditrapake ing sumber daya sing didhaptar nanging daptare kosong.
 2086	Aturan transformasi mbutuhake jeneng sing dawane paling akeh {0} karakter.

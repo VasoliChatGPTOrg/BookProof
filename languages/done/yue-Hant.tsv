@@ -13,7 +13,7 @@ AutomationText.CssRuleOperationsExample	font-weight: bold; remove margin; rename
 AutomationText.CssRuleSelector	選擇器
 AutomationText.CssRulesDryRunSummary	建議改動：{0}。揀中嘅元素：{1}。有改動嘅文件：{2}。畀樣式表蓋過嘅改動：{3}。
 AutomationText.CssRulesHelp	規則會跟列出嘅次序執行。每條規則都會改修訂版內容文件入面，佢個選擇器揀中嘅元素嘅 style 屬性；唔會改樣式表，亦唔會載入或者執行任何嘢。試行唔會改任何嘢；「套用」會將接受咗嘅改動一次過寫入，用「復原」就可以還原。原版永遠唔會改。
-AutomationText.CssRulesInlineStylesRefused	使用緊嘅驗證設定檔唔准用行內樣式，所以「套用」唔會獲准；請先喺驗證設定檔准許行內樣式。
+AutomationText.CssRulesInlineStylesRefused	使用緊嘅驗證設定檔唔准用行內樣式，所以會套用唔到；請先喺驗證設定檔准許行內樣式。
 AutomationText.CssSourceStyleAttribute	style 屬性
 AutomationText.CssValueNone	冇宣告
 AutomationText.HtmlChangeAccepted	已接受 · {0}. {1} · {2} · {3}：{4} → {5}
@@ -58,18 +58,18 @@ AutomationText.TransformChanges	建議改動
 AutomationText.TransformCompareAfter	套用接受咗嘅改動之後嘅原始碼
 AutomationText.TransformCompareBefore	之前嘅原始碼
 AutomationText.TransformCompareChange	{2} 入面規則「{1}」嘅第 {0} 項改動{3}。
-AutomationText.TransformCompareDerived	{2} 入面規則「{1}」嘅第 {0} 項改動{3}。佢讀嘅文字係由改動 {4} 寫入嘅，所以要同佢哋一齊先可以接受，並且會喺佢哋原本文字嘅位置顯示。
+AutomationText.TransformCompareDerived	{2} 入面規則「{1}」嘅第 {0} 項改動{3}。佢讀嘅文字係由改動 {4} 寫入嘅，所以要同佢哋一齊先可以接受，而且會喺佢哋原本文字嘅位置顯示。
 AutomationText.TransformCompareNone	揀選一項改動，比對佢之前同之後嘅原始碼。
 AutomationText.TransformCompareSource	原本嘅原始碼
 AutomationText.TransformDryRun	試行
 AutomationText.TransformDryRunNote	{0} {1}
-AutomationText.TransformDryRunRefused	試行唔獲接受：{0}
+AutomationText.TransformDryRunRefused	試行做唔到：{0}
 AutomationText.TransformDryRunRequired	試行一次，列出規則會做嘅改動。喺你套用之前，乜都唔會改。
 AutomationText.TransformDryRunRunning	喺修訂版嘅複本上面執行緊規則…
 AutomationText.TransformDryRunSelectedOnly	淨係執行咗「{0}」；「套用」只會寫入呢條規則入面接受咗嘅改動。
 AutomationText.TransformDryRunSelectedRule	試行揀選咗嘅規則
 AutomationText.TransformDryRunStale	試行之後規則改過。再執行一次，先會列出呢啲規則嘅改動。
-AutomationText.TransformDryRunSummary	建議改動：{0}。符合項目：{1}。有改動嘅文件：{2}。略過嘅空白符合項目：{3}。
+AutomationText.TransformDryRunSummary	建議改動：{0}。符合項目：{1}。有改動嘅文件：{2}。略過咗冇內容嘅符合項目：{3}。
 AutomationText.TransformLineBreakMarker	↵
 AutomationText.TransformReject	拒絕
 AutomationText.TransformRejectAll	全部拒絕
@@ -88,7 +88,7 @@ AutomationText.TransformRuleNone	仲未有規則。加入一條規則就可以�
 AutomationText.TransformRulePattern	搵
 AutomationText.TransformRuleRegex	正規表達式
 AutomationText.TransformRuleRemove	移除規則
-AutomationText.TransformRuleReplacement	取代做
+AutomationText.TransformRuleReplacement	換做
 AutomationText.TransformRuleRow	{0}. {1}
 AutomationText.TransformRuleRowFound	{0} · 改動：{1}，符合項目：{2}
 AutomationText.TransformRuleRowOff	{0}（已關閉）
@@ -117,7 +117,7 @@ AutomationText.HeuristicFindingSeparator	；
 AutomationText.HeuristicRuleFound	{0}：{1}
 AutomationText.HeuristicsHelp	建議點樣修補修訂版每份內容文件入面嘅 OCR 文字。每條規則預設都係熄咗，要你開先會用，而且有證據支持先會建議改動。註釋、連結同有意義嘅空白標記都會留低。預覽讀嘅係修訂版同佢有效草稿嘅複本。睇清楚每項建議同佢嘅證據，再將接受咗嘅一次過套用，用「復原」就可以還原。原版永遠唔會改。
 AutomationText.NormalizationAsciiFolding	ASCII 串法（會失真）
-AutomationText.NormalizationAsciiHelp	將有附加符號嘅字母用 ASCII 串出嚟，例如 đ 變 dj、ß 變 ss。每項改動都會流失資訊，並且附有警告；冇 ASCII 串法嘅字詞，例如西里爾字母嘅字詞，會照原樣留低。
+AutomationText.NormalizationAsciiHelp	將有附加符號嘅字母用 ASCII 串出嚟，例如 đ 變 dj、ß 變 ss。每項改動都會流失資訊，亦會附有警告；冇 ASCII 串法嘅字詞，例如西里爾字母嘅字詞，會照原樣留低。
 AutomationText.NormalizationChangeWarned	{0} ⚠
 AutomationText.NormalizationCyrillicToLatin	塞爾維亞文西里爾字母轉拉丁字母
 AutomationText.NormalizationHelp	將修訂版每份內容文件嘅作者文字正規化，永遠唔會郁標記、屬性、註解、程式碼或者地址。預覽讀嘅係修訂版同佢有效草稿嘅複本；睇清楚每項改動，再將接受咗嘅一次過套用，用「復原」就可以還原。原版永遠唔會改。
@@ -149,7 +149,7 @@ AutomationText.StructureMatchNote	符合項目 {0}：{1}，喺 {2} 第 {3} 行�
 AutomationText.StructureMatchRow	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 AutomationText.StructurePreviewRequired	要先預覽，先睇到呢啲設定符合啲乜。預覽唔會改任何嘢。
 AutomationText.StructurePreviewStale	預覽之後設定改過。再預覽一次，先會睇到呢啲設定符合啲乜。
-AutomationText.StructureReviewHelp	預覽列印輸出會喺修訂版閱讀次序入面每份文件嘅邊度，搵到章節開頭、換頁、閱讀起點、第一張圖片同目錄項目。預覽讀嘅係修訂版同佢有效草稿嘅複本，並且列出每個符合項目嘅文件、行、欄同元素。書入面乜都唔會改：「儲存設定」會將呢啲設定一次過存入列印設定檔，用檢閱器嘅「復原」就可以還原。原版永遠唔會改。
+AutomationText.StructureReviewHelp	預覽列印輸出會喺修訂版閱讀次序入面每份文件嘅邊度，搵到章節開頭、換頁、閱讀起點、第一張圖片同目錄項目。預覽讀嘅係修訂版同佢有效草稿嘅複本，再列出每個符合項目嘅文件、行、欄同元素。書入面乜都唔會改：「儲存設定」會將呢啲設定一次過存入列印設定檔，用檢閱器嘅「復原」就可以還原。原版永遠唔會改。
 AutomationText.StructureReviewTitle	結構偵測
 AutomationText.StructureRoleChapter	章節開頭（{0}）
 AutomationText.StructureRoleLevel	目錄第 {0} 層
@@ -232,7 +232,7 @@ BlockEditingErrors.ChoosePasteMode	揀純文字、支援嘅格式，或者配合
 BlockEditingErrors.ClipboardContainsInvalidCharacters	剪貼簿嘅文字有 XHTML 存唔到嘅字元。
 BlockEditingErrors.ClipboardContentTooLarge	剪貼簿內容超過貼上上限。請貼細啲嘅範圍。
 BlockEditingErrors.ClipboardHasNoSupportedText	剪貼簿冇支援嘅文字可以貼上。
-BlockEditingErrors.ClipboardMarkupTooDeep	剪貼簿嘅標記巢狀得太深。請改為貼上純文字。
+BlockEditingErrors.ClipboardMarkupTooDeep	剪貼簿嘅標記巢狀層數太多。請改做貼上純文字。
 BlockEditingErrors.DesignBlockRangeUnavailable	揀選咗嘅呢啲區塊一齊編輯嘅話，會冇咗佢哋嘅結構或者身分。
 BlockEditingErrors.DesignParagraphBreakUnavailable	呢個選取範圍喺「設計」入面拆唔到，亦加唔到換行。
 BlockEditingErrors.DesignParagraphMergeUnavailable	呢啲區塊合併嘅話，會冇咗佢哋嘅結構或者屬性。
@@ -270,7 +270,7 @@ BookModelErrors.AnXMLTagIsIncomplete	有個 XML 標籤唔完整。
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	喺揀選咗嘅原始碼行入面揀一欄。
 BookModelErrors.ChooseALineWithinTheCurrentSource	喺目前嘅原始碼入面揀一行。
 BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	揀一個 EPUB、HTML 或者 XHTML 檔案。
-BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	為審閱咗嘅複本揀一個 .epub 儲存位置。
+BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	幫審閱咗嘅複本揀一個 .epub 儲存位置。
 BookModelErrors.CssSyntaxRule	CSS 語法
 BookModelErrors.DocumentExceedsThe64MiBLimit	文件超過 64 MiB 上限。
 BookModelErrors.DuplicateEPUBResource	EPUB 資源重複：{0}
@@ -290,9 +290,9 @@ BookModelErrors.LineColumn	第 {0} 行，第 {1} 欄：{2}
 BookModelErrors.Message	{0}：{1}
 BookModelErrors.MissingSpineDocument	閱讀次序缺少文件：{0}
 BookModelErrors.OnlyHTMLXHTMLContentDocumentsCanBeEdited	只可以編輯 HTML/XHTML 內容文件。
-BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan	喺呢度只可以開啟指去呢本已載入嘅書入面資源嘅參照。
-BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded	參照目標唔係呢本已載入嘅書入面嘅資源：{0}
-BookModelErrors.ResourceCannotBeRegistered	呢個資源登記唔到入修訂版 EPUB 嘅檔案清單。
+BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan	參照要指住已載入嘅呢本書入面嘅資源，先可以喺呢度開啟。
+BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded	參照目標唔係已載入嘅呢本書入面嘅資源：{0}
+BookModelErrors.ResourceCannotBeRegistered	呢個資源喺修訂版 EPUB 嘅檔案清單登記唔到。
 BookModelErrors.ResourceContentMustBeInitialized	資源內容要先初始化。
 BookModelErrors.ResourceManifestConflict	檔案清單入面，呢個資源嘅登記有衝突。編輯之前請先喺「程式碼」解決。
 BookModelErrors.ResourceNoLongerExists	資源已經唔存在：{0}
@@ -300,7 +300,7 @@ BookModelErrors.ResourcePathEscapesTheBook	資源路徑走出咗本書嘅範圍�
 BookModelErrors.SelectAnHTMLXHTMLContentDocument	揀選一份 HTML/XHTML 內容文件。
 BookModelErrors.TheFragmentIDIsAmbiguousInTheCurrentTarget	片段 ID 喺目前目標嘅原始碼入面有歧義：{0}
 BookModelErrors.TheFragmentIDIsMissingInTheCurrentTarget	目前目標嘅原始碼入面搵唔到片段 ID：{0}
-BookModelErrors.ThisResourceIsReadOnly	呢個資源係唯讀：{0}
+BookModelErrors.ThisResourceIsReadOnly	呢個資源係唯讀嘅：{0}
 BookModelErrors.UnknownDeclaredEncoding	原始碼宣告嘅編碼係「{0}」，BookProof 讀唔到。請將檔案儲存做 UTF-8，或者宣告支援嘅編碼。乜都冇匯入。
 BookModelErrors.UseAnExplicitLocalReferenceWithoutLeadingOrTrailing	用明確嘅本機參照，前後唔好有空白字元。
 BookModelErrors.XhtmlRootRule	XHTML 根元素
@@ -450,7 +450,7 @@ ControlsText.OptimizationAffectedFiles	受影響嘅檔案
 ControlsText.AccessibilityError	錯誤
 ControlsText.AccessibilityWarning	警告
 ControlsText.FontSlantItalic	斜體
-ControlsText.PasteWithOptions	貼上兼揀選項
+ControlsText.PasteWithOptions	揀選項貼上
 ControlsText.Original	原版
 ControlsText.Revision	修訂版
 ControlsText.Draft	草稿
@@ -494,7 +494,7 @@ ControlsText.Contents	目錄
 ControlsText.NoBookSelected	未揀選書本
 ControlsText.FitWidth	配合闊度
 ControlsText.TypographyApplied	修訂版草稿套用咗嘅更正：{0}。
-ControlsText.TypographyContextChanged	更正開住嗰陣，原始碼、選取範圍或者設定檔改過。你較新嘅編輯留低咗。
+ControlsText.TypographyContextChanged	更正開住嗰陣，原始碼、選取範圍或者設定檔改過。你之後做嘅編輯都留低咗。
 ControlsText.SelectMatchingDocumentObject	喺文件入面揀選對應嘅物件。
 ControlsText.OptimizationCurrentHtml	目前嘅 XHTML
 ControlsText.CommandStateOn	開啟
@@ -506,7 +506,7 @@ DictionaryUiText.DictionaryClickLabel	撳一下就查
 DictionaryUiText.DictionaryLanguage	字典語言
 DictionaryUiText.DictionaryLanguageAutomatic	自動
 DictionaryUiText.DictionaryLookupCommandTitle	喺字典查字詞
-DictionaryUiText.DictionaryLookupHelp	喺為嗰種語言匯入咗嘅字典入面查字詞。淨係會讀嗰啲檔案；要你撳「喺 Wiktionary 開啟」，字詞先會傳去 wiktionary.org。字典冇嘅字詞唔代表寫錯。你加入嘅字典會設做「語言」欄位嗰種語言。
+DictionaryUiText.DictionaryLookupHelp	喺嗰種語言已匯入嘅字典入面查字詞。淨係會讀嗰啲檔案；要你撳「喺 Wiktionary 開啟」，字詞先會傳去 wiktionary.org。字典冇嘅字詞唔代表寫錯。你加入嘅字典會設做「語言」欄位嗰種語言。
 DictionaryUiText.DictionaryLookupWord	字詞
 DictionaryUiText.DictionaryLookupFind	查
 DictionaryUiText.DictionaryLookupResults	條目
@@ -516,21 +516,21 @@ DictionaryUiText.DictionaryLookupRemove	移除字典
 DictionaryUiText.DictionaryLookupFound	搵到「{1}」嘅條目：{0}。
 DictionaryUiText.DictionaryLookupNotFound	呢種語言已匯入嘅字典都冇「{0}」。呢個唔代表寫錯。
 DictionaryUiText.DictionaryLookupIncomplete	有字典查唔到，所以結果唔完整。
-DictionaryUiText.DictionaryLookupNoDictionary	未為呢種語言（{0}）匯入字典。加入 StarDict 字典就可以查字詞。
+DictionaryUiText.DictionaryLookupNoDictionary	呢種語言（{0}）仲未匯入字典。加入 StarDict 字典就可以查字詞。
 DictionaryUiText.DictionaryLookupNoLanguage	未設定語言
 DictionaryUiText.DictionaryLookupNoWord	打一個字詞，或者開啟查字典之前將游標擺喺字詞入面。
 DictionaryUiText.DictionaryLookupMatchRow	{0} — {1}（{2}）\n{3}
 DictionaryUiText.DictionaryLookupMatchExact	完全一樣
 DictionaryUiText.DictionaryLookupMatchCase	大細楷唔同
 DictionaryUiText.DictionaryLookupMatchForm	詞形變化
-DictionaryUiText.DictionaryLookupMatchScript	其他文字
+DictionaryUiText.DictionaryLookupMatchScript	另一種字母
 DictionaryUiText.DictionaryLookupDictionaryRow	{0} · {1} · 詞目：{2}
 DictionaryUiText.DictionaryLookupUnavailableRow	{0} — 讀唔到：{1}
 DictionaryUiText.DictionaryLookupAdded	加入咗字典「{0}」（詞目：{1}）。
 DictionaryUiText.DictionaryLookupRemoved	由字典列表移除咗 {0}；佢嘅檔案冇郁過。
 DictionaryUiText.DictionaryLookupSourceChanged	揀選咗嘅字典改過。睇下更新咗嘅列表，再試一次。
 DictionaryUiText.DictionaryLookupNotSaved	字典列表儲存唔到。
-DictionaryUiText.DictionaryLookupImportTitle	匯入 StarDict 字典 (.ifo)
+DictionaryUiText.DictionaryLookupImportTitle	匯入 StarDict 字典（.ifo）
 DictionaryUiText.DictionaryLookupRefused	字典加入唔到：{0}
 DictionaryUiText.DictionaryLookupOnline	喺 Wiktionary 開啟
 DictionaryUiText.DictionaryLookupOnlineHelp	喺瀏覽器開啟呢個字詞喺 wiktionary.org 嘅頁面。撳咗呢個按鈕，字詞先會傳出去。
@@ -557,7 +557,7 @@ DocumentNavigationErrors.RenderedSearchSource	搜尋呈現文字
 DocumentNavigationErrors.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex	取代唔可以拆開一個 Unicode 純量。請調整正規表達式，令佢符合完整嘅字元。
 DocumentNavigationErrors.ReplacementIsAvailableOnlyForEditableRevisionContent	只可以取代可以編輯嘅修訂版內容。
 DocumentNavigationErrors.SelectARevisionSearchResultFirst	先揀選一個修訂版嘅搜尋結果。
-DocumentNavigationErrors.TheRenderedTextRangeIsNotSafelyMappedRun	呈現文字嘅範圍未能安全對應。請再搵一次。
+DocumentNavigationErrors.TheRenderedTextRangeIsNotSafelyMappedRun	呈現文字嘅範圍對應得唔夠可靠。請再搵一次。
 DocumentNavigationErrors.TheRevisionChangedPreviewReplacementAgain	修訂版改過。請再預覽取代。
 DocumentNavigationErrors.TheSourceChangedNothingWasReplacedPreviewAgain	原始碼改過。乜都冇取代；請再預覽：{0}
 DocumentNavigationErrors.TheSourceChangedSinceSearchRunFindAgain	搜尋之後原始碼改過。請再搵一次：{0}
@@ -602,7 +602,7 @@ DocumentSurfacesText.ReadOnlyInvalidSource	唯讀 · 無效原始碼
 DocumentSurfacesText.BookFontChoice	{0} — 喺呢本書入面
 DocumentSurfacesText.GenericFontChoice	{0} — 通用 CSS 字型系列
 DocumentSurfacesText.MissingFontChoice	{0} — 未安裝
-DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	淨係用喺使用緊嘅書本來源。檢視像素控制嘅係閱讀尺寸，唔係印刷頁碼或者匯出嘅 CSS。
+DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	淨係對使用緊嘅書本來源有效。檢視像素控制嘅係閱讀尺寸，唔係印刷頁碼或者匯出嘅 CSS。
 DocumentSurfacesText.ApplyView	套用檢視
 DocumentSurfacesText.BookFont	書本字型
 DocumentSurfacesText.BookTypography	EPUB 字體排印
@@ -613,9 +613,9 @@ DocumentSurfacesText.CodeAndSplitPreferences2	「程式碼」同「分割」偏�
 DocumentSurfacesText.CodeBesideDesign	「程式碼」喺「設計」旁邊
 DocumentSurfacesText.CodeFontSize	程式碼字型大小
 DocumentSurfacesText.CodeFontSizeActiveResource	程式碼字型大小 · 使用緊嘅資源
-DocumentSurfacesText.CodeScaleMultipliesDocumentZoom	程式碼比例 (%) · 會乘埋文件縮放
+DocumentSurfacesText.CodeScaleMultipliesDocumentZoom	程式碼比例（%）· 會乘埋文件縮放
 DocumentSurfacesText.CodeScalePercent	程式碼比例百分比
-DocumentSurfacesText.ColorCssValue	CSS 顏色 (#RRGGBB)
+DocumentSurfacesText.ColorCssValue	CSS 顏色（#RRGGBB）
 DocumentSurfacesText.DocumentViewPreferences2	文件檢視偏好設定
 DocumentSurfacesText.EachMarginMustBeAtMost30OfIts	每個邊界最多只可以係紙張對應尺寸嘅 30%。
 DocumentSurfacesText.EnableXMLCSSFolding	啟用 XML/CSS 摺疊
@@ -626,7 +626,7 @@ DocumentSurfacesText.IndentationColumnsTabShiftTabEditTheDraft	縮排欄數 · T
 DocumentSurfacesText.Justify	左右對齊
 DocumentSurfacesText.MonospaceFontFamily	等寬
 DocumentSurfacesText.NeutralProofingTypography	中性校對
-DocumentSurfacesText.OptionalLineMapForThisResourceClickOrUse	呢個資源嘅行圖，可用可唔用。撳一下或者用方向鍵就可以喺原始碼行之間移動，唔會改文字。
+DocumentSurfacesText.OptionalLineMapForThisResourceClickOrUse	呢個資源嘅行圖，可以開或者唔開。撳一下或者用方向鍵就可以喺原始碼行之間移動，唔會改文字。
 DocumentSurfacesText.PaperHeight	紙張高度
 DocumentSurfacesText.PaperWidth	紙張闊度
 DocumentSurfacesText.ProofingTypography	字體排印
@@ -641,7 +641,7 @@ DocumentSurfacesText.ReadingSans	無襯線
 DocumentSurfacesText.ReadingSepia	泛黃
 DocumentSurfacesText.ReadingSerif	襯線
 DocumentSurfacesText.ReadingSettings	閱讀設定
-DocumentSurfacesText.ReadingZoomPercent	閱讀縮放 (%)
+DocumentSurfacesText.ReadingZoomPercent	閱讀縮放（%）
 DocumentSurfacesText.ReflowPaperToPaneWidth	紙張跟窗格闊度重排
 DocumentSurfacesText.ReflowWrapsTextWithinThePaneFixedPaperWidth	重排會令文字喺窗格入面自動換行。固定紙張闊度就可以橫向捲動。「程式碼」同 PDF 會保留自己嘅版面配置。
 DocumentSurfacesText.ResetPaperAndZoom	重設紙張同縮放
@@ -654,9 +654,9 @@ DocumentSurfacesText.ShowSourceOverviewLineMap	顯示原始碼概覽（行圖）
 DocumentSurfacesText.SplitLayout	分割配置
 DocumentSurfacesText.SplitLayoutActiveBookSource	分割配置 · 使用緊嘅書本來源
 DocumentSurfacesText.TopMargin	上邊界
-DocumentSurfacesText.UniformTypographyColumnWidth	文字最大闊度 (px)
+DocumentSurfacesText.UniformTypographyColumnWidth	文字最大闊度（px）
 DocumentSurfacesText.UniformTypographyHelp	兩個「設計」窗格都用同一款字型、縮放同欄闊。點線邊界代表冇配對嘅內容。空位會對齊下一個可靠嘅相符位置。書本樣式同 PDF 會保留自己嘅設定。
-DocumentSurfacesText.UniformTypographyPointSize	字型大小 (pt)
+DocumentSurfacesText.UniformTypographyPointSize	字型大小（pt）
 DocumentSurfacesText.UniformTypographySettings	統一字體排印設定
 DocumentSurfacesText.Units	單位
 DocumentSurfacesText.UseSpacesWhenIndenting	縮排用空格
@@ -692,7 +692,7 @@ DocumentSurfacesText.ChangeNavigationTruncated	{0}：選取範圍超出咗呢段
 DocumentSurfacesText.CopySelectedText	複製揀選咗嘅文字
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	文件喺另一個檢視改過；編輯之前請重新開啟呢個段落。
 DocumentSurfacesText.LastValidDesignPreview	{0} · 預覽顯示緊上次有效嘅 XHTML。執好原始碼錯誤，就可以繼續喺「設計」編輯。
-DocumentSurfacesText.ReadOnlyOriginalSelectTextToCopy	唯讀原版 · {0}。揀選文字，再用 {1} 或者操作功能表複製。書本內容喺呢度編輯唔到。
+DocumentSurfacesText.ReadOnlyOriginalSelectTextToCopy	唯讀原版 · {0}。揀選文字，再用 {1} 或者快顯選單複製。書本內容喺呢度編輯唔到。
 DocumentSurfacesText.SelectParagraph	揀選段落
 DocumentSurfacesText.ActiveDocumentHelpPrefix	使用緊嘅文件。 
 DocumentSurfacesText.BookTabIdentity	{0} · {1}
@@ -839,7 +839,7 @@ EditWorkspaceText.RibbonFindInstances	搵使用位置
 EditWorkspaceText.RibbonDefinitions	定義
 EditWorkspaceText.RibbonMergeSimilar	合併相似樣式
 EditWorkspaceText.RibbonReplace	取代
-EditWorkspaceText.RibbonRemoveUnused	移除冇用嘅
+EditWorkspaceText.RibbonRemoveUnused	移除冇用到嘅
 EditWorkspaceText.RibbonStyleUsage	樣式用量
 EditWorkspaceText.RibbonOptimization	最佳化
 EditWorkspaceText.RibbonLibrary	樣式庫
@@ -858,7 +858,7 @@ EditWorkspaceText.RibbonAutoIncrement	自動遞增
 EditWorkspaceText.RibbonUsePdfPage	用 PDF 頁碼…
 EditWorkspaceText.RibbonLinks	連結
 EditWorkspaceText.RibbonStyleActions	樣式動作
-EditWorkspaceText.StyleInventoryCommandTitle	類別清點
+EditWorkspaceText.StyleInventoryCommandTitle	類別一覽
 EpubNavigationErrors.AFileWithThatNameExists	本書已經有 {0}。
 EpubNavigationErrors.ANewDocumentMustBeXhtml	新文件要用 .xhtml 副檔名。
 EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	NCX 一定要有導覽圖，先可以由佢連去參考書目嘅章節。
@@ -915,7 +915,7 @@ EpubStructureErrors.ManifestNavigationRepeated	只可以有一個項目做導覽
 EpubStructureErrors.MetadataEntryCannotBeEdited	{0} 冇單一嘅值可以編輯；佢會照原樣留低。
 EpubStructureErrors.MetadataValueCannotBeEmpty	{0} 唔可以空白；BookProof 會留低現有嘅中繼資料，唔會移除。
 EpubStructureErrors.MetadataValueHasCharactersXmlCannotHold	{0} 有 XML 存唔到嘅字元。
-EpubStructureErrors.OnlyBinaryImagesAndFontsCanBeReplaced	只可以取代 PNG、JPEG、GIF 同 WebP 圖片，以及 TrueType、OpenType、WOFF 同 WOFF2 字型；{0} 係 {1}。
+EpubStructureErrors.OnlyBinaryImagesAndFontsCanBeReplaced	只可以取代 PNG、JPEG、GIF 同 WebP 圖片，同埋 TrueType、OpenType、WOFF 同 WOFF2 字型；{0} 係 {1}。
 EpubStructureErrors.StructureElementMissing	檔案 {0} 冇 ID 係「{1}」嘅元素。
 EpubStructureErrors.StructureFileMissing	書入面冇檔案 {0}。
 EpubStructureErrors.StructureFileNotInManifest	檔案清單冇列出呢個檔案。
@@ -957,7 +957,7 @@ EpubStructureText.DocumentTitle	標題
 EpubStructureText.DocumentsMerged	將 {0} 嘅內容加咗去 {1} 結尾，所有指住佢嘅連結都會跟住改。用「復原」就可以再分開佢哋。
 EpubStructureText.EditTableOfContents	編輯目錄
 EpubStructureText.FileName	檔案名稱
-EpubStructureText.FileNameExplanation	用字母、數字、連字號、底線同點。改咗名嘅檔案會留喺原本嘅資料夾，並且保留副檔名，所有指住佢嘅連結都會同一時間更新。
+EpubStructureText.FileNameExplanation	用字母、數字、連字號、底線同點。改咗名嘅檔案會留喺原本嘅資料夾，亦會保留副檔名，所有指住佢嘅連結都會同一時間更新。
 EpubStructureText.ImportCoverImage	匯入圖片檔案…
 EpubStructureText.IndentContentsEntry	增加縮排
 EpubStructureText.ManifestHelp	編輯 ID、媒體類型同特性。改咗嘅 ID 會喺閱讀次序同其他套件參照一齊取代；想改 href 就幫資源改名。
@@ -971,7 +971,7 @@ EpubStructureText.MetadataAuthor	作者
 EpubStructureText.MetadataExplanation	改咗嘅值會一次過寫入套件，用「復原」就可以還原。其他所有中繼資料元素、屬性同補充資料都會留低，乜都唔會移除。
 EpubStructureText.MetadataIdentifier	識別碼
 EpubStructureText.MetadataKeptUnchanged	照原樣留低：{0}
-EpubStructureText.MetadataLanguage	語言 (BCP 47)
+EpubStructureText.MetadataLanguage	語言（BCP 47）
 EpubStructureText.MetadataTitle	標題
 EpubStructureText.MoveBlocksToNextDocument	搬去下一份文件
 EpubStructureText.MoveBlocksToPreviousDocument	搬去上一份文件
@@ -981,7 +981,7 @@ EpubStructureText.MoveTheSelectedBlocksToTheNextDocument	將揀選咗嘅區塊�
 EpubStructureText.MoveTheSelectedBlocksToThePreviousDocument	將揀選咗嘅區塊搬去上一份文件
 EpubStructureText.OtherMetadata	其他中繼資料
 EpubStructureText.OutdentContentsEntry	減少縮排
-EpubStructureText.PageListHelp	每列寫一個印刷頁碼，唔會重複，並且跟閱讀次序連去佢嘅頁碼標記。目錄同閱讀次序都唔會改。
+EpubStructureText.PageListHelp	每列寫一個印刷頁碼，唔會重複，而且跟閱讀次序連去佢嘅頁碼標記。目錄同閱讀次序都唔會改。
 EpubStructureText.PageListLabel	頁碼
 EpubStructureText.PageListSummary	{0} 頁；{1} 頁有問題。
 EpubStructureText.PageListTarget	頁碼標記連結
@@ -1025,7 +1025,7 @@ EpubStructureText.StructureUses	用咗 {0}（{1}）
 EpubStructureText.TableOfContents	目錄
 EpubStructureText.TableOfContentsExplanation	每個項目都連去閱讀次序入面嘅文件或者佢嘅標題。項目最多只可以比前面嘅項目深一層；閱讀次序喺上一個項目之前嘅，會有標記。淨係會重寫 toc 列表，而且一次過做，用「復原」就可以還原。
 EpubStructureText.TocDeepestLevel	包括標題
-EpubStructureText.TocGenerationHelp	項目會跟閱讀次序由標題產生，並且喺目錄編輯器開啟畀你睇清楚。現有項目嘅標示同有效嘅手動項目都會留低；喺你套用之前，乜都唔會寫入。
+EpubStructureText.TocGenerationHelp	項目會跟閱讀次序由標題產生，再喺目錄編輯器開啟畀你睇清楚。現有項目嘅標示同有效嘅手動項目都會留低；喺你套用之前，乜都唔會寫入。
 EpubStructureText.TocHeadingLevels	標題 1 到 {0}
 EpubStructureText.UseAsCover	用嚟做封面
 EpubStructureText.BreadcrumbSeparator	›
@@ -1051,8 +1051,8 @@ EpubStructureText.TableOfContentsCouldNotBeChanged	目錄改唔到：{0}
 EpubStructureText.TableOfContentsUnchanged	目錄冇改過。
 EpubStructureText.TocHeadingsSkipped	{0} 略過咗冇 ID 嘅標題：{1}
 EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\n已提交 {5:N0} 位元組\n\n{6}
-EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced	只可以取代 PNG、JPEG、GIF 同 WebP 圖片，以及 TrueType、OpenType、WOFF 同 WOFF2 字型。
-EpubStructureText.OriginalResourcesAreReadOnly	原版資源係唯讀。
+EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced	只可以取代 PNG、JPEG、GIF 同 WebP 圖片，同埋 TrueType、OpenType、WOFF 同 WOFF2 字型。
+EpubStructureText.OriginalResourcesAreReadOnly	原版資源係唯讀嘅。
 EpubStructureText.ReplaceResourceTitle	取代 {0}
 EpubStructureText.ReplacementKeepsThePathReferencesAndManifestEntry	「取代」會保留呢個路徑、佢嘅參照同檔案清單項目；「復原」會還原之前嘅位元組。
 EpubStructureText.ResourceCouldNotBeReplaced	取代唔到資源：{0}
@@ -1073,7 +1073,7 @@ EpubStructureText.FileRenamed	將 {0} 改名做 {1}，所有指住佢嘅連結�
 EpubStructureText.NewDocumentTitle	新文件
 EpubStructureText.SectionBreakHeading	喺游標位置分割 {0}，變做新文件
 EpubStructureText.SectionBreakInserted	分割咗 {0}；餘下嘅內容喺 {1} 繼續，喺閱讀次序排喺佢後面，指住搬咗嘅 ID 嘅連結亦會跟住改。
-EpubStructureText.SectionBreakTargetChanged	幫新文件改名嗰陣，原始碼或者游標改過；乜都冇分割。
+EpubStructureText.SectionBreakTargetChanged	幫新文件起名嗰陣，原始碼或者游標改過；乜都冇分割。
 EpubStructureText.ReplaceTheSelectedImageOrFont	取代揀選咗嘅圖片或者字型
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	開啟一個 EPUB 修訂版，先可以編輯佢嘅套件中繼資料。
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	編輯中繼資料之前，要先套用或者捨棄套件文件嘅草稿。
@@ -1141,7 +1141,7 @@ FindingsText.SearchProblems	搜尋問題
 FindingsText.SearchProblemsHelp	用檢查結果文字、規則、嚴重程度、分類、狀態或者原始碼位置篩選表格。
 FindingsText.SuggestionLabel	建議
 FindingsText.SuggestionsFilter	建議
-FindingsText.ValidationActivationHelp	{0}。啟動佢就會驗證已提交嘅內容，並且開啟「驗證」。未套用嘅草稿會留低，但係唔包括喺呢次檢查入面。
+FindingsText.ValidationActivationHelp	{0}。啟動佢就會驗證已提交嘅內容，再開啟「驗證」。未套用嘅草稿會留低，但係唔包括喺呢次檢查入面。
 FindingsText.ValidationBookWideLocation	{0} · 全書嘅檢查結果
 FindingsText.ValidationCommittedDetail	{0} · 專案版本 {1} · {2} 個錯誤 · {3} 個警告
 FindingsText.ValidationCounts	{0} 個錯誤 · {1} 個警告
@@ -1171,7 +1171,7 @@ FindingsText.ValidationRule	規則：{0}
 FindingsText.ValidationStale	驗證已過時
 FindingsText.ValidationStaleSuffix	 · 結果過時；請執行「驗證」
 FindingsText.ValidationStaleSummary	結果過時 · 請執行「驗證」
-FindingsText.VerifiedGeneratedStylesHelp	准許 BookProof 產生而且冇改過嘅具名樣式同直接格式樣式表嘅類別。佢哋嘅宣告一定要用呢個設定檔准許嘅 CSS 特性。淨係有類別前綴唔等於獲准。
+FindingsText.VerifiedGeneratedStylesHelp	准許 BookProof 產生而且冇改過嘅具名樣式同直接格式樣式表嘅類別。佢哋嘅宣告一定要用呢個設定檔准許嘅 CSS 特性。淨係有類別前綴唔等於准許咗。
 FindingsText.WarningLabel	警告
 FindingsText.WarningsFilter	警告
 FindingsText.AccessibilityFindingsStale	審核之後本書改過；請再執行一次。
@@ -1269,7 +1269,7 @@ FormattingText.BookPaletteSlate	石板
 FormattingText.BookStyleTargetChanged	樣式對話框開住嗰陣，本書或者佢嘅草稿改過。請重新開啟對話框，睇清楚目前嘅樣式。
 FormattingText.BrowseForThemes	瀏覽主題…
 FormattingText.ChangeLanguage	更改…
-FormattingText.CharacterChoice	{0}   {1} ({2})
+FormattingText.CharacterChoice	{0}   {1}（{2}）
 FormattingText.CharacterFormattingApplied	將字型套用咗去修訂版揀選咗嘅文字。
 FormattingText.CharacterFormattingCouldNotBeApplied	字型套用唔到：{0}
 FormattingText.CharacterInserted	插入咗字元
@@ -1302,14 +1302,14 @@ FormattingText.DirectParagraphFormattingApplied	將直接格式套用咗去揀�
 FormattingText.DirectParagraphFormattingHelp	揀選咗 {0} 個段落。淨係會改剔選咗嘅特性。冇剔選嘅特性同共用嘅具名樣式會保留現有嘅值。有需要嘅地方，輸入 CSS 長度要連埋單位。
 FormattingText.DirectParagraphTargetChanged	對話框開住嗰陣，選取嘅段落或者佢哋嘅原始碼改過。請為目前嘅選取範圍重新開啟段落格式。
 FormattingText.DuplicateNamedStyleAction	建立 {0} 嘅複本…
-FormattingText.EmDashChoice	長破折號 (—)
-FormattingText.EnDashChoice	短破折號 (–)
+FormattingText.EmDashChoice	長破折號（—）
+FormattingText.EnDashChoice	短破折號（–）
 FormattingText.EnglishQuotes	英文彎引號
 FormattingText.ExistingStylesKeepTheirSemanticTagCreateANew	現有樣式會保留佢哋嘅語意標籤。想揀第二個標籤，就建立新樣式。
 FormattingText.FontFamily	字型系列
-FormattingText.FontSizeWithUnits	大小 (em, pt, px, %)
+FormattingText.FontSizeWithUnits	大小（em, pt, px, %）
 FormattingText.GalleryHoverHint	指住就預覽 · 撳一下就套用
-FormattingText.GuillemetQuotes	書名號式引號 («»)
+FormattingText.GuillemetQuotes	書名號式引號（«»）
 FormattingText.Heading	標題
 FormattingText.Highlight	螢光標示
 FormattingText.HighlightBlue	藍色
@@ -1337,7 +1337,7 @@ FormattingText.MixedFormattingValues	混合
 FormattingText.MixedStylePropertyValues	{0} — 混合：{1}
 FormattingText.ModifyNamedStyleAction	修改 {0}…
 FormattingText.ModifyStyle2	修改樣式
-FormattingText.NamedStyleDeleted	刪除咗冇用嘅具名樣式。可以復原。
+FormattingText.NamedStyleDeleted	刪除咗冇用到嘅具名樣式。可以復原。
 FormattingText.NamedStyleUpdatedFromSelection	跟選取範圍更新咗 {0}。獨立嘅局部格式留低咗。可以復原。
 FormattingText.NoNamedClassSuffix	 · 冇具名類別
 FormattingText.NoParagraphSelected	未揀選段落。
@@ -1345,10 +1345,10 @@ FormattingText.NoUnusedStyles	本書嘅使用者樣式全部都有用到。
 FormattingText.NonbreakingWords	要連埋嘅字詞，用逗號分開
 FormattingText.NormalizationCompose	NFC · 組合字元
 FormattingText.NormalizationDecompose	NFD · 分解字元
-FormattingText.NormalizeDiacritics	將分解咗嘅附加符號正規化 (NFC)
+FormattingText.NormalizeDiacritics	將分解咗嘅附加符號正規化（NFC）
 FormattingText.NormalizeWhitespaceIncludeNonbreaking	包括不換行空格
 FormattingText.NormalizeWhitespaceKeepNonbreaking	保留不換行空格
-FormattingText.OcrSubstitutionHelp	可以加入純文字替換，每行一條：old => new。規則會順次序執行，並且完全區分大細楷。附加符號正規化永遠唔會估缺少嘅重音。
+FormattingText.OcrSubstitutionHelp	可以加入純文字替換，每行一條：old => new。規則會順次序執行，而且完全區分大細楷。附加符號正規化永遠唔會估缺少嘅重音。
 FormattingText.OcrSubstitutions	OCR 純文字替換
 FormattingText.OptimizationAfter	之後
 FormattingText.OptimizationApplied	將樣式最佳化套用咗去 {0} 個檔案。可以復原。
@@ -1361,10 +1361,10 @@ FormattingText.OptimizationMode	最佳化模式
 FormattingText.OptimizationPreparing	準備緊樣式最佳化預覽…
 FormattingText.OptimizationPreviewExplanation	睇清楚建議嘅原始碼改動。「取消」唔會改修訂版。「套用」會一次過提交；「復原」會還原之前嘅修訂版。
 FormattingText.OptimizationRefactor	重構建議
-FormattingText.OptimizationRefactorApproval	揀選一個重複嘅段落模式，並且批准佢嘅新樣式名稱。預覽會顯示佢共用嘅 CSS 同確實嘅 XHTML 改動。匯入嘅 CSS 唔會郁。套用會建立一次可以還原嘅操作。
+FormattingText.OptimizationRefactorApproval	揀選一個重複嘅段落模式，再批准佢嘅新樣式名稱。預覽會顯示佢共用嘅 CSS 同確實嘅 XHTML 改動。匯入嘅 CSS 唔會郁。套用會建立一次可以還原嘅操作。
 FormattingText.OptimizationScope	範圍
 FormattingText.OptimizationStyleName	批准咗嘅樣式名稱
-FormattingText.OptimizationSummary	移除咗嘅特性：{0} · 移除咗嘅 span：{1} · 合併咗嘅 span：{2} · 移除咗嘅冇用規則：{3} · 整合咗嘅模式：{4} · 略過：{5}
+FormattingText.OptimizationSummary	移除咗嘅特性：{0} · 移除咗嘅 span：{1} · 合併咗嘅 span：{2} · 移除咗嘅未用規則：{3} · 整合咗嘅模式：{4} · 略過：{5}
 FormattingText.PageBreakInserted	揀選咗嘅段落而家喺分頁嘅閱讀器會由新一頁開始；用「復原」就可以移除換頁。
 FormattingText.ParagraphAlignmentApplied	用可以重用嘅 CSS 類別對齊咗揀選咗嘅段落 · 用「復原」就可以還原
 FormattingText.ParagraphChangeCouldNotBeApplied	段落改動套用唔到：{0}
@@ -1382,11 +1382,11 @@ FormattingText.QuotationMarksInserted	插入咗引號。
 FormattingText.QuoteConvention	引號慣例
 FormattingText.QuoteEnglishDouble	英文雙引號
 FormattingText.QuoteEnglishSingle	英文單引號
-FormattingText.QuoteGuillemets	書名號式引號 («»)
+FormattingText.QuoteGuillemets	書名號式引號（«»）
 FormattingText.QuoteLowHighCentral	下上式（中歐）
 FormattingText.QuoteLowHighSerbian	下上式（塞爾維亞文、德文）
-FormattingText.QuoteReversedGuillemets	反向書名號式 (»«)
-FormattingText.QuoteSingleGuillemets	單書名號式 (‹›)
+FormattingText.QuoteReversedGuillemets	反向書名號式（»«）
+FormattingText.QuoteSingleGuillemets	單書名號式（‹›）
 FormattingText.QuoteStraightDouble	直雙引號
 FormattingText.QuoteStraightSingle	直單引號
 FormattingText.QuotesFromLanguage	跟語言慣例
@@ -1410,7 +1410,7 @@ FormattingText.RibbonMergeSimilarStyles	合併相似樣式
 FormattingText.RibbonMoreStyles	更多樣式
 FormattingText.RibbonMoreThemes	更多書本設計
 FormattingText.RibbonRed	紅色
-FormattingText.RibbonRemoveUnusedStyles	移除冇用嘅樣式
+FormattingText.RibbonRemoveUnusedStyles	移除冇用到嘅樣式
 FormattingText.RibbonReplaceStyle	取代樣式
 FormattingText.RightIndent	右縮排
 FormattingText.SaveDesignAsTheme	將目前設計儲存做主題…
@@ -1444,10 +1444,10 @@ FormattingText.StyleInventoryGoToUse	去第一個使用位置
 FormattingText.StyleInventoryHelp	書入面每個類別：由邊度嚟、邊啲規則提到佢、用咗幾多次，同埋喺第一個使用位置有乜效果。
 FormattingText.StyleInventoryModify	修改定義…
 FormattingText.StyleInventoryNoRules	本書冇樣式表定義呢個類別。
-FormattingText.StyleInventoryNoStyle	樣式目錄冇呢個類別嘅樣式，所以要喺佢嘅樣式表編輯。
+FormattingText.StyleInventoryNoStyle	樣式清單冇呢個類別嘅樣式，所以要喺佢嘅樣式表編輯。
 FormattingText.StyleInventoryNoUse	冇元素用呢個類別，所以冇效果可以顯示。
 FormattingText.StyleInventoryOpenRule	開啟規則
-FormattingText.StyleInventoryOpened	由類別清點開啟咗 {0}。
+FormattingText.StyleInventoryOpened	由類別一覽開啟咗 {0}。
 FormattingText.StyleInventoryPlaceChanged	{0} 有錯誤，或者讀咗類別之後改過，所以乜都冇開啟。
 FormattingText.StyleInventoryProperty	{0} · {1} · {2} · {3}:{4}
 FormattingText.StyleInventoryReading	讀緊本書嘅類別…
@@ -1459,9 +1459,9 @@ FormattingText.StyleLibraryExportAction	匯出
 FormattingText.StyleLibraryExportHelp	剔選咗嘅定義會連埋選擇器、單位同 CSS 值，寫入一個有版本嘅樣式庫，畀其他書匯入。本書唔會改。
 FormattingText.StyleLibraryExported	匯出咗 {0} 個樣式定義去 {1}。
 FormattingText.StyleMergeAction	合併
-FormattingText.StyleMergeHelp	用同一個標籤同一樣特性嘅樣式，一開始已經剔選。標題、引文同其他角色會分開，除非你剔選佢哋。
+FormattingText.StyleMergeHelp	標籤同特性都一樣嘅樣式，一開始已經剔選。標題、引文同其他角色會分開，除非你剔選佢哋。
 FormattingText.StyleMergeMembers	要合併入去嘅樣式
-FormattingText.StyleMergeSummary	{0} 個參照會搬去留低嘅樣式；{1} 個定義會離開樣式目錄。
+FormattingText.StyleMergeSummary	{0} 個參照會搬去留低嘅樣式；{1} 個定義會離開樣式清單。
 FormattingText.StyleMergeSurvivor	留低嘅樣式
 FormattingText.StyleName	名稱
 FormattingText.StyleNotUsedYet	呢本書仲未用過。
@@ -1516,7 +1516,7 @@ FormattingText.UnicodeSection	章節符號
 FormattingText.UnicodeTrademark	商標符號
 FormattingText.UnusedStyleRow	{0}（{1}）
 FormattingText.UnusedStylesHelp	本書嘅 XHTML、行內 SVG 同嵌入樣式表都冇參照呢啲使用者樣式。淨係會移除剔選咗嘅樣式，而且一次過做，用「復原」就可以還原。
-FormattingText.UnusedStylesRemoved	移除咗 {0} 個冇用嘅樣式；用「復原」就可以還原。
+FormattingText.UnusedStylesRemoved	移除咗 {0} 個冇用到嘅樣式；用「復原」就可以還原。
 FormattingText.UnusedStylesUncertain	{0} 入面嘅參照讀唔到，可能仲用緊呢啲樣式。除非你剔選佢哋，否則會留低。
 FormattingText.UpdateEveryParagraphUsingThisStyleExportUsesA	更新所有用呢個樣式嘅段落。匯出會用可以重用嘅 CSS 類別。
 FormattingText.UpdateNamedStyle	更新具名樣式
@@ -1528,7 +1528,7 @@ FormattingText.BookColorHeading	標題
 FormattingText.BookColorInvalid	為每個角色輸入六位嘅十六進位顏色。
 FormattingText.BookColorLink	連結
 FormattingText.BookColorPaper	頁面背景
-FormattingText.BookColorText	內文文字
+FormattingText.BookColorText	內文
 FormattingText.BookColorsApplied	套用咗書本顏色 {0}；之後套用設計都會保留佢哋。
 FormattingText.BookDesignExported	將設計 {0} 匯出咗去 {1}。
 FormattingText.BookDesignImportCollision	已經有「{0}」呢個名，所以設計會匯入做「{1}」。
@@ -1549,7 +1549,7 @@ FormattingText.BookUsesDesignColors	移除咗本書自己嘅調色盤；顏色�
 FormattingText.CustomBookPalette	自訂調色盤
 FormattingText.DeleteBookTheme	刪除已儲存嘅主題
 FormattingText.DesignFont	內文字型
-FormattingText.DesignInheritedValue	內文文字：{0}
+FormattingText.DesignInheritedValue	內文：{0}
 FormattingText.DesignPageLayout	頁面配置
 FormattingText.DesignPaper	紙張顏色
 FormattingText.DesignRoles	設計嘅部分
@@ -1579,8 +1579,8 @@ FormattingText.BuiltinBookThemesAreReadOnly	內置書本主題唔可以刪除或
 FormattingText.ChooseBookDesignDestination	為書本設計揀一個 .bpdesign 儲存位置。
 FormattingText.ClassicBookTheme	經典
 FormattingText.DamagedBookDesignOrigin	原本設計嘅記錄 {0} 損壞咗。
-FormattingText.DamagedBookPalettes	調色盤目錄 {0} 損壞咗。
-FormattingText.DamagedBookThemes	已儲存書本主題嘅目錄損壞咗：{0}。
+FormattingText.DamagedBookPalettes	調色盤清單 {0} 損壞咗。
+FormattingText.DamagedBookThemes	已儲存書本主題嘅清單損壞咗：{0}。
 FormattingText.InvalidBookTheme	書本主題要有有效嘅身分、最少一個樣式，同埋最多 {0} 個字元嘅名稱。
 FormattingText.InvalidBookThemeStyles	書本主題有無效或者重複嘅具名樣式定義。
 FormattingText.LiteraryBookTheme	文學
@@ -1611,7 +1611,7 @@ FormattingText.StyleUpdateCascadeConflict	{1} 入面嘅 {0} 有更強嘅作者�
 FormattingText.StyleUpdateChooseOfferedProperties	淨係可以揀局部格式預覽提供嘅特性。
 FormattingText.StyleUpdateRequiresMatchingParagraphs	更新具名樣式之前，請揀選全部都用緊佢嘅段落。
 FormattingText.BookClassStylesCannotBeRenamed	{0} 係本書自己樣式表嘅類別；請改為喺原始碼幫類別改名。
-FormattingText.OnlyUnusedUserStylesCanBeDeleted	只可以刪除喺 BookProof 建立而且冇用嘅樣式。想分開管理匯入嘅樣式，就建立佢嘅複本。
+FormattingText.OnlyUnusedUserStylesCanBeDeleted	只可以刪除喺 BookProof 建立而且冇用到嘅樣式。想分開管理匯入嘅樣式，就建立佢嘅複本。
 FormattingText.StyleIsStillUsed	書入面仲用緊呢個樣式。刪除之前，請先將嗰啲段落套用第二個樣式。
 FormattingText.StyleUsageCannotBeVerified	指令碼或者讀唔到嘅 XML 可能參照緊呢個樣式，所以核實唔到佢嘅用量。
 FormattingText.CssPropertyComputed	{0}：{1}
@@ -1633,7 +1633,7 @@ FormattingText.RibbonCustomizeColors	自訂顏色
 FormattingText.RibbonUseDesignColors	用設計嘅顏色
 FormattingText.RibbonConfusableCharacters	易混淆字元
 FormattingText.RibbonCyrillicLatin	西里爾 → 拉丁
-FormattingText.RibbonDehyphenate	移除斷字
+FormattingText.RibbonDehyphenate	駁返斷字
 FormattingText.RibbonLatinCyrillic	拉丁 → 西里爾
 FormattingText.RibbonLigatures	連體字
 FormattingText.RibbonQuotes	引號
@@ -1655,7 +1655,7 @@ FormattingText.OptimizationSuggestionCount	{0} 個符合嘅段落
 FormattingText.OptimizationSuggestedName	最佳化樣式
 FormattingText.OptimizationNoSafePatterns	呢個範圍冇重複嘅段落模式可以安全升格。
 FormattingText.OptimizationChooseScope	揀有效嘅最佳化範圍同模式。
-FormattingText.OptimizationApproveName	揀選一個提供咗嘅模式，並且批准佢嘅新樣式名稱。
+FormattingText.OptimizationApproveName	揀選一個提供咗嘅模式，再批准佢嘅新樣式名稱。
 FormattingText.SelectTextInOneElementForQuotationMarks	揀選同一個元素入面嘅文字，或者將游標擺喺內文，先可以加入引號。
 FormattingText.HeadingLevel	標題 {0}
 FormattingText.RibbonCustom	自訂
@@ -1677,7 +1677,7 @@ ModuleText.CommandsLackHandlers	指令冇處理常式：{0}
 ModuleText.DuplicateCommand	指令重複：{0}
 ModuleText.PendingCommandPlacementsAreStale	待加入嘅指令位置已經實作，或者已經冇再用：{0}
 ModuleText.ContentCommandIdRequired	內容指令一定要有識別碼。
-ModuleText.ContentCommandDefinitionRequired	內容指令「{0}」喺指令目錄一定要有定義。
+ModuleText.ContentCommandDefinitionRequired	內容指令「{0}」喺指令清單一定要有定義。
 ModuleText.ContentCommandScopeInvalid	內容指令「{0}」一定要宣告支援嘅來源功能。
 ModuleText.ContentCommandRequiredHandlerMissing	內容指令「{0}」缺少必要來源功能嘅處理常式。
 ModuleText.CommandPrefixesOverlap	指令前綴「{0}」同「{1}」重疊。
@@ -1717,9 +1717,9 @@ NavigationText.PreviewReplace	預覽取代
 NavigationText.PreviewReplaceAll	預覽全部取代
 NavigationText.PreviousResult	上一個結果
 NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	「原始碼」會搜尋標籤、屬性同原始碼嘅確實字元。「呈現文字」會搜尋睇得到嘅校對文字，唔包括隱藏文字、標籤、指令碼同頁碼／參照標示；去到原始碼嗰陣，範圍可能包括中間嘅標記。
-NavigationText.RegularExpressionDotNet	正規表達式 (.NET)
+NavigationText.RegularExpressionDotNet	正規表達式（.NET）
 NavigationText.Replace	取代…
-NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	取代內容係純文字。唔支援正規表達式嘅擷取／上下文替換。取代呈現文字會保留行內結構，並且將插入嘅文字逸出；原始碼就一定要保持係有效嘅 XHTML。
+NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	取代內容係純文字。唔支援正規表達式嘅擷取／上下文替換。取代呈現文字會保留行內結構，亦會將插入嘅文字逸出；原始碼就一定要保持係有效嘅 XHTML。
 NavigationText.ReplacementTools	取代工具
 NavigationText.RevisionSource	修訂版原始碼
 NavigationText.SearchActions	動作
@@ -1800,10 +1800,10 @@ NavigationText.EnterRunsTheSelectedCommandEscCloses	Enter 執行揀選咗嘅指�
 NavigationText.MatchingCommands	符合嘅指令
 NavigationText.NoMatchingCommands	冇符合嘅指令
 NavigationText.SearchByCommandPanelOrStyle	按指令、面板或者樣式搜尋…
-NavigationText.SearchCategories	搜尋類別
+NavigationText.SearchCategories	搜尋分類
 NavigationText.SearchCommands2	搜尋指令
 NavigationText.SearchEverywhere	周圍搵
-NavigationText.SearchEverywhereHint	Enter 會開啟揀咗嘅結果 · 類別列可以收窄結果 · Esc 關閉
+NavigationText.SearchEverywhereHint	Enter 會開啟揀咗嘅結果 · 分類列可以收窄結果 · Esc 關閉
 NavigationText.SearchEverywhereNoResults	冇符合嘅結果
 NavigationText.SearchEverywherePrompt	搜尋文字、指令、標題、檔案同改動…
 NavigationText.SearchEverywhereResults	搜尋結果
@@ -1816,7 +1816,7 @@ NavigationText.EPUBPResolving	{0} · 搵緊 EPUB 頁碼
 NavigationText.EPUBPositionUnavailableInvalidCode	用唔到 EPUB 位置 · 程式碼無效
 NavigationText.EPUBPositionUnknown	EPUB 位置未知
 NavigationText.InvalidCodeDesignPositionDetail	呢個位置講嘅係「設計」最後一次有效嘅預覽；佢嘅程式碼草稿無效。
-NavigationText.ManualPhysicalPageDetail	揀咗嘅 PDF 實體頁：第 {0} 頁，共 {1} 頁；喺手動模式可以獨立唔跟住郁。
+NavigationText.ManualPhysicalPageDetail	揀咗嘅 PDF 實體頁：第 {0} 頁，共 {1} 頁；喺手動模式佢可以獨立，唔跟住郁。
 NavigationText.MissingOriginalPrintedPage	冇原版 EPUB 標記對應呢個實體頁。
 NavigationText.MissingPrintedPageAtPosition	呢個位置冇 EPUB 印刷頁碼標記。
 NavigationText.NoBookPosition	冇書入面嘅位置。
@@ -1890,7 +1890,7 @@ PdfEvidenceText.EnterPercentagesOfTheScannedPageMeasuredFromIts	輸入掃描頁�
 PdfEvidenceText.PDFReferenceRegion	PDF 參照區域
 PdfEvidenceText.ReferenceRectanglePDFPage	參照矩形 · PDF 第 {0} 頁
 PdfEvidenceText.RegionHeight	高度
-PdfEvidenceText.RegionPercentLabel	{0} (%)
+PdfEvidenceText.RegionPercentLabel	{0}（%）
 PdfEvidenceText.RegionPercentOfImage	{0}，PDF 圖片嘅百分比
 PdfEvidenceText.RegionWidth	闊度
 PdfEvidenceText.RegionX	X
@@ -1921,7 +1921,7 @@ PdfEvidenceText.CreatePdfVerificationHelp	明確記錄你已經親手將呢項�
 PdfEvidenceText.FitPage	整頁顯示
 PdfEvidenceText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded	設定咗人手 PDF 參照矩形 · 冇記錄審閱核實
 PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage	記錄咗改動 {0} 嘅人手 PDF 核實 · PDF 實體第 {1} 頁
-PdfEvidenceText.NoPdfRegionHelp	冇有座標嘅參照區域。
+PdfEvidenceText.NoPdfRegionHelp	未設定有座標嘅參照區域。
 PdfEvidenceText.OpenAPDFFirst	先開啟一個 PDF。
 PdfEvidenceText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged	PDF 夜間顏色 · 淨係影響顯示 · 原本嘅 PDF 冇改過
 PdfEvidenceText.PDFOriginalColorsRestoredOriginalPDFUnchanged	還原咗 PDF 原本顏色 · 原本嘅 PDF 冇改過
@@ -1938,7 +1938,7 @@ PdfEvidenceText.PdfOriginalColors	掃描圖原本顏色
 PdfEvidenceText.PdfLabelEvidenceHelp	 虛線矩形標出顯示緊嘅參照標示喺邊度讀到。
 PdfEvidenceText.PdfRegionHelp	人手設定嘅參照矩形。咁做唔會將任何改動標做已核實。
 PdfEvidenceText.PdfTextUnreadable	PDF 文字層讀唔到；掃描圖淨係會跟校準咗嘅頁碼標記同步。
-PdfEvidenceText.ReadOnlyPdfPageHelp	PDF 唯讀頁第 {0} 頁。 
+PdfEvidenceText.ReadOnlyPdfPageHelp	PDF 第 {0} 頁，唯讀。 
 PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect	PDF 改咗，或者矩形無效。請再揀選參照區域。
 PdfEvidenceText.VerifyAgainstPdfCaption	對照 PDF 核實揀選咗嘅改動
 PdfEvidenceText.ExplicitAnchorsSelectARowToAdjustOrRemove	直接設定嘅錨點：{0}。揀選一列嚟調整或者移除。
@@ -1958,7 +1958,7 @@ PdfEvidenceText.PdfAnchorSetHelp	將揀選咗嘅 EPUB 標記連去目前嘅 PDF 
 PdfEvidenceText.PdfMappingBasedOnAnchor	根據 EPUB 第 {0} 頁 · {1} → PDF {2}。
 PdfEvidenceText.PdfMappingExplicit	直接校準嘅錨點。
 PdfEvidenceText.PdfMappingNeedsCalibration	→ 要校準
-PdfEvidenceText.PdfMappingNumeric	同校準錨點嘅頁碼數字差距。
+PdfEvidenceText.PdfMappingNumeric	按頁碼數字同校準錨點嘅差距計。
 PdfEvidenceText.PdfMappingOffset	數字 EPUB 頁碼 + 後備偏移量 {0:+0;-0;0}。
 PdfEvidenceText.PdfMappingOrdinal	由校準錨點開始跟標記次序數落去；印刷頁碼唔係數字。
 PdfEvidenceText.PdfMappingOutOfRange	 · 超出載入咗嘅 PDF
@@ -1999,7 +1999,7 @@ PdfEvidenceText.ToggleManualVerificationOfSelectedChangeAgainstPDF	開關揀選�
 PdfEvidenceText.TogglePDFNightColorsDisplayOnly	開關 PDF 夜間顏色（淨係影響顯示）
 PdfEvidenceText.WaitForTheSelectedPDFPageToRenderSuccessfully	等揀選咗嘅 PDF 頁成功呈現。
 PdfEvidenceText.RibbonRemoveScannedPdf	移除掃描 PDF
-PreparationText.AutomationMoveStageRefused	階段「{0}」嘅搬動喺 {1} 畀拒絕；請檢查佢嘅選擇器同位置。
+PreparationText.AutomationMoveStageRefused	{1} 唔接受階段「{0}」嘅搬動；請檢查佢嘅選擇器同位置。
 PreparationText.AutomationPlanHasTooManyStages	一個自動化計劃最多可以有 {0} 個階段。
 PreparationText.AutomationStageScopeIsNoDocument	階段「{0}」限定用喺「{1}」，但嗰個唔係本書嘅內容文件。
 PreparationText.ChooseAutomationPlanDestination	為自動化計劃揀一個 .bpautomation 檔案。
@@ -2066,8 +2066,8 @@ PreparationText.HeuristicReplaceSceneBreak	取代場景分隔 {0}
 PreparationText.HeuristicSceneReplacementInvalid	場景分隔嘅取代內容最多可以有 {0} 個字元，而且唔可以有控制字元。
 PreparationText.HtmlMoveRefused	搬動寫入唔到：有文件拒絕，或者根本冇嘢要搬。
 PreparationText.HtmlRuleChangeBreaksLink	改動 {0} 會攞走「{1}」，但 {2} 入面有連結指住佢。先改個連結，或者唔好做呢項改動。
-PreparationText.HtmlRuleChangeNeedsEarlierChange	改動 {0} 改嘅元素，係改動 {1} 先改過嘅；請埋改動 {1} 都接受。
-PreparationText.HtmlRuleOperationNotValid	規則「{0}」冇可以執行嘅操作。請寫元素名稱，或者寫「rename to NAME」、「wrap in NAME」、「unwrap」、「remove」、「set NAME=VALUE」或者「unset NAME」；指令碼、事件處理常式、嵌入內容同遠端參照都會畀拒絕。
+PreparationText.HtmlRuleChangeNeedsEarlierChange	改動 {0} 改嘅元素，係改動 {1} 先改過嘅；請連改動 {1} 都接受埋。
+PreparationText.HtmlRuleOperationNotValid	規則「{0}」冇可以執行嘅操作。請寫元素名稱，或者寫「rename to NAME」、「wrap in NAME」、「unwrap」、「remove」、「set NAME=VALUE」或者「unset NAME」；指令碼、事件處理常式、嵌入內容同遠端參照一律唔接受。
 PreparationText.HtmlRuleResultNotWellFormed	接受咗嘅改動會令 {0} 格式唔正確：{1}
 PreparationText.HtmlTransformNavigationCannotBeRead	導覽資源 {0} 讀唔到。執好佢，先好套用 HTML 規則。
 PreparationText.HtmlTransformNavigationDocumentReadOnly	元素轉換唔可以改導覽文件 {0}。
@@ -2077,7 +2077,7 @@ PreparationText.TheAutomationPlanFileMustUseADifferentPath	自動化計劃要儲
 PreparationText.TheTransformRulesFileCannotBeRead	呢個檔案唔係 BookProof 轉換規則檔案。
 PreparationText.TheTransformRulesFileIsTooLarge	轉換規則檔案多過 {0} 個字元。
 PreparationText.TheTransformRulesFileMustUseADifferentPath	規則要儲存去另一個檔案，唔可以係開咗嘅書或者來源。
-PreparationText.TransformChangeNeedsEarlierChange	改動 {0} 讀嘅文字，係改動 {1} 寫入嘅。請埋改動 {1} 都接受，或者唔好做改動 {0}。
+PreparationText.TransformChangeNeedsEarlierChange	改動 {0} 讀嘅文字，係改動 {1} 寫入嘅。請連改動 {1} 都接受埋，或者唔好做改動 {0}。
 PreparationText.TransformDocumentPathRepeated	每份文件都要有自己嘅路徑。
 PreparationText.TransformRuleIdNotValid	每條轉換規則都要有自己嘅 ID，最多 {0} 個字母、數字、連字號或者底線。
 PreparationText.TransformRuleIdUnknown	冇規則嘅 ID 係 {0}
@@ -2149,8 +2149,8 @@ PrintModelText.PrintPdfFontNotEmbedded	字型 {0} 冇嵌入檔案；檢視程式
 PrintModelText.PrintPdfFonts	檔案入面嘅字型：{0}，嵌入咗 {1}，用子集嘅 {2}：{3}。
 PrintModelText.PrintPdfHeadingsSkipLevels	加咗標籤嘅檔案入面，跳咗層嘅標題：{0}。
 PrintModelText.PrintPdfImageBelowResolution	第 {0} 頁有張圖片會用 {1} ppi 列印（{2} × {3} px，印做 {4} × {5} mm），低過設定檔寫明嘅 {6} ppi：書入面張圖片像素太少。
-PrintModelText.PrintPdfImages	檔案入面擺放圖片嘅位置：{0}；最低解像度係 {1} ppi；顯示尺寸細過像素嘅圖片會重新取樣做 {2}。
-PrintModelText.PrintPdfImagesKeptAsTheyAre	唔會重新取樣：跟返書入面嘅原樣
+PrintModelText.PrintPdfImages	檔案入面擺放圖片嘅位置：{0}；最低解像度係 {1} ppi；顯示尺寸細過像素嘅圖片，重新取樣做：{2}。
+PrintModelText.PrintPdfImagesKeptAsTheyAre	冇，跟返書入面嘅原樣
 PrintModelText.PrintPdfMissingDisplayedTitle	佢冇要求檢視程式顯示標題。
 PrintModelText.PrintPdfMissingEmbeddedFonts	唔係所有字型都嵌入咗。
 PrintModelText.PrintPdfMissingLanguage	佢冇寫語言。
@@ -2160,7 +2160,7 @@ PrintModelText.PrintPdfMissingStructureTree	佢冇結構樹。
 PrintModelText.PrintPdfMissingXmp	佢冇 XMP 中繼資料。
 PrintModelText.PrintPdfNoBleedBox	設定檔寫明 {0} mm 出血，但檔案冇出血框：頁面去到裁切線就完。
 PrintModelText.PrintPdfNoBox	冇
-PrintModelText.PrintPdfNoClaim	冇符合任何標準嘅聲明
+PrintModelText.PrintPdfNoClaim	冇符合任何標準
 PrintModelText.PrintPdfNotTagged	設定檔要求加標籤嘅 PDF，但檔案冇結構樹。
 PrintModelText.PrintPdfPageBoxes	檔案入面嘅頁數：{0}；媒體框 {1}，裁切框 {2}，出血框 {3}。
 PrintModelText.PrintPdfPageSizeDiffers	檔案第 {0} 頁係 {1}；設定檔寫明 {2} × {3} mm。
@@ -2211,21 +2211,21 @@ PrintSetupText.PaperCatalogAliases	又叫 {0}。
 PrintSetupText.PaperCatalogLimits	自訂尺寸嘅每邊可以係 {0:0.###} 到 {1:0.###} {2} 長。
 PrintSetupText.PaperCatalogNoMatch	冇紙張尺寸符合「{0}」。可以喺下面輸入佢嘅尺寸。
 PrintSetupText.PaperCatalogSearch	搜尋 A5、JIS、ANSI、信封、尺寸…
-PrintSetupText.PaperCatalogTitle	{0} · 目錄表
+PrintSetupText.PaperCatalogTitle	{0} · 尺寸清單
 PrintSetupText.PaperCustomName	自訂 {0}
-PrintSetupText.PaperFamilyArchitectural	建築圖紙 (ARCH)
+PrintSetupText.PaperFamilyArchitectural	建築圖紙（ARCH）
 PrintSetupText.PaperFamilyBookTrim	書本裁切尺寸
-PrintSetupText.PaperFamilyCanadian	加拿大 (CAN/CGSB)
+PrintSetupText.PaperFamilyCanadian	加拿大（CAN/CGSB）
 PrintSetupText.PaperFamilyCard	卡片
-PrintSetupText.PaperFamilyChinese	中國 (GB/T 148)
+PrintSetupText.PaperFamilyChinese	中國（GB/T 148）
 PrintSetupText.PaperFamilyEnvelope	信封（C 系列、DL）
 PrintSetupText.PaperFamilyIsoA	ISO A 系列
 PrintSetupText.PaperFamilyIsoB	ISO B 系列
-PrintSetupText.PaperFamilyIsoUntrimmed	ISO 未裁切紙 (RA, SRA)
+PrintSetupText.PaperFamilyIsoUntrimmed	ISO 未裁切紙（RA, SRA）
 PrintSetupText.PaperFamilyJisB	日本（JIS B 系列）
 PrintSetupText.PaperFamilyNorthAmerican	北美
 PrintSetupText.PaperFamilyPhoto	相片
-PrintSetupText.PaperFamilySwedish	瑞典 (SIS)
+PrintSetupText.PaperFamilySwedish	瑞典（SIS）
 PrintSetupText.PaperListed	{0} · {1} · {2}
 PrintSetupText.PaperListedFavorite	★ {0}
 PrintSetupText.PaperMarkConvention	行內慣例
@@ -2388,7 +2388,7 @@ PrintSetupText.PrintCommandFontSize	列印字型大小
 PrintSetupText.PrintCommandFooter	頁尾
 PrintSetupText.PrintCommandFootnotes	列印註腳
 PrintSetupText.PrintCommandGutter	裝訂邊
-PrintSetupText.PrintCommandHeader	書眉
+PrintSetupText.PrintCommandHeader	頁首
 PrintSetupText.PrintCommandHeuristics	推測處理
 PrintSetupText.PrintCommandHeuristicsEnable	啟用推測處理
 PrintSetupText.PrintCommandHyphenation	斷字
@@ -2462,7 +2462,7 @@ PrintSetupText.PrintLabelCompareChanges	比對改動
 PrintSetupText.PrintLabelContents	目錄
 PrintSetupText.PrintLabelCover	封面
 PrintSetupText.PrintLabelCssRules	CSS
-PrintSetupText.PrintLabelDehyphenate	移除斷字
+PrintSetupText.PrintLabelDehyphenate	駁返斷字
 PrintSetupText.PrintLabelDetectChapters	章
 PrintSetupText.PrintLabelDetectHeadings	標題
 PrintSetupText.PrintLabelFirstLineIndent	縮排
@@ -2484,7 +2484,7 @@ PrintSetupText.PrintLabelPageOffsets	偏移
 PrintSetupText.PrintLabelPaper	尺寸
 PrintSetupText.PrintLabelPunctuation	標點
 PrintSetupText.PrintLabelRunningTemplates	範本
-PrintSetupText.PrintLabelSections	節
+PrintSetupText.PrintLabelSections	分節
 PrintSetupText.PrintLabelSheetOrientation	方向
 PrintSetupText.PrintLabelSourceStyles	來源樣式
 PrintSetupText.PrintLabelTextRules	文字
@@ -2541,7 +2541,7 @@ PrintSetupText.PrintPreflightSaveDiagnostics	儲存診斷…
 PrintSetupText.PrintPreflightSaveReport	儲存報告…
 PrintSetupText.PrintPreflightSheetRange	寫入嘅印張：{0}（{1} 張，共 {2} 張）。
 PrintSetupText.PrintPreflightSummary	設定檔 {0}：{1} 頁，印喺 {2} 張印張上（{3} 個印張面）。
-PrintSetupText.PrintPreflightTitle	列印印前檢查
+PrintSetupText.PrintPreflightTitle	印前檢查
 PrintSetupText.PrintPreflightWarning	警告：{0}
 PrintSetupText.PrintPreviewActualSizeNote	實際大小要螢幕報啱自己嘅像素密度先準。
 PrintSetupText.PrintPreviewBack	背面
@@ -2585,11 +2585,11 @@ PrintSetupText.PrintSettingBlankLine	喺段落之間插入空白行
 PrintSetupText.PrintSettingBlankLineSize	空白行高度
 PrintSetupText.PrintSettingBlankParas	移除多餘嘅空白段落
 PrintSetupText.PrintSettingBleed	出血
-PrintSetupText.PrintSettingBreakXpath	喺前面插入換頁 (XPath)
+PrintSetupText.PrintSettingBreakXpath	喺前面插入換頁（XPath）
 PrintSetupText.PrintSettingBrowseFile	瀏覽…
 PrintSetupText.PrintSettingBrowseFileNamed	為 {0} 揀一個檔案
 PrintSetupText.PrintSettingChapterMark	章分隔方式
-PrintSetupText.PrintSettingChapterXpath	偵測章 (XPath)
+PrintSetupText.PrintSettingChapterXpath	偵測章（XPath）
 PrintSetupText.PrintSettingColumnGap	欄距
 PrintSetupText.PrintSettingColumns	分欄
 PrintSetupText.PrintSettingComputedBlankLine	列印輸出：段落之間有 {0} em 嘅空白行
@@ -2626,7 +2626,7 @@ PrintSetupText.PrintSettingEmbedFamily	嵌入指定嘅字型系列
 PrintSetupText.PrintSettingEmbedFamilyHelp	嵌入要睇字型嘅授權准唔准。
 PrintSetupText.PrintSettingEncoding	來源字元編碼
 PrintSetupText.PrintSettingEncodingHelp	匯入來源嗰陣用；開咗嘅 EPUB 嘅文字唔會再解碼。
-PrintSetupText.PrintSettingEntityIndent	將實體縮排換做 CSS
+PrintSetupText.PrintSettingEntityIndent	將字元實體縮排換做 CSS
 PrintSetupText.PrintSettingExactLine	固定行高（0 = 自動）
 PrintSetupText.PrintSettingExpandCss	喺中間輸出展開 CSS 簡寫
 PrintSetupText.PrintSettingExtraCss	額外 CSS（列印專用）
@@ -2666,7 +2666,7 @@ PrintSetupText.PrintSettingHyphenation	按語言斷字
 PrintSetupText.PrintSettingImposition	拼版
 PrintSetupText.PrintSettingIndent	首行縮排
 PrintSetupText.PrintSettingIndexTitle	索引標題
-PrintSetupText.PrintSettingIndexTitleHelp	列印索引如果喺書入面冇自己嘅索引章節，擺喺最後一份文件後面嗰陣，就會用呢個標題。喺本書索引章節入面嘅索引，會保留嗰個章節嘅標題。唔設定嘅話，標題就係輸出語言入面「索引」嗰個詞。留空就唔會列印標題。
+PrintSetupText.PrintSettingIndexTitleHelp	如果本書冇自己嘅索引章節，列印索引會擺喺最後一份文件後面，用呢個標題。如果本書有索引章節，就會保留嗰個章節嘅標題。唔設定嘅話，標題就係輸出語言入面「索引」嗰個詞。留空就唔會列印標題。
 PrintSetupText.PrintSettingInheritedBookCss	{0}，來自本書嘅 CSS
 PrintSetupText.PrintSettingInheritedDefault	預設 {0}
 PrintSetupText.PrintSettingInheritedDevice	{0}，來自輸出裝置
@@ -2677,7 +2677,7 @@ PrintSetupText.PrintSettingKeepLigatures	保留 Unicode 連字
 PrintSetupText.PrintSettingKeepNext	標題同下一段一齊
 PrintSetupText.PrintSettingKeepTogether	段落唔好分開
 PrintSetupText.PrintSettingLeading	行距
-PrintSetupText.PrintSettingLinearizeTables	將排版用表格拉直
+PrintSetupText.PrintSettingLinearizeTables	將排版用表格線性化
 PrintSetupText.PrintSettingLinearizeTablesHelp	除非你特登揀，否則資料表格唔會拆平。
 PrintSetupText.PrintSettingLongWords	拆開長字
 PrintSetupText.PrintSettingMargin	邊界預設組合
@@ -2740,7 +2740,7 @@ PrintSetupText.PrintSettingPreferSourceCoverHelp	開咗嘅話，淨係本書冇�
 PrintSetupText.PrintSettingPreserveSize	保留來源字型大小
 PrintSetupText.PrintSettingPrintIndex	產生列印索引
 PrintSetupText.PrintSettingProfileSize	用輸出裝置嘅尺寸
-PrintSetupText.PrintSettingProfileSizeHelp	適合畀裝置睇嘅 PDF，唔係用嚟印落紙。
+PrintSetupText.PrintSettingProfileSizeHelp	適合喺裝置睇嘅 PDF，唔係用嚟印落紙。
 PrintSetupText.PrintSettingPunctuation	標點
 PrintSetupText.PrintSettingRange	頁面範圍
 PrintSetupText.PrintSettingRangeCustom	自訂頁面範圍
@@ -2768,7 +2768,7 @@ PrintSetupText.PrintSettingSourceParagraphRule	p 嘅規則
 PrintSetupText.PrintSettingSourceStyleRule	html 或者 body 嘅規則
 PrintSetupText.PrintSettingSpaceAfter	段後間距
 PrintSetupText.PrintSettingSpaceBefore	段前間距
-PrintSetupText.PrintSettingStartXpath	開始閱讀位置 (XPath)
+PrintSetupText.PrintSettingStartXpath	開始閱讀位置（XPath）
 PrintSetupText.PrintSettingStateChanged	由 {0} 改咗
 PrintSetupText.PrintSettingStateConflict	同 {0} 相沖，而佢亦開咗：列印兩樣都唔會套用
 PrintSetupText.PrintSettingStateExplicitEmpty	喺設定檔特登留空或者設做零；取代 {0}
@@ -2779,7 +2779,7 @@ PrintSetupText.PrintSettingStateInherited	繼承（預設 {0}）
 PrintSetupText.PrintSettingStateInterfaceOnly	淨係改介面點樣顯示數值；列印唔會用
 PrintSetupText.PrintSettingStateOverridesBookCss	喺設定檔設定；取代本書 CSS 嘅 {0}
 PrintSetupText.PrintSettingStateOverridesPageDirection	喺設定檔設定；取代本書頁面方向定嘅 {0}
-PrintSetupText.PrintSettingStateRefused	設定檔嘅值 {0} 唔獲接受，冇作用。{1}
+PrintSetupText.PrintSettingStateRefused	設定檔嘅值 {0} 用唔到，冇作用。{1}
 PrintSetupText.PrintSettingStateStated	喺設定檔設定
 PrintSetupText.PrintSettingStateWaitsFor	開咗 {0} 先有作用
 PrintSetupText.PrintSettingStateWaitsForChoice	{0} 設做「{1}」先有作用
@@ -2813,7 +2813,7 @@ PrintSetupText.PrintSettingsCategoryCss	CSS 同樣式
 PrintSetupText.PrintSettingsCategoryDiagnostics	診斷
 PrintSetupText.PrintSettingsCategoryFonts	字型
 PrintSetupText.PrintSettingsCategoryHeuristics	推測處理
-PrintSetupText.PrintSettingsCategoryLabel	列印設定類別
+PrintSetupText.PrintSettingsCategoryLabel	列印設定分類
 PrintSetupText.PrintSettingsCategoryPageSetup	頁面設定
 PrintSetupText.PrintSettingsCategoryParagraphs	段落
 PrintSetupText.PrintSettingsCategoryPdfSettings	PDF 設定
@@ -2825,17 +2825,17 @@ PrintSetupText.PrintSettingsCategoryTransformRules	轉換規則
 PrintSetupText.PrintSettingsChangeField	更改 {0}
 PrintSetupText.PrintSettingsFindingRefusedValue	{0}（{1}）：唔接受 {2} 呢個值，所以欄位會繼承
 PrintSetupText.PrintSettingsFindingUnsupportedSetting	{0}：唔支援呢個設定，原樣保留
-PrintSetupText.PrintSettingsFindingsExplained	呢啲欄位喺度冇作用，匯出嗰陣會原樣寫返。揀選一個唔獲接受嘅值，就會顯示佢嘅欄位；撳 Enter 會去嗰度。
+PrintSetupText.PrintSettingsFindingsExplained	呢啲欄位喺度冇作用，匯出嗰陣會原樣寫返。揀選一個用唔到嘅值，就會顯示佢嘅欄位；撳 Enter 會去嗰度。
 PrintSetupText.PrintSettingsFindingsHeading	設定檔檢查結果（{0}）
 PrintSetupText.PrintSettingsGroupLabel	列印設定群組
-PrintSetupText.PrintSettingsKeepCategory	開啟另一個列印功能區分頁嗰陣，留喺呢個類別
+PrintSetupText.PrintSettingsKeepCategory	開啟另一個列印功能區分頁嗰陣，留喺呢個分類
 PrintSetupText.PrintSettingsModifiedOnly	淨係顯示改咗嘅設定
 PrintSetupText.PrintSettingsNoBook	冇開啟書，所以設定淨係會由裝置同預設值繼承。
 PrintSetupText.PrintSettingsNoMatch	冇符合嘅列印設定。
 PrintSetupText.PrintSettingsPagesRightToLeft	本書嘅頁面由右到左，所以會喺右邊裝訂，除非設定檔設定咗邊緣。
 PrintSetupText.PrintSettingsRedo	重做列印設定改動
 PrintSetupText.PrintSettingsRedoNamed	重做列印設定改動：{0}
-PrintSetupText.PrintSettingsResetCategory	重設類別
+PrintSetupText.PrintSettingsResetCategory	重設分類
 PrintSetupText.PrintSettingsResetField	重設 {0}
 PrintSetupText.PrintSettingsResetGroup	重設群組
 PrintSetupText.PrintSettingsRulesSummary	設定檔存咗 {0} 條轉換規則。用文字、CSS 同 HTML 規則指令就可以編輯佢哋（issues #454–#456）。
@@ -2848,7 +2848,7 @@ PrintSetupText.PrintSheetBlankPages	冇頁面嘅位置：{0}。
 PrintSetupText.PrintSheetScaled	為咗符合印張，頁面會用原本大小嘅 {0} % 列印。
 PrintSetupText.PrintSheetSignatureRemainder	最後一個書帖有 {0} 頁，全滿係 {1} 頁。
 PrintSetupText.PrintTabBookMatter	書本部件
-PrintSetupText.PrintTabPageLayout	頁面配置
+PrintSetupText.PrintTabPageLayout	版面配置
 PrintSetupText.PrintTabPreparation	準備
 PrintSetupText.PrintTabPrintOutput	列印輸出
 PrintSetupText.PrintTabTypesetting	字體排印
@@ -2910,7 +2910,7 @@ PrintSetupText.PrintJobHandedOver	列印內容交咗畀呢部裝置嘅列印對�
 PrintSetupText.PrintWorkLayingOut	排緊列印版面…
 PrintSetupText.PrintWorkPrinting	傳送緊列印內容…
 PrintSetupText.PrintPreviewStopped	列印排版停咗。下次改本書或者設定檔嗰陣會再開始。
-PrintText.NoFontHasAGlyphForACharacter	冇字型有「{0}」(U+{1}) 嘅字符；頁面會喺嗰度顯示空框。
+PrintText.NoFontHasAGlyphForACharacter	冇字型有「{0}」（U+{1}）嘅字符；頁面會喺嗰度顯示空框。
 PrintText.PrintAccessibilityNeedsLanguage	設定檔寫明 PDF/UA-1，佢要知道文字嘅語言，但本書同設定檔都冇寫；檔案有加標籤，但唔會聲明符合 PDF/UA-1。
 PrintText.PrintBookFontNotEmbedded	{0} 列印唔會用本書呢個字型檔案，會用後備字型排文字。
 PrintText.PrintBookFontNotLoaded	本書嘅字型檔案「{0}」用唔到：佢損壞咗、加咗密，或者係 BookProof 唔支援嘅種類。列印會用後備字型排文字。
@@ -2938,7 +2938,7 @@ PrintText.PrintMetadataNeedsPublicationDate	PDF 要有出版日期先會寫 XMP 
 PrintText.PrintMetadataNotInPdfA	PDF/A 淨係准用佢聲明咗嘅中繼資料綱要，所以呢啲輸出欄位唔會寫入 PDF：{0}。
 PrintText.PrintNoteReferenceUnresolved	{1} 入面嘅註釋參照「{0}」喺印出嚟嘅書冇對應註釋；佢嘅連結去唔到任何地方。
 PrintText.PrintNoteTargetDuplicated	{1} 入面嘅註釋參照「{0}」指去一個 ID，但嗰份文件有 {2} 個元素用緊佢；列印會連去第一個。
-PrintText.PrintOutputLanguageNotValid	設定檔嘅輸出語言唔係語言標籤，例如「sr-Latn」。會用本書嘅語言。
+PrintText.PrintOutputLanguageNotValid	設定檔嘅輸出語言唔係「sr-Latn」呢類語言標籤。會用本書嘅語言。
 PrintText.PrintParagraphSpacingModesConflict	設定檔同時開咗「移除段落間距」同「喺段落之間插入空白行」。兩樣相沖，所以都唔會套用。
 PrintText.PrintPdfSettingNotApplied	列印唔會跟設定檔寫明咁套用設定「{0}」：呢個版本做唔到。
 PrintText.PrintPreparationCssRuleNeedsInlineStyles	列印設定檔有 CSS 規則，就要保留行內樣式。
@@ -2978,16 +2978,16 @@ ProjectionErrors.SourceMarkerAmbiguous	來源標記嘅身分唔明確。
 ProjectionErrors.SourceMarkerMissing	缺少來源標記。
 ProjectionErrors.UnreferencedNoteLabel	冇參照嘅註釋 {0}
 ProjectsErrors.ARetainedProjectAttachmentConflictsWithACurrentEntry	保留咗嘅專案附件同現有項目有衝突：{0}
-ProjectsErrors.AnnotationsChanged	標註喺期間改過；請再試一次。
+ProjectsErrors.AnnotationsChanged	標註中途改過；請再試一次。
 ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook	先套用或者捨棄草稿，再取代書。
 ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	先套用或者捨棄 {0} 嘅草稿，再復原或者重做已提交嘅改動。
 ProjectsErrors.BufferBelongsToAnotherSession	緩衝區屬於另一個工作階段。
-ProjectsErrors.CompatibilityCopyRequired	用另一個檔案名稱儲存相容複本。原本嘅專案有保護，唔會畀覆寫。
+ProjectsErrors.CompatibilityCopyRequired	用另一個檔案名稱儲存相容複本。原本嘅專案有保護，唔可以覆寫。
 ProjectsErrors.ContentRequiresValidDrafts	先執好無效嘅原始碼草稿，再編輯呢項內容。
 ProjectsErrors.DraftConflictInReloadOrDiscardTheDraft	{0} 有草稿衝突；請重新載入或者捨棄草稿。
 ProjectsErrors.DraftHistoryNoLongerMatchesTheSource	草稿歷史記錄同原始碼已經對唔上。
 ProjectsErrors.FixOrDiscardTheInvalidDraftOf	{0} 有無效草稿。修訂版改動之前，要先執好或者捨棄佢；有效草稿會同呢項改動一齊提交。
-ProjectsErrors.InkChanged	筆跡喺期間改過；請再試一次。
+ProjectsErrors.InkChanged	筆跡中途改過；請再試一次。
 ProjectsErrors.InvalidProjectManifest	專案清單無效。
 ProjectsErrors.InvalidWorkspaceSettings	工作區設定無效；還原咗預設檢視。
 ProjectsErrors.MissingBook	缺少書：{0}
@@ -3057,7 +3057,7 @@ ProofingText.ProofingProviderDictionariesReadOnly	檢查工具嘅字典係唯讀
 ProofingText.ProofingProviderDisabled	停用咗
 ProofingText.ProofingReplaceConfirmation	{0} · {1}\n{2} → {3}
 ProofingText.ProofingRulesAllLanguages	所有語言
-ProofingText.ProofingRulesHelp	揀喺呢個專案，邊啲診斷規則用喺所有語言，邊啲用喺特定語言。
+ProofingText.ProofingRulesHelp	為呢個專案揀邊啲診斷規則用喺所有語言，邊啲淨係用喺特定語言。
 ProofingText.ProofingRunCount	{0} 個疑似問題。
 ProofingText.ProofingRunning	檢查緊揀咗嘅範圍
 ProofingText.ProofingSettingsProjectScope	呢啲偏好設定會同專案一齊儲存。
@@ -3088,7 +3088,7 @@ ProofingText.RibbonRepeatedText	重複文字
 ProofingText.RibbonReplaceAllMatchingFindings	取代所有符合嘅結果
 ProofingText.RibbonSpelling	串字
 ProofingText.ScriptFinding	{0} · 文字系統 {1} · 建議 {2} · 來源位移 {3}
-ProofingText.ScriptNoSuggestion	冇有把握嘅取代內容
+ProofingText.ScriptNoSuggestion	未有足夠把握建議取代內容
 ProofingText.SpellingProofingUnavailable	冇 {0} 嘅串字字典。請將嗰種語言嘅 .bookproofdict 檔案擺喺 {1}。
 ProofingText.RibbonDictionaries	字典
 ProofingText.TypographyGroup	字體排印
@@ -3129,7 +3129,7 @@ ProofingText.ProofingSavedIgnore	{0} · {1} · {2} · {3}
 ProofingText.ProofingTemporaryIgnore	今次工作階段 · {0} · {1}，喺 {2}
 ProofingText.AutocorrectTypedWord	更正打咗嘅字詞
 ProofingText.ChooseProofingDictionaryFile	揀一個以 .bookproofdict 結尾嘅儲存位置。
-ProofingText.GrammarAgreement	「{0}」嘅主語同動詞一致。建議動詞「{1}」。
+ProofingText.GrammarAgreement	「{0}」嘅主語同動詞唔一致。建議動詞「{1}」。
 ProofingText.InvalidProofingDictionaryFile	揀一個支援嘅 BookProof 字典檔案。
 ProofingText.ProofingDictionaryCannotReplaceInput	為字典揀一個儲存位置，唔可以同專案或者佢嘅輸入檔案一樣。
 ProofingText.ProofingDictionaryFileSize	字典檔案係空白，或者超出大小上限。
@@ -3186,7 +3186,7 @@ PublishingText.PublicationLevelAttention	要留意
 PublishingText.PublicationLevelBlocking	阻止匯出
 PublishingText.PublicationLevelReady	準備好
 PublishingText.PublicationReadinessAttention	可以匯出。要留意嘅項目：{0}。
-PublishingText.PublicationReadinessBlocked	匯出畀阻止咗。阻止匯出嘅項目：{0}。
+PublishingText.PublicationReadinessBlocked	而家匯出唔到。阻止匯出嘅項目：{0}。
 PublishingText.PublicationReadinessChecks	出版檢查
 PublishingText.PublicationReadinessCommandTitle	出版準備狀況
 PublishingText.PublicationReadinessHelp	修訂版有啲乜，匯出仲爭啲乜。阻止匯出嘅項目會令 EPUB 匯出唔到；其他嘅，發佈之前值得睇一睇。呢度乜都唔會改。
@@ -3354,7 +3354,7 @@ ReferenceUiText.BibliographyNeedsReadingOrder	將游標擺喺本書閱讀次序�
 ReferenceUiText.BibliographySettingsCitationFormat	引用形式：{0}。{1} 呢樣由專案格式 {2} 決定；想改就喺「引用格式」揀另一個格式。
 ReferenceUiText.BibliographySettingsNoteStyle	引用會放入註腳。
 ReferenceUiText.BibliographySettingsInTextStyle	引用會留喺正文。
-ReferenceUiText.BibliographySettingsNoBibliography	{0} 冇定義參考書目，所以用佢做專案格式嗰陣，「插入參考書目」會畀拒絕。
+ReferenceUiText.BibliographySettingsNoBibliography	{0} 冇定義參考書目，所以用佢做專案格式嗰陣，用唔到「插入參考書目」。
 ReferenceUiText.BibliographySettingsPreviewPlacement	位置：{0}
 ReferenceUiText.BibliographySettingsUse	用呢啲設定
 ReferenceUiText.BibliographySettingsChanged	參考書目設定儲存咗喺專案。要等「插入參考書目」或者「重新整理」用到佢哋，本書先會改。
@@ -3370,7 +3370,7 @@ ReferenceUiText.CitationStyleLocaleDefault	格式預設
 ReferenceUiText.CitationLocaleEnglishUnitedStates	英文（美國）
 ReferenceUiText.CitationLocaleSerbianLatin	塞爾維亞文（拉丁字母）
 ReferenceUiText.CitationLocaleSerbianCyrillic	塞爾維亞文（西里爾字母）
-ReferenceUiText.CitationStyleDetails	{0} · {1} · 更新於 {2}
+ReferenceUiText.CitationStyleDetails	{0} · {1} · {2} 更新
 ReferenceUiText.CitationStyleOriginBundled	內置格式
 ReferenceUiText.CitationStyleOriginImported	由本機檔案匯入，保留喺專案
 ReferenceUiText.CitationFormatAuthorDate	作者－年份
@@ -3530,7 +3530,7 @@ ReferenceUiText.SourceCoordinatesImported	由 {0} 匯入：加入 {1}，之前�
 ReferenceUiText.SourceCoordinatesUnsupported	掃描圖入面，呢個系統嘅標示同普通數字分唔開；請喺掃描頁加入佢哋。
 ReferenceUiText.SourceCoordinatesNoText	掃描圖冇文字層可以讀標記；請喺掃描頁加入標示。
 ReferenceUiText.SourceCoordinatesVerifiedStatus	{0} 對照掃描圖核實咗。
-ReferenceUiText.SourceCoordinatesCorrected	{0} 更正並且核實咗。
+ReferenceUiText.SourceCoordinatesCorrected	{0} 更正同核實咗。
 ReferenceUiText.SourceCoordinatesAssigned	{0} 加入咗去 PDF 第 {1} 頁。
 ReferenceUiText.SourceCoordinatesDefined	定義咗系統 {0}。
 ReferenceUiText.SourceCoordinatesLabelUnreadable	「{0}」唔係呢個系統嘅標示。
@@ -3549,7 +3549,7 @@ ReferenceUiText.ReferenceLocatorStatusOption	喺狀態列顯示游標位置嘅�
 ReferenceUiText.ReferenceLocatorStatusNotStored	狀態列嘅選擇冇保留到：呢個專案有較新版本 BookProof 嘅參照檢視設定。
 ReferenceUiText.ReferenceLocatorInlineOption	喺「程式碼」同「設計」嘅文字隔籬顯示參照標示
 ReferenceUiText.ReferenceLocatorInlineNotStored	喺文字隔籬顯示標示嘅選擇冇保留到：呢個專案有較新版本 BookProof 嘅參照檢視設定。
-ReferenceUiText.ReferenceLocatorPageList	同時將系統寫做 EPUB 頁碼表（淨係限一個來源版次嘅頁碼）
+ReferenceUiText.ReferenceLocatorPageList	同時將系統寫做 EPUB 頁碼表（淨係啱用喺單一來源版次嘅頁碼）
 ReferenceUiText.ReferenceLocatorExport	匯出有參照嘅 EPUB…
 ReferenceUiText.ReferenceLocatorNoScheme	揀咗嘅參照系統都唔當「{0}」係標示或者範圍。
 ReferenceUiText.ReferenceLocatorSummary	搵到 {0}，唔明確 {1}，唔完整 {2}，未定位 {3}，缺少 {4}。
@@ -3563,7 +3563,7 @@ ReferenceUiText.ReferenceLocatorAtNothing	冇參照座標包住選取範圍。
 ReferenceUiText.ReferenceLocatorsNoSchemes	先喺「出處座標」定義參照系統。
 ReferenceUiText.ReferenceLocatorsContextChanged	引用位置開住嗰陣，本書或者佢嘅參照系統改過。請重新開啟。
 ReferenceUiText.ReferenceLocatorShown	喺 {1} 顯示緊 {0}。
-ReferenceUiText.ReferenceQuotationFormat	「{0}」({1})
+ReferenceUiText.ReferenceQuotationFormat	「{0}」（{1}）
 ReferenceUiText.ReferenceQuotationNoSelection	先喺修訂版揀選文字，再開啟引用位置，就可以連引用位置引述佢。
 ReferenceUiText.ReferenceQuotationAmbiguous	{0} 喺佢嘅系統入面重複或者唔肯定；引用之前請檢查。
 ReferenceUiText.ReferenceQuotationUncovered	{0} 冇座標包住選取範圍。
@@ -3581,7 +3581,7 @@ ReferenceUiText.EditionComparisonScan	掃描圖
 ReferenceUiText.EditionComparisonCompare	比對
 ReferenceUiText.EditionComparisonNoSources	最少揀一個來源嚟比對。
 ReferenceUiText.EditionComparisonSummary	完全相符 {0}，唔明確 {1}，唔完整 {2}，未定位 {3}，缺少 {4}，有衝突 {5}。
-ReferenceUiText.EditionComparisonOneToMany	一個引用位置喺呢度對應幾個：{0}；請揀位置。
+ReferenceUiText.EditionComparisonOneToMany	一個引用位置喺以下來源對應幾個位置：{0}；請揀位置。
 ReferenceUiText.EditionComparisonUnreadable	「{0}」唔係揀咗嘅系統嘅引用位置。
 ReferenceUiText.EditionComparisonConfirmedStatus	記錄咗：{0} 對應 {1}。用「復原」就可以移除。
 ReferenceUiText.EditionComparisonRemovedStatus	移除咗對應關係 {0} = {1}。用「復原」就可以還原。
@@ -3601,8 +3601,8 @@ ReferenceUiText.EditionComparisonUnresolved	已知，但未喺呢個來源定位
 ReferenceUiText.EditionComparisonMissing	呢個來源冇符合項目
 ReferenceUiText.EditionComparisonRow	{0} · {1} · {2}：{3}
 ReferenceUiText.EditionComparisonCorrespondence	對應
-ReferenceUiText.EditionComparisonConfirmHelp	確認揀選咗嗰列入面比對嘅引用位置，同呢部著作另一個體系嘅引用位置指住同一段文字，並且寫明你核對過嘅依據。如果係另一部著作體系嘅引用位置，就會記錄做平行段落，另外列出。
-ReferenceUiText.EditionComparisonTargetScheme	對應體系
+ReferenceUiText.EditionComparisonConfirmHelp	確認揀選咗嗰列入面比對嘅引用位置，同呢部著作另一個系統嘅引用位置指住同一段文字，再寫明你核對過嘅依據。如果係另一部著作嘅系統入面嘅引用位置，就會記錄做平行段落，另外列出。
+ReferenceUiText.EditionComparisonTargetScheme	對應系統
 ReferenceUiText.EditionComparisonTarget	對應引用位置
 ReferenceUiText.EditionComparisonBasis	依據（對照表、版次、頁）
 ReferenceUiText.EditionComparisonConfirm	確認對應
@@ -3617,11 +3617,11 @@ ReferenceUiText.EditionComparisonSourceDraft	{0} 嗰度有未處理嘅草稿；�
 ReferenceUiText.EditionComparisonShown	喺 {1} 顯示緊 {0}。
 ReferenceUiText.ActiveProfileDisallowsCitation	使用緊嘅驗證設定檔唔准用引用需要嘅 span 元素同 ID 屬性。
 ReferenceUiText.ActiveProfileDisallowsCitationNote	使用緊嘅驗證設定檔唔准用註釋式引用需要嘅標記：a、aside、p 同 span 元素，連同 id、href、epub:type、role 同 xmlns:epub 屬性。
-ReferenceUiText.BibliographyAlreadyGenerated	本書喺 {0} 已經有一份產生咗嘅參考書目，而一本書只可以有一份。請先編輯或者移除佢，先再產生另一份。
-ReferenceUiText.BibliographyAlreadyInDocument	呢份文件已經有一份產生咗嘅參考書目，而一本書只可以有一份。請先編輯或者移除佢，先再產生另一份。
+ReferenceUiText.BibliographyAlreadyGenerated	本書喺 {0} 已經有一份自動產生嘅參考書目，而一本書只可以有一份。產生另一份之前，請先編輯或者移除佢。
+ReferenceUiText.BibliographyAlreadyInDocument	呢份文件已經有一份自動產生嘅參考書目，而一本書只可以有一份。產生另一份之前，請先編輯或者移除佢。
 ReferenceUiText.BibliographyBelongsBetweenBlocks	參考書目要擺喺區塊之間或者段落交界，唔可以擺喺標題、列表、表格或者行內元素入面。
 ReferenceUiText.BibliographyHasNoCitations	本書冇對應到記錄嘅引用，亦冇特登加入嘅記錄。請連結一個引用，或者喺「參考書目設定」揀選記錄。
-ReferenceUiText.BibliographyIsEmpty	呢個格式將所有引用咗嘅記錄都顯示成空白項目，所以冇插入參考書目。請補齊記錄嘅中繼資料，或者揀另一個格式。
+ReferenceUiText.BibliographyIsEmpty	呢個格式將所有引用咗嘅記錄都呈現做空白項目，所以冇插入參考書目。請補齊記錄嘅中繼資料，或者揀另一個格式。
 ReferenceUiText.BibliographyNeedsCaret	請將游標擺喺要放參考書目嘅位置，唔好揀選文字。
 ReferenceUiText.BibliographyNeedsDefaultNamespace	呢份文件用命名空間前綴嚟寫 XHTML；參考書目只可以插入去用預設 XHTML 命名空間嘅文件。
 ReferenceUiText.BibliographyNeedsEditableDocument	本書嘅閱讀次序入面，冇可以編輯嘅文件用嚟放參考書目。
@@ -3630,45 +3630,45 @@ ReferenceUiText.CitationCaretRequired	要加入引用，請將游標擺喺段落
 ReferenceUiText.CitationInsideCitation	游標喺另一個引用嘅文字入面。請將游標擺喺嗰個引用前面或者後面。
 ReferenceUiText.CitationOutsideReadingOrder	呢份文件唔喺本書嘅閱讀次序（spine）入面，所以入面嘅引用唔會編號，亦唔會列入參考書目。請喺閱讀次序入面嘅文件加入引用。
 ReferenceUiText.CitationRefreshDraftPending	重新整理引用之前，請先套用或者捨棄 {0} 嘅草稿；重新整理會重寫嗰份文件。
-ReferenceUiText.CitationRefreshHasNothing	本書嘅閱讀次序入面冇引用，亦冇產生咗嘅參考書目，所以冇嘢要重新整理。請先加入或者連結引用。
+ReferenceUiText.CitationRefreshHasNothing	本書嘅閱讀次序入面冇引用，亦冇自動產生嘅參考書目，所以冇嘢要重新整理。請先加入或者連結引用。
 ReferenceUiText.CitationRefreshOutOfDate	預覽重新整理之後，本書或者佢嘅引用改過。請再重新整理一次，審閱目前嘅改動。
-ReferenceUiText.CitationRendersNoText	引用格式喺呢啲記錄度顯示唔到任何文字。請揀其他記錄，或者加返佢哋嘅中繼資料。
+ReferenceUiText.CitationRendersNoText	引用格式喺呢啲記錄度呈現唔到任何文字。請揀其他記錄，或者加返佢哋嘅中繼資料。
 ReferenceUiText.CitationReplacementRefused	只可以取代同一段入面嘅選取範圍，而且範圍入面嘅行內元素要完整、冇 ID，亦唔可以有引用文字。請改為喺游標位置加入引用。
 ReferenceUiText.CitationStyleUnavailable	呢個 BookProof 冇專案用嘅引用格式「{0}」。請揀另一個格式；書入面嘅引用文字冇改過。
 ReferenceUiText.CitationStyleUnreadable	讀唔到專案匯入嘅引用格式「{0}」：{1} 請揀另一個格式；書入面嘅引用文字冇改過。
-ReferenceUiText.CslDisambiguationBudgetExceeded	要分清楚呢啲引用，需要顯示引用超過 {0} 次。
+ReferenceUiText.CslDisambiguationBudgetExceeded	要分清楚呢啲引用，需要呈現引用超過 {0} 次。
 ReferenceUiText.CslDocumentTooComplex	引用格式或者語言設定檔有超過 {0} 個元素，或者巢狀超過 {1} 層。
 ReferenceUiText.CslDuplicateItem	書目資料入面，項目 ID「{0}」出現多過一次。
-ReferenceUiText.CslFindingEmptyOutput	「{0}」用呢個格式會顯示成空白，因為佢缺少中繼資料。
+ReferenceUiText.CslFindingEmptyOutput	「{0}」用呢個格式會呈現做空白，因為佢缺少中繼資料。
 ReferenceUiText.CslFindingLocaleFallback	冇引用語言設定符合呢個語言：{0}。
-ReferenceUiText.CslFindingMissingTerm	冇引用語言設定定義「{0}」呢個用語；佢唔會顯示任何嘢。
+ReferenceUiText.CslFindingMissingTerm	冇引用語言設定定義「{0}」呢個用語；佢唔會呈現任何嘢。
 ReferenceUiText.CslFindingUnresolvedItem	有個引用用咗「{0}」，但係書目資料入面冇呢項；佢會略過。
 ReferenceUiText.CslFindingUnsupportedAttribute	第 {1} 行：唔支援格式屬性「{0}」，佢唔會有作用。
-ReferenceUiText.CslFindingUnsupportedElement	第 {1} 行：唔支援格式元素「{0}」，佢唔會顯示任何嘢。
+ReferenceUiText.CslFindingUnsupportedElement	第 {1} 行：唔支援格式元素「{0}」，佢唔會呈現任何嘢。
 ReferenceUiText.CslFindingUnsupportedValue	第 {1} 行：唔支援格式設定「{0}」；會用預設值。
 ReferenceUiText.CslFindingsOmitted	仲有 {0} 項引用檢查結果冇列出。
 ReferenceUiText.CslItemsMalformed	書目資料唔係有效嘅 CSL JSON，或者有項目冇 ID。
 ReferenceUiText.CslItemsTooLarge	書目資料大過 {0} 位元組。
 ReferenceUiText.CslLocaleMalformed	引用語言設定唔係格式正確嘅 CSL 語言設定檔。
 ReferenceUiText.CslLocaleTooLarge	引用語言設定多過 {0} 個字元。
-ReferenceUiText.CslRenderBudgetExceeded	引用格式要用超過 {0} 個步驟嚟顯示一個引用或者項目。
+ReferenceUiText.CslRenderBudgetExceeded	引用格式要用超過 {0} 個步驟嚟呈現一個引用或者項目。
 ReferenceUiText.CslStyleDependent	呢個係從屬嘅引用格式。請安裝佢嘅上層格式（{0}），再揀嗰個。
 ReferenceUiText.CslStyleMacroDepth	引用格式循環呼叫巨集，或者呼叫超過 {0} 層。
 ReferenceUiText.CslStyleMalformed	引用格式唔係格式正確嘅 CSL 1.0 格式。
 ReferenceUiText.CslStyleTooLarge	引用格式多過 {0} 個字元。
 ReferenceUiText.CslStyleUnknownMacro	引用格式呼叫咗巨集「{0}」，但係冇定義佢。
 ReferenceUiText.CslStyleVersion	唔支援 CSL 版本「{0}」；請揀 CSL 1.0 格式。
-ReferenceUiText.CslTooManyCites	一次過顯示唔到超過 {0} 個引用項目。
-ReferenceUiText.CslTooManyItems	一次過顯示唔到超過 {0} 個書目項目。
+ReferenceUiText.CslTooManyCites	一次過呈現唔到超過 {0} 個引用項目。
+ReferenceUiText.CslTooManyItems	一次過呈現唔到超過 {0} 個書目項目。
 ReferenceUiText.SourceCoordinatesAssignedAtCaret	喺 PDF 第 {2} 頁嘅「{1}」加入咗 {0}。
-ReferenceUiText.SourceCoordinatesPageMarkersImported	由本書嘅標記匯入咗：加入 {0} 個，之前已經記錄 {1} 個，同現有位置一致 {2} 個，同現有位置有衝突 {3} 個，定位唔到 {4} 個，唔係呢個體系嘅標示 {5} 個。
+ReferenceUiText.SourceCoordinatesPageMarkersImported	由本書嘅標記匯入咗：加入 {0} 個，之前已經記錄 {1} 個，同現有位置一致 {2} 個，同現有位置有衝突 {3} 個，定位唔到 {4} 個，唔係呢個系統嘅標示 {5} 個。
 ReferenceUiText.SourceCoordinatesRangeEndsNotPlaced	有 {0} 個範圍加入咗，但係冇結尾，因為結尾定位唔到。
-ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	有 {0} 個參照標記用咗其他體系（{1}）。
+ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	有 {0} 個參照標記用咗其他系統（{1}）。
 ReferenceUiText.SourceCoordinatesNoSideText	呢份文字未載入。
 ReferenceUiText.SourceCoordinatesCaretInsideMarkup	請將游標擺喺閱讀次序入面嘅文件文字度，唔好擺喺標籤入面。
 ReferenceUiText.SourceCoordinatesCaretNoText	呢份文件喺游標之後冇文字。
 ReferenceUiText.SourceCoordinatesCaretNoElementId	游標之後嘅文字唔喺有 ID 嘅元素入面；請先幫段落加 ID。
-ReferenceUiText.SourceCoordinatesCaretAmbiguous	游標所在元素嘅 ID 重複咗，所以呢個位置定位唔到。
+ReferenceUiText.SourceCoordinatesCaretAmbiguous	游標嗰度嘅元素 ID 重複咗，所以呢個位置定位唔到。
 ReferenceUiText.EditionComparisonColocated	同一個位置嘅標示
 ReferenceUiText.EditionComparisonConfirmColocated	確認揀選咗嘅配對
 ReferenceUiText.EditionComparisonNoColocated	呢個位置冇其他標示
@@ -3700,26 +3700,26 @@ ReferencesErrors.CitationAnchorChanged	揀選咗嘅引用範圍同修訂版已�
 ReferencesErrors.CitationAnchorDraftPending	改引用嘅錨點之前，請先套用或者捨棄嗰份文件嘅編輯。
 ReferencesErrors.CitationLibraryChanged	引用庫改過。請重新開啟再試。
 ReferencesErrors.InvalidCitationLibrary	引用庫有無效或者唔支援嘅記錄或者錨點。
-ReferencesErrors.InvalidReferenceSystems	參照體系有無效或者唔支援嘅著作、來源、體系、標示或者座標。
-ReferencesErrors.MalformedReferenceSystems	專案嘅參照體系喺 {0} 格式唔正確。
+ReferencesErrors.InvalidReferenceSystems	參照系統有無效或者唔支援嘅著作、來源、系統、標示或者座標。
+ReferencesErrors.MalformedReferenceSystems	專案嘅參照系統喺 {0} 格式唔正確。
 ReferencesErrors.ReferenceAnchorChanged	參照座標嘅文字同修訂版已經對唔上。請再揀選一次。
 ReferencesErrors.ReferenceAnchorDraftPending	改參照座標嘅錨點之前，請先套用或者捨棄嗰份文件嘅編輯。
 ReferencesErrors.ReferenceComparisonWitnessCount	請比對 1 至 {0} 個唔同嘅文本見證。
 ReferencesErrors.ReferenceCorrespondenceExists	呢個對應已經記錄咗。
-ReferencesErrors.ReferenceCorrespondenceOtherWork	對應係用嚟連結同一部著作嘅唔同版次。請揀同一部著作嘅體系入面嘅引用位置。
-ReferencesErrors.ReferenceCorrespondenceSameScheme	對應係用嚟連結兩個唔同體系嘅引用位置。同一個體系嘅標示如果相同，本身已經指住同一段文字。
+ReferencesErrors.ReferenceCorrespondenceOtherWork	對應係用嚟連結同一部著作嘅唔同版次。請揀同一部著作嘅系統入面嘅引用位置。
+ReferencesErrors.ReferenceCorrespondenceSameScheme	對應係用嚟連結兩個唔同系統嘅引用位置。同一個系統嘅標示如果相同，本身已經指住同一段文字。
 ReferencesErrors.ReferenceImportFormat	請揀 BibTeX (.bib)、RIS (.ris) 或者 CSL JSON (.json) 檔案。
 ReferencesErrors.ReferenceImportMalformed	書目有格式唔正確嘅資料，或者唔係用 UTF-8 編碼。
-ReferencesErrors.ReferenceLabelNotInScheme	呢個標示喺呢個參照體系入面寫唔到。
-ReferencesErrors.ReferenceQuotationDraftPending	揀選咗嘅文件有未處理嘅草稿。引述之前請先套用或者捨棄佢，咁引用位置先會符合所引嘅文字。
-ReferencesErrors.ReferenceSchemeNotDefinable	定義唔到呢個體系：名稱一定要係純文字，而前綴一定要令標示仲讀得明。
-ReferencesErrors.ReferenceSchemeNotFound	呢個參照體系已經冇定義。請重新開啟出處座標再試。
-ReferencesErrors.ReferenceSchemeUnavailable	呢個專案已經冇定義呢個參照體系。
-ReferencesErrors.ReferenceSystemsChanged	參照體系改過。請重新開啟再試。
+ReferencesErrors.ReferenceLabelNotInScheme	呢個標示喺呢個參照系統入面寫唔到。
+ReferencesErrors.ReferenceQuotationDraftPending	揀選咗嘅文件有未處理嘅草稿。引述之前請先套用或者捨棄佢，咁引用位置先會對應引述嘅文字。
+ReferencesErrors.ReferenceSchemeNotDefinable	定義唔到呢個系統：名稱一定要係純文字，而前綴一定要令標示仲讀得明。
+ReferencesErrors.ReferenceSchemeNotFound	呢個參照系統已經冇定義。請重新開啟出處座標再試。
+ReferencesErrors.ReferenceSchemeUnavailable	呢個專案已經冇定義呢個參照系統。
+ReferencesErrors.ReferenceSystemsChanged	參照系統改過。請重新開啟再試。
 ReferencesErrors.SelectExistingCitationText	請喺同一段入面揀選引用文字，唔好切開標籤。
 ReferencesErrors.SelectQuotationText	請喺閱讀次序入面嘅修訂版文件揀選要引述嘅文字，唔好切開標籤。
-ReferencesErrors.UnsupportedReferenceSystemsVersion	專案嘅參照體系用格式版本 {0}；呢個 BookProof 讀嘅係版本 {1}。請用較新嘅 BookProof 開啟專案。
-ReferencesErrors.ReferenceParallelSameWork	平行段落係用嚟連結兩部唔同著作嘅段落。如果係同一部著作嘅兩個體系，請改為確認對應。
+ReferencesErrors.UnsupportedReferenceSystemsVersion	專案嘅參照系統用格式版本 {0}；呢個 BookProof 讀嘅係版本 {1}。請用較新嘅 BookProof 開啟專案。
+ReferencesErrors.ReferenceParallelSameWork	平行段落係用嚟連結兩部唔同著作嘅段落。如果係同一部著作嘅兩個系統，請改為確認對應。
 ReviewEngineErrors.ReviewBatchIsStale	批准咗嘅批次審閱改過。請再預覽佢目前嘅範圍。
 ReviewEngineErrors.ReviewBatchNeedsFile	請揀選呢次批次審閱嘅原始碼檔案。
 ReviewEngineErrors.ReviewNeedsBothBooks	審閱改動之前，請先開啟原版同修訂版。
@@ -3763,7 +3763,7 @@ ReviewText.ChangeEvidencePunctuation	呢個文字區塊淨係標點唔同。單�
 ReviewText.ChangeEvidenceSemantic	註釋或者中繼資料審核搵到差異。自動對應同佢嘅意義要審閱。
 ReviewText.ChangeEvidenceStyleDeclarations	對應文字嘅類別或者行內樣式宣告唔同。計算出嚟嘅視覺效果可能一樣。
 ReviewText.ChangeEvidenceStylesheet	CSS 原始碼文字唔同。計算出嚟嘅視覺效果可能一樣。
-ReviewText.ChangeEvidenceText	文字唔同。原因同啱定錯都要審閱。
+ReviewText.ChangeEvidenceText	文字唔同。原因同啱唔啱都要審閱。
 ReviewText.ChangeEvidenceWords	有啲字詞淨係喺其中一邊出現。可能漏咗只係自動建議；亦有可能係特登加入或者刪除。
 ReviewText.ChangeFileCaption	{0} · {1}
 ReviewText.ChangeGroupMany	{0} · {1} 項改動
@@ -3774,7 +3774,7 @@ ReviewText.ChangeObservationLocations	原版：{0}\n修訂版：{1}
 ReviewText.ChangeOverviewAccessible	改動概覽。{0}
 ReviewText.ChangeOverviewChoose	揀一個標記嚟搵改動嘅位置。
 ReviewText.ChangeOverviewEmpty	概覽入面冇睇得到嘅改動。
-ReviewText.ChangeOverviewHelp	上面：原版。下面：修訂版。實心標記代表改過嘅文字；空心標記係插入或者刪除嘅錨點。外框線連住揀選咗嘅改動。斜線標記係已審閱。撳軌道會揀選最近而且睇得到嘅改動。方向鍵會跟比對次序移動；Home/End 會跳去第一項／最後一項改動；Enter 會返去揀選咗嘅改動。太密嘅標記可能會重疊；用鍵盤可以逐項去到每項睇得到嘅改動。未處理嘅草稿唔計在內。
+ReviewText.ChangeOverviewHelp	上面：原版。下面：修訂版。實心標記代表改過嘅文字；空心標記係插入或者刪除嘅錨點。外框線連住揀選咗嘅改動。斜線標記係已審閱。撳軌道會揀選最近而且睇得到嘅改動。方向鍵會跟比對次序移動；Home/End 會跳去第一項／最後一項改動；Enter 會返去揀選咗嘅改動。太密嘅標記可能會重疊；用鍵盤可以逐項去到每項睇得到嘅改動。未處理嘅草稿唔計。
 ReviewText.ChangeOverviewPosition	{0} / {1} · {2}
 ReviewText.ChangeOverviewSelection	第 {0} 項改動，共 {1} 項：{2}；{3}。\n原版：{4}\n修訂版：{5}
 ReviewText.ChangePageSuffix	 · 第 {0} 頁
@@ -3787,7 +3787,7 @@ ReviewText.ChangeTypeFilter	改動類型
 ReviewText.ChangeTypeObserved	觀察到嘅差異
 ReviewText.ChangeTypeSuggestion	建議 — 要審閱
 ReviewText.ChangeTypes	改動類型同依據
-ReviewText.ChangeTypesHelp	已提交依據嘅唯讀概覽。可能漏咗嘅字詞要審閱。行內格式同 CSS 原始碼嘅改動，唔代表視覺上有錯。段落依據唔理檔案分界。文字同結構會跟揀選咗嘅比對範圍；頁面、註釋同中繼資料嘅檢查結果都包括在內。未處理嘅草稿唔計在內。
+ReviewText.ChangeTypesHelp	已提交依據嘅唯讀概覽。可能漏咗嘅字詞要審閱。行內格式同 CSS 原始碼嘅改動，唔代表視覺上有錯。段落依據唔理檔案分界。文字同結構會跟揀選咗嘅比對範圍；頁面、註釋同中繼資料嘅檢查結果都包括埋。未處理嘅草稿唔計。
 ReviewText.ChangeTypesSummary	{0} 項觀察 · 文字範圍：{1}
 ReviewText.ChangeUnknownResource	未知資源
 ReviewText.ComparisonCurrentHelp	比對反映目前已提交嘅原始碼。
@@ -3820,11 +3820,11 @@ ReviewText.PreviousFile	上一個檔案
 ReviewText.RemovedLineMarker	− 
 ReviewText.RestoredChangesCount	{0} 項還原咗做原版文字；已經再冇差異
 ReviewText.RestoredChangesFilter	已還原
-ReviewText.ReviewBatchCounts	睇得到嘅改動區塊：{0}；新決定：{1}；之前已審閱：{2}；檔案：{3}；唔計在內嘅改動區塊：{4}。
-ReviewText.ReviewBatchDrafts	唔計在內嘅未處理原始碼草稿：{0}。「復原」會跟草稿／修訂版共用歷史嘅規則。
+ReviewText.ReviewBatchCounts	睇得到嘅改動區塊：{0}；新決定：{1}；之前已審閱：{2}；檔案：{3}；唔計嘅改動區塊：{4}。
+ReviewText.ReviewBatchDrafts	唔計嘅未處理原始碼草稿：{0}。「復原」會跟草稿／修訂版共用歷史嘅規則。
 ReviewText.ReviewBatchFile	{0} · 睇得到嘅改動區塊：{1} · 新決定：{2}
 ReviewText.ReviewBatchFiles	呢個批次嘅檔案
-ReviewText.ReviewBatchHelp	淨係包括列出嘅檔案入面，符合目前「改動」篩選嘅改動區塊。呢個範圍同編輯器顯示緊邊度冇關係。「接受」會保留修訂版文字，並且記錄決定，唔會複製原始碼內容。成個批次算一個已提交嘅「復原」步驟；「復原」淨係還原呢個批次嘅決定，批次以外較後嘅決定會保留。
+ReviewText.ReviewBatchHelp	淨係包括列出嘅檔案入面，符合目前「改動」篩選嘅改動區塊。呢個範圍同編輯器顯示緊邊度冇關係。「接受」會保留修訂版文字，亦會記錄決定，唔會複製原始碼內容。成個批次算一個已提交嘅「復原」步驟；「復原」淨係還原呢個批次嘅決定，批次以外較後嘅決定會保留。
 ReviewText.ReviewBatchSelectedChanges	範圍：淨係「改動」列表入面揀選咗、而且喺目前篩選之下顯示嘅改動。
 ReviewText.ReviewBatchSelectedFile	範圍：錨點喺 {0} 而且睇得到嘅改動區塊。修訂版會保留。
 ReviewText.ReviewBatchTitle	預覽批次修訂版決定
@@ -3853,7 +3853,7 @@ ReviewText.AnalyzingChangeTypes	分析緊已提交嘅改動類型…
 ReviewText.ChangeTypesStale	比對改過。跳去其他位置之前，請重新開啟改動類型。
 ReviewText.ComparisonContentCommittedSources	比對內容：{0} · 已提交嘅原始碼
 ReviewText.ComparisonOptions	比對選項
-ReviewText.ComparisonOptionsSummary	比對內容：{0}。忽略空白字元：{1}。忽略軟連字號：{2}。隱藏文字：{3}。用已提交嘅原始碼；未處理嘅草稿唔會比對。「目前 HTML」／「整個 EPUB」淨係控制文件檢視。
+ReviewText.ComparisonOptionsSummary	比對內容：{0}。忽略空白字元：{1}。忽略軟連字號：{2}。隱藏文字：{3}。用已提交嘅原始碼；未處理嘅草稿唔會比對。「目前嘅 HTML」／「成本 EPUB」淨係控制文件檢視。
 ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	更新咗比對選項 · 已提交嘅原始碼 · 草稿留低咗
 ReviewText.CustomOptionsSuffix	 · 自訂
 ReviewText.DiffGranularityChanged	文字差異而家按{0}比對；已提交嘅原始碼同草稿都留低咗。
@@ -3891,9 +3891,9 @@ ReviewText.ChangePdfVerificationStale	對呢項改動／上下文嚟講，之前
 ReviewText.ChangeSourceAnchor	{0}：{1}
 ReviewText.CommittedChangeDraftsExcluded	已提交嘅比對 · 冇定位修訂版草稿
 ReviewText.CommittedChangeHeader	改動 {0} · {1} · 已提交
-ReviewText.AcceptKeepsTheRevision	保留修訂版文字，並且將改動標為已審閱；兩邊都唔會複製任何嘢。
+ReviewText.AcceptKeepsTheRevision	保留修訂版文字，再將改動標為已審閱；兩邊都唔會複製任何嘢。
 ReviewText.ApplyNext	套用並去下一項
-ReviewText.ApplyWritesTheCorrectionIntoTheRevision	將更正後嘅文字寫入修訂版，並且揀選下一項改動（更正 → 修訂版）；原版永遠唔會改。
+ReviewText.ApplyWritesTheCorrectionIntoTheRevision	將更正後嘅文字寫入修訂版，再揀選下一項改動（更正 → 修訂版）；原版永遠唔會改。
 ReviewText.ChangeIndexTotal	{0} / {1}
 ReviewText.ChangeOf	第 {0} 項改動，共 {1} 項 · {2} · {3} · {4}
 ReviewText.MarkPending	標為未處理
@@ -3910,11 +3910,11 @@ ReviewText.LinkCodeAndDesignScrolling	「程式碼」同「設計」一齊捲動
 ReviewText.LinkViewportsInsideThisSourceChangingThisPreferenceRetains	連結呢個來源入面嘅檢視區。改呢項偏好設定，兩邊嘅位置都會保留。
 ReviewText.Sync	同步
 ReviewText.SyncGroupHelp	{0} · {1}。{2}
-ReviewText.SyncIndependenceHelp	「即刻同步」會以使用緊嘅窗格對齊。唔包括在內嘅窗格會保持獨立。
+ReviewText.SyncIndependenceHelp	「即刻同步」會跟使用緊嘅窗格對齊。冇包括嘅窗格會保持獨立。
 ReviewText.SyncLocked	鎖定
 ReviewText.SyncManual	手動
 ReviewText.SyncNow	即刻同步
-ReviewText.SyncNowHelp	以使用緊嘅窗格對齊揀選咗嘅來源。
+ReviewText.SyncNowHelp	跟使用緊嘅窗格對齊揀選咗嘅來源。
 ReviewText.SynchronizationOptions	同步選項
 ReviewText.UniformTypographyMark	A=A
 ReviewText.ChangesLocalProcessing	{0} 項改動 · 本機處理
@@ -3922,8 +3922,8 @@ ReviewText.TheSelectedChangeNoLongerHasAUniqueOriginal	揀選咗嘅改動喺原�
 ReviewText.SyncAutomaticNavigation	喺揀選咗嘅來源去到邊，其他都會自動跟住去。
 ReviewText.SyncIndependentPositions	撳「即刻同步」之前，各個位置都係獨立。
 ReviewText.Sync2	{0}同步 · {1}
-ReviewText.SyncGroupExcludedPanesRemainIndependent	同步群組：{0} · 唔包括在內嘅窗格保持獨立
-ReviewText.SmoothSyncOn	同步嘅窗格會順滑噉捲去主導窗格嘅段落。
+ReviewText.SyncGroupExcludedPanesRemainIndependent	同步群組：{0} · 冇包括嘅窗格保持獨立
+ReviewText.SmoothSyncOn	同步嘅窗格會順滑咁捲去主導窗格嘅段落。
 ReviewText.SmoothSyncOff	同步嘅窗格會即刻顯示主導窗格嘅段落。
 ReviewText.StatusReviewedOfTotal	已審閱 {0} / {1}
 ReviewText.ChooseComparisonReviewReportDestination	請揀一個 .json 位置嚟儲存比對審閱報告。
@@ -3951,7 +3951,7 @@ ReviewText.ToggleIncludingHiddenTextInComparison	切換比對嗰陣包括隱藏�
 ReviewText.ToggleReviewedStatus	切換已審閱狀態
 ReviewText.CompareXhtmlAndCssSources	比對 XHTML 同 CSS 原始碼
 ReviewText.OpenAnOriginalAndARevisionToCompareTheirSources	要比對原始碼，請開啟原版同修訂版。
-ReviewText.AcceptSelectedRevision	揀選咗嘅改動接受修訂版
+ReviewText.AcceptSelectedRevision	對揀選咗嘅改動接受修訂版
 ReviewText.AcceptVisibleInFile	接受揀選咗嘅檔案入面睇得到嘅區塊…
 ReviewText.AcceptVisibleQueue	接受「改動」佇列入面睇得到嘅項目…
 ReviewText.ReviewBatchSelectFile	預覽呢個範圍之前，請揀選一項有原始碼檔案而且睇得到嘅改動。
@@ -3990,7 +3990,7 @@ RibbonText.CleanHTML	清理 HTML
 RibbonText.Continuous	連續
 RibbonText.DarkDocumentPaper	深色文件紙張
 RibbonText.DiscardDraft	捨棄草稿
-RibbonText.EntireEpub	整個 EPUB
+RibbonText.EntireEpub	成本 EPUB
 RibbonText.Footnote	註腳
 RibbonText.Html	HTML
 RibbonText.Image	圖片
@@ -4132,7 +4132,7 @@ RichContentText.ImageAlternativeText	替代文字（裝飾圖片就留空）
 RichContentText.ImageDescriptionTitle	說明（title）
 RichContentText.ImageEditingHelp	揀現有圖片，或者匯入 PNG、JPEG、GIF 或者 WebP 檔案。設定替代文字、可選嘅尺寸同 title 說明。已經登記嘅圖片會用共用草稿同「復原」歷史。
 RichContentText.ImageHeightPixels	高度，以像素計（留空就自動）
-RichContentText.ImageImportCheckpointHelp	匯入或者登記圖片會更新 EPUB 檔案清單，並且套用有效而未處理嘅草稿，算一個獨立嘅「復原」檢查點。有無效草稿就匯入唔到，草稿會原封不動。
+RichContentText.ImageImportCheckpointHelp	匯入或者登記圖片會更新 EPUB 檔案清單，亦會套用有效而未處理嘅草稿，算一個獨立嘅「復原」檢查點。如果有無效嘅草稿，就匯入唔到，而草稿會原封不動。
 RichContentText.ImageWidthPixels	闊度，以像素計（留空就自動）
 RichContentText.ImportImageFile	匯入圖片檔案
 RichContentText.IndexEntryExisting	{0} 嘅索引已經列咗呢個詞條，有 {1} 個引用位置；今次出現嘅位置會排喺後面。
@@ -4176,14 +4176,14 @@ RichContentText.InsertOrEditLink	插入或者編輯連結
 RichContentText.LinkEditingHelp	揀一個現有嘅 ID，或者輸入本書入面嘅參照，又或者 http、https、mailto 或者 tel 網址。內部目標會用目前嘅草稿驗證。改動會用共用草稿同「復原」歷史。
 RichContentText.LinkReference	連結參照
 RichContentText.LinkReferencePlaceholder	#existing-id、chapter.xhtml#existing-id 或者 https://example.com
-RichContentText.ProfileDisallowsLinksHelp	使用緊嘅驗證設定檔唔准加入或者更改連結。你可以移除現有連結，文字同作者屬性會保留。
+RichContentText.ProfileDisallowsLinksHelp	使用緊嘅驗證設定檔唔准加入或者更改連結。你可以移除現有連結，文字同作者寫嘅屬性會保留。
 RichContentText.RemoveLink	移除連結
 RichContentText.EndnoteInserted	插入咗尾註；內文喺 {0}。
 RichContentText.FootnoteEditContextChanged	編輯器開住嗰陣，註腳嘅上下文改過。你較新嘅編輯留低咗。
 RichContentText.FootnoteUpdated	更新咗註腳參照、內文同返回連結。
 RichContentText.IndexEntryAdded	「{0}」加入咗去 {1} 嘅索引。
 RichContentText.IndexGenerated	重新產生咗索引：{1} 有 {0} 個項目。
-RichContentText.IndexPreview	{1} 嘅索引會有 {0} 個項目。會加入 {2} 個標記咗嘅位置，並且移除 {3} 個搵唔到對應位置嘅引用位置。
+RichContentText.IndexPreview	{1} 嘅索引會有 {0} 個項目。會加入 {2} 個標記咗嘅位置，亦會移除 {3} 個搵唔到對應位置嘅引用位置。
 RichContentText.IndexPreviewLine	{0}  ({1})
 RichContentText.IndexGoTo	去呢個位置
 RichContentText.IndexNoPlaces	呢個項目冇指住任何標記咗嘅位置。佢會照原樣保留。
@@ -4209,13 +4209,13 @@ RichContentText.EditPageMarker	編輯頁碼標記中繼資料
 RichContentText.ImageDimensionsMustBePositive	圖片尺寸一定要係大過零嘅整數像素，或者留空嚟自動調整。
 RichContentText.ImageExceedsResourceLimit	匯入嘅圖片唔可以超過 64 MiB 嘅資源上限。
 RichContentText.ImageFormatNotSupported	請揀 PNG、JPEG、GIF 或者 WebP 圖片。
-RichContentText.InsertTableAfterParagraph	請將游標擺喺正文段落或者標題入面。新表格會插入喺嗰個區塊後面。
+RichContentText.InsertTableAfterParagraph	請將游標擺喺內文段落或者標題入面。新表格會插入喺嗰個區塊後面。
 RichContentText.LinkSelectionOverlapsAnchor	請揀選一個現有連結嚟編輯，或者揀選未有連結嘅行內內容。唔支援巢狀或者重疊嘅連結。
-RichContentText.PageMarkerCaretRequired	請將單一游標擺喺正文入面，或者揀選一個現有嘅頁碼標記。
+RichContentText.PageMarkerCaretRequired	請將單一游標擺喺內文入面，或者揀選一個現有嘅頁碼標記。
 RichContentText.PageMarkerContextChanged	準備頁碼標記嗰陣，修訂版或者佢嘅草稿改過。請用目前嘅原始碼再試。
 RichContentText.PageMarkerIdDuplicate	標記 ID 喺佢嘅 XHTML 文件入面一定要係唯一。
 RichContentText.PageMarkerIdInvalid	請輸入有效嘅 XML 名稱做標記 ID，唔可以有空格。
-RichContentText.PageMarkerLabelRequired	請輸入印刷頁碼標示。
+RichContentText.PageMarkerLabelRequired	輸入印刷頁碼。
 RichContentText.ProfileDisallowsPageMarker	使用緊嘅驗證設定檔唔准呢項頁碼標記編輯。
 RichContentText.SelectFigureOrTableForCaption	請揀選一個插圖或者表格嚟編輯佢嘅標題。
 RichContentText.SelectLinkTextOrExistingAnchor	請揀選要加連結嘅文字，或者將游標擺喺現有連結入面。
@@ -4247,14 +4247,14 @@ RichContentText.FigureListPreviewLine	{0}. {1}  ({2})
 RichContentText.FigureListGenerated	產生咗有 {0} 個插圖嘅列表。
 RichContentText.PageMarkerEditContextChanged	編輯器開住嗰陣，頁碼標記嘅上下文改過。你較新嘅編輯留低咗。
 RichContentText.PageMarkerUpdated	更新咗頁碼標記；文字同字詞間距保留咗。
-RichContentText.AnchorTargetChanged	幫錨點改名嗰陣，原始碼或者游標改過；冇插入任何嘢。
+RichContentText.AnchorTargetChanged	幫錨點起名嗰陣，原始碼或者游標改過；冇插入任何嘢。
 RichContentText.AnchorInserted	喺草稿插入咗錨點 {0}；而家連結可以連去佢。
 RichContentText.FootnoteRemoved	移除咗註腳參照。
 RichContentText.FootnotesRenumbered	喺 {0} 份文件重新編排咗註腳編號。
 RichContentText.RibbonRemoveFootnote	移除註腳
 RichContentText.DeleteSelectedTableConfirmation	要刪除揀選咗嘅表格，連埋佢嘅列同標題？
 RichContentText.ListStructureUpdatedDraft	喺共用草稿更新咗列表結構。可以復原；套用先會提交。
-RichContentText.PageFromPdfRequiresScan	要用 PDF 頁面嚟做標記，請先開啟掃描 PDF，並且校準佢嘅頁面。
+RichContentText.PageFromPdfRequiresScan	要用 PDF 頁面嚟做標記，請先開啟掃描 PDF，再校準佢嘅頁面。
 RichContentText.PdfPageHasNoPrintedLabel	PDF 第 {0} 頁冇校準咗嘅印刷標示；用佢插入標記之前，請先校準。
 RichContentText.PdfPageLabelAmbiguous	有幾個印刷標示對應 PDF 第 {0} 頁；請改為喺標記編輯器揀標示。
 RichContentText.RemoveSelectedImageConfirmation	要喺呢份文件移除揀選咗嘅圖片？圖片檔案會留喺書入面。
@@ -4295,7 +4295,7 @@ ShellText.PanelOptionsFor	{0} 嘅面板選項
 ShellText.ParagraphFormattingValuesHelp	選取範圍計算後嘅作者 CSS，未計閱讀字型同縮放嘅蓋過設定。「混合」即係揀選咗嘅段落有唔同嘅值。
 ShellText.PinPanel	釘選面板
 ShellText.PrintSettingsTab	列印
-ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook	閱讀、編輯、比對、驗證同 PDF 顯示都係喺本機處理本書內容。
+ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook	閱讀、編輯、比對、驗證同 PDF 呈現都係喺本機處理本書內容。
 ShellText.ResetZoom	重設縮放
 ShellText.Saved	✓ 已儲存
 ShellText.SelectAParagraph	揀選段落
@@ -4384,7 +4384,7 @@ ShellText.WorkspaceOwnTabs	自己嘅分頁、群組同指令
 ShellText.WorkspaceOwnTabsPage	自己嘅分頁
 ShellText.WorkspaceBuiltInTabs	內置分頁
 ShellText.WorkspaceTabPlace	分頁喺邊度顯示
-ShellText.TabInHeader	喺頁首
+ShellText.TabInHeader	喺視窗頂部
 ShellText.TabUnderMoreTabs	喺「更多分頁」入面
 ShellText.TabHidden	已隱藏
 ShellText.StartBlankWorkspace	由空白開始
@@ -4393,10 +4393,10 @@ ShellText.WorkspaceTabsHelp	「重設分頁」會再顯示內置工作區嘅分�
 ShellText.WorkspaceRibbonPreview	揀選咗嘅分頁嘅功能區預覽
 ShellText.RecoveredVersionNotSaved	回復咗 {0:g} 嘅版本 · 未儲存 · 你撳「儲存」先會寫入專案
 ShellText.RecoveryVersionsDiscarded	捨棄咗回復版本
-ShellText.CustomWorkspaceOpenedUnresolved	開啟咗工作區 {0}。佢有 {1} 個指令喺呢度係未知，會顯示為停用。
-ShellText.WorkspaceCouldNotBeStored	工作區儲存唔到入偏好設定。
+ShellText.CustomWorkspaceOpenedUnresolved	開啟咗工作區 {0}。佢有 {1} 個指令喺呢度係未知，會顯示做停用。
+ShellText.WorkspaceCouldNotBeStored	工作區儲存唔入偏好設定。
 ShellText.WorkspaceImportCancelled	取消咗匯入 {0}；保留咗嘅工作區冇改過。
-ShellText.WorkspaceImportRefused	冇匯入 {0}：{1}
+ShellText.WorkspaceImportRefused	{0} 匯入唔到：{1}
 ShellText.WorkspaceImported	由 {1} 匯入咗工作區 {0}。請喺工作區選單開啟佢。
 ShellText.WorkspaceImportedUnresolved	匯入咗工作區 {0}。有 {1} 個指令喺呢度係未知，會照樣留喺定義入面：{2}。
 ShellText.WorkspaceKept	工作區 {0} 保留咗，而且開啟咗。草稿、歷史同閱讀位置冇改過。
@@ -4410,7 +4410,7 @@ ShellText.Pin	釘選
 ShellText.Show	顯示
 ShellText.Unpin	取消釘選
 ShellText.EPUBExportFailedMessage	EPUB 匯出失敗：{0}
-ShellText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe	匯出畀封鎖咗：請解決驗證錯誤，或者自己更改設定檔。
+ShellText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe	封鎖咗匯出：請解決驗證錯誤，或者自己更改設定檔。
 ShellText.ProjectSaveFailedMessage	專案儲存失敗：{0}
 ShellText.ProofingDictionaryExportFailed	字典匯出失敗。
 ShellText.ReportExportFailedMessage	報告匯出失敗：{0}
@@ -4473,13 +4473,13 @@ ShellText.UndoDocumentDraftEdit	復原文件草稿編輯
 ShellText.UndoDraftHistoryHelp	復原使用緊嘅資源嘅草稿編輯 · 「程式碼」同「設計」共用一個歷史。
 ShellText.UndoRevisionTransaction	復原已提交嘅修訂版操作
 ShellText.CompatibilityCopy	相容複本
-ShellText.CompatibilitySaveHelp	用另一個檔案名稱儲存相容複本。原本嘅專案設定受保護，唔會畀覆寫。
+ShellText.CompatibilitySaveHelp	用另一個檔案名稱儲存相容複本。原本嘅專案設定受保護，唔會覆寫到。
 ShellText.EpubExportHelp	套用有效草稿、驗證，再匯出一份獨立嘅已審閱 EPUB 複本。咁樣唔會儲存專案。
 ShellText.ExportingEPUB	匯出緊…
 ShellText.FileWriteRetryHelp	上次嘗試失敗：{0} 準備好就可以再試。
 ShellText.ProjectHasPendingDraftsHelp	專案有 {0} 份未處理嘅草稿，其中 {1} 份有語法錯誤。開啟「未處理嘅草稿」就可以檢視或者跳去嗰啲草稿。「套用」會確認原始碼改動；「儲存」會寫入專案。
 ShellText.ProjectSaveCommandName	{0}專案
-ShellText.ProjectSaveHelp	儲存可攜式專案，並且套用有效草稿。匯出係另一個動作。
+ShellText.ProjectSaveHelp	儲存可攜式專案，同時套用有效草稿。匯出係另一個動作。
 ShellText.ProjectSavedHelp	專案冇未處理嘅內容改動。
 ShellText.RetryEpubExport	再試匯出
 ShellText.RetryProjectSave	再試儲存
@@ -4496,12 +4496,12 @@ ShellText.FindInEPUB	喺 EPUB 搵
 ShellText.FixOrDiscardTheInvalidDraftInBefore	請先修正或者捨棄 {0} 入面嘅無效草稿，之後再{1}
 ShellText.NoBlockingSourceOrValidationErrorIsAvailable	冇任何原始碼或者驗證錯誤阻住。
 ShellText.OpenABookOrSourcePDFBeforeSavingA	儲存專案之前，請先開啟一本書或者來源 PDF。
-ShellText.OpenARevisionAndRunValidationBeforeExportingIts	匯出報告之前，請先開啟修訂版，並且執行「驗證」。
+ShellText.OpenARevisionAndRunValidationBeforeExportingIts	匯出報告之前，請先開啟修訂版，再執行「驗證」。
 ShellText.Panels	面板
 ShellText.RibbonDisplay	顯示
 ShellText.RibbonPageMarkers	頁碼標記
 ShellText.ThereAreNoModifiedDrafts	冇改過嘅草稿。
-ShellText.ValidationExportBlocked	因為有驗證錯誤，匯出畀封鎖咗。請開啟「驗證」嚟審閱已提交嘅修訂版。
+ShellText.ValidationExportBlocked	因為有驗證錯誤，封鎖咗匯出。請開啟「驗證」嚟審閱已提交嘅修訂版。
 ShellText.ValidationExportRetryRequired	驗證失敗。請更正設定檔／輸入，再執行「驗證」：{0}
 ShellText.View	檢視
 ShellText.WaitForTheCurrentFileWriteToFinish	請等目前嘅檔案寫入完成。
@@ -4523,7 +4523,7 @@ ShellText.CorrectionPanel	更正面板
 ShellText.DiscardActiveDraft	捨棄使用緊嘅草稿
 ShellText.DockFloatPinOrHideWorkspaceTools	停駐、浮動、釘選或者隱藏工作區工具
 ShellText.EditMode	編輯模式
-ShellText.FindInEPUBPanel	喺 EPUB 搵面板
+ShellText.FindInEPUBPanel	「喺 EPUB 搵」面板
 ShellText.GoToBlockingSaveOrExportError	跳去阻住儲存或者匯出嘅錯誤
 ShellText.HideInspector	隱藏檢閱器
 ShellText.InspectorPanel	檢閱器面板
@@ -4555,7 +4555,7 @@ ShellText.LayoutLoadedDraftsAndReadingPositionsRetained	載入咗 {0}{1}版面�
 ShellText.LayoutStoredInThisProjectSaveProjectToPersist	{0} 版面配置存入咗呢個專案 · 要儲存專案先會留得低
 ShellText.NamedLayoutLoaded	載入咗版面配置「{0}」；草稿同閱讀位置留低咗
 ShellText.SavedLayoutSuffix	 已儲存嘅
-ShellText.LayoutCouldNotBeStored	版面配置寫唔到入你嘅偏好設定；冇改過任何嘢
+ShellText.LayoutCouldNotBeStored	版面配置寫唔入你嘅偏好設定；冇改過任何嘢
 ShellText.LayoutNoLongerSaved	版面配置「{0}」已經冇儲存
 ShellText.LayoutSavedAs	版面配置「{0}」同你嘅偏好設定一齊儲存咗
 ShellText.SavedLayoutsUpdated	更新咗已儲存嘅版面配置：{0}
@@ -4633,7 +4633,7 @@ SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained	清理會改�
 SourceEditingErrors.CssLintRule	CSS 語法檢查
 SourceEditingErrors.DuplicateIdMessage	ID「{0}」喺呢份文件入面已經用咗。
 SourceEditingErrors.DuplicateIdRule	ID 重複
-SourceEditingErrors.FormattingWouldChangeCssContent	冇辦法安全噉排好 CSS 嘅格式。原始碼留低咗。
+SourceEditingErrors.FormattingWouldChangeCssContent	冇辦法安全咁排好 CSS 嘅格式。原始碼留低咗。
 SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained	排格式會改到 XML 內容；原始碼留低咗。
 SourceEditingErrors.InheritSourceLanguage	繼承語言
 SourceEditingErrors.LanguageEditingRequiresOneXHTMLDocumentRoot	要編輯語言，XHTML 文件一定要得一個根元素。
@@ -4670,9 +4670,9 @@ SourceEditingText.CompletionElementName	元素名稱
 SourceEditingText.CompletionIdHelp	目前資源入面嘅 ID
 SourceEditingText.CompletionPathHelp	本機 EPUB 資源或者片段目標
 SourceEditingText.CompletionUnusedIdHelp	目前資源入面未用嘅 ID
-SourceEditingText.CompletionVocabularyAttributeHelp	呢個格式為元素定義嘅屬性；值要自己輸入
+SourceEditingText.CompletionVocabularyAttributeHelp	呢個格式幫元素定義嘅屬性；值要自己輸入
 SourceEditingText.CompletionVocabularyElementHelp	呢個格式喺呢度准許嘅元素；標籤其餘語法要自己補齊
-SourceEditingText.CompletionVocabularyValueHelp	呢個格式為屬性定義嘅值
+SourceEditingText.CompletionVocabularyValueHelp	呢個格式幫屬性定義嘅值
 SourceEditingText.CssBlockFold	CSS 區塊
 SourceEditingText.AddAttribute	加入屬性
 SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	會套用去呢個目標，同埋佢喺呢個檔案入面嘅下層元素。EPUB 套件語言同其他檔案唔會改。
@@ -4686,7 +4686,7 @@ SourceEditingText.ChooseALanguageSetting	請揀一個語言設定。
 SourceEditingText.CleanHTMLReviewBeforeChangingTheDraft	清理 HTML · 改草稿之前先審閱
 SourceEditingText.ConvertBIToSemanticStrongEm	將 b/i 轉做語意標籤 strong/em
 SourceEditingText.CurrentHTMLDocumentLanguage	目前 HTML 文件語言
-SourceEditingText.CurrentHtmlFileTarget	目前 HTML 檔案
+SourceEditingText.CurrentHtmlFileTarget	目前嘅 HTML 檔案
 SourceEditingText.CurrentXhtmlSource	目前 XHTML 原始碼
 SourceEditingText.DetectedLanguageAmbiguous	證據唔夠，建議唔到語言。
 SourceEditingText.DetectedLanguageCandidate	{0}（{1}）· {2}
@@ -4727,9 +4727,9 @@ SourceEditingText.SerbianLatin	塞爾維亞文（拉丁字母）
 SourceEditingText.SetBothLangAndXmlLangOnThisTarget	喺呢個目標同時設定 lang 同 xml:lang。語言標籤嘅大小楷會統一。
 SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	將兩個語言屬性都設定做空白，寫明呢個目標嘅語言係未知。
 SourceEditingText.Source3	{0}{1} · 原始碼 {2}:{3}
-SourceEditingText.SourceFormattingHelp	套用之前請先審閱改動。文件有作者樣式嘅正文，同其他空白字元有意義嘅內容，都會原封不動。
+SourceEditingText.SourceFormattingHelp	套用之前請先審閱改動。如果文件有作者樣式，入面嘅正文會原封不動；其他空白字元有意義嘅內容都係。
 SourceEditingText.SourceFormattingOptions	原始碼格式選項
-SourceEditingText.SourceFormattingReflow	長嘅原始碼行換行
+SourceEditingText.SourceFormattingReflow	將長嘅原始碼行斷行
 SourceEditingText.SourceFormattingUseTabs	用定位字元縮排
 SourceEditingText.SourceFormattingWidth	理想行闊（欄數）
 SourceEditingText.SourceScopeEditsInFile	{0}（{1} 項編輯）
@@ -4906,14 +4906,14 @@ SourceEditingText.CompleteWhileTypingCommand	打字時補全
 SourceEditingText.CompletionOfferedWhileTyping	打標籤同屬性嗰陣會提供補全。
 SourceEditingText.CompletionOnRequestOnly	要求嗰陣先會提供補全。
 SourceModelErrors.InlineFormattingChange	切換行內格式
-SourceModelErrors.InlineFormattingRequiresBodyText	請揀選支援嘅 XHTML 正文文字，唔好切開標記。
+SourceModelErrors.InlineFormattingRequiresBodyText	請揀選支援嘅 XHTML 內文文字，唔好切開標記。
 SourceModelErrors.InlineFormattingSplitsAnEntity	選取範圍切開咗一個 XML 字元參照。請揀選完整嘅字元。
 SourceModelErrors.InvalidLanguageTag	請輸入格式正確嘅 BCP 47 語言標籤，例如 sr-Latn、sr-Cyrl 或者 en-GB。想語言設定留空，就用「繼承」或者「未知」。
 SourceModelErrors.LanguageTagLengthLimit	語言標籤最多 {0} 個字元。
-SourceModelErrors.OptimizationNormalizeClasses	統一產生咗嘅格式類別
+SourceModelErrors.OptimizationNormalizeClasses	統一自動產生嘅格式類別
 SourceModelErrors.RemoveClosingTag	移除結尾標籤
 SourceModelErrors.RemoveOpeningTag	移除開頭標籤
-SourceModelErrors.SelectTextForInlineFormatting	請先揀選要設定格式嘅文字。
+SourceModelErrors.SelectTextForInlineFormatting	先揀選要設定格式嘅文字。
 SourceModelErrors.TheSelectionSplitsAUnicodeCharacter	選取範圍切開咗一個 Unicode 字元。
 SourceModelErrors.TheSourceSelectionIsOutOfDate	原始碼選取範圍已經過時。
 SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo	呢份原始碼宣告咗基底 URI。請用「書」去佢嘅資源；程式唔會假設相對路徑點樣解析。
@@ -4924,15 +4924,15 @@ StarDictText.StarDictInfoFileExpected	請揀 StarDict 字典嘅 .ifo 檔案。
 StarDictText.StarDictInfoInvalid	{0} 唔係 StarDict 字典資訊檔。
 StarDictText.StarDictVersionNotSupported	唔支援 StarDict 版本「{0}」。
 StorageErrors.CannotResolveTheExportPath	解析唔到匯出路徑：{0}
-StorageErrors.ArchiveEntryLengthDiffers	檔案損壞咗：{0} 嘅長度同封存檔所寫嘅唔同。
+StorageErrors.ArchiveEntryLengthDiffers	檔案損壞咗：{0} 嘅長度同壓縮檔所寫嘅唔同。
 StyleEngineErrors.AStyleNeedsASingleValidClassToken	樣式需要單一個有效嘅類別名稱。
 StyleEngineErrors.AnotherNamedStyleAlreadyOwnsThisClass	另一個具名樣式已經用咗呢個類別。
-StyleEngineErrors.BodyTextStyle	正文
+StyleEngineErrors.BodyTextStyle	內文
 StyleEngineErrors.DirectFormattingCascadeConflict	喺 {1} 套用唔到 {0}：揀選咗嘅內容係由 {2}（{3}）嘅宣告控制。請調整嗰條規則，或者揀另一個值。
 StyleEngineErrors.DirectFormattingRequiresRevision	直接格式需要可以編輯嘅修訂版 EPUB。
 StyleEngineErrors.DirectFormattingUnresolvedValue	喺支援嘅 CSS 模型入面，解析唔到 {1} 入面 {0} 要求嘅值。冇改過任何嘢。
-StyleEngineErrors.DirectStylesheetChanged	產生咗嘅直接格式樣式表「{0}」喺格式指令以外改過。佢現有嘅 CSS 保留咗。
-StyleEngineErrors.DirectStylesheetDamaged	產生咗嘅直接格式樣式表「{0}」損壞咗。套用更多直接格式之前，請喺「程式碼」修復或者還原佢。
+StyleEngineErrors.DirectStylesheetChanged	自動產生嘅直接格式樣式表「{0}」喺格式指令以外改過。佢現有嘅 CSS 保留咗。
+StyleEngineErrors.DirectStylesheetDamaged	自動產生嘅直接格式樣式表「{0}」損壞咗。套用更多直接格式之前，請喺「程式碼」修復或者還原佢。
 StyleEngineErrors.DirectStylesheetLinkChange	將直接格式樣式表連結喺本書 head 其他樣式之後。
 StyleEngineErrors.FixTheXHTMLDraftBeforeApplyingAParagraphStyle	套用段落樣式之前，請先修正 XHTML 草稿。
 StyleEngineErrors.HeadingStyle	標題 {0}
@@ -4940,12 +4940,12 @@ StyleEngineErrors.ImageContextChanged	匯入圖片嗰陣，修訂版改過。你
 StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB	具名樣式只可以更改修訂版 EPUB。
 StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink	{0} 需要有 XHTML head 先放到樣式表連結。
 StyleEngineErrors.OptimizationAppearanceChanged	略過咗計算後外觀保持唔到嘅轉換。
-StyleEngineErrors.OptimizationMergeSpans	合併相鄰而等效嘅已產生 span
-StyleEngineErrors.OptimizationRemoveSpan	移除多餘嘅已產生 span
-StyleEngineErrors.OptimizationUncertainReferences	冇用嘅規則留低咗，因為指令碼或者讀唔到嘅 XML 可能會參照產生咗嘅類別。
-StyleEngineErrors.OptimizationUnsupportedCss	已略過：因為原始碼標記、作者寫嘅選擇器、條件規則或者唔支援嘅 CSS，所以冇辦法可靠噉證明外觀一樣。
-StyleEngineErrors.OptimizationVisualEmphasis	同視覺粗體或者斜體標記共用產生咗嘅基底
-StyleEngineErrors.PlaceImageCaretOrSelectImage	要插入圖片，請將游標擺喺正文入面；要編輯屬性，就揀選現有圖片。
+StyleEngineErrors.OptimizationMergeSpans	合併相鄰而等效嘅自動產生 span
+StyleEngineErrors.OptimizationRemoveSpan	移除多餘嘅自動產生 span
+StyleEngineErrors.OptimizationUncertainReferences	冇用到嘅規則留低咗，因為指令碼或者讀唔到嘅 XML 可能會參照自動產生嘅類別。
+StyleEngineErrors.OptimizationUnsupportedCss	已略過：因為原始碼標記、作者寫嘅選擇器、條件規則或者唔支援嘅 CSS，所以冇辦法可靠咁證明外觀一樣。
+StyleEngineErrors.OptimizationVisualEmphasis	同視覺粗體或者斜體標記共用自動產生嘅基底
+StyleEngineErrors.PlaceImageCaretOrSelectImage	要插入圖片，請將游標擺喺內文入面；要編輯屬性，就揀選現有圖片。
 StyleEngineErrors.QuoteStyle	引文
 StyleEngineErrors.SelectAnXHTMLParagraph	請揀選一個 XHTML 段落。
 StyleEngineErrors.SelectDirectFormattingProperties	請揀選至少一個支援而且有值嘅直接格式特性。
@@ -4955,9 +4955,9 @@ StyleEngineErrors.StyleUpdateAppearanceUnavailable	支援嘅 CSS 模型確定唔
 StyleEngineErrors.StyleUpdateTargetChanged	準備更新嗰陣，揀選咗嘅內容或者具名樣式改過。請再預覽目前嘅選取範圍。
 StyleEngineErrors.SubtitleStyle	副標題
 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts	套用樣式嗰陣，文件改過。你嘅草稿留低咗；請揀選段落再試。
-StyleEngineErrors.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle	產生咗嘅具名樣式表喺樣式編輯器以外改過；編輯樣式之前，請喺原始碼保留同審閱佢：{0}
+StyleEngineErrors.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle	自動產生嘅具名樣式表喺樣式編輯器以外改過；編輯樣式之前，請喺原始碼保留同審閱佢：{0}
 StyleEngineErrors.TheNamedStyleNoLongerExists	呢個具名樣式已經唔存在。
-StyleEngineErrors.TheNamedStylesCatalogIsDamaged	具名樣式目錄損壞咗：{0}
+StyleEngineErrors.TheNamedStylesCatalogIsDamaged	具名樣式清單損壞咗：{0}
 StyleEngineErrors.TheParagraphSelectionIsStaleSelectItAgain	段落選取範圍已經過時；請再揀選一次。
 StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied	套用字元格式之前，文字改過。請再揀選一次。
 StyleEngineErrors.UnsupportedParagraphStyleTag	唔支援呢個段落樣式標籤。
@@ -4981,7 +4981,7 @@ SynchronizationText.SyncNeedsPdfCalibration	PDF：要先校準頁面
 SynchronizationText.SyncNoPdfMarker	PDF：冇來源頁碼標記
 SynchronizationText.SyncNoOriginalAnchor	原版：冇明確嘅文字／頁面錨點
 SynchronizationText.SyncNoRevisionAnchor	修訂版：冇明確嘅文字／頁面錨點
-SynchronizationText.SyncNowFromTheActiveSource	以使用緊嘅來源即刻同步
+SynchronizationText.SyncNowFromTheActiveSource	跟使用緊嘅來源即刻同步
 SynchronizationText.SyncPdfOriginalLabel	PDF + 原版
 SynchronizationText.SyncPdfRevisionLabel	PDF + 修訂版
 SynchronizationText.SyncPreparing	準備緊同步呢啲書…
@@ -4998,10 +4998,10 @@ TypographyErrors.AsciiFoldingNoSpelling	照原樣留低：呢個字詞有啲字�
 TypographyErrors.CanonicalNormalizationChange	Unicode 標準正規化
 TypographyErrors.ConfusableScriptChange	{0} · {1} 轉做 {2}
 TypographyErrors.ExpandPresentationLigature	拆開顯示用連字
-TypographyErrors.JoinOcrLineWrap	接合可能係 OCR 斷開嘅行
-TypographyErrors.PlaceCaretForAuthorCharacter	要插入呢個字元，請將單一游標擺喺 XHTML 正文入面。
-TypographyErrors.PlainPunctuationChange	簡單標點
-TypographyErrors.PunctuationUnknownQuoteConvention	照原樣留低：唔知呢段文字嘅語言用邊種引號。請宣告語言，或者揀簡單標點。
+TypographyErrors.JoinOcrLineWrap	駁返疑似 OCR 斷行
+TypographyErrors.PlaceCaretForAuthorCharacter	要插入呢個字元，請將單一游標擺喺 XHTML 內文入面。
+TypographyErrors.PlainPunctuationChange	純 ASCII 標點
+TypographyErrors.PunctuationUnknownQuoteConvention	照原樣留低：唔知呢段文字嘅語言用邊種引號。請宣告語言，或者揀「純 ASCII 標點」。
 TypographyErrors.PunctuationUnpairedQuote	照原樣留低：呢個引號冇配對，或者可以係開引號，又可以係關引號。
 TypographyErrors.RemoveDiscretionaryHyphen	移除選擇性連字號
 TypographyErrors.SelectQuoteConvention	請為呢個語言揀明用邊種引號慣例。
@@ -5032,7 +5032,7 @@ UiText.BundledBooksDidNotProduceTheirExpectedEditorialDifferences	隨附嘅書�
 UiText.ChangeNavigationFailedMessage	改動導覽失敗：{0}
 UiText.CheckedSourceSelectedSuffix	 · 揀選咗檢查過嘅原始碼
 UiText.CodeComparisonHelp	原始碼檢視。語意改動會喺「改動」列明；想睇視覺差異標記，請用「設計」或者「分割」。
-UiText.ContinuousPositionDetail	連續編輯版面冇顯示出嚟嘅印張號碼。
+UiText.ContinuousPositionDetail	連續編輯版面冇呈現出嚟嘅印張號碼。
 UiText.CouldNotOpenResourceMessage	開啟唔到資源：{0}
 UiText.Demo	示範
 UiText.DemoLoadFailed	載入唔到示範：{0}
@@ -5053,14 +5053,14 @@ UiText.Images	圖片
 UiText.Inspector	檢閱器
 UiText.InspectorHiddenPanelsOrSearchCommandsCanShowIt	檢閱器隱藏咗 · 用「面板」或者「搜尋指令」就可以再顯示
 UiText.InterfaceLanguageAppliesAtNextStart	介面語言：{0} · BookProof 下次啟動嗰陣生效 · 本書語言冇改過
-UiText.InvalidConfiguration	Studio 設定無效。視窗尺寸、操作延遲同 PDF 顯示／快取上限一定要係有效而且大過零嘅值；防抖時間可以係零。
+UiText.InvalidConfiguration	Studio 設定無效。視窗尺寸、操作延遲同 PDF 呈現／快取上限一定要係有效而且大過零嘅值；防抖時間可以係零。
 UiText.Language2	語言…
 UiText.LicensesAndThirdPartyNotices	授權同第三方聲明
 UiText.LightDocumentPaper	淺色文件紙張
 UiText.LinkedPreviewEditable	已連結預覽 · 可編輯
 UiText.MissingBundledResource	缺少隨附嘅資源：{0}
 UiText.NativePDFImageFontVerificationFailed	原生 PDF／圖片／字型驗證失敗。
-UiText.NativeSvgVerificationFailed	原生 SVG 顯示驗證失敗。
+UiText.NativeSvgVerificationFailed	原生 SVG 呈現驗證失敗。
 UiText.NativeTextShapingVerificationFailed	原生文字塑形驗證失敗。
 UiText.NoPdf	冇 PDF
 UiText.EpubEditor	EPUB 編輯器
@@ -5079,7 +5079,7 @@ UiText.ReadOnlyOriginal	唯讀原版
 UiText.RecoveryCopyCouldNotBeWritten	回復版本寫入唔到：{0}
 UiText.RecoveryCouldNotBeRestored	回復版本還原唔到：{0}
 UiText.RenderedSheetPosition	編輯器印張 {0}/{1}
-UiText.RenderedSheetPositionDetail	編輯器顯示嘅印張：第 {0} 張，共 {1} 張；呢個分頁方式淨係用嚟檢視。
+UiText.RenderedSheetPositionDetail	編輯器呈現嘅印張：第 {0} 張，共 {1} 張；呢個分頁方式淨係用嚟檢視。
 UiText.ReplacePdfWithoutSaving	唔儲存就取代
 UiText.ReplaceSourcePDF	取代來源 PDF
 UiText.ResizeVisibleSourcesHelp	調整睇得到嘅來源嘅大小，唔會取代佢哋嘅編輯器。
@@ -5102,7 +5102,7 @@ UiText.SourceSelectedLanguageMenu	揀選咗嘅元素嘅語言…
 UiText.StartOpenBook	開啟 EPUB 就可以開始
 UiText.TheBookProofMarkHasNoVectorPath	BookProof 標誌冇向量路徑。
 UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof 標誌一定要用標準嘅 24 單位檢視框。
-UiText.TheSerbianInterfaceCatalogIsMissing	呢個組建缺少塞爾維亞文介面目錄。
+UiText.TheSerbianInterfaceCatalogIsMissing	呢個組建缺少塞爾維亞文介面文字檔。
 UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\n呢份文件有未套用嘅草稿。儲存專案會包括所有開住嘅草稿。「捨棄」淨係影響呢份草稿。關閉永遠唔會喺 EPUB 移除資源。
 UiText.ThisFindingDescribesCommittedContentItsSourceHasA	呢項檢查結果講嘅係已提交嘅內容；佢嘅原始碼有未處理嘅草稿。請套用或者捨棄嗰份草稿，再執行「驗證」，或者睇目前原始碼嘅語法診斷。
 UiText.UnhandledNonExceptionObject	未處理嘅非 Exception 物件：{0}
@@ -5126,7 +5126,7 @@ UiText.WorkOpening	開啟緊…
 UiText.RefreshCanceled	已取消 · 下次重新整理之前，工作區唔會有新結果
 UiText.WorkRefreshing	比對同排版緊…
 UiText.WorkValidating	驗證緊…
-UiText.WorkRenderingPdf	顯示緊 PDF 頁面…
+UiText.WorkRenderingPdf	呈現緊 PDF 頁面…
 UiText.WorkSearching	搜尋緊…
 UiText.InterfaceEventOperation	介面動作
 UiText.SearchEverywhereWithShortcuts	全面搜尋（連撳兩下 Shift）；淨係搵指令：{0}
@@ -5134,13 +5134,13 @@ UiText.PageBreaksHelp	畫出本書自己嘅印刷頁碼標記（doc-pagebreak）
 UiText.MacLaunchPermissionPrompt	macOS 隔離咗呢份未簽署嘅 BookProof。如果你信得過佢嘅來源，係咪淨係准許開啟呢一份？[y/N]
 UiText.MacLaunchNeedsTerminal	開啟之前，請喺「終端機」執行 BookProof.sh，嚟審閱同准許呢份下載返嚟嘅複本。
 UiText.MacLaunchCanceled	取消咗啟動 BookProof。
-UiText.MacLaunchPreparationFailed	macOS 准許唔到呢份 BookProof。請確認你改得到佢嘅資料夾，再執行 BookProof.sh。
+UiText.MacLaunchPreparationFailed	macOS 冇辦法准許呢份 BookProof。請確認你改得到佢嘅資料夾，再執行 BookProof.sh。
 UiText.MacLaunchIntegrityFailed	BookProof 套件通過唔到檔案完整性檢查。請睇上面嘅詳情，再喺官方 GitHub 發佈頁下載同解壓一份新嘅。
 UiText.ApplicationTheme	應用程式主題
-UiText.RibbonProblemCategory	類別
+UiText.RibbonProblemCategory	分類
 UiText.ValidationFamilyCount	{0} {1}
-UiText.ValidationFamilyCountsName	按類別嘅驗證檢查結果：{0}
-UiText.ListProblemsOfEveryCategory	列出所有類別嘅驗證問題
+UiText.ValidationFamilyCountsName	驗證檢查結果（按分類）：{0}
+UiText.ListProblemsOfEveryCategory	列出所有分類嘅驗證問題
 UiText.ListOnlyValidationCategory	淨係列出 {0} 嘅驗證問題
 UiText.ValidationCanceled	取消咗驗證 · 保留上次完成嘅結果
 UiText.RibbonDraftCount	草稿（{0}）
@@ -5150,7 +5150,7 @@ UiText.WindowClose	關閉視窗
 UiText.StatusProofLanguage	語言 {0}
 UiText.Ribbon	功能區
 UiText.NoSelectedText	未揀選文字
-UiText.DirectFormattingHelp	幫直接設定格式嘅文字加底線，即係用 style 屬性或者產生咗嘅格式類別嗰啲，同淨係繼承具名樣式嘅文字分開。呢啲標記永遠唔會入到書。
+UiText.DirectFormattingHelp	幫直接設定格式嘅文字加底線，即係用 style 屬性或者自動產生嘅格式類別嗰啲，同淨係繼承具名樣式嘅文字分開。呢啲標記永遠唔會入到書。
 UiText.OcrDifferencesHelp	標出比對緊嘅兩本書有差異嘅文字。熄咗標記，比對、篩選同揀選咗嘅改動都會保留；呢啲標記永遠唔會入到書。
 UiText.RemoveSourceTitle	要喺專案移除{0}？
 UiText.ZoteroUpdateRecordsTitle	由 Zotero 更新記錄
@@ -5162,7 +5162,7 @@ UiText.WorkspaceReadingTitle	閱讀
 UiText.WorkspacePrintTitle	列印／排版
 UiText.WorkspaceStructureTitle	結構
 UiText.WorkspaceReviewTitle	審閱／校對
-UiText.WorkspacePublishingTitle	發佈
+UiText.WorkspacePublishingTitle	出版
 UiText.WorkspaceStylesTitle	樣式／字體排印
 UiText.WorkspaceReferencesTitle	參考文獻／研究
 UiText.WorkspaceAccessibilityTitle	無障礙
@@ -5171,11 +5171,11 @@ UiText.WorkspaceDesignerTitle	工作區設計工具
 UiText.WorkspaceCommandTitle	{0} 工作區
 UiText.WorkspaceAlreadyOpen	{0} 工作區已經開啟咗。
 UiText.FileReferencesListed	「搵」列出咗修訂版提到 {0} 嘅 {1} 個位置。
-UiText.InvalidSearchRegistration	搜尋類別 {0} 無效或者重複。
+UiText.InvalidSearchRegistration	搜尋分類 {0} 無效或者重複。
 UiText.InvalidMenuRegistration	{0} 嘅應用程式選單登記無效或者重複。
 UiText.InvalidRibbonRegistration	{0} 嘅功能區登記無效或者重複。
 UiText.WorkspaceRegistrationInvalid	{0} 嘅工作區登記缺少、重複或者無效。
-UiText.WorkspaceCollisionQuestion	已經保留咗一個叫 {0} 或者識別碼相同嘅工作區。要取代佢，定係兩個都保留，並且喺名稱加編號？
+UiText.WorkspaceCollisionQuestion	已經保留咗一個叫 {0} 或者識別碼相同嘅工作區。要取代佢，定係兩個都保留，喺名稱加編號？
 UiText.ReplaceWorkspace	取代
 UiText.KeepBothWorkspaces	兩個都保留
 UiText.CompleteWhileTypingHelp	打標籤嗰陣，提供 XHTML 名稱、屬性、類別、ID 同連結。你未揀建議之前，唔會插入任何嘢；隨時撳 {0}+Space 都可以要求建議。
@@ -5183,7 +5183,7 @@ UiText.MacLaunchReadme	喺 macOS 第一次啟動：請喺「終端機」執行 B
 UiText.PrintGroupProfile	設定檔
 UiText.PrintGroupPageSetup	頁面設定
 UiText.PrintGroupBinding	裝訂
-UiText.PrintGroupColumns	欄
+UiText.PrintGroupColumns	分欄
 UiText.PrintGroupPreview	預覽
 UiText.PrintGroupSettings	設定
 UiText.PrintGroupFonts	字型
@@ -5192,13 +5192,13 @@ UiText.PrintGroupSpacing	間距
 UiText.PrintGroupTextFlow	文字排列
 UiText.PrintGroupCss	CSS 同樣式
 UiText.PrintGroupText	文字
-UiText.PrintGroupHeuristics	自動推斷
+UiText.PrintGroupHeuristics	推測處理
 UiText.PrintGroupStructure	結構
 UiText.PrintGroupTransform	轉換
 UiText.PrintGroupReview	審閱
 UiText.PrintGroupCover	封面
 UiText.PrintGroupContents	目錄同索引
-UiText.PrintGroupRunning	頁首頁尾
+UiText.PrintGroupRunning	頁首同頁尾
 UiText.PrintGroupOutput	輸出
 UiText.PrintGroupSheet	印張同裝訂
 UiText.PrintGroupRange	輸出範圍
@@ -5218,7 +5218,7 @@ UiText.RefreshCitationsTitle	重新整理引用同參考書目
 UiText.SourceCoordinatesTitle	出處座標
 UiText.ZoteroConnectionTitle	Zotero 連接
 UiText.ZoteroWebConnectionTitle	Zotero Web API 連接
-UiText.AnInterfaceCatalogIsMissing	介面目錄 {0} 冇 {1} 嘅文字
+UiText.AnInterfaceCatalogIsMissing	介面文字檔 {0} 冇 {1} 嘅文字
 ValidationErrors.Epub2RequiresNcxManifestItem	EPUB 2 要求 spine 指住檔案清單入面嘅 NCX 項目。
 ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2 嘅 NCX 一定要有導覽圖，入面最少要有一個項目。
 ValidationErrors.Epub2UnsupportedContent	EPUB 2 唔支援呢啲 XHTML 元素：{0}。
@@ -5301,7 +5301,7 @@ WorkspaceModelErrors.InvalidProofingTerm	請輸入有字母嘅詞語，唔可以
 WorkspaceModelErrors.InvalidTypographyOptions	字體排印更正設定無效。
 WorkspaceModelErrors.InvalidTypographySubstitution	請用 old => new 嘅寫法，輸入照字面用嘅模式（唔可以留空）同有效嘅取代內容。
 WorkspaceModelErrors.ProofingReplacementNotOffered	呢項檢查結果冇提供呢個取代內容。
-WorkspaceModelErrors.SelectTextToAnnotate	請先揀選要標註嘅文字。
+WorkspaceModelErrors.SelectTextToAnnotate	先揀選要標註嘅文字。
 WorkspaceModelErrors.SelectTypographyCorrections	預覽之前，請自己揀選至少一項更正。
 WorkspaceModelErrors.TypographyLanguageRequired	引號、字詞連接或者 OCR 更正，都要揀有效嘅語言標籤。
 ZoteroDesktopErrors.CredentialStoreRefused	系統憑證儲存區拒絕咗要求，或者處理失敗。
@@ -5361,7 +5361,7 @@ ZoteroUiText.ZoteroWebKeyLabel	Zotero API 金鑰
 ZoteroUiText.ZoteroWebKeyMalformedHint	Zotero API 金鑰淨係有字母同數字。
 ZoteroUiText.ZoteroWebChecking	問緊 Zotero 呢條金鑰可以讀取啲乜…
 ZoteroUiText.ZoteroWebStatusConnected	Zotero Web API 用 {0} 嘅身分連接咗。
-ZoteroUiText.ZoteroWebStatusRefused	Zotero 拒絕咗呢條金鑰：佢唔啱、畀撤銷咗，或者唔准讀取任何書庫。唔會再傳送佢；請用有效嘅金鑰連接。
+ZoteroUiText.ZoteroWebStatusRefused	Zotero 拒絕咗呢條金鑰：佢唔啱、撤銷咗，或者唔准讀取任何書庫。唔會再傳送佢；請用有效嘅金鑰連接。
 ZoteroUiText.ZoteroWebStatusThrottled	Zotero 要求 BookProof 等一陣先再問。之前讀到嘅記錄仲用得；請過幾分鐘再重新整理。
 ZoteroUiText.ZoteroWebStatusUnreachable	連唔到 Zotero Web API。之前讀到嘅記錄仲用得；連線恢復之後請重新整理。
 ZoteroUiText.ZoteroWebStatusInvalid	Zotero Web API 嘅回應方式 BookProof 讀唔到。
@@ -5389,7 +5389,7 @@ ZoteroUiText.ZoteroMetadataChanged	喺 Zotero 改過：{0}
 ZoteroUiText.ZoteroMetadataUnchanged	冇改過
 ZoteroUiText.ZoteroMetadataMissing	已經唔喺佢嘅 Zotero 書庫；儲存咗嘅記錄會留低
 ZoteroUiText.ZoteroMetadataUnavailable	未讀到，因為佢嘅書庫讀唔到；儲存咗嘅記錄會留低
-ZoteroUiText.ZoteroMetadataUpdated	由 Zotero 更新咗嘅記錄：{0}；已經唔喺嗰度：{1}，未讀到：{2}，兩樣都照儲存咗嘅樣保留。重新整理就會再顯示引用。
+ZoteroUiText.ZoteroMetadataUpdated	由 Zotero 更新咗嘅記錄：{0}；已經唔喺嗰度：{1}，未讀到：{2}，兩樣都照儲存咗嘅樣保留。重新整理就會再呈現引用。
 ZoteroUiText.ZoteroFieldType	類型
 ZoteroUiText.ZoteroFieldTitle	標題
 ZoteroUiText.ZoteroFieldDate	日期

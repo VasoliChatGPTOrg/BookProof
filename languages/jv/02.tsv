@@ -73,7 +73,7 @@
 373	Central Directory rusak.
 374	Cacahe entri ing End Of Central Directory ora cocok karo cacahe entri ing Central Directory.
 375	Offset menyang Central Directory ora bisa disimpen ing Int64.
-376	Arsip sing dipisah utawa kapérang ora didhukung.
+376	Arsip sing dipisah utawa kaperang ora didhukung.
 377	Entri sing dienkripsi mbutuhake sandhi.
 378	Bandhingan
 379	Bali menyang editor
@@ -109,11 +109,11 @@
 409	Tampilake paling ora siji sumber referensi.
 410	Asli ora katon. Asli tetep dilampirake lan bandhingan ora owah.
 411	Asli wis katon maneh.
-412	PDF pindaian ora katon. PDF tetep dilampirake bareng jajarane.
+412	PDF pindaian ora katon. PDF tetep dilampirake bareng panjajarane.
 413	PDF pindaian wis katon.
 414	Lampirake asli sadurunge ditampilake.
 415	Lampirake PDF pindaian sadurunge ditampilake.
-416	Bukak ruang kerja Bandhingake kanggo milih sumber referensi sing katon.
+416	Buka ruang kerja Bandhingake kanggo milih sumber referensi sing katon.
 417	Batal
 418	Sumber daya tata letak kudu angka positif sing winates: {0}
 419	Tutup
@@ -133,7 +133,7 @@
 433	Basa
 434	Ora ditemtokake
 435	Bagean saiki
-436	Kabeh buku
+436	Buku wutuh
 437	Ekspor…
 438	Owahan sing diusulake: {0}
 439	Pilihan
@@ -142,7 +142,7 @@
 442	Rata tengen
 443	Trapake ing draf
 444	Ekspor EPUB
-445	Bukak EPUB revisi dhisik.
+445	Buka EPUB revisi dhisik.
 446	Ganti jeneng
 447	Validasi
 448	Perataan
@@ -176,7 +176,7 @@
 476	Grup liyane
 477	Item galeri sabanjure
 478	Item galeri sadurunge
-479	Ukuran inden ing kolom
+479	Ukuran inden (kolom)
 480	Margin kiwa
 481	Jarak baris
 482	Margin tengen
@@ -184,7 +184,7 @@
 484	Mati
 485	Aktif
 486	{0} · {1}
-487	EPUB k. {0}
+487	EPUB kc. {0}
 488	Tinjau
 489	Saben sumber daya HTML duwe editor lan draf dhewe. Pilihan, ketikan, tempelan lan editan paragraf tetep ana ing file iku. Nggabung utawa misah file EPUB mbutuhake printah struktural sing kapisah lan ora kasedhiya ing kene.
 490	Tab liyane
@@ -195,7 +195,7 @@
 495	Paske jembare
 496	Koreksi sing ditrapake ing draf Revisi: {0}.
 497	Sumber, pilihan utawa profil owah nalika koreksi isih dibukak. Editan panjenengan sing luwih anyar dijaga.
-498	Pilih obyek sing cocog ing dokumen.
+498	Pilih obyek sing cocok ing dokumen.
 499	XHTML saiki
 500	Aktif
 501	Mati
@@ -206,7 +206,7 @@
 506	Basa kamus
 507	Otomatis
 508	Goleki tembung ing kamus
-509	Nggoleki tembung ing kamus sing diimpor kanggo basane. Mung file iku sing diwaca; tembung mung dikirim menyang wiktionary.org yen panjenengan mencet Bukak ing Wiktionary. Tembung sing ora ana ing kamus durung mesthi kliru. Kamus sing ditambahake diwenehi basa saka isian Basa.
+509	Nggoleki tembung ing kamus sing diimpor kanggo basane. Mung file iku sing diwaca; tembung mung dikirim menyang wiktionary.org yen panjenengan mencet Buka ing Wiktionary. Tembung sing ora ana ing kamus durung mesthi kliru. Kamus sing ditambahake diwenehi basa saka isian Basa.
 510	Tembung
 511	Goleki
 512	Artikel
@@ -232,7 +232,7 @@
 532	Daptar kamus ora bisa disimpen.
 533	Impor kamus StarDict (.ifo)
 534	Kamus ora ditambahake: {0}
-535	Bukak ing Wiktionary
+535	Buka ing Wiktionary
 536	Mbukak kaca tembung iki ing wiktionary.org ing browser panjenengan. Tembung mung dikirim yen tombol iki dipencet.
 537	Kaca tembung ing {0} dibukak ing browser.
 538	Browser ora bisa dibukak kanggo {0}; ora ana sing dikirim.
@@ -249,7 +249,7 @@
 549	Panggantian ora bisa nglangkahi wates file XHTML. Ganti ing saben file kanthi kapisah.
 550	Kaca EPUB {0}
 551	 · #{0}
-552	Bukak EPUB revisi sing bisa diedit dhisik.
+552	Buka EPUB revisi sing bisa diedit dhisik.
 553	Rentang panggantian tumpang tindih utawa ora valid ing {0}
 554	Rentang teks sing dirender tumpang tindih ing {0}
 555	Substitusi tangkapan/konteks regex ora didhukung ing teks pangganti. Gunakake pangganti harfiah tanpa $1, ${{name}}, $&, $$ utawa sintaksis substitusi sing padha.
@@ -270,7 +270,7 @@
 570	Kaca iki ora duwe teks utawa gambar kanggo panggonan tinta.
 571	Tinta ing kaca
 572	Ora bisa nampilake {0}.
-573	Bukak elemen <{0}> ing Kode kanggo ndeleng isine.
+573	Buka elemen <{0}> ing Kode kanggo ndeleng isine.
 574	Teks paragraf
 575	Rentang format langsung: {0}
 576	Garisan tampilan dokumen ing piksel CSS
@@ -284,7 +284,7 @@
 584	{0} × {1} piksel
 585	Draf ora valid, durung ditrapake. 
 586	Ora ana pratinjau kanggo jinis sumber daya iki.
-587	Bukak ing Kode
+587	Buka ing Kode
 588	Pilih lan salin teks. Sumber iki ora bisa diowahi.
 589	Owahi ukuran kolom sumber {0} lan {1}
 590	Owahi ukuran panel Kode lan Desain

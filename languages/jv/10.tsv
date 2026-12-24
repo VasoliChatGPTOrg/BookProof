@@ -25,10 +25,10 @@
 2725	Properti CSS liyane sing dicopot
 2726	Profil piranti output
 2727	Peta nomer kaca lanjutan
-2728	Siji pranyatan ing saben baris utawa ing antarane titik koma; # miwiti komentar. Panomeran miturut kaca fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Pencerminan: align = outside, inside utawa center. Cithakan uga bisa nyebut {{physical}} lan {{historical}}. Ora ana isi peta sing dilakokake.
+2728	Siji pranyatan ing saben baris utawa ing antarane titik koma; # miwiti komentar. Panomeran miturut kaca fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Cerminan: align = outside, inside utawa center. Cithakan uga bisa nyebut {{physical}} lan {{historical}}. Ora ana isi peta sing dilakokake.
 2729	Ukuran kethok
 2730	Kompres output
-2731	Kesesuaian output
+2731	Standar output
 2732	DPI target gambar (0 = asli)
 2733	Kualitas JPEG gambar sing disampel ulang
 2734	Jaga hyperlink
@@ -57,7 +57,7 @@
 2757	Ukuran kaca ing lembar
 2758	Paske karo lembar nggedhekake utawa nyilikake kaca kanthi rata nganti ngebaki area sing bisa dicetak printer. Tampilan lembar lan priksa pracetak nyebut skalane. Ing ukuran nyata ora ana sing diskala.
 2759	Kaca saben kateren
-2760	Digunakake kateren khusus: kelipatan papat, amarga saben lembar tekuk ngemot patang kaca.
+2760	Digunakake kateren khusus: cacah kaca sing bisa dipara papat, amarga saben lembar tekuk ngemot patang kaca.
 2761	Ukuran dhasar
 2762	Skala ukuran font
 2763	Ukuran sing dadi pasangan tingkat font logis.
@@ -75,7 +75,7 @@
 2775	Saka CSS buku ({1}): {0}
 2776	Saka piranti output: {0}
 2777	Saka arah kaca buku: {0}
-2778	Turunan (default {0})
+2778	Warisan (default {0})
 2779	Mung ngowahi carane antarmuka nampilake nilai; ora digunakake cetakan
 2780	Disetel ing profil; ngganti {0} saka CSS buku
 2781	Disetel ing profil; ngganti {0} saka arah kaca buku
@@ -123,7 +123,7 @@
 2823	Normalisasi teks
 2824	Aturan transformasi
 2825	Owahi {0}
-2826	{0} ({1}): nilai {2} ora ditampa, mula isian iki manut turunan
+2826	{0} ({1}): nilai {2} ora ditampa, mula isian iki nganggo nilai warisan
 2827	{0}: setelan ora didhukung, dijaga tanpa owahan
 2828	Isian iki ora ana pengaruhe ing kene lan ditulis maneh tanpa owahan nalika diekspor. Pilih nilai sing ditolak kanggo nampilake isiane; Enter pindhah mrana.
 2829	Temuan profil ({0})
@@ -152,13 +152,13 @@
 2852	Panyiapan
 2853	Output Cetak
 2854	Tipografi
-2855	Normalisasi teks, heuristik lan deteksi struktur manut turunan maneh.
+2855	Normalisasi teks, heuristik lan deteksi struktur nganggo nilai warisan maneh.
 2856	Proyek nggunakake profil cetak “{0}” sing disimpen.
 2857	Profil cetak ora bisa disimpen.
 2858	Profil cetak “{0}” iku salinan saka sing sadurunge.
 2859	Profil cetak “{0}” disimpen bareng prasetel panjenengan.
 2860	Profil cetak
-2861	Profil cetak anyar “{0}”: saben setelan manut turunan.
+2861	Profil cetak anyar “{0}”: saben setelan nganggo nilai warisan.
 2862	{0} ora diowahi: {1}
 2863	{0} ana ing inspektur setelan cetak.
 2864	Gunakake profil “{0}”
@@ -243,12 +243,12 @@
 2943	Cetakan ora nrapake setelan “{0}” kaya sing disebut profil: versi iki ora bisa.
 2944	Aturan CSS ing profil cetak mbutuhake gaya inline dijaga.
 2945	Heuristik ora bisa maca {0}; dicetak kaya sing ditulis.
-2946	Inden sing diketik tetep kaya sing ditulis ing cetakan amarga inden CSS-e ora bisa disetel: {0}
+2946	Inden sing diketik tetep kaya sing ditulis ing cetakan amarga inden CSS ora bisa disetel: {0}
 2947	Usulan heuristik sing kurang kuwat kanggo ditrapake ing cetakan tanpa pangawasan: {0}; tinjau nganggo Pangolahan heuristik.
 2948	Mung aturan teks ing profil cetak sing ndhukung ekspresi reguler.
 2949	Aturan cetak {0}
 2950	Aturan cetak {0} ora ditrapake. {1}
-2951	Header utawa footer ora cukup: margin ora duwe papan ing jarake, utawa tekse luwih amba tinimbang area teks.
+2951	Papan kanggo header utawa footer ora cukup: margin ora duwe papan ing jarake, utawa tekse luwih amba tinimbang area teks.
 2952	Header utawa footer nyebut “{0}”, sing dudu token; dicetak kaya sing ditulis.
 2953	Deklarasi singkatan ing {1} sing dijaga kaya sing ditulis, amarga nilaine ora bisa dipisah kanthi mesthi: {0}.
 2954	Dhuwur baris ing {1} sing ora bisa dibandhingake karo dhuwur baris minimal lan dijaga kaya sing ditulis: {0}.
@@ -256,11 +256,11 @@
 2956	{0}, baris {1}
 2957	{0} ora nyambung menyang lembar gaya sing padha karo dokumen pisanan; ing tata letak cetak saben lembar gaya ditrapake ing kabeh buku.
 2958	Tata letak cetak ora bisa nggambar gambar {0}.
-2959	Tata letak cetak ora bisa ngemot {0}; sing ngrujuk mrana dicetak tanpa sumber daya iku.
+2959	{0} ora bisa dimuat ing tata letak cetak; sing ngrujuk mrana dicetak tanpa sumber daya iku.
 2960	{0} ora bisa didekode nganggo enkoding sing dideklarasikake; ora dicetak.
 2961	{1} duwe konten sing ora bisa ditata cetakan kaya karepe buku: <{0}>, {2}×. Bandhingake kaca cetak karo buku.
-2962	Ana rumus ing {0} sing luwih amba tinimbang kacane, mula kethok.
-2963	Teks “{0}” kethok dening kothak sing ngemot.
+2962	Ana rumus ing {0} sing luwih amba tinimbang kacane, mula kekethok.
+2963	Teks “{0}” kekethok kothak sing ngemot.
 2964	Tata letak cetak ora nrapake atribut {1} saka elemen root utawa body ing {0}.
 2965	Urutan maca ndhaptar {0}, sing ora ana ing buku; ora dicetak.
 2966	Prasetel margin “{0}” ora dingerteni; kaca nggunakake margin “{1}”.
@@ -296,5 +296,5 @@
 2996	Buka buku dhisik.
 2997	Buka EPUB revisi dhisik.
 2998	Buka revisi dhisik.
-2999	Revisi, draf utawa profil owah. Pratinjau optimalisasi maneh.
+2999	Revisi, draf utawa profil owah. Gawe pratinjau optimalisasi maneh.
 3000	Cakupan bandhingan proyek ora didhukung. Proyek ora dibukak lan ora diowahi.

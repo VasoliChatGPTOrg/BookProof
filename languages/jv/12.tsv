@@ -49,7 +49,7 @@
 3349	Ing dokumen dhewe
 3350	Setelan iki disimpen bareng proyek. Gunakake Segerake sitasi kanggo nrapake owahan ing daptar pustaka gaweyan sing wis ana lan nganyari sitasine ing langkah sing padha.
 3351	Sertakake uga rekaman iki sanajan ora disitasi
-3352	Tautake sitasi utawa pilih rekaman ing Setelan daptar pustaka dhisik.
+3352	Sambungake sitasi utawa pilih rekaman ing Setelan daptar pustaka dhisik.
 3353	Selehake kursor ing bab sing ana ing urutan maca buku, utawa pilih panggonan liya ing Setelan daptar pustaka.
 3354	Format sitasi: {0}. {1} Iki ditemtokake gaya proyek {2}; pilih gaya liya ing Gaya sitasi kanggo ngowahi.
 3355	Sitasi mlebu ing cathetan sikil.
@@ -81,7 +81,7 @@
 3381	format sitasi ora disebut
 3382	Gaya gawan wis owah wiwit dipilih proyek (versi sing disimpen {0}). Yen digunakake maneh, versi saiki sing disimpen.
 3383	Pratinjau ngrender saben bagean gaya sing digunakake.
-3384	Bagean sing ora dirender miturut pratinjau: {0}:
+3384	Pratinjau nyebut bagean sing ora dirender ({0}):
 3385	Pilih gaya kanggo ndeleng pratinjau sitasi lan daptar pustaka.
 3386	Sitasi ing buku ({0} pisanan saka {1})
 3387	Buku durung duwe sitasi kanthi link; daptar pustaka nampilake rekaman pustaka sing pisanan.
@@ -125,7 +125,7 @@
 3425	Pustaka lokal owah nalika impor kabukak. Wiwiti impor maneh kanggo ndeleng rekaman saiki.
 3426	Pustaka bibliografi lokal ora bisa diwaca.
 3427	Impor dhisik pustaka bibliografi menyang proyek.
-3428	“{0}” ditautake tanpa ngowahi tekse; rekaman: {1}.
+3428	“{0}” disambungake tanpa ngowahi tekse; rekaman: {1}.
 3429	Golek rekaman
 3430	Rekaman bibliografi
 3431	Tanpa lokator
@@ -136,10 +136,10 @@
 3436	Bagean
 3437	Paragraf
 3438	Jilid
-3439	Tautake
+3439	Sambungake
 3440	Teks sitasi “{0}” ing {1}. Teks ora ditulis maneh.
 3441	edisi {0}
-3442	Ora ana sitasi sing ditautake ing proyek iki.
+3442	Ora ana sitasi sing disambungake ing proyek iki.
 3443	Copot link
 3444	Sitasi ing pilihan
 3445	Sitasi ing dokumen iki
@@ -156,7 +156,7 @@
 3456	Pindhah mudhun
 3457	Copot
 3458	Tambah
-3459	Ora ana siji sitasi kanthi link ing pilihan. Pilih sitasine, utawa tautake teks nganggo Tautake sing wis ana.
+3459	Pilihan iki ora nuduhake siji sitasi kanthi link. Pilih sitasine, utawa sambungake teks nganggo Sambungake sing ana.
 3460	“{0}” dianyari; rekaman sing disitasi: {1}; teks ora owah.
 3461	Ing kursor ing {0}. Sitasi dirender nganggo basa “{1}” saka tekse.
 3462	Teks sing dipilih: “{0}”
@@ -166,7 +166,7 @@
 3466	Tambah rekaman kanggo ndeleng sitasi.
 3467	Sisipake
 3468	Kursor, draf utawa pustaka owah nalika sitasi disusun. Ora ana sing disisipake; tambah maneh.
-3469	Pilihan, draf utawa pustaka owah. Pilih maneh sitasi kanggo nautake.
+3469	Pilihan, draf utawa pustaka owah. Pilih maneh sitasi kanggo nyambungake.
 3470	Sitasi “{0}” disisipake ing {1}.
 3471	Rekaman ing pustaka proyek iki dhewe. Ora ana sing diwaca saka pustaka online. Klik ping pindho kanggo menyang panggonan sing nyitasi rekaman.
 3472	Rekaman: {0} · disitasi: {1} · ora disitasi: {2} · sitasi: {3} · panggonan ora ketemu: {4}
@@ -236,7 +236,7 @@
 3536	“{0}” dudu label skema iki.
 3537	{0} ditampilake ing kaca PDF {1}.
 3538	Buku, pindaian utawa sistem referensi owah; ora ana sing ditampilake.
-3539	Golek referensi kanonik kaya A51, B75, 514a utawa A51–53 ing skema referensi proyek iki. Lokator mung asale saka teks: aliran ulang, font, zoom, tampilan maca lan profil cetak ora ngowahi, lan lokator dudu tetenger kaca sumber buku utawa nomer kaca cetak gaweyan. Salin kutipan sing dipilih bareng lokatore, utawa ekspor salinan EPUB sing nampilake referensi saka siji skema.
+3539	Golek referensi kanonik kaya A51, B75, 514a utawa A51–53 ing skema referensi proyek iki. Lokator mung asale saka teks: panataan maneh, font, zoom, tampilan maca lan profil cetak ora ngowahi, lan lokator dudu tetenger kaca sumber buku utawa nomer kaca cetak gaweyan. Salin kutipan sing dipilih bareng lokatore, utawa ekspor salinan EPUB sing nampilake referensi saka siji skema.
 3540	Skema
 3541	Kabeh skema
 3542	Lokator

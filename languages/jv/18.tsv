@@ -1,5 +1,5 @@
 5101	Basa elemen sing dipilih…
-5102	Buka EPUB kanggo miwiti
+5102	Bukak EPUB kanggo miwiti
 5103	Tandha BookProof ora nduweni jalur vektor.
 5104	Tandha BookProof kudu nganggo kothak tampilan kanonik 24 unit.
 5105	Katalog antarmuka Serbia ora ana ing build iki.
@@ -29,7 +29,7 @@
 5129	Ngrendher kaca PDF…
 5130	Nelusuri…
 5131	tindakan antarmuka
-5132	Telusuri ing Endi Wae (Shift kaping pindho); mung printah: {0}
+5132	Telusuri ing Endi Wae (Shift ping pindho); mung printah: {0}
 5133	Nggambar tetenger kaca cetak saka buku dhewe (doc-pagebreak) kanthi label kacane. BookProof ora tau ngarang pamedhot kaca: buku tanpa tetenger ora nampilake apa-apa.
 5134	macOS ngarantina salinan BookProof iki sing ora ditandhatangani. Yen sumbere dipercaya, idini mung salinan iki supaya bisa dibukak? [y/N]
 5135	Lakokake BookProof.sh ing Terminal kanggo ninjau lan ngidini salinan undhuhan iki sadurunge dibukak.
@@ -40,8 +40,8 @@
 5140	Kategori
 5141	{0} {1}
 5142	Temuan validasi miturut kategori: {0}
-5143	Daptar masalah validasi saka kabeh kategori
-5144	Mung daptar masalah validasi ing {0}
+5143	Tampilake masalah validasi saka kabeh kategori
+5144	Tampilake mung masalah validasi ing {0}
 5145	Validasi dibatalake · asil lengkap pungkasan tetep disimpen
 5146	Draf ({0})
 5147	Cilikake jendhela
@@ -79,7 +79,7 @@
 5179	Ganti
 5180	Simpen loro-lorone
 5181	Tawakake jeneng, atribut, kelas, ID lan link XHTML nalika ngetik tag. Ora ana sing disisipake nganti saran dipilih; {0}+Spasi mesthi njaluk saran.
-5182	Mbukak pisanan ing macOS: lakokake BookProof.sh ing Terminal. Build iki ora nduweni tandha tangan Apple Developer ID lan ora dinotarisasi. macOS bisa nyebut aplikasi undhuhan sing ora ditandhatangani minangka rusak. Peluncur mriksa kabeh file aplikasi ing paket, banjur takon sadurunge nyopot karantina mung saka BookProof.app iki. Idini mung undhuhan sing sumbere dipercaya. Sawise diidini, BookProof.app bisa dibukak kaya biasane.
+5182	Mbukak pisanan ing macOS: lakokake BookProof.sh ing Terminal. Build iki ora nduweni tandha tangan Apple Developer ID lan ora dinotarisasi. macOS bisa nyebut aplikasi undhuhan sing ora ditandhatangani minangka rusak. Program pambuka mriksa kabeh file aplikasi ing paket, banjur takon sadurunge nyopot karantina mung saka BookProof.app iki. Idini mung undhuhan sing sumbere dipercaya. Sawise diidini, BookProof.app bisa dibukak kaya biasane.
 5183	Profil
 5184	Setelan kaca
 5185	Jilidan
@@ -139,7 +139,7 @@
 5239	CATHETAN ASLI\n{0}\n\nCATHETAN REVISI\n{1}
 5240	Metadata paket
 5241	{0} · priksa posisi tetenger
-5242	{0}: tetenger {1}. Dibedakake miturut dokumen lan ID.
+5242	{0} · tetenger: {1}. Dibedakake miturut dokumen lan ID.
 5243	Referensi cathetan sikil pedhot
 5244	Link internal pedhot
 5245	CSS ndhelikake isi
@@ -217,7 +217,7 @@
 5317	Kunci API Zotero mung kasusun saka huruf lan angka.
 5318	Zotero nolak kunci API. Kunci ora dikirim maneh nganti disambungake nganggo kunci sing valid.
 5319	Zotero njaluk BookProof ngenteni sadurunge takon maneh. Coba maneh sawetara menit engkas.
-5320	API web Zotero ora bisa digayuh. Priksa sambungan internet.
+5320	API web Zotero ora bisa dihubungi. Priksa sambungan internet.
 5321	Sambungake
 5322	Pedhot
 5323	Priksa maneh
@@ -263,7 +263,7 @@
 5363	API web Zotero kasambung minangka {0}.
 5364	Zotero nolak kunci iki: kuncine kleru, dicabut utawa ora oleh maca pustaka apa wae. Kunci ora dikirim maneh; sambungake nganggo kunci sing valid.
 5365	Zotero njaluk BookProof ngenteni sadurunge takon maneh. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake sawetara menit engkas.
-5366	API web Zotero ora bisa digayuh. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake yen sambungan wis bali.
+5366	API web Zotero ora bisa dihubungi. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake yen sambungan wis bali.
 5367	API web Zotero mangsuli nganggo cara sing ora bisa diwaca BookProof.
 5368	API web Zotero durung kasambung.
 5369	Elinga kunci ing piranti iki
@@ -287,7 +287,7 @@
 5387	Anyari {0}
 5388	owah ing Zotero: {0}
 5389	ora owah
-5390	wis ora ana ing pustaka Zotero-ne; rekaman sing disimpen tetep ana
+5390	wis ora ana ing pustaka Zotero asale; rekaman sing disimpen tetep ana
 5391	ora diwaca amarga pustakane ora bisa diwaca; rekaman sing disimpen tetep ana
 5392	Rekaman sing dianyari saka Zotero: {0}; wis ora ana ing kana: {1}, ora diwaca: {2}, loro-lorone tetep kaya sing disimpen. “Segerake” ngrendher sitasi maneh.
 5393	jinis

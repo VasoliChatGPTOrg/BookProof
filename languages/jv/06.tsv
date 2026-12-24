@@ -4,13 +4,13 @@
 1504	Ora bisa nggawe pratinjau koreksi: {0}
 1505	Gawe pratinjau setelan saiki sadurunge nrapake.
 1506	Cakupan koreksi
-1507	Bulatan
+1507	Bunderan
 1508	Titik kode Unicode
 1509	Tandha hak cipta
 1510	Elipsis
 1511	Omega gedhe Yunani
 1512	Tandha paragraf
-1513	Panah nengen
+1513	Panah tengen
 1514	Telusuri simbol
 1515	Tandha bagean
 1516	Tandha merek dagang
@@ -42,7 +42,7 @@
 1542	Tema buku ditrapake ing gaya kanthi jeneng EPUB. Format lokal lan CSS panulis sing diimpor dijaga. Bisa diwurungake.
 1543	Tema buku sing disimpen wis dibusak. Format teks saiki ora owah; bisa diwurungake.
 1544	Jeneng kanggo set gaya sing disimpen
-1545	Definisi gaya ing set iki: {0}. Nrapake bakal nganyari definisi bareng iki ing kabeh buku; setelan lokal lan CSS sing diimpor tetep.
+1545	Definisi gaya ing set iki: {0}. Nrapake bakal nganyari definisi sing dienggo bareng iki ing saindenging buku; setelan lokal lan CSS sing diimpor tetep.
 1546	Set gaya kanthi jeneng saiki disimpen ing EPUB iki. Bisa diwurungake.
 1547	Tema iki ngowahi definisi gaya kanthi jeneng EPUB mung yen ditrapake. Simpen ngrekam gaya duweke buku saiki; mbusak set sing disimpen ora ngowahi CSS sing wis ditrapake. Tampilan aplikasi lan preferensi wacan iku kapisah.
 1548	Palet buku dhewe dicopot; werna manut desain sing ditrapake.
@@ -113,7 +113,7 @@
 1613	{0} iku kelas saka lembar gaya buku dhewe; ganti jeneng kelas iku ing sumber.
 1614	Mung gaya nganggur sing digawe ing BookProof sing bisa dibusak. Gawe duplikat gaya sing diimpor kanggo ngatur salinan sing kapisah.
 1615	Gaya iki isih digunakake ing buku. Trapake gaya liya ing paragraf iku sadurunge mbusak.
-1616	Panggunaan gaya ora bisa diverifikasi amarga skrip utawa XML sing ora bisa diwaca mungkin ngrujuk gaya iki.
+1616	Panggunaan gaya ora bisa diverifikasi amarga skrip utawa XML sing ora bisa diwaca bisa uga ngrujuk gaya iki.
 1617	{0}: {1}
 1618	{0} diwarisake saka {1}
 1619	{0} ditemtokake
@@ -143,14 +143,14 @@
 1643	ditrapake: {0} {{ {1} }} · {2}:{3}
 1644	dikalahake: {0} {{ {1} }} · {2}:{3}
 1645	{0}, diitung {1}, ditemtokake {2} {3}
-1646	Bukak aturan: {0}
+1646	Buka aturan: {0}
 1647	Owahi gaya…
 1648	Trapake werna
 1649	Trapake werna buku
 1650	Cilikake ukuran font
 1651	Gedhekake ukuran font
 1652	Kapital cilik
-1653	Dadekake gaya pola paragraf mbaleni sing disetujoni
+1653	Owahi pola paragraf mbaleni sing disetujoni dadi gaya
 1654	Paragraf sing cocok: {0}
 1655	Gaya optimal
 1656	Ora ana pola paragraf mbaleni sing bisa didadekake gaya kanthi aman ing cakupan iki.
@@ -166,12 +166,12 @@
 1666	Pamedhot kaca
 1667	Pancacah daptar iki ngluwihi rentang wilangan wutuh sing didhukung. Tinjau panomerane ing Kode.
 1668	ID modul dibutuhake.
-1669	Modul ‘{0}’ didhaptar kaping pindho.
+1669	Modul ‘{0}’ didaptar kaping pindho.
 1670	Gumantunge modul muter: {0}.
 1671	Modul ‘{0}’ duwe ID dependensi sing kosong utawa dobel.
 1672	Modul ‘{0}’ duwe ID kapabilitas sing kosong utawa dobel.
 1673	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing dipateni.
-1674	Dhaptar saben peserta kanggo ‘{0}’ nganggo cakupan kapisah saben tampilan dokumen.
+1674	Daptarake saben peserta kanggo ‘{0}’ nganggo cakupan kapisah saben tampilan dokumen.
 1675	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing ora ana.
 1676	Printah tanpa panangan: {0}
 1677	Printah dobel: {0}
@@ -211,7 +211,7 @@
 1711	 · sumber daya sing ora bisa diwaca: {0}
 1712	Ora mbedakake gedhe-cilik
 1713	Harfiah
-1714	Cocogake gedhe-cilik aksara
+1714	Cocogake gedhe-cilik
 1715	Asil sabanjure
 1716	Pratinjau ganti
 1717	Pratinjau ganti kabeh
@@ -243,9 +243,9 @@
 1743	Saka irah-irahan — buku ora duwe daptar isi
 1744	{0} (target ilang)
 1745	Ora ana irah-irahan sing cocok.
-1746	Bebere kabeh
+1746	Beberake kabeh
 1747	Ciutake kabeh
-1748	Bebere {0}
+1748	Beberake {0}
 1749	Ciutake {0}
 1750	Tuduhake bab saiki
 1751	Menyang bab utawa bagean
@@ -264,7 +264,7 @@
 1764	Referensi ora duwe pengenal
 1765	Ora ana referensi sing tumuju menyang cathetan iki
 1766	Cathetan tanpa referensi
-1767	draf sing durung ditrapake ora didhaptar
+1767	draf sing durung ditrapake ora didaptar
 1768	Cathetan sing ditampilake
 1769	Cathetan sing ditampilake: {0} saka {1} · ana masalah: {2}
 1770	Ana masalah
@@ -283,7 +283,7 @@
 1783	Gaya
 1784	Teks
 1785	Cuplikan owahan sing ditetepake
-1786	Owahan · bukak asli lan revisi kanggo dibandhingake dhisik.
+1786	Owahan · buka asli lan revisi kanggo dibandhingake dhisik.
 1787	Owahan · saringan {0} · asil: {1} · cuplikan saka bandhingan sing ditetepake
 1788	Dokumen saiki · {0} · {1}
 1789	{0} · ketik teks. Panelusuran {1} · {2}

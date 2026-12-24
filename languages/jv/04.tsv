@@ -1,8 +1,8 @@
 901	{0} iku siji-sijine dokumen ing spine.
 902	Dokumen paket ora duwe elemen {0}.
-903	Dokumen navigasi owah sadurunge daptar kaca ditrapake; bukak daptar kaca maneh.
+903	Dokumen navigasi owah sadurunge daptar kaca ditrapake; buka daptar kaca maneh.
 904	Navigasi page-list ora duwe daptar urut sing bisa diedit.
-905	Dokumen navigasi owah sadurunge daptar isi ditrapake. Bukak Daptar isi maneh.
+905	Dokumen navigasi owah sadurunge daptar isi ditrapake. Buka Daptar isi maneh.
 906	EPUB iki ora duwe dokumen navigasi EPUB 3 sing bisa diedit.
 907	Ketik pengenal; EPUB mbutuhake pengenal.
 908	Ketik judhul; EPUB mbutuhake judhul.
@@ -18,13 +18,13 @@
 918	Mung gambar PNG, JPEG, GIF lan WebP sarta font TrueType, OpenType, WOFF lan WOFF2 sing bisa diganti; {0} iku {1}.
 919	File {0} ora duwe elemen kanthi ID “{1}”.
 920	File {0} ora ana ing buku.
-921	Manifes ora ndhaptar file iki.
+921	Manifes ora ndaptar file iki.
 922	Item spine {0} dudu dokumen XHTML sing bisa diwaca.
-923	Spine nyebutake item “{0}”, sing ora kadhaptar ing manifes.
-924	Spine ndhaptar {0} luwih saka sepisan.
+923	Spine nyebutake item “{0}”, sing ora kadaptar ing manifes.
+924	Spine ndaptar {0} luwih saka sepisan.
 925	Profil validasi sing aktif ora ngidini metadata {0}.
-926	Paket owah sadurunge editan manifes ditrapake; bukak manifes maneh.
-927	Metadata paket owah sadurunge editan ditrapake. Bukak Metadata maneh.
+926	Paket owah sadurunge editan manifes ditrapake; buka manifes maneh.
+927	Metadata paket owah sadurunge editan ditrapake. Buka Metadata maneh.
 928	Dokumen paket ora duwe elemen metadata.
 929	Pangganti ora kena ngluwihi wates sumber daya 64 MiB.
 930	Panggantine {0}, nanging {1} iku {2}. Pilih file kanthi format sing padha supaya referensi lan entri manifese tetep bener.
@@ -38,7 +38,7 @@
 938	Trapake metadata
 939	Trapake daptar kaca
 940	Trapake daptar isi
-941	Isi dipindhah menyang {0} bareng link-link. Wurungake bakal mbalekake.
+941	Isi dipindhah menyang {0} bareng link-linke. Wurungake bakal mbalekake.
 942	Gambar sing dipilih diwenehi properti sampul EPUB; panggunaan liyane ing teks lan bitane tetep ora owah.
 943	Gambar sampul
 944	Buku ora nyebutake gambar sampul.
@@ -142,7 +142,7 @@
 1042	Metadata diowahi. Wurungake bisa mbalekake, lan Simpen njaga owahan ing proyek.
 1043	Metadata ora bisa diowahi: {0}
 1044	Metadata ora owah.
-1045	Bukak EPUB revisi sing duwe dokumen navigasi kanggo ngedit daptar isine.
+1045	Buka EPUB revisi sing duwe dokumen navigasi kanggo ngedit daptar isine.
 1046	Daptar kaca ditrapake. Kaca: {0}.
 1047	Daptar kaca ora bisa diowahi.
 1048	Daptar kaca ora owah.
@@ -175,7 +175,7 @@
 1075	{0} dipisah; terusane ana ing {1}, sawise dokumen iku ing urutan maca, lan link menyang ID sing dipindhah melu.
 1076	Sumber utawa kursor owah nalika dokumen anyar lagi dijenengi; ora ana sing dipisah.
 1077	Ganti gambar utawa font sing dipilih
-1078	Bukak EPUB revisi kanggo ngedit metadata pakete.
+1078	Buka EPUB revisi kanggo ngedit metadata pakete.
 1079	Trapake utawa buwang draf dokumen paket sadurunge ngedit metadata.
 1080	Edit metadata buku
 1081	Tambah dokumen sawise sing dipilih
@@ -183,11 +183,11 @@
 1083	Copot file sing dipilih
 1084	Majokake dokumen sing dipilih
 1085	Undurake dokumen sing dipilih
-1086	Bukak EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
+1086	Buka EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
 1087	Pilih file revisi ing Buku dhisik.
 1088	Pamedhot bagean
 1089	Goleki referensi menyang file sing dipilih
-1090	Temuan nyebutake apa sing kurang lan panggonane; ora ana katrangan sing digawe-gawe. Kontras dipriksa kanggo werna sing disebutake ing buku; teks tanpa werna dianggep ireng, kaca dianggep putih. Priksa nganggo mripat teks ing ndhuwur gambar lan teks nganggo werna tembus pandeng.
+1090	Temuan nyebutake apa sing kurang lan panggonane; ora ana katrangan sing digawe-gawe. Kontras dipriksa kanggo werna sing disebutake ing buku; teks tanpa werna dianggep ireng, kaca dianggep putih. Priksa nganggo mripat teks ing ndhuwur gambar lan teks nganggo werna transparan.
 1091	Audit aksesibilitas: kesalahan {0}, pepeling {1}.
 1092	Irah-irahan dibaleni ing tingkat sing padha
 1093	Irah-irahan kosong
@@ -231,9 +231,9 @@
 1131	Ora ana temuan aksesibilitas ing XHTML buku.
 1132	Durung ana revisi sing divalidasi.
 1133	Durung ana revisi sing divalidasi
-1134	Bukak revisi kanggo divalidasi.
-1135	Bukak sumber masalah sing dipilih
-1136	Bukak sumber
+1134	Buka revisi kanggo divalidasi.
+1135	Buka sumber masalah sing dipilih
+1136	Buka sumber
 1137	“{0}” ing {1} ngemot spasi; tulis siji jeneng saben baris.
 1138	Revisi durung divalidasi.
 1139	Audit aksesibilitas
@@ -242,10 +242,10 @@
 1142	Saran
 1143	Saran
 1144	{0}. Aktifake kanggo validasi isi sing ditetepake lan mbukak Validasi. Draf sing ngenteni dijaga lan ora kalebu ing pamriksan iki.
-1145	{0} · temuan kanggo kabeh buku
+1145	{0} · temuan kanggo buku wutuh
 1146	{0} · versi proyek {1} · kesalahan: {2} · pepeling: {3}
 1147	Kesalahan: {0} · pepeling: {1}
-1148	Draf ora divalidasi · pamriksan pungkasan sing ditetepake: {0}
+1148	Draf ora divalidasi · pamriksan pungkasan isi sing ditetepake: {0}
 1149	Draf durung divalidasi
 1150	Validasi gagal
 1151	Validasi gagal · asil ora kasedhiya · {0}
@@ -271,12 +271,12 @@
 1171	Validasi kadaluwarsa
 1172	 · Asil kadaluwarsa; lakokake Validasi
 1173	Asil kadaluwarsa · lakokake Validasi
-1174	Idini kelas saka lembar gaya jeneng lan format langsung gawean BookProof sing ora diowahi. Deklarasine kudu nggunakake properti CSS sing diidini profil iki. Ater-ater kelas wae durung cukup kanggo menehi idin.
+1174	Idini kelas saka lembar gaya kanthi jeneng lan format langsung gawean BookProof sing ora diowahi. Deklarasine kudu nggunakake properti CSS sing diidini profil iki. Ater-ater kelas wae durung cukup kanggo menehi idin.
 1175	Pepeling
 1176	Pepeling
 1177	Buku owah sawise audit; lakokake maneh.
 1178	Ora bisa mbukak masalah validasi: {0}
-1179	Iki temuan kanggo kabeh buku tanpa siji lokasi sumber. Tinjau aturan lan rinciane.
+1179	Iki temuan kanggo buku wutuh tanpa siji lokasi sumber. Tinjau aturan lan rinciane.
 1180	Masalah validasi kadaluwarsa; lakokake Validasi lan pilih temuan saiki.
 1181	Sumber validasi owah; lakokake Validasi sadurunge menyang temuan iki.
 1182	Ora ana snapshot validasi. Lakokake Validasi dhisik.
@@ -288,7 +288,7 @@
 1188	Laporan validasi diekspor minangka teks
 1189	{0} {1}. Ora ana file sing ditulis.
 1190	{0} {1}. Ora ana file sing ditulis; kabeh draf isih ngenteni.
-1191	{0} Tinjau masalah validasi kabeh buku sing dipilih. Ora ana file sing ditulis.
+1191	{0} Tinjau masalah validasi buku wutuh sing dipilih. Ora ana file sing ditulis.
 1192	Draf owah nalika mbukak kesalahane. Baleni Simpen utawa Ekspor nganggo sumber saiki.
 1193	Ekspor laporan validasi HTML
 1194	Ekspor laporan validasi teks

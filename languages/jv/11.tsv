@@ -14,7 +14,7 @@
 3014	Revisi owah nalika draf ditrapake; coba maneh nganggo buku saiki.
 3015	Revisi kudu EPUB.
 3016	Sesi owah nalika riwayat dipulihake. Garapan panjenengan saiki dijaga.
-3017	Setelan docking ora didhukung; default piranti sing aman dipulihake. Simpen salinan kompatibilitas.
+3017	Setelan pamasangan panel ora didhukung; default piranti sing aman dipulihake. Simpen salinan kompatibilitas.
 3018	Tata letak ruang kerja sing disimpen ora didhukung; default sing aman dipulihake kanggo tata letak iku.
 3019	Versi setelan ruang kerja ora didhukung; tampilan default dipulihake.
 3020	Setelan ruang kerja ora bisa dipulihake kabeh. Simpen salinan kompatibilitas nganggo jeneng file sing beda; proyek asli kudu tetep ora owah.
@@ -64,7 +64,7 @@
 3064	Copot kabeh pangecualian
 3065	Copot pangecualian sing dipilih
 3066	Kamungkinan cuplikan mbaleni ({0})
-3067	Tutup temuan
+3067	Singkirake temuan
 3068	{0} · Posisi pisanan {1} · Posisi mbaleni {2}
 3069	Menyang panggonan pisanan
 3070	Menyang cuplikan sing mbaleni
@@ -88,7 +88,7 @@
 3088	Ganti kabeh temuan sing cocok
 3089	Ejaan
 3090	{0} · Aksara {1} · Saran {2} · Posisi sumber {3}
-3091	Ora ana pangganti sing yakin
+3091	Ora ana pangganti sing bisa diandelake
 3092	Ora ana kamus ejaan kanggo {0}. Selehake file .bookproofdict kanggo basa iku ing {1}.
 3093	Kamus
 3094	Tipografi
@@ -104,7 +104,7 @@
 3104	{0} · pamriksan basa siji buku nganggo kamus lan aturan; buku referensi ora dibutuhake.
 3105	Lakokake Priksa kanggo ngisi masalah basa ing revisi saiki.
 3106	Ditampa
-3107	Diabaikan
+3107	Dilirwakake
 3108	Saran
 3109	Pilih pangganti sing ditrapake ing temuan sing dipilih lan temuan liyane sing cocok.
 3110	Ora ana saran basa sing dipilih
@@ -141,21 +141,21 @@
 3141	Kurang spasi tanpa pedhot sadurunge tandha waca
 3142	Spasi sadurunge tandha waca
 3143	Ora ana temuan basa sing cocok karo saringan iki.
-3144	Temuan iki diabaikan kanggo sesi iki.
-3145	Abaikan temuan sing cocok kanggo “{0}” ing {1} sajrone {2}?
+3144	Temuan iki dilirwakake kanggo sesi iki.
+3145	Lirwakake temuan sing cocok kanggo “{0}” ing {1} sajrone {2}?
 3146	Aturan pangecualian disimpen ing proyek iki.
 3147	Pamriksan langsung sumber sing owah
 3148	Singkirake rentang iki saka pamriksan
 3149	Rentang iki disingkirake saka pamriksan basa ing proyek iki.
-3150	Rentang iki manut pamriksan basa turunan maneh.
-3151	Pulihake pamriksan basa turunan
+3150	Rentang iki manut pamriksan basa warisan maneh.
+3151	Pulihake pamriksan basa warisan
 3152	Singkirake pilihan saka pamriksan basa
 3153	Pamriksan langsung diselani amarga draf ora valid.
 3154	Ngenteni teks revisi sing valid kanggo dipriksa.
-3155	Temuan iki wis ditampa utawa diabaikan.
-3156	Asli lan PDF mung diwaca. Pindhah menyang temuan ing revisi kanggo ngoreksi utawa ngabaikan.
-3157	Abaikan kabeh
-3158	Abaikan sepisan
+3155	Temuan iki wis ditampa utawa dilirwakake.
+3156	Asli lan PDF mung diwaca. Pindhah menyang temuan ing revisi kanggo ngoreksi utawa nglirwakake.
+3157	Lirwakake kabeh
+3158	Lirwakake sepisan
 3159	Pilih temuan basa dhisik.
 3160	Priksa langsung
 3161	Masalah sadurunge
@@ -176,12 +176,12 @@
 3176	draf sing diowahi: {0}; ditrapake nalika ekspor
 3177	asil iki saka revisi sing wis ditetepake, dudu draf sing diowahi: {0}
 3178	kesalahan sing ngalangi ekspor: {0}
-3179	anyar, tanpa kesalahan utawa pepeling
+3179	paling anyar, tanpa kesalahan utawa pepeling
 3180	kesalahan: {0}; profil ngidini ekspor
 3181	gagal: {0}
 3182	durung dilakokake
 3183	kadaluwarsa; lakokake maneh
-3184	anyar, pepeling: {0}
+3184	paling anyar, pepeling: {0}
 3185	Perlu digatekake
 3186	Ngalangi ekspor
 3187	Siap
@@ -197,7 +197,7 @@
 3197	{0} · {1} · bab: {2}. Ditampilake saka revisi sing wis ditetepake; draf sing ngenteni: {3}. {4}
 3198	Kesiapan terbitan: {0}
 3199	Terbitan
-3200	Penerbitan
+3200	Panerbitan
 3201	Priksa pracetak
 3202	EPUBCheck
 3203	Cetak / PDF
@@ -215,7 +215,7 @@
 3215	Menyang kaca sumber
 3216	Lebokake werna minangka #RRGGBB lan kekandelan saka {0} nganti {1}.
 3217	Werna lan kekandelan ora bisa disimpen.
-3218	Tinta kuning sawo
+3218	Tinta kuning tuwa
 3219	Tinta biru
 3220	Werna minangka #RRGGBB
 3221	Tinta ijo

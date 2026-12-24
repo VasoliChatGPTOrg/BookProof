@@ -18,15 +18,15 @@
 2118	Gambar sampul pangganti “{0}” dudu gambar PNG, JPEG, GIF utawa WebP. Cetakan nggunakake sampul buku dhewe.
 2119	Gambar sampul pangganti “{0}” luwih gedhe tinimbang {1} MB. Cetakan nggunakake sampul buku dhewe.
 2120	Gambar sampul pangganti “{0}” ora bisa diwaca. Cetakan nggunakake sampul buku dhewe.
-2121	Diagnostik cetak BookProof nganggo teks buku.\nWong sing nyimpen file iki milih nyertakake teks buku: temuan, laporan lan tahap sing disimpen ngemot isi buku. Bagekake mung ing panggonan sing ngidini buku iki dibagekake.\n
+2121	Diagnostik cetak BookProof nganggo teks buku.\nWong sing nyimpen file iki milih nyertakake teks buku: temuan, laporan lan tahap sing disimpen ngemot isi buku. Dumake mung ing panggonan sing ngidini buku iki didumake.\n
 2122	Diagnostik cetak BookProof tanpa teks buku.\nFile iki ngemot setelan cetak, pamriksan PDF sing ditulis, font, kothak kaca lan gambare, sarta jinis temuan. Setelan teks bebas, panjelasan temuan, jalur dokumen sarta teks lan nilai atribut ing tahap sing disimpen ora disertakake utawa diganti nganggo dawane ing kurung kothak.\n
 2123	Kulawarga font “{0}” ora diinstal lan ora disedhiyakake buku. Cetakan nggunakake font cadangan.
 2124	Lisensi font “{0}” ora ngidini nempelake font (OS/2 fsType {1}).
 2125	Lisensi font “{0}” mung ngidini nempelake font wutuh (OS/2 fsType {1}), dene PDF mung nempelake font minangka subset.
-2126	Lisensi font “{0}” mung ngidini nempelake bitmap (OS/2 fsType {1}), dene PDF nempelake outline.
+2126	Lisensi font “{0}” mung ngidini nempelake bitmap (OS/2 fsType {1}), dene PDF nempelake wangun vektor.
 2127	File iki dudu dokumen paket OPF.
 2128	File OPF ora nyebut metadata sing digunakake cetakan.
-2129	CSS khusus cetak, baris {0}: @import ora digunakake, amarga CSS khusus cetak ora ngemot lembar gaya liyane.
+2129	CSS khusus cetak, baris {0}: @import ora digunakake, amarga ora ana lembar gaya liyane sing dimuat CSS khusus cetak.
 2130	CSS khusus cetak duwe blok, string, komentar utawa kurung sing ora ditutup; kabeh isine ora digunakake.
 2131	CSS khusus cetak, baris {0}: “{1}” ora digunakake, amarga CSS khusus cetak ora nyebut sumber daya.
 2132	CSS khusus cetak, baris {0}: {1} ora digunakake. CSS khusus cetak nampa aturan gaya, @media, @supports lan @page.
@@ -49,8 +49,8 @@
 2149	Font ing file: {0}, ditempelake {1}, minangka subset {2}: {3}.
 2150	Irah-irahan ing file kanthi tag sing nglangkahi tingkat: {0}.
 2151	Gambar ing kaca {0} dicetak {1} ppi ({2} × {3} px ing {4} × {5} mm), kurang saka {6} ppi sing disebut profil: piksel gambar buku kurang.
-2152	Panempatan gambar ing file: {0}; resolusi paling endhek {1} ppi; gambar sing digambar luwih cilik tinimbang piksele disampel ulang dadi {2}.
-2153	ora ana: gambar dijaga kaya ing buku
+2152	Panempatan gambar ing file: {0}; resolusi paling endhek {1} ppi; sampel ulang kanggo gambar sing digambar luwih cilik tinimbang piksele: {2}.
+2153	ora ana, gambar dijaga kaya ing buku
 2154	ora njaluk panampil nampilake judhule.
 2155	ora kabeh font ditempelake.
 2156	ora nyebut basa.
@@ -60,7 +60,7 @@
 2160	ora duwe metadata XMP.
 2161	Profil nyebut luwihan kethok {0} mm, nanging file ora duwe kothak luwihan: kacane rampung ing garis kethokan.
 2162	ora ana
-2163	tanpa kesesuaian
+2163	tanpa standar
 2164	Profil njaluk PDF kanthi tag, nanging file ora duwe wit struktur.
 2165	Kaca ing file: {0}; kothak media {1}, kothak kethokan {2}, kothak luwihan {3}.
 2166	Kaca {0} ing file ukurane {1}; profil nyebut {2} × {3} mm.
@@ -68,7 +68,7 @@
 2168	File duwe tag: {0} elemen struktur ({1}).
 2169	Sampul sing ditempelake mbutuhake jeneng file sing valid lan gambar sing didhukung kanthi ukuran paling gedhe 1 MiB.
 2170	Tanggal terbit “{0}” dudu tanggal kaya 2026-05-01. PDF ora nyebut tanggal terbit.
-2171	Kaca sing dipilih ora disebut. Sebutna ing rentang kaca khusus, kaya 5-9, 12 utawa 20-, utawa pilih kabeh kaca.
+2171	Kaca sing dipilih ora disebut. Sebutake ing rentang kaca khusus, kaya 5-9, 12 utawa 20-, utawa pilih kabeh kaca.
 2172	“{0}” ing rentang kaca khusus ora nyebut kaca. Tulis nomer lan rentang kaca, kaya 5-9, 12 utawa 20-.
 2173	Rentang kaca khusus “{0}” ora nyebut kaca ing cetakan iki. Kaca pungkasane {1}.
 2174	Rentang kaca khusus “{0}” ngliwati kaca pungkasan, {1}. Output rampung ing kaca iku.
@@ -78,7 +78,7 @@
 2178	Profil nggawe kaca judhul kanggo ngganti sampul, mula gambar sampul pangganti ora dicetak.
 2179	Setelan cetak ora dingerteni: {0}
 2180	Setelan cetak “{0}” ora nampa nilai {1}.
-2181	“{0}” ing daptar properti CSS sing dicopot dudu jeneng properti; diabaikan.
+2181	“{0}” ing daptar properti CSS sing dicopot dudu jeneng properti; dilirwakake.
 2182	Katrangan
 2183	ISBN
 2184	Basa
@@ -143,7 +143,7 @@
 2243	Golek kertas miturut jeneng, standar utawa ukuran
 2244	{0:0.###} × {1:0.###} {2}
 2245	{0}, {1}
-2246	Pakulinan dagang, dudu standar: percetakan bisa ngethok kanthi ukuran sing rada beda.
+2246	Pakulinan dagang, dudu standar: tukang cetak bisa ngethok kanthi ukuran sing rada beda.
 2247	Ukuran panjenengan dhewe.
 2248	{0}, standar sing wis dicabut. {1} isih nemtokake ukuran iki.
 2249	{0}, standar sing isih ditrapake.

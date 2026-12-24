@@ -1,7 +1,7 @@
 4201	Profil validasi aktif ora ngidini elemen jangkar lan atribut href.
 4202	Profil validasi aktif ora ngidini elemen utawa atribut tabel sing dijaluk printah iki.
 4203	Profil validasi aktif ora ngidini elemen katrangan iki.
-4204	Gambar utawa tabel iki nduweni luwih saka siji katrangan. Benerake XHTML-e sadurunge ngedit katrangan.
+4204	Gambar utawa tabel iki nduweni luwih saka siji katrangan. Benerake XHTML iki sadurunge ngedit katrangan.
 4205	Pilih sumber daya gambar ing buku sing dimuat iki.
 4206	Papan klip ora ngemot tabel utawa teks sing dipisah tab.
 4207	Tabel sing disalin nduweni sel gabungan; salin tabel tanpa rentang larik utawa kolom.
@@ -13,7 +13,7 @@
 4213	Pilih siji link sing wis ana kanggo ngedit, utawa pilih isi frasa sing durung nduweni link. Link sing susun utawa tumpang tindhih ora didhukung.
 4214	Selehake siji kursor ing teks isi utawa pilih tetenger kaca sing wis ana.
 4215	Revisi utawa drafe owah nalika tetenger kaca disiapake. Coba maneh nganggo sumber saiki.
-4216	ID tetenger kudu unik ing njero dokumen XHTML-e.
+4216	ID tetenger kudu unik ing njero dokumen XHTML iki.
 4217	Ketik jeneng XML sing valid kanggo ID tetenger, tanpa spasi.
 4218	Ketik label kaca cetak.
 4219	Profil validasi aktif ora ngidini suntingan tetenger kaca iki.
@@ -33,7 +33,7 @@
 4233	Sumber, pilihan, draf target utawa profil owah. Bukak maneh editor link kanggo isi saiki.
 4234	Link dianyari ing draf aktif. “Wurungake” mulihake markup sadurunge.
 4235	Sumber, pilihan, sumber daya utawa profil validasi owah. Bukak maneh editor gambar kanggo isi saiki.
-4236	Gambar lan manifes dianyari ing siji transaksi. “Wurungake” mulihake titik sumber sadurunge.
+4236	Gambar lan manifes dianyari ing siji transaksi. “Wurungake” mulihake titik simpenan sumber sadurunge.
 4237	Atribut gambar dianyari ing draf aktif. “Wurungake” mulihake markup sadurunge.
 4238	Tabel dianyari ing draf aktif. “Wurungake” mulihake isi lan struktur sadurunge.
 4239	Sumber, pilihan utawa profil validasi owah. Bukak maneh editor tabel kanggo isi saiki.
@@ -130,11 +130,11 @@
 4330	Ora ana langkah riwayat sing kasedhiya.
 4331	draf kanthi kesalahan sintaksis
 4332	Riwayat sing ditetepake dialangi draf sing durung diputusake.
-4333	Kode lan Desain nganggo riwayat draf bebarengan kanggo sumber aktif. Transaksi Revisi sing ditetepake nganggo siji riwayat Wurungake/Baleni winates kanggo koreksi, panggantian lan suntingan struktur. Putusake kabeh draf sing ngenteni sadurunge mlaku ing riwayat sing ditetepake.
+4333	Kode lan Desain nganggo siji riwayat draf sing padha kanggo sumber aktif. Transaksi Revisi sing ditetepake nganggo siji riwayat Wurungake/Baleni winates kanggo koreksi, panggantian lan suntingan struktur. Putusake kabeh draf sing ngenteni sadurunge mlaku ing riwayat sing ditetepake.
 4334	Transaksi Revisi sing ditetepake
 4335	kasedhiya
 4336	ora kasedhiya
-4337	Transaksi Revisi: Wurungake {0}, Baleni {1} · disimpen {2:0.0} MiB · titik lawas sing dibuwang: {3}.
+4337	Transaksi Revisi: Wurungake {0}, Baleni {1} · disimpen {2:0.0} MiB · titik simpenan lawas sing dibuwang: {3}.
 4338	draf tanpa kesalahan sintaksis
 4339	Jeneng tata letak
 4340	Tata letak nyimpen panel, ukuran lan tampilan sumber. Tata letak disimpen bareng preferensi lan bisa dienggo ing saben proyek.
@@ -242,10 +242,10 @@
 4442	Simpen & ekspor
 4443	Sumber
 4444	Proyek anyar
-4445	Buka EPUB
-4446	Buka buku asli
-4447	Buka PDF asli
-4448	Buka proyek
+4445	Bukak EPUB
+4446	Bukak buku asli
+4447	Bukak PDF asli
+4448	Bukak proyek
 4449	Proyek
 4450	Properti proyek
 4451	Balekake menyang proyek sing disimpen
@@ -262,15 +262,15 @@
 4462	File anyaran
 4463	Proyek anyaran
 4464	{0} panel {1}
-4465	 Riwayat sing ditetepake lan disimpen: {0} potret, {1} MiB; potret lawas sing dibuwang: {2}. Paling ora siji potret disimpen, kalebu potret sing kegedhen.
+4465	 Riwayat sing ditetepake lan disimpen (potret: {0}, {1} MiB); potret lawas sing dibuwang: {2}. Paling ora siji potret disimpen, kalebu potret sing kegedhen.
 4466	baleni transaksi buku pungkasan sing ditetepake.
 4467	Baleni suntingan draf dokumen
-4468	baleni suntingan draf sumber daya aktif · siji riwayat bebarengan kanggo Kode lan Desain.
+4468	baleni suntingan draf sumber daya aktif · siji riwayat kanggo Kode lan Desain.
 4469	Baleni transaksi Revisi sing ditetepake
 4470	Asli mung diwaca; ora nduweni riwayat draf sing bisa diedit.
 4471	wurungake transaksi buku pungkasan sing ditetepake.
 4472	Wurungake suntingan draf dokumen
-4473	wurungake suntingan draf sumber daya aktif · siji riwayat bebarengan kanggo Kode lan Desain.
+4473	wurungake suntingan draf sumber daya aktif · siji riwayat kanggo Kode lan Desain.
 4474	Wurungake transaksi Revisi sing ditetepake
 4475	Salinan kompatibilitas
 4476	Simpen salinan kompatibilitas nganggo jeneng file sing beda. Setelan proyek asli dilindhungi supaya ora ditimpa.

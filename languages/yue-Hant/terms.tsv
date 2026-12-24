@@ -63,7 +63,7 @@ Bleed	出血
 Crop marks	裁切標記
 Gutter	裝訂邊
 Creep per sheet	每張紙嘅爬移量
-Running header	書眉
+Running header	頁首
 Duplex	雙面列印
 Booklet	小冊子
 Hyphenation	斷字
@@ -274,3 +274,16 @@ Underline	底線
 ! Tab	Tab of a window 分頁; page break 換頁
 ! names of views and buttons in a sentence	In 「」: 喺「設計」檢視, 撳「套用」, 「復原」可以還原
 ! package	套件, navigation document 導覽文件, content document 內容文件, spine alone 閱讀次序, table of contents 目錄, stage 階段, plan 計劃, find (results) 搜尋結果, override 蓋過, fragment 片段, URL 網址, stale 過時
+! rendered	rendered text 呈現文字; to render (a citation, a PDF page) 呈現. 顯示 is only show
+! catalog	清單 (樣式清單, 指令清單), interface catalog 介面文字檔. 目錄 is only the table of contents (and the ZIP 中央目錄)
+! menu	選單, context menu 快顯選單; never 功能表
+! dehyphenate	駁返斷字; to join wrapped lines 駁返斷行. Hyphenation is 斷字; removing discretionary hyphens is 移除選擇性連字號
+! heuristics	推測處理, a heuristic proposal 推測建議
+! running matter	頁首同頁尾; running header 頁首, running footer 頁尾
+! plain punctuation	純 ASCII 標點
+! category	分類; 類別 is only a CSS class
+! body text	內文; 正文 only where the main text stands against the notes
+! unused	冇用到 or 未用, never 冇用 (useless)
+! publishing	The making of a book 出版; the command Publish 發佈
+! connecting words	而且, 亦會, 再, 同埋; not 並且 or 以及. No 獲: 用唔到, 唔准
+! parentheses	（） after Chinese text, without a space; ( ) only inside Latin text
