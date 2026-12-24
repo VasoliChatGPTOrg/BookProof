@@ -101,7 +101,7 @@
 2501	Egyéni margók…
 2502	Az egyéni margók legfeljebb {0:0.###} {1} szélesek. A szélek szerkesztéséhez válasszon másik készletet.
 2503	Felül {0:0.###} · jobbra {1:0.###} · alul {2:0.###} · balra {3:0.###} {4}
-2504	{0:0.###} {1} minden oldalon
+2504	{0:0.###} {1} minden szélen
 2505	{0:0.###} / {1:0.###} / {2:0.###} / {3:0.###} {4}
 2506	Felül {0}/{4} · kívül {1}/{4} · alul {2}/{4} · belül {3}/{4} az oldalból
 2507	Felül {0:0.###} · kívül {1:0.###} · alul {2:0.###} · belül {3:0.###} {4}
@@ -124,8 +124,8 @@
 2524	Felső
 2525	Széles
 2526	Tükrözött
-2527	Exportálva ide: {1}: oldalak: {0}.
-2528	Exportálva ide: {1}: ívek: {0}.
+2527	Exportálva ide: {1}; oldalak: {0}.
+2528	Exportálva ide: {1}; ívek: {0}.
 2529	A PDF kiírása nem sikerült: {0}
 2530	Akadályozza a kimenetet: {0}
 2531	A könyv nyomathoz módosított blokkjai: {0} (szöveg: {1}, szerkezet: {2}, stílus: {3}).
@@ -140,7 +140,7 @@
 2540	Diagnosztika mentése…
 2541	Jelentés mentése…
 2542	Kiírt ívek: {0} ({1} / {2}).
-2543	{0} profil: {1} oldal {2} íven ({3} ívoldal).
+2543	Profil: {0}; {1} oldal {2} íven ({3} ívoldal).
 2544	A nyomat nyomdai ellenőrzése
 2545	Figyelmeztetés: {0}
 2546	A tényleges méret azt feltételezi, hogy a kijelző helyesen közli a képpontsűrűségét.
@@ -167,13 +167,13 @@
 2567	Részleges előnézet · A teljes könyv előkészítése…
 2568	{0}, nincs a kimenetben
 2569	frissítés…
-2570	kimenet: oldalak: {0}
-2571	kimenet: ívek: {0}
+2570	kimeneti oldalak: {0}
+2571	kimeneti ívek: {0}
 2572	kimenet: ez az oldal
 2573	kimenet: ez az ív
 2574	Könyvprofil
 2575	Metaadatok importálása OPF-fájlból…
-2576	Nyomtatási metaadatok importálva innen: {0}: {1}.
+2576	Nyomtatási metaadatok importálva ({0}): {1}.
 2577	A nyomat nem tudja használni a következők értékét: {0}.
 2578	Igazítás
 2579	Hiányzó helyettesítő szöveg kitöltése a kép metaadataiból
@@ -193,11 +193,11 @@
 2593	Hasábköz
 2594	Hasábok
 2595	A nyomatban: {0} em magas üres sor a bekezdések között
-2596	A nyomatban: a könyv saját sormagassága, a betűméret {0}-szorosa
+2596	A nyomatban: a könyv saját sormagassága, {0} × a betűméret
 2597	A nyomatban: pontosan {0} pt sortávolság
-2598	A nyomatban: a sormagasság a betűméret {0}-szorosa, a minimumra növelve
+2598	A nyomatban: a sormagasság {0} × a betűméret, a minimumra növelve
 2599	A nyomatban: nincs térköz a bekezdések között
-2600	A nyomatban: a sormagasság a betűméret {0}-szorosa
+2600	A nyomatban: a sormagasság {0} × a betűméret
 2601	A könyv rövidített deklarációi, amelyek megtartják a színüket, mert a nyomat nem bontja szét őket: {0}
 2602	A könyv sormagasságai, amelyek nem vethetők össze a minimummal, mert nem a betűmérethez viszonyítanak: {0}
 2603	A könyv saját szabályainak és stílusainak a minimumra növelt sormagasságai: {0}; a könyvben megmaradnak
@@ -213,7 +213,7 @@
 2613	Kúszás ívenként
 2614	Vágó- és hajtásjelek
 2615	Linkek megjelölése az előnézetben
-2616	Köztes átalakítási szakaszok megőrzése
+2616	Köztes átalakítási fázisok megőrzése
 2617	Tömörítetlen PDF
 2618	OCR sorvégi kötőjeleinek javítása
 2619	Egyesíti a sorvégen kötőjellel kettévágott szavakat.
@@ -238,7 +238,7 @@
 2638	Betűtípus-deklarációk szűrése
 2639	Margók szűrése
 2640	Belső margók szűrése
-2641	Szövegtörzs betűtípusa
+2641	Törzsszöveg betűtípusa
 2642	A betűtípus ligatúrái
 2643	Élőlábkészlet
 2644	Élőláb távolsága

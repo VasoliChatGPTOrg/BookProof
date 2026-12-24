@@ -234,7 +234,7 @@
 1134	A validáláshoz nyisson meg egy revíziót.
 1135	A kijelölt probléma forrásának megnyitása
 1136	Forrás megnyitása
-1137	{1}: a(z) „{0}” szóközt tartalmaz; soronként egy nevet írjon.
+1137	{1}: a(z) „{0}” térközkaraktert tartalmaz; soronként egy nevet írjon.
 1138	A revízió még nincs validálva.
 1139	Akadálymentességi vizsgálat
 1140	Keresés a problémákban

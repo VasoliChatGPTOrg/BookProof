@@ -2,7 +2,7 @@
 302	A töredékazonosító hiányzik a jelenlegi célforrásból: {0}
 303	Ez az erőforrás írásvédett: {0}
 304	A forrás a(z) „{0}” kódolást deklarálja, amelyet a BookProof nem tud olvasni. Mentse a fájlt UTF-8 kódolással, vagy deklaráljon támogatott kódolást. Semmi sem lett importálva.
-305	Kiírt helyi hivatkozást használjon, amelynek elején és végén nincs szóköz.
+305	Kiírt helyi hivatkozást használjon, amelynek elején és végén nincs térközkarakter.
 306	XHTML-gyökérelem
 307	XHTML-szintaxis
 308	XML-szintaxis
@@ -12,7 +12,7 @@
 312	Váratlan fájlvég a következő elemzése közben: {0}.
 313	„{0}”: váratlan token. A várt token: „{1}” vagy „{2}”.
 314	„{0}”: váratlan token. A várt token: „{1}”.
-315	„{0}”: váratlan token. Itt szóköznek kell állnia.
+315	„{0}”: váratlan token. Itt térközkarakternek kell állnia.
 316	„{0}” (hexadecimális érték: {1}): érvénytelen attribútumkarakter.
 317	„{0}” (hexadecimális érték: {1}): érvénytelen karakter.
 318	Név nem kezdődhet a(z) „{0}” karakterrel (hexadecimális érték: {1}).
@@ -30,7 +30,7 @@
 330	Váratlan záró tag.
 331	Lezáratlan karakterlánc-literál.
 332	XML-megjegyzés nem tartalmazhat „--” karaktersort, és utolsó karaktere nem lehet „-”.
-333	Váratlan XML-deklaráció. Az XML-deklarációnak a dokumentum első csomópontjának kell lennie, és nem állhat előtte szóköz.
+333	Váratlan XML-deklaráció. Az XML-deklarációnak a dokumentum első csomópontjának kell lennie, és nem állhat előtte térközkarakter.
 334	Biztonsági okokból ebben az XML-dokumentumban tilos a DTD. A DTD-feldolgozás engedélyezéséhez állítsa az XmlReaderSettings DtdProcessing tulajdonságát Parse értékre, és adja át a beállításokat az XmlReader.Create metódusnak.
 335	Érvénytelen karakter a megadott kódolásban.
 336	Érvénytelen névtér-deklaráció.

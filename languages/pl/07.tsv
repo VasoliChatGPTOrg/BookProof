@@ -65,9 +65,9 @@
 1865	Aby wstawić przypis dolny, umieść pojedynczy kursor w tekście akapitu, poza istniejącym linkiem.
 1866	Wersja poprawiona lub jej szkice zmieniły się podczas przygotowywania przypisu dolnego. Ponów próbę z bieżącym kodem źródłowym.
 1867	Do tego przypisu nie prowadzi żadne odwołanie. Najpierw dodaj prawidłowe odwołanie w widoku kodu.
-1868	Zaznacz prawidłowe odwołanie do przypisu, treść przypisu dolnego lub jego link powrotny.
+1868	Zaznacz prawidłowe odwołanie do przypisu, treść przypisu dolnego lub jego link zwrotny.
 1869	Link przypisu dolnego musi prowadzić do niepowtarzalnego identyfikatora w lokalnym zasobie XHTML.
-1870	Wpisz etykietę odwołania, tekst przypisu dolnego i etykietę linku powrotnego.
+1870	Wpisz etykietę odwołania, tekst przypisu dolnego i etykietę linku zwrotnego.
 1871	W wersji poprawionej nie ma numerowanych odwołań do przypisów, które można przenumerować.
 1872	Zaznacz termin, który ma trafić do indeksu.
 1873	W książce nie oznaczono żadnego terminu indeksu.

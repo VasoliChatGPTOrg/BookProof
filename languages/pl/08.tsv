@@ -19,7 +19,7 @@
 2119	Zastępczy obraz okładki „{0}” jest większy niż {1} MB. W wydruku użyto okładki książki.
 2120	Nie można odczytać zastępczego obrazu okładki „{0}”. W wydruku użyto okładki książki.
 2121	Diagnostyka wydruku BookProof z tekstem książki.\nPrzy zapisywaniu tych plików wybrano dołączenie tekstu książki: uwagi, raport i zachowane etapy zawierają jej treść. Udostępniaj je tylko tam, gdzie wolno udostępniać książkę.\n
-2122	Diagnostyka wydruku BookProof bez tekstu książki.\nTe pliki zawierają ustawienia wydruku, wyniki kontroli zapisanego pliku PDF, jego czcionki, ramki stron i obrazy oraz rodzaje uwag. Ustawienia z dowolnym tekstem, objaśnienia uwag, ścieżki dokumentów oraz tekst i wartości atrybutów z zachowanych etapów pominięto lub zastąpiono ich długością w nawiasach.\n
+2122	Diagnostyka wydruku BookProof bez tekstu książki.\nTe pliki zawierają ustawienia wydruku, wyniki kontroli zapisanego pliku PDF, jego czcionki, ramki stron i obrazy oraz rodzaje uwag. Ustawienia z dowolnym tekstem, objaśnienia uwag, ścieżki dokumentów oraz tekst i wartości atrybutów z zachowanych etapów pominięto lub zastąpiono ich długością w nawiasach kwadratowych.\n
 2123	Rodzina czcionek „{0}” nie jest zainstalowana, a książka jej nie zawiera. W wydruku użyto czcionki zastępczej.
 2124	Licencja czcionki „{0}” nie zezwala na osadzanie (OS/2 fsType {1}).
 2125	Licencja czcionki „{0}” zezwala na osadzanie tylko całej czcionki (OS/2 fsType {1}), a w pliku PDF osadzane są tylko podzbiory czcionek.
@@ -49,8 +49,8 @@
 2149	Czcionki w pliku: {0} (osadzone: {1}, jako podzbiory: {2}): {3}.
 2150	Nagłówki pomijające poziomy w tagowanym pliku: {0}.
 2151	Obraz na stronie {0} ma w wydruku {1} ppi ({2} × {3} px na {4} × {5} mm), poniżej {6} ppi z profilu: obraz w książce ma za mało pikseli.
-2152	Miejsca użycia obrazów w pliku: {0}; najniższa rozdzielczość to {1} ppi; obrazy pomniejszone względem liczby pikseli – przepróbkowanie: {2}.
-2153	brak zmian: pozostają takie jak w książce
+2152	Miejsca użycia obrazów w pliku: {0}; najniższa rozdzielczość to {1} ppi; docelowa rozdzielczość obrazów pomniejszonych względem liczby pikseli (ppi): {2}.
+2153	bez zmian, pozostają takie jak w książce
 2154	nie wymaga, aby przeglądarki PDF pokazywały jego tytuł.
 2155	nie wszystkie czcionki są osadzone.
 2156	nie podaje języka.

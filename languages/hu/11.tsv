@@ -7,11 +7,11 @@
 3007	A projekt átnézési állapota hiányzik vagy érvénytelen (Options, Profile, Mapping vagy Reviewed). A projekt nem nyílt meg, és nem módosult.
 3008	A projekt validálási profilja érvénytelen: {0} A projekt nem nyílt meg, és nem módosult.
 3009	A projekt verziója hiányzik vagy érvénytelen. A BookProof az 1-es és a 2-es projektverziót támogatja.
-3010	A projekt {0} verziója nem támogatott. Ez a BookProof az 1-es és a 2-es verziót támogatja. Nyissa meg kompatibilis BookProof-verzióval; a fájl és a jelenlegi munkaterület változatlan.
+3010	A projekt {0} verziója nem támogatott. Ez a BookProof az 1-es és a 2-es verziót támogatja. Nyissa meg kompatibilis BookProof-verzióval; a fájl és az aktuális munkaterület változatlan.
 3011	A forrás az előnézet óta módosult. A szerkesztések alkalmazása előtt nyisson meg új előnézetet.
 3012	Az eredeti írásvédett.
 3013	A projektmanifestnek JSON-objektumnak kell lennie.
-3014	A revízió módosult a piszkozatok alkalmazása közben; próbálja újra a jelenlegi könyvvel.
+3014	A revízió módosult a piszkozatok alkalmazása közben; próbálja újra az aktuális könyvvel.
 3015	A revíziónak EPUB-nak kell lennie.
 3016	A munkamenet módosult az előzmények visszaállítása közben. A jelenlegi munkája megmaradt.
 3017	Nem támogatott dokkolási beállítások; a biztonságos alapértékek visszaállítva. Mentsen kompatibilitási másolatot.
@@ -102,7 +102,7 @@
 3102	{0} · {1} · Nyelv: {2}\n{3}\nJavaslat: {4}
 3103	{0}. sor, {1}. oszlop
 3104	{0} · egyetlen könyv nyelvi ellenőrzése szótárak és szabályok alapján; nincs szükség összehasonlító könyvre.
-3105	Futtassa az Ellenőrzés parancsot, hogy megjelenjenek a jelenlegi revízió nyelvi problémái.
+3105	Futtassa az Ellenőrzés parancsot, hogy megjelenjenek az aktuális revízió nyelvi problémái.
 3106	Elfogadva
 3107	Mellőzve
 3108	Javaslatok
@@ -120,7 +120,7 @@
 3120	Az importált cserelistának UTF-8 kódolásúnak kell lennie.
 3121	Eltávolítja az összes felsorolt mellőzést?
 3122	Eltávolítja ezt a mellőzést? {0}
-3123	Ehhez a mellőzéshez nem található jelenlegi hely a forrásban.
+3123	Ehhez a mellőzéshez nem található aktuális hely a forrásban.
 3124	Szótár exportálva ide: {0}.
 3125	Importált szótárbejegyzések: {0}.
 3126	A kifejezés bekerült a szótárba.
@@ -155,8 +155,8 @@
 3155	Ez az észrevétel már el van fogadva vagy mellőzve van.
 3156	Az eredeti és a PDF írásvédett. A javításhoz vagy a mellőzéshez ugorjon az észrevételhez a revízióban.
 3157	Összes mellőzése
-3158	Mellőzés egyszer
-3159	Először jelöljön ki egy nyelvi észrevételt.
+3158	Egyszeri mellőzés
+3159	Előbb jelöljön ki egy nyelvi észrevételt.
 3160	Élő ellenőrzés
 3161	Előző probléma
 3162	Következő probléma
@@ -198,7 +198,7 @@
 3198	Közzétételi készültség: {0}
 3199	Kiadvány
 3200	Közzététel
-3201	Nyomdai ellenőrzés
+3201	Előzetes ellenőrzés
 3202	EPUBCheck
 3203	Nyomtatás / PDF
 3204	Exportálás
@@ -284,7 +284,7 @@
 3284	{0} hasáb
 3285	Egy hasáb
 3286	Hasábtörés a forrásoldalaknál
-3287	Először válasszon több hasábot vagy automatikus hasábokat.
+3287	Előbb válasszon több hasábot vagy automatikus hasábokat.
 3288	Vissza a tartalomjegyzékben
 3289	Előre a tartalomjegyzékben
 3290	Tollvonások törlése

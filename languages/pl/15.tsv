@@ -92,9 +92,9 @@
 4292	Nie wybrano zmiany.
 4293	Opcje ▾
 4294	Opcje panelu: {0}
-4295	Obliczony CSS autora dla zaznaczenia, przed zastosowaniem czcionki i powiększenia czytania. Wartość mieszana oznacza, że zaznaczone akapity mają różne wartości.
+4295	Obliczony CSS autora dla zaznaczenia, przed zastosowaniem czcionki i powiększenia ustawionych do czytania. Wartość mieszana oznacza, że zaznaczone akapity mają różne wartości.
 4296	Przypnij panel
-4297	Drukuj
+4297	Druk
 4298	Czytanie, edycja, porównywanie, walidacja i renderowanie PDF przetwarzają treść książki lokalnie.
 4299	Resetuj powiększenie
 4300	✓ Zapisane
@@ -134,7 +134,7 @@
 4334	Zatwierdzona transakcja wersji poprawionej
 4335	dostępne
 4336	niedostępne
-4337	Transakcje wersji poprawionej: do cofnięcia: {0}, do ponowienia: {1} · zachowano {2:0.0} MiB · usunięte starsze punkty kontrolne: {3}.
+4337	Transakcje wersji poprawionej – do cofnięcia: {0}, do ponowienia: {1} · zachowano {2:0.0} MiB · usunięte starsze punkty kontrolne: {3}.
 4338	szkic bez błędów składni
 4339	Nazwa układu
 4340	Układ zachowuje panele, rozmiary i widoki źródeł. Jest zapisywany w preferencjach i można go używać w każdym projekcie.
@@ -294,7 +294,7 @@
 4494	Dokument
 4495	Znajdź w EPUB
 4496	Popraw lub porzuć nieprawidłowy szkic w zasobie {0}, zanim {1}
-4497	Nie ma błędu źródła ani walidacji, który coś blokuje.
+4497	Brak błędów w kodzie źródłowym i błędów walidacji, które blokują zapis lub eksport.
 4498	Przed zapisaniem projektu otwórz książkę lub źródłowy plik PDF.
 4499	Przed wyeksportowaniem raportu otwórz wersję poprawioną i uruchom walidację.
 4500	Panele

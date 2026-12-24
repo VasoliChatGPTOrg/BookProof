@@ -3,9 +3,9 @@
 903	Navigační dokument se změnil dříve, než byl seznam stránek použit; otevřete seznam stránek znovu.
 904	Navigace page-list neobsahuje uspořádaný seznam, který by šlo upravit.
 905	Navigační dokument se změnil dříve, než byl obsah použit. Otevřete Obsah znovu.
-906	Tento EPUB nemá navigační dokument EPUB 3, který by šlo upravit.
-907	Zadejte identifikátor; EPUB jej vyžaduje.
-908	Zadejte název; EPUB jej vyžaduje.
+906	Tento soubor EPUB nemá navigační dokument EPUB 3, který by šlo upravit.
+907	Zadejte identifikátor; soubor EPUB jej vyžaduje.
+908	Zadejte název; soubor EPUB jej vyžaduje.
 909	„{0}“ není platné ID XML.
 910	ID {0} používá více než jedna položka.
 911	Položku {0} nelze použít: {1}
@@ -117,7 +117,7 @@
 1017	{0}. {1}
 1018	Položky obsahu: {0}; dokumenty v pořadí čtení: {1}; soubory: {2}; problémy: {3}.
 1019	Struktura
-1020	{0} se od načtení změnilo, proto nebylo nic otevřeno.
+1020	Soubor {0} se od načtení změnil, proto nebylo nic otevřeno.
 1021	Čte se struktura knihy…
 1022	název „{0}“
 1023	Používá jej {0} ({1})
@@ -146,11 +146,11 @@
 1046	Seznam stránek použit. Stránky: {0}.
 1047	Seznam stránek se nepodařilo změnit.
 1048	Seznam stránek se nezměnil.
-1049	Obsah knihy byl změněn. Příkaz Zpět změnu vrátí, příkaz Uložit ji zachová v projektu.
-1050	Obsah knihy se nepodařilo změnit: {0}
-1051	Obsah knihy se nezměnil.
+1049	Položky obsahu byly změněny. Příkaz Zpět změnu vrátí, příkaz Uložit ji zachová v projektu.
+1050	Položky obsahu se nepodařilo změnit: {0}
+1051	Položky obsahu se nezměnily.
 1052	{0} Přeskočené nadpisy bez ID: {1}
-1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nPoužité bajty: {5:N0}\n\n{6}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nPoužitý obsah v bajtech: {5:N0}\n\n{6}
 1054	Nahradit lze jen obrázky PNG, JPEG, GIF a WebP a písma TrueType, OpenType, WOFF a WOFF2.
 1055	Prostředky originálu jsou jen pro čtení.
 1056	Nahradit {0}

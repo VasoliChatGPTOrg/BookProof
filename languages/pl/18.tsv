@@ -103,8 +103,8 @@
 5203	Arkusz i oprawa
 5204	Zakres wydruku
 5205	Inspekcja wstępna
-5206	Drukuj
-5207	Wybierz zastępczy obraz okładki
+5206	Druk
+5207	Wybierz nowy obraz okładki
 5208	Podgląd wydruku
 5209	To wydanie programu nie zawiera narzędzi do literatury.
 5210	To wydanie programu nie zawiera obsługi Zotero.
@@ -188,7 +188,7 @@
 5288	Nieprawidłowy profil.
 5289	Aktywny profil walidacji nie dopuszcza skopiowanego formatowania znaków.
 5290	{0} i jeszcze {1}
-5291	Aktywny profil walidacji nie dopuszcza {0}. Edytuj szkice lub jawnie zmień profil; szkice zostały zachowane.
+5291	Aktywny profil walidacji nie dopuszcza: {0}. Edytuj szkice lub jawnie zmień profil; szkice zostały zachowane.
 5292	Zastosowanie tych szkiców spowodowałoby problemy: {0}. Popraw szkice; zostały zachowane, a książka jest niezmieniona.
 5293	W profilu walidacji brakuje {0}.
 5294	Skopiowane formatowanie znaków zawiera nieobsługiwany element.
@@ -197,7 +197,7 @@
 5297	Aby dodać pismo odręczne, rysuj na akapicie.
 5298	Wpisz prawidłowy język, jeden wyraz źródłowy i nadający się do użycia zamiennik.
 5299	Wyrazy łączone z następnym nie mogą być puste ani zawierać białych znaków.
-5300	Wpisz niepuste hasło zawierające litery.
+5300	Wpisz niepusty termin zawierający litery.
 5301	Ustawienia poprawek typograficznych są nieprawidłowe.
 5302	Wpisz niepusty dosłowny wzorzec i prawidłowy zamiennik w postaci stary => nowy.
 5303	Ta uwaga nie proponuje takiego zamiennika.

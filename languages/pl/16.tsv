@@ -260,10 +260,10 @@
 4760	Przejdź do pasującego nawiasu CSS
 4761	Otwórz lokalne odwołanie
 4762	{0} · {1} · mapa kodu · wiersze: {2} · wiersz kursora: {3}
-4763	Zmień nazwę elementu zawierającego…
+4763	Zmień nazwę otaczającego elementu…
 4764	Zamień w bieżącym źródle…
 4765	Przełącz zwinięcie bieżącego bloku
-4766	Usuń otaczający element wewnątrzwierszowy
+4766	Usuń otaczający element wbudowany
 4767	Otocz zaznaczenie…
 4768	 · błąd składni w wierszu {0}
 4769	Wklej
@@ -274,7 +274,7 @@
 4774	Zwykły tekst przyjmuje styl akapitu. Obsługiwane formatowanie zachowuje wyróżnienia semantyczne i bezpieczne linki zewnętrzne. Dopasowanie do celu zachowuje bieżący styl znaków. Skrypty, zdarzenia, osadzone obiekty, ID ze schowka i importowany kod CSS są usuwane. Wklejaj w obrębie jednego akapitu; istniejące znaczniki stron, linki przypisów i ID są chronione.
 4775	Obsługiwane formatowanie
 4776	Zmień nazwę elementu
-4777	Zmień nazwę elementu zawierającego zaznaczenie w kodzie. Tagi wewnątrzwierszowe można zmienić na inne obsługiwane tagi wewnątrzwierszowe, a akapity i nagłówki na inne tagi akapitu lub nagłówka. ID i wszystkie atrybuty są zachowywane. Dopasowanie CSS i semantyka mogą się zmienić.
+4777	Zmień nazwę elementu zawierającego zaznaczenie w kodzie. Tagi wbudowane można zmienić na inne obsługiwane tagi wbudowane, a akapity i nagłówki na inne tagi akapitu lub nagłówka. ID i wszystkie atrybuty są zachowywane. Dopasowanie CSS i semantyka mogą się zmienić.
 4778	Zmień nazwę elementu w kodzie
 4779	Otocz zaznaczenie
 4780	Otocz pełną treść frazową w elemencie body dokumentu XHTML. Tekst i istniejący kod znaczników są zachowywane. Nowy tag semantyczny może zmienić wygląd.

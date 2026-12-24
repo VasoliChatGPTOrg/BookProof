@@ -220,13 +220,13 @@
 4120	Odstranit řádek tabulky
 4121	Upravit titulek obrázku
 4122	Upravit titulek tabulky
-4123	Popisek zpětného odkazu
+4123	Označení zpětného odkazu
 4124	Text poznámky pod čarou
 4125	Vytvoří nebo upraví odkaz na poznámku, její text i vzájemné zpětné odkazy najednou. Platné nepoužité koncepty se nejprve použijí jako samostatný krok zpět. Stávající řádkové formátování a ID zůstanou zachovány.
-4126	Čísla se řídí pořadím čtení; poznámka s více odkazy má jedno číslo a její zpětné odkazy ho uvádějí. Zrušením zaškrtnutí řádku ponecháte jeho popisek. Symboly bez číslic se nikdy nemění.
+4126	Čísla se řídí pořadím čtení; poznámka s více odkazy má jedno číslo a její zpětné odkazy ho uvádějí. Zrušením zaškrtnutí řádku ponecháte jeho označení. Symboly bez číslic se nikdy nemění.
 4127	{0}: {1} → {2} (zpětné odkazy: {3})
-4128	Číslované odkazy v pořadí čtení: {0}; změněné popisky: {1}.
-4129	Popisek odkazu
+4128	Číslované odkazy v pořadí čtení: {0}; změněná označení: {1}.
+4129	Označení odkazu
 4130	Odkaz: {0} · Poznámka: {1} · Příchozí odkazy: {2}
 4131	Alternativní text (u dekorativního obrázku prázdný)
 4132	Popis (title)
@@ -246,9 +246,9 @@
 4146	Vložit nebo upravit značku stránky
 4147	Vložit nebo upravit tabulku
 4148	Kniha nemá žádné nadpisy, obrázky, tabulky ani kotvy s jedinečným ID.
-4149	Vloží prázdnou sémantickou značku bez přidání mezer nebo viditelného textu. Upravte její tištěný popisek a jedinečné ID XML. Místní odkazy XML na přejmenované ID se aktualizují zároveň; platné koncepty tvoří samostatný krok zpět.
+4149	Vloží prázdnou sémantickou značku bez přidání mezer nebo viditelného textu. Upravte její tištěné označení a jedinečné ID XML. Místní odkazy XML na přejmenované ID se aktualizují zároveň; platné koncepty tvoří samostatný krok zpět.
 4150	ID značky (název XML)
-4151	Popisek tištěné stránky
+4151	Označení tištěné stránky
 4152	Aktivní validační profil nepovoluje prvky nebo atributy potřebné pro tuto poznámku pod čarou.
 4153	Aktivní validační profil nepovoluje obrázkové prvky s atributy zdroje a alternativního textu.
 4154	Aktivní profil nepovoluje prvky nebo atributy potřebné pro tuto značku stránky.

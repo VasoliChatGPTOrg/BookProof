@@ -192,9 +192,9 @@
 792	A vonalzó a Tervező vagy az Osztott nézetben érhető el.
 793	Dokumentumvonalzó be/ki
 794	Használja a Tervező vagy az Osztott nézetet egy könyvforrásban.
-795	Üres karakterek
-796	Üres karakterek elrejtve; a könyv tartalma nem módosult.
-797	Üres karakterek megjelenítve; a könyv tartalma nem módosult.
+795	Térközkarakterek
+796	Térközkarakterek elrejtve; a könyv tartalma nem módosult.
+797	Térközkarakterek megjelenítve; a könyv tartalma nem módosult.
 798	Hiányoznak az előnézeti könyv adatai.
 799	──── {0} · Fejezethatár ────
 800	{0} a saját ablakában látható.

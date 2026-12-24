@@ -15,8 +15,8 @@
 3615	{0}: okienko jest ukryte; pokaż je, aby zobaczyć dopasowanie.
 3616	{0}: w tym miejscu jest oczekujący szkic; najpierw go zastosuj lub porzuć.
 3617	Pokazano {0} w {1}.
-3618	Aktywny profil walidacji nie zezwala na element span i atrybut ID, których wymaga cytowanie.
-3619	Aktywny profil walidacji nie zezwala na kod znaczników przypisu, którego wymaga cytowanie w stylu przypisowym: elementy a, aside, p i span z atrybutami id, href, epub:type, role i xmlns:epub.
+3618	Aktywny profil walidacji nie dopuszcza elementu span i atrybutu ID, których wymaga cytowanie.
+3619	Aktywny profil walidacji nie dopuszcza kodu znaczników przypisu, którego wymaga cytowanie w stylu przypisowym: elementy a, aside, p i span z atrybutami id, href, epub:type, role i xmlns:epub.
 3620	Książka zawiera już wygenerowaną bibliografię w {0}, a może mieć tylko jedną. Edytuj ją lub usuń przed wygenerowaniem kolejnej.
 3621	Ten dokument zawiera już wygenerowaną bibliografię, a książka może mieć tylko jedną. Edytuj ją lub usuń przed wygenerowaniem kolejnej.
 3622	Bibliografię można wstawić między blokami lub na granicy akapitu, a nie wewnątrz nagłówka, listy, tabeli ani elementu wbudowanego.
@@ -101,7 +101,7 @@
 3701	Biblioteka cytowań uległa zmianie. Otwórz ją ponownie i spróbuj jeszcze raz.
 3702	Biblioteka cytowań zawiera nieprawidłowe lub nieobsługiwane rekordy albo kotwice.
 3703	Systemy odwołań zawierają nieprawidłowe lub nieobsługiwane dzieła, źródła, schematy, etykiety albo współrzędne.
-3704	Systemy odwołań projektu mają błędną budowę w miejscu {0}.
+3704	Systemy odwołań projektu są błędnie zbudowane w miejscu {0}.
 3705	Tekst współrzędnej odwołań nie odpowiada już wersji poprawionej. Zaznacz go ponownie.
 3706	Przed zmianą kotwicy współrzędnej odwołań zastosuj lub porzuć zmiany w jej dokumencie.
 3707	Wybierz do porównania różne świadectwa tekstu; ich liczba musi wynosić od 1 do {0}.
@@ -120,7 +120,7 @@
 3720	Zaznacz tekst do zacytowania w dokumencie wersji poprawionej należącym do kolejności czytania, nie rozdzielając tagu.
 3721	Systemy odwołań projektu używają formatu w wersji {0}; ten program BookProof odczytuje wersję {1}. Otwórz projekt w nowszej wersji programu BookProof.
 3722	Paralela łączy fragmenty dwóch różnych dzieł. Dla dwóch schematów jednego dzieła potwierdź odpowiedniość.
-3723	Zatwierdzona grupa zmian uległa zmianie. Ponownie wyświetl podgląd jej bieżącego zakresu.
+3723	Zaakceptowana grupa zmian jest już inna. Ponownie wyświetl podgląd jej bieżącego zakresu.
 3724	Wybierz plik źródłowy dla tej grupy zmian.
 3725	Przed przeglądem zmiany otwórz oryginał i wersję poprawioną.
 3726	Sesja zmieniła się podczas poprawiania różnicy. Bieżąca praca jest zachowana; porównaj ponownie.
@@ -145,11 +145,11 @@
 3745	Kod źródłowy osadzonego CSS różni się w tym samym zasobie. Jego obliczony efekt wizualny może być równoważny.
 3746	Przypis dolny wersji poprawionej nie ma pary w przypisach ani w tekście głównym oryginału. Automatyczne łączenie w pary wymaga sprawdzenia.
 3747	Przypis dolny oryginału nie ma pary w przypisach ani w tekście głównym wersji poprawionej. Automatyczne łączenie w pary wymaga sprawdzenia.
-3748	Przypis dolny przeniesiono w obrębie pliku lub do innego pliku; jego parę odnaleziono według tekstu i odsyłacza, a zmiany tekstu wewnątrz przypisu są pokazane tutaj. Automatyczne łączenie w pary wymaga sprawdzenia.
+3748	Przypis dolny przeniesiono w obrębie pliku lub do innego pliku; jego parę odnaleziono według tekstu i odwołania, a zmiany tekstu wewnątrz przypisu są pokazane tutaj. Automatyczne łączenie w pary wymaga sprawdzenia.
 3749	Przypis dolny oryginału znajduje się w tekście głównym wersji poprawionej. Automatyczne łączenie w pary wymaga sprawdzenia.
 3750	Fragment tekstu głównego oryginału jest w wersji poprawionej przypisem dolnym. Automatyczne łączenie w pary wymaga sprawdzenia.
-3751	Odsyłacz do przypisu dolnego, który ma parę, znajduje się w innym tekście.
-3752	Odsyłacz do przypisu dolnego, który ma parę, ma inny numer lub inną etykietę.
+3751	Odwołanie do przypisu dolnego, który ma parę, znajduje się w innym tekście.
+3752	Odwołanie do przypisu dolnego, który ma parę, ma inny numer lub inną etykietę.
 3753	Tekst przypisu dolnego różni się od tekstu jego pary.
 3754	Tagi semantyczne, język, role lub cele linków różnią się w dopasowanym tekście. Ich odpowiedniość i znaczenie wymagają sprawdzenia.
 3755	Zasięg pogrubienia, kursywy, indeksu górnego lub dolnego różni się w identycznym dopasowanym tekście.
@@ -187,7 +187,7 @@
 3787	Zaobserwowana różnica
 3788	Sugestia – wymaga sprawdzenia
 3789	Typy zmian i przesłanki
-3790	Przegląd przesłanek z zatwierdzonej treści, tylko do odczytu. Możliwe brakujące wyrazy wymagają sprawdzenia. Zmiany formatowania wbudowanego i kodu źródłowego CSS nie dowodzą błędu wizualnego. Przesłanki dotyczące akapitów pomijają granice plików. Tekst i struktura odpowiadają wybranemu zakresowi porównania; uwzględniono także uwagi o stronach, przypisach i metadanych. Oczekujące szkice są pominięte.
+3790	Przegląd przesłanek z zatwierdzonej treści, tylko do odczytu. Możliwe brakujące wyrazy wymagają sprawdzenia. Zmiany formatowania znaków i kodu źródłowego CSS nie dowodzą błędu wizualnego. Przesłanki dotyczące akapitów pomijają granice plików. Tekst i struktura odpowiadają wybranemu zakresowi porównania; uwzględniono także uwagi o stronach, przypisach i metadanych. Oczekujące szkice są pominięte.
 3791	Obserwacje: {0} · zakres tekstu: {1}
 3792	Nieznany zasób
 3793	Porównanie opisuje bieżące zatwierdzone źródła.
@@ -225,7 +225,7 @@
 3825	{0} · widoczne zmiany: {1} · nowe decyzje: {2}
 3826	Pliki w tej grupie
 3827	Grupa obejmuje tylko zmiany w wymienionych plikach, które pasują do bieżących filtrów panelu zmian. Zakres nie zależy od widocznego obszaru edytora. Zaakceptowanie zachowuje tekst wersji poprawionej i zapisuje decyzje bez kopiowania treści źródłowej. Cała grupa to jeden zatwierdzony krok, który można cofnąć; cofnięcie usuwa tylko jej decyzje i zachowuje późniejsze decyzje spoza grupy.
-3828	Zakres: tylko zmiany wybrane na liście zmian, które pokazują bieżące filtry.
+3828	Zakres: tylko te zmiany wybrane na liście zmian, które pokazują bieżące filtry.
 3829	Zakres: widoczne zmiany zakotwiczone w {0}. Tekst wersji poprawionej zostaje zachowany.
 3830	Podgląd grupy decyzji dotyczących wersji poprawionej
 3831	Zakres: kolejka zmian pasujących do bieżących filtrów we wszystkich wymienionych plikach.

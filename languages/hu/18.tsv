@@ -196,7 +196,7 @@
 5296	A(z) {0} szóhoz ütköző cserék tartoznak ezen a nyelven: {1}.
 5297	Szabadkézi rajz hozzáadásához rajzoljon egy bekezdésre.
 5298	Adjon meg érvényes nyelvet, egy forrásszót és használható cserét.
-5299	A kötött szavak csak nem üres, szóköz nélküli egységek lehetnek.
+5299	A kötött szavak csak nem üres, térközkarakter nélküli egységek lehetnek.
 5300	Adjon meg egy nem üres, betűket tartalmazó kifejezést.
 5301	A tipográfiai javítás beállításai érvénytelenek.
 5302	Adjon meg nem üres, szó szerinti mintát és érvényes cserét ebben a formában: régi => új.

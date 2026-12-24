@@ -155,12 +155,12 @@
 1355	Před
 1356	Šetrné vyčištění
 1357	Sjednotit vygenerované formátování
-1358	Celý EPUB
+1358	Celý soubor EPUB
 1359	Zobrazí náhled vyčištění vygenerovaných stylů ve zvoleném rozsahu. Autorské styly, sémantika a text zůstanou zachovány. Nejisté případy se přeskočí. Režim refaktorování navrhuje pojmenované styly a vždy žádá o schválení.
 1360	Režim optimalizace
 1361	Připravuje se náhled optimalizace stylů…
 1362	Zkontrolujte přesné navržené změny zdroje. Příkaz Zrušit ponechá revizi beze změny. Příkaz Použít zapíše vše najednou; příkaz Zpět obnoví předchozí stav revize.
-1363	Návrhy refaktorování
+1363	Doporučení k refaktorování
 1364	Vyberte opakující se vzor odstavce a schvalte název jeho nového stylu. Náhled ukazuje společné CSS a přesné změny XHTML. Importované CSS zůstane nedotčeno. Použitím vznikne jediná vratná transakce.
 1365	Rozsah
 1366	Název schváleného stylu
@@ -247,8 +247,8 @@
 1447	Katalog stylů neobsahuje pro tuto třídu žádný styl, proto se upravuje v její šabloně stylů.
 1448	Tuto třídu nemá žádný prvek, takže není k zobrazení žádný účinek.
 1449	Otevřít pravidlo
-1450	{0} otevřeno z přehledu tříd.
-1451	{0} obsahuje chybu nebo se od načtení tříd změnilo, proto nebylo nic otevřeno.
+1450	Soubor {0} byl otevřen z přehledu tříd.
+1451	Soubor {0} obsahuje chybu nebo se od načtení tříd změnil, proto nebylo nic otevřeno.
 1452	{0} · {1} · {2} · {3}:{4}
 1453	Čtou se třídy knihy…
 1454	{0} · použití: {1} · dokumenty: {2}

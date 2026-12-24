@@ -21,7 +21,7 @@
 1821	Ezen a helyen nincs nyomtatott oldalt jelző EPUB-oldaljelölő.
 1822	Nincs könyvbeli pozíció.
 1823	Nyisson meg egy PDF-referenciát.
-1824	Az eredeti EPUB nyomtatott oldalszáma: {0}; forrás: {1}; jelölő: {2}
+1824	Az eredeti EPUB nyomtatott címkéje: {0}; forrás: {1}; jelölő: {2}
 1825	Eredeti forrás: {0}; támogatott bekezdés/blokk: {1}.
 1826	¶{0}
 1827	Ismeretlen bekezdés
@@ -33,7 +33,7 @@
 1833	A pozíció keresése nem sikerült: {0}
 1834	A pozíció nem érhető el
 1835	ismeretlen
-1836	Nyomtatott EPUB-oldalszám: {0}; jelölő: {1}.
+1836	Nyomtatott EPUB-címke: {0}; jelölő: {1}.
 1837	Olvasás: {0}
 1838	Jelöljön ki szöveget, vagy lépjen egy támogatott bekezdéshez.
 1839	A forráspiszkozat érvénytelen. A program nem becsüli meg a nyomtatott oldalak helyét az utolsó érvényes előnézetből.
@@ -142,9 +142,9 @@
 1942	A PDF megváltozott, vagy a téglalap érvénytelen. Jelölje ki újra a referenciaterületet.
 1943	Kijelölt változás ellenőrzése a PDF alapján
 1944	Közvetlen horgonyok: {0}. Módosításhoz vagy eltávolításhoz jelöljön ki egy sort.
-1945	Numerikus EPUB-oldalszámok tartalék eltolása
+1945	Tartalék eltolás a numerikus EPUB-címkékhez
 1946	Hiányzó vagy nem egyértelmű eredeti jelölő · {0}
-1947	Nincs közvetlen horgony. A numerikus oldalszámokra a tartalék eltolás érvényes.
+1947	Nincs közvetlen horgony. A numerikus címkékre a tartalék eltolás érvényes.
 1948	Ennél a helynél vagy változásnál nincs forrásoldal-jelölő. Válasszon egy jelölőt az eredeti EPUB-ból.
 1949	A PDF megjelenítése nem sikerült: {0}
 1950	Az aktuális eredeti hely / kijelölt változás alapján
@@ -152,15 +152,15 @@
 1952	 · nem egyértelmű jelölő
 1953	 · hiányzó jelölő
 1954	 · a PDF-en kívül
-1955	E közvetlen kalibráció eltávolítása; a tartalék leképezés léphet érvénybe.
-1956	Minden közvetlen kalibráció eltávolítása; a numerikus tartalék eltolás megmarad.
+1955	E közvetlen kalibrálás eltávolítása; ezután a tartalék leképezés léphet érvénybe.
+1956	Minden közvetlen kalibrálás eltávolítása; a numerikus tartalék eltolás megmarad.
 1957	A kijelölt EPUB-jelölő összekapcsolása az aktuális fizikai PDF-oldallal.
 1958	Alapja: EPUB, {0}. o. · {1} → PDF {2}.
 1959	Közvetlenül kalibrált horgony.
 1960	→ kalibrálás szükséges
-1961	Numerikus oldalszám-különbség a kalibrált horgonyhoz képest.
-1962	Numerikus EPUB-oldalszám + tartalék eltolás: {0:+0;-0;0}.
-1963	Folytatás a jelölők sorrendjében a kalibrált horgonytól; a nyomtatott oldalszámok nem numerikusak.
+1961	Numerikus címkekülönbség a kalibrált horgonyhoz képest.
+1962	Numerikus EPUB-címke + tartalék eltolás: {0:+0;-0;0}.
+1963	Folytatás a jelölők sorrendjében a kalibrált horgonytól; a nyomtatott címkék nem numerikusak.
 1964	 · a betöltött PDF-en kívül
 1965	→ {0}. fizikai PDF-oldal
 1966	Nincs egyértelmű érvényes leképezés.
@@ -170,10 +170,10 @@
 1970	A PDF meghaladja a(z) {0} MiB méretkorlátot.
 1971	A PDF-ben nincs olvasható oldal.
 1972	PDF megnyitása
-1973	PDF lecserélve · a kalibráció alaphelyzetbe állt az új szkennelt képhez
+1973	PDF lecserélve · a kalibrálás alaphelyzetbe állt az új szkennelt képhez
 1974	A szkennelt PDF eltávolítva a projektből; a változás megőrzéséhez mentsen.
 1975	Horgony eltávolítása
-1976	A szkennelt PDF, oldalainak kalibrációja, a téglalapok és az ellenőrzések kikerülnek a projektből, az összehasonlítás pedig ismét két könyvre vonatkozik. Mindkét könyv és a lemezen lévő PDF-fájl változatlan marad.
+1976	A szkennelt PDF, oldalainak kalibrálása, a téglalapok és az ellenőrzések kikerülnek a projektből, az összehasonlítás pedig ismét két könyvre vonatkozik. Mindkét könyv és a lemezen lévő PDF-fájl változatlan marad.
 1977	Horgonyok alaphelyzetbe
 1978	Horgony beállítása / frissítése
 1979	Kijelölt változás ellenőrzése
@@ -214,7 +214,7 @@
 2014	A(z) {0} jelölő rövid, és közönséges szöveg is lehet.
 2015	A csillagok jegyzeteket és díszeket is jelölnek.
 2016	A jelölő két szöveges bekezdés között áll.
-2017	Ebben a dokumentumban a szomszédos bekezdések {0:P0} arányban üres bekezdéssel vannak elválasztva.
+2017	Ebben a dokumentumban a szomszédos bekezdések ekkora részét választja el üres bekezdés: {0:P0}.
 2018	A blokk után törzsszöveg következik.
 2019	A blokk nagybetűvel van szedve.
 2020	A(z) {0} olyan előtag, amely általában megtartja a kötőjelét.
@@ -233,7 +233,7 @@
 2033	Az egybeírt {0} szó a könyvben máshol is előfordul (előfordulások: {1}).
 2034	Az egybeírt {0} szó a könyvben máshol nem fordul elő.
 2035	A sor a következő szó kötőjelével végződik: {0}.
-2036	Az első blokk hossza eléri a medián blokkhossz {0:P0} értékét; a sorok egyesítési tényezője {1:P0}.
+2036	Az első blokk hossza a medián blokkhosszhoz képest {0:P0}; a sorok egyesítési tényezője {1:P0}.
 2037	A következő blokk folytatja a mondatot ({0}).
 2038	Egy magában álló arab szám olyan oldalszám is lehet, amelyet az OCR a szövegben hagyott.
 2039	A jelölő nem két szöveges bekezdés között áll.
@@ -243,7 +243,7 @@
 2043	A dokumentum több helyen is így húz be bekezdést: {0} (bekezdések: {1}).
 2044	A könyv több helyen is így jelöl kifejezést: {0} (kifejezések: {1}).
 2045	A bekezdés csak a jelenetváltás jelölőjét tartalmazza: {0}.
-2046	Az első blokk hossza csak a medián blokkhossz {0:P0} értékét éri el, ami kisebb a sorok {1:P0} egyesítési tényezőjénél.
+2046	Az első blokk hossza a medián blokkhosszhoz képest csak {0:P0}, ami kisebb a sorok egyesítési tényezőjénél ({1:P0}).
 2047	Csak ennek a bekezdésnek a behúzása {0}, ami szándékos igazítás is lehet.
 2048	Csak ezt a kifejezést jelöli {0}, ami szó szerinti karakter is lehet.
 2049	A fölérendelt címsor egy másik dokumentumban van, amelynek önálló számozása lehet.

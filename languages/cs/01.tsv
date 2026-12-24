@@ -255,17 +255,17 @@
 255	Vyberte položky seznamu, u nichž chcete zvětšit nebo zmenšit odsazení.
 256	Nejprve vyberte obsah zdroje, který chcete obalit.
 257	Atribut {0} je uveden dvakrát.
-258	{0} není platný název nebo hodnota atributu.
+258	{0} není platný název ani platná hodnota atributu.
 259	Prvek se změnil dříve, než byly jeho atributy použity. Otevřete Atributy znovu.
 260	ID {0} se v tomto dokumentu již používá.
 261	{0} není platné ID; ID je název XML bez mezer a dvojteček.
-262	Na ID {0} stále vedou odkazy nebo odkazy podle ID, počet: {1}; změňte je nebo místo toho ID přejmenujte.
-263	Tematický předěl patří do textu odstavce nebo mezi bloky těla či oddílu, nikoli do nadpisů, seznamů, tabulek nebo formátovaného textu na řádku.
+262	Na ID {0} stále vedou hypertextové odkazy nebo odkazy podle ID, počet: {1}; změňte je nebo místo toho ID přejmenujte.
+263	Tematický předěl patří do textu odstavce nebo mezi bloky těla či oddílu, nikoli do nadpisů, seznamů, tabulek nebo řádkového formátování.
 264	Tento prvek obsahuje blokový nebo nepodporovaný obsah; přejmenujte jej přímo ve zdroji.
 265	Rozbalit lze jen podporovaný řádkový obsah ve slučitelném nadřazeném prvku.
 266	Rozbalením by se ztratily atributy, například ID, jazyk, třídy nebo odkazy. Nejprve je upravte přímo ve zdroji.
 267	Obalit lze jen úplný řádkový obsah v těle XHTML; blokové nebo nepodporované prvky je nutné upravit přímo ve zdroji.
-268	Obsahový dokument EPUB musí mít kořenový prvek html v jmenném prostoru XHTML.
+268	Obsahový dokument EPUB musí mít kořenový prvek html ve jmenném prostoru XHTML.
 269	Tag XML je neúplný.
 270	Zvolte sloupec v rozsahu vybraného řádku zdroje.
 271	Zvolte řádek v rozsahu aktuálního zdroje.
@@ -280,7 +280,7 @@
 280	V souboru EPUB chybí META-INF/container.xml.
 281	Chybí soubor balíčku EPUB.
 282	Chybí cesta k balíčku EPUB.
-283	Zdroj EPUB musí mít kořenový prvek html v jmenném prostoru XHTML.
+283	Zdroj EPUB musí mít kořenový prvek html ve jmenném prostoru XHTML.
 284	K exportu EPUB je nutná revize ve formátu EPUB.
 285	Export musí vytvořit samostatnou zkontrolovanou kopii. Zvolte jinou cestu, než mají originál, revize, PDF nebo vstupní soubor projektu.
 286	Soubor překračuje vstupní limit 512 MiB.
@@ -292,7 +292,7 @@
 292	Upravovat lze jen obsahové dokumenty HTML/XHTML.
 293	Otevřít zde lze jen odkazy na prostředky této načtené knihy.
 294	Cíl odkazu není prostředkem této načtené knihy: {0}
-295	Tento prostředek nelze zaregistrovat v manifestu EPUB revize.
+295	Tento prostředek nelze zaregistrovat v manifestu revize EPUB.
 296	Obsah prostředku musí být inicializován.
 297	Manifest obsahuje pro tento prostředek vzájemně si odporující záznamy. Před úpravami je opravte v zobrazení Kód.
 298	Prostředek již neexistuje: {0}

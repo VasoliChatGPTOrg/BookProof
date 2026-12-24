@@ -86,7 +86,7 @@
 2786	A könyv CSS-éből: {0}, mert a(z) „{1}” be van kapcsolva. A profil {2} értéke nem érvényes.
 2787	A kimeneti eszközről: {0}, mert a(z) „{1}” be van kapcsolva. A profil {2} értéke nem érvényes.
 2788	{0}: {1}. A nyomtatási profil tárolja; a revízió nyomata használja.
-2789	Beágyazott betűtípusok csökkentése részhalmazra
+2789	Betűtípus-részhalmazok beágyazása
 2790	Felismert fejezetek felvétele
 2791	Azonos címkék engedélyezése eltérő célokkal
 2792	Címek kizárása (reguláris kifejezés)
@@ -138,7 +138,7 @@
 2838	Kategória alaphelyzetbe
 2839	Alaphelyzetbe: {0}
 2840	Csoport alaphelyzetbe
-2841	A profil {0} átalakítási szabályt tárol. Szerkesztésük a Szöveg, a CSS és a HTML szabályparancsaival történik (#454–#456. feladat).
+2841	A profil {0} átalakítási szabályt tárol. Szerkesztésük a Szöveg, a CSS és a HTML szabályparancsaival történik (feladatok: #454–#456).
 2842	Nyomtatási beállítás keresése
 2843	A(z) „{0}” nyomtatási profil tárolja. A revízió nyomata ezekkel a beállításokkal készül, kivéve azokat, amelyek mezője jelzi, hogy a nyomat még nem alkalmazza őket.
 2844	Nyomtatási beállítás módosításának visszavonása
@@ -158,15 +158,15 @@
 2858	A(z) „{0}” nyomtatási profil az előző másolata.
 2859	A(z) „{0}” nyomtatási profil a saját készletek között megőrizve.
 2860	Nyomtatási profil
-2861	Új nyomtatási profil: „{0}”: minden beállítás örököl.
-2862	Nem módosult: {0}: {1}
+2861	Új nyomtatási profil: „{0}”; minden beállítás örököl.
+2862	Nem módosult: {0}. {1}
 2863	A nyomtatási beállítások vizsgálójában látható: {0}.
 2864	A(z) „{0}” profil használata
 2865	Előtte: Eredeti
-2866	Előtte: a profil „{0}” előtt
+2866	Előtte: a(z) „{0}” előtti profil
 2867	Az összehasonlítandó nyomat nem készült el: {0}
 2868	{0}: a nyomat összehasonlításához az Eredeti vagy egy ebben a projektben módosított nyomtatási beállítás szükséges.
-2869	Nincs mivel összehasonlítani a nyomatot: a projektnek nincs Eredetije és korábbi profilja sem.
+2869	Nincs mivel összehasonlítani a nyomatot: a projektnek nincs sem Eredetije, sem korábbi profilja.
 2870	Nyomtatási diagnosztika mentve ide: {0}.
 2871	A nyomtatási diagnosztika mentése nem sikerült: {0}
 2872	A nyomat tördelése…
@@ -184,7 +184,7 @@
 2884	A(z) „{0}” nyomtatási profil exportálva ide: {1}.
 2885	Profilfájl importálása…
 2886	A(z) „{0}” nyomtatási profil importálva innen: {1}.
-2887	Nem sikerült importálni: {0}: {1}
+2887	Nem sikerült importálni: {0}. {1}
 2888	A nyomat a profilban megadott PDF- és diagnosztikai beállításokat alkalmazza: {0}.
 2889	Nyomtató
 2890	A papír oldalai
@@ -197,7 +197,7 @@
 2897	Egy oldal
 2898	Mindkét oldal, a hosszú él mentén fordítva
 2899	Mindkét oldal, a rövid él mentén fordítva
-2900	Mint az oldalak, {0}
+2900	Az oldalakkal egyező, {0}
 2901	A nyomtatóban lévő papír
 2902	Az oldalak ({0}) nagyobbak a papírnál, és tényleges méretnél elveszítik a széleiket.
 2903	Az oldalak ({0}) kisebbek a papírnál, és a közepére nyomtatódnak.
@@ -217,21 +217,21 @@
 2917	A könyv „{0}” betűtípusfájlja nem közöl a BookProof számára olvasható beágyazási jogokat. A nyomat annak megerősítése nélkül használja, hogy a licenc engedélyezi a beágyazást.
 2918	A tartalomjegyzék „{0}” bejegyzése nem vezet a nyomtatott könyv egyetlen helyére sem; nincs oldalszáma.
 2919	A tartalomjegyzék „{0}” szűrője nem használható reguláris kifejezés; egyetlen bejegyzés sem maradt ki.
-2920	A nyomtatott tartalomjegyzék oldalcímkéi nem állapodtak meg: egyes bejegyzések oldalszáma eltérhet attól az oldaltól, ahová vezetnek.
+2920	A nyomtatott tartalomjegyzék oldalcímkéi nem állandósultak: egyes bejegyzések oldalszáma eltérhet attól az oldaltól, ahová vezetnek.
 2921	{0}: már Unicode-szöveg; a(z) {1} bemeneti kódolás nem vonatkozik rá.
 2922	{0}: nem olvasható {1} kódolással; a saját megadott kódolásával nyomtatódik.
-2923	A profil kikapcsolja a betűtípusok beágyazását vagy részhalmazát. A PDF ennek ellenére beágyazza a használt betűtípusok részhalmazait.
+2923	A profil kikapcsolja a betűtípusok beágyazását vagy részhalmazra csökkentését. A PDF ennek ellenére beágyazza a használt betűtípusok részhalmazait.
 2924	A betűméretskálának {0} méretet kell felsorolnia pontban, a legkisebbel kezdve. Az alapértelmezett skála lép érvénybe.
 2925	A(z) „{0}” lábjegyzet ({1}) magasabb az oldal lábrészénél, amelyet a nyomat nem tud megosztani, ezért hiányzik a nyomatból. Helyezze a lábjegyzeteket a fejezet végére, a könyv végére vagy a forrásukhoz.
 2926	A(z) „{0}” lábjegyzet ({1}) a PDF {2}. oldalán nyomtatódott ki. Az első hivatkozása a PDF {3}. oldalán áll.
 2927	Az elválasztás be van kapcsolva, de a szöveg egy részének nincs megadva a nyelve. Ezek a szavak csak ott választódnak el, ahol a szöveg feltételes elválasztójelet tartalmaz.
 2928	Az automatikus elválasztás nem talált elválasztási helyet a mintaszavakban ezen a nyelven: {0}.
 2929	A tárgymutató a(z) „{0}” kifejezést {1} bejegyzésben sorolja fel; a nyomtatott tárgymutató egyetlen bejegyzésben egyesíti az oldalaikat.
-2930	A nyomtatott tárgymutató be van kapcsolva, de a könyv egyetlen tárgyszót sem jelöl; nem nyomtatódik tárgymutató.
+2930	A nyomtatott tárgymutató be van kapcsolva, de a könyv egyetlen mutatókifejezést sem jelöl; nem nyomtatódik tárgymutató.
 2931	A tárgymutató „{0}” bejegyzése olyan helyet nevez meg, amely nincs a nyomtatott könyvben; ott nincs oldalszáma.
 2932	A tárgymutató „{0}” bejegyzése ismét ide mutat: {1}, amelyet már egy korábbi helymegjelölés megnevez; a nyomtatott tárgymutató egyszer tünteti fel azt az oldalt.
-2933	A tárgymutató „{0}” bejegyzése ide mutat: {1}, ahol a könyv nem jelöl tárgyszót; a nyomtatott tárgymutató kihagyja azt az oldalt.
-2934	A nyomtatott tárgymutató oldalcímkéi nem állapodtak meg: egyes bejegyzések oldalszáma eltérhet a tárgyszavuk oldalától.
+2933	A tárgymutató „{0}” bejegyzése ide mutat: {1}, ahol a könyv nem jelöl mutatókifejezést; a nyomtatott tárgymutató kihagyja azt az oldalt.
+2934	A nyomtatott tárgymutató oldalcímkéi nem állandósultak: egyes bejegyzések oldalszáma eltérhet a kifejezésük oldalától.
 2935	A könyvben nincs tárgymutató-szakasz; a nyomtatott tárgymutató saját dokumentumban áll az utolsó után, a profil tárgymutató-címsora alatt.
 2936	{0} A nyomat ezzel a telepített betűtípussal szed szöveget, és a motor nem tudja kihagyni a PDF-ből az általa használt betűtípust. A PDF terjesztése előtt válasszon másik betűtípust.
 2937	A PDF csak megjelenési dátummal tartalmaz XMP-metaadatokat, ezért ezek a kimeneti mezők nem íródnak a PDF-be: {0}.
@@ -260,7 +260,7 @@
 2960	{0}: nem dekódolható a megadott kódolásával; nem nyomtatódik ki.
 2961	{1}: olyan tartalma van, amelyet a nyomat nem tud a könyv szándéka szerint szedni: <{0}>, {2}×. Vesse össze a nyomtatott oldalakat a könyvvel.
 2962	Egy képlet szélesebb az oldalánál, ezért levágva jelenik meg itt: {0}.
-2963	A(z) „{0}” szöveget levágja az őt tartalmazó doboz.
+2963	A szöveget tartalmazó doboz levágja ezt: „{0}”.
 2964	A nyomtatási elrendezés nem alkalmazza a gyökér- vagy a body elem {1} attribútumait itt: {0}.
 2965	Az olvasási sorrendben szerepel, de a könyvben nincs meg: {0}; nem nyomtatódik ki.
 2966	A(z) „{0}” margókészlet ismeretlen; az oldalak a(z) „{1}” margókat használják.
@@ -271,13 +271,13 @@
 2971	Az olvasás kezdőhelyének „{0}” kifejezése egyetlen elemet sem jelöl ki; a PDF az első oldalán nyílik meg.
 2972	A kalibrációs horgony azonossága nem egyértelmű.
 2973	{0}. lábjegyzet
-2974	A nem numerikus nyomtatott címkéhez kalibráció szükséges.
+2974	A nem numerikus nyomtatott címkéhez kalibrálás szükséges.
 2975	A leképezés nem ad pozitív fizikai PDF-oldalindexet.
 2976	A vetítés bejárásához dokumentum szükséges.
 2977	A forrásjelölő azonossága nem egyértelmű.
 2978	A forrásjelölő hiányzik.
 2979	Hivatkozás nélküli jegyzet: {0}
-2980	A projekt egyik megőrzött melléklete ütközik egy jelenlegi bejegyzéssel: {0}
+2980	A projekt egyik megőrzött melléklete ütközik egy aktuális bejegyzéssel: {0}
 2981	A széljegyzetek közben módosultak; próbálja újra.
 2982	Könyv cseréje előtt alkalmazza vagy vesse el a piszkozatokat.
 2983	A véglegesített változások visszavonása vagy megismétlése előtt alkalmazza vagy vesse el ennek a piszkozatait: {0}.
@@ -291,10 +291,10 @@
 2991	Érvénytelen projektmanifest.
 2992	Érvénytelen munkaterület-beállítások; az alapértelmezett nézetek visszaállítva.
 2993	Hiányzó könyv: {0}
-2994	Azon az oldalon nincs eltávolítható könyv.
+2994	Nincs eltávolítható könyv a választott helyen (Eredeti vagy Revízió).
 2995	Nem BookProof-projekt.
-2996	Először nyisson meg egy könyvet.
-2997	Először nyisson meg egy revíziós EPUB-ot.
-2998	Először nyisson meg egy revíziót.
+2996	Előbb nyisson meg egy könyvet.
+2997	Előbb nyisson meg egy EPUB-revíziót.
+2998	Előbb nyisson meg egy revíziót.
 2999	A revízió, a piszkozatok vagy a profil módosult. Készítsen új előnézetet az optimalizálásról.
 3000	A projekt összehasonlítási hatóköre nem támogatott. A projekt nem nyílt meg, és nem módosult.

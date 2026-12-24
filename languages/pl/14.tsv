@@ -11,7 +11,7 @@
 3911	Synchronizacja
 3912	{0} · {1}. {2}
 3913	Polecenie „Synchronizuj teraz” wyrównuje do aktywnego okienka. Wykluczone okienka pozostają niezależne.
-3914	Zablokowana
+3914	Stała
 3915	Ręczna
 3916	Synchronizuj teraz
 3917	Wyrównaj wybrane źródła do aktywnego okienka.
@@ -19,7 +19,7 @@
 3919	A=A
 3920	Zmiany: {0} · przetwarzanie lokalne
 3921	Wybrana zmiana nie ma już jednoznacznej kotwicy w oryginale. Wybierz aktualną zmianę.
-3922	Nawigacja w wybranym źródle jest śledzona automatycznie.
+3922	Okienka automatycznie podążają za nawigacją w wybranym źródle.
 3923	Pozycje pozostają niezależne do czasu użycia polecenia „Synchronizuj teraz”.
 3924	Synchronizacja: {0} · {1}
 3925	Grupa synchronizacji: {0} · wykluczone okienka pozostają niezależne
@@ -223,7 +223,7 @@
 4123	Etykieta linku zwrotnego
 4124	Tekst przypisu
 4125	Utwórz lub edytuj razem odwołanie do przypisu, jego treść i linki zwrotne. Prawidłowe oczekujące szkice są najpierw stosowane jako osobny krok, który można cofnąć. Istniejące formatowanie znaków i ID są zachowywane.
-4126	Numery są zgodne z kolejnością czytania; przypis z kilkoma odwołaniami zachowuje jeden numer, który pokazują też jego linki zwrotne. Wyczyść wiersz, aby zachować jego etykietę. Symbole bez cyfr nigdy się nie zmieniają.
+4126	Numery są zgodne z kolejnością czytania; przypis z kilkoma odwołaniami zachowuje jeden numer, który pokazują też jego linki zwrotne. Usuń zaznaczenie wiersza, aby zachować jego etykietę. Symbole bez cyfr nigdy się nie zmieniają.
 4127	{0}: {1} → {2} (linki zwrotne: {3})
 4128	Numerowane odwołania w kolejności czytania: {0}; zmieniane etykiety: {1}.
 4129	Etykieta odwołania
@@ -268,7 +268,7 @@
 4168	Umieść kursor w akapicie lub nagłówku. Nowa semantyczna tabela XHTML zostanie wstawiona za nim.
 4169	Operacja na tabeli
 4170	Wiersze
-4171	Tabela: wiersze: {0}, kolumny: {1}; zaznaczona komórka zaczyna się w wierszu {2}, kolumnie {3}.
+4171	Wiersze tabeli: {0}, kolumny: {1}; zaznaczona komórka zaczyna się w wierszu {2}, kolumnie {3}.
 4172	Przełącz kolumnę nagłówka tabeli
 4173	Przełącz wiersz nagłówka tabeli
 4174	Istniejące cele ID w bieżących szkicach

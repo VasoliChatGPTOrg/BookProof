@@ -18,8 +18,8 @@
 2118	A(z) „{0}” csereborítókép nem PNG-, JPEG-, GIF- vagy WebP-kép. A nyomat a könyv saját borítóját használja.
 2119	A(z) „{0}” csereborítókép nagyobb, mint {1} MB. A nyomat a könyv saját borítóját használja.
 2120	A(z) „{0}” csereborítókép nem olvasható. A nyomat a könyv saját borítóját használja.
-2121	BookProof nyomtatási diagnosztika a könyv szövegével.\nA fájlok mentője a könyv szövegének belefoglalását választotta: az észrevételek, a jelentés és a megőrzött szakaszok a könyv tartalmát is magukban foglalják. Csak ott ossza meg őket, ahol a könyv is megosztható.\n
-2122	BookProof nyomtatási diagnosztika a könyv szövege nélkül.\nEzek a fájlok a nyomtatási beállításokat, a kiírt PDF ellenőrzéseit, betűtípusait, oldaldobozait és képeit, valamint az észrevételek fajtáit tartalmazzák. A szabad szöveges beállítások, az észrevételek magyarázatai, a dokumentumok elérési útjai, valamint a megőrzött szakaszok szövegei és attribútumértékei kimaradnak, vagy helyettük szögletes zárójelben a hosszuk áll.\n
+2121	BookProof nyomtatási diagnosztika a könyv szövegével.\nA fájlok mentője a könyv szövegének belefoglalását választotta: az észrevételek, a jelentés és a megőrzött fázisok a könyv tartalmát is magukban foglalják. Csak ott ossza meg őket, ahol a könyv is megosztható.\n
+2122	BookProof nyomtatási diagnosztika a könyv szövege nélkül.\nEzek a fájlok a nyomtatási beállításokat, a kiírt PDF ellenőrzéseit, betűtípusait, oldaldobozait és képeit, valamint az észrevételek fajtáit tartalmazzák. A szabad szöveges beállítások, az észrevételek magyarázatai, a dokumentumok elérési útjai, valamint a megőrzött fázisok szövegei és attribútumértékei kimaradnak, vagy helyettük szögletes zárójelben a hosszuk áll.\n
 2123	A(z) „{0}” betűcsalád nincs telepítve, és a könyv sem tartalmazza. A nyomat tartalék betűtípust használ.
 2124	A(z) „{0}” betűtípus licence nem engedélyezi a beágyazást (OS/2 fsType {1}).
 2125	A(z) „{0}” betűtípus licence csak a teljes betűtípus beágyazását engedélyezi (OS/2 fsType {1}), a PDF azonban csak részhalmazként ágyaz be betűtípusokat.
@@ -226,7 +226,7 @@
 2326	pt
 2327	Rektó
 2328	Jobb
-2329	Szabály
+2329	Vonal
 2330	Kijelölés
 2331	Sorban
 2332	Szerb cirill → latin

@@ -61,7 +61,7 @@
 3661	Najednou nelze vykreslit tolik citovaných položek (limit: {0}).
 3662	Najednou nelze vykreslit tolik bibliografických položek (limit: {0}).
 3663	Souřadnice {0} se přidá u textu „{1}“ na stránce PDF {2}.
-3664	Import ze značek knihy: přidáno {0}, už zaznamenáno {1}, v souladu se stávajícími místy {2}, v rozporu s nimi {3}, neumístěno {4}, bez platného popisku schématu {5}.
+3664	Import ze značek knihy: přidáno {0}, už zaznamenáno {1}, v souladu se stávajícími místy {2}, v rozporu s nimi {3}, neumístěno {4}, bez platného označení podle schématu {5}.
 3665	Rozsahy přidané bez konce, který nebylo možné ukotvit: {0}.
 3666	Referenční značky jiných schémat ({1}): {0}.
 3667	Tento text není načtený.
@@ -69,17 +69,17 @@
 3669	Za kurzorem v tomto dokumentu není žádný text.
 3670	Text za kurzorem není v žádném prvku s ID; nejprve přidejte odstavci ID.
 3671	ID prvku u kurzoru se opakuje, proto místo nelze ukotvit.
-3672	Popisky na stejném místě
+3672	Označení na stejném místě
 3673	Potvrdit vybraný pár
-3674	Na tomto místě není žádný jiný popisek
+3674	Na tomto místě není žádné jiné označení
 3675	Potvrdit paralelu mezi díly
 3676	Odebrat paralelu
 3677	Zaznamenáno: {0} je paralelou k {1} v jiném díle. Příkaz Zpět záznam odebere.
 3678	Paralela mezi {0} a {1} byla odebrána. Příkaz Zpět ji obnoví.
 3679	{0} · paralelní místo k {1} v díle {2}: {3}
 3680	{0} = {1} (stejné místo)
-3681	Tyto popisky už nejsou na jednom místě nebo je souvztažnost už zaznamenaná.
-3682	Oba popisky jsou v textu na stejném místě.
+3681	Tato označení už nejsou na jednom místě nebo je souvztažnost už zaznamenaná.
+3682	Obě označení jsou v textu na stejném místě.
 3683	obdélník na stránce skenu zaznamenán
 3684	Stránky bez textové vrstvy přečtené pomocí OCR: {0}; nepřečtené: {1}.
 3685	Tesseract OCR není nainstalován, takže stránky bez textové vrstvy nelze přečíst.
@@ -100,19 +100,19 @@
 3700	Před změnou kotvy citace použijte nebo zahoďte úpravy jejího dokumentu.
 3701	Knihovna citací se změnila. Otevřete ji znovu a opakujte akci.
 3702	Knihovna citací obsahuje neplatné nebo nepodporované záznamy či kotvy.
-3703	Referenční systémy obsahují neplatná nebo nepodporovaná díla, zdroje, schémata, popisky nebo souřadnice.
+3703	Referenční systémy obsahují neplatná nebo nepodporovaná díla, zdroje, schémata, označení nebo souřadnice.
 3704	Referenční systémy projektu mají chybný zápis v místě {0}.
 3705	Text referenční souřadnice už neodpovídá revizi. Vyberte ho znovu.
 3706	Před změnou kotvy referenční souřadnice použijte nebo zahoďte úpravy jejího dokumentu.
 3707	Počet různých porovnávaných textových pramenů musí být 1 až {0}.
 3708	Tato souvztažnost už je zaznamenaná.
 3709	Souvztažnost propojuje vydání jednoho díla. Zvolte lokátor ze schématu téhož díla.
-3710	Souvztažnost propojuje lokátory dvou různých schémat. Stejné popisky v jednom schématu už označují totéž místo.
+3710	Souvztažnost propojuje lokátory dvou různých schémat. Shodná označení v jednom schématu už odkazují na totéž místo.
 3711	Zvolte soubor BibTeX (.bib), RIS (.ris) nebo CSL JSON (.json).
 3712	Bibliografie obsahuje chybně zapsaná data nebo není v kódování UTF-8.
-3713	Popisek nelze v tomto referenčním schématu zapsat.
+3713	Označení nelze v tomto referenčním schématu zapsat.
 3714	Vybraný dokument má nepoužitý koncept. Před citováním ho použijte nebo zahoďte, aby lokátor popisoval citovaný text.
-3715	Schéma nelze definovat: název musí být prostý text a předpona musí ponechat popisky čitelné.
+3715	Schéma nelze definovat: název musí být prostý text a předpona musí ponechat označení čitelná.
 3716	Referenční schéma už není definováno. Otevřete zdrojové souřadnice znovu a opakujte akci.
 3717	Referenční schéma už v tomto projektu není definováno.
 3718	Referenční systémy se změnily. Otevřete je znovu a opakujte akci.
@@ -149,14 +149,14 @@
 3749	Poznámka pod čarou z originálu je v revizi v běžném textu. Automatické párování je třeba zkontrolovat.
 3750	Běžný text originálu je v revizi poznámkou pod čarou. Automatické párování je třeba zkontrolovat.
 3751	Odkaz na spárovanou poznámku pod čarou stojí v jiném textu.
-3752	Odkaz na spárovanou poznámku pod čarou má jiné číslo nebo popisek.
+3752	Odkaz na spárovanou poznámku pod čarou má jiné číslo nebo označení.
 3753	Text spárované poznámky pod čarou se liší.
 3754	Ve shodném textu se liší sémantické tagy, jazyk, role nebo cíle odkazů. Jejich vztah a význam je třeba zkontrolovat.
 3755	V totožném textu se liší rozsah tučného písma, kurzívy, horního nebo dolního indexu.
 3756	Revize má konec tištěné stránky, který v originálu nemá protějšek. Automatické párování je třeba zkontrolovat.
 3757	Konec tištěné stránky z originálu nemá v revizi protějšek. Automatické párování je třeba zkontrolovat.
 3758	Spárovaný konec tištěné stránky stojí v jiném textu: přesunul se.
-3759	Spárovaný konec tištěné stránky má jiný popisek stránky.
+3759	Spárovaný konec tištěné stránky má jiné označení stránky.
 3760	Odstavce byly sloučeny: shodný text překračuje konec odstavce originálu uvnitř jednoho odstavce revize. Samotná hranice prostředku se nepočítá.
 3761	Odstavec byl rozdělen: shodný text překračuje konec odstavce revize uvnitř jednoho odstavce originálu. Samotná hranice prostředku se nepočítá.
 3762	V tomto úseku textu se liší jen interpunkce. Neplyne z toho, která verze je správná.

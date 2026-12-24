@@ -39,12 +39,12 @@
 1539	Vzhled byl přejmenován na {0}.
 1540	Název palety
 1541	Náhled barev knihy
-1542	Motiv knihy byl použit na pojmenované styly EPUB. Místní formátování a importované autorské CSS zůstaly zachovány. Lze jej vrátit příkazem Zpět.
+1542	Motiv knihy byl použit na pojmenované styly souboru EPUB. Místní formátování a importované autorské CSS zůstaly zachovány. Změnu lze vrátit příkazem Zpět.
 1543	Uložený motiv knihy byl odebrán. Současné formátování textu se nezměnilo; příkaz Zpět motiv obnoví.
 1544	Název uložené sady stylů
 1545	Definice stylů v této sadě: {0}. Použitím se tyto sdílené definice aktualizují v celé knize; místní úpravy a importované CSS zůstanou.
-1546	Aktuální sada pojmenovaných stylů byla uložena do tohoto souboru EPUB. Lze ji vrátit příkazem Zpět.
-1547	Tyto motivy změní definice pojmenovaných stylů EPUB, teprve když některý použijete. Uložením se zachytí aktuální vlastní styly; odstranění uložené sady ponechá použité CSS nedotčené. Vzhled programu a předvolby čtení jsou samostatné.
+1546	Aktuální sada pojmenovaných stylů byla uložena do tohoto souboru EPUB. Změnu lze vrátit příkazem Zpět.
+1547	Tyto motivy změní definice pojmenovaných stylů v souboru EPUB teprve tehdy, když některý použijete. Uložením se zachytí aktuální vlastní styly; odstranění uložené sady ponechá použité CSS nedotčené. Vzhled programu a předvolby čtení jsou samostatné.
 1548	Vlastní paleta knihy byla odebrána; barvy se řídí použitým vzhledem.
 1549	Vlastní paleta
 1550	Odstranit uložený motiv
@@ -105,7 +105,7 @@
 1605	Než nahradíte styl v dokumentu {0}, použijte nebo zahoďte jeho koncepty.
 1606	Knihovnu stylů nelze přečíst: musí obsahovat jednoznačně označené definice s podporovaným CSS.
 1607	Knihovna stylů musí mít jinou cestu než originál, revize, PDF nebo vstupní soubor projektu.
-1608	Tento BookProof čte knihovnu stylů verze 1, nikoli verze {0}.
+1608	Tato verze programu BookProof čte knihovnu stylů verze 1, nikoli verze {0}.
 1609	Výběr nemá žádné vygenerované místní změny stylu, které by šlo přenést. Nejprve použijte místní formátování.
 1610	Pojmenovaný styl nemůže určit vlastnost {0} v dokumentu {1}, protože platí silnější autorské pravidlo. Žádné změny nebyly zapsány.
 1611	Zvolte jen vlastnosti nabízené v náhledu místního formátování.
@@ -139,7 +139,7 @@
 1639	Uvozovky
 1640	Transliterovat
 1641	Normalizace Unicode
-1642	Úprava mezer
+1642	Čištění prázdných znaků
 1643	použito: {0} {{ {1} }} · {2}:{3}
 1644	potlačeno: {0} {{ {1} }} · {2}:{3}
 1645	{0}, vypočteno {1}, zadáno {2} {3}
@@ -250,7 +250,7 @@
 1750	Zobrazit aktuální kapitolu
 1751	Přejít na kapitolu nebo oddíl
 1752	Upravitelná revize
-1753	{0} · {1} · {2} · {3} · použité bajty: {4:N0}
+1753	{0} · {1} · {2} · {3} · použitý obsah v bajtech: {4:N0}
 1754	Filtrovat obsah
 1755	Písma
 1756	Přejít na odkaz
@@ -296,5 +296,5 @@
 1796	{0} · {1} · shoda ve zdroji {2}:{3}
 1797	Kniha se od hledání ve vykresleném textu změnila. Spusťte příkaz Najít znovu.
 1798	Zdroj se od tohoto hledání změnil. Spusťte příkaz Najít znovu.
-1799	Enter spustí vybraný příkaz · Esc zavře nabídku
+1799	Enter spustí vybraný příkaz · Esc slouží k zavření
 1800	Odpovídající příkazy

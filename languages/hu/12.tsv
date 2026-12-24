@@ -4,7 +4,7 @@
 3304	Fejezetek
 3305	Tiszta képernyő
 3306	Rajzolás
-3307	Folyamat
+3307	Tördelés
 3308	Kiemelés
 3309	Margók
 3310	Navigáció
@@ -18,10 +18,10 @@
 3318	Könyvjelző hozzáadásához nyisson meg egy szöveges erőforrást.
 3319	Ez a könyv első fejezete.
 3320	Ez a könyv utolsó fejezete.
-3321	Először nyissa meg egy dokumentum olvasási nézetét.
+3321	Előbb nyissa meg egy dokumentum olvasási nézetét.
 3322	Jelöljön ki egy könyvjelzőt.
 3323	Jelöljön ki egy széljegyzetet.
-3324	Először jelölje ki a széljegyzetelendő szöveget.
+3324	Előbb jelölje ki a széljegyzettel ellátandó szöveget.
 3325	A könyvben nincs későbbi forrásoldal.
 3326	A könyvben nincs korábbi forrásoldal.
 3327	Ennek a könyvnek nincs oldallistája, és nincsenek oldaljelölői.
@@ -49,7 +49,7 @@
 3349	Saját dokumentumban
 3350	Ezek a beállítások a projekttel együtt mentődnek. A Hivatkozások frissítése paranccsal alkalmazhatja a módosításokat a meglévő, létrehozott irodalomjegyzékre, és ugyanabban a lépésben frissítheti a hivatkozásait.
 3351	Ezeknek a forrástételeknek a felvétele hivatkozás nélkül is
-3352	Először kapcsoljon össze egy hivatkozást, vagy jelöljön ki forrástételeket az Irodalomjegyzék beállításaiban.
+3352	Előbb kapcsoljon össze egy hivatkozást, vagy jelöljön ki forrástételeket az Irodalomjegyzék beállításaiban.
 3353	Helyezze a kurzort a könyv olvasási sorrendjének egyik fejezetébe, vagy válasszon másik elhelyezést az Irodalomjegyzék beállításaiban.
 3354	Hivatkozásformátum: {0}. {1} Ezt a projekt stílusa ({2}) határozza meg; a módosításához válasszon másik stílust a Hivatkozási stílus alatt.
 3355	A hivatkozások lábjegyzetbe kerülnek.
@@ -79,9 +79,9 @@
 3379	címke
 3380	jegyzetek
 3381	nincs megadva hivatkozásformátum
-3382	A beépített stílus módosult, mióta a projekt kiválasztotta (mentett verzió: {0}). Az ismételt használatával a jelenlegi verzió mentődik.
+3382	A beépített stílus módosult, mióta a projekt kiválasztotta (mentett verzió: {0}). Az ismételt használatával az aktuális verzió mentődik.
 3383	Az előnézet a stílus minden használt részét megjeleníti.
-3384	Az előnézet által nem megjelenített elemek: {0}:
+3384	Az előnézet által nem megjelenített elemek ({0}):
 3385	Válasszon stílust a hivatkozások és az irodalomjegyzék előnézetéhez.
 3386	Hivatkozások a könyvben (az első {0}, összesen: {1})
 3387	A könyvben még nincs összekapcsolt hivatkozás; az irodalomjegyzék a könyvtár első forrástételeit mutatja.
@@ -90,7 +90,7 @@
 3390	Az előnézet nem készült el: {0}
 3391	Stílus használata
 3392	A projekt hivatkozási stílusa mostantól: {0}. A hivatkozások szövege a könyvben változatlan.
-3393	Újra elkészíti a BookProof által létrehozott hivatkozásokat és a létrehozott irodalomjegyzéket {0} ({1}) stílusban, a könyv jelenlegi olvasási sorrendjében, hogy a számuk, a helyük és az évszám utáni betűjelük kövesse a könyvet. Az összekapcsolt hivatkozásszövegek és az Ön által szerkesztett létrehozott hivatkozások változatlanok maradnak. Semmi sem módosul, amíg nem alkalmazza a frissítést, amely egyetlen visszavonható szerkesztés.
+3393	Újra elkészíti a BookProof által létrehozott hivatkozásokat és a létrehozott irodalomjegyzéket {0} ({1}) stílusban, a könyv aktuális olvasási sorrendjében, hogy a számuk, a helyük és az évszám utáni betűjelük kövesse a könyvet. Az összekapcsolt hivatkozásszövegek és az Ön által szerkesztett létrehozott hivatkozások változatlanok maradnak. Semmi sem módosul, amíg nem alkalmazza a frissítést, amely egyetlen visszavonható szerkesztés.
 3394	Változások: {0}; dokumentumok: {1}.
 3395	A létrehozott hivatkozások és az irodalomjegyzék már megfelelnek a projekt stílusának és a könyv olvasási sorrendjének.
 3396	{0}. hivatkozás · {1}#{2}
@@ -105,26 +105,26 @@
 3405	(nincs)
 3406	Változatlanul megtartva
 3407	Minden létrehozott hivatkozás és az irodalomjegyzék is frissíthető.
-3408	Az összekapcsolt szöveg itt: {0}#{1} „{2}” marad; a stílus szerint: „{3}”.
-3409	A létrehozott hivatkozás itt: {0}#{1} erre lett szerkesztve: „{2}”, és így marad; a stílus szerint: „{3}”.
-3410	A létrehozott hivatkozás itt: {0}#{1} összekapcsolt hivatkozásszövegen belül áll, és „{2}” marad; a stílus szerint: „{3}”.
-3411	A stílus nem ad szöveget ehhez: {0}#{1}, ezért változatlan marad.
-3412	A létrehozott irodalomjegyzék itt: {0}#{1} a létrehozott bejegyzéseken kívül más tartalmat is magában foglal, ezért változatlan marad.
-3413	A létrehozott irodalomjegyzék itt: {0}#{1} nem egyszerű szöveges címsorral kezdődik, ezért a „{2}” címsor változatlan marad a mentett „{3}” helyett.
-3414	A létrehozott hivatkozás lábjegyzete itt: {0}#{1} a(z) „{2}” hivatkozáson kívül mást is tartalmaz, ezért változatlan marad; a stílus szerint a szövegben: „{3}”.
+3408	{0}#{1}: az összekapcsolt szöveg továbbra is „{2}”; a stílus szerint „{3}” lenne.
+3409	{0}#{1}: a létrehozott hivatkozást erre szerkesztették: „{2}”, ezért így marad; a stílus szerint „{3}” lenne.
+3410	{0}#{1}: a létrehozott hivatkozás összekapcsolt hivatkozásszövegen belül áll, ezért „{2}” marad; a stílus szerint „{3}” lenne.
+3411	{0}#{1}: a stílus itt nem ad szöveget, ezért változatlan marad.
+3412	{0}#{1}: a létrehozott irodalomjegyzék a létrehozott bejegyzéseken kívül más tartalmat is magában foglal, ezért változatlan marad.
+3413	{0}#{1}: a létrehozott irodalomjegyzék nem egyszerű szöveges címsorral kezdődik, ezért a „{2}” címsor változatlan marad a mentett „{3}” helyett.
+3414	{0}#{1}: a létrehozott hivatkozás lábjegyzete a(z) „{2}” hivatkozáson kívül mást is tartalmaz, ezért változatlan marad; a stílus szerint a szövegben „{3}” állna.
 3415	Frissítés alkalmazása
 3416	Frissített hivatkozások és irodalomjegyzék-bejegyzések: {0}; dokumentumok: {1}.
 3417	A frissítés a Revíziót módosítja. Jelöljön ki egy revíziós dokumentumot; az Eredeti és a PDF írásvédett.
-3418	Az irodalmi könyvtár importálása az asztali alkalmazásban érhető el.
+3418	A bibliográfiai könyvtár importálása az asztali alkalmazásban érhető el.
 3419	Helyi könyvtár
 3420	Projektkönyvtár
 3421	Cél kiválasztása
 3422	Importálás célja
 3423	Forrástételek: {0} · Importálandó: {1} · Ismétlődő: {2} · Ütköző: {3} · Érvénytelen: {4}. Csak az új forrástételek lesznek importálva.
 3424	Importált forrástételek: {0}.
-3425	A helyi könyvtár módosult, amíg az importálás nyitva volt. Indítsa újra az importálást a jelenlegi forrástételek megtekintéséhez.
-3426	A helyi irodalmi könyvtár nem olvasható.
-3427	Először importáljon irodalmi könyvtárat a projektbe.
+3425	A helyi könyvtár módosult, amíg az importálás nyitva volt. Indítsa újra az importálást az aktuális forrástételek megtekintéséhez.
+3426	A helyi bibliográfiai könyvtár nem olvasható.
+3427	Előbb importáljon bibliográfiai könyvtárat a projektbe.
 3428	„{0}” összekapcsolva {1} forrástétellel, a szövege változatlan.
 3429	Forrástétel keresése
 3430	Forrástételek
@@ -136,7 +136,7 @@
 3436	Szakasz
 3437	Bekezdés
 3438	Kötet
-3439	Kapcsolás
+3439	Összekapcsolás
 3440	Hivatkozásszöveg: „{0}”, itt: {1}. A szöveg nem íródik át.
 3441	{0}. kiadás
 3442	Ebben a projektben nincs összekapcsolt hivatkozás.
@@ -180,7 +180,7 @@
 3480	a hivatkozott szöveg módosult
 3481	Ugrás a hivatkozáshoz
 3482	Megnyitva a hivatkozás itt: {0}.
-3483	A hivatkozás nem található a jelenlegi szövegben. Ellenőrizze a forrást és a függőben lévő szerkesztéseket.
+3483	A hivatkozás nem található az aktuális szövegben. Ellenőrizze a forrást és a függőben lévő szerkesztéseket.
 3484	A revízióban nincs hivatkozás erre a forrásra.
 3485	Keresés a forrásokban
 3486	Innen: {0}, könyvtár: {1}
@@ -196,9 +196,9 @@
 3496	A könyvben nincs létrehozott irodalomjegyzék.
 3497	Ugrás az irodalomjegyzékhez
 3498	Megnyitva az irodalomjegyzék itt: {0}.
-3499	Rögzítse a hivatkozási jelölőket a szkennelt kép szövegrétegéből, vesse össze mindegyiket a szkennelt oldalával, majd hagyja jóvá vagy javítsa ki. A megfigyelt és a kikövetkeztetett címkék az ellenőrzésükig megerősítetlenek maradnak; magát a szkennelt képet a program csak olvassa.
+3499	Rögzítse a hivatkozási jelölőket a szkennelt kép szövegrétegéből, vesse össze mindegyiket a szkennelt oldalával, majd jelölje ellenőrzöttnek vagy javítsa ki. A megfigyelt és a kikövetkeztetett címkék az ellenőrzésükig megerősítetlenek maradnak; magát a szkennelt képet a program csak olvassa.
 3500	Hivatkozási séma
-3501	Először adjon meg sémát a szkennelt képhez: egy nevet és a számok előtt nyomtatott előtagot (A, B), vagy hagyja el az előtagot, ha a kiadás nyomtatott oldalszámairól van szó.
+3501	Előbb adjon meg sémát a szkennelt képhez: egy nevet és a számok előtt nyomtatott előtagot (A, B), vagy hagyja el az előtagot, ha a kiadás nyomtatott oldalszámairól van szó.
 3502	Séma neve
 3503	Jelölő előtagja
 3504	Séma megadása
@@ -260,7 +260,7 @@
 3560	{0} · {1} · egyetlen koordinátának sincs ilyen címkéje
 3561	A kijelölésnél: {0}
 3562	Egyetlen hivatkozási koordináta sem foglalja magában a kijelölést.
-3563	Először adjon meg hivatkozási sémát a Forráskoordináták alatt.
+3563	Előbb adjon meg hivatkozási sémát a Forráskoordináták alatt.
 3564	A könyv vagy a hivatkozási rendszerei módosultak, amíg a helymegjelölések nyitva voltak. Nyissa meg őket újra.
 3565	Megjelenítve: {0}, itt: {1}.
 3566	„{0}” ({1})

@@ -139,7 +139,7 @@
 1639	Idézőjelek
 1640	Átírás
 1641	Unicode-normalizálás
-1642	Szóközök tisztítása
+1642	Térközkarakterek tisztítása
 1643	alkalmazva: {0} {{ {1} }} · {2}:{3}
 1644	felülbírálva: {0} {{ {1} }} · {2}:{3}
 1645	{0}, számított érték: {1}, megadott érték: {2} {3}
