@@ -277,7 +277,7 @@
 4777	Omdøb det element, der omgiver markeringen i kildeteksten. Inline-tags kan blive til andre understøttede inline-tags; afsnit og overskrifter kan blive til andre afsnits- eller overskriftstags. ID'er og alle attributter bevares. Semantikken, og hvad CSS rammer, kan ændre sig.
 4778	Omdøb element i kildetekst
 4779	Omslut markering
-4780	Omslut helt løbende indhold i XHTML-dokumentets body. Tekst og eksisterende kode bevares. Det nye semantiske tag kan ændre udseendet.
+4780	Omslut komplet løbende indhold i XHTML-dokumentets body. Tekst og eksisterende kode bevares. Det nye semantiske tag kan ændre udseendet.
 4781	Omslut markering i kildetekst
 4782	XHTML-tag
 4783	Efter

@@ -15,7 +15,7 @@
 4215	Nagbago ang Rebisyon o ang mga draft nito habang inihahanda ang marker ng pahina. Subukan muli sa kasalukuyang source.
 4216	Dapat natatangi ang ID ng marker sa loob ng dokumentong XHTML nito.
 4217	Maglagay ng valid na pangalang XML para sa ID ng marker, nang walang espasyo.
-4218	Ilagay ang label ng nakalimbag na pahina.
+4218	Ilagay ang label ng naka-print na pahina.
 4219	Hindi pinapayagan ng aktibong profile ng pag-validate ang edit na ito sa marker ng pahina.
 4220	Pumili ng figure o talahanayan para i-edit ang caption nito.
 4221	Pumili ng tekstong ili-link, o ilagay ang cursor sa loob ng umiiral na link.

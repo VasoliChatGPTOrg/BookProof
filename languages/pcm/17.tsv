@@ -59,7 +59,7 @@
 4859	Di book don change. Open di list of language dem again to waka inside am.
 4860	We no fit open di source report: {0}
 4861	Dis source report don old; select di error wey dey now.
-4862	{0} · {1} · source error {2}:{3}
+4862	{0} · {1} · error for source {2}:{3}
 4863	We no fit waka inside source: {0}
 4864	We don put paragraph break.
 4865	We don join di paragraph dem.
@@ -76,7 +76,7 @@
 4876	Format source
 4877	Format XHTML attribute dem without changing text
 4878	Go to XML tag or CSS bracket wey match
-4879	Go to source line and column
+4879	Go to line and column for source
 4880	To find tag wey match, you need XML or XHTML source.
 4881	Open source reference inside book
 4882	Open stylesheet source
@@ -127,7 +127,7 @@
 4927	Di file don spoil: {0} no long reach wetin di archive tok.
 4928	Style need one correct class token.
 4929	Anoda named style already get dis class.
-4930	Body text
+4930	Main text
 4931	We no fit apply {0} for {1}: di declaration for {2} ({3}) dey control di content wey you select. Change dat rule or choose anoda value.
 4932	Direct formatting need Revision EPUB wey you fit edit.
 4933	We no fit resolve di value wey you want for {0} for {1} inside di CSS wey we dey support. Nothing change.
@@ -200,8 +200,8 @@
 5000	Open presentation ligature
 5001	Join line wey OCR fit don break
 5002	Put one cursor inside XHTML body text to put dis character.
-5003	Plain punctuation
-5004	We leave am as dem write am: we no know di quotation mark dem for di language of dis text. Declare di language or choose plain punctuation.
+5003	Simple punctuation
+5004	We leave am as dem write am: we no know di quotation mark dem for di language of dis text. Declare di language or choose simple punctuation.
 5005	We leave am as dem write am: dis quotation mark no get partner, or e fit open or close quotation.
 5006	Comot soft hyphen
 5007	Choose which quote style to use for dis language.
@@ -231,32 +231,32 @@
 5031	Di book dem wey come wit di program no give di editing difference dem wey we expect.
 5032	We no fit go to di change: {0}
 5033	 · checked source don select
-5034	View of raw source. Changes dey list semantic change dem; use Design or Split to see mark for difference.
+5034	View of raw source. Di “Change dem” panel dey list semantic change dem; use Design or Split to see mark for difference.
 5035	Editor wey dey continue no get number for rendered sheet.
 5036	We no fit open resource: {0}
 5037	Demo
 5038	We no fit load demo: {0}
 5039	Demo don load · na dis device dey do di work
 5040	Design and Split dey for HTML/XHTML document dem. Dis resource dey use Code.
-5041	For Design, line dey cross Original text wey dem comot, and line dey under Revision text wey dem put. Color na extra sign. Changes too dey show text wey dem add, comot or change.
+5041	For Design, line dey cross Original text wey dem comot, and line dey under Revision text wey dem put. Color na extra sign. Di “Change dem” panel too dey show text wey dem add, comot or change.
 5042	Throw am away
 5043	Throw dis draft away
-5044	Show dark document paper without changing book color dem or di PDF scan.
+5044	Show dark paper for document without changing book color dem or di PDF scan.
 5045	{0} · {1}
 5046	Document dem
-5047	Dis pane wey you edit dey show im draft or im last correct preview without mark for difference wey don apply. Compare and Changes dey use source dem wey don apply.
+5047	Dis pane wey you edit dey show im draft or im last correct preview without mark for difference wey don apply. Compare and “Change dem” dey use source dem wey don apply.
 5048	You fit edit am · shared draft
 5049	Font dem
 5050	Help
 5051	HTML SOURCE
 5052	Image dem
 5053	Inspector
-5054	Inspector don hide · Panels or Search commands fit show am again
+5054	Inspector don hide · “Panel dem” or “Search command dem” fit show am again
 5055	Language for interface: {0} · e go apply wen BookProof start again · di book language no change
 5056	Studio configuration no correct. Window size, delay of action, and limit of PDF rendering/cache must be correct value wey pass zero; debounce fit be zero.
 5057	Language…
 5058	License dem and notice of oda pipo
-5059	Light document paper
+5059	Light paper for document
 5060	Linked preview · you fit edit am
 5061	Resource wey suppose come wit di program no dey: {0}
 5062	Native PDF/image/font check no pass.

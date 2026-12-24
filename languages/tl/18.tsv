@@ -58,11 +58,11 @@
 5158	Pumili ng orihinal na aklat o PDF na paghahambingan ng rebisyon
 5159	I-edit
 5160	Ihambing
-5161	Pagbabasa
+5161	Pagbasa
 5162	Pag-print / Typesetting
 5163	Istruktura
 5164	Pagsusuri / Pag-proofread
-5165	Pag-publish
+5165	Paglalathala
 5166	Mga istilo / Tipograpiya
 5167	Mga sanggunian / Pananaliksik
 5168	Accessibility
@@ -75,9 +75,9 @@
 5175	Hindi valid o naulit na pagrehistro sa menu ng application para sa {0}.
 5176	Hindi valid o naulit na pagrehistro sa ribbon para sa {0}.
 5177	Nawawala, naulit o hindi valid ang pagrehistro ng workspace para sa {0}.
-5178	May itinago nang workspace na pinangalanang {0} o may parehong pagkakakilanlan. Papalitan ba ito, o itatago ang dalawa gamit ang pangalang may numero?
+5178	May na-save nang workspace na pinangalanang {0} o may parehong pagkakakilanlan. Papalitan ba ito, o pananatilihin ang dalawa gamit ang pangalang may numero?
 5179	Palitan
-5180	Itago ang dalawa
+5180	Panatilihin ang dalawa
 5181	Mag-alok ng mga pangalan, attribute, class, ID at link ng XHTML habang nagta-type ng tag. Walang ipinapasok hangga't hindi ka pumipili ng mungkahi; laging humihingi ng mga mungkahi ang {0}+Space.
 5182	Unang paglunsad sa macOS: patakbuhin ang BookProof.sh sa Terminal. Walang lagda ng Apple Developer ID ang build na ito at hindi ito notarized. Maaaring ilarawan ng macOS na sira ang na-download na app na walang lagda. Sinusuri ng launcher ang lahat ng file ng application sa package, saka nagtatanong bago alisin ang quarantine sa BookProof.app lang na ito. Aprubahan lang ang download na pinagkakatiwalaan mo ang pinagmulan. Pagkatapos aprubahan, mabubuksan na nang normal ang BookProof.app.
 5183	Profile
@@ -92,7 +92,7 @@
 5192	Daloy ng teksto
 5193	CSS at mga istilo
 5194	Teksto
-5195	Heuristics
+5195	Mga heuristic
 5196	Istruktura
 5197	I-transform
 5198	Pagsusuri
@@ -100,10 +100,10 @@
 5200	Mga nilalaman at indeks
 5201	Header at footer
 5202	Output
-5203	Sheet at pagkaka-bind
+5203	Sheet at binding
 5204	Range ng output
 5205	Preflight
-5206	I-print
+5206	Pag-print
 5207	Pumili ng kapalit na larawan ng pabalat
 5208	Preview ng pag-print
 5209	Hindi kasama sa edisyong ito ang mga tool ng sanggunian.
@@ -165,7 +165,7 @@
 5265	Nabago ang teksto ng talababa
 5266	Nabuong nilalaman ng CSS
 5267	Nakatagong nilalaman
-5268	I-import
+5268	Pag-import
 5269	Inline na istilo
 5270	Nawawalang backlink ng talababa
 5271	Nawawalang stylesheet

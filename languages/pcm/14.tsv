@@ -11,7 +11,7 @@
 3911	Waka together
 3912	{0} · {1}. {2}
 3913	Waka together now dey follow di pane wey dey active. Pane dem wey no dey inside dey stay on dia own.
-3914	Dem lock am
+3914	Don lock
 3915	By hand
 3916	Waka together now
 3917	Make di source dem wey you select follow di pane wey dey active.
@@ -32,7 +32,7 @@
 3932	Review report don export: {0} difference ({1} wey neva settle, {2} wey don get review, {3} wey you skip, {4} wey you bring back).
 3933	Source file wey dey different: {0}.
 3934	Di XHTML and CSS source dem na di same.
-3935	Change 1 of 24 · OCR correction
+3935	Change 1 of 24 · Correction for OCR
 3936	Exchange text pane dem
 3937	Apply correction and go next
 3938	Compare footnote and endnote dem
@@ -53,7 +53,7 @@
 3953	Open Original and Revision to compare dia source dem.
 3954	Accept Revision for di change wey you select
 3955	Accept di part dem wey dey show for di file wey you select…
-3956	Accept di Changes queue wey dey show…
+3956	Accept di queue of change dem wey dey show…
 3957	Select one change wey dey show and get source file bifor you see dis one first.
 3958	Apply di correction wey dey wait or bring im Revision text back bifor you accept batch.
 3959	Di comparison or wetin di batch cover don change. Open di batch preview again.
@@ -68,7 +68,7 @@
 3968	We don skip change {0}; e neva get review and di book dem no change.
 3969	Di change wey you select no get decision to clear.
 3970	Change {0} neva settle again; di book dem keep evri edit.
-3971	Select one or more change for di Changes list; Ctrl or Shift dey add to wetin you select.
+3971	Select one or more change for di list of change dem; Ctrl or Shift dey add to wetin you select.
 3972	Open di two book and make di comparison finish bifor you export di review report.
 3973	Same typography
 3974	Open Compare to use di same typography for di two Design pane.
@@ -87,8 +87,8 @@
 3987	Workspace, ribbon tab or group need name wey no pass {0} character.
 3988	Apply draft dem
 3989	Clean HTML
-3990	E dey continue
-3991	Dark document paper
+3990	E no dey break
+3991	Dark paper for document
 3992	Throw draft away
 3993	Whole EPUB
 3994	Footnote
@@ -110,10 +110,10 @@
 4010	Whole book
 4011	Source wey e cover
 4012	Apply di one you select
-4013	Apply all
+4013	Apply all of dem
 4014	Edit contents list
 4015	Order of spine
-4016	Book language
+4016	Language of book
 4017	Cover
 4018	Identifier dem
 4019	Package
@@ -123,7 +123,7 @@
 4023	Export report
 4024	Wetin to check
 4025	Check dem
-4026	Language of selection
+4026	Language of wetin you select
 4027	Add word
 4028	No mind am
 4029	Replacement list dem…
@@ -147,13 +147,13 @@
 4047	Block boundary
 4048	Direct formatting
 4049	OCR difference dem
-4050	Search panel
+4050	Panel for search
 4051	Search am
 4052	More panel
-4053	Editing
+4053	Edit am
 4054	Edit source
 4055	Check text
-4056	Full comparison
+4056	Compare evritin
 4057	Ready layout
 4058	Put row
 4059	Delete row
@@ -199,7 +199,7 @@
 4099	Link di one wey dey
 4100	Unlink citation dem
 4101	Zotero library
-4102	Add to index
+4102	Add am to index
 4103	Add column afta
 4104	Add column bifor
 4105	Add row ontop
@@ -216,17 +216,17 @@
 4116	Di text wey you select go link to di place wey you choose wit relative reference inside di book; di text imsef no go change.
 4117	Place e dey go
 4118	{0} — {1}
-4119	Delete table column
-4120	Delete table row
-4121	Edit figure caption
-4122	Edit table caption
+4119	Delete column of table
+4120	Delete row of table
+4121	Edit caption of figure
+4122	Edit caption of table
 4123	Label of link wey dey go back
-4124	Footnote text
+4124	Text of footnote
 4125	Create or edit di note reference, di note body and di link dem wey dey go back, all together. We go first apply correct draft dem wey dey wait, as separate Undo step. We go keep inline formatting and ID dem wey dey there.
 4126	Number dem dey follow di order to read (spine); note wey get plenti reference dey keep one number and di link dem wey dey go back dey show am. Clear one row to keep im label. Symbol wey no get digit no dey ever change.
 4127	{0}: {1} → {2} (link wey dey go back: {3})
 4128	{0} reference wey get number for di order to read; label wey go change: {1}.
-4129	Reference label
+4129	Label of reference
 4130	Reference: {0} · Note: {1} · Reference wey dey come: {2}
 4131	Alternative text (leave am empty if di image na only decoration)
 4132	Description (title)
@@ -237,8 +237,8 @@
 4137	Import image file
 4138	Di index for {0} don already list dis term wit {1} place; dis one go be di next place.
 4139	We go add new entry for dis term to di index for {0}.
-4140	Index term
-4141	Put am
+4140	Term for index
+4141	Put am inside
 4142	Put table
 4143	Put reference
 4144	Put or edit footnote
@@ -247,15 +247,15 @@
 4147	Put or edit table
 4148	Di book no get heading, figure, table or anchor wey get im own ID.
 4149	Put empty semantic marker without adding space or text wey pipo go see. Edit im printed label and im own XML ID. If you change name, di local XML link dem go update together; correct draft dem go be separate Undo step.
-4150	Marker ID (XML name)
-4151	Printed page label
+4150	ID of marker (XML name)
+4151	Label of printed page
 4152	Di validation profile wey dey work now no allow di element or attribute dem wey dis footnote need.
 4153	Di validation profile wey dey work now no allow image element dem wey get source and alternative text attribute.
 4154	Di profile wey dey work now no allow di element or attribute dem wey dis page marker need.
 4155	Number am again
 4156	Anchor
 4157	Cross-reference
-4158	Image alignment
+4158	Alignment of image
 4159	Index entry
 4160	Join cell dem
 4161	Number footnote dem again

@@ -8,7 +8,7 @@
 2108	XPath-udtrykket ”{0}” stoppede: det regulære udtryk ”{1}” kørte længere end {2} ms på én tekst.
 2109	XPath-udtrykket ”{0}” bruger præfikset ”{1}”, som ikke er defineret. De definerede præfikser er {2}.
 2110	XPath-udtrykket ”{0}” vælger tekst, attributter eller andre noder, som ikke er elementer.
-2111	XPath-udtrykket ”{0}” bruger variablen ”{1}”; strukturregistreringen har ingen variabler.
+2111	XPath-udtrykket ”{0}” bruger variablen ”{1}”; strukturgenkendelsen har ingen variabler.
 2112	Vælg en .zip-fil til udskriftsdiagnosticeringen.
 2113	Vælg en .pdf-fil til udskriften.
 2114	Vælg en .bpprint-fil til udskriftsprofilen.

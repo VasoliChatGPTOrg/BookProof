@@ -12,21 +12,21 @@
 4512	Dis edition no get dat workspace.
 4513	Di project change wen di confirmation dey open. Do di action again.
 4514	Automatic panel layout
-4515	Automatic panel layout don come back · use Panels or Search commands to show tool
+4515	Automatic panel layout don come back · use “Panel dem” or “Search command dem” to show tool
 4516	Make source column dem equal
-4517	Book explorer panel
+4517	Panel for book explorer
 4518	Book outline don refresh from di draft dem wey dey now
 4519	Panel for change dem
 4520	Close or open ribbon
 4521	Compare mode
-4522	Correction panel
+4522	Panel for correction
 4523	Throw active draft away
 4524	Dock, float, pin or hide workspace tool dem
 4525	Edit mode
 4526	Panel to find for EPUB
 4527	Go to error wey dey block Save or Export
 4528	Hide Inspector
-4529	Inspector panel
+4529	Panel for Inspector
 4530	Load saved layout of Compare workspace
 4531	Load saved layout of Edit workspace
 4532	Load saved layout of PDF 3-way workspace
@@ -35,9 +35,9 @@
 4535	Open book source bifor you use or save workspace layout.
 4536	Open EPUB to use di Edit layout.
 4537	Open Original, Revision and PDF source for di PDF 3-way layout.
-4538	PDF alignment panel
+4538	Panel for PDF alignment
 4539	Do active draft or step wey don apply again
-4540	Refresh Book outline
+4540	Refresh outline of book
 4541	Set dis workspace layout back to default
 4542	Change size of source column dem wit keyboard
 4543	Comot dis EPUB source
@@ -48,7 +48,7 @@
 4548	Compare three wit PDF
 4549	Compare two
 4550	Undo active draft or step wey don apply
-4551	Validation panel
+4551	Panel for validation
 4552	Default layout of {0} don come back · we keep di saved slot dem
 4553	 wey be default
 4554	Layout {0}{1} don load · we keep draft and reading position dem
@@ -70,7 +70,7 @@
 4570	Revision draft wey you neva apply wey we go throw away: {0}.
 4571	Wait make di file finish to write bifor you replace book.
 4572	Dey edit EPUB · na dis device dey do di work
-4573	Application menu
+4573	Menu of application
 4574	First save or open project.
 4575	History don change wen im overview dey open. Open am again bifor you choose step.
 4576	Di rescue version don spoil and we no fit bring am back.
@@ -79,7 +79,7 @@
 4579	Graphite
 4580	Warm light
 4581	System theme
-4582	On/off dark document paper
+4582	On/off dark paper for document
 4583	Language for interface: System
 4584	Language for interface: English
 4585	Language for interface: Srpski (latinica)
@@ -108,13 +108,13 @@
 4608	My workspace
 4609	Workspace {0} don export go {1}.
 4610	Dat workspace no dey again.
-4611	Compare
+4611	Compare am
 4612	Copy am
 4613	Cut am
 4614	EPUB
 4615	Edit am
 4616	File
-4617	Select all
+4617	Select evritin
 4618	Source
 4619	Workspace
 4620	Choose language for interface…
@@ -150,7 +150,7 @@
 4650	Di source don change. Open di language dialog again for di place wey dey now.
 4651	CSS property wey we no know: “{0}”.
 4652	Attribute wey di active profile allow; write im value by yourself
-4653	Attribute name
+4653	Name of attribute
 4654	Value of {0}
 4655	Class from di active profile, book or stylesheet
 4656	Closing tag
@@ -166,7 +166,7 @@
 4666	Your own property
 4667	Your own property wey di stylesheet dem of di book declare
 4668	XHTML tag name; complete di rest of di tag by yourself
-4669	Element name
+4669	Name of element
 4670	ID inside dis resource
 4671	Resource inside EPUB or fragment wey link fit go
 4672	ID inside dis resource wey nothing dey use
@@ -196,7 +196,7 @@
 4696	We sure well well
 4697	Element attribute dem
 4698	 #{0}
-4699	Element language
+4699	Language of element
 4700	Element <{0}>
 4701	lang and xml:lang wey dey there no agree; if you apply tag, di two go get di value wey you choose.
 4702	Take am from parent
@@ -205,15 +205,15 @@
 4705	{0} · {1} text range
 4706	Element declare am
 4707	Di content dey use pass one language.
-4708	EPUB package metadata · {0}
+4708	Metadata of EPUB package · {0}
 4709	{0} · Source offset {1} · Length {2} · {3}
 4710	Language setting
 4711	Language tag
-4712	Language validation error
+4712	Error for language validation
 4713	Value
 4714	nobody declare any
 4715	See Clean HTML first
-4716	{0} edit wey we suggest · text node dem no change · we no comot or rearrange any element. Class attribute and emphasis tag dem fit change CSS matching, meaning for accessibility and how e dey look. Review di exact source wey dey under. Di EPUB wey don apply no go change until you use Apply drafts.
+4716	{0} edit wey we suggest · text node dem no change · we no comot or rearrange any element. Class attribute and emphasis tag dem fit change CSS matching, meaning for accessibility and how e dey look. Review di exact source wey dey under. Di EPUB wey don apply no go change until you use “Apply draft dem”.
 4717	XHTML source wey we suggest
 4718	Comot am
 4719	Comot empty class attribute dem
@@ -237,7 +237,7 @@
 4737	Di profile wey dey work now no allow language attribute here. Take from parent fit comot dem.
 4738	we no know
 4739	Language wey we no know (empty attribute dem)
-4740	Use preview as draft
+4740	Use di preview as draft
 4741	Source grammar wey suppose come wit di program no dey: {0}
 4742	Click to select source line. Up/Down, Page Up/Page Down, Home and End dey move from line to line. Dis map no be map of printed page or PDF.
 4743	Close source fold dem
@@ -246,13 +246,13 @@
 4746	Folding
 4747	Go to XML tag wey match
 4748	 · only to read
-4749	Select resource source
+4749	Select source of resource
 4750	Source folding/matching no dey available: {0}
 4751	Attribute dem…
 4752	See Clean HTML first…
 4753	Complete XHTML…
 4754	Language of dis HTML document…
-4755	Element language…
+4755	Language of element…
 4756	Find for dis source…
 4757	{0} · {1}: {2}
 4758	Format source attribute dem
@@ -268,7 +268,7 @@
 4768	 · syntax error for line {0}
 4769	Paste am
 4770	Follow style of di place
-4771	Paste mode
+4771	How to paste
 4772	Plain text
 4773	Preview of clipboard text
 4774	Plain text dey use di paragraph style. Formatting wey we dey support dey keep semantic emphasis and safe link dem wey go outside. Follow style of di place dey keep di inline style wey dey there now. We dey comot script, event, embedded object, clipboard ID and CSS wey you import. Paste inside one paragraph; page marker, note link and ID dem wey dey there still dey protected.
@@ -284,7 +284,7 @@
 4784	Afta · {0}
 4785	Bifor
 4786	Bifor · {0}
-4787	{0} match · {1} file · Bifor / Afta · exact replacement text (no regex substitution)\nChange dem still be source draft. Undo replacement go reverse dis whole batch; Apply drafts go put am inside di book.
+4787	{0} match · {1} file · Bifor / Afta · exact replacement text (no regex substitution)\nChange dem still be source draft. Undo replacement go reverse dis whole batch; “Apply draft dem” go put am inside di book.
 4788	See replacement first
 4789	Replace all need complete result: nothing wey cut, no resource wey we skip, and no match wey cross file or wey no get exact place. Make di search small and try again.
 4790	We don replace {0} match for {1} Revision draft file · Undo replacement go reverse di batch

@@ -94,14 +94,14 @@
 394	Di last change
 395	All di change
 396	Don confirm
-397	Don bring back
-398	Don skip
-399	Change status
+397	Don bring am back
+398	Don skip am
+399	Status of change
 400	Formatting
 401	Type dem
 402	Change wey dey show
-403	Review report
-404	Batch
+403	Report of review
+404	Plenti together
 405	Read line by line
 406	Reference source dem wey dey show
 407	Show di original reference
@@ -127,7 +127,7 @@
 427	Apply am
 428	[nonbreaking space]
 429	Choose di replacement dem to apply
-430	Source offset {0}: {1} · {2} → {3}
+430	For source offset {0}: {1} · {2} → {3}
 431	HTML wey dey now
 432	Put am inside
 433	Language
@@ -141,7 +141,7 @@
 441	Put for left
 442	Put for right
 443	Apply to draft dem
-444	Export EPUB
+444	Export am as EPUB
 445	First open revision EPUB.
 446	Change name
 447	Validation
@@ -177,9 +177,9 @@
 477	Next gallery item dem
 478	Gallery item dem wey dey bifor
 479	How many column to indent
-480	Left margin
+480	Margin for left
 481	Space between line
-482	Right margin
+482	Margin for right
 483	{0} {1}
 484	Dey off
 485	Dey on
@@ -192,7 +192,7 @@
 492	Light
 493	Contents list
 494	you no select any book
-495	Fit width
+495	Make e fit width
 496	Correction wey we don apply to di Revision draft: {0}.
 497	Di source, wetin you select or di profile change while di correction dem dey open. We don keep your newer edit dem.
 498	Select di matching object for di document.
@@ -203,7 +203,7 @@
 503	Check word for dictionary wen you click am
 504	Click word to check am for dictionary, or press F2 to edit di text.
 505	Wen you click
-506	Dictionary language
+506	Language of dictionary
 507	Auto
 508	Check word for dictionary
 509	E dey find di word inside di dictionary dem wey you import for im language. Na only dat file dem e dey read; di word dey go wiktionary.org only wen you press Open for Wiktionary. Word wey no dey di dictionary no mean say na mistake. Dictionary wey you add dey take di language wey dey di Language field.
@@ -211,7 +211,7 @@
 511	Check am
 512	Article dem
 513	Dictionary dem wey you import
-514	Add dictionary…
+514	Add new dictionary…
 515	Comot dictionary
 516	Article wey we find for “{1}”: {0}.
 517	No dictionary wey you import for dis language get “{0}”. E no mean say di word na mistake.
@@ -220,7 +220,7 @@
 520	language no dey set
 521	Type one word, or put di cursor inside one word bifor you open di dictionary.
 522	{0} — {1} ({2})\n{3}
-523	exact
+523	exact same word
 524	different letter case
 525	form of di word
 526	oda script
@@ -265,7 +265,7 @@
 565	Source wey dey active. 
 566	{0} · {1} · {2} · {3}
 567	Dotted line wey stand up dey mark content wey no get partner. Dotted line wey sleep dey mark space wey we add so dat matching text go line up.
-568	Book image
+568	Image for book
 569	See di image reference for {0} inside Code.
 570	Dis page no get text or picture wey ink fit stand on.
 571	Ink ontop di page
@@ -280,7 +280,7 @@
 580	{0} · weight {1} · width {2} · {3} · {4:N0} glyph
 581	AaBbCc 0123 ČćĐđŠšŽž
 582	oblique
-583	upright
+583	e stand straight
 584	{0} × {1} pixel
 585	Draft wey no correct and wey you neva apply. 
 586	Preview no dey for dis kind resource.

@@ -81,7 +81,7 @@
 1581	Posten {0} med det oprindelige design er beskadiget.
 1582	Paletkataloget {0} er beskadiget.
 1583	Kataloget over gemte bogtemaer er beskadiget: {0}.
-1584	Et bogtema skal have en gyldig identitet, mindst én stil og et navn, hvis længde i tegn højst er {0}.
+1584	Et bogtema skal have en gyldig identitet, mindst én stil og et navn på højst {0} tegn.
 1585	Bogtemaet indeholder ugyldige eller gentagne definitioner af navngivne stile.
 1586	Litterær
 1587	Minimalistisk
@@ -171,7 +171,7 @@
 1671	Modulet ”{0}” har et tomt eller gentaget afhængigheds-ID.
 1672	Modulet ”{0}” har et tomt eller gentaget funktions-ID.
 1673	Modulet ”{0}” kræver det deaktiverede modul ”{1}”.
-1674	Registrer hver deltager for ”{0}” med et separat scope for hver dokumentvisning.
+1674	Registrer hver deltager for ”{0}” med et separat omfang for hver dokumentvisning.
 1675	Modulet ”{0}” kræver det manglende modul ”{1}”.
 1676	Kommandoer mangler handlere: {0}
 1677	Kommandoen findes to gange: {0}
@@ -202,7 +202,7 @@
 1702	gengivet korrekturtekst fra gyldige kilder/kladder · åbner den aktive editor (området i Kode kan omfatte opmærkning)
 1703	Gengivet tekst
 1704	Søgeresultater
-1705	{0} · {1}{2} resultater · {3}
+1705	{0} · resultater: {1}{2} · {3}
 1706	Revision (EPUB)
 1707	{0} · {1} · {2} · Unicode, ingen normalisering
 1708	 · {0}
@@ -219,7 +219,7 @@
 1719	Rå kildetekst søger i tags, attributter og kildetekstens nøjagtige tegn. Gengivet tekst søger i den synlige korrekturtekst uden skjult tekst, tags, scripts og side- eller referencebetegnelser; når du går til kildeteksten, kan opmærkning imellem være med.
 1720	Regulært udtryk (.NET)
 1721	Erstat…
-1722	Erstatningen er bogstavelig tekst. Substitutioner med grupper eller kontekst fra regulære udtryk understøttes ikke. Erstatning i gengivet tekst bevarer den indlejrede struktur og escaper indsat tekst; rå kildetekst skal forblive gyldig XHTML.
+1722	Erstatningen er bogstavelig tekst. Substitutioner med grupper eller kontekst fra regulære udtryk understøttes ikke. Erstatning i gengivet tekst bevarer inline-strukturen og escaper indsat tekst; rå kildetekst skal forblive gyldig XHTML.
 1723	Erstatningsværktøjer
 1724	Revisionens kildetekst
 1725	Handlinger

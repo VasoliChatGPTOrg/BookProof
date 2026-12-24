@@ -186,7 +186,7 @@
 4686	Linisin ang HTML · suriin bago baguhin ang draft
 4687	I-convert ang b/i sa semantikong strong/em
 4688	Wika ng kasalukuyang dokumentong HTML
-4689	Kasalukuyang file na HTML
+4689	Kasalukuyang HTML file
 4690	Kasalukuyang source na XHTML
 4691	Kulang ang ebidensya para magmungkahi ng wika.
 4692	{0} ({1}) · {2}
@@ -208,7 +208,7 @@
 4708	Metadata ng package ng EPUB · {0}
 4709	{0} · Offset sa source {1} · Haba {2} · {3}
 4710	Setting ng wika
-4711	Language tag
+4711	Tag ng wika
 4712	Error sa pag-validate ng wika
 4713	Value
 4714	walang idineklara

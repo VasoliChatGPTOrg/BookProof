@@ -62,7 +62,7 @@
 2762	Skala for skriftstørrelser
 2763	De størrelser, som de logiske skrifttrin svarer til.
 2764	Indledende sider uden sidetal
-2765	Bevar bogens indlejrede stile
+2765	Bevar bogens inline-stile
 2766	@page-regel
 2767	regel for p
 2768	regel for html eller body
@@ -119,7 +119,7 @@
 2819	PDF-indstillinger
 2820	Sidehoved og sidefod
 2821	Ark og indbinding
-2822	Strukturregistrering
+2822	Strukturgenkendelse
 2823	Tekstnormalisering
 2824	Transformationsregler
 2825	Skift {0}
@@ -152,7 +152,7 @@
 2852	Forberedelse
 2853	Udskriftsoutput
 2854	Typografi
-2855	Tekstnormalisering, heuristik og strukturregistrering arver igen.
+2855	Tekstnormalisering, heuristik og strukturgenkendelse arver igen.
 2856	Projektet bruger den gemte udskriftsprofil ”{0}”.
 2857	Udskriftsprofilen kunne ikke gemmes.
 2858	Udskriftsprofilen ”{0}” er en kopi af den forrige.
@@ -241,7 +241,7 @@
 2941	Profilens outputsprog er ikke et sprogtag som ”sr-Latn”. Bogens sprog bruges.
 2942	Profilen slår både ”ingen afstand mellem afsnit” og ”tom linje mellem afsnit” til. De udelukker hinanden, så ingen af dem gælder.
 2943	Udskriften anvender ikke indstillingen ”{0}”, som profilen angiver den: denne version kan ikke gøre det.
-2944	CSS-regler i udskriftsprofilen kræver, at indlejrede stile bevares.
+2944	CSS-regler i udskriftsprofilen kræver, at inline-stile bevares.
 2945	Heuristikken kunne ikke læse {0}; dokumentet udskrives, som det er skrevet.
 2946	De indtastede indrykninger forbliver i udskriften, som de er skrevet, fordi deres CSS-indrykning ikke kunne angives: {0}
 2947	Heuristiske forslag, der er for usikre til at blive anvendt på udskriften uden gennemgang: {0}. Gennemgå dem med Heuristisk behandling.

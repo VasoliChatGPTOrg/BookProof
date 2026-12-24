@@ -128,7 +128,7 @@
 128	Enkel tegnsætning
 129	Konverterer hele ord i tekst, hvis sprog er serbisk. Tekst på et andet sprog, fremmedord, romertal, kode og adresser forbliver uændret; et tvetydigt lj, nj eller dž eller et muligt romertal konverteres med en advarsel.
 130	Skriver anførselstegn, apostroffer, tankestreger og ellipser, som sproget i den enkelte tekst kræver: „…“ på serbisk, “…” på engelsk. Tekst uden sprogangivelse følger bogens sprog; et tegn uden modpart forbliver uændret.
-131	Smart tegnsætning
+131	Typografisk tegnsætning
 132	Konverter også tekst uden sprogangivelse
 133	Ændring {0} ({1}) i {2} er {3}. {4}
 134	{0} · {1}

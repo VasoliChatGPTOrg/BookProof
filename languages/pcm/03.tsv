@@ -3,23 +3,23 @@
 603	{0} — general CSS family
 604	{0} — no dey installed
 605	Only di book source wey dey active. View pixel dey control how reading go look, no be printed page label or di CSS wey you export.
-606	Apply view
-607	Book font
-608	EPUB typography
-609	Bottom margin
-610	Center
+606	Apply dis view
+607	Font of book
+608	Typography of EPUB
+609	Margin for bottom
+610	For middle
 611	Code ontop Design
 612	How you want Code and Split
-613	Code beside Design
-614	Code font size
-615	Code font size · resource wey dey active
-616	Code scale (%) · e dey multiply di document zoom
-617	Code scale percent
+613	Code near Design
+614	Font size for Code
+615	Font size for Code · resource wey dey active
+616	Scale for Code (%) · e dey multiply di document zoom
+617	Scale for Code, percent
 618	CSS color (#RRGGBB)
 619	How you want di document view
 620	Each margin no fit pass 30% of im paper size.
 621	Allow XML/CSS folding
-622	Follow book CSS
+622	Follow CSS of book
 623	Font
 624	Highlight XML tag / CSS bracket dem wey match
 625	Column to indent · Tab / Shift+Tab dey edit di draft
@@ -27,11 +27,11 @@
 627	Monospace
 628	Neutral text check
 629	Line map for dis resource, if you want am. Click am or use arrow key to waka through di source line dem without change di text.
-630	Paper height
-631	Paper width
+630	Height of paper
+631	Width of paper
 632	Typography
 633	Font to read
-634	Reading margin dem
+634	Margin dem to read
 635	Monospace
 636	Pesin wey dey read dey choose di size, di space and di width of di text without change even one byte of di book.
 637	1 Footnote dey small pass di main text.
@@ -40,8 +40,8 @@
 640	Sans-serif
 641	Sepia
 642	Serif
-643	Reading setting dem
-644	Reading zoom (%)
+643	Setting dem to read
+644	Zoom to read (%)
 645	Make paper follow pane width
 646	Reflow dey wrap text inside di pane. If paper width dey fixed, you fit scroll from side to side. Code and PDF dey keep dia own layout.
 647	Set paper and zoom back

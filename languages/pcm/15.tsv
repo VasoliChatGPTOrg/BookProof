@@ -5,7 +5,7 @@
 4205	Choose image resource wey dey inside dis book wey load.
 4206	Di clipboard no get table or text wey tab separate.
 4207	Di table wey you copy get cell dem wey join; copy table wey no get row or column wey span.
-4208	Edit page marker metadata
+4208	Edit metadata of page marker
 4209	Size of image must be complete number of pixels wey pass zero, or empty for automatic size.
 4210	Image wey you import no fit pass di 64 MiB limit for resource.
 4211	Choose PNG, JPEG, GIF or WebP image.
@@ -15,7 +15,7 @@
 4215	Di Revision or im draft dem change wen we dey prepare di page marker. Try again wit di source wey dey now.
 4216	Di marker ID must be di only one like dat inside im XHTML document.
 4217	Write correct XML name for di marker ID, without space.
-4218	Write di printed page label.
+4218	Enta di label of di printed page.
 4219	Di validation profile wey dey work now no allow dis page marker edit.
 4220	Select figure or table to edit im caption.
 4221	Select text to link, or put di cursor inside link wey dey there.
@@ -28,8 +28,8 @@
 4228	Table must keep at least one row and one column.
 4229	Dis table get row, column or span structure wey no complete or wey we no dey support. Edit am for Code bifor you use table command dem.
 4230	Di book no get figure wey get caption.
-4231	Update source image
-4232	Update source link
+4231	Update image for source
+4232	Update link for source
 4233	Di source, wetin you select, di draft dem of di place or di profile don change. Open di link editor again for di content wey dey now.
 4234	Link don update for di active draft. Undo go bring back di markup wey dey bifor.
 4235	Di source, wetin you select, di resource dem or di validation profile don change. Open di image editor again for di content wey dey now.
@@ -111,12 +111,12 @@
 4311	Add tab
 4312	Apply all source draft
 4313	Command dem
-4314	Command size
+4314	Size of command
 4315	Only icon
 4316	Big
 4317	Small
 4318	Arrange workspace and ribbon as you want
-4319	Decide later
+4319	Decide am later
 4320	Throw all version away
 4321	Draft marker mean say source edit dem neva apply. Apply dey put evri Revision draft wey dey wait inside di book, join CSS and tab dem wey no dey active, afta validation. Save dey write di project; Export dey write copy of di Revision. If you apply draft, e no mean say you don save di project.
 4322	Open Revision source dem
@@ -126,7 +126,7 @@
 4326	History
 4327	no draft dey wait
 4328	{0} · {1} · Undo: {2} · Redo: {3}
-4329	Active source draft: {0}
+4329	Draft of active source: {0}
 4330	No history step dey.
 4331	draft wey get syntax error
 4332	Draft dem wey neva settle dey block history of wetin don apply.
@@ -136,7 +136,7 @@
 4336	e no dey available
 4337	Revision step dem: {0} Undo, {1} Redo · {2:0.0} MiB wey we keep · {3} older checkpoint wey we don cut.
 4338	draft wey no get syntax error
-4339	Layout name
+4339	Name of layout
 4340	Di layout dey keep panel, size and source view dem. We dey save am wit your preference dem and you fit use am for evri project.
 4341	One layout wey you save get dis name already. If you save, e go replace am.
 4342	Dis na name of layout wey come wit di program. Choose anoda name.
@@ -177,7 +177,7 @@
 4377	Command wey we no know: {0}
 4378	Project wey you neva save
 4379	Name of tab or group
-4380	Workspace name
+4380	Name of workspace
 4381	Anoda workspace wey you keep already get dis name.
 4382	Tab wey e go open wit
 4383	Your own tab, group and command dem
@@ -185,8 +185,8 @@
 4385	Tab dem wey come wit di program
 4386	Wia di tab dey show
 4387	For di header
-4388	Under More tabs
-4389	Dem hide am
+4388	Under “More tab”
+4389	Don hide
 4390	Start wit nothing
 4391	Set tab dem back
 4392	Set tab dem back dey show di tab dem of di workspace wey come wit di program again. Start wit nothing dey comot evri tab. Di two dey comot your own tab dem too, and Undo go bring dem back.
@@ -202,7 +202,7 @@
 4402	We don keep workspace {0} and e dey open. Draft, history and reading position dem no change.
 4403	We don import di saved layout for {1} as workspace {0}.
 4404	Workspace {0} don open. Draft, history and reading position dem no change.
-4405	Make am float
+4405	Make e float
 4406	Hide am
 4407	{0} panel · {1}
 4408	Panel option dem
@@ -269,7 +269,7 @@
 4469	Do Revision step wey don apply again
 4470	Di Original na only to read; e no get draft history wey you fit edit.
 4471	reverse di last book step wey don apply.
-4472	Undo document draft edit
+4472	Undo di document draft edit
 4473	reverse di draft edit of di active resource · Code and Design dey share one history.
 4474	Undo Revision step wey don apply
 4475	Copy for old version

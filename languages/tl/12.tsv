@@ -10,7 +10,7 @@
 3310	Navigation
 3311	Pagbasa
 3312	Pagsusuri
-3313	Pahina ng source
+3313	Mga pahina ng source
 3314	Marka sa teksto
 3315	Underline
 3316	Mas makitid na margin ng tala
@@ -278,7 +278,7 @@
 3578	Paghambingin ang isang canonical na sanggunian tulad ng 1094a1 o A19 sa rebisyon, orihinal at scan. Direktang nagtutugma ang magkaparehong label ng isang iskema; naaabot lang ang ibang iskema sa pamamagitan ng mga katumbasang kinumpirma mo, hindi kailanman sa magkahawig na teksto. Inililista at hindi hinuhulaan ang mga tugmang nawawala, naulit, hindi tiyak, isa-sa-marami at magkakasalungat. Kapag ipinakita ang isang tugma, ang pane lang ng source nito ang gumagalaw.
 3579	Mga source na paghahambingin
 3580	Scan
-3581	Paghambingin
+3581	Ihambing
 3582	Pumili ng kahit isang source na paghahambingin.
 3583	{0} eksakto, {1} hindi tiyak, {2} hindi kumpleto, {3} hindi nailagay, {4} nawawala, {5} magkasalungat.
 3584	May ilang katumbas ang isang locator sa: {0}; piliin ang lugar.

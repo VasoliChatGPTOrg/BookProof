@@ -127,12 +127,12 @@
 4927	Sira ang file: hindi kasinghaba ng nakasaad sa archive ang {0}.
 4928	Kailangan ng istilo ang iisang valid na token ng class.
 4929	Pag-aari na ng ibang pinangalanang istilo ang class na ito.
-4930	Teksto ng katawan
+4930	Pangunahing teksto
 4931	Hindi mailapat ang {0} sa {1}: ang deklarasyon sa {2} ({3}) ang kumokontrol sa napiling nilalaman. Ayusin ang panuntunang iyon o pumili ng ibang value.
 4932	Kailangan ng direktang pag-format ang nae-edit na EPUB ng Rebisyon.
 4933	Hindi malutas sa suportadong modelo ng CSS ang hiniling na value para sa {0} sa {1}. Walang binago.
 4934	Binago sa labas ng mga command ng pag-format ang nabuong stylesheet ng direktang pag-format na “{0}”. Pinanatili ang umiiral nitong CSS.
-4935	Sira ang nabuong stylesheet ng direktang pag-format na ‘{0}’. Ayusin ito sa Code o i-restore ito bago maglapat ng iba pang direktang pag-format.
+4935	Sira ang nabuong stylesheet ng direktang pag-format na “{0}”. Ayusin ito sa Code o i-restore ito bago maglapat ng iba pang direktang pag-format.
 4936	I-link ang stylesheet ng direktang pag-format pagkatapos ng ibang istilo sa head ng aklat.
 4937	Ayusin ang draft na XHTML bago maglapat ng istilo ng talata.
 4938	Heading {0}
@@ -200,7 +200,7 @@
 5000	Palawakin ang presentation ligature
 5001	Pagdugtungin ang malamang na putol ng linya ng OCR
 5002	Maglagay ng iisang cursor sa teksto ng body ng XHTML para ipasok ang karakter na ito.
-5003	Payak na bantas
+5003	Simpleng bantas
 5004	Iniwan ayon sa pagkakasulat: hindi alam ang mga panipi ng wika ng tekstong ito. Ideklara ang wika o piliin ang payak na bantas.
 5005	Iniwan ayon sa pagkakasulat: walang kapares ang paniping ito, o maaari itong magbukas o magsara ng sipi.
 5006	Alisin ang soft hyphen
@@ -279,7 +279,7 @@
 5079	Hindi maisulat ang bersyon sa pag-recover: {0}
 5080	Hindi ma-restore ang bersyon sa pag-recover: {0}
 5081	Sheet ng editor {0}/{1}
-5082	Na-render na sheet ng editor: {0} ng {1}; para sa view lang ang pagpapahinang ito.
+5082	Na-render na sheet ng editor: {0} ng {1}; para sa view lang ang pagnunumero ng pahinang ito.
 5083	Palitan nang hindi sine-save
 5084	Palitan ang source na PDF
 5085	Baguhin ang laki ng mga nakikitang source nang hindi pinapalitan ang mga editor ng mga ito.

@@ -98,7 +98,7 @@
 5198	Gennemgang
 5199	Omslag
 5200	Indhold og indeks
-5201	Kolumnetitler
+5201	Sidehoved og sidefod
 5202	Output
 5203	Ark og indbinding
 5204	Outputområde
@@ -201,7 +201,7 @@
 5301	Indstillingerne for typografirettelser er ugyldige.
 5302	Angiv et bogstaveligt mønster, der ikke er tomt, og en gyldig erstatning på formen gammel => ny.
 5303	Fundet tilbyder ikke denne erstatning.
-5304	Markér først den tekst, du vil knytte en anmærkning til.
+5304	Markér først den tekst, der skal have en anmærkning.
 5305	Vælg mindst én bestemt rettelse før forhåndsvisning.
 5306	Vælg et gyldigt sprogtag til rettelser af anførselstegn, ordbinding eller OCR.
 5307	Systemets lager til legitimationsoplysninger afviste anmodningen eller kunne ikke udføre den.

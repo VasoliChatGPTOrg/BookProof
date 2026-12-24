@@ -36,7 +36,7 @@
 5136	You don cancel di start of BookProof.
 5137	macOS no fit allow dis copy of BookProof. Check say you fit change im folder, den run BookProof.sh again.
 5138	Di BookProof package no pass im file integrity check. Look di detail dem wey dey ontop, den download and extract new copy from di official GitHub release.
-5139	Application theme
+5139	Theme of application
 5140	Category
 5141	{0} {1}
 5142	Validation finding dem by category: {0}
@@ -57,12 +57,12 @@
 5157	Line height
 5158	Choose Original book or PDF to compare di Revision wit
 5159	Edit am
-5160	Compare
-5161	To read
+5160	Compare am
+5161	Read book
 5162	Print / Typesetting
 5163	Structure
 5164	Review / Text check
-5165	To publish
+5165	Publish book
 5166	Style dem / Typography
 5167	Reference dem / Research
 5168	Accessibility
@@ -92,20 +92,20 @@
 5192	How text dey flow
 5193	CSS and style dem
 5194	Text
-5195	Guess rule dem
+5195	Heuristic dem
 5196	Structure
 5197	Transform am
 5198	Review am
 5199	Cover
-5200	Contents and index
-5201	Header and footer
+5200	Contents list and index
+5201	Header and footer dem
 5202	Output
 5203	Sheet and binding
 5204	Page dem to print
 5205	Check bifor print
 5206	Print am
 5207	Choose image to replace cover
-5208	Print preview
+5208	Preview of print
 5209	Dis edition no get tool dem for reference.
 5210	Dis edition no get Zotero.
 5211	Panel registration for {0} no correct or e dey there two times.
@@ -116,8 +116,8 @@
 5216	Source dem wey you use
 5217	Refresh citation dem and bibliography
 5218	Place for edition
-5219	Zotero connection
-5220	Zotero web API connection
+5219	Connection to Zotero
+5220	Connection to Zotero web API
 5221	Di interface catalog {0} no get text for {1}
 5222	For EPUB 2, di spine must point to one NCX item for di manifest.
 5223	Di EPUB 2 NCX must get navigation map wey get at least one entry.
@@ -130,14 +130,14 @@
 5230	One CSS URL dey point outside di book.
 5231	{0}: check content/counter rule dem separate from di text difference.
 5232	Metadata: {0}
-5233	E don change
+5233	Dem change am
 5234	No link dey wey go back to dis reference.
 5235	href no dey
 5236	(no ID)
 5237	Link no fit go dis page by ID.
 5238	Add aria-label or title to di page marker.
 5239	NOTE FOR ORIGINAL\n{0}\n\nNOTE FOR REVISION\n{1}
-5240	Package metadata
+5240	Metadata of package
 5241	{0} · check wia di marker dey
 5242	{0}: {1} marker. Document and ID dey show which one be which.
 5243	Footnote reference wey don break
@@ -148,7 +148,7 @@
 5248	ID wey dey two times
 5249	Whether content fit EPUB
 5250	EPUB navigation
-5251	EPUB package version
+5251	Version of EPUB package
 5252	Event handler
 5253	URL wey fit run code
 5254	CSS resource outside book
@@ -187,7 +187,7 @@
 5287	Whole book
 5288	Profile no correct.
 5289	Di validation profile wey dey work now no allow di inline mark dem wey you copy.
-5290	{0} and {1} more
+5290	{0} and {1} oda one
 5291	Di validation profile wey dey work now no allow {0}. Edit di draft dem or change di profile by yourself; we keep di draft dem.
 5292	If you apply dis draft dem, e go bring {0}. Fix di draft dem; we keep dem and di book no change.
 5293	Di validation profile no get {0}.
@@ -201,7 +201,7 @@
 5301	Di setting dem for typography correction no correct.
 5302	Write exact pattern wey no empty and correct replacement, like old => new.
 5303	Di finding no offer dis replacement.
-5304	First select di text wey you wan put note for.
+5304	Select di text wey you wan put note for first.
 5305	Select at least one correction by yourself bifor you see am first.
 5306	Choose correct language tag for quote, word-binding or OCR correction.
 5307	Di system store for password dem refuse wetin we ask, or e no work.
@@ -249,7 +249,7 @@
 5349	{0} · e dey inside project
 5350	First connect Zotero.
 5351	Zotero no dey answer and we neva read im library dem. Check di connection.
-5352	Record wey we add to di project: {0}; wey dey there already: {1}; wey don change for Zotero and dey wait for Update from Zotero: {2}.
+5352	Record wey we add to di project: {0}; wey dey there already: {1}; wey don change for Zotero and dey wait for “Update record dem from Zotero”: {2}.
 5353	Zotero Desktop
 5354	Zotero web
 5355	{0} ({1})

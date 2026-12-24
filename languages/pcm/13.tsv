@@ -1,6 +1,6 @@
 3601	no match dey for dis source
 3602	{0} · {1} · {2}: {3}
-3603	Places wey match
+3603	Place dem wey match
 3604	Confirm say di exact place wey dem dey compare for di row wey you select dey tok about di same passage as exact place for anoda scheme of di work, and write wetin you check am wit. If na scheme of anoda work get di exact place, we go record am as parallel and list am separate.
 3605	Scheme wey match am
 3606	Exact place wey match am
@@ -14,7 +14,7 @@
 3614	{0} don change afta di comparison, so we leave am as e dey.
 3615	{0} no dey show; show im pane to see di match.
 3616	{0} get draft wey dey wait there; first apply am or throw am away.
-3617	We dey show {0} for {1}.
+3617	We dey show {0} inside {1}.
 3618	Di validation profile wey dey work now no allow di span element and ID attribute wey citation need.
 3619	Di validation profile wey dey work now no allow di note markup wey citation need for note style: di a, aside, p and span element dem wit di id, href, epub:type, role and xmlns:epub attribute dem.
 3620	Di book already get di bibliography wey we generate for {0}, and one book fit get only one. Edit am or comot am bifor you generate anoda one.
@@ -36,7 +36,7 @@
 3636	You fit replace only text wey you select inside one paragraph, wey carry complete inline element dem without ID and without citation text. Instead, add di citation for di cursor.
 3637	Di citation style of di project, “{0}”, no dey inside dis BookProof. Choose anoda style; citation text for di book no change.
 3638	We no fit read di citation style wey you import for di project, “{0}”: {1} Choose anoda style; citation text for di book no change.
-3639	To make di citation dem different from each oda, we go need to render citation pass {0} times.
+3639	To make di citation dem different from each oda, we go need to render citation pass {0} time.
 3640	Di citation style or locale get pass {0} element, or e nest dem pass {1} level.
 3641	Di bibliography data get di item ID “{0}” pass one time.
 3642	“{0}” dey empty wit dis style, becos im metadata no dey.
@@ -68,7 +68,7 @@
 3668	Put di cursor inside di text of document wey dey for di order to read, no put am inside tag.
 3669	No text dey afta di cursor for dis document.
 3670	Di text afta di cursor no dey inside any element wey get ID; first give di paragraph ID.
-3671	Di ID of di element for di cursor dey appear more than once, so we no fit anchor di place.
+3671	Di ID of di element for di cursor dey appear pass one time, so we no fit anchor di place.
 3672	Label dem for di same place
 3673	Confirm di pair wey you select
 3674	No oda label dey for dis place
@@ -110,7 +110,7 @@
 3710	Dis kain match dey join exact place dem of two different scheme. Label dem of one scheme already mean di same passage wen dem be di same.
 3711	Choose BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.
 3712	Di bibliography get data wey no correct, or im encoding no be UTF-8.
-3713	Nobody fit write di label for dis reference scheme.
+3713	We no fit write di label for dis reference scheme.
 3714	Di document wey you select get draft wey dey wait. Apply am or throw am away bifor you quote, so dat di exact place go match di text wey you dey cite.
 3715	We no fit define di scheme: im name must be plain text and im prefix must make pipo still fit read im label dem.
 3716	Di reference scheme no dey defined again. Open di place for edition again and try again.
@@ -174,7 +174,7 @@
 3774	Overview of change dem. {0}
 3775	Choose one mark to find im change.
 3776	No change dey show for di overview.
-3777	Top: Original. Bottom: Revision. Mark wey full dey cover text wey change; mark wey empty inside na di place wia dem put or delete text. Outline dey join di change wey you select. Mark wey bend na di one wey don get review. Click one track to select di change wey near pass and dey show. Arrow key dey move as di comparison arrange am; Home/End dey jump go di first/last change; Enter dey go back to di change wey you select. Mark wey plenti for one place fit cover each oda; keyboard dey visit evri change wey dey show. Draft dem wey dey wait no dey inside.
+3777	Top: Original. Bottom: Revision. Mark wey full dey cover text wey change; mark wey empty inside na di place wia dem put or delete text. Outline dey join di change wey you select. Mark wey slant na di one wey don get review. Click one track to select di change wey near pass and dey show. Arrow key dey move as di comparison arrange am; Home/End dey jump go di first/last change; Enter dey go back to di change wey you select. Mark wey plenti for one place fit cover each oda; keyboard dey visit evri change wey dey show. Draft dem wey dey wait no dey inside.
 3778	{0} / {1} · {2}
 3779	Change {0} of {1}: {2}; {3}.\nOriginal: {4}\nRevision: {5}
 3780	 · page {0}
@@ -205,14 +205,14 @@
 3805	Next file
 3806	No text anchor dey
 3807	No observation dey for dis type.
-3808	Open Original reference
-3809	Open Original source
-3810	Open Revision reference
-3811	Open Revision source
+3808	Open reference of Original
+3809	Open source of Original
+3810	Open reference of Revision
+3811	Open source of Revision
 3812	Dey wait
 3813	Italic style
 3814	Word no dey
-3815	OCR correction
+3815	Correction for OCR
 3816	Paragraph break
 3817	Punctuation
 3818	Change wey dey bifor
@@ -224,13 +224,13 @@
 3824	Source draft wey dey wait and no dey inside: {0}. Undo dey follow di history rule wey draft and Revision dey share.
 3825	{0} · part wey dey show: {1} · new decision: {2}
 3826	File dem for dis batch
-3827	Na only di part dem for di listed file dem wey match di Changes filter dem now dey inside. Wetin dey show for di editor no dey affect am. Accept dey keep di Revision text and dey record decision dem without copying source content. Di whole batch na one Undo step; Undo dey reverse only im own decision dem and dey keep decision dem wey you make later outside di batch.
-3828	Wetin e cover: only change dem wey you select for di Changes list and wey di filter dem dey show now.
+3827	Na only di part dem for di listed file dem wey match di filter dem for change dem now dey inside. Wetin dey show for di editor no dey affect am. Accept dey keep di Revision text and dey record decision dem without copying source content. Di whole batch na one Undo step; Undo dey reverse only im own decision dem and dey keep decision dem wey you make later outside di batch.
+3828	Wetin e cover: only change dem wey you select for di list of change dem and wey di filter dem dey show now.
 3829	Wetin e cover: part dem wey dey show and get anchor for {0}. We go keep di Revision.
 3830	See Revision decision dem for batch first
-3831	Wetin e cover: di Changes queue wey match di filter dem now, across di listed file dem.
+3831	Wetin e cover: di queue of change dem wey match di filter dem now, across di listed file dem.
 3832	Review whole book
-3833	Review filter
+3833	Filter for review
 3834	Don review am
 3835	Don review {0}
 3836	Don review {0} of {1}
@@ -273,7 +273,7 @@
 3873	Option dem · Note dem
 3874	Text by meaning
 3875	Source difference
-3876	Text content
+3876	Content of text
 3877	Open Original and Revision to check type of change dem.
 3878	We don apply di correction to di Revision.
 3879	Di correction and di Revision na di same; di book no change.
@@ -281,7 +281,7 @@
 3881	We dey do di review action wey you select…
 3882	Revision decision wey we record: {0}; wey don already get review: {1}. One Undo go reverse di decision dem of di batch.
 3883	Di part dem wey you see first don already get review. We no add new Undo step.
-3884	Review filter: {0}; search: {1}; text wey e cover: {2}.
+3884	Filter for review: {0}; search: {1}; text wey e cover: {2}.
 3885	nothing
 3886	Wetin we compare: {0}. Di queue now dey show {1} change. Dis batch get change dem too wey di queue filter dem hide.
 3887	We keep di Revision; we don record di review decision.
