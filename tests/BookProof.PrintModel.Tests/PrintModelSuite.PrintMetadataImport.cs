@@ -65,6 +65,25 @@ public sealed partial class PrintModelSuite
         Assert.True( output is { Title: "Штампа и „корице“", PublicationDate: "2026-05-01", Rights: "Sva prava zadržana", Producer: "" }, "The book did not fill what the file does not state: " + output );
     }
 
+    // #675, #457. Reading the same print profile twice creates independent lists of overridden fields.
+    [ Fact ]
+    public void OutputMetadataComparesOverridesInOrder()
+    {
+        var profile = PrintProfileStating( ( "metaTitle", "Naslov" ), ( "metaAuthor", "Ana" ) );
+        var first = PrintOutputMetadata.Read( profile, [], "" );
+        var second = PrintOutputMetadata.Read( profile, [], "" );
+        Assert.Equal( first, second );
+        Assert.Equal( first.GetHashCode(), second.GetHashCode() );
+        Assert.NotEqual( first, second with
+        {
+            Overridden = [ "metaAuthor", "metaTitle" ]
+        } );
+        Assert.NotEqual( first, second with
+        {
+            Rights = "CC BY"
+        } );
+    }
+
     // Issue #701 (the decision recorded there: "an OPF and a book with the same metadata print alike"): the file is read by the rules of
     // #457 and #593 for a book's own package, in the EPUB 3 form as well.
     [ Fact( DisplayName = "An OPF file prints the same metadata as a book whose package document states it" ) ]

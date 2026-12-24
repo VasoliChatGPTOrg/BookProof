@@ -79,6 +79,17 @@ public sealed partial record PrintOutputMetadata( string Title,
     /// <summary>The rating as a number of stars, or null where none is stated or the stated one is no rating.</summary>
     public decimal? Stars => !RatingNotValid && decimal.TryParse( Rating, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var stars ) ? stars : null;
 
+    public bool Equals( PrintOutputMetadata? other ) =>
+        other is not null && Title == other.Title && Author == other.Author && Publisher == other.Publisher
+        && Language == other.Language && Isbn == other.Isbn && Series == other.Series && SeriesIndex == other.SeriesIndex
+        && Tags == other.Tags && PublicationDate == other.PublicationDate && Producer == other.Producer && Description == other.Description
+        && TitleSort == other.TitleSort && AuthorSort == other.AuthorSort && Rights == other.Rights && Rating == other.Rating
+        && Published == other.Published && LanguageNotValid == other.LanguageNotValid && PublicationDateNotValid == other.PublicationDateNotValid
+        && RatingNotValid == other.RatingNotValid && ContentEquality.Same( Overridden, other.Overridden );
+
+    public override int GetHashCode() =>
+        HashCode.Combine( Title, Author, Publisher, Language, Isbn, PublicationDate, Rating, ContentEquality.Hash( Overridden ) );
+
     /// <summary>The output metadata of a profile for a book with the given metadata and name.</summary>
     public static PrintOutputMetadata Read( PrintProfile profile, ImmutableArray<MetadataItem> metadata, string bookName )
     {
