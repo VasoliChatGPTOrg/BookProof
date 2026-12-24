@@ -48,7 +48,7 @@ AutomationText.MoveRefused	有篇拒此移；無可書者。
 AutomationText.MoveSourceSelector	所移之元
 AutomationText.TransformAccept	采
 AutomationText.TransformAcceptAll	全采
-AutomationText.TransformAcceptedCount	已采：{1} 之 {0}。
+AutomationText.TransformAcceptedCount	已采：{0}／{1}。
 AutomationText.TransformApply	施行所采之改
 AutomationText.TransformChangeAccepted	已采 · {0}. {1} · {2}：「{3}」 → 「{4}」
 AutomationText.TransformChangeRejected	已駁 · {0}. {1} · {2}：「{3}」 → 「{4}」
@@ -58,7 +58,7 @@ AutomationText.TransformChanges	擬改
 AutomationText.TransformCompareAfter	底文：已納所采之改
 AutomationText.TransformCompareBefore	底文：改前
 AutomationText.TransformCompareChange	{2} 中條例「{1}」之第{0}改，{3}。
-AutomationText.TransformCompareDerived	{2} 中條例「{1}」之第{0}改，{3}。其所讀之文，乃諸改 {4} 所書，故必與之俱采，而示於其原文所在。
+AutomationText.TransformCompareDerived	{2} 中條例「{1}」之第{0}改，{3}。其所讀之文，乃諸改{4}所書，故必與之俱采，而示於其原文所在。
 AutomationText.TransformCompareNone	選一改，以較其底文之前後。
 AutomationText.TransformCompareSource	底文如所書
 AutomationText.TransformDryRun	試行
@@ -186,7 +186,7 @@ AutomationText.AutomationExport	輸出此計
 AutomationText.AutomationImport	納入計
 AutomationText.AutomationKindMove	移
 AutomationText.AutomationRemoveStage	除階
-AutomationText.AutomationResultRan	{0}. {1}：改 {2}，篇 {3}
+AutomationText.AutomationResultRan	{0}. {1}：改：{2}，篇：{3}
 AutomationText.AutomationResultRefused	{0}. {1}：見拒 — {2}
 AutomationText.AutomationResultSkipped	{0}. {1}：未行
 AutomationText.AutomationResultsHeading	試行所得，依階
@@ -239,7 +239,7 @@ BlockEditingErrors.DesignParagraphMergeUnavailable	此諸塊不可合，恐失�
 BlockEditingErrors.FirstListItemCannotBeIndented	首條之前必有他條，乃可低格。
 BlockEditingErrors.LinkFragmentRequiresXml	指篇內之處者，必指 XML 書件中已有之識號。
 BlockEditingErrors.LinkProtocolNotAllowed	鉤連可用本書之書件，或明書之 http、https、mailto、tel 網址。可運行者及他類網址皆禁。
-BlockEditingErrors.LinkReferenceRequired	書鉤連之所指，首尾勿有空白，勿有控制字符。
+BlockEditingErrors.LinkReferenceRequired	書鉤連之所指，首尾勿有空白，勿有制符。
 BlockEditingErrors.ListContainsUnsupportedChildren	此條列於諸條之外，別有所含。宜於底文審其結構。
 BlockEditingErrors.ListOutdentRequiresTrailingNestedList	欲減低格，內層條列必居其上條之末。宜於底文審其後之所載。
 BlockEditingErrors.PlaceTheCaretInTextForAnAnchor	置筆位於段或標題之文中，以插入錨記。
@@ -478,7 +478,7 @@ ControlsText.RibbonNextGalleryItems	次列諸樣
 ControlsText.RibbonPreviousGalleryItems	前列諸樣
 ControlsText.IndentationSizeInColumns	低格之字數
 ControlsText.LeftMargin	左邊白
-ControlsText.LineSpacing	行間
+ControlsText.LineSpacing	行距
 ControlsText.RightMargin	右邊白
 ControlsText.NumberedName	{0} {1}
 ControlsText.Off	止
@@ -581,12 +581,12 @@ DocumentSurfacesText.FontPreviewDetails	{0} · 粗細 {1} · 寬 {2} · {3} · �
 DocumentSurfacesText.FontPreviewSample	AaBbCc 0123 ČćĐđŠšŽž
 DocumentSurfacesText.FontSlantOblique	欹體
 DocumentSurfacesText.FontSlantUpright	正體
-DocumentSurfacesText.ImagePixelSize	{0} × {1} 影點
+DocumentSurfacesText.ImagePixelSize	{0} × {1}影點
 DocumentSurfacesText.InvalidDraftHelpPrefix	草稿違式，未施。 
 DocumentSurfacesText.NoPreviewForThisResource	此類書件無預覽。
 DocumentSurfacesText.OpenElementInCode	開於底文
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	文可選可鈔。此本不可改。
-DocumentSurfacesText.ResizeAndSourceColumns	改 {0} 與 {1} 二本之欄寬
+DocumentSurfacesText.ResizeAndSourceColumns	改{0}與{1}二本之欄寬
 DocumentSurfacesText.ResizeCodeAndDesignPanes	改底文與版式二幅之大小
 DocumentSurfacesText.ResizeDocumentViews	改此篇兩觀之大小
 DocumentSurfacesText.ResizeSideBySidePanesHelp	曳之，或用左右矢鍵，以改大小。按 Home 或連點，則諸幅均。
@@ -736,7 +736,7 @@ DocumentSurfacesText.Open	開 {0}
 DocumentSurfacesText.OriginalEpubSourceHeader	原本 EPUB
 DocumentSurfacesText.OriginalOcrSourceHeader	原本 OCR
 DocumentSurfacesText.OriginalSourceName	原本
-DocumentSurfacesText.ResourceBoundary	{0} 書件之界：{1}
+DocumentSurfacesText.ResourceBoundary	{0}書件之界：{1}
 DocumentSurfacesText.RevisionSourceName	校本
 DocumentSurfacesText.SourceDocumentSuffix	 · 底文之篇
 DocumentSurfacesText.ActiveViewPrefix	今用之觀。 
@@ -824,7 +824,7 @@ EditWorkspaceText.Home	常用
 EditWorkspaceText.PageMarker	葉記
 EditWorkspaceText.RibbonPasteAsPlainText	貼為素文
 EditWorkspaceText.RibbonPasteSpecial	擇式而貼…
-EditWorkspaceText.RibbonFormatPainter	格式刷
+EditWorkspaceText.RibbonFormatPainter	摹格式
 EditWorkspaceText.RibbonDecreaseIndent	減低格
 EditWorkspaceText.RibbonIncreaseIndent	增低格
 EditWorkspaceText.RibbonBefore	前…
@@ -865,7 +865,7 @@ EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	NCX 必先有導覽表，
 EpubNavigationErrors.CoverMediaTypeNotSupported	此書之書衣，必為 JPEG、PNG、GIF、WebP 或 SVG 之圖。
 EpubNavigationErrors.EnterADocumentTitle	為新篇書其題名。
 EpubNavigationErrors.EnterAFileName	書檔名，勿含函名；唯用字母、數字、連號、底線與點。
-EpubNavigationErrors.EnterAPageListLabel	書印本之葉籤文。
+EpubNavigationErrors.EnterAPageListLabel	書印本葉籤文。
 EpubNavigationErrors.EnterATableOfContentsLabel	為此條書其籤文。
 EpubNavigationErrors.EnterATableOfContentsTarget	擇此條所指之篇，或篇內之處。
 EpubNavigationErrors.KeepTheFileExtension	宜存副名 {0}，使檔不失其類。
@@ -1239,12 +1239,12 @@ FormattingText.RibbonDashVariants	橫線諸式…
 FormattingText.RibbonLowercase	小寫
 FormattingText.RibbonQuotePairs	成對引號…
 FormattingText.RibbonSentenceCase	句首大寫
-FormattingText.RibbonSpecialCharacter	特殊字符
+FormattingText.RibbonSpecialCharacter	殊符
 FormattingText.RibbonSubscript	下小字
 FormattingText.RibbonSuperscript	上小字
 FormattingText.RibbonUppercase	大寫
 FormattingText.SelectAWritableRevisionParagraphFirst	先選校本中可修之一段。
-FormattingText.SelectTextForInlineFormatting	先選文，而後施以格式。
+FormattingText.SelectTextForInlineFormatting	先選所欲施格式之文。
 FormattingText.SoftHyphenInserted	隱連號已插入草稿。
 FormattingText.Strikethrough	刪線
 FormattingText.TypographyCorrections	排印訂正
@@ -1466,7 +1466,7 @@ FormattingText.StyleMergeSurvivor	所留體式
 FormattingText.StyleName	名
 FormattingText.StyleNotUsedYet	此書尚未用之。
 FormattingText.StyleOriginAuthor	書之 CSS
-FormattingText.StyleOriginBuiltIn	固有體式
+FormattingText.StyleOriginBuiltIn	內具體式
 FormattingText.StyleOriginGenerated	直施格式
 FormattingText.StyleOriginNamed	具名體式
 FormattingText.StyleOriginUndefined	未立
@@ -1574,14 +1574,14 @@ FormattingText.Weight	粗細
 FormattingText.AcademicBookTheme	學術
 FormattingText.BookPaletteNameAlreadyExists	已有同名之色譜。
 FormattingText.BookThemeNameAlreadyExists	所存書裝潢已有此名。宜擇他名，或明刪前所存者。
-FormattingText.BookThemeNameIsBuiltIn	固有之書裝已用此名。
-FormattingText.BuiltinBookThemesAreReadOnly	固有之書裝潢，不可刪，亦不可覆。宜存今體式為新裝潢。
+FormattingText.BookThemeNameIsBuiltIn	內具之書裝已用此名。
+FormattingText.BuiltinBookThemesAreReadOnly	內具之書裝潢，不可刪，亦不可覆。宜存今體式為新裝潢。
 FormattingText.ChooseBookDesignDestination	為書裝擇一 .bpdesign 去處。
 FormattingText.ClassicBookTheme	古典
 FormattingText.DamagedBookDesignOrigin	原裝之錄 {0} 殘損。
 FormattingText.DamagedBookPalettes	色譜總錄 {0} 殘損。
 FormattingText.DamagedBookThemes	所存書裝潢之總錄殘損：{0}。
-FormattingText.InvalidBookTheme	書之裝潢，必有合式之識號，至少一體式，其名至多 {0} 字。
+FormattingText.InvalidBookTheme	書之裝潢，必有合式之識號，至少一體式，其名至多{0}字。
 FormattingText.InvalidBookThemeStyles	此書裝潢中，具名體式之界說有違式或重出者。
 FormattingText.LiteraryBookTheme	文苑
 FormattingText.MinimalBookTheme	簡素
@@ -1626,7 +1626,7 @@ FormattingText.FontStyle	字體之式
 FormattingText.RibbonEditTheme	修裝潢
 FormattingText.RibbonNewTheme	新裝潢
 FormattingText.Stylesheet	式表
-FormattingText.RibbonSpecialCharacters	特殊字符…
+FormattingText.RibbonSpecialCharacters	殊符…
 FormattingText.RibbonClearFormatting	除格式
 FormattingText.RibbonColors	色
 FormattingText.RibbonCustomizeColors	自定其色
@@ -1693,7 +1693,7 @@ NavigationText.DotNetRegex	.NET 範式
 NavigationText.Find	尋
 NavigationText.Find2	尋…
 NavigationText.FindCurrentDocument	今篇
-NavigationText.FindMatchBlockSuffix	 · 第{0}塊，文 {1}
+NavigationText.FindMatchBlockSuffix	 · 第{0}塊，文{1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
 NavigationText.FindOptions	尋之擇項
 NavigationText.FindOptionsHelp	字面相合者，Unicode 之字必盡同。全詞者，以 Unicode 之字母、附標、數字與底線為詞中之字。範式用 .NET UTF-16 之法，不隨地域而異，首尾之錨逐行而用，點號不含換行，限時 {0} ms。不去附標，亦不歸正。異文自有其摘文之篩，不辨大小寫。
@@ -1766,7 +1766,7 @@ NavigationText.NoteProblemUnreferenced	無引至此注者
 NavigationText.NoteWithoutReference	注而無引
 NavigationText.NotesDraftsNotListed	未施之草稿不列
 NavigationText.NotesFilter	所示之注
-NavigationText.NotesSummary	所示之注：{1} 之 {0} · 有疵者：{2}
+NavigationText.NotesSummary	所示之注：{0}／{1} · 有疵者：{2}
 NavigationText.NotesWithProblems	有疵者
 NavigationText.OtherResources	其他
 NavigationText.PackageAndNavigation	總檔與導覽
@@ -1828,7 +1828,7 @@ NavigationText.ParagraphPositionUnknown	段未詳
 NavigationText.PdfPositionAmbiguous	EPUB 葉兩可
 NavigationText.PdfPositionNotLoaded	PDF 未開
 NavigationText.PdfPositionUnmapped	EPUB 葉無對應
-NavigationText.PhysicalPdfIndex	PDF 第{0}/{1}葉
+NavigationText.PhysicalPdfIndex	PDF 第{0}／{1}葉
 NavigationText.PhysicalPdfIndexDetail	PDF 實葉之次：{0}，凡{1}葉。{2}
 NavigationText.PositionLookupFailed	尋位不成：{0}
 NavigationText.PositionUnavailable	位不可得
@@ -1920,7 +1920,7 @@ PdfEvidenceText.ClearPdfVerificationHelp	除其與 PDF 第{0}葉手驗之錄。
 PdfEvidenceText.CreatePdfVerificationHelp	明錄手自比校此已定之改與所示影本葉。此非采校本之謂。
 PdfEvidenceText.FitPage	適葉
 PdfEvidenceText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded	已手設 PDF 參照方域 · 未錄審驗
-PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage	已錄異文 {0} 之 PDF 手驗 · PDF 實葉第{1}葉
+PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage	已錄異文{0}之 PDF 手驗 · PDF 實葉第{1}葉
 PdfEvidenceText.NoPdfRegionHelp	未設有位可據之參照方域。
 PdfEvidenceText.OpenAPDFFirst	先開一 PDF。
 PdfEvidenceText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged	PDF 夜色 · 唯改所示 · 原 PDF 未改
@@ -1959,7 +1959,7 @@ PdfEvidenceText.PdfMappingBasedOnAnchor	本於 EPUB 第{0}葉 · {1} → PDF {2}
 PdfEvidenceText.PdfMappingExplicit	直用已校準之錨記。
 PdfEvidenceText.PdfMappingNeedsCalibration	→ 宜先校準
 PdfEvidenceText.PdfMappingNumeric	自已校準之錨記，依籤文之差而推。
-PdfEvidenceText.PdfMappingOffset	EPUB 數字籤文，加備用偏移 {0:+0;-0;0}。
+PdfEvidenceText.PdfMappingOffset	EPUB 數字籤文，加備用偏移{0:+0;-0;0}。
 PdfEvidenceText.PdfMappingOrdinal	自已校準之錨記，依葉記之次而續；印本籤文非數字。
 PdfEvidenceText.PdfMappingOutOfRange	 · 出於所開 PDF 之外
 PdfEvidenceText.PdfMappingPhysicalPage	→ PDF 實葉第{0}葉
@@ -2004,7 +2004,7 @@ PreparationText.AutomationPlanHasTooManyStages	自行之計，其階至多：{0}
 PreparationText.AutomationStageScopeIsNoDocument	階「{0}」限於「{1}」，而此非書之正文篇。
 PreparationText.ChooseAutomationPlanDestination	為自行之計擇一 .bpautomation 檔。
 PreparationText.ChooseTransformRulesDestination	為條例擇一 .bprules 檔。
-PreparationText.CssRuleChangeNeedsEarlierChange	體式之改 {0} 本於改 {1}，而彼未采。
+PreparationText.CssRuleChangeNeedsEarlierChange	體式之改{0}本於改{1}，而彼未采。
 PreparationText.CssRuleNeedsOperation	條例「{0}」無體式之施為。
 PreparationText.CssRuleNeedsSelector	條例「{0}」無擇符。
 PreparationText.CssRuleOperationNotValid	條例「{0}」有施於「{1}」者，不能行：或性名違式，或值空，或括引不偶，或屬外引，或可運行。
@@ -2014,7 +2014,7 @@ PreparationText.HeuristicDocumentUnreadable	此篇非結構完整之 XHTML，故
 PreparationText.HeuristicEvidenceAmbiguousMarker	標記 {0} 甚短，或亦常文。
 PreparationText.HeuristicEvidenceAsteriskMarkers	星號亦以標注，亦以為飾。
 PreparationText.HeuristicEvidenceBetweenParagraphs	此標記居兩文段之間。
-PreparationText.HeuristicEvidenceBlankSeparators	此篇相鄰之段，以空段相隔者 {0:P0}。
+PreparationText.HeuristicEvidenceBlankSeparators	此篇相鄰之段，以空段相隔者{0:P0}。
 PreparationText.HeuristicEvidenceBodyTextFollows	此塊之後，繼以正文。
 PreparationText.HeuristicEvidenceCapitals	此塊皆以大寫排之。
 PreparationText.HeuristicEvidenceCompoundPrefix	{0} 為前綴，例存其連號。
@@ -2033,7 +2033,7 @@ PreparationText.HeuristicEvidenceItalicMarkers	諸詞 {0} 居兩素文斜體記�
 PreparationText.HeuristicEvidenceJoinedWordFound	相合之詞 {0}，亦見於書中他處（次數：{1}）。
 PreparationText.HeuristicEvidenceJoinedWordMissing	相合之詞 {0}，不見於書中他處。
 PreparationText.HeuristicEvidenceLineEndHyphen	行末為 {0} 中之連號。
-PreparationText.HeuristicEvidenceLongLine	首塊之長，當塊長中數之 {0:P0}；合行之率為 {1:P0}。
+PreparationText.HeuristicEvidenceLongLine	首塊之長，當塊長中數之{0:P0}；合行之率為{1:P0}。
 PreparationText.HeuristicEvidenceLowercaseContinuation	次塊續其句（{0}）。
 PreparationText.HeuristicEvidenceMayBePageNumber	獨書之阿剌伯數字，或亦 OCR 所遺之葉次。
 PreparationText.HeuristicEvidenceNotBetweenParagraphs	此標記不居兩文段之間。
@@ -2043,14 +2043,14 @@ PreparationText.HeuristicEvidenceRepeatedBlank	此空段與他空段相鄰。
 PreparationText.HeuristicEvidenceRepeatedIndent	此篇如是低格 {0} 者，段數：{1}。
 PreparationText.HeuristicEvidenceRepeatedItalicMarkers	書中以 {0} 如是標語者，處數：{1}。
 PreparationText.HeuristicEvidenceSceneMarker	此段唯有換場之記 {0}。
-PreparationText.HeuristicEvidenceShortLine	首塊之長，僅當塊長中數之 {0:P0}，不及合行之率 {1:P0}。
+PreparationText.HeuristicEvidenceShortLine	首塊之長，僅當塊長中數之{0:P0}，不及合行之率{1:P0}。
 PreparationText.HeuristicEvidenceSingleIndent	唯此段低格 {0}，或有意對齊。
 PreparationText.HeuristicEvidenceSingleItalicMarkers	唯此語以 {0} 標之，或即其字面之字。
 PreparationText.HeuristicEvidenceSkipAcrossDocuments	其所屬之標題見於他篇，而他篇或自編其次。
 PreparationText.HeuristicEvidenceSkippedHeadingLevel	第{0}級標題居第{1}級標題之下，越一級。
 PreparationText.HeuristicEvidenceSoftSceneBreak	文間獨一空段，或以示換場。
 PreparationText.HeuristicEvidenceStyledSpacer	此空段自有格式（{0}），或有意留空。
-PreparationText.HeuristicEvidenceTypedIndent	此段起首有空格字，其數 {0}，寬與 {1} 等。
+PreparationText.HeuristicEvidenceTypedIndent	此段起首有空格字，其數{0}，寬與 {1} 等。
 PreparationText.HeuristicEvidenceUnknownLineLength	塊數過少，不足以較行之長短。
 PreparationText.HeuristicEvidenceWeakEnding	首塊終於冒號，或亦引起新塊。
 PreparationText.HeuristicItalicize	易 {0} 為斜體，去其記號
@@ -2063,10 +2063,10 @@ PreparationText.HeuristicRemoveBlankParagraph	除一空段
 PreparationText.HeuristicRenumberHeading	改 {0} 為第{1}級標題
 PreparationText.HeuristicReplaceEntityIndent	易鍵入之低格為 CSS 低格 {0}
 PreparationText.HeuristicReplaceSceneBreak	易換場之記 {0}
-PreparationText.HeuristicSceneReplacementInvalid	換場之易文，至多{0}字，且不許有控制字符。
+PreparationText.HeuristicSceneReplacementInvalid	換場之易文，至多{0}字，且不許有制符。
 PreparationText.HtmlMoveRefused	此移不可書：或有篇拒之，或無物可移。
-PreparationText.HtmlRuleChangeBreaksLink	改 {0} 將去「{1}」，而 {2} 中有鉤連指之。先改其鉤連，或置此改不用。
-PreparationText.HtmlRuleChangeNeedsEarlierChange	改 {0} 所改之元，改 {1} 先改之；宜並采改 {1}。
+PreparationText.HtmlRuleChangeBreaksLink	改{0}將去「{1}」，而 {2} 中有鉤連指之。先改其鉤連，或置此改不用。
+PreparationText.HtmlRuleChangeNeedsEarlierChange	改{0}所改之元，改{1}先改之；宜並采改{1}。
 PreparationText.HtmlRuleOperationNotValid	條例「{0}」無可行之施為。宜書元名，或「rename to NAME」、「wrap in NAME」、「unwrap」、「remove」、「set NAME=VALUE」、「unset NAME」；機令、應事之屬、嵌入之物及外引皆拒之。
 PreparationText.HtmlRuleResultNotWellFormed	若施所采之改，則 {0} 結構不完：{1}
 PreparationText.HtmlTransformNavigationCannotBeRead	導覽書件 {0} 不可讀。先修之，而後施行 HTML 條例。
@@ -2077,7 +2077,7 @@ PreparationText.TheAutomationPlanFileMustUseADifferentPath	自行之計必存於
 PreparationText.TheTransformRulesFileCannotBeRead	此檔非 BookProof 改易條例之檔。
 PreparationText.TheTransformRulesFileIsTooLarge	改易條例之檔逾{0}字。
 PreparationText.TheTransformRulesFileMustUseADifferentPath	條例必存於他檔，勿同於已開之書或其所出。
-PreparationText.TransformChangeNeedsEarlierChange	改 {0} 所讀之文，乃改 {1} 所書。宜並采改 {1}，或置改 {0} 不用。
+PreparationText.TransformChangeNeedsEarlierChange	改{0}所讀之文，乃改{1}所書。宜並采改{1}，或置改{0}不用。
 PreparationText.TransformDocumentPathRepeated	每篇必自有其徑。
 PreparationText.TransformRuleIdNotValid	每改易條例必自有識號，用字母、數字、連號或底線，至多{0}字。
 PreparationText.TransformRuleIdUnknown	無條例以 {0} 為識號
@@ -2093,19 +2093,19 @@ PreparationText.TransformRuleTextTooLong	條例「{0}」之範與易文，各至
 PreparationText.TransformRuleTimedOut	條例「{0}」行於 {1} 過久，故止之。宜簡其範式。
 PreparationText.TransformRuleTooManyMatches	條例「{0}」相合之數逾 {1}。宜約其範或其所及。
 PreparationText.TransformRuleUnsupportedSubstitution	條例「{0}」之易文用「{1}」，不能填之。範之括組用 $1 或 ${{name}}，相合之全文用 $0，圓符用 $$。
-PreparationText.UnsupportedAutomationPlanVersion	自行之計之檔，其版為 {0}，此 BookProof 不能讀。
+PreparationText.UnsupportedAutomationPlanVersion	自行之計之檔，其版為{0}，此 BookProof 不能讀。
 PreparationText.UnsupportedTransformRuleKind	此版 BookProof 不容「{0}」類之改易條例。
-PreparationText.UnsupportedTransformRulesVersion	改易條例之檔，其版 {0} 者，所不容。
+PreparationText.UnsupportedTransformRulesVersion	改易條例之檔，其版{0}者，所不容。
 PreparationText.XPathDocumentNotReadable	「{0}」非結構完整之 XHTML，故未搜之。第{1}行第{2}字：{3}
-PreparationText.XPathEvaluationTimedOut	XPath 式「{0}」止於「{1}」：一篇之中，其行逾 {2} 毫秒。先約之，而後可用於輸出。
+PreparationText.XPathEvaluationTimedOut	XPath 式「{0}」止於「{1}」：一篇之中，其行逾{2}毫秒。先約之，而後可用於輸出。
 PreparationText.XPathExpressionNotNodeSet	XPath 式「{0}」所得乃數、文或真偽之值，非選元也。
 PreparationText.XPathExpressionNotValid	「{0}」非合式之 XPath 1.0 式。
 PreparationText.XPathExpressionTooLong	XPath 式至多{0}字。
 PreparationText.XPathFunctionNotSupported	XPath 式「{0}」用「{1}」，而此非 XPath 1.0 之函數。
-PreparationText.XPathMatchLimitReached	XPath 式「{0}」所合之元，於一篇逾 {1}，或於全書逾 {2}。先約之，而後可用於輸出。
-PreparationText.XPathPatternLimitReached	XPath 式「{0}」所試相異之範式，其數逾 {1}。先約之，而後可用於輸出。
+PreparationText.XPathMatchLimitReached	XPath 式「{0}」所合之元，於一篇逾{1}，或於全書逾{2}。先約之，而後可用於輸出。
+PreparationText.XPathPatternLimitReached	XPath 式「{0}」所試相異之範式，其數逾{1}。先約之，而後可用於輸出。
 PreparationText.XPathPatternNotValid	XPath 式「{0}」以「{1}」及標「{2}」付 re:test，而此非用 g、i 二標之範式。
-PreparationText.XPathPatternTimedOut	XPath 式「{0}」已止：範式「{1}」行於一文，逾 {2} 毫秒。
+PreparationText.XPathPatternTimedOut	XPath 式「{0}」已止：範式「{1}」行於一文，逾{2}毫秒。
 PreparationText.XPathPrefixNotDefined	XPath 式「{0}」用名域之冠「{1}」，而此未有界說。已有界說之冠：{2}。
 PreparationText.XPathSelectsNonElements	XPath 式「{0}」所選乃文、屬或他結，非元也。
 PreparationText.XPathVariablesNotSupported	XPath 式「{0}」用變數「{1}」；察結構無變數可用。
@@ -2133,12 +2133,12 @@ PrintModelText.PrintOnlyCssRuleNotSupported	唯印 CSS 第{0}行：{1} 不用。
 PrintModelText.PrintOnlyCssScriptRefused	唯印 CSS 第{0}行：「{1}」不用，以其或運行機令，或以轉義隱其值故也。
 PrintModelText.PrintOnlyCssTooLong	唯印 CSS 逾{0}字；故盡不用。
 PrintModelText.PrintPageMapAlignmentNotValid	葉次圖第{0}行：「{1}」非對齊之值；宜書 center、outside 或 inside。
-PrintModelText.PrintPageMapLabelNotValid	葉次圖第{0}行：「{1}」非首葉之號：宜書 none，或數，至多 {2}，或羅馬數字，至多 {3}，其前可加前綴；羅馬數字之前綴，末字不可為字母。
-PrintModelText.PrintPageMapRangeNotValid	葉次圖第{0}行：「{1}」非葉之起訖：實葉自 1 數至 {2}，訖不可先於起。
+PrintModelText.PrintPageMapLabelNotValid	葉次圖第{0}行：「{1}」非首葉之號：宜書 none，或數，至多{2}，或羅馬數字，至多 {3}，其前可加前綴；羅馬數字之前綴，末字不可為字母。
+PrintModelText.PrintPageMapRangeNotValid	葉次圖第{0}行：「{1}」非葉之起訖：實葉自1數至{2}，訖不可先於起。
 PrintModelText.PrintPageMapRangeOverlaps	葉次圖第{0}行：諸葉 {1}，前行已編其次；此起訖不施。
 PrintModelText.PrintPageMapStatementNotUnderstood	葉次圖第{0}行：「{1}」非葉之起訖，非眉題腳題之異式，亦非對齊；故不施。
 PrintModelText.PrintPageMapStatementRepeated	葉次圖第{0}行：「{1}」復言前行所已言；故不施。
-PrintModelText.PrintPageMapTooLong	葉次圖之條逾 {0}；其後諸條不施。
+PrintModelText.PrintPageMapTooLong	葉次圖之條逾{0}；其後諸條不施。
 PrintModelText.PrintPdfAccessibleNotClaimed	規式定為 PDF/UA-1，而檔不以此自稱。
 PrintModelText.PrintPdfBoxSize	{0} × {1} mm
 PrintModelText.PrintPdfClaimContradicted	檔自稱 {0}，而實與之違：{1}
@@ -2165,14 +2165,14 @@ PrintModelText.PrintPdfNotTagged	規式欲得標記 PDF，而檔無結構樹。
 PrintModelText.PrintPdfPageBoxes	檔中之葉：{0}；紙框 {1}，裁框 {2}，溢邊框 {3}。
 PrintModelText.PrintPdfPageSizeDiffers	檔之第{0}葉為 {1}；規式所定為 {2} × {3} mm。
 PrintModelText.PrintPdfTablesWithoutHeaders	標記之檔，表無題格者：{0}。
-PrintModelText.PrintPdfTagged	檔已加標記：結構之元 {0}（{1}）。
+PrintModelText.PrintPdfTagged	檔已加標記：結構之元：{0}（{1}）。
 PrintModelText.PrintProfileEmbeddedCoverNotValid	嵌入之書衣，必有合式之檔名，及所容之圖，至多 1 MiB。
 PrintModelText.PrintPublicationDateNotValid	刊行之日「{0}」非如 2026-05-01 之日期。PDF 不著刊行之日。
 PrintModelText.PrintRangeEmpty	未著所選之葉。於自定起訖中著之，如 5-9、12 或 20-，或擇全葉。
 PrintModelText.PrintRangeNotReadable	自定起訖中之「{0}」不指何葉。宜著葉次與起訖，如 5-9、12 或 20-。
 PrintModelText.PrintRangeOutsidePrint	自定起訖「{0}」所指，非此印件所有之葉。其末葉為第{1}葉。
 PrintModelText.PrintRangePastEnd	自定起訖「{0}」逾末葉第{1}葉。輸出止於末葉。
-PrintModelText.PrintRatingNotValid	品第「{0}」非自 0 至 {1} 之星數。PDF 不著品第。
+PrintModelText.PrintRatingNotValid	品第「{0}」非自0至{1}之星數。PDF 不著品第。
 PrintModelText.PrintReplacementCoverOmitted	規式略書衣，故代用書衣圖不印。
 PrintModelText.PrintReplacementCoverSourcePreferred	書自有書衣葉，而規式先用之，故代用書衣圖不印。欲印代用者，止「先用書之本衣圖」。
 PrintModelText.PrintReplacementCoverTitlePageGenerated	規式生題名葉以代書衣，故代用書衣圖不印。
@@ -2196,9 +2196,9 @@ PrintModelText.ThePrintProfileFileMustUseADifferentPath	印書規式必存於他
 PrintModelText.ThePrintProfileNameIsNotValid	印書規式必有名，至多{0}字。
 PrintModelText.ThePrintProfileRulesAreNotValid	印書規式之改易條例違式。
 PrintModelText.ThePrintReportMustUseADifferentPath	印書報單必存於他檔，勿同於已開之書或其所出。
-PrintModelText.TooManyPrintProfiles	所存印書規式，其數不可逾 {0}。
-PrintModelText.UnsupportedPrintProfileVersion	印書規式之檔，其版 {0} 者，所不容。
-PrintModelText.CustomMarginRange	自定邊白，各宜在 0 至 {0} 微米之間。
+PrintModelText.TooManyPrintProfiles	所存印書規式，其數不可逾{0}。
+PrintModelText.UnsupportedPrintProfileVersion	印書規式之檔，其版{0}者，所不容。
+PrintModelText.CustomMarginRange	自定邊白，各宜在0至{0}微米之間。
 PrintModelText.NoPrinterService	此機無印務。
 PrintModelText.PrinterRefusedJob	印機不受此印件：{0}
 PrintModelText.PrinterDoesNotAnswer	印機不應。
@@ -2301,7 +2301,7 @@ PrintSetupText.PrintChoiceGeneratedTitlePage	所生題名葉
 PrintSetupText.PrintChoiceIn	in
 PrintSetupText.PrintChoiceIso88592	ISO-8859-2
 PrintSetupText.PrintChoiceIso88595	ISO-8859-5
-PrintSetupText.PrintChoiceJustify	兩端齊
+PrintSetupText.PrintChoiceJustify	兩端對齊
 PrintSetupText.PrintChoiceLandscape	橫
 PrintSetupText.PrintChoiceLeft	左
 PrintSetupText.PrintChoiceLongEdge	長邊
@@ -2447,7 +2447,7 @@ PrintSetupText.PrintCommandViewSingle	單葉
 PrintSetupText.PrintCommandWidowsOrphans	孤行之制
 PrintSetupText.PrintCompareAfter	後：校本
 PrintSetupText.PrintCompareBeforeUnit	前：{0}
-PrintSetupText.PrintCompareDiffers	相異之葉：{0}/{1}
+PrintSetupText.PrintCompareDiffers	相異之葉：{0}／{1}
 PrintSetupText.PrintCompareNoUnit	不在此印件
 PrintSetupText.PrintCompareSame	諸葉皆同
 PrintSetupText.PrintCompareShownDiffer	所示之葉相異
@@ -2462,7 +2462,7 @@ PrintSetupText.PrintLabelCompareChanges	比其改
 PrintSetupText.PrintLabelContents	目錄
 PrintSetupText.PrintLabelCover	書衣
 PrintSetupText.PrintLabelCssRules	CSS
-PrintSetupText.PrintLabelDehyphenate	除連號
+PrintSetupText.PrintLabelDehyphenate	除行末連號
 PrintSetupText.PrintLabelDetectChapters	章
 PrintSetupText.PrintLabelDetectHeadings	標題
 PrintSetupText.PrintLabelFirstLineIndent	低格
@@ -2536,10 +2536,10 @@ PrintSetupText.PrintPreflightIncludeBookText	診錄附書之文
 PrintSetupText.PrintPreflightNote	注：{0}
 PrintSetupText.PrintPreflightOutputPages	「輸出 PDF」所書者，書之諸葉也。
 PrintSetupText.PrintPreflightOutputSheets	「輸出 PDF」所書者，排葉後之紙面也。
-PrintSetupText.PrintPreflightPageRange	所書之葉：{0}（{1}/{2}）。
+PrintSetupText.PrintPreflightPageRange	所書之葉：{0}（{1}／{2}）。
 PrintSetupText.PrintPreflightSaveDiagnostics	存診錄…
 PrintSetupText.PrintPreflightSaveReport	存報單…
-PrintSetupText.PrintPreflightSheetRange	所書之紙：{0}（{1}/{2}）。
+PrintSetupText.PrintPreflightSheetRange	所書之紙：{0}（{1}／{2}）。
 PrintSetupText.PrintPreflightSummary	規式 {0}：葉 {1}，紙 {2}（紙面 {3}）。
 PrintSetupText.PrintPreflightTitle	印前檢
 PrintSetupText.PrintPreflightWarning	警：{0}
@@ -2593,17 +2593,17 @@ PrintSetupText.PrintSettingChapterXpath	察章首（XPath）
 PrintSetupText.PrintSettingColumnGap	欄距
 PrintSetupText.PrintSettingColumns	欄
 PrintSetupText.PrintSettingComputedBlankLine	印件中：段間空行 {0} em
-PrintSetupText.PrintSettingComputedBookLine	印件中：書之本行高，為字之 {0} 倍
+PrintSetupText.PrintSettingComputedBookLine	印件中：書之本行高，為字之{0}倍
 PrintSetupText.PrintSettingComputedExactLine	印件中：行距恰為 {0} pt
-PrintSetupText.PrintSettingComputedMinimumLine	印件中：行高為字之 {0} 倍，不及至少者則增之
+PrintSetupText.PrintSettingComputedMinimumLine	印件中：行高為字之{0}倍，不及至少者則增之
 PrintSetupText.PrintSettingComputedNoSpacing	印件中：段間無距
-PrintSetupText.PrintSettingComputedNormalLine	印件中：行高為字之 {0} 倍
+PrintSetupText.PrintSettingComputedNormalLine	印件中：行高為字之{0}倍
 PrintSetupText.PrintSettingComputedNotFiltered	書之約寫申明，印件不析之，故仍存其色者：{0}
 PrintSetupText.PrintSettingComputedNotRaised	書之行高，非依字之大小而定，故未與至少者相較者：{0}
 PrintSetupText.PrintSettingComputedRaised	書之條例與體式，其行高增至至少者：{0}；書則仍舊
 PrintSetupText.PrintSettingComputedStatedSpacing	印件中：每段前後之距
 PrintSetupText.PrintSettingComputedStyleAttributesLeftOut	書之 style 屬，印件所略者：{0}；書則仍舊
-PrintSetupText.PrintSettingComputedUnusedWhile	{0} 啟時，印件不用此
+PrintSetupText.PrintSettingComputedUnusedWhile	{0}啟時，印件不用此
 PrintSetupText.PrintSettingCopies	份數
 PrintSetupText.PrintSettingCoverAspect	存書衣長寬之比
 PrintSetupText.PrintSettingCoverAspectHelp	以代用圖適於文域，存其長寬之比；止之，則圖充其域。書之本衣葉，依書之體式而印。
@@ -2700,7 +2700,7 @@ PrintSetupText.PrintSettingMetaPublicationDateHelp	空則承書之書志。如 2
 PrintSetupText.PrintSettingMetaPublisher	刊者之掩值
 PrintSetupText.PrintSettingMetaPublisherHelp	空則承書之書志。
 PrintSetupText.PrintSettingMetaRating	品第之掩值
-PrintSetupText.PrintSettingMetaRatingHelp	空則承書之 Calibre 品第。星數自 0 至 5，如 4.5。
+PrintSetupText.PrintSettingMetaRatingHelp	空則承書之 Calibre 品第。星數自0至5，如 4.5。
 PrintSetupText.PrintSettingMetaSeries	叢書之掩值
 PrintSetupText.PrintSettingMetaSeriesHelp	空則承書之書志。
 PrintSetupText.PrintSettingMetaSeriesIndex	叢書次第之掩值
@@ -2744,7 +2744,7 @@ PrintSetupText.PrintSettingProfileSizeHelp	為器而製之 PDF 用之，非為�
 PrintSetupText.PrintSettingPunctuation	標點
 PrintSetupText.PrintSettingRange	葉之起訖
 PrintSetupText.PrintSettingRangeCustom	自定起訖
-PrintSetupText.PrintSettingRangeCustomHelp	所選諸葉，依預覽之數，自 1 起。5-9, 12 書第 5 至第 9 葉及第 12 葉，20- 書第 20 葉及其後諸葉，-4 書首四葉。
+PrintSetupText.PrintSettingRangeCustomHelp	所選諸葉，依預覽之數，自1起。5-9, 12 書第5至第9葉及第12葉，20- 書第20葉及其後諸葉，-4 書首四葉。
 PrintSetupText.PrintSettingRangeHelp	「輸出 PDF」所書：或全葉，或預覽所示之葉，或自定起訖所著之葉。排布與葉次，仍全印件之舊。以紙輸出，則凡載其一葉之紙皆書之，並其兩面。
 PrintSetupText.PrintSettingRemoveFirstImage	除首圖
 PrintSetupText.PrintSettingRenumberHeadings	補正標題級次，使相續
@@ -2770,7 +2770,7 @@ PrintSetupText.PrintSettingSpaceAfter	段後
 PrintSetupText.PrintSettingSpaceBefore	段前
 PrintSetupText.PrintSettingStartXpath	始讀之處（XPath）
 PrintSetupText.PrintSettingStateChanged	自 {0} 改之
-PrintSetupText.PrintSettingStateConflict	與 {0} 不並立，而彼亦啟：故印件兩不施
+PrintSetupText.PrintSettingStateConflict	與{0}不並立，而彼亦啟：故印件兩不施
 PrintSetupText.PrintSettingStateExplicitEmpty	規式明設為空或零；以代 {0}
 PrintSetupText.PrintSettingStateFromBookCss	本於書之 CSS（{1}）：{0}
 PrintSetupText.PrintSettingStateFromDevice	本於輸出之器：{0}
@@ -2781,10 +2781,10 @@ PrintSetupText.PrintSettingStateOverridesBookCss	規式所設；代書之 CSS �
 PrintSetupText.PrintSettingStateOverridesPageDirection	規式所設；代書葉之向所定 {0}
 PrintSetupText.PrintSettingStateRefused	規式之值 {0} 不受，故無效。{1}
 PrintSetupText.PrintSettingStateStated	規式所設
-PrintSetupText.PrintSettingStateWaitsFor	唯 {0} 啟時乃有效
-PrintSetupText.PrintSettingStateWaitsForChoice	唯 {0} 為「{1}」時乃有效
-PrintSetupText.PrintSettingStateYieldsToBookCss	本於書之 CSS：{0}，以「{1}」已啟故也。規式之 {2} 不施。
-PrintSetupText.PrintSettingStateYieldsToDevice	本於輸出之器：{0}，以「{1}」已啟故也。規式之 {2} 不施。
+PrintSetupText.PrintSettingStateWaitsFor	唯{0}啟時乃有效
+PrintSetupText.PrintSettingStateWaitsForChoice	唯{0}為「{1}」時乃有效
+PrintSetupText.PrintSettingStateYieldsToBookCss	本於書之 CSS：{0}，以「{1}」已啟故也。規式之{2}不施。
+PrintSetupText.PrintSettingStateYieldsToDevice	本於輸出之器：{0}，以「{1}」已啟故也。規式之{2}不施。
 PrintSetupText.PrintSettingStored	{0}：{1}。存於印書規式；校本之印件用之。
 PrintSetupText.PrintSettingSubsetFonts	節選所嵌字體
 PrintSetupText.PrintSettingTocAutoChapters	含所察之章首
@@ -2836,7 +2836,7 @@ PrintSetupText.PrintSettingsPagesRightToLeft	書葉自右而左，故訂於右�
 PrintSetupText.PrintSettingsRedo	再施印書設置之改
 PrintSetupText.PrintSettingsRedoNamed	再施印書設置之改：{0}
 PrintSetupText.PrintSettingsResetCategory	門類歸初
-PrintSetupText.PrintSettingsResetField	{0} 歸初
+PrintSetupText.PrintSettingsResetField	{0}歸初
 PrintSetupText.PrintSettingsResetGroup	組歸初
 PrintSetupText.PrintSettingsRulesSummary	規式所存改易條例：{0}。以文、CSS、HTML 諸條例之令修之（議題 #454–#456）。
 PrintSetupText.PrintSettingsSearch	尋印書設置
@@ -2846,7 +2846,7 @@ PrintSetupText.PrintSettingsUndoNamed	撤印書設置之改：{0}
 PrintSetupText.PrintSettingsUnsupportedField	{0}：所不容，存而不改
 PrintSetupText.PrintSheetBlankPages	無葉之位：{0}。
 PrintSetupText.PrintSheetScaled	諸葉以其大小之 {0} % 印之，以適紙。
-PrintSetupText.PrintSheetSignatureRemainder	末帖所載之葉：{0}/{1}。
+PrintSetupText.PrintSheetSignatureRemainder	末帖所載之葉：{0}／{1}。
 PrintSetupText.PrintTabBookMatter	書之首尾
 PrintSetupText.PrintTabPageLayout	葉之布置
 PrintSetupText.PrintTabPreparation	備印
@@ -2859,13 +2859,13 @@ PrintSetupText.PrintProfileDuplicated	印書規式「{0}」乃前者之副本。
 PrintSetupText.PrintProfileKept	印書規式「{0}」已存於自有成式中。
 PrintSetupText.PrintProfileNewName	印書規式
 PrintSetupText.PrintProfileStarted	新印書規式「{0}」：諸設置皆承之。
-PrintSetupText.PrintSettingRefused	{0} 未改：{1}
-PrintSetupText.PrintSettingRevealed	{0} 見於印書設置察屏。
+PrintSetupText.PrintSettingRefused	{0}未改：{1}
+PrintSetupText.PrintSettingRevealed	{0}見於印書設置察屏。
 PrintSetupText.PrintSettingsUseProfile	用規式「{0}」
 PrintSetupText.PrintCompareBeforeOriginal	前：原本
 PrintSetupText.PrintCompareBeforeProfile	前：「{0}」以前之規式
 PrintSetupText.PrintCompareFailed	所與相較之印件不能成：{0}
-PrintSetupText.PrintCompareNeedsBasis	欲以 {0} 較印件，必有原本，或此校事中已改之印書設置。
+PrintSetupText.PrintCompareNeedsBasis	欲以{0}較印件，必有原本，或此校事中已改之印書設置。
 PrintSetupText.PrintCompareNoBasis	印件無所與相較：校事無原本，亦無先前之規式。
 PrintSetupText.PrintDiagnosticsExported	已存印件診錄於 {0}。
 PrintSetupText.PrintDiagnosticsNotExported	印件診錄未存：{0}
@@ -3006,8 +3006,8 @@ ProjectsErrors.ProjectManifestIsIncompatibleOrMalformedAtTheProject	校事清冊
 ProjectsErrors.ProjectPageMappingContainsANullCalibrationAnchorThe	校事之葉對應，有校準錨記為空者。校事未開，亦未改。
 ProjectsErrors.ProjectReviewStateIsMissingOrInvalidOptionsProfile	校事之審閱情狀，或闕或違式（Options、Profile、Mapping 或 Reviewed）。校事未開，亦未改。
 ProjectsErrors.ProjectValidationProfileIsInvalidTheProjectHasNot	校事之核驗規式違式：{0} 校事未開，亦未改。
-ProjectsErrors.ProjectVersionIsMissingOrInvalidBookProofSupportsProject	校事之版，或闕或違式。BookProof 所容者，第 1 版與第 2 版。
-ProjectsErrors.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1	校事第{0}版為所不容。此 BookProof 所容者，第 1 版與第 2 版。宜以相容之 BookProof 開之；其檔與今書案皆未改。
+ProjectsErrors.ProjectVersionIsMissingOrInvalidBookProofSupportsProject	校事之版，或闕或違式。BookProof 所容者，第1版與第2版。
+ProjectsErrors.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1	校事第{0}版為所不容。此 BookProof 所容者，第1版與第2版。宜以相容之 BookProof 開之；其檔與今書案皆未改。
 ProjectsErrors.SourceTransformationChanged	預覽之後，底文已改。宜再開預覽，而後施行其修。
 ProjectsErrors.TheOriginalIsReadOnly	原本唯讀。
 ProjectsErrors.TheProjectManifestMustBeAJSONObject	校事清冊必為 JSON 之物。
@@ -3213,7 +3213,7 @@ ReadingText.BookmarkName	書籤之名
 ReadingText.CleanReadingLeave	離淨覽
 ReadingText.CleanReadingTools	讀書諸具
 ReadingText.GoToSourcePage	往原書葉
-ReadingText.InkBrushInvalid	色宜書如 #RRGGBB，粗細宜在 {0} 至 {1} 之間。
+ReadingText.InkBrushInvalid	色宜書如 #RRGGBB，粗細宜在{0}至{1}之間。
 ReadingText.InkBrushNotSaved	色與粗細不能存。
 ReadingText.InkColorAmber	琥珀墨
 ReadingText.InkColorBlue	藍墨
@@ -3308,7 +3308,7 @@ ReadingText.RibbonFlow	文流
 ReadingText.RibbonHighlightText	抹色
 ReadingText.RibbonMargins	邊白
 ReadingText.RibbonNavigation	導覽
-ReadingText.RibbonReading	讀
+ReadingText.RibbonReading	讀書
 ReadingText.RibbonReviewMarks	審閱
 ReadingText.RibbonSourcePages	原書葉
 ReadingText.RibbonTextMarks	文之標識
@@ -3321,12 +3321,12 @@ ReadingText.ReadAtLastChapter	此乃書之末章。
 ReadingText.ReadOpenDesignFirst	先開一篇之讀觀。
 ReadingText.SelectABookmark	選一書籤。
 ReadingText.SelectAnAnnotation	選一批註。
-ReadingText.SelectTextToAnnotate	先選所欲批之文。
+ReadingText.SelectTextToAnnotate	先選所欲批註之文。
 ReadingText.NoNextSourcePage	書中其後更無原書葉。
 ReadingText.NoPreviousSourcePage	書中其前更無原書葉。
 ReadingText.NoSourcePages	此書無葉表，亦無葉記。
 ReadingText.SourcePageLabelShared	籤文為 {1} 之葉，其數：{0}
-ReadingText.SourcePagePlace	原書葉 {0} · {1}/{2}
+ReadingText.SourcePagePlace	原書第{0}葉 · {1}／{2}
 ReadingText.SourcePagesChanged	原書葉已改；宜再擇其葉。
 ReferenceUiText.BibliographyDefaultHeading	徵引書目
 ReferenceUiText.BibliographyHeading	標題
@@ -3379,7 +3379,7 @@ ReferenceUiText.CitationFormatNumeric	編號
 ReferenceUiText.CitationFormatLabel	籤文
 ReferenceUiText.CitationFormatNote	注
 ReferenceUiText.CitationFormatUnknown	未著徵引格式
-ReferenceUiText.CitationStyleVersionChanged	校事擇此內具體例之後，體例已改（所存之版 {0}）。再用之，則存今版。
+ReferenceUiText.CitationStyleVersionChanged	校事擇此內具體例之後，體例已改（所存之版{0}）。再用之，則存今版。
 ReferenceUiText.CitationStyleAllRendered	預覽所用體例諸項，皆已書出。
 ReferenceUiText.CitationStyleFindings	預覽所不能書出者凡{0}：
 ReferenceUiText.CitationStylePreviewChoose	擇一體例，以預覽徵引及徵引書目。
@@ -3394,12 +3394,12 @@ ReferenceUiText.RefreshCitationsIntro	BookProof 所生之徵引及徵引書目�
 ReferenceUiText.RefreshCitationsSummary	改：{0}；篇：{1}。
 ReferenceUiText.RefreshCitationsUpToDate	所生之徵引及徵引書目，已合於校事體例與書之讀次。
 ReferenceUiText.RefreshCitationsCitationLocation	徵引 {0} · {1}#{2}
-ReferenceUiText.RefreshCitationsEntryLocation	徵引書目之條 {0} · {1}#{2}
+ReferenceUiText.RefreshCitationsEntryLocation	徵引書目之條{0} · {1}#{2}
 ReferenceUiText.RefreshCitationsLanguageLocation	徵引書目之語言 · {0}#{1}
 ReferenceUiText.RefreshCitationsHeadingLocation	徵引書目之標題 · {0}#{1}
-ReferenceUiText.RefreshCitationsNoteNumberLocation	徵引 {0} 之注號 · {1}#{2}
-ReferenceUiText.RefreshCitationsIntoNoteLocation	徵引 {0} 移入葉下注 · {1}#{2}
-ReferenceUiText.RefreshCitationsIntoTextLocation	徵引 {0} 自其葉下注移入文中 · {1}#{2}
+ReferenceUiText.RefreshCitationsNoteNumberLocation	徵引{0}之注號 · {1}#{2}
+ReferenceUiText.RefreshCitationsIntoNoteLocation	徵引{0}移入葉下注 · {1}#{2}
+ReferenceUiText.RefreshCitationsIntoTextLocation	徵引{0}自其葉下注移入文中 · {1}#{2}
 ReferenceUiText.RefreshCitationsBefore	前：{0}
 ReferenceUiText.RefreshCitationsAfter	後：{0}
 ReferenceUiText.RefreshCitationsNone	（無）
@@ -3510,7 +3510,7 @@ ReferenceUiText.SourceCoordinatesLabel	籤文
 ReferenceUiText.SourceCoordinatesShow	示於影本與文
 ReferenceUiText.SourceCoordinatesList	葉行
 ReferenceUiText.SourceCoordinatesSelected	所選葉行
-ReferenceUiText.SourceCoordinatesSummary	葉行：{0}；目見 {1}，推得 {2}，已驗 {3}，無來歷 {4} · 存疑 {5} · 未置 {6}
+ReferenceUiText.SourceCoordinatesSummary	葉行：{0}；目見：{1}，推得：{2}，已驗：{3}，無來歷：{4} · 存疑：{5} · 未置：{6}
 ReferenceUiText.SourceCoordinatesObserved	目見
 ReferenceUiText.SourceCoordinatesInferred	推得
 ReferenceUiText.SourceCoordinatesVerifiedState	已驗
@@ -3552,7 +3552,7 @@ ReferenceUiText.ReferenceLocatorInlineNotStored	示籤文於文側之擇未存�
 ReferenceUiText.ReferenceLocatorPageList	並書此引例為 EPUB 葉表（唯一原書版本之葉次）
 ReferenceUiText.ReferenceLocatorExport	輸出附引處之 EPUB…
 ReferenceUiText.ReferenceLocatorNoScheme	所擇諸引例，皆不能讀「{0}」為籤文或起訖。
-ReferenceUiText.ReferenceLocatorSummary	已得 {0}，兩可 {1}，不全 {2}，未置 {3}，闕 {4}。
+ReferenceUiText.ReferenceLocatorSummary	已得：{0}，兩可：{1}，不全：{2}，未置：{3}，闕：{4}。
 ReferenceUiText.ReferenceLocatorFound	{0} · {1} · 得於 {3}「{2}」處
 ReferenceUiText.ReferenceLocatorAmbiguousPlace	{0} · {1} · 兩可：{2}，在 {4}「{3}」處
 ReferenceUiText.ReferenceLocatorIncompletePlace	{0} · {1} · 起訖不全：{2}，在 {4}「{3}」處
@@ -3562,7 +3562,7 @@ ReferenceUiText.ReferenceLocatorAtSelection	所選之處：{0}
 ReferenceUiText.ReferenceLocatorAtNothing	無葉行含所選之文。
 ReferenceUiText.ReferenceLocatorsNoSchemes	先於「原書葉行」定一引例。
 ReferenceUiText.ReferenceLocatorsContextChanged	引處方開，而書或其引例已改。宜再開之。
-ReferenceUiText.ReferenceLocatorShown	方示 {0} 於 {1}。
+ReferenceUiText.ReferenceLocatorShown	今於 {1} 示 {0}。
 ReferenceUiText.ReferenceQuotationFormat	「{0}」（{1}）
 ReferenceUiText.ReferenceQuotationNoSelection	先於校本選文，而後開引處，乃可並其引處而引之。
 ReferenceUiText.ReferenceQuotationAmbiguous	{0} 於其引例中，或重出，或存疑；宜先審之，而後引。
@@ -3580,7 +3580,7 @@ ReferenceUiText.EditionComparisonSources	所對校之本
 ReferenceUiText.EditionComparisonScan	影本
 ReferenceUiText.EditionComparisonCompare	對校
 ReferenceUiText.EditionComparisonNoSources	至少擇一本以對校。
-ReferenceUiText.EditionComparisonSummary	確合 {0}，兩可 {1}，不全 {2}，未置 {3}，闕 {4}，牴牾 {5}。
+ReferenceUiText.EditionComparisonSummary	確合：{0}，兩可：{1}，不全：{2}，未置：{3}，闕：{4}，牴牾：{5}。
 ReferenceUiText.EditionComparisonOneToMany	一引處當數處者，見於：{0}；宜擇其處。
 ReferenceUiText.EditionComparisonUnreadable	「{0}」非所擇引例之引處。
 ReferenceUiText.EditionComparisonConfirmedStatus	已錄：{0} 當 {1}。撤則除之。
@@ -3636,8 +3636,8 @@ ReferenceUiText.CitationRendersNoText	此諸錄依徵引體例，一無所書。
 ReferenceUiText.CitationReplacementRefused	所選在一段之內，所含行內元皆全而無識號，且無徵引之文，乃可易。宜增徵引於筆位。
 ReferenceUiText.CitationStyleUnavailable	校事之徵引體例「{0}」，此 BookProof 無之。宜擇他體例；書中徵引之文未改。
 ReferenceUiText.CitationStyleUnreadable	校事所納入之徵引體例「{0}」不可讀：{1} 宜擇他體例；書中徵引之文未改。
-ReferenceUiText.CslDisambiguationBudgetExceeded	欲別諸徵引之相混者，所需書寫之次逾 {0}。
-ReferenceUiText.CslDocumentTooComplex	徵引體例或其語言檔，其元逾 {0}，或層疊逾 {1}。
+ReferenceUiText.CslDisambiguationBudgetExceeded	欲別諸徵引之相混者，所需書寫之次逾{0}。
+ReferenceUiText.CslDocumentTooComplex	徵引體例或其語言檔，其元逾{0}，或層疊逾{1}。
 ReferenceUiText.CslDuplicateItem	書目諸錄中，識號「{0}」重出。
 ReferenceUiText.CslFindingEmptyOutput	「{0}」依此體例為空，以其書志闕也。
 ReferenceUiText.CslFindingLocaleFallback	無徵引語言檔合此語言：{0}。
@@ -3648,14 +3648,14 @@ ReferenceUiText.CslFindingUnsupportedElement	第{1}行：體例之元「{0}」�
 ReferenceUiText.CslFindingUnsupportedValue	第{1}行：體例之設置「{0}」非所容；用常設者。
 ReferenceUiText.CslFindingsOmitted	徵引所見未列者尚有：{0}。
 ReferenceUiText.CslItemsMalformed	書目諸錄非合式之 CSL JSON，或有條無識號。
-ReferenceUiText.CslItemsTooLarge	書目諸錄之大，逾 {0} 碼節。
+ReferenceUiText.CslItemsTooLarge	書目諸錄之大，逾{0}碼節。
 ReferenceUiText.CslLocaleMalformed	徵引語言檔非合式之 CSL 語言檔。
-ReferenceUiText.CslLocaleTooLarge	徵引語言檔之字數，逾 {0}。
-ReferenceUiText.CslRenderBudgetExceeded	此徵引體例，書一徵引或一條，所需步數逾 {0}。
+ReferenceUiText.CslLocaleTooLarge	徵引語言檔之字數，逾{0}。
+ReferenceUiText.CslRenderBudgetExceeded	此徵引體例，書一徵引或一條，所需步數逾{0}。
 ReferenceUiText.CslStyleDependent	此乃依附之徵引體例。宜先置其母體例（{0}），而擇之。
-ReferenceUiText.CslStyleMacroDepth	徵引體例之 macro 自相呼，或層疊逾 {0}。
+ReferenceUiText.CslStyleMacroDepth	徵引體例之 macro 自相呼，或層疊逾{0}。
 ReferenceUiText.CslStyleMalformed	此徵引體例非合式之 CSL 1.0 體例。
-ReferenceUiText.CslStyleTooLarge	徵引體例之字數，逾 {0}。
+ReferenceUiText.CslStyleTooLarge	徵引體例之字數，逾{0}。
 ReferenceUiText.CslStyleUnknownMacro	徵引體例所呼之 macro「{0}」，其中未有界說。
 ReferenceUiText.CslStyleVersion	CSL 版「{0}」非所容；宜擇 CSL 1.0 之體例。
 ReferenceUiText.CslTooManyCites	所引之條逾 {0}，不能一時並書。
@@ -3692,7 +3692,7 @@ ReferenceUiText.SourceCoordinatesImportRevisionPageMarkers	納入校本之葉記
 ReferenceUiText.SourceCoordinatesImportOriginalPageMarkers	納入原本之葉記
 ReferenceUiText.SourceCoordinatesNoCaret	於底文或版式置筆位於篇之文中，而後再開原書葉行。
 ReferenceUiText.SourceCoordinatesOriginalSide	於原本
-ReferencesErrors.BibliographyHeadingInvalid	書徵引書目之標題，字數不可逾 {0}。
+ReferencesErrors.BibliographyHeadingInvalid	書徵引書目之標題，字數不可逾{0}。
 ReferencesErrors.BibliographyHeadingInvalidCharacters	徵引書目之標題，不可有 XHTML 所不許之字。
 ReferencesErrors.ChooseABibliographicRecord	校事書庫之錄，至少擇其一。
 ReferencesErrors.CitationAlreadyLinked	此文先已連於同錄。
@@ -3704,7 +3704,7 @@ ReferencesErrors.InvalidReferenceSystems	引例諸錄，有違式或所不容之
 ReferencesErrors.MalformedReferenceSystems	校事之引例諸錄，於 {0} 處違式。
 ReferencesErrors.ReferenceAnchorChanged	原書葉行所繫之文，與校本不復合。宜再選。
 ReferencesErrors.ReferenceAnchorDraftPending	欲改原書葉行之錨記，宜先施或捨其篇之草稿。
-ReferencesErrors.ReferenceComparisonWitnessCount	所較之本宜各異，其數自一至 {0}。
+ReferencesErrors.ReferenceComparisonWitnessCount	所較之本宜各異，其數自一至{0}。
 ReferencesErrors.ReferenceCorrespondenceExists	此相當先已錄。
 ReferencesErrors.ReferenceCorrespondenceOtherWork	相當者，連一書之諸版本。宜擇同書引例之引處。
 ReferencesErrors.ReferenceCorrespondenceSameScheme	相當者，連二異引例之引處。同一引例之籤文，相等則已同指一文。
@@ -3718,7 +3718,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	此引例，校事中已不存。
 ReferencesErrors.ReferenceSystemsChanged	引例諸錄已改。宜再開而再試。
 ReferencesErrors.SelectExistingCitationText	於一段之內選徵引之文，勿析標記。
 ReferencesErrors.SelectQuotationText	於校本讀次之篇中，選所欲引之文，勿析標記。
-ReferencesErrors.UnsupportedReferenceSystemsVersion	校事之引例諸錄，其格式版為 {0}；此 BookProof 所讀者，版 {1}。宜以較新之 BookProof 開此校事。
+ReferencesErrors.UnsupportedReferenceSystemsVersion	校事之引例諸錄，其格式版為{0}；此 BookProof 所讀者，版{1}。宜以較新之 BookProof 開此校事。
 ReferencesErrors.ReferenceParallelSameWork	互見者，連二異書之文。若為一書之二引例，則宜定其相當。
 ReviewEngineErrors.ReviewBatchIsStale	所許之彙審已改。宜再預覽今之所及。
 ReviewEngineErrors.ReviewBatchNeedsFile	為此彙審選一底文檔。
@@ -3775,8 +3775,8 @@ ReviewText.ChangeOverviewAccessible	異文總覽。{0}
 ReviewText.ChangeOverviewChoose	擇一記號，以尋異文。
 ReviewText.ChangeOverviewEmpty	總覽中無所示之異文。
 ReviewText.ChangeOverviewHelp	上為原本，下為校本。實記為所改之文，虛記為增刪之錨。外框連所選之異文。斜記為已審者。點其軌，則選最近所示之異文。矢鍵依對校之次而移；Home/End 至首末異文；Enter 歸於所選之異文。記密則或相疊；以鍵行之，則所示異文無不至。待施之草稿不計。
-ReviewText.ChangeOverviewPosition	{0} / {1} · {2}
-ReviewText.ChangeOverviewSelection	異文 {0}／{1}：{2}；{3}。\n原本：{4}\n校本：{5}
+ReviewText.ChangeOverviewPosition	{0}／{1} · {2}
+ReviewText.ChangeOverviewSelection	異文{0}／{1}：{2}；{3}。\n原本：{4}\n校本：{5}
 ReviewText.ChangePageSuffix	 · 第{0}葉
 ReviewText.ChangeParagraphDetail	{0} · {1} ¶ {2}
 ReviewText.ChangePendingState	待審
@@ -3837,7 +3837,7 @@ ReviewText.ReviewedProgress	已審：{0}／{1}
 ReviewText.SearchChanges	搜異文…
 ReviewText.SideBySide	並列
 ReviewText.SkippedChangesFilter	已略
-ReviewText.SourceComparisonChangePosition	異文 {0}／{1} · 檔 {2}／{3}
+ReviewText.SourceComparisonChangePosition	異文{0}／{1} · 檔{2}／{3}
 ReviewText.SourceComparisonExplanation	以已定之 XHTML 與 CSS 底文逐行相較，與文之對校各別。檔以徑相配；篇名異者，依讀次而配。行數各屬其本。
 ReviewText.SourceComparisonFileEntry	{0} · 異文：{1}
 ReviewText.SourceComparisonFileLabel	所改之檔
@@ -3847,7 +3847,7 @@ ReviewText.SourceFileAdded	{0}（唯校本有之）
 ReviewText.SourceFilePaired	{0} → {1}
 ReviewText.SourceFileRemoved	{0}（唯原本有之）
 ReviewText.VisibleChangeCount	異文：{0}／{1}{2}
-ReviewText.FindChangeLocation	異文 {0} · {1} · {2}
+ReviewText.FindChangeLocation	異文{0} · {1} · {2}
 ReviewText.Correction	訂正
 ReviewText.AnalyzingChangeTypes	方析已定異文之類…
 ReviewText.ChangeTypesStale	對校已改。宜再開異文之類，而後往。
@@ -3890,12 +3890,12 @@ ReviewText.ChangePdfVerificationDetails	已手驗於 PDF 第{0}葉 · {1:yyyy-MM
 ReviewText.ChangePdfVerificationStale	前之 PDF 驗，於此異文與其前後文已舊。宜覆影本而再驗。
 ReviewText.ChangeSourceAnchor	{0}：{1}
 ReviewText.CommittedChangeDraftsExcluded	已定之對校 · 校本草稿未尋其處
-ReviewText.CommittedChangeHeader	異文 {0} · {1} · 已定
+ReviewText.CommittedChangeHeader	異文{0} · {1} · 已定
 ReviewText.AcceptKeepsTheRevision	存校本之文，而記異文為已審；兩本皆無所鈔。
 ReviewText.ApplyNext	施而之次
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	書訂正之文於校本，而選次異文（訂正 → 校本）；原本終不改。
 ReviewText.ChangeIndexTotal	{0}／{1}
-ReviewText.ChangeOf	異文 {0}／{1} · {2} · {3} · {4}
+ReviewText.ChangeOf	異文{0}／{1} · {2} · {3} · {4}
 ReviewText.MarkPending	記為待審
 ReviewText.MarkReviewed	記為已審
 ReviewText.MergeCommandWithDirection	{0}：{1}
@@ -3921,18 +3921,18 @@ ReviewText.ChangesLocalProcessing	異文：{0} · 就機而行
 ReviewText.TheSelectedChangeNoLongerHasAUniqueOriginal	所選異文，於原本已無獨一之錨。宜選今之異文。
 ReviewText.SyncAutomaticNavigation	於所選之一本行止，餘本自隨。
 ReviewText.SyncIndependentPositions	未「即偕行」，則其位各自獨立。
-ReviewText.Sync2	{0} 偕行 · {1}
+ReviewText.Sync2	{0}偕行 · {1}
 ReviewText.SyncGroupExcludedPanesRemainIndependent	偕行之組：{0} · 不與之幅仍獨行
 ReviewText.SmoothSyncOn	偕行諸幅，徐移至先導幅之文。
 ReviewText.SmoothSyncOff	偕行諸幅，立示先導幅之文。
-ReviewText.StatusReviewedOfTotal	已審：{0} / {1}
+ReviewText.StatusReviewedOfTotal	已審：{0}／{1}
 ReviewText.ChooseComparisonReviewReportDestination	為對校審閱報單擇一 .json 去處。
 ReviewText.TheComparisonReviewReportMustUseADifferentPath	對校審閱報單之徑，必異於所納之原本、校本、PDF 與校事。
 ReviewText.ReviewReportComparisonChanged	方擇去處，對校已改；宜再輸出審閱報單。
 ReviewText.ReviewReportExported	審閱報單已輸出。異文：{0}（未決：{1}，已審：{2}，已略：{3}，已復：{4}）。
 ReviewText.SourceFilesDiffer	底文檔之異者：{0}。
 ReviewText.TheSourcesAreIdentical	XHTML 與 CSS 底文全同。
-ReviewText.Change1Of24OCRCorrection	異文 1／24 · OCR 訂正
+ReviewText.Change1Of24OCRCorrection	異文1／24 · OCR 訂正
 ReviewText.SwapTextPanes	易文幅之位
 ReviewText.ApplyCorrectionAndNext	施訂正而之次
 ReviewText.CompareFootnotesAndEndnotes	較葉下注與卷末注
@@ -3965,9 +3965,9 @@ ReviewText.RibbonMarkUnresolved	記為未決
 ReviewText.RibbonSelectedChanges	所選異文
 ReviewText.RibbonReviewSelectedChanges	審所選異文
 ReviewText.RibbonComparisonReviewReport	對校審閱報單
-ReviewText.ChangeSkipped	已略異文 {0}；仍未審，兩書皆未改。
+ReviewText.ChangeSkipped	已略異文{0}；仍未審，兩書皆未改。
 ReviewText.ChangeAlreadyUnresolved	所選異文無決可去。
-ReviewText.ChangeMarkedUnresolved	異文 {0} 復為未決；書中所修皆存。
+ReviewText.ChangeMarkedUnresolved	異文{0}復為未決；書中所修皆存。
 ReviewText.ReviewBatchSelectChanges	於異文之列選其一或數條；按 Ctrl 或 Shift 則益所選。
 ReviewText.CompareBothBooksBeforeExportingTheReviewReport	先開兩書，待對校畢，而後輸出審閱報單。
 ReviewText.UniformTypography	齊一排印
@@ -3975,16 +3975,16 @@ ReviewText.UniformTypographyRequiresCompare	開對校書案，乃可於兩版式
 RibbonContractsErrors.ChooseWorkspaceDestination	為書案擇一 .bpworkspace 檔。
 RibbonContractsErrors.NumberedWorkspaceName	{0}（{1}）
 RibbonContractsErrors.TheWorkspaceFileCannotBeRead	書案檔不可讀。
-RibbonContractsErrors.TheWorkspaceFileIsTooLarge	書案檔之字數，逾 {0}。
+RibbonContractsErrors.TheWorkspaceFileIsTooLarge	書案檔之字數，逾{0}。
 RibbonContractsErrors.TheWorkspaceFileMustUseADifferentPath	書案檔之徑，必異於所開諸本。
-RibbonContractsErrors.TooManyCustomWorkspaces	自定書案，所存不可逾 {0}。
-RibbonContractsErrors.UnsupportedWorkspaceVersion	版 {0} 之書案檔，所不容。
+RibbonContractsErrors.TooManyCustomWorkspaces	自定書案，所存不可逾{0}。
+RibbonContractsErrors.UnsupportedWorkspaceVersion	版{0}之書案檔，所不容。
 RibbonContractsErrors.WorkspaceDuplicateEntry	書案中 {0} 之名重出。
 RibbonContractsErrors.WorkspaceEntryIsInvalid	書案之條「{0}」違式。
 RibbonContractsErrors.WorkspaceHasNoTabs	書案不示一令帶籤。
 RibbonContractsErrors.WorkspaceInitialTabNotOffered	書案以籤「{0}」始開，而未示之。
 RibbonContractsErrors.WorkspaceLayoutDoesNotFit	書案之布置，不合其業之類。
-RibbonContractsErrors.WorkspaceNameIsInvalid	書案、令帶籤與組，皆必有名，字數不可逾 {0}。
+RibbonContractsErrors.WorkspaceNameIsInvalid	書案、令帶籤與組，皆必有名，字數不可逾{0}。
 RibbonText.ApplyDrafts	施草稿
 RibbonText.CleanHTML	潔 HTML
 RibbonText.Continuous	連綿
@@ -4067,9 +4067,9 @@ RibbonText.RibbonTableProperties	表性
 RibbonText.RibbonReplaceImage	易圖
 RibbonText.RibbonAltText	代文
 RibbonText.RibbonLayout	布置
-RibbonText.RibbonGoToReference	往所引
+RibbonText.RibbonGoToReference	往注之引處
 RibbonText.RibbonRenumber	重編號
-RibbonText.RibbonEditReference	修引
+RibbonText.RibbonEditReference	修注之引
 RibbonText.RibbonEditLink	修鉤連
 RibbonText.RibbonOpenTarget	開所指
 RibbonText.RibbonApplyDraft	施草稿
@@ -4291,7 +4291,7 @@ ShellText.LocalProcessing	就機而行
 ShellText.MoveFloatOrHidePanel	移、浮或隱屏
 ShellText.NoSelectedChange	未選異文。
 ShellText.Options	擇項 ▾
-ShellText.PanelOptionsFor	{0} 屏之擇項
+ShellText.PanelOptionsFor	{0}屏之擇項
 ShellText.ParagraphFormattingValuesHelp	所選之文，依撰者 CSS 所算之值，未計讀時字體與縮放之掩。「雜」者，所選諸段之值不同也。
 ShellText.PinPanel	釘屏
 ShellText.PrintSettingsTab	印
@@ -4401,10 +4401,10 @@ ShellText.WorkspaceImported	書案 {0} 已自 {1} 納入。可於書案之擇開
 ShellText.WorkspaceImportedUnresolved	書案 {0} 已納入。令之此處未詳者：{1}，仍存其界說中而未決：{2}。
 ShellText.WorkspaceKept	書案 {0} 已存而開。草稿、歷錄與讀處皆未改。
 ShellText.WorkspaceMigrated	{1} 中已存之布置，已納入為書案 {0}。
-ShellText.WorkspaceOpened	{0} 書案已開。草稿、歷錄與讀處皆未改。
+ShellText.WorkspaceOpened	{0}書案已開。草稿、歷錄與讀處皆未改。
 ShellText.Float	浮
 ShellText.Hide	隱
-ShellText.Panel	{0} 屏 · {1}
+ShellText.Panel	{0}屏 · {1}
 ShellText.PanelOptions	屏之擇項
 ShellText.Pin	釘
 ShellText.Show	示
@@ -4461,8 +4461,8 @@ ShellText.BookProofProject	BookProof 校事
 ShellText.NoRecentFiles	無近用者
 ShellText.RecentFiles	近用之檔
 ShellText.RecentProjects	近用之校事
-ShellText.ToolPanelAction	{0} {1} 屏
-ShellText.CommittedHistoryRetentionHelp	 所存已定之歷錄：存照 {0}，{1} MiB；已去之舊存照：{2}。至少存其一，雖過大亦存。
+ShellText.ToolPanelAction	{0} {1}屏
+ShellText.CommittedHistoryRetentionHelp	 所存已定之歷錄：存照：{0}，{1} MiB；已去之舊存照：{2}。至少存其一，雖過大亦存。
 ShellText.RedoCommittedHistoryHelp	再施書中最近已定之改。
 ShellText.RedoDocumentDraftEdit	再施篇之草稿所修
 ShellText.RedoDraftHistoryHelp	再施今書件之草稿所修 · 底文與版式共一歷錄。
@@ -4473,7 +4473,7 @@ ShellText.UndoDocumentDraftEdit	撤篇之草稿所修
 ShellText.UndoDraftHistoryHelp	撤今書件之草稿所修 · 底文與版式共一歷錄。
 ShellText.UndoRevisionTransaction	撤校本已定之改
 ShellText.CompatibilityCopy	相容副本
-ShellText.CompatibilitySaveHelp	以他名存相容之副本。原校事之設置有護，不得覆書。
+ShellText.CompatibilitySaveHelp	以他名存相容副本。原校事之設置有護，不得覆書。
 ShellText.EpubExportHelp	施合式之草稿，核驗之，而輸出已審之 EPUB 副本。非存校事也。
 ShellText.ExportingEPUB	方輸出…
 ShellText.FileWriteRetryHelp	前試不成：{0} 備則再試。
@@ -4549,10 +4549,10 @@ ShellText.ThreeWayPDFComparison	三方 PDF 對校
 ShellText.TwoWayComparison	兩方對校
 ShellText.UndoActiveDraftOrCommittedTransaction	撤今草稿或已定之改
 ShellText.ValidationPanel	核驗屏
-ShellText.DefaultLayoutRestoredSavedSlotsRetained	{0} 常設布置已復 · 已存者仍存
+ShellText.DefaultLayoutRestoredSavedSlotsRetained	{0}常設布置已復 · 已存者仍存
 ShellText.DefaultLayoutSuffix	 常設
-ShellText.LayoutLoadedDraftsAndReadingPositionsRetained	{0}{1} 布置已載 · 草稿與讀處仍存
-ShellText.LayoutStoredInThisProjectSaveProjectToPersist	{0} 布置已存於此校事 · 存校事乃能久存
+ShellText.LayoutLoadedDraftsAndReadingPositionsRetained	{0}{1}布置已載 · 草稿與讀處仍存
+ShellText.LayoutStoredInThisProjectSaveProjectToPersist	{0}布置已存於此校事 · 存校事乃能久存
 ShellText.NamedLayoutLoaded	布置「{0}」已載；草稿與讀處仍存
 ShellText.SavedLayoutSuffix	 已存
 ShellText.LayoutCouldNotBeStored	諸布置不能書於所好；一無所改
@@ -4590,9 +4590,9 @@ ShellText.Undid	已撤
 ShellText.CollapseRibbon	收令帶
 ShellText.CommandWithShortcut	{0}（{1}）
 ShellText.ExpandRibbon	展令帶
-ShellText.CommandFailedMessage	{0} 不能畢：{1}
-ShellText.UnexpectedCommandFailureWithReport	有不虞之誤，中斷 {0}。診誤報單已存於 {1}。
-ShellText.UnexpectedCommandFailureWithoutReport	有不虞之誤，中斷 {0}。診誤報單不能存。
+ShellText.CommandFailedMessage	{0}不能畢：{1}
+ShellText.UnexpectedCommandFailureWithReport	有不虞之誤，中斷{0}。診誤報單已存於 {1}。
+ShellText.UnexpectedCommandFailureWithoutReport	有不虞之誤，中斷{0}。診誤報單不能存。
 ShellText.RibbonResetLayout	布置歸初
 ShellText.ManageLayoutsCommand	理布置…
 ShellText.ManageWorkspacesCommand	理書案…
@@ -4795,7 +4795,7 @@ SourceEditingText.CollectingLocalXHTMLSuggestions	方集本書 XHTML 之建議�
 SourceEditingText.LanguageDocumentTarget	今 HTML 篇
 SourceEditingText.LanguageEditCanceled	修語言已罷。
 SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	語言之所指已改；宜選今之所指而再試。
-SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	今草稿中，{0} 之語言已更新 · 撤則復
+SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	今草稿中，{0}之語言已更新 · 撤則復
 SourceEditingText.LocalSuggestionsEnterTabInsertsEscapeCancels	{0} · 本書之建議：{1}{2} · Enter/Tab 插入，Escape 罷
 SourceEditingText.NoCleanupChangesSelected	未選清理之改
 SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	底文此處，無 XHTML 可補全者
@@ -4849,7 +4849,7 @@ SourceEditingText.TheTargetSourceHasAnInvalidDraftFixIt	所指之底文有違式
 SourceEditingText.SourceOrTargetChangedReferenceNavigationWasNotApplied	底文或所指已改；未往其所引。
 SourceEditingText.LocalReferenceOpened	{0} · {1}{2} · 本書內之引已開
 SourceEditingText.SelectSourceRangeFirst	先選所欲變之底文起訖。
-SourceEditingText.SourceFormattingLongLines	整格式之後，行猶長於 {1} 字者：{0}。
+SourceEditingText.SourceFormattingLongLines	整格式之後，行猶長於{1}字者：{0}。
 SourceEditingText.SourceLineFormattingChange	整底文行界之格式。
 SourceEditingText.AttributesChanged	諸屬已改，凡引所更識號者亦隨之。撤則復。
 SourceEditingText.AttributesContextChanged	諸屬未施，而所選已改。
@@ -4909,7 +4909,7 @@ SourceModelErrors.InlineFormattingChange	啟止行內格式
 SourceModelErrors.InlineFormattingRequiresBodyText	選所容之 XHTML 正文，勿析標記。
 SourceModelErrors.InlineFormattingSplitsAnEntity	所選析 XML 之代符。宜選其全字。
 SourceModelErrors.InvalidLanguageTag	書合式之 BCP 47 語言標記，如 sr-Latn、sr-Cyrl 或 en-GB。語言設置欲空，則用「承」或「未詳」。
-SourceModelErrors.LanguageTagLengthLimit	語言標記之字數，不可逾 {0}。
+SourceModelErrors.LanguageTagLengthLimit	語言標記之字數，不可逾{0}。
 SourceModelErrors.OptimizationNormalizeClasses	齊所生格式之類
 SourceModelErrors.RemoveClosingTag	除閉標記
 SourceModelErrors.RemoveOpeningTag	除開標記
@@ -4950,14 +4950,14 @@ StyleEngineErrors.QuoteStyle	引文
 StyleEngineErrors.SelectAnXHTMLParagraph	選一 XHTML 段。
 StyleEngineErrors.SelectDirectFormattingProperties	所容直施格式之性而有值者，至少選其一。
 StyleEngineErrors.StyleNameAlreadyUsed	他體式已名 {0}。
-StyleEngineErrors.StyleNameAndIdLimits	體式必有名，字數不可逾 {0}，且必有不易之識號。
+StyleEngineErrors.StyleNameAndIdLimits	體式必有名，字數不可逾{0}，且必有不易之識號。
 StyleEngineErrors.StyleUpdateAppearanceUnavailable	清理本處之掩，其外觀果同與否，所容之 CSS 不能定。一無所定。
 StyleEngineErrors.StyleUpdateTargetChanged	方備更新，所選之文或具名體式已改。宜再預覽今之所選。
 StyleEngineErrors.SubtitleStyle	副題
 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts	方施體式，篇已改。草稿仍存；宜選其段而再試。
 StyleEngineErrors.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle	所生之具名式表，為體式編窗以外者所改；宜存之而審於底文，而後修體式：{0}
 StyleEngineErrors.TheNamedStyleNoLongerExists	此具名體式已不存。
-StyleEngineErrors.TheNamedStylesCatalogIsDamaged	具名體式之冊殘損：{0}
+StyleEngineErrors.TheNamedStylesCatalogIsDamaged	具名體式總錄殘損：{0}
 StyleEngineErrors.TheParagraphSelectionIsStaleSelectItAgain	所選之段已舊；宜再選。
 StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied	字之格式未施，而其文已改。宜再選。
 StyleEngineErrors.UnsupportedParagraphStyleTag	段之體式標記，非所容。
@@ -5093,16 +5093,16 @@ UiText.ShowDocumentPages	依書自有之葉記，分書為印本之葉；書無�
 UiText.ShowTheOptionalRuler	示可有可無之尺
 UiText.SourceAnalysisUnavailableSuffix	 · 摺疊與相偶不可用
 UiText.SourceColumnsBalanced	諸本之欄已均
-UiText.SourceFoldingLimitSuffix	 · 塊數以 {0} 為限
+UiText.SourceFoldingLimitSuffix	 · 塊數以{0}為限
 UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged	底文摺疊已更新 · 書之文與草稿歷錄未改{0}
 UiText.SourcePosition	{0} · {1} · 底文 {2}:{3}
-UiText.SourceRegionLimitHelp	\n摺塊與標記括號之偶，入索者以 {0} 為限。
+UiText.SourceRegionLimitHelp	\n摺塊與標記括號之偶，入索者以{0}為限。
 UiText.SourceRegionLimitSuffix	 · 摺疊與標色之塊數已及其限
 UiText.SourceSelectedLanguageMenu	所選元之語言…
 UiText.StartOpenBook	開 EPUB 以始
 UiText.TheBookProofMarkHasNoVectorPath	BookProof 之徽無線形之徑。
-UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof 之徽，必用其定制之 24 格圖框。
-UiText.TheSerbianInterfaceCatalogIsMissing	此版闕塞爾維亞語之器面文錄。
+UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof 之徽，必用其定制之24格圖框。
+UiText.TheSerbianInterfaceCatalogIsMissing	此版闕塞爾維亞語之器面總錄。
 UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\n此篇有未施之草稿。存校事則所開諸草稿皆在焉。捨則唯及此草稿。閉之，終不除 EPUB 中之書件。
 UiText.ThisFindingDescribesCommittedContentItsSourceHasA	此所見述已定之文；其底文有待施之草稿。宜施或捨其草稿而行核驗，或用今底文文法之所見。
 UiText.UnhandledNonExceptionObject	未理之物，非 Exception：{0}
@@ -5141,7 +5141,7 @@ UiText.RibbonProblemCategory	門類
 UiText.ValidationFamilyCount	{0} {1}
 UiText.ValidationFamilyCountsName	核驗所見，依門類：{0}
 UiText.ListProblemsOfEveryCategory	列諸門類之核驗諸疵
-UiText.ListOnlyValidationCategory	唯列 {0} 之核驗諸疵
+UiText.ListOnlyValidationCategory	唯列{0}之核驗諸疵
 UiText.ValidationCanceled	核驗已罷 · 最近已畢之所得仍存
 UiText.RibbonDraftCount	草稿（{0}）
 UiText.WindowMinimize	縮窗至微
@@ -5195,7 +5195,7 @@ UiText.PrintGroupText	文
 UiText.PrintGroupHeuristics	推擬
 UiText.PrintGroupStructure	結構
 UiText.PrintGroupTransform	變
-UiText.PrintGroupReview	審
+UiText.PrintGroupReview	審閱
 UiText.PrintGroupCover	書衣
 UiText.PrintGroupContents	目錄與通檢
 UiText.PrintGroupRunning	眉題腳題
@@ -5218,14 +5218,14 @@ UiText.RefreshCitationsTitle	重讀徵引與徵引書目
 UiText.SourceCoordinatesTitle	原書葉行
 UiText.ZoteroConnectionTitle	Zotero 之連
 UiText.ZoteroWebConnectionTitle	Zotero 網上 API 之連
-UiText.AnInterfaceCatalogIsMissing	器面文錄 {0} 於 {1} 無文
+UiText.AnInterfaceCatalogIsMissing	器面總錄 {0} 於 {1} 無文
 ValidationErrors.Epub2RequiresNcxManifestItem	EPUB 2 之讀次（spine），必指清冊中 NCX 之件。
 ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2 之 NCX，必有導覽之圖，其條至少一。
 ValidationErrors.Epub2UnsupportedContent	此諸 XHTML 元，EPUB 2 所不容：{0}。
 ValidationErrors.Epub3RequiresNavigationItem	EPUB 3 清冊中有 nav 之性者，必一而止。
 ValidationErrors.Epub3RequiresNavigationToc	EPUB 3 之導覽篇，必有 toc 之導覽元。
 ValidationErrors.EpubRulesetPackageMissing	此諸 EPUB 條例，必有合式之 OPF 總檔。
-ValidationErrors.EpubRulesetVersionMismatch	所選條例，必用總檔版 {0}。今所見者 {1}。
+ValidationErrors.EpubRulesetVersionMismatch	所選條例，必用總檔版{0}。今所見者{1}。
 ValidationErrors.InspectionCssImportHelp	所納入之式表，宜別審之；其內所引書件，不取。
 ValidationErrors.InspectionExternalCssResourceHelp	有 CSS 之 URL 指書外。
 ValidationErrors.InspectionGeneratedCssHelp	{0}：content 與 counter 諸則，宜於字面之異以外別察之。
@@ -5239,7 +5239,7 @@ ValidationErrors.InspectionMissingPageLabelHelp	宜增 aria-label 或 title 於�
 ValidationErrors.InspectionNoteContext	原本之注\n{0}\n\n校本之注\n{1}
 ValidationErrors.InspectionPackageMetadataLocation	總檔書志
 ValidationErrors.InspectionPageContextHelp	{0} · 宜驗葉記之位
-ValidationErrors.InspectionRepeatedPageLabelHelp	{0}：葉記 {1}。以篇與識號別之。
+ValidationErrors.InspectionRepeatedPageLabelHelp	{0}：葉記：{1}。以篇與識號別之。
 ValidationErrors.InspectionRuleBrokenFootnoteReference	注號斷連
 ValidationErrors.InspectionRuleBrokenInternalLink	書內斷連
 ValidationErrors.InspectionRuleCssHidesContent	CSS 隱其文
@@ -5306,7 +5306,7 @@ WorkspaceModelErrors.SelectTypographyCorrections	先明選訂正，至少其一�
 WorkspaceModelErrors.TypographyLanguageRequired	欲訂引號、不斷之詞或 OCR，宜擇合式之語言標記。
 ZoteroDesktopErrors.CredentialStoreRefused	本機祕藏拒其所求，或行之不成。
 ZoteroDesktopErrors.CredentialStoreTimedOut	本機祕藏未及時而應。
-ZoteroErrors.CredentialIdentityInvalid	祕鑰之名，以 ASCII 字母、數字、連號、底線或句點為之，字數自 1 至 64。
+ZoteroErrors.CredentialIdentityInvalid	祕鑰之名，以 ASCII 字母、數字、連號、底線或句點為之，字數自1至64。
 ZoteroErrors.CredentialStoreUnavailable	此機無安穩之祕藏，故其祕未存。
 ZoteroErrors.ReferenceProviderInvalidResponse	書庫之應，其式 BookProof 不能讀。
 ZoteroErrors.ReferenceProviderLoopbackOnly	桌上版書庫，唯自此機讀之。
@@ -5330,7 +5330,7 @@ ZoteroUiText.ZoteroEnableInstructions	於 Zotero 開 Settings，擇 Advanced，�
 ZoteroUiText.ZoteroStatusUnsupported	此版 Zotero 之應，BookProof 不能讀。
 ZoteroUiText.ZoteroUpdateInstructions	先更新 Zotero 或 BookProof，而後再察。
 ZoteroUiText.ZoteroStatusInvalid	Zotero 所聽之處，有他物應之。
-ZoteroUiText.ZoteroPortInstructions	先閉用 23119 口之器，或再啟 Zotero，而後再察。
+ZoteroUiText.ZoteroPortInstructions	先閉用23119口之器，或再啟 Zotero，而後再察。
 ZoteroUiText.ZoteroReadOnlyNote	BookProof 唯讀此機之 Zotero，終不改其書庫。雖斷之，校事中已有之錄與徵引皆存。
 ZoteroUiText.ZoteroConnected	Zotero 已連。
 ZoteroUiText.ZoteroDisconnected	Zotero 已斷；已存之徵引未改。

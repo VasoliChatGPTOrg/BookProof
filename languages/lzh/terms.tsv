@@ -258,13 +258,40 @@ Subscript	下小字
 Bold	粗體
 Italic	斜體
 Underline	下線
+Punctuation	標點
+Package	總檔
+Built-in	內具
+Bundled	內具
+Catalog	總錄
+Session	所開者
+Compatibility copy	相容副本
+Font family	字族
+Generic family	通用字族
+Page label	葉籤文
+Print layout	排布
+Tags	標記
+Heuristics	推擬
+Calibration	校準
+Preset	成式
+Raw source	底文原字
+Interface	器面
+Desktop application	桌上版
+Editor (pane)	編窗
+Format painter	摹格式
+Special character	殊符
+Control character	制符
+Line spacing	行距
+Justify	兩端對齊
+Replacement list	易文之列
+Ignore	略 (a finding); 不計 (whitespace, soft hyphens in a comparison)
 ! Register	文言。用之、其、者、也、而、於、以、所、未、勿、無、皆、則、若；勿用的、了、是、在、沒有、這、們、把、被、請、您、和、跟、從…到。「與」 joins nouns, 「若…則」 makes conditions, 「故」 gives the reason
 ! Commands and buttons	The bare verb, one or two characters, object after it: 存, 開檔, 增篇, 除其式表. Never 請
 ! Address	No pronoun for the reader. What to do is a bare verb or 宜, 可, 當; a prohibition is 勿; 「先…而後…」 for an order of steps
 ! Quotation marks	「…」, inside them 『…』. File names, code, ids without marks where English has none
 ! Punctuation	Full width ，。；：、？（）; a sentence ends with 。, a caption has none. Ellipsis is the single … of English. The separator · with its spaces, →, — and | stay as in English
-! Spaces	One space between a Han character and a Latin word or number: 開 EPUB 檔; none beside full-width punctuation. A placeholder of text or number inside a sentence has no space unless English symbols surround it
-! Numbers	Noun, colon, number: 草稿：{0}. In a position 第{0}行, 第{0}葉. A column of a text line is 字: 第{0}行第{1}字; caption 字位. No measure word depends on the number
+! 凡	Only before a verb or a clause (凡指之之鉤連) or for a total (凡{1}葉); a plain "every" before a noun is 諸 or 不拘
+! Spaces	One space between a Han character and a Latin word: 開 EPUB 檔; none beside full-width punctuation. No space between a Han character and a number: 第{0}葉, 逾{0}字, 自0至{1}, 異文{0}; but a number with a Latin unit or in a Latin name keeps the space: 逾 64 MiB 之限, EPUB 3 之書. A placeholder that holds a name, title, path, value or text from the book has one space on the side of a Han character: 已更 {0} 之名. A placeholder that the program fills with its own Han word (side, view, panel, workspace, setting, command) has none: {0}書案, {0}歸初
+! Numbers	Noun, colon, number: 草稿：{0}, also in a series: 兩可：{1}，不全：{2}. In a position 第{0}行, 第{0}葉. "x of y": {0}／{1}; for a page 第{0}葉，凡{1}葉. A column of a text line is 字: 第{0}行第{1}字; caption 字位. No measure word depends on the number
 ! Foreign words	EPUB, HTML, XHTML, CSS, XML, PDF, JSON, URL, Unicode stay as they are, followed directly by the Han noun: EPUB 書, CSS 之性
 ! Not done / done	未 before the verb for what has not happened, 已 for what has: 未存, 已采, 未施. Failure: 不能…, 不得…, 弗克 not used
 ! State on / off	On 啟, Off 止; to turn on or off 啟止

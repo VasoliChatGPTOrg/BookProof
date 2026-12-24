@@ -23,7 +23,7 @@ AutomationText.HtmlRuleOperation	Operasi
 AutomationText.HtmlRuleOperationExample	h2 · wrap in div · unwrap · remove · set class=note · unset class
 AutomationText.HtmlRuleSelector	Selektor utawa XPath
 AutomationText.HtmlRulesDryRunSummary	Owahan sing diusulake: {0}. Elemen sing dipilih: {1}. Dokumen sing diowahi: {2}. Owahan sing bakal ngrusak link: {3}.
-AutomationText.HtmlRulesHelp	Aturan dilakokake miturut urutan ing daptar. Saben aturan milih elemen ing body dokumen konten Revisi, nganggo selektor CSS utawa ekspresi XPath sing diwiwiti nganggo garis miring (jeneng elemen nganggo ater-ater h:), banjur ngganti jenenge, mbungkus, mbukak bungkuse, nyopot, utawa ngowahi siji atribute. Selektor maca dokumen kaya kahanane sadurunge ana aturan sing dilakokake. Skrip, panangan prastawa, konten sing ditempelake lan referensi adoh ditolak, lan owahan sing bakal ngrusak link ora bisa ditampa. Uji coba ora ngowahi apa-apa; Trapake nulis owahan sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
+AutomationText.HtmlRulesHelp	Aturan dilakokake miturut urutan ing daptar. Saben aturan milih elemen ing body dokumen konten Revisi, nganggo selektor CSS utawa ekspresi XPath sing diwiwiti nganggo garis miring (jeneng elemen nganggo ater-ater h:), banjur ngganti jenenge, mbungkus, mbukak bungkuse, nyopot, utawa ngowahi salah siji atribute. Selektor maca dokumen kaya kahanane sadurunge ana aturan sing dilakokake. Skrip, panangan prastawa, konten sing ditempelake lan referensi jarak adoh ditolak, lan owahan sing bakal ngrusak link ora bisa ditampa. Uji coba ora ngowahi apa-apa; Trapake nulis owahan sing ditampa minangka sawijining langkah sing bisa diwurungake. Asli ora tau diowahi.
 AutomationText.HtmlTagsRemoved	(dicopot)
 AutomationText.MoveDestinationSelector	Tujuan
 AutomationText.MoveElementsHelp	Pindhah elemen sing dipilih dening selektor sumber menyang sadurunge, sawise utawa ing njero siji elemen sing dipilih dening selektor tujuan ing dokumen sing padha. Selektor CSS utawa ekspresi XPath sing diwiwiti nganggo / utawa ( bisa ditampa. Uji coba ora ngowahi apa-apa; id melu pindhah bareng elemene, mula link tetep lumaku.
@@ -64,11 +64,11 @@ AutomationText.TransformCompareSource	Sumber kaya sing ditulis
 AutomationText.TransformDryRun	Uji coba
 AutomationText.TransformDryRunNote	{0} {1}
 AutomationText.TransformDryRunRefused	Uji coba ditolak: {0}
-AutomationText.TransformDryRunRequired	Lakokake uji coba kanggo ndhaptar owahan sing bakal digawe dening aturan. Ora ana sing owah nganti owahan ditrapake.
+AutomationText.TransformDryRunRequired	Lakokake uji coba kanggo ndaptar owahan sing bakal digawe dening aturan. Ora ana sing owah nganti owahan ditrapake.
 AutomationText.TransformDryRunRunning	Nglakokake aturan ing salinan Revisi…
 AutomationText.TransformDryRunSelectedOnly	Mung “{0}” sing dilakokake; Trapake mung nulis owahan sing ditampa saka aturan iku.
 AutomationText.TransformDryRunSelectedRule	Uji coba aturan sing dipilih
-AutomationText.TransformDryRunStale	Aturan owah sawise uji coba. Lakokake maneh kanggo ndhaptar owahan saka aturan iki.
+AutomationText.TransformDryRunStale	Aturan owah sawise uji coba. Lakokake maneh kanggo ndaptar owahan saka aturan iki.
 AutomationText.TransformDryRunSummary	Owahan sing diusulake: {0}. Sing cocok: {1}. Dokumen sing diowahi: {2}. Cocok kosong sing dilewati: {3}.
 AutomationText.TransformLineBreakMarker	↵
 AutomationText.TransformReject	Tolak
@@ -80,7 +80,7 @@ AutomationText.TransformRuleEnabled	Aturan aktif
 AutomationText.TransformRuleKind	Cocok
 AutomationText.TransformRuleList	Aturan
 AutomationText.TransformRuleLiteral	Teks harfiah
-AutomationText.TransformRuleMatchCase	Cocogake gedhe-cilik aksara
+AutomationText.TransformRuleMatchCase	Cocogake gedhe-cilik
 AutomationText.TransformRuleMoveDown	Pindhah mudhun
 AutomationText.TransformRuleMoveUp	Pindhah munggah
 AutomationText.TransformRuleName	Jeneng
@@ -135,9 +135,9 @@ AutomationText.PreparationDocumentNoteRow	{0} · {1}
 AutomationText.PreparationNoteRow	{0}: “{1}” · {2}
 AutomationText.PreparationNotes	Ditinggal kaya sing ditulis
 AutomationText.PreparationPreview	Pratinjau
-AutomationText.PreparationPreviewRequired	Gawe pratinjau kanggo ndhaptar owahan. Ora ana sing owah nganti owahan sing ditampa ditrapake.
+AutomationText.PreparationPreviewRequired	Gawe pratinjau kanggo ndaptar owahan. Ora ana sing owah nganti owahan sing ditampa ditrapake.
 AutomationText.PreparationPreviewRunning	Maca salinan Revisi…
-AutomationText.PreparationPreviewStale	Opsi owah sawise pratinjau. Gawe pratinjau maneh kanggo ndhaptar owahan saka opsi iki.
+AutomationText.PreparationPreviewStale	Opsi owah sawise pratinjau. Gawe pratinjau maneh kanggo ndaptar owahan saka opsi iki.
 AutomationText.PreparationSummary	Owahan sing diusulake: {0}. Dokumen sing diowahi: {1}. Panggonan sing ditinggal kaya sing ditulis: {2}.
 AutomationText.StructureApply	Simpen setelan
 AutomationText.StructureBreakNone	tanpa pamedhot
@@ -149,14 +149,14 @@ AutomationText.StructureMatchNote	Cocok {0}: {1} ing {2}, baris {3}, kolom {4}, 
 AutomationText.StructureMatchRow	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 AutomationText.StructurePreviewRequired	Gawe pratinjau setelan kanggo ndeleng apa sing cocok. Pratinjau ora ngowahi apa-apa.
 AutomationText.StructurePreviewStale	Setelan owah sawise pratinjau. Gawe pratinjau maneh kanggo ndeleng apa sing cocok karo setelan iki.
-AutomationText.StructureReviewHelp	Nampilake pratinjau panggonan asil cetak nemokake wiwitan bab, pamedhot kaca, wiwitan wacan, gambar pisanan lan entri daptar isi ing saben dokumen spine saka Revisi. Pratinjau maca salinan Revisi lan draf sing valid, banjur ndhaptar saben sing cocok bareng dokumen, baris, kolom lan elemene. Ora ana sing owah ing buku: Simpen setelan nyimpen setelan iki ing profil cetak minangka sawijining langkah sing bisa dibalekake nganggo Wurungake ing Inspektur. Asli ora tau diowahi.
+AutomationText.StructureReviewHelp	Nampilake pratinjau panggonan asil cetak nemokake wiwitan bab, pamedhot kaca, wiwitan wacan, gambar pisanan lan entri daptar isi ing saben dokumen spine saka Revisi. Pratinjau maca salinan Revisi lan draf sing valid, banjur ndaptar saben sing cocok bareng dokumen, baris, kolom lan elemene. Ora ana sing owah ing buku: Simpen setelan nyimpen setelan iki ing profil cetak minangka sawijining langkah sing bisa dibalekake nganggo Wurungake ing Inspektur. Asli ora tau diowahi.
 AutomationText.StructureReviewTitle	Deteksi struktur
 AutomationText.StructureRoleChapter	Wiwitan bab ({0})
 AutomationText.StructureRoleLevel	Tingkat daptar isi {0}
 AutomationText.StructureRolePageBreak	Aturan pamedhot ({0})
 AutomationText.StructureRoleRemovedImage	Gambar pisanan, ora melu dicetak: {0}
 AutomationText.StructureRoleStart	Wacan diwiwiti ing kene
-AutomationText.StructureRuleAbove	aturan ing ndhuwur, {0}
+AutomationText.StructureRuleAbove	garis ing ndhuwur, {0}
 AutomationText.StructureSummary	Wiwitan bab: {0}. Pamedhot kaca: {1}. Entri daptar isi miturut tingkat: {2}. Dokumen sing ora diwaca: {3}.
 AutomationText.StructureUnreadable	Dokumen sing ora diwaca
 AutomationText.AutomationAddCssStage	Tambah tahap CSS
@@ -254,15 +254,15 @@ BlockEditingErrors.SelectABodyElementToEditItsAttributes	Selehake kursor ing ele
 BlockEditingErrors.SelectAdjacentParagraphsOrListItems	Pilih paragraf sing jejer utawa item ing siji daptar XHTML.
 BlockEditingErrors.SelectListItemsToChangeNesting	Pilih item daptar kanggo nambah utawa ngurangi inden.
 BlockEditingErrors.SelectSourceContentToWrapFirst	Pilih isi sumber sing arep dibungkus dhisik.
-BlockEditingErrors.TheAttributeIsListedTwice	{0} ana kaping pindho ing daptar.
+BlockEditingErrors.TheAttributeIsListedTwice	{0} ditulis kaping pindho.
 BlockEditingErrors.TheAttributeIsNotValidXml	{0} dudu jeneng utawa nilai atribut sing valid.
-BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied	Elemen owah sadurunge atribute ditrapake. Bukak Atribut maneh.
+BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied	Elemen owah sadurunge atribute ditrapake. Buka Atribut maneh.
 BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument	ID {0} wis digunakake ing dokumen iki.
 BlockEditingErrors.TheIDIsNotValid	{0} dudu ID sing valid; ID iku jeneng XML tanpa spasi utawa titik loro.
 BlockEditingErrors.TheIDIsStillReferenced	{0} isih dirujuk dening link utawa referensi ID: {1}; owahi rujukan iku utawa ganti jeneng ID.
 BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	Pamedhot tema dipasang ing teks paragraf utawa ing antarane blok body utawa bagean, dudu ing njero irah-irahan, daptar, tabel utawa format inline.
 BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	Elemen iki ngemot blok utawa isi sing ora didhukung; ganti jenenge langsung ing sumber.
-BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	Bukak bungkus mung kanggo isi frasa sing didhukung ing induk sing cocog.
+BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	Buka bungkus mung kanggo isi frasa sing didhukung ing induk sing cocok.
 BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	Mbukak bungkus bakal nyopot atribut kayata ID, basa, kelas utawa referensi. Edit dhisik atribut iku langsung ing sumber.
 BlockEditingErrors.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody	Bungkus mung isi frasa sing jangkep ing njero body XHTML; blok utawa elemen sing ora didhukung kudu diedit langsung ing sumber.
 BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Dokumen konten EPUB kudu duwe root html ing namespace XHTML.
@@ -282,7 +282,7 @@ BookModelErrors.EPUBPackageFileIsMissing	File paket EPUB ora ana.
 BookModelErrors.EPUBPackagePathIsMissing	Jalur paket EPUB ora ana.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Sumber EPUB mbutuhake root html ing namespace XHTML.
 BookModelErrors.ExportEPUBRequiresARevisionEPUB	Ekspor EPUB mbutuhake EPUB revisi.
-BookModelErrors.ExportMustCreateASeparateReviewedCopyChooseA	Ekspor kudu nggawe salinan ditinjau sing kapisah. Pilih jalur sing beda saka asli, revisi, PDF utawa input proyek.
+BookModelErrors.ExportMustCreateASeparateReviewedCopyChooseA	Ekspor kudu nggawe salinan kapisah sing wis ditinjau. Pilih jalur sing beda saka asli, revisi, PDF utawa input proyek.
 BookModelErrors.FileExceedsThe512MiBInputLimit	File ngluwihi wates input 512 MiB.
 BookModelErrors.InvalidAbsoluteEPUBPath	Jalur EPUB absolut ora valid.
 BookModelErrors.InvalidCssSyntax	Sintaksis CSS ora valid.
@@ -292,9 +292,9 @@ BookModelErrors.MissingSpineDocument	Dokumen spine ilang: {0}
 BookModelErrors.OnlyHTMLXHTMLContentDocumentsCanBeEdited	Mung dokumen konten HTML/XHTML sing bisa diedit.
 BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan	Mung referensi menyang sumber daya ing buku sing dimuat iki sing bisa dibukak ing kene.
 BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded	Target referensi dudu sumber daya ing buku sing dimuat iki: {0}
-BookModelErrors.ResourceCannotBeRegistered	Sumber daya iki ora bisa didhaptar ing manifes EPUB Revisi.
+BookModelErrors.ResourceCannotBeRegistered	Sumber daya iki ora bisa didaptar ing manifes EPUB Revisi.
 BookModelErrors.ResourceContentMustBeInitialized	Isi sumber daya kudu diinisialisasi.
-BookModelErrors.ResourceManifestConflict	Manifes duwe pandhaptaran sing bertabrakan kanggo sumber daya iki. Rampungake ing Kode sadurunge ngedit.
+BookModelErrors.ResourceManifestConflict	Manifes duwe pandaptaran sing tabrakan kanggo sumber daya iki. Rampungake ing Kode sadurunge ngedit.
 BookModelErrors.ResourceNoLongerExists	Sumber daya wis ora ana: {0}
 BookModelErrors.ResourcePathEscapesTheBook	Jalur sumber daya metu saka buku.
 BookModelErrors.SelectAnHTMLXHTMLContentDocument	Pilih dokumen konten HTML/XHTML.
@@ -373,7 +373,7 @@ BookModelErrors.SystemReason	Dilapurake dening sistem: {0}
 BookModelErrors.ArchiveDirectoryDamaged	Central Directory rusak.
 BookModelErrors.ArchiveCountMismatch	Cacahe entri ing End Of Central Directory ora cocok karo cacahe entri ing Central Directory.
 BookModelErrors.ArchiveOffsetInvalid	Offset menyang Central Directory ora bisa disimpen ing Int64.
-BookModelErrors.ArchiveSplit	Arsip sing dipisah utawa kapérang ora didhukung.
+BookModelErrors.ArchiveSplit	Arsip sing dipisah utawa kaperang ora didhukung.
 BookModelErrors.ArchiveEncrypted	Entri sing dienkripsi mbutuhake sandhi.
 CompareWorkspaceText.Comparison	Bandhingan
 CompareWorkspaceText.ReturnToEditor	Bali menyang editor
@@ -409,11 +409,11 @@ CompareWorkspaceText.ShowPdfReference	Tampilake referensi PDF pindaian
 CompareWorkspaceText.KeepOneReferenceVisible	Tampilake paling ora siji sumber referensi.
 CompareWorkspaceText.OriginalReferenceHiddenStatus	Asli ora katon. Asli tetep dilampirake lan bandhingan ora owah.
 CompareWorkspaceText.OriginalReferenceShownStatus	Asli wis katon maneh.
-CompareWorkspaceText.PdfReferenceHiddenStatus	PDF pindaian ora katon. PDF tetep dilampirake bareng jajarane.
+CompareWorkspaceText.PdfReferenceHiddenStatus	PDF pindaian ora katon. PDF tetep dilampirake bareng panjajarane.
 CompareWorkspaceText.PdfReferenceShownStatus	PDF pindaian wis katon.
 CompareWorkspaceText.AttachOriginalToShowIt	Lampirake asli sadurunge ditampilake.
 CompareWorkspaceText.AttachPdfToShowIt	Lampirake PDF pindaian sadurunge ditampilake.
-CompareWorkspaceText.ReferenceSourcesNeedComparison	Bukak ruang kerja Bandhingake kanggo milih sumber referensi sing katon.
+CompareWorkspaceText.ReferenceSourcesNeedComparison	Buka ruang kerja Bandhingake kanggo milih sumber referensi sing katon.
 ControlsText.Cancel	Batal
 ControlsText.InvalidLayoutMetric	Sumber daya tata letak kudu angka positif sing winates: {0}
 ControlsText.CloseDialog	Tutup
@@ -433,7 +433,7 @@ ControlsText.Insert	Sisipake
 ControlsText.Language	Basa
 ControlsText.NotSpecified	Ora ditemtokake
 ControlsText.RibbonCurrentSection	Bagean saiki
-ControlsText.RibbonEntireBook	Kabeh buku
+ControlsText.RibbonEntireBook	Buku wutuh
 ControlsText.RibbonExport	Ekspor…
 ControlsText.TypographyProposedCount	Owahan sing diusulake: {0}
 ControlsText.OptimizationSelection	Pilihan
@@ -442,7 +442,7 @@ ControlsText.AlignLeft	Rata kiwa
 ControlsText.AlignRight	Rata tengen
 ControlsText.ApplyToDrafts	Trapake ing draf
 ControlsText.ExportEPUB	Ekspor EPUB
-ControlsText.OpenARevisionEPUBFirst	Bukak EPUB revisi dhisik.
+ControlsText.OpenARevisionEPUBFirst	Buka EPUB revisi dhisik.
 ControlsText.RibbonRename	Ganti jeneng
 ControlsText.Validation	Validasi
 ControlsText.Alignment	Perataan
@@ -476,7 +476,7 @@ ControlsText.Typography	Tipografi
 ControlsText.MoreRibbonGroups	Grup liyane
 ControlsText.RibbonNextGalleryItems	Item galeri sabanjure
 ControlsText.RibbonPreviousGalleryItems	Item galeri sadurunge
-ControlsText.IndentationSizeInColumns	Ukuran inden ing kolom
+ControlsText.IndentationSizeInColumns	Ukuran inden (kolom)
 ControlsText.LeftMargin	Margin kiwa
 ControlsText.LineSpacing	Jarak baris
 ControlsText.RightMargin	Margin tengen
@@ -484,7 +484,7 @@ ControlsText.NumberedName	{0} {1}
 ControlsText.Off	Mati
 ControlsText.On	Aktif
 ControlsText.CombinedPositions	{0} · {1}
-ControlsText.PdfPositionLabel	EPUB k. {0}
+ControlsText.PdfPositionLabel	EPUB kc. {0}
 ControlsText.Review	Tinjau
 ControlsText.ResourceEditingHelp	Saben sumber daya HTML duwe editor lan draf dhewe. Pilihan, ketikan, tempelan lan editan paragraf tetep ana ing file iku. Nggabung utawa misah file EPUB mbutuhake printah struktural sing kapisah lan ora kasedhiya ing kene.
 ControlsText.MoreTabs	Tab liyane
@@ -495,7 +495,7 @@ ControlsText.NoBookSelected	ora ana buku sing dipilih
 ControlsText.FitWidth	Paske jembare
 ControlsText.TypographyApplied	Koreksi sing ditrapake ing draf Revisi: {0}.
 ControlsText.TypographyContextChanged	Sumber, pilihan utawa profil owah nalika koreksi isih dibukak. Editan panjenengan sing luwih anyar dijaga.
-ControlsText.SelectMatchingDocumentObject	Pilih obyek sing cocog ing dokumen.
+ControlsText.SelectMatchingDocumentObject	Pilih obyek sing cocok ing dokumen.
 ControlsText.OptimizationCurrentHtml	XHTML saiki
 ControlsText.CommandStateOn	Aktif
 ControlsText.CommandStateOff	Mati
@@ -506,7 +506,7 @@ DictionaryUiText.DictionaryClickLabel	Nalika diklik
 DictionaryUiText.DictionaryLanguage	Basa kamus
 DictionaryUiText.DictionaryLanguageAutomatic	Otomatis
 DictionaryUiText.DictionaryLookupCommandTitle	Goleki tembung ing kamus
-DictionaryUiText.DictionaryLookupHelp	Nggoleki tembung ing kamus sing diimpor kanggo basane. Mung file iku sing diwaca; tembung mung dikirim menyang wiktionary.org yen panjenengan mencet Bukak ing Wiktionary. Tembung sing ora ana ing kamus durung mesthi kliru. Kamus sing ditambahake diwenehi basa saka isian Basa.
+DictionaryUiText.DictionaryLookupHelp	Nggoleki tembung ing kamus sing diimpor kanggo basane. Mung file iku sing diwaca; tembung mung dikirim menyang wiktionary.org yen panjenengan mencet Buka ing Wiktionary. Tembung sing ora ana ing kamus durung mesthi kliru. Kamus sing ditambahake diwenehi basa saka isian Basa.
 DictionaryUiText.DictionaryLookupWord	Tembung
 DictionaryUiText.DictionaryLookupFind	Goleki
 DictionaryUiText.DictionaryLookupResults	Artikel
@@ -532,7 +532,7 @@ DictionaryUiText.DictionaryLookupSourceChanged	Kamus sing dipilih wis owah. Tinj
 DictionaryUiText.DictionaryLookupNotSaved	Daptar kamus ora bisa disimpen.
 DictionaryUiText.DictionaryLookupImportTitle	Impor kamus StarDict (.ifo)
 DictionaryUiText.DictionaryLookupRefused	Kamus ora ditambahake: {0}
-DictionaryUiText.DictionaryLookupOnline	Bukak ing Wiktionary
+DictionaryUiText.DictionaryLookupOnline	Buka ing Wiktionary
 DictionaryUiText.DictionaryLookupOnlineHelp	Mbukak kaca tembung iki ing wiktionary.org ing browser panjenengan. Tembung mung dikirim yen tombol iki dipencet.
 DictionaryUiText.DictionaryLookupOnlineOpened	Kaca tembung ing {0} dibukak ing browser.
 DictionaryUiText.DictionaryLookupOnlineFailed	Browser ora bisa dibukak kanggo {0}; ora ana sing dikirim.
@@ -549,7 +549,7 @@ DocumentModelErrors.TheSelectedParagraphNoLongerExists	Paragraf sing dipilih wis
 DocumentNavigationErrors.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach	Panggantian ora bisa nglangkahi wates file XHTML. Ganti ing saben file kanthi kapisah.
 DocumentNavigationErrors.EpubPageLandmark	Kaca EPUB {0}
 DocumentNavigationErrors.LandmarkIdSuffix	 · #{0}
-DocumentNavigationErrors.OpenAnEditableRevisionEPUBFirst	Bukak EPUB revisi sing bisa diedit dhisik.
+DocumentNavigationErrors.OpenAnEditableRevisionEPUBFirst	Buka EPUB revisi sing bisa diedit dhisik.
 DocumentNavigationErrors.OverlappingOrInvalidReplacementRangesIn	Rentang panggantian tumpang tindih utawa ora valid ing {0}
 DocumentNavigationErrors.OverlappingRenderedTextRangesIn	Rentang teks sing dirender tumpang tindih ing {0}
 DocumentNavigationErrors.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement	Substitusi tangkapan/konteks regex ora didhukung ing teks pangganti. Gunakake pangganti harfiah tanpa $1, ${{name}}, $&, $$ utawa sintaksis substitusi sing padha.
@@ -570,7 +570,7 @@ DocumentSurfacesText.DesignImageOpenInCode	Deleng referensi gambar kanggo {0} in
 DocumentSurfacesText.InkNeedsText	Kaca iki ora duwe teks utawa gambar kanggo panggonan tinta.
 DocumentSurfacesText.InkSurface	Tinta ing kaca
 DocumentSurfacesText.MediaUnavailable	Ora bisa nampilake {0}.
-DocumentSurfacesText.DesignMediaOpenInCode	Bukak elemen <{0}> ing Kode kanggo ndeleng isine.
+DocumentSurfacesText.DesignMediaOpenInCode	Buka elemen <{0}> ing Kode kanggo ndeleng isine.
 DocumentSurfacesText.DesignParagraphText	Teks paragraf
 DocumentSurfacesText.DirectFormattingRanges	Rentang format langsung: {0}
 DocumentSurfacesText.DocumentRulerName	Garisan tampilan dokumen ing piksel CSS
@@ -584,7 +584,7 @@ DocumentSurfacesText.FontSlantUpright	jejeg
 DocumentSurfacesText.ImagePixelSize	{0} × {1} piksel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Draf ora valid, durung ditrapake. 
 DocumentSurfacesText.NoPreviewForThisResource	Ora ana pratinjau kanggo jinis sumber daya iki.
-DocumentSurfacesText.OpenElementInCode	Bukak ing Kode
+DocumentSurfacesText.OpenElementInCode	Buka ing Kode
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Pilih lan salin teks. Sumber iki ora bisa diowahi.
 DocumentSurfacesText.ResizeAndSourceColumns	Owahi ukuran kolom sumber {0} lan {1}
 DocumentSurfacesText.ResizeCodeAndDesignPanes	Owahi ukuran panel Kode lan Desain
@@ -690,7 +690,7 @@ DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ora ana jangkar teks sing kat
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ora ana jangkar kaca sing ketemu kanggo owahan iki
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: pilihan terus ngluwihi rentang sumber iki
 DocumentSurfacesText.CopySelectedText	Salin teks sing dipilih
-DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Dokumen owah ing tampilan liya; bukak maneh paragraf iki sadurunge ngedit.
+DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Dokumen owah ing tampilan liya; buka maneh paragraf iki sadurunge ngedit.
 DocumentSurfacesText.LastValidDesignPreview	{0} · Pratinjau nampilake XHTML valid pungkasan. Dandani kesalahan sumber kanggo nerusake ngedit ing Desain.
 DocumentSurfacesText.ReadOnlyOriginalSelectTextToCopy	Asli mung diwaca · {0}. Pilih teks kanggo disalin nganggo {1} utawa menu konteks. Isi buku ora bisa diedit ing kene.
 DocumentSurfacesText.SelectParagraph	Pilih paragraf
@@ -732,7 +732,7 @@ DocumentSurfacesText.CurrentEpubSourceHeader	EPUB SAIKI
 DocumentSurfacesText.CurrentEpubTitle	EPUB saiki
 DocumentSurfacesText.NoDocumentOpenChooseAResourceFromBook	Ora ana dokumen sing dibukak. Pilih sumber daya saka Buku.
 DocumentSurfacesText.NoLoaded	Ora ana {0} sing dimuat
-DocumentSurfacesText.Open	Bukak {0}
+DocumentSurfacesText.Open	Buka {0}
 DocumentSurfacesText.OriginalEpubSourceHeader	EPUB ASLI
 DocumentSurfacesText.OriginalOcrSourceHeader	OCR ASLI
 DocumentSurfacesText.OriginalSourceName	asli
@@ -742,7 +742,7 @@ DocumentSurfacesText.SourceDocumentSuffix	 · Dokumen sumber
 DocumentSurfacesText.ActiveViewPrefix	Tampilan aktif. 
 DocumentSurfacesText.ActiveViewSuffix	 (aktif)
 DocumentSurfacesText.CodeViewHelp	Tampilake sumber daya saiki minangka kode sumber.
-DocumentSurfacesText.DesignViewHelp	Pratinjau buku nganggo tipografi lan werna sing didhukung. Bukak Kode utawa Pisah kanggo XHTML lan CSS sing jangkep. Skrip buku tetep ora lumaku ing Desain.
+DocumentSurfacesText.DesignViewHelp	Pratinjau buku nganggo tipografi lan werna sing didhukung. Buka Kode utawa Pisah kanggo XHTML lan CSS sing jangkep. Skrip buku tetep ora lumaku ing Desain.
 DocumentSurfacesText.SelectHtmlResourceFirstSuffix	 Pilih sumber daya HTML dhisik.
 DocumentSurfacesText.SplitViewHelp	Tampilake Kode lan Desain sing kagandheng kanggo HTML saiki.
 DocumentSurfacesText.View2	Tampilan {0}{1}
@@ -761,7 +761,7 @@ DocumentSurfacesText.DesignView	Tampilan Desain · pratinjau XHTML
 DocumentSurfacesText.DirectFormattingRequiresDesign	Pindhah menyang Desain utawa Pisah kanggo nampilake format langsung.
 DocumentSurfacesText.DocumentPaperAndZoomReset	Kertas lan zoom dokumen direset
 DocumentSurfacesText.DocumentViewPreferencesUpdatedEPUBContentUnchanged	Preferensi tampilan dokumen dianyari · isi EPUB ora owah
-DocumentSurfacesText.EntireEPUBView	Tampilan kabeh EPUB
+DocumentSurfacesText.EntireEPUBView	Tampilan EPUB wutuh
 DocumentSurfacesText.FormattingMarks	Tandha format
 DocumentSurfacesText.FormattingMarksHidden	Tandha format didhelikake; isi buku ora owah.
 DocumentSurfacesText.FormattingMarksShown	Tandha format ditampilake; isi buku ora owah.
@@ -771,9 +771,9 @@ DocumentSurfacesText.MoveOnlyBetweenUnpinnedTabs	Pindhah tab mung ing antarane p
 DocumentSurfacesText.NextDocumentTab	Tab dokumen sabanjure
 DocumentSurfacesText.OcrDifferencesRequireCompare	Tandha beda OCR nampilake bandhingan; pindhah menyang Bandhingake.
 DocumentSurfacesText.OcrDifferencesRequireDesign	Pindhah menyang Desain utawa Pisah kanggo nampilake tandha beda OCR.
-DocumentSurfacesText.OpenAnotherDocumentToSwitchTabs	Bukak dokumen liya kanggo ganti tab.
+DocumentSurfacesText.OpenAnotherDocumentToSwitchTabs	Buka dokumen liya kanggo ganti tab.
 DocumentSurfacesText.PageBreaksHidden	Dhelikake pamedhot kaca
-DocumentSurfacesText.PageBreaksLine	Pamedhot kaca minangka garis lurus
+DocumentSurfacesText.PageBreaksLine	Pamedhot kaca minangka garis biasa
 DocumentSurfacesText.PageBreaksZigzag	Pamedhot kaca minangka garis zigzag
 DocumentSurfacesText.Pages	Kaca
 DocumentSurfacesText.PagesAreAvailableInDesignOrSplitViewCode	Kaca kasedhiya ing tampilan Desain utawa Pisah. Kode nggunakake baris sumber sing nyambung.
@@ -815,7 +815,7 @@ DocumentSurfacesText.Design	Desain
 DocumentSurfacesText.NoDocumentSelected	Ora ana dokumen sing dipilih
 DocumentSurfacesText.Split	Pisah
 DocumentSurfacesText.SelectTextToCopyOrCut	Pilih teks ing Kode utawa Desain kanggo nyalin utawa ngethok.
-DocumentSurfacesText.OpenTheParagraphToCutText	Bukak paragraf kanggo diedit, utawa gunakake Kode, kanggo ngethok teks.
+DocumentSurfacesText.OpenTheParagraphToCutText	Buka paragraf kanggo diedit, utawa gunakake Kode, kanggo ngethok teks.
 DocumentSurfacesText.SelectionCut	Teks sing dipilih dikethok menyang papan klip.
 DocumentSurfacesText.SelectionCopied	Teks sing dipilih disalin menyang papan klip.
 EditWorkspaceText.Clipboard	Papan klip
@@ -869,11 +869,11 @@ EpubNavigationErrors.EnterAPageListLabel	Ketik label kaca cetak.
 EpubNavigationErrors.EnterATableOfContentsLabel	Ketik label kanggo entri.
 EpubNavigationErrors.EnterATableOfContentsTarget	Pilih dokumen utawa fragmen sing dituju link entri iki.
 EpubNavigationErrors.KeepTheFileExtension	Tetepake ekstensi {0} supaya jinis file ora owah.
-EpubNavigationErrors.OpenAnEPUBRevisionToChangeItsFiles	Bukak EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
-EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata	Bukak EPUB revisi kanggo ngedit metadata pakete.
+EpubNavigationErrors.OpenAnEPUBRevisionToChangeItsFiles	Buka EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
+EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata	Buka EPUB revisi kanggo ngedit metadata pakete.
 EpubNavigationErrors.PageListCreationUnavailable	Nambah daptar kaca mbutuhake dokumen navigasi lan buku sing durung duwe nomer kaca.
 EpubNavigationErrors.PageListEntryCannotBeApplied	Kaca {0} ora bisa ditrapake: {1}
-EpubNavigationErrors.PageListLabelRepeated	Kaca {0} kadhaptar luwih saka sepisan.
+EpubNavigationErrors.PageListLabelRepeated	Kaca {0} kadaptar luwih saka sepisan.
 EpubNavigationErrors.PageListTargetIsNotAPageMarker	#{0} ing {1} dudu tetenger kaca.
 EpubNavigationErrors.PageListTargetRepeated	{0} dadi target luwih saka siji kaca.
 EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks	Pamedhot bagean dipasang ing antarane blok tingkat paling ndhuwur ing body, utawa ing wiwitan utawa pungkasane, lan kudu ana isi ing loro sisihe.
@@ -883,14 +883,14 @@ EpubNavigationErrors.TableOfContentsEntrySkipsALevel	Entri iki luwih saka siji t
 EpubNavigationErrors.TableOfContentsFragmentIsMissing	{1} ora duwe elemen kanthi ID {0}.
 EpubNavigationErrors.TableOfContentsHeadingSkipped	{0}: “{1}” ora duwe ID kanggo digandheng
 EpubNavigationErrors.TableOfContentsTargetIsNotADocument	{0} dudu dokumen konten.
-EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine	{0} ora ana ing spine, mula pamaca ora bisa nggayuh miturut urutan maca.
+EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine	{0} ora ana ing spine, mula pamaca ora bisa tekan kono yen manut urutan maca.
 EpubNavigationErrors.TheDocumentCannotMoveFurther	{0} ora bisa dipindhah luwih adoh ing spine.
 EpubNavigationErrors.TheDocumentHasAMediaOverlay	{0} duwe overlay media sing macakake isine, mula isine ora bisa dipindhah menyang dokumen tanpa overlay iku.
 EpubNavigationErrors.TheDocumentHasNoBody	{0} ora duwe body sing bisa ngemot isi.
 EpubNavigationErrors.TheDocumentIsNotInTheSpine	{0} ora ana ing spine.
 EpubNavigationErrors.TheDocumentIsTheFirst	{0} iku dokumen pisanan ing urutan maca.
 EpubNavigationErrors.TheDocumentIsTheLast	{0} iku dokumen pungkasan ing urutan maca.
-EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	{0} ora nggunakake {1}, sing dibutuhake isi {2} supaya tetep katon lan lumaku padha. Tambahna dhisik ing kana.
+EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	{0} ora nggunakake {1}, sing dibutuhake isi {2} supaya tetep katon lan lumaku padha. Tambahake dhisik ing kana.
 EpubNavigationErrors.TheDocumentNeedsABlock	{0} kudu nyisakake paling ora siji blok. Gabung dokumen kanggo mindhah kabeh.
 EpubNavigationErrors.TheDocumentsUseAPrefixDifferently	Ater-ater {0} duwe teges liya ing {1}, mula isi iki ora bisa dipindhah mrana.
 EpubNavigationErrors.TheFileBelongsToTheContainer	{0} kalebu wadhah EPUB lan ora bisa diganti jenenge utawa dicopot.
@@ -900,9 +900,9 @@ EpubNavigationErrors.TheNavigationDocumentCannotBeRemoved	{0} iku dokumen naviga
 EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents	Dokumen navigasi ora duwe nav toc sing ngemot daptar entri.
 EpubNavigationErrors.TheOnlyDocumentCannotBeRemoved	{0} iku siji-sijine dokumen ing spine.
 EpubNavigationErrors.ThePackageHasNoSection	Dokumen paket ora duwe elemen {0}.
-EpubNavigationErrors.ThePageListChangedBeforeItWasApplied	Dokumen navigasi owah sadurunge daptar kaca ditrapake; bukak daptar kaca maneh.
+EpubNavigationErrors.ThePageListChangedBeforeItWasApplied	Dokumen navigasi owah sadurunge daptar kaca ditrapake; buka daptar kaca maneh.
 EpubNavigationErrors.ThePageListHasNoList	Navigasi page-list ora duwe daptar urut sing bisa diedit.
-EpubNavigationErrors.TheTableOfContentsChangedBeforeItWasApplied	Dokumen navigasi owah sadurunge daptar isi ditrapake. Bukak Daptar isi maneh.
+EpubNavigationErrors.TheTableOfContentsChangedBeforeItWasApplied	Dokumen navigasi owah sadurunge daptar isi ditrapake. Buka Daptar isi maneh.
 EpubNavigationErrors.ThisEPUBHasNoNavigationDocument	EPUB iki ora duwe dokumen navigasi EPUB 3 sing bisa diedit.
 EpubStructureErrors.EnterABookIdentifier	Ketik pengenal; EPUB mbutuhake pengenal.
 EpubStructureErrors.EnterABookTitle	Ketik judhul; EPUB mbutuhake judhul.
@@ -918,13 +918,13 @@ EpubStructureErrors.MetadataValueHasCharactersXmlCannotHold	{0} ngemot karakter 
 EpubStructureErrors.OnlyBinaryImagesAndFontsCanBeReplaced	Mung gambar PNG, JPEG, GIF lan WebP sarta font TrueType, OpenType, WOFF lan WOFF2 sing bisa diganti; {0} iku {1}.
 EpubStructureErrors.StructureElementMissing	File {0} ora duwe elemen kanthi ID “{1}”.
 EpubStructureErrors.StructureFileMissing	File {0} ora ana ing buku.
-EpubStructureErrors.StructureFileNotInManifest	Manifes ora ndhaptar file iki.
+EpubStructureErrors.StructureFileNotInManifest	Manifes ora ndaptar file iki.
 EpubStructureErrors.StructureSpineItemNotADocument	Item spine {0} dudu dokumen XHTML sing bisa diwaca.
-EpubStructureErrors.StructureSpineItemNotInManifest	Spine nyebutake item “{0}”, sing ora kadhaptar ing manifes.
-EpubStructureErrors.StructureSpineItemRepeated	Spine ndhaptar {0} luwih saka sepisan.
+EpubStructureErrors.StructureSpineItemNotInManifest	Spine nyebutake item “{0}”, sing ora kadaptar ing manifes.
+EpubStructureErrors.StructureSpineItemRepeated	Spine ndaptar {0} luwih saka sepisan.
 EpubStructureErrors.TheActiveProfileDoesNotPermitMetadata	Profil validasi sing aktif ora ngidini metadata {0}.
-EpubStructureErrors.TheManifestChangedBeforeItWasApplied	Paket owah sadurunge editan manifes ditrapake; bukak manifes maneh.
-EpubStructureErrors.TheMetadataChangedBeforeItWasApplied	Metadata paket owah sadurunge editan ditrapake. Bukak Metadata maneh.
+EpubStructureErrors.TheManifestChangedBeforeItWasApplied	Paket owah sadurunge editan manifes ditrapake; buka manifes maneh.
+EpubStructureErrors.TheMetadataChangedBeforeItWasApplied	Metadata paket owah sadurunge editan ditrapake. Buka Metadata maneh.
 EpubStructureErrors.ThePackageHasNoMetadataElement	Dokumen paket ora duwe elemen metadata.
 EpubStructureErrors.TheReplacementExceedsTheResourceLimit	Pangganti ora kena ngluwihi wates sumber daya 64 MiB.
 EpubStructureErrors.TheReplacementFormatDiffersFromTheResource	Panggantine {0}, nanging {1} iku {2}. Pilih file kanthi format sing padha supaya referensi lan entri manifese tetep bener.
@@ -938,7 +938,7 @@ EpubStructureText.ApplyManifest	Trapake manifes
 EpubStructureText.ApplyMetadata	Trapake metadata
 EpubStructureText.ApplyPageList	Trapake daptar kaca
 EpubStructureText.ApplyTableOfContents	Trapake daptar isi
-EpubStructureText.BlocksMoved	Isi dipindhah menyang {0} bareng link-link. Wurungake bakal mbalekake.
+EpubStructureText.BlocksMoved	Isi dipindhah menyang {0} bareng link-linke. Wurungake bakal mbalekake.
 EpubStructureText.BookCoverHelp	Gambar sing dipilih diwenehi properti sampul EPUB; panggunaan liyane ing teks lan bitane tetep ora owah.
 EpubStructureText.BookCoverImage	Gambar sampul
 EpubStructureText.BookHasNoCover	Buku ora nyebutake gambar sampul.
@@ -1042,7 +1042,7 @@ EpubStructureText.Metadata	Metadata
 EpubStructureText.MetadataChanged	Metadata diowahi. Wurungake bisa mbalekake, lan Simpen njaga owahan ing proyek.
 EpubStructureText.MetadataCouldNotBeChanged	Metadata ora bisa diowahi: {0}
 EpubStructureText.MetadataUnchanged	Metadata ora owah.
-EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument	Bukak EPUB revisi sing duwe dokumen navigasi kanggo ngedit daptar isine.
+EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument	Buka EPUB revisi sing duwe dokumen navigasi kanggo ngedit daptar isine.
 EpubStructureText.PageListChanged	Daptar kaca ditrapake. Kaca: {0}.
 EpubStructureText.PageListCouldNotBeChanged	Daptar kaca ora bisa diowahi.
 EpubStructureText.PageListUnchanged	Daptar kaca ora owah.
@@ -1075,7 +1075,7 @@ EpubStructureText.SectionBreakHeading	Pisah {0} ing kursor dadi dokumen anyar
 EpubStructureText.SectionBreakInserted	{0} dipisah; terusane ana ing {1}, sawise dokumen iku ing urutan maca, lan link menyang ID sing dipindhah melu.
 EpubStructureText.SectionBreakTargetChanged	Sumber utawa kursor owah nalika dokumen anyar lagi dijenengi; ora ana sing dipisah.
 EpubStructureText.ReplaceTheSelectedImageOrFont	Ganti gambar utawa font sing dipilih
-EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Bukak EPUB revisi kanggo ngedit metadata pakete.
+EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Buka EPUB revisi kanggo ngedit metadata pakete.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Trapake utawa buwang draf dokumen paket sadurunge ngedit metadata.
 EpubStructureText.EditBookMetadata	Edit metadata buku
 EpubStructureText.AddADocumentAfterTheSelection	Tambah dokumen sawise sing dipilih
@@ -1083,11 +1083,11 @@ EpubStructureText.RenameTheSelectedFile	Ganti jeneng file sing dipilih
 EpubStructureText.RemoveTheSelectedFile	Copot file sing dipilih
 EpubStructureText.MoveTheSelectedDocumentEarlier	Majokake dokumen sing dipilih
 EpubStructureText.MoveTheSelectedDocumentLater	Undurake dokumen sing dipilih
-EpubStructureText.OpenAnEPUBRevisionToChangeItsFiles	Bukak EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
+EpubStructureText.OpenAnEPUBRevisionToChangeItsFiles	Buka EPUB revisi kanggo nambah, ngganti jeneng, nyopot utawa ngurutake maneh file-file.
 EpubStructureText.SelectARevisionFileInBook	Pilih file revisi ing Buku dhisik.
 EpubStructureText.RibbonSectionBreak	Pamedhot bagean
 EpubStructureText.FindReferencesToTheSelectedFile	Goleki referensi menyang file sing dipilih
-FindingsText.AccessibilityAuditLimits	Temuan nyebutake apa sing kurang lan panggonane; ora ana katrangan sing digawe-gawe. Kontras dipriksa kanggo werna sing disebutake ing buku; teks tanpa werna dianggep ireng, kaca dianggep putih. Priksa nganggo mripat teks ing ndhuwur gambar lan teks nganggo werna tembus pandeng.
+FindingsText.AccessibilityAuditLimits	Temuan nyebutake apa sing kurang lan panggonane; ora ana katrangan sing digawe-gawe. Kontras dipriksa kanggo werna sing disebutake ing buku; teks tanpa werna dianggep ireng, kaca dianggep putih. Priksa nganggo mripat teks ing ndhuwur gambar lan teks nganggo werna transparan.
 FindingsText.AccessibilityAuditSummary	Audit aksesibilitas: kesalahan {0}, pepeling {1}.
 FindingsText.AccessibilityDuplicateHeading	Irah-irahan dibaleni ing tingkat sing padha
 FindingsText.AccessibilityEmptyHeading	Irah-irahan kosong
@@ -1131,9 +1131,9 @@ FindingsText.InternalValidationSuffix	 · Pamriksan internal BookProof · EPUBCh
 FindingsText.NoAccessibilityFindings	Ora ana temuan aksesibilitas ing XHTML buku.
 FindingsText.NoRevisionValidated	Durung ana revisi sing divalidasi.
 FindingsText.NoRevisionValidatedCounts	Durung ana revisi sing divalidasi
-FindingsText.OpenARevisionToValidateIt	Bukak revisi kanggo divalidasi.
-FindingsText.OpenSelectedProblemSource	Bukak sumber masalah sing dipilih
-FindingsText.OpenSource	Bukak sumber
+FindingsText.OpenARevisionToValidateIt	Buka revisi kanggo divalidasi.
+FindingsText.OpenSelectedProblemSource	Buka sumber masalah sing dipilih
+FindingsText.OpenSource	Buka sumber
 FindingsText.ProfileNameCannotContainWhitespace	“{0}” ing {1} ngemot spasi; tulis siji jeneng saben baris.
 FindingsText.RevisionNotValidatedYet	Revisi durung divalidasi.
 FindingsText.RibbonAccessibilityAudit	Audit aksesibilitas
@@ -1142,10 +1142,10 @@ FindingsText.SearchProblemsHelp	Saring tabel miturut teks temuan, aturan, tingka
 FindingsText.SuggestionLabel	Saran
 FindingsText.SuggestionsFilter	Saran
 FindingsText.ValidationActivationHelp	{0}. Aktifake kanggo validasi isi sing ditetepake lan mbukak Validasi. Draf sing ngenteni dijaga lan ora kalebu ing pamriksan iki.
-FindingsText.ValidationBookWideLocation	{0} · temuan kanggo kabeh buku
+FindingsText.ValidationBookWideLocation	{0} · temuan kanggo buku wutuh
 FindingsText.ValidationCommittedDetail	{0} · versi proyek {1} · kesalahan: {2} · pepeling: {3}
 FindingsText.ValidationCounts	Kesalahan: {0} · pepeling: {1}
-FindingsText.ValidationDraftSummary	Draf ora divalidasi · pamriksan pungkasan sing ditetepake: {0}
+FindingsText.ValidationDraftSummary	Draf ora divalidasi · pamriksan pungkasan isi sing ditetepake: {0}
 FindingsText.ValidationDraftsUnvalidated	Draf durung divalidasi
 FindingsText.ValidationFailed	Validasi gagal
 FindingsText.ValidationFailedDetail	Validasi gagal · asil ora kasedhiya · {0}
@@ -1171,12 +1171,12 @@ FindingsText.ValidationRule	Aturan: {0}
 FindingsText.ValidationStale	Validasi kadaluwarsa
 FindingsText.ValidationStaleSuffix	 · Asil kadaluwarsa; lakokake Validasi
 FindingsText.ValidationStaleSummary	Asil kadaluwarsa · lakokake Validasi
-FindingsText.VerifiedGeneratedStylesHelp	Idini kelas saka lembar gaya jeneng lan format langsung gawean BookProof sing ora diowahi. Deklarasine kudu nggunakake properti CSS sing diidini profil iki. Ater-ater kelas wae durung cukup kanggo menehi idin.
+FindingsText.VerifiedGeneratedStylesHelp	Idini kelas saka lembar gaya kanthi jeneng lan format langsung gawean BookProof sing ora diowahi. Deklarasine kudu nggunakake properti CSS sing diidini profil iki. Ater-ater kelas wae durung cukup kanggo menehi idin.
 FindingsText.WarningLabel	Pepeling
 FindingsText.WarningsFilter	Pepeling
 FindingsText.AccessibilityFindingsStale	Buku owah sawise audit; lakokake maneh.
 FindingsText.CouldNotOpenValidationProblemMessage	Ora bisa mbukak masalah validasi: {0}
-FindingsText.ThisIsABookWideFindingWithoutOneSource	Iki temuan kanggo kabeh buku tanpa siji lokasi sumber. Tinjau aturan lan rinciane.
+FindingsText.ThisIsABookWideFindingWithoutOneSource	Iki temuan kanggo buku wutuh tanpa siji lokasi sumber. Tinjau aturan lan rinciane.
 FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe	Masalah validasi kadaluwarsa; lakokake Validasi lan pilih temuan saiki.
 FindingsText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding	Sumber validasi owah; lakokake Validasi sadurunge menyang temuan iki.
 FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst	Ora ana snapshot validasi. Lakokake Validasi dhisik.
@@ -1188,7 +1188,7 @@ FindingsText.ValidationReportSourceChanged	Sumber utawa asil validasi owah nalik
 FindingsText.ValidationTextReportExported	Laporan validasi diekspor minangka teks
 FindingsText.NoFilesWereWritten	{0} {1}. Ora ana file sing ditulis.
 FindingsText.NoFilesWereWrittenAllDraftsRemainPending	{0} {1}. Ora ana file sing ditulis; kabeh draf isih ngenteni.
-FindingsText.ReviewTheSelectedBookWideValidationProblemNoFiles	{0} Tinjau masalah validasi kabeh buku sing dipilih. Ora ana file sing ditulis.
+FindingsText.ReviewTheSelectedBookWideValidationProblemNoFiles	{0} Tinjau masalah validasi buku wutuh sing dipilih. Ora ana file sing ditulis.
 FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave	Draf owah nalika mbukak kesalahane. Baleni Simpen utawa Ekspor nganggo sumber saiki.
 FindingsText.ExportValidationHtmlReport	Ekspor laporan validasi HTML
 FindingsText.ExportValidationTextReport	Ekspor laporan validasi teks
@@ -1207,14 +1207,14 @@ FindingsText.ValidationReportSummary	Kesalahan: {0} · Pepeling: {1}
 FindingsText.ValidationReportTitle	Laporan validasi BookProof
 FindingsText.ValidateCommittedRevision	Validasi EPUB
 FindingsText.EditValidationProfile	Edit profil validasi…
-FindingsText.PreviousValidationProblem	Bukak masalah validasi sadurunge ing daptar
-FindingsText.NextValidationProblem	Bukak masalah validasi sabanjure ing daptar
+FindingsText.PreviousValidationProblem	Buka masalah validasi sadurunge ing daptar
+FindingsText.NextValidationProblem	Buka masalah validasi sabanjure ing daptar
 FindingsText.NoValidationProblemsListed	Ora ana masalah validasi ing daptar. Lakokake Validasi utawa pilih tingkat utawa kategori liya.
 FindingsText.NoAccessibilityProblemsListed	Ora ana temuan aksesibilitas ing daptar. Lakokake audit aksesibilitas utawa owahi saringan.
-FindingsText.ListProblemsOfEverySeverity	Dhaptar masalah validasi saka kabeh tingkat
-FindingsText.ListOnlyValidationErrors	Dhaptar mung kesalahan validasi
-FindingsText.ListOnlyValidationWarnings	Dhaptar mung pepeling validasi
-FindingsText.ListOnlyValidationSuggestions	Dhaptar mung saran validasi
+FindingsText.ListProblemsOfEverySeverity	Tampilake masalah validasi saka kabeh tingkat
+FindingsText.ListOnlyValidationErrors	Tampilake mung kesalahan validasi
+FindingsText.ListOnlyValidationWarnings	Tampilake mung pepeling validasi
+FindingsText.ListOnlyValidationSuggestions	Tampilake mung saran validasi
 FindingsText.RunEpubCheck	Lakokake EPUBCheck
 FindingsText.EpubCheckUnavailable	EPUBCheck ora kalebu ing versi program iki. Pamriksan internal BookProof dudu EPUBCheck lan ora tau nglapurake asile; lakokake EPUBCheck kanthi kapisah sadurunge nerbitake.
 FindingsText.CancelRunningValidation	Batalake validasi sing lagi mlaku
@@ -1256,7 +1256,7 @@ FormattingText.ApplyParagraphProperty	Trapake properti: {0}
 FormattingText.ApplyToSelectedParagraphs	Trapake ing paragraf sing dipilih
 FormattingText.ApplyTypographyCorrections	Trapake koreksi sing wis ditinjau
 FormattingText.BindNonbreakingWords	Kaitake tembung sing disetel karo tembung sabanjure nganggo spasi tanpa pedhot
-FormattingText.BlankFieldsInheritFromTheBookExistingInlineDeclarations	Isian kosong diwarisake saka buku. Deklarasi inline sing wis ana lan aturan !important bisa ngalahake gaya kanthi jeneng.
+FormattingText.BlankFieldsInheritFromTheBookExistingInlineDeclarations	Isian kosong marisi nilai saka buku. Deklarasi inline sing wis ana lan aturan !important bisa ngalahake gaya kanthi jeneng.
 FormattingText.BookDesignName	Jeneng desain
 FormattingText.BookPaletteBurgundy	Burgundi
 FormattingText.BookPaletteClassicInk	Tinta klasik
@@ -1265,8 +1265,8 @@ FormattingText.BookPaletteMonochrome	Monokrom
 FormattingText.BookPaletteOcean	Samodra
 FormattingText.BookPaletteOffice	Kantor
 FormattingText.BookPaletteSandstone	Watu wedhi
-FormattingText.BookPaletteSlate	Watu tulis
-FormattingText.BookStyleTargetChanged	Buku utawa draf-draf owah nalika dialog gaya isih dibukak. Bukak dialog maneh kanggo ninjau gaya saiki.
+FormattingText.BookPaletteSlate	Sabak
+FormattingText.BookStyleTargetChanged	Buku utawa draf-draf owah nalika dialog gaya isih dibukak. Buka dialog maneh kanggo ninjau gaya saiki.
 FormattingText.BrowseForThemes	Jlajahi tema…
 FormattingText.ChangeLanguage	Owahi…
 FormattingText.CharacterChoice	{0}   {1} ({2})
@@ -1281,7 +1281,7 @@ FormattingText.ColorBlack	Ireng
 FormattingText.ColorDarkBlue	Biru tuwa
 FormattingText.ColorDarkGreen	Ijo tuwa
 FormattingText.ColorDarkRed	Abang tuwa
-FormattingText.ColorGray	Abu-abu
+FormattingText.ColorGray	Klawu
 FormattingText.CopiedFormattingApplied	Format inline sing disalin ditrapake ing teks draf sing dipilih.
 FormattingText.CreateAStyle	Gawe gaya
 FormattingText.CreateBookDesign	Gawe desain buku
@@ -1300,7 +1300,7 @@ FormattingText.DecreaseValue	Kurangi {0}
 FormattingText.DeleteNamedStyleAction	Busak {0}
 FormattingText.DirectParagraphFormattingApplied	Format langsung ditrapake ing paragraf sing dipilih.
 FormattingText.DirectParagraphFormattingHelp	Paragraf sing dipilih: {0}. Mung properti sing dicenthang sing owah. Properti sing ora dicenthang lan gaya kanthi jeneng sing dienggo bareng njaga nilaine. Ketik dawa CSS bareng satuane yen dibutuhake.
-FormattingText.DirectParagraphTargetChanged	Pilihan paragraf utawa sumbere owah nalika dialog isih dibukak. Bukak format paragraf maneh kanggo pilihan saiki.
+FormattingText.DirectParagraphTargetChanged	Pilihan paragraf utawa sumbere owah nalika dialog isih dibukak. Buka format paragraf maneh kanggo pilihan saiki.
 FormattingText.DuplicateNamedStyleAction	Duplikat {0}…
 FormattingText.EmDashChoice	Tandha pisah em (—)
 FormattingText.EnDashChoice	Tandha pisah en (–)
@@ -1321,16 +1321,16 @@ FormattingText.IDClass	{0}\n\nID: {1}\nKelas: {2}
 FormattingText.IncreaseValue	Tambah {0}
 FormattingText.InlineFormattingCleared	Format inline langsung diresiki ing draf aktif.
 FormattingText.InlineFormattingCopied	Format inline disalin. Pilih teks target lan pilih Trapake format inline sing disalin.
-FormattingText.InlineFormattingUpdatedDraft	Format inline dianyari ing draf bebarengan. Bisa diwurungake; trapake kanggo netepake.
+FormattingText.InlineFormattingUpdatedDraft	Format inline dianyari ing draf sing dienggo bareng. Bisa diwurungake; trapake kanggo netepake.
 FormattingText.InspectedElementSuffix	 · elemen {0}
 FormattingText.InvalidUnicodeCodePoint	Ketik titik kode Unicode sing bisa disimpen XHTML.
 FormattingText.InvisibleCharacter	[ora katon]
-FormattingText.JoinOcrLineWraps	Sambung pedhotan baris OCR sing mungkin
+FormattingText.JoinOcrLineWraps	Sambung baris OCR sing kayane pedhot
 FormattingText.KeepExistingTag	Tetepake tag sing wis ana
 FormattingText.LeftIndent	Inden kiwa
 FormattingText.LineSpacingApplied	Jarak baris paragraf sing dipilih diowahi · Wurungake mulihake
 FormattingText.LineSpacingDouble	Dobel
-FormattingText.LineSpacingSingle	Siji
+FormattingText.LineSpacingSingle	Tunggal
 FormattingText.LowHighQuotes	Tandha petik ngisor/ndhuwur
 FormattingText.ManageStyles	Atur gaya
 FormattingText.MixedFormattingValues	Campuran
@@ -1355,13 +1355,13 @@ FormattingText.OptimizationApplied	Optimalisasi gaya ditrapake ing file: {0}. Bi
 FormattingText.OptimizationBefore	Sadurunge
 FormattingText.OptimizationConservative	Reresik ngati-ati
 FormattingText.OptimizationConsolidate	Satokake format gawean program
-FormattingText.OptimizationEntireEpub	Kabeh EPUB
-FormattingText.OptimizationExplanation	Pratinjau reresik gaya gawean program ing cakupan sing dipilih. Gaya panulis, semantik lan teks dijaga. Kasus sing ora mesthi dilewati. Mode refaktor ngusulake gaya kanthi jeneng lan mesthi njaluk persetujuan.
+FormattingText.OptimizationEntireEpub	EPUB wutuh
+FormattingText.OptimizationExplanation	Pratinjau reresik gaya gawean program ing cakupan sing dipilih. Gaya panulis, semantik lan teks dijaga. Kasus sing ora mesthi dilewati. Mode refaktor ngusulake gaya kanthi jeneng lan mesthi njaluk idin.
 FormattingText.OptimizationMode	Mode optimalisasi
 FormattingText.OptimizationPreparing	Nyiapake pratinjau optimalisasi gaya…
 FormattingText.OptimizationPreviewExplanation	Tinjau owahan sumber sing diusulake kanthi pas. Batal njaga revisi ora owah. Trapake netepake kabeh bebarengan; Wurungake mulihake revisi sadurunge.
 FormattingText.OptimizationRefactor	Saran refaktor
-FormattingText.OptimizationRefactorApproval	Pilih pola paragraf sing mbaleni lan setujoni jeneng gayane sing anyar. Pratinjau nampilake CSS bareng lan owahan XHTML sing pas. CSS sing diimpor tetep wutuh. Trapake nggawe siji transaksi sing bisa diwurungake.
+FormattingText.OptimizationRefactorApproval	Pilih pola paragraf sing mbaleni lan setujoni jeneng gayane sing anyar. Pratinjau nampilake CSS sing dienggo bareng lan owahan XHTML sing pas. CSS sing diimpor tetep wutuh. Trapake nggawe siji transaksi sing bisa diwurungake.
 FormattingText.OptimizationScope	Cakupan
 FormattingText.OptimizationStyleName	Jeneng kanggo gaya sing disetujoni
 FormattingText.OptimizationSummary	Properti sing dicopot: {0} · Span sing dicopot: {1} · Span sing digabung: {2} · Aturan nganggur sing dicopot: {3} · Pola sing disatokake: {4} · Dilewati: {5}
@@ -1446,7 +1446,7 @@ FormattingText.StyleInventoryModify	Owahi definisi…
 FormattingText.StyleInventoryNoRules	Ora ana lembar gaya ing buku sing nemtokake kelas iki.
 FormattingText.StyleInventoryNoStyle	Katalog gaya ora duwe gaya kanggo kelas iki, mula diedit ing lembar gayane.
 FormattingText.StyleInventoryNoUse	Ora ana elemen sing nganggo kelas iki, mula ora ana efek sing bisa ditampilake.
-FormattingText.StyleInventoryOpenRule	Bukak aturan
+FormattingText.StyleInventoryOpenRule	Buka aturan
 FormattingText.StyleInventoryOpened	{0} dibukak saka inventaris kelas.
 FormattingText.StyleInventoryPlaceChanged	{0} ana kesalahane utawa wis owah wiwit kelas diwaca, mula ora ana sing dibukak.
 FormattingText.StyleInventoryProperty	{0} · {1} · {2} · {3}:{4}
@@ -1483,8 +1483,8 @@ FormattingText.StyleReplacementSource	Ganti gaya
 FormattingText.StyleReplacementSummary	Referensi sing bakal diganti: {0}; sing dijaga: {1}.
 FormattingText.StyleReplacementTarget	Nganggo gaya
 FormattingText.StyleSeedOverrides	{0} (gaya saiki nggunakake {1})
-FormattingText.StyleUpdateHelp	Anyari gaya bareng {0} ({1}) saka paragraf sing dipilih: {2}. Elemen sing nggunakake ing kabeh buku: {3}. Mung properti lokal sing dicenthang sing dilebokake ing gaya; isian campuran mbutuhake nilai sing cetha. Setelan lokal sing mandhiri tetep. Batal njaga buku ora owah.
-FormattingText.StyleUsageContextChanged	Buku owah nalika panggunaan gaya isih dibukak; bukak Panggunaan gaya maneh.
+FormattingText.StyleUpdateHelp	Anyari gaya {0} ({1}) sing dienggo bareng, dijupuk saka paragraf sing dipilih: {2}. Elemen sing nggunakake ing saindenging buku: {3}. Mung properti lokal sing dicenthang sing dilebokake ing gaya; isian campuran mbutuhake nilai sing cetha. Setelan lokal sing mandhiri tetep. Batal njaga buku ora owah.
+FormattingText.StyleUsageContextChanged	Buku owah nalika panggunaan gaya isih dibukak; buka Panggunaan gaya maneh.
 FormattingText.StyleUsageDescription	Paragraf sing nggunakake {0}: {1}
 FormattingText.StyleUsageHelp	Ngetung saben elemen buku sing ditetepake sing nganggo kelas saben gaya, kalebu panggunaan inline lan elemen kanthi sawetara kelas. Paragraf tanpa kelas gaya nggunakake gaya default saka tage.
 FormattingText.StyleUsageNone	Gaya iki ora digunakake ing buku.
@@ -1494,7 +1494,7 @@ FormattingText.StyleUseRow	{0} · paragraf {1} · <{2}> {3}
 FormattingText.StyleUsedByElements	Elemen sing nggunakake ing buku iki: {0}; nyimpen bakal ngowahi kabeh.
 FormattingText.StylesImported	Definisi gaya sing diimpor saka {1}: {0}; Wurungake nyopot maneh.
 FormattingText.StylesMerged	Gaya sing digabung menyang {1}: {0}; referensi sing dipindhah: {2}. Wurungake mulihake.
-FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	Pangadilan rasa\nGaya kanthi jeneng njaga buku panjenengan tetep seragam.
+FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	Panimbang rasa\nGaya kanthi jeneng njaga buku panjenengan tetep seragam.
 FormattingText.TypographyChangeRow	{0} → {1} · {2}
 FormattingText.TypographyCorrectionsHelp	Owahan mung dilakokake sawise Pratinjau lan Trapake. Pilih basa kanggo tandha petik, kaitan tembung lan aturan OCR; basa liya sing diwenehi tag tetep wutuh. Teks tanpa label nganggo basa sing dipilih. Inggris, Serbia, Jerman lan Prancis duwe aturan tandha petik default. Kode, referensi lan markup dilindhungi.
 FormattingText.TypographyLanguage	Tag basa
@@ -1504,13 +1504,13 @@ FormattingText.TypographyPreviewDoesNotMatchDraft	Pratinjau koreksi ora cocok ka
 FormattingText.TypographyPreviewFailed	Ora bisa nggawe pratinjau koreksi: {0}
 FormattingText.TypographyPreviewRequired	Gawe pratinjau setelan saiki sadurunge nrapake.
 FormattingText.TypographyScope	Cakupan koreksi
-FormattingText.UnicodeBullet	Bulatan
+FormattingText.UnicodeBullet	Bunderan
 FormattingText.UnicodeCodePoint	Titik kode Unicode
 FormattingText.UnicodeCopyright	Tandha hak cipta
 FormattingText.UnicodeEllipsis	Elipsis
 FormattingText.UnicodeOmega	Omega gedhe Yunani
 FormattingText.UnicodePilcrow	Tandha paragraf
-FormattingText.UnicodeRightArrow	Panah nengen
+FormattingText.UnicodeRightArrow	Panah tengen
 FormattingText.UnicodeSearch	Telusuri simbol
 FormattingText.UnicodeSection	Tandha bagean
 FormattingText.UnicodeTrademark	Tandha merek dagang
@@ -1542,7 +1542,7 @@ FormattingText.BookPalettePreview	Pratinjau werna buku
 FormattingText.BookThemeApplied	Tema buku ditrapake ing gaya kanthi jeneng EPUB. Format lokal lan CSS panulis sing diimpor dijaga. Bisa diwurungake.
 FormattingText.BookThemeDeleted	Tema buku sing disimpen wis dibusak. Format teks saiki ora owah; bisa diwurungake.
 FormattingText.BookThemeName	Jeneng kanggo set gaya sing disimpen
-FormattingText.BookThemePreviewSummary	Definisi gaya ing set iki: {0}. Nrapake bakal nganyari definisi bareng iki ing kabeh buku; setelan lokal lan CSS sing diimpor tetep.
+FormattingText.BookThemePreviewSummary	Definisi gaya ing set iki: {0}. Nrapake bakal nganyari definisi sing dienggo bareng iki ing saindenging buku; setelan lokal lan CSS sing diimpor tetep.
 FormattingText.BookThemeSaved	Set gaya kanthi jeneng saiki disimpen ing EPUB iki. Bisa diwurungake.
 FormattingText.BookThemesExplanation	Tema iki ngowahi definisi gaya kanthi jeneng EPUB mung yen ditrapake. Simpen ngrekam gaya duweke buku saiki; mbusak set sing disimpen ora ngowahi CSS sing wis ditrapake. Tampilan aplikasi lan preferensi wacan iku kapisah.
 FormattingText.BookUsesDesignColors	Palet buku dhewe dicopot; werna manut desain sing ditrapake.
@@ -1613,7 +1613,7 @@ FormattingText.StyleUpdateRequiresMatchingParagraphs	Pilih paragraf sing kabeh n
 FormattingText.BookClassStylesCannotBeRenamed	{0} iku kelas saka lembar gaya buku dhewe; ganti jeneng kelas iku ing sumber.
 FormattingText.OnlyUnusedUserStylesCanBeDeleted	Mung gaya nganggur sing digawe ing BookProof sing bisa dibusak. Gawe duplikat gaya sing diimpor kanggo ngatur salinan sing kapisah.
 FormattingText.StyleIsStillUsed	Gaya iki isih digunakake ing buku. Trapake gaya liya ing paragraf iku sadurunge mbusak.
-FormattingText.StyleUsageCannotBeVerified	Panggunaan gaya ora bisa diverifikasi amarga skrip utawa XML sing ora bisa diwaca mungkin ngrujuk gaya iki.
+FormattingText.StyleUsageCannotBeVerified	Panggunaan gaya ora bisa diverifikasi amarga skrip utawa XML sing ora bisa diwaca bisa uga ngrujuk gaya iki.
 FormattingText.CssPropertyComputed	{0}: {1}
 FormattingText.CssPropertyInherited	{0} diwarisake saka {1}
 FormattingText.CssPropertySpecified	{0} ditemtokake
@@ -1643,14 +1643,14 @@ FormattingText.RibbonWhitespaceCleanup	Reresik spasi
 FormattingText.CssDeclarationApplied	ditrapake: {0} {{ {1} }} · {2}:{3}
 FormattingText.CssDeclarationOverridden	dikalahake: {0} {{ {1} }} · {2}:{3}
 FormattingText.CssPropertyAccessibleName	{0}, diitung {1}, ditemtokake {2} {3}
-FormattingText.OpenCssRule	Bukak aturan: {0}
+FormattingText.OpenCssRule	Buka aturan: {0}
 FormattingText.ModifyStyle	Owahi gaya…
 FormattingText.ApplyBookColors	Trapake werna
 FormattingText.RibbonApplyBookColors	Trapake werna buku
 FormattingText.RibbonDecreaseFontSize	Cilikake ukuran font
 FormattingText.RibbonIncreaseFontSize	Gedhekake ukuran font
 FormattingText.RibbonSmallCaps	Kapital cilik
-FormattingText.OptimizationPromotePattern	Dadekake gaya pola paragraf mbaleni sing disetujoni
+FormattingText.OptimizationPromotePattern	Owahi pola paragraf mbaleni sing disetujoni dadi gaya
 FormattingText.OptimizationSuggestionCount	Paragraf sing cocok: {0}
 FormattingText.OptimizationSuggestedName	Gaya optimal
 FormattingText.OptimizationNoSafePatterns	Ora ana pola paragraf mbaleni sing bisa didadekake gaya kanthi aman ing cakupan iki.
@@ -1666,12 +1666,12 @@ FormattingText.RibbonRestoreOriginalBookDesign	Pulihake desain buku asli
 FormattingText.RibbonPageBreak	Pamedhot kaca
 MarkupErrors.UnsupportedListCounter	Pancacah daptar iki ngluwihi rentang wilangan wutuh sing didhukung. Tinjau panomerane ing Kode.
 ModuleText.ModuleIdRequired	ID modul dibutuhake.
-ModuleText.ModuleIdDuplicate	Modul ‘{0}’ didhaptar kaping pindho.
+ModuleText.ModuleIdDuplicate	Modul ‘{0}’ didaptar kaping pindho.
 ModuleText.ModuleDependencyCycle	Gumantunge modul muter: {0}.
 ModuleText.ModuleDependencyIdInvalid	Modul ‘{0}’ duwe ID dependensi sing kosong utawa dobel.
 ModuleText.ModuleCapabilityIdInvalid	Modul ‘{0}’ duwe ID kapabilitas sing kosong utawa dobel.
 ModuleText.ModuleDependencyDisabled	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing dipateni.
-ModuleText.SessionParticipantScopeRequired	Dhaptar saben peserta kanggo ‘{0}’ nganggo cakupan kapisah saben tampilan dokumen.
+ModuleText.SessionParticipantScopeRequired	Daptarake saben peserta kanggo ‘{0}’ nganggo cakupan kapisah saben tampilan dokumen.
 ModuleText.ModuleDependencyMissing	Modul ‘{0}’ mbutuhake modul ‘{1}’ sing ora ana.
 ModuleText.CommandsLackHandlers	Printah tanpa panangan: {0}
 ModuleText.DuplicateCommand	Printah dobel: {0}
@@ -1711,7 +1711,7 @@ NavigationText.FindUnmappedSuffix	 · cocok sing nglangkahi wates file/gawean pr
 NavigationText.FindUnreadableSuffix	 · sumber daya sing ora bisa diwaca: {0}
 NavigationText.IgnoreCase	Ora mbedakake gedhe-cilik
 NavigationText.LiteralMatching	Harfiah
-NavigationText.MatchCase	Cocogake gedhe-cilik aksara
+NavigationText.MatchCase	Cocogake gedhe-cilik
 NavigationText.NextResult	Asil sabanjure
 NavigationText.PreviewReplace	Pratinjau ganti
 NavigationText.PreviewReplaceAll	Pratinjau ganti kabeh
@@ -1743,9 +1743,9 @@ NavigationText.Book2	Buku {0} {1}{2}
 NavigationText.ContentsFromHeadings	Saka irah-irahan — buku ora duwe daptar isi
 NavigationText.ContentsMissingAnchor	{0} (target ilang)
 NavigationText.NoMatchingContents	Ora ana irah-irahan sing cocok.
-NavigationText.ExpandAllContents	Bebere kabeh
+NavigationText.ExpandAllContents	Beberake kabeh
 NavigationText.CollapseAllContents	Ciutake kabeh
-NavigationText.ExpandContentsEntry	Bebere {0}
+NavigationText.ExpandContentsEntry	Beberake {0}
 NavigationText.CollapseContentsEntry	Ciutake {0}
 NavigationText.RevealCurrentContents	Tuduhake bab saiki
 NavigationText.GoToContentsEntry	Menyang bab utawa bagean
@@ -1764,7 +1764,7 @@ NavigationText.NoteProblemMissing	Cathetan ora ana ing buku
 NavigationText.NoteProblemUnidentified	Referensi ora duwe pengenal
 NavigationText.NoteProblemUnreferenced	Ora ana referensi sing tumuju menyang cathetan iki
 NavigationText.NoteWithoutReference	Cathetan tanpa referensi
-NavigationText.NotesDraftsNotListed	draf sing durung ditrapake ora didhaptar
+NavigationText.NotesDraftsNotListed	draf sing durung ditrapake ora didaptar
 NavigationText.NotesFilter	Cathetan sing ditampilake
 NavigationText.NotesSummary	Cathetan sing ditampilake: {0} saka {1} · ana masalah: {2}
 NavigationText.NotesWithProblems	Ana masalah
@@ -1783,7 +1783,7 @@ NavigationText.SourceLine3	{0}\n{1} · baris sumber {2}
 NavigationText.StyleResources	Gaya
 NavigationText.TextResources	Teks
 NavigationText.FindChangeExcerptRepresentation	Cuplikan owahan sing ditetepake
-NavigationText.FindChangesNeedComparison	Owahan · bukak asli lan revisi kanggo dibandhingake dhisik.
+NavigationText.FindChangesNeedComparison	Owahan · buka asli lan revisi kanggo dibandhingake dhisik.
 NavigationText.FindChangesStatus	Owahan · saringan {0} · asil: {1} · cuplikan saka bandhingan sing ditetepake
 NavigationText.FindCurrentDocumentTarget	Dokumen saiki · {0} · {1}
 NavigationText.FindEnterTextStatus	{0} · ketik teks. Panelusuran {1} · {2}
@@ -1868,7 +1868,7 @@ NotesErrors.FootnoteReferenceRequired	Cathetan iki ora duwe referensi sing nuju 
 NotesErrors.FootnoteTargetInvalid	Pilih referensi cathetan, isi cathetan sikil utawa link bali sing valid.
 NotesErrors.FootnoteTargetRequiresContentId	Link cathetan sikil kudu nuju ID unik ing sumber daya XHTML lokal.
 NotesErrors.FootnoteTextRequired	Lebokake label referensi, teks cathetan sikil lan label link bali.
-NotesErrors.NoNumberedFootnotes	Revisi ora duwe referensi cathetan bernomer sing bisa dinomeri maneh.
+NotesErrors.NoNumberedFootnotes	Revisi ora duwe referensi cathetan kanthi nomer sing bisa dinomeri maneh.
 NotesErrors.SelectAnIndexTerm	Pilih istilah sing arep dilebokake ing indeks.
 NotesErrors.TheBookHasNoIndexTerms	Buku ora duwe istilah indeks sing ditandhani.
 PdfEvidenceText.NoPDFIsBoundToTheRenderer	Ora ana PDF sing disambungake menyang perender.
@@ -1880,7 +1880,7 @@ PdfEvidenceText.FallbackOffset	Geseran cadangan
 PdfEvidenceText.IncludePDFInSyncGroup	Lebokake PDF ing grup sinkron
 PdfEvidenceText.NoPDFLoaded	Ora ana PDF sing dimuat.
 PdfEvidenceText.NoSourcePageSelected	Ora ana kaca sumber sing dipilih
-PdfEvidenceText.OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF	Pratinjau opsional mung diwaca saka kaca PDF fisik saiki. Bebere kanggo referensi ringkes utawa gunakake 3 arah kanggo kolom sumber wutuh.
+PdfEvidenceText.OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF	Pratinjau opsional mung diwaca saka kaca PDF fisik saiki. Beberake kanggo referensi ringkes utawa gunakake 3 arah kanggo kolom sumber wutuh.
 PdfEvidenceText.OriginalEPUBMarkerForPDFCalibration	Tetenger EPUB asli kanggo kalibrasi PDF
 PdfEvidenceText.PDFSource	Sumber PDF
 PdfEvidenceText.PDFSourcePreview	Pratinjau sumber PDF
@@ -1935,10 +1935,10 @@ PdfEvidenceText.PdfInspectorStatus	{0} · kaca PDF {1} saka {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Pratinjau PDF ora kasedhiya.
 PdfEvidenceText.PdfNightColorsHelp	Werna wengi (mung tampilan; pateni kanggo mriksa werna pindaian asli)
 PdfEvidenceText.PdfOriginalColors	Werna pindaian asli
-PdfEvidenceText.PdfLabelEvidenceHelp	 Kothak garis pedhot nandhani panggonan label referensi sing ditampilake diwaca.
+PdfEvidenceText.PdfLabelEvidenceHelp	 Kothak garis pedhot nandhani panggonan asale label referensi sing ditampilake.
 PdfEvidenceText.PdfRegionHelp	Kothak referensi manual. Iki ora nandhani owahan apa wae minangka wis diverifikasi.
 PdfEvidenceText.PdfTextUnreadable	Lapisan teks PDF ora bisa diwaca; pindaian mung disinkronake nganggo tetenger kaca sing wis dikalibrasi.
-PdfEvidenceText.ReadOnlyPdfPageHelp	Kaca PDF mung diwaca {0}. 
+PdfEvidenceText.ReadOnlyPdfPageHelp	Kaca PDF {0}, mung diwaca. 
 PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect	PDF owah utawa kothake ora valid. Pilih maneh wilayah referensi.
 PdfEvidenceText.VerifyAgainstPdfCaption	Verifikasi owahan sing dipilih karo PDF
 PdfEvidenceText.ExplicitAnchorsSelectARowToAdjustOrRemove	Jangkar eksplisit: {0}. Pilih larik kanggo nyetel utawa nyopot.
@@ -1973,7 +1973,7 @@ PdfEvidenceText.OpenPDF	Buka PDF
 PdfEvidenceText.PDFReplacedCalibrationResetForTheNewScan	PDF diganti · kalibrasi direset kanggo pindaian anyar
 PdfEvidenceText.PdfSourceRemoved	PDF pindaian dicopot saka proyek; simpen supaya owahan iki tetep.
 PdfEvidenceText.RemoveAnchor	Copot jangkar
-PdfEvidenceText.RemovePdfConsequence	Pindaian, kalibrasi kaca, kothak lan verifikasine metu saka proyek lan bandhingan bali dadi rong buku. Loro bukune lan file PDF ing dhisk ora owah.
+PdfEvidenceText.RemovePdfConsequence	Pindaian, kalibrasi kaca, kothak lan verifikasine metu saka proyek lan bandhingan bali dadi rong buku. Loro bukune lan file PDF ing disk ora owah.
 PdfEvidenceText.ResetAnchors	Reset jangkar
 PdfEvidenceText.SetUpdateAnchor	Setel / anyari jangkar
 PdfEvidenceText.VerifySelectedChange	Verifikasi owahan sing dipilih
@@ -1987,7 +1987,7 @@ PdfEvidenceText.OpenAnOriginalPDFFirst	Buka PDF asli dhisik.
 PdfEvidenceText.RemovePDFPageAnchor	Copot jangkar kaca PDF
 PdfEvidenceText.RenderThisPDFPageAgain	Render maneh kaca PDF iki
 PdfEvidenceText.ResetPDFPageAnchors	Reset jangkar kaca PDF
-PdfEvidenceText.SelectACommittedChangeFirst	Pilih owahan sing ditetepake dhisik.
+PdfEvidenceText.SelectACommittedChangeFirst	Pilih dhisik owahan sing wis ditetepake.
 PdfEvidenceText.SelectAnOriginalPageMarkerOrAChangeWith	Pilih dhisik tetenger kaca asli utawa owahan sing kaca sumbere dingerteni.
 PdfEvidenceText.SelectAnUnambiguousOriginalPageMarkerFirst	Pilih dhisik tetenger kaca asli sing ora ambigu.
 PdfEvidenceText.SetPDFReferenceRectangle	Setel kothak referensi PDF
@@ -2080,7 +2080,7 @@ PreparationText.TheTransformRulesFileMustUseADifferentPath	Aturan kudu disimpen 
 PreparationText.TransformChangeNeedsEarlierChange	Owahan {0} maca teks sing ditulis owahan {1}. Tampa uga owahan {1}, utawa ora usah nyertakake owahan {0}.
 PreparationText.TransformDocumentPathRepeated	Saben dokumen mbutuhake jalur dhewe.
 PreparationText.TransformRuleIdNotValid	Saben aturan transformasi mbutuhake ID dhewe sing dawane paling akeh {0} aksara, angka, tandha hubung utawa garis ngisor.
-PreparationText.TransformRuleIdUnknown	Ora ana aturan sing ID-ne {0}
+PreparationText.TransformRuleIdUnknown	Ora ana aturan sing duwe ID {0}
 PreparationText.TransformRuleInvalidRegex	Ekspresi reguler ing aturan “{0}” ora valid ing cedhak karakter {1}.
 PreparationText.TransformRuleListsNoResources	Aturan “{0}” mung ditrapake ing sumber daya sing didhaptar nanging daptare kosong.
 PreparationText.TransformRuleNameNotValid	Aturan transformasi mbutuhake jeneng sing dawane paling akeh {0} karakter.
@@ -2118,15 +2118,15 @@ PrintModelText.PrintCoverFileNotAbsolute	Gambar sampul pangganti “{0}” ora d
 PrintModelText.PrintCoverFileNotAnImage	Gambar sampul pangganti “{0}” dudu gambar PNG, JPEG, GIF utawa WebP. Cetakan nggunakake sampul buku dhewe.
 PrintModelText.PrintCoverFileTooLarge	Gambar sampul pangganti “{0}” luwih gedhe tinimbang {1} MB. Cetakan nggunakake sampul buku dhewe.
 PrintModelText.PrintCoverFileUnreadable	Gambar sampul pangganti “{0}” ora bisa diwaca. Cetakan nggunakake sampul buku dhewe.
-PrintModelText.PrintDiagnosticsWithBookText	Diagnostik cetak BookProof nganggo teks buku.\nWong sing nyimpen file iki milih nyertakake teks buku: temuan, laporan lan tahap sing disimpen ngemot isi buku. Bagekake mung ing panggonan sing ngidini buku iki dibagekake.\n
+PrintModelText.PrintDiagnosticsWithBookText	Diagnostik cetak BookProof nganggo teks buku.\nWong sing nyimpen file iki milih nyertakake teks buku: temuan, laporan lan tahap sing disimpen ngemot isi buku. Dumake mung ing panggonan sing ngidini buku iki didumake.\n
 PrintModelText.PrintDiagnosticsWithoutBookText	Diagnostik cetak BookProof tanpa teks buku.\nFile iki ngemot setelan cetak, pamriksan PDF sing ditulis, font, kothak kaca lan gambare, sarta jinis temuan. Setelan teks bebas, panjelasan temuan, jalur dokumen sarta teks lan nilai atribut ing tahap sing disimpen ora disertakake utawa diganti nganggo dawane ing kurung kothak.\n
 PrintModelText.PrintFontFamilyNotAvailable	Kulawarga font “{0}” ora diinstal lan ora disedhiyakake buku. Cetakan nggunakake font cadangan.
 PrintModelText.PrintFontLicenseForbidsEmbedding	Lisensi font “{0}” ora ngidini nempelake font (OS/2 fsType {1}).
 PrintModelText.PrintFontLicenseForbidsSubsetting	Lisensi font “{0}” mung ngidini nempelake font wutuh (OS/2 fsType {1}), dene PDF mung nempelake font minangka subset.
-PrintModelText.PrintFontLicensePermitsBitmapsOnly	Lisensi font “{0}” mung ngidini nempelake bitmap (OS/2 fsType {1}), dene PDF nempelake outline.
+PrintModelText.PrintFontLicensePermitsBitmapsOnly	Lisensi font “{0}” mung ngidini nempelake bitmap (OS/2 fsType {1}), dene PDF nempelake wangun vektor.
 PrintModelText.PrintMetadataFileNotPackage	File iki dudu dokumen paket OPF.
 PrintModelText.PrintMetadataFileStatesNothing	File OPF ora nyebut metadata sing digunakake cetakan.
-PrintModelText.PrintOnlyCssImportRefused	CSS khusus cetak, baris {0}: @import ora digunakake, amarga CSS khusus cetak ora ngemot lembar gaya liyane.
+PrintModelText.PrintOnlyCssImportRefused	CSS khusus cetak, baris {0}: @import ora digunakake, amarga ora ana lembar gaya liyane sing dimuat CSS khusus cetak.
 PrintModelText.PrintOnlyCssNotClosed	CSS khusus cetak duwe blok, string, komentar utawa kurung sing ora ditutup; kabeh isine ora digunakake.
 PrintModelText.PrintOnlyCssResourceRefused	CSS khusus cetak, baris {0}: “{1}” ora digunakake, amarga CSS khusus cetak ora nyebut sumber daya.
 PrintModelText.PrintOnlyCssRuleNotSupported	CSS khusus cetak, baris {0}: {1} ora digunakake. CSS khusus cetak nampa aturan gaya, @media, @supports lan @page.
@@ -2149,8 +2149,8 @@ PrintModelText.PrintPdfFontNotEmbedded	Font {0} ora ditempelake ing file; panamp
 PrintModelText.PrintPdfFonts	Font ing file: {0}, ditempelake {1}, minangka subset {2}: {3}.
 PrintModelText.PrintPdfHeadingsSkipLevels	Irah-irahan ing file kanthi tag sing nglangkahi tingkat: {0}.
 PrintModelText.PrintPdfImageBelowResolution	Gambar ing kaca {0} dicetak {1} ppi ({2} × {3} px ing {4} × {5} mm), kurang saka {6} ppi sing disebut profil: piksel gambar buku kurang.
-PrintModelText.PrintPdfImages	Panempatan gambar ing file: {0}; resolusi paling endhek {1} ppi; gambar sing digambar luwih cilik tinimbang piksele disampel ulang dadi {2}.
-PrintModelText.PrintPdfImagesKeptAsTheyAre	ora ana: gambar dijaga kaya ing buku
+PrintModelText.PrintPdfImages	Panempatan gambar ing file: {0}; resolusi paling endhek {1} ppi; sampel ulang kanggo gambar sing digambar luwih cilik tinimbang piksele: {2}.
+PrintModelText.PrintPdfImagesKeptAsTheyAre	ora ana, gambar dijaga kaya ing buku
 PrintModelText.PrintPdfMissingDisplayedTitle	ora njaluk panampil nampilake judhule.
 PrintModelText.PrintPdfMissingEmbeddedFonts	ora kabeh font ditempelake.
 PrintModelText.PrintPdfMissingLanguage	ora nyebut basa.
@@ -2160,7 +2160,7 @@ PrintModelText.PrintPdfMissingStructureTree	ora duwe wit struktur.
 PrintModelText.PrintPdfMissingXmp	ora duwe metadata XMP.
 PrintModelText.PrintPdfNoBleedBox	Profil nyebut luwihan kethok {0} mm, nanging file ora duwe kothak luwihan: kacane rampung ing garis kethokan.
 PrintModelText.PrintPdfNoBox	ora ana
-PrintModelText.PrintPdfNoClaim	tanpa kesesuaian
+PrintModelText.PrintPdfNoClaim	tanpa standar
 PrintModelText.PrintPdfNotTagged	Profil njaluk PDF kanthi tag, nanging file ora duwe wit struktur.
 PrintModelText.PrintPdfPageBoxes	Kaca ing file: {0}; kothak media {1}, kothak kethokan {2}, kothak luwihan {3}.
 PrintModelText.PrintPdfPageSizeDiffers	Kaca {0} ing file ukurane {1}; profil nyebut {2} × {3} mm.
@@ -2168,7 +2168,7 @@ PrintModelText.PrintPdfTablesWithoutHeaders	Tabel ing file kanthi tag sing ora d
 PrintModelText.PrintPdfTagged	File duwe tag: {0} elemen struktur ({1}).
 PrintModelText.PrintProfileEmbeddedCoverNotValid	Sampul sing ditempelake mbutuhake jeneng file sing valid lan gambar sing didhukung kanthi ukuran paling gedhe 1 MiB.
 PrintModelText.PrintPublicationDateNotValid	Tanggal terbit “{0}” dudu tanggal kaya 2026-05-01. PDF ora nyebut tanggal terbit.
-PrintModelText.PrintRangeEmpty	Kaca sing dipilih ora disebut. Sebutna ing rentang kaca khusus, kaya 5-9, 12 utawa 20-, utawa pilih kabeh kaca.
+PrintModelText.PrintRangeEmpty	Kaca sing dipilih ora disebut. Sebutake ing rentang kaca khusus, kaya 5-9, 12 utawa 20-, utawa pilih kabeh kaca.
 PrintModelText.PrintRangeNotReadable	“{0}” ing rentang kaca khusus ora nyebut kaca. Tulis nomer lan rentang kaca, kaya 5-9, 12 utawa 20-.
 PrintModelText.PrintRangeOutsidePrint	Rentang kaca khusus “{0}” ora nyebut kaca ing cetakan iki. Kaca pungkasane {1}.
 PrintModelText.PrintRangePastEnd	Rentang kaca khusus “{0}” ngliwati kaca pungkasan, {1}. Output rampung ing kaca iku.
@@ -2178,7 +2178,7 @@ PrintModelText.PrintReplacementCoverSourcePreferred	Buku duwe kaca sampul dhewe 
 PrintModelText.PrintReplacementCoverTitlePageGenerated	Profil nggawe kaca judhul kanggo ngganti sampul, mula gambar sampul pangganti ora dicetak.
 PrintModelText.PrintSettingUnknown	Setelan cetak ora dingerteni: {0}
 PrintModelText.PrintSettingValueNotAccepted	Setelan cetak “{0}” ora nampa nilai {1}.
-PrintModelText.PrintStylePropertyNameNotValid	“{0}” ing daptar properti CSS sing dicopot dudu jeneng properti; diabaikan.
+PrintModelText.PrintStylePropertyNameNotValid	“{0}” ing daptar properti CSS sing dicopot dudu jeneng properti; dilirwakake.
 PrintModelText.PrintTitlePageDescription	Katrangan
 PrintModelText.PrintTitlePageIsbn	ISBN
 PrintModelText.PrintTitlePageLanguage	Basa
@@ -2243,7 +2243,7 @@ PrintSetupText.PaperPickerFormats	Format kertas
 PrintSetupText.PaperPickerSearch	Golek kertas miturut jeneng, standar utawa ukuran
 PrintSetupText.PaperSize	{0:0.###} × {1:0.###} {2}
 PrintSetupText.PaperStandardMarked	{0}, {1}
-PrintSetupText.PaperStatusConvention	Pakulinan dagang, dudu standar: percetakan bisa ngethok kanthi ukuran sing rada beda.
+PrintSetupText.PaperStatusConvention	Pakulinan dagang, dudu standar: tukang cetak bisa ngethok kanthi ukuran sing rada beda.
 PrintSetupText.PaperStatusCustom	Ukuran panjenengan dhewe.
 PrintSetupText.PaperStatusReplaced	{0}, standar sing wis dicabut. {1} isih nemtokake ukuran iki.
 PrintSetupText.PaperStatusStandard	{0}, standar sing isih ditrapake.
@@ -2496,7 +2496,7 @@ PrintSetupText.PrintMarginBookCompact	Buku · ringkes
 PrintSetupText.PrintMarginBookGenerous	Buku · longgar
 PrintSetupText.PrintMarginBorderless	Tanpa pinggir
 PrintSetupText.PrintMarginBottom	Ngisor
-PrintSetupText.PrintMarginClassicalNinths	Sangangan klasik
+PrintSetupText.PrintMarginClassicalNinths	Prasanga klasik
 PrintSetupText.PrintMarginCustom	Khusus
 PrintSetupText.PrintMarginCustomCommand	Margin khusus…
 PrintSetupText.PrintMarginEdgeLimit	Margin khusus ambane paling akeh {0:0.###} {1}. Pilih prasetel liyane kanggo ngedit pinggire.
@@ -2560,7 +2560,7 @@ PrintSetupText.PrintPreviewPreparing	Nyiapake pratinjau cetak…
 PrintSetupText.PrintPreviewScale	{0} %
 PrintSetupText.PrintPreviewSheetsDoNotFit	Sisih lembar ora bisa ditampilake: kaca ing siji sisih mbutuhake {0} × {1} mm bareng luwihan kethoke, nanging lembar nyetak {2} × {3} mm.
 PrintSetupText.PrintPreviewSideOf	Lembar {0} saka {1}, {2}
-PrintSetupText.PrintPreviewSignatureNotWholeSheets	Kateren {0} kaca ora bisa digawe saka lembar tekuk wutuh sing saben siji isi patang kaca. Pilih kelipatan papat.
+PrintSetupText.PrintPreviewSignatureNotWholeSheets	Kateren {0} kaca ora bisa digawe saka lembar tekuk wutuh sing saben siji isi patang kaca. Pilih cacah kaca sing bisa dipara papat.
 PrintSetupText.PrintPreviewTextInPrinterMargin	Teks tekan pinggir sing ora bisa dicetak printer, yen kaca dicetak ing kertas ukurane dhewe. Pilih margin sing luwih amba utawa lembar sing luwih gedhe.
 PrintSetupText.PrintPreviewTextOutsideTrim	Geseran ganjil/genep mindhah area teks ngliwati pinggir kaca.
 PrintSetupText.PrintPreviewThumbnails	Kaca cetakan
@@ -2577,7 +2577,7 @@ PrintSetupText.PrintProfileMetadataImported	Metadata cetak diimpor saka {0}: {1}
 PrintSetupText.PrintProfileMetadataNotUsable	Cetakan ora bisa nggunakake nilai saka: {0}.
 PrintSetupText.PrintSettingAlign	Perataan
 PrintSetupText.PrintSettingAltFromMetadata	Isi teks alternatif sing ilang saka metadata gambar
-PrintSetupText.PrintSettingBackOffsetX	Geseran mburi mendatar
+PrintSetupText.PrintSettingBackOffsetX	Geseran mburi nyamping
 PrintSetupText.PrintSettingBackOffsetXHelp	Kalibrasi printer kanggo sisih mburi: cetak lembar uji, ukur sepira geseran sisih mburi saka sisih ngarep, banjur lebokake jarak kosok baline. Nilai positif mindhah nengen lan mudhun miturut cetakan sisih mburi.
 PrintSetupText.PrintSettingBackOffsetY	Geseran mburi mudhun
 PrintSetupText.PrintSettingBinding	Pinggir jilidan
@@ -2608,7 +2608,7 @@ PrintSetupText.PrintSettingCopies	Salinan
 PrintSetupText.PrintSettingCoverAspect	Jaga rasio aspek sampul
 PrintSetupText.PrintSettingCoverAspectHelp	Ngepasake gambar pangganti ing area teks kanthi proporsine; yen mati, gambar ngebaki area. Kaca sampul buku dhewe dicetak miturut gaya buku.
 PrintSetupText.PrintSettingCoverFile	Gambar sampul pangganti
-PrintSetupText.PrintSettingCoverFileHelp	File PNG, JPEG, GIF utawa WebP ing komputer iki, mung digunakake ing cetakan: profil nyimpen jalure, lan gambar ora disalin menyang proyek utawa EPUB. Sampul buku ing ruang kerja Penerbitan ngowahi sampul buku dhewe.
+PrintSetupText.PrintSettingCoverFileHelp	File PNG, JPEG, GIF utawa WebP ing komputer iki, mung digunakake ing cetakan: profil nyimpen jalure, lan gambar ora disalin menyang proyek utawa EPUB. Sampul buku ing ruang kerja Panerbitan ngowahi sampul buku dhewe.
 PrintSetupText.PrintSettingCoverMode	Sampul
 PrintSetupText.PrintSettingCreep	Geseran saben lembar
 PrintSetupText.PrintSettingCropMarks	Tandha kethok lan tekuk
@@ -2646,11 +2646,11 @@ PrintSetupText.PrintSettingFooterText	Cithakan footer
 PrintSetupText.PrintSettingFootnoteNumbering	Panomeran cathetan sikil
 PrintSetupText.PrintSettingFootnotePlacement	Cathetan sikil
 PrintSetupText.PrintSettingFootnoteTitle	Irah-irahan cathetan
-PrintSetupText.PrintSettingFrontOffsetX	Geseran ngarep mendatar
+PrintSetupText.PrintSettingFrontOffsetX	Geseran ngarep nyamping
 PrintSetupText.PrintSettingFrontOffsetXHelp	Kalibrasi printer: mindhah sisih ngarep saben lembar nalika dicetak, kanggo ngimbangi panggonan sing dipilih printer. Nilai positif mindhah nengen lan mudhun.
 PrintSetupText.PrintSettingFrontOffsetY	Geseran ngarep mudhun
 PrintSetupText.PrintSettingFrontRoman	Angka Romawi ing bagean ngarep
-PrintSetupText.PrintSettingGridColumns	Kaca mendatar
+PrintSetupText.PrintSettingGridColumns	Kaca nyamping
 PrintSetupText.PrintSettingGridColumnsHelp	Digunakake imposisi N kaca: pira kaca sing jejer ing saben sisih lembar.
 PrintSetupText.PrintSettingGridRows	Kaca mudhun
 PrintSetupText.PrintSettingGridRowsHelp	Digunakake imposisi N kaca: pira larik kaca ing saben sisih lembar.
@@ -2725,10 +2725,10 @@ PrintSetupText.PrintSettingOrphans	Minimal baris lola
 PrintSetupText.PrintSettingOtherCss	Properti CSS liyane sing dicopot
 PrintSetupText.PrintSettingOutputProfile	Profil piranti output
 PrintSetupText.PrintSettingPageMap	Peta nomer kaca lanjutan
-PrintSetupText.PrintSettingPageMapHelp	Siji pranyatan ing saben baris utawa ing antarane titik koma; # miwiti komentar. Panomeran miturut kaca fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Pencerminan: align = outside, inside utawa center. Cithakan uga bisa nyebut {{physical}} lan {{historical}}. Ora ana isi peta sing dilakokake.
+PrintSetupText.PrintSettingPageMapHelp	Siji pranyatan ing saben baris utawa ing antarane titik koma; # miwiti komentar. Panomeran miturut kaca fisik: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varian: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Cerminan: align = outside, inside utawa center. Cithakan uga bisa nyebut {{physical}} lan {{historical}}. Ora ana isi peta sing dilakokake.
 PrintSetupText.PrintSettingPaper	Ukuran kethok
 PrintSetupText.PrintSettingPdfCompress	Kompres output
-PrintSetupText.PrintSettingPdfFormat	Kesesuaian output
+PrintSetupText.PrintSettingPdfFormat	Standar output
 PrintSetupText.PrintSettingPdfImageDpi	DPI target gambar (0 = asli)
 PrintSetupText.PrintSettingPdfImageQuality	Kualitas JPEG gambar sing disampel ulang
 PrintSetupText.PrintSettingPdfLinks	Jaga hyperlink
@@ -2757,7 +2757,7 @@ PrintSetupText.PrintSettingSheetPaper	Lembar fisik
 PrintSetupText.PrintSettingSheetScale	Ukuran kaca ing lembar
 PrintSetupText.PrintSettingSheetScaleHelp	Paske karo lembar nggedhekake utawa nyilikake kaca kanthi rata nganti ngebaki area sing bisa dicetak printer. Tampilan lembar lan priksa pracetak nyebut skalane. Ing ukuran nyata ora ana sing diskala.
 PrintSetupText.PrintSettingSignaturePages	Kaca saben kateren
-PrintSetupText.PrintSettingSignaturePagesHelp	Digunakake kateren khusus: kelipatan papat, amarga saben lembar tekuk ngemot patang kaca.
+PrintSetupText.PrintSettingSignaturePagesHelp	Digunakake kateren khusus: cacah kaca sing bisa dipara papat, amarga saben lembar tekuk ngemot patang kaca.
 PrintSetupText.PrintSettingSize	Ukuran dhasar
 PrintSetupText.PrintSettingSizeMap	Skala ukuran font
 PrintSetupText.PrintSettingSizeMapHelp	Ukuran sing dadi pasangan tingkat font logis.
@@ -2775,7 +2775,7 @@ PrintSetupText.PrintSettingStateExplicitEmpty	Kanthi eksplisit kosong utawa nol 
 PrintSetupText.PrintSettingStateFromBookCss	Saka CSS buku ({1}): {0}
 PrintSetupText.PrintSettingStateFromDevice	Saka piranti output: {0}
 PrintSetupText.PrintSettingStateFromPageDirection	Saka arah kaca buku: {0}
-PrintSetupText.PrintSettingStateInherited	Turunan (default {0})
+PrintSetupText.PrintSettingStateInherited	Warisan (default {0})
 PrintSetupText.PrintSettingStateInterfaceOnly	Mung ngowahi carane antarmuka nampilake nilai; ora digunakake cetakan
 PrintSetupText.PrintSettingStateOverridesBookCss	Disetel ing profil; ngganti {0} saka CSS buku
 PrintSetupText.PrintSettingStateOverridesPageDirection	Disetel ing profil; ngganti {0} saka arah kaca buku
@@ -2823,7 +2823,7 @@ PrintSetupText.PrintSettingsCategoryStructureDetection	Deteksi struktur
 PrintSetupText.PrintSettingsCategoryTextNormalization	Normalisasi teks
 PrintSetupText.PrintSettingsCategoryTransformRules	Aturan transformasi
 PrintSetupText.PrintSettingsChangeField	Owahi {0}
-PrintSetupText.PrintSettingsFindingRefusedValue	{0} ({1}): nilai {2} ora ditampa, mula isian iki manut turunan
+PrintSetupText.PrintSettingsFindingRefusedValue	{0} ({1}): nilai {2} ora ditampa, mula isian iki nganggo nilai warisan
 PrintSetupText.PrintSettingsFindingUnsupportedSetting	{0}: setelan ora didhukung, dijaga tanpa owahan
 PrintSetupText.PrintSettingsFindingsExplained	Isian iki ora ana pengaruhe ing kene lan ditulis maneh tanpa owahan nalika diekspor. Pilih nilai sing ditolak kanggo nampilake isiane; Enter pindhah mrana.
 PrintSetupText.PrintSettingsFindingsHeading	Temuan profil ({0})
@@ -2852,13 +2852,13 @@ PrintSetupText.PrintTabPageLayout	Tata Letak Kaca
 PrintSetupText.PrintTabPreparation	Panyiapan
 PrintSetupText.PrintTabPrintOutput	Output Cetak
 PrintSetupText.PrintTabTypesetting	Tipografi
-PrintSetupText.PrintPreparationReset	Normalisasi teks, heuristik lan deteksi struktur manut turunan maneh.
+PrintSetupText.PrintPreparationReset	Normalisasi teks, heuristik lan deteksi struktur nganggo nilai warisan maneh.
 PrintSetupText.PrintProfileApplied	Proyek nggunakake profil cetak “{0}” sing disimpen.
 PrintSetupText.PrintProfileCouldNotBeStored	Profil cetak ora bisa disimpen.
 PrintSetupText.PrintProfileDuplicated	Profil cetak “{0}” iku salinan saka sing sadurunge.
 PrintSetupText.PrintProfileKept	Profil cetak “{0}” disimpen bareng prasetel panjenengan.
 PrintSetupText.PrintProfileNewName	Profil cetak
-PrintSetupText.PrintProfileStarted	Profil cetak anyar “{0}”: saben setelan manut turunan.
+PrintSetupText.PrintProfileStarted	Profil cetak anyar “{0}”: saben setelan nganggo nilai warisan.
 PrintSetupText.PrintSettingRefused	{0} ora diowahi: {1}
 PrintSetupText.PrintSettingRevealed	{0} ana ing inspektur setelan cetak.
 PrintSetupText.PrintSettingsUseProfile	Gunakake profil “{0}”
@@ -2943,12 +2943,12 @@ PrintText.PrintParagraphSpacingModesConflict	Profil nguripake “tanpa jarak par
 PrintText.PrintPdfSettingNotApplied	Cetakan ora nrapake setelan “{0}” kaya sing disebut profil: versi iki ora bisa.
 PrintText.PrintPreparationCssRuleNeedsInlineStyles	Aturan CSS ing profil cetak mbutuhake gaya inline dijaga.
 PrintText.PrintPreparationDocumentUnreadable	Heuristik ora bisa maca {0}; dicetak kaya sing ditulis.
-PrintText.PrintPreparationIndentsKept	Inden sing diketik tetep kaya sing ditulis ing cetakan amarga inden CSS-e ora bisa disetel: {0}
+PrintText.PrintPreparationIndentsKept	Inden sing diketik tetep kaya sing ditulis ing cetakan amarga inden CSS ora bisa disetel: {0}
 PrintText.PrintPreparationLeftForReview	Usulan heuristik sing kurang kuwat kanggo ditrapake ing cetakan tanpa pangawasan: {0}; tinjau nganggo Pangolahan heuristik.
 PrintText.PrintPreparationRegexNeedsTextRule	Mung aturan teks ing profil cetak sing ndhukung ekspresi reguler.
 PrintText.PrintPreparationRuleName	Aturan cetak {0}
 PrintText.PrintPreparationRuleNotApplied	Aturan cetak {0} ora ditrapake. {1}
-PrintText.PrintRunningTextDoesNotFit	Header utawa footer ora cukup: margin ora duwe papan ing jarake, utawa tekse luwih amba tinimbang area teks.
+PrintText.PrintRunningTextDoesNotFit	Papan kanggo header utawa footer ora cukup: margin ora duwe papan ing jarake, utawa tekse luwih amba tinimbang area teks.
 PrintText.PrintRunningTokenUnknown	Header utawa footer nyebut “{0}”, sing dudu token; dicetak kaya sing ditulis.
 PrintText.PrintShorthandsNotExpanded	Deklarasi singkatan ing {1} sing dijaga kaya sing ditulis, amarga nilaine ora bisa dipisah kanthi mesthi: {0}.
 PrintText.PrintLineHeightsNotCompared	Dhuwur baris ing {1} sing ora bisa dibandhingake karo dhuwur baris minimal lan dijaga kaya sing ditulis: {0}.
@@ -2956,11 +2956,11 @@ PrintText.PrintColorShorthandsNotFiltered	Deklarasi singkatan ing {1} sing tetep
 PrintText.PrintStyleSourceLines	{0}, baris {1}
 PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ora nyambung menyang lembar gaya sing padha karo dokumen pisanan; ing tata letak cetak saben lembar gaya ditrapake ing kabeh buku.
 PrintText.ThePrintLayoutCannotDrawAnImage	Tata letak cetak ora bisa nggambar gambar {0}.
-PrintText.ThePrintLayoutCannotLoadAResource	Tata letak cetak ora bisa ngemot {0}; sing ngrujuk mrana dicetak tanpa sumber daya iku.
+PrintText.ThePrintLayoutCannotLoadAResource	{0} ora bisa dimuat ing tata letak cetak; sing ngrujuk mrana dicetak tanpa sumber daya iku.
 PrintText.ThePrintLayoutCannotReadADocument	{0} ora bisa didekode nganggo enkoding sing dideklarasikake; ora dicetak.
 PrintText.PrintContentNotSupported	{1} duwe konten sing ora bisa ditata cetakan kaya karepe buku: <{0}>, {2}×. Bandhingake kaca cetak karo buku.
-PrintText.PrintFormulaCutOff	Ana rumus ing {0} sing luwih amba tinimbang kacane, mula kethok.
-PrintText.ThePrintLayoutClipsText	Teks “{0}” kethok dening kothak sing ngemot.
+PrintText.PrintFormulaCutOff	Ana rumus ing {0} sing luwih amba tinimbang kacane, mula kekethok.
+PrintText.ThePrintLayoutClipsText	Teks “{0}” kekethok kothak sing ngemot.
 PrintText.ThePrintLayoutDoesNotCarryRootAttributes	Tata letak cetak ora nrapake atribut {1} saka elemen root utawa body ing {0}.
 PrintText.ThePrintLayoutMissesADocument	Urutan maca ndhaptar {0}, sing ora ana ing buku; ora dicetak.
 PrintText.ThePrintMarginPresetIsUnknown	Prasetel margin “{0}” ora dingerteni; kaca nggunakake margin “{1}”.
@@ -2996,7 +2996,7 @@ ProjectsErrors.NotABookProofProject	Dudu proyek BookProof.
 ProjectsErrors.OpenABookFirst	Buka buku dhisik.
 ProjectsErrors.OpenARevisionEPUBFirst	Buka EPUB revisi dhisik.
 ProjectsErrors.OpenARevisionFirst	Buka revisi dhisik.
-ProjectsErrors.OptimizationTargetChanged	Revisi, draf utawa profil owah. Pratinjau optimalisasi maneh.
+ProjectsErrors.OptimizationTargetChanged	Revisi, draf utawa profil owah. Gawe pratinjau optimalisasi maneh.
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	Cakupan bandhingan proyek ora didhukung. Proyek ora dibukak lan ora diowahi.
 ProjectsErrors.ProjectContainsADuplicateArchiveEntry	Proyek ngemot entri arsip dobel: {0}
 ProjectsErrors.ProjectContainsANoncanonicalArchivePath	Proyek ngemot jalur arsip sing ora kanonik: {0}
@@ -3014,7 +3014,7 @@ ProjectsErrors.TheProjectManifestMustBeAJSONObject	Manifes proyek kudu objek JSO
 ProjectsErrors.TheRevisionChangedWhileApplyingDraftsRetryWithThe	Revisi owah nalika draf ditrapake; coba maneh nganggo buku saiki.
 ProjectsErrors.TheRevisionMustBeAnEPUB	Revisi kudu EPUB.
 ProjectsErrors.TheSessionChangedWhileRestoringHistoryYourCurrentWork	Sesi owah nalika riwayat dipulihake. Garapan panjenengan saiki dijaga.
-ProjectsErrors.UnsupportedDockingSettings	Setelan docking ora didhukung; default piranti sing aman dipulihake. Simpen salinan kompatibilitas.
+ProjectsErrors.UnsupportedDockingSettings	Setelan pamasangan panel ora didhukung; default piranti sing aman dipulihake. Simpen salinan kompatibilitas.
 ProjectsErrors.UnsupportedSavedLayout	Tata letak ruang kerja sing disimpen ora didhukung; default sing aman dipulihake kanggo tata letak iku.
 ProjectsErrors.UnsupportedWorkspaceSettings	Versi setelan ruang kerja ora didhukung; tampilan default dipulihake.
 ProjectsErrors.WorkspaceSettingsCouldNotBeFullyRestoredSaveA	Setelan ruang kerja ora bisa dipulihake kabeh. Simpen salinan kompatibilitas nganggo jeneng file sing beda; proyek asli kudu tetep ora owah.
@@ -3064,7 +3064,7 @@ ProofingText.ProofingSettingsProjectScope	Preferensi iki disimpen bareng proyek.
 ProofingText.RemoveAllProofingIgnores	Copot kabeh pangecualian
 ProofingText.RemoveProofingIgnore	Copot pangecualian sing dipilih
 ProofingText.RepeatedTextCount	Kamungkinan cuplikan mbaleni ({0})
-ProofingText.RepeatedTextDismiss	Tutup temuan
+ProofingText.RepeatedTextDismiss	Singkirake temuan
 ProofingText.RepeatedTextFinding	{0} · Posisi pisanan {1} · Posisi mbaleni {2}
 ProofingText.RepeatedTextGoToFirst	Menyang panggonan pisanan
 ProofingText.RepeatedTextGoToRepeat	Menyang cuplikan sing mbaleni
@@ -3088,7 +3088,7 @@ ProofingText.RibbonRepeatedText	Teks mbaleni
 ProofingText.RibbonReplaceAllMatchingFindings	Ganti kabeh temuan sing cocok
 ProofingText.RibbonSpelling	Ejaan
 ProofingText.ScriptFinding	{0} · Aksara {1} · Saran {2} · Posisi sumber {3}
-ProofingText.ScriptNoSuggestion	Ora ana pangganti sing yakin
+ProofingText.ScriptNoSuggestion	Ora ana pangganti sing bisa diandelake
 ProofingText.SpellingProofingUnavailable	Ora ana kamus ejaan kanggo {0}. Selehake file .bookproofdict kanggo basa iku ing {1}.
 ProofingText.RibbonDictionaries	Kamus
 ProofingText.TypographyGroup	Tipografi
@@ -3104,7 +3104,7 @@ ProofingText.ProofingIssueLine	baris {0}, kolom {1}
 ProofingText.ProofingNoReferenceBasis	{0} · pamriksan basa siji buku nganggo kamus lan aturan; buku referensi ora dibutuhake.
 ProofingText.ProofingQueueRequiresCheck	Lakokake Priksa kanggo ngisi masalah basa ing revisi saiki.
 ProofingText.ProofingStatusAccepted	Ditampa
-ProofingText.ProofingStatusIgnored	Diabaikan
+ProofingText.ProofingStatusIgnored	Dilirwakake
 ProofingText.ProofingSuggestionChoices	Saran
 ProofingText.ProofingSuggestionChoicesHelp	Pilih pangganti sing ditrapake ing temuan sing dipilih lan temuan liyane sing cocok.
 ProofingText.ProofingSuggestionsEmpty	Ora ana saran basa sing dipilih
@@ -3141,21 +3141,21 @@ ProofingText.TypographyFinding	{0}: “{1}” → “{2}”
 ProofingText.TypographyMissingHardSpace	Kurang spasi tanpa pedhot sadurunge tandha waca
 ProofingText.TypographySpaceBeforePunctuation	Spasi sadurunge tandha waca
 ProofingText.ProofingFilterEmpty	Ora ana temuan basa sing cocok karo saringan iki.
-ProofingText.ProofingOccurrenceIgnored	Temuan iki diabaikan kanggo sesi iki.
-ProofingText.ProofingIgnoreAllConfirmation	Abaikan temuan sing cocok kanggo “{0}” ing {1} sajrone {2}?
+ProofingText.ProofingOccurrenceIgnored	Temuan iki dilirwakake kanggo sesi iki.
+ProofingText.ProofingIgnoreAllConfirmation	Lirwakake temuan sing cocok kanggo “{0}” ing {1} sajrone {2}?
 ProofingText.ProofingIgnoreRuleSaved	Aturan pangecualian disimpen ing proyek iki.
 ProofingText.LiveProofingChangedSource	Pamriksan langsung sumber sing owah
 ProofingText.ProofingExcludeRange	Singkirake rentang iki saka pamriksan
 ProofingText.ProofingRangeExcluded	Rentang iki disingkirake saka pamriksan basa ing proyek iki.
-ProofingText.ProofingRangeRestored	Rentang iki manut pamriksan basa turunan maneh.
-ProofingText.ProofingRestoreRange	Pulihake pamriksan basa turunan
+ProofingText.ProofingRangeRestored	Rentang iki manut pamriksan basa warisan maneh.
+ProofingText.ProofingRestoreRange	Pulihake pamriksan basa warisan
 ProofingText.RibbonExcludeSelectionFromProofing	Singkirake pilihan saka pamriksan basa
 ProofingText.LiveProofingInvalidDraft	Pamriksan langsung diselani amarga draf ora valid.
 ProofingText.LiveProofingWaiting	Ngenteni teks revisi sing valid kanggo dipriksa.
-ProofingText.ProofingFindingResolved	Temuan iki wis ditampa utawa diabaikan.
-ProofingText.ProofingReadOnlyPane	Asli lan PDF mung diwaca. Pindhah menyang temuan ing revisi kanggo ngoreksi utawa ngabaikan.
-ProofingText.RibbonIgnoreAll	Abaikan kabeh
-ProofingText.RibbonIgnoreOnce	Abaikan sepisan
+ProofingText.ProofingFindingResolved	Temuan iki wis ditampa utawa dilirwakake.
+ProofingText.ProofingReadOnlyPane	Asli lan PDF mung diwaca. Pindhah menyang temuan ing revisi kanggo ngoreksi utawa nglirwakake.
+ProofingText.RibbonIgnoreAll	Lirwakake kabeh
+ProofingText.RibbonIgnoreOnce	Lirwakake sepisan
 ProofingText.SelectProofingIssueFirst	Pilih temuan basa dhisik.
 ProofingText.RibbonLiveCheck	Priksa langsung
 ProofingText.RibbonPreviousIssue	Masalah sadurunge
@@ -3176,12 +3176,12 @@ PublishingText.PublicationFindingNoDrafts	saben owahan wis ditrapake
 PublishingText.PublicationFindingPendingDrafts	draf sing diowahi: {0}; ditrapake nalika ekspor
 PublishingText.PublicationFindingValidationAwaitsDrafts	asil iki saka revisi sing wis ditetepake, dudu draf sing diowahi: {0}
 PublishingText.PublicationFindingValidationBlocks	kesalahan sing ngalangi ekspor: {0}
-PublishingText.PublicationFindingValidationCurrent	anyar, tanpa kesalahan utawa pepeling
+PublishingText.PublicationFindingValidationCurrent	paling anyar, tanpa kesalahan utawa pepeling
 PublishingText.PublicationFindingValidationErrors	kesalahan: {0}; profil ngidini ekspor
 PublishingText.PublicationFindingValidationFailed	gagal: {0}
 PublishingText.PublicationFindingValidationNotRun	durung dilakokake
 PublishingText.PublicationFindingValidationStale	kadaluwarsa; lakokake maneh
-PublishingText.PublicationFindingValidationWarnings	anyar, pepeling: {0}
+PublishingText.PublicationFindingValidationWarnings	paling anyar, pepeling: {0}
 PublishingText.PublicationLevelAttention	Perlu digatekake
 PublishingText.PublicationLevelBlocking	Ngalangi ekspor
 PublishingText.PublicationLevelReady	Siap
@@ -3197,7 +3197,7 @@ PublishingText.PublicationPanel	Panel terbitan
 PublishingText.PublicationPanelState	{0} · {1} · bab: {2}. Ditampilake saka revisi sing wis ditetepake; draf sing ngenteni: {3}. {4}
 PublishingText.PublicationReadinessShown	Kesiapan terbitan: {0}
 PublishingText.RibbonPublication	Terbitan
-PublishingText.RibbonPublishing	Penerbitan
+PublishingText.RibbonPublishing	Panerbitan
 PublishingText.RibbonPreflight	Priksa pracetak
 PublishingText.EpubCheck	EPUBCheck
 PublishingText.RibbonPrintAndPdf	Cetak / PDF
@@ -3215,7 +3215,7 @@ ReadingText.CleanReadingTools	Piranti maca
 ReadingText.GoToSourcePage	Menyang kaca sumber
 ReadingText.InkBrushInvalid	Lebokake werna minangka #RRGGBB lan kekandelan saka {0} nganti {1}.
 ReadingText.InkBrushNotSaved	Werna lan kekandelan ora bisa disimpen.
-ReadingText.InkColorAmber	Tinta kuning sawo
+ReadingText.InkColorAmber	Tinta kuning tuwa
 ReadingText.InkColorBlue	Tinta biru
 ReadingText.InkColorCode	Werna minangka #RRGGBB
 ReadingText.InkColorGreen	Tinta ijo
@@ -3349,7 +3349,7 @@ ReferenceUiText.BibliographyPlacementEndOfBook	Ing pungkasan buku
 ReferenceUiText.BibliographyPlacementOwnDocument	Ing dokumen dhewe
 ReferenceUiText.BibliographySettingsIntro	Setelan iki disimpen bareng proyek. Gunakake Segerake sitasi kanggo nrapake owahan ing daptar pustaka gaweyan sing wis ana lan nganyari sitasine ing langkah sing padha.
 ReferenceUiText.BibliographyAdditionalItems	Sertakake uga rekaman iki sanajan ora disitasi
-ReferenceUiText.BibliographyNeedsRecords	Tautake sitasi utawa pilih rekaman ing Setelan daptar pustaka dhisik.
+ReferenceUiText.BibliographyNeedsRecords	Sambungake sitasi utawa pilih rekaman ing Setelan daptar pustaka dhisik.
 ReferenceUiText.BibliographyNeedsReadingOrder	Selehake kursor ing bab sing ana ing urutan maca buku, utawa pilih panggonan liya ing Setelan daptar pustaka.
 ReferenceUiText.BibliographySettingsCitationFormat	Format sitasi: {0}. {1} Iki ditemtokake gaya proyek {2}; pilih gaya liya ing Gaya sitasi kanggo ngowahi.
 ReferenceUiText.BibliographySettingsNoteStyle	Sitasi mlebu ing cathetan sikil.
@@ -3381,7 +3381,7 @@ ReferenceUiText.CitationFormatNote	cathetan
 ReferenceUiText.CitationFormatUnknown	format sitasi ora disebut
 ReferenceUiText.CitationStyleVersionChanged	Gaya gawan wis owah wiwit dipilih proyek (versi sing disimpen {0}). Yen digunakake maneh, versi saiki sing disimpen.
 ReferenceUiText.CitationStyleAllRendered	Pratinjau ngrender saben bagean gaya sing digunakake.
-ReferenceUiText.CitationStyleFindings	Bagean sing ora dirender miturut pratinjau: {0}:
+ReferenceUiText.CitationStyleFindings	Pratinjau nyebut bagean sing ora dirender ({0}):
 ReferenceUiText.CitationStylePreviewChoose	Pilih gaya kanggo ndeleng pratinjau sitasi lan daptar pustaka.
 ReferenceUiText.CitationStylePreviewCitations	Sitasi ing buku ({0} pisanan saka {1})
 ReferenceUiText.CitationStylePreviewLibrary	Buku durung duwe sitasi kanthi link; daptar pustaka nampilake rekaman pustaka sing pisanan.
@@ -3425,7 +3425,7 @@ ReferenceUiText.ReferenceImportCompleted	Rekaman bibliografi sing diimpor: {0}.
 ReferenceUiText.LocalReferenceLibraryChanged	Pustaka lokal owah nalika impor kabukak. Wiwiti impor maneh kanggo ndeleng rekaman saiki.
 ReferenceUiText.LocalReferenceLibraryInvalid	Pustaka bibliografi lokal ora bisa diwaca.
 ReferenceUiText.ImportABibliographicLibraryFirst	Impor dhisik pustaka bibliografi menyang proyek.
-ReferenceUiText.CitationLinked	“{0}” ditautake tanpa ngowahi tekse; rekaman: {1}.
+ReferenceUiText.CitationLinked	“{0}” disambungake tanpa ngowahi tekse; rekaman: {1}.
 ReferenceUiText.CitationLinkFilter	Golek rekaman
 ReferenceUiText.CitationLinkRecords	Rekaman bibliografi
 ReferenceUiText.CitationLocatorNone	Tanpa lokator
@@ -3436,10 +3436,10 @@ ReferenceUiText.CitationLocatorChapter	Bab
 ReferenceUiText.CitationLocatorSection	Bagean
 ReferenceUiText.CitationLocatorParagraph	Paragraf
 ReferenceUiText.CitationLocatorVolume	Jilid
-ReferenceUiText.LinkCitation	Tautake
+ReferenceUiText.LinkCitation	Sambungake
 ReferenceUiText.CitationLinkSelectedText	Teks sitasi “{0}” ing {1}. Teks ora ditulis maneh.
 ReferenceUiText.CitationRecordEdition	edisi {0}
-ReferenceUiText.NoLinkedCitations	Ora ana sitasi sing ditautake ing proyek iki.
+ReferenceUiText.NoLinkedCitations	Ora ana sitasi sing disambungake ing proyek iki.
 ReferenceUiText.UnlinkCitationsScope	Copot link
 ReferenceUiText.UnlinkCitationsSelection	Sitasi ing pilihan
 ReferenceUiText.UnlinkCitationsDocument	Sitasi ing dokumen iki
@@ -3456,7 +3456,7 @@ ReferenceUiText.CitationMoveUp	Pindhah munggah
 ReferenceUiText.CitationMoveDown	Pindhah mudhun
 ReferenceUiText.CitationRemoveRecord	Copot
 ReferenceUiText.CitationAddRecord	Tambah
-ReferenceUiText.SelectALinkedCitation	Ora ana siji sitasi kanthi link ing pilihan. Pilih sitasine, utawa tautake teks nganggo Tautake sing wis ana.
+ReferenceUiText.SelectALinkedCitation	Pilihan iki ora nuduhake siji sitasi kanthi link. Pilih sitasine, utawa sambungake teks nganggo Sambungake sing ana.
 ReferenceUiText.CitationEdited	“{0}” dianyari; rekaman sing disitasi: {1}; teks ora owah.
 ReferenceUiText.CitationInsertionPoint	Ing kursor ing {0}. Sitasi dirender nganggo basa “{1}” saka tekse.
 ReferenceUiText.CitationSelectedText	Teks sing dipilih: “{0}”
@@ -3466,7 +3466,7 @@ ReferenceUiText.CitationReplaceSelection	Ganti teks nganggo sitasi
 ReferenceUiText.CitationPreviewEmpty	Tambah rekaman kanggo ndeleng sitasi.
 ReferenceUiText.InsertCitation	Sisipake
 ReferenceUiText.CitationInsertionContextChanged	Kursor, draf utawa pustaka owah nalika sitasi disusun. Ora ana sing disisipake; tambah maneh.
-ReferenceUiText.CitationLinkContextChanged	Pilihan, draf utawa pustaka owah. Pilih maneh sitasi kanggo nautake.
+ReferenceUiText.CitationLinkContextChanged	Pilihan, draf utawa pustaka owah. Pilih maneh sitasi kanggo nyambungake.
 ReferenceUiText.CitationInserted	Sitasi “{0}” disisipake ing {1}.
 ReferenceUiText.ReferenceUsageHelp	Rekaman ing pustaka proyek iki dhewe. Ora ana sing diwaca saka pustaka online. Klik ping pindho kanggo menyang panggonan sing nyitasi rekaman.
 ReferenceUiText.ReferenceUsageSummary	Rekaman: {0} · disitasi: {1} · ora disitasi: {2} · sitasi: {3} · panggonan ora ketemu: {4}
@@ -3536,7 +3536,7 @@ ReferenceUiText.SourceCoordinatesDefined	Skema {0} wis ditemtokake.
 ReferenceUiText.SourceCoordinatesLabelUnreadable	“{0}” dudu label skema iki.
 ReferenceUiText.SourceCoordinatesShown	{0} ditampilake ing kaca PDF {1}.
 ReferenceUiText.SourceCoordinatesContextChanged	Buku, pindaian utawa sistem referensi owah; ora ana sing ditampilake.
-ReferenceUiText.ReferenceLocatorsHelp	Golek referensi kanonik kaya A51, B75, 514a utawa A51–53 ing skema referensi proyek iki. Lokator mung asale saka teks: aliran ulang, font, zoom, tampilan maca lan profil cetak ora ngowahi, lan lokator dudu tetenger kaca sumber buku utawa nomer kaca cetak gaweyan. Salin kutipan sing dipilih bareng lokatore, utawa ekspor salinan EPUB sing nampilake referensi saka siji skema.
+ReferenceUiText.ReferenceLocatorsHelp	Golek referensi kanonik kaya A51, B75, 514a utawa A51–53 ing skema referensi proyek iki. Lokator mung asale saka teks: panataan maneh, font, zoom, tampilan maca lan profil cetak ora ngowahi, lan lokator dudu tetenger kaca sumber buku utawa nomer kaca cetak gaweyan. Salin kutipan sing dipilih bareng lokatore, utawa ekspor salinan EPUB sing nampilake referensi saka siji skema.
 ReferenceUiText.ReferenceLocatorScheme	Skema
 ReferenceUiText.ReferenceLocatorAllSchemes	Kabeh skema
 ReferenceUiText.ReferenceLocatorText	Lokator
@@ -3602,8 +3602,8 @@ ReferenceUiText.EditionComparisonMissing	ora ana sing cocok ing sumber iki
 ReferenceUiText.EditionComparisonRow	{0} · {1} · {2}: {3}
 ReferenceUiText.EditionComparisonCorrespondence	Korespondensi
 ReferenceUiText.EditionComparisonConfirmHelp	Konfirmasi yen lokator sing dibandhingake ing larik sing dipilih nuduhake bagean teks sing padha karo lokator skema liya saka karya iki, kanthi dhasar sing wis dipriksa. Lokator saka skema karya liya dicathet minangka paralel lan didaptar kapisah.
-ReferenceUiText.EditionComparisonTargetScheme	Skema sing cocog
-ReferenceUiText.EditionComparisonTarget	Lokator sing cocog
+ReferenceUiText.EditionComparisonTargetScheme	Skema sing cocok
+ReferenceUiText.EditionComparisonTarget	Lokator sing cocok
 ReferenceUiText.EditionComparisonBasis	Dhasar (konkordansi, edisi, kaca)
 ReferenceUiText.EditionComparisonConfirm	Konfirmasi korespondensi
 ReferenceUiText.EditionComparisonRemove	Copot korespondensi
@@ -3688,10 +3688,10 @@ ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable	“{0}” dudu daptar ko
 ReferenceUiText.SourceCoordinatesOcrLanguagesMissing	Tesseract ora nduweni data latihan kanggo basa OCR iki: {0}. Pasang datane, utawa ganti utawa kosongake basa OCR; ora ana sing diimpor.
 ReferenceUiText.SourceCoordinatesOcrNoLanguages	Ora ana basa OCR sing diwenehake, mula kaca tanpa lapisan teks ora diwaca.
 ReferenceUiText.SourceCoordinatesAssignAtCaret	Tambah ing kursor
-ReferenceUiText.SourceCoordinatesImportRevisionPageMarkers	Impor tetenger revisi
-ReferenceUiText.SourceCoordinatesImportOriginalPageMarkers	Impor tetenger asli
+ReferenceUiText.SourceCoordinatesImportRevisionPageMarkers	Impor tetenger saka revisi
+ReferenceUiText.SourceCoordinatesImportOriginalPageMarkers	Impor tetenger saka asli
 ReferenceUiText.SourceCoordinatesNoCaret	Selehake kursor ing teks dokumen ing Kode utawa Desain, banjur bukak maneh koordinat sumber.
-ReferenceUiText.SourceCoordinatesOriginalSide	ing asli
+ReferenceUiText.SourceCoordinatesOriginalSide	ing teks asli
 ReferencesErrors.BibliographyHeadingInvalid	Ketik irah-irahan daptar pustaka paling dawa {0} karakter.
 ReferencesErrors.BibliographyHeadingInvalidCharacters	Irah-irahan daptar pustaka ora kena ngemot karakter sing ora valid ing XHTML.
 ReferencesErrors.ChooseABibliographicRecord	Pilih paling ora siji rekaman saka pustaka bibliografi proyek.
@@ -3720,8 +3720,8 @@ ReferencesErrors.SelectExistingCitationText	Pilih teks sitasi ing njero siji par
 ReferencesErrors.SelectQuotationText	Pilih teks sing arep dikutip ing dokumen revisi sing kalebu urutan maca, tanpa medhot tag.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Sistem referensi proyek nganggo format versi {0}; BookProof iki maca versi {1}. Bukak proyek ing BookProof sing luwih anyar.
 ReferencesErrors.ReferenceParallelSameWork	Paralel nyambungake bagean teks saka rong karya sing beda. Kanggo rong skema saka siji karya, konfirmasi korespondensi wae.
-ReviewEngineErrors.ReviewBatchIsStale	Rombongan tinjauan sing wis disarujuki owah. Pratinjau maneh cakupane saiki.
-ReviewEngineErrors.ReviewBatchNeedsFile	Pilih file sumber kanggo rombongan tinjauan iki.
+ReviewEngineErrors.ReviewBatchIsStale	Klompok tinjauan sing wis disarujuki owah. Pratinjau maneh cakupane saiki.
+ReviewEngineErrors.ReviewBatchNeedsFile	Pilih file sumber kanggo klompok tinjauan iki.
 ReviewEngineErrors.ReviewNeedsBothBooks	Bukak Asli lan Revisi sadurunge ninjau owahan.
 ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent	Sesi owah nalika mbenerake bedane. Garapan saiki tetep disimpen; bandhingake maneh.
 ReviewEngineErrors.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected	Owahan iki nglangkahi wates dokumen XHTML. Edit dokumen sing kena owahan siji-siji.
@@ -3742,7 +3742,7 @@ ReviewText.ChangeAspectStyle	Gaya
 ReviewText.ChangeAspectText	Teks
 ReviewText.ChangeChanged	Diowahi
 ReviewText.ChangeEvidenceBlockRole	Teks sing cocok nduweni tag blok sing beda. Peran semantike owah; karepe panulis isih perlu ditinjau.
-ReviewText.ChangeEvidenceEmbeddedStyle	Sumber CSS sing disematake beda ing sumber daya sing padha. Efek visual asil etungane bisa uga padha.
+ReviewText.ChangeEvidenceEmbeddedStyle	Sumber CSS sing ditempelake beda ing sumber daya sing padha. Efek visual asil etungane bisa uga padha.
 ReviewText.ChangeEvidenceFootnoteAdded	Ana cathetan sikil Revisi sing ora nduweni pasangan ing cathetan utawa teks utama Asli. Pamasangan otomatis perlu ditinjau.
 ReviewText.ChangeEvidenceFootnoteMissing	Ana cathetan sikil Asli sing ora nduweni pasangan ing cathetan utawa teks utama Revisi. Pamasangan otomatis perlu ditinjau.
 ReviewText.ChangeEvidenceFootnoteMoved	Ana cathetan sikil sing pindhah ing njero file utawa menyang file liya; pasangane ditemokake saka teks lan referensine, lan owahan teks ing njerone ditampilake ing kene. Pamasangan otomatis perlu ditinjau.
@@ -3753,18 +3753,18 @@ ReviewText.ChangeEvidenceFootnoteRenumbered	Referensi menyang cathetan sikil sin
 ReviewText.ChangeEvidenceFootnoteTextChanged	Teks cathetan sikil sing nduweni pasangan beda.
 ReviewText.ChangeEvidenceInlineSemantics	Tag semantik, basa, peran utawa target link beda ing teks sing cocok. Korespondensi lan wigatine perlu ditinjau.
 ReviewText.ChangeEvidenceInlineStyle	Cakupan kandel, miring, superskrip utawa subskrip beda ing teks cocok sing persis padha.
-ReviewText.ChangeEvidencePageBreakAdded	Revisi nduweni pamedhot kaca cetak sing ora ana padhane ing Asli. Pancocogan otomatis perlu ditinjau.
-ReviewText.ChangeEvidencePageBreakMissing	Pamedhot kaca cetak ing Asli ora ana padhane ing Revisi. Pancocogan otomatis perlu ditinjau.
+ReviewText.ChangeEvidencePageBreakAdded	Revisi nduweni pamedhot kaca cetak sing ora ana padhane ing Asli. Pancocokan otomatis perlu ditinjau.
+ReviewText.ChangeEvidencePageBreakMissing	Pamedhot kaca cetak ing Asli ora ana padhane ing Revisi. Pancocokan otomatis perlu ditinjau.
 ReviewText.ChangeEvidencePageBreakMoved	Pamedhot kaca cetak sing cocok ana ing teks sing beda: pamedhote pindhah.
 ReviewText.ChangeEvidencePageBreakRelabeled	Pamedhot kaca cetak sing cocok nduweni label kaca sing beda.
 ReviewText.ChangeEvidenceParagraphMerged	Paragraf digabung: teks sing cocok nglangkahi pamedhot paragraf asli ing njero siji paragraf revisi. Wates sumber daya wae ora dietung.
 ReviewText.ChangeEvidenceParagraphSplit	Paragraf dipisah: teks sing cocok nglangkahi pamedhot paragraf revisi ing njero siji paragraf asli. Wates sumber daya wae ora dietung.
 ReviewText.ChangeEvidencePunctuation	Ing potongan teks iki sing beda mung tandha wacan. Iki ora mbuktekake versi endi sing bener.
-ReviewText.ChangeEvidenceSemantic	Audit cathetan utawa metadata nemokake beda. Pancocogan otomatis lan wigatine perlu ditinjau.
+ReviewText.ChangeEvidenceSemantic	Audit cathetan utawa metadata nemokake beda. Pancocokan otomatis lan wigatine perlu ditinjau.
 ReviewText.ChangeEvidenceStyleDeclarations	Kelas utawa deklarasi sumber gaya inline beda ing teks sing cocok. Efek visual asil etungane bisa uga padha.
 ReviewText.ChangeEvidenceStylesheet	Teks sumber CSS beda. Efek visual asil etungane bisa uga padha.
 ReviewText.ChangeEvidenceText	Teks beda. Sebab lan benere perlu ditinjau.
-ReviewText.ChangeEvidenceWords	Ana tembung sing mung ana ing siji sisih. Kemungkinan ana sing kliwat iku saran otomatis; bisa uga pancen sengaja ditambah utawa dibusak.
+ReviewText.ChangeEvidenceWords	Ana tembung sing mung ana ing siji sisih. Tembung sing mbokmenawa kliwat mung saran otomatis; bisa uga pancen sengaja ditambah utawa dibusak.
 ReviewText.ChangeFileCaption	{0} · {1}
 ReviewText.ChangeGroupMany	{0} · owahan: {1}
 ReviewText.ChangeGroupOne	{0} · owahan: {1}
@@ -3774,7 +3774,7 @@ ReviewText.ChangeObservationLocations	Asli: {0}\nRevisi: {1}
 ReviewText.ChangeOverviewAccessible	Ringkesan owahan. {0}
 ReviewText.ChangeOverviewChoose	Pilih tandha kanggo nemokake owahan.
 ReviewText.ChangeOverviewEmpty	Ora ana owahan sing katon ing ringkesan.
-ReviewText.ChangeOverviewHelp	Ndhuwur: Asli. Ngisor: Revisi. Tandha isi nutupi teks sing owah; tandha kothong iku jangkar sisipan utawa busakan. Garis njaba nyambungake owahan sing dipilih. Tandha miring tegese wis ditinjau. Klik jalur kanggo milih owahan katon sing paling cedhak. Tombol panah pindhah miturut urutan bandhingan; Home/End mlumpat menyang owahan pisanan/pungkasan; Enter bali menyang owahan sing dipilih. Tandha sing rapet bisa tumpang tindhih; keyboard ngliwati saben owahan sing katon. Draf sing ngenteni ora dilebokake.
+ReviewText.ChangeOverviewHelp	Ndhuwur: Asli. Ngisor: Revisi. Tandha sing kaisi nutupi teks sing owah; tandha kothong iku jangkar sisipan utawa busakan. Garis pinggir nyambungake owahan sing dipilih. Tandha miring tegese wis ditinjau. Klik jalur kanggo milih owahan katon sing paling cedhak. Tombol panah pindhah miturut urutan bandhingan; Home/End mlumpat menyang owahan pisanan/pungkasan; Enter bali menyang owahan sing dipilih. Tandha sing rapet bisa tumpang tindhih; keyboard ngliwati saben owahan sing katon. Draf sing ngenteni ora dilebokake.
 ReviewText.ChangeOverviewPosition	{0} / {1} · {2}
 ReviewText.ChangeOverviewSelection	Owahan {0} saka {1}: {2}; {3}.\nAsli: {4}\nRevisi: {5}
 ReviewText.ChangePageSuffix	 · kaca {0}
@@ -3821,15 +3821,15 @@ ReviewText.RemovedLineMarker	−
 ReviewText.RestoredChangesCount	Dipulihake menyang teks asli: {0}; wis ora ana bedane
 ReviewText.RestoredChangesFilter	Dipulihake
 ReviewText.ReviewBatchCounts	Potongan sing katon: {0}; kaputusan anyar: {1}; wis ditinjau: {2}; file: {3}; potongan sing ora dilebokake: {4}.
-ReviewText.ReviewBatchDrafts	Draf sumber ngenteni sing ora dilebokake: {0}. “Wurungake” manut kawicaksanan riwayat draf/Revisi bebarengan.
+ReviewText.ReviewBatchDrafts	Draf sumber ngenteni sing ora dilebokake: {0}. “Wurungake” manut aturan riwayat draf/Revisi bebarengan.
 ReviewText.ReviewBatchFile	{0} · potongan sing katon: {1} · kaputusan anyar: {2}
-ReviewText.ReviewBatchFiles	File ing rombongan iki
-ReviewText.ReviewBatchHelp	Sing dilebokake mung potongan ing file sing didaptar sing cocok karo saringan Owahan saiki. Cakupan iki ora gumantung marang area sing katon ing editor. “Tampa” njaga teks Revisi lan nyathet kaputusan tanpa nyalin isi sumber. Kabeh rombongan dadi siji langkah sing ditetepake lan bisa diwurungake; “Wurungake” mung mulihake kaputusane rombongan iki lan njaga kaputusan sabanjure ing njaba rombongan.
+ReviewText.ReviewBatchFiles	File ing klompok iki
+ReviewText.ReviewBatchHelp	Sing dilebokake mung potongan ing file sing didaptar sing cocok karo saringan Owahan saiki. Cakupan iki ora gumantung marang area sing katon ing editor. “Tampa” njaga teks Revisi lan nyathet kaputusan tanpa nyalin isi sumber. Kabeh klompok dadi siji langkah sing ditetepake lan bisa diwurungake; “Wurungake” mung mulihake kaputusane klompok iki lan njaga kaputusan sabanjure ing njaba klompok.
 ReviewText.ReviewBatchSelectedChanges	Cakupan: mung owahan sing dipilih ing daptar Owahan lan ditampilake saringan saiki.
 ReviewText.ReviewBatchSelectedFile	Cakupan: potongan katon sing dijangkarake ing {0}. Revisi tetep disimpen.
-ReviewText.ReviewBatchTitle	Pratinjau kaputusan Revisi rombongan
+ReviewText.ReviewBatchTitle	Pratinjau klompok kaputusan Revisi
 ReviewText.ReviewBatchVisibleQueue	Cakupan: antrean Owahan sing cocok karo saringan saiki, ing kabeh file sing didaptar.
-ReviewText.ReviewBatchWholeBook	Tinjauan sabuku wutuh
+ReviewText.ReviewBatchWholeBook	Tinjauan buku wutuh
 ReviewText.ReviewFilter	Saringan tinjauan
 ReviewText.ReviewedChangesFilter	Wis ditinjau
 ReviewText.ReviewedCount	Wis ditinjau: {0}
@@ -3850,10 +3850,10 @@ ReviewText.VisibleChangeCount	Owahan: {0} saka {1}{2}
 ReviewText.FindChangeLocation	Owahan {0} · {1} · {2}
 ReviewText.Correction	Koreksi
 ReviewText.AnalyzingChangeTypes	Nganalisis jinis owahan sing wis ditetepake…
-ReviewText.ChangeTypesStale	Bandhingan owah. Bukak maneh jinis owahan sadurunge navigasi.
+ReviewText.ChangeTypesStale	Bandhingan owah. Bukak maneh jinis owahan sadurunge pindhah menyang owahan.
 ReviewText.ComparisonContentCommittedSources	Isi bandhingan: {0} · sumber sing wis ditetepake
 ReviewText.ComparisonOptions	Opsi bandhingan
-ReviewText.ComparisonOptionsSummary	Isi bandhingan: {0}. Lirwakake spasi: {1}. Lirwakake tandha hubung alus: {2}. Teks sing didhelikake: {3}. Sumber sing wis ditetepake; draf sing ngenteni ora dibandhingake. HTML saiki / Kabeh EPUB mung ngatur tampilan dokumen.
+ReviewText.ComparisonOptionsSummary	Isi bandhingan: {0}. Lirwakake spasi: {1}. Lirwakake tandha hubung alus: {2}. Teks sing didhelikake: {3}. Sumber sing wis ditetepake; draf sing ngenteni ora dibandhingake. HTML saiki / EPUB wutuh mung ngatur tampilan dokumen.
 ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	Opsi bandhingan dianyari · sumber sing wis ditetepake · draf tetep disimpen
 ReviewText.CustomOptionsSuffix	 · Khusus
 ReviewText.DiffGranularityChanged	Beda teks saiki mbandhingake {0}; sumber sing wis ditetepake lan draf tetep disimpen.
@@ -3879,11 +3879,11 @@ ReviewText.CorrectionApplied	Koreksi wis ditrapake ing Revisi.
 ReviewText.CorrectionUnchanged	Koreksi padha karo Revisi; buku ora owah.
 ReviewText.OriginalTextRestored	Teks potongan Asli wis dipulihake menyang Revisi.
 ReviewText.ProcessingReviewAction	Ngolah tindakan tinjauan sing dipilih…
-ReviewText.ReviewBatchAccepted	Kaputusan Revisi sing dicathet: {0}; wis ditinjau: {1}. Sepisan “Wurungake” mulihake kaputusan rombongan iki.
+ReviewText.ReviewBatchAccepted	Kaputusan Revisi sing dicathet: {0}; wis ditinjau: {1}. Sepisan “Wurungake” mulihake kaputusan klompok iki.
 ReviewText.ReviewBatchAlreadyReviewed	Potongan sing dipratinjau wis ditinjau. Ora ana langkah anyar sing bisa diwurungake.
 ReviewText.ReviewBatchFilters	Saringan tinjauan: {0}; telusuran: {1}; cakupan teks: {2}.
 ReviewText.ReviewBatchNoSearch	ora ana
-ReviewText.ReviewBatchWholeBookFilters	Isi bandhingan: {0}. Owahan sing ditampilake antrean saiki: {1}. Rombongan iki kalebu owahan sing didhelikake saringan antrean.
+ReviewText.ReviewBatchWholeBookFilters	Isi bandhingan: {0}. Owahan sing ditampilake antrean saiki: {1}. Klompok iki kalebu owahan sing didhelikake saringan antrean.
 ReviewText.RevisionAccepted	Revisi tetep disimpen; kaputusan tinjauan wis dicathet.
 ReviewText.RevisionAlreadyReviewed	Owahan Revisi iki wis ditinjau.
 ReviewText.ChangePdfVerificationDetails	Diverifikasi manual karo kaca PDF {0} · {1:yyyy-MM-dd HH:mm} UTC
@@ -3904,21 +3904,21 @@ ReviewText.NoSelectedChange2	Ora ana owahan sing dipilih
 ReviewText.Pending	Ngenteni
 ReviewText.PreviousVisibleChange	Owahan katon sadurunge ({0})
 ReviewText.RestoreCopiesTheOriginalIntoTheRevision	Nyalin teks Asli menyang revisi (Asli → Revisi); Asli ora tau owah.
-ReviewText.RestoreOriginal	Pulihake asli
+ReviewText.RestoreOriginal	Pulihake teks asli
 ReviewText.Reviewed	Wis ditinjau
 ReviewText.LinkCodeAndDesignScrolling	Gandhengake gulungan Kode lan Desain
 ReviewText.LinkViewportsInsideThisSourceChangingThisPreferenceRetains	Gandhengake area tampilan ing njero sumber iki. Ngowahi preferensi iki njaga posisi loro-lorone.
 ReviewText.Sync	Sinkron
 ReviewText.SyncGroupHelp	{0} · {1}. {2}
-ReviewText.SyncIndependenceHelp	“Sinkronake saiki” ngratakake saka panel aktif. Panel sing ora dilebokake tetep mandhiri.
+ReviewText.SyncIndependenceHelp	“Sinkronake saiki” nglarasake saka panel aktif. Panel sing ora dilebokake tetep mandhiri.
 ReviewText.SyncLocked	Dikunci
 ReviewText.SyncManual	Manual
 ReviewText.SyncNow	Sinkronake saiki
-ReviewText.SyncNowHelp	Ratakake sumber sing dipilih saka panel aktif.
+ReviewText.SyncNowHelp	Larasake sumber sing dipilih saka panel aktif.
 ReviewText.SynchronizationOptions	Opsi sinkronisasi
 ReviewText.UniformTypographyMark	A=A
 ReviewText.ChangesLocalProcessing	Owahan: {0} · pangolahan lokal
-ReviewText.TheSelectedChangeNoLongerHasAUniqueOriginal	Owahan sing dipilih wis ora nduweni jangkar asli sing unik. Pilih owahan saiki.
+ReviewText.TheSelectedChangeNoLongerHasAUniqueOriginal	Owahan sing dipilih wis ora nduweni jangkar asli sing unik. Pilih owahan sing isih ana.
 ReviewText.SyncAutomaticNavigation	Navigasi ing sumber sing dipilih dituruti kanthi otomatis.
 ReviewText.SyncIndependentPositions	Posisi tetep mandhiri nganti “Sinkronake saiki”.
 ReviewText.Sync2	Sinkronisasi {0} · {1}
@@ -3955,8 +3955,8 @@ ReviewText.AcceptSelectedRevision	Tampa Revisi kanggo owahan sing dipilih
 ReviewText.AcceptVisibleInFile	Tampa potongan sing katon ing file sing dipilih…
 ReviewText.AcceptVisibleQueue	Tampa antrean Owahan sing katon…
 ReviewText.ReviewBatchSelectFile	Pilih owahan katon sing nduweni file sumber sadurunge mratinjau cakupan iki.
-ReviewText.ReviewBatchPendingCorrection	Trapake koreksi sing ngenteni utawa pulihake teks Revisine sadurunge nampa rombongan.
-ReviewText.ReviewBatchChanged	Bandhingan utawa cakupan rombongan owah. Bukak maneh pratinjau rombongan.
+ReviewText.ReviewBatchPendingCorrection	Trapake koreksi sing ngenteni utawa pulihake teks Revisine sadurunge nampa klompok.
+ReviewText.ReviewBatchChanged	Bandhingan utawa cakupan klompok owah. Bukak maneh pratinjau klompok.
 ReviewText.RibbonTextGranularity	Tingkat rincian teks
 ReviewText.RibbonConfirmChange	Konfirmasi owahan
 ReviewText.RibbonEditManually	Edit manual
@@ -3983,19 +3983,19 @@ RibbonContractsErrors.WorkspaceDuplicateEntry	Ruang kerja iki nyebut {0} luwih s
 RibbonContractsErrors.WorkspaceEntryIsInvalid	Entri ruang kerja “{0}” ora valid.
 RibbonContractsErrors.WorkspaceHasNoTabs	Ruang kerja iki ora nampilake tab pita.
 RibbonContractsErrors.WorkspaceInitialTabNotOffered	Ruang kerja iki kabukak ing tab “{0}”, sing ora ditampilake.
-RibbonContractsErrors.WorkspaceLayoutDoesNotFit	Tata letak ruang kerja iki ora cocog karo jinis garapane.
+RibbonContractsErrors.WorkspaceLayoutDoesNotFit	Tata letak ruang kerja iki ora cocok karo jinis garapane.
 RibbonContractsErrors.WorkspaceNameIsInvalid	Ruang kerja, tab pita utawa grup mbutuhake jeneng paling dawa {0} karakter.
 RibbonText.ApplyDrafts	Trapake draf
 RibbonText.CleanHTML	Resiki HTML
 RibbonText.Continuous	Terusan
 RibbonText.DarkDocumentPaper	Kertas dokumen peteng
 RibbonText.DiscardDraft	Buwang draf
-RibbonText.EntireEpub	Kabeh EPUB
+RibbonText.EntireEpub	EPUB wutuh
 RibbonText.Footnote	Cathetan sikil
 RibbonText.Html	HTML
 RibbonText.Image	Gambar
 RibbonText.Link	Link
-RibbonText.Presentation	Penyajian
+RibbonText.Presentation	Panyajian
 RibbonText.Proofing	Pamriksan basa
 RibbonText.ResizeSourceColumns	Ganti ukuran kolom sumber…
 RibbonText.Ruler	Garisan
@@ -4021,7 +4021,7 @@ RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
 RibbonText.RibbonJson	JSON
 RibbonText.RibbonExportReport	Ekspor laporan
-RibbonText.RibbonCheckScope	Cakupan priksa
+RibbonText.RibbonCheckScope	Cakupan pamriksan
 RibbonText.RibbonChecks	Pamriksan
 RibbonText.RibbonSelectionLanguage	Basa pilihan
 RibbonText.RibbonAddWord	Tambah tembung
@@ -4030,9 +4030,9 @@ RibbonText.RibbonReplacementLists	Daptar pangganti…
 RibbonText.RibbonAutocorrect	Koreksi otomatis
 RibbonText.RibbonFixOcrErrors	Benerake kesalahan OCR
 RibbonText.RibbonNormalizeTypography	Normalake tipografi
-RibbonText.RibbonCleanup	Ngresiki
+RibbonText.RibbonCleanup	Reresik
 RibbonText.RibbonOptions	Opsi…
-RibbonText.RibbonTextCleanup	Ngresiki teks
+RibbonText.RibbonTextCleanup	Reresik teks
 RibbonText.RibbonPreviousProblem	Masalah sadurunge
 RibbonText.RibbonNextProblem	Masalah sabanjure
 RibbonText.RibbonFindings	Temuan
@@ -4054,7 +4054,7 @@ RibbonText.RibbonEditing	Panyuntingan
 RibbonText.RibbonSourceEditing	Panyuntingan sumber
 RibbonText.RibbonProofreading	Koreksi cetakan
 RibbonText.RibbonFullComparison	Bandhingan lengkap
-RibbonText.RibbonLayoutPreset	Tata letak siap pakai
+RibbonText.RibbonLayoutPreset	Prasetel tata letak
 RibbonText.RibbonInsertRow	Sisipake larik
 RibbonText.RibbonDeleteRow	Busak larik
 RibbonText.RibbonInsertColumn	Sisipake kolom
@@ -4104,7 +4104,7 @@ RichContentText.AddTableColumnAfter	Tambah kolom sawise
 RichContentText.AddTableColumnBefore	Tambah kolom sadurunge
 RichContentText.AddTableRowAbove	Tambah larik ing ndhuwur
 RichContentText.AddTableRowBelow	Tambah larik ing ngisor
-RichContentText.AnchorHelp	Jangkar dadi target link ing {0}. ID-ne kudu unik ing dokumen iki; teks lan ID ing sakiwa-tengene ora owah.
+RichContentText.AnchorHelp	Jangkar dadi target link ing {0}. ID iki kudu unik ing dokumen iki; teks lan ID ing sakiwa-tengene ora owah.
 RichContentText.AnchorId	ID jangkar
 RichContentText.ApplyFootnote	Trapake cathetan sikil
 RichContentText.ApplyImage	Trapake gambar
@@ -4123,7 +4123,7 @@ RichContentText.EditTableCaption	Edit katrangan tabel
 RichContentText.FootnoteBacklinkLabel	Label link bali
 RichContentText.FootnoteBodyText	Teks cathetan sikil
 RichContentText.FootnoteEditingHelp	Gawe utawa edit referensi cathetan, isine lan link bali loro-lorone bebarengan. Draf valid sing ngenteni ditrapake dhisik minangka langkah kapisah sing bisa diwurungake. Format inline lan ID sing wis ana tetep dijaga.
-RichContentText.FootnoteNumberingHelp	Nomer manut urutan maca ing spine; cathetan sing dirujuk kaping pirang-pirang tetep nduweni siji nomer lan link baline nampilake nomer kuwi. Copot tandha ing larik kanggo njaga labele. Simbol tanpa angka ora tau diowahi.
+RichContentText.FootnoteNumberingHelp	Nomer manut urutan maca ing spine; cathetan sing dirujuk ping pirang-pirang tetep nduweni siji nomer lan link baline nampilake nomer kuwi. Copot tandha ing larik kanggo njaga labele. Simbol tanpa angka ora tau diowahi.
 RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (link bali: {3})
 RichContentText.FootnoteNumberingSummary	Referensi anomer miturut urutan maca: {0}; label sing owah: {1}.
 RichContentText.FootnoteReferenceLabel	Label referensi
@@ -4135,7 +4135,7 @@ RichContentText.ImageHeightPixels	Dhuwur ing piksel (kosong kanggo otomatis)
 RichContentText.ImageImportCheckpointHelp	Ngimpor utawa ndaptar gambar nganyari manifes EPUB lan nrapake draf valid sing ngenteni minangka langkah kapisah sing bisa diwurungake. Draf sing ora valid ngalangi impor lan tetep wutuh.
 RichContentText.ImageWidthPixels	Amba ing piksel (kosong kanggo otomatis)
 RichContentText.ImportImageFile	Impor file gambar
-RichContentText.IndexEntryExisting	Indeks ing {0} wis ngemot istilah iki kanthi cacah lokator {1}; panggonan iki dadi sabanjure.
+RichContentText.IndexEntryExisting	Indeks ing {0} wis ngemot istilah iki kanthi cacah lokator {1}; panggonan iki dadi lokator sabanjure.
 RichContentText.IndexEntryNew	Entri anyar kanggo istilah iki ditambahake menyang indeks ing {0}.
 RichContentText.IndexTerm	Istilah indeks
 RichContentText.InsertAnchorAction	Sisipake
@@ -4201,7 +4201,7 @@ RichContentText.ActiveProfileDisallowsImage	Profil validasi aktif ora ngidini el
 RichContentText.ActiveProfileDisallowsLinks	Profil validasi aktif ora ngidini elemen jangkar lan atribut href.
 RichContentText.ActiveProfileDisallowsTableEdit	Profil validasi aktif ora ngidini elemen utawa atribut tabel sing dijaluk printah iki.
 RichContentText.CaptionDisallowedByProfile	Profil validasi aktif ora ngidini elemen katrangan iki.
-RichContentText.CaptionIsAmbiguous	Gambar utawa tabel iki nduweni luwih saka siji katrangan. Benerake XHTML-e sadurunge ngedit katrangan.
+RichContentText.CaptionIsAmbiguous	Gambar utawa tabel iki nduweni luwih saka siji katrangan. Benerake XHTML iki sadurunge ngedit katrangan.
 RichContentText.ChooseAnImageInThisBook	Pilih sumber daya gambar ing buku sing dimuat iki.
 RichContentText.ClipboardHasNoTable	Papan klip ora ngemot tabel utawa teks sing dipisah tab.
 RichContentText.ClipboardTableHasSpans	Tabel sing disalin nduweni sel gabungan; salin tabel tanpa rentang larik utawa kolom.
@@ -4213,7 +4213,7 @@ RichContentText.InsertTableAfterParagraph	Selehake kursor ing paragraf isi utawa
 RichContentText.LinkSelectionOverlapsAnchor	Pilih siji link sing wis ana kanggo ngedit, utawa pilih isi frasa sing durung nduweni link. Link sing susun utawa tumpang tindhih ora didhukung.
 RichContentText.PageMarkerCaretRequired	Selehake siji kursor ing teks isi utawa pilih tetenger kaca sing wis ana.
 RichContentText.PageMarkerContextChanged	Revisi utawa drafe owah nalika tetenger kaca disiapake. Coba maneh nganggo sumber saiki.
-RichContentText.PageMarkerIdDuplicate	ID tetenger kudu unik ing njero dokumen XHTML-e.
+RichContentText.PageMarkerIdDuplicate	ID tetenger kudu unik ing njero dokumen XHTML iki.
 RichContentText.PageMarkerIdInvalid	Ketik jeneng XML sing valid kanggo ID tetenger, tanpa spasi.
 RichContentText.PageMarkerLabelRequired	Ketik label kaca cetak.
 RichContentText.ProfileDisallowsPageMarker	Profil validasi aktif ora ngidini suntingan tetenger kaca iki.
@@ -4233,7 +4233,7 @@ RichContentText.UpdateSourceLink	Anyari sumber link
 RichContentText.LinkContextChanged	Sumber, pilihan, draf target utawa profil owah. Bukak maneh editor link kanggo isi saiki.
 RichContentText.LinkUpdatedDraft	Link dianyari ing draf aktif. “Wurungake” mulihake markup sadurunge.
 RichContentText.ImageEditContextChanged	Sumber, pilihan, sumber daya utawa profil validasi owah. Bukak maneh editor gambar kanggo isi saiki.
-RichContentText.ImageImportedWithManifest	Gambar lan manifes dianyari ing siji transaksi. “Wurungake” mulihake titik sumber sadurunge.
+RichContentText.ImageImportedWithManifest	Gambar lan manifes dianyari ing siji transaksi. “Wurungake” mulihake titik simpenan sumber sadurunge.
 RichContentText.ImageUpdatedDraft	Atribut gambar dianyari ing draf aktif. “Wurungake” mulihake markup sadurunge.
 RichContentText.TableUpdatedDraft	Tabel dianyari ing draf aktif. “Wurungake” mulihake isi lan struktur sadurunge.
 RichContentText.TableEditContextChanged	Sumber, pilihan utawa profil validasi owah. Bukak maneh editor tabel kanggo isi saiki.
@@ -4330,11 +4330,11 @@ ShellText.HistoryDraftTarget	Draf sumber aktif: {0}
 ShellText.HistoryEmpty	Ora ana langkah riwayat sing kasedhiya.
 ShellText.HistoryInvalidDraft	draf kanthi kesalahan sintaksis
 ShellText.HistoryPendingDrafts	Riwayat sing ditetepake dialangi draf sing durung diputusake.
-ShellText.HistoryPolicyHelp	Kode lan Desain nganggo riwayat draf bebarengan kanggo sumber aktif. Transaksi Revisi sing ditetepake nganggo siji riwayat Wurungake/Baleni winates kanggo koreksi, panggantian lan suntingan struktur. Putusake kabeh draf sing ngenteni sadurunge mlaku ing riwayat sing ditetepake.
+ShellText.HistoryPolicyHelp	Kode lan Desain nganggo siji riwayat draf sing padha kanggo sumber aktif. Transaksi Revisi sing ditetepake nganggo siji riwayat Wurungake/Baleni winates kanggo koreksi, panggantian lan suntingan struktur. Putusake kabeh draf sing ngenteni sadurunge mlaku ing riwayat sing ditetepake.
 ShellText.HistoryRevisionTarget	Transaksi Revisi sing ditetepake
 ShellText.HistoryStepAvailable	kasedhiya
 ShellText.HistoryStepUnavailable	ora kasedhiya
-ShellText.HistoryTransactionSummary	Transaksi Revisi: Wurungake {0}, Baleni {1} · disimpen {2:0.0} MiB · titik lawas sing dibuwang: {3}.
+ShellText.HistoryTransactionSummary	Transaksi Revisi: Wurungake {0}, Baleni {1} · disimpen {2:0.0} MiB · titik simpenan lawas sing dibuwang: {3}.
 ShellText.HistoryValidDraft	draf tanpa kesalahan sintaksis
 ShellText.LayoutName	Jeneng tata letak
 ShellText.LayoutNameHelp	Tata letak nyimpen panel, ukuran lan tampilan sumber. Tata letak disimpen bareng preferensi lan bisa dienggo ing saben proyek.
@@ -4442,10 +4442,10 @@ ShellText.MenuApplication	Aplikasi
 ShellText.MenuSaveAndExport	Simpen & ekspor
 ShellText.MenuSources	Sumber
 ShellText.NewProject	Proyek anyar
-ShellText.OpenEpub	Buka EPUB
-ShellText.OpenOriginalBook	Buka buku asli
-ShellText.OpenOriginalPDF	Buka PDF asli
-ShellText.OpenProject	Buka proyek
+ShellText.OpenEpub	Bukak EPUB
+ShellText.OpenOriginalBook	Bukak buku asli
+ShellText.OpenOriginalPDF	Bukak PDF asli
+ShellText.OpenProject	Bukak proyek
 ShellText.Project	Proyek
 ShellText.ProjectProperties	Properti proyek
 ShellText.RevertProject	Balekake menyang proyek sing disimpen
@@ -4462,15 +4462,15 @@ ShellText.NoRecentFiles	Ora ana item anyaran
 ShellText.RecentFiles	File anyaran
 ShellText.RecentProjects	Proyek anyaran
 ShellText.ToolPanelAction	{0} panel {1}
-ShellText.CommittedHistoryRetentionHelp	 Riwayat sing ditetepake lan disimpen: {0} potret, {1} MiB; potret lawas sing dibuwang: {2}. Paling ora siji potret disimpen, kalebu potret sing kegedhen.
+ShellText.CommittedHistoryRetentionHelp	 Riwayat sing ditetepake lan disimpen (potret: {0}, {1} MiB); potret lawas sing dibuwang: {2}. Paling ora siji potret disimpen, kalebu potret sing kegedhen.
 ShellText.RedoCommittedHistoryHelp	baleni transaksi buku pungkasan sing ditetepake.
 ShellText.RedoDocumentDraftEdit	Baleni suntingan draf dokumen
-ShellText.RedoDraftHistoryHelp	baleni suntingan draf sumber daya aktif · siji riwayat bebarengan kanggo Kode lan Desain.
+ShellText.RedoDraftHistoryHelp	baleni suntingan draf sumber daya aktif · siji riwayat kanggo Kode lan Desain.
 ShellText.RedoRevisionTransaction	Baleni transaksi Revisi sing ditetepake
 ShellText.TheOriginalIsReadOnlyItHasNoEditable	Asli mung diwaca; ora nduweni riwayat draf sing bisa diedit.
 ShellText.UndoCommittedHistoryHelp	wurungake transaksi buku pungkasan sing ditetepake.
 ShellText.UndoDocumentDraftEdit	Wurungake suntingan draf dokumen
-ShellText.UndoDraftHistoryHelp	wurungake suntingan draf sumber daya aktif · siji riwayat bebarengan kanggo Kode lan Desain.
+ShellText.UndoDraftHistoryHelp	wurungake suntingan draf sumber daya aktif · siji riwayat kanggo Kode lan Desain.
 ShellText.UndoRevisionTransaction	Wurungake transaksi Revisi sing ditetepake
 ShellText.CompatibilityCopy	Salinan kompatibilitas
 ShellText.CompatibilitySaveHelp	Simpen salinan kompatibilitas nganggo jeneng file sing beda. Setelan proyek asli dilindhungi supaya ora ditimpa.
@@ -4518,11 +4518,11 @@ ShellText.BookExplorerPanel	Panel panjlajah buku
 ShellText.BookOutlineRefreshedFromCurrentDrafts	Kerangka buku disegerake saka draf saiki
 ShellText.ChangesPanel	Panel owahan
 ShellText.CollapseOrExpandRibbon	Lempit utawa bukak pita
-ShellText.CompareMode	Mode bandhingake
+ShellText.CompareMode	Mode Bandhingake
 ShellText.CorrectionPanel	Panel koreksi
 ShellText.DiscardActiveDraft	Buwang draf aktif
 ShellText.DockFloatPinOrHideWorkspaceTools	Pasang, kambangake, sematake utawa dhelikake piranti ruang kerja
-ShellText.EditMode	Mode edit
+ShellText.EditMode	Mode Edit
 ShellText.FindInEPUBPanel	Panel golek ing EPUB
 ShellText.GoToBlockingSaveOrExportError	Menyang kesalahan sing ngalangi Simpen utawa Ekspor
 ShellText.HideInspector	Dhelikake Inspektur
@@ -4535,7 +4535,7 @@ ShellText.NoActiveDraftEditToUndoApplyDiscardDrafts	Ora ana suntingan draf aktif
 ShellText.OpenABookSourceBeforeUsingOrSavingA	Bukak sumber buku sadurunge nggunakake utawa nyimpen tata letak ruang kerja.
 ShellText.OpenARevisionEPUBForTheEditLayout	Bukak EPUB kanggo nggunakake tata letak Edit.
 ShellText.OpenOriginalRevisionAndPDFSourcesForThePDF	Bukak sumber asli, revisi lan PDF kanggo tata letak PDF 3 arah.
-ShellText.PDFAlignmentPanel	Panel perataan PDF
+ShellText.PDFAlignmentPanel	Panel panglarasan PDF
 ShellText.RedoActiveDraftOrCommittedTransaction	Baleni draf aktif utawa transaksi sing ditetepake
 ShellText.RefreshBookOutline	Segerake kerangka Buku
 ShellText.ResetCurrentWorkspaceLayoutToDefaults	Reset tata letak ruang kerja saiki menyang default
@@ -4567,7 +4567,7 @@ ShellText.RefreshOutline	Segerake kerangka
 ShellText.BookSourceRemoved	{0} wis dicopot saka proyek; simpen supaya owahan iki tetep ana.
 ShellText.RemoveOriginalConsequence	Asli metu saka proyek bebarengan karo kalibrasi kacane, lan bandhingan sarta kaputusan tinjauane ora ditrapake maneh. Revisi lan file asli ing disk ora owah.
 ShellText.RemoveRevisionConsequence	Revisi metu saka proyek bebarengan karo riwayat suntingane, lan bandhingan sarta kaputusan tinjauane ora ditrapake maneh. Asli lan file EPUB ing disk ora owah; ekspor utawa simpen dhisik kanggo njaga suntingan.
-ShellText.RemoveRevisionDiscardsDrafts	Draf revisi durung ditrapake sing dibuwang: {0}.
+ShellText.RemoveRevisionDiscardsDrafts	Draf revisi sing durung ditrapake lan dibuwang: {0}.
 ShellText.WaitForTheFileWriteBeforeReplacingABook	Entenana panulisan file sadurunge ngganti buku.
 ShellText.EditingEpubLocalProcessing	Nyunting EPUB · pangolahan lokal
 ShellText.ApplicationMenu	Menu aplikasi
@@ -4584,7 +4584,7 @@ ShellText.SystemInterfaceLanguage	Basa antarmuka: Sistem
 ShellText.EnglishInterfaceLanguage	Basa antarmuka: English
 ShellText.SerbianInterfaceLanguage	Basa antarmuka: Srpski (latinica)
 ShellText.SerbianCyrillicInterfaceLanguage	Basa antarmuka: Српски (ћирилица)
-ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0} suntingan draf {1} · riwayat Kode/Desain bebarengan · buku sing ditetepake ora owah
+ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0}: suntingan draf {1} · siji riwayat kanggo Kode/Desain · buku sing ditetepake ora owah
 ShellText.Redid	Dibaleni
 ShellText.Undid	Diwurungake
 ShellText.CollapseRibbon	Lempit pita
@@ -4604,7 +4604,7 @@ ShellText.PendingDraftListChanged	Draf owah nalika daptar kabukak. Bukak maneh s
 ShellText.CancelRunningWork	Batalake operasi sing lagi mlaku
 ShellText.RunningWorkCanceled	Operasi sing lagi mlaku wis dibatalake · ruang kerja njaga asil sing ditampilake
 ShellText.WorkWithOthers	{0} (+{1})
-ShellText.BookProofLicensesAndNotices	Lisensi lan kabar BookProof
+ShellText.BookProofLicensesAndNotices	Lisensi lan wara-wara BookProof
 ShellText.NewWorkspaceName	Ruang kerjaku
 ShellText.WorkspaceExported	Ruang kerja {0} diekspor menyang {1}.
 ShellText.WorkspaceNoLongerKept	Ruang kerja kuwi wis ora disimpen maneh.
@@ -4626,25 +4626,25 @@ ShellText.InterfaceLanguageNoMatch	Ora ana basa kasedhiya sing jenenge kaya ngon
 ShellText.InterfaceLanguageScope	Owahan langsung ditrapake. Buku, basane lan draf tetep kaya saiki.
 SourceEditingErrors.BrokenLinkMessage	Link “{0}” nyebut sumber daya utawa fragmen sing ora ana ing buku.
 SourceEditingErrors.BrokenLinkRule	Link pedhot
-SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tag sumber sing persis ora bisa ditemokake; ngresiki dibatalake.
+SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tag sumber sing persis ora bisa ditemokake; reresik dibatalake.
 SourceEditingErrors.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument	Pilih elemen XHTML utawa dokumen XHTML saiki.
-SourceEditingErrors.ChooseTagInheritOrUnknownLanguage	Pilih basa Tag, Warisan utawa Ora dingerteni.
-SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained	Ngresiki bakal ngowahi isi teks; sumber tetep dijaga.
+SourceEditingErrors.ChooseTagInheritOrUnknownLanguage	Pilih basa Tag, Warisi utawa Ora dingerteni.
+SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained	Reresik bakal ngowahi isi teks; sumber tetep dijaga.
 SourceEditingErrors.CssLintRule	Lint CSS
 SourceEditingErrors.DuplicateIdMessage	ID “{0}” wis dienggo ing dokumen iki.
 SourceEditingErrors.DuplicateIdRule	ID dobel
 SourceEditingErrors.FormattingWouldChangeCssContent	CSS ora bisa diformat kanthi aman. Sumber tetep dijaga.
 SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained	Format bakal ngowahi isi XML; sumber tetep dijaga.
-SourceEditingErrors.InheritSourceLanguage	Warisake basa
+SourceEditingErrors.InheritSourceLanguage	Warisi basa
 SourceEditingErrors.LanguageEditingRequiresOneXHTMLDocumentRoot	Ngedit basa mbutuhake siji root dokumen XHTML.
 SourceEditingErrors.LanguageTargetAtOffset	{0} ing ofset sumber {1}
 SourceEditingErrors.PasteRequiresParagraphText	Pilih teks ing njero siji paragraf sing didhukung. Tetenger kaca, link cathetan lan elemen wutuh sing nduweni ID kudu tetep ing njaba rentang sing diganti.
 SourceEditingErrors.RemoveEmptyClass	Copot atribut class sing kosong (selektor atribut bisa owah)
 SourceEditingErrors.RemoveRepeatedClassTokens	Copot token kelas sing dobel (selektor nilai persis bisa owah)
-SourceEditingErrors.SemanticEmphasisRename	Ganti jeneng {0} dadi {1} (penekanan semantik; selektor CSS bisa owah)
+SourceEditingErrors.SemanticEmphasisRename	Ganti jeneng {0} dadi {1} (panekanan semantik; selektor CSS bisa owah)
 SourceEditingErrors.SetSourceLanguage	Setel basa
 SourceEditingErrors.SourceTagAttributesFormatted	Format atribut tag
-SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	Profil aktif ora ngidini atribut basa loro-lorone ing elemen iki. “Warisan” bisa nyopot atribut basa sing wis ana.
+SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	Profil aktif ora ngidini atribut basa loro-lorone ing elemen iki. “Warisi” bisa nyopot atribut basa sing wis ana.
 SourceEditingErrors.TheDocumentLanguageTargetIsOutOfDate	Target basa dokumen wis kadaluwarsa.
 SourceEditingErrors.TheLanguageTargetIsNoLongerAvailable	Target basa wis ora kasedhiya.
 SourceEditingErrors.TheSourceChangedReopenTheLanguageDialogForThe	Sumber owah. Bukak maneh dialog basa kanggo target saiki.
@@ -4655,7 +4655,7 @@ SourceEditingText.CompletionAttributeValue	Nilai {0}
 SourceEditingText.CompletionClassHelp	Kelas saka profil aktif, buku utawa lembar gaya
 SourceEditingText.CompletionClosingTag	Tag panutup
 SourceEditingText.CompletionCssAtRule	At-rule
-SourceEditingText.CompletionCssAtRuleHelp	At-rule CSS; jangkepi preludhe lan bloke kanthi eksplisit
+SourceEditingText.CompletionCssAtRuleHelp	At-rule CSS; jangkepi prelude lan blok kanthi eksplisit
 SourceEditingText.CompletionCssElementHelp	Elemen sing diidini profil aktif
 SourceEditingText.CompletionCssIdHelp	ID sing dienggo ing buku
 SourceEditingText.CompletionCssProperty	Properti CSS
@@ -4679,7 +4679,7 @@ SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	Ditrapake ing targe
 SourceEditingText.ApplyAttributes	Trapake atribut
 SourceEditingText.ApplyLanguageToTarget	Trapake basa ing target
 SourceEditingText.ApplyToTarget	Trapake ing target
-SourceEditingText.AttributesExplanation	Owahi, copot utawa tambah atribut sing diidini profil aktif. ID sing diowahi dianyari ing saben link lan referensi ID; ID sing isih dienggo ora bisa dicopot, lan ID tetep unik. Nrapake netepake draf sing ngenteni bareng owahan iki minangka sawijining langkah sing bisa diwurungake.
+SourceEditingText.AttributesExplanation	Owahi, copot utawa tambah atribut sing diidini profil aktif. ID sing diowahi dianyari ing saben link lan referensi ID; ID sing isih dienggo ora bisa dicopot, lan ID tetep unik. Nalika ditrapake, draf sing ngenteni ditetepake bareng owahan iki minangka sawijining langkah sing bisa diwurungake.
 SourceEditingText.AttributesOfElement	Atribut <{0}>
 SourceEditingText.BCP47LanguageTag	Tag basa BCP 47
 SourceEditingText.ChooseALanguageSetting	Pilih setelan basa.
@@ -4699,7 +4699,7 @@ SourceEditingText.ElementIdSuffix	 #{0}
 SourceEditingText.ElementLanguage	Basa elemen
 SourceEditingText.ElementTarget	Elemen <{0}>
 SourceEditingText.ExistingLangAndXmlLangDisagreeApplyingATag	lang lan xml:lang sing wis ana ora padha; nrapake tag nyetel loro-lorone dadi nilai sing dipilih.
-SourceEditingText.InheritFromParent	Warisake saka induk
+SourceEditingText.InheritFromParent	Warisi saka induk
 SourceEditingText.InheritedXHTMLLanguage	Basa XHTML warisan: {0}
 SourceEditingText.LanguageInventoryContent	Basa isi
 SourceEditingText.LanguageInventoryCount	{0} · rentang teks: {1}
@@ -4713,7 +4713,7 @@ SourceEditingText.LanguageValidationError	Kesalahan validasi basa
 SourceEditingText.NewAttributeValue	Nilai
 SourceEditingText.NoLanguageDeclared	ora ana sing dideklarasikake
 SourceEditingText.PreviewCleanHTML	Pratinjau Resiki HTML
-SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	Suntingan sing diusulake: {0} · simpul teks ora owah · ora ana elemen sing dicopot utawa diurutake ulang. Atribut class lan tag penekanan bisa ngowahi pancocogan CSS, semantik aksesibilitas lan rupane. Tinjau sumber persis ing ngisor iki. EPUB sing ditetepake ora owah nganti “Trapake draf”.
+SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	Suntingan sing diusulake: {0} · simpul teks ora owah · ora ana elemen sing dicopot utawa diurutake ulang. Atribut class lan tag panekanan bisa ngowahi pancocokan CSS, semantik aksesibilitas lan rupane. Tinjau sumber persis ing ngisor iki. EPUB sing ditetepake ora owah nganti “Trapake draf”.
 SourceEditingText.ProposedXhtmlSource	Sumber XHTML sing diusulake
 SourceEditingText.RemoveAttribute	Copot
 SourceEditingText.RemoveEmptyClassAttributes	Copot atribut class sing kosong
@@ -4731,10 +4731,10 @@ SourceEditingText.SourceFormattingHelp	Tinjau owahan sadurunge nrapake. Prosa in
 SourceEditingText.SourceFormattingOptions	Opsi format sumber
 SourceEditingText.SourceFormattingReflow	Pedhot baris sumber sing dawa
 SourceEditingText.SourceFormattingUseTabs	Inden nganggo tab
-SourceEditingText.SourceFormattingWidth	Amba baris sing dikarepake ing kolom
+SourceEditingText.SourceFormattingWidth	Amba baris sing dikarepake (kolom)
 SourceEditingText.SourceScopeEditsInFile	{0} (suntingan: {1})
 SourceEditingText.SrLatnSrCyrlEnGB	sr-Latn, sr-Cyrl, en-GB, …
-SourceEditingText.TheActiveProfileDoesNotPermitLanguageAttributesHere	Profil aktif ora ngidini atribut basa ing kene. “Warisan” bisa nyopot atribut kuwi.
+SourceEditingText.TheActiveProfileDoesNotPermitLanguageAttributesHere	Profil aktif ora ngidini atribut basa ing kene. “Warisi” bisa nyopot atribut kuwi.
 SourceEditingText.UnknownLanguage	ora dingerteni
 SourceEditingText.UnknownLanguageMode	Basa ora dingerteni (atribut kosong)
 SourceEditingText.UsePreviewAsDraft	Gunakake pratinjau minangka draf
@@ -4760,21 +4760,21 @@ SourceEditingText.SourceGoToLineMenu	Menyang baris lan kolom…
 SourceEditingText.SourceMatchCssBracketMenu	Menyang kurung CSS pasangane
 SourceEditingText.SourceOpenReferenceMenu	Bukak referensi lokal
 SourceEditingText.SourceOverviewDescription	{0} · {1} · ringkesan sumber · baris: {2} · baris kursor {3}
-SourceEditingText.SourceRenameMenu	Ganti jeneng elemen sing ngemot…
+SourceEditingText.SourceRenameMenu	Ganti jeneng elemen pambungkus…
 SourceEditingText.SourceReplaceMenu	Ganti ing sumber saiki…
 SourceEditingText.SourceToggleFoldMenu	Bukak/tutup lempitan saiki
-SourceEditingText.SourceUnwrapMenu	Copot bungkus elemen inline sing ngemot
+SourceEditingText.SourceUnwrapMenu	Copot elemen inline pambungkus
 SourceEditingText.SourceWrapMenu	Bungkus pilihan…
 SourceEditingText.SyntaxErrorAtLineSuffix	 · kesalahan sintaksis ing baris {0}
 SourceEditingText.Paste	Tempel
-SourceEditingText.PasteMatchTargetStyle	Cocogake karo gaya target
+SourceEditingText.PasteMatchTargetStyle	Cocokake karo gaya target
 SourceEditingText.PasteMode	Mode tempel
 SourceEditingText.PastePlainText	Teks biasa
 SourceEditingText.PastePreview	Pratinjau teks papan klip
-SourceEditingText.PasteSanitizationHelp	“Teks biasa” nganggo gaya paragraf. “Format sing didhukung” njaga penekanan semantik lan link eksternal sing aman. “Cocogake karo gaya target” njaga gaya inline saiki. Skrip, acara, objek sing disematake, ID papan klip lan CSS sing diimpor dicopot. Tempel ing siji paragraf; tetenger kaca, link cathetan lan ID sing wis ana tetep dilindhungi.
+SourceEditingText.PasteSanitizationHelp	“Teks biasa” nganggo gaya paragraf. “Format sing didhukung” njaga panekanan semantik lan link eksternal sing aman. “Cocokake karo gaya target” njaga gaya inline saiki. Skrip, acara, objek sing ditempelake ing njerone, ID papan klip lan CSS sing diimpor dicopot. Tempel ing siji paragraf; tetenger kaca, link cathetan lan ID sing wis ana tetep dilindhungi.
 SourceEditingText.PasteSupportedFormatting	Format sing didhukung
 SourceEditingText.RenameElement	Ganti jeneng elemen
-SourceEditingText.RenameElementHelp	Ganti jeneng elemen sing ngemot pilihan sumber. Tag inline bisa dadi tag inline liya sing didhukung; paragraf lan irah-irahan bisa dadi tag paragraf/irah-irahan liya. ID lan kabeh atribut tetep dijaga. Pancocogan CSS lan semantik bisa owah.
+SourceEditingText.RenameElementHelp	Ganti jeneng elemen sing ngemot pilihan sumber. Tag inline bisa dadi tag inline liya sing didhukung; paragraf lan irah-irahan bisa dadi tag paragraf/irah-irahan liya. ID lan kabeh atribut tetep dijaga. Pancocokan CSS lan semantik bisa owah.
 SourceEditingText.RenameSourceElement	Ganti jeneng elemen sumber
 SourceEditingText.WrapSelection	Bungkus pilihan
 SourceEditingText.WrapSelectionHelp	Bungkus isi frasa sing wutuh ing njero body XHTML. Teks lan markup sing wis ana tetep dijaga. Tag semantik anyar bisa ngowahi gaya.
@@ -4784,26 +4784,26 @@ SourceEditingText.After	Sawise
 SourceEditingText.After2	Sawise · {0}
 SourceEditingText.Before	Sadurunge
 SourceEditingText.Before2	Sadurunge · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	Cocok: {0} · file: {1} · Sadurunge / Sawise · teks pangganti harfiah (tanpa substitusi regex)\nOwahan tetep dadi draf sumber. “Wurungake panggantian” mulihake kabeh rombongan iki; “Trapake draf” netepake.
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	Cocok: {0} · file: {1} · Sadurunge / Sawise · teks pangganti harfiah (tanpa substitusi regex)\nOwahan tetep dadi draf sumber. “Wurungake panggantian” mulihake kabeh klompok iki; “Trapake draf” netepake.
 SourceEditingText.PreviewReplacement	Pratinjau panggantian
-SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	“Ganti kabeh” mbutuhake asil sing jangkep tanpa potongan, tanpa sumber daya sing dilewati, lan tanpa kecocokan antarfile/sing ora dipetakake. Ciyutake telusuran lan coba maneh.
-SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	Cocok sing diganti: {0}, ing file draf revisi: {1} · “Wurungake panggantian” mulihake rombongan
-SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	Rombongan panggantian wis diwurungake · draf liyane tetep disimpen
+SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	“Ganti kabeh” mbutuhake asil sing jangkep lan ora dikethok, tanpa sumber daya sing dilewati, lan tanpa cocokan sing nglangkahi file utawa ora dipetakake. Ciyutake telusuran lan coba maneh.
+SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	Cocok sing diganti: {0}, ing file draf revisi: {1} · “Wurungake panggantian” mulihake klompok
+SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	Klompok panggantian wis diwurungake · draf liyane tetep disimpen
 SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing	Lakokake Golek ing sesi saiki sadurunge ngganti.
-SourceEditingText.CleanupEditsPlacedInTheActiveDraft	Suntingan resik-resik sing dilebokake ing draf aktif: {0} · {1} murungake suntingan iki
+SourceEditingText.CleanupEditsPlacedInTheActiveDraft	Suntingan reresik sing dilebokake ing draf aktif: {0} · {1} murungake suntingan iki
 SourceEditingText.CollectingLocalXHTMLSuggestions	Nglumpukake saran XHTML lokal…
 SourceEditingText.LanguageDocumentTarget	Dokumen HTML saiki
 SourceEditingText.LanguageEditCanceled	Suntingan basa dibatalake.
-SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	Target basa owah; pilih target saiki lan coba maneh.
+SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	Target basa owah; pilih target sing saiki lan coba maneh.
 SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	Basa {0} dianyari ing draf aktif · “Wurungake” mulihake
 SourceEditingText.LocalSuggestionsEnterTabInsertsEscapeCancels	{0} · saran lokal: {1}{2} · Enter/Tab nyisipake, Escape mbatalake
-SourceEditingText.NoCleanupChangesSelected	Ora ana owahan resik-resik sing dipilih
-SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	Ora ana pelengkap XHTML lokal ing konteks sumber iki
+SourceEditingText.NoCleanupChangesSelected	Ora ana owahan reresik sing dipilih
+SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	Ora ana saran panjangkep XHTML lokal ing konteks sumber iki
 SourceEditingText.ReadingTheLanguageTarget	Maca target basa…
 SourceEditingText.SourceAttributesAreAlreadyFormatted	Atribut sumber wis diformat
 SourceEditingText.SourceCompletionTruncated	 saka {0}; terusake ngetik kanggo nyiyutake
-SourceEditingText.SourceContextChangedRequestCompletionAgain	Konteks sumber owah; jaluk pelengkap maneh.
-SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	Sumber/konteks owah nalika pratinjau resik-resik kabukak; gawe pratinjau anyar.
+SourceEditingText.SourceContextChangedRequestCompletionAgain	Konteks sumber owah; jaluk saran panjangkep maneh.
+SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	Sumber/konteks owah nalika pratinjau reresik kabukak; gawe pratinjau anyar.
 SourceEditingText.SourceOrSelectionChangedRetryTheStructuralCommandFrom	Sumber utawa pilihan owah; coba maneh printah struktur saka pilihan saiki.
 SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas	Sumber, profil utawa pilihan owah; suntingan basa ora ditrapake.
 SourceEditingText.SourceStructureIsUnchanged	Struktur sumber ora owah
@@ -4811,7 +4811,7 @@ SourceEditingText.SourceStructureUpdatedInTheActiveDraft	Struktur sumber dianyar
 SourceEditingText.SourceTagAttributesFormattedTextWhitespacePreserved	Atribut tag sumber wis diformat · spasi teks tetep dijaga · {0} murungake suntingan iki
 SourceEditingText.TargetLanguageIsUnchanged	Basa target ora owah.
 SourceEditingText.TheActiveProfileDoesNotPermitElements	Profil validasi aktif ora ngidini {0}. Ganti profil kanthi eksplisit kanggo nambah.
-SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft	Pratinjau resik-resik ora cocok karo draf iki.
+SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft	Pratinjau reresik ora cocok karo draf iki.
 SourceEditingText.TheSelectedParagraphHasNoExactSourceTarget	Paragraf sing dipilih ora nduweni target sumber sing persis.
 SourceEditingText.ContentSelectionUnchanged	Isi sing dipilih ora owah.
 SourceEditingText.EditableDraft	Draf sing bisa diedit
@@ -4858,7 +4858,7 @@ SourceEditingText.AttributesUnchanged	Atribut ora owah.
 SourceEditingText.DetectedLanguageApplied	Basa ditrapake ing rentang sing dipilih.
 SourceEditingText.LanguageInventoryChanged	Buku owah. Bukak maneh inventaris basa kanggo navigasi.
 SourceEditingText.CouldNotOpenSourceDiagnosticMessage	Ora bisa mbukak diagnostik sumber: {0}
-SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError	Diagnostik sumber wis kadaluwarsa; pilih kesalahan saiki.
+SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError	Diagnostik sumber wis kadaluwarsa; pilih kesalahan sing isih ana.
 SourceEditingText.SourceError	{0} · {1} · kesalahan sumber {2}:{3}
 SourceEditingText.SourceNavigationUnavailableMessage	Navigasi sumber ora kasedhiya: {0}
 SourceEditingText.DesignParagraphBreakInserted	Pamedhot paragraf wis disisipake.
@@ -4881,7 +4881,7 @@ SourceEditingText.MatchingTagsRequiresXMLOrXHTMLSource	Pamasangan tag mbutuhake 
 SourceEditingText.OpenLocalSourceReference	Bukak referensi sumber lokal
 SourceEditingText.OpenStylesheetSource	Bukak sumber lembar gaya
 SourceEditingText.PreviewCleanHTMLTransformations	Pratinjau transformasi Resiki HTML
-SourceEditingText.RenameContainingSourceTag	Ganti jeneng tag sumber sing ngemot
+SourceEditingText.RenameContainingSourceTag	Ganti jeneng tag sumber pambungkus
 SourceEditingText.ReplaceInCurrentRawSource	Ganti ing sumber mentah saiki
 SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst	Pilih paragraf revisi ing Desain utawa Kode dhisik.
 SourceEditingText.SelectARevisionParagraphInDesignOrPlaceThe	Pilih paragraf revisi ing Desain, utawa selehake kursor Kode ing elemen.
@@ -4889,12 +4889,12 @@ SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst	Pilih sumber daya XH
 SourceEditingText.SelectWritableRevisionXHTMLInCodeOrSplitFirst	Pilih XHTML revisi sing bisa ditulis ing Kode utawa Pisah dhisik.
 SourceEditingText.SetCurrentHTMLDocumentLanguage	Setel basa dokumen HTML saiki
 SourceEditingText.SetSelectedXHTMLElementLanguage	Setel basa elemen XHTML sing dipilih
-SourceEditingText.SourceFoldingIsRefreshingRetryShortly	Lempitan sumber lagi disegerake; coba maneh sedhela maneh.
+SourceEditingText.SourceFoldingIsRefreshingRetryShortly	Lempitan sumber lagi disegerake; coba maneh sedhela engkas.
 SourceEditingText.ThisRevisionHasNoStylesheetResource	Revisi iki ora nduweni sumber daya lembar gaya.
 SourceEditingText.ThisSourceHasNoCompleteMultilineFoldableRegions	Sumber iki ora nduweni wilayah multibaris jangkep sing bisa dilempit.
 SourceEditingText.ThisSourceIsReadOnlyUseFindToInspect	Sumber iki mung diwaca. Gunakake Golek kanggo mriksa; panggantian mbutuhake XHTML revisi sing bisa ditulis.
 SourceEditingText.ToggleCurrentSourceFolding	Bukak/tutup lempitan sumber saiki
-SourceEditingText.UnwrapContainingSourceInlineElement	Copot bungkus elemen inline sumber sing ngemot
+SourceEditingText.UnwrapContainingSourceInlineElement	Copot elemen inline sumber pambungkus
 SourceEditingText.UseCodeOrSplitInATextualBookResource	Gunakake Kode utawa Pisah ing sumber daya teks buku dhisik.
 SourceEditingText.WrapSourceSelectionInAnInlineTag	Bungkus pilihan sumber nganggo tag inline
 SourceEditingText.PasteContextChanged	Sumber utawa pilihan owah nalika opsi tempel kabukak. Suntingan sing luwih anyar tetep dijaga.
@@ -4903,12 +4903,12 @@ SourceEditingText.SelectXhtmlForFormatting	Pilih paragraf XHTML ing Desain, Kode
 SourceEditingText.RibbonValidateSource	Validasi sumber
 SourceEditingText.RibbonSourceOperationScope	Cakupan operasi sumber
 SourceEditingText.CompleteWhileTypingCommand	Jangkepi nalika ngetik
-SourceEditingText.CompletionOfferedWhileTyping	Pelengkap ditawakake nalika ngetik tag lan atribut.
-SourceEditingText.CompletionOnRequestOnly	Pelengkap mung ditawakake yen dijaluk.
+SourceEditingText.CompletionOfferedWhileTyping	Saran panjangkep ditawakake nalika ngetik tag lan atribut.
+SourceEditingText.CompletionOnRequestOnly	Saran panjangkep mung ditawakake yen dijaluk.
 SourceModelErrors.InlineFormattingChange	Uripake/pateni format inline
 SourceModelErrors.InlineFormattingRequiresBodyText	Pilih teks isi XHTML sing didhukung tanpa medhot markup.
 SourceModelErrors.InlineFormattingSplitsAnEntity	Pilihan iki medhot referensi karakter XML. Pilih karakter sing wutuh.
-SourceModelErrors.InvalidLanguageTag	Ketik tag basa BCP 47 sing wujude bener, kayata sr-Latn, sr-Cyrl utawa en-GB. Gunakake “Warisan” utawa “Ora dingerteni” kanggo setelan basa kosong.
+SourceModelErrors.InvalidLanguageTag	Ketik tag basa BCP 47 sing wujude bener, kayata sr-Latn, sr-Cyrl utawa en-GB. Gunakake “Warisi” utawa “Ora dingerteni” kanggo setelan basa kosong.
 SourceModelErrors.LanguageTagLengthLimit	Tag basa paling dawa {0} karakter.
 SourceModelErrors.OptimizationNormalizeClasses	Normalake kelas format sing digawe otomatis
 SourceModelErrors.RemoveClosingTag	Copot tag panutup
@@ -4931,8 +4931,8 @@ StyleEngineErrors.BodyTextStyle	Teks isi
 StyleEngineErrors.DirectFormattingCascadeConflict	Ora bisa nrapake {0} ing {1}: deklarasi ing {2} ({3}) ngatur isi sing dipilih. Owahi aturan kuwi utawa pilih nilai liya.
 StyleEngineErrors.DirectFormattingRequiresRevision	Format langsung mbutuhake EPUB Revisi sing bisa diedit.
 StyleEngineErrors.DirectFormattingUnresolvedValue	Nilai sing dijaluk kanggo {0} ing {1} ora bisa ditemtokake ing model CSS sing didhukung. Ora ana sing diowahi.
-StyleEngineErrors.DirectStylesheetChanged	Lembar gaya format langsung sing digawe otomatis ‘{0}’ diowahi ing njaba printah format. CSS sing wis ana tetep dijaga.
-StyleEngineErrors.DirectStylesheetDamaged	Lembar gaya format langsung sing digawe otomatis ‘{0}’ rusak. Benerake ing Kode utawa pulihake sadurunge nrapake format langsung liyane.
+StyleEngineErrors.DirectStylesheetChanged	Lembar gaya format langsung sing digawe otomatis “{0}” diowahi ing njaba printah format. CSS sing wis ana tetep dijaga.
+StyleEngineErrors.DirectStylesheetDamaged	Lembar gaya format langsung sing digawe otomatis “{0}” rusak. Benerake ing Kode utawa pulihake sadurunge nrapake format langsung liyane.
 StyleEngineErrors.DirectStylesheetLinkChange	Sambungake lembar gaya format langsung sawise gaya head liyane ing buku.
 StyleEngineErrors.FixTheXHTMLDraftBeforeApplyingAParagraphStyle	Benerake draf XHTML sadurunge nrapake gaya paragraf.
 StyleEngineErrors.HeadingStyle	Irah-irahan {0}
@@ -4940,7 +4940,7 @@ StyleEngineErrors.ImageContextChanged	Revisi owah nalika ngimpor gambar. Buku la
 StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB	Gaya sing nduweni jeneng mung bisa ngowahi EPUB revisi.
 StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink	{0} mbutuhake head XHTML kanggo link lembar gayane.
 StyleEngineErrors.OptimizationAppearanceChanged	Transformasi sing rupa asil etungane ora bisa dijaga wis dilewati.
-StyleEngineErrors.OptimizationMergeSpans	Gabung span otomatis sejajar sing padha
+StyleEngineErrors.OptimizationMergeSpans	Gabung span otomatis sing jejer lan padha
 StyleEngineErrors.OptimizationRemoveSpan	Copot span otomatis sing ora perlu
 StyleEngineErrors.OptimizationUncertainReferences	Aturan sing ora dienggo tetep dijaga amarga skrip utawa XML sing ora bisa diwaca mbokmenawa ngrujuk kelas sing digawe otomatis.
 StyleEngineErrors.OptimizationUnsupportedCss	Dilewati: markup sumber, selektor gaweyan panulis, aturan kanthi syarat utawa CSS sing ora didhukung ngalangi bukti rupa sing bisa dipercaya.
@@ -4962,12 +4962,12 @@ StyleEngineErrors.TheParagraphSelectionIsStaleSelectItAgain	Pilihan paragraf wis
 StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied	Teks owah sadurunge format karaktere ditrapake. Pilih maneh.
 StyleEngineErrors.UnsupportedParagraphStyleTag	Tag gaya paragraf ora didhukung.
 StyleEngineErrors.UnsupportedValue	Nilai {0} ora didhukung: {1}
-SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning	Draf sumber aktif ora valid; benerake sadurunge ngratakake saka Kode.
+SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning	Draf sumber aktif ora valid; benerake sadurunge nglarasake saka Kode.
 SynchronizationText.LockedSynchronizationFollowNavigation	Sinkronisasi dikunci: tututi navigasi
 SynchronizationText.ManualSynchronizationKeepIndependentPositions	Sinkronisasi manual: jaga posisi mandhiri
 SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText	Ora ana lokasi semantik ing dokumen aktif. Pilih teks utawa gulung menyang paragraf.
 SynchronizationText.OpenADocumentInEachSelectedBookSourceBefore	Bukak dokumen ing saben sumber buku sing dipilih sadurunge nyinkronake.
-SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	Sumber sing dipilih wis diratakake · sambungan PDF nganggo jangkar kaca
+SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	Sumber sing dipilih wis dilarasake · sambungan PDF nganggo jangkar kaca
 SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo	Tampilake lan muat paling ora rong sumber sing dipilih kanggo nyinkronake.
 SynchronizationText.SyncAllLabel	PDF + Asli + Revisi
 SynchronizationText.SyncBooksLabel	Asli + Revisi
@@ -4976,7 +4976,7 @@ SynchronizationText.SyncGroupPDFOriginal	Grup sinkronisasi: PDF + Asli
 SynchronizationText.SyncGroupPDFOriginalRevision	Grup sinkronisasi: PDF + Asli + Revisi
 SynchronizationText.SyncGroupPDFRevision	Grup sinkronisasi: PDF + Revisi
 SynchronizationText.SyncLockedMenu	Dikunci — tututi navigasi
-SynchronizationText.SyncManualMenu	Manual — ratakake yen dijaluk
+SynchronizationText.SyncManualMenu	Manual — larasake yen dijaluk
 SynchronizationText.SyncNeedsPdfCalibration	PDF: perlu kalibrasi kaca
 SynchronizationText.SyncNoPdfMarker	PDF: ora ana tetenger kaca sumber
 SynchronizationText.SyncNoOriginalAnchor	Asli: ora ana jangkar teks/kaca sing cetha
@@ -4998,7 +4998,7 @@ TypographyErrors.AsciiFoldingNoSpelling	Ditinggal kaya sing ditulis: tembung iki
 TypographyErrors.CanonicalNormalizationChange	Normalisasi Unicode kanonik
 TypographyErrors.ConfusableScriptChange	{0} · {1} dadi {2}
 TypographyErrors.ExpandPresentationLigature	Jabarake ligatur panyajian
-TypographyErrors.JoinOcrLineWrap	Sambung pedhotan baris OCR sing mbokmenawa
+TypographyErrors.JoinOcrLineWrap	Sambung baris sing mbokmenawa kepedhot OCR
 TypographyErrors.PlaceCaretForAuthorCharacter	Selehake siji kursor ing teks isi XHTML kanggo nyisipake karakter iki.
 TypographyErrors.PlainPunctuationChange	Tandha wacan biasa
 TypographyErrors.PunctuationUnknownQuoteConvention	Ditinggal kaya sing ditulis: tandha petik kanggo basa teks iki ora dingerteni. Deklarasikake basane utawa pilih tandha wacan biasa.
@@ -5008,7 +5008,7 @@ TypographyErrors.SelectQuoteConvention	Pilih aturan tandha petik sing eksplisit 
 TypographyErrors.SelectTypographyTextOrCurrentHtml	Pilih teks panulis utawa pilih sumber daya HTML saiki minangka cakupan koreksi.
 TypographyErrors.SerbianTransliterationChange	Transliterasi Serbia
 TypographyErrors.TextCaseChange	Owahan huruf gedhe-cilik
-TypographyErrors.TextChangeNeedsWellFormedXhtml	Teks ora bisa diowahi amarga wujud XHTML-e ora bener ing baris {0}, kolom {1}. Ora ana sing diowahi.
+TypographyErrors.TextChangeNeedsWellFormedXhtml	Teks ora bisa diowahi amarga wujud XHTML ora bener ing baris {0}, kolom {1}. Ora ana sing diowahi.
 TypographyErrors.TextChangeSplitByMarkup	Ditinggal kaya sing ditulis: owahan iki kudu mindhah markup ing njero teks iki.
 TypographyErrors.TransliterationAmbiguousDigraph	Priksa tembung iki: ater-ater bisa rampung ing njero lj, nj utawa dž, sing diwaca minangka siji huruf.
 TypographyErrors.TransliterationOutsideAlphabet	Ditinggal kaya sing ditulis: tembung iki nduweni karakter ing njaba alfabet Serbia, kayata tembung manca, rumus utawa jeneng kanthi angka.
@@ -5020,7 +5020,7 @@ TypographyErrors.TypographyStraightQuote	Tandha petik lurus
 TypographyErrors.TypographyThreeDots	Telung titik
 TypographyErrors.UnsupportedAuthorCharacter	Pilih spasi tanpa pedhot utawa tandha hubung alus.
 TypographyErrors.WhitespaceNormalizationChange	Normalake spasi
-UiText.ABundledLicenseIsMissing	Ana lisensi gawan sing ora ana.
+UiText.ABundledLicenseIsMissing	Ana lisensi gawan sing ilang.
 UiText.AppearanceLocalProcessing	Tampilan rupa: {0} · pangolahan lokal
 UiText.ApplicationName	BookProof
 UiText.AvailableInDesignOrSplitViewSourceCodeIs	Kasedhiya ing tampilan Desain utawa Pisah; kode sumber iku terusan.
@@ -5055,7 +5055,7 @@ UiText.InspectorHiddenPanelsOrSearchCommandsCanShowIt	Inspektur didhelikake · b
 UiText.InterfaceLanguageAppliesAtNextStart	Basa antarmuka: {0} · ditrapake nalika BookProof diwiwiti maneh · basa buku ora owah
 UiText.InvalidConfiguration	Konfigurasi Studio ora valid. Dimensi jendhela, tundhan operasi lan wates rendher/cache PDF kudu nilai positif sing valid; debounce oleh nol.
 UiText.Language2	Basa…
-UiText.LicensesAndThirdPartyNotices	Lisensi lan kabar pihak katelu
+UiText.LicensesAndThirdPartyNotices	Lisensi lan wara-wara pihak katelu
 UiText.LightDocumentPaper	Kertas dokumen padhang
 UiText.LinkedPreviewEditable	Pratinjau gandheng · bisa diedit
 UiText.MissingBundledResource	Sumber daya gawan ora ana: {0}
@@ -5068,7 +5068,7 @@ UiText.OpenStylesheet	Bukak lembar gaya
 UiText.Opened	{0} wis dibukak
 UiText.OriginalPDF	PDF asli
 UiText.PDF	PDF
-UiText.PDFAlignment	Perataan PDF
+UiText.PDFAlignment	Panglarasan PDF
 UiText.PDFZoom	Zoom PDF
 UiText.PackageOpf	package.opf
 UiText.PdfDocumentStatus	PDF · {0} · Mung diwaca · Kaca PDF {1} saka {2} · {3}
@@ -5099,7 +5099,7 @@ UiText.SourcePosition	{0} · {1} · Sumber {2}:{3}
 UiText.SourceRegionLimitHelp	\nWilayah lempitan lan pasangan tag/kurung sing diindeks paling akeh {0}.
 UiText.SourceRegionLimitSuffix	 · wates wilayah lempitan/sorotan wis tekan
 UiText.SourceSelectedLanguageMenu	Basa elemen sing dipilih…
-UiText.StartOpenBook	Buka EPUB kanggo miwiti
+UiText.StartOpenBook	Bukak EPUB kanggo miwiti
 UiText.TheBookProofMarkHasNoVectorPath	Tandha BookProof ora nduweni jalur vektor.
 UiText.TheBookProofMarkMustUseItsCanonical24Unit	Tandha BookProof kudu nganggo kothak tampilan kanonik 24 unit.
 UiText.TheSerbianInterfaceCatalogIsMissing	Katalog antarmuka Serbia ora ana ing build iki.
@@ -5129,7 +5129,7 @@ UiText.WorkValidating	Validasi…
 UiText.WorkRenderingPdf	Ngrendher kaca PDF…
 UiText.WorkSearching	Nelusuri…
 UiText.InterfaceEventOperation	tindakan antarmuka
-UiText.SearchEverywhereWithShortcuts	Telusuri ing Endi Wae (Shift kaping pindho); mung printah: {0}
+UiText.SearchEverywhereWithShortcuts	Telusuri ing Endi Wae (Shift ping pindho); mung printah: {0}
 UiText.PageBreaksHelp	Nggambar tetenger kaca cetak saka buku dhewe (doc-pagebreak) kanthi label kacane. BookProof ora tau ngarang pamedhot kaca: buku tanpa tetenger ora nampilake apa-apa.
 UiText.MacLaunchPermissionPrompt	macOS ngarantina salinan BookProof iki sing ora ditandhatangani. Yen sumbere dipercaya, idini mung salinan iki supaya bisa dibukak? [y/N]
 UiText.MacLaunchNeedsTerminal	Lakokake BookProof.sh ing Terminal kanggo ninjau lan ngidini salinan undhuhan iki sadurunge dibukak.
@@ -5140,8 +5140,8 @@ UiText.ApplicationTheme	Tema aplikasi
 UiText.RibbonProblemCategory	Kategori
 UiText.ValidationFamilyCount	{0} {1}
 UiText.ValidationFamilyCountsName	Temuan validasi miturut kategori: {0}
-UiText.ListProblemsOfEveryCategory	Daptar masalah validasi saka kabeh kategori
-UiText.ListOnlyValidationCategory	Mung daptar masalah validasi ing {0}
+UiText.ListProblemsOfEveryCategory	Tampilake masalah validasi saka kabeh kategori
+UiText.ListOnlyValidationCategory	Tampilake mung masalah validasi ing {0}
 UiText.ValidationCanceled	Validasi dibatalake · asil lengkap pungkasan tetep disimpen
 UiText.RibbonDraftCount	Draf ({0})
 UiText.WindowMinimize	Cilikake jendhela
@@ -5179,7 +5179,7 @@ UiText.WorkspaceCollisionQuestion	Ruang kerja kanthi jeneng {0}, utawa kanthi id
 UiText.ReplaceWorkspace	Ganti
 UiText.KeepBothWorkspaces	Simpen loro-lorone
 UiText.CompleteWhileTypingHelp	Tawakake jeneng, atribut, kelas, ID lan link XHTML nalika ngetik tag. Ora ana sing disisipake nganti saran dipilih; {0}+Spasi mesthi njaluk saran.
-UiText.MacLaunchReadme	Mbukak pisanan ing macOS: lakokake BookProof.sh ing Terminal. Build iki ora nduweni tandha tangan Apple Developer ID lan ora dinotarisasi. macOS bisa nyebut aplikasi undhuhan sing ora ditandhatangani minangka rusak. Peluncur mriksa kabeh file aplikasi ing paket, banjur takon sadurunge nyopot karantina mung saka BookProof.app iki. Idini mung undhuhan sing sumbere dipercaya. Sawise diidini, BookProof.app bisa dibukak kaya biasane.
+UiText.MacLaunchReadme	Mbukak pisanan ing macOS: lakokake BookProof.sh ing Terminal. Build iki ora nduweni tandha tangan Apple Developer ID lan ora dinotarisasi. macOS bisa nyebut aplikasi undhuhan sing ora ditandhatangani minangka rusak. Program pambuka mriksa kabeh file aplikasi ing paket, banjur takon sadurunge nyopot karantina mung saka BookProof.app iki. Idini mung undhuhan sing sumbere dipercaya. Sawise diidini, BookProof.app bisa dibukak kaya biasane.
 UiText.PrintGroupProfile	Profil
 UiText.PrintGroupPageSetup	Setelan kaca
 UiText.PrintGroupBinding	Jilidan
@@ -5239,7 +5239,7 @@ ValidationErrors.InspectionMissingPageLabelHelp	Tambah aria-label utawa title in
 ValidationErrors.InspectionNoteContext	CATHETAN ASLI\n{0}\n\nCATHETAN REVISI\n{1}
 ValidationErrors.InspectionPackageMetadataLocation	Metadata paket
 ValidationErrors.InspectionPageContextHelp	{0} · priksa posisi tetenger
-ValidationErrors.InspectionRepeatedPageLabelHelp	{0}: tetenger {1}. Dibedakake miturut dokumen lan ID.
+ValidationErrors.InspectionRepeatedPageLabelHelp	{0} · tetenger: {1}. Dibedakake miturut dokumen lan ID.
 ValidationErrors.InspectionRuleBrokenFootnoteReference	Referensi cathetan sikil pedhot
 ValidationErrors.InspectionRuleBrokenInternalLink	Link internal pedhot
 ValidationErrors.InspectionRuleCssHidesContent	CSS ndhelikake isi
@@ -5317,7 +5317,7 @@ ZoteroErrors.ZoteroWebKeyCannotRead	Kunci API Zotero ora diidini maca pustaka ap
 ZoteroErrors.ZoteroWebKeyMalformed	Kunci API Zotero mung kasusun saka huruf lan angka.
 ZoteroErrors.ZoteroWebKeyRefused	Zotero nolak kunci API. Kunci ora dikirim maneh nganti disambungake nganggo kunci sing valid.
 ZoteroErrors.ZoteroWebThrottled	Zotero njaluk BookProof ngenteni sadurunge takon maneh. Coba maneh sawetara menit engkas.
-ZoteroErrors.ZoteroWebUnreachable	API web Zotero ora bisa digayuh. Priksa sambungan internet.
+ZoteroErrors.ZoteroWebUnreachable	API web Zotero ora bisa dihubungi. Priksa sambungan internet.
 ZoteroUiText.ZoteroConnect	Sambungake
 ZoteroUiText.ZoteroDisconnect	Pedhot
 ZoteroUiText.ZoteroCheckAgain	Priksa maneh
@@ -5363,7 +5363,7 @@ ZoteroUiText.ZoteroWebChecking	Takon Zotero apa sing oleh diwaca kunci iki…
 ZoteroUiText.ZoteroWebStatusConnected	API web Zotero kasambung minangka {0}.
 ZoteroUiText.ZoteroWebStatusRefused	Zotero nolak kunci iki: kuncine kleru, dicabut utawa ora oleh maca pustaka apa wae. Kunci ora dikirim maneh; sambungake nganggo kunci sing valid.
 ZoteroUiText.ZoteroWebStatusThrottled	Zotero njaluk BookProof ngenteni sadurunge takon maneh. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake sawetara menit engkas.
-ZoteroUiText.ZoteroWebStatusUnreachable	API web Zotero ora bisa digayuh. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake yen sambungan wis bali.
+ZoteroUiText.ZoteroWebStatusUnreachable	API web Zotero ora bisa dihubungi. Rekaman sing wis diwaca sadurunge tetep kasedhiya; segerake yen sambungan wis bali.
 ZoteroUiText.ZoteroWebStatusInvalid	API web Zotero mangsuli nganggo cara sing ora bisa diwaca BookProof.
 ZoteroUiText.ZoteroWebNotConnected	API web Zotero durung kasambung.
 ZoteroUiText.ZoteroWebRememberKey	Elinga kunci ing piranti iki
@@ -5387,7 +5387,7 @@ ZoteroUiText.ZoteroMetadataUpdate	Anyari
 ZoteroUiText.ZoteroMetadataUpdateCount	Anyari {0}
 ZoteroUiText.ZoteroMetadataChanged	owah ing Zotero: {0}
 ZoteroUiText.ZoteroMetadataUnchanged	ora owah
-ZoteroUiText.ZoteroMetadataMissing	wis ora ana ing pustaka Zotero-ne; rekaman sing disimpen tetep ana
+ZoteroUiText.ZoteroMetadataMissing	wis ora ana ing pustaka Zotero asale; rekaman sing disimpen tetep ana
 ZoteroUiText.ZoteroMetadataUnavailable	ora diwaca amarga pustakane ora bisa diwaca; rekaman sing disimpen tetep ana
 ZoteroUiText.ZoteroMetadataUpdated	Rekaman sing dianyari saka Zotero: {0}; wis ora ana ing kana: {1}, ora diwaca: {2}, loro-lorone tetep kaya sing disimpen. “Segerake” ngrendher sitasi maneh.
 ZoteroUiText.ZoteroFieldType	jinis

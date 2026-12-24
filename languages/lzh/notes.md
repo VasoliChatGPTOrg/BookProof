@@ -97,3 +97,21 @@
 | 內具 | bundled, built in | "had within" |
 | 目見, 推得, 來歷 | observed, inferred, provenance | "seen by eye"; "got by inference"; where it came from |
 | 桌上版 | desktop application | the version for the desk |
+| 器面, 本器 | interface, application | the face that an instrument turns to its user; "this instrument" |
+| 編窗 | editor (pane) | the window in which a text is compiled and put in order; 編 as in 編次 and 編修, not in the modern sense of an office |
+| 摹格式 | format painter | "trace the form": 摹 is to copy a writing by tracing its strokes, as in 摹寫; here the form is copied and not the text. It replaces the modern 格式刷, "format brush" |
+| 殊符, 制符 | special character, control character | "signs out of the common"; "signs that govern", which steer the machine and are not seen. 符 is a sign of any kind, 字 a written character. They replace the modern 特殊字符 and 控制字符 |
+| 字族, 通用字族 | font family, generic family | kindred of characters; the kindred for common use (serif, monospace) |
+| 標點 | punctuation | the word is used of marking a text since the Song; the older 句讀 names only the pauses |
+| 總檔 | EPUB package (OPF) | "the record that holds all": the file that names all the others |
+| 總錄 | catalog of styles, palettes, themes, interface texts | "general register"; 目錄 is only the contents of a book |
+| 排布 | print layout | "set out in order"; 排葉 is imposition, 布置 the layout of the desk |
+| 葉籤文 | page label | the 籤文 of a page, its printed number or name |
+| 標記 | tag | mark set on a text; 記號 is a mark on the screen |
+| 所開者, 此番 | session | "what is open now"; "this time" |
+| 相容副本 | compatibility copy | a copy that another version can take in |
+| 連綿, 通編 | continuous view, continuous numbering | "unbroken"; "numbered throughout" |
+
+## Spaces
+
+A Latin word stands apart from Han characters by one space, a number does not (第{0}葉, 逾{0}字) unless a Latin unit follows (64 MiB). A name or text that the program inserts has the space, a Han word of the program itself (原本, 對校) has none.
