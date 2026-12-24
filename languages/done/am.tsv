@@ -3882,7 +3882,7 @@ ReviewText.ProcessingReviewAction	የተመረጠውን የግምገማ ተግ�
 ReviewText.ReviewBatchAccepted	የተመዘገቡ የክለሳ ውሳኔዎች፦ {0}፤ አስቀድሞ የተገመገሙ፦ {1}። አንድ «ቀልብስ» የምድቡን ውሳኔዎች ይመልሳል።
 ReviewText.ReviewBatchAlreadyReviewed	በቅድመ እይታው ያሉት የለውጥ ክፍሎች አስቀድመው ተገምግመዋል። አዲስ የመቀልበሻ እርምጃ አልታከለም።
 ReviewText.ReviewBatchFilters	የግምገማ ማጣሪያ፦ {0}፤ ፍለጋ፦ {1}፤ የጽሑፍ ወሰን፦ {2}።
-ReviewText.ReviewBatchNoSearch	ምንም
+ReviewText.ReviewBatchNoSearch	የለም
 ReviewText.ReviewBatchWholeBookFilters	የንጽጽር ይዘት፦ {0}። በአሁኑ ወረፋ የሚታዩ ለውጦች፦ {1}። ይህ ምድብ በወረፋው ማጣሪያዎች የተደበቁ ለውጦችንም ያካትታል።
 ReviewText.RevisionAccepted	ክለሳው ተጠብቋል፤ የግምገማ ውሳኔው ተመዝግቧል።
 ReviewText.RevisionAlreadyReviewed	ይህ የክለሳ ለውጥ አስቀድሞ ተገምግሟል።
@@ -3987,7 +3987,7 @@ RibbonContractsErrors.WorkspaceLayoutDoesNotFit	የሥራ ቦታው አቀማመ
 RibbonContractsErrors.WorkspaceNameIsInvalid	የሥራ ቦታ፣ የሪባን ትር ወይም ቡድን ቢበዛ {0} ቁምፊዎች ያሉት ስም ያስፈልገዋል።
 RibbonText.ApplyDrafts	ረቂቆችን ተግብር
 RibbonText.CleanHTML	HTML አጽዳ
-RibbonText.Continuous	ቀጣይነት ያለው
+RibbonText.Continuous	ተከታታይ
 RibbonText.DarkDocumentPaper	ጨለማ የሰነድ ወረቀት
 RibbonText.DiscardDraft	ረቂቅ ጣል
 RibbonText.EntireEpub	መላው EPUB
