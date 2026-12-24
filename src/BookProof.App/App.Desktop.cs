@@ -39,6 +39,11 @@ public partial class App
     {
         window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         KeepOnScreen( window, window );
+        // #675. AppKit reports the native frame only after Show. Include its title bar once Avalonia has measured it.
+        if ( OperatingSystem.IsMacOS() )
+        {
+            window.Opened += ( _, _ ) => KeepOnScreen( window, window );
+        }
         return window;
     }
 
@@ -95,6 +100,12 @@ public partial class App
         if ( control is null || TopLevel.GetTopLevel( control ) is not Window before )
             return await ask( owner );
         var answer = await ask( before );
+        // #675. A native sheet can reactivate the floating window before the answer reaches us.
+        if ( before.IsActive )
+        {
+            ReturnKeyboard( control );
+            return answer;
+        }
         owner.SetValue( KeyboardReturnProperty, control );
         owner.Activated += Return;
         before.Activated += Return;
@@ -120,6 +131,10 @@ public partial class App
             if ( returning )
             {
                 owner.ClearValue( KeyboardReturnProperty );
+                if ( ReferenceEquals( sender, before ) )
+                {
+                    ReturnKeyboard( control );
+                }
             }
         }
     }
