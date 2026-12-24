@@ -5001,7 +5001,7 @@ TypographyErrors.ExpandPresentationLigature	Panua herufi unganishi ya uwasilisha
 TypographyErrors.JoinOcrLineWrap	Unganisha mstari ambao huenda ulikatwa na OCR
 TypographyErrors.PlaceCaretForAuthorCharacter	Weka kiteuzi kimoja katika maandishi makuu ya XHTML ili uingize herufi hii.
 TypographyErrors.PlainPunctuationChange	Uakifishaji wa kawaida
-TypographyErrors.PunctuationUnknownQuoteConvention	Zimeachwa zilivyoandikwa: alama za kunukuu za lugha ya maandishi haya hazijulikani. Tangaza lugha au uchague uakifishaji sahili.
+TypographyErrors.PunctuationUnknownQuoteConvention	Zimeachwa zilivyoandikwa: alama za kunukuu za lugha ya maandishi haya hazijulikani. Tangaza lugha au uchague uakifishaji wa kawaida.
 TypographyErrors.PunctuationUnpairedQuote	Imeachwa ilivyoandikwa: alama hii ya kunukuu haina jozi, au inaweza kufungua au kufunga dondoo.
 TypographyErrors.RemoveDiscretionaryHyphen	Ondoa kistariungio cha hiari
 TypographyErrors.SelectQuoteConvention	Chagua waziwazi kaida ya alama za kunukuu kwa lugha hii.

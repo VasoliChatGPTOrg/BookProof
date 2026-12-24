@@ -64,7 +64,7 @@
 4264	Cire hoto
 4265	An cire hoton da aka zaɓa
 4266	An goge teburin da aka zaɓa
-4267	An saka layin raba jigo a daftari; Warware yana cire shi tare da duk wani rabuwar sakin layi.
+4267	An saka layin raba jigo a daftari; Warware yana cire shi tare da duk wata rabuwar sakin layi.
 4268	Jeri mai ɗigo
 4269	Jeri mai lamba
 4270	Shigar da abubuwan jeri ciki
@@ -92,7 +92,7 @@
 4292	Babu canjin da aka zaɓa.
 4293	Zaɓuɓɓuka ▾
 4294	Zaɓuɓɓukan fanel na {0}
-4295	Ƙimar ƙarshe ta CSS ɗin marubuci ga zaɓin, kafin sauyin font da zuƙowa na karatu. “A gauraye” na nufin sakin layukan da aka zaɓa suna da ƙima mabambanta.
+4295	Ƙimar ƙarshe ta CSS ɗin marubuci ga zaɓin, kafin sauyin font da zuƙowa na karatu. “Gauraye” na nufin sakin layukan da aka zaɓa suna da ƙima mabambanta.
 4296	Liƙa fanel
 4297	Buga
 4298	Karatu, gyarawa, kwatantawa, tantancewa da nuna PDF suna sarrafa abun cikin littafi a wannan naʼura.
@@ -117,7 +117,7 @@
 4317	Ƙarami
 4318	Keɓance filin aiki da kintinkiri
 4319	Yanke shawara daga baya
-4320	Yi watsi da duka sigogi
+4320	Yi watsi da duka sigogin
 4321	Alamar daftari tana nufin ba a aiwatar da gyare-gyaren tushe ba tukuna. Aiwatar yana tabbatar da kowane daftarin Gyararre da ake jira, har da CSS da tabobi marasa aiki, bayan tantancewa. Ajiye yana rubuta aikin; Fitar da yana rubuta kwafin Gyararre. Aiwatar da daftari ba ya ajiye aikin.
 4322	Buɗaɗɗun tushen Gyararre
 4323	kurakuran tsarin rubutu
@@ -129,7 +129,7 @@
 4329	Daftarin tushe mai aiki: {0}
 4330	Babu matakin tarihi da ake da shi.
 4331	daftari mai kurakuran tsarin rubutu
-4332	Daftarorin da ba a warware ba sun toshe tabbataccen tarihi.
+4332	Daftarorin da ba a kammala ba sun toshe tabbataccen tarihi.
 4333	Kod da Zane suna raba tarihin daftari na tushe mai aiki. Tabbatattun canje-canjen Gyararre suna raba tarihin Warware/Sake yi ɗaya mai iyaka don gyaran kurakurai, maye gurbi da gyaran tsari. Kammala duka daftarorin da ake jira kafin bin matakan tabbataccen tarihi.
 4334	Tabbataccen canjin Gyararre
 4335	akwai
@@ -146,8 +146,8 @@
 4346	Sarrafa shimfiɗu
 4347	Sarrafa filayen aiki
 4348	Sake suna, kwafi ko goge filayen aikinku. Ba za a iya canja filayen aikin da suka zo da shirin ba.
-4349	Matsa gaba
-4350	Matsa baya
+4349	Matsa sama
+4350	Matsa ƙasa
 4351	Sabon rukuni
 4352	Sabon tab
 4353	Babu daftarorin da ake jira. Wataƙila tabbatattun canje-canjen aikin suna buƙatar Ajiye har yanzu.
@@ -184,7 +184,7 @@
 4384	Tabobin kanku
 4385	Tabobin shirin
 4386	Inda ake nuna tab
-4387	A kan shiri
+4387	A saman taga
 4388	A ƙarƙashin Ƙarin tabobi
 4389	A ɓoye
 4390	Fara babu komai
