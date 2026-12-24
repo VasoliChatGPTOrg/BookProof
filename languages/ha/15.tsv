@@ -11,11 +11,11 @@
 4211	Zaɓi hoton PNG, JPEG, GIF ko WebP.
 4212	Sanya siginar rubutu a sakin layi ko kan rubutu na jikin littafi. Ana saka sabon teburin bayan wannan yanki.
 4213	Zaɓi mahaɗi ɗaya da ake da shi don gyara shi, ko zaɓi abun cikin layi marar mahaɗi. Ba a goyon bayan mahaɗai a cikin juna ko masu hawan juna.
-4214	Sanya siginar rubutu guda ɗaya a jikin rubutu ko zaɓi alamar shafi da ake da ita.
+4214	Sanya siginar rubutu guda ɗaya a babban rubutu ko zaɓi alamar shafi da ake da ita.
 4215	Gyararre ko daftarorinsa sun canza yayin shirya alamar shafi. Sake gwadawa da tushe na yanzu.
 4216	Dole ID ɗin alama ya zama na musamman a cikin takardarsa ta XHTML.
 4217	Shigar da ingantaccen sunan XML don ID ɗin alama, ba tare da tazara ba.
-4218	Shigar da lakabin shafin bugu.
+4218	Shigar da lakabin shafin da aka buga.
 4219	Furofayil ɗin tantancewa mai aiki bai yarda da wannan gyaran alamar shafi ba.
 4220	Zaɓi hoto ko tebur don gyara taken bayaninsa.
 4221	Zaɓi rubutun da za a haɗa, ko sanya siginar rubutu a cikin mahaɗin da ake da shi.
@@ -198,7 +198,7 @@
 4398	An soke shigo da {0}; filayen aikin da aka riƙe ba su canza ba.
 4399	Ba a shigo da {0} ba: {1}
 4400	An shigo da filin aiki {0} daga {1}. Buɗe shi daga mai zaɓar filin aiki.
-4401	An shigo da filin aiki {0}. Umarnin da ba a sani ba a nan: {1}; suna nan a bayaninsa ba a warware su ba: {2}.
+4401	An shigo da filin aiki {0}. Umarnin da ba a sani ba a nan: {1}; an bar su a bayaninsa yadda suke: {2}.
 4402	An riƙe filin aiki {0} kuma yana buɗe. Daftarori, tarihi da wuraren karatu ba su canza ba.
 4403	An shigo da shimfiɗar da aka ajiye a {1} a matsayin filin aiki {0}.
 4404	An buɗe filin aiki {0}. Daftarori, tarihi da wuraren karatu ba su canza ba.
@@ -296,5 +296,5 @@
 4496	Gyara daftari mara inganci a {0} ko yi watsi da shi kafin {1}
 4497	Babu kuskuren tushe ko na tantancewa mai toshewa.
 4498	Buɗe littafi ko PDF na tushe kafin ajiye aiki.
-4499	Buɗe Gyararre kuma gudanar da Tantancewa kafin fitar da rahotonta.
+4499	Buɗe Gyararre kuma gudanar da Tantancewa kafin fitar da rahotonsa.
 4500	Faneloli

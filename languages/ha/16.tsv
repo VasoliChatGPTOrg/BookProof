@@ -29,12 +29,12 @@
 4529	Fanel ɗin Mai dubawa
 4530	Loda shimfiɗar filin aikin Kwatanta da aka ajiye
 4531	Loda shimfiɗar filin aikin Gyara da aka ajiye
-4532	Loda shimfiɗar filin aikin PDF ta uku da aka ajiye
+4532	Loda shimfiɗar filin aikin PDF ta hanya uku da aka ajiye
 4533	Babu gyaran daftari mai aiki da za a sake yi; aiwatar da daftarori ko yi watsi da su kafin sake yin tabbataccen canji.
 4534	Babu gyaran daftari mai aiki da za a warware; aiwatar da daftarori ko yi watsi da su kafin warware tabbataccen canji.
 4535	Buɗe tushen littafi kafin amfani da shimfiɗar filin aiki ko ajiye ta.
 4536	Buɗe EPUB don amfani da shimfiɗar Gyara.
-4537	Buɗe tushen Asali, Gyararre da PDF don shimfiɗar PDF ta uku.
+4537	Buɗe tushen Asali, Gyararre da PDF don shimfiɗar PDF ta hanya uku.
 4538	Fanel ɗin daidaita PDF
 4539	Sake yin daftari mai aiki ko tabbataccen canji
 4540	Sake loda taƙaitaccen tsarin littafi
@@ -49,7 +49,7 @@
 4549	Kwatanta biyu
 4550	Warware daftari mai aiki ko tabbataccen canji
 4551	Fanel ɗin Tantancewa
-4552	An maido da tsohuwar shimfiɗar {0} · an riƙe waɗanda aka ajiye
+4552	An maido da shimfiɗar {0} ta tsoho · an riƙe waɗanda aka ajiye
 4553	 ta tsoho
 4554	An loda shimfiɗar {0}{1} · an riƙe daftarori da wuraren karatu
 4555	An adana shimfiɗar {0} a wannan aiki · Ajiye aiki don ta dawwama
@@ -66,7 +66,7 @@
 4566	Sake loda taƙaitaccen tsari
 4567	An cire {0} daga aikin; ajiye don riƙe canjin.
 4568	Asali zai bar aikin tare da daidaiton shafukansa, kuma kwatantawar da shawarwarin bitarta ba za su ƙara aiki ba. Gyararre da fayil ɗin Asali a faifai ba za su canza ba.
-4569	Gyararre zai bar aikin tare da tarihin gyare-gyarensa, kuma kwatantawar da shawarwarin bitarta ba za su ƙara aiki ba. Asali da fayil ɗin EPUB a faifai ba za su canza ba; da farko fitar ko ajiye don riƙe gyare-gyare.
+4569	Gyararre zai bar aikin tare da tarihin gyare-gyarensa, kuma kwatantawar da shawarwarin bitarta ba za su ƙara aiki ba. Asali da fayil ɗin EPUB a faifai ba za su canza ba; da farko fitar da littafin ko ajiye aikin don riƙe gyare-gyare.
 4570	Daftarorin Gyararre da ba a aiwatar ba da za a yi watsi da su: {0}.
 4571	Jira rubuta fayil kafin maye gurbin littafi.
 4572	Ana gyara EPUB · aiki a wannan naʼura
@@ -136,7 +136,7 @@
 4636	Ba a iya tsara CSS cikin aminci ba. An riƙe tushe.
 4637	Tsarawa za ta canja abun cikin XML; an riƙe tushe.
 4638	Gaji harshe
-4639	Gyaran harshe yana buƙatar tushen takardar XHTML guda ɗaya.
+4639	Gyaran harshe yana buƙatar ɓangaren tushe guda ɗaya a takardar XHTML.
 4640	{0} a gurbin tushe {1}
 4641	Zaɓi rubutu a cikin sakin layi ɗaya da ake goyon baya. Bar alamomin shafi, mahaɗan bayanai da cikakkun ɓangarori masu ID a wajen kewayon da za a maye gurbi.
 4642	Cire siffar class marar komai (masu zaɓar siffa za su iya canzawa)
@@ -186,7 +186,7 @@
 4686	Tsaftace HTML · yi bita kafin canja daftari
 4687	Mayar da b/i zuwa strong/em masu maʼana
 4688	Harshen takardar HTML ta yanzu
-4689	Fayil ɗin HTML na yanzu
+4689	Fayil na HTML na yanzu
 4690	Tushen XHTML na yanzu
 4691	Babu isasshiyar shaida don ba da shawarar harshe.
 4692	{0} ({1}) · {2}

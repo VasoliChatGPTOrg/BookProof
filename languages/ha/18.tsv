@@ -1,13 +1,13 @@
 5101	Harshen ɓangaren da aka zaɓa…
 5102	Buɗe EPUB don farawa
 5103	Tambarin BookProof ba shi da hanyar zane ta vector.
-5104	Dole tambarin BookProof ya yi amfani da akwatin nuninsa na ƙaʼida mai raka'a 24.
+5104	Dole tambarin BookProof ya yi amfani da akwatin nuninsa na ƙaʼida mai rakaʼa 24.
 5105	Kundin rubutun shiri na Sabiyanci ya ɓace daga wannan ginin shirin.
 5106	{0} · {1}\n\nWannan takarda tana da daftarin da ba a aiwatar ba. Ajiye aiki ya haɗa da duka buɗaɗɗun daftarori. Yi watsi ya shafi wannan daftari kawai. Rufewa ba ta taɓa cire fayil ɗin daga EPUB.
 5107	Wannan abin da aka gano yana bayyana tabbataccen abun ciki; tushensa yana da daftarin da ake jira. Aiwatar da daftarin ko yi watsi da shi kuma gudanar da Tantancewa, ko yi amfani da binciken tsarin rubutun tushe na yanzu.
 5108	Abu da ba Exception ba da ba a sarrafa ba: {0}
 5109	UTF-8
-5110	UTF-8 yayin Aiwatar
+5110	UTF-8 yayin aiwatarwa
 5111	An canza furofayil ɗin tantancewa · tantancewa da Fitarwa suna amfani da shi · ajiye aikin don riƙe shi
 5112	Tantancewa: {0}
 5113	Jira aikin kayan aiki ko takarda na yanzu.
@@ -89,16 +89,16 @@
 5189	Fontoci
 5190	Daidaitawa
 5191	Tazara
-5192	Gudanar rubutu
+5192	Kwararar rubutu
 5193	CSS da salailai
 5194	Rubutu
-5195	Dabarun hasashe
+5195	Hasashe
 5196	Tsari
 5197	Sauyawa
 5198	Bita
 5199	Bango
 5200	Abubuwan ciki da fihirisa
-5201	Kan shafi da ƙasansa
+5201	Rubutu mai maimaituwa
 5202	Fitarwa
 5203	Falle da ɗinki
 5204	Kewayon fitarwa
@@ -113,7 +113,7 @@
 5213	Kwatanta bugu-bugu
 5214	Shigo da laburaren manazarta
 5215	Takamaiman wuraren ishara
-5216	Madogaran da aka yi amfani da su
+5216	Madogaran da aka ambata
 5217	Sake loda ambace-ambace da manazarta
 5218	Wuraren tushe
 5219	Haɗin Zotero
@@ -196,12 +196,12 @@
 5296	Kalmar {0} tana da madadi masu saɓani na {1}.
 5297	Yi zane a kan sakin layi don ƙara tawada.
 5298	Shigar da ingantaccen harshe, kalmar tushe ɗaya da madadi mai amfani.
-5299	Dole kalmomin ɗaurewa su kasance ba komai a ciki ba kuma ba tare da tazara ba.
+5299	Kada a bar kalmomin ɗaurewa babu komai, kuma kada su ƙunshi tazara.
 5300	Shigar da kalma mai ɗauke da haruffa.
 5301	Saitunan gyaran tsarin haruffa ba su da inganci.
 5302	Shigar da samfurin rubutu da ingantaccen madadi ta amfani da tsoho => sabo.
 5303	Abin da aka gano bai ba da wannan madadi ba.
-5304	Da farko zaɓi rubutun da za a yi wa bayani.
+5304	Fara zaɓar rubutun da za a yi wa bayani.
 5305	Zaɓi aƙalla takamaiman gyara ɗaya kafin samfoti.
 5306	Zaɓi ingantaccen tambarin harshe don gyaran zance, ɗaure kalmomi ko OCR.
 5307	Maʼajiyar sirri ta naʼura ta ƙi buƙatar ko ta gaza cika ta.
@@ -237,7 +237,7 @@
 5337	Ana iya haɗa Zotero Desktop ne kawai a shirin kwamfuta.
 5338	Laburare
 5339	Tari
-5340	Duka abubuwa
+5340	Duka abubuwan
 5341	Bincika take, marubuci, shekara ko shaidar ganewa
 5342	Loda ƙari
 5343	Ƙara a aiki
@@ -295,6 +295,6 @@
 5395	kwanan wata
 5396	bugu
 5397	harshe
-5398	littafin da ya ƙunsa
+5398	littafin da ke ɗauke da shi
 5399	marubuta
 5400	siga

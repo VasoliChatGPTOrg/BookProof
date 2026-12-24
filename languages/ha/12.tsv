@@ -69,7 +69,7 @@
 3369	Na tsoho a salon
 3370	Turanci (Amurka)
 3371	Sabiyanci (Latin)
-3372	Sabiyanci (Sirilik)
+3372	Sabiyanci (Cyrillic)
 3373	{0} · {1} · an sabunta {2}
 3374	Salon da ke cikin shirin
 3375	An shigo da shi daga fayil na kwamfuta kuma an riƙe shi a aikin
@@ -196,7 +196,7 @@
 3496	Littafin ba shi da manazartar da aka samar.
 3497	Je zuwa manazarta
 3498	An buɗe manazarta a {0}.
-3499	Ɗauko alamomin ishara daga rubutun da ke cikin sikan, kwatanta kowace da shafinta na sikan, sannan tabbatar da ita ko gyara ta. Lakabobin da aka gani da waɗanda aka hasasa ba su tabbata ba sai kun tabbatar da su; sikan ɗin kansa ana karanta shi kawai.
+3499	Ɗauko alamomin ishara daga rubutun da ke cikin sikan, kwatanta kowace da shafinta na sikan, sannan tabbatar da ita ko gyara ta. Lakubban da aka gani da waɗanda aka hasasa ba su tabbata ba sai kun tabbatar da su; sikan ɗin kansa ana karanta shi kawai.
 3500	Tsarin ishara
 3501	Fara ayyana wa sikan ɗin tsari: suna da ɗafa-goshin da aka buga kafin lambobinsa (A, B), ko babu ɗafa-goshi don lambobin shafin bugun.
 3502	Sunan tsari
@@ -227,8 +227,8 @@
 3527	ba a sanya shi a rubutun ba
 3528	wurinsa ya ɓace a rubutun
 3529	An shigo daga {0}: an ƙara {1}, an riga an ɗauka {2}, sun yarda da wuraren da ake da su {3}, sun saɓa musu {4}, ba a sanya ba {5}.
-3530	Ba a iya bambanta lakabobin wannan tsari da lambobin yau da kullum a sikan ba; ƙara su a shafinsu na sikan.
-3531	Sikan ɗin ba shi da rubutun da za a karanta alamomi daga gare shi; ƙara lakabobi a shafinsu na sikan.
+3530	Ba a iya bambanta lakubban wannan tsari da lambobin yau da kullum a sikan ba; ƙara su a shafinsu na sikan.
+3531	Sikan ɗin ba shi da rubutun da za a karanta alamomi daga gare shi; ƙara lakubba a shafinsu na sikan.
 3532	An tabbatar da {0} bisa sikan.
 3533	An gyara {0} kuma an tabbatar da shi.
 3534	An ƙara {0} a shafin PDF {1}.
@@ -247,8 +247,8 @@
 3547	Kwafi zance
 3548	Nuna isharorin da ke wurin siginar rubutu a sandar matsayi
 3549	Ba a riƙe zaɓin sandar matsayi ba: wannan aiki yana da saitunan nunin ishara daga sabuwar sigar BookProof.
-3550	Nuna lakabobin ishara a gefen rubutu a Kod da Zane
-3551	Ba a riƙe zaɓin nuna lakabobi a gefen rubutu ba: wannan aiki yana da saitunan nunin ishara daga sabuwar sigar BookProof.
+3550	Nuna lakubban ishara a gefen rubutu a Kod da Zane
+3551	Ba a riƙe zaɓin nuna lakubba a gefen rubutu ba: wannan aiki yana da saitunan nunin ishara daga sabuwar sigar BookProof.
 3552	Rubuta tsarin kuma a matsayin jerin shafuka na EPUB (lambobin shafin bugun tushe ɗaya kawai)
 3553	Fitar da EPUB tare da isharori…
 3554	Babu tsarin ishara da aka zaɓa da ya karanta “{0}” a matsayin lakabi ko kewayo.
@@ -271,11 +271,11 @@
 3571	An kwafa {0}
 3572	An fitar da kwafin EPUB mai alamomin ishara {0} na {1}, waɗanda {2} daga cikinsu suna jerin shafuka. Aikin da Gyararrensa ba su canza ba.
 3573	Alamomin da littafin yake ɗauke da su tuni, waɗanda aka riƙe ba a sake rubuta su ba: {0}.
-3574	Wuraren tushe da aka bari domin ba su da wuri a rubutun: {0}; lakabobi masu maimaituwa ko marasa tabbas da ba su da maʼanar shafi: {1}; alamomin da ke farkon ɓangarensu: {2}.
+3574	Wuraren tushe da aka bari domin ba su da wuri a rubutun: {0}; lakubba masu maimaituwa ko marasa tabbas da ba su da maʼanar shafi: {1}; alamomin da ke farkon ɓangarensu: {2}.
 3575	Littafin yana da jerin shafuka ko alamomin shafi tuni, kuma an riƙe su; isharorin alamomi ne na karantawa kawai.
 3576	{0} daidaitaccen tsari ne na littafin duka, ba lambobin shafin bugu ɗaya ba, don haka ba a rubuta jerin shafuka ba.
 3577	Littafin ba shi da takardar kewayawa, don haka ba a rubuta jerin shafuka ba.
-3578	Kwatanta daidaitacciyar ishara kamar 1094a1 ko A19 tsakanin Gyararre, Asali da sikan. Lakabobi iri ɗaya na tsari ɗaya suna dacewa kai-tsaye; ana kaiwa wani tsari ne kawai ta daidaiton da kuka tabbatar, ba ta kamannin rubutu ba. Ana jera dacewar da ta ɓace, mai maimaituwa, marar tabbas, ta ɗaya zuwa da yawa da mai saɓani, ba a yin hasashenta. Nuna dacewa yana matsar da fanel na tushenta kawai.
+3578	Kwatanta daidaitacciyar ishara kamar 1094a1 ko A19 tsakanin Gyararre, Asali da sikan. Lakubba iri ɗaya na tsari ɗaya suna dacewa kai-tsaye; ana kaiwa wani tsari ne kawai ta daidaiton da kuka tabbatar, ba ta kamannin rubutu ba. Ana jera dacewar da ta ɓace, mai maimaituwa, marar tabbas, ta ɗaya zuwa da yawa da mai saɓani, ba a yin hasashenta. Nuna dacewa yana matsar da fanel na tushenta kawai.
 3579	Tushen da za a kwatanta
 3580	Sikan
 3581	Kwatanta

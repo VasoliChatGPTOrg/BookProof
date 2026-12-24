@@ -116,9 +116,9 @@
 4916	Da farko zaɓi rubutun da za a tsara.
 4917	Zaɓin ya raba harafin Unicode.
 4918	Zaɓin tushe ya tsufa.
-4919	Wannan tushe ya ayyana adireshin asali (base URI). Yi amfani da Littafi don kewaya fayilolinsa; ba a yin hasashen adireshi na dangantaka.
+4919	Wannan tushe ya ayyana adireshin asali (base URI). Yi amfani da Littafi don kewaya fayilolinsa; ba a hasashen cikakken adireshin gajerun isharori.
 4920	Fayil ɗin StarDict {0} ya ɓace.
-4921	Fayil ɗin StarDict {0} ya fi {1} MB da ake goyon baya girma.
+4921	Fayil ɗin StarDict {0} ya fi iyakar {1} MB girma.
 4922	Fayil ɗin StarDict {0} ya lalace.
 4923	Zaɓi fayil ɗin .ifo na ƙamus ɗin StarDict.
 4924	{0} ba fayil ɗin bayanin ƙamus na StarDict ba ne.
@@ -127,7 +127,7 @@
 4927	Fayil ɗin ya lalace: tsayin {0} bai kai yadda rumbun ya bayyana ba.
 4928	Salo yana buƙatar ingantaccen sunan aji guda ɗaya.
 4929	Wani salo mai suna ya riga ya mallaki wannan aji.
-4930	Jikin rubutu
+4930	Babban rubutu
 4931	Ba za a iya aiwatar da {0} a {1} ba: bayyanawar da ke {2} ({3}) ce ke sarrafa abun cikin da aka zaɓa. Gyara wannan ƙaʼida ko zaɓi wata ƙima.
 4932	Tsarawa kai-tsaye tana buƙatar EPUB na Gyararre da za a iya gyarawa.
 4933	Ba za a iya gano ƙimar da aka nema ta {0} a {1} a samfurin CSS da ake goyon baya ba. Ba a canza komai ba.
@@ -144,8 +144,8 @@
 4944	Cire span da aka samar marar amfani
 4945	An riƙe ƙaʼidodin da ba a amfani da su domin skript ko XML da ba a iya karantawa zai iya nufin azuzuwan da aka samar.
 4946	An tsallake: tamburan tushe, masu zaɓar marubuci, ƙaʼidodin sharaɗi ko CSS da ba a goyon baya sun hana tabbatar da kama sosai.
-4947	Raba tushen salo da aka samar tare da tamburan kauri ko karkace na gani
-4948	Sanya siginar rubutu a jikin rubutu don saka hoto, ko zaɓi hoton da ake da shi don gyara siffofinsa.
+4947	Yi amfani da tushen salo ɗaya da aka samar tare da tamburan kauri ko karkace na gani
+4948	Sanya siginar rubutu a babban rubutu don saka hoto, ko zaɓi hoton da ake da shi don gyara siffofinsa.
 4949	Zance
 4950	Zaɓi sakin layi na XHTML.
 4951	Zaɓi aƙalla halayya ɗaya ta tsarawa kai-tsaye da ake goyon baya, mai ƙima.
@@ -199,7 +199,7 @@
 4999	{0} · {1} zuwa {2}
 5000	Buɗe haɗaɗɗen harafin gani
 5001	Haɗa layin da wataƙila OCR ya karya
-5002	Sanya siginar rubutu guda ɗaya a jikin rubutun XHTML don saka wannan harafi.
+5002	Sanya siginar rubutu guda ɗaya a babban rubutun XHTML don saka wannan harafi.
 5003	Alamomin rubutu masu sauƙi
 5004	An bar shi yadda aka rubuta: ba a san alamomin zance na harshen wannan rubutu ba. Bayyana harshen ko zaɓi alamomin rubutu masu sauƙi.
 5005	An bar shi yadda aka rubuta: wannan alamar zance ba ta da abokin haɗi, ko tana iya buɗe ko rufe zance.
@@ -272,7 +272,7 @@
 5072	Zuƙowar PDF
 5073	package.opf
 5074	PDF · {0} · Karatu kawai · Shafin PDF {1} cikin {2} · {3}
-5075	PDF ta uku
+5075	PDF ta hanya uku
 5076	BookProof · Samfotin zane
 5077	An ajiye kwafin yanayin aiki; sababbin canje-canje ba a ajiye su ba tukuna
 5078	Asali na karatu kawai

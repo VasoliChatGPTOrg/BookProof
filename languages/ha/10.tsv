@@ -88,7 +88,7 @@
 2788	{0}: {1}. An ajiye shi a furofayil ɗin bugawa; bugawar Gyararre tana amfani da shi.
 2789	Saka ɓangaren font da ake amfani da shi
 2790	Haɗa da babukan da aka gano
-2791	Yarda da lakabobi iri ɗaya masu makoma daban
+2791	Yarda da lakubba iri ɗaya masu makoma daban
 2792	Ware taken da ya dace (regex)
 2793	XPath na mataki 1
 2794	XPath na mataki 2
@@ -217,7 +217,7 @@
 2917	Fayil ɗin font “{0}” na littafin bai bayyana haƙƙin sakawa da BookProof zai iya karantawa ba. Bugawar tana amfani da shi ba tare da tabbatar da cewa lasisinsa ya yarda a saka shi ba.
 2918	Shigarwar abubuwan ciki “{0}” ba ta kai koʼina ba a littafin da aka buga; ba ta da shafi.
 2919	Matatar abubuwan ciki “{0}” ba furucin regex da za a iya amfani da shi ba ne; ba a cire wata shigarwa ba.
-2920	Lakabobin shafi na abubuwan ciki da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan da suke kaiwa.
+2920	Lakubban shafi na abubuwan ciki da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan da suke kaiwa.
 2921	{0} rubutun Unicode ne tuni; ba a aiwatar da lambar haruffan shigarwa {1} a kansa ba.
 2922	Ba a iya karanta {0} a matsayin {1} ba; ana buga shi yadda ya ayyana kansa.
 2923	Furofayil ɗin ya kashe sakawar font ko saka ɓangarensa. Duk da haka PDF yana saka ɓangarorin fontocin da yake amfani da su.
@@ -231,7 +231,7 @@
 2931	Shigarwar fihirisa “{0}” ta ambaci wurin da ba ya cikin littafin da aka buga; ba ta da shafi a can.
 2932	Shigarwar fihirisa “{0}” ta sake nuna {1}, wanda takamaiman wuri na baya ya riga ya ambata; fihirisar da ake bugawa tana ambaton shafin sau ɗaya.
 2933	Shigarwar fihirisa “{0}” tana nuna {1}, inda littafin bai yi wa wata kalmar fihirisa alama ba; fihirisar da ake bugawa ba ta saka wannan shafi ba.
-2934	Lakabobin shafi na fihirisar da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan kalmominsu.
+2934	Lakubban shafi na fihirisar da ake bugawa ba su daidaita ba: shafukan da wasu shigarwa suka ambata za su iya bambanta da shafukan kalmominsu.
 2935	Littafin ba shi da sashen fihirisa; fihirisar da ake bugawa tana cikin takardarta bayan ta ƙarshe, ƙarƙashin kan fihirisa na furofayil ɗin.
 2936	{0} Bugawar tana rubuta rubutu da wannan font da aka shigar, kuma injin ba zai iya barin font da yake zane da shi a wajen PDF ba. Zaɓi wani font kafin rarraba PDF ɗin.
 2937	PDF yana bayyana bayanan meta na XMP ne kawai tare da ranar wallafa, don haka ba a rubuta waɗannan filayen fitarwa a PDF ba: {0}.
@@ -267,7 +267,7 @@
 2967	Gusawar mara/cika tana matsar da rubutu pt {0:0.#} bayan wurin yanka; ana buga wannan gefe a matsayin sifili.
 2968	Abubuwan ciki
 2969	Fihirisa
-2970	Bayanai
+2970	Bayanan kula
 2971	Furucin wurin fara karatu “{0}” bai zaɓi wani ɓangare ba; PDF yana buɗewa a shafinsa na farko.
 2972	Shaidar ganewa ta angar daidaita awo tana da shakku.
 2973	Bayanin ƙasan shafi {0}
@@ -294,7 +294,7 @@
 2994	Babu littafin da za a cire a wannan ɓangare.
 2995	Ba aikin BookProof ba ne.
 2996	Fara buɗe littafi.
-2997	Fara buɗe EPUB na Gyararre.
+2997	Da farko buɗe EPUB na Gyararre.
 2998	Fara buɗe Gyararre.
 2999	Gyararre, daftarori ko furofayil ɗin ya canza. Sake duba samfotin ingantawa.
 3000	Ba a goyon bayan faɗin kwatantawar aikin. Ba a buɗe aikin ko canza shi ba.
