@@ -2,7 +2,7 @@
 3302	Edellinen otsikko
 3303	Edellinen näytöllinen
 3304	Luvut
-3305	Puhdas näyttö
+3305	Pelkistetty näyttö
 3306	Piirrä
 3307	Juoksutus
 3308	Korostus
@@ -47,7 +47,7 @@
 3347	Kohdistimen kohdalla
 3348	Kirjan lopussa
 3349	Omassa asiakirjassaan
-3350	Nämä asetukset tallennetaan projektin mukana. Päivitä lähdeviittaukset ottaa muutokset käyttöön jo luodussa lähdeluettelossa ja päivittää samalla sen lähdeviittaukset.
+3350	Nämä asetukset tallennetaan projektin mukana. Päivitä lähdeviittaukset -komento ottaa muutokset käyttöön jo luodussa lähdeluettelossa ja päivittää samalla sen lähdeviittaukset.
 3351	Sisällytä myös nämä tietueet, vaikka niihin ei viitata
 3352	Linkitä ensin lähdeviittaus tai valitse tietueita lähdeluettelon asetuksissa.
 3353	Siirrä kohdistin kirjan lukemisjärjestykseen kuuluvaan lukuun tai valitse lähdeluettelon asetuksissa toinen sijainti.
@@ -281,7 +281,7 @@
 3581	Vertaa
 3582	Valitse vähintään yksi vertailtava lähde.
 3583	Täsmällisiä {0}, monitulkintaisia {1}, epätäydellisiä {2}, sijoittamattomia {3}, puuttuvia {4}, ristiriitaisia {5}.
-3584	Yksi lähdekohta vastaa useita: {0}; valitse paikka.
+3584	Yhdellä lähdekohdalla on useita vastineita lähteissä: {0}; valitse paikka.
 3585	”{0}” ei ole valitun järjestelmän lähdekohta.
 3586	Kirjattu: {0} vastaa kohtaa {1}. Kumoa poistaa sen.
 3587	Vastaavuus {0} = {1} poistettiin. Kumoa palauttaa sen.

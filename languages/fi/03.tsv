@@ -85,7 +85,7 @@
 685	Esikatselu: {0}
 686	Valittu muutos löytyi · vain aktiivinen ruutu
 687	Valittu muutos löytyi · lukittu ryhmä
-688	Revision luonnokset säilytettiin; ota ne käyttöön tai hylkää ne ennen siirtymistä vahvistettuihin muutoksiin
+688	Revision luonnokset säilytettiin; ota ne käyttöön tai hylkää ne ennen siirtymistä käyttöön otettuihin muutoksiin
 689	{0}: ei näkyvää tekstiankkuria
 690	PDF: tälle muutokselle ei löytynyt sivuankkuria
 691	{0}: valinta jatkuu tämän lähdealueen ulkopuolelle
@@ -118,7 +118,7 @@
 718	{0} ei ole enää kiinnitettynä
 719	Asiakirja muuttui, kun sulkemiskysymys oli avoinna. Sulkeminen peruutettiin.
 720	Projektia ei tallennettu kokonaan. Asiakirja jää auki.
-721	Käyttöön ottamaton luonnos. Käytä päivittää kirjan; Tallenna tallentaa myös projektin.
+721	Käyttöön ottamaton luonnos. Käytä-painike päivittää kirjan; Tallenna-painike tallentaa myös projektin.
 722	Poista välilehden kiinnitys
 723	Odota, että nykyinen asiakirja- tai tiedostotoiminto valmistuu.
 724	Muokattavissa. Ei käyttöön ottamatonta luonnosta.
@@ -154,7 +154,7 @@
 754	Sulje nykyinen asiakirjavälilehti
 755	Koodi- ja Jaettu-näkymien asetukset päivitettiin
 756	Koodinäkymä: HTML XML CSS
-757	Vertailu lukee kokonaisia kirjoja XHTML-tiedostojen rajojen yli. Jos haluat nähdä vain nykyisen HTML-resurssin, siirry muokkaukseen.
+757	Vertailu lukee kokonaisia kirjoja XHTML-tiedostojen rajojen yli. Jos haluat nähdä vain nykyisen HTML-resurssin, siirry Muokkaus-työtilaan.
 758	Jatkuva asettelu
 759	Nykyinen HTML-tiedosto
 760	Taittonäkymä · XHTML-esikatselu
@@ -199,7 +199,7 @@
 799	──── {0} · Luvun raja ────
 800	{0} näkyy omassa ikkunassaan.
 801	{0} on taas asiakirjaruudussa.
-802	{0} näkyy omassa ikkunassaan. Telakoi takaisin palauttaa sen tähän.
+802	{0} näkyy omassa ikkunassaan. Telakoi takaisin -komento palauttaa sen tähän.
 803	Mikään asiakirja ei ole omassa ikkunassaan.
 804	Telakoi takaisin
 805	Palauta asiakirja ruutuun vetämällä se asiakirjavälilehtien päälle
@@ -239,7 +239,7 @@
 839	Määritykset
 840	Yhdistä samanlaiset
 841	Korvaa
-842	Poista tarpeettomat
+842	Poista käyttämättömät
 843	Tyylin käyttö
 844	Optimointi
 845	Kirjasto
@@ -253,7 +253,7 @@
 853	Leikepöydältä
 854	Unicode…
 855	Symboli
-856	Lisää merkki
+856	Lisää sivumerkki
 857	Automaattinen numerointi
 858	Käytä PDF-sivua…
 859	Linkit

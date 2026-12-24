@@ -265,7 +265,7 @@ Underline	Alleviivaus
 ! Abbreviations	A colon joins endings: EPUB:n, EPUB:ssä, PDF:ää, HTML:n, CSS:n. Prefer compounds: EPUB-kirja, PDF-tiedosto, CSS-sääntö, EPUB 3 -kirja
 ! ID	Tunnus (XML ID = XML-tunnus); identifier = tunniste; tag = tagi
 ! Original, Revision	Nouns in lower case inside sentences: alkuperäinen (alkuperäistä ei muuteta), revisio (revision, revisiota)
-! Apply	Button: Käytä. In sentences: ottaa käyttöön; unapplied draft = luonnos, jota ei ole otettu käyttöön, short: käyttöön ottamaton luonnos. Committed = vahvistettu
+! Apply	Button: Käytä. In sentences: ottaa käyttöön; unapplied draft = luonnos, jota ei ole otettu käyttöön, short: käyttöön ottamaton luonnos. Committed = käyttöön otettu (already applied, not a draft; vahvistettu is only Confirmed)
 ! Undo	Button: Kumoa. “as one step that Undo reverses” = yhtenä toimintona, jonka voi kumota
 ! Draft, change: Reject / Discard	Hylkää for both
 ! Views	Koodi-, Taitto- ja Jaettu-näkymä; Koodissa, Taitossa; Vertailu

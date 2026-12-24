@@ -16,7 +16,7 @@
 3616	Lähteen {0} kyseisessä kohdassa on odottava luonnos. Ota se ensin käyttöön tai hylkää se.
 3617	Näytetään {0} lähteessä {1}.
 3618	Käytössä oleva validointiprofiili ei salli span-elementtiä ja id-määritettä, joita lähdeviittaus tarvitsee.
-3619	Käytössä oleva validointiprofiili ei salli viitemerkintöjä, joita viitetyylin lähdeviittaus tarvitsee: elementtejä a, aside, p ja span sekä määritteitä id, href, epub:type, role ja xmlns:epub.
+3619	Käytössä oleva validointiprofiili ei salli viitteiden merkintäkoodia, jota viitetyylin lähdeviittaus tarvitsee: elementtejä a, aside, p ja span sekä määritteitä id, href, epub:type, role ja xmlns:epub.
 3620	Kirjassa on jo luotu lähdeluettelo tiedostossa {0}, ja kirjassa voi olla vain yksi. Muokkaa sitä tai poista se ennen uuden luomista.
 3621	Tässä asiakirjassa on jo luotu lähdeluettelo, ja kirjassa voi olla vain yksi. Muokkaa sitä tai poista se ennen uuden luomista.
 3622	Lähdeluettelo sijoitetaan lohkojen väliin tai kappaleen rajalle, ei otsikon, luettelon, taulukon tai tekstinsisäisen elementin sisään.
@@ -49,12 +49,12 @@
 3649	Lähdeviittausten havaintoja, joita ei luetella: {0}.
 3650	Bibliografiset tiedot eivät ole kelvollista CSL JSON -muotoa, tai jokin kohde on ilman tunnusta.
 3651	Bibliografisten tietojen koko ylittää rajan (tavuja: {0}).
-3652	Viittausten kielitiedosto ei ole oikein muodostettu CSL-kielitiedosto.
+3652	Viittausten kielitiedosto ei ole hyvinmuodostettu CSL-kielitiedosto.
 3653	Viittausten kielitiedosto on liian suuri (merkkejä enintään {0}).
 3654	Viittaustyyli vaatii yli {0} muodostusvaihetta yhtä lähdeviittausta tai luettelon kohtaa varten.
 3655	Tämä viittaustyyli on riippuvainen toisesta tyylistä. Asenna sen päätyyli ({0}) ja valitse se.
 3656	Viittaustyyli kutsuu makroja rekursiivisesti tai yli {0} tason syvyydeltä.
-3657	Viittaustyyli ei ole oikein muodostettu CSL 1.0 -tyyli.
+3657	Viittaustyyli ei ole hyvinmuodostettu CSL 1.0 -tyyli.
 3658	Viittaustyyli on liian suuri (merkkejä enintään {0}).
 3659	Viittaustyyli kutsuu makroa ”{0}”, jota se ei määritä.
 3660	CSL-versiota ”{0}” ei tueta. Valitse CSL 1.0 -tyyli.
@@ -104,7 +104,7 @@
 3704	Projektin viittausjärjestelmien tiedot ovat virheellisiä kohdassa {0}.
 3705	Viittauskoordinaatin teksti ei enää vastaa revisiota. Valitse se uudelleen.
 3706	Ota viittauskoordinaatin asiakirjan muokkaukset käyttöön tai hylkää ne ennen ankkurin muuttamista.
-3707	Vertaa eri tekstitodisteita; niitä voi olla 1–{0}.
+3707	Vertaa eri tekstintodistajia; niitä voi olla 1–{0}.
 3708	Tämä vastaavuus on jo kirjattu.
 3709	Vastaavuus yhdistää saman teoksen painoksia. Valitse kohta saman teoksen viittausjärjestelmästä.
 3710	Vastaavuus yhdistää kahden eri viittausjärjestelmän kohtia. Saman järjestelmän samat nimiöt tarkoittavat jo samaa tekstikohtaa.
@@ -164,7 +164,7 @@
 3764	Luokat tai style-määritteen määrittelyt eroavat vastaavissa teksteissä. Laskettu ulkoasu voi silti olla sama.
 3765	CSS-lähdekoodi on erilainen. Laskettu ulkoasu voi silti olla sama.
 3766	Teksti on erilainen. Eron syy ja oikeellisuus on tarkastettava.
-3767	Sanoja on vain toisessa kirjassa. Mahdollinen puute on automaattinen ehdotus; kyse voi olla myös tarkoituksellisesta lisäyksestä tai poistosta.
+3767	Sanoja on vain toisessa kirjassa. Mahdollinen poisjäänti on automaattinen ehdotus; kyse voi olla myös tarkoituksellisesta lisäyksestä tai poistosta.
 3768	{0} · {1}
 3769	{0} · muutoksia {1}
 3770	{0} · muutoksia {1}
@@ -253,7 +253,7 @@
 3853	Vertailu muuttui. Avaa muutostyypit uudelleen ennen siirtymistä.
 3854	Vertailun sisältö: {0} · vahvistetut lähdekoodit
 3855	Vertailun valinnat
-3856	Vertailun sisältö: {0}. Ohita tyhjätila: {1}. Ohita tavutusvihjeet: {2}. Piilotettu teksti: {3}. Vahvistetut lähdekoodit; odottavia luonnoksia ei vertailla. Nykyinen HTML / Koko EPUB vaikuttaa vain asiakirjan näkymään.
+3856	Vertailun sisältö: {0}. Ohita tyhjämerkit: {1}. Ohita tavutusvihjeet: {2}. Piilotettu teksti: {3}. Vahvistetut lähdekoodit; odottavia luonnoksia ei vertailla. Nykyinen HTML / Koko EPUB vaikuttaa vain asiakirjan näkymään.
 3857	Vertailun valinnat päivitetty · vahvistetut lähdekoodit · luonnokset säilyivät
 3858	 · mukautettu
 3859	Tekstierot näytetään nyt tarkkuudella: {0}. Vahvistetut lähdekoodit ja luonnokset säilyivät.
@@ -264,8 +264,8 @@
 3864	Ryhmittele muutokset tiedostoittain
 3865	Ohita tavutusvihjeet
 3866	Ohita U+00AD-tavutusvihjeet tekstiä vertailtaessa. Tavalliset yhdysmerkit ovat yhä merkitseviä. Lähdekoodin tavutusvihjeet säilyvät.
-3867	Ohita tyhjätila
-3868	Vertaa tekstin semanttisia yksiköitä ilman tyhjätilaa. Sanarajat, kirjainkoko, välimerkit ja numerot ovat yhä merkitseviä. Kirjan teksti ja viety tyhjätila eivät muutu.
+3867	Ohita tyhjämerkit
+3868	Vertaa tekstin semanttisia yksiköitä ilman tyhjämerkkejä. Sanarajat, kirjainkoko, välimerkit ja numerot ovat yhä merkitseviä. Kirjan teksti ja viedyt tyhjämerkit eivät muutu.
 3869	Sisällytä piilotettu teksti
 3870	Sisällytä teksti, joka on piilotettu tuetuilla CSS:n ja HTML:n näkyvyyssäännöillä. Komentosarjat ja tyylikoodi jäävät pois; resursseja ei koskaan suoriteta eikä noudeta.
 3871	Mukana
@@ -286,13 +286,13 @@
 3886	Vertailun sisältö: {0}. Nykyisessä jonossa näkyviä muutoksia: {1}. Tähän joukkoon kuuluvat myös jonon suodattimien piilottamat muutokset.
 3887	Revisio säilytettiin, ja tarkastuspäätös kirjattiin.
 3888	Tämä revision muutos on jo tarkastettu.
-3889	Tarkistettu käsin PDF-sivulta {0} · {1:yyyy-MM-dd HH:mm} UTC
-3890	Aiempi PDF-tarkistus on vanhentunut tämän muutoksen tai sen ympäristön osalta. Vahvista uudelleen, kun olet katsonut skannauksen.
+3889	Varmennettu käsin PDF-sivua {0} vasten · {1:yyyy-MM-dd HH:mm} UTC
+3890	Aiempi PDF-varmennus on vanhentunut tämän muutoksen tai sen ympäristön osalta. Varmenna uudelleen, kun olet katsonut skannauksen.
 3891	{0}: {1}
 3892	Vahvistettu vertailu · revision luonnoksia ei paikannettu
 3893	Muutos {0} · {1} · Vahvistettu
 3894	Säilyttää revision tekstin ja merkitsee muutoksen tarkastetuksi; mitään ei kopioida kumpaankaan suuntaan.
-3895	Käytä ja seuraava
+3895	Käytä ja jatka
 3896	Kirjoittaa korjatun tekstin revisioon ja valitsee seuraavan muutoksen (korjaus → revisio); alkuperäinen ei koskaan muutu.
 3897	{0}/{1}
 3898	Muutos {0}/{1} · {2} · {3} · {4}

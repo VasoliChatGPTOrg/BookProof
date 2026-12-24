@@ -15,7 +15,7 @@
 2715	Tasalevyinen fonttiperhe
 2716	Tasalevyisen fontin koko
 2717	Poista kappalevälit
-2718	Ensimmäinen painettu numero
+2718	Ensimmäinen tulostettava numero
 2719	Parittomien/parillisten siirto
 2720	Positiiviset arvot siirtävät parittomia sivuja oikealle ja parillisia vasemmalle.
 2721	ei käytössä
@@ -24,11 +24,11 @@
 2724	Orporivejä vähintään
 2725	Muut poistettavat CSS-ominaisuudet
 2726	Tulostelaitteen profiili
-2727	Sivunumeroinnin lisäkartta
+2727	Edistynyt sivunumerokartta
 2728	Yksi määritys rivillä tai puolipisteiden välissä; # aloittaa kommentin. Numerointi fyysisen sivun mukaan: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Muunnelmat: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Peilaus: align = outside, inside tai center. Mallipohjissa voi käyttää myös merkintöjä {{physical}} ja {{historical}}. Mitään kartan sisältöä ei suoriteta.
 2729	Leikattu koko
 2730	Pakkaa tuloste
-2731	Tulosteen yhdenmukaisuus
+2731	Tulosteen PDF-standardi
 2732	Kuvien tavoite-DPI (0 = alkuperäinen)
 2733	Uudelleennäytteistettyjen kuvien JPEG-laatu
 2734	Säilytä hyperlinkit
@@ -45,7 +45,7 @@
 2745	Sivualue
 2746	Mukautettu sivualue
 2747	Valitut sivut esikatselun numeroinnin mukaan, alkaen 1:stä. 5-9, 12 kirjoittaa sivut 5–9 ja sivun 12, 20- kirjoittaa sivun 20 ja kaiken sen jälkeen, ja -4 kirjoittaa neljä ensimmäistä sivua.
-2748	Mitä Vie PDF kirjoittaa: kaikki sivut, esikatselussa näkyvän sivun tai mukautetun sivualueen sivut. Asettelu ja sivunumerot ovat samat kuin koko tulosteessa. Arkeille tulostettaessa mukaan tulee jokainen arkki, jolla on jokin näistä sivuista, molempine puolineen.
+2748	Mitä Vie PDF -komento kirjoittaa: kaikki sivut, esikatselussa näkyvän sivun tai mukautetun sivualueen sivut. Asettelu ja sivunumerot ovat samat kuin koko tulosteessa. Arkeille tulostettaessa mukaan tulee jokainen arkki, jolla on jokin näistä sivuista, molempine puolineen.
 2749	Poista ensimmäinen kuva
 2750	Korjaa otsikkotasojen järjestys
 2751	Päätteetön fonttiperhe
@@ -55,14 +55,14 @@
 2755	Arkin suunta
 2756	Fyysinen arkki
 2757	Sivun koko arkilla
-2758	Sovita arkkiin skaalaa sivut tasaisesti suuremmiksi tai pienemmiksi niin, että ne täyttävät tulostettavan alueen. Skaalaus ilmoitetaan arkkinäkymässä ja esitarkistuksessa. Todellisessa koossa mitään ei skaalata.
+2758	”Sovita arkkiin” skaalaa sivut tasaisesti suuremmiksi tai pienemmiksi niin, että ne täyttävät tulostettavan alueen. Skaalaus ilmoitetaan arkkinäkymässä ja esitarkistuksessa. Todellisessa koossa mitään ei skaalata.
 2759	Sivuja taitearkissa
 2760	Käytetään mukautetussa taitearkissa: neljällä jaollinen luku, koska jokaisessa taitetussa arkissa on neljä sivua.
 2761	Peruskoko
 2762	Fonttikokojen asteikko
 2763	Koot, joita loogiset fonttikoon portaat vastaavat.
 2764	Numeroimattomat aloitussivut
-2765	Säilytä lähteen upotetut tyylit
+2765	Säilytä lähteen tekstinsisäiset tyylit
 2766	@page-sääntö
 2767	p-elementin sääntö
 2768	html- tai body-elementin sääntö
@@ -192,7 +192,7 @@
 2892	Skaalaus
 2893	Sovita paperiin
 2894	Tulosta
-2895	Tulostimia ei ole käytettävissä. Vie PDF tallentaa saman tulosteen tiedostoon, jonka voi tulostaa millä tahansa ohjelmalla.
+2895	Tulostimia ei ole käytettävissä. Vie PDF -komento tallentaa saman tulosteen tiedostoon, jonka voi tulostaa millä tahansa ohjelmalla.
 2896	Tiedustellaan tulostimen ominaisuuksia…
 2897	Yksi puoli
 2898	Molemmat puolet, kääntö pitkän reunan yli
@@ -241,7 +241,7 @@
 2941	Profiilin tulostekieli ei ole kielitagi, kuten ”sr-Latn”. Käytetään kirjan kieltä.
 2942	Profiilissa ovat käytössä sekä ”ei kappaleväliä” että ”tyhjä rivi kappaleiden välissä”. Ne sulkevat toisensa pois, joten kumpaakaan ei käytetä.
 2943	Tuloste ei käytä asetusta ”{0}” niin kuin profiili määrää: tämä versio ei pysty siihen.
-2944	Tulostusprofiilin CSS-säännöt edellyttävät, että upotetut tyylit säilytetään.
+2944	Tulostusprofiilin CSS-säännöt edellyttävät, että tekstinsisäiset tyylit säilytetään.
 2945	Heuristiikka ei voinut lukea tiedostoa {0}; se tulostetaan sellaisenaan.
 2946	Näppäillyt sisennykset säilyvät tulosteessa sellaisinaan, koska niiden CSS-sisennystä ei voitu asettaa: {0}
 2947	Heuristiikan ehdotuksia, jotka eivät ole riittävän varmoja käytettäviksi tulosteessa ilman tarkastusta: {0}. Tarkasta ne heuristisessa käsittelyssä.

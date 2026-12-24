@@ -1,14 +1,14 @@
 4801	Tässä lähdekoodin kohdassa ei ole paikallisia XHTML-täydennyksiä
 4802	Luetaan kielen kohdetta…
 4803	Lähdekoodin määritteet on jo muotoiltu
-4804	 /{0}; rajaa kirjoittamalla lisää
+4804	 / {0}; rajaa kirjoittamalla lisää
 4805	Lähdekoodin ympäristö muuttui. Pyydä täydennystä uudelleen.
 4806	Lähdekoodi tai sen ympäristö muuttui siivouksen esikatselun ollessa auki. Luo uusi esikatselu.
 4807	Lähdekoodi tai valinta muuttui. Suorita rakennekomento uudelleen nykyisestä valinnasta.
 4808	Lähdekoodi, profiili tai valinta muuttui; kielen muokkausta ei otettu käyttöön.
 4809	Lähdekoodin rakenne ei muuttunut
 4810	Lähdekoodin rakenne päivitetty aktiiviseen luonnokseen · {0} kumoaa tämän muokkauksen
-4811	Lähdekoodin tagien määritteet muotoiltu · tekstin tyhjätila säilyi · {0} kumoaa tämän muokkauksen
+4811	Lähdekoodin tagien määritteet muotoiltu · tekstin tyhjämerkit säilyivät · {0} kumoaa tämän muokkauksen
 4812	Kohteen kieli ei muuttunut.
 4813	Käytössä oleva validointiprofiili ei salli kohdetta {0}. Jos haluat lisätä sen, muuta profiilia itse.
 4814	Siivouksen esikatselu ei vastaa tätä luonnosta.
@@ -94,7 +94,7 @@
 4894	Tässä lähdekoodissa ei ole kokonaisia monirivisiä laskostettavia alueita.
 4895	Tämä lähdekoodi on vain luku -tilassa. Tarkastele sitä Etsi-toiminnolla; korvaaminen edellyttää muokattavaa revision XHTML:ää.
 4896	Ota nykyisen lähdekoodin laskostus käyttöön tai pois käytöstä
-4897	Poista lähdekoodista ympäröivä tekstinsisäinen elementti
+4897	Pura lähdekoodin ympäröivä tekstinsisäinen elementti
 4898	Avaa ensin kirjan tekstiresurssi Koodissa tai Jaetussa.
 4899	Ympäröi lähdekoodin valinta tekstinsisäisellä tagilla
 4900	Lähdekoodi tai valinta muuttui liittämisvalintojen ollessa auki. Uudemmat muokkaukset säilytettiin.
@@ -106,7 +106,7 @@
 4906	Täydennyksiä tarjotaan tageja ja määritteitä kirjoitettaessa.
 4907	Täydennyksiä tarjotaan vain pyydettäessä.
 4908	Tekstinsisäisen muotoilun vaihto
-4909	Valitse tuettua XHTML:n leipätekstiä merkintöjä katkaisematta.
+4909	Valitse tuettua XHTML:n leipätekstiä merkintäkoodia katkaisematta.
 4910	Valinta katkaisee XML-merkkiviittauksen. Valitse koko merkki.
 4911	Anna oikein muodostettu BCP 47 -kielitunnus, esimerkiksi sr-Latn, sr-Cyrl tai en-GB. Jos kieliasetus on tyhjä, käytä valintaa Peri tai Tuntematon.
 4912	Kielitunnuksessa voi olla enintään {0} merkkiä.
@@ -143,8 +143,8 @@
 4943	Yhdistä samanarvoiset vierekkäiset luodut span-elementit
 4944	Poista tarpeeton luotu span-elementti
 4945	Käyttämättömät säännöt säilytettiin, koska komentosarjat tai lukukelvoton XML voivat viitata luotuihin luokkiin.
-4946	Ohitettu: lähdekoodin merkinnät, tekijän valitsimet, ehdolliset säännöt tai CSS, jota ei tueta, estävät ulkoasun luotettavan varmistamisen.
-4947	Käytä luotua yhteistä perustaa lihavoinnin tai kursivoinnin merkinnän kanssa
+4946	Ohitettu: lähdekoodin merkintäkoodi, tekijän valitsimet, ehdolliset säännöt tai CSS, jota ei tueta, estävät ulkoasun luotettavan varmistamisen.
+4947	Käytä luotua yhteistä perustaa lihavoinnin tai kursivoinnin merkintäkoodin kanssa
 4948	Lisää kuva viemällä kohdistin leipätekstiin tai muokkaa kuvan määritteitä valitsemalla olemassa oleva kuva.
 4949	Lainaus
 4950	Valitse XHTML-kappale.
@@ -208,8 +208,8 @@
 5008	Valitse tekijän tekstiä tai valitse korjauksen laajuudeksi nykyinen HTML-resurssi.
 5009	Serbian translitterointi
 5010	Kirjainkoon muutos
-5011	Tekstiä ei voi muuttaa, koska XHTML ei ole oikein muodostettu rivillä {0}, sarakkeessa {1}. Mitään ei muutettu.
-5012	Jätetty ennalleen: muutos siirtäisi merkintöjä tämän tekstin sisällä.
+5011	Tekstiä ei voi muuttaa, koska XHTML ei ole hyvinmuodostettu rivillä {0}, sarakkeessa {1}. Mitään ei muutettu.
+5012	Jätetty ennalleen: muutos siirtäisi merkintäkoodia tämän tekstin sisällä.
 5013	Tarkista tämä sana: etuliite voi päättyä sen yhdistelmän lj, nj tai dž sisällä, joka luettiin yhdeksi kirjaimeksi.
 5014	Jätetty ennalleen: sanassa on serbian aakkosiin kuulumattomia merkkejä, kuten vieraassa sanassa, kaavassa tai numeroita sisältävässä nimessä.
 5015	Tarkista tämä sana: se voi olla roomalainen numero, joka säilyy latinalaisin kirjaimin.
@@ -219,7 +219,7 @@
 5019	Suora lainausmerkki
 5020	Kolme pistettä
 5021	Valitse sitova välilyönti tai tavutusvihje.
-5022	Yhtenäistä tyhjätila
+5022	Yhtenäistä tyhjämerkit
 5023	Mukana toimitettu lisenssi puuttuu.
 5024	Ulkoasu: {0} · käsitellään paikallisesti
 5025	BookProof
@@ -261,7 +261,7 @@
 5061	Mukana toimitettu resurssi puuttuu: {0}
 5062	Natiivin PDF-, kuva- ja fonttituen tarkistus epäonnistui.
 5063	Natiivin SVG-piirron tarkistus epäonnistui.
-5064	Natiivin tekstin muotoilun tarkistus epäonnistui.
+5064	Natiivin merkkikuvioiden muodostuksen tarkistus epäonnistui.
 5065	Ei PDF:ää
 5066	EPUB-editori
 5067	Avaa tyylitiedosto
@@ -288,7 +288,7 @@
 5088	Tallenna nimellä
 5089	Tallenna projekti ja sulje
 5090	Tallennetaanko nykyinen projekti ennen jatkamista? Tallenna sisältää kaikki lähdekoodin luonnokset. Hylkää hylkää kaikki käyttöön ottamattomat lähdekoodin luonnokset avoimista ja taustalla olevista tiedostoista. Peruuta säilyttää nykyisen istunnon.
-5091	Tallennetaanko nykyinen projekti ennen PDF:n korvaamista? Korvaa tallentamatta säilyttää kaikki kirjan luonnokset, mutta nollaa kalibroinnin ja PDF-tarkistukset uutta skannausta varten.
+5091	Tallennetaanko nykyinen projekti ennen PDF:n korvaamista? Korvaa tallentamatta säilyttää kaikki kirjan luonnokset, mutta nollaa kalibroinnin ja PDF-varmennukset uutta skannausta varten.
 5092	Jaa kirja painettuihin sivuihin sen omien sivumerkkien kohdalta; kirja, jossa ei ole merkkejä, pysyy yhtenä arkkina
 5093	Näytä valinnainen viivain
 5094	 · laskostus ja parien haku eivät ole käytettävissä

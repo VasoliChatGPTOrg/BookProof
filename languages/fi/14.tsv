@@ -46,7 +46,7 @@
 3946	Valitse ensin näkyvä muutos.
 3947	Ryhmittele muutokset tiedostoittain tai poista ryhmittely
 3948	Ohita tai huomioi tavutusvihjeet vertailussa
-3949	Ohita tai huomioi tyhjätila vertailussa
+3949	Ohita tai huomioi tyhjämerkit vertailussa
 3950	Sisällytä piilotettu teksti vertailuun tai jätä se pois
 3951	Vaihda tarkastettu-tilaa
 3952	Vertaa XHTML- ja CSS-lähdekoodeja
@@ -71,7 +71,7 @@
 3971	Valitse yksi tai useampi muutos Muutokset-luettelosta. Ctrl- tai Shift-näppäin lisää valintaan.
 3972	Avaa molemmat kirjat ja anna vertailun valmistua ennen tarkastusraportin vientiä.
 3973	Yhtenäinen typografia
-3974	Jos haluat käyttää yhtenäistä typografiaa molemmissa Taitto-ruuduissa, avaa Vertaa.
+3974	Jos haluat käyttää yhtenäistä typografiaa molemmissa Taitto-ruuduissa, avaa Vertaa-työtila.
 3975	Valitse työtilalle .bpworkspace-tiedosto.
 3976	{0} ({1})
 3977	Työtilatiedostoa ei voi lukea.
@@ -165,7 +165,7 @@
 4065	Otsikkorivi
 4066	Taulukon ominaisuudet
 4067	Korvaa kuva
-4068	Vaihtoehtoinen teksti
+4068	Alt-teksti
 4069	Asettelu
 4070	Siirry viittaukseen
 4071	Numeroi uudelleen
@@ -213,7 +213,7 @@
 4113	Ensimmäinen rivi: {0}
 4114	Käytä ensimmäistä riviä sarakeotsikoina
 4115	Rivejä {0} × sarakkeita {1}
-4116	Valittu teksti linkittää valittuun kohteeseen suhteellisella sisäisellä viittauksella; itse teksti ei muutu.
+4116	Valittu teksti linkitetään valittuun kohteeseen suhteellisella sisäisellä viittauksella; itse teksti ei muutu.
 4117	Kohde
 4118	{0} – {1}
 4119	Poista taulukon sarake
@@ -263,7 +263,7 @@
 4163	Taulukko leikepöydältä
 4164	Taulukkoteksti
 4165	Sarakkeet
-4166	Rivit, sarakkeet, otsikot ja taulukkotekstit käyttävät yhteistä luonnosten kumoamishistoriaa. Yhdistettyjen solujen sisältö, riviryhmät ja otsikoiden kytkennät säilyvät niiltä osin kuin soluja jää jäljelle. Rivin tai sarakkeen poistaminen poistaa sen solut, joita muut eivät käytä. Rakenteita, joita ei tueta, voi muokata Koodissa.
+4166	Rivit, sarakkeet, otsikot ja taulukkotekstit käyttävät yhteistä luonnosten kumoamishistoriaa. Yhdistettyjen solujen sisältö, riviryhmät ja otsikoiden kytkennät säilyvät niiltä osin kuin soluja jää jäljelle. Rivin tai sarakkeen poistaminen poistaa sen solut, jotka eivät ulotu muille riveille tai muihin sarakkeisiin. Rakenteita, joita ei tueta, voi muokata Koodissa.
 4167	Käytä ensimmäistä riviä sarakeotsikoina
 4168	Vie kohdistin kappaleeseen tai otsikkoon. Uusi semanttinen XHTML-taulukko lisätään sen perään.
 4169	Taulukkotoiminto
@@ -294,7 +294,7 @@
 4194	Tiedoston {1} hakemisto on ajan tasalla. Kohtia: {0}.
 4195	Hakemiston kohdat
 4196	Kirjassa ei ole merkittyjä hakemistotermejä. Merkitse ensin termejä komennolla Merkitse hakemistoon.
-4197	Poistetaanko viittaus {0}? Se on viitteen viimeinen viittaus, joten myös viitteen teksti tiedostosta {1} poistetaan: ”{2}”. Kumoa palauttaa molemmat.
+4197	Poistetaanko viittaus {0}? Se on viimeinen viittaus viitteeseensä, joten myös viitteen teksti poistetaan tiedostosta {1}: ”{2}”. Kumoa palauttaa molemmat.
 4198	Poistetaanko viittaus {0} ja sen paluulinkki? Viitteen teksti säilyy muita viittauksia varten (niitä on {1}).
 4199	Lisää hakemisto
 4200	Käytössä oleva validointiprofiili ei salli pyydettyä kuvaelementtiä tai sen määritteitä.

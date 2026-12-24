@@ -51,11 +51,11 @@
 1851	Tämä tulos ei ole enää käytettävissä; hae uudelleen.
 1852	Haku epäonnistui: {0}
 1853	Nykyinen asiakirja · valitse ensin alkuperäisen tai revision lähdetiedosto. PDF:stä ei voi hakea tekstiä.
-1854	Tässä versiossa ei ole Etsi-toimintoa.
+1854	Tässä ohjelmaversiossa ei ole Etsi-toimintoa.
 1855	Revision EPUB-kirja · {0}
 1856	{0}: {1}
-1857	Lähdekoodin luonnos on virheellinen; muotoillun tekstin haku ei ole käytettävissä.
-1858	Muotoillun tekstin haku edellyttää HTML- tai XHTML-sisältöä.
+1857	Lähdekoodin luonnos on virheellinen; näkyvän tekstin haku ei ole käytettävissä.
+1858	Näkyvän tekstin haku edellyttää HTML- tai XHTML-sisältöä.
 1859	Revision EPUB-kirja · avaa ensin revisio.
 1860	Tässä näkymässä ei ole kumottavaa korvausta.
 1861	{0} · {1} · rivi {2}
@@ -173,7 +173,7 @@
 1973	PDF korvattu · kalibrointi nollattu uutta skannausta varten
 1974	Skannattu PDF poistettiin projektista; säilytä muutos tallentamalla.
 1975	Poista ankkuri
-1976	Skannaus, sen sivukalibrointi, vertailualueet ja varmennukset poistuvat projektista, ja vertailu palaa kahteen kirjaan. Kumpikaan kirja ja levyllä oleva PDF-tiedosto eivät muutu.
+1976	Skannaus, sen sivukalibrointi, vertailualueet ja varmennukset poistuvat projektista, ja vertailu palaa kahteen kirjaan. Molemmat kirjat ja levyllä oleva PDF-tiedosto säilyvät ennallaan.
 1977	Nollaa ankkurit
 1978	Aseta/päivitä ankkuri
 1979	Varmenna valittu muutos
@@ -195,8 +195,8 @@
 1995	Näytä valitulle muutokselle määritetty fyysinen PDF-sivu tai kalibroi ensin sen sivuankkuri.
 1996	Vaihda PDF yhden sivun näkymään, kun haluat asettaa tai tyhjentää vertailualueen.
 1997	Tällä merkillä ei ole erikseen asetettua ankkuria.
-1998	Vaihda valitun muutoksen käsin tehtyä varmennusta PDF:ää vasten
-1999	Vaihda PDF:n yövärit (vain näytöllä)
+1998	Merkitse valittu muutos käsin PDF:ää vasten varmennetuksi tai poista merkintä
+1999	Ota PDF:n yövärit käyttöön tai pois käytöstä (vain näytöllä)
 2000	Odota, että valittu PDF-sivu on piirretty onnistuneesti.
 2001	Poista skannattu PDF
 2002	Vaiheen ”{0}” siirto hylättiin tiedostossa {1}; tarkista sen valitsimet ja sijainti.
@@ -229,7 +229,7 @@
 2029	Yhdysmerkillinen muoto {0} ei esiinny muualla kirjassa.
 2030	Kappaleessa on rivinvaihtoja, ja se voi olla välilyönneillä aseteltu runo.
 2031	Lohko on erillään sitä edeltävästä tekstistä.
-2032	Sanat {0} ovat kahden pelkän tekstin kursivointimerkin välissä.
+2032	Sanat {0} ovat kahden pelkkänä tekstinä kirjoitetun kursivointimerkin välissä.
 2033	Yhteen kirjoitettu sana {0} esiintyy muualla kirjassa (esiintymiä: {1}).
 2034	Yhteen kirjoitettu sana {0} ei esiinny muualla kirjassa.
 2035	Rivi päättyy tavuviivaan kohdassa {0}.

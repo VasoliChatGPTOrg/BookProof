@@ -23,13 +23,13 @@
 4523	Hylkää aktiivinen luonnos
 4524	Telakoi, irrota, kiinnitä tai piilota työtilan työkaluja
 4525	Muokkaustila
-4526	Etsi EPUB:sta -paneeli
+4526	Etsi EPUB:stä -paneeli
 4527	Siirry tallennuksen tai viennin estävään virheeseen
 4528	Piilota Tarkastin
 4529	Tarkastin-paneeli
 4530	Lataa tallennettu Vertaa-työtilan asettelu
 4531	Lataa tallennettu Muokkaa-työtilan asettelu
-4532	Lataa tallennettu kolmisuuntainen PDF-työtilan asettelu
+4532	Lataa kolmisuuntaisen PDF-työtilan tallennettu asettelu
 4533	Ei uudelleen tehtävää aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon tekemistä uudelleen.
 4534	Ei kumottavaa aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon kumoamista.
 4535	Avaa kirja ennen työtilan asettelun käyttämistä tai tallentamista.
@@ -128,7 +128,7 @@
 4628	Rikkinäinen linkki
 4629	Tarkkaa lähdekoodin tagia ei löydy; siivous peruutettiin.
 4630	Valitse XHTML-elementti tai nykyinen XHTML-asiakirja.
-4631	Valitse Tunnus, Peri tai Tuntematon kieli.
+4631	Valitse Kielitunnus, Peri tai Tuntematon kieli.
 4632	Siivous muuttaisi tekstisisältöä, joten lähdekoodi jätettiin ennalleen.
 4633	CSS-tarkistus
 4634	Tunnus ”{0}” on jo käytössä tässä asiakirjassa.
@@ -206,7 +206,7 @@
 4706	Määritelty elementissä
 4707	Sisällössä käytetään useita kieliä.
 4708	EPUB-paketin metatiedot · {0}
-4709	{0} · Lähdekoodin kohta {1} · Pituus {2} · {3}
+4709	{0} · Sijainti lähdekoodissa {1} · Pituus {2} · {3}
 4710	Kieliasetus
 4711	Kielitunnus
 4712	Kielen validointivirhe
@@ -222,12 +222,12 @@
 4722	Poista tämän kohteen kielimääritteet ja käytä sen perimää kieltä.
 4723	Kirjan kielet
 4724	Tunnista kieli
-4725	serbia (kyrillinen)
-4726	serbia (latinalainen)
+4725	Serbia (kyrillinen)
+4726	Serbia (latinalainen)
 4727	Aseta tälle kohteelle sekä lang että xml:lang. Kielitunnuksen kirjainkoko yhtenäistetään.
 4728	Aseta molemmat kielimääritteet tyhjiksi, jolloin kohteen kieli merkitään tuntemattomaksi.
 4729	{0}{1} · lähdekoodi {2}:{3}
-4730	Tarkasta muutokset ennen käyttöönottoa. Tekijän tyylejä käyttävien asiakirjojen teksti ja muu tyhjätilalle herkkä sisältö säilyvät ennallaan.
+4730	Tarkasta muutokset ennen käyttöönottoa. Tekijän tyylejä käyttävien asiakirjojen teksti ja muu tyhjämerkeille herkkä sisältö säilyvät ennallaan.
 4731	Lähdekoodin muotoilun valinnat
 4732	Katkaise pitkät lähdekoodin rivit
 4733	Sisennä sarkaimilla
@@ -263,7 +263,7 @@
 4763	Nimeä ympäröivä elementti uudelleen…
 4764	Korvaa nykyisessä lähdekoodissa…
 4765	Avaa tai sulje nykyinen laskos
-4766	Poista ympäröivä tekstinsisäinen elementti
+4766	Pura ympäröivä tekstinsisäinen elementti
 4767	Ympäröi valinta…
 4768	 · syntaksivirhe rivillä {0}
 4769	Liitä
@@ -277,7 +277,7 @@
 4777	Nimeä uudelleen elementti, joka sisältää lähdekoodin valinnan. Tekstinsisäinen tagi voi vaihtua toiseen tuettuun tekstinsisäiseen tagiin ja kappale tai otsikko toiseen kappale- tai otsikkotagiin. Tunnukset ja kaikki määritteet säilyvät. CSS:n osumat ja semantiikka voivat muuttua.
 4778	Nimeä lähdekoodin elementti uudelleen
 4779	Ympäröi valinta
-4780	Ympäröi kokonaista tekstinsisäistä sisältöä XHTML:n body-osassa. Teksti ja olemassa olevat merkinnät säilyvät. Uusi semanttinen tagi voi muuttaa tyyliä.
+4780	Ympäröi kokonaista tekstinsisäistä sisältöä XHTML:n body-osassa. Teksti ja olemassa oleva merkintäkoodi säilyvät. Uusi semanttinen tagi voi muuttaa tyyliä.
 4781	Ympäröi lähdekoodin valinta
 4782	XHTML-tagi
 4783	Jälkeen

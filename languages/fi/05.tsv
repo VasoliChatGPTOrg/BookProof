@@ -2,7 +2,7 @@
 1202	Raportista pois jätetyt validoimattomat luonnokset
 1203	Ei validoinnin havaintoja.
 1204	Validoitu {0:u} · Tarkistettu projektin versio {1} · Viety versiosta {2}
-1205	Vahvistetun sisällön validointitulokset ovat vanhentuneet.
+1205	Käyttöön otetun sisällön validointitulokset ovat vanhentuneet.
 1206	Virheitä: {0} · Varoituksia: {1}
 1207	BookProofin validointiraportti
 1208	Validoi EPUB
@@ -121,7 +121,7 @@
 1321	Suurenna: {0}
 1322	Suora tekstimuotoilu poistettiin aktiivisesta luonnoksesta.
 1323	Tekstimuotoilu kopioitiin. Valitse kohdeteksti ja sitten Käytä kopioitua tekstimuotoilua.
-1324	Tekstimuotoilu päivitettiin jaettuun luonnokseen. Sen voi kumota; vahvista se valitsemalla Käytä.
+1324	Tekstimuotoilu päivitettiin jaettuun luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.
 1325	 · elementti {0}
 1326	Anna Unicode-koodipiste, jonka voi tallentaa XHTML-muotoon.
 1327	[näkymätön]
@@ -159,7 +159,7 @@
 1359	Esikatsele luotujen tyylien siivous valitussa laajuudessa. Tekijän tyylit, semantiikka ja teksti säilyvät. Epävarmat tapaukset ohitetaan. Uudelleenjärjestely ehdottaa nimettyjä tyylejä ja pyytää aina hyväksynnän.
 1360	Optimointitapa
 1361	Valmistellaan tyylien optimoinnin esikatselua…
-1362	Tarkasta ehdotetut lähdekoodin muutokset. Peruuta jättää revision ennalleen. Käytä vahvistaa kaikki muutokset kerralla; Kumoa palauttaa edeltävän revision.
+1362	Tarkasta ehdotetut lähdekoodin muutokset. Peruuta-painike jättää revision ennalleen. Käytä-painike ottaa kaikki muutokset käyttöön kerralla; Kumoa palauttaa edeltävän revision.
 1363	Uudelleenjärjestelyn ehdotukset
 1364	Valitse toistuva kappalemalli ja hyväksy sen uuden tyylin nimi. Esikatselu näyttää yhteisen CSS:n ja tarkat XHTML-muutokset. Tuotu CSS säilyy koskemattomana. Käyttöönotto on yksi toiminto, jonka voi kumota.
 1365	Laajuus
@@ -232,7 +232,7 @@
 1432	Lisää
 1433	{0} – ristiriidassa tyylin {1} kanssa
 1434	Lisää kopiona
-1435	Jokainen määritys validoidaan, ennen kuin mitään muuttuu. Ristiriitaiset määritykset tuodaan oletuksena kopioina, joilla on uusi luokka, joten olemassa olevat tyylit säilyvät; Korvaa säilyttää olemassa olevan luokan ja sen viittaukset. Tuonnin voi kumota yhtenä toimintona.
+1435	Jokainen määritys validoidaan, ennen kuin mitään muuttuu. Ristiriitaiset määritykset tuodaan oletuksena kopioina, joilla on uusi luokka, joten olemassa olevat tyylit säilyvät; Korvaa-vaihtoehto säilyttää olemassa olevan luokan ja sen viittaukset. Tuonnin voi kumota yhtenä toimintona.
 1436	Korvaa nykyinen määritys
 1437	Ohita
 1438	Tyylin {0} esiintymät
@@ -283,10 +283,10 @@
 1483	Korvattavia viittauksia: {0}; säilytettäviä: {1}.
 1484	Korvaava tyyli
 1485	{0} (nykyinen tyyli käyttää arvoa {1})
-1486	Päivitä jaettu tyyli {0} ({1}) valituista kappaleista ({2}). Tyyliä käyttäviä elementtejä koko kirjassa: {3}. Vain valitut paikalliset ominaisuudet siirretään tyyliin; vaihteleviin kenttiin on annettava arvo. Itsenäiset paikalliset ohitukset säilyvät. Peruuta jättää kirjan ennalleen.
+1486	Päivitä jaettu tyyli {0} ({1}) valituista kappaleista ({2}). Tyyliä käyttäviä elementtejä koko kirjassa: {3}. Vain valitut paikalliset ominaisuudet siirretään tyyliin; vaihteleviin kenttiin on annettava arvo. Itsenäiset paikalliset ohitukset säilyvät. Peruuta-painike jättää kirjan ennalleen.
 1487	Kirja muuttui, kun tyylin käyttö oli avoinna; avaa Tyylin käyttö uudelleen.
 1488	Tyyliä {0} käyttäviä kappaleita: {1}
-1489	Laskee vahvistetun kirjan kaikki elementit, joilla on kunkin tyylin luokka, myös tekstinsisäiset käytöt ja elementit, joilla on useita luokkia. Kappale, jolla ei ole tyyliluokkaa, käyttää taginsa oletustyyliä.
+1489	Laskee kirjan käyttöön otetun sisällön kaikki elementit, joilla on kunkin tyylin luokka, myös tekstinsisäiset käytöt ja elementit, joilla on useita luokkia. Kappale, jolla ei ole tyyliluokkaa, käyttää taginsa oletustyyliä.
 1490	Tätä tyyliä ei käytetä kirjassa.
 1491	{0} – käyttökertoja: {1}
 1492	Avattiin tyylin käyttökohta: {0}, kappale {1}.
@@ -296,5 +296,5 @@
 1496	Yhdistettyjä tyylejä: {0}, säilyvä tyyli: {1}; siirrettyjä viittauksia: {2}. Kumoa palauttaa ne.
 1497	Makuarvostelma\nNimetty tyyli pitää kirjan yhtenäisenä.
 1498	{0} → {1} · {2}
-1499	Muutokset tehdään vasta, kun olet valinnut Esikatselu ja Käytä. Valitse kieli lainausmerkkejä, sanojen sitomista ja OCR-sääntöjä varten; muunkieliseksi merkitty teksti säilyy koskemattomana. Merkitsemätön teksti käyttää valittua kieltä. Englannille, serbialle, saksalle ja ranskalle on oletuslainausmerkit. Koodi, viittaukset ja merkintäkoodi on suojattu.
+1499	Muutokset tehdään vasta, kun olet esikatsellut ne ja ottanut ne käyttöön. Valitse kieli lainausmerkkejä, sanojen sitomista ja OCR-sääntöjä varten; muunkieliseksi merkitty teksti säilyy koskemattomana. Merkitsemätön teksti käyttää valittua kieltä. Englannille, serbialle, saksalle ja ranskalle on oletuslainausmerkit. Koodi, viittaukset ja merkintäkoodi on suojattu.
 1500	Kielitunnus

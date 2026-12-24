@@ -4,7 +4,7 @@
 2104	XPath-lauseke ”{0}” kutsuu funktiota ”{1}”, joka ei ole XPath 1.0 -funktio.
 2105	XPath-lauseke ”{0}” vastaa useampaa kuin {1} elementtiä yhdessä asiakirjassa tai {2} elementtiä koko kirjassa. Rajaa sitä, ennen kuin tuloste käyttää sitä.
 2106	XPath-lauseke ”{0}” testaa useampaa kuin {1} eri säännöllistä lauseketta. Rajaa sitä, ennen kuin tuloste käyttää sitä.
-2107	XPath-lauseke ”{0}” välittää funktiolle re:test mallin ”{1}” ja liput ”{2}”; se ei ole säännöllinen lauseke, jonka liput ovat g ja i.
+2107	XPath-lauseke ”{0}” välittää funktiolle re:test mallin ”{1}” ja liput ”{2}”; ne eivät muodosta säännöllistä lauseketta, jossa on vain lippuja g ja i.
 2108	XPath-lauseke ”{0}” pysäytettiin: säännöllisen lausekkeen ”{1}” suoritus kesti yhdessä tekstissä yli {2} ms.
 2109	XPath-lauseke ”{0}” käyttää etuliitettä ”{1}”, jota ei ole määritelty. Määritellyt etuliitteet ovat {2}.
 2110	XPath-lauseke ”{0}” valitsee tekstiä, määritteitä tai muita solmuja, jotka eivät ole elementtejä.
@@ -24,7 +24,7 @@
 2124	Fontin ”{0}” käyttöoikeus ei salli upottamista (OS/2 fsType {1}).
 2125	Fontin ”{0}” käyttöoikeus sallii vain koko fontin upottamisen (OS/2 fsType {1}), mutta PDF:ään upotetaan fonteista vain osajoukkoja.
 2126	Fontin ”{0}” käyttöoikeus sallii vain bittikarttojen upottamisen (OS/2 fsType {1}), mutta PDF:ään upotetaan ääriviivoja.
-2127	Tiedosto ei ole OPF-pakkausasiakirja.
+2127	Tiedosto ei ole OPF-pakettiasiakirja.
 2128	OPF-tiedostossa ei ole tulosteen käyttämiä metatietoja.
 2129	Tulosteen oma CSS, rivi {0}: sääntöä @import ei käytetä, koska tulosteen oma CSS ei lataa muita tyylitiedostoja.
 2130	Tulosteen omassa CSS:ssä on lohko, merkkijono, kommentti tai sulku, jota ei ole suljettu; mitään siitä ei käytetä.
@@ -51,7 +51,7 @@
 2151	Sivulla {0} olevan kuvan tulostustarkkuus on {1} ppi ({2} × {3} px alueella {4} × {5} mm), mikä alittaa profiilissa määritetyn arvon {6} ppi: kirjan kuvassa on liian vähän kuvapisteitä.
 2152	Kuvien sijoituksia tiedostossa: {0}; pienin tarkkuus on {1} ppi; kuvapisteitään pienempinä piirrettyjen kuvien uudelleennäytteistys: {2}.
 2153	ei mitään: kuvat säilyvät sellaisina kuin ne ovat kirjassa
-2154	se ei pyydä katseluohjelmia näyttämään nimeään.
+2154	se ei pyydä katseluohjelmia näyttämään asiakirjan nimeä.
 2155	kaikkia fontteja ei ole upotettu.
 2156	siinä ei ole ilmoitettu kieltä.
 2157	siinä ei ilmoiteta, että sen sisältö on merkitty.
@@ -60,7 +60,7 @@
 2160	siinä ei ole XMP-metatietoja.
 2161	Profiilissa on määritetty leikkuuvara {0} mm, mutta tiedostossa ei ole leikkuuvara-aluetta: sivut päättyvät leikkuureunaan.
 2162	ei mitään
-2163	ei yhdenmukaisuutta
+2163	ei standardinmukaisuutta
 2164	Profiili edellyttää tagattua PDF:ää, mutta tiedostossa ei ole rakennepuuta.
 2165	Sivuja tiedostossa: {0}; media-alue {1}, leikattu alue {2}, leikkuuvara-alue {3}.
 2166	Tiedoston sivun {0} koko on {1}; profiilissa on määritetty {2} × {3} mm.

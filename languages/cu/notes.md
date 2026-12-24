@@ -120,3 +120,98 @@ Suprasliensis, Psalterium Sinaiticum) in a normalized Cyrillic spelling.
 | члѣнъ | module | joint, member |
 | съврьшитель | handler of a command | in the canon the one who completes (Hebrews 12:2) |
 | троѥточіѥ | ellipsis | three points |
+| непрѣломьнъ | nonbreaking; stands instead of неразлѫчьнъ above | what is not broken, from прѣломити |
+| багърѣница, плочьнꙑи камꙑкъ, пѣсъчьнꙑи камꙑкъ | palettes Burgundy, Slate, Sandstone | purple cloth, stone of slabs, stone of sand |
+| прѣчрьтати | strikethrough | прѣ- + чрьта, beside подъчрьтати |
+| оутварь-наслѣдьница | surviving style of a merge | the style that inherits the references |
+| дословьно | literal | до слова, to the word |
+| прѣдъименіѥ | namespace prefix of XML | прѣдъ + имѧ: what stands before the name |
+| пространьство именъ | namespace | an extent of names |
+| сѫщьство | entity of XML | in the canon being, οὐσία |
+| множитель | quantifier of a regular expression | множити + -тель; doubtful |
+| дѣлатель | process of the system | in the canon workman |
+| показаніѥ | evidence for a proposal | from показати |
+| окъньце | pane | a small window |
+| мѣрило | ruler | in the canon a measure, a balance |
+| обьзоръ, чрьтежь строкъ | source overview, line map | from обьзьрѣти, чрьтати; doubtful |
+| съгꙑбати | fold the code | to bend together |
+| пригвоздити, отъгвоздити | pin, unpin a tab | to nail; the second is formed after it |
+| дебельство | weight of a font | дебелъ + -ьство |
+| жлъто | sepia | yellow; doubtful |
+| прѣтвореніѥ | transformation by rules | from прѣтворити |
+| съказаніѥ | article of a dictionary | in the canon explanation |
+| прѣломъ съмꙑсла | thematic break | a break of the sense |
+| сътиснѫти | compress | to press together |
+| искоусьноѥ число | checksum | a number for testing |
+| оумѣреніѥ, оумѣрити | calibration of pages and of the printer | from мѣра: bringing to measure |
+| оутврьжденіѥ по PDF | verification against the PDF | in the canon confirmation |
+| четвороѫгльникъ | rectangle | четꙑре + ѫгълъ, after τετράγωνος |
+| двоꙗкъ, двоꙗко | ambiguous | in the canon twofold |
+| съотвѣтьство | mapping | from отъвѣтъ; doubtful |
+| прѣставленіѥ | offset | from прѣставити: moving to another place |
+| домꙑслъ | heuristic | from домꙑслити сѧ: what one works out by thought |
+| прѣломъ повѣсти | scene break | break of the narrative |
+| прѣдълогъ | prefix | what is laid before |
+| прѣтвореніѥ | transformation, conversion | canon |
+| оуготованіѥ | preparation for the print | canon |
+| распознаніѥ | diagnostics | раз- + познаніѥ, after διάγνωσις |
+| исповѣдати | to claim conformance | in the canon to confess |
+| законъ начрьтаніꙗ | licence of a font | law of the font |
+| канонъ | paper standard | κανών, rule |
+| гѫстота | resolution, density of pixels | from гѫстъ |
+| вълагалище | envelope | in the canon purse, sheath |
+| дъщица | card | small tablet (Luke 1:63) |
+| зьдьчьскъ | architectural | from зьдьчии, builder |
+| свѣтописьнъ | photographic | свѣтъ + писати, after φωτογραφία |
+| неотърѣзанъ | untrimmed | from отърѣзати |
+| ошоуѭѭ, одеснѫѭ | left, right | canon (Matthew 25:33) |
+| лице, хрьбьтъ | front (recto), back (verso) of a sheet | face, back |
+| стоѩ, лежѧ | portrait, landscape | standing, lying |
+| зрьцало | mirrored margins | mirror |
+| готови краи | margin presets | готовъ, ready |
+| програма | program | πρόγραμμα; doubtful |
+| пространьство именъ | namespace | a space of names; doubtful |
+| обꙑчаи ѩзꙑка | citation locale | the custom of a language; doubtful |
+| прѣдъименіѥ | prefix | what stands before the name |
+| подобіѥ | parallel between two works | in the canon likeness |
+| показаніѥ, показаніꙗ | evidence of a change | from показати |
+| оукроухъ измѣненіꙗ | hunk of a comparison | in the canon a morsel |
+| съборъ расмотреніꙗ | review batch | a gathering for review |
+| сѫдъ | review decision | in the canon judgement |
+| минѫти, минѫто | to skip, skipped | in the canon to pass by |
+| чрѣда | queue of changes | in the canon turn, course (Luke 1:8) |
+| прѣзьрѣти | to ignore | in the canon to overlook |
+| цѣдило | filter as a thing | from цѣдити (Matthew 23:24); procedure: процѣжденіѥ |
+| съмꙑслъ | semantics | in the canon meaning |
+| съчьтенъ | computed | from съчисти, to reckon; doubtful |
+| слои писаніꙗ | text layer of a PDF | common Slavonic, from съ- and лити; doubtful |
+| въкоупѣ | Sync as a short caption | in the canon together |
+| дробьность | granularity | from дробьнъ, small |
+| стьза | track of the overview | in the canon path |
+| прѣчисти числа | renumber | to count again |
+| възвратьнꙑи съвѫзъ | backlink | a link that returns |
+| прѣломъ съмꙑсла | thematic break | after прѣломъ страницѧ |
+| мѣрило | ruler | in the canon a measure |
+| рѧдъ правилъ | CSS cascade | the order of rules; doubtful |
+| основьнъ | built-in | from основаніѥ; doubtful |
+| пригвоздити, отъгвоздити | pin, unpin | to nail, to draw the nail |
+
+## Second reading of blocks 16 to 18
+
+| Word | Meaning | How it is formed |
+| --- | --- | --- |
+| олово | Graphite, the dark grey theme | lead, the metal; оловьць is the pencil |
+| сѫпрѫгъ, сѫпрѫзи | pair of tags or brackets | yoke, pair, in the canon (Luke 14:19) |
+| оумѣреніѥ | calibration | мѣра; not съмѣреніѥ, which is humility |
+| съсѫдъ | this device, this computer | in the canon vessel, instrument |
+| троѥ, дъвоѥ съравьненіѥ | three-way, two-way comparison | the collective numerals трои, дъвои |
+| прѣдълогъ | prefix of a word | прѣдъ + root of лежати, after πρόθεσις; прѣдъложеніѥ is only a proposal |
+
+- `пріѥмлетъ`, `глаголетъ`: `і` before the vowel and `е` after the consonant, as the rules above say.
+- The tab character is `TAB` in Latin letters.
+
+| Word | Meaning | How it is formed |
+| --- | --- | --- |
+| зрьцало | also the screen of the reader | in the canon mirror; doubtful |
+| срьбьскъ | Serbian | from *sьrb-, therefore ь in the root, not сръбьскъ |
+| кꙑсть, трьсть, оловьць | marker, pen, pencil | brush, reed, a thing of lead; the first and the third are doubtful |

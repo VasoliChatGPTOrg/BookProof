@@ -31,10 +31,10 @@
 4231	Päivitä lähdekoodin kuva
 4232	Päivitä lähdekoodin linkki
 4233	Lähdekoodi, valinta, kohteiden luonnokset tai profiili muuttui. Avaa linkkieditori uudelleen nykyiselle sisällölle.
-4234	Linkki päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkinnän.
+4234	Linkki päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkintäkoodin.
 4235	Lähdekoodi, valinta, resurssit tai validointiprofiili muuttui. Avaa kuvaeditori uudelleen nykyiselle sisällölle.
 4236	Kuva ja manifesti päivitetty yhtenä toimintona. Kumoa palauttaa edeltävän lähdekoodin.
-4237	Kuvan määritteet päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkinnän.
+4237	Kuvan määritteet päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkintäkoodin.
 4238	Taulukko päivitetty aktiiviseen luonnokseen. Kumoa palauttaa sen aiemman sisällön ja rakenteen.
 4239	Lähdekoodi, valinta tai validointiprofiili muuttui. Avaa taulukkoeditori uudelleen nykyiselle sisällölle.
 4240	Kuvan tasaus otettu käyttöön.
@@ -292,7 +292,7 @@
 4492	vientiä.
 4493	tallennusta.
 4494	Asiakirja
-4495	Etsi EPUB:sta
+4495	Etsi EPUB:stä
 4496	Korjaa tai hylkää tiedoston {0} virheellinen luonnos ennen {1}
 4497	Estävää lähdekoodi- tai validointivirhettä ei ole.
 4498	Avaa kirja tai lähde-PDF ennen projektin tallennusta.

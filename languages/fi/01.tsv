@@ -12,7 +12,7 @@
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	Valitsin
 14	Ehdotettuja muutoksia: {0}. Valittuja elementtejä: {1}. Muuttuvia asiakirjoja: {2}. Muutoksia, jotka tyylitiedosto kumoaa: {3}.
-15	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö muuttaa valitsimensa poimimien elementtien style-määritettä revision sisältöasiakirjoissa; tyylitiedostoja ei muokata eikä mitään ladata tai suoriteta. Koeajo ei muuta mitään. Käytä kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+15	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö muuttaa valitsimensa poimimien elementtien style-määritettä revision sisältöasiakirjoissa; tyylitiedostoja ei muokata eikä mitään ladata tai suoriteta. Koeajo ei muuta mitään. Käytä-painike kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
 16	Käytössä oleva validointiprofiili ei salli tekstinsisäisiä tyylejä, joten muutoksia ei voi ottaa käyttöön. Salli ne ensin validointiprofiilissa.
 17	style-määrite
 18	ei määritelty
@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Valitsin tai XPath
 25	Ehdotettuja muutoksia: {0}. Valittuja elementtejä: {1}. Muuttuvia asiakirjoja: {2}. Muutoksia, jotka katkaisisivat linkin: {3}.
-26	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö poimii elementtejä revision sisältöasiakirjojen body-osasta CSS-valitsimella tai vinoviivalla alkavalla XPath-lausekkeella (elementtien nimiin tulee etuliite h:) ja nimeää ne uudelleen, ympäröi ne, purkaa niiden ympäröinnin, poistaa ne tai muuttaa yhtä määritettä. Valitsimet lukevat asiakirjat sellaisina kuin ne ovat ennen sääntöjen suoritusta. Skriptit, tapahtumakäsittelijät, upotettu sisältö ja etäviittaukset torjutaan, eikä linkin katkaisevaa muutosta voi hyväksyä. Koeajo ei muuta mitään. Käytä kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+26	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö poimii elementtejä revision sisältöasiakirjojen body-osasta CSS-valitsimella tai vinoviivalla alkavalla XPath-lausekkeella (elementtien nimiin tulee etuliite h:) ja nimeää ne uudelleen, ympäröi ne, purkaa niiden ympäröinnin, poistaa ne tai muuttaa yhtä määritettä. Valitsimet lukevat asiakirjat sellaisina kuin ne ovat ennen sääntöjen suoritusta. Skriptit, tapahtumakäsittelijät, upotettu sisältö ja etäviittaukset torjutaan, eikä linkin katkaisevaa muutosta voi hyväksyä. Koeajo ei muuta mitään. Käytä-painike kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
 27	(poistettu)
 28	Kohde
 29	Siirrä lähdevalitsimen poimimat elementit kohdevalitsimen poimiman yhden elementin eteen, perään tai sisään samassa asiakirjassa. Valitsimeksi käy CSS-valitsin tai XPath-lauseke, jonka alussa on / tai (. Koeajo ei muuta mitään. Tunnukset siirtyvät elementtien mukana, joten linkit toimivat edelleen.
@@ -66,7 +66,7 @@
 66	Koeajoa ei voitu tehdä: {0}
 67	Tee koeajo, niin näet sääntöjen tekemät muutokset. Mikään ei muutu, ennen kuin otat muutokset käyttöön.
 68	Sääntöjä suoritetaan revision kopioille…
-69	Vain ”{0}” suoritettiin; Käytä kirjoittaa vain sen hyväksytyt muutokset.
+69	Vain ”{0}” suoritettiin; Käytä-painike kirjoittaa vain sen hyväksytyt muutokset.
 70	Koeaja valittu sääntö
 71	Säännöt ovat muuttuneet koeajon jälkeen. Tee koeajo uudelleen, niin näet näiden sääntöjen muutokset.
 72	Ehdotettuja muutoksia: {0}. Osumia: {1}. Muuttuvia asiakirjoja: {2}. Ohitettuja tyhjiä osumia: {3}.
@@ -99,7 +99,7 @@
 99	Vain kokonaiset sanat
 100	Vie säännöt
 101	Sääntöjä viety: {0}, tiedosto: {1}.
-102	Säännöt suoritetaan luettelon järjestyksessä revision sisältöasiakirjojen tekstiin, ei koskaan merkintäkoodiin. Koeajo ei muuta mitään. Käytä kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+102	Säännöt suoritetaan luettelon järjestyksessä revision sisältöasiakirjojen tekstiin, ei koskaan merkintäkoodiin. Koeajo ei muuta mitään. Käytä-painike kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
 103	Tuo säännöt
 104	Sääntöjä tuotu: {0}, tiedosto: {1}. Tee koeajo uudelleen.
 105	Sääntöjä ei viety: {0}
@@ -115,7 +115,7 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Ehdottaa OCR-tekstin korjauksia revision kaikkiin sisältöasiakirjoihin. Kukin sääntö on poissa käytöstä, kunnes otat sen käyttöön, ja se ehdottaa muutosta vain, kun perusteet tukevat sitä. Viitteet, linkit ja merkitykselliset tyhjät merkit säilyvät. Esikatselu lukee kopioita revisiosta ja sen kelvollisista luonnoksista. Tarkasta jokainen ehdotus perusteineen ja ota hyväksytyt käyttöön yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+118	Ehdottaa OCR-tekstin korjauksia revision kaikkiin sisältöasiakirjoihin. Kukin sääntö on poissa käytöstä, kunnes otat sen käyttöön, ja se ehdottaa muutosta vain, kun perusteet tukevat sitä. Viitteet, linkit ja merkitykselliset tyhjät merkintäelementit säilyvät. Esikatselu lukee kopioita revisiosta ja sen kelvollisista luonnoksista. Tarkasta jokainen ehdotus perusteineen ja ota hyväksytyt käyttöön yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
 119	ASCII-kirjoitusasu (häviöllinen)
 120	Kirjoittaa tarkkeelliset kirjaimet ASCII-merkein, esimerkiksi đ → dj ja ß → ss. Jokaisessa muutoksessa katoaa tietoa, ja siitä varoitetaan. Sana, jolla ei ole ASCII-kirjoitusasua, kuten kyrillinen sana, jätetään ennalleen.
 121	{0} ⚠
@@ -149,14 +149,14 @@
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Esikatsele asetukset, niin näet, mihin ne osuvat. Esikatselu ei muuta mitään.
 151	Asetukset ovat muuttuneet esikatselun jälkeen. Esikatsele uudelleen, niin näet, mihin nämä asetukset osuvat.
-152	Esikatselee, mistä tulostus löytää lukujen alut, sivunvaihdot, lukemisen aloituskohdan, ensimmäisen kuvan ja sisällysluettelon kohdat revision lukemisjärjestyksen kaikista asiakirjoista. Esikatselu lukee kopioita revisiosta ja sen kelvollisista luonnoksista ja luettelee jokaisen osuman asiakirjan, rivin, sarakkeen ja elementin. Kirjassa ei muutu mikään: Tallenna asetukset säilyttää asetukset tulostusprofiilissa yhtenä toimintona, jonka voi kumota tarkastimen Kumoa-komennolla. Alkuperäistä ei koskaan muuteta.
+152	Esikatselee, mistä tulostus löytää lukujen alut, sivunvaihdot, lukemisen aloituskohdan, ensimmäisen kuvan ja sisällysluettelon kohdat revision lukemisjärjestyksen kaikista asiakirjoista. Esikatselu lukee kopioita revisiosta ja sen kelvollisista luonnoksista ja luettelee jokaisen osuman asiakirjan, rivin, sarakkeen ja elementin. Kirjassa ei muutu mikään: Tallenna asetukset -painike tallentaa ne tulostusprofiiliin yhtenä toimintona, jonka voi kumota tarkastimen Kumoa-komennolla. Alkuperäistä ei koskaan muuteta.
 153	Rakenteen tunnistus
 154	Luvun alku ({0})
 155	Sisällyksen taso {0}
 156	Vaihtosääntö ({0})
 157	Ensimmäinen kuva, jätetty pois tulosteesta: {0}
 158	Lukeminen alkaa tästä
-159	yllä oleva sääntö, {0}
+159	viiva yläpuolella, {0}
 160	Lukujen alkuja: {0}. Sivunvaihtoja: {1}. Sisällyksen kohtia tasoittain: {2}. Lukematta jääneitä asiakirjoja: {3}.
 161	Lukematta jääneet asiakirjat
 162	Lisää CSS-vaihe
@@ -228,13 +228,13 @@
 228	Ankkurin nimen on oltava kelvollinen XML-tunnus: ensin kirjain tai alaviiva, sitten kirjaimia, numeroita, yhdysmerkkejä, pisteitä tai alaviivoja.
 229	Valitse purettavaksi ei-tyhjä, tuettu tekstinsisäinen elementti.
 230	Valitse tuettu tekstinsisäinen ympäröivä elementti.
-231	Valitse pelkkä teksti, tuettu muotoilu tai kohteen tyylin mukauttaminen.
+231	Valitse pelkkä teksti, tuettu muotoilu tai mukauttaminen kohteen tyyliin.
 232	Leikepöydän tekstissä on merkkejä, joita ei voi tallentaa XHTML-muotoon.
 233	Leikepöydän sisältö ylittää liittämisen enimmäiskoon. Liitä pienempi valinta.
 234	Leikepöydällä ei ole tuettua tekstiä liitettäväksi.
 235	Leikepöydän merkintäkoodissa on liian monta sisäkkäistä tasoa. Liitä pelkkä teksti.
 236	Valittuja lohkoja ei voi muokata yhdessä menettämättä niiden rakennetta tai tunnuksia.
-237	Tätä valintaa ei voi jakaa tai rivittää Taitossa.
+237	Tätä valintaa ei voi jakaa eikä siihen voi lisätä rivinvaihtoa Taitossa.
 238	Näitä lohkoja ei voi yhdistää menettämättä niiden rakennetta tai määritteitä.
 239	Ensimmäistä kohtaa voi sisentää vasta, kun sitä edeltää toinen luettelon kohta.
 240	Linkin tunnusosan on viitattava XML-resurssissa olevaan tunnukseen.

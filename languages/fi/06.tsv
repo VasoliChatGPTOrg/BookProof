@@ -44,7 +44,7 @@
 1544	Tallennettavan tyylijoukon nimi
 1545	Tyylimäärityksiä tässä joukossa: {0}. Käyttöönotto päivittää nämä jaetut määritykset koko kirjassa; paikalliset ohitukset ja tuotu CSS säilyvät.
 1546	Nykyinen nimettyjen tyylien joukko tallennettiin tähän EPUB:hen. Muutoksen voi kumota.
-1547	Nämä teemat muuttavat EPUB:n nimettyjen tyylien määrityksiä vasta, kun otat teeman käyttöön. Tallenna ottaa talteen nykyiset omat tyylit; tallennetun joukon poistaminen ei muuta käytössä olevaa CSS:ää. Sovelluksen ulkoasu ja lukuasetukset ovat erillisiä.
+1547	Nämä teemat muuttavat EPUB:n nimettyjen tyylien määrityksiä vasta, kun otat teeman käyttöön. Tallennus ottaa talteen nykyiset omat tyylit; tallennetun joukon poistaminen ei muuta käytössä olevaa CSS:ää. Sovelluksen ulkoasu ja lukuasetukset ovat erillisiä.
 1548	Kirjan oma paletti poistettiin; värit noudattavat käytössä olevaa ulkoasua.
 1549	Mukautettu paletti
 1550	Poista tallennettu teema
@@ -61,7 +61,7 @@
 1561	Lainaus
 1562	Luotu CSS
 1563	Tuo ulkoasu
-1564	Peri
+1564	Peritty
 1565	{0}, kopio
 1566	Tallennettu kirjan teema
 1567	Uusi tyyli
@@ -107,7 +107,7 @@
 1607	Tyylikirjaston polku ei saa olla alkuperäisen, revision, PDF:n eikä projektin lähdetiedoston polku.
 1608	Tämä BookProof lukee tyylikirjaston versiota 1, ei versiota {0}.
 1609	Valinnassa ei ole luotuja paikallisia tyylimuutoksia, jotka voisi siirtää tyyliin. Tee ensin paikallinen muotoilu.
-1610	Nimetty tyyli ei voi määrätä ominaisuutta {0} kohteessa {1}, koska vahvempi tekijän sääntö on voimassa. Muutoksia ei vahvistettu.
+1610	Nimetty tyyli ei voi määrätä ominaisuutta {0} kohteessa {1}, koska vahvempi tekijän sääntö on voimassa. Muutoksia ei otettu käyttöön.
 1611	Valitse vain ominaisuuksia, joita paikallisen muotoilun esikatselu tarjoaa.
 1612	Valitse kappaleita, jotka kaikki käyttävät päivitettävää nimettyä tyyliä.
 1613	{0} on kirjan omien tyylitiedostojen luokka; nimeä luokka uudelleen lähdekoodissa.
@@ -131,7 +131,7 @@
 1631	Värit
 1632	Mukauta värejä
 1633	Käytä ulkoasun värejä
-1634	Sekoitettavat merkit
+1634	Samannäköiset merkit
 1635	Kyrilliset → latinalaiset
 1636	Poista tavutus
 1637	Latinalaiset → kyrilliset
@@ -202,7 +202,7 @@
 1702	näkyvä oikolukuteksti kelvollisista lähteistä ja luonnoksista · avautuu aktiivisessa editorissa (Koodin alueessa voi olla merkintäkoodia)
 1703	Näkyvä teksti
 1704	Etsinnän tulokset
-1705	{0} · {1}Tuloksia: {2} · {3}
+1705	{0} · tuloksia: {1}{2} · {3}
 1706	EPUB-revisio
 1707	{0} · {1} · {2} · Unicode, ei normalisointia
 1708	 · {0}
@@ -250,7 +250,7 @@
 1750	Näytä nykyinen luku
 1751	Siirry lukuun tai osaan
 1752	Muokattava revisio
-1753	{0} · {1} · {2} · {3} · vahvistettuja tavuja {4:N0}
+1753	{0} · {1} · {2} · {3} · käyttöön otettuja tavuja {4:N0}
 1754	Suodata sisällystä
 1755	Fontit
 1756	Siirry viittaukseen
@@ -282,9 +282,9 @@
 1782	{0}\n{1} · lähdekoodin rivi {2}
 1783	Tyylit
 1784	Teksti
-1785	Vahvistetun muutoksen ote
+1785	Käyttöön otetun muutoksen ote
 1786	Muutokset · avaa ensin vertailtaviksi alkuperäinen ja revisio.
-1787	Muutokset · suodatin {0} · tuloksia {1} · otteita vahvistetusta vertailusta
+1787	Muutokset · suodatin {0} · tuloksia {1} · otteita käyttöön otetun sisällön vertailusta
 1788	Nykyinen asiakirja · {0} · {1}
 1789	{0} · kirjoita teksti. Haku: {1} · {2}
 1790	Raaka lähdekoodi

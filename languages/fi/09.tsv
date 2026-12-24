@@ -76,7 +76,7 @@
 2476	HTML
 2477	Tavutus
 2478	Tarkastin
-2479	Pidä seuraavassa
+2479	Seuraavan kanssa
 2480	Rivikorkeus
 2481	Metatiedot
 2482	Vaihdot
@@ -134,8 +134,8 @@
 2534	Mitä tämän revision tuloste sisältää nykyisellä profiililla ja mitä ei voitu tulostaa niin kuin kirja ja profiili määräävät. Mitään ei muuteta.
 2535	Sisällytä kirjan teksti vianmääritystietoihin
 2536	Huomautus: {0}
-2537	Vie PDF kirjoittaa kirjan sivut.
-2538	Vie PDF kirjoittaa asemoidut arkin puolet.
+2537	Vie PDF -komento kirjoittaa kirjan sivut.
+2538	Vie PDF -komento kirjoittaa asemoidut arkin puolet.
 2539	Kirjoitettavat sivut: {0} ({1}/{2}).
 2540	Tallenna vianmääritystiedot…
 2541	Tallenna raportti…
@@ -177,9 +177,9 @@
 2577	Tuloste ei voi käyttää näiden kenttien arvoa: {0}.
 2578	Tasaus
 2579	Täydennä puuttuvat vaihtoehtoiset tekstit kuvien metatiedoista
-2580	Kääntöpuolen siirto sivulle
+2580	Kääntöpuolen sivuttaissiirto
 2581	Kääntöpuolen tulostinkalibrointi: tulosta koearkki, mittaa, kuinka paljon kääntöpuoli poikkeaa etupuolesta, ja anna vastakkaissuuntainen etäisyys. Positiiviset arvot siirtävät oikealle ja alas kääntöpuolen tulostussuunnassa.
-2582	Kääntöpuolen siirto alas
+2582	Kääntöpuolen pystysiirto
 2583	Sidontareuna
 2584	Lisää tyhjä rivi kappaleiden väliin
 2585	Tyhjän rivin korkeus
@@ -246,9 +246,9 @@
 2646	Alaviitteiden numerointi
 2647	Alaviitteet
 2648	Viitteiden otsikko
-2649	Etupuolen siirto sivulle
+2649	Etupuolen sivuttaissiirto
 2650	Tulostimen kalibrointi: siirtää jokaisen arkin etupuolta tulostettaessa ja korjaa näin tulostimen kohdistusta. Positiiviset arvot siirtävät oikealle ja alas.
-2651	Etupuolen siirto alas
+2651	Etupuolen pystysiirto
 2652	Alkusivut roomalaisin numeroin
 2653	Sivuja vierekkäin
 2654	Käytetään, kun asemointina on N sivua arkille: montako sivua on vierekkäin arkin kummallakin puolella.
@@ -256,7 +256,7 @@
 2656	Käytetään, kun asemointina on N sivua arkille: montako sivuriviä on arkin kummallakin puolella.
 2657	Sidontavara
 2658	Sidontavaran sijainti
-2659	Yläreunassa lisää sidontavaran jokaisen sivun ylämarginaaliin, kun kirja tai lehtiö sidotaan yläreunasta.
+2659	”Yläreunassa” lisää sidontavaran jokaisen sivun ylämarginaaliin, kun kirja tai lehtiö sidotaan yläreunasta.
 2660	Tulostimen kiinteä marginaali
 2661	Ylätunnisteen esiasetus
 2662	Ylätunnisteen etäisyys

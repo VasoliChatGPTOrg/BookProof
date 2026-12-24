@@ -120,8 +120,8 @@
 1020	{0} on muuttunut lukemisen jälkeen, joten mitään ei avattu.
 1021	Luetaan kirjan rakennetta…
 1022	nimi ”{0}”
-1023	Käyttäjä: {0} ({1})
-1024	Käyttää: {0} ({1})
+1023	Käytössä tiedostossa {0} ({1})
+1024	Käyttää tiedostoa {0} ({1})
 1025	Sisällysluettelo
 1026	Kukin kohta linkittää lukemisjärjestyksen asiakirjaan tai johonkin sen otsikoista. Kohta voi olla enintään yhden tason syvemmällä kuin edellinen, ja kohdat, jotka ovat lukemisjärjestyksessä ennen edellistä, merkitään. Vain toc-luettelo kirjoitetaan uudelleen yhtenä toimintona, jonka voi kumota.
 1027	Mukaan otettavat otsikot
@@ -150,7 +150,7 @@
 1050	Sisällysluetteloa ei voitu muuttaa: {0}
 1051	Sisällysluettelo ei muuttunut.
 1052	{0} Ohitettuja otsikoita ilman tunnusta: {1}
-1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nVahvistettuja tavuja: {5:N0}\n\n{6}
+1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\nKäyttöön otettuja tavuja: {5:N0}\n\n{6}
 1054	Vain PNG-, JPEG-, GIF- ja WebP-kuvat sekä TrueType-, OpenType-, WOFF- ja WOFF2-fontit voi korvata.
 1055	Alkuperäisen resurssit ovat vain luettavissa.
 1056	Korvaa {0}
@@ -212,8 +212,8 @@
 1112	Metatietojen ominaisuudet
 1113	Käytä profiilia
 1114	Estä vienti, kun validointi löytää virheitä
-1115	Vahvistettu revisio
-1116	Vahvistettu revisio + alkuperäisen semanttinen tarkistus
+1115	Käyttöön otettu revisio
+1116	Käyttöön otettu revisio + alkuperäisen semanttinen tarkistus
 1117	Tiedot
 1118	Luonnoksen analysointi epäonnistui. {0}
 1119	Luonnoksen esikatselu · muutoksia {0} · virheitä {1} · varoituksia {2}
@@ -241,11 +241,11 @@
 1141	Suodata taulukkoa havainnon tekstin, säännön, vakavuuden, luokan, tilan tai lähdekoodin sijainnin mukaan.
 1142	Ehdotus
 1143	Ehdotukset
-1144	{0}. Valitse, niin vahvistettu sisältö validoidaan ja Validointi avautuu. Odottavat luonnokset säilyvät, eivätkä ne sisälly tähän tarkistukseen.
+1144	{0}. Valitse, niin käyttöön otettu sisältö validoidaan ja Validointi avautuu. Odottavat luonnokset säilyvät, eivätkä ne sisälly tähän tarkistukseen.
 1145	{0} · koko kirjaa koskeva havainto
 1146	{0} · projektin versio {1} · virheitä {2} · varoituksia {3}
 1147	Virheitä {0} · varoituksia {1}
-1148	Luonnoksia ei ole validoitu · viimeisin vahvistetun sisällön tarkistus: {0}
+1148	Luonnoksia ei ole validoitu · viimeisin käyttöön otetun sisällön tarkistus: {0}
 1149	Luonnoksia ei ole validoitu
 1150	Validointi epäonnistui
 1151	Validointi epäonnistui · tuloksia ei ole · {0}
@@ -264,9 +264,9 @@
 1164	 · Luonnoksia ei ole validoitu (odottavia {0})
 1165	Virheitä {0} · varoituksia {1} · ehdotuksia {2}
 1166	Validointiongelmat
-1167	Vahvistetun sisällön virheet, varoitukset ja ehdotukset. Avaa tarkistettu lähdekoodi painamalla Enter tai kaksoisnapsauttamalla. Odottavat luonnokset säilyvät.
+1167	Käyttöön otetun sisällön virheet, varoitukset ja ehdotukset. Avaa tarkistettu lähdekoodi painamalla Enter tai kaksoisnapsauttamalla. Odottavat luonnokset säilyvät.
 1168	Validointiprofiili
-1169	Validointi ja Vie tarkistavat revision tätä profiilia vasten. Käyttöön otettu muutos kirjataan tähän projektiin ja tallennetaan sen mukana. Yksi nimi riville.
+1169	Validointi ja vienti tarkistavat revision tätä profiilia vasten. Käyttöön otettu muutos kirjataan tähän projektiin ja tallennetaan sen mukana. Yksi nimi riville.
 1170	Sääntö: {0}
 1171	Validointi vanhentunut
 1172	 · Vanhentuneet tulokset; suorita Validointi
@@ -281,7 +281,7 @@
 1181	Validoitu lähdekoodi on muuttunut; suorita Validointi ennen siirtymistä tähän havaintoon.
 1182	Validointitulosta ei ole. Suorita ensin Validointi.
 1183	 · luonnokset jätetty pois
-1184	 · vanhentuneet vahvistetut tulokset merkitty
+1184	 · käyttöön otetun sisällön vanhentuneet tulokset merkitty
 1185	Validointiraportti vietiin HTML-muodossa
 1186	Validoinnin JSON-raportti vietiin · {0} · tallennettu projektin versio {1}{2}{3}
 1187	Validoinnin lähde tai tulos muuttui kohdetta valittaessa. Vie raportti uudelleen.

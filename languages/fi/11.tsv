@@ -59,7 +59,7 @@
 3059	Kaikki kielet
 3060	Valitse, mitkä tarkistussäännöt suoritetaan tässä projektissa kaikille kielille tai tietylle kielelle.
 3061	Mahdollisia havaintoja: {0}.
-3062	Tarkistetaan valittua laajuutta
+3062	Tarkistetaan valitussa laajuudessa
 3063	Nämä asetukset tallennetaan projektin mukana.
 3064	Poista kaikki ohitukset
 3065	Poista valittu ohitus
@@ -142,7 +142,7 @@
 3142	Välilyönti ennen välimerkkiä
 3143	Mikään oikoluvun havainto ei vastaa tätä suodatinta.
 3144	Tämä esiintymä ohitettiin tämän istunnon ajaksi.
-3145	Ohitetaanko tekstin ”{0}” vastaavat havainnot (kieli {1}, laajuus {2})?
+3145	Ohitetaanko tekstiä ”{0}” vastaavat havainnot (kieli {1}, laajuus {2})?
 3146	Ohitussääntö tallennettiin tähän projektiin.
 3147	Muuttuneen lähdekoodin jatkuva tarkistus
 3148	Jätä tämä alue pois tarkistuksista
@@ -210,7 +210,7 @@
 3210	Merkitty teksti: ”{0}”
 3211	Muistiinpano
 3212	Kirjanmerkin nimi
-3213	Poistu puhtaasta näytöstä
+3213	Poistu pelkistetystä näytöstä
 3214	Lukutyökalut
 3215	Siirry lähdesivulle
 3216	Anna väri muodossa #RRGGBB ja leveys väliltä {0}–{1}.
@@ -272,7 +272,7 @@
 3272	Poista kirjanmerkki
 3273	Näytä merkinnät
 3274	Työtila näytetään taas.
-3275	Puhdas näyttö: valintanauha tulee näkyviin, kun osoittimen siirtää yläreunaan; Esc palauttaa työtilan.
+3275	Pelkistetty näyttö: valintanauha tulee näkyviin, kun osoittimen siirtää yläreunaan; Esc palauttaa työtilan.
 3276	Muistiinpanot molemmissa marginaaleissa
 3277	Muistiinpanot vasemmassa marginaalissa
 3278	Ei muistiinpanomarginaalia

@@ -94,3 +94,69 @@ New or rare formations:
 | Κανονικὴ ῥῆσις | regular expression | an expression made by rule |
 | Ἰσοπλατῆ γράμματα | monospace | ἴσος + πλάτος, of equal width |
 | Ἑκκαιδεκαδικός | hexadecimal | ἑκκαίδεκα + -ικός, after δεκαδικός |
+| Πλοήγησις | navigation (document, NCX) | πλοηγέω + -σις, piloting; a navigation map is πίναξ, since χάρτης is paper |
+| Κανονισμός | normalization | κανονίζω + -μός, bringing to rule |
+| Μεταγραπτός | editable | μεταγράφω + -τός, that can be rewritten |
+| Στοά | gallery (of styles) | the ancient colonnade, in a transferred sense |
+| Ἀκρίβωσις | calibration (PDF pages, printer) | ἀκριβόω + -σις, making exact |
+| Ἔφεδρος | fallback | ancient: the athlete who waits to take the next turn |
+| Μετάθεσις, Ἀντιστοιχία | offset, mapping | change of place; standing in corresponding rows |
+| Φυσικὴ σελίς | physical page (counted in the file or print) | the page by nature, against its printed label |
+| Σχηματίσαι | render, lay out | σχηματίζω, to give a shape |
+| Βεβαίωσις, Βεβαιῶσαι | verification, verify against the PDF | confirming |
+| Πρόθεμα | prefix (XPath, page label, word) | προτίθημι + -μα, what is put before |
+| Λόγος συνάψεως | line unwrap factor | λόγος, ratio, of joining |
+| Νόμος, Ἔθος τῶν τεχνιτῶν | paper standard, trade convention | law against custom of craftsmen; withdrawn: λελυμένος, current: κύριος |
+| Περίβλημα ἐπιστολῆς | envelope | what is thrown round a letter |
+| Εἰκόνες φωτὶ γεγραμμέναι | photographic prints | pictures drawn by light |
+| Στάσις· ὀρθή, πλαγία | orientation: portrait, landscape | standing: upright, sideways |
+| Μεταποίησις | conversion | remaking |
+| Ὑπόδειγμα | header or footer template | pattern shown for copying |
+| Διηθῆσαι | filter (verb) | to strain through |
+| Συμπλοκαὶ γραμμάτων | ligatures | interweaving of letters |
+| Ἄλλη εἰκὼν καλύμματος | replacement cover image | another picture for the cover |
+| Πυκνότης | resolution, density | closeness |
+| Δημιουργός | producer (PDF metadata) | craftsman |
+| Χορηγός | provider (spelling, grammar, OCR) | Attic: the citizen who pays for a chorus, hence a supplier |
+| Παρορᾶν, Παρορώμενα | ignore, ignored findings | to overlook, things overlooked |
+| Ὀθόνη | screen | fine linen, sail; doubtful in this sense |
+| Κάλαμος, Γραφίς, Χρωστήρ | pen, pencil, marker | reed pen, stylus, one who colours |
+| Παραθέσθαι | cite | to quote as evidence |
+| Σύστημα ἀναφορῶν | reference scheme | a whole put together from parts |
+| Ὄργανον ἐξαγωγῆς | output device | instrument |
+| Ἐπιτραπέζιον πρόγραμμα | desktop application | of the table; πρόγραμμα is a public notice, doubtful |
+| Συνεδρία | session | sitting together |
+| Γλυφή | glyph | carving |
+| Λῆμμα | index entry | something taken, a heading |
+| Ἔφεδρος | fallback | the athlete who waits to fight the winner |
+| Συμπεπλεγμένα γράμματα | ligatures | letters woven together |
+| Ὁμάς | group | late word for a unit, doubtful |
+| Εὑρετική | heuristics | the art of finding, from εὑρετικός |
+
+Added with blocks 16 to 18, in a transferred sense unless a formation is given:
+
+| Word | Here | Ancient sense or formation |
+| --- | --- | --- |
+| Κεκυρωμένος, κυρῶσαι | committed, commit | ratified, ratify |
+| Σύμπτυξις, συμπτύξαι, ἀναπτύξαι | folding, collapse, expand | folding together, fold up, unfold |
+| Συμπλήρωσις | completion of code | filling up |
+| Κάθαρσις | cleanup of markup | cleansing |
+| Ἀκρίβωσις | calibration | ἀκριβόω + -σις, making exact |
+| Σύζυγος | matching tag or bracket | yoked together |
+| Ἰδιωτικὴ ἰδιότης | CSS custom property | private property |
+| Σύμπλεγμα γραμμάτων | ligature | what is plaited together |
+| Συνάψαι, διαζεῦξαι | connect, disconnect | join, unyoke |
+| Ταμιεῖον τῶν ἀπορρήτων | credential storage | treasury of secrets |
+| Μηχανή | computer, device | machine, contrivance |
+| Ἱστός | web | loom, web |
+| Ἐπιτραπέζιον πρόγραμμα | desktop application | ἐπί + τράπεζα, on the table |
+| Σφραγίς, ἀσφράγιστος | digital signature, unsigned | seal, unsealed |
+| Φυλακή | quarantine | custody |
+| Κατακομίσαι | download | bring down |
+| Ἐναρκτήρ | launcher | ἐνάρχομαι + -τήρ, the agent |
+| Μολύβδαινα | Graphite (theme) | lead ore, plumbago |
+| Στοιχειοθεσία | typesetting | στοιχεῖον + θέσις, setting of letters |
+| Κενὸν ἄτμητον | nonbreaking space | uncut |
+| Ἄντικρυς μόρφωσις | direct formatting | straight, outright |
+| Μεταγραπτός | editable | μεταγράφω + -τός |
+| Πορεία | navigation | journey |
