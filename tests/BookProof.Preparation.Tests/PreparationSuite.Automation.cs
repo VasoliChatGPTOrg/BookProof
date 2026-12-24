@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
@@ -55,7 +56,7 @@ public sealed partial class PreparationSuite
             // #429 and #675. The file and in-memory export must implement the same versioned format.
             Assert.Equal( AutomationRunReports.Serialize( report ), text );
             Assert.DoesNotContain( "private folder", text, StringComparison.Ordinal );
-            using var json = System.Text.Json.JsonDocument.Parse( text );
+            using var json = JsonDocument.Parse( text );
             var root = json.RootElement;
             Assert.Equal( AutomationRunReports.CurrentVersion, root.GetProperty( "version" ).GetInt32() );
             Assert.Equal( ( AutomationRunReports.FormatName, "book.epub" ), ( root.GetProperty( "format" ).GetString(), root.GetProperty( "book" ).GetString() ) );
