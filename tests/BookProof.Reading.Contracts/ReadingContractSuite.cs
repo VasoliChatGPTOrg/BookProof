@@ -332,9 +332,12 @@ internal abstract class ReadingContractSuite : BookFixtureSuite
             .ToHashSet( StringComparer.OrdinalIgnoreCase );
         expected.Add( "BookProof.Reading.Contracts.dll" );
         expected.Add( "BookProof.TestFixtures.dll" );
+        // #675. BookFixtureSuite inherits PortableBookFixtures from the shared document test assembly.
+        expected.Add( "BookProof.Document.TestFixtures.dll" );
         var delivered = files.OfType<string>().Where( file => file.StartsWith( "BookProof.", StringComparison.OrdinalIgnoreCase ) &&
             file.EndsWith( ".dll", StringComparison.OrdinalIgnoreCase ) && !file.EndsWith( ".resources.dll", StringComparison.OrdinalIgnoreCase ) ).ToArray();
-        Check( expected.SetEquals( delivered ), string.Join( ", ", delivered ) );
+        expected.SymmetricExceptWith( delivered );
+        Check( expected.Count == 0, string.Join( ", ", expected ) );
         Check( !files.Contains( "BookProof.dll" ) );
         Check( files.Contains( "BookProof.Reading.dll" ) && files.Contains( "BookProof.Workspaces.Reading.dll" ) );
         foreach ( var excluded in new[]
