@@ -74,8 +74,8 @@
 3674	Nulla alia inscriptio hoc loco stat
 3675	Comproba locum parallelum inter opera
 3676	Tolle locum parallelum
-3677	Notatum est: {0} loco {1} alterius operis parallelus est. Revoca id tollit.
-3678	Parallelismus inter {0} et {1} sublatus est. Revoca eum restituit.
+3677	Notatum est: {0} loco {1} alterius operis parallelus est. “Revoca” id tollit.
+3678	Parallelismus inter {0} et {1} sublatus est. “Revoca” eum restituit.
 3679	{0} · locus parallelus ad {1} in {2}: {3}
 3680	{0} = {1} (eodem loco)
 3681	Hae inscriptiones non jam uno loco stant, vel respondentia jam notata est.
@@ -92,7 +92,7 @@
 3692	Importa signa archetypi
 3693	Pone cursorem in textu documenti in Formulis vel in Compositione, deinde locos editionis denuo aperi.
 3694	in archetypo
-3695	Scribe rubricam bibliographiae, quae {0} characteres non excedat.
+3695	Inscribe rubricam bibliographiae, quae {0} characteres non excedat.
 3696	Rubrica bibliographiae characteres in XHTML invalidos continere non potest.
 3697	Elige saltem unam notitiam ex bibliotheca bibliographica operis.
 3698	Hic textus jam cum iisdem notitiis nexus est.
@@ -221,10 +221,10 @@
 3821	Ad textum archetypi restitutae: {0}; non jam differunt
 3822	Restitutae
 3823	Loci visibiles: {0}; judicia nova: {1}; jam recogniti: {2}; fasciculi: {3}; loci exclusi: {4}.
-3824	Schedae fontium pendentes exclusae: {0}. Revoca communem historiam schedarum et Recensionis sequitur.
+3824	Schedae fontium pendentes exclusae: {0}. “Revoca” communem historiam schedarum et Recensionis sequitur.
 3825	{0} · loci visibiles: {1} · judicia nova: {2}
 3826	Fasciculi hujus cumuli
-3827	Includuntur tantum loci fasciculorum enumeratorum, qui filtris Variantium praesentibus respondent. Hic ambitus a parte in editore visibili non pendet. Recipe textum Recensionis retinet et judicia notat, nihil ex fonte exscribens. Totus cumulus uno gradu confirmato revocatur; Revoca sola judicia ejus restituit et posteriora extra cumulum servat.
+3827	Includuntur tantum loci fasciculorum enumeratorum, qui filtris Variantium praesentibus respondent. Hic ambitus a parte in editore visibili non pendet. “Recipe” textum Recensionis retinet et judicia notat, nihil ex fonte exscribens. Totus cumulus uno gradu confirmato revocatur; “Revoca” sola judicia ejus restituit et posteriora extra cumulum servat.
 3828	Ambitus: tantum variantes in elencho Variantium selectae, quas filtra praesentia ostendunt.
 3829	Ambitus: loci visibiles in {0} fixi. Recensio retinetur.
 3830	Specimen judiciorum cumuli de Recensione
@@ -251,9 +251,9 @@
 3851	Emendatio
 3852	Genera variantium confirmatarum examinantur…
 3853	Collatio mutata est. Aperi denuo genera variantium, antequam locos adeas.
-3854	Materia collationis: {0} · fontes confirmati
+3854	Contentum collationis: {0} · fontes confirmati
 3855	Optiones collationis
-3856	Materia collationis: {0}. Spatia negliguntur: {1}. Hyphen latentia negliguntur: {2}. Textus occultus: {3}. Fontes confirmati; schedae pendentes non conferuntur. HTML praesens / Totum EPUB solum aspectum documenti regit.
+3856	Contentum collationis: {0}. Spatia negliguntur: {1}. Hyphen latentia negliguntur: {2}. Textus occultus: {3}. Fontes confirmati; schedae pendentes non conferuntur. HTML praesens / Totum EPUB solum aspectum documenti regit.
 3857	Optiones collationis renovatae · fontes confirmati · schedae retentae
 3858	 · Arbitrariae
 3859	Discrepantiae textus nunc per {0} conferuntur; fontes confirmati et schedae retinentur.
@@ -273,17 +273,17 @@
 3873	Optiones · Notae
 3874	Textus semanticus
 3875	Discrepantiae fontis
-3876	Materia textus
+3876	Contentum textus
 3877	Aperi Archetypum et Recensionem, ut genera variantium inspicias.
 3878	Emendatio in Recensione applicata est.
 3879	Emendatio cum Recensione congruit; liber non mutatus est.
 3880	Textus Archetypi hoc loco in Recensione restitutus est.
 3881	Actio recognitionis selecta perficitur…
-3882	Judicia de Recensione notata: {0}; jam recognitae: {1}. Revoca semel datum judicia cumuli restituit.
+3882	Judicia de Recensione notata: {0}; jam recognitae: {1}. “Revoca” semel datum judicia cumuli restituit.
 3883	Loci in specimine ostensi jam recogniti sunt. Nullus gradus revocandi additus est.
 3884	Filtrum recognitionis: {0}; quaestio: {1}; ambitus textus: {2}.
 3885	nulla
-3886	Materia collationis: {0}. Variantes in serie praesenti: {1}. Hic cumulus etiam variantes filtris occultatas includit.
+3886	Contentum collationis: {0}. Variantes in serie praesenti: {1}. Hic cumulus etiam variantes filtris occultatas includit.
 3887	Recensio retenta est; judicium recognitionis notatum est.
 3888	Haec varians Recensionis jam recognita est.
 3889	Manu comprobata ad paginam PDF {0} · {1:yyyy-MM-dd HH:mm} UTC

@@ -13,9 +13,9 @@
 4813	Norma examinis vigens {0} non admittit. Muta normam expresse, ut id addas.
 4814	Specimen purgationis huic schedae non respondet.
 4815	Paragraphus selecta scopum exactum in fonte non habet.
-4816	Materia selecta non mutata est.
+4816	Contentum selectum non mutatum est.
 4817	Scheda mutabilis
-4818	Fons non mutandus. Selige et exscribe textum; materia libri hic redigi non potest. 
+4818	Fons non mutandus. Selige et exscribe textum; contentum libri hic redigi non potest. 
 4819	Formulae fontis {0} · {1} · {2}
 4820	{0} · {1} · linea fontis {2} · motus per synopsin
 4821	Fons confirmatus
@@ -35,7 +35,7 @@
 4835	Attributum remissionis geminatum est; utere remissione non ambigua.
 4836	Tessera vel uncus par in fonte quaeritur…
 4837	Remissio localis fontis expeditur…
-4838	Fons vel cursor mutatus est; tenta Adi lineam iterum ab editore praesenti.
+4838	Fons vel cursor mutatus est; tenta “Adi lineam” iterum ab editore praesenti.
 4839	{0} · {1} · fons {2}:{3}
 4840	Index uncorum CSS limitem regionum attigit. Utere numeris lineae et columnae expressis.
 4841	Pone cursorem ad signum CSS, quod parem habet.
@@ -51,7 +51,7 @@
 4851	Selige prius intervallum fontis transformandum.
 4852	Lineae etiam post conformationem longiores quam columnae {1}: {0}.
 4853	Conforma limitem lineae fontis.
-4854	Attributa mutata sunt cum omnibus remissionibus ad ID nominis mutati. Revoca mutationem rescindit.
+4854	Attributa mutata sunt cum omnibus remissionibus ad ID nominis mutati. “Revoca” mutationem rescindit.
 4855	Selectio mutata est, antequam attributa applicarentur.
 4856	Attributa mutari non potuerunt: {0}
 4857	Attributa non mutata sunt.
@@ -92,13 +92,13 @@
 4892	Plicatio fontis relegitur; tenta mox iterum.
 4893	Haec recensio nullum folium stylorum habet.
 4894	Hic fons nullas regiones integras plurium linearum habet, quae plicari possint.
-4895	Hic fons non mutandus est. Utere Inveni, ut eum inspicias; ad substituendum XHTML recensionis mutabile requiritur.
+4895	Hic fons non mutandus est. Utere “Inveni”, ut eum inspicias; ad substituendum XHTML recensionis mutabile requiritur.
 4896	Commuta plicationem fontis praesentis
 4897	Solve elementum in linea, quod locum fontis continet
 4898	Utere prius Formulis vel Bipartitione in subsidio libri textum continente.
 4899	Involve selectionem fontis tessera in linea
 4900	Fons vel selectio mutata est, dum optiones agglutinandi apertae erant. Mutationes tuae recentiores retentae sunt.
-4901	Materia loculi schedae Recensionis addita est.
+4901	Contentum loculi schedae Recensionis additum est.
 4902	Selige paragraphum XHTML in Compositione, Formulis vel Bipartitione.
 4903	Examina fontem
 4904	Ambitus operationum fontis
@@ -108,7 +108,7 @@
 4908	Commuta conformationem in linea
 4909	Selige textum corporis XHTML admissum, notatione non dissecta.
 4910	Selectio remissionem XML ad characterem dissecat. Selige characterem integrum.
-4911	Scribe tesseram linguae BCP 47 rite formatam, velut sr-Latn, sr-Cyrl vel en-GB. Pro constituto linguae vacuo utere Hereditate vel Lingua ignota.
+4911	Inscribe tesseram linguae BCP 47 rite formatam, velut sr-Latn, sr-Cyrl vel en-GB. Pro constituto linguae vacuo utere “Hereditas” vel “Lingua ignota”.
 4912	Tesserae linguarum {0} characteres excedere non possunt.
 4913	Normalisa classes conformationis generatas
 4914	Tolle tesseram claudentem
@@ -128,7 +128,7 @@
 4928	Stylus uno nomine classis valido eget.
 4929	Alius stylus nominatus hanc classem jam possidet.
 4930	Textus corporis
-4931	{0} in {1} applicari non potest: declaratio in {2} ({3}) materiam selectam regit. Muta eam regulam vel elige alium valorem.
+4931	{0} in {1} applicari non potest: declaratio in {2} ({3}) contentum selectum regit. Muta eam regulam vel elige alium valorem.
 4932	Conformatio immediata Recensionem EPUB mutabilem requirit.
 4933	Valor petitus pro {0} in {1} ex CSS admisso definiri non potest. Nihil mutatum est.
 4934	Folium stylorum conformationis immediatae generatum “{0}” extra mandata conformationis mutatum est. CSS ejus exstans retentum est.
@@ -152,7 +152,7 @@
 4952	Alius stylus jam nomen {0} habet.
 4953	Stylus nomine, quod {0} characteres non excedat, et ID stabili eget.
 4954	Ex CSS admisso probari non potuit speciem post mutationes locales purgatas eandem manere. Nihil confirmatum est.
-4955	Materia selecta vel stylus nominatus mutatus est, dum renovatio parabatur. Posce denuo specimen selectionis praesentis.
+4955	Contentum selectum vel stylus nominatus mutatus est, dum renovatio parabatur. Posce denuo specimen selectionis praesentis.
 4956	Subtitulus
 4957	Documentum mutatum est, dum stylus applicabatur. Schedae tuae retentae sunt; selige paragraphum et iterum tenta.
 4958	Folium stylorum nominatorum generatum extra editorem stylorum mutatum est; serva id et in fonte recognosce, antequam stylos redigas: {0}
@@ -251,7 +251,7 @@
 5051	FONS HTML
 5052	Imagines
 5053	Inspector
-5054	Inspector occultatus est · Plutei vel Quaere mandata eum rursus ostendere possunt
+5054	Inspector occultatus est · “Plutei” vel “Quaere mandata” eum rursus ostendere possunt
 5055	Lingua programmatis: {0} · valebit, quum BookProof denuo incipiet · lingua libri non mutata est
 5056	Configuratio Studio invalida est. Mensurae fenestrae, morae operationum et limites reddendi PDF ac memoriae ejus valores positivi validi esse debent; morae exspectandi nullae esse possunt.
 5057	Lingua…
@@ -287,7 +287,7 @@
 5087	EPUB RECENSITUM
 5088	Serva ut
 5089	Serva opus, deinde claude
-5090	Servandumne est opus praesens, antequam pergas? Serva omnes schedas fontium includit. Abjice omnes schedas nondum applicatas in fasciculis apertis et inactivis abjicit. Cancella sessionem praesentem retinet.
+5090	“Serva”ndumne est opus praesens, antequam pergas? Serva omnes schedas fontium includit. “Abjice” omnes schedas nondum applicatas in fasciculis apertis et inactivis abjicit. “Cancella” sessionem praesentem retinet.
 5091	Servandumne est opus praesens, antequam PDF substituatur? Si non servatum substituis, omnes schedae libri retinentur, sed rectificatio et comprobatio PDF propter phototypum novum reponuntur.
 5092	Divide librum in paginas impressas secundum ipsius signa paginarum; liber sine signis una plagula manet
 5093	Ostende regulam mensoriam, si placet

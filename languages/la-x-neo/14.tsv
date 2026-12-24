@@ -10,7 +10,7 @@
 3910	Necte partes visibiles intra hunc fontem. Hoc praeoptato mutato utraque positio retinetur.
 3911	Synchr.
 3912	{0} · {1}. {2}
-3913	Synchroniza nunc ad aream activam accommodat. Areae exclusae sui juris manent.
+3913	“Synchroniza nunc” ad aream activam accommodat. Areae exclusae sui juris manent.
 3914	Ligatus
 3915	Manualis
 3916	Synchroniza nunc
@@ -20,7 +20,7 @@
 3920	Variantes: {0} · tractatio localis
 3921	Varians selecta ancoram unicam in archetypo non jam habet. Selige variantem praesentem.
 3922	Motum in fonte selecto caeteri automatice sequuntur.
-3923	Positiones sui juris manent usque ad Synchroniza nunc.
+3923	Positiones sui juris manent usque ad “Synchroniza nunc”.
 3924	Synchronismus: {0} · {1}
 3925	Grex synchronismi: {0} · areae exclusae sui juris manent
 3926	Areae synchronae ad locum areae ducentis leniter labuntur.
@@ -41,7 +41,7 @@
 3941	Prima varians visibilis
 3942	Ultima varians visibilis
 3943	Nullae variantes filtris praesentibus respondent.
-3944	Aperi archetypum et recensionem, ut materiam conferas.
+3944	Aperi archetypum et recensionem, ut contenta conferas.
 3945	Restitue textum archetypi in variante selecta
 3946	Selige prius variantem visibilem.
 3947	Digere vel noli digerere Variantes per fasciculos
@@ -263,7 +263,7 @@
 4163	Tabula ex loculo
 4164	Subscriptio
 4165	Columnae
-4166	Series, columnae, capita et subscriptiones communi historia schedae utuntur. Quae in cellulis conjunctis sunt, greges serierum et relationes capitum retinentur, ubi cellulae manent. Serie vel columna deleta cellulae ejus propriae tolluntur. Structurae non admissae in Formulis praesto manent.
+4166	Series, columnae, capita et subscriptiones communi historia schedae utuntur. Contenta cellularum conjunctarum, greges serierum et relationes capitum retinentur, ubi cellulae manent. Serie vel columna deleta cellulae ejus propriae tolluntur. Structurae non admissae in Formulis praesto manent.
 4167	Utere prima serie pro capitibus columnarum
 4168	Pone cursorem in paragrapho vel rubrica. Nova tabula XHTML semantica post eam inseritur.
 4169	Operatio tabulae
@@ -293,8 +293,8 @@
 4193	Index legitur…
 4194	Index in {1} renovatus est. Membra: {0}.
 4195	Membra indicis
-4196	Liber nullum lemma indicis notatum habet. Nota prius lemmata mandato Nota lemma indicis.
-4197	Remissionemne {0} tollis? Ultima est ad notam suam; itaque textus quoque notae in {1} deletur: “{2}”. Revoca utrumque restituit.
+4196	Liber nullum lemma indicis notatum habet. Nota prius lemmata mandato “Nota lemma indicis”.
+4197	Remissionemne {0} tollis? Ultima est ad notam suam; itaque textus quoque notae in {1} deletur: “{2}”. “Revoca” utrumque restituit.
 4198	Remissionemne {0} et nexum ejus redeuntem tollis? Textus notae manet propter caeteras remissiones (numero {1}).
 4199	Insere indicem
 4200	Norma examinis vigens elementum vel attributa imaginis petita non admittit.

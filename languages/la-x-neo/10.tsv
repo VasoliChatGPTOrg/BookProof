@@ -33,7 +33,7 @@
 2733	Qualitas JPEG imaginum redactarum
 2734	Retine nexus
 2735	Adumbratio PDF / signacula
-2736	Formulae intermediae lectu faciles
+2736	Notatio intermedia lectu facilis
 2737	PDF tesseris instructum
 2738	Praefer imaginem involucri ex fonte
 2739	Si valet, imago substituta tantum pro libro sine propria pagina involucri imprimitur; si non valet, locum paginae involucri libri occupat.
@@ -227,10 +227,10 @@
 2927	Syllabicatio valet, sed lingua alicujus textus non declaratur. Voces ejus ibi tantum dividuntur, ubi textus hyphen latens continet.
 2928	Syllabicatio automatica in vocibus tentatis linguae {0} nullum locum dividendi invenit.
 2929	Index vocem “{0}” pluries enumerat (membra: {1}); index impressus paginas eorum sub uno membro conjungit.
-2930	Index impressus valet, sed nulla vox indicis in libro notata est; nullus index imprimitur.
+2930	Index impressus valet, sed nullum lemma indicis in libro notatum est; nullus index imprimitur.
 2931	Membrum indicis “{0}” locum nominat qui in libro impresso non est; ibi paginam non habet.
 2932	Membrum indicis “{0}” iterum ad {1} remittit, quod locus prior jam nominat; index impressus illam paginam semel nominat.
-2933	Membrum indicis “{0}” ad {1} remittit, ubi nulla vox indicis in libro notata est; index impressus illam paginam omittit.
+2933	Membrum indicis “{0}” ad {1} remittit, ubi nullum lemma indicis in libro notatum est; index impressus illam paginam omittit.
 2934	Numeri paginarum indicis impressi constare non potuerunt: paginae in quibusdam membris nominatae a paginis vocum suarum differre possunt.
 2935	Liber sectionem indicis non habet; index impressus in proprio documento post ultimum stat, sub rubrica indicis quam norma praebet.
 2936	{0} Impressio textum his typis installatis componit, neque machina typos quibus pingit a PDF excludere potest. Elige alios typos, antequam PDF divulges.
@@ -294,7 +294,7 @@
 2994	Nullus liber in illa parte est qui tollatur.
 2995	Opus BookProof non est.
 2996	Prius librum aperi.
-2997	Prius EPUB Recensionis aperi.
+2997	Aperi prius Recensionem EPUB.
 2998	Prius Recensionem aperi.
 2999	Recensio, schedae vel norma mutatae sunt. Specimen optimationis iterum posce.
 3000	Ambitus collationis operis non admittitur. Opus neque apertum neque mutatum est.

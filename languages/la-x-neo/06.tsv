@@ -199,7 +199,7 @@
 1699	Congruentia ad literam ipsos characteres Unicode servat. Pro charactere vocis habentur literae, signa, numeri Unicode et lineola infima. Expressio regularis congruentia .NET UTF-16 ab omni consuetudine regionali libera utitur, cum ancoris singularum linearum; punctum finem lineae non transit, et tempus {0} ms non exceditur. Accentus non tolluntur neque normalisatio fit. “Variantes” proprio filtro excerptorum utuntur, quod majusculas non distinguit.
 1700	fons crudus cum schedis · Formulas aperit
 1701	Fons crudus
-1702	textus ostensus ad correcturam ex fontibus et schedis validis · editorem activum aperit (intervallum in Formulis tesseras continere potest)
+1702	textus ostensus ad correcturam ex fontibus et schedis validis · editorem activum aperit (intervallum in Formulis notationem continere potest)
 1703	Textus ostensus
 1704	Inventa
 1705	{0} · inventa: {1}{2} · {3}
@@ -216,7 +216,7 @@
 1716	Specimen substitutionis
 1717	Specimen substitutionis omnium
 1718	Inventum praecedens
-1719	In fonte crudo tesserae, attributa et ipsi characteres fontis quaeruntur. In textu ostenso quaeritur textus visibilis ad correcturam, sine textu occulto, tesseris, scriptis exequendis et notis paginarum vel remissionum; locus in fonte aditus tesseras interjectas continere potest.
+1719	In fonte crudo tesserae, attributa et ipsi characteres fontis quaeruntur. In textu ostenso quaeritur textus visibilis ad correcturam, sine textu occulto, tesseris, scriptis exequendis et notis paginarum vel remissionum; locus in fonte aditus notationem interjectam continere potest.
 1720	Expressio regularis (.NET)
 1721	Substitue…
 1722	Quod substituitur, textus ad literam est. Remissiones ad syntagmata vel contextum expressionis regularis non admittuntur. Substitutio in textu ostenso structuram in linea servat et signa textus inserti munit; fons crudus XHTML validum manere debet.

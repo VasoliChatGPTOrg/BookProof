@@ -22,7 +22,7 @@
 922	Membrum spinae {0} documentum XHTML legibile non est.
 923	Spina membrum “{0}” nominat, quod inventarium non enumerat.
 924	Spina {0} plus semel enumerat.
-925	Norma examinis nunc valens metadata {0} non admittit.
+925	Norma examinis vigens metadata {0} non admittit.
 926	Fascis mutatus est, antequam inventarium redactum applicaretur; inventarium iterum aperi.
 927	Metadata fascis mutata sunt, antequam redacta applicarentur. Metadata iterum aperi.
 928	Documentum fascis nullum elementum metadata habet.
@@ -252,7 +252,7 @@
 1152	Examen peragi non potuit · resultata praesto non sunt
 1153	CSS
 1154	Nexus et identificatores
-1155	Tesserae
+1155	Notatio
 1156	Notae
 1157	Censura Archetypi
 1158	Alia

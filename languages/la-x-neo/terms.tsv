@@ -292,3 +292,8 @@ Underline	Sublineatum
 ! Move earlier, later	In an order: praepone, postpone. Up and down in a list: move sursum, move deorsum.
 ! Preview	To run a preview: specimen posce (perfect poposci), never pone.
 ! Body text	textus corporis, body font typi corporis; ipse textus in running sentences.
+! Content	contentum, plural contenta (contentum libri, contenta cellularum); never materia. Content document documentum textus.
+! Active validation profile	norma examinis vigens; active profile norma vigens.
+! Index term	lemma indicis (plural lemmata); the entry of the index is membrum indicis.
+! Markup	notatio; tessera is only a single tag.
+! Names of commands in sentences	In “…” and in the form of the button: “Revoca” id rescindit, utere “Inveni”. The names of views and panels (Formulae, Compositio, Variantes) have a capital, are declined and take no quotation marks.

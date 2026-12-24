@@ -3,12 +3,12 @@
 5103	Insigne BookProof viam vectorialem non habet.
 5104	Insigne BookProof campo suo canonico 24 unitatum uti debet.
 5105	Catalogus Serbicus programmatis in hac editione desideratur.
-5106	{0} · {1}\n\nHoc documentum schedam nondum applicatam habet. Serva opus omnes schedas apertas includit. Abjice ad hanc solam schedam pertinet. Documentum clausum nunquam ex EPUB tollitur.
-5107	Haec observatio textum confirmatum describit; fons ejus schedam pendentem habet. Applica vel abjice eam schedam et Examen exequere, vel utere diagnosi syntaxis fontis praesentis.
+5106	{0} · {1}\n\nHoc documentum schedam nondum applicatam habet. “Serva opus” omnes schedas apertas includit. “Abjice” ad hanc solam schedam pertinet. Documentum clausum nunquam ex EPUB tollitur.
+5107	Haec observatio contentum confirmatum describit; fons ejus schedam pendentem habet. Applica vel abjice eam schedam et examen perage, vel utere diagnosi syntaxis fontis praesentis.
 5108	Objectum non tractatum, quod Exception non est: {0}
 5109	UTF-8
 5110	UTF-8, quum applicatur
-5111	Norma examinis mutata est · examen et Exporta ea utuntur · serva opus, ut eam retineas
+5111	Norma examinis mutata est · examen et “Exporta” ea utuntur · serva opus, ut eam retineas
 5112	Examen: {0}
 5113	Exspecta, donec operatio praesens instrumenti vel documenti absolvatur.
 5114	XHTML
@@ -16,7 +16,7 @@
 5116	Hoc mandatum fonti selecto praesto non est.
 5117	Substitue…
 5118	Imago legi non potest.
-5119	Signa ad aspectum tantum: · spatium, → tab, ° spatium indivisibile, ¬ hyphen latens, ↵ divisio lineae, ¶ finis paragraphi. Exscribe et Exporta textum ipsum retinent.
+5119	Signa ad aspectum tantum: · spatium, → tab, ° spatium indivisibile, ¬ hyphen latens, ↵ divisio lineae, ¶ finis paragraphi. “Exscribe” et “Exporta” textum ipsum retinent.
 5120	{0} · {1} · {2}:{3}
 5121	{0} · {1}
 5122	Lingua programmatis: {0} · officina aperta jam ea utitur · lingua libri non mutata est
@@ -70,7 +70,7 @@
 5170	Fabricator officinae
 5171	Officina {0}
 5172	Officina {0} jam aperta est.
-5173	Inveni locos recenset, ubi Recensio {0} nominat: {1}.
+5173	“Inveni” locos recenset, ubi Recensio {0} nominat: {1}.
 5174	Categoria quaerendi {0} invalida vel geminata est.
 5175	Inscriptio indicis mandatorum programmatis pro {0} invalida vel geminata est.
 5176	Inscriptio taeniae pro {0} invalida vel geminata est.
@@ -142,11 +142,11 @@
 5242	{0}: signa {1}. Per documentum et ID distinguuntur.
 5243	Remissio notae subjectae rupta
 5244	Nexus internus ruptus
-5245	CSS materiam occultat
+5245	CSS contentum occultat
 5246	Importatio CSS
 5247	Lectio CSS
 5248	ID geminatum
-5249	Compatibilitas materiae EPUB
+5249	Compatibilitas contenti EPUB
 5250	Navigatio EPUB
 5251	Redactio fascis EPUB
 5252	Tractator eventus
@@ -163,8 +163,8 @@
 5263	Remissiones notarum subjectarum
 5264	Nota subjecta sublata
 5265	Textus notae subjectae mutatus
-5266	Materia CSS generata
-5267	Materia occulta
+5266	Contentum CSS generatum
+5267	Contentum occultum
 5268	Importatio
 5269	Stylus in linea
 5270	Nexus rediens notae subjectae desideratur
@@ -195,11 +195,11 @@
 5295	Quaeque series substitutionis tres omnino columnas characteribus tab distinctas requirit.
 5296	Vox {0} substitutiones inter se repugnantes habet: {1}.
 5297	Pinge super paragraphum, ut atramentum addas.
-5298	Scribe linguam validam, unam vocem primariam et substitutionem idoneam.
+5298	Inscribe linguam validam, unam vocem primariam et substitutionem idoneam.
 5299	Voces nectentes neque vacuae esse neque spatia continere debent.
-5300	Scribe vocem non vacuam, quae literas contineat.
+5300	Inscribe vocem non vacuam, quae literas contineat.
 5301	Constituta emendationis typographicae invalida sunt.
-5302	Scribe schema literale non vacuum et substitutionem validam hac forma: old => new.
+5302	Inscribe schema literale non vacuum et substitutionem validam hac forma: old => new.
 5303	Observatio hanc substitutionem non offert.
 5304	Selige prius textum annotandum.
 5305	Selige saltem unam emendationem expressam, antequam specimen poscas.
@@ -249,7 +249,7 @@
 5349	{0} · in opere
 5350	Connecte prius Zotero.
 5351	Zotero non respondet, et bibliothecae ejus nondum lectae sunt. Inspice connexionem.
-5352	Notitiae operi additae: {0}; jam ibi: {1}; in Zotero mutatae et mandato Renova ex Zotero relictae: {2}.
+5352	Notitiae operi additae: {0}; jam ibi: {1}; in Zotero mutatae et mandato “Renova ex Zotero” relictae: {2}.
 5353	Zotero Desktop
 5354	Zotero Web
 5355	{0} ({1})
@@ -281,7 +281,7 @@
 5381	Connecte prius API Web Zotero.
 5382	API Web Zotero tantum in programmate machinae domesticae connecti potest.
 5383	Opus nullas notitias ex Zotero lectas habet.
-5384	In Zotero mutatae: {0}; non mutatae: {1}; in bibliotheca sua non jam exstantes: {2}; non lectae: {3}. Renova solas notitias mutatas uno actu, quem Revoca rescindit, substituit et caeteras, ut servatae sunt, retinet.
+5384	In Zotero mutatae: {0}; non mutatae: {1}; in bibliotheca sua non jam exstantes: {2}; non lectae: {3}. “Renova” solas notitias mutatas uno actu, quem “Revoca” rescindit, substituit et caeteras, ut servatae sunt, retinet.
 5385	Notitiae operis
 5386	Renova
 5387	Renova: {0}
@@ -289,7 +289,7 @@
 5389	non mutata
 5390	in bibliotheca sua Zotero non jam exstat; notitia servata manet
 5391	non lecta, quia bibliotheca ejus legi non potuit; notitia servata manet
-5392	Notitiae ex Zotero renovatae: {0}; ibi non jam exstantes: {1}, non lectae: {2}, utraeque, ut servatae sunt, retentae. Relege citationes denuo reddit.
+5392	Notitiae ex Zotero renovatae: {0}; ibi non jam exstantes: {1}, non lectae: {2}, utraeque, ut servatae sunt, retentae. “Relege” citationes denuo reddit.
 5393	genus
 5394	titulus
 5395	dies editionis

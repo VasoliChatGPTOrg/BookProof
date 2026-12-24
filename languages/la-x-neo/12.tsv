@@ -21,7 +21,7 @@
 3321	Prius aspectum legendi alicujus documenti aperi.
 3322	Selige signaculum.
 3323	Selige annotationem.
-3324	Prius selige textum annotandum.
+3324	Selige prius textum annotandum.
 3325	Nulla pagina fontis in libro sequitur.
 3326	Nulla pagina fontis in libro praecedit.
 3327	Hic liber neque elenchum paginarum neque signa paginarum habet.
@@ -136,7 +136,7 @@
 3436	Sectio
 3437	Paragraphus
 3438	Volumen
-3439	Conjunge
+3439	Necte
 3440	Textus citationis “{0}” in {1}. Textus non rescribitur.
 3441	editio {0}
 3442	Nullae citationes in hoc opere conjunctae sunt.

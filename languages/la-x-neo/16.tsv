@@ -2,7 +2,7 @@
 4502	Signa paginarum
 4503	Nullae sunt schedae mutatae.
 4504	Exportatio erratis examinis impedita est. Aperi Examen, ut recensionem confirmatam recognoscas.
-4505	Examen fieri non potuit. Norma vel fonte emendato, Examen exequere: {0}
+4505	Examen fieri non potuit. Norma vel fonte emendato, examen perage: {0}
 4506	Aspectus
 4507	Exspecta, donec fasciculus scribatur.
 4508	Exspecta, donec EPUB exportetur.
@@ -12,7 +12,7 @@
 4512	Haec editio eam officinam non continet.
 4513	Opus mutatum est, dum confirmatio aperta erat. Repete operationem.
 4514	Dispositio pluteorum automatica
-4515	Dispositio pluteorum automatica restituta est · utere Pluteis vel Quaere mandata, ut instrumentum ostendas
+4515	Dispositio pluteorum automatica restituta est · utere “Plutei” vel “Quaere mandata”, ut instrumentum ostendas
 4516	Aequa columnas fontium
 4517	Pluteus exploratoris libri
 4518	Adumbratio libri ex schedis praesentibus relecta est
@@ -23,17 +23,17 @@
 4523	Abjice schedam activam
 4524	Affige, sejunge, fige vel occulta instrumenta officinae
 4525	Modus redigendi
-4526	Pluteus Inveni in EPUB
-4527	Adi erratum, quod Serva vel Exporta impedit
+4526	Pluteus “Inveni in EPUB”
+4527	Adi erratum, quod “Serva” vel “Exporta” impedit
 4528	Occulta Inspectorem
 4529	Pluteus Inspectoris
-4530	Aperi dispositionem servatam officinae Confer
-4531	Aperi dispositionem servatam officinae Redige
+4530	Aperi dispositionem servatam officinae “Confer”
+4531	Aperi dispositionem servatam officinae “Redige”
 4532	Aperi dispositionem servatam officinae PDF triplicis
 4533	Nulla mutatio schedae activae repetenda est; applica vel abjice schedas, antequam transactionem confirmatam repetas.
 4534	Nulla mutatio schedae activae revocanda est; applica vel abjice schedas, antequam transactionem confirmatam revoces.
 4535	Aperi fontem libri, antequam dispositione officinae utaris vel eam serves.
-4536	Aperi EPUB, ut dispositione Redige utaris.
+4536	Aperi EPUB, ut dispositione “Redige” utaris.
 4537	Aperi archetypum, recensionem et PDF, ut dispositione PDF triplici utaris.
 4538	Pluteus accommodationis PDF
 4539	Repete schedam activam vel transactionem confirmatam
@@ -52,7 +52,7 @@
 4552	Dispositio usitata restituta: {0} · dispositiones servatae retentae
 4553	 usitata
 4554	Dispositio aperta: {0}{1} · schedae et loci legendi retenti
-4555	Dispositio in hoc opere recondita: {0} · Serva opus, ut maneat
+4555	Dispositio in hoc opere recondita: {0} · “Serva opus”, ut maneat
 4556	Dispositio “{0}” aperta est; schedae et loci legendi retenti sunt
 4557	 servata
 4558	Dispositiones inter praeoptata tua scribi non potuerunt; nihil mutatum est
@@ -128,13 +128,13 @@
 4628	Nexus ruptus
 4629	Tessera fontis ipsa inveniri non potest; purgatio cancellata est.
 4630	Elige elementum XHTML vel documentum XHTML praesens.
-4631	Elige Tesseram, Hereditatem vel Linguam ignotam.
-4632	Purgatio textum mutaret; fons retentus est.
+4631	Elige “Tessera linguae”, “Hereditas” vel “Lingua ignota”.
+4632	Purgatio contentum textus mutaret; fons retentus est.
 4633	Censura CSS
 4634	ID “{0}” in hoc documento jam adhibetur.
 4635	ID geminatum
 4636	CSS tuto conformari non potuit. Fons retentus est.
-4637	Conformatio materiam XML mutaret; fons retentus est.
+4637	Conformatio contentum XML mutaret; fons retentus est.
 4638	Lingua hereditaria
 4639	Ad linguam redigendam una radix documenti XHTML requiritur.
 4640	{0} ad positionem fontis {1}
@@ -144,7 +144,7 @@
 4644	Muta nomen {0} in {1} (emphasis semantica; selectores CSS mutari possunt)
 4645	Constitue linguam
 4646	Conforma attributa tesserae
-4647	Norma vigens utrumque attributum linguae in hoc elemento non admittit. Hereditas attributa linguae exstantia tollere potest.
+4647	Norma vigens utrumque attributum linguae in hoc elemento non admittit. “Hereditas” attributa linguae exstantia tollere potest.
 4648	Scopus linguae documenti obsoletus est.
 4649	Scopus linguae non jam praesto est.
 4650	Fons mutatus est. Aperi denuo colloquium linguae ad scopum praesentem.
@@ -179,7 +179,7 @@
 4679	Applica attributa
 4680	Applica linguam scopo
 4681	Applica scopo
-4682	Muta, tolle vel adde attributa, quae norma vigens admittit. ID mutatum in omnibus nexibus et remissionibus ad id renovatur; ID adhuc adhibitum tolli non potest, et ID unica manent. Dum applicas, schedae pendentes cum hac mutatione uno actu confirmantur, quem Revoca rescindit.
+4682	Muta, tolle vel adde attributa, quae norma vigens admittit. ID mutatum in omnibus nexibus et remissionibus ad id renovatur; ID adhuc adhibitum tolli non potest, et ID unica manent. Dum applicas, schedae pendentes cum hac mutatione uno actu confirmantur, quem “Revoca” rescindit.
 4683	Attributa <{0}>
 4684	Tessera linguae BCP 47
 4685	Elige constitutum linguae.
@@ -201,10 +201,10 @@
 4701	Attributa lang et xml:lang exstantia inter se discrepant; tessera applicata utrumque ad valorem electum constituit.
 4702	Hereditas a parente
 4703	Lingua XHTML hereditaria: {0}
-4704	Linguae textus
+4704	Linguae contenti
 4705	{0} · intervalla textus: {1}
 4706	In elemento declarata
-4707	Textus pluribus linguis scriptus est.
+4707	Contentum pluribus linguis scriptum est.
 4708	Metadata fascis EPUB · {0}
 4709	{0} · Positio fontis {1} · Longitudo {2} · {3}
 4710	Constitutum linguae
@@ -234,7 +234,7 @@
 4734	Latitudo lineae optata in columnis
 4735	{0} (mutationes: {1})
 4736	sr-Latn, sr-Cyrl, en-GB, …
-4737	Norma vigens attributa linguae hic non admittit. Hereditas ea tollere potest.
+4737	Norma vigens attributa linguae hic non admittit. “Hereditas” ea tollere potest.
 4738	ignota
 4739	Lingua ignota (attributa vacua)
 4740	Utere specimine pro scheda
@@ -277,24 +277,24 @@
 4777	Muta nomen elementi, quod selectionem fontis continet. Tesserae in linea in alias ejusdem generis admissas mutari possunt, paragraphi et rubricae in alias paragraphorum vel rubricarum tesseras. ID et omnia attributa retinentur. Congruentia CSS et semantica mutari possunt.
 4778	Muta nomen elementi fontis
 4779	Involve selectionem
-4780	Involve textum in linea integrum intra corpus XHTML. Textus et notatio exstans retinentur. Nova tessera semantica stylum mutare potest.
+4780	Involve contentum in linea integrum intra corpus XHTML. Textus et notatio exstans retinentur. Nova tessera semantica stylum mutare potest.
 4781	Involve selectionem fontis
 4782	Tessera XHTML
 4783	Post
 4784	Post · {0}
 4785	Ante
 4786	Ante · {0}
-4787	Loci: {0} · fasciculi: {1} · Ante / Post · substitutio ad literam (sine expressione regulari)\nMutationes schedae fontium manent. Revocata substitutio totum hunc cumulum restituit; Applica schedas eum confirmat.
+4787	Loci: {0} · fasciculi: {1} · Ante / Post · substitutio ad literam (sine expressione regulari)\nMutationes schedae fontium manent. Revocata substitutio totum hunc cumulum restituit; “Applica schedas” eum confirmat.
 4788	Specimen substitutionis
 4789	Ut omnia substituantur, resultata integra requiruntur, neque truncata, neque cum subsidiis praetermissis aut locis plures fasciculos tangentibus vel incertis. Contrahe quaestionem et iterum tenta.
 4790	Loci substituti: {0}; schedae recensionis: {1} · Revocata substitutio cumulum restituit
 4791	Cumulus substitutionum revocatus est · caeterae schedae retentae
-4792	Exequere Inveni in sessione praesenti, antequam substituas.
+4792	Exequere “Inveni” in sessione praesenti, antequam substituas.
 4793	Purgationes in schedam activam receptae: {0} · {1} hanc mutationem revocat
 4794	Suggestiones XHTML locales colliguntur…
 4795	Documentum HTML praesens
 4796	Mutatio linguae cancellata est.
 4797	Scopus linguae mutatus est; selige scopum praesentem et iterum tenta.
-4798	Lingua in scheda activa renovata: {0} · Revoca eam restituit
+4798	Lingua in scheda activa renovata: {0} · “Revoca” eam restituit
 4799	{0} · suggestiones locales: {1}{2} · Enter/Tab inserit, Escape cancellat
 4800	Nullae purgationes selectae sunt

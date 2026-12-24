@@ -13,7 +13,7 @@
 13	Selector
 14	Mutationes propositae: {0}. Elementa selecta: {1}. Documenta mutata: {2}. Mutationes quibus folium stylorum praevalet: {3}.
 15	Regulae eo ordine adhibentur, quo enumerantur. Unaquaeque attributum style eorum elementorum mutat, quae selector ejus in documentis Recensionis eligit; nullum folium stylorum redigitur, nihil arcessitur nec peragitur. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
-16	Norma examinis nunc valens stylos in linea non admittit, itaque “Applica” recusabitur; prius eos in norma examinis permitte.
+16	Norma examinis vigens stylos in linea non admittit, itaque “Applica” recusabitur; prius eos in norma examinis permitte.
 17	attributum style
 18	non declaratur
 19	Recepta · {0}. {1} · {2} · {3}: {4} → {5}
@@ -99,7 +99,7 @@
 99	Voces integrae tantum
 100	Exporta regulas
 101	Regulae exportatae: {0}, in {1}.
-102	Regulae eo ordine, quo enumerantur, in textu documentorum Recensionis adhibentur, nunquam in tesseris ejus. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+102	Regulae eo ordine, quo enumerantur, in textu documentorum Recensionis adhibentur, nunquam in notatione ejus. Experimentum nihil mutat; “Applica” mutationes receptas uno actu inscribit, quem “Revoca” rescindit. Archetypum nunquam mutatur.
 103	Importa regulas
 104	Regulae importatae: {0}, ex {1}; itera experimentum.
 105	Regulae exportatae non sunt: {0}
@@ -120,7 +120,7 @@
 120	Literas signis instructas per ASCII scribit, ut đ per dj et ß per ss. Omni mutatione aliquid perit, ideoque monitum additur; vox quae per ASCII scribi nequit, velut Cyrillica, relinquitur ut scripta est.
 121	{0} ⚠
 122	Ex Serbica Cyrillica in Latinam
-123	Textum auctoris in omnibus documentis Recensionis ad normam redigit, nunquam tesseras, attributa, commentarios, formulas aut inscriptiones URL. Specimen apographa Recensionis et schedarum validarum legit; recognosce singulas mutationes et receptas uno actu applica, quem “Revoca” rescindit. Archetypum nunquam mutatur.
+123	Textum auctoris in omnibus documentis Recensionis ad normam redigit, nunquam notationem, attributa, commentarios, formulas aut inscriptiones URL. Specimen apographa Recensionis et schedarum validarum legit; recognosce singulas mutationes et receptas uno actu applica, quem “Revoca” rescindit. Archetypum nunquam mutatur.
 124	Normalisatio
 125	Ex Serbica Latina in Cyrillicam
 126	Regulas descriptas sine ulla dubitatione sequitur.
@@ -232,7 +232,7 @@
 232	Textus loculi characteres continet, qui in XHTML servari nequeunt.
 233	Contentum loculi modum agglutinandi excedit. Selectionem minorem agglutina.
 234	Loculus nullum textum admissum ad agglutinandum continet.
-235	Tesserae in loculo nimis alte invicem insertae sunt. Agglutina potius textum nudum.
+235	Notatio in loculo nimis alte inserta est. Agglutina potius textum nudum.
 236	Haec segmenta selecta simul redigi nequeunt, quin structuram vel identitatem amittant.
 237	Haec selectio in Compositione dividi vel linea nova rumpi non potest.
 238	Haec segmenta conjungi nequeunt, quin structuram vel attributa amittant.
@@ -246,7 +246,7 @@
 246	Pone cursorem intra elementum XHTML vel contentum ejus selige.
 247	Pone cursorem intra elementum vel tesseram XML.
 248	Pone cursorem ubi divisio thematica fiat, nulla facta selectione.
-249	Norma examinis nunc valens structuram agglutinatam non admittit.
+249	Norma examinis vigens structuram agglutinatam non admittit.
 250	Muta tesseram claudentem
 251	Muta tesseram aperientem
 252	Nomen muta intra tesseras in linea admissas vel intra tesseras paragraphi et rubricae. Elementa structuralia et aliena in fonte redigenda sunt.
