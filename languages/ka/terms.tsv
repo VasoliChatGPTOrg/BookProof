@@ -277,3 +277,5 @@ Underline	ხაზგასმა
 ! Reader	A person = მკითხველი; a program or device = წამკითხველი პროგრამა; screen reader = ეკრანის წამკითხველი
 ! List item	სიის პუნქტი; element = ელემენტი
 ! Pane	არე; panel = პანელი; side (Original or Revision) = მხარე; dock = მიმაგრება
+! Inline, declaration, navigation document, MiB	inline = ხაზისშიდა (სტილი, ტეგი, ფორმატირება); CSS declaration = დეკლარაცია; navigation document = ნავიგაციის დოკუმენტი; MiB = მიბ
+! Committed, scope	committed = დაფიქსირებული (ტექსტი, ცვლილება, რედაქცია), not გამოყენებული; scope = არეალი

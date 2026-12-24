@@ -30,7 +30,7 @@
 330	naDev SoQmoHbogh per pIHbe'lu'.
 331	SoQbe' mu'mey naQ.
 332	XML QInHomDaq “--” chaw'be'lu', 'ej ngutlh Qav 'oHlaHbe' “-”'e'.
-333	naDev XML maqmeH mu'mey pIHbe'lu'. ghItlhDaq wa'DIch 'oHnIS XML maqmeH mu'mey'e'; tlhopDaq ngutlh chIm chaw'be'lu'.
+333	naDev XML maqmeH mu'mey lupIHbe'lu'. ghItlhDaq wa'DIch 'oHnIS XML maqmeH mu'mey'e'; tlhopDaq ngutlh chIm chaw'be'lu'.
 334	Hung poQlu'mo', XML ghItlhvamDaq DTD botlu'. DTD laDlu'meH, XmlReaderSettingsDaq DtdProcessing Dotlh yIchoH: Parse; ghIq XmlReader.Create mIwvaD DuHmey tInob.
 335	ngutlh ngoqvamDaq muj ngutlh.
 336	muj pong ghom maqmeH mu'mey.
@@ -67,7 +67,7 @@
 367	ghom pong “{0}” tu'be'lu'.
 368	muj ghom pong: mu' ngutlh 'oHnIS ghom pong ngutlh wa'DIch'e'.
 369	ghom Segh Sovbe'lu'.
-370	mu'mey nejtaHvIS nejmeH nab, poH veH juS. law' meqmey DuH: tInqu' mu'mey; 'ar mI' ngaS latlh 'ar mI'; ghommey lo'qa'lu'; latlh je.
+370	mu'mey nejtaHvIS nejmeH nab, poH veH juS. law' meqmey DuH: tInqu' mu'mey; 'ar mI' ngaS latlh 'ar mI'; ghommey lulo'qa'lu'; latlh je.
 371	Daq {1}: De' {0} laDlaHbe' BookProof; UnicodeDaq ngutlh ngoqvam choHlaHbe'.
 372	ja' De'wI' pat: {0}
 373	QIHlu'pu' ngaSwI' ta tetlh.
@@ -103,7 +103,7 @@
 403	nuDmeH QIn
 404	ghom
 405	Hoch tlhegh laDmeH mIw
-406	nuDmeH Halmey 'anglu'bogh
+406	nuDmeH Halmey lu'anglu'bogh
 407	mung paq yI'ang
 408	tenwal mIllogh PDF yI'ang
 409	wa' nuDmeH Hal, latlh joq yI'angtaH.
@@ -113,7 +113,7 @@
 413	'anglu'pu' tenwal mIllogh PDF.
 414	mung paq Da'angpa', yIrarmoH.
 415	tenwal mIllogh PDF Da'angpa', yIrarmoH.
-416	nuDmeH Halmey 'anglu'bogh DawIvmeH, cha' paq nuDmeH pa' yIpoSmoH.
+416	nuDmeH Halmey lu'anglu'bogh DawIvmeH, cha' paq nuDmeH pa' yIpoSmoH.
 417	yIqIl
 418	nab jo: pagh juSnIS mI', 'ej veH ghajnIS: {0}
 419	yISoQmoH
@@ -193,7 +193,7 @@
 493	'ay' tetlh
 494	pagh paq wIvlu'pu'
 495	SeHlaw chuq SaS yIlo'
-496	paq chu' ghItlhHomDaq lughmoHghachmey lo'lu'pu': {0}.
+496	paq chu' ghItlhHomDaq lughmoHghachmey lulo'lu'pu': {0}.
 497	lughmoHghachmey poStaHvIS, choHpu' Hal, wIv, DuH ghom ghap. choHmeylIj chu' pollu'pu'.
 498	ghItlhDaq Dochvam yIwIv.
 499	XHTMLvam
@@ -210,7 +210,7 @@
 510	mu'
 511	yInej
 512	QIjmeH ghItlhmey
-513	mu'ghommey lI'lu'pu'bogh
+513	mu'ghommey lulI'lu'pu'bogh
 514	mu'ghom yIchel…
 515	mu'ghom yIteq
 516	“{1}” QIjmeH ghItlhmey tu'lu'pu'bogh: {0}.
@@ -227,7 +227,7 @@
 527	{0} · {1} · mu'mey: {2}
 528	{0} — laDlaHbe' BookProof: {1}
 529	mu'ghom “{0}” chellu'pu' (mu'mey: {1}).
-530	mu'ghom tetlhvo' {0} teqlu'pu'; tameyDaj choHbe'lu'pu'.
+530	mu'ghom tetlhvo' {0} teqlu'pu'; tameyDaj luchoHbe'lu'pu'.
 531	choHpu' mu'ghom wIvlu'pu'bogh. tetlh chu' yInuD, 'ej yInIDqa'.
 532	mu'ghom tetlh choqlaHbe'pu' BookProof.
 533	StarDict mu'ghom (.ifo) yIlI'
@@ -242,7 +242,7 @@
 542	mu'ghom DuHmey
 543	QInHom yIchel
 544	{0} · {1}
-545	mu'ghommey lI'lu'pu'bogh neH laDlu'. Wiktionary DapoSmoHDI' neH mu' ngeHlu'.
+545	mu'ghommey lulI'lu'pu'bogh neH laDlu'. Wiktionary DapoSmoHDI' neH mu' ngeHlu'.
 546	mu'ghom
 547	XHTML permeyDaj DapolmeH, ngoqDaq mu'tlhegh ghomvam yIchoH.
 548	mu'tlhegh ghom wIvlu'pu'bogh tu'be'choHlu'.
@@ -253,11 +253,11 @@
 553	{0}: muj tammeH chuqmey, pagh wa' Daq lulo' cha'
 554	{0}: wa' Daq lulo' cha' mu'mey chuq
 555	tamwI'Daq regex ghom tamlaHbe' BookProof. tamwI' nap yIlo'; $1, ${{name}}, $&, $$, latlh rap je yIlo'Qo'.
-556	mu'mey 'anglu'bogh nejmeH mIw
+556	mu'mey lu'anglu'bogh nejmeH mIw
 557	Unicode ngutlh wavlaHbe' tamwI'. ngutlhmey naQ tu'meH, regex yIchoH.
 558	paq chu' mu'mey choHlaHbogh vay' neH tamlaH BookProof.
 559	wa'DIch paq chu'Daq Doch tu'lu'bogh yIwIv.
-560	mu'mey 'anglu'bogh Daq SovbejlaHbe' BookProof. yInejqa'.
+560	mu'mey lu'anglu'bogh Daq SovbejlaHbe' BookProof. yInejqa'.
 561	choHpu' paq chu'. choHpa' tammeH mIw yIleghqa'.
 562	choHpu' Hal. pagh tamlu'pu'; choHpa' yIleghqa': {0}
 563	nejlu'pu'DI' choHpu' Hal. yInejqa': {0}
@@ -275,7 +275,7 @@
 575	{0} ngutlh tIgh mob chuq
 576	ghItlh jIH juvwI' (CSS px)
 577	ghItlhHom wej lo'lu'bogh. 
-578	DaghItlhmeH, Daq yI'uy, pagh mu'mey wIvlu'pu'bogh DachoHmeH, F2 yI'uy.
+578	DaghItlhmeH, Daq yI'uy, pagh mu'mey luwIvlu'pu'bogh DachoHmeH, F2 yI'uy.
 579	mIllogh yIwIv; ghIq HalDaj, mu'mey Delbogh je DachoHmeH, mIllogh lanmeH leQ yIlo'.
 580	{0} · pI' {1} · SaS {2} · {3} · {4:N0} ngutlh
 581	AaBbCc 0123 ČćĐđŠšŽž

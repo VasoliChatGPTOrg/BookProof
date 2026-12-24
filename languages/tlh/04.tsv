@@ -54,7 +54,7 @@
 954	{0} · laDmeH mIr {1}
 955	paqvam tlhop: {0}
 956	pong
-957	{1} bertlhamDaq {0} mu'mey chellu'pu', 'ej tlha' Hoch rarwI'Daj. DachevmeH, Data'Ha'laH.
+957	{1} bertlhamDaq {0} mu'mey luchellu'pu', 'ej tlha' Hoch rarwI'Daj. DachevmeH, Data'Ha'laH.
 958	'ay' tetlh yIchoH
 959	ta pong
 960	ngutlhmey, mI'mey, - _ . je yIlo'. pong chu' ghajDI' ta, buqDaj pong bertlhamDaj je pol, 'ej Hoch rarwI'Daj choHlu'; wa' mIw 'oH.
@@ -68,7 +68,7 @@
 968	ghItlh wIvlu'pu'bogh ghItlh veb je tItay'moH
 969	ghItlh veb je tItay'moH
 970	qonwI'
-971	EPUB ngaSwI'Daq lo'laHghachmey choHlu'pu'bogh ghItlhlu'; wa' mIw 'oH; Data'Ha'laH. Hoch latlh paq De' Doch, Doch De' je pollu', 'ej pagh teqlu'.
+971	EPUB ngaSwI'Daq lo'laHghachmey luchoHlu'pu'bogh ghItlhlu'; wa' mIw 'oH; Data'Ha'laH. Hoch latlh paq De' Doch, Doch De' je pollu', 'ej pagh teqlu'.
 972	ngu'meH mu'
 973	choHbe'lu'pu': {0}
 974	Hol (BCP 47)
@@ -77,8 +77,8 @@
 977	ghItlh vorghDaq tIvIHmoH
 978	yIghIrmoH
 979	yISalmoH
-980	ghItlh vebDaq ngoghmey wIvlu'pu'bogh tIvIHmoH
-981	ghItlh vorghDaq ngoghmey wIvlu'pu'bogh tIvIHmoH
+980	ghItlh vebDaq ngoghmey luwIvlu'pu'bogh tIvIHmoH
+981	ghItlh vorghDaq ngoghmey luwIvlu'pu'bogh tIvIHmoH
 982	latlh paq De'
 983	yI'elHa'moH
 984	wa'logh nav tenwal pong Hoch mIr, 'ej laDmeH mIrDaq tenwal DeghDaj rar. 'ay' tetlh laDmeH mIr je choHbe'lu'.
@@ -125,7 +125,7 @@
 1025	'ay' tetlh
 1026	laDmeH mIr ghItlh, 'ay' pongDaj ghap rar Hoch Doch. Doch vorgh patlh juSlaH Doch patlh, 'ach wa' patlh neH. laDmeH mIrDaq Doch vorgh nungchugh Doch, Degh ghaj. toc tetlh neH ghItlhqa'lu'; wa' mIw 'oH; Data'Ha'laH.
 1027	'ay' pongmey tIchel
-1028	laDmeH mIr tlha'taHvIS BookProof, 'ay' pongmeyvo' Dochmey chenmoH; DanuDmeH, 'ay' tetlh choHwI'Daq 'anglu'. Dochmey tu'lu'pu'bogh permey pollu', 'ej Dochmey lugh Dachelpu'bogh pollu' je; Dalo'pa' pagh ghItlhlu'.
+1028	laDmeH mIr tlha'taHvIS BookProof, 'ay' pongmeyvo' Dochmey chenmoH; DanuDmeH, 'ay' tetlh choHwI'Daq 'anglu'. Dochmey tu'lu'pu'bogh permey lupollu', 'ej Dochmey lugh Dachelpu'bogh pollu' je; Dalo'pa' pagh ghItlhlu'.
 1029	'ay' pongmey 1 – {0}
 1030	paq tlhop yImojmoH
 1031	›
@@ -149,7 +149,7 @@
 1049	'ay' tetlh choHlu'pu'. Data'Ha'laH, 'ej DachoqDI' jInmolDaq pollu'.
 1050	'ay' tetlh choHlaHbe'pu' BookProof: {0}
 1051	'ay' tetlh choHbe'lu'pu'.
-1052	{0} 'ay' pongmey buSbe'lu'pu'bogh, ID Hutlhmo': {1}
+1052	{0} 'ay' pongmey lubuSbe'lu'pu'bogh, ID Hutlhmo': {1}
 1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte lo'lu'pu'bogh\n\n{6}
 1054	PNG, JPEG, GIF, WebP mIllogh, TrueType, OpenType, WOFF, WOFF2 ngutlh Segh ghap neH tamlaH vay'.
 1055	mung paq jo laDlu' neH.
@@ -241,12 +241,12 @@
 1141	tetlh DanupmoHmeH, 'olwI' QIn mu'mey, chut, Seng patlh, Segh, Dotlh, Hal Daq ghap yIghItlh.
 1142	qeS
 1143	qeSmey
-1144	{0}. mu'mey lo'lu'pu'bogh Da'olmeH, 'ej 'olmeH mIw DapoSmoHmeH, yI'uy. ghItlhHommey loSbogh pollu', 'ach 'olbe'lu'.
+1144	{0}. mu'mey lulo'lu'pu'bogh Da'olmeH, 'ej 'olmeH mIw DapoSmoHmeH, yI'uy. ghItlhHommey loSbogh pollu', 'ach 'olbe'lu'.
 1145	{0} · paq naQ 'olwI' QIn
 1146	{0} · jInmol choH mI' {1} · {2} Qagh · {3} ghuH
 1147	{0} Qagh · {1} ghuH
-1148	ghItlhHommey 'olbe'lu'pu' · 'olmeH mIw Qav: {0}
-1149	ghItlhHommey 'olbe'lu'pu'
+1148	ghItlhHommey lu'olbe'lu'pu' · 'olmeH mIw Qav: {0}
+1149	ghItlhHommey lu'olbe'lu'pu'
 1150	luj 'olmeH mIw
 1151	luj 'olmeH mIw · 'olwI' QInmey tu'be'lu' · {0}
 1152	luj 'olmeH mIw · 'olwI' QInmey tu'be'lu'
@@ -258,20 +258,20 @@
 1158	latlh
 1159	EPUB ngaSwI'
 1160	tenwalmey
-1161	 · ghItlhHommey 'olbe'lu'pu' ({0} loStaH, {1} muj)
+1161	 · ghItlhHommey lu'olbe'lu'pu' ({0} loStaH, {1} muj)
 1162	'olmeH mIw: paq chu' tu'be'lu'
 1163	loStaH 'olmeH mIw
-1164	 · ghItlhHommey 'olbe'lu'pu' ({0} loStaH)
+1164	 · ghItlhHommey lu'olbe'lu'pu' ({0} loStaH)
 1165	{0} Qagh · {1} ghuH · {2} qeS
 1166	'olmeH mIw Sengmey
-1167	mu'mey lo'lu'pu'bogh Qaghmey, ghuHmey, qeSmey je. Hal 'ollu'pu'bogh DapoSmoHmeH, Enter yI'uy, pagh cha'logh yI'uy. ghItlhHommey loSbogh pollu'.
+1167	mu'mey lulo'lu'pu'bogh Qaghmey, ghuHmey, qeSmey je. Hal 'ollu'pu'bogh DapoSmoHmeH, Enter yI'uy, pagh cha'logh yI'uy. ghItlhHommey loSbogh pollu'.
 1168	'olmeH DuH ghom
 1169	DuH ghomvam lo'taHvIS paq chu' nuD 'olmeH mIw labmeH mIw je. choH Dalo'DI', jInmolvamDaq qonlu' 'ej choqlu'; tlheghDaq wa' pong neH yIghItlh.
 1170	chut: {0}
 1171	ngo' 'olwI' QInmey
 1172	 · ngo' 'olwI' QInmey; yI'olqa'
 1173	ngo' 'olwI' QInmey · yI'olqa'
-1174	BookProof tIgh tetlhmey choHbe'lu'pu'bogh buvmey tIchaw' (tIgh pong ghajbogh, ngutlh tIgh mob je). CSS Dotlhmey chaw'bogh DuH ghomvam neH lo'nIS bIH. yapbe' buv moHaq neH.
+1174	BookProof tIgh tetlhmey luchoHbe'lu'pu'bogh buvmey tIchaw' (tIgh pong ghajbogh, ngutlh tIgh mob je). CSS Dotlhmey chaw'bogh DuH ghomvam neH lo'nIS bIH. yapbe' buv moHaq neH.
 1175	ghuH
 1176	ghuHmey
 1177	nuDlu'pu'DI' choHpu' paq; yInuDqa'.
@@ -280,7 +280,7 @@
 1180	ngo' Sengvam; yI'olqa', 'ej 'olwI' QIn chu' yIwIv.
 1181	choHpu' Hal; 'olwI' QInvam Daq DajaHpa', yI'olqa'.
 1182	wej 'olmeH mIw De' choqlu'. wa'DIch yI'ol.
-1183	 · ghItlhHommey buSbe'lu'pu'
+1183	 · ghItlhHommey lubuSbe'lu'pu'
 1184	 · ngo' 'olwI' QInmey 'e' 'anglu'pu'
 1185	HTML 'olmeH mIw QIn lablu'pu'
 1186	JSON 'olmeH mIw QIn lablu'pu' · {0} · jInmol choH mI' {1}{2}{3}
@@ -292,7 +292,7 @@
 1192	QaghDaj poSmoHlu'taHvIS, choHpu' ghItlhHom. Halvam lo'taHvIS yIchoqqa' pagh yIlabqa'.
 1193	HTML 'olmeH mIw QIn yIlab
 1194	mu'mey nap 'olmeH mIw QIn yIlab
-1195	JSON moj 'olmeH mIw De' choqlu'pu'bogh; yoS, choH mI', Daqmey, ngo'chugh De', ghItlhHommey buSbe'lu'bogh je 'ang. ghItlhHommey lo'be', 'ej jInmol choqbe'.
+1195	JSON moj 'olmeH mIw De' choqlu'pu'bogh; yoS, choH mI', Daqmey, ngo'chugh De', ghItlhHommey lubuSbe'lu'bogh je 'ang. ghItlhHommey lo'be', 'ej jInmol choqbe'.
 1196	ja'meH QIn lablaHbe'pu' BookProof: {0} bISuHDI' yInIDqa'.
 1197	JSON 'olmeH mIw QIn yIlab
 1198	'olmeH mIw QInvaD JSON, HTML, mu'mey nap ghap ghoch yIwIv.

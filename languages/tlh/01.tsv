@@ -12,7 +12,7 @@
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	wIvwI'
 14	choHmey luchuplu'bogh: {0}. Dochmey luwIvlu'pu'bogh: {1}. ghItlhmey luchoHlu'bogh: {2}. choHmey lujeybogh tIgh tetlhmey: {3}.
-15	vangtaHvIS chutmey, tetlh mIr lutlha'. paq chu' ghItlhmeyDaq Dochmey wIv chut wIvwI', 'ej style De'chaj choH chut. tIgh tetlh choHbe'lu', 'ej pagh lI'lu', pagh chu'lu'. pagh choH waHmeH mIw. choHmey lajlu'pu'bogh Dalo'DI', wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
+15	vangtaHvIS chutmey, tetlh mIr lutlha'. paq chu' ghItlhmeyDaq Dochmey wIv chut wIvwI', 'ej style De'chaj choH chut. tIgh tetlh choHbe'lu', 'ej pagh lI'lu', pagh chu'lu'. pagh choH waHmeH mIw. choHmey lulajlu'pu'bogh Dalo'DI', wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
 16	Doch tIgh chaw'be' 'olmeH DuH ghom, vaj choHmey lo'laHbe' BookProof. wa'DIch 'olmeH DuH ghomDaq tIgh yIchaw'.
 17	style Doch De'
 18	maqbe'lu'
@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	wIvwI' XPath ghap
 25	choHmey luchuplu'bogh: {0}. Dochmey luwIvlu'pu'bogh: {1}. ghItlhmey luchoHlu'bogh: {2}. rarwI' ghorbogh choHmey: {3}.
-26	vangtaHvIS chutmey, tetlh mIr lutlha'. paq chu' ghItlhmey body Daq Dochmey wIv chut; CSS wIvwI' lo', pagh XPath lo' ('/' 'oH ngutlh wa'DIch'e'; Doch pongvaD moHaq h: yIchel). Doch pong choH chut, Doch vel, Doch velHa', Doch teq, pagh wa' Doch De' choH. vangpa' chutmey, ghItlhmey laD wIvwI'mey. De'wI' ghun, wanI' vangwI', De' 'elmoHlu'pu'bogh, Hop rarwI' je lajQo' BookProof, 'ej rarwI' ghorchugh choH, lajlaHbe' vay'. pagh choH waHmeH mIw. choHmey lajlu'pu'bogh Dalo'DI', wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
+26	vangtaHvIS chutmey, tetlh mIr lutlha'. paq chu' ghItlhmey body Daq Dochmey wIv chut; CSS wIvwI' lo', pagh XPath lo' ('/' 'oH ngutlh wa'DIch'e'; Doch pongvaD moHaq h: yIchel). Doch pong choH chut, Doch vel, Doch velHa', Doch teq, pagh wa' Doch De' choH. vangpa' chutmey, ghItlhmey laD wIvwI'mey. De'wI' ghun, wanI' vangwI', De' 'elmoHlu'pu'bogh, Hop rarwI' je lajQo' BookProof, 'ej rarwI' ghorchugh choH, lajlaHbe' vay'. pagh choH waHmeH mIw. choHmey lulajlu'pu'bogh Dalo'DI', wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
 27	(teqlu'pu')
 28	ghoch
 29	Dochmey wIv Hal wIvwI'; wa' Doch wIv ghoch wIvwI'. rap ghItlh. ghoch tlhopDaq, ghoch 'emDaq, ghoch qoDDaq ghap Dochmey tIvIHmoH. CSS wIvwI' XPath ghap yIlo'; '/' '(' ghap 'oH XPath ngutlh wa'DIch'e'. pagh choH waHmeH mIw. IDchaj qeng Dochmey, vaj Qaptaj rarwI'mey.
@@ -49,16 +49,16 @@
 49	yIlaj
 50	Hoch yIlaj
 51	lajlu'pu': {1}/{0}.
-52	choHmey lajlu'pu'bogh tIlo'
+52	choHmey lulajlu'pu'bogh tIlo'
 53	lajlu'pu' · {0}. {1} · {2}: “{3}” → “{4}”
 54	lajbe'lu' · {0}. {1} · {2}: “{3}” → “{4}”
 55	lajlu'pu'
 56	lajbe'lu'
 57	choHmey luchuplu'bogh
-58	Hal; choHmey lajlu'pu'bogh ngaS
+58	Hal; choHmey lulajlu'pu'bogh ngaS
 59	choHpa' Hal
 60	{2}: chut “{1}” choH {0}: {3}.
-61	{2}: chut “{1}” choH {0}: {3}. mu'mey laD choHvam; mu'meyvam ghItlh choHmey {4}. choHmeyvam lajlu'chugh neH choHvam laj vay', 'ej Daq wa'DIchchajDaq 'anglu'.
+61	{2}: chut “{1}” choH {0}: {3}. mu'mey laD choHvam; mu'meyvam ghItlh choHmey {4}. choHmeyvam lulajlu'chugh neH choHvam laj vay', 'ej Daq wa'DIchchajDaq 'anglu'.
 62	choHpa' choHpu'DI' je Hal DanuDmeH, choH yIwIv.
 63	Hal ghItlhlu'pu'bogh
 64	waHmeH mIw
@@ -66,7 +66,7 @@
 66	waHmeH mIw lajQo' BookProof: {0}
 67	chutmey choHmey DaleghmeH, yIwaH. pagh choHlu'; choHmey Dalo'DI' neH choHlu'.
 68	paq chu' velqa'meyDaq chutmey waHlI' BookProof…
-69	“{0}” neH waHlu'pu'; choHmeyDaj lajlu'pu'bogh neH ghItlhlu'.
+69	“{0}” neH waHlu'pu'; choHmeyDaj lulajlu'pu'bogh neH ghItlhlu'.
 70	chut wIvlu'pu'bogh yIwaH
 71	waHlu'pu'DI' choH chutmey. chutmeyvam choHmey DaleghmeH, yIwaHqa'.
 72	choHmey luchuplu'bogh: {0}. tu'lu'pu': {1}. ghItlhmey luchoHlu'bogh: {2}. chImmo' buSbe'lu'bogh: {3}.
@@ -95,11 +95,11 @@
 95	{0} (vanglaHbe')
 96	yoS
 97	Hoch paq ghItlh
-98	ghItlhmey wIvlu'pu'bogh
+98	ghItlhmey luwIvlu'pu'bogh
 99	mu'mey naQ neH
 100	chutmey tIlab
 101	{1} taDaq {0} chut lablu'pu'.
-102	vangtaHvIS chutmey, tetlh mIr lutlha'. paq chu' ghItlhmey mu'mey choH; not HTML permey choH. pagh choH waHmeH mIw. choHmey lajlu'pu'bogh Dalo'DI', wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
+102	vangtaHvIS chutmey, tetlh mIr lutlha'. paq chu' ghItlhmey mu'mey choH; not HTML permey choH. pagh choH waHmeH mIw. choHmey lulajlu'pu'bogh Dalo'DI', wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
 103	chutmey tIlI'
 104	{1} tavo' {0} chut lI'lu'pu'; yIwaHqa'.
 105	chutmey lablaHbe' BookProof: {0}
@@ -115,15 +115,15 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Hoch paq chu' ghItlhDaq OCR mu'mey tI'meH choHmey chup. chut Dachu'pa', vangbe' chut; choH tobchugh De' neH choH chup. QInHommey, rarwI'mey, Degh chImmey potlh je pollu'. paq chu' velqa'mey, ghItlhHommey lugh velqa'mey je laD nungbogh jIH. Hoch choH chuplu'bogh, tobmeH De'Daj je yInuD, ghIq choHmey lajlu'pu'bogh tIlo'; wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
+118	Hoch paq chu' ghItlhDaq OCR mu'mey tI'meH choHmey chup. chut Dachu'pa', vangbe' chut; choH tobchugh De' neH choH chup. QInHommey, rarwI'mey, Degh chImmey potlh je pollu'. paq chu' velqa'mey, ghItlhHommey lugh velqa'mey je laD nungbogh jIH. Hoch choH chuplu'bogh, tobmeH De'Daj je yInuD, ghIq choHmey lulajlu'pu'bogh tIlo'; wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
 119	ASCII ngutlhmey (De' chIl)
 120	Degh ghajbogh ngutlhmey ghItlhmeH ASCII lo'. đ tam dj; ß tam ss. De' chIl Hoch choH, 'ej ghuH ghaj. ASCII ngutlhmey ghajbe'chugh mu' (ćirilica mu', chovnatlh), choHbe'lu'.
 121	{0} ⚠
 122	srpski: ćirilica → latinica
-123	Hoch paq chu' ghItlhDaq qonwI' mu'mey motlhmoH. HTML permey, Doch De', QInHommey pegh, ngoq, Daq pongmey je choHbe'. paq chu' velqa'mey, ghItlhHommey lugh velqa'mey je laD nungbogh jIH; Hoch choH yInuD, choHmey lajlu'pu'bogh tIlo'; wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
+123	Hoch paq chu' ghItlhDaq qonwI' mu'mey motlhmoH. HTML permey, Doch De', QInHommey pegh, ngoq, Daq pongmey je choHbe'. paq chu' velqa'mey, ghItlhHommey lugh velqa'mey je laD nungbogh jIH; Hoch choH yInuD, choHmey lulajlu'pu'bogh tIlo'; wa' mIw 'oH; Data'Ha'laH. not mung paq choHlu'.
 124	motlhmoHghach
 125	srpski: latinica → ćirilica
-126	chutmey ghItlhlu'pu'bogh tlha'; Honlu'be'.
+126	chutmey lughItlhlu'pu'bogh tlha'; Honlu'be'.
 127	jatlhmeH Deghmey, wej ghoHom, tlheghHommey je ghItlhmeH, ASCII neH lo'. latlh lajbe'bogh patmeyvaD 'oH.
 128	Degh nap
 129	srpski Hol mu'mey naQ choH. latlh Hol mu'mey, nov mu'mey, mI'mey I V X, ngoq, Daq pongmey je choHbe'lu'. cha' DuH ghajchugh lj, nj, dž ghap, pagh mI' I V X rurchugh mu', choHlu' 'ej ghuH 'anglu'.
@@ -135,7 +135,7 @@
 135	{0}: “{1}” · {2}
 136	choHbe'lu'pu'
 137	choHpa' yIlegh
-138	choHmey DaleghmeH, nungbogh jIH yI'ang. pagh choHlu'; choHmey lajlu'pu'bogh Dalo'DI' neH choHlu'.
+138	choHmey DaleghmeH, nungbogh jIH yI'ang. pagh choHlu'; choHmey lulajlu'pu'bogh Dalo'DI' neH choHlu'.
 139	paq chu' velqa'mey laDlI' BookProof…
 140	nungbogh jIH 'anglu'pu'DI' choH DuHmey. DuHmeyvam choHmey DaleghmeH, nungbogh jIH yI'angqa'.
 141	choHmey luchuplu'bogh: {0}. ghItlhmey luchoHlu'bogh: {1}. Daqmey luchoHbe'lu'bogh: {2}.
@@ -164,7 +164,7 @@
 164	vIHmeH mIw yIchel
 165	mu'mey mIw yIchel
 166	{1} ghItlhDaq nab {0} mIw lo'lu'pu'; wa' mIw 'oH.
-167	mIwmey wIvlu'pu'bogh tIlo'
+167	mIwmey luwIvlu'pu'bogh tIlo'
 168	{0} (choH lajbe'lu'bogh wuv)
 169	{0} (chu')
 170	{0}. {1} · {2}: “{3}” → “{4}”
@@ -173,7 +173,7 @@
 173	choHmey luchuplu'bogh
 174	latlh choH lajbe'lu'pu'mo' chupbe'choHlu': {0}
 175	nab waHqa'lu'pu': {0} choH ghItlhlu', {1} choH lajbe'lu', {2} choH chupbe'choHlu'.
-176	ghItlh wIvlu'pu'bogh tlheghmey choHlu'pu'bogh
+176	ghItlh wIvlu'pu'bogh tlheghmey luchoHlu'pu'bogh
 177	nab yIwaH
 178	waHmeH mIw qIllu'pu'; pagh choHlu'pu'.
 179	nab lo'laHbe' BookProof: {0}
@@ -191,28 +191,28 @@
 191	{0}. {1}: vangbe'pu'
 192	waHlu'pu'bogh mIwmey
 193	Hoch paq ghItlhDaq vang mIw {0}.
-194	mIw {0} chutmey pollu'pu'; nab yIwaHqa'.
+194	mIw {0} chutmey lupollu'pu'; nab yIwaHqa'.
 195	mIw {1} moj mIw {0}.
 196	mIw {0} chu'Ha'lu'pu'.
 197	vangqa' mIw {0}.
 198	nabvo' mIw {0} teqlu'pu'.
-199	Hoch mIw ta'mey; mIwmey wIvlu'pu'bogh lo'lu'
+199	Hoch mIw ta'mey; mIwmey luwIvlu'pu'bogh lo'lu'
 200	{0}. {1} · {2} · chutmey: {3}
 201	{0}. {1} · {2} · chutmey: {3} · chu'Ha'lu'pu'
 202	ghItlhmeyDaq vangbogh mIw wIvlu'pu'bogh (pagh wIvlu'chugh: Hoch paq ghItlh)
 203	{1} ghItlh wIvlu'pu'bogh neH choH mIw {0}.
 204	nab mIwmey
 205	yIchu' pagh yIchu'Ha'
-206	ghItlhmey choHbe' choHmey lajlu'pu'bogh, vaj pagh ghItlhlu'pu'.
-207	paq chu' ghItlhmeyDaq ({1}) CSS choHmey lajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
-208	paq chu' ghItlhmeyDaq ({1}) loymeH chutmey choHmey lajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
-209	paq chu' ghItlhmeyDaq ({1}) HTML choHmey lajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
+206	ghItlhmey choHbe' choHmey lulajlu'pu'bogh, vaj pagh ghItlhlu'pu'.
+207	paq chu' ghItlhmeyDaq ({1}) CSS choHmey lulajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
+208	paq chu' ghItlhmeyDaq ({1}) loymeH chutmey choHmey lulajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
+209	paq chu' ghItlhmeyDaq ({1}) HTML choHmey lulajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
 210	{1} ghItlhDaq {0} Doch vIHmoHlu'pu'.
-211	paq chu' ghItlhmeyDaq ({1}) motlhmoHghach choHmey lajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
-212	paq 'ay'mey DuHmey poStaHvIS, choHpu' jInmol, vaj DuHmey choqbe'lu'pu'.
-213	ghItlhmeH DuH ghomDaq paq 'ay'mey DuHmey choqlu'pu'; nuDwI'Daq Data'Ha'laH. paq choHbe'lu'pu'.
+211	paq chu' ghItlhmeyDaq ({1}) motlhmoHghach choHmey lulajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
+212	paq 'ay'mey DuHmey poStaHvIS, choHpu' jInmol, vaj DuHmey luchoqbe'lu'pu'.
+213	ghItlhmeH DuH ghomDaq paq 'ay'mey DuHmey luchoqlu'pu'; nuDwI'Daq Data'Ha'laH. paq choHbe'lu'pu'.
 214	DuHmeyvam ghajrup ghItlhmeH DuH ghom, vaj pagh choqlu'pu'.
-215	paq chu' ghItlhmeyDaq ({1}) mu'mey choHmey lajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
+215	paq chu' ghItlhmeyDaq ({1}) mu'mey choHmey lulajlu'pu'bogh ({0}) lo'lu'pu'; wa' mIw 'oH; Data'Ha'laH.
 216	De'wI' Qu' nab
 217	{1} taDaq {0} mIw lablu'pu'.
 218	{1} tavo' {0} mIw lI'lu'pu'.
@@ -249,7 +249,7 @@
 249	velqa' nab chaw'be' 'olmeH DuH ghom chu'lu'pu'bogh.
 250	SoQmoHbogh per pong yIchoH
 251	poSmoHbogh per pong yIchoH
-252	mu'tlhegh Doch permey Sovlu'bogh, mu'tlhegh ghom 'ay' pong permey ghap pong neH choHlaH vay'. ngaSwI' Doch, nov Doch ghap DachoHmeH, Hal yIchoH.
+252	mu'tlhegh Doch permey luSovlu'bogh, mu'tlhegh ghom 'ay' pong permey ghap pong neH choHlaH vay'. ngaSwI' Doch, nov Doch ghap DachoHmeH, Hal yIchoH.
 253	Doch De' DachoHmeH, ghItlh body DochDaq ghItlhmeH Degh yIlan.
 254	retlhchuqbogh mu'tlhegh ghommey tIwIv, pagh wa' XHTML tetlhDaq Dochmey tIwIv.
 255	Da'elmoHmeH Da'elHa'moHmeH ghap, tetlh Dochmey tIwIv.
@@ -262,7 +262,7 @@
 262	{0}: {1} rarwI' ID ghap DoS 'oHtaH; bIH tIchoH pagh ID pong yIchoH.
 263	mu'tlhegh ghom mu'meyDaq, body ngoghmey jojDaq, 'ay' ngoghmey jojDaq ghap wavmeH tlhegh yIlan. 'ay' pong, tetlh, De' 'echlet, mu'tlhegh ngutlh tIgh ghap qoDDaq yIlanQo'.
 264	ngogh pagh Doch Sovbe'lu'bogh ngaS Dochvam; HalDaq pongDaj yIchoH.
-265	mu'tlhegh Dochmey Sovlu'bogh neH tIvelHa'; bIH chaw'nIS ngaSbogh Doch.
+265	mu'tlhegh Dochmey luSovlu'bogh neH tIvelHa'; bIH chaw'nIS ngaSbogh Doch.
 266	velHa'lu'chugh, Doch De' teqlu' (ID, Hol, buv, rarwI' ghap). wa'DIch HalDaq bIH tIchoH.
 267	XHTML body qoDDaq mu'tlhegh Dochmey naQ neH tIvel; ngogh pagh Doch Sovbe'lu'bogh DachoHmeH, Hal yIchoH.
 268	XHTML pong ghomDaq html Doch'a' ghajnIS EPUB paq ghItlh.

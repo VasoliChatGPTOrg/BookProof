@@ -26,7 +26,7 @@
 626	HeHmey tIrapmoH
 627	ngutlh chuq rap
 628	Hol nuDmeH tIgh nap
-629	jovam tlhegh pu'jIn; Dalo'be'laH. Hal tlheghDaq DajaHmeH, yI'uy, pagh naQjejHom leQmey tIlo'; mu'mey choHbe'lu'.
+629	jovam tlhegh pu'jIn; Dalo'be'laH. Hal tlheghDaq DajaHmeH, yI'uy, pagh naQjejHom leQmey tIlo'; mu'mey luchoHbe'lu'.
 630	nav chuq chong
 631	nav chuq SaS
 632	ngutlh HaSta
@@ -35,7 +35,7 @@
 635	ngutlh chuq rap
 636	ngutlh juvmeH mI', Daq chIm, mu'mey chuq SaS je wIv laDwI'; paq choHbe'chu'.
 637	1 tIn law' paq mu'mey tIn puS bIng QInHom.
-638	mu'tlhegh ghommey jojDaq Daq chIm 'ang mu'tlhegh ghom cha'DIch. chuq SaS, mu'mey lurgh je DawIvpu'DI', tlheghmey wavlu'meH mIw 'ang je.
+638	mu'tlhegh ghommey jojDaq Daq chIm 'ang mu'tlhegh ghom cha'DIch. chuq SaS, mu'mey lurgh je DawIvpu'DI', tlheghmey luwavlu'meH mIw 'ang je.
 639	tenwal juv
 640	qamHom Hutlh
 641	nav ngo'
@@ -43,7 +43,7 @@
 643	laDmeH DuHmey
 644	laDmeH tInmoHmeH mI' (%)
 645	Qorwagh 'ay' chuq SaS nav yIlo'
-646	Qorwagh 'ay' qoDDaq ratlhmeH mu'mey, tlheghmey wavlu'. ngaDchugh nav chuq SaS, SaS vIHlaH jIH. nabchaj pol ngoq PDF je.
+646	Qorwagh 'ay' qoDDaq ratlhmeH mu'mey, tlheghmey luwavlu'. ngaDchugh nav chuq SaS, SaS vIHlaH jIH. nabchaj pol ngoq PDF je.
 647	nav, tInmoHmeH mI' je yItaghqa'moH
 648	laDmeH tIgh
 649	qamHom Hutlh
@@ -85,11 +85,11 @@
 685	{0} nungbogh jIH
 686	choH wIvlu'pu'bogh Daq tu'lu'pu' · Qorwagh 'ay' chu'lu'pu'bogh neH
 687	choH wIvlu'pu'bogh Daq tu'lu'pu' · ghom ngaDbogh
-688	paq chu' ghItlhHommey pollu'pu'; choHmey lo'lu'pu'bogh Danejpa', ghItlhHommey tIlo' pagh tIwoD
+688	paq chu' ghItlhHommey lupollu'pu'; choHmey lulo'lu'pu'bogh Danejpa', ghItlhHommey tIlo' pagh tIwoD
 689	{0}: mu'mey Daq pong 'anglu'bogh tu'be'lu'
 690	PDF: choHvamvaD tenwal Daq tu'be'lu'pu'
 691	{0}: Hal chuqvam HurDaq taH wIv
-692	mu'mey wIvlu'pu'bogh velqa' yItlhap
+692	mu'mey luwIvlu'pu'bogh velqa' yItlhap
 693	latlh jIHDaq choHpu' ghItlh; DachoHpa', mu'tlhegh ghomvam yIpoSmoHqa'.
 694	{0} · XHTML lugh Qav 'ang nungbogh jIH. HaStaDaq DachoHqa'meH, Hal Qaghmey tIlughmoH.
 695	mung laDlu' neH · {0}. mu'mey tIwIv; velqa' DatlhapmeH, {1} yIlo', pagh Qorwagh DuH tetlh yIlo'. naDev paq mu'mey choHlaHbe' vay'.
@@ -108,7 +108,7 @@
 708	choHwI' yItInmoH
 709	poSDaq 'echletHom yIvIHmoH
 710	nIHDaq 'echletHom yIvIHmoH
-711	'echletHom {1}Daq {0} vIHmoHlu'pu' · ghItlhHommey pollu'pu'
+711	'echletHom {1}Daq {0} vIHmoHlu'pu' · ghItlhHommey lupollu'pu'
 712	ngaDmoHlu'pu'. 
 713	laDlu' neH. mu'mey tIwIv, 'ej velqa' yItlhap.
 714	joDaq yI'ang
@@ -142,17 +142,17 @@
 742	jIH chu'lu'pu'bogh. 
 743	 (chu'lu'pu')
 744	jovam yI'ang; Hal ngoq rur.
-745	paq yIlegh; ngutlh tIghmey Sovlu'bogh, rItlhmey je lo'lu'. XHTML CSS je naQ DaleghmeH, ngoq jIH wavlu'bogh ghap yIpoSmoH. HaStaDaq vangbe' paq De'wI' ghun.
+745	paq yIlegh; ngutlh tIghmey luSovlu'bogh, rItlhmey je lo'lu'. XHTML CSS je naQ DaleghmeH, ngoq jIH wavlu'bogh ghap yIpoSmoH. HaStaDaq vangbe' paq De'wI' ghun.
 746	 wa'DIch HTML jo yIwIv.
 747	HTMLvamvaD ngoq HaSta je rarlu'bogh yI'ang.
 748	{0} jIH{1}
-749	{0}{1} jIH DachoHchugh, ghItlhHommey pollu'.{2}
+749	{0}{1} jIH DachoHchugh, ghItlhHommey lupollu'.{2}
 750	{0}: HTML Hal tu'be'lu' ({1})
 751	{0}: mu'mey rapbogh veH Sumqu'
 752	{0}: ngoq ghItlhHom muj pollu'pu'
 753	ngogh veHmey Da'angmeH, HaStaDaq jIH wavlu'boghDaq ghap yIjaH.
 754	ghItlhvam 'echletHom yISoQmoH
-755	ngoq jIH wavlu'bogh je DuHmey choHlu'pu'
+755	ngoq jIH wavlu'bogh je DuHmey luchoHlu'pu'
 756	ngoq jIH: HTML XML CSS
 757	paqmey naQ laD cha' paq nuDmeH mIw; XHTML ta veHmey juS. HTML jovam neH DaleghmeH, choHmeH pa'Daq yIjaH.
 758	nab taHbogh
@@ -160,14 +160,14 @@
 760	HaSta jIH · XHTML nungbogh jIH
 761	ngutlh tIgh mob Da'angmeH, HaStaDaq jIH wavlu'boghDaq ghap yIjaH.
 762	ghItlh nav, tInmoHmeH mI' je taghqa'moHlu'pu'
-763	ghItlh jIH DuHmey choHlu'pu' · EPUB mu'mey choHbe'lu'pu'
+763	ghItlh jIH DuHmey luchoHlu'pu' · EPUB mu'mey luchoHbe'lu'pu'
 764	EPUB naQ jIH
 765	nab Deghmey
-766	nab Deghmey So'lu'pu'; paq choHbe'lu'pu'.
-767	nab Deghmey 'anglu'pu'; paq choHbe'lu'pu'.
+766	nab Deghmey luSo'lu'pu'; paq choHbe'lu'pu'.
+767	nab Deghmey lu'anglu'pu'; paq choHbe'lu'pu'.
 768	poSDaq ghItlhvam 'echletHom yIvIHmoH
 769	nIHDaq ghItlhvam 'echletHom yIvIHmoH
-770	'echletHommey ngaDHa'moHlu'pu'bogh jojDaq neH 'echletHom yIvIHmoH.
+770	'echletHommey lungaDHa'moHlu'pu'bogh jojDaq neH 'echletHom yIvIHmoH.
 771	ghItlh 'echletHom veb
 772	cha' paq pImwI'mey 'ang OCR pImwI' Deghmey; cha' paq nuDmeH pa'Daq yIjaH.
 773	OCR pImwI' Deghmey Da'angmeH, HaStaDaq jIH wavlu'boghDaq ghap yIjaH.
@@ -216,8 +216,8 @@
 816	wavlu'
 817	velqa' DatlhapmeH Dape'meH ghap, ngoqDaq HaStaDaq ghap mu'mey tIwIv.
 818	mu'mey Dape'meH, choHmeH mIwDaq mu'tlhegh ghom yIpoSmoH, pagh ngoq yIlo'.
-819	velqa' buqDaq mu'mey wIvlu'pu'bogh pe'lu'pu'.
-820	velqa' buqDaq mu'mey wIvlu'pu'bogh velqa' lanlu'pu'.
+819	velqa' buqDaq mu'mey luwIvlu'pu'bogh pe'lu'pu'.
+820	velqa' buqDaq mu'mey luwIvlu'pu'bogh velqa' lanlu'pu'.
 821	velqa' buq
 822	mu'mey
 823	juH
