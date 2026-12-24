@@ -242,7 +242,7 @@ public sealed partial class StudioWindow
     }
 
     internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
-        => ReplaceInputAsync( request => ProjectReader.LoadProjectAsync( path, confirmReplacement, request ) );
+        => ReplaceInputAsync( request => ReopenAsync( path, () => ProjectReader.LoadProjectAsync( path, confirmReplacement, request ) ) );
 
     /// <summary>
     /// Retires the current views, makes another workspace current and shows it with its saved mode, docking, ribbon, PDF focus,
@@ -294,11 +294,18 @@ public sealed partial class StudioWindow
         editor.TextArea.Focus();
     }
 
+    /// <summary>On a phone a path of an earlier session stands for a document, which may have changed since (#575).</summary>
+    private async Task ReopenAsync( string path, Func<Task> open )
+    {
+        await Storage.RefreshAsync( StorageProvider, path );
+        await open();
+    }
+
     internal Task OpenBookFromPathAsync( BookSide side, string path )
-        => ReplaceInputAsync( request => ProjectReader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) );
+        => ReplaceInputAsync( request => ReopenAsync( path, () => ProjectReader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) ) );
 
     internal Task OpenPdfFromPathAsync( string path )
-        => ReplaceInputAsync( request => ProjectReader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) );
+        => ReplaceInputAsync( request => ReopenAsync( path, () => ProjectReader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) ) );
 
     private FileBlockNavigator FileBlocks => field ??= new( new ProblemNavigationHost( this ) );
 
