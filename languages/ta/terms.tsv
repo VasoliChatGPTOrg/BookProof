@@ -292,3 +292,26 @@ Underline	அடிக்கோடு
 !pointer (mouse)	சுட்டி
 !floating window / redock	தனிச் சாளரம் / மீண்டும் இணை
 !pin / unpin	பின் செய் / பின்னை அகற்று
+!package (EPUB)	பேக்கேஜ்; never தொகுப்பு
+!committed	உறுதிசெய்த (உறுதிசெய்யப்பட்டது); applied is செயல்படுத்திய, never mix them
+!cleanup, clean up	தூய்மையாக்கம், தூய்மையாக்கு
+!semantic, semantics	சொற்பொருள்
+!body text	முதன்மை உரை
+!nonbreaking	பிரியா (பிரியா இடைவெளி)
+!scope	எல்லை; வரம்பு is only Range and limit
+!Automation	தானியக்கம்
+!punctuation	நிறுத்தற்குறிகள்
+!already, existing	ஏற்கெனவே, not ஏற்கனவே
+!rendered text	காட்சி உரை
+!literal	உள்ளபடியான
+!symbol	சின்னம்
+!Unicode	யூனிகோட்; normalization = இயல்பாக்கம்
+!block / batch	தொகுதி / தொகுப்பு
+!inline	வரியுள்
+!printed page label	அச்சுப் பக்க லேபிள்
+!local processing	சாதனத்திலேயே செயலாக்கம்
+!calibration	அளவுத்திருத்தம்
+!transaction	செயல்பாடு
+!reference scheme	சுட்டுகை முறைமை
+!work in progress	தேடப்படுகிறது…, சரிபார்க்கப்படுகிறது… (passive)
+!heuristics	ஊக முறைகள்

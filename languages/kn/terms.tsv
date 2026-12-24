@@ -291,3 +291,19 @@ Underline	ಅಂಡರ್‌ಲೈನ್
 !glyph	ಗ್ಲಿಫ್
 !Formatting	ಫಾರ್ಮ್ಯಾಟಿಂಗ್
 !Typography	ಮುದ್ರಣಕಲೆ
+!duplicate	ಪುನರಾವರ್ತಿತ (adjective). ನಕಲಿ is only fake; the command Duplicate is ಪ್ರತಿ ರಚಿಸಿ
+!backlink	ಬ್ಯಾಕ್‌ಲಿಂಕ್
+!Reading (noun)	ಓದುವಿಕೆ
+!annotate	ಅನೋಟೇಶನ್ ಸೇರಿಸಿ
+!heuristics	ಹ್ಯೂರಿಸ್ಟಿಕ್ಸ್; before a noun ಹ್ಯೂರಿಸ್ಟಿಕ್
+!level	ಮಟ್ಟ. ಹಂತ is only step, ಘಟ್ಟ is only stage
+!override	ಬದಲಿ for the value or field (ಬದಲಿ ಶೀರ್ಷಿಕೆ, ಸ್ಥಳೀಯ ಶೈಲಿ ಬದಲಿಗಳು); the verb of the CSS cascade is ಅತಿಕ್ರಮಿಸು
+!committed	ಅನ್ವಯಿಸಿದ
+!Unicode	Unicode, in Latin letters
+!three-way / two-way	ತ್ರಿಮುಖ / ದ್ವಿಮುಖ
+!Plain punctuation	ಸರಳ ವಿರಾಮಚಿಹ್ನೆಗಳು (ವಿರಾಮಚಿಹ್ನೆ is one word)
+!Automation	ಸ್ವಯಂಚಾಲನೆ
+!Line spacing	ಸಾಲಿನ ಅಂತರ
+!was not imported	ಆಮದು ಮಾಡಲಾಗಿಲ್ಲ
+!Open an EPUB revision / a revision EPUB	EPUB ಪರಿಷ್ಕರಣೆ ತೆರೆಯಿರಿ / ಪರಿಷ್ಕರಣೆ EPUB ತೆರೆಯಿರಿ
+!Page label	ಪುಟದ ಲೇಬಲ್

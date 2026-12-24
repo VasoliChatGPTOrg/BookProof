@@ -13,7 +13,7 @@ AutomationText.CssRuleOperationsExample	font-weight: bold; remove margin; rename
 AutomationText.CssRuleSelector	செலக்டர்
 AutomationText.CssRulesDryRunSummary	முன்மொழிந்த மாற்றங்கள்: {0}. தேர்ந்தெடுத்த உறுப்புகள்: {1}. மாறிய ஆவணங்கள்: {2}. பாணித்தாள் மீறும் மாற்றங்கள்: {3}.
 AutomationText.CssRulesHelp	விதிகள் பட்டியலில் உள்ள வரிசையில் இயங்கும். ஒவ்வொரு விதியும் திருத்திய பதிப்பின் உள்ளடக்க ஆவணங்களில் தன் செலக்டர் தேர்ந்தெடுக்கும் உறுப்புகளின் style பண்புக்கூறை மாற்றும்; எந்தப் பாணித்தாளும் திருத்தப்படாது, எதுவும் ஏற்றப்படாது, இயக்கப்படாது. சோதனை ஓட்டம் எதையும் மாற்றாது; “செயல்படுத்து” ஏற்கப்பட்ட மாற்றங்களை ஒரே படியாக எழுதும், “செயல்தவிர்” அதைத் திரும்பப் பெறும். அசல் ஒருபோதும் மாறாது.
-AutomationText.CssRulesInlineStylesRefused	செயலில் உள்ள சரிபார்ப்புச் சுயவிவரம் உள்வரிப் பாணிகளை அனுமதிக்கவில்லை; எனவே “செயல்படுத்து” மறுக்கப்படும். முதலில் சரிபார்ப்புச் சுயவிவரத்தில் அவற்றை அனுமதிக்கவும்.
+AutomationText.CssRulesInlineStylesRefused	செயலில் உள்ள சரிபார்ப்புச் சுயவிவரம் வரியுள் பாணிகளை அனுமதிக்கவில்லை; எனவே “செயல்படுத்து” மறுக்கப்படும். முதலில் சரிபார்ப்புச் சுயவிவரத்தில் அவற்றை அனுமதிக்கவும்.
 AutomationText.CssSourceStyleAttribute	style பண்புக்கூறு
 AutomationText.CssValueNone	அறிவிக்கப்படவில்லை
 AutomationText.HtmlChangeAccepted	ஏற்கப்பட்டது · {0}. {1} · {2} · {3}: {4} → {5}
@@ -226,8 +226,8 @@ AutomationText.AutomationDryRunFirst	முதலில் திட்டத்
 AutomationText.AutomationNoStageChosen	இயங்கிய கட்டங்களில் குறைந்தது ஒன்றைத் தேர்வுசெய்யவும்.
 BlockEditingErrors.AnchorIdAlreadyUsed	{0} என்ற ID இந்த ஆவணத்தில் ஏற்கெனவே பயன்பாட்டில் உள்ளது.
 BlockEditingErrors.AnchorIdInvalid	நங்கூரப் பெயர் செல்லத்தக்க XML ID-ஆக இருக்க வேண்டும்: ஓர் எழுத்து அல்லது அடிக்கோட்டில் தொடங்கி, எழுத்துகள், இலக்கங்கள், இணைப்புக்குறிகள், புள்ளிகள் அல்லது அடிக்கோடுகள் தொடரலாம்.
-BlockEditingErrors.ChooseANonemptySupportedInlineElementToUnwrap	உறையை அகற்ற, காலியாக இல்லாத, ஆதரிக்கப்படும் உள்வரி உறுப்பைத் தேர்வுசெய்யவும்.
-BlockEditingErrors.ChooseASupportedInlineWrapper	ஆதரிக்கப்படும் உள்வரி உறையைத் தேர்வுசெய்யவும்.
+BlockEditingErrors.ChooseANonemptySupportedInlineElementToUnwrap	உறையை அகற்ற, காலியாக இல்லாத, ஆதரிக்கப்படும் வரியுள் உறுப்பைத் தேர்வுசெய்யவும்.
+BlockEditingErrors.ChooseASupportedInlineWrapper	ஆதரிக்கப்படும் வரியுள் உறையைத் தேர்வுசெய்யவும்.
 BlockEditingErrors.ChoosePasteMode	எளிய உரை, ஆதரிக்கப்படும் வடிவூட்டல், இலக்கின் பாணிக்குப் பொருத்துதல் ஆகியவற்றில் ஒன்றைத் தேர்வுசெய்யவும்.
 BlockEditingErrors.ClipboardContainsInvalidCharacters	கிளிப்போர்டு உரையில் XHTML-இல் சேமிக்க முடியாத எழுத்துக்குறிகள் உள்ளன.
 BlockEditingErrors.ClipboardContentTooLarge	கிளிப்போர்டு உள்ளடக்கம் ஒட்டுவதற்கான வரம்பை மீறுகிறது. சிறிய தேர்வை ஒட்டவும்.
@@ -249,7 +249,7 @@ BlockEditingErrors.PlaceTheCaretWhereTheThematicBreakGoes	எதையும் 
 BlockEditingErrors.ProfileDisallowsPaste	செயலில் உள்ள சரிபார்ப்புச் சுயவிவரம் ஒட்டிய கட்டமைப்பை அனுமதிக்கவில்லை.
 BlockEditingErrors.RenameClosingTag	முடிவுக் குறிச்சொல்லுக்கு மறுபெயரிடு
 BlockEditingErrors.RenameOpeningTag	தொடக்கக் குறிச்சொல்லுக்கு மறுபெயரிடு
-BlockEditingErrors.RenameWithinSupportedInlineTagsOrWithinParagraphHeading	ஆதரிக்கப்படும் உள்வரிக் குறிச்சொற்களுக்குள்ளோ பத்தி/தலைப்புக் குறிச்சொற்களுக்குள்ளோ மட்டும் மறுபெயரிடவும். கட்டமைப்புக் கொள்கலன்களையும் அயல் உறுப்புகளையும் மூலத்தில் நேரடியாகத் திருத்த வேண்டும்.
+BlockEditingErrors.RenameWithinSupportedInlineTagsOrWithinParagraphHeading	ஆதரிக்கப்படும் வரியுள் குறிச்சொற்களுக்குள்ளோ பத்தி/தலைப்புக் குறிச்சொற்களுக்குள்ளோ மட்டும் மறுபெயரிடவும். கட்டமைப்புக் கொள்கலன்களையும் அயல் உறுப்புகளையும் மூலத்தில் நேரடியாகத் திருத்த வேண்டும்.
 BlockEditingErrors.SelectABodyElementToEditItsAttributes	பண்புக்கூறுகளைத் திருத்த, ஆவண உடற்பகுதியின் ஓர் உறுப்பில் கர்சரை வைக்கவும்.
 BlockEditingErrors.SelectAdjacentParagraphsOrListItems	அடுத்தடுத்த பத்திகளை அல்லது ஒரே XHTML பட்டியலின் உருப்படிகளைத் தேர்ந்தெடுக்கவும்.
 BlockEditingErrors.SelectListItemsToChangeNesting	உள்தள்ளலைக் கூட்ட அல்லது குறைக்கப் பட்டியல் உருப்படிகளைத் தேர்ந்தெடுக்கவும்.
@@ -260,7 +260,7 @@ BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied	பண்ப�
 BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument	{0} என்ற ID இந்த ஆவணத்தில் ஏற்கெனவே பயன்பாட்டில் உள்ளது.
 BlockEditingErrors.TheIDIsNotValid	{0} செல்லத்தக்க ID அல்ல; ID என்பது இடைவெளிகளோ முக்காற்புள்ளிகளோ இல்லாத XML பெயர்.
 BlockEditingErrors.TheIDIsStillReferenced	{0} இன்னும் சுட்டப்படுகிறது (இணைப்புகள் அல்லது ID சுட்டுகைகள்: {1}); அவற்றை மாற்றவும் அல்லது பதிலாக ID-க்கு மறுபெயரிடவும்.
-BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	கருப்பொருள் முறிவு பத்தி உரையிலோ உடற்பகுதி அல்லது பிரிவின் தொகுதிகளுக்கு இடையிலோ வர வேண்டும்; தலைப்புகள், பட்டியல்கள், அட்டவணைகள், உள்வரி வடிவூட்டல் ஆகியவற்றுக்குள் வரக்கூடாது.
+BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	கருப்பொருள் முறிவு பத்தி உரையிலோ உடற்பகுதி அல்லது பிரிவின் தொகுதிகளுக்கு இடையிலோ வர வேண்டும்; தலைப்புகள், பட்டியல்கள், அட்டவணைகள், வரியுள் வடிவூட்டல் ஆகியவற்றுக்குள் வரக்கூடாது.
 BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	இந்த உறுப்பில் தொகுதி அல்லது ஆதரிக்கப்படாத உள்ளடக்கம் உள்ளது; மூலத்தில் நேரடியாக அதற்கு மறுபெயரிடவும்.
 BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	இணக்கமான பெற்றோர் உறுப்பில் உள்ள, ஆதரிக்கப்படும் சொற்றொடர் உள்ளடக்கத்தின் உறையை மட்டும் அகற்றவும்.
 BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	உறையை அகற்றினால் ID-கள், மொழி, வகுப்புகள், சுட்டுகைகள் போன்ற பண்புக்கூறுகள் நீங்கும். முதலில் இவற்றை மூலத்தில் நேரடியாகத் திருத்தவும்.
@@ -328,7 +328,7 @@ BookModelErrors.XmlMultipleRoots	ஒன்றுக்கு மேற்பட�
 BookModelErrors.XmlMissingRoot	வேர் உறுப்பு இல்லை.
 BookModelErrors.XmlInvalidRootData	வேர் நிலையில் உள்ள தரவு செல்லாதது.
 BookModelErrors.XmlUnexpectedEndTag	எதிர்பாராத முடிவுக் குறிச்சொல்.
-BookModelErrors.XmlUnclosedLiteral	மூடப்படாத நேரடிச் சரம் உள்ளது.
+BookModelErrors.XmlUnclosedLiteral	மூடப்படாத உள்ளபடியான சரம் உள்ளது.
 BookModelErrors.XmlInvalidComment	XML கருத்துரையில் ‘--’ இடம்பெறக்கூடாது; ‘-’ கடைசி எழுத்துக்குறியாக இருக்கக்கூடாது.
 BookModelErrors.XmlDeclarationNotFirst	எதிர்பாராத XML அறிவிப்பு. XML அறிவிப்பு ஆவணத்தின் முதல் கணுவாக இருக்க வேண்டும்; அதற்கு முன் வெற்றிட எழுத்துக்குறிகள் வரக்கூடாது.
 BookModelErrors.XmlDtdRefused	பாதுகாப்புக் காரணங்களுக்காக இந்த XML ஆவணத்தில் DTD தடைசெய்யப்பட்டுள்ளது. DTD செயலாக்கத்தை இயக்க, XmlReaderSettings-இன் DtdProcessing பண்பை Parse என அமைத்து, அந்த அமைப்புகளை XmlReader.Create முறைக்கு அனுப்பவும்.
@@ -380,7 +380,7 @@ CompareWorkspaceText.ReturnToEditor	திருத்திக்குத் �
 CompareWorkspaceText.Label2Way	இருவழி
 CompareWorkspaceText.Label3Way	மூவழி
 CompareWorkspaceText.Sources	மூலங்கள்
-CompareWorkspaceText.BatchReview	தொகுதி மதிப்பாய்வு
+CompareWorkspaceText.BatchReview	தொகுப்பு மதிப்பாய்வு
 CompareWorkspaceText.RibbonChooseFile	கோப்பைத் தேர்வுசெய்…
 CompareWorkspaceText.RibbonSourceProperties	மூலப் பண்புகள்
 CompareWorkspaceText.RibbonRemoveSource	மூலத்தை அகற்று
@@ -401,7 +401,7 @@ CompareWorkspaceText.RibbonFormatting	வடிவூட்டல்
 CompareWorkspaceText.RibbonTypes	வகைகள்
 CompareWorkspaceText.RibbonVisibleChanges	தெரியும் மாற்றங்கள்
 CompareWorkspaceText.RibbonReviewReport	மதிப்பாய்வு அறிக்கை
-CompareWorkspaceText.RibbonBatch	மொத்தமாக
+CompareWorkspaceText.RibbonBatch	தொகுப்பு
 CompareWorkspaceText.UniformTypographyGroup	வரிவரியாக வாசிப்பு
 CompareWorkspaceText.VisibleReferenceSources	தெரியும் ஒப்பீட்டு மூலங்கள்
 CompareWorkspaceText.ShowOriginalReference	அசல் ஒப்பீட்டு மூலத்தைக் காட்டு
@@ -561,7 +561,7 @@ DocumentNavigationErrors.TheRenderedTextRangeIsNotSafelyMappedRun	காட்�
 DocumentNavigationErrors.TheRevisionChangedPreviewReplacementAgain	திருத்திய பதிப்பு மாறியது. பதிலீட்டை மீண்டும் முன்னோட்டமிடவும்.
 DocumentNavigationErrors.TheSourceChangedNothingWasReplacedPreviewAgain	மூலம் மாறியது. எதுவும் பதிலீடு செய்யப்படவில்லை; மீண்டும் முன்னோட்டமிடவும்: {0}
 DocumentNavigationErrors.TheSourceChangedSinceSearchRunFindAgain	தேடலுக்குப் பிறகு மூலம் மாறியது. மீண்டும் தேடவும்: {0}
-DocumentNavigationErrors.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn	இந்தத் காட்சி உரைப் பொருத்தத்தில் உருவாக்கப்பட்ட பிரிப்பான் அல்லது ஆதரிக்கப்படாத/பகுதி உரை எல்லை உள்ளது. ஒரே கோப்புக்குள் முழு உரையைத் தேர்ந்தெடுத்து மீண்டும் முயலவும்.
+DocumentNavigationErrors.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn	இந்தக் காட்சி உரைப் பொருத்தத்தில் உருவாக்கப்பட்ட பிரிப்பான் அல்லது ஆதரிக்கப்படாத/பகுதி உரை எல்லை உள்ளது. ஒரே கோப்புக்குள் முழு உரையைத் தேர்ந்தெடுத்து மீண்டும் முயலவும்.
 DocumentSurfacesText.ActiveSourceHelpPrefix	செயலில் உள்ள மூலம். 
 DocumentSurfacesText.BookSourceIdentity	{0} · {1} · {2} · {3}
 DocumentSurfacesText.CompareAlignmentHelp	செங்குத்துப் புள்ளிக்கோடுகள் இணை இல்லாத உள்ளடக்கத்தைக் குறிக்கும். கிடைமட்டப் புள்ளிக்கோடுகள் பொருந்தும் உரையைச் சீரமைக்கச் சேர்த்த இடத்தைக் குறிக்கும்.
@@ -602,7 +602,7 @@ DocumentSurfacesText.ReadOnlyInvalidSource	படிக்க மட்டும
 DocumentSurfacesText.BookFontChoice	{0} — இந்த நூலில் உள்ளது
 DocumentSurfacesText.GenericFontChoice	{0} — பொதுவான CSS குடும்பம்
 DocumentSurfacesText.MissingFontChoice	{0} — நிறுவப்படவில்லை
-DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	செயலில் உள்ள நூல் மூலத்திற்கு மட்டும். காட்சிப் பிக்சல்கள் வாசிப்பு வடிவியலைக் கட்டுப்படுத்தும்; அச்சிட்ட பக்க லேபிள்களையோ ஏற்றுமதி செய்த CSS-ஐயோ அல்ல.
+DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	செயலில் உள்ள நூல் மூலத்திற்கு மட்டும். காட்சிப் பிக்சல்கள் வாசிப்பு வடிவியலைக் கட்டுப்படுத்தும்; அச்சுப் பக்க லேபிள்களையோ ஏற்றுமதி செய்த CSS-ஐயோ அல்ல.
 DocumentSurfacesText.ApplyView	காட்சியைச் செயல்படுத்து
 DocumentSurfacesText.BookFont	நூல் எழுத்துரு
 DocumentSurfacesText.BookTypography	EPUB அச்சுக்கலை
@@ -865,7 +865,7 @@ EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	நூற்பட்ட�
 EpubNavigationErrors.CoverMediaTypeNotSupported	அட்டை இந்த நூலில் உள்ள JPEG, PNG, GIF, WebP அல்லது SVG படமாக இருக்க வேண்டும்.
 EpubNavigationErrors.EnterADocumentTitle	புதிய ஆவணத்திற்குத் தலைப்பை உள்ளிடவும்.
 EpubNavigationErrors.EnterAFileName	கோப்புறைகள் இல்லாமல், எழுத்துகள், இலக்கங்கள், இணைப்புக்குறிகள், அடிக்கோடுகள், புள்ளிகள் ஆகியவற்றைப் பயன்படுத்திக் கோப்புப் பெயரை உள்ளிடவும்.
-EpubNavigationErrors.EnterAPageListLabel	அச்சிட்ட பக்க லேபிளை உள்ளிடவும்.
+EpubNavigationErrors.EnterAPageListLabel	அச்சுப் பக்க லேபிளை உள்ளிடவும்.
 EpubNavigationErrors.EnterATableOfContentsLabel	உள்ளீட்டிற்கு ஒரு லேபிளை உள்ளிடவும்.
 EpubNavigationErrors.EnterATableOfContentsTarget	உள்ளீடு இணைக்க வேண்டிய ஆவணத்தை அல்லது துண்டைத் தேர்வுசெய்யவும்.
 EpubNavigationErrors.KeepTheFileExtension	கோப்பு அதன் வகையைத் தக்கவைக்க {0} நீட்டிப்பை மாற்றாமல் வைக்கவும்.
@@ -1050,7 +1050,7 @@ EpubStructureText.TableOfContentsChanged	பொருளடக்கம் ம�
 EpubStructureText.TableOfContentsCouldNotBeChanged	பொருளடக்கத்தை மாற்ற முடியவில்லை: {0}
 EpubStructureText.TableOfContentsUnchanged	பொருளடக்கம் மாறவில்லை.
 EpubStructureText.TocHeadingsSkipped	{0} ID இல்லாததால் தவிர்க்கப்பட்ட தலைப்புகள்: {1}
-EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\nசெயல்படுத்திய பைட்டுகள்: {5:N0}\n\n{6}
+EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\nஉறுதிசெய்த பைட்டுகள்: {5:N0}\n\n{6}
 EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced	PNG, JPEG, GIF, WebP படங்களையும் TrueType, OpenType, WOFF, WOFF2 எழுத்துருக்களையும் மட்டுமே பதிலீடு செய்ய முடியும்.
 EpubStructureText.OriginalResourcesAreReadOnly	அசலின் வளங்கள் படிக்க மட்டுமே.
 EpubStructureText.ReplaceResourceTitle	{0} கோப்பைப் பதிலீடு செய்
@@ -1102,7 +1102,7 @@ FindingsText.AccessibilitySvgWithoutName	தலைப்போ லேபிள�
 FindingsText.AccessibilityTableWithoutHeaders	தலைப்புக் கலங்கள் இல்லாத அட்டவணை
 FindingsText.AllCategories	அனைத்து வகைகளும்
 FindingsText.AllSeverities	அனைத்துத் தீவிரங்களும்
-FindingsText.AllowInlineStyleAttributes	உள்வரி style பண்புக்கூறுகளை அனுமதி
+FindingsText.AllowInlineStyleAttributes	வரியுள் style பண்புக்கூறுகளை அனுமதி
 FindingsText.AllowVerifiedGeneratedStyles	சரிபார்த்த, உருவாக்கப்பட்ட பாணி வகுப்புகளை அனுமதி
 FindingsText.AllowedAttributes	பண்புக்கூறுகள்
 FindingsText.AllowedClasses	வகுப்புகள்
@@ -1112,8 +1112,8 @@ FindingsText.AllowedMetadata	மெட்டாதரவு
 FindingsText.AllowedMetadataProperties	மெட்டாதரவுப் பண்புகள்
 FindingsText.ApplyValidationProfile	சுயவிவரத்தைச் செயல்படுத்து
 FindingsText.BlockExportOnValidationErrors	சரிபார்ப்பில் பிழைகள் இருக்கும் வரை ஏற்றுமதியைத் தடு
-FindingsText.CommittedRevision	செயல்படுத்திய திருத்திய பதிப்பு
-FindingsText.CommittedRevisionAudit	செயல்படுத்திய திருத்திய பதிப்பு + அசலின் பொருண்மைத் தணிக்கை
+FindingsText.CommittedRevision	உறுதிசெய்த திருத்திய பதிப்பு
+FindingsText.CommittedRevisionAudit	உறுதிசெய்த திருத்திய பதிப்பு + அசலின் சொற்பொருள் தணிக்கை
 FindingsText.Details	விவரங்கள்
 FindingsText.DraftAnalysisFailed	வரைவைப் பகுப்பாய்வு செய்ய முடியவில்லை. {0}
 FindingsText.DraftAnalysisSummary	வரைவு முன்னோட்டம் · மாற்றங்கள்: {0} · பிழைகள்: {1} · எச்சரிக்கைகள்: {2}
@@ -1141,11 +1141,11 @@ FindingsText.SearchProblems	சிக்கல்களில் தேடு
 FindingsText.SearchProblemsHelp	கண்டறிவின் உரை, விதி, தீவிரம், வகை, நிலை அல்லது மூல இடத்தைக் கொண்டு அட்டவணையை வடிகட்டவும்.
 FindingsText.SuggestionLabel	பரிந்துரை
 FindingsText.SuggestionsFilter	பரிந்துரைகள்
-FindingsText.ValidationActivationHelp	{0}. செயல்படுத்திய உள்ளடக்கத்தைச் சரிபார்த்து “சரிபார்ப்பு” பலகத்தைத் திறக்க இதை இயக்கவும். நிலுவையில் உள்ள வரைவுகள் அப்படியே இருக்கும்; அவை இந்தச் சோதனையில் சேராது.
+FindingsText.ValidationActivationHelp	{0}. உறுதிசெய்த உள்ளடக்கத்தைச் சரிபார்த்து “சரிபார்ப்பு” பலகத்தைத் திறக்க இதை இயக்கவும். நிலுவையில் உள்ள வரைவுகள் அப்படியே இருக்கும்; அவை இந்தச் சோதனையில் சேராது.
 FindingsText.ValidationBookWideLocation	{0} · நூல் முழுவதற்குமான கண்டறிவு
 FindingsText.ValidationCommittedDetail	{0} · திட்டப்பணியின் பதிப்பு {1} · பிழைகள்: {2} · எச்சரிக்கைகள்: {3}
 FindingsText.ValidationCounts	பிழைகள்: {0} · எச்சரிக்கைகள்: {1}
-FindingsText.ValidationDraftSummary	வரைவுகள் சரிபார்க்கப்படவில்லை · செயல்படுத்திய உள்ளடக்கத்தின் கடைசிச் சோதனை: {0}
+FindingsText.ValidationDraftSummary	வரைவுகள் சரிபார்க்கப்படவில்லை · உறுதிசெய்த உள்ளடக்கத்தின் கடைசிச் சோதனை: {0}
 FindingsText.ValidationDraftsUnvalidated	வரைவுகள் சரிபார்க்கப்படவில்லை
 FindingsText.ValidationFailed	சரிபார்ப்பு தோல்வியடைந்தது
 FindingsText.ValidationFailedDetail	சரிபார்ப்பு தோல்வியடைந்தது · முடிவுகள் கிடைக்கவில்லை · {0}
@@ -1164,7 +1164,7 @@ FindingsText.ValidationPending	சரிபார்ப்பு நிலுவ
 FindingsText.ValidationPendingDraftsSuffix	 · வரைவுகள் சரிபார்க்கப்படவில்லை (நிலுவையில்: {0})
 FindingsText.ValidationProblemCounts	பிழைகள்: {0} · எச்சரிக்கைகள்: {1} · பரிந்துரைகள்: {2}
 FindingsText.ValidationProblems	சரிபார்ப்புச் சிக்கல்கள்
-FindingsText.ValidationProblemsHelp	செயல்படுத்திய உள்ளடக்கத்தின் பிழைகள், எச்சரிக்கைகள், பரிந்துரைகள். சோதித்த மூலத்தைத் திறக்க Enter-ஐ அழுத்தவும் அல்லது இருமுறை கிளிக் செய்யவும். நிலுவையில் உள்ள வரைவுகள் அப்படியே இருக்கும்.
+FindingsText.ValidationProblemsHelp	உறுதிசெய்த உள்ளடக்கத்தின் பிழைகள், எச்சரிக்கைகள், பரிந்துரைகள். சோதித்த மூலத்தைத் திறக்க Enter-ஐ அழுத்தவும் அல்லது இருமுறை கிளிக் செய்யவும். நிலுவையில் உள்ள வரைவுகள் அப்படியே இருக்கும்.
 FindingsText.ValidationProfile	சரிபார்ப்புச் சுயவிவரம்
 FindingsText.ValidationProfileExplanation	சரிபார்ப்பும் ஏற்றுமதியும் திருத்திய பதிப்பை இந்தச் சுயவிவரத்துடன் ஒப்பிட்டுச் சோதிக்கின்றன. மாற்றத்தைச் செயல்படுத்தினால் அது இந்தத் திட்டப்பணியில் பதிவாகி அதனுடன் சேமிக்கப்படும்; ஒரு வரிக்கு ஒரு பெயர்.
 FindingsText.ValidationRule	விதி: {0}
@@ -1181,7 +1181,7 @@ FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe	சரிபா�
 FindingsText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding	சரிபார்ப்பின் மூலம் மாறிவிட்டது; இந்தக் கண்டறிவுக்குச் செல்லும் முன் மீண்டும் சரிபார்க்கவும்.
 FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst	சரிபார்ப்பு நிலைப்பதிவு எதுவும் இல்லை. முதலில் சரிபார்ப்பை இயக்கவும்.
 FindingsText.ReportExcludedDraftsSuffix	 · வரைவுகள் சேர்க்கப்படவில்லை
-FindingsText.ReportStaleResultsSuffix	 · செயல்படுத்திய உள்ளடக்கத்தின் காலாவதியான முடிவுகள் குறிக்கப்பட்டுள்ளன
+FindingsText.ReportStaleResultsSuffix	 · உறுதிசெய்த உள்ளடக்கத்தின் காலாவதியான முடிவுகள் குறிக்கப்பட்டுள்ளன
 FindingsText.ValidationHtmlReportExported	சரிபார்ப்பு அறிக்கை HTML ஆக ஏற்றுமதி செய்யப்பட்டது
 FindingsText.ValidationJSONReportExportedCapturedProjectVersion	சரிபார்ப்பு அறிக்கை JSON ஆக ஏற்றுமதி செய்யப்பட்டது · {0} · பதிவுசெய்த திட்டப்பணிப் பதிப்பு {1}{2}{3}
 FindingsText.ValidationReportSourceChanged	சேருமிடத்தைத் தேர்வுசெய்யும்போது சரிபார்ப்பின் மூலம் அல்லது முடிவு மாறிவிட்டது. அறிக்கையை மீண்டும் ஏற்றுமதி செய்யவும்.
@@ -1202,7 +1202,7 @@ FindingsText.ValidationHtmlFindings	சரிபார்ப்புக் க�
 FindingsText.ValidationReportDrafts	அறிக்கையில் சேர்க்காத, சரிபார்க்கப்படாத வரைவுகள்
 FindingsText.ValidationReportNoFindings	சரிபார்ப்புக் கண்டறிவுகள் இல்லை.
 FindingsText.ValidationReportSnapshot	சரிபார்த்த நேரம்: {0:u} · சோதித்த திட்டப்பணிப் பதிப்பு: {1} · ஏற்றுமதி செய்த பதிப்பு: {2}
-FindingsText.ValidationReportStale	செயல்படுத்திய உள்ளடக்கத்தின் சரிபார்ப்பு முடிவுகள் காலாவதியாகிவிட்டன.
+FindingsText.ValidationReportStale	உறுதிசெய்த உள்ளடக்கத்தின் சரிபார்ப்பு முடிவுகள் காலாவதியாகிவிட்டன.
 FindingsText.ValidationReportSummary	பிழைகள்: {0} · எச்சரிக்கைகள்: {1}
 FindingsText.ValidationReportTitle	BookProof சரிபார்ப்பு அறிக்கை
 FindingsText.ValidateCommittedRevision	EPUB-ஐச் சரிபார்
@@ -1219,12 +1219,12 @@ FindingsText.RunEpubCheck	EPUBCheck-ஐ இயக்கு
 FindingsText.EpubCheckUnavailable	இந்த வெளியீட்டில் EPUBCheck சேர்க்கப்படவில்லை. BookProof உள்ளகச் சோதனைகள் EPUBCheck அல்ல; அதன் முடிவை அவை ஒருபோதும் தெரிவிப்பதில்லை. வெளியிடும் முன் EPUBCheck-ஐத் தனியாக இயக்கவும்.
 FindingsText.CancelRunningValidation	இயங்கும் சரிபார்ப்பை ரத்துசெய்
 FindingsText.NoValidationRunning	சரிபார்ப்பு எதுவும் இயங்கவில்லை.
-FormattingText.ApplyCopiedInlineFormatting	நகலெடுத்த உள்வரி வடிவூட்டலைச் செயல்படுத்து
+FormattingText.ApplyCopiedInlineFormatting	நகலெடுத்த வரியுள் வடிவூட்டலைச் செயல்படுத்து
 FormattingText.Bold	தடிமன்
 FormattingText.BookThemes	நூல் தீம்கள்
-FormattingText.ClearInlineFormatting	நேரடி உள்வரி வடிவூட்டலை அழி
-FormattingText.CopyInlineFormatting	உள்வரி வடிவூட்டலை நகலெடு
-FormattingText.CopyInlineFormattingFirst	முதலில் உரையில் கர்சர் உள்ள இடத்திலிருந்தோ தேர்விலிருந்தோ உள்வரி வடிவூட்டலை நகலெடுக்கவும்.
+FormattingText.ClearInlineFormatting	நேரடி வரியுள் வடிவூட்டலை அழி
+FormattingText.CopyInlineFormatting	வரியுள் வடிவூட்டலை நகலெடு
+FormattingText.CopyInlineFormattingFirst	முதலில் உரையில் கர்சர் உள்ள இடத்திலிருந்தோ தேர்விலிருந்தோ வரியுள் வடிவூட்டலை நகலெடுக்கவும்.
 FormattingText.CreateNamedStyle	பெயரிட்ட பாணியை உருவாக்கு
 FormattingText.DeleteStyle	பாணியை நீக்கு
 FormattingText.InsertNonbreakingSpace	பிரியா இடைவெளியைச் செருகு
@@ -1256,7 +1256,7 @@ FormattingText.ApplyParagraphProperty	பண்பைச் செயல்ப�
 FormattingText.ApplyToSelectedParagraphs	தேர்ந்தெடுத்த பத்திகளில் செயல்படுத்து
 FormattingText.ApplyTypographyCorrections	மதிப்பாய்வு செய்த திருத்தங்களைச் செயல்படுத்து
 FormattingText.BindNonbreakingWords	குறிப்பிட்ட சொற்களை அடுத்த சொல்லுடன் பிரியா இடைவெளியால் பிணை
-FormattingText.BlankFieldsInheritFromTheBookExistingInlineDeclarations	காலிப் புலங்கள் நூலிலிருந்து மதிப்பைப் பெறும். ஏற்கெனவே உள்ள உள்வரி அறிவிப்புகளும் !important விதிகளும் பெயரிட்ட பாணியை மீறலாம்.
+FormattingText.BlankFieldsInheritFromTheBookExistingInlineDeclarations	காலிப் புலங்கள் நூலிலிருந்து மதிப்பைப் பெறும். ஏற்கெனவே உள்ள வரியுள் அறிவிப்புகளும் !important விதிகளும் பெயரிட்ட பாணியை மீறலாம்.
 FormattingText.BookDesignName	வடிவமைப்பின் பெயர்
 FormattingText.BookPaletteBurgundy	பர்கண்டி
 FormattingText.BookPaletteClassicInk	செவ்வியல் மை
@@ -1282,7 +1282,7 @@ FormattingText.ColorDarkBlue	அடர் நீலம்
 FormattingText.ColorDarkGreen	அடர் பச்சை
 FormattingText.ColorDarkRed	அடர் சிவப்பு
 FormattingText.ColorGray	சாம்பல்
-FormattingText.CopiedFormattingApplied	தேர்ந்தெடுத்த வரைவு உரைக்கு, நகலெடுத்த உள்வரி வடிவூட்டல் செயல்படுத்தப்பட்டது.
+FormattingText.CopiedFormattingApplied	தேர்ந்தெடுத்த வரைவு உரைக்கு, நகலெடுத்த வரியுள் வடிவூட்டல் செயல்படுத்தப்பட்டது.
 FormattingText.CreateAStyle	ஒரு பாணியை உருவாக்கு
 FormattingText.CreateBookDesign	நூல் வடிவமைப்பை உருவாக்கு
 FormattingText.CreateStyleFromSelection	தேர்விலிருந்து ஒரு பாணியை உருவாக்கு
@@ -1305,7 +1305,7 @@ FormattingText.DuplicateNamedStyleAction	{0} பாணியைப் பிர�
 FormattingText.EmDashChoice	எம் கோடு (—)
 FormattingText.EnDashChoice	என் கோடு (–)
 FormattingText.EnglishQuotes	ஆங்கில வளைவு மேற்கோள்குறிகள்
-FormattingText.ExistingStylesKeepTheirSemanticTagCreateANew	ஏற்கெனவே உள்ள பாணிகளின் பொருண்மைக் குறிச்சொல் மாறாது. வேறு குறிச்சொல்லைத் தேர்வுசெய்யப் புதிய பாணியை உருவாக்கவும்.
+FormattingText.ExistingStylesKeepTheirSemanticTagCreateANew	ஏற்கெனவே உள்ள பாணிகளின் சொற்பொருள் குறிச்சொல் மாறாது. வேறு குறிச்சொல்லைத் தேர்வுசெய்யப் புதிய பாணியை உருவாக்கவும்.
 FormattingText.FontFamily	எழுத்துருக் குடும்பம்
 FormattingText.FontSizeWithUnits	அளவு (em, pt, px, %)
 FormattingText.GalleryHoverHint	முன்னோட்டத்துக்குச் சுட்டியை மேலே வைக்கவும் · செயல்படுத்தக் கிளிக் செய்யவும்
@@ -1319,9 +1319,9 @@ FormattingText.HighlightPink	இளஞ்சிவப்பு
 FormattingText.HighlightYellow	மஞ்சள்
 FormattingText.IDClass	{0}\n\nID: {1}\nவகுப்பு: {2}
 FormattingText.IncreaseValue	{0} மதிப்பைக் கூட்டு
-FormattingText.InlineFormattingCleared	செயலில் உள்ள வரைவில் நேரடி உள்வரி வடிவூட்டல் அழிக்கப்பட்டது.
-FormattingText.InlineFormattingCopied	உள்வரி வடிவூட்டல் நகலெடுக்கப்பட்டது. இலக்கு உரையைத் தேர்ந்தெடுத்து “நகலெடுத்த உள்வரி வடிவூட்டலைச் செயல்படுத்து” என்பதைத் தேர்வுசெய்யவும்.
-FormattingText.InlineFormattingUpdatedDraft	பகிர்ந்த வரைவில் உள்வரி வடிவூட்டல் புதுப்பிக்கப்பட்டது. “செயல்தவிர்” கிடைக்கிறது; திருத்திய பதிப்பில் சேர்க்கச் செயல்படுத்தவும்.
+FormattingText.InlineFormattingCleared	செயலில் உள்ள வரைவில் நேரடி வரியுள் வடிவூட்டல் அழிக்கப்பட்டது.
+FormattingText.InlineFormattingCopied	வரியுள் வடிவூட்டல் நகலெடுக்கப்பட்டது. இலக்கு உரையைத் தேர்ந்தெடுத்து “நகலெடுத்த வரியுள் வடிவூட்டலைச் செயல்படுத்து” என்பதைத் தேர்வுசெய்யவும்.
+FormattingText.InlineFormattingUpdatedDraft	பகிர்ந்த வரைவில் வரியுள் வடிவூட்டல் புதுப்பிக்கப்பட்டது. “செயல்தவிர்” கிடைக்கிறது; உறுதிசெய்ய வரைவைச் செயல்படுத்தவும்.
 FormattingText.InspectedElementSuffix	 · உறுப்பு {0}
 FormattingText.InvalidUnicodeCodePoint	XHTML சேமிக்கக்கூடிய யூனிகோட் குறியீட்டுப் புள்ளியை உள்ளிடவும்.
 FormattingText.InvisibleCharacter	[புலப்படாதது]
@@ -1353,13 +1353,13 @@ FormattingText.OcrSubstitutions	உள்ளபடியான OCR பதில�
 FormattingText.OptimizationAfter	பின்
 FormattingText.OptimizationApplied	பாணி உகந்ததாக்கல் செயல்படுத்தப்பட்டது. கோப்புகள்: {0}. “செயல்தவிர்” கிடைக்கிறது.
 FormattingText.OptimizationBefore	முன்
-FormattingText.OptimizationConservative	எச்சரிக்கையான துப்புரவு
+FormattingText.OptimizationConservative	எச்சரிக்கையான தூய்மையாக்கம்
 FormattingText.OptimizationConsolidate	உருவாக்கப்பட்ட வடிவூட்டலை ஒருங்கிணை
 FormattingText.OptimizationEntireEpub	முழு EPUB
-FormattingText.OptimizationExplanation	தேர்வுசெய்த எல்லையில், உருவாக்கப்பட்ட பாணிகளின் துப்புரவை முன்னோட்டமிடவும். ஆசிரியரின் பாணிகள், பொருண்மை, உரை ஆகியவை பாதுகாக்கப்படும். உறுதியற்றவை தவிர்க்கப்படும். மறுசீரமைப்பு முறை பெயரிட்ட பாணிகளை முன்மொழிந்து எப்போதும் ஒப்புதல் கேட்கும்.
+FormattingText.OptimizationExplanation	தேர்வுசெய்த எல்லையில், உருவாக்கப்பட்ட பாணிகளின் தூய்மையாக்கத்தை முன்னோட்டமிடவும். ஆசிரியரின் பாணிகள், சொற்பொருள், உரை ஆகியவை பாதுகாக்கப்படும். உறுதியற்றவை தவிர்க்கப்படும். மறுசீரமைப்பு முறை பெயரிட்ட பாணிகளை முன்மொழிந்து எப்போதும் ஒப்புதல் கேட்கும்.
 FormattingText.OptimizationMode	உகந்ததாக்கல் முறை
 FormattingText.OptimizationPreparing	பாணி உகந்ததாக்கல் முன்னோட்டம் தயாராகிறது…
-FormattingText.OptimizationPreviewExplanation	முன்மொழிந்த மூல மாற்றங்களைத் துல்லியமாகப் பார்க்கவும். “ரத்துசெய்” திருத்திய பதிப்பை மாற்றாது. “செயல்படுத்து” அனைத்தையும் ஒரே படியாகச் சேர்க்கும்; “செயல்தவிர்” முந்தைய நிலையை மீட்டெடுக்கும்.
+FormattingText.OptimizationPreviewExplanation	முன்மொழிந்த மூல மாற்றங்களைத் துல்லியமாகப் பார்க்கவும். “ரத்துசெய்” திருத்திய பதிப்பை மாற்றாது. “செயல்படுத்து” அனைத்தையும் ஒரே படியாக உறுதிசெய்யும்; “செயல்தவிர்” முந்தைய நிலையை மீட்டெடுக்கும்.
 FormattingText.OptimizationRefactor	மறுசீரமைப்புப் பரிந்துரைகள்
 FormattingText.OptimizationRefactorApproval	மீண்டும் வரும் பத்தித் தோரணியைத் தேர்ந்தெடுத்து அதன் புதிய பாணிப் பெயருக்கு ஒப்புதல் அளிக்கவும். அதன் பகிர்ந்த CSS-ஐயும் துல்லியமான XHTML மாற்றங்களையும் முன்னோட்டம் காட்டும். இறக்குமதி செய்த CSS அப்படியே இருக்கும். செயல்படுத்தினால் திரும்பப் பெறக்கூடிய ஒரே படி உருவாகும்.
 FormattingText.OptimizationScope	எல்லை
@@ -1476,7 +1476,7 @@ FormattingText.StyleRenamed	பாணி {0} என மறுபெயரிட�
 FormattingText.StyleReplaced	{1} பாணிக்குப் பதிலாக {2} பயன்படுத்தப்பட்டது. பதிலீடு செய்த சுட்டுகைகள்: {0}; “செயல்தவிர்” அவற்றை மீட்டெடுக்கும்.
 FormattingText.StyleReplacementAction	பதிலீடு செய்
 FormattingText.StyleReplacementDocument	தற்போதைய ஆவணம் ({0})
-FormattingText.StyleReplacementHelp	பொருந்தும் ஒவ்வோர் உறுப்பிலும் தேர்வுசெய்த பாணியின் வகுப்பு மட்டுமே மாறும். பிற வகுப்புகள், உள்வரிப் பாணிகள், உள்ளமை மீறல்கள் அப்படியே இருக்கும்; பதிலீட்டை “செயல்தவிர்” ஒரே படியில் திரும்பப் பெறும்.
+FormattingText.StyleReplacementHelp	பொருந்தும் ஒவ்வோர் உறுப்பிலும் தேர்வுசெய்த பாணியின் வகுப்பு மட்டுமே மாறும். பிற வகுப்புகள், வரியுள் பாணிகள், உள்ளமை மீறல்கள் அப்படியே இருக்கும்; பதிலீட்டை “செயல்தவிர்” ஒரே படியில் திரும்பப் பெறும்.
 FormattingText.StyleReplacementMatches	பொருந்தும் உறுப்புகள்
 FormattingText.StyleReplacementSkippedRow	மாற்றாதது: {0} · பத்தி {1} · <{2}> {3} (பதிலீட்டுப் பாணிக்கு வேறு குறிச்சொல் தேவை)
 FormattingText.StyleReplacementSource	பதிலீடு செய்ய வேண்டிய பாணி
@@ -1486,7 +1486,7 @@ FormattingText.StyleSeedOverrides	{0} (தற்போதைய பாணிய�
 FormattingText.StyleUpdateHelp	பகிர்ந்த பாணி {0} ({1}) புதுப்பிக்கப்படும். தேர்ந்தெடுத்த பத்திகள்: {2}. நூல் முழுவதும் இதைப் பயன்படுத்தும் உறுப்புகள்: {3}. குறியிட்ட உள்ளமைப் பண்புகள் மட்டுமே பாணியில் சேர்க்கப்படும்; கலப்புப் புலங்களுக்கு வெளிப்படையான மதிப்பு தேவை. தனித்த உள்ளமை மீறல்கள் அப்படியே இருக்கும். “ரத்துசெய்” நூலை மாற்றாது.
 FormattingText.StyleUsageContextChanged	பாணிப் பயன்பாடு திறந்திருந்தபோது நூல் மாறிவிட்டது; பாணிப் பயன்பாட்டை மீண்டும் திறக்கவும்.
 FormattingText.StyleUsageDescription	{0} பாணியைப் பயன்படுத்தும் பத்திகள்: {1}
-FormattingText.StyleUsageHelp	செயல்படுத்திய நூலில் ஒவ்வொரு பாணியின் வகுப்பும் உள்ள உறுப்புகள் அனைத்தையும் எண்ணுகிறது; உள்வரிப் பயன்பாடுகளும் பல வகுப்புகள் உள்ள உறுப்புகளும் இதில் அடங்கும். பாணி வகுப்பு இல்லாத பத்தி அதன் குறிச்சொல்லின் இயல்புநிலைப் பாணியைப் பயன்படுத்துகிறது.
+FormattingText.StyleUsageHelp	உறுதிசெய்த நூலில் ஒவ்வொரு பாணியின் வகுப்பும் உள்ள உறுப்புகள் அனைத்தையும் எண்ணுகிறது; வரியுள் பயன்பாடுகளும் பல வகுப்புகள் உள்ள உறுப்புகளும் இதில் அடங்கும். பாணி வகுப்பு இல்லாத பத்தி அதன் குறிச்சொல்லின் இயல்புநிலைப் பாணியைப் பயன்படுத்துகிறது.
 FormattingText.StyleUsageNone	இந்தப் பாணி நூலில் பயன்படுத்தப்படவில்லை.
 FormattingText.StyleUsageRow	{0} — பயன்பாடுகள்: {1}
 FormattingText.StyleUseOpened	{0} ஆவணத்தில் பத்தி {1}-இல் உள்ள பாணிப் பயன்பாடு திறக்கப்பட்டது.
@@ -1515,7 +1515,7 @@ FormattingText.UnicodeSearch	சின்னங்களைத் தேடு
 FormattingText.UnicodeSection	பிரிவுக் குறி
 FormattingText.UnicodeTrademark	வணிகமுத்திரைக் குறி
 FormattingText.UnusedStyleRow	{0} ({1})
-FormattingText.UnusedStylesHelp	நூலின் எந்த XHTML, உள்வரி SVG அல்லது உட்பொதித்த பாணித்தாளும் இந்தப் பயனர் பாணிகளைக் குறிப்பிடவில்லை. குறியிட்ட பாணிகள் மட்டுமே ஒரே படியில் அகற்றப்படும்; “செயல்தவிர்” அதைத் திரும்பப் பெறும்.
+FormattingText.UnusedStylesHelp	நூலின் எந்த XHTML, வரியுள் SVG அல்லது உட்பொதித்த பாணித்தாளும் இந்தப் பயனர் பாணிகளைக் குறிப்பிடவில்லை. குறியிட்ட பாணிகள் மட்டுமே ஒரே படியில் அகற்றப்படும்; “செயல்தவிர்” அதைத் திரும்பப் பெறும்.
 FormattingText.UnusedStylesRemoved	அகற்றிய பயன்படாத பாணிகள்: {0}; “செயல்தவிர்” அவற்றை மீட்டெடுக்கும்.
 FormattingText.UnusedStylesUncertain	{0} கோப்பில் உள்ள சுட்டுகைகளைப் படிக்க முடியவில்லை; அவை இந்தப் பாணிகளை இன்னும் பயன்படுத்தக்கூடும். நீங்கள் குறியிடும் வரை இவை அப்படியே இருக்கும்.
 FormattingText.UpdateEveryParagraphUsingThisStyleExportUsesA	இந்தப் பாணியைப் பயன்படுத்தும் ஒவ்வொரு பத்தியையும் புதுப்பிக்கவும். ஏற்றுமதியில் மீண்டும் பயன்படுத்தக்கூடிய CSS வகுப்பு பயன்படும்.
@@ -1607,7 +1607,7 @@ FormattingText.TheStyleLibraryCannotBeRead	பாணி நூலகத்தை
 FormattingText.TheStyleLibraryMustUseADifferentPath	பாணி நூலகத்தின் பாதை அசல், திருத்திய பதிப்பு, PDF, திட்டப்பணி ஆகிய உள்ளீட்டுக் கோப்புகளின் பாதையிலிருந்து வேறுபட்டிருக்க வேண்டும்.
 FormattingText.UnsupportedStyleLibraryVersion	இந்த BookProof பாணி நூலகத்தின் பதிப்பு 1-ஐப் படிக்கும்; பதிப்பு {0}-ஐப் படிக்காது.
 FormattingText.NoLocalStyleChangesToPromote	தேர்வில் பாணிக்குச் சேர்ப்பதற்கான, உருவாக்கப்பட்ட உள்ளமைப் பாணி மாற்றங்கள் இல்லை. முதலில் உள்ளமை வடிவூட்டலைச் செயல்படுத்தவும்.
-FormattingText.StyleUpdateCascadeConflict	வலுவான ஆசிரியர் விதி ஒன்று பொருந்துவதால், {1} ஆவணத்தில் {0} பண்பைப் பெயரிட்ட பாணியால் தீர்மானிக்க முடியாது. மாற்றங்கள் எதுவும் செயல்படுத்தப்படவில்லை.
+FormattingText.StyleUpdateCascadeConflict	வலுவான ஆசிரியர் விதி ஒன்று பொருந்துவதால், {1} ஆவணத்தில் {0} பண்பைப் பெயரிட்ட பாணியால் தீர்மானிக்க முடியாது. மாற்றங்கள் எதுவும் உறுதிசெய்யப்படவில்லை.
 FormattingText.StyleUpdateChooseOfferedProperties	உள்ளமை வடிவூட்டல் முன்னோட்டம் வழங்கும் பண்புகளை மட்டும் தேர்வுசெய்யவும்.
 FormattingText.StyleUpdateRequiresMatchingParagraphs	இலக்குப் பெயரிட்ட பாணியைப் புதுப்பிக்கும் முன், அதையே பயன்படுத்தும் பத்திகளை மட்டும் தேர்ந்தெடுக்கவும்.
 FormattingText.BookClassStylesCannotBeRenamed	{0} நூலின் சொந்தப் பாணித்தாள்களில் உள்ள வகுப்பு; பதிலாக வகுப்பை மூலத்தில் மறுபெயரிடவும்.
@@ -1639,7 +1639,7 @@ FormattingText.RibbonLigatures	கூட்டெழுத்துகள்
 FormattingText.RibbonQuotes	மேற்கோள்குறிகள்
 FormattingText.RibbonTransliterate	எழுத்துப்பெயர்
 FormattingText.RibbonUnicodeNormalization	யூனிகோட் இயல்பாக்கம்
-FormattingText.RibbonWhitespaceCleanup	வெற்றிடத் துப்புரவு
+FormattingText.RibbonWhitespaceCleanup	வெற்றிடத் தூய்மையாக்கம்
 FormattingText.CssDeclarationApplied	செயல்படுத்தியது: {0} {{ {1} }} · {2}:{3}
 FormattingText.CssDeclarationOverridden	மீறப்பட்டது: {0} {{ {1} }} · {2}:{3}
 FormattingText.CssPropertyAccessibleName	{0}, கணக்கிட்டது {1}, குறிப்பிட்டது {2} {3}
@@ -1710,7 +1710,7 @@ NavigationText.FindSkippedSuffix	 · தவிர்த்த வளங்கள
 NavigationText.FindUnmappedSuffix	 · கோப்பு அல்லது உருவாக்கப்பட்ட உரையின் எல்லையைக் கடக்கும் அல்லது நம்பகமான மூல வரம்பு இல்லாத பொருத்தங்கள்: {0}
 NavigationText.FindUnreadableSuffix	 · படிக்க முடியாத வளங்கள்: {0}
 NavigationText.IgnoreCase	பேரெழுத்து/சிற்றெழுத்து பாராதே
-NavigationText.LiteralMatching	உள்ளபடி
+NavigationText.LiteralMatching	உள்ளபடியான
 NavigationText.MatchCase	பேரெழுத்து/சிற்றெழுத்தைப் பொருத்து
 NavigationText.NextResult	அடுத்த முடிவு
 NavigationText.PreviewReplace	பதிலீட்டை முன்னோட்டமிடு
@@ -1719,7 +1719,7 @@ NavigationText.PreviousResult	முந்தைய முடிவு
 NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	“மூலக் குறியீடு” குறிச்சொற்கள், பண்புக்கூறுகள், மூலத்தின் துல்லியமான எழுத்துக்குறிகள் ஆகியவற்றில் தேடும். “காட்சி உரை” மெய்ப்புக்குக் காணப்படும் உரையில் தேடும்; மறைந்த உரை, குறிச்சொற்கள், ஸ்கிரிப்ட்கள், பக்க/சுட்டுகை லேபிள்கள் சேராது. மூலத்துக்குச் செல்லும்போது இடையில் உள்ள மார்க்அப்பும் சேரலாம்.
 NavigationText.RegularExpressionDotNet	ரெகுலர் எக்ஸ்பிரஷன் (.NET)
 NavigationText.Replace	பதிலீடு செய்…
-NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	பதிலீடு உள்ளபடியே எழுதப்படும் உரை. ரெகுலர் எக்ஸ்பிரஷனின் பிடிப்பு/சூழல் பதிலீடுகளுக்கு ஆதரவு இல்லை. காட்சி உரையில் பதிலீடு உள்வரிக் கட்டமைப்பைப் பாதுகாத்து, செருகும் உரையின் சிறப்புக் குறிகளை மாற்றி எழுதும்; மூலக் குறியீடு செல்லத்தக்க XHTML ஆகவே இருக்க வேண்டும்.
+NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	பதிலீடு உள்ளபடியான உரை. ரெகுலர் எக்ஸ்பிரஷனின் பிடிப்பு/சூழல் பதிலீடுகளுக்கு ஆதரவு இல்லை. காட்சி உரையில் பதிலீடு வரியுள் கட்டமைப்பைப் பாதுகாத்து, செருகும் உரையின் சிறப்புக் குறிகளை மாற்றி எழுதும்; மூலக் குறியீடு செல்லத்தக்க XHTML ஆகவே இருக்க வேண்டும்.
 NavigationText.ReplacementTools	பதிலீட்டுக் கருவிகள்
 NavigationText.RevisionSource	திருத்திய பதிப்பின் மூலம்
 NavigationText.SearchActions	செயல்கள்
@@ -1750,7 +1750,7 @@ NavigationText.CollapseContentsEntry	{0} உள்ளீட்டைச் ச�
 NavigationText.RevealCurrentContents	தற்போதைய அத்தியாயத்தைக் காட்டு
 NavigationText.GoToContentsEntry	அத்தியாயம் அல்லது பிரிவுக்குச் செல்
 NavigationText.EditableRevision	திருத்தக்கூடிய திருத்திய பதிப்பு
-NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · செயல்படுத்திய பைட்டுகள்: {4:N0}
+NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · உறுதிசெய்த பைட்டுகள்: {4:N0}
 NavigationText.FilterContents	பொருளடக்கத்தை வடிகட்டு
 NavigationText.FontResources	எழுத்துருக்கள்
 NavigationText.GoToNoteReference	சுட்டுகைக்குச் செல்
@@ -1782,16 +1782,16 @@ NavigationText.SourceLine2	{0} · {1} · {2} · மூல வரி {3} · {4}
 NavigationText.SourceLine3	{0}\n{1} · மூல வரி {2}
 NavigationText.StyleResources	பாணிகள்
 NavigationText.TextResources	உரை
-NavigationText.FindChangeExcerptRepresentation	செயல்படுத்திய மாற்றத்தின் உரைப்பகுதி
+NavigationText.FindChangeExcerptRepresentation	உறுதிசெய்த மாற்றத்தின் உரைப்பகுதி
 NavigationText.FindChangesNeedComparison	மாற்றங்கள் · முதலில் ஒப்பிட அசலையும் திருத்திய பதிப்பையும் திறக்கவும்.
-NavigationText.FindChangesStatus	மாற்றங்கள் · வடிகட்டி: {0} · முடிவுகள்: {1} · செயல்படுத்திய ஒப்பீட்டின் உரைப்பகுதிகள்
+NavigationText.FindChangesStatus	மாற்றங்கள் · வடிகட்டி: {0} · முடிவுகள்: {1} · உறுதிசெய்த ஒப்பீட்டின் உரைப்பகுதிகள்
 NavigationText.FindCurrentDocumentTarget	தற்போதைய ஆவணம் · {0} · {1}
 NavigationText.FindEnterTextStatus	{0} · உரையை உள்ளிடவும். தேடல்: {1} · {2}
 NavigationText.FindRawRepresentation	மூலக் குறியீடு
 NavigationText.FindRenderedRepresentation	மெய்ப்புக்கான காட்சி உரை
 NavigationText.RevisionEpubTarget	திருத்திய பதிப்பின் EPUB
 NavigationText.SearchResultsChangedRunFindAgain	தேடல் முடிவுகள் மாறிவிட்டன; மீண்டும் தேடவும்.
-NavigationText.SearchingLocalProcessing	தேடுகிறது… · இந்தக் கணினியிலேயே செயலாக்கம்
+NavigationText.SearchingLocalProcessing	தேடப்படுகிறது… · சாதனத்திலேயே செயலாக்கம்
 NavigationText.RenderedTextMatchSource	{0} · {1} · காட்சி உரைப் பொருத்தம் · {2} · மூலம் {3}:{4}
 NavigationText.SourceMatch	{0} · {1} · மூலப் பொருத்தம் {2}:{3}
 NavigationText.TheBookChangedSinceRenderedSearchRunFindAgain	காட்சி உரையில் தேடிய பின் நூல் மாறிவிட்டது. மீண்டும் தேடவும்.
@@ -1807,7 +1807,7 @@ NavigationText.SearchEverywhereHint	Enter தேர்ந்தெடுத்�
 NavigationText.SearchEverywhereNoResults	பொருந்தும் முடிவுகள் இல்லை
 NavigationText.SearchEverywherePrompt	உரை, கட்டளைகள், தலைப்புகள், கோப்புகள், மாற்றங்களைத் தேடு…
 NavigationText.SearchEverywhereResults	தேடல் முடிவுகள்
-NavigationText.SearchEverywhereSearching	தேடுகிறது…
+NavigationText.SearchEverywhereSearching	தேடப்படுகிறது…
 NavigationText.AmbiguousOriginalPrintedPage	ஒன்றுக்கு மேற்பட்ட அசல் EPUB குறிகள் இந்த உண்மையான பக்கத்தைச் சுட்டுகின்றன; மூல இடம் ஒன்றைத் திட்டவட்டமாகக் கூற முடியாது.
 NavigationText.BookSourcePositionDetail	{0} மூலம்: {1}. {2}
 NavigationText.CanonicalReferencePosition	சுட்டு. {0}
@@ -2045,7 +2045,7 @@ PreparationText.HeuristicEvidenceRepeatedItalicMarkers	நூலில் {0} �
 PreparationText.HeuristicEvidenceSceneMarker	பத்தியில் காட்சி முறிவுக் குறி {0} மட்டுமே உள்ளது.
 PreparationText.HeuristicEvidenceShortLine	முதல் தொகுதி இடைநிலைத் தொகுதி நீளத்தில் {0:P0} அளவை மட்டுமே எட்டுகிறது; இது வரி இணைப்புக் காரணியான {1:P0}-ஐ விடக் குறைவு.
 PreparationText.HeuristicEvidenceSingleIndent	இந்தப் பத்தி மட்டுமே {0} அளவு உள்தள்ளப்பட்டுள்ளது; இது வேண்டுமென்றே செய்த சீரமைப்பாக இருக்கலாம்.
-PreparationText.HeuristicEvidenceSingleItalicMarkers	இந்தச் சொற்றொடர் மட்டுமே {0} கொண்டு குறிக்கப்பட்டுள்ளது; அது உரையின் எழுத்துக்குறியாகவே இருக்கலாம்.
+PreparationText.HeuristicEvidenceSingleItalicMarkers	இந்தச் சொற்றொடர் மட்டுமே {0} கொண்டு குறிக்கப்பட்டுள்ளது; அது உள்ளபடியான எழுத்துக்குறியாக இருக்கலாம்.
 PreparationText.HeuristicEvidenceSkipAcrossDocuments	இதற்கு மேலுள்ள தலைப்பு வேறொரு ஆவணத்தில் உள்ளது; அந்த ஆவணம் தனியாக எண்ணிடப்பட்டிருக்கலாம்.
 PreparationText.HeuristicEvidenceSkippedHeadingLevel	நிலை {0} தலைப்பு நிலை {1} தலைப்பின் கீழ் வந்து ஒரு நிலையைத் தாண்டுகிறது.
 PreparationText.HeuristicEvidenceSoftSceneBreak	உரைகளுக்கு இடையிலான ஒற்றைக் காலிப் பத்தி காட்சி முறிவைக் குறிக்கலாம்.
@@ -2088,10 +2088,10 @@ PreparationText.TransformRuleNeedsPattern	விதி “{0}”-இல் க�
 PreparationText.TransformRuleReplacementNotText	விதி “{0}”-இன் பதிலீட்டில் XHTML உரையில் இடம்பெற முடியாத எழுத்துக்குறி உள்ளது.
 PreparationText.TransformRuleResourceNotContent	விதி “{0}”-இன் பட்டியலில் {1} உள்ளது; அது இவ்விதி மாற்றக்கூடிய XHTML உள்ளடக்க ஆவணங்களில் ஒன்று அல்ல.
 PreparationText.TransformRuleScopeNotValid	விதி “{0}” எல்லா உள்ளடக்க ஆவணங்களுக்கும் பொருந்த வேண்டும் அல்லது வெவ்வேறு வளப் பாதைகளைப் பட்டியலிட வேண்டும்.
-PreparationText.TransformRuleSplitsCharacter	விதி “{0}” {1}-இல் ஒரு Unicode எழுத்துக்குறியைப் பிளந்துவிடும். தோரணி முழு எழுத்துக்குறிகளுடன் பொருந்துமாறு செய்யவும்.
+PreparationText.TransformRuleSplitsCharacter	விதி “{0}” {1}-இல் ஒரு யூனிகோட் எழுத்துக்குறியைப் பிளந்துவிடும். தோரணி முழு எழுத்துக்குறிகளுடன் பொருந்துமாறு செய்யவும்.
 PreparationText.TransformRuleTextTooLong	விதி “{0}”-இன் தோரணி, பதிலீடு ஒவ்வொன்றிலும் அதிகபட்சம் {1} எழுத்துக்குறிகள் இருக்கலாம்.
 PreparationText.TransformRuleTimedOut	விதி “{0}” {1}-இல் அதிக நேரம் எடுத்ததால் நிறுத்தப்பட்டது. அதன் ரெகுலர் எக்ஸ்பிரஷனை எளிமையாக்கவும்.
-PreparationText.TransformRuleTooManyMatches	விதி “{0}”-இன் பொருத்தங்கள் {1}-ஐ விட அதிகம். அதன் தோரணியை அல்லது வரம்பைக் குறுக்கவும்.
+PreparationText.TransformRuleTooManyMatches	விதி “{0}”-இன் பொருத்தங்கள் {1}-ஐ விட அதிகம். அதன் தோரணியை அல்லது எல்லையைக் குறுக்கவும்.
 PreparationText.TransformRuleUnsupportedSubstitution	விதி “{0}”-இன் பதிலீடு “{1}”-ஐப் பயன்படுத்துகிறது; அதை நிரப்ப முடியாது. தோரணியின் குழுவுக்கு $1 அல்லது ${{name}}, முழுப் பொருத்தத்துக்கு $0, டாலர் குறிக்கு $$ பயன்படுத்தவும்.
 PreparationText.UnsupportedAutomationPlanVersion	தானியக்கத் திட்டக் கோப்பின் பதிப்பு {0}; இந்தச் செயலியால் அதைப் படிக்க முடியாது.
 PreparationText.UnsupportedTransformRuleKind	BookProof-இன் இந்தப் பதிப்பு “{0}” மாற்ற விதிகளை ஆதரிக்கவில்லை.
@@ -2673,7 +2673,7 @@ PrintSetupText.PrintSettingInheritedDevice	வெளியீட்டுச் 
 PrintSetupText.PrintSettingInputProfile	உள்ளீட்டுச் சாதனச் சுயவிவரம்
 PrintSetupText.PrintSettingInputProfileHelp	மூலத்தில் சாதனத்தைச் சார்ந்த அலகுகள் எவ்வாறு பொருள்கொள்ளப்படும் என்பது.
 PrintSetupText.PrintSettingItalicize	சாய்வுத் தோரணிகளை அடையாளங்காண்
-PrintSetupText.PrintSettingKeepLigatures	Unicode கூட்டெழுத்துகளை அப்படியே வை
+PrintSetupText.PrintSettingKeepLigatures	யூனிகோட் கூட்டெழுத்துகளை அப்படியே வை
 PrintSetupText.PrintSettingKeepNext	தலைப்புகளை அடுத்த பத்தியுடன் வை
 PrintSetupText.PrintSettingKeepTogether	பத்திகளை ஒன்றாக வை
 PrintSetupText.PrintSettingLeading	வரி இடைவெளி
@@ -2762,7 +2762,7 @@ PrintSetupText.PrintSettingSize	அடிப்படை அளவு
 PrintSetupText.PrintSettingSizeMap	எழுத்துரு அளவு வரிசை
 PrintSetupText.PrintSettingSizeMapHelp	தருக்க எழுத்துருப் படிகளுக்குப் பொருத்தப்படும் அளவுகள்.
 PrintSetupText.PrintSettingSkipNumber	எண்ணிடாத தொடக்கப் பக்கங்கள்
-PrintSetupText.PrintSettingSourceCss	மூலத்தின் உள்வரிப் பாணிகளைத் தக்கவை
+PrintSetupText.PrintSettingSourceCss	மூலத்தின் வரியுள் பாணிகளைத் தக்கவை
 PrintSetupText.PrintSettingSourcePageRule	@page விதி
 PrintSetupText.PrintSettingSourceParagraphRule	p-க்கான விதி
 PrintSetupText.PrintSettingSourceStyleRule	html அல்லது body-க்கான விதி
@@ -2918,7 +2918,7 @@ PrintText.PrintBookFontRightsUnknown	நூலின் “{0}” எழுத�
 PrintText.PrintContentsEntryLeadsNowhere	“{0}” பொருளடக்க உள்ளீடு அச்சிட்ட நூலில் எந்த இடத்துக்கும் செல்லவில்லை; அதற்குப் பக்க எண் இல்லை.
 PrintText.PrintContentsFilterNotValid	“{0}” பொருளடக்க வடிகட்டி பயன்படுத்தக்கூடிய ரெகுலர் எக்ஸ்பிரஷன் அல்ல; எந்த உள்ளீடும் விலக்கப்படவில்லை.
 PrintText.PrintContentsPageLabelsUnsettled	அச்சிட்ட பொருளடக்கத்தின் பக்க லேபிள்கள் நிலைபெறவில்லை: சில உள்ளீடுகள் குறிப்பிடும் பக்கங்கள் அவை செல்லும் பக்கங்களிலிருந்து வேறுபடலாம்.
-PrintText.PrintEncodingKeptUnicode	{0} ஏற்கெனவே Unicode உரை; {1} உள்ளீட்டுக் குறியாக்கம் அதற்குச் செயல்படுத்தப்படாது.
+PrintText.PrintEncodingKeptUnicode	{0} ஏற்கெனவே யூனிகோட் உரை; {1} உள்ளீட்டுக் குறியாக்கம் அதற்குச் செயல்படுத்தப்படாது.
 PrintText.PrintEncodingNotDecodable	{0} கோப்பை {1} ஆகப் படிக்க முடியாது; அது தானே அறிவிக்கும் குறியாக்கத்தில் அச்சிடப்படும்.
 PrintText.PrintFontEmbeddingNotAdjustable	சுயவிவரம் எழுத்துரு உட்பொதிப்பை அல்லது துணைத்தொகுப்பாக்கத்தை முடக்குகிறது. இருப்பினும் PDF தான் பயன்படுத்தும் எழுத்துருக்களின் துணைத்தொகுப்புகளை உட்பொதிக்கும்.
 PrintText.PrintFontSizeScaleNotValid	எழுத்துரு அளவு வரிசை புள்ளிகளில், சிறியதிலிருந்து தொடங்கி அளவுகளைப் பட்டியலிட வேண்டும்; தேவையான அளவுகள்: {0}. இயல்புநிலை வரிசை பயன்படுத்தப்படுகிறது.
@@ -2941,7 +2941,7 @@ PrintText.PrintNoteTargetDuplicated	{1}-இல் உள்ள “{0}” கு�
 PrintText.PrintOutputLanguageNotValid	சுயவிவரத்தின் வெளியீட்டு மொழி “sr-Latn” போன்ற மொழிக் குறிச்சொல் அல்ல. நூலின் மொழி பயன்படுத்தப்படுகிறது.
 PrintText.PrintParagraphSpacingModesConflict	சுயவிவரத்தில் “பத்தி இடைவெளி இல்லை”, “பத்திகளுக்கு இடையே வெற்று வரி” ஆகிய இரண்டும் ஆன் நிலையில் உள்ளன. அவை ஒன்றையொன்று விலக்குவதால் இரண்டும் செயல்படாது.
 PrintText.PrintPdfSettingNotApplied	“{0}” அமைப்பைச் சுயவிவரம் குறிப்பிடும்படி அச்சு செயல்படுத்தாது: இந்தப் பதிப்பால் அதைச் செய்ய முடியாது.
-PrintText.PrintPreparationCssRuleNeedsInlineStyles	அச்சுச் சுயவிவரத்தின் CSS விதிகளுக்கு உள்வரிப் பாணிகளைத் தக்கவைப்பது அவசியம்.
+PrintText.PrintPreparationCssRuleNeedsInlineStyles	அச்சுச் சுயவிவரத்தின் CSS விதிகளுக்கு வரியுள் பாணிகளைத் தக்கவைப்பது அவசியம்.
 PrintText.PrintPreparationDocumentUnreadable	ஊக முறைகளால் {0}-ஐப் படிக்க முடியவில்லை; அது எழுதியபடியே அச்சிடப்படும்.
 PrintText.PrintPreparationIndentsKept	தட்டச்சிட்ட உள்தள்ளல்களுக்கான CSS உள்தள்ளலை அமைக்க முடியாததால் அவை அச்சில் எழுதியபடியே இருக்கும்: {0}
 PrintText.PrintPreparationLeftForReview	மேற்பார்வையின்றி அச்சில் செயல்படுத்தும் அளவுக்கு உறுதியற்ற ஊக முன்மொழிவுகள்: {0}. அவற்றை “ஊகச் செயலாக்கம்” மூலம் மதிப்பாய்வு செய்யவும்.
@@ -2997,7 +2997,7 @@ ProjectsErrors.OpenABookFirst	முதலில் ஒரு நூலைத்
 ProjectsErrors.OpenARevisionEPUBFirst	முதலில் திருத்திய பதிப்பின் EPUB-ஐத் திறக்கவும்.
 ProjectsErrors.OpenARevisionFirst	முதலில் ஒரு திருத்திய பதிப்பைத் திறக்கவும்.
 ProjectsErrors.OptimizationTargetChanged	திருத்திய பதிப்பு, வரைவுகள் அல்லது சுயவிவரம் மாறிவிட்டது. மேம்படுத்தலை மீண்டும் முன்னோட்டமிடவும்.
-ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	திட்டப்பணியின் ஒப்பீட்டு வரம்பு ஆதரிக்கப்படவில்லை. திட்டப்பணி திறக்கப்படவில்லை, மாற்றப்படவும் இல்லை.
+ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	திட்டப்பணியின் ஒப்பீட்டு எல்லை ஆதரிக்கப்படவில்லை. திட்டப்பணி திறக்கப்படவில்லை, மாற்றப்படவும் இல்லை.
 ProjectsErrors.ProjectContainsADuplicateArchiveEntry	திட்டப்பணியில் நகலான காப்பக உள்ளீடு உள்ளது: {0}
 ProjectsErrors.ProjectContainsANoncanonicalArchivePath	திட்டப்பணியில் முறையான வடிவில் இல்லாத காப்பகப் பாதை உள்ளது: {0}
 ProjectsErrors.ProjectExceedsTheDecompressedSizeLimit	திட்டப்பணி விரித்த அளவுக்கான வரம்பை மீறுகிறது.
@@ -3027,7 +3027,7 @@ ProofingText.BuiltInOcrProvider	உள்ளமைந்த OCR கண்டற�
 ProofingText.GrammarProofingUnavailable	{0} மொழிக்கான இலக்கண வழங்குநர் கிடைக்கவில்லை.
 ProofingText.MixedScriptSuggestionsHelp	அறிமுகமில்லாத பெயர்களையோ சொற்களையோ திருத்தும் முன் ஒவ்வொரு பரிந்துரையையும் சூழலில் மதிப்பாய்வு செய்யவும்.
 ProofingText.NoMixedScriptsFound	கலப்பு எழுத்துமுறைச் சொற்கள் எதுவும் கிடைக்கவில்லை.
-ProofingText.NoOcrFindings	இந்த வரம்பில் சாத்தியமான OCR பிழைகள் எதுவும் கிடைக்கவில்லை.
+ProofingText.NoOcrFindings	இந்த எல்லையில் சாத்தியமான OCR பிழைகள் எதுவும் கிடைக்கவில்லை.
 ProofingText.NoProofingIgnoreRules	சேமித்த அல்லது தற்காலிக மெய்ப்புப் புறக்கணிப்புகள் எதுவுமில்லை.
 ProofingText.OcrEvidenceAt	{0} · {1} · {2} · {3}
 ProofingText.OcrFindingsAreCandidates	சாத்தியமான இந்த OCR பிழைகளை அவற்றின் மூலச் சூழலில் மதிப்பாய்வு செய்யவும்.
@@ -3036,7 +3036,7 @@ ProofingText.PossibleOcrLineWrap	சாத்தியமான OCR வரி �
 ProofingText.PossibleOcrLookalike	சாத்தியமான கலப்பு எழுத்துமுறை ஒத்த எழுத்து
 ProofingText.PossibleOcrRepetition	சாத்தியமான இரட்டித்த உரை
 ProofingText.ProofingChecksInRun	மெய்ப்பு ஓட்டத்தில் இடம்பெறும் சோதனைகள்
-ProofingText.ProofingDefaultScope	இயல்புநிலைச் சோதனை வரம்பு
+ProofingText.ProofingDefaultScope	இயல்புநிலைச் சோதனை எல்லை
 ProofingText.ProofingDictionaryDuplicate	தேர்ந்தெடுத்த மொழிக்கு அந்தச் சொல் ஏற்கெனவே இந்த அகராதியில் உள்ளது.
 ProofingText.ProofingDictionaryExportCount	ஏற்றுமதி செய்ய வேண்டிய உள்ளீடுகள்: {0}.
 ProofingText.ProofingDictionaryExportEmpty	இந்த அகராதியில் ஏற்றுமதி செய்ய உள்ளீடுகள் எதுவுமில்லை.
@@ -3044,7 +3044,7 @@ ProofingText.ProofingDictionaryImportDuplicates	கோப்பில் உள�
 ProofingText.ProofingDictionaryImportSummary	மொழி {0} · {1} · உள்ளீடுகள்: {2}
 ProofingText.ProofingDictionaryNew	புதிய உள்ளீடு
 ProofingText.ProofingDictionaryRemove	உள்ளீட்டை அகற்று
-ProofingText.ProofingDictionaryScope	அகராதியின் வரம்பு
+ProofingText.ProofingDictionaryScope	அகராதியின் எல்லை
 ProofingText.ProofingDictionaryTerm	சொல்
 ProofingText.ProofingDictionaryUpdate	உள்ளீட்டைச் சேமி
 ProofingText.ProofingIgnoreListHelp	புறக்கணிப்பின் மூலத்தைக் கண்டுபிடிக்க அல்லது அதை அகற்ற, அதைத் தேர்ந்தெடுக்கவும்.
@@ -3059,7 +3059,7 @@ ProofingText.ProofingReplaceConfirmation	{0} · {1}\n{2} → {3}
 ProofingText.ProofingRulesAllLanguages	எல்லா மொழிகளும்
 ProofingText.ProofingRulesHelp	இந்தத் திட்டப்பணியில் எல்லா மொழிகளுக்கும் அல்லது குறிப்பிட்ட மொழிக்கும் எந்தக் கண்டறிதல் விதிகள் இயங்க வேண்டும் எனத் தேர்வுசெய்யவும்.
 ProofingText.ProofingRunCount	சாத்தியமான கண்டறிவுகள்: {0}.
-ProofingText.ProofingRunning	தேர்ந்தெடுத்த வரம்பு சோதிக்கப்படுகிறது
+ProofingText.ProofingRunning	தேர்ந்தெடுத்த எல்லை சோதிக்கப்படுகிறது
 ProofingText.ProofingSettingsProjectScope	இந்த விருப்பத்தேர்வுகள் திட்டப்பணியுடன் சேமிக்கப்படும்.
 ProofingText.RemoveAllProofingIgnores	எல்லாப் புறக்கணிப்புகளையும் அகற்று
 ProofingText.RemoveProofingIgnore	தேர்ந்தெடுத்த புறக்கணிப்பை அகற்று
@@ -3072,7 +3072,7 @@ ProofingText.RepeatedTextNone	இரட்டித்த உரைக் கண
 ProofingText.RibbonAutocorrectOptions	தானியங்குத் திருத்த விருப்பங்கள்
 ProofingText.RibbonAutocorrectReplacementLists	தானியங்குத் திருத்தப் பதிலீட்டுப் பட்டியல்கள்
 ProofingText.RibbonCheck	சோதி
-ProofingText.RibbonCleanUpLigaturesInScope	வரம்பில் உள்ள கூட்டெழுத்துகளைச் சீராக்கு
+ProofingText.RibbonCleanUpLigaturesInScope	எல்லையில் உள்ள கூட்டெழுத்துகளைத் தூய்மையாக்கு
 ProofingText.RibbonGrammar	இலக்கணம்
 ProofingText.RibbonManageDictionaries	அகராதிகளை நிர்வகி
 ProofingText.RibbonManageIgnoreList	புறக்கணிப்புப் பட்டியலை நிர்வகி
@@ -3198,7 +3198,7 @@ PublishingText.PublicationPanelState	{0} · {1} · அத்தியாயங�
 PublishingText.PublicationReadinessShown	வெளியீட்டுத் தயார்நிலை: {0}
 PublishingText.RibbonPublication	வெளியீடு
 PublishingText.RibbonPublishing	வெளியீடு
-PublishingText.RibbonPreflight	முன்சோதனை
+PublishingText.RibbonPreflight	அச்சு முன்சோதனை
 PublishingText.EpubCheck	EPUBCheck
 PublishingText.RibbonPrintAndPdf	அச்சு / PDF
 PublishingText.RibbonExportGroup	ஏற்றுமதி செய்
@@ -3571,7 +3571,7 @@ ReferenceUiText.ReferenceQuotationNoLocator	தேர்வுசெய்த �
 ReferenceUiText.ReferenceQuotationCopied	{0} நகலெடுக்கப்பட்டது
 ReferenceUiText.ReferenceExportDone	EPUB நகல் ஏற்றுமதி செய்யப்பட்டது. {1} முறைமையின் சுட்டுகைக் குறிகள்: {0}, அவற்றில் பக்கப் பட்டியலில் உள்ளவை: {2}. திட்டப்பணியும் அதன் திருத்திய பதிப்பும் மாறவில்லை.
 ReferenceUiText.ReferenceExportCarried	நூலில் ஏற்கெனவே இருந்ததால் தக்கவைக்கப்பட்டு, மீண்டும் எழுதப்படாத குறிகள்: {0}.
-ReferenceUiText.ReferenceExportLeftOut	உரையில் இடம் இல்லாததால் விடப்பட்ட இடக்குறிப்புகள்: {0}; பக்கப் பொருள் இல்லாத, மீண்டும் வரும் அல்லது உறுதியற்ற லேபிள்கள்: {1}; தம் உறுப்பின் தொடக்கத்தில் உள்ள குறிகள்: {2}.
+ReferenceUiText.ReferenceExportLeftOut	உரையில் இடம் இல்லாததால் விடப்பட்ட இடக்குறிப்புகள்: {0}; பக்கச் சொற்பொருள் இல்லாத, மீண்டும் வரும் அல்லது உறுதியற்ற லேபிள்கள்: {1}; தம் உறுப்பின் தொடக்கத்தில் உள்ள குறிகள்: {2}.
 ReferenceUiText.ReferenceExportExistingPagination	நூலில் ஏற்கெனவே பக்கப் பட்டியல் அல்லது பக்கக் குறிகள் உள்ளன, அவை தக்கவைக்கப்பட்டன; சுட்டுகைகள் படிக்கத்தக்க குறிகளாக மட்டுமே உள்ளன.
 ReferenceUiText.ReferenceExportCanonical	{0} ஒரு பதிப்பின் பக்க எண்ணிடல் அல்ல, படைப்புக்கே உரிய நிலையான முறைமை; எனவே பக்கப் பட்டியல் எழுதப்படவில்லை.
 ReferenceUiText.ReferenceExportNoNavigation	நூலில் வழிசெலுத்தல் ஆவணம் இல்லை; எனவே பக்கப் பட்டியல் எழுதப்படவில்லை.
@@ -3720,8 +3720,8 @@ ReferencesErrors.SelectExistingCitationText	குறிச்சொல்லை
 ReferencesErrors.SelectQuotationText	குறிச்சொல்லைப் பிரிக்காமல், வாசிப்பு வரிசையில் உள்ள திருத்திய பதிப்பின் ஆவணத்தில் மேற்கோள் காட்ட வேண்டிய உரையைத் தேர்ந்தெடுக்கவும்.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	திட்டப்பணியின் சுட்டுகை முறைமைகள் வடிவப் பதிப்பு {0}-ஐப் பயன்படுத்துகின்றன; இந்த BookProof பதிப்பு {1}-ஐப் படிக்கிறது. புதிய BookProof-இல் திட்டப்பணியைத் திறக்கவும்.
 ReferencesErrors.ReferenceParallelSameWork	இணைத் தொடர்பு இரண்டு வெவ்வேறு படைப்புகளின் உரைப்பகுதிகளை இணைக்கிறது. ஒரே படைப்பின் இரண்டு முறைமைகளுக்கு, அதற்குப் பதிலாக ஒப்புமையை உறுதிசெய்யவும்.
-ReviewEngineErrors.ReviewBatchIsStale	ஒப்புதல் அளித்த மதிப்பாய்வுத் தொகுதி மாறியுள்ளது. அதன் தற்போதைய வரம்பை மீண்டும் முன்னோட்டமிடவும்.
-ReviewEngineErrors.ReviewBatchNeedsFile	இந்த மதிப்பாய்வுத் தொகுதிக்கு ஒரு மூலக் கோப்பைத் தேர்ந்தெடுக்கவும்.
+ReviewEngineErrors.ReviewBatchIsStale	ஒப்புதல் அளித்த மதிப்பாய்வுத் தொகுப்பு மாறியுள்ளது. அதன் தற்போதைய எல்லையை மீண்டும் முன்னோட்டமிடவும்.
+ReviewEngineErrors.ReviewBatchNeedsFile	இந்த மதிப்பாய்வுத் தொகுப்புக்கு ஒரு மூலக் கோப்பைத் தேர்ந்தெடுக்கவும்.
 ReviewEngineErrors.ReviewNeedsBothBooks	மாற்றத்தை மதிப்பாய்வு செய்யும் முன் அசலையும் திருத்திய பதிப்பையும் திறக்கவும்.
 ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent	வேறுபாட்டைத் திருத்தியபோது அமர்வு மாறியது. உங்கள் தற்போதைய வேலை தக்கவைக்கப்பட்டுள்ளது; மீண்டும் ஒப்பிடவும்.
 ReviewEngineErrors.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected	இந்த மாற்றம் XHTML ஆவணங்களின் எல்லைகளைக் கடக்கிறது. பாதிக்கப்பட்ட ஆவணங்களைத் தனித்தனியாகத் திருத்தவும்.
@@ -3787,8 +3787,8 @@ ReviewText.ChangeTypeFilter	மாற்ற வகை
 ReviewText.ChangeTypeObserved	கண்டறிந்த வேறுபாடு
 ReviewText.ChangeTypeSuggestion	பரிந்துரை — மதிப்பாய்வு தேவை
 ReviewText.ChangeTypes	மாற்ற வகைகளும் சான்றுகளும்
-ReviewText.ChangeTypesHelp	உறுதிசெய்த சான்றுகளின் படிக்க மட்டுமான மேலோட்டம். விடுபட்டிருக்கக்கூடிய சொற்களை மதிப்பாய்வு செய்ய வேண்டும். வரியுள் வடிவூட்டல் மாற்றங்களும் CSS மூல மாற்றங்களும் காட்சிப் பிழை உள்ளதை உறுதிப்படுத்தாது. பத்திச் சான்று கோப்பு எல்லைகளைப் புறக்கணிக்கிறது. உரையும் கட்டமைப்பும் தேர்ந்தெடுத்த ஒப்பீட்டு வரம்பைப் பின்பற்றும்; பக்கம், குறிப்பு, மெட்டாதரவு கண்டறிவுகளும் சேர்க்கப்பட்டுள்ளன. நிலுவையில் உள்ள வரைவுகள் சேர்க்கப்படவில்லை.
-ReviewText.ChangeTypesSummary	கண்டறிவுகள்: {0} · உரை வரம்பு: {1}
+ReviewText.ChangeTypesHelp	உறுதிசெய்த சான்றுகளின் படிக்க மட்டுமான மேலோட்டம். விடுபட்டிருக்கக்கூடிய சொற்களை மதிப்பாய்வு செய்ய வேண்டும். வரியுள் வடிவூட்டல் மாற்றங்களும் CSS மூல மாற்றங்களும் காட்சிப் பிழை உள்ளதை உறுதிப்படுத்தாது. பத்திச் சான்று கோப்பு எல்லைகளைப் புறக்கணிக்கிறது. உரையும் கட்டமைப்பும் தேர்ந்தெடுத்த ஒப்பீட்டு எல்லையைப் பின்பற்றும்; பக்கம், குறிப்பு, மெட்டாதரவு கண்டறிவுகளும் சேர்க்கப்பட்டுள்ளன. நிலுவையில் உள்ள வரைவுகள் சேர்க்கப்படவில்லை.
+ReviewText.ChangeTypesSummary	கண்டறிவுகள்: {0} · உரை எல்லை: {1}
 ReviewText.ChangeUnknownResource	தெரியாத வளம்
 ReviewText.ComparisonCurrentHelp	ஒப்பீடு தற்போதைய உறுதிசெய்த மூலங்களை விவரிக்கிறது.
 ReviewText.ComparisonDraftsPendingHelp	ஒப்பீடு உறுதிசெய்த மூலங்களை விவரிக்கிறது; திருத்திய பதிப்பின் வரைவுகள் நிலுவையில் உள்ளன, அவை ஒப்பிடப்படவில்லை.
@@ -3823,12 +3823,12 @@ ReviewText.RestoredChangesFilter	மீட்டெடுத்தது
 ReviewText.ReviewBatchCounts	தெரியும் துண்டுகள்: {0}; புதிய முடிவுகள்: {1}; ஏற்கெனவே மதிப்பாய்வு செய்தவை: {2}; கோப்புகள்: {3}; விலக்கிய துண்டுகள்: {4}.
 ReviewText.ReviewBatchDrafts	விலக்கப்பட்ட, நிலுவையில் உள்ள மூல வரைவுகள்: {0}. “செயல்தவிர்” வரைவு/திருத்திய பதிப்பின் பொதுவான வரலாற்று விதியைப் பின்பற்றும்.
 ReviewText.ReviewBatchFile	{0} · தெரியும் துண்டுகள்: {1} · புதிய முடிவுகள்: {2}
-ReviewText.ReviewBatchFiles	இந்தத் தொகுதியில் உள்ள கோப்புகள்
-ReviewText.ReviewBatchHelp	பட்டியலிட்ட கோப்புகளில், மாற்றங்களின் தற்போதைய வடிகட்டிகளுக்குப் பொருந்தும் துண்டுகள் மட்டுமே சேர்க்கப்பட்டுள்ளன. இந்த வரம்பு திருத்தியில் தெரியும் பகுதியைச் சார்ந்ததல்ல. “ஏற்றுக்கொள்” திருத்திய பதிப்பின் உரையைத் தக்கவைத்து, மூல உள்ளடக்கத்தை நகலெடுக்காமல் முடிவுகளைப் பதிவுசெய்யும். முழுத் தொகுதிக்கும் ஒரே உறுதிசெய்த “செயல்தவிர்” படி உண்டு; அது இந்தத் தொகுதியின் முடிவுகளை மட்டும் மீட்டெடுத்து, தொகுதிக்கு வெளியே பின்னர் எடுத்த முடிவுகளைப் பாதுகாக்கும்.
-ReviewText.ReviewBatchSelectedChanges	வரம்பு: தற்போதைய வடிகட்டிகள் காட்டும், மாற்றங்கள் பட்டியலில் தேர்ந்தெடுத்த மாற்றங்கள் மட்டும்.
-ReviewText.ReviewBatchSelectedFile	வரம்பு: {0} கோப்பில் நங்கூரமிட்ட, தெரியும் துண்டுகள். திருத்திய பதிப்பு தக்கவைக்கப்படும்.
-ReviewText.ReviewBatchTitle	தொகுதி முடிவுகளின் முன்னோட்டம்
-ReviewText.ReviewBatchVisibleQueue	வரம்பு: பட்டியலிட்ட கோப்புகள் முழுவதும், தற்போதைய வடிகட்டிகளுக்குப் பொருந்தும் மாற்றங்களின் வரிசை.
+ReviewText.ReviewBatchFiles	இந்தத் தொகுப்பில் உள்ள கோப்புகள்
+ReviewText.ReviewBatchHelp	பட்டியலிட்ட கோப்புகளில், மாற்றங்களின் தற்போதைய வடிகட்டிகளுக்குப் பொருந்தும் துண்டுகள் மட்டுமே சேர்க்கப்பட்டுள்ளன. இந்த எல்லை திருத்தியில் தெரியும் பகுதியைச் சார்ந்ததல்ல. “ஏற்றுக்கொள்” திருத்திய பதிப்பின் உரையைத் தக்கவைத்து, மூல உள்ளடக்கத்தை நகலெடுக்காமல் முடிவுகளைப் பதிவுசெய்யும். முழுத் தொகுப்புக்கும் ஒரே உறுதிசெய்த “செயல்தவிர்” படி உண்டு; அது இந்தத் தொகுப்பின் முடிவுகளை மட்டும் மீட்டெடுத்து, தொகுப்புக்கு வெளியே பின்னர் எடுத்த முடிவுகளைப் பாதுகாக்கும்.
+ReviewText.ReviewBatchSelectedChanges	எல்லை: தற்போதைய வடிகட்டிகள் காட்டும், மாற்றங்கள் பட்டியலில் தேர்ந்தெடுத்த மாற்றங்கள் மட்டும்.
+ReviewText.ReviewBatchSelectedFile	எல்லை: {0} கோப்பில் நங்கூரமிட்ட, தெரியும் துண்டுகள். திருத்திய பதிப்பு தக்கவைக்கப்படும்.
+ReviewText.ReviewBatchTitle	தொகுப்பு முடிவுகளின் முன்னோட்டம்
+ReviewText.ReviewBatchVisibleQueue	எல்லை: பட்டியலிட்ட கோப்புகள் முழுவதும், தற்போதைய வடிகட்டிகளுக்குப் பொருந்தும் மாற்றங்களின் வரிசை.
 ReviewText.ReviewBatchWholeBook	முழு நூல் மதிப்பாய்வு
 ReviewText.ReviewFilter	மதிப்பாய்வு வடிகட்டி
 ReviewText.ReviewedChangesFilter	மதிப்பாய்வு செய்தது
@@ -3879,11 +3879,11 @@ ReviewText.CorrectionApplied	திருத்தம் திருத்த�
 ReviewText.CorrectionUnchanged	திருத்தம் திருத்திய பதிப்புடன் ஒத்துள்ளது; நூல் மாறவில்லை.
 ReviewText.OriginalTextRestored	அசலின் உரைத் துண்டு திருத்திய பதிப்பில் மீட்டெடுக்கப்பட்டது.
 ReviewText.ProcessingReviewAction	தேர்ந்தெடுத்த மதிப்பாய்வுச் செயல் நடைபெறுகிறது…
-ReviewText.ReviewBatchAccepted	பதிவான திருத்திய பதிப்பு முடிவுகள்: {0}; ஏற்கெனவே மதிப்பாய்வு செய்தவை: {1}. ஒரே ஒரு “செயல்தவிர்” தொகுதி முடிவுகளை மீட்டெடுக்கும்.
+ReviewText.ReviewBatchAccepted	பதிவான திருத்திய பதிப்பு முடிவுகள்: {0}; ஏற்கெனவே மதிப்பாய்வு செய்தவை: {1}. ஒரே ஒரு “செயல்தவிர்” தொகுப்பு முடிவுகளை மீட்டெடுக்கும்.
 ReviewText.ReviewBatchAlreadyReviewed	முன்னோட்டத்தில் உள்ள துண்டுகள் ஏற்கெனவே மதிப்பாய்வு செய்யப்பட்டுள்ளன. புதிய “செயல்தவிர்” படி சேர்க்கப்படவில்லை.
-ReviewText.ReviewBatchFilters	மதிப்பாய்வு வடிகட்டி: {0}; தேடல்: {1}; உரை வரம்பு: {2}.
+ReviewText.ReviewBatchFilters	மதிப்பாய்வு வடிகட்டி: {0}; தேடல்: {1}; உரை எல்லை: {2}.
 ReviewText.ReviewBatchNoSearch	எதுவுமில்லை
-ReviewText.ReviewBatchWholeBookFilters	ஒப்பீட்டு உள்ளடக்கம்: {0}. தற்போதைய வரிசை காட்டும் மாற்றங்கள்: {1}. வரிசையின் வடிகட்டிகள் மறைக்கும் மாற்றங்களும் இந்தத் தொகுதியில் சேர்க்கப்பட்டுள்ளன.
+ReviewText.ReviewBatchWholeBookFilters	ஒப்பீட்டு உள்ளடக்கம்: {0}. தற்போதைய வரிசை காட்டும் மாற்றங்கள்: {1}. வரிசையின் வடிகட்டிகள் மறைக்கும் மாற்றங்களும் இந்தத் தொகுப்பில் சேர்க்கப்பட்டுள்ளன.
 ReviewText.RevisionAccepted	திருத்திய பதிப்பு தக்கவைக்கப்பட்டது; மதிப்பாய்வு முடிவு பதிவுசெய்யப்பட்டது.
 ReviewText.RevisionAlreadyReviewed	திருத்திய பதிப்பின் இந்த மாற்றம் ஏற்கெனவே மதிப்பாய்வு செய்யப்பட்டுள்ளது.
 ReviewText.ChangePdfVerificationDetails	PDF பக்கம் {0} உடன் கைமுறையாகச் சரிபார்க்கப்பட்டது · {1:yyyy-MM-dd HH:mm} UTC
@@ -3954,9 +3954,9 @@ ReviewText.OpenAnOriginalAndARevisionToCompareTheirSources	மூலங்கள
 ReviewText.AcceptSelectedRevision	தேர்ந்தெடுத்த மாற்றத்திற்குத் திருத்திய பதிப்பை ஏற்றுக்கொள்
 ReviewText.AcceptVisibleInFile	தேர்ந்தெடுத்த கோப்பில் தெரியும் துண்டுகளை ஏற்றுக்கொள்…
 ReviewText.AcceptVisibleQueue	தெரியும் மாற்றங்களின் வரிசையை ஏற்றுக்கொள்…
-ReviewText.ReviewBatchSelectFile	இந்த வரம்பை முன்னோட்டமிடும் முன், மூலக் கோப்பு உள்ள, தெரியும் மாற்றம் ஒன்றைத் தேர்ந்தெடுக்கவும்.
-ReviewText.ReviewBatchPendingCorrection	தொகுதியை ஏற்றுக்கொள்ளும் முன், நிலுவையில் உள்ள திருத்தத்தைச் செயல்படுத்தவும் அல்லது அதன் திருத்திய பதிப்பு உரையை மீட்டெடுக்கவும்.
-ReviewText.ReviewBatchChanged	ஒப்பீடு அல்லது தொகுதியின் வரம்பு மாறியுள்ளது. தொகுதி முன்னோட்டத்தை மீண்டும் திறக்கவும்.
+ReviewText.ReviewBatchSelectFile	இந்த எல்லையை முன்னோட்டமிடும் முன், மூலக் கோப்பு உள்ள, தெரியும் மாற்றம் ஒன்றைத் தேர்ந்தெடுக்கவும்.
+ReviewText.ReviewBatchPendingCorrection	தொகுப்பை ஏற்றுக்கொள்ளும் முன், நிலுவையில் உள்ள திருத்தத்தைச் செயல்படுத்தவும் அல்லது அதன் திருத்திய பதிப்பு உரையை மீட்டெடுக்கவும்.
+ReviewText.ReviewBatchChanged	ஒப்பீடு அல்லது தொகுப்பின் எல்லை மாறியுள்ளது. தொகுப்பு முன்னோட்டத்தை மீண்டும் திறக்கவும்.
 ReviewText.RibbonTextGranularity	உரை ஒப்பீட்டு அலகு
 ReviewText.RibbonConfirmChange	மாற்றத்தை உறுதிசெய்
 ReviewText.RibbonEditManually	கைமுறையாகத் திருத்து
@@ -4008,7 +4008,7 @@ RibbonText.RibbonReferences	உசாத்துணைகள்
 RibbonText.RibbonHyperlink	ஹைப்பர்லிங்க்
 RibbonText.RibbonEditCss	CSS-ஐத் திருத்து
 RibbonText.RibbonWholeBook	முழு நூல்
-RibbonText.RibbonSourceScope	மூல வரம்பு
+RibbonText.RibbonSourceScope	மூல எல்லை
 RibbonText.RibbonApplySelected	தேர்ந்தெடுத்ததைச் செயல்படுத்து
 RibbonText.RibbonApplyAll	அனைத்தையும் செயல்படுத்து
 RibbonText.RibbonEditToc	பொருளடக்கத்தைத் திருத்து
@@ -4021,7 +4021,7 @@ RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
 RibbonText.RibbonJson	JSON
 RibbonText.RibbonExportReport	அறிக்கையை ஏற்றுமதி செய்
-RibbonText.RibbonCheckScope	சோதனை வரம்பு
+RibbonText.RibbonCheckScope	சோதனை எல்லை
 RibbonText.RibbonChecks	சோதனைகள்
 RibbonText.RibbonSelectionLanguage	தேர்வின் மொழி
 RibbonText.RibbonAddWord	சொல்லைச் சேர்
@@ -4123,7 +4123,7 @@ RichContentText.EditTableCaption	அட்டவணையின் விளக�
 RichContentText.FootnoteBacklinkLabel	திரும்பும் இணைப்பின் லேபிள்
 RichContentText.FootnoteBodyText	அடிக்குறிப்பு உரை
 RichContentText.FootnoteEditingHelp	குறிப்பின் சுட்டுகை, உரை, திரும்பும் இணைப்புகள் ஆகியவற்றை ஒன்றாக உருவாக்கவும் அல்லது திருத்தவும். நிலுவையில் உள்ள செல்லத்தக்க வரைவுகள் முதலில் தனி “செயல்தவிர்” படியாகச் செயல்படுத்தப்படும். இருக்கும் வரியுள் வடிவூட்டலும் ID-களும் பாதுகாக்கப்படும்.
-RichContentText.FootnoteNumberingHelp	எண்கள் ஸ்பைனின் வாசிப்பு வரிசையைப் பின்பற்றும்; பலமுறை சுட்டப்படும் குறிப்புக்கு ஒரே எண் இருக்கும், அதன் திரும்பும் இணைப்புகளும் அதையே காட்டும். லேபிளை மாற்றாமல் வைத்திருக்க அதன் வரிசையின் தேர்வை நீக்கவும். இலக்கங்கள் இல்லாத குறியீடுகள் ஒருபோதும் மாற்றப்படாது.
+RichContentText.FootnoteNumberingHelp	எண்கள் ஸ்பைனின் வாசிப்பு வரிசையைப் பின்பற்றும்; பலமுறை சுட்டப்படும் குறிப்புக்கு ஒரே எண் இருக்கும், அதன் திரும்பும் இணைப்புகளும் அதையே காட்டும். லேபிளை மாற்றாமல் வைத்திருக்க அதன் வரிசையின் தேர்வை நீக்கவும். இலக்கங்கள் இல்லாத சின்னங்கள் ஒருபோதும் மாற்றப்படாது.
 RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (திரும்பும் இணைப்புகள்: {3})
 RichContentText.FootnoteNumberingSummary	வாசிப்பு வரிசையில் எண்ணிட்ட சுட்டுகைகள்: {0}; மாறும் லேபிள்கள்: {1}.
 RichContentText.FootnoteReferenceLabel	சுட்டுகை லேபிள்
@@ -4223,7 +4223,7 @@ RichContentText.SelectSpanningTableCell	கலத்தைப் பிரிக
 RichContentText.SelectTableCellFirst	முதலில் அட்டவணையின் ஒரு கலத்திற்குள் கர்சரை வைக்கவும்.
 RichContentText.SelectTableCellsToMerge	கலங்களை ஒன்றிணைக்க, ஒரே அட்டவணையின் இரண்டு அல்லது அதற்கு மேற்பட்ட கலங்களில் உள்ள உரையைத் தேர்ந்தெடுக்கவும்.
 RichContentText.TableCreationRangeInvalid	ஆதரவுள்ள வரிசை, நெடுவரிசை, கல வரம்புகளுக்குள் நேர்மறை அட்டவணைப் பரிமாணங்களைத் தேர்வுசெய்யவும்; உரை எதையும் தேர்ந்தெடுக்காமல் கர்சரை மட்டும் வைக்கவும்.
-RichContentText.TableMergeHeadersConflict	தேர்ந்தெடுத்த கலங்கள் தலைப்பு வகை, வரம்பு அல்லது தலைப்புச் சுட்டுகைகளில் வேறுபடுகின்றன; அட்டவணை மாற்றப்படவில்லை.
+RichContentText.TableMergeHeadersConflict	தேர்ந்தெடுத்த கலங்கள் தலைப்பு வகை, எல்லை அல்லது தலைப்புச் சுட்டுகைகளில் வேறுபடுகின்றன; அட்டவணை மாற்றப்படவில்லை.
 RichContentText.TableMergeNotRectangular	ஒன்றிணைக்க, ஒரே வரிசைக் குழுவுக்குள் முழுக் கலங்களாலான செவ்வகம் தேவை; அட்டவணை மாற்றப்படவில்லை.
 RichContentText.TableMustRetainRowAndColumn	அட்டவணையில் குறைந்தது ஒரு வரிசையும் ஒரு நெடுவரிசையும் இருக்க வேண்டும்.
 RichContentText.TableStructureNotEditable	இந்த அட்டவணையின் வரிசை, நெடுவரிசை அல்லது பரவல் கட்டமைப்பு ஆதரவில்லாதது அல்லது முழுமையற்றது. அட்டவணைக் கட்டளைகளைப் பயன்படுத்தும் முன் குறியீட்டுக் காட்சியில் அதைத் திருத்தவும்.
@@ -4784,11 +4784,11 @@ SourceEditingText.After	பின்
 SourceEditingText.After2	பின் · {0}
 SourceEditingText.Before	முன்
 SourceEditingText.Before2	முன் · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	பொருத்தங்கள்: {0} · கோப்புகள்: {1} · முன் / பின் · பதிலீட்டு உரை உள்ளபடியே சேர்க்கப்படும் (ரெகுலர் எக்ஸ்பிரஷன் பதிலீடு இல்லை)\nமாற்றங்கள் மூல வரைவுகளாகவே இருக்கும். பதிலீட்டைச் செயல்தவிர்த்தால் இந்தத் தொகுதி முழுவதும் பழைய நிலைக்குத் திரும்பும்; வரைவுகளைச் செயல்படுத்தினால் அது உறுதிசெய்யப்படும்.
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	பொருத்தங்கள்: {0} · கோப்புகள்: {1} · முன் / பின் · உள்ளபடியான பதிலீட்டு உரை (ரெகுலர் எக்ஸ்பிரஷன் பதிலீடு இல்லை)\nமாற்றங்கள் மூல வரைவுகளாகவே இருக்கும். பதிலீட்டைச் செயல்தவிர்த்தால் இந்தத் தொகுப்பு முழுவதும் பழைய நிலைக்குத் திரும்பும்; வரைவுகளைச் செயல்படுத்தினால் அது உறுதிசெய்யப்படும்.
 SourceEditingText.PreviewReplacement	பதிலீட்டை முன்னோட்டமிடு
 SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	அனைத்தையும் பதிலீடு செய்ய முழுமையான முடிவுகள் தேவை: துண்டிக்கப்பட்ட முடிவுகள், தவிர்க்கப்பட்ட வளங்கள், பல கோப்புகளில் பரவிய அல்லது இடம் அறியப்படாத பொருத்தங்கள் இருக்கக்கூடாது. தேடலைச் சுருக்கி மீண்டும் முயலவும்.
-SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	பதிலீடு செய்த பொருத்தங்கள்: {0} · திருத்திய பதிப்பின் வரைவுக் கோப்புகள்: {1} · பதிலீட்டைச் செயல்தவிர்த்தால் தொகுதி முழுவதும் பழைய நிலைக்குத் திரும்பும்
-SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	பதிலீட்டுத் தொகுதி செயல்தவிர்க்கப்பட்டது · பிற வரைவுகள் தக்கவைக்கப்பட்டன
+SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	பதிலீடு செய்த பொருத்தங்கள்: {0} · திருத்திய பதிப்பின் வரைவுக் கோப்புகள்: {1} · பதிலீட்டைச் செயல்தவிர்த்தால் தொகுப்பு முழுவதும் பழைய நிலைக்குத் திரும்பும்
+SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	பதிலீட்டுத் தொகுப்பு செயல்தவிர்க்கப்பட்டது · பிற வரைவுகள் தக்கவைக்கப்பட்டன
 SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing	பதிலீடு செய்யும் முன் தற்போதைய அமர்வில் “கண்டுபிடி” கட்டளையை இயக்கவும்.
 SourceEditingText.CleanupEditsPlacedInTheActiveDraft	செயலிலுள்ள வரைவில் இடப்பட்ட தூய்மையாக்கத் திருத்தல்கள்: {0} · {1} இந்தத் திருத்தலைத் திரும்பப் பெறும்
 SourceEditingText.CollectingLocalXHTMLSuggestions	உள்ளூர் XHTML பரிந்துரைகள் சேகரிக்கப்படுகின்றன…
@@ -4901,7 +4901,7 @@ SourceEditingText.PasteContextChanged	ஒட்டும் விருப்�
 SourceEditingText.PasteAddedToDraft	கிளிப்போர்டு உள்ளடக்கம் திருத்திய பதிப்பின் வரைவில் சேர்க்கப்பட்டது.
 SourceEditingText.SelectXhtmlForFormatting	வடிவமைப்பு, குறியீடு அல்லது பிரிப்புக் காட்சியில் ஒரு XHTML பத்தியைத் தேர்ந்தெடுக்கவும்.
 SourceEditingText.RibbonValidateSource	மூலத்தைச் சரிபார்
-SourceEditingText.RibbonSourceOperationScope	மூலச் செயல்பாட்டின் வரம்பு
+SourceEditingText.RibbonSourceOperationScope	மூலச் செயல்பாட்டின் எல்லை
 SourceEditingText.CompleteWhileTypingCommand	தட்டச்சிடும்போது நிரப்பு
 SourceEditingText.CompletionOfferedWhileTyping	குறிச்சொற்களையும் பண்புக்கூறுகளையும் தட்டச்சிடும்போது நிரப்பல் வழங்கப்படும்.
 SourceEditingText.CompletionOnRequestOnly	கோரும்போது மட்டுமே நிரப்பல் வழங்கப்படும்.
@@ -4995,7 +4995,7 @@ TypographyErrors.ApplyTypographyCorrection	மதிப்பாய்வு ச
 TypographyErrors.AsciiFoldingChange	ASCII எழுத்துக்கூட்டல்
 TypographyErrors.AsciiFoldingLossy	இழப்புள்ளது: ASCII எழுத்துக்கூட்டல் சில குறிகளையோ எழுத்துகளையோ கைவிடுகிறது; அவற்றை அதிலிருந்து மீட்டெடுக்க முடியாது.
 TypographyErrors.AsciiFoldingNoSpelling	உள்ளபடியே விடப்பட்டது: சொல்லில் ASCII எழுத்துக்கூட்டல் இல்லாத எழுத்துகள் உள்ளன.
-TypographyErrors.CanonicalNormalizationChange	யூனிகோட் நியமச் சீராக்கம்
+TypographyErrors.CanonicalNormalizationChange	யூனிகோட் நியம இயல்பாக்கம்
 TypographyErrors.ConfusableScriptChange	{0} · {1} → {2}
 TypographyErrors.ExpandPresentationLigature	எழுத்து வடிவக் கூட்டெழுத்தை விரி
 TypographyErrors.JoinOcrLineWrap	OCR வரி முறிவாக இருக்கக்கூடியதை இணை
@@ -5005,7 +5005,7 @@ TypographyErrors.PunctuationUnknownQuoteConvention	உள்ளபடியே �
 TypographyErrors.PunctuationUnpairedQuote	உள்ளபடியே விடப்பட்டது: இந்த மேற்கோள்குறிக்கு இணை இல்லை அல்லது அது மேற்கோளைத் தொடங்குவதாகவோ முடிப்பதாகவோ இருக்கலாம்.
 TypographyErrors.RemoveDiscretionaryHyphen	மென் இணைப்புக்குறியை அகற்று
 TypographyErrors.SelectQuoteConvention	இந்த மொழிக்கான மேற்கோள்குறி மரபை நேரடியாகத் தேர்வுசெய்யவும்.
-TypographyErrors.SelectTypographyTextOrCurrentHtml	ஆசிரியரின் உரையைத் தேர்ந்தெடுக்கவும் அல்லது திருத்த வரம்பாகத் தற்போதைய HTML வளத்தைத் தேர்வுசெய்யவும்.
+TypographyErrors.SelectTypographyTextOrCurrentHtml	ஆசிரியரின் உரையைத் தேர்ந்தெடுக்கவும் அல்லது திருத்த எல்லையாகத் தற்போதைய HTML வளத்தைத் தேர்வுசெய்யவும்.
 TypographyErrors.SerbianTransliterationChange	செர்பிய எழுத்துப்பெயர்ப்பு
 TypographyErrors.TextCaseChange	பெரிய/சிறிய எழுத்து மாற்றம்
 TypographyErrors.TextChangeNeedsWellFormedXhtml	வரி {0}, நெடுவரிசை {1}-இல் XHTML சரியான வடிவில் இல்லாததால் உரையை மாற்ற முடியவில்லை. எதுவும் மாற்றப்படவில்லை.
@@ -5018,7 +5018,7 @@ TypographyErrors.TypographyHyphenAsDash	கோடாகப் பயன்பட
 TypographyErrors.TypographyStraightApostrophe	நேரான அபாஸ்ட்ரஃபி
 TypographyErrors.TypographyStraightQuote	நேரான மேற்கோள்குறி
 TypographyErrors.TypographyThreeDots	மூன்று புள்ளிகள்
-TypographyErrors.UnsupportedAuthorCharacter	பிரிக்கா இடைவெளியை அல்லது மென் இணைப்புக்குறியைத் தேர்வுசெய்யவும்.
+TypographyErrors.UnsupportedAuthorCharacter	பிரியா இடைவெளியை அல்லது மென் இணைப்புக்குறியைத் தேர்வுசெய்யவும்.
 TypographyErrors.WhitespaceNormalizationChange	வெற்றிடத்தைச் சீராக்கு
 UiText.ABundledLicenseIsMissing	உடன்வரும் உரிமம் ஒன்று விடுபட்டுள்ளது.
 UiText.AppearanceLocalProcessing	தோற்றம்: {0} · சாதனத்திலேயே செயலாக்கம்
@@ -5116,7 +5116,7 @@ UiText.ClipboardUnavailable	கணினியின் கிளிப்போ
 UiText.ContentCommandUnavailableForSource	தேர்ந்தெடுத்த மூலத்துக்கு இந்தக் கட்டளை கிடைக்காது.
 UiText.ReplaceResourceCommand	பதிலீடு செய்…
 UiText.TheImageCannotBeDecoded	படத்தை டிகோட் செய்ய முடியவில்லை.
-UiText.EditingGuidesHelp	காட்சிக்கு மட்டுமான வழிகாட்டிகள்: · இடைவெளி, → தாவல், ° பிரிக்கா இடைவெளி, ¬ மென் இணைப்புக்குறி, ↵ வரி முறிவு, ¶ பத்தி முடிவு. நகலெடுப்பும் ஏற்றுமதியும் மூல உரையைத் தக்கவைக்கும்.
+UiText.EditingGuidesHelp	காட்சிக்கு மட்டுமான வழிகாட்டிகள்: · இடைவெளி, → தாவல், ° பிரியா இடைவெளி, ¬ மென் இணைப்புக்குறி, ↵ வரி முறிவு, ¶ பத்தி முடிவு. நகலெடுப்பும் ஏற்றுமதியும் மூல உரையைத் தக்கவைக்கும்.
 UiText.AnalyzedSourcePosition	{0} · {1} · {2}:{3}
 UiText.AnalyzedResourcePosition	{0} · {1}
 UiText.InterfaceLanguageApplied	இடைமுக மொழி: {0} · திறந்த பணியிடம் இப்போது அதைப் பயன்படுத்துகிறது · நூலின் மொழி மாறவில்லை
@@ -5135,7 +5135,7 @@ UiText.MacLaunchPermissionPrompt	கையொப்பமிடப்படா�
 UiText.MacLaunchNeedsTerminal	பதிவிறக்கிய இந்த நகலைத் திறக்கும் முன் மதிப்பாய்வு செய்து அனுமதிக்க, Terminal-இல் BookProof.sh கோப்பை இயக்கவும்.
 UiText.MacLaunchCanceled	BookProof தொடக்கம் ரத்துசெய்யப்பட்டது.
 UiText.MacLaunchPreparationFailed	இந்த BookProof நகலை macOS அனுமதிக்க முடியவில்லை. அதன் கோப்புறையை மாற்ற அனுமதி உள்ளதா எனப் பார்த்து, BookProof.sh கோப்பை மீண்டும் இயக்கவும்.
-UiText.MacLaunchIntegrityFailed	BookProof தொகுப்பு கோப்பு ஒருமைப்பாட்டுச் சோதனையில் தோல்வியடைந்தது. மேலே உள்ள விவரங்களைப் பார்க்கவும்; பின் அதிகாரப்பூர்வ GitHub வெளியீட்டிலிருந்து புதிய நகலைப் பதிவிறக்கிப் பிரித்தெடுக்கவும்.
+UiText.MacLaunchIntegrityFailed	BookProof பேக்கேஜ் கோப்பு ஒருமைப்பாட்டுச் சோதனையில் தோல்வியடைந்தது. மேலே உள்ள விவரங்களைப் பார்க்கவும்; பின் அதிகாரப்பூர்வ GitHub வெளியீட்டிலிருந்து புதிய நகலைப் பதிவிறக்கிப் பிரித்தெடுக்கவும்.
 UiText.ApplicationTheme	பயன்பாட்டின் தீம்
 UiText.RibbonProblemCategory	வகை
 UiText.ValidationFamilyCount	{0} {1}
@@ -5203,7 +5203,7 @@ UiText.PrintGroupOutput	வெளியீடு
 UiText.PrintGroupSheet	தாளும் பைண்டிங்கும்
 UiText.PrintGroupRange	வெளியீட்டு வரம்பு
 UiText.PrintGroupPreflight	அச்சு முன்சோதனை
-UiText.PrintCategory	அச்சு
+UiText.PrintCategory	அச்சிடு
 UiText.PrintCoverFilePick	பதிலீட்டு அட்டைப் படத்தைத் தேர்வுசெய்
 UiText.PrintPreviewCaption	அச்சு முன்னோட்டம்
 UiText.ReferencesNotIncluded	இந்தப் பதிப்பில் உசாத்துணைக் கருவிகள் இல்லை.
@@ -5299,7 +5299,7 @@ WorkspaceModelErrors.InvalidAutocorrectRule	செல்லத்தக்க �
 WorkspaceModelErrors.InvalidNonbreakingWord	பிணைப்புச் சொற்கள் வெற்றிடம் இல்லாதவையாகவும் காலியாக இல்லாதவையாகவும் இருக்க வேண்டும்.
 WorkspaceModelErrors.InvalidProofingTerm	எழுத்துகள் கொண்ட சொல்லை உள்ளிடவும்; அது காலியாக இருக்கக்கூடாது.
 WorkspaceModelErrors.InvalidTypographyOptions	அச்சுக்கலைத் திருத்த அமைப்புகள் செல்லாதவை.
-WorkspaceModelErrors.InvalidTypographySubstitution	பழையது => புதியது என்ற வடிவில், காலியாக இல்லாத நேரடித் தோரணியையும் செல்லத்தக்க பதிலீட்டையும் உள்ளிடவும்.
+WorkspaceModelErrors.InvalidTypographySubstitution	பழையது => புதியது என்ற வடிவில், காலியாக இல்லாத உள்ளபடியான தோரணியையும் செல்லத்தக்க பதிலீட்டையும் உள்ளிடவும்.
 WorkspaceModelErrors.ProofingReplacementNotOffered	கண்டறிவு இந்தப் பதிலீட்டை வழங்கவில்லை.
 WorkspaceModelErrors.SelectTextToAnnotate	முதலில் சிறுகுறிப்பிட வேண்டிய உரையைத் தேர்ந்தெடுக்கவும்.
 WorkspaceModelErrors.SelectTypographyCorrections	முன்னோட்டத்துக்கு முன் குறைந்தது ஒரு திருத்தத்தையாவது தேர்ந்தெடுக்கவும்.
