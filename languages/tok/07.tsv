@@ -10,21 +10,21 @@
 1810	ilo li alasa…
 1811	open mute pi lipu lili lon lipu mama “EPUB” li tawa lipu lili ni. ilo li sona ala e ma wan.
 1812	toki ilo pi {0}: {1}. {2}
-1813	nanpa {0}
+1813	nanpa ma {0}
 1814	nanpa ma pi lipu sona lon ni (ona li kama ala tan lipu lili pi toki ilo, tan lipu lili pi lipu walo): {0}
 1815	{0} · ilo li alasa e lipu lili “EPUB”
 1816	ma “EPUB” li ken ala · toki ilo li pakala
-1817	sona ala pi ma “EPUB”
+1817	ilo li sona ala e ma “EPUB”
 1818	ma ni li tan lukin lipu pi pona pini. toki pali pi toki ilo li pakala.
-1819	lipu lili “PDF” wile: {0} tan {1}. sina ante e ona kepeken luka la ona li ken tawa sama ala.
+1819	lipu lili “PDF” wile: {0} tan {1}. “tan sina” la ona li ken tawa sama ala.
 1820	open ala pi lipu lili lon lipu mama “EPUB” li tawa lipu lili ni.
 1821	open pi lipu lili “EPUB” li lon ala ma ni.
-1822	ma li lon ala lipu suli.
+1822	ma lon lipu suli li lon ala.
 1823	o open e lipu “PDF”.
 1824	nimi pi lipu lili lon lipu mama “EPUB”: {0}; toki ilo: {1}; sitelen sona: {2}
 1825	toki ilo pi lipu mama: {0}; leko toki ken: {1}.
 1826	¶{0}
-1827	sona ala pi leko toki
+1827	ilo li sona ala e leko toki
 1828	lipu lili “EPUB” li ken mute
 1829	lipu “PDF” li open ala
 1830	lipu lili “EPUB” li jo ala e ma sama
@@ -65,13 +65,13 @@
 1865	o pana e palisa sitelen wan lon leko toki, lon ala linja tawa. ni la sina ken pana e toki anpa.
 1866	lipu pona anu toki pali ona li ante lon tenpo pi pali toki anpa. o pali sin kepeken toki ilo pi tenpo ni.
 1867	nimi ala li tawa toki lili ni. o pana e nimi tawa pona lon toki ilo.
-1868	o wile e nimi pona tawa toki lili, anu e toki anpa, anu e linja tawa monsi.
+1868	o wile e nimi pona tawa toki lili, anu e toki anpa, anu e linja monsi.
 1869	linja tawa pi toki anpa li wile tawa nimi “ID” wan lon lipu “XHTML” pi lipu suli ni.
-1870	o pana e nimi, e toki anpa, e nimi pi linja tawa monsi.
+1870	o pana e nimi, e toki anpa, e nimi pi linja monsi.
 1871	lipu pona li jo ala e toki lili nanpa. nanpa sin li ken ala.
 1872	o wile e nimi tawa linja pi nimi ale.
 1873	lipu suli li jo ala e nimi pi linja pi nimi ale.
-1874	lipu “PDF” li lon ala ilo sitelen.
+1874	ilo lukin “PDF” li jo ala e lipu “PDF”.
 1875	ilo li ken ala jo e ma tawa sitelen pi lipu “PDF”.
 1876	ilo li ken ala lukin e sitelen pi lipu lili “PDF”.
 1877	o wile e open pi lipu lili “EPUB”. lipu ala li tawa. “pana e ma sama” li wan e ona e lipu lili “PDF” pi tenpo ni.
@@ -80,7 +80,7 @@
 1880	lipu “PDF” li tawa sama
 1881	lipu “PDF” li open ala.
 1882	sina wile ala e lipu lili
-1883	lukin lili taso pi lipu lili “PDF” pi tenpo ni. o suli e ona tawa lukin lili, anu o kepeken lukin tu wan tawa palisa ale.
+1883	lukin lili pi lipu lili “PDF” pi tenpo ni, lukin taso. o suli e ona tawa lukin poka lili, anu o kepeken “lipu 3” tawa palisa ale.
 1884	open pi lipu lili lon lipu mama “EPUB” tawa ma sama “PDF”
 1885	lipu “PDF” mama
 1886	lukin lili pi lipu “PDF”
@@ -96,7 +96,7 @@
 1896	X
 1897	Y
 1898	pana e leko lukin
-1899	o kepeken leko pi suli ala ala. leko ale o lon insa pi lipu lili.
+1899	leko o jo e suli. leko ale o lon insa pi lipu lili.
 1900	weka e leko lukin
 1901	lukin “PDF” pi pini ala
 1902	lipu “PDF” ale
@@ -111,7 +111,7 @@
 1911	lipu lili “PDF” wan taso li lon lukin.
 1912	lipu lili “PDF” monsi
 1913	ilo li sitelen e lipu lili “PDF” {0}…
-1914	lipu lili o sin
+1914	pali sin e lipu lili
 1915	pana e leko lukin…
 1916	suli e lukin “PDF”
 1917	lili e lukin “PDF”
@@ -135,16 +135,16 @@
 1935	lukin lili “PDF” li ken ala.
 1936	kule pimeja (lukin taso; o pini e ni tawa lukin pi kule mama)
 1937	kule mama pi sitelen lipu
-1938	 leko pi linja kipisi li lon ma ni: ilo li lukin e nimi lon ona.
+1938	 leko pi palisa lili li lon ma ni: ilo li lukin e nimi lon ona.
 1939	leko lukin tan luka sina. ona li pana ala e lukin lon tawa ante.
 1940	ilo li ken ala lukin e toki pi lipu “PDF”. sitelen lipu li tawa sama kepeken ma sama pi lipu lili taso.
 1941	lipu lili “PDF” {0}, lukin taso. 
 1942	lipu “PDF” li ante anu leko li pakala. o wile sin e leko lukin.
 1943	lukin lon e ante wile kepeken lipu “PDF”
 1944	ma sama: {0}. o wile e linja tawa ante anu weka.
-1945	tawa nanpa open tawa nimi nanpa “EPUB”
+1945	tawa nanpa open pi nimi “EPUB” pi nanpa taso
 1946	open mama li weka anu li ken mute · {0}
-1947	ma sama li lon ala. nimi nanpa li kepeken tawa nanpa open.
+1947	ma sama li lon ala. nimi pi nanpa taso li kepeken tawa nanpa open.
 1948	open pi lipu lili li lon ala ma ni anu ante ni. o wile e open pi lipu lili lon lipu mama “EPUB”.
 1949	sitelen “PDF” li pakala: {0}
 1950	tan ma ni lon lipu mama / tan ante wile
@@ -159,8 +159,8 @@
 1959	ma sama li lon ni a.
 1960	→ ma sama li wile lon
 1961	nanpa tan ma sama poka.
-1962	nimi nanpa “EPUB” + tawa nanpa open {0:+0;-0;0}.
-1963	nanpa open tan ma sama; nimi pi lipu lili li nanpa ala.
+1962	nimi “EPUB” pi nanpa taso + tawa nanpa open {0:+0;-0;0}.
+1963	nanpa pi open pi lipu lili tan ma sama; nimi pi lipu lili li nanpa ala.
 1964	 · lon ala lipu “PDF” open
 1965	→ lipu lili “PDF” {0}
 1966	ma sama wan li lon ala.
@@ -170,7 +170,7 @@
 1970	lipu “PDF” li suli mute. suli ken li {0} MiB.
 1971	lipu “PDF” li jo ala e lipu lili pi ken lukin.
 1972	open e lipu “PDF”
-1973	lipu “PDF” li ante · ma sama li open sin tawa sitelen lipu sin
+1973	lipu “PDF” li esun · ma sama li tawa open tawa sitelen lipu sin
 1974	sitelen lipu “PDF” li weka tan poki pali. o awen tawa ni: weka li awen.
 1975	weka e ma sama
 1976	sitelen lipu en ma sama ona en leko en lukin lon li weka tan poki pali. lukin poka li kepeken lipu tu taso. lipu suli tu en lipu ilo “PDF” li ante ala.
@@ -201,32 +201,32 @@
 2001	weka e sitelen lipu “PDF”
 2002	tawa pi leko pali “{0}” li ken ala lon {1}. o lukin e nimi alasa ona e ma ona.
 2003	nasin pali li ken jo e leko pali {0}, li ken ala jo e mute.
-2004	leko pali "{0}" li tawa "{1}" taso. taso ona li lipu toki ala pi lipu suli.
+2004	leko pali “{0}” li tawa “{1}” taso. taso ona li lipu toki ala pi lipu suli.
 2005	o wile e lipu ilo .bpautomation tawa nasin pali.
 2006	o wile e lipu ilo .bprules tawa lawa.
-2007	ante sitelen {0} li kama tan ante {1}. taso sina ken ala e ona.
-2008	lawa “{0}” li jo ala e pali sitelen.
+2007	ante {0} pi nasin sitelen li kama tan ante {1}. taso sina ken ala e ona.
+2008	lawa “{0}” li jo ala e pali pi nasin sitelen.
 2009	lawa “{0}” li jo ala e nimi alasa.
-2010	pali pi lawa “{0}” tawa “{1}” li ken ala: nimi pi sona ijo li pakala, anu sona insa li jo ala, li pini ala, li tan ma weka, li ken pali.
+2010	pali pi lawa “{0}” tawa “{1}” li ken ala: nimi pi sona ijo li pakala, anu sona insa li jo ala, anu ona li pini ala, anu ona li tan ma weka, anu ona li ken pali.
 2011	ilo li ken ala lukin e nimi alasa pi lawa “{0}”: {1}
-2012	lawa “{0}” li wile e ijo ilo pi lon ala. ona li jo ala e sona sitelen tawa ante.
+2012	lawa “{0}” li wile e ijo ilo powe. ona li jo ala e sona ilo “style” tawa ante.
 2013	lipu li toki “XHTML” pona ala. pilin ilo li lukin ala e ona. ona li awen sama.
 2014	sitelen sona {0} li lili, li ken toki kin.
 2015	sitelen mun li ken toki lili, li ken namako kin.
 2016	sitelen sona li lon insa pi leko toki tu.
 2017	leko toki pi jo ala li lon insa pi leko poka {0:P0} lon lipu ni.
-2018	toki lipu li kama lon monsi pi leko ni.
+2018	toki suli li kama lon monsi pi leko ni.
 2019	leko ni li kepeken sitelen suli taso.
 2020	{0} li nimi open. linja pi kipisi nimi li awen lon ona lon tenpo mute.
-2021	leko toki pi jo ala li open li pini e kipisi ona.
+2021	leko toki pi jo ala li open anu pini e kipisi ona.
 2022	nimi suli sama li lon ala, tan ni la nanpa suli li {0}.
 2023	leko kama li open kepeken nanpa ({0}). ni li ken open pi linja ijo anu toki wan sin kin.
 2024	leko toki li jo ala e toki, e ijo ante.
 2025	leko li jo e nimi pi nimi suli: {0}.
 2026	nimi suli sama li kepeken nanpa suli {0} lon lipu suli.
 2027	leko li jo e nanpa pi kipisi suli taso ({0}).
-2028	nimi {0} pi linja kipisi li lon ma ante pi lipu suli (mute: {1}).
-2029	nimi {0} pi linja kipisi li lon ala ma ante pi lipu suli.
+2028	nimi {0} li jo e linja pi kipisi nimi, li lon ma ante pi lipu suli (mute: {1}).
+2029	nimi {0} li jo e linja pi kipisi nimi, li lon ala ma ante pi lipu suli.
 2030	leko toki li jo e linja sin, li ken toki musi pi ma ala.
 2031	leko li lon weka tan toki sinpin.
 2032	nimi {0} li lon insa pi sitelen tu. sitelen ni li toki e sitelen poka.
@@ -258,7 +258,7 @@
 2058	wan e nimi kipisi {0}
 2059	awen e linja pi kipisi nimi lon {0}, wan e ona
 2060	{0} o nimi suli pi nanpa suli {1}
-2061	ken pona pi pilin ilo li lon ma sama. o pali sin e pilin ilo.
+2061	ken pona wile pi pilin ilo li lon ma sama. o pali sin e pilin ilo.
 2062	weka e leko toki pi jo ala
 2063	{0} o nimi suli pi nanpa suli {1}
 2064	esun e ma open pi ma ala kepeken ma open “CSS” {0}
@@ -274,12 +274,12 @@
 2074	ilo li ken ala pona e {0} tawa pali: {1}
 2075	ilo li ken ala lukin e lipu ilo pi nasin pali.
 2076	nasin pali o awen lon lipu ilo ante, lon ala lipu open, lon ala lipu mama.
-2077	lipu ilo ni li lipu pi lawa ante ala tawa ilo “BookProof”.
+2077	lipu ilo ni li lipu ala pi lawa ante tan ilo “BookProof”.
 2078	lipu ilo pi lawa ante li suli mute. suli ken li sitelen lili {0}.
 2079	lawa o awen lon lipu ilo ante, lon ala lipu open, lon ala lipu mama.
 2080	ante {0} li lukin e toki. ante {1} li sitelen e toki ni. o ken e ante {1} kin, anu o weka e ante {0}.
 2081	lipu ale o jo e nasin poki ona.
-2082	lawa ante ale o jo e nimi nanpa ona. ona li ken jo e sitelen lili {0}, li ken ala jo e mute: sitelen toki, nanpa, linja lili, linja anpa.
+2082	lawa ante ale o jo e nimi nanpa ona. ona li ken jo e sitelen lili {0}, li ken ala jo e mute. sitelen lili ni li ken: sitelen pi toki jan, nanpa, “-”, “_”.
 2083	lawa ala li jo e nimi nanpa {0}
 2084	nasin alasa pi lawa “{0}” li pakala lon sitelen lili {1}.
 2085	lawa “{0}” li tawa ijo lipu pi linja ona taso. taso linja ona li jo ala.

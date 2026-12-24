@@ -173,3 +173,24 @@ No native or specialist reader has reviewed this text.
 | pisannu, kapāṣu | archive; compress, fold, collapse | tablet box; bend, curl in |
 | karānu, qištu, tâmtu, bāṣu, abnu | palettes Burgundy, Forest, Ocean, Sandstone, Slate | wine, forest, sea, sand, stone |
 | uqnû, arqu, ḫurāṣu, sāmu, tikmēnu | blue, green, yellow, red, gray | lapis lazuli, green, gold, red, ash |
+| mitḫurtu | correspondence (of locators) | correspondence, agreement |
+| tuʾāmu | parallel passage | twin |
+| šību, pl. šībū | witness (of a text) | witness |
+| nappītu, pl. nappâtu | filter (noun) | sieve, from napû |
+| illatu | batch | band, troop |
+| purussû | decision | decision |
+| lā parsu; etiq | unresolved; skipped | not decided; passed over |
+| ašru rīqu | whitespace | empty place |
+| ṭupšarrūtu | script, writing system | the art of the scribe |
+| neqelpû | to float (a panel) | drift on the water |
+| kapāṣu, kipiṣtu | to fold source; a fold | bend; what is bent |
+| aplūtu; abu; māru | inheritance; parent; descendant element | inheritance; father; son |
+| rikis târi | backlink | "bond of return" |
+| kubbutu | emphasis | make heavy |
+| nanmurtu | appearance | appearance |
+| kiṣir qibâti | macro | "bundle of commands" |
+| tibku, pl. tibkū | nesting level; cascade | course of bricks |
+| namzāqu; bīt niṣirti | key (API); credential storage | key; treasury |
+| riksātu | licence, notice | contract |
+| bābu | port | gate |
+| išdu, pl. išdū | source | treated as masculine in adjectives (išdū kunnūtu) |

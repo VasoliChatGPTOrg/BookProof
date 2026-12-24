@@ -25,10 +25,10 @@
 2425	pana weka e poki nasin pi lipu walo
 2426	poki nasin sin pi lipu walo
 2427	awen e poki nasin pi lipu walo
-2428	pona pi sitelen lili
-2429	tawa open e ken ante
+2428	pona e sitelen pi kalama ala
+2429	tawa open e ken pi ante lipu
 2430	sitelen mama pi sewi lipu, pi anpa lipu
-2431	open pi kipisi suli, pi kipisi
+2431	open pi kipisi suli, open kipisi
 2432	nasin lape supa
 2433	nasin pi supa lipu
 2434	suli supa
@@ -61,13 +61,13 @@
 2461	lukin poka e ante
 2462	linja kipisi
 2463	sinpin lipu
-2464	CSS
-2465	kipisi weka
+2464	nasin “CSS”
+2465	weka e kipisi nimi
 2466	kipisi suli
 2467	nimi suli
 2468	ma open
 2469	kulupu sitelen
-2470	ken sitelen
+2470	ken pi kulupu sitelen
 2471	suli
 2472	anpa lipu
 2473	sewi lipu
@@ -79,10 +79,10 @@
 2479	wan tawa kama
 2480	suli linja
 2481	sona lipu
-2482	lipu sin
+2482	lipu lili sin
 2483	tawa
 2484	suli
-2485	sitelen lili
+2485	sitelen pi kalama ala
 2486	sitelen mama
 2487	kipisi
 2488	nasin lape
@@ -185,7 +185,7 @@
 2585	suli pi linja pi jo ala
 2586	weka e leko toki mute pi jo ala
 2587	kule selo
-2588	pana e lipu sin lon sinpin (XPath)
+2588	pana e lipu lili sin lon sinpin (XPath)
 2589	alasa lipu…
 2590	o wile e lipu ilo tawa {0}
 2591	sitelen insa pi kipisi suli
@@ -208,24 +208,24 @@
 2608	awen e nasin suli pi sinpin lipu
 2609	open la sitelen esun li lon insa pi ma toki, li awen e nasin suli ona. pini la sitelen li ma ale. lipu lili pi sinpin lipu pi lipu suli li awen kepeken nasin sitelen pi lipu suli.
 2610	sitelen esun pi sinpin lipu
-2611	lipu ilo “PNG”, “JPEG”, “GIF”, “WebP” lon ilo sina, tawa lipu walo taso. poki nasin li awen e nasin poki ona. sitelen li tawa ala poki pali, li tawa ala lipu “EPUB”. “sinpin pi lipu suli” lon tomo pali pi pana lipu li ante e sinpin pi lipu suli.
+2611	lipu ilo “PNG”, “JPEG”, “GIF”, “WebP” lon ilo sina, tawa lipu walo taso. poki nasin li awen e nasin poki ona. sitelen li tawa ala poki pali, li tawa ala lipu “EPUB”. “sinpin lipu” lon tomo pali “pana tawa jan ale” li ante e sinpin pi lipu suli.
 2612	sinpin lipu
 2613	tawa lipu pi supa wan
 2614	linja selo en linja tu
 2615	sitelen e linja tawa lon lukin lili
-2616	awen e leko pali insa pi ante
+2616	awen e leko pali insa pi ante lipu
 2617	lipu “PDF” pi suli ale
 2618	pona e kipisi “OCR” pi pini linja
 2619	ni li wan e nimi. linja pi kipisi nimi lon pini linja li kipisi e ona.
 2620	alasa e nimi suli pi selo toki ala
-2621	kepeken ma selo @page pi lipu
+2621	kepeken ma selo @page tan lipu
 2622	ma selo @page pi lipu suli li nanpa wan. ona li lon ala la ma selo pi poki nasin li kama.
 2623	sinpin en monsi
-2624	pana insa e kulupu sitelen kepeken ale
+2624	pana insa e kulupu sitelen ale pi lipu suli
 2625	pana insa e kulupu sitelen wile
 2626	lipu ken pi kulupu sitelen li lawa e pana insa.
-2627	nasin nanpa pi sitelen mama
-2628	kama jo pi toki ilo la ilo li kepeken ni. toki pi lipu “EPUB” open li kama ala sin.
+2627	nasin sitelen lili mama
+2628	kama jo pi toki ilo la ilo li kepeken ni. ilo li lukin ala sin e toki pi lipu “EPUB” open.
 2629	esun e ma open pi ma ala kepeken nasin “CSS”
 2630	suli linja a (0 = tan ilo)
 2631	suli e toki lili “CSS” lon kama insa
@@ -238,7 +238,7 @@
 2638	weka e toki pi kulupu sitelen
 2639	weka e ma selo
 2640	weka e ma insa leko
-2641	kulupu sitelen toki
+2641	kulupu sitelen pi toki suli
 2642	sitelen wan tan kulupu sitelen
 2643	nasin pini pi anpa lipu
 2644	weka pi anpa lipu
@@ -291,7 +291,7 @@
 2691	nanpa “ISBN” ante
 2692	jo ala la sona li tan lipu suli.
 2693	nasin toki ante
-2694	jo ala la sona li tan lipu suli. ni li nasin toki pi lipu “PDF”, pi lipu nimi tan ilo. toki pi lipu suli li awen kepeken nasin toki ona lon nasin leko lon kipisi nimi.
+2694	jo ala la sona li tan lipu suli. ni li nasin toki pi lipu “PDF”, li nasin toki pi lipu lili pi nimi lipu. toki pi lipu suli li awen kepeken nasin toki ona lon nasin leko lon kipisi nimi.
 2695	pana e lipu lili pi sona lipu
 2696	ilo pali ante
 2697	jo ala la sona li tan lipu suli.

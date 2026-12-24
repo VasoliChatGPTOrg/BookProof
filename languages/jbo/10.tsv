@@ -75,7 +75,7 @@
 2775	fi lo CSS pe lo cukta ({1}) · {0}
 2776	fi lo jalge cabra · {0}
 2777	fi lo papri farna pe lo cukta · {0}
-2778	se cpacu lo fadni po'u la'o gy. {0} .gy.
+2778	cpacu lo fadni po'u la'o gy. {0} .gy.
 2779	galfi lo nu lo samselpla cu jarco lo vamji kei po'o .i lo prina na pilno ri
 2780	se cusku lo javni selcmi .i basti la'o gy. {0} .gy. poi krasi fa lo CSS pe lo cukta
 2781	se cusku lo javni selcmi .i basti la'o gy. {0} .gy. poi krasi fa lo papri farna pe lo cukta
@@ -167,7 +167,7 @@
 2867	pu fliba lo nu zbasu lo prina poi ba se karbi .i {0}
 2868	la'o gy. {0} .gy. cu nitcu lo kracku .a lo prina se stika poi pu se galfi ne'i lo vi selgu'a ku'o lo nu karbi lo prina
 2869	no da se karbi lo prina .i lo selgu'a cu claxu lo kracku .e lo lidne javni selcmi
-2870	pu rejgau lo prina cipra datni la'o gy. {0} .gy.
+2870	pu rejgau lo prina cipra datni fo la'o gy. {0} .gy.
 2871	lo prina cipra datni na pu se rejgau .i {0}
 2872	ca'o morna gasnu lo prina…
 2873	lo cukta .a lo zaslerpoi .a lo prina javni selcmi .a lo prina jvinu pu cenba .i ko krefu troci
@@ -176,12 +176,12 @@
 2876	pu barbei la'o gy. PDF .gy. noi vasru {0} pelji sefta ku'o la'o gy. {1} .gy.
 2877	pu fliba lo nu purja'o lo prina .i {0}
 2878	lo nu prigau cu nitcu lo samselpla pe lo jubme skami .i lo vi farvi cu claxu lo prina samselpla
-2879	pu rejgau lo prina ve skicu la'o gy. {0} .gy.
+2879	pu rejgau lo prina ve skicu fo la'o gy. {0} .gy.
 2880	lo prina ve skicu na pu se rejgau .i {0}
 2881	pu setca la'o gy. {0} .gy. lo prina javni selcmi
 2882	na ka'e setca lo gacri .i {0}
 2883	setca lo gacri fi lo datnyvei…
-2884	lo prina javni selcmi po'u la'o gy. {0} .gy. pu se barbei la'o gy. {1} .gy.
+2884	lo prina javni selcmi po'u la'o gy. {0} .gy. pu se barbei fi la'o gy. {1} .gy.
 2885	nerbei lo javni selcmi datnyvei…
 2886	lo prina javni selcmi po'u la'o gy. {0} .gy. pu se nerbei fo la'o gy. {1} .gy.
 2887	na ka'e nerbei la'o gy. {0} .gy. .i {1}
@@ -192,11 +192,11 @@
 2892	nu nilbra galfi
 2893	mapti lo pelji
 2894	prigau
-2895	no prina minji cu bredi ti .i la'o gy. barbei PDF .gy. cu rejgau lo mintu prina lo datnyvei .i ro samselpla ka'e prigau ri
+2895	no prina minji cu bredi ti .i la'o gy. barbei PDF .gy. cu rejgau lo mintu prina fo lo datnyvei .i ro samselpla ka'e prigau ri
 2896	ca'o retsku fi lo prina minji lo se kakne be ri…
 2897	pa sefta
-2898	re sefta · carna fi lo clani korbi
-2899	re sefta · carna fi lo tordu korbi
+2898	re sefta · carna lo clani korbi
+2899	re sefta · carna lo tordu korbi
 2900	tai lo papri · {0}
 2901	pelji poi nenri lo prina minji
 2902	lo papri noi du la'o gy. {0} .gy. cu zmadu lo pelji lo ni barda gi'e cirko lo korbi ca lo fatci nilbra
@@ -205,15 +205,15 @@
 2905	lo vi prina minji na ka'e carna gasnu lo pelji .i ja'e bo ri prina pa sefta po'o
 2906	lo lidne priba'o benji lo prina minji
 2907	na pu se prina .i {0}
-2908	lo prina pu se benji la'o gy. {0} .gy.
-2909	lo prina pu se benji lo prina canko pe lo vi cabra
+2908	lo prina pu se benji fi la'o gy. {0} .gy.
+2909	lo prina pu se benji fi lo prina canko pe lo vi cabra
 2910	ca'o morna gasnu lo prina…
 2911	ca'o benji lo prina…
 2912	lo nu morna gasnu lo prina pu sisti .i ri ba krefu cfari ca lo nu lo cukta .a lo javni selcmi cu cenba
 2913	no lertai cu vasru lo lerfu po'u zoi gy. {0} .gy. to la'o gy. U+{1} .gy. toi .i lo papri cu jarco lo kunti kurfa lo stuzi be ri
 2914	lo javni selcmi cu cusku la'o gy. PDF/UA-1 .gy. noi nitcu lo bangu be lo lerpoi .i ku'i lo cukta .e lo javni selcmi cu cusku no bangu .i lo datnyvei cu se tcita gi'e na xusra la'o gy. PDF/UA-1 .gy.
 2915	{0} .i lo prina na pilno lo vi lertai datnyvei pe lo cukta gi'e pilno lo basti lertai lo lerpoi be ri
-2916	na ka'e pilno lo lertai datnyvei po'u la'o gy. {0} .gy. pe lo cukta .i ri se xrani ja se mipri mifra ja se klesi lo na se pilno be la'o gy. BookProof .gy. .i lo prina cu pilno lo basti lertai
+2916	na ka'e pilno lo lertai datnyvei po'u la'o gy. {0} .gy. pe lo cukta .i ri se xrani ja se mipri mifra .i ja la'o gy. BookProof .gy. na kakne lo nu pilno ri .i lo prina cu pilno lo basti lertai
 2917	lo lertai datnyvei po'u la'o gy. {0} .gy. pe lo cukta cu cusku no setca curmi poi la'o gy. BookProof .gy. ka'e tcidu .i lo prina cu pilno ri secau lo nu birti lo nu lo curmi vreji cu curmi lo nu setca
 2918	lo ckupau liste cmima po'u la'o gy. {0} .gy. cu samjo'e no stuzi ne'i lo prina cukta .i ri claxu lo papri
 2919	lo julne be lo ckupau liste po'u zoi gy. {0} .gy. na javni morna poi ka'e se pilno .i no cmima pu se vimcu
@@ -296,5 +296,5 @@
 2996	ko pamoi kargau lo cukta
 2997	ko pamoi kargau lo gafcku poi me la'o gy. EPUB .gy.
 2998	ko pamoi kargau lo gafcku
-2999	lo gafcku .a lo zaslerpoi .a lo javni selcmi pu cenba .i ko krefu purja'o lo nu cukta xagygau
+2999	lo gafcku .a lo zaslerpoi .a lo javni selcmi pu cenba .i ko krefu purja'o lo nu xagzengau
 3000	na ka'e pilno lo karbi kuspe be lo selgu'a .i lo selgu'a na pu se kargau gi'e na pu se galfi

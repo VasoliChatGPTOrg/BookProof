@@ -11,7 +11,7 @@
 3311	lukin
 3312	lukin pona
 3313	lipu lili mama
-3314	sitelen toki sina
+3314	sitelen lon toki
 3315	linja anpa
 3316	lili e ma selo pi toki lili
 3317	suli e ma selo pi toki lili
@@ -22,8 +22,8 @@
 3322	o wile e ma awen.
 3323	o wile e toki sina.
 3324	o wile e toki tawa toki sina.
-3325	lipu lili mama li lon ala monsi pi ni lon lipu suli.
-3326	lipu lili mama li lon ala sinpin pi ni lon lipu suli.
+3325	lipu lili mama ante li lon ala monsi pi lipu lili ni lon lipu suli.
+3326	lipu lili mama ante li lon ala sinpin pi lipu lili ni lon lipu suli.
 3327	lipu suli ni li jo ala e linja pi lipu lili, li jo ala e open pi lipu lili.
 3328	lipu lili {0} li jo e nimi {1}
 3329	lipu lili mama {0} · {1} tan {2}
@@ -67,9 +67,9 @@
 3367	{0} · nasin pi poki pali
 3368	nasin toki pi nimi pi lipu sona
 3369	open pi nasin ni
-3370	toki Inli (United States)
-3371	toki Sopisi (Latin)
-3372	toki Sopisi (Cyrillic)
+3370	toki Inli (ma Mewika)
+3371	toki Sopisi (sitelen “Latin”)
+3372	toki Sopisi (sitelen “Cyrillic”)
 3373	{0} · {1} · sin {2}
 3374	nasin insa
 3375	ona li kama tan lipu ilo lon ilo sina, li awen lon poki pali
@@ -78,7 +78,7 @@
 3378	nanpa
 3379	nimi
 3380	toki lili
-3381	nasin nimi li toki ala
+3381	ijo ala li toki e nasin nimi
 3382	poki pali li wile e nasin insa lon tenpo pini. ona li ante (nanpa ante awen {0}). sina kepeken sin e ona la nanpa ante pi tenpo ni li awen.
 3383	lukin lili li sitelen e ale pi nasin ni.
 3384	lukin lili li sitelen ala e ijo {0}:
@@ -180,7 +180,7 @@
 3480	toki pi nimi ni li ante
 3481	tawa nimi pi lipu sona
 3482	nimi pi lipu sona li open lon {0}.
-3483	ilo li ken ala alasa e nimi pi lipu sona lon toki pi tenpo ni. o lukin e toki ilo e ante pi kepeken ala.
+3483	ilo li ken ala lukin e nimi pi lipu sona lon toki pi tenpo ni. o lukin e toki ilo e ante pi kepeken ala.
 3484	lipu pona li jo ala e nimi pi lipu sona ni.
 3485	alasa lon lipu sona
 3486	tan {0}, tomo lipu {1}

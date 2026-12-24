@@ -102,3 +102,14 @@
 - *Applied* and *committed* are `se pilno`; *Undo* is `tolgau`, *Restore* `xruti`.
 
 Written from memory of the CLL and the gismu list, without a parser and without a dictionary at hand. No fluent speaker has reviewed it.
+
+| snigau | sinxa gasnu | x1 marks x2 with the sign x3 (blocks 13 to 18) |
+| jisygau | jinsa gasnu | x1 cleans up x2 (blocks 13 to 18) |
+| nacygau | namcu gasnu | x1 gives numbers to x2; `krefu nacygau` is "renumber" (blocks 13 to 18) |
+| maptygau | mapti gasnu | x1 matches x2 to x3, calibrates (blocks 13 to 18) |
+| bregau | bredi gasnu | x1 prepares x2 (blocks 13 to 18) |
+| mulgau | mulno gasnu | x1 completes x2 (blocks 13 to 18) |
+| plogau, tolplogau | polje gasnu, to'e | x1 folds / unfolds x2 (blocks 13 to 18) |
+| tolmifygau | to'e mifra gasnu | x1 decodes x2 (blocks 13 to 18) |
+| toljundi | to'e jundi | x1 ignores x2 (blocks 13 to 18) |
+| cibmei, relmei | ci mei, re mei | threesome, pair; three-way, two-way (blocks 13 to 18) |

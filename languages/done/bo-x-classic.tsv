@@ -3601,7 +3601,7 @@ ReferenceUiText.EditionComparisonUnresolved	ཤེས་ཀྱང་ཁུངས
 ReferenceUiText.EditionComparisonMissing	ཁུངས་དཔེ་འདི་ན་མཐུན་པ་མེད
 ReferenceUiText.EditionComparisonRow	{0} · {1} · {2}: {3}
 ReferenceUiText.EditionComparisonCorrespondence	མཐུན་འབྲེལ
-ReferenceUiText.EditionComparisonConfirmHelp	བདམས་པའི་གྲལ་གྱི་གནས་སྟོན་དང། གཞུང་དེའི་གྲངས་ལུགས་གཞན་གྱི་གནས་སྟོན་གཉིས་ཀྱིས་ལུང་གཅིག་སྟོན་པར་གཏན་ལ་ཕོབ་ཅིག། བརྟགས་པའི་རྟེན་གཞི་ཡང་བྲིས་ཤིག། གཞུང་གཞན་གྱི་གྲངས་ལུགས་ཀྱི་གནས་སྟོན་ནི་མཚུངས་ལུང་དུ་ལོགས་སུ་འགོད་དོ།
+ReferenceUiText.EditionComparisonConfirmHelp	བདམས་པའི་འཕྲེད་གྲལ་གྱི་གནས་སྟོན་དང་གཞུང་དེའི་གྲངས་ལུགས་གཞན་གྱི་གནས་སྟོན་གཉིས་ཀྱིས་ལུང་གཅིག་སྟོན་པར་གཏན་ལ་ཕོབ་ཅིག། བརྟགས་པའི་རྟེན་གཞི་ཡང་བྲིས་ཤིག། གཞུང་གཞན་གྱི་གྲངས་ལུགས་ཀྱི་གནས་སྟོན་ནི་མཚུངས་ལུང་དུ་ལོགས་སུ་འགོད་དོ།
 ReferenceUiText.EditionComparisonTargetScheme	མཐུན་པའི་གྲངས་ལུགས
 ReferenceUiText.EditionComparisonTarget	མཐུན་པའི་གནས་སྟོན
 ReferenceUiText.EditionComparisonBasis	རྟེན་གཞི (ཚིག་གི་དཀར་ཆག, དཔར་མ, ཤོག་ངོས)
@@ -3609,83 +3609,83 @@ ReferenceUiText.EditionComparisonConfirm	མཐུན་འབྲེལ་གཏ
 ReferenceUiText.EditionComparisonRemove	མཐུན་འབྲེལ་དབྱུང
 ReferenceUiText.EditionComparisonShow	རང་གི་ལྟ་ངོས་སུ་བསྟན
 ReferenceUiText.EditionComparisonShowAll	ཁུངས་དཔེ་རེ་རེར་བསྟན
-ReferenceUiText.EditionComparisonChooseRow	ཐོག་མར་དཔེ་བསྡུར་གྱི་གྲལ་ཞིག་འདོམས་ཤིག།
-ReferenceUiText.EditionComparisonContextChanged	དཔར་མ་བསྡུར་བ་ཕྱེ་བའི་སྐབས་སུ་ལས་གཞི་འགྱུར་རོ། སླར་ཕྱེས་ཤིག།
+ReferenceUiText.EditionComparisonChooseRow	ཐོག་མར་དཔེ་བསྡུར་གྱི་འཕྲེད་གྲལ་ཞིག་འདོམས་ཤིག།
+ReferenceUiText.EditionComparisonContextChanged	དཔར་མ་བསྡུར་བ་ཕྱེ་བའི་སྐབས་སུ་ལས་གཞི་གྱུར་ཏོ། སླར་ཕྱེས་ཤིག།
 ReferenceUiText.EditionComparisonSourceChanged	{0} ནི་བསྡུར་བའི་རྗེས་སུ་གྱུར་པས་སོར་བཞག་གོ།
-ReferenceUiText.EditionComparisonSourceHidden	{0} ནི་མི་མངོན་ནོ། མཐུན་པ་བལྟ་བའི་ཕྱིར་དེའི་ལྟ་ངོས་སྟོན་ཅིག།
+ReferenceUiText.EditionComparisonSourceHidden	{0} ནི་མི་མངོན་ནོ། མཐུན་པ་བལྟ་བའི་ཕྱིར་དེའི་ལྟ་ངོས་སྟོན་ཞིག།
 ReferenceUiText.EditionComparisonSourceDraft	{0} ལ་གནས་དེར་སྒུག་པའི་ཟིན་བྲིས་ཡོད་དོ། ཐོག་མར་དེ་བསྒྲུབ་པའམ་དོར་བར་བྱོས་ཤིག།
-ReferenceUiText.EditionComparisonShown	{0} ནི་{1} ན་སྟོན་བཞིན་ནོ།
-ReferenceUiText.ActiveProfileDisallowsCitation	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་ལུང་འདྲེན་ལ་དགོས་པའི་ span ཆ་ཤས་དང་ ID ཁྱད་ཆོས་མི་གནང་ངོ་།
-ReferenceUiText.ActiveProfileDisallowsCitationNote	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་མཆན་གྱི་ལུགས་ཀྱི་ལུང་འདྲེན་ལ་དགོས་པའི་བརྡ་མི་གནང་ངོ་། དེ་ནི་ a, aside, p, span ཆ་ཤས་དང་ id, href, epub:type, role, xmlns:epub ཁྱད་ཆོས་སོ།
-ReferenceUiText.BibliographyAlreadyGenerated	གླེགས་བམ་གྱིས་བསྐྲུན་པའི་དཔེ་ཐོ་ {0} ན་འཛིན་ཟིན་ཏོ། གླེགས་བམ་གཅིག་ལ་དཔེ་ཐོ་གཅིག་ལས་མེད་དོ། གཞན་བསྐྲུན་པའི་སྔོན་དུ་དེ་བཅོས་པའམ་དབྱུང་བར་བྱོས་ཤིག།
-ReferenceUiText.BibliographyAlreadyInDocument	ཡིག་ཚགས་འདིས་བསྐྲུན་པའི་དཔེ་ཐོ་འཛིན་ཟིན་ཏོ། གླེགས་བམ་གཅིག་ལ་དཔེ་ཐོ་གཅིག་ལས་མེད་དོ། གཞན་བསྐྲུན་པའི་སྔོན་དུ་དེ་བཅོས་པའམ་དབྱུང་བར་བྱོས་ཤིག།
+ReferenceUiText.EditionComparisonShown	{1} ནང་གི {0} སྟོན་བཞིན་ནོ།
+ReferenceUiText.ActiveProfileDisallowsCitation	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་ལུང་འདྲེན་ལ་དགོས་པའི span ཆ་ཤས་དང ID ཁྱད་ཆོས་མི་གནང་ངོ་།
+ReferenceUiText.ActiveProfileDisallowsCitationNote	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་མཆན་གྱི་ལུགས་ཀྱི་ལུང་འདྲེན་ལ་དགོས་པའི་བརྡ་མི་གནང་ངོ་། དེ་ནི a, aside, p, span ཆ་ཤས་དང id, href, epub:type, role, xmlns:epub ཁྱད་ཆོས་སོ།
+ReferenceUiText.BibliographyAlreadyGenerated	བསྐྲུན་པའི་དཔེ་ཐོ་གླེགས་བམ་གྱི {0} ན་སྔར་ཡོད་དོ། གླེགས་བམ་གཅིག་ལ་དཔེ་ཐོ་གཅིག་ལས་མེད་དོ། གཞན་བསྐྲུན་པའི་སྔོན་དུ་དེ་བཅོས་པའམ་དབྱུང་བར་བྱོས་ཤིག།
+ReferenceUiText.BibliographyAlreadyInDocument	བསྐྲུན་པའི་དཔེ་ཐོ་ཡིག་ཚགས་འདི་ན་སྔར་ཡོད་དོ། གླེགས་བམ་གཅིག་ལ་དཔེ་ཐོ་གཅིག་ལས་མེད་དོ། གཞན་བསྐྲུན་པའི་སྔོན་དུ་དེ་བཅོས་པའམ་དབྱུང་བར་བྱོས་ཤིག།
 ReferenceUiText.BibliographyBelongsBetweenBlocks	དཔེ་ཐོའི་གནས་ནི་དུམ་བུའི་བར་རམ་དོན་ཚན་གྱི་མཚམས་སོ། འགོ་བྱང་དང་ཐོ་དང་རེའུ་མིག་དང་ཕྲེང་ནང་གི་ཆ་ཤས་ཀྱི་ནང་དུ་མི་རུང་ངོ་།
 ReferenceUiText.BibliographyHasNoCitations	གླེགས་བམ་ན་ཁུངས་ཐོ་དང་སྦྲེལ་བའི་ལུང་འདྲེན་ནམ་ཆེད་དུ་བཅུག་པའི་ཁུངས་ཐོ་མེད་དོ། ལུང་འདྲེན་ཞིག་སྦྲེལ་བའམ། “དཔེ་ཐོའི་བཀོད་པ” ན་ཁུངས་ཐོ་འདོམས་ཤིག།
-ReferenceUiText.BibliographyIsEmpty	ལུགས་འདིས་དྲངས་པའི་ཁུངས་ཐོ་ཐམས་ཅད་སྟོང་པར་འབྲི་བས་དཔེ་ཐོ་མ་བཅུག་གོ། ཁུངས་ཐོའི་དཔེ་བྱང་ཚང་བར་བྱའམ་ལུགས་གཞན་ཞིག་འདོམས་ཤིག།
+ReferenceUiText.BibliographyIsEmpty	ལུགས་འདིས་དྲངས་པའི་ཁུངས་ཐོ་ཐམས་ཅད་སྟོང་པར་འབྲི་བས་དཔེ་ཐོ་མ་བཅུག་གོ། ཁུངས་ཐོའི་དཔེ་བྱང་ཚང་བར་བྱེད་པའམ་ལུགས་གཞན་ཞིག་འདོམས་ཤིག།
 ReferenceUiText.BibliographyNeedsCaret	ཡི་གེ་མི་གདམ་པར་དཔེ་ཐོ་འགོད་སར་འགོད་རྟགས་ཞོག་ཅིག།
-ReferenceUiText.BibliographyNeedsDefaultNamespace	ཡིག་ཚགས་འདིས་ XHTML མིང་སྡེའི་སྔོན་འཇུག་དང་བཅས་ཏེ་འབྲིའོ། དཔེ་ཐོ་ནི་སོར་གནས་ཀྱི་ XHTML མིང་སྡེ་སྤྱོད་པའི་ཡིག་ཚགས་ཁོ་ནར་གཞུག་རུང་ངོ་།
+ReferenceUiText.BibliographyNeedsDefaultNamespace	ཡིག་ཚགས་འདིས XHTML མིང་གནས་ཀྱི་སྔོན་འཇུག་དང་བཅས་ཏེ་འབྲིའོ། དཔེ་ཐོ་ནི་སོར་གནས་ཀྱི XHTML མིང་གནས་སྤྱོད་པའི་ཡིག་ཚགས་ཁོ་ནར་གཞུག་རུང་ངོ་།
 ReferenceUiText.BibliographyNeedsEditableDocument	གླེགས་བམ་གྱི་ཀློག་རིམ་ན་དཔེ་ཐོ་འཛིན་ནུས་པའི་བཅོས་རུང་གི་ཡིག་ཚགས་མེད་དོ།
-ReferenceUiText.BibliographyStyleHasNone	ལུང་འདྲེན་ལུགས་ “{0}” ལ་དཔེ་ཐོ་མེད་དོ། དཔེ་ཐོ་ཡོད་པའི་ལུགས་ཤིག་འདོམས་ཤིག།
+ReferenceUiText.BibliographyStyleHasNone	ལུང་འདྲེན་ལུགས “{0}” ལ་དཔེ་ཐོ་མེད་དོ། དཔེ་ཐོ་ཡོད་པའི་ལུགས་ཤིག་འདོམས་ཤིག།
 ReferenceUiText.CitationCaretRequired	ལུང་འདྲེན་བསྣན་པའི་ཕྱིར་འགོད་རྟགས་དོན་ཚན་ནམ་ཡི་གེའི་དུམ་བུ་གཞན་གྱི་ཡི་གེར་ཞོག་ཅིག། བྱང་བུ་དང་འབྲེལ་ཐག་གི་ནང་དུ་མ་ཡིན་ནོ།
-ReferenceUiText.CitationInsideCitation	འགོད་རྟགས་ལུང་འདྲེན་གཞན་གྱི་ཡི་གེའི་ནང་ན་འདུག་གོ། ལུང་འདྲེན་དེའི་སྔོན་ནམ་རྗེས་སུ་ཞོག་ཅིག།
+ReferenceUiText.CitationInsideCitation	འགོད་རྟགས་ལུང་འདྲེན་གཞན་གྱི་ཡི་གེའི་ནང་ན་ཡོད་དོ། ལུང་འདྲེན་དེའི་སྔོན་ནམ་རྗེས་སུ་ཞོག་ཅིག།
 ReferenceUiText.CitationOutsideReadingOrder	ཡིག་ཚགས་འདི་གླེགས་བམ་གྱི་ཀློག་རིམ (spine) ན་མེད་པས། དེའི་ལུང་འདྲེན་ལ་གྲངས་ཀྱང་མི་འཇུག། དཔེ་ཐོར་ཡང་མི་འགོད་དོ། ཀློག་རིམ་ན་ཡོད་པའི་ཡིག་ཚགས་སུ་ལུང་འདྲེན་སྣོན་ཞིག།
-ReferenceUiText.CitationRefreshDraftPending	ལུང་འདྲེན་གསར་བལྟ་བྱེད་པའི་སྔོན་དུ་ {0} ན་ཡོད་པའི་ཟིན་བྲིས་བསྒྲུབ་པའམ་དོར་བར་བྱོས་ཤིག། གསར་བལྟས་ཡིག་ཚགས་དེ་སླར་འབྲིའོ།
+ReferenceUiText.CitationRefreshDraftPending	ལུང་འདྲེན་གསར་བལྟ་བྱེད་པའི་སྔོན་དུ {0} ན་ཡོད་པའི་ཟིན་བྲིས་བསྒྲུབ་པའམ་དོར་བར་བྱོས་ཤིག། གསར་བལྟས་ཡིག་ཚགས་དེ་སླར་འབྲིའོ།
 ReferenceUiText.CitationRefreshHasNothing	གླེགས་བམ་གྱི་ཀློག་རིམ་ན་ལུང་འདྲེན་ཡང་མེད། བསྐྲུན་པའི་དཔེ་ཐོ་ཡང་མེད་པས་གསར་བལྟ་བྱ་རྒྱུ་མེད་དོ། ཐོག་མར་ལུང་འདྲེན་སྣོན་པའམ་སྦྲེལ་བར་བྱོས་ཤིག།
-ReferenceUiText.CitationRefreshOutOfDate	གསར་བལྟ་སྔོན་བལྟ་བྱས་པའི་རྗེས་སུ་གླེགས་བམ་མམ་ལུང་འདྲེན་འགྱུར་རོ། ད་ལྟའི་འགྱུར་བ་བརྟག་པའི་ཕྱིར་སླར་གསར་བལྟ་བྱོས་ཤིག།
-ReferenceUiText.CitationRendersNoText	ལུང་འདྲེན་ལུགས་ཀྱིས་ཁུངས་ཐོ་འདི་དག་ལ་ཡི་གེ་ཅི་ཡང་མི་འབྲིའོ། ཁུངས་ཐོ་གཞན་འདོམས་པའམ་དེའི་དཔེ་བྱང་སྣོན་ཞིག།
-ReferenceUiText.CitationReplacementRefused	བརྗེ་རུང་བ་ནི་དོན་ཚན་གཅིག་གི་ནང་གི་བདམས་པ་ཁོ་ན་སྟེ། དེ་ན་ཕྲེང་ནང་གི་ཆ་ཤས་ཧྲིལ་པོ་ ID མེད་པ་ཡོད་ཅིང་ལུང་འདྲེན་གྱི་ཡི་གེ་མེད་དགོས་སོ། དེའི་ཚབ་ཏུ་ལུང་འདྲེན་འགོད་རྟགས་ཀྱི་གནས་སུ་སྣོན་ཞིག།
-ReferenceUiText.CitationStyleUnavailable	ལས་གཞིའི་ལུང་འདྲེན་ལུགས་ “{0}” ནི་ BookProof འདི་ན་མི་རྙེད་དོ། ལུགས་གཞན་ཞིག་འདོམས་ཤིག། གླེགས་བམ་གྱི་ལུང་འདྲེན་གྱི་ཡི་གེ་མ་འགྱུར་རོ།
-ReferenceUiText.CitationStyleUnreadable	ལས་གཞིའི་དྲངས་པའི་ལུང་འདྲེན་ལུགས་ “{0}” ནི་བཀླག་མི་ནུས་སོ། {1} ལུགས་གཞན་ཞིག་འདོམས་ཤིག། གླེགས་བམ་གྱི་ལུང་འདྲེན་གྱི་ཡི་གེ་མ་འགྱུར་རོ།
-ReferenceUiText.CslDisambiguationBudgetExceeded	ལུང་འདྲེན་ཕན་ཚུན་འབྱེད་པ་ལ་ལུང་འདྲེན་འབྲི་ཐེངས་ {0} ལས་མང་བ་དགོས་སོ།
-ReferenceUiText.CslDocumentTooComplex	ལུང་འདྲེན་ལུགས་སམ་སྐད་བཀོད་ལ་ཆ་ཤས་ {0} ལས་མང་བའམ། རིམ་པ་ {1} ལས་ཟབ་པར་བརྩེགས་སོ།
-ReferenceUiText.CslDuplicateItem	དཔེ་ཐོའི་དོན་ན་ཐོ་ཚན་གྱི་ ID “{0}” ལན་གཅིག་ལས་མང་བར་སྣང་ངོ་།
+ReferenceUiText.CitationRefreshOutOfDate	གསར་བལྟ་སྔོན་བལྟ་བྱས་པའི་རྗེས་སུ་གླེགས་བམ་མམ་ལུང་འདྲེན་གྱུར་ཏོ། ད་ལྟའི་འགྱུར་བ་བརྟག་པའི་ཕྱིར་སླར་གསར་བལྟ་བྱོས་ཤིག།
+ReferenceUiText.CitationRendersNoText	ལུང་འདྲེན་ལུགས་ཀྱིས་ཁུངས་ཐོ་འདི་དག་ལ་ཡི་གེ་ཅི་ཡང་མི་འབྲིའོ། ཁུངས་ཐོ་གཞན་འདེམས་པའམ་དེའི་དཔེ་བྱང་སྣོན་ཞིག།
+ReferenceUiText.CitationReplacementRefused	བརྗེ་རུང་བ་ནི་དོན་ཚན་གཅིག་གི་ནང་གི་བདམས་པ་ཁོ་ན་སྟེ། དེ་ན་ཕྲེང་ནང་གི་ཆ་ཤས་ཧྲིལ་པོ ID མེད་པ་ཡོད་ཅིང་ལུང་འདྲེན་གྱི་ཡི་གེ་མེད་དགོས་སོ། དེའི་ཚབ་ཏུ་ལུང་འདྲེན་འགོད་རྟགས་ཀྱི་གནས་སུ་སྣོན་ཞིག།
+ReferenceUiText.CitationStyleUnavailable	ལས་གཞིའི་ལུང་འདྲེན་ལུགས “{0}” ནི BookProof འདི་ན་མི་རྙེད་དོ། ལུགས་གཞན་ཞིག་འདོམས་ཤིག། གླེགས་བམ་གྱི་ལུང་འདྲེན་གྱི་ཡི་གེ་མ་གྱུར་ཏོ།
+ReferenceUiText.CitationStyleUnreadable	ལས་གཞིའི་དྲངས་པའི་ལུང་འདྲེན་ལུགས “{0}” ནི་བཀླག་མི་ནུས་སོ། {1} ལུགས་གཞན་ཞིག་འདོམས་ཤིག། གླེགས་བམ་གྱི་ལུང་འདྲེན་གྱི་ཡི་གེ་མ་གྱུར་ཏོ།
+ReferenceUiText.CslDisambiguationBudgetExceeded	ལུང་འདྲེན་ཕན་ཚུན་འབྱེད་པ་ལ་ལུང་འདྲེན་འབྲི་ཐེངས {0} ལས་མང་བ་དགོས་སོ།
+ReferenceUiText.CslDocumentTooComplex	ལུང་འདྲེན་ལུགས་སམ་སྐད་བཀོད་ལ་ཆ་ཤས {0} ལས་མང་བའམ། རིམ་པ {1} ལས་ཟབ་པར་བརྩེགས་སོ།
+ReferenceUiText.CslDuplicateItem	དཔེ་ཐོའི་དོན་ན་ཐོ་ཚན་གྱི ID “{0}” ལན་གཅིག་ལས་མང་བར་སྣང་ངོ་།
 ReferenceUiText.CslFindingEmptyOutput	“{0}” ནི་དཔེ་བྱང་ཆད་པས་ལུགས་འདིས་སྟོང་པར་འབྲིའོ།
 ReferenceUiText.CslFindingLocaleFallback	སྐད་དང་མཐུན་པའི་ལུང་འདྲེན་གྱི་སྐད་བཀོད་མེད་དོ། སྐད: {0}
-ReferenceUiText.CslFindingMissingTerm	ལུང་འདྲེན་གྱི་སྐད་བཀོད་གང་གིས་ཀྱང་ཐ་སྙད་ “{0}” མི་སྟོན་པས་ཅི་ཡང་མི་འབྲིའོ།
-ReferenceUiText.CslFindingUnresolvedItem	ལུང་འདྲེན་ཞིག་གིས་ “{0}” འདྲེན་ཡང་དཔེ་ཐོའི་དོན་ན་མེད་པས་དོར་རོ།
-ReferenceUiText.CslFindingUnsupportedAttribute	ཕྲེང {1}: ལུགས་ཀྱི་ཁྱད་ཆོས་ “{0}” ནི་སྤྱོད་མི་རུང་བས་ནུས་པ་མེད་དོ།
-ReferenceUiText.CslFindingUnsupportedElement	ཕྲེང {1}: ལུགས་ཀྱི་ཆ་ཤས་ “{0}” ནི་སྤྱོད་མི་རུང་བས་ཅི་ཡང་མི་འབྲིའོ།
-ReferenceUiText.CslFindingUnsupportedValue	ཕྲེང {1}: ལུགས་ཀྱི་བཀོད་པ་ “{0}” ནི་སྤྱོད་མི་རུང་ངོ་། སོར་གནས་འཇུག་གོ།
-ReferenceUiText.CslFindingsOmitted	ལུང་འདྲེན་གྱི་རྙེད་དོན་གཞན་ {0} ཐོར་མ་བཀོད་དོ།
-ReferenceUiText.CslItemsMalformed	དཔེ་ཐོའི་དོན་ནི་རུང་བའི་ CSL JSON མ་ཡིན་པའམ། ཐོ་ཚན་ཞིག་ལ་ ID མེད་དོ།
+ReferenceUiText.CslFindingMissingTerm	ལུང་འདྲེན་གྱི་སྐད་བཀོད་གང་གིས་ཀྱང་ཐ་སྙད “{0}” མི་སྟོན་པས་ཅི་ཡང་མི་འབྲིའོ།
+ReferenceUiText.CslFindingUnresolvedItem	ལུང་འདྲེན་ཞིག་གིས “{0}” འདྲེན་ཡང་དཔེ་ཐོའི་དོན་ན་མེད་པས་དོར་རོ།
+ReferenceUiText.CslFindingUnsupportedAttribute	ཕྲེང {1}: ལུགས་ཀྱི་ཁྱད་ཆོས “{0}” ནི་ངོ་མི་ཤེས་པས་ནུས་པ་མེད་དོ།
+ReferenceUiText.CslFindingUnsupportedElement	ཕྲེང {1}: ལུགས་ཀྱི་ཆ་ཤས “{0}” ནི་ངོ་མི་ཤེས་པས་ཅི་ཡང་མི་འབྲིའོ།
+ReferenceUiText.CslFindingUnsupportedValue	ཕྲེང {1}: ལུགས་ཀྱི་བཀོད་པ “{0}” ནི་ངོ་མི་ཤེས་སོ། སོར་གནས་འཇུག་གོ།
+ReferenceUiText.CslFindingsOmitted	ལུང་འདྲེན་གྱི་རྙེད་དོན་གཞན {0} ཐོར་མ་བཀོད་དོ།
+ReferenceUiText.CslItemsMalformed	དཔེ་ཐོའི་དོན་ནི་རུང་བའི CSL JSON མ་ཡིན་པའམ། ཐོ་ཚན་ཞིག་ལ ID མེད་དོ།
 ReferenceUiText.CslItemsTooLarge	དཔེ་ཐོའི་དོན་ནི་གྲངས་འབྲུ {0} ལས་ཆེའོ།
-ReferenceUiText.CslLocaleMalformed	ལུང་འདྲེན་གྱི་སྐད་བཀོད་ནི་སྦྱོར་ཚུལ་ལེགས་པའི་ CSL སྐད་བཀོད་ཡིག་ཆ་མ་ཡིན་ནོ།
+ReferenceUiText.CslLocaleMalformed	ལུང་འདྲེན་གྱི་སྐད་བཀོད་ནི་སྦྱོར་ཚུལ་ལེགས་པའི CSL སྐད་བཀོད་ཡིག་ཆ་མ་ཡིན་ནོ།
 ReferenceUiText.CslLocaleTooLarge	ལུང་འདྲེན་གྱི་སྐད་བཀོད་ནི་ཡིག་འབྲུ {0} ལས་ཆེའོ།
-ReferenceUiText.CslRenderBudgetExceeded	ལུང་འདྲེན་ལུགས་ལ་ལུང་འདྲེན་ནམ་ཐོ་ཚན་གཅིག་གི་ཕྱིར་འབྲི་བའི་གོམ་པ་ {0} ལས་མང་བ་དགོས་སོ།
+ReferenceUiText.CslRenderBudgetExceeded	ལུང་འདྲེན་ལུགས་ལ་ལུང་འདྲེན་ནམ་ཐོ་ཚན་གཅིག་གི་ཕྱིར་འབྲི་བའི་གོམ་པ {0} ལས་མང་བ་དགོས་སོ།
 ReferenceUiText.CslStyleDependent	འདི་ནི་གཞན་ལ་རག་ལས་པའི་ལུང་འདྲེན་ལུགས་སོ། དེའི་མ་ལུགས ({0}) ནང་དུ་ཆུགས་ལ་དེ་འདོམས་ཤིག།
-ReferenceUiText.CslStyleMacroDepth	ལུང་འདྲེན་ལུགས་ཀྱིས་བསྡུས་ཚིག་རང་གིས་རང་འབོད་པའམ། རིམ་པ་ {0} ལས་ཟབ་པར་འབོད་དོ།
-ReferenceUiText.CslStyleMalformed	ལུང་འདྲེན་ལུགས་ནི་སྦྱོར་ཚུལ་ལེགས་པའི་ CSL 1.0 ལུགས་མ་ཡིན་ནོ།
+ReferenceUiText.CslStyleMacroDepth	ལུང་འདྲེན་ལུགས་ཀྱིས་བསྡུས་ཚིག་རང་གིས་རང་འབོད་པའམ། རིམ་པ {0} ལས་ཟབ་པར་འབོད་དོ།
+ReferenceUiText.CslStyleMalformed	ལུང་འདྲེན་ལུགས་ནི་སྦྱོར་ཚུལ་ལེགས་པའི CSL 1.0 ལུགས་མ་ཡིན་ནོ།
 ReferenceUiText.CslStyleTooLarge	ལུང་འདྲེན་ལུགས་ནི་ཡིག་འབྲུ {0} ལས་ཆེའོ།
-ReferenceUiText.CslStyleUnknownMacro	ལུང་འདྲེན་ལུགས་ཀྱིས་བསྡུས་ཚིག་ “{0}” འབོད་ཀྱང་དེའི་ངེས་ཚིག་མེད་དོ།
-ReferenceUiText.CslStyleVersion	CSL དཔེ་རིམ་ “{0}” ནི་སྤྱོད་མི་རུང་ངོ་། CSL 1.0 ལུགས་ཤིག་འདོམས་ཤིག།
-ReferenceUiText.CslTooManyCites	དྲངས་པའི་ཐོ་ཚན་ {0} ལས་མང་བ་ཅིག་ཅར་འབྲི་མི་ནུས་སོ།
-ReferenceUiText.CslTooManyItems	དཔེ་ཐོའི་ཐོ་ཚན་ {0} ལས་མང་བ་ཅིག་ཅར་འབྲི་མི་ནུས་སོ།
-ReferenceUiText.SourceCoordinatesAssignedAtCaret	{0} ནི་ PDF ཤོག་ངོས {2} ན་ “{1}” ཞེས་པའི་གནས་སུ་སྣོན་ནོ།
+ReferenceUiText.CslStyleUnknownMacro	ལུང་འདྲེན་ལུགས་ཀྱིས་བསྡུས་ཚིག “{0}” འབོད་ཀྱང་དེའི་ངེས་ཚིག་མེད་དོ།
+ReferenceUiText.CslStyleVersion	CSL དཔེ་རིམ “{0}” ནི་ངོ་མི་ཤེས་སོ། CSL 1.0 ལུགས་ཤིག་འདོམས་ཤིག།
+ReferenceUiText.CslTooManyCites	དྲངས་པའི་ཐོ་ཚན {0} ལས་མང་བ་ཅིག་ཅར་འབྲི་མི་ནུས་སོ།
+ReferenceUiText.CslTooManyItems	དཔེ་ཐོའི་ཐོ་ཚན {0} ལས་མང་བ་ཅིག་ཅར་འབྲི་མི་ནུས་སོ།
+ReferenceUiText.SourceCoordinatesAssignedAtCaret	{0} ནི PDF ཤོག་ངོས {2} ན “{1}” ཞེས་པའི་གནས་སུ་སྣོན་ནོ།
 ReferenceUiText.SourceCoordinatesPageMarkersImported	གླེགས་བམ་གྱི་རྟགས་ལས་དྲངས་སོ། བསྣན་པ: {0}, སྔར་བཟུང་བ: {1}, ཡོད་པའི་གནས་དང་མཐུན་པ: {2}, དེ་དང་འགལ་བ: {3}, གནས་མ་རྙེད་པ: {4}, གྲངས་ལུགས་ཀྱི་ཁ་བྱང་མ་ཡིན་པ: {5}།
 ReferenceUiText.SourceCoordinatesRangeEndsNotPlaced	ཁྱོན {0} མཇུག་མེད་པར་བསྣན་ནོ། མཇུག་ལ་འབྲེལ་གཟེར་གདབ་མ་ནུས་སོ།
 ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	གནས་སྟོན་གྱི་རྟགས {0} གིས་གྲངས་ལུགས་གཞན ({1}) སྟོན་ནོ།
 ReferenceUiText.SourceCoordinatesNoSideText	ཡི་གེ་འདི་ནང་དུ་མ་དྲངས་སོ།
 ReferenceUiText.SourceCoordinatesCaretInsideMarkup	འགོད་རྟགས་ཀློག་རིམ་གྱི་ཡིག་ཚགས་ཤིག་གི་ཡི་གེར་ཞོག་ཅིག། བྱང་བུའི་ནང་དུ་མ་ཡིན་ནོ།
 ReferenceUiText.SourceCoordinatesCaretNoText	ཡིག་ཚགས་འདི་ན་འགོད་རྟགས་ཀྱི་རྗེས་སུ་ཡི་གེ་མེད་དོ།
-ReferenceUiText.SourceCoordinatesCaretNoElementId	འགོད་རྟགས་ཀྱི་རྗེས་ཀྱི་ཡི་གེ་ནི་ ID ཡོད་པའི་ཆ་ཤས་སུ་མ་གཏོགས་སོ། ཐོག་མར་དོན་ཚན་ལ་ ID ཞིག་ཐོགས་ཤིག།
-ReferenceUiText.SourceCoordinatesCaretAmbiguous	འགོད་རྟགས་ཀྱི་གནས་ཀྱི་ཆ་ཤས་ཀྱི་ ID བསྐྱར་བས་གནས་ལ་འབྲེལ་གཟེར་གདབ་མི་ནུས་སོ།
+ReferenceUiText.SourceCoordinatesCaretNoElementId	འགོད་རྟགས་ཀྱི་རྗེས་ཀྱི་ཡི་གེ་ནི ID ཡོད་པའི་ཆ་ཤས་སུ་མ་གཏོགས་སོ། ཐོག་མར་དོན་ཚན་ལ ID ཞིག་ཐོགས་ཤིག།
+ReferenceUiText.SourceCoordinatesCaretAmbiguous	འགོད་རྟགས་ཀྱི་གནས་ཀྱི་ཆ་ཤས་ཀྱི ID བསྐྱར་བས་གནས་ལ་འབྲེལ་གཟེར་གདབ་མི་ནུས་སོ།
 ReferenceUiText.EditionComparisonColocated	གནས་གཅིག་གི་ཁ་བྱང
 ReferenceUiText.EditionComparisonConfirmColocated	བདམས་པའི་ཟུང་གཏན་ལ་དབབ
 ReferenceUiText.EditionComparisonNoColocated	གནས་འདི་ན་ཁ་བྱང་གཞན་མེད
 ReferenceUiText.EditionComparisonConfirmParallel	གཞུང་བར་གྱི་མཚུངས་ལུང་གཏན་ལ་དབབ
 ReferenceUiText.EditionComparisonRemoveParallel	མཚུངས་ལུང་དབྱུང
-ReferenceUiText.EditionComparisonParallelStatus	བཀོད་དོ། {0} དང་གཞུང་གཞན་གྱི་ {1} ནི་མཚུངས་སོ། “བཟློག” གིས་འབྱིན་ནོ།
-ReferenceUiText.EditionComparisonParallelRemovedStatus	{0} དང་ {1} ཞེས་པའི་བར་གྱི་མཚུངས་ལུང་ཕྱུང་ངོ་། “བཟློག” གིས་སླར་གསོའོ།
-ReferenceUiText.EditionComparisonParallelRow	{0} · {2} ན་ {1} དང་མཚུངས་པའི་ལུང: {3}
+ReferenceUiText.EditionComparisonParallelStatus	བཀོད་དོ། {0} དང་གཞུང་གཞན་གྱི {1} ནི་མཚུངས་སོ། “བཟློག” གིས་འབྱིན་ནོ།
+ReferenceUiText.EditionComparisonParallelRemovedStatus	{0} དང {1} ཞེས་པའི་བར་གྱི་མཚུངས་ལུང་ཕྱུང་ངོ་། “བཟློག” གིས་སླར་གསོའོ།
+ReferenceUiText.EditionComparisonParallelRow	{0} · {2} ན {1} དང་མཚུངས་པའི་ལུང: {3}
 ReferenceUiText.EditionComparisonColocatedPair	{0} = {1} (གནས་གཅིག)
 ReferenceUiText.EditionComparisonNotColocated	ཁ་བྱང་འདི་དག་གནས་གཅིག་ཏུ་མི་གནས་པའམ། མཐུན་འབྲེལ་སྔར་བཀོད་ཟིན་ཏོ།
 ReferenceUiText.EditionComparisonColocatedBasis	ཁ་བྱང་གཉིས་ཀ་ཡི་གེའི་གནས་གཅིག་ན་ཡོད་དོ།
 ReferenceUiText.SourceCoordinatesRegion	ཤོག་བརྙན་གྱི་གྲུ་བཞི་བཀོད་པ
 ReferenceUiText.SourceCoordinatesOcrPages	OCR ལས་རིམ་གྱིས་ཡི་གེའི་བང་རིམ་མེད་པའི་ཤོག་ངོས {0} བཀླགས་སོ། {1} ནི་བཀླག་མ་ནུས་སོ།
 ReferenceUiText.SourceCoordinatesOcrUnavailable	Tesseract OCR ནང་དུ་མ་བཅུག་པས་ཡི་གེའི་བང་རིམ་མེད་པའི་ཤོག་ངོས་བཀླག་མི་ནུས་སོ།
-ReferenceUiText.SourceCoordinatesOcrLanguages	ཡི་གེའི་བང་རིམ་མེད་པའི་ཤོག་ངོས་ཀྱི་ OCR སྐད (Tesseract སྐད་རྟགས, དཔེར་ན deu+lat)
-ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable	“{0}” ནི་ deu+lat ལྟ་བུའི་ Tesseract སྐད་རྟགས་ཀྱི་ཐོ་མ་ཡིན་ནོ། ཅི་ཡང་མ་དྲངས་སོ།
-ReferenceUiText.SourceCoordinatesOcrLanguagesMissing	OCR སྐད་འདི་དག་ལ་ Tesseract སྦྱངས་དཔེ་མེད་དོ། {0}། སྦྱངས་དཔེ་ནང་དུ་འཇུག་པའམ། OCR སྐད་བརྗེ་བའམ་བསུབ་པར་བྱོས་ཤིག། ཅི་ཡང་མ་དྲངས་སོ།
+ReferenceUiText.SourceCoordinatesOcrLanguages	ཡི་གེའི་བང་རིམ་མེད་པའི་ཤོག་ངོས་ཀྱི OCR སྐད (Tesseract སྐད་རྟགས, དཔེར་ན deu+lat)
+ReferenceUiText.SourceCoordinatesOcrLanguagesUnreadable	“{0}” ནི deu+lat ལྟ་བུའི Tesseract སྐད་རྟགས་ཀྱི་ཐོ་མ་ཡིན་ནོ། ཅི་ཡང་མ་དྲངས་སོ།
+ReferenceUiText.SourceCoordinatesOcrLanguagesMissing	OCR སྐད་འདི་དག་ལ Tesseract སྦྱངས་དཔེ་མེད་དོ། {0}། སྦྱངས་དཔེ་ནང་དུ་འཇུག་པའམ། OCR སྐད་བརྗེ་བའམ་བསུབ་པར་བྱོས་ཤིག། ཅི་ཡང་མ་དྲངས་སོ།
 ReferenceUiText.SourceCoordinatesOcrNoLanguages	OCR སྐད་མ་བྲིས་པས་ཡི་གེའི་བང་རིམ་མེད་པའི་ཤོག་ངོས་མ་བཀླགས་སོ།
 ReferenceUiText.SourceCoordinatesAssignAtCaret	འགོད་རྟགས་ཀྱི་གནས་སུ་བསྣན
 ReferenceUiText.SourceCoordinatesImportRevisionPageMarkers	ཞུས་དཔེའི་རྟགས་ནང་དུ་དྲང
@@ -3693,38 +3693,38 @@ ReferenceUiText.SourceCoordinatesImportOriginalPageMarkers	མ་དཔེའི
 ReferenceUiText.SourceCoordinatesNoCaret	འགོད་རྟགས་བརྡ་ཡིག་གམ་དབྱིབས་ན་ཡིག་ཚགས་ཀྱི་ཡི་གེར་ཞོག་ལ། ཁུངས་དཔེའི་གནས་གྲངས་སླར་ཕྱེས་ཤིག།
 ReferenceUiText.SourceCoordinatesOriginalSide	མ་དཔེ་ན
 ReferencesErrors.BibliographyHeadingInvalid	དཔེ་ཐོའི་འགོ་བྱང་ཡིག་འབྲུ {0} ལས་མི་མང་བ་ཞིག་བྲིས་ཤིག།
-ReferencesErrors.BibliographyHeadingInvalidCharacters	དཔེ་ཐོའི་འགོ་བྱང་ལ་ XHTML ན་མི་རུང་བའི་ཡིག་འབྲུ་འཇུག་མི་རུང་ངོ་།
+ReferencesErrors.BibliographyHeadingInvalidCharacters	དཔེ་ཐོའི་འགོ་བྱང་ལ XHTML ན་མི་རུང་བའི་ཡིག་འབྲུ་འཇུག་མི་རུང་ངོ་།
 ReferencesErrors.ChooseABibliographicRecord	ལས་གཞིའི་དཔེ་ཐོའི་དཔེ་མཛོད་ལས་ཁུངས་ཐོ་གཅིག་གམ་དེ་ལས་མང་བ་འདོམས་ཤིག།
 ReferencesErrors.CitationAlreadyLinked	ཡི་གེ་འདི་ཁུངས་ཐོ་དེ་དག་ཉིད་དང་སྔར་སྦྲེལ་ཟིན་ཏོ།
 ReferencesErrors.CitationAnchorChanged	བདམས་པའི་ལུང་འདྲེན་གྱི་ཁྱོན་དང་ཞུས་དཔེ་མི་མཐུན་ནོ། སླར་འདོམས་ཤིག།
 ReferencesErrors.CitationAnchorDraftPending	ལུང་འདྲེན་གྱི་འབྲེལ་གཟེར་བརྗེ་བའི་སྔོན་དུ་དེའི་ཡིག་ཚགས་ཀྱི་བཅོས་པ་བསྒྲུབ་པའམ་དོར་བར་བྱོས་ཤིག།
-ReferencesErrors.CitationLibraryChanged	ལུང་འདྲེན་དཔེ་མཛོད་འགྱུར་རོ། སླར་ཕྱེས་ལ་ཡང་བསྐྱར་བྱོས་ཤིག།
-ReferencesErrors.InvalidCitationLibrary	ལུང་འདྲེན་དཔེ་མཛོད་ན་མི་རུང་བའམ་སྤྱོད་མི་རུང་བའི་ཁུངས་ཐོའམ་འབྲེལ་གཟེར་ཡོད་དོ།
-ReferencesErrors.InvalidReferenceSystems	གནས་སྟོན་མ་ལག་ན་མི་རུང་བའམ་སྤྱོད་མི་རུང་བའི་གཞུང་དང་ཁུངས་དཔེ་དང་གྲངས་ལུགས་དང་ཁ་བྱང་ངམ་གནས་གྲངས་ཡོད་དོ།
-ReferencesErrors.MalformedReferenceSystems	ལས་གཞིའི་གནས་སྟོན་མ་ལག་གི་སྦྱོར་ཚུལ་ {0} ན་ནོར་རོ།
+ReferencesErrors.CitationLibraryChanged	ལུང་འདྲེན་དཔེ་མཛོད་གྱུར་ཏོ། སླར་ཕྱེས་ལ་ཡང་བསྐྱར་བྱོས་ཤིག།
+ReferencesErrors.InvalidCitationLibrary	ལུང་འདྲེན་དཔེ་མཛོད་ན་མི་རུང་བའམ་ངོ་མི་ཤེས་པའི་ཁུངས་ཐོའམ་འབྲེལ་གཟེར་ཡོད་དོ།
+ReferencesErrors.InvalidReferenceSystems	གནས་སྟོན་མ་ལག་ན་མི་རུང་བའམ་ངོ་མི་ཤེས་པའི་གཞུང་དང་ཁུངས་དཔེ་དང་གྲངས་ལུགས་དང་ཁ་བྱང་ངམ་གནས་གྲངས་ཡོད་དོ།
+ReferencesErrors.MalformedReferenceSystems	ལས་གཞིའི་གནས་སྟོན་མ་ལག་གི་སྦྱོར་ཚུལ {0} ན་ནོར་རོ།
 ReferencesErrors.ReferenceAnchorChanged	གནས་གྲངས་ཤིག་གི་ཡི་གེ་དང་ཞུས་དཔེ་མི་མཐུན་ནོ། སླར་འདོམས་ཤིག།
 ReferencesErrors.ReferenceAnchorDraftPending	གནས་གྲངས་ཀྱི་འབྲེལ་གཟེར་བརྗེ་བའི་སྔོན་དུ་དེའི་ཡིག་ཚགས་ཀྱི་བཅོས་པ་བསྒྲུབ་པའམ་དོར་བར་བྱོས་ཤིག།
-ReferencesErrors.ReferenceComparisonWitnessCount	ཁུངས་དཔེ་ཐ་དད་པ་གཅིག་ནས་ {0} ལ་ཐུག་པ་སྡུར་ཞིག།
+ReferencesErrors.ReferenceComparisonWitnessCount	ཁུངས་དཔེ་ཐ་དད་པ་གཅིག་ནས {0} ལ་ཐུག་པ་སྡུར་ཞིག།
 ReferencesErrors.ReferenceCorrespondenceExists	མཐུན་འབྲེལ་འདི་སྔར་བཀོད་ཟིན་ཏོ།
 ReferencesErrors.ReferenceCorrespondenceOtherWork	མཐུན་འབྲེལ་གྱིས་གཞུང་གཅིག་གི་དཔར་མ་སྦྲེལ་ལོ། གཞུང་དེ་ཉིད་ཀྱི་གྲངས་ལུགས་ཤིག་གི་གནས་སྟོན་འདོམས་ཤིག།
 ReferencesErrors.ReferenceCorrespondenceSameScheme	མཐུན་འབྲེལ་གྱིས་གྲངས་ལུགས་མི་འདྲ་བ་གཉིས་ཀྱི་གནས་སྟོན་སྦྲེལ་ལོ། གྲངས་ལུགས་གཅིག་གི་ཁ་བྱང་གཅིག་པ་རྣམས་ཀྱིས་ནི་སྔར་ནས་ལུང་གཅིག་སྟོན་ནོ།
-ReferencesErrors.ReferenceImportFormat	BibTeX (.bib) དང་ RIS (.ris) དང་ CSL JSON (.json) ལས་ཡིག་ཆ་གང་རུང་ཞིག་འདོམས་ཤིག།
-ReferencesErrors.ReferenceImportMalformed	དཔེ་ཐོའི་སྦྱོར་ཚུལ་ནོར་བའམ་ཡིག་བརྡ་ UTF-8 མ་ཡིན་ནོ།
+ReferencesErrors.ReferenceImportFormat	BibTeX (.bib) དང RIS (.ris) དང CSL JSON (.json) ལས་ཡིག་ཆ་གང་རུང་ཞིག་འདོམས་ཤིག།
+ReferencesErrors.ReferenceImportMalformed	དཔེ་ཐོའི་སྦྱོར་ཚུལ་ནོར་བའམ་ཡིག་བརྡ UTF-8 མ་ཡིན་ནོ།
 ReferencesErrors.ReferenceLabelNotInScheme	གྲངས་ལུགས་འདིས་ཁ་བྱང་དེ་འབྲི་མི་ནུས་སོ།
 ReferencesErrors.ReferenceQuotationDraftPending	བདམས་པའི་ཡིག་ཚགས་ལ་སྒུག་པའི་ཟིན་བྲིས་ཡོད་དོ། གནས་སྟོན་དང་དྲངས་པའི་ཡི་གེ་མཐུན་པའི་ཕྱིར། ལུང་འདྲེན་པའི་སྔོན་དུ་དེ་བསྒྲུབ་པའམ་དོར་བར་བྱོས་ཤིག།
 ReferencesErrors.ReferenceSchemeNotDefinable	གྲངས་ལུགས་འདི་གཏན་ལ་དབབ་མི་ནུས་སོ། མིང་ནི་ཡི་གེ་རྐྱང་པ་དགོས། སྔོན་འཇུག་གིས་ཁ་བྱང་ཀློག་རུང་བར་འཇོག་དགོས་སོ།
 ReferencesErrors.ReferenceSchemeNotFound	གྲངས་ལུགས་འདི་ད་ལྟ་མེད་དོ། ཁུངས་དཔེའི་གནས་གྲངས་སླར་ཕྱེས་ལ་ཡང་བསྐྱར་བྱོས་ཤིག།
 ReferencesErrors.ReferenceSchemeUnavailable	གྲངས་ལུགས་འདི་ལས་གཞི་འདི་ན་ད་ལྟ་མེད་དོ།
-ReferencesErrors.ReferenceSystemsChanged	གནས་སྟོན་མ་ལག་འགྱུར་རོ། སླར་ཕྱེས་ལ་ཡང་བསྐྱར་བྱོས་ཤིག།
+ReferencesErrors.ReferenceSystemsChanged	གནས་སྟོན་མ་ལག་གྱུར་ཏོ། སླར་ཕྱེས་ལ་ཡང་བསྐྱར་བྱོས་ཤིག།
 ReferencesErrors.SelectExistingCitationText	བྱང་བུ་མ་བཅད་པར་དོན་ཚན་གཅིག་གི་ནང་དུ་ལུང་འདྲེན་གྱི་ཡི་གེ་འདོམས་ཤིག།
 ReferencesErrors.SelectQuotationText	བྱང་བུ་མ་བཅད་པར་ཀློག་རིམ་ན་ཡོད་པའི་ཞུས་དཔེའི་ཡིག་ཚགས་ལས་དྲང་བའི་ཡི་གེ་འདོམས་ཤིག།
-ReferencesErrors.UnsupportedReferenceSystemsVersion	ལས་གཞིའི་གནས་སྟོན་མ་ལག་གི་རྣམ་པའི་དཔེ་རིམ་ནི་ {0} ཡིན་ཡང་ BookProof འདིས་དཔེ་རིམ {1} ཀློག་གོ། ལས་གཞི་ BookProof གསར་བ་ཞིག་གིས་ཕྱེས་ཤིག།
+ReferencesErrors.UnsupportedReferenceSystemsVersion	ལས་གཞིའི་གནས་སྟོན་མ་ལག་གི་རྣམ་པའི་དཔེ་རིམ་ནི {0} ཡིན་ཡང BookProof འདིས་དཔེ་རིམ {1} ཀློག་གོ། ལས་གཞི BookProof གསར་བ་ཞིག་གིས་ཕྱེས་ཤིག།
 ReferencesErrors.ReferenceParallelSameWork	མཚུངས་ལུང་གིས་གཞུང་མི་འདྲ་བ་གཉིས་ཀྱི་ལུང་སྦྲེལ་ལོ། གཞུང་གཅིག་གི་གྲངས་ལུགས་གཉིས་ལ་ནི་མཐུན་འབྲེལ་གཏན་ལ་ཕོབ་ཅིག།
-ReviewEngineErrors.ReviewBatchIsStale	བླང་བར་བྱས་པའི་བརྟག་ཚོམས་འགྱུར་རོ། དེའི་ད་ལྟའི་ཁྱབ་ཁོངས་སླར་སྔོན་བལྟ་བྱོས་ཤིག།
+ReviewEngineErrors.ReviewBatchIsStale	བླང་བར་བྱས་པའི་བརྟག་ཚོམས་གྱུར་ཏོ། དེའི་ད་ལྟའི་ཁྱབ་ཁོངས་སླར་སྔོན་བལྟ་བྱོས་ཤིག།
 ReviewEngineErrors.ReviewBatchNeedsFile	བརྟག་ཚོམས་འདིའི་ཕྱིར་གཞི་ཡིག་གི་ཡིག་ཆ་ཞིག་འདོམས་ཤིག།
 ReviewEngineErrors.ReviewNeedsBothBooks	འགྱུར་བ་བརྟག་པའི་སྔོན་དུ་མ་དཔེ་དང་ཞུས་དཔེ་ཕྱེས་ཤིག།
-ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent	ཁྱད་པར་དག་བཅོས་བྱེད་པའི་སྐབས་སུ་ཐུན་འགྱུར་རོ། ད་ལྟའི་ལས་ཀ་ཉམས་པ་མེད་པར་གནས་སོ། སླར་སྡུར་ཞིག།
-ReviewEngineErrors.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected	འགྱུར་བ་འདི་ XHTML ཡིག་ཚགས་ཀྱི་མཚམས་ལས་བརྒལ་ལོ། དེ་དང་འབྲེལ་བའི་ཡིག་ཚགས་སོ་སོར་ཆོས་ཤིག།
+ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent	ཁྱད་པར་དག་བཅོས་བྱེད་པའི་སྐབས་སུ་ཐུན་གྱུར་ཏོ། ད་ལྟའི་ལས་ཀ་ཉམས་པ་མེད་པར་གནས་སོ། སླར་སྡུར་ཞིག།
+ReviewEngineErrors.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected	འགྱུར་བ་འདི XHTML ཡིག་ཚགས་ཀྱི་མཚམས་ལས་བརྒལ་ལོ། དེ་དང་འབྲེལ་བའི་ཡིག་ཚགས་སོ་སོར་ཆོས་ཤིག།
 ReviewEngineErrors.ThisChangeIsStaleCompareAgain	འགྱུར་བ་འདི་དུས་ལས་ཡོལ་ལོ། སླར་སྡུར་ཞིག།
 ReviewEngineErrors.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe	འགྱུར་བ་འདིས་བསྐྲུན་པའི་དུམ་བུའི་མཚམས་རྟགས་ཁོ་ན་སྒྱུར་རོ། དེའི་ཉེ་འཁོར་གྱི་ཡི་གེ་ཆོས་ཤིག།
 ReviewText.AcceptPreviewedRevisionChanges	ཞུས་དཔེའི་ཐག་བཅད་འདི་དག་བླང
@@ -3735,14 +3735,14 @@ ReviewText.ChangeAdded	བསྣན་པ
 ReviewText.ChangeAspectFootnote	ཞབས་མཆན
 ReviewText.ChangeAspectMissingWords	ཚིག་ཆད་སྲིད་པ
 ReviewText.ChangeAspectPageBreak	དཔར་མའི་ཤོག་མཚམས
-ReviewText.ChangeAspectParagraph	དོན་ཚན་གྱི་གྲུབ་ལུགས
+ReviewText.ChangeAspectParagraph	དོན་ཚན་གྱི་གྲུབ་ཚུལ
 ReviewText.ChangeAspectPunctuation	ཚེག་ཤད
-ReviewText.ChangeAspectSemantic	དོན་གྱི་གྲུབ་ལུགས
+ReviewText.ChangeAspectSemantic	དོན་གྱི་གྲུབ་ཚུལ
 ReviewText.ChangeAspectStyle	བྲིས་ལུགས
 ReviewText.ChangeAspectText	ཡི་གེ
 ReviewText.ChangeChanged	བསྒྱུར་བ
 ReviewText.ChangeEvidenceBlockRole	མཐུན་པའི་ཡི་གེ་ལ་དུམ་བུའི་བྱང་བུ་མི་འདྲའོ། དོན་གྱི་བྱེད་ལས་གྱུར་མོད། རྩོམ་པ་པོའི་དགོངས་པ་བརྟག་དགོས་སོ།
-ReviewText.ChangeEvidenceEmbeddedStyle	རྒྱུ་ཆ་གཅིག་གི་ནང་དུ་བཅུག་པའི་ CSS གཞི་ཡིག་མི་འདྲའོ། བརྩིས་པའི་མཐོང་སྣང་མཉམ་སྲིད་དོ།
+ReviewText.ChangeEvidenceEmbeddedStyle	རྒྱུ་ཆ་གཅིག་གི་ནང་དུ་བཅུག་པའི CSS གཞི་ཡིག་མི་འདྲའོ། བརྩིས་པའི་མཐོང་སྣང་མཉམ་སྲིད་དོ།
 ReviewText.ChangeEvidenceFootnoteAdded	ཞུས་དཔེའི་ཞབས་མཆན་ཞིག་ལ་མ་དཔེའི་མཆན་ནམ་གཞུང་དངོས་ན་ཟླ་མེད་དོ། རང་འགྲུབ་ཀྱི་ཟུང་སྦྱོར་བརྟག་དགོས་སོ།
 ReviewText.ChangeEvidenceFootnoteMissing	མ་དཔེའི་ཞབས་མཆན་ཞིག་ལ་ཞུས་དཔེའི་མཆན་ནམ་གཞུང་དངོས་ན་ཟླ་མེད་དོ། རང་འགྲུབ་ཀྱི་ཟུང་སྦྱོར་བརྟག་དགོས་སོ།
 ReviewText.ChangeEvidenceFootnoteMoved	ཞབས་མཆན་ཞིག་རང་གི་ཡིག་ཆའི་ནང་ངམ་ཡིག་ཆ་གཞན་དུ་འཕོས་སོ། དེའི་ཟླ་ནི་ཡི་གེ་དང་སྟོན་བྱེད་ལས་རྙེད་ཅིང། དེའི་ནང་གི་ཡི་གེའི་འགྱུར་བ་འདིར་སྟོན་ནོ། རང་འགྲུབ་ཀྱི་ཟུང་སྦྱོར་བརྟག་དགོས་སོ།
@@ -3787,17 +3787,17 @@ ReviewText.ChangeTypeFilter	འགྱུར་བའི་རིགས
 ReviewText.ChangeTypeObserved	མཐོང་བའི་ཁྱད་པར
 ReviewText.ChangeTypeSuggestion	གྲོས་འདེབས — བརྟག་དགོས
 ReviewText.ChangeTypes	འགྱུར་བའི་རིགས་དང་སྒྲུབ་བྱེད
-ReviewText.ChangeTypesHelp	བསྒྲུབས་ཟིན་པའི་སྒྲུབ་བྱེད་ཀྱི་སྤྱི་མཐོང་ཀློག་ཙམ་མོ། ཚིག་ཆད་སྲིད་པ་བརྟག་དགོས་སོ། ཕྲེང་ནང་གི་ཡིག་བཀོད་དང་ CSS གཞི་ཡིག་གི་འགྱུར་བས་མཐོང་སྣང་ནོར་བར་མི་སྒྲུབ་བོ། དོན་ཚན་གྱི་སྒྲུབ་བྱེད་ཀྱིས་ཡིག་ཆའི་མཚམས་མི་རྩིའོ། ཡི་གེ་དང་གྲུབ་ལུགས་ནི་བདམས་པའི་དཔེ་བསྡུར་གྱི་ཁྱབ་ཁོངས་དང་མཐུན་ནོ། ཤོག་ངོས་དང་མཆན་དང་དཔེ་བྱང་གི་རྙེད་དོན་ཡང་ཚུད་དོ། སྒུག་པའི་ཟིན་བྲིས་མི་རྩིའོ།
+ReviewText.ChangeTypesHelp	བསྒྲུབས་ཟིན་པའི་སྒྲུབ་བྱེད་ཀྱི་སྤྱི་མཐོང་ཀློག་ཙམ་མོ། ཚིག་ཆད་སྲིད་པ་བརྟག་དགོས་སོ། ཕྲེང་ནང་གི་ཡིག་བཀོད་དང CSS གཞི་ཡིག་གི་འགྱུར་བས་མཐོང་སྣང་ནོར་བར་མི་སྒྲུབ་བོ། དོན་ཚན་གྱི་སྒྲུབ་བྱེད་ཀྱིས་ཡིག་ཆའི་མཚམས་མི་རྩིའོ། ཡི་གེ་དང་གྲུབ་ཚུལ་ནི་བདམས་པའི་དཔེ་བསྡུར་གྱི་ཁྱབ་ཁོངས་དང་མཐུན་ནོ། ཤོག་ངོས་དང་མཆན་དང་དཔེ་བྱང་གི་རྙེད་དོན་ཡང་ཚུད་དོ། སྒུག་པའི་ཟིན་བྲིས་མི་རྩིའོ།
 ReviewText.ChangeTypesSummary	མཐོང་དོན {0} · ཡི་གེའི་ཁྱབ་ཁོངས: {1}
 ReviewText.ChangeUnknownResource	མི་ཤེས་པའི་རྒྱུ་ཆ
 ReviewText.ComparisonCurrentHelp	དཔེ་བསྡུར་གྱིས་ད་ལྟའི་བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་སྟོན་ནོ།
 ReviewText.ComparisonDraftsPendingHelp	དཔེ་བསྡུར་གྱིས་བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་སྟོན་ནོ། ཞུས་དཔེའི་ཟིན་བྲིས་སྒུག་པས་མ་བསྡུར་རོ།
 ReviewText.ComparisonDraftsPendingSuffix	 · བསྒྲུབས་ཟིན / ཟིན་བྲིས་སྒུག་པ
-ReviewText.ComparisonStaleHelp	བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་འགྱུར་རོ། གསར་བལྟའི་ཚེ་དཔེ་བསྡུར་གསར་དུ་འགྱུར་རོ།
+ReviewText.ComparisonStaleHelp	བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་གྱུར་ཏོ། གསར་བལྟའི་ཚེ་དཔེ་བསྡུར་གསར་དུ་གྱུར་ཏོ།
 ReviewText.ComparisonStaleSuffix	 · དུས་ཡོལ
 ReviewText.InlineView	ཕྲེང་ནང
 ReviewText.Label24Changes	འགྱུར་བ 24
-ReviewText.Label8Of24Reviewed	24 ལས་ 8 བརྟགས
+ReviewText.Label8Of24Reviewed	24 ལས 8 བརྟགས
 ReviewText.Label8Reviewed	བརྟགས་པ 8
 ReviewText.MainText	གཞུང་དངོས
 ReviewText.MainTextAndFootnotes	གཞུང་དངོས + ཞབས་མཆན
@@ -3824,8 +3824,8 @@ ReviewText.ReviewBatchCounts	མངོན་པའི་འགྱུར་ཚན
 ReviewText.ReviewBatchDrafts	མ་བཅུག་པའི་སྒུག་པའི་གཞི་ཡིག་གི་ཟིན་བྲིས: {0}། “བཟློག” ནི་ཟིན་བྲིས་དང་ཞུས་དཔེའི་ཐུན་མོང་གི་ལོ་རྒྱུས་ཀྱི་ལུགས་བཞིན་ནོ།
 ReviewText.ReviewBatchFile	{0} · མངོན་པའི་འགྱུར་ཚན: {1} · ཐག་བཅད་གསར་པ: {2}
 ReviewText.ReviewBatchFiles	ཚོམས་འདིའི་ཡིག་ཆ
-ReviewText.ReviewBatchHelp	ཐོར་བཀོད་པའི་ཡིག་ཆ་ན་ “འགྱུར་བ” ཞེས་པའི་ད་ལྟའི་བཙག་པ་དང་མཐུན་པའི་འགྱུར་ཚན་ཁོ་ན་ཚུད་དོ། ཁྱབ་ཁོངས་འདི་ནི་བཅོས་པའི་ལྟ་ངོས་ལ་རག་མ་ལས་སོ། “བླང” གིས་ཞུས་དཔེའི་ཡི་གེ་སོར་འཇོག་ཅིང་གཞི་ཡིག་མི་འཤུ་བར་ཐག་བཅད་འགོད་དོ། ཚོམས་ཧྲིལ་པོ་བཟློག་པའི་གོམ་པ་གཅིག་གོ། “བཟློག” གིས་དེའི་ཐག་བཅད་ཁོ་ན་ཟློག་ཅིང། ཚོམས་ཀྱི་ཕྱི་རོལ་གྱི་ཐག་བཅད་ཕྱི་མ་སོར་འཇོག་གོ།
-ReviewText.ReviewBatchSelectedChanges	ཁྱབ་ཁོངས: ད་ལྟའི་བཙག་པས་སྟོན་པའི་ “འགྱུར་བ” ཐོར་བདམས་པའི་འགྱུར་བ་ཁོ་ན།
+ReviewText.ReviewBatchHelp	ཐོར་བཀོད་པའི་ཡིག་ཆ་ན “འགྱུར་བ” ཞེས་པའི་ད་ལྟའི་བཙག་པ་དང་མཐུན་པའི་འགྱུར་ཚན་ཁོ་ན་ཚུད་དོ། ཁྱབ་ཁོངས་འདི་ནི་བཅོས་པའི་ལྟ་ངོས་ལ་རག་མ་ལས་སོ། “བླང” གིས་ཞུས་དཔེའི་ཡི་གེ་སོར་འཇོག་ཅིང་གཞི་ཡིག་མི་འཤུ་བར་ཐག་བཅད་འགོད་དོ། ཚོམས་ཧྲིལ་པོ་བཟློག་པའི་གོམ་པ་གཅིག་གོ། “བཟློག” གིས་དེའི་ཐག་བཅད་ཁོ་ན་ཟློག་ཅིང་། ཚོམས་ཀྱི་ཕྱི་རོལ་གྱི་ཐག་བཅད་ཕྱི་མ་སོར་འཇོག་གོ།
+ReviewText.ReviewBatchSelectedChanges	ཁྱབ་ཁོངས: ད་ལྟའི་བཙག་པས་སྟོན་པའི “འགྱུར་བ” ཐོར་བདམས་པའི་འགྱུར་བ་ཁོ་ན།
 ReviewText.ReviewBatchSelectedFile	ཁྱབ་ཁོངས: {0} ལ་འབྲེལ་གཟེར་བཏབ་པའི་མངོན་པའི་འགྱུར་ཚན། ཞུས་དཔེ་སོར་འཇོག་གོ།
 ReviewText.ReviewBatchTitle	ཞུས་དཔེའི་ཐག་བཅད་ཚོམས་སུ་སྔོན་བལྟ
 ReviewText.ReviewBatchVisibleQueue	ཁྱབ་ཁོངས: ཐོར་བཀོད་པའི་ཡིག་ཆ་ཐམས་ཅད་ན་ད་ལྟའི་བཙག་པ་དང་མཐུན་པའི་འགྱུར་བའི་གྲལ།
@@ -3838,7 +3838,7 @@ ReviewText.SearchChanges	འགྱུར་བ་འཚོལ་བ…
 ReviewText.SideBySide	གཤིབ་པ
 ReviewText.SkippedChangesFilter	བརྒལ་བ
 ReviewText.SourceComparisonChangePosition	འགྱུར་བ {0} / {1} · ཡིག་ཆ {2} / {3}
-ReviewText.SourceComparisonExplanation	བསྒྲུབས་ཟིན་པའི་ XHTML དང་ CSS གཞི་ཡིག་ཕྲེང་རེ་རེ་བཞིན་བསྡུར་ཏེ། ཡི་གེའི་དཔེ་བསྡུར་ལས་ལོགས་སུའོ། ཡིག་ཆ་གནས་ལམ་གྱིས་ཟུང་དུ་སྦྱོར་ཞིང། མིང་མི་འདྲ་བའི་ཡིག་ཚགས་ནི་ཀློག་རིམ་བཞིན་ནོ། ཕྲེང་གྲངས་ནི་ཕྱོགས་སོ་སོའིའོ།
+ReviewText.SourceComparisonExplanation	བསྒྲུབས་ཟིན་པའི XHTML དང CSS གཞི་ཡིག་ཕྲེང་རེ་རེ་བཞིན་བསྡུར་ཏེ། ཡི་གེའི་དཔེ་བསྡུར་ལས་ལོགས་སུའོ། ཡིག་ཆ་གནས་ལམ་གྱིས་ཟུང་དུ་སྦྱོར་ཞིང་། མིང་མི་འདྲ་བའི་ཡིག་ཚགས་ནི་ཀློག་རིམ་བཞིན་ནོ། ཕྲེང་གྲངས་ནི་ཕྱོགས་སོ་སོའིའོ།
 ReviewText.SourceComparisonFileEntry	{0} · འགྱུར་བ {1}
 ReviewText.SourceComparisonFileLabel	གྱུར་པའི་ཡིག་ཆ
 ReviewText.SourceComparisonNoChanges	ཡིག་ཆ་འདི་ན་གྱུར་པའི་ཕྲེང་མེད་དོ།
@@ -3850,24 +3850,24 @@ ReviewText.VisibleChangeCount	འགྱུར་བ {0} / {1}{2}
 ReviewText.FindChangeLocation	འགྱུར་བ {0} · {1} · {2}
 ReviewText.Correction	དག་བཅོས
 ReviewText.AnalyzingChangeTypes	བསྒྲུབས་ཟིན་པའི་འགྱུར་བའི་རིགས་རྟོག་བཞིན་པ…
-ReviewText.ChangeTypesStale	དཔེ་བསྡུར་འགྱུར་རོ། གནས་གཞན་དུ་འགྲོ་བའི་སྔོན་དུ་འགྱུར་བའི་རིགས་སླར་ཕྱེས་ཤིག།
+ReviewText.ChangeTypesStale	དཔེ་བསྡུར་གྱུར་ཏོ། གནས་གཞན་དུ་འགྲོ་བའི་སྔོན་དུ་འགྱུར་བའི་རིགས་སླར་ཕྱེས་ཤིག།
 ReviewText.ComparisonContentCommittedSources	དཔེ་བསྡུར་གྱི་ནང་དོན: {0} · བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག
 ReviewText.ComparisonOptions	དཔེ་བསྡུར་གྱི་གདམ་ཁ
 ReviewText.ComparisonOptionsSummary	དཔེ་བསྡུར་གྱི་ནང་དོན: {0}། སྟོང་ཆ་མི་རྩི་བ: {1}། སྦས་པའི་འབྱེད་རྟགས་མི་རྩི་བ: {2}། སྦས་པའི་ཡི་གེ: {3}། བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་གོ། སྒུག་པའི་ཟིན་བྲིས་མི་སྡུར་རོ། “ད་ལྟའི HTML / EPUB ཧྲིལ་པོ” ཞེས་པས་ཡིག་ཚགས་ཀྱི་བལྟ་ཚུལ་ཁོ་ན་སྒྱུར་རོ།
-ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	དཔེ་བསྡུར་གྱི་གདམ་ཁ་བསྒྱུར་རོ། · བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག · ཟིན་བྲིས་སོར་གནས
+ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	དཔེ་བསྡུར་གྱི་གདམ་ཁ་བསྒྱུར་བ · བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག · ཟིན་བྲིས་སོར་གནས
 ReviewText.CustomOptionsSuffix	 · རང་མོས
-ReviewText.DiffGranularityChanged	ཡི་གེའི་ཁྱད་པར་ད་ལྟ་ {0} ཞེས་པའི་ཚད་ཀྱིས་སྡུར་རོ། བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་དང་ཟིན་བྲིས་སོར་གནས་སོ།
+ReviewText.DiffGranularityChanged	ཡི་གེའི་ཁྱད་པར་ད་ལྟ {0} ཞེས་པའི་ཚད་ཀྱིས་སྡུར་རོ། བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་དང་ཟིན་བྲིས་སོར་གནས་སོ།
 ReviewText.DiffGranularityCharacters	ཡིག་འབྲུ
 ReviewText.DiffGranularityWords	ཚིག
 ReviewText.Excluded	མ་བཅུག་པ
 ReviewText.FootnotesAndEndnotes	ཞབས་མཆན / མཇུག་མཆན
 ReviewText.GroupChangesByFile	འགྱུར་བ་ཡིག་ཆ་བཞིན་བསྡུ
 ReviewText.IgnoreSoftHyphens	སྦས་པའི་འབྱེད་རྟགས་མི་རྩི
-ReviewText.IgnoreSoftHyphensHelp	ཡི་གེ་བསྡུར་བའི་ཚེ་ U+00AD སྦས་པའི་འབྱེད་རྟགས་མི་རྩིའོ། ཕལ་པའི་འབྱེད་རྟགས་ནི་རྩིའོ། གཞི་ཡིག་གི་སྦས་པའི་འབྱེད་རྟགས་སོར་གནས་སོ།
+ReviewText.IgnoreSoftHyphensHelp	ཡི་གེ་བསྡུར་བའི་ཚེ U+00AD སྦས་པའི་འབྱེད་རྟགས་མི་རྩིའོ། ཕལ་པའི་འབྱེད་རྟགས་ནི་རྩིའོ། གཞི་ཡིག་གི་སྦས་པའི་འབྱེད་རྟགས་སོར་གནས་སོ།
 ReviewText.IgnoreWhitespace	སྟོང་ཆ་མི་རྩི
-ReviewText.IgnoreWhitespaceHelp	སྟོང་ཆ་མ་བརྩིས་པར་ཡི་གེའི་ཚིག་ཁོ་ན་སྡུར་རོ། ཚིག་གི་མཚམས་དང་ཡི་གེ་ཆེ་ཆུང་དང་ཚེག་ཤད་དང་གྲངས་ནི་རྩིའོ། གླེགས་བམ་གྱི་ཡི་གེ་དང་ཕྱིར་བསྐྱལ་བའི་སྟོང་ཆ་མི་འགྱུར་རོ།
+ReviewText.IgnoreWhitespaceHelp	སྟོང་ཆ་མ་བརྩིས་པར་ཡི་གེའི་ཚིག་ཁོ་ན་སྡུར་རོ། ཚིག་གི་མཚམས་དང་ཡི་གེ་ཆེ་ཆུང་དང་ཚེག་ཤད་དང་གྲངས་ནི་རྩིའོ། གླེགས་བམ་གྱི་ཡི་གེ་དང་ཕྱིར་བསྐྱལ་བའི་སྟོང་ཆ་མི་གྱུར་ཏོ།
 ReviewText.IncludeHiddenText	སྦས་པའི་ཡི་གེ་བཅུག་སྟེ་བསྡུར
-ReviewText.IncludeHiddenTextHelp	ཤེས་པའི་ CSS དང་ HTML བཅའ་ཚིག་གིས་སྦས་པའི་ཡི་གེའང་འཇུག་གོ། བསྐུལ་ཡིག་དང་ལུགས་ཀྱི་བརྡ་ཡིག་ནི་མི་འཇུག་གོ། རྒྱུ་ཆ་ནམ་ཡང་མི་སྐུལ་ཞིང་མི་ལེན་ནོ།
+ReviewText.IncludeHiddenTextHelp	ངོ་ཤེས་པའི CSS དང HTML བཅའ་ཚིག་གིས་སྦས་པའི་ཡི་གེའང་འཇུག་གོ། བསྐུལ་ཡིག་དང་ལུགས་ཀྱི་བརྡ་ཡིག་ནི་མི་འཇུག་གོ། རྒྱུ་ཆ་ནམ་ཡང་མི་སྐུལ་ཞིང་མི་ལེན་ནོ།
 ReviewText.Included	བཅུག་པ
 ReviewText.OptionsAllText	གདམ་ཁ · ཡི་གེ་ཐམས་ཅད
 ReviewText.OptionsNotes	གདམ་ཁ · མཆན
@@ -3876,24 +3876,24 @@ ReviewText.SourceDiff	གཞི་ཡིག་གི་ཁྱད་པར
 ReviewText.TextContent	ཡི་གེའི་ནང་དོན
 ReviewText.ChangeTypesUnavailable	འགྱུར་བའི་རིགས་བལྟ་བའི་ཕྱིར་མ་དཔེ་དང་ཞུས་དཔེ་ཕྱེས་ཤིག།
 ReviewText.CorrectionApplied	དག་བཅོས་ཞུས་དཔེ་ལ་བསྒྲུབས་སོ།
-ReviewText.CorrectionUnchanged	དག་བཅོས་ཞུས་དཔེ་དང་མཐུན་ནོ། གླེགས་བམ་མ་འགྱུར་རོ།
+ReviewText.CorrectionUnchanged	དག་བཅོས་ཞུས་དཔེ་དང་མཐུན་ནོ། གླེགས་བམ་མ་གྱུར་ཏོ།
 ReviewText.OriginalTextRestored	མ་དཔེའི་འགྱུར་ཚན་གྱི་ཡི་གེ་ཞུས་དཔེར་སླར་གསོས་སོ།
 ReviewText.ProcessingReviewAction	བདམས་པའི་བརྟག་པའི་བྱ་བ་སྒྲུབ་བཞིན་པ…
 ReviewText.ReviewBatchAccepted	བཀོད་པའི་ཞུས་དཔེའི་ཐག་བཅད: {0}; སྔར་བརྟགས་པ: {1}། “བཟློག” ལན་གཅིག་གིས་ཚོམས་ཀྱི་ཐག་བཅད་ཟློག་གོ།
-ReviewText.ReviewBatchAlreadyReviewed	སྔོན་བལྟས་བྱས་པའི་འགྱུར་ཚན་སྔར་བརྟགས་ཟིན་ཏོ། བཟློག་པའི་གོམ་པ་གསར་པ་མ་བསྣན་ནོ།
+ReviewText.ReviewBatchAlreadyReviewed	སྔོན་བལྟ་བྱས་པའི་འགྱུར་ཚན་སྔར་བརྟགས་ཟིན་ཏོ། བཟློག་པའི་གོམ་པ་གསར་པ་མ་བསྣན་ནོ།
 ReviewText.ReviewBatchFilters	བརྟག་པའི་བཙག་པ: {0}; འཚོལ་བ: {1}; ཡི་གེའི་ཁྱབ་ཁོངས: {2}
 ReviewText.ReviewBatchNoSearch	མེད
 ReviewText.ReviewBatchWholeBookFilters	དཔེ་བསྡུར་གྱི་ནང་དོན: {0}། ད་ལྟའི་གྲལ་གྱིས་འགྱུར་བ {1} སྟོན་ནོ། ཚོམས་འདི་ན་གྲལ་གྱི་བཙག་པས་སྦས་པའི་འགྱུར་བའང་ཚུད་དོ།
 ReviewText.RevisionAccepted	ཞུས་དཔེ་སོར་བཞག་གོ། བརྟག་པའི་ཐག་བཅད་བཀོད་དོ།
 ReviewText.RevisionAlreadyReviewed	ཞུས་དཔེའི་འགྱུར་བ་འདི་སྔར་བརྟགས་ཟིན་ཏོ།
-ReviewText.ChangePdfVerificationDetails	PDF ཤོག་ངོས {0} དང་བསྟུན་ཏེ་ལག་བསྒྲུབ་ཀྱིས་བདེན་པར་བརྟགས་པ · {1:yyyy-MM-dd HH:mm} UTC
-ReviewText.ChangePdfVerificationStale	འགྱུར་བའམ་དེའི་ཉེ་འཁོར་འདི་ལ་སྔར་གྱི་ PDF བདེན་བརྟག་དུས་ལས་ཡོལ་ལོ། ཤོག་བརྙན་བལྟས་ནས་སླར་བདེན་བརྟག་བྱོས་ཤིག།
+ReviewText.ChangePdfVerificationDetails	PDF ཤོག་ངོས {0} དང་བསྟུན་ཏེ་ལག་པས་བདེན་པར་བརྟགས་པ · {1:yyyy-MM-dd HH:mm} UTC
+ReviewText.ChangePdfVerificationStale	འགྱུར་བའམ་དེའི་ཉེ་འཁོར་འདི་ལ་སྔར་གྱི PDF བདེན་བརྟག་དུས་ལས་ཡོལ་ལོ། ཤོག་བརྙན་བལྟས་ནས་སླར་བདེན་བརྟག་བྱོས་ཤིག།
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	བསྒྲུབས་ཟིན་པའི་དཔེ་བསྡུར · ཞུས་དཔེའི་ཟིན་བྲིས་ཀྱི་གནས་མ་བཙལ
 ReviewText.CommittedChangeHeader	འགྱུར་བ {0} · {1} · བསྒྲུབས་ཟིན
 ReviewText.AcceptKeepsTheRevision	ཞུས་དཔེའི་ཡི་གེ་སོར་འཇོག་ཅིང་འགྱུར་བ་བརྟགས་པར་རྟགས་འདེབས་སོ། ཕྱོགས་གང་དུའང་ཅི་ཡང་མི་འཤུའོ།
 ReviewText.ApplyNext	བསྒྲུབ་ནས་ཕྱི་མ
-ReviewText.ApplyWritesTheCorrectionIntoTheRevision	དག་བཅོས་ཀྱི་ཡི་གེ་ཞུས་དཔེར་འབྲི་ཞིང་འགྱུར་བ་ཕྱི་མ་འདེམས་སོ (དག་བཅོས → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་འགྱུར་རོ།
+ReviewText.ApplyWritesTheCorrectionIntoTheRevision	དག་བཅོས་ཀྱི་ཡི་གེ་ཞུས་དཔེར་འབྲི་ཞིང་འགྱུར་བ་ཕྱི་མ་འདེམས་སོ (དག་བཅོས → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་གྱུར་ཏོ།
 ReviewText.ChangeIndexTotal	{0} / {1}
 ReviewText.ChangeOf	འགྱུར་བ {0} / {1} · {2} · {3} · {4}
 ReviewText.MarkPending	སྒུག་པར་རྟགས་གདབ
@@ -3903,7 +3903,7 @@ ReviewText.NextVisibleChange	མངོན་པའི་འགྱུར་བ་
 ReviewText.NoSelectedChange2	བདམས་པའི་འགྱུར་བ་མེད
 ReviewText.Pending	སྒུག་པ
 ReviewText.PreviousVisibleChange	མངོན་པའི་འགྱུར་བ་སྔ་མ ({0})
-ReviewText.RestoreCopiesTheOriginalIntoTheRevision	མ་དཔེའི་ཡི་གེ་ཞུས་དཔེར་འཤུའོ (མ་དཔེ → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་འགྱུར་རོ།
+ReviewText.RestoreCopiesTheOriginalIntoTheRevision	མ་དཔེའི་ཡི་གེ་ཞུས་དཔེར་འཤུའོ (མ་དཔེ → ཞུས་དཔེ)། མ་དཔེ་ནམ་ཡང་མི་གྱུར་ཏོ།
 ReviewText.RestoreOriginal	མ་དཔེ་སླར་གསོ
 ReviewText.Reviewed	བརྟགས་པ
 ReviewText.LinkCodeAndDesignScrolling	བརྡ་ཡིག་དང་དབྱིབས་ཀྱི་འགྲོས་སྦྲེལ
@@ -3912,7 +3912,7 @@ ReviewText.Sync	མཉམ་འགྲོས
 ReviewText.SyncGroupHelp	{0} · {1}། {2}
 ReviewText.SyncIndependenceHelp	“ད་ལྟ་མཉམ་བསྒྲིག” གིས་འཇུག་བཞིན་པའི་ལྟ་ངོས་དང་བསྟུན་ཏེ་སྒྲིག་གོ། མ་བཅུག་པའི་ལྟ་ངོས་རང་དབང་དུ་གནས་སོ།
 ReviewText.SyncLocked	བཅིངས་པ
-ReviewText.SyncManual	ལག་བསྒྲུབ
+ReviewText.SyncManual	ལག་བྱས
 ReviewText.SyncNow	ད་ལྟ་མཉམ་བསྒྲིག
 ReviewText.SyncNowHelp	བདམས་པའི་ཁུངས་དཔེ་འཇུག་བཞིན་པའི་ལྟ་ངོས་དང་བསྟུན་ཏེ་སྒྲིག་གོ།
 ReviewText.SynchronizationOptions	མཉམ་འགྲོས་ཀྱི་གདམ་ཁ
@@ -3926,15 +3926,15 @@ ReviewText.SyncGroupExcludedPanesRemainIndependent	མཉམ་འགྲོས�
 ReviewText.SmoothSyncOn	མཉམ་འགྲོས་ཀྱི་ལྟ་ངོས་རྣམས་སྣེ་འདྲེན་ལྟ་ངོས་ཀྱི་ལུང་ལ་དལ་གྱིས་འགྲོའོ།
 ReviewText.SmoothSyncOff	མཉམ་འགྲོས་ཀྱི་ལྟ་ངོས་རྣམས་ཀྱིས་སྣེ་འདྲེན་ལྟ་ངོས་ཀྱི་ལུང་དེ་མ་ཐག་སྟོན་ནོ།
 ReviewText.StatusReviewedOfTotal	བརྟགས་པ: {0} / {1}
-ReviewText.ChooseComparisonReviewReportDestination	དཔེ་བསྡུར་བརྟག་པའི་སྙན་ཞུའི་ཕྱིར་ .json ཡིག་ཆའི་གནས་ཤིག་འདོམས་ཤིག།
-ReviewText.TheComparisonReviewReportMustUseADifferentPath	དཔེ་བསྡུར་བརྟག་པའི་སྙན་ཞུའི་གནས་ལམ་ནི་མ་དཔེ་དང་ཞུས་དཔེ་དང་ PDF དང་ལས་གཞིའི་གནས་ལམ་ལས་གཞན་དགོས་སོ།
-ReviewText.ReviewReportComparisonChanged	གནས་འདེམས་པའི་སྐབས་སུ་དཔེ་བསྡུར་འགྱུར་རོ། བརྟག་པའི་སྙན་ཞུ་སླར་ཕྱིར་སྐྱོལ་ཞིག།
+ReviewText.ChooseComparisonReviewReportDestination	དཔེ་བསྡུར་བརྟག་པའི་སྙན་ཞུའི་ཕྱིར .json ཡིག་ཆའི་གནས་ཤིག་འདོམས་ཤིག།
+ReviewText.TheComparisonReviewReportMustUseADifferentPath	དཔེ་བསྡུར་བརྟག་པའི་སྙན་ཞུའི་གནས་ལམ་ནི་མ་དཔེ་དང་ཞུས་དཔེ་དང PDF དང་ལས་གཞིའི་གནས་ལམ་ལས་གཞན་དགོས་སོ།
+ReviewText.ReviewReportComparisonChanged	གནས་འདེམས་པའི་སྐབས་སུ་དཔེ་བསྡུར་གྱུར་ཏོ། བརྟག་པའི་སྙན་ཞུ་སླར་ཕྱིར་སྐྱོལ་ཞིག།
 ReviewText.ReviewReportExported	བརྟག་པའི་སྙན་ཞུ་ཕྱིར་བསྐྱལ་ལོ། ཁྱད་པར: {0} (ཐག་མ་བཅད་པ: {1}, བརྟགས་པ: {2}, བརྒལ་བ: {3}, སླར་གསོས་པ: {4})།
 ReviewText.SourceFilesDiffer	མི་འདྲ་བའི་གཞི་ཡིག་གི་ཡིག་ཆ: {0}
-ReviewText.TheSourcesAreIdentical	XHTML དང་ CSS གཞི་ཡིག་གཅིག་མཚུངས་སོ།
+ReviewText.TheSourcesAreIdentical	XHTML དང CSS གཞི་ཡིག་གཅིག་མཚུངས་སོ།
 ReviewText.Change1Of24OCRCorrection	འགྱུར་བ 1 / 24 · OCR དག་བཅོས
 ReviewText.SwapTextPanes	ཡི་གེའི་ལྟ་ངོས་བརྗེ
-ReviewText.ApplyCorrectionAndNext	དག་བཅོས་བསྒྲུབ་ནས་ཕྱི་མར་འགྲོ
+ReviewText.ApplyCorrectionAndNext	དག་བཅོས་བསྒྲུབ་ནས་ཕྱི་མར་བགྲོད
 ReviewText.CompareFootnotesAndEndnotes	ཞབས་མཆན་དང་མཇུག་མཆན་བསྡུར
 ReviewText.CompareMainText	གཞུང་དངོས་བསྡུར
 ReviewText.CompareMainTextAndFootnotes	གཞུང་དངོས་དང་ཞབས་མཆན་བསྡུར
@@ -3949,40 +3949,40 @@ ReviewText.ToggleIgnoringSoftHyphensInComparison	བསྡུར་ཚེ་ས�
 ReviewText.ToggleIgnoringWhitespaceInComparison	བསྡུར་ཚེ་སྟོང་ཆ་མི་རྩི་བ་འཇུག་ལྡོག
 ReviewText.ToggleIncludingHiddenTextInComparison	བསྡུར་ཚེ་སྦས་པའི་ཡི་གེ་བཅུག་པ་འཇུག་ལྡོག
 ReviewText.ToggleReviewedStatus	བརྟགས་པའི་གནས་སྐབས་འཇུག་ལྡོག
-ReviewText.CompareXhtmlAndCssSources	XHTML དང་ CSS གཞི་ཡིག་བསྡུར
+ReviewText.CompareXhtmlAndCssSources	XHTML དང CSS གཞི་ཡིག་བསྡུར
 ReviewText.OpenAnOriginalAndARevisionToCompareTheirSources	གཞི་ཡིག་བསྡུར་བའི་ཕྱིར་མ་དཔེ་དང་ཞུས་དཔེ་ཕྱེས་ཤིག།
 ReviewText.AcceptSelectedRevision	བདམས་པའི་འགྱུར་བ་ལ་ཞུས་དཔེ་བླང
 ReviewText.AcceptVisibleInFile	བདམས་པའི་ཡིག་ཆའི་མངོན་པའི་འགྱུར་ཚན་བླང…
 ReviewText.AcceptVisibleQueue	མངོན་པའི་འགྱུར་བའི་གྲལ་བླང…
 ReviewText.ReviewBatchSelectFile	ཁྱབ་ཁོངས་འདི་སྔོན་བལྟ་བྱེད་པའི་སྔོན་དུ་གཞི་ཡིག་གི་ཡིག་ཆ་ཡོད་པའི་མངོན་པའི་འགྱུར་བ་ཞིག་འདོམས་ཤིག།
 ReviewText.ReviewBatchPendingCorrection	ཚོམས་བླང་བའི་སྔོན་དུ་སྒུག་པའི་དག་བཅོས་བསྒྲུབ་པའམ། དེའི་ཞུས་དཔེའི་ཡི་གེ་སླར་གསོ་བར་བྱོས་ཤིག།
-ReviewText.ReviewBatchChanged	དཔེ་བསྡུར་རམ་ཚོམས་ཀྱི་ཁྱབ་ཁོངས་འགྱུར་རོ། ཚོམས་ཀྱི་སྔོན་བལྟ་སླར་ཕྱེས་ཤིག།
+ReviewText.ReviewBatchChanged	དཔེ་བསྡུར་རམ་ཚོམས་ཀྱི་ཁྱབ་ཁོངས་གྱུར་ཏོ། ཚོམས་ཀྱི་སྔོན་བལྟ་སླར་ཕྱེས་ཤིག།
 ReviewText.RibbonTextGranularity	ཡི་གེའི་ཞིབ་ཚད
 ReviewText.RibbonConfirmChange	འགྱུར་བ་གཏན་ལ་དབབ
-ReviewText.RibbonEditManually	ལག་བསྒྲུབ་ཀྱིས་བཅོས
+ReviewText.RibbonEditManually	ལག་པས་བཅོས
 ReviewText.RibbonSkipChange	འགྱུར་བ་བརྒལ
 ReviewText.RibbonMarkUnresolved	ཐག་མ་བཅད་པར་བཞག
 ReviewText.RibbonSelectedChanges	བདམས་པའི་འགྱུར་བ
 ReviewText.RibbonReviewSelectedChanges	བདམས་པའི་འགྱུར་བ་བརྟག
 ReviewText.RibbonComparisonReviewReport	དཔེ་བསྡུར་བརྟག་པའི་སྙན་ཞུ
-ReviewText.ChangeSkipped	འགྱུར་བ {0} བརྒལ་ལོ། དེ་མ་བརྟགས་པར་གནས་ཤིང་གླེགས་བམ་མ་འགྱུར་རོ།
+ReviewText.ChangeSkipped	འགྱུར་བ {0} བརྒལ་ལོ། དེ་མ་བརྟགས་པར་གནས་ཤིང་གླེགས་བམ་མ་གྱུར་ཏོ།
 ReviewText.ChangeAlreadyUnresolved	བདམས་པའི་འགྱུར་བ་ལ་བསུབ་པར་བྱ་བའི་ཐག་བཅད་མེད་དོ།
 ReviewText.ChangeMarkedUnresolved	འགྱུར་བ {0} སླར་ཐག་མ་བཅད་པར་གྱུར་ཏོ། གླེགས་བམ་གྱི་བཅོས་པ་ཐམས་ཅད་སོར་གནས་སོ།
-ReviewText.ReviewBatchSelectChanges	“འགྱུར་བ” ཐོར་འགྱུར་བ་གཅིག་གམ་དེ་ལས་མང་བ་འདོམས་ཤིག། Ctrl ལམ་ Shift གིས་བདམས་པ་ལ་སྣོན་ནོ།
+ReviewText.ReviewBatchSelectChanges	“འགྱུར་བ” ཐོར་འགྱུར་བ་གཅིག་གམ་དེ་ལས་མང་བ་འདོམས་ཤིག། Ctrl ལམ Shift གིས་བདམས་པ་ལ་སྣོན་ནོ།
 ReviewText.CompareBothBooksBeforeExportingTheReviewReport	བརྟག་པའི་སྙན་ཞུ་ཕྱིར་བསྐྱལ་བའི་སྔོན་དུ། གླེགས་བམ་གཉིས་ཀ་ཕྱེས་ལ་དཔེ་བསྡུར་རྫོགས་པར་སྒུགས་ཤིག།
 ReviewText.UniformTypography	གཅིག་གྱུར་ཡིག་བཟོ
 ReviewText.UniformTypographyRequiresCompare	དབྱིབས་ཀྱི་ལྟ་ངོས་གཉིས་ཀར་གཅིག་གྱུར་ཡིག་བཟོ་སྤྱོད་པའི་ཕྱིར་བསྡུར་བའི་ལས་གནས་ཕྱེས་ཤིག།
-RibbonContractsErrors.ChooseWorkspaceDestination	ལས་གནས་ཀྱི་ཕྱིར་ .bpworkspace ཡིག་ཆ་ཞིག་འདོམས་ཤིག།
+RibbonContractsErrors.ChooseWorkspaceDestination	ལས་གནས་ཀྱི་ཕྱིར .bpworkspace ཡིག་ཆ་ཞིག་འདོམས་ཤིག།
 RibbonContractsErrors.NumberedWorkspaceName	{0} ({1})
 RibbonContractsErrors.TheWorkspaceFileCannotBeRead	ལས་གནས་ཡིག་ཆ་བཀླག་མི་ནུས་སོ།
 RibbonContractsErrors.TheWorkspaceFileIsTooLarge	ལས་གནས་ཡིག་ཆ་ནི་ཡིག་འབྲུ {0} ལས་ཆེའོ།
 RibbonContractsErrors.TheWorkspaceFileMustUseADifferentPath	ལས་གནས་ཡིག་ཆའི་གནས་ལམ་ནི་ཕྱེ་བའི་ཁུངས་དཔེའི་གནས་ལམ་ལས་གཞན་དགོས་སོ།
-RibbonContractsErrors.TooManyCustomWorkspaces	རང་མོས་ལས་གནས་ {0} ལས་མང་བ་འཇོག་མི་ནུས་སོ།
-RibbonContractsErrors.UnsupportedWorkspaceVersion	དཔེ་རིམ {0} ཅན་གྱི་ལས་གནས་ཡིག་ཆ་སྤྱོད་མི་རུང་ངོ་།
-RibbonContractsErrors.WorkspaceDuplicateEntry	ལས་གནས་ཀྱིས་ {0} ལན་གཅིག་ལས་མང་བར་སྨྲའོ།
-RibbonContractsErrors.WorkspaceEntryIsInvalid	ལས་གནས་ཀྱི་ཐོ་ཚན་ “{0}” ནི་མི་རུང་ངོ་།
+RibbonContractsErrors.TooManyCustomWorkspaces	རང་མོས་ལས་གནས {0} ལས་མང་བ་འཇོག་མི་ནུས་སོ།
+RibbonContractsErrors.UnsupportedWorkspaceVersion	དཔེ་རིམ {0} ཅན་གྱི་ལས་གནས་ཡིག་ཆ་ངོ་མི་ཤེས་སོ།
+RibbonContractsErrors.WorkspaceDuplicateEntry	ལས་གནས་ཀྱིས {0} ལན་གཅིག་ལས་མང་བར་སྨྲའོ།
+RibbonContractsErrors.WorkspaceEntryIsInvalid	ལས་གནས་ཀྱི་ཐོ་ཚན “{0}” ནི་མི་རུང་ངོ་།
 RibbonContractsErrors.WorkspaceHasNoTabs	ལས་གནས་ཀྱིས་དར་ལེབ་ཀྱི་གདོང་དར་ཅི་ཡང་མི་སྟོན་ནོ།
-RibbonContractsErrors.WorkspaceInitialTabNotOffered	ལས་གནས་ཀྱི་ཐོག་མའི་གདོང་དར་ “{0}” ནི་དེས་མི་སྟོན་ནོ།
+RibbonContractsErrors.WorkspaceInitialTabNotOffered	ལས་གནས་ཀྱི་ཐོག་མའི་གདོང་དར “{0}” ནི་དེས་མི་སྟོན་ནོ།
 RibbonContractsErrors.WorkspaceLayoutDoesNotFit	ལས་གནས་ཀྱི་འགོད་ལུགས་ནི་དེའི་ལས་ཀའི་རིགས་སུ་མི་གཏོགས་སོ།
 RibbonContractsErrors.WorkspaceNameIsInvalid	ལས་གནས་དང་དར་ལེབ་ཀྱི་གདོང་དར་དང་སྡེ་ཚན་ལ་ཡིག་འབྲུ {0} ལས་མི་མང་བའི་མིང་ཞིག་དགོས་སོ།
 RibbonText.ApplyDrafts	ཟིན་བྲིས་བསྒྲུབ
@@ -4000,7 +4000,7 @@ RibbonText.Proofing	ཞུ་དག
 RibbonText.ResizeSourceColumns	གཞི་ཡིག་གི་ཀེར་གྲལ་ཆེ་ཆུང་བརྗེ…
 RibbonText.Ruler	ཐིག་ཤིང
 RibbonText.Size	ཆེ་ཆུང
-RibbonText.Structure	གྲུབ་ལུགས
+RibbonText.Structure	གྲུབ་ཚུལ
 RibbonText.Table	རེའུ་མིག
 RibbonText.ValidationProfileCommand	སྒྲིག་གཞི
 RibbonText.RibbonTocEntry	དཀར་ཆག་གི་ཐོ་ཚན
@@ -4016,14 +4016,14 @@ RibbonText.RibbonSpineOrder	ཀློག་རིམ
 RibbonText.RibbonBookLanguage	གླེགས་བམ་གྱི་སྐད
 RibbonText.RibbonCover	མདུན་ཤོག
 RibbonText.RibbonIdentifiers	ངོས་འཛིན་རྟགས
-RibbonText.RibbonPackage	ཐུམ་སྒྲིལ
+RibbonText.RibbonPackage	ཐུམ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
 RibbonText.RibbonJson	JSON
 RibbonText.RibbonExportReport	སྙན་ཞུ་ཕྱིར་བསྐྱལ
 RibbonText.RibbonCheckScope	བརྟག་པའི་ཁྱབ་ཁོངས
 RibbonText.RibbonChecks	བརྟག་པ
-RibbonText.RibbonSelectionLanguage	བདམས་པའི་སྐད
+RibbonText.RibbonSelectionLanguage	བདམས་པའི་ཡི་གེའི་སྐད
 RibbonText.RibbonAddWord	ཚིག་བསྣན
 RibbonText.RibbonIgnore	མི་རྩི
 RibbonText.RibbonReplacementLists	ཚབ་ཀྱི་ཐོ…
@@ -4037,7 +4037,7 @@ RibbonText.RibbonPreviousProblem	སྐྱོན་སྔ་མ
 RibbonText.RibbonNextProblem	སྐྱོན་ཕྱི་མ
 RibbonText.RibbonFindings	རྙེད་དོན
 RibbonText.RibbonProblems	སྐྱོན
-RibbonText.RibbonProblemSeverity	ལྕི་ཡང
+RibbonText.RibbonProblemSeverity	ཚབས་ཚད
 RibbonText.RibbonValidationProfiles	སྒྲིག་གཞི
 RibbonText.RibbonEpubCheck	EPUBCheck
 RibbonText.RibbonAllIssues	སྐྱོན་ཐམས་ཅད
@@ -4045,7 +4045,7 @@ RibbonText.RibbonOcr	OCR
 RibbonText.RibbonIssueFilter	སྐྱོན་གྱི་བཙག་པ
 RibbonText.RibbonPaginated	ཤོག་ངོས་སུ་བགོས་པ
 RibbonText.RibbonBlockBoundaries	དུམ་བུའི་མཚམས
-RibbonText.RibbonDirectFormatting	ཐད་ཀྱི་ཡིག་བཀོད
+RibbonText.RibbonDirectFormatting	ཐད་ཀར་གྱི་ཡིག་བཀོད
 RibbonText.RibbonOcrDifferences	OCR ཁྱད་པར
 RibbonText.RibbonSearchPanel	འཚོལ་བའི་པང་ལེབ
 RibbonText.RibbonSearch	འཚོལ་བ
@@ -4062,12 +4062,12 @@ RibbonText.RibbonDeleteColumn	ཀེར་གྲལ་བསུབ
 RibbonText.RibbonRowsColumns	འཕྲེད་གྲལ་དང་ཀེར་གྲལ
 RibbonText.RibbonCellProperties	མིག་གི་གཤིས
 RibbonText.RibbonCells	མིག
-RibbonText.RibbonHeaderRow	འགོ་བྱང་གི་གྲལ
+RibbonText.RibbonHeaderRow	འགོ་བྱང་འཕྲེད་གྲལ
 RibbonText.RibbonTableProperties	རེའུ་མིག་གི་གཤིས
 RibbonText.RibbonReplaceImage	རི་མོ་བརྗེ
 RibbonText.RibbonAltText	ཚབ་ཡིག
 RibbonText.RibbonLayout	འགོད་ལུགས
-RibbonText.RibbonGoToReference	སྟོན་བྱེད་ལ་འགྲོ
+RibbonText.RibbonGoToReference	སྟོན་བྱེད་ལ་བགྲོད
 RibbonText.RibbonRenumber	གྲངས་སླར་གདབ
 RibbonText.RibbonEditReference	སྟོན་བྱེད་བཅོས
 RibbonText.RibbonEditLink	འབྲེལ་ཐག་བཅོས
@@ -4081,10 +4081,10 @@ RibbonText.RibbonMarkIndexEntry	ཚིག་ཐོའི་ཚིག་ལ་ར
 RibbonText.RibbonZotero	Zotero
 RibbonText.RibbonConnectZotero	སྦྲེལ
 RibbonText.RibbonUpdateZoteroRecords	ཁུངས་ཐོ་གསར་བཅོས
-RibbonText.RibbonConnectZoteroWeb	དྲ་བའི་ API
-RibbonText.RibbonRefreshZoteroWeb	Zotero དྲ་བའི་ API གསར་བལྟ
-RibbonText.RibbonDisconnectZoteroWeb	Zotero དྲ་བའི་ API དབྲལ
-RibbonText.RibbonStartComparison	དཔེ་བསྡུར་འགོ་བཙུགས
+RibbonText.RibbonConnectZoteroWeb	དྲ་བའི API
+RibbonText.RibbonRefreshZoteroWeb	Zotero དྲ་བའི API གསར་བལྟ
+RibbonText.RibbonDisconnectZoteroWeb	Zotero དྲ་བའི API འབྲེལ་བ་གཅད
+RibbonText.RibbonStartComparison	དཔེ་བསྡུར་བརྩམ
 RibbonText.WorkspaceLayouts	ལས་གནས་ཀྱི་འགོད་ལུགས
 RibbonText.CurrentLayoutFormat	{0} · ད་ལྟ་བ
 RibbonText.RibbonThreeWayComparison	གསུམ་བསྡུར
@@ -4104,38 +4104,38 @@ RichContentText.AddTableColumnAfter	རྗེས་སུ་ཀེར་གྲ�
 RichContentText.AddTableColumnBefore	སྔོན་དུ་ཀེར་གྲལ་བསྣན
 RichContentText.AddTableRowAbove	སྟེང་དུ་འཕྲེད་གྲལ་བསྣན
 RichContentText.AddTableRowBelow	འོག་ཏུ་འཕྲེད་གྲལ་བསྣན
-RichContentText.AnchorHelp	འབྲེལ་གཟེར་འདི་ {0} ན་འབྲེལ་ཐག་གི་དམིགས་ཡུལ་དུ་འགྱུར་རོ། དེའི་ ID ཡིག་ཚགས་འདི་ན་གཅིག་པུ་དགོས་སོ། ཉེ་འཁོར་གྱི་ཡི་གེ་དང་ ID མི་འགྱུར་རོ།
-RichContentText.AnchorId	འབྲེལ་གཟེར་ ID
+RichContentText.AnchorHelp	འབྲེལ་གཟེར་འདི {0} ན་འབྲེལ་ཐག་གི་དམིགས་ཡུལ་དུ་གྱུར་ཏོ། དེའི ID ཡིག་ཚགས་འདི་ན་གཅིག་པུ་དགོས་སོ། ཉེ་འཁོར་གྱི་ཡི་གེ་དང ID མི་གྱུར་ཏོ།
+RichContentText.AnchorId	འབྲེལ་གཟེར ID
 RichContentText.ApplyFootnote	ཞབས་མཆན་བསྒྲུབ
 RichContentText.ApplyImage	རི་མོ་བསྒྲུབ
 RichContentText.ApplyPageMarker	ཤོག་རྟགས་བསྒྲུབ
 RichContentText.ChooseBookImage	གླེགས་བམ་འདིའི་རི་མོ་ཞིག་གདམ
-RichContentText.ClipboardTableFirstRow	གྲལ་དང་པོ: {0}
+RichContentText.ClipboardTableFirstRow	འཕྲེད་གྲལ་དང་པོ: {0}
 RichContentText.ClipboardTableHeaderRow	འཕྲེད་གྲལ་དང་པོ་ཀེར་གྲལ་གྱི་འགོ་བྱང་དུ་སྤྱད
 RichContentText.ClipboardTableSize	འཕྲེད་གྲལ {0} × ཀེར་གྲལ {1}
-RichContentText.CrossReferenceHelp	བདམས་པའི་ཡི་གེ་བདམས་པའི་དམིགས་ཡུལ་དང་ལྟོས་བཅས་ཀྱི་ནང་གི་སྟོན་བྱེད་ཀྱིས་སྦྲེལ་ལོ། ཡི་གེ་ཉིད་མི་འགྱུར་རོ།
+RichContentText.CrossReferenceHelp	བདམས་པའི་ཡི་གེ་བདམས་པའི་དམིགས་ཡུལ་དང་ལྟོས་བཅས་ཀྱི་ནང་གི་སྟོན་བྱེད་ཀྱིས་སྦྲེལ་ལོ། ཡི་གེ་ཉིད་མི་གྱུར་ཏོ།
 RichContentText.CrossReferenceTarget	དམིགས་ཡུལ
 RichContentText.CrossReferenceTargetRow	{0} — {1}
 RichContentText.DeleteTableColumn	རེའུ་མིག་གི་ཀེར་གྲལ་བསུབ
 RichContentText.DeleteTableRow	རེའུ་མིག་གི་འཕྲེད་གྲལ་བསུབ
 RichContentText.EditFigureCaption	དཔེ་རིས་ཀྱི་འགྲེལ་བྱང་བཅོས
 RichContentText.EditTableCaption	རེའུ་མིག་གི་འགྲེལ་བྱང་བཅོས
-RichContentText.FootnoteBacklinkLabel	ལྡོག་ཐག་གི་ཁ་བྱང
+RichContentText.FootnoteBacklinkLabel	ཕྱིར་ལོག་འབྲེལ་ཐག་གི་ཁ་བྱང
 RichContentText.FootnoteBodyText	ཞབས་མཆན་གྱི་ཡི་གེ
-RichContentText.FootnoteEditingHelp	མཆན་གྱི་སྟོན་བྱེད་དང་ལུས་དང་ཕན་ཚུན་གྱི་ལྡོག་ཐག་ལྷན་ཅིག་བསྐྲུན་པའམ་བཅོས་པར་བྱོས་ཤིག། སྒུག་པའི་ཟིན་བྲིས་རུང་བ་ནི་བཟློག་པའི་གོམ་པ་ལོགས་པ་ཞིག་ཏུ་ཐོག་མར་སྒྲུབ་བོ། ཡོད་པའི་ཕྲེང་ནང་གི་ཡིག་བཀོད་དང་ ID སོར་གནས་སོ།
-RichContentText.FootnoteNumberingHelp	གྲངས་ནི་ཀློག་རིམ་བཞིན་ནོ། ལན་མང་དུ་སྟོན་པའི་མཆན་གྱིས་གྲངས་གཅིག་འཛིན་ཅིང་དེའི་ལྡོག་ཐག་གིས་དེ་སྟོན་ནོ། ཁ་བྱང་སོར་བཞག་པའི་ཕྱིར་གྲལ་གྱི་རྟགས་སུབས་ཤིག། གྲངས་མེད་པའི་རྟགས་ནམ་ཡང་མི་འགྱུར་རོ།
-RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (ལྡོག་ཐག: {3})
+RichContentText.FootnoteEditingHelp	མཆན་གྱི་སྟོན་བྱེད་དང་ལུས་དང་ཕན་ཚུན་གྱི་ཕྱིར་ལོག་འབྲེལ་ཐག་ལྷན་ཅིག་བསྐྲུན་པའམ་བཅོས་པར་བྱོས་ཤིག། སྒུག་པའི་ཟིན་བྲིས་རུང་བ་ནི་བཟློག་པའི་གོམ་པ་ལོགས་པ་ཞིག་ཏུ་ཐོག་མར་སྒྲུབ་བོ། ཡོད་པའི་ཕྲེང་ནང་གི་ཡིག་བཀོད་དང ID སོར་གནས་སོ།
+RichContentText.FootnoteNumberingHelp	གྲངས་ནི་ཀློག་རིམ་བཞིན་ནོ། ལན་མང་དུ་སྟོན་པའི་མཆན་གྱིས་གྲངས་གཅིག་འཛིན་ཞིང་དེའི་ཕྱིར་ལོག་འབྲེལ་ཐག་གིས་དེ་སྟོན་ནོ། ཁ་བྱང་སོར་བཞག་པའི་ཕྱིར་གྲལ་གྱི་རྟགས་སུབས་ཤིག། གྲངས་མེད་པའི་རྟགས་ནམ་ཡང་མི་གྱུར་ཏོ།
+RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (ཕྱིར་ལོག་འབྲེལ་ཐག: {3})
 RichContentText.FootnoteNumberingSummary	ཀློག་རིམ་ན་གྲངས་ཅན་གྱི་སྟོན་བྱེད: {0}; འགྱུར་བའི་ཁ་བྱང: {1}
 RichContentText.FootnoteReferenceLabel	སྟོན་བྱེད་ཀྱི་ཁ་བྱང
 RichContentText.FootnoteTargetContext	སྟོན་བྱེད: {0} · མཆན: {1} · འདི་ལ་སྟོན་པའི་སྟོན་བྱེད: {2}
 RichContentText.ImageAlternativeText	ཚབ་ཡིག (རྒྱན་གྱི་རི་མོ་ལ་སྟོང་པ)
 RichContentText.ImageDescriptionTitle	འགྲེལ་བཤད (title)
-RichContentText.ImageEditingHelp	ཡོད་པའི་རི་མོ་འདོམས་པའམ། PNG, JPEG, GIF, WebP ཡིག་ཆ་ཞིག་ནང་དུ་དྲོངས་ཤིག། ཚབ་ཡིག་དང་། འདོད་ན་ཆེ་ཆུང་དང་། title འགྲེལ་བཤད་བྲིས་ཤིག། ཐོར་བཀོད་ཟིན་པའི་རི་མོས་ཟིན་བྲིས་དང་བཟློག་པའི་ཐུན་མོང་གི་ལོ་རྒྱུས་སྤྱོད་དོ།
+RichContentText.ImageEditingHelp	ཡོད་པའི་རི་མོ་འདེམས་པའམ། PNG, JPEG, GIF, WebP ཡིག་ཆ་ཞིག་ནང་དུ་དྲོངས་ཤིག། ཚབ་ཡིག་དང་། འདོད་ན་ཆེ་ཆུང་དང་། title འགྲེལ་བཤད་བྲིས་ཤིག། ཐོར་བཀོད་ཟིན་པའི་རི་མོས་ཟིན་བྲིས་དང་བཟློག་པའི་ཐུན་མོང་གི་ལོ་རྒྱུས་སྤྱོད་དོ།
 RichContentText.ImageHeightPixels	རིས་འབྲུའི་མཐོ་ཚད (སྟོང་ན་རང་འགྲུབ)
-RichContentText.ImageImportCheckpointHelp	རི་མོ་ནང་དུ་དྲང་བའམ་ཐོར་འགོད་པས་ EPUB ཡིག་ཆའི་ཐོ་གསར་དུ་བཅོས་ཤིང། སྒུག་པའི་ཟིན་བྲིས་རུང་བ་བཟློག་པའི་གོམ་པ་ལོགས་པ་ཞིག་ཏུ་སྒྲུབ་བོ། མི་རུང་བའི་ཟིན་བྲིས་ཀྱིས་ནང་དུ་འདྲེན་པ་འགོག་ཅིང་ཉམས་པ་མེད་པར་གནས་སོ།
+RichContentText.ImageImportCheckpointHelp	རི་མོ་ནང་དུ་དྲང་བའམ་ཐོར་འགོད་པས EPUB ཡིག་ཆའི་ཐོ་གསར་དུ་བཅོས་ཤིང་། སྒུག་པའི་ཟིན་བྲིས་རུང་བ་བཟློག་པའི་གོམ་པ་ལོགས་པ་ཞིག་ཏུ་སྒྲུབ་བོ། མི་རུང་བའི་ཟིན་བྲིས་ཀྱིས་ནང་དུ་འདྲེན་པ་འགོག་ཅིང་ཉམས་པ་མེད་པར་གནས་སོ།
 RichContentText.ImageWidthPixels	རིས་འབྲུའི་ཞེང་ཚད (སྟོང་ན་རང་འགྲུབ)
 RichContentText.ImportImageFile	རི་མོའི་ཡིག་ཆ་ནང་དུ་དྲང
-RichContentText.IndexEntryExisting	{0} ན་ཡོད་པའི་ཚིག་ཐོར་ཚིག་འདི་གནས་སྟོན {1} དང་བཅས་ཏེ་ཡོད་ཟིན་ཏོ། འབྱུང་ས་འདི་དེའི་རྗེས་མར་འགྱུར་རོ།
+RichContentText.IndexEntryExisting	{0} ན་ཡོད་པའི་ཚིག་ཐོར་ཚིག་འདི་གནས་སྟོན {1} དང་བཅས་ཏེ་ཡོད་ཟིན་ཏོ། འབྱུང་ས་འདི་དེའི་རྗེས་མར་གྱུར་ཏོ།
 RichContentText.IndexEntryNew	{0} ན་ཡོད་པའི་ཚིག་ཐོར་ཚིག་འདིའི་ཐོ་ཚན་གསར་པ་ཞིག་སྣོན་ནོ།
 RichContentText.IndexTerm	ཚིག་ཐོའི་ཚིག
 RichContentText.InsertAnchorAction	གཞུག
@@ -4145,9 +4145,9 @@ RichContentText.InsertOrEditFootnote	ཞབས་མཆན་གཞུག་པ�
 RichContentText.InsertOrEditImage	རི་མོ་གཞུག་པའམ་བཅོས
 RichContentText.InsertOrEditPageMarker	ཤོག་རྟགས་གཞུག་པའམ་བཅོས
 RichContentText.InsertOrEditTable	རེའུ་མིག་གཞུག་པའམ་བཅོས
-RichContentText.NoCrossReferenceTargets	གླེགས་བམ་ན་ ID གཅིག་པུ་བ་ཡོད་པའི་འགོ་བྱང་ངམ་དཔེ་རིས་སམ་རེའུ་མིག་གམ་འབྲེལ་གཟེར་མེད་དོ།
-RichContentText.PageMarkerEditingHelp	སྟོང་ཆའམ་མངོན་པའི་ཡི་གེ་མ་བསྣན་པར་དོན་གྱི་རྟགས་སྟོང་པ་ཞིག་འཇུག་གོ། དེའི་དཔར་མའི་ཁ་བྱང་དང་ XML ID གཅིག་པུ་བ་ཆོས་ཤིག། མིང་བརྗེས་པའི་ནང་གི་ XML འབྲེལ་ཐག་ལྷན་ཅིག་གསར་དུ་བཅོས་སོ། ཟིན་བྲིས་རུང་བ་ནི་བཟློག་པའི་གོམ་པ་ལོགས་པའོ།
-RichContentText.PageMarkerElementId	རྟགས་ཀྱི་ ID (XML མིང)
+RichContentText.NoCrossReferenceTargets	གླེགས་བམ་ན ID གཅིག་པུ་བ་ཡོད་པའི་འགོ་བྱང་ངམ་དཔེ་རིས་སམ་རེའུ་མིག་གམ་འབྲེལ་གཟེར་མེད་དོ།
+RichContentText.PageMarkerEditingHelp	སྟོང་ཆའམ་མངོན་པའི་ཡི་གེ་མ་བསྣན་པར་དོན་གྱི་རྟགས་སྟོང་པ་ཞིག་འཇུག་གོ། དེའི་དཔར་མའི་ཁ་བྱང་དང XML ID གཅིག་པུ་བ་ཆོས་ཤིག། མིང་བརྗེས་པའི་ནང་གི XML འབྲེལ་ཐག་ལྷན་ཅིག་གསར་དུ་བཅོས་སོ། ཟིན་བྲིས་རུང་བ་ནི་བཟློག་པའི་གོམ་པ་ལོགས་པའོ།
+RichContentText.PageMarkerElementId	རྟགས་ཀྱི ID (XML མིང)
 RichContentText.PrintedPageLabel	དཔར་མའི་ཤོག་ངོས་ཁ་བྱང
 RichContentText.ProfileDisallowsFootnoteHelp	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་ཞབས་མཆན་འདི་ལ་དགོས་པའི་ཆ་ཤས་སམ་ཁྱད་ཆོས་མི་གནང་ངོ་།
 RichContentText.ProfileDisallowsImagesHelp	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་གཞི་གནས་དང་ཚབ་ཡིག་གི་ཁྱད་ཆོས་ཅན་གྱི་རི་མོའི་ཆ་ཤས་མི་གནང་ངོ་།
@@ -4163,62 +4163,62 @@ RichContentText.RibbonSplitCell	མིག་བགོ
 RichContentText.RibbonTableFromClipboard	སྐབས་སྣོད་ལས་རེའུ་མིག
 RichContentText.TableCaption	འགྲེལ་བྱང
 RichContentText.TableColumns	ཀེར་གྲལ
-RichContentText.TableEditingHelp	འཕྲེད་གྲལ་དང་ཀེར་གྲལ་དང་འགོ་བྱང་དང་འགྲེལ་བྱང་གིས་ཟིན་བྲིས་བཟློག་པའི་ཐུན་མོང་གི་ལོ་རྒྱུས་སྤྱོད་དོ། བསྡེབས་པའི་མིག་གི་ནང་དོན་དང་གྲལ་གྱི་སྡེ་ཚན་དང་འགོ་བྱང་གི་འབྲེལ་བ་ནི་མིག་ལུས་པའི་སར་སོར་གནས་སོ། གྲལ་བསུབས་ན་དེ་ཁོ་ནའི་མིག་འབྱིན་ནོ། སྤྱོད་མི་རུང་བའི་གྲུབ་ལུགས་བརྡ་ཡིག་ན་བཅོས་རུང་ངོ་།
+RichContentText.TableEditingHelp	འཕྲེད་གྲལ་དང་ཀེར་གྲལ་དང་འགོ་བྱང་དང་འགྲེལ་བྱང་གིས་ཟིན་བྲིས་བཟློག་པའི་ཐུན་མོང་གི་ལོ་རྒྱུས་སྤྱོད་དོ། བསྡེབས་པའི་མིག་གི་ནང་དོན་དང་གྲལ་གྱི་སྡེ་ཚན་དང་འགོ་བྱང་གི་འབྲེལ་བ་ནི་མིག་ལུས་པའི་སར་སོར་གནས་སོ། གྲལ་བསུབས་ན་དེ་ཁོ་ནའི་མིག་འབྱིན་ནོ། ངོ་མི་ཤེས་པའི་གྲུབ་ཚུལ་བརྡ་ཡིག་ན་བཅོས་རུང་ངོ་།
 RichContentText.TableFirstRowHeaders	འཕྲེད་གྲལ་དང་པོ་ཀེར་གྲལ་གྱི་འགོ་བྱང་དུ་སྤྱད
-RichContentText.TableInsertionHelp	འགོད་རྟགས་དོན་ཚན་ནམ་འགོ་བྱང་ན་ཞོག་ཅིག། དེའི་རྗེས་སུ་དོན་ལྡན་གྱི་ XHTML རེའུ་མིག་གསར་པ་ཞིག་འཇུག་གོ།
+RichContentText.TableInsertionHelp	འགོད་རྟགས་དོན་ཚན་ནམ་འགོ་བྱང་ན་ཞོག་ཅིག། དེའི་རྗེས་སུ་དོན་ལྡན་གྱི XHTML རེའུ་མིག་གསར་པ་ཞིག་འཇུག་གོ།
 RichContentText.TableOperation	རེའུ་མིག་གི་བྱ་བ
 RichContentText.TableRows	འཕྲེད་གྲལ
 RichContentText.TableSelectionContext	རེའུ་མིག: འཕྲེད་གྲལ {0}, ཀེར་གྲལ {1}། བདམས་པའི་མིག་གི་འགོ་ནི་འཕྲེད་གྲལ {2}, ཀེར་གྲལ {3} ན་ཡོད་དོ།
 RichContentText.ToggleTableHeaderColumn	རེའུ་མིག་གི་འགོ་བྱང་ཀེར་གྲལ་འཇུག་ལྡོག
 RichContentText.ToggleTableHeaderRow	རེའུ་མིག་གི་འགོ་བྱང་འཕྲེད་གྲལ་འཇུག་ལྡོག
-RichContentText.ExistingLinkTargets	ད་ལྟའི་ཟིན་བྲིས་ན་ཡོད་པའི་ ID དམིགས་ཡུལ
+RichContentText.ExistingLinkTargets	ད་ལྟའི་ཟིན་བྲིས་ན་ཡོད་པའི ID དམིགས་ཡུལ
 RichContentText.InsertOrEditLink	འབྲེལ་ཐག་གཞུག་པའམ་བཅོས
-RichContentText.LinkEditingHelp	ཡོད་པའི་ ID ཞིག་འདོམས་པའམ། གླེགས་བམ་ནང་གི་སྟོན་བྱེད་དམ་ http, https, mailto, tel URL ཞིག་བྲིས་ཤིག། ནང་གི་དམིགས་ཡུལ་ད་ལྟའི་ཟིན་བྲིས་དང་བསྟུན་ཏེ་རྟོག་གོ། འགྱུར་བས་ཟིན་བྲིས་དང་བཟློག་པའི་ཐུན་མོང་གི་ལོ་རྒྱུས་སྤྱོད་དོ།
+RichContentText.LinkEditingHelp	ཡོད་པའི ID ཞིག་འདེམས་པའམ། གླེགས་བམ་ནང་གི་སྟོན་བྱེད་དམ http, https, mailto, tel URL ཞིག་བྲིས་ཤིག། ནང་གི་དམིགས་ཡུལ་ད་ལྟའི་ཟིན་བྲིས་དང་བསྟུན་ཏེ་རྟོག་གོ། འགྱུར་བས་ཟིན་བྲིས་དང་བཟློག་པའི་ཐུན་མོང་གི་ལོ་རྒྱུས་སྤྱོད་དོ།
 RichContentText.LinkReference	འབྲེལ་ཐག་གི་སྟོན་བྱེད
 RichContentText.LinkReferencePlaceholder	#existing-id, chapter.xhtml#existing-id འམ https://example.com
 RichContentText.ProfileDisallowsLinksHelp	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་འབྲེལ་ཐག་གསར་པའམ་བསྒྱུར་བ་མི་གནང་ངོ་། ཡི་གེ་དང་རྩོམ་པ་པོའི་ཁྱད་ཆོས་སོར་བཞག་ནས་ཡོད་པའི་འབྲེལ་ཐག་དབྱུང་རུང་ངོ་།
 RichContentText.RemoveLink	འབྲེལ་ཐག་དབྱུང
-RichContentText.EndnoteInserted	མཇུག་མཆན་བཅུག་གོ། དེའི་ལུས་ {0} ན་ཡོད་དོ།
-RichContentText.FootnoteEditContextChanged	བཅོས་པའི་སྒེའུ་ཁུང་ཕྱེ་བའི་སྐབས་སུ་ཞབས་མཆན་གྱི་ཉེ་འཁོར་འགྱུར་རོ། ཕྱིས་ཀྱི་བཅོས་པ་སོར་གནས་སོ།
-RichContentText.FootnoteUpdated	ཞབས་མཆན་གྱི་སྟོན་བྱེད་དང་ལུས་དང་ལྡོག་ཐག་གསར་དུ་བཅོས་སོ།
-RichContentText.IndexEntryAdded	“{0}” ནི་ {1} ན་ཡོད་པའི་ཚིག་ཐོར་བསྣན་ནོ།
+RichContentText.EndnoteInserted	མཇུག་མཆན་བཅུག་གོ། དེའི་ལུས {0} ན་ཡོད་དོ།
+RichContentText.FootnoteEditContextChanged	བཅོས་པའི་སྒེའུ་ཁུང་ཕྱེ་བའི་སྐབས་སུ་ཞབས་མཆན་གྱི་ཉེ་འཁོར་གྱུར་ཏོ། ཕྱིས་ཀྱི་བཅོས་པ་སོར་གནས་སོ།
+RichContentText.FootnoteUpdated	ཞབས་མཆན་གྱི་སྟོན་བྱེད་དང་ལུས་དང་ཕྱིར་ལོག་འབྲེལ་ཐག་གསར་དུ་བཅོས་སོ།
+RichContentText.IndexEntryAdded	“{0}” ནི {1} ན་ཡོད་པའི་ཚིག་ཐོར་བསྣན་ནོ།
 RichContentText.IndexGenerated	ཚིག་ཐོ་སླར་བསྐྲུན་ནོ། {1} ན་ཐོ་ཚན: {0}
-RichContentText.IndexPreview	{1} ན་ཡོད་པའི་ཚིག་ཐོས་ཐོ་ཚན {0} འཛིན་པར་འགྱུར་རོ། བསྣན་པའི་རྟགས་བཏབ་པའི་འབྱུང་ས: {2}; ཕྱུང་བའི་འབྱུང་ས་མེད་པའི་གནས་སྟོན: {3}
+RichContentText.IndexPreview	{1} ན་ཡོད་པའི་ཚིག་ཐོས་ཐོ་ཚན {0} འཛིན་པར་གྱུར་ཏོ། བསྣན་པའི་རྟགས་བཏབ་པའི་འབྱུང་ས: {2}; ཕྱུང་བའི་འབྱུང་ས་མེད་པའི་གནས་སྟོན: {3}
 RichContentText.IndexPreviewLine	{0}  ({1})
-RichContentText.IndexGoTo	གནས་ལ་འགྲོ
+RichContentText.IndexGoTo	གནས་ལ་བགྲོད
 RichContentText.IndexNoPlaces	ཐོ་ཚན་འདིས་རྟགས་བཏབ་པའི་གནས་གང་ཡང་མི་སྟོན་ནོ། བྲིས་པ་བཞིན་སོར་གནས་སོ།
 RichContentText.IndexPane	ཚིག་ཐོ
-RichContentText.IndexPlaceMissing	གནས་འདི་ {0} ན་ཡོད་པའི་ད་ལྟའི་ཟིན་བྲིས་སུ་མི་རྙེད་དོ། ཟིན་བྲིས་བཅོས་པའམ་བསྒྲུབ་པར་བྱོས་ཤིག།
+RichContentText.IndexPlaceMissing	གནས་འདི {0} ན་ཡོད་པའི་ད་ལྟའི་ཟིན་བྲིས་སུ་མི་རྙེད་དོ། ཟིན་བྲིས་བཅོས་པའམ་བསྒྲུབ་པར་བྱོས་ཤིག།
 RichContentText.IndexPlaces	རྟགས་བཏབ་པའི་གནས
 RichContentText.IndexReading	ཚིག་ཐོ་ཀློག་བཞིན་པ…
 RichContentText.IndexSummary	{1} ན་ཡོད་པའི་ཚིག་ཐོ་ད་ལྟ་བ་དང་མཐུན་ནོ། ཐོ་ཚན: {0}
 RichContentText.IndexTerms	ཚིག་ཐོའི་ཐོ་ཚན
-RichContentText.NoIndexTerms	གླེགས་བམ་ན་རྟགས་བཏབ་པའི་ཚིག་ཐོའི་ཚིག་མེད་དོ། ཐོག་མར་ “ཚིག་ཐོའི་ཚིག་ལ་རྟགས་གདབ” ཀྱིས་ཚིག་ལ་རྟགས་ཐོབ་ཅིག།
-RichContentText.RemoveFootnoteAndBody	སྟོན་བྱེད {0} དབྱུང་ངམ། དེ་ནི་མཆན་དེའི་སྟོན་བྱེད་ཐ་མ་ཡིན་པས་ {1} ན་ཡོད་པའི་མཆན་གྱི་ལུས་ཀྱང་སུབ་བོ། “{2}”། “བཟློག” གིས་གཉིས་ཀ་སླར་གསོའོ།
-RichContentText.RemoveFootnoteReferenceOnly	སྟོན་བྱེད {0} དང་དེའི་ལྡོག་ཐག་དབྱུང་ངམ། མཆན་གྱི་ལུས་ནི་དེའི་སྟོན་བྱེད་གཞན {1} ཡི་ཕྱིར་གནས་སོ།
+RichContentText.NoIndexTerms	གླེགས་བམ་ན་རྟགས་བཏབ་པའི་ཚིག་ཐོའི་ཚིག་མེད་དོ། ཐོག་མར “ཚིག་ཐོའི་ཚིག་ལ་རྟགས་གདབ” ཀྱིས་ཚིག་ལ་རྟགས་ཐོབ་ཅིག།
+RichContentText.RemoveFootnoteAndBody	སྟོན་བྱེད {0} དབྱུང་ངམ། དེ་ནི་མཆན་དེའི་སྟོན་བྱེད་ཐ་མ་ཡིན་པས {1} ན་ཡོད་པའི་མཆན་གྱི་ལུས་ཀྱང་སུབ་བོ། “{2}”། “བཟློག” གིས་གཉིས་ཀ་སླར་གསོའོ།
+RichContentText.RemoveFootnoteReferenceOnly	སྟོན་བྱེད {0} དང་དེའི་ཕྱིར་ལོག་འབྲེལ་ཐག་དབྱུང་ངམ། མཆན་གྱི་ལུས་ནི་དེའི་སྟོན་བྱེད་གཞན་གྱི་ཕྱིར་གནས་སོ། སྟོན་བྱེད་གཞན: {1}
 RichContentText.RibbonInsertIndex	ཚིག་ཐོ་གཞུག
 RichContentText.ActiveProfileDisallowsImage	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་བསྟན་པའི་རི་མོའི་ཆ་ཤས་སམ་ཁྱད་ཆོས་མི་གནང་ངོ་།
-RichContentText.ActiveProfileDisallowsLinks	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་འབྲེལ་གཟེར་གྱི་ཆ་ཤས་དང་ href ཁྱད་ཆོས་མི་གནང་ངོ་།
+RichContentText.ActiveProfileDisallowsLinks	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་འབྲེལ་གཟེར་གྱི་ཆ་ཤས་དང href ཁྱད་ཆོས་མི་གནང་ངོ་།
 RichContentText.ActiveProfileDisallowsTableEdit	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་བསྒོ་ཚིག་འདིས་དགོས་པའི་རེའུ་མིག་གི་ཆ་ཤས་སམ་ཁྱད་ཆོས་མི་གནང་ངོ་།
 RichContentText.CaptionDisallowedByProfile	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་འགྲེལ་བྱང་གི་ཆ་ཤས་འདི་མི་གནང་ངོ་།
-RichContentText.CaptionIsAmbiguous	དཔེ་རིས་སམ་རེའུ་མིག་འདི་ལ་འགྲེལ་བྱང་མང་པོ་ཡོད་དོ། འགྲེལ་བྱང་བཅོས་པའི་སྔོན་དུ་དེའི་ XHTML ཆོས་ཤིག།
+RichContentText.CaptionIsAmbiguous	དཔེ་རིས་སམ་རེའུ་མིག་འདི་ལ་འགྲེལ་བྱང་མང་པོ་ཡོད་དོ། འགྲེལ་བྱང་བཅོས་པའི་སྔོན་དུ་དེའི XHTML ཆོས་ཤིག།
 RichContentText.ChooseAnImageInThisBook	ཕྱེ་བའི་གླེགས་བམ་འདི་ནས་རི་མོའི་རྒྱུ་ཆ་ཞིག་འདོམས་ཤིག།
-RichContentText.ClipboardHasNoTable	སྐབས་སྣོད་ན་རེའུ་མིག་གམ་ Tab རྟགས་ཀྱིས་བཅད་པའི་ཡི་གེ་མེད་དོ།
+RichContentText.ClipboardHasNoTable	སྐབས་སྣོད་ན་རེའུ་མིག་གམ Tab རྟགས་ཀྱིས་བཅད་པའི་ཡི་གེ་མེད་དོ།
 RichContentText.ClipboardTableHasSpans	བཤུས་པའི་རེའུ་མིག་ན་བསྡེབས་པའི་མིག་ཡོད་དོ། གྲལ་མང་པོ་ལ་ཁྱབ་པའི་མིག་མེད་པའི་རེའུ་མིག་ཤུས་ཤིག།
 RichContentText.EditPageMarker	ཤོག་རྟགས་ཀྱི་དཔེ་བྱང་བཅོས
 RichContentText.ImageDimensionsMustBePositive	རི་མོའི་ཆེ་ཆུང་ནི་ཀླད་ཀོར་ལས་ཆེ་བའི་རིས་འབྲུའི་གྲངས་ཧྲིལ་པོ་དགོས་སོ། རང་འགྲུབ་ཀྱི་ཆེ་ཆུང་ལ་སྟོང་པར་ཞོག་ཅིག།
-RichContentText.ImageExceedsResourceLimit	ནང་དུ་དྲངས་པའི་རི་མོ་རྒྱུ་ཆའི་ཚད་ 64 MiB ལས་ཆེ་མི་རུང་ངོ་།
+RichContentText.ImageExceedsResourceLimit	ནང་དུ་དྲངས་པའི་རི་མོ་རྒྱུ་ཆའི་ཚད 64 MiB ལས་ཆེ་མི་རུང་ངོ་།
 RichContentText.ImageFormatNotSupported	PNG, JPEG, GIF, WebP ལས་རི་མོ་གང་རུང་ཞིག་འདོམས་ཤིག།
 RichContentText.InsertTableAfterParagraph	འགོད་རྟགས་གཞུང་དངོས་ཀྱི་དོན་ཚན་ནམ་འགོ་བྱང་ན་ཞོག་ཅིག། རེའུ་མིག་གསར་པ་དུམ་བུ་དེའི་རྗེས་སུ་འཇུག་གོ།
-RichContentText.LinkSelectionOverlapsAnchor	བཅོས་པའི་ཕྱིར་ཡོད་པའི་འབྲེལ་ཐག་གཅིག་འདོམས་པའམ། འབྲེལ་ཐག་མེད་པའི་ཕྲེང་ནང་གི་ནང་དོན་འདོམས་ཤིག། ནང་དུ་བརྩེགས་པའམ་ཕན་ཚུན་འགེབས་པའི་འབྲེལ་ཐག་སྤྱོད་མི་རུང་ངོ་།
-RichContentText.PageMarkerCaretRequired	གཞུང་དངོས་ཀྱི་ཡི་གེར་འགོད་རྟགས་གཅིག་ཞོག་པའམ། ཡོད་པའི་ཤོག་རྟགས་ཤིག་འདོམས་ཤིག།
-RichContentText.PageMarkerContextChanged	ཤོག་རྟགས་སྒྲིག་པའི་སྐབས་སུ་ཞུས་དཔེའམ་དེའི་ཟིན་བྲིས་འགྱུར་རོ། ད་ལྟའི་གཞི་ཡིག་གིས་ཡང་བསྐྱར་བྱོས་ཤིག།
-RichContentText.PageMarkerIdDuplicate	རྟགས་ཀྱི་ ID ནི་རང་གི་ XHTML ཡིག་ཚགས་ན་གཅིག་པུ་དགོས་སོ།
-RichContentText.PageMarkerIdInvalid	རྟགས་ཀྱི་ ID ལ་སྟོང་ཆ་མེད་པའི་ XML མིང་རུང་བ་ཞིག་བྲིས་ཤིག།
-RichContentText.PageMarkerLabelRequired	དཔར་མའི་ཤོག་ངོས་ཁ་བྱང་བྲིས་ཤིག།
+RichContentText.LinkSelectionOverlapsAnchor	བཅོས་པའི་ཕྱིར་ཡོད་པའི་འབྲེལ་ཐག་གཅིག་འདེམས་པའམ། འབྲེལ་ཐག་མེད་པའི་ཕྲེང་ནང་གི་ནང་དོན་འདོམས་ཤིག། ནང་དུ་བརྩེགས་པའམ་ཕན་ཚུན་འགེབས་པའི་འབྲེལ་ཐག་ངོ་མི་ཤེས་སོ།
+RichContentText.PageMarkerCaretRequired	གཞུང་དངོས་ཀྱི་ཡི་གེར་འགོད་རྟགས་གཅིག་འཇོག་པའམ། ཡོད་པའི་ཤོག་རྟགས་ཤིག་འདོམས་ཤིག།
+RichContentText.PageMarkerContextChanged	ཤོག་རྟགས་སྒྲིག་པའི་སྐབས་སུ་ཞུས་དཔེའམ་དེའི་ཟིན་བྲིས་གྱུར་ཏོ། ད་ལྟའི་གཞི་ཡིག་གིས་ཡང་བསྐྱར་བྱོས་ཤིག།
+RichContentText.PageMarkerIdDuplicate	རྟགས་ཀྱི ID ནི་རང་གི XHTML ཡིག་ཚགས་ན་གཅིག་པུ་དགོས་སོ།
+RichContentText.PageMarkerIdInvalid	རྟགས་ཀྱི ID ལ་སྟོང་ཆ་མེད་པའི XML མིང་རུང་བ་ཞིག་བྲིས་ཤིག།
+RichContentText.PageMarkerLabelRequired	དཔར་བའི་ཤོག་ངོས་ཀྱི་ཁ་བྱང་བྲིས་ཤིག།
 RichContentText.ProfileDisallowsPageMarker	འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་ཤོག་རྟགས་འདི་བཅོས་པ་མི་གནང་ངོ་།
 RichContentText.SelectFigureOrTableForCaption	འགྲེལ་བྱང་བཅོས་པའི་ཕྱིར་དཔེ་རིས་སམ་རེའུ་མིག་ཅིག་འདོམས་ཤིག།
-RichContentText.SelectLinkTextOrExistingAnchor	སྦྲེལ་བར་བྱ་བའི་ཡི་གེ་འདོམས་པའམ། ཡོད་པའི་འབྲེལ་ཐག་གི་ནང་དུ་འགོད་རྟགས་ཞོག་ཅིག།
+RichContentText.SelectLinkTextOrExistingAnchor	སྦྲེལ་བར་བྱ་བའི་ཡི་གེ་འདེམས་པའམ། ཡོད་པའི་འབྲེལ་ཐག་གི་ནང་དུ་འགོད་རྟགས་ཞོག་ཅིག།
 RichContentText.SelectSpanningTableCell	མིག་བགོ་བའི་ཕྱིར་གྲལ་མང་པོ་ལ་ཁྱབ་པའི་མིག་ཏུ་འགོད་རྟགས་ཞོག་ཅིག།
 RichContentText.SelectTableCellFirst	ཐོག་མར་རེའུ་མིག་གི་མིག་གཅིག་གི་ནང་དུ་འགོད་རྟགས་ཞོག་ཅིག།
 RichContentText.SelectTableCellsToMerge	བསྡེབ་པའི་ཕྱིར་རེའུ་མིག་གཅིག་གི་མིག་གཉིས་སམ་དེ་ལས་མང་བའི་ཡི་གེ་འདོམས་ཤིག།
@@ -4226,37 +4226,37 @@ RichContentText.TableCreationRangeInvalid	གྲལ་དང་མིག་ག�
 RichContentText.TableMergeHeadersConflict	བདམས་པའི་མིག་གི་འགོ་བྱང་གི་རིགས་སམ་ཁྱབ་ཁོངས་སམ་འགོ་བྱང་གི་སྟོན་བྱེད་མི་འདྲའོ། རེའུ་མིག་མ་བསྒྱུར་རོ།
 RichContentText.TableMergeNotRectangular	བསྡེབ་པ་ལ་གྲལ་གྱི་སྡེ་ཚན་གཅིག་གི་ནང་གི་མིག་ཧྲིལ་པོའི་གྲུ་བཞི་དགོས་སོ། རེའུ་མིག་མ་བསྒྱུར་རོ།
 RichContentText.TableMustRetainRowAndColumn	རེའུ་མིག་ལ་འཕྲེད་གྲལ་གཅིག་དང་ཀེར་གྲལ་གཅིག་ཉུང་མཐར་དགོས་སོ།
-RichContentText.TableStructureNotEditable	རེའུ་མིག་འདིའི་གྲལ་ལམ་ཁྱབ་པའི་གྲུབ་ལུགས་མ་ཚང་བའམ་སྤྱོད་མི་རུང་ངོ་། རེའུ་མིག་གི་བསྒོ་ཚིག་སྤྱོད་པའི་སྔོན་དུ་བརྡ་ཡིག་ན་ཆོས་ཤིག།
+RichContentText.TableStructureNotEditable	རེའུ་མིག་འདིའི་གྲལ་ལམ་ཁྱབ་པའི་གྲུབ་ཚུལ་མ་ཚང་བའམ་ངོ་མི་ཤེས་པའོ། རེའུ་མིག་གི་བསྒོ་ཚིག་སྤྱོད་པའི་སྔོན་དུ་བརྡ་ཡིག་ན་ཆོས་ཤིག།
 RichContentText.TheBookHasNoCaptionedFigures	གླེགས་བམ་ན་འགྲེལ་བྱང་ཅན་གྱི་དཔེ་རིས་མེད་དོ།
 RichContentText.UpdateSourceImage	གཞི་ཡིག་གི་རི་མོ་གསར་བཅོས
 RichContentText.UpdateSourceLink	གཞི་ཡིག་གི་འབྲེལ་ཐག་གསར་བཅོས
-RichContentText.LinkContextChanged	གཞི་ཡིག་གམ་བདམས་པའམ་དམིགས་ཡུལ་གྱི་ཟིན་བྲིས་སམ་སྒྲིག་གཞི་འགྱུར་རོ། ད་ལྟའི་ནང་དོན་གྱི་ཕྱིར་འབྲེལ་ཐག་བཅོས་པའི་སྒེའུ་ཁུང་སླར་ཕྱེས་ཤིག།
+RichContentText.LinkContextChanged	གཞི་ཡིག་གམ་བདམས་པའམ་དམིགས་ཡུལ་གྱི་ཟིན་བྲིས་སམ་སྒྲིག་གཞི་གྱུར་ཏོ། ད་ལྟའི་ནང་དོན་གྱི་ཕྱིར་འབྲེལ་ཐག་བཅོས་པའི་སྒེའུ་ཁུང་སླར་ཕྱེས་ཤིག།
 RichContentText.LinkUpdatedDraft	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ན་འབྲེལ་ཐག་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་སྔར་གྱི་བརྡ་སླར་གསོའོ།
-RichContentText.ImageEditContextChanged	གཞི་ཡིག་གམ་བདམས་པའམ་རྒྱུ་ཆའམ་བརྟག་པའི་སྒྲིག་གཞི་འགྱུར་རོ། ད་ལྟའི་ནང་དོན་གྱི་ཕྱིར་རི་མོ་བཅོས་པའི་སྒེའུ་ཁུང་སླར་ཕྱེས་ཤིག།
+RichContentText.ImageEditContextChanged	གཞི་ཡིག་གམ་བདམས་པའམ་རྒྱུ་ཆའམ་བརྟག་པའི་སྒྲིག་གཞི་གྱུར་ཏོ། ད་ལྟའི་ནང་དོན་གྱི་ཕྱིར་རི་མོ་བཅོས་པའི་སྒེའུ་ཁུང་སླར་ཕྱེས་ཤིག།
 RichContentText.ImageImportedWithManifest	རི་མོ་དང་ཡིག་ཆའི་ཐོ་ལས་ཚན་གཅིག་ཏུ་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་སྔར་གྱི་གཞི་ཡིག་སླར་གསོའོ།
 RichContentText.ImageUpdatedDraft	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ན་རི་མོའི་ཁྱད་ཆོས་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་སྔར་གྱི་བརྡ་སླར་གསོའོ།
-RichContentText.TableUpdatedDraft	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ན་རེའུ་མིག་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་དེའི་སྔར་གྱི་ནང་དོན་དང་གྲུབ་ལུགས་སླར་གསོའོ།
-RichContentText.TableEditContextChanged	གཞི་ཡིག་གམ་བདམས་པའམ་བརྟག་པའི་སྒྲིག་གཞི་འགྱུར་རོ། ད་ལྟའི་ནང་དོན་གྱི་ཕྱིར་རེའུ་མིག་བཅོས་པའི་སྒེའུ་ཁུང་སླར་ཕྱེས་ཤིག།
+RichContentText.TableUpdatedDraft	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ན་རེའུ་མིག་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་དེའི་སྔར་གྱི་ནང་དོན་དང་གྲུབ་ཚུལ་སླར་གསོའོ།
+RichContentText.TableEditContextChanged	གཞི་ཡིག་གམ་བདམས་པའམ་བརྟག་པའི་སྒྲིག་གཞི་གྱུར་ཏོ། ད་ལྟའི་ནང་དོན་གྱི་ཕྱིར་རེའུ་མིག་བཅོས་པའི་སྒེའུ་ཁུང་སླར་ཕྱེས་ཤིག།
 RichContentText.ImageAlignmentApplied	རི་མོའི་གྲལ་སྒྲིག་བསྒྲུབས་སོ།
 RichContentText.CrossReferenceInserted	{0} ལ་སྟོན་པའི་ཕན་ཚུན་སྟོན་བྱེད་ཟིན་བྲིས་སུ་བསྣན་ནོ།
 RichContentText.CaptionApplied	འགྲེལ་བྱང་བསྒྲུབས་སོ།
 RichContentText.NoCaptionedFigures	གླེགས་བམ་ན་འགྲེལ་བྱང་ཅན་གྱི་དཔེ་རིས་མེད་པས་ཐོར་འགོད་རྒྱུ་མེད་དོ།
 RichContentText.FigureListPreview	འགྲེལ་བྱང་ཅན་གྱི་དཔེ་རིས {0} ཀློག་རིམ་བཞིན་ཐོར་འགོད་དོ།
-RichContentText.FigureListPreviewUnlinked	འགྲེལ་བྱང་ཅན་གྱི་དཔེ་རིས {0} ཀློག་རིམ་བཞིན་ཐོར་འགོད་དོ། དེ་ལས་ {1} ལ་ངོས་འཛིན་རྟགས་གཅིག་པུ་བ་མེད་པས་འབྲེལ་ཐག་མེད་པར་འགོད་དོ།
+RichContentText.FigureListPreviewUnlinked	འགྲེལ་བྱང་ཅན་གྱི་དཔེ་རིས {0} ཀློག་རིམ་བཞིན་ཐོར་འགོད་དོ། དེ་ལས {1} ལ་ངོས་འཛིན་རྟགས་གཅིག་པུ་བ་མེད་པས་འབྲེལ་ཐག་མེད་པར་འགོད་དོ།
 RichContentText.FigureListPreviewLine	{0}. {1}  ({2})
 RichContentText.FigureListGenerated	དཔེ་རིས་ཐོ་བསྐྲུན་ནོ། དཔེ་རིས: {0}
-RichContentText.PageMarkerEditContextChanged	བཅོས་པའི་སྒེའུ་ཁུང་ཕྱེ་བའི་སྐབས་སུ་ཤོག་རྟགས་ཀྱི་ཉེ་འཁོར་འགྱུར་རོ། ཕྱིས་ཀྱི་བཅོས་པ་སོར་གནས་སོ།
+RichContentText.PageMarkerEditContextChanged	བཅོས་པའི་སྒེའུ་ཁུང་ཕྱེ་བའི་སྐབས་སུ་ཤོག་རྟགས་ཀྱི་ཉེ་འཁོར་གྱུར་ཏོ། ཕྱིས་ཀྱི་བཅོས་པ་སོར་གནས་སོ།
 RichContentText.PageMarkerUpdated	ཤོག་རྟགས་གསར་དུ་བཅོས་སོ། ཡི་གེ་དང་ཚིག་གི་བར་སྟོང་སོར་གནས་སོ།
-RichContentText.AnchorTargetChanged	འབྲེལ་གཟེར་ལ་མིང་འདོགས་པའི་སྐབས་སུ་གཞི་ཡིག་གམ་འགོད་རྟགས་འགྱུར་རོ། ཅི་ཡང་མ་བཅུག་གོ།
+RichContentText.AnchorTargetChanged	འབྲེལ་གཟེར་ལ་མིང་འདོགས་པའི་སྐབས་སུ་གཞི་ཡིག་གམ་འགོད་རྟགས་གྱུར་ཏོ། ཅི་ཡང་མ་བཅུག་གོ།
 RichContentText.AnchorInserted	འབྲེལ་གཟེར {0} ཟིན་བྲིས་སུ་བཅུག་གོ། ད་ནི་འབྲེལ་ཐག་དེ་ལ་སྦྲེལ་ནུས་སོ།
 RichContentText.FootnoteRemoved	ཞབས་མཆན་གྱི་སྟོན་བྱེད་ཕྱུང་ངོ་།
 RichContentText.FootnotesRenumbered	ཞབས་མཆན་གྱི་གྲངས་སླར་བཏབ་བོ། ཡིག་ཚགས: {0}
 RichContentText.RibbonRemoveFootnote	ཞབས་མཆན་དབྱུང
 RichContentText.DeleteSelectedTableConfirmation	བདམས་པའི་རེའུ་མིག་དེའི་གྲལ་དང་འགྲེལ་བྱང་དང་བཅས་པ་བསུབ་བམ།
-RichContentText.ListStructureUpdatedDraft	ཐུན་མོང་གི་ཟིན་བྲིས་ན་ཐོའི་གྲུབ་ལུགས་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་ཟློག་ནུས་སོ། གཏན་དུ་གཞག་པའི་ཕྱིར་སྒྲུབས་ཤིག།
-RichContentText.PageFromPdfRequiresScan	PDF ཤོག་ངོས་རྟགས་ལ་སྤྱོད་པའི་སྔོན་དུ་ཤོག་བརྙན་གྱི་ PDF ཕྱེས་ལ་དེའི་ཤོག་ངོས་ཀྱི་གྲངས་སྒྲིགས་ཤིག།
+RichContentText.ListStructureUpdatedDraft	ཐུན་མོང་གི་ཟིན་བྲིས་ན་ཐོའི་གྲུབ་ཚུལ་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་ཟློག་ནུས་སོ། གཏན་དུ་གཞག་པའི་ཕྱིར་སྒྲུབས་ཤིག།
+RichContentText.PageFromPdfRequiresScan	PDF ཤོག་ངོས་རྟགས་ལ་སྤྱོད་པའི་སྔོན་དུ་ཤོག་བརྙན་གྱི PDF ཕྱེས་ལ་དེའི་ཤོག་ངོས་ཀྱི་གྲངས་སྒྲིགས་ཤིག།
 RichContentText.PdfPageHasNoPrintedLabel	PDF ཤོག་ངོས {0} ལ་བསྒྲིགས་པའི་དཔར་མའི་ཁ་བྱང་མེད་དོ། དེ་ལས་རྟགས་གཞུག་པའི་སྔོན་དུ་སྒྲིགས་ཤིག།
-RichContentText.PdfPageLabelAmbiguous	དཔར་མའི་ཁ་བྱང་མང་པོས་ PDF ཤོག་ངོས {0} སྟོན་ནོ། དེའི་ཚབ་ཏུ་རྟགས་བཅོས་པའི་སྒེའུ་ཁུང་ན་ཁ་བྱང་འདོམས་ཤིག།
+RichContentText.PdfPageLabelAmbiguous	དཔར་མའི་ཁ་བྱང་མང་པོས PDF ཤོག་ངོས {0} སྟོན་ནོ། དེའི་ཚབ་ཏུ་རྟགས་བཅོས་པའི་སྒེའུ་ཁུང་ན་ཁ་བྱང་འདོམས་ཤིག།
 RichContentText.RemoveSelectedImageConfirmation	བདམས་པའི་རི་མོ་ཡིག་ཚགས་འདི་ལས་དབྱུང་ངམ། རི་མོའི་ཡིག་ཆ་གླེགས་བམ་ན་གནས་སོ།
 RichContentText.RibbonDeleteTable	རེའུ་མིག་བསུབ
 RichContentText.RibbonInsertCaption	འགྲེལ་བྱང་གཞུག
@@ -4267,8 +4267,8 @@ RichContentText.SelectedTableDeleted	བདམས་པའི་རེའུ་�
 RichContentText.ThematicBreakInserted	ཟིན་བྲིས་སུ་བརྗོད་མཚམས་ཤིག་བཅུག་གོ། “བཟློག” གིས་དེ་དང་དོན་ཚན་བགོས་པ་ལྷན་ཅིག་ཟློག་གོ།
 RichContentText.BulletedList	ཐིག་ལེའི་ཐོ
 RichContentText.NumberedList	གྲངས་ཀྱི་ཐོ
-RichContentText.IndentListItems	ཐོ་ཚན་ནང་དུ་དྲང
-RichContentText.OutdentListItems	ཐོ་ཚན་ཕྱིར་དྲང
+RichContentText.IndentListItems	ཐོ་ཚན་ནང་དུ་འཐེན
+RichContentText.OutdentListItems	ཐོ་ཚན་ཕྱིར་འཐེན
 RichContentText.RibbonEndnote	མཇུག་མཆན
 RichContentText.RibbonThematicBreak	བརྗོད་མཚམས
 RichContentText.RibbonAutoIncrementPrintedPage	དཔར་མའི་ཤོག་གྲངས་རང་འཕེལ
@@ -4292,14 +4292,14 @@ ShellText.MoveFloatOrHidePanel	པང་ལེབ་སྤོ་བའམ་ད�
 ShellText.NoSelectedChange	བདམས་པའི་འགྱུར་བ་མེད་དོ།
 ShellText.Options	གདམ་ཁ ▾
 ShellText.PanelOptionsFor	{0} ཞེས་པའི་པང་ལེབ་ཀྱི་གདམ་ཁ
-ShellText.ParagraphFormattingValuesHelp	བདམས་པའི་རྩོམ་པ་པོའི་ CSS བརྩིས་པ་སྟེ། ཀློག་པའི་ཡིག་གཟུགས་དང་ཆེར་བསྐྱེད་ཀྱི་བརྗེ་བའི་སྔོན་གྱིའོ། “འདྲེས་པ” ནི་བདམས་པའི་དོན་ཚན་གྱི་རིན་ཐང་མི་འདྲ་བའི་དོན་ནོ།
+ShellText.ParagraphFormattingValuesHelp	བདམས་པའི་རྩོམ་པ་པོའི CSS བརྩིས་པ་སྟེ། ཀློག་པའི་ཡིག་གཟུགས་དང་ཆེར་བསྐྱེད་ཀྱི་བརྗེ་བའི་སྔོན་གྱིའོ། “འདྲེས་པ” ནི་བདམས་པའི་དོན་ཚན་གྱི་རིན་ཐང་མི་འདྲ་བའི་དོན་ནོ།
 ShellText.PinPanel	པང་ལེབ་ལ་གཟེར་གདབ
 ShellText.PrintSettingsTab	དཔར་གདབ
-ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook	ཀློག་པ་དང་བཅོས་པ་དང་བསྡུར་བ་དང་བརྟག་པ་དང་ PDF བསྟན་པ་རྣམས་ཀྱིས་གླེགས་བམ་གྱི་ནང་དོན་རང་གནས་སུ་སྒྲུབ་བོ།
+ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook	ཀློག་པ་དང་བཅོས་པ་དང་བསྡུར་བ་དང་བརྟག་པ་དང PDF བསྟན་པ་རྣམས་ཀྱིས་གླེགས་བམ་གྱི་ནང་དོན་རང་གནས་སུ་སྒྲུབ་བོ།
 ShellText.ResetZoom	ཆེར་བསྐྱེད་སོར་གཞག
 ShellText.Saved	✓ བཞག་པ
 ShellText.SelectAParagraph	དོན་ཚན་ཞིག་གདམ
-ShellText.SelectAParagraphToInspectItsStructure	གྲུབ་ལུགས་བལྟ་བའི་ཕྱིར་དོན་ཚན་ཞིག་འདོམས་ཤིག།
+ShellText.SelectAParagraphToInspectItsStructure	གྲུབ་ཚུལ་བལྟ་བའི་ཕྱིར་དོན་ཚན་ཞིག་འདོམས་ཤིག།
 ShellText.SelectAParagraphToInspectOrStyleIt	བལྟ་བའམ་བྲིས་ལུགས་བསྒྲུབ་པའི་ཕྱིར་དོན་ཚན་ཞིག་འདོམས་ཤིག།
 ShellText.Semantics	དོན
 ShellText.StaticPreviewStatus	དབྱིབས་ཀྱི་སྔོན་བལྟ · གླེགས་བམ་ལ་བྱ་བ་མེད · རང་གནས་སུ་སྒྲུབ་པ
@@ -4330,30 +4330,30 @@ ShellText.HistoryDraftTarget	འཇུག་བཞིན་པའི་གཞི
 ShellText.HistoryEmpty	ལོ་རྒྱུས་ཀྱི་གོམ་པ་རྙེད་རུང་མེད་དོ།
 ShellText.HistoryInvalidDraft	སྦྱོར་ཚུལ་ནོར་བའི་ཟིན་བྲིས
 ShellText.HistoryPendingDrafts	ཐག་མ་བཅད་པའི་ཟིན་བྲིས་ཀྱིས་བསྒྲུབས་ཟིན་པའི་ལོ་རྒྱུས་བཀག་གོ།
-ShellText.HistoryPolicyHelp	འཇུག་བཞིན་པའི་གཞི་ཡིག་ལ་བརྡ་ཡིག་དང་དབྱིབས་ཀྱི་ཟིན་བྲིས་ཀྱི་ལོ་རྒྱུས་ཐུན་མོང་ངོ་། བསྒྲུབས་ཟིན་པའི་ཞུས་དཔེའི་ལས་ཚན་ལ་བཟློག་པ་དང་སླར་བྱའི་ལོ་རྒྱུས་ཚད་ཅན་གཅིག་ཡོད་དེ། དག་བཅོས་དང་བརྗེ་བ་དང་གྲུབ་ལུགས་བཅོས་པ་ཐམས་ཅད་ཀྱི་ཐུན་མོང་ངོ་། བསྒྲུབས་ཟིན་པའི་ལོ་རྒྱུས་སུ་འགྲོ་བའི་སྔོན་དུ་སྒུག་པའི་ཟིན་བྲིས་ཐམས་ཅད་ཐག་ཆོད་ཅིག།
+ShellText.HistoryPolicyHelp	འཇུག་བཞིན་པའི་གཞི་ཡིག་ལ་བརྡ་ཡིག་དང་དབྱིབས་ཀྱི་ཟིན་བྲིས་ཀྱི་ལོ་རྒྱུས་ཐུན་མོང་ངོ་། བསྒྲུབས་ཟིན་པའི་ཞུས་དཔེའི་ལས་ཚན་ལ་བཟློག་པ་དང་སླར་བྱའི་ལོ་རྒྱུས་ཚད་ཅན་གཅིག་ཡོད་དེ། དག་བཅོས་དང་བརྗེ་བ་དང་གྲུབ་ཚུལ་བཅོས་པ་ཐམས་ཅད་ཀྱི་ཐུན་མོང་ངོ་། བསྒྲུབས་ཟིན་པའི་ལོ་རྒྱུས་སུ་འགྲོ་བའི་སྔོན་དུ་སྒུག་པའི་ཟིན་བྲིས་ཐམས་ཅད་ཐག་ཆོད་ཅིག།
 ShellText.HistoryRevisionTarget	བསྒྲུབས་ཟིན་པའི་ཞུས་དཔེའི་ལས་ཚན
 ShellText.HistoryStepAvailable	རྙེད་རུང
 ShellText.HistoryStepUnavailable	མི་རྙེད
-ShellText.HistoryTransactionSummary	ཞུས་དཔེའི་ལས་ཚན: བཟློག {0}, སླར་བྱ {1} · བཞག་པ {2:0.0} MiB · དོར་བའི་གནས་སྐབས་དཔེ་རྙིང་པ {3}
+ShellText.HistoryTransactionSummary	ཞུས་དཔེའི་ལས་ཚན: བཟློག {0}, སླར་བྱ {1} · བཞག་པ {2:0.0} MiB · དོར་བའི་སྐབས་དཔེ་རྙིང་པ {3}
 ShellText.HistoryValidDraft	སྦྱོར་ཚུལ་ནོར་བ་མེད་པའི་ཟིན་བྲིས
 ShellText.LayoutName	འགོད་ལུགས་ཀྱི་མིང
 ShellText.LayoutNameHelp	འགོད་ལུགས་ཀྱིས་པང་ལེབ་དང་ཆེ་ཆུང་དང་གཞི་ཡིག་གི་བལྟ་ཚུལ་འཛིན་ནོ། དེ་འདོད་མོས་དང་ལྷན་ཅིག་འཇོག་ཅིང་ལས་གཞི་ཐམས་ཅད་དུ་སྤྱོད་རུང་ངོ་།
-ShellText.LayoutNameReplaces	བཞག་པའི་འགོད་ལུགས་ཤིག་ལ་མིང་འདི་ཡོད་དོ། གཞག་ན་དེ་བརྗེ་བར་འགྱུར་རོ།
+ShellText.LayoutNameReplaces	བཞག་པའི་འགོད་ལུགས་ཤིག་ལ་མིང་འདི་ཡོད་དོ། གཞག་ན་དེ་བརྗེ་བར་གྱུར་ཏོ།
 ShellText.LayoutNameReserved	འདི་ནི་གཉུག་མའི་འགོད་ལུགས་ཀྱི་མིང་ངོ་། མིང་གཞན་ཞིག་འདོམས་ཤིག།
 ShellText.LayoutNameTaken	བཞག་པའི་འགོད་ལུགས་གཞན་ཞིག་ལ་མིང་འདི་ཡོད་དོ།
 ShellText.LayoutNameTooLong	མིང་རིང་དྲགས་སོ།
 ShellText.ManageLayoutsHelp	བཞག་པའི་འགོད་ལུགས་ཀྱི་མིང་བརྗེ་བའམ་བཤུ་བའམ་བསུབ་པར་བྱོས་ཤིག། གཉུག་མའི་འགོད་ལུགས་བསྒྱུར་མི་རུང་ངོ་།
-ShellText.ManageLayoutsTitle	འགོད་ལུགས་བདག་སྐྱོང
-ShellText.ManageWorkspacesTitle	ལས་གནས་བདག་སྐྱོང
+ShellText.ManageLayoutsTitle	འགོད་ལུགས་བདག་གཉེར
+ShellText.ManageWorkspacesTitle	ལས་གནས་བདག་གཉེར
 ShellText.ManageWorkspacesHelp	རང་གི་ལས་གནས་ཀྱི་མིང་བརྗེ་བའམ་བཤུ་བའམ་བསུབ་པར་བྱོས་ཤིག། གཉུག་མའི་ལས་གནས་བསྒྱུར་མི་རུང་ངོ་།
 ShellText.MoveEntryEarlier	སྔོན་དུ་སྤོ
 ShellText.MoveEntryLater	རྗེས་སུ་སྤོ
 ShellText.NewRibbonGroupName	སྡེ་ཚན་གསར་པ
 ShellText.NewRibbonTabName	གདོང་དར་གསར་པ
-ShellText.NoPendingDrafts	སྒུག་པའི་ཟིན་བྲིས་མེད་དོ། ལས་གཞིའི་བསྒྲུབས་ཟིན་པའི་འགྱུར་བ་ད་དུང་ “གཞག” དགོས་སྲིད་དོ།
-ShellText.NoSavedLayouts	བཞག་པའི་འགོད་ལུགས་ད་དུང་མེད་དོ། བསྣན་པའི་ཕྱིར་ “ད་ལྟའི་འགོད་ལུགས་གཞག” ནོན་ཅིག།
-ShellText.NoKeptWorkspaces	རང་གི་ལས་གནས་ད་དུང་མེད་དོ། བསྐྲུན་པའི་ཕྱིར་ “ལས་གནས་དང་དར་ལེབ་རང་མོས་སུ་བསྒྱུར” ནོན་ཅིག།
-ShellText.NoSyntaxErrorsDraftStillRequiresApply	སྦྱོར་ཚུལ་ནོར་བ་མ་རྙེད་དོ། ཟིན་བྲིས་འདི་ད་དུང་བསྒྲུབ་དགོས་ཤིང། འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་ཀྱང་གནང་དགོས་སོ།
+ShellText.NoPendingDrafts	སྒུག་པའི་ཟིན་བྲིས་མེད་དོ། ལས་གཞིའི་བསྒྲུབས་ཟིན་པའི་འགྱུར་བ་ད་དུང “གཞག” དགོས་སྲིད་དོ།
+ShellText.NoSavedLayouts	བཞག་པའི་འགོད་ལུགས་ད་དུང་མེད་དོ། བསྣན་པའི་ཕྱིར “ད་ལྟའི་འགོད་ལུགས་གཞག” ནོན་ཞིག།
+ShellText.NoKeptWorkspaces	རང་གི་ལས་གནས་ད་དུང་མེད་དོ། བསྐྲུན་པའི་ཕྱིར “ལས་གནས་དང་དར་ལེབ་རང་མོས་སུ་བསྒྱུར” ནོན་ཞིག།
+ShellText.NoSyntaxErrorsDraftStillRequiresApply	སྦྱོར་ཚུལ་ནོར་བ་མ་རྙེད་དོ། ཟིན་བྲིས་འདི་ད་དུང་བསྒྲུབ་དགོས་ཤིང་། འཇུག་བཞིན་པའི་བརྟག་པའི་སྒྲིག་གཞིས་ཀྱང་གནང་དགོས་སོ།
 ShellText.OpenSelectedDraft	བདམས་པའི་ཟིན་བྲིས་དབྱེ
 ShellText.PendingDraftRow	{0} · {1} · {2}:{3}
 ShellText.PendingDraftSummary	སྒུག་པའི་ཟིན་བྲིས {0} · སྦྱོར་ཚུལ་ནོར་བ་ཡོད་པ {1}
@@ -4362,11 +4362,11 @@ ShellText.PlaceCommand	བདམས་པའི་སྡེ་ཚན་དུ་
 ShellText.ProjectSaved	ལས་གཞི་བཞག་པ
 ShellText.ProjectUnsavedHelp	ལས་གཞི་ལ་མ་བཞག་པའི་འགྱུར་བ་ཡོད་དོ།
 ShellText.RecoverUnsavedWork	མ་བཞག་པའི་ལས་ཀ་སླར་གསོ
-ShellText.RecoveryExplanation	BookProof ལས་རིམ་ལས་ཀ་འདི་མ་བསྡམས་པར་ཆད་དོ། མ་བཞག་པའི་ལས་ཀར་དབྱེ་བའི་ཕྱིར་དཔེ་རིམ་ཞིག་འདོམས་ཤིག། སླར་གསོ་བས་ལས་གཞི་མི་འཇོག་གོ། “གཞག” ནོན་པའི་ཚེ་ཁོ་ན་འབྲིའོ།
+ShellText.RecoveryExplanation	BookProof ལས་རིམ་ལས་ཀ་འདི་མ་བསྡམས་པར་ཆད་དོ། མ་བཞག་པའི་ལས་ཀར་དབྱེ་བའི་ཕྱིར་དཔེ་རིམ་ཞིག་འདོམས་ཤིག། སླར་གསོ་བས་ལས་གཞི་མི་འཇོག་གོ། “གཞག” མནན་པའི་ཚེ་ཁོ་ན་འབྲིའོ།
 ShellText.RecoveryVersionCaption	{0:g} · {1} · ཟིན་བྲིས {2} · མི་རུང་བ {3}
 ShellText.RecoveryVersions	སླར་གསོའི་དཔེ་རིམ
 ShellText.Redo	སླར་བྱ
-ShellText.RenameLayoutTitle	འགོད་ལུགས་ “{0}” ཞེས་པའི་མིང་བརྗེ
+ShellText.RenameLayoutTitle	འགོད་ལུགས “{0}” ཞེས་པའི་མིང་བརྗེ
 ShellText.RestoreSelectedVersion	བདམས་པའི་དཔེ་རིམ་སླར་གསོ
 ShellText.RibbonApplySelectedDrafts	བདམས་པའི་ཟིན་བྲིས་བསྒྲུབ
 ShellText.RibbonDelete	བསུབ
@@ -4389,19 +4389,19 @@ ShellText.TabUnderMoreTabs	“གདོང་དར་གཞན” ན
 ShellText.TabHidden	སྦས་པ
 ShellText.StartBlankWorkspace	སྟོང་པ་ནས་བརྩམ
 ShellText.ResetWorkspaceTabs	གདོང་དར་སོར་གཞག
-ShellText.WorkspaceTabsHelp	“གདོང་དར་སོར་གཞག” གིས་གཉུག་མའི་ལས་གནས་ཀྱི་གདོང་དར་སླར་སྟོན་ནོ། “སྟོང་པ་ནས་བརྩམ” གྱིས་གདོང་དར་ཐམས་ཅད་འབྱིན་ནོ། གཉིས་ཀས་རང་གི་གདོང་དར་ཡང་འབྱིན་ཅིང། “བཟློག” གིས་དེ་དག་སླར་གསོའོ།
+ShellText.WorkspaceTabsHelp	“གདོང་དར་སོར་གཞག” གིས་གཉུག་མའི་ལས་གནས་ཀྱི་གདོང་དར་སླར་སྟོན་ནོ། “སྟོང་པ་ནས་བརྩམ” གྱིས་གདོང་དར་ཐམས་ཅད་འབྱིན་ནོ། གཉིས་ཀས་རང་གི་གདོང་དར་ཡང་འབྱིན་ཞིང་། “བཟློག” གིས་དེ་དག་སླར་གསོའོ།
 ShellText.WorkspaceRibbonPreview	བདམས་པའི་གདོང་དར་གྱི་དར་ལེབ་སྔོན་བལྟ
-ShellText.RecoveredVersionNotSaved	{0:g} ལས་དཔེ་རིམ་སླར་གསོས་སོ། · མ་བཞག་པ · “གཞག” ནོན་པའི་ཚེ་ལས་གཞི་འབྲིའོ།
+ShellText.RecoveredVersionNotSaved	{0:g} ལས་དཔེ་རིམ་སླར་གསོས་སོ། · མ་བཞག་པ · “གཞག” མནན་པའི་ཚེ་ལས་གཞི་འབྲིའོ།
 ShellText.RecoveryVersionsDiscarded	སླར་གསོའི་དཔེ་རིམ་དོར་བ
 ShellText.CustomWorkspaceOpenedUnresolved	ལས་གནས {0} ཕྱེའོ། འདིར་མི་ཤེས་པའི་བསྒོ་ཚིག {1} ནི་མི་འཇུག་པར་སྟོན་ནོ།
 ShellText.WorkspaceCouldNotBeStored	ལས་གནས་འདོད་མོས་དང་ལྷན་ཅིག་འཇོག་མ་ནུས་སོ།
-ShellText.WorkspaceImportCancelled	{0} ནང་དུ་དྲང་བ་བཤོལ་ལོ། བཞག་པའི་ལས་གནས་མ་འགྱུར་རོ།
-ShellText.WorkspaceImportRefused	{0} ནང་དུ་མ་དྲངས་སོ། {1}
-ShellText.WorkspaceImported	ལས་གནས {0} ནི་ {1} ནས་ནང་དུ་དྲངས་སོ། ལས་གནས་འདེམས་པའི་ཐོ་ནས་ཕྱེས་ཤིག།
+ShellText.WorkspaceImportCancelled	{0} ནང་དུ་དྲང་བ་བཤོལ་ལོ། བཞག་པའི་ལས་གནས་མ་གྱུར་ཏོ།
+ShellText.WorkspaceImportRefused	{0} ནི་ནང་དུ་མ་དྲངས་སོ: {1}
+ShellText.WorkspaceImported	ལས་གནས {0} ནི {1} ནས་ནང་དུ་དྲངས་སོ། ལས་གནས་འདེམས་པའི་ཐོ་ནས་ཕྱེས་ཤིག།
 ShellText.WorkspaceImportedUnresolved	ལས་གནས {0} ནང་དུ་དྲངས་སོ། འདིར་མི་ཤེས་པའི་བསྒོ་ཚིག {1} སོར་གནས་སོ། {2}།
-ShellText.WorkspaceKept	ལས་གནས {0} བཞག་ནས་ཕྱེའོ། ཟིན་བྲིས་དང་ལོ་རྒྱུས་དང་ཀློག་པའི་གནས་མ་འགྱུར་རོ།
+ShellText.WorkspaceKept	ལས་གནས {0} བཞག་ནས་ཕྱེའོ། ཟིན་བྲིས་དང་ལོ་རྒྱུས་དང་ཀློག་པའི་གནས་མ་གྱུར་ཏོ།
 ShellText.WorkspaceMigrated	{1} ན་བཞག་པའི་འགོད་ལུགས་ལས་གནས {0} ཞེས་པར་ནང་དུ་དྲངས་སོ།
-ShellText.WorkspaceOpened	ལས་གནས {0} ཕྱེའོ། ཟིན་བྲིས་དང་ལོ་རྒྱུས་དང་ཀློག་པའི་གནས་མ་འགྱུར་རོ།
+ShellText.WorkspaceOpened	ལས་གནས {0} ཕྱེའོ། ཟིན་བྲིས་དང་ལོ་རྒྱུས་དང་ཀློག་པའི་གནས་མ་གྱུར་ཏོ།
 ShellText.Float	དབྲལ
 ShellText.Hide	སྦ
 ShellText.Panel	{0} པང་ལེབ · {1}
@@ -4414,15 +4414,15 @@ ShellText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe	ཕྱིར
 ShellText.ProjectSaveFailedMessage	ལས་གཞི་གཞག་པ་མ་གྲུབ་བོ། {0}
 ShellText.ProofingDictionaryExportFailed	ཚིག་མཛོད་ཕྱིར་བསྐྱལ་བ་མ་གྲུབ་བོ།
 ShellText.ReportExportFailedMessage	སྙན་ཞུ་ཕྱིར་བསྐྱལ་བ་མ་གྲུབ་བོ། {0}
-ShellText.ReviewedEPUBExportedProjectSaveIsSeparate	བརྟགས་པའི་ EPUB ཕྱིར་བསྐྱལ་ལོ། · ལས་གཞི་གཞག་པ་ནི་ལོགས་སུའོ།
-ShellText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved	བརྟགས་པའི་ EPUB གནས་སྐབས་དཔེ་ཕྱིར་བསྐྱལ་ལོ། ཕྱིས་ཀྱི་འགྱུར་བ་མ་བཞག་པར་གནས་སོ།
-ShellText.StyleLibraryExportFailedMessage	བྲིས་ལུགས་དཔེ་མཛོད་མ་བྲིས་སོ། དེའི་གནས་དང་གླེགས་བམ་མ་འགྱུར་རོ།
+ShellText.ReviewedEPUBExportedProjectSaveIsSeparate	བརྟགས་པའི EPUB ཕྱིར་བསྐྱལ་ལོ། · ལས་གཞི་གཞག་པ་ནི་ལོགས་སུའོ།
+ShellText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved	བརྟགས་པའི EPUB སྐབས་དཔེ་ཕྱིར་བསྐྱལ་ལོ། ཕྱིས་ཀྱི་འགྱུར་བ་མ་བཞག་པར་གནས་སོ།
+ShellText.StyleLibraryExportFailedMessage	བྲིས་ལུགས་མཛོད་མ་བྲིས་སོ། དེའི་གནས་དང་གླེགས་བམ་མ་གྱུར་ཏོ།
 ShellText.ValidationFailedError	རུང་མིན་བརྟག་པ་མ་གྲུབ་བོ། {0}
 ShellText.WaitForTheCurrentFileWriteBeforeExporting	ཕྱིར་བསྐྱལ་བའི་སྔོན་དུ་ད་ལྟའི་ཡིག་ཆ་འབྲི་བ་རྫོགས་པར་སྒུགས་ཤིག།
-ShellText.WaitForTheEPUBExportBeforeSavingAProject	ལས་གཞི་གཞག་པའི་སྔོན་དུ་ EPUB ཕྱིར་བསྐྱལ་བ་རྫོགས་པར་སྒུགས་ཤིག།
+ShellText.WaitForTheEPUBExportBeforeSavingAProject	ལས་གཞི་གཞག་པའི་སྔོན་དུ EPUB ཕྱིར་བསྐྱལ་བ་རྫོགས་པར་སྒུགས་ཤིག།
 ShellText.WaitForTheReportExportBeforeSavingAProject	ལས་གཞི་གཞག་པའི་སྔོན་དུ་སྙན་ཞུ་ཕྱིར་བསྐྱལ་བ་རྫོགས་པར་སྒུགས་ཤིག།
 ShellText.ShortcutAltPrefix	Alt+
-ShellText.ShortcutAlternatives	{0} འམ་ {1}
+ShellText.ShortcutAlternatives	{0} འམ {1}
 ShellText.ShortcutControlPrefix	Ctrl+
 ShellText.ShortcutInBookSuffix	 གླེགས་བམ་ན
 ShellText.ShortcutMacCommand	⌘
@@ -4430,21 +4430,21 @@ ShellText.ShortcutMacOption	⌥
 ShellText.ShortcutMacShift	⇧
 ShellText.ShortcutShiftPrefix	Shift+
 ShellText.ZoomDescription	{0} ཆེར་བསྐྱེད · {1}
-ShellText.SelectSourceToZoom	ཆེར་བསྐྱེད་པའི་ཕྱིར་གླེགས་བམ་མམ་ PDF ཞིག་འདོམས་ཤིག།
+ShellText.SelectSourceToZoom	ཆེར་བསྐྱེད་པའི་ཕྱིར་གླེགས་བམ་མམ PDF ཞིག་འདོམས་ཤིག།
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ད་ལྟའི་ཐུན་གྱུར་པའམ་ཡིག་ཆ་འབྲི་བ་བརྩམས་པས་དབྱེ་བ་བཤོལ་ལོ།
-ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF བརྗེ་བ་གཏན་ལ་འབེབས་པའི་སྐབས་སུ་ལས་གཞི་འགྱུར་རོ། སླར་ཕྱེས་ཤིག།
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	ཞུས་དཔེ་ནི་ EPUB ཡིན་དགོས་སོ། ད་ལྟའི་ཐུན་མ་འགྱུར་རོ།
+ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF བརྗེ་བ་གཏན་ལ་འབེབས་པའི་སྐབས་སུ་ལས་གཞི་གྱུར་ཏོ། སླར་ཕྱེས་ཤིག།
+ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	ཞུས་དཔེ་ནི EPUB ཡིན་དགོས་སོ། ད་ལྟའི་ཐུན་མ་གྱུར་ཏོ།
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ལས་གཞི་གཞན་དབྱེ་བའི་སྔོན་དུ་ཡིག་ཆ་འབྲི་བ་རྫོགས་པར་སྒུགས་ཤིག།
 ShellText.CloseProject	ལས་གཞི་བསྡམ
 ShellText.DocumentViewPreferences	ཡིག་ཚགས་བལྟ་ཚུལ་གྱི་འདོད་མོས…
-ShellText.InterfaceLanguageTitle	ངོས་ཀྱི་སྐད
+ShellText.InterfaceLanguageTitle	མདུན་ངོས་ཀྱི་སྐད
 ShellText.MenuApplication	ལས་རིམ
 ShellText.MenuSaveAndExport	གཞག་པ་དང་ཕྱིར་བསྐྱལ་བ
 ShellText.MenuSources	ཁུངས་དཔེ
 ShellText.NewProject	ལས་གཞི་གསར་པ
 ShellText.OpenEpub	EPUB དབྱེ
 ShellText.OpenOriginalBook	མ་དཔེའི་གླེགས་བམ་དབྱེ
-ShellText.OpenOriginalPDF	མ་དཔེའི་ PDF དབྱེ
+ShellText.OpenOriginalPDF	མ་དཔེའི PDF དབྱེ
 ShellText.OpenProject	ལས་གཞི་དབྱེ
 ShellText.Project	ལས་གཞི
 ShellText.ProjectProperties	ལས་གཞིའི་གཤིས
@@ -4462,7 +4462,7 @@ ShellText.NoRecentFiles	ཉེ་བའི་ཐོ་ཚན་མེད
 ShellText.RecentFiles	ཉེ་བའི་ཡིག་ཆ
 ShellText.RecentProjects	ཉེ་བའི་ལས་གཞི
 ShellText.ToolPanelAction	{1} པང་ལེབ {0}
-ShellText.CommittedHistoryRetentionHelp	 བཞག་པའི་བསྒྲུབས་ཟིན་པའི་ལོ་རྒྱུས: གནས་སྐབས་དཔེ {0}, {1} MiB; དོར་བའི་གནས་སྐབས་དཔེ་རྙིང་པ: {2}། གནས་སྐབས་དཔེ་གཅིག་ཉུང་མཐར་འཇོག་སྟེ། ཚད་ལས་ཆེ་ཡང་ངོ་།
+ShellText.CommittedHistoryRetentionHelp	 བཞག་པའི་བསྒྲུབས་ཟིན་པའི་ལོ་རྒྱུས: སྐབས་དཔེ {0}, {1} MiB; དོར་བའི་སྐབས་དཔེ་རྙིང་པ: {2}། སྐབས་དཔེ་གཅིག་ཉུང་མཐར་འཇོག་སྟེ། ཚད་ལས་ཆེ་ཡང་ངོ་།
 ShellText.RedoCommittedHistoryHelp	གླེགས་བམ་གྱི་བསྒྲུབས་ཟིན་པའི་ལས་ཚན་ཐ་མ་སླར་བྱེད་དོ།
 ShellText.RedoDocumentDraftEdit	ཡིག་ཚགས་ཀྱི་ཟིན་བྲིས་བཅོས་པ་སླར་བྱ
 ShellText.RedoDraftHistoryHelp	འཇུག་བཞིན་པའི་རྒྱུ་ཆའི་ཟིན་བྲིས་བཅོས་པ་སླར་བྱེད་དོ། · བརྡ་ཡིག་དང་དབྱིབས་ཀྱི་ལོ་རྒྱུས་གཅིག་གོ།
@@ -4474,10 +4474,10 @@ ShellText.UndoDraftHistoryHelp	འཇུག་བཞིན་པའི་རྒ�
 ShellText.UndoRevisionTransaction	ཞུས་དཔེའི་བསྒྲུབས་ཟིན་པའི་ལས་ཚན་བཟློག
 ShellText.CompatibilityCopy	མཐུན་འཇུག་བུ་དཔེ
 ShellText.CompatibilitySaveHelp	ཡིག་ཆའི་མིང་གཞན་གྱིས་མཐུན་འཇུག་བུ་དཔེ་ཞིག་ཞོག་ཅིག། མ་དཔེའི་ལས་གཞིའི་བཀོད་པའི་སྟེང་དུ་མི་འབྲི་བར་སྲུང་ངོ་།
-ShellText.EpubExportHelp	ཟིན་བྲིས་རུང་བ་སྒྲུབ་ཅིང་རུང་མིན་རྟོག་ནས་བརྟགས་པའི་ EPUB བུ་དཔེ་ལོགས་པ་ཞིག་ཕྱིར་སྐྱེལ་ལོ། འདིས་ལས་གཞི་མི་འཇོག་གོ།
+ShellText.EpubExportHelp	ཟིན་བྲིས་རུང་བ་བསྒྲུབས་ཤིང་རུང་མིན་བརྟགས་ནས། བརྟགས་པའི EPUB བུ་དཔེ་ལོགས་པ་ཞིག་ཕྱིར་སྐྱེལ་ལོ། འདིས་ལས་གཞི་མི་འཇོག་གོ།
 ShellText.ExportingEPUB	ཕྱིར་སྐྱེལ་བཞིན་པ…
 ShellText.FileWriteRetryHelp	ཐ་མའི་འབད་པ་མ་གྲུབ་བོ། {0} གྲ་སྒྲིག་ཟིན་ན་ཡང་བསྐྱར་བྱོས་ཤིག།
-ShellText.ProjectHasPendingDraftsHelp	ལས་གཞི་ལ་སྒུག་པའི་ཟིན་བྲིས {0} ཡོད་དོ། དེ་ལས་སྦྱོར་ཚུལ་ནོར་བ་ཡོད་པ: {1}། དེ་དག་བལྟ་བའམ་དེར་འགྲོ་བའི་ཕྱིར་ “སྒུག་པའི་ཟིན་བྲིས” ཕྱེས་ཤིག། “བསྒྲུབ” ཀྱིས་གཞི་ཡིག་གི་འགྱུར་བ་གཏན་ལ་འབེབས། “གཞག” གིས་ལས་གཞི་འབྲིའོ།
+ShellText.ProjectHasPendingDraftsHelp	ལས་གཞི་ལ་སྒུག་པའི་ཟིན་བྲིས {0} ཡོད་དོ། དེ་ལས་སྦྱོར་ཚུལ་ནོར་བ་ཡོད་པ: {1}། དེ་དག་བལྟ་བའམ་དེར་འགྲོ་བའི་ཕྱིར “སྒུག་པའི་ཟིན་བྲིས” ཕྱེས་ཤིག། “བསྒྲུབ” ཀྱིས་གཞི་ཡིག་གི་འགྱུར་བ་གཏན་ལ་འབེབས། “གཞག” གིས་ལས་གཞི་འབྲིའོ།
 ShellText.ProjectSaveCommandName	ལས་གཞི {0}
 ShellText.ProjectSaveHelp	ཟིན་བྲིས་རུང་བ་བསྒྲུབས་ཏེ་འཁྱེར་རུང་གི་ལས་གཞི་འཇོག་གོ། ཕྱིར་བསྐྱལ་བ་ནི་བྱ་བ་ལོགས་པའོ།
 ShellText.ProjectSavedHelp	ལས་གཞི་ལ་སྒུག་པའི་ནང་དོན་གྱི་འགྱུར་བ་མེད་དོ།
@@ -4495,16 +4495,16 @@ ShellText.Document	ཡིག་ཚགས
 ShellText.FindInEPUB	EPUB ན་བཙལ
 ShellText.FixOrDiscardTheInvalidDraftInBefore	{1} {0} ན་ཡོད་པའི་མི་རུང་བའི་ཟིན་བྲིས་བཅོས་པའམ་དོར་བར་བྱོས་ཤིག།
 ShellText.NoBlockingSourceOrValidationErrorIsAvailable	འགོག་པའི་གཞི་ཡིག་གམ་བརྟག་པའི་ནོར་བ་མེད་དོ།
-ShellText.OpenABookOrSourcePDFBeforeSavingA	ལས་གཞི་གཞག་པའི་སྔོན་དུ་གླེགས་བམ་མམ་ཁུངས་དཔེའི་ PDF ཞིག་ཕྱེས་ཤིག།
-ShellText.OpenARevisionAndRunValidationBeforeExportingIts	སྙན་ཞུ་ཕྱིར་བསྐྱལ་བའི་སྔོན་དུ་ཞུས་དཔེ་ཞིག་ཕྱེས་ལ་ “རུང་མིན་བརྟག་པ” སྐུལ་ཞིག།
+ShellText.OpenABookOrSourcePDFBeforeSavingA	ལས་གཞི་གཞག་པའི་སྔོན་དུ་གླེགས་བམ་མམ་ཁུངས་དཔེའི PDF ཞིག་ཕྱེས་ཤིག།
+ShellText.OpenARevisionAndRunValidationBeforeExportingIts	སྙན་ཞུ་ཕྱིར་བསྐྱལ་བའི་སྔོན་དུ་ཞུས་དཔེ་ཞིག་ཕྱེས་ལ “རུང་མིན་བརྟག་པ” སྐུལ་ཞིག།
 ShellText.Panels	པང་ལེབ
 ShellText.RibbonDisplay	བསྟན་ཚུལ
 ShellText.RibbonPageMarkers	ཤོག་རྟགས
 ShellText.ThereAreNoModifiedDrafts	བཅོས་པའི་ཟིན་བྲིས་མེད་དོ།
 ShellText.ValidationExportBlocked	རུང་མིན་བརྟག་པའི་ནོར་བས་ཕྱིར་བསྐྱལ་བ་བཀག་གོ། “རུང་མིན་བརྟག་པ” ཕྱེས་ལ་བསྒྲུབས་ཟིན་པའི་ཞུས་དཔེ་ལ་རྟོགས་ཤིག།
-ShellText.ValidationExportRetryRequired	རུང་མིན་བརྟག་པ་མ་གྲུབ་བོ། སྒྲིག་གཞིའམ་ནང་འཇུག་བཅོས་ནས་རུང་མིན་བརྟག་པ་སྐུལ་ཅིག: {0}
+ShellText.ValidationExportRetryRequired	རུང་མིན་བརྟག་པ་མ་གྲུབ་བོ། སྒྲིག་གཞིའམ་ནང་འཇུག་བཅོས་ནས་རུང་མིན་བརྟག་པ་སྐུལ་ཞིག: {0}
 ShellText.View	བལྟ་ཚུལ
-ShellText.WaitForTheCurrentFileWriteToFinish	ད་ལྟ་བའི་ཡིག་ཆ་འབྲི་བ་ཟིན་པར་སྒུགས་ཤིག།
+ShellText.WaitForTheCurrentFileWriteToFinish	ད་ལྟའི་ཡིག་ཆ་འབྲི་བ་ཟིན་པར་སྒུགས་ཤིག།
 ShellText.WaitForTheEPUBExportToFinish	EPUB ཕྱིར་སྐྱེལ་བ་ཟིན་པར་སྒུགས་ཤིག།
 ShellText.WaitForTheProjectSaveToFinish	ལས་གཞི་འཇོག་པ་ཟིན་པར་སྒུགས་ཤིག།
 ShellText.WaitForTheReportExportToFinish	སྙན་ཞུ་ཕྱིར་སྐྱེལ་བ་ཟིན་པར་སྒུགས་ཤིག།
@@ -4512,64 +4512,64 @@ ShellText.WaitForTheStyleLibraryExportToFinish	བྲིས་ལུགས་མ
 ShellText.WorkspaceNotIncluded	ལས་རིམ་གྱི་རྣམ་པ་འདིར་ལས་གནས་དེ་མེད་དོ།
 ShellText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe	གཏན་འཁེལ་འདྲི་བའི་སྐབས་སུ་ལས་གཞི་གྱུར་ཏོ། བྱ་བ་ཡང་བསྐྱར་བྱོས་ཤིག།
 ShellText.AutomaticPanelLayout	པང་ལེབ་རང་འགྲུབ་འགོད་ལུགས
-ShellText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands	པང་ལེབ་རང་འགྲུབ་འགོད་ལུགས་སླར་གསོས་པ · ལག་ཆ་བསྟན་པར་ “པང་ལེབ” བམ་ “བསྒོ་ཚིག་འཚོལ་བ” སྤྱོད་ཅིག
+ShellText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands	པང་ལེབ་རང་འགྲུབ་འགོད་ལུགས་སླར་གསོས་པ · ལག་ཆ་བསྟན་པར “པང་ལེབ” བམ “བསྒོ་ཚིག་འཚོལ་བ” སྤྱོད་ཅིག
 ShellText.BalanceSourceColumns	གཞི་ཡིག་གི་ཀེར་གྲལ་སྙོམས་པར་བྱ
 ShellText.BookExplorerPanel	གླེགས་བམ་བལྟ་བའི་པང་ལེབ
-ShellText.BookOutlineRefreshedFromCurrentDrafts	གླེགས་བམ་གྱི་ས་བཅད་ད་ལྟ་བའི་ཟིན་བྲིས་ལས་གསར་དུ་བལྟས་པ
+ShellText.BookOutlineRefreshedFromCurrentDrafts	གླེགས་བམ་གྱི་ས་བཅད་ད་ལྟའི་ཟིན་བྲིས་ལས་གསར་དུ་བལྟས་པ
 ShellText.ChangesPanel	འགྱུར་བའི་པང་ལེབ
 ShellText.CollapseOrExpandRibbon	དར་ལེབ་བསྡུའམ་དགྲམ
 ShellText.CompareMode	བསྡུར་བའི་རྣམ་པ
 ShellText.CorrectionPanel	དག་བཅོས་པང་ལེབ
 ShellText.DiscardActiveDraft	འཇུག་བཞིན་པའི་ཟིན་བྲིས་དོར
-ShellText.DockFloatPinOrHideWorkspaceTools	ལས་གནས་ཀྱི་ལག་ཆ་སྦྲེལ་བ་དབྲལ་བ་གཟེར་གདབ་པའམ་སྦ་བ
+ShellText.DockFloatPinOrHideWorkspaceTools	ལས་གནས་ཀྱི་ལག་ཆ་སྦྲེལ་བའམ་དབྲལ་བའམ་གཟེར་གདབ་པའམ་སྦ
 ShellText.EditMode	བཅོས་པའི་རྣམ་པ
 ShellText.FindInEPUBPanel	EPUB ནང་དུ་འཚོལ་བའི་པང་ལེབ
-ShellText.GoToBlockingSaveOrExportError	འཇོག་པའམ་ཕྱིར་སྐྱེལ་བ་འགོག་པའི་ནོར་བ་ལ་འགྲོ
+ShellText.GoToBlockingSaveOrExportError	འཇོག་པའམ་ཕྱིར་སྐྱེལ་བ་འགོག་པའི་ནོར་བ་ལ་བགྲོད
 ShellText.HideInspector	ཞིབ་དཔྱོད་སྦ
 ShellText.InspectorPanel	ཞིབ་དཔྱོད་པང་ལེབ
 ShellText.LoadSavedCompareWorkspaceLayout	བསྡུར་བའི་ལས་གནས་ཀྱི་བཞག་པའི་འགོད་ལུགས་དབྱེ
 ShellText.LoadSavedEditWorkspaceLayout	བཅོས་པའི་ལས་གནས་ཀྱི་བཞག་པའི་འགོད་ལུགས་དབྱེ
 ShellText.LoadSavedPDF3WayWorkspaceLayout	PDF གསུམ་བསྡུར་ལས་གནས་ཀྱི་བཞག་པའི་འགོད་ལུགས་དབྱེ
-ShellText.NoActiveDraftEditToRedoApplyDiscardDrafts	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ལ་སླར་བྱ་རྒྱུའི་བཅོས་པ་མེད་དོ། བསྒྲུབས་ཟིན་པའི་འགྱུར་བ་སླར་བྱ་བའི་སྔོན་དུ་ཟིན་བྲིས་སྒྲུབས་ཤིག་གམ་དོར་ཅིག།
-ShellText.NoActiveDraftEditToUndoApplyDiscardDrafts	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ལ་བཟློག་རྒྱུའི་བཅོས་པ་མེད་དོ། བསྒྲུབས་ཟིན་པའི་འགྱུར་བ་བཟློག་པའི་སྔོན་དུ་ཟིན་བྲིས་སྒྲུབས་ཤིག་གམ་དོར་ཅིག།
+ShellText.NoActiveDraftEditToRedoApplyDiscardDrafts	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ལ་སླར་བྱ་རྒྱུའི་བཅོས་པ་མེད་དོ། བསྒྲུབས་ཟིན་པའི་ལས་ཚན་སླར་བྱ་བའི་སྔོན་དུ་ཟིན་བྲིས་སྒྲུབས་ཤིག་གམ་དོར་ཞིག།
+ShellText.NoActiveDraftEditToUndoApplyDiscardDrafts	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ལ་བཟློག་རྒྱུའི་བཅོས་པ་མེད་དོ། བསྒྲུབས་ཟིན་པའི་ལས་ཚན་བཟློག་པའི་སྔོན་དུ་ཟིན་བྲིས་སྒྲུབས་ཤིག་གམ་དོར་ཞིག།
 ShellText.OpenABookSourceBeforeUsingOrSavingA	ལས་གནས་ཀྱི་འགོད་ལུགས་སྤྱོད་པའམ་འཇོག་པའི་སྔོན་དུ་གླེགས་བམ་ཞིག་ཕྱེས་ཤིག།
-ShellText.OpenARevisionEPUBForTheEditLayout	བཅོས་པའི་འགོད་ལུགས་སྤྱོད་པར་ EPUB གླེགས་བམ་ཞིག་ཕྱེས་ཤིག།
-ShellText.OpenOriginalRevisionAndPDFSourcesForThePDF	PDF གསུམ་བསྡུར་འགོད་ལུགས་ལ་མ་དཔེ་དང་ཞུས་དཔེ་དང་ PDF གསུམ་ཕྱེས་ཤིག།
+ShellText.OpenARevisionEPUBForTheEditLayout	བཅོས་པའི་འགོད་ལུགས་སྤྱོད་པར EPUB གླེགས་བམ་ཞིག་ཕྱེས་ཤིག།
+ShellText.OpenOriginalRevisionAndPDFSourcesForThePDF	PDF གསུམ་བསྡུར་འགོད་ལུགས་ལ་མ་དཔེ་དང་ཞུས་དཔེ་དང PDF གསུམ་ཕྱེས་ཤིག།
 ShellText.PDFAlignmentPanel	PDF གྲལ་སྒྲིག་པང་ལེབ
-ShellText.RedoActiveDraftOrCommittedTransaction	འཇུག་བཞིན་པའི་ཟིན་བྲིས་སམ་བསྒྲུབས་ཟིན་པའི་འགྱུར་བ་སླར་བྱ
+ShellText.RedoActiveDraftOrCommittedTransaction	འཇུག་བཞིན་པའི་ཟིན་བྲིས་སམ་བསྒྲུབས་ཟིན་པའི་ལས་ཚན་སླར་བྱ
 ShellText.RefreshBookOutline	གླེགས་བམ་གྱི་ས་བཅད་གསར་བལྟ
-ShellText.ResetCurrentWorkspaceLayoutToDefaults	ད་ལྟ་བའི་ལས་གནས་ཀྱི་འགོད་ལུགས་སོར་གནས་སུ་སོར་གཞག
+ShellText.ResetCurrentWorkspaceLayoutToDefaults	ད་ལྟའི་ལས་གནས་ཀྱི་འགོད་ལུགས་སོར་གནས་སུ་སོར་གཞག
 ShellText.ResizeSourceColumnsWithKeyboard	མཐེབ་ཀྱིས་གཞི་ཡིག་གི་ཀེར་གྲལ་ཆེ་ཆུང་བསྒྱུར
-ShellText.RibbonRemoveCurrentEpubSource	ད་ལྟ་བའི་ EPUB ཁུངས་དཔེ་དབྱུང
-ShellText.RibbonRemoveOriginalOcrSource	མ་དཔེའི་ OCR ཁུངས་དཔེ་དབྱུང
-ShellText.SaveCurrentWorkspaceLayoutInThisProject	ད་ལྟ་བའི་ལས་གནས་ཀྱི་འགོད་ལུགས་ལས་གཞི་འདིར་གཞག
-ShellText.ShowAtLeastTwoSourceColumnsFirst	ཐོག་མར་གཞི་ཡིག་གི་ཀེར་གྲལ་ཉུང་མཐར་གཉིས་སྟོན་ཅིག།
+ShellText.RibbonRemoveCurrentEpubSource	ད་ལྟའི EPUB ཁུངས་དཔེ་དབྱུང
+ShellText.RibbonRemoveOriginalOcrSource	མ་དཔེའི OCR ཁུངས་དཔེ་དབྱུང
+ShellText.SaveCurrentWorkspaceLayoutInThisProject	ད་ལྟའི་ལས་གནས་ཀྱི་འགོད་ལུགས་ལས་གཞི་འདིར་གཞག
+ShellText.ShowAtLeastTwoSourceColumnsFirst	ཐོག་མར་གཞི་ཡིག་གི་ཀེར་གྲལ་ཉུང་མཐར་གཉིས་སྟོན་ཞིག།
 ShellText.TheActiveResourceHasNoDraftToDiscard	འཇུག་བཞིན་པའི་རྒྱུ་ཆ་ལ་དོར་རྒྱུའི་ཟིན་བྲིས་མེད་དོ།
 ShellText.ThreeWayPDFComparison	PDF གསུམ་བསྡུར
 ShellText.TwoWayComparison	གཉིས་བསྡུར
-ShellText.UndoActiveDraftOrCommittedTransaction	འཇུག་བཞིན་པའི་ཟིན་བྲིས་སམ་བསྒྲུབས་ཟིན་པའི་འགྱུར་བ་བཟློག
+ShellText.UndoActiveDraftOrCommittedTransaction	འཇུག་བཞིན་པའི་ཟིན་བྲིས་སམ་བསྒྲུབས་ཟིན་པའི་ལས་ཚན་བཟློག
 ShellText.ValidationPanel	རུང་མིན་བརྟག་པའི་པང་ལེབ
 ShellText.DefaultLayoutRestoredSavedSlotsRetained	{0} ལ་སོར་གནས་འགོད་ལུགས་སླར་གསོས་པ · བཞག་པའི་འགོད་ལུགས་རང་སོར་གནས་པ
 ShellText.DefaultLayoutSuffix	 སོར་གནས
 ShellText.LayoutLoadedDraftsAndReadingPositionsRetained	{0}{1} འགོད་ལུགས་ཕྱེ་བ · ཟིན་བྲིས་དང་ཀློག་པའི་གནས་རང་སོར་གནས་པ
 ShellText.LayoutStoredInThisProjectSaveProjectToPersist	{0} འགོད་ལུགས་ལས་གཞི་འདིར་བཅུག་པ · བརྟན་པར་བྱ་བར་ལས་གཞི་ཞོག་ཅིག
-ShellText.NamedLayoutLoaded	འགོད་ལུགས་ “{0}” ཕྱེའོ། ཟིན་བྲིས་དང་ཀློག་པའི་གནས་རང་སོར་གནས་སོ།
+ShellText.NamedLayoutLoaded	འགོད་ལུགས “{0}” ཕྱེའོ། ཟིན་བྲིས་དང་ཀློག་པའི་གནས་རང་སོར་གནས་སོ།
 ShellText.SavedLayoutSuffix	 བཞག་པ
 ShellText.LayoutCouldNotBeStored	འགོད་ལུགས་འདོད་མོས་སུ་འབྲི་མ་ནུས་སོ། ཅི་ཡང་མ་བསྒྱུར་རོ།
-ShellText.LayoutNoLongerSaved	འགོད་ལུགས་ “{0}” ད་ནི་བཞག་པ་མེད་དོ།
-ShellText.LayoutSavedAs	འགོད་ལུགས་ “{0}” འདོད་མོས་དང་ལྷན་ཅིག་བཞག་གོ།
+ShellText.LayoutNoLongerSaved	འགོད་ལུགས “{0}” ད་ནི་བཞག་པ་མེད་དོ།
+ShellText.LayoutSavedAs	འགོད་ལུགས “{0}” འདོད་མོས་དང་ལྷན་ཅིག་བཞག་གོ།
 ShellText.SavedLayoutsUpdated	བཞག་པའི་འགོད་ལུགས་གསར་དུ་བཅོས་པ: {0}
 ShellText.KeptWorkspacesUpdated	རང་གི་ལས་གནས་གསར་དུ་བཅོས་པ: {0}
-ShellText.FinishingTheFileWriteBeforeClosing	བསྡམ་པའི་སྔོན་དུ་ཡིག་ཆ་འབྲི་བ་མཐར་ཕྱིན་བཞིན་པ…
+ShellText.FinishingTheFileWriteBeforeClosing	བསྡམ་པའི་སྔོན་དུ་ཡིག་ཆ་འབྲི་བ་རྫོགས་པར་བྱེད་བཞིན་པ…
 ShellText.AFileWriteIsInProgressNewEditsRemain	ཡིག་ཆ་འབྲི་བཞིན་ནོ། བཅོས་པ་གསར་པ་ནི་མ་བཞག་པར་གནས་སོ།
 ShellText.WaitForTheDocumentChangeToFinish	ཡིག་ཚགས་སྒྱུར་བ་ཟིན་པར་སྒུགས་ཤིག།
 ShellText.RefreshOutline	ས་བཅད་གསར་བལྟ
 ShellText.BookSourceRemoved	{0} ལས་གཞི་ལས་ཕྱུང་ངོ་། འགྱུར་བ་བརྟན་པར་བྱ་བར་ཞོག་ཅིག།
-ShellText.RemoveOriginalConsequence	མ་དཔེ་དང་དེའི་ཤོག་ངོས་ཚད་སྒྲིག་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། ཞུས་དཔེ་དང་གསོག་སྡེར་གྱི་མ་དཔེའི་ཡིག་ཆ་མི་འགྱུར་རོ།
-ShellText.RemoveRevisionConsequence	ཞུས་དཔེ་དང་དེའི་བཅོས་པའི་ལོ་རྒྱུས་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། མ་དཔེ་དང་གསོག་སྡེར་གྱི་ EPUB ཡིག་ཆ་མི་འགྱུར་རོ། བཅོས་པ་སྲུང་བར་ཐོག་མར་ཕྱིར་སྐྱོལ་ཅིག་གམ་ཞོག་ཅིག།
+ShellText.RemoveOriginalConsequence	མ་དཔེ་དང་དེའི་ཤོག་ངོས་ཚད་སྒྲིག་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། ཞུས་དཔེ་དང་གསོག་སྡེར་གྱི་མ་དཔེའི་ཡིག་ཆ་མི་གྱུར་ཏོ།
+ShellText.RemoveRevisionConsequence	ཞུས་དཔེ་དང་དེའི་བཅོས་པའི་ལོ་རྒྱུས་ལས་གཞི་ལས་འབྱུང་ངོ་། དཔེ་བསྡུར་དང་དེའི་བརྟགས་པའི་ཐག་གཅོད་ཀྱང་མི་འཇུག་གོ། མ་དཔེ་དང་གསོག་སྡེར་གྱི EPUB ཡིག་ཆ་མི་གྱུར་ཏོ། བཅོས་པ་སྲུང་བར་ཐོག་མར་ཕྱིར་སྐྱོལ་ཞིག་གམ་ཞོག་ཅིག།
 ShellText.RemoveRevisionDiscardsDrafts	ཞུས་དཔེའི་མ་བསྒྲུབས་པའི་ཟིན་བྲིས {0} འདོར་རོ།
 ShellText.WaitForTheFileWriteBeforeReplacingABook	གླེགས་བམ་བརྗེ་བའི་སྔོན་དུ་ཡིག་ཆ་འབྲི་བ་ཟིན་པར་སྒུགས་ཤིག།
-ShellText.EditingEpubLocalProcessing	EPUB བཅོས་བཞིན་པ · རྩིས་འཁོར་འདིར་སྒྲུབ་པ
+ShellText.EditingEpubLocalProcessing	EPUB བཅོས་བཞིན་པ · རང་གནས་སུ་སྒྲུབ་པ
 ShellText.ApplicationMenu	ལས་རིམ་གྱི་འདེམས་ཐོ
 ShellText.NoSavedProject	ཐོག་མར་ལས་གཞི་ཞོག་ཅིག་གམ་ཕྱེས་ཤིག།
 ShellText.HistoryContextChanged	ལོ་རྒྱུས་ཀྱི་སྤྱི་མཐོང་ཕྱེ་བའི་སྐབས་སུ་ལོ་རྒྱུས་གྱུར་ཏོ། གོམ་པ་འདེམས་པའི་སྔོན་དུ་སླར་ཕྱེས་ཤིག།
@@ -4591,12 +4591,12 @@ ShellText.CollapseRibbon	དར་ལེབ་བསྡུ
 ShellText.CommandWithShortcut	{0} ({1})
 ShellText.ExpandRibbon	དར་ལེབ་དགྲམ
 ShellText.CommandFailedMessage	{0} མ་གྲུབ་བོ: {1}
-ShellText.UnexpectedCommandFailureWithReport	བློ་བུར་གྱི་ནོར་བས་ {0} བར་དུ་བཅད་དོ། སྐྱོན་བརྟག་སྙན་ཞུ་ {1} ལ་བཞག་གོ།
-ShellText.UnexpectedCommandFailureWithoutReport	བློ་བུར་གྱི་ནོར་བས་ {0} བར་དུ་བཅད་དོ། སྐྱོན་བརྟག་སྙན་ཞུ་འཇོག་མ་ནུས་སོ།
+ShellText.UnexpectedCommandFailureWithReport	བློ་བུར་གྱི་ནོར་བས {0} བར་དུ་བཅད་དོ། སྐྱོན་བརྟག་སྙན་ཞུ {1} ལ་བཞག་གོ།
+ShellText.UnexpectedCommandFailureWithoutReport	བློ་བུར་གྱི་ནོར་བས {0} བར་དུ་བཅད་དོ། སྐྱོན་བརྟག་སྙན་ཞུ་འཇོག་མ་ནུས་སོ།
 ShellText.RibbonResetLayout	འགོད་ལུགས་སོར་གཞག
 ShellText.ManageLayoutsCommand	འགོད་ལུགས་བདག་གཉེར…
 ShellText.ManageWorkspacesCommand	ལས་གནས་བདག་གཉེར…
-ShellText.SaveCurrentLayoutCommand	ད་ལྟ་བའི་འགོད་ལུགས་གཞག…
+ShellText.SaveCurrentLayoutCommand	ད་ལྟའི་འགོད་ལུགས་གཞག…
 ShellText.ImportWorkspaceCommand	ལས་གནས་ནང་དུ་དྲང…
 ShellText.ExportWorkspaceCommand	ལས་གནས་ཕྱིར་བསྐྱལ…
 ShellText.CustomizeRibbonCommand	ལས་གནས་དང་དར་ལེབ་རང་མོས་སུ་བསྒྱུར…
@@ -4606,7 +4606,7 @@ ShellText.RunningWorkCanceled	བྱེད་བཞིན་པའི་བྱ�
 ShellText.WorkWithOthers	{0} (+{1})
 ShellText.BookProofLicensesAndNotices	BookProof ཆོག་མཆན་དང་གསལ་བཤད
 ShellText.NewWorkspaceName	བདག་གི་ལས་གནས
-ShellText.WorkspaceExported	ལས་གནས་ {0} ནི་ {1} ལ་ཕྱིར་བསྐྱལ་ལོ།
+ShellText.WorkspaceExported	ལས་གནས {0} ནི {1} ལ་ཕྱིར་བསྐྱལ་ལོ།
 ShellText.WorkspaceNoLongerKept	ལས་གནས་དེ་ད་ནི་བཞག་པ་མེད་དོ།
 ShellText.Compare	བསྡུར
 ShellText.Copy	བཤུ
@@ -4620,35 +4620,35 @@ ShellText.Workspace	ལས་གནས
 ShellText.ChooseInterfaceLanguage	མདུན་ངོས་ཀྱི་སྐད་གདམ…
 ShellText.SearchInterfaceLanguages	རང་སྐད་དམ་དབྱིན་ཇིའི་མིང་གིས་འཚོལ་བ
 ShellText.SystemInterfaceLanguageChoice	མ་ལག ({0})
-ShellText.InterfaceLanguageAliasNote	{0} · མདུན་ངོས་ {1} ལ་སྟོན་གྱི་རང་གི་འགྱུར་མེད་པ
+ShellText.InterfaceLanguageAliasNote	{0} · མདུན་ངོས {1} ལ་སྟོན་གྱི་རང་གི་འགྱུར་མེད་པ
 ShellText.InterfaceLanguageFontNote	{0} · ཡོ་བྱད་འདིར་ཡིག་རིགས་འདིའི་ཡིག་གཟུགས་མེད་པ
 ShellText.InterfaceLanguageNoMatch	རྙེད་རུང་གི་སྐད་ལ་མིང་འདི་ཅན་མེད་དོ།
 ShellText.InterfaceLanguageScope	འགྱུར་བ་འཕྲལ་དུ་འཇུག་གོ། གླེགས་བམ་དང་དེའི་སྐད་དང་ཟིན་བྲིས་རང་སོར་གནས་སོ།
-SourceEditingErrors.BrokenLinkMessage	འབྲེལ་ཐག་ “{0}” ཞེས་པས་གླེགས་བམ་ན་མེད་པའི་རྒྱུ་ཆའམ་ཟུར་ཞིག་སྟོན་ནོ།
+SourceEditingErrors.BrokenLinkMessage	འབྲེལ་ཐག “{0}” ཞེས་པས་གླེགས་བམ་ན་མེད་པའི་རྒྱུ་ཆའམ་ཟུར་ཞིག་སྟོན་ནོ།
 SourceEditingErrors.BrokenLinkRule	ཆད་པའི་འབྲེལ་ཐག
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	གཞི་ཡིག་གི་བྱང་བུ་ངེས་པར་རྙེད་མ་ནུས་སོ། བྱི་དོར་བཤོལ་ལོ།
-SourceEditingErrors.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument	XHTML ཆ་ཤས་སམ་ད་ལྟ་བའི་ XHTML ཡིག་ཚགས་འདོམས་ཤིག།
-SourceEditingErrors.ChooseTagInheritOrUnknownLanguage	“བྱང་བུ” འམ་ “ཤུལ་འཛིན” ནམ་ “མི་ཤེས་པའི་སྐད” འདོམས་ཤིག།
+SourceEditingErrors.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument	XHTML ཆ་ཤས་སམ་ད་ལྟའི XHTML ཡིག་ཚགས་འདོམས་ཤིག།
+SourceEditingErrors.ChooseTagInheritOrUnknownLanguage	“བྱང་བུ” འམ “ཤུལ་འཛིན” ནམ “མི་ཤེས་པའི་སྐད” འདོམས་ཤིག།
 SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained	བྱི་དོར་གྱིས་ཡི་གེའི་ནང་དོན་འགྱུར་བས་གཞི་ཡིག་རང་སོར་བཞག་གོ།
 SourceEditingErrors.CssLintRule	CSS སྐྱོན་བརྟག
 SourceEditingErrors.DuplicateIdMessage	ID “{0}” ཡིག་ཚགས་འདིར་སྤྱད་ཟིན་ཏོ།
-SourceEditingErrors.DuplicateIdRule	ཟློས་པའི་ ID
+SourceEditingErrors.DuplicateIdRule	ཟློས་པའི ID
 SourceEditingErrors.FormattingWouldChangeCssContent	CSS ཉེན་མེད་དུ་སྒྲིག་མ་ནུས་སོ། གཞི་ཡིག་རང་སོར་བཞག་གོ།
-SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained	སྒྲིག་པས་ XML ནང་དོན་འགྱུར་བས་གཞི་ཡིག་རང་སོར་བཞག་གོ།
+SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained	སྒྲིག་པས XML ནང་དོན་འགྱུར་བས་གཞི་ཡིག་རང་སོར་བཞག་གོ།
 SourceEditingErrors.InheritSourceLanguage	སྐད་ཤུལ་འཛིན
-SourceEditingErrors.LanguageEditingRequiresOneXHTMLDocumentRoot	སྐད་བཅོས་པ་ལ་ XHTML ཡིག་ཚགས་ཀྱི་རྩ་བ་གཅིག་དགོས་སོ།
+SourceEditingErrors.LanguageEditingRequiresOneXHTMLDocumentRoot	སྐད་བཅོས་པ་ལ XHTML ཡིག་ཚགས་ཀྱི་རྩ་བ་གཅིག་དགོས་སོ།
 SourceEditingErrors.LanguageTargetAtOffset	{0} · གཞི་ཡིག་གི་གནས་གྲངས {1}
-SourceEditingErrors.PasteRequiresParagraphText	ངོས་ལེན་པའི་དོན་ཚན་གཅིག་གི་ནང་དུ་ཡི་གེ་འདོམས་ཤིག། ཡོད་ཟིན་པའི་ཤོག་རྟགས་དང་མཆན་གྱི་འབྲེལ་ཐག་དང་ ID ཅན་གྱི་ཆ་ཤས་ཆ་ཚང་བརྗེ་བའི་ཁྱོན་གྱི་ཕྱི་རུ་ཞོག་ཅིག།
-SourceEditingErrors.RemoveEmptyClass	སྟོང་པའི་ class ཁྱད་ཆོས་དབྱུང (ཁྱད་ཆོས་འདེམས་བྱེད་འགྱུར་སྲིད)
-SourceEditingErrors.RemoveRepeatedClassTokens	ཟློས་པའི་ class མིང་དབྱུང (རིན་ཐང་ངེས་པའི་འདེམས་བྱེད་འགྱུར་སྲིད)
-SourceEditingErrors.SemanticEmphasisRename	{0} ཞེས་པ་ {1} ལ་མིང་བརྗེ (དོན་གྱི་ནན་རྟགས; CSS འདེམས་བྱེད་འགྱུར་སྲིད)
+SourceEditingErrors.PasteRequiresParagraphText	ངོ་ཤེས་པའི་དོན་ཚན་གཅིག་གི་ནང་དུ་ཡི་གེ་འདོམས་ཤིག། ཡོད་ཟིན་པའི་ཤོག་རྟགས་དང་མཆན་གྱི་འབྲེལ་ཐག་དང ID ཅན་གྱི་ཆ་ཤས་ཆ་ཚང་བརྗེ་བའི་ཁྱོན་གྱི་ཕྱི་རུ་ཞོག་ཅིག།
+SourceEditingErrors.RemoveEmptyClass	སྟོང་པའི class ཁྱད་ཆོས་དབྱུང (ཁྱད་ཆོས་འདེམས་བྱེད་འགྱུར་སྲིད)
+SourceEditingErrors.RemoveRepeatedClassTokens	ཟློས་པའི class མིང་དབྱུང (རིན་ཐང་ངེས་པའི་འདེམས་བྱེད་འགྱུར་སྲིད)
+SourceEditingErrors.SemanticEmphasisRename	{0} ཞེས་པ {1} ལ་མིང་བརྗེ (དོན་གྱི་ནན་རྟགས; CSS འདེམས་བྱེད་འགྱུར་སྲིད)
 SourceEditingErrors.SetSourceLanguage	སྐད་དགོད
 SourceEditingErrors.SourceTagAttributesFormatted	བྱང་བུའི་ཁྱད་ཆོས་བསྒྲིག
 SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	འཇུག་བཞིན་པའི་སྒྲིག་གཞིས་ཆ་ཤས་འདིར་སྐད་ཀྱི་ཁྱད་ཆོས་གཉིས་ཀ་མི་གནང་ངོ་། “ཤུལ་འཛིན” གྱིས་ཡོད་ཟིན་པའི་སྐད་ཀྱི་ཁྱད་ཆོས་འབྱིན་ནུས་སོ།
 SourceEditingErrors.TheDocumentLanguageTargetIsOutOfDate	ཡིག་ཚགས་ཀྱི་སྐད་ཀྱི་དམིགས་ཡུལ་རྙིང་པར་གྱུར་ཏོ།
 SourceEditingErrors.TheLanguageTargetIsNoLongerAvailable	སྐད་ཀྱི་དམིགས་ཡུལ་ད་ནི་མི་རྙེད་དོ།
-SourceEditingErrors.TheSourceChangedReopenTheLanguageDialogForThe	གཞི་ཡིག་གྱུར་ཏོ། ད་ལྟ་བའི་དམིགས་ཡུལ་ལ་སྐད་ཀྱི་གླེང་སྒེའུ་སླར་ཕྱེས་ཤིག།
-SourceEditingErrors.UnknownCssProperty	མི་ཤེས་པའི་ CSS གཤིས “{0}”།
+SourceEditingErrors.TheSourceChangedReopenTheLanguageDialogForThe	གཞི་ཡིག་གྱུར་ཏོ། ད་ལྟའི་དམིགས་ཡུལ་ལ་སྐད་ཀྱི་གླེང་སྒེའུ་སླར་ཕྱེས་ཤིག།
+SourceEditingErrors.UnknownCssProperty	མི་ཤེས་པའི CSS གཤིས “{0}”།
 SourceEditingText.CompletionAttributeHelp	འཇུག་བཞིན་པའི་སྒྲིག་གཞིས་གནང་བའི་ཁྱད་ཆོས། རིན་ཐང་དངོས་སུ་བྲིས་ཤིག
 SourceEditingText.CompletionAttributeName	ཁྱད་ཆོས་ཀྱི་མིང
 SourceEditingText.CompletionAttributeValue	{0} ཞེས་པའི་རིན་ཐང
@@ -4657,7 +4657,7 @@ SourceEditingText.CompletionClosingTag	མཇུག་སྡོམ་བྱང�
 SourceEditingText.CompletionCssAtRule	@ བཅའ་ཚིག
 SourceEditingText.CompletionCssAtRuleHelp	CSS @ བཅའ་ཚིག། དེའི་སྔོན་འགྲོ་དང་དུམ་བུ་དངོས་སུ་ཁ་སྐོངས་ཤིག
 SourceEditingText.CompletionCssElementHelp	འཇུག་བཞིན་པའི་སྒྲིག་གཞིས་གནང་བའི་ཆ་ཤས
-SourceEditingText.CompletionCssIdHelp	གླེགས་བམ་དུ་སྤྱད་པའི་ ID
+SourceEditingText.CompletionCssIdHelp	གླེགས་བམ་དུ་སྤྱད་པའི ID
 SourceEditingText.CompletionCssProperty	CSS གཤིས
 SourceEditingText.CompletionCssPropertyHelp	CSS གཤིས་སམ་རང་མོས་གཤིས། རིན་ཐང་དངོས་སུ་བྲིས་ཤིག
 SourceEditingText.CompletionCssResource	གླེགས་བམ་ནང་གི་རྒྱུ་ཆ
@@ -4667,27 +4667,27 @@ SourceEditingText.CompletionCssVariable	རང་མོས་གཤིས
 SourceEditingText.CompletionCssVariableHelp	གླེགས་བམ་གྱི་ལུགས་ཤོག་ཏུ་བསྒྲགས་པའི་རང་མོས་གཤིས
 SourceEditingText.CompletionElementHelp	XHTML བྱང་བུའི་མིང་། བྱང་བུའི་སྦྱོར་ཚུལ་ལྷག་མ་དངོས་སུ་ཁ་སྐོངས་ཤིག
 SourceEditingText.CompletionElementName	ཆ་ཤས་ཀྱི་མིང
-SourceEditingText.CompletionIdHelp	ད་ལྟ་བའི་རྒྱུ་ཆའི་ ID
+SourceEditingText.CompletionIdHelp	ད་ལྟའི་རྒྱུ་ཆའི ID
 SourceEditingText.CompletionPathHelp	EPUB ནང་གི་རྒྱུ་ཆའམ་ཟུར་གྱི་དམིགས་ཡུལ
-SourceEditingText.CompletionUnusedIdHelp	ད་ལྟ་བའི་རྒྱུ་ཆར་མ་སྤྱད་པའི་ ID
+SourceEditingText.CompletionUnusedIdHelp	ད་ལྟའི་རྒྱུ་ཆར་མ་སྤྱད་པའི ID
 SourceEditingText.CompletionVocabularyAttributeHelp	རྣམ་གཞག་འདིས་ཆ་ཤས་ལ་བཅས་པའི་ཁྱད་ཆོས། རིན་ཐང་དངོས་སུ་བྲིས་ཤིག
 SourceEditingText.CompletionVocabularyElementHelp	རྣམ་གཞག་འདིས་འདིར་གནང་བའི་ཆ་ཤས། བྱང་བུའི་སྦྱོར་ཚུལ་ལྷག་མ་དངོས་སུ་ཁ་སྐོངས་ཤིག
 SourceEditingText.CompletionVocabularyValueHelp	རྣམ་གཞག་འདིས་ཁྱད་ཆོས་ལ་བཅས་པའི་རིན་ཐང
 SourceEditingText.CssBlockFold	CSS དུམ་བུ
 SourceEditingText.AddAttribute	ཁྱད་ཆོས་བསྣན
-SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	ཡིག་ཆ་འདིའི་དམིགས་ཡུལ་འདི་དང་དེའི་འོག་གི་ཆ་ཤས་ལ་འཇུག་གོ། EPUB ཐུམ་གྱི་སྐད་དང་ཡིག་ཆ་གཞན་མི་འགྱུར་རོ།
+SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	ཡིག་ཆ་འདིའི་དམིགས་ཡུལ་འདི་དང་དེའི་འོག་གི་ཆ་ཤས་ལ་འཇུག་གོ། EPUB ཐུམ་གྱི་སྐད་དང་ཡིག་ཆ་གཞན་མི་གྱུར་ཏོ།
 SourceEditingText.ApplyAttributes	ཁྱད་ཆོས་བསྒྲུབ
 SourceEditingText.ApplyLanguageToTarget	སྐད་དམིགས་ཡུལ་ལ་བསྒྲུབ
 SourceEditingText.ApplyToTarget	དམིགས་ཡུལ་ལ་བསྒྲུབ
-SourceEditingText.AttributesExplanation	འཇུག་བཞིན་པའི་སྒྲིག་གཞིས་གནང་བའི་ཁྱད་ཆོས་སྒྱུར་ཅིག་གམ་ཕྱུང་ཞིག་གམ་སྣོན་ཅིག། ID བསྒྱུར་ན་དེ་སྟོན་པའི་འབྲེལ་ཐག་དང་ ID སྟོན་བྱེད་ཐམས་ཅད་དུ་གསར་དུ་འཆོས་སོ། སྤྱོད་བཞིན་པའི་ ID འབྱིན་མི་ནུས་ཤིང ID རེ་རེ་མི་ཟློས་པར་གནས་སོ། བསྒྲུབས་ན་སྒུག་པའི་ཟིན་བྲིས་དང་འགྱུར་བ་འདི་གོམ་པ་གཅིག་ཏུ་སྒྲུབ་ཅིང་ “བཟློག” གིས་ཟློག་ནུས་སོ།
+SourceEditingText.AttributesExplanation	འཇུག་བཞིན་པའི་སྒྲིག་གཞིས་གནང་བའི་ཁྱད་ཆོས་སྒྱུར་ཞིག་གམ་ཕྱུང་ཞིག་གམ་སྣོན་ཞིག། ID བསྒྱུར་ན་དེ་སྟོན་པའི་འབྲེལ་ཐག་དང ID སྟོན་བྱེད་ཐམས་ཅད་དུ་གསར་དུ་འཆོས་སོ། སྤྱོད་བཞིན་པའི ID འབྱིན་མི་ནུས་ཤིང ID རེ་རེ་མི་ཟློས་པར་གནས་སོ། བསྒྲུབས་ན་སྒུག་པའི་ཟིན་བྲིས་དང་འགྱུར་བ་འདི་གོམ་པ་གཅིག་ཏུ་སྒྲུབ་ཅིང “བཟློག” གིས་ཟློག་ནུས་སོ།
 SourceEditingText.AttributesOfElement	<{0}> ཞེས་པའི་ཁྱད་ཆོས
-SourceEditingText.BCP47LanguageTag	BCP 47 སྐད་ཀྱི་བྱང་བུ
+SourceEditingText.BCP47LanguageTag	BCP 47 སྐད་རྟགས
 SourceEditingText.ChooseALanguageSetting	སྐད་ཀྱི་བཀོད་པ་ཞིག་འདོམས་ཤིག།
 SourceEditingText.CleanHTMLReviewBeforeChangingTheDraft	HTML བྱི་དོར · ཟིན་བྲིས་སྒྱུར་བའི་སྔོན་དུ་བརྟག
-SourceEditingText.ConvertBIToSemanticStrongEm	b/i ནི་དོན་ལྡན་ strong/em ལ་བསྒྱུར
-SourceEditingText.CurrentHTMLDocumentLanguage	ད་ལྟ་བའི་ HTML ཡིག་ཚགས་ཀྱི་སྐད
-SourceEditingText.CurrentHtmlFileTarget	ད་ལྟ་བའི་ HTML ཡིག་ཆ
-SourceEditingText.CurrentXhtmlSource	ད་ལྟ་བའི་ XHTML གཞི་ཡིག
+SourceEditingText.ConvertBIToSemanticStrongEm	b/i ནི་དོན་ལྡན strong/em ལ་བསྒྱུར
+SourceEditingText.CurrentHTMLDocumentLanguage	ད་ལྟའི HTML ཡིག་ཚགས་ཀྱི་སྐད
+SourceEditingText.CurrentHtmlFileTarget	ད་ལྟའི HTML ཡིག་ཆ
+SourceEditingText.CurrentXhtmlSource	ད་ལྟའི XHTML གཞི་ཡིག
 SourceEditingText.DetectedLanguageAmbiguous	སྐད་གང་ཡིན་གྲོས་སུ་འདེབས་པའི་རྟགས་མི་འདང་ངོ་།
 SourceEditingText.DetectedLanguageCandidate	{0} ({1}) · {2}
 SourceEditingText.DetectedLanguageInsufficient	སྐད་ངོས་འཛིན་པར་ཡི་གེ་རིང་བ་ཞིག་འདོམས་ཤིག།
@@ -4698,9 +4698,9 @@ SourceEditingText.ElementAttributesTitle	ཆ་ཤས་ཀྱི་ཁྱད་
 SourceEditingText.ElementIdSuffix	 #{0}
 SourceEditingText.ElementLanguage	ཆ་ཤས་ཀྱི་སྐད
 SourceEditingText.ElementTarget	ཆ་ཤས <{0}>
-SourceEditingText.ExistingLangAndXmlLangDisagreeApplyingATag	ཡོད་ཟིན་པའི་ lang དང xml:lang མི་མཐུན་ནོ། བྱང་བུ་བསྒྲུབས་ན་གཉིས་ཀ་བདམས་པའི་རིན་ཐང་དུ་འགོད་དོ།
+SourceEditingText.ExistingLangAndXmlLangDisagreeApplyingATag	ཡོད་ཟིན་པའི lang དང xml:lang མི་མཐུན་ནོ། བྱང་བུ་བསྒྲུབས་ན་གཉིས་ཀ་བདམས་པའི་རིན་ཐང་དུ་འགོད་དོ།
 SourceEditingText.InheritFromParent	གོང་མ་ལས་ཤུལ་འཛིན
-SourceEditingText.InheritedXHTMLLanguage	ཤུལ་དུ་ཐོབ་པའི་ XHTML སྐད: {0}
+SourceEditingText.InheritedXHTMLLanguage	ཤུལ་དུ་ཐོབ་པའི XHTML སྐད: {0}
 SourceEditingText.LanguageInventoryContent	ནང་དོན་གྱི་སྐད
 SourceEditingText.LanguageInventoryCount	{0} · ཡི་གེའི་ཁྱོན: {1}
 SourceEditingText.LanguageInventoryDeclared	ཆ་ཤས་ལ་བསྒྲགས་པ
@@ -4708,23 +4708,23 @@ SourceEditingText.LanguageInventoryMixed	ནང་དོན་དུ་སྐད
 SourceEditingText.LanguageInventoryPackage	EPUB ཐུམ་གྱི་དཔེ་བྱང · {0}
 SourceEditingText.LanguageInventoryRange	{0} · གཞི་ཡིག་གི་གནས་གྲངས {1} · རིང་ཚད {2} · {3}
 SourceEditingText.LanguageSetting	སྐད་ཀྱི་བཀོད་པ
-SourceEditingText.LanguageTagMode	སྐད་ཀྱི་བྱང་བུ
+SourceEditingText.LanguageTagMode	སྐད་རྟགས
 SourceEditingText.LanguageValidationError	སྐད་རུང་མིན་བརྟག་པའི་ནོར་བ
 SourceEditingText.NewAttributeValue	རིན་ཐང
 SourceEditingText.NoLanguageDeclared	བསྒྲགས་པ་མེད
 SourceEditingText.PreviewCleanHTML	HTML བྱི་དོར་སྔོན་བལྟ
-SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	གྲོས་སུ་བཏབ་པའི་བཅོས་པ: {0} · ཡི་གེའི་ཆ་མ་གྱུར་པ · ཆ་ཤས་ཕྱུང་བའམ་གོ་རིམ་བསྒྱུར་བ་མེད་པ། class ཁྱད་ཆོས་དང་ནན་རྟགས་བྱང་བུས་ CSS མཐུན་པ་དང་ཀུན་སྤྱོད་རུང་གི་དོན་དང་སྣང་ཚུལ་བསྒྱུར་སྲིད་དོ། འོག་གི་གཞི་ཡིག་དངོས་ལ་རྟོགས་ཤིག། “ཟིན་བྲིས་བསྒྲུབ” མ་བྱས་བར་དུ་བསྒྲུབས་ཟིན་པའི་ EPUB མི་འགྱུར་རོ།
-SourceEditingText.ProposedXhtmlSource	གྲོས་སུ་བཏབ་པའི་ XHTML གཞི་ཡིག
+SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	གྲོས་སུ་བཏབ་པའི་བཅོས་པ: {0} · ཡི་གེའི་ཆ་མ་གྱུར་པ · ཆ་ཤས་ཕྱུང་བའམ་གོ་རིམ་བསྒྱུར་བ་མེད་པ། class ཁྱད་ཆོས་དང་ནན་རྟགས་བྱང་བུས CSS མཐུན་པ་དང་ཀུན་སྤྱོད་རུང་གི་དོན་དང་སྣང་ཚུལ་བསྒྱུར་སྲིད་དོ། འོག་གི་གཞི་ཡིག་དངོས་ལ་རྟོགས་ཤིག། “ཟིན་བྲིས་བསྒྲུབ” མ་བྱས་བར་དུ་བསྒྲུབས་ཟིན་པའི EPUB མི་གྱུར་ཏོ།
+SourceEditingText.ProposedXhtmlSource	གྲོས་སུ་བཏབ་པའི XHTML གཞི་ཡིག
 SourceEditingText.RemoveAttribute	དབྱུང
-SourceEditingText.RemoveEmptyClassAttributes	སྟོང་པའི་ class ཁྱད་ཆོས་དབྱུང
+SourceEditingText.RemoveEmptyClassAttributes	སྟོང་པའི class ཁྱད་ཆོས་དབྱུང
 SourceEditingText.RemoveNamedAttribute	{0} དབྱུང
-SourceEditingText.RemoveRepeatedClassTokens	ཟློས་པའི་ class མིང་དབྱུང
+SourceEditingText.RemoveRepeatedClassTokens	ཟློས་པའི class མིང་དབྱུང
 SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	དམིགས་ཡུལ་འདིའི་སྐད་ཀྱི་ཁྱད་ཆོས་ཕྱུང་ནས་ཤུལ་དུ་ཐོབ་པའི་སྐད་སྤྱོད་དོ།
 SourceEditingText.RibbonBookLanguages	གླེགས་བམ་གྱི་སྐད
 SourceEditingText.RibbonDetectLanguage	སྐད་ངོས་གཟུང
 SourceEditingText.SerbianCyrillic	སེར་བི་ཡའི་སྐད (ཀི་རིལ་ཡི་གེ)
 SourceEditingText.SerbianLatin	སེར་བི་ཡའི་སྐད (ལ་ཏིན་ཡི་གེ)
-SourceEditingText.SetBothLangAndXmlLangOnThisTarget	དམིགས་ཡུལ་འདིར་ lang དང xml:lang གཉིས་ཀ་འགོད་དོ། སྐད་ཀྱི་བྱང་བུའི་ཡིག་འབྲུ་ཆེ་ཆུང་ལུགས་མཐུན་དུ་སྒྱུར་རོ།
+SourceEditingText.SetBothLangAndXmlLangOnThisTarget	དམིགས་ཡུལ་འདིར lang དང xml:lang གཉིས་ཀ་འགོད་དོ། སྐད་རྟགསའི་ཡིག་འབྲུ་ཆེ་ཆུང་ལུགས་མཐུན་དུ་སྒྱུར་རོ།
 SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	སྐད་ཀྱི་ཁྱད་ཆོས་གཉིས་ཀ་སྟོང་པར་བྱས་ནས་དམིགས་ཡུལ་འདིའི་སྐད་མི་ཤེས་པར་དངོས་སུ་རྟགས་འདེབས་སོ།
 SourceEditingText.Source3	{0}{1} · གཞི་ཡིག {2}:{3}
 SourceEditingText.SourceFormattingHelp	བསྒྲུབ་པའི་སྔོན་དུ་འགྱུར་བ་ལ་རྟོགས་ཤིག། རྩོམ་པ་པོའི་བྲིས་ལུགས་ཅན་གྱི་ཡིག་ཚགས་ཀྱི་ཚིག་ལྷུག་དང་སྟོང་ཆ་གནད་ཆེ་བའི་ནང་དོན་གཞན་མི་ཉམས་པར་གནས་སོ།
@@ -4739,30 +4739,30 @@ SourceEditingText.UnknownLanguage	མི་ཤེས་པ
 SourceEditingText.UnknownLanguageMode	མི་ཤེས་པའི་སྐད (སྟོང་པའི་ཁྱད་ཆོས)
 SourceEditingText.UsePreviewAsDraft	སྔོན་བལྟ་ཟིན་བྲིས་སུ་སྤྱད
 SourceEditingText.BundledSourceGrammarIsMissing	ལྷན་དུ་བཅུག་པའི་གཞི་ཡིག་གི་སྦྱོར་ཚུལ་ཆད་དོ: {0}
-SourceEditingText.ClickToSelectASourceLineUpDownPage	གཞི་ཡིག་གི་ཕྲེང་འདེམས་པར་ནོན་ཅིག། Up/Down དང Page Up/Page Down དང Home དང End མཐེབ་ཀྱིས་ཕྲེང་ནས་ཕྲེང་དུ་འགྲོའོ། ས་ཁྲ་འདི་དཔར་མའི་ཤོག་ངོས་སམ་ PDF ས་ཁྲ་མིན་ནོ།
+SourceEditingText.ClickToSelectASourceLineUpDownPage	གཞི་ཡིག་གི་ཕྲེང་འདེམས་པར་ནོན་ཞིག། Up/Down དང Page Up/Page Down དང Home དང End མཐེབ་ཀྱིས་ཕྲེང་ནས་ཕྲེང་དུ་འགྲོའོ། ས་ཁྲ་འདི་དཔར་མའི་ཤོག་ངོས་སམ PDF ས་ཁྲ་མིན་ནོ།
 SourceEditingText.CollapseSourceFolds	གཞི་ཡིག་གི་ལྟེབ་ཁྱོན་བསྡུ
 SourceEditingText.CopySelectedSource	བདམས་པའི་གཞི་ཡིག་བཤུ
 SourceEditingText.ExpandSourceFolds	གཞི་ཡིག་གི་ལྟེབ་ཁྱོན་དགྲམ
 SourceEditingText.Folding	ལྟེབ་པ
-SourceEditingText.GoToMatchingXMLTag	ཟླ་བོའི་ XML བྱང་བུ་ལ་འགྲོ
+SourceEditingText.GoToMatchingXMLTag	ཟླ་བོའི XML བྱང་བུ་ལ་བགྲོད
 SourceEditingText.ReadOnlyLowercaseSuffix	 · ཀློག་ཙམ
 SourceEditingText.SelectResourceSource	རྒྱུ་ཆའི་གཞི་ཡིག་གདམ
 SourceEditingText.SourceAnalysisFailed	གཞི་ཡིག་ལྟེབ་པ་དང་ཟླ་བོ་འཚོལ་བ་མི་རྙེད་དོ: {0}
 SourceEditingText.SourceAttributesMenu	ཁྱད་ཆོས…
 SourceEditingText.SourceCleanHtmlMenu	HTML བྱི་དོར་སྔོན་བལྟ…
 SourceEditingText.SourceCompleteXhtmlMenu	XHTML ཁ་བསྐང…
-SourceEditingText.SourceDocumentLanguageMenu	ད་ལྟ་བའི་ HTML ཡིག་ཚགས་ཀྱི་སྐད…
+SourceEditingText.SourceDocumentLanguageMenu	ད་ལྟའི HTML ཡིག་ཚགས་ཀྱི་སྐད…
 SourceEditingText.SourceElementLanguageMenu	ཆ་ཤས་ཀྱི་སྐད…
-SourceEditingText.SourceFindMenu	ད་ལྟ་བའི་གཞི་ཡིག་ཏུ་བཙལ…
+SourceEditingText.SourceFindMenu	ད་ལྟའི་གཞི་ཡིག་ཏུ་བཙལ…
 SourceEditingText.SourceFindingTooltip	{0} · {1}: {2}
 SourceEditingText.SourceFormatAttributesMenu	གཞི་ཡིག་གི་ཁྱད་ཆོས་བསྒྲིག
-SourceEditingText.SourceGoToLineMenu	ཕྲེང་དང་ཀེར་གྲལ་ལ་འགྲོ…
-SourceEditingText.SourceMatchCssBracketMenu	ཟླ་བོའི་ CSS གུག་རྟགས་ལ་འགྲོ
+SourceEditingText.SourceGoToLineMenu	ཕྲེང་དང་ཀེར་གྲལ་ལ་བགྲོད…
+SourceEditingText.SourceMatchCssBracketMenu	ཟླ་བོའི CSS གུག་རྟགས་ལ་བགྲོད
 SourceEditingText.SourceOpenReferenceMenu	གླེགས་བམ་ནང་གི་སྟོན་བྱེད་དབྱེ
 SourceEditingText.SourceOverviewDescription	{0} · {1} · གཞི་ཡིག་སྤྱི་མཐོང · ཕྲེང: {2} · འགོད་རྟགས་ཀྱི་ཕྲེང {3}
 SourceEditingText.SourceRenameMenu	ཕྱི་ནས་བསྐོར་བའི་ཆ་ཤས་ཀྱི་མིང་བརྗེ…
-SourceEditingText.SourceReplaceMenu	ད་ལྟ་བའི་གཞི་ཡིག་ཏུ་བརྗེ…
-SourceEditingText.SourceToggleFoldMenu	ད་ལྟ་བའི་ལྟེབ་ཁྱོན་བསྡུ་དགྲམ
+SourceEditingText.SourceReplaceMenu	ད་ལྟའི་གཞི་ཡིག་ཏུ་བརྗེ…
+SourceEditingText.SourceToggleFoldMenu	ད་ལྟའི་ལྟེབ་ཁྱོན་བསྡུ་དགྲམ
 SourceEditingText.SourceUnwrapMenu	ཕྱི་ནས་བསྐོར་བའི་ཕྲེང་ནང་ཆ་ཤས་ཀྱི་ཐུམ་དབྱུང
 SourceEditingText.SourceWrapMenu	བདམས་པ་ཐུམ་གྱིས་གཏུམ…
 SourceEditingText.SyntaxErrorAtLineSuffix	 · ཕྲེང {0} ལ་སྦྱོར་ཚུལ་གྱི་ནོར་བ
@@ -4771,10 +4771,10 @@ SourceEditingText.PasteMatchTargetStyle	དམིགས་ཡུལ་གྱི�
 SourceEditingText.PasteMode	སྦྱར་བའི་རྣམ་པ
 SourceEditingText.PastePlainText	ཡི་གེ་རྐྱང་པ
 SourceEditingText.PastePreview	སྐབས་སྣོད་ཀྱི་ཡི་གེ་སྔོན་བལྟ
-SourceEditingText.PasteSanitizationHelp	ཡི་གེ་རྐྱང་པས་དོན་ཚན་གྱི་བྲིས་ལུགས་སྤྱོད་དོ། ངོས་ལེན་པའི་ཡིག་བཀོད་ཀྱིས་དོན་གྱི་ནན་རྟགས་དང་ཉེན་མེད་ཀྱི་ཕྱིའི་འབྲེལ་ཐག་འཇོག་གོ། དམིགས་ཡུལ་དང་བསྟུན་ན་ད་ལྟ་བའི་ཕྲེང་ནང་བྲིས་ལུགས་འཇོག་གོ། བསྐུལ་ཡིག་དང་བྱུང་བ་དང་ནང་དུ་བཅུག་པའི་དངོས་པོ་དང་སྐབས་སྣོད་ཀྱི་ ID དང་ནང་དུ་དྲངས་པའི་ CSS འབྱིན་ནོ། དོན་ཚན་གཅིག་ཏུ་སྦྱོར་ཅིག། ཡོད་ཟིན་པའི་ཤོག་རྟགས་དང་མཆན་གྱི་འབྲེལ་ཐག་དང་ ID སྲུང་ངོ་།
-SourceEditingText.PasteSupportedFormatting	ངོས་ལེན་པའི་ཡིག་བཀོད
+SourceEditingText.PasteSanitizationHelp	ཡི་གེ་རྐྱང་པས་དོན་ཚན་གྱི་བྲིས་ལུགས་སྤྱོད་དོ། ངོ་ཤེས་པའི་ཡིག་བཀོད་ཀྱིས་དོན་གྱི་ནན་རྟགས་དང་ཉེན་མེད་ཀྱི་ཕྱིའི་འབྲེལ་ཐག་འཇོག་གོ། དམིགས་ཡུལ་དང་བསྟུན་ན་ད་ལྟའི་ཕྲེང་ནང་བྲིས་ལུགས་འཇོག་གོ། བསྐུལ་ཡིག་དང་བྱུང་བ་དང་ནང་དུ་བཅུག་པའི་དངོས་པོ་དང་སྐབས་སྣོད་ཀྱི ID དང་ནང་དུ་དྲངས་པའི CSS འབྱིན་ནོ། དོན་ཚན་གཅིག་ཏུ་སྦྱོར་ཞིག། ཡོད་ཟིན་པའི་ཤོག་རྟགས་དང་མཆན་གྱི་འབྲེལ་ཐག་དང ID སྲུང་ངོ་།
+SourceEditingText.PasteSupportedFormatting	ངོ་ཤེས་པའི་ཡིག་བཀོད
 SourceEditingText.RenameElement	ཆ་ཤས་ཀྱི་མིང་བརྗེ
-SourceEditingText.RenameElementHelp	གཞི་ཡིག་གི་བདམས་པ་ཁོངས་སུ་ཡོད་པའི་ཆ་ཤས་ཀྱི་མིང་རྗེའོ། ཕྲེང་ནང་བྱང་བུ་ནི་ངོས་ལེན་པའི་ཕྲེང་ནང་བྱང་བུ་གཞན་དུ་འགྱུར་རུང་ངོ་། དོན་ཚན་དང་འགོ་བྱང་ནི་དོན་ཚན་ནམ་འགོ་བྱང་གི་བྱང་བུ་གཞན་དུ་འགྱུར་རུང་ངོ་། ID དང་ཁྱད་ཆོས་ཐམས་ཅད་རང་སོར་གནས་སོ། CSS མཐུན་པ་དང་དོན་འགྱུར་སྲིད་དོ།
+SourceEditingText.RenameElementHelp	གཞི་ཡིག་གི་བདམས་པ་ཁོངས་སུ་ཡོད་པའི་ཆ་ཤས་ཀྱི་མིང་རྗེའོ། ཕྲེང་ནང་བྱང་བུ་ནི་ངོ་ཤེས་པའི་ཕྲེང་ནང་བྱང་བུ་གཞན་དུ་འགྱུར་རུང་ངོ་། དོན་ཚན་དང་འགོ་བྱང་ནི་དོན་ཚན་ནམ་འགོ་བྱང་གི་བྱང་བུ་གཞན་དུ་འགྱུར་རུང་ངོ་། ID དང་ཁྱད་ཆོས་ཐམས་ཅད་རང་སོར་གནས་སོ། CSS མཐུན་པ་དང་དོན་འགྱུར་སྲིད་དོ།
 SourceEditingText.RenameSourceElement	གཞི་ཡིག་གི་ཆ་ཤས་ཀྱི་མིང་བརྗེ
 SourceEditingText.WrapSelection	བདམས་པ་ཐུམ་གྱིས་གཏུམ
 SourceEditingText.WrapSelectionHelp	XHTML ལུས་ཀྱི་ནང་གི་ཕྲེང་ནང་ནང་དོན་ཆ་ཚང་ཐུམ་གྱིས་ཐུམས་ཤིག། ཡི་གེ་དང་ཡོད་ཟིན་པའི་བྱང་བུ་རང་སོར་གནས་སོ། དོན་གྱི་བྱང་བུ་གསར་པས་སྣང་ཚུལ་བསྒྱུར་སྲིད་དོ།
@@ -4784,33 +4784,33 @@ SourceEditingText.After	རྗེས
 SourceEditingText.After2	རྗེས · {0}
 SourceEditingText.Before	སྔོན
 SourceEditingText.Before2	སྔོན · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	མཐུན་པ: {0} · ཡིག་ཆ: {1} · སྔོན / རྗེས · ཚབ་ཡི་གེ་ཇི་ལྟར་བྲིས་པ་བཞིན (རིས་དཔེའི་བརྗོད་ཚིག་མི་འཇུག)\nའགྱུར་བ་གཞི་ཡིག་གི་ཟིན་བྲིས་སུ་གནས་སོ། “བརྗེ་བ་བཟློག” གིས་ཚོགས་འདི་ཐམས་ཅད་སླར་གསོའོ། “ཟིན་བྲིས་བསྒྲུབ” ཀྱིས་དེ་སྒྲུབ་བོ།
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	མཐུན་པ: {0} · ཡིག་ཆ: {1} · སྔོན / རྗེས · ཚབ་ཡི་གེ་ཇི་ལྟར་བྲིས་པ་བཞིན (རིས་དཔེའི་བརྗོད་ཚིག་མི་འཇུག)\nའགྱུར་བ་གཞི་ཡིག་གི་ཟིན་བྲིས་སུ་གནས་སོ། “བརྗེ་བ་བཟློག” གིས་ཚོམས་འདི་ཐམས་ཅད་སླར་གསོའོ། “ཟིན་བྲིས་བསྒྲུབ” ཀྱིས་དེ་སྒྲུབ་བོ།
 SourceEditingText.PreviewReplacement	བརྗེ་བ་སྔོན་བལྟ
-SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	ཐམས་ཅད་བརྗེ་བ་ལ་འབྲས་བུ་ཆ་ཚང་དགོས་སོ། བཅད་པའམ་མཆོངས་པའི་རྒྱུ་ཆའམ་ཡིག་ཆ་དུ་མར་ཁྱབ་པའམ་གནས་མ་ངེས་པའི་མཐུན་པ་མི་རུང་ངོ་། འཚོལ་བའི་ཁྱོན་ཆུང་དུ་བཏང་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
-SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	བརྗེས་པའི་མཐུན་པ: {0} · ཞུས་དཔེའི་ཟིན་བྲིས་ཡིག་ཆ: {1} · “བརྗེ་བ་བཟློག” གིས་ཚོགས་སླར་གསོ
-SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	བརྗེས་པའི་ཚོགས་བཟློག་པ · ཟིན་བྲིས་གཞན་རང་སོར་གནས་པ
-SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing	བརྗེ་བའི་སྔོན་དུ་ལས་ཐུན་འདིར་ “བཙལ” སྐུལ་ཅིག།
+SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	ཐམས་ཅད་བརྗེ་བ་ལ་འབྲས་བུ་ཆ་ཚང་དགོས་སོ། བཅད་པའམ་བརྒལ་བའི་རྒྱུ་ཆའམ་ཡིག་ཆ་དུ་མར་ཁྱབ་པའམ་གནས་མ་ངེས་པའི་མཐུན་པ་མི་རུང་ངོ་། འཚོལ་བའི་ཁྱབ་ཁོངས་ཆུང་དུ་བཏང་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
+SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	བརྗེས་པའི་མཐུན་པ: {0} · ཞུས་དཔེའི་ཟིན་བྲིས་ཡིག་ཆ: {1} · “བརྗེ་བ་བཟློག” གིས་ཚོམས་སླར་གསོ
+SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	བརྗེས་པའི་ཚོམས་བཟློག་པ · ཟིན་བྲིས་གཞན་རང་སོར་གནས་པ
+SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing	བརྗེ་བའི་སྔོན་དུ་ལས་ཐུན་འདིར “བཙལ” སྐུལ་ཞིག།
 SourceEditingText.CleanupEditsPlacedInTheActiveDraft	འཇུག་བཞིན་པའི་ཟིན་བྲིས་སུ་བཅུག་པའི་བྱི་དོར་བཅོས་པ: {0} · {1} ཞེས་པས་བཅོས་པ་འདི་ཟློག
-SourceEditingText.CollectingLocalXHTMLSuggestions	ནང་གི་ XHTML གྲོས་འདེབས་སྡུད་བཞིན་པ…
-SourceEditingText.LanguageDocumentTarget	ད་ལྟ་བའི་ HTML ཡིག་ཚགས
+SourceEditingText.CollectingLocalXHTMLSuggestions	ནང་གི XHTML གྲོས་འདེབས་སྡུད་བཞིན་པ…
+SourceEditingText.LanguageDocumentTarget	ད་ལྟའི HTML ཡིག་ཚགས
 SourceEditingText.LanguageEditCanceled	སྐད་བཅོས་པ་བཤོལ་ལོ།
-SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	སྐད་ཀྱི་དམིགས་ཡུལ་གྱུར་ཏོ། ད་ལྟ་བའི་དམིགས་ཡུལ་བདམས་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
+SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	སྐད་ཀྱི་དམིགས་ཡུལ་གྱུར་ཏོ། ད་ལྟའི་དམིགས་ཡུལ་བདམས་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
 SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	{0} ལ་སྐད་གསར་པ་འཇུག་བཞིན་པའི་ཟིན་བྲིས་སུ་བཀོད་པ · “བཟློག” གིས་སླར་གསོ
 SourceEditingText.LocalSuggestionsEnterTabInsertsEscapeCancels	{0} · ནང་གི་གྲོས་འདེབས: {1}{2} · Enter/Tab གིས་འཇུག་ཅིང Escape གིས་བཤོལ
 SourceEditingText.NoCleanupChangesSelected	བྱི་དོར་གྱི་འགྱུར་བ་བདམས་པ་མེད
-SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	གཞི་ཡིག་གི་གནས་འདིར་ནང་གི་ XHTML ཁ་སྐོང་མེད
+SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	གཞི་ཡིག་གི་གནས་འདིར་ནང་གི XHTML ཁ་སྐོང་མེད
 SourceEditingText.ReadingTheLanguageTarget	སྐད་ཀྱི་དམིགས་ཡུལ་ཀློག་བཞིན་པ…
 SourceEditingText.SourceAttributesAreAlreadyFormatted	གཞི་ཡིག་གི་ཁྱད་ཆོས་སྔ་ནས་བསྒྲིགས་ཟིན་པ
 SourceEditingText.SourceCompletionTruncated	 / {0}; ཉུང་དུ་གཏང་བར་མུ་མཐུད་དེ་བྲིས་ཤིག
 SourceEditingText.SourceContextChangedRequestCompletionAgain	གཞི་ཡིག་གི་གནས་སྐབས་གྱུར་ཏོ། ཁ་སྐོང་ཡང་བསྐྱར་སློངས་ཤིག།
 SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	བྱི་དོར་སྔོན་བལྟ་ཕྱེ་བའི་སྐབས་སུ་གཞི་ཡིག་གམ་གནས་སྐབས་གྱུར་ཏོ། སྔོན་བལྟ་གསར་པ་ཞིག་བཟོས་ཤིག།
-SourceEditingText.SourceOrSelectionChangedRetryTheStructuralCommandFrom	གཞི་ཡིག་གམ་བདམས་པ་གྱུར་ཏོ། ད་ལྟ་བའི་བདམས་པ་ནས་གྲུབ་ཚུལ་གྱི་བསྒོ་ཚིག་ཡང་བསྐྱར་བྱོས་ཤིག།
+SourceEditingText.SourceOrSelectionChangedRetryTheStructuralCommandFrom	གཞི་ཡིག་གམ་བདམས་པ་གྱུར་ཏོ། ད་ལྟའི་བདམས་པ་ནས་གྲུབ་ཚུལ་གྱི་བསྒོ་ཚིག་ཡང་བསྐྱར་བྱོས་ཤིག།
 SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas	གཞི་ཡིག་གམ་སྒྲིག་གཞིའམ་བདམས་པ་གྱུར་པས་སྐད་བཅོས་པ་མ་བསྒྲུབས་སོ།
 SourceEditingText.SourceStructureIsUnchanged	གཞི་ཡིག་གི་གྲུབ་ཚུལ་མ་གྱུར་པ
 SourceEditingText.SourceStructureUpdatedInTheActiveDraft	འཇུག་བཞིན་པའི་ཟིན་བྲིས་སུ་གཞི་ཡིག་གི་གྲུབ་ཚུལ་གསར་དུ་བཅོས་པ · {0} ཞེས་པས་བཅོས་པ་འདི་ཟློག
 SourceEditingText.SourceTagAttributesFormattedTextWhitespacePreserved	གཞི་ཡིག་གི་བྱང་བུའི་ཁྱད་ཆོས་བསྒྲིགས་པ · ཡི་གེའི་སྟོང་ཆ་རང་སོར་གནས་པ · {0} ཞེས་པས་བཅོས་པ་འདི་ཟློག
 SourceEditingText.TargetLanguageIsUnchanged	དམིགས་ཡུལ་གྱི་སྐད་མ་གྱུར་ཏོ།
-SourceEditingText.TheActiveProfileDoesNotPermitElements	འཇུག་བཞིན་པའི་རུང་མིན་བརྟག་པའི་སྒྲིག་གཞིས་ {0} མི་གནང་ངོ་། དེ་སྣོན་པར་སྒྲིག་གཞི་དངོས་སུ་སྒྱུར་ཅིག།
+SourceEditingText.TheActiveProfileDoesNotPermitElements	འཇུག་བཞིན་པའི་རུང་མིན་བརྟག་པའི་སྒྲིག་གཞིས {0} མི་གནང་ངོ་། དེ་སྣོན་པར་སྒྲིག་གཞི་དངོས་སུ་སྒྱུར་ཞིག།
 SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft	བྱི་དོར་སྔོན་བལྟ་དང་ཟིན་བྲིས་འདི་མི་མཐུན་ནོ།
 SourceEditingText.TheSelectedParagraphHasNoExactSourceTarget	བདམས་པའི་དོན་ཚན་ལ་གཞི་ཡིག་གི་དམིགས་ཡུལ་ངེས་པ་མེད་དོ།
 SourceEditingText.ContentSelectionUnchanged	བདམས་པའི་ནང་དོན་མ་གྱུར་ཏོ།
@@ -4828,37 +4828,37 @@ SourceEditingText.RibbonEditHtml	HTML བཅོས
 SourceEditingText.RibbonSourceEditor	གཞི་ཡིག་འཆོས་བྱེད
 SourceEditingText.CodeAndSplitPreferences	བརྡ་ཡིག་དང་གཉིས་གཤིབ་ཀྱི་འདོད་མོས…
 SourceEditingText.MissingSourceSyntaxColor	གཞི་ཡིག་གི་སྦྱོར་ཚུལ་གྱི་ཁ་དོག་ཆད་དོ: {0}
-SourceEditingText.CSSEscapedURLsRequireExplicitResourceNavigationInBook	CSS གསང་རྟགས་ཅན་གྱི་ URL ལ་ “གླེགས་བམ” དུ་རྒྱུ་ཆ་དངོས་སུ་འཚོལ་དགོས་སོ།
-SourceEditingText.PlaceTheCaretInsideACompleteCSSUrlOr	འགོད་རྟགས་ CSS url(...) ཆ་ཚང་ངམ་འདྲེན་རྟགས་ཅན་གྱི་ @import སྟོན་བྱེད་ཀྱི་ནང་དུ་ཞོག་ཅིག།
-SourceEditingText.PlaceTheCaretInsideACompleteHrefSrcPoster	འགོད་རྟགས་ href དང src དང poster དང data གང་རུང་གི་ཁྱད་ཆོས་ཀྱི་རིན་ཐང་ཆ་ཚང་གི་ནང་དུ་ཞོག་ཅིག།
+SourceEditingText.CSSEscapedURLsRequireExplicitResourceNavigationInBook	CSS གསང་རྟགས་ཅན་གྱི URL ལ “གླེགས་བམ” དུ་རྒྱུ་ཆ་དངོས་སུ་འཚོལ་དགོས་སོ།
+SourceEditingText.PlaceTheCaretInsideACompleteCSSUrlOr	འགོད་རྟགས CSS url(...) ཆ་ཚང་ངམ་འདྲེན་རྟགས་ཅན་གྱི @import སྟོན་བྱེད་ཀྱི་ནང་དུ་ཞོག་ཅིག།
+SourceEditingText.PlaceTheCaretInsideACompleteHrefSrcPoster	འགོད་རྟགས href དང src དང poster དང data གང་རུང་གི་ཁྱད་ཆོས་ཀྱི་རིན་ཐང་ཆ་ཚང་གི་ནང་དུ་ཞོག་ཅིག།
 SourceEditingText.PlaceTheCaretInsideACompleteLocalResourceReference	འགོད་རྟགས་གླེགས་བམ་ནང་གི་རྒྱུ་ཆའི་སྟོན་བྱེད་ཀྱི་རིན་ཐང་ཆ་ཚང་གི་ནང་དུ་ཞོག་ཅིག།
 SourceEditingText.TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference	སྟོན་བྱེད་ཀྱི་ཁྱད་ཆོས་ཟློས་སོ། ཐེ་ཚོམ་མེད་པའི་སྟོན་བྱེད་ཅིག་སྤྱོད་ཅིག།
 SourceEditingText.FindingThePairedSourceTagOrBracket	གཞི་ཡིག་གི་ཟླ་བོའི་བྱང་བུའམ་གུག་རྟགས་འཚོལ་བཞིན་པ…
 SourceEditingText.ResolvingALocalSourceReference	གཞི་ཡིག་གི་ནང་གི་སྟོན་བྱེད་འཚོལ་བཞིན་པ…
-SourceEditingText.SourceOrCaretChangedRetryGoToLineFrom	གཞི་ཡིག་གམ་འགོད་རྟགས་གྱུར་ཏོ། ད་ལྟ་བའི་འཆོས་བྱེད་ནས་ “ཕྲེང་ལ་འགྲོ” ཡང་བསྐྱར་བྱོས་ཤིག།
+SourceEditingText.SourceOrCaretChangedRetryGoToLineFrom	གཞི་ཡིག་གམ་འགོད་རྟགས་གྱུར་ཏོ། ད་ལྟའི་འཆོས་བྱེད་ནས “ཕྲེང་ལ་བགྲོད” ཡང་བསྐྱར་བྱོས་ཤིག།
 SourceEditingText.SourcePositionStatus	{0} · {1} · གཞི་ཡིག {2}:{3}
 SourceEditingText.CSSBracketIndexingReachedItsRegionLimitUseExplicit	CSS གུག་རྟགས་ཀྱི་ཐོ་འགོད་པ་ཁྱོན་གྲངས་ཀྱི་ཚད་ལ་སླེབས་སོ། གཞི་ཡིག་གི་གནས་གྲངས་དངོས་སུ་སྤྱོད་ཅིག།
-SourceEditingText.PlaceTheCaretOnAPairedCSSDelimiter	འགོད་རྟགས་ཟླ་བོ་ཅན་གྱི་ CSS མཚམས་རྟགས་ལ་ཞོག་ཅིག།
-SourceEditingText.PairedCSSBracket	ཟླ་བོ་ཅན་གྱི་ CSS གུག་རྟགས
+SourceEditingText.PlaceTheCaretOnAPairedCSSDelimiter	འགོད་རྟགས་ཟླ་བོ་ཅན་གྱི CSS མཚམས་རྟགས་ལ་ཞོག་ཅིག།
+SourceEditingText.PairedCSSBracket	ཟླ་བོ་ཅན་གྱི CSS གུག་རྟགས
 SourceEditingText.SourceOrCaretChangedPairedSourceNavigationWasNot	གཞི་ཡིག་གམ་འགོད་རྟགས་གྱུར་པས་ཟླ་བོའི་གནས་སུ་མ་སོང་ངོ་།
 SourceEditingText.SelfClosingTagNoSeparateClosingTag	རང་སྡོམ་བྱང་བུ · མཇུག་སྡོམ་བྱང་བུ་ལོགས་པ་མེད་པ
-SourceEditingText.PairedXMLTag	ཟླ་བོ་ཅན་གྱི་ XML བྱང་བུ · {0}
+SourceEditingText.PairedXMLTag	ཟླ་བོ་ཅན་གྱི XML བྱང་བུ · {0}
 SourceEditingText.SourceOrCaretChangedReferenceNavigationWasNotApplied	གཞི་ཡིག་གམ་འགོད་རྟགས་གྱུར་པས་སྟོན་བྱེད་ཀྱི་གནས་སུ་མ་སོང་ངོ་།
-SourceEditingText.ReadOnlyResourceMetadata	{0} · {1} · རྒྱུ་ཆའི་བྱང་བཤད་ཀློག་ཙམ
+SourceEditingText.ReadOnlyResourceMetadata	{0} · {1} · རྒྱུ་ཆའི་དཔེ་བྱང་ཀློག་ཙམ
 SourceEditingText.TheTargetSourceHasAnInvalidDraftFixIt	དམིགས་ཡུལ་གྱི་གཞི་ཡིག་ལ་མི་རུང་བའི་ཟིན་བྲིས་ཡོད་དོ། ཟུར་ལ་འགྲོ་བའི་སྔོན་དུ་དེ་ཆོས་ཤིག།
 SourceEditingText.SourceOrTargetChangedReferenceNavigationWasNotApplied	གཞི་ཡིག་གམ་དམིགས་ཡུལ་གྱུར་པས་སྟོན་བྱེད་ཀྱི་གནས་སུ་མ་སོང་ངོ་།
 SourceEditingText.LocalReferenceOpened	{0} · {1}{2} · ནང་གི་སྟོན་བྱེད་ཕྱེ་བ
 SourceEditingText.SelectSourceRangeFirst	ཐོག་མར་བསྒྱུར་རྒྱུའི་གཞི་ཡིག་གི་ཁྱོན་འདོམས་ཤིག།
 SourceEditingText.SourceFormattingLongLines	བསྒྲིགས་རྗེས་ཀྱང་ཀེར་གྲལ {1} ལས་རིང་བའི་ཕྲེང: {0}
 SourceEditingText.SourceLineFormattingChange	གཞི་ཡིག་གི་ཕྲེང་མཚམས་བསྒྲིག
-SourceEditingText.AttributesChanged	ཁྱད་ཆོས་དང་མིང་བརྗེས་པའི་ ID སྟོན་བྱེད་ཐམས་ཅད་བསྒྱུར་རོ། “བཟློག” གིས་འགྱུར་བ་ཟློག་གོ།
+SourceEditingText.AttributesChanged	ཁྱད་ཆོས་དང་མིང་བརྗེས་པའི ID སྟོན་བྱེད་ཐམས་ཅད་བསྒྱུར་རོ། “བཟློག” གིས་འགྱུར་བ་ཟློག་གོ།
 SourceEditingText.AttributesContextChanged	ཁྱད་ཆོས་མ་བསྒྲུབས་པའི་སྔོན་དུ་བདམས་པ་གྱུར་ཏོ།
 SourceEditingText.AttributesCouldNotBeChanged	ཁྱད་ཆོས་སྒྱུར་མ་ནུས་སོ: {0}
 SourceEditingText.AttributesUnchanged	ཁྱད་ཆོས་མ་གྱུར་ཏོ།
 SourceEditingText.DetectedLanguageApplied	བདམས་པའི་ཁྱོན་ལ་སྐད་བསྒྲུབས་སོ།
 SourceEditingText.LanguageInventoryChanged	གླེགས་བམ་གྱུར་ཏོ། དེར་འགྲོ་བར་སྐད་ཀྱི་ཐོ་སླར་ཕྱེས་ཤིག།
 SourceEditingText.CouldNotOpenSourceDiagnosticMessage	གཞི་ཡིག་གི་སྐྱོན་འབྱེད་མ་ནུས་སོ: {0}
-SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError	གཞི་ཡིག་གི་སྐྱོན་རྙིང་པར་གྱུར་ཏོ། ད་ལྟ་བའི་ནོར་བ་འདོམས་ཤིག།
+SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError	གཞི་ཡིག་གི་སྐྱོན་རྙིང་པར་གྱུར་ཏོ། ད་ལྟའི་ནོར་བ་འདོམས་ཤིག།
 SourceEditingText.SourceError	{0} · {1} · གཞི་ཡིག་གི་ནོར་བ {2}:{3}
 SourceEditingText.SourceNavigationUnavailableMessage	གཞི་ཡིག་གི་གནས་སུ་འགྲོ་མི་ནུས་སོ: {0}
 SourceEditingText.DesignParagraphBreakInserted	དོན་ཚན་གྱི་མཚམས་བཅུག་གོ།
@@ -4867,92 +4867,92 @@ SourceEditingText.DesignSoftBreakInserted	ཕྲེང་མཚམས་བཅ�
 SourceEditingText.DesignRangeEdited	བདམས་པའི་དུམ་བུ་བཅོས་སོ།
 SourceEditingText.EditAttributesOfTheSelectedElement	བདམས་པའི་ཆ་ཤས་ཀྱི་ཁྱད་ཆོས་བཅོས
 SourceEditingText.SourceHasNoDiagnostics	{0} ལ་གཞི་ཡིག་གི་སྐྱོན་མེད་དོ།
-SourceEditingText.CompleteXHTMLNamesClassesIDsLinksAndResources	XHTML མིང་དང་རིགས་དང་ ID དང་འབྲེལ་ཐག་དང་རྒྱུ་ཆ་ཁ་བསྐང
+SourceEditingText.CompleteXHTMLNamesClassesIDsLinksAndResources	XHTML མིང་དང་རིགས་དང ID དང་འབྲེལ་ཐག་དང་རྒྱུ་ཆ་ཁ་བསྐང
 SourceEditingText.EnableFoldingInCodeAndSplitPreferencesForThis	XML/CSS རྒྱུ་ཆ་འདི་ལ་བརྡ་ཡིག་དང་གཉིས་གཤིབ་ཀྱི་འདོད་མོས་སུ་ལྟེབ་པ་ཆུགས་ཤིག།
-SourceEditingText.FindInCurrentRawSource	ད་ལྟ་བའི་གཞི་ཡིག་རྗེན་པར་བཙལ
-SourceEditingText.FixTheActiveXHTMLDraftBeforeChangingItsLanguage	འཇུག་བཞིན་པའི་ XHTML ཟིན་བྲིས་ཀྱི་སྐད་སྒྱུར་བའི་སྔོན་དུ་དེ་ཆོས་ཤིག།
+SourceEditingText.FindInCurrentRawSource	ད་ལྟའི་གཞི་ཡིག་རྗེན་པར་བཙལ
+SourceEditingText.FixTheActiveXHTMLDraftBeforeChangingItsLanguage	འཇུག་བཞིན་པའི XHTML ཟིན་བྲིས་ཀྱི་སྐད་སྒྱུར་བའི་སྔོན་དུ་དེ་ཆོས་ཤིག།
 SourceEditingText.FixTheInvalidSourceDraftBeforeChangingStructure	གྲུབ་ཚུལ་སྒྱུར་བའི་སྔོན་དུ་མི་རུང་བའི་གཞི་ཡིག་གི་ཟིན་བྲིས་ཆོས་ཤིག།
 SourceEditingText.FixTheInvalidSourceDraftBeforeTransformingIt	མི་རུང་བའི་གཞི་ཡིག་གི་ཟིན་བྲིས་བསྒྱུར་བའི་སྔོན་དུ་དེ་ཆོས་ཤིག།
 SourceEditingText.FormatSource	གཞི་ཡིག་བསྒྲིག
-SourceEditingText.FormatXHTMLAttributesWithoutChangingText	ཡི་གེ་མ་བསྒྱུར་བར་ XHTML ཁྱད་ཆོས་བསྒྲིག
-SourceEditingText.GoToMatchingXMLTagOrCSSBracket	ཟླ་བོའི་ XML བྱང་བུའམ་ CSS གུག་རྟགས་ལ་འགྲོ
-SourceEditingText.GoToSourceLineAndColumn	གཞི་ཡིག་གི་ཕྲེང་དང་ཀེར་གྲལ་ལ་འགྲོ
-SourceEditingText.MatchingTagsRequiresXMLOrXHTMLSource	བྱང་བུའི་ཟླ་བོ་འཚོལ་བ་ལ་ XML ལམ་ XHTML གཞི་ཡིག་དགོས་སོ།
+SourceEditingText.FormatXHTMLAttributesWithoutChangingText	ཡི་གེ་མ་བསྒྱུར་བར XHTML ཁྱད་ཆོས་བསྒྲིག
+SourceEditingText.GoToMatchingXMLTagOrCSSBracket	ཟླ་བོའི XML བྱང་བུའམ CSS གུག་རྟགས་ལ་བགྲོད
+SourceEditingText.GoToSourceLineAndColumn	གཞི་ཡིག་གི་ཕྲེང་དང་ཀེར་གྲལ་ལ་བགྲོད
+SourceEditingText.MatchingTagsRequiresXMLOrXHTMLSource	བྱང་བུའི་ཟླ་བོ་འཚོལ་བ་ལ XML ལམ XHTML གཞི་ཡིག་དགོས་སོ།
 SourceEditingText.OpenLocalSourceReference	གཞི་ཡིག་གི་ནང་གི་སྟོན་བྱེད་དབྱེ
 SourceEditingText.OpenStylesheetSource	ལུགས་ཤོག་གི་གཞི་ཡིག་དབྱེ
 SourceEditingText.PreviewCleanHTMLTransformations	HTML བྱི་དོར་གྱི་འགྱུར་བ་སྔོན་བལྟ
 SourceEditingText.RenameContainingSourceTag	ཕྱི་ནས་བསྐོར་བའི་གཞི་ཡིག་གི་བྱང་བུའི་མིང་བརྗེ
-SourceEditingText.ReplaceInCurrentRawSource	ད་ལྟ་བའི་གཞི་ཡིག་རྗེན་པར་བརྗེ
+SourceEditingText.ReplaceInCurrentRawSource	ད་ལྟའི་གཞི་ཡིག་རྗེན་པར་བརྗེ
 SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst	ཐོག་མར་དབྱིབས་སམ་བརྡ་ཡིག་ཏུ་ཞུས་དཔེའི་དོན་ཚན་ཞིག་འདོམས་ཤིག།
 SourceEditingText.SelectARevisionParagraphInDesignOrPlaceThe	དབྱིབས་སུ་ཞུས་དཔེའི་དོན་ཚན་ཞིག་འདོམས་ཤིག། ཡང་ན་བརྡ་ཡིག་གི་འགོད་རྟགས་ཆ་ཤས་ཤིག་གི་ནང་དུ་ཞོག་ཅིག།
-SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst	ཐོག་མར་བཅོས་རུང་བའི་ཞུས་དཔེའི་ XHTML རྒྱུ་ཆ་ཞིག་འདོམས་ཤིག།
-SourceEditingText.SelectWritableRevisionXHTMLInCodeOrSplitFirst	ཐོག་མར་བརྡ་ཡིག་གམ་གཉིས་གཤིབ་ཏུ་བཅོས་རུང་བའི་ཞུས་དཔེའི་ XHTML འདོམས་ཤིག།
-SourceEditingText.SetCurrentHTMLDocumentLanguage	ད་ལྟ་བའི་ HTML ཡིག་ཚགས་ཀྱི་སྐད་དགོད
-SourceEditingText.SetSelectedXHTMLElementLanguage	བདམས་པའི་ XHTML ཆ་ཤས་ཀྱི་སྐད་དགོད
+SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst	ཐོག་མར་བཅོས་རུང་བའི་ཞུས་དཔེའི XHTML རྒྱུ་ཆ་ཞིག་འདོམས་ཤིག།
+SourceEditingText.SelectWritableRevisionXHTMLInCodeOrSplitFirst	ཐོག་མར་བརྡ་ཡིག་གམ་གཉིས་གཤིབ་ཏུ་བཅོས་རུང་བའི་ཞུས་དཔེའི XHTML འདོམས་ཤིག།
+SourceEditingText.SetCurrentHTMLDocumentLanguage	ད་ལྟའི HTML ཡིག་ཚགས་ཀྱི་སྐད་དགོད
+SourceEditingText.SetSelectedXHTMLElementLanguage	བདམས་པའི XHTML ཆ་ཤས་ཀྱི་སྐད་དགོད
 SourceEditingText.SourceFoldingIsRefreshingRetryShortly	གཞི་ཡིག་གི་ལྟེབ་ཁྱོན་གསར་དུ་ལྟ་བཞིན་ནོ། ཅུང་ཟད་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
 SourceEditingText.ThisRevisionHasNoStylesheetResource	ཞུས་དཔེ་འདི་ལ་ལུགས་ཤོག་གི་རྒྱུ་ཆ་མེད་དོ།
 SourceEditingText.ThisSourceHasNoCompleteMultilineFoldableRegions	གཞི་ཡིག་འདི་ལ་ཕྲེང་མང་པོའི་ལྟེབ་རུང་གི་ཁྱོན་ཆ་ཚང་བ་མེད་དོ།
-SourceEditingText.ThisSourceIsReadOnlyUseFindToInspect	གཞི་ཡིག་འདི་ཀློག་ཙམ་མོ། དེ་བརྟག་པར་ “བཙལ” སྤྱོད་ཅིག། བརྗེ་བ་ལ་བཅོས་རུང་བའི་ཞུས་དཔེའི་ XHTML དགོས་སོ།
-SourceEditingText.ToggleCurrentSourceFolding	ད་ལྟ་བའི་གཞི་ཡིག་གི་ལྟེབ་ཁྱོན་བསྡུ་དགྲམ
+SourceEditingText.ThisSourceIsReadOnlyUseFindToInspect	གཞི་ཡིག་འདི་ཀློག་ཙམ་མོ། དེ་བརྟག་པར “བཙལ” སྤྱོད་ཅིག། བརྗེ་བ་ལ་བཅོས་རུང་བའི་ཞུས་དཔེའི XHTML དགོས་སོ།
+SourceEditingText.ToggleCurrentSourceFolding	ད་ལྟའི་གཞི་ཡིག་གི་ལྟེབ་ཁྱོན་བསྡུ་དགྲམ
 SourceEditingText.UnwrapContainingSourceInlineElement	ཕྱི་ནས་བསྐོར་བའི་གཞི་ཡིག་གི་ཕྲེང་ནང་ཆ་ཤས་ཀྱི་ཐུམ་དབྱུང
 SourceEditingText.UseCodeOrSplitInATextualBookResource	ཐོག་མར་ཡི་གེའི་རྒྱུ་ཆ་ཞིག་ལ་བརྡ་ཡིག་གམ་གཉིས་གཤིབ་སྤྱོད་ཅིག།
 SourceEditingText.WrapSourceSelectionInAnInlineTag	གཞི་ཡིག་གི་བདམས་པ་ཕྲེང་ནང་བྱང་བུའི་ཐུམ་གྱིས་གཏུམ
 SourceEditingText.PasteContextChanged	སྦྱར་བའི་གདམ་ཁ་ཕྱེ་བའི་སྐབས་སུ་གཞི་ཡིག་གམ་བདམས་པ་གྱུར་ཏོ། བཅོས་པ་གསར་པ་རྣམས་རང་སོར་གནས་སོ།
 SourceEditingText.PasteAddedToDraft	སྐབས་སྣོད་ཀྱི་ནང་དོན་ཞུས་དཔེའི་ཟིན་བྲིས་སུ་བསྣན་ནོ།
-SourceEditingText.SelectXhtmlForFormatting	དབྱིབས་སམ་བརྡ་ཡིག་གམ་གཉིས་གཤིབ་ཏུ་ XHTML དོན་ཚན་ཞིག་འདོམས་ཤིག།
+SourceEditingText.SelectXhtmlForFormatting	དབྱིབས་སམ་བརྡ་ཡིག་གམ་གཉིས་གཤིབ་ཏུ XHTML དོན་ཚན་ཞིག་འདོམས་ཤིག།
 SourceEditingText.RibbonValidateSource	གཞི་ཡིག་རུང་མིན་བརྟག
-SourceEditingText.RibbonSourceOperationScope	གཞི་ཡིག་བྱ་བའི་ཁྱོན
+SourceEditingText.RibbonSourceOperationScope	གཞི་ཡིག་བྱ་བའི་ཁྱབ་ཁོངས
 SourceEditingText.CompleteWhileTypingCommand	འབྲི་བཞིན་དུ་ཁ་བསྐང
 SourceEditingText.CompletionOfferedWhileTyping	བྱང་བུ་དང་ཁྱད་ཆོས་འབྲི་བཞིན་དུ་ཁ་སྐོང་སྟོན་ནོ།
 SourceEditingText.CompletionOnRequestOnly	བསླངས་པ་ན་ཁོ་ན་ཁ་སྐོང་སྟོན་ནོ།
 SourceModelErrors.InlineFormattingChange	ཕྲེང་ནང་ཡིག་བཀོད་འཇུག་ལྡོག
-SourceModelErrors.InlineFormattingRequiresBodyText	བྱང་བུ་མི་གཅོད་པར་ངོས་ལེན་པའི་ XHTML ལུས་ཀྱི་ཡི་གེ་འདོམས་ཤིག།
-SourceModelErrors.InlineFormattingSplitsAnEntity	བདམས་པས་ XML ཡིག་འབྲུའི་སྟོན་བྱེད་ཅིག་གཅོད་དོ། ཡིག་འབྲུ་ཆ་ཚང་འདོམས་ཤིག།
-SourceModelErrors.InvalidLanguageTag	sr-Latn དང sr-Cyrl དང en-GB ལྟ་བུའི་ BCP 47 སྐད་ཀྱི་བྱང་བུ་ལུགས་མཐུན་ཞིག་བྲིས་ཤིག། སྐད་ཀྱི་བཀོད་པ་སྟོང་པ་ལ་ “ཤུལ་འཛིན” ནམ་ “མི་ཤེས་པ” སྤྱོད་ཅིག།
-SourceModelErrors.LanguageTagLengthLimit	སྐད་ཀྱི་བྱང་བུའི་ཡིག་འབྲུའི་མང་མཐའ་ {0} ཡིན་ནོ།
+SourceModelErrors.InlineFormattingRequiresBodyText	བྱང་བུ་མི་གཅོད་པར་ངོ་ཤེས་པའི XHTML ལུས་ཀྱི་ཡི་གེ་འདོམས་ཤིག།
+SourceModelErrors.InlineFormattingSplitsAnEntity	བདམས་པས XML ཡིག་འབྲུའི་སྟོན་བྱེད་ཅིག་གཅོད་དོ། ཡིག་འབྲུ་ཆ་ཚང་འདོམས་ཤིག།
+SourceModelErrors.InvalidLanguageTag	sr-Latn དང sr-Cyrl དང en-GB ལྟ་བུའི BCP 47 སྐད་རྟགས་ལུགས་མཐུན་ཞིག་བྲིས་ཤིག། སྐད་ཀྱི་བཀོད་པ་སྟོང་པ་ལ “ཤུལ་འཛིན” ནམ “མི་ཤེས་པ” སྤྱོད་ཅིག།
+SourceModelErrors.LanguageTagLengthLimit	སྐད་རྟགསའི་ཡིག་འབྲུའི་མང་མཐའ {0} ཡིན་ནོ།
 SourceModelErrors.OptimizationNormalizeClasses	ལས་རིམ་གྱིས་བཟོས་པའི་ཡིག་བཀོད་རིགས་ལུགས་མཐུན་དུ་བསྒྱུར
 SourceModelErrors.RemoveClosingTag	མཇུག་སྡོམ་བྱང་བུ་དབྱུང
 SourceModelErrors.RemoveOpeningTag	འགོ་འབྱེད་བྱང་བུ་དབྱུང
-SourceModelErrors.SelectTextForInlineFormatting	ཐོག་མར་ཡིག་བཀོད་བྱ་རྒྱུའི་ཡི་གེ་འདོམས་ཤིག།
-SourceModelErrors.TheSelectionSplitsAUnicodeCharacter	བདམས་པས་ Unicode ཡིག་འབྲུ་ཞིག་གཅོད་དོ།
+SourceModelErrors.SelectTextForInlineFormatting	ཐོག་མར་ཡིག་བཀོད་སྒྲུབ་པའི་ཡི་གེ་འདོམས་ཤིག།
+SourceModelErrors.TheSelectionSplitsAUnicodeCharacter	བདམས་པས Unicode ཡིག་འབྲུ་ཞིག་གཅོད་དོ།
 SourceModelErrors.TheSourceSelectionIsOutOfDate	གཞི་ཡིག་གི་བདམས་པ་རྙིང་པར་གྱུར་ཏོ།
-SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo	གཞི་ཡིག་འདིས་གཞིའི་ URI ཞིག་སྒྲོག་གོ། དེའི་རྒྱུ་ཆ་ལ་འགྲོ་བར་ “གླེགས་བམ” སྤྱོད་ཅིག། ལྟོས་བཅས་ཀྱི་གནས་ལམ་ཚོད་དཔག་མི་བྱེད་དོ།
-StarDictText.StarDictFileMissing	StarDict ཡིག་ཆ་ {0} ཆད་དོ།
-StarDictText.StarDictFileTooLarge	StarDict ཡིག་ཆ་ {0} ནི་ཆེ་དྲགས་སོ། ཆེ་མཐའ་ {1} MB ཡིན་ནོ།
-StarDictText.StarDictIndexInvalid	StarDict ཡིག་ཆ་ {0} ཉམས་སོ།
-StarDictText.StarDictInfoFileExpected	StarDict ཚིག་མཛོད་ཅིག་གི་ .ifo ཡིག་ཆ་འདོམས་ཤིག།
-StarDictText.StarDictInfoInvalid	{0} ནི་ StarDict ཚིག་མཛོད་ཀྱི་བྱང་བཤད་ཡིག་ཆ་མིན་ནོ།
-StarDictText.StarDictVersionNotSupported	StarDict དཔེ་རིམ “{0}” ངོས་མི་ལེན་ནོ།
+SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo	གཞི་ཡིག་འདིས་གཞིའི URI ཞིག་སྒྲོག་གོ། དེའི་རྒྱུ་ཆ་ལ་འགྲོ་བར “གླེགས་བམ” སྤྱོད་ཅིག། ལྟོས་བཅས་ཀྱི་གནས་ལམ་ཚོད་དཔག་མི་བྱེད་དོ།
+StarDictText.StarDictFileMissing	StarDict ཡིག་ཆ {0} ཆད་དོ།
+StarDictText.StarDictFileTooLarge	StarDict ཡིག་ཆ {0} ནི་ཆེ་དྲགས་སོ། ཆེ་མཐའ {1} MB ཡིན་ནོ།
+StarDictText.StarDictIndexInvalid	StarDict ཡིག་ཆ {0} ཉམས་སོ།
+StarDictText.StarDictInfoFileExpected	StarDict ཚིག་མཛོད་ཅིག་གི .ifo ཡིག་ཆ་འདོམས་ཤིག།
+StarDictText.StarDictInfoInvalid	{0} ནི StarDict ཚིག་མཛོད་ཀྱི་བྱང་བཤད་ཡིག་ཆ་མིན་ནོ།
+StarDictText.StarDictVersionNotSupported	StarDict དཔེ་རིམ “{0}” ངོ་མི་ཤེས་སོ།
 StorageErrors.CannotResolveTheExportPath	ཕྱིར་སྐྱེལ་བའི་གནས་ལམ་རྙེད་མ་ནུས་སོ: {0}
 StorageErrors.ArchiveEntryLengthDiffers	ཡིག་ཆ་ཉམས་སོ། {0} ཞེས་པའི་རིང་ཚད་བསྡུས་མཛོད་ཀྱིས་བསྟན་པ་དང་མི་མཐུན་ནོ།
-StyleEngineErrors.AStyleNeedsASingleValidClassToken	བྲིས་ལུགས་ལ་རུང་བའི་ class མིང་གཅིག་དགོས་སོ།
+StyleEngineErrors.AStyleNeedsASingleValidClassToken	བྲིས་ལུགས་ལ་རུང་བའི class མིང་གཅིག་དགོས་སོ།
 StyleEngineErrors.AnotherNamedStyleAlreadyOwnsThisClass	མིང་ཅན་གྱི་བྲིས་ལུགས་གཞན་ཞིག་གིས་རིགས་འདི་བཟུང་ཟིན་ཏོ།
 StyleEngineErrors.BodyTextStyle	གཞུང་གི་ཡི་གེ
-StyleEngineErrors.DirectFormattingCascadeConflict	{0} ནི་ {1} ལ་བསྒྲུབ་མི་ནུས་སོ། {2} ({3}) ན་ཡོད་པའི་བསྒྲགས་པས་བདམས་པའི་ནང་དོན་དབང་དུ་བྱེད་དོ། བཅའ་ཚིག་དེ་ཆོས་ཤིག་གམ་རིན་ཐང་གཞན་འདོམས་ཤིག།
-StyleEngineErrors.DirectFormattingRequiresRevision	ཐད་ཀའི་ཡིག་བཀོད་ལ་བཅོས་རུང་བའི་ EPUB ཞུས་དཔེ་དགོས་སོ།
-StyleEngineErrors.DirectFormattingUnresolvedValue	{0} ལ་ {1} ན་བསླངས་པའི་རིན་ཐང་ངོས་ལེན་པའི་ CSS ལུགས་ཀྱིས་གཏན་ལ་འབེབས་མི་ནུས་སོ། ཅི་ཡང་མ་བསྒྱུར་རོ།
-StyleEngineErrors.DirectStylesheetChanged	ཐད་ཀའི་ཡིག་བཀོད་ལ་བཟོས་པའི་ལུགས་ཤོག “{0}” ཡིག་བཀོད་བསྒོ་ཚིག་གི་ཕྱི་ནས་བསྒྱུར་རོ། ཡོད་ཟིན་པའི་ CSS རང་སོར་བཞག་གོ།
-StyleEngineErrors.DirectStylesheetDamaged	ཐད་ཀའི་ཡིག་བཀོད་ལ་བཟོས་པའི་ལུགས་ཤོག “{0}” ཉམས་སོ། ཐད་ཀའི་ཡིག་བཀོད་གཞན་སྒྲུབ་པའི་སྔོན་དུ་དེ་བརྡ་ཡིག་ཏུ་ཆོས་ཤིག་གམ་སླར་གསོས་ཤིག།
-StyleEngineErrors.DirectStylesheetLinkChange	ཐད་ཀའི་ཡིག་བཀོད་ཀྱི་ལུགས་ཤོག་གླེགས་བམ་གྱི་ head བྲིས་ལུགས་གཞན་གྱི་རྗེས་སུ་སྦྲེལ།
-StyleEngineErrors.FixTheXHTMLDraftBeforeApplyingAParagraphStyle	དོན་ཚན་གྱི་བྲིས་ལུགས་སྒྲུབ་པའི་སྔོན་དུ་ XHTML ཟིན་བྲིས་ཆོས་ཤིག།
+StyleEngineErrors.DirectFormattingCascadeConflict	{0} ནི {1} ལ་བསྒྲུབ་མི་ནུས་སོ། {2} ({3}) ན་ཡོད་པའི་བསྒྲགས་པས་བདམས་པའི་ནང་དོན་དབང་དུ་བྱེད་དོ། བཅའ་ཚིག་དེ་ཆོས་ཤིག་གམ་རིན་ཐང་གཞན་འདོམས་ཤིག།
+StyleEngineErrors.DirectFormattingRequiresRevision	ཐད་ཀར་གྱི་ཡིག་བཀོད་ལ་བཅོས་རུང་བའི EPUB ཞུས་དཔེ་དགོས་སོ།
+StyleEngineErrors.DirectFormattingUnresolvedValue	{0} ལ {1} ན་བསླངས་པའི་རིན་ཐང་ངོ་ཤེས་པའི CSS ལུགས་ཀྱིས་གཏན་ལ་འབེབས་མི་ནུས་སོ། ཅི་ཡང་མ་བསྒྱུར་རོ།
+StyleEngineErrors.DirectStylesheetChanged	ཐད་ཀར་གྱི་ཡིག་བཀོད་ལ་བཟོས་པའི་ལུགས་ཤོག “{0}” ཡིག་བཀོད་བསྒོ་ཚིག་གི་ཕྱི་ནས་བསྒྱུར་རོ། ཡོད་ཟིན་པའི CSS རང་སོར་བཞག་གོ།
+StyleEngineErrors.DirectStylesheetDamaged	ཐད་ཀར་གྱི་ཡིག་བཀོད་ལ་བཟོས་པའི་ལུགས་ཤོག “{0}” ཉམས་སོ། ཐད་ཀར་གྱི་ཡིག་བཀོད་གཞན་སྒྲུབ་པའི་སྔོན་དུ་དེ་བརྡ་ཡིག་ཏུ་ཆོས་ཤིག་གམ་སླར་གསོས་ཤིག།
+StyleEngineErrors.DirectStylesheetLinkChange	ཐད་ཀར་གྱི་ཡིག་བཀོད་ཀྱི་ལུགས་ཤོག་གླེགས་བམ་གྱི head བྲིས་ལུགས་གཞན་གྱི་རྗེས་སུ་སྦྲེལ་ལོ།
+StyleEngineErrors.FixTheXHTMLDraftBeforeApplyingAParagraphStyle	དོན་ཚན་གྱི་བྲིས་ལུགས་སྒྲུབ་པའི་སྔོན་དུ XHTML ཟིན་བྲིས་ཆོས་ཤིག།
 StyleEngineErrors.HeadingStyle	འགོ་བྱང {0}
-StyleEngineErrors.ImageContextChanged	རི་མོ་ནང་དུ་འདྲེན་པའི་སྐབས་སུ་ཞུས་དཔེ་གྱུར་ཏོ། ད་ལྟ་བའི་གླེགས་བམ་དང་ཟིན་བྲིས་རང་སོར་བཞག་གོ།
-StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB	མིང་ཅན་གྱི་བྲིས་ལུགས་ཀྱིས་ EPUB ཞུས་དཔེ་ཁོ་ན་སྒྱུར་ནུས་སོ།
-StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink	{0} ལ་ལུགས་ཤོག་གི་འབྲེལ་ཐག་གི་ཆེད་དུ་ XHTML head དགོས་སོ།
-StyleEngineErrors.OptimizationAppearanceChanged	བརྩིས་པའི་སྣང་ཚུལ་རང་སོར་འཇོག་མི་ནུས་པའི་འགྱུར་བ་མཆོངས་སོ།
-StyleEngineErrors.OptimizationMergeSpans	བཟོས་པའི་ span ཁྱིམ་མཚེས་འདྲ་མཉམ་བསྡེབ
-StyleEngineErrors.OptimizationRemoveSpan	བཟོས་པའི་ span དགོས་མེད་དབྱུང
-StyleEngineErrors.OptimizationUncertainReferences	བསྐུལ་ཡིག་གམ་ཀློག་མི་ནུས་པའི་ XML གྱིས་བཟོས་པའི་རིགས་སྟོན་སྲིད་པས་མ་སྤྱད་པའི་བཅའ་ཚིག་རང་སོར་བཞག་གོ།
-StyleEngineErrors.OptimizationUnsupportedCss	མཆོངས་སོ། གཞི་ཡིག་གི་བྱང་བུའམ་རྩོམ་པ་པོའི་འདེམས་བྱེད་དམ་རྐྱེན་ལྡན་གྱི་བཅའ་ཚིག་གམ་ངོས་མི་ལེན་པའི་ CSS ཡིས་སྣང་ཚུལ་མི་འགྱུར་བའི་ངེས་པ་འགོག་གོ།
+StyleEngineErrors.ImageContextChanged	རི་མོ་ནང་དུ་འདྲེན་པའི་སྐབས་སུ་ཞུས་དཔེ་གྱུར་ཏོ། ད་ལྟའི་གླེགས་བམ་དང་ཟིན་བྲིས་རང་སོར་བཞག་གོ།
+StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB	མིང་ཅན་གྱི་བྲིས་ལུགས་ཀྱིས EPUB ཞུས་དཔེ་ཁོ་ན་སྒྱུར་ནུས་སོ།
+StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink	{0} ལ་ལུགས་ཤོག་གི་འབྲེལ་ཐག་གི་ཆེད་དུ XHTML head དགོས་སོ།
+StyleEngineErrors.OptimizationAppearanceChanged	བརྩིས་པའི་སྣང་ཚུལ་རང་སོར་འཇོག་མི་ནུས་པའི་འགྱུར་བ་བརྒལ་ལོ།
+StyleEngineErrors.OptimizationMergeSpans	བཟོས་པའི span ཁྱིམ་མཚེས་འདྲ་མཉམ་བསྡེབ
+StyleEngineErrors.OptimizationRemoveSpan	བཟོས་པའི span དགོས་མེད་དབྱུང
+StyleEngineErrors.OptimizationUncertainReferences	བསྐུལ་ཡིག་གམ་ཀློག་མི་ནུས་པའི XML གྱིས་བཟོས་པའི་རིགས་སྟོན་སྲིད་པས་མ་སྤྱད་པའི་བཅའ་ཚིག་རང་སོར་བཞག་གོ།
+StyleEngineErrors.OptimizationUnsupportedCss	བརྒལ་ལོ། གཞི་ཡིག་གི་བྱང་བུའམ་རྩོམ་པ་པོའི་འདེམས་བྱེད་དམ་རྐྱེན་ལྡན་གྱི་བཅའ་ཚིག་གམ་ངོ་མི་ཤེས་པའི CSS བཅའ་ཚིག་གིས་སྣང་ཚུལ་མི་འགྱུར་བའི་ངེས་པ་འགོག་གོ།
 StyleEngineErrors.OptimizationVisualEmphasis	བཟོས་པའི་གཞི་དང་མཐོང་བའི་ཡིག་སྦོམ་མམ་ཡིག་གསེག་གི་བྱང་བུ་ཐུན་མོང་དུ་བྱ
 StyleEngineErrors.PlaceImageCaretOrSelectImage	རི་མོ་གཞུག་པར་འགོད་རྟགས་གཞུང་གི་ཡི་གེར་ཞོག་ཅིག། ཡང་ན་ཁྱད་ཆོས་བཅོས་པར་ཡོད་ཟིན་པའི་རི་མོ་ཞིག་འདོམས་ཤིག།
 StyleEngineErrors.QuoteStyle	དྲངས་ཚིག
 StyleEngineErrors.SelectAnXHTMLParagraph	XHTML དོན་ཚན་ཞིག་འདོམས་ཤིག།
-StyleEngineErrors.SelectDirectFormattingProperties	ངོས་ལེན་པའི་ཐད་ཀའི་ཡིག་བཀོད་ཀྱི་གཤིས་རིན་ཐང་ཅན་ཉུང་མཐར་གཅིག་འདོམས་ཤིག།
+StyleEngineErrors.SelectDirectFormattingProperties	ངོ་ཤེས་པའི་ཐད་ཀར་གྱི་ཡིག་བཀོད་ཀྱི་གཤིས་རིན་ཐང་ཅན་ཉུང་མཐར་གཅིག་འདོམས་ཤིག།
 StyleEngineErrors.StyleNameAlreadyUsed	{0} ཞེས་པའི་བྲིས་ལུགས་གཞན་ཞིག་ཡོད་ཟིན་ཏོ།
-StyleEngineErrors.StyleNameAndIdLimits	བྲིས་ལུགས་ལ་ཡིག་འབྲུ་མང་མཐར་ {0} ལས་མི་བརྒལ་བའི་མིང་དང་བརྟན་པའི་ ID དགོས་སོ།
-StyleEngineErrors.StyleUpdateAppearanceUnavailable	ངོས་ལེན་པའི་ CSS ལུགས་ཀྱིས་གནས་འདིའི་བཅོས་པ་བྱི་དོར་བྱས་རྗེས་སྣང་ཚུལ་མཉམ་པར་ངེས་མ་ནུས་སོ། འགྱུར་བ་གང་ཡང་མ་བསྒྲུབས་སོ།
-StyleEngineErrors.StyleUpdateTargetChanged	གསར་བཅོས་གྲ་སྒྲིག་པའི་སྐབས་སུ་བདམས་པའི་ནང་དོན་ནམ་མིང་ཅན་གྱི་བྲིས་ལུགས་གྱུར་ཏོ། ད་ལྟ་བའི་བདམས་པ་ཡང་བསྐྱར་སྔོན་དུ་ལྟོས་ཤིག།
+StyleEngineErrors.StyleNameAndIdLimits	བྲིས་ལུགས་ལ་ཡིག་འབྲུ་མང་མཐར {0} ལས་མི་བརྒལ་བའི་མིང་དང་བརྟན་པའི ID དགོས་སོ།
+StyleEngineErrors.StyleUpdateAppearanceUnavailable	ངོ་ཤེས་པའི CSS ལུགས་ཀྱིས་གནས་འདིའི་བཅོས་པ་བྱི་དོར་བྱས་རྗེས་སྣང་ཚུལ་མཉམ་པར་ངེས་མ་ནུས་སོ། འགྱུར་བ་གང་ཡང་མ་བསྒྲུབས་སོ།
+StyleEngineErrors.StyleUpdateTargetChanged	གསར་བཅོས་གྲ་སྒྲིག་པའི་སྐབས་སུ་བདམས་པའི་ནང་དོན་ནམ་མིང་ཅན་གྱི་བྲིས་ལུགས་གྱུར་ཏོ། ད་ལྟའི་བདམས་པ་ཡང་བསྐྱར་སྔོན་དུ་ལྟོས་ཤིག།
 StyleEngineErrors.SubtitleStyle	འགོ་བྱང་ཕལ་བ
 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts	བྲིས་ལུགས་སྒྲུབ་པའི་སྐབས་སུ་ཡིག་ཚགས་གྱུར་ཏོ། ཟིན་བྲིས་རང་སོར་གནས་སོ། དོན་ཚན་བདམས་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
 StyleEngineErrors.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle	མིང་ཅན་གྱི་བྲིས་ལུགས་ལ་བཟོས་པའི་ལུགས་ཤོག་བྲིས་ལུགས་འཆོས་བྱེད་ཀྱི་ཕྱི་ནས་བསྒྱུར་རོ། བྲིས་ལུགས་འཆོས་པའི་སྔོན་དུ་དེ་རང་སོར་བཞག་ནས་གཞི་ཡིག་ཏུ་རྟོགས་ཤིག: {0}
@@ -4960,57 +4960,57 @@ StyleEngineErrors.TheNamedStyleNoLongerExists	མིང་ཅན་གྱི་�
 StyleEngineErrors.TheNamedStylesCatalogIsDamaged	མིང་ཅན་གྱི་བྲིས་ལུགས་ཀྱི་ཐོ་ཉམས་སོ: {0}
 StyleEngineErrors.TheParagraphSelectionIsStaleSelectItAgain	དོན་ཚན་གྱི་བདམས་པ་རྙིང་པར་གྱུར་ཏོ། ཡང་བསྐྱར་འདོམས་ཤིག།
 StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied	ཡིག་འབྲུའི་ཡིག་བཀོད་མ་བསྒྲུབས་པའི་སྔོན་དུ་ཡི་གེ་གྱུར་ཏོ། ཡང་བསྐྱར་འདོམས་ཤིག།
-StyleEngineErrors.UnsupportedParagraphStyleTag	དོན་ཚན་གྱི་བྲིས་ལུགས་ཀྱི་བྱང་བུ་འདི་ངོས་མི་ལེན་ནོ།
-StyleEngineErrors.UnsupportedValue	{0} ལ་རིན་ཐང་འདི་ངོས་མི་ལེན་ནོ: {1}
+StyleEngineErrors.UnsupportedParagraphStyleTag	དོན་ཚན་གྱི་བྲིས་ལུགས་ཀྱི་བྱང་བུ་འདི་ངོ་མི་ཤེས་སོ།
+StyleEngineErrors.UnsupportedValue	{0} ལ་རིན་ཐང་འདི་ངོ་མི་ཤེས་སོ: {1}
 SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning	འཇུག་བཞིན་པའི་གཞི་ཡིག་གི་ཟིན་བྲིས་མི་རུང་ངོ་། བརྡ་ཡིག་ནས་གྲལ་སྒྲིག་པའི་སྔོན་དུ་དེ་ཆོས་ཤིག།
 SynchronizationText.LockedSynchronizationFollowNavigation	བཅིངས་པའི་མཉམ་འགྲོས: འགྲོ་བའི་རྗེས་སུ་འབྲང
-SynchronizationText.ManualSynchronizationKeepIndependentPositions	ལག་པས་མཉམ་འགྲོས: གནས་རང་དབང་དུ་བཞག
+SynchronizationText.ManualSynchronizationKeepIndependentPositions	ལག་བྱས་མཉམ་འགྲོས: གནས་རང་དབང་དུ་བཞག
 SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText	འཇུག་བཞིན་པའི་ཡིག་ཚགས་སུ་དོན་གྱི་གནས་མེད་དོ། ཡི་གེ་འདོམས་ཤིག་གམ་དོན་ཚན་ཞིག་ལ་སོང་ཞིག།
 SynchronizationText.OpenADocumentInEachSelectedBookSourceBefore	མཉམ་འགྲོས་ཀྱི་སྔོན་དུ་བདམས་པའི་གླེགས་བམ་རེ་རེར་ཡིག་ཚགས་ཤིག་ཕྱེས་ཤིག།
 SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	བདམས་པའི་ཁུངས་དཔེ་གྲལ་དུ་བསྒྲིགས་པ · PDF འབྲེལ་བས་ཤོག་ངོས་ཀྱི་འབྲེལ་གཟེར་སྤྱོད་པ
-SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo	མཉམ་འགྲོས་ལ་བདམས་པའི་ཁུངས་དཔེ་ཉུང་མཐར་གཉིས་ཕྱེས་ལ་སྟོན་ཅིག།
+SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo	མཉམ་འགྲོས་ལ་བདམས་པའི་ཁུངས་དཔེ་ཉུང་མཐར་གཉིས་ཕྱེས་ལ་སྟོན་ཞིག།
 SynchronizationText.SyncAllLabel	PDF + མ་དཔེ + ཞུས་དཔེ
 SynchronizationText.SyncBooksLabel	མ་དཔེ + ཞུས་དཔེ
-SynchronizationText.SyncGroupOriginalRevision	མཉམ་འགྲོས་ཚོགས: མ་དཔེ + ཞུས་དཔེ
-SynchronizationText.SyncGroupPDFOriginal	མཉམ་འགྲོས་ཚོགས: PDF + མ་དཔེ
-SynchronizationText.SyncGroupPDFOriginalRevision	མཉམ་འགྲོས་ཚོགས: PDF + མ་དཔེ + ཞུས་དཔེ
-SynchronizationText.SyncGroupPDFRevision	མཉམ་འགྲོས་ཚོགས: PDF + ཞུས་དཔེ
+SynchronizationText.SyncGroupOriginalRevision	མཉམ་འགྲོས་ཀྱི་སྡེ་ཚན: མ་དཔེ + ཞུས་དཔེ
+SynchronizationText.SyncGroupPDFOriginal	མཉམ་འགྲོས་ཀྱི་སྡེ་ཚན: PDF + མ་དཔེ
+SynchronizationText.SyncGroupPDFOriginalRevision	མཉམ་འགྲོས་ཀྱི་སྡེ་ཚན: PDF + མ་དཔེ + ཞུས་དཔེ
+SynchronizationText.SyncGroupPDFRevision	མཉམ་འགྲོས་ཀྱི་སྡེ་ཚན: PDF + ཞུས་དཔེ
 SynchronizationText.SyncLockedMenu	བཅིངས་པ — འགྲོ་བའི་རྗེས་སུ་འབྲང
-SynchronizationText.SyncManualMenu	ལག་པས — དགོས་ཚེ་གྲལ་བསྒྲིག
+SynchronizationText.SyncManualMenu	ལག་བྱས — དགོས་ཚེ་གྲལ་བསྒྲིག
 SynchronizationText.SyncNeedsPdfCalibration	PDF: ཤོག་ངོས་ཚད་སྒྲིག་དགོས
 SynchronizationText.SyncNoPdfMarker	PDF: ཁུངས་དཔེའི་ཤོག་རྟགས་མེད
 SynchronizationText.SyncNoOriginalAnchor	མ་དཔེ: ཡི་གེའམ་ཤོག་ངོས་ཀྱི་འབྲེལ་གཟེར་ངེས་པ་མེད
 SynchronizationText.SyncNoRevisionAnchor	ཞུས་དཔེ: ཡི་གེའམ་ཤོག་ངོས་ཀྱི་འབྲེལ་གཟེར་ངེས་པ་མེད
-SynchronizationText.SyncNowFromTheActiveSource	འཇུག་བཞིན་པའི་ཁུངས་དཔེ་ནས་ད་ལྟ་མཉམ་འགྲོས་བྱ
+SynchronizationText.SyncNowFromTheActiveSource	འཇུག་བཞིན་པའི་ཁུངས་དཔེ་ནས་ད་ལྟ་མཉམ་བསྒྲིག
 SynchronizationText.SyncPdfOriginalLabel	PDF + མ་དཔེ
 SynchronizationText.SyncPdfRevisionLabel	PDF + ཞུས་དཔེ
 SynchronizationText.SyncPreparing	གླེགས་བམ་འདི་དག་གི་མཉམ་འགྲོས་གྲ་སྒྲིག་བཞིན་པ…
-SynchronizationText.SyncPdfTextUnmatched	PDF: ཤོག་བརྙན་གྱི་ཡི་གེའི་ཤོག་ངོས་གང་ཡང་ཚིག་འདི་དང་མི་མཐུན
+SynchronizationText.SyncPdfTextUnmatched	PDF: ཤོག་བརྙན་གྱི་ཡི་གེའི་ཤོག་ངོས་གང་ཡང་ལུང་འདི་དང་མི་མཐུན
 SynchronizationText.SmoothSynchronizedScrolling	འཇམ་པའི་མཉམ་འགྲོས
 SynchronizationText.SyncScrolling	འགྲོས་མཉམ་པར་བྱ
 SynchronizationText.Synchronization	མཉམ་འགྲོས
 SynchronizationText.SynchronizationFailed	མཉམ་འགྲོས་མ་གྲུབ་བོ: {0}
-SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	འཇུག་བཞིན་པའི་ལྟ་ངོས་མངོན་པའི་མཉམ་འགྲོས་ཚོགས་ཀྱི་ཕྱི་རུ་གནས་སོ།
+SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	འཇུག་བཞིན་པའི་ལྟ་ངོས་མངོན་པའི་མཉམ་འགྲོས་ཀྱི་སྡེ་ཚན་ཀྱི་ཕྱི་རུ་གནས་སོ།
 TypographyErrors.ApplyTypographyCorrection	བརྟགས་པའི་ཡིག་བཟོའི་དག་བཅོས་བསྒྲུབ
 TypographyErrors.AsciiFoldingChange	ASCII འབྲི་ཚུལ
 TypographyErrors.AsciiFoldingLossy	ཉམས་པ་ཅན་ནོ། ASCII འབྲི་ཚུལ་གྱིས་རྟགས་སམ་ཡི་གེ་འདོར་ཞིང་དེ་ལས་སླར་གསོ་མི་ནུས་སོ།
-TypographyErrors.AsciiFoldingNoSpelling	བྲིས་པ་བཞིན་བཞག་གོ། ཚིག་འདིར་ ASCII འབྲི་ཚུལ་མེད་པའི་ཡི་གེ་ཡོད་དོ།
+TypographyErrors.AsciiFoldingNoSpelling	བྲིས་པ་བཞིན་བཞག་གོ། ཚིག་འདིར ASCII འབྲི་ཚུལ་མེད་པའི་ཡི་གེ་ཡོད་དོ།
 TypographyErrors.CanonicalNormalizationChange	Unicode ལུགས་མཐུན་ཚད་ལྡན་དུ་བསྒྱུར་བ
 TypographyErrors.ConfusableScriptChange	{0} · {1} ནས {2} ལ
 TypographyErrors.ExpandPresentationLigature	འབྲེལ་ཡིག་ཁ་བགྲད
 TypographyErrors.JoinOcrLineWrap	OCR ཕྲེང་བཅད་པ་ཡིན་ཤས་ཆེ་བ་བསྡེབ
-TypographyErrors.PlaceCaretForAuthorCharacter	ཡིག་འབྲུ་འདི་གཞུག་པར་ XHTML ལུས་ཀྱི་ཡི་གེར་འགོད་རྟགས་གཅིག་ཞོག་ཅིག།
+TypographyErrors.PlaceCaretForAuthorCharacter	ཡིག་འབྲུ་འདི་གཞུག་པར XHTML ལུས་ཀྱི་ཡི་གེར་འགོད་རྟགས་གཅིག་ཞོག་ཅིག།
 TypographyErrors.PlainPunctuationChange	ཚེག་ཤད་རྐྱང་པ
 TypographyErrors.PunctuationUnknownQuoteConvention	བྲིས་པ་བཞིན་བཞག་གོ། ཡི་གེ་འདིའི་སྐད་ཀྱི་འདྲེན་རྟགས་མི་ཤེས་སོ། སྐད་སྒྲོགས་ཤིག་གམ་ཚེག་ཤད་རྐྱང་པ་འདོམས་ཤིག།
 TypographyErrors.PunctuationUnpairedQuote	བྲིས་པ་བཞིན་བཞག་གོ། འདྲེན་རྟགས་འདི་ལ་ཟླ་བོ་མེད་པའམ་དྲངས་ཚིག་འབྱེད་པ་དང་སྡོམ་པ་གང་ཡིན་མི་ངེས་སོ།
 TypographyErrors.RemoveDiscretionaryHyphen	གདམ་རུང་འབྱེད་རྟགས་དབྱུང
 TypographyErrors.SelectQuoteConvention	སྐད་འདིའི་འདྲེན་རྟགས་ཀྱི་ལུགས་ཤིག་དངོས་སུ་འདོམས་ཤིག།
-TypographyErrors.SelectTypographyTextOrCurrentHtml	དག་བཅོས་ཀྱི་ཁྱོན་དུ་རྩོམ་པ་པོའི་ཡི་གེའམ་ད་ལྟ་བའི་ HTML རྒྱུ་ཆ་འདོམས་ཤིག།
+TypographyErrors.SelectTypographyTextOrCurrentHtml	དག་བཅོས་ཀྱི་ཁྱབ་ཁོངས་སུ་རྩོམ་པ་པོའི་ཡི་གེའམ་ད་ལྟའི HTML རྒྱུ་ཆ་འདོམས་ཤིག།
 TypographyErrors.SerbianTransliterationChange	སེར་བི་ཡའི་ཡིག་རིགས་བསྒྱུར་བ
 TypographyErrors.TextCaseChange	ཡིག་འབྲུ་ཆེ་ཆུང་བསྒྱུར་བ
-TypographyErrors.TextChangeNeedsWellFormedXhtml	ཕྲེང {0} ཀེར་གྲལ {1} ལ་ XHTML སྦྱོར་ཚུལ་ལུགས་མི་མཐུན་པས་ཡི་གེ་སྒྱུར་མི་ནུས་སོ། ཅི་ཡང་མ་བསྒྱུར་རོ།
-TypographyErrors.TextChangeSplitByMarkup	བྲིས་པ་བཞིན་བཞག་གོ། འགྱུར་བ་འདིས་ཡི་གེའི་ནང་གི་བྱང་བུ་སྤོ་དགོས་པར་འགྱུར་རོ།
-TypographyErrors.TransliterationAmbiguousDigraph	ཚིག་འདི་ལ་རྟོགས་ཤིག། ཡི་གེ་གཅིག་ཏུ་བཀླགས་པའི་ lj དང nj དང dž གང་རུང་གི་ནང་དུ་སྔོན་སྦྱོར་མཐར་ཐུག་སྲིད་དོ།
+TypographyErrors.TextChangeNeedsWellFormedXhtml	ཕྲེང {0} ཀེར་གྲལ {1} ལ XHTML སྦྱོར་ཚུལ་ལུགས་མི་མཐུན་པས་ཡི་གེ་སྒྱུར་མི་ནུས་སོ། ཅི་ཡང་མ་བསྒྱུར་རོ།
+TypographyErrors.TextChangeSplitByMarkup	བྲིས་པ་བཞིན་བཞག་གོ། འགྱུར་བ་འདིས་ཡི་གེའི་ནང་གི་བྱང་བུ་སྤོ་དགོས་པར་གྱུར་ཏོ།
+TypographyErrors.TransliterationAmbiguousDigraph	ཚིག་འདི་ལ་རྟོགས་ཤིག། ཡི་གེ་གཅིག་ཏུ་བཀླགས་པའི lj དང nj དང dž གང་རུང་གི་ནང་དུ་སྔོན་སྦྱོར་མཐར་ཐུག་སྲིད་དོ།
 TypographyErrors.TransliterationOutsideAlphabet	བྲིས་པ་བཞིན་བཞག་གོ། ཚིག་འདིར་སེར་བི་ཡའི་ཡི་གེའི་ཕྱི་རོལ་གྱི་ཡིག་འབྲུ་ཡོད་དོ། དཔེར་ན་གཞན་སྐད་ཀྱི་ཚིག་གམ་རྩིས་ཚིག་གམ་གྲངས་ཡིག་ཅན་གྱི་མིང་ངོ་།
 TypographyErrors.TransliterationPossibleRomanNumeral	ཚིག་འདི་ལ་རྟོགས་ཤིག། འདི་རོ་མའི་གྲངས་ཡིག་ཡིན་སྲིད་ཅིང་དེ་ནི་ལ་ཏིན་ཡི་གེར་གནས་སོ།
 TypographyErrors.TypographyChangeLimit	སྔོན་བལྟ་དག་བཅོས་ཀྱི་ཚད་ལས་བརྒལ་ལོ། ཁྱོན་ཆུང་བ་ཞིག་འདོམས་ཤིག།
@@ -5021,7 +5021,7 @@ TypographyErrors.TypographyThreeDots	ཚེག་གསུམ
 TypographyErrors.UnsupportedAuthorCharacter	མི་འབྱེད་པའི་སྟོང་ཆའམ་གདམ་རུང་གི་སྦས་པའི་འབྱེད་རྟགས་འདོམས་ཤིག།
 TypographyErrors.WhitespaceNormalizationChange	སྟོང་ཆ་ལུགས་མཐུན་དུ་བསྒྱུར
 UiText.ABundledLicenseIsMissing	ལྷན་དུ་བཅུག་པའི་ཆོག་མཆན་ཞིག་ཆད་དོ།
-UiText.AppearanceLocalProcessing	སྣང་ཚུལ: {0} · རྩིས་འཁོར་འདིར་སྒྲུབ་པ
+UiText.AppearanceLocalProcessing	སྣང་ཚུལ: {0} · རང་གནས་སུ་སྒྲུབ་པ
 UiText.ApplicationName	BookProof
 UiText.AvailableInDesignOrSplitViewSourceCodeIs	དབྱིབས་སམ་གཉིས་གཤིབ་ཏུ་རྙེད་རུང་ངོ་། བརྡ་ཡིག་ནི་རྒྱུན་མ་ཆད་པའོ།
 UiText.Book	གླེགས་བམ
@@ -5031,17 +5031,17 @@ UiText.BookProof	{0} · BookProof
 UiText.BundledBooksDidNotProduceTheirExpectedEditorialDifferences	ལྷན་དུ་བཅུག་པའི་གླེགས་བམ་ལས་རེ་བའི་ཞུ་དག་གི་ཁྱད་པར་མ་བྱུང་ངོ་།
 UiText.ChangeNavigationFailedMessage	འགྱུར་བ་ལ་འགྲོ་བ་མ་གྲུབ་བོ: {0}
 UiText.CheckedSourceSelectedSuffix	 · བརྟགས་པའི་གཞི་ཡིག་བདམས་པ
-UiText.CodeComparisonHelp	གཞི་ཡིག་རྗེན་པའི་བལྟ་ཚུལ་ལོ། དོན་གྱི་འགྱུར་བ་ “འགྱུར་བ” རུ་མིང་གིས་སྟོན་ནོ། ཁྱད་པར་གྱི་རྟགས་མཐོང་བར་དབྱིབས་སམ་གཉིས་གཤིབ་སྤྱོད་ཅིག།
+UiText.CodeComparisonHelp	གཞི་ཡིག་རྗེན་པའི་བལྟ་ཚུལ་ལོ། དོན་གྱི་འགྱུར་བ “འགྱུར་བ” ཞེས་པར་མིང་གིས་སྟོན་ནོ། ཁྱད་པར་གྱི་རྟགས་མཐོང་བར་དབྱིབས་སམ་གཉིས་གཤིབ་སྤྱོད་ཅིག།
 UiText.ContinuousPositionDetail	རྒྱུན་མ་ཆད་པའི་འཆོས་བྱེད་ལ་ཤོག་ལྷེའི་གྲངས་མེད་དོ།
 UiText.CouldNotOpenResourceMessage	རྒྱུ་ཆ་འབྱེད་མ་ནུས་སོ: {0}
 UiText.Demo	དཔེ་སྟོན
 UiText.DemoLoadFailed	དཔེ་སྟོན་འབྱེད་མ་ནུས་སོ: {0}
-UiText.DemoLoadedLocalProcessing	དཔེ་སྟོན་ཕྱེ་བ · རྩིས་འཁོར་འདིར་སྒྲུབ་པ
-UiText.DesignAndSplitAreAvailableForHTMLXHTMLDocuments	དབྱིབས་དང་གཉིས་གཤིབ་ནི་ HTML/XHTML ཡིག་ཚགས་ལ་རྙེད་རུང་ངོ་། རྒྱུ་ཆ་འདིས་བརྡ་ཡིག་སྤྱོད་དོ།
-UiText.DesignComparisonHelp	དབྱིབས་སུ་མ་དཔེ་ལས་ཕྱུང་བའི་ཡི་གེ་ཐིག་གིས་གཅོད་ཅིང་ཞུས་དཔེར་བཅུག་པའི་ཡི་གེ་ལ་འོག་ཐིག་འཐེན་ནོ། ཁ་དོག་ནི་རྟགས་ཁ་སྣོན་ནོ། “འགྱུར་བ” ཡིས་ཀྱང་བསྣན་པ་དང་ཕྱུང་བ་དང་བསྒྱུར་བའི་ཡི་གེ་མིང་གིས་སྟོན་ནོ།
+UiText.DemoLoadedLocalProcessing	དཔེ་སྟོན་ཕྱེ་བ · རང་གནས་སུ་སྒྲུབ་པ
+UiText.DesignAndSplitAreAvailableForHTMLXHTMLDocuments	དབྱིབས་དང་གཉིས་གཤིབ་ནི HTML/XHTML ཡིག་ཚགས་ལ་རྙེད་རུང་ངོ་། རྒྱུ་ཆ་འདིས་བརྡ་ཡིག་སྤྱོད་དོ།
+UiText.DesignComparisonHelp	དབྱིབས་སུ་མ་དཔེ་ལས་ཕྱུང་བའི་ཡི་གེ་ཐིག་གིས་གཅོད་ཅིང་ཞུས་དཔེར་བཅུག་པའི་ཡི་གེ་ལ་འོག་ཐིག་འཐེན་ནོ། ཁ་དོག་ནི་རྟགས་ཁ་སྣོན་ནོ། “འགྱུར་བ” ཞེས་པས་ཀྱང་བསྣན་པ་དང་ཕྱུང་བ་དང་བསྒྱུར་བའི་ཡི་གེ་མིང་གིས་སྟོན་ནོ།
 UiText.Discard	དོར
 UiText.DiscardThisDraft	ཟིན་བྲིས་འདི་དོར
-UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	གླེགས་བམ་གྱི་ཁ་དོག་གམ་ PDF ཤོག་བརྙན་མ་བསྒྱུར་བར་ཡིག་ཚགས་ཀྱི་ཤོག་བུ་མུན་པར་སྟོན་ནོ།
+UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	གླེགས་བམ་གྱི་ཁ་དོག་གམ PDF ཤོག་བརྙན་མ་བསྒྱུར་བར་ཡིག་ཚགས་ཀྱི་ཤོག་བུ་མུན་པར་སྟོན་ནོ།
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ཡིག་ཚགས
 UiText.DraftComparisonHelp	བཅོས་བཞིན་པའི་ལྟ་ངོས་འདིས་བསྒྲུབས་ཟིན་པའི་ཁྱད་པར་གྱི་རྟགས་མེད་པར་རང་གི་ཟིན་བྲིས་སམ་རུང་བའི་སྔོན་བལྟ་ཐ་མ་སྟོན་ནོ། དཔེ་བསྡུར་དང་འགྱུར་བས་བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་སྤྱོད་དོ།
@@ -5051,22 +5051,22 @@ UiText.Help	རོགས་རམ
 UiText.HtmlSourceHeading	HTML གཞི་ཡིག
 UiText.Images	རི་མོ
 UiText.Inspector	ཞིབ་དཔྱོད
-UiText.InspectorHiddenPanelsOrSearchCommandsCanShowIt	ཞིབ་དཔྱོད་སྦས་པ · “པང་ལེབ” བམ་ “བསྒོ་ཚིག་འཚོལ་བ” ཡིས་སླར་སྟོན་ནུས
+UiText.InspectorHiddenPanelsOrSearchCommandsCanShowIt	ཞིབ་དཔྱོད་སྦས་པ · “པང་ལེབ” བམ “བསྒོ་ཚིག་འཚོལ་བ” ཞེས་པས་སླར་སྟོན་ནུས
 UiText.InterfaceLanguageAppliesAtNextStart	མདུན་ངོས་ཀྱི་སྐད: {0} · BookProof སླར་འགོ་འབྱེད་པ་ན་འཇུག · གླེགས་བམ་གྱི་སྐད་མ་གྱུར་པ
-UiText.InvalidConfiguration	Studio བཀོད་པ་མི་རུང་ངོ་། སྒེའུ་ཁུང་གི་ཆེ་ཆུང་དང་བྱ་བའི་འགོར་ཚད་དང་ PDF འབྲི་བ་དང་གསོག་པའི་ཚད་ཀླད་ཀོར་ལས་ཆེ་བའི་རུང་བའི་གྲངས་དགོས་སོ། སྒུག་ཚད་ནི་ཀླད་ཀོར་ཡང་རུང་ངོ་།
+UiText.InvalidConfiguration	Studio བཀོད་པ་མི་རུང་ངོ་། སྒེའུ་ཁུང་གི་ཆེ་ཆུང་དང་བྱ་བའི་འགོར་ཚད་དང PDF འབྲི་བ་དང་གསོག་པའི་ཚད་ཀླད་ཀོར་ལས་ཆེ་བའི་རུང་བའི་གྲངས་དགོས་སོ། སྒུག་ཚད་ནི་ཀླད་ཀོར་ཡང་རུང་ངོ་།
 UiText.Language2	སྐད…
 UiText.LicensesAndThirdPartyNotices	ཆོག་མཆན་དང་གཞན་གྱི་གསལ་བཤད
 UiText.LightDocumentPaper	ཡིག་ཚགས་ཀྱི་ཤོག་བུ་སྣང་བ
 UiText.LinkedPreviewEditable	སྦྲེལ་བའི་སྔོན་བལྟ · བཅོས་རུང
 UiText.MissingBundledResource	ལྷན་དུ་བཅུག་པའི་རྒྱུ་ཆ་ཆད་དོ: {0}
-UiText.NativePDFImageFontVerificationFailed	མ་ལག་གི་ PDF དང་རི་མོ་དང་ཡིག་གཟུགས་བརྟག་པ་མ་གྲུབ་བོ།
-UiText.NativeSvgVerificationFailed	མ་ལག་གི་ SVG འབྲི་བ་བརྟག་པ་མ་གྲུབ་བོ།
+UiText.NativePDFImageFontVerificationFailed	མ་ལག་གི PDF དང་རི་མོ་དང་ཡིག་གཟུགས་བརྟག་པ་མ་གྲུབ་བོ།
+UiText.NativeSvgVerificationFailed	མ་ལག་གི SVG འབྲི་བ་བརྟག་པ་མ་གྲུབ་བོ།
 UiText.NativeTextShapingVerificationFailed	མ་ལག་གི་ཡི་གེའི་དབྱིབས་སྒྲིག་བརྟག་པ་མ་གྲུབ་བོ།
 UiText.NoPdf	PDF མེད
 UiText.EpubEditor	EPUB འཆོས་བྱེད
 UiText.OpenStylesheet	ལུགས་ཤོག་དབྱེ
 UiText.Opened	ཕྱེ་བ: {0}
-UiText.OriginalPDF	PDF མ་དཔེ
+UiText.OriginalPDF	མ་དཔེའི PDF
 UiText.PDF	PDF
 UiText.PDFAlignment	PDF གྲལ་སྒྲིག
 UiText.PDFZoom	PDF ཆེར་བསྐྱེད
@@ -5087,8 +5087,8 @@ UiText.ResourceOpenedWithoutRangeSuffix	 · རྒྱུ་ཆ་ཕྱེ་བ
 UiText.RevisedEpubSourceHeader	EPUB ཞུས་དཔེ
 UiText.SaveFileTitle	མིང་གཞན་དུ་གཞག
 UiText.SaveProjectThenClose	ལས་གཞི་བཞག་ནས་བསྡམ
-UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	མུ་མཐུད་པའི་སྔོན་དུ་ད་ལྟ་བའི་ལས་གཞི་གཞག་གམ། “གཞག” གིས་གཞི་ཡིག་གི་ཟིན་བྲིས་ཐམས་ཅད་འཇོག་གོ། “དོར” གྱིས་ཕྱེ་བ་དང་མི་འཇུག་པའི་ཡིག་ཆའི་མ་བསྒྲུབས་པའི་ཟིན་བྲིས་ཐམས་ཅད་འདོར་རོ། “བཤོལ” གྱིས་ད་ལྟ་བའི་ལས་ཐུན་རང་སོར་འཇོག་གོ།
-UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	PDF བརྗེ་བའི་སྔོན་དུ་ད་ལྟ་བའི་ལས་གཞི་གཞག་གམ། “མ་བཞག་པར་བརྗེ” ཡིས་གླེགས་བམ་གྱི་ཟིན་བྲིས་ཐམས་ཅད་རང་སོར་འཇོག་གོ། འོན་ཀྱང་ཤོག་བརྙན་གསར་པའི་ཆེད་དུ་ཚད་སྒྲིག་དང་ PDF བརྟགས་པ་སོར་འཇོག་གོ།
+UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	མུ་མཐུད་པའི་སྔོན་དུ་ད་ལྟའི་ལས་གཞི་གཞག་གམ། “གཞག” གིས་གཞི་ཡིག་གི་ཟིན་བྲིས་ཐམས་ཅད་འཇོག་གོ། “དོར” གྱིས་ཕྱེ་བ་དང་མི་འཇུག་པའི་ཡིག་ཆའི་མ་བསྒྲུབས་པའི་ཟིན་བྲིས་ཐམས་ཅད་འདོར་རོ། “བཤོལ” གྱིས་ད་ལྟའི་ལས་ཐུན་རང་སོར་འཇོག་གོ།
+UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	PDF བརྗེ་བའི་སྔོན་དུ་ད་ལྟའི་ལས་གཞི་གཞག་གམ། “མ་བཞག་པར་བརྗེ” ཞེས་པས་གླེགས་བམ་གྱི་ཟིན་བྲིས་ཐམས་ཅད་རང་སོར་འཇོག་གོ། འོན་ཀྱང་ཤོག་བརྙན་གསར་པའི་ཆེད་དུ་ཚད་སྒྲིག་དང PDF བདེན་བརྟག་འདོར་རོ།
 UiText.ShowDocumentPages	གླེགས་བམ་རང་གི་ཤོག་རྟགས་ལ་བརྟེན་ནས་དཔར་མའི་ཤོག་ངོས་སུ་བགོ། རྟགས་མེད་པའི་གླེགས་བམ་ཤོག་ལྷེ་གཅིག་ཏུ་གནས
 UiText.ShowTheOptionalRuler	གདམ་རུང་གི་ཐིག་ཤིང་བསྟན
 UiText.SourceAnalysisUnavailableSuffix	 · ལྟེབ་པ་དང་ཟླ་བོ་འཚོལ་བ་མི་རྙེད
@@ -5096,21 +5096,21 @@ UiText.SourceColumnsBalanced	གཞི་ཡིག་གི་ཀེར་གྲ
 UiText.SourceFoldingLimitSuffix	 · ཁྱོན་གྱི་མང་མཐའ {0}
 UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged	གཞི་ཡིག་གི་ལྟེབ་ཁྱོན་གསར་དུ་བཅོས་པ · གླེགས་བམ་གྱི་ཡི་གེ་དང་ཟིན་བྲིས་ཀྱི་ལོ་རྒྱུས་མ་གྱུར་པ{0}
 UiText.SourcePosition	{0} · {1} · གཞི་ཡིག {2}:{3}
-UiText.SourceRegionLimitHelp	\nལྟེབ་ཁྱོན་དང་བྱང་བུ་དང་གུག་རྟགས་ཀྱི་ཟླ་མང་མཐར་ {0} ཐོ་ལ་འགོད་དོ།
+UiText.SourceRegionLimitHelp	\nལྟེབ་ཁྱོན་དང་བྱང་བུ་དང་གུག་རྟགས་ཀྱི་ཟླ་མང་མཐར {0} ཐོ་ལ་འགོད་དོ།
 UiText.SourceRegionLimitSuffix	 · ལྟེབ་ཁྱོན་དང་ཚོན་རྟགས་ཀྱི་ཚད་ལ་སླེབས་པ
 UiText.SourceSelectedLanguageMenu	བདམས་པའི་ཆ་ཤས་ཀྱི་སྐད…
-UiText.StartOpenBook	འགོ་འཛུགས་པར་ EPUB ཞིག་ཕྱེས་ཤིག
+UiText.StartOpenBook	འགོ་འཛུགས་པར EPUB ཞིག་ཕྱེས་ཤིག
 UiText.TheBookProofMarkHasNoVectorPath	BookProof རྟགས་ལ་ཐིག་རིས་ཀྱི་གནས་ལམ་མེད་དོ།
-UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof རྟགས་ཀྱིས་རང་གི་གཏན་འཁེལ་གྱི་ཚད་ 24 ཅན་གྱི་བལྟ་སྒྲོམ་སྤྱོད་དགོས་སོ།
-UiText.TheSerbianInterfaceCatalogIsMissing	ལས་རིམ་གྱི་རྣམ་པ་འདིར་སེར་བི་ཡའི་མདུན་ངོས་ཀྱི་ཚིག་ཐོ་ཆད་དོ།
-UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\nཡིག་ཚགས་འདི་ལ་མ་བསྒྲུབས་པའི་ཟིན་བྲིས་ཡོད་དོ། “ལས་གཞི་གཞག” གིས་ཕྱེ་བའི་ཟིན་བྲིས་ཐམས་ཅད་འཇོག་གོ། “དོར” གྱིས་ཟིན་བྲིས་འདི་ཁོ་ན་འདོར་རོ། བསྡམས་པས་རྒྱུ་ཆ་ EPUB གླེགས་བམ་ལས་ནམ་ཡང་མི་འབྱིན་ནོ།
-UiText.ThisFindingDescribesCommittedContentItsSourceHasA	རྙེད་དོན་འདིས་བསྒྲུབས་ཟིན་པའི་ནང་དོན་སྟོན་ནོ། དེའི་གཞི་ཡིག་ལ་སྒུག་པའི་ཟིན་བྲིས་ཡོད་དོ། ཟིན་བྲིས་དེ་སྒྲུབས་ཤིག་གམ་དོར་ལ་རུང་མིན་བརྟག་པ་སྐུལ་ཅིག། ཡང་ན་གཞི་ཡིག་གི་ད་ལྟ་བའི་སྦྱོར་ཚུལ་སྐྱོན་བརྟག་སྤྱོད་ཅིག།
-UiText.UnhandledNonExceptionObject	མ་བཟུང་བའི་ Exception མིན་པའི་དངོས་པོ: {0}
+UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof རྟགས་ཀྱིས་རང་གི་གཏན་འཁེལ་གྱི་ཚད 24 ཅན་གྱི་བལྟ་སྒྲོམ་སྤྱོད་དགོས་སོ།
+UiText.TheSerbianInterfaceCatalogIsMissing	ལས་རིམ་གྱི་རྣམ་པ་འདིར་སེར་བི་ཡའི་མདུན་ངོས་ཀྱི་ཡི་གེའི་ཐོ་ཆད་དོ།
+UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\nཡིག་ཚགས་འདི་ལ་མ་བསྒྲུབས་པའི་ཟིན་བྲིས་ཡོད་དོ། “ལས་གཞི་གཞག” གིས་ཕྱེ་བའི་ཟིན་བྲིས་ཐམས་ཅད་འཇོག་གོ། “དོར” གྱིས་ཟིན་བྲིས་འདི་ཁོ་ན་འདོར་རོ། བསྡམས་པས་རྒྱུ་ཆ EPUB གླེགས་བམ་ལས་ནམ་ཡང་མི་འབྱིན་ནོ།
+UiText.ThisFindingDescribesCommittedContentItsSourceHasA	རྙེད་དོན་འདིས་བསྒྲུབས་ཟིན་པའི་ནང་དོན་སྟོན་ནོ། དེའི་གཞི་ཡིག་ལ་སྒུག་པའི་ཟིན་བྲིས་ཡོད་དོ། ཟིན་བྲིས་དེ་སྒྲུབས་ཤིག་གམ་དོར་ལ་རུང་མིན་བརྟག་པ་སྐུལ་ཞིག། ཡང་ན་གཞི་ཡིག་གི་ད་ལྟའི་སྦྱོར་ཚུལ་སྐྱོན་བརྟག་སྤྱོད་ཅིག།
+UiText.UnhandledNonExceptionObject	མ་བཟུང་བའི Exception མིན་པའི་དངོས་པོ: {0}
 UiText.Utf8	UTF-8
-UiText.Utf8OnApply	བསྒྲུབ་དུས་ UTF-8
+UiText.Utf8OnApply	བསྒྲུབ་དུས UTF-8
 UiText.ValidationProfileChanged	རུང་མིན་བརྟག་པའི་སྒྲིག་གཞི་བསྒྱུར་བ · རུང་མིན་བརྟག་པ་དང་ཕྱིར་སྐྱེལ་བས་དེ་སྤྱོད་པ · དེ་བརྟན་པར་བྱ་བར་ལས་གཞི་ཞོག་ཅིག
 UiText.ValidationStatusName	རུང་མིན་བརྟག་པ: {0}
-UiText.WaitForTheCurrentToolOrDocumentOperation	ད་ལྟ་བའི་ལག་ཆའམ་ཡིག་ཚགས་ཀྱི་བྱ་བ་ཟིན་པར་སྒུགས་ཤིག།
+UiText.WaitForTheCurrentToolOrDocumentOperation	ད་ལྟའི་ལག་ཆའམ་ཡིག་ཚགས་ཀྱི་བྱ་བ་ཟིན་པར་སྒུགས་ཤིག།
 UiText.Xhtml	XHTML
 UiText.ClipboardUnavailable	མ་ལག་གི་སྐབས་སྣོད་མི་རྙེད་དོ།
 UiText.ContentCommandUnavailableForSource	བདམས་པའི་གཞི་ཡིག་ལ་བསྒོ་ཚིག་འདི་མི་རྙེད་དོ།
@@ -5131,11 +5131,11 @@ UiText.WorkSearching	འཚོལ་བཞིན་པ…
 UiText.InterfaceEventOperation	མདུན་ངོས་ཀྱི་བྱ་བ
 UiText.SearchEverywhereWithShortcuts	ཀུན་ཏུ་འཚོལ་བ (Shift ཉིས་མནན); བསྒོ་ཚིག་ཁོ་ན: {0}
 UiText.PageBreaksHelp	གླེགས་བམ་རང་གི་དཔར་མའི་ཤོག་རྟགས (doc-pagebreak) ཤོག་ངོས་ཀྱི་ཁ་བྱང་དང་བཅས་འབྲིའོ། BookProof ལས་རིམ་གྱིས་ཤོག་མཚམས་ནམ་ཡང་རང་བཟོ་མི་བྱེད་དོ། རྟགས་མེད་པའི་གླེགས་བམ་ལ་ཅི་ཡང་མི་སྟོན་ནོ།
-UiText.MacLaunchPermissionPrompt	macOS མ་ལག་གིས་མིང་རྟགས་མེད་པའི་ BookProof བུ་དཔེ་འདི་བཀག་སྟེ་བཞག་གོ། འདིའི་འབྱུང་ཁུངས་ལ་ཡིད་ཆེས་ན་བུ་དཔེ་འདི་ཁོ་ན་འབྱེད་པར་གནང་ངམ། [y/N]
-UiText.MacLaunchNeedsTerminal	ཕབ་པའི་བུ་དཔེ་འདི་དབྱེ་བའི་སྔོན་དུ་བརྟགས་ནས་གནང་བར་ Terminal ནང་དུ་ BookProof.sh སྐུལ་ཅིག།
+UiText.MacLaunchPermissionPrompt	macOS མ་ལག་གིས་མིང་རྟགས་མེད་པའི BookProof བུ་དཔེ་འདི་བཀག་སྟེ་བཞག་གོ། འདིའི་འབྱུང་ཁུངས་ལ་ཡིད་ཆེས་ན་བུ་དཔེ་འདི་ཁོ་ན་འབྱེད་པར་གནང་ངམ། [y/N]
+UiText.MacLaunchNeedsTerminal	ཕབ་པའི་བུ་དཔེ་འདི་དབྱེ་བའི་སྔོན་དུ་བརྟགས་ནས་གནང་བར Terminal ནང་དུ BookProof.sh སྐུལ་ཞིག།
 UiText.MacLaunchCanceled	BookProof འགོ་འབྱེད་པ་བཤོལ་ལོ།
-UiText.MacLaunchPreparationFailed	macOS མ་ལག་གིས་ BookProof བུ་དཔེ་འདི་གནང་མ་ནུས་སོ། དེའི་ཡིག་སྣོད་བསྒྱུར་ནུས་སམ་རྟོགས་ལ་ BookProof.sh ཡང་བསྐྱར་སྐུལ་ཅིག།
-UiText.MacLaunchIntegrityFailed	BookProof ཐུམ་གྱི་ཡིག་ཆ་མ་ཉམས་པར་བརྟག་པ་མ་གྲུབ་བོ། གོང་གི་ཞིབ་ཆ་ལ་རྟོགས་ལ་ GitHub གཞུང་འབྲེལ་སྤེལ་གནས་ནས་བུ་དཔེ་གསར་པ་ཞིག་ཕོབ་ལ་ཁྲོལ་ཅིག།
+UiText.MacLaunchPreparationFailed	macOS མ་ལག་གིས BookProof བུ་དཔེ་འདི་གནང་མ་ནུས་སོ། དེའི་ཡིག་སྣོད་བསྒྱུར་ནུས་སམ་རྟོགས་ལ BookProof.sh ཡང་བསྐྱར་སྐུལ་ཞིག།
+UiText.MacLaunchIntegrityFailed	BookProof ཐུམ་གྱི་ཡིག་ཆ་མ་ཉམས་པར་བརྟག་པ་མ་གྲུབ་བོ། གོང་གི་ཞིབ་ཆ་ལ་རྟོགས་ལ BookProof རང་གི GitHub སྤེལ་གནས་ནས་བུ་དཔེ་གསར་པ་ཞིག་ཕོབ་ལ་ཁྲོལ་ཞིག།
 UiText.ApplicationTheme	ལས་རིམ་གྱི་མདངས
 UiText.RibbonProblemCategory	སྡེ་ཚན
 UiText.ValidationFamilyCount	{0} {1}
@@ -5151,38 +5151,38 @@ UiText.StatusProofLanguage	སྐད {0}
 UiText.Ribbon	དར་ལེབ
 UiText.NoSelectedText	བདམས་པའི་ཡི་གེ་མེད
 UiText.DirectFormattingHelp	style ཁྱད་ཆོས་སམ་བཟོས་པའི་ཡིག་བཀོད་རིགས་ཀྱིས་ཐད་ཀར་ཡིག་བཀོད་བྱས་པའི་ཡི་གེ་ལ་འོག་ཐིག་འཐེན་ནོ། མིང་ཅན་གྱི་བྲིས་ལུགས་ཤུལ་འཛིན་པ་ཙམ་གྱི་ཡི་གེ་ལ་མི་འཐེན་ནོ། རྟགས་རྣམས་གླེགས་བམ་དུ་ནམ་ཡང་མི་འཇུག་གོ།
-UiText.OcrDifferencesHelp	བསྡུར་བའི་གླེགས་བམ་བར་གྱི་མི་མཐུན་པའི་ཡི་གེ་ལ་རྟགས་འདེབས་སོ། རྟགས་བཟློག་ཀྱང་དཔེ་བསྡུར་དང་དེའི་ཚགས་དང་བདམས་པའི་འགྱུར་བ་རང་སོར་གནས་སོ། རྟགས་རྣམས་གླེགས་བམ་དུ་ནམ་ཡང་མི་འཇུག་གོ།
+UiText.OcrDifferencesHelp	བསྡུར་བའི་གླེགས་བམ་བར་གྱི་མི་མཐུན་པའི་ཡི་གེ་ལ་རྟགས་འདེབས་སོ། རྟགས་བཀག་ཀྱང་དཔེ་བསྡུར་དང་དེའི་བཙག་པ་དང་བདམས་པའི་འགྱུར་བ་རང་སོར་གནས་སོ། རྟགས་རྣམས་གླེགས་བམ་དུ་ནམ་ཡང་མི་འཇུག་གོ།
 UiText.RemoveSourceTitle	{0} ལས་གཞི་ལས་དབྱུང་ངམ།
-UiText.ZoteroUpdateRecordsTitle	Zotero ནས་འགོད་ཐོ་གསར་བཅོས
+UiText.ZoteroUpdateRecordsTitle	Zotero ནས་ཁུངས་ཐོ་གསར་བཅོས
 UiText.LineHeight	ཕྲེང་གི་མཐོ་ཚད
-UiText.ComparisonNeedsAnOriginal	ཞུས་དཔེ་དང་བསྡུར་རྒྱུའི་མ་དཔེའི་གླེགས་བམ་མམ་ PDF འདོམས་ཤིག
+UiText.ComparisonNeedsAnOriginal	ཞུས་དཔེ་དང་བསྡུར་རྒྱུའི་མ་དཔེའི་གླེགས་བམ་མམ PDF འདོམས་ཤིག
 UiText.WorkspaceEditTitle	བཅོས
 UiText.WorkspaceCompareTitle	བསྡུར
 UiText.WorkspaceReadingTitle	ཀློག་པ
 UiText.WorkspacePrintTitle	དཔར་གདབ / ཡིག་སྒྲིག
 UiText.WorkspaceStructureTitle	གྲུབ་ཚུལ
 UiText.WorkspaceReviewTitle	བརྟག / ཞུ་དག
-UiText.WorkspacePublishingTitle	དཔེ་སྤེལ
+UiText.WorkspacePublishingTitle	སྤེལ་བ
 UiText.WorkspaceStylesTitle	བྲིས་ལུགས / ཡིག་བཟོ
 UiText.WorkspaceReferencesTitle	ཁུངས་ཐོ / ཞིབ་འཇུག
 UiText.WorkspaceAccessibilityTitle	ཀུན་སྤྱོད་རུང
 UiText.WorkspaceAutomationTitle	རང་འགྲུབ
 UiText.WorkspaceDesignerTitle	ལས་གནས་བཟོ་བྱེད
-UiText.WorkspaceCommandTitle	ལས་གནས་ {0}
-UiText.WorkspaceAlreadyOpen	ལས་གནས་ {0} ཕྱེ་ཟིན་ཏོ།
-UiText.FileReferencesListed	“བཙལ” གྱིས་ཞུས་དཔེར་ {0} མིང་གིས་སྟོན་པའི་གནས {1} ཐོར་འགོད་དོ།
-UiText.InvalidSearchRegistration	འཚོལ་བའི་སྡེ་ཚན་ {0} མི་རུང་བའམ་ཟློས་པའོ།
+UiText.WorkspaceCommandTitle	ལས་གནས {0}
+UiText.WorkspaceAlreadyOpen	ལས་གནས {0} ཕྱེ་ཟིན་ཏོ།
+UiText.FileReferencesListed	“བཙལ” གྱིས་ཞུས་དཔེར {0} མིང་གིས་སྟོན་པའི་གནས {1} ཐོར་འགོད་དོ།
+UiText.InvalidSearchRegistration	འཚོལ་བའི་སྡེ་ཚན {0} མི་རུང་བའམ་ཟློས་པའོ།
 UiText.InvalidMenuRegistration	{0} ལ་ལས་རིམ་གྱི་འདེམས་ཐོའི་ཐོ་འགོད་མི་རུང་བའམ་ཟློས་པའོ།
 UiText.InvalidRibbonRegistration	{0} ལ་དར་ལེབ་ཀྱི་ཐོ་འགོད་མི་རུང་བའམ་ཟློས་པའོ།
 UiText.WorkspaceRegistrationInvalid	{0} ལ་ལས་གནས་ཀྱི་ཐོ་འགོད་ཆད་པའམ་ཟློས་པའམ་མི་རུང་བའོ།
 UiText.WorkspaceCollisionQuestion	{0} ཞེས་པའམ་ངོ་བོ་གཅིག་པའི་ལས་གནས་ཤིག་བཞག་ཟིན་ཏོ། དེ་བརྗེའམ། ཡང་ན་གྲངས་ཅན་གྱི་མིང་གིས་གཉིས་ཀ་གཞག་གམ།
 UiText.ReplaceWorkspace	བརྗེ
 UiText.KeepBothWorkspaces	གཉིས་ཀ་གཞག
-UiText.CompleteWhileTypingHelp	བྱང་བུ་འབྲི་བཞིན་དུ་ XHTML མིང་དང་ཁྱད་ཆོས་དང་རིགས་དང་ ID དང་འབྲེལ་ཐག་སྟོན་ནོ། གྲོས་འདེབས་ཤིག་མ་བདམས་བར་དུ་ཅི་ཡང་མི་འཇུག་གོ། {0}+Space ནི་གྲོས་འདེབས་སློང་བར་རྟག་ཏུ་འཇུག་གོ།
-UiText.MacLaunchReadme	macOS ལ་ཐོག་མར་འགོ་འབྱེད་པ: Terminal ནང་དུ་ BookProof.sh སྐུལ་ཅིག། ལས་རིམ་གྱི་རྣམ་པ་འདི་ལ་ Apple Developer ID མིང་རྟགས་མེད་ཅིང་ Apple ཡིས་ར་སྤྲོད་མ་བྱས་སོ། macOS མ་ལག་གིས་མིང་རྟགས་མེད་པའི་ཕབ་པའི་ལས་རིམ་ཉམས་པར་བརྗོད་སྲིད་དོ། འགོ་འབྱེད་བྱེད་ཀྱིས་ཐུམ་གྱི་ལས་རིམ་ཡིག་ཆ་ཐམས་ཅད་ལ་རྟོག་ཅིང་དེའི་རྗེས་སུ་ BookProof.app འདི་ཁོ་ནའི་བཀག་པ་འབྱིན་པའི་སྔོན་དུ་འདྲིའོ། འབྱུང་ཁུངས་ལ་ཡིད་ཆེས་པའི་ཕབ་པ་ཁོ་ན་ལ་གནང་ཞིག། གནང་བའི་རྗེས་སུ་ BookProof.app སྤྱིར་བཏང་བཞིན་འབྱེད་ནུས་སོ།
+UiText.CompleteWhileTypingHelp	བྱང་བུ་འབྲི་བཞིན་དུ XHTML མིང་དང་ཁྱད་ཆོས་དང་རིགས་དང ID དང་འབྲེལ་ཐག་སྟོན་ནོ། གྲོས་འདེབས་ཤིག་མ་བདམས་བར་དུ་ཅི་ཡང་མི་འཇུག་གོ། {0}+Space ནི་གྲོས་འདེབས་སློང་བར་རྟག་ཏུ་འཇུག་གོ།
+UiText.MacLaunchReadme	macOS ལ་ཐོག་མར་འགོ་འབྱེད་པ: Terminal ནང་དུ BookProof.sh སྐུལ་ཞིག། ལས་རིམ་གྱི་རྣམ་པ་འདི་ལ Apple Developer ID མིང་རྟགས་མེད་ཅིང Apple ལས་བདེན་དཔང་མ་ཐོབ་བོ། macOS མ་ལག་གིས་མིང་རྟགས་མེད་པའི་ཕབ་པའི་ལས་རིམ་ཉམས་པར་བརྗོད་སྲིད་དོ། འགོ་འབྱེད་བྱེད་ཀྱིས་ཐུམ་གྱི་ལས་རིམ་ཡིག་ཆ་ཐམས་ཅད་ལ་རྟོག་ཅིང་དེའི་རྗེས་སུ BookProof.app འདི་ཁོ་ནའི་བཀག་པ་འབྱིན་པའི་སྔོན་དུ་འདྲིའོ། འབྱུང་ཁུངས་ལ་ཡིད་ཆེས་པའི་ཕབ་པ་ཁོ་ན་ལ་གནང་ཞིག། གནང་བའི་རྗེས་སུ BookProof.app རྒྱུན་ལྟར་འབྱེད་ནུས་སོ།
 UiText.PrintGroupProfile	སྒྲིག་གཞི
 UiText.PrintGroupPageSetup	ཤོག་ངོས་བཀོད་པ
-UiText.PrintGroupBinding	དཔེ་ཚེམས
+UiText.PrintGroupBinding	དཔེ་འཚེམ
 UiText.PrintGroupColumns	ཀེར་གྲལ
 UiText.PrintGroupPreview	སྔོན་བལྟ
 UiText.PrintGroupSettings	བཀོད་པ
@@ -5198,60 +5198,60 @@ UiText.PrintGroupTransform	བསྒྱུར
 UiText.PrintGroupReview	བརྟག
 UiText.PrintGroupCover	མདུན་ཤོག
 UiText.PrintGroupContents	དཀར་ཆག་དང་ཚིག་ཐོ
-UiText.PrintGroupRunning	སྟེང་འོག་བྱང་བུ
+UiText.PrintGroupRunning	སྟེང་འོག་གི་བྱང
 UiText.PrintGroupOutput	ཐོན་པ
-UiText.PrintGroupSheet	ཤོག་ལྷེ་དང་དཔེ་ཚེམས
+UiText.PrintGroupSheet	ཤོག་ལྷེ་དང་དཔེ་འཚེམ
 UiText.PrintGroupRange	ཐོན་པའི་ཁྱོན
 UiText.PrintGroupPreflight	དཔར་སྔོན་བརྟག་པ
 UiText.PrintCategory	དཔར་གདབ
 UiText.PrintCoverFilePick	ཚབ་ཀྱི་མདུན་ཤོག་རི་མོ་གདམ
 UiText.PrintPreviewCaption	དཔར་གྱི་སྔོན་བལྟ
 UiText.ReferencesNotIncluded	ལས་རིམ་གྱི་རྣམ་པ་འདིར་ཁུངས་ཐོའི་ལག་ཆ་མེད་དོ།
-UiText.ZoteroNotIncluded	ལས་རིམ་གྱི་རྣམ་པ་འདིར་ Zotero མེད་དོ།
+UiText.ZoteroNotIncluded	ལས་རིམ་གྱི་རྣམ་པ་འདིར Zotero མེད་དོ།
 UiText.InvalidPanelRegistration	{0} ལ་པང་ལེབ་ཀྱི་ཐོ་འགོད་མི་རུང་བའམ་ཟློས་པའོ།
 UiText.PanelNotInstalled	ལས་རིམ་གྱི་རྣམ་པ་འདིར་པང་ལེབ་འདི་བཅུག་པ་མེད་དོ།
 UiText.EditionComparisonTitle	དཔར་མ་བསྡུར
-UiText.ImportBibliographicLibrary	དཔེ་ཐོའི་མཛོད་ནང་དུ་དྲང
+UiText.ImportBibliographicLibrary	དཔེ་ཐོའི་དཔེ་མཛོད་ནང་དུ་དྲང
 UiText.ReferenceLocatorsTitle	ཁུངས་ཐོའི་གནས་སྟོན
 UiText.ReferenceUsageCommandTitle	སྤྱད་པའི་ཁུངས
 UiText.RefreshCitationsTitle	ལུང་འདྲེན་དང་དཔེ་ཐོ་གསར་བལྟ
 UiText.SourceCoordinatesTitle	ཁུངས་དཔེའི་གནས་གྲངས
 UiText.ZoteroConnectionTitle	Zotero འབྲེལ་བ
-UiText.ZoteroWebConnectionTitle	Zotero དྲ་བའི་ API འབྲེལ་བ
-UiText.AnInterfaceCatalogIsMissing	མདུན་ངོས་ཀྱི་ཚིག་ཐོ་ {0} ལ་ {1} ནང་དུ་ཡི་གེ་མེད་དོ།
-ValidationErrors.Epub2RequiresNcxManifestItem	EPUB 2 ལ་ཀློག་རིམ་གྱིས་ཡིག་ཆའི་ཐོའི་ NCX ཐོ་ཚན་སྟོན་དགོས་སོ།
-ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2 ཡི་ NCX ནང་དུ་ཐོ་ཚན་ཉུང་མཐར་གཅིག་ཅན་གྱི་ལམ་སྟོན་ས་ཁྲ་དགོས་སོ།
-ValidationErrors.Epub2UnsupportedContent	EPUB 2 ཡིས་ XHTML ཆ་ཤས་འདི་དག་ངོས་མི་ལེན་ནོ: {0}
-ValidationErrors.Epub3RequiresNavigationItem	EPUB 3 ལ་ nav གཤིས་ཅན་གྱི་ཡིག་ཆའི་ཐོའི་ཐོ་ཚན་གཅིག་ཁོ་ན་དགོས་སོ།
-ValidationErrors.Epub3RequiresNavigationToc	EPUB 3 ཡི་ལམ་སྟོན་ཡིག་ཚགས་སུ་ toc ལམ་སྟོན་ཆ་ཤས་ཤིག་དགོས་སོ།
-ValidationErrors.EpubRulesetPackageMissing	EPUB བཅའ་ཚིག་འདི་དག་ལ་རུང་བའི་ OPF ཐུམ་ཞིག་དགོས་སོ།
-ValidationErrors.EpubRulesetVersionMismatch	བདམས་པའི་བཅའ་ཚིག་ལ་ཐུམ་གྱི་དཔེ་རིམ {0} དགོས་སོ། རྙེད་པ་ནི་ {1} ཡིན་ནོ།
+UiText.ZoteroWebConnectionTitle	Zotero དྲ་བའི API འབྲེལ་བ
+UiText.AnInterfaceCatalogIsMissing	མདུན་ངོས་ཀྱི་ཡི་གེའི་ཐོ {0} ལ {1} ནང་དུ་ཡི་གེ་མེད་དོ།
+ValidationErrors.Epub2RequiresNcxManifestItem	EPUB 2 ལ་ཀློག་རིམ་གྱིས་ཡིག་ཆའི་ཐོའི NCX ཐོ་ཚན་སྟོན་དགོས་སོ།
+ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2 ལུགས་ཀྱི NCX ནང་དུ་ཐོ་ཚན་ཉུང་མཐར་གཅིག་ཅན་གྱི་འགྲོ་སྟོན་ས་ཁྲ་དགོས་སོ།
+ValidationErrors.Epub2UnsupportedContent	EPUB 2 ལུགས་ཀྱིས XHTML ཆ་ཤས་འདི་དག་ངོ་མི་ཤེས་སོ: {0}
+ValidationErrors.Epub3RequiresNavigationItem	EPUB 3 ལ nav གཤིས་ཅན་གྱི་ཡིག་ཆའི་ཐོའི་ཐོ་ཚན་གཅིག་ཁོ་ན་དགོས་སོ།
+ValidationErrors.Epub3RequiresNavigationToc	EPUB 3 ལུགས་ཀྱི་འགྲོ་སྟོན་ཡིག་ཚགས་སུ toc འགྲོ་སྟོན་ཆ་ཤས་ཤིག་དགོས་སོ།
+ValidationErrors.EpubRulesetPackageMissing	EPUB བཅའ་ཚིག་འདི་དག་ལ་རུང་བའི OPF ཐུམ་ཞིག་དགོས་སོ།
+ValidationErrors.EpubRulesetVersionMismatch	བདམས་པའི་བཅའ་ཚིག་ལ་ཐུམ་གྱི་དཔེ་རིམ {0} དགོས་སོ། རྙེད་པ་ནི {1} ཡིན་ནོ།
 ValidationErrors.InspectionCssImportHelp	ནང་དུ་དྲངས་པའི་ལུགས་ཤོག་ལ་ལོགས་སུ་བརྟག་དགོས་སོ། དེའི་ནང་གི་རྒྱུ་ཆ་མི་ལེན་ནོ།
 ValidationErrors.InspectionExternalCssResourceHelp	CSS URL ཞིག་གིས་གླེགས་བམ་གྱི་ཕྱི་རོལ་སྟོན་ནོ།
 ValidationErrors.InspectionGeneratedCssHelp	{0}: content དང counter བཅའ་ཚིག་ལ་ཚིག་གི་ཁྱད་པར་ལས་ལོགས་སུ་རྟོགས་ཤིག།
 ValidationErrors.InspectionMetadataChangedName	དཔེ་བྱང: {0}
-ValidationErrors.InspectionMetadataChangedValue	གྱུར་པ
-ValidationErrors.InspectionMissingFootnoteBacklinkHelp	སྟོན་བྱེད་འདིར་ཕྱིར་འཁོར་བའི་འབྲེལ་ཐག་མེད་དོ།
+ValidationErrors.InspectionMetadataChangedValue	བསྒྱུར་བ
+ValidationErrors.InspectionMissingFootnoteBacklinkHelp	སྟོན་བྱེད་འདིར་ཕྱིར་ལོག་འབྲེལ་ཐག་མེད་དོ།
 ValidationErrors.InspectionMissingHref	href ཆད་པ
 ValidationErrors.InspectionMissingId	(ID མེད)
-ValidationErrors.InspectionMissingPageIdHelp	ཤོག་ངོས་འདི་ལ་ ID ཡིས་འབྲེལ་ཐག་སྦྲེལ་མི་ནུས་སོ།
-ValidationErrors.InspectionMissingPageLabelHelp	ཤོག་རྟགས་ལ་ aria-label ལམ་ title སྣོན་ཅིག།
+ValidationErrors.InspectionMissingPageIdHelp	ཤོག་ངོས་འདི་ལ ID རྟགས་ཀྱིས་འབྲེལ་ཐག་སྦྲེལ་མི་ནུས་སོ།
+ValidationErrors.InspectionMissingPageLabelHelp	ཤོག་རྟགས་ལ aria-label ལམ title སྣོན་ཞིག།
 ValidationErrors.InspectionNoteContext	མ་དཔེའི་མཆན\n{0}\n\nཞུས་དཔེའི་མཆན\n{1}
 ValidationErrors.InspectionPackageMetadataLocation	ཐུམ་གྱི་དཔེ་བྱང
 ValidationErrors.InspectionPageContextHelp	{0} · རྟགས་ཀྱི་གནས་ལ་རྟོགས་ཤིག
-ValidationErrors.InspectionRepeatedPageLabelHelp	{0} · རྟགས: {1}། ཡིག་ཚགས་དང་ ID ཡིས་སོ་སོར་ཕྱེའོ།
+ValidationErrors.InspectionRepeatedPageLabelHelp	{0} · རྟགས: {1}། ཡིག་ཚགས་དང ID རྟགས་ཀྱིས་སོ་སོར་ཕྱེའོ།
 ValidationErrors.InspectionRuleBrokenFootnoteReference	ཆད་པའི་ཞབས་མཆན་སྟོན་བྱེད
 ValidationErrors.InspectionRuleBrokenInternalLink	ཆད་པའི་ནང་གི་འབྲེལ་ཐག
-ValidationErrors.InspectionRuleCssHidesContent	CSS ཡིས་ནང་དོན་སྦེད་པ
+ValidationErrors.InspectionRuleCssHidesContent	CSS བཅའ་ཚིག་གིས་ནང་དོན་སྦེད་པ
 ValidationErrors.InspectionRuleCssImport	CSS ནང་འདྲེན
 ValidationErrors.InspectionRuleCssParse	CSS སྦྱོར་ཚུལ་དཔྱད་པ
-ValidationErrors.InspectionRuleDuplicateId	ཟློས་པའི་ ID
+ValidationErrors.InspectionRuleDuplicateId	ཟློས་པའི ID
 ValidationErrors.InspectionRuleEpubContentCompatibility	EPUB ནང་དོན་མཐུན་པ
-ValidationErrors.InspectionRuleEpubNavigationDocument	EPUB ལམ་སྟོན
+ValidationErrors.InspectionRuleEpubNavigationDocument	EPUB འགྲོ་སྟོན
 ValidationErrors.InspectionRuleEpubPackageVersion	EPUB ཐུམ་གྱི་དཔེ་རིམ
 ValidationErrors.InspectionRuleEventHandler	བྱུང་བ་འཛིན་བྱེད
-ValidationErrors.InspectionRuleExecutableUrl	བསྐུལ་རུང་གི་ URL
-ValidationErrors.InspectionRuleExternalCssResource	ཕྱིའི་ CSS རྒྱུ་ཆ
+ValidationErrors.InspectionRuleExecutableUrl	བསྐུལ་རུང་གི URL
+ValidationErrors.InspectionRuleExternalCssResource	ཕྱིའི CSS རྒྱུ་ཆ
 ValidationErrors.InspectionRuleExternalResource	ཕྱིའི་རྒྱུ་ཆ
 ValidationErrors.InspectionRuleFootnoteAdded	ཞབས་མཆན་བསྣན་པ
 ValidationErrors.InspectionRuleFootnoteAnchorContextChanged	ཞབས་མཆན་འབྲེལ་གཟེར་གྱི་གནས་སྐབས་གྱུར་པ
@@ -5263,14 +5263,14 @@ ValidationErrors.InspectionRuleFootnoteMovedOutOfText	ཞབས་མཆན་�
 ValidationErrors.InspectionRuleFootnoteReferences	ཞབས་མཆན་གྱི་སྟོན་བྱེད
 ValidationErrors.InspectionRuleFootnoteRemoved	ཞབས་མཆན་ཕྱུང་བ
 ValidationErrors.InspectionRuleFootnoteTextChanged	ཞབས་མཆན་གྱི་ཡི་གེ་གྱུར་པ
-ValidationErrors.InspectionRuleGeneratedCssContent	CSS ཡིས་བཟོས་པའི་ནང་དོན
+ValidationErrors.InspectionRuleGeneratedCssContent	CSS བཅའ་ཚིག་གིས་བཟོས་པའི་ནང་དོན
 ValidationErrors.InspectionRuleHiddenContent	སྦས་པའི་ནང་དོན
 ValidationErrors.InspectionRuleImport	ནང་དུ་དྲང
 ValidationErrors.InspectionRuleInlineStyle	ཕྲེང་ནང་བྲིས་ལུགས
-ValidationErrors.InspectionRuleMissingFootnoteBacklink	ཞབས་མཆན་གྱི་ཕྱིར་འཁོར་འབྲེལ་ཐག་ཆད་པ
+ValidationErrors.InspectionRuleMissingFootnoteBacklink	ཞབས་མཆན་གྱི་ཕྱིར་ལོག་འབྲེལ་ཐག་ཆད་པ
 ValidationErrors.InspectionRuleMissingStylesheet	ལུགས་ཤོག་ཆད་པ
 ValidationErrors.InspectionRulePageContextChanged	ཤོག་ངོས་ཀྱི་གནས་སྐབས་གྱུར་པ
-ValidationErrors.InspectionRulePageIdMissing	ཤོག་ངོས་ཀྱི་ ID ཆད་པ
+ValidationErrors.InspectionRulePageIdMissing	ཤོག་ངོས་ཀྱི ID ཆད་པ
 ValidationErrors.InspectionRulePageLabelChanged	ཤོག་ངོས་ཀྱི་ཁ་བྱང་གྱུར་པ
 ValidationErrors.InspectionRulePageLabelMissing	ཤོག་ངོས་ཀྱི་ཁ་བྱང་ཆད་པ
 ValidationErrors.InspectionRulePageListTargetIsNotAPageMarker	ཤོག་ངོས་ཐོའི་དམིགས་ཡུལ་ཤོག་རྟགས་མིན་པ
@@ -5279,7 +5279,7 @@ ValidationErrors.InspectionRulePageMarkerRemoved	ཤོག་རྟགས་ཕ�
 ValidationErrors.InspectionRuleRepeatedPageLabel	ཤོག་ངོས་ཀྱི་ཁ་བྱང་ཟློས་པ
 ValidationErrors.InspectionRuleUnapprovedAttribute	མ་གནང་བའི་ཁྱད་ཆོས
 ValidationErrors.InspectionRuleUnapprovedClass	མ་གནང་བའི་རིགས
-ValidationErrors.InspectionRuleUnapprovedCssProperty	མ་གནང་བའི་ CSS གཤིས
+ValidationErrors.InspectionRuleUnapprovedCssProperty	མ་གནང་བའི CSS གཤིས
 ValidationErrors.InspectionRuleUnapprovedElement	མ་གནང་བའི་ཆ་ཤས
 ValidationErrors.InspectionRuleUnapprovedMetadata	མ་གནང་བའི་དཔེ་བྱང
 ValidationErrors.InspectionRuleUnreferencedFootnote	སྟོན་བྱེད་མེད་པའི་ཞབས་མཆན
@@ -5287,13 +5287,13 @@ ValidationErrors.InspectionSideBySideContext	སྔོན\n{0}\n\nརྗེས\n
 ValidationErrors.InspectionWholeBookLocation	གླེགས་བམ་ཧྲིལ་པོ
 ValidationErrors.InvalidProfile	སྒྲིག་གཞི་མི་རུང་ངོ་།
 ValidationErrors.ProfileDisallowsInlineFormatting	འཇུག་བཞིན་པའི་རུང་མིན་བརྟག་པའི་སྒྲིག་གཞིས་བཤུས་པའི་ཕྲེང་ནང་རྟགས་མི་གནང་ངོ་།
-ValidationErrors.ProfileFindingsAndMore	{0} དང་གཞན་ {1}
-ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges	འཇུག་བཞིན་པའི་རུང་མིན་བརྟག་པའི་སྒྲིག་གཞིས་ {0} མི་གནང་ངོ་། ཟིན་བྲིས་ཆོས་ཤིག་གམ་སྒྲིག་གཞི་དངོས་སུ་སྒྱུར་ཅིག། ཟིན་བྲིས་རང་སོར་གནས་སོ།
-ValidationErrors.TheDraftsWouldBreakTheBook	ཟིན་བྲིས་འདི་དག་བསྒྲུབས་ན་ {0} འབྱུང་ངོ་། ཟིན་བྲིས་ཆོས་ཤིག། དེ་དག་རང་སོར་གནས་ཤིང་གླེགས་བམ་མ་གྱུར་ཏོ།
-ValidationErrors.TheValidationProfileIsMissing	རུང་མིན་བརྟག་པའི་སྒྲིག་གཞི་ལ་ {0} ཆད་དོ།
-ValidationErrors.UnknownInlineFormatting	བཤུས་པའི་ཕྲེང་ནང་ཡིག་བཀོད་དུ་ངོས་མི་ལེན་པའི་རྟགས་ཤིག་ཡོད་དོ།
-WorkspaceModelErrors.AutocorrectListNeedsThreeColumns	བརྗེ་བའི་འཕྲེད་གྲལ་རེ་རེ་ལ་ tab གིས་བཅད་པའི་ཀེར་གྲལ་གསུམ་ཁོ་ན་དགོས་སོ།
-WorkspaceModelErrors.ConflictingAutocorrectRule	ཚིག་ {0} ལ་ {1} ཆེད་དུ་འགལ་བའི་ཚབ་དུ་མ་ཡོད་དོ།
+ValidationErrors.ProfileFindingsAndMore	{0} དང་གཞན {1}
+ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges	འཇུག་བཞིན་པའི་རུང་མིན་བརྟག་པའི་སྒྲིག་གཞིས {0} མི་གནང་ངོ་། ཟིན་བྲིས་ཆོས་ཤིག་གམ་སྒྲིག་གཞི་དངོས་སུ་སྒྱུར་ཞིག། ཟིན་བྲིས་རང་སོར་གནས་སོ།
+ValidationErrors.TheDraftsWouldBreakTheBook	ཟིན་བྲིས་འདི་དག་བསྒྲུབས་ན {0} འབྱུང་ངོ་། ཟིན་བྲིས་ཆོས་ཤིག། དེ་དག་རང་སོར་གནས་ཤིང་གླེགས་བམ་མ་གྱུར་ཏོ།
+ValidationErrors.TheValidationProfileIsMissing	རུང་མིན་བརྟག་པའི་སྒྲིག་གཞི་ལ {0} ཆད་དོ།
+ValidationErrors.UnknownInlineFormatting	བཤུས་པའི་ཕྲེང་ནང་ཡིག་བཀོད་དུ་ངོ་མི་ཤེས་པའི་རྟགས་ཤིག་ཡོད་དོ།
+WorkspaceModelErrors.AutocorrectListNeedsThreeColumns	བརྗེ་བའི་འཕྲེད་གྲལ་རེ་རེ་ལ tab གིས་བཅད་པའི་ཀེར་གྲལ་གསུམ་ཁོ་ན་དགོས་སོ།
+WorkspaceModelErrors.ConflictingAutocorrectRule	ཚིག {0} ལ {1} ཞེས་པའི་ཆེད་དུ་འགལ་བའི་ཚབ་དུ་མ་ཡོད་དོ།
 WorkspaceModelErrors.DrawOnTextToAddInk	སྣག་ཚ་སྣོན་པར་དོན་ཚན་ཞིག་གི་སྟེང་དུ་བྲིས་ཤིག།
 WorkspaceModelErrors.InvalidAutocorrectRule	རུང་བའི་སྐད་ཅིག་དང་གཞི་ཡིག་གི་ཚིག་གཅིག་དང་སྤྱོད་རུང་གི་ཚབ་ཅིག་བྲིས་ཤིག།
 WorkspaceModelErrors.InvalidNonbreakingWord	སྦྲེལ་བའི་ཚིག་ནི་སྟོང་ཆ་མེད་ཅིང་སྟོང་པ་མིན་པ་ཞིག་དགོས་སོ།
@@ -5301,37 +5301,37 @@ WorkspaceModelErrors.InvalidProofingTerm	ཡི་གེ་ཅན་གྱི་
 WorkspaceModelErrors.InvalidTypographyOptions	ཡིག་བཟོ་དག་བཅོས་ཀྱི་བཀོད་པ་མི་རུང་ངོ་།
 WorkspaceModelErrors.InvalidTypographySubstitution	old => new ལྟར་སྟོང་པ་མིན་པའི་རིས་དཔེ་ཇི་ལྟར་བྲིས་པ་དང་རུང་བའི་ཚབ་བྲིས་ཤིག།
 WorkspaceModelErrors.ProofingReplacementNotOffered	རྙེད་དོན་འདིས་ཚབ་འདི་གྲོས་སུ་མི་འདེབས་སོ།
-WorkspaceModelErrors.SelectTextToAnnotate	ཐོག་མར་མཆན་འགོད་རྒྱུའི་ཡི་གེ་འདོམས་ཤིག།
+WorkspaceModelErrors.SelectTextToAnnotate	ཐོག་མར་མཆན་བུ་གདབ་པའི་ཡི་གེ་འདོམས་ཤིག།
 WorkspaceModelErrors.SelectTypographyCorrections	སྔོན་བལྟའི་སྔོན་དུ་དག་བཅོས་ཉུང་མཐར་གཅིག་དངོས་སུ་འདོམས་ཤིག།
-WorkspaceModelErrors.TypographyLanguageRequired	འདྲེན་རྟགས་སམ་ཚིག་སྦྲེལ་བའམ་ OCR དག་བཅོས་ལ་རུང་བའི་སྐད་ཀྱི་བྱང་བུ་ཞིག་འདོམས་ཤིག།
+WorkspaceModelErrors.TypographyLanguageRequired	འདྲེན་རྟགས་སམ་ཚིག་སྦྲེལ་བའམ OCR དག་བཅོས་ལ་རུང་བའི་སྐད་རྟགས་ཞིག་འདོམས་ཤིག།
 ZoteroDesktopErrors.CredentialStoreRefused	མ་ལག་གི་གསང་ཡིག་མཛོད་ཀྱིས་བསླངས་པ་མ་བླངས་པའམ་མ་གྲུབ་བོ།
 ZoteroDesktopErrors.CredentialStoreTimedOut	མ་ལག་གི་གསང་ཡིག་མཛོད་ཀྱིས་དུས་སུ་ལན་མ་བཏབ་བོ།
-ZoteroErrors.CredentialIdentityInvalid	གསང་ཡིག་གི་མིང་ལ་ ASCII ཡི་གེ་དང་གྲངས་ཡིག་དང་འབྱེད་རྟགས་དང་འོག་ཐིག་དང་ཚེག་ 1 ནས་ 64 བར་དགོས་སོ།
+ZoteroErrors.CredentialIdentityInvalid	གསང་ཡིག་གི་མིང་ལ ASCII ཡི་གེ་དང་གྲངས་ཡིག་དང་འབྱེད་རྟགས་དང་འོག་ཐིག་དང་ཚེག 1 ནས 64 བར་དགོས་སོ།
 ZoteroErrors.CredentialStoreUnavailable	མ་ལག་འདི་ལ་ཉེན་མེད་ཀྱི་གསང་ཡིག་མཛོད་མེད་པས་གསང་བ་མ་བཞག་གོ།
-ZoteroErrors.ReferenceProviderInvalidResponse	ཁུངས་ཐོའི་མཛོད་ཀྱིས་ BookProof ལས་རིམ་གྱིས་ཀློག་མི་ནུས་པའི་རྣམ་པར་ལན་བཏབ་བོ།
-ZoteroErrors.ReferenceProviderLoopbackOnly	རྩིས་འཁོར་གྱི་ཁུངས་ཐོའི་མཛོད་རྩིས་འཁོར་འདི་ཁོ་ན་ནས་ཀློག་གོ།
-ZoteroErrors.ReferenceProviderNotRunning	རྩིས་འཁོར་འདིར་ཁུངས་ཐོའི་མཛོད་ཀྱི་ལས་རིམ་གྱིས་ལན་མི་འདེབས་སོ།
+ZoteroErrors.ReferenceProviderInvalidResponse	ཁུངས་ཐོའི་དཔེ་མཛོད་ཀྱིས BookProof ལས་རིམ་གྱིས་ཀློག་མི་ནུས་པའི་རྣམ་པར་ལན་བཏབ་བོ།
+ZoteroErrors.ReferenceProviderLoopbackOnly	རྩིས་འཁོར་གྱི་ཁུངས་ཐོའི་དཔེ་མཛོད་རྩིས་འཁོར་འདི་ཁོ་ན་ནས་ཀློག་གོ།
+ZoteroErrors.ReferenceProviderNotRunning	རྩིས་འཁོར་འདིར་ཁུངས་ཐོའི་དཔེ་མཛོད་ཀྱི་ལས་རིམ་གྱིས་ལན་མི་འདེབས་སོ།
 ZoteroErrors.ReferenceProviderOwnLibrary	བདག་གི་དཔེ་མཛོད
-ZoteroErrors.ReferenceProviderUnknownLibrary	ཁུངས་ཐོའི་མཛོད་དེ་མཁོ་སྤྲོད་བྱེད་པ་འདི་ལ་མེད་དོ།
+ZoteroErrors.ReferenceProviderUnknownLibrary	ཁུངས་ཐོའི་དཔེ་མཛོད་དེ་འབྱུང་ཁུངས་འདི་ལ་མེད་དོ།
 ZoteroErrors.ZoteroWebKeyCannotRead	Zotero API ལྡེ་མིག་འདི་ལ་དཔེ་མཛོད་གང་ཡང་ཀློག་པར་མ་གནང་ངོ་།
 ZoteroErrors.ZoteroWebKeyMalformed	Zotero API ལྡེ་མིག་ལ་ཡི་གེ་དང་གྲངས་ཡིག་ཁོ་ན་ཡོད་དོ།
-ZoteroErrors.ZoteroWebKeyRefused	Zotero ཡིས་ API ལྡེ་མིག་མ་བླངས་སོ། རུང་བའི་ལྡེ་མིག་གིས་མ་སྦྲེལ་བར་དུ་དེ་སླར་མི་གཏོང་ངོ་།
-ZoteroErrors.ZoteroWebThrottled	Zotero ཡིས་ BookProof ལ་སླར་འདྲི་བའི་སྔོན་དུ་སྒུག་པར་བསྒོའོ། སྐར་མ་འགའ་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
-ZoteroErrors.ZoteroWebUnreachable	Zotero དྲ་བའི་ API ལ་སླེབས་མི་ནུས་སོ། དྲ་བའི་འབྲེལ་བ་ལ་རྟོགས་ཤིག།
+ZoteroErrors.ZoteroWebKeyRefused	Zotero ལས་རིམ་གྱིས API ལྡེ་མིག་མ་བླངས་སོ། རུང་བའི་ལྡེ་མིག་གིས་མ་སྦྲེལ་བར་དུ་དེ་སླར་མི་གཏོང་ངོ་།
+ZoteroErrors.ZoteroWebThrottled	Zotero ལས་རིམ་གྱིས BookProof ལ་སླར་འདྲི་བའི་སྔོན་དུ་སྒུག་པར་བསྒོའོ། སྐར་མ་འགའ་ནས་ཡང་བསྐྱར་བྱོས་ཤིག།
+ZoteroErrors.ZoteroWebUnreachable	Zotero དྲ་བའི API ལ་སླེབས་མི་ནུས་སོ། དྲ་བའི་འབྲེལ་བ་ལ་རྟོགས་ཤིག།
 ZoteroUiText.ZoteroConnect	སྦྲེལ
 ZoteroUiText.ZoteroDisconnect	འབྲེལ་བ་གཅད
 ZoteroUiText.ZoteroCheckAgain	ཡང་བསྐྱར་བརྟག
-ZoteroUiText.ZoteroStatusChecking	རྩིས་འཁོར་འདིར་ Zotero འཚོལ་བཞིན་པ…
+ZoteroUiText.ZoteroStatusChecking	རྩིས་འཁོར་འདིར Zotero འཚོལ་བཞིན་པ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero འཁོར་བཞིན་ནོ། དེའི་དཔེ་མཛོད་ཀློག་ནུས་སོ།
-ZoteroUiText.ZoteroStatusNotRunning	རྩིས་འཁོར་འདིར་ Zotero མི་འཁོར་རོ།
+ZoteroUiText.ZoteroStatusNotRunning	རྩིས་འཁོར་འདིར Zotero མི་འཁོར་རོ།
 ZoteroUiText.ZoteroStartInstructions	Zotero 7 འམ་དེའི་ཕྱི་མ་སྐུལ་ལ་ཡང་བསྐྱར་རྟོགས་ཤིག།
 ZoteroUiText.ZoteroStatusDisabled	Zotero འཁོར་བཞིན་ནོ། འོན་ཀྱང་ལས་རིམ་གཞན་ལ་དེའི་དཔེ་མཛོད་ཀློག་པར་མི་གནང་ངོ་།
-ZoteroUiText.ZoteroEnableInstructions	Zotero ནང་དུ་ “Settings” ཕྱེས་ལ་ “Advanced” འདོམས་ཤིག། “Allow other applications on this computer to communicate with Zotero” ཆུགས་ལ་ཡང་བསྐྱར་རྟོགས་ཤིག།
-ZoteroUiText.ZoteroStatusUnsupported	Zotero དཔེ་རིམ་འདིས་ BookProof ལས་རིམ་གྱིས་ཀློག་མི་ནུས་པའི་ཚུལ་དུ་ལན་འདེབས་སོ།
-ZoteroUiText.ZoteroUpdateInstructions	Zotero འམ་ BookProof གསར་དུ་ཆོས་ལ་ཡང་བསྐྱར་རྟོགས་ཤིག།
-ZoteroUiText.ZoteroStatusInvalid	Zotero ཡིས་ཉན་པའི་གནས་སུ་གཞན་ཞིག་གིས་ལན་བཏབ་བོ།
-ZoteroUiText.ZoteroPortInstructions	འཇུག་སྒོ་ 23119 སྤྱོད་པའི་ལས་རིམ་སྡོམས་ཤིག་གམ་ Zotero སླར་སྐུལ་ལ་ཡང་བསྐྱར་རྟོགས་ཤིག།
-ZoteroUiText.ZoteroReadOnlyNote	BookProof ཡིས་རྩིས་འཁོར་འདིའི་ Zotero ལས་ཀློག་པ་ཙམ་བྱེད་ཀྱི་དཔེ་མཛོད་ནམ་ཡང་མི་སྒྱུར་རོ། འབྲེལ་བ་བཅད་ཀྱང་ལས་གཞིར་ཡོད་ཟིན་པའི་འགོད་ཐོ་དང་ལུང་འདྲེན་ཐམས་ཅད་རང་སོར་གནས་སོ།
+ZoteroUiText.ZoteroEnableInstructions	Zotero ནང་དུ “Settings” ཕྱེས་ལ “Advanced” འདོམས་ཤིག། “Allow other applications on this computer to communicate with Zotero” ཆུགས་ལ་ཡང་བསྐྱར་རྟོགས་ཤིག།
+ZoteroUiText.ZoteroStatusUnsupported	Zotero དཔེ་རིམ་འདིས BookProof ལས་རིམ་གྱིས་ཀློག་མི་ནུས་པའི་ཚུལ་དུ་ལན་འདེབས་སོ།
+ZoteroUiText.ZoteroUpdateInstructions	Zotero འམ BookProof གསར་དུ་ཆོས་ལ་ཡང་བསྐྱར་རྟོགས་ཤིག།
+ZoteroUiText.ZoteroStatusInvalid	Zotero ལས་རིམ་གྱིས་ཉན་པའི་གནས་སུ་གཞན་ཞིག་གིས་ལན་བཏབ་བོ།
+ZoteroUiText.ZoteroPortInstructions	འཇུག་སྒོ 23119 སྤྱོད་པའི་ལས་རིམ་སྡོམས་ཤིག་གམ Zotero སླར་སྐུལ་ལ་ཡང་བསྐྱར་རྟོགས་ཤིག།
+ZoteroUiText.ZoteroReadOnlyNote	BookProof ལས་རིམ་གྱིས་རྩིས་འཁོར་འདིའི Zotero ལས་ཀློག་པ་ཙམ་བྱེད་ཀྱི་དཔེ་མཛོད་ནམ་ཡང་མི་སྒྱུར་རོ། འབྲེལ་བ་བཅད་ཀྱང་ལས་གཞིར་ཡོད་ཟིན་པའི་ཁུངས་ཐོ་དང་ལུང་འདྲེན་ཐམས་ཅད་རང་སོར་གནས་སོ།
 ZoteroUiText.ZoteroConnected	Zotero སྦྲེལ་ལོ།
 ZoteroUiText.ZoteroDisconnected	Zotero འབྲེལ་བ་བཅད་དོ། བཞག་པའི་ལུང་འདྲེན་མ་གྱུར་ཏོ།
 ZoteroUiText.ZoteroDesktopOnly	Zotero Desktop ནི་རྩིས་འཁོར་གྱི་ལས་རིམ་ཁོ་ནར་སྦྲེལ་ནུས་སོ།
@@ -5342,54 +5342,54 @@ ZoteroUiText.ZoteroLibrarySearch	མཚན་བྱང་ངམ་བྱེད�
 ZoteroUiText.ZoteroLoadMore	མུ་མཐུད་དེ་བླང
 ZoteroUiText.ZoteroAddToProject	ལས་གཞིར་བསྣན
 ZoteroUiText.ZoteroAddCountToProject	{0} ལས་གཞིར་བསྣན
-ZoteroUiText.ZoteroLibraryShowing	བསྟན་པའི་འགོད་ཐོ: {0} / {1}
-ZoteroUiText.ZoteroLibraryOffline	Zotero ཡིས་ལན་མི་འདེབས་སོ། སྔར་བཀླགས་པའི་འགོད་ཐོ་བསྟན་པ: {0} / {1}
-ZoteroUiText.ZoteroLibraryOfflineEmpty	Zotero ཡིས་ལན་མི་འདེབས་སོ། སྔར་བཀླགས་པའི་འགོད་ཐོ་མཐུན་པ་མེད་དོ།
-ZoteroUiText.ZoteroLibraryEmpty	མཐུན་པའི་འགོད་ཐོ་མེད་དོ།
+ZoteroUiText.ZoteroLibraryShowing	བསྟན་པའི་ཁུངས་ཐོ: {0} / {1}
+ZoteroUiText.ZoteroLibraryOffline	Zotero ལས་རིམ་གྱིས་ལན་མི་འདེབས་སོ། སྔར་བཀླགས་པའི་ཁུངས་ཐོ་བསྟན་པ: {0} / {1}
+ZoteroUiText.ZoteroLibraryOfflineEmpty	Zotero ལས་རིམ་གྱིས་ལན་མི་འདེབས་སོ། སྔར་བཀླགས་པའི་ཁུངས་ཐོ་མཐུན་པ་མེད་དོ།
+ZoteroUiText.ZoteroLibraryEmpty	མཐུན་པའི་ཁུངས་ཐོ་མེད་དོ།
 ZoteroUiText.ZoteroRecordInProject	{0} · ལས་གཞིར་ཡོད་པ
-ZoteroUiText.ZoteroConnectFirst	ཐོག་མར་ Zotero སྦྲེལ་ཅིག།
-ZoteroUiText.ZoteroLibraryUnreachable	Zotero ཡིས་ལན་མི་འདེབས་སོ། དེའི་དཔེ་མཛོད་ད་དུང་མ་བཀླགས་སོ། འབྲེལ་བ་ལ་རྟོགས་ཤིག།
-ZoteroUiText.ZoteroRecordsAdded	ལས་གཞིར་བསྣན་པའི་འགོད་ཐོ: {0}; སྔ་ནས་ཡོད་པ: {1}; Zotero ནང་དུ་གྱུར་ཅིང་ “Zotero ནས་གསར་བཅོས” ལ་བཞག་པ: {2}
+ZoteroUiText.ZoteroConnectFirst	ཐོག་མར Zotero སྦྲེལ་ཞིག།
+ZoteroUiText.ZoteroLibraryUnreachable	Zotero ལས་རིམ་གྱིས་ལན་མི་འདེབས་སོ། དེའི་དཔེ་མཛོད་ད་དུང་མ་བཀླགས་སོ། འབྲེལ་བ་ལ་རྟོགས་ཤིག།
+ZoteroUiText.ZoteroRecordsAdded	ལས་གཞིར་བསྣན་པའི་ཁུངས་ཐོ: {0}; སྔ་ནས་ཡོད་པ: {1}; Zotero ནང་དུ་གྱུར་ཞིང “Zotero ནས་གསར་བཅོས” ལ་བཞག་པ: {2}
 ZoteroUiText.ZoteroDesktopSource	Zotero Desktop
 ZoteroUiText.ZoteroWebSource	Zotero དྲ་བ
 ZoteroUiText.ZoteroLibrarySourceName	{0} ({1})
-ZoteroUiText.ZoteroLibraryRefused	Zotero ཡིས་ལྡེ་མིག་མ་བླངས་སོ། སྔར་བཀླགས་པའི་འགོད་ཐོ་བསྟན་པ: {0} / {1}
-ZoteroUiText.ZoteroLibraryThrottled	Zotero ཡིས་ BookProof ལ་སྒུག་པར་བསྒོའོ། སྔར་བཀླགས་པའི་འགོད་ཐོ་བསྟན་པ: {0} / {1}
-ZoteroUiText.ZoteroLibraryNoRememberedMatch	ད་ལྟ་ Zotero ཀློག་མི་ནུས་སོ། སྔར་བཀླགས་པའི་འགོད་ཐོ་མཐུན་པ་མེད་དོ།
-ZoteroUiText.ZoteroWebInstructions	zotero.org/settings/keys ལ་རང་གི་དཔེ་མཛོད་དང་ལུང་འདྲེན་པའི་ཚོགས་ཀློག་པར་གནང་བའི་ལྡེ་མིག་ཅིག་བཟོས་ལ་འདིར་སྦྱོར་ཅིག། འབྲི་བའི་གནང་བ་མི་དགོས་སོ།
+ZoteroUiText.ZoteroLibraryRefused	Zotero ལས་རིམ་གྱིས་ལྡེ་མིག་མ་བླངས་སོ། སྔར་བཀླགས་པའི་ཁུངས་ཐོ་བསྟན་པ: {0} / {1}
+ZoteroUiText.ZoteroLibraryThrottled	Zotero ལས་རིམ་གྱིས BookProof ལ་སྒུག་པར་བསྒོའོ། སྔར་བཀླགས་པའི་ཁུངས་ཐོ་བསྟན་པ: {0} / {1}
+ZoteroUiText.ZoteroLibraryNoRememberedMatch	ད་ལྟ Zotero ཀློག་མི་ནུས་སོ། སྔར་བཀླགས་པའི་ཁུངས་ཐོ་མཐུན་པ་མེད་དོ།
+ZoteroUiText.ZoteroWebInstructions	zotero.org/settings/keys ལ་རང་གི་དཔེ་མཛོད་དང་ལུང་འདྲེན་པའི་ཚོགས་ཀློག་པར་གནང་བའི་ལྡེ་མིག་ཅིག་བཟོས་ལ་འདིར་སྦྱོར་ཞིག། འབྲི་བའི་གནང་བ་མི་དགོས་སོ།
 ZoteroUiText.ZoteroWebKeyLabel	Zotero API ལྡེ་མིག
 ZoteroUiText.ZoteroWebKeyMalformedHint	Zotero API ལྡེ་མིག་ལ་ཡི་གེ་དང་གྲངས་ཡིག་ཁོ་ན་ཡོད་དོ།
-ZoteroUiText.ZoteroWebChecking	ལྡེ་མིག་འདིས་ཅི་ཞིག་ཀློག་པར་གནང་བ་ Zotero ལ་འདྲི་བཞིན་པ…
-ZoteroUiText.ZoteroWebStatusConnected	Zotero དྲ་བའི་ API ནི་ {0} ཞེས་པར་སྦྲེལ་ལོ།
-ZoteroUiText.ZoteroWebStatusRefused	Zotero ཡིས་ལྡེ་མིག་འདི་མ་བླངས་སོ། དེ་ནོར་བའམ་ཕྱིར་བསྡུས་པའམ་དཔེ་མཛོད་གང་ཡང་ཀློག་པར་མ་གནང་བའོ། དེ་སླར་མི་གཏོང་ངོ་། རུང་བའི་ལྡེ་མིག་གིས་སྦྲེལ་ཅིག།
-ZoteroUiText.ZoteroWebStatusThrottled	Zotero ཡིས་ BookProof ལ་སླར་འདྲི་བའི་སྔོན་དུ་སྒུག་པར་བསྒོའོ། སྔར་བཀླགས་པའི་འགོད་ཐོ་རྙེད་རུང་དུ་གནས་སོ། སྐར་མ་འགའ་ནས་གསར་དུ་ལྟོས་ཤིག།
-ZoteroUiText.ZoteroWebStatusUnreachable	Zotero དྲ་བའི་ API ལ་སླེབས་མི་ནུས་སོ། སྔར་བཀླགས་པའི་འགོད་ཐོ་རྙེད་རུང་དུ་གནས་སོ། འབྲེལ་བ་སླར་བྱུང་ན་གསར་དུ་ལྟོས་ཤིག།
-ZoteroUiText.ZoteroWebStatusInvalid	Zotero དྲ་བའི་ API ཡིས་ BookProof ལས་རིམ་གྱིས་ཀློག་མི་ནུས་པའི་ཚུལ་དུ་ལན་བཏབ་བོ།
-ZoteroUiText.ZoteroWebNotConnected	Zotero དྲ་བའི་ API མ་སྦྲེལ་ལོ།
+ZoteroUiText.ZoteroWebChecking	ལྡེ་མིག་འདིས་ཅི་ཞིག་ཀློག་པར་གནང་བ Zotero ལ་འདྲི་བཞིན་པ…
+ZoteroUiText.ZoteroWebStatusConnected	Zotero དྲ་བའི API ནི {0} ཞེས་པར་སྦྲེལ་ལོ།
+ZoteroUiText.ZoteroWebStatusRefused	Zotero ལས་རིམ་གྱིས་ལྡེ་མིག་འདི་མ་བླངས་སོ། དེ་ནོར་བའམ་ཕྱིར་བསྡུས་པའམ་དཔེ་མཛོད་གང་ཡང་ཀློག་པར་མ་གནང་བའོ། དེ་སླར་མི་གཏོང་ངོ་། རུང་བའི་ལྡེ་མིག་གིས་སྦྲེལ་ཞིག།
+ZoteroUiText.ZoteroWebStatusThrottled	Zotero ལས་རིམ་གྱིས BookProof ལ་སླར་འདྲི་བའི་སྔོན་དུ་སྒུག་པར་བསྒོའོ། སྔར་བཀླགས་པའི་ཁུངས་ཐོ་རྙེད་རུང་དུ་གནས་སོ། སྐར་མ་འགའ་ནས་གསར་དུ་ལྟོས་ཤིག།
+ZoteroUiText.ZoteroWebStatusUnreachable	Zotero དྲ་བའི API ལ་སླེབས་མི་ནུས་སོ། སྔར་བཀླགས་པའི་ཁུངས་ཐོ་རྙེད་རུང་དུ་གནས་སོ། འབྲེལ་བ་སླར་བྱུང་ན་གསར་དུ་ལྟོས་ཤིག།
+ZoteroUiText.ZoteroWebStatusInvalid	Zotero དྲ་བའི API སྒོ་ནས BookProof ལས་རིམ་གྱིས་ཀློག་མི་ནུས་པའི་ཚུལ་དུ་ལན་བཏབ་བོ།
+ZoteroUiText.ZoteroWebNotConnected	Zotero དྲ་བའི API མ་སྦྲེལ་ལོ།
 ZoteroUiText.ZoteroWebRememberKey	ཡོ་བྱད་འདིར་ལྡེ་མིག་དྲན་པར་བཞག
-ZoteroUiText.ZoteroWebSessionOnlyNote	ཡོ་བྱད་འདིས་ BookProof ལ་ཉེན་མེད་ཀྱི་གསང་ཡིག་མཛོད་མི་སྟེར་བས་ལྡེ་མིག་དྲན་པར་མི་འཇོག་གོ། BookProof མ་བསྡམས་བར་དུ་ཁོ་ན་འཇོག་ཅིང་གསོག་སྡེར་ལ་ནམ་ཡང་མི་འབྲིའོ།
-ZoteroUiText.ZoteroWebStoredNote	དྲན་པར་བཞག་པའི་ལྡེ་མིག་འབྲེལ་བ་མ་བཅད་བར་དུ་མ་ལག་འདིའི་ཉེན་མེད་ཀྱི་གསང་ཡིག་མཛོད་དུ (Credential Manager དང Keychain དང Secret Service གང་རུང) འཇོག་ཅིང་གསར་བལྟ་བྱེད་པ་ན་ཁོ་ན་ Zotero ལ་གཏོང་ངོ་། གཞན་དུ་ན་ལྡེ་མིག་ BookProof མ་བསྡམས་བར་དུ་ཁོ་ན་འཇོག་གོ།
-ZoteroUiText.ZoteroWebNoSecretServiceNote	ལས་ཐུན་འདིར་ secret-tool བརྒྱུད་ནས་ Secret Service གང་གིས་ཀྱང (GNOME Keyring ངམ KWallet ལྟ་བུ) ལན་མི་འདེབས་པས་ལྡེ་མིག་དྲན་པར་མི་འཇོག་གོ། BookProof མ་བསྡམས་བར་དུ་ཁོ་ན་འཇོག་ཅིང་གསོག་སྡེར་ལ་ནམ་ཡང་མི་འབྲིའོ།
-ZoteroUiText.ZoteroWebPrivacyNote	BookProof ཡིས་ Zotero དཔེ་མཛོད་ཀློག་པ་ཙམ་བྱེད་དོ། གླེགས་བམ་གྱི་ཡི་གེ་ནམ་ཡང་མི་གཏོང་ཞིང་དཔེ་མཛོད་ནམ་ཡང་མི་སྒྱུར་རོ། འབྲེལ་བ་བཅད་ན་ལྡེ་མིག་འབྱིན་ཅིང་ལས་གཞིར་ཡོད་ཟིན་པའི་འགོད་ཐོ་དང་ལུང་འདྲེན་ཐམས་ཅད་རང་སོར་གནས་སོ།
-ZoteroUiText.ZoteroWebKeyRemembered	ཡོ་བྱད་འདིར་ Zotero དྲ་བའི་ API ལྡེ་མིག་ཅིག་དྲན་པར་བཞག་གོ། དེས་སྦྲེལ་བར་གསར་དུ་ལྟོས་ཤིག།
+ZoteroUiText.ZoteroWebSessionOnlyNote	ཡོ་བྱད་འདིས BookProof ལ་ཉེན་མེད་ཀྱི་གསང་ཡིག་མཛོད་མི་སྟེར་བས་ལྡེ་མིག་དྲན་པར་མི་འཇོག་གོ། BookProof མ་བསྡམས་བར་དུ་ཁོ་ན་འཇོག་ཅིང་གསོག་སྡེར་ལ་ནམ་ཡང་མི་འབྲིའོ།
+ZoteroUiText.ZoteroWebStoredNote	དྲན་པར་བཞག་པའི་ལྡེ་མིག་འབྲེལ་བ་མ་བཅད་བར་དུ་མ་ལག་འདིའི་ཉེན་མེད་ཀྱི་གསང་ཡིག་མཛོད་དུ (Credential Manager དང Keychain དང Secret Service གང་རུང) འཇོག་ཅིང་གསར་བལྟ་བྱེད་པ་ན་ཁོ་ན Zotero ལ་གཏོང་ངོ་། གཞན་དུ་ན་ལྡེ་མིག BookProof མ་བསྡམས་བར་དུ་ཁོ་ན་འཇོག་གོ།
+ZoteroUiText.ZoteroWebNoSecretServiceNote	ལས་ཐུན་འདིར secret-tool བརྒྱུད་ནས Secret Service གང་གིས་ཀྱང (GNOME Keyring ངམ KWallet ལྟ་བུ) ལན་མི་འདེབས་པས་ལྡེ་མིག་དྲན་པར་མི་འཇོག་གོ། BookProof མ་བསྡམས་བར་དུ་ཁོ་ན་འཇོག་ཅིང་གསོག་སྡེར་ལ་ནམ་ཡང་མི་འབྲིའོ།
+ZoteroUiText.ZoteroWebPrivacyNote	BookProof ལས་རིམ་གྱིས Zotero དཔེ་མཛོད་ཀློག་པ་ཙམ་བྱེད་དོ། གླེགས་བམ་གྱི་ཡི་གེ་ནམ་ཡང་མི་གཏོང་ཞིང་དཔེ་མཛོད་ནམ་ཡང་མི་སྒྱུར་རོ། འབྲེལ་བ་བཅད་ན་ལྡེ་མིག་འབྱིན་ཞིང་ལས་གཞིར་ཡོད་ཟིན་པའི་ཁུངས་ཐོ་དང་ལུང་འདྲེན་ཐམས་ཅད་རང་སོར་གནས་སོ།
+ZoteroUiText.ZoteroWebKeyRemembered	ཡོ་བྱད་འདིར Zotero དྲ་བའི API ལྡེ་མིག་ཅིག་དྲན་པར་བཞག་གོ། དེས་སྦྲེལ་བར་གསར་དུ་ལྟོས་ཤིག།
 ZoteroUiText.ZoteroWebKeyKeptOnDevice	འབྲེལ་བ་མ་བཅད་བར་དུ་ལྡེ་མིག་ཡོ་བྱད་འདིར་དྲན་པར་འཇོག་གོ།
 ZoteroUiText.ZoteroWebKeyStoreRefused	མ་ལག་གི་གསང་ཡིག་མཛོད་ཀྱིས་ལྡེ་མིག་འཇོག་པར་མ་བླངས་པས་དེ་དྲན་པར་མི་འཇོག་ཅིང BookProof མ་བསྡམས་བར་དུ་ཁོ་ན་གནས་སོ།
-ZoteroUiText.ZoteroWebKeyUnreadable	མ་ལག་གི་གསང་ཡིག་མཛོད་ཀྱིས་དྲན་པར་བཞག་པའི་ལྡེ་མིག་མ་བྱིན་པས་ Zotero ལ་ཅི་ཡང་མ་བཏང་ངོ་། འཇུག་པར་གནང་ལ་སླར་གསར་དུ་ལྟོས་ཤིག། ཡང་ན་ལྡེ་མིག་ཅིག་གིས་སྦྲེལ་ཅིག།
-ZoteroUiText.ZoteroWebKeyNotRemoved	Zotero དྲ་བའི་ API འབྲེལ་བ་བཅད་དོ། འོན་ཀྱང་མ་ལག་གི་གསང་ཡིག་མཛོད་ཀྱིས་ལྡེ་མིག་འབྱིན་པར་མ་བླངས་སོ། BookProof ཡིས་དེ་སླར་མི་སྤྱོད་དོ། མཛོད་དེ་ནས་ཐོ་ཚན་ “{0}” ཕྱུང་ཞིག།
-ZoteroUiText.ZoteroWebDisconnected	Zotero དྲ་བའི་ API འབྲེལ་བ་བཅད་ཅིང་དེའི་ལྡེ་མིག་ཕྱུང་ངོ་། བཞག་པའི་ལུང་འདྲེན་མ་གྱུར་ཏོ།
-ZoteroUiText.ZoteroWebNoStoredKey	Zotero དྲ་བའི་ API ལྡེ་མིག་བཞག་པ་མེད་དོ། ལྡེ་མིག་ཅིག་གིས་སྦྲེལ་ཅིག།
-ZoteroUiText.ZoteroWebConnectFirst	ཐོག་མར་ Zotero དྲ་བའི་ API སྦྲེལ་ཅིག།
-ZoteroUiText.ZoteroWebDesktopOnly	Zotero དྲ་བའི་ API ནི་རྩིས་འཁོར་གྱི་ལས་རིམ་ཁོ་ནར་སྦྲེལ་ནུས་སོ།
-ZoteroUiText.ZoteroMetadataNoRecords	ལས་གཞི་ལ་ Zotero ལས་བཀླགས་པའི་འགོད་ཐོ་མེད་དོ།
-ZoteroUiText.ZoteroMetadataSummary	Zotero ནང་དུ་གྱུར་པ: {0}; མ་གྱུར་པ: {1}; ད་ནི་རང་གི་དཔེ་མཛོད་དུ་མེད་པ: {2}; མ་བཀླགས་པ: {3}། “གསར་བཅོས” ཀྱིས་གྱུར་པའི་འགོད་ཐོ་ཁོ་ན་ “བཟློག” གི་གོམ་པ་གཅིག་ཏུ་བརྗེ་ཞིང་གཞན་རྣམས་བཞག་པ་བཞིན་འཇོག་གོ།
-ZoteroUiText.ZoteroMetadataRecords	ལས་གཞིའི་འགོད་ཐོ
+ZoteroUiText.ZoteroWebKeyUnreadable	མ་ལག་གི་གསང་ཡིག་མཛོད་ཀྱིས་དྲན་པར་བཞག་པའི་ལྡེ་མིག་མ་བྱིན་པས Zotero ལ་ཅི་ཡང་མ་བཏང་ངོ་། འཇུག་པར་གནང་ལ་སླར་གསར་དུ་ལྟོས་ཤིག། ཡང་ན་ལྡེ་མིག་ཅིག་གིས་སྦྲེལ་ཞིག།
+ZoteroUiText.ZoteroWebKeyNotRemoved	Zotero དྲ་བའི API འབྲེལ་བ་བཅད་དོ། འོན་ཀྱང་མ་ལག་གི་གསང་ཡིག་མཛོད་ཀྱིས་ལྡེ་མིག་འབྱིན་པར་མ་བླངས་སོ། BookProof ལས་རིམ་གྱིས་དེ་སླར་མི་སྤྱོད་དོ། མཛོད་དེ་ནས་ཐོ་ཚན “{0}” ཕྱུང་ཞིག།
+ZoteroUiText.ZoteroWebDisconnected	Zotero དྲ་བའི API འབྲེལ་བ་བཅད་ཅིང་དེའི་ལྡེ་མིག་ཕྱུང་ངོ་། བཞག་པའི་ལུང་འདྲེན་མ་གྱུར་ཏོ།
+ZoteroUiText.ZoteroWebNoStoredKey	Zotero དྲ་བའི API ལྡེ་མིག་བཞག་པ་མེད་དོ། ལྡེ་མིག་ཅིག་གིས་སྦྲེལ་ཞིག།
+ZoteroUiText.ZoteroWebConnectFirst	ཐོག་མར Zotero དྲ་བའི API སྦྲེལ་ཞིག།
+ZoteroUiText.ZoteroWebDesktopOnly	Zotero དྲ་བའི API ནི་རྩིས་འཁོར་གྱི་ལས་རིམ་ཁོ་ནར་སྦྲེལ་ནུས་སོ།
+ZoteroUiText.ZoteroMetadataNoRecords	ལས་གཞི་ལ Zotero ལས་བཀླགས་པའི་ཁུངས་ཐོ་མེད་དོ།
+ZoteroUiText.ZoteroMetadataSummary	Zotero ནང་དུ་གྱུར་པ: {0}; མ་གྱུར་པ: {1}; ད་ནི་རང་གི་དཔེ་མཛོད་དུ་མེད་པ: {2}; མ་བཀླགས་པ: {3}། “གསར་བཅོས” ཀྱིས་གྱུར་པའི་ཁུངས་ཐོ་ཁོ་ན “བཟློག” གི་གོམ་པ་གཅིག་ཏུ་བརྗེ་ཞིང་གཞན་རྣམས་བཞག་པ་བཞིན་འཇོག་གོ།
+ZoteroUiText.ZoteroMetadataRecords	ལས་གཞིའི་ཁུངས་ཐོ
 ZoteroUiText.ZoteroMetadataUpdate	གསར་བཅོས
 ZoteroUiText.ZoteroMetadataUpdateCount	གསར་བཅོས: {0}
 ZoteroUiText.ZoteroMetadataChanged	Zotero ནང་དུ་གྱུར་པ: {0}
 ZoteroUiText.ZoteroMetadataUnchanged	མ་གྱུར་པ
-ZoteroUiText.ZoteroMetadataMissing	ད་ནི་རང་གི་ Zotero དཔེ་མཛོད་དུ་མེད་པ; བཞག་པའི་འགོད་ཐོ་གནས་པ
-ZoteroUiText.ZoteroMetadataUnavailable	རང་གི་དཔེ་མཛོད་ཀློག་མ་ནུས་པས་མ་བཀླགས་པ; བཞག་པའི་འགོད་ཐོ་གནས་པ
-ZoteroUiText.ZoteroMetadataUpdated	Zotero ནས་གསར་དུ་བཅོས་པའི་འགོད་ཐོ: {0}; ད་ནི་དེར་མེད་པ: {1}; མ་བཀླགས་པ: {2}། ཕྱི་མ་གཉིས་བཞག་པ་བཞིན་གནས་སོ། “གསར་བལྟ” ཡིས་ལུང་འདྲེན་ཡང་བསྐྱར་འགོད་དོ།
+ZoteroUiText.ZoteroMetadataMissing	ད་ནི་རང་གི Zotero དཔེ་མཛོད་དུ་མེད་པ; བཞག་པའི་ཁུངས་ཐོ་གནས་པ
+ZoteroUiText.ZoteroMetadataUnavailable	རང་གི་དཔེ་མཛོད་ཀློག་མ་ནུས་པས་མ་བཀླགས་པ; བཞག་པའི་ཁུངས་ཐོ་གནས་པ
+ZoteroUiText.ZoteroMetadataUpdated	Zotero ནས་གསར་དུ་བཅོས་པའི་ཁུངས་ཐོ: {0}; ད་ནི་དེར་མེད་པ: {1}; མ་བཀླགས་པ: {2}། ཕྱི་མ་གཉིས་བཞག་པ་བཞིན་གནས་སོ། “གསར་བལྟ” ཞེས་པས་ལུང་འདྲེན་ཡང་བསྐྱར་འགོད་དོ།
 ZoteroUiText.ZoteroFieldType	དབྱེ་བ
 ZoteroUiText.ZoteroFieldTitle	མཚན་བྱང
 ZoteroUiText.ZoteroFieldDate	ཚེས་གྲངས

@@ -68,7 +68,7 @@
 4868	Nukkur simāt binīti ṣabitti
 4869	Atīt išdi ina {0} ul ibašši.
 4870	Mullû zikrī, kimāti, ID, riksī u būšī ša XHTML
-4871	Kapāpa ana būš XML/CSS annî ina “Biblāt Santakki u Zīzi” šūlik.
+4871	Kapāṣa ana būš XML/CSS annî ina “Biblāt Santakki u Zīzi” šūlik.
 4872	Atû ina išdi ša inanna
 4873	Lāma lišāna tunakkaru liginni XHTML ša inanna tuqqin.
 4874	Lāma pitqa tunakkaru liginni išdi lā šalma tuqqin.
@@ -89,11 +89,11 @@
 4889	Ina maḫri XHTML ša gabarê ša uttakkaru ina Santakki ū Zīzi ṣabat.
 4890	Šakān lišān ṭuppi HTML ša inanna
 4891	Šakān lišān binīt XHTML ṣabitti
-4892	Kipipāt išdi uddašā; zamar šanîš epuš.
+4892	Kipṣāt išdi uddašā; zamar šanîš epuš.
 4893	Gabarû annû ṭuppi nabnīti ul īšu.
-4894	Išdu annû mišiḫta šalimta ša šumī mādūti ana kapāpi ul īšu.
+4894	Išdu annû mišiḫta šalimta ša šumī mādūti ana kapāṣi ul īšu.
 4895	Išdu annû ana šasêma. Ana barêšu Atâ šūlik; šupêlu XHTML ša gabarê ša uttakkaru iḫaššeḫ.
-4896	Šupêl kipipti išdi ša inanna
+4896	Šupêl kipišti išdi ša inanna
 4897	Nasāḫ binīti ina šumi ša išda lamât
 4898	Ina maḫri Santakka ū Zīza ina būš šiṭri ša iškāri šūlik.
 4899	Lawê ṣibit išdi ina kunukki ina šumi
@@ -127,7 +127,7 @@
 4927	Giṭṭu ḫepi: arāk {0} itti ša pisannu iqabbû ul mitḫar.
 4928	Nabnītu zikir kimti šalma ēda iḫaššeḫ.
 4929	Nabnītu šanītu ša zikra īšû kimta annīta ina maḫri īšu.
-4930	Šiṭru rabû
+4930	Šiṭir libbi
 4931	{0} ina {1} ul iššakkan: qabû ina {2} ({3}) qerba ṣabta ireddi. Parṣa šuāti tuqqin ū šīma šanâ usuq.
 4932	Bunnannû ša ina šumi EPUB gabarê ša uttakkaru iḫaššeḫū.
 4933	Šīmu ša tēršu ana {0} ina {1} ina parṣī CSS edûti ul innammar. Mimma ul uttakkir.
@@ -177,7 +177,7 @@
 4977	Kiṣir mitḫāriš alāki: PDF + Gabarû
 4978	Edlu — arki alāki ireddi
 4979	Ina qāti — šutēšuru ina qibīti
-4980	PDF: šutēšur pānī iḫaššeḫ
+4980	PDF: tarāṣ pānī iḫaššeḫ
 4981	PDF: šimat pāni ina išdi jānu
 4982	Labīru: tarkulli šiṭri ū pāni ēdu jānu
 4983	Gabarû: tarkulli šiṭri ū pāni ēdu jānu
@@ -191,13 +191,13 @@
 4991	Mitḫāriš alāku
 4992	Mitḫāriš alāku ul išlim: {0}
 4993	Dappu ša inanna ina kīdi kiṣir mitḫāriš alāki ša innammaru izzaz.
-4994	Šakān tuqqunti šikin miḫṣāti barīti
+4994	Šakān tuqqunti šikin šiṭri barīti
 4995	Šiṭir ASCII
 4996	Ḫalāqu: šiṭir ASCII šimāti ū miḫṣāti inaddi ša ištu libbišu ul uštallamā.
 4997	Kīma šaṭru ezib: amatu miḫṣāti balu šiṭir ASCII īšu.
 4998	Šutēšur Unicode ana šikni kajjāni
 4999	{0} · {1} ana {2}
-5000	Paṭār miḫṣāti raksāti
+5000	Paṭār miḫṣāti ṣamdāti
 5001	Puḫḫur šumī ša OCR minde izūzu
 5002	Ana šūrub miḫiṣti annīti qan ṭuppi ištēn ina šiṭri rabî ša XHTML šukun.
 5003	Šimāt parāsi pašṭātu
@@ -259,9 +259,9 @@
 5059	Niār ṭuppi namru
 5060	Amāru raksu · ana nukkuri
 5061	Būšu ša itti BookProof ḫaliq: {0}
-5062	Tasniqti PDF/ṣalmi/zīmi ša nēpeši ul išlim.
-5063	Tasniqti kullum SVG ša nēpeši ul išlim.
-5064	Tasniqti šikin šiṭri ša nēpeši ul išlim.
+5062	Burri PDF/ṣalmi/zīmi ša nēpeši ul išlim.
+5063	Burri kullum SVG ša nēpeši ul išlim.
+5064	Burri šikin šiṭri ša nēpeši ul išlim.
 5065	PDF jānu
 5066	Mutaqqin EPUB
 5067	Petê ṭuppi nabnīti
@@ -287,14 +287,14 @@
 5087	EPUB GABARÊ
 5088	Naṣāru kīma
 5089	Naṣār šipri, arkišu edēlu
-5090	Lāma šutebrî šipru ša inanna linnaṣir? Naṣāru kal liginnī išdi ukâl. Nadû kal liginnī išdi lā šaknūti ina giṭṭī petûti u edlūti inaddi. Ezēbu šipra petâ inaṣṣar.
-5091	Lāma šupêl PDF šipru ša inanna linnaṣir? Šupêlu balu naṣāri kal liginnī iškāri inaṣṣar, u šutēšur u tasniqti PDF ana ṣalam pānī ešši ana rēši utâr.
+5090	Lāma šutebrî šipru ša inanna linnaṣir? Naṣāru kal liginnī išdi ukâl. Nadû kal liginnī išdi lā šaknūti ina giṭṭī petûti u edlūti inaddi. Ezēbu mūšaba inaṣṣar.
+5091	Lāma šupêl PDF šipru ša inanna linnaṣir? Šupêlu balu naṣāri kal liginnī iškāri inaṣṣar, u tarāṣa u burra PDF ana ṣalam pānī ešši ana rēši utâr.
 5092	Zâz iškāri ana pānīšu kankūti ina šimāt pānīšu; iškāru balu šimāti kerku ištēn irīaḫ
-5093	Kullum qan mindati
-5094	 · kapāpu u miḫrū ul ibaššû
+5093	Kullum qan middati
+5094	 · kapāṣu u miḫrū ul ibaššû
 5095	Šiddū išdi šutamḫurū
 5096	 · miṣru: mišḫātu {0}
-5097	Kipipāt išdi uddušā · šiṭir iškāri u alkakāt liginni ul ittakrū{0}
+5097	Kipṣāt išdi uddušā · šiṭir iškāri u alkakāt liginni ul ittakrū{0}
 5098	{0} · {1} · Išdu {2}:{3}
-5099	\nMiṣir kipipāti u miḫrī kunukkī ū qarnī manûti: {0}.
-5100	 · miṣir kipipāti u namrāti kašid
+5099	\nMiṣir kipṣāti u miḫrī kunukkī ū qarnī manûti: {0}.
+5100	 · miṣir kipṣāti u namrāti kašid

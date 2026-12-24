@@ -4,11 +4,11 @@
 4504	lo drani cipra srera cu fanta lo nu barbei .i ko kargau lo drani cipra tezu'e lo nu pajni lo se pilno gafcku
 4505	pu fliba lo drani cipra .i ko gasnu lo drani cipra ba lo nu cikre lo javni selcmi .a lo krasi .i {0}
 4506	jvinu
-4507	ko denpa lo nu mulno fa lo nu ciska lo cabna datnyvei
-4508	ko denpa lo nu mulno fa lo nu barbei la'o gy. EPUB .gy.
-4509	ko denpa lo nu mulno fa lo nu rejgau lo selgu'a
-4510	ko denpa lo nu mulno fa lo nu barbei lo ve skicu
-4511	ko denpa lo nu mulno fa lo nu barbei lo tarmi ckusro
+4507	ko denpa lo nu lo nu ciska lo cabna datnyvei cu mulno
+4508	ko denpa lo nu lo nu barbei la'o gy. EPUB .gy. cu mulno
+4509	ko denpa lo nu lo nu rejgau lo selgu'a cu mulno
+4510	ko denpa lo nu lo nu barbei lo ve skicu cu mulno
+4511	ko denpa lo nu lo nu barbei lo tarmi ckusro cu mulno
 4512	lo vi se farvi cu claxu lo vi gunka stuzi
 4513	lo selgu'a pu cenba ca lo nu lo preti canko cu kalri .i ko krefu gasnu
 4514	zmiku tanbo morna
@@ -62,7 +62,7 @@
 4562	pu ningau lo do gunka stuzi .i {0}
 4563	ca mulgau lo nu ciska lo datnyvei pu lo nu ga'orgau…
 4564	ca ciska lo datnyvei .i lo cnino nu gafygau cu na'e se rejgau
-4565	ko denpa lo nu mulno fa lo nu lo selci'a cu cenba
+4565	ko denpa lo nu lo nu lo selci'a cu cenba cu mulno
 4566	ningau lo stura liste
 4567	pu vimcu la'o gy. {0} .gy. lo selgu'a .i ko rejgau tezu'e lo nu ralte lo nuncne
 4568	lo kracku .e lo nu maptygau lo papri pe ri ba cliva lo selgu'a .i lo nu karbi .e lo nu jdice pe ri ba na ca'o se pilno .i lo gafcku .e lo kracku datnyvei na cenba
@@ -264,7 +264,7 @@
 4764	basygau ne'i lo cabna krasi…
 4765	plogau ja tolplogau lo cabna bliku
 4766	vimcu lo sruri linji nenri tcitypau
-4767	jmina lo sruri tcita lo se cuxna…
+4767	jmina lo sruri tcita…
 4768	 · gerna srera ne'i lo {0} moi linji
 4769	fukse'a
 4770	mapti lo se fukse'a stuzi
@@ -276,7 +276,7 @@
 4776	cmegau fi lo tcitypau
 4777	ko cmegau fi lo tcitypau poi vasru lo se cuxna krasi .i lo linji nenri tcita ka'e binxo lo drata linji nenri tcita .i lo jufpoi tcita .e lo pagbu cmene tcita ka'e binxo lo drata be ri .i lo steci cmene .e ro tcita selkai cu se ralte .i lo nu la'o gy. CSS .gy. mapti .e lo smuni cu ka'e cenba
 4778	cmegau fi lo krasi tcitypau
-4779	jmina lo sruri tcita lo se cuxna
+4779	jmina lo sruri tcita
 4780	ko jmina lo sruri tcita lo mulno linji nenri se vasru pe la'o gy. XHTML .gy. .i lo lerpoi .e lo zasti tcita cu se ralte .i lo cnino smuni tcita cu ka'e galfi lo tarmi
 4781	jmina lo sruri tcita lo se cuxna krasi
 4782	XHTML tcita

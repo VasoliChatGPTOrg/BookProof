@@ -1,8 +1,8 @@
 3601	ina išdi annî miḫru ul ibašši
 3602	{0} · {1} · {2}: {3}
 3603	Mitḫurtu
-3604	Kīn kīma ašar nisḫi ša sidri ṣabti u ašar nisḫi ša gišḫurri šanî ša iškāri ištēn šiṭra inambû; išda ša tabrû šuṭur. Ašar nisḫi ša gišḫur iškāri šanî kīma tuʾāmi iššaṭṭar u aḫê innaddi.
-3605	Gišḫurru maḫru
+3604	Kīn kīma ašar nisḫi ša sidri ṣabti u ašar nisḫi ša sidir ḫissāti šanî ša iškāri ištēn šiṭra inambû; išda ša tabrû šuṭur. Ašar nisḫi ša sidir ḫissāt iškāri šanî kīma tuʾāmi iššaṭṭar u aḫê innaddi.
+3605	Sidir ḫissāti maḫru
 3606	Ašar nisḫi maḫru
 3607	Šībūtu (minût miḫrī, mūṣû, pānu)
 3608	Kunnu mitḫurti
@@ -61,9 +61,9 @@
 3661	Šumū nasḫūtu eli {0} ištēniš ul uktallamū.
 3662	Šumū ša ṭēm išdī eli {0} ištēniš ul uktallamū.
 3663	{0} ina “{1}” ina pān PDF {2} ruddu.
-3664	Ina šimāt iškāri šūrubū: ruddû {0}, ina maḫri ṣabtū {1}, itti ašrī ša ibaššû mitḫarū {2}, ittišunu nakrū {3}, lā šaknū {4}, nībū ša gišḫurri lā šunu {5}.
+3664	Ina šimāt iškāri šūrubū: ruddû {0}, ina maḫri ṣabtū {1}, itti ašrī ša ibaššû mitḫarū {2}, ittišunu nakrū {3}, lā šaknū {4}, nībū ša sidir ḫissāti lā šunu {5}.
 3665	Mišḫātu ša balu qītišina ruddâ, aššu qīssina ina tarkulli ul iṣṣabit: {0}.
-3666	Šimāt ašrī ša gišḫurrī šanûti inambâ: {0} ({1}).
+3666	Šimāt ašrī ša sidrī ḫissāti šanûti inambâ: {0} ({1}).
 3667	Šiṭru annû ul šūrub.
 3668	Qan ṭuppi ina šiṭir ṭuppi ša sidir šasê šukun, ul ina libbi kunukki.
 3669	Ina ṭuppi annî arki qan ṭuppi šiṭru ul ibašši.
@@ -81,12 +81,12 @@
 3681	Nībū annûtu inanna ina ašri ištēn ul izzazzū, ū mitḫurtu ina maḫri šaṭrat.
 3682	Nībū kilallān ina šiṭri ina ašri ištēn izzazzū.
 3683	mitḫartu ina ṣalam pāni šaṭrat
-3684	OCR pānī balu tibik šiṭri išsi: {0}; ša ul iššassû: {1}.
-3685	Tesseract OCR ul šakin; pānū balu tibik šiṭri ul iššassû.
-3686	Lišānāt OCR ana pānī balu tibik šiṭri (miḫṣāt Tesseract, kīma deu+lat)
+3684	OCR pānī balu siḫip šiṭri išsi: {0}; ša ul iššassû: {1}.
+3685	Tesseract OCR ul šakin; pānū balu siḫip šiṭri ul iššassû.
+3686	Lišānāt OCR ana pānī balu siḫip šiṭri (miḫṣāt Tesseract, kīma deu+lat)
 3687	“{0}” minût miḫṣāt lišānāti ša Tesseract kīma deu+lat ul šī; mimma ul īrub.
 3688	Tesseract ana lišānāt OCR annâti ṭēma lamda ul īšu: {0}. Ṭēma šūrib, ū lišānāt OCR nukkir ū pušuṭ; mimma ul īrub.
-3689	Lišānāt OCR ul nadnā; pānū balu tibik šiṭri ul iššassû.
+3689	Lišānāt OCR ul nadnā; pānū balu siḫip šiṭri ul iššassû.
 3690	Ruddû ašar qan ṭuppi
 3691	Abāl šimāt gabarê
 3692	Abāl šimāt labīri
@@ -100,30 +100,30 @@
 3700	Lāma tarkulli nisḫi tunakkaru nukkurāt ṭuppišu šukun ū idi.
 3701	Girginak nisḫī ittakir. Tūrma pitēšuma šanîš epuš.
 3702	Girginak nisḫī šaṭārī ū tarkullī lā šalmūti ū lā edûti ukâl.
-3703	Ṭēm ašrī iškārī, išdī, gišḫurrī, nībī ū ašrāti lā šalmūti ū lā edûti ukâl.
+3703	Ṭēm ašrī iškārī, išdī, sidrī ḫissāti, nībī ū ašrāti lā šalmūti ū lā edûti ukâl.
 3704	Ṭēm ašrī ša šipri ina {0} ul šalim.
 3705	Šiṭir ašar išdi itti gabarê inanna ul mitḫar. Tūrma ṣabassu.
 3706	Lāma tarkulli ašar išdi tunakkaru nukkurāt ṭuppišu šukun ū idi.
 3707	Šībī nakrūti šutamḫir, ištu ištēn adi {0}.
 3708	Mitḫurtu annītu ina maḫri šaṭrat.
-3709	Mitḫurtu mūṣî ša iškāri ištēn irakkas. Ašar nisḫi ša gišḫurri ša iškārimma šuāti usuq.
-3710	Mitḫurtu ašrī nisḫi ša gišḫurrī šinā nakrūti irakkas. Nībū ša gišḫurri ištēn, šumma mitḫarū, ina maḫri šiṭra ištēn inambû.
+3709	Mitḫurtu mūṣî ša iškāri ištēn irakkas. Ašar nisḫi ša sidir ḫissāti ša iškārimma šuāti usuq.
+3710	Mitḫurtu ašrī nisḫi ša sidrī ḫissāti šinā nakrūti irakkas. Nībū ša sidir ḫissāti ištēn, šumma mitḫarū, ina maḫri šiṭra ištēn inambû.
 3711	Giṭṭi BibTeX (.bib), RIS (.ris) ū CSL JSON (.json) usuq.
 3712	Minût išdī ṭēma lā šalma ukâl, ū ina UTF-8 ul šaṭrat.
-3713	Nību ina gišḫur ašrī annî ul iššaṭṭar.
+3713	Nību ina sidir ḫissāti annî ul iššaṭṭar.
 3714	Ṭuppu ṣabtu liginna uḫḫura īšu. Lāma nisḫa teleqqû šukunšu ū idišu, ašar nisḫi šiṭra ša innassaḫu lukallim.
-3715	Gišḫurru ul iššakkan: zikiršu šiṭru pašṭu lū šū u rēš zikrišu nībīšu ana šasê lizziz.
-3716	Gišḫur ašrī ul ibašši. Ašrāt išdi tūrma pitēma šanîš epuš.
-3717	Gišḫur ašrī ina šipri annî ul ibašši.
+3715	Sidir ḫissāti ul iššakkan: zikiršu šiṭru pašṭu lū šū u rēš zikrišu nībīšu ana šasê lizziz.
+3716	Sidir ḫissāti ul ibašši. Ašrāt išdi tūrma pitēma šanîš epuš.
+3717	Sidir ḫissāti ina šipri annî ul ibašši.
 3718	Ṭēm ašrī ittakir. Tūrma pitēšuma šanîš epuš.
 3719	Šiṭir nisḫi ina libbi ištēn sadīri ṣabat; kunukka lā tanakkis.
 3720	Šiṭra ša tanassaḫu ina ṭuppi gabarê ša sidir šasê ṣabat; kunukka lā tanakkis.
 3721	Ṭēm ašrī ša šipri ina pî {0} šaṭir; BookProof annû pâ {1} išassi. Šipra ina BookProof eššimma piti.
-3722	Tuʾāmu šiṭrī ša iškārī šinā nakrūti irakkas. Ana gišḫurrī šinā ša iškāri ištēn mitḫurta kīn.
+3722	Tuʾāmu šiṭrī ša iškārī šinā nakrūti irakkas. Ana sidrī ḫissāti šinā ša iškāri ištēn mitḫurta kīn.
 3723	Illat barê magirtu ittakrat. Miṣirša ša inanna tūrma amur.
 3724	Ana illat barê annīti giṭṭi išdi usuq.
 3725	Lāma nukkurta tabarrû Labīra u Gabarâ piti.
-3726	Šipru petû ittakir inūma nukkurtu tuttaqqanu. Šipirka ša inanna naṣir; tūrma šutamḫir.
+3726	Mūšabu ittakir inūma nukkurtu tuttaqqanu. Šipirka ša inanna naṣir; tūrma šutamḫir.
 3727	Nukkurtu annītu miṣrī ṭuppī XHTML ittiq. Ṭuppī šunūti aḫê nukkir.
 3728	Nukkurtu annītu baṭlat; tūrma šutamḫir.
 3729	Nukkurtu annītu pirkī banûti ša birīt libnātima ilappat. Šiṭra ša limītiša nukkir.
@@ -182,7 +182,7 @@
 3782	Ana barê uḫḫur
 3783	Nasḫu
 3784	Bari
-3785	Etiq
+3785	Etqet
 3786	Šikin nukkurti
 3787	Nukkurtu amirtu
 3788	Milku — barâ iḫaššeḫ
@@ -219,7 +219,7 @@
 3819	Giṭṭu maḫrû
 3820	− 
 3821	{0} ana šiṭir labīri šullum; ul nakrū
-3822	Šullum
+3822	Šullumat
 3823	Kiṣrū ša innammarū: {0}; purussû eššūtu: {1}; ina maḫri barû: {2}; giṭṭū: {3}; kiṣrū lā manûtu: {4}.
 3824	Liginnū išdi uḫḫurūtu ša ul immannû: {0}. Turru ḫarrān alkakāti ša liginni u Gabarê illak.
 3825	{0} · kiṣrū ša innammarū: {1} · purussû eššūtu: {2}
@@ -236,7 +236,7 @@
 3836	Bari: {0} ina {1}
 3837	Buʾʾû nukkurāti…
 3838	Itti aḫāmeš
-3839	Etiq
+3839	Etqet
 3840	Nukkurtu {0} ina {1} · giṭṭu {2} ina {3}
 3841	Išdī kunnūti ša XHTML u CSS šuma ana šumi uštamaḫḫar, aḫê ina šutamḫur šiṭri. Giṭṭū ina ḫarrāni innammarū, u ṭuppū ša zikiršunu nakru sidir šasê illakū. Mīn šumī ša aḫi ana aḫišu.
 3842	{0} · nukkurātu: {1}
@@ -253,7 +253,7 @@
 3853	Šutamḫuru ittakir. Lāma tallaku šiknī nukkurāti tūrma piti.
 3854	Qereb šutamḫuri: {0} · išdū kunnūtu
 3855	Nisiq šutamḫuri
-3856	Qereb šutamḫuri: {0}. Lā manê ašrī rīqūti: {1}. Lā manê riksī amati katmūti: {2}. Šiṭru katmu: {3}. Išdū kunnūtu; liginnū uḫḫurūtu ul uštamaḫḫarū. HTML ša inanna / EPUB kalûšu tāmarti ṭuppima ireddi.
+3856	Qereb šutamḫuri: {0}. Muššur ašrī rīqūti: {1}. Muššur riksī amati katmūti: {2}. Šiṭru katmu: {3}. Išdū kunnūtu; liginnū uḫḫurūtu ul uštamaḫḫarū. HTML ša inanna / EPUB kalûšu tāmarti ṭuppima ireddi.
 3857	Nisiq šutamḫuri uddušū · išdū kunnūtu · liginnū naṣrū
 3858	 · Ša ramāni
 3859	Nukkurāt šiṭri inanna {0} uštamaḫḫarā; išdū kunnūtu u liginnū naṣrū.
@@ -262,9 +262,9 @@
 3862	Lā manû
 3863	Taḫsisāt šapli/qīti
 3864	Puḫḫur nukkurāti ina giṭṭi
-3865	Lā manê riksī katmūti
-3866	Riksī amati katmūti U+00AD ina šutamḫur šiṭri lā tamannu. Riksū amati kajjānūtu immannû. Riksū katmūtu ša išdi naṣrū.
-3867	Lā manê ašrī rīqūti
+3865	Muššur riksī katmūti
+3866	Riksī amati katmūti U+00AD ina šutamḫur šiṭri muššir. Riksū amati kajjānūtu immannû. Riksū katmūtu ša išdi naṣrū.
+3867	Muššur ašrī rīqūti
 3868	Šiṭir ṭēmi balu ašrī rīqūti šutamḫir. Miṣrī amāti, miḫṣātu rabâtu u ṣeḫrātu, šimāt parāsi u mīnū immannû. Šiṭir iškāri u ašrū rīqūtu ša uṣṣû ul uttakkarū.
 3869	Šūrub šiṭri katmi
 3870	Šiṭra ša ina parṣī edûti ša CSS u HTML katmu šūrib. Script u išid nabnīti ul immannû; būšū matīma ul uššallakū u ul ubbalū.
@@ -286,8 +286,8 @@
 3886	Qereb šutamḫuri: {0}. Sidru ša inanna nukkurāti ukallam: {1}. Illatu annītu nukkurāti ša nappât sidri ikattamā kīma šâtina ukâl.
 3887	Gabarû naṣir; purussê barê šaṭir.
 3888	Nukkurti Gabarê annītu ina maḫri bariat.
-3889	Ina qāti ana pān PDF {0} sanqat · {1:yyyy-MM-dd HH:mm} UTC
-3890	Tasniqti PDF maḫrītu ana nukkurti annīti u limītiša baṭlat. Ṣalam pāni birima tūrma siniq.
+3889	Ina qāti ana pān PDF {0} burrat · {1:yyyy-MM-dd HH:mm} UTC
+3890	Burru PDF maḫrû ana nukkurti annīti u limītiša baṭil. Ṣalam pāni birima tūrma bīr.
 3891	{0}: {1}
 3892	Šutamḫuru kunnu · ašar liginnī gabarê ul atu
 3893	Nukkurtu {0} · {1} · Kunnat

@@ -88,3 +88,18 @@ Further words of blocks 01 to 03:
 - ⲱϥⲧ Pin: to nail, stative ⲟϥⲧ. ⲡⲱⲣϫ ⲉⲃⲟⲗ Undock, float; ⲕⲧⲟ ⲉϩⲟⲩⲛ Redock. ⲣⲉϥϥⲱⲧⲉ Eraser: wiper. ⲕⲱⲗϫ Folding of code: to bend.
 - ⲥϩⲁⲓ ⲙⲛ ⲣⲁⲧϥ, ⲥϩⲁⲓ ⲁϫⲛ ⲣⲁⲧϥ Serif, sans-serif: letters with and without a foot. ⲟⲩⲱϣⲥ ⲛⲟⲩⲱⲧ Monospace: one width.
 - ⲉⲅⲅⲣⲁⲫⲟⲛ ⲛϫⲓⲙⲟⲉⲓⲧ Navigation document: the one that guides. ϩⲱⲃⲥ ⲛⲥⲙⲏ Media overlay: covering of voice.
+- ⲉⲧⲧⲁϫⲣⲏⲩ Committed: made firm, stative of ⲧⲁϫⲣⲟ (blocks 16-18).
+- ϭⲱⲗ, ⲡⲱⲣϣ ⲉⲃⲟⲗ Fold or collapse, unfold or expand: to roll up, to spread out.
+- ⲁⲅⲕⲩⲗⲏ Bracket: Greek for a loop or bend, as in modern Greek.
+- ⲧⲃⲃⲟ Clean up (HTML): to purify.
+- ⲙⲟⲟⲛⲉ, ⲛⲉⲉⲃⲉ, ⲱϥⲧ Dock, float, pin: to bring to land, to swim, to nail.
+- ⲉⲥⲙⲏⲣ Locked (synchronization): bound.
+- ⲉⲙⲫⲁⲥⲓⲥ, ⲛⲟⲏⲙⲁ Emphasis, semantics: Greek words of rhetoric and thought, widened.
+- ϭⲓⲛϯⲥⲙⲟⲧ ⲉⲧⲥⲟⲩⲧⲱⲛ Direct formatting: straight giving of form.
+- ϯϣⲓ Calibration: to give the measure.
+- ϩⲩⲡⲟⲇⲓⲅⲙⲁ Demo: example.
+- ⲁⲥⲡⲉ ⲙⲡⲉⲡⲣⲟⲅⲣⲁⲙⲙⲁ Interface language: language of the program.
+- ⲙⲏⲭⲁⲛⲏ Device: Greek for a contrivance; ⲣⲉϥⲱⲡ Computer: that which reckons.
+- ⲙⲁ ⲛϩⲁⲣⲉϩ ⲛⲛϣⲟϣⲧ Credential storage: place of keeping the keys.
+- ϣⲛⲏ Internet, web: net. ⲡⲩⲗⲏ Port: gate.
+- ⲙⲣⲣⲉ ⲛⲕⲧⲟ Backlink: bond of returning.

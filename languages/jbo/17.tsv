@@ -15,7 +15,7 @@
 4815	lo se cuxna jufpoi cu claxu lo satci krasi stuzi
 4816	lo se cuxna pu na cenba
 4817	ka'e se gafygau zaslerpoi
-4818	lo krasi cu se tcidu po'o .i ko cuxna gi'e fukygau fi lo lerpoi .i lo cukta na ka'e se gafygau ti
+4818	lo krasi cu se tcidu po'o .i ko cuxna gi'e fukygau fi lo lerpoi .i lo cukta na ka'e se gafygau ti 
 4819	{0} krasi mifra · {1} · {2}
 4820	{0} · {1} · {2} moi krasi linji · nu muvdu ne'i lo morna
 4821	se pilno krasi
@@ -37,11 +37,11 @@
 4837	ca facki lo stuzi be lo vi krasi sitna…
 4838	lo krasi .a lo ci'astu pu cenba .i ko krefu troci lo nu klama lo linji fi'o pilno lo cabna gafygau canko
 4839	{0} · {1} · krasi {2}:{3}
-4840	lo nu liste lo bartu lerfu pe la'o gy. CSS .gy. pu tolcfa lo jimte be lo ni pagbu .i ko pilno lo satci krasi judri
+4840	lo nu liste lo bartu lerfu pe la'o gy. CSS .gy. pu klama lo jimte be lo ni pagbu .i ko pilno lo satci krasi judri
 4841	ko punji lo ci'astu lo mapti bartu lerfu pe la'o gy. CSS .gy.
 4842	mapti bartu lerfu pe la'o gy. CSS .gy.
 4843	lo krasi .a lo ci'astu pu cenba .i pu na klama lo mapti krasi
-4844	lo tcita cu fanmo sezgau · no sepli fanmo tcita
+4844	lo tcita cu sevzi ganlo · no sepli fanmo tcita
 4845	mapti tcita pe la'o gy. XML .gy. · {0}
 4846	lo krasi .a lo ci'astu pu cenba .i pu na klama lo sitna
 4847	{0} · {1} · datni pe lo datnyvei poi se tcidu po'o
@@ -137,7 +137,7 @@
 4937	ko cikre lo zaslerpoi pe la'o gy. XHTML .gy. pu lo nu pilno lo jufpoi tarmi
 4938	pagbu cmene {0}
 4939	lo gafcku pu cenba ca lo nu nerbei lo pixra .i lo cabna cukta .e lo zaslerpoi be do pu se ralte
-4940	lo se cmene tarmi cu ka'e galfi lo gafcku pe la'o gy. EPUB .gy. ku po'o
+4940	lo se cmene tarmi cu ka'e galfi lo gafcku pe la'o gy. EPUB .gy. po'o
 4941	la'o gy. {0} .gy. cu nitcu la'o gy. head .gy. noi tcitypau pe la'o gy. XHTML .gy. ku'o lo samjo'e be lo tarmi liste
 4942	pu cliva lo nu galfi poi na ka'e ralte lo se kanji se viska tarmi
 4943	jongau lo lamji dunli se zbasu tcitypau po'u la'o gy. span .gy.
@@ -297,4 +297,4 @@
 5097	pu ningau lo nu plogau lo krasi · lo cukta lerpoi .e lo zaslerpoi citri pu na cenba{0}
 5098	{0} · {1} · krasi {2}:{3}
 5099	\nsu'e {0} ka'e se plogau pagbu .e lo remei be lo tcita ja bartu lerfu cu se liste
-5100	 · pu tolcfa lo jimte be lo ni pagbu
+5100	 · pu klama lo jimte be lo ni pagbu

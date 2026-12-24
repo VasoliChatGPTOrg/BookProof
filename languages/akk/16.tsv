@@ -17,7 +17,7 @@
 4517	Dappi ḫāṭi iškāri
 4518	Minût rēšī ša iškāri ištu liginnī inanna uddušat
 4519	Dappi nukkurāti
-4520	Kapāp ū petê nēbeḫi
+4520	Kapāṣ ū petê nēbeḫi
 4521	Alāk šutamḫuri
 4522	Dappi tuqqunti
 4523	Nadê liginni ša inanna
@@ -65,7 +65,7 @@
 4565	Nukkur ṭuppi quʾʾi adi iqattû.
 4566	Šanîš barê minût rēšī
 4567	{0} ištu šipri nasiḫ; ana naṣār nukkurti šipra uṣur.
-4568	Labīru itti šutēšur pānīšu ištu šipri uṣṣi, u šutamḫuru u purussûšu barûtu ibaṭṭilū. Gabarû u giṭṭi labīri ina kippati ul uttakkarū.
+4568	Labīru itti tarāṣ pānīšu ištu šipri uṣṣi, u šutamḫuru u purussûšu barûtu ibaṭṭilū. Gabarû u giṭṭi labīri ina kippati ul uttakkarū.
 4569	Gabarû itti alkakāt nukkurīšu ištu šipri uṣṣi, u šutamḫuru u purussûšu barûtu ibaṭṭilū. Labīru u giṭṭi EPUB ina kippati ul uttakkarū; ana naṣār nukkurāti ina maḫri šūṣi ū uṣur.
 4570	Liginnū gabarê lā šaknūtu ša innaddû: {0}.
 4571	Lāma šupêl iškāri šaṭār giṭṭi quʾʾi.
@@ -87,12 +87,12 @@
 4587	{0} nukkur liginni {1} · alkakātu ištētma ana Santakki/Uṣurti · iškāru kunnu ul ittakir
 4588	Ušanni
 4589	Utīr
-4590	Kapāp nēbeḫi
+4590	Kapāṣ nēbeḫi
 4591	{0} ({1})
 4592	Petê nēbeḫi
 4593	{0} ul iqti: {1}
-4594	Ḫiṭītu lā qabītu {0} ikla. Ṭuppi ṭēm ḫiṭīti ina {1} naṣir.
-4595	Ḫiṭītu lā qabītu {0} ikla. Ṭuppi ṭēm ḫiṭīti ul innaṣir.
+4594	Ḫiṭītu lā qabītu {0} ikla. Ṭuppi sakikkî ina {1} naṣir.
+4595	Ḫiṭītu lā qabītu {0} ikla. Ṭuppi sakikkî ul innaṣir.
 4596	Šikittu ana rēši
 4597	Paqād šiknāti…
 4598	Paqād ašrī šipri…
@@ -121,7 +121,7 @@
 4621	Buʾʾû ina zikri ša ramāni ū ina zikri Anglî
 4622	Nēpešu ({0})
 4623	{0} · BookProof ina {1} ukallam, ul ina šiṭri ša ramānišu
-4624	{0} · nēpešu annû zīma ana ṭupšarrūti annīti ul īšu
+4624	{0} · unūtu annītu zīma ana ṭupšarrūti annīti ul īšu
 4625	Lišānu ša zikra annâ īšû ul ibašši.
 4626	Nukkurtu zamar iššakkan. Iškāru, lišānšu u liginnūka kīma ibaššû izzazzū.
 4627	Riksu “{0}” būša ū ašra ša ina iškāri lā ibaššû inambi.
@@ -240,14 +240,14 @@
 4740	Šakān amāri kīma liginni
 4741	Paraṣ išdi ša itti BookProof ḫaliq: {0}
 4742	Ana ṣabāt šum išdi luput. Eliš/Šapliš, Page Up/Page Down, Home u End ina šumī illakā. Uṣurtu annītu uṣurti pānī kankūti ū PDF ul šī.
-4743	Kapāp kipipāt išdi
+4743	Kapāṣ kipṣāt išdi
 4744	Muššul išdi ṣabti
-4745	Petê kipipāt išdi
-4746	Kapāpu
+4745	Petê kipṣāt išdi
+4746	Kapāṣu
 4747	Alāk ana kunuk XML maḫri
 4748	 · ana šasêma
 4749	Ṣabāt išid būši
-4750	Kapāpu u miḫrū išdi ul ibaššû: {0}
+4750	Kapāṣu u miḫrū išdi ul ibaššû: {0}
 4751	Simātu…
 4752	Amār ullul HTML…
 4753	Mullû XHTML…
@@ -262,7 +262,7 @@
 4762	{0} · {1} · tāmarti išdi · šumū: {2} · šum qan ṭuppi: {3}
 4763	Nukkur zikir binīti ša lamât…
 4764	Šupêlu ina išdi ša inanna…
-4765	Šupêl kipipti ša inanna
+4765	Šupêl kipišti ša inanna
 4766	Nasāḫ binīti ina šumi ša lamât
 4767	Lawê ṣibti…
 4768	 · ḫiṭīt parṣi ina šumi {0}
@@ -289,7 +289,7 @@
 4789	Šupêl kalāma tēlīta gamirta iḫaššeḫ, balu naksāti, balu būšī etqūti u balu miḫrī ša giṭṭī ittiqū ū ašra lā īšû. Buʾʾâ ṣuḫḫirma šanîš epuš.
 4790	Miḫrū šupêlū: {0} · giṭṭū liginnī gabarê: {1} · Turri šupêli illata ušallam
 4791	Illat šupêli turrat · liginnū šanûtu naṣrū
-4792	Lāma šupêli Atâ ina šipri petî šūlik.
+4792	Lāma šupêli Atâ ina mūšabi ša inanna šūlik.
 4793	Nukkurāt ullulī ina liginni ša inanna šaknā: {0} · {1} nukkurta annīta utâr
 4794	Milkū XHTML qerbûtu uptaḫḫarū…
 4795	Ṭuppi HTML ša inanna

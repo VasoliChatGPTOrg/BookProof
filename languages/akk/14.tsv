@@ -45,8 +45,8 @@
 3945	Šullum šiṭir labīri ana nukkurti ṣabitti
 3946	Ina maḫri nukkurta ša innammaru ṣabat.
 3947	Šupêl puḫḫur nukkurāti ina giṭṭi
-3948	Šupêl lā manê riksī amati katmūti ina šutamḫuri
-3949	Šupêl lā manê ašrī rīqūti ina šutamḫuri
+3948	Šupêl muššur riksī amati katmūti ina šutamḫuri
+3949	Šupêl muššur ašrī rīqūti ina šutamḫuri
 3950	Šupêl šūrub šiṭri katmi ina šutamḫuri
 3951	Šupêl manzāz barê
 3952	Šutamḫur išdī XHTML u CSS
@@ -65,13 +65,13 @@
 3965	Nukkurātu ṣabtātu
 3966	Barê nukkurāti ṣabtāti
 3967	Ṭuppi ṭēm barê
-3968	Nukkurtu {0} etqat; lā barītu šī u iškārū ul ittakrū.
+3968	Nukkurtu {0} etqet; lā barītu šī u iškārū ul ittakrū.
 3969	Nukkurtu ṣabittu purussâ ša innassaḫu ul īšu.
 3970	Nukkurtu {0} tūrma lā parsat; iškārū kal nukkurātišunu ukallū.
 3971	Ina minût Nukkurāti nukkurta ištēn ū mādāti ṣabat; Ctrl ū Shift ana ṣibti uraddi.
 3972	Iškārī kilallān piti u šutamḫura quʾʾi adi iqattû; arkišu ṭuppi ṭēm barê šūṣi.
-3973	Šikin miḫṣāti ištēn
-3974	Ana šikin miḫṣāti ištēn ina dappī Uṣurti kilallān Šutamḫura piti.
+3973	Šikin šiṭri ištēn
+3974	Ana šikin šiṭri ištēn ina dappī Uṣurti kilallān Šutamḫura piti.
 3975	Ana ašar šipri giṭṭi .bpworkspace usuq.
 3976	{0} ({1})
 3977	Giṭṭi ašar šipri ul iššassi.
@@ -90,7 +90,7 @@
 3990	Sadru
 3991	Niār ṭuppi eklu
 3992	Nadê liginni
-3993	EPUB kalûšu
+3993	Kal EPUB
 3994	Taḫsisti šapli
 3995	HTML
 3996	Ṣalmu
@@ -98,7 +98,7 @@
 3998	Tāmartu
 3999	Piqittu
 4000	Nukkur minīt šiddī išdi…
-4001	Qan mindati
+4001	Qan middati
 4002	Minītu
 4003	Pitqu
 4004	Arû
@@ -125,11 +125,11 @@
 4025	Sanāqu
 4026	Lišān ṣibti
 4027	Ruddê amati
-4028	Lā manû
+4028	Muššuru
 4029	Minût pūḫī…
 4030	Tuqqun ramāni
 4031	Tuqqun ḫiṭât OCR
-4032	Šutēšur miḫṣāti
+4032	Šutēšur šikin šiṭri
 4033	Ullulu
 4034	Nisqū…
 4035	Ullul šiṭri
@@ -145,7 +145,7 @@
 4045	Nappīt marṣāti
 4046	Ina pānī
 4047	Miṣrī libnāti
-4048	Bunnannû ša ina šumi
+4048	Bunnannû ina šumi
 4049	Nukkurāt OCR
 4050	Dappi buʾʾê
 4051	Buʾʾû

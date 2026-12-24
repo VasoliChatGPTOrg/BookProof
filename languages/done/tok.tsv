@@ -1810,21 +1810,21 @@ NavigationText.SearchEverywhereResults	kama alasa
 NavigationText.SearchEverywhereSearching	ilo li alasa…
 NavigationText.AmbiguousOriginalPrintedPage	open mute pi lipu lili lon lipu mama “EPUB” li tawa lipu lili ni. ilo li sona ala e ma wan.
 NavigationText.BookSourcePositionDetail	toki ilo pi {0}: {1}. {2}
-NavigationText.CanonicalReferencePosition	nanpa {0}
+NavigationText.CanonicalReferencePosition	nanpa ma {0}
 NavigationText.CanonicalReferencePositionDetail	nanpa ma pi lipu sona lon ni (ona li kama ala tan lipu lili pi toki ilo, tan lipu lili pi lipu walo): {0}
 NavigationText.EPUBPResolving	{0} · ilo li alasa e lipu lili “EPUB”
 NavigationText.EPUBPositionUnavailableInvalidCode	ma “EPUB” li ken ala · toki ilo li pakala
-NavigationText.EPUBPositionUnknown	sona ala pi ma “EPUB”
+NavigationText.EPUBPositionUnknown	ilo li sona ala e ma “EPUB”
 NavigationText.InvalidCodeDesignPositionDetail	ma ni li tan lukin lipu pi pona pini. toki pali pi toki ilo li pakala.
-NavigationText.ManualPhysicalPageDetail	lipu lili “PDF” wile: {0} tan {1}. sina ante e ona kepeken luka la ona li ken tawa sama ala.
+NavigationText.ManualPhysicalPageDetail	lipu lili “PDF” wile: {0} tan {1}. “tan sina” la ona li ken tawa sama ala.
 NavigationText.MissingOriginalPrintedPage	open ala pi lipu lili lon lipu mama “EPUB” li tawa lipu lili ni.
 NavigationText.MissingPrintedPageAtPosition	open pi lipu lili “EPUB” li lon ala ma ni.
-NavigationText.NoBookPosition	ma li lon ala lipu suli.
+NavigationText.NoBookPosition	ma lon lipu suli li lon ala.
 NavigationText.OpenAPDFReference	o open e lipu “PDF”.
 NavigationText.OriginalPrintedPageDetail	nimi pi lipu lili lon lipu mama “EPUB”: {0}; toki ilo: {1}; sitelen sona: {2}
 NavigationText.OriginalSourcePositionDetail	toki ilo pi lipu mama: {0}; leko toki ken: {1}.
 NavigationText.ParagraphNumber	¶{0}
-NavigationText.ParagraphPositionUnknown	sona ala pi leko toki
+NavigationText.ParagraphPositionUnknown	ilo li sona ala e leko toki
 NavigationText.PdfPositionAmbiguous	lipu lili “EPUB” li ken mute
 NavigationText.PdfPositionNotLoaded	lipu “PDF” li open ala
 NavigationText.PdfPositionUnmapped	lipu lili “EPUB” li jo ala e ma sama
@@ -1865,13 +1865,13 @@ NotesErrors.ActiveProfileDisallowsIndexEntries	poki nasin pi alasa pakala li ken
 NotesErrors.FootnoteCaretRequired	o pana e palisa sitelen wan lon leko toki, lon ala linja tawa. ni la sina ken pana e toki anpa.
 NotesErrors.FootnoteContextChanged	lipu pona anu toki pali ona li ante lon tenpo pi pali toki anpa. o pali sin kepeken toki ilo pi tenpo ni.
 NotesErrors.FootnoteReferenceRequired	nimi ala li tawa toki lili ni. o pana e nimi tawa pona lon toki ilo.
-NotesErrors.FootnoteTargetInvalid	o wile e nimi pona tawa toki lili, anu e toki anpa, anu e linja tawa monsi.
+NotesErrors.FootnoteTargetInvalid	o wile e nimi pona tawa toki lili, anu e toki anpa, anu e linja monsi.
 NotesErrors.FootnoteTargetRequiresContentId	linja tawa pi toki anpa li wile tawa nimi “ID” wan lon lipu “XHTML” pi lipu suli ni.
-NotesErrors.FootnoteTextRequired	o pana e nimi, e toki anpa, e nimi pi linja tawa monsi.
+NotesErrors.FootnoteTextRequired	o pana e nimi, e toki anpa, e nimi pi linja monsi.
 NotesErrors.NoNumberedFootnotes	lipu pona li jo ala e toki lili nanpa. nanpa sin li ken ala.
 NotesErrors.SelectAnIndexTerm	o wile e nimi tawa linja pi nimi ale.
 NotesErrors.TheBookHasNoIndexTerms	lipu suli li jo ala e nimi pi linja pi nimi ale.
-PdfEvidenceText.NoPDFIsBoundToTheRenderer	lipu “PDF” li lon ala ilo sitelen.
+PdfEvidenceText.NoPDFIsBoundToTheRenderer	ilo lukin “PDF” li jo ala e lipu “PDF”.
 PdfEvidenceText.ThePDFDisplayImageCannotBeAllocated	ilo li ken ala jo e ma tawa sitelen pi lipu “PDF”.
 PdfEvidenceText.ThePDFPageImageCannotBeDecoded	ilo li ken ala lukin e sitelen pi lipu lili “PDF”.
 PdfEvidenceText.ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument	o wile e open pi lipu lili “EPUB”. lipu ala li tawa. “pana e ma sama” li wan e ona e lipu lili “PDF” pi tenpo ni.
@@ -1880,7 +1880,7 @@ PdfEvidenceText.FallbackOffset	tawa nanpa open
 PdfEvidenceText.IncludePDFInSyncGroup	lipu “PDF” li tawa sama
 PdfEvidenceText.NoPDFLoaded	lipu “PDF” li open ala.
 PdfEvidenceText.NoSourcePageSelected	sina wile ala e lipu lili
-PdfEvidenceText.OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF	lukin lili taso pi lipu lili “PDF” pi tenpo ni. o suli e ona tawa lukin lili, anu o kepeken lukin tu wan tawa palisa ale.
+PdfEvidenceText.OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF	lukin lili pi lipu lili “PDF” pi tenpo ni, lukin taso. o suli e ona tawa lukin poka lili, anu o kepeken “lipu 3” tawa palisa ale.
 PdfEvidenceText.OriginalEPUBMarkerForPDFCalibration	open pi lipu lili lon lipu mama “EPUB” tawa ma sama “PDF”
 PdfEvidenceText.PDFSource	lipu “PDF” mama
 PdfEvidenceText.PDFSourcePreview	lukin lili pi lipu “PDF”
@@ -1896,7 +1896,7 @@ PdfEvidenceText.RegionWidth	suli poka
 PdfEvidenceText.RegionX	X
 PdfEvidenceText.RegionY	Y
 PdfEvidenceText.SetReferenceRectangle	pana e leko lukin
-PdfEvidenceText.UseANonemptyRectangleCompletelyInsideThePage	o kepeken leko pi suli ala ala. leko ale o lon insa pi lipu lili.
+PdfEvidenceText.UseANonemptyRectangleCompletelyInsideThePage	leko o jo e suli. leko ale o lon insa pi lipu lili.
 PdfEvidenceText.ClearReferenceRectangle	weka e leko lukin
 PdfEvidenceText.ContinuousPdfView	lukin “PDF” pi pini ala
 PdfEvidenceText.FitPDFPage	lipu “PDF” ale
@@ -1911,7 +1911,7 @@ PdfEvidenceText.PdfPageRenderFailed	ilo li ken ala sitelen e lipu lili “PDF”
 PdfEvidenceText.PdfSinglePageShown	lipu lili “PDF” wan taso li lon lukin.
 PdfEvidenceText.PreviousPDFPage	lipu lili “PDF” monsi
 PdfEvidenceText.RenderingPDFPage	ilo li sitelen e lipu lili “PDF” {0}…
-PdfEvidenceText.RetryPage	lipu lili o sin
+PdfEvidenceText.RetryPage	pali sin e lipu lili
 PdfEvidenceText.SetReferenceRectangleEllipsis	pana e leko lukin…
 PdfEvidenceText.ZoomInPDF	suli e lukin “PDF”
 PdfEvidenceText.ZoomOutPDF	lili e lukin “PDF”
@@ -1935,16 +1935,16 @@ PdfEvidenceText.PdfInspectorStatus	{0} · lipu lili “PDF” {1} tan {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	lukin lili “PDF” li ken ala.
 PdfEvidenceText.PdfNightColorsHelp	kule pimeja (lukin taso; o pini e ni tawa lukin pi kule mama)
 PdfEvidenceText.PdfOriginalColors	kule mama pi sitelen lipu
-PdfEvidenceText.PdfLabelEvidenceHelp	 leko pi linja kipisi li lon ma ni: ilo li lukin e nimi lon ona.
+PdfEvidenceText.PdfLabelEvidenceHelp	 leko pi palisa lili li lon ma ni: ilo li lukin e nimi lon ona.
 PdfEvidenceText.PdfRegionHelp	leko lukin tan luka sina. ona li pana ala e lukin lon tawa ante.
 PdfEvidenceText.PdfTextUnreadable	ilo li ken ala lukin e toki pi lipu “PDF”. sitelen lipu li tawa sama kepeken ma sama pi lipu lili taso.
 PdfEvidenceText.ReadOnlyPdfPageHelp	lipu lili “PDF” {0}, lukin taso. 
 PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect	lipu “PDF” li ante anu leko li pakala. o wile sin e leko lukin.
 PdfEvidenceText.VerifyAgainstPdfCaption	lukin lon e ante wile kepeken lipu “PDF”
 PdfEvidenceText.ExplicitAnchorsSelectARowToAdjustOrRemove	ma sama: {0}. o wile e linja tawa ante anu weka.
-PdfEvidenceText.FallbackOffsetForNumericEPUBLabels	tawa nanpa open tawa nimi nanpa “EPUB”
+PdfEvidenceText.FallbackOffsetForNumericEPUBLabels	tawa nanpa open pi nimi “EPUB” pi nanpa taso
 PdfEvidenceText.MissingOrAmbiguousOriginalMarker	open mama li weka anu li ken mute · {0}
-PdfEvidenceText.NoExplicitAnchorsNumericLabelsUseTheFallbackOffset	ma sama li lon ala. nimi nanpa li kepeken tawa nanpa open.
+PdfEvidenceText.NoExplicitAnchorsNumericLabelsUseTheFallbackOffset	ma sama li lon ala. nimi pi nanpa taso li kepeken tawa nanpa open.
 PdfEvidenceText.NoSourcePageMarkerAtThisLocationChangeChoose	open pi lipu lili li lon ala ma ni anu ante ni. o wile e open pi lipu lili lon lipu mama “EPUB”.
 PdfEvidenceText.PDFRenderingFailedMessage	sitelen “PDF” li pakala: {0}
 PdfEvidenceText.PdfAnchorFollowSelection	tan ma ni lon lipu mama / tan ante wile
@@ -1959,8 +1959,8 @@ PdfEvidenceText.PdfMappingBasedOnAnchor	tan lipu lili “EPUB” {0} · {1} → 
 PdfEvidenceText.PdfMappingExplicit	ma sama li lon ni a.
 PdfEvidenceText.PdfMappingNeedsCalibration	→ ma sama li wile lon
 PdfEvidenceText.PdfMappingNumeric	nanpa tan ma sama poka.
-PdfEvidenceText.PdfMappingOffset	nimi nanpa “EPUB” + tawa nanpa open {0:+0;-0;0}.
-PdfEvidenceText.PdfMappingOrdinal	nanpa open tan ma sama; nimi pi lipu lili li nanpa ala.
+PdfEvidenceText.PdfMappingOffset	nimi “EPUB” pi nanpa taso + tawa nanpa open {0:+0;-0;0}.
+PdfEvidenceText.PdfMappingOrdinal	nanpa pi open pi lipu lili tan ma sama; nimi pi lipu lili li nanpa ala.
 PdfEvidenceText.PdfMappingOutOfRange	 · lon ala lipu “PDF” open
 PdfEvidenceText.PdfMappingPhysicalPage	→ lipu lili “PDF” {0}
 PdfEvidenceText.PdfMappingUnresolved	ma sama wan li lon ala.
@@ -1970,7 +1970,7 @@ PdfEvidenceText.PhysicalPDFPageForCalibration	lipu lili “PDF” tawa ma sama
 PdfEvidenceText.PDFExceedsTheMiBLimit	lipu “PDF” li suli mute. suli ken li {0} MiB.
 PdfEvidenceText.PDFHasNoReadablePages	lipu “PDF” li jo ala e lipu lili pi ken lukin.
 PdfEvidenceText.OpenPDF	open e lipu “PDF”
-PdfEvidenceText.PDFReplacedCalibrationResetForTheNewScan	lipu “PDF” li ante · ma sama li open sin tawa sitelen lipu sin
+PdfEvidenceText.PDFReplacedCalibrationResetForTheNewScan	lipu “PDF” li esun · ma sama li tawa open tawa sitelen lipu sin
 PdfEvidenceText.PdfSourceRemoved	sitelen lipu “PDF” li weka tan poki pali. o awen tawa ni: weka li awen.
 PdfEvidenceText.RemoveAnchor	weka e ma sama
 PdfEvidenceText.RemovePdfConsequence	sitelen lipu en ma sama ona en leko en lukin lon li weka tan poki pali. lukin poka li kepeken lipu tu taso. lipu suli tu en lipu ilo “PDF” li ante ala.
@@ -2001,32 +2001,32 @@ PdfEvidenceText.WaitForTheSelectedPDFPageToRenderSuccessfully	o awen: ilo li sit
 PdfEvidenceText.RibbonRemoveScannedPdf	weka e sitelen lipu “PDF”
 PreparationText.AutomationMoveStageRefused	tawa pi leko pali “{0}” li ken ala lon {1}. o lukin e nimi alasa ona e ma ona.
 PreparationText.AutomationPlanHasTooManyStages	nasin pali li ken jo e leko pali {0}, li ken ala jo e mute.
-PreparationText.AutomationStageScopeIsNoDocument	leko pali "{0}" li tawa "{1}" taso. taso ona li lipu toki ala pi lipu suli.
+PreparationText.AutomationStageScopeIsNoDocument	leko pali “{0}” li tawa “{1}” taso. taso ona li lipu toki ala pi lipu suli.
 PreparationText.ChooseAutomationPlanDestination	o wile e lipu ilo .bpautomation tawa nasin pali.
 PreparationText.ChooseTransformRulesDestination	o wile e lipu ilo .bprules tawa lawa.
-PreparationText.CssRuleChangeNeedsEarlierChange	ante sitelen {0} li kama tan ante {1}. taso sina ken ala e ona.
-PreparationText.CssRuleNeedsOperation	lawa “{0}” li jo ala e pali sitelen.
+PreparationText.CssRuleChangeNeedsEarlierChange	ante {0} pi nasin sitelen li kama tan ante {1}. taso sina ken ala e ona.
+PreparationText.CssRuleNeedsOperation	lawa “{0}” li jo ala e pali pi nasin sitelen.
 PreparationText.CssRuleNeedsSelector	lawa “{0}” li jo ala e nimi alasa.
-PreparationText.CssRuleOperationNotValid	pali pi lawa “{0}” tawa “{1}” li ken ala: nimi pi sona ijo li pakala, anu sona insa li jo ala, li pini ala, li tan ma weka, li ken pali.
+PreparationText.CssRuleOperationNotValid	pali pi lawa “{0}” tawa “{1}” li ken ala: nimi pi sona ijo li pakala, anu sona insa li jo ala, anu ona li pini ala, anu ona li tan ma weka, anu ona li ken pali.
 PreparationText.CssRuleSelectorNotValid	ilo li ken ala lukin e nimi alasa pi lawa “{0}”: {1}
-PreparationText.CssRuleSelectsNoElement	lawa “{0}” li wile e ijo ilo pi lon ala. ona li jo ala e sona sitelen tawa ante.
+PreparationText.CssRuleSelectsNoElement	lawa “{0}” li wile e ijo ilo powe. ona li jo ala e sona ilo “style” tawa ante.
 PreparationText.HeuristicDocumentUnreadable	lipu li toki “XHTML” pona ala. pilin ilo li lukin ala e ona. ona li awen sama.
 PreparationText.HeuristicEvidenceAmbiguousMarker	sitelen sona {0} li lili, li ken toki kin.
 PreparationText.HeuristicEvidenceAsteriskMarkers	sitelen mun li ken toki lili, li ken namako kin.
 PreparationText.HeuristicEvidenceBetweenParagraphs	sitelen sona li lon insa pi leko toki tu.
 PreparationText.HeuristicEvidenceBlankSeparators	leko toki pi jo ala li lon insa pi leko poka {0:P0} lon lipu ni.
-PreparationText.HeuristicEvidenceBodyTextFollows	toki lipu li kama lon monsi pi leko ni.
+PreparationText.HeuristicEvidenceBodyTextFollows	toki suli li kama lon monsi pi leko ni.
 PreparationText.HeuristicEvidenceCapitals	leko ni li kepeken sitelen suli taso.
 PreparationText.HeuristicEvidenceCompoundPrefix	{0} li nimi open. linja pi kipisi nimi li awen lon ona lon tenpo mute.
-PreparationText.HeuristicEvidenceContainerEdge	leko toki pi jo ala li open li pini e kipisi ona.
+PreparationText.HeuristicEvidenceContainerEdge	leko toki pi jo ala li open anu pini e kipisi ona.
 PreparationText.HeuristicEvidenceDefaultHeadingLevel	nimi suli sama li lon ala, tan ni la nanpa suli li {0}.
 PreparationText.HeuristicEvidenceDigitContinuation	leko kama li open kepeken nanpa ({0}). ni li ken open pi linja ijo anu toki wan sin kin.
 PreparationText.HeuristicEvidenceEmptyParagraph	leko toki li jo ala e toki, e ijo ante.
 PreparationText.HeuristicEvidenceHeadingKeyword	leko li jo e nimi pi nimi suli: {0}.
 PreparationText.HeuristicEvidenceHeadingLevelFromBook	nimi suli sama li kepeken nanpa suli {0} lon lipu suli.
 PreparationText.HeuristicEvidenceHeadingNumber	leko li jo e nanpa pi kipisi suli taso ({0}).
-PreparationText.HeuristicEvidenceHyphenatedFormFound	nimi {0} pi linja kipisi li lon ma ante pi lipu suli (mute: {1}).
-PreparationText.HeuristicEvidenceHyphenatedFormMissing	nimi {0} pi linja kipisi li lon ala ma ante pi lipu suli.
+PreparationText.HeuristicEvidenceHyphenatedFormFound	nimi {0} li jo e linja pi kipisi nimi, li lon ma ante pi lipu suli (mute: {1}).
+PreparationText.HeuristicEvidenceHyphenatedFormMissing	nimi {0} li jo e linja pi kipisi nimi, li lon ala ma ante pi lipu suli.
 PreparationText.HeuristicEvidenceIndentedLines	leko toki li jo e linja sin, li ken toki musi pi ma ala.
 PreparationText.HeuristicEvidenceIsolatedBlock	leko li lon weka tan toki sinpin.
 PreparationText.HeuristicEvidenceItalicMarkers	nimi {0} li lon insa pi sitelen tu. sitelen ni li toki e sitelen poka.
@@ -2058,7 +2058,7 @@ PreparationText.HeuristicJoinParagraphs	wan e leko toki. lukin “OCR” li kipi
 PreparationText.HeuristicJoinWord	wan e nimi kipisi {0}
 PreparationText.HeuristicKeepCompoundHyphen	awen e linja pi kipisi nimi lon {0}, wan e ona
 PreparationText.HeuristicMarkHeading	{0} o nimi suli pi nanpa suli {1}
-PreparationText.HeuristicProposalsOverlap	ken pona pi pilin ilo li lon ma sama. o pali sin e pilin ilo.
+PreparationText.HeuristicProposalsOverlap	ken pona wile pi pilin ilo li lon ma sama. o pali sin e pilin ilo.
 PreparationText.HeuristicRemoveBlankParagraph	weka e leko toki pi jo ala
 PreparationText.HeuristicRenumberHeading	{0} o nimi suli pi nanpa suli {1}
 PreparationText.HeuristicReplaceEntityIndent	esun e ma open pi ma ala kepeken ma open “CSS” {0}
@@ -2074,12 +2074,12 @@ PreparationText.HtmlTransformNavigationDocumentReadOnly	ante pi ijo ilo li ken a
 PreparationText.PreparationDocumentRefused	ilo li ken ala pona e {0} tawa pali: {1}
 PreparationText.TheAutomationPlanFileCannotBeRead	ilo li ken ala lukin e lipu ilo pi nasin pali.
 PreparationText.TheAutomationPlanFileMustUseADifferentPath	nasin pali o awen lon lipu ilo ante, lon ala lipu open, lon ala lipu mama.
-PreparationText.TheTransformRulesFileCannotBeRead	lipu ilo ni li lipu pi lawa ante ala tawa ilo “BookProof”.
+PreparationText.TheTransformRulesFileCannotBeRead	lipu ilo ni li lipu ala pi lawa ante tan ilo “BookProof”.
 PreparationText.TheTransformRulesFileIsTooLarge	lipu ilo pi lawa ante li suli mute. suli ken li sitelen lili {0}.
 PreparationText.TheTransformRulesFileMustUseADifferentPath	lawa o awen lon lipu ilo ante, lon ala lipu open, lon ala lipu mama.
 PreparationText.TransformChangeNeedsEarlierChange	ante {0} li lukin e toki. ante {1} li sitelen e toki ni. o ken e ante {1} kin, anu o weka e ante {0}.
 PreparationText.TransformDocumentPathRepeated	lipu ale o jo e nasin poki ona.
-PreparationText.TransformRuleIdNotValid	lawa ante ale o jo e nimi nanpa ona. ona li ken jo e sitelen lili {0}, li ken ala jo e mute: sitelen toki, nanpa, linja lili, linja anpa.
+PreparationText.TransformRuleIdNotValid	lawa ante ale o jo e nimi nanpa ona. ona li ken jo e sitelen lili {0}, li ken ala jo e mute. sitelen lili ni li ken: sitelen pi toki jan, nanpa, “-”, “_”.
 PreparationText.TransformRuleIdUnknown	lawa ala li jo e nimi nanpa {0}
 PreparationText.TransformRuleInvalidRegex	nasin alasa pi lawa “{0}” li pakala lon sitelen lili {1}.
 PreparationText.TransformRuleListsNoResources	lawa “{0}” li tawa ijo lipu pi linja ona taso. taso linja ona li jo ala.
@@ -2098,13 +2098,13 @@ PreparationText.UnsupportedTransformRuleKind	ilo “BookProof” pi nanpa ante n
 PreparationText.UnsupportedTransformRulesVersion	lipu ilo pi lawa ante pi nanpa ante {0} li ken ala.
 PreparationText.XPathDocumentNotReadable	“{0}” li toki “XHTML” pona ala. ilo li alasa ala lon ona. linja nanpa {1}, palisa nanpa {2}: {3}
 PreparationText.XPathEvaluationTimedOut	nasin “XPath” “{0}” li pini lon “{1}”: ona li pali lon tenpo suli lon lipu wan. tenpo ken li {2} ms. o lili e ona.
-PreparationText.XPathExpressionNotNodeSet	nasin “XPath” “{0}” li pana e nanpa, anu e toki, anu e lon. ona li wile ala e ijo ilo.
+PreparationText.XPathExpressionNotNodeSet	nasin “XPath” “{0}” li pana e nanpa, anu e toki, anu e “lon”, anu e “ala”. ona li wile ala e ijo ilo.
 PreparationText.XPathExpressionNotValid	“{0}” li nasin pona ala tawa “XPath 1.0”.
 PreparationText.XPathExpressionTooLong	nasin “XPath” li ken jo e sitelen lili {0}, li ken ala jo e mute.
 PreparationText.XPathFunctionNotSupported	nasin “XPath” “{0}” li kepeken “{1}”. ona li pali ala pi nasin “XPath 1.0”.
 PreparationText.XPathMatchLimitReached	nasin “XPath” “{0}” li sama ijo ilo mute: mute ken li {1} lon lipu wan, li {2} lon lipu suli. o lili e ona.
 PreparationText.XPathPatternLimitReached	nasin “XPath” “{0}” li kepeken nasin alasa mute ante: mute ken li {1}. o lili e ona.
-PreparationText.XPathPatternNotValid	nasin “XPath” “{0}” li pana e “{1}” e nena “{2}” tawa re:test. ni li nasin alasa ala pi nena g, pi nena i.
+PreparationText.XPathPatternNotValid	nasin “XPath” “{0}” li pana e “{1}” e sitelen lili “{2}” tawa re:test. ni li nasin alasa ala pi sitelen lili g, pi sitelen lili i.
 PreparationText.XPathPatternTimedOut	nasin “XPath” “{0}” li pini: nasin alasa “{1}” li pali lon tenpo suli lon toki wan. tenpo ken li {2} ms.
 PreparationText.XPathPrefixNotDefined	nasin “XPath” “{0}” li kepeken nimi open “{1}”. ilo li sona ala e ona. ilo li sona e nimi open ni: {2}.
 PreparationText.XPathSelectsNonElements	nasin “XPath” “{0}” li wile e toki, anu e sona ilo, anu e ijo ante. ona li ijo ilo ala.
@@ -2123,21 +2123,21 @@ PrintModelText.PrintDiagnosticsWithoutBookText	sona pakala pi lipu walo tan ilo 
 PrintModelText.PrintFontFamilyNotAvailable	kulupu sitelen “{0}” li lon ala ilo, li lon ala lipu suli. lipu walo li kepeken kulupu sitelen ante.
 PrintModelText.PrintFontLicenseForbidsEmbedding	lipu ken pi kulupu sitelen “{0}” li ken ala e pana insa (OS/2 fsType {1}).
 PrintModelText.PrintFontLicenseForbidsSubsetting	lipu ken pi kulupu sitelen “{0}” li ken e pana insa pi kulupu ale taso (OS/2 fsType {1}). taso lipu “PDF” li pana insa e kipisi taso.
-PrintModelText.PrintFontLicensePermitsBitmapsOnly	lipu ken pi kulupu sitelen “{0}” li ken e pana insa pi sitelen leko taso (OS/2 fsType {1}). taso lipu “PDF” li pana insa e linja sitelen.
+PrintModelText.PrintFontLicensePermitsBitmapsOnly	lipu ken pi kulupu sitelen “{0}” li ken e pana insa pi sitelen pi leko kule taso (OS/2 fsType {1}). taso lipu “PDF” li pana insa e linja sitelen.
 PrintModelText.PrintMetadataFileNotPackage	lipu ilo ni li lipu lawa “OPF” ala.
 PrintModelText.PrintMetadataFileStatesNothing	lipu ilo “OPF” li jo ala e sona lipu tawa lipu walo.
 PrintModelText.PrintOnlyCssImportRefused	nasin “CSS” pi lipu walo taso, linja nanpa {0}: ilo li kepeken ala @import. nasin “CSS” pi lipu walo taso li open ala e lipu nasin ante.
-PrintModelText.PrintOnlyCssNotClosed	nasin “CSS” pi lipu walo taso li jo e leko, anu e toki, anu e toki lili, anu e sitelen “(” pi pini ala. ilo li kepeken ala e ale ona.
+PrintModelText.PrintOnlyCssNotClosed	nasin “CSS” pi lipu walo taso li jo e leko, anu e toki, anu e toki lili, anu e sitelen “(” pi pini ala. ilo li kepeken ala ona.
 PrintModelText.PrintOnlyCssResourceRefused	nasin “CSS” pi lipu walo taso, linja nanpa {0}: ilo li kepeken ala “{1}”. nasin “CSS” pi lipu walo taso li nimi ala e ijo lipu.
 PrintModelText.PrintOnlyCssRuleNotSupported	nasin “CSS” pi lipu walo taso, linja nanpa {0}: ilo li kepeken ala {1}. nasin ni li ken jo e lawa sitelen, e @media, e @supports, e @page.
 PrintModelText.PrintOnlyCssScriptRefused	nasin “CSS” pi lipu walo taso, linja nanpa {0}: ilo li kepeken ala “{1}”. ona li ken pali e ilo lili, anu li len e sona insa ona.
 PrintModelText.PrintOnlyCssTooLong	nasin “CSS” pi lipu walo taso li suli mute. suli ken li sitelen lili {0}. ilo li kepeken ala ona.
-PrintModelText.PrintPageMapAlignmentNotValid	linja nanpa pi lipu lili, linja nanpa {0}: "{1}" li nasin poka ala. o sitelen e center, anu outside, anu inside.
-PrintModelText.PrintPageMapLabelNotValid	linja nanpa pi lipu lili, linja nanpa {0}: "{1}" li nimi ala pi lipu lili nanpa wan. o sitelen e none, anu e nanpa tawa {2}, anu e nanpa “Roman” tawa {3}. nimi open li ken lon sinpin ona. nimi open li lon sinpin pi nanpa “Roman” la pini ona o sitelen toki ala.
-PrintModelText.PrintPageMapRangeNotValid	linja nanpa pi lipu lili, linja nanpa {0}: "{1}" li kipisi ala pi lipu lili. nanpa pi lipu lili li open lon 1, li pini lon {2}. pini kipisi li ken ala lon sinpin pi open ona.
+PrintModelText.PrintPageMapAlignmentNotValid	linja nanpa pi lipu lili, linja nanpa {0}: “{1}” li nasin poka ala. o sitelen e center, anu outside, anu inside.
+PrintModelText.PrintPageMapLabelNotValid	linja nanpa pi lipu lili, linja nanpa {0}: “{1}” li nimi ala pi lipu lili nanpa wan. o sitelen e none, anu e nanpa tawa {2}, anu e nanpa “Roman” tawa {3}. nimi open li ken lon sinpin ona. nimi open li lon sinpin pi nanpa “Roman” la pini ona o sitelen ala pi toki jan.
+PrintModelText.PrintPageMapRangeNotValid	linja nanpa pi lipu lili, linja nanpa {0}: “{1}” li kipisi ala pi lipu lili. nanpa pi lipu lili li open lon 1, li pini lon {2}. pini kipisi li ken ala lon sinpin pi open ona.
 PrintModelText.PrintPageMapRangeOverlaps	linja nanpa pi lipu lili, linja nanpa {0}: linja sinpin li nanpa e lipu lili {1} lon tenpo pini. ilo li kepeken ala kipisi ni.
-PrintModelText.PrintPageMapStatementNotUnderstood	linja nanpa pi lipu lili, linja nanpa {0}: "{1}" li kipisi ala pi lipu lili, li sewi lipu ala, li anpa lipu ala, li nasin poka ala. ilo li kepeken ala ona.
-PrintModelText.PrintPageMapStatementRepeated	linja nanpa pi lipu lili, linja nanpa {0}: "{1}" li toki sin e toki pi linja sinpin. ilo li kepeken ala ona.
+PrintModelText.PrintPageMapStatementNotUnderstood	linja nanpa pi lipu lili, linja nanpa {0}: “{1}” li kipisi ala pi lipu lili, li sewi lipu ala, li anpa lipu ala, li nasin poka ala. ilo li kepeken ala ona.
+PrintModelText.PrintPageMapStatementRepeated	linja nanpa pi lipu lili, linja nanpa {0}: “{1}” li toki sin e toki pi linja sinpin. ilo li kepeken ala ona.
 PrintModelText.PrintPageMapTooLong	linja nanpa pi lipu lili li jo e toki mute. mute ken li {0}. ilo li kepeken ala toki pi monsi ona.
 PrintModelText.PrintPdfAccessibleNotClaimed	poki nasin li toki e nasin “PDF/UA-1”, taso lipu ilo li toki ala e ona.
 PrintModelText.PrintPdfBoxSize	{0} × {1} mm
@@ -2152,7 +2152,7 @@ PrintModelText.PrintPdfImageBelowResolution	sitelen lon lipu lili {0} li jo e {1
 PrintModelText.PrintPdfImages	sitelen lon lipu ilo: {0}; ppi lili nanpa wan li {1}; sitelen li lili tan leko kule ona la ona li ante tawa {2}.
 PrintModelText.PrintPdfImagesKeptAsTheyAre	ala: ona li awen sama lipu suli
 PrintModelText.PrintPdfMissingDisplayedTitle	ona li wile ala e ni: ilo lukin li lukin e nimi lipu ona.
-PrintModelText.PrintPdfMissingEmbeddedFonts	kulupu sitelen ale li lon ala insa.
+PrintModelText.PrintPdfMissingEmbeddedFonts	kulupu sitelen wan anu mute li lon ala insa.
 PrintModelText.PrintPdfMissingLanguage	ona li toki ala e nasin toki.
 PrintModelText.PrintPdfMissingMarked	ona li toki ala e ni: ijo ona li jo e nimi ilo.
 PrintModelText.PrintPdfMissingOutputIntent	ona li toki ala e “output intent”.
@@ -2175,9 +2175,9 @@ PrintModelText.PrintRangePastEnd	kipisi sina “{0}” li tawa weka tan lipu lil
 PrintModelText.PrintRatingNotValid	pilin “{0}” li nanpa mun ala. nanpa mun li open lon 0, li pini lon {1}. lipu “PDF” li toki ala e pilin.
 PrintModelText.PrintReplacementCoverOmitted	poki nasin li weka e sinpin lipu. tan ni la sitelen esun pi sinpin lipu li kama ala lon lipu walo.
 PrintModelText.PrintReplacementCoverSourcePreferred	lipu suli li jo e lipu lili ona pi sinpin lipu. poki nasin li wile e ona. tan ni la sitelen esun li kama ala lon lipu walo. sina wile e sitelen esun la o pini e “sitelen mama pi sinpin lipu li nanpa wan”.
-PrintModelText.PrintReplacementCoverTitlePageGenerated	poki nasin li pali e lipu nimi lon ma pi sinpin lipu. tan ni la sitelen esun pi sinpin lipu li kama ala lon lipu walo.
+PrintModelText.PrintReplacementCoverTitlePageGenerated	poki nasin li pali e lipu lili pi nimi lipu lon ma pi sinpin lipu. tan ni la sitelen esun pi sinpin lipu li kama ala lon lipu walo.
 PrintModelText.PrintSettingUnknown	ilo li sona ala e nasin pi lipu walo: {0}
-PrintModelText.PrintSettingValueNotAccepted	nasin pi lipu walo "{0}" li ken ala jo e sona insa {1}.
+PrintModelText.PrintSettingValueNotAccepted	nasin pi lipu walo “{0}” li ken ala jo e sona insa {1}.
 PrintModelText.PrintStylePropertyNameNotValid	“{0}” lon linja pi sona ijo “CSS” weka li nimi ala pi sona ijo. ilo li lukin ala e ona.
 PrintModelText.PrintTitlePageDescription	toki lipu
 PrintModelText.PrintTitlePageIsbn	ISBN
@@ -2202,7 +2202,7 @@ PrintModelText.CustomMarginRange	ma selo sina ale o open lon 0, o pini lon {0} �
 PrintModelText.NoPrinterService	ilo sina li jo ala e ilo lawa pi lipu walo.
 PrintModelText.PrinterRefusedJob	ilo pi lipu walo li ken ala e lipu walo: {0}
 PrintModelText.PrinterDoesNotAnswer	ona li toki ala.
-PrintModelText.BrowserDoesNotPrint	ilo lukin li lukin ala e lipu walo. o ken e ni: lipu ni li open e nena lipu sin. anu o kepeken “pana weka e lipu “PDF””, o pana e lipu ilo ni lon lipu walo.
+PrintModelText.BrowserDoesNotPrint	ilo lukin li pana ala e lipu walo lon lukin. o ken e ni: lipu ni li open e nena lipu sin. anu o kepeken “pana weka e lipu “PDF””, o pana e lipu ilo ni lon lipu walo.
 PrintSetupText.DeviceListed	{0} · {1} × {2} px lon {3:0.###} ppi
 PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, supa lukin li ken ante
 PrintSetupText.LabelWithUnit	{0} ({1})
@@ -2287,7 +2287,7 @@ PrintSetupText.PrintChoiceCm	cm
 PrintSetupText.PrintChoiceContinuous	pini ala
 PrintSetupText.PrintChoiceCurrentPage	lipu lili ni
 PrintSetupText.PrintChoiceCustom	nasin sina
-PrintSetupText.PrintChoiceDeclaredAutomatic	toki / tan ilo
+PrintSetupText.PrintChoiceDeclaredAutomatic	tan lipu / tan ilo
 PrintSetupText.PrintChoiceDetailed	toki mute
 PrintSetupText.PrintChoiceDevicePx	px ilo
 PrintSetupText.PrintChoiceDidot	didot
@@ -2295,9 +2295,9 @@ PrintSetupText.PrintChoiceEnd	pini
 PrintSetupText.PrintChoiceEndOfBook	pini pi lipu suli
 PrintSetupText.PrintChoiceEndOfChapter	pini pi kipisi suli
 PrintSetupText.PrintChoiceFit	suli supa
-PrintSetupText.PrintChoiceForceXpathRules	lawa “XPath” a
+PrintSetupText.PrintChoiceForceXpathRules	lawa “XPath” taso
 PrintSetupText.PrintChoiceGenerateFromHeadings	pali tan nimi suli
-PrintSetupText.PrintChoiceGeneratedTitlePage	lipu nimi tan ilo
+PrintSetupText.PrintChoiceGeneratedTitlePage	lipu lili pi nimi lipu, tan ilo
 PrintSetupText.PrintChoiceIn	in
 PrintSetupText.PrintChoiceIso88592	ISO-8859-2
 PrintSetupText.PrintChoiceIso88595	ISO-8859-5
@@ -2305,7 +2305,7 @@ PrintSetupText.PrintChoiceJustify	poka tu
 PrintSetupText.PrintChoiceLandscape	lipu lape
 PrintSetupText.PrintChoiceLeft	poka pilin
 PrintSetupText.PrintChoiceLongEdge	poka suli
-PrintSetupText.PrintChoiceManual	tan luka
+PrintSetupText.PrintChoiceManual	tan sina
 PrintSetupText.PrintChoiceMm	mm
 PrintSetupText.PrintChoiceNUp	leko pi lipu lili
 PrintSetupText.PrintChoiceNone	ala
@@ -2362,7 +2362,7 @@ PrintSetupText.PrintCommandColumns	palisa
 PrintSetupText.PrintCommandCompare	tenpo pini en tenpo kama
 PrintSetupText.PrintCommandCompareChanges	lukin poka e ante tawa lipu walo
 PrintSetupText.PrintCommandContents	linja kipisi pi lipu walo
-PrintSetupText.PrintCommandConversionReport	lipu toki ante
+PrintSetupText.PrintCommandConversionReport	lipu toki pi ante lipu
 PrintSetupText.PrintCommandCopies	mute lipu
 PrintSetupText.PrintCommandCover	sinpin pi lipu walo
 PrintSetupText.PrintCommandCoverMode	nasin sinpin
@@ -2371,12 +2371,12 @@ PrintSetupText.PrintCommandCss	nasin “CSS” pi lipu walo
 PrintSetupText.PrintCommandDehyphenate	weka e kipisi pi pini linja
 PrintSetupText.PrintCommandDetectChapters	alasa e kipisi suli
 PrintSetupText.PrintCommandDetectHeadings	alasa e nimi suli
-PrintSetupText.PrintCommandDiagnostics	sona pakala ante
+PrintSetupText.PrintCommandDiagnostics	sona pakala pi ante lipu
 PrintSetupText.PrintCommandDocument	pana lon lipu walo
 PrintSetupText.PrintCommandDuplex	sinpin en monsi
 PrintSetupText.PrintCommandExportPdf	pana weka e lipu “PDF”
 PrintSetupText.PrintCommandFakeMargins	weka e ma selo powe
-PrintSetupText.PrintCommandFilterStyles	alasa lili e nasin sitelen
+PrintSetupText.PrintCommandFilterStyles	weka e nasin sitelen wile
 PrintSetupText.PrintCommandFirstImage	sitelen nanpa wan en toki ona
 PrintSetupText.PrintCommandFirstLineIndent	ma open pi linja nanpa wan lon lipu walo
 PrintSetupText.PrintCommandFitPage	lipu lili ale
@@ -2394,7 +2394,7 @@ PrintSetupText.PrintCommandHeuristicsEnable	open e pali pi pilin ilo
 PrintSetupText.PrintCommandHyphenation	kipisi nimi
 PrintSetupText.PrintCommandImposition	nasin supa
 PrintSetupText.PrintCommandIndex	linja pi nimi ale lon lipu walo
-PrintSetupText.PrintCommandInputEncoding	nasin nanpa open
+PrintSetupText.PrintCommandInputEncoding	nasin sitelen lili mama
 PrintSetupText.PrintCommandInspectChanges	lukin e ante tawa lipu walo
 PrintSetupText.PrintCommandInspector	lukin sona pi lipu walo
 PrintSetupText.PrintCommandKeepTogether	awen wan
@@ -2425,10 +2425,10 @@ PrintSetupText.PrintCommandProfileDuplicate	pali sama e poki nasin pi lipu walo
 PrintSetupText.PrintCommandProfileExport	pana weka e poki nasin pi lipu walo
 PrintSetupText.PrintCommandProfileNew	poki nasin sin pi lipu walo
 PrintSetupText.PrintCommandProfileSave	awen e poki nasin pi lipu walo
-PrintSetupText.PrintCommandPunctuation	pona pi sitelen lili
-PrintSetupText.PrintCommandResetPreparation	tawa open e ken ante
+PrintSetupText.PrintCommandPunctuation	pona e sitelen pi kalama ala
+PrintSetupText.PrintCommandResetPreparation	tawa open e ken pi ante lipu
 PrintSetupText.PrintCommandRunningTemplates	sitelen mama pi sewi lipu, pi anpa lipu
-PrintSetupText.PrintCommandSections	open pi kipisi suli, pi kipisi
+PrintSetupText.PrintCommandSections	open pi kipisi suli, open kipisi
 PrintSetupText.PrintCommandSheetOrientation	nasin lape supa
 PrintSetupText.PrintCommandSheetSettings	nasin pi supa lipu
 PrintSetupText.PrintCommandSheetSize	suli supa
@@ -2461,13 +2461,13 @@ PrintSetupText.PrintLabelBindingEdge	selo wan
 PrintSetupText.PrintLabelCompareChanges	lukin poka e ante
 PrintSetupText.PrintLabelContents	linja kipisi
 PrintSetupText.PrintLabelCover	sinpin lipu
-PrintSetupText.PrintLabelCssRules	CSS
-PrintSetupText.PrintLabelDehyphenate	kipisi weka
+PrintSetupText.PrintLabelCssRules	nasin “CSS”
+PrintSetupText.PrintLabelDehyphenate	weka e kipisi nimi
 PrintSetupText.PrintLabelDetectChapters	kipisi suli
 PrintSetupText.PrintLabelDetectHeadings	nimi suli
 PrintSetupText.PrintLabelFirstLineIndent	ma open
 PrintSetupText.PrintLabelFontFamily	kulupu sitelen
-PrintSetupText.PrintLabelFontOptions	ken sitelen
+PrintSetupText.PrintLabelFontOptions	ken pi kulupu sitelen
 PrintSetupText.PrintLabelFontSize	suli
 PrintSetupText.PrintLabelFooter	anpa lipu
 PrintSetupText.PrintLabelHeader	sewi lipu
@@ -2479,10 +2479,10 @@ PrintSetupText.PrintLabelInspector	lukin sona
 PrintSetupText.PrintLabelKeepWithNext	wan tawa kama
 PrintSetupText.PrintLabelLineHeight	suli linja
 PrintSetupText.PrintLabelMetadataOverrides	sona lipu
-PrintSetupText.PrintLabelPageBreakRules	lipu sin
+PrintSetupText.PrintLabelPageBreakRules	lipu lili sin
 PrintSetupText.PrintLabelPageOffsets	tawa
 PrintSetupText.PrintLabelPaper	suli
-PrintSetupText.PrintLabelPunctuation	sitelen lili
+PrintSetupText.PrintLabelPunctuation	sitelen pi kalama ala
 PrintSetupText.PrintLabelRunningTemplates	sitelen mama
 PrintSetupText.PrintLabelSections	kipisi
 PrintSetupText.PrintLabelSheetOrientation	nasin lape
@@ -2585,7 +2585,7 @@ PrintSetupText.PrintSettingBlankLine	pana e linja pi jo ala lon insa pi leko tok
 PrintSetupText.PrintSettingBlankLineSize	suli pi linja pi jo ala
 PrintSetupText.PrintSettingBlankParas	weka e leko toki mute pi jo ala
 PrintSetupText.PrintSettingBleed	kule selo
-PrintSetupText.PrintSettingBreakXpath	pana e lipu sin lon sinpin (XPath)
+PrintSetupText.PrintSettingBreakXpath	pana e lipu lili sin lon sinpin (XPath)
 PrintSetupText.PrintSettingBrowseFile	alasa lipu…
 PrintSetupText.PrintSettingBrowseFileNamed	o wile e lipu ilo tawa {0}
 PrintSetupText.PrintSettingChapterMark	sitelen insa pi kipisi suli
@@ -2608,24 +2608,24 @@ PrintSetupText.PrintSettingCopies	mute lipu
 PrintSetupText.PrintSettingCoverAspect	awen e nasin suli pi sinpin lipu
 PrintSetupText.PrintSettingCoverAspectHelp	open la sitelen esun li lon insa pi ma toki, li awen e nasin suli ona. pini la sitelen li ma ale. lipu lili pi sinpin lipu pi lipu suli li awen kepeken nasin sitelen pi lipu suli.
 PrintSetupText.PrintSettingCoverFile	sitelen esun pi sinpin lipu
-PrintSetupText.PrintSettingCoverFileHelp	lipu ilo “PNG”, “JPEG”, “GIF”, “WebP” lon ilo sina, tawa lipu walo taso. poki nasin li awen e nasin poki ona. sitelen li tawa ala poki pali, li tawa ala lipu “EPUB”. “sinpin pi lipu suli” lon tomo pali pi pana lipu li ante e sinpin pi lipu suli.
+PrintSetupText.PrintSettingCoverFileHelp	lipu ilo “PNG”, “JPEG”, “GIF”, “WebP” lon ilo sina, tawa lipu walo taso. poki nasin li awen e nasin poki ona. sitelen li tawa ala poki pali, li tawa ala lipu “EPUB”. “sinpin lipu” lon tomo pali “pana tawa jan ale” li ante e sinpin pi lipu suli.
 PrintSetupText.PrintSettingCoverMode	sinpin lipu
 PrintSetupText.PrintSettingCreep	tawa lipu pi supa wan
 PrintSetupText.PrintSettingCropMarks	linja selo en linja tu
 PrintSetupText.PrintSettingDebugLinks	sitelen e linja tawa lon lukin lili
-PrintSetupText.PrintSettingDebugStages	awen e leko pali insa pi ante
+PrintSetupText.PrintSettingDebugStages	awen e leko pali insa pi ante lipu
 PrintSetupText.PrintSettingDebugUncompressed	lipu “PDF” pi suli ale
 PrintSetupText.PrintSettingDehyphenate	pona e kipisi “OCR” pi pini linja
 PrintSetupText.PrintSettingDehyphenateHelp	ni li wan e nimi. linja pi kipisi nimi lon pini linja li kipisi e ona.
 PrintSetupText.PrintSettingDetectHeadings	alasa e nimi suli pi selo toki ala
-PrintSetupText.PrintSettingDocMargins	kepeken ma selo @page pi lipu
+PrintSetupText.PrintSettingDocMargins	kepeken ma selo @page tan lipu
 PrintSetupText.PrintSettingDocMarginsHelp	ma selo @page pi lipu suli li nanpa wan. ona li lon ala la ma selo pi poki nasin li kama.
 PrintSetupText.PrintSettingDuplex	sinpin en monsi
-PrintSetupText.PrintSettingEmbedAll	pana insa e kulupu sitelen kepeken ale
+PrintSetupText.PrintSettingEmbedAll	pana insa e kulupu sitelen ale pi lipu suli
 PrintSetupText.PrintSettingEmbedFamily	pana insa e kulupu sitelen wile
 PrintSetupText.PrintSettingEmbedFamilyHelp	lipu ken pi kulupu sitelen li lawa e pana insa.
-PrintSetupText.PrintSettingEncoding	nasin nanpa pi sitelen mama
-PrintSetupText.PrintSettingEncodingHelp	kama jo pi toki ilo la ilo li kepeken ni. toki pi lipu “EPUB” open li kama ala sin.
+PrintSetupText.PrintSettingEncoding	nasin sitelen lili mama
+PrintSetupText.PrintSettingEncodingHelp	kama jo pi toki ilo la ilo li kepeken ni. ilo li lukin ala sin e toki pi lipu “EPUB” open.
 PrintSetupText.PrintSettingEntityIndent	esun e ma open pi ma ala kepeken nasin “CSS”
 PrintSetupText.PrintSettingExactLine	suli linja a (0 = tan ilo)
 PrintSetupText.PrintSettingExpandCss	suli e toki lili “CSS” lon kama insa
@@ -2638,7 +2638,7 @@ PrintSetupText.PrintSettingFilterFloats	weka e tawa poka (float)
 PrintSetupText.PrintSettingFilterFonts	weka e toki pi kulupu sitelen
 PrintSetupText.PrintSettingFilterMargins	weka e ma selo
 PrintSetupText.PrintSettingFilterPadding	weka e ma insa leko
-PrintSetupText.PrintSettingFont	kulupu sitelen toki
+PrintSetupText.PrintSettingFont	kulupu sitelen pi toki suli
 PrintSetupText.PrintSettingFontLigatures	sitelen wan tan kulupu sitelen
 PrintSetupText.PrintSettingFooter	nasin pini pi anpa lipu
 PrintSetupText.PrintSettingFooterOffset	weka pi anpa lipu
@@ -2691,7 +2691,7 @@ PrintSetupText.PrintSettingMetaDescriptionHelp	jo ala la sona li tan lipu suli.
 PrintSetupText.PrintSettingMetaISBN	nanpa “ISBN” ante
 PrintSetupText.PrintSettingMetaISBNHelp	jo ala la sona li tan lipu suli.
 PrintSetupText.PrintSettingMetaLanguage	nasin toki ante
-PrintSetupText.PrintSettingMetaLanguageHelp	jo ala la sona li tan lipu suli. ni li nasin toki pi lipu “PDF”, pi lipu nimi tan ilo. toki pi lipu suli li awen kepeken nasin toki ona lon nasin leko lon kipisi nimi.
+PrintSetupText.PrintSettingMetaLanguageHelp	jo ala la sona li tan lipu suli. ni li nasin toki pi lipu “PDF”, li nasin toki pi lipu lili pi nimi lipu. toki pi lipu suli li awen kepeken nasin toki ona lon nasin leko lon kipisi nimi.
 PrintSetupText.PrintSettingMetaPage	pana e lipu lili pi sona lipu
 PrintSetupText.PrintSettingMetaProducer	ilo pali ante
 PrintSetupText.PrintSettingMetaProducerHelp	jo ala la sona li tan lipu suli.
@@ -2703,7 +2703,7 @@ PrintSetupText.PrintSettingMetaRating	pilin ante
 PrintSetupText.PrintSettingMetaRatingHelp	jo ala la pilin li tan ilo “Calibre” lon lipu suli. nanpa mun li open lon 0, li pini lon 5, sama 4.5.
 PrintSetupText.PrintSettingMetaSeries	kulupu lipu ante
 PrintSetupText.PrintSettingMetaSeriesHelp	jo ala la sona li tan lipu suli.
-PrintSetupText.PrintSettingMetaSeriesIndex	nanpa ante lon kulupu lipu
+PrintSetupText.PrintSettingMetaSeriesIndex	nanpa kulupu ante
 PrintSetupText.PrintSettingMetaSeriesIndexHelp	jo ala la sona li tan lipu suli.
 PrintSetupText.PrintSettingMetaTags	nimi kulupu ante
 PrintSetupText.PrintSettingMetaTagsHelp	jo ala la sona li tan lipu suli.
@@ -2717,7 +2717,7 @@ PrintSetupText.PrintSettingMonoSize	suli pi sitelen sama
 PrintSetupText.PrintSettingNoParaSpace	weka e ma ala pi leko toki
 PrintSetupText.PrintSettingNumberStart	nanpa open pi lipu lili
 PrintSetupText.PrintSettingOddEven	tawa poka pi lipu lili tu
-PrintSetupText.PrintSettingOddEvenHelp	nanpa sewi ala la lipu lili nanpa 1, 3, 5 li tawa poka wawa, lipu lili nanpa 2, 4, 6 li tawa poka pilin.
+PrintSetupText.PrintSettingOddEvenHelp	nanpa sewi ala la lipu lili nanpa 1, 3, 5 li tawa poka wawa. lipu lili nanpa 2, 4, 6 li tawa poka pilin.
 PrintSetupText.PrintSettingOff	pini
 PrintSetupText.PrintSettingOn	open
 PrintSetupText.PrintSettingOrientation	nasin lape
@@ -2728,7 +2728,7 @@ PrintSetupText.PrintSettingPageMap	linja nanpa pi lipu lili
 PrintSetupText.PrintSettingPageMapHelp	linja wan anu insa pi sitelen “;” li jo e toki wan. sitelen # li open e toki lili. nanpa pi lipu lili: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. ante: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. jasima: align = outside, inside, center. sitelen mama li ken jo kin e {{physical}} e {{historical}}. ijo ala lon linja nanpa li pali.
 PrintSetupText.PrintSettingPaper	suli pini
 PrintSetupText.PrintSettingPdfCompress	lili e kama
-PrintSetupText.PrintSettingPdfFormat	nasin lipu pi kama
+PrintSetupText.PrintSettingPdfFormat	nasin lawa pi lipu kama
 PrintSetupText.PrintSettingPdfImageDpi	DPI wile pi sitelen (0 = mama)
 PrintSetupText.PrintSettingPdfImageQuality	pona “JPEG” pi sitelen ante
 PrintSetupText.PrintSettingPdfLinks	awen e linja tawa
@@ -2741,7 +2741,7 @@ PrintSetupText.PrintSettingPreserveSize	awen e suli sitelen mama
 PrintSetupText.PrintSettingPrintIndex	pali e linja pi nimi ale lon lipu walo
 PrintSetupText.PrintSettingProfileSize	kepeken suli pi ilo kama
 PrintSetupText.PrintSettingProfileSizeHelp	ni li tawa lipu “PDF” pi ilo lukin, li tawa ala lipu walo.
-PrintSetupText.PrintSettingPunctuation	sitelen lili
+PrintSetupText.PrintSettingPunctuation	sitelen pi kalama ala
 PrintSetupText.PrintSettingRange	kipisi pi lipu lili
 PrintSetupText.PrintSettingRangeCustom	kipisi sina pi lipu lili
 PrintSetupText.PrintSettingRangeCustomHelp	ni li lipu lili wile. nanpa li sama lukin lili, li open lon 1. 5-9, 12 li pana e lipu lili 5 tawa 9, e lipu lili 12. 20- li pana e lipu lili 20 e ale monsi. -4 li pana e lipu lili tu tu nanpa wan.
@@ -2755,14 +2755,14 @@ PrintSetupText.PrintSettingSerif	kulupu noka
 PrintSetupText.PrintSettingSheetOrientation	nasin lape supa
 PrintSetupText.PrintSettingSheetPaper	supa lipu lon
 PrintSetupText.PrintSettingSheetScale	suli pi lipu lili lon supa
-PrintSetupText.PrintSettingSheetScaleHelp	“suli supa” li suli anu li lili e lipu lili ale sama. ni la ona li lon ma pana ale. lukin supa en alasa pakala li toki e nanpa suli. “suli lon” la suli li ante ala.
+PrintSetupText.PrintSettingSheetScaleHelp	“suli supa” li suli anu li lili e lipu lili ale sama. ni la ona li lon ma pana ale. lukin supa en alasa pakala li toki e suli ni (%). “suli lon” la suli li ante ala.
 PrintSetupText.PrintSettingSignaturePages	lipu lili lon kulupu lipu
 PrintSetupText.PrintSettingSignaturePagesHelp	“kulupu lipu sina” li kepeken ni. o kepeken nanpa sama 4, 8, 12, tan ni: supa lipu tu ale li jo e lipu lili tu tu.
 PrintSetupText.PrintSettingSize	suli open
 PrintSetupText.PrintSettingSizeMap	linja suli pi kulupu sitelen
-PrintSetupText.PrintSettingSizeMapHelp	ni li suli tawa nimi suli “CSS”.
+PrintSetupText.PrintSettingSizeMapHelp	suli ni li tawa nimi “CSS” pi suli sitelen.
 PrintSetupText.PrintSettingSkipNumber	lipu lili open pi nanpa ala
-PrintSetupText.PrintSettingSourceCss	awen e nasin insa mama
+PrintSetupText.PrintSettingSourceCss	awen e nasin sitelen insa mama
 PrintSetupText.PrintSettingSourcePageRule	lawa @page
 PrintSetupText.PrintSettingSourceParagraphRule	lawa tawa p
 PrintSetupText.PrintSettingSourceStyleRule	lawa tawa html anu body
@@ -2788,18 +2788,18 @@ PrintSetupText.PrintSettingStateYieldsToDevice	tan ilo kama: {0}, tan ni: “{1}
 PrintSetupText.PrintSettingStored	{0}: {1}. ni li awen lon poki nasin; lipu walo pi lipu pona li kepeken ona.
 PrintSetupText.PrintSettingSubsetFonts	kipisi e kulupu sitelen insa
 PrintSetupText.PrintSettingTocAutoChapters	pana e kipisi suli alasa
-PrintSetupText.PrintSettingTocDuplicate	nimi sama li ken, ma tawa li ante la
+PrintSetupText.PrintSettingTocDuplicate	ma tawa li ante la nimi sama li ken
 PrintSetupText.PrintSettingTocFilter	weka e nimi (nasin alasa)
-PrintSetupText.PrintSettingTocLevel1	XPath pi nanpa suli 1
-PrintSetupText.PrintSettingTocLevel2	XPath pi nanpa suli 2
-PrintSetupText.PrintSettingTocLevel3	XPath pi nanpa suli 3
+PrintSetupText.PrintSettingTocLevel1	nasin “XPath” pi nanpa suli 1
+PrintSetupText.PrintSettingTocLevel2	nasin “XPath” pi nanpa suli 2
+PrintSetupText.PrintSettingTocLevel3	nasin “XPath” pi nanpa suli 3
 PrintSetupText.PrintSettingTocMaxLinks	mute ken pi linja tawa open lon linja kipisi
 PrintSetupText.PrintSettingTocMode	mama pi linja kipisi
 PrintSetupText.PrintSettingTocPlacement	linja kipisi pi lipu walo
 PrintSetupText.PrintSettingTocThreshold	mute lili pi linja tawa open
 PrintSetupText.PrintSettingTocTitle	nimi suli pi linja kipisi
 PrintSetupText.PrintSettingTransliterate	sitelen ante
-PrintSetupText.PrintSettingUnit	nanpa suli lukin
+PrintSetupText.PrintSettingUnit	nasin nanpa lukin
 PrintSetupText.PrintSettingUnwrap	wan e linja pakala
 PrintSetupText.PrintSettingUnwrapFactor	nanpa pi wan linja
 PrintSetupText.PrintSettingVerbose	mute toki pi lipu pali
@@ -2809,7 +2809,7 @@ PrintSetupText.PrintSettingsBookCssStates	nasin “CSS” pi lipu suli li toki e
 PrintSetupText.PrintSettingsBookCssTooLarge	lipu nasin suli li kama ala. suli ken li sitelen lili {1}: {0}.
 PrintSetupText.PrintSettingsCategoryContentsAndIndex	linja kipisi en linja pi nimi ale
 PrintSetupText.PrintSettingsCategoryCoverAndMetadata	sinpin en sona lipu
-PrintSetupText.PrintSettingsCategoryCss	CSS en nasin sitelen
+PrintSetupText.PrintSettingsCategoryCss	nasin “CSS” en nasin sitelen
 PrintSetupText.PrintSettingsCategoryDiagnostics	sona pakala
 PrintSetupText.PrintSettingsCategoryFonts	kulupu sitelen
 PrintSetupText.PrintSettingsCategoryHeuristics	pilin ilo
@@ -2818,7 +2818,7 @@ PrintSetupText.PrintSettingsCategoryPageSetup	nasin pi lipu lili
 PrintSetupText.PrintSettingsCategoryParagraphs	leko toki
 PrintSetupText.PrintSettingsCategoryPdfSettings	nasin “PDF”
 PrintSetupText.PrintSettingsCategoryRunningMatter	sewi lipu en anpa lipu
-PrintSetupText.PrintSettingsCategorySheetAndBinding	supa lipu en selo wan
+PrintSetupText.PrintSettingsCategorySheetAndBinding	supa lipu en wan lipu
 PrintSetupText.PrintSettingsCategoryStructureDetection	alasa pi nasin lipu
 PrintSetupText.PrintSettingsCategoryTextNormalization	pona toki lipu
 PrintSetupText.PrintSettingsCategoryTransformRules	lawa ante
@@ -2838,9 +2838,9 @@ PrintSetupText.PrintSettingsRedoNamed	pali sinpin e ante nasin pi lipu walo: {0}
 PrintSetupText.PrintSettingsResetCategory	tawa open e kulupu
 PrintSetupText.PrintSettingsResetField	tawa open e {0}
 PrintSetupText.PrintSettingsResetGroup	tawa open e kulupu lili
-PrintSetupText.PrintSettingsRulesSummary	lawa ante lon poki nasin: {0}. pali lawa pi toki, pi nasin “CSS”, pi toki “HTML” li ante e ona (toki pakala #454–#456).
+PrintSetupText.PrintSettingsRulesSummary	lawa ante lon poki nasin: {0}. pali lawa toki en pali lawa pi nasin “CSS” en pali lawa pi toki “HTML” li ante e ona (toki pakala #454–#456).
 PrintSetupText.PrintSettingsSearch	alasa e nasin pi lipu walo
-PrintSetupText.PrintSettingsStored	ni li awen lon poki nasin "{0}". lipu walo pi lipu pona li kepeken nasin ni. taso poki sitelen li toki e pali ala la lipu walo li kepeken ala ona lon tenpo ni.
+PrintSetupText.PrintSettingsStored	ni li awen lon poki nasin “{0}”. lipu walo pi lipu pona li kepeken nasin ni. taso poki sitelen li toki e pali ala la lipu walo li kepeken ala ona lon tenpo ni.
 PrintSetupText.PrintSettingsUndo	pali monsi e ante nasin pi lipu walo
 PrintSetupText.PrintSettingsUndoNamed	pali monsi e ante nasin pi lipu walo: {0}
 PrintSetupText.PrintSettingsUnsupportedField	{0}: ken ala, awen sama
@@ -2853,12 +2853,12 @@ PrintSetupText.PrintTabPreparation	pali open
 PrintSetupText.PrintTabPrintOutput	kama pi lipu walo
 PrintSetupText.PrintTabTypesetting	pona sitelen
 PrintSetupText.PrintPreparationReset	pona toki lipu en pilin ilo en alasa pi nasin lipu li kama sin tan mama.
-PrintSetupText.PrintProfileApplied	poki pali li kepeken poki nasin awen "{0}".
+PrintSetupText.PrintProfileApplied	poki pali li kepeken poki nasin awen “{0}”.
 PrintSetupText.PrintProfileCouldNotBeStored	ilo li ken ala awen e poki nasin pi lipu walo.
-PrintSetupText.PrintProfileDuplicated	poki nasin "{0}" li sama poki nasin monsi.
-PrintSetupText.PrintProfileKept	poki nasin "{0}" li awen lon poka pi nasin pini sina.
+PrintSetupText.PrintProfileDuplicated	poki nasin “{0}” li sama poki nasin monsi.
+PrintSetupText.PrintProfileKept	poki nasin “{0}” li awen lon poka pi nasin pini sina.
 PrintSetupText.PrintProfileNewName	poki nasin pi lipu walo
-PrintSetupText.PrintProfileStarted	poki nasin sin "{0}": nasin ale li kama tan mama.
+PrintSetupText.PrintProfileStarted	poki nasin sin “{0}”: nasin ale li kama tan mama.
 PrintSetupText.PrintSettingRefused	{0} li ante ala: {1}
 PrintSetupText.PrintSettingRevealed	{0} li lon lukin sona pi lipu walo.
 PrintSetupText.PrintSettingsUseProfile	kepeken poki nasin “{0}”
@@ -2881,16 +2881,16 @@ PrintSetupText.PrintReportNotExported	lipu toki pi lipu walo li awen ala: {0}
 PrintSetupText.PrintProfileCoverAdded	{0} li lon insa pi poki nasin.
 PrintSetupText.PrintProfileCoverNotAdded	ilo li ken ala pana insa e sinpin lipu. {0}
 PrintSetupText.PrintProfileEmbedCover	pana insa e sinpin tan lipu ilo…
-PrintSetupText.PrintProfileExported	pana weka e poki nasin "{0}" tawa {1} li pini.
+PrintSetupText.PrintProfileExported	pana weka e poki nasin “{0}” tawa {1} li pini.
 PrintSetupText.PrintProfileImport	kama jo e lipu ilo pi poki nasin…
-PrintSetupText.PrintProfileImported	poki nasin "{0}" li kama tan {1}.
+PrintSetupText.PrintProfileImported	poki nasin “{0}” li kama tan {1}.
 PrintSetupText.PrintProfileNotImported	ilo li ken ala kama jo e {0}: {1}
 PrintSetupText.PrintPdfSettingsApplied	lipu walo li kepeken nasin “PDF” li kepeken nasin pi sona pakala tan poki nasin: {0}.
 PrintSetupText.PrintJobPrinter	ilo pi lipu walo
 PrintSetupText.PrintJobSides	poka pi lipu walo
 PrintSetupText.PrintJobPaper	lipu walo
 PrintSetupText.PrintJobScaling	ante suli
-PrintSetupText.PrintJobFitPaper	suli pi lipu walo
+PrintSetupText.PrintJobFitPaper	sama suli pi lipu walo
 PrintSetupText.PrintJobPrint	pana lon lipu walo
 PrintSetupText.PrintJobNoPrinters	ilo pi lipu walo li lon ala ni. “pana weka e lipu “PDF”” li awen e lipu walo sama lon lipu ilo. ilo ale li ken pana e ona lon lipu walo.
 PrintSetupText.PrintJobAsking	ilo li toki tawa ilo pi lipu walo: sina ken e seme…
@@ -2915,32 +2915,32 @@ PrintText.PrintAccessibilityNeedsLanguage	poki nasin li toki e nasin “PDF/UA-1
 PrintText.PrintBookFontNotEmbedded	{0} lipu walo li kepeken ala lipu ilo ni pi kulupu sitelen, li sitelen e toki ona kepeken kulupu sitelen ante.
 PrintText.PrintBookFontNotLoaded	lipu ilo “{0}” pi kulupu sitelen li ken ala: ona li pakala, anu ona li len, anu ilo “BookProof” li sona ala e nasin ona. lipu walo li sitelen e toki ona kepeken kulupu sitelen ante.
 PrintText.PrintBookFontRightsUnknown	lipu ilo “{0}” pi kulupu sitelen li toki ala e ken pi pana insa. lipu walo li kepeken ona, taso ilo li sona ala e ni: lipu ken ona li ken e pana insa.
-PrintText.PrintContentsEntryLeadsNowhere	ijo "{0}" pi linja kipisi li tawa ma ala lon lipu walo. ona li jo ala e lipu lili.
-PrintText.PrintContentsFilterNotValid	alasa lili "{0}" pi linja kipisi li nasin alasa ken ala. ijo ala li weka.
+PrintText.PrintContentsEntryLeadsNowhere	ijo “{0}” pi linja kipisi li tawa ma ala lon lipu walo. ona li jo ala e lipu lili.
+PrintText.PrintContentsFilterNotValid	alasa lili “{0}” pi linja kipisi li ken ala. ona li nasin alasa pona ala. ijo ala li weka.
 PrintText.PrintContentsPageLabelsUnsettled	nimi pi lipu lili lon linja kipisi li awen ante. ken la ijo li toki e lipu lili ante tan ma tawa ona.
-PrintText.PrintEncodingKeptUnicode	{0} li toki “Unicode” lon tenpo pini. ilo li kepeken ala nasin nanpa {1} tawa ona.
-PrintText.PrintEncodingNotDecodable	ilo li ken ala lukin e {0} kepeken nasin {1}. ona li kama lon lipu walo kepeken nasin pi toki ona.
+PrintText.PrintEncodingKeptUnicode	{0} li toki “Unicode” lon tenpo pini. ilo li kepeken ala nasin sitelen lili {1} tawa ona.
+PrintText.PrintEncodingNotDecodable	ilo li ken ala lukin e {0} kepeken nasin sitelen lili {1}. ona li kama lon lipu walo kepeken nasin pi toki ona.
 PrintText.PrintFontEmbeddingNotAdjustable	poki nasin li pini e pana insa anu e kipisi pi kulupu sitelen. taso lipu “PDF” li awen pana insa e kipisi pi kulupu sitelen ona.
 PrintText.PrintFontSizeScaleNotValid	linja suli pi kulupu sitelen o jo e suli {0} kepeken pt. lili nanpa wan o lon open. ilo li kepeken linja suli open.
-PrintText.PrintFootnoteNotPrinted	toki anpa "{0}" pi {1} li suli tawa anpa pi lipu lili. lipu walo li ken ala kipisi e ona. tan ni la ona li weka tan lipu walo. o pana e toki anpa lon monsi pi kipisi suli, anu lon monsi pi lipu suli, anu lon ma ona.
-PrintText.PrintFootnoteOnDifferentPage	toki anpa "{0}" lon {1} li lon lipu lili “PDF” {2}. nimi tawa nanpa wan ona li lon lipu lili “PDF” {3}.
+PrintText.PrintFootnoteNotPrinted	toki anpa “{0}” pi {1} li suli tawa anpa pi lipu lili. lipu walo li ken ala kipisi e ona. tan ni la ona li weka tan lipu walo. o pana e toki anpa lon monsi pi kipisi suli, anu lon monsi pi lipu suli, anu lon ma ona.
+PrintText.PrintFootnoteOnDifferentPage	toki anpa “{0}” lon {1} li lon lipu lili “PDF” {2}. nimi tawa nanpa wan ona li lon lipu lili “PDF” {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	kipisi nimi li open. taso toki li lon, nasin toki ona li sona ala. nimi ona li kipisi lon kipisi len taso.
-PrintText.PrintHyphenationPatternsMissing	kipisi nimi tan ilo li alasa ala e ma kipisi lon nimi lukin pi nasin toki {0}.
-PrintText.PrintIndexEntryDuplicated	linja pi nimi ale li jo e nimi "{0}" lon ijo {1}. lipu walo li wan e lipu lili ona lon ijo wan.
+PrintText.PrintHyphenationPatternsMissing	ma kipisi li lon ala nimi lukin pi nasin toki {0}. kipisi nimi tan ilo li ken ala.
+PrintText.PrintIndexEntryDuplicated	linja pi nimi ale li jo e nimi “{0}” lon ijo {1}. lipu walo li wan e lipu lili ona lon ijo wan.
 PrintText.PrintIndexHasNoTerms	linja pi nimi ale lon lipu walo li open. taso lipu suli li jo ala e nimi ona. linja ni li kama ala.
-PrintText.PrintIndexLocatorLeadsNowhere	ijo "{0}" pi linja pi nimi ale li toki e ma pi lon ala lipu walo. ona li jo ala e lipu lili lon ni.
-PrintText.PrintIndexLocatorRepeated	ijo "{0}" pi linja pi nimi ale li tawa sin {1}. ma sinpin ona li toki e ni lon tenpo pini. lipu walo li toki e lipu lili ni lon tenpo wan taso.
-PrintText.PrintIndexLocatorUnresolved	ijo "{0}" pi linja pi nimi ale li tawa {1}. taso lipu suli li jo ala e nimi ona lon ni. lipu walo li weka e lipu lili ni tan linja.
+PrintText.PrintIndexLocatorLeadsNowhere	ijo “{0}” pi linja pi nimi ale li toki e ma pi lon ala lipu walo. ona li jo ala e lipu lili lon ni.
+PrintText.PrintIndexLocatorRepeated	ijo “{0}” pi linja pi nimi ale li tawa sin {1}. ma sinpin ona li toki e ni lon tenpo pini. lipu walo li toki e lipu lili ni lon tenpo wan taso.
+PrintText.PrintIndexLocatorUnresolved	ijo “{0}” pi linja pi nimi ale li tawa {1}. taso lipu suli li jo ala e nimi ona lon ni. lipu walo li weka e lipu lili ni tan linja.
 PrintText.PrintIndexPageLabelsUnsettled	nimi pi lipu lili lon linja pi nimi ale li awen ante. ken la ijo li toki e lipu lili ante tan lipu lili pi nimi ona.
 PrintText.PrintIndexSectionMissing	lipu suli li jo ala e kipisi tawa linja pi nimi ale. linja ni li lon lipu ona lon monsi pi lipu pini. nimi suli ona li tan poki nasin.
 PrintText.PrintInstalledFontAgainstLicense	{0} lipu walo li sitelen e toki kepeken kulupu sitelen ni lon ilo sina. ilo insa li ken ala weka e ona tan lipu “PDF”. o wile e kulupu sitelen ante. pini la o pana e lipu “PDF” tawa jan.
 PrintText.PrintMetadataNeedsPublicationDate	lipu “PDF” li jo e sona lipu “XMP” lon tenpo ni taso: ona li jo e tenpo pana. tan ni la ijo ni li lon ala lipu “PDF”: {0}.
 PrintText.PrintMetadataNotInPdfA	nasin “PDF/A” li ken e nasin sona ona taso. tan ni la ijo ni li lon ala lipu “PDF”: {0}.
-PrintText.PrintNoteReferenceUnresolved	nimi tawa "{0}" lon {1} li tawa toki lili ala lon lipu walo. linja tawa ona li tawa ma ala.
-PrintText.PrintNoteTargetDuplicated	nimi tawa "{0}" lon {1} li tawa nimi “ID” pi ijo ilo {2} lon lipu ona. lipu walo li tawa ijo nanpa wan.
+PrintText.PrintNoteReferenceUnresolved	nimi tawa “{0}” lon {1} li tawa toki lili ala lon lipu walo. linja tawa ona li tawa ma ala.
+PrintText.PrintNoteTargetDuplicated	nimi tawa “{0}” lon {1} li tawa nimi “ID” pi ijo ilo {2} lon lipu ona. lipu walo li tawa ijo nanpa wan.
 PrintText.PrintOutputLanguageNotValid	nasin toki pi poki nasin li nimi pona ala sama “sr-Latn”. ilo li kepeken nasin toki pi lipu suli.
-PrintText.PrintParagraphSpacingModesConflict	poki nasin li open e "weka e ma ala pi leko toki", e "pana e linja pi jo ala lon insa pi leko toki tu". tu ni li ken ala lon poka. tan ni la ilo li kepeken ala tu.
-PrintText.PrintPdfSettingNotApplied	lipu walo li kepeken ala nasin "{0}" sama poki nasin. ilo pi nanpa ante ni li ken ala.
+PrintText.PrintParagraphSpacingModesConflict	poki nasin li open e “weka e ma ala pi leko toki”, e “pana e linja pi jo ala lon insa pi leko toki tu”. tu ni li ken ala lon poka. tan ni la ilo li kepeken ala tu.
+PrintText.PrintPdfSettingNotApplied	lipu walo li kepeken ala nasin “{0}” sama poki nasin. ilo pi nanpa ante ni li ken ala.
 PrintText.PrintPreparationCssRuleNeedsInlineStyles	lawa “CSS” lon poki nasin pi lipu walo li wile e ni: nasin sitelen insa li awen.
 PrintText.PrintPreparationDocumentUnreadable	pilin ilo li ken ala lukin e {0}. ona li kama sama lon lipu walo.
 PrintText.PrintPreparationIndentsKept	ma open pi ma ala li awen sama lon lipu walo, tan ni: ilo li ken ala pana e ma open “CSS” ona: {0}
@@ -2949,7 +2949,7 @@ PrintText.PrintPreparationRegexNeedsTextRule	lon poki nasin pi lipu walo la lawa
 PrintText.PrintPreparationRuleName	lawa {0} pi lipu walo
 PrintText.PrintPreparationRuleNotApplied	ilo li kepeken ala lawa {0} pi lipu walo. {1}
 PrintText.PrintRunningTextDoesNotFit	sewi lipu anu anpa lipu li suli mute: ma selo li jo ala e ma tawa ona, anu toki ona li suli tawa ma toki.
-PrintText.PrintRunningTokenUnknown	sewi lipu anu anpa lipu li jo e "{0}". ilo li sona ala e nimi ni. ona li kama sama lon lipu walo.
+PrintText.PrintRunningTokenUnknown	sewi lipu anu anpa lipu li jo e “{0}”. ilo li sona ala e nimi ni. ona li kama sama lon lipu walo.
 PrintText.PrintShorthandsNotExpanded	toki lili “CSS” {0} lon {1} li awen sama, tan ni: kipisi pi sona insa ona li ken pakala.
 PrintText.PrintLineHeightsNotCompared	suli linja {0} lon {1} li ken ala lon lukin poka tawa suli linja lili nanpa wan, li awen sama.
 PrintText.PrintColorShorthandsNotFiltered	toki lili “CSS” {0} lon {1} li awen e kule ona, tan ni: weka kule li weka ala e kule tan toki lili pi suli ala.
@@ -2957,9 +2957,9 @@ PrintText.PrintStyleSourceLines	{0}, linja {1}
 PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} li open ala e lipu nasin sama lipu nanpa wan. lipu walo la lipu nasin ale li tawa lipu suli ale.
 PrintText.ThePrintLayoutCannotDrawAnImage	lipu walo li ken ala sitelen e sitelen {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	lipu walo li ken ala open e {0}. ijo pi kepeken ona li kama lon lipu walo, taso ona li weka.
-PrintText.ThePrintLayoutCannotReadADocument	ilo li ken ala lukin e {0} kepeken nasin nanpa pi toki ona. ona li kama ala lon lipu walo.
+PrintText.ThePrintLayoutCannotReadADocument	ilo li ken ala lukin e {0} kepeken nasin sitelen lili pi toki ona. ona li kama ala lon lipu walo.
 PrintText.PrintContentNotSupported	{1} li jo e ijo. lipu walo li ken ala pana e ona sama wile pi lipu suli: <{0}>, {2}×. o lukin poka e lipu walo e lipu suli.
-PrintText.PrintFormulaCutOff	nasin nanpa lon {0} li suli tawa lipu lili ona. selo pi lipu lili li kipisi e ona.
+PrintText.PrintFormulaCutOff	toki nanpa lon {0} li suli tawa lipu lili ona. selo pi lipu lili li kipisi e ona.
 PrintText.ThePrintLayoutClipsText	leko li kipisi e toki “{0}” lon insa ona.
 PrintText.ThePrintLayoutDoesNotCarryRootAttributes	lipu walo li kepeken ala sona ilo {1} pi ijo ilo “root” anu “body” lon {0}.
 PrintText.ThePrintLayoutMissesADocument	nasin lukin li jo e {0}. taso lipu suli li jo ala e ona. ona li kama ala lon lipu walo.
@@ -3003,7 +3003,7 @@ ProjectsErrors.ProjectContainsANoncanonicalArchivePath	poki pali li jo e nasin p
 ProjectsErrors.ProjectExceedsTheDecompressedSizeLimit	poki pali open li suli mute. ona li suli tawa suli ken.
 ProjectsErrors.ProjectManifestContainsADuplicateField	lipu lawa pi poki pali li jo e poki sitelen sama tu: {0}
 ProjectsErrors.ProjectManifestIsIncompatibleOrMalformedAtTheProject	lipu lawa pi poki pali li ken ala anu li pakala lon {0}. poki pali li open ala, li ante ala.
-ProjectsErrors.ProjectPageMappingContainsANullCalibrationAnchorThe	ma sama pi lipu lili lon poki pali li jo ala. poki pali li open ala, li ante ala.
+ProjectsErrors.ProjectPageMappingContainsANullCalibrationAnchorThe	ma sama wan pi lipu lili lon poki pali li jo ala. poki pali li open ala, li ante ala.
 ProjectsErrors.ProjectReviewStateIsMissingOrInvalidOptionsProfile	lon pi lukin pona li weka anu li pakala lon poki pali (Options, Profile, Mapping, Reviewed). poki pali li open ala, li ante ala.
 ProjectsErrors.ProjectValidationProfileIsInvalidTheProjectHasNot	poki nasin pi alasa pakala li pakala lon poki pali: {0} poki pali li open ala, li ante ala.
 ProjectsErrors.ProjectVersionIsMissingOrInvalidBookProofSupportsProject	nanpa ante pi poki pali li weka anu li pakala. ilo “BookProof” li ken open e poki pali pi nanpa ante 1, pi nanpa ante 2.
@@ -3018,8 +3018,8 @@ ProjectsErrors.UnsupportedDockingSettings	nasin ni pi kulupu supa li ken ala. na
 ProjectsErrors.UnsupportedSavedLayout	nasin leko awen pi tomo pali li ken ala. nasin open pona li lon sin tawa ona.
 ProjectsErrors.UnsupportedWorkspaceSettings	nanpa ante pi nasin pi tomo pali li ken ala. lukin open li lon sin.
 ProjectsErrors.WorkspaceSettingsCouldNotBeFullyRestoredSaveA	nasin ale pi tomo pali li ken ala lon sin. o awen e lipu sama ken kepeken nimi ante. poki pali mama o ante ala.
-ProofingText.AutocorrectEnabled	open e pona ilo tawa nimi sitelen
-ProofingText.AutocorrectIncludePunctuation	pona kin lon sinpin pi sitelen lili
+ProofingText.AutocorrectEnabled	open e pona ilo tawa nimi pi toki sin
+ProofingText.AutocorrectIncludePunctuation	pona kin lon sinpin pi sitelen pi kalama ala
 ProofingText.AutocorrectListHelp	o sitelen e lawa wan lon linja wan: nasin toki, nimi mama, ijo esun. nena “Tab” li lon insa ona.
 ProofingText.AutocorrectOptionsHelp	nasin ni li tawa poki pali ni, li tawa linja esun ona.
 ProofingText.AutocorrectPreserveCase	awen e suli pi sitelen lili lon nimi sama
@@ -3101,7 +3101,7 @@ ProofingText.ProofingFindingRow	{0} · {1}
 ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · nasin toki {2}\n{3}\nken pona: {4}
 ProofingText.ProofingIssueLine	linja nanpa {0}, palisa nanpa {1}
-ProofingText.ProofingNoReferenceBasis	{0} · pona toki pi lipu wan kepeken lipu nimi kepeken lawa; lipu ante li wile ala lon.
+ProofingText.ProofingNoReferenceBasis	{0} · pona toki pi lipu suli wan kepeken lipu nimi kepeken lawa; ona li wile ala e lipu ante.
 ProofingText.ProofingQueueRequiresCheck	o pali e “alasa” tawa ike toki pi lipu pona ni.
 ProofingText.ProofingStatusAccepted	ken
 ProofingText.ProofingStatusIgnored	lukin ala
@@ -3117,29 +3117,29 @@ ProofingText.RibbonAcceptListedSuggestions	ken e ken pona ale pi linja ni
 ProofingText.RibbonReplaceProofingSuggestion	esun e ken pona pi pona toki
 ProofingText.ToolSourceContext	toki poka pi toki ilo
 ProofingText.ToolSelection	toki wile
-ProofingText.AutocorrectListInvalidEncoding	linja esun tan kama jo o nasin nanpa “UTF-8”.
+ProofingText.AutocorrectListInvalidEncoding	linja esun tan kama jo o kepeken nasin sitelen lili “UTF-8”.
 ProofingText.ConfirmRemoveAllProofingIgnores	sina wile ala wile weka e lukin ala ale pi linja ni?
 ProofingText.ConfirmRemoveOneProofingIgnore	sina wile ala wile weka e lukin ala ni? {0}
-ProofingText.IgnoredProofingSourceUnavailable	ilo li alasa ala e ma pi tenpo ni tawa lukin ala ni.
+ProofingText.IgnoredProofingSourceUnavailable	ilo li ken ala lukin e ma pi tenpo ni tawa lukin ala ni.
 ProofingText.ProofingDictionaryExported	pana weka e lipu nimi tawa {0} li pini.
 ProofingText.ProofingDictionaryImported	ijo pi lipu nimi li kama: {0}.
 ProofingText.ProofingDictionaryTermAdded	nimi li lon lipu nimi.
 ProofingText.ProofingIgnoresRemoved	ijo alasa weka li ken kama sin lon alasa kama.
 ProofingText.ProofingSavedIgnore	{0} · {1} · {2} · {3}
 ProofingText.ProofingTemporaryIgnore	tenpo pali ni · {0} · {1} lon {2}
-ProofingText.AutocorrectTypedWord	pona e nimi sitelen
+ProofingText.AutocorrectTypedWord	pona e nimi pi toki sin
 ProofingText.ChooseProofingDictionaryFile	o wile e lipu ilo pi pini .bookproofdict.
-ProofingText.GrammarAgreement	jan pali en pali li ken ike lon poka lon “{0}”. ken pona: “{1}”.
+ProofingText.GrammarAgreement	nimi pali lon “{0}” li ken sama ala jan pali ona. ken pona: “{1}”.
 ProofingText.InvalidProofingDictionaryFile	o wile e lipu nimi ken tan ilo “BookProof”.
-ProofingText.ProofingDictionaryCannotReplaceInput	o wile e ma tawa lipu nimi. ma ni li ken ala poki pali, li ken ala lipu open ona.
+ProofingText.ProofingDictionaryCannotReplaceInput	o wile e ma tawa lipu nimi. ona o ante tan poki pali, o ante tan lipu open ona.
 ProofingText.ProofingDictionaryFileSize	lipu nimi li jo ala anu li suli tawa suli ken.
 ProofingText.ProofingTextProposal	{0} → {1}
 ProofingText.SelectOneProofingTerm	o wile e nimi wan pi nasin toki wan.
 ProofingText.SpellingUnknownWord	“{0}” li lon ala lipu nimi pi ilo ni.
 ProofingText.TypographyDoubleSpace	ma ala tu
 ProofingText.TypographyFinding	{0}: “{1}” → “{2}”
-ProofingText.TypographyMissingHardSpace	ma ala awen li weka lon sinpin pi sitelen lili
-ProofingText.TypographySpaceBeforePunctuation	ma ala lon sinpin pi sitelen lili
+ProofingText.TypographyMissingHardSpace	ma ala awen li weka lon sinpin pi sitelen pi kalama ala
+ProofingText.TypographySpaceBeforePunctuation	ma ala lon sinpin pi sitelen pi kalama ala
 ProofingText.ProofingFilterEmpty	ijo alasa ala li sama alasa lili ni.
 ProofingText.ProofingOccurrenceIgnored	tenpo pali ni la ilo li lukin ala e ni.
 ProofingText.ProofingIgnoreAllConfirmation	sina wile ala wile lukin ala e ijo alasa sama pi “{0}” lon {1} lon insa pi {2}?
@@ -3152,7 +3152,7 @@ ProofingText.ProofingRestoreRange	pona toki mama o lon sin
 ProofingText.RibbonExcludeSelectionFromProofing	weka e ijo wile tan pona toki
 ProofingText.LiveProofingInvalidDraft	toki pali li pakala. tan ni la alasa awen li lape.
 ProofingText.LiveProofingWaiting	ilo li awen tawa toki pona tan lipu pona.
-ProofingText.ProofingFindingResolved	ijo alasa ni li ken anu li lukin ala lon tenpo pini.
+ProofingText.ProofingFindingResolved	sina ken e ijo alasa ni anu lukin ala e ona lon tenpo pini.
 ProofingText.ProofingReadOnlyPane	lipu mama en lipu “PDF” li lukin taso. o tawa ijo alasa lon lipu pona tawa pona ona anu lukin ala ona.
 ProofingText.RibbonIgnoreAll	lukin ala e ale
 ProofingText.RibbonIgnoreOnce	lukin ala e wan
@@ -3174,7 +3174,7 @@ PublishingText.PublicationFindingListed	lon linja pi lipu tawa
 PublishingText.PublicationFindingMissing	weka
 PublishingText.PublicationFindingNoDrafts	ante ale li kepeken pini
 PublishingText.PublicationFindingPendingDrafts	toki pali ante: {0}; pana weka li kepeken ona
-PublishingText.PublicationFindingValidationAwaitsDrafts	kama li toki e lipu pona awen, li toki ala e toki pali ante: {0}
+PublishingText.PublicationFindingValidationAwaitsDrafts	kama li toki e lipu pona pi kepeken pini, li toki ala e toki pali ante: {0}
 PublishingText.PublicationFindingValidationBlocks	pakala ni li pini e pana weka: {0}
 PublishingText.PublicationFindingValidationCurrent	tan tenpo ni, pakala ala, ken pakala ala
 PublishingText.PublicationFindingValidationErrors	pakala: {0}; poki nasin li ken e pana weka
@@ -3194,7 +3194,7 @@ PublishingText.PublicationReadinessReady	lipu li pona tawa pana weka.
 PublishingText.PublicationReadinessRow	{0} · {1}: {2}
 PublishingText.PublicationReadinessSettle	pona e ijo wile
 PublishingText.PublicationPanel	supa ilo pi pana lipu
-PublishingText.PublicationPanelState	{0} · {1} · kipisi suli {2}. ni li tan lipu pona awen; toki pali {3} li awen. {4}
+PublishingText.PublicationPanelState	{0} · {1} · kipisi suli {2}. ni li tan lipu pona pi kepeken pini; toki pali {3} li awen. {4}
 PublishingText.PublicationReadinessShown	ken pi pana lipu: {0}
 PublishingText.RibbonPublication	pana lipu
 PublishingText.RibbonPublishing	pana tawa jan ale
@@ -3203,7 +3203,7 @@ PublishingText.EpubCheck	EPUBCheck
 PublishingText.RibbonPrintAndPdf	lipu walo / PDF
 PublishingText.RibbonExportGroup	pana weka
 ReadingText.AnnotationColor	kule
-ReadingText.AnnotationColorBlue	laso sewi
+ReadingText.AnnotationColorBlue	laso
 ReadingText.AnnotationColorGreen	laso kasi
 ReadingText.AnnotationColorPink	loje walo
 ReadingText.AnnotationColorYellow	jelo
@@ -3216,9 +3216,9 @@ ReadingText.GoToSourcePage	tawa lipu lili mama
 ReadingText.InkBrushInvalid	o pana e kule sama #RRGGBB, e suli tan {0} tawa {1}.
 ReadingText.InkBrushNotSaved	ilo li ken ala awen e kule e suli.
 ReadingText.InkColorAmber	telo sitelen pi jelo loje
-ReadingText.InkColorBlue	telo sitelen laso sewi
+ReadingText.InkColorBlue	telo sitelen laso
 ReadingText.InkColorCode	kule sama #RRGGBB
-ReadingText.InkColorGreen	telo sitelen laso kasi
+ReadingText.InkColorGreen	telo sitelen pi laso kasi
 ReadingText.InkColorRed	telo sitelen loje
 ReadingText.InkInstrument	ilo
 ReadingText.InkListEntry	telo sitelen ({0})
@@ -3275,7 +3275,7 @@ ReadingText.CleanReadingHidden	tomo pali li lon sin lon lukin.
 ReadingText.CleanReadingShown	supa pi ilo ala: o tawa e luka ilo tawa sewi tawa lukin pi linja ilo. nena “Escape” li lon sin e tomo pali.
 ReadingText.AnnotationMarginBoth	toki lili lon ma selo tu
 ReadingText.AnnotationMarginLeft	toki lili lon ma selo pi poka pilin
-ReadingText.AnnotationMarginNone	ma ala tawa toki lili
+ReadingText.AnnotationMarginNone	ma selo ala tawa toki lili
 ReadingText.AnnotationMarginRight	toki lili lon ma selo pi poka wawa
 ReadingText.AnnotationMarginSide	ma selo pi toki lili
 ReadingText.AnnotationMarginWidth	suli pi ma selo pi toki lili
@@ -3311,7 +3311,7 @@ ReadingText.RibbonNavigation	tawa
 ReadingText.RibbonReading	lukin
 ReadingText.RibbonReviewMarks	lukin pona
 ReadingText.RibbonSourcePages	lipu lili mama
-ReadingText.RibbonTextMarks	sitelen toki sina
+ReadingText.RibbonTextMarks	sitelen lon toki
 ReadingText.RibbonUnderlineText	linja anpa
 ReadingText.AnnotationMarginNarrower	lili e ma selo pi toki lili
 ReadingText.AnnotationMarginWider	suli e ma selo pi toki lili
@@ -3322,8 +3322,8 @@ ReadingText.ReadOpenDesignFirst	o open e lukin lipu.
 ReadingText.SelectABookmark	o wile e ma awen.
 ReadingText.SelectAnAnnotation	o wile e toki sina.
 ReadingText.SelectTextToAnnotate	o wile e toki tawa toki sina.
-ReadingText.NoNextSourcePage	lipu lili mama li lon ala monsi pi ni lon lipu suli.
-ReadingText.NoPreviousSourcePage	lipu lili mama li lon ala sinpin pi ni lon lipu suli.
+ReadingText.NoNextSourcePage	lipu lili mama ante li lon ala monsi pi lipu lili ni lon lipu suli.
+ReadingText.NoPreviousSourcePage	lipu lili mama ante li lon ala sinpin pi lipu lili ni lon lipu suli.
 ReadingText.NoSourcePages	lipu suli ni li jo ala e linja pi lipu lili, li jo ala e open pi lipu lili.
 ReadingText.SourcePageLabelShared	lipu lili {0} li jo e nimi {1}
 ReadingText.SourcePagePlace	lipu lili mama {0} · {1} tan {2}
@@ -3367,9 +3367,9 @@ ReferenceUiText.CitationStyleImported	{0} (kama)
 ReferenceUiText.CitationStyleProjectMarker	{0} · nasin pi poki pali
 ReferenceUiText.CitationStyleLocale	nasin toki pi nimi pi lipu sona
 ReferenceUiText.CitationStyleLocaleDefault	open pi nasin ni
-ReferenceUiText.CitationLocaleEnglishUnitedStates	toki Inli (United States)
-ReferenceUiText.CitationLocaleSerbianLatin	toki Sopisi (Latin)
-ReferenceUiText.CitationLocaleSerbianCyrillic	toki Sopisi (Cyrillic)
+ReferenceUiText.CitationLocaleEnglishUnitedStates	toki Inli (ma Mewika)
+ReferenceUiText.CitationLocaleSerbianLatin	toki Sopisi (sitelen “Latin”)
+ReferenceUiText.CitationLocaleSerbianCyrillic	toki Sopisi (sitelen “Cyrillic”)
 ReferenceUiText.CitationStyleDetails	{0} · {1} · sin {2}
 ReferenceUiText.CitationStyleOriginBundled	nasin insa
 ReferenceUiText.CitationStyleOriginImported	ona li kama tan lipu ilo lon ilo sina, li awen lon poki pali
@@ -3378,7 +3378,7 @@ ReferenceUiText.CitationFormatAuthor	jan sitelen
 ReferenceUiText.CitationFormatNumeric	nanpa
 ReferenceUiText.CitationFormatLabel	nimi
 ReferenceUiText.CitationFormatNote	toki lili
-ReferenceUiText.CitationFormatUnknown	nasin nimi li toki ala
+ReferenceUiText.CitationFormatUnknown	ijo ala li toki e nasin nimi
 ReferenceUiText.CitationStyleVersionChanged	poki pali li wile e nasin insa lon tenpo pini. ona li ante (nanpa ante awen {0}). sina kepeken sin e ona la nanpa ante pi tenpo ni li awen.
 ReferenceUiText.CitationStyleAllRendered	lukin lili li sitelen e ale pi nasin ni.
 ReferenceUiText.CitationStyleFindings	lukin lili li sitelen ala e ijo {0}:
@@ -3480,7 +3480,7 @@ ReferenceUiText.ReferenceUsageAmbiguous	toki sama li lon poka; ilo li ken ala so
 ReferenceUiText.ReferenceUsageTextChanged	toki pi nimi ni li ante
 ReferenceUiText.ReferenceUsageGoTo	tawa nimi pi lipu sona
 ReferenceUiText.ReferenceUsageOpened	nimi pi lipu sona li open lon {0}.
-ReferenceUiText.ReferenceUsageContextChanged	ilo li ken ala alasa e nimi pi lipu sona lon toki pi tenpo ni. o lukin e toki ilo e ante pi kepeken ala.
+ReferenceUiText.ReferenceUsageContextChanged	ilo li ken ala lukin e nimi pi lipu sona lon toki pi tenpo ni. o lukin e toki ilo e ante pi kepeken ala.
 ReferenceUiText.ReferenceUsageNoPlaces	lipu pona li jo ala e nimi pi lipu sona ni.
 ReferenceUiText.ReferenceUsageFilter	alasa lon lipu sona
 ReferenceUiText.ReferenceUsageOrigin	tan {0}, tomo lipu {1}
