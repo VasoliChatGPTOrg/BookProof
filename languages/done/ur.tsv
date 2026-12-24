@@ -1637,7 +1637,7 @@ FormattingText.RibbonDehyphenate	ہائفن ہٹا کر جوڑیں
 FormattingText.RibbonLatinCyrillic	لاطینی ← سیریلک
 FormattingText.RibbonLigatures	لگیچر
 FormattingText.RibbonQuotes	واوین
-FormattingText.RibbonTransliterate	رسم الخط بدلیں
+FormattingText.RibbonTransliterate	نقل حرفی کریں
 FormattingText.RibbonUnicodeNormalization	Unicode معیار بندی
 FormattingText.RibbonWhitespaceCleanup	خالی جگہوں کی صفائی
 FormattingText.CssDeclarationApplied	لاگو: {0} {{ {1} }} · {2}:{3}
