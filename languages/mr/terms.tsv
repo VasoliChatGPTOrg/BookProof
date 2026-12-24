@@ -283,3 +283,20 @@ Underline	अधोरेखित
 ! Rendered text	रेंडर केलेला मजकूर
 ! Look up (dictionary)	अर्थ पाहा for the caption; शब्द शब्दकोशात पाहा in sentences
 ! Attach	संलग्न करा
+! Gender of चिन्हक	Neuter: पृष्ठ चिन्हक जोडले, plural पृष्ठ चिन्हके
+! Gender of ॲट्रिब्यूट	Neuter: हे ॲट्रिब्यूट, plural ही ॲट्रिब्यूट, घटकाची ॲट्रिब्यूट
+! Gender of सेटिंग	Neuter: हे सेटिंग, plural ही सेटिंग्ज, … सेटिंग्ज बदलली; oblique सेटिंग्जमध्ये, या सेटिंग्जनुसार
+! Gender of EPUB, PDF	EPUB neuter (सुधारित प्रतीचे EPUB); PDF feminine (PDF उघडली)
+! Enter (a value)	लिहा, not एंटर करा
+! and	आणि in captions, not व
+! Cleanup	साफसफाई (feminine)
+! Severity, category	गंभीरता, वर्गवारी (both feminine)
+! Semantic, semantics	अर्थसूचक; noun अर्थरचना
+! Syntax	सिंटॅक्स (masculine)
+! Float (panel, tab)	तरंगते करा; it agrees with the noun: तरंगता (टॅब). CSS float = फ्लोट
+! Preserve, retain	कायम ठेवा, not जपा
+! Backlink	परतीची लिंक
+! Restore, replace, undo	restore = पुनर्संचयित करा, or परत येते after an undo; replace = पुनर्स्थित करा; a replacement = बदली, बदली मजकूर; undo = पूर्ववत करा, मागे घ्या. Never पुनर्स्थापना
+! Validation profile	वैधता प्रोफाइल
+! Printed (page of the paper edition)	छापील; what BookProof prints is मुद्रित
+! Inherited	वारशाने मिळालेले

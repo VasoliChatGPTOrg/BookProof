@@ -1,0 +1,295 @@
+Original	मूलं
+Revision	संसोहणं
+Draft	पंडुलेहो
+Comparison	तुलणा
+Changes	परिवत्तणाइं
+Correction	सुद्धी
+Reviewed	समिक्खिअं
+Synchronization	सहगमणं
+Code	संकेओ
+Design	विण्णासो
+Split	विहत्तं
+Workspace	कम्मट्ठाणं
+Panels	फलआइं
+Inspector	णिरिक्खओ
+Recovery versions	उद्धाररूअंतराइं
+Annotations	टीआओ
+Highlight	उज्जोओ
+Bookmarks	पोत्थअचिंधाइं
+Ink	मसी
+OCR	OCR
+Scan	पडिबिंबं
+Source coordinates	उग्गमट्ठाणाइं
+Rules	णिअमा
+Dry run	परिक्खापओओ
+Accept	पडिच्छेह
+Reject	पडिसेहेह
+Soft hyphen	गूढसंधिरेहा
+Contents	विसआणुक्कमो
+Index	सद्दसूई
+Manifest	संचिआसूई
+Reading order (spine)	पढणक्कमो (spine)
+Page list	पिट्ठावली
+Page marker	पिट्ठचिंधं
+Page break	पिट्ठच्छेओ
+Metadata	परिअअवत्थूइं
+Resources	साहणाइं
+Anchor	णंगरो
+Footnote	पाअटिप्पणं
+Endnote	अंतटिप्पणं
+Caption	णिद्देसवअणं
+Heading	सीसअं
+Styles	रीईओ
+Theme	वण्णसोहा
+Proofing	पाढसोहणं
+Spelling	अक्खरसुद्धी
+Grammar	वाअरणं
+Dictionary	सद्दकोसो
+Suggestion	सूअणा
+Validation	पमाणपरिक्खा
+Findings	उवलद्धीओ
+Problems	दोसा
+Citations	उद्धरणाइं
+Bibliography	गंथावली
+References	संदब्भा
+Locator	ठाणणिद्देसो
+Citation style	उद्धरणरीई
+edition	आवित्ती
+Print profile	मुद्दणरूअरेहा
+Preflight	मुद्दणपुव्वपरिक्खा
+Imposition	पिट्ठट्ठावणं
+Signature 16	पत्तगोच्छो 16
+Bleed	बाहिरवित्थारो
+Crop marks	छेअचिंधाइं
+Gutter	बंधणोआसो
+Creep per sheet	पत्तपडे पत्तपडे सरणं
+Running header	पिट्ठसीसपंती
+Duplex	उहअपासं
+Booklet	पोत्थिआ
+Hyphenation	सद्दच्छेओ
+Minimum widow lines	जहण्णाओ विहवपंतीओ
+Minimum orphan lines	जहण्णाओ अणाहपंतीओ
+PDF outline / bookmarks	PDF-संखेवो / पोत्थअचिंधाइं
+Transliteration	लिविअंतरं
+Accessibility	सुलहत्तणं
+Image without alternative text	विअप्पपाढेण विणा चित्तं
+Text with too little contrast	अइमंदेण वण्णभेएण पाढो
+Language	भासा
+Open	उग्घाडेह
+Save	रक्खेह
+Save as	अण्णणामेण रक्खेह
+Close	पिहेह
+Cancel	णिवारेह
+Apply	पउंजेह
+OK	होउ
+Yes	आम
+No	णहि
+Insert	णिवेसेह
+Delete	फुसेह
+Remove	अवणेह
+Replace	आएसं करेह
+Edit	संपाएह
+Add	जोडेह
+Undo	णिअत्तेह
+Redo	पुणो करेह
+Copy	पडिलिहेह
+Cut	छिंदेह
+Paste	लाएह
+Find	ढंढोलेह
+Search	गवेसेह
+Filter	गालेह
+Select	चिणेह
+Choose	वरेह
+Show	दंसेह
+Hide	गोवेह
+Move up	उवरिं णेह
+Move down	हेट्ठं णेह
+Rename	णामं परिवत्तेह
+Discard	उज्झेह
+Restore	पुणो आणेह
+Reset	पढमं व करेह
+Refresh	पुणो दंसेह
+Update	णवीकरेह
+Import	आणेह
+Export	णीणेह
+Preview	पुव्वदंसणं
+Print	मुद्देह
+Publish	पआसेह
+Run	पवत्तेह
+Stop	थंभेह
+Continue	अणुवत्तेह
+Retry	पुणो जअह
+Browse	पलोएह
+New	णवं
+Duplicate	दुउणेह
+Merge	मेलेह
+Undock	विमोएह
+Zoom	वड्ढणं
+Settings	ववत्थाओ
+Preferences	रुईओ
+Options	विअप्पा
+Default	सहावसिद्धं
+Custom	सच्छंदं
+Automatic	सअंचलं
+None	ण किं पि
+All	सव्वं
+Current	संपइअं
+Previous	पुव्वं
+Next	अणंतरं
+First	पढमं
+Last	चरिमं
+File	संचिआ
+Folder	पेडिआ
+Path	मग्गो
+Document	लेहो
+Book	पोत्थअं
+Project	पकप्पो
+Edition	आवित्ती
+Chapter	अज्झाओ
+Section	खंडो
+Page	पिट्ठं
+Paragraph	अणुच्छेओ
+Sentence	वक्कं
+Word	सद्दो
+Character	अक्खरं
+Line	पंती
+Column	खंभो
+Row	ओली
+Cell	कोट्ठओ
+Table	सारणी
+List	आवली
+Image	चित्तं
+Cover	आवरणं
+Link	संबंधो
+Target	लक्खं
+Label	णामपत्तं
+Note	टिप्पणं
+Marker	चिंधं
+Selection	चिणिअं
+Caret	लेहणचिंधं
+Range	पसरो
+Block	पिंडो
+Element	अवअवो
+Attribute	गुणो
+Property	धम्मो
+Value	मुल्लं
+Class	वग्गो
+Tag	लंछणं
+Selector	वरणसुत्तं
+Style sheet	रीइपत्तं
+Source	उग्गमो
+Text	पाढो
+Font	अक्खररूअं
+Size	परिमाणं
+Spacing	अंतरं
+Margin	उवंतो
+Indent	पवेसो
+Alignment	समत्तणं
+Colour	वण्णो
+Border	मेरा
+Layout	रअणा
+Panel	फलअं
+Tab	पण्णं
+Window	गवक्खो
+Dialog	संलावो
+Ribbon	पट्टिआ
+Toolbar	उवअरणपट्टिआ
+Status bar	अवत्थापट्टिआ
+Button	कीलओ
+Field	खेत्तं
+Shortcut	लहुमग्गो
+Command	आणा
+View	दंसणं
+Theme	वण्णसोहा
+Light	उज्जलं
+Dark	कसणं
+High contrast	उक्किट्ठो वण्णभेओ
+Error	खलिअं
+Warning	अवहाणं
+Message	संदेसो
+Valid	पमाणिअं
+Invalid	अप्पमाणिअं
+Unsaved	अरक्खिअं
+Saved	रक्खिअं
+Applied	पउत्तं
+Pending	सेसं
+Missing	णट्ठं
+Empty	सुण्णं
+Unknown	अण्णाअं
+Available	लब्भं
+Unavailable	अलब्भं
+Read only	पढणमेत्तं
+Printer	मुद्दणजंतं
+Paper	पत्तं
+Sheet	पत्तपडो
+Header	सीसपंती
+Footer	पाअपंती
+Outline	संखेवो
+Profile	रूअरेहा
+Reader	पाढओ
+Editor	संपाअओ
+Author	गंथआरो
+Title	णामहेअं
+Publisher	पआसओ
+Year	वरिसं
+Language	भासा
+Library	पोत्थआलओ
+Collection	संगहो
+Record	अहिलेहो
+Item	पअत्थो
+Identifier	परिअअचिंधं
+API key	API-कुंचिआ
+Account	लेक्खअं
+Password	गूढसद्दो
+Rule	णिअमो
+Pattern	पडिमाणं
+Regular expression	णिअमिअसुत्तं
+Match	संवाओ
+Replacement	आएसो
+History	इइहासो
+Version	रूअंतरं
+Backup	रक्खापडिलेहो
+Report	विण्णत्ती
+Result	फलं
+Quotation marks	उत्तिचिंधाइं
+Dash	रेहा
+Superscript	उवरिक्खरं
+Subscript	हेट्ठक्खरं
+Bold	थोरं
+Italic	वंकं
+Underline	हेट्ठरेहा
+! Commands	Imperative plural in -ह: उग्घाडेह, रक्खेह, चिणेह. Buttons, menus, dialog titles and help all use it. Never an infinitive
+! Address	The reader is तुम्हे; normally the bare imperative, no word for “please”
+! Cannot / must	“cannot” = infinitive in -उं + ण तीरइ (रक्खिउं ण तीरइ); “must” = gerundive in -अव्वं (चिणिअव्वं); “not yet” = अज्ज वि ण; “only” = केवलं / च्चेअ; “if … then” = जइ … ता; “without” = instrumental + विणा
+! Done / in progress	Done: participle without a subject (रक्खिअं, पउत्तं, अवणिअं), agreeing with the noun. In progress: passive in -इज्जइ + … (आणिज्जइ…)
+! Sequence of acts	Absolutive in -ऊण: चिणिऊण, उग्घाडिऊण
+! Quotation marks	“…”, inside them ‘…’; also for '{0}' in English
+! Punctuation	Full stop, comma, colon without a space before, ellipsis …; no danda (।)
+! Digits	Western digits 0–9, because the program inserts such numbers
+! Numbers	Noun in the plural before the number: पंडुलेहा: {0}. In a sentence: … (संखा: {0}) or पंडुलेहा: {0}
+! Foreign words	Latin words keep their script and take no ending. Put them in a compound with a hyphen before a Prakrit noun that takes the ending: EPUB-पोत्थअं, HTML-लेहस्स, CSS-णिअमा. An argument stands beside such a noun: “{0}” इइ संचिआ
+! Command named in a sentence	In quotation marks: “पउंजेह” पेल्लेह; “णिअत्तेह” तं णिअत्तेइ
+! Gender	Masculine: लेहो, पंडुलेहो, णिअमो, अवअवो, पिंडो, संबंधो, अणुच्छेओ, अज्झाओ, खंडो, पाढो, सद्दो, गुणो, वग्गो. Neuter: मूलं, संसोहणं, परिवत्तणं, साहणं, पोत्थअं, पिट्ठं, चित्तं, सीसअं, वरणसुत्तं. Feminine: संचिआ, पंती, रीई, ववत्था, आवली, भासा, सारणी
+! Endings	Gen. -स्स, pl. -ाणं; loc. -म्मि, pl. -ेसु; instr. -ेण, pl. -ेहिं; neuter pl. -ाइं; feminine oblique -ाए, -ीए, pl. -ाओ, -ीओ. Never य as a glide: write पोत्थअं, not पोत्थयं
+! and / or	“and” = अ after a vowel, च after anusvara; तह between clauses. “or” = वा
+! Content document	विसअलेहो
+! Plan, stage (automation)	जोअणा, सोवाणं
+! Step (undo)	पअं; “as one step” = एक्केण पएण
+! Click, press / drag	पेल्लेह / कड्ढेह; double-click = दोवारं पेल्लेह; key = कुंचिआ; arrow keys = बाणकुंचिआओ
+! Change (verb)	परिवत्तेह; unchanged = अपरिवत्तिअं; proposed change = पत्थाविअं परिवत्तणं
+! Move	णेह; go to = वच्चेह
+! Clipboard	पडिलेहफलअं; a copy = पडिलेहो
+! Entry (list, contents)	पअत्थो
+! Whitespace, space	रित्तट्ठाणं
+! Byte, pixel, folder	byte = अट्ठअं, pixel = चित्तबिंदू, folder = पेडिआ
+! Wrap / unwrap (element)	वेढेह / उव्वेढेह
+! Syntax	पअरअणा
+! Browser	पलोअओ
+! Look up (dictionary)	सद्दं पेक्खेह; headword = सीससद्दो
+! Review	समिक्खा; to review = समिक्खेह
+! Formatting	रूअविहाणं
+! Typography	अक्खरकला
+! Pin / unpin (tab)	कीलेह / उक्कीलेह
+! Declared	घोसिअं; declaration = घोसणा
+! Structure	संठाणं
+! Drafts are kept	पंडुलेहा रक्खिआ
