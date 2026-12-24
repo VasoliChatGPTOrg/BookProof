@@ -33,8 +33,8 @@
 2433	Mga setting ng sheet
 2434	Laki ng sheet
 2435	Panatilihin ang mga istilo ng source
-2436	Puwang pagkatapos sa print
-2437	Puwang bago sa print
+2436	Print: puwang pagkatapos
+2437	Print: puwang bago
 2438	Pagtukoy ng mga nilalaman
 2439	Lugar ng mga nilalaman
 2440	Transliterasyon
@@ -238,7 +238,7 @@
 2638	I-filter ang mga font declaration
 2639	I-filter ang mga margin
 2640	I-filter ang padding
-2641	Font ng katawan
+2641	Font ng pangunahing teksto
 2642	Mga ligature sa font shaping
 2643	Preset ng footer
 2644	Distansya ng footer
@@ -250,9 +250,9 @@
 2650	Calibration ng printer: inililipat ang harap ng bawat sheet habang ipini-print, para bumawi sa lugar kung saan ito inilalagay ng printer. Naglilipat pakanan at pababa ang mga positibong value.
 2651	Patayong offset ng harap
 2652	Romanong numero sa front matter
-2653	Mga pahina pahalang
+2653	Mga pahina nang pahalang
 2654	Ginagamit ng N-up na imposisyon: ilang pahina ang magkakatabi sa bawat panig ng sheet.
-2655	Mga pahina pababa
+2655	Mga pahina nang pababa
 2656	Ginagamit ng N-up na imposisyon: ilang row ng pahina ang nasa bawat panig ng sheet.
 2657	Gutter ng binding
 2658	Posisyon ng gutter
@@ -266,7 +266,7 @@
 2666	Imposisyon
 2667	Indent ng unang linya
 2668	Heading ng indeks
-2669	Ang heading ng naka-print na indeks na walang sariling seksyon ng indeks sa aklat at nasa likod ng huling dokumento. Pinananatili ng indeks na nasa seksyon ng aklat ang heading ng seksyong iyon. Kapag hindi itinakda, ang heading ay ang salita para sa indeks sa wika ng output. Kapag walang laman, walang ipi-print na heading.
+2669	Ang heading ng naka-print na indeks na walang sariling seksyon ng indeks sa aklat at kasunod ng huling dokumento. Pinananatili ng indeks na nasa seksyon ng aklat ang heading ng seksyong iyon. Kapag hindi itinakda, ang heading ay ang salita para sa indeks sa wika ng output. Kapag walang laman, walang ipi-print na heading.
 2670	{0} mula sa CSS ng aklat
 2671	default na {0}
 2672	{0} mula sa output device

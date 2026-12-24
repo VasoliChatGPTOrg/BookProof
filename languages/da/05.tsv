@@ -56,7 +56,7 @@
 1256	Anvend på valgte afsnit
 1257	Anvend gennemgåede rettelser
 1258	Bind angivne ord til det næste ord med et hårdt mellemrum
-1259	Tomme felter nedarves fra bogen. Eksisterende indlejrede erklæringer og !important-regler kan tilsidesætte en navngiven stil.
+1259	Tomme felter nedarves fra bogen. Eksisterende inline-erklæringer og !important-regler kan tilsidesætte en navngiven stil.
 1260	Designets navn
 1261	Bordeaux
 1262	Klassisk blæk
@@ -179,7 +179,7 @@
 1379	Angivet af {0} i {1}, linje {2}: {3}
 1380	{0} … {1}   {2}
 1381	Anførselstegn er indsat.
-1382	Skik for anførselstegn
+1382	Type anførselstegn
 1383	Engelske dobbelte
 1384	Engelske enkelte
 1385	Guillemets
@@ -189,7 +189,7 @@
 1389	Enkelte guillemets
 1390	Lige dobbelte
 1391	Lige enkelte
-1392	Brug sprogets skik
+1392	Følg sprogets regler
 1393	Fjern bløde bindestreger
 1394	Fjern bløde bindestreger
 1395	Fjern
@@ -261,7 +261,7 @@
 1461	Flet
 1462	Stile, der definerer samme tag med de samme egenskaber, er afkrydset fra starten. Overskrifter, citater og andre roller holdes adskilt, medmindre du afkrydser dem.
 1463	Stile, der skal flettes ind i den
-1464	Referencer, der flyttes til den bevarede stil: {0}; definitioner, der forlader kataloget: {1}.
+1464	Referencer, der flyttes til den bevarede stil: {0}; definitioner, der fjernes fra kataloget: {1}.
 1465	Stil, der bevares
 1466	Navn
 1467	Ikke brugt i denne bog endnu.
@@ -276,7 +276,7 @@
 1476	Referencer til {1} erstattet med {2}: {0}. Fortryd gendanner dem.
 1477	Erstat
 1478	Aktuelt dokument ({0})
-1479	Kun den valgte stils klasse ændres på hvert fundet element. Andre klasser, indlejrede stile og lokale tilsidesættelser bevares, og erstatningen er ét trin, der kan fortrydes.
+1479	Kun den valgte stils klasse ændres på hvert fundet element. Andre klasser, inline-stile og lokale tilsidesættelser bevares, og erstatningen er ét trin, der kan fortrydes.
 1480	Fundne elementer
 1481	Bevaret: {0} · afsnit {1} · <{2}> {3} (den nye stil kræver et andet tag)
 1482	Erstat stil

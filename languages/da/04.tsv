@@ -161,8 +161,8 @@
 1061	Vælg et billede eller en skrifttype i revisionen under Bog for at erstatte det.
 1062	Tilføj dokument
 1063	Find referencer
-1064	Flyt frem i læserækkefølgen
-1065	Flyt tilbage i læserækkefølgen
+1064	Flyt tidligere i læserækkefølgen
+1065	Flyt senere i læserækkefølgen
 1066	Fjern fil
 1067	Omdøb fil
 1068	{0} er tilføjet. Fortryd fjerner det igen.
@@ -181,8 +181,8 @@
 1081	Tilføj et dokument efter det valgte
 1082	Omdøb den valgte fil
 1083	Fjern den valgte fil
-1084	Flyt det valgte dokument frem
-1085	Flyt det valgte dokument tilbage
+1084	Flyt det valgte dokument til en tidligere plads
+1085	Flyt det valgte dokument til en senere plads
 1086	Åbn en revision i EPUB-format for at tilføje, omdøbe, fjerne eller flytte dens filer.
 1087	Vælg først en fil i revisionen under Bog.
 1088	Afdelingsskift
@@ -201,7 +201,7 @@
 1101	SVG uden titel eller betegnelse
 1102	Tabel uden overskriftsceller
 1103	Alle kategorier
-1104	Alle alvorligheder
+1104	Alle alvorlighedsgrader
 1105	Tillad style-attributter på elementer
 1106	Tillad kontrollerede genererede stilklasser
 1107	Attributter
@@ -264,7 +264,7 @@
 1164	 · Kladder er ikke valideret (ventende: {0})
 1165	Fejl: {0} · advarsler: {1} · forslag: {2}
 1166	Valideringsproblemer
-1167	Fejl, advarsler og forslag til anvendt indhold. Tryk på Enter, eller dobbeltklik for at åbne den kontrollerede kildetekst. Ventende kladder bevares.
+1167	Fejl, advarsler og forslag fra det anvendte indhold. Tryk på Enter, eller dobbeltklik for at åbne den kontrollerede kildetekst. Ventende kladder bevares.
 1168	Valideringsprofil
 1169	Validering og eksport kontrollerer revisionen mod denne profil. Når en ændring anvendes, registreres den i projektet og gemmes med det; ét navn pr. linje.
 1170	Regel: {0}

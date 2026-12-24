@@ -54,7 +54,7 @@
 5154	Markerar text som skiljer sig mellan de jämförda böckerna. När markeringarna stängs av behålls jämförelsen, dess filter och den valda ändringen. Markeringarna hamnar aldrig i boken.
 5155	Vill du ta bort {0} från projektet?
 5156	Uppdatera poster från Zotero
-5157	Radavstånd
+5157	Radhöjd
 5158	Välj en originalbok eller PDF att jämföra revisionen med
 5159	Redigera
 5160	Jämför
@@ -98,7 +98,7 @@
 5198	Granska
 5199	Omslag
 5200	Innehåll och register
-5201	Kolumntitlar
+5201	Sidhuvud och sidfot
 5202	Utdata
 5203	Ark och bindning
 5204	Utskriftsområde
@@ -186,12 +186,12 @@
 5286	FÖRE\n{0}\n\nEFTER\n{1}
 5287	Hela boken
 5288	Ogiltig profil.
-5289	Den aktiva valideringsprofilen tillåter inte den kopierade inline-formateringen.
+5289	Den aktiva valideringsprofilen tillåter inte den kopierade teckenformateringen.
 5290	{0} och {1} till
 5291	Den aktiva valideringsprofilen tillåter inte {0}. Redigera utkasten eller ändra profilen uttryckligen. Utkasten är bevarade.
 5292	Om utkasten tillämpas uppstår {0}. Åtgärda utkasten. De är bevarade och boken är oförändrad.
 5293	{0} saknas i valideringsprofilen.
-5294	Den kopierade inline-formateringen innehåller en markering som inte stöds.
+5294	Den kopierade teckenformateringen innehåller en markering som inte stöds.
 5295	Varje ersättningsrad måste ha exakt tre tabbavgränsade kolumner.
 5296	Ordet {0} har motstridiga ersättningar för {1}.
 5297	Rita på ett stycke för att lägga till pennanteckningar.
@@ -209,7 +209,7 @@
 5309	Ett namn på inloggningsuppgifter består av 1 till 64 ASCII-bokstäver, siffror, bindestreck, understreck eller punkter.
 5310	Systemet har ingen säker lagring av inloggningsuppgifter, så hemligheten sparades inte.
 5311	Referensbiblioteket svarade i en form som BookProof inte kan läsa.
-5312	Skrivbordets referensbibliotek läses bara från den här datorn.
+5312	Referensbiblioteket i skrivbordsprogrammet läses bara från den här datorn.
 5313	Referensbiblioteksprogrammet svarar inte på den här datorn.
 5314	Mitt bibliotek
 5315	Tjänsten erbjuder inte det referensbiblioteket.

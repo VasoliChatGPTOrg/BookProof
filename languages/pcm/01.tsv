@@ -14,12 +14,12 @@
 14	Change wey e propose: {0}. Element wey e select: {1}. Document wey change: {2}. Change wey stylesheet dey override: {3}.
 15	Di rule dem dey run as dem dey for di list. Each rule dey change di style attribute of di element dem wey im selector choose inside di content document dem of di Revision; e no dey edit any stylesheet and e no dey load or run anytin. Test run no dey change anytin; Apply dey write di change dem wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
 16	Di validation profile wey dey active no allow inline style, so Apply no go work; first allow dem for di validation profile.
-17	style attribute
+17	di style attribute
 18	nobody declare am
 19	Don accept · {0}. {1} · {2} · {3}: {4} → {5}
 20	You no fit accept am · {0}. {1} · {2} · {3}: one link for {5} dey point to “{4}”
 21	Don reject · {0}. {1} · {2} · {3}: {4} → {5}
-22	Operation
+22	Wetin to do
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Selector or XPath
 25	Change wey e propose: {0}. Element wey e select: {1}. Document wey change: {2}. Change wey go break link: {3}.
@@ -47,7 +47,7 @@
 47	One document no gree di move; nothing fit write.
 48	Element dem to move
 49	Accept am
-50	Accept all
+50	Accept all of dem
 51	Di one wey you accept: {0} of {1}.
 52	Apply di change dem wey you accept
 53	Don accept · {0}. {1} · {2}: “{3}” → “{4}”
@@ -72,12 +72,12 @@
 72	Change wey e propose: {0}. Match: {1}. Document wey change: {2}. Empty match wey e skip: {3}.
 73	↵
 74	Reject am
-75	Reject all
+75	Reject all of dem
 76	Add rule
 77	Rule {0}
 78	Document dem wey di rule dey read
 79	Di rule dey on
-80	Match
+80	How to match
 81	Rule dem
 82	Exact text
 83	Follow letter case
@@ -102,10 +102,10 @@
 102	Di rule dem dey run as dem dey for di list, for di text of di content document dem of di Revision, dem no dey ever touch im markup. Test run no dey change anytin; Apply dey write di change dem wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
 103	Import rule dem
 104	We don import {0} rule from {1}; do di test run again.
-105	Di rule dem no export: {0}
-106	Di rule dem no import: {0}
+105	We no export di rule dem: {0}
+106	We no import di rule dem: {0}
 107	⇥
-108	{0}. Evidence: {1}
+108	{0}. Di evidence: {1}
 109	{0} · {1}
 110	we sure well well
 111	we no too sure
@@ -119,10 +119,10 @@
 119	ASCII spelling (sometin dey lost)
 120	E dey spell letter wey get mark for ASCII, like đ as dj and ß as ss. Evri change dey lose information and e dey carry warning; word wey no get ASCII spelling, like Cyrillic word, go stay as dem write am.
 121	{0} ⚠
-122	Serbian Cyrillic to Latin
+122	Change Serbian Cyrillic to Latin
 123	E dey normalize di author text for evri content document of di Revision, e no dey ever touch im markup, attribute, comment, code or address. Di preview dey read copy of di Revision and im draft dem wey correct; review each change and apply di ones wey you accept as one step wey Undo fit reverse. Di Original no dey ever change.
 124	Normalization
-125	Serbian Latin to Cyrillic
+125	Change Serbian Latin to Cyrillic
 126	E follow di rule dem wey dem write down, no doubt dey.
 127	E dey write evri quotation mark, ellipsis and dash for ASCII, for system wey no dey accept any oda tin.
 128	Simple punctuation
@@ -140,33 +140,33 @@
 140	Di option dem don change afta di preview. See am first again to list di change dem of dis option dem.
 141	Change wey e propose: {0}. Document wey change: {1}. Place wey stay as dem write am: {2}.
 142	Store setting dem
-143	no break
+143	break no dey
 144	page break bifor
 145	dey start for right-hand page
 146	dey start for left-hand page
 147	 / 
 148	Match {0}: {1} for {2}, line {3}, column {4}, element <{5}>, anchor #{6}. Di source dey show as dem write am; di book no change.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
-150	Preview di setting dem to see wetin dem match. Preview no dey change anytin.
-151	Di setting dem don change afta di preview. Preview again to see wetin dis setting dem match.
+150	See di setting dem first to know wetin dem match. Preview no dey change anytin.
+151	Di setting dem don change afta di preview. See am first again to know wetin dis setting dem match.
 152	E dey show you wia di print go find chapter start, page break, wia reading dey start, di first image and di contents list entry dem for evri spine document of di Revision. Di preview dey read copy of di Revision and im draft dem wey correct, and e dey list each match wit im document, line, column and element. Nothing for di book dey change: Store setting dem dey keep dis setting dem for di print profile as one step wey di Undo of di Inspector fit reverse. Di Original no dey ever change.
 153	Find structure
-154	Chapter start ({0})
+154	Chapter dey start ({0})
 155	Contents list level {0}
-156	Break rule ({0})
+156	Rule for break ({0})
 157	First image, wey no go enta di print: {0}
 158	Reading dey start here
 159	rule wey dey up, {0}
 160	Chapter start: {0}. Page break: {1}. Contents list entry by level: {2}. Document wey we no read: {3}.
 161	Document dem wey we no read
-162	Add CSS stage
-163	Add HTML stage
-164	Add move stage
-165	Add text stage
+162	Add stage for CSS
+163	Add stage for HTML
+164	Add stage to move
+165	Add stage for text
 166	We don apply {0} stage of di plan to {1} document as one step.
 167	Apply di stage dem wey you choose
 168	{0} (e stand ontop change wey you reject)
-169	{0} (new)
+169	{0} (new one)
 170	{0}. {1} · {2}: “{3}” → “{4}”
 171	; 
 172	Document dem wey di plan dey change
@@ -182,9 +182,9 @@
 182	Di test run dey start…
 183	Test run: {0} stage run, {1} change for {2} document. Nothing don apply yet.
 184	Edit rule dem
-185	Export plan
-186	Import plan
-187	Move
+185	Export di plan
+186	Import one plan
+187	Carry am go
 188	Comot stage
 189	{0}. {1}: change {2}, document {3}
 190	{0}. {1}: e no gree — {2}
@@ -213,14 +213,14 @@
 213	We don store di structure setting dem for di print profile; di Undo of di Inspector fit reverse am. Di book no change.
 214	Di print profile don already get dis structure setting dem, so we no store anytin.
 215	We don apply di transform change dem wey you accept ({0}) to di document dem of di Revision ({1}) as one step; Undo fit reverse am.
-216	Automation plan
+216	Plan for automatic work
 217	We don export {0} stage go {1}.
 218	We don import {0} stage from {1}.
-219	{0} no import: {1}
-220	Automation
+219	We no import {0}: {1}
+220	Automatic work
 221	Plan
 222	Run am
-223	Di automation plan neva get any stage.
+223	Di plan for automatic work neva get any stage.
 224	Di test run of di plan dey go on.
 225	First do test run of di plan.
 226	Choose at least one stage wey run.

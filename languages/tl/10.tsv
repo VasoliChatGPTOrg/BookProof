@@ -147,10 +147,10 @@
 2847	Mga posisyong walang pahina: {0}.
 2848	Ipini-print ang mga pahina sa {0} % ng laki ng mga ito para magkasya sa sheet.
 2849	May {0} ng {1} pahina ang huling signature.
-2850	Mga Bahagi ng Aklat
-2851	Layout ng Pahina
+2850	Mga bahagi ng aklat
+2851	Layout ng pahina
 2852	Paghahanda
-2853	Output ng Print
+2853	Output ng print
 2854	Tipograpiya
 2855	Nagmamana na muli ang pag-normalize ng teksto, mga heuristic at pagtukoy ng istruktura.
 2856	Ginagamit ng proyekto ang nakatagong profile ng pag-print na “{0}”.
@@ -222,7 +222,7 @@
 2922	Hindi mabasa ang {0} bilang {1}; ipini-print ito ayon sa sarili nitong deklarasyon.
 2923	Ino-off ng profile ang pag-embed o pag-subset ng font. Nag-e-embed pa rin ang PDF ng mga subset ng mga font na ginagamit nito.
 2924	Dapat maglista ang scale ng laki ng font ng {0} laki sa point, mula sa pinakamaliit. Ginagamit ang default na scale.
-2925	Mas mataas sa ibaba ng pahina ang talababang “{0}” ng {1}, at hindi ito mahahati ng print, kaya nawawala ito sa print. Ilagay ang mga talababa sa likod ng kabanata, sa likod ng aklat o sa source ng mga ito.
+2925	Mas mataas kaysa sa espasyo sa ibaba ng pahina ang talababang “{0}” ng {1}, at hindi ito mahahati ng print, kaya nawawala ito sa print. Ilagay ang mga talababa sa dulo ng kabanata, sa dulo ng aklat o sa source ng mga ito.
 2926	Na-print sa pahina ng PDF {2} ang talababang “{0}” sa {1}. Nasa pahina ng PDF {3} ang unang sanggunian nito.
 2927	Naka-on ang paggigitling, pero may tekstong walang idineklarang wika. Ginigitlingan lang ang mga salitang iyon kung saan may soft hyphen ang teksto.
 2928	Walang nahanap na lugar ng paghahati ang awtomatikong paggigitling sa mga sinubukang salita para sa wikang {0}.
@@ -232,7 +232,7 @@
 2932	Muling tumuturo ang entry sa indeks na “{0}” sa {1}, na tinutukoy na ng naunang locator; isang beses lang binabanggit ng naka-print na indeks ang pahinang iyon.
 2933	Tumuturo ang entry sa indeks na “{0}” sa {1}, kung saan walang minarkahang termino ng indeks ang aklat; hindi isinasama ng naka-print na indeks ang pahinang iyon.
 2934	Hindi naging matatag ang mga label ng pahina ng naka-print na indeks: maaaring iba ang mga pahinang binabanggit ng ilang entry sa mga pahina ng mga termino nito.
-2935	Walang seksyon ng indeks ang aklat; nasa sariling dokumento ang naka-print na indeks sa likod ng huling dokumento, sa ilalim ng heading ng indeks ng profile.
+2935	Walang seksyon ng indeks ang aklat; nasa sariling dokumento ang naka-print na indeks pagkatapos ng huling dokumento, sa ilalim ng heading ng indeks ng profile.
 2936	{0} Ginagamit ng print sa teksto ang naka-install na font na ito, at hindi maaalis ng engine sa PDF ang font na ginagamit nito sa pagguhit. Pumili ng ibang font bago ipamahagi ang PDF.
 2937	Nagsasaad lang ng XMP metadata ang PDF kapag may petsa ng publikasyon, kaya hindi isinusulat sa PDF ang mga output field na ito: {0}.
 2938	Pinapayagan lang ng PDF/A ang mga metadata schema na idinedeklara nito, kaya hindi isinusulat sa PDF ang mga output field na ito: {0}.

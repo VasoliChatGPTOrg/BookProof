@@ -15,7 +15,7 @@
 1515	Paragraftegn
 1516	Varemærketegn
 1517	{0} ({1})
-1518	Ingen XHTML, indlejret SVG eller indlejret stilark i bogen henviser til disse brugerstile. Kun de afkrydsede stile fjernes, i ét trin, der kan fortrydes.
+1518	Ingen XHTML, inline-SVG eller indlejret stilark i bogen henviser til disse brugerstile. Kun de afkrydsede stile fjernes, i ét trin, der kan fortrydes.
 1519	Ubrugte stile fjernet: {0}. Fortryd gendanner dem.
 1520	Referencer i {0} kunne ikke læses og bruger måske stadig disse stile. De bevares, medmindre du afkrydser dem.
 1521	Opdater alle afsnit, der bruger denne stil. Eksporten bruger en genanvendelig CSS-klasse.

@@ -187,7 +187,7 @@
 3787	Observerad skillnad
 3788	Förslag – måste granskas
 3789	Ändringstyper och belägg
-3790	Skrivskyddad översikt över tillämpade belägg. Ord som kan saknas måste granskas. Ändringar i inline-formatering och CSS-källkod innebär inte i sig ett visuellt fel. Styckebelägg bortser från filgränser. Text och struktur följer den valda jämförelsens omfattning. Anmärkningar om sidor, noter och metadata ingår också. Väntande utkast ingår inte.
+3790	Skrivskyddad översikt över belägg i den tillämpade texten. Ord som kan saknas måste granskas. Ändringar i teckenformatering och CSS-källkod innebär inte i sig ett visuellt fel. Styckebelägg bortser från filgränser. Text och struktur följer den valda jämförelsens omfattning. Anmärkningar om sidor, noter och metadata ingår också. Väntande utkast ingår inte.
 3791	Observationer: {0} · textomfattning: {1}
 3792	Okänd resurs
 3793	Jämförelsen beskriver de aktuella tillämpade källorna.
@@ -195,7 +195,7 @@
 3795	 · tillämpat / utkast väntar
 3796	Den tillämpade källan har ändrats. Jämförelsen uppdateras vid nästa uppdatering.
 3797	 · inaktuell
-3798	Infogad
+3798	I texten
 3799	24 ändringar
 3800	8 av 24 granskade
 3801	8 granskade
@@ -249,11 +249,11 @@
 3849	{0} av {1} ändringar{2}
 3850	Ändring {0} · {1} · {2}
 3851	Rättelse
-3852	Analyserar tillämpade ändringstyper…
+3852	Analyserar ändringstyper i den tillämpade texten…
 3853	Jämförelsen har ändrats. Öppna ändringstyperna igen innan du navigerar.
 3854	Jämförelseinnehåll: {0} · tillämpade källor
 3855	Jämförelsealternativ
-3856	Jämförelseinnehåll: {0}. Ignorera blanktecken: {1}. Ignorera mjuka bindestreck: {2}. Dold text: {3}. Tillämpade källor, väntande utkast jämförs inte. Aktuell HTML / Hela EPUB styr bara dokumentvyn.
+3856	Jämförelseinnehåll: {0}. Ignorera blanktecken: {1}. Ignorera mjuka bindestreck: {2}. Dold text: {3}. Tillämpade källor, väntande utkast jämförs inte. Aktuell HTML / Hela EPUB-boken styr bara dokumentvyn.
 3857	Jämförelsealternativen uppdaterades · tillämpade källor · utkasten är bevarade
 3858	 · Anpassat
 3859	Textskillnader jämförs nu per {0}. Tillämpade källor och utkast är bevarade.

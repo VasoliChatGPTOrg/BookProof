@@ -81,7 +81,7 @@
 4881	Buksan ang lokal na reperensiya sa source
 4882	Buksan ang source ng stylesheet
 4883	I-preview ang mga pagbabago ng Linisin ang HTML
-4884	Palitan ang pangalan ng nakapaloob na tag sa source
+4884	Palitan ang pangalan ng naglalamang tag sa source
 4885	Palitan sa kasalukuyang raw source
 4886	Pumili muna ng talata ng rebisyon sa Disenyo o Code.
 4887	Pumili ng talata ng rebisyon sa Disenyo, o ilagay ang cursor ng Code sa isang element.
@@ -94,7 +94,7 @@
 4894	Walang kumpletong rehiyong may maraming linya na maipo-fold ang source na ito.
 4895	Read-only ang source na ito. Gamitin ang Hanapin para siyasatin ito; nangangailangan ang pagpapalit ng nasusulatang XHTML ng rebisyon.
 4896	I-toggle ang pag-fold ng kasalukuyang source
-4897	I-unwrap ang nakapaloob na inline na element sa source
+4897	I-unwrap ang naglalamang inline na element sa source
 4898	Gamitin muna ang Code o Hati sa isang tekstuwal na resource ng aklat.
 4899	I-wrap ang napili sa source sa isang inline na tag
 4900	Nagbago ang source o napili habang nakabukas ang mga opsyon sa pag-paste. Pinanatili ang mga mas bago mong edit.
@@ -131,7 +131,7 @@
 4931	Hindi mailapat ang {0} sa {1}: ang deklarasyon sa {2} ({3}) ang kumokontrol sa napiling nilalaman. Ayusin ang panuntunang iyon o pumili ng ibang value.
 4932	Kailangan ng direktang pag-format ang nae-edit na EPUB ng Rebisyon.
 4933	Hindi malutas sa suportadong modelo ng CSS ang hiniling na value para sa {0} sa {1}. Walang binago.
-4934	Binago sa labas ng mga command ng pag-format ang nabuong stylesheet ng direktang pag-format na ‘{0}’. Pinanatili ang umiiral nitong CSS.
+4934	Binago sa labas ng mga command ng pag-format ang nabuong stylesheet ng direktang pag-format na “{0}”. Pinanatili ang umiiral nitong CSS.
 4935	Sira ang nabuong stylesheet ng direktang pag-format na ‘{0}’. Ayusin ito sa Code o i-restore ito bago maglapat ng iba pang direktang pag-format.
 4936	I-link ang stylesheet ng direktang pag-format pagkatapos ng ibang istilo sa head ng aklat.
 4937	Ayusin ang draft na XHTML bago maglapat ng istilo ng talata.

@@ -52,7 +52,7 @@
 4552	Na-restore ang default na layout na {0} · pinanatili ang mga na-save na slot
 4553	 default
 4554	Na-load ang layout na {0}{1} · pinanatili ang mga draft at posisyon sa pagbabasa
-4555	Naiimbak sa proyektong ito ang layout na {0} · I-save ang proyekto para manatili ito
+4555	Naimbak sa proyektong ito ang layout na {0} · I-save ang proyekto para manatili ito
 4556	Na-load ang layout na “{0}”; pinanatili ang mga draft at posisyon sa pagbabasa
 4557	 na-save
 4558	Hindi maisulat ang mga layout sa iyong mga kagustuhan; walang binago
@@ -65,8 +65,8 @@
 4565	Hintaying matapos ang pagbabago sa dokumento.
 4566	I-refresh ang outline
 4567	Inalis ang {0} sa proyekto; i-save para manatili ang pagbabago.
-4568	Aalisin sa proyekto ang orihinal kasama ang calibration ng mga pahina nito, at hindi na aangkop ang paghahambing at ang mga nasuring desisyon nito. Hindi nagbabago ang rebisyon at ang orihinal na file sa disk.
-4569	Aalisin sa proyekto ang rebisyon kasama ang history ng pag-edit nito, at hindi na aangkop ang paghahambing at ang mga nasuring desisyon nito. Hindi nagbabago ang orihinal at ang EPUB file sa disk; mag-export o mag-save muna para manatili ang mga edit.
+4568	Aalisin sa proyekto ang orihinal kasama ang calibration ng mga pahina nito, at mawawalan ng bisa ang paghahambing at ang mga nasuring desisyon nito. Hindi nagbabago ang rebisyon at ang orihinal na file sa disk.
+4569	Aalisin sa proyekto ang rebisyon kasama ang history ng pag-edit nito, at mawawalan ng bisa ang paghahambing at ang mga nasuring desisyon nito. Hindi nagbabago ang orihinal at ang EPUB file sa disk; mag-export o mag-save muna para manatili ang mga edit.
 4570	Mga hindi pa nailalapat na draft ng rebisyon na idi-discard: {0}.
 4571	Hintayin ang pagsulat ng file bago magpalit ng aklat.
 4572	Nag-e-edit ng EPUB · lokal na pagproseso
@@ -77,7 +77,7 @@
 4577	Maliwanag na tema
 4578	Madilim na tema
 4579	Graphite
-4580	Mainit na maliwanag
+4580	Warm na maliwanag
 4581	Tema ng system
 4582	I-toggle ang madilim na papel ng dokumento
 4583	Wika ng interface: System
@@ -91,8 +91,8 @@
 4591	{0} ({1})
 4592	I-expand ang ribbon
 4593	Hindi nakumpleto ang {0}: {1}
-4594	Naputol ang {0} dahil sa hindi inaasahang error. Na-save sa {1} ang diagnostic report.
-4595	Naputol ang {0} dahil sa hindi inaasahang error. Hindi na-save ang diagnostic report.
+4594	Naputol ang {0} dahil sa hindi inaasahang error. Na-save sa {1} ang ulat ng diagnostic.
+4595	Naputol ang {0} dahil sa hindi inaasahang error. Hindi na-save ang ulat ng diagnostic.
 4596	I-reset ang layout
 4597	Pamahalaan ang mga layout…
 4598	Pamahalaan ang mga workspace…
@@ -107,7 +107,7 @@
 4607	Mga lisensya at abiso ng BookProof
 4608	Aking workspace
 4609	Na-export ang workspace na {0} sa {1}.
-4610	Hindi na nakatago ang workspace na iyon.
+4610	Hindi na naka-save ang workspace na iyon.
 4611	Ihambing
 4612	Kopyahin
 4613	I-cut
@@ -260,10 +260,10 @@
 4760	Pumunta sa kapares na CSS bracket
 4761	Buksan ang lokal na reperensiya
 4762	{0} · {1} · pangkalahatang-tanaw ng source · mga linya: {2} · linya ng cursor {3}
-4763	Palitan ang pangalan ng nakapaloob na element…
+4763	Palitan ang pangalan ng naglalamang element…
 4764	Palitan sa kasalukuyang source…
 4765	I-toggle ang kasalukuyang fold
-4766	I-unwrap ang nakapaloob na inline na element
+4766	I-unwrap ang naglalamang inline na element
 4767	I-wrap ang napili…
 4768	 · error sa syntax sa linya {0}
 4769	I-paste

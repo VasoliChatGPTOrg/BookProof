@@ -44,7 +44,7 @@
 1244	Hochgestellt
 1245	GROSSBUCHSTABEN
 1246	Wählen Sie zuerst einen bearbeitbaren Absatz der Revision aus.
-1247	Wählen Sie zuerst Text zum Formatieren aus.
+1247	Wählen Sie zuerst den zu formatierenden Text aus.
 1248	Bedingtes Trennzeichen in den Entwurf eingefügt.
 1249	Durchgestrichen
 1250	Typografiekorrekturen
@@ -155,7 +155,7 @@
 1355	Vorher
 1356	Vorsichtige Bereinigung
 1357	Erzeugte Formatierung konsolidieren
-1358	Gesamtes EPUB
+1358	Ganzes EPUB
 1359	Zeigt eine Vorschau der Bereinigung erzeugter Formate im gewählten Umfang. Autorenformate, Semantik und Text bleiben erhalten. Unsichere Fälle werden übersprungen. Der Modus „Vorschläge zur Umgestaltung“ schlägt benannte Formate vor und fragt immer nach Ihrer Zustimmung.
 1360	Optimierungsmodus
 1361	Vorschau der Formatoptimierung wird vorbereitet…
@@ -297,4 +297,4 @@
 1497	Das Geschmacksurteil\nEin benanntes Format hält Ihr Buch einheitlich.
 1498	{0} → {1} · {2}
 1499	Änderungen erfolgen erst nach „Vorschau“ und „Anwenden“. Wählen Sie eine Sprache für Anführungszeichen, Wortbindung und OCR-Regeln; Text, der als anderssprachig ausgezeichnet ist, bleibt unberührt. Text ohne Sprachangabe folgt der gewählten Sprache. Für Englisch, Serbisch, Deutsch und Französisch gibt es Standardkonventionen für Anführungszeichen. Code, Verweise und Markup sind geschützt.
-1500	Sprach-Tag
+1500	Sprachtag

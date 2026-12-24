@@ -125,10 +125,10 @@
 125	Serbisch: Lateinisch in Kyrillisch
 126	Sie folgt zweifelsfrei den dokumentierten Regeln.
 127	Schreibt alle Anführungszeichen, Auslassungspunkte und Striche in ASCII, für Systeme, die nichts anderes annehmen.
-128	Einfache Zeichensetzung
+128	Einfache Satzzeichen
 129	Wandelt ganze Wörter in Texten um, deren Sprache Serbisch ist. Text in anderen Sprachen, Fremdwörter, römische Zahlen, Code und Adressen bleiben unverändert; ein mehrdeutiges lj, nj oder dž oder eine mögliche römische Zahl wird mit einer Warnung umgewandelt.
 130	Schreibt Anführungszeichen, Apostrophe, Striche und Auslassungspunkte so, wie es in der Sprache des jeweiligen Textes üblich ist: „…“ im Serbischen, “…” im Englischen. Text ohne Sprachangabe folgt der Sprache des Buches; ein Zeichen ohne Gegenstück bleibt unverändert.
-131	Typografische Zeichensetzung
+131	Typografische Satzzeichen
 132	Auch Text ohne Sprachangabe umwandeln
 133	Änderung {0} ({1}) in {2} ist {3}. {4}
 134	{0} · {1}

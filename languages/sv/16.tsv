@@ -21,7 +21,7 @@
 4521	Jämförelseläge
 4522	Panelen Rättelse
 4523	Förkasta aktivt utkast
-4524	Docka lossa fäst eller dölj arbetsytans verktyg
+4524	Docka, lossa, fäst eller dölj arbetsytans verktyg
 4525	Redigeringsläge
 4526	Panelen Sök i EPUB
 4527	Gå till fel som hindrar Spara eller Exportera
@@ -29,12 +29,12 @@
 4529	Panelen Inspektör
 4530	Läs in sparad layout för arbetsytan Jämför
 4531	Läs in sparad layout för arbetsytan Redigera
-4532	Läs in sparad layout för arbetsytan PDF, tre vägar
+4532	Läs in sparad layout för arbetsytan PDF trevägs
 4533	Det finns ingen ändring i det aktiva utkastet att göra om. Tillämpa eller förkasta utkast innan du gör om en tillämpad transaktion.
 4534	Det finns ingen ändring i det aktiva utkastet att ångra. Tillämpa eller förkasta utkast innan du ångrar en tillämpad transaktion.
 4535	Öppna en bokkälla innan du använder eller sparar en layout för arbetsytan.
 4536	Öppna en EPUB för att använda layouten Redigera.
-4537	Öppna original, revision och PDF för att använda layouten PDF, tre vägar.
+4537	Öppna original, revision och PDF för att använda layouten PDF trevägs.
 4538	Panelen PDF-justering
 4539	Gör om i aktivt utkast eller tillämpad transaktion
 4540	Uppdatera bokens disposition
@@ -45,7 +45,7 @@
 4545	Spara arbetsytans aktuella layout i projektet
 4546	Visa först minst två källkolumner.
 4547	Den aktiva resursen har inget utkast att förkasta.
-4548	PDF-jämförelse med tre källor
+4548	Trevägsjämförelse med PDF
 4549	Tvåvägsjämförelse
 4550	Ångra i aktivt utkast eller tillämpad transaktion
 4551	Panelen Validering
@@ -67,7 +67,7 @@
 4567	{0} togs bort från projektet. Spara för att behålla ändringen.
 4568	Originalet tas bort från projektet med sin sidkalibrering, och jämförelsen och dess granskningsbeslut gäller inte längre. Revisionen och originalfilen på disken är oförändrade.
 4569	Revisionen tas bort från projektet med sin ändringshistorik, och jämförelsen och dess granskningsbeslut gäller inte längre. Originalet och EPUB-filen på disken är oförändrade. Exportera eller spara först om du vill behålla ändringarna.
-4570	{0} revisionsutkast som inte är tillämpade förkastas.
+4570	Revisionsutkast som förkastas utan att tillämpas: {0}.
 4571	Vänta tills filskrivningen är klar innan du ersätter en bok.
 4572	Redigerar EPUB · lokal bearbetning
 4573	Programmeny

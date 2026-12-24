@@ -14,7 +14,7 @@
 3614	{0} is sinds de vergelijking gewijzigd en is ongemoeid gelaten.
 3615	{0} is niet zichtbaar; geef het deelvenster weer om de overeenkomst te zien.
 3616	{0} heeft daar een openstaand concept; pas het eerst toe of verwerp het.
-3617	{0} wordt weergegeven in {1}.
+3617	{0} wordt in {1} weergegeven.
 3618	Het actieve validatieprofiel staat het element span en het ID-attribuut die een citatie nodig heeft niet toe.
 3619	Het actieve validatieprofiel staat de nootmarkup die een citatie in een notenstijl nodig heeft niet toe: de elementen a, aside, p en span met de attributen id, href, epub:type, role en xmlns:epub.
 3620	Het boek bevat de gegenereerde bibliografie al in {0}, en een boek bevat er maar één. Bewerk of verwijder die voordat u een andere genereert.
@@ -136,7 +136,7 @@
 3736	Mogelijk ontbrekende woorden
 3737	Pagina-einden in druk
 3738	Alineastructuur
-3739	Interpunctie
+3739	Leestekens
 3740	Semantische structuur
 3741	Stijl
 3742	Tekst
@@ -214,7 +214,7 @@
 3814	Ontbrekend woord
 3815	OCR-correctie
 3816	Alinea-einde
-3817	Interpunctie
+3817	Leestekens
 3818	Vorige wijziging
 3819	Vorig bestand
 3820	− 

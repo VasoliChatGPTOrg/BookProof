@@ -9,7 +9,7 @@
 4209	Dapat positibong buong bilang ng pixel ang mga sukat ng larawan, o walang laman para sa awtomatikong laki.
 4210	Hindi dapat lumampas ang na-import na larawan sa limitasyon ng resource na 64 MiB.
 4211	Pumili ng larawang PNG, JPEG, GIF o WebP.
-4212	Ilagay ang cursor sa talata ng katawan o heading. Ipapasok ang bagong talahanayan pagkatapos ng block na iyon.
+4212	Ilagay ang cursor sa talata ng teksto ng katawan o sa heading. Ipapasok ang bagong talahanayan pagkatapos ng block na iyon.
 4213	Pumili ng isang umiiral na link para i-edit ito, o pumili ng phrasing content na walang link. Hindi suportado ang mga nakapaloob at magkakapatong na link.
 4214	Maglagay ng iisang cursor sa teksto ng katawan o pumili ng umiiral na marker ng pahina.
 4215	Nagbago ang Rebisyon o ang mga draft nito habang inihahanda ang marker ng pahina. Subukan muli sa kasalukuyang source.
@@ -66,12 +66,12 @@
 4266	Na-delete ang napiling talahanayan
 4267	Naipasok ang thematic break sa draft; inaalis ito ng I-undo kasama ang anumang paghati ng talata.
 4268	Naka-bullet na listahan
-4269	May numerong listahan
+4269	Listahang may numero
 4270	I-indent ang mga item ng listahan
 4271	I-outdent ang mga item ng listahan
 4272	Tala sa dulo
 4273	Thematic break
-4274	Awtomatikong dagdagan ang nakalimbag na pahina
+4274	Auto-increment ng nakalimbag na pahina
 4275	Gamitin ang pahina ng PDF para sa marker
 4276	Zoom ng aktibong source
 4277	Lokal na pinoproseso ang nilalaman ng aklat
@@ -94,7 +94,7 @@
 4294	Mga opsyon ng panel para sa {0}
 4295	Nakuwentang CSS ng may-akda para sa napili, bago ang mga override ng font at zoom sa pagbabasa. Ibig sabihin ng Halo-halo, magkakaiba ang value ng mga napiling talata.
 4296	I-pin ang panel
-4297	I-print
+4297	Pag-print
 4298	Lokal na pinoproseso ng pagbabasa, pag-edit, paghahambing, pag-validate at pag-render ng PDF ang nilalaman ng aklat.
 4299	I-reset ang zoom
 4300	✓ Na-save
@@ -178,7 +178,7 @@
 4378	Hindi na-save na proyekto
 4379	Pangalan ng tab o grupo
 4380	Pangalan ng workspace
-4381	May iba nang itinagong workspace na ganito ang pangalan.
+4381	May iba nang na-save na workspace na ganito ang pangalan.
 4382	Bumubukas sa
 4383	Mga sariling tab, grupo at command
 4384	Mga sariling tab
@@ -195,11 +195,11 @@
 4395	Na-discard ang mga bersyon sa pag-recover
 4396	Nabuksan ang workspace na {0}. Mga command nito na hindi alam dito at ipinapakitang naka-disable: {1}.
 4397	Hindi maiimbak ang workspace kasama ng mga kagustuhan.
-4398	Kinansela ang pag-import ng {0}; hindi nagbago ang mga itinagong workspace.
+4398	Kinansela ang pag-import ng {0}; hindi nagbago ang mga na-save na workspace.
 4399	Hindi na-import ang {0}: {1}
 4400	Na-import ang workspace na {0} mula sa {1}. Buksan ito mula sa pilian ng workspace.
-4401	Na-import ang workspace na {0}. Mga command na hindi alam dito at nananatiling hindi nalulutas sa kahulugan nito: {1}: {2}.
-4402	Itinago at nakabukas ang workspace na {0}. Hindi nagbago ang mga draft, history at posisyon sa pagbabasa.
+4401	Na-import ang workspace na {0}. Mga command na hindi alam dito at nananatiling hindi nalulutas sa kahulugan nito: {1} ({2}).
+4402	Na-save at nakabukas ang workspace na {0}. Hindi nagbago ang mga draft, history at posisyon sa pagbabasa.
 4403	Na-import ang na-save na layout sa {1} bilang workspace na {0}.
 4404	Nabuksan ang workspace na {0}. Hindi nagbago ang mga draft, history at posisyon sa pagbabasa.
 4405	Palutangin
@@ -283,7 +283,7 @@
 4483	Walang nakabinbing pagbabago sa nilalaman ang proyekto.
 4484	Subukan muli ang pag-export
 4485	Subukan muli ang pag-save
-4486	Hindi na-save
+4486	Nabigo ang pag-save
 4487	Sine-save…
 4488	● Hindi na-save
 4489	Hitsura

@@ -222,8 +222,8 @@
 4722	Entfernt die Sprachattribute dieses Ziels und verwendet seine geerbte Sprache.
 4723	Buchsprachen
 4724	Sprache erkennen
-4725	Serbisch (kyrillisch)
-4726	Serbisch (lateinisch)
+4725	Serbisch (Kyrillisch)
+4726	Serbisch (Lateinisch)
 4727	Setzt lang und xml:lang an diesem Ziel. Die Groß- und Kleinschreibung des Sprachtags wird normalisiert.
 4728	Setzt beide Sprachattribute auf leer und kennzeichnet die Sprache dieses Ziels damit ausdrücklich als unbekannt.
 4729	{0}{1} · Quelltext {2}:{3}

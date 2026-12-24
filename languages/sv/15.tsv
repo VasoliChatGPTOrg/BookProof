@@ -146,8 +146,8 @@
 4346	Hantera layouter
 4347	Hantera arbetsytor
 4348	Byt namn på, kopiera eller ta bort dina egna arbetsytor. Inbyggda arbetsytor kan inte ändras.
-4349	Flytta bakåt
-4350	Flytta framåt
+4349	Flytta tidigare
+4350	Flytta senare
 4351	Ny grupp
 4352	Ny flik
 4353	Inga väntande utkast. Tillämpade projektändringar kan fortfarande behöva sparas.
@@ -208,7 +208,7 @@
 4408	Panelalternativ
 4409	Fäst
 4410	Visa
-4411	Fäst inte
+4411	Ta bort fästning
 4412	EPUB-exporten misslyckades: {0}
 4413	Exporten är blockerad: lös valideringsfelen eller byt profil uttryckligen.
 4414	Projektet kunde inte sparas: {0}
@@ -258,7 +258,7 @@
 4458	System
 4459	Tema
 4460	BookProof-projekt
-4461	Inga senaste objekt
+4461	Inga nyligen använda objekt
 4462	Senaste filer
 4463	Senaste projekt
 4464	{0} panelen {1}

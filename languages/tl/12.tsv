@@ -90,7 +90,7 @@
 3390	Hindi ma-render ang preview: {0}
 3391	Gamitin ang istilo
 3392	{0} na ang istilo ng sitasyon ng proyekto. Hindi nagbago ang teksto ng sitasyon sa aklat.
-3393	Nire-render muli sa {0} ({1}) ang mga sitasyong binuo ng BookProof at ang nabuong bibliograpiya, ayon sa kasalukuyang ayos ng pagbasa ng aklat, para sumunod sa aklat ang mga numero, posisyon at panlapi ng taon ng mga ito. Nananatili kung paano isinulat ang naka-link na teksto ng sitasyon at ang mga nabuong sitasyong in-edit mo. Walang nagbabago hangga’t hindi mo inilalapat ang pag-refresh, na isang pag-edit na maa-undo.
+3393	Nire-render muli sa {0} ({1}) ang mga sitasyong binuo ng BookProof at ang nabuong bibliograpiya, ayon sa kasalukuyang ayos ng pagbasa ng aklat, para sumunod sa aklat ang mga numero, posisyon at hulapi ng taon ng mga ito. Nananatili kung paano isinulat ang naka-link na teksto ng sitasyon at ang mga nabuong sitasyong in-edit mo. Walang nagbabago hangga’t hindi mo inilalapat ang pag-refresh, na isang pag-edit na maa-undo.
 3394	Mga pagbabago: {0}; mga dokumento: {1}.
 3395	Tumutugma na ang mga nabuong sitasyon at bibliograpiya sa istilo ng proyekto at sa ayos ng pagbasa ng aklat.
 3396	Sitasyon {0} · {1}#{2}
@@ -229,7 +229,7 @@
 3529	Na-import mula sa {0}: {1} idinagdag, {2} nakuha na, {3} tugma sa mga umiiral na lugar, {4} salungat sa mga ito, {5} hindi nailagay.
 3530	Hindi maibukod sa scan ang mga label ng iskemang ito sa mga karaniwang numero; idagdag ang mga ito sa pahina ng scan ng mga ito.
 3531	Walang text layer ang scan na mababasahan ng mga marker; magdagdag ng mga label sa pahina ng scan ng mga ito.
-3532	Na-verify ang {0} sa scan.
+3532	Na-verify ang {0} batay sa scan.
 3533	Naiwasto at na-verify ang {0}.
 3534	Naidagdag ang {0} sa pahina ng PDF {1}.
 3535	Natukoy ang iskemang {0}.
@@ -249,7 +249,7 @@
 3549	Hindi naitago ang pinili para sa status bar: may mga setting ng view ng sanggunian ang proyektong ito mula sa mas bagong bersyon ng BookProof.
 3550	Ipakita ang mga label ng sanggunian sa tabi ng teksto sa Code at Disenyo
 3551	Hindi naitago ang piniling ipakita ang mga label sa tabi ng teksto: may mga setting ng view ng sanggunian ang proyektong ito mula sa mas bagong bersyon ng BookProof.
-3552	Isulat din ang iskema bilang listahan ng pahina ng EPUB (pagpapahina ng isang source na edisyon lang)
+3552	Isulat din ang iskema bilang listahan ng pahina ng EPUB (pagnunumero ng pahina ng isang source na edisyon lang)
 3553	Mag-export ng EPUB na may mga sanggunian…
 3554	Walang piniling iskema ng sanggunian na bumabasa sa “{0}” bilang label o range.
 3555	{0} nahanap, {1} hindi tiyak, {2} hindi kumpleto, {3} hindi nailagay, {4} nawawala.
@@ -271,9 +271,9 @@
 3571	Nakopya ang {0}
 3572	Na-export ang kopya ng EPUB na may {0} marker ng sanggunian ng {1}, {2} sa mga ito ang nasa listahan ng pahina. Hindi nagbago ang proyekto at ang rebisyon nito.
 3573	Mga marker na nasa aklat na, pinanatili at hindi na isinulat muli: {0}.
-3574	Mga coordinate na walang lugar sa teksto at hindi isinama: {0}; mga naulit o hindi tiyak na label na walang page semantics: {1}; mga marker na nasa simula ng element ng mga ito: {2}.
+3574	Mga coordinate na walang lugar sa teksto at hindi isinama: {0}; mga naulit o hindi tiyak na label na walang semantika ng pahina: {1}; mga marker na nasa simula ng element ng mga ito: {2}.
 3575	May listahan ng pahina o mga marker ng pahina na ang aklat, na pinanatili; nababasang marker lang ang mga sanggunian.
-3576	Canonical para sa akda ang {0} at hindi pagpapahina ng isang edisyon, kaya walang isinulat na listahan ng pahina.
+3576	Canonical para sa akda ang {0} at hindi pagnunumero ng pahina ng isang edisyon, kaya walang isinulat na listahan ng pahina.
 3577	Walang dokumento ng navigation ang aklat, kaya walang isinulat na listahan ng pahina.
 3578	Paghambingin ang isang canonical na sanggunian tulad ng 1094a1 o A19 sa rebisyon, orihinal at scan. Direktang nagtutugma ang magkaparehong label ng isang iskema; naaabot lang ang ibang iskema sa pamamagitan ng mga katumbasang kinumpirma mo, hindi kailanman sa magkahawig na teksto. Inililista at hindi hinuhulaan ang mga tugmang nawawala, naulit, hindi tiyak, isa-sa-marami at magkakasalungat. Kapag ipinakita ang isang tugma, ang pane lang ng source nito ang gumagalaw.
 3579	Mga source na paghahambingin

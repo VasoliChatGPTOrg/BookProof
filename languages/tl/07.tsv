@@ -2,7 +2,7 @@
 1802	Maghanap ayon sa command, panel o istilo…
 1803	Mga kategorya ng paghahanap
 1804	Maghanap ng command
-1805	Maghanap Kahit Saan
+1805	Maghanap kahit saan
 1806	Binubuksan ng Enter ang napiling resulta · pinapaliit ng hanay ng mga kategorya ang mga resulta · nagsasara ang Esc
 1807	Walang tumutugmang resulta
 1808	Maghanap ng teksto, command, heading, file at pagbabago…
@@ -140,7 +140,7 @@
 1940	Hindi mabasa ang text layer ng PDF; sa mga na-calibrate na marker ng pahina lang nagsi-sync ang scan.
 1941	Read-only na pahina ng PDF {0}. 
 1942	Nagbago ang PDF o hindi valid ang parihaba. Piliin muli ang bahaging sanggunian.
-1943	I-verify ang napiling pagbabago sa PDF
+1943	I-verify ang napiling pagbabago batay sa PDF
 1944	Mga tahasang anchor: {0}. Pumili ng row para ayusin o alisin ito.
 1945	Fallback offset para sa mga label na numero ng EPUB
 1946	Nawawala o hindi tiyak ang orihinal na marker · {0}
@@ -151,7 +151,7 @@
 1951	p. {0} ng EPUB → PDF {1} · {2}{3}
 1952	 · hindi tiyak ang marker
 1953	 · nawawala ang marker
-1954	 · labas sa PDF
+1954	 · nasa labas ng PDF
 1955	Alisin ang tahasang calibration na ito; maaaring gamitin ang fallback na pagma-map.
 1956	Alisin ang lahat ng tahasang calibration; panatilihin ang fallback offset na numero.
 1957	I-link ang napiling marker ng EPUB sa kasalukuyang pisikal na pahina ng PDF.
@@ -161,7 +161,7 @@
 1961	Pagkakaiba ng label na numero sa na-calibrate na anchor.
 1962	Label na numero ng EPUB + fallback offset {0:+0;-0;0}.
 1963	Pagpapatuloy ng ayos ng mga marker mula sa na-calibrate na anchor; hindi numero ang mga nakalimbag na label.
-1964	 · labas sa na-load na PDF
+1964	 · nasa labas ng na-load na PDF
 1965	→ Pisikal na pahina ng PDF {0}
 1966	Walang tiyak na umiiral na pagma-map.
 1967	p. {0} ng EPUB · {1}
@@ -195,7 +195,7 @@
 1995	Ipakita ang natukoy na pisikal na pahina ng PDF ng napiling pagbabago, o i-calibrate muna ang anchor ng pahina nito.
 1996	Ilipat ang PDF sa view na isang pahina para itakda o i-clear ang parihabang sanggunian.
 1997	Walang tahasang anchor ang marker na ito.
-1998	I-toggle ang manu-manong beripikasyon ng napiling pagbabago sa PDF
+1998	I-toggle ang manu-manong beripikasyon ng napiling pagbabago batay sa PDF
 1999	I-toggle ang mga kulay na panggabi ng PDF (sa display lang)
 2000	Hintaying matagumpay na ma-render ang napiling pahina ng PDF.
 2001	Alisin ang na-scan na PDF

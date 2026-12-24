@@ -142,7 +142,7 @@
 3742	Teksto
 3743	Binago
 3744	Magkaiba ang block tag ng magkatugmang teksto. Nagbago ang semantikong papel; kailangan pa ring suriin ang layunin ng may-akda.
-3745	Magkaiba ang naka-embed na CSS source sa parehong resource. Maaaring magkapareho ang nakukuwentang itsura nito.
+3745	Magkaiba ang naka-embed na CSS source sa parehong resource. Maaaring magkapareho ang nakukuwentang hitsura nito.
 3746	May talababa sa Rebisyon na walang kapares sa mga tala o tuloy-tuloy na teksto ng Orihinal. Kailangang suriin ang awtomatikong pagpapares.
 3747	May talababa sa Orihinal na walang kapares sa mga tala o tuloy-tuloy na teksto ng Rebisyon. Kailangang suriin ang awtomatikong pagpapares.
 3748	May talababang lumipat sa loob ng file nito o sa ibang file; nakikita ang kapares nito sa teksto at reperensiya nito, at ipinapakita rito ang anumang pagbabago sa teksto nito. Kailangang suriin ang awtomatikong pagpapares.
@@ -161,8 +161,8 @@
 3761	Hinati ang isang talata: lumalampas ang magkatugmang teksto sa isang hati ng talata ng rebisyon sa loob ng iisang talata ng orihinal. Hindi kabilang ang hangganan lang ng resource.
 3762	Bantas lang ang magkaiba sa hunk ng tekstong ito. Hindi nito pinatutunayan kung aling bersyon ang tama.
 3763	May nakitang pagkakaiba ang pagsusuri ng tala o metadata. Kailangang suriin ang awtomatikong pagtutugma at ang kahalagahan nito.
-3764	Magkaiba ang mga class o inline na deklarasyon ng istilo sa source ng magkatugmang teksto. Maaaring magkapareho ang nakukuwentang itsura ng mga ito.
-3765	Magkaiba ang teksto ng CSS source. Maaaring magkapareho ang nakukuwentang itsura nito.
+3764	Magkaiba ang mga class o inline na deklarasyon ng istilo sa source ng magkatugmang teksto. Maaaring magkapareho ang nakukuwentang hitsura ng mga ito.
+3765	Magkaiba ang teksto ng CSS source. Maaaring magkapareho ang nakukuwentang hitsura nito.
 3766	Magkaiba ang teksto. Kailangang suriin ang sanhi at kawastuhan nito.
 3767	Nasa isang panig lang ang mga salita. Awtomatikong mungkahi ang posibleng pagkakaligta; posible ring sinadya ang pagdagdag o pagtanggal.
 3768	{0} · {1}
@@ -187,7 +187,7 @@
 3787	Naobserbahang pagkakaiba
 3788	Mungkahi — kailangang suriin
 3789	Mga uri ng pagbabago at ebidensya
-3790	Read-only na pangkalahatang-tanaw ng na-commit na ebidensya. Kailangang suriin ang mga posibleng nawawalang salita. Hindi patunay ng maling itsura ang mga pagbabago sa inline na pag-format at CSS source. Hindi isinasaalang-alang ng ebidensya sa talata ang mga hangganan ng file. Sumusunod ang teksto at istruktura sa napiling saklaw ng paghahambing; kasama rin ang mga natuklasan sa pahina, tala at metadata. Hindi kasama ang mga nakabinbing draft.
+3790	Read-only na pangkalahatang-tanaw ng na-commit na ebidensya. Kailangang suriin ang mga posibleng nawawalang salita. Hindi patunay ng maling hitsura ang mga pagbabago sa inline na pag-format at CSS source. Hindi isinasaalang-alang ng ebidensya sa talata ang mga hangganan ng file. Sumusunod ang teksto at istruktura sa napiling saklaw ng paghahambing; kasama rin ang mga natuklasan sa pahina, tala at metadata. Hindi kasama ang mga nakabinbing draft.
 3791	Mga obserbasyon: {0} · saklaw ng teksto: {1}
 3792	Hindi alam na resource
 3793	Inilalarawan ng paghahambing ang mga kasalukuyang na-commit na source.
@@ -292,7 +292,7 @@
 3892	Na-commit na paghahambing · hindi hinanap ang mga draft ng rebisyon
 3893	Pagbabago {0} · {1} · Na-commit
 3894	Pinapanatili ang teksto ng rebisyon at minamarkahang nasuri ang pagbabago; walang kinokopya sa alinmang direksyon.
-3895	Ilapat at sumunod
+3895	Ilapat at susunod
 3896	Isinusulat ang iwinastong teksto sa rebisyon at pinipili ang susunod na pagbabago (pagwawasto → Rebisyon); hindi kailanman nagbabago ang Orihinal.
 3897	{0} ng {1}
 3898	Pagbabago {0} ng {1} · {2} · {3} · {4}

@@ -34,7 +34,7 @@
 3934	Magkapareho ang mga source ng XHTML at CSS.
 3935	Pagbabago 1 ng 24 · Pagwawasto ng OCR
 3936	Pagpalitin ang mga pane ng teksto
-3937	Ilapat ang pagwawasto at sumunod
+3937	Ilapat ang pagwawasto at pumunta sa susunod
 3938	Ihambing ang mga talababa at tala sa dulo
 3939	Ihambing ang pangunahing teksto
 3940	Ihambing ang pangunahing teksto at mga talababa
@@ -77,7 +77,7 @@
 3977	Hindi mabasa ang file ng workspace.
 3978	Mas mahaba sa {0} karakter ang file ng workspace.
 3979	Dapat iba ang path ng file ng workspace sa mga nakabukas na source.
-3980	Hindi hihigit sa {0} custom na workspace ang maitatago.
+3980	Hindi hihigit sa {0} custom na workspace ang puwedeng i-save.
 3981	Hindi suportado ang mga file ng workspace na bersyon {0}.
 3982	Higit sa isang beses na binabanggit ng workspace ang {0}.
 3983	Hindi valid ang entry ng workspace na “{0}”.
@@ -167,9 +167,9 @@
 4067	Palitan ang larawan
 4068	Alt text
 4069	Layout
-4070	Pumunta sa sanggunian
+4070	Pumunta sa reperensiya
 4071	I-renumber
-4072	I-edit ang sanggunian
+4072	I-edit ang reperensiya
 4073	I-edit ang link
 4074	Buksan ang target
 4075	Ilapat ang draft
@@ -235,7 +235,7 @@
 4135	Ina-update ng pag-import o pagrehistro ng larawan ang manifest ng EPUB at inilalapat ang mga valid na nakabinbing draft bilang hiwalay na checkpoint ng I-undo. Hinaharang ng mga hindi valid na draft ang pag-import at nananatiling buo ang mga ito.
 4136	Lapad sa pixel (walang laman para sa awtomatiko)
 4137	I-import ang file ng larawan
-4138	Nakalista na ang terminong ito sa indeks sa {0}, mga locator: {1}; ang paglitaw na ito ang magiging susunod.
+4138	Nakalista na ang terminong ito sa indeks sa {0} (mga locator: {1}); ang paglitaw na ito ang magiging susunod.
 4139	Magdaragdag ng bagong entry para sa terminong ito sa indeks sa {0}.
 4140	Termino sa indeks
 4141	Ipasok
@@ -263,7 +263,7 @@
 4163	Talahanayan mula sa clipboard
 4164	Caption
 4165	Mga column
-4166	Ginagamit ng mga row, column, header at caption ang pinagsasaluhang history ng I-undo ng draft. Pinapanatili ang nilalaman ng pinagsamang cell, mga grupo ng row at mga kaugnayan ng header kung saan may natitirang cell. Inaalis ng pag-delete ng row o column ang mga cell nito na walang kabahagi. Available pa rin sa Code ang mga istrukturang hindi suportado.
+4166	Ginagamit ng mga row, column, header at caption ang pinagsasaluhang history ng I-undo ng draft. Pinapanatili ang nilalaman ng pinagsamang cell, mga grupo ng row at mga kaugnayan ng header kung saan may natitirang cell. Inaalis ng pag-delete ng row o column ang mga cell nito na hindi umaabot sa iba. Available pa rin sa Code ang mga istrukturang hindi suportado.
 4167	Gamitin ang unang row bilang mga header ng column
 4168	Ilagay ang cursor sa talata o heading. Ipapasok pagkatapos nito ang isang bagong semantikong talahanayang XHTML.
 4169	Operasyon sa talahanayan
@@ -282,7 +282,7 @@
 4182	Nagbago ang konteksto ng talababa habang nakabukas ang editor. Pinanatili ang mga mas bago mong edit.
 4183	Na-update ang reperensiya, katawan at mga backlink ng talababa.
 4184	Naidagdag ang “{0}” sa indeks sa {1}.
-4185	Nabuong muli ang indeks sa {1}, mga entry: {0}.
+4185	Nabuong muli ang indeks sa {1}. Mga entry: {0}.
 4186	Magiging bilang ng mga entry ng indeks sa {1}: {0}. Mga markadong paglitaw na idaragdag: {2}; mga locator na walang paglitaw na aalisin: {3}.
 4187	{0}  ({1})
 4188	Pumunta sa lugar
@@ -291,7 +291,7 @@
 4191	Hindi makita ang lugar na ito sa kasalukuyang draft ng {0}. Iwasto o ilapat ang draft.
 4192	Mga markadong lugar
 4193	Binabasa ang indeks…
-4194	Napapanahon ang indeks sa {1}, mga entry: {0}.
+4194	Napapanahon ang indeks sa {1}. Mga entry: {0}.
 4195	Mga entry sa indeks
 4196	Walang markadong termino sa indeks ang aklat. Markahan muna ang mga termino gamit ang Markahan ang entry sa indeks.
 4197	Alisin ang reperensiya {0}? Ito ang huling reperensiya sa tala nito, kaya ide-delete din ang katawan ng tala sa {1}: “{2}”. Maibabalik ng I-undo ang dalawa.

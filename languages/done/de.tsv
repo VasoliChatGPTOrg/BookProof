@@ -125,10 +125,10 @@ AutomationText.NormalizationKind	Normalisierung
 AutomationText.NormalizationLatinToCyrillic	Serbisch: Lateinisch in Kyrillisch
 AutomationText.NormalizationNoWarning	Sie folgt zweifelsfrei den dokumentierten Regeln.
 AutomationText.NormalizationPlainHelp	Schreibt alle Anführungszeichen, Auslassungspunkte und Striche in ASCII, für Systeme, die nichts anderes annehmen.
-AutomationText.NormalizationPlainPunctuation	Einfache Zeichensetzung
+AutomationText.NormalizationPlainPunctuation	Einfache Satzzeichen
 AutomationText.NormalizationScriptHelp	Wandelt ganze Wörter in Texten um, deren Sprache Serbisch ist. Text in anderen Sprachen, Fremdwörter, römische Zahlen, Code und Adressen bleiben unverändert; ein mehrdeutiges lj, nj oder dž oder eine mögliche römische Zahl wird mit einer Warnung umgewandelt.
 AutomationText.NormalizationSmartHelp	Schreibt Anführungszeichen, Apostrophe, Striche und Auslassungspunkte so, wie es in der Sprache des jeweiligen Textes üblich ist: „…“ im Serbischen, “…” im Englischen. Text ohne Sprachangabe folgt der Sprache des Buches; ein Zeichen ohne Gegenstück bleibt unverändert.
-AutomationText.NormalizationSmartPunctuation	Typografische Zeichensetzung
+AutomationText.NormalizationSmartPunctuation	Typografische Satzzeichen
 AutomationText.NormalizationUnspecified	Auch Text ohne Sprachangabe umwandeln
 AutomationText.PreparationCompareChange	Änderung {0} ({1}) in {2} ist {3}. {4}
 AutomationText.PreparationDocumentNoteRow	{0} · {1}
@@ -1244,7 +1244,7 @@ FormattingText.RibbonSubscript	Tiefgestellt
 FormattingText.RibbonSuperscript	Hochgestellt
 FormattingText.RibbonUppercase	GROSSBUCHSTABEN
 FormattingText.SelectAWritableRevisionParagraphFirst	Wählen Sie zuerst einen bearbeitbaren Absatz der Revision aus.
-FormattingText.SelectTextForInlineFormatting	Wählen Sie zuerst Text zum Formatieren aus.
+FormattingText.SelectTextForInlineFormatting	Wählen Sie zuerst den zu formatierenden Text aus.
 FormattingText.SoftHyphenInserted	Bedingtes Trennzeichen in den Entwurf eingefügt.
 FormattingText.Strikethrough	Durchgestrichen
 FormattingText.TypographyCorrections	Typografiekorrekturen
@@ -1355,7 +1355,7 @@ FormattingText.OptimizationApplied	Formatoptimierung angewendet; Dateien: {0}. �
 FormattingText.OptimizationBefore	Vorher
 FormattingText.OptimizationConservative	Vorsichtige Bereinigung
 FormattingText.OptimizationConsolidate	Erzeugte Formatierung konsolidieren
-FormattingText.OptimizationEntireEpub	Gesamtes EPUB
+FormattingText.OptimizationEntireEpub	Ganzes EPUB
 FormattingText.OptimizationExplanation	Zeigt eine Vorschau der Bereinigung erzeugter Formate im gewählten Umfang. Autorenformate, Semantik und Text bleiben erhalten. Unsichere Fälle werden übersprungen. Der Modus „Vorschläge zur Umgestaltung“ schlägt benannte Formate vor und fragt immer nach Ihrer Zustimmung.
 FormattingText.OptimizationMode	Optimierungsmodus
 FormattingText.OptimizationPreparing	Vorschau der Formatoptimierung wird vorbereitet…
@@ -1497,7 +1497,7 @@ FormattingText.StylesMerged	In {1} zusammengeführte Formate: {0}; verschobene V
 FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	Das Geschmacksurteil\nEin benanntes Format hält Ihr Buch einheitlich.
 FormattingText.TypographyChangeRow	{0} → {1} · {2}
 FormattingText.TypographyCorrectionsHelp	Änderungen erfolgen erst nach „Vorschau“ und „Anwenden“. Wählen Sie eine Sprache für Anführungszeichen, Wortbindung und OCR-Regeln; Text, der als anderssprachig ausgezeichnet ist, bleibt unberührt. Text ohne Sprachangabe folgt der gewählten Sprache. Für Englisch, Serbisch, Deutsch und Französisch gibt es Standardkonventionen für Anführungszeichen. Code, Verweise und Markup sind geschützt.
-FormattingText.TypographyLanguage	Sprach-Tag
+FormattingText.TypographyLanguage	Sprachtag
 FormattingText.TypographyPreview	Korrekturvorschau
 FormattingText.TypographyPreviewCount	Vorgeschlagene Korrekturen: {0}
 FormattingText.TypographyPreviewDoesNotMatchDraft	Die Korrekturvorschau stimmt nicht mit dem aktuellen Quelltextentwurf überein.
@@ -1753,7 +1753,7 @@ NavigationText.EditableRevision	Bearbeitbare Revision
 NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · übernommene Bytes: {4:N0}
 NavigationText.FilterContents	Inhalt filtern
 NavigationText.FontResources	Schriftarten
-NavigationText.GoToNoteReference	Gehe zum Verweis
+NavigationText.GoToNoteReference	Zum Verweis gehen
 NavigationText.GoToNoteText	Gehe zur Anmerkung
 NavigationText.ImageResources	Bilder
 NavigationText.NoEarlierContentsPlace	Der Inhaltsverlauf enthält keine frühere Stelle.
@@ -2638,7 +2638,7 @@ PrintSetupText.PrintSettingFilterFloats	Floats filtern
 PrintSetupText.PrintSettingFilterFonts	Schriftdeklarationen filtern
 PrintSetupText.PrintSettingFilterMargins	Ränder filtern
 PrintSetupText.PrintSettingFilterPadding	Innenabstände filtern
-PrintSetupText.PrintSettingFont	Grundschrift
+PrintSetupText.PrintSettingFont	Fließtextschrift
 PrintSetupText.PrintSettingFontLigatures	Ligaturen der Schrift verwenden
 PrintSetupText.PrintSettingFooter	Vorgabe für die Fußzeile
 PrintSetupText.PrintSettingFooterOffset	Abstand der Fußzeile
@@ -2809,9 +2809,9 @@ PrintSetupText.PrintSettingsBookCssStates	Das CSS des Buches gibt {0} an. Eine E
 PrintSetupText.PrintSettingsBookCssTooLarge	Stylesheets mit mehr als {1} Zeichen bleiben unberücksichtigt: {0}.
 PrintSetupText.PrintSettingsCategoryContentsAndIndex	Inhalt und Register
 PrintSetupText.PrintSettingsCategoryCoverAndMetadata	Cover und Metadaten
-PrintSetupText.PrintSettingsCategoryCss	CSS und Stile
+PrintSetupText.PrintSettingsCategoryCss	CSS und Formate
 PrintSetupText.PrintSettingsCategoryDiagnostics	Diagnose
-PrintSetupText.PrintSettingsCategoryFonts	Schriften
+PrintSetupText.PrintSettingsCategoryFonts	Schriftarten
 PrintSetupText.PrintSettingsCategoryHeuristics	Heuristik
 PrintSetupText.PrintSettingsCategoryLabel	Kategorie der Druckeinstellungen
 PrintSetupText.PrintSettingsCategoryPageSetup	Seiteneinrichtung
@@ -3766,7 +3766,7 @@ ReviewText.ChangeEvidenceStylesheet	Der CSS-Quelltext unterscheidet sich. Die be
 ReviewText.ChangeEvidenceText	Der Text unterscheidet sich. Ursache und Richtigkeit müssen geprüft werden.
 ReviewText.ChangeEvidenceWords	Wörter kommen nur auf einer Seite des Vergleichs vor. Eine mögliche Auslassung ist ein automatischer Vorschlag; auch eine absichtliche Ergänzung oder Streichung ist möglich.
 ReviewText.ChangeFileCaption	{0} · {1}
-ReviewText.ChangeGroupMany	{0} · {1} Änderungen
+ReviewText.ChangeGroupMany	{0} · Änderungen: {1}
 ReviewText.ChangeGroupOne	{0} · {1} Änderung
 ReviewText.ChangeLineSuffix	 · Zeile {0}
 ReviewText.ChangeObservationDescription	{0} · {1}\n{2}\n{3}
@@ -4722,8 +4722,8 @@ SourceEditingText.RemoveRepeatedClassTokens	Wiederholte Klassennamen entfernen
 SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	Entfernt die Sprachattribute dieses Ziels und verwendet seine geerbte Sprache.
 SourceEditingText.RibbonBookLanguages	Buchsprachen
 SourceEditingText.RibbonDetectLanguage	Sprache erkennen
-SourceEditingText.SerbianCyrillic	Serbisch (kyrillisch)
-SourceEditingText.SerbianLatin	Serbisch (lateinisch)
+SourceEditingText.SerbianCyrillic	Serbisch (Kyrillisch)
+SourceEditingText.SerbianLatin	Serbisch (Lateinisch)
 SourceEditingText.SetBothLangAndXmlLangOnThisTarget	Setzt lang und xml:lang an diesem Ziel. Die Groß- und Kleinschreibung des Sprachtags wird normalisiert.
 SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	Setzt beide Sprachattribute auf leer und kennzeichnet die Sprache dieses Ziels damit ausdrücklich als unbekannt.
 SourceEditingText.Source3	{0}{1} · Quelltext {2}:{3}

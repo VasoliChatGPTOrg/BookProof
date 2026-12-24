@@ -21,7 +21,7 @@
 3321	Öppna först ett dokument i läsvyn.
 3322	Välj ett bokmärke.
 3323	Välj en annotering.
-3324	Markera först texten som ska annoteras.
+3324	Markera först den text som ska annoteras.
 3325	Det finns ingen senare källsida i boken.
 3326	Det finns ingen tidigare källsida i boken.
 3327	Boken har varken sidlista eller sidmärken.
@@ -68,8 +68,8 @@
 3368	Källhänvisningarnas språk
 3369	Stilens standard
 3370	Engelska (USA)
-3371	Serbiska (latinsk)
-3372	Serbiska (kyrillisk)
+3371	Serbiska (latinska)
+3372	Serbiska (kyrilliska)
 3373	{0} · {1} · uppdaterad {2}
 3374	Medföljande stil
 3375	Importerad från en lokal fil och sparad i projektet
@@ -262,7 +262,7 @@
 3562	Ingen referenskoordinat omfattar markeringen.
 3563	Definiera först ett referensschema i Källkoordinater.
 3564	Boken eller dess referenssystem ändrades medan platsangivelserna var öppna. Öppna dem igen.
-3565	{0} visas i {1}.
+3565	Visar {0} i {1}.
 3566	”{0}” ({1})
 3567	Markera text i revisionen innan du öppnar platsangivelserna för att citera den med dess platsangivelse.
 3568	{0} är upprepad eller osäker i sitt schema; kontrollera den innan du citerar.

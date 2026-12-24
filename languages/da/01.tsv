@@ -13,7 +13,7 @@
 13	Selektor
 14	Foreslåede ændringer: {0}. Valgte elementer: {1}. Ændrede dokumenter: {2}. Ændringer, som et stilark tilsidesætter: {3}.
 15	Reglerne køres i den viste rækkefølge. Hver regel ændrer style-attributten på de elementer, som dens selektor vælger i revisionens indholdsdokumenter; intet stilark redigeres, og intet indlæses eller køres. En prøvekørsel ændrer ingenting; Anvend skriver de accepterede ændringer som ét trin, der kan fortrydes. Originalen ændres aldrig.
-16	Den aktive valideringsprofil tillader ikke indlejrede stile, så Anvend vil blive afvist; tillad dem først i valideringsprofilen.
+16	Den aktive valideringsprofil tillader ikke inline-stile, så Anvend vil blive afvist; tillad dem først i valideringsprofilen.
 17	style-attribut
 18	ikke erklæret
 19	Accepteret · {0}. {1} · {2} · {3}: {4} → {5}
@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Selektor eller XPath
 25	Foreslåede ændringer: {0}. Valgte elementer: {1}. Ændrede dokumenter: {2}. Ændringer, der ville bryde et link: {3}.
-26	Reglerne køres i den viste rækkefølge. Hver regel vælger elementer i body i revisionens indholdsdokumenter med en CSS-selektor eller med et XPath-udtryk, der begynder med en skråstreg (elementnavne får præfikset h:), og omdøber, omslutter, udpakker eller fjerner dem eller ændrer én attribut. Selektorerne læser dokumenterne, som de er, før nogen regel køres. Scripts, hændelseshandlere, indlejret indhold og fjernreferencer afvises, og en ændring, der ville bryde et link, kan ikke accepteres. En prøvekørsel ændrer ingenting; Anvend skriver de accepterede ændringer som ét trin, der kan fortrydes. Originalen ændres aldrig.
+26	Reglerne køres i den viste rækkefølge. Hver regel vælger elementer i body i revisionens indholdsdokumenter med en CSS-selektor eller med et XPath-udtryk, der begynder med en skråstreg (elementnavne får præfikset h:), og omdøber, omslutter eller fjerner dem, fjerner kun deres tags eller ændrer én attribut. Selektorerne læser dokumenterne, som de er, før nogen regel køres. Scripts, hændelseshandlere, indlejret indhold og fjernreferencer afvises, og en ændring, der ville bryde et link, kan ikke accepteres. En prøvekørsel ændrer ingenting; Anvend skriver de accepterede ændringer som ét trin, der kan fortrydes. Originalen ændres aldrig.
 27	(fjernet)
 28	Destination
 29	Flyt de elementer, som kildeselektoren vælger, før, efter eller ind i det ene element, som destinationsselektoren vælger i samme dokument. En CSS-selektor eller et XPath-udtryk, der begynder med / eller (, accepteres. Prøvekørslen ændrer ingenting; ID'er flytter med deres elementer, så links stadig virker.
@@ -116,14 +116,14 @@
 116	; 
 117	{0}: {1}
 118	Foreslår reparationer af OCR-tekst i alle revisionens indholdsdokumenter. Hver regel er slået fra, indtil du slår den til, og den foreslår kun en ændring, hvor der er belæg for den. Noter, links og meningsbærende tomme mærker bevares. En forhåndsvisning læser kopier af revisionen og dens gyldige kladder. Gennemgå hvert forslag med dets belæg, og anvend derefter de accepterede som ét trin, der kan fortrydes. Originalen ændres aldrig.
-119	ASCII-stavning (med tab)
+119	ASCII-stavning (med datatab)
 120	Skriver bogstaver med diakritiske tegn i ASCII, f.eks. đ som dj og ß som ss. Hver ændring mister information og får en advarsel; et ord uden ASCII-stavning, f.eks. et kyrillisk ord, forbliver uændret.
 121	{0} ⚠
 122	Serbisk kyrillisk til latinsk
 123	Normaliserer forfatterens tekst i alle revisionens indholdsdokumenter, aldrig opmærkning, attributter, kommentarer, kode eller adresser. En forhåndsvisning læser kopier af revisionen og dens gyldige kladder; gennemgå hver ændring, og anvend de accepterede som ét trin, der kan fortrydes. Originalen ændres aldrig.
 124	Normalisering
 125	Serbisk latinsk til kyrillisk
-126	Den følger de dokumenterede regler uden tvivl.
+126	Den følger entydigt de dokumenterede regler.
 127	Skriver alle anførselstegn, ellipser og tankestreger i ASCII til systemer, der ikke accepterer andet.
 128	Enkel tegnsætning
 129	Konverterer hele ord i tekst, hvis sprog er serbisk. Tekst på et andet sprog, fremmedord, romertal, kode og adresser forbliver uændret; et tvetydigt lj, nj eller dž eller et muligt romertal konverteres med en advarsel.
@@ -226,8 +226,8 @@
 226	Vælg mindst én fase, der er blevet kørt.
 227	ID'et {0} bruges allerede i dette dokument.
 228	Et ankernavn skal være et gyldigt XML-ID: et bogstav eller en understregning efterfulgt af bogstaver, cifre, bindestreger, punktummer eller understregninger.
-229	Vælg et understøttet indlejret element med indhold, der skal udpakkes.
-230	Vælg et understøttet indlejret element at omslutte med.
+229	Vælg et understøttet inline-element med indhold, hvis tags skal fjernes.
+230	Vælg et understøttet inline-element at omslutte med.
 231	Vælg ren tekst, understøttet formatering eller tilpasning til stilen på målstedet.
 232	Teksten i udklipsholderen indeholder tegn, der ikke kan gemmes i XHTML.
 233	Indholdet i udklipsholderen overskrider grænsen for indsættelse. Sæt en mindre markering ind.
@@ -249,7 +249,7 @@
 249	Den aktive valideringsprofil tillader ikke strukturen i det indsatte.
 250	Omdøb sluttag
 251	Omdøb starttag
-252	Omdøb inden for understøttede indlejrede tags eller inden for afsnits- og overskriftstags. Strukturelle beholdere og fremmede elementer skal redigeres direkte i kildeteksten.
+252	Omdøb inden for understøttede inline-tags eller inden for afsnits- og overskriftstags. Strukturelle beholdere og fremmede elementer skal redigeres direkte i kildeteksten.
 253	Placer tekstmarkøren i et element i dokumentets body for at redigere dets attributter.
 254	Markér tilstødende afsnit eller punkter i én XHTML-liste.
 255	Markér de listepunkter, der skal rykkes ind eller ud.
@@ -260,11 +260,11 @@
 260	ID'et {0} bruges allerede i dette dokument.
 261	{0} er ikke et gyldigt ID; et ID er et XML-navn uden mellemrum og koloner.
 262	{0} bruges stadig af links eller ID-referencer ({1}); ret dem, eller omdøb ID'et i stedet.
-263	Et tematisk skift hører til i afsnitstekst eller mellem blokke i body eller i en afdeling, ikke inde i overskrifter, lister, tabeller eller indlejret formatering.
+263	Et tematisk skift hører til i afsnitstekst eller mellem blokke i body eller i en afdeling, ikke inde i overskrifter, lister, tabeller eller inline-formatering.
 264	Dette element indeholder blokke eller ikke-understøttet indhold; omdøb det direkte i kildeteksten.
-265	Udpak kun understøttet løbende indhold i et kompatibelt overordnet element.
-266	Udpakning ville fjerne attributter som ID'er, sprog, klasser eller referencer. Rediger dem først direkte i kildeteksten.
-267	Omslut kun helt løbende indhold i XHTML-dokumentets body; blokke og ikke-understøttede elementer skal redigeres direkte i kildeteksten.
+265	Et omgivende element kan kun fjernes om understøttet løbende indhold i et kompatibelt overordnet element.
+266	Hvis det omgivende element fjernes, forsvinder attributter som ID'er, sprog, klasser eller referencer. Rediger dem først direkte i kildeteksten.
+267	Omslut kun komplet løbende indhold i XHTML-dokumentets body; blokke og ikke-understøttede elementer skal redigeres direkte i kildeteksten.
 268	Et EPUB-indholdsdokument skal have et html-rodelement i XHTML-navnerummet.
 269	Et XML-tag er ufuldstændigt.
 270	Vælg en kolonne inden for den valgte kildelinje.
