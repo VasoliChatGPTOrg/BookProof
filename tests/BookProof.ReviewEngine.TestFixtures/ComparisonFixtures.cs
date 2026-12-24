@@ -1,7 +1,7 @@
 using Vipl.BookProof.BookModel;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Projects;
 using Vipl.BookProof.Projection;
+using Vipl.BookProof.Projects;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.TextComparison;
 

@@ -1,7 +1,7 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.Projects;
 using Vipl.BookProof.SourceModel;
-using Vipl.BookProof.Modules;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
