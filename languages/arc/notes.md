@@ -79,3 +79,9 @@ No native speaker has reviewed this text; there is none. It was written by Claud
 | דמו מסדר | regular expression | "ordered pattern" |
 | שטה ארמלה, שטה יתמה | widow, orphan line | the same images as in print shops |
 | כרך | signature | "wrapped bundle" of sheets |
+| חלק | module | "portion" of the program |
+| מסנן | filter | "strainer", from סנן |
+| קפל | collapse, fold | "fold" |
+| תקון אתיא | normalization | "setting letters right" |
+| צורה | style | "form" |
+| פרוש | definition | "exact statement", compare מפרש, Ezra 4:18 |

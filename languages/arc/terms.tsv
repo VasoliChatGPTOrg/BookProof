@@ -299,3 +299,4 @@ Underline	קו תחתי
 ! More verbs	need חשח ל ; allow השלט ; wrap עטף, unwrap גלי ; convert החלף ; override שלט על ; use עבד ב ; apply הקים, inf. להקמה ; send שלח ; look up בקר ; receive קבל
 ! Fixed sentences	as one step that Undo reverses: בעבידה חדה, ו״הפך״ יבטלנה ; Undo restores it: ״הפך״ יהתיבנה ; The Original is never changed: עתיקא לא ישתנא לעלם ; Open X first: לקדמין פתח X ; choose again: בחר תנינות ; try again: נסי תנינות ; Nothing was changed: לא השתני מנדעם ; X is not in Y: X לא איתי ב־Y
 ! Matches	שוין, emphatic שויא
+! Module (part of the program), handler, capability	חלקא ; עבד ; יכלתא
