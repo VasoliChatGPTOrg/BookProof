@@ -351,9 +351,15 @@ async function main() {
   await closed(save);
   await hasKeyboard(page, 'The dialog of the system gives the keyboard back to the floating document');
   await ready();
+  // #675: macOS can select the entire source on focus. Collapse that selection at the
+  // start of the demo XHTML so typing inserts a comment instead of replacing the book.
+  if (system === mac) {
+    mac.key(['a']);
+    mac.key(123); // Left arrow
+  }
   await system.type(Typed);
   await system.key(system.save);
-  await until('text typed in the window of the document in the project', () => saved().some(file => file.includes(Typed)));
+  await until('text typed in the window of the document in the project', () => saved().some(file => file.includes(Typed) && file.includes('</html>')));
   await picture('5-document');
   check(true, 'What is typed in the window of a document is in the project that is saved there');
 

@@ -37,11 +37,23 @@ public sealed partial class WorkflowTests
             Assert.True( steps.IndexOf( check ) < steps.IndexOf( verify ) );
         }
 
-        var upload = steps[ steps.IndexOf( check ) + 1 ];
+        // #675: on Windows the crash report must be collected before the evidence upload.
+        var next = steps.IndexOf( check ) + 1;
+        const string pictures = "${{ runner.temp }}/native-desktop/*.png";
+        const string crashes = "${{ runner.temp }}/native-desktop/BookProof-crash-*.txt";
+        if ( windows )
+        {
+            var collect = steps[ next ++ ];
+            Assert.Equal( "${{ failure() && steps.native.outcome == 'failure' }}", Field( collect, "if" ) );
+            Assert.Contains( "BookProof-crash-*.txt", Field( collect, "run" ) );
+            Assert.Contains( "Copy-Item", Field( collect, "run" ) );
+        }
+
+        var upload = steps[ next ];
         Assert.Equal( "actions/upload-artifact@v7", Field( upload, "uses" ) );
         Assert.Contains( "steps.native.outcome == 'failure'", Field( upload, "if" ) );
         Assert.Equal( $"native-desktop-{platform}", Field( upload[ "with" ], "name" ) );
-        Assert.Equal( "${{ runner.temp }}/native-desktop/*.png", Field( upload[ "with" ], "path" ) );
+        Assert.Equal( windows ? pictures + "\n" + crashes : pictures, Field( upload[ "with" ], "path" )?.TrimEnd() );
     }
 
     // #687 and #675. Linux skipped the native round trip in 2596. A skipped check must not certify either package.
