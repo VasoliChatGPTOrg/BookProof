@@ -6,16 +6,16 @@ AutomationText.AutomationStageKeepRules	તબક્કામાં વાપર
 AutomationText.CssChangeAccepted	સ્વીકારેલ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	નકારેલ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssCompareChange	{2}માં નિયમ “{1}”નો ફેરફાર {0}: {3}. અસરકારક {4} પહેલાં: {5}; પછી: {6}.
-AutomationText.CssCompareOverridden	{2}માં નિયમ “{1}”નો ફેરફાર {0}: {3}. અસરકારક {4} પહેલાં: {5}; પછી: {6}. સ્ટાઇલશીટમાં important તરીકે ચિહ્નિત ઘોષણા નવી ઘોષણા પર હાવી થાય છે.
+AutomationText.CssCompareOverridden	{2}માં નિયમ “{1}”નો ફેરફાર {0}: {3}. અસરકારક {4} પહેલાં: {5}; પછી: {6}. સ્ટાઇલશીટમાં important તરીકે ચિહ્નિત ઘોષણા નવી ઘોષણાને ઓવરરાઇડ કરે છે.
 AutomationText.CssEffectiveValue	{0} ({1})
 AutomationText.CssRuleOperations	શૈલીની ક્રિયાઓ
 AutomationText.CssRuleOperationsExample	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 AutomationText.CssRuleSelector	સિલેક્ટર
-AutomationText.CssRulesDryRunSummary	પ્રસ્તાવિત ફેરફારો: {0}. પસંદ થયેલાં એલિમેન્ટ: {1}. બદલાયેલ દસ્તાવેજો: {2}. સ્ટાઇલશીટ જેના પર હાવી થાય છે તે ફેરફારો: {3}.
+AutomationText.CssRulesDryRunSummary	પ્રસ્તાવિત ફેરફારો: {0}. પસંદ થયેલાં એલિમેન્ટ: {1}. બદલાયેલ દસ્તાવેજો: {2}. સ્ટાઇલશીટ ઓવરરાઇડ કરે છે તે ફેરફારો: {3}.
 AutomationText.CssRulesHelp	નિયમો સૂચિના ક્રમમાં ચાલે છે. દરેક નિયમ સંશોધિત પાઠના કન્ટેન્ટ દસ્તાવેજોમાં તેના સિલેક્ટરે પસંદ કરેલાં એલિમેન્ટનું style ઍટ્રિબ્યૂટ બદલે છે; કોઈ સ્ટાઇલશીટ સંપાદિત થતી નથી અને કશું લોડ થતું કે ચાલતું નથી. અજમાયશી રન કશું બદલતું નથી; “લાગુ કરો” સ્વીકારેલા ફેરફારોને એક જ પગલા તરીકે લખે છે, જેને “પૂર્વવત્ કરો” ઉલટાવે છે. મૂળ પાઠ ક્યારેય બદલાતો નથી.
-AutomationText.CssRulesInlineStylesRefused	સક્રિય માન્યતા ચકાસણી પ્રોફાઇલ ઇનલાઇન શૈલીઓની મંજૂરી આપતી નથી, તેથી “લાગુ કરો” નકારવામાં આવશે; પહેલાં માન્યતા ચકાસણી પ્રોફાઇલમાં તેમને મંજૂરી આપો.
+AutomationText.CssRulesInlineStylesRefused	સક્રિય માન્યતા પ્રોફાઇલ ઇનલાઇન શૈલીઓની મંજૂરી આપતી નથી, તેથી “લાગુ કરો” નકારવામાં આવશે; પહેલાં માન્યતા પ્રોફાઇલમાં તેમને મંજૂરી આપો.
 AutomationText.CssSourceStyleAttribute	style ઍટ્રિબ્યૂટ
-AutomationText.CssValueNone	ઘોષિત નથી
+AutomationText.CssValueNone	જાહેર કરેલ નથી
 AutomationText.HtmlChangeAccepted	સ્વીકારેલ · {0}. {1} · {2} · {3}: {4} → {5}
 AutomationText.HtmlChangeBlocked	સ્વીકારી શકાતો નથી · {0}. {1} · {2} · {3}: {5}માંની એક લિંક “{4}” તરફ જાય છે
 AutomationText.HtmlChangeRejected	નકારેલ · {0}. {1} · {2} · {3}: {4} → {5}
@@ -23,7 +23,7 @@ AutomationText.HtmlRuleOperation	ક્રિયા
 AutomationText.HtmlRuleOperationExample	h2 · wrap in div · unwrap · remove · set class=note · unset class
 AutomationText.HtmlRuleSelector	સિલેક્ટર અથવા XPath
 AutomationText.HtmlRulesDryRunSummary	પ્રસ્તાવિત ફેરફારો: {0}. પસંદ થયેલાં એલિમેન્ટ: {1}. બદલાયેલ દસ્તાવેજો: {2}. લિંક તોડે તેવા ફેરફારો: {3}.
-AutomationText.HtmlRulesHelp	નિયમો સૂચિના ક્રમમાં ચાલે છે. દરેક નિયમ CSS સિલેક્ટર વડે અથવા સ્લૅશથી શરૂ થતા XPath એક્સપ્રેશન વડે (એલિમેન્ટનાં નામ આગળ h: ઉપસર્ગ આવે છે) સંશોધિત પાઠના કન્ટેન્ટ દસ્તાવેજોના body માં એલિમેન્ટ પસંદ કરે છે અને તેમનું નામ બદલે છે, તેમને આવરે છે, તેમનું આવરણ હટાવે છે, તેમને દૂર કરે છે અથવા એક ઍટ્રિબ્યૂટ બદલે છે. સિલેક્ટર દસ્તાવેજોને કોઈ પણ નિયમ ચાલે તે પહેલાંની સ્થિતિમાં વાંચે છે. સ્ક્રિપ્ટ, ઇવેન્ટ હૅન્ડલર, એમ્બેડ કરેલ કન્ટેન્ટ અને રિમોટ સંદર્ભો નકારવામાં આવે છે, અને લિંક તોડે તેવો ફેરફાર સ્વીકારી શકાતો નથી. અજમાયશી રન કશું બદલતું નથી; “લાગુ કરો” સ્વીકારેલા ફેરફારોને એક જ પગલા તરીકે લખે છે, જેને “પૂર્વવત્ કરો” ઉલટાવે છે. મૂળ પાઠ ક્યારેય બદલાતો નથી.
+AutomationText.HtmlRulesHelp	નિયમો સૂચિના ક્રમમાં ચાલે છે. દરેક નિયમ CSS સિલેક્ટર વડે અથવા સ્લૅશથી શરૂ થતા XPath એક્સપ્રેશન વડે (એલિમેન્ટનાં નામ આગળ h: ઉપસર્ગ આવે છે) સંશોધિત પાઠના કન્ટેન્ટ દસ્તાવેજોના bodyમાં એલિમેન્ટ પસંદ કરે છે અને તેમનું નામ બદલે છે, તેમને આવરે છે, તેમનું આવરણ હટાવે છે, તેમને દૂર કરે છે અથવા એક ઍટ્રિબ્યૂટ બદલે છે. સિલેક્ટર દસ્તાવેજોને કોઈ પણ નિયમ ચાલે તે પહેલાંની સ્થિતિમાં વાંચે છે. સ્ક્રિપ્ટ, ઇવેન્ટ હૅન્ડલર, એમ્બેડ કરેલ કન્ટેન્ટ અને રિમોટ સંદર્ભો નકારવામાં આવે છે, અને લિંક તોડે તેવો ફેરફાર સ્વીકારી શકાતો નથી. અજમાયશી રન કશું બદલતું નથી; “લાગુ કરો” સ્વીકારેલા ફેરફારોને એક જ પગલા તરીકે લખે છે, જેને “પૂર્વવત્ કરો” ઉલટાવે છે. મૂળ પાઠ ક્યારેય બદલાતો નથી.
 AutomationText.HtmlTagsRemoved	(દૂર કરેલ)
 AutomationText.MoveDestinationSelector	ગંતવ્ય
 AutomationText.MoveElementsHelp	સ્રોત સિલેક્ટરે પસંદ કરેલાં એલિમેન્ટને એ જ દસ્તાવેજમાં ગંતવ્ય સિલેક્ટરે પસંદ કરેલા એક એલિમેન્ટની પહેલાં, પછી કે અંદર ખસેડો. CSS સિલેક્ટર અથવા / કે ( થી શરૂ થતું XPath એક્સપ્રેશન સ્વીકાર્ય છે. અજમાયશી રન કશું બદલતું નથી; ID તેમનાં એલિમેન્ટ સાથે ખસે છે, તેથી લિંક કામ કરતી રહે છે.
@@ -58,7 +58,7 @@ AutomationText.TransformChanges	પ્રસ્તાવિત ફેરફા�
 AutomationText.TransformCompareAfter	સ્વીકારેલા ફેરફારો સાથેનો સ્રોત
 AutomationText.TransformCompareBefore	પહેલાંનો સ્રોત
 AutomationText.TransformCompareChange	{2}માં નિયમ “{1}”નો ફેરફાર {0}: {3}.
-AutomationText.TransformCompareDerived	{2}માં નિયમ “{1}”નો ફેરફાર {0}: {3}. તે ફેરફારો {4} લખે છે તે ટેક્સ્ટ વાંચે છે, તેથી તે ફક્ત તેમની સાથે જ સ્વીકારાય છે અને તેમની મૂળ ટેક્સ્ટ જ્યાં છે ત્યાં બતાવાય છે.
+AutomationText.TransformCompareDerived	{2}માં નિયમ “{1}”નો ફેરફાર {0}: {3}. આ ફેરફાર એ ટેક્સ્ટ વાંચે છે જે ફેરફારો {4} લખે છે, તેથી તે ફક્ત તેમની સાથે જ સ્વીકારાય છે અને તેમની મૂળ ટેક્સ્ટ જ્યાં છે ત્યાં બતાવાય છે.
 AutomationText.TransformCompareNone	પહેલાંનો અને પછીનો સ્રોત સરખાવવા ફેરફાર પસંદ કરો.
 AutomationText.TransformCompareSource	લખ્યા પ્રમાણેનો સ્રોત
 AutomationText.TransformDryRun	અજમાયશી રન
@@ -129,7 +129,7 @@ AutomationText.NormalizationPlainPunctuation	સાદાં વિરામચ�
 AutomationText.NormalizationScriptHelp	જેની ભાષા સર્બિયન હોય તે ટેક્સ્ટના આખા શબ્દો રૂપાંતરિત કરે છે. બીજી ભાષાની ટેક્સ્ટ, વિદેશી શબ્દો, રોમન અંકો, કોડ અને સરનામાં જેમ લખ્યાં હોય તેમ જ રહે છે; અસ્પષ્ટ lj, nj કે dž અથવા સંભવિત રોમન અંક ચેતવણી સાથે રૂપાંતરિત થાય છે.
 AutomationText.NormalizationSmartHelp	અવતરણ ચિહ્નો, અપૉસ્ટ્રોફી, ડૅશ અને પદલોપ ચિહ્નો દરેક ટેક્સ્ટની ભાષામાં લખાય છે તે રીતે લખે છે: સર્બિયનમાં „…“, અંગ્રેજીમાં “…”. ભાષા વિનાની ટેક્સ્ટ પુસ્તકની ભાષાને અનુસરે છે; જોડી વિનાનું ચિહ્ન જેમ લખ્યું હોય તેમ જ રહે છે.
 AutomationText.NormalizationSmartPunctuation	સ્માર્ટ વિરામચિહ્નો
-AutomationText.NormalizationUnspecified	ભાષા ઘોષિત ન કરતી ટેક્સ્ટ પણ રૂપાંતરિત કરો
+AutomationText.NormalizationUnspecified	ભાષા જાહેર ન કરતી ટેક્સ્ટ પણ રૂપાંતરિત કરો
 AutomationText.PreparationCompareChange	{2}માં ફેરફાર {0} ({1}): {3}. {4}
 AutomationText.PreparationDocumentNoteRow	{0} · {1}
 AutomationText.PreparationNoteRow	{0}: “{1}” · {2}
@@ -150,13 +150,13 @@ AutomationText.StructureMatchRow	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 AutomationText.StructurePreviewRequired	સેટિંગ શાની સાથે મેળ ખાય છે તે જોવા તેમનું પૂર્વાવલોકન કરો. પૂર્વાવલોકન કશું બદલતું નથી.
 AutomationText.StructurePreviewStale	પૂર્વાવલોકન પછી સેટિંગ બદલાયાં છે. આ સેટિંગ શાની સાથે મેળ ખાય છે તે જોવા ફરી પૂર્વાવલોકન કરો.
 AutomationText.StructureReviewHelp	પ્રિન્ટ આઉટપુટ સંશોધિત પાઠના સ્પાઇનના દરેક દસ્તાવેજમાં પ્રકરણની શરૂઆત, પૃષ્ઠ વિરામ, વાંચનની શરૂઆત, પ્રથમ છબી અને અનુક્રમણિકાની એન્ટ્રીઓ ક્યાં શોધે છે તેનું પૂર્વાવલોકન કરે છે. પૂર્વાવલોકન સંશોધિત પાઠની અને તેના માન્ય ડ્રાફ્ટની નકલો વાંચે છે અને દરેક મેળને તેના દસ્તાવેજ, લાઇન, કૉલમ અને એલિમેન્ટ સાથે સૂચિમાં બતાવે છે. પુસ્તકમાં કશું બદલાતું નથી: “સેટિંગ સંગ્રહો” આ સેટિંગને પ્રિન્ટ પ્રોફાઇલમાં એક જ પગલા તરીકે રાખે છે, જેને ઇન્સ્પેક્ટરનું “પૂર્વવત્ કરો” ઉલટાવે છે. મૂળ પાઠ ક્યારેય બદલાતો નથી.
-AutomationText.StructureReviewTitle	રચનાની ઓળખ
+AutomationText.StructureReviewTitle	માળખાની ઓળખ
 AutomationText.StructureRoleChapter	પ્રકરણની શરૂઆત ({0})
 AutomationText.StructureRoleLevel	અનુક્રમણિકાનું સ્તર {0}
 AutomationText.StructureRolePageBreak	વિરામનો નિયમ ({0})
 AutomationText.StructureRoleRemovedImage	પ્રથમ છબી, પ્રિન્ટમાંથી બાકાત: {0}
 AutomationText.StructureRoleStart	વાંચન અહીંથી શરૂ થાય છે
-AutomationText.StructureRuleAbove	ઉપરનો નિયમ, {0}
+AutomationText.StructureRuleAbove	ઉપર લાઇન, {0}
 AutomationText.StructureSummary	પ્રકરણની શરૂઆત: {0}. પૃષ્ઠ વિરામ: {1}. સ્તર પ્રમાણે અનુક્રમણિકાની એન્ટ્રીઓ: {2}. ન વંચાયેલા દસ્તાવેજો: {3}.
 AutomationText.StructureUnreadable	ન વંચાયેલા દસ્તાવેજો
 AutomationText.AutomationAddCssStage	CSS તબક્કો ઉમેરો
@@ -209,9 +209,9 @@ AutomationText.HeuristicsApplied	સ્વીકારેલા હ્યુર�
 AutomationText.HtmlRulesApplied	સ્વીકારેલા HTML ફેરફારો ({0}) સંશોધિત પાઠના દસ્તાવેજો ({1}) પર એક જ પગલા તરીકે લાગુ કર્યા; “પૂર્વવત્ કરો” તેને ઉલટાવે છે.
 AutomationText.MoveElementsApplied	ખસેડેલાં એલિમેન્ટ: {0}, દસ્તાવેજો: {1}.
 AutomationText.NormalizationApplied	સ્વીકારેલા સામાન્યીકરણ ફેરફારો ({0}) સંશોધિત પાઠના દસ્તાવેજો ({1}) પર એક જ પગલા તરીકે લાગુ કર્યા; “પૂર્વવત્ કરો” તેને ઉલટાવે છે.
-AutomationText.StructureSettingsProjectChanged	રચનાની સમીક્ષા ખુલ્લી હતી ત્યારે પ્રોજેક્ટ બદલાયો, તેથી તેનાં સેટિંગ સંગ્રહાયાં નથી.
-AutomationText.StructureSettingsStored	રચનાનાં સેટિંગ પ્રિન્ટ પ્રોફાઇલમાં સંગ્રહાયાં; ઇન્સ્પેક્ટરનું “પૂર્વવત્ કરો” તેને ઉલટાવે છે. પુસ્તક બદલાયું નથી.
-AutomationText.StructureSettingsUnchanged	પ્રિન્ટ પ્રોફાઇલમાં રચનાનાં આ સેટિંગ પહેલેથી છે, તેથી કશું સંગ્રહાયું નથી.
+AutomationText.StructureSettingsProjectChanged	માળખાની સમીક્ષા ખુલ્લી હતી ત્યારે પ્રોજેક્ટ બદલાયો, તેથી તેનાં સેટિંગ સંગ્રહાયાં નથી.
+AutomationText.StructureSettingsStored	માળખાનાં સેટિંગ પ્રિન્ટ પ્રોફાઇલમાં સંગ્રહાયાં; ઇન્સ્પેક્ટરનું “પૂર્વવત્ કરો” તેને ઉલટાવે છે. પુસ્તક બદલાયું નથી.
+AutomationText.StructureSettingsUnchanged	પ્રિન્ટ પ્રોફાઇલમાં માળખાનાં આ સેટિંગ પહેલેથી છે, તેથી કશું સંગ્રહાયું નથી.
 AutomationText.TransformRulesApplied	સ્વીકારેલા રૂપાંતરણ ફેરફારો ({0}) સંશોધિત પાઠના દસ્તાવેજો ({1}) પર એક જ પગલા તરીકે લાગુ કર્યા; “પૂર્વવત્ કરો” તેને ઉલટાવે છે.
 AutomationText.AutomationPanel	ઑટોમેશન યોજના
 AutomationText.AutomationExported	{1}માં નિકાસ કરેલ તબક્કા: {0}.
@@ -233,24 +233,24 @@ BlockEditingErrors.ClipboardContainsInvalidCharacters	ક્લિપબોર�
 BlockEditingErrors.ClipboardContentTooLarge	ક્લિપબોર્ડનું કન્ટેન્ટ પેસ્ટની મર્યાદા કરતાં મોટું છે. નાની પસંદગી પેસ્ટ કરો.
 BlockEditingErrors.ClipboardHasNoSupportedText	ક્લિપબોર્ડમાં પેસ્ટ કરવા માટે કોઈ સમર્થિત ટેક્સ્ટ નથી.
 BlockEditingErrors.ClipboardMarkupTooDeep	ક્લિપબોર્ડના માર્કઅપમાં બહુ ઊંડું નેસ્ટિંગ છે. તેને બદલે સાદી ટેક્સ્ટ પેસ્ટ કરો.
-BlockEditingErrors.DesignBlockRangeUnavailable	આ પસંદ કરેલા બ્લૉક તેમની રચના કે ઓળખ ગુમાવ્યા વિના એકસાથે સંપાદિત કરી શકાતા નથી.
+BlockEditingErrors.DesignBlockRangeUnavailable	આ પસંદ કરેલા બ્લૉક તેમનું માળખું કે ઓળખ ગુમાવ્યા વિના એકસાથે સંપાદિત કરી શકાતા નથી.
 BlockEditingErrors.DesignParagraphBreakUnavailable	આ પસંદગીને ડિઝાઇનમાં વિભાજિત કરી શકાતી નથી કે તેમાં લાઇન વિરામ મૂકી શકાતો નથી.
-BlockEditingErrors.DesignParagraphMergeUnavailable	આ બ્લૉક તેમની રચના કે ઍટ્રિબ્યૂટ ગુમાવ્યા વિના જોડી શકાતા નથી.
+BlockEditingErrors.DesignParagraphMergeUnavailable	આ બ્લૉક તેમનું માળખું કે ઍટ્રિબ્યૂટ ગુમાવ્યા વિના જોડી શકાતા નથી.
 BlockEditingErrors.FirstListItemCannotBeIndented	પ્રથમ આઇટમને ઇન્ડેન્ટ કરવા તેની પહેલાં સૂચિની એક આઇટમ હોવી જરૂરી છે.
 BlockEditingErrors.LinkFragmentRequiresXml	ફ્રેગમેન્ટ લક્ષ્યે XML સંસાધનમાં અસ્તિત્વમાં હોય તેવું ID દર્શાવવું જોઈએ.
 BlockEditingErrors.LinkProtocolNotAllowed	લિંકમાં પુસ્તકનાં સ્થાનિક સંસાધનો અથવા સ્પષ્ટ http, https, mailto અને tel URL વાપરી શકાય. એક્ઝિક્યુટેબલ અને અન્ય URL સ્કીમ અવરોધિત છે.
 BlockEditingErrors.LinkReferenceRequired	આગળ કે પાછળ ખાલી જગ્યા અને કન્ટ્રોલ અક્ષરો વિનાનો લિંક સંદર્ભ દાખલ કરો.
-BlockEditingErrors.ListContainsUnsupportedChildren	આ સૂચિમાં સૂચિની આઇટમ સિવાયનાં ઘટકો છે. કોડમાં તેની રચના તપાસો.
+BlockEditingErrors.ListContainsUnsupportedChildren	આ સૂચિમાં સૂચિની આઇટમ સિવાયનાં ઘટકો છે. કોડમાં તેનું માળખું તપાસો.
 BlockEditingErrors.ListOutdentRequiresTrailingNestedList	ઇન્ડેન્ટ ઘટાડવા માટે અંદરની સૂચિ તેની મુખ્ય આઇટમનું છેલ્લું કન્ટેન્ટ હોવી જોઈએ. પાછળનું કન્ટેન્ટ કોડમાં તપાસો.
 BlockEditingErrors.PlaceTheCaretInTextForAnAnchor	ઍન્કર દાખલ કરવા કર્સરને ફકરા કે મથાળાની ટેક્સ્ટમાં મૂકો.
 BlockEditingErrors.PlaceTheCaretInsideAnXHTMLElementOrSelect	કર્સરને XHTML એલિમેન્ટની અંદર મૂકો અથવા તેનું કન્ટેન્ટ પસંદ કરો.
 BlockEditingErrors.PlaceTheCaretInsideAnXMLElementOrTag	કર્સરને XML એલિમેન્ટ કે ટૅગની અંદર મૂકો.
 BlockEditingErrors.PlaceTheCaretWhereTheThematicBreakGoes	વિષય વિરામ મૂકવાનો હોય ત્યાં કર્સર મૂકો, કશું પસંદ કર્યા વિના.
-BlockEditingErrors.ProfileDisallowsPaste	સક્રિય માન્યતા ચકાસણી પ્રોફાઇલ પેસ્ટ કરેલી રચનાની મંજૂરી આપતી નથી.
+BlockEditingErrors.ProfileDisallowsPaste	સક્રિય માન્યતા પ્રોફાઇલ પેસ્ટ કરેલા માળખાની મંજૂરી આપતી નથી.
 BlockEditingErrors.RenameClosingTag	અંતિમ ટૅગનું નામ બદલો
 BlockEditingErrors.RenameOpeningTag	આરંભિક ટૅગનું નામ બદલો
-BlockEditingErrors.RenameWithinSupportedInlineTagsOrWithinParagraphHeading	સમર્થિત ઇનલાઇન ટૅગ વચ્ચે અથવા ફકરા/મથાળાના ટૅગ વચ્ચે જ નામ બદલો. રચનાત્મક કન્ટેનર અને બાહ્ય એલિમેન્ટ માટે સ્રોતમાં સીધું સંપાદન જરૂરી છે.
-BlockEditingErrors.SelectABodyElementToEditItsAttributes	ઍટ્રિબ્યૂટ સંપાદિત કરવા કર્સરને દસ્તાવેજના body ના કોઈ એલિમેન્ટમાં મૂકો.
+BlockEditingErrors.RenameWithinSupportedInlineTagsOrWithinParagraphHeading	સમર્થિત ઇનલાઇન ટૅગ વચ્ચે અથવા ફકરા/મથાળાના ટૅગ વચ્ચે જ નામ બદલો. માળખાકીય કન્ટેનર અને બાહ્ય એલિમેન્ટ માટે સ્રોતમાં સીધું સંપાદન જરૂરી છે.
+BlockEditingErrors.SelectABodyElementToEditItsAttributes	ઍટ્રિબ્યૂટ સંપાદિત કરવા કર્સરને દસ્તાવેજના bodyના કોઈ એલિમેન્ટમાં મૂકો.
 BlockEditingErrors.SelectAdjacentParagraphsOrListItems	એક જ XHTML સૂચિના પાસપાસેના ફકરા કે આઇટમ પસંદ કરો.
 BlockEditingErrors.SelectListItemsToChangeNesting	ઇન્ડેન્ટ વધારવા કે ઘટાડવા સૂચિની આઇટમ પસંદ કરો.
 BlockEditingErrors.SelectSourceContentToWrapFirst	પહેલાં આવરવાનું સ્રોત કન્ટેન્ટ પસંદ કરો.
@@ -264,7 +264,7 @@ BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	વિષય વિરા�
 BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	આ એલિમેન્ટમાં બ્લૉક કે અસમર્થિત કન્ટેન્ટ છે; તેનું નામ સીધું સ્રોતમાં બદલો.
 BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	સુસંગત મુખ્ય એલિમેન્ટમાં સમર્થિત ફ્રેઝિંગ કન્ટેન્ટનું જ આવરણ હટાવો.
 BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	આવરણ હટાવવાથી ID, ભાષા, ક્લાસ કે સંદર્ભો જેવાં ઍટ્રિબ્યૂટ દૂર થઈ જશે. પહેલાં તેમને સીધાં સ્રોતમાં સંપાદિત કરો.
-BlockEditingErrors.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody	XHTML body ની અંદર ફક્ત સંપૂર્ણ ફ્રેઝિંગ કન્ટેન્ટને આવરો; બ્લૉક કે અસમર્થિત એલિમેન્ટ માટે સ્રોતમાં સીધું સંપાદન જરૂરી છે.
+BlockEditingErrors.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody	XHTML bodyની અંદર ફક્ત સંપૂર્ણ ફ્રેઝિંગ કન્ટેન્ટને આવરો; બ્લૉક કે અસમર્થિત એલિમેન્ટ માટે સ્રોતમાં સીધું સંપાદન જરૂરી છે.
 BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB કન્ટેન્ટ દસ્તાવેજમાં XHTML નેમસ્પેસનું html રૂટ હોવું જોઈએ.
 BookModelErrors.AnXMLTagIsIncomplete	એક XML ટૅગ અધૂરું છે.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	પસંદ કરેલી સ્રોત લાઇનની અંદરની કૉલમ પસંદ કરો.
@@ -282,7 +282,7 @@ BookModelErrors.EPUBPackageFileIsMissing	EPUB પૅકેજ ફાઇલ ખ�
 BookModelErrors.EPUBPackagePathIsMissing	EPUB પૅકેજ પાથ ખૂટે છે.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB સ્રોતમાં XHTML નેમસ્પેસનું html રૂટ જરૂરી છે.
 BookModelErrors.ExportEPUBRequiresARevisionEPUB	EPUB નિકાસ કરવા માટે સંશોધિત EPUB જરૂરી છે.
-BookModelErrors.ExportMustCreateASeparateReviewedCopyChooseA	નિકાસે સમીક્ષા કરેલી અલગ નકલ બનાવવી જોઈએ. મૂળ, સંશોધિત, PDF કે પ્રોજેક્ટની ઇનપુટ ફાઇલથી અલગ પાથ પસંદ કરો.
+BookModelErrors.ExportMustCreateASeparateReviewedCopyChooseA	નિકાસથી સમીક્ષા કરેલી અલગ નકલ બનવી જોઈએ. મૂળ, સંશોધિત, PDF કે પ્રોજેક્ટની ઇનપુટ ફાઇલથી અલગ પાથ પસંદ કરો.
 BookModelErrors.FileExceedsThe512MiBInputLimit	ફાઇલ 512 MiBની ઇનપુટ મર્યાદા કરતાં મોટી છે.
 BookModelErrors.InvalidAbsoluteEPUBPath	અમાન્ય નિરપેક્ષ EPUB પાથ.
 BookModelErrors.InvalidCssSyntax	અમાન્ય CSS સિન્ટૅક્સ.
@@ -301,7 +301,7 @@ BookModelErrors.SelectAnHTMLXHTMLContentDocument	HTML/XHTML કન્ટેન�
 BookModelErrors.TheFragmentIDIsAmbiguousInTheCurrentTarget	વર્તમાન લક્ષ્ય સ્રોતમાં ફ્રેગમેન્ટ ID અસ્પષ્ટ છે: {0}
 BookModelErrors.TheFragmentIDIsMissingInTheCurrentTarget	વર્તમાન લક્ષ્ય સ્રોતમાં ફ્રેગમેન્ટ ID ખૂટે છે: {0}
 BookModelErrors.ThisResourceIsReadOnly	આ સંસાધન ફક્ત વાંચવા માટે છે: {0}
-BookModelErrors.UnknownDeclaredEncoding	સ્રોત “{0}” એન્કોડિંગ ઘોષિત કરે છે, જે BookProof વાંચી શકતું નથી. ફાઇલને UTF-8 તરીકે સાચવો અથવા સમર્થિત એન્કોડિંગ ઘોષિત કરો. કશું આયાત થયું નથી.
+BookModelErrors.UnknownDeclaredEncoding	સ્રોત “{0}” એન્કોડિંગ જાહેર કરે છે, જે BookProof વાંચી શકતું નથી. ફાઇલને UTF-8 તરીકે સાચવો અથવા સમર્થિત એન્કોડિંગ જાહેર કરો. કશું આયાત થયું નથી.
 BookModelErrors.UseAnExplicitLocalReferenceWithoutLeadingOrTrailing	આગળ કે પાછળ ખાલી જગ્યા વિનાનો સ્પષ્ટ સ્થાનિક સંદર્ભ વાપરો.
 BookModelErrors.XhtmlRootRule	XHTML રૂટ
 BookModelErrors.XhtmlSyntaxRule	XHTML સિન્ટૅક્સ
@@ -319,8 +319,8 @@ BookModelErrors.XmlInvalidNameStart	નામ “{0}” અક્ષરથી �
 BookModelErrors.XmlInvalidNameCharacter	“{0}” અક્ષર, હેક્સાડેસિમલ મૂલ્ય {1}, નામમાં સમાવી શકાતો નથી.
 BookModelErrors.XmlCharacterDataEnd	અક્ષર ડેટામાં “]]>”ની મંજૂરી નથી.
 BookModelErrors.XmlDuplicateAttribute	“{0}” ઍટ્રિબ્યૂટનું ડુપ્લિકેટ નામ છે.
-BookModelErrors.XmlUndeclaredPrefix	“{0}” અઘોષિત ઉપસર્ગ છે.
-BookModelErrors.XmlUndeclaredEntity	અઘોષિત એન્ટિટી “{0}”નો સંદર્ભ.
+BookModelErrors.XmlUndeclaredPrefix	“{0}” જાહેર ન કરેલ ઉપસર્ગ છે.
+BookModelErrors.XmlUndeclaredEntity	જાહેર ન કરેલ એન્ટિટી “{0}”નો સંદર્ભ.
 BookModelErrors.XmlInvalidEntityName	EntityNameના પાર્સિંગમાં ભૂલ થઈ.
 BookModelErrors.XmlInvalidHexadecimalReference	હેક્સાડેસિમલ સંખ્યાત્મક એન્ટિટી સંદર્ભનું સિન્ટૅક્સ અમાન્ય છે.
 BookModelErrors.XmlInvalidDecimalReference	દશાંશ સંખ્યાત્મક એન્ટિટી સંદર્ભનું સિન્ટૅક્સ અમાન્ય છે.
@@ -328,7 +328,7 @@ BookModelErrors.XmlMultipleRoots	એકથી વધુ રૂટ એલિમ�
 BookModelErrors.XmlMissingRoot	રૂટ એલિમેન્ટ ખૂટે છે.
 BookModelErrors.XmlInvalidRootData	રૂટ સ્તરનો ડેટા અમાન્ય છે.
 BookModelErrors.XmlUnexpectedEndTag	અણધાર્યું અંતિમ ટૅગ.
-BookModelErrors.XmlUnclosedLiteral	એક લિટરલ સ્ટ્રિંગ બંધ કરેલી નથી.
+BookModelErrors.XmlUnclosedLiteral	એક અક્ષરશઃ સ્ટ્રિંગ બંધ કરેલી નથી.
 BookModelErrors.XmlInvalidComment	XML કૉમેન્ટમાં “--” હોઈ શકતું નથી, અને “-” છેલ્લો અક્ષર હોઈ શકતો નથી.
 BookModelErrors.XmlDeclarationNotFirst	અણધારી XML ઘોષણા. XML ઘોષણા દસ્તાવેજનો પ્રથમ નોડ હોવી જોઈએ, અને તેની પહેલાં ખાલી જગ્યાના કોઈ અક્ષરની મંજૂરી નથી.
 BookModelErrors.XmlDtdRefused	સુરક્ષાનાં કારણોસર આ XML દસ્તાવેજમાં DTD પ્રતિબંધિત છે. DTD પ્રક્રિયા સક્ષમ કરવા XmlReaderSettingsનો DtdProcessing ગુણધર્મ Parse પર સેટ કરો અને સેટિંગ XmlReader.Create મેથડને આપો.
@@ -388,7 +388,7 @@ CompareWorkspaceText.RibbonOriginalOcr	મૂળ OCR
 CompareWorkspaceText.RibbonCurrentEpub	વર્તમાન EPUB
 CompareWorkspaceText.RibbonScannedPdf	સ્કૅન કરેલ PDF
 CompareWorkspaceText.RibbonStyleComparison	શૈલીની સરખામણી
-CompareWorkspaceText.RibbonHtmlStructure	HTML રચના
+CompareWorkspaceText.RibbonHtmlStructure	HTML માળખું
 CompareWorkspaceText.RibbonDiffOptions	તફાવતના વિકલ્પો
 CompareWorkspaceText.RibbonFirstChange	પ્રથમ ફેરફાર
 CompareWorkspaceText.RibbonLastChange	છેલ્લો ફેરફાર
@@ -413,7 +413,7 @@ CompareWorkspaceText.PdfReferenceHiddenStatus	સ્કૅન કરેલ PDF �
 CompareWorkspaceText.PdfReferenceShownStatus	સ્કૅન કરેલ PDF દેખાય છે.
 CompareWorkspaceText.AttachOriginalToShowIt	મૂળ પાઠ બતાવતાં પહેલાં તેને જોડો.
 CompareWorkspaceText.AttachPdfToShowIt	સ્કૅન કરેલ PDF બતાવતાં પહેલાં તેને જોડો.
-CompareWorkspaceText.ReferenceSourcesNeedComparison	દેખાતા સંદર્ભ સ્રોતો પસંદ કરવા “સરખામણી” કાર્યસ્થાન ખોલો.
+CompareWorkspaceText.ReferenceSourcesNeedComparison	દેખાતા સંદર્ભ સ્રોતો પસંદ કરવા “સરખાવો” કાર્યસ્થાન ખોલો.
 ControlsText.Cancel	રદ કરો
 ControlsText.InvalidLayoutMetric	લેઆઉટ સંસાધન મર્યાદિત ધન સંખ્યા હોવી જોઈએ: {0}
 ControlsText.CloseDialog	બંધ કરો
@@ -425,7 +425,7 @@ ControlsText.StyleUsageLocations	પસંદ કરેલ શૈલીના �
 ControlsText.RibbonImport	આયાત કરો…
 ControlsText.TwoPartDetail	{0} · {1}
 ControlsText.Apply	લાગુ કરો
-ControlsText.NonbreakingSpaceMarker	[અવિભાજ્ય ખાલી જગ્યા]
+ControlsText.NonbreakingSpaceMarker	[નૉન-બ્રેકિંગ સ્પેસ]
 ControlsText.ChooseTextOccurrences	લાગુ કરવાની બદલીઓ પસંદ કરો
 ControlsText.CleanupChangeRow	સ્રોત ઑફસેટ {0}: {1} · {2} → {3}
 ControlsText.CurrentHtml	વર્તમાન HTML
@@ -486,7 +486,7 @@ ControlsText.On	ચાલુ
 ControlsText.CombinedPositions	{0} · {1}
 ControlsText.PdfPositionLabel	EPUB પૃ. {0}
 ControlsText.Review	સમીક્ષા
-ControlsText.ResourceEditingHelp	દરેક HTML સંસાધનનો પોતાનો સંપાદક અને ડ્રાફ્ટ હોય છે. પસંદગી, ટાઇપિંગ, પેસ્ટ અને ફકરાનાં સંપાદનો તે ફાઇલની અંદર જ રહે છે. EPUB ફાઇલો જોડવા કે વિભાજિત કરવા માટે રચનાનો અલગ આદેશ જરૂરી છે, જે અહીં ઉપલબ્ધ નથી.
+ControlsText.ResourceEditingHelp	દરેક HTML સંસાધનનો પોતાનો સંપાદક અને ડ્રાફ્ટ હોય છે. પસંદગી, ટાઇપિંગ, પેસ્ટ અને ફકરાનાં સંપાદનો તે ફાઇલની અંદર જ રહે છે. EPUB ફાઇલો જોડવા કે વિભાજિત કરવા માટે માળખાનો અલગ આદેશ જરૂરી છે, જે અહીં ઉપલબ્ધ નથી.
 ControlsText.MoreTabs	વધુ ટૅબ
 ControlsText.Dark	ઘેરી
 ControlsText.Light	આછી
@@ -579,8 +579,8 @@ DocumentSurfacesText.EditDesignParagraphHelp	જ્યાં લખવું હ
 DocumentSurfacesText.EditImageHelp	આ છબી પસંદ કરો, પછી તેનો સ્રોત અને ઍક્સેસિબિલિટી વર્ણન બદલવા “છબી દાખલ કે સંપાદિત કરો” વાપરો.
 DocumentSurfacesText.FontPreviewDetails	{0} · જાડાઈ {1} · પહોળાઈ {2} · {3} · ગ્લિફ: {4:N0}
 DocumentSurfacesText.FontPreviewSample	AaBbCc 0123 ČćĐđŠšŽž
-DocumentSurfacesText.FontSlantOblique	ત્રાંસા
-DocumentSurfacesText.FontSlantUpright	સીધા
+DocumentSurfacesText.FontSlantOblique	ત્રાંસો
+DocumentSurfacesText.FontSlantUpright	સીધો
 DocumentSurfacesText.ImagePixelSize	{0} × {1} પિક્સેલ
 DocumentSurfacesText.InvalidDraftHelpPrefix	લાગુ ન કરેલ અમાન્ય ડ્રાફ્ટ. 
 DocumentSurfacesText.NoPreviewForThisResource	આ પ્રકારના સંસાધન માટે પૂર્વાવલોકન નથી.
@@ -602,7 +602,7 @@ DocumentSurfacesText.ReadOnlyInvalidSource	ફક્ત વાંચવા મ�
 DocumentSurfacesText.BookFontChoice	{0} — આ પુસ્તકમાં
 DocumentSurfacesText.GenericFontChoice	{0} — સામાન્ય CSS ફૅમિલી
 DocumentSurfacesText.MissingFontChoice	{0} — ઇન્સ્ટૉલ નથી
-DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	ફક્ત સક્રિય પુસ્તક સ્રોત. દૃશ્ય પિક્સેલ વાંચનનાં માપ નિયંત્રિત કરે છે, છાપેલાં પૃષ્ઠનાં લેબલ કે નિકાસ કરેલ CSS નહીં.
+DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	ફક્ત સક્રિય પુસ્તક સ્રોત. દૃશ્ય પિક્સેલ વાંચનનાં માપ નિયંત્રિત કરે છે, મુદ્રિત પૃષ્ઠનાં લેબલ કે નિકાસ કરેલ CSS નહીં.
 DocumentSurfacesText.ApplyView	દૃશ્ય લાગુ કરો
 DocumentSurfacesText.BookFont	પુસ્તકનો ફૉન્ટ
 DocumentSurfacesText.BookTypography	EPUB ટાઇપોગ્રાફી
@@ -703,7 +703,7 @@ DocumentSurfacesText.CloseDocumentCanceled	દસ્તાવેજ બંધ �
 DocumentSurfacesText.CloseDocumentFailedMessage	દસ્તાવેજ બંધ કરી શકાયો નથી: {0}
 DocumentSurfacesText.CloseOtherTabs	અન્ય બંધ કરો
 DocumentSurfacesText.ClosedEPUBResourceRetained	{0} બંધ કર્યું · EPUB સંસાધન જાળવ્યું
-DocumentSurfacesText.FloatDocument	અલગ વિન્ડો
+DocumentSurfacesText.FloatDocument	અનડૉક કરો
 DocumentSurfacesText.InvalidDraftTabHelp	લાગુ ન કરેલ અમાન્ય ડ્રાફ્ટ. “લાગુ કરો”, “સાચવો” કે “નિકાસ કરો” પહેલાં સ્રોત સુધારો.
 DocumentSurfacesText.MaximizeEditor	સંપાદક મોટો કરો
 DocumentSurfacesText.MoveTabLeft	ટૅબ ડાબે ખસેડો
@@ -754,7 +754,7 @@ DocumentSurfacesText.BlockBoundariesRequireDesign	બ્લૉકની સી�
 DocumentSurfacesText.CloseCurrentDocumentTab	વર્તમાન દસ્તાવેજની ટૅબ બંધ કરો
 DocumentSurfacesText.CodeAndSplitViewPreferencesUpdated	કોડ અને વિભાજિત દૃશ્યની પસંદગીઓ અપડેટ થઈ
 DocumentSurfacesText.CodeViewHTMLXMLCSS	કોડ દૃશ્ય: HTML XML CSS
-DocumentSurfacesText.CompareReadsWholeBooks	સરખામણી XHTML ફાઇલોની સીમાઓ ઓળંગીને આખાં પુસ્તકો વાંચે છે. ફક્ત વર્તમાન HTML સંસાધન જોવા “સંપાદન” પર જાઓ.
+DocumentSurfacesText.CompareReadsWholeBooks	સરખામણી XHTML ફાઇલોની સીમાઓ ઓળંગીને આખાં પુસ્તકો વાંચે છે. ફક્ત વર્તમાન HTML સંસાધન જોવા “સંપાદિત કરો” પર જાઓ.
 DocumentSurfacesText.ContinuousLayout	સળંગ લેઆઉટ
 DocumentSurfacesText.CurrentHTMLFile	વર્તમાન HTML ફાઇલ
 DocumentSurfacesText.DesignView	ડિઝાઇન દૃશ્ય · XHTML પૂર્વાવલોકન
@@ -769,7 +769,7 @@ DocumentSurfacesText.MoveCurrentDocumentTabLeft	વર્તમાન દસ્�
 DocumentSurfacesText.MoveCurrentDocumentTabRight	વર્તમાન દસ્તાવેજની ટૅબ જમણે ખસેડો
 DocumentSurfacesText.MoveOnlyBetweenUnpinnedTabs	ટૅબને ફક્ત પિન ન કરેલાં સ્થાનો વચ્ચે ખસેડો.
 DocumentSurfacesText.NextDocumentTab	આગલા દસ્તાવેજની ટૅબ
-DocumentSurfacesText.OcrDifferencesRequireCompare	OCR તફાવતનાં ચિહ્નો સરખામણી બતાવે છે; “સરખામણી” પર જાઓ.
+DocumentSurfacesText.OcrDifferencesRequireCompare	OCR તફાવતનાં ચિહ્નો સરખામણી બતાવે છે; “સરખાવો” પર જાઓ.
 DocumentSurfacesText.OcrDifferencesRequireDesign	OCR તફાવતનાં ચિહ્નો બતાવવા ડિઝાઇન કે વિભાજિત દૃશ્ય પર જાઓ.
 DocumentSurfacesText.OpenAnotherDocumentToSwitchTabs	ટૅબ બદલવા બીજો દસ્તાવેજ ખોલો.
 DocumentSurfacesText.PageBreaksHidden	પૃષ્ઠ વિરામ છુપાવો
@@ -787,7 +787,7 @@ DocumentSurfacesText.SelectAnHTMLXHTMLBookDocumentFirst	પહેલાં પ�
 DocumentSurfacesText.SelectAnHTMLXHTMLBookSourceFirst	પહેલાં પુસ્તકનો HTML/XHTML સ્રોત પસંદ કરો.
 DocumentSurfacesText.SelectAnOpenBookDocumentToClose	બંધ કરવા પુસ્તકનો ખુલ્લો દસ્તાવેજ પસંદ કરો.
 DocumentSurfacesText.SelectAnOpenBookDocumentToReorder	ક્રમ બદલવા પુસ્તકનો ખુલ્લો દસ્તાવેજ પસંદ કરો.
-DocumentSurfacesText.SourceWordWrapCommand	લાઇન વાળો
+DocumentSurfacesText.SourceWordWrapCommand	લાઇનો વાળો
 DocumentSurfacesText.SplitViewCodeAndDesign	વિભાજિત દૃશ્ય: કોડ અને ડિઝાઇન
 DocumentSurfacesText.TheRulerIsAvailableInDesignOrSplit	માપપટ્ટી ડિઝાઇન કે વિભાજિત દૃશ્યમાં ઉપલબ્ધ છે.
 DocumentSurfacesText.ToggleDocumentRuler	દસ્તાવેજની માપપટ્ટી ચાલુ/બંધ કરો
@@ -803,7 +803,7 @@ DocumentSurfacesText.DocumentShownInItsOwnWindow	{0} તેની પોતા�
 DocumentSurfacesText.NoDocumentIsFloating	કોઈ દસ્તાવેજ પોતાની વિન્ડોમાં નથી.
 DocumentSurfacesText.RedockDocument	ફરી ડૉક કરો
 DocumentSurfacesText.DragToRedock	દસ્તાવેજને ફલકમાં પાછો લાવવા તેને દસ્તાવેજની ટૅબ પર ખેંચો
-DocumentSurfacesText.SelectAnOpenBookDocumentToFloat	અલગ વિન્ડોમાં ખોલવા પુસ્તકનો ખુલ્લો દસ્તાવેજ પસંદ કરો.
+DocumentSurfacesText.SelectAnOpenBookDocumentToFloat	અનડૉક કરવા પુસ્તકનો ખુલ્લો દસ્તાવેજ પસંદ કરો.
 DocumentSurfacesText.LocationSelected	{0} · {1}{2} · સ્થાન પસંદ કર્યું
 DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode	આ એલિમેન્ટનો ડિઝાઇનમાં કોઈ દેખાતો બ્લૉક નથી. તેનો સ્રોત તપાસવા કોડ વાપરો.
 DocumentSurfacesText.ToggleCodeAndDesignLinkedScrolling	કોડ અને ડિઝાઇનનું જોડાયેલું સ્ક્રોલિંગ ચાલુ/બંધ કરો
@@ -861,22 +861,22 @@ EditWorkspaceText.RibbonStyleActions	શૈલીની ક્રિયાઓ
 EditWorkspaceText.StyleInventoryCommandTitle	ક્લાસની સૂચિ
 EpubNavigationErrors.AFileWithThatNameExists	{0} આ પુસ્તકમાં પહેલેથી છે.
 EpubNavigationErrors.ANewDocumentMustBeXhtml	નવા દસ્તાવેજ માટે .xhtml એક્સ્ટેન્શન જરૂરી છે.
-EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	ગ્રંથસૂચિના પ્રકરણને NCXમાંથી લિંક કરી શકાય તે માટે પહેલાં તેમાં નૅવિગેશન મૅપ હોવો જોઈએ.
+EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	ગ્રંથસૂચિના પ્રકરણને NCXમાંથી લિંક કરી શકાય તે માટે પહેલાં તેમાં નેવિગેશન મૅપ હોવો જોઈએ.
 EpubNavigationErrors.CoverMediaTypeNotSupported	કવર આ પુસ્તકમાંની JPEG, PNG, GIF, WebP કે SVG છબી હોવું જોઈએ.
 EpubNavigationErrors.EnterADocumentTitle	નવા દસ્તાવેજનું શીર્ષક દાખલ કરો.
 EpubNavigationErrors.EnterAFileName	ફોલ્ડર વિનાનું ફાઇલ નામ દાખલ કરો, જેમાં અક્ષરો, અંકો, હાઇફન, અન્ડરસ્કોર અને ડૉટ વાપરી શકાય.
-EpubNavigationErrors.EnterAPageListLabel	છાપેલા પૃષ્ઠનું લેબલ દાખલ કરો.
+EpubNavigationErrors.EnterAPageListLabel	મુદ્રિત પૃષ્ઠનું લેબલ લખો.
 EpubNavigationErrors.EnterATableOfContentsLabel	એન્ટ્રી માટે લેબલ દાખલ કરો.
 EpubNavigationErrors.EnterATableOfContentsTarget	એન્ટ્રી જેની સાથે લિંક કરે છે તે દસ્તાવેજ કે ફ્રેગમેન્ટ પસંદ કરો.
 EpubNavigationErrors.KeepTheFileExtension	ફાઇલનો પ્રકાર જળવાય તે માટે એક્સ્ટેન્શન {0} રાખો.
-EpubNavigationErrors.OpenAnEPUBRevisionToChangeItsFiles	ફાઇલો ઉમેરવા, નામ બદલવા, દૂર કરવા કે ક્રમ બદલવા સંશોધિત EPUB ખોલો.
-EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata	પૅકેજ મેટાડેટા સંપાદિત કરવા સંશોધિત EPUB ખોલો.
-EpubNavigationErrors.PageListCreationUnavailable	પૃષ્ઠ સૂચિ ઉમેરવા માટે નૅવિગેશન દસ્તાવેજ અને પહેલેથી પૃષ્ઠાંકન ન હોય તેવું પુસ્તક જરૂરી છે.
+EpubNavigationErrors.OpenAnEPUBRevisionToChangeItsFiles	ફાઇલો ઉમેરવા, દૂર કરવા, તેમનું નામ કે ક્રમ બદલવા માટે સંશોધિત EPUB ખોલો.
+EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata	પૅકેજનો મેટાડેટા સંપાદિત કરવા માટે સંશોધિત EPUB ખોલો.
+EpubNavigationErrors.PageListCreationUnavailable	પૃષ્ઠ સૂચિ ઉમેરવા માટે નેવિગેશન દસ્તાવેજ અને પહેલેથી પૃષ્ઠાંકન ન હોય તેવું પુસ્તક જરૂરી છે.
 EpubNavigationErrors.PageListEntryCannotBeApplied	પૃષ્ઠ {0} લાગુ કરી શકાતું નથી: {1}
 EpubNavigationErrors.PageListLabelRepeated	પૃષ્ઠ {0} એકથી વધુ વાર સૂચિબદ્ધ છે.
 EpubNavigationErrors.PageListTargetIsNotAPageMarker	{1}માં #{0} પૃષ્ઠ ચિહ્ન નથી.
 EpubNavigationErrors.PageListTargetRepeated	{0} એકથી વધુ પૃષ્ઠનું લક્ષ્ય છે.
-EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks	વિભાગ વિરામ body ના સૌથી ઉપલા સ્તરના બ્લૉક વચ્ચે, અથવા તેવા બ્લૉકની શરૂઆતમાં કે અંતે આવે છે, અને તેની બંને બાજુ કન્ટેન્ટ હોવું જોઈએ.
+EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks	વિભાગ વિરામ bodyના સૌથી ઉપલા સ્તરના બ્લૉક વચ્ચે, અથવા તેવા બ્લૉકની શરૂઆતમાં કે અંતે આવે છે, અને તેની બંને બાજુ કન્ટેન્ટ હોવું જોઈએ.
 EpubNavigationErrors.SelectTheBlocksToMove	બીજા દસ્તાવેજમાં ખસેડવા કર્સરને ફકરા, મથાળા કે અન્ય બ્લૉકમાં મૂકો, અથવા એકથી વધુ બ્લૉક પસંદ કરો.
 EpubNavigationErrors.TableOfContentsEntryCannotBeApplied	એન્ટ્રી {0} ({1}): {2}
 EpubNavigationErrors.TableOfContentsEntrySkipsALevel	એન્ટ્રી તેની પહેલાંની એન્ટ્રી કરતાં એકથી વધુ સ્તર ઊંડી છે.
@@ -890,14 +890,14 @@ EpubNavigationErrors.TheDocumentHasNoBody	{0}માં કન્ટેન્ટ 
 EpubNavigationErrors.TheDocumentIsNotInTheSpine	{0} સ્પાઇનમાં નથી.
 EpubNavigationErrors.TheDocumentIsTheFirst	{0} વાંચનક્રમમાં પ્રથમ દસ્તાવેજ છે.
 EpubNavigationErrors.TheDocumentIsTheLast	{0} વાંચનક્રમમાં છેલ્લો દસ્તાવેજ છે.
-EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	{0} {1} વાપરતું નથી, જે {2}ના કન્ટેન્ટને એવું જ દેખાવા અને કામ કરવા માટે જરૂરી છે. પહેલાં તેને ત્યાં ઉમેરો.
+EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	{0}માં {1} વપરાતું નથી, જે {2}ના કન્ટેન્ટને એવું જ દેખાવા અને કામ કરવા માટે જરૂરી છે. પહેલાં તેને ત્યાં ઉમેરો.
 EpubNavigationErrors.TheDocumentNeedsABlock	{0}માં ઓછામાં ઓછો એક બ્લૉક રહેવો જોઈએ. બધા ખસેડવા દસ્તાવેજો મર્જ કરો.
 EpubNavigationErrors.TheDocumentsUseAPrefixDifferently	{1}માં ઉપસર્ગ {0}નો અર્થ જુદો છે, તેથી આ કન્ટેન્ટ ત્યાં ખસી શકતું નથી.
 EpubNavigationErrors.TheFileBelongsToTheContainer	{0} EPUB કન્ટેનરનો ભાગ છે; તેનું નામ બદલી કે તેને દૂર કરી શકાતું નથી.
 EpubNavigationErrors.TheFileIsStillReferenced	{0}નો સંદર્ભ હજી વપરાય છે (કુલ: {1}), જેમ કે {2}માં. પહેલાં તે સંદર્ભો બદલો કે દૂર કરો.
 EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied	ક્રિયા લાગુ થાય તે પહેલાં પુસ્તકની ફાઇલો બદલાઈ. ફરી પ્રયાસ કરો.
-EpubNavigationErrors.TheNavigationDocumentCannotBeRemoved	{0} નૅવિગેશન દસ્તાવેજ છે, જે EPUB 3 પુસ્તક માટે જરૂરી છે.
-EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents	નૅવિગેશન દસ્તાવેજમાં એન્ટ્રીઓની સૂચિવાળું toc nav નથી.
+EpubNavigationErrors.TheNavigationDocumentCannotBeRemoved	{0} નેવિગેશન દસ્તાવેજ છે, જે EPUB 3 પુસ્તક માટે જરૂરી છે.
+EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents	નેવિગેશન દસ્તાવેજમાં એન્ટ્રીઓની સૂચિવાળું toc nav નથી.
 EpubNavigationErrors.TheOnlyDocumentCannotBeRemoved	{0} સ્પાઇનમાંનો એકમાત્ર દસ્તાવેજ છે.
 EpubNavigationErrors.ThePackageHasNoSection	પૅકેજ દસ્તાવેજમાં {0} એલિમેન્ટ નથી.
 EpubNavigationErrors.ThePageListChangedBeforeItWasApplied	પૃષ્ઠ સૂચિ લાગુ થાય તે પહેલાં નેવિગેશન દસ્તાવેજ બદલાયો; પૃષ્ઠ સૂચિ ફરી ખોલો.
@@ -957,7 +957,7 @@ EpubStructureText.DocumentTitle	શીર્ષક
 EpubStructureText.DocumentsMerged	{0}નું કન્ટેન્ટ {1}ને અંતે ઉમેર્યું, અને તેના પરની દરેક લિંક પણ સાથે ખસી. “પૂર્વવત્ કરો” તેમને ફરી અલગ કરે છે.
 EpubStructureText.EditTableOfContents	અનુક્રમણિકા સંપાદિત કરો
 EpubStructureText.FileName	ફાઇલનું નામ
-EpubStructureText.FileNameExplanation	અક્ષરો, અંકો, હાઇફન, અન્ડરસ્કોર અને ડૉટ વાપરો. નામ બદલેલી ફાઇલ તેના ફોલ્ડરમાં જ રહે છે અને તેનું એક્સટેન્શન જાળવે છે, અને તેના પરની દરેક લિંક એ જ પગલામાં અપડેટ થાય છે.
+EpubStructureText.FileNameExplanation	અક્ષરો, અંકો, હાઇફન, અન્ડરસ્કોર અને ડૉટ વાપરો. નામ બદલેલી ફાઇલ તેના ફોલ્ડરમાં જ રહે છે અને તેનું એક્સ્ટેન્શન જાળવે છે, અને તેના પરની દરેક લિંક એ જ પગલામાં અપડેટ થાય છે.
 EpubStructureText.ImportCoverImage	છબીની ફાઇલ આયાત કરો…
 EpubStructureText.IndentContentsEntry	ઇન્ડેન્ટ વધારો
 EpubStructureText.ManifestHelp	ID, મીડિયા પ્રકારો અને ગુણધર્મો સંપાદિત કરો. બદલેલું ID સ્પાઇન અને પૅકેજના અન્ય સંદર્ભોમાં પણ બદલાય છે; href બદલવા માટે સંસાધનનું નામ બદલો.
@@ -1010,7 +1010,7 @@ EpubStructureText.StructureOverviewCommandTitle	માળખાની ઝાં�
 EpubStructureText.StructureOverviewContents	અનુક્રમણિકા
 EpubStructureText.StructureOverviewEditManifest	મેનિફેસ્ટ સંપાદિત કરો
 EpubStructureText.StructureOverviewEmpty	સંશોધિત પાઠમાં માળખાનો કોઈ નોડ નથી.
-EpubStructureText.StructureOverviewGoTo	અહીં જાઓ
+EpubStructureText.StructureOverviewGoTo	ત્યાં જાઓ
 EpubStructureText.StructureOverviewManifest	ફાઇલો (મેનિફેસ્ટ)
 EpubStructureText.StructureOverviewProblemRow	{0} — સમસ્યા: {1}
 EpubStructureText.StructureOverviewSpine	વાંચનક્રમ (સ્પાઇન)
@@ -1171,7 +1171,7 @@ FindingsText.ValidationRule	નિયમ: {0}
 FindingsText.ValidationStale	માન્યતા ચકાસણી જૂની
 FindingsText.ValidationStaleSuffix	 · જૂનાં પરિણામો; માન્યતા ચકાસણી ચલાવો
 FindingsText.ValidationStaleSummary	જૂનાં પરિણામો · માન્યતા ચકાસણી ચલાવો
-FindingsText.VerifiedGeneratedStylesHelp	BookProofએ નામવાળી શૈલીઓ અને સીધા ફૉર્મેટિંગ માટે બનાવેલી અને પછી ન બદલાયેલી સ્ટાઇલશીટના ક્લાસને મંજૂરી આપો. તેમનાં ડેક્લેરેશનમાં આ પ્રોફાઇલે મંજૂર કરેલા CSS ગુણધર્મો જ હોવા જોઈએ. ફક્ત ક્લાસના ઉપસર્ગથી મંજૂરી મળતી નથી.
+FindingsText.VerifiedGeneratedStylesHelp	BookProofએ નામવાળી શૈલીઓ અને સીધા ફૉર્મેટિંગ માટે બનાવેલી અને પછી ન બદલાયેલી સ્ટાઇલશીટના ક્લાસને મંજૂરી આપો. તેમની ઘોષણાઓમાં આ પ્રોફાઇલે મંજૂર કરેલા CSS ગુણધર્મો જ હોવા જોઈએ. ફક્ત ક્લાસના ઉપસર્ગથી મંજૂરી મળતી નથી.
 FindingsText.WarningLabel	ચેતવણી
 FindingsText.WarningsFilter	ચેતવણીઓ
 FindingsText.AccessibilityFindingsStale	ઑડિટ પછી પુસ્તક બદલાયું છે; તેને ફરી ચલાવો.
@@ -1201,7 +1201,7 @@ FindingsText.ValidationHtmlColumns	ગંભીરતા|નિયમ|સ્થ�
 FindingsText.ValidationHtmlFindings	માન્યતા ચકાસણીનાં તારણો
 FindingsText.ValidationReportDrafts	માન્યતા ન ચકાસેલ ડ્રાફ્ટ અહેવાલમાંથી બાકાત છે
 FindingsText.ValidationReportNoFindings	માન્યતા ચકાસણીનું કોઈ તારણ નથી.
-FindingsText.ValidationReportSnapshot	માન્યતા ચકાસણીનો સમય: {0:u} · ચકાસેલ પ્રોજેક્ટ વર્ઝન: {1} · નિકાસ કરેલ વર્ઝન: {2}
+FindingsText.ValidationReportSnapshot	માન્યતા ચકાસણીનો સમય: {0:u} · ચકાસેલ પ્રોજેક્ટ વર્ઝન: {1} · જેમાંથી નિકાસ થઈ તે વર્ઝન: {2}
 FindingsText.ValidationReportStale	લાગુ કરેલ પાઠની માન્યતા ચકાસણીનાં પરિણામો જૂનાં છે.
 FindingsText.ValidationReportSummary	ભૂલો: {0} · ચેતવણીઓ: {1}
 FindingsText.ValidationReportTitle	BookProof માન્યતા અહેવાલ
@@ -1256,7 +1256,7 @@ FormattingText.ApplyParagraphProperty	ગુણધર્મ લાગુ કર�
 FormattingText.ApplyToSelectedParagraphs	પસંદ કરેલ ફકરાઓ પર લાગુ કરો
 FormattingText.ApplyTypographyCorrections	સમીક્ષા કરેલ સુધારા લાગુ કરો
 FormattingText.BindNonbreakingWords	નક્કી કરેલ શબ્દોને નૉન-બ્રેકિંગ સ્પેસ વડે આગલા શબ્દ સાથે જોડો
-FormattingText.BlankFieldsInheritFromTheBookExistingInlineDeclarations	ખાલી ફીલ્ડનાં મૂલ્યો પુસ્તકમાંથી વારસામાં આવે છે. હાલનાં ઇનલાઇન ડેક્લેરેશન અને !important નિયમો નામવાળી શૈલીને ઓવરરાઇડ કરી શકે છે.
+FormattingText.BlankFieldsInheritFromTheBookExistingInlineDeclarations	ખાલી ફીલ્ડનાં મૂલ્યો પુસ્તકમાંથી વારસામાં આવે છે. હાલની ઇનલાઇન ઘોષણાઓ અને !important નિયમો નામવાળી શૈલીને ઓવરરાઇડ કરી શકે છે.
 FormattingText.BookDesignName	ડિઝાઇનનું નામ
 FormattingText.BookPaletteBurgundy	બર્ગન્ડી
 FormattingText.BookPaletteClassicInk	ક્લાસિક શાહી
@@ -1305,7 +1305,7 @@ FormattingText.DuplicateNamedStyleAction	{0}ની ડુપ્લિકેટ �
 FormattingText.EmDashChoice	એમ ડૅશ (—)
 FormattingText.EnDashChoice	એન ડૅશ (–)
 FormattingText.EnglishQuotes	અંગ્રેજી વળાંકવાળાં અવતરણ ચિહ્નો
-FormattingText.ExistingStylesKeepTheirSemanticTagCreateANew	હાલની શૈલીઓનો સિમેન્ટિક ટૅગ બદલાતો નથી. બીજો ટૅગ પસંદ કરવા માટે નવી શૈલી બનાવો.
+FormattingText.ExistingStylesKeepTheirSemanticTagCreateANew	હાલની શૈલીઓનું સિમેન્ટિક ટૅગ બદલાતું નથી. બીજું ટૅગ પસંદ કરવા માટે નવી શૈલી બનાવો.
 FormattingText.FontFamily	ફૉન્ટ ફૅમિલી
 FormattingText.FontSizeWithUnits	કદ (em, pt, px, %)
 FormattingText.GalleryHoverHint	પૂર્વાવલોકન માટે પૉઇન્ટર લઈ જાઓ · લાગુ કરવા ક્લિક કરો
@@ -1323,10 +1323,10 @@ FormattingText.InlineFormattingCleared	સક્રિય ડ્રાફ્ટ�
 FormattingText.InlineFormattingCopied	ઇનલાઇન ફૉર્મેટિંગ કૉપિ કર્યું. લક્ષ્ય ટેક્સ્ટ પસંદ કરો અને “કૉપિ કરેલ ઇનલાઇન ફૉર્મેટિંગ લાગુ કરો” પસંદ કરો.
 FormattingText.InlineFormattingUpdatedDraft	સહિયારા ડ્રાફ્ટમાં ઇનલાઇન ફૉર્મેટિંગ અપડેટ કર્યું. “પૂર્વવત્ કરો” ઉપલબ્ધ છે; સંશોધિત પાઠમાં ઉમેરવા “લાગુ કરો” દબાવો.
 FormattingText.InspectedElementSuffix	 · એલિમેન્ટ {0}
-FormattingText.InvalidUnicodeCodePoint	XHTMLમાં સંગ્રહી શકાય તેવો Unicode કોડ પૉઇન્ટ દાખલ કરો.
+FormattingText.InvalidUnicodeCodePoint	XHTMLમાં સંગ્રહી શકાય તેવો યુનિકોડ કોડ પૉઇન્ટ દાખલ કરો.
 FormattingText.InvisibleCharacter	[અદૃશ્ય]
 FormattingText.JoinOcrLineWraps	OCRના સંભવિત લાઇન-વિરામ જોડો
-FormattingText.KeepExistingTag	હાલનો ટૅગ રાખો
+FormattingText.KeepExistingTag	હાલનું ટૅગ રાખો
 FormattingText.LeftIndent	ડાબું ઇન્ડેન્ટ
 FormattingText.LineSpacingApplied	પસંદ કરેલ ફકરાઓમાં લાઇનો વચ્ચેનું અંતર બદલ્યું · “પૂર્વવત્ કરો” તેને પુનઃસ્થાપિત કરે છે
 FormattingText.LineSpacingDouble	બમણું
@@ -1348,8 +1348,8 @@ FormattingText.NormalizationDecompose	NFD · અક્ષરો વિઘટિ�
 FormattingText.NormalizeDiacritics	વિઘટિત ડાયાક્રિટિક સામાન્ય કરો (NFC)
 FormattingText.NormalizeWhitespaceIncludeNonbreaking	નૉન-બ્રેકિંગ સ્પેસ પણ સમાવો
 FormattingText.NormalizeWhitespaceKeepNonbreaking	નૉન-બ્રેકિંગ સ્પેસ રાખો
-FormattingText.OcrSubstitutionHelp	વૈકલ્પિક શબ્દશઃ બદલીઓ, દરેક લાઇનમાં એક: જૂનું => નવું. નિયમો ક્રમમાં ચાલે છે અને નાના-મોટા અક્ષરો બરાબર મેળવે છે. ડાયાક્રિટિક સામાન્ય કરતી વખતે ખૂટતાં ચિહ્નોનું અનુમાન ક્યારેય થતું નથી.
-FormattingText.OcrSubstitutions	OCRની શબ્દશઃ બદલીઓ
+FormattingText.OcrSubstitutionHelp	વૈકલ્પિક અક્ષરશઃ બદલીઓ, દરેક લાઇનમાં એક: જૂનું => નવું. નિયમો ક્રમમાં ચાલે છે અને નાના-મોટા અક્ષરો બરાબર મેળવે છે. ડાયાક્રિટિક સામાન્ય કરતી વખતે ખૂટતાં ચિહ્નોનું અનુમાન ક્યારેય થતું નથી.
+FormattingText.OcrSubstitutions	OCRની અક્ષરશઃ બદલીઓ
 FormattingText.OptimizationAfter	પછી
 FormattingText.OptimizationApplied	શૈલી ઑપ્ટિમાઇઝેશન લાગુ કર્યું. ફાઇલો: {0}. “પૂર્વવત્ કરો” ઉપલબ્ધ છે.
 FormattingText.OptimizationBefore	પહેલાં
@@ -1361,17 +1361,17 @@ FormattingText.OptimizationMode	ઑપ્ટિમાઇઝેશન મોડ
 FormattingText.OptimizationPreparing	શૈલી ઑપ્ટિમાઇઝેશનનું પૂર્વાવલોકન તૈયાર થઈ રહ્યું છે…
 FormattingText.OptimizationPreviewExplanation	સ્રોતમાં સૂચવેલા ચોક્કસ ફેરફારોની સમીક્ષા કરો. “રદ કરો” સંશોધિત પાઠને યથાવત્ રાખે છે. “લાગુ કરો” બધા ફેરફાર એકસાથે લાગુ કરે છે; “પૂર્વવત્ કરો” પહેલાંનો સંશોધિત પાઠ પુનઃસ્થાપિત કરે છે.
 FormattingText.OptimizationRefactor	રિફેક્ટરનાં સૂચનો
-FormattingText.OptimizationRefactorApproval	ફકરાની કોઈ પુનરાવર્તિત પૅટર્ન પસંદ કરો અને તેની નવી શૈલીનું નામ મંજૂર કરો. પૂર્વાવલોકન તેનો સહિયારો CSS અને XHTMLના ચોક્કસ ફેરફારો બતાવે છે. આયાત કરેલો CSS અકબંધ રહે છે. લાગુ કરવાથી એક જ ઉલટાવી શકાય તેવું પગલું બને છે.
+FormattingText.OptimizationRefactorApproval	ફકરાની કોઈ પુનરાવર્તિત પૅટર્ન પસંદ કરો અને તેની નવી શૈલીનું નામ મંજૂર કરો. પૂર્વાવલોકન તેનું સહિયારું CSS અને XHTMLના ચોક્કસ ફેરફારો બતાવે છે. આયાત કરેલું CSS અકબંધ રહે છે. લાગુ કરવાથી એક જ ઉલટાવી શકાય તેવું પગલું બને છે.
 FormattingText.OptimizationScope	વ્યાપ
 FormattingText.OptimizationStyleName	મંજૂર કરેલ શૈલીનું નામ
 FormattingText.OptimizationSummary	દૂર કરેલ ગુણધર્મો: {0} · દૂર કરેલ span: {1} · મર્જ કરેલ span: {2} · દૂર કરેલ ન વપરાયેલા નિયમો: {3} · એકત્રિત પૅટર્ન: {4} · છોડેલ: {5}
 FormattingText.PageBreakInserted	પૃષ્ઠવાળા રીડરમાં પસંદ કરેલ ફકરાઓ હવે નવા પૃષ્ઠથી શરૂ થાય છે; “પૂર્વવત્ કરો” વિરામ દૂર કરે છે.
 FormattingText.ParagraphAlignmentApplied	પસંદ કરેલ ફકરાઓને ફરી વાપરી શકાય તેવા CSS ક્લાસ વડે ગોઠવ્યા · “પૂર્વવત્ કરો” તેમને પુનઃસ્થાપિત કરે છે
 FormattingText.ParagraphChangeCouldNotBeApplied	ફકરાનો ફેરફાર લાગુ કરી શકાયો નથી: {0}
-FormattingText.ParagraphStyleAppliedReusableCSSUndoAvailable	ફકરા શૈલી લાગુ કરી · ફરી વાપરી શકાય તેવો CSS · “પૂર્વવત્ કરો” ઉપલબ્ધ
+FormattingText.ParagraphStyleAppliedReusableCSSUndoAvailable	ફકરા શૈલી લાગુ કરી · ફરી વાપરી શકાય તેવું CSS · “પૂર્વવત્ કરો” ઉપલબ્ધ
 FormattingText.ParagraphStyles	ફકરા શૈલીઓ
-FormattingText.ParagraphTag	ફકરાનો ટૅગ
-FormattingText.ParagraphTagChanged	પસંદ કરેલ ફકરાઓનો ટૅગ બદલ્યો · “પૂર્વવત્ કરો” તેને પુનઃસ્થાપિત કરે છે
+FormattingText.ParagraphTag	ફકરાનું ટૅગ
+FormattingText.ParagraphTagChanged	પસંદ કરેલ ફકરાઓનું ટૅગ બદલ્યું · “પૂર્વવત્ કરો” તેને પુનઃસ્થાપિત કરે છે
 FormattingText.PreparingTypographyPreview	સુધારાનું પૂર્વાવલોકન તૈયાર થઈ રહ્યું છે…
 FormattingText.PreviewTypographyCorrections	સુધારાનું પૂર્વાવલોકન
 FormattingText.PropertySourceInherited	{0}માંથી વારસામાં મળેલ: {1}
@@ -1415,7 +1415,7 @@ FormattingText.RibbonReplaceStyle	શૈલી બદલો
 FormattingText.RightIndent	જમણું ઇન્ડેન્ટ
 FormattingText.SaveDesignAsTheme	વર્તમાન ડિઝાઇન થીમ તરીકે સાચવો…
 FormattingText.SaveStyle	શૈલી સાચવો
-FormattingText.SavedStyleReusableCSS	સાચવેલ શૈલી: {0} · {1} · ફરી વાપરી શકાય તેવો CSS
+FormattingText.SavedStyleReusableCSS	સાચવેલ શૈલી: {0} · {1} · ફરી વાપરી શકાય તેવું CSS
 FormattingText.SelectAParagraphInDesignOrPlaceTheCode	ડિઝાઇનમાં ફકરો પસંદ કરો અથવા કોડમાં કર્સરને ફકરાની અંદર મૂકો.
 FormattingText.SelectAParagraphInTheActiveSourceFirst	પહેલાં સક્રિય સ્રોતમાં ફકરો પસંદ કરો.
 FormattingText.SelectedParagraphSummary	{0} · ફકરો {1}{2}{3}
@@ -1427,7 +1427,7 @@ FormattingText.SpaceBefore	પહેલાંનું અંતર
 FormattingText.StyleCreatedFromSelection	સિલેક્ટર {1} સાથે શૈલી {0} બનાવી; તેને ગૅલેરીમાંથી લાગુ કરો.
 FormattingText.StyleDeclaredAndInherited	આ શૈલીમાં જાહેર કરેલ ગુણધર્મો: {0}. પુસ્તકમાંથી વારસામાં મળેલ: {1}.
 FormattingText.StyleFromSelectionHelp	નવી શૈલી {0} {1} પરથી શરૂ થાય છે. તેમાં વ્યાખ્યાયિત કરવાના સ્થાનિક ગુણધર્મો ચેક કરો; પસંદ કરેલ ફકરાઓ અને અન્ય શૈલીઓ યથાવત્ રહે છે.
-FormattingText.StyleFromSelectionName	{0}નો પ્રકાર
+FormattingText.StyleFromSelectionName	{0} વેરિઅન્ટ
 FormattingText.StyleImportAction	આયાત કરો
 FormattingText.StyleImportAdd	ઉમેરો
 FormattingText.StyleImportCollision	{0} — {1} સાથે ટકરાય છે
@@ -1465,7 +1465,7 @@ FormattingText.StyleMergeSummary	જળવાનારી શૈલીમાં 
 FormattingText.StyleMergeSurvivor	જળવાનારી શૈલી
 FormattingText.StyleName	નામ
 FormattingText.StyleNotUsedYet	આ પુસ્તકમાં હજી વપરાઈ નથી.
-FormattingText.StyleOriginAuthor	પુસ્તકનો CSS
+FormattingText.StyleOriginAuthor	પુસ્તકનું CSS
 FormattingText.StyleOriginBuiltIn	બિલ્ટ-ઇન શૈલી
 FormattingText.StyleOriginGenerated	સીધું ફૉર્મેટિંગ
 FormattingText.StyleOriginNamed	નામવાળી શૈલી
@@ -1478,10 +1478,10 @@ FormattingText.StyleReplacementAction	બદલો
 FormattingText.StyleReplacementDocument	વર્તમાન દસ્તાવેજ ({0})
 FormattingText.StyleReplacementHelp	મેળ ખાતા દરેક એલિમેન્ટ પર ફક્ત પસંદ કરેલ શૈલીનો ક્લાસ બદલાય છે. અન્ય ક્લાસ, ઇનલાઇન શૈલીઓ અને સ્થાનિક ઓવરરાઇડ જળવાય છે, અને આખી બદલી “પૂર્વવત્ કરો”નું એક જ પગલું છે.
 FormattingText.StyleReplacementMatches	મેળ ખાતાં એલિમેન્ટ
-FormattingText.StyleReplacementSkippedRow	રાખેલ: {0} · ફકરો {1} · <{2}> {3} (બદલીની શૈલીને બીજો ટૅગ જોઈએ)
+FormattingText.StyleReplacementSkippedRow	રાખેલ: {0} · ફકરો {1} · <{2}> {3} (બદલીની શૈલીને બીજું ટૅગ જોઈએ)
 FormattingText.StyleReplacementSource	આ શૈલી બદલો
 FormattingText.StyleReplacementSummary	બદલાનારા સંદર્ભો: {0}; યથાવત્ રહેનારા: {1}.
-FormattingText.StyleReplacementTarget	તેને બદલે શૈલી
+FormattingText.StyleReplacementTarget	તેને બદલે આ શૈલી
 FormattingText.StyleSeedOverrides	{0} (વર્તમાન શૈલીમાં {1} છે)
 FormattingText.StyleUpdateHelp	સહિયારી શૈલી {0} ({1}) પસંદ કરેલ ફકરાઓ પરથી અપડેટ કરો. પસંદ કરેલ ફકરા: {2}. આખા પુસ્તકમાં તે વાપરતાં એલિમેન્ટ: {3}. ફક્ત ચેક કરેલ સ્થાનિક ગુણધર્મો શૈલીમાં ઉમેરાય છે; મિશ્ર ફીલ્ડમાં સ્પષ્ટ મૂલ્ય જરૂરી છે. સ્વતંત્ર સ્થાનિક ઓવરરાઇડ જળવાય છે. “રદ કરો” પુસ્તકને યથાવત્ રાખે છે.
 FormattingText.StyleUsageContextChanged	શૈલીનો ઉપયોગ ખુલ્લો હતો ત્યારે પુસ્તક બદલાયું; “શૈલીનો ઉપયોગ” ફરી ખોલો.
@@ -1496,8 +1496,8 @@ FormattingText.StylesImported	{1}માંથી શૈલીની વ્યા
 FormattingText.StylesMerged	{1}માં શૈલીઓ મર્જ કરી. શૈલીઓ: {0}; ખસેડેલ સંદર્ભો: {2}. “પૂર્વવત્ કરો” તેમને પુનઃસ્થાપિત કરે છે.
 FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	રસરુચિનો નિર્ણય\nનામવાળી શૈલી તમારા પુસ્તકમાં એકરૂપતા જાળવે છે.
 FormattingText.TypographyChangeRow	{0} → {1} · {2}
-FormattingText.TypographyCorrectionsHelp	ફેરફારો ફક્ત “પૂર્વાવલોકન” અને “લાગુ કરો” પછી જ થાય છે. અવતરણ ચિહ્નો, શબ્દોનું જોડાણ અને OCR નિયમો માટે ભાષા પસંદ કરો; બીજી ભાષાનો ટૅગ ધરાવતી ટેક્સ્ટ અકબંધ રહે છે. ભાષાના ટૅગ વિનાની ટેક્સ્ટ માટે પસંદ કરેલ ભાષા વપરાય છે. અંગ્રેજી, સર્બિયન, જર્મન અને ફ્રેન્ચ માટે અવતરણ ચિહ્નોની ડિફૉલ્ટ પદ્ધતિ છે. કોડ, સંદર્ભો અને માર્કઅપ સુરક્ષિત રહે છે.
-FormattingText.TypographyLanguage	ભાષાનો ટૅગ
+FormattingText.TypographyCorrectionsHelp	ફેરફારો ફક્ત “પૂર્વાવલોકન” અને “લાગુ કરો” પછી જ થાય છે. અવતરણ ચિહ્નો, શબ્દોનું જોડાણ અને OCR નિયમો માટે ભાષા પસંદ કરો; બીજી ભાષાનું ટૅગ ધરાવતી ટેક્સ્ટ અકબંધ રહે છે. ભાષાના ટૅગ વિનાની ટેક્સ્ટ માટે પસંદ કરેલ ભાષા વપરાય છે. અંગ્રેજી, સર્બિયન, જર્મન અને ફ્રેન્ચ માટે અવતરણ ચિહ્નોની ડિફૉલ્ટ પદ્ધતિ છે. કોડ, સંદર્ભો અને માર્કઅપ સુરક્ષિત રહે છે.
+FormattingText.TypographyLanguage	ભાષા ટૅગ
 FormattingText.TypographyPreview	સુધારાનું પૂર્વાવલોકન
 FormattingText.TypographyPreviewCount	સૂચવેલા સુધારા: {0}
 FormattingText.TypographyPreviewDoesNotMatchDraft	સુધારાનું પૂર્વાવલોકન સ્રોતના વર્તમાન ડ્રાફ્ટ સાથે મેળ ખાતું નથી.
@@ -1505,7 +1505,7 @@ FormattingText.TypographyPreviewFailed	સુધારાનું પૂર્�
 FormattingText.TypographyPreviewRequired	લાગુ કરતાં પહેલાં વર્તમાન સેટિંગનું પૂર્વાવલોકન જુઓ.
 FormattingText.TypographyScope	સુધારાનો વ્યાપ
 FormattingText.UnicodeBullet	બુલેટ
-FormattingText.UnicodeCodePoint	Unicode કોડ પૉઇન્ટ
+FormattingText.UnicodeCodePoint	યુનિકોડ કોડ પૉઇન્ટ
 FormattingText.UnicodeCopyright	કૉપિરાઇટ ચિહ્ન
 FormattingText.UnicodeEllipsis	પદલોપ ચિહ્ન
 FormattingText.UnicodeOmega	ગ્રીક મોટો ઓમેગા
@@ -1539,7 +1539,7 @@ FormattingText.BookDesignImported	ડિઝાઇન {0} આયાત કરી.
 FormattingText.BookDesignRenamed	ડિઝાઇનનું નામ બદલીને {0} કર્યું.
 FormattingText.BookPaletteName	પૅલેટનું નામ
 FormattingText.BookPalettePreview	પુસ્તકના રંગોનું પૂર્વાવલોકન
-FormattingText.BookThemeApplied	EPUBની નામવાળી શૈલીઓ પર પુસ્તક થીમ લાગુ કરી. સ્થાનિક ફૉર્મેટિંગ અને લેખકનો આયાત કરેલ CSS જળવાયાં છે. “પૂર્વવત્ કરો” ઉપલબ્ધ છે.
+FormattingText.BookThemeApplied	EPUBની નામવાળી શૈલીઓ પર પુસ્તક થીમ લાગુ કરી. સ્થાનિક ફૉર્મેટિંગ અને લેખકનું આયાત કરેલ CSS જળવાયાં છે. “પૂર્વવત્ કરો” ઉપલબ્ધ છે.
 FormattingText.BookThemeDeleted	સાચવેલ પુસ્તક થીમ દૂર કરી. ટેક્સ્ટનું વર્તમાન ફૉર્મેટિંગ યથાવત્ છે; “પૂર્વવત્ કરો” ઉપલબ્ધ છે.
 FormattingText.BookThemeName	સાચવેલ શૈલી સમૂહનું નામ
 FormattingText.BookThemePreviewSummary	આ સમૂહમાં શૈલીની વ્યાખ્યાઓ: {0}. લાગુ કરવાથી આ સહિયારી વ્યાખ્યાઓ આખા પુસ્તકમાં અપડેટ થાય છે; સ્થાનિક ઓવરરાઇડ અને આયાત કરેલ CSS જળવાય છે.
@@ -1548,7 +1548,7 @@ FormattingText.BookThemesExplanation	આ થીમ તમે લાગુ કર
 FormattingText.BookUsesDesignColors	પુસ્તકની પોતાની પૅલેટ દૂર કરી; રંગો લાગુ કરેલ ડિઝાઇન પ્રમાણે છે.
 FormattingText.CustomBookPalette	કસ્ટમ પૅલેટ
 FormattingText.DeleteBookTheme	સાચવેલ થીમ કાઢી નાખો
-FormattingText.DesignFont	મુખ્ય ફૉન્ટ
+FormattingText.DesignFont	મુખ્ય ટેક્સ્ટનો ફૉન્ટ
 FormattingText.DesignInheritedValue	મુખ્ય ટેક્સ્ટ: {0}
 FormattingText.DesignPageLayout	પૃષ્ઠ લેઆઉટ
 FormattingText.DesignPaper	કાગળનો રંગ
@@ -1638,7 +1638,7 @@ FormattingText.RibbonLatinCyrillic	લૅટિન → સિરિલિક
 FormattingText.RibbonLigatures	લિગેચર
 FormattingText.RibbonQuotes	અવતરણ ચિહ્નો
 FormattingText.RibbonTransliterate	લિપ્યંતરણ કરો
-FormattingText.RibbonUnicodeNormalization	Unicode સામાન્યીકરણ
+FormattingText.RibbonUnicodeNormalization	યુનિકોડ સામાન્યીકરણ
 FormattingText.RibbonWhitespaceCleanup	ખાલી જગ્યાની સફાઈ
 FormattingText.CssDeclarationApplied	લાગુ: {0} {{ {1} }} · {2}:{3}
 FormattingText.CssDeclarationOverridden	ઓવરરાઇડ થયેલ: {0} {{ {1} }} · {2}:{3}
@@ -1696,7 +1696,7 @@ NavigationText.FindCurrentDocument	વર્તમાન દસ્તાવે�
 NavigationText.FindMatchBlockSuffix	 · બ્લૉક {0}, ટેક્સ્ટ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
 NavigationText.FindOptions	શોધ વિકલ્પો
-NavigationText.FindOptionsHelp	શબ્દશઃ મેળમાં Unicode અક્ષરો બરાબર એમ જ મેળવાય છે. “આખો શબ્દ” Unicode અક્ષરો, ચિહ્નો, અંકો અને અન્ડરસ્કોરને શબ્દના અક્ષરો ગણે છે. Regexમાં સંસ્કૃતિ-નિરપેક્ષ .NET UTF-16 મેળ વપરાય છે, જેમાં ઍન્કર દરેક લાઇન પર લાગુ પડે છે, ડૉટ નવી લાઇન સાથે મેળ ખાતું નથી અને સમયમર્યાદા {0} ms છે. ઉચ્ચાર ચિહ્નો દૂર કરાતાં નથી કે સામાન્યીકરણ થતું નથી. “ફેરફારો”માં અંશો માટે પોતાનું ફિલ્ટર છે, જે નાના-મોટા અક્ષરોનો ભેદ કરતું નથી.
+NavigationText.FindOptionsHelp	અક્ષરશઃ મેળમાં યુનિકોડ અક્ષરો બરાબર એમ જ મેળવાય છે. “આખો શબ્દ” યુનિકોડ અક્ષરો, ચિહ્નો, અંકો અને અન્ડરસ્કોરને શબ્દના અક્ષરો ગણે છે. Regexમાં સંસ્કૃતિ-નિરપેક્ષ .NET UTF-16 મેળ વપરાય છે, જેમાં ઍન્કર દરેક લાઇન પર લાગુ પડે છે, ડૉટ નવી લાઇન સાથે મેળ ખાતું નથી અને સમયમર્યાદા {0} ms છે. ઉચ્ચાર ચિહ્નો દૂર કરાતાં નથી કે સામાન્યીકરણ થતું નથી. “ફેરફારો”માં અંશો માટે પોતાનું ફિલ્ટર છે, જે નાના-મોટા અક્ષરોનો ભેદ કરતું નથી.
 NavigationText.FindRawResultMode	ડ્રાફ્ટ સહિતનો કાચો સ્રોત · કોડમાં ખૂલે છે
 NavigationText.FindRawSource	કાચો સ્રોત
 NavigationText.FindRenderedResultMode	માન્ય સ્રોત/ડ્રાફ્ટમાંથી રેન્ડર કરેલ પ્રૂફરીડિંગ ટેક્સ્ટ · સક્રિય સંપાદકમાં ખૂલે છે (કોડની રેન્જમાં માર્કઅપ હોઈ શકે)
@@ -1704,13 +1704,13 @@ NavigationText.FindRenderedText	રેન્ડર કરેલ ટેક્સ�
 NavigationText.FindResults	શોધ પરિણામો
 NavigationText.FindResultsStatus	{0} · પરિણામો: {1}{2} · {3}
 NavigationText.FindRevisionEpub	સંશોધિત EPUB
-NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, સામાન્યીકરણ વિના
+NavigationText.FindSettingsDescription	{0} · {1} · {2} · યુનિકોડ, સામાન્યીકરણ વિના
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · છોડેલાં સંસાધનો: {0}
 NavigationText.FindUnmappedSuffix	 · ફાઇલ કે જનરેટેડ ભાગની સીમા ઓળંગતા અથવા સ્રોતમાં વિશ્વસનીય રેન્જ વિનાના મેળ: {0}
 NavigationText.FindUnreadableSuffix	 · ન વાંચી શકાય તેવાં સંસાધનો: {0}
 NavigationText.IgnoreCase	કેસ અવગણો
-NavigationText.LiteralMatching	શબ્દશઃ
+NavigationText.LiteralMatching	અક્ષરશઃ
 NavigationText.MatchCase	કેસ મેળવો
 NavigationText.NextResult	આગલું પરિણામ
 NavigationText.PreviewReplace	બદલીનું પૂર્વાવલોકન
@@ -1719,7 +1719,7 @@ NavigationText.PreviousResult	પાછલું પરિણામ
 NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	“કાચો સ્રોત” ટૅગ, ઍટ્રિબ્યૂટ અને સ્રોતના ચોક્કસ અક્ષરોમાં શોધે છે. “રેન્ડર કરેલ ટેક્સ્ટ” પ્રૂફરીડિંગમાં દેખાતી ટેક્સ્ટમાં શોધે છે, જેમાં છુપાયેલી ટેક્સ્ટ, ટૅગ, સ્ક્રિપ્ટ અને પૃષ્ઠ/સંદર્ભનાં લેબલ બાકાત છે; સ્રોત પર જતાં પસંદગીમાં વચ્ચેનું માર્કઅપ આવી શકે છે.
 NavigationText.RegularExpressionDotNet	રેગ્યુલર એક્સપ્રેશન (.NET)
 NavigationText.Replace	બદલો…
-NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	બદલીની ટેક્સ્ટ શબ્દશઃ મુકાય છે. Regexનાં કૅપ્ચર કે સંદર્ભ વડે બદલી સમર્થિત નથી. રેન્ડર કરેલ ટેક્સ્ટમાંની બદલી ઇનલાઇન માળખું જાળવે છે અને દાખલ કરેલી ટેક્સ્ટને એસ્કેપ કરે છે; કાચો સ્રોત માન્ય XHTML રહેવો જોઈએ.
+NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	બદલીની ટેક્સ્ટ અક્ષરશઃ મુકાય છે. Regexનાં કૅપ્ચર કે સંદર્ભ વડે બદલી સમર્થિત નથી. રેન્ડર કરેલ ટેક્સ્ટમાંની બદલી ઇનલાઇન માળખું જાળવે છે અને દાખલ કરેલી ટેક્સ્ટને એસ્કેપ કરે છે; કાચો સ્રોત માન્ય XHTML રહેવો જોઈએ.
 NavigationText.ReplacementTools	બદલીનાં સાધનો
 NavigationText.RevisionSource	સંશોધિત પાઠનો સ્રોત
 NavigationText.SearchActions	ક્રિયાઓ
@@ -1729,7 +1729,7 @@ NavigationText.SearchRepresentation	શોધનું સ્વરૂપ
 NavigationText.SearchTarget	શોધનું લક્ષ્ય
 NavigationText.SelectASearchTargetAndEnterText	શોધનું લક્ષ્ય પસંદ કરો અને ટેક્સ્ટ દાખલ કરો.
 NavigationText.UndoReplacement	બદલી પૂર્વવત્ કરો
-NavigationText.UnicodeNoAccentStrippingOrNormalization	Unicode · ઉચ્ચાર ચિહ્નો દૂર કર્યા વિના, સામાન્યીકરણ વિના
+NavigationText.UnicodeNoAccentStrippingOrNormalization	યુનિકોડ · ઉચ્ચાર ચિહ્નો દૂર કર્યા વિના, સામાન્યીકરણ વિના
 NavigationText.WholeWord	આખો શબ્દ
 NavigationText.Column	કૉલમ
 NavigationText.GoToLine	લાઇન પર જાઓ
@@ -1860,14 +1860,14 @@ NavigationText.RevisionEPUBOpenARevisionFirst	સંશોધિત EPUB · પ�
 NavigationText.NoReplacementToUndo	આ દૃશ્યમાં પૂર્વવત્ કરવા માટે કોઈ બદલી નથી.
 NavigationText.SearchStructureDetail	{0} · {1} · લાઇન {2}
 NavigationText.SearchLoadedBooks	લોડ કરેલ પુસ્તકો
-NotesErrors.ActiveProfileDisallowsFootnote	સક્રિય માન્યતા પ્રોફાઇલ ફૂટનોટની આ રચનાને મંજૂરી આપતી નથી.
+NotesErrors.ActiveProfileDisallowsFootnote	સક્રિય માન્યતા પ્રોફાઇલ ફૂટનોટના આ માળખાને મંજૂરી આપતી નથી.
 NotesErrors.ActiveProfileDisallowsIndexEntries	સક્રિય માન્યતા પ્રોફાઇલ શબ્દસૂચિની એન્ટ્રી માટે જરૂરી એલિમેન્ટને મંજૂરી આપતી નથી.
 NotesErrors.FootnoteCaretRequired	ફૂટનોટ દાખલ કરવા માટે એક જ કર્સર ફકરાની ટેક્સ્ટમાં, હાલની લિંકની બહાર મૂકો.
 NotesErrors.FootnoteContextChanged	ફૂટનોટ તૈયાર થતી હતી ત્યારે સંશોધિત પાઠ અથવા તેના ડ્રાફ્ટ બદલાયા. વર્તમાન સ્રોત સાથે ફરી પ્રયાસ કરો.
 NotesErrors.FootnoteReferenceRequired	આ નોંધ તરફ કોઈ સંદર્ભ આવતો નથી. પહેલાં કોડમાં નોંધનો માન્ય સંદર્ભ ઉમેરો.
-NotesErrors.FootnoteTargetInvalid	નોંધનો માન્ય સંદર્ભ, ફૂટનોટની ટેક્સ્ટ અથવા તેની પરસ્પર પાછી જતી લિંક પસંદ કરો.
+NotesErrors.FootnoteTargetInvalid	નોંધનો માન્ય સંદર્ભ, ફૂટનોટની ટેક્સ્ટ અથવા તેની પરસ્પર બૅકલિંક પસંદ કરો.
 NotesErrors.FootnoteTargetRequiresContentId	ફૂટનોટની લિંકનું લક્ષ્ય સ્થાનિક XHTML સંસાધનમાંનું અનન્ય ID હોવું જોઈએ.
-NotesErrors.FootnoteTextRequired	સંદર્ભનું લેબલ, ફૂટનોટની ટેક્સ્ટ અને પાછી જતી લિંકનું લેબલ લખો.
+NotesErrors.FootnoteTextRequired	સંદર્ભનું લેબલ, ફૂટનોટની ટેક્સ્ટ અને બૅકલિંકનું લેબલ લખો.
 NotesErrors.NoNumberedFootnotes	સંશોધિત પાઠમાં ફરી ક્રમાંક આપવા માટે નોંધના ક્રમાંકિત સંદર્ભો નથી.
 NotesErrors.SelectAnIndexTerm	શબ્દસૂચિમાં મૂકવાનો શબ્દ પસંદ કરો.
 NotesErrors.TheBookHasNoIndexTerms	પુસ્તકમાં શબ્દસૂચિ માટે ચિહ્નિત કરેલ કોઈ શબ્દ નથી.
@@ -1875,7 +1875,7 @@ PdfEvidenceText.NoPDFIsBoundToTheRenderer	રેન્ડરર સાથે ક
 PdfEvidenceText.ThePDFDisplayImageCannotBeAllocated	PDF દર્શાવવાની છબી માટે મેમરી ફાળવી શકાતી નથી.
 PdfEvidenceText.ThePDFPageImageCannotBeDecoded	PDF પૃષ્ઠની છબી ડીકોડ કરી શકાતી નથી.
 PdfEvidenceText.ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument	કોઈ દસ્તાવેજ ખસેડ્યા વિના EPUBનું મુદ્રિત પૃષ્ઠ ચિહ્ન પસંદ કરો. “સેટ / અપડેટ કરો” તેને વર્તમાન ભૌતિક PDF પૃષ્ઠ સાથે જોડે છે.
-PdfEvidenceText.ExistingPDFCalibrationAnchors	PDF કૅલિબ્રેશનના હાલના ઍન્કર
+PdfEvidenceText.ExistingPDFCalibrationAnchors	PDF કૅલિબ્રેશનનાં હાલનાં ઍન્કર
 PdfEvidenceText.FallbackOffset	ફૉલબૅક ઑફસેટ
 PdfEvidenceText.IncludePDFInSyncGroup	PDFને સિંક જૂથમાં સામેલ કરો
 PdfEvidenceText.NoPDFLoaded	કોઈ PDF લોડ કરેલ નથી.
@@ -1885,7 +1885,7 @@ PdfEvidenceText.OriginalEPUBMarkerForPDFCalibration	PDF કૅલિબ્રે
 PdfEvidenceText.PDFSource	PDF સ્રોત
 PdfEvidenceText.PDFSourcePreview	PDF સ્રોતનું પૂર્વાવલોકન
 PdfEvidenceText.PhysicalPDFPage	ભૌતિક PDF પૃષ્ઠ
-PdfEvidenceText.SelectAnExistingAnchorToAdjustOrRemoveIt	હાલનો ઍન્કર ગોઠવવા અથવા દૂર કરવા માટે તેને પસંદ કરો. પસંદગીથી દસ્તાવેજોનાં બધાં સ્થાન યથાવત્ રહે છે.
+PdfEvidenceText.SelectAnExistingAnchorToAdjustOrRemoveIt	હાલનું ઍન્કર ગોઠવવા અથવા દૂર કરવા માટે તેને પસંદ કરો. પસંદગીથી દસ્તાવેજોનાં બધાં સ્થાન યથાવત્ રહે છે.
 PdfEvidenceText.EnterPercentagesOfTheScannedPageMeasuredFromIts	સ્કૅન કરેલ પૃષ્ઠના ઉપરના ડાબા ખૂણાથી માપેલ ટકાવારી લખો. આ મેન્યુઅલ સંદર્ભ છે; OCR કે ટેક્સ્ટ સરખી હોવાનો પુરાવો નથી.
 PdfEvidenceText.PDFReferenceRegion	PDF સંદર્ભ વિસ્તાર
 PdfEvidenceText.ReferenceRectanglePDFPage	સંદર્ભ લંબચોરસ · PDF પૃષ્ઠ {0}
@@ -1956,7 +1956,7 @@ PdfEvidenceText.PdfAnchorRemoveHelp	આ સ્પષ્ટ કૅલિબ્ર
 PdfEvidenceText.PdfAnchorResetHelp	બધાં સ્પષ્ટ કૅલિબ્રેશન દૂર કરો; સંખ્યાત્મક ફૉલબૅક ઑફસેટ રાખો.
 PdfEvidenceText.PdfAnchorSetHelp	EPUBનું પસંદ કરેલ ચિહ્ન વર્તમાન ભૌતિક PDF પૃષ્ઠ સાથે જોડો.
 PdfEvidenceText.PdfMappingBasedOnAnchor	EPUB પૃ. {0} · {1} → PDF {2} પર આધારિત.
-PdfEvidenceText.PdfMappingExplicit	સીધો કૅલિબ્રેટ કરેલ ઍન્કર.
+PdfEvidenceText.PdfMappingExplicit	સીધું કૅલિબ્રેટ કરેલ ઍન્કર.
 PdfEvidenceText.PdfMappingNeedsCalibration	→ કૅલિબ્રેશન જરૂરી
 PdfEvidenceText.PdfMappingNumeric	કૅલિબ્રેટ કરેલ ઍન્કરથી લેબલનો સંખ્યાત્મક તફાવત.
 PdfEvidenceText.PdfMappingOffset	EPUBનું સંખ્યાત્મક લેબલ + ફૉલબૅક ઑફસેટ {0:+0;-0;0}.
@@ -1992,9 +1992,9 @@ PdfEvidenceText.SelectAnOriginalPageMarkerOrAChangeWith	પહેલાં મ�
 PdfEvidenceText.SelectAnUnambiguousOriginalPageMarkerFirst	પહેલાં અસ્પષ્ટ ન હોય તેવું મૂળ પૃષ્ઠ ચિહ્ન પસંદ કરો.
 PdfEvidenceText.SetPDFReferenceRectangle	PDF સંદર્ભ લંબચોરસ સેટ કરો
 PdfEvidenceText.ShowTheOriginalPDFInThreeWayCompareFirst	પહેલાં ત્રિમાર્ગી સરખામણીમાં મૂળ PDF બતાવો.
-PdfEvidenceText.ShowTheSelectedChangeSResolvedPhysicalPDFPage	પસંદ કરેલ ફેરફારનું નક્કી થયેલ ભૌતિક PDF પૃષ્ઠ બતાવો અથવા પહેલાં તેનો પૃષ્ઠ ઍન્કર કૅલિબ્રેટ કરો.
+PdfEvidenceText.ShowTheSelectedChangeSResolvedPhysicalPDFPage	પસંદ કરેલ ફેરફારનું નક્કી થયેલ ભૌતિક PDF પૃષ્ઠ બતાવો અથવા પહેલાં તેનું પૃષ્ઠ ઍન્કર કૅલિબ્રેટ કરો.
 PdfEvidenceText.PdfRegionNeedsSinglePage	સંદર્ભ લંબચોરસ સેટ કે સાફ કરવા માટે PDFને એક પૃષ્ઠના દૃશ્યમાં ફેરવો.
-PdfEvidenceText.ThisMarkerHasNoExplicitAnchor	આ ચિહ્નનો કોઈ સ્પષ્ટ ઍન્કર નથી.
+PdfEvidenceText.ThisMarkerHasNoExplicitAnchor	આ ચિહ્નનું કોઈ સ્પષ્ટ ઍન્કર નથી.
 PdfEvidenceText.ToggleManualVerificationOfSelectedChangeAgainstPDF	પસંદ કરેલ ફેરફારની PDF સાથેની મેન્યુઅલ ચકાસણી ચાલુ/બંધ કરો
 PdfEvidenceText.TogglePDFNightColorsDisplayOnly	PDFના રાત્રિ રંગો ચાલુ/બંધ કરો (ફક્ત પ્રદર્શનમાં)
 PdfEvidenceText.WaitForTheSelectedPDFPageToRenderSuccessfully	પસંદ કરેલ PDF પૃષ્ઠ સફળતાથી રેન્ડર થાય ત્યાં સુધી રાહ જુઓ.
@@ -2042,13 +2042,13 @@ PreparationText.HeuristicEvidenceOpenSentence	પ્રથમ બ્લૉક �
 PreparationText.HeuristicEvidenceRepeatedBlank	ખાલી ફકરાની બાજુમાં બીજો ખાલી ફકરો છે.
 PreparationText.HeuristicEvidenceRepeatedIndent	દસ્તાવેજમાં {0}નું આવું ઇન્ડેન્ટ ધરાવતા ફકરા: {1}.
 PreparationText.HeuristicEvidenceRepeatedItalicMarkers	પુસ્તકમાં આ રીતે {0} વડે ચિહ્નિત કરેલ શબ્દસમૂહો: {1}.
-PreparationText.HeuristicEvidenceSceneMarker	ફકરામાં ફક્ત દૃશ્ય વિરામનું ચિહ્ન {0} છે.
+PreparationText.HeuristicEvidenceSceneMarker	ફકરામાં ફક્ત દૃશ્યાંતર વિરામનું ચિહ્ન {0} છે.
 PreparationText.HeuristicEvidenceShortLine	પ્રથમ બ્લૉકની લંબાઈ બ્લૉકની મધ્યસ્થ લંબાઈના ફક્ત {0:P0} છે, જે લાઇનો જોડવાના ગુણાંક {1:P0} કરતાં ઓછી છે.
 PreparationText.HeuristicEvidenceSingleIndent	ફક્ત આ ફકરામાં {0}નું ઇન્ડેન્ટ છે, જે હેતુપૂર્વકની ગોઠવણી હોઈ શકે છે.
-PreparationText.HeuristicEvidenceSingleItalicMarkers	ફક્ત આ શબ્દસમૂહ {0} વડે ચિહ્નિત છે, જે સામાન્ય અક્ષર પણ હોઈ શકે છે.
+PreparationText.HeuristicEvidenceSingleItalicMarkers	ફક્ત આ શબ્દસમૂહ {0} વડે ચિહ્નિત છે, જે અક્ષરશઃ લેવાનો અક્ષર પણ હોઈ શકે છે.
 PreparationText.HeuristicEvidenceSkipAcrossDocuments	જે મથાળા નીચે તે આવે છે તે બીજા દસ્તાવેજમાં છે, જેનાં સ્તરો કદાચ અલગથી ગણાયાં હોય.
 PreparationText.HeuristicEvidenceSkippedHeadingLevel	સ્તર {0}નું મથાળું સ્તર {1}ના મથાળા નીચે આવે છે અને વચ્ચેનું સ્તર છૂટી જાય છે.
-PreparationText.HeuristicEvidenceSoftSceneBreak	ટેક્સ્ટની વચ્ચેનો એક જ ખાલી ફકરો દૃશ્ય વિરામ દર્શાવી શકે છે.
+PreparationText.HeuristicEvidenceSoftSceneBreak	ટેક્સ્ટની વચ્ચેનો એક જ ખાલી ફકરો દૃશ્યાંતર વિરામ દર્શાવી શકે છે.
 PreparationText.HeuristicEvidenceStyledSpacer	ખાલી ફકરાનું પોતાનું ફૉર્મેટિંગ ({0}) છે અને તે હેતુપૂર્વક રાખેલી જગ્યા હોઈ શકે છે.
 PreparationText.HeuristicEvidenceTypedIndent	ફકરાની શરૂઆતમાં ખાલી જગ્યાના અક્ષરો છે (સંખ્યા: {0}), જેની પહોળાઈ {1} જેટલી છે.
 PreparationText.HeuristicEvidenceUnknownLineLength	લાઇનની લંબાઈ સરખાવવા માટે બહુ ઓછા બ્લૉક છે.
@@ -2058,19 +2058,19 @@ PreparationText.HeuristicJoinParagraphs	OCRથી છૂટા પડેલ ફ�
 PreparationText.HeuristicJoinWord	છૂટો પડેલ શબ્દ {0} જોડો
 PreparationText.HeuristicKeepCompoundHyphen	{0}માંનું હાઇફન રાખો અને છૂટા ભાગ જોડો
 PreparationText.HeuristicMarkHeading	{0}ને સ્તર {1}ના મથાળા તરીકે ચિહ્નિત કરો
-PreparationText.HeuristicProposalsOverlap	સ્વીકારેલ હ્યુરિસ્ટિક પ્રસ્તાવો એકબીજા પર આવી જાય છે. હ્યુરિસ્ટિક ફરી ચલાવો.
+PreparationText.HeuristicProposalsOverlap	સ્વીકારેલ હ્યુરિસ્ટિક પ્રસ્તાવો એકબીજા પર આવી જાય છે. હ્યુરિસ્ટિક્સ ફરી ચલાવો.
 PreparationText.HeuristicRemoveBlankParagraph	ખાલી ફકરો દૂર કરો
 PreparationText.HeuristicRenumberHeading	{0}ને સ્તર {1}નું મથાળું બનાવો
 PreparationText.HeuristicReplaceEntityIndent	ટાઇપ કરેલ ઇન્ડેન્ટને બદલે CSS ઇન્ડેન્ટ {0} મૂકો
-PreparationText.HeuristicReplaceSceneBreak	દૃશ્ય વિરામ {0} બદલો
-PreparationText.HeuristicSceneReplacementInvalid	દૃશ્ય વિરામની બદલીમાં વધુમાં વધુ {0} અક્ષર હોઈ શકે અને કંટ્રોલ અક્ષર ન હોઈ શકે.
+PreparationText.HeuristicReplaceSceneBreak	દૃશ્યાંતર વિરામ {0} બદલો
+PreparationText.HeuristicSceneReplacementInvalid	દૃશ્યાંતર વિરામની બદલીમાં વધુમાં વધુ {0} અક્ષર હોઈ શકે અને કંટ્રોલ અક્ષર ન હોઈ શકે.
 PreparationText.HtmlMoveRefused	ખસેડવાની ક્રિયા લખી શકાતી નથી: કોઈ દસ્તાવેજ તેને નકારે છે અથવા કંઈ ખસશે નહીં.
 PreparationText.HtmlRuleChangeBreaksLink	ફેરફાર {0} “{1}”ને દૂર કરશે, જેના પર {2}માંની એક લિંક જાય છે. પહેલાં લિંક બદલો અથવા આ ફેરફાર છોડી દો.
 PreparationText.HtmlRuleChangeNeedsEarlierChange	ફેરફાર {0} એવા એલિમેન્ટને બદલે છે જેને ફેરફાર {1} પહેલાં બદલે છે; ફેરફાર {1} પણ સ્વીકારો.
 PreparationText.HtmlRuleOperationNotValid	નિયમ “{0}”માં ચલાવી શકાય તેવી કોઈ ક્રિયા નથી. એલિમેન્ટનું નામ અથવા “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” અથવા “unset NAME” લખો; સ્ક્રિપ્ટ, ઇવેન્ટ હૅન્ડલર, એમ્બેડ કરેલ કન્ટેન્ટ અને રિમોટ સંદર્ભો નકારાય છે.
 PreparationText.HtmlRuleResultNotWellFormed	સ્વીકારેલ ફેરફારોથી {0} સુરચિત રહેશે નહીં: {1}
-PreparationText.HtmlTransformNavigationCannotBeRead	નૅવિગેશન સંસાધન {0} વાંચી શકાતું નથી. HTML નિયમો લાગુ કરતાં પહેલાં તેને સુધારો.
-PreparationText.HtmlTransformNavigationDocumentReadOnly	એલિમેન્ટના રૂપાંતરણ નૅવિગેશન દસ્તાવેજ {0}ને બદલી શકતા નથી.
+PreparationText.HtmlTransformNavigationCannotBeRead	નેવિગેશન સંસાધન {0} વાંચી શકાતું નથી. HTML નિયમો લાગુ કરતાં પહેલાં તેને સુધારો.
+PreparationText.HtmlTransformNavigationDocumentReadOnly	એલિમેન્ટના રૂપાંતરણ નેવિગેશન દસ્તાવેજ {0}ને બદલી શકતા નથી.
 PreparationText.PreparationDocumentRefused	{0} તૈયાર કરી શકાયું નહીં: {1}
 PreparationText.TheAutomationPlanFileCannotBeRead	ઑટોમેશન યોજનાની ફાઇલ વાંચી શકાતી નથી.
 PreparationText.TheAutomationPlanFileMustUseADifferentPath	ઑટોમેશન યોજના ખુલ્લા પુસ્તક કે સ્રોતથી અલગ ફાઇલમાં સાચવવી જરૂરી છે.
@@ -2089,13 +2089,13 @@ PreparationText.TransformRuleReplacementNotText	નિયમ “{0}”ની બ
 PreparationText.TransformRuleResourceNotContent	નિયમ “{0}”ની સૂચિમાં {1} છે, જે તેનાથી બદલી શકાય તેવો XHTML કન્ટેન્ટ દસ્તાવેજ નથી.
 PreparationText.TransformRuleScopeNotValid	નિયમ “{0}” કાં તો દરેક કન્ટેન્ટ દસ્તાવેજને લાગુ પડવો જોઈએ, અથવા તેમાં સંસાધનોના અલગ અલગ પાથની સૂચિ હોવી જોઈએ.
 PreparationText.TransformRuleSplitsCharacter	નિયમ “{0}” {1}માં એક યુનિકોડ અક્ષરને તોડશે. પૅટર્ન આખા અક્ષરો સાથે મેળ ખાય તેવી બનાવો.
-PreparationText.TransformRuleTextTooLong	નિયમ “{0}”ની પૅટર્ન અને બદલી, બંનેમાં વધુમાં વધુ {1} અક્ષર હોઈ શકે.
+PreparationText.TransformRuleTextTooLong	નિયમ “{0}”ની પૅટર્ન અને બદલી, બંનેમાંથી દરેકમાં વધુમાં વધુ {1} અક્ષર હોઈ શકે.
 PreparationText.TransformRuleTimedOut	નિયમ “{0}”ને {1} પર બહુ વાર લાગી, તેથી તેને રોકવામાં આવ્યો. તેની રેગ્યુલર એક્સપ્રેશન સરળ બનાવો.
 PreparationText.TransformRuleTooManyMatches	નિયમ “{0}”ના મેળ {1} કરતાં વધુ છે. તેની પૅટર્ન અથવા વ્યાપ સીમિત કરો.
 PreparationText.TransformRuleUnsupportedSubstitution	નિયમ “{0}”ની બદલી “{1}” વાપરે છે, જેને તે ભરી શકતી નથી. પૅટર્નના જૂથ માટે $1 અથવા ${{name}}, આખા મેળ માટે $0 અને ડૉલરના ચિહ્ન માટે $$ વાપરો.
 PreparationText.UnsupportedAutomationPlanVersion	ઑટોમેશન યોજનાની ફાઇલ વર્ઝન {0}ની છે, જેને આ ઍપ્લિકેશન વાંચતી નથી.
-PreparationText.UnsupportedTransformRuleKind	BookProofનું આ વર્ઝન “{0}” પ્રકારના રૂપાંતરણ નિયમોને સપોર્ટ કરતું નથી.
-PreparationText.UnsupportedTransformRulesVersion	વર્ઝન {0}ની રૂપાંતરણ નિયમોની ફાઇલો સપોર્ટેડ નથી.
+PreparationText.UnsupportedTransformRuleKind	BookProofનું આ વર્ઝન “{0}” પ્રકારના રૂપાંતરણ નિયમોને સમર્થન આપતું નથી.
+PreparationText.UnsupportedTransformRulesVersion	વર્ઝન {0}ની રૂપાંતરણ નિયમોની ફાઇલો સમર્થિત નથી.
 PreparationText.XPathDocumentNotReadable	“{0}” સુરચિત XHTML નથી, તેથી તેમાં શોધ થઈ નથી. લાઇન {1}, કૉલમ {2}: {3}
 PreparationText.XPathEvaluationTimedOut	XPath એક્સપ્રેશન “{0}” “{1}”માં અટકી ગઈ: તે એક દસ્તાવેજમાં {2} ms કરતાં વધુ ચાલી. આઉટપુટમાં વપરાય તે પહેલાં તેને સીમિત કરો.
 PreparationText.XPathExpressionNotNodeSet	XPath એક્સપ્રેશન “{0}” એલિમેન્ટ પસંદ કરવાને બદલે સંખ્યા, ટેક્સ્ટ કે સત્ય મૂલ્ય ગણે છે.
@@ -2108,7 +2108,7 @@ PreparationText.XPathPatternNotValid	XPath એક્સપ્રેશન “{0}
 PreparationText.XPathPatternTimedOut	XPath એક્સપ્રેશન “{0}” અટકી ગઈ: રેગ્યુલર એક્સપ્રેશન “{1}” એક ટેક્સ્ટ પર {2} ms કરતાં વધુ ચાલી.
 PreparationText.XPathPrefixNotDefined	XPath એક્સપ્રેશન “{0}” પ્રીફિક્સ “{1}” વાપરે છે, જે વ્યાખ્યાયિત નથી. વ્યાખ્યાયિત પ્રીફિક્સ: {2}.
 PreparationText.XPathSelectsNonElements	XPath એક્સપ્રેશન “{0}” ટેક્સ્ટ, ઍટ્રિબ્યૂટ અથવા એલિમેન્ટ ન હોય તેવા અન્ય નોડ પસંદ કરે છે.
-PreparationText.XPathVariablesNotSupported	XPath એક્સપ્રેશન “{0}” વેરિએબલ “{1}” વાપરે છે; રચનાની ઓળખમાં કોઈ વેરિએબલ નથી.
+PreparationText.XPathVariablesNotSupported	XPath એક્સપ્રેશન “{0}” વેરિએબલ “{1}” વાપરે છે; માળખાની ઓળખમાં કોઈ વેરિએબલ નથી.
 PrintModelText.ChoosePrintDiagnosticsDestination	પ્રિન્ટ નિદાન માટે .zip ફાઇલ પસંદ કરો.
 PrintModelText.ChoosePrintPdfDestination	પ્રિન્ટ માટે .pdf ફાઇલ પસંદ કરો.
 PrintModelText.ChoosePrintProfileDestination	પ્રિન્ટ પ્રોફાઇલ માટે .bpprint ફાઇલ પસંદ કરો.
@@ -2166,7 +2166,7 @@ PrintModelText.PrintPdfPageBoxes	ફાઇલમાં પૃષ્ઠો: {0}; 
 PrintModelText.PrintPdfPageSizeDiffers	ફાઇલનું પૃષ્ઠ {0} {1} છે; પ્રોફાઇલમાં {2} × {3} mm જણાવેલ છે.
 PrintModelText.PrintPdfTablesWithoutHeaders	ટૅગ કરેલ ફાઇલમાં હેડર સેલ વિનાનાં કોષ્ટકો: {0}.
 PrintModelText.PrintPdfTagged	ફાઇલ ટૅગ કરેલ છે; સ્ટ્રક્ચર એલિમેન્ટ: {0} ({1}).
-PrintModelText.PrintProfileEmbeddedCoverNotValid	એમ્બેડ કરેલ કવર માટે માન્ય ફાઇલ નામ અને વધુમાં વધુ 1 MiBની સપોર્ટેડ છબી જરૂરી છે.
+PrintModelText.PrintProfileEmbeddedCoverNotValid	એમ્બેડ કરેલ કવર માટે માન્ય ફાઇલ નામ અને વધુમાં વધુ 1 MiBની સમર્થિત છબી જરૂરી છે.
 PrintModelText.PrintPublicationDateNotValid	પ્રકાશન તારીખ “{0}” 2026-05-01 જેવી તારીખ નથી. PDFમાં પ્રકાશન તારીખ જણાવાતી નથી.
 PrintModelText.PrintRangeEmpty	પસંદ કરેલ પૃષ્ઠો જણાવેલ નથી. કસ્ટમ પૃષ્ઠ રેન્જમાં 5-9, 12 અથવા 20- જેવું લખો અથવા બધાં પૃષ્ઠો પસંદ કરો.
 PrintModelText.PrintRangeNotReadable	કસ્ટમ પૃષ્ઠ રેન્જમાંનું “{0}” કોઈ પૃષ્ઠ દર્શાવતું નથી. 5-9, 12 અથવા 20- જેવા પૃષ્ઠ ક્રમાંક અને રેન્જ લખો.
@@ -2197,7 +2197,7 @@ PrintModelText.ThePrintProfileNameIsNotValid	પ્રિન્ટ પ્રો�
 PrintModelText.ThePrintProfileRulesAreNotValid	પ્રિન્ટ પ્રોફાઇલના રૂપાંતરણ નિયમો માન્ય નથી.
 PrintModelText.ThePrintReportMustUseADifferentPath	પ્રિન્ટ અહેવાલ ખુલ્લા પુસ્તક કે સ્રોતથી અલગ ફાઇલમાં સાચવવો જરૂરી છે.
 PrintModelText.TooManyPrintProfiles	રાખી શકાય તેવી પ્રિન્ટ પ્રોફાઇલની મહત્તમ સંખ્યા: {0}.
-PrintModelText.UnsupportedPrintProfileVersion	વર્ઝન {0}ની પ્રિન્ટ પ્રોફાઇલ ફાઇલો સપોર્ટેડ નથી.
+PrintModelText.UnsupportedPrintProfileVersion	વર્ઝન {0}ની પ્રિન્ટ પ્રોફાઇલ ફાઇલો સમર્થિત નથી.
 PrintModelText.CustomMarginRange	દરેક કસ્ટમ હાંસિયો 0 અને {0} માઇક્રોમીટરની વચ્ચે હોવો જોઈએ.
 PrintModelText.NoPrinterService	આ કમ્પ્યુટર પર કોઈ પ્રિન્ટર સેવા નથી.
 PrintModelText.PrinterRefusedJob	પ્રિન્ટરે આ પ્રિન્ટ સ્વીકારી નહીં: {0}
@@ -2263,8 +2263,8 @@ PrintSetupText.PrintChangesOutputOnly	ફક્ત પ્રિન્ટમા�
 PrintSetupText.PrintChangesPage	પૃ. {0}
 PrintSetupText.PrintChangesPartial	આખી પ્રિન્ટ તૈયાર થાય પછી ફેરફારોની સૂચિ દેખાશે.
 PrintSetupText.PrintChangesRow	{0}. સ્રોત: {1} તૈયાર આઉટપુટ: {2}
-PrintSetupText.PrintChangesSpaces	[અતૂટ ખાલી જગ્યા: {0}]
-PrintSetupText.PrintChangesStructure	રચના
+PrintSetupText.PrintChangesSpaces	[નૉન-બ્રેકિંગ સ્પેસ: {0}]
+PrintSetupText.PrintChangesStructure	માળખું
 PrintSetupText.PrintChangesStyle	શૈલી
 PrintSetupText.PrintChangesSummary	પ્રિન્ટ માટે બદલાયેલ પુસ્તકના બ્લૉક: {0}. EPUB જેમનું તેમ રહે છે.
 PrintSetupText.PrintChangesText	ટેક્સ્ટ
@@ -2280,7 +2280,7 @@ PrintSetupText.PrintChoiceBookTitle	પુસ્તકનું શીર્ષ�
 PrintSetupText.PrintChoiceBooklet	પુસ્તિકા
 PrintSetupText.PrintChoiceBoth	બંને
 PrintSetupText.PrintChoiceBottomOfPage	પૃષ્ઠના તળિયે
-PrintSetupText.PrintChoiceCenter	મધ્ય
+PrintSetupText.PrintChoiceCenter	મધ્યમાં
 PrintSetupText.PrintChoiceChapterTitle	પ્રકરણનું શીર્ષક
 PrintSetupText.PrintChoiceCicero	સિસેરો
 PrintSetupText.PrintChoiceCm	cm
@@ -2301,7 +2301,7 @@ PrintSetupText.PrintChoiceGeneratedTitlePage	બનાવેલ શીર્ષ�
 PrintSetupText.PrintChoiceIn	in
 PrintSetupText.PrintChoiceIso88592	ISO-8859-2
 PrintSetupText.PrintChoiceIso88595	ISO-8859-5
-PrintSetupText.PrintChoiceJustify	જસ્ટિફાય
+PrintSetupText.PrintChoiceJustify	બંને બાજુ સરખું
 PrintSetupText.PrintChoiceLandscape	લૅન્ડસ્કેપ
 PrintSetupText.PrintChoiceLeft	ડાબે
 PrintSetupText.PrintChoiceLongEdge	લાંબી ધાર
@@ -2349,8 +2349,8 @@ PrintSetupText.PrintChoiceWindows1252	Windows-1252
 PrintSetupText.PrintCommandActualSize	વાસ્તવિક કદ
 PrintSetupText.PrintCommandAddRule	રૂપાંતરણ નિયમ ઉમેરો
 PrintSetupText.PrintCommandAdvancedPdf	અદ્યતન PDF સેટિંગ
-PrintSetupText.PrintCommandAlignCenter	પ્રિન્ટ ગોઠવણી: મધ્ય
-PrintSetupText.PrintCommandAlignJustify	પ્રિન્ટ ગોઠવણી: જસ્ટિફાય
+PrintSetupText.PrintCommandAlignCenter	પ્રિન્ટ ગોઠવણી: મધ્યમાં
+PrintSetupText.PrintCommandAlignJustify	પ્રિન્ટ ગોઠવણી: બંને બાજુ સરખું
 PrintSetupText.PrintCommandAlignLeft	પ્રિન્ટ ગોઠવણી: ડાબે
 PrintSetupText.PrintCommandAlignRight	પ્રિન્ટ ગોઠવણી: જમણે
 PrintSetupText.PrintCommandAllRules	બધા રૂપાંતરણ નિયમો
@@ -2361,7 +2361,7 @@ PrintSetupText.PrintCommandColumnGap	કૉલમ વચ્ચેનું અ�
 PrintSetupText.PrintCommandColumns	કૉલમ
 PrintSetupText.PrintCommandCompare	પહેલાં અને પછી
 PrintSetupText.PrintCommandCompareChanges	તૈયારીના ફેરફારો સરખાવો
-PrintSetupText.PrintCommandContents	મુદ્રિત અનુક્રમણિકા
+PrintSetupText.PrintCommandContents	પ્રિન્ટની અનુક્રમણિકા
 PrintSetupText.PrintCommandConversionReport	રૂપાંતરણ અહેવાલ
 PrintSetupText.PrintCommandCopies	નકલો
 PrintSetupText.PrintCommandCover	પ્રિન્ટ કવર
@@ -2393,7 +2393,7 @@ PrintSetupText.PrintCommandHeuristics	હ્યુરિસ્ટિક પ્�
 PrintSetupText.PrintCommandHeuristicsEnable	હ્યુરિસ્ટિક પ્રક્રિયા ચાલુ કરો
 PrintSetupText.PrintCommandHyphenation	હાઇફનેશન
 PrintSetupText.PrintCommandImposition	ઇમ્પોઝિશન
-PrintSetupText.PrintCommandIndex	મુદ્રિત શબ્દસૂચિ
+PrintSetupText.PrintCommandIndex	પ્રિન્ટની શબ્દસૂચિ
 PrintSetupText.PrintCommandInputEncoding	ઇનપુટ એન્કોડિંગ
 PrintSetupText.PrintCommandInspectChanges	તૈયારીના ફેરફારો તપાસો
 PrintSetupText.PrintCommandInspector	પ્રિન્ટ સેટિંગ ઇન્સ્પેક્ટર
@@ -2405,7 +2405,7 @@ PrintSetupText.PrintCommandMargins	હાંસિયા
 PrintSetupText.PrintCommandMarkLinks	PDF લિંક ચિહ્નિત કરો
 PrintSetupText.PrintCommandMetadataOverrides	મેટાડેટા ઓવરરાઇડ
 PrintSetupText.PrintCommandMetadataPage	મેટાડેટા પૃષ્ઠ
-PrintSetupText.PrintCommandNextPage	આગલું મુદ્રિત પૃષ્ઠ
+PrintSetupText.PrintCommandNextPage	પ્રિન્ટનું આગલું પૃષ્ઠ
 PrintSetupText.PrintCommandNormalizeText	પુસ્તકની ટેક્સ્ટ સામાન્ય બનાવો
 PrintSetupText.PrintCommandOrientation	ઓરિએન્ટેશન
 PrintSetupText.PrintCommandPageBreakRules	પૃષ્ઠ વિરામના નિયમો
@@ -2418,7 +2418,7 @@ PrintSetupText.PrintCommandParagraphSettings	પ્રિન્ટ ફકરા 
 PrintSetupText.PrintCommandPdfFormat	PDF ફૉર્મેટ
 PrintSetupText.PrintCommandPdfOptions	PDF વિકલ્પો
 PrintSetupText.PrintCommandPreflight	પ્રીફ્લાઇટ
-PrintSetupText.PrintCommandPreviousPage	પાછલું મુદ્રિત પૃષ્ઠ
+PrintSetupText.PrintCommandPreviousPage	પ્રિન્ટનું પાછલું પૃષ્ઠ
 PrintSetupText.PrintCommandPrinterOffsets	પ્રિન્ટર કૅલિબ્રેશન
 PrintSetupText.PrintCommandProfile	પ્રિન્ટ પ્રોફાઇલ
 PrintSetupText.PrintCommandProfileDuplicate	પ્રિન્ટ પ્રોફાઇલની ડુપ્લિકેટ બનાવો
@@ -2471,7 +2471,7 @@ PrintSetupText.PrintLabelFontOptions	ફૉન્ટ વિકલ્પો
 PrintSetupText.PrintLabelFontSize	કદ
 PrintSetupText.PrintLabelFooter	ફૂટર
 PrintSetupText.PrintLabelHeader	હેડર
-PrintSetupText.PrintLabelHeuristics	હ્યુરિસ્ટિક
+PrintSetupText.PrintLabelHeuristics	હ્યુરિસ્ટિક્સ
 PrintSetupText.PrintLabelHeuristicsEnable	ચાલુ કરો
 PrintSetupText.PrintLabelHtmlRules	HTML
 PrintSetupText.PrintLabelHyphenation	હાઇફનેશન
@@ -2528,7 +2528,7 @@ PrintSetupText.PrintPdfExportedPageRange	{1}માં નિકાસ કર્�
 PrintSetupText.PrintPdfExportedSheetRange	{1}માં નિકાસ કરી: શીટ {0}.
 PrintSetupText.PrintPdfNotExported	PDF લખાયું નથી: {0}
 PrintSetupText.PrintPreflightBlocking	આઉટપુટને અટકાવે છે: {0}
-PrintSetupText.PrintPreflightChanges	પ્રિન્ટ માટે બદલાયેલ પુસ્તકના બ્લૉક: {0} (ટેક્સ્ટ {1}, રચના {2}, શૈલી {3}).
+PrintSetupText.PrintPreflightChanges	પ્રિન્ટ માટે બદલાયેલ પુસ્તકના બ્લૉક: {0} (ટેક્સ્ટ {1}, માળખું {2}, શૈલી {3}).
 PrintSetupText.PrintPreflightClean	આ પ્રિન્ટમાં કોઈ અવરોધ નથી.
 PrintSetupText.PrintPreflightFindings	પ્રીફ્લાઇટનાં તારણો
 PrintSetupText.PrintPreflightHelp	વર્તમાન પ્રોફાઇલ સાથે આ સંશોધિત પાઠની પ્રિન્ટમાં શું છે, અને પુસ્તક તથા પ્રોફાઇલમાં જણાવ્યા પ્રમાણે શું પ્રિન્ટ થઈ શક્યું નથી. કંઈ બદલાતું નથી.
@@ -2562,7 +2562,7 @@ PrintSetupText.PrintPreviewSheetsDoNotFit	શીટની બાજુઓ બત
 PrintSetupText.PrintPreviewSideOf	શીટ: {1}માંથી {0}, {2}
 PrintSetupText.PrintPreviewSignatureNotWholeSheets	{0} પૃષ્ઠનો ફરમો ચાર-ચાર પૃષ્ઠની આખી વાળેલી શીટમાંથી બની શકતો નથી. ચારનો ગુણાંક પસંદ કરો.
 PrintSetupText.PrintPreviewTextInPrinterMargin	જો પૃષ્ઠો પોતાના કદના કાગળ પર પ્રિન્ટ થાય, તો ટેક્સ્ટ પ્રિન્ટર છાપી ન શકે તેવી ધાર સુધી પહોંચે છે. વધુ પહોળા હાંસિયા અથવા મોટી શીટ પસંદ કરો.
-PrintSetupText.PrintPreviewTextOutsideTrim	એકી/બેકી પૃષ્ઠોનું ખસેડાણ ટેક્સ્ટના વિસ્તારને પૃષ્ઠની ધારની બહાર લઈ જાય છે.
+PrintSetupText.PrintPreviewTextOutsideTrim	એકી/બેકી પૃષ્ઠોની શિફ્ટ ટેક્સ્ટના વિસ્તારને પૃષ્ઠની ધારની બહાર લઈ જાય છે.
 PrintSetupText.PrintPreviewThumbnails	પ્રિન્ટનાં પૃષ્ઠો
 PrintSetupText.PrintPreviewPartial	આંશિક પૂર્વાવલોકન · આખું પુસ્તક તૈયાર થઈ રહ્યું છે…
 PrintSetupText.PrintPreviewUnitNotWritten	{0}, આઉટપુટમાં નથી
@@ -2608,7 +2608,7 @@ PrintSetupText.PrintSettingCopies	નકલો
 PrintSetupText.PrintSettingCoverAspect	કવરનો આકાર ગુણોત્તર જાળવો
 PrintSetupText.PrintSettingCoverAspectHelp	બદલી છબીને તેના પ્રમાણ સાથે ટેક્સ્ટના વિસ્તારમાં બંધબેસતી કરે છે; બંધ હોય ત્યારે છબી આખો વિસ્તાર ભરે છે. પુસ્તકનું પોતાનું કવર પૃષ્ઠ પુસ્તકની શૈલી પ્રમાણે પ્રિન્ટ થાય છે.
 PrintSetupText.PrintSettingCoverFile	કવરની બદલી છબી
-PrintSetupText.PrintSettingCoverFileHelp	આ કમ્પ્યુટર પરની PNG, JPEG, GIF કે WebP ફાઇલ, જે ફક્ત પ્રિન્ટમાં વપરાય છે: પ્રોફાઇલ તેનો પાથ રાખે છે અને છબી પ્રોજેક્ટમાં કે EPUBમાં કૉપિ થતી નથી. પ્રકાશનના કાર્યસ્થાનમાંનું “પુસ્તક કવર” પુસ્તકનું પોતાનું કવર બદલે છે.
+PrintSetupText.PrintSettingCoverFileHelp	આ કમ્પ્યુટર પરની PNG, JPEG, GIF કે WebP ફાઇલ, જે ફક્ત પ્રિન્ટમાં વપરાય છે: પ્રોફાઇલ તેનો પાથ રાખે છે અને છબી પ્રોજેક્ટમાં કે EPUBમાં કૉપિ થતી નથી. પ્રકાશનના કાર્યસ્થાનમાંનું “પુસ્તકનું કવર” પુસ્તકનું પોતાનું કવર બદલે છે.
 PrintSetupText.PrintSettingCoverMode	કવર
 PrintSetupText.PrintSettingCreep	શીટ દીઠ ક્રીપ
 PrintSetupText.PrintSettingCropMarks	ક્રૉપ અને ફોલ્ડ ચિહ્નો
@@ -2650,9 +2650,9 @@ PrintSetupText.PrintSettingFrontOffsetX	આગળનું આડું ઑફ�
 PrintSetupText.PrintSettingFrontOffsetXHelp	પ્રિન્ટર કૅલિબ્રેશન: દરેક શીટની આગળની બાજુને પ્રિન્ટ થતી વખતે ખસેડે છે, જેથી પ્રિન્ટર તેને જ્યાં મૂકે છે તેની ભરપાઈ થાય. ધન મૂલ્યો જમણે અને નીચે ખસેડે છે.
 PrintSetupText.PrintSettingFrontOffsetY	આગળનું ઊભું ઑફસેટ
 PrintSetupText.PrintSettingFrontRoman	પ્રારંભિક પૃષ્ઠો રોમન અંકમાં
-PrintSetupText.PrintSettingGridColumns	આડાં પૃષ્ઠો
+PrintSetupText.PrintSettingGridColumns	આડી હરોળમાં પૃષ્ઠો
 PrintSetupText.PrintSettingGridColumnsHelp	N-અપ ઇમ્પોઝિશનમાં વપરાય છે: શીટની દરેક બાજુએ એકબીજાની બાજુમાં કેટલાં પૃષ્ઠો હોય.
-PrintSetupText.PrintSettingGridRows	ઊભાં પૃષ્ઠો
+PrintSetupText.PrintSettingGridRows	ઊભી હરોળમાં પૃષ્ઠો
 PrintSetupText.PrintSettingGridRowsHelp	N-અપ ઇમ્પોઝિશનમાં વપરાય છે: શીટની દરેક બાજુએ પૃષ્ઠોની કેટલી પંક્તિઓ હોય.
 PrintSetupText.PrintSettingGutter	બાઇન્ડિંગ ગટર
 PrintSetupText.PrintSettingGutterPosition	ગટરનું સ્થાન
@@ -2666,7 +2666,7 @@ PrintSetupText.PrintSettingHyphenation	ભાષા પ્રમાણે હા
 PrintSetupText.PrintSettingImposition	ઇમ્પોઝિશન
 PrintSetupText.PrintSettingIndent	પ્રથમ લાઇનનું ઇન્ડેન્ટ
 PrintSetupText.PrintSettingIndexTitle	શબ્દસૂચિનું મથાળું
-PrintSetupText.PrintSettingIndexTitleHelp	જેનો પુસ્તકમાં પોતાનો શબ્દસૂચિ વિભાગ નથી અને જે છેલ્લા દસ્તાવેજ પછી આવે છે તે મુદ્રિત શબ્દસૂચિનું મથાળું. પુસ્તકના વિભાગમાંની શબ્દસૂચિ તે વિભાગનું મથાળું રાખે છે. સેટ ન કરેલ હોય તો મથાળું આઉટપુટની ભાષામાં શબ્દસૂચિ માટેનો શબ્દ હોય છે. ખાલી રાખવાથી મથાળું પ્રિન્ટ થતું નથી.
+PrintSetupText.PrintSettingIndexTitleHelp	જેનો પુસ્તકમાં પોતાનો શબ્દસૂચિ વિભાગ નથી અને જે છેલ્લા દસ્તાવેજ પછી આવે છે તે પ્રિન્ટની શબ્દસૂચિનું મથાળું. પુસ્તકના વિભાગમાંની શબ્દસૂચિ તે વિભાગનું મથાળું રાખે છે. સેટ ન કરેલ હોય તો મથાળું આઉટપુટની ભાષામાં શબ્દસૂચિ માટેનો શબ્દ હોય છે. ખાલી રાખવાથી મથાળું પ્રિન્ટ થતું નથી.
 PrintSetupText.PrintSettingInheritedBookCss	{0}, પુસ્તકના CSSમાંથી
 PrintSetupText.PrintSettingInheritedDefault	ડિફૉલ્ટ {0}
 PrintSetupText.PrintSettingInheritedDevice	{0}, આઉટપુટ ઉપકરણમાંથી
@@ -2698,25 +2698,25 @@ PrintSetupText.PrintSettingMetaProducerHelp	ખાલી હોય તો પુ
 PrintSetupText.PrintSettingMetaPublicationDate	પ્રકાશન તારીખ ઓવરરાઇડ
 PrintSetupText.PrintSettingMetaPublicationDateHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વપરાય છે. 2026-05-01, 2026-05 અથવા 2026 જેવી તારીખ, જેને PDF પોતાની બનાવટની તારીખ તરીકે જણાવે છે.
 PrintSetupText.PrintSettingMetaPublisher	પ્રકાશક ઓવરરાઇડ
-PrintSetupText.PrintSettingMetaPublisherHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વારસામાં લે છે.
+PrintSetupText.PrintSettingMetaPublisherHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વપરાય છે.
 PrintSetupText.PrintSettingMetaRating	રેટિંગ ઓવરરાઇડ
-PrintSetupText.PrintSettingMetaRatingHelp	ખાલી હોય તો પુસ્તકનું Calibre રેટિંગ વારસામાં લે છે. 0થી 5 સ્ટાર, જેમ કે 4.5.
+PrintSetupText.PrintSettingMetaRatingHelp	ખાલી હોય તો પુસ્તકનું Calibre રેટિંગ વપરાય છે. 0થી 5 સ્ટાર, જેમ કે 4.5.
 PrintSetupText.PrintSettingMetaSeries	શ્રેણી ઓવરરાઇડ
-PrintSetupText.PrintSettingMetaSeriesHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વારસામાં લે છે.
+PrintSetupText.PrintSettingMetaSeriesHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વપરાય છે.
 PrintSetupText.PrintSettingMetaSeriesIndex	શ્રેણી ક્રમાંક ઓવરરાઇડ
-PrintSetupText.PrintSettingMetaSeriesIndexHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વારસામાં લે છે.
+PrintSetupText.PrintSettingMetaSeriesIndexHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વપરાય છે.
 PrintSetupText.PrintSettingMetaTags	ટૅગ ઓવરરાઇડ
-PrintSetupText.PrintSettingMetaTagsHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વારસામાં લે છે.
+PrintSetupText.PrintSettingMetaTagsHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વપરાય છે.
 PrintSetupText.PrintSettingMetaTitle	શીર્ષક ઓવરરાઇડ
-PrintSetupText.PrintSettingMetaTitleHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વારસામાં લે છે.
+PrintSetupText.PrintSettingMetaTitleHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વપરાય છે.
 PrintSetupText.PrintSettingMetaTitleSort	શીર્ષક સૉર્ટ ઓવરરાઇડ
-PrintSetupText.PrintSettingMetaTitleSortHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વારસામાં લે છે.
+PrintSetupText.PrintSettingMetaTitleSortHelp	ખાલી હોય તો પુસ્તકનો મેટાડેટા વપરાય છે.
 PrintSetupText.PrintSettingMinLeading	લાઇનની ન્યૂનતમ ઊંચાઈ
-PrintSetupText.PrintSettingMono	મોનોસ્પેસ ફૉન્ટ
+PrintSetupText.PrintSettingMono	મોનોસ્પેસ ફૅમિલી
 PrintSetupText.PrintSettingMonoSize	મોનોસ્પેસ કદ
 PrintSetupText.PrintSettingNoParaSpace	ફકરા વચ્ચેનું અંતર દૂર કરો
-PrintSetupText.PrintSettingNumberStart	પ્રથમ છાપેલ ક્રમાંક
-PrintSetupText.PrintSettingOddEven	એકી / બેકી ખસેડ
+PrintSetupText.PrintSettingNumberStart	પ્રિન્ટમાં પ્રથમ પૃષ્ઠ ક્રમાંક
+PrintSetupText.PrintSettingOddEven	એકી / બેકી શિફ્ટ
 PrintSetupText.PrintSettingOddEvenHelp	ધન મૂલ્યો એકી પૃષ્ઠોને જમણે અને બેકી પૃષ્ઠોને ડાબે ખસેડે છે.
 PrintSetupText.PrintSettingOff	બંધ
 PrintSetupText.PrintSettingOn	ચાલુ
@@ -2724,8 +2724,8 @@ PrintSetupText.PrintSettingOrientation	ઓરિએન્ટેશન
 PrintSetupText.PrintSettingOrphans	ન્યૂનતમ ઑર્ફન લાઇનો
 PrintSetupText.PrintSettingOtherCss	દૂર કરવાના વધારાના CSS ગુણધર્મો
 PrintSetupText.PrintSettingOutputProfile	આઉટપુટ ઉપકરણની પ્રોફાઇલ
-PrintSetupText.PrintSettingPageMap	પૃષ્ઠ ક્રમાંકનો વિગતવાર નકશો
-PrintSetupText.PrintSettingPageMapHelp	દરેક લાઇન પર અથવા અર્ધવિરામ વચ્ચે એક વિધાન; # ટિપ્પણી શરૂ કરે છે. ભૌતિક પૃષ્ઠ પ્રમાણે ક્રમાંકન: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. પ્રકારો: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. પ્રતિબિંબન: align = outside, inside અથવા center. ટેમ્પ્લેટમાં {{physical}} અને {{historical}} પણ લખી શકાય. નકશામાંનું કંઈ પણ કોડ તરીકે ચલાવાતું નથી.
+PrintSetupText.PrintSettingPageMap	અદ્યતન પૃષ્ઠ ક્રમાંક મૅપ
+PrintSetupText.PrintSettingPageMapHelp	દરેક લાઇન પર અથવા અર્ધવિરામ વચ્ચે એક વિધાન; # કૉમેન્ટ શરૂ કરે છે. ભૌતિક પૃષ્ઠ પ્રમાણે ક્રમાંકન: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. પ્રકારો: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. પ્રતિબિંબન: align = outside, inside અથવા center. ટેમ્પ્લેટમાં {{physical}} અને {{historical}} પણ લખી શકાય. મૅપમાંનું કંઈ પણ કોડ તરીકે ચલાવાતું નથી.
 PrintSetupText.PrintSettingPaper	ટ્રિમ કદ
 PrintSetupText.PrintSettingPdfCompress	આઉટપુટ સંકુચિત કરો
 PrintSetupText.PrintSettingPdfFormat	આઉટપુટનું ધોરણ
@@ -2735,23 +2735,23 @@ PrintSetupText.PrintSettingPdfLinks	હાઇપરલિંક જાળવો
 PrintSetupText.PrintSettingPdfOutline	PDF આઉટલાઇન / બુકમાર્ક
 PrintSetupText.PrintSettingPdfPretty	વાંચી શકાય તેવું મધ્યવર્તી માર્કઅપ
 PrintSetupText.PrintSettingPdfTagged	ટૅગવાળું PDF
-PrintSetupText.PrintSettingPreferSourceCover	સ્રોતની કવર છબીને પ્રાધાન્ય આપો
+PrintSetupText.PrintSettingPreferSourceCover	સ્રોતની કવર છબીને પ્રાથમિકતા આપો
 PrintSetupText.PrintSettingPreferSourceCoverHelp	ચાલુ હોય તો બદલીની છબી ફક્ત પોતાનું કવર પૃષ્ઠ ન ધરાવતા પુસ્તક માટે છપાય છે; બંધ હોય તો તે પુસ્તકના કવર પૃષ્ઠનું સ્થાન લે છે.
 PrintSetupText.PrintSettingPreserveSize	સ્રોતનાં ફૉન્ટ કદ જાળવો
-PrintSetupText.PrintSettingPrintIndex	છાપેલ શબ્દસૂચિ બનાવો
-PrintSetupText.PrintSettingProfileSize	આઉટપુટ ઉપકરણનાં પરિમાણો વાપરો
+PrintSetupText.PrintSettingPrintIndex	પ્રિન્ટની શબ્દસૂચિ બનાવો
+PrintSetupText.PrintSettingProfileSize	આઉટપુટ ઉપકરણનાં માપ વાપરો
 PrintSetupText.PrintSettingProfileSizeHelp	ઉપકરણ માટેના PDF માટે, કાગળ પરની પ્રિન્ટ માટે નહીં.
 PrintSetupText.PrintSettingPunctuation	વિરામચિહ્નો
 PrintSetupText.PrintSettingRange	પૃષ્ઠ રેન્જ
 PrintSetupText.PrintSettingRangeCustom	કસ્ટમ પૃષ્ઠ રેન્જ
 PrintSetupText.PrintSettingRangeCustomHelp	પસંદગીનાં પૃષ્ઠો, પૂર્વાવલોકન ગણે છે તે પ્રમાણે, 1થી શરૂ. 5-9, 12 પૃષ્ઠ 5થી 9 અને પૃષ્ઠ 12 લખે છે, 20- પૃષ્ઠ 20 અને તે પછીનું બધું લખે છે, અને -4 પ્રથમ ચાર પૃષ્ઠ લખે છે.
-PrintSetupText.PrintSettingRangeHelp	PDF નિકાસ શું લખે છે: બધાં પૃષ્ઠો, પૂર્વાવલોકનમાં દેખાતું પૃષ્ઠ અથવા કસ્ટમ પૃષ્ઠ રેન્જમાં જણાવેલ પૃષ્ઠો. લેઆઉટ અને પૃષ્ઠ ક્રમાંક આખી પ્રિન્ટના જ રહે છે. શીટ પર છાપતી વખતે આઉટપુટમાં આમાંનું કોઈ પણ પૃષ્ઠ ધરાવતી દરેક શીટ તેની બંને બાજુ સાથે આવે છે.
+PrintSetupText.PrintSettingRangeHelp	“PDF નિકાસ કરો” શું લખે છે: બધાં પૃષ્ઠો, પૂર્વાવલોકનમાં દેખાતું પૃષ્ઠ અથવા કસ્ટમ પૃષ્ઠ રેન્જમાં જણાવેલ પૃષ્ઠો. લેઆઉટ અને પૃષ્ઠ ક્રમાંક આખી પ્રિન્ટના જ રહે છે. શીટ પર છાપતી વખતે આઉટપુટમાં આમાંનું કોઈ પણ પૃષ્ઠ ધરાવતી દરેક શીટ તેની બંને બાજુ સાથે આવે છે.
 PrintSetupText.PrintSettingRemoveFirstImage	પ્રથમ છબી દૂર કરો
 PrintSetupText.PrintSettingRenumberHeadings	મથાળાંના સ્તરોનો ક્રમ સુધારો
-PrintSetupText.PrintSettingSans	સૅન્સ-સેરિફ ફૉન્ટ
+PrintSetupText.PrintSettingSans	સૅન્સ-સેરિફ ફૅમિલી
 PrintSetupText.PrintSettingSceneBreaks	દૃશ્યાંતર વિરામ એકસરખા કરો
 PrintSetupText.PrintSettingSceneReplacement	દૃશ્યાંતર વિરામની બદલી
-PrintSetupText.PrintSettingSerif	સેરિફ ફૉન્ટ
+PrintSetupText.PrintSettingSerif	સેરિફ ફૅમિલી
 PrintSetupText.PrintSettingSheetOrientation	શીટનું ઓરિએન્ટેશન
 PrintSetupText.PrintSettingSheetPaper	ભૌતિક શીટ
 PrintSetupText.PrintSettingSheetScale	શીટ પર પૃષ્ઠનું કદ
@@ -2821,7 +2821,7 @@ PrintSetupText.PrintSettingsCategoryRunningMatter	હેડર અને ફૂ�
 PrintSetupText.PrintSettingsCategorySheetAndBinding	શીટ અને બાઇન્ડિંગ
 PrintSetupText.PrintSettingsCategoryStructureDetection	માળખાની ઓળખ
 PrintSetupText.PrintSettingsCategoryTextNormalization	ટેક્સ્ટ સામાન્યીકરણ
-PrintSetupText.PrintSettingsCategoryTransformRules	રૂપાંતર નિયમો
+PrintSetupText.PrintSettingsCategoryTransformRules	રૂપાંતરણ નિયમો
 PrintSetupText.PrintSettingsChangeField	{0} બદલો
 PrintSetupText.PrintSettingsFindingRefusedValue	{0} ({1}): મૂલ્ય {2} સ્વીકાર્ય નથી, તેથી ફીલ્ડ વારસાગત મૂલ્ય લે છે
 PrintSetupText.PrintSettingsFindingUnsupportedSetting	{0}: સેટિંગ સમર્થિત નથી, યથાવત્ રાખ્યું છે
@@ -2832,13 +2832,13 @@ PrintSetupText.PrintSettingsKeepCategory	બીજી પ્રિન્ટ ર�
 PrintSetupText.PrintSettingsModifiedOnly	ફક્ત બદલેલ સેટિંગ
 PrintSetupText.PrintSettingsNoBook	કોઈ પુસ્તક ખુલ્લું નથી, તેથી સેટિંગ ફક્ત ઉપકરણ અને ડિફૉલ્ટમાંથી વારસામાં લેવાય છે.
 PrintSetupText.PrintSettingsNoMatch	કોઈ પ્રિન્ટ સેટિંગ મેળ ખાતું નથી.
-PrintSetupText.PrintSettingsPagesRightToLeft	પુસ્તકનાં પૃષ્ઠો જમણેથી ડાબે ચાલે છે, તેથી પ્રોફાઇલ કિનારી સેટ ન કરે તો તે જમણી કિનારીએ બંધાય છે.
+PrintSetupText.PrintSettingsPagesRightToLeft	પુસ્તકનાં પૃષ્ઠો જમણેથી ડાબે ચાલે છે, તેથી પ્રોફાઇલ ધાર સેટ ન કરે તો તે જમણી ધારે બાઇન્ડ થાય છે.
 PrintSetupText.PrintSettingsRedo	પ્રિન્ટ સેટિંગનો ફેરફાર ફરી કરો
 PrintSetupText.PrintSettingsRedoNamed	પ્રિન્ટ સેટિંગનો ફેરફાર ફરી કરો: {0}
 PrintSetupText.PrintSettingsResetCategory	શ્રેણી રીસેટ કરો
 PrintSetupText.PrintSettingsResetField	{0} રીસેટ કરો
 PrintSetupText.PrintSettingsResetGroup	જૂથ રીસેટ કરો
-PrintSetupText.PrintSettingsRulesSummary	પ્રોફાઇલમાં સાચવેલ રૂપાંતર નિયમો: {0}. તે ટેક્સ્ટ, CSS અને HTML નિયમોના આદેશો વડે સંપાદિત થાય છે (issues #454–#456).
+PrintSetupText.PrintSettingsRulesSummary	પ્રોફાઇલમાં સાચવેલ રૂપાંતરણ નિયમો: {0}. તે ટેક્સ્ટ, CSS અને HTML નિયમોના આદેશો વડે સંપાદિત થાય છે (ઇશ્યૂ #454–#456).
 PrintSetupText.PrintSettingsSearch	પ્રિન્ટ સેટિંગ શોધો
 PrintSetupText.PrintSettingsStored	પ્રિન્ટ પ્રોફાઇલ “{0}”માં સાચવેલ. સંશોધિત પાઠની પ્રિન્ટનું લેઆઉટ આ સેટિંગ પ્રમાણે થાય છે, સિવાય કે જેના ફીલ્ડમાં જણાવ્યું હોય કે પ્રિન્ટ તેને હજી લાગુ કરતી નથી.
 PrintSetupText.PrintSettingsUndo	પ્રિન્ટ સેટિંગનો ફેરફાર પૂર્વવત્ કરો
@@ -2889,19 +2889,19 @@ PrintSetupText.PrintPdfSettingsApplied	પ્રિન્ટ પ્રોફા�
 PrintSetupText.PrintJobPrinter	પ્રિન્ટર
 PrintSetupText.PrintJobSides	કાગળની બાજુઓ
 PrintSetupText.PrintJobPaper	કાગળ
-PrintSetupText.PrintJobScaling	માપ પ્રમાણ
-PrintSetupText.PrintJobFitPaper	કાગળમાં બંધબેસાડો
+PrintSetupText.PrintJobScaling	સ્કેલિંગ
+PrintSetupText.PrintJobFitPaper	કાગળમાં બંધબેસતું
 PrintSetupText.PrintJobPrint	પ્રિન્ટ કરો
-PrintSetupText.PrintJobNoPrinters	અહીં કોઈ પ્રિન્ટર ઉપલબ્ધ નથી. PDF નિકાસ એ જ પ્રિન્ટ ફાઇલમાં સાચવે છે, જેને કોઈ પણ પ્રોગ્રામ પ્રિન્ટ કરી શકે છે.
-PrintSetupText.PrintJobAsking	પ્રિન્ટરની સુવિધાઓ પૂછાઈ રહી છે…
+PrintSetupText.PrintJobNoPrinters	અહીં કોઈ પ્રિન્ટર ઉપલબ્ધ નથી. “PDF નિકાસ કરો” એ જ પ્રિન્ટ ફાઇલમાં સાચવે છે, જેને કોઈ પણ પ્રોગ્રામ પ્રિન્ટ કરી શકે છે.
+PrintSetupText.PrintJobAsking	પ્રિન્ટરની સુવિધાઓ પુછાઈ રહી છે…
 PrintSetupText.PrintJobOneSided	એક બાજુ
-PrintSetupText.PrintJobLongEdge	બંને બાજુ, લાંબી કિનારી પરથી ફેરવીને
-PrintSetupText.PrintJobShortEdge	બંને બાજુ, ટૂંકી કિનારી પરથી ફેરવીને
+PrintSetupText.PrintJobLongEdge	બંને બાજુ, લાંબી ધાર પરથી ફેરવીને
+PrintSetupText.PrintJobShortEdge	બંને બાજુ, ટૂંકી ધાર પરથી ફેરવીને
 PrintSetupText.PrintJobPaperOfPages	પૃષ્ઠો પ્રમાણે, {0}
 PrintSetupText.PrintJobPaperOfPrinter	પ્રિન્ટરમાં રહેલો કાગળ
-PrintSetupText.PrintJobPaperTooSmall	પૃષ્ઠો ({0}) કાગળ કરતાં મોટાં છે અને વાસ્તવિક કદમાં તેમની કિનારીઓ કપાઈ જાય છે.
+PrintSetupText.PrintJobPaperTooSmall	પૃષ્ઠો ({0}) કાગળ કરતાં મોટાં છે અને વાસ્તવિક કદમાં તેમની ધારો કપાઈ જાય છે.
 PrintSetupText.PrintJobPaperLarger	પૃષ્ઠો ({0}) કાગળ કરતાં નાનાં છે અને તેની વચ્ચે છપાય છે.
-PrintSetupText.PrintJobEdge	આ પ્રિન્ટર કિનારીઓ પર {0} {2} જગ્યા ખાલી છોડે છે, જે પ્રોફાઇલે ધારેલ {1} {2} કરતાં વધુ છે.
+PrintSetupText.PrintJobEdge	આ પ્રિન્ટર ધારો પર {0} {2} જગ્યા ખાલી છોડે છે, જે પ્રોફાઇલે ધારેલ {1} {2} કરતાં વધુ છે.
 PrintSetupText.PrintJobNeedsHand	આ પ્રિન્ટર કાગળ જાતે ફેરવતું નથી, તેથી તે એક બાજુ પર છાપે છે.
 PrintSetupText.PrintJobBusy	પાછલી પ્રિન્ટ હજી પ્રિન્ટરને મોકલાઈ રહી છે.
 PrintSetupText.PrintJobNotPrinted	પ્રિન્ટ થયું નથી: {0}
@@ -2915,9 +2915,9 @@ PrintText.PrintAccessibilityNeedsLanguage	પ્રોફાઇલ PDF/UA-1 જ�
 PrintText.PrintBookFontNotEmbedded	{0} પ્રિન્ટ પુસ્તકની આ ફૉન્ટ ફાઇલ વાપરતી નથી અને તેની ટેક્સ્ટ ફૉલબૅક ફૉન્ટમાં ગોઠવે છે.
 PrintText.PrintBookFontNotLoaded	પુસ્તકની ફૉન્ટ ફાઇલ “{0}” વાપરી શકાતી નથી: તે બગડેલી છે, એન્ક્રિપ્ટેડ છે અથવા BookProof સમર્થન ન કરે તેવા પ્રકારની છે. પ્રિન્ટ તેની ટેક્સ્ટ ફૉલબૅક ફૉન્ટમાં ગોઠવે છે.
 PrintText.PrintBookFontRightsUnknown	પુસ્તકની ફૉન્ટ ફાઇલ “{0}” એમ્બેડ કરવાના એવા કોઈ અધિકાર જણાવતી નથી જે BookProof વાંચી શકે. તેનું લાઇસન્સ એમ્બેડ કરવાની છૂટ આપે છે તેની ખાતરી વિના પ્રિન્ટ તેનો ઉપયોગ કરે છે.
-PrintText.PrintContentsEntryLeadsNowhere	અનુક્રમણિકાની એન્ટ્રી “{0}” છાપેલ પુસ્તકમાં કોઈ સ્થાને લઈ જતી નથી; તેનું કોઈ પૃષ્ઠ નથી.
-PrintText.PrintContentsFilterNotValid	અનુક્રમણિકાનું ફિલ્ટર “{0}” વાપરી શકાય તેવું રેગ્યુલર એક્સપ્રેશન નથી; કોઈ એન્ટ્રી બાકાત રખાઈ નથી.
-PrintText.PrintContentsPageLabelsUnsettled	છાપેલ અનુક્રમણિકાનાં પૃષ્ઠ લેબલ સ્થિર થયાં નહીં: કેટલીક એન્ટ્રીમાં લખેલ પૃષ્ઠ તે જ્યાં લઈ જાય છે તે પૃષ્ઠથી અલગ હોઈ શકે.
+PrintText.PrintContentsEntryLeadsNowhere	અનુક્રમણિકાની એન્ટ્રી “{0}” પ્રિન્ટ કરેલ પુસ્તકમાં કોઈ સ્થાને લઈ જતી નથી; તેનું કોઈ પૃષ્ઠ નથી.
+PrintText.PrintContentsFilterNotValid	અનુક્રમણિકાનું ફિલ્ટર “{0}” વાપરી શકાય તેવી રેગ્યુલર એક્સપ્રેશન નથી; કોઈ એન્ટ્રી બાકાત રખાઈ નથી.
+PrintText.PrintContentsPageLabelsUnsettled	પ્રિન્ટની અનુક્રમણિકાનાં પૃષ્ઠ લેબલ સ્થિર થયાં નહીં: કેટલીક એન્ટ્રીમાં લખેલ પૃષ્ઠ તે જ્યાં લઈ જાય છે તે પૃષ્ઠથી અલગ હોઈ શકે.
 PrintText.PrintEncodingKeptUnicode	{0} પહેલેથી યુનિકોડ ટેક્સ્ટ છે; ઇનપુટ એન્કોડિંગ {1} તેના પર લાગુ થતું નથી.
 PrintText.PrintEncodingNotDecodable	{0}ને {1} તરીકે વાંચી શકાતું નથી; તે પોતે જાહેર કરેલ એન્કોડિંગ પ્રમાણે છપાય છે.
 PrintText.PrintFontEmbeddingNotAdjustable	પ્રોફાઇલ ફૉન્ટ એમ્બેડ કરવાનું અથવા સબસેટ બનાવવાનું બંધ કરે છે. છતાં PDF પોતે વાપરેલ ફૉન્ટના સબસેટ એમ્બેડ કરે છે.
@@ -2926,52 +2926,52 @@ PrintText.PrintFootnoteNotPrinted	{1}ની ફૂટનોટ “{0}” પૃ�
 PrintText.PrintFootnoteOnDifferentPage	{1}માંની ફૂટનોટ “{0}” PDF પૃષ્ઠ {2} પર છપાઈ. તેનો પ્રથમ સંદર્ભ PDF પૃષ્ઠ {3} પર છે.
 PrintText.PrintHyphenationNeedsTheBookLanguage	હાઇફનેશન ચાલુ છે, પણ કેટલીક ટેક્સ્ટની ભાષા જાહેર કરેલી નથી. તે શબ્દો ફક્ત ટેક્સ્ટમાં સૉફ્ટ હાઇફન હોય ત્યાં જ તૂટે છે.
 PrintText.PrintHyphenationPatternsMissing	ભાષા {0} માટે ઑટોમૅટિક હાઇફનેશનને નમૂનાના શબ્દોમાં કોઈ વિભાજન સ્થાન મળ્યું નહીં.
-PrintText.PrintIndexEntryDuplicated	શબ્દસૂચિમાં “{0}” શબ્દ એકથી વધુ એન્ટ્રીમાં છે (એન્ટ્રી: {1}); છાપેલ શબ્દસૂચિ તેમનાં પૃષ્ઠો એક એન્ટ્રી હેઠળ જોડે છે.
-PrintText.PrintIndexHasNoTerms	છાપેલ શબ્દસૂચિ ચાલુ છે, પણ પુસ્તકમાં શબ્દસૂચિનો કોઈ શબ્દ ચિહ્નિત નથી; શબ્દસૂચિ છપાતી નથી.
-PrintText.PrintIndexLocatorLeadsNowhere	શબ્દસૂચિની એન્ટ્રી “{0}” એવું સ્થાન જણાવે છે જે છાપેલ પુસ્તકમાં નથી; ત્યાં તેનું કોઈ પૃષ્ઠ નથી.
-PrintText.PrintIndexLocatorRepeated	શબ્દસૂચિની એન્ટ્રી “{0}” ફરીથી {1} તરફ દોરે છે, જે અગાઉનું લોકેટર પહેલેથી જણાવે છે; છાપેલ શબ્દસૂચિમાં તે પૃષ્ઠ એક જ વાર આવે છે.
-PrintText.PrintIndexLocatorUnresolved	શબ્દસૂચિની એન્ટ્રી “{0}” {1} તરફ દોરે છે, જ્યાં પુસ્તકમાં શબ્દસૂચિનો કોઈ શબ્દ ચિહ્નિત નથી; છાપેલ શબ્દસૂચિ તે પૃષ્ઠ છોડી દે છે.
-PrintText.PrintIndexPageLabelsUnsettled	છાપેલ શબ્દસૂચિનાં પૃષ્ઠ લેબલ સ્થિર થયાં નહીં: કેટલીક એન્ટ્રીમાં લખેલ પૃષ્ઠ તેમના શબ્દોનાં પૃષ્ઠથી અલગ હોઈ શકે.
-PrintText.PrintIndexSectionMissing	પુસ્તકમાં શબ્દસૂચિનો વિભાગ નથી; છાપેલ શબ્દસૂચિ છેલ્લા દસ્તાવેજ પછી પોતાના અલગ દસ્તાવેજમાં, પ્રોફાઇલના શબ્દસૂચિ મથાળા હેઠળ આવે છે.
+PrintText.PrintIndexEntryDuplicated	શબ્દસૂચિમાં “{0}” શબ્દ એકથી વધુ એન્ટ્રીમાં છે (એન્ટ્રી: {1}); પ્રિન્ટની શબ્દસૂચિ તેમનાં પૃષ્ઠો એક એન્ટ્રી હેઠળ જોડે છે.
+PrintText.PrintIndexHasNoTerms	પ્રિન્ટની શબ્દસૂચિ ચાલુ છે, પણ પુસ્તકમાં શબ્દસૂચિનો કોઈ શબ્દ ચિહ્નિત નથી; શબ્દસૂચિ છપાતી નથી.
+PrintText.PrintIndexLocatorLeadsNowhere	શબ્દસૂચિની એન્ટ્રી “{0}” એવું સ્થાન જણાવે છે જે પ્રિન્ટ કરેલ પુસ્તકમાં નથી; ત્યાં તેનું કોઈ પૃષ્ઠ નથી.
+PrintText.PrintIndexLocatorRepeated	શબ્દસૂચિની એન્ટ્રી “{0}” ફરીથી {1} તરફ દોરે છે, જે અગાઉનું લોકેટર પહેલેથી જણાવે છે; પ્રિન્ટની શબ્દસૂચિમાં તે પૃષ્ઠ એક જ વાર આવે છે.
+PrintText.PrintIndexLocatorUnresolved	શબ્દસૂચિની એન્ટ્રી “{0}” {1} તરફ દોરે છે, જ્યાં પુસ્તકમાં શબ્દસૂચિનો કોઈ શબ્દ ચિહ્નિત નથી; પ્રિન્ટની શબ્દસૂચિ તે પૃષ્ઠ છોડી દે છે.
+PrintText.PrintIndexPageLabelsUnsettled	પ્રિન્ટની શબ્દસૂચિનાં પૃષ્ઠ લેબલ સ્થિર થયાં નહીં: કેટલીક એન્ટ્રીમાં લખેલ પૃષ્ઠ તેમના શબ્દોનાં પૃષ્ઠથી અલગ હોઈ શકે.
+PrintText.PrintIndexSectionMissing	પુસ્તકમાં શબ્દસૂચિનો વિભાગ નથી; પ્રિન્ટની શબ્દસૂચિ છેલ્લા દસ્તાવેજ પછી પોતાના અલગ દસ્તાવેજમાં, પ્રોફાઇલના શબ્દસૂચિ મથાળા હેઠળ આવે છે.
 PrintText.PrintInstalledFontAgainstLicense	{0} પ્રિન્ટ આ ઇન્સ્ટૉલ કરેલ ફૉન્ટમાં ટેક્સ્ટ ગોઠવે છે, અને એન્જિન પોતે વાપરેલ ફૉન્ટને PDFમાંથી બાકાત રાખી શકતું નથી. PDFનું વિતરણ કરતાં પહેલાં બીજો ફૉન્ટ પસંદ કરો.
 PrintText.PrintMetadataNeedsPublicationDate	PDF ફક્ત પ્રકાશન તારીખ હોય ત્યારે જ XMP મેટાડેટા જણાવે છે, તેથી આ આઉટપુટ ફીલ્ડ PDFમાં લખાતાં નથી: {0}.
 PrintText.PrintMetadataNotInPdfA	PDF/A ફક્ત પોતે જાહેર કરેલ મેટાડેટા સ્કીમા માન્ય રાખે છે, તેથી આ આઉટપુટ ફીલ્ડ PDFમાં લખાતાં નથી: {0}.
-PrintText.PrintNoteReferenceUnresolved	{1}માંનો નોંધ સંદર્ભ “{0}” છાપેલ પુસ્તકની કોઈ નોંધ પર લઈ જતો નથી; તેની લિંક ક્યાંય જતી નથી.
-PrintText.PrintNoteTargetDuplicated	{1}માંનો નોંધ સંદર્ભ “{0}” એવા ID પર લઈ જાય છે જે તેના દસ્તાવેજમાં એકથી વધુ એલિમેન્ટ ધરાવે છે (એલિમેન્ટ: {2}); પ્રિન્ટ તેને તેમાંના પ્રથમ સાથે લિંક કરે છે.
-PrintText.PrintOutputLanguageNotValid	પ્રોફાઇલની આઉટપુટ ભાષા “sr-Latn” જેવો ભાષા ટૅગ નથી. પુસ્તકની ભાષા વપરાય છે.
+PrintText.PrintNoteReferenceUnresolved	{1}માંનો નોંધ સંદર્ભ “{0}” પ્રિન્ટ કરેલ પુસ્તકની કોઈ નોંધ પર લઈ જતો નથી; તેની લિંક ક્યાંય જતી નથી.
+PrintText.PrintNoteTargetDuplicated	{1}માંનો નોંધ સંદર્ભ “{0}” એવા ID પર લઈ જાય છે જે તેના દસ્તાવેજનાં એકથી વધુ એલિમેન્ટમાં છે (એલિમેન્ટ: {2}); પ્રિન્ટ તેને તેમાંના પ્રથમ સાથે લિંક કરે છે.
+PrintText.PrintOutputLanguageNotValid	પ્રોફાઇલની આઉટપુટ ભાષા “sr-Latn” જેવું ભાષા ટૅગ નથી. પુસ્તકની ભાષા વપરાય છે.
 PrintText.PrintParagraphSpacingModesConflict	પ્રોફાઇલમાં “ફકરા વચ્ચે અંતર નહીં” અને “ફકરા વચ્ચે ખાલી લાઇન” બંને ચાલુ છે. તે એકબીજા સાથે ન ચાલે, તેથી બેમાંથી એકેય લાગુ થતું નથી.
 PrintText.PrintPdfSettingNotApplied	પ્રિન્ટ સેટિંગ “{0}”ને પ્રોફાઇલમાં જણાવ્યા પ્રમાણે લાગુ કરતી નથી: આ વર્ઝન તે કરી શકતું નથી.
 PrintText.PrintPreparationCssRuleNeedsInlineStyles	પ્રિન્ટ પ્રોફાઇલના CSS નિયમો માટે ઇનલાઇન શૈલીઓ જાળવવી જરૂરી છે.
 PrintText.PrintPreparationDocumentUnreadable	હ્યુરિસ્ટિક્સ {0} વાંચી શક્યું નહીં; તે લખ્યા પ્રમાણે જ છપાય છે.
-PrintText.PrintPreparationIndentsKept	ટાઇપ કરેલ ઇન્ડેન્ટ પ્રિન્ટમાં લખ્યા પ્રમાણે જ રહે છે, કારણ કે તેમનો CSS ઇન્ડેન્ટ સેટ કરી શકાયો નહીં: {0}
+PrintText.PrintPreparationIndentsKept	ટાઇપ કરેલ ઇન્ડેન્ટ પ્રિન્ટમાં લખ્યા પ્રમાણે જ રહે છે, કારણ કે તેમનું CSS ઇન્ડેન્ટ સેટ કરી શકાયું નહીં: {0}
 PrintText.PrintPreparationLeftForReview	આપમેળે પ્રિન્ટમાં લાગુ કરી શકાય તેટલા વિશ્વસનીય ન હોય તેવા હ્યુરિસ્ટિક પ્રસ્તાવો: {0}. “હ્યુરિસ્ટિક પ્રક્રિયા” વડે તેમની સમીક્ષા કરો.
 PrintText.PrintPreparationRegexNeedsTextRule	પ્રિન્ટ પ્રોફાઇલમાં ફક્ત ટેક્સ્ટ નિયમો જ રેગ્યુલર એક્સપ્રેશનને સમર્થન આપે છે.
 PrintText.PrintPreparationRuleName	પ્રિન્ટ નિયમ {0}
 PrintText.PrintPreparationRuleNotApplied	પ્રિન્ટ નિયમ {0} લાગુ થયો નથી. {1}
 PrintText.PrintRunningTextDoesNotFit	હેડર અથવા ફૂટર સમાતું નથી: તેના ઑફસેટ પર હાંસિયામાં તેના માટે જગ્યા નથી, અથવા તેની ટેક્સ્ટ ટેક્સ્ટના વિસ્તાર કરતાં પહોળી છે.
 PrintText.PrintRunningTokenUnknown	હેડર અથવા ફૂટરમાં “{0}” લખેલ છે, જે ટોકન નથી; તે લખ્યા પ્રમાણે જ છપાય છે.
-PrintText.PrintShorthandsNotExpanded	{1}માં લખ્યા પ્રમાણે રાખેલ શૉર્ટહૅન્ડ ડિક્લેરેશન: {0}, કારણ કે તેમનું મૂલ્ય ખાતરીપૂર્વક વિભાજિત કરી શકાતું નથી.
+PrintText.PrintShorthandsNotExpanded	{1}માં લખ્યા પ્રમાણે રાખેલ શૉર્ટહૅન્ડ ઘોષણાઓ: {0}, કારણ કે તેમનું મૂલ્ય ખાતરીપૂર્વક વિભાજિત કરી શકાતું નથી.
 PrintText.PrintLineHeightsNotCompared	{1}માં ન્યૂનતમ લાઇન ઊંચાઈ સાથે સરખાવી ન શકાયેલ લાઇન ઊંચાઈ: {0}. તે લખ્યા પ્રમાણે જ રાખેલ છે.
-PrintText.PrintColorShorthandsNotFiltered	{1}માં રંગ જાળવી રાખતાં શૉર્ટહૅન્ડ ડિક્લેરેશન: {0}, કારણ કે રંગ ફિલ્ટર પોતે વિસ્તૃત ન કરે તેવા શૉર્ટહૅન્ડમાંથી રંગ કાઢતું નથી.
+PrintText.PrintColorShorthandsNotFiltered	{1}માં રંગ જાળવી રાખતી શૉર્ટહૅન્ડ ઘોષણાઓ: {0}, કારણ કે રંગ ફિલ્ટર પોતે વિસ્તૃત ન કરે તેવા શૉર્ટહૅન્ડમાંથી રંગ કાઢતું નથી.
 PrintText.PrintStyleSourceLines	{0}, લાઇન {1}
 PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} પ્રથમ દસ્તાવેજ જેવી જ સ્ટાઇલશીટ સાથે લિંક કરેલ નથી; પ્રિન્ટ લેઆઉટમાં દરેક સ્ટાઇલશીટ આખા પુસ્તક પર લાગુ થાય છે.
 PrintText.ThePrintLayoutCannotDrawAnImage	પ્રિન્ટ લેઆઉટ છબી {0} દોરી શકતું નથી.
 PrintText.ThePrintLayoutCannotLoadAResource	પ્રિન્ટ લેઆઉટ {0} લોડ કરી શકતું નથી; તેનો સંદર્ભ આપતી વસ્તુઓ તેના વિના છપાય છે.
 PrintText.ThePrintLayoutCannotReadADocument	{0}ને તેણે જાહેર કરેલ એન્કોડિંગથી ડીકોડ કરી શકાતું નથી; તે છપાતું નથી.
-PrintText.PrintContentNotSupported	{1}માં એવું કન્ટેન્ટ છે જેને પ્રિન્ટ પુસ્તકના આશય પ્રમાણે ગોઠવી શકતી નથી: <{0}>, {2}×. છાપેલ પૃષ્ઠોની પુસ્તક સાથે સરખામણી કરો.
+PrintText.PrintContentNotSupported	{1}માં એવું કન્ટેન્ટ છે જેને પ્રિન્ટ પુસ્તકના આશય પ્રમાણે ગોઠવી શકતી નથી: <{0}>, {2}×. પ્રિન્ટ કરેલ પૃષ્ઠોની પુસ્તક સાથે સરખામણી કરો.
 PrintText.PrintFormulaCutOff	{0}માં એક સૂત્ર તેના પૃષ્ઠ કરતાં પહોળું છે, તેથી તે કપાઈ જાય છે.
 PrintText.ThePrintLayoutClipsText	ટેક્સ્ટ “{0}” તેને સમાવતા બૉક્સ વડે કપાઈ જાય છે.
 PrintText.ThePrintLayoutDoesNotCarryRootAttributes	પ્રિન્ટ લેઆઉટ {0}ના રૂટ અથવા body એલિમેન્ટનાં ઍટ્રિબ્યૂટ {1} લાગુ કરતું નથી.
 PrintText.ThePrintLayoutMissesADocument	વાંચનક્રમમાં {0} છે, જે પુસ્તકમાં નથી; તે છપાતું નથી.
-PrintText.ThePrintMarginPresetIsUnknown	હાંસિયાનો પ્રીસેટ “{0}” અજ્ઞાત છે; પૃષ્ઠો “{1}” હાંસિયા વાપરે છે.
-PrintText.ThePrintPageShiftPassesTheTrim	એકી/બેકી ખસેડ ટેક્સ્ટને ટ્રિમની બહાર {0:0.#} pt ખસેડે છે; તે હાંસિયો શૂન્ય તરીકે છપાય છે.
+PrintText.ThePrintMarginPresetIsUnknown	હાંસિયાનું પ્રીસેટ “{0}” અજ્ઞાત છે; પૃષ્ઠો “{1}” હાંસિયા વાપરે છે.
+PrintText.ThePrintPageShiftPassesTheTrim	એકી/બેકી શિફ્ટ ટેક્સ્ટને ટ્રિમની બહાર {0:0.#} pt ખસેડે છે; તે હાંસિયો શૂન્ય તરીકે છપાય છે.
 PrintText.PrintGeneratedContentsHeading	અનુક્રમણિકા
 PrintText.PrintGeneratedIndexHeading	શબ્દસૂચિ
 PrintText.PrintGeneratedNotesHeading	નોંધો
-PrintText.PrintReadingStartNotFound	વાંચનની શરૂઆતનું એક્સપ્રેશન “{0}” કોઈ એલિમેન્ટ પસંદ કરતું નથી; PDF તેના પ્રથમ પૃષ્ઠ પર ખૂલે છે.
+PrintText.PrintReadingStartNotFound	વાંચનની શરૂઆતની એક્સપ્રેશન “{0}” કોઈ એલિમેન્ટ પસંદ કરતી નથી; PDF તેના પ્રથમ પૃષ્ઠ પર ખૂલે છે.
 ProjectionErrors.CalibrationAnchorAmbiguous	કૅલિબ્રેશન ઍન્કરની ઓળખ અસ્પષ્ટ છે.
 ProjectionErrors.FootnoteBlockLabel	ફૂટનોટ {0}
-ProjectionErrors.NonnumericLabelRequiresCalibration	સંખ્યા ન હોય તેવા છાપેલ લેબલ માટે કૅલિબ્રેશન જરૂરી છે.
+ProjectionErrors.NonnumericLabelRequiresCalibration	સંખ્યા ન હોય તેવા મુદ્રિત લેબલ માટે કૅલિબ્રેશન જરૂરી છે.
 ProjectionErrors.PhysicalPdfIndexRequired	મૅપિંગ PDFનો ધન ભૌતિક પૃષ્ઠ ક્રમાંક આપતું નથી.
 ProjectionErrors.ProjectionTraversalRequiresADocument	પ્રોજેક્શનમાં આગળ વધવા માટે દસ્તાવેજ જરૂરી છે.
 ProjectionErrors.SourceMarkerAmbiguous	સ્રોત ચિહ્નની ઓળખ અસ્પષ્ટ છે.
@@ -2982,7 +2982,7 @@ ProjectsErrors.AnnotationsChanged	આ દરમિયાન ટીકાઓ બ�
 ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook	પુસ્તક બદલતાં પહેલાં ડ્રાફ્ટ લાગુ કરો અથવા છોડી દો.
 ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	લાગુ થયેલ ફેરફારો પર “પૂર્વવત્ કરો” અથવા “ફરી કરો” વાપરતાં પહેલાં {0}ના ડ્રાફ્ટ લાગુ કરો અથવા છોડી દો.
 ProjectsErrors.BufferBelongsToAnotherSession	બફર બીજા સત્રનું છે.
-ProjectsErrors.CompatibilityCopyRequired	અલગ ફાઇલ નામ સાથે સુસંગતતા નકલ સાચવો. મૂળ પ્રોજેક્ટ પર ફરીથી લખાવા સામે તે સુરક્ષિત છે.
+ProjectsErrors.CompatibilityCopyRequired	અલગ ફાઇલ નામ સાથે સુસંગતતા નકલ સાચવો. મૂળ પ્રોજેક્ટ ઓવરરાઇટ થવા સામે સુરક્ષિત છે.
 ProjectsErrors.ContentRequiresValidDrafts	આ કન્ટેન્ટ સંપાદિત કરતાં પહેલાં સ્રોતના અમાન્ય ડ્રાફ્ટ સુધારો.
 ProjectsErrors.DraftConflictInReloadOrDiscardTheDraft	{0}માં ડ્રાફ્ટનો ટકરાવ છે; ડ્રાફ્ટ ફરી લોડ કરો અથવા છોડી દો.
 ProjectsErrors.DraftHistoryNoLongerMatchesTheSource	ડ્રાફ્ટનો ઇતિહાસ હવે સ્રોત સાથે મેળ ખાતો નથી.
@@ -2997,15 +2997,15 @@ ProjectsErrors.OpenABookFirst	પહેલાં પુસ્તક ખોલો
 ProjectsErrors.OpenARevisionEPUBFirst	પહેલાં સંશોધિત EPUB ખોલો.
 ProjectsErrors.OpenARevisionFirst	પહેલાં સંશોધિત પાઠ ખોલો.
 ProjectsErrors.OptimizationTargetChanged	સંશોધિત પાઠ, ડ્રાફ્ટ અથવા પ્રોફાઇલ બદલાઈ. ઑપ્ટિમાઇઝેશનનું ફરી પૂર્વાવલોકન કરો.
-ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	પ્રોજેક્ટનો સરખામણી વિસ્તાર સમર્થિત નથી. પ્રોજેક્ટ ખોલવામાં કે બદલવામાં આવ્યો નથી.
+ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	પ્રોજેક્ટનો સરખામણી વ્યાપ સમર્થિત નથી. પ્રોજેક્ટ ખોલવામાં કે બદલવામાં આવ્યો નથી.
 ProjectsErrors.ProjectContainsADuplicateArchiveEntry	પ્રોજેક્ટમાં આર્કાઇવની ડુપ્લિકેટ એન્ટ્રી છે: {0}
 ProjectsErrors.ProjectContainsANoncanonicalArchivePath	પ્રોજેક્ટમાં આર્કાઇવનો અપ્રમાણિત પાથ છે: {0}
-ProjectsErrors.ProjectExceedsTheDecompressedSizeLimit	પ્રોજેક્ટ વિસ્તૃત કદની મર્યાદા કરતાં મોટો છે.
+ProjectsErrors.ProjectExceedsTheDecompressedSizeLimit	પ્રોજેક્ટ અસંકુચિત કદની મર્યાદા કરતાં મોટો છે.
 ProjectsErrors.ProjectManifestContainsADuplicateField	પ્રોજેક્ટના મેનિફેસ્ટમાં ડુપ્લિકેટ ફીલ્ડ છે: {0}
 ProjectsErrors.ProjectManifestIsIncompatibleOrMalformedAtTheProject	પ્રોજેક્ટનું મેનિફેસ્ટ {0} પર અસંગત અથવા ખામીયુક્ત છે. પ્રોજેક્ટ ખોલવામાં કે બદલવામાં આવ્યો નથી.
 ProjectsErrors.ProjectPageMappingContainsANullCalibrationAnchorThe	પ્રોજેક્ટના પૃષ્ઠ મૅપિંગમાં null કૅલિબ્રેશન ઍન્કર છે. પ્રોજેક્ટ ખોલવામાં કે બદલવામાં આવ્યો નથી.
 ProjectsErrors.ProjectReviewStateIsMissingOrInvalidOptionsProfile	પ્રોજેક્ટની સમીક્ષા સ્થિતિ ખૂટે છે અથવા અમાન્ય છે (Options, Profile, Mapping અથવા Reviewed). પ્રોજેક્ટ ખોલવામાં કે બદલવામાં આવ્યો નથી.
-ProjectsErrors.ProjectValidationProfileIsInvalidTheProjectHasNot	પ્રોજેક્ટની માન્યતા ચકાસણી પ્રોફાઇલ અમાન્ય છે: {0} પ્રોજેક્ટ ખોલવામાં કે બદલવામાં આવ્યો નથી.
+ProjectsErrors.ProjectValidationProfileIsInvalidTheProjectHasNot	પ્રોજેક્ટની માન્યતા પ્રોફાઇલ અમાન્ય છે: {0} પ્રોજેક્ટ ખોલવામાં કે બદલવામાં આવ્યો નથી.
 ProjectsErrors.ProjectVersionIsMissingOrInvalidBookProofSupportsProject	પ્રોજેક્ટનું વર્ઝન ખૂટે છે અથવા અમાન્ય છે. BookProof પ્રોજેક્ટ વર્ઝન 1 અને 2ને સમર્થન આપે છે.
 ProjectsErrors.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1	પ્રોજેક્ટ વર્ઝન {0} સમર્થિત નથી. આ BookProof વર્ઝન 1 અને 2ને સમર્થન આપે છે. તેને BookProofના સુસંગત વર્ઝનમાં ખોલો; ફાઇલ અને વર્તમાન કાર્યસ્થાન યથાવત્ છે.
 ProjectsErrors.SourceTransformationChanged	પૂર્વાવલોકન પછી સ્રોત બદલાયો. ફેરફારો લાગુ કરતાં પહેલાં નવું પૂર્વાવલોકન ખોલો.
@@ -3019,15 +3019,15 @@ ProjectsErrors.UnsupportedSavedLayout	કાર્યસ્થાનનું �
 ProjectsErrors.UnsupportedWorkspaceSettings	કાર્યસ્થાનના સેટિંગનું વર્ઝન સમર્થિત નથી; ડિફૉલ્ટ દૃશ્યો પુનઃસ્થાપિત કર્યાં.
 ProjectsErrors.WorkspaceSettingsCouldNotBeFullyRestoredSaveA	કાર્યસ્થાનનું સેટિંગ પૂરેપૂરું પુનઃસ્થાપિત કરી શકાયું નહીં. અલગ ફાઇલ નામ સાથે સુસંગતતા નકલ સાચવો; મૂળ પ્રોજેક્ટ યથાવત્ રહેવો જોઈએ.
 ProofingText.AutocorrectEnabled	ટાઇપ કરેલ શબ્દો માટે ઑટોકરેક્ટ ચાલુ કરો
-ProofingText.AutocorrectIncludePunctuation	વિરામચિહ્ન ટાઇપ કરતાં પહેલાંનો શબ્દ પણ સુધારો
+ProofingText.AutocorrectIncludePunctuation	ટાઇપ કરેલ વિરામચિહ્ન પહેલાંનો શબ્દ પણ સુધારો
 ProofingText.AutocorrectListHelp	દરેક લાઇન પર એક નિયમ લખો: ભાષા, સ્રોત શબ્દ અને બદલી, ટૅબથી અલગ કરેલ.
 ProofingText.AutocorrectOptionsHelp	આ સેટિંગ આ પ્રોજેક્ટ અને તેની સ્પષ્ટ બદલી સૂચિને લાગુ પડે છે.
-ProofingText.AutocorrectPreserveCase	શબ્દ મેળવતી વખતે મોટા અને નાના અક્ષરો જાળવો
+ProofingText.AutocorrectPreserveCase	શબ્દનો મેળ શોધતી વખતે મોટા અને નાના અક્ષરો જાળવો
 ProofingText.BuiltInOcrProvider	બિલ્ટ-ઇન OCR નિદાન
 ProofingText.GrammarProofingUnavailable	{0} માટે વ્યાકરણ પ્રદાતા અનુપલબ્ધ છે.
 ProofingText.MixedScriptSuggestionsHelp	અપરિચિત નામો કે શબ્દો સંપાદિત કરતાં પહેલાં દરેક સૂચનની સંદર્ભમાં સમીક્ષા કરો.
 ProofingText.NoMixedScriptsFound	મિશ્ર લિપિવાળો કોઈ શબ્દ મળ્યો નહીં.
-ProofingText.NoOcrFindings	આ વિસ્તારમાં કોઈ સંભવિત OCR ભૂલ મળી નહીં.
+ProofingText.NoOcrFindings	આ વ્યાપમાં કોઈ સંભવિત OCR ભૂલ મળી નહીં.
 ProofingText.NoProofingIgnoreRules	પ્રૂફિંગમાં સાચવેલ કે કામચલાઉ કોઈ અવગણના નથી.
 ProofingText.OcrEvidenceAt	{0} · {1} · {2} · {3}
 ProofingText.OcrFindingsAreCandidates	આ સંભવિત OCR ભૂલોની તેમના સ્રોત સંદર્ભમાં સમીક્ષા કરો.
@@ -3036,7 +3036,7 @@ ProofingText.PossibleOcrLineWrap	OCRનો સંભવિત લાઇન વ�
 ProofingText.PossibleOcrLookalike	મિશ્ર લિપિનો સંભવિત સમાન દેખાતો અક્ષર
 ProofingText.PossibleOcrRepetition	સંભવિત બેવડાયેલી ટેક્સ્ટ
 ProofingText.ProofingChecksInRun	પ્રૂફિંગ રનમાં સામેલ તપાસ
-ProofingText.ProofingDefaultScope	તપાસનો ડિફૉલ્ટ વિસ્તાર
+ProofingText.ProofingDefaultScope	તપાસનો ડિફૉલ્ટ વ્યાપ
 ProofingText.ProofingDictionaryDuplicate	આ શબ્દકોશમાં પસંદ કરેલ ભાષા માટે તે શબ્દ પહેલેથી છે.
 ProofingText.ProofingDictionaryExportCount	નિકાસ કરવાની એન્ટ્રી: {0}.
 ProofingText.ProofingDictionaryExportEmpty	આ શબ્દકોશમાં નિકાસ કરવા માટે કોઈ એન્ટ્રી નથી.
@@ -3044,7 +3044,7 @@ ProofingText.ProofingDictionaryImportDuplicates	ફાઇલમાં ડુપ�
 ProofingText.ProofingDictionaryImportSummary	ભાષા {0} · {1} · એન્ટ્રી: {2}
 ProofingText.ProofingDictionaryNew	નવી એન્ટ્રી
 ProofingText.ProofingDictionaryRemove	એન્ટ્રી દૂર કરો
-ProofingText.ProofingDictionaryScope	શબ્દકોશનો વિસ્તાર
+ProofingText.ProofingDictionaryScope	શબ્દકોશનો વ્યાપ
 ProofingText.ProofingDictionaryTerm	શબ્દ
 ProofingText.ProofingDictionaryUpdate	એન્ટ્રી સાચવો
 ProofingText.ProofingIgnoreListHelp	અવગણનાનો સ્રોત શોધવા અથવા તેને દૂર કરવા માટે તે પસંદ કરો.
@@ -3059,20 +3059,20 @@ ProofingText.ProofingReplaceConfirmation	{0} · {1}\n{2} → {3}
 ProofingText.ProofingRulesAllLanguages	બધી ભાષાઓ
 ProofingText.ProofingRulesHelp	આ પ્રોજેક્ટમાં બધી ભાષાઓ માટે અથવા કોઈ ચોક્કસ ભાષા માટે કયા નિદાન નિયમો ચાલે તે પસંદ કરો.
 ProofingText.ProofingRunCount	સંભવિત સમસ્યાઓ: {0}.
-ProofingText.ProofingRunning	પસંદ કરેલ વિસ્તારની તપાસ ચાલી રહી છે
+ProofingText.ProofingRunning	પસંદ કરેલ વ્યાપની તપાસ ચાલી રહી છે
 ProofingText.ProofingSettingsProjectScope	આ પસંદગીઓ પ્રોજેક્ટ સાથે સાચવાય છે.
 ProofingText.RemoveAllProofingIgnores	બધી અવગણના દૂર કરો
 ProofingText.RemoveProofingIgnore	પસંદ કરેલ અવગણના દૂર કરો
-ProofingText.RepeatedTextCount	સંભવિત પુનરાવર્તિત ફકરા ({0})
-ProofingText.RepeatedTextDismiss	તારણ કાઢી નાખો
+ProofingText.RepeatedTextCount	સંભવિત પુનરાવર્તિત અંશ ({0})
+ProofingText.RepeatedTextDismiss	તારણ છોડી દો
 ProofingText.RepeatedTextFinding	{0} · પ્રથમ ઑફસેટ {1} · પુનરાવર્તિત ઑફસેટ {2}
 ProofingText.RepeatedTextGoToFirst	પ્રથમ સ્થાન પર જાઓ
-ProofingText.RepeatedTextGoToRepeat	પુનરાવર્તિત ફકરા પર જાઓ
+ProofingText.RepeatedTextGoToRepeat	પુનરાવર્તિત અંશ પર જાઓ
 ProofingText.RepeatedTextNone	પુનરાવર્તનનું કોઈ તારણ બાકી નથી
 ProofingText.RibbonAutocorrectOptions	ઑટોકરેક્ટ વિકલ્પો
 ProofingText.RibbonAutocorrectReplacementLists	ઑટોકરેક્ટ બદલી સૂચિઓ
 ProofingText.RibbonCheck	તપાસો
-ProofingText.RibbonCleanUpLigaturesInScope	વિસ્તારમાં લિગેચર સાફ કરો
+ProofingText.RibbonCleanUpLigaturesInScope	વ્યાપમાં લિગેચર સાફ કરો
 ProofingText.RibbonGrammar	વ્યાકરણ
 ProofingText.RibbonManageDictionaries	શબ્દકોશ મેનેજ કરો
 ProofingText.RibbonManageIgnoreList	અવગણના સૂચિ મેનેજ કરો
@@ -3138,7 +3138,7 @@ ProofingText.SelectOneProofingTerm	એક જ ભાષામાંનો એક
 ProofingText.SpellingUnknownWord	“{0}” ઇન્સ્ટૉલ કરેલ જોડણી શબ્દકોશમાં નથી.
 ProofingText.TypographyDoubleSpace	બેવડી ખાલી જગ્યા
 ProofingText.TypographyFinding	{0}: “{1}” → “{2}”
-ProofingText.TypographyMissingHardSpace	વિરામચિહ્ન પહેલાં અતૂટ ખાલી જગ્યા ખૂટે છે
+ProofingText.TypographyMissingHardSpace	વિરામચિહ્ન પહેલાં નૉન-બ્રેકિંગ સ્પેસ ખૂટે છે
 ProofingText.TypographySpaceBeforePunctuation	વિરામચિહ્ન પહેલાં ખાલી જગ્યા
 ProofingText.ProofingFilterEmpty	કોઈ પ્રૂફિંગ તારણ આ ફિલ્ટર સાથે મેળ ખાતું નથી.
 ProofingText.ProofingOccurrenceIgnored	આ સત્ર માટે આ સ્થાન અવગણ્યું.
@@ -3170,7 +3170,7 @@ PublishingText.PublicationCheckIdentifier	ઓળખકર્તા
 PublishingText.PublicationCheckRevision	સંશોધિત
 PublishingText.PublicationCheckTitle	શીર્ષક
 PublishingText.PublicationFindingInvalidDrafts	અમાન્ય ડ્રાફ્ટ: {0}; તેમને સુધારો અથવા છોડી દો
-PublishingText.PublicationFindingListed	નૅવિગેશન દસ્તાવેજમાં સૂચિબદ્ધ
+PublishingText.PublicationFindingListed	નેવિગેશન દસ્તાવેજમાં સૂચિબદ્ધ
 PublishingText.PublicationFindingMissing	ખૂટે છે
 PublishingText.PublicationFindingNoDrafts	દરેક ફેરફાર લાગુ કરેલ છે
 PublishingText.PublicationFindingPendingDrafts	બદલાયેલ ડ્રાફ્ટ: {0}; નિકાસ તેમને લાગુ કરે છે
@@ -3197,7 +3197,7 @@ PublishingText.PublicationPanel	પ્રકાશન પૅનલ
 PublishingText.PublicationPanelState	{0} · {1} · પ્રકરણો: {2}. લાગુ થયેલ સંશોધિત પાઠ પરથી દર્શાવેલ; બાકી ડ્રાફ્ટ: {3}. {4}
 PublishingText.PublicationReadinessShown	પ્રકાશનની તૈયારી: {0}
 PublishingText.RibbonPublication	પ્રકાશન
-PublishingText.RibbonPublishing	પ્રકાશન કાર્ય
+PublishingText.RibbonPublishing	પ્રકાશન
 PublishingText.RibbonPreflight	પ્રીફ્લાઇટ
 PublishingText.EpubCheck	EPUBCheck
 PublishingText.RibbonPrintAndPdf	પ્રિન્ટ / PDF
@@ -3272,7 +3272,7 @@ ReadingText.RibbonRemoveAnnotation	ટીકા દૂર કરો
 ReadingText.RibbonRemoveBookmark	બુકમાર્ક દૂર કરો
 ReadingText.RibbonShowAnnotations	ટીકાઓ બતાવો
 ReadingText.CleanReadingHidden	કાર્યસ્થાન ફરી દેખાય છે.
-ReadingText.CleanReadingShown	સ્વચ્છ સ્ક્રીન: રિબન માટે પૉઇન્ટરને ઉપરની કિનારીએ લઈ જાઓ; Escape કાર્યસ્થાન પુનઃસ્થાપિત કરે છે.
+ReadingText.CleanReadingShown	સ્વચ્છ સ્ક્રીન: રિબન માટે પૉઇન્ટરને ઉપરની ધારે લઈ જાઓ; Escape કાર્યસ્થાન પુનઃસ્થાપિત કરે છે.
 ReadingText.AnnotationMarginBoth	બંને હાંસિયામાં નોંધો
 ReadingText.AnnotationMarginLeft	ડાબા હાંસિયામાં નોંધો
 ReadingText.AnnotationMarginNone	નોંધનો હાંસિયો નહીં
@@ -3307,7 +3307,7 @@ ReadingText.RibbonDraw	દોરો
 ReadingText.RibbonFlow	પ્રવાહ
 ReadingText.RibbonHighlightText	હાઇલાઇટ
 ReadingText.RibbonMargins	હાંસિયા
-ReadingText.RibbonNavigation	નૅવિગેશન
+ReadingText.RibbonNavigation	નેવિગેશન
 ReadingText.RibbonReading	વાંચન
 ReadingText.RibbonReviewMarks	સમીક્ષા
 ReadingText.RibbonSourcePages	સ્રોત પૃષ્ઠો
@@ -3321,7 +3321,7 @@ ReadingText.ReadAtLastChapter	આ પુસ્તકનું છેલ્લુ
 ReadingText.ReadOpenDesignFirst	પહેલાં કોઈ દસ્તાવેજનું વાંચન દૃશ્ય ખોલો.
 ReadingText.SelectABookmark	બુકમાર્ક પસંદ કરો.
 ReadingText.SelectAnAnnotation	ટીકા પસંદ કરો.
-ReadingText.SelectTextToAnnotate	પહેલાં ટીકા કરવાની ટેક્સ્ટ પસંદ કરો.
+ReadingText.SelectTextToAnnotate	જેના પર ટીકા કરવી હોય તે ટેક્સ્ટ પહેલાં પસંદ કરો.
 ReadingText.NoNextSourcePage	પુસ્તકમાં આ પછી કોઈ સ્રોત પૃષ્ઠ નથી.
 ReadingText.NoPreviousSourcePage	પુસ્તકમાં આ પહેલાં કોઈ સ્રોત પૃષ્ઠ નથી.
 ReadingText.NoSourcePages	આ પુસ્તકમાં પૃષ્ઠ સૂચિ કે પૃષ્ઠ ચિહ્નો નથી.
@@ -3381,7 +3381,7 @@ ReferenceUiText.CitationFormatNote	નોંધો
 ReferenceUiText.CitationFormatUnknown	ઉદ્ધરણનું ફૉર્મેટ જણાવેલ નથી
 ReferenceUiText.CitationStyleVersionChanged	પ્રોજેક્ટે પસંદ કરી ત્યાર પછી સાથે આવેલી શૈલી બદલાઈ છે (સાચવેલ વર્ઝન {0}). તેને ફરી વાપરવાથી વર્તમાન વર્ઝન સાચવાય છે.
 ReferenceUiText.CitationStyleAllRendered	પૂર્વાવલોકન પોતે વાપરેલ શૈલીનો દરેક ભાગ રેન્ડર કરે છે.
-ReferenceUiText.CitationStyleFindings	પૂર્વાવલોકન રેન્ડર ન કરે તેવી બાબતો: {0}.
+ReferenceUiText.CitationStyleFindings	પૂર્વાવલોકન રેન્ડર ન કરે તેવી બાબતો ({0}):
 ReferenceUiText.CitationStylePreviewChoose	ઉદ્ધરણો અને ગ્રંથસૂચિનું પૂર્વાવલોકન જોવા માટે શૈલી પસંદ કરો.
 ReferenceUiText.CitationStylePreviewCitations	પુસ્તકમાંનાં ઉદ્ધરણો ({1}માંથી પ્રથમ {0})
 ReferenceUiText.CitationStylePreviewLibrary	પુસ્તકમાં હજી લિંક કરેલ ઉદ્ધરણો નથી; ગ્રંથસૂચિ લાઇબ્રેરીના પ્રથમ રેકૉર્ડ બતાવે છે.
@@ -3497,11 +3497,11 @@ ReferenceUiText.ReferenceUsageNoBibliography	પુસ્તકમાં બન�
 ReferenceUiText.ReferenceUsageGoToBibliography	ગ્રંથસૂચિ પર જાઓ
 ReferenceUiText.ReferenceUsageBibliographyOpened	{0}માં ગ્રંથસૂચિ ખોલી.
 ReferenceUiText.SourceCoordinatesHelp	સ્કૅનના ટેક્સ્ટ સ્તરમાંથી સંદર્ભ ચિહ્નો મેળવો, દરેકને તેના સ્કૅન પૃષ્ઠ સાથે સરખાવો, પછી તેને ચકાસો અથવા સુધારો. વાંચેલાં અને અનુમાનિત લેબલ તમે ચકાસો નહીં ત્યાં સુધી પુષ્ટિ વિનાનાં રહે છે; સ્કૅનને ફક્ત વાંચવામાં આવે છે.
-ReferenceUiText.SourceCoordinatesScheme	સંદર્ભ સ્કીમ
-ReferenceUiText.SourceCoordinatesNoScheme	પહેલાં સ્કૅન માટે સ્કીમ વ્યાખ્યાયિત કરો: નામ અને તેની સંખ્યા પહેલાં છાપેલ પૂર્વગ (A, B), અથવા આવૃત્તિના છાપેલ પૃષ્ઠ ક્રમાંક માટે પૂર્વગ વિના.
-ReferenceUiText.SourceCoordinatesSchemeName	સ્કીમનું નામ
+ReferenceUiText.SourceCoordinatesScheme	સંદર્ભ પદ્ધતિ
+ReferenceUiText.SourceCoordinatesNoScheme	પહેલાં સ્કૅન માટે પદ્ધતિ વ્યાખ્યાયિત કરો: નામ અને તેની સંખ્યા પહેલાં મુદ્રિત પૂર્વગ (A, B), અથવા આવૃત્તિના મુદ્રિત પૃષ્ઠ ક્રમાંક માટે પૂર્વગ વિના.
+ReferenceUiText.SourceCoordinatesSchemeName	પદ્ધતિનું નામ
 ReferenceUiText.SourceCoordinatesSchemePrefix	ચિહ્નનો પૂર્વગ
-ReferenceUiText.SourceCoordinatesDefine	સ્કીમ વ્યાખ્યાયિત કરો
+ReferenceUiText.SourceCoordinatesDefine	પદ્ધતિ વ્યાખ્યાયિત કરો
 ReferenceUiText.SourceCoordinatesImport	સ્કૅનમાંથી આયાત કરો
 ReferenceUiText.SourceCoordinatesVerify	ચકાસો
 ReferenceUiText.SourceCoordinatesCorrect	લેબલ સુધારો
@@ -3516,8 +3516,8 @@ ReferenceUiText.SourceCoordinatesInferred	અનુમાનિત
 ReferenceUiText.SourceCoordinatesVerifiedState	ચકાસેલ
 ReferenceUiText.SourceCoordinatesUnrecorded	ઉદ્ગમ વિના
 ReferenceUiText.SourceCoordinatesPdfPage	PDF પૃષ્ઠ {0}
-ReferenceUiText.SourceCoordinatesPrinted	છાપેલ {0}
-ReferenceUiText.SourceCoordinatesNoPrinted	છાપેલ પૃષ્ઠ ક્રમાંક વંચાયો નથી
+ReferenceUiText.SourceCoordinatesPrinted	મુદ્રિત {0}
+ReferenceUiText.SourceCoordinatesNoPrinted	મુદ્રિત પૃષ્ઠ ક્રમાંક વંચાયો નથી
 ReferenceUiText.SourceCoordinatesNoScanPage	સ્કૅન પૃષ્ઠ નથી
 ReferenceUiText.SourceCoordinatesOtherScan	બીજા સ્કૅનમાંથી
 ReferenceUiText.SourceCoordinatesReadAs	“{0}” તરીકે વંચાયેલ
@@ -3527,18 +3527,18 @@ ReferenceUiText.SourceCoordinatesPlaced	{0}: “{1}”
 ReferenceUiText.SourceCoordinatesUnplaced	ટેક્સ્ટમાં સ્થાન આપેલ નથી
 ReferenceUiText.SourceCoordinatesLost	ટેક્સ્ટમાં સ્થાન ખોવાયું
 ReferenceUiText.SourceCoordinatesImported	{0}માંથી આયાત કર્યું. ઉમેરેલ: {1}, પહેલેથી મેળવેલ: {2}, હાલનાં સ્થાન સાથે સુસંગત: {3}, તેમની સાથે ટકરાતા: {4}, સ્થાન વિના: {5}.
-ReferenceUiText.SourceCoordinatesUnsupported	આ સ્કીમનાં લેબલ સ્કૅનમાં સામાન્ય સંખ્યાઓથી અલગ પાડી શકાતાં નથી; તેમને તેમના સ્કૅન પૃષ્ઠ પર ઉમેરો.
+ReferenceUiText.SourceCoordinatesUnsupported	આ પદ્ધતિનાં લેબલ સ્કૅનમાં સામાન્ય સંખ્યાઓથી અલગ પાડી શકાતાં નથી; તેમને તેમના સ્કૅન પૃષ્ઠ પર ઉમેરો.
 ReferenceUiText.SourceCoordinatesNoText	સ્કૅનમાં ચિહ્નો વાંચવા માટે ટેક્સ્ટ સ્તર નથી; લેબલ તેમના સ્કૅન પૃષ્ઠ પર ઉમેરો.
 ReferenceUiText.SourceCoordinatesVerifiedStatus	{0} સ્કૅન સાથે ચકાસ્યું.
 ReferenceUiText.SourceCoordinatesCorrected	{0} સુધાર્યું અને ચકાસ્યું.
 ReferenceUiText.SourceCoordinatesAssigned	{0} PDF પૃષ્ઠ {1} પર ઉમેર્યું.
-ReferenceUiText.SourceCoordinatesDefined	સ્કીમ {0} વ્યાખ્યાયિત કરી.
-ReferenceUiText.SourceCoordinatesLabelUnreadable	“{0}” આ સ્કીમનું લેબલ નથી.
+ReferenceUiText.SourceCoordinatesDefined	પદ્ધતિ {0} વ્યાખ્યાયિત કરી.
+ReferenceUiText.SourceCoordinatesLabelUnreadable	“{0}” આ પદ્ધતિનું લેબલ નથી.
 ReferenceUiText.SourceCoordinatesShown	{0} PDF પૃષ્ઠ {1} પર દેખાય છે.
-ReferenceUiText.SourceCoordinatesContextChanged	પુસ્તક, સ્કૅન અથવા સંદર્ભ પદ્ધતિઓ બદલાઈ; કંઈ બતાવ્યું નથી.
-ReferenceUiText.ReferenceLocatorsHelp	આ પ્રોજેક્ટની સંદર્ભ સ્કીમમાં A51, B75, 514a અથવા A51–53 જેવો પ્રમાણભૂત સંદર્ભ શોધો. લોકેટર ફક્ત ટેક્સ્ટમાંથી આવે છે: ટેક્સ્ટનો પ્રવાહ, ફૉન્ટ, ઝૂમ, વાંચન દૃશ્ય અને પ્રિન્ટ પ્રોફાઇલ તેને બદલતાં નથી, અને તે પુસ્તકનાં સ્રોત પૃષ્ઠ ચિહ્નો કે બનાવેલ પ્રિન્ટ પૃષ્ઠ ક્રમાંક નથી. પસંદ કરેલ અવતરણ તેના લોકેટર સાથે કૉપિ કરો, અથવા એક સ્કીમના સંદર્ભો બતાવતી EPUB નકલ નિકાસ કરો.
-ReferenceUiText.ReferenceLocatorScheme	સ્કીમ
-ReferenceUiText.ReferenceLocatorAllSchemes	બધી સ્કીમ
+ReferenceUiText.SourceCoordinatesContextChanged	પુસ્તક, સ્કૅન અથવા સંદર્ભ પ્રણાલીઓ બદલાઈ; કંઈ બતાવ્યું નથી.
+ReferenceUiText.ReferenceLocatorsHelp	આ પ્રોજેક્ટની સંદર્ભ પદ્ધતિઓમાં A51, B75, 514a અથવા A51–53 જેવો પ્રમાણભૂત સંદર્ભ શોધો. લોકેટર ફક્ત ટેક્સ્ટમાંથી આવે છે: ટેક્સ્ટનો પ્રવાહ, ફૉન્ટ, ઝૂમ, વાંચન દૃશ્ય અને પ્રિન્ટ પ્રોફાઇલ તેને બદલતાં નથી, અને તે પુસ્તકનાં સ્રોત પૃષ્ઠ ચિહ્નો કે બનાવેલ પ્રિન્ટ પૃષ્ઠ ક્રમાંક નથી. પસંદ કરેલ અવતરણ તેના લોકેટર સાથે કૉપિ કરો, અથવા એક પદ્ધતિના સંદર્ભો બતાવતી EPUB નકલ નિકાસ કરો.
+ReferenceUiText.ReferenceLocatorScheme	પદ્ધતિ
+ReferenceUiText.ReferenceLocatorAllSchemes	બધી પદ્ધતિઓ
 ReferenceUiText.ReferenceLocatorText	લોકેટર
 ReferenceUiText.ReferenceLocatorFind	શોધો
 ReferenceUiText.ReferenceLocatorResults	પરિણામો
@@ -3549,9 +3549,9 @@ ReferenceUiText.ReferenceLocatorStatusOption	કર્સરના સ્થા�
 ReferenceUiText.ReferenceLocatorStatusNotStored	સ્ટેટસ બારની પસંદગી સાચવાઈ નથી: આ પ્રોજેક્ટમાં BookProofના વધુ નવા વર્ઝનનું સંદર્ભ દૃશ્ય સેટિંગ છે.
 ReferenceUiText.ReferenceLocatorInlineOption	કોડ અને ડિઝાઇનમાં ટેક્સ્ટની બાજુમાં સંદર્ભ લેબલ બતાવો
 ReferenceUiText.ReferenceLocatorInlineNotStored	ટેક્સ્ટની બાજુમાં લેબલ બતાવવાની પસંદગી સાચવાઈ નથી: આ પ્રોજેક્ટમાં BookProofના વધુ નવા વર્ઝનનું સંદર્ભ દૃશ્ય સેટિંગ છે.
-ReferenceUiText.ReferenceLocatorPageList	સ્કીમને EPUBની પૃષ્ઠ સૂચિ તરીકે પણ લખો (ફક્ત એક જ સ્રોત આવૃત્તિના પૃષ્ઠાંકન માટે)
+ReferenceUiText.ReferenceLocatorPageList	પદ્ધતિને EPUBની પૃષ્ઠ સૂચિ તરીકે પણ લખો (ફક્ત એક જ સ્રોત આવૃત્તિના પૃષ્ઠાંકન માટે)
 ReferenceUiText.ReferenceLocatorExport	સંદર્ભો સાથે EPUB નિકાસ કરો…
-ReferenceUiText.ReferenceLocatorNoScheme	પસંદ કરેલ કોઈ સંદર્ભ સ્કીમ “{0}”ને લેબલ કે રેન્જ તરીકે વાંચતી નથી.
+ReferenceUiText.ReferenceLocatorNoScheme	પસંદ કરેલ કોઈ સંદર્ભ પદ્ધતિ “{0}”ને લેબલ કે રેન્જ તરીકે વાંચતી નથી.
 ReferenceUiText.ReferenceLocatorSummary	મળેલ: {0}, અસ્પષ્ટ: {1}, અપૂર્ણ: {2}, સ્થાન વિના: {3}, ખૂટતાં: {4}.
 ReferenceUiText.ReferenceLocatorFound	{0} · {1} · {3}માં “{2}” પર મળ્યું
 ReferenceUiText.ReferenceLocatorAmbiguousPlace	{0} · {1} · અસ્પષ્ટ: {2}, {4}માં “{3}” પર
@@ -3560,29 +3560,29 @@ ReferenceUiText.ReferenceLocatorUnresolved	{0} · {1} · જાણીતું �
 ReferenceUiText.ReferenceLocatorMissing	{0} · {1} · કોઈ સ્થાનાંકનું આ લેબલ નથી
 ReferenceUiText.ReferenceLocatorAtSelection	પસંદગીના સ્થાને: {0}
 ReferenceUiText.ReferenceLocatorAtNothing	કોઈ સંદર્ભ સ્થાનાંકમાં આ પસંદગી આવતી નથી.
-ReferenceUiText.ReferenceLocatorsNoSchemes	પહેલાં “સ્રોત સ્થાનાંક”માં સંદર્ભ સ્કીમ વ્યાખ્યાયિત કરો.
-ReferenceUiText.ReferenceLocatorsContextChanged	સંદર્ભ લોકેટર ખુલ્લાં હતાં ત્યારે પુસ્તક અથવા તેની સંદર્ભ પદ્ધતિઓ બદલાઈ. તેમને ફરી ખોલો.
+ReferenceUiText.ReferenceLocatorsNoSchemes	પહેલાં “સ્રોત સ્થાનાંક”માં સંદર્ભ પદ્ધતિ વ્યાખ્યાયિત કરો.
+ReferenceUiText.ReferenceLocatorsContextChanged	સંદર્ભ લોકેટર ખુલ્લાં હતાં ત્યારે પુસ્તક અથવા તેની સંદર્ભ પ્રણાલીઓ બદલાઈ. તેમને ફરી ખોલો.
 ReferenceUiText.ReferenceLocatorShown	{1}માં {0} દેખાય છે.
 ReferenceUiText.ReferenceQuotationFormat	“{0}” ({1})
 ReferenceUiText.ReferenceQuotationNoSelection	લોકેટર સાથે અવતરણ લેવા માટે સંદર્ભ લોકેટર ખોલતાં પહેલાં સંશોધિત પાઠમાં ટેક્સ્ટ પસંદ કરો.
-ReferenceUiText.ReferenceQuotationAmbiguous	{0} તેની સ્કીમમાં પુનરાવર્તિત અથવા અનિશ્ચિત છે; ટાંકતાં પહેલાં તેને તપાસો.
+ReferenceUiText.ReferenceQuotationAmbiguous	{0} તેની પદ્ધતિમાં પુનરાવર્તિત અથવા અનિશ્ચિત છે; ટાંકતાં પહેલાં તેને તપાસો.
 ReferenceUiText.ReferenceQuotationUncovered	{0}ના કોઈ સ્થાનાંકમાં આ પસંદગી આવતી નથી.
-ReferenceUiText.ReferenceQuotationNoLocator	પસંદ કરેલ કોઈ સ્કીમમાં આ પસંદગીને સમાવતો સ્થાનાંક નથી, તેથી કૉપિ કરવા માટે લોકેટર નથી.
+ReferenceUiText.ReferenceQuotationNoLocator	પસંદ કરેલ કોઈ પદ્ધતિમાં આ પસંદગીને સમાવતો સ્થાનાંક નથી, તેથી કૉપિ કરવા માટે લોકેટર નથી.
 ReferenceUiText.ReferenceQuotationCopied	{0} કૉપિ કર્યું
 ReferenceUiText.ReferenceExportDone	EPUB નકલ નિકાસ કરી. {1}નાં સંદર્ભ ચિહ્નો: {0}, તેમાંથી પૃષ્ઠ સૂચિમાં: {2}. પ્રોજેક્ટ અને તેનો સંશોધિત પાઠ યથાવત્ છે.
 ReferenceUiText.ReferenceExportCarried	પુસ્તકમાં પહેલેથી હતાં તે રાખેલ અને ફરી ન લખેલ ચિહ્નો: {0}.
 ReferenceUiText.ReferenceExportLeftOut	ટેક્સ્ટમાં સ્થાન ન હોવાથી બાકાત રાખેલ સ્થાનાંક: {0}; પૃષ્ઠનો અર્થ ન ધરાવતાં પુનરાવર્તિત અથવા અનિશ્ચિત લેબલ: {1}; પોતાના એલિમેન્ટની શરૂઆતમાં મૂકેલ ચિહ્નો: {2}.
 ReferenceUiText.ReferenceExportExistingPagination	પુસ્તકમાં પહેલેથી પૃષ્ઠ સૂચિ અથવા પૃષ્ઠ ચિહ્નો છે, જે જાળવી રાખ્યાં છે; સંદર્ભો ફક્ત વાંચી શકાય તેવાં ચિહ્નો છે.
 ReferenceUiText.ReferenceExportCanonical	{0} એક આવૃત્તિના પૃષ્ઠાંકનને બદલે આખી કૃતિ માટે પ્રમાણભૂત છે, તેથી પૃષ્ઠ સૂચિ લખી નથી.
-ReferenceUiText.ReferenceExportNoNavigation	પુસ્તકમાં નૅવિગેશન દસ્તાવેજ નથી, તેથી પૃષ્ઠ સૂચિ લખી નથી.
-ReferenceUiText.EditionComparisonHelp	1094a1 અથવા A19 જેવા પ્રમાણભૂત સંદર્ભની સંશોધિત પાઠ, મૂળ પાઠ અને સ્કૅનમાં સરખામણી કરો. એક જ સ્કીમનાં સમાન લેબલ સીધાં મેળ ખાય છે; બીજી સ્કીમ સુધી ફક્ત તમે પુષ્ટિ કરેલ અનુરૂપતા દ્વારા જ પહોંચાય છે, સમાન ટેક્સ્ટ દ્વારા ક્યારેય નહીં. ખૂટતા, પુનરાવર્તિત, અનિશ્ચિત, એક-થી-અનેક અને ટકરાતા મેળ સૂચિમાં બતાવાય છે, અનુમાન કરાતું નથી. મેળ બતાવવાથી ફક્ત તેના સ્રોતની પૅનલ ખસે છે.
+ReferenceUiText.ReferenceExportNoNavigation	પુસ્તકમાં નેવિગેશન દસ્તાવેજ નથી, તેથી પૃષ્ઠ સૂચિ લખી નથી.
+ReferenceUiText.EditionComparisonHelp	1094a1 અથવા A19 જેવા પ્રમાણભૂત સંદર્ભની સંશોધિત પાઠ, મૂળ પાઠ અને સ્કૅનમાં સરખામણી કરો. એક જ પદ્ધતિનાં સમાન લેબલ સીધાં મેળ ખાય છે; બીજી પદ્ધતિ સુધી ફક્ત તમે પુષ્ટિ કરેલ અનુરૂપતા દ્વારા જ પહોંચાય છે, સમાન ટેક્સ્ટ દ્વારા ક્યારેય નહીં. ખૂટતા, પુનરાવર્તિત, અનિશ્ચિત, એક-થી-અનેક અને ટકરાતા મેળ સૂચિમાં બતાવાય છે, અનુમાન કરાતું નથી. મેળ બતાવવાથી ફક્ત તેના સ્રોતની પૅનલ ખસે છે.
 ReferenceUiText.EditionComparisonSources	સરખામણી કરવાના સ્રોતો
 ReferenceUiText.EditionComparisonScan	સ્કૅન
-ReferenceUiText.EditionComparisonCompare	સરખામણી કરો
+ReferenceUiText.EditionComparisonCompare	સરખાવો
 ReferenceUiText.EditionComparisonNoSources	સરખામણી માટે ઓછામાં ઓછો એક સ્રોત પસંદ કરો.
 ReferenceUiText.EditionComparisonSummary	ચોક્કસ: {0}, અસ્પષ્ટ: {1}, અપૂર્ણ: {2}, સ્થાન વિના: {3}, ખૂટતાં: {4}, ટકરાતાં: {5}.
 ReferenceUiText.EditionComparisonOneToMany	એક લોકેટરને અનુરૂપ અનેક લોકેટર અહીં છે: {0}; સ્થાન પસંદ કરો.
-ReferenceUiText.EditionComparisonUnreadable	“{0}” પસંદ કરેલ સ્કીમનું લોકેટર નથી.
+ReferenceUiText.EditionComparisonUnreadable	“{0}” પસંદ કરેલ પદ્ધતિનું લોકેટર નથી.
 ReferenceUiText.EditionComparisonConfirmedStatus	નોંધ્યું: {0} {1}ને અનુરૂપ છે. “પૂર્વવત્ કરો” તેને દૂર કરે છે.
 ReferenceUiText.EditionComparisonRemovedStatus	અનુરૂપતા {0} = {1} દૂર કરી. “પૂર્વવત્ કરો” તેને પુનઃસ્થાપિત કરે છે.
 ReferenceUiText.EditionComparisonLocator	{0} ({1})
@@ -3735,9 +3735,9 @@ ReviewText.ChangeAdded	ઉમેરેલ
 ReviewText.ChangeAspectFootnote	ફૂટનોટ
 ReviewText.ChangeAspectMissingWords	સંભવિત ખૂટતા શબ્દો
 ReviewText.ChangeAspectPageBreak	મુદ્રિત પૃષ્ઠ વિરામ
-ReviewText.ChangeAspectParagraph	ફકરાની રચના
+ReviewText.ChangeAspectParagraph	ફકરાનું માળખું
 ReviewText.ChangeAspectPunctuation	વિરામચિહ્નો
-ReviewText.ChangeAspectSemantic	સિમેન્ટિક રચના
+ReviewText.ChangeAspectSemantic	સિમેન્ટિક માળખું
 ReviewText.ChangeAspectStyle	શૈલી
 ReviewText.ChangeAspectText	ટેક્સ્ટ
 ReviewText.ChangeChanged	બદલાયેલ
@@ -3761,9 +3761,9 @@ ReviewText.ChangeEvidenceParagraphMerged	ફકરા મર્જ થયા છ
 ReviewText.ChangeEvidenceParagraphSplit	ફકરો વિભાજિત થયો છે: મેળ ખાતી ટેક્સ્ટ મૂળ પાઠના એક ફકરાની અંદર સંશોધિત પાઠનો ફકરા વિરામ ઓળંગે છે. ફક્ત સંસાધનની સીમા ગણાતી નથી.
 ReviewText.ChangeEvidencePunctuation	આ ટેક્સ્ટ ખંડમાં ફક્ત વિરામચિહ્નો જુદાં છે. તેનાથી કયું વર્ઝન સાચું છે તે નક્કી થતું નથી.
 ReviewText.ChangeEvidenceSemantic	નોંધો કે મેટાડેટાના ઑડિટમાં તફાવત મળ્યો છે. ઑટોમૅટિક મેળ અને તેના મહત્ત્વની સમીક્ષા જરૂરી છે.
-ReviewText.ChangeEvidenceStyleDeclarations	મેળ ખાતી ટેક્સ્ટમાં ક્લાસ કે ઇનલાઇન શૈલીનાં સ્રોત ડિક્લેરેશન જુદાં છે. તેમની ગણતરી કરેલી દૃશ્ય અસર સમાન હોઈ શકે.
+ReviewText.ChangeEvidenceStyleDeclarations	મેળ ખાતી ટેક્સ્ટમાં ક્લાસ કે ઇનલાઇન શૈલીની સ્રોત ઘોષણાઓ જુદી છે. તેમની ગણતરી કરેલી દૃશ્ય અસર સમાન હોઈ શકે.
 ReviewText.ChangeEvidenceStylesheet	CSS સ્રોતની ટેક્સ્ટ જુદી છે. તેની ગણતરી કરેલી દૃશ્ય અસર સમાન હોઈ શકે.
-ReviewText.ChangeEvidenceText	ટેક્સ્ટ જુદી છે. તેના કારણ અને ખરાપણાની સમીક્ષા જરૂરી છે.
+ReviewText.ChangeEvidenceText	ટેક્સ્ટ જુદી છે. તેનું કારણ અને તે સાચી છે કે નહીં તેની સમીક્ષા જરૂરી છે.
 ReviewText.ChangeEvidenceWords	શબ્દો ફક્ત એક પક્ષમાં છે. ખૂટતા શબ્દો એ ઑટોમૅટિક સૂચન છે; ઇરાદાપૂર્વકનો ઉમેરો કે કાઢી નાખવું પણ શક્ય છે.
 ReviewText.ChangeFileCaption	{0} · {1}
 ReviewText.ChangeGroupMany	{0} · ફેરફાર: {1}
@@ -3787,7 +3787,7 @@ ReviewText.ChangeTypeFilter	ફેરફારનો પ્રકાર
 ReviewText.ChangeTypeObserved	જોવા મળેલો તફાવત
 ReviewText.ChangeTypeSuggestion	સૂચન — સમીક્ષા જરૂરી
 ReviewText.ChangeTypes	ફેરફારના પ્રકાર અને પુરાવા
-ReviewText.ChangeTypesHelp	લાગુ કરેલ પાઠના પુરાવાની ફક્ત વાંચવા માટેની ઝાંખી. સંભવિત ખૂટતા શબ્દોની સમીક્ષા જરૂરી છે. ઇનલાઇન ફૉર્મેટિંગ અને CSS સ્રોતના ફેરફારોથી દૃશ્ય ભૂલ સાબિત થતી નથી. ફકરાના પુરાવા ફાઇલની સીમાઓ અવગણે છે. ટેક્સ્ટ અને રચના પસંદ કરેલ સરખામણી વ્યાપ પ્રમાણે છે; પૃષ્ઠ, નોંધ અને મેટાડેટાનાં તારણો પણ સામેલ છે. બાકી ડ્રાફ્ટ સામેલ નથી.
+ReviewText.ChangeTypesHelp	લાગુ કરેલ પાઠના પુરાવાની ફક્ત વાંચવા માટેની ઝાંખી. સંભવિત ખૂટતા શબ્દોની સમીક્ષા જરૂરી છે. ઇનલાઇન ફૉર્મેટિંગ અને CSS સ્રોતના ફેરફારોથી દૃશ્ય ભૂલ સાબિત થતી નથી. ફકરાના પુરાવા ફાઇલની સીમાઓ અવગણે છે. ટેક્સ્ટ અને માળખું પસંદ કરેલ સરખામણી વ્યાપ પ્રમાણે છે; પૃષ્ઠ, નોંધ અને મેટાડેટાનાં તારણો પણ સામેલ છે. બાકી ડ્રાફ્ટ સામેલ નથી.
 ReviewText.ChangeTypesSummary	અવલોકનો: {0} · ટેક્સ્ટનો વ્યાપ: {1}
 ReviewText.ChangeUnknownResource	અજ્ઞાત સંસાધન
 ReviewText.ComparisonCurrentHelp	સરખામણી વર્તમાન લાગુ કરેલ સ્રોતોની છે.
@@ -3861,7 +3861,7 @@ ReviewText.DiffGranularityCharacters	અક્ષરો
 ReviewText.DiffGranularityWords	શબ્દો
 ReviewText.Excluded	બાકાત
 ReviewText.FootnotesAndEndnotes	ફૂટનોટ/એન્ડનોટ
-ReviewText.GroupChangesByFile	ફેરફારોનું ફાઇલ પ્રમાણે જૂથ બનાવો
+ReviewText.GroupChangesByFile	ફાઇલ પ્રમાણે ફેરફારોનાં જૂથ બનાવો
 ReviewText.IgnoreSoftHyphens	સૉફ્ટ હાઇફન અવગણો
 ReviewText.IgnoreSoftHyphensHelp	ટેક્સ્ટ સરખાવતી વખતે U+00AD વૈકલ્પિક હાઇફન અવગણો. સામાન્ય હાઇફન ગણતરીમાં લેવાય છે. સ્રોતના સૉફ્ટ હાઇફન જળવાય છે.
 ReviewText.IgnoreWhitespace	ખાલી જગ્યા અવગણો
@@ -3879,7 +3879,7 @@ ReviewText.CorrectionApplied	સુધારો સંશોધિત પાઠ�
 ReviewText.CorrectionUnchanged	સુધારો સંશોધિત પાઠ જેવો જ છે; પુસ્તક બદલાયું નથી.
 ReviewText.OriginalTextRestored	મૂળ પાઠના ખંડની ટેક્સ્ટ સંશોધિત પાઠમાં પુનઃસ્થાપિત કરી.
 ReviewText.ProcessingReviewAction	પસંદ કરેલ સમીક્ષા ક્રિયા ચાલી રહી છે…
-ReviewText.ReviewBatchAccepted	નોંધાયેલા સંશોધિત પાઠના નિર્ણય: {0}; પહેલેથી સમીક્ષા કરેલ: {1}. એક જ વાર “પૂર્વવત્ કરો” વાપરવાથી બૅચના બધા નિર્ણય પાછા ફરે છે.
+ReviewText.ReviewBatchAccepted	સંશોધિત પાઠના નોંધાયેલા નિર્ણય: {0}; પહેલેથી સમીક્ષા કરેલ: {1}. એક જ વાર “પૂર્વવત્ કરો” વાપરવાથી બૅચના બધા નિર્ણય પાછા ફરે છે.
 ReviewText.ReviewBatchAlreadyReviewed	પૂર્વાવલોકન કરેલા ખંડોની સમીક્ષા પહેલેથી થઈ છે. “પૂર્વવત્ કરો”નું નવું પગલું ઉમેરાયું નથી.
 ReviewText.ReviewBatchFilters	સમીક્ષા ફિલ્ટર: {0}; શોધ: {1}; ટેક્સ્ટનો વ્યાપ: {2}.
 ReviewText.ReviewBatchNoSearch	કોઈ નહીં
@@ -3912,7 +3912,7 @@ ReviewText.Sync	સિંક
 ReviewText.SyncGroupHelp	{0} · {1}. {2}
 ReviewText.SyncIndependenceHelp	“હમણાં સિંક કરો” સક્રિય ફલક પ્રમાણે ગોઠવે છે. બાકાત ફલકો સ્વતંત્ર રહે છે.
 ReviewText.SyncLocked	લૉક કરેલ
-ReviewText.SyncManual	મૅન્યુઅલ
+ReviewText.SyncManual	મેન્યુઅલ
 ReviewText.SyncNow	હમણાં સિંક કરો
 ReviewText.SyncNowHelp	પસંદ કરેલ સ્રોતોને સક્રિય ફલક પ્રમાણે ગોઠવો.
 ReviewText.SynchronizationOptions	સિંક્રનાઇઝેશનના વિકલ્પો
@@ -3944,7 +3944,7 @@ ReviewText.NoChangesMatchTheCurrentFilters	વર્તમાન ફિલ્ટ
 ReviewText.OpenAnOriginalAndRevisionToCompareContent	કન્ટેન્ટ સરખાવવા માટે મૂળ પાઠ અને સંશોધિત પાઠ ખોલો.
 ReviewText.RestoreOriginalTextForSelectedChange	પસંદ કરેલ ફેરફાર માટે મૂળ ટેક્સ્ટ પુનઃસ્થાપિત કરો
 ReviewText.SelectAVisibleChangeFirst	પહેલાં દેખાતો ફેરફાર પસંદ કરો.
-ReviewText.ToggleChangesGroupingByFile	ફેરફારોનું ફાઇલ પ્રમાણે જૂથ ચાલુ/બંધ કરો
+ReviewText.ToggleChangesGroupingByFile	ફાઇલ પ્રમાણે ફેરફારોનાં જૂથ ચાલુ/બંધ કરો
 ReviewText.ToggleIgnoringSoftHyphensInComparison	સરખામણીમાં સૉફ્ટ હાઇફન અવગણવાનું ચાલુ/બંધ કરો
 ReviewText.ToggleIgnoringWhitespaceInComparison	સરખામણીમાં ખાલી જગ્યા અવગણવાનું ચાલુ/બંધ કરો
 ReviewText.ToggleIncludingHiddenTextInComparison	સરખામણીમાં છુપાયેલી ટેક્સ્ટ સમાવવાનું ચાલુ/બંધ કરો
@@ -3988,7 +3988,7 @@ RibbonContractsErrors.WorkspaceNameIsInvalid	કાર્યસ્થાન, ર
 RibbonText.ApplyDrafts	ડ્રાફ્ટ લાગુ કરો
 RibbonText.CleanHTML	HTML સાફ કરો
 RibbonText.Continuous	સળંગ
-RibbonText.DarkDocumentPaper	ઘેરો દસ્તાવેજ કાગળ
+RibbonText.DarkDocumentPaper	દસ્તાવેજનો ઘેરો કાગળ
 RibbonText.DiscardDraft	ડ્રાફ્ટ છોડી દો
 RibbonText.EntireEpub	આખું EPUB
 RibbonText.Footnote	ફૂટનોટ
@@ -3998,12 +3998,12 @@ RibbonText.Link	લિંક
 RibbonText.Presentation	પ્રસ્તુતિ
 RibbonText.Proofing	પ્રૂફિંગ
 RibbonText.ResizeSourceColumns	સ્રોત કૉલમનું કદ બદલો…
-RibbonText.Ruler	રૂલર
+RibbonText.Ruler	માપપટ્ટી
 RibbonText.Size	કદ
-RibbonText.Structure	રચના
+RibbonText.Structure	માળખું
 RibbonText.Table	કોષ્ટક
 RibbonText.ValidationProfileCommand	પ્રોફાઇલ
-RibbonText.RibbonTocEntry	અનુક્રમ એન્ટ્રી
+RibbonText.RibbonTocEntry	અનુક્રમણિકા એન્ટ્રી
 RibbonText.RibbonReferences	સંદર્ભો
 RibbonText.RibbonHyperlink	હાઇપરલિંક
 RibbonText.RibbonEditCss	CSS સંપાદિત કરો
@@ -4011,7 +4011,7 @@ RibbonText.RibbonWholeBook	આખું પુસ્તક
 RibbonText.RibbonSourceScope	સ્રોતનો વ્યાપ
 RibbonText.RibbonApplySelected	પસંદ કરેલ લાગુ કરો
 RibbonText.RibbonApplyAll	બધા લાગુ કરો
-RibbonText.RibbonEditToc	અનુક્રમ સંપાદિત કરો
+RibbonText.RibbonEditToc	અનુક્રમણિકા સંપાદિત કરો
 RibbonText.RibbonSpineOrder	સ્પાઇન ક્રમ
 RibbonText.RibbonBookLanguage	પુસ્તકની ભાષા
 RibbonText.RibbonCover	કવર
@@ -4087,7 +4087,7 @@ RibbonText.RibbonDisconnectZoteroWeb	Zotero વેબ API ડિસ્કને�
 RibbonText.RibbonStartComparison	સરખામણી શરૂ કરો
 RibbonText.WorkspaceLayouts	કાર્યસ્થાનનાં લેઆઉટ
 RibbonText.CurrentLayoutFormat	{0} · વર્તમાન
-RibbonText.RibbonThreeWayComparison	ત્રિપક્ષી સરખામણી
+RibbonText.RibbonThreeWayComparison	ત્રિમાર્ગી સરખામણી
 RibbonText.Workspaces	કાર્યસ્થાનો
 RibbonText.CurrentWorkspaceFormat	{0} · વર્તમાન
 RibbonText.WorkspacePickerHelp	કાર્યસ્થાન: {0}. લેઆઉટ: {1}.
@@ -4163,7 +4163,7 @@ RichContentText.RibbonSplitCell	સેલ વિભાજિત કરો
 RichContentText.RibbonTableFromClipboard	ક્લિપબોર્ડમાંથી કોષ્ટક
 RichContentText.TableCaption	કૅપ્શન
 RichContentText.TableColumns	કૉલમ
-RichContentText.TableEditingHelp	પંક્તિ, કૉલમ, હેડર અને કૅપ્શન સહિયારા ડ્રાફ્ટનો “પૂર્વવત્ કરો” ઇતિહાસ વાપરે છે. સેલ બાકી રહે ત્યાં મર્જ કરેલ સેલનું કન્ટેન્ટ, પંક્તિ જૂથો અને હેડરનાં જોડાણ જળવાય છે. પંક્તિ કે કૉલમ કાઢી નાખવાથી તેના સહિયારા ન હોય તેવા સેલ દૂર થાય છે. અસમર્થિત રચનાઓ કોડમાં ઉપલબ્ધ રહે છે.
+RichContentText.TableEditingHelp	પંક્તિ, કૉલમ, હેડર અને કૅપ્શન સહિયારા ડ્રાફ્ટનો “પૂર્વવત્ કરો” ઇતિહાસ વાપરે છે. સેલ બાકી રહે ત્યાં મર્જ કરેલ સેલનું કન્ટેન્ટ, પંક્તિ જૂથો અને હેડરનાં જોડાણ જળવાય છે. પંક્તિ કે કૉલમ કાઢી નાખવાથી તેના સહિયારા ન હોય તેવા સેલ દૂર થાય છે. અસમર્થિત માળખાં કોડમાં ઉપલબ્ધ રહે છે.
 RichContentText.TableFirstRowHeaders	પ્રથમ પંક્તિને કૉલમ હેડર તરીકે વાપરો
 RichContentText.TableInsertionHelp	કર્સર ફકરા કે મથાળામાં મૂકો. નવું સિમેન્ટિક XHTML કોષ્ટક તેના પછી દાખલ થાય છે.
 RichContentText.TableOperation	કોષ્ટકની ક્રિયા
@@ -4179,7 +4179,7 @@ RichContentText.LinkReferencePlaceholder	#existing-id, chapter.xhtml#existing-id
 RichContentText.ProfileDisallowsLinksHelp	સક્રિય માન્યતા પ્રોફાઇલ નવી કે બદલાયેલી લિંકની મંજૂરી આપતી નથી. તમે હાલની લિંક તેની ટેક્સ્ટ અને લેખકનાં ઍટ્રિબ્યૂટ જાળવીને દૂર કરી શકો છો.
 RichContentText.RemoveLink	લિંક દૂર કરો
 RichContentText.EndnoteInserted	એન્ડનોટ દાખલ કરી; તેની ટેક્સ્ટ {0}માં છે.
-RichContentText.FootnoteEditContextChanged	સંપાદક ખુલ્લો હતો ત્યારે ફૂટનોટનો સંદર્ભ બદલાયો. તમારા વધુ નવા ફેરફારો જળવાયા છે.
+RichContentText.FootnoteEditContextChanged	સંપાદક ખુલ્લો હતો ત્યારે ફૂટનોટની આસપાસની ટેક્સ્ટ બદલાઈ. તમારા વધુ નવા ફેરફારો જળવાયા છે.
 RichContentText.FootnoteUpdated	ફૂટનોટનો સંદર્ભ, ટેક્સ્ટ અને બૅકલિંક અપડેટ કર્યાં.
 RichContentText.IndexEntryAdded	{1}માંની શબ્દસૂચિમાં “{0}” ઉમેર્યું.
 RichContentText.IndexGenerated	શબ્દસૂચિ ફરી જનરેટ કરી: {1}માં એન્ટ્રી: {0}.
@@ -4226,7 +4226,7 @@ RichContentText.TableCreationRangeInvalid	પંક્તિ, કૉલમ અ�
 RichContentText.TableMergeHeadersConflict	પસંદ કરેલ સેલના હેડરનો પ્રકાર, વ્યાપ કે સંદર્ભો જુદા છે; કોષ્ટક બદલાયું નથી.
 RichContentText.TableMergeNotRectangular	મર્જ કરવા માટે એક પંક્તિ જૂથની અંદર આખા સેલનો લંબચોરસ જોઈએ; કોષ્ટક બદલાયું નથી.
 RichContentText.TableMustRetainRowAndColumn	કોષ્ટકમાં ઓછામાં ઓછી એક પંક્તિ અને એક કૉલમ રહેવી જોઈએ.
-RichContentText.TableStructureNotEditable	આ કોષ્ટકમાં પંક્તિ, કૉલમ કે ફેલાયેલા સેલની રચના અસમર્થિત અથવા અધૂરી છે. કોષ્ટકના આદેશો વાપરતાં પહેલાં તેને કોડમાં સંપાદિત કરો.
+RichContentText.TableStructureNotEditable	આ કોષ્ટકમાં પંક્તિ, કૉલમ કે ફેલાયેલા સેલનું માળખું અસમર્થિત અથવા અધૂરું છે. કોષ્ટકના આદેશો વાપરતાં પહેલાં તેને કોડમાં સંપાદિત કરો.
 RichContentText.TheBookHasNoCaptionedFigures	પુસ્તકમાં કૅપ્શનવાળી કોઈ આકૃતિ નથી.
 RichContentText.UpdateSourceImage	સ્રોત છબી અપડેટ કરો
 RichContentText.UpdateSourceLink	સ્રોત લિંક અપડેટ કરો
@@ -4235,7 +4235,7 @@ RichContentText.LinkUpdatedDraft	સક્રિય ડ્રાફ્ટમા�
 RichContentText.ImageEditContextChanged	સ્રોત, પસંદગી, સંસાધનો કે માન્યતા પ્રોફાઇલ બદલાયેલ છે. વર્તમાન કન્ટેન્ટ માટે છબી સંપાદક ફરી ખોલો.
 RichContentText.ImageImportedWithManifest	છબી અને મેનિફેસ્ટ એક જ ટ્રાન્ઝેક્શનમાં અપડેટ કર્યાં. “પૂર્વવત્ કરો” સ્રોતનો અગાઉનો ચેકપૉઇન્ટ પાછો લાવે છે.
 RichContentText.ImageUpdatedDraft	સક્રિય ડ્રાફ્ટમાં છબીનાં ઍટ્રિબ્યૂટ અપડેટ કર્યાં. “પૂર્વવત્ કરો” પાછલું માર્કઅપ પાછું લાવે છે.
-RichContentText.TableUpdatedDraft	સક્રિય ડ્રાફ્ટમાં કોષ્ટક અપડેટ કર્યું. “પૂર્વવત્ કરો” તેનું પાછલું કન્ટેન્ટ અને રચના પાછાં લાવે છે.
+RichContentText.TableUpdatedDraft	સક્રિય ડ્રાફ્ટમાં કોષ્ટક અપડેટ કર્યું. “પૂર્વવત્ કરો” તેનું પાછલું કન્ટેન્ટ અને માળખું પાછાં લાવે છે.
 RichContentText.TableEditContextChanged	સ્રોત, પસંદગી કે માન્યતા પ્રોફાઇલ બદલાયેલ છે. વર્તમાન કન્ટેન્ટ માટે કોષ્ટક સંપાદક ફરી ખોલો.
 RichContentText.ImageAlignmentApplied	છબીની ગોઠવણી લાગુ કરી.
 RichContentText.CrossReferenceInserted	ડ્રાફ્ટમાં {0} માટે આંતરસંદર્ભ ઉમેર્યો.
@@ -4245,7 +4245,7 @@ RichContentText.FigureListPreview	વાંચનક્રમમાં સૂચ
 RichContentText.FigureListPreviewUnlinked	વાંચનક્રમમાં સૂચિમાં આવનારી કૅપ્શનવાળી આકૃતિ: {0}. અનન્ય ઓળખકર્તા ન હોવાથી લિંક વિના આવનારી: {1}.
 RichContentText.FigureListPreviewLine	{0}. {1}  ({2})
 RichContentText.FigureListGenerated	આકૃતિઓની સૂચિ જનરેટ કરી. આકૃતિ: {0}.
-RichContentText.PageMarkerEditContextChanged	સંપાદક ખુલ્લો હતો ત્યારે પૃષ્ઠ ચિહ્નનો સંદર્ભ બદલાયો. તમારા વધુ નવા ફેરફારો જળવાયા છે.
+RichContentText.PageMarkerEditContextChanged	સંપાદક ખુલ્લો હતો ત્યારે પૃષ્ઠ ચિહ્નની આસપાસની ટેક્સ્ટ બદલાઈ. તમારા વધુ નવા ફેરફારો જળવાયા છે.
 RichContentText.PageMarkerUpdated	પૃષ્ઠ ચિહ્ન અપડેટ કર્યું; ટેક્સ્ટ અને શબ્દો વચ્ચેનું અંતર જળવાયાં છે.
 RichContentText.AnchorTargetChanged	ઍન્કરને નામ અપાતું હતું ત્યારે સ્રોત કે કર્સર બદલાયું; કંઈ દાખલ કર્યું નથી.
 RichContentText.AnchorInserted	ડ્રાફ્ટમાં ઍન્કર {0} દાખલ કર્યું; હવે લિંક તેને લક્ષ્ય બનાવી શકે છે.
@@ -4253,7 +4253,7 @@ RichContentText.FootnoteRemoved	ફૂટનોટનો સંદર્ભ દ�
 RichContentText.FootnotesRenumbered	ફૂટનોટને ફરી ક્રમાંક આપ્યા. દસ્તાવેજ: {0}.
 RichContentText.RibbonRemoveFootnote	ફૂટનોટ દૂર કરો
 RichContentText.DeleteSelectedTableConfirmation	પસંદ કરેલ કોષ્ટક તેની પંક્તિઓ અને કૅપ્શન સહિત કાઢી નાખવું?
-RichContentText.ListStructureUpdatedDraft	સહિયારા ડ્રાફ્ટમાં સૂચિની રચના અપડેટ કરી. “પૂર્વવત્ કરો” ઉપલબ્ધ છે; કાયમી કરવા માટે લાગુ કરો.
+RichContentText.ListStructureUpdatedDraft	સહિયારા ડ્રાફ્ટમાં સૂચિનું માળખું અપડેટ કર્યું. “પૂર્વવત્ કરો” ઉપલબ્ધ છે; કાયમી કરવા માટે લાગુ કરો.
 RichContentText.PageFromPdfRequiresScan	ચિહ્ન માટે PDF પૃષ્ઠ વાપરતાં પહેલાં સ્કૅન કરેલ PDF ખોલો અને તેનાં પૃષ્ઠ કૅલિબ્રેટ કરો.
 RichContentText.PdfPageHasNoPrintedLabel	PDF પૃષ્ઠ {0}નું કોઈ કૅલિબ્રેટ કરેલ મુદ્રિત લેબલ નથી; તેમાંથી ચિહ્ન દાખલ કરતાં પહેલાં તેને કૅલિબ્રેટ કરો.
 RichContentText.PdfPageLabelAmbiguous	PDF પૃષ્ઠ {0} સાથે અનેક મુદ્રિત લેબલ જોડાયેલાં છે; તેને બદલે ચિહ્ન સંપાદકમાં લેબલ પસંદ કરો.
@@ -4281,25 +4281,25 @@ ShellText.DockBottom	નીચે ડૉક કરો
 ShellText.DockLeft	ડાબે ડૉક કરો
 ShellText.DockRight	જમણે ડૉક કરો
 ShellText.DockedToolsRequireControlContent	ડૉક કરેલાં ટૂલ માટે નિયંત્રણ કન્ટેન્ટ જરૂરી છે.
-ShellText.DragToMoveThisTabDragOutsideTheWorkspace	આ ટૅબ ખસેડવા માટે ખેંચો; અલગ વિન્ડોમાં રાખવા માટે કાર્યસ્થાનની બહાર ખેંચો.
-ShellText.FloatInSeparateWindow	અલગ વિન્ડોમાં રાખો
+ShellText.DragToMoveThisTabDragOutsideTheWorkspace	આ ટૅબ ખસેડવા માટે ખેંચો; અનડૉક કરવા માટે કાર્યસ્થાનની બહાર ખેંચો.
+ShellText.FloatInSeparateWindow	અલગ વિન્ડોમાં અનડૉક કરો
 ShellText.HidePanel	પૅનલ છુપાવો
 ShellText.HidePanelReopenFromView	પૅનલ છુપાવો (“દૃશ્ય”માંથી ફરી ખોલો)
 ShellText.InspectorDom	DOM
-ShellText.InvalidStatusRegistration	અમાન્ય કે ડુપ્લિકેટ સ્થિતિ આઇટમ {0}.
+ShellText.InvalidStatusRegistration	અમાન્ય કે ડુપ્લિકેટ સ્ટેટસ આઇટમ {0}.
 ShellText.LocalProcessing	સ્થાનિક પ્રક્રિયા
 ShellText.MoveFloatOrHidePanel	પૅનલ ખસેડો, અનડૉક કરો કે છુપાવો
 ShellText.NoSelectedChange	કોઈ ફેરફાર પસંદ કરેલ નથી.
 ShellText.Options	વિકલ્પો ▾
 ShellText.PanelOptionsFor	{0} માટે પૅનલ વિકલ્પો
-ShellText.ParagraphFormattingValuesHelp	વાચકના ફૉન્ટ અને ઝૂમના ફેરફાર પહેલાંનું, પસંદગી માટે ગણતરી કરેલ લેખકનું CSS. “મિશ્ર” એટલે પસંદ કરેલ ફકરાઓનાં મૂલ્યો જુદાં છે.
+ShellText.ParagraphFormattingValuesHelp	વાચકના ફૉન્ટ અને ઝૂમના ઓવરરાઇડ પહેલાંનું, પસંદગી માટે ગણતરી કરેલ લેખકનું CSS. “મિશ્ર” એટલે પસંદ કરેલ ફકરાઓનાં મૂલ્યો જુદાં છે.
 ShellText.PinPanel	પૅનલ પિન કરો
 ShellText.PrintSettingsTab	પ્રિન્ટ
 ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook	વાંચન, સંપાદન, સરખામણી, માન્યતા ચકાસણી અને PDF રેન્ડરિંગ પુસ્તકના કન્ટેન્ટ પર સ્થાનિક રીતે પ્રક્રિયા કરે છે.
 ShellText.ResetZoom	ઝૂમ રીસેટ કરો
 ShellText.Saved	✓ સાચવેલ
 ShellText.SelectAParagraph	ફકરો પસંદ કરો
-ShellText.SelectAParagraphToInspectItsStructure	ફકરાની રચના તપાસવા માટે તેને પસંદ કરો.
+ShellText.SelectAParagraphToInspectItsStructure	ફકરાનું માળખું તપાસવા માટે તેને પસંદ કરો.
 ShellText.SelectAParagraphToInspectOrStyleIt	ફકરો તપાસવા કે તેને શૈલી આપવા માટે તેને પસંદ કરો.
 ShellText.Semantics	સિમેન્ટિક્સ
 ShellText.StaticPreviewStatus	ડિઝાઇન પૂર્વાવલોકન · પુસ્તકની કોઈ ક્રિયા નહીં · સ્થાનિક પ્રક્રિયા
@@ -4320,22 +4320,22 @@ ShellText.DecideLater	પછી નક્કી કરો
 ShellText.DiscardRecoveryVersions	બધાં વર્ઝન છોડી દો
 ShellText.DraftAndProjectStateHelp	ડ્રાફ્ટનું ચિહ્ન એટલે સ્રોતના ફેરફાર હજી લાગુ થયા નથી. “લાગુ કરો” CSS અને નિષ્ક્રિય ટૅબ સહિત સંશોધિત પાઠના બધા બાકી ડ્રાફ્ટ માન્યતા ચકાસણી પછી લાગુ કરે છે. “સાચવો” પ્રોજેક્ટ લખે છે; “નિકાસ કરો” સંશોધિત પાઠની નકલ લખે છે. ડ્રાફ્ટ લાગુ કરવાથી પ્રોજેક્ટ સચવાતો નથી.
 ShellText.DraftHistory	સંશોધિત પાઠના ખુલ્લા સ્રોતો
-ShellText.DraftWithSyntaxErrors	સિન્ટેક્સ ભૂલો છે
-ShellText.DraftWithoutSyntaxErrors	સિન્ટેક્સ ભૂલ નથી
+ShellText.DraftWithSyntaxErrors	સિન્ટૅક્સ ભૂલો છે
+ShellText.DraftWithoutSyntaxErrors	સિન્ટૅક્સ ભૂલ નથી
 ShellText.DuplicateStyle	ડુપ્લિકેટ બનાવો
 ShellText.History	ઇતિહાસ
 ShellText.HistoryCleanSource	બાકી ડ્રાફ્ટ નથી
 ShellText.HistoryDraftRow	{0} · {1} · પૂર્વવત્ કરો: {2} · ફરી કરો: {3}
 ShellText.HistoryDraftTarget	સક્રિય સ્રોત ડ્રાફ્ટ: {0}
 ShellText.HistoryEmpty	ઇતિહાસનું કોઈ પગલું ઉપલબ્ધ નથી.
-ShellText.HistoryInvalidDraft	સિન્ટેક્સ ભૂલોવાળો ડ્રાફ્ટ
+ShellText.HistoryInvalidDraft	સિન્ટૅક્સ ભૂલોવાળો ડ્રાફ્ટ
 ShellText.HistoryPendingDrafts	વણઉકેલ્યા ડ્રાફ્ટને કારણે લાગુ કરેલ ફેરફારોનો ઇતિહાસ અવરોધાયો છે.
-ShellText.HistoryPolicyHelp	કોડ અને ડિઝાઇન સક્રિય સ્રોતનો ડ્રાફ્ટ ઇતિહાસ સાથે વાપરે છે. સંશોધિત પાઠનાં લાગુ કરેલ ટ્રાન્ઝેક્શન સુધારા, બદલી અને રચનાના ફેરફારો માટે મર્યાદિત કદનો એક સહિયારો “પૂર્વવત્ કરો”/“ફરી કરો” ઇતિહાસ વાપરે છે. લાગુ કરેલ ઇતિહાસમાં આગળ-પાછળ જતાં પહેલાં બધા બાકી ડ્રાફ્ટ ઉકેલો.
+ShellText.HistoryPolicyHelp	કોડ અને ડિઝાઇન સક્રિય સ્રોતનો ડ્રાફ્ટ ઇતિહાસ સાથે વાપરે છે. સંશોધિત પાઠનાં લાગુ કરેલ ટ્રાન્ઝેક્શન સુધારા, બદલી અને માળખાના ફેરફારો માટે મર્યાદિત કદનો એક સહિયારો “પૂર્વવત્ કરો”/“ફરી કરો” ઇતિહાસ વાપરે છે. લાગુ કરેલ ઇતિહાસમાં આગળ-પાછળ જતાં પહેલાં બધા બાકી ડ્રાફ્ટ ઉકેલો.
 ShellText.HistoryRevisionTarget	સંશોધિત પાઠનું લાગુ કરેલ ટ્રાન્ઝેક્શન
 ShellText.HistoryStepAvailable	ઉપલબ્ધ
 ShellText.HistoryStepUnavailable	અનુપલબ્ધ
-ShellText.HistoryTransactionSummary	સંશોધિત પાઠનાં ટ્રાન્ઝેક્શન: પૂર્વવત્ {0}, ફરી {1} · જાળવેલ: {2:0.0} MiB · દૂર કરેલ જૂના ચેકપૉઇન્ટ: {3}.
-ShellText.HistoryValidDraft	સિન્ટેક્સ ભૂલ વિનાનો ડ્રાફ્ટ
+ShellText.HistoryTransactionSummary	સંશોધિત પાઠનાં ટ્રાન્ઝેક્શન: પૂર્વવત્ કરો {0}, ફરી કરો {1} · જાળવેલ: {2:0.0} MiB · દૂર કરેલ જૂના ચેકપૉઇન્ટ: {3}.
+ShellText.HistoryValidDraft	સિન્ટૅક્સ ભૂલ વિનાનો ડ્રાફ્ટ
 ShellText.LayoutName	લેઆઉટનું નામ
 ShellText.LayoutNameHelp	લેઆઉટ પૅનલો, કદ અને સ્રોતનાં દૃશ્યો યાદ રાખે છે. તે તમારી પસંદગીઓ સાથે સચવાય છે અને દરેક પ્રોજેક્ટમાં વાપરી શકાય છે.
 ShellText.LayoutNameReplaces	આ નામનું સાચવેલ લેઆઉટ છે. સાચવવાથી તે બદલાઈ જશે.
@@ -4353,10 +4353,10 @@ ShellText.NewRibbonTabName	નવી ટૅબ
 ShellText.NoPendingDrafts	કોઈ બાકી ડ્રાફ્ટ નથી. લાગુ કરેલ પ્રોજેક્ટ ફેરફારોને હજી “સાચવો”ની જરૂર હોઈ શકે.
 ShellText.NoSavedLayouts	હજી કોઈ સાચવેલ લેઆઉટ નથી. ઉમેરવા માટે “વર્તમાન લેઆઉટ સાચવો” વાપરો.
 ShellText.NoKeptWorkspaces	હજી તમારું પોતાનું કોઈ કાર્યસ્થાન નથી. બનાવવા માટે “કાર્યસ્થાન અને રિબન કસ્ટમાઇઝ કરો” વાપરો.
-ShellText.NoSyntaxErrorsDraftStillRequiresApply	કોઈ સિન્ટેક્સ ભૂલ મળી નથી. આ ડ્રાફ્ટ હજી લાગુ કરવાનો છે, અને સક્રિય માન્યતા પ્રોફાઇલે તેની મંજૂરી આપવી જોઈએ.
+ShellText.NoSyntaxErrorsDraftStillRequiresApply	કોઈ સિન્ટૅક્સ ભૂલ મળી નથી. આ ડ્રાફ્ટ હજી લાગુ કરવાનો છે, અને સક્રિય માન્યતા પ્રોફાઇલે તેની મંજૂરી આપવી જોઈએ.
 ShellText.OpenSelectedDraft	પસંદ કરેલ ડ્રાફ્ટ ખોલો
 ShellText.PendingDraftRow	{0} · {1} · {2}:{3}
-ShellText.PendingDraftSummary	બાકી ડ્રાફ્ટ: {0} · સિન્ટેક્સ ભૂલોવાળા: {1}
+ShellText.PendingDraftSummary	બાકી ડ્રાફ્ટ: {0} · સિન્ટૅક્સ ભૂલોવાળા: {1}
 ShellText.PendingDrafts	બાકી ડ્રાફ્ટ
 ShellText.PlaceCommand	પસંદ કરેલ જૂથમાં મૂકો
 ShellText.ProjectSaved	પ્રોજેક્ટ સાચવ્યો
@@ -4396,7 +4396,7 @@ ShellText.RecoveryVersionsDiscarded	પુનઃપ્રાપ્તિ વર�
 ShellText.CustomWorkspaceOpenedUnresolved	કાર્યસ્થાન {0} ખોલ્યું. અહીં અજ્ઞાત હોવાથી નિષ્ક્રિય દેખાતા આદેશ: {1}.
 ShellText.WorkspaceCouldNotBeStored	કાર્યસ્થાન પસંદગીઓ સાથે સંગ્રહી શકાયું નથી.
 ShellText.WorkspaceImportCancelled	{0}ની આયાત રદ કરી; રાખેલાં કાર્યસ્થાનો બદલાયાં નથી.
-ShellText.WorkspaceImportRefused	{0} આયાત કર્યું નથી: {1}
+ShellText.WorkspaceImportRefused	{0} આયાત થયું નથી: {1}
 ShellText.WorkspaceImported	કાર્યસ્થાન {0} {1}માંથી આયાત કર્યું. તેને કાર્યસ્થાન પસંદગીકારમાંથી ખોલો.
 ShellText.WorkspaceImportedUnresolved	કાર્યસ્થાન {0} આયાત કર્યું. અહીં અજ્ઞાત અને વ્યાખ્યામાં વણઉકેલ્યા રહેતા આદેશ: {1} ({2}).
 ShellText.WorkspaceKept	કાર્યસ્થાન {0} રાખ્યું છે અને ખુલ્લું છે. ડ્રાફ્ટ, ઇતિહાસ અને વાંચનનાં સ્થાન બદલાયાં નથી.
@@ -4477,7 +4477,7 @@ ShellText.CompatibilitySaveHelp	જુદા ફાઇલ નામ સાથે
 ShellText.EpubExportHelp	માન્ય ડ્રાફ્ટ લાગુ કરો, માન્યતા ચકાસો અને સમીક્ષા કરેલ EPUBની અલગ નકલ નિકાસ કરો. આનાથી પ્રોજેક્ટ સચવાતો નથી.
 ShellText.ExportingEPUB	નિકાસ થઈ રહી છે…
 ShellText.FileWriteRetryHelp	છેલ્લો પ્રયાસ નિષ્ફળ: {0} તૈયાર હો ત્યારે ફરી પ્રયાસ કરો.
-ShellText.ProjectHasPendingDraftsHelp	પ્રોજેક્ટમાં બાકી ડ્રાફ્ટ: {0}, તેમાંથી સિન્ટેક્સ ભૂલોવાળા: {1}. તેમને તપાસવા કે તેમના પર જવા માટે “બાકી ડ્રાફ્ટ” ખોલો. “લાગુ કરો” સ્રોતના ફેરફારોની પુષ્ટિ કરે છે; “સાચવો” પ્રોજેક્ટ લખે છે.
+ShellText.ProjectHasPendingDraftsHelp	પ્રોજેક્ટમાં બાકી ડ્રાફ્ટ: {0}, તેમાંથી સિન્ટૅક્સ ભૂલોવાળા: {1}. તેમને તપાસવા કે તેમના પર જવા માટે “બાકી ડ્રાફ્ટ” ખોલો. “લાગુ કરો” સ્રોતના ફેરફારોની પુષ્ટિ કરે છે; “સાચવો” પ્રોજેક્ટ લખે છે.
 ShellText.ProjectSaveCommandName	પ્રોજેક્ટ: {0}
 ShellText.ProjectSaveHelp	માન્ય ડ્રાફ્ટ લાગુ કરીને પોર્ટેબલ પ્રોજેક્ટ સાચવો. નિકાસ એ અલગ ક્રિયા છે.
 ShellText.ProjectSavedHelp	પ્રોજેક્ટમાં કન્ટેન્ટના કોઈ બાકી ફેરફાર નથી.
@@ -4521,7 +4521,7 @@ ShellText.CollapseOrExpandRibbon	રિબન સંકેલો અથવા �
 ShellText.CompareMode	સરખામણી મોડ
 ShellText.CorrectionPanel	સુધારો પૅનલ
 ShellText.DiscardActiveDraft	સક્રિય ડ્રાફ્ટ છોડી દો
-ShellText.DockFloatPinOrHideWorkspaceTools	કાર્યસ્થાનનાં ટૂલ ડૉક, ફ્લોટ, પિન કરો અથવા છુપાવો
+ShellText.DockFloatPinOrHideWorkspaceTools	કાર્યસ્થાનનાં ટૂલ ડૉક, અનડૉક, પિન કરો અથવા છુપાવો
 ShellText.EditMode	સંપાદન મોડ
 ShellText.FindInEPUBPanel	EPUBમાં શોધ પૅનલ
 ShellText.GoToBlockingSaveOrExportError	સાચવણી કે નિકાસ અટકાવતી ભૂલ પર જાઓ
@@ -4543,7 +4543,7 @@ ShellText.ResizeSourceColumnsWithKeyboard	કીબોર્ડ વડે સ્
 ShellText.RibbonRemoveCurrentEpubSource	વર્તમાન EPUB સ્રોત દૂર કરો
 ShellText.RibbonRemoveOriginalOcrSource	મૂળ OCR સ્રોત દૂર કરો
 ShellText.SaveCurrentWorkspaceLayoutInThisProject	વર્તમાન કાર્યસ્થાનનું લેઆઉટ આ પ્રોજેક્ટમાં સાચવો
-ShellText.ShowAtLeastTwoSourceColumnsFirst	પહેલાં ઓછામાં ઓછા બે સ્રોત કૉલમ બતાવો.
+ShellText.ShowAtLeastTwoSourceColumnsFirst	પહેલાં ઓછામાં ઓછી બે સ્રોત કૉલમ બતાવો.
 ShellText.TheActiveResourceHasNoDraftToDiscard	સક્રિય સંસાધનમાં છોડી દેવા માટે કોઈ ડ્રાફ્ટ નથી.
 ShellText.ThreeWayPDFComparison	ત્રિમાર્ગી PDF સરખામણી
 ShellText.TwoWayComparison	દ્વિમાર્ગી સરખામણી
@@ -4567,7 +4567,7 @@ ShellText.RefreshOutline	આઉટલાઇન રિફ્રેશ કરો
 ShellText.BookSourceRemoved	પ્રોજેક્ટમાંથી દૂર કરેલ: {0}; ફેરફાર રાખવા સાચવો.
 ShellText.RemoveOriginalConsequence	મૂળ પાઠ તેના પૃષ્ઠ કૅલિબ્રેશન સાથે પ્રોજેક્ટમાંથી નીકળી જશે, અને સરખામણી તથા તેના સમીક્ષા કરેલ નિર્ણયો હવે લાગુ નહીં પડે. સંશોધિત પાઠ અને ડિસ્ક પરની મૂળ ફાઇલ યથાવત્ રહેશે.
 ShellText.RemoveRevisionConsequence	સંશોધિત પાઠ તેના સંપાદન ઇતિહાસ સાથે પ્રોજેક્ટમાંથી નીકળી જશે, અને સરખામણી તથા તેના સમીક્ષા કરેલ નિર્ણયો હવે લાગુ નહીં પડે. મૂળ પાઠ અને ડિસ્ક પરની EPUB ફાઇલ યથાવત્ રહેશે; સંપાદનો રાખવા પહેલાં નિકાસ કરો અથવા સાચવો.
-ShellText.RemoveRevisionDiscardsDrafts	સંશોધિત પાઠના લાગુ ન કરેલ ડ્રાફ્ટ જે છોડી દેવાશે: {0}.
+ShellText.RemoveRevisionDiscardsDrafts	સંશોધિત પાઠના લાગુ ન કરેલ ડ્રાફ્ટ છોડી દેવાશે: {0}.
 ShellText.WaitForTheFileWriteBeforeReplacingABook	પુસ્તક બદલતાં પહેલાં ફાઇલ લખાઈ જાય ત્યાં સુધી રાહ જુઓ.
 ShellText.EditingEpubLocalProcessing	EPUBનું સંપાદન · સ્થાનિક પ્રક્રિયા
 ShellText.ApplicationMenu	ઍપ્લિકેશન મેનૂ
@@ -4641,10 +4641,10 @@ SourceEditingErrors.LanguageTargetAtOffset	સ્રોત ઑફસેટ {1} �
 SourceEditingErrors.PasteRequiresParagraphText	એક સમર્થિત ફકરાની અંદરની ટેક્સ્ટ પસંદ કરો. હાલનાં પૃષ્ઠ ચિહ્નો, નોંધની લિંક અને ID ધરાવતાં સંપૂર્ણ એલિમેન્ટ બદલાતી રેન્જની બહાર રાખો.
 SourceEditingErrors.RemoveEmptyClass	ખાલી class ઍટ્રિબ્યૂટ દૂર કરો (ઍટ્રિબ્યૂટ સિલેક્ટરની અસર બદલાઈ શકે)
 SourceEditingErrors.RemoveRepeatedClassTokens	પુનરાવર્તિત ક્લાસ ટોકન દૂર કરો (ચોક્કસ મૂલ્યના સિલેક્ટરની અસર બદલાઈ શકે)
-SourceEditingErrors.SemanticEmphasisRename	{0}નું નામ બદલી {1} કરો (અર્થસૂચક ભાર; CSS સિલેક્ટરની અસર બદલાઈ શકે)
+SourceEditingErrors.SemanticEmphasisRename	{0}નું નામ બદલી {1} કરો (સિમેન્ટિક ભાર; CSS સિલેક્ટરની અસર બદલાઈ શકે)
 SourceEditingErrors.SetSourceLanguage	ભાષા સેટ કરો
-SourceEditingErrors.SourceTagAttributesFormatted	ટૅગના ઍટ્રિબ્યૂટ ફૉર્મેટ કરો
-SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	સક્રિય પ્રોફાઇલ આ એલિમેન્ટ પર ભાષાના બંને ઍટ્રિબ્યૂટની મંજૂરી આપતી નથી. “વારસામાં લો” ભાષાના હાલના ઍટ્રિબ્યૂટ દૂર કરી શકે છે.
+SourceEditingErrors.SourceTagAttributesFormatted	ટૅગનાં ઍટ્રિબ્યૂટ ફૉર્મેટ કરો
+SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	સક્રિય પ્રોફાઇલ આ એલિમેન્ટ પર ભાષાનાં બંને ઍટ્રિબ્યૂટની મંજૂરી આપતી નથી. “વારસામાં લો” ભાષાનાં હાલનાં ઍટ્રિબ્યૂટ દૂર કરી શકે છે.
 SourceEditingErrors.TheDocumentLanguageTargetIsOutOfDate	દસ્તાવેજની ભાષાનું લક્ષ્ય જૂનું થઈ ગયું છે.
 SourceEditingErrors.TheLanguageTargetIsNoLongerAvailable	ભાષાનું લક્ષ્ય હવે ઉપલબ્ધ નથી.
 SourceEditingErrors.TheSourceChangedReopenTheLanguageDialogForThe	સ્રોત બદલાયો. વર્તમાન લક્ષ્ય માટે ભાષાનો સંવાદ ફરી ખોલો.
@@ -4680,11 +4680,11 @@ SourceEditingText.ApplyAttributes	ઍટ્રિબ્યૂટ લાગુ �
 SourceEditingText.ApplyLanguageToTarget	લક્ષ્ય પર ભાષા લાગુ કરો
 SourceEditingText.ApplyToTarget	લક્ષ્ય પર લાગુ કરો
 SourceEditingText.AttributesExplanation	સક્રિય પ્રોફાઇલ મંજૂરી આપે તે ઍટ્રિબ્યૂટ બદલો, દૂર કરો અથવા ઉમેરો. બદલાયેલ ID તેની દરેક લિંક અને ID સંદર્ભમાં અપડેટ થાય છે; હજી વપરાતું ID દૂર કરી શકાતું નથી, અને દરેક ID અનન્ય રહે છે. લાગુ કરવાથી બાકી ડ્રાફ્ટ પણ આ ફેરફાર સાથે એક જ પગલામાં લાગુ થાય છે, જેને “પૂર્વવત્ કરો” પાછું ફેરવે છે.
-SourceEditingText.AttributesOfElement	<{0}>ના ઍટ્રિબ્યૂટ
+SourceEditingText.AttributesOfElement	<{0}>નાં ઍટ્રિબ્યૂટ
 SourceEditingText.BCP47LanguageTag	BCP 47 ભાષા ટૅગ
 SourceEditingText.ChooseALanguageSetting	ભાષાનું સેટિંગ પસંદ કરો.
 SourceEditingText.CleanHTMLReviewBeforeChangingTheDraft	HTML સફાઈ · ડ્રાફ્ટ બદલતાં પહેલાં સમીક્ષા કરો
-SourceEditingText.ConvertBIToSemanticStrongEm	b/iને અર્થસૂચક strong/emમાં બદલો
+SourceEditingText.ConvertBIToSemanticStrongEm	b/iને સિમેન્ટિક strong/emમાં બદલો
 SourceEditingText.CurrentHTMLDocumentLanguage	વર્તમાન HTML દસ્તાવેજની ભાષા
 SourceEditingText.CurrentHtmlFileTarget	વર્તમાન HTML ફાઇલ
 SourceEditingText.CurrentXhtmlSource	વર્તમાન XHTML સ્રોત
@@ -4694,7 +4694,7 @@ SourceEditingText.DetectedLanguageInsufficient	ભાષા ઓળખવા વ�
 SourceEditingText.DetectedLanguageMixedScripts	પસંદગીમાં એકથી વધુ લિપિ છે.
 SourceEditingText.DetectedLanguageModerateEvidence	મધ્યમ વિશ્વસનીયતા
 SourceEditingText.DetectedLanguageStrongEvidence	ઉચ્ચ વિશ્વસનીયતા
-SourceEditingText.ElementAttributesTitle	એલિમેન્ટના ઍટ્રિબ્યૂટ
+SourceEditingText.ElementAttributesTitle	એલિમેન્ટનાં ઍટ્રિબ્યૂટ
 SourceEditingText.ElementIdSuffix	 #{0}
 SourceEditingText.ElementLanguage	એલિમેન્ટની ભાષા
 SourceEditingText.ElementTarget	એલિમેન્ટ <{0}>
@@ -4719,13 +4719,13 @@ SourceEditingText.RemoveAttribute	દૂર કરો
 SourceEditingText.RemoveEmptyClassAttributes	ખાલી class ઍટ્રિબ્યૂટ દૂર કરો
 SourceEditingText.RemoveNamedAttribute	{0} દૂર કરો
 SourceEditingText.RemoveRepeatedClassTokens	પુનરાવર્તિત ક્લાસ ટોકન દૂર કરો
-SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	આ લક્ષ્યના ભાષા ઍટ્રિબ્યૂટ દૂર કરો અને તેની વારસાગત ભાષા વાપરો.
+SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	આ લક્ષ્યનાં ભાષા ઍટ્રિબ્યૂટ દૂર કરો અને તેની વારસાગત ભાષા વાપરો.
 SourceEditingText.RibbonBookLanguages	પુસ્તકની ભાષાઓ
 SourceEditingText.RibbonDetectLanguage	ભાષા ઓળખો
 SourceEditingText.SerbianCyrillic	સર્બિયન (સિરિલિક)
 SourceEditingText.SerbianLatin	સર્બિયન (લૅટિન)
 SourceEditingText.SetBothLangAndXmlLangOnThisTarget	આ લક્ષ્ય પર lang અને xml:lang બંને સેટ કરો. ભાષા ટૅગના મોટા-નાના અક્ષરો પ્રમાણભૂત રૂપમાં મુકાય છે.
-SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	ભાષાના બંને ઍટ્રિબ્યૂટ ખાલી કરો, જેથી આ લક્ષ્યની ભાષા સ્પષ્ટપણે અજ્ઞાત ગણાય.
+SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	ભાષાનાં બંને ઍટ્રિબ્યૂટ ખાલી કરો, જેથી આ લક્ષ્યની ભાષા સ્પષ્ટપણે અજ્ઞાત ગણાય.
 SourceEditingText.Source3	{0}{1} · સ્રોત {2}:{3}
 SourceEditingText.SourceFormattingHelp	લાગુ કરતાં પહેલાં ફેરફારોની સમીક્ષા કરો. લેખકની શૈલીઓવાળા દસ્તાવેજોનું ગદ્ય અને ખાલી જગ્યા પર આધારિત બીજું કન્ટેન્ટ અકબંધ રહે છે.
 SourceEditingText.SourceFormattingOptions	સ્રોત ફૉર્મેટિંગ વિકલ્પો
@@ -4734,12 +4734,12 @@ SourceEditingText.SourceFormattingUseTabs	ટૅબ વડે ઇન્ડેન
 SourceEditingText.SourceFormattingWidth	લાઇનની પસંદગીની પહોળાઈ (કૉલમમાં)
 SourceEditingText.SourceScopeEditsInFile	{0} (સંપાદનો: {1})
 SourceEditingText.SrLatnSrCyrlEnGB	sr-Latn, sr-Cyrl, en-GB, …
-SourceEditingText.TheActiveProfileDoesNotPermitLanguageAttributesHere	સક્રિય પ્રોફાઇલ અહીં ભાષાના ઍટ્રિબ્યૂટની મંજૂરી આપતી નથી. “વારસામાં લો” તેમને દૂર કરી શકે છે.
+SourceEditingText.TheActiveProfileDoesNotPermitLanguageAttributesHere	સક્રિય પ્રોફાઇલ અહીં ભાષાનાં ઍટ્રિબ્યૂટની મંજૂરી આપતી નથી. “વારસામાં લો” તેમને દૂર કરી શકે છે.
 SourceEditingText.UnknownLanguage	અજ્ઞાત
 SourceEditingText.UnknownLanguageMode	અજ્ઞાત ભાષા (ખાલી ઍટ્રિબ્યૂટ)
 SourceEditingText.UsePreviewAsDraft	પૂર્વાવલોકન ડ્રાફ્ટ તરીકે વાપરો
 SourceEditingText.BundledSourceGrammarIsMissing	સાથે આપેલ સ્રોત ગ્રામર ખૂટે છે: {0}
-SourceEditingText.ClickToSelectASourceLineUpDownPage	સ્રોતની લાઇન પસંદ કરવા ક્લિક કરો. Up/Down, Page Up/Page Down, Home અને End વડે લાઇનો પર ફરી શકાય છે. આ નકશો છાપેલાં પૃષ્ઠોનો કે PDFનો નથી.
+SourceEditingText.ClickToSelectASourceLineUpDownPage	સ્રોતની લાઇન પસંદ કરવા ક્લિક કરો. Up/Down, Page Up/Page Down, Home અને End વડે લાઇનો પર ફરી શકાય છે. આ નકશો મુદ્રિત પૃષ્ઠોનો કે PDFનો નથી.
 SourceEditingText.CollapseSourceFolds	સ્રોતના ફોલ્ડ સંકેલો
 SourceEditingText.CopySelectedSource	પસંદ કરેલ સ્રોત કૉપિ કરો
 SourceEditingText.ExpandSourceFolds	સ્રોતના ફોલ્ડ વિસ્તારો
@@ -4755,7 +4755,7 @@ SourceEditingText.SourceDocumentLanguageMenu	વર્તમાન HTML દસ�
 SourceEditingText.SourceElementLanguageMenu	એલિમેન્ટની ભાષા…
 SourceEditingText.SourceFindMenu	વર્તમાન સ્રોતમાં શોધો…
 SourceEditingText.SourceFindingTooltip	{0} · {1}: {2}
-SourceEditingText.SourceFormatAttributesMenu	સ્રોતના ઍટ્રિબ્યૂટ ફૉર્મેટ કરો
+SourceEditingText.SourceFormatAttributesMenu	સ્રોતનાં ઍટ્રિબ્યૂટ ફૉર્મેટ કરો
 SourceEditingText.SourceGoToLineMenu	લાઇન અને કૉલમ પર જાઓ…
 SourceEditingText.SourceMatchCssBracketMenu	જોડીદાર CSS કૌંસ પર જાઓ
 SourceEditingText.SourceOpenReferenceMenu	સ્થાનિક સંદર્ભ ખોલો
@@ -4771,13 +4771,13 @@ SourceEditingText.PasteMatchTargetStyle	લક્ષ્યની શૈલી �
 SourceEditingText.PasteMode	પેસ્ટ મોડ
 SourceEditingText.PastePlainText	સાદી ટેક્સ્ટ
 SourceEditingText.PastePreview	ક્લિપબોર્ડ ટેક્સ્ટનું પૂર્વાવલોકન
-SourceEditingText.PasteSanitizationHelp	સાદી ટેક્સ્ટ ફકરાની શૈલી વાપરે છે. સમર્થિત ફૉર્મેટિંગ અર્થસૂચક ભાર અને સલામત બાહ્ય લિંક રાખે છે. લક્ષ્ય સાથે મેળવવાથી વર્તમાન ઇનલાઇન શૈલી રહે છે. સ્ક્રિપ્ટ, ઇવેન્ટ, એમ્બેડ કરેલ ઑબ્જેક્ટ, ક્લિપબોર્ડનાં ID અને આયાત કરેલ CSS દૂર થાય છે. એક જ ફકરામાં પેસ્ટ કરો; હાલનાં પૃષ્ઠ ચિહ્નો, નોંધની લિંક અને ID સુરક્ષિત રહે છે.
+SourceEditingText.PasteSanitizationHelp	સાદી ટેક્સ્ટ ફકરાની શૈલી વાપરે છે. સમર્થિત ફૉર્મેટિંગ સિમેન્ટિક ભાર અને સલામત બાહ્ય લિંક રાખે છે. લક્ષ્ય સાથે મેળવવાથી વર્તમાન ઇનલાઇન શૈલી રહે છે. સ્ક્રિપ્ટ, ઇવેન્ટ, એમ્બેડ કરેલ ઑબ્જેક્ટ, ક્લિપબોર્ડનાં ID અને આયાત કરેલ CSS દૂર થાય છે. એક જ ફકરામાં પેસ્ટ કરો; હાલનાં પૃષ્ઠ ચિહ્નો, નોંધની લિંક અને ID સુરક્ષિત રહે છે.
 SourceEditingText.PasteSupportedFormatting	સમર્થિત ફૉર્મેટિંગ
 SourceEditingText.RenameElement	એલિમેન્ટનું નામ બદલો
-SourceEditingText.RenameElementHelp	સ્રોતની પસંદગીને સમાવતા એલિમેન્ટનું નામ બદલો. ઇનલાઇન ટૅગ બીજાં સમર્થિત ઇનલાઇન ટૅગ બની શકે છે; ફકરા અને મથાળાં ફકરા/મથાળાનાં બીજાં ટૅગ બની શકે છે. ID અને બધા ઍટ્રિબ્યૂટ જળવાય છે. CSS મેળ અને અર્થ બદલાઈ શકે છે.
+SourceEditingText.RenameElementHelp	સ્રોતની પસંદગીને સમાવતા એલિમેન્ટનું નામ બદલો. ઇનલાઇન ટૅગ બીજાં સમર્થિત ઇનલાઇન ટૅગ બની શકે છે; ફકરા અને મથાળાં ફકરા/મથાળાનાં બીજાં ટૅગ બની શકે છે. ID અને બધાં ઍટ્રિબ્યૂટ જળવાય છે. CSS મેળ અને અર્થ બદલાઈ શકે છે.
 SourceEditingText.RenameSourceElement	સ્રોત એલિમેન્ટનું નામ બદલો
 SourceEditingText.WrapSelection	પસંદગીને ટૅગમાં લપેટો
-SourceEditingText.WrapSelectionHelp	XHTMLના bodyમાંનું સંપૂર્ણ વાક્યાંશ કન્ટેન્ટ ટૅગમાં લપેટો. ટેક્સ્ટ અને હાલનું માર્કઅપ જળવાય છે. નવું અર્થસૂચક ટૅગ શૈલી બદલી શકે છે.
+SourceEditingText.WrapSelectionHelp	XHTMLના bodyમાંનું સંપૂર્ણ વાક્યાંશ કન્ટેન્ટ ટૅગમાં લપેટો. ટેક્સ્ટ અને હાલનું માર્કઅપ જળવાય છે. નવું સિમેન્ટિક ટૅગ શૈલી બદલી શકે છે.
 SourceEditingText.WrapSourceSelection	સ્રોતની પસંદગીને ટૅગમાં લપેટો
 SourceEditingText.XHTMLTag	XHTML ટૅગ
 SourceEditingText.After	પછી
@@ -4798,19 +4798,19 @@ SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	ભાષ�
 SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	{0}: સક્રિય ડ્રાફ્ટમાં ભાષા અપડેટ થઈ · “પૂર્વવત્ કરો” તેને પાછી ફેરવે છે
 SourceEditingText.LocalSuggestionsEnterTabInsertsEscapeCancels	{0} · સ્થાનિક સૂચનો: {1}{2} · Enter/Tab દાખલ કરે છે, Escape રદ કરે છે
 SourceEditingText.NoCleanupChangesSelected	સફાઈનો કોઈ ફેરફાર પસંદ કરેલ નથી
-SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	સ્રોતના આ સંદર્ભમાં કોઈ સ્થાનિક XHTML પૂર્ણતા નથી
+SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	સ્રોતના આ સંદર્ભમાં XHTML માટે કોઈ સ્થાનિક પૂર્ણતા સૂચન નથી
 SourceEditingText.ReadingTheLanguageTarget	ભાષાનું લક્ષ્ય વંચાય છે…
-SourceEditingText.SourceAttributesAreAlreadyFormatted	સ્રોતના ઍટ્રિબ્યૂટ પહેલેથી ફૉર્મેટ કરેલ છે
+SourceEditingText.SourceAttributesAreAlreadyFormatted	સ્રોતનાં ઍટ્રિબ્યૂટ પહેલેથી ફૉર્મેટ કરેલ છે
 SourceEditingText.SourceCompletionTruncated	 (કુલ {0}); ઘટાડવા વધુ ટાઇપ કરો
-SourceEditingText.SourceContextChangedRequestCompletionAgain	સ્રોતનો સંદર્ભ બદલાયો; પૂર્ણતા ફરી માગો.
+SourceEditingText.SourceContextChangedRequestCompletionAgain	સ્રોતનો સંદર્ભ બદલાયો; પૂર્ણતા સૂચનો ફરી માગો.
 SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	સફાઈનું પૂર્વાવલોકન ખુલ્લું હતું ત્યારે સ્રોત/સંદર્ભ બદલાયો; નવું પૂર્વાવલોકન બનાવો.
 SourceEditingText.SourceOrSelectionChangedRetryTheStructuralCommandFrom	સ્રોત અથવા પસંદગી બદલાઈ; વર્તમાન પસંદગી પરથી માળખાનો આદેશ ફરી ચલાવો.
 SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas	સ્રોત, પ્રોફાઇલ અથવા પસંદગી બદલાઈ; ભાષાનું સંપાદન લાગુ થયું નથી.
 SourceEditingText.SourceStructureIsUnchanged	સ્રોતનું માળખું યથાવત્ છે
 SourceEditingText.SourceStructureUpdatedInTheActiveDraft	સક્રિય ડ્રાફ્ટમાં સ્રોતનું માળખું અપડેટ થયું · {0} આ સંપાદન પૂર્વવત્ કરે છે
-SourceEditingText.SourceTagAttributesFormattedTextWhitespacePreserved	સ્રોત ટૅગના ઍટ્રિબ્યૂટ ફૉર્મેટ થયા · ટેક્સ્ટની ખાલી જગ્યા જળવાઈ · {0} આ સંપાદન પૂર્વવત્ કરે છે
+SourceEditingText.SourceTagAttributesFormattedTextWhitespacePreserved	સ્રોત ટૅગનાં ઍટ્રિબ્યૂટ ફૉર્મેટ થયાં · ટેક્સ્ટની ખાલી જગ્યા જળવાઈ · {0} આ સંપાદન પૂર્વવત્ કરે છે
 SourceEditingText.TargetLanguageIsUnchanged	લક્ષ્યની ભાષા યથાવત્ છે.
-SourceEditingText.TheActiveProfileDoesNotPermitElements	માન્યતા ચકાસણીની સક્રિય પ્રોફાઇલ {0}ની મંજૂરી આપતી નથી. તે ઉમેરવા પ્રોફાઇલ જાતે બદલો.
+SourceEditingText.TheActiveProfileDoesNotPermitElements	સક્રિય માન્યતા પ્રોફાઇલ {0}ની મંજૂરી આપતી નથી. તે ઉમેરવા પ્રોફાઇલ જાતે બદલો.
 SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft	સફાઈનું પૂર્વાવલોકન આ ડ્રાફ્ટ સાથે મેળ ખાતું નથી.
 SourceEditingText.TheSelectedParagraphHasNoExactSourceTarget	પસંદ કરેલ ફકરાનું સ્રોતમાં કોઈ ચોક્કસ લક્ષ્ય નથી.
 SourceEditingText.ContentSelectionUnchanged	પસંદ કરેલ કન્ટેન્ટ યથાવત્ છે.
@@ -4832,12 +4832,12 @@ SourceEditingText.CSSEscapedURLsRequireExplicitResourceNavigationInBook	CSSમ�
 SourceEditingText.PlaceTheCaretInsideACompleteCSSUrlOr	કર્સરને CSSના સંપૂર્ણ url(...) અથવા અવતરણ ચિહ્નોવાળા @import સંદર્ભની અંદર મૂકો.
 SourceEditingText.PlaceTheCaretInsideACompleteHrefSrcPoster	કર્સરને href, src, poster અથવા data ઍટ્રિબ્યૂટના સંપૂર્ણ મૂલ્યની અંદર મૂકો.
 SourceEditingText.PlaceTheCaretInsideACompleteLocalResourceReference	કર્સરને સ્થાનિક સંસાધનના સંદર્ભના સંપૂર્ણ મૂલ્યની અંદર મૂકો.
-SourceEditingText.TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference	સંદર્ભનો ઍટ્રિબ્યૂટ બે વાર છે; અસંદિગ્ધ સંદર્ભ વાપરો.
+SourceEditingText.TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference	સંદર્ભનું ઍટ્રિબ્યૂટ બે વાર છે; અસંદિગ્ધ સંદર્ભ વાપરો.
 SourceEditingText.FindingThePairedSourceTagOrBracket	સ્રોતનું જોડીદાર ટૅગ અથવા કૌંસ શોધાય છે…
 SourceEditingText.ResolvingALocalSourceReference	સ્રોતનો સ્થાનિક સંદર્ભ ઉકેલાય છે…
 SourceEditingText.SourceOrCaretChangedRetryGoToLineFrom	સ્રોત અથવા કર્સર બદલાયું; વર્તમાન સંપાદકમાંથી “લાઇન પર જાઓ” ફરી ચલાવો.
 SourceEditingText.SourcePositionStatus	{0} · {1} · સ્રોત {2}:{3}
-SourceEditingText.CSSBracketIndexingReachedItsRegionLimitUseExplicit	CSS કૌંસની અનુક્રમણી તેની વિસ્તારમર્યાદાએ પહોંચી. સ્રોતના સ્પષ્ટ સ્થાનાંક વાપરો.
+SourceEditingText.CSSBracketIndexingReachedItsRegionLimitUseExplicit	CSS કૌંસનું ઇન્ડેક્સિંગ વિસ્તારોની મર્યાદાએ પહોંચ્યું. સ્રોતના સ્પષ્ટ સ્થાનાંક વાપરો.
 SourceEditingText.PlaceTheCaretOnAPairedCSSDelimiter	કર્સરને જોડીવાળા CSS સીમાચિહ્ન પર મૂકો.
 SourceEditingText.PairedCSSBracket	જોડીદાર CSS કૌંસ
 SourceEditingText.SourceOrCaretChangedPairedSourceNavigationWasNot	સ્રોત અથવા કર્સર બદલાયું; સ્રોતની જોડી પર જવાયું નથી.
@@ -4851,9 +4851,9 @@ SourceEditingText.LocalReferenceOpened	{0} · {1}{2} · સ્થાનિક �
 SourceEditingText.SelectSourceRangeFirst	પહેલાં રૂપાંતર કરવાની સ્રોત રેન્જ પસંદ કરો.
 SourceEditingText.SourceFormattingLongLines	ફૉર્મેટિંગ પછી પણ {1} કૉલમથી લાંબી લાઇનો: {0}.
 SourceEditingText.SourceLineFormattingChange	સ્રોત લાઇનની સીમા ફૉર્મેટ કરો.
-SourceEditingText.AttributesChanged	ઍટ્રિબ્યૂટ બદલાયા, અને નામ બદલાયેલ IDના બધા સંદર્ભો પણ. “પૂર્વવત્ કરો” આ ફેરફાર પાછો ફેરવે છે.
+SourceEditingText.AttributesChanged	ઍટ્રિબ્યૂટ બદલાયાં, અને નામ બદલાયેલ IDના બધા સંદર્ભો પણ. “પૂર્વવત્ કરો” આ ફેરફાર પાછો ફેરવે છે.
 SourceEditingText.AttributesContextChanged	ઍટ્રિબ્યૂટ લાગુ થાય તે પહેલાં પસંદગી બદલાઈ.
-SourceEditingText.AttributesCouldNotBeChanged	ઍટ્રિબ્યૂટ બદલી શકાયા નહીં: {0}
+SourceEditingText.AttributesCouldNotBeChanged	ઍટ્રિબ્યૂટ બદલી શકાયાં નહીં: {0}
 SourceEditingText.AttributesUnchanged	ઍટ્રિબ્યૂટ યથાવત્ છે.
 SourceEditingText.DetectedLanguageApplied	પસંદ કરેલ રેન્જ પર ભાષા લાગુ થઈ.
 SourceEditingText.LanguageInventoryChanged	પુસ્તક બદલાયું. નેવિગેટ કરવા ભાષાઓની સૂચિ ફરી ખોલો.
@@ -4861,11 +4861,11 @@ SourceEditingText.CouldNotOpenSourceDiagnosticMessage	સ્રોતનું �
 SourceEditingText.SourceDiagnosticIsStaleSelectTheCurrentError	સ્રોતનું નિદાન જૂનું છે; વર્તમાન ભૂલ પસંદ કરો.
 SourceEditingText.SourceError	{0} · {1} · સ્રોતની ભૂલ {2}:{3}
 SourceEditingText.SourceNavigationUnavailableMessage	સ્રોતમાં નેવિગેશન અનુપલબ્ધ: {0}
-SourceEditingText.DesignParagraphBreakInserted	ફકરાનો વિરામ દાખલ થયો.
+SourceEditingText.DesignParagraphBreakInserted	ફકરા વિરામ દાખલ થયો.
 SourceEditingText.DesignParagraphsMerged	ફકરા જોડાયા.
 SourceEditingText.DesignSoftBreakInserted	લાઇન વિરામ દાખલ થયો.
 SourceEditingText.DesignRangeEdited	પસંદ કરેલ બ્લૉક સંપાદિત થયા.
-SourceEditingText.EditAttributesOfTheSelectedElement	પસંદ કરેલ એલિમેન્ટના ઍટ્રિબ્યૂટ સંપાદિત કરો
+SourceEditingText.EditAttributesOfTheSelectedElement	પસંદ કરેલ એલિમેન્ટનાં ઍટ્રિબ્યૂટ સંપાદિત કરો
 SourceEditingText.SourceHasNoDiagnostics	{0}માં સ્રોતનું કોઈ નિદાન નથી.
 SourceEditingText.CompleteXHTMLNamesClassesIDsLinksAndResources	XHTML નામ, ક્લાસ, ID, લિંક અને સંસાધનો પૂર્ણ કરો
 SourceEditingText.EnableFoldingInCodeAndSplitPreferencesForThis	આ XML/CSS સંસાધન માટે “કોડ અને વિભાજિત દૃશ્યની પસંદગીઓ”માં ફોલ્ડિંગ ચાલુ કરો.
@@ -4903,8 +4903,8 @@ SourceEditingText.SelectXhtmlForFormatting	ડિઝાઇન, કોડ અથ�
 SourceEditingText.RibbonValidateSource	સ્રોતની માન્યતા ચકાસો
 SourceEditingText.RibbonSourceOperationScope	સ્રોત ક્રિયાનો વ્યાપ
 SourceEditingText.CompleteWhileTypingCommand	ટાઇપ કરતી વખતે પૂર્ણ કરો
-SourceEditingText.CompletionOfferedWhileTyping	ટૅગ અને ઍટ્રિબ્યૂટ ટાઇપ કરતી વખતે પૂર્ણતા સૂચવાય છે.
-SourceEditingText.CompletionOnRequestOnly	પૂર્ણતા ફક્ત માગવા પર સૂચવાય છે.
+SourceEditingText.CompletionOfferedWhileTyping	ટૅગ અને ઍટ્રિબ્યૂટ ટાઇપ કરતી વખતે પૂર્ણતા સૂચનો દેખાય છે.
+SourceEditingText.CompletionOnRequestOnly	પૂર્ણતા સૂચનો ફક્ત માગવા પર દેખાય છે.
 SourceModelErrors.InlineFormattingChange	ઇનલાઇન ફૉર્મેટિંગ ચાલુ/બંધ કરો
 SourceModelErrors.InlineFormattingRequiresBodyText	માર્કઅપને કાપ્યા વિના XHTMLના bodyની સમર્થિત ટેક્સ્ટ પસંદ કરો.
 SourceModelErrors.InlineFormattingSplitsAnEntity	પસંદગી XML અક્ષર સંદર્ભને વચ્ચેથી કાપે છે. આખો અક્ષર પસંદ કરો.
@@ -4964,10 +4964,10 @@ StyleEngineErrors.UnsupportedParagraphStyleTag	ફકરાની શૈલી �
 StyleEngineErrors.UnsupportedValue	{0}નું અસમર્થિત મૂલ્ય: {1}
 SynchronizationText.ActiveSourceDraftIsInvalidFixItBeforeAligning	સક્રિય સ્રોતનો ડ્રાફ્ટ અમાન્ય છે; કોડ પરથી ગોઠવતાં પહેલાં તેને સુધારો.
 SynchronizationText.LockedSynchronizationFollowNavigation	લૉક કરેલ સિંક્રનાઇઝેશન: નેવિગેશનને અનુસરો
-SynchronizationText.ManualSynchronizationKeepIndependentPositions	મેન્યુઅલ સિંક્રનાઇઝેશન: સ્થાન સ્વતંત્ર રાખો
-SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText	સક્રિય દસ્તાવેજમાં કોઈ અર્થસૂચક સ્થાન નથી. ટેક્સ્ટ પસંદ કરો અથવા ફકરા સુધી સ્ક્રોલ કરો.
+SynchronizationText.ManualSynchronizationKeepIndependentPositions	મેન્યુઅલ સિંક્રનાઇઝેશન: સ્થાનો સ્વતંત્ર રાખો
+SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText	સક્રિય દસ્તાવેજમાં કોઈ સિમેન્ટિક સ્થાન નથી. ટેક્સ્ટ પસંદ કરો અથવા ફકરા સુધી સ્ક્રોલ કરો.
 SynchronizationText.OpenADocumentInEachSelectedBookSourceBefore	સિંક્રનાઇઝ કરતાં પહેલાં પસંદ કરેલ દરેક પુસ્તક સ્રોતમાં દસ્તાવેજ ખોલો.
-SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	પસંદ કરેલ સ્રોતો ગોઠવાયા · PDFનું જોડાણ પૃષ્ઠના ઍન્કર વાપરે છે
+SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	પસંદ કરેલ સ્રોતો ગોઠવાયા · PDFનું જોડાણ પૃષ્ઠનાં ઍન્કર વાપરે છે
 SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo	સિંક્રનાઇઝ કરવા પસંદ કરેલ ઓછામાં ઓછા બે સ્રોત બતાવો અને લોડ કરો.
 SynchronizationText.SyncAllLabel	PDF + મૂળ + સંશોધિત
 SynchronizationText.SyncBooksLabel	મૂળ + સંશોધિત
@@ -4979,8 +4979,8 @@ SynchronizationText.SyncLockedMenu	લૉક કરેલ — નેવિગે
 SynchronizationText.SyncManualMenu	મેન્યુઅલ — જરૂર પડે ત્યારે ગોઠવો
 SynchronizationText.SyncNeedsPdfCalibration	PDF: પૃષ્ઠનું કૅલિબ્રેશન જરૂરી
 SynchronizationText.SyncNoPdfMarker	PDF: સ્રોતમાં પૃષ્ઠ ચિહ્ન નથી
-SynchronizationText.SyncNoOriginalAnchor	મૂળ: ટેક્સ્ટ/પૃષ્ઠનો અસંદિગ્ધ ઍન્કર નથી
-SynchronizationText.SyncNoRevisionAnchor	સંશોધિત: ટેક્સ્ટ/પૃષ્ઠનો અસંદિગ્ધ ઍન્કર નથી
+SynchronizationText.SyncNoOriginalAnchor	મૂળ: ટેક્સ્ટ/પૃષ્ઠનું અસંદિગ્ધ ઍન્કર નથી
+SynchronizationText.SyncNoRevisionAnchor	સંશોધિત: ટેક્સ્ટ/પૃષ્ઠનું અસંદિગ્ધ ઍન્કર નથી
 SynchronizationText.SyncNowFromTheActiveSource	સક્રિય સ્રોત પરથી હમણાં સિંક કરો
 SynchronizationText.SyncPdfOriginalLabel	PDF + મૂળ
 SynchronizationText.SyncPdfRevisionLabel	PDF + સંશોધિત
@@ -4990,12 +4990,12 @@ SynchronizationText.SmoothSynchronizedScrolling	સરળ સિંક્રન�
 SynchronizationText.SyncScrolling	સ્ક્રોલિંગ સિંક કરો
 SynchronizationText.Synchronization	સિંક્રનાઇઝેશન
 SynchronizationText.SynchronizationFailed	સિંક્રનાઇઝેશન નિષ્ફળ ગયું: {0}
-SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	સક્રિય પેન દેખાતા સિંક્રનાઇઝેશન જૂથની બહાર છે.
+SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	સક્રિય ફલક દેખાતા સિંક્રનાઇઝેશન જૂથની બહાર છે.
 TypographyErrors.ApplyTypographyCorrection	સમીક્ષા કરેલ ટાઇપોગ્રાફી સુધારો લાગુ કરો
 TypographyErrors.AsciiFoldingChange	ASCII જોડણી
 TypographyErrors.AsciiFoldingLossy	માહિતી ગુમાવે છે: ASCII જોડણીમાં એવાં ચિહ્નો કે અક્ષરો નીકળી જાય છે જે તેના પરથી પાછાં મેળવી શકાતાં નથી.
 TypographyErrors.AsciiFoldingNoSpelling	લખ્યા પ્રમાણે રખાયું: શબ્દમાં એવા અક્ષરો છે જેમની ASCII જોડણી નથી.
-TypographyErrors.CanonicalNormalizationChange	પ્રમાણભૂત યુનિકોડ નૉર્મલાઇઝેશન
+TypographyErrors.CanonicalNormalizationChange	પ્રમાણભૂત યુનિકોડ સામાન્યીકરણ
 TypographyErrors.ConfusableScriptChange	{0} · {1}થી {2}
 TypographyErrors.ExpandPresentationLigature	પ્રસ્તુતિ લિગેચર છૂટું પાડો
 TypographyErrors.JoinOcrLineWrap	OCRમાં સંભવિત રીતે તૂટેલી લાઇન જોડો
@@ -5018,7 +5018,7 @@ TypographyErrors.TypographyHyphenAsDash	ડૅશ તરીકે વપરા�
 TypographyErrors.TypographyStraightApostrophe	સીધું અપોસ્ટ્રોફી
 TypographyErrors.TypographyStraightQuote	સીધું અવતરણ ચિહ્ન
 TypographyErrors.TypographyThreeDots	ત્રણ ટપકાં
-TypographyErrors.UnsupportedAuthorCharacter	નૉનબ્રેકિંગ સ્પેસ અથવા વૈકલ્પિક સૉફ્ટ હાઇફન પસંદ કરો.
+TypographyErrors.UnsupportedAuthorCharacter	નૉન-બ્રેકિંગ સ્પેસ અથવા વૈકલ્પિક સૉફ્ટ હાઇફન પસંદ કરો.
 TypographyErrors.WhitespaceNormalizationChange	ખાલી જગ્યા પ્રમાણભૂત કરો
 UiText.ABundledLicenseIsMissing	સાથે આપેલ એક લાઇસન્સ ખૂટે છે.
 UiText.AppearanceLocalProcessing	દેખાવ: {0} · સ્થાનિક પ્રક્રિયા
@@ -5031,7 +5031,7 @@ UiText.BookProof	{0} · BookProof
 UiText.BundledBooksDidNotProduceTheirExpectedEditorialDifferences	સાથે આપેલ પુસ્તકોમાં અપેક્ષિત સંપાદકીય તફાવતો મળ્યા નહીં.
 UiText.ChangeNavigationFailedMessage	ફેરફારો પર નેવિગેશન નિષ્ફળ ગયું: {0}
 UiText.CheckedSourceSelectedSuffix	 · તપાસેલ સ્રોત પસંદ થયો
-UiText.CodeComparisonHelp	કાચા સ્રોતનું દૃશ્ય. અર્થસૂચક ફેરફારોનાં નામ “ફેરફારો”માં છે; તફાવતનાં દૃશ્ય ચિહ્નો માટે ડિઝાઇન અથવા વિભાજિત દૃશ્ય વાપરો.
+UiText.CodeComparisonHelp	કાચા સ્રોતનું દૃશ્ય. સિમેન્ટિક ફેરફારોનાં નામ “ફેરફારો”માં છે; તફાવતનાં દૃશ્ય ચિહ્નો માટે ડિઝાઇન અથવા વિભાજિત દૃશ્ય વાપરો.
 UiText.ContinuousPositionDetail	સંપાદકના સળંગ પ્રવાહમાં રેન્ડર કરેલ શીટનો ક્રમાંક હોતો નથી.
 UiText.CouldNotOpenResourceMessage	સંસાધન ખોલી શકાયું નહીં: {0}
 UiText.Demo	ડેમો
@@ -5044,7 +5044,7 @@ UiText.DiscardThisDraft	આ ડ્રાફ્ટ છોડી દો
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	પુસ્તકના રંગ કે PDF સ્કૅન બદલ્યા વિના દસ્તાવેજનો ઘેરો કાગળ બતાવો.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	દસ્તાવેજો
-UiText.DraftComparisonHelp	સંપાદિત થયેલી આ પેન તેનો ડ્રાફ્ટ અથવા છેલ્લું માન્ય પૂર્વાવલોકન બતાવે છે, લાગુ કરેલ તફાવતનાં ચિહ્નો વિના. “સરખામણી” અને “ફેરફારો” લાગુ કરેલ સ્રોત વાપરે છે.
+UiText.DraftComparisonHelp	સંપાદિત થયેલું આ ફલક તેનો ડ્રાફ્ટ અથવા છેલ્લું માન્ય પૂર્વાવલોકન બતાવે છે, લાગુ કરેલ તફાવતનાં ચિહ્નો વિના. “સરખામણી” અને “ફેરફારો” લાગુ કરેલ સ્રોત વાપરે છે.
 UiText.EditableSharedDraft	સંપાદનયોગ્ય · સહિયારો ડ્રાફ્ટ
 UiText.Fonts	ફૉન્ટ
 UiText.Help	મદદ
@@ -5059,9 +5059,9 @@ UiText.LicensesAndThirdPartyNotices	લાઇસન્સ અને તૃતી
 UiText.LightDocumentPaper	દસ્તાવેજનો આછો કાગળ
 UiText.LinkedPreviewEditable	લિંક કરેલ પૂર્વાવલોકન · સંપાદનયોગ્ય
 UiText.MissingBundledResource	સાથે આપેલ સંસાધન ખૂટે છે: {0}
-UiText.NativePDFImageFontVerificationFailed	મૂળભૂત PDF/છબી/ફૉન્ટ ઘટકોની ચકાસણી નિષ્ફળ ગઈ.
-UiText.NativeSvgVerificationFailed	મૂળભૂત SVG રેન્ડરિંગની ચકાસણી નિષ્ફળ ગઈ.
-UiText.NativeTextShapingVerificationFailed	મૂળભૂત ટેક્સ્ટ શેપિંગની ચકાસણી નિષ્ફળ ગઈ.
+UiText.NativePDFImageFontVerificationFailed	નેટિવ PDF/છબી/ફૉન્ટ ઘટકોની ચકાસણી નિષ્ફળ ગઈ.
+UiText.NativeSvgVerificationFailed	નેટિવ SVG રેન્ડરિંગની ચકાસણી નિષ્ફળ ગઈ.
+UiText.NativeTextShapingVerificationFailed	નેટિવ ટેક્સ્ટ શેપિંગની ચકાસણી નિષ્ફળ ગઈ.
 UiText.NoPdf	PDF નથી
 UiText.EpubEditor	EPUB સંપાદક
 UiText.OpenStylesheet	સ્ટાઇલશીટ ખોલો
@@ -5075,7 +5075,7 @@ UiText.PdfDocumentStatus	PDF · {0} · ફક્ત વાંચવા માટ
 UiText.PdfThreeWayLayout	PDF 3-માર્ગી
 UiText.PreviewWindowTitle	BookProof · ડિઝાઇનનું પૂર્વાવલોકન
 UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved	પ્રોજેક્ટની તત્કાલીન સ્થિતિ સચવાઈ; પછીના ફેરફારો ન સાચવેલ છે
-UiText.ReadOnlyOriginal	ફક્ત વાંચવા માટે મૂળ
+UiText.ReadOnlyOriginal	મૂળ (ફક્ત વાંચવા માટે)
 UiText.RecoveryCopyCouldNotBeWritten	પુનઃપ્રાપ્તિ વર્ઝન લખી શકાયું નહીં: {0}
 UiText.RecoveryCouldNotBeRestored	પુનઃપ્રાપ્તિ વર્ઝન પુનઃસ્થાપિત કરી શકાયું નહીં: {0}
 UiText.RenderedSheetPosition	સંપાદક શીટ {0}/{1}
@@ -5089,14 +5089,14 @@ UiText.SaveFileTitle	આ રૂપે સાચવો
 UiText.SaveProjectThenClose	પ્રોજેક્ટ સાચવો, પછી બંધ કરો
 UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	આગળ વધતાં પહેલાં વર્તમાન પ્રોજેક્ટ સાચવવો છે? “સાચવો”માં સ્રોતના બધા ડ્રાફ્ટ સામેલ થાય છે. “છોડી દો” ખુલ્લી અને નિષ્ક્રિય ફાઇલોના લાગુ ન કરેલ બધા સ્રોત ડ્રાફ્ટ છોડી દે છે. “રદ કરો” વર્તમાન સત્ર ચાલુ રાખે છે.
 UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	PDF બદલતાં પહેલાં વર્તમાન પ્રોજેક્ટ સાચવવો છે? “સાચવ્યા વિના બદલો” પુસ્તકના બધા ડ્રાફ્ટ રાખે છે, પણ નવા સ્કૅન માટે કૅલિબ્રેશન અને PDF ચકાસણી રીસેટ કરે છે.
-UiText.ShowDocumentPages	પુસ્તકને તેનાં પોતાનાં પૃષ્ઠ ચિહ્નો પર છાપેલાં પૃષ્ઠોમાં વહેંચો; ચિહ્નો વિનાનું પુસ્તક એક જ શીટ રહે છે
+UiText.ShowDocumentPages	પુસ્તકને તેનાં પોતાનાં પૃષ્ઠ ચિહ્નો પર મુદ્રિત પૃષ્ઠોમાં વહેંચો; ચિહ્નો વિનાનું પુસ્તક એક જ શીટ રહે છે
 UiText.ShowTheOptionalRuler	વૈકલ્પિક માપપટ્ટી બતાવો
 UiText.SourceAnalysisUnavailableSuffix	 · ફોલ્ડિંગ/જોડી મેળવણી અનુપલબ્ધ
-UiText.SourceColumnsBalanced	સ્રોત કૉલમ સમાન થયા
+UiText.SourceColumnsBalanced	સ્રોત કૉલમ સમાન થઈ
 UiText.SourceFoldingLimitSuffix	 · વિસ્તારોની મર્યાદા: {0}
 UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged	સ્રોતનું ફોલ્ડિંગ અપડેટ થયું · પુસ્તકની ટેક્સ્ટ અને ડ્રાફ્ટનો ઇતિહાસ યથાવત્{0}
 UiText.SourcePosition	{0} · {1} · સ્રોત {2}:{3}
-UiText.SourceRegionLimitHelp	\nઅનુક્રમિત થતા ફોલ્ડ વિસ્તારો અને ટૅગ/કૌંસની જોડીઓની મર્યાદા: {0}.
+UiText.SourceRegionLimitHelp	\nઇન્ડેક્સ થતા ફોલ્ડ વિસ્તારો અને ટૅગ/કૌંસની જોડીઓની મર્યાદા: {0}.
 UiText.SourceRegionLimitSuffix	 · ફોલ્ડ/હાઇલાઇટ વિસ્તારોની મર્યાદા આવી ગઈ
 UiText.SourceSelectedLanguageMenu	પસંદ કરેલ એલિમેન્ટની ભાષા…
 UiText.StartOpenBook	શરૂ કરવા EPUB ખોલો
@@ -5108,7 +5108,7 @@ UiText.ThisFindingDescribesCommittedContentItsSourceHasA	આ તારણ લા
 UiText.UnhandledNonExceptionObject	ન સંભાળાયેલ, Exception સિવાયનો ઑબ્જેક્ટ: {0}
 UiText.Utf8	UTF-8
 UiText.Utf8OnApply	લાગુ કરતાં UTF-8
-UiText.ValidationProfileChanged	માન્યતા ચકાસણીની પ્રોફાઇલ બદલાઈ · માન્યતા ચકાસણી અને નિકાસ તે વાપરે છે · તેને રાખવા પ્રોજેક્ટ સાચવો
+UiText.ValidationProfileChanged	માન્યતા પ્રોફાઇલ બદલાઈ · માન્યતા ચકાસણી અને નિકાસ તે વાપરે છે · તેને રાખવા પ્રોજેક્ટ સાચવો
 UiText.ValidationStatusName	માન્યતા ચકાસણી: {0}
 UiText.WaitForTheCurrentToolOrDocumentOperation	વર્તમાન ટૂલ અથવા દસ્તાવેજની ક્રિયા પૂરી થાય ત્યાં સુધી રાહ જુઓ.
 UiText.Xhtml	XHTML
@@ -5116,7 +5116,7 @@ UiText.ClipboardUnavailable	સિસ્ટમનું ક્લિપબોર
 UiText.ContentCommandUnavailableForSource	પસંદ કરેલ સ્રોત માટે આ આદેશ અનુપલબ્ધ છે.
 UiText.ReplaceResourceCommand	બદલો…
 UiText.TheImageCannotBeDecoded	છબી ડીકોડ કરી શકાતી નથી.
-UiText.EditingGuidesHelp	ફક્ત દૃશ્ય માટેની નિશાનીઓ: · સ્પેસ, → ટૅબ, ° નૉનબ્રેકિંગ સ્પેસ, ¬ સૉફ્ટ હાઇફન, ↵ લાઇન વિરામ, ¶ ફકરાનો અંત. કૉપિ અને નિકાસમાં મૂળ ટેક્સ્ટ જ રહે છે.
+UiText.EditingGuidesHelp	ફક્ત દૃશ્ય માટેની નિશાનીઓ: · સ્પેસ, → ટૅબ, ° નૉન-બ્રેકિંગ સ્પેસ, ¬ સૉફ્ટ હાઇફન, ↵ લાઇન વિરામ, ¶ ફકરાનો અંત. કૉપિ અને નિકાસમાં મૂળ ટેક્સ્ટ જ રહે છે.
 UiText.AnalyzedSourcePosition	{0} · {1} · {2}:{3}
 UiText.AnalyzedResourcePosition	{0} · {1}
 UiText.InterfaceLanguageApplied	ઇન્ટરફેસની ભાષા: {0} · ખુલ્લું કાર્યસ્થાન હવે તે વાપરે છે · પુસ્તકની ભાષા યથાવત્ છે
@@ -5127,10 +5127,10 @@ UiText.RefreshCanceled	રદ થયું · આગલા રિફ્રેશ
 UiText.WorkRefreshing	સરખામણી અને લેઆઉટ થાય છે…
 UiText.WorkValidating	માન્યતા ચકાસાય છે…
 UiText.WorkRenderingPdf	PDF પૃષ્ઠ રેન્ડર થાય છે…
-UiText.WorkSearching	શોધાય છે…
+UiText.WorkSearching	શોધ ચાલુ છે…
 UiText.InterfaceEventOperation	ઇન્ટરફેસની ક્રિયા
 UiText.SearchEverywhereWithShortcuts	બધે શોધો (Shift બે વાર); ફક્ત આદેશો: {0}
-UiText.PageBreaksHelp	પુસ્તકનાં પોતાનાં છાપેલાં પૃષ્ઠોનાં ચિહ્નો (doc-pagebreak) તેમનાં પૃષ્ઠ લેબલ સાથે દોરે છે. BookProof ક્યારેય પૃષ્ઠ વિરામ ઉપજાવતું નથી: ચિહ્નો વિનાના પુસ્તકમાં કોઈ વિરામ દેખાતો નથી.
+UiText.PageBreaksHelp	પુસ્તકનાં પોતાનાં મુદ્રિત પૃષ્ઠોનાં ચિહ્નો (doc-pagebreak) તેમનાં પૃષ્ઠ લેબલ સાથે દોરે છે. BookProof ક્યારેય પૃષ્ઠ વિરામ ઉપજાવતું નથી: ચિહ્નો વિનાના પુસ્તકમાં કોઈ વિરામ દેખાતો નથી.
 UiText.MacLaunchPermissionPrompt	macOSએ BookProofની સહી વિનાની આ નકલને ક્વૉરન્ટીન કરી છે. તેના સ્રોત પર વિશ્વાસ હોય, તો ફક્ત આ નકલને ખોલવાની મંજૂરી આપવી છે? [y/N]
 UiText.MacLaunchNeedsTerminal	ડાઉનલોડ કરેલ આ નકલ ખોલતાં પહેલાં તેની સમીક્ષા કરીને મંજૂરી આપવા Terminalમાં BookProof.sh ચલાવો.
 UiText.MacLaunchCanceled	BookProofની શરૂઆત રદ થઈ.
@@ -5156,8 +5156,8 @@ UiText.RemoveSourceTitle	પ્રોજેક્ટમાંથી {0} દૂ�
 UiText.ZoteroUpdateRecordsTitle	Zoteroમાંથી રેકૉર્ડ અપડેટ કરો
 UiText.LineHeight	લાઇનની ઊંચાઈ
 UiText.ComparisonNeedsAnOriginal	સંશોધિત પાઠ સાથે સરખાવવા મૂળ પુસ્તક અથવા PDF પસંદ કરો
-UiText.WorkspaceEditTitle	સંપાદિત કરો
-UiText.WorkspaceCompareTitle	સરખાવો
+UiText.WorkspaceEditTitle	સંપાદન
+UiText.WorkspaceCompareTitle	સરખામણી
 UiText.WorkspaceReadingTitle	વાંચન
 UiText.WorkspacePrintTitle	પ્રિન્ટ / ટાઇપસેટિંગ
 UiText.WorkspaceStructureTitle	માળખું
@@ -5203,7 +5203,7 @@ UiText.PrintGroupOutput	આઉટપુટ
 UiText.PrintGroupSheet	શીટ અને બાઇન્ડિંગ
 UiText.PrintGroupRange	આઉટપુટ રેન્જ
 UiText.PrintGroupPreflight	પ્રીફ્લાઇટ
-UiText.PrintCategory	પ્રિન્ટ કરો
+UiText.PrintCategory	પ્રિન્ટ
 UiText.PrintCoverFilePick	બદલી માટે કવરની છબી પસંદ કરો
 UiText.PrintPreviewCaption	પ્રિન્ટ પૂર્વાવલોકન
 UiText.ReferencesNotIncluded	આ આવૃત્તિમાં સંદર્ભનાં ટૂલ સામેલ નથી.
@@ -5254,7 +5254,7 @@ ValidationErrors.InspectionRuleExecutableUrl	એક્ઝિક્યૂટે�
 ValidationErrors.InspectionRuleExternalCssResource	બાહ્ય CSS સંસાધન
 ValidationErrors.InspectionRuleExternalResource	બાહ્ય સંસાધન
 ValidationErrors.InspectionRuleFootnoteAdded	ફૂટનોટ ઉમેરાઈ
-ValidationErrors.InspectionRuleFootnoteAnchorContextChanged	ફૂટનોટના ઍન્કરનો સંદર્ભ બદલાયો
+ValidationErrors.InspectionRuleFootnoteAnchorContextChanged	ફૂટનોટના ઍન્કરની આસપાસની ટેક્સ્ટ બદલાઈ
 ValidationErrors.InspectionRuleFootnoteBodies	ફૂટનોટની ટેક્સ્ટ
 ValidationErrors.InspectionRuleFootnoteLabelChanged	ફૂટનોટનું લેબલ બદલાયું
 ValidationErrors.InspectionRuleFootnoteMoved	ફૂટનોટ ખસેડાઈ
@@ -5265,11 +5265,11 @@ ValidationErrors.InspectionRuleFootnoteRemoved	ફૂટનોટ દૂર થ�
 ValidationErrors.InspectionRuleFootnoteTextChanged	ફૂટનોટની ટેક્સ્ટ બદલાઈ
 ValidationErrors.InspectionRuleGeneratedCssContent	જનરેટ કરેલ CSS કન્ટેન્ટ
 ValidationErrors.InspectionRuleHiddenContent	છુપાયેલ કન્ટેન્ટ
-ValidationErrors.InspectionRuleImport	આયાત કરો
+ValidationErrors.InspectionRuleImport	આયાત
 ValidationErrors.InspectionRuleInlineStyle	ઇનલાઇન શૈલી
-ValidationErrors.InspectionRuleMissingFootnoteBacklink	ફૂટનોટની પાછી લાવતી લિંક ખૂટે છે
+ValidationErrors.InspectionRuleMissingFootnoteBacklink	ફૂટનોટની બૅકલિંક ખૂટે છે
 ValidationErrors.InspectionRuleMissingStylesheet	સ્ટાઇલશીટ ખૂટે છે
-ValidationErrors.InspectionRulePageContextChanged	પૃષ્ઠનો સંદર્ભ બદલાયો
+ValidationErrors.InspectionRulePageContextChanged	પૃષ્ઠની આસપાસની ટેક્સ્ટ બદલાઈ
 ValidationErrors.InspectionRulePageIdMissing	પૃષ્ઠનું ID ખૂટે છે
 ValidationErrors.InspectionRulePageLabelChanged	પૃષ્ઠનું લેબલ બદલાયું
 ValidationErrors.InspectionRulePageLabelMissing	પૃષ્ઠનું લેબલ ખૂટે છે
@@ -5286,11 +5286,11 @@ ValidationErrors.InspectionRuleUnreferencedFootnote	સંદર્ભ વિન
 ValidationErrors.InspectionSideBySideContext	પહેલાં\n{0}\n\nપછી\n{1}
 ValidationErrors.InspectionWholeBookLocation	આખું પુસ્તક
 ValidationErrors.InvalidProfile	અમાન્ય પ્રોફાઇલ.
-ValidationErrors.ProfileDisallowsInlineFormatting	માન્યતા ચકાસણીની સક્રિય પ્રોફાઇલ કૉપિ કરેલ ઇનલાઇન ફૉર્મેટિંગની મંજૂરી આપતી નથી.
+ValidationErrors.ProfileDisallowsInlineFormatting	સક્રિય માન્યતા પ્રોફાઇલ કૉપિ કરેલ ઇનલાઇન ફૉર્મેટિંગની મંજૂરી આપતી નથી.
 ValidationErrors.ProfileFindingsAndMore	{0} અને બીજાં {1}
-ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges	માન્યતા ચકાસણીની સક્રિય પ્રોફાઇલ {0}ની મંજૂરી આપતી નથી. ડ્રાફ્ટ સંપાદિત કરો અથવા પ્રોફાઇલ જાતે બદલો; ડ્રાફ્ટ જળવાયા છે.
+ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges	સક્રિય માન્યતા પ્રોફાઇલ {0}ની મંજૂરી આપતી નથી. ડ્રાફ્ટ સંપાદિત કરો અથવા પ્રોફાઇલ જાતે બદલો; ડ્રાફ્ટ જળવાયા છે.
 ValidationErrors.TheDraftsWouldBreakTheBook	આ ડ્રાફ્ટ લાગુ કરવાથી આ સમસ્યા ઊભી થાય: {0}. ડ્રાફ્ટ સુધારો; તે જળવાયા છે અને પુસ્તક યથાવત્ છે.
-ValidationErrors.TheValidationProfileIsMissing	માન્યતા ચકાસણીની પ્રોફાઇલમાં {0} ખૂટે છે.
+ValidationErrors.TheValidationProfileIsMissing	માન્યતા પ્રોફાઇલમાં {0} ખૂટે છે.
 ValidationErrors.UnknownInlineFormatting	કૉપિ કરેલ ઇનલાઇન ફૉર્મેટિંગમાં અસમર્થિત પ્રકાર છે.
 WorkspaceModelErrors.AutocorrectListNeedsThreeColumns	બદલીની દરેક પંક્તિમાં ટૅબથી અલગ કરેલ બરાબર ત્રણ કૉલમ જોઈએ.
 WorkspaceModelErrors.ConflictingAutocorrectRule	શબ્દ {0} માટે {1}માં પરસ્પર વિરોધી બદલી છે.
@@ -5301,7 +5301,7 @@ WorkspaceModelErrors.InvalidProofingTerm	અક્ષરોવાળો શબ�
 WorkspaceModelErrors.InvalidTypographyOptions	ટાઇપોગ્રાફી સુધારાનાં સેટિંગ અમાન્ય છે.
 WorkspaceModelErrors.InvalidTypographySubstitution	old => new રૂપમાં ખાલી ન હોય તેવી અક્ષરશઃ પૅટર્ન અને માન્ય બદલી લખો.
 WorkspaceModelErrors.ProofingReplacementNotOffered	આ તારણ આ બદલી સૂચવતું નથી.
-WorkspaceModelErrors.SelectTextToAnnotate	પહેલાં ટીકા ઉમેરવાની ટેક્સ્ટ પસંદ કરો.
+WorkspaceModelErrors.SelectTextToAnnotate	જેના પર ટીકા કરવી હોય તે ટેક્સ્ટ પહેલાં પસંદ કરો.
 WorkspaceModelErrors.SelectTypographyCorrections	પૂર્વાવલોકન પહેલાં ઓછામાં ઓછો એક ચોક્કસ સુધારો પસંદ કરો.
 WorkspaceModelErrors.TypographyLanguageRequired	અવતરણ ચિહ્ન, શબ્દ જોડાણ અથવા OCR સુધારા માટે માન્ય ભાષા ટૅગ પસંદ કરો.
 ZoteroDesktopErrors.CredentialStoreRefused	સિસ્ટમના ઓળખપત્ર સ્ટોરેજે વિનંતી નકારી અથવા તે નિષ્ફળ ગઈ.

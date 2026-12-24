@@ -284,3 +284,8 @@ Underline	अधोरेखा
 ! Key, keyboard, browser	कुञ्चिका; कुञ्चिकाफलकम्; जालदर्शकम्
 ! Reference (link or ID)	निर्देशः; citation reference सन्दर्भः
 ! Side	पक्षः; कागदस्य पार्श्वम्
+! EPUB package	EPUB-पोटलिका (सम्पुटम् इति folder एव); container EPUB-आधारः
+! Move, wrap, on/off	move स्थानान्तरं नीयताम्, स्थानान्तरणम्; wrap परिवेष्ट्यताम्, unwrap उद्वेष्ट्यताम्; On सक्रियम्, Off निष्क्रियम्
+! Comment, prefix, root, namespace	टीका; उपसर्गः; आदितत्त्वम्; नामक्षेत्रम्
+! Space, address, encoding	whitespace रिक्तस्थानम्; web address जालस्थानम्; encoding अक्षरसङ्केतनम्
+! Body, breaks	body प्रलेखदेहः; line break पङ्क्तिभङ्गः; section break प्रकरणभङ्गः; thematic break विषयभङ्गः

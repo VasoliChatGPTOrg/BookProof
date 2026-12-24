@@ -75,3 +75,5 @@
 | विसर्पः | creep | vi + sṛp “creep” |
 | बन्धनावकाशः | gutter | “room for the binding” |
 | पृष्ठनिवेशनम् | imposition | “placing of pages” |
+| पोटलिका | package (EPUB) | classical “bundle” |
+| विषयभङ्गः | thematic break | “break of the subject” |

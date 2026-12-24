@@ -1,0 +1,300 @@
+1	HTML
+2	+ {0}  {1}
+3	− {0}  {1}
+4	Adassitā aññā parivattitā pantiyo: {0}.
+5	Pabbe yojehi
+6	Sampaṭicchito · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	Paṭikkhitto · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	{2} iti lekhe “{1}” iti vidhino vikāro {0}: {3}. Phaladāyī {4} pubbe: {5}; pacchā: {6}.
+9	{2} iti lekhe “{1}” iti vidhino vikāro {0}: {3}. Phaladāyī {4} pubbe: {5}; pacchā: {6}. Rītipatte important iti lañchitā paññatti navaṃ paññattiṃ abhibhavati.
+10	{0} ({1})
+11	Rītikiccāni
+12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	Uccinako
+14	Upanītā vikārā: {0}. Uccinitāni aṅgāni: {1}. Parivattitā lekhā: {2}. Rītipattena abhibhūtā vikārā: {3}.
+15	Vidhī āvaliyā anukkamena pavattanti. Ekeko vidhi sodhitassa pāṭhalekhesu attano uccinakena uccinitānaṃ aṅgānaṃ style-visesanaṃ parivatteti; na kiñci rītipattaṃ sampādīyati, na kiñci ānīyati vā pavattīyati vā. Vīmaṃsā na kiñci parivatteti; “Yojehi” sampaṭicchite vikāre ekena kammena likhati, yaṃ “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
+16	Vattamānaṃ yuttividhānaṃ pantigatā rītiyo nānujānāti, tasmā “Yojehi” paṭikkhipīyissati; paṭhamaṃ tā yuttividhāne anujānāhi.
+17	style-visesanaṃ
+18	apaññattaṃ
+19	Sampaṭicchito · {0}. {1} · {2} · {3}: {4} → {5}
+20	Sampaṭicchituṃ na sakkā · {0}. {1} · {2} · {3}: {5} iti lekhe sambandho “{4}” niddisati
+21	Paṭikkhitto · {0}. {1} · {2} · {3}: {4} → {5}
+22	Kiccaṃ
+23	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	Uccinako vā XPath vā
+25	Upanītā vikārā: {0}. Uccinitāni aṅgāni: {1}. Parivattitā lekhā: {2}. Sambandhacchedakā vikārā: {3}.
+26	Vidhī āvaliyā anukkamena pavattanti. Ekeko vidhi sodhitassa pāṭhalekhānaṃ body-aṅge aṅgāni uccināti CSS-uccinakena vā slash-saññāya ārabhantena XPath-vacanena vā (aṅganāmāni h: iti upasaggaṃ gaṇhanti), tesaṃ nāmaṃ parivatteti, tāni veṭheti, nibbeṭheti, apaneti vā, ekaṃ visesanaṃ vā parivatteti. Uccinakā lekhe tathā paṭhanti yathā te sabbavidhīnaṃ pavattanato pubbe honti. Yantalekhā, ghaṭanāsu pavattakā, antoṭhapitāni vatthūni, dūraniddesā ca paṭikkhipīyanti; yo vikāro sambandhaṃ chindeyya, taṃ sampaṭicchituṃ na sakkā. Vīmaṃsā na kiñci parivatteti; “Yojehi” sampaṭicchite vikāre ekena kammena likhati, yaṃ “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
+27	(apanītaṃ)
+28	Lakkhaṭṭhānaṃ
+29	Pabhavassa uccinakena uccinitāni aṅgāni tasmiṃyeva lekhe lakkhaṭṭhānassa uccinakena uccinitassa ekassa aṅgassa purato vā pacchato vā anto vā nehi. CSS-uccinako vā / iti vā ( iti vā ārabhantaṃ XPath-vacanaṃ vā anuññātaṃ. Vīmaṃsā na kiñci parivatteti; ID-nāmāni attano aṅgehi saha gacchanti, tasmā sambandhā na chijjanti.
+30	{0}: {1} netuṃ na sakkā: {2}
+31	{0}: {1} → {2}; gacchantāni ID-nāmāni: {3}
+32	Yato pantiyo nīyanti yattha ca pakkhipīyanti
+33	natthi
+34	Kiṃ nīyeyyāti passituṃ “Pubbadassanaṃ” pavattehi.
+35	Netabbānaṃ aṅgānaṃ uccinako potthake na kiñci uccināti.
+36	Ṭhānaṃ
+37	Lakkhaṭṭhānassa pacchato
+38	Lakkhaṭṭhānassa purato
+39	Lakkhaṭṭhānassa ādimhi
+40	Lakkhaṭṭhānassa ante
+41	Upanītāni nayanāni
+42	Netabbāni aṅgāni: {0}; lekhā: {1}.
+43	lakkhaṭṭhānaṃ ekato adhikāni aṅgāni uccināti
+44	lakkhaṭṭhānaṃ nīyamānassa aṅgassa anto hoti
+45	lakkhaṭṭhānaṃ imasmiṃ lekhe natthi
+46	lakkhaṭṭhānaṃ tattha imāni aṅgāni na gaṇhāti
+47	Eko lekho nayanaṃ paṭikkhipati; na kiñci likhituṃ sakkā.
+48	Netabbāni aṅgāni
+49	Sampaṭiccha
+50	Sabbaṃ sampaṭiccha
+51	Sampaṭicchitā: {0} / {1}.
+52	Sampaṭicchite vikāre yojehi
+53	Sampaṭicchito · {0}. {1} · {2}: “{3}” → “{4}”
+54	Paṭikkhitto · {0}. {1} · {2}: “{3}” → “{4}”
+55	sampaṭicchito
+56	paṭikkhitto
+57	Upanītā vikārā
+58	Sampaṭicchitehi vikārehi saha pabhavo
+59	Pubbe pabhavo
+60	{2} iti lekhe “{1}” iti vidhino vikāro {0}: {3}.
+61	{2} iti lekhe “{1}” iti vidhino vikāro {0}: {3}. So vikārehi {4} likhitaṃ pāṭhaṃ paṭhati, tasmā tehi saheva sampaṭicchīyati, tesaṃ mūlapāṭhassa ṭhāne ca dassīyati.
+62	Pubbe ca pacchā ca pabhavaṃ saṃsandituṃ ekaṃ vikāraṃ uccina.
+63	Yathālikhito pabhavo
+64	Vīmaṃsā
+65	{0} {1}
+66	Vīmaṃsā paṭikkhittā: {0}
+67	Vidhīhi kātabbe vikāre dassetuṃ vīmaṃsaṃ pavattehi. Yāva te na yojesi, tāva na kiñci parivattati.
+68	Vidhī sodhitassa paṭilipīsu pavattanti…
+69	“{0}” iti vidhi eva pavatto; “Yojehi” tasseva sampaṭicchite vikāre likhati.
+70	Uccinitaṃ vidhiṃ vīmaṃsa
+71	Vīmaṃsāya pacchā vidhī parivattitā. Imesaṃ vidhīnaṃ vikāre dassetuṃ taṃ puna pavattehi.
+72	Upanītā vikārā: {0}. Anurūpāni: {1}. Parivattitā lekhā: {2}. Laṅghitāni suññāni anurūpāni: {3}.
+73	↵
+74	Paṭikkhipa
+75	Sabbaṃ paṭikkhipa
+76	Vidhiṃ āropehi
+77	Vidhi {0}
+78	Vidhinā paṭhitabbā lekhā
+79	Vidhi pavattati
+80	Anurūpaṃ
+81	Vidhī
+82	Yathālikhito pāṭho
+83	Akkharākāraṃ rakkha
+84	Adho nehi
+85	Uddhaṃ nehi
+86	Nāmaṃ
+87	Idāni vidhī na santi. Ārabhituṃ vidhiṃ āropehi.
+88	Gavesa
+89	Niyatākāro
+90	Vidhiṃ apanehi
+91	Iminā ādisa
+92	{0}. {1}
+93	{0} · vikārā: {1}, anurūpāni: {2}
+94	{0} (nivārito)
+95	{0} (pavattituṃ na sakkā)
+96	Visayo
+97	Sabbe pāṭhalekhā
+98	Uccinitā lekhā
+99	Sakalapadāneva
+100	Vidhī nīhara
+101	Nīhaṭā vidhī: {0}; lakkhaṃ: {1}.
+102	Vidhī āvaliyā anukkamena sodhitassa pāṭhalekhānaṃ pāṭhe pavattanti, na kadāci lañchanesu. Vīmaṃsā na kiñci parivatteti; “Yojehi” sampaṭicchite vikāre ekena kammena likhati, yaṃ “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
+103	Vidhī ānehi
+104	Ānītā vidhī: {0}; pabhavo: {1}. Vīmaṃsaṃ puna pavattehi.
+105	Vidhī na nīhaṭā: {0}
+106	Vidhī na ānītā: {0}
+107	⇥
+108	{0}. Sādhakaṃ: {1}
+109	{0} · {1}
+110	balavā nicchayo
+111	mando nicchayo
+112	majjhimo nicchayo
+113	− {0}
+114	+ {0}
+115	 
+116	; 
+117	{0}: {1}
+118	Sodhitassa sabbesu pāṭhalekhesu OCR-pāṭhassa paṭisaṅkharaṇāni upaneti. Sabbe vidhī nivāritā honti yāva te na pavattesi; vidhi ca tattheva vikāraṃ upaneti yattha sādhakaṃ upatthambheti. Ṭippaniyo, sambandhā, sātthakāni suññāni saññāṇāni ca rakkhīyanti. Pubbadassanaṃ sodhitassa ca tassa yuttānaṃ pubbalekhānañca paṭilipiyo paṭhati. Ekekaṃ upadesaṃ sādhakena saha upaparikkha, tato sampaṭicchite ekena kammena yojehi, yaṃ “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
+119	ASCII-akkharayojanā (hānisahitā)
+120	Saññāṇavantāni akkharāni ASCII-akkharehi likhati, yathā đ iti dj, ß iti ss. Sabbo vikāro kiñci hāpeti ovādañca vahati; yassa padassa ASCII-akkharayojanā natthi, yathā Kirillikapadassa, taṃ yathālikhitaṃ tiṭṭhati.
+121	{0} ⚠
+122	Serbikā: Kirillikāto Lātinikaṃ
+123	Sodhitassa sabbesu pāṭhalekhesu ganthakārassa pāṭhaṃ samānīkaroti, na kadāci lañchanāni, visesanāni, vaṇṇanā, saṅketaṃ, ṭhānanāmāni vā. Pubbadassanaṃ sodhitassa ca tassa yuttānaṃ pubbalekhānañca paṭilipiyo paṭhati; ekekaṃ vikāraṃ upaparikkha, sampaṭicchite ca ekena kammena yojehi, yaṃ “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
+124	Samānīkaraṇaṃ
+125	Serbikā: Lātinikāto Kirillikaṃ
+126	Taṃ likhite vidhī nissaṃsayaṃ anugacchati.
+127	Sabbā uddharaṇasaññā, lopasaññā, rekhā ca ASCII-akkharehi likhati tesaṃ yantavidhānānaṃ atthāya, yāni aññaṃ na gaṇhanti.
+128	Saralā virāmasaññā
+129	Yassa pāṭhassa bhāsā Serbikā, tassa sakalapadāni parivatteti. Aññabhāsāya pāṭho, videsikapadāni, Romakā aṅkā, saṅketo, ṭhānanāmāni ca yathālikhitāni tiṭṭhanti; saṃsayitaṃ lj, nj, dž vā sambhavanto Romako aṅko vā ovādena saha parivattīyati.
+130	Uddharaṇasaññā, lopalakkhaṇāni, rekhā, lopasaññā ca ekekassa pāṭhassa bhāsāya cārittena likhati: Serbikāya „…“, Aṅgalikāya “…”. Bhāsārahito pāṭho potthakassa bhāsaṃ anugacchati; dutiyarahitā saññā yathālikhitā tiṭṭhati.
+131	Bhāsānugatā virāmasaññā
+132	Apaññattabhāsaṃ pāṭhampi parivattehi
+133	{2} iti lekhe vikāro {0} ({1}): {3}. {4}
+134	{0} · {1}
+135	{0}: “{1}” · {2}
+136	Yathālikhitāni ṭhapitāni
+137	Pubbadassanaṃ
+138	Vikāre dassetuṃ pubbadassanaṃ pavattehi. Yāva sampaṭicchite na yojesi, tāva na kiñci parivattati.
+139	Sodhitassa paṭilipiyo paṭhīyanti…
+140	Pubbadassanato pacchā vikappā parivattitā. Imesaṃ vikappānaṃ vikāre dassetuṃ pubbadassanaṃ puna pavattehi.
+141	Upanītā vikārā: {0}. Parivattitā lekhā: {1}. Yathālikhitāni ṭhapitāni ṭhānāni: {2}.
+142	Vavatthaṃ rakkha
+143	chedo natthi
+144	purato piṭṭhacchedo
+145	dakkhiṇe piṭṭhe ārabhati
+146	vāme piṭṭhe ārabhati
+147	 / 
+148	Anurūpaṃ {0}: {2} iti lekhe {1}, panti {3}, thambho {4}, aṅgaṃ <{5}>, khīlo #{6}. Pabhavo yathālikhito dassīyati; potthako na parivattīyati.
+149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	Vavatthāya anurūpāni passituṃ pubbadassanaṃ pavattehi. Pubbadassanaṃ na kiñci parivatteti.
+151	Pubbadassanato pacchā vavatthā parivattitā. Imissā vavatthāya anurūpāni passituṃ pubbadassanaṃ puna pavattehi.
+152	Sodhitassa paṭhanakkame sabbesu lekhesu muddanaṃ kattha paricchedārambhe, piṭṭhacchede, paṭhanārambhaṃ, paṭhamaṃ rūpaṃ, mātikāvatthūni ca vindatīti pubbe dasseti. Pubbadassanaṃ sodhitassa ca tassa yuttānaṃ pubbalekhānañca paṭilipiyo paṭhati, ekekañca anurūpaṃ lekhena, pantiyā, thambhena, aṅgena ca saha dasseti. Potthake na kiñci parivattati: “Vavatthaṃ rakkha” imaṃ vavatthaṃ muddanavidhāne ekena kammena rakkhati, yaṃ guṇadassakassa “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
+153	Saṇṭhānagavesanaṃ
+154	Paricchedārambho ({0})
+155	Mātikābhūmi {0}
+156	Chedavidhi ({0})
+157	Paṭhamaṃ rūpaṃ, muddanato apanītaṃ: {0}
+158	Paṭhanaṃ ettha ārabhati
+159	uparirekhā, {0}
+160	Paricchedārambhā: {0}. Piṭṭhacchedā: {1}. Mātikāvatthūni bhūmivasena: {2}. Apaṭhitā lekhā: {3}.
+161	Apaṭhitā lekhā
+162	CSS-pabbaṃ āropehi
+163	HTML-pabbaṃ āropehi
+164	Nayanapabbaṃ āropehi
+165	Pāṭhapabbaṃ āropehi
+166	Kammakkamassa pabbāni ({0}) lekhesu ({1}) ekena kammena yojitāni.
+167	Uccinitāni pabbāni yojehi
+168	{0} (paṭikkhittaṃ vikāraṃ nissito)
+169	{0} (navo)
+170	{0}. {1} · {2}: “{3}” → “{4}”
+171	; 
+172	Kammakkamena parivattetabbā lekhā
+173	Upanītā vikārā
+174	Purimena paṭikkhepena ito paraṃ na upanītā: {0}
+175	Kammakkamo puna pavatto. Likhitā vikārā: {0}; paṭikkhittā: {1}; ito paraṃ na upanītā: {2}.
+176	Uccinitassa lekhassa parivattitā pantiyo
+177	Kammakkamaṃ vīmaṃsa
+178	Vīmaṃsā nisedhitā; na kiñci parivattitaṃ.
+179	Kammakkamaṃ yojetuṃ na sakkā: {0}
+180	Kammakkamo parivattito; yojanato pubbe taṃ vīmaṃsa.
+181	Pabbaṃ {0} / {1}: {2}
+182	Vīmaṃsā ārabhati…
+183	Vīmaṃsā: pavattāni pabbāni: {0}, vikārā: {1}, lekhā: {2}. Idāni na kiñci yojitaṃ.
+184	Vidhī sampādehi
+185	Kammakkamaṃ nīhara
+186	Kammakkamaṃ ānehi
+187	Nayanaṃ
+188	Pabbaṃ apanehi
+189	{0}. {1}: vikārā {2}, lekhā {3}
+190	{0}. {1}: paṭikkhittaṃ — {2}
+191	{0}. {1}: na pavattaṃ
+192	Pabbavasena vīmaṃsā
+193	Pabbaṃ {0} sabbesu pāṭhalekhesu pavattati.
+194	Pabbassa {0} vidhī rakkhitā; kammakkamaṃ puna pavattehi.
+195	Pabbaṃ {0} idāni pabbaṃ {1} hutvā pavattati.
+196	Pabbaṃ {0} nivāritaṃ.
+197	Pabbaṃ {0} puna pavattati.
+198	Pabbaṃ {0} kammakkamato apanītaṃ.
+199	Ekekassa pabbassa phalaṃ; uccinitāni pabbāni yojīyanti
+200	{0}. {1} · {2} · vidhī: {3}
+201	{0}. {1} · {2} · vidhī: {3} · nivāritaṃ
+202	Yesu lekhesu uccinitaṃ pabbaṃ pavattati (na kiñci uccinitaṃ: sabbe pāṭhalekhā)
+203	Pabbaṃ {0} uccinitesu lekhesu ({1}) pavattati.
+204	Kammakkamassa pabbāni
+205	Pavattehi vā nivārehi vā
+206	Sampaṭicchitā vikārā sabbe lekhe yathāpubbaṃ ṭhapenti, tasmā na kiñci likhitaṃ.
+207	Sampaṭicchitā CSS-vikārā ({0}) sodhitassa lekhesu ({1}) ekena kammena yojitā; “Nivattehi” taṃ paṭinivatteti.
+208	Sampaṭicchitā anumānikā upadesā ({0}) sodhitassa lekhesu ({1}) ekena kammena yojitā; “Nivattehi” taṃ paṭinivatteti.
+209	Sampaṭicchitā HTML-vikārā ({0}) sodhitassa lekhesu ({1}) ekena kammena yojitā; “Nivattehi” taṃ paṭinivatteti.
+210	Nītāni aṅgāni: {0}; lekhā: {1}.
+211	Sampaṭicchitā samānīkaraṇavikārā ({0}) sodhitassa lekhesu ({1}) ekena kammena yojitā; “Nivattehi” taṃ paṭinivatteti.
+212	Saṇṭhānassa upaparikkhāya vivaṭāya kammanto parivattito, tasmā tassa vavatthā na rakkhitā.
+213	Saṇṭhānavavatthā muddanavidhāne rakkhitā; guṇadassakassa “Nivattehi” taṃ paṭinivatteti. Potthako na parivattito.
+214	Muddanavidhāne ayaṃ saṇṭhānavavatthā pubbeva atthi, tasmā na kiñci rakkhitaṃ.
+215	Sampaṭicchitā vidhivikārā ({0}) sodhitassa lekhesu ({1}) ekena kammena yojitā; “Nivattehi” taṃ paṭinivatteti.
+216	Sayaṃpavattiyā kammakkamo
+217	Nīhaṭāni pabbāni: {0}; lakkhaṃ: {1}.
+218	Ānītāni pabbāni: {0}; pabhavo: {1}.
+219	{0} na ānītaṃ: {1}
+220	Sayaṃpavatti
+221	Kammakkamo
+222	Pavattehi
+223	Sayaṃpavattiyā kammakkame idāni pabbāni na santi.
+224	Kammakkamassa vīmaṃsā pavattati.
+225	Paṭhamaṃ kammakkamaṃ vīmaṃsa.
+226	Pavattesu pabbesu ekampi uccina.
+227	{0} iti ID-nāmaṃ imasmiṃ lekhe pubbeva yojitaṃ.
+228	Khīlassa nāmena yuttena XML-ID-nāmena bhavitabbaṃ: ādimhi akkharaṃ vā heṭṭhārekhā vā, tato akkharāni, aṅkā, sandhirekhā, bindū, heṭṭhārekhā vā.
+229	Nibbeṭhetuṃ asuññaṃ anuññātaṃ pantigataṃ aṅgaṃ uccina.
+230	Anuññātaṃ pantigataṃ veṭhanaṃ uccina.
+231	Saralaṃ pāṭhaṃ vā anuññātaṃ saṇṭhapanaṃ vā lakkhassa rītiyā anurūpaṃ vā uccina.
+232	Paṭilipiphalakassa pāṭhe akkharāni santi, yāni XHTML-paṇṇe ṭhapetuṃ na sakkā.
+233	Paṭilipiphalake ṭhitaṃ allīyāpanassa pamāṇaṃ atikkamati. Appataraṃ uccinitaṃ allīyāpehi.
+234	Paṭilipiphalake allīyāpetabbo anuññāto pāṭho natthi.
+235	Paṭilipiphalakassa lañchanāni atigambhīraṃ antogatāni. Saralaṃ pāṭhaṃ allīyāpehi.
+236	Ime uccinitā piṇḍā saṇṭhānaṃ vā ID-nāmaṃ vā ahāpetvā ekato sampādetuṃ na sakkā.
+237	Idaṃ uccinitaṃ racanāyaṃ vibhajituṃ vā pantichedena chindituṃ vā na sakkā.
+238	Ime piṇḍā saṇṭhānaṃ vā visesanāni vā ahāpetvā ekīkātuṃ na sakkā.
+239	Paṭhamaṃ vatthuṃ anto netuṃ tassa purato āvalivatthunā bhavitabbaṃ.
+240	Khaṇḍalakkhena XML-upakaraṇe vijjamānaṃ ID-nāmaṃ niddisitabbaṃ.
+241	Sambandhā potthakassa upakaraṇāni vā pākaṭāni http, https, mailto, tel iti URL-ṭhānāni vā niddisituṃ labhanti. Pavattanīyā aññā ca URL-jātiyo nivāritā.
+242	Sambandhassa niddesaṃ likha, yassa ādimhi vā ante vā antaraṃ, katthaci vā niyāmakākkharaṃ natthi.
+243	Imissā āvaliyā āvalivatthūhi aññāni antogatāni santi. Tassā saṇṭhānaṃ saṅkete upaparikkha.
+244	Bahi netuṃ antogatāya āvaliyā attano vatthussa ante bhavitabbaṃ. Pacchā ṭhitaṃ saṅkete upaparikkha.
+245	Khīlaṃ pakkhipituṃ lekhasūciṃ khaṇḍikāya vā sīsassa vā pāṭhe ṭhapehi.
+246	Lekhasūciṃ XHTML-aṅgassa anto ṭhapehi, tassa antogataṃ vā uccina.
+247	Lekhasūciṃ XML-aṅgassa vā lañchanassa vā anto ṭhapehi.
+248	Uccinitena vinā lekhasūciṃ tattha ṭhapehi, yattha visayacchedo bhavitabbo.
+249	Vattamānaṃ yuttividhānaṃ allīyāpitaṃ saṇṭhānaṃ nānujānāti.
+250	Pidahanalañchanassa nāmaṃ parivattehi
+251	Vivaraṇalañchanassa nāmaṃ parivattehi
+252	Anuññātesu pantigatesu lañchanesu, khaṇḍikāya vā sīsassa vā lañchanesu nāmaṃ parivattehi. Saṇṭhānabhājanāni videsikāni aṅgāni ca pabhave eva sampādetabbāni.
+253	Visesanāni sampādetuṃ lekhasūciṃ lekhassa body-aṅge ekasmiṃ aṅge ṭhapehi.
+254	Anantarā khaṇḍikā vā ekissā XHTML-āvaliyā vatthūni vā uccina.
+255	Anto vā bahi vā netuṃ āvalivatthūni uccina.
+256	Paṭhamaṃ veṭhetabbaṃ pabhavapāṭhaṃ uccina.
+257	{0} dvikkhattuṃ likhitaṃ.
+258	{0} iti visesanassa yuttaṃ nāmaṃ vā aggho vā na hoti.
+259	Visesanānaṃ yojanato pubbe aṅgaṃ parivattitaṃ. Visesanāni puna vivara.
+260	{0} iti ID-nāmaṃ imasmiṃ lekhe pubbeva yojitaṃ.
+261	{0} iti yuttaṃ ID-nāmaṃ na hoti; ID-nāmaṃ hi antarehi dvibindūhi ca virahitaṃ XML-nāmaṃ.
+262	{0} iti ID-nāmaṃ sambandhā vā ID-niddesā vā ({1}) idānipi niddisanti; te parivattehi, ID-nāmaṃ vā parivattehi.
+263	Visayacchedo khaṇḍikāya pāṭhe vā body-aṅgassa vā vaggassa vā piṇḍānaṃ antare ṭhapetabbo, na sīsesu, āvalīsu, koṭṭhakāvalīsu, pantigate saṇṭhapane vā.
+264	Imasmiṃ aṅge piṇḍo vā ananuññātaṃ vatthu vā atthi; tassa nāmaṃ pabhave eva parivattehi.
+265	Anurūpe mātaṅge anuññātaṃ pantigataṃ vatthumeva nibbeṭhehi.
+266	Nibbeṭhanaṃ ID-nāmāni, bhāsaṃ, gaṇe, niddese iti evarūpāni visesanāni apaneyya. Paṭhamaṃ tāni pabhave sampādehi.
+267	XHTML-body-aṅgassa anto sakalaṃ pantigataṃ vatthumeva veṭhehi; piṇḍā ananuññātāni ca aṅgāni pabhave eva sampādetabbāni.
+268	EPUB-pāṭhalekhassa XHTML-nāmakhette html-mūlaṅgena bhavitabbaṃ.
+269	Ekaṃ XML-lañchanaṃ aparipuṇṇaṃ.
+270	Uccinitāya pabhavapantiyā anto thambhaṃ uccina.
+271	Vattamānassa pabhavassa anto pantiṃ uccina.
+272	EPUB-, HTML- vā XHTML-paṇṇaṃ uccina.
+273	Upaparikkhitāya paṭilipiyā .epub-lakkhaṃ uccina.
+274	CSS-likhanavidhi
+275	Lekho 64 MiB iti pamāṇaṃ atikkamati.
+276	Dviguṇaṃ EPUB-upakaraṇaṃ: {0}
+277	Dviguṇaṃ upakaraṇaṃ: {0}
+278	EPUB-paṇṇaṃ vitthāritaparimāṇassa mariyādaṃ atikkamati.
+279	EPUB-potthakassa paṭhanakkame paṭhitabbo XHTML-lekho natthi.
+280	EPUB-potthake META-INF/container.xml natthi.
+281	EPUB-bhaṇḍikāpaṇṇaṃ natthi.
+282	EPUB-bhaṇḍikāya maggo natthi.
+283	EPUB-pabhavassa XHTML-nāmakhette html-mūlaṅgena bhavitabbaṃ.
+284	EPUB-paṇṇaṃ nīharituṃ sodhita-EPUB-potthakena bhavitabbaṃ.
+285	Nīharaṇena visuṃ upaparikkhitā paṭilipi kātabbā. Mūlassa, sodhitassa, PDF-paṇṇassa, kammantassa pabhavānañca maggato aññaṃ maggaṃ uccina.
+286	Paṇṇaṃ 512 MiB iti ānayanapamāṇaṃ atikkamati.
+287	Ayutto nirapekkho EPUB-maggo.
+288	Ayutto CSS-likhanavidhi.
+289	Panti {0}, thambho {1}: {2}
+290	{0}: {1}
+291	Paṭhanakkame avijjamāno lekho: {0}
+292	HTML/XHTML-pāṭhalekhā eva sampādetuṃ sakkā.
+293	Imasmiṃ vivaṭe potthake upakaraṇānaṃ niddesā eva idha vivarituṃ sakkā.
+294	Niddesassa lakkhaṃ imasmiṃ vivaṭe potthake upakaraṇaṃ na hoti: {0}
+295	Idaṃ upakaraṇaṃ sodhita-EPUB-potthakassa paṇṇāvaliyaṃ āropetuṃ na sakkā.
+296	Upakaraṇassa antogataṃ paṭhamaṃ paṭiyādetabbaṃ.
+297	Paṇṇāvaliyaṃ imassa upakaraṇassa aññamaññaviruddhāni āropanāni santi. Sampādanato pubbe tāni saṅkete samādhehi.
+298	Upakaraṇaṃ idāni natthi: {0}
+299	Upakaraṇassa maggo potthakato bahi gacchati.
+300	HTML/XHTML-pāṭhalekhaṃ uccina.
