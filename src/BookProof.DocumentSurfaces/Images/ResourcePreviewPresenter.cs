@@ -26,23 +26,24 @@ public sealed class ResourcePreviewPresenter( Image image, TextBlock status ) : 
     }
 
     /// <summary>Decodes a preview off the UI thread unless the same committed bytes are already shown.</summary>
-    public void Show( BookSide side, BookResource resource, ImmutableArray<byte> bytes )
+    public void Show( BookSide side, Book book, BookResource resource )
     {
+        var bytes = book.Resources[ resource.Path ];
         if ( _previewedResource is { } previewed && previewed.Side == side && previewed.Path == resource.Path && previewed.Bytes == bytes )
             return;
         _previewedResource = ( side, resource.Path, bytes );
         ShowResourcePreview( null );
         status.Text = DocumentSurfacesText.LoadingResourcePreview;
-        Loading = LoadResourcePreviewAsync( _resourcePreviewWork.Begin(), resource, bytes );
+        Loading = LoadResourcePreviewAsync( _resourcePreviewWork.Begin(), resource, bytes, ObfuscatedFonts.Of( book.Resources, book.Metadata ) );
     }
 
-    private async Task LoadResourcePreviewAsync( LatestOperation.Ticket operation, BookResource resource, ImmutableArray<byte> bytes )
+    private async Task LoadResourcePreviewAsync( LatestOperation.Ticket operation, BookResource resource, ImmutableArray<byte> bytes, ObfuscatedFonts fonts )
     {
         using var lifetime = operation;
         ResourcePreview preview;
         try
         {
-            preview = await Task.Run( () => ResourcePreview.Create( resource, bytes ), operation.Token );
+            preview = await Task.Run( () => ResourcePreview.Create( resource, bytes, fonts ), operation.Token );
         }
         catch ( OperationCanceledException )
         {

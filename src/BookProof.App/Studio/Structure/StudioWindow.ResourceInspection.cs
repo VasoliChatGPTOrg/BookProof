@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
             control.IsEnabled = unavailable is null;
         }
 
-        PreviewPresenter.Show( location.Side, resource, book.Resources[ resource.Path ] );
+        PreviewPresenter.Show( location.Side, book, resource );
         _ = Activity.Track( PreviewPresenter.Loading );
         if ( !reveal )
             return;
