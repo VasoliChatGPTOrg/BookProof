@@ -79,3 +79,23 @@
 | विषयभङ्गः | thematic break | “break of the subject” |
 | पिञ्ज्यताम् | click | denominative of पिञ्जः “button” |
 | मार्जनी | eraser | classical “broom”, from mṛj “wipe” |
+| स्थिरीकृतम् | committed | sthira + kṛ “made firm”; kept apart from प्रयुक्तम् “applied, used” (doubtful) |
+| ऊहः | heuristic | “conjecture, inference”, a term of Mīmāṃsā and Nyāya (doubtful) |
+| अंशाङ्कनम् | calibration | “marking of degrees” (doubtful) |
+| समरूपीकरणम् | normalization | samarūpa + kṛ “bring to the same form” |
+| अनुवृत्तम् | inherited | “continued”; the grammarians' anuvṛtti, a word carried on from an earlier rule (doubtful) |
+| अन्तर्निर्मितम्, अन्तर्निवेशितम् | built-in, embedded | “made within”, “placed within” |
+| पङ्क्त्यन्तर्गतम् | inline | “being within the line” |
+| जनितम् | generated | causative of jan “produce” |
+| पटलम्, कार्यक्रमपटलम् | interface | “surface, layer”; also the screen (doubtful) |
+| क्रमलेखः | script (program) | “writing of the steps” (doubtful) |
+| घटनाप्रतिक्रिया | event handler | “response to an event” |
+| परिधिः | scope | “enclosing line” |
+| लक्षणम् | definition | the traditional word for a definition |
+| सन्दर्भपद्धतिः | reference scheme | “method of references” |
+| प्रदर्शितपाठः, अपरिष्कृताकरः | rendered text, raw source | “text as shown”, “unrefined source” |
+| अक्षरभेदः | letter case | “difference of letters”; Devanagari has no case (doubtful) |
+| भाषानुगविरामचिह्नानि | smart punctuation | “punctuation that follows the language” |
+| क्षणबिम्बम् | snapshot | “image of a moment” |
+| प्रतिनिर्देशः | backlink | “reference back” |
+| सञ्चारप्रलेखः | navigation document | “document for moving about” |

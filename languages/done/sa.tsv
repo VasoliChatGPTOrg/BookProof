@@ -13,7 +13,7 @@ AutomationText.CssRuleOperationsExample	font-weight: bold; remove margin; rename
 AutomationText.CssRuleSelector	चयनसूत्रम्
 AutomationText.CssRulesDryRunSummary	प्रस्तावितपरिवर्तनसङ्ख्या: {0}। चिततत्त्वसङ्ख्या: {1}। परिवर्तितप्रलेखसङ्ख्या: {2}। शैलीपत्त्रेण बाधितानां परिवर्तनानां सङ्ख्या: {3}।
 AutomationText.CssRulesHelp	नियमाः सूचीक्रमेण चाल्यन्ते। प्रत्येकं नियमः शोधितपाठस्य पाठ्यप्रलेखेषु स्वचयनसूत्रेण चितानां तत्त्वानां style इति विशेषणं परिवर्तयति; किमपि शैलीपत्त्रं न सम्पाद्यते, न च किमपि आनीयते चाल्यते वा। परीक्षणचालनं किमपि न परिवर्तयति; “प्रयुज्यताम्” इत्यनेन स्वीकृतानि परिवर्तनानि एकक्रियारूपेण लिख्यन्ते, “प्रत्यावर्त्यताम्” इत्यनेन च निवर्त्यन्ते। मूलपाठः कदापि न परिवर्त्यते।
-AutomationText.CssRulesInlineStylesRefused	सक्रिया मान्यतारूपरेखा तत्त्वगतशैलीः न अनुमन्यते, अतः प्रयोगः निराकरिष्यते; प्रथमं मान्यतारूपरेखायां ताः अनुमन्यन्ताम्।
+AutomationText.CssRulesInlineStylesRefused	सक्रिया मान्यतारूपरेखा पङ्क्त्यन्तर्गतशैलीः न अनुमन्यते, अतः प्रयोगः निराकरिष्यते; प्रथमं मान्यतारूपरेखायां ताः अनुमन्यन्ताम्।
 AutomationText.CssSourceStyleAttribute	style इति विशेषणम्
 AutomationText.CssValueNone	न घोषितम्
 AutomationText.HtmlChangeAccepted	स्वीकृतम् · {0}. {1} · {2} · {3}: {4} → {5}
@@ -23,7 +23,7 @@ AutomationText.HtmlRuleOperation	क्रिया
 AutomationText.HtmlRuleOperationExample	h2 · wrap in div · unwrap · remove · set class=note · unset class
 AutomationText.HtmlRuleSelector	चयनसूत्रं XPath वा
 AutomationText.HtmlRulesDryRunSummary	प्रस्तावितपरिवर्तनसङ्ख्या: {0}। चिततत्त्वसङ्ख्या: {1}। परिवर्तितप्रलेखसङ्ख्या: {2}। परिसन्धिभञ्जकानां परिवर्तनानां सङ्ख्या: {3}।
-AutomationText.HtmlRulesHelp	नियमाः सूचीक्रमेण चाल्यन्ते। प्रत्येकं नियमः शोधितपाठस्य पाठ्यप्रलेखानां देहे तत्त्वानि चिनोति, CSS-चयनसूत्रेण अथवा तिर्यग्रेखया आरभमाणेन XPath-व्यञ्जकेन (तत्र तत्त्वनामानि h: इति उपसर्गं गृह्णन्ति), तेषां च नाम परिवर्तयति, तानि परिवेष्टयति, उद्वेष्टयति, अपनयति, एकं विशेषणं वा परिवर्तयति। चयनसूत्राणि प्रलेखान् तथा पठन्ति यथा ते सर्वनियमचालनात् पूर्वं सन्ति। क्रमलेखाः, घटनाकार्याणि, अन्तर्निहितम् अन्तर्वस्तु दूरस्थनिर्देशाश्च निराक्रियन्ते; परिसन्धिभञ्जकं परिवर्तनं च स्वीकर्तुं न शक्यते। परीक्षणचालनं किमपि न परिवर्तयति; “प्रयुज्यताम्” इत्यनेन स्वीकृतानि परिवर्तनानि एकक्रियारूपेण लिख्यन्ते, “प्रत्यावर्त्यताम्” इत्यनेन च निवर्त्यन्ते। मूलपाठः कदापि न परिवर्त्यते।
+AutomationText.HtmlRulesHelp	नियमाः सूचीक्रमेण चाल्यन्ते। प्रत्येकं नियमः शोधितपाठस्य पाठ्यप्रलेखानां देहे तत्त्वानि चिनोति, CSS-चयनसूत्रेण अथवा तिर्यग्रेखया आरभमाणेन XPath-व्यञ्जकेन (तत्र तत्त्वनामानि h: इति उपसर्गं गृह्णन्ति), तेषां च नाम परिवर्तयति, तानि परिवेष्टयति, उद्वेष्टयति, अपनयति, एकं विशेषणं वा परिवर्तयति। चयनसूत्राणि प्रलेखान् तथा पठन्ति यथा ते सर्वनियमचालनात् पूर्वं सन्ति। क्रमलेखाः, घटनाप्रतिक्रियाः, अन्तर्निवेशितम् अन्तर्वस्तु दूरस्थनिर्देशाश्च निराक्रियन्ते; परिसन्धिभञ्जकं परिवर्तनं च स्वीकर्तुं न शक्यते। परीक्षणचालनं किमपि न परिवर्तयति; “प्रयुज्यताम्” इत्यनेन स्वीकृतानि परिवर्तनानि एकक्रियारूपेण लिख्यन्ते, “प्रत्यावर्त्यताम्” इत्यनेन च निवर्त्यन्ते। मूलपाठः कदापि न परिवर्त्यते।
 AutomationText.HtmlTagsRemoved	(अपनीतम्)
 AutomationText.MoveDestinationSelector	गन्तव्यम्
 AutomationText.MoveElementsHelp	आकरचयनसूत्रेण चितानि तत्त्वानि, तस्मिन्नेव प्रलेखे गन्तव्यचयनसूत्रेण चितात् एकस्मात् तत्त्वात् पूर्वम्, परम्, तस्यान्तः वा नीयन्ताम्। CSS-चयनसूत्रम् अथवा / इति ( इति वा चिह्नेन आरभमाणं XPath-व्यञ्जकं स्वीक्रियते। परीक्षणचालनं किमपि न परिवर्तयति; ID-नामानि स्वतत्त्वैः सह गच्छन्ति, अतः परिसन्धयः अभग्नाः तिष्ठन्ति।
@@ -59,7 +59,7 @@ AutomationText.TransformCompareAfter	स्वीकृतपरिवर्त�
 AutomationText.TransformCompareBefore	पूर्वतनः आकरः
 AutomationText.TransformCompareChange	“{2}” इत्यस्मिन् प्रलेखे “{1}” इत्यस्य नियमस्य परिवर्तनं {0} {3} अस्ति।
 AutomationText.TransformCompareDerived	“{2}” इत्यस्मिन् प्रलेखे “{1}” इत्यस्य नियमस्य परिवर्तनं {0} {3} अस्ति। एतत् {4} इत्येतैः परिवर्तनैः लिखितं पाठं पठति, अतः तैः सहैव स्वीक्रियते, तेषां मूलपाठस्य स्थाने च दर्श्यते।
-AutomationText.TransformCompareNone	पूर्वतनं परवर्तिनं च आकरं तोलयितुं परिवर्तनं चीयताम्।
+AutomationText.TransformCompareNone	पूर्वतनं परवर्तिनं च आकरं तुलयितुं परिवर्तनं चीयताम्।
 AutomationText.TransformCompareSource	यथालिखितः आकरः
 AutomationText.TransformDryRun	परीक्षणचालनम्
 AutomationText.TransformDryRunNote	{0} {1}
@@ -205,7 +205,7 @@ AutomationText.AutomationStages	योजनायाः सोपानान�
 AutomationText.AutomationToggleStage	सक्रियं निष्क्रियं वा क्रियताम्
 AutomationText.TransformRulesNothingWritten	स्वीकृतपरिवर्तनैः सर्वे प्रलेखाः यथापूर्वं तिष्ठन्ति, अतः किमपि न लिखितम्।
 AutomationText.CssRulesApplied	स्वीकृतानि CSS-परिवर्तनानि ({0}) शोधितपाठस्य प्रलेखेषु ({1}) एकक्रियारूपेण प्रयुक्तानि; “प्रत्यावर्त्यताम्” इत्यनेन निवर्त्यन्ते।
-AutomationText.HeuristicsApplied	स्वीकृताः अनुमानप्रस्तावाः ({0}) शोधितपाठस्य प्रलेखेषु ({1}) एकक्रियारूपेण प्रयुक्ताः; “प्रत्यावर्त्यताम्” इत्यनेन निवर्त्यन्ते।
+AutomationText.HeuristicsApplied	स्वीकृताः ऊहप्रस्तावाः ({0}) शोधितपाठस्य प्रलेखेषु ({1}) एकक्रियारूपेण प्रयुक्ताः; “प्रत्यावर्त्यताम्” इत्यनेन निवर्त्यन्ते।
 AutomationText.HtmlRulesApplied	स्वीकृतानि HTML-परिवर्तनानि ({0}) शोधितपाठस्य प्रलेखेषु ({1}) एकक्रियारूपेण प्रयुक्तानि; “प्रत्यावर्त्यताम्” इत्यनेन निवर्त्यन्ते।
 AutomationText.MoveElementsApplied	स्थानान्तरं नीतानि तत्त्वानि: {0}; प्रलेखसङ्ख्या: {1}।
 AutomationText.NormalizationApplied	स्वीकृतानि समरूपीकरणपरिवर्तनानि ({0}) शोधितपाठस्य प्रलेखेषु ({1}) एकक्रियारूपेण प्रयुक्तानि; “प्रत्यावर्त्यताम्” इत्यनेन निवर्त्यन्ते।
@@ -232,7 +232,7 @@ BlockEditingErrors.ChoosePasteMode	सरलपाठः, समर्थित�
 BlockEditingErrors.ClipboardContainsInvalidCharacters	प्रतिलिपिफलकस्य पाठे तादृशानि अक्षराणि सन्ति यानि XHTML-प्रलेखे रक्षितुं न शक्यन्ते।
 BlockEditingErrors.ClipboardContentTooLarge	प्रतिलिपिफलकस्य अन्तर्वस्तु श्लेषणसीमाम् अतिक्रामति। लघुतरं चयनं श्लेष्यताम्।
 BlockEditingErrors.ClipboardHasNoSupportedText	प्रतिलिपिफलके श्लेषणयोग्यः समर्थितः पाठः नास्ति।
-BlockEditingErrors.ClipboardMarkupTooDeep	प्रतिलिपिफलकस्य अङ्कनम् अतिगभीरम् अन्तर्निवेशितम्। तत्स्थाने सरलपाठः श्लेष्यताम्।
+BlockEditingErrors.ClipboardMarkupTooDeep	प्रतिलिपिफलकस्य अङ्कनम् अतिगभीरम् अन्तर्निविष्टम्। तत्स्थाने सरलपाठः श्लेष्यताम्।
 BlockEditingErrors.DesignBlockRangeUnavailable	एते चिताः खण्डाः स्वसंरचनायाः अभिज्ञानस्य वा नाशं विना सह सम्पादयितुं न शक्यन्ते।
 BlockEditingErrors.DesignParagraphBreakUnavailable	एतत् चयनं विन्यासदृश्ये विभक्तुं पङ्क्तिभङ्गेन योजयितुं वा न शक्यते।
 BlockEditingErrors.DesignParagraphMergeUnavailable	एते खण्डाः स्वसंरचनायाः विशेषणानां वा नाशं विना संयोजयितुं न शक्यन्ते।
@@ -353,7 +353,7 @@ BookModelErrors.PatternInvalid	स्थाने {1} अमान्यं प�
 BookModelErrors.PatternOpenGroup	“)” इति कोष्ठकानि न्यूनानि।
 BookModelErrors.PatternClosedTwice	“)” इति कोष्ठकानि अधिकानि।
 BookModelErrors.PatternNothingToRepeat	“{0}” इति आवृत्तिसूचकात् पूर्वं किमपि नास्ति।
-BookModelErrors.PatternNestedRepeat	अन्तर्निवेशितम् आवृत्तिसूचकम् “{0}”।
+BookModelErrors.PatternNestedRepeat	अन्तर्निविष्टम् आवृत्तिसूचकम् “{0}”।
 BookModelErrors.PatternOpenSet	[] इति समुच्चयः न समापितः।
 BookModelErrors.PatternReversedRange	[x-y] इति व्याप्तिः विपरीतक्रमा।
 BookModelErrors.PatternClassInRange	\\{0} इति वर्गः अक्षरव्याप्तौ भवितुं न शक्नोति।
@@ -393,7 +393,7 @@ CompareWorkspaceText.RibbonDiffOptions	भेदविकल्पाः
 CompareWorkspaceText.RibbonFirstChange	प्रथमपरिवर्तनम्
 CompareWorkspaceText.RibbonLastChange	अन्तिमपरिवर्तनम्
 CompareWorkspaceText.RibbonAllChanges	सर्वपरिवर्तनानि
-CompareWorkspaceText.RibbonConfirmed	दृढीकृतम्
+CompareWorkspaceText.RibbonConfirmed	प्रमाणीकृतम्
 CompareWorkspaceText.RibbonRestored	पुनः स्थापितम्
 CompareWorkspaceText.RibbonSkipped	लङ्घितम्
 CompareWorkspaceText.RibbonChangeStatus	परिवर्तनस्थितिः
@@ -623,7 +623,7 @@ DocumentSurfacesText.FollowBookCss	ग्रन्थस्य CSS अनुस�
 DocumentSurfacesText.Font	अक्षररूपम्
 DocumentSurfacesText.HighlightMatchingXMLTagsCSSBrackets	सङ्गतानि XML-सूचकानि / CSS-कोष्ठकानि वर्णेन अङ्क्यन्ताम्
 DocumentSurfacesText.IndentationColumnsTabShiftTabEditTheDraft	अन्तःसरणस्तम्भाः · Tab / Shift+Tab पाण्डुलेखं सम्पादयतः
-DocumentSurfacesText.Justify	उभयतः समरेखणम्
+DocumentSurfacesText.Justify	उभयतः समम्
 DocumentSurfacesText.MonospaceFontFamily	समविस्तारम्
 DocumentSurfacesText.NeutralProofingTypography	तटस्था भाषापरीक्षा
 DocumentSurfacesText.OptionalLineMapForThisResourceClickOrUse	अस्य ग्रन्थाङ्गस्य ऐच्छिकं पङ्क्तिमानचित्रम्। पिञ्जनेन बाणकुञ्चिकाभिः वा पाठपरिवर्तनं विना आकरपङ्क्तिषु गम्यताम्।
@@ -685,7 +685,7 @@ DocumentSurfacesText.LoadingResourcePreview	पूर्वदर्शनम्
 DocumentSurfacesText.PreviewOfResource	पूर्वदर्शनम्: {0}
 DocumentSurfacesText.ChangeLocatedInActivePane	चितपरिवर्तनं लब्धम् · केवलं सक्रियः दृश्यकक्षः
 DocumentSurfacesText.ChangeLocatedInGroup	चितपरिवर्तनं लब्धम् · बद्धः गणः
-DocumentSurfacesText.ChangeNavigationDraftsRetained	शोधितपाठस्य पाण्डुलेखाः रक्षिताः; प्रयुक्तपरिवर्तनानाम् अन्वेषणात् पूर्वं ते प्रयुज्यन्तां त्यज्यन्तां वा
+DocumentSurfacesText.ChangeNavigationDraftsRetained	शोधितपाठस्य पाण्डुलेखाः रक्षिताः; स्थिरीकृतपरिवर्तनानाम् अन्वेषणात् पूर्वं ते प्रयुज्यन्तां त्यज्यन्तां वा
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: पाठे दृश्यः स्थिरबिन्दुः नास्ति
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: अस्य परिवर्तनस्य पृष्ठे निश्चितः स्थिरबिन्दुः नास्ति
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: चयनम् अस्याः आकरव्याप्तेः परम् अनुवर्तते
@@ -988,7 +988,7 @@ EpubStructureText.PageListTarget	पृष्ठचिह्नपरिसन�
 EpubStructureText.RemoveContentsEntry	अपनीयताम्
 EpubStructureText.RemovePageListEntry	अपनीयताम्
 EpubStructureText.RibbonBookCover	ग्रन्थावरणम्
-EpubStructureText.RibbonGenerateToc	विषयसूचीनिर्माणम्
+EpubStructureText.RibbonGenerateToc	विषयसूची जन्यताम्
 EpubStructureText.RibbonManifest	सञ्चिकावली
 EpubStructureText.RibbonPageList	पृष्ठसूची
 EpubStructureText.SplitBeforeBlock	अस्मात् खण्डात् पूर्वं विभज्यताम्
@@ -1050,7 +1050,7 @@ EpubStructureText.TableOfContentsChanged	विषयसूची परिव�
 EpubStructureText.TableOfContentsCouldNotBeChanged	विषयसूच्याः परिवर्तनं न सिद्धम्: {0}
 EpubStructureText.TableOfContentsUnchanged	विषयसूची अपरिवर्तिता।
 EpubStructureText.TocHeadingsSkipped	{0} ID-नामरहितानि लङ्घितानि शीर्षकाणि: {1}
-EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\nप्रयुक्ताष्टकसङ्ख्या: {5:N0}\n\n{6}
+EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\nस्थिरीकृताष्टकसङ्ख्या: {5:N0}\n\n{6}
 EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced	केवलं PNG-, JPEG-, GIF-, WebP-चित्राणि TrueType-, OpenType-, WOFF-, WOFF2-अक्षररूपाणि च प्रतिस्थापयितुं शक्यन्ते।
 EpubStructureText.OriginalResourcesAreReadOnly	मूलग्रन्थस्य अङ्गानि केवलपाठ्यानि।
 EpubStructureText.ReplaceResourceTitle	“{0}” इति प्रतिस्थाप्यताम्
@@ -1103,7 +1103,7 @@ FindingsText.AccessibilityTableWithoutHeaders	शीर्षकोष्ठर�
 FindingsText.AllCategories	सर्वे प्रकाराः
 FindingsText.AllSeverities	सर्वाणि गुरुत्वानि
 FindingsText.AllowInlineStyleAttributes	पङ्क्त्यन्तर्गतशैलीविशेषणानि अनुमन्यन्ताम्
-FindingsText.AllowVerifiedGeneratedStyles	प्रमाणिताः निर्मितशैलीवर्गाः अनुमन्यन्ताम्
+FindingsText.AllowVerifiedGeneratedStyles	प्रमाणिताः जनितशैलीवर्गाः अनुमन्यन्ताम्
 FindingsText.AllowedAttributes	विशेषणानि
 FindingsText.AllowedClasses	वर्गाः
 FindingsText.AllowedCssProperties	CSS-गुणाः
@@ -1112,8 +1112,8 @@ FindingsText.AllowedMetadata	ग्रन्थविवरणम्
 FindingsText.AllowedMetadataProperties	ग्रन्थविवरणगुणाः
 FindingsText.ApplyValidationProfile	रूपरेखा प्रयुज्यताम्
 FindingsText.BlockExportOnValidationErrors	मान्यतापरीक्षायां दोषेषु सत्सु बहिर्नयनं निरुध्यताम्
-FindingsText.CommittedRevision	प्रयुक्तः शोधितपाठः
-FindingsText.CommittedRevisionAudit	प्रयुक्तः शोधितपाठः + मूलस्य अर्थसंरचनापरीक्षा
+FindingsText.CommittedRevision	स्थिरीकृतः शोधितपाठः
+FindingsText.CommittedRevisionAudit	स्थिरीकृतः शोधितपाठः + मूलस्य अर्थसंरचनापरीक्षा
 FindingsText.Details	विवरणम्
 FindingsText.DraftAnalysisFailed	पाण्डुलेखस्य विश्लेषणं न सिद्धम्। {0}
 FindingsText.DraftAnalysisSummary	पाण्डुलेखपूर्वदर्शनम् · परिवर्तनसङ्ख्या: {0} · दोषसङ्ख्या: {1} · सावधानसूचनासङ्ख्या: {2}
@@ -1141,11 +1141,11 @@ FindingsText.SearchProblems	समस्याः गवेष्यन्ता
 FindingsText.SearchProblemsHelp	परीक्षाफलस्य पाठेन, नियमेन, गुरुत्वेन, प्रकारेण, स्थित्या आकरस्थानेन वा सारणी गाल्यताम्।
 FindingsText.SuggestionLabel	परामर्शः
 FindingsText.SuggestionsFilter	परामर्शाः
-FindingsText.ValidationActivationHelp	{0}। एतस्य सक्रियीकरणेन प्रयुक्तम् अन्तर्वस्तु परीक्ष्यते, मान्यतापरीक्षा च उद्घाट्यते। प्रतीक्षमाणाः पाण्डुलेखाः रक्ष्यन्ते, अस्यां परीक्षायां तु नान्तर्भवन्ति।
+FindingsText.ValidationActivationHelp	{0}। एतस्य सक्रियीकरणेन स्थिरीकृतम् अन्तर्वस्तु परीक्ष्यते, मान्यतापरीक्षा च उद्घाट्यते। प्रतीक्षमाणाः पाण्डुलेखाः रक्ष्यन्ते, अस्यां परीक्षायां तु नान्तर्भवन्ति।
 FindingsText.ValidationBookWideLocation	{0} · समग्रग्रन्थविषयकं परीक्षाफलम्
 FindingsText.ValidationCommittedDetail	{0} · प्रकल्पावृत्तिः {1} · दोषसङ्ख्या: {2} · सावधानसूचनासङ्ख्या: {3}
 FindingsText.ValidationCounts	दोषसङ्ख्या: {0} · सावधानसूचनासङ्ख्या: {1}
-FindingsText.ValidationDraftSummary	पाण्डुलेखाः न परीक्षिताः · प्रयुक्तस्य अन्तिमा परीक्षा: {0}
+FindingsText.ValidationDraftSummary	पाण्डुलेखाः न परीक्षिताः · स्थिरीकृतस्य अन्तिमा परीक्षा: {0}
 FindingsText.ValidationDraftsUnvalidated	पाण्डुलेखाः अपरीक्षिताः
 FindingsText.ValidationFailed	मान्यतापरीक्षा न सिद्धा
 FindingsText.ValidationFailedDetail	मान्यतापरीक्षा न सिद्धा · फलानि अनुपलब्धानि · {0}
@@ -1164,14 +1164,14 @@ FindingsText.ValidationPending	मान्यतापरीक्षा प्
 FindingsText.ValidationPendingDraftsSuffix	 · पाण्डुलेखाः न परीक्षिताः (प्रतीक्षमाणाः {0})
 FindingsText.ValidationProblemCounts	दोषसङ्ख्या: {0} · सावधानसूचनासङ्ख्या: {1} · परामर्शसङ्ख्या: {2}
 FindingsText.ValidationProblems	मान्यतासमस्याः
-FindingsText.ValidationProblemsHelp	प्रयुक्तस्य अन्तर्वस्तुनः दोषाः, सावधानसूचनाः परामर्शाश्च। परीक्षितस्य आकरस्य उद्घाटनाय Enter नुद्यतां द्विः वा पिञ्ज्यताम्। प्रतीक्षमाणाः पाण्डुलेखाः रक्ष्यन्ते।
+FindingsText.ValidationProblemsHelp	स्थिरीकृतस्य अन्तर्वस्तुनः दोषाः, सावधानसूचनाः परामर्शाश्च। परीक्षितस्य आकरस्य उद्घाटनाय Enter नुद्यतां द्विः वा पिञ्ज्यताम्। प्रतीक्षमाणाः पाण्डुलेखाः रक्ष्यन्ते।
 FindingsText.ValidationProfile	मान्यतारूपरेखा
 FindingsText.ValidationProfileExplanation	मान्यतापरीक्षायां बहिर्नयने च शोधितपाठः अनया रूपरेखया परीक्ष्यते। प्रयुक्तं परिवर्तनम् अस्मिन् प्रकल्पे लिख्यते, तेन सह च रक्ष्यते; प्रतिपङ्क्ति एकं नाम।
 FindingsText.ValidationRule	नियमः {0}
 FindingsText.ValidationStale	मान्यतापरीक्षा कालातीता
 FindingsText.ValidationStaleSuffix	 · फलानि कालातीतानि; मान्यतापरीक्षा चाल्यताम्
 FindingsText.ValidationStaleSummary	फलानि कालातीतानि · मान्यतापरीक्षा चाल्यताम्
-FindingsText.VerifiedGeneratedStylesHelp	BookProof-निर्मितेषु अपरिवर्तितेषु सनामशैलीनां साक्षाद्रूपणस्य च शैलीपत्त्रेषु स्थिताः वर्गाः अनुमन्यन्ताम्। तेषां घोषणासु अनया रूपरेखया अनुमताः CSS-गुणाः एव भवेयुः। वर्गस्य उपसर्गमात्रेण अनुमतिः न लभ्यते।
+FindingsText.VerifiedGeneratedStylesHelp	BookProof-जनितेषु अपरिवर्तितेषु सनामशैलीनां साक्षाद्रूपणस्य च शैलीपत्त्रेषु स्थिताः वर्गाः अनुमन्यन्ताम्। तेषां घोषणासु अनया रूपरेखया अनुमताः CSS-गुणाः एव भवेयुः। वर्गस्य उपसर्गमात्रेण अनुमतिः न लभ्यते।
 FindingsText.WarningLabel	सावधानसूचना
 FindingsText.WarningsFilter	सावधानसूचनाः
 FindingsText.AccessibilityFindingsStale	परीक्षायाः परं ग्रन्थः परिवर्तितः; सा पुनः चाल्यताम्।
@@ -1181,7 +1181,7 @@ FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe	मान्य�
 FindingsText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding	परीक्षितः आकरः परिवर्तितः; एतत् परीक्षाफलं प्रति गमनात् पूर्वं मान्यतापरीक्षा चाल्यताम्।
 FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst	मान्यतापरीक्षायाः क्षणबिम्बं नोपलभ्यते। प्रथमं मान्यतापरीक्षा चाल्यताम्।
 FindingsText.ReportExcludedDraftsSuffix	 · पाण्डुलेखाः वर्जिताः
-FindingsText.ReportStaleResultsSuffix	 · प्रयुक्तस्य कालातीतानि फलानि निर्दिष्टानि
+FindingsText.ReportStaleResultsSuffix	 · स्थिरीकृतस्य कालातीतानि फलानि निर्दिष्टानि
 FindingsText.ValidationHtmlReportExported	मान्यताप्रतिवेदनं HTML-रूपेण बहिर्नीतम्
 FindingsText.ValidationJSONReportExportedCapturedProjectVersion	मान्यतायाः JSON-प्रतिवेदनं बहिर्नीतम् · {0} · गृहीता प्रकल्पावृत्तिः {1}{2}{3}
 FindingsText.ValidationReportSourceChanged	गन्तव्यस्थानस्य चयनकाले परीक्षितः आकरः फलं वा परिवर्तितम्। प्रतिवेदनं पुनः बहिर्नीयताम्।
@@ -1202,7 +1202,7 @@ FindingsText.ValidationHtmlFindings	मान्यतापरीक्षा�
 FindingsText.ValidationReportDrafts	अपरीक्षिताः पाण्डुलेखाः प्रतिवेदनात् वर्जिताः
 FindingsText.ValidationReportNoFindings	मान्यतापरीक्षाफलानि न सन्ति।
 FindingsText.ValidationReportSnapshot	परीक्षाकालः {0:u} · परीक्षिता प्रकल्पावृत्तिः {1} · बहिर्नीता आवृत्तिः {2}
-FindingsText.ValidationReportStale	प्रयुक्तस्य मान्यतापरीक्षाफलानि कालातीतानि।
+FindingsText.ValidationReportStale	स्थिरीकृतस्य मान्यतापरीक्षाफलानि कालातीतानि।
 FindingsText.ValidationReportSummary	दोषसङ्ख्या: {0} · सावधानसूचनासङ्ख्या: {1}
 FindingsText.ValidationReportTitle	BookProof-मान्यताप्रतिवेदनम्
 FindingsText.ValidateCommittedRevision	EPUB-मान्यतापरीक्षा
@@ -1354,9 +1354,9 @@ FormattingText.OptimizationAfter	पश्चात्
 FormattingText.OptimizationApplied	शैलीपरिष्कारः प्रयुक्तः। सञ्चिकासङ्ख्या: {0}। प्रत्यावर्तनं शक्यम्।
 FormattingText.OptimizationBefore	पूर्वम्
 FormattingText.OptimizationConservative	सावधानं मार्जनम्
-FormattingText.OptimizationConsolidate	निर्मितरूपणम् एकीक्रियताम्
+FormattingText.OptimizationConsolidate	जनितरूपणम् एकीक्रियताम्
 FormattingText.OptimizationEntireEpub	समग्रः EPUB-ग्रन्थः
-FormattingText.OptimizationExplanation	चिते परिधौ निर्मितशैलीनां मार्जनस्य पूर्वदर्शनम्। ग्रन्थकारस्य शैल्यः, अर्थसंरचना पाठश्च रक्ष्यन्ते। सन्दिग्धानि स्थलानि लङ्घ्यन्ते। पुनारचनरीतिः सनामशैलीः प्रस्तौति, सर्वदा च अनुमतिं पृच्छति।
+FormattingText.OptimizationExplanation	चिते परिधौ जनितशैलीनां मार्जनस्य पूर्वदर्शनम्। ग्रन्थकारस्य शैल्यः, अर्थसंरचना पाठश्च रक्ष्यन्ते। सन्दिग्धानि स्थलानि लङ्घ्यन्ते। पुनारचनरीतिः सनामशैलीः प्रस्तौति, सर्वदा च अनुमतिं पृच्छति।
 FormattingText.OptimizationMode	परिष्काररीतिः
 FormattingText.OptimizationPreparing	शैलीपरिष्कारस्य पूर्वदर्शनं सज्जीक्रियते…
 FormattingText.OptimizationPreviewExplanation	आकरस्य प्रस्तावितानि यथार्थपरिवर्तनानि समीक्ष्यन्ताम्। “निवर्त्यताम्” इत्यनेन शोधितपाठः अपरिवर्तितः तिष्ठति। “प्रयुज्यताम्” इत्यनेन सर्वम् एकक्रियारूपेण स्थिरीक्रियते; “प्रत्यावर्त्यताम्” इत्यनेन पूर्वः शोधितपाठः पुनः स्थाप्यते।
@@ -1466,7 +1466,7 @@ FormattingText.StyleMergeSurvivor	शिष्यमाणा शैली
 FormattingText.StyleName	नाम
 FormattingText.StyleNotUsedYet	अस्मिन् ग्रन्थे अद्यापि न प्रयुक्ता।
 FormattingText.StyleOriginAuthor	ग्रन्थस्य CSS
-FormattingText.StyleOriginBuiltIn	अन्तर्निहिता शैली
+FormattingText.StyleOriginBuiltIn	अन्तर्निर्मिता शैली
 FormattingText.StyleOriginGenerated	साक्षाद्रूपणम्
 FormattingText.StyleOriginNamed	सनामशैली
 FormattingText.StyleOriginUndefined	लक्षणं नास्ति
@@ -1486,7 +1486,7 @@ FormattingText.StyleSeedOverrides	{0} (वर्तमानशैल्या�
 FormattingText.StyleUpdateHelp	“{0}” इति साधारणी शैली ({1}) चितेभ्यः अनुच्छेदेभ्यः अद्यतनीक्रियताम् (सङ्ख्या: {2})। समग्रे ग्रन्थे तां प्रयुञ्जानानां तत्त्वानां सङ्ख्या: {3}। केवलं चिह्निताः स्थानीयगुणाः शैल्यां नीयन्ते; मिश्रेषु क्षेत्रेषु स्पष्टं मानम् आवश्यकम्। स्वतन्त्राः स्थानीयातिक्रमाः तिष्ठन्ति। “निवर्त्यताम्” इत्यनेन ग्रन्थः अपरिवर्तितः तिष्ठति।
 FormattingText.StyleUsageContextChanged	शैलीप्रयोगे उद्घाटिते ग्रन्थः परिवर्तितः; शैलीप्रयोगः पुनः उद्घाट्यताम्।
 FormattingText.StyleUsageDescription	“{0}” इति प्रयुञ्जानानाम् अनुच्छेदानां सङ्ख्या: {1}
-FormattingText.StyleUsageHelp	प्रयुक्तस्य ग्रन्थस्य तानि सर्वाणि तत्त्वानि गण्यन्ते यानि शैल्याः वर्गं धारयन्ति, पङ्क्त्यन्तर्गतप्रयोगाः बहुवर्गयुक्तानि तत्त्वानि च अन्तर्भाव्य। शैलीवर्गरहितः अनुच्छेदः स्वसूचकस्य स्वाभाविकीं शैलीं प्रयुङ्क्ते।
+FormattingText.StyleUsageHelp	स्थिरीकृतस्य ग्रन्थस्य तानि सर्वाणि तत्त्वानि गण्यन्ते यानि शैल्याः वर्गं धारयन्ति, पङ्क्त्यन्तर्गतप्रयोगाः बहुवर्गयुक्तानि तत्त्वानि च अन्तर्भाव्य। शैलीवर्गरहितः अनुच्छेदः स्वसूचकस्य स्वाभाविकीं शैलीं प्रयुङ्क्ते।
 FormattingText.StyleUsageNone	एषा शैली ग्रन्थे न प्रयुक्ता।
 FormattingText.StyleUsageRow	{0} — प्रयोगसङ्ख्या: {1}
 FormattingText.StyleUseOpened	“{0}” इत्यत्र अनुच्छेदे {1} शैलीप्रयोगः उद्घाटितः।
@@ -1515,7 +1515,7 @@ FormattingText.UnicodeSearch	चिह्नानि गवेष्यन्�
 FormattingText.UnicodeSection	प्रकरणचिह्नम्
 FormattingText.UnicodeTrademark	पण्यचिह्नम्
 FormattingText.UnusedStyleRow	{0} ({1})
-FormattingText.UnusedStylesHelp	एताः उपयोक्तृशैल्यः ग्रन्थस्य केनापि XHTML-प्रलेखेन, अन्तःस्थितेन SVG-चित्रेण, अन्तर्निहितेन शैलीपत्त्रेण वा न निर्दिश्यन्ते। केवलं चिह्निताः शैल्यः अपनीयन्ते, एकक्रियारूपेण, या “प्रत्यावर्त्यताम्” इत्यनेन निवर्त्यते।
+FormattingText.UnusedStylesHelp	एताः उपयोक्तृशैल्यः ग्रन्थस्य केनापि XHTML-प्रलेखेन, पङ्क्त्यन्तर्गतेन SVG-चित्रेण, अन्तर्निवेशितेन शैलीपत्त्रेण वा न निर्दिश्यन्ते। केवलं चिह्निताः शैल्यः अपनीयन्ते, एकक्रियारूपेण, या “प्रत्यावर्त्यताम्” इत्यनेन निवर्त्यते।
 FormattingText.UnusedStylesRemoved	अप्रयुक्तशैल्यः अपनीताः (सङ्ख्या: {0}); “प्रत्यावर्त्यताम्” इत्यनेन पुनः स्थाप्यन्ते।
 FormattingText.UnusedStylesUncertain	“{0}” इत्यत्र निर्देशाः पठितुं न शक्ताः, ते च एताः शैलीः अद्यापि प्रयुञ्जीरन्। यावत् एताः न चिह्न्यन्ते, तावत् रक्ष्यन्ते।
 FormattingText.UpdateEveryParagraphUsingThisStyleExportUsesA	एतां शैलीं प्रयुञ्जानाः सर्वे अनुच्छेदाः अद्यतनीक्रियन्ताम्। बहिर्नयने पुनरुपयोज्यः CSS-वर्गः प्रयुज्यते।
@@ -1559,7 +1559,7 @@ FormattingText.GalleryBodySample	उदाहरणानुच्छेदः
 FormattingText.GalleryChapterSample	अध्यायः I
 FormattingText.GalleryNoteSample	1. पादटिप्पणी
 FormattingText.GalleryQuoteSample	उद्धरणम्
-FormattingText.GeneratedCSS	निर्मिताः CSS-नियमाः
+FormattingText.GeneratedCSS	जनिताः CSS-नियमाः
 FormattingText.ImportBookDesignAction	विन्यासः आनीयताम्
 FormattingText.Inherit	अनुवृत्तम्
 FormattingText.NamedStyleCopy	“{0}” इत्यस्य प्रतिलिपिः
@@ -1574,8 +1574,8 @@ FormattingText.Weight	स्थौल्यम्
 FormattingText.AcademicBookTheme	शास्त्रीयः
 FormattingText.BookPaletteNameAlreadyExists	एतन्नाम्नी वर्णावली पूर्वमेव अस्ति।
 FormattingText.BookThemeNameAlreadyExists	रक्षितस्य ग्रन्थवेषस्य एतत् नाम पूर्वमेव अस्ति। अन्यत् नाम चीयताम्, पूर्वरक्षितः गणः वा स्पष्टं लोप्यताम्।
-FormattingText.BookThemeNameIsBuiltIn	अन्तर्निहितः विन्यासः एतत् नाम पूर्वमेव प्रयुङ्क्ते।
-FormattingText.BuiltinBookThemesAreReadOnly	अन्तर्निहिताः ग्रन्थवेषाः लोपयितुं प्रतिस्थापयितुं वा न शक्यन्ते। तत्स्थाने वर्तमानशैल्यः नववेषरूपेण रक्ष्यन्ताम्।
+FormattingText.BookThemeNameIsBuiltIn	अन्तर्निर्मितः विन्यासः एतत् नाम पूर्वमेव प्रयुङ्क्ते।
+FormattingText.BuiltinBookThemesAreReadOnly	अन्तर्निर्मिताः ग्रन्थवेषाः लोपयितुं प्रतिस्थापयितुं वा न शक्यन्ते। तत्स्थाने वर्तमानशैल्यः नववेषरूपेण रक्ष्यन्ताम्।
 FormattingText.ChooseBookDesignDestination	ग्रन्थविन्यासाय .bpdesign इति गन्तव्यसञ्चिका चीयताम्।
 FormattingText.ClassicBookTheme	पारम्परिकः
 FormattingText.DamagedBookDesignOrigin	मूलविन्यासस्य “{0}” इति अभिलेखः क्षतः।
@@ -1606,7 +1606,7 @@ FormattingText.StyleReplacementBlockedByDrafts	“{0}” इत्यत्र �
 FormattingText.TheStyleLibraryCannotBeRead	शैलीसङ्ग्रहः पठितुं न शक्यते; तत्र अनन्याभिज्ञापकयुक्तानि समर्थितैः CSS-नियमैः सहितानि लक्षणानि आवश्यकानि।
 FormattingText.TheStyleLibraryMustUseADifferentPath	शैलीसङ्ग्रहस्य मार्गः मूलात्, शोधितात्, PDF-सञ्चिकायाः प्रकल्पस्य निवेशसञ्चिकायाश्च भिन्नः भवेत्।
 FormattingText.UnsupportedStyleLibraryVersion	एतत् BookProof शैलीसङ्ग्रहस्य आवृत्तिं 1 पठति, न तु आवृत्तिं {0}।
-FormattingText.NoLocalStyleChangesToPromote	चयने शैल्यां नेतव्यानि निर्मितानि स्थानीयशैलीपरिवर्तनानि न सन्ति। प्रथमं स्थानीयरूपणं प्रयुज्यताम्।
+FormattingText.NoLocalStyleChangesToPromote	चयने शैल्यां नेतव्यानि जनितानि स्थानीयशैलीपरिवर्तनानि न सन्ति। प्रथमं स्थानीयरूपणं प्रयुज्यताम्।
 FormattingText.StyleUpdateCascadeConflict	सनामशैली “{1}” इत्यत्र “{0}” इति निर्धारयितुं न शक्नोति, यतः ग्रन्थकारस्य बलवत्तरः नियमः प्रवर्तते। न किमपि परिवर्तनं स्थिरीकृतम्।
 FormattingText.StyleUpdateChooseOfferedProperties	स्थानीयरूपणस्य पूर्वदर्शने प्रस्ताविताः गुणाः एव चीयन्ताम्।
 FormattingText.StyleUpdateRequiresMatchingParagraphs	सनामशैल्याः अद्यतनीकरणात् पूर्वं तादृशाः अनुच्छेदाः चीयन्तां ये सर्वे तामेव शैलीं प्रयुञ्जते।
@@ -1707,7 +1707,7 @@ NavigationText.FindRevisionEpub	शोधित-EPUB
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, समरूपीकरणं विना
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · लङ्घितग्रन्थाङ्गसङ्ख्या: {0}
-NavigationText.FindUnmappedSuffix	 · सञ्चिकासीमानं निर्मितसीमानं वा लङ्घयन्तीनां निश्चिताकरव्याप्तिरहितानां वा सङ्गतीनां सङ्ख्या: {0}
+NavigationText.FindUnmappedSuffix	 · सञ्चिकासीमानं जनितसीमानं वा लङ्घयन्तीनां निश्चिताकरव्याप्तिरहितानां वा सङ्गतीनां सङ्ख्या: {0}
 NavigationText.FindUnreadableSuffix	 · अपठनीयग्रन्थाङ्गसङ्ख्या: {0}
 NavigationText.IgnoreCase	अक्षरभेदः उपेक्ष्यताम्
 NavigationText.LiteralMatching	यथाक्षरम्
@@ -1750,7 +1750,7 @@ NavigationText.CollapseContentsEntry	“{0}” सङ्कोच्यताम
 NavigationText.RevealCurrentContents	वर्तमानाध्यायः दर्श्यताम्
 NavigationText.GoToContentsEntry	अध्यायः प्रकरणं वा गम्यताम्
 NavigationText.EditableRevision	सम्पादनयोग्यः शोधितपाठः
-NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · प्रयुक्ताष्टकसङ्ख्या: {4:N0}
+NavigationText.ExplorerResourceDescription	{0} · {1} · {2} · {3} · स्थिरीकृताष्टकसङ्ख्या: {4:N0}
 NavigationText.FilterContents	विषयसूची गाल्यताम्
 NavigationText.FontResources	अक्षररूपाणि
 NavigationText.GoToNoteReference	निर्देशः गम्यताम्
@@ -1782,9 +1782,9 @@ NavigationText.SourceLine2	{0} · {1} · {2} · आकरपङ्क्ति�
 NavigationText.SourceLine3	{0}\n{1} · आकरपङ्क्तिः {2}
 NavigationText.StyleResources	शैल्यः
 NavigationText.TextResources	पाठः
-NavigationText.FindChangeExcerptRepresentation	प्रयुक्तपरिवर्तनस्य उद्धृतांशः
+NavigationText.FindChangeExcerptRepresentation	स्थिरीकृतपरिवर्तनस्य उद्धृतांशः
 NavigationText.FindChangesNeedComparison	परिवर्तनानि · प्रथमं तुलनायै मूलं शोधितं च उद्घाट्येताम्।
-NavigationText.FindChangesStatus	परिवर्तनानि · गालकम्: {0} · फलसङ्ख्या: {1} · प्रयुक्ततुलनायाः उद्धृतांशाः
+NavigationText.FindChangesStatus	परिवर्तनानि · गालकम्: {0} · फलसङ्ख्या: {1} · स्थिरीकृततुलनायाः उद्धृतांशाः
 NavigationText.FindCurrentDocumentTarget	वर्तमानः प्रलेखः · {0} · {1}
 NavigationText.FindEnterTextStatus	{0} · पाठः लिख्यताम्। गवेषणम्: {1} · {2}
 NavigationText.FindRawRepresentation	अपरिष्कृताकरः
@@ -1854,8 +1854,8 @@ NavigationText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst	वर्�
 NavigationText.FindNotIncluded	अस्मिन् संस्करणे अन्वेषणं नास्ति।
 NavigationText.FindRevisionTarget	शोधित-EPUB · {0}
 NavigationText.FindSkippedResource	{0}: {1}
-NavigationText.RenderedSearchInvalidDraft	आकरपाण्डुलेखः अमान्यः; दृश्यपाठे गवेषणम् अनुपलब्धम्।
-NavigationText.RenderedSearchRequiresContent	दृश्यपाठे गवेषणाय HTML/XHTML-अन्तर्वस्तु आवश्यकम्।
+NavigationText.RenderedSearchInvalidDraft	आकरपाण्डुलेखः अमान्यः; प्रदर्शितपाठे गवेषणम् अनुपलब्धम्।
+NavigationText.RenderedSearchRequiresContent	प्रदर्शितपाठे गवेषणाय HTML/XHTML-अन्तर्वस्तु आवश्यकम्।
 NavigationText.RevisionEPUBOpenARevisionFirst	शोधित-EPUB · प्रथमं शोधितग्रन्थः उद्घाट्यताम्।
 NavigationText.NoReplacementToUndo	अस्मिन् दृश्ये प्रत्यावर्तनीयं प्रतिस्थापनं नास्ति।
 NavigationText.SearchStructureDetail	{0} · {1} · पङ्क्तिः {2}
@@ -1865,16 +1865,16 @@ NotesErrors.ActiveProfileDisallowsIndexEntries	शब्दानुक्रम
 NotesErrors.FootnoteCaretRequired	पादटिप्पणीं निवेशयितुम् एक एव लेखनबिन्दुः अनुच्छेदपाठे, विद्यमानपरिसन्धेः बहिः, स्थाप्यताम्।
 NotesErrors.FootnoteContextChanged	पादटिप्पण्यां सज्जीक्रियमाणायां शोधितपाठः तस्य पाण्डुलेखाः वा परिवर्तिताः। वर्तमानेन आकरेण पुनः प्रयत्यताम्।
 NotesErrors.FootnoteReferenceRequired	एतां टिप्पणीं कोऽपि निर्देशः न लक्षयति। प्रथमं सङ्केतदृश्ये मान्यः टिप्पणीनिर्देशः योज्यताम्।
-NotesErrors.FootnoteTargetInvalid	मान्यः टिप्पणीनिर्देशः, पादटिप्पण्याः पाठः, तत्सम्बद्धः प्रतिपरिसन्धिः वा चीयताम्।
+NotesErrors.FootnoteTargetInvalid	मान्यः टिप्पणीनिर्देशः, पादटिप्पण्याः पाठः, तत्सम्बद्धः प्रतिनिर्देशः वा चीयताम्।
 NotesErrors.FootnoteTargetRequiresContentId	पादटिप्पण्याः परिसन्धिः स्थानीयस्य XHTML-ग्रन्थाङ्गस्य अनन्यम् ID-नाम एव लक्षयेत्।
-NotesErrors.FootnoteTextRequired	निर्देशस्य नामाङ्कः, पादटिप्पण्याः पाठः, प्रतिपरिसन्धेः नामाङ्कश्च लिख्यन्ताम्।
+NotesErrors.FootnoteTextRequired	निर्देशस्य नामाङ्कः, पादटिप्पण्याः पाठः, प्रतिनिर्देशस्य नामाङ्कश्च लिख्यन्ताम्।
 NotesErrors.NoNumberedFootnotes	शोधितपाठे पुनः सङ्ख्यातुं योग्याः साङ्काः टिप्पणीनिर्देशाः न सन्ति।
 NotesErrors.SelectAnIndexTerm	शब्दानुक्रमणिकायां निवेशनीयः शब्दः चीयताम्।
 NotesErrors.TheBookHasNoIndexTerms	ग्रन्थे शब्दानुक्रमणिकार्थं चिह्नितः शब्दः नास्ति।
 PdfEvidenceText.NoPDFIsBoundToTheRenderer	चित्रणयन्त्रेण सह कापि PDF-सञ्चिका न सम्बद्धा।
 PdfEvidenceText.ThePDFDisplayImageCannotBeAllocated	PDF-दर्शनचित्राय स्मृतिस्थानं न लभ्यते।
 PdfEvidenceText.ThePDFPageImageCannotBeDecoded	PDF-पृष्ठस्य चित्रं विसङ्केतयितुं न शक्यते।
-PdfEvidenceText.ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument	कमपि प्रलेखम् अचालयित्वा मुद्रितपृष्ठस्य EPUB-चिह्नं चीयताम्। “स्थाप्यताम् / अद्यतनीक्रियताम्” इत्यनेन तत् वर्तमानेन भौतिकेन PDF-पृष्ठेन सम्बध्यते।
+PdfEvidenceText.ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument	कमपि प्रलेखम् अचालयित्वा मुद्रितपृष्ठस्य EPUB-चिह्नं चीयताम्। “स्थिरबिन्दुः स्थाप्यताम् / अद्यतनीक्रियताम्” इत्यनेन तत् वर्तमानेन भौतिकेन PDF-पृष्ठेन सम्बध्यते।
 PdfEvidenceText.ExistingPDFCalibrationAnchors	विद्यमानाः PDF-अंशाङ्कनबिन्दवः
 PdfEvidenceText.FallbackOffset	वैकल्पिकं विस्थापनम्
 PdfEvidenceText.IncludePDFInSyncGroup	PDF-सञ्चिका सहचलनगणे योज्यताम्
@@ -1917,7 +1917,7 @@ PdfEvidenceText.ZoomInPDF	PDF-दृश्यं वर्ध्यताम्
 PdfEvidenceText.ZoomOutPDF	PDF-दृश्यं ह्रास्यताम्
 PdfEvidenceText.ClearPdfVerificationCaption	PDF-प्रमाणीकरणम् अपनीयताम्
 PdfEvidenceText.ClearPdfVerificationHelp	PDF-पृष्ठेन {0} सह कृतं हस्तकृतं प्रमाणीकरणम् अपनीयताम्।
-PdfEvidenceText.CreatePdfVerificationHelp	अस्य प्रयुक्तस्य परिवर्तनस्य दृश्यमानेन बिम्बपृष्ठेन सह हस्तकृता तुलना स्पष्टम् अभिलिख्यताम्। अनेन शोधितपाठः न स्वीक्रियते।
+PdfEvidenceText.CreatePdfVerificationHelp	अस्य स्थिरीकृतस्य परिवर्तनस्य दृश्यमानेन बिम्बपृष्ठेन सह हस्तकृता तुलना स्पष्टम् अभिलिख्यताम्। अनेन शोधितपाठः न स्वीक्रियते।
 PdfEvidenceText.FitPage	पूर्णं पृष्ठम्
 PdfEvidenceText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded	हस्तकृतं PDF-सन्दर्भायतं स्थापितम् · समीक्षाप्रमाणीकरणं न अभिलिखितम्
 PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage	हस्तकृतं PDF-प्रमाणीकरणम् अभिलिखितम् · परिवर्तनम् {0} · भौतिकं PDF-पृष्ठम् {1}
@@ -1935,7 +1935,7 @@ PdfEvidenceText.PdfInspectorStatus	{0} · PDF-पृष्ठम् {1} / {2} ·
 PdfEvidenceText.PdfInspectorUnavailable	PDF-पूर्वदर्शनम् अनुपलब्धम्।
 PdfEvidenceText.PdfNightColorsHelp	रात्रिवर्णाः (दर्शनमात्रे; पृष्ठबिम्बस्य मूलवर्णान् द्रष्टुं निष्क्रियाः क्रियन्ताम्)
 PdfEvidenceText.PdfOriginalColors	पृष्ठबिम्बस्य मूलवर्णाः
-PdfEvidenceText.PdfLabelEvidenceHelp	 खण्डितरेखम् आयतं तत् स्थानं दर्शयति यत्र दर्शितः सन्दर्भाङ्कः पठितः।
+PdfEvidenceText.PdfLabelEvidenceHelp	 खण्डितरेखम् आयतं तत् स्थानं दर्शयति यत्र दर्शितः सन्दर्भनामाङ्कः पठितः।
 PdfEvidenceText.PdfRegionHelp	हस्तकृतं सन्दर्भायतम्। अनेन किमपि परिवर्तनं प्रमाणीकृतं न भवति।
 PdfEvidenceText.PdfTextUnreadable	PDF-पाठस्तरः पठितुं न शक्यते; पृष्ठबिम्बम् अंशाङ्कितैः पृष्ठचिह्नैः एव सह चलति।
 PdfEvidenceText.ReadOnlyPdfPageHelp	केवलपाठ्यं PDF-पृष्ठम् {0}। 
@@ -1987,7 +1987,7 @@ PdfEvidenceText.OpenAnOriginalPDFFirst	प्रथमं मूला PDF-स�
 PdfEvidenceText.RemovePDFPageAnchor	PDF-पृष्ठस्थिरबिन्दुः अपनीयताम्
 PdfEvidenceText.RenderThisPDFPageAgain	एतत् PDF-पृष्ठं पुनः चित्र्यताम्
 PdfEvidenceText.ResetPDFPageAnchors	PDF-पृष्ठस्थिरबिन्दवः प्रारम्भवत् क्रियन्ताम्
-PdfEvidenceText.SelectACommittedChangeFirst	प्रथमं प्रयुक्तं परिवर्तनं चीयताम्।
+PdfEvidenceText.SelectACommittedChangeFirst	प्रथमं स्थिरीकृतं परिवर्तनं चीयताम्।
 PdfEvidenceText.SelectAnOriginalPageMarkerOrAChangeWith	प्रथमं मूलपृष्ठचिह्नं ज्ञाताकरपृष्ठं परिवर्तनं वा चीयताम्।
 PdfEvidenceText.SelectAnUnambiguousOriginalPageMarkerFirst	प्रथमम् असन्दिग्धं मूलपृष्ठचिह्नं चीयताम्।
 PdfEvidenceText.SetPDFReferenceRectangle	PDF-सन्दर्भायतं स्थाप्यताम्
@@ -2067,7 +2067,7 @@ PreparationText.HeuristicSceneReplacementInvalid	प्रसङ्गविर�
 PreparationText.HtmlMoveRefused	स्थानान्तरणं लेखितुं न शक्यते: कश्चित् प्रलेखः तत् निषेधति, अथवा किमपि न चलेत्।
 PreparationText.HtmlRuleChangeBreaksLink	परिवर्तनं {0} “{1}” इति अपनयेत्, यत् {2} इत्यत्र स्थितः परिसन्धिः लक्षयति। प्रथमं परिसन्धिः परिवर्त्यताम् अथवा एतत् परिवर्तनं वर्ज्यताम्।
 PreparationText.HtmlRuleChangeNeedsEarlierChange	परिवर्तनं {0} तत् तत्त्वं परिवर्तयति यत् परिवर्तनं {1} प्रथमं परिवर्तयति; परिवर्तनं {1} अपि स्वीक्रियताम्।
-PreparationText.HtmlRuleOperationNotValid	“{0}” इति नियमे चालनीया क्रिया नास्ति। तत्त्वनाम, अथवा “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE”, “unset NAME” इत्येतेषु एकं लिख्यताम्; आदेशलेखाः, घटनाचालकाः, अन्तर्निवेशिता अन्तर्वस्तु, दूरस्थनिर्देशाश्च निषिद्धाः।
+PreparationText.HtmlRuleOperationNotValid	“{0}” इति नियमे चालनीया क्रिया नास्ति। तत्त्वनाम, अथवा “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE”, “unset NAME” इत्येतेषु एकं लिख्यताम्; क्रमलेखाः, घटनाप्रतिक्रियाः, अन्तर्निवेशितम् अन्तर्वस्तु, दूरस्थनिर्देशाश्च निषिद्धाः।
 PreparationText.HtmlRuleResultNotWellFormed	स्वीकृतैः परिवर्तनैः {0} सुरचितं न तिष्ठेत्: {1}
 PreparationText.HtmlTransformNavigationCannotBeRead	सञ्चारग्रन्थाङ्गं {0} पठितुं न शक्यते। HTML-नियमानां प्रयोगात् पूर्वं तत् शोध्यताम्।
 PreparationText.HtmlTransformNavigationDocumentReadOnly	तत्त्वरूपान्तरणैः सञ्चारप्रलेखः {0} परिवर्तयितुं न शक्यते।
@@ -2091,7 +2091,7 @@ PreparationText.TransformRuleScopeNotValid	“{0}” इति नियमः �
 PreparationText.TransformRuleSplitsCharacter	“{0}” इति नियमः {1} इत्यत्र Unicode-अक्षरं विभजेत्। प्रतिमानं पूर्णैः अक्षरैः सङ्गतं क्रियताम्।
 PreparationText.TransformRuleTextTooLong	“{0}” इति नियमस्य प्रतिमाने प्रतिस्थापने च प्रत्येकम् अक्षराणाम् अधिकतमा सङ्ख्या: {1}।
 PreparationText.TransformRuleTimedOut	“{0}” इति नियमः {1} इत्यत्र अतिदीर्घकालं प्रवृत्तः निरुद्धश्च। तस्य नियमितव्यञ्जकं सरलीक्रियताम्।
-PreparationText.TransformRuleTooManyMatches	“{0}” इति नियमस्य सङ्गतयः अतिबह्व्यः; अधिकतमा सङ्ख्या: {1}। तस्य प्रतिमानं क्षेत्रं वा सङ्कोच्यताम्।
+PreparationText.TransformRuleTooManyMatches	“{0}” इति नियमस्य सङ्गतयः अतिबह्व्यः; अधिकतमा सङ्ख्या: {1}। तस्य प्रतिमानं परिधिः वा सङ्कोच्यताम्।
 PreparationText.TransformRuleUnsupportedSubstitution	“{0}” इति नियमस्य प्रतिस्थापने “{1}” वर्तते, यत् पूरयितुं न शक्यते। प्रतिमानस्य गणाय $1 अथवा ${{name}}, पूर्णायै सङ्गतये $0, डालरचिह्नाय $$ इति प्रयुज्यताम्।
 PreparationText.UnsupportedAutomationPlanVersion	स्वयञ्चालनयोजनासञ्चिकायाः आवृत्तिः {0}, या अनेन कार्यक्रमेण न पठ्यते।
 PreparationText.UnsupportedTransformRuleKind	BookProof-कार्यक्रमस्य एषा आवृत्तिः “{0}” इति प्रकारस्य रूपान्तरणनियमान् न समर्थयते।
@@ -2130,7 +2130,7 @@ PrintModelText.PrintOnlyCssImportRefused	मुद्रणमात्र-CSS, 
 PrintModelText.PrintOnlyCssNotClosed	मुद्रणमात्र-CSS-पाठे कश्चन खण्डः, पाठांशः, टीका, कोष्ठकं वा न पिहितम्; तस्य न कोऽपि भागः प्रयुज्यते।
 PrintModelText.PrintOnlyCssResourceRefused	मुद्रणमात्र-CSS, पङ्क्तिः {0} – “{1}” न प्रयुज्यते, यतः मुद्रणमात्र-CSS किमपि ग्रन्थाङ्गं न निर्दिशति।
 PrintModelText.PrintOnlyCssRuleNotSupported	मुद्रणमात्र-CSS, पङ्क्तिः {0} – {1} न प्रयुज्यते। मुद्रणमात्र-CSS-पाठे शैलीनियमाः, @media, @supports, @page च अनुमतानि।
-PrintModelText.PrintOnlyCssScriptRefused	मुद्रणमात्र-CSS, पङ्क्तिः {0} – “{1}” न प्रयुज्यते, यतः तत् आदेशलेखं चालयेत्, अथवा स्वमानं गूढाक्षरैः आच्छादयति।
+PrintModelText.PrintOnlyCssScriptRefused	मुद्रणमात्र-CSS, पङ्क्तिः {0} – “{1}” न प्रयुज्यते, यतः तत् क्रमलेखं चालयेत्, अथवा स्वमानं गूढाक्षरैः आच्छादयति।
 PrintModelText.PrintOnlyCssTooLong	मुद्रणमात्र-CSS अतिदीर्घम्, अक्षराणाम् अधिकतमा सङ्ख्या: {0}; तस्य न कोऽपि भागः प्रयुज्यते।
 PrintModelText.PrintPageMapAlignmentNotValid	पृष्ठमानचित्रम्, पङ्क्तिः {0} – “{1}” समरेखणं नास्ति; center, outside, inside वा लिख्यताम्।
 PrintModelText.PrintPageMapLabelNotValid	पृष्ठमानचित्रम्, पङ्क्तिः {0} – “{1}” प्रथमपृष्ठस्य अङ्कनं नास्ति: none, {2} पर्यन्तं सङ्ख्या, {3} पर्यन्तं रोमकाङ्कः वा लिख्यताम्, इष्टं चेत् उपसर्गात् परम्; रोमकाङ्कात् पूर्वम् उपसर्गः लिप्यक्षरेण न समाप्येत।
@@ -2334,7 +2334,7 @@ PrintSetupText.PrintChoiceShortEdge	ह्रस्वधारा
 PrintSetupText.PrintChoiceSignature16	पत्त्रगुच्छः 16
 PrintSetupText.PrintChoiceSignature32	पत्त्रगुच्छः 32
 PrintSetupText.PrintChoiceSignatureCustom	स्वेष्टः पत्त्रगुच्छः
-PrintSetupText.PrintChoiceSmartPunctuation	मुद्रणोचितविरामचिह्नानि
+PrintSetupText.PrintChoiceSmartPunctuation	भाषानुगविरामचिह्नानि
 PrintSetupText.PrintChoiceSource	यथा ग्रन्थे
 PrintSetupText.PrintChoiceSourceExisting	आकरस्थम् / विद्यमानम्
 PrintSetupText.PrintChoiceTop	उपरि
@@ -2738,7 +2738,7 @@ PrintSetupText.PrintSettingPdfTagged	सूचकयुक्त-PDF
 PrintSetupText.PrintSettingPreferSourceCover	ग्रन्थस्य आवरणचित्राय प्राथम्यम्
 PrintSetupText.PrintSettingPreferSourceCoverHelp	सक्रिये विकल्पे प्रतिस्थापनचित्रं तस्यैव ग्रन्थस्य मुद्र्यते यस्य स्वीयम् आवरणपृष्ठं नास्ति; निष्क्रिये तु तत् ग्रन्थस्य आवरणपृष्ठस्य स्थानं गृह्णाति।
 PrintSetupText.PrintSettingPreserveSize	ग्रन्थस्य अक्षरपरिमाणानि रक्ष्यन्ताम्
-PrintSetupText.PrintSettingPrintIndex	मुद्रिता शब्दानुक्रमणिका रच्यताम्
+PrintSetupText.PrintSettingPrintIndex	मुद्रिता शब्दानुक्रमणिका जन्यताम्
 PrintSetupText.PrintSettingProfileSize	निर्गमोपकरणस्य परिमाणं प्रयुज्यताम्
 PrintSetupText.PrintSettingProfileSizeHelp	उपकरणाय कल्पितायाः PDF-सञ्चिकायाः कृते, न तु कागदमुद्रणाय।
 PrintSetupText.PrintSettingPunctuation	विरामचिह्नानि
@@ -2762,7 +2762,7 @@ PrintSetupText.PrintSettingSize	मूलपरिमाणम्
 PrintSetupText.PrintSettingSizeMap	अक्षरपरिमाणानां श्रेणी
 PrintSetupText.PrintSettingSizeMapHelp	तार्किकेभ्यः अक्षरस्तरेभ्यः यानि परिमाणानि कल्प्यन्ते।
 PrintSetupText.PrintSettingSkipNumber	आदौ अनङ्कितानि पृष्ठानि
-PrintSetupText.PrintSettingSourceCss	ग्रन्थस्य तत्त्वगताः शैल्यः रक्ष्यन्ताम्
+PrintSetupText.PrintSettingSourceCss	ग्रन्थस्य पङ्क्त्यन्तर्गताः शैल्यः रक्ष्यन्ताम्
 PrintSetupText.PrintSettingSourcePageRule	@page इति नियमः
 PrintSetupText.PrintSettingSourceParagraphRule	p इत्यस्य नियमः
 PrintSetupText.PrintSettingSourceStyleRule	html अथवा body इत्यस्य नियमः
@@ -2776,7 +2776,7 @@ PrintSetupText.PrintSettingStateFromBookCss	ग्रन्थस्य CSS-न�
 PrintSetupText.PrintSettingStateFromDevice	निर्गमोपकरणात् – {0}
 PrintSetupText.PrintSettingStateFromPageDirection	ग्रन्थस्य पृष्ठदिशायाः – {0}
 PrintSetupText.PrintSettingStateInherited	अनुवृत्तम् (स्वाभाविकम् {0})
-PrintSetupText.PrintSettingStateInterfaceOnly	केवलम् अन्तरापृष्ठे मानानां दर्शनं परिवर्तयति; मुद्रणे न प्रयुज्यते
+PrintSetupText.PrintSettingStateInterfaceOnly	केवलं कार्यक्रमपटले मानानां दर्शनं परिवर्तयति; मुद्रणे न प्रयुज्यते
 PrintSetupText.PrintSettingStateOverridesBookCss	रूपरेखायां निर्धारितम्; ग्रन्थस्य CSS-नियमेभ्यः लब्धस्य {0} इत्यस्य स्थाने वर्तते
 PrintSetupText.PrintSettingStateOverridesPageDirection	रूपरेखायां निर्धारितम्; ग्रन्थस्य पृष्ठदिशायाः लब्धस्य {0} इत्यस्य स्थाने वर्तते
 PrintSetupText.PrintSettingStateRefused	रूपरेखायाः मानं {0} इति न स्वीक्रियते, निष्प्रभावं च। {1}
@@ -2939,9 +2939,9 @@ PrintText.PrintMetadataNotInPdfA	PDF/A केवलं स्वघोषित�
 PrintText.PrintNoteReferenceUnresolved	{1} इत्यत्र “{0}” इति टिप्पणीनिर्देशः मुद्रितग्रन्थस्य कामपि टिप्पणीं न नयति; तस्य परिसन्धिः निर्लक्ष्यः।
 PrintText.PrintNoteTargetDuplicated	{1} इत्यत्र “{0}” इति टिप्पणीनिर्देशस्य ID-नाम तस्य प्रलेखे अनेकेषु तत्त्वेषु वर्तते (तत्त्वसङ्ख्या: {2}); मुद्रणे सः तेषु प्रथमेन सम्बध्यते।
 PrintText.PrintOutputLanguageNotValid	रूपरेखायाः निर्गमभाषा “sr-Latn” इत्यादिवत् भाषासूचकं नास्ति। ग्रन्थस्य भाषा प्रयुज्यते।
-PrintText.PrintParagraphSpacingModesConflict	रूपरेखायाम् “अनुच्छेदान्तरं विना” इति “अनुच्छेदयोः मध्ये रिक्तपङ्क्तिः” इति च उभयं सक्रियम्। ते परस्परविरुद्धे, अतः किमपि न प्रयुज्यते।
+PrintText.PrintParagraphSpacingModesConflict	रूपरेखायाम् “अनुच्छेदान्तरम् अपनीयताम्” इति “अनुच्छेदयोः मध्ये रिक्तपङ्क्तिः निवेश्यताम्” इति च उभयं सक्रियम्। ते परस्परविरुद्धे, अतः किमपि न प्रयुज्यते।
 PrintText.PrintPdfSettingNotApplied	“{0}” इति व्यवस्था रूपरेखायां यथोक्ता तथा मुद्रणे न प्रयुज्यते: अस्याः आवृत्तेः तत् सामर्थ्यं नास्ति।
-PrintText.PrintPreparationCssRuleNeedsInlineStyles	मुद्रणरूपरेखायाः CSS-नियमानां कृते तत्त्वगतशैलीनां रक्षणम् अपेक्ष्यते।
+PrintText.PrintPreparationCssRuleNeedsInlineStyles	मुद्रणरूपरेखायाः CSS-नियमानां कृते पङ्क्त्यन्तर्गतशैलीनां रक्षणम् अपेक्ष्यते।
 PrintText.PrintPreparationDocumentUnreadable	ऊहैः {0} इति पठितुं नाशक्यत; यथालिखितं मुद्र्यते।
 PrintText.PrintPreparationIndentsKept	अक्षरैः लिखितानि अन्तःसरणानि मुद्रणे यथालिखितं तिष्ठन्ति, यतः तेषां CSS-अन्तःसरणं निर्धारयितुं नाशक्यत: {0}
 PrintText.PrintPreparationLeftForReview	स्वयमेव मुद्रणे प्रयोक्तुं न पर्याप्तदृढाः ऊहप्रस्तावाः, तेषां सङ्ख्या: {0}; ते “ऊहसंस्कारः” इत्यनेन समीक्ष्यन्ताम्।
@@ -2958,7 +2958,7 @@ PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} इति प�
 PrintText.ThePrintLayoutCannotDrawAnImage	मुद्रणसंस्थाने {0} इति चित्रं लेखितुं न शक्यते।
 PrintText.ThePrintLayoutCannotLoadAResource	मुद्रणसंस्थाने {0} इति ग्रहीतुं न शक्यते; यत् तत् निर्दिशति, तत् तेन विना मुद्र्यते।
 PrintText.ThePrintLayoutCannotReadADocument	{0} इति स्वघोषितेन अक्षरसङ्केतनेन पठितुं न शक्यते; तत् न मुद्र्यते।
-PrintText.PrintContentNotSupported	{1} इत्यत्र सा अन्तर्वस्तु वर्तते या मुद्रणे ग्रन्थाभिप्रेतरूपेण रचयितुं न शक्यते: <{0}>, {2}×। मुद्रितपृष्ठानि ग्रन्थेन सह तुल्यन्ताम्।
+PrintText.PrintContentNotSupported	{1} इत्यत्र तत् अन्तर्वस्तु वर्तते यत् मुद्रणे ग्रन्थाभिप्रेतरूपेण रचयितुं न शक्यते: <{0}>, {2}×। मुद्रितपृष्ठानि ग्रन्थेन सह तुल्यन्ताम्।
 PrintText.PrintFormulaCutOff	{0} इत्यत्र किमपि सूत्रं स्वपृष्ठात् विस्तृततरम्, अतः तत् छिद्यते।
 PrintText.ThePrintLayoutClipsText	“{0}” इति पाठः स्वाधारेण कोष्ठेन छिद्यते।
 PrintText.ThePrintLayoutDoesNotCarryRootAttributes	{0} इत्यस्य आदितत्त्वस्य body-तत्त्वस्य वा {1} इति विशेषणानि मुद्रणसंस्थाने न प्रयुज्यन्ते।
@@ -2980,13 +2980,13 @@ ProjectionErrors.UnreferencedNoteLabel	अनिर्दिष्टा टि�
 ProjectsErrors.ARetainedProjectAttachmentConflictsWithACurrentEntry	प्रकल्पस्य रक्षितः संलग्नांशः वर्तमाननिवेशेन विरुध्यते: {0}
 ProjectsErrors.AnnotationsChanged	पाठकटिप्पण्यः अत्रान्तरे परिवर्तिताः; पुनः प्रयत्यताम्।
 ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook	ग्रन्थस्य प्रतिस्थापनात् पूर्वं पाण्डुलेखाः प्रयुज्यन्तां त्यज्यन्तां वा।
-ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	प्रयुक्तपरिवर्तनेषु “प्रत्यावर्त्यताम्” अथवा “पुनः क्रियताम्” इत्यस्मात् पूर्वं {0} इत्यस्य पाण्डुलेखाः प्रयुज्यन्तां त्यज्यन्तां वा।
+ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	स्थिरीकृतपरिवर्तनेषु “प्रत्यावर्त्यताम्” अथवा “पुनः क्रियताम्” इत्यस्मात् पूर्वं {0} इत्यस्य पाण्डुलेखाः प्रयुज्यन्तां त्यज्यन्तां वा।
 ProjectsErrors.BufferBelongsToAnotherSession	पाठाधारः अन्यस्य सत्रस्य वर्तते।
 ProjectsErrors.CompatibilityCopyRequired	भिन्नेन सञ्चिकानाम्ना अनुकूला प्रतिलिपिः रक्ष्यताम्। मूलप्रकल्पः अधिलेखनात् सुरक्षितः।
 ProjectsErrors.ContentRequiresValidDrafts	अस्याः अन्तर्वस्तुनः सम्पादनात् पूर्वम् अमान्याः पाण्डुलेखाः शोध्यन्ताम्।
 ProjectsErrors.DraftConflictInReloadOrDiscardTheDraft	{0} इत्यत्र पाण्डुलेखविरोधः; पाण्डुलेखः पुनः गृह्यतां त्यज्यतां वा।
 ProjectsErrors.DraftHistoryNoLongerMatchesTheSource	पाण्डुलेखस्य इतिहासः आकरेण सह न सङ्गच्छते।
-ProjectsErrors.FixOrDiscardTheInvalidDraftOf	{0} इत्यस्य पाण्डुलेखः अमान्यः। शोधितपाठस्य परिवर्तनात् पूर्वं सः शोध्यतां त्यज्यतां वा; मान्याः पाण्डुलेखाः परिवर्तनेन सह प्रयुज्यन्ते।
+ProjectsErrors.FixOrDiscardTheInvalidDraftOf	{0} इत्यस्य पाण्डुलेखः अमान्यः। शोधितपाठस्य परिवर्तनात् पूर्वं सः शोध्यतां त्यज्यतां वा; मान्याः पाण्डुलेखाः परिवर्तनेन सह स्थिरीक्रियन्ते।
 ProjectsErrors.InkChanged	मसी अत्रान्तरे परिवर्तिता; पुनः प्रयत्यताम्।
 ProjectsErrors.InvalidProjectManifest	प्रकल्पस्य सञ्चिकावली अमान्या।
 ProjectsErrors.InvalidWorkspaceSettings	कार्यक्षेत्रव्यवस्थाः अमान्याः; स्वाभाविकदृश्यानि पुनः स्थापितानि।
@@ -2997,7 +2997,7 @@ ProjectsErrors.OpenABookFirst	प्रथमं ग्रन्थः उद्
 ProjectsErrors.OpenARevisionEPUBFirst	प्रथमं शोधित-EPUB उद्घाट्यताम्।
 ProjectsErrors.OpenARevisionFirst	प्रथमं शोधितपाठः उद्घाट्यताम्।
 ProjectsErrors.OptimizationTargetChanged	शोधितपाठः, पाण्डुलेखाः रूपरेखा वा परिवर्तिता। अनुकूलनस्य पूर्वदर्शनं पुनः क्रियताम्।
-ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	प्रकल्पस्य तुलनाव्याप्तिः न समर्थिता। प्रकल्पः नोद्घाटितः, नापि परिवर्तितः।
+ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	प्रकल्पस्य तुलनापरिधिः न समर्थितः। प्रकल्पः नोद्घाटितः, नापि परिवर्तितः।
 ProjectsErrors.ProjectContainsADuplicateArchiveEntry	प्रकल्पे सङ्ग्रहनिवेशः द्विरुक्तः – {0}
 ProjectsErrors.ProjectContainsANoncanonicalArchivePath	प्रकल्पे सङ्ग्रहमार्गः अनियतरूपः – {0}
 ProjectsErrors.ProjectExceedsTheDecompressedSizeLimit	प्रकल्पः विस्तारितपरिमाणस्य सीमाम् अतिक्रामति।
@@ -3023,11 +3023,11 @@ ProofingText.AutocorrectIncludePunctuation	लिखितविरामचि�
 ProofingText.AutocorrectListHelp	प्रतिपङ्क्ति एकः नियमः लिख्यताम्: भाषा, मूलशब्दः, प्रतिस्थापनं च Tab-चिह्नैः विभक्तानि।
 ProofingText.AutocorrectOptionsHelp	एताः व्यवस्थाः अस्मिन् प्रकल्पे तस्य स्पष्टप्रतिस्थापनसूच्यां च प्रभवन्ति।
 ProofingText.AutocorrectPreserveCase	शब्दसङ्गतौ बृहदक्षराणि रक्ष्यन्ताम्
-ProofingText.BuiltInOcrProvider	अन्तर्निहितं OCR-निदानम्
+ProofingText.BuiltInOcrProvider	अन्तर्निर्मितं OCR-निदानम्
 ProofingText.GrammarProofingUnavailable	{0} इत्यस्य कृते व्याकरणप्रदायकः नोपलभ्यते।
 ProofingText.MixedScriptSuggestionsHelp	अपरिचितनाम्नां पदानां वा सम्पादनात् पूर्वं प्रत्येकं परामर्शः स्वप्रसङ्गे समीक्ष्यताम्।
 ProofingText.NoMixedScriptsFound	मिश्रलिपयः शब्दाः न लब्धाः।
-ProofingText.NoOcrFindings	अस्यां व्याप्तौ सम्भाव्याः OCR-दोषाः न लब्धाः।
+ProofingText.NoOcrFindings	अस्मिन् परिधौ सम्भाव्याः OCR-दोषाः न लब्धाः।
 ProofingText.NoProofingIgnoreRules	भाषापरीक्षायाः रक्षिताः अस्थायिन्यः वा उपेक्षाः न सन्ति।
 ProofingText.OcrEvidenceAt	{0} · {1} · {2} · {3}
 ProofingText.OcrFindingsAreCandidates	एते सम्भाव्याः OCR-दोषाः आकरप्रसङ्गे समीक्ष्यन्ताम्।
@@ -3036,7 +3036,7 @@ ProofingText.PossibleOcrLineWrap	सम्भाव्यः OCR-पङ्क्
 ProofingText.PossibleOcrLookalike	सम्भाव्यम् अन्यलिपेः सदृशाक्षरम्
 ProofingText.PossibleOcrRepetition	सम्भाव्यः द्विरुक्तः पाठः
 ProofingText.ProofingChecksInRun	भाषापरीक्षाचालने अन्तर्भूताः परीक्षाः
-ProofingText.ProofingDefaultScope	स्वाभाविकी परीक्षाव्याप्तिः
+ProofingText.ProofingDefaultScope	स्वाभाविकः परीक्षापरिधिः
 ProofingText.ProofingDictionaryDuplicate	चितभाषायाः कृते तत् पदम् अस्मिन् शब्दकोशे पूर्वमेव वर्तते।
 ProofingText.ProofingDictionaryExportCount	बहिर्नेयानां निवेशानां सङ्ख्या: {0}।
 ProofingText.ProofingDictionaryExportEmpty	अस्मिन् शब्दकोशे बहिर्नेयाः निवेशाः न सन्ति।
@@ -3044,7 +3044,7 @@ ProofingText.ProofingDictionaryImportDuplicates	सञ्चिकायां �
 ProofingText.ProofingDictionaryImportSummary	भाषा {0} · {1} · निवेशसङ्ख्या: {2}
 ProofingText.ProofingDictionaryNew	नवः निवेशः
 ProofingText.ProofingDictionaryRemove	निवेशः अपनीयताम्
-ProofingText.ProofingDictionaryScope	शब्दकोशस्य व्याप्तिः
+ProofingText.ProofingDictionaryScope	शब्दकोशस्य परिधिः
 ProofingText.ProofingDictionaryTerm	पदम्
 ProofingText.ProofingDictionaryUpdate	निवेशः रक्ष्यताम्
 ProofingText.ProofingIgnoreListHelp	उपेक्षा चीयताम्, येन तस्याः आकरः अन्विष्यते सा वा अपनीयते।
@@ -3059,7 +3059,7 @@ ProofingText.ProofingReplaceConfirmation	{0} · {1}\n{2} → {3}
 ProofingText.ProofingRulesAllLanguages	सर्वाः भाषाः
 ProofingText.ProofingRulesHelp	अस्मिन् प्रकल्पे सर्वासां भाषाणाम् एकस्याः भाषायाः वा कृते के निदाननियमाः चाल्यन्ते इति चीयताम्।
 ProofingText.ProofingRunCount	सम्भाव्यफलानां सङ्ख्या: {0}।
-ProofingText.ProofingRunning	चिता व्याप्तिः परीक्ष्यते
+ProofingText.ProofingRunning	चितः परिधिः परीक्ष्यते
 ProofingText.ProofingSettingsProjectScope	एताः अभिरुचयः प्रकल्पेन सह रक्ष्यन्ते।
 ProofingText.RemoveAllProofingIgnores	सर्वाः उपेक्षाः अपनीयन्ताम्
 ProofingText.RemoveProofingIgnore	चिता उपेक्षा अपनीयताम्
@@ -3072,7 +3072,7 @@ ProofingText.RepeatedTextNone	पुनरुक्तिफलानि ना�
 ProofingText.RibbonAutocorrectOptions	स्वयंशोधनविकल्पाः
 ProofingText.RibbonAutocorrectReplacementLists	स्वयंशोधनस्य प्रतिस्थापनसूच्यः
 ProofingText.RibbonCheck	परीक्ष्यताम्
-ProofingText.RibbonCleanUpLigaturesInScope	व्याप्तौ संयुक्ताक्षररूपाणि शोध्यन्ताम्
+ProofingText.RibbonCleanUpLigaturesInScope	परिधौ संयुक्ताक्षररूपाणि शोध्यन्ताम्
 ProofingText.RibbonGrammar	व्याकरणम्
 ProofingText.RibbonManageDictionaries	शब्दकोशाः व्यवस्थाप्यन्ताम्
 ProofingText.RibbonManageIgnoreList	उपेक्षासूची व्यवस्थाप्यताम्
@@ -3174,7 +3174,7 @@ PublishingText.PublicationFindingListed	सञ्चारप्रलेखे 
 PublishingText.PublicationFindingMissing	अनुपस्थितम्
 PublishingText.PublicationFindingNoDrafts	सर्वाणि परिवर्तनानि प्रयुक्तानि
 PublishingText.PublicationFindingPendingDrafts	परिवर्तितपाण्डुलेखसङ्ख्या: {0}; बहिर्नयने ते प्रयुज्यन्ते
-PublishingText.PublicationFindingValidationAwaitsDrafts	फलानि प्रयुक्तं शोधितपाठं वर्णयन्ति, न तु परिवर्तितपाण्डुलेखान्; तेषां सङ्ख्या: {0}
+PublishingText.PublicationFindingValidationAwaitsDrafts	फलानि स्थिरीकृतं शोधितपाठं वर्णयन्ति, न तु परिवर्तितपाण्डुलेखान्; तेषां सङ्ख्या: {0}
 PublishingText.PublicationFindingValidationBlocks	बहिर्नयनं रुन्धतां दोषाणां सङ्ख्या: {0}
 PublishingText.PublicationFindingValidationCurrent	वर्तमाना, दोषैः सावधानसूचनाभिश्च रहिता
 PublishingText.PublicationFindingValidationErrors	दोषसङ्ख्या: {0}; रूपरेखा बहिर्नयनम् अनुमन्यते
@@ -3194,7 +3194,7 @@ PublishingText.PublicationReadinessReady	प्रकाशनं बहिर�
 PublishingText.PublicationReadinessRow	{0} · {1}: {2}
 PublishingText.PublicationReadinessSettle	चितं समाधीयताम्
 PublishingText.PublicationPanel	प्रकाशनफलकम्
-PublishingText.PublicationPanelState	{0} · {1} · अध्यायसङ्ख्या: {2}। प्रयुक्तशोधितपाठात् दर्शितम्; प्रतीक्षमाणपाण्डुलेखसङ्ख्या: {3}। {4}
+PublishingText.PublicationPanelState	{0} · {1} · अध्यायसङ्ख्या: {2}। स्थिरीकृतशोधितपाठात् दर्शितम्; प्रतीक्षमाणपाण्डुलेखसङ्ख्या: {3}। {4}
 PublishingText.PublicationReadinessShown	प्रकाशनसिद्धता: {0}
 PublishingText.RibbonPublication	प्रकाशनम्
 PublishingText.RibbonPublishing	प्रकाशनकार्यम्
@@ -3347,7 +3347,7 @@ ReferenceUiText.BibliographyPlacement	स्थानम्
 ReferenceUiText.BibliographyPlacementCaret	लेखनबिन्दौ
 ReferenceUiText.BibliographyPlacementEndOfBook	ग्रन्थान्ते
 ReferenceUiText.BibliographyPlacementOwnDocument	स्वकीये प्रलेखे
-ReferenceUiText.BibliographySettingsIntro	एताः व्यवस्थाः प्रकल्पेन सह रक्ष्यन्ते। विद्यमानायां रचितग्रन्थसूच्यां परिवर्तनानि प्रयोक्तुं, तेनैव सोपानेन तस्याः उल्लेखान् अद्यतनीकर्तुं च “उल्लेखाः नवीक्रियन्ताम्” इति प्रयुज्यताम्।
+ReferenceUiText.BibliographySettingsIntro	एताः व्यवस्थाः प्रकल्पेन सह रक्ष्यन्ते। विद्यमानायां जनितग्रन्थसूच्यां परिवर्तनानि प्रयोक्तुं, तेनैव सोपानेन तस्याः उल्लेखान् अद्यतनीकर्तुं च “उल्लेखाः ग्रन्थसूची च नवीक्रियन्ताम्” इति प्रयुज्यताम्।
 ReferenceUiText.BibliographyAdditionalItems	अनुल्लिखिताः अपि एते अभिलेखाः गृह्यन्ताम्
 ReferenceUiText.BibliographyNeedsRecords	प्रथमम् उल्लेखः सम्बध्यताम्, अथवा ग्रन्थसूचीव्यवस्थासु अभिलेखाः चीयन्ताम्।
 ReferenceUiText.BibliographyNeedsReadingOrder	लेखनबिन्दुः ग्रन्थस्य पठनक्रमस्थे अध्याये स्थाप्यताम्, अथवा ग्रन्थसूचीव्यवस्थासु अन्यत् स्थानं चीयताम्।
@@ -3371,7 +3371,7 @@ ReferenceUiText.CitationLocaleEnglishUnitedStates	आङ्ग्लभाषा
 ReferenceUiText.CitationLocaleSerbianLatin	सर्बीयभाषा (लातिनीलिपिः)
 ReferenceUiText.CitationLocaleSerbianCyrillic	सर्बीयभाषा (किरिलीयलिपिः)
 ReferenceUiText.CitationStyleDetails	{0} · {1} · अद्यतनीकृता {2}
-ReferenceUiText.CitationStyleOriginBundled	कार्यक्रमस्था शैली
+ReferenceUiText.CitationStyleOriginBundled	कार्यक्रमान्तर्गता शैली
 ReferenceUiText.CitationStyleOriginImported	स्थानीयसञ्चिकातः आनीता, प्रकल्पे च रक्षिता
 ReferenceUiText.CitationFormatAuthorDate	ग्रन्थकारवर्षात्मकम्
 ReferenceUiText.CitationFormatAuthor	ग्रन्थकारात्मकम्
@@ -3379,7 +3379,7 @@ ReferenceUiText.CitationFormatNumeric	सङ्ख्यात्मकम्
 ReferenceUiText.CitationFormatLabel	नामाङ्कात्मकम्
 ReferenceUiText.CitationFormatNote	टिप्पण्यात्मकम्
 ReferenceUiText.CitationFormatUnknown	उल्लेखरूपं नोक्तम्
-ReferenceUiText.CitationStyleVersionChanged	प्रकल्पेन वरणात् परं कार्यक्रमस्था शैली परिवर्तिता (रक्षिता आवृत्तिः {0})। पुनः प्रयोगेण वर्तमाना आवृत्तिः रक्ष्यते।
+ReferenceUiText.CitationStyleVersionChanged	प्रकल्पेन वरणात् परं कार्यक्रमान्तर्गता शैली परिवर्तिता (रक्षिता आवृत्तिः {0})। पुनः प्रयोगेण वर्तमाना आवृत्तिः रक्ष्यते।
 ReferenceUiText.CitationStyleAllRendered	पूर्वदर्शने प्रयुक्तशैल्याः सर्वे भागाः रूप्यन्ते।
 ReferenceUiText.CitationStyleFindings	पूर्वदर्शने ये विषयाः न रूप्यन्ते, तेषां सङ्ख्या: {0}:
 ReferenceUiText.CitationStylePreviewChoose	उल्लेखानां ग्रन्थसूच्याश्च पूर्वदर्शनाय शैली चीयताम्।
@@ -3390,9 +3390,9 @@ ReferenceUiText.CitationStylePreviewNoBibliography	अस्यां शैल�
 ReferenceUiText.CitationStylePreviewFailed	पूर्वदर्शनं रूपयितुं नाशक्यत: {0}
 ReferenceUiText.CitationStyleUse	शैली प्रयुज्यताम्
 ReferenceUiText.CitationStyleChanged	प्रकल्पस्य उल्लेखशैली इदानीं {0} इति। ग्रन्थे उल्लेखपाठः अपरिवर्तितः।
-ReferenceUiText.RefreshCitationsIntro	BookProof-रचिताः उल्लेखाः रचितग्रन्थसूची च ग्रन्थस्य वर्तमाने पठनक्रमे {0} ({1}) इति शैल्या पुनः रूप्यन्ते, येन तेषां सङ्ख्याः, स्थानानि, वर्षप्रत्ययाश्च ग्रन्थम् अनुसरन्ति। सम्बद्धोल्लेखपाठः सम्पादिताः रचितोल्लेखाश्च यथालिखितं तिष्ठन्ति। नवीकरणस्य प्रयोगात् पूर्वं किमपि न परिवर्त्यते; तच्च एकेन प्रत्यावर्तनेन निवर्तनीयम्।
+ReferenceUiText.RefreshCitationsIntro	BookProof-जनिताः उल्लेखाः जनितग्रन्थसूची च ग्रन्थस्य वर्तमाने पठनक्रमे {0} ({1}) इति शैल्या पुनः रूप्यन्ते, येन तेषां सङ्ख्याः, स्थानानि, वर्षप्रत्ययाश्च ग्रन्थम् अनुसरन्ति। सम्बद्धोल्लेखपाठः सम्पादिताः जनितोल्लेखाश्च यथालिखितं तिष्ठन्ति। नवीकरणस्य प्रयोगात् पूर्वं किमपि न परिवर्त्यते; तच्च एकेन प्रत्यावर्तनेन निवर्तनीयम्।
 ReferenceUiText.RefreshCitationsSummary	परिवर्तनसङ्ख्या: {0}; प्रलेखसङ्ख्या: {1}।
-ReferenceUiText.RefreshCitationsUpToDate	रचितोल्लेखाः ग्रन्थसूची च प्रकल्पशैल्या ग्रन्थस्य पठनक्रमेण च पूर्वमेव सङ्गच्छन्ते।
+ReferenceUiText.RefreshCitationsUpToDate	जनितोल्लेखाः ग्रन्थसूची च प्रकल्पशैल्या ग्रन्थस्य पठनक्रमेण च पूर्वमेव सङ्गच्छन्ते।
 ReferenceUiText.RefreshCitationsCitationLocation	उल्लेखः {0} · {1}#{2}
 ReferenceUiText.RefreshCitationsEntryLocation	ग्रन्थसूचीनिवेशः {0} · {1}#{2}
 ReferenceUiText.RefreshCitationsLanguageLocation	ग्रन्थसूच्याः भाषा · {0}#{1}
@@ -3404,14 +3404,14 @@ ReferenceUiText.RefreshCitationsBefore	पूर्वम्: {0}
 ReferenceUiText.RefreshCitationsAfter	अनन्तरम्: {0}
 ReferenceUiText.RefreshCitationsNone	(न किमपि)
 ReferenceUiText.RefreshCitationsKept	यथालिखितं रक्षितम्
-ReferenceUiText.RefreshCitationsNothingKept	सर्वे रचितोल्लेखाः ग्रन्थसूची च नवीकर्तुं शक्यन्ते।
+ReferenceUiText.RefreshCitationsNothingKept	सर्वे जनितोल्लेखाः ग्रन्थसूची च नवीकर्तुं शक्यन्ते।
 ReferenceUiText.RefreshCitationsKeptLinked	{0}#{1} इत्यत्र सम्बद्धः पाठः “{2}” इत्येव तिष्ठति; शैली “{3}” इति रूपयति।
-ReferenceUiText.RefreshCitationsKeptEdited	{0}#{1} इत्यत्र रचितोल्लेखः “{2}” इति सम्पादितः तथैव तिष्ठति; शैली “{3}” इति रूपयति।
-ReferenceUiText.RefreshCitationsKeptInsideLinked	{0}#{1} इत्यत्र रचितोल्लेखः सम्बद्धोल्लेखपाठस्य अन्तः वर्तते, “{2}” इत्येव तिष्ठति; शैली “{3}” इति रूपयति।
+ReferenceUiText.RefreshCitationsKeptEdited	{0}#{1} इत्यत्र जनितोल्लेखः “{2}” इति सम्पादितः तथैव तिष्ठति; शैली “{3}” इति रूपयति।
+ReferenceUiText.RefreshCitationsKeptInsideLinked	{0}#{1} इत्यत्र जनितोल्लेखः सम्बद्धोल्लेखपाठस्य अन्तः वर्तते, “{2}” इत्येव तिष्ठति; शैली “{3}” इति रूपयति।
 ReferenceUiText.RefreshCitationsKeptEmpty	{0}#{1} इत्यस्य कृते शैली कमपि पाठं न रूपयति; तत् यथालिखितं तिष्ठति।
-ReferenceUiText.RefreshCitationsKeptBibliography	{0}#{1} इत्यत्र रचितग्रन्थसूच्यां रचितनिवेशेभ्यः अन्या अपि अन्तर्वस्तु विद्यते; सा यथालिखितं तिष्ठति।
-ReferenceUiText.RefreshCitationsKeptHeading	{0}#{1} इत्यत्र रचितग्रन्थसूची शुद्धपाठशीर्षकेण नारभ्यते, अतः तस्याः शीर्षकं “{2}” इति यथालिखितं तिष्ठति, न तु रक्षितं “{3}” इति।
-ReferenceUiText.RefreshCitationsKeptNote	{0}#{1} इत्यत्र रचितोल्लेखस्य पादटिप्पण्यां “{2}” इति उल्लेखात् अधिकं वर्तते, अतः सा यथालिखितं तिष्ठति; शैली पाठे “{3}” इति रूपयति।
+ReferenceUiText.RefreshCitationsKeptBibliography	{0}#{1} इत्यत्र जनितग्रन्थसूच्यां जनितनिवेशेभ्यः अन्यदपि अन्तर्वस्तु विद्यते; सा यथालिखितं तिष्ठति।
+ReferenceUiText.RefreshCitationsKeptHeading	{0}#{1} इत्यत्र जनितग्रन्थसूची शुद्धपाठशीर्षकेण नारभ्यते, अतः तस्याः शीर्षकं “{2}” इति यथालिखितं तिष्ठति, न तु रक्षितं “{3}” इति।
+ReferenceUiText.RefreshCitationsKeptNote	{0}#{1} इत्यत्र जनितोल्लेखस्य पादटिप्पण्यां “{2}” इति उल्लेखात् अधिकं वर्तते, अतः सा यथालिखितं तिष्ठति; शैली पाठे “{3}” इति रूपयति।
 ReferenceUiText.RefreshCitationsApply	नवीकरणं प्रयुज्यताम्
 ReferenceUiText.RefreshCitationsApplied	नवीकृतोल्लेखानां ग्रन्थसूचीनिवेशानां च सङ्ख्या: {0}; प्रलेखसङ्ख्या: {1}।
 ReferenceUiText.RefreshCitationsRevisionOnly	नवीकरणं शोधितपाठं परिवर्तयति। शोधितपाठस्य प्रलेखः चीयताम्; मूलपाठः PDF-सञ्चिका च केवलपाठ्यौ।
@@ -3492,8 +3492,8 @@ ReferenceUiText.ReferenceUsageCite	अयम् आकरः उल्लिख�
 ReferenceUiText.ReferenceUsageEdit	उल्लेखः सम्पाद्यताम्…
 ReferenceUiText.ReferenceUsageUnlinkHelp	उल्लेखस्य तदाकरस्य च परिसन्धिः अपनीयते। ग्रन्थस्य पाठः तथैव तिष्ठति।
 ReferenceUiText.BibliographyLabel	ग्रन्थसूची
-ReferenceUiText.ReferenceUsageBibliographyIn	रचितग्रन्थसूची {0} इत्यत्र वर्तते।
-ReferenceUiText.ReferenceUsageNoBibliography	ग्रन्थे रचितग्रन्थसूची नास्ति।
+ReferenceUiText.ReferenceUsageBibliographyIn	जनितग्रन्थसूची {0} इत्यत्र वर्तते।
+ReferenceUiText.ReferenceUsageNoBibliography	ग्रन्थे जनितग्रन्थसूची नास्ति।
 ReferenceUiText.ReferenceUsageGoToBibliography	ग्रन्थसूची गम्यताम्
 ReferenceUiText.ReferenceUsageBibliographyOpened	{0} इत्यत्र ग्रन्थसूची उद्घाटिता।
 ReferenceUiText.SourceCoordinatesHelp	पृष्ठबिम्बस्य पाठस्तरात् सन्दर्भचिह्नानि गृह्यन्तां, प्रत्येकं स्वपृष्ठबिम्बेन सह तुल्यतां, ततः प्रमाणीक्रियतां शोध्यतां वा। दृष्टाः अनुमिताश्च नामाङ्काः प्रमाणीकरणपर्यन्तम् अनिश्चिताः तिष्ठन्ति; पृष्ठबिम्बं केवलं पठ्यते।
@@ -3535,8 +3535,8 @@ ReferenceUiText.SourceCoordinatesAssigned	{0} इति {1} इति PDF-पृ
 ReferenceUiText.SourceCoordinatesDefined	{0} इति पद्धतिः कल्पिता।
 ReferenceUiText.SourceCoordinatesLabelUnreadable	“{0}” इति अस्याः पद्धतेः नामाङ्कः नास्ति।
 ReferenceUiText.SourceCoordinatesShown	{0} इति {1} इति PDF-पृष्ठे दर्शितम्।
-ReferenceUiText.SourceCoordinatesContextChanged	ग्रन्थः, पृष्ठबिम्बं सन्दर्भपद्धतयः वा परिवर्तिताः; किमपि न दर्शितम्।
-ReferenceUiText.ReferenceLocatorsHelp	अस्य प्रकल्पस्य सन्दर्भपद्धतिषु A51, B75, 514a, A51–53 इत्यादिः प्रामाणिकसन्दर्भः अन्विष्यताम्। स्थाननिर्देशाः केवलं पाठात् लभ्यन्ते: पुनःप्रवाहः, अक्षररूपाणि, आवर्धनं, पठनदृश्यं, मुद्रणरूपरेखा वा तान् न परिवर्तयन्ति; न च ते ग्रन्थस्य आकरपृष्ठचिह्नानि, नापि रचिताः मुद्रणपृष्ठाङ्काः। चितम् उद्धरणं स्थाननिर्देशेन सह प्रतिलिख्यताम्, अथवा एकस्याः पद्धतेः सन्दर्भान् दर्शयन्ती EPUB-प्रतिलिपिः बहिर्नीयताम्।
+ReferenceUiText.SourceCoordinatesContextChanged	ग्रन्थः, पृष्ठबिम्बं सन्दर्भव्यवस्थाः वा परिवर्तिताः; किमपि न दर्शितम्।
+ReferenceUiText.ReferenceLocatorsHelp	अस्य प्रकल्पस्य सन्दर्भपद्धतिषु A51, B75, 514a, A51–53 इत्यादिः प्रामाणिकसन्दर्भः अन्विष्यताम्। स्थाननिर्देशाः केवलं पाठात् लभ्यन्ते: पुनःप्रवाहः, अक्षररूपाणि, आवर्धनं, पठनदृश्यं, मुद्रणरूपरेखा वा तान् न परिवर्तयन्ति; न च ते ग्रन्थस्य आकरपृष्ठचिह्नानि, नापि जनिताः मुद्रणपृष्ठाङ्काः। चितम् उद्धरणं स्थाननिर्देशेन सह प्रतिलिख्यताम्, अथवा एकस्याः पद्धतेः सन्दर्भान् दर्शयन्ती EPUB-प्रतिलिपिः बहिर्नीयताम्।
 ReferenceUiText.ReferenceLocatorScheme	पद्धतिः
 ReferenceUiText.ReferenceLocatorAllSchemes	सर्वाः पद्धतयः
 ReferenceUiText.ReferenceLocatorText	स्थाननिर्देशः
@@ -3561,7 +3561,7 @@ ReferenceUiText.ReferenceLocatorMissing	{0} · {1} · कस्यापि स�
 ReferenceUiText.ReferenceLocatorAtSelection	चयने – {0}
 ReferenceUiText.ReferenceLocatorAtNothing	कोऽपि सन्दर्भस्थानाङ्कः चयनं न व्याप्नोति।
 ReferenceUiText.ReferenceLocatorsNoSchemes	प्रथमम् “आकरस्थानाङ्काः” इत्यत्र सन्दर्भपद्धतिः कल्प्यताम्।
-ReferenceUiText.ReferenceLocatorsContextChanged	सन्दर्भस्थाननिर्देशेषु उद्घाटितेषु ग्रन्थः तस्य सन्दर्भपद्धतयः वा परिवर्तिताः। ते पुनः उद्घाट्यन्ताम्।
+ReferenceUiText.ReferenceLocatorsContextChanged	सन्दर्भस्थाननिर्देशेषु उद्घाटितेषु ग्रन्थः तस्य सन्दर्भव्यवस्थाः वा परिवर्तिताः। ते पुनः उद्घाट्यन्ताम्।
 ReferenceUiText.ReferenceLocatorShown	{1} इत्यत्र {0} इति दर्श्यते।
 ReferenceUiText.ReferenceQuotationFormat	“{0}” ({1})
 ReferenceUiText.ReferenceQuotationNoSelection	स्थाननिर्देशेन सह उद्धरणाय सन्दर्भस्थाननिर्देशानाम् उद्घाटनात् पूर्वं शोधितपाठे पाठः चीयताम्।
@@ -3617,8 +3617,8 @@ ReferenceUiText.EditionComparisonSourceDraft	“{0}” इत्यस्य त
 ReferenceUiText.EditionComparisonShown	{0} दर्श्यते ({1})।
 ReferenceUiText.ActiveProfileDisallowsCitation	सक्रिया मान्यतारूपरेखा उल्लेखाय आवश्यकं span-तत्त्वम् ID-विशेषणं च नानुमन्यते।
 ReferenceUiText.ActiveProfileDisallowsCitationNote	सक्रिया मान्यतारूपरेखा टिप्पणीशैल्याः उल्लेखाय आवश्यकम् अङ्कनं नानुमन्यते: a, aside, p, span इति तत्त्वानि, id, href, epub:type, role, xmlns:epub इति विशेषणानि च।
-ReferenceUiText.BibliographyAlreadyGenerated	“{0}” इत्यस्मिन् प्रलेखे रचिता ग्रन्थसूची पूर्वमेव अस्ति, ग्रन्थे च एकैव भवति। अन्यस्याः रचनात् पूर्वं सा सम्पाद्यताम् अपनीयतां वा।
-ReferenceUiText.BibliographyAlreadyInDocument	अस्मिन् प्रलेखे रचिता ग्रन्थसूची पूर्वमेव अस्ति, ग्रन्थे च एकैव भवति। अन्यस्याः रचनात् पूर्वं सा सम्पाद्यताम् अपनीयतां वा।
+ReferenceUiText.BibliographyAlreadyGenerated	“{0}” इत्यस्मिन् प्रलेखे जनिता ग्रन्थसूची पूर्वमेव अस्ति, ग्रन्थे च एकैव भवति। अन्यस्याः जननात् पूर्वं सा सम्पाद्यताम् अपनीयतां वा।
+ReferenceUiText.BibliographyAlreadyInDocument	अस्मिन् प्रलेखे जनिता ग्रन्थसूची पूर्वमेव अस्ति, ग्रन्थे च एकैव भवति। अन्यस्याः जननात् पूर्वं सा सम्पाद्यताम् अपनीयतां वा।
 ReferenceUiText.BibliographyBelongsBetweenBlocks	ग्रन्थसूची खण्डयोः मध्ये अनुच्छेदसीमायां वा निवेश्यते, न तु शीर्षके, सूच्यां, सारण्यां, पङ्क्त्यन्तर्गते तत्त्वे वा।
 ReferenceUiText.BibliographyHasNoCitations	ग्रन्थे अभिलेखसम्बद्धाः उल्लेखाः स्पष्टतया समाविष्टाः अभिलेखाः वा न सन्ति। उल्लेखः सम्बध्यताम्, ग्रन्थसूचीव्यवस्थासु अभिलेखाः चीयन्तां वा।
 ReferenceUiText.BibliographyIsEmpty	इयं शैली सर्वान् उल्लिखितान् अभिलेखान् रिक्तनिवेशत्वेन दर्शयति, अतः ग्रन्थसूची न निवेशिता। अभिलेखानां विवरणं पूर्यताम् अन्या शैली चीयतां वा।
@@ -3630,7 +3630,7 @@ ReferenceUiText.CitationCaretRequired	उल्लेखं योजयित�
 ReferenceUiText.CitationInsideCitation	लेखनबिन्दुः अन्यस्य उल्लेखस्य पाठे वर्तते। सः तस्मात् उल्लेखात् पूर्वं परं वा स्थाप्यताम्।
 ReferenceUiText.CitationOutsideReadingOrder	अयं प्रलेखः ग्रन्थस्य पठनक्रमे नास्ति, अतः अत्रत्यः उल्लेखः न सङ्ख्यायेत, नापि ग्रन्थसूच्यां दृश्येत। पठनक्रमस्थे प्रलेखे उल्लेखः योज्यताम्।
 ReferenceUiText.CitationRefreshDraftPending	उल्लेखानां नवीकरणात् पूर्वं “{0}” इत्यस्य पाण्डुलेखः प्रयुज्यतां त्यज्यतां वा; नवीकरणं तं प्रलेखं पुनः लिखति।
-ReferenceUiText.CitationRefreshHasNothing	ग्रन्थस्य पठनक्रमे उल्लेखाः न सन्ति, रचिता ग्रन्थसूची च नास्ति, अतः नवीकरणीयं किमपि नास्ति। पूर्वम् उल्लेखाः योज्यन्तां सम्बध्यन्तां वा।
+ReferenceUiText.CitationRefreshHasNothing	ग्रन्थस्य पठनक्रमे उल्लेखाः न सन्ति, जनिता ग्रन्थसूची च नास्ति, अतः नवीकरणीयं किमपि नास्ति। पूर्वम् उल्लेखाः योज्यन्तां सम्बध्यन्तां वा।
 ReferenceUiText.CitationRefreshOutOfDate	नवीकरणस्य पूर्वदर्शनात् परं ग्रन्थः तस्य उल्लेखाः वा परिवर्तिताः। वर्तमानपरिवर्तनानि समीक्षितुं पुनः नवीक्रियताम्।
 ReferenceUiText.CitationRendersNoText	उल्लेखशैली एतेभ्यः अभिलेखेभ्यः पाठं न रचयति। अन्ये अभिलेखाः चीयन्ताम् एतेषां विवरणं योज्यतां वा।
 ReferenceUiText.CitationReplacementRefused	केवलं तत् चयनं प्रतिस्थापयितुं शक्यते यत् एकस्मिन् अनुच्छेदे वर्तते, ID-रहितानि पूर्णानि पङ्क्त्यन्तर्गततत्त्वानि धारयति, उल्लेखपाठं च न धारयति। तत्स्थाने लेखनबिन्दौ उल्लेखः योज्यताम्।
@@ -3663,7 +3663,7 @@ ReferenceUiText.CslTooManyItems	युगपत् दर्शनीयान�
 ReferenceUiText.SourceCoordinatesAssignedAtCaret	{0} इति “{1}” इत्यत्र योज्यते (PDF-पृष्ठम् {2})।
 ReferenceUiText.SourceCoordinatesPageMarkersImported	ग्रन्थस्य चिह्नेभ्यः आनीतम् – योजितानि: {0}, पूर्वमेव गृहीतानि: {1}, विद्यमानस्थानैः संवादीनि: {2}, तैः विरोधीनि: {3}, अस्थापितानि: {4}, पद्धतेः नामाङ्काः ये न सन्ति: {5}।
 ReferenceUiText.SourceCoordinatesRangeEndsNotPlaced	अन्तं विना योजितानां व्याप्तीनां सङ्ख्या: {0}; तासाम् अन्तः स्थिरीकर्तुं नाशक्यत।
-ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	अन्याः पद्धतीः ({1}) निर्दिशतां निर्देशचिह्नानां सङ्ख्या: {0}।
+ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	अन्याः पद्धतीः ({1}) निर्दिशतां सन्दर्भचिह्नानां सङ्ख्या: {0}।
 ReferenceUiText.SourceCoordinatesNoSideText	अयं पाठः न आरोपितः।
 ReferenceUiText.SourceCoordinatesCaretInsideMarkup	लेखनबिन्दुः पठनक्रमस्थस्य प्रलेखस्य पाठे स्थाप्यतां, न तु सूचकस्य अन्तः।
 ReferenceUiText.SourceCoordinatesCaretNoText	अस्मिन् प्रलेखे लेखनबिन्दोः परं पाठः नास्ति।
@@ -3700,25 +3700,25 @@ ReferencesErrors.CitationAnchorChanged	चिता उल्लेखव्य�
 ReferencesErrors.CitationAnchorDraftPending	उल्लेखस्य स्थिरबिन्दोः परिवर्तनात् पूर्वं तस्य प्रलेखस्य सम्पादनानि प्रयुज्यन्तां त्यज्यन्तां वा।
 ReferencesErrors.CitationLibraryChanged	उल्लेखग्रन्थालयः परिवर्तितः। सः पुनः उद्घाट्यतां, ततः पुनः प्रयत्यताम्।
 ReferencesErrors.InvalidCitationLibrary	उल्लेखग्रन्थालये अमान्याः असमर्थिताः वा अभिलेखाः स्थिरबिन्दवः वा सन्ति।
-ReferencesErrors.InvalidReferenceSystems	निर्देशव्यवस्थासु अमान्याः असमर्थिताः वा कृतयः, आकराः, पद्धतयः, नामाङ्काः, स्थानाङ्काः वा सन्ति।
-ReferencesErrors.MalformedReferenceSystems	प्रकल्पस्य निर्देशव्यवस्थाः दुर्घटिताः (स्थानम्: {0})।
-ReferencesErrors.ReferenceAnchorChanged	निर्देशस्थानाङ्कस्य पाठः शोधितपाठेन न सङ्गच्छते। सः पुनः चीयताम्।
-ReferencesErrors.ReferenceAnchorDraftPending	निर्देशस्थानाङ्कस्य स्थिरबिन्दोः परिवर्तनात् पूर्वं तस्य प्रलेखस्य सम्पादनानि प्रयुज्यन्तां त्यज्यन्तां वा।
+ReferencesErrors.InvalidReferenceSystems	सन्दर्भव्यवस्थासु अमान्याः असमर्थिताः वा कृतयः, आकराः, पद्धतयः, नामाङ्काः, स्थानाङ्काः वा सन्ति।
+ReferencesErrors.MalformedReferenceSystems	प्रकल्पस्य सन्दर्भव्यवस्थाः दुर्घटिताः (स्थानम्: {0})।
+ReferencesErrors.ReferenceAnchorChanged	सन्दर्भस्थानाङ्कस्य पाठः शोधितपाठेन न सङ्गच्छते। सः पुनः चीयताम्।
+ReferencesErrors.ReferenceAnchorDraftPending	सन्दर्भस्थानाङ्कस्य स्थिरबिन्दोः परिवर्तनात् पूर्वं तस्य प्रलेखस्य सम्पादनानि प्रयुज्यन्तां त्यज्यन्तां वा।
 ReferencesErrors.ReferenceComparisonWitnessCount	भिन्नाः पाठसाक्षिणः तुल्यन्ताम् (सङ्ख्या: 1–{0})।
 ReferencesErrors.ReferenceCorrespondenceExists	इयम् अनुरूपता पूर्वमेव अभिलिखिता।
 ReferencesErrors.ReferenceCorrespondenceOtherWork	अनुरूपता एकस्याः कृतेः संस्करणानि सम्बध्नाति। तस्या एव कृतेः पद्धत्याः स्थाननिर्देशः चीयताम्।
 ReferencesErrors.ReferenceCorrespondenceSameScheme	अनुरूपता द्वयोः भिन्नयोः पद्धत्योः स्थाननिर्देशौ सम्बध्नाति। एकस्याः पद्धतेः समानाः नामाङ्काः पूर्वमेव एकं स्थलं सूचयन्ति।
 ReferencesErrors.ReferenceImportFormat	BibTeX (.bib), RIS (.ris), CSL JSON (.json) वा सञ्चिका चीयताम्।
 ReferencesErrors.ReferenceImportMalformed	ग्रन्थसूच्यां दुर्घटिता सामग्री वर्तते, अथवा सा UTF-8-सङ्केतने नास्ति।
-ReferencesErrors.ReferenceLabelNotInScheme	अयं नामाङ्कः अस्यां निर्देशपद्धतौ लिखितुं न शक्यते।
+ReferencesErrors.ReferenceLabelNotInScheme	अयं नामाङ्कः अस्यां सन्दर्भपद्धतौ लिखितुं न शक्यते।
 ReferencesErrors.ReferenceQuotationDraftPending	चितस्य प्रलेखस्य प्रतीक्षमाणः पाण्डुलेखोऽस्ति। उद्धरणात् पूर्वं सः प्रयुज्यतां त्यज्यतां वा, येन स्थाननिर्देशः उल्लिखितं पाठमेव सूचयेत्।
-ReferencesErrors.ReferenceSchemeNotDefinable	इयं पद्धतिः विधातुं न शक्यते: तस्याः नाम्ना सरलपाठेन भाव्यम्, उपसर्गेण च नामाङ्काः पठनीयाः स्थापनीयाः।
-ReferencesErrors.ReferenceSchemeNotFound	इयं निर्देशपद्धतिः अधुना विहिता नास्ति। आकरस्थानाङ्काः पुनः उद्घाट्यन्तां, ततः पुनः प्रयत्यताम्।
-ReferencesErrors.ReferenceSchemeUnavailable	इयं निर्देशपद्धतिः अस्मिन् प्रकल्पे अधुना विहिता नास्ति।
-ReferencesErrors.ReferenceSystemsChanged	निर्देशव्यवस्थाः परिवर्तिताः। ताः पुनः उद्घाट्यन्तां, ततः पुनः प्रयत्यताम्।
+ReferencesErrors.ReferenceSchemeNotDefinable	इयं पद्धतिः कल्पयितुं न शक्यते: तस्याः नाम्ना सरलपाठेन भाव्यम्, उपसर्गेण च नामाङ्काः पठनीयाः स्थापनीयाः।
+ReferencesErrors.ReferenceSchemeNotFound	इयं सन्दर्भपद्धतिः अधुना कल्पिता नास्ति। आकरस्थानाङ्काः पुनः उद्घाट्यन्तां, ततः पुनः प्रयत्यताम्।
+ReferencesErrors.ReferenceSchemeUnavailable	इयं सन्दर्भपद्धतिः अस्मिन् प्रकल्पे अधुना कल्पिता नास्ति।
+ReferencesErrors.ReferenceSystemsChanged	सन्दर्भव्यवस्थाः परिवर्तिताः। ताः पुनः उद्घाट्यन्तां, ततः पुनः प्रयत्यताम्।
 ReferencesErrors.SelectExistingCitationText	एकस्मिन् अनुच्छेदे उल्लेखपाठः सूचकम् अविभज्य चीयताम्।
 ReferencesErrors.SelectQuotationText	पठनक्रमस्थे शोधितप्रलेखे उद्धरणीयः पाठः सूचकम् अविभज्य चीयताम्।
-ReferencesErrors.UnsupportedReferenceSystemsVersion	प्रकल्पस्य निर्देशव्यवस्थानां प्रारूपावृत्तिः {0}, इदं BookProof तु {1} इति आवृत्तिं पठति। प्रकल्पः नवतरे BookProof-कार्यक्रमे उद्घाट्यताम्।
+ReferencesErrors.UnsupportedReferenceSystemsVersion	प्रकल्पस्य सन्दर्भव्यवस्थानां प्रारूपावृत्तिः {0}, इदं BookProof तु {1} इति आवृत्तिं पठति। प्रकल्पः नवतरे BookProof-कार्यक्रमे उद्घाट्यताम्।
 ReferencesErrors.ReferenceParallelSameWork	समान्तरता द्वयोः भिन्नयोः कृत्योः स्थले सम्बध्नाति। एकस्याः कृतेः द्वयोः पद्धत्योः कृते तु अनुरूपता प्रमाणीक्रियताम्।
 ReviewEngineErrors.ReviewBatchIsStale	अनुमतः समीक्षासमूहः परिवर्तितः। तस्य वर्तमानपरिधेः पूर्वदर्शनं पुनः क्रियताम्।
 ReviewEngineErrors.ReviewBatchNeedsFile	अस्मै समीक्षासमूहाय आकरसञ्चिका चीयताम्।
@@ -3726,7 +3726,7 @@ ReviewEngineErrors.ReviewNeedsBothBooks	परिवर्तनस्य सम
 ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent	भेदस्य शोधनकाले सत्रं परिवर्तितम्। वर्तमानं कार्यं रक्षितम्; पुनः तुल्यताम्।
 ReviewEngineErrors.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected	इदं परिवर्तनं XHTML-प्रलेखानां सीमाः अतिक्रामति। सम्बद्धाः प्रलेखाः पृथक् सम्पाद्यन्ताम्।
 ReviewEngineErrors.ThisChangeIsStaleCompareAgain	इदं परिवर्तनं कालातीतम्; पुनः तुल्यताम्।
-ReviewEngineErrors.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe	इदं परिवर्तनं केवलं रचितानि खण्डविभाजकानि स्पृशति। तत्स्थाने परितः स्थितः पाठः सम्पाद्यताम्।
+ReviewEngineErrors.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe	इदं परिवर्तनं केवलं जनितानि खण्डविभाजकानि स्पृशति। तत्स्थाने परितः स्थितः पाठः सम्पाद्यताम्।
 ReviewText.AcceptPreviewedRevisionChanges	एते शोधितपाठनिर्णयाः स्वीक्रियन्ताम्
 ReviewText.AddedLineMarker	+ 
 ReviewText.AllChangeTypes	सर्वे प्रकाराः
@@ -3742,7 +3742,7 @@ ReviewText.ChangeAspectStyle	शैली
 ReviewText.ChangeAspectText	पाठः
 ReviewText.ChangeChanged	परिवर्तितम्
 ReviewText.ChangeEvidenceBlockRole	सङ्गतस्य पाठस्य खण्डसूचकानि भिन्नानि। अर्थभूमिका परिवर्तिता; ग्रन्थकारस्य अभिप्रायः तु समीक्षणीय एव।
-ReviewText.ChangeEvidenceEmbeddedStyle	एकस्मिन्नेव ग्रन्थाङ्गे अन्तर्निहितः CSS-आकरः भिन्नः। तस्य गणितः दृश्यप्रभावः तुल्यः भवितुम् अर्हति।
+ReviewText.ChangeEvidenceEmbeddedStyle	एकस्मिन्नेव ग्रन्थाङ्गे अन्तर्निवेशितः CSS-आकरः भिन्नः। तस्य गणितः दृश्यप्रभावः तुल्यः भवितुम् अर्हति।
 ReviewText.ChangeEvidenceFootnoteAdded	शोधितपाठस्य काचित् पादटिप्पणी मूलपाठस्य टिप्पणीषु मुख्यपाठे वा युग्मं न लभते। स्वयञ्चालितं युग्मनं समीक्षणीयम्।
 ReviewText.ChangeEvidenceFootnoteMissing	मूलपाठस्य काचित् पादटिप्पणी शोधितपाठस्य टिप्पणीषु मुख्यपाठे वा युग्मं न लभते। स्वयञ्चालितं युग्मनं समीक्षणीयम्।
 ReviewText.ChangeEvidenceFootnoteMoved	काचित् पादटिप्पणी स्वसञ्चिकायाम् अन्यस्यां सञ्चिकायां वा स्थानान्तरं गता; तस्याः युग्मं पाठेन निर्देशेन च लब्धम्, अन्तःस्थं पाठपरिवर्तनं च अत्र दर्श्यते। स्वयञ्चालितं युग्मनं समीक्षणीयम्।
@@ -3787,13 +3787,13 @@ ReviewText.ChangeTypeFilter	परिवर्तनप्रकारः
 ReviewText.ChangeTypeObserved	दृष्टः भेदः
 ReviewText.ChangeTypeSuggestion	परामर्शः – समीक्षा आवश्यकी
 ReviewText.ChangeTypes	परिवर्तनप्रकाराः प्रमाणानि च
-ReviewText.ChangeTypesHelp	प्रयुक्तप्रमाणानां केवलपाठ्यम् अवलोकनम्। सम्भाव्याः अनुपस्थितशब्दाः समीक्षणीयाः। पङ्क्त्यन्तर्गतरूपणस्य CSS-आकरस्य च परिवर्तनं दृश्यदोषं न साधयति। अनुच्छेदप्रमाणानि सञ्चिकासीमाः न गणयन्ति। पाठः संरचना च चितं तुलनापरिधिम् अनुसरतः; पृष्ठानां, टिप्पणीनां, ग्रन्थविवरणस्य च परीक्षाफलान्यपि समाविष्टानि। प्रतीक्षमाणाः पाण्डुलेखाः न गण्यन्ते।
+ReviewText.ChangeTypesHelp	स्थिरीकृतप्रमाणानां केवलपाठ्यम् अवलोकनम्। सम्भाव्याः अनुपस्थितशब्दाः समीक्षणीयाः। पङ्क्त्यन्तर्गतरूपणस्य CSS-आकरस्य च परिवर्तनं दृश्यदोषं न साधयति। अनुच्छेदप्रमाणानि सञ्चिकासीमाः न गणयन्ति। पाठः संरचना च चितं तुलनापरिधिम् अनुसरतः; पृष्ठानां, टिप्पणीनां, ग्रन्थविवरणस्य च परीक्षाफलान्यपि समाविष्टानि। प्रतीक्षमाणाः पाण्डुलेखाः न गण्यन्ते।
 ReviewText.ChangeTypesSummary	भेदसङ्ख्या: {0} · पाठपरिधिः – {1}
 ReviewText.ChangeUnknownResource	अज्ञातं ग्रन्थाङ्गम्
-ReviewText.ComparisonCurrentHelp	तुलना वर्तमानान् प्रयुक्तान् आकरान् वर्णयति।
-ReviewText.ComparisonDraftsPendingHelp	तुलना प्रयुक्तान् आकरान् वर्णयति; शोधितपाठस्य पाण्डुलेखाः प्रतीक्षमाणाः, न च तुलिताः।
-ReviewText.ComparisonDraftsPendingSuffix	 · प्रयुक्तम् / पाण्डुलेखाः प्रतीक्षमाणाः
-ReviewText.ComparisonStaleHelp	प्रयुक्तः आकरः परिवर्तितः। नवीकरणेन तुलना अद्यतनीभविष्यति।
+ReviewText.ComparisonCurrentHelp	तुलना वर्तमानान् स्थिरीकृतान् आकरान् वर्णयति।
+ReviewText.ComparisonDraftsPendingHelp	तुलना स्थिरीकृतान् आकरान् वर्णयति; शोधितपाठस्य पाण्डुलेखाः प्रतीक्षमाणाः, न च तुलिताः।
+ReviewText.ComparisonDraftsPendingSuffix	 · स्थिरीकृतम् / पाण्डुलेखाः प्रतीक्षमाणाः
+ReviewText.ComparisonStaleHelp	स्थिरीकृतः आकरः परिवर्तितः। नवीकरणेन तुलना अद्यतनीभविष्यति।
 ReviewText.ComparisonStaleSuffix	 · कालातीतम्
 ReviewText.InlineView	पङ्क्त्यन्तर्गतम्
 ReviewText.Label24Changes	परिवर्तनानि: 24
@@ -3821,10 +3821,10 @@ ReviewText.RemovedLineMarker	−
 ReviewText.RestoredChangesCount	मूलपाठानुसारं पुनः स्थापितानि: {0}; तेषु अधुना भेदः नास्ति
 ReviewText.RestoredChangesFilter	पुनः स्थापितानि
 ReviewText.ReviewBatchCounts	दृश्यमानाः पाठखण्डाः – {0}; नवाः निर्णयाः – {1}; पूर्वमेव समीक्षिताः – {2}; सञ्चिकाः – {3}; वर्जिताः पाठखण्डाः – {4}।
-ReviewText.ReviewBatchDrafts	वर्जितानां प्रतीक्षमाणानाम् आकरपाण्डुलेखानां सङ्ख्या: {0}। प्रत्यावर्तनं पाण्डुलेखस्य शोधितपाठस्य च समानाम् इतिहासनीतिम् अनुसरति।
+ReviewText.ReviewBatchDrafts	वर्जितानां प्रतीक्षमाणानाम् आकरपाण्डुलेखानां सङ्ख्या: {0}। प्रत्यावर्तनं पाण्डुलेखस्य शोधितपाठस्य च साधारणीम् इतिहासनीतिम् अनुसरति।
 ReviewText.ReviewBatchFile	{0} · दृश्यमानाः पाठखण्डाः – {1} · नवाः निर्णयाः – {2}
 ReviewText.ReviewBatchFiles	अस्मिन् समूहे सञ्चिकाः
-ReviewText.ReviewBatchHelp	केवलं सूचितसञ्चिकानां ते पाठखण्डाः समाविष्टाः ये वर्तमानैः परिवर्तनगालकैः सङ्गच्छन्ते। अयं परिधिः सम्पादित्रस्य दृश्यभागात् स्वतन्त्रः। स्वीकारः शोधितपाठं रक्षति, आकरस्य अन्तर्वस्तु अप्रतिलिख्य निर्णयान् अभिलिखति च। समग्रः समूहः एकेन प्रयुक्तेन पदेन प्रत्यावर्त्यते; “प्रत्यावर्त्यताम्” इत्यनेन केवलं तस्य निर्णयाः पूर्ववत् भवन्ति, समूहात् बहिः परवर्तिनः निर्णयाः तु रक्ष्यन्ते।
+ReviewText.ReviewBatchHelp	केवलं सूचितसञ्चिकानां ते पाठखण्डाः समाविष्टाः ये वर्तमानैः परिवर्तनगालकैः सङ्गच्छन्ते। अयं परिधिः सम्पादित्रस्य दृश्यभागात् स्वतन्त्रः। स्वीकारः शोधितपाठं रक्षति, आकरस्य अन्तर्वस्तु अप्रतिलिख्य निर्णयान् अभिलिखति च। समग्रः समूहः एकेन स्थिरीकृतेन पदेन प्रत्यावर्त्यते; “प्रत्यावर्त्यताम्” इत्यनेन केवलं तस्य निर्णयाः पूर्ववत् भवन्ति, समूहात् बहिः परवर्तिनः निर्णयाः तु रक्ष्यन्ते।
 ReviewText.ReviewBatchSelectedChanges	परिधिः – केवलं परिवर्तनसूच्यां चितानि परिवर्तनानि यानि वर्तमानगालकैः दर्श्यन्ते।
 ReviewText.ReviewBatchSelectedFile	परिधिः – “{0}” इत्यत्र स्थिताः दृश्यमानाः पाठखण्डाः। शोधितपाठः रक्ष्यते।
 ReviewText.ReviewBatchTitle	शोधितपाठनिर्णयसमूहस्य पूर्वदर्शनम्
@@ -3838,7 +3838,7 @@ ReviewText.SearchChanges	परिवर्तनेषु गवेष्यत
 ReviewText.SideBySide	पार्श्वतः
 ReviewText.SkippedChangesFilter	लङ्घितानि
 ReviewText.SourceComparisonChangePosition	परिवर्तनम् {0} / {1} · सञ्चिका {2} / {3}
-ReviewText.SourceComparisonExplanation	पाठतुलनायाः पृथक्, प्रयुक्तान् XHTML-आकरान् CSS-आकरांश्च पङ्क्तिशः तुलयति। सञ्चिकाः मार्गेण युग्मीभवन्ति, भिन्ननामानः प्रलेखाः पठनक्रमम् अनुसरन्ति। पङ्क्तिसङ्ख्याः प्रतिपक्षं पृथक् भवन्ति।
+ReviewText.SourceComparisonExplanation	पाठतुलनायाः पृथक्, स्थिरीकृतान् XHTML-आकरान् CSS-आकरांश्च पङ्क्तिशः तुलयति। सञ्चिकाः मार्गेण युग्मीभवन्ति, भिन्ननामानः प्रलेखाः पठनक्रमम् अनुसरन्ति। पङ्क्तिसङ्ख्याः प्रतिपक्षं पृथक् भवन्ति।
 ReviewText.SourceComparisonFileEntry	{0} · परिवर्तनसङ्ख्या: {1}
 ReviewText.SourceComparisonFileLabel	परिवर्तिता सञ्चिका
 ReviewText.SourceComparisonNoChanges	अस्यां सञ्चिकायां परिवर्तिताः पङ्क्तयः न सन्ति।
@@ -3849,14 +3849,14 @@ ReviewText.SourceFileRemoved	{0} (केवलं मूलपाठे)
 ReviewText.VisibleChangeCount	परिवर्तनानि: {0} / {1}{2}
 ReviewText.FindChangeLocation	परिवर्तनम् {0} · {1} · {2}
 ReviewText.Correction	शोधनम्
-ReviewText.AnalyzingChangeTypes	प्रयुक्तपरिवर्तनानां प्रकाराः विश्लिष्यन्ते…
+ReviewText.AnalyzingChangeTypes	स्थिरीकृतपरिवर्तनानां प्रकाराः विश्लिष्यन्ते…
 ReviewText.ChangeTypesStale	तुलना परिवर्तिता। सञ्चरणात् पूर्वं परिवर्तनप्रकाराः पुनः उद्घाट्यन्ताम्।
-ReviewText.ComparisonContentCommittedSources	तुलनायाः अन्तर्वस्तु: {0} · प्रयुक्ताः आकराः
+ReviewText.ComparisonContentCommittedSources	तुलनायाः अन्तर्वस्तु: {0} · स्थिरीकृताः आकराः
 ReviewText.ComparisonOptions	तुलनाविकल्पाः
-ReviewText.ComparisonOptionsSummary	तुलनायाः अन्तर्वस्तु: {0}। रिक्तस्थानानाम् उपेक्षा: {1}। गूढयोजकचिह्नानाम् उपेक्षा: {2}। गूढपाठः – {3}। प्रयुक्ताः आकराः तुल्यन्ते; प्रतीक्षमाणाः पाण्डुलेखाः न तुल्यन्ते। “वर्तमान-HTML” / “समग्रः EPUB-ग्रन्थः” इति केवलं प्रलेखदृश्यं नियमयति।
-ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	तुलनाविकल्पाः अद्यतनीकृताः · प्रयुक्ताः आकराः · पाण्डुलेखाः रक्षिताः
+ReviewText.ComparisonOptionsSummary	तुलनायाः अन्तर्वस्तु: {0}। रिक्तस्थानानाम् उपेक्षा: {1}। गूढयोजकचिह्नानाम् उपेक्षा: {2}। गूढपाठः – {3}। स्थिरीकृताः आकराः तुल्यन्ते; प्रतीक्षमाणाः पाण्डुलेखाः न तुल्यन्ते। “वर्तमान-HTML” / “समग्रः EPUB-ग्रन्थः” इति केवलं प्रलेखदृश्यं नियमयति।
+ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	तुलनाविकल्पाः अद्यतनीकृताः · स्थिरीकृताः आकराः · पाण्डुलेखाः रक्षिताः
 ReviewText.CustomOptionsSuffix	 · स्वेष्टम्
-ReviewText.DiffGranularityChanged	पाठभेदेषु अधुना तुलनीयानि: {0}; प्रयुक्ताः आकराः पाण्डुलेखाश्च रक्षिताः।
+ReviewText.DiffGranularityChanged	पाठभेदेषु अधुना तुलनीयानि: {0}; स्थिरीकृताः आकराः पाण्डुलेखाश्च रक्षिताः।
 ReviewText.DiffGranularityCharacters	अक्षराणि
 ReviewText.DiffGranularityWords	शब्दाः
 ReviewText.Excluded	वर्जितम्
@@ -3865,9 +3865,9 @@ ReviewText.GroupChangesByFile	सञ्चिकानुसारं वर्�
 ReviewText.IgnoreSoftHyphens	गूढयोजकचिह्नानि उपेक्ष्यन्ताम्
 ReviewText.IgnoreSoftHyphensHelp	पाठतुलनायां U+00AD इति ऐच्छिकयोजकचिह्नानि उपेक्ष्यन्ते। साधारणानि योजकचिह्नानि गण्यन्त एव। आकरस्य गूढयोजकचिह्नानि रक्ष्यन्ते।
 ReviewText.IgnoreWhitespace	रिक्तस्थानानि उपेक्ष्यन्ताम्
-ReviewText.IgnoreWhitespaceHelp	अर्थपाठस्य अंशाः रिक्तस्थानांशान् विना तुल्यन्ते। शब्दसीमाः, अक्षराणां बृहल्लघुभेदः, विरामचिह्नानि, सङ्ख्याश्च गण्यन्त एव। ग्रन्थपाठः बहिर्नीतानि रिक्तस्थानानि च न परिवर्तन्ते।
+ReviewText.IgnoreWhitespaceHelp	अर्थपाठस्य अंशाः रिक्तस्थानांशान् विना तुल्यन्ते। शब्दसीमाः, अक्षरभेदः, विरामचिह्नानि, सङ्ख्याश्च गण्यन्त एव। ग्रन्थपाठः बहिर्नीतानि रिक्तस्थानानि च न परिवर्तन्ते।
 ReviewText.IncludeHiddenText	गूढपाठः समाविश्यताम्
-ReviewText.IncludeHiddenTextHelp	समर्थितैः CSS-नियमैः HTML-नियमैश्च गूहितः पाठः समाविश्यते। कार्यलिपयः शैलीसङ्केताश्च वर्जिता एव; ग्रन्थाङ्गानि कदापि न चाल्यन्ते, नापि जालात् आनीयन्ते।
+ReviewText.IncludeHiddenTextHelp	समर्थितैः CSS-नियमैः HTML-नियमैश्च गूहितः पाठः समाविश्यते। क्रमलेखाः शैलीसङ्केताश्च वर्जिता एव; ग्रन्थाङ्गानि कदापि न चाल्यन्ते, नापि जालात् आनीयन्ते।
 ReviewText.Included	समाविष्टम्
 ReviewText.OptionsAllText	विकल्पाः · सर्वः पाठः
 ReviewText.OptionsNotes	विकल्पाः · टिप्पण्यः
@@ -3889,8 +3889,8 @@ ReviewText.RevisionAlreadyReviewed	शोधितपाठस्य इदं �
 ReviewText.ChangePdfVerificationDetails	PDF-पृष्ठेन {0} सह हस्तेन प्रमाणीकृतम् · {1:yyyy-MM-dd HH:mm} UTC
 ReviewText.ChangePdfVerificationStale	पूर्वं PDF-प्रमाणीकरणम् अस्मै परिवर्तनाय प्रसङ्गाय वा कालातीतम्। पृष्ठबिम्बं परीक्ष्य पुनः प्रमाणीक्रियताम्।
 ReviewText.ChangeSourceAnchor	{0} – {1}
-ReviewText.CommittedChangeDraftsExcluded	प्रयुक्ता तुलना · शोधितपाण्डुलेखानां स्थानं न निर्दिष्टम्
-ReviewText.CommittedChangeHeader	परिवर्तनम् {0} · {1} · प्रयुक्तम्
+ReviewText.CommittedChangeDraftsExcluded	स्थिरीकृता तुलना · शोधितपाण्डुलेखानां स्थानं न निर्दिष्टम्
+ReviewText.CommittedChangeHeader	परिवर्तनम् {0} · {1} · स्थिरीकृतम्
 ReviewText.AcceptKeepsTheRevision	शोधितपाठः रक्ष्यते, परिवर्तनं च समीक्षितत्वेन अङ्क्यते; कस्यामपि दिशि किमपि न प्रतिलिख्यते।
 ReviewText.ApplyNext	प्रयुज्य अग्रिमम्
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	शोधनपाठः शोधितपाठे लिख्यते, अग्रिमं परिवर्तनं च चीयते (शोधनम् → शोधितम्); मूलपाठः कदापि न परिवर्तते।
@@ -4029,7 +4029,7 @@ RibbonText.RibbonIgnore	उपेक्ष्यताम्
 RibbonText.RibbonReplacementLists	प्रतिस्थापनसूच्यः…
 RibbonText.RibbonAutocorrect	स्वयंशोधनम्
 RibbonText.RibbonFixOcrErrors	OCR-दोषाः शोध्यन्ताम्
-RibbonText.RibbonNormalizeTypography	अक्षरकला एकरूपीक्रियताम्
+RibbonText.RibbonNormalizeTypography	अक्षरकला समरूपीक्रियताम्
 RibbonText.RibbonCleanup	परिमार्जनम्
 RibbonText.RibbonOptions	विकल्पाः…
 RibbonText.RibbonTextCleanup	पाठपरिमार्जनम्
@@ -4130,7 +4130,7 @@ RichContentText.FootnoteReferenceLabel	निर्देशनामाङ्�
 RichContentText.FootnoteTargetContext	निर्देशः – {0} · टिप्पणी: {1} · आगच्छन्तः निर्देशाः – {2}
 RichContentText.ImageAlternativeText	विकल्पपाठः (अलङ्कारचित्राय रिक्तः)
 RichContentText.ImageDescriptionTitle	वर्णनम् (शीर्षनाम)
-RichContentText.ImageEditingHelp	विद्यमानं चित्रं चीयताम्, अथवा PNG, JPEG, GIF, WebP वा सञ्चिका आनीयताम्। विकल्पपाठः, ऐच्छिकं परिमाणं, शीर्षवर्णनं च दीयन्ताम्। विद्यमानानि पञ्जीकृतानि चित्राणि समानं पाण्डुलेखेतिहासं प्रत्यावर्तनेतिहासं च प्रयुञ्जते।
+RichContentText.ImageEditingHelp	विद्यमानं चित्रं चीयताम्, अथवा PNG, JPEG, GIF, WebP वा सञ्चिका आनीयताम्। विकल्पपाठः, ऐच्छिकं परिमाणं, शीर्षवर्णनं च दीयन्ताम्। विद्यमानानि पञ्जीकृतानि चित्राणि साधारणं पाण्डुलेखेतिहासं प्रत्यावर्तनेतिहासं च प्रयुञ्जते।
 RichContentText.ImageHeightPixels	उच्छ्रयः चित्राणुभिः (स्वयञ्चालिताय रिक्तम्)
 RichContentText.ImageImportCheckpointHelp	चित्रस्य आनयनं पञ्जीकरणं वा EPUB-सञ्चिकावलीम् अद्यतनीकरोति, मान्यान् प्रतीक्षमाणान् पाण्डुलेखान् च पृथक् प्रत्यावर्तनपदरूपेण प्रयुङ्क्ते। अमान्याः पाण्डुलेखाः आनयनं रुन्धन्ति, अक्षताश्च तिष्ठन्ति।
 RichContentText.ImageWidthPixels	विस्तारः चित्राणुभिः (स्वयञ्चालिताय रिक्तम्)
@@ -4163,7 +4163,7 @@ RichContentText.RibbonSplitCell	कोष्ठः विभज्यताम�
 RichContentText.RibbonTableFromClipboard	प्रतिलिपिफलकात् सारणी
 RichContentText.TableCaption	परिचयपङ्क्तिः
 RichContentText.TableColumns	स्तम्भाः
-RichContentText.TableEditingHelp	श्रेणयः, स्तम्भाः, शीर्षकाणि, परिचयपङ्क्तयश्च पाण्डुलेखस्य समानं प्रत्यावर्तनेतिहासं प्रयुञ्जते। यत्र कोष्ठाः शिष्यन्ते तत्र संयुक्तकोष्ठानाम् अन्तर्वस्तु, श्रेणिगणाः, शीर्षकसम्बन्धाश्च रक्ष्यन्ते। श्रेणेः स्तम्भस्य वा लोपः तस्य असाधारणान् कोष्ठान् अपनयति। असमर्थिताः संरचनाः सङ्केतदृश्ये उपलभ्यन्त एव।
+RichContentText.TableEditingHelp	श्रेणयः, स्तम्भाः, शीर्षकाणि, परिचयपङ्क्तयश्च पाण्डुलेखस्य साधारणं प्रत्यावर्तनेतिहासं प्रयुञ्जते। यत्र कोष्ठाः शिष्यन्ते तत्र संयुक्तकोष्ठानाम् अन्तर्वस्तु, श्रेणिगणाः, शीर्षकसम्बन्धाश्च रक्ष्यन्ते। श्रेणेः स्तम्भस्य वा लोपः तस्य असाधारणान् कोष्ठान् अपनयति। असमर्थिताः संरचनाः सङ्केतदृश्ये उपलभ्यन्त एव।
 RichContentText.TableFirstRowHeaders	प्रथमा श्रेणिः स्तम्भशीर्षकत्वेन प्रयुज्यताम्
 RichContentText.TableInsertionHelp	लेखनबिन्दुः अनुच्छेदे शीर्षके वा स्थाप्यताम्। ततः परं नवा अर्थयुक्ता XHTML-सारणी निवेश्यते।
 RichContentText.TableOperation	सारणीक्रिया
@@ -4173,7 +4173,7 @@ RichContentText.ToggleTableHeaderColumn	सारण्याः शीर्ष
 RichContentText.ToggleTableHeaderRow	सारण्याः शीर्षकश्रेणिः विपर्यस्यताम्
 RichContentText.ExistingLinkTargets	वर्तमानपाण्डुलेखेषु विद्यमानानि ID-लक्ष्याणि
 RichContentText.InsertOrEditLink	परिसन्धिः निवेश्यतां सम्पाद्यतां वा
-RichContentText.LinkEditingHelp	विद्यमानं ID-नाम चीयताम्, अथवा स्थानीयः ग्रन्थनिर्देशः, http, https, mailto, tel वा URL-स्थानं लिख्यताम्। अन्तर्लक्ष्याणि वर्तमानपाण्डुलेखैः सह परीक्ष्यन्ते। परिवर्तनानि समानं पाण्डुलेखेतिहासं प्रत्यावर्तनेतिहासं च प्रयुञ्जते।
+RichContentText.LinkEditingHelp	विद्यमानं ID-नाम चीयताम्, अथवा स्थानीयः ग्रन्थनिर्देशः, http, https, mailto, tel वा URL-स्थानं लिख्यताम्। अन्तर्लक्ष्याणि वर्तमानपाण्डुलेखैः सह परीक्ष्यन्ते। परिवर्तनानि साधारणं पाण्डुलेखेतिहासं प्रत्यावर्तनेतिहासं च प्रयुञ्जते।
 RichContentText.LinkReference	परिसन्धिनिर्देशः
 RichContentText.LinkReferencePlaceholder	#existing-id, chapter.xhtml#existing-id अथवा https://example.com
 RichContentText.ProfileDisallowsLinksHelp	सक्रिया मान्यतारूपरेखा नवान् परिवर्तितान् वा परिसन्धीन् नानुमन्यते। पाठं ग्रन्थकारविशेषणानि च रक्षित्वा विद्यमानः परिसन्धिः अपनेतुं शक्यते।
@@ -4182,7 +4182,7 @@ RichContentText.EndnoteInserted	अन्त्यटिप्पणी नि�
 RichContentText.FootnoteEditContextChanged	सम्पादित्रे उद्घाटिते पादटिप्पण्याः प्रसङ्गः परिवर्तितः। नवतराणि सम्पादनानि रक्षितानि।
 RichContentText.FootnoteUpdated	पादटिप्पण्याः निर्देशः, पाठः, प्रतिनिर्देशाश्च अद्यतनीकृताः।
 RichContentText.IndexEntryAdded	“{0}” इति पदम् अनुक्रमणिकायां योजितम् ({1})।
-RichContentText.IndexGenerated	अनुक्रमणिका पुनः रचिता – निवेशसङ्ख्या: {0} ({1})।
+RichContentText.IndexGenerated	अनुक्रमणिका पुनः जनिता – निवेशसङ्ख्या: {0} ({1})।
 RichContentText.IndexPreview	“{1}” इत्यत्र स्थितायाः अनुक्रमणिकायाः भाविनी निवेशसङ्ख्या: {0}। योज्यमानानाम् अङ्कितप्राप्तिस्थानानां सङ्ख्या: {2}; प्राप्तिस्थानरहितत्वात् अपनीयमानानां स्थाननिर्देशानां सङ्ख्या: {3}।
 RichContentText.IndexPreviewLine	{0}  ({1})
 RichContentText.IndexGoTo	स्थानं गम्यताम्
@@ -4244,7 +4244,7 @@ RichContentText.NoCaptionedFigures	ग्रन्थे परिचयपङ�
 RichContentText.FigureListPreview	पठनक्रमेण सूचयिष्यमाणानां परिचययुक्तचित्राणां सङ्ख्या: {0}।
 RichContentText.FigureListPreviewUnlinked	पठनक्रमेण सूचयिष्यमाणानां परिचययुक्तचित्राणां सङ्ख्या: {0}। अद्वितीयाभिज्ञापकरहितत्वात् परिसन्धिं विना सूचयिष्यमाणानां सङ्ख्या: {1}।
 RichContentText.FigureListPreviewLine	{0}. {1}  ({2})
-RichContentText.FigureListGenerated	चित्रसूची रचिता (चित्रसङ्ख्या: {0})।
+RichContentText.FigureListGenerated	चित्रसूची जनिता (चित्रसङ्ख्या: {0})।
 RichContentText.PageMarkerEditContextChanged	सम्पादित्रे उद्घाटिते पृष्ठचिह्नस्य प्रसङ्गः परिवर्तितः। नवतराणि सम्पादनानि रक्षितानि।
 RichContentText.PageMarkerUpdated	पृष्ठचिह्नम् अद्यतनीकृतम्; पाठः शब्दान्तराणि च रक्षितानि।
 RichContentText.AnchorTargetChanged	स्थिरबिन्दोः नामकरणकाले आकरः लेखनबिन्दुः वा परिवर्तितः; किमपि न निवेशितम्।
@@ -4253,7 +4253,7 @@ RichContentText.FootnoteRemoved	पादटिप्पण्याः नि�
 RichContentText.FootnotesRenumbered	पादटिप्पण्यः पुनः सङ्ख्याताः (प्रलेखसङ्ख्या: {0})।
 RichContentText.RibbonRemoveFootnote	पादटिप्पणी अपनीयताम्
 RichContentText.DeleteSelectedTableConfirmation	चिता सारणी तस्याः श्रेणिभिः परिचयपङ्क्त्या च सह लोपनीया किम्?
-RichContentText.ListStructureUpdatedDraft	समानपाण्डुलेखे सूचीसंरचना अद्यतनीकृता। प्रत्यावर्तनं शक्यम्; स्थिरीकरणाय पाण्डुलेखः प्रयुज्यताम्।
+RichContentText.ListStructureUpdatedDraft	साधारणे पाण्डुलेखे सूचीसंरचना अद्यतनीकृता। प्रत्यावर्तनं शक्यम्; स्थिरीकरणाय पाण्डुलेखः प्रयुज्यताम्।
 RichContentText.PageFromPdfRequiresScan	चिह्नाय PDF-पृष्ठस्य प्रयोगात् पूर्वं बिम्बितः PDF-ग्रन्थः उद्घाट्यतां, तस्य पृष्ठानि च अंशाङ्क्यन्ताम्।
 RichContentText.PdfPageHasNoPrintedLabel	PDF-पृष्ठस्य {0} अंशाङ्कितः मुद्रितनामाङ्कः नास्ति; ततः चिह्नस्य निवेशात् पूर्वं तत् अंशाङ्क्यताम्।
 RichContentText.PdfPageLabelAmbiguous	अनेके मुद्रितनामाङ्काः PDF-पृष्ठेन {0} सम्बद्धाः; तत्स्थाने चिह्नसम्पादित्रे नामाङ्कः चीयताम्।
@@ -4329,9 +4329,9 @@ ShellText.HistoryDraftRow	{0} · {1} · प्रत्यावर्तनम�
 ShellText.HistoryDraftTarget	सक्रियः आकरपाण्डुलेखः – {0}
 ShellText.HistoryEmpty	इतिहासे उपलब्धं पदं नास्ति।
 ShellText.HistoryInvalidDraft	वाक्यरचनादोषयुक्तः पाण्डुलेखः
-ShellText.HistoryPendingDrafts	अनिर्णीताः पाण्डुलेखाः प्रयुक्तम् इतिहासं रुन्धन्ति।
-ShellText.HistoryPolicyHelp	सङ्केतदृश्यं विन्यासदृश्यं च सक्रियाकरस्य समानं पाण्डुलेखेतिहासं प्रयुञ्जाते। शोधितपाठस्य प्रयुक्ताः क्रियाः शोधनानां, प्रतिस्थापनस्य, संरचनासम्पादनानां च कृते एकं सीमितं प्रत्यावर्तनेतिहासं प्रयुञ्जते। प्रयुक्ते इतिहासे सञ्चरणात् पूर्वं सर्वे प्रतीक्षमाणाः पाण्डुलेखाः निर्णीयन्ताम्।
-ShellText.HistoryRevisionTarget	शोधितपाठस्य प्रयुक्ता क्रिया
+ShellText.HistoryPendingDrafts	अनिर्णीताः पाण्डुलेखाः स्थिरीकृतम् इतिहासं रुन्धन्ति।
+ShellText.HistoryPolicyHelp	सङ्केतदृश्यं विन्यासदृश्यं च सक्रियाकरस्य साधारणं पाण्डुलेखेतिहासं प्रयुञ्जाते। शोधितपाठस्य स्थिरीकृताः क्रियाः शोधनानां, प्रतिस्थापनस्य, संरचनासम्पादनानां च कृते एकं सीमितं प्रत्यावर्तनेतिहासं प्रयुञ्जते। स्थिरीकृते इतिहासे सञ्चरणात् पूर्वं सर्वे प्रतीक्षमाणाः पाण्डुलेखाः निर्णीयन्ताम्।
+ShellText.HistoryRevisionTarget	शोधितपाठस्य स्थिरीकृता क्रिया
 ShellText.HistoryStepAvailable	उपलब्धम्
 ShellText.HistoryStepUnavailable	अनुपलब्धम्
 ShellText.HistoryTransactionSummary	शोधितपाठस्य क्रियाः – प्रत्यावर्तनीयाः ({0}), पुनः करणीयाः ({1}) · रक्षितम्: {2:0.0} MiB · अपनीतानां प्राचीनावस्थानां सङ्ख्या: {3}।
@@ -4350,7 +4350,7 @@ ShellText.MoveEntryEarlier	पूर्वं नीयताम्
 ShellText.MoveEntryLater	परं नीयताम्
 ShellText.NewRibbonGroupName	नवः गणः
 ShellText.NewRibbonTabName	नवा पट्टिका
-ShellText.NoPendingDrafts	प्रतीक्षमाणाः पाण्डुलेखाः न सन्ति। प्रकल्पस्य प्रयुक्तानि परिवर्तनानि तु अद्यापि रक्षणीयानि भवितुम् अर्हन्ति।
+ShellText.NoPendingDrafts	प्रतीक्षमाणाः पाण्डुलेखाः न सन्ति। प्रकल्पस्य स्थिरीकृतानि परिवर्तनानि तु अद्यापि रक्षणीयानि भवितुम् अर्हन्ति।
 ShellText.NoSavedLayouts	रक्षितानि संस्थानानि अद्यापि न सन्ति। “वर्तमानं संस्थानं रक्ष्यताम्” इत्यनेन योज्यताम्।
 ShellText.NoKeptWorkspaces	स्वकीयानि कार्यक्षेत्राणि अद्यापि न सन्ति। “कार्यक्षेत्रम् आज्ञापट्टश्च स्वेष्टीक्रियेताम्” इत्यनेन रच्यताम्।
 ShellText.NoSyntaxErrorsDraftStillRequiresApply	वाक्यरचनादोषाः न लब्धाः। अयं पाण्डुलेखः अद्यापि प्रयोक्तव्यः, सक्रिया मान्यतारूपरेखा च तम् अनुमन्येत।
@@ -4398,7 +4398,7 @@ ShellText.WorkspaceCouldNotBeStored	कार्यक्षेत्रम् �
 ShellText.WorkspaceImportCancelled	“{0}” इत्यस्य आनयनं निवर्तितम्; रक्षितानि कार्यक्षेत्राणि न परिवर्तितानि।
 ShellText.WorkspaceImportRefused	“{0}” इति न आनीतम्: {1}
 ShellText.WorkspaceImported	“{0}” इति कार्यक्षेत्रम् “{1}” इत्यतः आनीतम्। कार्यक्षेत्रचयनात् तत् उद्घाट्यताम्।
-ShellText.WorkspaceImportedUnresolved	“{0}” इति कार्यक्षेत्रम् आनीतम्। अत्र अज्ञातानां, विधाने अनिर्णीततया स्थितानां च आज्ञानां सङ्ख्या: {1} ({2})।
+ShellText.WorkspaceImportedUnresolved	“{0}” इति कार्यक्षेत्रम् आनीतम्। अत्र अज्ञातानां, लक्षणे अनिर्णीततया स्थितानां च आज्ञानां सङ्ख्या: {1} ({2})।
 ShellText.WorkspaceKept	“{0}” इति कार्यक्षेत्रं रक्षितम् उद्घाटितं च। पाण्डुलेखाः, इतिहासः, पठनस्थानानि च न परिवर्तितानि।
 ShellText.WorkspaceMigrated	“{1}” इत्यत्र रक्षितं संस्थानं “{0}” इति कार्यक्षेत्ररूपेण आनीतम्।
 ShellText.WorkspaceOpened	“{0}” इति कार्यक्षेत्रम् उद्घाटितम्। पाण्डुलेखाः, इतिहासः, पठनस्थानानि च न परिवर्तितानि।
@@ -4415,7 +4415,7 @@ ShellText.ProjectSaveFailedMessage	प्रकल्पस्य रक्ष�
 ShellText.ProofingDictionaryExportFailed	शब्दकोशस्य बहिर्नयनं विफलम्।
 ShellText.ReportExportFailedMessage	प्रतिवेदनस्य बहिर्नयनं विफलम्: {0}
 ShellText.ReviewedEPUBExportedProjectSaveIsSeparate	समीक्षित-EPUB बहिर्नीतम् · प्रकल्पस्य रक्षणं पृथक्
-ShellText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved	समीक्षित-EPUB-ग्रन्थस्य तत्कालप्रतिः बहिर्नीता; नवतराणि परिवर्तनानि अरक्षितानि
+ShellText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved	समीक्षित-EPUB-ग्रन्थस्य क्षणबिम्बं बहिर्नीतम्; नवतराणि परिवर्तनानि अरक्षितानि
 ShellText.StyleLibraryExportFailedMessage	शैलीसङ्ग्रहः न लिखितः; गन्तव्यं ग्रन्थश्च न परिवर्तिते।
 ShellText.ValidationFailedError	मान्यतापरीक्षा विफला: {0}
 ShellText.WaitForTheCurrentFileWriteBeforeExporting	बहिर्नयनात् पूर्वं वर्तमानस्य सञ्चिकालेखनस्य समाप्तिः प्रतीक्ष्यताम्।
@@ -4462,16 +4462,16 @@ ShellText.NoRecentFiles	सद्यस्कानि वस्तूनि न
 ShellText.RecentFiles	सद्यस्काः सञ्चिकाः
 ShellText.RecentProjects	सद्यस्काः प्रकल्पाः
 ShellText.ToolPanelAction	“{1}” इति फलकं {0}
-ShellText.CommittedHistoryRetentionHelp	 रक्षितः प्रयुक्तः इतिहासः – तत्कालप्रतिसङ्ख्या: {0}, परिमाणम्: {1} MiB; अपनीतानां प्राचीनतत्कालप्रतीनां सङ्ख्या: {2}। न्यूनतः एका तत्कालप्रतिः रक्ष्यते, सा अतिबृहती चेदपि।
-ShellText.RedoCommittedHistoryHelp	ग्रन्थस्य अन्तिमा प्रयुक्ता क्रिया पुनः क्रियताम्।
+ShellText.CommittedHistoryRetentionHelp	 रक्षितः स्थिरीकृतः इतिहासः – क्षणबिम्बसङ्ख्या: {0}, परिमाणम्: {1} MiB; अपनीतानां प्राचीनक्षणबिम्बानां सङ्ख्या: {2}। न्यूनतः एकं क्षणबिम्बं रक्ष्यते, तत् अतिबृहत् चेदपि।
+ShellText.RedoCommittedHistoryHelp	ग्रन्थस्य अन्तिमा स्थिरीकृता क्रिया पुनः क्रियताम्।
 ShellText.RedoDocumentDraftEdit	प्रलेखपाण्डुलेखस्य सम्पादनं पुनः क्रियताम्
-ShellText.RedoDraftHistoryHelp	सक्रियग्रन्थाङ्गस्य पाण्डुलेखसम्पादनं पुनः क्रियताम् · सङ्केतदृश्यस्य विन्यासदृश्यस्य च एकः समानः इतिहासः।
-ShellText.RedoRevisionTransaction	शोधितपाठस्य प्रयुक्ता क्रिया पुनः क्रियताम्
+ShellText.RedoDraftHistoryHelp	सक्रियग्रन्थाङ्गस्य पाण्डुलेखसम्पादनं पुनः क्रियताम् · सङ्केतदृश्यस्य विन्यासदृश्यस्य च एकः साधारणः इतिहासः।
+ShellText.RedoRevisionTransaction	शोधितपाठस्य स्थिरीकृता क्रिया पुनः क्रियताम्
 ShellText.TheOriginalIsReadOnlyItHasNoEditable	मूलपाठः केवलपाठ्यः; तस्य सम्पादनयोग्यः पाण्डुलेखेतिहासः नास्ति।
-ShellText.UndoCommittedHistoryHelp	ग्रन्थस्य अन्तिमा प्रयुक्ता क्रिया प्रत्यावर्त्यताम्।
+ShellText.UndoCommittedHistoryHelp	ग्रन्थस्य अन्तिमा स्थिरीकृता क्रिया प्रत्यावर्त्यताम्।
 ShellText.UndoDocumentDraftEdit	प्रलेखपाण्डुलेखस्य सम्पादनं प्रत्यावर्त्यताम्
-ShellText.UndoDraftHistoryHelp	सक्रियग्रन्थाङ्गस्य पाण्डुलेखसम्पादनं प्रत्यावर्त्यताम् · सङ्केतदृश्यस्य विन्यासदृश्यस्य च एकः समानः इतिहासः।
-ShellText.UndoRevisionTransaction	शोधितपाठस्य प्रयुक्ता क्रिया प्रत्यावर्त्यताम्
+ShellText.UndoDraftHistoryHelp	सक्रियग्रन्थाङ्गस्य पाण्डुलेखसम्पादनं प्रत्यावर्त्यताम् · सङ्केतदृश्यस्य विन्यासदृश्यस्य च एकः साधारणः इतिहासः।
+ShellText.UndoRevisionTransaction	शोधितपाठस्य स्थिरीकृता क्रिया प्रत्यावर्त्यताम्
 ShellText.CompatibilityCopy	सुसङ्गतप्रतिः
 ShellText.CompatibilitySaveHelp	सुसङ्गतप्रतिः भिन्नेन सञ्चिकानाम्ना रक्ष्यताम्। प्रकल्पस्य मूलव्यवस्थाः उपरिलेखनात् रक्षिताः।
 ShellText.EpubExportHelp	मान्याः पाण्डुलेखाः प्रयुज्यन्ते, मान्यता परीक्ष्यते, समीक्षितस्य EPUB-ग्रन्थस्य पृथक् प्रतिः बहिर्नीयते च। अनेन प्रकल्पः न रक्ष्यते।
@@ -4501,7 +4501,7 @@ ShellText.Panels	फलकानि
 ShellText.RibbonDisplay	प्रदर्शनम्
 ShellText.RibbonPageMarkers	पृष्ठचिह्नानि
 ShellText.ThereAreNoModifiedDrafts	परिवर्तिताः पाण्डुलेखाः न सन्ति।
-ShellText.ValidationExportBlocked	मान्यतादोषैः बहिर्नयनं निरुद्धम्। प्रयुक्तं शोधितपाठं समीक्षितुं मान्यतापरीक्षा उद्घाट्यताम्।
+ShellText.ValidationExportBlocked	मान्यतादोषैः बहिर्नयनं निरुद्धम्। स्थिरीकृतं शोधितपाठं समीक्षितुं मान्यतापरीक्षा उद्घाट्यताम्।
 ShellText.ValidationExportRetryRequired	मान्यतापरीक्षा विफला। रूपरेखां निवेशं वा संशोध्य मान्यतापरीक्षा चाल्यताम् – {0}
 ShellText.View	दृश्यम्
 ShellText.WaitForTheCurrentFileWriteToFinish	वर्तमानस्य सञ्चिकालेखनस्य समाप्तिः प्रतीक्ष्यताम्।
@@ -4524,19 +4524,19 @@ ShellText.DiscardActiveDraft	सक्रियः पाण्डुलेख�
 ShellText.DockFloatPinOrHideWorkspaceTools	कार्यक्षेत्रसाधनानि योज्यन्तां पृथक्क्रियन्तां कील्यन्तां गूह्यन्तां वा
 ShellText.EditMode	सम्पादनावस्था
 ShellText.FindInEPUBPanel	EPUB-अन्वेषणफलकम्
-ShellText.GoToBlockingSaveOrExportError	रक्षणस्य बहिर्नयनस्य वा रोधकदोषः दर्श्यताम्
+ShellText.GoToBlockingSaveOrExportError	रक्षणस्य बहिर्नयनस्य वा रोधकदोषः गम्यताम्
 ShellText.HideInspector	निरीक्षकं गूह्यताम्
 ShellText.InspectorPanel	निरीक्षकफलकम्
 ShellText.LoadSavedCompareWorkspaceLayout	रक्षितं तुलनाकार्यक्षेत्रसंस्थानम् आरोप्यताम्
 ShellText.LoadSavedEditWorkspaceLayout	रक्षितं सम्पादनकार्यक्षेत्रसंस्थानम् आरोप्यताम्
 ShellText.LoadSavedPDF3WayWorkspaceLayout	रक्षितं PDF-त्रिपक्षकार्यक्षेत्रसंस्थानम् आरोप्यताम्
-ShellText.NoActiveDraftEditToRedoApplyDiscardDrafts	पुनः करणीयं सक्रियपाण्डुलेखस्य सम्पादनं नास्ति; प्रयुक्तां क्रियां पुनः कर्तुं प्रथमं पाण्डुलेखाः प्रयुज्यन्तां त्यज्यन्तां वा।
-ShellText.NoActiveDraftEditToUndoApplyDiscardDrafts	प्रत्यावर्तनीयं सक्रियपाण्डुलेखस्य सम्पादनं नास्ति; प्रयुक्तां क्रियां प्रत्यावर्तयितुं प्रथमं पाण्डुलेखाः प्रयुज्यन्तां त्यज्यन्तां वा।
+ShellText.NoActiveDraftEditToRedoApplyDiscardDrafts	पुनः करणीयं सक्रियपाण्डुलेखस्य सम्पादनं नास्ति; स्थिरीकृतां क्रियां पुनः कर्तुं प्रथमं पाण्डुलेखाः प्रयुज्यन्तां त्यज्यन्तां वा।
+ShellText.NoActiveDraftEditToUndoApplyDiscardDrafts	प्रत्यावर्तनीयं सक्रियपाण्डुलेखस्य सम्पादनं नास्ति; स्थिरीकृतां क्रियां प्रत्यावर्तयितुं प्रथमं पाण्डुलेखाः प्रयुज्यन्तां त्यज्यन्तां वा।
 ShellText.OpenABookSourceBeforeUsingOrSavingA	कार्यक्षेत्रसंस्थानस्य प्रयोगात् रक्षणात् वा पूर्वं ग्रन्थाकरः उद्घाट्यताम्।
 ShellText.OpenARevisionEPUBForTheEditLayout	सम्पादनसंस्थानं प्रयोक्तुम् EPUB-ग्रन्थः उद्घाट्यताम्।
 ShellText.OpenOriginalRevisionAndPDFSourcesForThePDF	PDF-त्रिपक्षसंस्थानाय मूलपाठस्य शोधितपाठस्य PDF-सञ्चिकायाश्च आकराः उद्घाट्यन्ताम्।
 ShellText.PDFAlignmentPanel	PDF-समरेखणफलकम्
-ShellText.RedoActiveDraftOrCommittedTransaction	सक्रियः पाण्डुलेखः प्रयुक्ता क्रिया वा पुनः क्रियताम्
+ShellText.RedoActiveDraftOrCommittedTransaction	सक्रियः पाण्डुलेखः स्थिरीकृता क्रिया वा पुनः क्रियताम्
 ShellText.RefreshBookOutline	ग्रन्थस्य सङ्क्षेपसूची नवीक्रियताम्
 ShellText.ResetCurrentWorkspaceLayoutToDefaults	वर्तमानं कार्यक्षेत्रसंस्थानं प्रारम्भवत् क्रियताम्
 ShellText.ResizeSourceColumnsWithKeyboard	आकरस्तम्भानां परिमाणं कुञ्चिकाफलकेन परिवर्त्यताम्
@@ -4547,7 +4547,7 @@ ShellText.ShowAtLeastTwoSourceColumnsFirst	प्रथमं न्यूना
 ShellText.TheActiveResourceHasNoDraftToDiscard	सक्रिये ग्रन्थाङ्गे त्याज्यः पाण्डुलेखः नास्ति।
 ShellText.ThreeWayPDFComparison	त्रिपक्षा PDF-तुलना
 ShellText.TwoWayComparison	द्विपक्षा तुलना
-ShellText.UndoActiveDraftOrCommittedTransaction	सक्रियः पाण्डुलेखः प्रयुक्ता क्रिया वा प्रत्यावर्त्यताम्
+ShellText.UndoActiveDraftOrCommittedTransaction	सक्रियः पाण्डुलेखः स्थिरीकृता क्रिया वा प्रत्यावर्त्यताम्
 ShellText.ValidationPanel	मान्यताफलकम्
 ShellText.DefaultLayoutRestoredSavedSlotsRetained	{0} – स्वाभाविकं संस्थानं पुनः स्थापितम् · रक्षितानि संस्थानानि यथावत् सन्ति
 ShellText.DefaultLayoutSuffix	 स्वाभाविकम्
@@ -4584,7 +4584,7 @@ ShellText.SystemInterfaceLanguage	पटलभाषा: तन्त्रा�
 ShellText.EnglishInterfaceLanguage	पटलभाषा: English
 ShellText.SerbianInterfaceLanguage	पटलभाषा: Srpski (latinica)
 ShellText.SerbianCyrillicInterfaceLanguage	पटलभाषा: Српски (ћирилица)
-ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0} – {1} इत्यत्र पाण्डुलेखसम्पादनम् · सङ्केतविन्यासयोः समानः इतिहासः · प्रयुक्तः ग्रन्थः अपरिवर्तितः
+ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0} – {1} इत्यत्र पाण्डुलेखसम्पादनम् · सङ्केतविन्यासयोः साधारणः इतिहासः · स्थिरीकृतः ग्रन्थः अपरिवर्तितः
 ShellText.Redid	पुनः कृतम्
 ShellText.Undid	प्रत्यावर्तितम्
 ShellText.CollapseRibbon	आज्ञापट्टः सङ्कोच्यताम्
@@ -4628,14 +4628,14 @@ SourceEditingErrors.BrokenLinkMessage	“{0}” इति परिसन्ध�
 SourceEditingErrors.BrokenLinkRule	भग्नः परिसन्धिः
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	आकरे यथार्थं सूचकं न लभ्यते; परिमार्जनं निवर्तितम्।
 SourceEditingErrors.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument	XHTML-तत्त्वं वर्तमानः XHTML-प्रलेखः वा चीयताम्।
-SourceEditingErrors.ChooseTagInheritOrUnknownLanguage	सूचकं परम्परागता अज्ञाता वा भाषा चीयताम्।
+SourceEditingErrors.ChooseTagInheritOrUnknownLanguage	भाषासूचकम्, अनुवृत्ता अज्ञाता वा भाषा चीयताम्।
 SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained	परिमार्जनेन पाठस्य अन्तर्वस्तु परिवर्त्येत; आकरः यथावत् स्थापितः।
 SourceEditingErrors.CssLintRule	CSS-दोषपरीक्षा
 SourceEditingErrors.DuplicateIdMessage	“{0}” इति ID-नाम अस्मिन् प्रलेखे पूर्वमेव प्रयुक्तम्।
 SourceEditingErrors.DuplicateIdRule	द्विरुक्तं ID-नाम
 SourceEditingErrors.FormattingWouldChangeCssContent	CSS-पाठः निरापदं रूपयितुं न शक्यते। आकरः यथावत् स्थापितः।
 SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained	रूपणेन XML-अन्तर्वस्तु परिवर्त्येत; आकरः यथावत् स्थापितः।
-SourceEditingErrors.InheritSourceLanguage	भाषा परम्परया गृह्यताम्
+SourceEditingErrors.InheritSourceLanguage	अनुवृत्ता भाषा
 SourceEditingErrors.LanguageEditingRequiresOneXHTMLDocumentRoot	भाषासम्पादनाय XHTML-प्रलेखे एकमेव आदितत्त्वम् अपेक्ष्यते।
 SourceEditingErrors.LanguageTargetAtOffset	{0}, आकरे स्थानम् {1}
 SourceEditingErrors.PasteRequiresParagraphText	एकस्यैव समर्थितस्य अनुच्छेदस्य अन्तः पाठः चीयताम्। विद्यमानानि पृष्ठचिह्नानि, टिप्पणीपरिसन्धयः, ID-युक्तानि पूर्णतत्त्वानि च प्रतिस्थाप्यव्याप्तेः बहिः स्थाप्यन्ताम्।
@@ -4644,7 +4644,7 @@ SourceEditingErrors.RemoveRepeatedClassTokens	पुनरुक्तानि 
 SourceEditingErrors.SemanticEmphasisRename	{0} इत्यस्य स्थाने {1} इति नाम क्रियताम् (अर्थमूलकम् अवधारणम्; CSS-चयनसूत्राणां फलं परिवर्तेत)
 SourceEditingErrors.SetSourceLanguage	भाषा निर्धार्यताम्
 SourceEditingErrors.SourceTagAttributesFormatted	सूचकविशेषणानि रूप्यन्ताम्
-SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	सक्रिया रूपरेखा अस्मिन् तत्त्वे उभयोः भाषाविशेषणयोः प्रयोगं नानुमन्यते। परम्पराग्रहणेन विद्यमानानि भाषाविशेषणानि अपनेतुं शक्यन्ते।
+SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes	सक्रिया रूपरेखा अस्मिन् तत्त्वे उभयोः भाषाविशेषणयोः प्रयोगं नानुमन्यते। “अनुवृत्ता भाषा” इत्यनेन विद्यमानानि भाषाविशेषणानि अपनेतुं शक्यन्ते।
 SourceEditingErrors.TheDocumentLanguageTargetIsOutOfDate	प्रलेखभाषायाः लक्ष्यं कालातीतम्।
 SourceEditingErrors.TheLanguageTargetIsNoLongerAvailable	भाषायाः लक्ष्यम् इदानीम् अनुपलब्धम्।
 SourceEditingErrors.TheSourceChangedReopenTheLanguageDialogForThe	आकरः परिवर्तितः। वर्तमानलक्ष्याय भाषासंवादः पुनः उद्घाट्यताम्।
@@ -4699,8 +4699,8 @@ SourceEditingText.ElementIdSuffix	 #{0}
 SourceEditingText.ElementLanguage	तत्त्वस्य भाषा
 SourceEditingText.ElementTarget	तत्त्वम् <{0}>
 SourceEditingText.ExistingLangAndXmlLangDisagreeApplyingATag	विद्यमानयोः lang, xml:lang इत्यनयोः मानं भिद्यते; सूचकस्य प्रयोगेण उभयत्र चितं मानं स्थाप्यते।
-SourceEditingText.InheritFromParent	मातृतत्त्वात् गृह्यताम्
-SourceEditingText.InheritedXHTMLLanguage	परम्परागता XHTML-भाषा: {0}
+SourceEditingText.InheritFromParent	मातृतत्त्वात् अनुवृत्ता
+SourceEditingText.InheritedXHTMLLanguage	अनुवृत्ता XHTML-भाषा: {0}
 SourceEditingText.LanguageInventoryContent	अन्तर्वस्तुनः भाषाः
 SourceEditingText.LanguageInventoryCount	{0} · पाठव्याप्तिसङ्ख्या: {1}
 SourceEditingText.LanguageInventoryDeclared	तत्त्वे घोषिता
@@ -4713,18 +4713,18 @@ SourceEditingText.LanguageValidationError	भाषामान्यताद�
 SourceEditingText.NewAttributeValue	मानम्
 SourceEditingText.NoLanguageDeclared	न घोषिता
 SourceEditingText.PreviewCleanHTML	HTML-परिमार्जनं पूर्वं दृश्यताम्
-SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	प्रस्तावितसम्पादनसङ्ख्या: {0} · पाठग्रन्थयः अपरिवर्तिताः · न किमपि तत्त्वम् अपनीतं क्रमान्तरितं वा। class-विशेषणैः अवधारणसूचकैश्च CSS-सङ्गतिः, सुगमतार्थः, रूपं च परिवर्तेरन्। अधः यथार्थः आकरः समीक्ष्यताम्। यावत् पाण्डुलेखाः न प्रयुज्यन्ते तावत् प्रयुक्तः EPUB-ग्रन्थः अपरिवर्तितः तिष्ठति।
+SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	प्रस्तावितसम्पादनसङ्ख्या: {0} · पाठग्रन्थयः अपरिवर्तिताः · न किमपि तत्त्वम् अपनीतं क्रमान्तरितं वा। class-विशेषणैः अवधारणसूचकैश्च CSS-सङ्गतिः, सुगमतार्थः, रूपं च परिवर्तेरन्। अधः यथार्थः आकरः समीक्ष्यताम्। यावत् पाण्डुलेखाः न प्रयुज्यन्ते तावत् स्थिरीकृतः EPUB-ग्रन्थः अपरिवर्तितः तिष्ठति।
 SourceEditingText.ProposedXhtmlSource	प्रस्तावितः XHTML-आकरः
 SourceEditingText.RemoveAttribute	अपनीयताम्
 SourceEditingText.RemoveEmptyClassAttributes	रिक्तानि class-विशेषणानि अपनीयन्ताम्
 SourceEditingText.RemoveNamedAttribute	{0} अपनीयताम्
 SourceEditingText.RemoveRepeatedClassTokens	पुनरुक्तानि वर्गनामानि अपनीयन्ताम्
-SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	अस्य लक्ष्यस्य भाषाविशेषणानि अपनीयन्तां, परम्परागता भाषा च प्रयुज्यताम्।
+SourceEditingText.RemoveThisTargetSLanguageAttributesAndUseIts	अस्य लक्ष्यस्य भाषाविशेषणानि अपनीयन्ताम्, अनुवृत्ता भाषा च प्रयुज्यताम्।
 SourceEditingText.RibbonBookLanguages	ग्रन्थभाषाः
 SourceEditingText.RibbonDetectLanguage	भाषा अभिज्ञायताम्
 SourceEditingText.SerbianCyrillic	सर्बीयभाषा (किरिलीयलिपिः)
 SourceEditingText.SerbianLatin	सर्बीयभाषा (लातिनीलिपिः)
-SourceEditingText.SetBothLangAndXmlLangOnThisTarget	अस्मिन् लक्ष्ये lang, xml:lang इत्युभयं स्थाप्यताम्। भाषासूचकस्य अक्षराकारः नियम्यते।
+SourceEditingText.SetBothLangAndXmlLangOnThisTarget	अस्मिन् लक्ष्ये lang, xml:lang इत्युभयं स्थाप्यताम्। भाषासूचकस्य अक्षरभेदः समरूपीक्रियते।
 SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	उभे भाषाविशेषणे रिक्ते क्रियेताम्; एवम् अस्य लक्ष्यस्य भाषा स्पष्टम् अज्ञाता इति अङ्क्यते।
 SourceEditingText.Source3	{0}{1} · आकरे {2}:{3}
 SourceEditingText.SourceFormattingHelp	प्रयोगात् पूर्वं परिवर्तनानि समीक्ष्यन्ताम्। ग्रन्थकारशैलीयुक्तेषु प्रलेखेषु गद्यं रिक्तस्थानाधीनम् अन्यत् अन्तर्वस्तु च अक्षतं तिष्ठति।
@@ -4734,7 +4734,7 @@ SourceEditingText.SourceFormattingUseTabs	Tab-चिह्नैः अन्त
 SourceEditingText.SourceFormattingWidth	इष्टः पङ्क्तिविस्तारः (अक्षरस्तम्भेषु)
 SourceEditingText.SourceScopeEditsInFile	{0} (सम्पादनसङ्ख्या: {1})
 SourceEditingText.SrLatnSrCyrlEnGB	sr-Latn, sr-Cyrl, en-GB, …
-SourceEditingText.TheActiveProfileDoesNotPermitLanguageAttributesHere	सक्रिया रूपरेखा अत्र भाषाविशेषणानि नानुमन्यते। परम्पराग्रहणेन तानि अपनेतुं शक्यन्ते।
+SourceEditingText.TheActiveProfileDoesNotPermitLanguageAttributesHere	सक्रिया रूपरेखा अत्र भाषाविशेषणानि नानुमन्यते। “अनुवृत्ता भाषा” इत्यनेन तानि अपनेतुं शक्यन्ते।
 SourceEditingText.UnknownLanguage	अज्ञाता
 SourceEditingText.UnknownLanguageMode	अज्ञाता भाषा (रिक्तविशेषणे)
 SourceEditingText.UsePreviewAsDraft	पूर्वदर्शनं पाण्डुलेखः क्रियताम्
@@ -4771,7 +4771,7 @@ SourceEditingText.PasteMatchTargetStyle	लक्ष्यशैली अनु
 SourceEditingText.PasteMode	श्लेषणविधिः
 SourceEditingText.PastePlainText	केवलः पाठः
 SourceEditingText.PastePreview	प्रतिलिपिफलकपाठस्य पूर्वदर्शनम्
-SourceEditingText.PasteSanitizationHelp	केवलः पाठः अनुच्छेदस्य शैलीं गृह्णाति। समर्थितं रूपणम् अर्थमूलकम् अवधारणं निरापदान् बाह्यपरिसन्धींश्च स्थापयति। लक्ष्यशैल्यनुसरणे वर्तमाना पङ्क्त्यन्तर्गता शैली तिष्ठति। कार्यलिपयः, घटनाप्रतिक्रियाः, अन्तर्निहितवस्तूनि, प्रतिलिपिफलकस्य ID-नामानि, आनीता CSS-शैली च अपनीयन्ते। एकस्मिन्नेव अनुच्छेदे श्लेष्यताम्; विद्यमानानि पृष्ठचिह्नानि, टिप्पणीपरिसन्धयः, ID-नामानि च सुरक्षितानि तिष्ठन्ति।
+SourceEditingText.PasteSanitizationHelp	केवलः पाठः अनुच्छेदस्य शैलीं गृह्णाति। समर्थितं रूपणम् अर्थमूलकम् अवधारणं निरापदान् बाह्यपरिसन्धींश्च स्थापयति। लक्ष्यशैल्यनुसरणे वर्तमाना पङ्क्त्यन्तर्गता शैली तिष्ठति। क्रमलेखाः, घटनाप्रतिक्रियाः, अन्तर्निवेशितवस्तूनि, प्रतिलिपिफलकस्य ID-नामानि, आनीता CSS-शैली च अपनीयन्ते। एकस्मिन्नेव अनुच्छेदे श्लेष्यताम्; विद्यमानानि पृष्ठचिह्नानि, टिप्पणीपरिसन्धयः, ID-नामानि च सुरक्षितानि तिष्ठन्ति।
 SourceEditingText.PasteSupportedFormatting	समर्थितं रूपणम्
 SourceEditingText.RenameElement	तत्त्वनाम परिवर्त्यताम्
 SourceEditingText.RenameElementHelp	यस्मिन् तत्त्वे आकरचयनम् अस्ति तस्य नाम परिवर्त्यताम्। पङ्क्त्यन्तर्गतसूचकानां स्थाने अन्यानि समर्थितानि तादृशसूचकानि भवितुम् अर्हन्ति; अनुच्छेदानां शीर्षकाणां च स्थाने अन्यानि अनुच्छेदशीर्षकसूचकानि। ID-नामानि सर्वाणि विशेषणानि च यथावत् तिष्ठन्ति। CSS-सङ्गतिः अर्थश्च परिवर्तेयाताम्।
@@ -4803,7 +4803,7 @@ SourceEditingText.ReadingTheLanguageTarget	भाषालक्ष्यं प
 SourceEditingText.SourceAttributesAreAlreadyFormatted	आकरविशेषणानि पूर्वमेव रूपितानि
 SourceEditingText.SourceCompletionTruncated	 / {0}; सङ्क्षेपाय अधिकं लिख्यताम्
 SourceEditingText.SourceContextChangedRequestCompletionAgain	आकरसन्दर्भः परिवर्तितः; पूरणं पुनः अर्थ्यताम्।
-SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	परिमार्जनस्य पूर्वदर्शने उद्घाटिते सति आकरः सन्दर्भः वा परिवर्तितः; नूतनं पूर्वदर्शनं रच्यताम्।
+SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen	परिमार्जनस्य पूर्वदर्शने उद्घाटिते सति आकरः सन्दर्भः वा परिवर्तितः; नूतनं पूर्वदर्शनं जन्यताम्।
 SourceEditingText.SourceOrSelectionChangedRetryTheStructuralCommandFrom	आकरः चयनं वा परिवर्तितम्; वर्तमानचयनात् संरचनाज्ञा पुनः प्रयत्यताम्।
 SourceEditingText.SourceProfileOrSelectionChangedTheLanguageEditWas	आकरः रूपरेखा चयनं वा परिवर्तितम्; भाषासम्पादनं न प्रयुक्तम्।
 SourceEditingText.SourceStructureIsUnchanged	आकरसंरचना अपरिवर्तिता
@@ -4818,11 +4818,11 @@ SourceEditingText.EditableDraft	सम्पादनयोग्यः पा�
 SourceEditingText.ReadOnlyCodeHelpPrefix	केवलपाठ्यः आकरः। पाठः चेतुं प्रतिलेखितुं च शक्यते; ग्रन्थस्य अन्तर्वस्तु अत्र सम्पादयितुं न शक्यते। 
 SourceEditingText.SourceEditorIdentity	{0} – आकरसङ्केतः · {1} · {2}
 SourceEditingText.SourceLineOverviewNavigation	{0} · {1} · आकरपङ्क्तिः {2} · अवलोकनसञ्चरणम्
-SourceEditingText.CommittedSource	प्रयुक्तः आकरः
+SourceEditingText.CommittedSource	स्थिरीकृतः आकरः
 SourceEditingText.SourceDiagnosticIdentity	{0} · {1} · {2} · {3}:{4} · {5} · {6}
 SourceEditingText.SourceFindingIdentity	{0} · {1}
 SourceEditingText.SourceSyntaxDiagnostics	आकरस्य वाक्यरचनानिदानम्
-SourceEditingText.SourceSyntaxErrorsSelectToOpenTheExactRange	आकरदोषाः सावधानसूचनाश्च · यथार्थां व्याप्तिम् उद्घाटयितुं चीयताम्। पाण्डुलेखः, प्रयुक्तम् इति नामाङ्कौ परीक्षितं पाठं सूचयतः; रूपरेखापरीक्षाः पृथक् तिष्ठन्ति।
+SourceEditingText.SourceSyntaxErrorsSelectToOpenTheExactRange	आकरदोषाः सावधानसूचनाश्च · यथार्थां व्याप्तिम् उद्घाटयितुं चीयताम्। पाण्डुलेखः, स्थिरीकृतम् इति नामाङ्कौ परीक्षितं पाठं सूचयतः; रूपरेखापरीक्षाः पृथक् तिष्ठन्ति।
 SourceEditingText.RibbonDrafts	पाण्डुलेखाः
 SourceEditingText.RibbonEditHtml	HTML सम्पाद्यताम्
 SourceEditingText.RibbonSourceEditor	आकरसम्पादित्रम्
@@ -4869,7 +4869,7 @@ SourceEditingText.EditAttributesOfTheSelectedElement	चितस्य तत�
 SourceEditingText.SourceHasNoDiagnostics	“{0}” इत्यत्र आकरनिदानं नास्ति।
 SourceEditingText.CompleteXHTMLNamesClassesIDsLinksAndResources	XHTML-नामानि वर्गाः ID-नामानि परिसन्धयः ग्रन्थाङ्गानि च पूर्यन्ताम्
 SourceEditingText.EnableFoldingInCodeAndSplitPreferencesForThis	अस्मै XML/CSS-ग्रन्थाङ्गाय सङ्केतविभक्तदृश्ययोः अभिरुचिषु खण्डसङ्कोचनं सक्रियं क्रियताम्।
-SourceEditingText.FindInCurrentRawSource	वर्तमाने मूलरूपाकरे अन्विष्यताम्
+SourceEditingText.FindInCurrentRawSource	वर्तमाने अपरिष्कृताकरे अन्विष्यताम्
 SourceEditingText.FixTheActiveXHTMLDraftBeforeChangingItsLanguage	भाषापरिवर्तनात् पूर्वं सक्रियः XHTML-पाण्डुलेखः संशोध्यताम्।
 SourceEditingText.FixTheInvalidSourceDraftBeforeChangingStructure	संरचनापरिवर्तनात् पूर्वम् अमान्यः आकरपाण्डुलेखः संशोध्यताम्।
 SourceEditingText.FixTheInvalidSourceDraftBeforeTransformingIt	रूपान्तरणात् पूर्वम् अमान्यः आकरपाण्डुलेखः संशोध्यताम्।
@@ -4882,7 +4882,7 @@ SourceEditingText.OpenLocalSourceReference	स्थानीयः आकरन
 SourceEditingText.OpenStylesheetSource	शैलीपत्त्रस्य आकरः उद्घाट्यताम्
 SourceEditingText.PreviewCleanHTMLTransformations	HTML-परिमार्जनरूपान्तरणानि पूर्वं दृश्यन्ताम्
 SourceEditingText.RenameContainingSourceTag	परिवेष्टकस्य आकरसूचकस्य नाम परिवर्त्यताम्
-SourceEditingText.ReplaceInCurrentRawSource	वर्तमाने मूलरूपाकरे प्रतिस्थाप्यताम्
+SourceEditingText.ReplaceInCurrentRawSource	वर्तमाने अपरिष्कृताकरे प्रतिस्थाप्यताम्
 SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst	प्रथमं विन्यासदृश्ये सङ्केतदृश्ये वा शोधितपाठस्य अनुच्छेदः चीयताम्।
 SourceEditingText.SelectARevisionParagraphInDesignOrPlaceThe	विन्यासदृश्ये शोधितपाठस्य अनुच्छेदः चीयताम्, अथवा सङ्केतदृश्ये लेखनबिन्दुः तत्त्वे स्थाप्यताम्।
 SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst	प्रथमं शोधितपाठस्य सम्पादनयोग्यं XHTML-ग्रन्थाङ्गं चीयताम्।
@@ -4908,9 +4908,9 @@ SourceEditingText.CompletionOnRequestOnly	पूरणम् अर्थित�
 SourceModelErrors.InlineFormattingChange	पङ्क्त्यन्तर्गतं रूपणं विपर्यस्यताम्
 SourceModelErrors.InlineFormattingRequiresBodyText	अङ्कनम् अच्छित्त्वा समर्थितः XHTML-मुख्यपाठः चीयताम्।
 SourceModelErrors.InlineFormattingSplitsAnEntity	चयनं XML-अक्षरनिर्देशं छिनत्ति। पूर्णम् अक्षरं चीयताम्।
-SourceModelErrors.InvalidLanguageTag	सुघटितं BCP 47-भाषासूचकं लिख्यताम्, यथा sr-Latn, sr-Cyrl, en-GB। रिक्तायै भाषाव्यवस्थायै परम्परागता अज्ञाता वा भाषा चीयताम्।
+SourceModelErrors.InvalidLanguageTag	सुघटितं BCP 47-भाषासूचकं लिख्यताम्, यथा sr-Latn, sr-Cyrl, en-GB। रिक्तायै भाषाव्यवस्थायै अनुवृत्ता अज्ञाता वा भाषा चीयताम्।
 SourceModelErrors.LanguageTagLengthLimit	भाषासूचकस्य अधिकतमा अक्षरसङ्ख्या: {0}।
-SourceModelErrors.OptimizationNormalizeClasses	जनिताः रूपणवर्गाः नियम्यन्ताम्
+SourceModelErrors.OptimizationNormalizeClasses	जनिताः रूपणवर्गाः समरूपीक्रियन्ताम्
 SourceModelErrors.RemoveClosingTag	समापनसूचकम् अपनीयताम्
 SourceModelErrors.RemoveOpeningTag	आरम्भसूचकम् अपनीयताम्
 SourceModelErrors.SelectTextForInlineFormatting	प्रथमं रूपणीयः पाठः चीयताम्।
@@ -4942,16 +4942,16 @@ StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink	“{0}” इत्यत
 StyleEngineErrors.OptimizationAppearanceChanged	येषां गणितं रूपं रक्षितुं न शक्यते तानि रूपान्तरणानि त्यक्तानि।
 StyleEngineErrors.OptimizationMergeSpans	समानानि सन्निहितानि जनितानि span-तत्त्वानि संयोज्यन्ताम्
 StyleEngineErrors.OptimizationRemoveSpan	निरर्थकं जनितं span-तत्त्वम् अपनीयताम्
-StyleEngineErrors.OptimizationUncertainReferences	अप्रयुक्ताः नियमाः स्थापिताः, यतः कार्यलिपयः अपठनीयं XML वा जनितान् वर्गान् निर्दिशेयुः।
+StyleEngineErrors.OptimizationUncertainReferences	अप्रयुक्ताः नियमाः स्थापिताः, यतः क्रमलेखाः अपठनीयं XML वा जनितान् वर्गान् निर्दिशेयुः।
 StyleEngineErrors.OptimizationUnsupportedCss	त्यक्तम्: आकराङ्कनं, ग्रन्थकारस्य चयनसूत्राणि, सोपाधिकनियमाः, असमर्थिता CSS-शैली वा रूपसाम्यस्य विश्वसनीयं प्रमाणं रुणद्धि।
-StyleEngineErrors.OptimizationVisualEmphasis	दृश्यं स्थूलं तिर्यक् वा अङ्कनं जनितेन समानेन आधारेण योज्यताम्
+StyleEngineErrors.OptimizationVisualEmphasis	दृश्यं स्थूलं तिर्यक् वा अङ्कनं जनितेन साधारणेन आधारेण योज्यताम्
 StyleEngineErrors.PlaceImageCaretOrSelectImage	चित्रं निवेशयितुं लेखनबिन्दुः मुख्यपाठे स्थाप्यताम्, अथवा विशेषणानि सम्पादयितुं विद्यमानं चित्रं चीयताम्।
 StyleEngineErrors.QuoteStyle	उद्धरणम्
 StyleEngineErrors.SelectAnXHTMLParagraph	XHTML-अनुच्छेदः चीयताम्।
 StyleEngineErrors.SelectDirectFormattingProperties	न्यूनातिन्यूनम् एकः समर्थितः मानयुक्तः साक्षाद्रूपणगुणः चीयताम्।
 StyleEngineErrors.StyleNameAlreadyUsed	अन्यस्याः शैल्याः नाम पूर्वमेव “{0}” इति अस्ति।
 StyleEngineErrors.StyleNameAndIdLimits	शैल्याः नाम स्थिरं ID-नाम च अपेक्ष्यते; नाम्नः अधिकतमा अक्षरसङ्ख्या: {0}।
-StyleEngineErrors.StyleUpdateAppearanceUnavailable	स्थानीयातिक्रमणानां परिमार्जने रूपसाम्यं समर्थितेन CSS-प्रतिरूपेण स्थापयितुं न शक्यते। न किमपि परिवर्तनं प्रयुक्तम्।
+StyleEngineErrors.StyleUpdateAppearanceUnavailable	स्थानीयातिक्रमणानां परिमार्जने रूपसाम्यं समर्थितेन CSS-प्रतिरूपेण स्थापयितुं न शक्यते। न किमपि परिवर्तनं स्थिरीकृतम्।
 StyleEngineErrors.StyleUpdateTargetChanged	अद्यतनीकरणस्य सज्जीकरणकाले चितम् अन्तर्वस्तु सनामशैली वा परिवर्तिता। वर्तमानचयनस्य पूर्वदर्शनं पुनः क्रियताम्।
 StyleEngineErrors.SubtitleStyle	उपशीर्षकम्
 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts	शैलीप्रयोगकाले प्रलेखः परिवर्तितः। पाण्डुलेखाः यथावत् सन्ति; अनुच्छेदं चित्वा पुनः प्रयत्यताम्।
@@ -4995,7 +4995,7 @@ TypographyErrors.ApplyTypographyCorrection	समीक्षितम् अक
 TypographyErrors.AsciiFoldingChange	ASCII-वर्णविन्यासः
 TypographyErrors.AsciiFoldingLossy	हानिकरम्: ASCII-वर्णविन्यासः चिह्नानि अक्षराणि वा त्यजति, यानि ततः पुनः स्थापयितुं न शक्यन्ते।
 TypographyErrors.AsciiFoldingNoSpelling	यथालिखितं स्थापितम्: शब्दे तानि अक्षराणि सन्ति येषाम् ASCII-वर्णविन्यासः नास्ति।
-TypographyErrors.CanonicalNormalizationChange	Unicode-विहितरूपेण नियमनम्
+TypographyErrors.CanonicalNormalizationChange	Unicode-विहितरूपेण समरूपीकरणम्
 TypographyErrors.ConfusableScriptChange	{0} · {1} → {2}
 TypographyErrors.ExpandPresentationLigature	संयुक्ताक्षररूपं विश्लिष्यताम्
 TypographyErrors.JoinOcrLineWrap	सम्भाव्यः OCR-पङ्क्तिभङ्गः संयोज्यताम्
@@ -5007,7 +5007,7 @@ TypographyErrors.RemoveDiscretionaryHyphen	वैकल्पिकं योज
 TypographyErrors.SelectQuoteConvention	अस्यै भाषायै उद्धरणचिह्नरीतिः स्पष्टं चीयताम्।
 TypographyErrors.SelectTypographyTextOrCurrentHtml	शोधनपरिधिरूपेण ग्रन्थकारपाठः वर्तमानं HTML-ग्रन्थाङ्गं वा चीयताम्।
 TypographyErrors.SerbianTransliterationChange	सर्बीयभाषायाः लिप्यन्तरणम्
-TypographyErrors.TextCaseChange	अक्षराकारपरिवर्तनम्
+TypographyErrors.TextCaseChange	अक्षरभेदपरिवर्तनम्
 TypographyErrors.TextChangeNeedsWellFormedXhtml	पाठः परिवर्तयितुं न शक्यते, यतः XHTML सुघटितं नास्ति (पङ्क्तिः {0}, स्तम्भः {1})। न किमपि परिवर्तितम्।
 TypographyErrors.TextChangeSplitByMarkup	यथालिखितं स्थापितम्: परिवर्तनेन अस्य पाठस्य अन्तर्गतम् अङ्कनं चालनीयं स्यात्।
 TypographyErrors.TransliterationAmbiguousDigraph	एषः शब्दः परीक्ष्यताम्: उपसर्गः lj, nj, dž इत्येतेषां मध्ये समाप्येत, यत् एकाक्षररूपेण पठितम्।
@@ -5019,7 +5019,7 @@ TypographyErrors.TypographyStraightApostrophe	ऋजु लोपचिह्न
 TypographyErrors.TypographyStraightQuote	ऋजु उद्धरणचिह्नम्
 TypographyErrors.TypographyThreeDots	त्रयः बिन्दवः
 TypographyErrors.UnsupportedAuthorCharacter	अभङ्गं रिक्तस्थानं गूढयोजकचिह्नं वा चीयताम्।
-TypographyErrors.WhitespaceNormalizationChange	रिक्तस्थानानि नियम्यन्ताम्
+TypographyErrors.WhitespaceNormalizationChange	रिक्तस्थानानि समरूपीक्रियन्ताम्
 UiText.ABundledLicenseIsMissing	कार्यक्रमान्तर्गतम् अनुज्ञापत्त्रम् अनुपस्थितम्।
 UiText.AppearanceLocalProcessing	वेषः – {0} · स्थानीयं संसाधनम्
 UiText.ApplicationName	BookProof
@@ -5031,7 +5031,7 @@ UiText.BookProof	{0} · BookProof
 UiText.BundledBooksDidNotProduceTheirExpectedEditorialDifferences	कार्यक्रमान्तर्गताभ्यां ग्रन्थाभ्याम् अपेक्षिताः सम्पादनभेदाः न जनिताः।
 UiText.ChangeNavigationFailedMessage	परिवर्तनेषु सञ्चरणं विफलम्: {0}
 UiText.CheckedSourceSelectedSuffix	 · परीक्षितः आकरः चितः
-UiText.CodeComparisonHelp	मूलरूपम् आकरदृश्यम्। अर्थगतानि परिवर्तनानि परिवर्तनफलके नाम्ना निर्दिश्यन्ते; दृश्यानि भेदचिह्नानि द्रष्टुं विन्यासदृश्यं विभक्तदृश्यं वा प्रयुज्यताम्।
+UiText.CodeComparisonHelp	अपरिष्कृताकरस्य दृश्यम्। अर्थगतानि परिवर्तनानि परिवर्तनफलके नाम्ना निर्दिश्यन्ते; दृश्यानि भेदचिह्नानि द्रष्टुं विन्यासदृश्यं विभक्तदृश्यं वा प्रयुज्यताम्।
 UiText.ContinuousPositionDetail	अविच्छिन्ने सम्पादित्रप्रवाहे पत्त्राङ्कः नास्ति।
 UiText.CouldNotOpenResourceMessage	ग्रन्थाङ्गम् उद्घाटयितुं न शक्यते: {0}
 UiText.Demo	निदर्शनम्
@@ -5044,8 +5044,8 @@ UiText.DiscardThisDraft	एषः पाण्डुलेखः त्यज्
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ग्रन्थस्य वर्णान् PDF-पृष्ठबिम्बं च अपरिवर्त्य श्यामं प्रलेखकागदं दर्श्यताम्।
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	प्रलेखाः
-UiText.DraftComparisonHelp	सम्पाद्यमाने अस्मिन् दृश्यकक्षे पाण्डुलेखः अन्तिमं मान्यं पूर्वदर्शनं वा दृश्यते, प्रयुक्तभेदचिह्नानि विना। तुलना परिवर्तनानि च प्रयुक्तान् आकरान् आश्रयन्ते।
-UiText.EditableSharedDraft	सम्पादनयोग्यम् · समानः पाण्डुलेखः
+UiText.DraftComparisonHelp	सम्पाद्यमाने अस्मिन् दृश्यकक्षे पाण्डुलेखः अन्तिमं मान्यं पूर्वदर्शनं वा दृश्यते, स्थिरीकृतभेदचिह्नानि विना। तुलना परिवर्तनानि च स्थिरीकृतान् आकरान् आश्रयन्ते।
+UiText.EditableSharedDraft	सम्पादनयोग्यम् · साधारणः पाण्डुलेखः
 UiText.Fonts	अक्षररूपाणि
 UiText.Help	साहाय्यम्
 UiText.HtmlSourceHeading	HTML-आकरः
@@ -5074,7 +5074,7 @@ UiText.PackageOpf	package.opf
 UiText.PdfDocumentStatus	PDF · {0} · केवलपाठ्यम् · PDF-पृष्ठम् {1} / {2} · {3}
 UiText.PdfThreeWayLayout	PDF-त्रिपक्षम्
 UiText.PreviewWindowTitle	BookProof · विन्यासपूर्वदर्शनम्
-UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved	प्रकल्पस्य तात्कालिकी अवस्था रक्षिता; नूतनतराणि परिवर्तनानि अरक्षितानि तिष्ठन्ति
+UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved	प्रकल्पस्य क्षणबिम्बं रक्षितम्; नूतनतराणि परिवर्तनानि अरक्षितानि तिष्ठन्ति
 UiText.ReadOnlyOriginal	केवलपाठ्यं मूलम्
 UiText.RecoveryCopyCouldNotBeWritten	उद्धारावृत्तिः लेखितुं न शक्यते: {0}
 UiText.RecoveryCouldNotBeRestored	उद्धारावृत्तिः पुनः स्थापयितुं न शक्यते: {0}
@@ -5104,7 +5104,7 @@ UiText.TheBookProofMarkHasNoVectorPath	BookProof-चिह्नस्य रे
 UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof-चिह्नेन स्वकीया विहिता 24-मात्रा दृश्यपेटिका प्रयोक्तव्या।
 UiText.TheSerbianInterfaceCatalogIsMissing	अस्मिन् निर्माणे सर्बीया पटलपाठसूची अनुपस्थिता।
 UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\nअस्मिन् प्रलेखे अप्रयुक्तः पाण्डुलेखोऽस्ति। प्रकल्परक्षणे सर्वे उद्घाटिताः पाण्डुलेखाः अन्तर्भवन्ति। त्यागः केवलम् एतं पाण्डुलेखं स्पृशति। पिधानेन ग्रन्थाङ्गम् EPUB-ग्रन्थात् कदापि न अपनीयते।
-UiText.ThisFindingDescribesCommittedContentItsSourceHasA	एतत् परीक्षाफलं प्रयुक्तम् अन्तर्वस्तु वर्णयति; तस्य आकरे पाण्डुलेखः प्रतीक्षते। सः पाण्डुलेखः प्रयुज्यतां त्यज्यतां वा, ततः मान्यतापरीक्षा चाल्यताम्; अथवा वर्तमानम् आकरवाक्यरचनानिदानं प्रयुज्यताम्।
+UiText.ThisFindingDescribesCommittedContentItsSourceHasA	एतत् परीक्षाफलं स्थिरीकृतम् अन्तर्वस्तु वर्णयति; तस्य आकरे पाण्डुलेखः प्रतीक्षते। सः पाण्डुलेखः प्रयुज्यतां त्यज्यतां वा, ततः मान्यतापरीक्षा चाल्यताम्; अथवा वर्तमानम् आकरवाक्यरचनानिदानं प्रयुज्यताम्।
 UiText.UnhandledNonExceptionObject	अनियन्त्रितं वस्तु, यत् Exception न भवति: {0}
 UiText.Utf8	UTF-8
 UiText.Utf8OnApply	प्रयोगे UTF-8
@@ -5220,13 +5220,13 @@ UiText.ZoteroConnectionTitle	Zotero-सम्बन्धः
 UiText.ZoteroWebConnectionTitle	Zotero-जाल-API-सम्बन्धः
 UiText.AnInterfaceCatalogIsMissing	“{0}” इति पटलपाठसूच्यां {1} इति भाषया पाठः नास्ति
 ValidationErrors.Epub2RequiresNcxManifestItem	EPUB 2 अपेक्षते यत् पठनक्रमः सञ्चिकावल्याः NCX-अंशं निर्दिशेत्।
-ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2-ग्रन्थस्य NCX-सञ्चिकायां न्यूनातिन्यूनम् एकनिवेशयुक्तं सञ्चरणमानचित्रं भवेत्।
+ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2-ग्रन्थस्य NCX-सञ्चिकायां न्यूनातिन्यूनम् एकनिवेशयुक्ता सञ्चारसूची (navMap) भवेत्।
 ValidationErrors.Epub2UnsupportedContent	EPUB 2 एतानि XHTML-तत्त्वानि न समर्थयति: {0}।
 ValidationErrors.Epub3RequiresNavigationItem	EPUB 3 अपेक्षते यत् सञ्चिकावल्यां nav-गुणयुक्तः एक एव अंशः स्यात्।
-ValidationErrors.Epub3RequiresNavigationToc	EPUB 3-ग्रन्थस्य सञ्चरणप्रलेखे toc-सञ्चरणतत्त्वं भवेत्।
+ValidationErrors.Epub3RequiresNavigationToc	EPUB 3-ग्रन्थस्य सञ्चारप्रलेखे toc इति nav-तत्त्वं भवेत्।
 ValidationErrors.EpubRulesetPackageMissing	एतेभ्यः EPUB-नियमेभ्यः मान्या OPF-पोटलिका अपेक्ष्यते।
 ValidationErrors.EpubRulesetVersionMismatch	चितनियमेभ्यः पोटलिकायाः आवृत्तिः {0} अपेक्ष्यते। लब्धा {1}।
-ValidationErrors.InspectionCssImportHelp	आनीतानि शैलीपत्त्राणि पृथक् समीक्षणीयानि; अन्तर्निहितानि अङ्गानि न आह्रियन्ते।
+ValidationErrors.InspectionCssImportHelp	आनीतानि शैलीपत्त्राणि पृथक् समीक्षणीयानि; अन्तर्निविष्टानि अङ्गानि न आह्रियन्ते।
 ValidationErrors.InspectionExternalCssResourceHelp	CSS-URL ग्रन्थात् बहिः निर्दिशति।
 ValidationErrors.InspectionGeneratedCssHelp	{0} – content/counter-नियमाः शब्दभेदात् पृथक् निरीक्ष्यन्ताम्।
 ValidationErrors.InspectionMetadataChangedName	ग्रन्थविवरणम्: {0}
@@ -5247,7 +5247,7 @@ ValidationErrors.InspectionRuleCssImport	CSS-आनयनम्
 ValidationErrors.InspectionRuleCssParse	CSS-विश्लेषणम्
 ValidationErrors.InspectionRuleDuplicateId	द्विरुक्तं ID-नाम
 ValidationErrors.InspectionRuleEpubContentCompatibility	EPUB-अन्तर्वस्तुनः सुसङ्गतिः
-ValidationErrors.InspectionRuleEpubNavigationDocument	EPUB-सञ्चरणम्
+ValidationErrors.InspectionRuleEpubNavigationDocument	EPUB-सञ्चारः
 ValidationErrors.InspectionRuleEpubPackageVersion	EPUB-पोटलिकायाः आवृत्तिः
 ValidationErrors.InspectionRuleEventHandler	घटनाप्रतिक्रिया
 ValidationErrors.InspectionRuleExecutableUrl	निष्पाद्यं URL-स्थानम्
@@ -5263,7 +5263,7 @@ ValidationErrors.InspectionRuleFootnoteMovedOutOfText	पादटिप्प�
 ValidationErrors.InspectionRuleFootnoteReferences	पादटिप्पणीनिर्देशाः
 ValidationErrors.InspectionRuleFootnoteRemoved	पादटिप्पणी अपनीता
 ValidationErrors.InspectionRuleFootnoteTextChanged	पादटिप्पण्याः पाठः परिवर्तितः
-ValidationErrors.InspectionRuleGeneratedCssContent	CSS-जनितम् अन्तर्वस्तु
+ValidationErrors.InspectionRuleGeneratedCssContent	जनितं CSS-अन्तर्वस्तु
 ValidationErrors.InspectionRuleHiddenContent	गूढम् अन्तर्वस्तु
 ValidationErrors.InspectionRuleImport	आनयनम्
 ValidationErrors.InspectionRuleInlineStyle	पङ्क्त्यन्तर्गता शैली

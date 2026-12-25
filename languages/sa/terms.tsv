@@ -294,3 +294,25 @@ Underline	अधोरेखा
 ! Serif, sans, monospace	कोटियुतम्; कोटिरहितम्; समविस्तारम्
 ! Navigation document, file extension, media overlay	सञ्चारप्रलेखः; प्रत्ययः; श्रव्यानुगमः
 ! Float, redock	पृथक्क्रियताम्; पुनर्योज्यताम्
+! Navigation	navigation document सञ्चारप्रलेखः; navigation map सञ्चारसूची; EPUB navigation सञ्चारः; दृश्ये गमनम् (navigate) सञ्चरणम्
+! Go to X	कर्म प्रथमायाम्: पङ्क्तिः गम्यताम्, निर्देशः गम्यताम्, अध्यायः गम्यताम्
+! Compare	तुल्यताम्, तुलयितुम्, तुलितः; नाम तुलना
+! Applied, committed, used	applied प्रयुक्तम्; committed स्थिरीकृतम्, commit स्थिरीक्रियते; used प्रयुक्तम् (स्थिरीकृताः आकराः, प्रयुक्ताः आकराः)
+! Heuristics, calibration	heuristic ऊहः, ऊहप्रस्तावः; calibration अंशाङ्कनम्, calibrate अंशाङ्क्यताम्
+! Normalize	समरूपीक्रियताम्, समरूपीकरणम्; uniform एकरूपम्
+! Scripts of languages	Cyrillic किरिलीयलिपिः; Latin लातिनीलिपिः; Serbian सर्बीयभाषा
+! Severity	गुरुत्वम्
+! Justify, smart punctuation, line height	उभयतः समम्; भाषानुगविरामचिह्नानि; पङ्क्त्युच्छ्रयः
+! Inherit, inherited	अनुवृत्तम्, अनुवर्तते; inherited language अनुवृत्ता भाषा
+! Built-in, bundled, embedded, nested	अन्तर्निर्मितम्; कार्यक्रमान्तर्गतम्; अन्तर्निवेशितम्; अन्तर्निविष्टम्
+! Inline	पङ्क्त्यन्तर्गतम्: पङ्क्त्यन्तर्गतरूपणम्, पङ्क्त्यन्तर्गता शैली
+! Generated	जनितम्, generate जन्यताम्; created रचितम्
+! Interface	पटलम्: पटलभाषा, पटलपाठः; सन्देहे कार्यक्रमपटलम्
+! Reference scheme, system, marker, coordinate	सन्दर्भपद्धतिः, सन्दर्भव्यवस्था, सन्दर्भचिह्नम्, सन्दर्भस्थानाङ्कः; define a scheme पद्धतिः कल्प्यताम्
+! Scope, range	scope परिधिः; range व्याप्तिः
+! Definition	लक्षणम्
+! Script (program), event handler	क्रमलेखः; घटनाप्रतिक्रिया; script (writing) लिपिः
+! Rendered text, raw source	प्रदर्शितपाठः; अपरिष्कृताकरः
+! Letter case	अक्षरभेदः
+! Active, current, stale	सक्रियम्; वर्तमानम्; कालातीतम्
+! Named style, backlink, snapshot, shared	सनामशैली; प्रतिनिर्देशः; क्षणबिम्बम्; साधारणम्
