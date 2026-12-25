@@ -12,14 +12,14 @@
 4212	ko punji lo ci'astu lo jufpoi .a lo pagbu cmene .i lo cnino cartu ba se setca fi lo stuzi poi se lidne lo vi bliku
 4213	ko cuxna pa zasti samjo'e tezu'e lo nu gafygau ri .i ja ko cuxna lo lerpoi poi claxu lo samjo'e .i lo samjo'e na ka'e nenri lo drata samjo'e
 4214	ko punji pa ci'astu lo ralju lerpoi gi'a cuxna lo zasti papri sinxa
-4215	lo gafcku .a lo zaslerpoi pe ri pu cenba ca lo nu bregau lo papri sinxa .i ko krefu troci fi'o pilno lo cabna krasi
+4215	lo gafcku .a lo zaslerpoi pe ri pu cenba ca lo nu bregau lo papri sinxa .i ko krefu troci sepi'o lo cabna krasi
 4216	.ei lo steci cmene be lo sinxa cu pamei ne'i lo selci'a pe la'o gy. XHTML .gy.
 4217	ko ciska lo drani cmene pe la'o gy. XML .gy. lo sinxa gi'e pilno no canlu
 4218	ko ciska lo papri tcita poi se prigau
 4219	lo cabna javni selcmi na curmi lo vi nu gafygau lo papri sinxa
-4220	ko cuxna lo pixra .a lo cartu tezu'e lo nu gafygau lo skicu jufra pe ri
+4220	ko cuxna lo pixra .a lo cartu tezu'e lo nu gafygau lo skicu jufra pe lo se cuxna
 4221	ko cuxna lo lerpoi poi ba samjo'e gi'a punji lo ci'astu lo zasti samjo'e
-4222	ko punji lo ci'astu lo selci poi kuspe so'o pinta linji ja kamju ku'o tezu'e lo nu fendi ri
+4222	ko punji lo ci'astu lo selci poi kuspe so'o pinta linji ja kamju ku'o tezu'e lo nu fendi lo selci
 4223	ko pamoi punji lo ci'astu pa selci pe lo cartu
 4224	ko cuxna lo lerpoi pe su'o re selci be pa cartu be'o tezu'e lo nu jongau lo selci
 4225	ko cuxna lo nilbra be lo cartu be'o poi zmadu li no gi'e na dukse fi lo jimte be lo pinta linji .e lo kamju .e lo selci .i .ei no lerpoi cu se cuxna
@@ -48,7 +48,7 @@
 4248	lo sruri be lo papri sinxa pu cenba ca lo nu lo gafygau canko cu kalri .i lo cnino nu gafygau cu se ralte
 4249	pu ningau lo papri sinxa .i lo lerpoi .e lo valsi sepli cu se ralte
 4250	lo krasi .a lo ci'astu pu cenba ca lo nu cmegau fi lo samjo'e stuzi .i no da pu se setca
-4251	pu setca lo samjo'e stuzi po'u la'o gy. {0} .gy. lo zaslerpoi .i lo samjo'e ca ka'e pilno ri
+4251	pu setca lo samjo'e stuzi po'u la'o gy. {0} .gy. lo zaslerpoi .i lo samjo'e ca ka'e pilno lo vi stuzi
 4252	pu vimcu lo sitna be lo cnita notci
 4253	pu krefu nacygau lo cnita notci ne'i {0} selci'a
 4254	vimcu lo cnita notci
@@ -84,7 +84,7 @@
 4284	ko lacpu lo vi karda tezu'e lo nu muvgau ri .i ko muvgau lo karda lo bartu be lo gunka stuzi tezu'e lo nu lo karda cu fulta
 4285	fulta ne'i lo sepli canko
 4286	mipri lo tanbo
-4287	mipri lo tanbo to krefu kargau fi'o pilno lo jvinu toi
+4287	mipri lo tanbo to krefu kargau sepi'o lo jvinu toi
 4288	DOM
 4289	lo tcini dasri cmima po'u la'o gy. {0} .gy. cu na'e drani gi'a se krefu
 4290	vi gunka
@@ -137,7 +137,7 @@
 4337	gafcku nuncne: {0} se tolgau · {1} se refygau · {2:0.0} MiB se ralte · {3} purci fukpi pu se vimcu
 4338	zaslerpoi secau lo gerna srera
 4339	cmene be lo stuzi morna
-4340	lo stuzi morna cu ralte lo tanbo .e lo nilbra .e lo krasi jvinu .i ri se rejgau vi lo se zmanei be do gi'e ka'e se pilno ne'i ro selgu'a
+4340	lo stuzi morna cu ralte lo tanbo .e lo nilbra .e lo krasi jvinu .i lo stuzi morna cu se rejgau vi lo se zmanei be do gi'e ka'e se pilno ne'i ro selgu'a
 4341	lo se rejgau stuzi morna cu se cmene di'u .i lo nu rejgau cu basygau fi lo se rejgau stuzi morna
 4342	di'u cmene lo jinzi stuzi morna .i ko cuxna lo drata cmene
 4343	lo drata se rejgau stuzi morna cu se cmene di'u
@@ -151,7 +151,7 @@
 4351	cnino girzu
 4352	cnino karda
 4353	no zaslerpoi cu denpa .i lo se pilno nuncne pe lo selgu'a za'o ka'e nitcu lo nu rejgau
-4354	no stuzi morna ba'o se rejgau .i ko pilno zoi gy. rejgau lo cabna stuzi morna .gy. tezu'e lo nu jmina
+4354	no stuzi morna pu se rejgau .i ko pilno zoi gy. rejgau lo cabna stuzi morna .gy. tezu'e lo nu jmina
 4355	do za'o ponse no gunka stuzi .i ko pilno zoi gy. stika lo gunka stuzi .e lo dasri .gy. tezu'e lo nu zbasu
 4356	no gerna srera pu te facki .i lo vi zaslerpoi za'o nitcu lo nu pilno .i .ei lo cabna javni selcmi cu curmi lo vi zaslerpoi
 4357	kargau lo se cuxna zaslerpoi
@@ -179,7 +179,7 @@
 4379	cmene be lo karda .a lo girzu
 4380	cmene be lo gunka stuzi
 4381	lo drata se rejgau gunka stuzi cu se cmene di'u
-4382	cfari fi'o pilno
+4382	pamoi karda
 4383	lo do karda .e lo girzu .e lo te minde
 4384	lo do karda
 4385	jinzi karda
@@ -189,7 +189,7 @@
 4389	se mipri
 4390	cfagau lo kunti
 4391	krasi xruti lo karda
-4392	zoi gy. krasi xruti lo karda .gy. cu krefu jarco lo karda pe lo jinzi gunka stuzi .i zoi gy. cfagau lo kunti .gy. cu vimcu ro karda .i lo re da ji'a vimcu lo do karda .i lo tolgau cu xruti ri
+4392	zoi gy. krasi xruti lo karda .gy. cu krefu jarco lo karda pe lo jinzi gunka stuzi .i zoi gy. cfagau lo kunti .gy. cu vimcu ro karda .i lo re da ji'a vimcu lo do karda .i lo nu tolgau cu xruti lo karda
 4393	dasri purja'o be lo se cuxna karda
 4394	pu xruti lo se farvi be de'i la'o gy. {0:g} .gy. · na'e se rejgau · lo nu rejgau cu ciska lo selgu'a ca lo nu do cuxna
 4395	pu renro lo xruti fukpi
@@ -277,7 +277,7 @@
 4477	pilno lo drani zaslerpoi gi'e gasnu lo drani cipra gi'e barbei lo sepli fukpi be lo se pajni cukta pe la'o gy. EPUB .gy. .i la'e di'u na rejgau lo selgu'a
 4478	ca barbei…
 4479	lo romoi nu troci pu fliba .i {0} .i ko krefu troci ca lo nu do bredi
-4480	lo selgu'a cu se srana {0} denpa zaslerpoi .i {1} da se srana lo gerna srera .i ko kargau lo denpa zaslerpoi liste tezu'e lo nu catlu ri .i lo nu pilno cu birti lo krasi nuncne .i lo nu rejgau cu ciska lo selgu'a
+4480	lo selgu'a cu se srana {0} denpa zaslerpoi .i {1} da se srana lo gerna srera .i ko kargau lo denpa zaslerpoi liste tezu'e lo nu catlu lo zaslerpoi .i lo nu pilno cu birti lo krasi nuncne .i lo nu rejgau cu ciska lo selgu'a
 4481	{0} lo selgu'a
 4482	rejgau lo ka'e se bevri selgu'a gi'e pilno lo drani zaslerpoi .i lo nu barbei cu sepli
 4483	lo selgu'a cu claxu lo denpa nuncne

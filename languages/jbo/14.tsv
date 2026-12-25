@@ -82,7 +82,7 @@
 3982	lo gunka stuzi cu vasru za'u pa cmene po'u la'o gy. {0} .gy.
 3983	lo cmima be lo gunka stuzi be'o po'u la'o gy. {0} .gy. cu na'e drani
 3984	lo gunka stuzi cu jarco no karda pe lo dasri
-3985	lo gunka stuzi cu cfari fi'o pilno lo karda po'u la'o gy. {0} .gy. noi na se jarco
+3985	lo pamoi karda be lo gunka stuzi cu du la'o gy. {0} .gy. noi na se jarco
 3986	lo stuzi morna pe lo gunka stuzi na mapti lo gunka klesi
 3987	lo gunka stuzi .a lo karda pe lo dasri .a lo girzu cu nitcu lo cmene poi vasru su'e {0} lerfu
 3988	pilno lo zaslerpoi
@@ -213,7 +213,7 @@
 4113	pamoi pinta linji: {0}
 4114	pilno lo pamoi pinta linji lo ka cmene lo kamju
 4115	{0} pinta linji × {1} kamju
-4116	lo se cuxna lerpoi ba samjo'e lo se cuxna stuzi fi'o pilno lo nenri sitna .i lo lerpoi na cenba
+4116	lo se cuxna lerpoi ba samjo'e lo se cuxna stuzi sepi'o lo nenri sitna .i lo lerpoi na cenba
 4117	se samjo'e
 4118	{0} — {1}
 4119	vimcu lo kamju pe lo cartu
@@ -223,7 +223,7 @@
 4123	tcita be lo xruti samjo'e
 4124	lo lerpoi pe lo cnita notci
 4125	ko kansa zbasu ja gafygau lo sitna be lo notci be'o .e lo lerpoi .e lo xruti samjo'e .i lo drani denpa zaslerpoi cu pamoi se pilno gi'e sepli se tolgau .i lo zasti linji nenri se tamgau .e lo steci cmene cu se ralte
-4126	lo namcu cu jersi lo tcidu porsi .i lo notci poi so'iroi se sitna cu ralte pa namcu .i lo xruti samjo'e pe ri cu jarco la'e di'u .i ko vimcu lo barna be lo pinta linji tezu'e lo nu ralte lo tcita .i lo sinxa poi claxu lo namcu lerfu noroi se galfi
+4126	lo namcu cu jersi lo tcidu porsi .i lo notci poi so'iroi se sitna cu ralte pa namcu .i lo xruti samjo'e pe lo notci cu jarco lo namcu .i ko vimcu lo barna be lo pinta linji tezu'e lo nu ralte lo tcita .i lo sinxa poi claxu lo namcu lerfu noroi se galfi
 4127	{0}: {1} → {2} ({3} xruti samjo'e)
 4128	{0} se nacygau sitna ja'i lo tcidu porsi .i {1} tcita ba cenba
 4129	tcita be lo sitna
@@ -235,7 +235,7 @@
 4135	lo nu nerbei lo pixra gi'a jmina ri lo liste cu ningau lo datnyvei liste pe la'o gy. EPUB .gy. gi'e pilno lo drani denpa zaslerpoi gi'e sepli se tolgau .i lo na'e drani zaslerpoi cu fanta lo nu nerbei gi'e na cenba
 4136	lo ni ganra kei pe la'o gy. px .gy. to kunti tezu'e lo zmiku toi
 4137	nerbei lo pixra datnyvei
-4138	lo ckuvlaste ne'i la'o gy. {0} .gy. ba'o vasru lo vi valsi .e {1} stuzi .i lo vi stuzi ba se lidne ri
+4138	lo ckuvlaste ne'i la'o gy. {0} .gy. ca vasru lo vi valsi .e {1} stuzi .i lo vi stuzi ba se lidne lo zasti stuzi
 4139	pu'o jmina lo cnino cmima be lo vi valsi lo ckuvlaste ne'i la'o gy. {0} .gy.
 4140	ckuvlaste valsi
 4141	setca
@@ -293,7 +293,7 @@
 4193	ca tcidu lo ckuvlaste…
 4194	lo ckuvlaste ne'i la'o gy. {1} .gy. cu cabna gi'e vasru {0} cmima
 4195	ckuvlaste cmima
-4196	lo cukta cu claxu lo se sinxa ckuvlaste valsi .i ko pamoi snigau lo valsi fi'o pilno lo te minde po'u zoi gy. snigau lo ckuvlaste cmima .gy.
+4196	lo cukta cu claxu lo se sinxa ckuvlaste valsi .i ko pamoi snigau lo valsi sepi'o lo te minde po'u zoi gy. snigau lo ckuvlaste cmima .gy.
 4197	xu vimcu lo sitna po'u la'o gy. {0} .gy. .i ri romoi sitna lo notci .i se ki'u bo lo notci lerpoi ne'i la'o gy. {1} .gy. ji'a ba se vimcu .i lo lerpoi cu du zoi gy. {2} .gy. .i lo tolgau cu xruti lo re da
 4198	xu vimcu lo sitna po'u la'o gy. {0} .gy. ge'u .e lo xruti samjo'e pe ri .i lo notci lerpoi cu stali ki'u lo nu {1} drata sitna cu zasti
 4199	setca lo ckuvlaste

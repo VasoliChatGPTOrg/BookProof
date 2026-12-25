@@ -7,7 +7,7 @@
 3007	lo pajni tcini be lo selgu'a cu na'e zvati ja na'e drani to la'o gy. Options .gy. .a la'o gy. Profile .gy. .a la'o gy. Mapping .gy. .a la'o gy. Reviewed .gy. toi .i lo selgu'a na pu se kargau gi'e na pu se galfi
 3008	lo drani cipra javni selcmi pe lo selgu'a na drani .i {0} .i lo selgu'a na pu se kargau gi'e na pu se galfi
 3009	lo farvi namcu be lo selgu'a cu na'e zvati ja na'e drani .i la'o gy. BookProof .gy. ka'e pilno lo pamoi .e lo remoi farvi
-3010	na ka'e pilno lo {0} moi farvi be lo selgu'a .i lo vi samselpla ka'e pilno lo pamoi .e lo remoi farvi .i ko kargau ri sepi'o lo mapti farvi be la'o gy. BookProof .gy. .i lo datnyvei .e lo cabna gunka stuzi na se galfi
+3010	na ka'e pilno lo {0} moi farvi be lo selgu'a .i lo vi samselpla ka'e pilno lo pamoi .e lo remoi farvi .i ko kargau lo selgu'a sepi'o lo mapti farvi be la'o gy. BookProof .gy. .i lo datnyvei .e lo cabna gunka stuzi na se galfi
 3011	lo krasi pu cenba ba lo nu purja'o .i ko pamoi krefu purja'o .i ba bo ko pilno lo nuncne
 3012	lo kracku cu se tcidu po'o
 3013	.ei lo selgu'a datnyvei liste cu me lo dacti pe la'o gy. JSON .gy.
@@ -152,8 +152,8 @@
 3152	na cipra fi lo se cuxna
 3153	lo ca'o cipra cu denpa .i ki'u bo lo zaslerpoi na drani
 3154	ca'o denpa lo nu lo gafcku lerpoi cu drani
-3155	lo vi se facki ba'o se zanru ja se toljundi
-3156	lo kracku .e la'o gy. PDF .gy. cu se tcidu po'o .i ko klama lo se facki ne'i lo gafcku tezu'e lo nu cikre ja toljundi ri
+3155	lo vi se facki ca se zanru ja se toljundi
+3156	lo kracku .e la'o gy. PDF .gy. cu se tcidu po'o .i ko klama lo se facki ne'i lo gafcku tezu'e lo nu cikre ja toljundi lo se facki
 3157	toljundi ro da
 3158	toljundi lo pamei
 3159	ko pamoi cuxna lo bangu se facki
@@ -173,7 +173,7 @@
 3173	cmima lo pluta selci'a
 3174	se claxu
 3175	ro nuncne cu se pilno
-3176	{0} zaslerpoi pu se galfi .i lo nu barbei ba pilno ri
+3176	{0} zaslerpoi pu se galfi .i lo nu barbei ba pilno lo zaslerpoi
 3177	lo jalge cu skicu lo se pilno gafcku .i na skicu lo {0} se galfi zaslerpoi
 3178	{0} srera cu fanta lo nu barbei
 3179	cabna .i no srera .e no kajde
@@ -227,7 +227,7 @@
 3227	pu kargau lo xinmo pe zoi gy. {0} .gy.
 3228	penbi
 3229	pinsi
-3230	pu vimcu lo xinmo pe zoi gy. {0} .gy. .i lo nu tolgau cu xruti ri
+3230	pu vimcu lo xinmo pe zoi gy. {0} .gy. .i lo nu tolgau cu xruti lo xinmo
 3231	lo lerpoi poi cnita lo xinmo
 3232	penbi se stika
 3233	linji ganra
@@ -261,8 +261,8 @@
 3261	lo stuzi sinxa pu te cmegau la'o gy. {0} .gy.
 3262	lo lerpoi be lo stuzi sinxa po'u la'o gy. {0} .gy. ba'o zvati la'o gy. {1} .gy.
 3263	{0}%
-3264	li {0} ce'i lo cukta ba'o se tcidu · {1}
-3265	na djuno fi lo ni ba'o tcidu .i ko kargau lo selci'a pe lo tcidu porsi
+3264	li {0} ce'i lo cukta pu se tcidu · {1}
+3265	na djuno fi lo ni pu tcidu .i ko kargau lo selci'a pe lo tcidu porsi
 3266	jmina lo stuzi sinxa
 3267	tcidu notci
 3268	gafygau lo notci

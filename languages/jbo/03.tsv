@@ -26,7 +26,7 @@
 626	remei korbi sirgau
 627	dunli ganra
 628	fadni bangu cipra
-629	linji cartu be lo vi cukta datnyvei .i na sarcu .i ko danre ri .a lo farna batke tezu'e lo nu klama lo krasi linji secau lo nu galfi lo lerpoi
+629	linji cartu be lo vi cukta datnyvei .i na sarcu .i ko danre lo cartu .a lo farna batke tezu'e lo nu klama lo krasi linji secau lo nu galfi lo lerpoi
 630	pelji ni galtu
 631	pelji ni ganra
 632	lerfu tadji
@@ -43,7 +43,7 @@
 643	tcidu se stika
 644	tcidu nilbra (%)
 645	stika lo pelji lo ni lo tanbo cu ganra
-646	lo nu stika cu ralte lo lerpoi vi lo nenri be lo tanbo .i lo stodi ni lo pelji cu ganra kei cu curmi lo nu pinta muvdu .i lo mifra .e la'o gy. PDF .gy. cu ralte lo stuzi morna be ri
+646	lo nu stika cu ralte lo lerpoi vi lo nenri be lo tanbo .i lo stodi ni lo pelji cu ganra kei cu curmi lo nu pinta muvdu .i lo mifra .e la'o gy. PDF .gy. cu ralte lo steci stuzi morna
 647	krasi xruti lo pelji .e lo jvinu nilbra
 648	tcidu tarmi
 649	na'e se jipno
@@ -55,7 +55,7 @@
 655	fendi stuzi morna · cabna cukta krasi
 656	gapru korcanlu
 657	lerpoi traji ni ganra (px)
-658	ko pilno lo mintu lertai .e lo mintu jvinu nilbra .e lo mintu kamju ni ganra lo re se platu tanbo .i lo mokca korcanlu cu sinxa lo se vasru poi na se remei .i lo canlu cu sirgau lo se lidne se birti mapti .i lo cukta tarmi .e la'o gy. PDF .gy. cu ralte lo se stika be ri
+658	ko pilno lo mintu lertai .e lo mintu jvinu nilbra .e lo mintu kamju ni ganra lo re se platu tanbo .i lo mokca korcanlu cu sinxa lo se vasru poi na se remei .i lo canlu cu sirgau lo se lidne se birti mapti .i lo cukta tarmi .e la'o gy. PDF .gy. cu ralte lo steci se stika
 659	lertai nilbra (pt)
 660	dunli lerfu tadji se stika
 661	merli
@@ -85,7 +85,7 @@
 685	purja'o la'o gy. {0} .gy.
 686	pu facki fi lo stuzi be lo se cuxna nuncne · cabna tanbo po'o
 687	pu facki fi lo stuzi be lo se cuxna nuncne · jorne girzu
-688	lo zaslerpoi be lo gafcku cu se ralte · ko pilno ja renro ri pu lo nu sisku lo stuzi be lo se pilno nuncne
+688	lo zaslerpoi be lo gafcku cu se ralte · ko pilno ja renro lo zaslerpoi pu lo nu sisku lo stuzi be lo se pilno nuncne
 689	{0} · no se viska lerpoi stuzi
 690	PDF · no te facki papri stuzi be lo vi nuncne
 691	{0} · lo se cuxna cu ranji lo bancu be lo vi krasi kuspe
@@ -123,7 +123,7 @@
 723	ko denpa lo nu mulno fa lo cabna selci'a ja datnyvei nu gasnu
 724	ka'e se gafygau .i no zaslerpoi cu na'e se pilno
 725	lo se platu cu jarco lo romoi drani selci'a pe la'o gy. XHTML .gy. · na'e drani mifra .i {0}
-726	lo na'e drani zaslerpoi cu se ralte .i lo se platu na ka'e basti ri .i ko cikre lo mifra gi'a renro lo zaslerpoi
+726	lo na'e drani zaslerpoi cu se ralte .i lo se platu na ka'e basti lo zaslerpoi .i ko cikre lo mifra gi'a renro lo zaslerpoi
 727	ca'o ningau lo se platu…
 728	 · sidju HTML · bartu lo tcidu porsi
 729	 · ckupau korbi
@@ -182,7 +182,7 @@
 782	krasi xruti lo pelji .e lo jvinu nilbra be lo selci'a
 783	ko pamoi cuxna lo cukta krasi
 784	ko pamoi cuxna lo lerpoi cukta datnyvei
-785	ko cuxna lo krasi pe la'o gy. EPUB .gy. tezu'e lo nu galfi lo gafygau tanbo ja selci'a jvinu be ri .i la'o gy. PDF .gy. cu se srana lo steci papri tutci
+785	ko cuxna lo krasi pe la'o gy. EPUB .gy. tezu'e lo nu galfi lo gafygau tanbo ja selci'a jvinu be lo krasi .i la'o gy. PDF .gy. cu se srana lo steci papri tutci
 786	ko pamoi cuxna lo cukta selci'a pe la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
 787	ko pamoi cuxna lo cukta krasi pe la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
 788	ko cuxna lo kalri cukta selci'a tezu'e lo nu ga'orgau
@@ -199,13 +199,13 @@
 799	──── {0} · ckupau korbi ────
 800	la'o gy. {0} .gy. ca se jarco lo sepli canko
 801	la'o gy. {0} .gy. pu se xruti fi lo selci'a tanbo
-802	la'o gy. {0} .gy. ca se jarco lo sepli canko .i lo nu krefu jongau cu xruti ri lo vi stuzi
+802	la'o gy. {0} .gy. ca se jarco lo sepli canko .i lo nu krefu jongau cu xruti lo se jarco lo vi stuzi
 803	no selci'a cu nenri lo sepli canko
 804	krefu jongau
 805	ko lacpu muvgau fi lo selci'a karda tezu'e lo nu xruti lo selci'a lo tanbo
 806	ko cuxna lo kalri cukta selci'a tezu'e lo nu sepygau
 807	{0} · {1}{2} · lo stuzi pu se cuxna
-808	lo vi tcitypau cu claxu lo se viska bliku vi lo se platu .i ko pilno lo mifra tezu'e lo nu catlu lo krasi be ri
+808	lo vi tcitypau cu claxu lo se viska bliku vi lo se platu .i ko pilno lo mifra tezu'e lo nu catlu lo krasi be lo tcitypau
 809	stika lo nu lo mifra .e lo se platu cu kansa muvdu
 810	lo mifra .e lo se platu be lo vi krasi cu kansa muvdu
 811	lo mifra .e lo se platu be lo vi krasi cu sepli muvdu
@@ -214,7 +214,7 @@
 814	se platu
 815	no selci'a cu se cuxna
 816	fendi
-817	ko cuxna lo lerpoi lo mifra .a lo se platu tezu'e lo nu fukygau fi ri .a lo nu fukyvi'u ri
+817	ko cuxna lo lerpoi lo mifra .a lo se platu tezu'e lo nu fukygau fi lo lerpoi .a lo nu fukyvi'u ri
 818	ko kargau lo jufpoi tezu'e lo nu gafygau kei gi'a pilno lo mifra tezu'e lo nu fukyvi'u lo lerpoi
 819	pu fukyvi'u lo se cuxna lerpoi .i ri nenri lo fukpi vasru
 820	pu fukygau fi lo se cuxna lerpoi .i lo fukpi cu nenri lo fukpi vasru
@@ -269,30 +269,30 @@
 869	ko ciska lo tcita be lo cmima
 870	ko cuxna lo selci'a .a lo samjo'e stuzi poi lo cmima cu samjo'e ke'a
 871	ko ralte lo cmene fanmo po'u la'o gy. {0} .gy. tezu'e lo nu lo datnyvei cu ralte lo klesi
-872	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be ri
-873	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be ri
+872	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be lo gafcku
+873	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be lo gafcku
 874	lo nu jmina lo papri liste cu nitcu lo pluta selci'a .e lo cukta poi claxu lo papri datni
 875	na ka'e pilno lo papri po'u la'o gy. {0} .gy. .i {1}
 876	lo papri po'u la'o gy. {0} .gy. cu nenri lo liste za'u re'u
 877	zoi gy. #{0} .gy. vi la'o gy. {1} .gy. na papri sinxa
 878	la'o gy. {0} .gy. cu se samjo'e za'u pa papri
-879	lo pagbu sepli cu jbini lo gapru senta bliku be lo xadni gi'a krasi ja fanmo pa bliku .i lo se vasru cu lamji lo re mlana be ri
+879	lo pagbu sepli cu jbini lo gapru senta bliku be lo xadni gi'a krasi ja fanmo pa bliku .i lo se vasru cu lamji lo re mlana be lo sepli
 880	ko punji lo ci'astu lo jufpoi .a lo pagbu cmene .a lo drata bliku gi'a cuxna so'o bliku tezu'e lo nu muvgau ri lo drata selci'a
 881	{0} moi cmima to {1} toi .i {2}
 882	lo cmima cu cnita lo lidne cmima za'u pa senta
 883	la'o gy. {1} .gy. cu vasru no tcitypau poi se cmene la'o gy. {0} .gy.
 884	la'o gy. {0} .gy. .i zoi gy. {1} .gy. cu claxu lo steci cmene poi ka'e se samjo'e
 885	la'o gy. {0} .gy. na cukta selci'a
-886	la'o gy. {0} .gy. na nenri lo tcidu porsi .i seki'ubo lo tcidu na ka'e klama ri tai lo tcidu porsi
+886	la'o gy. {0} .gy. na nenri lo tcidu porsi .i seki'ubo lo tcidu na ka'e klama lo datnyvei tai lo tcidu porsi
 887	la'o gy. {0} .gy. na ka'e ranji muvdu vi lo tcidu porsi
 888	la'o gy. {0} .gy. cu se kansa lo sance poi tcidu bacru lo se vasru .i seki'ubo lo se vasru na ka'e muvdu lo selci'a poi claxu lo sance
 889	la'o gy. {0} .gy. cu claxu lo xadni poi ka'e vasru da
 890	la'o gy. {0} .gy. na nenri lo tcidu porsi
 891	la'o gy. {0} .gy. cu pamoi cmima lo tcidu porsi
 892	la'o gy. {0} .gy. cu romoi cmima lo tcidu porsi
-893	la'o gy. {0} .gy. na pilno la'o gy. {1} .gy. noi lo se vasru be la'o gy. {2} .gy. cu nitcu ke'a tezu'e lo nu lo jvinu .e lo nu gasnu cu mintu .i ko pamoi jmina ri lo go'i selci'a
+893	la'o gy. {0} .gy. na pilno la'o gy. {1} .gy. noi lo se vasru be la'o gy. {2} .gy. cu nitcu ke'a tezu'e lo nu lo jvinu .e lo nu gasnu cu mintu .i ko pamoi jmina lo se nitcu lo go'i selci'a
 894	.ei la'o gy. {0} .gy. cu ralte su'o bliku .i ko jongau lo selci'a tezu'e lo nu muvgau ro bliku
-895	lo lidne valsi po'u la'o gy. {0} .gy. cu se smuni lo drata vi la'o gy. {1} .gy. .i seki'ubo lo vi se vasru na ka'e muvdu ri
+895	lo lidne valsi po'u la'o gy. {0} .gy. cu se smuni lo drata vi la'o gy. {1} .gy. .i seki'ubo lo vi se vasru na ka'e muvdu lo selci'a
 896	la'o gy. {0} .gy. cu pagbu lo vasru pe la'o gy. EPUB .gy. gi'e na ka'e se cmegau gi'e na ka'e se vimcu
 897	{1} da za'o sitna la'o gy. {0} .gy. .i mu'a la'o gy. {2} .gy. cu sitna .i ko pamoi galfi ja vimcu lo sitna
 898	lo datnyvei be lo cukta pu cenba pu lo nu gasnu .i ko krefu troci

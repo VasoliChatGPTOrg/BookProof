@@ -121,14 +121,14 @@
 1321	zengau lo ni {0}
 1322	pu vimcu lo sirji nenri se tamgau lo cabna zaslerpoi
 1323	pu fukygau fi lo nenri se tamgau .i ko cuxna lo te pilno lerpoi .ibabo ko pilno lo fukpi be lo nenri se tamgau
-1324	pu ningau lo nenri se tamgau lo kampu zaslerpoi .i ka'e tolgau ri .i ko pilno tezu'e lo nu ningau lo cukta
+1324	pu ningau lo nenri se tamgau lo kampu zaslerpoi .i ka'e tolgau la'e di'u .i ko pilno tezu'e lo nu ningau lo cukta
 1325	 · tcitypau · {0}
 1326	ko ciska lo lerfu namcu pe la'o gy. Unicode .gy. zi'e poi ka'e nenri la'o gy. XHTML .gy.
 1327	[na'e se viska]
 1328	jongau lo linji poi la'a se sepli lo pirtcidu
 1329	ralte lo ca zasti tcita
 1330	zunle cfacanlu
-1331	pu galfi lo linji ni sepli be lo se cuxna jufpoi · lo nu tolgau cu xruti ri
+1331	pu galfi lo linji ni sepli be lo se cuxna jufpoi · lo nu tolgau cu xruti lo ni sepli
 1332	remei
 1333	pamei
 1334	cnita ja gapru sitna sinxa
@@ -137,8 +137,8 @@
 1337	{0} — mixre · {1}
 1338	gafygau la'o gy. {0} .gy. …
 1339	gafygau lo tarmi
-1340	pu vimcu lo na'e se pilno se cmene tarmi .i ka'e tolgau ri
-1341	pu ningau la'o gy. {0} .gy. fi'o krasi lo se cuxna .i lo sepli jibni se tamgau cu se ralte .i ka'e tolgau ri
+1340	pu vimcu lo na'e se pilno se cmene tarmi .i ka'e tolgau la'e di'u
+1341	pu ningau la'o gy. {0} .gy. fi'o krasi lo se cuxna .i lo sepli jibni se tamgau cu se ralte .i ka'e tolgau lo nu ningau
 1342	 · no se cmene klesi
 1343	no jufpoi cu se cuxna
 1344	lo cukta cu vasru no na'e se pilno tarmi poi lo pilno cu zbasu ke'a
@@ -151,7 +151,7 @@
 1351	lo satci basti poi na sarcu .i pa da nenri ro linji .i zoi gy. old => new .gy. .i lo javni cu se pilno po'i lo liste gi'e satci mapti lo lerfu nilbra .i lo nu fadgau lo lerfu barna cu noroi smadi lo se claxu barna
 1352	satci basti be lo se pirtcidu
 1353	balvi
-1354	pu pilno lo nu xagzengau lo tarmi kei {0} datnyvei .i ka'e tolgau ri
+1354	pu pilno lo nu xagzengau lo tarmi kei {0} datnyvei .i ka'e tolgau la'e di'u
 1355	purci
 1356	kurji nu cikre
 1357	jongau lo se zbasu se tamgau
@@ -166,16 +166,16 @@
 1366	cmene be lo se zanru tarmi
 1367	{0} selkai pu se vimcu · {1} la'o gy. span .gy. pu se vimcu · {2} la'o gy. span .gy. pu se jongau · {3} na'e se pilno javni pu se vimcu · {4} morna pu se jongau · {5} da na se pilno
 1368	lo se cuxna jufpoi ca krasi lo cnino papri va'o lo nu tcidu lo papri .i lo nu tolgau cu vimcu lo papri sepli
-1369	pu sirgau lo se cuxna jufpoi sepi'o lo klesi pe la'o gy. CSS .gy. zi'e poi ka'e krefu se pilno · lo nu tolgau cu xruti ri
+1369	pu sirgau lo se cuxna jufpoi sepi'o lo klesi pe la'o gy. CSS .gy. zi'e poi ka'e krefu se pilno · lo nu tolgau cu xruti lo jufpoi
 1370	na ka'e pilno lo nuncne be lo jufpoi .i {0}
 1371	pu pilno lo jufpoi tarmi · CSS poi ka'e krefu se pilno · ka'e tolgau
 1372	jufpoi tarmi
 1373	jufpoi tcita
-1374	pu galfi lo tcita be lo se cuxna jufpoi · lo nu tolgau cu xruti ri
+1374	pu galfi lo tcita be lo se cuxna jufpoi · lo nu tolgau cu xruti lo tcita
 1375	ca'o bredi gasnu lo nu purja'o lo nu cikre…
 1376	purja'o lo nu cikre
 1377	se cerda fi la'o gy. {0} .gy. · {1}
-1378	se cuxna vi lo vi tcitypau to tcita selkai la'o gy. style .gy. toi · {0} .i ri basti lo tarmi be lo tcitypau
+1378	se cuxna vi lo vi tcitypau to tcita selkai la'o gy. style .gy. toi · {0} .i lo vi se cuxna cu basti lo tarmi be lo tcitypau
 1379	se cuxna la'o gy. {0} .gy. noi nenri la'o gy. {1} .gy. vi lo {2} moi linji · {3}
 1380	{0} … {1}   {2}
 1381	pu setca lo sitna sinxa
@@ -224,7 +224,7 @@
 1424	[mipri vlajo'e]
 1425	balvi canlu
 1426	purci canlu
-1427	pu zbasu lo tarmi po'u la'o gy. {0} .gy. noi la'o gy. {1} .gy. cu cu'avla ke'a .i ko pilno ri sepi'o lo jarco liste
+1427	pu zbasu lo tarmi po'u la'o gy. {0} .gy. noi la'o gy. {1} .gy. cu cu'avla ke'a .i ko pilno lo tarmi sepi'o lo jarco liste
 1428	lo vi tarmi cu skicu {0} selkai .i {1} da se cerda fi lo cukta
 1429	lo cnino tarmi po'u la'o gy. {0} .gy. cu se krasi la'o gy. {1} .gy. .i ko snigau lo jibni selkai poi lo tarmi ba skicu ke'a .i lo se cuxna jufpoi .e lo drata tarmi na cenba
 1430	{0} klesi
@@ -241,7 +241,7 @@
 1441	lo cukta cu claxu lo klesi
 1442	sisku lo se pilno…
 1443	klama lo pamoi se pilno
-1444	ro klesi pe lo cukta .i lo krasi be ri .e lo javni poi sitna ri .e lo ni ri se pilno .e lo jalge be ri bei vi lo pamoi se pilno cu se jarco
+1444	ro klesi pe lo cukta .i lo krasi be lo klesi .e lo javni poi sitna ri .e lo ni ri se pilno .e lo jalge be ri bei vi lo pamoi se pilno cu se jarco
 1445	gafygau lo ve skicu…
 1446	no tarmi liste be lo cukta cu skicu lo vi klesi
 1447	lo tarmi liste cu claxu lo tarmi be lo vi klesi .i seki'ubo ri se gafygau vi lo krasi datnyvei be ri
@@ -259,8 +259,8 @@
 1459	lo se barna ve skicu cu se ciska fi lo tarmi ckusro noi se farvi namcu gi'e ka'e se nerbei lo drata cukta ku'o fi'o kansa lo cu'avla .e lo merli .e lo vamji pe la'o gy. CSS .gy. .i lo cukta na cenba
 1460	pu barbei {0} tarmi ve skicu la'o gy. {1} .gy.
 1461	jongau
-1462	lo tarmi poi skicu lo mintu tcita .e lo mintu selkai cu se barna ca lo krasi .i lo pagbu cmene .e lo se sitna .e lo drata pagbu cu stali lo ka sepli pu lo nu do snigau ri
-1463	lo tarmi poi ba se jongau fi ri
+1462	lo tarmi poi skicu lo mintu tcita .e lo mintu selkai cu se barna ca lo krasi .i lo pagbu cmene .e lo se sitna .e lo drata pagbu cu stali lo ka sepli pu lo nu do snigau lo pagbu
+1463	lo tarmi poi ba se jongau fi lo vi tarmi
 1464	{0} sitna ba muvdu lo se stali tarmi .i {1} ve skicu ba cliva lo tarmi liste
 1465	stali tarmi
 1466	cmene
@@ -272,8 +272,8 @@
 1472	na'e se skicu
 1473	{0} ¶
 1474	purja'o lo tarmi
-1475	lo tarmi ca se cmene la'o gy. {0} .gy. .i lo cu'avla be ri no'u la'o gy. {1} .gy. na cenba
-1476	pu basygau la'o gy. {2} .gy. {0} sitna be la'o gy. {1} .gy. .i lo nu tolgau cu xruti ri
+1475	lo tarmi ca se cmene la'o gy. {0} .gy. .i lo cu'avla be lo tarmi no'u la'o gy. {1} .gy. na cenba
+1476	pu basygau la'o gy. {2} .gy. {0} sitna be la'o gy. {1} .gy. .i lo nu tolgau cu xruti lo sitna
 1477	basygau
 1478	cabna selci'a ({0})
 1479	lo klesi be lo se cuxna tarmi po'o cu cenba vi ro mapti tcitypau .i lo drata klesi .e lo nenri tarmi .e lo jibni nuncne cu stali .i lo nu basygau cu me pa nu gasnu gi'e ka'e se tolgau
@@ -283,17 +283,17 @@
 1483	{0} sitna ba se basygau .i {1} da se ralte
 1484	basti tarmi
 1485	{0} (lo cabna tarmi cu pilno {1})
-1486	ko ningau lo kampu tarmi po'u la'o gy. {0} .gy. to {1} toi fi'o krasi {2} se cuxna jufpoi .i {3} tcitypau vi lo mulno cukta cu pilno ri .i lo se barna jibni selkai po'o ba se setca fi lo tarmi .i lo mixre setca stuzi cu nitcu lo satci vamji .i lo sepli jibni nuncne cu stali .i lo nu rivbi na galfi lo cukta
+1486	ko ningau lo kampu tarmi po'u la'o gy. {0} .gy. to {1} toi fi'o krasi {2} se cuxna jufpoi .i {3} tcitypau vi lo mulno cukta cu pilno lo tarmi .i lo se barna jibni selkai po'o ba se setca fi lo tarmi .i lo mixre setca stuzi cu nitcu lo satci vamji .i lo sepli jibni nuncne cu stali .i lo nu rivbi na galfi lo cukta
 1487	lo cukta pu cenba ca lo nu lo tarmi nu pilno cu kalri .i ko krefu kargau lo tarmi nu pilno
 1488	{1} jufpoi cu pilno la'o gy. {0} .gy.
-1489	kancu ro tcitypau be lo se pilno cukta be'o poi ckaji lo klesi be lo tarmi .i lo nenri se pilno .e lo tcitypau be lo so'o klesi ji'a se kancu .i lo jufpoi poi claxu lo tarmi klesi cu pilno lo fadni tarmi be lo tcita be ri
+1489	kancu ro tcitypau be lo se pilno cukta be'o poi ckaji lo klesi be lo tarmi .i lo nenri se pilno .e lo tcitypau be lo so'o klesi ji'a se kancu .i lo jufpoi poi claxu lo tarmi klesi cu pilno lo fadni tarmi be lo tcita be lo jufpoi
 1490	lo vi tarmi na se pilno lo cukta
 1491	{0} — {1} se pilno
 1492	pu kargau la'o gy. {0} .gy. vi lo {1} moi jufpoi noi pilno lo tarmi
 1493	{0} · {1} moi jufpoi · <{2}> {3}
-1494	{0} tcitypau vi lo vi cukta cu pilno lo vi tarmi .i lo nu rejgau cu galfi ro ri
-1495	pu nerbei {0} tarmi ve skicu zo'e la'o gy. {1} .gy. .i lo nu tolgau cu vimcu ri
-1496	pu jongau {0} tarmi la'o gy. {1} .gy. .i {2} sitna pu muvdu .i lo nu tolgau cu xruti ri
+1494	{0} tcitypau vi lo vi cukta cu pilno lo vi tarmi .i lo nu rejgau cu galfi ro lo tcitypau
+1495	pu nerbei {0} tarmi ve skicu zo'e la'o gy. {1} .gy. .i lo nu tolgau cu vimcu lo ve skicu
+1496	pu jongau {0} tarmi la'o gy. {1} .gy. .i {2} sitna pu muvdu .i lo nu tolgau cu xruti lo tarmi .e lo sitna
 1497	lo nu pajni lo se nelci\nlo se cmene tarmi cu rinka lo nu lo cukta be do cu dunli
 1498	{0} → {1} · {2}
 1499	lo nuncne cu se gasnu ba lo nu purja'o .e lo nu pilno po'o .i ko cuxna lo bangu tezu'e lo nu ciska lo sitna sinxa .e lo nu jongau lo valsi .e lo javni be lo pirtcidu .i lo lerpoi be bau lo drata bangu na cenba .i lo lerpoi poi claxu lo bangu tcita cu pilno lo se cuxna bangu .i lo glico .e la .srpskis. .e lo dotco .e lo fraso cu ckaji lo fadni sitna sinxa tadji .i lo mifra .e lo sitna .e lo tcita cu se bandu

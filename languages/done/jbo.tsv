@@ -23,7 +23,7 @@ AutomationText.HtmlRuleOperation	se gasnu
 AutomationText.HtmlRuleOperationExample	h2 · wrap in div · unwrap · remove · set class=note · unset class
 AutomationText.HtmlRuleSelector	cu'avla ja me la'o gy. XPath .gy.
 AutomationText.HtmlRulesDryRunSummary	{0} da nuncne gi'e se stidi .i {1} da tcitypau gi'e se cuxna .i {2} da selci'a gi'e cenba .i {3} da nuncne gi'e daspo lo samjo'e
-AutomationText.HtmlRulesHelp	lo javni cu se pilno po'i lo liste .i ro javni cu cuxna lo tcitypau lo xadni be lo cukta selci'a pe lo gafcku sepi'o lo cu'avla pe la'o gy. CSS .gy. .a lo se ciska pe la'o gy. XPath .gy. zi'e noi lo salpo linji cu pamoi ke'a to lo tcitypau cmene cu se lidne zoi gy. h: .gy. toi .i ri cmegau ja gacri ja tolgacri ja vimcu lo tcitypau gi'a galfi pa tcita selkai .i lo cu'avla cu tcidu lo selci'a pe pu lo nu pilno ro javni .i na curmi tu'a lo samselpla .e lo fasnu spuda .e lo se nenri datni .e lo darno samjo'e .i lo nuncne poi daspo lo samjo'e na ka'e se zanru .i lo nu cipra gasnu cu galfi no da .i lo nu pilno cu ciska lo se zanru nuncne ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
+AutomationText.HtmlRulesHelp	lo javni cu se pilno po'i lo liste .i ro javni cu cuxna lo tcitypau lo xadni be lo cukta selci'a pe lo gafcku sepi'o lo cu'avla pe la'o gy. CSS .gy. .a lo se ciska pe la'o gy. XPath .gy. zi'e noi lo salpo linji cu pamoi ke'a to lo tcitypau cmene cu se lidne zoi gy. h: .gy. toi .i lo javni cu cmegau ja gacri ja tolgacri ja vimcu lo tcitypau gi'a galfi pa tcita selkai .i lo cu'avla cu tcidu lo selci'a pe pu lo nu pilno ro javni .i na curmi tu'a lo samselpla .e lo fasnu spuda .e lo se nenri datni .e lo darno samjo'e .i lo nuncne poi daspo lo samjo'e na ka'e se zanru .i lo nu cipra gasnu cu galfi no da .i lo nu pilno cu ciska lo se zanru nuncne ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
 AutomationText.HtmlTagsRemoved	(se vimcu)
 AutomationText.MoveDestinationSelector	te muvgau
 AutomationText.MoveElementsHelp	muvgau lo tcitypau poi lo krasi cu'avla cu cuxna ku'o lo lidne ja se lidne ja nenri be lo pa tcitypau poi lo stuzi cu'avla cu cuxna fi lo mintu selci'a .i curmi tu'a lo cu'avla pe la'o gy. CSS .gy. .e lo se ciska pe la'o gy. XPath .gy. zi'e poi zoi gy. / .gy. .a zoi gy. ( .gy. cu pamoi ke'a .i lo nu cipra gasnu cu galfi no da .i lo steci cmene cu kansa lo tcitypau lo nu muvdu .i seki'ubo ro samjo'e za'o drani
@@ -58,7 +58,7 @@ AutomationText.TransformChanges	se stidi nuncne
 AutomationText.TransformCompareAfter	krasi be ba lo nu pilno lo se zanru nuncne
 AutomationText.TransformCompareBefore	purci krasi
 AutomationText.TransformCompareChange	lo {0} moi nuncne pe lo javni po'u la'o gy. {1} .gy. cu {3} vi la'o gy. {2} .gy.
-AutomationText.TransformCompareDerived	lo {0} moi nuncne pe lo javni po'u la'o gy. {1} .gy. cu {3} vi la'o gy. {2} .gy. .i ri tcidu lo lerpoi poi lo nuncne po'u la'o gy. {4} .gy. cu ciska .i seki'ubo lo go'i cu se zanru fi'o kansa ny. po'o gi'e se jarco vi lo stuzi be lo krasi lerpoi be ny.
+AutomationText.TransformCompareDerived	lo {0} moi nuncne pe lo javni po'u la'o gy. {1} .gy. cu {3} vi la'o gy. {2} .gy. .i lo vi nuncne cu tcidu lo lerpoi poi lo nuncne po'u la'o gy. {4} .gy. cu ciska .i seki'ubo lo go'i cu se zanru fi'o kansa ny. po'o gi'e se jarco vi lo stuzi be lo krasi lerpoi be ny.
 AutomationText.TransformCompareNone	ko cuxna lo nuncne tezu'e lo nu karbi lo purci krasi lo balvi krasi
 AutomationText.TransformCompareSource	krasi tai lo nu se ciska
 AutomationText.TransformDryRun	cipra gasnu
@@ -66,7 +66,7 @@ AutomationText.TransformDryRunNote	{0} {1}
 AutomationText.TransformDryRunRefused	na curmi lo nu cipra gasnu .i {0}
 AutomationText.TransformDryRunRequired	ko cipra gasnu tezu'e lo nu liste lo nuncne poi se stidi lo javni .i no da cenba pu lo nu do pilno
 AutomationText.TransformDryRunRunning	ca'o pilno lo javni lo fukpi be lo gafcku…
-AutomationText.TransformDryRunSelectedOnly	la'o gy. {0} .gy. po'o pu se pilno .i lo nu pilno cu ciska lo se zanru nuncne be ri po'o
+AutomationText.TransformDryRunSelectedOnly	la'o gy. {0} .gy. po'o pu se pilno .i lo nu pilno cu ciska lo se zanru nuncne pe lo go'i po'o
 AutomationText.TransformDryRunSelectedRule	cipra pilno lo se cuxna javni
 AutomationText.TransformDryRunStale	lo javni pu cenba ba lo nu cipra gasnu .i ko krefu cipra gasnu tezu'e lo nu liste lo nuncne be lo cabna javni
 AutomationText.TransformDryRunSummary	{0} da nuncne gi'e se stidi .i {1} da mapti .i {2} da selci'a gi'e cenba .i {3} da kunti mapti gi'e na'e se pilno
@@ -149,7 +149,7 @@ AutomationText.StructureMatchNote	lo {0} moi mapti .i {1} .i nenri la'o gy. {2} 
 AutomationText.StructureMatchRow	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 AutomationText.StructurePreviewRequired	ko purja'o lo se stika tezu'e lo nu viska lo mapti be ri .i lo nu purja'o cu galfi no da
 AutomationText.StructurePreviewStale	lo se stika pu cenba ba lo nu purja'o .i ko krefu purja'o tezu'e lo nu viska lo mapti be lo cabna se stika
-AutomationText.StructureReviewHelp	purja'o lo nu lo prina cu facki fi lo ckupau krasi .e lo papri sepli .e lo tcidu krasi .e lo pamoi pixra .e lo cmima be lo ckupau liste bei ro selci'a pe lo tcidu porsi be lo gafcku .i lo nu purja'o cu tcidu lo fukpi be lo gafcku .e lo drani zaslerpoi be ri gi'e liste ro mapti .e lo selci'a .e lo linji .e lo kamju .e lo tcitypau be ri .i lo cukta na cenba .i lo nu rejgau lo se stika cu ralte ri vi lo prina javni selcmi ca pa nu gasnu .i ka'e tolgau ri fi'o tutci lo selkai tanbo .i noroi galfi lo kracku
+AutomationText.StructureReviewHelp	purja'o lo nu lo prina cu facki fi lo ckupau krasi .e lo papri sepli .e lo tcidu krasi .e lo pamoi pixra .e lo cmima be lo ckupau liste bei ro selci'a pe lo tcidu porsi be lo gafcku .i lo nu purja'o cu tcidu lo fukpi be lo gafcku .e lo drani zaslerpoi be ri gi'e liste ro mapti .e lo selci'a .e lo linji .e lo kamju .e lo tcitypau be lo mapti .i lo cukta na cenba .i lo nu rejgau lo se stika cu ralte ri vi lo prina javni selcmi ca pa nu gasnu .i ka'e tolgau ri fi'o tutci lo selkai tanbo .i noroi galfi lo kracku
 AutomationText.StructureReviewTitle	stura facki
 AutomationText.StructureRoleChapter	ckupau krasi ({0})
 AutomationText.StructureRoleLevel	{0} moi senta lo ckupau liste
@@ -210,7 +210,7 @@ AutomationText.HtmlRulesApplied	pu pilno lo se zanru nuncne be HTML to li {0} to
 AutomationText.MoveElementsApplied	pu muvgau {0} tcitypau vi {1} selci'a
 AutomationText.NormalizationApplied	pu pilno lo se zanru nuncne pe lo nu fadgau to li {0} toi lo selci'a pe lo gafcku to li {1} toi ca pa nu gasnu .i ka'e tolgau ri
 AutomationText.StructureSettingsProjectChanged	lo selgu'a pu cenba ca lo nu pajni lo stura .i seki'ubo na rejgau lo se stika
-AutomationText.StructureSettingsStored	pu rejgau lo stura se stika fo lo prina javni selcmi .i ka'e tolgau ri fi'o tutci lo selkai tanbo .i lo cukta na pu cenba
+AutomationText.StructureSettingsStored	pu rejgau lo stura se stika fo lo prina javni selcmi .i ka'e tolgau la'e di'u fi'o tutci lo selkai tanbo .i lo cukta na pu cenba
 AutomationText.StructureSettingsUnchanged	lo prina javni selcmi ca vasru lo mintu stura se stika .i seki'ubo no da pu se rejgau
 AutomationText.TransformRulesApplied	pu pilno lo se zanru nuncne pe lo javni to li {0} toi lo selci'a pe lo gafcku to li {1} toi ca pa nu gasnu .i ka'e tolgau ri
 AutomationText.AutomationPanel	pruce liste
@@ -240,17 +240,17 @@ BlockEditingErrors.FirstListItemCannotBeIndented	lo pamoi cmima cu nitcu lo lidn
 BlockEditingErrors.LinkFragmentRequiresXml	lo se samjo'e stuzi cu nitcu lo nu zasti steci cmene vi lo datnyvei pe la'o gy. XML .gy.
 BlockEditingErrors.LinkProtocolNotAllowed	lo samjo'e ka'e pilno lo cukta datnyvei .a lo judri be la'o gy. http .gy. .a la'o gy. https .gy. .a la'o gy. mailto .gy. .a la'o gy. tel .gy. .i na curmi tu'a lo samselpla judri .e lo drata judri klesi
 BlockEditingErrors.LinkReferenceRequired	ko ciska lo samjo'e judri secau lo kunti lerfu poi pamoi ja romoi ku'o .e lo minde lerfu
-BlockEditingErrors.ListContainsUnsupportedChildren	lo vi liste cu vasru lo na'e cmima .i ko pajni lo stura be ri vi lo mifra
+BlockEditingErrors.ListContainsUnsupportedChildren	lo vi liste cu vasru lo na'e cmima .i ko pajni lo stura be lo liste vi lo mifra
 BlockEditingErrors.ListOutdentRequiresTrailingNestedList	lo nu jdikygau lo cfacanlu cu nitcu lo nu lo nenri liste cu romoi lo se vasru be lo cmima .i ko pajni lo se lidne vi lo mifra
 BlockEditingErrors.PlaceTheCaretInTextForAnAnchor	ko punji lo ci'astu lo lerpoi be lo jufpoi .a lo pagbu cmene tezu'e lo nu setca lo samjo'e stuzi
-BlockEditingErrors.PlaceTheCaretInsideAnXHTMLElementOrSelect	ko punji lo ci'astu lo nenri be lo tcitypau pe la'o gy. XHTML .gy. gi'a cuxna lo se vasru be ri
+BlockEditingErrors.PlaceTheCaretInsideAnXHTMLElementOrSelect	ko punji lo ci'astu lo nenri be lo tcitypau pe la'o gy. XHTML .gy. gi'a cuxna lo se vasru be lo tcitypau
 BlockEditingErrors.PlaceTheCaretInsideAnXMLElementOrTag	ko punji lo ci'astu lo nenri be lo tcitypau .a lo tcita pe la'o gy. XML .gy.
 BlockEditingErrors.PlaceTheCaretWhereTheThematicBreakGoes	ko punji lo ci'astu lo stuzi be lo jufpoi sepli linji gi'e cuxna no da
 BlockEditingErrors.ProfileDisallowsPaste	lo cabna javni selcmi pe lo drani cipra na curmi tu'a lo stura be lo se fukse'a
 BlockEditingErrors.RenameClosingTag	cmegau fi lo fanmo tcita
 BlockEditingErrors.RenameOpeningTag	cmegau fi lo cfari tcita
 BlockEditingErrors.RenameWithinSupportedInlineTagsOrWithinParagraphHeading	ko cmegau fi lo se curmi nenri tcita .a lo jufpoi tcita .a lo pagbu cmene tcita .i lo stura vasru .e lo fange tcitypau cu nitcu lo nu do gafygau lo krasi
-BlockEditingErrors.SelectABodyElementToEditItsAttributes	ko punji lo ci'astu lo tcitypau be lo xadni be lo selci'a tezu'e lo nu gafygau lo tcita selkai be ri
+BlockEditingErrors.SelectABodyElementToEditItsAttributes	ko punji lo ci'astu lo tcitypau be lo xadni be lo selci'a tezu'e lo nu gafygau lo tcita selkai be lo tcitypau
 BlockEditingErrors.SelectAdjacentParagraphsOrListItems	ko cuxna lo lamji jufpoi .a lo cmima be pa liste pe la'o gy. XHTML .gy.
 BlockEditingErrors.SelectListItemsToChangeNesting	ko cuxna lo liste cmima tezu'e lo nu zengau ja jdikygau lo cfacanlu
 BlockEditingErrors.SelectSourceContentToWrapFirst	ko pamoi cuxna lo krasi poi ba se gacri
@@ -259,11 +259,11 @@ BlockEditingErrors.TheAttributeIsNotValidXml	zoi gy. {0} .gy. na drani cmene ja 
 BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied	lo tcitypau pu cenba pu lo nu pilno lo tcita selkai be ri .i ko krefu kargau lo tcita selkai
 BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument	lo steci cmene po'u la'o gy. {0} .gy. ca se pilno vi lo vi selci'a
 BlockEditingErrors.TheIDIsNotValid	zoi gy. {0} .gy. na drani steci cmene .i lo steci cmene cu cmene tai la'o gy. XML .gy. gi'e vasru no kunti lerfu .e no relmokca
-BlockEditingErrors.TheIDIsStillReferenced	{1} samjo'e ja steci cmene sitna cu za'o sitna la'o gy. {0} .gy. .i ko galfi ri gi'a cmegau fi lo steci cmene
-BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	lo jufpoi sepli linji cu nenri lo jufpoi lerpoi .a lo jbini be lo bliku be lo xadni .a lo pagbu .i ri na nenri lo pagbu cmene .e lo liste .e lo cartu .e lo nenri se tamgau
-BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	lo vi tcitypau cu vasru lo bliku .a lo na'e se curmi .i ko cmegau fi ri vi lo krasi
+BlockEditingErrors.TheIDIsStillReferenced	{1} samjo'e ja steci cmene sitna cu za'o sitna la'o gy. {0} .gy. .i ko galfi lo sitna gi'a cmegau fi lo steci cmene
+BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	lo jufpoi sepli linji cu nenri lo jufpoi lerpoi .a lo jbini be lo bliku be lo xadni .a lo pagbu .i lo sepli linji na nenri lo pagbu cmene .e lo liste .e lo cartu .e lo nenri se tamgau
+BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	lo vi tcitypau cu vasru lo bliku .a lo na'e se curmi .i ko cmegau fi lo tcitypau vi lo krasi
 BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	ko tolgacri lo se curmi jufra pagbu po'o poi nenri lo mapti tcitypau
-BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	lo nu tolgacri cu vimcu lo tcita selkai no'u mu'a lo steci cmene .e lo bangu .e lo klesi .e lo sitna .i ko pamoi gafygau ri vi lo krasi
+BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	lo nu tolgacri cu vimcu lo tcita selkai no'u mu'a lo steci cmene .e lo bangu .e lo klesi .e lo sitna .i ko pamoi gafygau lo tcita selkai vi lo krasi
 BlockEditingErrors.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody	ko gacri lo mulno jufra pagbu po'o poi nenri lo xadni pe la'o gy. XHTML .gy. .i lo bliku .e lo na'e se curmi tcitypau cu nitcu lo nu do gafygau lo krasi
 BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	lo cukta selci'a pe la'o gy. EPUB .gy. cu nitcu lo jicmu tcitypau po'u la'o gy. html .gy. noi cmima lo cmene selcmi be la'o gy. XHTML .gy.
 BookModelErrors.AnXMLTagIsIncomplete	pa tcita pe la'o gy. XML .gy. na mulno
@@ -294,7 +294,7 @@ BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan	lo sitna be lo cukt
 BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded	lo se sitna na cukta datnyvei vi lo vi cukta .i la'o gy. {0} .gy.
 BookModelErrors.ResourceCannotBeRegistered	lo vi cukta datnyvei na ka'e se ciska fi lo datnyvei liste pe lo gafcku
 BookModelErrors.ResourceContentMustBeInitialized	.ei lo se vasru be lo cukta datnyvei pu se cfagau
-BookModelErrors.ResourceManifestConflict	lo datnyvei liste cu vasru lo simxu fapro vreji be lo vi cukta datnyvei .i ko cikre ri lo mifra pu lo nu gafygau
+BookModelErrors.ResourceManifestConflict	lo datnyvei liste cu vasru lo simxu fapro vreji be lo vi cukta datnyvei .i ko cikre lo fapro vreji vi lo mifra pu lo nu gafygau
 BookModelErrors.ResourceNoLongerExists	lo cukta datnyvei ca na zasti .i la'o gy. {0} .gy.
 BookModelErrors.ResourcePathEscapesTheBook	lo pluta be lo cukta datnyvei cu bartu lo cukta
 BookModelErrors.SelectAnHTMLXHTMLContentDocument	ko cuxna lo cukta selci'a pe la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
@@ -313,10 +313,10 @@ BookModelErrors.XmlUnexpectedEnd	lo fanmo be lo datnyvei cu clira ca lo nu gentu
 BookModelErrors.XmlUnexpectedTokenOfTwo	zoi gy. {0} .gy. na se kanpe valsi .i lo se kanpe cu du zoi gy. {1} .gy. .a zoi gy. {2} .gy.
 BookModelErrors.XmlUnexpectedToken	zoi gy. {0} .gy. na se kanpe valsi .i lo se kanpe cu du zoi gy. {1} .gy.
 BookModelErrors.XmlExpectedSpace	zoi gy. {0} .gy. na se kanpe valsi .i lo kunti lerfu cu se kanpe
-BookModelErrors.XmlInvalidAttributeCharacter	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy. na drani lerfu lo tcita selkai
-BookModelErrors.XmlInvalidCharacter	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy. na drani lerfu
-BookModelErrors.XmlInvalidNameStart	lo cmene na ka'e se pamoi zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy.
-BookModelErrors.XmlInvalidNameCharacter	lo cmene na ka'e vasru lo lerfu po'u zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy.
+BookModelErrors.XmlInvalidAttributeCharacter	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy. na drani lerfu lo tcita selkai
+BookModelErrors.XmlInvalidCharacter	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy. na drani lerfu
+BookModelErrors.XmlInvalidNameStart	lo cmene na ka'e se pamoi zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy.
+BookModelErrors.XmlInvalidNameCharacter	lo cmene na ka'e vasru lo lerfu po'u zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy.
 BookModelErrors.XmlCharacterDataEnd	na curmi tu'a zoi gy. ]]> .gy. vi lo lerfu datni
 BookModelErrors.XmlDuplicateAttribute	zoi gy. {0} .gy. krefu cmene lo tcita selkai
 BookModelErrors.XmlUndeclaredPrefix	zoi gy. {0} .gy. lidne valsi gi'e na se skicu
@@ -330,17 +330,17 @@ BookModelErrors.XmlInvalidRootData	lo datni pe lo jicmu senta na drani
 BookModelErrors.XmlUnexpectedEndTag	lo fanmo tcita na se kanpe
 BookModelErrors.XmlUnclosedLiteral	pa lerpoi be lo sitna sinxa na se ganlo
 BookModelErrors.XmlInvalidComment	lo pinka pe la'o gy. XML .gy. na ka'e vasru zoi gy. -- .gy. .ije zoi gy. - .gy. na ka'e romoi lerfu
-BookModelErrors.XmlDeclarationNotFirst	lo nu skicu la'o gy. XML .gy. cu na se kanpe .i .ei ri pamoi lo se vasru be lo selci'a .i na curmi tu'a lo kunti lerfu poi lidne ri
+BookModelErrors.XmlDeclarationNotFirst	lo nu skicu la'o gy. XML .gy. cu na se kanpe .i .ei lo nu skicu cu pamoi lo se vasru be lo selci'a .i na curmi tu'a lo kunti lerfu poi lidne lo nu skicu
 BookModelErrors.XmlDtdRefused	lo vi selci'a pe la'o gy. XML .gy. na curmi tu'a la'o gy. DTD .gy. ki'u lo nu snura .i tezu'e lo nu curmi kei ko punji la'o gy. Parse .gy. lo selkai po'u la'o gy. DtdProcessing .gy. pe la'o gy. XmlReaderSettings .gy. gi'e benji lo se stika la'o gy. XmlReader.Create .gy.
 BookModelErrors.XmlInvalidEncoding	lo se skicu lerfu mifra cu vasru lo na'e drani lerfu
 BookModelErrors.XmlInvalidNamespace	lo nu skicu lo cmene selcmi na drani
 BookModelErrors.XmlInvalidVersion	lo namcu pe lo se farvi zi'e po'u zoi gy. {0} .gy. na drani
-BookModelErrors.FileInUse	na ka'e pilno lo datnyvei po'u la'o gy. {0} .gy. ki'u lo nu lo drata samselpla ca'o pilno ri
+BookModelErrors.FileInUse	na ka'e pilno lo datnyvei po'u la'o gy. {0} .gy. ki'u lo nu lo drata samselpla ca'o pilno lo datnyvei
 BookModelErrors.FileMissing	na facki fi lo datnyvei po'u la'o gy. {0} .gy.
 BookModelErrors.FolderMissing	na facki fi lo pagbu be lo pluta po'u la'o gy. {0} .gy.
 BookModelErrors.AccessDenied	na curmi lo nu pilno lo pluta po'u la'o gy. {0} .gy.
 BookModelErrors.FileExists	lo datnyvei po'u la'o gy. {0} .gy. ca zasti
-BookModelErrors.PathTooLong	lo pluta po'u la'o gy. {0} .gy. .a lo pagbu be ri cu dukse clani
+BookModelErrors.PathTooLong	lo pluta po'u la'o gy. {0} .gy. .a lo pagbu be lo pluta cu dukse clani
 BookModelErrors.ReadOnlyDisk	lo datnyvei ciste cu se tcidu po'o .i la'o gy. {0} .gy.
 BookModelErrors.DiskFullForPath	lo canlu be lo datni sorcu na banzu la'o gy. {0} .gy.
 BookModelErrors.DiskFull	lo canlu be lo datni sorcu na banzu
@@ -365,7 +365,7 @@ BookModelErrors.PatternInvalidHexadecimal	lo paxamei ciste lerfu na banzu gi'a n
 BookModelErrors.PatternUnknownProperty	na djuno fi lo selkai po'u zoi gy. {0} .gy.
 BookModelErrors.PatternUnknownGroupNumber	da sitna lo {0} moi girzu noi na zasti
 BookModelErrors.PatternUnknownGroupName	da sitna lo girzu po'u zoi gy. {0} .gy. noi na zasti
-BookModelErrors.PatternInvalidGroupName	lo cmene be lo girzu na drani .i .ei lo pamoi be ri cu valsi lerfu
+BookModelErrors.PatternInvalidGroupName	lo cmene be lo girzu na drani .i .ei lo pamoi be lo cmene cu valsi lerfu
 BookModelErrors.PatternUnknownGroup	na djuno fi lo klesi be lo girzu
 BookModelErrors.PatternTimedOut	lo temci pu dukse ca lo nu lo javni morna cu troci lo nu mapti lo lerpoi .i so'i da cumki krinu .i mu'a lo mutce barda lerpoi .e lo dukse krefu poi se rinka lo nenri klani sinxa .a lo sitna be lo purci ku'o cu krinu
 BookModelErrors.BytesNotReadable	na ka'e fanva lo bivmei po'u zoi gy. {0} .gy. noi {1} moi ku'o la'o gy. Unicode .gy. fo lo se cuxna lerfu mifra
@@ -409,10 +409,10 @@ CompareWorkspaceText.ShowPdfReference	jarco lo papri pixra pe la'o gy. PDF .gy.
 CompareWorkspaceText.KeepOneReferenceVisible	ko za'o jarco su'o krasi
 CompareWorkspaceText.OriginalReferenceHiddenStatus	lo kracku ca na se viska .i ri za'o se lasna .i lo nu karbi na cenba
 CompareWorkspaceText.OriginalReferenceShownStatus	lo kracku ca krefu se viska
-CompareWorkspaceText.PdfReferenceHiddenStatus	lo papri pixra pe la'o gy. PDF .gy. ca na se viska .i ri za'o se lasna fi'o kansa lo nu sirgau
+CompareWorkspaceText.PdfReferenceHiddenStatus	lo papri pixra pe la'o gy. PDF .gy. ca na se viska .i lo pixra za'o se lasna fi'o kansa lo nu sirgau
 CompareWorkspaceText.PdfReferenceShownStatus	lo papri pixra pe la'o gy. PDF .gy. ca se viska
 CompareWorkspaceText.AttachOriginalToShowIt	ko pamoi jmina lo kracku pu lo nu jarco ri
-CompareWorkspaceText.AttachPdfToShowIt	ko pamoi jmina lo papri pixra pe la'o gy. PDF .gy. pu lo nu jarco ri
+CompareWorkspaceText.AttachPdfToShowIt	ko pamoi jmina lo papri pixra pe la'o gy. PDF .gy. pu lo nu jarco lo pixra
 CompareWorkspaceText.ReferenceSourcesNeedComparison	ko kargau lo karbi gunka stuzi tezu'e lo nu cuxna lo se viska krasi be ri
 ControlsText.Cancel	rivbi
 ControlsText.InvalidLayoutMetric	.ei lo morna namcu cu zmadu li no gi'e na cimni .i la'o gy. {0} .gy.
@@ -527,7 +527,7 @@ DictionaryUiText.DictionaryLookupMatchScript	drata lerfu ciste
 DictionaryUiText.DictionaryLookupDictionaryRow	{0} · {1} · valsi: {2}
 DictionaryUiText.DictionaryLookupUnavailableRow	{0} — na ka'e se tcidu · {1}
 DictionaryUiText.DictionaryLookupAdded	pu jmina lo vlaste po'u la'o gy. {0} .gy. noi vasru {1} valsi
-DictionaryUiText.DictionaryLookupRemoved	pu vimcu la'o gy. {0} .gy. lo vlaste liste .i lo datnyvei be ri na cenba
+DictionaryUiText.DictionaryLookupRemoved	pu vimcu la'o gy. {0} .gy. lo vlaste liste .i lo datnyvei be lo vlaste na cenba
 DictionaryUiText.DictionaryLookupSourceChanged	lo se cuxna vlaste pu cenba .i ko pajni lo cnino liste gi'e krefu troci
 DictionaryUiText.DictionaryLookupNotSaved	lo vlaste liste na ka'e se rejgau
 DictionaryUiText.DictionaryLookupImportTitle	nerbei lo vlaste pe la'o gy. StarDict .gy. to la'o gy. .ifo .gy. toi
@@ -544,7 +544,7 @@ DictionaryUiText.DictionaryPopupNote	jmina lo notci
 DictionaryUiText.DictionaryPopupOrigin	{0} · {1}
 DictionaryUiText.DictionaryPopupPrivacy	lo se nerbei vlaste po'o cu se tcidu .i lo valsi cu se benji ca lo nu do kargau la'o gy. Wiktionary .gy. kei po'o
 DictionaryUiText.DictionaryPopupTitle	vlaste
-DocumentModelErrors.DesignMarkupRequiresCodeEditing	ko gafygau lo vi jufpoi vi lo mifra tezu'e lo nu ralte lo tcita be ri pe la'o gy. XHTML .gy.
+DocumentModelErrors.DesignMarkupRequiresCodeEditing	ko gafygau lo vi jufpoi vi lo mifra tezu'e lo nu ralte lo tcita be lo jufpoi pe la'o gy. XHTML .gy.
 DocumentModelErrors.TheSelectedParagraphNoLongerExists	lo se cuxna jufpoi ca na zasti
 DocumentNavigationErrors.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach	lo basti na ka'e pagre lo korbi be lo datnyvei pe la'o gy. XHTML .gy. .i ko sepli basygau vi ro datnyvei
 DocumentNavigationErrors.EpubPageLandmark	{0} moi papri EPUB
@@ -570,13 +570,13 @@ DocumentSurfacesText.DesignImageOpenInCode	ko catlu lo pixra sitna be la'o gy. {
 DocumentSurfacesText.InkNeedsText	lo vi papri cu claxu lo lerpoi .e lo pixra poi lo xinmo ka'e cpana ke'a
 DocumentSurfacesText.InkSurface	xinmo vi lo papri
 DocumentSurfacesText.MediaUnavailable	na ka'e jarco la'o gy. {0} .gy.
-DocumentSurfacesText.DesignMediaOpenInCode	ko kargau lo tcitypau po'u zoi gy. <{0}> .gy. vi lo mifra tezu'e lo nu catlu lo se vasru be ri
+DocumentSurfacesText.DesignMediaOpenInCode	ko kargau lo tcitypau po'u zoi gy. <{0}> .gy. vi lo mifra tezu'e lo nu catlu lo se vasru be lo tcitypau
 DocumentSurfacesText.DesignParagraphText	lerpoi be lo jufpoi
 DocumentSurfacesText.DirectFormattingRanges	{0} sirji se tamgau kuspe
 DocumentSurfacesText.DocumentRulerName	merli grana be lo selci'a jvinu bei lo mokca be la'o gy. CSS .gy.
 DocumentSurfacesText.DraftHelpPrefix	lo zaslerpoi poi na'e se pilno 
 DocumentSurfacesText.EditDesignParagraphHelp	ko danre lo stuzi poi do djica lo nu ciska ke'a kei gi'a danre la'o gy. F2 .gy. tezu'e lo nu gafygau lo se cuxna lerpoi
-DocumentSurfacesText.EditImageHelp	ko cuxna lo vi pixra .ibabo ko setca ja gafygau lo pixra tezu'e lo nu galfi lo krasi .e lo basti lerpoi be ri
+DocumentSurfacesText.EditImageHelp	ko cuxna lo vi pixra .ibabo ko setca ja gafygau lo pixra tezu'e lo nu galfi lo krasi .e lo basti lerpoi be lo pixra
 DocumentSurfacesText.FontPreviewDetails	{0} · rotsu {1} · ganra {2} · {3} · {4:N0} lerfu
 DocumentSurfacesText.FontPreviewSample	AaBbCc 0123 ČćĐđŠšŽž
 DocumentSurfacesText.FontSlantOblique	salpo sraji
@@ -626,7 +626,7 @@ DocumentSurfacesText.IndentationColumnsTabShiftTabEditTheDraft	kamju lo cfacanlu
 DocumentSurfacesText.Justify	remei korbi sirgau
 DocumentSurfacesText.MonospaceFontFamily	dunli ganra
 DocumentSurfacesText.NeutralProofingTypography	fadni bangu cipra
-DocumentSurfacesText.OptionalLineMapForThisResourceClickOrUse	linji cartu be lo vi cukta datnyvei .i na sarcu .i ko danre ri .a lo farna batke tezu'e lo nu klama lo krasi linji secau lo nu galfi lo lerpoi
+DocumentSurfacesText.OptionalLineMapForThisResourceClickOrUse	linji cartu be lo vi cukta datnyvei .i na sarcu .i ko danre lo cartu .a lo farna batke tezu'e lo nu klama lo krasi linji secau lo nu galfi lo lerpoi
 DocumentSurfacesText.PaperHeight	pelji ni galtu
 DocumentSurfacesText.PaperWidth	pelji ni ganra
 DocumentSurfacesText.ProofingTypography	lerfu tadji
@@ -643,7 +643,7 @@ DocumentSurfacesText.ReadingSerif	se jipno
 DocumentSurfacesText.ReadingSettings	tcidu se stika
 DocumentSurfacesText.ReadingZoomPercent	tcidu nilbra (%)
 DocumentSurfacesText.ReflowPaperToPaneWidth	stika lo pelji lo ni lo tanbo cu ganra
-DocumentSurfacesText.ReflowWrapsTextWithinThePaneFixedPaperWidth	lo nu stika cu ralte lo lerpoi vi lo nenri be lo tanbo .i lo stodi ni lo pelji cu ganra kei cu curmi lo nu pinta muvdu .i lo mifra .e la'o gy. PDF .gy. cu ralte lo stuzi morna be ri
+DocumentSurfacesText.ReflowWrapsTextWithinThePaneFixedPaperWidth	lo nu stika cu ralte lo lerpoi vi lo nenri be lo tanbo .i lo stodi ni lo pelji cu ganra kei cu curmi lo nu pinta muvdu .i lo mifra .e la'o gy. PDF .gy. cu ralte lo steci stuzi morna
 DocumentSurfacesText.ResetPaperAndZoom	krasi xruti lo pelji .e lo jvinu nilbra
 DocumentSurfacesText.RibbonReadingStyle	tcidu tarmi
 DocumentSurfacesText.SansFontFamily	na'e se jipno
@@ -655,7 +655,7 @@ DocumentSurfacesText.SplitLayout	fendi stuzi morna
 DocumentSurfacesText.SplitLayoutActiveBookSource	fendi stuzi morna · cabna cukta krasi
 DocumentSurfacesText.TopMargin	gapru korcanlu
 DocumentSurfacesText.UniformTypographyColumnWidth	lerpoi traji ni ganra (px)
-DocumentSurfacesText.UniformTypographyHelp	ko pilno lo mintu lertai .e lo mintu jvinu nilbra .e lo mintu kamju ni ganra lo re se platu tanbo .i lo mokca korcanlu cu sinxa lo se vasru poi na se remei .i lo canlu cu sirgau lo se lidne se birti mapti .i lo cukta tarmi .e la'o gy. PDF .gy. cu ralte lo se stika be ri
+DocumentSurfacesText.UniformTypographyHelp	ko pilno lo mintu lertai .e lo mintu jvinu nilbra .e lo mintu kamju ni ganra lo re se platu tanbo .i lo mokca korcanlu cu sinxa lo se vasru poi na se remei .i lo canlu cu sirgau lo se lidne se birti mapti .i lo cukta tarmi .e la'o gy. PDF .gy. cu ralte lo steci se stika
 DocumentSurfacesText.UniformTypographyPointSize	lertai nilbra (pt)
 DocumentSurfacesText.UniformTypographySettings	dunli lerfu tadji se stika
 DocumentSurfacesText.Units	merli
@@ -685,7 +685,7 @@ DocumentSurfacesText.LoadingResourcePreview	ca'o purja'o…
 DocumentSurfacesText.PreviewOfResource	purja'o la'o gy. {0} .gy.
 DocumentSurfacesText.ChangeLocatedInActivePane	pu facki fi lo stuzi be lo se cuxna nuncne · cabna tanbo po'o
 DocumentSurfacesText.ChangeLocatedInGroup	pu facki fi lo stuzi be lo se cuxna nuncne · jorne girzu
-DocumentSurfacesText.ChangeNavigationDraftsRetained	lo zaslerpoi be lo gafcku cu se ralte · ko pilno ja renro ri pu lo nu sisku lo stuzi be lo se pilno nuncne
+DocumentSurfacesText.ChangeNavigationDraftsRetained	lo zaslerpoi be lo gafcku cu se ralte · ko pilno ja renro lo zaslerpoi pu lo nu sisku lo stuzi be lo se pilno nuncne
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0} · no se viska lerpoi stuzi
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF · no te facki papri stuzi be lo vi nuncne
 DocumentSurfacesText.ChangeNavigationTruncated	{0} · lo se cuxna cu ranji lo bancu be lo vi krasi kuspe
@@ -723,7 +723,7 @@ DocumentSurfacesText.UnpinTab	tolstogau lo karda
 DocumentSurfacesText.WaitForTheCurrentDocumentOrFileOperation	ko denpa lo nu mulno fa lo cabna selci'a ja datnyvei nu gasnu
 DocumentSurfacesText.WritableTabHelp	ka'e se gafygau .i no zaslerpoi cu na'e se pilno
 DocumentSurfacesText.DesignShowsLastValidXHTMLInvalidCode	lo se platu cu jarco lo romoi drani selci'a pe la'o gy. XHTML .gy. · na'e drani mifra .i {0}
-DocumentSurfacesText.InvalidDraftDesignHelp	lo na'e drani zaslerpoi cu se ralte .i lo se platu na ka'e basti ri .i ko cikre lo mifra gi'a renro lo zaslerpoi
+DocumentSurfacesText.InvalidDraftDesignHelp	lo na'e drani zaslerpoi cu se ralte .i lo se platu na ka'e basti lo zaslerpoi .i ko cikre lo mifra gi'a renro lo zaslerpoi
 DocumentSurfacesText.UpdatingDesignPreview	ca'o ningau lo se platu…
 DocumentSurfacesText.AuxiliaryDocumentSuffix	 · sidju HTML · bartu lo tcidu porsi
 DocumentSurfacesText.ChapterBoundarySuffix	 · ckupau korbi
@@ -782,7 +782,7 @@ DocumentSurfacesText.PreviousDocumentTab	karda be lo lidne selci'a
 DocumentSurfacesText.ResetDocumentPaperAndZoom	krasi xruti lo pelji .e lo jvinu nilbra be lo selci'a
 DocumentSurfacesText.SelectABookSourceFirst	ko pamoi cuxna lo cukta krasi
 DocumentSurfacesText.SelectATextualBookResourceFirst	ko pamoi cuxna lo lerpoi cukta datnyvei
-DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr	ko cuxna lo krasi pe la'o gy. EPUB .gy. tezu'e lo nu galfi lo gafygau tanbo ja selci'a jvinu be ri .i la'o gy. PDF .gy. cu se srana lo steci papri tutci
+DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr	ko cuxna lo krasi pe la'o gy. EPUB .gy. tezu'e lo nu galfi lo gafygau tanbo ja selci'a jvinu be lo krasi .i la'o gy. PDF .gy. cu se srana lo steci papri tutci
 DocumentSurfacesText.SelectAnHTMLXHTMLBookDocumentFirst	ko pamoi cuxna lo cukta selci'a pe la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
 DocumentSurfacesText.SelectAnHTMLXHTMLBookSourceFirst	ko pamoi cuxna lo cukta krasi pe la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
 DocumentSurfacesText.SelectAnOpenBookDocumentToClose	ko cuxna lo kalri cukta selci'a tezu'e lo nu ga'orgau
@@ -799,13 +799,13 @@ DocumentSurfacesText.PreviewBookDataIsMissing	lo cukta datni be lo nu purja'o cu
 DocumentSurfacesText.PreviewChapterBoundary	──── {0} · ckupau korbi ────
 DocumentSurfacesText.DocumentFloated	la'o gy. {0} .gy. ca se jarco lo sepli canko
 DocumentSurfacesText.DocumentRedocked	la'o gy. {0} .gy. pu se xruti fi lo selci'a tanbo
-DocumentSurfacesText.DocumentShownInItsOwnWindow	la'o gy. {0} .gy. ca se jarco lo sepli canko .i lo nu krefu jongau cu xruti ri lo vi stuzi
+DocumentSurfacesText.DocumentShownInItsOwnWindow	la'o gy. {0} .gy. ca se jarco lo sepli canko .i lo nu krefu jongau cu xruti lo se jarco lo vi stuzi
 DocumentSurfacesText.NoDocumentIsFloating	no selci'a cu nenri lo sepli canko
 DocumentSurfacesText.RedockDocument	krefu jongau
 DocumentSurfacesText.DragToRedock	ko lacpu muvgau fi lo selci'a karda tezu'e lo nu xruti lo selci'a lo tanbo
 DocumentSurfacesText.SelectAnOpenBookDocumentToFloat	ko cuxna lo kalri cukta selci'a tezu'e lo nu sepygau
 DocumentSurfacesText.LocationSelected	{0} · {1}{2} · lo stuzi pu se cuxna
-DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode	lo vi tcitypau cu claxu lo se viska bliku vi lo se platu .i ko pilno lo mifra tezu'e lo nu catlu lo krasi be ri
+DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode	lo vi tcitypau cu claxu lo se viska bliku vi lo se platu .i ko pilno lo mifra tezu'e lo nu catlu lo krasi be lo tcitypau
 DocumentSurfacesText.ToggleCodeAndDesignLinkedScrolling	stika lo nu lo mifra .e lo se platu cu kansa muvdu
 DocumentSurfacesText.CodeAndDesignScrollingLinkedForThisSource	lo mifra .e lo se platu be lo vi krasi cu kansa muvdu
 DocumentSurfacesText.CodeAndDesignScrollIndependentlyForThisSource	lo mifra .e lo se platu be lo vi krasi cu sepli muvdu
@@ -814,7 +814,7 @@ DocumentSurfacesText.Code	mifra
 DocumentSurfacesText.Design	se platu
 DocumentSurfacesText.NoDocumentSelected	no selci'a cu se cuxna
 DocumentSurfacesText.Split	fendi
-DocumentSurfacesText.SelectTextToCopyOrCut	ko cuxna lo lerpoi lo mifra .a lo se platu tezu'e lo nu fukygau fi ri .a lo nu fukyvi'u ri
+DocumentSurfacesText.SelectTextToCopyOrCut	ko cuxna lo lerpoi lo mifra .a lo se platu tezu'e lo nu fukygau fi lo lerpoi .a lo nu fukyvi'u ri
 DocumentSurfacesText.OpenTheParagraphToCutText	ko kargau lo jufpoi tezu'e lo nu gafygau kei gi'a pilno lo mifra tezu'e lo nu fukyvi'u lo lerpoi
 DocumentSurfacesText.SelectionCut	pu fukyvi'u lo se cuxna lerpoi .i ri nenri lo fukpi vasru
 DocumentSurfacesText.SelectionCopied	pu fukygau fi lo se cuxna lerpoi .i lo fukpi cu nenri lo fukpi vasru
@@ -869,30 +869,30 @@ EpubNavigationErrors.EnterAPageListLabel	ko ciska lo papri tcita poi se prigau
 EpubNavigationErrors.EnterATableOfContentsLabel	ko ciska lo tcita be lo cmima
 EpubNavigationErrors.EnterATableOfContentsTarget	ko cuxna lo selci'a .a lo samjo'e stuzi poi lo cmima cu samjo'e ke'a
 EpubNavigationErrors.KeepTheFileExtension	ko ralte lo cmene fanmo po'u la'o gy. {0} .gy. tezu'e lo nu lo datnyvei cu ralte lo klesi
-EpubNavigationErrors.OpenAnEPUBRevisionToChangeItsFiles	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be ri
-EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be ri
+EpubNavigationErrors.OpenAnEPUBRevisionToChangeItsFiles	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be lo gafcku
+EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be lo gafcku
 EpubNavigationErrors.PageListCreationUnavailable	lo nu jmina lo papri liste cu nitcu lo pluta selci'a .e lo cukta poi claxu lo papri datni
 EpubNavigationErrors.PageListEntryCannotBeApplied	na ka'e pilno lo papri po'u la'o gy. {0} .gy. .i {1}
 EpubNavigationErrors.PageListLabelRepeated	lo papri po'u la'o gy. {0} .gy. cu nenri lo liste za'u re'u
 EpubNavigationErrors.PageListTargetIsNotAPageMarker	zoi gy. #{0} .gy. vi la'o gy. {1} .gy. na papri sinxa
 EpubNavigationErrors.PageListTargetRepeated	la'o gy. {0} .gy. cu se samjo'e za'u pa papri
-EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks	lo pagbu sepli cu jbini lo gapru senta bliku be lo xadni gi'a krasi ja fanmo pa bliku .i lo se vasru cu lamji lo re mlana be ri
+EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks	lo pagbu sepli cu jbini lo gapru senta bliku be lo xadni gi'a krasi ja fanmo pa bliku .i lo se vasru cu lamji lo re mlana be lo sepli
 EpubNavigationErrors.SelectTheBlocksToMove	ko punji lo ci'astu lo jufpoi .a lo pagbu cmene .a lo drata bliku gi'a cuxna so'o bliku tezu'e lo nu muvgau ri lo drata selci'a
 EpubNavigationErrors.TableOfContentsEntryCannotBeApplied	{0} moi cmima to {1} toi .i {2}
 EpubNavigationErrors.TableOfContentsEntrySkipsALevel	lo cmima cu cnita lo lidne cmima za'u pa senta
 EpubNavigationErrors.TableOfContentsFragmentIsMissing	la'o gy. {1} .gy. cu vasru no tcitypau poi se cmene la'o gy. {0} .gy.
 EpubNavigationErrors.TableOfContentsHeadingSkipped	la'o gy. {0} .gy. .i zoi gy. {1} .gy. cu claxu lo steci cmene poi ka'e se samjo'e
 EpubNavigationErrors.TableOfContentsTargetIsNotADocument	la'o gy. {0} .gy. na cukta selci'a
-EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine	la'o gy. {0} .gy. na nenri lo tcidu porsi .i seki'ubo lo tcidu na ka'e klama ri tai lo tcidu porsi
+EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine	la'o gy. {0} .gy. na nenri lo tcidu porsi .i seki'ubo lo tcidu na ka'e klama lo datnyvei tai lo tcidu porsi
 EpubNavigationErrors.TheDocumentCannotMoveFurther	la'o gy. {0} .gy. na ka'e ranji muvdu vi lo tcidu porsi
 EpubNavigationErrors.TheDocumentHasAMediaOverlay	la'o gy. {0} .gy. cu se kansa lo sance poi tcidu bacru lo se vasru .i seki'ubo lo se vasru na ka'e muvdu lo selci'a poi claxu lo sance
 EpubNavigationErrors.TheDocumentHasNoBody	la'o gy. {0} .gy. cu claxu lo xadni poi ka'e vasru da
 EpubNavigationErrors.TheDocumentIsNotInTheSpine	la'o gy. {0} .gy. na nenri lo tcidu porsi
 EpubNavigationErrors.TheDocumentIsTheFirst	la'o gy. {0} .gy. cu pamoi cmima lo tcidu porsi
 EpubNavigationErrors.TheDocumentIsTheLast	la'o gy. {0} .gy. cu romoi cmima lo tcidu porsi
-EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	la'o gy. {0} .gy. na pilno la'o gy. {1} .gy. noi lo se vasru be la'o gy. {2} .gy. cu nitcu ke'a tezu'e lo nu lo jvinu .e lo nu gasnu cu mintu .i ko pamoi jmina ri lo go'i selci'a
+EpubNavigationErrors.TheDocumentLacksWhatTheContentUses	la'o gy. {0} .gy. na pilno la'o gy. {1} .gy. noi lo se vasru be la'o gy. {2} .gy. cu nitcu ke'a tezu'e lo nu lo jvinu .e lo nu gasnu cu mintu .i ko pamoi jmina lo se nitcu lo go'i selci'a
 EpubNavigationErrors.TheDocumentNeedsABlock	.ei la'o gy. {0} .gy. cu ralte su'o bliku .i ko jongau lo selci'a tezu'e lo nu muvgau ro bliku
-EpubNavigationErrors.TheDocumentsUseAPrefixDifferently	lo lidne valsi po'u la'o gy. {0} .gy. cu se smuni lo drata vi la'o gy. {1} .gy. .i seki'ubo lo vi se vasru na ka'e muvdu ri
+EpubNavigationErrors.TheDocumentsUseAPrefixDifferently	lo lidne valsi po'u la'o gy. {0} .gy. cu se smuni lo drata vi la'o gy. {1} .gy. .i seki'ubo lo vi se vasru na ka'e muvdu lo selci'a
 EpubNavigationErrors.TheFileBelongsToTheContainer	la'o gy. {0} .gy. cu pagbu lo vasru pe la'o gy. EPUB .gy. gi'e na ka'e se cmegau gi'e na ka'e se vimcu
 EpubNavigationErrors.TheFileIsStillReferenced	{1} da za'o sitna la'o gy. {0} .gy. .i mu'a la'o gy. {2} .gy. cu sitna .i ko pamoi galfi ja vimcu lo sitna
 EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied	lo datnyvei be lo cukta pu cenba pu lo nu gasnu .i ko krefu troci
@@ -912,7 +912,7 @@ EpubStructureErrors.ManifestItemCannotBeApplied	na ka'e pilno la'o gy. {0} .gy. 
 EpubStructureErrors.ManifestMediaTypeInvalid	zoi gy. {0} .gy. na datni klesi
 EpubStructureErrors.ManifestNavigationNeedsXhtml	lo cmima pe la'o gy. XHTML .gy. po'o ka'e pluta selci'a
 EpubStructureErrors.ManifestNavigationRepeated	pa cmima po'o ka'e pluta selci'a
-EpubStructureErrors.MetadataEntryCannotBeEdited	la'o gy. {0} .gy. cu claxu lo pamei vamji poi ka'e se gafygau .i ri na cenba
+EpubStructureErrors.MetadataEntryCannotBeEdited	la'o gy. {0} .gy. cu claxu lo pamei vamji poi ka'e se gafygau gi'e na cenba
 EpubStructureErrors.MetadataValueCannotBeEmpty	la'o gy. {0} .gy. na ka'e kunti .i la'o gy. BookProof .gy. cu ralte lo cukta datni gi'e na vimcu ri
 EpubStructureErrors.MetadataValueHasCharactersXmlCannotHold	la'o gy. {0} .gy. cu vasru lo lerfu poi na ka'e nenri la'o gy. XML .gy.
 EpubStructureErrors.OnlyBinaryImagesAndFontsCanBeReplaced	lo pixra pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. ku .e lo lertai pe la'o gy. TrueType .gy. .a la'o gy. OpenType .gy. .a la'o gy. WOFF .gy. .a la'o gy. WOFF2 .gy. po'o ka'e se basygau .i la'o gy. {0} .gy. cu me la'o gy. {1} .gy.
@@ -927,7 +927,7 @@ EpubStructureErrors.TheManifestChangedBeforeItWasApplied	lo bakfu pu cenba pu lo
 EpubStructureErrors.TheMetadataChangedBeforeItWasApplied	lo cukta datni pu cenba pu lo nu pilno lo se gafygau .i ko krefu kargau lo cukta datni
 EpubStructureErrors.ThePackageHasNoMetadataElement	lo bakfu selci'a cu claxu lo tcitypau po'u la'o gy. metadata .gy.
 EpubStructureErrors.TheReplacementExceedsTheResourceLimit	.ei lo basti na zmadu lo cukta datnyvei jimte no'u la'o gy. 64 MiB .gy.
-EpubStructureErrors.TheReplacementFormatDiffersFromTheResource	lo basti cu me la'o gy. {0} .gy. .i ku'i la'o gy. {1} .gy. cu me la'o gy. {2} .gy. .i ko cuxna lo datnyvei pe lo mintu tarmi tezu'e lo nu lo sitna .e lo vreji be ri cu stali lo ka drani
+EpubStructureErrors.TheReplacementFormatDiffersFromTheResource	lo basti cu me la'o gy. {0} .gy. .i ku'i la'o gy. {1} .gy. cu me la'o gy. {2} .gy. .i ko cuxna lo datnyvei pe lo mintu tarmi tezu'e lo nu lo sitna .e lo vreji be lo datnyvei cu stali lo ka drani
 EpubStructureErrors.TheReplacementHasTheSameBytesAs	lo bivmei be lo basti cu mintu lo bivmei be la'o gy. {0} .gy. .i no da pu cenba
 EpubStructureErrors.TheReplacementIsNotARecognizedImageOrFont	ko cuxna lo pixra pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. ku .a lo lertai pe la'o gy. TrueType .gy. .a la'o gy. OpenType .gy. .a la'o gy. WOFF .gy. .a la'o gy. WOFF2 .gy. ku tezu'e lo nu basti
 EpubStructureErrors.TheRevisionChangedBeforeWasReplaced	lo gafcku pu cenba pu lo nu basygau fi la'o gy. {0} .gy. .i ko krefu cuxna lo basti
@@ -939,7 +939,7 @@ EpubStructureText.ApplyMetadata	pilno lo cukta datni
 EpubStructureText.ApplyPageList	pilno lo papri liste
 EpubStructureText.ApplyTableOfContents	pilno lo ckupau liste
 EpubStructureText.BlocksMoved	pu muvgau lo se vasru .e lo samjo'e be ri la'o gy. {0} .gy. .i lo nu tolgau cu xruti lo se vasru
-EpubStructureText.BookCoverHelp	lo se cuxna pixra ba ckaji lo gacri selkai pe la'o gy. EPUB .gy. .i lo drata nu pilno ri vi lo lerpoi .e lo bivmei be ri na cenba
+EpubStructureText.BookCoverHelp	lo se cuxna pixra ba ckaji lo gacri selkai pe la'o gy. EPUB .gy. .i lo drata nu pilno lo pixra vi lo lerpoi .e lo bivmei be lo pixra na cenba
 EpubStructureText.BookCoverImage	gacri pixra
 EpubStructureText.BookHasNoCover	lo cukta cu skicu no gacri pixra
 EpubStructureText.BookMetadata	cukta datni
@@ -954,10 +954,10 @@ EpubStructureText.ContentsRowTarget	{0}
 EpubStructureText.ContentsRowTargetInSpine	{0} · tcidu porsi · {1}
 EpubStructureText.CurrentBookCover	cabna gacri · {0}
 EpubStructureText.DocumentTitle	cmene
-EpubStructureText.DocumentsMerged	pu jmina lo se vasru be la'o gy. {0} .gy. lo fanmo be la'o gy. {1} .gy. .i ro samjo'e be ri cu se ningau .i lo nu tolgau cu krefu sepygau ri
+EpubStructureText.DocumentsMerged	pu jmina lo se vasru be la'o gy. {0} .gy. lo fanmo be la'o gy. {1} .gy. .i ro samjo'e be lo se vasru cu se ningau .i lo nu tolgau cu krefu sepygau lo se vasru
 EpubStructureText.EditTableOfContents	gafygau lo ckupau liste
 EpubStructureText.FileName	cmene be lo datnyvei
-EpubStructureText.FileNameExplanation	ko pilno lo lerfu .e lo namcu lerfu .e lo vlajo'e .e lo cnita linji .e lo mokca .i lo datnyvei be lo cnino cmene cu stali lo datnyvau be ri gi'e ralte lo cmene fanmo .i ro samjo'e be ri cu se ningau ca lo mintu nu gasnu
+EpubStructureText.FileNameExplanation	ko pilno lo lerfu .e lo namcu lerfu .e lo vlajo'e .e lo cnita linji .e lo mokca .i lo datnyvei be lo cnino cmene cu stali lo datnyvau be lo datnyvei gi'e ralte lo cmene fanmo .i ro samjo'e be lo datnyvei cu se ningau ca lo mintu nu gasnu
 EpubStructureText.ImportCoverImage	nerbei lo pixra datnyvei…
 EpubStructureText.IndentContentsEntry	zengau lo cfacanlu
 EpubStructureText.ManifestHelp	gafygau lo steci cmene .e lo datni klesi .e lo selkai .i lo cnino steci cmene cu basti lo slabu vi lo tcidu porsi .e lo drata sitna pe lo bakfu .i ko cmegau fi lo cukta datnyvei tezu'e lo nu galfi la'o gy. href .gy.
@@ -995,7 +995,7 @@ EpubStructureText.SplitBeforeBlock	fendi pu lo vi bliku
 EpubStructureText.SplitBeforeBlockHeading	fendi la'o gy. {0} .gy. pu lo se cuxna bliku .i lo se lidne cu cnino selci'a
 EpubStructureText.StructureBlocks	selci'a bliku
 EpubStructureText.StructureBrokenLinks	spofu samjo'e: {0}
-EpubStructureText.StructureDraftInvalid	lo zaslerpoi be la'o gy. {0} .gy. cu vasru lo srera .i lo romoi drani lerpoi be ri cu se jarco
+EpubStructureText.StructureDraftInvalid	lo zaslerpoi be la'o gy. {0} .gy. cu vasru lo srera .i lo romoi drani lerpoi be lo selci'a cu se jarco
 EpubStructureText.StructureDraftOfPackage	lo zaslerpoi be lo bakfu na ka'e se tcidu .i seki'ubo lo se pilno stura cu se jarco .i {0}
 EpubStructureText.StructureLanguage	bangu · {0}
 EpubStructureText.StructureLinkFrom	{0} · nenri la'o gy. {1} .gy.
@@ -1023,7 +1023,7 @@ EpubStructureText.StructureTitle	cmene zoi gy. {0} .gy.
 EpubStructureText.StructureUsedBy	se pilno la'o gy. {0} .gy. to {1} toi
 EpubStructureText.StructureUses	pilno la'o gy. {0} .gy. to {1} toi
 EpubStructureText.TableOfContents	ckupau liste
-EpubStructureText.TableOfContentsExplanation	ro cmima cu samjo'e lo selci'a pe lo tcidu porsi .a lo pagbu cmene pe ri .i lo cmima cu cnita lo lidne cmima su'e pa senta .i lo cmima poi lidne lo lidne be ri lo tcidu porsi cu se barna .i lo liste po'u la'o gy. toc .gy. po'o ba krefu se ciska ca pa nu gasnu .i ka'e tolgau ri
+EpubStructureText.TableOfContentsExplanation	ro cmima cu samjo'e lo selci'a pe lo tcidu porsi .a lo pagbu cmene pe lo selci'a .i lo cmima cu cnita lo lidne cmima su'e pa senta .i lo cmima poi lidne lo lidne cmima lo tcidu porsi cu se barna .i lo liste po'u la'o gy. toc .gy. po'o ba krefu se ciska ca pa nu gasnu .i ka'e tolgau ri
 EpubStructureText.TocDeepestLevel	setca lo pagbu cmene
 EpubStructureText.TocGenerationHelp	lo cmima cu se zbasu fi lo pagbu cmene po'i lo tcidu porsi gi'e se jarco lo ckupau liste gafygau tezu'e lo nu do pajni .i lo tcita be lo ca zasti cmima .e lo drani se ciska be lo prenu cu stali .i no da se ciska pu lo nu do pilno
 EpubStructureText.TocHeadingLevels	1 – {0} moi pagbu cmene
@@ -1039,14 +1039,14 @@ EpubStructureText.ManifestChanged	pu ningau lo datnyvei liste .i {0} cmima pu ce
 EpubStructureText.ManifestCouldNotBeChanged	lo datnyvei liste na ka'e se galfi
 EpubStructureText.ManifestUnchanged	lo datnyvei liste na cenba
 EpubStructureText.Metadata	cukta datni
-EpubStructureText.MetadataChanged	lo cukta datni pu cenba .i ka'e tolgau ri .i lo nu rejgau cu ralte ri vi lo selgu'a
+EpubStructureText.MetadataChanged	lo cukta datni pu cenba .i ka'e tolgau la'e di'u .i lo nu rejgau cu ralte lo nuncne vi lo selgu'a
 EpubStructureText.MetadataCouldNotBeChanged	lo cukta datni na ka'e se galfi .i {0}
 EpubStructureText.MetadataUnchanged	lo cukta datni na cenba
-EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument	ko kargau lo gafcku pe la'o gy. EPUB .gy. zi'e poi vasru lo pluta selci'a tezu'e lo nu gafygau lo ckupau liste be ri
+EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument	ko kargau lo gafcku pe la'o gy. EPUB .gy. zi'e poi vasru lo pluta selci'a tezu'e lo nu gafygau lo ckupau liste be lo gafcku
 EpubStructureText.PageListChanged	pu pilno lo papri liste noi vasru {0} papri
 EpubStructureText.PageListCouldNotBeChanged	lo papri liste na ka'e se galfi
 EpubStructureText.PageListUnchanged	lo papri liste na cenba
-EpubStructureText.TableOfContentsChanged	lo ckupau liste pu cenba .i ka'e tolgau ri .i lo nu rejgau cu ralte ri vi lo selgu'a
+EpubStructureText.TableOfContentsChanged	lo ckupau liste pu cenba .i ka'e tolgau la'e di'u .i lo nu rejgau cu ralte lo nuncne vi lo selgu'a
 EpubStructureText.TableOfContentsCouldNotBeChanged	lo ckupau liste na ka'e se galfi .i {0}
 EpubStructureText.TableOfContentsUnchanged	lo ckupau liste na cenba
 EpubStructureText.TocHeadingsSkipped	{0} .i {1} pagbu cmene cu claxu lo steci cmene gi'e na se pilno
@@ -1057,25 +1057,25 @@ EpubStructureText.ReplaceResourceTitle	basygau fi la'o gy. {0} .gy.
 EpubStructureText.ReplacementKeepsThePathReferencesAndManifestEntry	lo nu basygau cu ralte lo vi pluta .e lo sitna be ri .e lo vreji be ri pe lo datnyvei liste .i lo nu tolgau cu xruti lo purci bivmei
 EpubStructureText.ResourceCouldNotBeReplaced	na ka'e basygau fi lo cukta datnyvei .i {0}
 EpubStructureText.ResourceMetadataInInspector	{0} · {1} · datni be lo cukta datnyvei · selkai tanbo
-EpubStructureText.ResourceReplaced	{1:N0} bivmei pu basti la'o gy. {0} .gy. .i lo pluta .e lo sitna .e lo vreji be ri pe lo datnyvei liste na cenba .i lo nu tolgau cu xruti lo purci bivmei
-EpubStructureText.SelectARevisionImageOrFontInBookToReplaceIt	ko cuxna lo pixra .a lo lertai pe lo gafcku lo cukta tanbo tezu'e lo nu basygau fi ri
+EpubStructureText.ResourceReplaced	{1:N0} bivmei pu basti la'o gy. {0} .gy. .i lo pluta .e lo sitna .e lo vreji be lo datnyvei pe lo datnyvei liste na cenba .i lo nu tolgau cu xruti lo purci bivmei
+EpubStructureText.SelectARevisionImageOrFontInBookToReplaceIt	ko cuxna lo pixra .a lo lertai pe lo gafcku lo cukta tanbo tezu'e lo nu basygau fi lo se cuxna
 EpubStructureText.AddDocument	jmina lo selci'a
 EpubStructureText.FindReferences	sisku lo sitna
 EpubStructureText.MoveEarlierInSpine	lidne muvgau vi lo tcidu porsi
 EpubStructureText.MoveLaterInSpine	se lidne muvgau vi lo tcidu porsi
 EpubStructureText.RemoveFile	vimcu lo datnyvei
 EpubStructureText.RenameFile	cmegau fi lo datnyvei
-EpubStructureText.DocumentAdded	pu jmina la'o gy. {0} .gy. .i lo nu tolgau cu vimcu ri
-EpubStructureText.DocumentMoved	pu muvgau la'o gy. {0} .gy. vi lo tcidu porsi .i lo nu tolgau cu xruti ri
+EpubStructureText.DocumentAdded	pu jmina la'o gy. {0} .gy. .i lo nu tolgau cu vimcu lo se jmina
+EpubStructureText.DocumentMoved	pu muvgau la'o gy. {0} .gy. vi lo tcidu porsi .i lo nu tolgau cu xruti lo purci porsi
 EpubStructureText.FileOperationFailed	lo datnyvei nu gasnu na se pilno .i {0}
-EpubStructureText.FileRemoved	pu vimcu la'o gy. {0} .gy. .e lo vreji be ri pe lo datnyvei liste .i lo nu tolgau cu xruti ri
+EpubStructureText.FileRemoved	pu vimcu la'o gy. {0} .gy. .e lo vreji be ri pe lo datnyvei liste .i lo nu tolgau cu xruti lo se vimcu
 EpubStructureText.FileRenamed	pu cmegau la'o gy. {1} .gy. la'o gy. {0} .gy. .i ro samjo'e be ri cu se ningau .i lo nu tolgau cu xruti lo slabu cmene
 EpubStructureText.NewDocumentTitle	cnino selci'a
 EpubStructureText.SectionBreakHeading	fendi la'o gy. {0} .gy. vi lo ci'astu .i lo se lidne cu cnino selci'a
 EpubStructureText.SectionBreakInserted	pu fendi la'o gy. {0} .gy. .i lo se lidne pagbu cu nenri la'o gy. {1} .gy. noi se lidne lo krasi lo tcidu porsi .i lo samjo'e be lo steci cmene poi pu muvdu cu se ningau
 EpubStructureText.SectionBreakTargetChanged	lo krasi .a lo ci'astu pu cenba ca lo nu cmegau fi lo cnino selci'a .i no da pu se fendi
 EpubStructureText.ReplaceTheSelectedImageOrFont	basygau fi lo se cuxna pixra ja lertai
-EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be ri
+EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be lo gafcku
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	ko pilno ja renro lo zaslerpoi be lo bakfu selci'a pu lo nu gafygau lo cukta datni
 EpubStructureText.EditBookMetadata	gafygau lo cukta datni
 EpubStructureText.AddADocumentAfterTheSelection	jmina lo selci'a ba lo se cuxna
@@ -1083,7 +1083,7 @@ EpubStructureText.RenameTheSelectedFile	cmegau fi lo se cuxna datnyvei
 EpubStructureText.RemoveTheSelectedFile	vimcu lo se cuxna datnyvei
 EpubStructureText.MoveTheSelectedDocumentEarlier	muvgau lo se cuxna selci'a lo lidne
 EpubStructureText.MoveTheSelectedDocumentLater	muvgau lo se cuxna selci'a lo se lidne
-EpubStructureText.OpenAnEPUBRevisionToChangeItsFiles	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be ri
+EpubStructureText.OpenAnEPUBRevisionToChangeItsFiles	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be lo gafcku
 EpubStructureText.SelectARevisionFileInBook	ko pamoi cuxna lo datnyvei pe lo gafcku lo cukta tanbo
 EpubStructureText.RibbonSectionBreak	pagbu sepli
 EpubStructureText.FindReferencesToTheSelectedFile	sisku lo sitna be lo se cuxna datnyvei
@@ -1171,12 +1171,12 @@ FindingsText.ValidationRule	javni · {0}
 FindingsText.ValidationStale	to'e cabna drani cipra
 FindingsText.ValidationStaleSuffix	 · to'e cabna jalge .i ko drani cipra
 FindingsText.ValidationStaleSummary	to'e cabna jalge · ko drani cipra
-FindingsText.VerifiedGeneratedStylesHelp	curmi tu'a lo klesi pe lo na'e se galfi tarmi liste poi la'o gy. BookProof .gy. zbasu ke'a fi lo se cmene tarmi .a lo sirji se tamgau .i .ei lo se ciska be ri cu pilno lo selkai pe la'o gy. CSS .gy. zi'e poi lo vi javni selcmi cu curmi .i lo lidne valsi be lo klesi po'o na banzu lo nu curmi
+FindingsText.VerifiedGeneratedStylesHelp	curmi tu'a lo klesi pe lo na'e se galfi tarmi liste poi la'o gy. BookProof .gy. zbasu ke'a fi lo se cmene tarmi .a lo sirji se tamgau .i .ei lo se ciska be lo tarmi liste cu pilno lo selkai pe la'o gy. CSS .gy. zi'e poi lo vi javni selcmi cu curmi .i lo lidne valsi be lo klesi po'o na banzu lo nu curmi
 FindingsText.WarningLabel	kajde
 FindingsText.WarningsFilter	kajde
 FindingsText.AccessibilityFindingsStale	lo cukta pu cenba ba lo nu cipra .i ko krefu cipra
 FindingsText.CouldNotOpenValidationProblemMessage	na ka'e kargau lo nabmi pe lo drani cipra .i {0}
-FindingsText.ThisIsABookWideFindingWithoutOneSource	lo vi se facki cu srana lo mulno cukta gi'e claxu lo pamei krasi stuzi .i ko pajni lo javni .e lo satci datni be ri
+FindingsText.ThisIsABookWideFindingWithoutOneSource	lo vi se facki cu srana lo mulno cukta gi'e claxu lo pamei krasi stuzi .i ko pajni lo javni .e lo satci datni be lo se facki
 FindingsText.ValidationProblemIsStaleRunValidationAndSelectThe	lo nabmi pe lo drani cipra cu to'e cabna .i ko drani cipra gi'e cuxna lo cabna se facki
 FindingsText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding	lo te cipra krasi pu cenba .i ko drani cipra pu lo nu klama lo vi se facki
 FindingsText.NoValidationSnapshotIsAvailableRunValidationFirst	no vreji be lo drani cipra cu bredi .i ko pamoi drani cipra
@@ -1321,14 +1321,14 @@ FormattingText.IDClass	{0}\n\nsteci cmene: {1}\nklesi: {2}
 FormattingText.IncreaseValue	zengau lo ni {0}
 FormattingText.InlineFormattingCleared	pu vimcu lo sirji nenri se tamgau lo cabna zaslerpoi
 FormattingText.InlineFormattingCopied	pu fukygau fi lo nenri se tamgau .i ko cuxna lo te pilno lerpoi .ibabo ko pilno lo fukpi be lo nenri se tamgau
-FormattingText.InlineFormattingUpdatedDraft	pu ningau lo nenri se tamgau lo kampu zaslerpoi .i ka'e tolgau ri .i ko pilno tezu'e lo nu ningau lo cukta
+FormattingText.InlineFormattingUpdatedDraft	pu ningau lo nenri se tamgau lo kampu zaslerpoi .i ka'e tolgau la'e di'u .i ko pilno tezu'e lo nu ningau lo cukta
 FormattingText.InspectedElementSuffix	 · tcitypau · {0}
 FormattingText.InvalidUnicodeCodePoint	ko ciska lo lerfu namcu pe la'o gy. Unicode .gy. zi'e poi ka'e nenri la'o gy. XHTML .gy.
 FormattingText.InvisibleCharacter	[na'e se viska]
 FormattingText.JoinOcrLineWraps	jongau lo linji poi la'a se sepli lo pirtcidu
 FormattingText.KeepExistingTag	ralte lo ca zasti tcita
 FormattingText.LeftIndent	zunle cfacanlu
-FormattingText.LineSpacingApplied	pu galfi lo linji ni sepli be lo se cuxna jufpoi · lo nu tolgau cu xruti ri
+FormattingText.LineSpacingApplied	pu galfi lo linji ni sepli be lo se cuxna jufpoi · lo nu tolgau cu xruti lo ni sepli
 FormattingText.LineSpacingDouble	remei
 FormattingText.LineSpacingSingle	pamei
 FormattingText.LowHighQuotes	cnita ja gapru sitna sinxa
@@ -1337,8 +1337,8 @@ FormattingText.MixedFormattingValues	mixre
 FormattingText.MixedStylePropertyValues	{0} — mixre · {1}
 FormattingText.ModifyNamedStyleAction	gafygau la'o gy. {0} .gy. …
 FormattingText.ModifyStyle2	gafygau lo tarmi
-FormattingText.NamedStyleDeleted	pu vimcu lo na'e se pilno se cmene tarmi .i ka'e tolgau ri
-FormattingText.NamedStyleUpdatedFromSelection	pu ningau la'o gy. {0} .gy. fi'o krasi lo se cuxna .i lo sepli jibni se tamgau cu se ralte .i ka'e tolgau ri
+FormattingText.NamedStyleDeleted	pu vimcu lo na'e se pilno se cmene tarmi .i ka'e tolgau la'e di'u
+FormattingText.NamedStyleUpdatedFromSelection	pu ningau la'o gy. {0} .gy. fi'o krasi lo se cuxna .i lo sepli jibni se tamgau cu se ralte .i ka'e tolgau lo nu ningau
 FormattingText.NoNamedClassSuffix	 · no se cmene klesi
 FormattingText.NoParagraphSelected	no jufpoi cu se cuxna
 FormattingText.NoUnusedStyles	lo cukta cu vasru no na'e se pilno tarmi poi lo pilno cu zbasu ke'a
@@ -1351,7 +1351,7 @@ FormattingText.NormalizeWhitespaceKeepNonbreaking	ralte lo na'e porpi canlu
 FormattingText.OcrSubstitutionHelp	lo satci basti poi na sarcu .i pa da nenri ro linji .i zoi gy. old => new .gy. .i lo javni cu se pilno po'i lo liste gi'e satci mapti lo lerfu nilbra .i lo nu fadgau lo lerfu barna cu noroi smadi lo se claxu barna
 FormattingText.OcrSubstitutions	satci basti be lo se pirtcidu
 FormattingText.OptimizationAfter	balvi
-FormattingText.OptimizationApplied	pu pilno lo nu xagzengau lo tarmi kei {0} datnyvei .i ka'e tolgau ri
+FormattingText.OptimizationApplied	pu pilno lo nu xagzengau lo tarmi kei {0} datnyvei .i ka'e tolgau la'e di'u
 FormattingText.OptimizationBefore	purci
 FormattingText.OptimizationConservative	kurji nu cikre
 FormattingText.OptimizationConsolidate	jongau lo se zbasu se tamgau
@@ -1366,16 +1366,16 @@ FormattingText.OptimizationScope	kuspe
 FormattingText.OptimizationStyleName	cmene be lo se zanru tarmi
 FormattingText.OptimizationSummary	{0} selkai pu se vimcu · {1} la'o gy. span .gy. pu se vimcu · {2} la'o gy. span .gy. pu se jongau · {3} na'e se pilno javni pu se vimcu · {4} morna pu se jongau · {5} da na se pilno
 FormattingText.PageBreakInserted	lo se cuxna jufpoi ca krasi lo cnino papri va'o lo nu tcidu lo papri .i lo nu tolgau cu vimcu lo papri sepli
-FormattingText.ParagraphAlignmentApplied	pu sirgau lo se cuxna jufpoi sepi'o lo klesi pe la'o gy. CSS .gy. zi'e poi ka'e krefu se pilno · lo nu tolgau cu xruti ri
+FormattingText.ParagraphAlignmentApplied	pu sirgau lo se cuxna jufpoi sepi'o lo klesi pe la'o gy. CSS .gy. zi'e poi ka'e krefu se pilno · lo nu tolgau cu xruti lo jufpoi
 FormattingText.ParagraphChangeCouldNotBeApplied	na ka'e pilno lo nuncne be lo jufpoi .i {0}
 FormattingText.ParagraphStyleAppliedReusableCSSUndoAvailable	pu pilno lo jufpoi tarmi · CSS poi ka'e krefu se pilno · ka'e tolgau
 FormattingText.ParagraphStyles	jufpoi tarmi
 FormattingText.ParagraphTag	jufpoi tcita
-FormattingText.ParagraphTagChanged	pu galfi lo tcita be lo se cuxna jufpoi · lo nu tolgau cu xruti ri
+FormattingText.ParagraphTagChanged	pu galfi lo tcita be lo se cuxna jufpoi · lo nu tolgau cu xruti lo tcita
 FormattingText.PreparingTypographyPreview	ca'o bredi gasnu lo nu purja'o lo nu cikre…
 FormattingText.PreviewTypographyCorrections	purja'o lo nu cikre
 FormattingText.PropertySourceInherited	se cerda fi la'o gy. {0} .gy. · {1}
-FormattingText.PropertySourceLocal	se cuxna vi lo vi tcitypau to tcita selkai la'o gy. style .gy. toi · {0} .i ri basti lo tarmi be lo tcitypau
+FormattingText.PropertySourceLocal	se cuxna vi lo vi tcitypau to tcita selkai la'o gy. style .gy. toi · {0} .i lo vi se cuxna cu basti lo tarmi be lo tcitypau
 FormattingText.PropertySourceRule	se cuxna la'o gy. {0} .gy. noi nenri la'o gy. {1} .gy. vi lo {2} moi linji · {3}
 FormattingText.QuotationChoice	{0} … {1}   {2}
 FormattingText.QuotationMarksInserted	pu setca lo sitna sinxa
@@ -1424,7 +1424,7 @@ FormattingText.SelectedText	se cuxna lerpoi
 FormattingText.SoftHyphenMarker	[mipri vlajo'e]
 FormattingText.SpaceAfter	balvi canlu
 FormattingText.SpaceBefore	purci canlu
-FormattingText.StyleCreatedFromSelection	pu zbasu lo tarmi po'u la'o gy. {0} .gy. noi la'o gy. {1} .gy. cu cu'avla ke'a .i ko pilno ri sepi'o lo jarco liste
+FormattingText.StyleCreatedFromSelection	pu zbasu lo tarmi po'u la'o gy. {0} .gy. noi la'o gy. {1} .gy. cu cu'avla ke'a .i ko pilno lo tarmi sepi'o lo jarco liste
 FormattingText.StyleDeclaredAndInherited	lo vi tarmi cu skicu {0} selkai .i {1} da se cerda fi lo cukta
 FormattingText.StyleFromSelectionHelp	lo cnino tarmi po'u la'o gy. {0} .gy. cu se krasi la'o gy. {1} .gy. .i ko snigau lo jibni selkai poi lo tarmi ba skicu ke'a .i lo se cuxna jufpoi .e lo drata tarmi na cenba
 FormattingText.StyleFromSelectionName	{0} klesi
@@ -1441,7 +1441,7 @@ FormattingText.StyleInventoryEffect	jalge vi lo pamoi se pilno
 FormattingText.StyleInventoryEmpty	lo cukta cu claxu lo klesi
 FormattingText.StyleInventoryFindInstances	sisku lo se pilno…
 FormattingText.StyleInventoryGoToUse	klama lo pamoi se pilno
-FormattingText.StyleInventoryHelp	ro klesi pe lo cukta .i lo krasi be ri .e lo javni poi sitna ri .e lo ni ri se pilno .e lo jalge be ri bei vi lo pamoi se pilno cu se jarco
+FormattingText.StyleInventoryHelp	ro klesi pe lo cukta .i lo krasi be lo klesi .e lo javni poi sitna ri .e lo ni ri se pilno .e lo jalge be ri bei vi lo pamoi se pilno cu se jarco
 FormattingText.StyleInventoryModify	gafygau lo ve skicu…
 FormattingText.StyleInventoryNoRules	no tarmi liste be lo cukta cu skicu lo vi klesi
 FormattingText.StyleInventoryNoStyle	lo tarmi liste cu claxu lo tarmi be lo vi klesi .i seki'ubo ri se gafygau vi lo krasi datnyvei be ri
@@ -1459,8 +1459,8 @@ FormattingText.StyleLibraryExportAction	barbei
 FormattingText.StyleLibraryExportHelp	lo se barna ve skicu cu se ciska fi lo tarmi ckusro noi se farvi namcu gi'e ka'e se nerbei lo drata cukta ku'o fi'o kansa lo cu'avla .e lo merli .e lo vamji pe la'o gy. CSS .gy. .i lo cukta na cenba
 FormattingText.StyleLibraryExported	pu barbei {0} tarmi ve skicu la'o gy. {1} .gy.
 FormattingText.StyleMergeAction	jongau
-FormattingText.StyleMergeHelp	lo tarmi poi skicu lo mintu tcita .e lo mintu selkai cu se barna ca lo krasi .i lo pagbu cmene .e lo se sitna .e lo drata pagbu cu stali lo ka sepli pu lo nu do snigau ri
-FormattingText.StyleMergeMembers	lo tarmi poi ba se jongau fi ri
+FormattingText.StyleMergeHelp	lo tarmi poi skicu lo mintu tcita .e lo mintu selkai cu se barna ca lo krasi .i lo pagbu cmene .e lo se sitna .e lo drata pagbu cu stali lo ka sepli pu lo nu do snigau lo pagbu
+FormattingText.StyleMergeMembers	lo tarmi poi ba se jongau fi lo vi tarmi
 FormattingText.StyleMergeSummary	{0} sitna ba muvdu lo se stali tarmi .i {1} ve skicu ba cliva lo tarmi liste
 FormattingText.StyleMergeSurvivor	stali tarmi
 FormattingText.StyleName	cmene
@@ -1472,8 +1472,8 @@ FormattingText.StyleOriginNamed	se cmene tarmi
 FormattingText.StyleOriginUndefined	na'e se skicu
 FormattingText.StyleParagraphCount	{0} ¶
 FormattingText.StylePreview	purja'o lo tarmi
-FormattingText.StyleRenamed	lo tarmi ca se cmene la'o gy. {0} .gy. .i lo cu'avla be ri no'u la'o gy. {1} .gy. na cenba
-FormattingText.StyleReplaced	pu basygau la'o gy. {2} .gy. {0} sitna be la'o gy. {1} .gy. .i lo nu tolgau cu xruti ri
+FormattingText.StyleRenamed	lo tarmi ca se cmene la'o gy. {0} .gy. .i lo cu'avla be lo tarmi no'u la'o gy. {1} .gy. na cenba
+FormattingText.StyleReplaced	pu basygau la'o gy. {2} .gy. {0} sitna be la'o gy. {1} .gy. .i lo nu tolgau cu xruti lo sitna
 FormattingText.StyleReplacementAction	basygau
 FormattingText.StyleReplacementDocument	cabna selci'a ({0})
 FormattingText.StyleReplacementHelp	lo klesi be lo se cuxna tarmi po'o cu cenba vi ro mapti tcitypau .i lo drata klesi .e lo nenri tarmi .e lo jibni nuncne cu stali .i lo nu basygau cu me pa nu gasnu gi'e ka'e se tolgau
@@ -1483,17 +1483,17 @@ FormattingText.StyleReplacementSource	basygau fi lo tarmi
 FormattingText.StyleReplacementSummary	{0} sitna ba se basygau .i {1} da se ralte
 FormattingText.StyleReplacementTarget	basti tarmi
 FormattingText.StyleSeedOverrides	{0} (lo cabna tarmi cu pilno {1})
-FormattingText.StyleUpdateHelp	ko ningau lo kampu tarmi po'u la'o gy. {0} .gy. to {1} toi fi'o krasi {2} se cuxna jufpoi .i {3} tcitypau vi lo mulno cukta cu pilno ri .i lo se barna jibni selkai po'o ba se setca fi lo tarmi .i lo mixre setca stuzi cu nitcu lo satci vamji .i lo sepli jibni nuncne cu stali .i lo nu rivbi na galfi lo cukta
+FormattingText.StyleUpdateHelp	ko ningau lo kampu tarmi po'u la'o gy. {0} .gy. to {1} toi fi'o krasi {2} se cuxna jufpoi .i {3} tcitypau vi lo mulno cukta cu pilno lo tarmi .i lo se barna jibni selkai po'o ba se setca fi lo tarmi .i lo mixre setca stuzi cu nitcu lo satci vamji .i lo sepli jibni nuncne cu stali .i lo nu rivbi na galfi lo cukta
 FormattingText.StyleUsageContextChanged	lo cukta pu cenba ca lo nu lo tarmi nu pilno cu kalri .i ko krefu kargau lo tarmi nu pilno
 FormattingText.StyleUsageDescription	{1} jufpoi cu pilno la'o gy. {0} .gy.
-FormattingText.StyleUsageHelp	kancu ro tcitypau be lo se pilno cukta be'o poi ckaji lo klesi be lo tarmi .i lo nenri se pilno .e lo tcitypau be lo so'o klesi ji'a se kancu .i lo jufpoi poi claxu lo tarmi klesi cu pilno lo fadni tarmi be lo tcita be ri
+FormattingText.StyleUsageHelp	kancu ro tcitypau be lo se pilno cukta be'o poi ckaji lo klesi be lo tarmi .i lo nenri se pilno .e lo tcitypau be lo so'o klesi ji'a se kancu .i lo jufpoi poi claxu lo tarmi klesi cu pilno lo fadni tarmi be lo tcita be lo jufpoi
 FormattingText.StyleUsageNone	lo vi tarmi na se pilno lo cukta
 FormattingText.StyleUsageRow	{0} — {1} se pilno
 FormattingText.StyleUseOpened	pu kargau la'o gy. {0} .gy. vi lo {1} moi jufpoi noi pilno lo tarmi
 FormattingText.StyleUseRow	{0} · {1} moi jufpoi · <{2}> {3}
-FormattingText.StyleUsedByElements	{0} tcitypau vi lo vi cukta cu pilno lo vi tarmi .i lo nu rejgau cu galfi ro ri
-FormattingText.StylesImported	pu nerbei {0} tarmi ve skicu zo'e la'o gy. {1} .gy. .i lo nu tolgau cu vimcu ri
-FormattingText.StylesMerged	pu jongau {0} tarmi la'o gy. {1} .gy. .i {2} sitna pu muvdu .i lo nu tolgau cu xruti ri
+FormattingText.StyleUsedByElements	{0} tcitypau vi lo vi cukta cu pilno lo vi tarmi .i lo nu rejgau cu galfi ro lo tcitypau
+FormattingText.StylesImported	pu nerbei {0} tarmi ve skicu zo'e la'o gy. {1} .gy. .i lo nu tolgau cu vimcu lo ve skicu
+FormattingText.StylesMerged	pu jongau {0} tarmi la'o gy. {1} .gy. .i {2} sitna pu muvdu .i lo nu tolgau cu xruti lo tarmi .e lo sitna
 FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	lo nu pajni lo se nelci\nlo se cmene tarmi cu rinka lo nu lo cukta be do cu dunli
 FormattingText.TypographyChangeRow	{0} → {1} · {2}
 FormattingText.TypographyCorrectionsHelp	lo nuncne cu se gasnu ba lo nu purja'o .e lo nu pilno po'o .i ko cuxna lo bangu tezu'e lo nu ciska lo sitna sinxa .e lo nu jongau lo valsi .e lo javni be lo pirtcidu .i lo lerpoi be bau lo drata bangu na cenba .i lo lerpoi poi claxu lo bangu tcita cu pilno lo se cuxna bangu .i lo glico .e la .srpskis. .e lo dotco .e lo fraso cu ckaji lo fadni sitna sinxa tadji .i lo mifra .e lo sitna .e lo tcita cu se bandu
@@ -1516,7 +1516,7 @@ FormattingText.UnicodeSection	pagbu sinxa
 FormattingText.UnicodeTrademark	canja cmene sinxa
 FormattingText.UnusedStyleRow	{0} ({1})
 FormattingText.UnusedStylesHelp	no lo selci'a pe la'o gy. XHTML .gy. ku .e no lo nenri pixra pe la'o gy. SVG .gy. ku .e no lo nenri tarmi liste be lo cukta cu sitna lo vi tarmi poi lo pilno cu zbasu ke'a .i lo se barna tarmi po'o ba se vimcu ca pa nu gasnu .i ka'e tolgau ri
-FormattingText.UnusedStylesRemoved	pu vimcu {0} na'e se pilno tarmi .i lo nu tolgau cu xruti ri
+FormattingText.UnusedStylesRemoved	pu vimcu {0} na'e se pilno tarmi .i lo nu tolgau cu xruti lo tarmi
 FormattingText.UnusedStylesUncertain	lo sitna pe la'o gy. {0} .gy. na ka'e se tcidu gi'e cumki pilno lo vi tarmi .i lo tarmi cu se ralte pu lo nu do snigau ri
 FormattingText.UpdateEveryParagraphUsingThisStyleExportUsesA	ningau ro jufpoi poi pilno lo vi tarmi .i lo nu barbei cu pilno lo klesi pe la'o gy. CSS .gy. zi'e poi ka'e krefu se pilno
 FormattingText.UpdateNamedStyle	ningau lo se cmene tarmi
@@ -1529,7 +1529,7 @@ FormattingText.BookColorInvalid	ko ciska xa lerfu be lo paxamei ciste namcu tezu
 FormattingText.BookColorLink	samjo'e
 FormattingText.BookColorPaper	papri trixe
 FormattingText.BookColorText	ralju lerpoi
-FormattingText.BookColorsApplied	pu pilno lo cukta skari po'u la'o gy. {0} .gy. .i lo se platu poi balvi se pilno cu ralte ri
+FormattingText.BookColorsApplied	pu pilno lo cukta skari po'u la'o gy. {0} .gy. .i lo se platu poi balvi se pilno cu ralte lo skari
 FormattingText.BookDesignExported	pu barbei lo se platu po'u la'o gy. {0} .gy. la'o gy. {1} .gy.
 FormattingText.BookDesignImportCollision	la'o gy. {0} .gy. ca se pilno cmene .i seki'ubo lo se platu cu se nerbei fi'o cmene la'o gy. {1} .gy.
 FormattingText.BookDesignImportNoPalette	lo datnyvei cu claxu lo skari selcmi
@@ -1539,12 +1539,12 @@ FormattingText.BookDesignImported	pu nerbei lo se platu po'u la'o gy. {0} .gy.
 FormattingText.BookDesignRenamed	lo se platu ca se cmene la'o gy. {0} .gy.
 FormattingText.BookPaletteName	cmene be lo skari selcmi
 FormattingText.BookPalettePreview	purja'o lo cukta skari
-FormattingText.BookThemeApplied	pu pilno lo cukta skari morna lo se cmene tarmi pe la'o gy. EPUB .gy. .i lo jibni se tamgau .e la'o gy. CSS .gy. pe lo finti zi'e poi se nerbei cu se ralte .i ka'e tolgau ri
-FormattingText.BookThemeDeleted	pu vimcu lo se rejgau cukta skari morna .i lo cabna se tamgau be lo lerpoi na cenba .i ka'e tolgau ri
+FormattingText.BookThemeApplied	pu pilno lo cukta skari morna lo se cmene tarmi pe la'o gy. EPUB .gy. .i lo jibni se tamgau .e la'o gy. CSS .gy. pe lo finti zi'e poi se nerbei cu se ralte .i ka'e tolgau lo nu pilno
+FormattingText.BookThemeDeleted	pu vimcu lo se rejgau cukta skari morna .i lo cabna se tamgau be lo lerpoi na cenba .i ka'e tolgau lo nu vimcu
 FormattingText.BookThemeName	cmene be lo se rejgau tarmi selcmi
 FormattingText.BookThemePreviewSummary	{0} tarmi ve skicu cu nenri lo vi selcmi .i lo nu pilno cu ningau lo vi kampu ve skicu lo mulno cukta .i lo jibni nuncne .e lo se nerbei pe la'o gy. CSS .gy. cu stali
-FormattingText.BookThemeSaved	pu rejgau lo cabna selcmi be lo se cmene tarmi be'o fo lo vi cukta pe la'o gy. EPUB .gy. .i ka'e tolgau ri
-FormattingText.BookThemesExplanation	lo vi skari morna cu galfi lo ve skicu be lo se cmene tarmi pe la'o gy. EPUB .gy. ca lo nu do pilno ri kei po'o .i lo nu rejgau cu ralte lo cabna tarmi .i lo nu vimcu lo se rejgau selcmi na galfi lo se pilno pe la'o gy. CSS .gy. .i lo jvinu be lo samselpla .e lo se zmanei tcidu tcini cu sepli
+FormattingText.BookThemeSaved	pu rejgau lo cabna selcmi be lo se cmene tarmi be'o fo lo vi cukta pe la'o gy. EPUB .gy. .i ka'e tolgau la'e di'u
+FormattingText.BookThemesExplanation	lo vi skari morna cu galfi lo ve skicu be lo se cmene tarmi pe la'o gy. EPUB .gy. ca lo nu do pilno lo skari morna kei po'o .i lo nu rejgau cu ralte lo cabna tarmi .i lo nu vimcu lo se rejgau selcmi na galfi lo se pilno pe la'o gy. CSS .gy. .i lo jvinu be lo samselpla .e lo se zmanei tcidu tcini cu sepli
 FormattingText.BookUsesDesignColors	pu vimcu lo skari selcmi be lo cukta .i lo skari cu se jitro lo se pilno se platu
 FormattingText.CustomBookPalette	steci skari selcmi
 FormattingText.DeleteBookTheme	vimcu lo se rejgau skari morna
@@ -1553,7 +1553,7 @@ FormattingText.DesignInheritedValue	ralju lerpoi · {0}
 FormattingText.DesignPageLayout	papri stuzi morna
 FormattingText.DesignPaper	pelji skari
 FormattingText.DesignRoles	pagbu lo se platu
-FormattingText.DesignRolesHelp	ko cuxna lo pagbu be lo cukta gi'e cuxna lo steci vamji be ri .i va'o lo nu lo setca stuzi cu kunti kei lo cukta cu jitro lo selkai .i lo nu rejgau cu sorcu lo se platu gi'e na pilno ri
+FormattingText.DesignRolesHelp	ko cuxna lo pagbu be lo cukta gi'e cuxna lo steci vamji be lo pagbu .i va'o lo nu lo setca stuzi cu kunti kei lo cukta cu jitro lo selkai .i lo nu rejgau cu sorcu lo se platu gi'e na pilno ri
 FormattingText.FirstLineIndent	pamoi linji cfacanlu
 FormattingText.GalleryBodySample	jufpoi mupli
 FormattingText.GalleryChapterSample	pamoi ckupau
@@ -1601,7 +1601,7 @@ FormattingText.ChooseStylesToMerge	ko cuxna su'o tarmi poi ba se jongau zi'e poi
 FormattingText.ImportedStyleCopyName	{0} ({1})
 FormattingText.NoStyleReferencesToReplace	no tcitypau vi lo se cuxna kuspe ka'e pilno lo basti tarmi
 FormattingText.NoStylesChosenForImport	ko cuxna su'o tarmi poi ba se nerbei
-FormattingText.StyleImportActionNotAllowed	la'o gy. {0} .gy. na ka'e se nerbei fi'o tadji la'e di'u .i ko jmina lo fukpi gi'a na'e pilno ri
+FormattingText.StyleImportActionNotAllowed	la'o gy. {0} .gy. na ka'e se nerbei fi'o tadji la'e di'u .i ko jmina lo fukpi gi'a na'e pilno lo go'i
 FormattingText.StyleReplacementBlockedByDrafts	ko pilno ja renro lo zaslerpoi be la'o gy. {0} .gy. pu lo nu basygau fi lo tarmi be ri
 FormattingText.TheStyleLibraryCannotBeRead	lo tarmi ckusro na ka'e se tcidu .i ri nitcu lo ve skicu pe lo frica steci cmene .e lo se curmi pe la'o gy. CSS .gy.
 FormattingText.TheStyleLibraryMustUseADifferentPath	.ei lo pluta be lo tarmi ckusro na du lo pluta be lo kracku .a lo gafcku .a la'o gy. PDF .gy. .a lo krasi datnyvei be lo selgu'a
@@ -1613,7 +1613,7 @@ FormattingText.StyleUpdateRequiresMatchingParagraphs	ko cuxna lo jufpoi poi ro k
 FormattingText.BookClassStylesCannotBeRenamed	la'o gy. {0} .gy. cu klesi fi lo tarmi liste be lo cukta .i ko cmegau fi lo klesi vi lo krasi
 FormattingText.OnlyUnusedUserStylesCanBeDeleted	lo na'e se pilno tarmi poi la'o gy. BookProof .gy. zbasu ke'a po'o ka'e se vimcu .i ko fukygau fi lo se nerbei tarmi tezu'e lo nu jitro lo sepli fukpi
 FormattingText.StyleIsStillUsed	lo vi tarmi za'o se pilno lo cukta .i ko pilno lo drata tarmi lo go'i jufpoi pu lo nu vimcu
-FormattingText.StyleUsageCannotBeVerified	na ka'e birti lo du'u lo tarmi cu se pilno kei ca lo nu lo samselpla .a lo na'e se tcidu pe la'o gy. XML .gy. ka'e sitna ri
+FormattingText.StyleUsageCannotBeVerified	na ka'e birti lo du'u lo tarmi cu se pilno kei ca lo nu lo samselpla .a lo na'e se tcidu pe la'o gy. XML .gy. ka'e sitna lo tarmi
 FormattingText.CssPropertyComputed	{0}: {1}
 FormattingText.CssPropertyInherited	se cerda · {0} · fi la'o gy. {1} .gy.
 FormattingText.CssPropertySpecified	se skicu · {0}
@@ -1664,7 +1664,7 @@ FormattingText.RibbonExportBookDesign	barbei lo cukta se platu
 FormattingText.RibbonRenameBookDesign	cmegau fi lo cukta se platu
 FormattingText.RibbonRestoreOriginalBookDesign	xruti lo krasi cukta se platu
 FormattingText.RibbonPageBreak	papri sepli
-MarkupErrors.UnsupportedListCounter	lo kancu be lo vi liste cu zmadu lo se curmi mulno namcu kuspe .i ko pajni lo namcu be ri vi lo mifra
+MarkupErrors.UnsupportedListCounter	lo kancu be lo vi liste cu zmadu lo se curmi mulno namcu kuspe .i ko pajni lo namcu be lo liste vi lo mifra
 ModuleText.ModuleIdRequired	sarcu fa lo steci cmene be lo samselpla pagbu
 ModuleText.ModuleIdDuplicate	lo samselpla pagbu po'u la'o gy. {0} .gy. pu se vreji reroi
 ModuleText.ModuleDependencyCycle	lo samselpla pagbu cu simxu nitcu .i la'o gy. {0} .gy.
@@ -1770,7 +1770,7 @@ NavigationText.NotesSummary	{0} lo {1} notci cu se jarco · {2} da se nabmi
 NavigationText.NotesWithProblems	se nabmi
 NavigationText.OtherResources	drata
 NavigationText.PackageAndNavigation	bakfu je pluta selci'a
-NavigationText.PrintedEPUBLabelThisIsNotAnEditorSheet	lo papri tcita poi se prigau pe la'o gy. EPUB .gy. · {0} .i ri na papri namcu lo gafygau .a la'o gy. PDF .gy.\n{1} · {2} moi krasi linji
+NavigationText.PrintedEPUBLabelThisIsNotAnEditorSheet	lo papri tcita poi se prigau pe la'o gy. EPUB .gy. · {0} .i lo vi tcita na papri namcu lo gafygau .a la'o gy. PDF .gy.\n{1} · {2} moi krasi linji
 NavigationText.ReadOnlyCommaSuffix	· se tcidu po'o
 NavigationText.ReadOnlySuffix	 · se tcidu po'o
 NavigationText.ResourceGroupCount	{0} ({1})
@@ -1840,7 +1840,7 @@ NavigationText.TheSourceDraftIsInvalidPrintedPagePositionsAre	lo krasi zaslerpoi
 NavigationText.NoNextNote	no notci sitna cu se lidne ti ne'i lo cukta
 NavigationText.NoPreviousNote	no notci sitna cu lidne ti ne'i lo cukta
 NavigationText.NotePlace	lo {0} moi be lo {1} notci sitna
-NavigationText.NoteTargetMissing	lo notci pe ri na zvati lo cukta
+NavigationText.NoteTargetMissing	lo notci pe lo sitna na zvati lo cukta
 NavigationText.RibbonNextNote	se lidne notci
 NavigationText.RibbonPreviousNote	lidne notci
 NavigationText.RibbonShowNotes	jarco lo notci
@@ -2027,7 +2027,7 @@ PreparationText.HeuristicEvidenceHeadingLevelFromBook	lo pagbu cmene be lo vi kl
 PreparationText.HeuristicEvidenceHeadingNumber	lo bliku cu vasru lo ckupau namcu po'o .i zoi gy. {0} .gy.
 PreparationText.HeuristicEvidenceHyphenatedFormFound	lo vlajo'e tarmi po'u zoi gy. {0} .gy. ji'a zvati lo cukta to {1} stuzi toi
 PreparationText.HeuristicEvidenceHyphenatedFormMissing	lo vlajo'e tarmi po'u zoi gy. {0} .gy. na zvati lo drata stuzi ne'i lo cukta
-PreparationText.HeuristicEvidenceIndentedLines	lo jufpoi cu vasru lo linji porpi .i ri ka'e pemci gi'e se sirgau sepi'o lo kunti lerfu
+PreparationText.HeuristicEvidenceIndentedLines	lo jufpoi cu vasru lo linji porpi .i lo jufpoi ka'e pemci gi'e se sirgau sepi'o lo kunti lerfu
 PreparationText.HeuristicEvidenceIsolatedBlock	lo bliku cu sepli lo lidne lerpoi
 PreparationText.HeuristicEvidenceItalicMarkers	lo valsi po'u zoi gy. {0} .gy. cu jbini re salpo sinxa ne'i lo sampu lerpoi
 PreparationText.HeuristicEvidenceJoinedWordFound	lo jorne valsi po'u zoi gy. {0} .gy. ji'a zvati lo cukta to {1} stuzi toi
@@ -2064,7 +2064,7 @@ PreparationText.HeuristicRenumberHeading	galfi zoi gy. {0} .gy. lo {1} moi senta
 PreparationText.HeuristicReplaceEntityIndent	basygau lo cfacanlu be la'o gy. CSS {0} .gy. lo se ciska cfacanlu
 PreparationText.HeuristicReplaceSceneBreak	basygau fi lo fasnu sepli po'u zoi gy. {0} .gy.
 PreparationText.HeuristicSceneReplacementInvalid	lo basti be lo fasnu sepli ka'e vasru su'e {0} lerfu .e no jitro lerfu
-PreparationText.HtmlMoveRefused	na ka'e ciska lo nu muvgau .i lo selci'a cu tolzanru ri .i ja no da ba muvdu
+PreparationText.HtmlMoveRefused	na ka'e ciska lo nu muvgau .i lo selci'a cu tolzanru lo nu muvgau .i ja no da ba muvdu
 PreparationText.HtmlRuleChangeBreaksLink	lo {0} moi nuncne ba vimcu la'o gy. {1} .gy. noi se samjo'e lo samjo'e ne'i la'o gy. {2} .gy. .i ko pamoi galfi lo samjo'e .i ja ko tolzanru lo vi nuncne
 PreparationText.HtmlRuleChangeNeedsEarlierChange	lo {0} moi nuncne cu galfi lo tcitypau poi lo {1} moi nuncne cu pamoi galfi .i ko ji'a zanru lo {1} moi nuncne
 PreparationText.HtmlRuleOperationNotValid	lo javni po'u la'o gy. {0} .gy. cu claxu lo te minde poi ka'e se gasnu .i ko ciska lo tcitypau cmene .a la'o gy. rename to NAME .gy. .a la'o gy. wrap in NAME .gy. .a la'o gy. unwrap .gy. .a la'o gy. remove .gy. .a la'o gy. set NAME=VALUE .gy. .a la'o gy. unset NAME .gy. .i lo samselpla .e lo fasnu te minde .e lo se setca .e lo darno sitna cu se tolzanru
@@ -2091,9 +2091,9 @@ PreparationText.TransformRuleScopeNotValid	.ei lo javni po'u la'o gy. {0} .gy. c
 PreparationText.TransformRuleSplitsCharacter	lo javni po'u la'o gy. {0} .gy. ba fendi pa lerfu pe la'o gy. Unicode .gy. ne'i la'o gy. {1} .gy. .i ko gasnu lo nu lo morna cu mapti lo mulno lerfu
 PreparationText.TransformRuleTextTooLong	lo morna .e lo basti pe lo javni po'u la'o gy. {0} .gy. ka'e vasru su'e {1} lerfu
 PreparationText.TransformRuleTimedOut	lo javni po'u la'o gy. {0} .gy. pu dukse temci tu'a la'o gy. {1} .gy. gi'e se sisti .i ko gasnu lo nu lo javni morna cu sampu
-PreparationText.TransformRuleTooManyMatches	lo javni po'u la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna .a lo kuspe be ri
+PreparationText.TransformRuleTooManyMatches	lo javni po'u la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna .a lo kuspe be lo javni
 PreparationText.TransformRuleUnsupportedSubstitution	lo basti pe lo javni po'u la'o gy. {0} .gy. cu pilno zoi gy. {1} .gy. noi na ka'e se basti .i ko pilno zoi gy. $1 .gy. .a zoi gy. ${{name}} .gy. tu'a lo girzu be lo morna .i ko pilno zoi gy. $0 .gy. tu'a lo mulno mapti .i ko pilno zoi gy. $$ .gy. tu'a lo rupnu sinxa
-PreparationText.UnsupportedAutomationPlanVersion	lo farvi be lo pruce liste datnyvei cu {0} moi .i lo vi samselpla na ka'e tcidu ri
+PreparationText.UnsupportedAutomationPlanVersion	lo farvi be lo pruce liste datnyvei cu {0} moi .i lo vi samselpla na ka'e tcidu lo datnyvei
 PreparationText.UnsupportedTransformRuleKind	lo vi farvi be la'o gy. BookProof .gy. na kakne lo nu pilno lo galfi javni pe la'o gy. {0} .gy.
 PreparationText.UnsupportedTransformRulesVersion	na ka'e pilno lo galfi javni datnyvei be lo {0} moi farvi
 PreparationText.XPathDocumentNotReadable	lo stura be la'o gy. {0} .gy. na drani fo la'o gy. XHTML .gy. .i na pu sisku ne'i lo selci'a .i lo {1} moi linji .e lo {2} moi kamju .i {3}
@@ -2104,7 +2104,7 @@ PreparationText.XPathExpressionTooLong	lo javni pe la'o gy. XPath .gy. ka'e vasr
 PreparationText.XPathFunctionNotSupported	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu pilno zoi gy. {1} .gy. noi na me lo te minde pe la'o gy. XPath 1.0 .gy.
 PreparationText.XPathMatchLimitReached	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu mapti za'u {1} tcitypau ne'i pa selci'a .a za'u {2} tcitypau ne'i lo cukta .i ko pamoi jdikygau lo javni
 PreparationText.XPathPatternLimitReached	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu cipra fi za'u {1} drata javni morna .i ko pamoi jdikygau lo javni
-PreparationText.XPathPatternNotValid	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu benji zoi gy. {1} .gy. .e lo sinxa po'u zoi gy. {2} .gy. la'o gy. re:test .gy. .i ri na javni morna sepi'o lo sinxa po'u zoi gy. g .gy. .e zoi gy. i .gy.
+PreparationText.XPathPatternNotValid	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu benji zoi gy. {1} .gy. .e lo sinxa po'u zoi gy. {2} .gy. la'o gy. re:test .gy. .i lo se benji na javni morna sepi'o lo sinxa po'u zoi gy. g .gy. .e zoi gy. i .gy.
 PreparationText.XPathPatternTimedOut	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. pu sisti .i lo temci be lo nu pilno lo javni morna po'u zoi gy. {1} .gy. ge'u pa lerpoi cu zmadu la'o gy. {2} ms .gy.
 PreparationText.XPathPrefixNotDefined	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu pilno lo cfari tcita po'u zoi gy. {1} .gy. noi na se djuno .i lo se djuno cfari tcita cu du zoi gy. {2} .gy.
 PreparationText.XPathSelectsNonElements	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu cuxna lo lerpoi ja tcita selkai ja drata poi na tcitypau
@@ -2131,21 +2131,21 @@ PrintModelText.PrintOnlyCssNotClosed	lo prina tarmi liste pe la'o gy. CSS .gy. c
 PrintModelText.PrintOnlyCssResourceRefused	lo prina tarmi liste pe la'o gy. CSS .gy. .i lo {0} moi linji .i zoi gy. {1} .gy. na se pilno .i ki'u bo lo vi liste na ka'e sitna lo datnyvei
 PrintModelText.PrintOnlyCssRuleNotSupported	lo prina tarmi liste pe la'o gy. CSS .gy. .i lo {0} moi linji .i zoi gy. {1} .gy. na se pilno .i lo vi liste cu vasru lo tarmi javni .a la'o gy. @media .gy. .a la'o gy. @supports .gy. .a la'o gy. @page .gy. po'o
 PrintModelText.PrintOnlyCssScriptRefused	lo prina tarmi liste pe la'o gy. CSS .gy. .i lo {0} moi linji .i zoi gy. {1} .gy. na se pilno .i ki'u bo ka'e gasnu lo samselpla gi'a mipri lo vamji
-PrintModelText.PrintOnlyCssTooLong	lo prina tarmi liste pe la'o gy. CSS .gy. cu vasru za'u {0} lerfu .i no pagbu be ri cu se pilno
+PrintModelText.PrintOnlyCssTooLong	lo prina tarmi liste pe la'o gy. CSS .gy. cu vasru za'u {0} lerfu .i no pagbu be lo liste cu se pilno
 PrintModelText.PrintPageMapAlignmentNotValid	papri namcu liste .i lo {0} moi linji .i zoi gy. {1} .gy. na nu sirgau .i ko ciska la'o gy. center .gy. .a la'o gy. outside .gy. .a la'o gy. inside .gy.
 PrintModelText.PrintPageMapLabelNotValid	papri namcu liste .i lo {0} moi linji .i zoi gy. {1} .gy. na tcita lo pamoi papri .i ko ciska la'o gy. none .gy. .a li su'e {2} .a lo latmo namcu poi du li su'e {3} .i lo cfari tcita ka'e lidne lo namcu .i .ei lo cfari tcita poi lidne lo latmo namcu na se fanmo lo valsi lerfu
 PrintModelText.PrintPageMapRangeNotValid	papri namcu liste .i lo {0} moi linji .i zoi gy. {1} .gy. na papri kuspe .i lo namcu pe lo dacti papri cu nenri li pa bi'o li {2} .i lo kuspe na ka'e fanmo pu lo nu cfari
 PrintModelText.PrintPageMapRangeOverlaps	papri namcu liste .i lo {0} moi linji .i lo papri po'u la'o gy. {1} .gy. pu se nacygau lo lidne linji .i lo vi kuspe na se pilno
 PrintModelText.PrintPageMapStatementNotUnderstood	papri namcu liste .i lo {0} moi linji .i zoi gy. {1} .gy. na papri kuspe gi'e na gapru ja cnita jufra gi'e na nu sirgau .i na se pilno
 PrintModelText.PrintPageMapStatementRepeated	papri namcu liste .i lo {0} moi linji .i zoi gy. {1} .gy. cu krefu cusku lo se cusku be lo lidne linji .i na se pilno
-PrintModelText.PrintPageMapTooLong	lo papri namcu liste cu vasru za'u {0} cmima .i lo cmima poi se lidne ri na se pilno
-PrintModelText.PrintPdfAccessibleNotClaimed	lo javni selcmi cu cusku la'o gy. PDF/UA-1 .gy. .i ku'i lo datnyvei na xusra ri
+PrintModelText.PrintPageMapTooLong	lo papri namcu liste cu vasru za'u {0} cmima .i lo se lidne cmima na se pilno
+PrintModelText.PrintPdfAccessibleNotClaimed	lo javni selcmi cu cusku la'o gy. PDF/UA-1 .gy. .i ku'i lo datnyvei na xusra lo se cusku
 PrintModelText.PrintPdfBoxSize	{0} × {1} mm
 PrintModelText.PrintPdfClaimContradicted	lo datnyvei cu xusra la'o gy. {0} .gy. gi'e fapro ri .i {1}
 PrintModelText.PrintPdfClaimDiffers	lo javni selcmi cu cusku la'o gy. {0} .gy. .i ku'i lo datnyvei cu xusra la'o gy. {1} .gy.
 PrintModelText.PrintPdfClaimNotValidated	lo datnyvei cu xusra la'o gy. {0} .gy. .i lo prina samselpla cu krasi lo nu xusra .i lo gapru se nitcu po'o pu se cipra .i no drata cipra samselpla mu'a la'o gy. veraPDF .gy. pu cipra fi lo vi datnyvei
-PrintModelText.PrintPdfFiguresWithoutAlternativeText	{0} pixra pe lo se tcita datnyvei cu claxu lo basti lerpoi .i lo pixra pe lo cukta cu nitcu lo basti lerpoi poi skicu ri
-PrintModelText.PrintPdfFontNotEmbedded	lo lertai po'u la'o gy. {0} .gy. na nenri lo datnyvei .i lo jarco samselpla ja prina minji ba basygau lo drata lertai ri
+PrintModelText.PrintPdfFiguresWithoutAlternativeText	{0} pixra pe lo se tcita datnyvei cu claxu lo basti lerpoi .i lo pixra pe lo cukta cu nitcu lo basti lerpoi poi skicu lo pixra
+PrintModelText.PrintPdfFontNotEmbedded	lo lertai po'u la'o gy. {0} .gy. na nenri lo datnyvei .i lo jarco samselpla ja prina minji ba basygau lo drata lertai lo go'i
 PrintModelText.PrintPdfFonts	{0} lertai ne'i lo datnyvei .i {1} da se setca .i {2} da lertai pagbu .i la'o gy. {3} .gy.
 PrintModelText.PrintPdfHeadingsSkipLevels	{0} pagbu cmene pe lo se tcita datnyvei cu claxu lo jbini senta
 PrintModelText.PrintPdfImageBelowResolution	lo pixra poi zvati lo papri po'u la'o gy. {0} .gy. cu se prigau .i lo mokca denmi cu du la'o gy. {1} ppi .gy. to la'o gy. {2} × {3} px .gy. ne'i la'o gy. {4} × {5} mm .gy. toi .i lo mokca denmi cu mleca la'o gy. {6} ppi .gy. poi se cusku lo javni selcmi .i lo pixra pe lo cukta cu claxu lo banzu mokca
@@ -2174,11 +2174,11 @@ PrintModelText.PrintRangeOutsidePrint	lo steci papri kuspe po'u zoi gy. {0} .gy.
 PrintModelText.PrintRangePastEnd	lo steci papri kuspe po'u zoi gy. {0} .gy. cu bancu lo romoi papri po'u la'o gy. {1} .gy. .i lo jalge cu se fanmo lo romoi papri
 PrintModelText.PrintRatingNotValid	lo tarci namcu po'u zoi gy. {0} .gy. na nenri li no bi'o li {1} .i la'o gy. PDF .gy. na cusku lo tarci namcu
 PrintModelText.PrintReplacementCoverOmitted	lo javni selcmi cu vimcu lo gacri .i ja'e bo lo basti gacri pixra na se prigau
-PrintModelText.PrintReplacementCoverSourcePreferred	lo cukta cu vasru lo gacri papri .i lo javni selcmi cu zmanei ri .i ja'e bo lo basti gacri pixra na se prigau .i ko tolcurmi la'o gy. zmanei lo gacri pixra pe lo krasi .gy. tezu'e lo nu prigau lo basti
+PrintModelText.PrintReplacementCoverSourcePreferred	lo cukta cu vasru lo gacri papri .i lo javni selcmi cu zmanei lo gacri papri .i ja'e bo lo basti gacri pixra na se prigau .i ko tolcurmi la'o gy. zmanei lo gacri pixra pe lo krasi .gy. tezu'e lo nu prigau lo basti
 PrintModelText.PrintReplacementCoverTitlePageGenerated	lo javni selcmi cu basygau lo se zbasu cmene papri lo gacri .i ja'e bo lo basti gacri pixra na se prigau
 PrintModelText.PrintSettingUnknown	lo prina se stika na se djuno .i {0}
 PrintModelText.PrintSettingValueNotAccepted	lo prina se stika po'u la'o gy. {0} .gy. na zanru lo vamji po'u zoi gy. {1} .gy.
-PrintModelText.PrintStylePropertyNameNotValid	zoi gy. {0} .gy. ne'i lo liste be lo vimcu selkai pe la'o gy. CSS .gy. na selkai cmene .i ri se toljundi
+PrintModelText.PrintStylePropertyNameNotValid	zoi gy. {0} .gy. ne'i lo liste be lo vimcu selkai pe la'o gy. CSS .gy. na selkai cmene gi'e se toljundi
 PrintModelText.PrintTitlePageDescription	ve skicu
 PrintModelText.PrintTitlePageIsbn	ISBN
 PrintModelText.PrintTitlePageLanguage	bangu
@@ -2188,7 +2188,7 @@ PrintModelText.PrintTitlePageSeries	cukta porsi
 PrintModelText.ThePaperSizeIsOutsideTheLimits	.ei lo ni lo korbi be lo steci pelji cu clani cu nenri la'o gy. {0} mm .gy. bi'o la'o gy. {1} mm .gy.
 PrintModelText.ThePrintDiagnosticsMustUseADifferentPath	.ei lo prina cipra datni cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 PrintModelText.ThePrintHasNothingToWrite	lo prina cu claxu lo papri poi ba se ciska
-PrintModelText.ThePrintPdfCannotBeReadBack	na ka'e tcidu lo se ciska poi me la'o gy. PDF .gy. .i ja'e bo na ka'e cipra fi lo se vasru be ri
+PrintModelText.ThePrintPdfCannotBeReadBack	na ka'e tcidu lo se ciska poi me la'o gy. PDF .gy. .i ja'e bo na ka'e cipra fi lo se vasru be lo se ciska
 PrintModelText.ThePrintPdfMustUseADifferentPath	.ei la'o gy. PDF .gy. cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 PrintModelText.ThePrintProfileFileCannotBeRead	lo datnyvei na me lo prina javni selcmi pe la'o gy. BookProof .gy.
 PrintModelText.ThePrintProfileFileIsTooLarge	lo datnyvei be lo prina javni selcmi cu vasru za'u {0} lerfu
@@ -2255,7 +2255,7 @@ PrintSetupText.PrintChangesAfter	se bregau jalge
 PrintSetupText.PrintChangesBefore	krasi
 PrintSetupText.PrintChangesCompare	karbi ne'i lo gunka stuzi
 PrintSetupText.PrintChangesCount	{0} se galfi bliku
-PrintSetupText.PrintChangesHelp	lo nu cuxna lo nuncne cu jarco lo papri be ri .i lo batke be la'o gy. Enter .gy. .a lo remei smacu batke cu kargau lo krasi be ri ne'i la'o gy. EPUB .gy.
+PrintSetupText.PrintChangesHelp	lo nu cuxna lo nuncne cu jarco lo papri be ri .i lo batke be la'o gy. Enter .gy. .a lo remei smacu batke cu kargau lo krasi be lo nuncne ne'i la'o gy. EPUB .gy.
 PrintSetupText.PrintChangesKind	nuncne
 PrintSetupText.PrintChangesLeftOut	se vimcu fi lo prina
 PrintSetupText.PrintChangesNone	no bliku be lo cukta pu se galfi tu'a lo prina .i lo lerfu .e lo papri se stika cu se jarco bu'u lo papri
@@ -2598,8 +2598,8 @@ PrintSetupText.PrintSettingComputedExactLine	ne'i lo prina .i lo ni lo linji cu 
 PrintSetupText.PrintSettingComputedMinimumLine	ne'i lo prina .i lo ni linji sraji cu pilji li {0} lo lertai nilbra .i lo ni linji sraji pu zenba ja'e lo traji cmalu
 PrintSetupText.PrintSettingComputedNoSpacing	ne'i lo prina .i no canlu cu jbini lo jufpoi
 PrintSetupText.PrintSettingComputedNormalLine	ne'i lo prina .i lo ni linji sraji cu pilji li {0} lo lertai nilbra
-PrintSetupText.PrintSettingComputedNotFiltered	lo tordu te minde pe lo cukta cu ralte lo skari .i ki'u bo lo prina na fendi ri .i {0}
-PrintSetupText.PrintSettingComputedNotRaised	lo ni linji sraji pe lo cukta na se karbi fi lo traji cmalu .i ki'u bo ri na se jicmu lo lertai nilbra .i {0}
+PrintSetupText.PrintSettingComputedNotFiltered	lo tordu te minde pe lo cukta cu ralte lo skari .i ki'u bo lo prina na fendi lo te minde .i {0}
+PrintSetupText.PrintSettingComputedNotRaised	lo ni linji sraji pe lo cukta na se karbi fi lo traji cmalu .i ki'u bo lo ni sraji kei na se jicmu lo lertai nilbra .i {0}
 PrintSetupText.PrintSettingComputedRaised	lo ni linji sraji pe lo javni .e lo tarmi pe lo cukta pu zenba ja'e lo traji cmalu .i {0} .i lo cukta na se galfi
 PrintSetupText.PrintSettingComputedStatedSpacing	ne'i lo prina .i lo canlu poi gapru ja cnita ro jufpoi
 PrintSetupText.PrintSettingComputedStyleAttributesLeftOut	lo tarmi tcita selkai pe lo cukta cu se vimcu fi lo prina .i {0} .i lo cukta na se galfi
@@ -2608,7 +2608,7 @@ PrintSetupText.PrintSettingCopies	fukpi
 PrintSetupText.PrintSettingCoverAspect	ralte lo gacri parbi
 PrintSetupText.PrintSettingCoverAspectHelp	lo basti pixra cu mapti lo lerpoi stuzi gi'e ralte lo parbi .i va'o lo nu na se curmi kei lo stuzi cu culno lo pixra .i lo gacri papri pe lo cukta cu se prigau tai lo tarmi pe lo cukta
 PrintSetupText.PrintSettingCoverFile	basti gacri pixra
-PrintSetupText.PrintSettingCoverFileHelp	lo datnyvei pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. cu zvati lo vi skami .i lo prina po'o cu pilno ri .i lo javni selcmi cu ralte lo pluta .i lo pixra na se fukpi fi lo selgu'a .e la'o gy. EPUB .gy. .i la'o gy. cukta gacri .gy. ne'i lo gubgau gunka stuzi cu galfi lo gacri pe lo cukta
+PrintSetupText.PrintSettingCoverFileHelp	lo datnyvei pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. cu zvati lo vi skami .i lo prina po'o cu pilno lo datnyvei .i lo javni selcmi cu ralte lo pluta .i lo pixra na se fukpi fi lo selgu'a .e la'o gy. EPUB .gy. .i la'o gy. cukta gacri .gy. ne'i lo gubgau gunka stuzi cu galfi lo gacri pe lo cukta
 PrintSetupText.PrintSettingCoverMode	gacri
 PrintSetupText.PrintSettingCreep	pelji ke papri muvdu
 PrintSetupText.PrintSettingCropMarks	katna ja polje sinxa
@@ -2667,7 +2667,7 @@ PrintSetupText.PrintSettingImposition	papri stuzi morna
 PrintSetupText.PrintSettingIndent	pamoi linji cfacanlu
 PrintSetupText.PrintSettingIndexTitle	ckuvlaste cmene
 PrintSetupText.PrintSettingIndexTitleHelp	cmene be lo prina ckuvlaste poi claxu lo steci pagbu be lo cukta gi'e se lidne lo romoi selci'a .i lo ckuvlaste poi nenri lo pagbu be lo cukta cu ralte lo cmene be lo pagbu .i va'o lo nu no da se cuxna kei lo cmene cu du lo valsi be lo ckuvlaste bei lo jalge bangu .i va'o lo nu kunti kei no cmene cu se prigau
-PrintSetupText.PrintSettingInheritedBookCss	{0} · se krasi lo CSS pe lo cukta
+PrintSetupText.PrintSettingInheritedBookCss	{0} · se krasi la'o gy. CSS .gy. pe lo cukta
 PrintSetupText.PrintSettingInheritedDefault	fadni · {0}
 PrintSetupText.PrintSettingInheritedDevice	{0} · se krasi lo jalge cabra
 PrintSetupText.PrintSettingInputProfile	krasi cabra javni selcmi
@@ -2681,7 +2681,7 @@ PrintSetupText.PrintSettingLinearizeTables	galfi lo morna cartu lo porsi
 PrintSetupText.PrintSettingLinearizeTablesHelp	lo datni cartu na se galfi fi lo porsi secau lo nu do cuxna
 PrintSetupText.PrintSettingLongWords	fendi lo clani valsi
 PrintSetupText.PrintSettingMargin	se bregau korcanlu
-PrintSetupText.PrintSettingMarginHelp	lo se bregau cu tcaci gi'e na pelji catni javni .i lo nu galfi lo korbi cu rinka lo nu lo korcanlu cu steci .i lo lasna korcanlu cu se jmina fi lo nenri korbi .a lo gapru korbi va'o lo nu lo stuzi cu cusku ri
+PrintSetupText.PrintSettingMarginHelp	lo se bregau cu tcaci gi'e na pelji catni javni .i lo nu galfi lo korbi cu rinka lo nu lo korcanlu cu steci .i lo lasna korcanlu cu se jmina fi lo nenri korbi .a lo gapru korbi va'o lo nu lo stuzi cu cusku lo gapru
 PrintSetupText.PrintSettingMetaAuthor	basti finti
 PrintSetupText.PrintSettingMetaAuthorHelp	va'o lo nu kunti kei ku pilno lo cukta datni
 PrintSetupText.PrintSettingMetaAuthorSort	basti finti porsi cmene
@@ -2744,8 +2744,8 @@ PrintSetupText.PrintSettingProfileSizeHelp	mapti lo PDF poi se platu fi lo cabra
 PrintSetupText.PrintSettingPunctuation	jufra sinxa
 PrintSetupText.PrintSettingRange	papri kuspe
 PrintSetupText.PrintSettingRangeCustom	steci papri kuspe
-PrintSetupText.PrintSettingRangeCustomHelp	lo papri poi se cuxna gi'e se nacygau lo purja'o co'a li pa .i zoi gy. 5-9, 12 .gy. cu ciska lo papri pe li mu bi'o li so ge'u .e lo papri pe li pa re .i zoi gy. 20- .gy. cu ciska lo papri pe li re no ge'u .e ro se lidne be ri .i zoi gy. -4 .gy. cu ciska lo pamoi vomei papri
-PrintSetupText.PrintSettingRangeHelp	ti skicu lo se ciska be la'o gy. barbei PDF .gy. .i ro papri .a lo papri poi lo purja'o cu jarco .a lo papri poi lo steci papri kuspe cu cusku .i lo papri morna .e lo papri namcu cu mapti lo mulno prina .i va'o lo nu pilno lo spisa pelji kei lo jalge cu vasru ro spisa pelji poi vasru su'o se cuxna papri ku'o .e lo re sefta be ri
+PrintSetupText.PrintSettingRangeCustomHelp	lo papri poi se cuxna gi'e se nacygau lo purja'o co'a li pa .i zoi gy. 5-9, 12 .gy. cu ciska lo papri pe li mu bi'o li so ge'u .e lo papri pe li pa re .i zoi gy. 20- .gy. cu ciska lo papri pe li re no ge'u .e ro se lidne papri .i zoi gy. -4 .gy. cu ciska lo pamoi vomei papri
+PrintSetupText.PrintSettingRangeHelp	ti skicu lo se ciska be la'o gy. barbei PDF .gy. .i ro papri .a lo papri poi lo purja'o cu jarco .a lo papri poi lo steci papri kuspe cu cusku .i lo papri morna .e lo papri namcu cu mapti lo mulno prina .i va'o lo nu pilno lo spisa pelji kei lo jalge cu vasru ro spisa pelji poi vasru su'o se cuxna papri ku'o .e lo re sefta be lo pelji
 PrintSetupText.PrintSettingRemoveFirstImage	vimcu lo pamoi pixra
 PrintSetupText.PrintSettingRenumberHeadings	cikre lo porsi senta be lo pagbu cmene
 PrintSetupText.PrintSettingSans	jamfu claxu lertai lanzu
@@ -2771,21 +2771,21 @@ PrintSetupText.PrintSettingSpaceBefore	jufpoi gapru canlu
 PrintSetupText.PrintSettingStartXpath	cfari tcidu stuzi to XPath toi
 PrintSetupText.PrintSettingStateChanged	basti la'o gy. {0} .gy.
 PrintSetupText.PrintSettingStateConflict	fapro la'o gy. {0} .gy. noi ji'a se curmi .i lo prina cu pilno no re da
-PrintSetupText.PrintSettingStateExplicitEmpty	lo javni selcmi cu cusku lo kunti .a li no .i ri basti la'o gy. {0} .gy.
-PrintSetupText.PrintSettingStateFromBookCss	se krasi lo CSS pe lo cukta ({1}) · {0}
+PrintSetupText.PrintSettingStateExplicitEmpty	lo javni selcmi cu cusku lo kunti .a li no .i lo se cusku cu basti la'o gy. {0} .gy.
+PrintSetupText.PrintSettingStateFromBookCss	se krasi la'o gy. CSS .gy. pe lo cukta ({1}) · {0}
 PrintSetupText.PrintSettingStateFromDevice	se krasi lo jalge cabra · {0}
 PrintSetupText.PrintSettingStateFromPageDirection	se krasi lo papri farna pe lo cukta · {0}
 PrintSetupText.PrintSettingStateInherited	cpacu lo fadni po'u la'o gy. {0} .gy.
-PrintSetupText.PrintSettingStateInterfaceOnly	galfi lo nu lo samselpla cu jarco lo vamji kei po'o .i lo prina na pilno ri
-PrintSetupText.PrintSettingStateOverridesBookCss	se cusku lo javni selcmi .i basti la'o gy. {0} .gy. poi se krasi lo CSS pe lo cukta
+PrintSetupText.PrintSettingStateInterfaceOnly	galfi lo nu lo samselpla cu jarco lo vamji kei po'o .i lo prina na pilno lo vi se stika
+PrintSetupText.PrintSettingStateOverridesBookCss	se cusku lo javni selcmi .i basti la'o gy. {0} .gy. poi se krasi la'o gy. CSS .gy. pe lo cukta
 PrintSetupText.PrintSettingStateOverridesPageDirection	se cusku lo javni selcmi .i basti la'o gy. {0} .gy. poi se krasi lo papri farna pe lo cukta
 PrintSetupText.PrintSettingStateRefused	lo vamji po'u zoi gy. {0} .gy. pe lo javni selcmi na se zanru gi'e se jalge no da .i {1}
 PrintSetupText.PrintSettingStateStated	se cusku lo javni selcmi
 PrintSetupText.PrintSettingStateWaitsFor	se pilno ca lo nu la'o gy. {0} .gy. cu se curmi kei po'o
 PrintSetupText.PrintSettingStateWaitsForChoice	se pilno ca lo nu la'o gy. {0} .gy. cu du la'o gy. {1} .gy. kei po'o
-PrintSetupText.PrintSettingStateYieldsToBookCss	se krasi lo CSS pe lo cukta · {0} .i ki'u bo la'o gy. {1} .gy. cu se curmi .i la'o gy. {2} .gy. pe lo javni selcmi na se pilno
+PrintSetupText.PrintSettingStateYieldsToBookCss	se krasi la'o gy. CSS .gy. pe lo cukta · {0} .i ki'u bo la'o gy. {1} .gy. cu se curmi .i la'o gy. {2} .gy. pe lo javni selcmi na se pilno
 PrintSetupText.PrintSettingStateYieldsToDevice	se krasi lo jalge cabra · {0} .i ki'u bo la'o gy. {1} .gy. cu se curmi .i la'o gy. {2} .gy. pe lo javni selcmi na se pilno
-PrintSetupText.PrintSettingStored	la'o gy. {0} .gy. cu du la'o gy. {1} .gy. .i ri se vreji lo prina javni selcmi .i lo prina be lo gafcku cu pilno ri
+PrintSetupText.PrintSettingStored	la'o gy. {0} .gy. cu du la'o gy. {1} .gy. .i ri se vreji lo prina javni selcmi .i lo prina be lo gafcku cu pilno lo se vreji
 PrintSetupText.PrintSettingSubsetFonts	setca lo lertai pagbu po'o
 PrintSetupText.PrintSettingTocAutoChapters	jmina lo te facki ckupau
 PrintSetupText.PrintSettingTocDuplicate	curmi lo mintu tcita be lo drata stuzi
@@ -2804,12 +2804,12 @@ PrintSetupText.PrintSettingUnwrap	jongau lo porpi linji
 PrintSetupText.PrintSettingUnwrapFactor	linji jongau parbi
 PrintSetupText.PrintSettingVerbose	citri senta
 PrintSetupText.PrintSettingWidows	su'o linji pe lo papri krasi
-PrintSetupText.PrintSettingsBookCssNone	lo CSS pe lo cukta cu cusku no cmima be lo vi prina se stika
-PrintSetupText.PrintSettingsBookCssStates	la'o gy. CSS .gy. pe lo cukta cu cusku la'o gy. {0} .gy. .i lo se stika poi lo javni selcmi na cusku cu cpacu ri
+PrintSetupText.PrintSettingsBookCssNone	la'o gy. CSS .gy. pe lo cukta cu cusku no cmima be lo vi prina se stika
+PrintSetupText.PrintSettingsBookCssStates	la'o gy. CSS .gy. pe lo cukta cu cusku la'o gy. {0} .gy. .i lo se stika poi lo javni selcmi na cusku cu cpacu lo se cusku
 PrintSetupText.PrintSettingsBookCssTooLarge	lo tarmi liste poi vasru za'u {1} lerfu na se pilno .i {0}
 PrintSetupText.PrintSettingsCategoryContentsAndIndex	lo ckupau liste .e lo ckuvlaste
 PrintSetupText.PrintSettingsCategoryCoverAndMetadata	lo gacri .e lo cukta datni
-PrintSetupText.PrintSettingsCategoryCss	lo CSS .e lo tarmi
+PrintSetupText.PrintSettingsCategoryCss	la'o gy. CSS .gy. .e lo tarmi
 PrintSetupText.PrintSettingsCategoryDiagnostics	cipra datni
 PrintSetupText.PrintSettingsCategoryFonts	lertai
 PrintSetupText.PrintSettingsCategoryHeuristics	smadi pruce
@@ -2818,14 +2818,14 @@ PrintSetupText.PrintSettingsCategoryPageSetup	papri se stika
 PrintSetupText.PrintSettingsCategoryParagraphs	jufpoi
 PrintSetupText.PrintSettingsCategoryPdfSettings	PDF se stika
 PrintSetupText.PrintSettingsCategoryRunningMatter	gapru je cnita jufra
-PrintSetupText.PrintSettingsCategorySheetAndBinding	lo spisa pelji .e lo lasna
+PrintSetupText.PrintSettingsCategorySheetAndBinding	lo pelji .e lo nu lasna
 PrintSetupText.PrintSettingsCategoryStructureDetection	stura facki
 PrintSetupText.PrintSettingsCategoryTextNormalization	nu fadgau lo lerpoi
 PrintSetupText.PrintSettingsCategoryTransformRules	galfi javni
 PrintSetupText.PrintSettingsChangeField	galfi la'o gy. {0} .gy.
 PrintSetupText.PrintSettingsFindingRefusedValue	{0} ({1}) · lo vamji po'u zoi gy. {2} .gy. na se zanru .i ja'e bo lo setca stuzi cu cpacu lo fadni
 PrintSetupText.PrintSettingsFindingUnsupportedSetting	{0} · na ka'e se pilno .i se ralte secau lo nu galfi
-PrintSetupText.PrintSettingsFindingsExplained	lo vi setca stuzi cu se jalge no da ne'i lo vi samselpla gi'e se barbei secau lo nu galfi .i ko cuxna lo se tolzanru vamji tezu'e lo nu jarco lo setca stuzi be ri .i lo batke be la'o gy. Enter .gy. cu klama ri
+PrintSetupText.PrintSettingsFindingsExplained	lo vi setca stuzi cu se jalge no da ne'i lo vi samselpla gi'e se barbei secau lo nu galfi .i ko cuxna lo se tolzanru vamji tezu'e lo nu jarco lo setca stuzi be ri .i lo batke be la'o gy. Enter .gy. cu klama lo setca stuzi
 PrintSetupText.PrintSettingsFindingsHeading	{0} se facki pe lo javni selcmi
 PrintSetupText.PrintSettingsGroupLabel	prina se stika girzu
 PrintSetupText.PrintSettingsKeepCategory	ralte lo vi klesi ca lo nu lo drata prina dasri cu kalri
@@ -2838,7 +2838,7 @@ PrintSetupText.PrintSettingsRedoNamed	refygau lo nu galfi lo prina se stika · {
 PrintSetupText.PrintSettingsResetCategory	krasi xruti lo klesi
 PrintSetupText.PrintSettingsResetField	krasi xruti la'o gy. {0} .gy.
 PrintSetupText.PrintSettingsResetGroup	krasi xruti lo girzu
-PrintSetupText.PrintSettingsRulesSummary	{0} galfi javni cu se vreji lo javni selcmi .i ri se gafygau sepi'o lo te minde pe la'o gy. Text .gy. .e la'o gy. CSS .gy. .e la'o gy. HTML .gy. to la'o gy. #454–#456 .gy. toi
+PrintSetupText.PrintSettingsRulesSummary	{0} galfi javni cu se vreji lo javni selcmi .i lo javni cu se gafygau sepi'o lo te minde pe la'o gy. Text .gy. .e la'o gy. CSS .gy. .e la'o gy. HTML .gy. to la'o gy. #454–#456 .gy. toi
 PrintSetupText.PrintSettingsSearch	sisku lo prina se stika
 PrintSetupText.PrintSettingsStored	se vreji lo prina javni selcmi po'u la'o gy. {0} .gy. .i lo prina be lo gafcku cu pilno lo vi se stika .i ku'i na pilno lo se stika poi lo setca stuzi be ke'a cu cusku lo du'u lo prina za'o na pilno
 PrintSetupText.PrintSettingsUndo	tolgau lo nu galfi lo prina se stika
@@ -2892,7 +2892,7 @@ PrintSetupText.PrintJobPaper	pelji
 PrintSetupText.PrintJobScaling	nu nilbra galfi
 PrintSetupText.PrintJobFitPaper	mapti lo pelji
 PrintSetupText.PrintJobPrint	prigau
-PrintSetupText.PrintJobNoPrinters	no prina minji cu bredi bu'u ti .i la'o gy. barbei PDF .gy. cu rejgau lo mintu prina vi lo datnyvei .i ro samselpla ka'e prigau ri
+PrintSetupText.PrintJobNoPrinters	no prina minji cu bredi bu'u ti .i la'o gy. barbei PDF .gy. cu rejgau lo mintu prina vi lo datnyvei .i ro samselpla ka'e prigau lo datnyvei
 PrintSetupText.PrintJobAsking	ca'o retsku fi lo prina minji fe lo se kakne be ri…
 PrintSetupText.PrintJobOneSided	pa sefta
 PrintSetupText.PrintJobLongEdge	re sefta · carna lo clani korbi
@@ -2909,49 +2909,49 @@ PrintSetupText.PrintJobSent	lo prina pu se benji fi la'o gy. {0} .gy.
 PrintSetupText.PrintJobHandedOver	lo prina pu se benji fi lo prina canko pe lo vi cabra
 PrintSetupText.PrintWorkLayingOut	ca'o zbasu lo prina morna…
 PrintSetupText.PrintWorkPrinting	ca'o benji lo prina…
-PrintSetupText.PrintPreviewStopped	lo nu zbasu lo prina morna pu se sisti .i ri ba krefu cfari ca lo nu lo cukta .a lo javni selcmi cu cenba
-PrintText.NoFontHasAGlyphForACharacter	no lertai cu vasru lo lerfu po'u zoi gy. {0} .gy. to la'o gy. U+{1} .gy. toi .i lo papri cu jarco lo kunti kurfa lo stuzi be ri
+PrintSetupText.PrintPreviewStopped	lo nu zbasu lo prina morna pu se sisti .i lo nu zbasu kei ba krefu cfari ca lo nu lo cukta .a lo javni selcmi cu cenba
+PrintText.NoFontHasAGlyphForACharacter	no lertai cu vasru lo lerfu po'u zoi gy. {0} .gy. to la'o gy. U+{1} .gy. toi .i lo papri cu jarco lo kunti kurfa lo stuzi be lo lerfu
 PrintText.PrintAccessibilityNeedsLanguage	lo javni selcmi cu cusku la'o gy. PDF/UA-1 .gy. noi nitcu lo bangu be lo lerpoi .i ku'i lo cukta .e lo javni selcmi cu cusku no bangu .i lo datnyvei cu se tcita gi'e na xusra la'o gy. PDF/UA-1 .gy.
-PrintText.PrintBookFontNotEmbedded	{0} .i lo prina na pilno lo vi lertai datnyvei pe lo cukta gi'e pilno lo basti lertai lo lerpoi be ri
-PrintText.PrintBookFontNotLoaded	na ka'e pilno lo lertai datnyvei po'u la'o gy. {0} .gy. pe lo cukta .i ri se xrani ja se mipri mifra .i ja la'o gy. BookProof .gy. na kakne lo nu pilno ri .i lo prina cu pilno lo basti lertai
-PrintText.PrintBookFontRightsUnknown	lo lertai datnyvei po'u la'o gy. {0} .gy. pe lo cukta cu cusku no setca curmi poi la'o gy. BookProof .gy. ka'e tcidu .i lo prina cu pilno ri secau lo nu birti lo nu lo curmi vreji cu curmi lo nu setca
-PrintText.PrintContentsEntryLeadsNowhere	lo ckupau liste cmima po'u la'o gy. {0} .gy. cu samjo'e no stuzi ne'i lo prina cukta .i ri claxu lo papri
+PrintText.PrintBookFontNotEmbedded	{0} .i lo prina na pilno lo vi lertai datnyvei pe lo cukta gi'e pilno lo basti lertai lo lerpoi be lo prina
+PrintText.PrintBookFontNotLoaded	na ka'e pilno lo lertai datnyvei po'u la'o gy. {0} .gy. pe lo cukta .i lo datnyvei cu se xrani ja se mipri mifra .i ja la'o gy. BookProof .gy. na kakne lo nu pilno lo datnyvei .i lo prina cu pilno lo basti lertai
+PrintText.PrintBookFontRightsUnknown	lo lertai datnyvei po'u la'o gy. {0} .gy. pe lo cukta cu cusku no setca curmi poi la'o gy. BookProof .gy. ka'e tcidu .i lo prina cu pilno lo datnyvei secau lo nu birti lo nu lo curmi vreji cu curmi lo nu setca
+PrintText.PrintContentsEntryLeadsNowhere	lo ckupau liste cmima po'u la'o gy. {0} .gy. cu samjo'e no stuzi ne'i lo prina cukta .i lo cmima cu claxu lo papri
 PrintText.PrintContentsFilterNotValid	lo julne be lo ckupau liste po'u zoi gy. {0} .gy. na me lo javni morna poi ka'e se pilno .i no cmima pu se vimcu
 PrintText.PrintContentsPageLabelsUnsettled	lo papri tcita pe lo prina ckupau liste na pu stodi .i lo papri poi lo cmima cu cusku ka'e frica lo papri poi ri samjo'e
 PrintText.PrintEncodingKeptUnicode	la'o gy. {0} .gy. ca'o me lo lerpoi pe la'o gy. Unicode .gy. .i lo krasi lerfu mifra po'u la'o gy. {1} .gy. na se pilno
-PrintText.PrintEncodingNotDecodable	na ka'e tcidu la'o gy. {0} .gy. tai la'o gy. {1} .gy. .i ri se prigau tai lo se cusku be ri
+PrintText.PrintEncodingNotDecodable	na ka'e tcidu la'o gy. {0} .gy. tai la'o gy. {1} .gy. .i lo datnyvei cu se prigau tai lo se cusku be ri
 PrintText.PrintFontEmbeddingNotAdjustable	lo javni selcmi cu tolcurmi lo nu setca lo lertai .a lo lertai pagbu .i ku'i la'o gy. PDF .gy. za'o vasru lo pagbu be lo se pilno lertai
 PrintText.PrintFontSizeScaleNotValid	.ei lo lertai nilbra porsi cu liste {0} nilbra .i lo gradu cu du la'o gy. pt .gy. .i lo traji cmalu cu pamoi .i lo fadni porsi cu se pilno
-PrintText.PrintFootnoteNotPrinted	lo cnita notci po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. cu clani zmadu lo cnita stuzi be lo papri .i lo prina na ka'e fendi ri .i ja'e bo ri na se prigau .i ko punji lo cnita notci lo trixe be lo ckupau .a lo trixe be lo cukta .a lo krasi be ri
-PrintText.PrintFootnoteOnDifferentPage	lo cnita notci po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. pu se prigau fi lo {2} moi papri be la'o gy. PDF .gy. .i lo pamoi sitna be ri cu zvati lo {3} moi papri be la'o gy. PDF .gy.
-PrintText.PrintHyphenationNeedsTheBookLanguage	lo nu valsi fendi cu se curmi .i ku'i su'o lerpoi cu cusku no bangu .i lo valsi be ri cu se fendi bu'u lo mipri vlajo'e po'o
+PrintText.PrintFootnoteNotPrinted	lo cnita notci po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. cu clani zmadu lo cnita stuzi be lo papri .i lo prina na ka'e fendi lo notci .i ja'e bo ri na se prigau .i ko punji lo cnita notci lo trixe be lo ckupau .a lo trixe be lo cukta .a lo krasi be lo cnita notci
+PrintText.PrintFootnoteOnDifferentPage	lo cnita notci po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. pu se prigau fi lo {2} moi papri be la'o gy. PDF .gy. .i lo pamoi sitna be lo notci cu zvati lo {3} moi papri be la'o gy. PDF .gy.
+PrintText.PrintHyphenationNeedsTheBookLanguage	lo nu valsi fendi cu se curmi .i ku'i su'o lerpoi cu cusku no bangu .i lo valsi be lo lerpoi cu se fendi bu'u lo mipri vlajo'e po'o
 PrintText.PrintHyphenationPatternsMissing	lo zmiku nu valsi fendi pu facki fi no fendi stuzi ne'i lo se cipra valsi be fi la'o gy. {0} .gy.
 PrintText.PrintIndexEntryDuplicated	lo ckuvlaste cu liste zoi gy. {0} .gy. ne'i {1} cmima .i lo prina ckuvlaste cu jongau lo papri lo pamei cmima
 PrintText.PrintIndexHasNoTerms	lo prina ckuvlaste cu se curmi .i ku'i lo cukta cu sinxa no ckuvlaste valsi .i ja'e bo no ckuvlaste cu se prigau
-PrintText.PrintIndexLocatorLeadsNowhere	lo ckuvlaste cmima po'u la'o gy. {0} .gy. cu sinxa lo stuzi poi na nenri lo prina cukta .i ri claxu lo papri
+PrintText.PrintIndexLocatorLeadsNowhere	lo ckuvlaste cmima po'u la'o gy. {0} .gy. cu sinxa lo stuzi poi na nenri lo prina cukta .i lo cmima cu claxu lo papri
 PrintText.PrintIndexLocatorRepeated	lo ckuvlaste cmima po'u la'o gy. {0} .gy. cu krefu sinxa la'o gy. {1} .gy. noi lo lidne krasi stuzi cu sinxa .i lo prina ckuvlaste cu paroi cusku lo vi papri
-PrintText.PrintIndexLocatorUnresolved	lo ckuvlaste cmima po'u la'o gy. {0} .gy. cu sinxa la'o gy. {1} .gy. .i lo cukta cu sinxa no ckuvlaste valsi bu'u ri .i lo prina ckuvlaste na cusku lo vi papri
+PrintText.PrintIndexLocatorUnresolved	lo ckuvlaste cmima po'u la'o gy. {0} .gy. cu sinxa la'o gy. {1} .gy. .i lo cukta cu sinxa no ckuvlaste valsi bu'u lo vi stuzi .i lo prina ckuvlaste na cusku lo vi papri
 PrintText.PrintIndexPageLabelsUnsettled	lo papri tcita pe lo prina ckuvlaste na pu stodi .i lo papri poi lo cmima cu cusku ka'e frica lo papri pe lo valsi be ri
-PrintText.PrintIndexSectionMissing	lo cukta cu claxu lo ckuvlaste pagbu .i lo prina ckuvlaste cu nenri lo sepli selci'a poi se lidne lo romoi .i lo cmene be ri cu du lo ckuvlaste cmene pe lo javni selcmi
+PrintText.PrintIndexSectionMissing	lo cukta cu claxu lo ckuvlaste pagbu .i lo prina ckuvlaste cu nenri lo sepli selci'a poi se lidne lo romoi .i lo cmene be lo ckuvlaste cu du lo ckuvlaste cmene pe lo javni selcmi
 PrintText.PrintInstalledFontAgainstLicense	{0} .i lo prina cu pilno lo vi lertai poi zvati lo skami .i lo samselpla na ka'e vimcu lo se pilno lertai la'o gy. PDF .gy. .i ko pamoi cuxna lo drata lertai .i ba bo ko dunda la'o gy. PDF .gy.
 PrintText.PrintMetadataNeedsPublicationDate	la'o gy. PDF .gy. cu cusku lo cukta datni pe la'o gy. XMP .gy. va'o lo nu cusku lo gubgau detri kei po'o .i ja'e bo lo vi datni na se ciska fi la'o gy. PDF .gy. .i {0}
 PrintText.PrintMetadataNotInPdfA	la'o gy. PDF/A .gy. cu curmi lo cukta datni ciste poi se cusku ri ku'o po'o .i ja'e bo lo vi datni na se ciska fi la'o gy. PDF .gy. .i {0}
-PrintText.PrintNoteReferenceUnresolved	lo notci sitna po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. cu sinxa no notci be lo prina cukta .i lo samjo'e be ri cu samjo'e no da
+PrintText.PrintNoteReferenceUnresolved	lo notci sitna po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. cu sinxa no notci be lo prina cukta .i lo samjo'e be lo sitna cu samjo'e no da
 PrintText.PrintNoteTargetDuplicated	lo notci sitna po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. cu samjo'e lo steci cmene be {2} tcitypau ne'i lo selci'a .i ne'i lo prina lo sitna cu samjo'e lo pamoi tcitypau
 PrintText.PrintOutputLanguageNotValid	lo jalge bangu pe lo javni selcmi na bangu tcita tai la'o gy. sr-Latn .gy. .i lo bangu be lo cukta cu se pilno
 PrintText.PrintParagraphSpacingModesConflict	lo javni selcmi cu curmi la'o gy. vimcu lo jufpoi sepli .gy. .e la'o gy. setca lo kunti linji lo jbini be lo jufpoi .gy. .i lo re se stika cu simxu lo ka fapro .i ja'e bo no re da se pilno
-PrintText.PrintPdfSettingNotApplied	lo prina na pilno lo se stika po'u la'o gy. {0} .gy. tai lo se cusku be lo javni selcmi .i lo vi farvi na kakne ri
+PrintText.PrintPdfSettingNotApplied	lo prina na pilno lo se stika po'u la'o gy. {0} .gy. tai lo se cusku be lo javni selcmi .i lo vi farvi na kakne lo nu pilno
 PrintText.PrintPreparationCssRuleNeedsInlineStyles	lo javni pe la'o gy. CSS .gy. ne'i lo prina javni selcmi cu nitcu lo nu ralte lo nenri tarmi
 PrintText.PrintPreparationDocumentUnreadable	lo smadi pruce na ka'e tcidu la'o gy. {0} .gy. .i ri se prigau tai lo se ciska
 PrintText.PrintPreparationIndentsKept	lo se ciska cfacanlu cu stali lo prina .i ki'u bo na ka'e zbasu lo cfacanlu pe la'o gy. CSS .gy. .i {0}
-PrintText.PrintPreparationLeftForReview	{0} se stidi be lo smadi pruce na banzu tsali lo nu lo prina cu zmiku pilno ri .i ko pajni ri sepi'o la'o gy. smadi pruce .gy.
+PrintText.PrintPreparationLeftForReview	{0} se stidi be lo smadi pruce na banzu tsali lo nu lo prina cu zmiku pilno lo se stidi .i ko pajni ri sepi'o la'o gy. smadi pruce .gy.
 PrintText.PrintPreparationRegexNeedsTextRule	lo lerpoi javni po'o ne'i lo prina javni selcmi ka'e pilno lo javni morna
 PrintText.PrintPreparationRuleName	lo {0} moi prina javni
 PrintText.PrintPreparationRuleNotApplied	lo prina javni po'u la'o gy. {0} .gy. na pu se pilno .i {1}
 PrintText.PrintRunningTextDoesNotFit	lo gapru ja cnita jufra na mapti .i lo korcanlu cu curmi no canlu be lo jufra .i ja lo lerpoi be lo jufra cu ganra zmadu lo lerpoi stuzi
 PrintText.PrintRunningTokenUnknown	lo gapru ja cnita jufra cu vasru zoi gy. {0} .gy. noi na basti sinxa .i ri se prigau tai lo se ciska
-PrintText.PrintShorthandsNotExpanded	{0} tordu te minde ne'i la'o gy. {1} .gy. pu se ralte tai lo se ciska .i ki'u bo na ka'e birti fendi lo vamji be ri
-PrintText.PrintLineHeightsNotCompared	na ka'e karbi {0} ni linji sraji ne'i la'o gy. {1} .gy. lo traji cmalu .i ri pu se ralte tai lo se ciska
+PrintText.PrintShorthandsNotExpanded	{0} tordu te minde ne'i la'o gy. {1} .gy. pu se ralte tai lo se ciska .i ki'u bo na ka'e birti fendi lo vamji be lo te minde
+PrintText.PrintLineHeightsNotCompared	na ka'e karbi {0} ni linji sraji ne'i la'o gy. {1} .gy. lo traji cmalu .i lo ni sraji kei pu se ralte tai lo se ciska
 PrintText.PrintColorShorthandsNotFiltered	{0} tordu te minde ne'i la'o gy. {1} .gy. cu ralte lo skari .i ki'u bo lo skari julne na vimcu lo skari lo tordu te minde poi na se fendi
 PrintText.PrintStyleSourceLines	{0} · linji {1}
 PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	lo tarmi liste poi se samjo'e la'o gy. {0} .gy. cu drata lo tarmi liste pe lo pamoi selci'a .i ne'i lo prina morna ro tarmi liste cu srana lo mulno cukta
@@ -2959,10 +2959,10 @@ PrintText.ThePrintLayoutCannotDrawAnImage	lo prina morna na ka'e jarco lo pixra 
 PrintText.ThePrintLayoutCannotLoadAResource	lo prina morna na ka'e kargau la'o gy. {0} .gy. .i lo sitna be ri cu se prigau secau ri
 PrintText.ThePrintLayoutCannotReadADocument	na ka'e tcidu la'o gy. {0} .gy. sepi'o lo lerfu mifra poi lo datnyvei cu cusku .i lo datnyvei na se prigau
 PrintText.PrintContentNotSupported	la'o gy. {1} .gy. cu vasru la'o gy. <{0}> .gy. noi zvati {2} stuzi gi'e na ka'e se prigau tai lo se platu be lo cukta .i ko karbi lo prina papri lo cukta
-PrintText.PrintFormulaCutOff	lo cmaci jufra ne'i la'o gy. {0} .gy. cu ganra zmadu lo papri .i lo papri cu katna ri
+PrintText.PrintFormulaCutOff	lo cmaci jufra ne'i la'o gy. {0} .gy. cu ganra zmadu lo papri .i lo papri cu katna lo jufra
 PrintText.ThePrintLayoutClipsText	lo tanxe be lo lerpoi po'u zoi gy. {0} .gy. cu katna ri
 PrintText.ThePrintLayoutDoesNotCarryRootAttributes	lo prina morna na pilno lo tcita selkai po'u la'o gy. {1} .gy. pe lo krasi ja ralju tcitypau be la'o gy. {0} .gy.
-PrintText.ThePrintLayoutMissesADocument	lo tcidu porsi cu vasru la'o gy. {0} .gy. noi na nenri lo cukta .i ri na se prigau
+PrintText.ThePrintLayoutMissesADocument	lo tcidu porsi cu vasru la'o gy. {0} .gy. noi na nenri lo cukta .i lo vi selci'a na se prigau
 PrintText.ThePrintMarginPresetIsUnknown	lo se bregau korcanlu po'u la'o gy. {0} .gy. na se djuno .i lo papri cu pilno lo korcanlu po'u la'o gy. {1} .gy.
 PrintText.ThePrintPageShiftPassesTheTrim	lo muvdu be lo crane ja trixe papri cu benji lo lerpoi lo bartu be lo katna korbi .i lo ni bancu cu du la'o gy. {0:0.#} pt .gy. .i lo ni lo vi korcanlu cu ganra cu du li no
 PrintText.PrintGeneratedContentsHeading	ckupau liste
@@ -3007,7 +3007,7 @@ ProjectsErrors.ProjectPageMappingContainsANullCalibrationAnchorThe	lo papri maty
 ProjectsErrors.ProjectReviewStateIsMissingOrInvalidOptionsProfile	lo pajni tcini be lo selgu'a cu na'e zvati ja na'e drani to la'o gy. Options .gy. .a la'o gy. Profile .gy. .a la'o gy. Mapping .gy. .a la'o gy. Reviewed .gy. toi .i lo selgu'a na pu se kargau gi'e na pu se galfi
 ProjectsErrors.ProjectValidationProfileIsInvalidTheProjectHasNot	lo drani cipra javni selcmi pe lo selgu'a na drani .i {0} .i lo selgu'a na pu se kargau gi'e na pu se galfi
 ProjectsErrors.ProjectVersionIsMissingOrInvalidBookProofSupportsProject	lo farvi namcu be lo selgu'a cu na'e zvati ja na'e drani .i la'o gy. BookProof .gy. ka'e pilno lo pamoi .e lo remoi farvi
-ProjectsErrors.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1	na ka'e pilno lo {0} moi farvi be lo selgu'a .i lo vi samselpla ka'e pilno lo pamoi .e lo remoi farvi .i ko kargau ri sepi'o lo mapti farvi be la'o gy. BookProof .gy. .i lo datnyvei .e lo cabna gunka stuzi na se galfi
+ProjectsErrors.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1	na ka'e pilno lo {0} moi farvi be lo selgu'a .i lo vi samselpla ka'e pilno lo pamoi .e lo remoi farvi .i ko kargau lo selgu'a sepi'o lo mapti farvi be la'o gy. BookProof .gy. .i lo datnyvei .e lo cabna gunka stuzi na se galfi
 ProjectsErrors.SourceTransformationChanged	lo krasi pu cenba ba lo nu purja'o .i ko pamoi krefu purja'o .i ba bo ko pilno lo nuncne
 ProjectsErrors.TheOriginalIsReadOnly	lo kracku cu se tcidu po'o
 ProjectsErrors.TheProjectManifestMustBeAJSONObject	.ei lo selgu'a datnyvei liste cu me lo dacti pe la'o gy. JSON .gy.
@@ -3152,8 +3152,8 @@ ProofingText.ProofingRestoreRange	xruti lo fadni bangu cipra
 ProofingText.RibbonExcludeSelectionFromProofing	na cipra fi lo se cuxna
 ProofingText.LiveProofingInvalidDraft	lo ca'o cipra cu denpa .i ki'u bo lo zaslerpoi na drani
 ProofingText.LiveProofingWaiting	ca'o denpa lo nu lo gafcku lerpoi cu drani
-ProofingText.ProofingFindingResolved	lo vi se facki ba'o se zanru ja se toljundi
-ProofingText.ProofingReadOnlyPane	lo kracku .e la'o gy. PDF .gy. cu se tcidu po'o .i ko klama lo se facki ne'i lo gafcku tezu'e lo nu cikre ja toljundi ri
+ProofingText.ProofingFindingResolved	lo vi se facki ca se zanru ja se toljundi
+ProofingText.ProofingReadOnlyPane	lo kracku .e la'o gy. PDF .gy. cu se tcidu po'o .i ko klama lo se facki ne'i lo gafcku tezu'e lo nu cikre ja toljundi lo se facki
 ProofingText.RibbonIgnoreAll	toljundi ro da
 ProofingText.RibbonIgnoreOnce	toljundi lo pamei
 ProofingText.SelectProofingIssueFirst	ko pamoi cuxna lo bangu se facki
@@ -3173,7 +3173,7 @@ PublishingText.PublicationFindingInvalidDrafts	{0} zaslerpoi na drani .i ko cikr
 PublishingText.PublicationFindingListed	cmima lo pluta selci'a
 PublishingText.PublicationFindingMissing	se claxu
 PublishingText.PublicationFindingNoDrafts	ro nuncne cu se pilno
-PublishingText.PublicationFindingPendingDrafts	{0} zaslerpoi pu se galfi .i lo nu barbei ba pilno ri
+PublishingText.PublicationFindingPendingDrafts	{0} zaslerpoi pu se galfi .i lo nu barbei ba pilno lo zaslerpoi
 PublishingText.PublicationFindingValidationAwaitsDrafts	lo jalge cu skicu lo se pilno gafcku .i na skicu lo {0} se galfi zaslerpoi
 PublishingText.PublicationFindingValidationBlocks	{0} srera cu fanta lo nu barbei
 PublishingText.PublicationFindingValidationCurrent	cabna .i no srera .e no kajde
@@ -3227,7 +3227,7 @@ ReadingText.InkOnPicture	pixra
 ReadingText.InkOpened	pu kargau lo xinmo pe zoi gy. {0} .gy.
 ReadingText.InkPen	penbi
 ReadingText.InkPencil	pinsi
-ReadingText.InkRemoved	pu vimcu lo xinmo pe zoi gy. {0} .gy. .i lo nu tolgau cu xruti ri
+ReadingText.InkRemoved	pu vimcu lo xinmo pe zoi gy. {0} .gy. .i lo nu tolgau cu xruti lo xinmo
 ReadingText.InkSampleText	lo lerpoi poi cnita lo xinmo
 ReadingText.InkSettings	penbi se stika
 ReadingText.InkWidth	linji ganra
@@ -3261,8 +3261,8 @@ ReadingText.BookmarkRemoved	pu vimcu lo stuzi sinxa po'u la'o gy. {0} .gy.
 ReadingText.BookmarkRenamed	lo stuzi sinxa pu te cmegau la'o gy. {0} .gy.
 ReadingText.BookmarkTargetMissing	lo lerpoi be lo stuzi sinxa po'u la'o gy. {0} .gy. ba'o zvati la'o gy. {1} .gy.
 ReadingText.ProgressPercent	{0}%
-ReadingText.ReadingProgressStatus	li {0} ce'i lo cukta ba'o se tcidu · {1}
-ReadingText.ReadingProgressUnknown	na djuno fi lo ni ba'o tcidu .i ko kargau lo selci'a pe lo tcidu porsi
+ReadingText.ReadingProgressStatus	li {0} ce'i lo cukta pu se tcidu · {1}
+ReadingText.ReadingProgressUnknown	na djuno fi lo ni pu tcidu .i ko kargau lo selci'a pe lo tcidu porsi
 ReadingText.RibbonAddBookmark	jmina lo stuzi sinxa
 ReadingText.RibbonAnnotations	tcidu notci
 ReadingText.RibbonEditAnnotation	gafygau lo notci
@@ -3379,7 +3379,7 @@ ReferenceUiText.CitationFormatNumeric	namcu
 ReferenceUiText.CitationFormatLabel	tcita
 ReferenceUiText.CitationFormatNote	notci
 ReferenceUiText.CitationFormatUnknown	lo sitna klesi na se cusku
-ReferenceUiText.CitationStyleVersionChanged	lo nenri tarmi pu cenba ba lo nu lo selgu'a cu cuxna ri to lo se rejgau se farvi cu du la'o gy. {0} .gy. toi .i lo nu krefu pilno cu rejgau lo cabna se farvi
+ReferenceUiText.CitationStyleVersionChanged	lo nenri tarmi pu cenba ba lo nu lo selgu'a cu cuxna lo tarmi to lo se rejgau se farvi cu du la'o gy. {0} .gy. toi .i lo nu krefu pilno cu rejgau lo cabna se farvi
 ReferenceUiText.CitationStyleAllRendered	lo purja'o cu cupra ro se pilno pagbu be lo tarmi
 ReferenceUiText.CitationStyleFindings	{0} da na'e se cupra lo purja'o
 ReferenceUiText.CitationStylePreviewChoose	ko cuxna lo tarmi tezu'e lo nu purja'o lo nu sitna .e lo krasi liste
@@ -3392,7 +3392,7 @@ ReferenceUiText.CitationStyleUse	pilno lo tarmi
 ReferenceUiText.CitationStyleChanged	lo selgu'a sitna tarmi ca du la'o gy. {0} .gy. .i lo sitna lerpoi ne'i lo cukta pu na cenba
 ReferenceUiText.RefreshCitationsIntro	krefu cupra lo nu sitna poi la'o gy. BookProof .gy. pu zbasu ke'a ku'o .e lo se zbasu krasi liste tai la'o gy. {0} .gy. to la'o gy. {1} .gy. toi ja'i lo cabna tcidu porsi be lo cukta .i se ki'u bo lo namcu .e lo stuzi .e lo nanca lerfu pe lo nu sitna cu mapti lo cukta .i lo se jongau sitna lerpoi .e lo se zbasu nu sitna poi do pu gafygau ke'a cu stali .i no da cenba pu lo nu do pilno lo nu ningau .i lo nu ningau cu pamei gi'e ka'e se tolgau
 ReferenceUiText.RefreshCitationsSummary	{0} nuncne ne'i {1} selci'a
-ReferenceUiText.RefreshCitationsUpToDate	lo se zbasu nu sitna .e lo se zbasu krasi liste ba'o mapti lo selgu'a tarmi .e lo tcidu porsi be lo cukta
+ReferenceUiText.RefreshCitationsUpToDate	lo se zbasu nu sitna .e lo se zbasu krasi liste ca mapti lo selgu'a tarmi .e lo tcidu porsi be lo cukta
 ReferenceUiText.RefreshCitationsCitationLocation	{0} moi nu sitna · {1}#{2}
 ReferenceUiText.RefreshCitationsEntryLocation	{0} moi cmima be lo krasi liste · {1}#{2}
 ReferenceUiText.RefreshCitationsLanguageLocation	krasi liste bangu · {0}#{1}
@@ -3526,7 +3526,7 @@ ReferenceUiText.SourceCoordinatesDuplicate	krefu tcita
 ReferenceUiText.SourceCoordinatesPlaced	{0} · zoi gy. {1} .gy.
 ReferenceUiText.SourceCoordinatesUnplaced	na se punji fi lo lerpoi
 ReferenceUiText.SourceCoordinatesLost	lo stuzi na ca zvati lo lerpoi
-ReferenceUiText.SourceCoordinatesImported	pu nerbei fo la'o gy. {0} .gy. .i {1} da se jmina .i {2} da pu ba'o se rejgau .i {3} da mapti lo zasti stuzi .i {4} da na'e mapti lo zasti stuzi .i {5} da na'e se punji
+ReferenceUiText.SourceCoordinatesImported	pu nerbei fo la'o gy. {0} .gy. .i {1} da se jmina .i {2} da pu se rejgau .i {3} da mapti lo zasti stuzi .i {4} da na'e mapti lo zasti stuzi .i {5} da na'e se punji
 ReferenceUiText.SourceCoordinatesUnsupported	na ka'e jdice lo du'u lo lerpoi pe lo papri pixra cu tcita ja'i lo vi ciste gi'onai kau fadni namcu .i ko jmina lo tcita lo papri pixra be ri
 ReferenceUiText.SourceCoordinatesNoText	lo papri pixra cu claxu lo lerpoi senta poi lo sinxa cu se tcidu fi ke'a .i ko jmina lo tcita lo papri pixra be ri
 ReferenceUiText.SourceCoordinatesVerifiedStatus	la'o gy. {0} .gy. pu se jetycipra fi lo papri pixra
@@ -3570,9 +3570,9 @@ ReferenceUiText.ReferenceQuotationUncovered	no judri pe la'o gy. {0} .gy. cu vas
 ReferenceUiText.ReferenceQuotationNoLocator	no judri pe lo se cuxna judri ciste cu vasru lo se cuxna lerpoi .i se ki'u bo ka'e fukygau fi no krasi stuzi
 ReferenceUiText.ReferenceQuotationCopied	pu fukygau fi la'o gy. {0} .gy.
 ReferenceUiText.ReferenceExportDone	pu barbei lo fukpi poi me la'o gy. EPUB .gy. gi'e vasru {0} sitna sinxa pe la'o gy. {1} .gy. .i {2} lo sinxa cu nenri lo papri liste .i lo selgu'a .e lo gafcku pe ri pu na cenba
-ReferenceUiText.ReferenceExportCarried	lo cukta pu ba'o vasru {0} sinxa .i ri pu se ralte gi'e na krefu se ciska
+ReferenceUiText.ReferenceExportCarried	lo cukta pu vasru {0} sinxa .i ri pu se ralte gi'e na krefu se ciska
 ReferenceUiText.ReferenceExportLeftOut	{0} judri poi claxu lo stuzi ne'i lo lerpoi cu pu na'e se jmina .i {1} tcita poi krefu gi'a na'e se birti cu claxu lo papri smuni .i {2} sinxa cu zvati lo krasi be lo tcitypau pe ri
-ReferenceUiText.ReferenceExportExistingPagination	lo cukta pu ba'o vasru lo papri liste .a lo papri sinxa .i ri pu se ralte .i lo sitna cu se tcidu sinxa po'o
+ReferenceUiText.ReferenceExportExistingPagination	lo cukta pu vasru lo papri liste .a lo papri sinxa .i lo se vasru pu se ralte .i lo sitna cu se tcidu sinxa po'o
 ReferenceUiText.ReferenceExportCanonical	la'o gy. {0} .gy. cu fadni lo se finti gi'e na srana lo papri namcu pe pa nunpri po'o .i se ki'u bo no papri liste pu se ciska
 ReferenceUiText.ReferenceExportNoNavigation	lo cukta cu claxu lo pluta selci'a .i se ki'u bo no papri liste pu se ciska
 ReferenceUiText.EditionComparisonHelp	ko karbi lo fadni sitna to mu'a la'o gy. 1094a1 .gy. .a la'o gy. A19 .gy. toi ne'i lo gafcku .e lo kracku .e lo papri pixra .i lo dunli tcita pe pa judri ciste cu mapti .i lo drata judri ciste cu se pilno ja'i lo nu mapti poi do pu birti ke'a ku'o po'o .i lo simsa lerpoi noroi se pilno .i ro nu mapti poi se claxu gi'a krefu gi'a na'e se birti gi'a so'imei gi'a fapro cu se liste gi'e na se smadi .i lo nu jarco lo mapti cu muvgau lo tanbo pe lo krasi be ri po'o
@@ -3611,14 +3611,14 @@ ReferenceUiText.EditionComparisonShow	jarco ne'i lo jvinu tanbo
 ReferenceUiText.EditionComparisonShowAll	jarco ne'i ro krasi
 ReferenceUiText.EditionComparisonChooseRow	ko pamoi cuxna lo pinta linji pe lo nu karbi
 ReferenceUiText.EditionComparisonContextChanged	lo selgu'a pu cenba ca lo nu lo nu karbi lo nunpri cu kalri .i ko krefu kargau
-ReferenceUiText.EditionComparisonSourceChanged	la'o gy. {0} .gy. pu cenba ba lo nu karbi .i ba'o na se galfi
+ReferenceUiText.EditionComparisonSourceChanged	la'o gy. {0} .gy. pu cenba ba lo nu karbi .i pu na se galfi
 ReferenceUiText.EditionComparisonSourceHidden	la'o gy. {0} .gy. na se jarco .i ko jarco lo jvinu tanbo tezu'e lo nu viska lo mapti
 ReferenceUiText.EditionComparisonSourceDraft	la'o gy. {0} .gy. cu se srana lo denpa zaslerpoi .i ko pamoi pilno ja renro zy.
 ReferenceUiText.EditionComparisonShown	ca jarco la'o gy. {0} .gy. ne'i la'o gy. {1} .gy.
 ReferenceUiText.ActiveProfileDisallowsCitation	lo cabna javni selcmi na curmi lo nu pilno la'o gy. span .gy. noi tcitypau ku'o .e la'o gy. id .gy. noi tcita selkai .i lo nu sitna cu nitcu lo re da
 ReferenceUiText.ActiveProfileDisallowsCitationNote	lo cabna javni selcmi na curmi lo notci tcita poi lo nu sitna ne'i lo notci tarmi cu nitcu ke'a .i lo notci tcita cu du lo tcitypau po'u la'o gy. a, aside, p, span .gy. ge'u .e lo tcita selkai po'u la'o gy. id, href, epub:type, role, xmlns:epub .gy.
-ReferenceUiText.BibliographyAlreadyGenerated	lo cukta ba'o vasru lo se zbasu krasi liste ne'i la'o gy. {0} .gy. .i lo cukta cu vasru su'e pa liste .i ko gafygau ja vimcu ri pu lo nu zbasu lo drata
-ReferenceUiText.BibliographyAlreadyInDocument	lo vi selci'a ba'o vasru lo se zbasu krasi liste .i lo cukta cu vasru su'e pa liste .i ko gafygau ja vimcu ri pu lo nu zbasu lo drata
+ReferenceUiText.BibliographyAlreadyGenerated	lo cukta ca vasru lo se zbasu krasi liste ne'i la'o gy. {0} .gy. .i lo cukta cu vasru su'e pa liste .i ko gafygau ja vimcu lo zasti liste pu lo nu zbasu lo drata
+ReferenceUiText.BibliographyAlreadyInDocument	lo vi selci'a ca vasru lo se zbasu krasi liste .i lo cukta cu vasru su'e pa liste .i ko gafygau ja vimcu lo zasti liste pu lo nu zbasu lo drata
 ReferenceUiText.BibliographyBelongsBetweenBlocks	.ei lo krasi liste cu jbini lo bliku gi'a zvati lo korbi be lo jufpoi .i na ka'e nenri lo pagbu cmene .a lo liste .a lo cartu .a lo linji nenri tcitypau
 ReferenceUiText.BibliographyHasNoCitations	lo cukta cu claxu lo mapti nu sitna .e lo se cuxna vreji .i ko jongau lo nu sitna kei gi'a cuxna lo vreji ne'i lo se stika pe lo krasi liste
 ReferenceUiText.BibliographyIsEmpty	lo tarmi cu cupra no lerfu sera'a ro se sitna vreji .i se ki'u bo no krasi liste pu se setca .i ko mulgau lo datni pe lo vreji gi'a cuxna lo drata tarmi
@@ -3652,7 +3652,7 @@ ReferenceUiText.CslItemsTooLarge	lo krasi datni cu vasru za'u {0} bivmei
 ReferenceUiText.CslLocaleMalformed	lo bangu datnyvei pe lo nu sitna cu na'e drani fo la'o gy. CSL .gy.
 ReferenceUiText.CslLocaleTooLarge	lo bangu datnyvei pe lo nu sitna cu vasru za'u {0} lerfu
 ReferenceUiText.CslRenderBudgetExceeded	lo sitna tarmi cu nitcu za'u {0} nu gasnu tezu'e lo nu cupra pa nu sitna .a pa cmima
-ReferenceUiText.CslStyleDependent	ti se jicmu lo drata sitna tarmi .i ko setca lo jicmu tarmi to la'o gy. {0} .gy. toi gi'e cuxna ri
+ReferenceUiText.CslStyleDependent	ti se jicmu lo drata sitna tarmi .i ko setca lo jicmu tarmi to la'o gy. {0} .gy. toi gi'e cuxna lo jicmu tarmi
 ReferenceUiText.CslStyleMacroDepth	lo sitna tarmi cu pilno lo pagbu javni ne'i ri .a za'u {0} senta
 ReferenceUiText.CslStyleMalformed	lo sitna tarmi cu na'e drani fo la'o gy. CSL 1.0 .gy.
 ReferenceUiText.CslStyleTooLarge	lo sitna tarmi cu vasru za'u {0} lerfu
@@ -3661,7 +3661,7 @@ ReferenceUiText.CslStyleVersion	lo se farvi be la'o gy. CSL .gy. be'o po'u la'o 
 ReferenceUiText.CslTooManyCites	na ka'e cupra za'u {0} se sitna ca pa nu gasnu
 ReferenceUiText.CslTooManyItems	na ka'e cupra za'u {0} krasi vreji ca pa nu gasnu
 ReferenceUiText.SourceCoordinatesAssignedAtCaret	pu jmina la'o gy. {0} .gy. zoi gy. {1} .gy. ne'i lo {2} moi papri pe la'o gy. PDF .gy.
-ReferenceUiText.SourceCoordinatesPageMarkersImported	pu nerbei fo lo sinxa pe lo cukta .i {0} da se jmina .i {1} da pu ba'o se rejgau .i {2} da mapti lo zasti stuzi .i {3} da na'e mapti lo zasti stuzi .i {4} da na'e se punji .i {5} da na'e tcita ja'i lo judri ciste
+ReferenceUiText.SourceCoordinatesPageMarkersImported	pu nerbei fo lo sinxa pe lo cukta .i {0} da se jmina .i {1} da pu se rejgau .i {2} da mapti lo zasti stuzi .i {3} da na'e mapti lo zasti stuzi .i {4} da na'e se punji .i {5} da na'e tcita ja'i lo judri ciste
 ReferenceUiText.SourceCoordinatesRangeEndsNotPlaced	pu jmina {0} kuspe poi claxu lo fanmo .i na ka'e facki fi lo stuzi be lo fanmo
 ReferenceUiText.SourceCoordinatesOtherSchemeMarkers	{0} sitna sinxa cu srana lo drata judri ciste to la'o gy. {1} .gy. toi
 ReferenceUiText.SourceCoordinatesNoSideText	lo vi lerpoi pu na se kargau
@@ -3678,7 +3678,7 @@ ReferenceUiText.EditionComparisonParallelStatus	pu rejgau lo du'u la'o gy. {0} .
 ReferenceUiText.EditionComparisonParallelRemovedStatus	pu vimcu lo nu la'o gy. {0} .gy. cu panra la'o gy. {1} .gy. .i lo tolgau cu xruti la'e di'u
 ReferenceUiText.EditionComparisonParallelRow	{0} · panra la'o gy. {1} .gy. ne'i la'o gy. {2} .gy.: {3}
 ReferenceUiText.EditionComparisonColocatedPair	{0} = {1} to mintu stuzi toi
-ReferenceUiText.EditionComparisonNotColocated	lo vi tcita na ca zvati pa stuzi .i ja lo nu mapti pu ba'o se rejgau
+ReferenceUiText.EditionComparisonNotColocated	lo vi tcita na ca zvati pa stuzi .i ja lo nu mapti pu se rejgau
 ReferenceUiText.EditionComparisonColocatedBasis	lo re tcita cu zvati lo mintu stuzi ne'i lo lerpoi
 ReferenceUiText.SourceCoordinatesRegion	pu rejgau lo kurfa pagbu be lo papri pixra
 ReferenceUiText.SourceCoordinatesOcrPages	pu pirtcidu {0} papri poi claxu lo lerpoi senta .i {1} papri cu na'e ka'e se tcidu
@@ -3695,7 +3695,7 @@ ReferenceUiText.SourceCoordinatesOriginalSide	ne'i lo kracku
 ReferencesErrors.BibliographyHeadingInvalid	ko ciska lo cmene be lo krasi liste be'o poi vasru su'e {0} lerfu
 ReferencesErrors.BibliographyHeadingInvalidCharacters	lo cmene be lo krasi liste na ka'e vasru lo lerfu poi na'e drani fo la'o gy. XHTML .gy.
 ReferencesErrors.ChooseABibliographicRecord	ko cuxna su'o vreji lo krasi ckusro pe lo selgu'a
-ReferencesErrors.CitationAlreadyLinked	lo vi lerpoi pu ba'o samjo'e lo mintu vreji
+ReferencesErrors.CitationAlreadyLinked	lo vi lerpoi ca samjo'e lo mintu vreji
 ReferencesErrors.CitationAnchorChanged	lo se cuxna kuspe pe lo nu sitna na ca mapti lo gafcku .i ko krefu cuxna
 ReferencesErrors.CitationAnchorDraftPending	ko pilno ja renro lo zaslerpoi pe lo selci'a pe lo nu sitna pu lo nu galfi lo samjo'e stuzi
 ReferencesErrors.CitationLibraryChanged	lo krasi ckusro pu cenba .i ko krefu kargau ri gi'e krefu troci
@@ -3705,9 +3705,9 @@ ReferencesErrors.MalformedReferenceSystems	lo judri ciste pe lo selgu'a cu na'e 
 ReferencesErrors.ReferenceAnchorChanged	lo lerpoi pe lo krasi judri na ca mapti lo gafcku .i ko krefu cuxna
 ReferencesErrors.ReferenceAnchorDraftPending	ko pilno ja renro lo zaslerpoi pe lo selci'a pe lo krasi judri pu lo nu galfi lo samjo'e stuzi
 ReferencesErrors.ReferenceComparisonWitnessCount	ko karbi su'e {0} frica nunpri
-ReferencesErrors.ReferenceCorrespondenceExists	lo vi nu mapti pu ba'o se rejgau
+ReferencesErrors.ReferenceCorrespondenceExists	lo vi nu mapti pu se rejgau
 ReferencesErrors.ReferenceCorrespondenceOtherWork	lo nu mapti cu srana lo nunpri be pa se finti .i ko cuxna lo krasi stuzi pe lo judri ciste be lo mintu se finti
-ReferencesErrors.ReferenceCorrespondenceSameScheme	lo nu mapti cu srana lo krasi stuzi pe re frica judri ciste .i lo dunli tcita pe pa judri ciste ba'o sinxa lo mintu lerpoi pagbu
+ReferencesErrors.ReferenceCorrespondenceSameScheme	lo nu mapti cu srana lo krasi stuzi pe re frica judri ciste .i lo dunli tcita pe pa judri ciste ca sinxa lo mintu lerpoi pagbu
 ReferencesErrors.ReferenceImportFormat	ko cuxna lo datnyvei pe la'o gy. BibTeX (.bib) .gy. .a la'o gy. RIS (.ris) .gy. .a la'o gy. CSL JSON (.json) .gy.
 ReferencesErrors.ReferenceImportMalformed	lo krasi liste cu vasru lo na'e drani datni gi'a na mifra fi la'o gy. UTF-8 .gy.
 ReferencesErrors.ReferenceLabelNotInScheme	lo tcita na ka'e se ciska ja'i lo vi judri ciste
@@ -3745,7 +3745,7 @@ ReviewText.ChangeEvidenceBlockRole	lo mapti lerpoi cu se srana lo frica bliku tc
 ReviewText.ChangeEvidenceEmbeddedStyle	lo nenri krasi pe la'o gy. CSS .gy. cu frica ne'i lo mintu datnyvei .i lo se viska jalge cu ka'e dunli
 ReviewText.ChangeEvidenceFootnoteAdded	lo cnita notci pe lo gafcku na mapti lo notci .a lo ralju lerpoi pe lo kracku .i .ei do pajni lo zmiku nu mapti
 ReviewText.ChangeEvidenceFootnoteMissing	lo cnita notci pe lo kracku na mapti lo notci .a lo ralju lerpoi pe lo gafcku .i .ei do pajni lo zmiku nu mapti
-ReviewText.ChangeEvidenceFootnoteMoved	lo cnita notci pu muvdu ne'i lo datnyvei .a lo drata datnyvei .i lo mapti pu te facki fi'o pilno lo lerpoi .e lo sitna .i lo lerpoi nuncne ne'i ri cu se jarco bu'u ti .i .ei do pajni lo zmiku nu mapti
+ReviewText.ChangeEvidenceFootnoteMoved	lo cnita notci pu muvdu ne'i lo datnyvei .a lo drata datnyvei .i lo mapti pu te facki sepi'o lo lerpoi .e lo sitna .i lo lerpoi nuncne ne'i lo notci cu se jarco bu'u ti .i .ei do pajni lo zmiku nu mapti
 ReviewText.ChangeEvidenceFootnoteMovedIntoText	lo cnita notci pe lo kracku cu zvati lo ralju lerpoi pe lo gafcku .i .ei do pajni lo zmiku nu mapti
 ReviewText.ChangeEvidenceFootnoteMovedOutOfText	lo ralju lerpoi pe lo kracku cu cnita notci ne'i lo gafcku .i .ei do pajni lo zmiku nu mapti
 ReviewText.ChangeEvidenceFootnoteReferenceMoved	lo sitna be lo mapti cnita notci cu zvati lo frica lerpoi
@@ -3755,7 +3755,7 @@ ReviewText.ChangeEvidenceInlineSemantics	lo smuni tcita .a lo bangu .a lo tcita 
 ReviewText.ChangeEvidenceInlineStyle	lo kuspe be lo rotsu .a lo salpo .a lo gapru lerfu .a lo cnita lerfu cu frica ne'i lo mintu lerpoi
 ReviewText.ChangeEvidencePageBreakAdded	lo se prina papri sepli pe lo gafcku na mapti su'o da ne'i lo kracku .i .ei do pajni lo zmiku nu mapti
 ReviewText.ChangeEvidencePageBreakMissing	lo se prina papri sepli pe lo kracku na mapti su'o da ne'i lo gafcku .i .ei do pajni lo zmiku nu mapti
-ReviewText.ChangeEvidencePageBreakMoved	lo mapti papri sepli cu zvati lo frica lerpoi .i ri pu muvdu
+ReviewText.ChangeEvidencePageBreakMoved	lo mapti papri sepli cu zvati lo frica lerpoi .i lo sepli pu muvdu
 ReviewText.ChangeEvidencePageBreakRelabeled	lo mapti papri sepli cu se srana lo frica papri tcita
 ReviewText.ChangeEvidenceParagraphMerged	lo jufpoi pu se jongau .i lo mapti lerpoi cu bancu lo jufpoi sepli pe lo kracku ne'i pa jufpoi pe lo gafcku .i lo korbi be lo datnyvei po'o na se jundi
 ReviewText.ChangeEvidenceParagraphSplit	lo jufpoi pu se fendi .i lo mapti lerpoi cu bancu lo jufpoi sepli pe lo gafcku ne'i pa jufpoi pe lo kracku .i lo korbi be lo datnyvei po'o na se jundi
@@ -3820,7 +3820,7 @@ ReviewText.PreviousFile	lidne datnyvei
 ReviewText.RemovedLineMarker	− 
 ReviewText.RestoredChangesCount	{0} da pu se xruti fi lo kracku lerpoi gi'e ca na'e frica
 ReviewText.RestoredChangesFilter	se xruti
-ReviewText.ReviewBatchCounts	{0} se jarco nuncne .i {1} cnino nu jdice .i {2} da pu ba'o se pajni .i {3} datnyvei .i {4} na'e cmima nuncne
+ReviewText.ReviewBatchCounts	{0} se jarco nuncne .i {1} cnino nu jdice .i {2} da pu se pajni .i {3} datnyvei .i {4} na'e cmima nuncne
 ReviewText.ReviewBatchDrafts	{0} denpa zaslerpoi pe lo krasi cu na'e cmima .i lo nu tolgau cu se javni lo kampu citri pe lo zaslerpoi .e lo gafcku
 ReviewText.ReviewBatchFile	{0} · {1} se jarco nuncne · {2} cnino nu jdice
 ReviewText.ReviewBatchFiles	lo datnyvei pe lo vi selcmi
@@ -3879,13 +3879,13 @@ ReviewText.CorrectionApplied	pu pilno lo nu cikre lo gafcku
 ReviewText.CorrectionUnchanged	lo nu cikre cu mapti lo gafcku .i lo cukta pu na cenba
 ReviewText.OriginalTextRestored	pu xruti lo kracku lerpoi lo gafcku
 ReviewText.ProcessingReviewAction	ca gasnu lo se cuxna nu pajni…
-ReviewText.ReviewBatchAccepted	pu rejgau {0} nu jdice .i {1} da pu ba'o se pajni .i pa nu tolgau cu xruti lo mulno selcmi
-ReviewText.ReviewBatchAlreadyReviewed	lo se purja'o nuncne pu ba'o se pajni .i no cnino se tolgau pu se jmina
+ReviewText.ReviewBatchAccepted	pu rejgau {0} nu jdice .i {1} da pu se pajni .i pa nu tolgau cu xruti lo mulno selcmi
+ReviewText.ReviewBatchAlreadyReviewed	lo se purja'o nuncne pu se pajni .i no cnino se tolgau pu se jmina
 ReviewText.ReviewBatchFilters	pajni julne: {0} .i lo se sisku cu du zoi gy. {1} .gy. .i lerpoi kuspe: {2}
 ReviewText.ReviewBatchNoSearch	no da
 ReviewText.ReviewBatchWholeBookFilters	se karbi: {0} .i lo cabna liste cu jarco {1} nuncne .i lo vi selcmi cu vasru ji'a lo nuncne poi lo liste julne cu mipri ke'a
 ReviewText.RevisionAccepted	lo gafcku cu se ralte .i lo nu jdice pu se rejgau
-ReviewText.RevisionAlreadyReviewed	lo vi nuncne pe lo gafcku pu ba'o se pajni
+ReviewText.RevisionAlreadyReviewed	lo vi nuncne pe lo gafcku pu se pajni
 ReviewText.ChangePdfVerificationDetails	lo prenu pu jetycipra fi lo {0} moi papri pe la'o gy. PDF .gy. · {1:yyyy-MM-dd HH:mm} UTC
 ReviewText.ChangePdfVerificationStale	lo purci jetycipra pe la'o gy. PDF .gy. cu to'e cabna lo vi nuncne .i ko catlu lo papri pixra gi'e krefu jetycipra
 ReviewText.ChangeSourceAnchor	{0}: {1}
@@ -3982,7 +3982,7 @@ RibbonContractsErrors.UnsupportedWorkspaceVersion	lo datnyvei pe lo gunka stuzi 
 RibbonContractsErrors.WorkspaceDuplicateEntry	lo gunka stuzi cu vasru za'u pa cmene po'u la'o gy. {0} .gy.
 RibbonContractsErrors.WorkspaceEntryIsInvalid	lo cmima be lo gunka stuzi be'o po'u la'o gy. {0} .gy. cu na'e drani
 RibbonContractsErrors.WorkspaceHasNoTabs	lo gunka stuzi cu jarco no karda pe lo dasri
-RibbonContractsErrors.WorkspaceInitialTabNotOffered	lo gunka stuzi cu cfari fi'o pilno lo karda po'u la'o gy. {0} .gy. noi na se jarco
+RibbonContractsErrors.WorkspaceInitialTabNotOffered	lo pamoi karda be lo gunka stuzi cu du la'o gy. {0} .gy. noi na se jarco
 RibbonContractsErrors.WorkspaceLayoutDoesNotFit	lo stuzi morna pe lo gunka stuzi na mapti lo gunka klesi
 RibbonContractsErrors.WorkspaceNameIsInvalid	lo gunka stuzi .a lo karda pe lo dasri .a lo girzu cu nitcu lo cmene poi vasru su'e {0} lerfu
 RibbonText.ApplyDrafts	pilno lo zaslerpoi
@@ -4113,7 +4113,7 @@ RichContentText.ChooseBookImage	cuxna lo pixra ne'i lo vi cukta
 RichContentText.ClipboardTableFirstRow	pamoi pinta linji: {0}
 RichContentText.ClipboardTableHeaderRow	pilno lo pamoi pinta linji lo ka cmene lo kamju
 RichContentText.ClipboardTableSize	{0} pinta linji × {1} kamju
-RichContentText.CrossReferenceHelp	lo se cuxna lerpoi ba samjo'e lo se cuxna stuzi fi'o pilno lo nenri sitna .i lo lerpoi na cenba
+RichContentText.CrossReferenceHelp	lo se cuxna lerpoi ba samjo'e lo se cuxna stuzi sepi'o lo nenri sitna .i lo lerpoi na cenba
 RichContentText.CrossReferenceTarget	se samjo'e
 RichContentText.CrossReferenceTargetRow	{0} — {1}
 RichContentText.DeleteTableColumn	vimcu lo kamju pe lo cartu
@@ -4123,7 +4123,7 @@ RichContentText.EditTableCaption	gafygau lo skicu jufra pe lo cartu
 RichContentText.FootnoteBacklinkLabel	tcita be lo xruti samjo'e
 RichContentText.FootnoteBodyText	lo lerpoi pe lo cnita notci
 RichContentText.FootnoteEditingHelp	ko kansa zbasu ja gafygau lo sitna be lo notci be'o .e lo lerpoi .e lo xruti samjo'e .i lo drani denpa zaslerpoi cu pamoi se pilno gi'e sepli se tolgau .i lo zasti linji nenri se tamgau .e lo steci cmene cu se ralte
-RichContentText.FootnoteNumberingHelp	lo namcu cu jersi lo tcidu porsi .i lo notci poi so'iroi se sitna cu ralte pa namcu .i lo xruti samjo'e pe ri cu jarco la'e di'u .i ko vimcu lo barna be lo pinta linji tezu'e lo nu ralte lo tcita .i lo sinxa poi claxu lo namcu lerfu noroi se galfi
+RichContentText.FootnoteNumberingHelp	lo namcu cu jersi lo tcidu porsi .i lo notci poi so'iroi se sitna cu ralte pa namcu .i lo xruti samjo'e pe lo notci cu jarco lo namcu .i ko vimcu lo barna be lo pinta linji tezu'e lo nu ralte lo tcita .i lo sinxa poi claxu lo namcu lerfu noroi se galfi
 RichContentText.FootnoteNumberingRow	{0}: {1} → {2} ({3} xruti samjo'e)
 RichContentText.FootnoteNumberingSummary	{0} se nacygau sitna ja'i lo tcidu porsi .i {1} tcita ba cenba
 RichContentText.FootnoteReferenceLabel	tcita be lo sitna
@@ -4135,7 +4135,7 @@ RichContentText.ImageHeightPixels	lo ni galtu kei pe la'o gy. px .gy. to kunti t
 RichContentText.ImageImportCheckpointHelp	lo nu nerbei lo pixra gi'a jmina ri lo liste cu ningau lo datnyvei liste pe la'o gy. EPUB .gy. gi'e pilno lo drani denpa zaslerpoi gi'e sepli se tolgau .i lo na'e drani zaslerpoi cu fanta lo nu nerbei gi'e na cenba
 RichContentText.ImageWidthPixels	lo ni ganra kei pe la'o gy. px .gy. to kunti tezu'e lo zmiku toi
 RichContentText.ImportImageFile	nerbei lo pixra datnyvei
-RichContentText.IndexEntryExisting	lo ckuvlaste ne'i la'o gy. {0} .gy. ba'o vasru lo vi valsi .e {1} stuzi .i lo vi stuzi ba se lidne ri
+RichContentText.IndexEntryExisting	lo ckuvlaste ne'i la'o gy. {0} .gy. ca vasru lo vi valsi .e {1} stuzi .i lo vi stuzi ba se lidne lo zasti stuzi
 RichContentText.IndexEntryNew	pu'o jmina lo cnino cmima be lo vi valsi lo ckuvlaste ne'i la'o gy. {0} .gy.
 RichContentText.IndexTerm	ckuvlaste valsi
 RichContentText.InsertAnchorAction	setca
@@ -4193,7 +4193,7 @@ RichContentText.IndexPlaces	se sinxa stuzi
 RichContentText.IndexReading	ca tcidu lo ckuvlaste…
 RichContentText.IndexSummary	lo ckuvlaste ne'i la'o gy. {1} .gy. cu cabna gi'e vasru {0} cmima
 RichContentText.IndexTerms	ckuvlaste cmima
-RichContentText.NoIndexTerms	lo cukta cu claxu lo se sinxa ckuvlaste valsi .i ko pamoi snigau lo valsi fi'o pilno lo te minde po'u zoi gy. snigau lo ckuvlaste cmima .gy.
+RichContentText.NoIndexTerms	lo cukta cu claxu lo se sinxa ckuvlaste valsi .i ko pamoi snigau lo valsi sepi'o lo te minde po'u zoi gy. snigau lo ckuvlaste cmima .gy.
 RichContentText.RemoveFootnoteAndBody	xu vimcu lo sitna po'u la'o gy. {0} .gy. .i ri romoi sitna lo notci .i se ki'u bo lo notci lerpoi ne'i la'o gy. {1} .gy. ji'a ba se vimcu .i lo lerpoi cu du zoi gy. {2} .gy. .i lo tolgau cu xruti lo re da
 RichContentText.RemoveFootnoteReferenceOnly	xu vimcu lo sitna po'u la'o gy. {0} .gy. ge'u .e lo xruti samjo'e pe ri .i lo notci lerpoi cu stali ki'u lo nu {1} drata sitna cu zasti
 RichContentText.RibbonInsertIndex	setca lo ckuvlaste
@@ -4212,14 +4212,14 @@ RichContentText.ImageFormatNotSupported	ko cuxna lo pixra pe la'o gy. PNG .gy. .
 RichContentText.InsertTableAfterParagraph	ko punji lo ci'astu lo jufpoi .a lo pagbu cmene .i lo cnino cartu ba se setca fi lo stuzi poi se lidne lo vi bliku
 RichContentText.LinkSelectionOverlapsAnchor	ko cuxna pa zasti samjo'e tezu'e lo nu gafygau ri .i ja ko cuxna lo lerpoi poi claxu lo samjo'e .i lo samjo'e na ka'e nenri lo drata samjo'e
 RichContentText.PageMarkerCaretRequired	ko punji pa ci'astu lo ralju lerpoi gi'a cuxna lo zasti papri sinxa
-RichContentText.PageMarkerContextChanged	lo gafcku .a lo zaslerpoi pe ri pu cenba ca lo nu bregau lo papri sinxa .i ko krefu troci fi'o pilno lo cabna krasi
+RichContentText.PageMarkerContextChanged	lo gafcku .a lo zaslerpoi pe ri pu cenba ca lo nu bregau lo papri sinxa .i ko krefu troci sepi'o lo cabna krasi
 RichContentText.PageMarkerIdDuplicate	.ei lo steci cmene be lo sinxa cu pamei ne'i lo selci'a pe la'o gy. XHTML .gy.
 RichContentText.PageMarkerIdInvalid	ko ciska lo drani cmene pe la'o gy. XML .gy. lo sinxa gi'e pilno no canlu
 RichContentText.PageMarkerLabelRequired	ko ciska lo papri tcita poi se prigau
 RichContentText.ProfileDisallowsPageMarker	lo cabna javni selcmi na curmi lo vi nu gafygau lo papri sinxa
-RichContentText.SelectFigureOrTableForCaption	ko cuxna lo pixra .a lo cartu tezu'e lo nu gafygau lo skicu jufra pe ri
+RichContentText.SelectFigureOrTableForCaption	ko cuxna lo pixra .a lo cartu tezu'e lo nu gafygau lo skicu jufra pe lo se cuxna
 RichContentText.SelectLinkTextOrExistingAnchor	ko cuxna lo lerpoi poi ba samjo'e gi'a punji lo ci'astu lo zasti samjo'e
-RichContentText.SelectSpanningTableCell	ko punji lo ci'astu lo selci poi kuspe so'o pinta linji ja kamju ku'o tezu'e lo nu fendi ri
+RichContentText.SelectSpanningTableCell	ko punji lo ci'astu lo selci poi kuspe so'o pinta linji ja kamju ku'o tezu'e lo nu fendi lo selci
 RichContentText.SelectTableCellFirst	ko pamoi punji lo ci'astu pa selci pe lo cartu
 RichContentText.SelectTableCellsToMerge	ko cuxna lo lerpoi pe su'o re selci be pa cartu be'o tezu'e lo nu jongau lo selci
 RichContentText.TableCreationRangeInvalid	ko cuxna lo nilbra be lo cartu be'o poi zmadu li no gi'e na dukse fi lo jimte be lo pinta linji .e lo kamju .e lo selci .i .ei no lerpoi cu se cuxna
@@ -4248,7 +4248,7 @@ RichContentText.FigureListGenerated	pu zbasu lo liste be {0} pixra
 RichContentText.PageMarkerEditContextChanged	lo sruri be lo papri sinxa pu cenba ca lo nu lo gafygau canko cu kalri .i lo cnino nu gafygau cu se ralte
 RichContentText.PageMarkerUpdated	pu ningau lo papri sinxa .i lo lerpoi .e lo valsi sepli cu se ralte
 RichContentText.AnchorTargetChanged	lo krasi .a lo ci'astu pu cenba ca lo nu cmegau fi lo samjo'e stuzi .i no da pu se setca
-RichContentText.AnchorInserted	pu setca lo samjo'e stuzi po'u la'o gy. {0} .gy. lo zaslerpoi .i lo samjo'e ca ka'e pilno ri
+RichContentText.AnchorInserted	pu setca lo samjo'e stuzi po'u la'o gy. {0} .gy. lo zaslerpoi .i lo samjo'e ca ka'e pilno lo vi stuzi
 RichContentText.FootnoteRemoved	pu vimcu lo sitna be lo cnita notci
 RichContentText.FootnotesRenumbered	pu krefu nacygau lo cnita notci ne'i {0} selci'a
 RichContentText.RibbonRemoveFootnote	vimcu lo cnita notci
@@ -4284,7 +4284,7 @@ ShellText.DockedToolsRequireControlContent	lo se lasna tutci cu nitcu lo canko p
 ShellText.DragToMoveThisTabDragOutsideTheWorkspace	ko lacpu lo vi karda tezu'e lo nu muvgau ri .i ko muvgau lo karda lo bartu be lo gunka stuzi tezu'e lo nu lo karda cu fulta
 ShellText.FloatInSeparateWindow	fulta ne'i lo sepli canko
 ShellText.HidePanel	mipri lo tanbo
-ShellText.HidePanelReopenFromView	mipri lo tanbo to krefu kargau fi'o pilno lo jvinu toi
+ShellText.HidePanelReopenFromView	mipri lo tanbo to krefu kargau sepi'o lo jvinu toi
 ShellText.InspectorDom	DOM
 ShellText.InvalidStatusRegistration	lo tcini dasri cmima po'u la'o gy. {0} .gy. cu na'e drani gi'a se krefu
 ShellText.LocalProcessing	vi gunka
@@ -4337,7 +4337,7 @@ ShellText.HistoryStepUnavailable	na'e bredi
 ShellText.HistoryTransactionSummary	gafcku nuncne: {0} se tolgau · {1} se refygau · {2:0.0} MiB se ralte · {3} purci fukpi pu se vimcu
 ShellText.HistoryValidDraft	zaslerpoi secau lo gerna srera
 ShellText.LayoutName	cmene be lo stuzi morna
-ShellText.LayoutNameHelp	lo stuzi morna cu ralte lo tanbo .e lo nilbra .e lo krasi jvinu .i ri se rejgau vi lo se zmanei be do gi'e ka'e se pilno ne'i ro selgu'a
+ShellText.LayoutNameHelp	lo stuzi morna cu ralte lo tanbo .e lo nilbra .e lo krasi jvinu .i lo stuzi morna cu se rejgau vi lo se zmanei be do gi'e ka'e se pilno ne'i ro selgu'a
 ShellText.LayoutNameReplaces	lo se rejgau stuzi morna cu se cmene di'u .i lo nu rejgau cu basygau fi lo se rejgau stuzi morna
 ShellText.LayoutNameReserved	di'u cmene lo jinzi stuzi morna .i ko cuxna lo drata cmene
 ShellText.LayoutNameTaken	lo drata se rejgau stuzi morna cu se cmene di'u
@@ -4351,7 +4351,7 @@ ShellText.MoveEntryLater	balvi muvgau
 ShellText.NewRibbonGroupName	cnino girzu
 ShellText.NewRibbonTabName	cnino karda
 ShellText.NoPendingDrafts	no zaslerpoi cu denpa .i lo se pilno nuncne pe lo selgu'a za'o ka'e nitcu lo nu rejgau
-ShellText.NoSavedLayouts	no stuzi morna ba'o se rejgau .i ko pilno zoi gy. rejgau lo cabna stuzi morna .gy. tezu'e lo nu jmina
+ShellText.NoSavedLayouts	no stuzi morna pu se rejgau .i ko pilno zoi gy. rejgau lo cabna stuzi morna .gy. tezu'e lo nu jmina
 ShellText.NoKeptWorkspaces	do za'o ponse no gunka stuzi .i ko pilno zoi gy. stika lo gunka stuzi .e lo dasri .gy. tezu'e lo nu zbasu
 ShellText.NoSyntaxErrorsDraftStillRequiresApply	no gerna srera pu te facki .i lo vi zaslerpoi za'o nitcu lo nu pilno .i .ei lo cabna javni selcmi cu curmi lo vi zaslerpoi
 ShellText.OpenSelectedDraft	kargau lo se cuxna zaslerpoi
@@ -4379,7 +4379,7 @@ ShellText.UnsavedProject	na'e se rejgau selgu'a
 ShellText.WorkspaceEntryName	cmene be lo karda .a lo girzu
 ShellText.WorkspaceName	cmene be lo gunka stuzi
 ShellText.WorkspaceNameTaken	lo drata se rejgau gunka stuzi cu se cmene di'u
-ShellText.WorkspaceOpensWith	cfari fi'o pilno
+ShellText.WorkspaceOpensWith	pamoi karda
 ShellText.WorkspaceOwnTabs	lo do karda .e lo girzu .e lo te minde
 ShellText.WorkspaceOwnTabsPage	lo do karda
 ShellText.WorkspaceBuiltInTabs	jinzi karda
@@ -4389,7 +4389,7 @@ ShellText.TabUnderMoreTabs	ne'i lo drata karda
 ShellText.TabHidden	se mipri
 ShellText.StartBlankWorkspace	cfagau lo kunti
 ShellText.ResetWorkspaceTabs	krasi xruti lo karda
-ShellText.WorkspaceTabsHelp	zoi gy. krasi xruti lo karda .gy. cu krefu jarco lo karda pe lo jinzi gunka stuzi .i zoi gy. cfagau lo kunti .gy. cu vimcu ro karda .i lo re da ji'a vimcu lo do karda .i lo tolgau cu xruti ri
+ShellText.WorkspaceTabsHelp	zoi gy. krasi xruti lo karda .gy. cu krefu jarco lo karda pe lo jinzi gunka stuzi .i zoi gy. cfagau lo kunti .gy. cu vimcu ro karda .i lo re da ji'a vimcu lo do karda .i lo nu tolgau cu xruti lo karda
 ShellText.WorkspaceRibbonPreview	dasri purja'o be lo se cuxna karda
 ShellText.RecoveredVersionNotSaved	pu xruti lo se farvi be de'i la'o gy. {0:g} .gy. · na'e se rejgau · lo nu rejgau cu ciska lo selgu'a ca lo nu do cuxna
 ShellText.RecoveryVersionsDiscarded	pu renro lo xruti fukpi
@@ -4477,7 +4477,7 @@ ShellText.CompatibilitySaveHelp	rejgau lo sarxe fukpi vi lo drata datnyvei cmene
 ShellText.EpubExportHelp	pilno lo drani zaslerpoi gi'e gasnu lo drani cipra gi'e barbei lo sepli fukpi be lo se pajni cukta pe la'o gy. EPUB .gy. .i la'e di'u na rejgau lo selgu'a
 ShellText.ExportingEPUB	ca barbei…
 ShellText.FileWriteRetryHelp	lo romoi nu troci pu fliba .i {0} .i ko krefu troci ca lo nu do bredi
-ShellText.ProjectHasPendingDraftsHelp	lo selgu'a cu se srana {0} denpa zaslerpoi .i {1} da se srana lo gerna srera .i ko kargau lo denpa zaslerpoi liste tezu'e lo nu catlu ri .i lo nu pilno cu birti lo krasi nuncne .i lo nu rejgau cu ciska lo selgu'a
+ShellText.ProjectHasPendingDraftsHelp	lo selgu'a cu se srana {0} denpa zaslerpoi .i {1} da se srana lo gerna srera .i ko kargau lo denpa zaslerpoi liste tezu'e lo nu catlu lo zaslerpoi .i lo nu pilno cu birti lo krasi nuncne .i lo nu rejgau cu ciska lo selgu'a
 ShellText.ProjectSaveCommandName	{0} lo selgu'a
 ShellText.ProjectSaveHelp	rejgau lo ka'e se bevri selgu'a gi'e pilno lo drani zaslerpoi .i lo nu barbei cu sepli
 ShellText.ProjectSavedHelp	lo selgu'a cu claxu lo denpa nuncne
@@ -4839,10 +4839,10 @@ SourceEditingText.SourceOrCaretChangedRetryGoToLineFrom	lo krasi .a lo ci'astu p
 SourceEditingText.SourcePositionStatus	{0} · {1} · krasi {2}:{3}
 SourceEditingText.CSSBracketIndexingReachedItsRegionLimitUseExplicit	lo nu liste lo bartu lerfu pe la'o gy. CSS .gy. pu klama lo jimte be lo ni pagbu .i ko pilno lo satci krasi judri
 SourceEditingText.PlaceTheCaretOnAPairedCSSDelimiter	ko punji lo ci'astu lo mapti bartu lerfu pe la'o gy. CSS .gy.
-SourceEditingText.PairedCSSBracket	lo mapti bartu lerfu pe la'o gy. CSS .gy.
+SourceEditingText.PairedCSSBracket	lo mapti bartu lerfu pe CSS
 SourceEditingText.SourceOrCaretChangedPairedSourceNavigationWasNot	lo krasi .a lo ci'astu pu cenba .i pu na klama lo mapti krasi
 SourceEditingText.SelfClosingTagNoSeparateClosingTag	lo tcita cu sevzi ganlo · no sepli fanmo tcita
-SourceEditingText.PairedXMLTag	lo mapti tcita pe la'o gy. XML .gy. · {0}
+SourceEditingText.PairedXMLTag	lo mapti tcita pe XML · {0}
 SourceEditingText.SourceOrCaretChangedReferenceNavigationWasNotApplied	lo krasi .a lo ci'astu pu cenba .i pu na klama lo sitna
 SourceEditingText.ReadOnlyResourceMetadata	{0} · {1} · lo datni pe lo datnyvei poi se tcidu po'o
 SourceEditingText.TheTargetSourceHasAnInvalidDraftFixIt	lo se samjo'e krasi cu se srana lo na'e drani zaslerpoi .i ko cikre ri pu lo nu klama lo pagbu
@@ -4992,7 +4992,7 @@ SynchronizationText.Synchronization	nu kansa muvdu
 SynchronizationText.SynchronizationFailed	pu fliba lo nu kansa muvdu .i {0}
 SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	lo cabna jvinu tanbo cu bartu lo se jarco kansa muvdu girzu
 TypographyErrors.ApplyTypographyCorrection	pilno lo se pajni lerfu tarmi cikre
-TypographyErrors.AsciiFoldingChange	lo valsi lerfu pe la'o gy. ASCII .gy.
+TypographyErrors.AsciiFoldingChange	lo valsi lerfu pe ASCII
 TypographyErrors.AsciiFoldingLossy	lo datni cu se cirko .i lo valsi lerfu pe la'o gy. ASCII .gy. cu claxu lo sinxa ja lerfu poi na ka'e se xruti
 TypographyErrors.AsciiFoldingNoSpelling	stali lo ka se ciska .i lo valsi cu vasru lo lerfu poi na mapti la'o gy. ASCII .gy.
 TypographyErrors.CanonicalNormalizationChange	fadgau la'o gy. Unicode .gy.
@@ -5190,7 +5190,7 @@ UiText.PrintGroupFonts	lertai
 UiText.PrintGroupAlignment	nu sirgau
 UiText.PrintGroupSpacing	ni sepli
 UiText.PrintGroupTextFlow	lerpoi flecu
-UiText.PrintGroupCss	CSS .e lo tarmi
+UiText.PrintGroupCss	la'o gy. CSS .gy. .e lo tarmi
 UiText.PrintGroupText	lerpoi
 UiText.PrintGroupHeuristics	smadi pruce
 UiText.PrintGroupStructure	stura
@@ -5357,7 +5357,7 @@ ZoteroUiText.ZoteroLibraryRefused	la'o gy. Zotero .gy. pu tolzanru lo ckiku .i c
 ZoteroUiText.ZoteroLibraryThrottled	la'o gy. Zotero .gy. pu cpedu lo nu la'o gy. BookProof .gy. cu denpa .i ca jarco {0} lo {1} vreji poi pu se tcidu
 ZoteroUiText.ZoteroLibraryNoRememberedMatch	la'o gy. Zotero .gy. na ca ka'e se tcidu .i no vreji poi pu se tcidu cu mapti
 ZoteroUiText.ZoteroWebInstructions	ko zbasu bu'u la'o gy. zotero.org/settings/keys .gy. lo ckiku poi curmi lo nu tcidu lo do ckusro .e lo girzu poi do sitna tu'a ke'a .i ba bo ko fukse'a lo ckiku ti .i na nitcu lo nu curmi lo nu ciska
-ZoteroUiText.ZoteroWebKeyLabel	lo ckiku pe la'o gy. Zotero API .gy.
+ZoteroUiText.ZoteroWebKeyLabel	lo ckiku pe Zotero API
 ZoteroUiText.ZoteroWebKeyMalformedHint	lo ckiku pe la'o gy. Zotero API .gy. cu vasru lo lerfu .e lo namcu lerfu po'o
 ZoteroUiText.ZoteroWebChecking	ca te preti lo se curmi be lo vi ckiku be'o fo la'o gy. Zotero .gy.…
 ZoteroUiText.ZoteroWebStatusConnected	la'o gy. Zotero API .gy. pe lo kibro cu jorne fi'o cmene la'o gy. {0} .gy.

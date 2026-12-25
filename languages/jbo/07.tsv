@@ -40,7 +40,7 @@
 1840	no notci sitna cu se lidne ti ne'i lo cukta
 1841	no notci sitna cu lidne ti ne'i lo cukta
 1842	lo {0} moi be lo {1} notci sitna
-1843	lo notci pe ri na zvati lo cukta
+1843	lo notci pe lo sitna na zvati lo cukta
 1844	se lidne notci
 1845	lidne notci
 1846	jarco lo notci
@@ -227,7 +227,7 @@
 2027	lo bliku cu vasru lo ckupau namcu po'o .i zoi gy. {0} .gy.
 2028	lo vlajo'e tarmi po'u zoi gy. {0} .gy. ji'a zvati lo cukta to {1} stuzi toi
 2029	lo vlajo'e tarmi po'u zoi gy. {0} .gy. na zvati lo drata stuzi ne'i lo cukta
-2030	lo jufpoi cu vasru lo linji porpi .i ri ka'e pemci gi'e se sirgau sepi'o lo kunti lerfu
+2030	lo jufpoi cu vasru lo linji porpi .i lo jufpoi ka'e pemci gi'e se sirgau sepi'o lo kunti lerfu
 2031	lo bliku cu sepli lo lidne lerpoi
 2032	lo valsi po'u zoi gy. {0} .gy. cu jbini re salpo sinxa ne'i lo sampu lerpoi
 2033	lo jorne valsi po'u zoi gy. {0} .gy. ji'a zvati lo cukta to {1} stuzi toi
@@ -264,7 +264,7 @@
 2064	basygau lo cfacanlu be la'o gy. CSS {0} .gy. lo se ciska cfacanlu
 2065	basygau fi lo fasnu sepli po'u zoi gy. {0} .gy.
 2066	lo basti be lo fasnu sepli ka'e vasru su'e {0} lerfu .e no jitro lerfu
-2067	na ka'e ciska lo nu muvgau .i lo selci'a cu tolzanru ri .i ja no da ba muvdu
+2067	na ka'e ciska lo nu muvgau .i lo selci'a cu tolzanru lo nu muvgau .i ja no da ba muvdu
 2068	lo {0} moi nuncne ba vimcu la'o gy. {1} .gy. noi se samjo'e lo samjo'e ne'i la'o gy. {2} .gy. .i ko pamoi galfi lo samjo'e .i ja ko tolzanru lo vi nuncne
 2069	lo {0} moi nuncne cu galfi lo tcitypau poi lo {1} moi nuncne cu pamoi galfi .i ko ji'a zanru lo {1} moi nuncne
 2070	lo javni po'u la'o gy. {0} .gy. cu claxu lo te minde poi ka'e se gasnu .i ko ciska lo tcitypau cmene .a la'o gy. rename to NAME .gy. .a la'o gy. wrap in NAME .gy. .a la'o gy. unwrap .gy. .a la'o gy. remove .gy. .a la'o gy. set NAME=VALUE .gy. .a la'o gy. unset NAME .gy. .i lo samselpla .e lo fasnu te minde .e lo se setca .e lo darno sitna cu se tolzanru
@@ -291,9 +291,9 @@
 2091	lo javni po'u la'o gy. {0} .gy. ba fendi pa lerfu pe la'o gy. Unicode .gy. ne'i la'o gy. {1} .gy. .i ko gasnu lo nu lo morna cu mapti lo mulno lerfu
 2092	lo morna .e lo basti pe lo javni po'u la'o gy. {0} .gy. ka'e vasru su'e {1} lerfu
 2093	lo javni po'u la'o gy. {0} .gy. pu dukse temci tu'a la'o gy. {1} .gy. gi'e se sisti .i ko gasnu lo nu lo javni morna cu sampu
-2094	lo javni po'u la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna .a lo kuspe be ri
+2094	lo javni po'u la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna .a lo kuspe be lo javni
 2095	lo basti pe lo javni po'u la'o gy. {0} .gy. cu pilno zoi gy. {1} .gy. noi na ka'e se basti .i ko pilno zoi gy. $1 .gy. .a zoi gy. ${{name}} .gy. tu'a lo girzu be lo morna .i ko pilno zoi gy. $0 .gy. tu'a lo mulno mapti .i ko pilno zoi gy. $$ .gy. tu'a lo rupnu sinxa
-2096	lo farvi be lo pruce liste datnyvei cu {0} moi .i lo vi samselpla na ka'e tcidu ri
+2096	lo farvi be lo pruce liste datnyvei cu {0} moi .i lo vi samselpla na ka'e tcidu lo datnyvei
 2097	lo vi farvi be la'o gy. BookProof .gy. na kakne lo nu pilno lo galfi javni pe la'o gy. {0} .gy.
 2098	na ka'e pilno lo galfi javni datnyvei be lo {0} moi farvi
 2099	lo stura be la'o gy. {0} .gy. na drani fo la'o gy. XHTML .gy. .i na pu sisku ne'i lo selci'a .i lo {1} moi linji .e lo {2} moi kamju .i {3}

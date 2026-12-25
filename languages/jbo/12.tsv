@@ -79,7 +79,7 @@
 3379	tcita
 3380	notci
 3381	lo sitna klesi na se cusku
-3382	lo nenri tarmi pu cenba ba lo nu lo selgu'a cu cuxna ri to lo se rejgau se farvi cu du la'o gy. {0} .gy. toi .i lo nu krefu pilno cu rejgau lo cabna se farvi
+3382	lo nenri tarmi pu cenba ba lo nu lo selgu'a cu cuxna lo tarmi to lo se rejgau se farvi cu du la'o gy. {0} .gy. toi .i lo nu krefu pilno cu rejgau lo cabna se farvi
 3383	lo purja'o cu cupra ro se pilno pagbu be lo tarmi
 3384	{0} da na'e se cupra lo purja'o
 3385	ko cuxna lo tarmi tezu'e lo nu purja'o lo nu sitna .e lo krasi liste
@@ -92,7 +92,7 @@
 3392	lo selgu'a sitna tarmi ca du la'o gy. {0} .gy. .i lo sitna lerpoi ne'i lo cukta pu na cenba
 3393	krefu cupra lo nu sitna poi la'o gy. BookProof .gy. pu zbasu ke'a ku'o .e lo se zbasu krasi liste tai la'o gy. {0} .gy. to la'o gy. {1} .gy. toi ja'i lo cabna tcidu porsi be lo cukta .i se ki'u bo lo namcu .e lo stuzi .e lo nanca lerfu pe lo nu sitna cu mapti lo cukta .i lo se jongau sitna lerpoi .e lo se zbasu nu sitna poi do pu gafygau ke'a cu stali .i no da cenba pu lo nu do pilno lo nu ningau .i lo nu ningau cu pamei gi'e ka'e se tolgau
 3394	{0} nuncne ne'i {1} selci'a
-3395	lo se zbasu nu sitna .e lo se zbasu krasi liste ba'o mapti lo selgu'a tarmi .e lo tcidu porsi be lo cukta
+3395	lo se zbasu nu sitna .e lo se zbasu krasi liste ca mapti lo selgu'a tarmi .e lo tcidu porsi be lo cukta
 3396	{0} moi nu sitna · {1}#{2}
 3397	{0} moi cmima be lo krasi liste · {1}#{2}
 3398	krasi liste bangu · {0}#{1}
@@ -226,7 +226,7 @@
 3526	{0} · zoi gy. {1} .gy.
 3527	na se punji fi lo lerpoi
 3528	lo stuzi na ca zvati lo lerpoi
-3529	pu nerbei fo la'o gy. {0} .gy. .i {1} da se jmina .i {2} da pu ba'o se rejgau .i {3} da mapti lo zasti stuzi .i {4} da na'e mapti lo zasti stuzi .i {5} da na'e se punji
+3529	pu nerbei fo la'o gy. {0} .gy. .i {1} da se jmina .i {2} da pu se rejgau .i {3} da mapti lo zasti stuzi .i {4} da na'e mapti lo zasti stuzi .i {5} da na'e se punji
 3530	na ka'e jdice lo du'u lo lerpoi pe lo papri pixra cu tcita ja'i lo vi ciste gi'onai kau fadni namcu .i ko jmina lo tcita lo papri pixra be ri
 3531	lo papri pixra cu claxu lo lerpoi senta poi lo sinxa cu se tcidu fi ke'a .i ko jmina lo tcita lo papri pixra be ri
 3532	la'o gy. {0} .gy. pu se jetycipra fi lo papri pixra
@@ -270,9 +270,9 @@
 3570	no judri pe lo se cuxna judri ciste cu vasru lo se cuxna lerpoi .i se ki'u bo ka'e fukygau fi no krasi stuzi
 3571	pu fukygau fi la'o gy. {0} .gy.
 3572	pu barbei lo fukpi poi me la'o gy. EPUB .gy. gi'e vasru {0} sitna sinxa pe la'o gy. {1} .gy. .i {2} lo sinxa cu nenri lo papri liste .i lo selgu'a .e lo gafcku pe ri pu na cenba
-3573	lo cukta pu ba'o vasru {0} sinxa .i ri pu se ralte gi'e na krefu se ciska
+3573	lo cukta pu vasru {0} sinxa .i ri pu se ralte gi'e na krefu se ciska
 3574	{0} judri poi claxu lo stuzi ne'i lo lerpoi cu pu na'e se jmina .i {1} tcita poi krefu gi'a na'e se birti cu claxu lo papri smuni .i {2} sinxa cu zvati lo krasi be lo tcitypau pe ri
-3575	lo cukta pu ba'o vasru lo papri liste .a lo papri sinxa .i ri pu se ralte .i lo sitna cu se tcidu sinxa po'o
+3575	lo cukta pu vasru lo papri liste .a lo papri sinxa .i lo se vasru pu se ralte .i lo sitna cu se tcidu sinxa po'o
 3576	la'o gy. {0} .gy. cu fadni lo se finti gi'e na srana lo papri namcu pe pa nunpri po'o .i se ki'u bo no papri liste pu se ciska
 3577	lo cukta cu claxu lo pluta selci'a .i se ki'u bo no papri liste pu se ciska
 3578	ko karbi lo fadni sitna to mu'a la'o gy. 1094a1 .gy. .a la'o gy. A19 .gy. toi ne'i lo gafcku .e lo kracku .e lo papri pixra .i lo dunli tcita pe pa judri ciste cu mapti .i lo drata judri ciste cu se pilno ja'i lo nu mapti poi do pu birti ke'a ku'o po'o .i lo simsa lerpoi noroi se pilno .i ro nu mapti poi se claxu gi'a krefu gi'a na'e se birti gi'a so'imei gi'a fapro cu se liste gi'e na se smadi .i lo nu jarco lo mapti cu muvgau lo tanbo pe lo krasi be ri po'o

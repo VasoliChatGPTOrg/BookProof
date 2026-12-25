@@ -198,8 +198,8 @@
 2598	ne'i lo prina .i lo ni linji sraji cu pilji li {0} lo lertai nilbra .i lo ni linji sraji pu zenba ja'e lo traji cmalu
 2599	ne'i lo prina .i no canlu cu jbini lo jufpoi
 2600	ne'i lo prina .i lo ni linji sraji cu pilji li {0} lo lertai nilbra
-2601	lo tordu te minde pe lo cukta cu ralte lo skari .i ki'u bo lo prina na fendi ri .i {0}
-2602	lo ni linji sraji pe lo cukta na se karbi fi lo traji cmalu .i ki'u bo ri na se jicmu lo lertai nilbra .i {0}
+2601	lo tordu te minde pe lo cukta cu ralte lo skari .i ki'u bo lo prina na fendi lo te minde .i {0}
+2602	lo ni linji sraji pe lo cukta na se karbi fi lo traji cmalu .i ki'u bo lo ni sraji kei na se jicmu lo lertai nilbra .i {0}
 2603	lo ni linji sraji pe lo javni .e lo tarmi pe lo cukta pu zenba ja'e lo traji cmalu .i {0} .i lo cukta na se galfi
 2604	ne'i lo prina .i lo canlu poi gapru ja cnita ro jufpoi
 2605	lo tarmi tcita selkai pe lo cukta cu se vimcu fi lo prina .i {0} .i lo cukta na se galfi
@@ -208,7 +208,7 @@
 2608	ralte lo gacri parbi
 2609	lo basti pixra cu mapti lo lerpoi stuzi gi'e ralte lo parbi .i va'o lo nu na se curmi kei lo stuzi cu culno lo pixra .i lo gacri papri pe lo cukta cu se prigau tai lo tarmi pe lo cukta
 2610	basti gacri pixra
-2611	lo datnyvei pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. cu zvati lo vi skami .i lo prina po'o cu pilno ri .i lo javni selcmi cu ralte lo pluta .i lo pixra na se fukpi fi lo selgu'a .e la'o gy. EPUB .gy. .i la'o gy. cukta gacri .gy. ne'i lo gubgau gunka stuzi cu galfi lo gacri pe lo cukta
+2611	lo datnyvei pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. cu zvati lo vi skami .i lo prina po'o cu pilno lo datnyvei .i lo javni selcmi cu ralte lo pluta .i lo pixra na se fukpi fi lo selgu'a .e la'o gy. EPUB .gy. .i la'o gy. cukta gacri .gy. ne'i lo gubgau gunka stuzi cu galfi lo gacri pe lo cukta
 2612	gacri
 2613	pelji ke papri muvdu
 2614	katna ja polje sinxa
@@ -267,7 +267,7 @@
 2667	pamoi linji cfacanlu
 2668	ckuvlaste cmene
 2669	cmene be lo prina ckuvlaste poi claxu lo steci pagbu be lo cukta gi'e se lidne lo romoi selci'a .i lo ckuvlaste poi nenri lo pagbu be lo cukta cu ralte lo cmene be lo pagbu .i va'o lo nu no da se cuxna kei lo cmene cu du lo valsi be lo ckuvlaste bei lo jalge bangu .i va'o lo nu kunti kei no cmene cu se prigau
-2670	{0} · se krasi lo CSS pe lo cukta
+2670	{0} · se krasi la'o gy. CSS .gy. pe lo cukta
 2671	fadni · {0}
 2672	{0} · se krasi lo jalge cabra
 2673	krasi cabra javni selcmi
@@ -281,7 +281,7 @@
 2681	lo datni cartu na se galfi fi lo porsi secau lo nu do cuxna
 2682	fendi lo clani valsi
 2683	se bregau korcanlu
-2684	lo se bregau cu tcaci gi'e na pelji catni javni .i lo nu galfi lo korbi cu rinka lo nu lo korcanlu cu steci .i lo lasna korcanlu cu se jmina fi lo nenri korbi .a lo gapru korbi va'o lo nu lo stuzi cu cusku ri
+2684	lo se bregau cu tcaci gi'e na pelji catni javni .i lo nu galfi lo korbi cu rinka lo nu lo korcanlu cu steci .i lo lasna korcanlu cu se jmina fi lo nenri korbi .a lo gapru korbi va'o lo nu lo stuzi cu cusku lo gapru
 2685	basti finti
 2686	va'o lo nu kunti kei ku pilno lo cukta datni
 2687	basti finti porsi cmene

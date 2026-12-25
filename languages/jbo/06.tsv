@@ -16,7 +16,7 @@
 1516	canja cmene sinxa
 1517	{0} ({1})
 1518	no lo selci'a pe la'o gy. XHTML .gy. ku .e no lo nenri pixra pe la'o gy. SVG .gy. ku .e no lo nenri tarmi liste be lo cukta cu sitna lo vi tarmi poi lo pilno cu zbasu ke'a .i lo se barna tarmi po'o ba se vimcu ca pa nu gasnu .i ka'e tolgau ri
-1519	pu vimcu {0} na'e se pilno tarmi .i lo nu tolgau cu xruti ri
+1519	pu vimcu {0} na'e se pilno tarmi .i lo nu tolgau cu xruti lo tarmi
 1520	lo sitna pe la'o gy. {0} .gy. na ka'e se tcidu gi'e cumki pilno lo vi tarmi .i lo tarmi cu se ralte pu lo nu do snigau ri
 1521	ningau ro jufpoi poi pilno lo vi tarmi .i lo nu barbei cu pilno lo klesi pe la'o gy. CSS .gy. zi'e poi ka'e krefu se pilno
 1522	ningau lo se cmene tarmi
@@ -29,7 +29,7 @@
 1529	samjo'e
 1530	papri trixe
 1531	ralju lerpoi
-1532	pu pilno lo cukta skari po'u la'o gy. {0} .gy. .i lo se platu poi balvi se pilno cu ralte ri
+1532	pu pilno lo cukta skari po'u la'o gy. {0} .gy. .i lo se platu poi balvi se pilno cu ralte lo skari
 1533	pu barbei lo se platu po'u la'o gy. {0} .gy. la'o gy. {1} .gy.
 1534	la'o gy. {0} .gy. ca se pilno cmene .i seki'ubo lo se platu cu se nerbei fi'o cmene la'o gy. {1} .gy.
 1535	lo datnyvei cu claxu lo skari selcmi
@@ -39,12 +39,12 @@
 1539	lo se platu ca se cmene la'o gy. {0} .gy.
 1540	cmene be lo skari selcmi
 1541	purja'o lo cukta skari
-1542	pu pilno lo cukta skari morna lo se cmene tarmi pe la'o gy. EPUB .gy. .i lo jibni se tamgau .e la'o gy. CSS .gy. pe lo finti zi'e poi se nerbei cu se ralte .i ka'e tolgau ri
-1543	pu vimcu lo se rejgau cukta skari morna .i lo cabna se tamgau be lo lerpoi na cenba .i ka'e tolgau ri
+1542	pu pilno lo cukta skari morna lo se cmene tarmi pe la'o gy. EPUB .gy. .i lo jibni se tamgau .e la'o gy. CSS .gy. pe lo finti zi'e poi se nerbei cu se ralte .i ka'e tolgau lo nu pilno
+1543	pu vimcu lo se rejgau cukta skari morna .i lo cabna se tamgau be lo lerpoi na cenba .i ka'e tolgau lo nu vimcu
 1544	cmene be lo se rejgau tarmi selcmi
 1545	{0} tarmi ve skicu cu nenri lo vi selcmi .i lo nu pilno cu ningau lo vi kampu ve skicu lo mulno cukta .i lo jibni nuncne .e lo se nerbei pe la'o gy. CSS .gy. cu stali
-1546	pu rejgau lo cabna selcmi be lo se cmene tarmi be'o fo lo vi cukta pe la'o gy. EPUB .gy. .i ka'e tolgau ri
-1547	lo vi skari morna cu galfi lo ve skicu be lo se cmene tarmi pe la'o gy. EPUB .gy. ca lo nu do pilno ri kei po'o .i lo nu rejgau cu ralte lo cabna tarmi .i lo nu vimcu lo se rejgau selcmi na galfi lo se pilno pe la'o gy. CSS .gy. .i lo jvinu be lo samselpla .e lo se zmanei tcidu tcini cu sepli
+1546	pu rejgau lo cabna selcmi be lo se cmene tarmi be'o fo lo vi cukta pe la'o gy. EPUB .gy. .i ka'e tolgau la'e di'u
+1547	lo vi skari morna cu galfi lo ve skicu be lo se cmene tarmi pe la'o gy. EPUB .gy. ca lo nu do pilno lo skari morna kei po'o .i lo nu rejgau cu ralte lo cabna tarmi .i lo nu vimcu lo se rejgau selcmi na galfi lo se pilno pe la'o gy. CSS .gy. .i lo jvinu be lo samselpla .e lo se zmanei tcidu tcini cu sepli
 1548	pu vimcu lo skari selcmi be lo cukta .i lo skari cu se jitro lo se pilno se platu
 1549	steci skari selcmi
 1550	vimcu lo se rejgau skari morna
@@ -53,7 +53,7 @@
 1553	papri stuzi morna
 1554	pelji skari
 1555	pagbu lo se platu
-1556	ko cuxna lo pagbu be lo cukta gi'e cuxna lo steci vamji be ri .i va'o lo nu lo setca stuzi cu kunti kei lo cukta cu jitro lo selkai .i lo nu rejgau cu sorcu lo se platu gi'e na pilno ri
+1556	ko cuxna lo pagbu be lo cukta gi'e cuxna lo steci vamji be lo pagbu .i va'o lo nu lo setca stuzi cu kunti kei lo cukta cu jitro lo selkai .i lo nu rejgau cu sorcu lo se platu gi'e na pilno ri
 1557	pamoi linji cfacanlu
 1558	jufpoi mupli
 1559	pamoi ckupau
@@ -101,7 +101,7 @@
 1601	{0} ({1})
 1602	no tcitypau vi lo se cuxna kuspe ka'e pilno lo basti tarmi
 1603	ko cuxna su'o tarmi poi ba se nerbei
-1604	la'o gy. {0} .gy. na ka'e se nerbei fi'o tadji la'e di'u .i ko jmina lo fukpi gi'a na'e pilno ri
+1604	la'o gy. {0} .gy. na ka'e se nerbei fi'o tadji la'e di'u .i ko jmina lo fukpi gi'a na'e pilno lo go'i
 1605	ko pilno ja renro lo zaslerpoi be la'o gy. {0} .gy. pu lo nu basygau fi lo tarmi be ri
 1606	lo tarmi ckusro na ka'e se tcidu .i ri nitcu lo ve skicu pe lo frica steci cmene .e lo se curmi pe la'o gy. CSS .gy.
 1607	.ei lo pluta be lo tarmi ckusro na du lo pluta be lo kracku .a lo gafcku .a la'o gy. PDF .gy. .a lo krasi datnyvei be lo selgu'a
@@ -113,7 +113,7 @@
 1613	la'o gy. {0} .gy. cu klesi fi lo tarmi liste be lo cukta .i ko cmegau fi lo klesi vi lo krasi
 1614	lo na'e se pilno tarmi poi la'o gy. BookProof .gy. zbasu ke'a po'o ka'e se vimcu .i ko fukygau fi lo se nerbei tarmi tezu'e lo nu jitro lo sepli fukpi
 1615	lo vi tarmi za'o se pilno lo cukta .i ko pilno lo drata tarmi lo go'i jufpoi pu lo nu vimcu
-1616	na ka'e birti lo du'u lo tarmi cu se pilno kei ca lo nu lo samselpla .a lo na'e se tcidu pe la'o gy. XML .gy. ka'e sitna ri
+1616	na ka'e birti lo du'u lo tarmi cu se pilno kei ca lo nu lo samselpla .a lo na'e se tcidu pe la'o gy. XML .gy. ka'e sitna lo tarmi
 1617	{0}: {1}
 1618	se cerda · {0} · fi la'o gy. {1} .gy.
 1619	se skicu · {0}
@@ -164,7 +164,7 @@
 1664	cmegau fi lo cukta se platu
 1665	xruti lo krasi cukta se platu
 1666	papri sepli
-1667	lo kancu be lo vi liste cu zmadu lo se curmi mulno namcu kuspe .i ko pajni lo namcu be ri vi lo mifra
+1667	lo kancu be lo vi liste cu zmadu lo se curmi mulno namcu kuspe .i ko pajni lo namcu be lo liste vi lo mifra
 1668	sarcu fa lo steci cmene be lo samselpla pagbu
 1669	lo samselpla pagbu po'u la'o gy. {0} .gy. pu se vreji reroi
 1670	lo samselpla pagbu cu simxu nitcu .i la'o gy. {0} .gy.
@@ -270,7 +270,7 @@
 1770	se nabmi
 1771	drata
 1772	bakfu je pluta selci'a
-1773	lo papri tcita poi se prigau pe la'o gy. EPUB .gy. · {0} .i ri na papri namcu lo gafygau .a la'o gy. PDF .gy.\n{1} · {2} moi krasi linji
+1773	lo papri tcita poi se prigau pe la'o gy. EPUB .gy. · {0} .i lo vi tcita na papri namcu lo gafygau .a la'o gy. PDF .gy.\n{1} · {2} moi krasi linji
 1774	· se tcidu po'o
 1775	 · se tcidu po'o
 1776	{0} ({1})

@@ -13,10 +13,10 @@
 313	zoi gy. {0} .gy. na se kanpe valsi .i lo se kanpe cu du zoi gy. {1} .gy. .a zoi gy. {2} .gy.
 314	zoi gy. {0} .gy. na se kanpe valsi .i lo se kanpe cu du zoi gy. {1} .gy.
 315	zoi gy. {0} .gy. na se kanpe valsi .i lo kunti lerfu cu se kanpe
-316	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy. na drani lerfu lo tcita selkai
-317	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy. na drani lerfu
-318	lo cmene na ka'e se pamoi zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy.
-319	lo cmene na ka'e vasru lo lerfu po'u zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ri cu du zoi gy. {1} .gy.
+316	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy. na drani lerfu lo tcita selkai
+317	zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy. na drani lerfu
+318	lo cmene na ka'e se pamoi zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy.
+319	lo cmene na ka'e vasru lo lerfu po'u zoi gy. {0} .gy. noi lo paxamei ciste namcu pe ke'a cu du zoi gy. {1} .gy.
 320	na curmi tu'a zoi gy. ]]> .gy. vi lo lerfu datni
 321	zoi gy. {0} .gy. krefu cmene lo tcita selkai
 322	zoi gy. {0} .gy. lidne valsi gi'e na se skicu
@@ -30,17 +30,17 @@
 330	lo fanmo tcita na se kanpe
 331	pa lerpoi be lo sitna sinxa na se ganlo
 332	lo pinka pe la'o gy. XML .gy. na ka'e vasru zoi gy. -- .gy. .ije zoi gy. - .gy. na ka'e romoi lerfu
-333	lo nu skicu la'o gy. XML .gy. cu na se kanpe .i .ei ri pamoi lo se vasru be lo selci'a .i na curmi tu'a lo kunti lerfu poi lidne ri
+333	lo nu skicu la'o gy. XML .gy. cu na se kanpe .i .ei lo nu skicu cu pamoi lo se vasru be lo selci'a .i na curmi tu'a lo kunti lerfu poi lidne lo nu skicu
 334	lo vi selci'a pe la'o gy. XML .gy. na curmi tu'a la'o gy. DTD .gy. ki'u lo nu snura .i tezu'e lo nu curmi kei ko punji la'o gy. Parse .gy. lo selkai po'u la'o gy. DtdProcessing .gy. pe la'o gy. XmlReaderSettings .gy. gi'e benji lo se stika la'o gy. XmlReader.Create .gy.
 335	lo se skicu lerfu mifra cu vasru lo na'e drani lerfu
 336	lo nu skicu lo cmene selcmi na drani
 337	lo namcu pe lo se farvi zi'e po'u zoi gy. {0} .gy. na drani
-338	na ka'e pilno lo datnyvei po'u la'o gy. {0} .gy. ki'u lo nu lo drata samselpla ca'o pilno ri
+338	na ka'e pilno lo datnyvei po'u la'o gy. {0} .gy. ki'u lo nu lo drata samselpla ca'o pilno lo datnyvei
 339	na facki fi lo datnyvei po'u la'o gy. {0} .gy.
 340	na facki fi lo pagbu be lo pluta po'u la'o gy. {0} .gy.
 341	na curmi lo nu pilno lo pluta po'u la'o gy. {0} .gy.
 342	lo datnyvei po'u la'o gy. {0} .gy. ca zasti
-343	lo pluta po'u la'o gy. {0} .gy. .a lo pagbu be ri cu dukse clani
+343	lo pluta po'u la'o gy. {0} .gy. .a lo pagbu be lo pluta cu dukse clani
 344	lo datnyvei ciste cu se tcidu po'o .i la'o gy. {0} .gy.
 345	lo canlu be lo datni sorcu na banzu la'o gy. {0} .gy.
 346	lo canlu be lo datni sorcu na banzu
@@ -65,7 +65,7 @@
 365	na djuno fi lo selkai po'u zoi gy. {0} .gy.
 366	da sitna lo {0} moi girzu noi na zasti
 367	da sitna lo girzu po'u zoi gy. {0} .gy. noi na zasti
-368	lo cmene be lo girzu na drani .i .ei lo pamoi be ri cu valsi lerfu
+368	lo cmene be lo girzu na drani .i .ei lo pamoi be lo cmene cu valsi lerfu
 369	na djuno fi lo klesi be lo girzu
 370	lo temci pu dukse ca lo nu lo javni morna cu troci lo nu mapti lo lerpoi .i so'i da cumki krinu .i mu'a lo mutce barda lerpoi .e lo dukse krefu poi se rinka lo nenri klani sinxa .a lo sitna be lo purci ku'o cu krinu
 371	na ka'e fanva lo bivmei po'u zoi gy. {0} .gy. noi {1} moi ku'o la'o gy. Unicode .gy. fo lo se cuxna lerfu mifra
@@ -109,10 +109,10 @@
 409	ko za'o jarco su'o krasi
 410	lo kracku ca na se viska .i ri za'o se lasna .i lo nu karbi na cenba
 411	lo kracku ca krefu se viska
-412	lo papri pixra pe la'o gy. PDF .gy. ca na se viska .i ri za'o se lasna fi'o kansa lo nu sirgau
+412	lo papri pixra pe la'o gy. PDF .gy. ca na se viska .i lo pixra za'o se lasna fi'o kansa lo nu sirgau
 413	lo papri pixra pe la'o gy. PDF .gy. ca se viska
 414	ko pamoi jmina lo kracku pu lo nu jarco ri
-415	ko pamoi jmina lo papri pixra pe la'o gy. PDF .gy. pu lo nu jarco ri
+415	ko pamoi jmina lo papri pixra pe la'o gy. PDF .gy. pu lo nu jarco lo pixra
 416	ko kargau lo karbi gunka stuzi tezu'e lo nu cuxna lo se viska krasi be ri
 417	rivbi
 418	.ei lo morna namcu cu zmadu li no gi'e na cimni .i la'o gy. {0} .gy.
@@ -227,7 +227,7 @@
 527	{0} · {1} · valsi: {2}
 528	{0} — na ka'e se tcidu · {1}
 529	pu jmina lo vlaste po'u la'o gy. {0} .gy. noi vasru {1} valsi
-530	pu vimcu la'o gy. {0} .gy. lo vlaste liste .i lo datnyvei be ri na cenba
+530	pu vimcu la'o gy. {0} .gy. lo vlaste liste .i lo datnyvei be lo vlaste na cenba
 531	lo se cuxna vlaste pu cenba .i ko pajni lo cnino liste gi'e krefu troci
 532	lo vlaste liste na ka'e se rejgau
 533	nerbei lo vlaste pe la'o gy. StarDict .gy. to la'o gy. .ifo .gy. toi
@@ -244,7 +244,7 @@
 544	{0} · {1}
 545	lo se nerbei vlaste po'o cu se tcidu .i lo valsi cu se benji ca lo nu do kargau la'o gy. Wiktionary .gy. kei po'o
 546	vlaste
-547	ko gafygau lo vi jufpoi vi lo mifra tezu'e lo nu ralte lo tcita be ri pe la'o gy. XHTML .gy.
+547	ko gafygau lo vi jufpoi vi lo mifra tezu'e lo nu ralte lo tcita be lo jufpoi pe la'o gy. XHTML .gy.
 548	lo se cuxna jufpoi ca na zasti
 549	lo basti na ka'e pagre lo korbi be lo datnyvei pe la'o gy. XHTML .gy. .i ko sepli basygau vi ro datnyvei
 550	{0} moi papri EPUB
@@ -270,13 +270,13 @@
 570	lo vi papri cu claxu lo lerpoi .e lo pixra poi lo xinmo ka'e cpana ke'a
 571	xinmo vi lo papri
 572	na ka'e jarco la'o gy. {0} .gy.
-573	ko kargau lo tcitypau po'u zoi gy. <{0}> .gy. vi lo mifra tezu'e lo nu catlu lo se vasru be ri
+573	ko kargau lo tcitypau po'u zoi gy. <{0}> .gy. vi lo mifra tezu'e lo nu catlu lo se vasru be lo tcitypau
 574	lerpoi be lo jufpoi
 575	{0} sirji se tamgau kuspe
 576	merli grana be lo selci'a jvinu bei lo mokca be la'o gy. CSS .gy.
 577	lo zaslerpoi poi na'e se pilno 
 578	ko danre lo stuzi poi do djica lo nu ciska ke'a kei gi'a danre la'o gy. F2 .gy. tezu'e lo nu gafygau lo se cuxna lerpoi
-579	ko cuxna lo vi pixra .ibabo ko setca ja gafygau lo pixra tezu'e lo nu galfi lo krasi .e lo basti lerpoi be ri
+579	ko cuxna lo vi pixra .ibabo ko setca ja gafygau lo pixra tezu'e lo nu galfi lo krasi .e lo basti lerpoi be lo pixra
 580	{0} · rotsu {1} · ganra {2} · {3} · {4:N0} lerfu
 581	AaBbCc 0123 ČćĐđŠšŽž
 582	salpo sraji

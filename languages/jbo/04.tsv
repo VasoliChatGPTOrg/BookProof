@@ -12,7 +12,7 @@
 912	zoi gy. {0} .gy. na datni klesi
 913	lo cmima pe la'o gy. XHTML .gy. po'o ka'e pluta selci'a
 914	pa cmima po'o ka'e pluta selci'a
-915	la'o gy. {0} .gy. cu claxu lo pamei vamji poi ka'e se gafygau .i ri na cenba
+915	la'o gy. {0} .gy. cu claxu lo pamei vamji poi ka'e se gafygau gi'e na cenba
 916	la'o gy. {0} .gy. na ka'e kunti .i la'o gy. BookProof .gy. cu ralte lo cukta datni gi'e na vimcu ri
 917	la'o gy. {0} .gy. cu vasru lo lerfu poi na ka'e nenri la'o gy. XML .gy.
 918	lo pixra pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. ku .e lo lertai pe la'o gy. TrueType .gy. .a la'o gy. OpenType .gy. .a la'o gy. WOFF .gy. .a la'o gy. WOFF2 .gy. po'o ka'e se basygau .i la'o gy. {0} .gy. cu me la'o gy. {1} .gy.
@@ -27,7 +27,7 @@
 927	lo cukta datni pu cenba pu lo nu pilno lo se gafygau .i ko krefu kargau lo cukta datni
 928	lo bakfu selci'a cu claxu lo tcitypau po'u la'o gy. metadata .gy.
 929	.ei lo basti na zmadu lo cukta datnyvei jimte no'u la'o gy. 64 MiB .gy.
-930	lo basti cu me la'o gy. {0} .gy. .i ku'i la'o gy. {1} .gy. cu me la'o gy. {2} .gy. .i ko cuxna lo datnyvei pe lo mintu tarmi tezu'e lo nu lo sitna .e lo vreji be ri cu stali lo ka drani
+930	lo basti cu me la'o gy. {0} .gy. .i ku'i la'o gy. {1} .gy. cu me la'o gy. {2} .gy. .i ko cuxna lo datnyvei pe lo mintu tarmi tezu'e lo nu lo sitna .e lo vreji be lo datnyvei cu stali lo ka drani
 931	lo bivmei be lo basti cu mintu lo bivmei be la'o gy. {0} .gy. .i no da pu cenba
 932	ko cuxna lo pixra pe la'o gy. PNG .gy. .a la'o gy. JPEG .gy. .a la'o gy. GIF .gy. .a la'o gy. WebP .gy. ku .a lo lertai pe la'o gy. TrueType .gy. .a la'o gy. OpenType .gy. .a la'o gy. WOFF .gy. .a la'o gy. WOFF2 .gy. ku tezu'e lo nu basti
 933	lo gafcku pu cenba pu lo nu basygau fi la'o gy. {0} .gy. .i ko krefu cuxna lo basti
@@ -39,7 +39,7 @@
 939	pilno lo papri liste
 940	pilno lo ckupau liste
 941	pu muvgau lo se vasru .e lo samjo'e be ri la'o gy. {0} .gy. .i lo nu tolgau cu xruti lo se vasru
-942	lo se cuxna pixra ba ckaji lo gacri selkai pe la'o gy. EPUB .gy. .i lo drata nu pilno ri vi lo lerpoi .e lo bivmei be ri na cenba
+942	lo se cuxna pixra ba ckaji lo gacri selkai pe la'o gy. EPUB .gy. .i lo drata nu pilno lo pixra vi lo lerpoi .e lo bivmei be lo pixra na cenba
 943	gacri pixra
 944	lo cukta cu skicu no gacri pixra
 945	cukta datni
@@ -54,10 +54,10 @@
 954	{0} · tcidu porsi · {1}
 955	cabna gacri · {0}
 956	cmene
-957	pu jmina lo se vasru be la'o gy. {0} .gy. lo fanmo be la'o gy. {1} .gy. .i ro samjo'e be ri cu se ningau .i lo nu tolgau cu krefu sepygau ri
+957	pu jmina lo se vasru be la'o gy. {0} .gy. lo fanmo be la'o gy. {1} .gy. .i ro samjo'e be lo se vasru cu se ningau .i lo nu tolgau cu krefu sepygau lo se vasru
 958	gafygau lo ckupau liste
 959	cmene be lo datnyvei
-960	ko pilno lo lerfu .e lo namcu lerfu .e lo vlajo'e .e lo cnita linji .e lo mokca .i lo datnyvei be lo cnino cmene cu stali lo datnyvau be ri gi'e ralte lo cmene fanmo .i ro samjo'e be ri cu se ningau ca lo mintu nu gasnu
+960	ko pilno lo lerfu .e lo namcu lerfu .e lo vlajo'e .e lo cnita linji .e lo mokca .i lo datnyvei be lo cnino cmene cu stali lo datnyvau be lo datnyvei gi'e ralte lo cmene fanmo .i ro samjo'e be lo datnyvei cu se ningau ca lo mintu nu gasnu
 961	nerbei lo pixra datnyvei…
 962	zengau lo cfacanlu
 963	gafygau lo steci cmene .e lo datni klesi .e lo selkai .i lo cnino steci cmene cu basti lo slabu vi lo tcidu porsi .e lo drata sitna pe lo bakfu .i ko cmegau fi lo cukta datnyvei tezu'e lo nu galfi la'o gy. href .gy.
@@ -95,7 +95,7 @@
 995	fendi la'o gy. {0} .gy. pu lo se cuxna bliku .i lo se lidne cu cnino selci'a
 996	selci'a bliku
 997	spofu samjo'e: {0}
-998	lo zaslerpoi be la'o gy. {0} .gy. cu vasru lo srera .i lo romoi drani lerpoi be ri cu se jarco
+998	lo zaslerpoi be la'o gy. {0} .gy. cu vasru lo srera .i lo romoi drani lerpoi be lo selci'a cu se jarco
 999	lo zaslerpoi be lo bakfu na ka'e se tcidu .i seki'ubo lo se pilno stura cu se jarco .i {0}
 1000	bangu · {0}
 1001	{0} · nenri la'o gy. {1} .gy.
@@ -123,7 +123,7 @@
 1023	se pilno la'o gy. {0} .gy. to {1} toi
 1024	pilno la'o gy. {0} .gy. to {1} toi
 1025	ckupau liste
-1026	ro cmima cu samjo'e lo selci'a pe lo tcidu porsi .a lo pagbu cmene pe ri .i lo cmima cu cnita lo lidne cmima su'e pa senta .i lo cmima poi lidne lo lidne be ri lo tcidu porsi cu se barna .i lo liste po'u la'o gy. toc .gy. po'o ba krefu se ciska ca pa nu gasnu .i ka'e tolgau ri
+1026	ro cmima cu samjo'e lo selci'a pe lo tcidu porsi .a lo pagbu cmene pe lo selci'a .i lo cmima cu cnita lo lidne cmima su'e pa senta .i lo cmima poi lidne lo lidne cmima lo tcidu porsi cu se barna .i lo liste po'u la'o gy. toc .gy. po'o ba krefu se ciska ca pa nu gasnu .i ka'e tolgau ri
 1027	setca lo pagbu cmene
 1028	lo cmima cu se zbasu fi lo pagbu cmene po'i lo tcidu porsi gi'e se jarco lo ckupau liste gafygau tezu'e lo nu do pajni .i lo tcita be lo ca zasti cmima .e lo drani se ciska be lo prenu cu stali .i no da se ciska pu lo nu do pilno
 1029	1 – {0} moi pagbu cmene
@@ -139,14 +139,14 @@
 1039	lo datnyvei liste na ka'e se galfi
 1040	lo datnyvei liste na cenba
 1041	cukta datni
-1042	lo cukta datni pu cenba .i ka'e tolgau ri .i lo nu rejgau cu ralte ri vi lo selgu'a
+1042	lo cukta datni pu cenba .i ka'e tolgau la'e di'u .i lo nu rejgau cu ralte lo nuncne vi lo selgu'a
 1043	lo cukta datni na ka'e se galfi .i {0}
 1044	lo cukta datni na cenba
-1045	ko kargau lo gafcku pe la'o gy. EPUB .gy. zi'e poi vasru lo pluta selci'a tezu'e lo nu gafygau lo ckupau liste be ri
+1045	ko kargau lo gafcku pe la'o gy. EPUB .gy. zi'e poi vasru lo pluta selci'a tezu'e lo nu gafygau lo ckupau liste be lo gafcku
 1046	pu pilno lo papri liste noi vasru {0} papri
 1047	lo papri liste na ka'e se galfi
 1048	lo papri liste na cenba
-1049	lo ckupau liste pu cenba .i ka'e tolgau ri .i lo nu rejgau cu ralte ri vi lo selgu'a
+1049	lo ckupau liste pu cenba .i ka'e tolgau la'e di'u .i lo nu rejgau cu ralte lo nuncne vi lo selgu'a
 1050	lo ckupau liste na ka'e se galfi .i {0}
 1051	lo ckupau liste na cenba
 1052	{0} .i {1} pagbu cmene cu claxu lo steci cmene gi'e na se pilno
@@ -157,25 +157,25 @@
 1057	lo nu basygau cu ralte lo vi pluta .e lo sitna be ri .e lo vreji be ri pe lo datnyvei liste .i lo nu tolgau cu xruti lo purci bivmei
 1058	na ka'e basygau fi lo cukta datnyvei .i {0}
 1059	{0} · {1} · datni be lo cukta datnyvei · selkai tanbo
-1060	{1:N0} bivmei pu basti la'o gy. {0} .gy. .i lo pluta .e lo sitna .e lo vreji be ri pe lo datnyvei liste na cenba .i lo nu tolgau cu xruti lo purci bivmei
-1061	ko cuxna lo pixra .a lo lertai pe lo gafcku lo cukta tanbo tezu'e lo nu basygau fi ri
+1060	{1:N0} bivmei pu basti la'o gy. {0} .gy. .i lo pluta .e lo sitna .e lo vreji be lo datnyvei pe lo datnyvei liste na cenba .i lo nu tolgau cu xruti lo purci bivmei
+1061	ko cuxna lo pixra .a lo lertai pe lo gafcku lo cukta tanbo tezu'e lo nu basygau fi lo se cuxna
 1062	jmina lo selci'a
 1063	sisku lo sitna
 1064	lidne muvgau vi lo tcidu porsi
 1065	se lidne muvgau vi lo tcidu porsi
 1066	vimcu lo datnyvei
 1067	cmegau fi lo datnyvei
-1068	pu jmina la'o gy. {0} .gy. .i lo nu tolgau cu vimcu ri
-1069	pu muvgau la'o gy. {0} .gy. vi lo tcidu porsi .i lo nu tolgau cu xruti ri
+1068	pu jmina la'o gy. {0} .gy. .i lo nu tolgau cu vimcu lo se jmina
+1069	pu muvgau la'o gy. {0} .gy. vi lo tcidu porsi .i lo nu tolgau cu xruti lo purci porsi
 1070	lo datnyvei nu gasnu na se pilno .i {0}
-1071	pu vimcu la'o gy. {0} .gy. .e lo vreji be ri pe lo datnyvei liste .i lo nu tolgau cu xruti ri
+1071	pu vimcu la'o gy. {0} .gy. .e lo vreji be ri pe lo datnyvei liste .i lo nu tolgau cu xruti lo se vimcu
 1072	pu cmegau la'o gy. {1} .gy. la'o gy. {0} .gy. .i ro samjo'e be ri cu se ningau .i lo nu tolgau cu xruti lo slabu cmene
 1073	cnino selci'a
 1074	fendi la'o gy. {0} .gy. vi lo ci'astu .i lo se lidne cu cnino selci'a
 1075	pu fendi la'o gy. {0} .gy. .i lo se lidne pagbu cu nenri la'o gy. {1} .gy. noi se lidne lo krasi lo tcidu porsi .i lo samjo'e be lo steci cmene poi pu muvdu cu se ningau
 1076	lo krasi .a lo ci'astu pu cenba ca lo nu cmegau fi lo cnino selci'a .i no da pu se fendi
 1077	basygau fi lo se cuxna pixra ja lertai
-1078	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be ri
+1078	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be lo gafcku
 1079	ko pilno ja renro lo zaslerpoi be lo bakfu selci'a pu lo nu gafygau lo cukta datni
 1080	gafygau lo cukta datni
 1081	jmina lo selci'a ba lo se cuxna
@@ -183,7 +183,7 @@
 1083	vimcu lo se cuxna datnyvei
 1084	muvgau lo se cuxna selci'a lo lidne
 1085	muvgau lo se cuxna selci'a lo se lidne
-1086	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be ri
+1086	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu jmina ja cmegau ja vimcu ja porsi galfi lo datnyvei be lo gafcku
 1087	ko pamoi cuxna lo datnyvei pe lo gafcku lo cukta tanbo
 1088	pagbu sepli
 1089	sisku lo sitna be lo se cuxna datnyvei
@@ -271,12 +271,12 @@
 1171	to'e cabna drani cipra
 1172	 · to'e cabna jalge .i ko drani cipra
 1173	to'e cabna jalge · ko drani cipra
-1174	curmi tu'a lo klesi pe lo na'e se galfi tarmi liste poi la'o gy. BookProof .gy. zbasu ke'a fi lo se cmene tarmi .a lo sirji se tamgau .i .ei lo se ciska be ri cu pilno lo selkai pe la'o gy. CSS .gy. zi'e poi lo vi javni selcmi cu curmi .i lo lidne valsi be lo klesi po'o na banzu lo nu curmi
+1174	curmi tu'a lo klesi pe lo na'e se galfi tarmi liste poi la'o gy. BookProof .gy. zbasu ke'a fi lo se cmene tarmi .a lo sirji se tamgau .i .ei lo se ciska be lo tarmi liste cu pilno lo selkai pe la'o gy. CSS .gy. zi'e poi lo vi javni selcmi cu curmi .i lo lidne valsi be lo klesi po'o na banzu lo nu curmi
 1175	kajde
 1176	kajde
 1177	lo cukta pu cenba ba lo nu cipra .i ko krefu cipra
 1178	na ka'e kargau lo nabmi pe lo drani cipra .i {0}
-1179	lo vi se facki cu srana lo mulno cukta gi'e claxu lo pamei krasi stuzi .i ko pajni lo javni .e lo satci datni be ri
+1179	lo vi se facki cu srana lo mulno cukta gi'e claxu lo pamei krasi stuzi .i ko pajni lo javni .e lo satci datni be lo se facki
 1180	lo nabmi pe lo drani cipra cu to'e cabna .i ko drani cipra gi'e cuxna lo cabna se facki
 1181	lo te cipra krasi pu cenba .i ko drani cipra pu lo nu klama lo vi se facki
 1182	no vreji be lo drani cipra cu bredi .i ko pamoi drani cipra
