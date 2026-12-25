@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	صدّر التقرير
+AutomationText.AutomationReportExported	تقرير التجربة (التغييرات: {0}) اتصدّر لـ {1}.
+PreparationText.ChooseAutomationReportDestination	اختار ملف .json لتقرير التجربة.
+PreparationText.TheAutomationReportMustUseADifferentPath	تقرير التجربة لازم يتحفظ في ملف غير أي كتاب أو مصدر مفتوح.

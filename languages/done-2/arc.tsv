@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	הנפק הודעתא
+AutomationText.AutomationReportExported	הודעת נסיונא (שנויא: {0}) הנפקת ל־{1}.
+PreparationText.ChooseAutomationReportDestination	בחר מגלת .json להודעת נסיונא.
+PreparationText.TheAutomationReportMustUseADifferentPath	נטר הודעת נסיונא במגלה אחרה, לא בספרא פתיחא ולא במבועא.

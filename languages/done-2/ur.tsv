@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	رپورٹ برآمد کریں
+AutomationText.AutomationReportExported	آزمائشی اجرا کی رپورٹ (تبدیلیاں: {0}) {1} میں برآمد ہو گئی۔
+PreparationText.ChooseAutomationReportDestination	آزمائشی اجرا کی رپورٹ کے لیے .json فائل چنیں۔
+PreparationText.TheAutomationReportMustUseADifferentPath	آزمائشی اجرا کی رپورٹ کو کھلی کتاب یا سورس سے مختلف فائل میں محفوظ کریں۔

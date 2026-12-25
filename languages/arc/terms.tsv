@@ -247,7 +247,7 @@ Regular expression	דמו מסדר
 Match	שוה
 Replacement	חלפא
 History	דכרניא
-Version	נסחא
+Version	נסחתא
 Backup	פרשגן נטיר
 Report	הודעתא
 Result	סופא
@@ -268,7 +268,7 @@ Underline	קו תחתי
 ! Passive	States by the passive participle: פתיח, נטיר, כתיב, עביד, לא נטיר; events by the perfect, often the impersonal third plural: הנפקו דתיא (rules were exported), השתני (it was changed)
 ! Could not X	לא יכל BookProof ל + infinitive (למפתח, למקרא, למנטר, למכתב, להנפקה, להנעלה, למחתם); Cannot: לא יכל
 ! Plurals	שנוין שנויא; גלמין גלמיא; נשתונין נשתוניא; מגלן מגלתא; נכסין נכסיא; דפין דפיא; מלין מליא; שטין שטיא; אתין אתיא; קטרין קטריא; צלמין צלמיא; פשרין פשריא; דתין דתיא; שלון שלותא; זהירון זהירותא; עטן עטתא; שחיתן שחיתתא; כוין כויא; צורן צורתא; פסקן פסקתא; שהדון שהדותא
-! Gender	Feminine: מגלה, מלה, שטה, רשימה, פסקה, פלגה, דת, שלו, זהירו, עטה, שחיתה, צורה, שהדו, כוה, עבידה, יריעה, בחינה, משחה, רוח
+! Gender	Feminine: מגלה, מלה, שטה, רשימה, פסקה, פלגה, דת, שלו, זהירו, עטה, שחיתה, צורה, שהדו, כוה, עבידה, יריעה, בחינה, משחה, רוח, נסחה (plural נסחין, like מלין), את (letter)
 ! Check	בחן (verb), בחינתא (noun). Search is בקר, find is השכח, review is עין / עיון
 ! Change	השני (verb, also Edit), שנויא (noun)
 ! Difference	פרשא, פרשין, פרשיא
@@ -307,3 +307,6 @@ Underline	קו תחתי
 ! Expand, collapse	פשט, קפל ; Open is פתח
 ! Before → after	Written with ← : {0} ← {1}
 ! Times	זמן is masculine (Daniel 6:11): זמן חד, תרין זמנין
+! Punctuation	רשמי מאמרא (smart שפירין, plain פשיטין)
+! May, possibly	יכל ל + infinitive (יכל למהוא), never הן, which is "if"
+! Load	טען, loaded טעין ; visible חזי, plural חזיין ; semantic משמעא

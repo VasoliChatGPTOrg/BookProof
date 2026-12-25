@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	ܐܦܩ ܬܘܢܝܐ
+AutomationText.AutomationReportExported	ܬܘܢܝܐ ܕܢܣܝܢܐ (ܫܘܚܠܦ̈ܐ: {0}) ܐܬܬܦܩ ܠܘܬ {1}.
+PreparationText.ChooseAutomationReportDestination	ܓܒܝ ܛܘܡܣܐ .json ܠܬܘܢܝܐ ܕܢܣܝܢܐ.
+PreparationText.TheAutomationReportMustUseADifferentPath	ܙܕܩ ܕܢܬܢܛܪ ܬܘܢܝܐ ܕܢܣܝܢܐ ܒܛܘܡܣܐ ܐܚܪܢܐ، ܠܐ ܒܟܬܒܐ ܐܘ ܒܡܒܘܥܐ ܦܬܝܚܐ.

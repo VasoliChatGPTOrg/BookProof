@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	הוצא אגרת
+AutomationText.AutomationReportExported	אגרת המסה (חליפות: {0}) הוצאה אל {1}.
+PreparationText.ChooseAutomationReportDestination	בחר כתב .json לאגרת המסה.
+PreparationText.TheAutomationReportMustUseADifferentPath	אגרת המסה תשמר בכתב אחר, ולא בספר פתוח או במקור.

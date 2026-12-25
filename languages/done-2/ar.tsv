@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	تصدير التقرير
+AutomationText.AutomationReportExported	تم تصدير تقرير التشغيل التجريبي (التغييرات: {0}) إلى {1}.
+PreparationText.ChooseAutomationReportDestination	اختر ملف .json لتقرير التشغيل التجريبي.
+PreparationText.TheAutomationReportMustUseADifferentPath	يجب حفظ تقرير التشغيل التجريبي في ملف مختلف عن أي كتاب أو مصدر مفتوح.

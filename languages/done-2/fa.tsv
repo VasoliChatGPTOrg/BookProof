@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	صادر کردن گزارش
+AutomationText.AutomationReportExported	گزارش اجرای آزمایشی (تغییرات: {0}) به {1} صادر شد.
+PreparationText.ChooseAutomationReportDestination	برای گزارش اجرای آزمایشی یک فایل .json انتخاب کنید.
+PreparationText.TheAutomationReportMustUseADifferentPath	گزارش اجرای آزمایشی باید در فایلی غیر از کتاب یا مأخذ باز ذخیره شود.

@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	ייצוא דוח
+AutomationText.AutomationReportExported	דוח הרצת הניסיון (שינויים: {0}) יוצא אל {1}.
+PreparationText.ChooseAutomationReportDestination	יש לבחור קובץ .json לדוח הרצת הניסיון.
+PreparationText.TheAutomationReportMustUseADifferentPath	יש לשמור את דוח הרצת הניסיון בקובץ אחר, ולא בקובץ של ספר או מקור פתוח.

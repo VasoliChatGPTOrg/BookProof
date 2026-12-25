@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Raporu dışa aktar
+AutomationText.AutomationReportExported	Deneme çalıştırması raporu (değişiklikler: {0}) şuraya dışa aktarıldı: {1}.
+PreparationText.ChooseAutomationReportDestination	Deneme çalıştırması raporu için bir .json dosyası seçin.
+PreparationText.TheAutomationReportMustUseADifferentPath	Deneme çalıştırması raporu, açık kitap veya kaynaklardan farklı bir dosyaya kaydedilmelidir.
