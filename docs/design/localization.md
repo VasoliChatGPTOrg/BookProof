@@ -204,25 +204,29 @@ argument in a right-to-left catalog therefore stands between directional isolate
 
 ## Fonts of the interface (#521)
 
-The bundled Inter draws Latin, Cyrillic and Greek on every platform. `InterfaceFonts` names, for every other script, the
-interface fonts of Windows, of macOS and iOS, and of Android and Linux, in that order. A system with none of them is asked for
-any font that has the character. The selector tests every letter of a language's own name. A language this device cannot draw
-stays visible, says why and cannot be chosen, because an interface of empty boxes would also hide the way back.
+The application carries a font for every script of its languages, so no language depends on the fonts of a device, a browser
+included. `InterfaceFonts` composes the interface font of a language: the bundled Inter first, so that Latin, Cyrillic and Greek
+look alike everywhere, then the font of the script, then a supplement for what Inter lacks.
 
-| Script | Windows | macOS, iOS | Android, Linux |
-| --- | --- | --- | --- |
-| Arabic | Segoe UI | Geeza Pro | Noto Naskh Arabic UI, Noto Sans Arabic, DejaVu Sans |
-| Hebrew | Segoe UI | Arial Hebrew | Noto Sans Hebrew, DejaVu Sans |
-| Armenian, Georgian | Segoe UI | Mshtakan, Helvetica Neue | Noto Sans, DejaVu Sans |
-| Devanagari, Bengali, Gujarati, Tamil, Telugu, Kannada | Nirmala UI | Kohinoor, Sangam MN | Noto Sans |
-| Thai | Leelawadee UI | Thonburi | Noto Sans Thai, Loma |
-| Ethiopic | Ebrima | Kefa | Noto Sans Ethiopic |
-| Tibetan | Microsoft Himalaya | Kailasa | Noto Serif Tibetan |
-| Syriac, Coptic | Segoe UI Historic | system fallback | Noto Sans |
-| Chinese, Japanese, Korean | Microsoft YaHei UI, Microsoft JhengHei UI, Yu Gothic UI, Malgun Gothic | PingFang, Hiragino Sans, Apple SD Gothic Neo | Noto Sans CJK, WenQuanYi Zen Hei, IPAPGothic |
+| Script | Font | Where |
+| --- | --- | --- |
+| Latin, Cyrillic, Greek | Inter | Avalonia.Fonts.Inter |
+| Old Church Slavonic letters, Vietnamese letters, capital sharp s | Noto Sans, reduced to those letters | `BookProof.UI/Assets/Fonts/Interface` |
+| Lines and arrows in the texts | DejaVu Sans Mono | `BookProof.UI/Assets/Fonts` |
+| Arabic, Bengali, Devanagari, Gujarati, Kannada, Tamil, Telugu, Thai | Noto Sans … UI | `BookProof.UI/Assets/Fonts/Interface` |
+| Armenian, Coptic, Ethiopic, Georgian, Hebrew, Syriac | Noto Sans … | `BookProof.UI/Assets/Fonts/Interface` |
+| Tibetan | Noto Serif Tibetan | `BookProof.UI/Assets/Fonts/Interface` |
+| Chinese (simplified, traditional), Japanese, Korean | the interface font of the system, else Noto Sans CJK | `BookProof.App/Assets/Fonts` |
 
-A browser gives a WebAssembly page no system fonts, so there only the bundled fonts draw text and the selector disables the
-other scripts. A batch that brings such a script to the browser has to bundle a font with it.
+The Chinese, Japanese and Korean fonts are large even when reduced to the everyday characters of each national character set and
+the characters of the translations. Such a language uses the interface font that Windows, macOS, iOS, Android or Linux installs,
+and the host reads its own file only where the system has none, when the language is shown. The selector writes the name of each
+of these languages with a font of a few letters (`Assets/Fonts/LanguageNames`), which is there before the large one is.
+
+`node scripts/interface-fonts.cjs <unpacked Noto packages> [language texts]` makes the files with `hb-subset` of HarfBuzz from
+the Noto releases; each file keeps the version, copyright and licence of its source in its name table, and
+`Assets/Fonts/LICENSE.txt` holds the SIL Open Font License. Run it again when a translation uses a Chinese, Japanese or Korean
+character that the fonts lack: the GUI check "A font of the interface draws every character of every interface language" names it.
 
 ## Where the text of a language is (#521)
 

@@ -139,10 +139,17 @@ internal sealed class StudioRuntime : IDisposable
         _ = PersonalDictionary.StartLoading();
     }
 
+    /// <summary>
+    /// Offers the languages this edition carries to every catalog (#521). It runs before the first workspace, and a host that reads
+    /// the available languages earlier, as a check does, calls it at its start: that list is read once.
+    /// </summary>
+    internal static void InstallLanguages() =>
+        InterfaceLanguageFiles.Install( static () => typeof( StudioRuntime ).Assembly.GetManifestResourceStream( LanguagesName ) ?? throw new InvalidDataException( LanguagesName ) );
+
     /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>
     internal static StudioRuntime Create( ReviewAnalysis? analysis = null, string? configurationDirectory = null, Action<IServiceCollection>? configure = null )
     {
-        InterfaceLanguageFiles.Install( static () => typeof( StudioRuntime ).Assembly.GetManifestResourceStream( LanguagesName ) ?? throw new InvalidDataException( LanguagesName ) );
+        InstallLanguages();
         using var defaults = typeof( StudioRuntime ).Assembly.GetManifestResourceStream( EmbeddedSettingsName )
             ?? throw new InvalidDataException( EmbeddedSettingsName );
         var configuration = new ConfigurationBuilder().AddJsonStream( defaults )

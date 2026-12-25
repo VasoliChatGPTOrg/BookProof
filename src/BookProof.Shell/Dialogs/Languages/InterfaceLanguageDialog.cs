@@ -99,7 +99,7 @@ public sealed class InterfaceLanguageDialog : DialogView
                         new TextBlock
                         {
                             Text = row.Name,
-                            FontFamily = InterfaceFonts.Family( row.Script )
+                            FontFamily = InterfaceFonts.NameFamily( row.Script )
                         },
                         new TextBlock
                         {
