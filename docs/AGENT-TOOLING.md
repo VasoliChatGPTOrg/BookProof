@@ -173,7 +173,6 @@ whose content or icon draws nothing. Two controls overlap when their visible par
 pixels in both directions. Children of a plain `Panel` or a `Canvas` and siblings with different z-indexes
 are layers on purpose and are not reported. The phone and tablet checks apply the same report.
 Every ribbon overlap fails, including overlaps between Home commands and group captions.
-`KnownCatalogProblems` tracks the remaining control state differences pending visual approval.
 
 ### Which check reports which defect (#399)
 

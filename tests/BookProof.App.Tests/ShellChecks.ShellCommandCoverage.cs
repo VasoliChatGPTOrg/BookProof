@@ -22,6 +22,10 @@ public sealed partial class ShellChecks
         // Issues #522 and #667: the verified Print package supplies the fork's license and third-party text to the desktop dialog.
         Assert.True( notices.Any( notice => notice.Text!.Contains( "Justin Haygood", StringComparison.Ordinal ) ) &&
             notices.Any( notice => notice.Text!.Contains( "Hyphenation patterns", StringComparison.Ordinal ) ) );
+        // Issue #673 ("licenses"): a Windows download is one file, so the notices of Skia, HarfBuzz and .NET must be in the program itself.
+        Assert.Contains( notices,
+            notice => notice.Text!.Contains( "Skia", StringComparison.Ordinal ) && notice.Text.Contains( "HarfBuzz", StringComparison.Ordinal ) &&
+            notice.Text.Contains( ".NET", StringComparison.Ordinal ) );
         licenses.Close();
         Pump( showing );
 

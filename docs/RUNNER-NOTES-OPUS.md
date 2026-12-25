@@ -50,6 +50,16 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
   - #687 waits for the native key store on macOS and Windows.
   - The evidence of the tickets closed on 23 December gets the result of the next complete run.
 
+## 2026-12-23 — the document workflow inside the packaged mobile apps (#575)
+
+- **Assignment.** Acceptance 1 and 2 of #575: the installed Android and iOS application itself opens the demo, edits, exports,
+  opens the export and a PDF scan. This is also point 15 of #399.
+- **New.** `PackagedWorkflow` in `BookProof.SingleView`, reached only by the explicit smoke argument. The scripts of the emulator and the
+  simulators wait for its report and keep it as evidence ([platforms](PLATFORMS.md#building-and-checking)).
+- **A step beside the workflow.** "reason" fails when a trimmed build gives message keys instead of sentences (#521).
+- **Limits.** This machine has no KVM and no macOS, so the server jobs `android` and `ios-smoke` run it for the first time. A pass
+  proves neither document pickers and restart (#575, acceptance 3), nor a device or signing.
+
 ## 2026-12-23: #521, the foundation for 73 interface languages (runner Opus-5)
 
 - **Assignment.** Everything a language needs apart from its text, so that a language is only data. No translation was started.
@@ -116,9 +126,8 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **New.** The layout report also names overlapping controls and commands without an icon or text, on the desktop, the tablet and
   the phone. `ComponentCatalog` shows 14 shared controls in up to six states in six themes and is part of `--capture-gui`. Each kind of
   defect has a check, listed in [agent tooling](AGENT-TOOLING.md#which-check-reports-which-defect-399).
-- **Found by them.** Disabled toggles and the icon of a disabled split button look available, and two captions of the Home tab
-  lie 3 DIP under the second row of buttons. The checks list exactly these cases. The correction is on the progress branch and
-  changes nine approved pictures, which only the owner may approve. The 347 captures show no other accidental overlap.
+- **Found by them.** Disabled toggles and the icon of a disabled split button looked available, and two captions of the Home tab
+  lay 3 DIP under the second row of buttons. Both are corrected; the owner approved the new pictures on 23 December. The 347 captures show no other accidental overlap.
 - **Published site.** Checked at its address: version 0.3.0.785 of 6 December works, but is not today's main
   ([platforms](PLATFORMS.md#the-published-browser-site-on-23-december-2026-399)).
 - **Limits.** A divider handle, a layered panel and a window of the single view are no fault by rule. Not verified: real

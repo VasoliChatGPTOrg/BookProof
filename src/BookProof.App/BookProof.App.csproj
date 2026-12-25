@@ -64,5 +64,7 @@
   </ItemGroup>
   <ItemGroup><Content Include="../../samples/**" ExcludeFromSingleFile="true" Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><AvaloniaResource Include="Assets/**" /></ItemGroup>
+  <Import Project="../../build/PackageNotices.props" />
+  <ItemGroup><Content Include="@(PackageNotice)" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <Import Project="Startup/StudioModules.targets" />
 </Project>

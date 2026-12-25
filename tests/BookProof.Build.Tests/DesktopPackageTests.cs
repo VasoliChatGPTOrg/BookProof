@@ -56,9 +56,10 @@ public sealed class DesktopPackageTests : IDisposable
         Assert.SkipUnless( File.Exists( Path.Combine( Repository.Root, "external/PeachPDF/LICENSE" ) ), "Check out the PeachPDF submodule first." );
         var publish = _root.CreateSubdirectory( runtime );
         publish.CreateSubdirectory( "samples" );
+        publish.CreateSubdirectory( "licenses" );
         foreach ( var file in new[]
         {
-            "BookProof", "BookProof.dll", "BookProof.runtimeconfig.json", "samples/revision.epub",
+            "BookProof", "BookProof.dll", "BookProof.runtimeconfig.json", "samples/revision.epub", "licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt",
             "libhostfxr.so", "libpdfium.so", "libSkiaSharp.so", "libhostfxr.dylib", "libpdfium.dylib", "libSkiaSharp.dylib"
         } )
         {
@@ -84,6 +85,12 @@ public sealed class DesktopPackageTests : IDisposable
         Assert.Contains( "new workspace UI by default", readme );
         Assert.Contains( "Justin Haygood", File.ReadAllText( Path.Combine( root, "PEACHPDF-LICENSE.txt" ) ) );
         Assert.Contains( "Hyphenation patterns", File.ReadAllText( Path.Combine( root, "PEACHPDF-THIRD-PARTY-LICENSES.md" ) ) );
+        // #673 ("SBOM/licenses"): THIRD-PARTY-NOTICES.md promises the notices of the packages, and a publish without them is refused.
+        var binaries = Path.Combine( root, runtime.StartsWith( "osx-", StringComparison.Ordinal ) ? "BookProof.app/Contents/MacOS" : "" );
+        const string packageNotices = "licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt";
+        Assert.True( File.Exists( Path.Combine( binaries, packageNotices ) ) );
+        File.Delete( Path.Combine( publish.FullName, packageNotices ) );
+        Assert.Contains( packageNotices, Assert.Throws<InvalidDataException>( () => _package.Create( runtime, Version, publish.FullName, _root.FullName ) ).Message, StringComparison.Ordinal );
         var launcher = Path.Combine( root, "BookProof.sh" );
         if ( !OperatingSystem.IsWindows() )
         {

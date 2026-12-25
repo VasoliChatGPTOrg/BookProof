@@ -16,7 +16,7 @@ internal static class BundledAssets
     private const string PartBreak = "\n\n";
 
     internal static readonly string[] LicenseNames =
-        [ "LICENSE", "THIRD-PARTY-NOTICES.md", "FONT-LICENSE.txt", "PEACHPDF-LICENSE.txt", "PEACHPDF-THIRD-PARTY-LICENSES.md" ];
+        [ "LICENSE", "THIRD-PARTY-NOTICES.md", "FONT-LICENSE.txt", "PEACHPDF-LICENSE.txt", "PEACHPDF-THIRD-PARTY-LICENSES.md", "PACKAGE-LICENSES.txt" ];
 
     private static byte[] Read( string name, Assembly? assembly = null )
     {
