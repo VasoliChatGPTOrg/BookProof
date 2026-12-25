@@ -1,6 +1,7 @@
 using System.Formats.Tar;
 using System.IO.Compression;
 using System.Security.Cryptography;
+using System.Text.Json;
 using System.Xml.Linq;
 using Vipl.BookProof.Packaging;
 using Xunit;
@@ -31,6 +32,20 @@ public sealed class DesktopPackageTests : IDisposable
         Assert.Single( Directory.GetFiles( output ) );
         File.WriteAllText( Path.Combine( publish, "pdfium.dll" ), "native dependency" );
         Assert.Throws<InvalidDataException>( () => _package.Create( runtime, Version, publish, output ) );
+    }
+
+    // #673 ("Ship the notices of Skia, HarfBuzz and .NET with every download"). The Qodana container of server run 2675 states the package
+    // folder without its last slash, and the build then looked for the notices in a folder that does not exist.
+    [ Theory( DisplayName = "The notices of the packages are found whether or not the package folder ends in a slash" ) ]
+    [ InlineData( "/packages" ) ]
+    [ InlineData( "/packages/" ) ]
+    public async Task PackageNoticesAreFound( string packages )
+    {
+        var output = await Repository.RunAsync( Repository.Root, 0, "dotnet", "msbuild", "build/PackageNotices.props", "-nologo", "-p:NuGetPackageRoot=" + packages, "-getItem:PackageNotice" );
+        using var items = JsonDocument.Parse( output );
+        var notices = items.RootElement.GetProperty( "Items" ).GetProperty( "PackageNotice" ).EnumerateArray().Select( item => item.GetProperty( "Identity" ).GetString()! ).ToArray();
+        Assert.Equal( 3, notices.Length );
+        Assert.All( notices, notice => Assert.Matches( "^/packages[^a-z](skiasharp|microsoft)[.]", notice ) );
     }
 
     // #673. Fail before creating an unsafe filename or distributing an incomplete publish.
