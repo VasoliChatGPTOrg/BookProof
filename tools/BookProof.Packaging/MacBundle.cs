@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.Packaging;
 
@@ -71,6 +72,8 @@ internal sealed class MacBundle( string root, string staging )
         [ "nb" ] = "nb|nb.*|nb_*|no|no.*|no_*"
     };
 
+    private const string LanguageFolder = "languages";
+
     /// <summary>The catalogs with launch messages, English last, because its branch takes every other locale.</summary>
     private static string[] Languages( string root )
     {
@@ -79,6 +82,7 @@ internal sealed class MacBundle( string root, string staging )
         [
             .. Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App/Localization" ), neutral + ".*" + extension )
                 .Select( file => Path.GetFileName( file )[ neutral.Length .. ^ extension.Length ] )
+                .Concat( Directory.EnumerateFiles( Path.Combine( root, LanguageFolder ), "*" + InterfaceLanguageText.Extension ).Select( file => "." + Path.GetFileNameWithoutExtension( file ) ) )
                 .Where( suffix => suffix.Length > 0 )
                 .Order( StringComparer.Ordinal ),
             ""
@@ -94,10 +98,27 @@ internal sealed class MacBundle( string root, string staging )
         return $"        {pattern})\n{string.Concat( assignments )}            ;;";
     }
 
-    internal static Dictionary<string, string> Messages( string root, string suffix ) =>
-        XDocument.Load( Path.Combine( root, "src/BookProof.App/Localization", $"UiText{suffix}.resx" ) )
-            .Descendants( "data" ).Where( item => item.Attribute( "name" )!.Value.StartsWith( "MacLaunch", StringComparison.Ordinal ) )
-            .ToDictionary( item => item.Attribute( "name" )!.Value, item => item.Element( "value" )!.Value );
+    /// <summary>
+    /// The launch messages of a language, from its language file or, for English and Serbian, from the resources (#521). A message that
+    /// a language file lacks is English.
+    /// </summary>
+    internal static Dictionary<string, string> Messages( string root, string suffix )
+    {
+        var file = Path.Combine( root, LanguageFolder, suffix.TrimStart( '.' ) + InterfaceLanguageText.Extension );
+        if ( suffix.Length == 0 || !File.Exists( file ) )
+        {
+            return XDocument.Load( Path.Combine( root, "src/BookProof.App/Localization", $"UiText{suffix}.resx" ) )
+                .Descendants( "data" ).Where( item => item.Attribute( "name" )!.Value.StartsWith( "MacLaunch", StringComparison.Ordinal ) )
+                .ToDictionary( item => item.Attribute( "name" )!.Value, item => item.Element( "value" )!.Value );
+        }
+        var messages = Messages( root, "" );
+        using StreamReader reader = new( file );
+        foreach ( var ( key, text ) in InterfaceLanguageText.Read( reader ).Where( entry => entry.Key.StartsWith( "UiText.MacLaunch", StringComparison.Ordinal ) ) )
+        {
+            messages[ key[ "UiText.".Length .. ] ] = text;
+        }
+        return messages;
+    }
 
     private string Checksum( string file )
     {

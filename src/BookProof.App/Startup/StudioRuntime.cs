@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
 
@@ -12,6 +13,7 @@ internal sealed class StudioRuntime : IDisposable
 {
     internal const string SettingsFileName = "appsettings.json";
     internal const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
+    private const string LanguagesName = "BookProof.Languages.zip";
     private readonly WorkspaceLifetime _lifetime;
     private readonly IServiceScopeFactory _scopeFactory;
 
@@ -140,6 +142,7 @@ internal sealed class StudioRuntime : IDisposable
     /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>
     internal static StudioRuntime Create( ReviewAnalysis? analysis = null, string? configurationDirectory = null, Action<IServiceCollection>? configure = null )
     {
+        InterfaceLanguageFiles.Install( static () => typeof( StudioRuntime ).Assembly.GetManifestResourceStream( LanguagesName ) ?? throw new InvalidDataException( LanguagesName ) );
         using var defaults = typeof( StudioRuntime ).Assembly.GetManifestResourceStream( EmbeddedSettingsName )
             ?? throw new InvalidDataException( EmbeddedSettingsName );
         var configuration = new ConfigurationBuilder().AddJsonStream( defaults )

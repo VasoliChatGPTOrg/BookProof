@@ -67,4 +67,5 @@
   <Import Project="../../build/PackageNotices.props" />
   <ItemGroup><Content Include="@(PackageNotice)" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <Import Project="Startup/StudioModules.targets" />
+  <Import Project="../../build/Languages.targets" />
 </Project>

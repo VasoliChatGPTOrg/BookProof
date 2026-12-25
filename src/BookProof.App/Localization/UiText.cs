@@ -6,7 +6,7 @@ namespace Vipl.BookProof.App.Localization;
 
 internal static partial class UiText
 {
-    internal static ResourceManager Resources { get; } = new( "Vipl.BookProof.App.Localization.UiText", typeof( UiText ).Assembly );
+    internal static ResourceManager Resources { get; } = new PackedTexts( "Vipl.BookProof.App.Localization.UiText", typeof( UiText ).Assembly );
 
     private static string Get( [ CallerMemberName ] string key = "" ) => Lookup( key );
 

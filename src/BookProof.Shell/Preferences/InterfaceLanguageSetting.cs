@@ -87,6 +87,7 @@ public sealed class InterfaceLanguageSetting( string settingsPath )
         // the next click would read the previous language again. The process-wide default reaches every later event, and the
         // flow's own culture changes only where something has set one.
         var ( language, formatting ) = ( SavedCulture, Formatting( Saved, SystemFormatting ) );
+        InterfaceLanguageFiles.Show( ShownLocale, language );
         ( CultureInfo.DefaultThreadCurrentUICulture, CultureInfo.DefaultThreadCurrentCulture ) = ( language, formatting );
         if ( !CultureInfo.CurrentUICulture.Equals( language ) )
         {
@@ -104,7 +105,7 @@ public sealed class InterfaceLanguageSetting( string settingsPath )
 
     private static bool HasCatalog( InterfaceLocale locale )
     {
-        if ( locale == InterfaceLocales.English )
+        if ( locale == InterfaceLocales.English || InterfaceLanguageFiles.Cultures.Contains( locale.Catalog ) )
             return true;
         CultureInfo catalog;
         try

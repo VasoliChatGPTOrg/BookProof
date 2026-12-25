@@ -85,4 +85,5 @@
   <Import Project="$(AppSources)Startup/StudioModules.targets" />
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
   <Import Project="../../build/PackageNotices.props" />
+  <Import Project="../../build/Languages.targets" />
 </Project>

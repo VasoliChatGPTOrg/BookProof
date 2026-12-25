@@ -9,14 +9,11 @@ This page is for the person or agent who writes a language. [Interface localizat
 2. **List.** `dotnet run --project tools/BookProof.Catalogs -c Release -- export <tag> <file>` writes every entry the language
    lacks: number, key and English text, separated by tabs. The first line identifies the list.
 3. **Answer.** A file with the same first line and then `number<tab>translation` in each line. It may hold a part of the numbers.
-4. **Back.** `import <tag> <file>` checks the answer and writes the catalogs, or names every problem and writes nothing. After a
+4. **Back.** `import <tag> <file>` checks the answer and writes `languages/<catalog culture>.txt`, or names every problem and writes nothing. After a
    partial answer export again, because the numbers change.
 5. **Check.** `missing <tag>` and `problems <tag>` must print nothing. A partial language must not be committed: the build tests
    refuse it, and a reader would see English between the translations.
-6. **Package.** Add the satellite `lib/net11.0/<culture>/<assembly>.resources.dll` to the `assets` of each module in
-   `build/modules.json` that lists the Serbian ones. For the cultures MSBuild does not know, see *First step for a language that
-   MSBuild does not know*.
-7. **Look.** `dotnet run --project tests/BookProof.App.Tests -c Release -- --language <tag> --capture-gui <folder>` renders the
+6. **Look.** `dotnet run --project tests/BookProof.App.Tests -c Release -- --language <tag> --capture-gui <folder>` renders the
    pictures. Look at them for cut or overlapping text.
 
 Serbian Cyrillic is generated. Edit `*.sr-Latn.resx` and run the catalog program without arguments.
