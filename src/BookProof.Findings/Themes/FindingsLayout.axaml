@@ -41,7 +41,7 @@
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Problems.ListMaxHeight}" />
   </Style>
   <Style Selector="Window.studio :is(Control).studio-problems-filter">
-    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Problems.FilterWidth}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Problems.FilterWidth}" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-findings-row">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.FindingsTable.RowSpacing}" />

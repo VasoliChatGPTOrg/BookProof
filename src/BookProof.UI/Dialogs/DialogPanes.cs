@@ -78,19 +78,32 @@ public sealed partial class DialogPanes : Grid
         _stacked = stacked;
         ColumnDefinitions = stacked ? new( "*" ) : StudioLayout.Columns( _columns );
         RowDefinitions.Clear();
+        // Panes without headings have no row for them, or the space between the rows would push them down.
+        var headed = _panes.Any( pane => pane.Heading is not null );
+        var rows = headed ? 2 : 1;
         if ( !stacked )
         {
-            RowDefinitions.AddRange( [ new( GridLength.Auto ), new( GridLength.Star ) ] );
+            if ( headed )
+            {
+                RowDefinitions.Add( new( GridLength.Auto ) );
+            }
+
+            RowDefinitions.Add( new( GridLength.Star ) );
         }
 
         for ( var index = 0; index < _panes.Length; index ++ )
         {
             var ( heading, pane ) = _panes[ index ];
-            var row = stacked ? index * 2 : 0;
+            var row = stacked ? index * rows : 0;
             if ( stacked )
             {
                 var listed = _heights == StackedPanes.Lists || _heights == StackedPanes.ListsThenFields && index < _panes.Length - 1;
-                RowDefinitions.AddRange( [ new( GridLength.Auto ), new( listed ? new( StackedHeight ) : GridLength.Auto ) ] );
+                if ( headed )
+                {
+                    RowDefinitions.Add( new( GridLength.Auto ) );
+                }
+
+                RowDefinitions.Add( new( listed ? new( StackedHeight ) : GridLength.Auto ) );
             }
 
             if ( heading is not null )
@@ -98,7 +111,7 @@ public sealed partial class DialogPanes : Grid
                 Place( heading, row, stacked ? 0 : index );
             }
 
-            Place( pane, row + 1, stacked ? 0 : index );
+            Place( pane, row + rows - 1, stacked ? 0 : index );
         }
 
         return;

@@ -6,6 +6,9 @@
     <Thickness x:Key="Studio.Layout.FindPanel.Inset">8</Thickness>
     <x:Double x:Key="Studio.Layout.FindPanel.Options.MinHeight">27</x:Double>
     <Thickness x:Key="Studio.Layout.FindPanel.Options.Padding">6,3</Thickness>
+    <x:Double x:Key="Studio.Layout.FindPanel.Results.MaxHeight">Infinity</x:Double>
+    <!-- The results fill the pane and scroll by themselves, while a small screen scrolls the pane, whose fields can be higher than it (#573). -->
+    <ScrollBarVisibility x:Key="Studio.Layout.FindPanel.Scrolling">Disabled</ScrollBarVisibility>
     <x:Double x:Key="Studio.Layout.FindPanel.Result.Gap">2</x:Double>
     <Thickness x:Key="Studio.Layout.FindPanel.Result.Margin">6,3</Thickness>
     <x:Double x:Key="Studio.Layout.SourceLineDialog.Width">430</x:Double>
@@ -46,6 +49,8 @@
     </ResourceDictionary>
     <!-- A phone shows these dialogs at full size (#573). -->
     <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
+      <x:Double x:Key="Studio.Layout.FindPanel.Results.MaxHeight">240</x:Double>
+      <ScrollBarVisibility x:Key="Studio.Layout.FindPanel.Scrolling">Auto</ScrollBarVisibility>
       <x:Double x:Key="Studio.Layout.CommandPaletteWindow.MinHeight">240</x:Double>
       <x:Double x:Key="Studio.Layout.CommandPaletteWindow.MinWidth">296</x:Double>
     </ResourceDictionary>
@@ -88,6 +93,12 @@
   </Style>
   <Style Selector="Window.studio :is(Grid).studio-find-panel">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Inset}" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-find-scroll">
+    <Setter Property="VerticalScrollBarVisibility" Value="{DynamicResource Studio.Layout.FindPanel.Scrolling}" />
+  </Style>
+  <Style Selector="Window.studio :is(Grid).studio-find-panel &gt; ListBox">
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.FindPanel.Results.MaxHeight}" />
   </Style>
   <Style Selector="Window.studio TextBox.studio-find-field">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FindPanel.Field.Width}" />

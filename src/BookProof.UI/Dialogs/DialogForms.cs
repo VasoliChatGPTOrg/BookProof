@@ -205,11 +205,7 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
         return new StackPanel
         {
             Classes = { StudioClasses.DialogPairField },
-            Children =
-            {
-                WrappedText( label ),
-                field
-            }
+            Children = { WrappedText( label ), field }
         };
     }
 }

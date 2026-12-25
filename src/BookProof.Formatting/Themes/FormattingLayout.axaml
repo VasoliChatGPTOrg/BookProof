@@ -131,6 +131,7 @@
   </Style>
   <Style Selector="Button.studio-design-card TextBlock">
     <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-style-gallery &gt; Button.studio-style-card">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleGallery.Card.Height}" />

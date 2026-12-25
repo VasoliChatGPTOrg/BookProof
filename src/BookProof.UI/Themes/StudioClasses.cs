@@ -137,6 +137,7 @@ public static class StudioClasses
     public const string FindOptions = "studio-find-options";
     public const string FindPanel = "studio-find-panel";
     public const string FindResult = "studio-find-result";
+    public const string FindScroll = "studio-find-scroll";
     public const string FindingsCategory = "studio-findings-category";
     public const string FindingsHeader = "studio-findings-header";
     public const string FindingsRow = "studio-findings-row";

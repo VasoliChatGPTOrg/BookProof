@@ -283,6 +283,9 @@
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
   </Style>
+  <Style Selector="Window.studio DockPanel.studio-status-document">
+    <Setter Property="HorizontalSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
+  </Style>
   <Style Selector="Window.studio TextBlock.studio-source-position">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Status.Margin}" />
   </Style>

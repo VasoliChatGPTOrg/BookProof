@@ -45,7 +45,7 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
             button.Classes.Add( tone );
         }
 
-        button.Content = icon is null ? Text( label ) : Row( Glyph( icon ), Text( label ) );
+        button.Content = icon is null ? Text( label ) : IconLabel( Glyph( icon ), Text( label ) );
         Describe( button, label );
         ToolTip.SetTip( button, Tip( command, label ) );
         Place( id, button );

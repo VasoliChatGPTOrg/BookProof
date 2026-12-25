@@ -58,6 +58,7 @@ public sealed class StyleEditorDialog : DialogView
                 {
                     Text = _context.Uses is { } uses ? uses == 0 ? FormattingText.StyleNotUsedYet : ControlsText.Format( FormattingText.StyleUsedByElements, uses ) : "",
                     IsVisible = _context.Uses is not null,
+                    TextWrapping = TextWrapping.Wrap,
                     Classes = { StudioClasses.Muted }
                 } )
             }
