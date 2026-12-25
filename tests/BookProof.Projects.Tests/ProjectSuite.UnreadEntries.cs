@@ -20,7 +20,10 @@ public sealed partial class ProjectSuite
         var project = new ReviewProject
         {
             After = book,
-            Workspace = { Annotations = [ note ] }
+            Workspace =
+            {
+                Annotations = [ note ]
+            }
         };
         Dictionary<string, JsonNode> newer = new()
         {
