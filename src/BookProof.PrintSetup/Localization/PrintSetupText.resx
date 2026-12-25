@@ -27,6 +27,18 @@
   <data name="PaperCatalogNoMatch" xml:space="preserve">
     <value>No paper size matches “{0}”. Its dimensions can be typed below.</value>
   </data>
+  <data name="PaperCatalogAnyPrinter" xml:space="preserve">
+    <value>Every paper size</value>
+  </data>
+  <data name="PaperCatalogOfPrinter" xml:space="preserve">
+    <value>Papers of {0}</value>
+  </data>
+  <data name="PaperCatalogPrinterNoMatch" xml:space="preserve">
+    <value>{0} has no such paper. “Every paper size” lists the others.</value>
+  </data>
+  <data name="PaperCatalogPrinterUnknown" xml:space="preserve">
+    <value>This printer does not name its papers, so every size is listed.</value>
+  </data>
   <data name="PaperCatalogSearch" xml:space="preserve">
     <value>Search A5, JIS, ANSI, envelope, dimensions…</value>
   </data>

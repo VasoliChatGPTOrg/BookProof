@@ -248,7 +248,7 @@ public sealed class PrintingTests
     }
 
     /// <summary>Printers that answer from a table and keep what they are sent.</summary>
-    private sealed class Printers( params Printer[] installed ) : IPrinters
+    internal sealed class Printers( params Printer[] installed ) : IPrinters
     {
         public ImmutableArray<Printer> Installed { get; } = [ .. installed ];
 
@@ -258,11 +258,18 @@ public sealed class PrintingTests
 
         public string? Refusal { get; set; }
 
+        /// <summary>What a question about a printer waits for before it is answered.</summary>
+        public Task Answers { get; set; } = Task.CompletedTask;
+
         public PrinterAccess Access { get; set; } = PrinterAccess.Listed;
 
         public Task<ImmutableArray<Printer>> ListAsync( CancellationToken cancellationToken ) => Task.FromResult( Installed );
 
-        public Task<PrinterCapabilities> CapabilitiesAsync( Printer printer, CancellationToken cancellationToken ) => Task.FromResult( Offered[ printer.Id ] );
+        public async Task<PrinterCapabilities> CapabilitiesAsync( Printer printer, CancellationToken cancellationToken )
+        {
+            await Answers;
+            return Offered[ printer.Id ];
+        }
 
         public Task PrintAsync( PrintJob job, ImmutableArray<byte> pdf, CancellationToken cancellationToken )
         {

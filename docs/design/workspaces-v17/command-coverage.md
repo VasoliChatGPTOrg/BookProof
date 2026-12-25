@@ -558,8 +558,9 @@ common formats. The paper catalog behind that menu lists every format under the 
 Its search also takes the family names of the interface language. It sketches the paper as it lies beside the outline of an
 A4 page and says which standard or trade convention defines it. Dimensions are typed as printed, so a width that is the
 longer edge makes the paper landscape, and the size and its orientation are stated in one undoable step. The menu and the
-catalog are the same whatever printer is installed; the papers that a
-printer holds are offered by the print dialog ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)).
+catalog are the same whatever printer is installed. The catalog lists every size until an installed printer is chosen in
+it. Then it lists and searches only that printer's papers, while the shown size and typed dimensions can still be used.
+The print dialog ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)) offers the papers that a printer holds.
 The input and output device pickers offer
 the devices of their role from the device profile catalog. A device sets the trim only while `profileSize` asks for a
 device-sized document, and never changes the sheet or the image resolution. The margins are chosen in a margin picker

@@ -42,7 +42,8 @@ public sealed partial class PrintChecks
 
     // Issue #415 ("screenshot of compact menu and full catalog"): the size menu with a favorite and the size used last, which
     // is the current one and a person's own, and the paper catalog at that size, at a search and at a search that finds
-    // nothing, rendered in every theme and in a narrow window.
+    // nothing, rendered in every theme and in a narrow window; also narrowed to the papers of a printer ("printer-supported
+    // filtering"), one that answers without a device.
     internal void CapturePrintPaper( GuiCaptureReport report ) => CapturePrintMenu( report,
         ( studio, name, capture ) =>
         {
@@ -63,6 +64,27 @@ public sealed partial class PrintChecks
                 dialog.Close();
                 Pump( studio.WhenIdleAsync() );
             }
+
+            using DialogViewWindow narrowed = new( new PaperCatalogDialog( new(
+                PrintSettingRegistry.Find( "paper" )!,
+                new( PaperCatalog.Find( "A5" )!, false ),
+                PaperUnit.Millimeter,
+                new PaperFavorites( Path.Combine( TempDirectory, PaperFavorites.SettingsFileName ) ),
+                new SamplePrinters(),
+                PaperCatalogStart.Search ) ) );
+            narrowed.Show( studio );
+            Dispatcher.UIThread.RunJobs();
+            if ( name == "narrow" )
+            {
+                ( narrowed.Width, narrowed.Height ) = ( narrowed.MinWidth, narrowed.MinHeight );
+            }
+
+            ViewOf<PaperCatalogDialog>( narrowed ).Printers.SelectedIndex = 1;
+            Dispatcher.UIThread.RunJobs();
+            narrowed.UpdateLayout();
+            Assert.Equal( [ "A4" ], ViewOf<PaperCatalogDialog>( narrowed ).Listed );
+            capture( narrowed, "print-paper-catalog-printer-" + name );
+            narrowed.Close();
         },
         studio =>
         {

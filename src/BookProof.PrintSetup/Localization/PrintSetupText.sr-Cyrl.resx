@@ -28,6 +28,18 @@
   <data name="PaperCatalogNoMatch" xml:space="preserve">
     <value>Ниједан формат папира не одговара упиту „{0}“. Његове димензије могу да се унесу испод.</value>
   </data>
+  <data name="PaperCatalogAnyPrinter" xml:space="preserve">
+    <value>Све величине папира</value>
+  </data>
+  <data name="PaperCatalogOfPrinter" xml:space="preserve">
+    <value>Папири штампача {0}</value>
+  </data>
+  <data name="PaperCatalogPrinterNoMatch" xml:space="preserve">
+    <value>{0} нема такав папир. „Све величине папира“ приказује и остале.</value>
+  </data>
+  <data name="PaperCatalogPrinterUnknown" xml:space="preserve">
+    <value>Овај штампач не наводи своје папире, па су приказане све величине.</value>
+  </data>
   <data name="PaperCatalogSearch" xml:space="preserve">
     <value>Пронађи A5, JIS, ANSI, коверат, димензије…</value>
   </data>

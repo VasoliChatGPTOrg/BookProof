@@ -231,6 +231,97 @@ public sealed class PaperCatalogTests
         Assert.Equal( paper.BottomLeft, reference.BottomLeft );
     }
 
+    // #415: "printer-supported filtering without restricting PDF output"; "filter unsupported hardware only when requested"; built for the
+    // finding of #611 that nothing used the filter. The catalog lists every size until a printer is chosen. Then it lists that printer's papers,
+    // also where the driver rounds them, and searches among them; the shown size, any typed size and a size the printer lacks can still be used.
+    [ AvaloniaFact( DisplayName = "The catalog lists only the papers of a printer when one is chosen, and still takes a size that printer does not have" ) ]
+    public void NarrowsToPrinter()
+    {
+        Printer office = new( "office", "Office laser", IsDefault: true ), labels = new( "labels", "Label printer" ), silent = new( "silent", "Old printer" );
+        PrintingTests.Printers printers = new( office, labels, silent )
+        {
+            Offered =
+            {
+                [ office.Id ] = Offering( ( 209_903, 297_039 ), ( 184_100, 266_700 ) ),
+                [ labels.Id ] = Offering( ( 62_000, 29_000 ) ),
+                [ silent.Id ] = PrinterCapabilities.Unknown
+            }
+        };
+        string[] all = [ .. PaperCatalog.All.Select( format => format.Id ) ];
+        using Catalog catalog = new( "A5", printers: printers );
+        var dialog = catalog.Dialog;
+        Assert.True( dialog.Printers.IsVisible );
+        Assert.Equal( [ "Every paper size", "Papers of Office laser", "Papers of Label printer", "Papers of Old printer" ], dialog.Printers.Items.Select( option => option!.ToString() ) );
+        Assert.Equal( ( 0, null ), ( dialog.Printers.SelectedIndex, dialog.PrinterNote ) );
+        Assert.Equal( all, dialog.Listed );
+
+        TaskCompletionSource answer = new();
+        printers.Answers = answer.Task;
+        Choose( 1 );
+        Assert.Equal( PrintSetupText.PrintJobAsking, dialog.PrinterNote );
+        Assert.Equal( all, dialog.Listed );
+        Choose( 0 );
+        answer.SetResult();
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null( dialog.PrinterNote );
+        Assert.Equal( all, dialog.Listed );
+
+        Choose( 1 );
+        Assert.Equal( [ "A4", "Executive" ], dialog.Listed );
+        Assert.Equal( ( "A5", true, null ), ( dialog.Shown.Name, dialog.Use.IsEnabled, dialog.Refusal ) );
+        Find( "a4" );
+        Assert.Equal( [ "A4" ], dialog.Listed );
+        Find( "foolscap" );
+        Assert.Equal( "Office laser has no such paper. “Every paper size” lists the others.", dialog.Refusal );
+        Find( "" );
+
+        Choose( 2 );
+        Assert.Empty( dialog.Listed );
+        Assert.True( dialog.Use.IsEnabled );
+        Choose( 3 );
+        Assert.Equal( all, dialog.Listed );
+        Assert.Equal( "This printer does not name its papers, so every size is listed.", dialog.PrinterNote );
+
+        Choose( 1 );
+        dialog.CustomWidth.Value = 297;
+        dialog.CustomHeight.Value = 420;
+        Assert.Equal( ( "A3", null ), ( dialog.Shown.Name, dialog.Formats.SelectedItem ) );
+        catalog.Use();
+        Assert.Equal( new( PaperCatalog.Find( "A3" )!, false ), catalog.Chosen );
+        return;
+
+        void Find( string query )
+        {
+            dialog.Search.Text = query;
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        void Choose( int index )
+        {
+            dialog.Printers.SelectedIndex = index;
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        static PrinterCapabilities Offering( params ( long Width, long Height )[] papers ) =>
+            new( [ .. papers.Select( paper => new PrinterPaper( "", PrinterMediaSize.Of( paper.Width, paper.Height ) ) ) ], AnyPaper: true, BothSides: true );
+    }
+
+    // #415: acceptance "independent of installed printer". Nothing asks for a printer where the platform names none or has none.
+    [ AvaloniaTheory( DisplayName = "Without a printer to name, the catalog offers no choice of one and is otherwise the same" ) ]
+    [ InlineData( PrinterAccess.None ) ]
+    [ InlineData( PrinterAccess.PlatformDialog ) ]
+    [ InlineData( PrinterAccess.Listed ) ]
+    public void NeedsNoPrinter( PrinterAccess access )
+    {
+        Printer[] installed = access == PrinterAccess.Listed ? [] : [ new( "office", "Office laser" ) ];
+        using Catalog catalog = new( "A5", printers: new PrintingTests.Printers( installed )
+        {
+            Access = access
+        } );
+        Assert.False( catalog.Dialog.Printers.IsVisible );
+        Assert.Equal( PaperCatalog.All.Select( format => format.Id ), catalog.Dialog.Listed );
+    }
+
     // #415: "recently used and favorite sizes". Marking a favorite in the catalog keeps the size selected and in its place,
     // and stays although the catalog is cancelled.
     [ AvaloniaFact( DisplayName = "A size marked in the catalog is a favorite at once and keeps its place and the selection" ) ]
@@ -267,6 +358,7 @@ public sealed class PaperCatalogTests
         host.ChoosePaper = request =>
         {
             Assert.Equal( ( "sheetPaper", PaperCatalogStart.CustomSize ), ( request.Setting.Key, request.Start ) );
+            Assert.Same( host.Printers, request.Printers );
             Assert.Equal( new( PaperCatalog.Resolve( Stated( panel, "sheetPaper" ) )!, true ), request.Current );
             using PaperCatalogDialog dialog = new( request );
             Assert.Equal( "Sheet size · catalog", dialog.Title );
@@ -310,11 +402,11 @@ public sealed class PaperCatalogTests
     {
         private readonly Window _window;
 
-        public Catalog( string current, PaperUnit unit = PaperUnit.Millimeter, PaperCatalogStart start = PaperCatalogStart.Search )
+        public Catalog( string current, PaperUnit unit = PaperUnit.Millimeter, PaperCatalogStart start = PaperCatalogStart.Search, IPrinters? printers = null )
         {
             // The list builds its rows, and the default and cancel buttons take their keys, in a templated window.
             RibbonMenu.LoadStyles( true );
-            Dialog = new( new( PrintSettingRegistry.Find( "paper" )!, new( PaperCatalog.Resolve( current )!, false ), unit, Favorites, start ) );
+            Dialog = new( new( PrintSettingRegistry.Find( "paper" )!, new( PaperCatalog.Resolve( current )!, false ), unit, Favorites, printers ?? new NoPrinters(), start ) );
             Dialog.CloseRequested += result => ( Closed, Chosen ) = ( true, ( PaperChoice? ) result );
             _window = new()
             {

@@ -28,7 +28,12 @@ public sealed record PrinterPaper( string Id, PrinterMediaSize Size, bool IsDefa
     public string Name { get; init; } = Id;
 
     /// <summary>Whether pages of that size are pages of this paper.</summary>
-    public bool Holds( PrinterMediaSize pages ) => PrinterMedia.SameSize( Size, pages, SizeToleranceMicrometers );
+    public bool Holds( PrinterMediaSize pages ) => Size.DistanceTo( pages ) <= SizeToleranceMicrometers;
+
+    /// <summary>The catalog format this paper is, or null for one the catalog does not have. The nearest one counts, as a few formats differ by less than drivers round.</summary>
+    public PaperFormat? Format => PaperCatalog.All.Where( format => Holds( SizeOf( format ) ) ).MinBy( format => Size.DistanceTo( SizeOf( format ) ) );
+
+    private static PrinterMediaSize SizeOf( PaperFormat format ) => PrinterMediaSize.Of( format.WidthMicrometers, format.HeightMicrometers );
 }
 
 /// <summary>What a printer says it can do.</summary>
@@ -46,6 +51,16 @@ public sealed record PrinterCapabilities( ImmutableArray<PrinterPaper> Papers, b
     /// <summary>The paper of that size, in the driver's name for it or as a stated size; null where the printer has none.</summary>
     public PrinterPaper? PaperOf( PrinterMediaSize size ) =>
         Papers.FirstOrDefault( paper => paper.Holds( size ) ) ?? ( AnyPaper ? new( "", size ) : null );
+
+    /// <summary>
+    /// The formats, in their order, that are papers of this printer (#415). It only narrows what a picker lists when a person asks for it: a PDF can
+    /// still use any catalog or custom size.
+    /// </summary>
+    public ImmutableArray<PaperFormat> Supported( IEnumerable<PaperFormat> formats )
+    {
+        var offered = Papers.Select( paper => paper.Format ).ToHashSet();
+        return [ .. formats.Where( offered.Contains ) ];
+    }
 
     /// <summary>The paper a job starts with: the one of its pages, otherwise the one the printer has loaded.</summary>
     public PrinterPaper? PaperFor( PrinterMediaSize pages ) => PaperOf( pages ) ?? Papers.FirstOrDefault( paper => paper.IsDefault ) ?? Papers.FirstOrDefault();

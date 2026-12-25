@@ -249,7 +249,8 @@ public sealed class PrintSettingsPanel
         PaperCatalog.ShortList( _paperFavorites.Ids, _paperRecents?.Ids ?? [] ).Select( format => ( format, _paperFavorites.Contains( format.Id ) ) );
 
     /// <summary>What the paper catalog is opened with for a paper setting.</summary>
-    internal PaperCatalogRequest PaperRequest( string key, PaperCatalogStart start ) => new( PrintSettingRegistry.Find( key )!, PaperOf( key ), UnitOf( Profile ), _paperFavorites, start );
+    internal PaperCatalogRequest PaperRequest( string key, IPrinters printers, PaperCatalogStart start ) =>
+        new( PrintSettingRegistry.Find( key )!, PaperOf( key ), UnitOf( Profile ), _paperFavorites, printers, start );
 
     /// <summary>Counts a size among those used last, which the paper menus offer.</summary>
     internal void UsePaper( string id ) => _paperRecents?.Use( id );

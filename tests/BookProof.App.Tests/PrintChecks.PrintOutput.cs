@@ -167,6 +167,9 @@ public sealed partial class PrintChecks
     {
         public PrinterAccess Access => PrinterAccess.Listed;
 
+        public Task<ImmutableArray<Printer>> ListAsync( CancellationToken cancellationToken ) =>
+            Task.FromResult<ImmutableArray<Printer>>( [ new( "office", "Office laser", IsDefault: true ), new( "labels", "Label printer" ) ] );
+
         public Task<PrinterCapabilities> CapabilitiesAsync( Printer printer, CancellationToken cancellationToken ) =>
             Task.FromResult( new PrinterCapabilities( [ new( "A4", PrinterMediaSize.Of( 210_000, 297_000 ), IsDefault: true ) ], AnyPaper: false, BothSides: true )
             {

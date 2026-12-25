@@ -11,10 +11,10 @@ namespace Vipl.BookProof.PrintSetup;
 /// <summary>
 /// The paper catalog behind "More paper sizes" (#415: "searchable categorized picker with exact dimensions, standard/region,
 /// preview, orientation, custom format"; the V17 paper catalog). It lists every format under the heading of its standard, its
-/// region or its trade, whatever printer is installed, and takes a person's own dimensions. It closes with the paper to use
-/// and itself changes only which formats are favorites.
+/// region or its trade, whatever printer is installed, narrows the list to one printer's papers when asked to, and takes a
+/// person's own dimensions. It closes with the paper to use and itself changes only which formats are favorites.
 /// </summary>
-public sealed class PaperCatalogDialog : DialogView
+public sealed partial class PaperCatalogDialog : DialogView
 {
     /// <summary>The longest edge that can be typed. It is over the limit of a custom size, so that a longer one is explained and not refused by the field.</summary>
     private const long LongestTypedMicrometers = 10 * PaperCatalog.MaximumEdgeMicrometers;
@@ -38,6 +38,7 @@ public sealed class PaperCatalogDialog : DialogView
     {
         _unit = request.Unit;
         _favorites = request.Favorites;
+        _printers = request.Printers;
         _paper = request.Current;
         Classes.Add( StudioClasses.PaperCatalogDialog );
         CanResize = true;
@@ -51,6 +52,10 @@ public sealed class PaperCatalogDialog : DialogView
                 ItemTemplate = new FuncDataTemplate<Line?>( ( line, _ ) => Row( line ) )
             },
             PrintSetupText.PaperPickerFormats );
+        Printers = Forms.ChoiceField( "PaperCatalogPrinter", PrinterOptions( [] ), null, PrintSetupText.PrintJobPrinter );
+        Printers.IsVisible = false;
+        _printerNote = Forms.Register( "PaperCatalogPrinterNote", WrappedText( "" ) );
+        _printerNote.IsVisible = false;
         _noMatch = Forms.Register( "PaperCatalogNoMatch", WrappedText( "" ) );
         _sketch = new( _paper );
         Favorite = Forms.Register( "PaperCatalogFavorite", PrintSettingsPanel.IconToggle( "bookmark", PrintSetupText.PaperPickerFavorite ) );
@@ -65,10 +70,11 @@ public sealed class PaperCatalogDialog : DialogView
                 PaperUnits.Symbol( _unit ) ) ) );
         _limits.Classes.Add( StudioClasses.FileError );
         Use = Forms.PrimaryButton( PrintSetupText.PaperPickerApplyCustom, () => _paper );
-        Content = Forms.PreviewForm( [ DialogTitle( Title ), Search ], Use, Body() );
+        Content = Forms.PreviewForm( [ DialogTitle( Title ), Search, Printers, _printerNote ], Use, Body() );
         List();
         Search.TextChanged += ( _, _ ) => List();
         Search.KeyDown += ( _, pressed ) => pressed.Handled = pressed.Key == Key.Down && FocusFormats();
+        Printers.SelectionChanged += ( _, _ ) => Events.Start( AskPrinterAsync );
         Formats.ContainerPrepared += ( _, prepared ) => Prepare( prepared.Container, _lines[ prepared.Index ] );
         Formats.SelectionChanged += ( _, _ ) => PickFormat();
         Formats.AddHandler( KeyDownEvent, UseOnEnter, RoutingStrategies.Tunnel );
@@ -87,6 +93,7 @@ public sealed class PaperCatalogDialog : DialogView
         {
             Reveal();
             ( request.Start == PaperCatalogStart.CustomSize ? CustomWidth : ( Control ) Search ).Focus();
+            Events.Start( ListPrintersAsync );
         };
     }
 
@@ -203,13 +210,13 @@ public sealed class PaperCatalogDialog : DialogView
     private Line LineOf( PaperFormat format ) => new( format, PaperText.Listed( format, _unit, _favorites.Contains( format.Id ) ) );
 
     /// <summary>
-    /// Lists what the search finds. The paper that is shown stays while the search still finds it; otherwise the format whose
-    /// name was typed is shown, or the first one found.
+    /// Lists what the search finds among the papers of the chosen printer, or among all. The paper that is shown stays while
+    /// the search still finds it; otherwise the format whose name was typed is shown, or the first one found.
     /// </summary>
     private void List()
     {
         var query = Search.Text?.Trim() ?? "";
-        var found = PaperCatalog.Search( query, format => PaperText.Searchable( format, _unit ) );
+        var found = OfPrinter( PaperCatalog.Search( query, format => PaperText.Searchable( format, _unit ) ) );
         using ( _showing.Enter() )
         {
             _lines.Clear();
@@ -217,9 +224,11 @@ public sealed class PaperCatalogDialog : DialogView
                 .SelectMany( family => family.Select( LineOf ).Prepend( new( null, PaperText.Family( family.Key ) ) ) ) );
         }
 
-        _noMatch.Text = ControlsText.Format( PrintSetupText.PaperCatalogNoMatch, query );
+        _noMatch.Text = NarrowedTo is { } printer
+            ? ControlsText.Format( PrintSetupText.PaperCatalogPrinterNoMatch, printer.Name )
+            : ControlsText.Format( PrintSetupText.PaperCatalogNoMatch, query );
         _noMatch.IsVisible = found.IsEmpty;
-        if ( found.IsEmpty )
+        if ( found.IsEmpty && query.Length > 0 )
         {
             Use.IsEnabled = false;
             return;

@@ -131,29 +131,40 @@ public sealed partial class PrintModelSuite
     }
 
     // #415: "printer-supported filtering without restricting PDF output"; "audit ... standard printer/IPP media
-    // catalogs"; acceptance "independent of installed printer".
-    [ Fact( DisplayName = "Printer media names and IPP sizes match catalog formats in either orientation, and filtering by printer never restricts a stated paper" ) ]
+    // catalogs"; acceptance "independent of installed printer". Since #611 the catalog dialog uses the filter with what the drivers of #418
+    // state, in tenths of a millimeter or whole points, so a paper is the nearest format within that rounding instead of one within 5 µm.
+    // The reader of IPP sizes had no caller and is gone; the sizes it was checked with are stated here in micrometers.
+    [ Fact( DisplayName = "Printer media names and sizes match catalog formats in either orientation, and filtering by printer never restricts a stated paper" ) ]
     public void MatchesPrinterMedia()
     {
-        List<PrinterMediaSize> media = [ PrinterMedia.Parse( "iso_a4_210x297mm" )!.Value, PrinterMedia.Parse( "na_letter_8.5x11in" )!.Value, PrinterMedia.FromIpp( 25700, 18200 ) ];
-        Assert.True( PrinterMedia.Supported( PaperCatalog.All, media ).Select( format => format.Id ).SequenceEqual( [ "A4", "JIS-B5", "Letter" ] ),
+        List<PrinterMediaSize> media = [ PrinterMedia.Parse( "iso_a4_210x297mm" )!.Value, PrinterMedia.Parse( "na_letter_8.5x11in" )!.Value, PrinterMediaSize.Of( 257_000, 182_000 ) ];
+        Assert.True( Offering( media ).Supported( PaperCatalog.All ).Select( format => format.Id ).SequenceEqual( [ "A4", "JIS-B5", "Letter" ] ),
             "The printer media did not select exactly A4, JIS B5 and Letter in catalog order" );
         Assert.True( PrinterMedia.Parse( "na_executive_7.25x10.5in" ) is { WidthMicrometers: 184_150, HeightMicrometers: 266_700 }
-               && PrinterMedia.FromIpp( 21590, 27940 ) == PrinterMedia.Parse( "na_letter_8.5x11in" )
+               && PrinterMediaSize.Of( 279_400, 215_900 ) == PrinterMedia.Parse( "na_letter_8.5x11in" )
                && PrinterMedia.Parse( "iso_a4" ) is null && PrinterMedia.Parse( "custom_100x150" ) is null,
             "A media name or IPP size was read wrongly, or a name without dimensions was given one" );
 
-        // Hundredths of a millimeter put an inch size at most 5 µm off; distinct catalog sizes never fall within that.
-        Assert.True( PrinterMedia.Supported( PaperCatalog.All, [ PrinterMedia.FromIpp( 15596, 23393 ) ] ).Select( format => format.Id ).SequenceEqual( [ "Trade-6.14x9.21" ] ),
-            "A rounded IPP size did not match its format, or matched the nearby Royal octavo" );
-        var tooClose = PaperCatalog.All.SelectMany( ( format, index ) => PaperCatalog.All.Skip( index + 1 )
-                .Where( other => PrinterMedia.Matches( other, new( format.WidthMicrometers, format.HeightMicrometers ) ) ) )
-            .ToArray();
-        Assert.True( tooClose.Length == 0, "The media tolerance merges two catalog sizes: " + string.Join( ", ", tooClose.Select( format => format.Id ) ) );
+        // A driver's rounding never makes a format another one, also where two lie closer together than drivers round.
+        Assert.True( Offering( [ PrinterMediaSize.Of( 155_960, 233_930 ) ] ).Supported( PaperCatalog.All ).Select( format => format.Id ).SequenceEqual( [ "Trade-6.14x9.21" ] ),
+            "A rounded size did not match its format, or matched the nearby Royal octavo" );
+        Assert.Equal( PaperCatalog.All, PaperCatalog.All.Select( format => new PrinterPaper( "", Rounded( format, 10 ) ).Format ) );
+        PaperFormat[] common = [ .. PaperCatalog.Common ];
+        Assert.Equal( common, common.Select( format => new PrinterPaper( "", Rounded( format, 100 ) ).Format ) );
+        Assert.Equal( "A4", new PrinterPaper( "w595h842", PrinterMediaSize.Of( 209_903, 297_039 ) ).Format?.Id );
+        Assert.Null( new PrinterPaper( "label", PrinterMediaSize.Of( 62_000, 29_000 ) ).Format );
 
         var a3 = PrintProfiles.Set( PrintProfiles.Create( "p1", "Novel" ), "paper", Of( "A3" ) );
-        Assert.True( PrinterMedia.Supported( [ PaperCatalog.Find( "A3" )! ], media ).IsEmpty && PrintPageSizes.Trim( a3 ) is { Format.Id: "A3", WidthMicrometers: 297_000 },
+        Assert.True( Offering( media ).Supported( [ PaperCatalog.Find( "A3" )! ] ).IsEmpty && PrintPageSizes.Trim( a3 ) is { Format.Id: "A3", WidthMicrometers: 297_000 },
             "A paper the printer lacks was refused or changed for the PDF" );
+        return;
+
+        static PrinterCapabilities Offering( IEnumerable<PrinterMediaSize> media ) => new( [ .. media.Select( size => new PrinterPaper( "", size ) ) ], AnyPaper: false, BothSides: false );
+
+        static PrinterMediaSize Rounded( PaperFormat format, long unit ) =>
+            PrinterMediaSize.Of( Round( format.WidthMicrometers, unit ), Round( format.HeightMicrometers, unit ) );
+
+        static long Round( long edge, long unit ) => ( edge + unit / 2 ) / unit * unit;
     }
 
     // #415: "compact Page Layout Size dropdown with only favorites/recent/common (A4/A5/A3/B5/Letter etc)"; "All catalog

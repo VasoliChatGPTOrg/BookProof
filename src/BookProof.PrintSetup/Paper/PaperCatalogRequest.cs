@@ -22,5 +22,6 @@ public sealed record PaperChoice( PaperFormat Format, bool Landscape )
 /// <param name="Current">The paper the setting resolves to now.</param>
 /// <param name="Unit">The unit sizes are shown and typed in.</param>
 /// <param name="Favorites">The person's favorite formats, which the catalog marks and changes.</param>
+/// <param name="Printers">The printers whose papers the list can be narrowed to when a person asks for it.</param>
 /// <param name="Start">What has the focus first.</param>
-public sealed record PaperCatalogRequest( PrintSettingDefinition Setting, PaperChoice Current, PaperUnit Unit, IPaperFavorites Favorites, PaperCatalogStart Start );
+public sealed record PaperCatalogRequest( PrintSettingDefinition Setting, PaperChoice Current, PaperUnit Unit, IPaperFavorites Favorites, IPrinters Printers, PaperCatalogStart Start );

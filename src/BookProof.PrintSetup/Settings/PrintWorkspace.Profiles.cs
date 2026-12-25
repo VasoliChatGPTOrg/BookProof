@@ -24,7 +24,7 @@ public sealed partial class PrintWorkspace
     {
         var session = Session;
         var profile = PrintSettings.Profile;
-        var chosen = await host.ChoosePaperAsync( PrintSettings.PaperRequest( key, start ) );
+        var chosen = await host.ChoosePaperAsync( PrintSettings.PaperRequest( key, host.Printers, start ) );
         if ( !PrintProfileEditIsCurrent( session, profile ) )
             return;
 
