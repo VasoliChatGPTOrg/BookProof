@@ -3,7 +3,8 @@
 The shared text catalogs are `UiText` (src/BookProof.App/Localization) and `ErrorText` (src/BookProof.Core/Localization).
 The Lexicon package owns both the lookup interface (`DictionaryUiText`) and dictionary diagnostics (`StarDictText`)
 ([#653](https://github.com/VasoliChatGPTOrg/BookProof/issues/653)). Both catalogs are omitted from editions built with
-`-p:BookProofIncludeLexicon=false`. Each catalog has a neutral English resource and satellites for the supported locales.
+`-p:BookProofIncludeLexicon=false`. Each catalog has a neutral English resource and satellites for both Serbian scripts; every other language is a file in `languages/`
+(see *Where the text of a language is*).
 References owns `ReferenceUiText`, including offline import and citation dialogs. Zotero owns
 `ZoteroUiText` and its connection messages ([#659](https://github.com/VasoliChatGPTOrg/BookProof/issues/659)).
 The respective packages generate their accessors and ship both Serbian satellite assemblies.
@@ -126,9 +127,9 @@ further locales. The interface language never changes a book's language, metadat
 
 `InterfaceLocales` (src/BookProof.Preferences) registers the 73 languages of #521 in the order of that issue. A row states
 the tag, the name the language gives itself, its English name, its script and the culture of its number and date formats. It
-reads nothing from the operating system. A language is data: its row, and its satellite in every catalog.
+reads nothing from the operating system. A language is data: its row, and its file in `languages/`.
 
-- **Catalog culture.** A satellite is named after the tag, `UiText.de.resx`, except where .NET would lose a part of it. A
+- **Catalog culture.** The file of a language is named after the tag, `languages/de.txt`, except where .NET would lose a part of it. A
   .NET culture drops a private-use subtag, so `la-x-classic` and `la-x-vulgar` would both load `la`. The registry gives
   these catalogs a variant that .NET keeps: `la-CLASSIC`, `la-ECCLES`, `la-NEOLATIN`, `la-VULGAR` and `bo-CLASSIC`.
 - **Offered languages.** The selector lists the languages whose text this edition ships
@@ -223,13 +224,31 @@ stays visible, says why and cannot be chosen, because an interface of empty boxe
 A browser gives a WebAssembly page no system fonts, so there only the bundled fonts draw text and the selector disables the
 other scripts. A batch that brings such a script to the browser has to bundle a font with it.
 
+## Where the text of a language is (#521)
+
+English and both Serbian scripts are resources of the module that owns the catalog. Every other language is one text file,
+`languages/<catalog culture>.txt`, with the line `Catalog.Key<tab>text` for each entry. A satellite in each module would have meant
+about 3,600 further resource assemblies, and a new package of nearly every module for each corrected language.
+
+- **Build.** The two hosts (`BookProof.App`, `BookProof.SingleView`) import `build/Languages.targets`, which puts the files into one ZIP
+  resource. It leaves out the lines of catalogs whose module the edition does not reference. No module package depends on the
+  files, so a new or corrected language rebuilds the hosts alone. A language adds about 130 kB to an application.
+- **Reading.** `InterfaceLanguageFiles` (src/BookProof.Preferences) reads a language when its first text is needed and offers the texts
+  as application data. The `ResourceManager` of a catalog, `PackedTexts`, which `BookProof.Module.Generators` emits into each
+  catalog class, asks there first and then its own resources. The entry falls back to the parent culture and at last to English.
+  A catalog declares `ResourceManager Resources { get; } = new PackedTexts( … )`; one made with `new( … )` would stay English.
+- **Culture.** Text does not depend on whether the system knows the culture. Where a system rejects the name, as Windows rejects
+  `la-CLASSIC`, the interface runs in `la` and `InterfaceLanguageFiles.Show` states which file that means.
+
 ## Adding an interface language (#521)
 
 The [translation guide](translation-guide.md) has the rules for the text itself, and the [glossary](interface-glossary.md) its terms.
 
     dotnet run --project tools/BookProof.Catalogs -c Release -- status                what every language has and lacks
     dotnet run --project tools/BookProof.Catalogs -c Release -- export <tag> <file>   the missing entries as a numbered list
-    dotnet run --project tools/BookProof.Catalogs -c Release -- import <tag> <file>   write a translated list into the catalogs
+    dotnet run --project tools/BookProof.Catalogs -c Release -- import <tag> <file>   write a translated list into languages/
+    dotnet run --project tools/BookProof.Catalogs -c Release -- import <tag> <file> <list>   the same for the answer to an earlier list
+    dotnet run --project tools/BookProof.Catalogs -c Release -- changes <list>        the entries that are new, gone or changed since a list
     dotnet run --project tools/BookProof.Catalogs -c Release -- missing <tag>         the keys a language still lacks
     dotnet run --project tools/BookProof.Catalogs -c Release -- problems <tag>        what is wrong with its text
 
@@ -237,54 +256,22 @@ On success, `import` prints just the number of entries written as an invariant d
 
 The list holds a number, the key and the English text in each line. The answer keeps the first line, which identifies the
 list, and then needs only the number, a tab and the translation. An answer with a problem is refused as a whole. A list can be
-translated in parts: the next export holds what is still missing.
+translated in parts: the next export holds what is still missing. An answer to an earlier list, by number or by `Catalog.Key`, is
+imported together with that list; a translation whose English text has changed since is left out and asked for again.
 
 CatalogTests and InterfaceCatalogTests hold every culture to the same rules, without a list of their own:
 
-- **All or nothing.** A culture is shipped by every catalog or by none, because `ResourceManager` reads a satellite whenever the
-  interface culture matches it and a window would otherwise mix two languages.
-- **One key schema.** Each satellite has exactly the neutral keys, and has text wherever English has text.
+- **All or nothing.** A culture is shipped by every catalog or by none, because a window would otherwise mix two languages.
+- **One key schema.** Each language has exactly the neutral keys, and has text wherever English has text.
 - **Same arguments.** Every entry parses as a .NET composite format and takes the same arguments as English
   ([#626](https://github.com/VasoliChatGPTOrg/BookProof/issues/626)). Literal braces, such as the page map's `{{page}}`, are
   doubled.
-- **Translated, not copied.** At most 12% of a translated culture's entries may equal English. A generated culture (Serbian
+- **Translated, not copied.** At most 12% of a translated culture's entries may equal English, and at most 40% of one catalog's.
+  Nigerian Pidgin, a creole that keeps the English technical terms, may have 25%. A generated culture (Serbian
   Cyrillic) is checked through its source.
 - **Registered.** Every culture on disk is the catalog culture of a registered language. Neither Serbian culture may be removed.
 
-### First step for a language that MSBuild does not know
-
-MSBuild makes a satellite only of a culture it knows, and embeds any other text in the main assembly without a warning. It
-does not know 23 of the registered catalog cultures: `arz`, `pnb-Arab`, `wuu`, `grc`, `la-CLASSIC`, `la-ECCLES`,
-`la-NEOLATIN`, `la-VULGAR`, `pi`, `lzh`, `bo-CLASSIC`, `hbo`, `syc`, `arc`, `cu`, `cop`, `akk`, `sux`, `ae`, `pmh`, `io`,
-`jbo` and `tlh`. No shipped language needs this, so the build is unchanged. Before the first of them ships, every project with
-catalogs has to import this target, after which the name of a catalog states its culture:
-
-```xml
-<Project>
-  <Target Name="AssignCatalogCultures" BeforeTargets="AssignTargetPaths;SplitResourcesByCulture">
-    <PropertyGroup>
-      <RespectAlreadyAssignedItemCulture>true</RespectAlreadyAssignedItemCulture>
-    </PropertyGroup>
-    <ItemGroup>
-      <_CatalogSatellite Include="@(EmbeddedResource)" Condition="'%(Extension)' == '.resx'" CatalogCulture="$([System.IO.Path]::GetExtension('%(Filename)').TrimStart('.'))" />
-      <_CatalogSatellite Remove="@(_CatalogSatellite)" Condition="'%(CatalogCulture)' == ''" />
-      <_CatalogSatellite Update="@(_CatalogSatellite)">
-        <Culture>%(CatalogCulture)</Culture>
-        <WithCulture>true</WithCulture>
-        <ManifestResourceName>$(RootNamespace).$([System.String]::Copy('%(RelativeDir)').Replace('/', '.').Replace('\', '.'))%(Filename)</ManifestResourceName>
-      </_CatalogSatellite>
-      <EmbeddedResource Remove="@(_CatalogSatellite)" />
-      <EmbeddedResource Include="@(_CatalogSatellite)" />
-    </ItemGroup>
-  </Target>
-</Project>
-```
-
-Measured on 2026-12-23 with SDK 11.0.100 and two temporary catalogs in `BookProof.Modules` (`la-CLASSIC`, `arz`): without the
-target only the two Serbian satellites are built; with it, passed as `CustomAfterMicrosoftCommonTargets`, all four are, under
-the resource names that `ResourceManager` asks for. A package also lists its satellites under `assets` in `build/modules.json`.
-
-The macOS launcher shows its messages in every language with a `UiText` catalog whose name a POSIX locale can state. A locale
+The macOS launcher shows its messages in every language whose name a POSIX locale can state. A locale
 such as `sr_RS` names no script and keeps the Latin messages; `sr_RS@cyrillic` selects the Cyrillic ones.
 
 `dotnet run --project tests/BookProof.App.Tests -c Release -- --language <tag> --capture-gui <folder>` renders the pictures in a

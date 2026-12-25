@@ -24,7 +24,8 @@ public static class CatalogExchange
         var list = new StringBuilder( Identity( entries ) ).Append( '\n' );
         foreach ( var ( index, entry ) in entries.Index() )
         {
-            list.Append( CultureInfo.InvariantCulture, $"{index + 1}{Separator}{entry.Catalog.Name}.{entry.Key}{Separator}{InterfaceLanguageText.Escaped( entry.English )}\n" );
+            list.Append( CultureInfo.InvariantCulture,
+                $"{index + 1}{Separator}{entry.Catalog.Name}.{entry.Key}{Separator}{InterfaceLanguageText.Escaped( entry.English )}\n" );
         }
         return list.ToString();
     }
@@ -40,7 +41,7 @@ public static class CatalogExchange
         {
             throw new InvalidDataException( "The answer belongs to another list. Export the missing entries again." );
         }
-        return Import( locale, Lines( answer )[ 1.. ], entries.Index().ToDictionary( item => Number( item.Index + 1 ), Entry? ( item ) => item.Item ) );
+        return Import( locale, Lines( answer )[ 1 .. ], entries.Index().ToDictionary( item => Number( item.Index + 1 ), Entry? ( item ) => item.Item ) );
     }
 
     /// <summary>
@@ -61,7 +62,7 @@ public static class CatalogExchange
         {
             throw new InvalidDataException( "The answer belongs to another list." );
         }
-        return Import( locale, identified ? lines[ 1.. ] : lines, places );
+        return Import( locale, identified ? lines[ 1 .. ] : lines, places );
     }
 
     /// <summary>What an earlier list no longer says: entries that are new, gone or have another English text.</summary>
@@ -93,7 +94,7 @@ public static class CatalogExchange
                 continue;
             var text = InterfaceLanguageText.Unescaped( parts[ 1 ] );
             text = locale.RightToLeft ? CatalogRules.Isolated( text ) : text;
-            if ( string.IsNullOrWhiteSpace( text ) || !translated.TryAdd( entry, text ) )
+            if ( string.IsNullOrWhiteSpace( text ) != string.IsNullOrWhiteSpace( entry.English ) || !translated.TryAdd( entry, text ) )
             {
                 problems.Add( $"{parts[ 0 ]} is empty or repeated" );
             }
@@ -126,7 +127,10 @@ public static class CatalogExchange
         catalogs.SelectMany( catalog => catalog.English().Select( entry => new Entry( catalog, entry.Key, entry.Value ) ) ).ToDictionary( entry => $"{entry.Catalog.Name}.{entry.Key}", StringComparer.Ordinal );
 
     private static IEnumerable<( string Number, string Name, string English )> Listed( string list ) =>
-        Lines( list ).Skip( 1 ).Select( line => line.Split( Separator, 3 ) ).Select( parts => ( parts[ 0 ], parts[ 1 ], parts[ 2 ] ) );
+        Lines( list )
+            .Skip( 1 )
+            .Select( line => line.Split( Separator, 3 ) )
+            .Select( parts => ( parts[ 0 ], parts[ 1 ], parts[ 2 ] ) );
 
     private static bool Same( Entry entry, string escaped ) => InterfaceLanguageText.Escaped( entry.English ) == escaped;
 

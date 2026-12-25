@@ -51,7 +51,8 @@ public static class InterfaceLanguageFiles
         return null;
     }
 
-    private static Dictionary<string, string> Texts( string culture ) => Loaded.GetOrAdd( culture, static name => new( () =>
+    private static Dictionary<string, string> Texts( string culture ) => Loaded.GetOrAdd( culture,
+        static name => new( () =>
     {
         using ZipArchive languages = new( _archive!() );
         using StreamReader reader = new( languages.Entries.Single( entry => entry.Name.Equals( name + InterfaceLanguageText.Extension, StringComparison.OrdinalIgnoreCase ) ).Open() );

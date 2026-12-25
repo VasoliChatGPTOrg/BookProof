@@ -37,14 +37,15 @@ public sealed class InterfaceCatalogTests : IDisposable
         var source = typeof( InterfaceCatalogTests ).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single( item => item.Key == "SourceDirectory" ).Value!;
         var catalogs = InterfaceCatalog.All( source );
         var cultures = Directory.EnumerateFiles( source, "UiText.*.resx", SearchOption.AllDirectories )
-            .Select( file => Path.GetFileNameWithoutExtension( file )[ "UiText.".Length .. ] ).Distinct()
+            .Select( file => Path.GetFileNameWithoutExtension( file )[ "UiText.".Length .. ] )
+            .Distinct()
             .Concat( Directory.EnumerateFiles( Path.Combine( source, "../languages" ), "*.txt" ).Select( file => Path.GetFileNameWithoutExtension( file ) ) );
         foreach ( var culture in cultures )
         {
             var locale = Assert.Single( InterfaceLocales.All, locale => locale.Catalog == culture );
             Assert.Empty( catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, locale ) ) );
             Assert.Empty( catalogs[ 0 ].Languages.Catalogs( locale ).Except( catalogs.Select( catalog => catalog.Name ) ) );
-            Assert.DoesNotContain( catalogs.SelectMany( catalog => CatalogRules.Problems( catalog, locale ) ), problem => locale.Tag != "sr-Cyrl" || !problem.Contains( "repeats English", StringComparison.Ordinal ) );
+            Assert.DoesNotContain( CatalogRules.Problems( catalogs, locale ), problem => locale.Tag != "sr-Cyrl" || !problem.Contains( "repeats English", StringComparison.Ordinal ) );
         }
     }
 
@@ -103,6 +104,16 @@ public sealed class InterfaceCatalogTests : IDisposable
         Assert.Equal( one, InterfaceCatalog.All( _sources.FullName )[ 0 ].Entries( Hebrew ).ToDictionary() );
     }
 
+    // #521: an entry that is only a space in English, such as a separator, is translated by a space.
+    [ Fact ]
+    public void SeparatorKeepsItsSpace()
+    {
+        Write( "Two.resx", ( "Separator", " " ) );
+        var catalogs = InterfaceCatalog.All( _sources.FullName );
+        Assert.Equal( 1, CatalogExchange.Import( catalogs, Polish, CatalogExchange.Export( catalogs, Polish ).Split( '\n' )[ 0 ] + "\n4\t " ) );
+        Assert.Equal( " ", Assert.Single( InterfaceCatalog.All( _sources.FullName )[ 1 ].Entries( Polish ) ).Value );
+    }
+
     // #521: English texts go on changing while a language is translated. The answer to an earlier list, by number or by name, writes
     // what is still true, and leaves a changed entry to the next list; a list says what has changed since.
     [ Theory ]
@@ -145,5 +156,22 @@ public sealed class InterfaceCatalogTests : IDisposable
         WritePolish( [ .. entries.Select( entry => ( "Two." + entry.Item1, entry.Item2 ) ), ( "Two.Key1", "Tekst" ), ( "Two.Other", "Inny" ) ] );
         Assert.Equal( [ "Two.Key1 is repeated", "Two.Other is no key of the English catalog", "Two repeats English in 30 of 32 entries" ],
             CatalogRules.Problems( InterfaceCatalog.All( _sources.FullName )[ 1 ], Polish ) );
+    }
+
+    // #521, docs/design/localization.md: "At most 12% of a translated culture's entries may equal English", counted over the whole
+    // language, because a small catalog of units and file types rightly has more. Nigerian Pidgin keeps English terms: 25%.
+    [ Theory ]
+    [ InlineData( "pl", 12, false ) ]
+    [ InlineData( "pl", 13, true ) ]
+    [ InlineData( "pcm", 25, false ) ]
+    [ InlineData( "pcm", 26, true ) ]
+    public void CopiedEnglishIsLimitedForAWholeLanguage( string tag, int copied, bool refused )
+    {
+        var numbers = Enumerable.Range( 1, 100 ).ToArray();
+        Write( "One.resx" );
+        Write( "Two.resx", [ .. numbers.Select( number => ( "Key" + number, "Text " + number ) ) ] );
+        File.WriteAllText( Path.Combine( _root.FullName, "languages", tag + ".txt" ),
+            string.Concat( numbers.Select( number => $"Two.Key{number}\t{( number <= copied ? "Text" : "Tekst" )} {number}\n" ) ) );
+        Assert.Equal( refused, CatalogRules.Problems( InterfaceCatalog.All( _sources.FullName ), InterfaceLocales.Find( tag )! ).Any() );
     }
 }

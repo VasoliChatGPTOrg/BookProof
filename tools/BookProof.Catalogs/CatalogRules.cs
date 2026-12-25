@@ -9,8 +9,20 @@ namespace Vipl.BookProof.Catalogs;
 /// <summary>What a language still lacks and what is wrong with the text it has (#521, docs/design/localization.md).</summary>
 public static partial class CatalogRules
 {
-    /// <summary>The largest part of a translated catalog that may equal English: names, abbreviations and international words.</summary>
+    /// <summary>The largest part of a language that may equal English: names, abbreviations and international words.</summary>
     private const double CopiedLimit = 0.12;
+
+    /// <summary>The same for one catalog. A catalog of short technical words, such as units and file types, has more of them than the whole.</summary>
+    private const double CopiedCatalogLimit = 0.4;
+
+    /// <summary>
+    /// Languages with a limit of their own. Nigerian Pidgin is an English-based creole that keeps the English technical terms, so many
+    /// of its correct translations equal the English text.
+    /// </summary>
+    private static readonly Dictionary<string, double> CopiedLimits = new()
+    {
+        [ "pcm" ] = 0.25
+    };
 
     /// <summary>Below this many entries one international word exceeds the limit, so a small catalog is judged with the others.</summary>
     private const int SmallCatalog = 25;
@@ -47,11 +59,31 @@ public static partial class CatalogRules
                 yield return $"{catalog.Name}.{key} {problem}";
             }
         }
-        var copied = entries.Count( entry => english.GetValueOrDefault( entry.Key ) == entry.Value );
-        if ( locale != InterfaceLocales.English && entries.Length >= SmallCatalog && copied > entries.Length * CopiedLimit )
+        var copied = Copied( catalog, locale );
+        if ( locale != InterfaceLocales.English && entries.Length >= SmallCatalog && copied > entries.Length * CopiedCatalogLimit )
         {
             yield return $"{catalog.Name} repeats English in {copied} of {entries.Length} entries";
         }
+    }
+
+    /// <summary>The problems of a whole language: those of each catalog, and too much copied English in all of them together.</summary>
+    public static IEnumerable<string> Problems( ImmutableArray<InterfaceCatalog> catalogs, InterfaceLocale locale )
+    {
+        foreach ( var problem in catalogs.SelectMany( catalog => Problems( catalog, locale ) ) )
+        {
+            yield return problem;
+        }
+        var ( copied, all ) = ( catalogs.Sum( catalog => Copied( catalog, locale ) ), catalogs.Sum( catalog => catalog.Entries( locale ).Length ) );
+        if ( locale != InterfaceLocales.English && all >= SmallCatalog && copied > all * CopiedLimits.GetValueOrDefault( locale.Tag, CopiedLimit ) )
+        {
+            yield return $"{locale.Tag} repeats English in {copied} of {all} entries";
+        }
+    }
+
+    private static int Copied( InterfaceCatalog catalog, InterfaceLocale locale )
+    {
+        var english = catalog.English().ToDictionary( StringComparer.Ordinal );
+        return catalog.Entries( locale ).Count( entry => english.GetValueOrDefault( entry.Key ) == entry.Value );
     }
 
     /// <summary>What is wrong with one translation, or null.</summary>

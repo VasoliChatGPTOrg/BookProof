@@ -102,8 +102,10 @@ internal sealed class MacBundle( string root, string staging )
     {
         var file = Path.Combine( root, LanguageFolder, suffix.TrimStart( '.' ) + LanguageExtension );
         return File.Exists( file )
-            ? File.ReadLines( file ).Where( line => line.StartsWith( "UiText.MacLaunch", StringComparison.Ordinal ) )
-                .Select( line => line.Split( '\t', 2 ) ).ToDictionary( entry => entry[ 0 ][ "UiText.".Length .. ], entry => entry[ 1 ] )
+            ? File.ReadLines( file )
+                .Where( line => line.StartsWith( "UiText.MacLaunch", StringComparison.Ordinal ) )
+                .Select( line => line.Split( '\t', 2 ) )
+                .ToDictionary( entry => entry[ 0 ][ "UiText.".Length .. ], entry => entry[ 1 ] )
             : XDocument.Load( Path.Combine( root, "src/BookProof.App/Localization", $"UiText{suffix}.resx" ) )
             .Descendants( "data" ).Where( item => item.Attribute( "name" )!.Value.StartsWith( "MacLaunch", StringComparison.Ordinal ) )
                 .ToDictionary( item => item.Attribute( "name" )!.Value, item => item.Element( "value" )!.Value );

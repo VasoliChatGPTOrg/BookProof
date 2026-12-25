@@ -41,7 +41,10 @@ public sealed class InterfaceLanguageFilesTests
     // #675, Windows demo 2669: a name the system rejects falls back to the language, so the choice is still usable.
     [ Fact ]
     public void RejectedCultureNameFallsBackToItsLanguage() =>
-        Assert.Equal( "la", ( InterfaceLocales.English with { Catalog = "la-!" } ).InterfaceCulture.Name );
+        Assert.Equal( "la", ( InterfaceLocales.English with
+        {
+            Catalog = "la-!"
+        } ).InterfaceCulture.Name );
 
     private static void Add( ZipArchive archive, string name, string text )
     {

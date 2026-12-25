@@ -40,7 +40,8 @@ public sealed class LanguageDirectory( string path )
         if ( System.IO.File.Exists( File( locale ) ) )
         {
             using StreamReader reader = new( File( locale ) );
-            foreach ( var catalog in InterfaceLanguageText.Read( reader ).GroupBy( entry => entry.Key[ .. entry.Key.IndexOf( '.' ) ], entry => KeyValuePair.Create( entry.Key[ ( entry.Key.IndexOf( '.' ) + 1 ) .. ], entry.Value ) ) )
+            foreach ( var catalog in InterfaceLanguageText.Read( reader ).GroupBy( entry => entry.Key[ .. entry.Key.IndexOf( '.' ) ],
+                entry => KeyValuePair.Create( entry.Key[ ( entry.Key.IndexOf( '.' ) + 1 ) .. ], entry.Value ) ) )
             {
                 language[ catalog.Key ] = [ .. catalog ];
             }

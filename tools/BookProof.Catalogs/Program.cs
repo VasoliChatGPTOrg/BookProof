@@ -31,7 +31,7 @@ try
         [] or [ "--check" ] => Generate( args.Length > 0 ),
         [ "status" ] => Status(),
         [ "missing", var tag ] => Report( InterfaceCatalog.All( source ).SelectMany( catalog => CatalogRules.Missing( catalog, Locale( tag ) ).Select( entry => $"{catalog.Name}.{entry.Key}" ) ) ),
-        [ "problems", var tag ] => Report( InterfaceCatalog.All( source ).SelectMany( catalog => CatalogRules.Problems( catalog, Locale( tag ) ) ) ),
+        [ "problems", var tag ] => Report( CatalogRules.Problems( InterfaceCatalog.All( source ), Locale( tag ) ) ),
         [ "export", var tag, var file ] => Export( Locale( tag ), file ),
         [ "import", var tag, var file ] => Import( Locale( tag ), file, null ),
         [ "import", var tag, var file, var list ] => Import( Locale( tag ), file, list ),

@@ -37,7 +37,9 @@ public sealed record InterfaceCatalog( string Name, string Stem, LanguageDirecto
 
     /// <summary>Writes the text of a language in the order of the English entries; one without a translation is left out.</summary>
     public void Write( InterfaceLocale locale, IReadOnlyDictionary<string, string> translations ) =>
-        Languages.Write( locale, Name, [ .. English().Where( entry => translations.ContainsKey( entry.Key ) ).Select( entry => KeyValuePair.Create( entry.Key, translations[ entry.Key ] ) ) ] );
+        Languages.Write( locale,
+            Name,
+            [ .. English().Where( entry => translations.ContainsKey( entry.Key ) ).Select( entry => KeyValuePair.Create( entry.Key, translations[ entry.Key ] ) ) ] );
 
     private static ImmutableArray<KeyValuePair<string, string>> Read( string path ) =>
     [
