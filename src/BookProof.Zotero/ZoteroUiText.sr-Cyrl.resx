@@ -241,6 +241,30 @@
   <data name="ZoteroFieldContainer" xml:space="preserve">
     <value>публикација</value>
   </data>
+  <data name="ZoteroFieldPublisher" xml:space="preserve">
+    <value>издавач</value>
+  </data>
+  <data name="ZoteroFieldPublisherPlace" xml:space="preserve">
+    <value>место издања</value>
+  </data>
+  <data name="ZoteroFieldVolume" xml:space="preserve">
+    <value>том</value>
+  </data>
+  <data name="ZoteroFieldIssue" xml:space="preserve">
+    <value>број</value>
+  </data>
+  <data name="ZoteroFieldPages" xml:space="preserve">
+    <value>стране</value>
+  </data>
+  <data name="ZoteroFieldSeries" xml:space="preserve">
+    <value>едиција</value>
+  </data>
+  <data name="ZoteroFieldSeriesNumber" xml:space="preserve">
+    <value>број у едицији</value>
+  </data>
+  <data name="ZoteroFieldAccessDate" xml:space="preserve">
+    <value>датум приступа</value>
+  </data>
   <data name="ZoteroFieldCreators" xml:space="preserve">
     <value>аутори</value>
   </data>

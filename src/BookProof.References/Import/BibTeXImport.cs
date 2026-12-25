@@ -107,6 +107,15 @@ internal static class BibTeXImport
                     Issn = Field( "issn" ),
                     Language = Field( "language" ) ?? Field( "langid" ),
                     Container = Field( "journal" ) ?? Field( "journaltitle" ) ?? Field( "booktitle" ),
+                    Publisher = Field( "publisher" ) ?? Field( "school" ) ?? Field( "institution" ) ?? Field( "organization" ),
+                    PublisherPlace = Field( "address" ) ?? Field( "location" ),
+                    Volume = Field( "volume" ),
+                    Issue = Field( "issue" ) ?? ( Field( "series" ) is null ? Field( "number" ) : null ),
+                    Pages = Field( "pages" )?.Replace( "--", "-", StringComparison.Ordinal ),
+                    Series = Field( "series" ),
+                    SeriesNumber = Field( "series" ) is null ? null : Field( "number" ),
+                    Url = Field( "url" ),
+                    AccessDate = Field( "urldate" ),
                     Creators = [ .. Names( fields, "author" ), .. Names( fields, "editor" ), .. Names( fields, "translator" ) ]
                 } );
             string? Field( string field ) => fields.GetValueOrDefault( field ) is { } value ? Plain( value ) : null;

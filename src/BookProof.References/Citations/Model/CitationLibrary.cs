@@ -61,9 +61,28 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
         } : null;
     }
 
-    public const int CurrentVersion = 1;
+    /// <summary>
+    /// Version 2 adds the publisher, place, volume, issue, pages, series and address of a record (#428). From version 2 on a record also keeps
+    /// details it does not know, so a further detail does not raise the version; a later version is a library that this one cannot keep whole.
+    /// </summary>
+    public const int CurrentVersion = 2;
 
-    [ JsonRequired ] public int SchemaVersion { get; init; } = CurrentVersion;
+    /// <summary>The version of a library whose records state none of those.</summary>
+    public const int FirstVersion = 1;
+
+    private readonly int? _unsupportedVersion;
+
+    /// <summary>
+    /// The oldest version that holds everything in this library, so a project that needs nothing of version 2 still opens in a build that knows
+    /// version 1 alone, and one that does is refused there instead of losing it at the next save. A version read from a file and not known here
+    /// is kept for <see cref="Validate"/> to refuse.
+    /// </summary>
+    [ JsonRequired ]
+    public int SchemaVersion
+    {
+        get => _unsupportedVersion ?? ( !Items.IsDefault && Items.Any( item => item?.Metadata?.StatesPublication == true ) ? CurrentVersion : FirstVersion );
+        init => _unsupportedVersion = value is >= FirstVersion and <= CurrentVersion ? null : value;
+    }
 
     /// <summary>The CSL ID of the project's citation style; null until a style is chosen.</summary>
     public string? Style { get; init; }
@@ -98,7 +117,11 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
 
     public void Validate()
     {
-        if ( SchemaVersion != CurrentVersion || Items.IsDefault || Occurrences.IsDefault || !HasValidStyleSettings || Bibliography is { IsValid: false } )
+        if ( SchemaVersion > CurrentVersion )
+        {
+            throw new InvalidDataException( ErrorText.Format( ReferencesErrors.UnsupportedCitationLibraryVersion, SchemaVersion, CurrentVersion ) );
+        }
+        if ( SchemaVersion < FirstVersion || Items.IsDefault || Occurrences.IsDefault || !HasValidStyleSettings || Bibliography is { IsValid: false } )
         {
             throw new InvalidDataException( ReferencesErrors.InvalidCitationLibrary );
         }
@@ -155,6 +178,10 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
     }
 }
 
-[ JsonSourceGenerationOptions( WriteIndented = true, PropertyNameCaseInsensitive = true ) ]
+/// <summary>
+/// A member that this version does not know refuses the library, because the next save would delete it; only the details of a record are kept
+/// unread (<see cref="BibliographicMetadata.Unknown"/>).
+/// </summary>
+[ JsonSourceGenerationOptions( WriteIndented = true, PropertyNameCaseInsensitive = true, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow ) ]
 [ JsonSerializable( typeof( CitationLibrary ) ) ]
 internal sealed partial class CitationProjectJson : JsonSerializerContext;

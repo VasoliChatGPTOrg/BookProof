@@ -47,17 +47,31 @@ public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, i
 
     public static string FileIdentity( string path ) => Fingerprint( Path.GetFullPath( path ) );
 
-    public ReferenceImportPreview Preview( CitationLibrary target, CancellationToken ct = default )
+    public ReferenceImportPreview Preview( CitationLibrary target, CancellationToken ct = default ) => Preview( target, false, ct );
+
+    /// <summary>
+    /// Compares the records with the target. With <paramref name="complete"/> a record that the target has without any publication detail, and
+    /// otherwise equal, receives the details of the file: it was imported before records kept them (#428). Any other difference is a conflict.
+    /// </summary>
+    public ReferenceImportPreview Preview( CitationLibrary target, bool complete, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
         var existing = target.Items.ToDictionary( record => record.Key );
         var duplicates = 0;
         var conflicts = 0;
         var added = ImmutableArray.CreateBuilder<BibliographicItem>();
+        var completed = ImmutableArray.CreateBuilder<BibliographicItem>();
         foreach ( var group in Items.GroupBy( record => record.Key ) )
         {
             ct.ThrowIfCancellationRequested();
             var first = group.First();
+            if ( complete && existing.TryGetValue( group.Key, out var older ) && Completes( older, first ) && group.All( item => item == first ) )
+            {
+                completed.Add( first );
+                duplicates += group.Count() - 1;
+                continue;
+            }
+
             var combined = existing.TryGetValue( group.Key, out var previous ) ? group.Prepend( previous ) : group;
             if ( combined.Any( item => item != first ) )
             {
@@ -71,8 +85,17 @@ public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, i
             }
             duplicates += group.Count() - ( previous is null ? 1 : 0 );
         }
-        return new( added.ToImmutable(), duplicates, conflicts, Invalid );
+        return new( added.ToImmutable(), duplicates, conflicts, Invalid )
+        {
+            Completed = completed.ToImmutable()
+        };
     }
+
+    private static bool Completes( BibliographicItem older, BibliographicItem read ) => !older.Metadata.StatesPublication && read.Metadata.StatesPublication &&
+        older == read with
+        {
+            Metadata = read.Metadata.WithoutPublication()
+        };
 
     internal static string Fingerprint( string value ) => Convert.ToHexString( SHA256.HashData( Encoding.UTF8.GetBytes( value ) ) );
 
@@ -88,16 +111,28 @@ public sealed record ReferenceImportPreview( ImmutableArray<BibliographicItem> A
 {
     private const int ShownTitles = 8;
 
-    public bool CanImport => !Added.IsEmpty;
+    /// <summary>The records that replace older copies of themselves without publication details.</summary>
+    public ImmutableArray<BibliographicItem> Completed { get; init; } = [];
 
-    public string Summary => ReferenceUiText.Format( ReferenceUiText.ReferenceImportSummary,
-        Added.Length + Duplicates + Conflicts + Invalid, Added.Length, Duplicates, Conflicts, Invalid );
+    /// <summary>The records that an import writes.</summary>
+    public int Written => Added.Length + Completed.Length;
 
-    public string Titles => string.Join( Environment.NewLine, Added.Take( ShownTitles ).Select( item => PreviewTitle( item.Metadata.Title ?? item.Key.Item ) ) );
+    public bool CanImport => Written > 0;
+
+    public string Summary
+    {
+        get
+        {
+            var counts = ReferenceUiText.Format( ReferenceUiText.ReferenceImportSummary, Written + Duplicates + Conflicts + Invalid, Added.Length, Duplicates, Conflicts, Invalid );
+            return Completed.IsEmpty ? counts : counts + " " + ReferenceUiText.Format( ReferenceUiText.ReferenceImportCompletes, Completed.Length );
+        }
+    }
+
+    public string Titles => string.Join( Environment.NewLine, Added.Concat( Completed ).Take( ShownTitles ).Select( item => PreviewTitle( item.Metadata.Title ?? item.Key.Item ) ) );
 
     public CitationLibrary Apply( CitationLibrary target ) => target with
     {
-        Items = target.Items.AddRange( Added )
+        Items = [ .. target.Items.Select( item => Completed.FirstOrDefault( record => record.Key == item.Key ) ?? item ), .. Added ]
     };
 
     private static string PreviewTitle( string title )

@@ -87,6 +87,15 @@ internal static class RisImport
                 Issn = serialNumbers[ true ].FirstOrDefault(),
                 Language = First( "LA" ),
                 Container = First( "T2", "JF", "JO", "BT" ),
+                Publisher = First( "PB" ),
+                PublisherPlace = First( "CY", "PP" ),
+                Volume = First( "VL" ),
+                Issue = First( "IS" ),
+                Pages = First( "SP" ) is { } first && First( "EP" ) is { } last && !first.Contains( '-', StringComparison.Ordinal ) ? first + "-" + last : First( "SP" ),
+                Series = First( "T3" ),
+                SeriesNumber = First( "T3" ) is null ? null : First( "M1" ),
+                Url = First( "UR" ),
+                AccessDate = First( "Y2" ),
                 Creators = [ .. fields.Where( field => field.Text.Length > 0 && field.Tag is "AU" or "A1" or "ED" or "A2" )
                 .Select( field => ReferenceImport.Creator( field.Tag is "ED" or "A2" ? "editor" : "author", field.Text ) ) ]
             } );

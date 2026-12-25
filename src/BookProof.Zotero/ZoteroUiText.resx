@@ -240,6 +240,30 @@
   <data name="ZoteroFieldContainer" xml:space="preserve">
     <value>container</value>
   </data>
+  <data name="ZoteroFieldPublisher" xml:space="preserve">
+    <value>publisher</value>
+  </data>
+  <data name="ZoteroFieldPublisherPlace" xml:space="preserve">
+    <value>place of publication</value>
+  </data>
+  <data name="ZoteroFieldVolume" xml:space="preserve">
+    <value>volume</value>
+  </data>
+  <data name="ZoteroFieldIssue" xml:space="preserve">
+    <value>issue</value>
+  </data>
+  <data name="ZoteroFieldPages" xml:space="preserve">
+    <value>pages</value>
+  </data>
+  <data name="ZoteroFieldSeries" xml:space="preserve">
+    <value>series</value>
+  </data>
+  <data name="ZoteroFieldSeriesNumber" xml:space="preserve">
+    <value>number in the series</value>
+  </data>
+  <data name="ZoteroFieldAccessDate" xml:space="preserve">
+    <value>access date</value>
+  </data>
   <data name="ZoteroFieldCreators" xml:space="preserve">
     <value>creators</value>
   </data>
