@@ -17,8 +17,8 @@
 2717	Khaṇḍikantaraṃ apanehi
 2718	Paṭhamā mudditasaṅkhyā
 2719	Visamasamacalanaṃ
-2720	Dhanagghā visamapiṭṭhāni dakkhiṇato, samapiṭṭhāni vāmato nenti.
-2721	niruddhaṃ
+2720	Dhanagghā visamapiṭṭhāni dakkhiṇapassaṃ, samapiṭṭhāni vāmapassaṃ nenti.
+2721	nivāritaṃ
 2722	pavattaṃ
 2723	Disā
 2724	Appatamā anāthapantiyo
@@ -36,7 +36,7 @@
 2736	Paṭhanīyo majjhimasaṅketo
 2737	Lañchitaṃ PDF-paṇṇaṃ
 2738	Pabhavassa chadanarūpaṃ paṭhamaṃ gaṇha
-2739	Pavatte ādesarūpaṃ tasseva potthakassa muddīyati, yassa attano chadanapiṭṭhaṃ natthi; niruddhe taṃ potthakassa chadanapiṭṭhassa ṭhānaṃ gaṇhāti.
+2739	Pavatte ādesarūpaṃ tasseva potthakassa muddīyati, yassa attano chadanapiṭṭhaṃ natthi; nivārite taṃ potthakassa chadanapiṭṭhassa ṭhānaṃ gaṇhāti.
 2740	Pabhavassa akkharaparimāṇāni anurakkha
 2741	Mudditaṃ anukkamaṇikaṃ nipphādehi
 2742	Nīhaṭayantassa parimāṇāni gaṇha
@@ -106,7 +106,7 @@
 2806	Appatamā vidhavāpantiyo
 2807	Potthakassa CSS-pāṭho imāsu muddanavavatthāsu ekampi na vadati.
 2808	Potthakassa CSS-pāṭho vadati: {0}. Yā vavatthā vidhāne na ṭhapitā, sā taṃ gaṇhāti.
-2809	Akkharasaṅkhyāya {1} dīghatarāni rītipattāni na yojīyanti: {0}.
+2809	Akkharasaṅkhyaṃ {1} atikkamantāni rītipattāni na yojīyanti: {0}.
 2810	Mātikā anukkamaṇikā ca
 2811	Chadanaṃ nidānañca
 2812	CSS rītiyo ca
@@ -119,7 +119,7 @@
 2819	PDF-vavatthā
 2820	Anugāminiyo pantiyo
 2821	Pattaṃ bandhanañca
-2822	Racanāsañjānanaṃ
+2822	Saṇṭhānagavesanaṃ
 2823	Pāṭhasamīkaraṇaṃ
 2824	Parivattanavidhī
 2825	{0} parivattehi
@@ -138,7 +138,7 @@
 2838	Jātiṃ ādito ṭhapehi
 2839	{0} ādito ṭhapehi
 2840	Samūhaṃ ādito ṭhapehi
-2841	Vidhāne rakkhitā parivattanavidhī: {0}. Te pāṭha-, CSS-, HTML-vidhīnaṃ āṇāhi sampādīyanti (issues #454–#456).
+2841	Vidhāne rakkhitā parivattanavidhī: {0}. Te pāṭha-, CSS-, HTML-vidhīnaṃ āṇāhi sampādīyanti (#454–#456).
 2842	Muddanavavatthaṃ gavesa
 2843	“{0}” iti muddanavidhāne rakkhitaṃ. Sodhitassa muddanaṃ etāhi vavatthāhi sannivesīyati, ṭhapetvā tā, yāsaṃ khettaṃ vadati “muddanaṃ ajjāpi tā na yojetī”ti.
 2844	Muddanavavatthāya vikāraṃ nivattehi
@@ -152,7 +152,7 @@
 2852	Paṭiyādanaṃ
 2853	Muddananīhaṭaṃ
 2854	Akkharasanniveso
-2855	Pāṭhasamīkaraṇaṃ, anumānāni, racanāsañjānanañca puna dāyāgataṃ gaṇhanti.
+2855	Pāṭhasamīkaraṇaṃ, anumānāni, saṇṭhānagavesanañca puna dāyāgataṃ gaṇhanti.
 2856	Kammanto “{0}” iti rakkhitaṃ muddanavidhānaṃ yojeti.
 2857	Muddanavidhānaṃ rakkhituṃ na sakkā.
 2858	“{0}” iti muddanavidhānaṃ purimassa paṭirūpaṃ.
@@ -220,7 +220,7 @@
 2920	Mudditamātikāya piṭṭhavohārā na thirā jātā: yāni piṭṭhāni kānici vatthūni vadanti, tāni lakkhapiṭṭhehi nānā bhavituṃ sakkonti.
 2921	{0} pageva Unicode-pāṭho; {1} iti pavesasaṅketo tasmiṃ na yojīyati.
 2922	{0} {1} iti saṅketena paṭhituṃ na sakkā; taṃ attano paññattiyā muddīyati.
-2923	Vidhānaṃ muddakkharānaṃ antoṭhapanaṃ vā ekadesagahaṇaṃ vā nirodheti. Tathāpi PDF-paṇṇe yojitamuddakkharānaṃ ekadesā antoṭhapīyanti.
+2923	Vidhānaṃ muddakkharānaṃ antoṭhapanaṃ vā ekadesagahaṇaṃ vā nivāreti. Tathāpi PDF-paṇṇe yojitamuddakkharānaṃ ekadesā antoṭhapīyanti.
 2924	Akkharaparimāṇānaṃ māno point-mānena khuddakatamato paṭṭhāya parimāṇāni vadetu, saṅkhyā: {0}. Pākatiko māno yojīyati.
 2925	{1} iti ettha “{0}” iti adhoṭippanī piṭṭhapādato uccatarā, muddanañca taṃ vibhajituṃ na sakkoti, tasmā sā muddane natthi. Adhoṭippaniyo paricchedassa ante, potthakassa ante, pabhavaṭṭhāne vā ṭhapehi.
 2926	{1} iti ettha “{0}” iti adhoṭippanī PDF-piṭṭhe {2} mudditā. Tassā paṭhamo niddeso PDF-piṭṭhe {3} atthi.
@@ -258,7 +258,7 @@
 2958	Muddanasanniveso {0} iti rūpaṃ dassetuṃ na sakkoti.
 2959	Muddanasanniveso {0} ānetuṃ na sakkoti; yaṃ taṃ niddisati, taṃ tena vinā muddīyati.
 2960	{0} attanā paññattena akkharasaṅketena paṭhituṃ na sakkā; taṃ na muddīyati.
-2961	{1} iti ettha taṃ atthi, yaṃ muddanaṃ yathāpotthakaṃ sannivesetuṃ na sakkoti: <{0}>, {2}×. Mudditapiṭṭhāni potthakena saṃsanda.
+2961	{1} iti ettha taṃ atthi, yaṃ muddanaṃ yathāpotthakaṃ sannivesetuṃ na sakkoti: <{0}>, {2}×. Mudditapiṭṭhāni potthakena saṃsandehi.
 2962	{0} iti ettha gaṇitasuttaṃ attano piṭṭhato vitthatataraṃ, piṭṭhañca taṃ chindati.
 2963	“{0}” iti pāṭho attano caturassena chijjati.
 2964	Muddanasanniveso {0} iti etassa mūlaṅgassa vā body-aṅgassa vā visesanāni {1} na yojeti.

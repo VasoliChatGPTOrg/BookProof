@@ -49,20 +49,20 @@
 2449	Pubbe: {0}
 2450	Nānattayuttāni piṭṭhāni: {0} / {1}
 2451	Imasmiṃ muddane natthi
-2452	kiñci piṭṭhaṃ nānaṃ natthi
+2452	piṭṭhesu nānattaṃ natthi
 2453	dassitapiṭṭhāni nānā honti
 2454	dassitapiṭṭhāni samāni
-2455	{0}, nānaṃ
+2455	{0}, nānattaṃ
 2456	Antoṭhapitaṃ chadanaṃ · {0}
 2457	Chadanādesassa pubbadassanaṃ
 2458	{0} × {1} px, {2}
 2459	Vidhiṃ āropehi
-2460	Anto
-2461	Vikāre saṃsanda
+2460	Bandhananto
+2461	Vikāre saṃsandehi
 2462	Mātikā
 2463	Chadanaṃ
 2464	CSS
-2465	Sandhirekhāpanayanaṃ
+2465	Sandhirekhā apanehi
 2466	Paricchedā
 2467	Sīsāni
 2468	Antopaveso
@@ -94,7 +94,7 @@
 2494	Saṃyojehi
 2495	Potthako · saṅkhitto
 2496	Potthako · vitthato
-2497	Apariyantaṃ
+2497	Vinā pariyantaṃ
 2498	Heṭṭhā
 2499	Porāṇā navabhāgā
 2500	Yathāruci
@@ -128,7 +128,7 @@
 2528	{1} iti paṇṇe nīhaṭāni pattāni: {0}.
 2529	PDF-paṇṇaṃ na likhitaṃ: {0}
 2530	Nīhaṭaṃ nivāreti: {0}
-2531	Muddanāya vikatā potthakassa piṇḍā: {0} (pāṭho {1}, racanā {2}, rīti {3}).
+2531	Muddanāya vikatā potthakassa piṇḍā: {0} (pāṭho {1}, saṇṭhānaṃ {2}, rīti {3}).
 2532	Imassa muddanassa kiñci āvaraṇaṃ natthi.
 2533	Pubbaparikkhāya upaladdhiyo
 2534	Vattamānena vidhānena imassa sodhitassa muddane kiṃ atthi, kiñca yathāpotthakaṃ yathāvidhānañca muddetuṃ na sakkā. Idha kiñci na vikarīyati.
@@ -160,7 +160,7 @@
 2560	{0} %
 2561	Pattapassāni dassetuṃ na sakkā: ekasmiṃ passe piṭṭhānaṃ bahimuddanena saha {0} × {1} mm icchitabbaṃ, pattaṃ pana {2} × {3} mm muddeti.
 2562	Pattaṃ {0} / {1}, {2}
-2563	Piṭṭhasaṅkhyāya {0} puṭo sakalehi catupiṭṭhehi puṭakatapattehi kātuṃ na sakkā. Catuguṇitaṃ saṅkhyaṃ uccina.
+2563	Yasmiṃ puṭe piṭṭhāni {0}, so sakalehi catupiṭṭhehi puṭakatapattehi kātuṃ na sakkā. Catuguṇitaṃ saṅkhyaṃ uccina.
 2564	Yadi piṭṭhāni attano parimāṇe patte muddīyanti, pāṭho taṃ antaṃ pāpuṇāti, yaṃ yantaṃ muddetuṃ na sakkoti. Vitthatatare pariyante mahantataraṃ vā pattaṃ uccina.
 2565	Visamasamacalanaṃ pāṭhapadesaṃ piṭṭhassa antaṃ atikkāmeti.
 2566	Muddanassa piṭṭhāni
@@ -178,7 +178,7 @@
 2578	Samīkaraṇaṃ
 2579	Avijjamānaṃ alt-pāṭhaṃ rūpanidānato pūrehi
 2580	Pacchimapassassa tiriyaṃ apagamo
-2581	Pacchimapassassa yantatulanā: vīmaṃsāpattaṃ muddehi, pacchimapassaṃ purimapassato kittakaṃ apagatanti minitvā paṭilomaṃ antaraṃ likha. Dhanagghā pacchimapassaṃ yathāmuddanaṃ dakkhiṇato adho ca nenti.
+2581	Pacchimapassassa yantatulanā: vīmaṃsāpattaṃ muddehi, pacchimapassaṃ purimapassato kittakaṃ apagatanti minitvā paṭilomaṃ antaraṃ likha. Dhanagghā pacchimapassaṃ yathāmuddanaṃ dakkhiṇapassaṃ adho ca nenti.
 2582	Pacchimapassassa adho apagamo
 2583	Bandhananto
 2584	Khaṇḍikānaṃ majjhe suññapantiṃ pakkhipa
@@ -195,20 +195,20 @@
 2595	Muddane: khaṇḍikānaṃ majjhe suññapanti {0} em
 2596	Muddane: potthakassa attano pantiubbedho, {0} × akkharaparimāṇaṃ
 2597	Muddane: pantīnaṃ antaraṃ niyataṃ {0} pt
-2598	Muddane: pantiubbedho {0} × akkharaparimāṇaṃ, appatamaṃ yāva vaḍḍhito
+2598	Muddane: pantiubbedho {0} × akkharaparimāṇaṃ, yāva appatamā vaḍḍhito
 2599	Muddane: khaṇḍikānaṃ majjhe antaraṃ natthi
 2600	Muddane: pantiubbedho {0} × akkharaparimāṇaṃ
 2601	Potthakassa saṅkhittapaññattiyo, yāsaṃ vaṇṇo tiṭṭhati, yasmā muddanaṃ tā na vibhajati: {0}
 2602	Potthakassa pantiubbedhā appatamena na saṃsanditā, yasmā te akkharaparimāṇaṃ na nissitā: {0}
-2603	Potthakassa vidhīsu rītīsu ca pantiubbedhā appatamaṃ yāva vaḍḍhitā: {0}; potthake te tiṭṭhanti
+2603	Potthakassa vidhīsu rītīsu ca pantiubbedhā yāva appatamā vaḍḍhitā: {0}; potthake te tiṭṭhanti
 2604	Muddane: ekekāya khaṇḍikāya pubbe ca pacchā ca antaraṃ
 2605	Potthakassa style-visesanāni muddane vajjitāni: {0}; potthake tāni tiṭṭhanti
 2606	Yāva {0} pavattati, tāva muddane na yojīyati
 2607	Paṭilipiyo
 2608	Chadanassa vitthārubbedhasamataṃ anurakkha
-2609	Ādesarūpaṃ attano samatāya pāṭhapadese ṭhapeti; niruddhe rūpaṃ padesaṃ pūreti. Potthakassa attano chadanapiṭṭhaṃ yathārīti muddīyati.
+2609	Ādesarūpaṃ attano samatāya pāṭhapadese ṭhapeti; nivārite rūpaṃ padesaṃ pūreti. Potthakassa attano chadanapiṭṭhaṃ yathārīti muddīyati.
 2610	Chadanādesarūpaṃ
-2611	Imasmiṃ gaṇakayante PNG-, JPEG-, GIF- vā WebP-paṇṇaṃ, muddaneyeva yojitaṃ: vidhānaṃ tassa maggaṃ rakkhati, rūpaṃ pana neva kammante na EPUB-potthake paṭilikhīyati. Pakāsanakammaṭṭhāne “Potthakachadanaṃ” potthakassa attano chadanaṃ parivatteti.
+2611	Imasmiṃ gaṇakayante PNG-, JPEG-, GIF- vā WebP-paṇṇaṃ, muddaneyeva yojitaṃ: vidhānaṃ tassa maggaṃ rakkhati, rūpaṃ pana neva kammante na EPUB-potthake paṭilikhīyati. Pakāsanakammaṭṭhāne “Potthakacchadanaṃ” potthakassa attano chadanaṃ parivatteti.
 2612	Chadanaṃ
 2613	Patte patte calanaṃ
 2614	Chedapuṭasaññāṇāni
@@ -238,7 +238,7 @@
 2638	Muddakkharapaññattiyo parissāvehi
 2639	Pariyante parissāvehi
 2640	Antopūraṇaṃ parissāvehi
-2641	Pāṭhassa muddakkharaṃ
+2641	Pāṭhamuddakkharaṃ
 2642	Muddakkharassa saṃyuttakkharāni
 2643	Siddhā heṭṭhāpanti
 2644	Heṭṭhāpantiyā dūratā
@@ -247,7 +247,7 @@
 2647	Adhoṭippaniyo
 2648	Ṭippanīnaṃ sīsaṃ
 2649	Purimapassassa tiriyaṃ apagamo
-2650	Yantatulanā: ekekassa pattassa purimapassaṃ muddanakāle cāleti, yena yantassa ṭhapanadoso sametīti. Dhanagghā dakkhiṇato adho ca nenti.
+2650	Yantatulanā: ekekassa pattassa purimapassaṃ muddanakāle cāleti, yathā yantassa ṭhapanadoso vūpasammati. Dhanagghā dakkhiṇapassaṃ adho ca nenti.
 2651	Purimapassassa adho apagamo
 2652	Ādibhāge Romakasaṅkhyā
 2653	Tiriyaṃ piṭṭhāni

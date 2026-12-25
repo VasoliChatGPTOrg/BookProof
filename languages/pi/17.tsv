@@ -7,10 +7,10 @@
 4807	Pabhavo vā uccinitaṃ vā parivattaṃ; saṇṭhānāṇaṃ vattamānena uccinitena puna ghaṭehi.
 4808	Pabhavo, vidhānaṃ, uccinitaṃ vā parivattaṃ; bhāsāsampādanaṃ na yojitaṃ.
 4809	Pabhavasaṇṭhānaṃ aparivattitaṃ
-4810	Pabhavasaṇṭhānaṃ pavatte pubbalekhe navīkataṃ · {0} imaṃ sampādanaṃ nivatteti
+4810	Pabhavasaṇṭhānaṃ vattamāne pubbalekhe navīkataṃ · {0} imaṃ sampādanaṃ nivatteti
 4811	Pabhave lañchanavisesanāni saṇṭhapitāni · pāṭhassa suññantaraṃ rakkhitaṃ · {0} imaṃ sampādanaṃ nivatteti
 4812	Lakkhassa bhāsā aparivattitā.
-4813	Pavattaṃ yuttiparikkhāvidhānaṃ nānujānāti: {0}. Taṃ āropetuṃ vidhānaṃ sayaṃ parivattehi.
+4813	Vattamānaṃ yuttiparikkhāvidhānaṃ nānujānāti: {0}. Taṃ āropetuṃ vidhānaṃ sayaṃ parivattehi.
 4814	Visodhanassa pubbadassanaṃ iminā pubbalekhena na sameti.
 4815	Uccinitāya khaṇḍikāya pabhave niyataṃ lakkhaṃ natthi.
 4816	Uccinito pāṭho aparivattito.
@@ -70,7 +70,7 @@
 4870	XHTML-nāmāni, gaṇe, ID-nāmāni, sambandhe, upakaraṇāni ca paripūrehi
 4871	Imassa XML-upakaraṇassa vā CSS-upakaraṇassa vā samiñjanaṃ saṅketavibhattarucīsu pavattehi.
 4872	Vattamāne suddhapabhave gavesa
-4873	Bhāsaṃ parivattetuṃ paṭhamaṃ pavattaṃ XHTML-pubbalekhaṃ sodhehi.
+4873	Bhāsaṃ parivattetuṃ paṭhamaṃ vattamānaṃ XHTML-pubbalekhaṃ sodhehi.
 4874	Saṇṭhānaṃ parivattetuṃ paṭhamaṃ ayuttaṃ pabhavapubbalekhaṃ sodhehi.
 4875	Pabhavaṃ parivattetuṃ paṭhamaṃ ayuttaṃ pabhavapubbalekhaṃ sodhehi.
 4876	Pabhavaṃ saṇṭhapehi
@@ -110,7 +110,7 @@
 4910	Uccinitaṃ XML-akkharaniddesaṃ bhindati. Sakalaṃ akkharaṃ uccina.
 4911	Susaṇṭhitaṃ BCP 47-bhāsālañchanaṃ likha, yathā sr-Latn, sr-Cyrl, en-GB. Suññāya bhāsāvavatthāya “Dāyāgataṃ” vā “Aviññātaṃ” vā uccina.
 4912	Bhāsālañchanassa akkharāvadhi: {0}.
-4913	Janite saṇṭhapanagaṇe samaṃ karohi
+4913	Nipphādite saṇṭhapanagaṇe samaṃ karohi
 4914	Antalañchanaṃ apanehi
 4915	Ādilañchanaṃ apanehi
 4916	Paṭhamaṃ saṇṭhapetabbaṃ pāṭhaṃ uccina.
@@ -131,8 +131,8 @@
 4931	{0} iti guṇaṃ {1} iti lekhe yojetuṃ na sakkā: {2} ({3}) iti ṭhāne paññatti uccinitaṃ pāṭhaṃ niyameti. Taṃ vidhiṃ parivattehi, aññaṃ vā agghaṃ uccina.
 4932	Ujukaṃ saṇṭhapanatthaṃ sampādanīyaṃ sodhitaṃ EPUB icchitabbaṃ.
 4933	{0} iti guṇassa yācito aggho {1} iti lekhe anuññātena CSS-ākārena niṇṇetuṃ na sakkā. Kiñci na parivattitaṃ.
-4934	Ujukaṃ saṇṭhapanassa janitaṃ rītipattaṃ “{0}” saṇṭhapanāṇāhi bahi parivattitaṃ. Tassa vijjamānaṃ CSS rakkhitaṃ.
-4935	Ujukaṃ saṇṭhapanassa janitaṃ rītipattaṃ “{0}” bhinnaṃ. Adhikaṃ ujukaṃ saṇṭhapanaṃ yojetuṃ paṭhamaṃ taṃ saṅkete paṭisaṅkharohi vā puna ṭhapehi vā.
+4934	Ujukaṃ saṇṭhapanassa nipphāditaṃ rītipattaṃ “{0}” saṇṭhapanāṇāhi bahi parivattitaṃ. Tassa vijjamānaṃ CSS rakkhitaṃ.
+4935	Ujukaṃ saṇṭhapanassa nipphāditaṃ rītipattaṃ “{0}” bhinnaṃ. Adhikaṃ ujukaṃ saṇṭhapanaṃ yojetuṃ paṭhamaṃ taṃ saṅkete paṭisaṅkharohi vā puna ṭhapehi vā.
 4936	Ujukaṃ saṇṭhapanassa rītipattaṃ head-aṅge potthakassa aññāsaṃ rītīnaṃ pacchā sambandhehi.
 4937	Khaṇḍikārītiṃ yojetuṃ paṭhamaṃ XHTML-pubbalekhaṃ sodhehi.
 4938	Sīsaṃ {0}
@@ -140,11 +140,11 @@
 4940	Sanāmā rītiyo sodhitaṃ EPUB-potthakameva parivattetuṃ sakkonti.
 4941	{0} iti lekhassa rītipattasambandhatthaṃ XHTML-head-aṅgaṃ icchitabbaṃ.
 4942	Vikārā laṅghitā, yesaṃ gaṇito ākappo rakkhituṃ na sakkā.
-4943	Samānāni anantarāni janitāni span-aṅgāni ekīkarohi
-4944	Niratthakaṃ janitaṃ span-aṅgaṃ apanehi
-4945	Ayojitā vidhī rakkhitā, yasmā yantalekhā vā apaṭhanīyaṃ XML vā janite gaṇe niddiseyya.
+4943	Samānāni anantarāni nipphāditāni span-aṅgāni ekīkarohi
+4944	Niratthakaṃ nipphāditaṃ span-aṅgaṃ apanehi
+4945	Ayojitā vidhī rakkhitā, yasmā yantalekhā vā apaṭhanīyaṃ XML vā nipphādite gaṇe niddiseyya.
 4946	Laṅghitaṃ: pabhavalañchanāni, ganthakāruccinakā, sāpekkhavidhī, ananuññātaṃ CSS vā ākappassa niyataṃ sādhanaṃ nivārenti.
-4947	Janitaṃ mūlagaṇaṃ dassanathūlena vā dassanapoṇena vā lañchanena saha sādhāraṇaṃ karohi
+4947	Nipphāditaṃ mūlagaṇaṃ dassanathūlena vā dassanapoṇena vā lañchanena saha sādhāraṇaṃ karohi
 4948	Rūpaṃ pakkhipituṃ lekhasūciṃ pāṭhe ṭhapehi, tassa vā visesanāni sampādetuṃ vijjamānaṃ rūpaṃ uccina.
 4949	Uddhaṭapāṭho
 4950	XHTML-khaṇḍikaṃ uccina.
@@ -155,17 +155,17 @@
 4955	Navīkaraṇe paṭiyādiyamāne uccinito pāṭho vā sanāmā rīti vā parivattā. Vattamānassa uccinitassa pubbadassanaṃ puna passa.
 4956	Upābhidhānaṃ
 4957	Rītiyā yojiyamānāya lekho parivatto. Tava pubbalekhā rakkhitā; khaṇḍikaṃ uccinitvā puna ghaṭehi.
-4958	Janitaṃ sanāmarītipattaṃ rītisampādakato bahi parivattitaṃ; rītiyo sampādetuṃ paṭhamaṃ taṃ rakkhitvā pabhave upaparikkha: {0}
+4958	Nipphāditaṃ sanāmarītipattaṃ rītisampādakato bahi parivattitaṃ; rītiyo sampādetuṃ paṭhamaṃ taṃ rakkhitvā pabhave upaparikkha: {0}
 4959	Sanāmā rīti idāni natthi.
 4960	Sanāmarītīnaṃ āvali bhinnā: {0}
 4961	Uccinitā khaṇḍikā purāṇā; taṃ puna uccina.
 4962	Akkharasaṇṭhapanassa yojanato pure pāṭho parivatto. Taṃ puna uccina.
 4963	Ananuññātaṃ khaṇḍikārītilañchanaṃ.
 4964	{0} iti guṇassa ananuññāto aggho: {1}
-4965	Pavattapabhavassa pubbalekho ayutto; saṅketato samīkātuṃ paṭhamaṃ taṃ sodhehi.
+4965	Vattamānapabhavassa pubbalekho ayutto; saṅketato samīkātuṃ paṭhamaṃ taṃ sodhehi.
 4966	Baddhaṃ sahagamanaṃ: gamanaṃ anugaccha
 4967	Hatthena sahagamanaṃ: visuṃ ṭhānāni rakkha
-4968	Pavattalekhe atthayuttaṃ ṭhānaṃ natthi. Pāṭhaṃ uccina, khaṇḍikaṃ vā vaṭṭanena gaccha.
+4968	Vattamānalekhe atthayuttaṃ ṭhānaṃ natthi. Pāṭhaṃ uccina, khaṇḍikaṃ vā vaṭṭanena gaccha.
 4969	Sahagamanato pure ekekasmiṃ uccinite potthakapabhave lekhaṃ vivara.
 4970	Uccinitā pabhavā samīkatā · PDF-sambandho piṭṭhakhīle nissito
 4971	Sahagamanatthaṃ dve vā adhike vā uccinite pabhave dassetvā āropehi.
@@ -181,7 +181,7 @@
 4981	PDF: pabhave piṭṭhasaññāṇaṃ natthi
 4982	Mūlaṃ: asandiddho pāṭhakhīlo vā piṭṭhakhīlo vā natthi
 4983	Sodhitaṃ: asandiddho pāṭhakhīlo vā piṭṭhakhīlo vā natthi
-4984	Pavattapabhavato idāni samīkarohi
+4984	Vattamānapabhavato idāni samīkarohi
 4985	PDF + Mūlaṃ
 4986	PDF + Sodhitaṃ
 4987	Imesaṃ potthakānaṃ sahagamanaṃ paṭiyādīyati…
@@ -190,7 +190,7 @@
 4990	Sahavaṭṭanaṃ
 4991	Sahagamanaṃ
 4992	Sahagamanaṃ na siddhaṃ: {0}
-4993	Pavattakhaṇḍo dissamānassa sahagamanasamūhassa bahi tiṭṭhati.
+4993	Vattamānakhaṇḍo dissamānassa sahagamanasamūhassa bahi tiṭṭhati.
 4994	Upaparikkhitaṃ akkharasannivesasodhanaṃ yojehi
 4995	ASCII-akkharayojanā
 4996	Hānisahitaṃ: ASCII-akkharayojanā saññā vā akkharāni vā jahāti, tāni tato puna ṭhapetuṃ na sakkā.
@@ -287,8 +287,8 @@
 5087	SODHITAṂ EPUB
 5088	Nāmantarena rakkha
 5089	Kammantaṃ rakkhitvā pidaha
-5090	Paraṃ gamanato pure vattamāno kammanto rakkhitabbo? “Rakkha” sabbe pabhavapubbalekhe saṅgaṇhāti. “Chaḍḍehi” vivaṭesu ca apavattesu ca paṇṇesu sabbe ayojite pabhavapubbalekhe chaḍḍeti. “Nisedhehi” vattamānaṃ nisajjaṃ rakkhati.
-5091	PDF-ādesato pure vattamāno kammanto rakkhitabbo? “Arakkhitvā ādisa” sabbe potthakapubbalekhe rakkhati, navāya pana piṭṭhacchāyāya tulanañca PDF-parikkhañca ādito ṭhapeti.
+5090	Paraṃ gamanato pure vattamāno kammanto rakkhitabbo? “Rakkha” sabbe pabhavapubbalekhe saṅgaṇhāti. “Chaḍḍehi” vivaṭesu ca avattamānesu ca paṇṇesu sabbe ayojite pabhavapubbalekhe chaḍḍeti. “Nisedhehi” vattamānaṃ nisajjaṃ rakkhati.
+5091	PDF-ādesato pure vattamāno kammanto rakkhitabbo? “Arakkhitvā ādisa” sabbe potthakapubbalekhe rakkhati, navāya pana piṭṭhacchāyāya tulanañca PDF-nicchayañca ādito ṭhapeti.
 5092	Potthakaṃ attano piṭṭhasaññāṇesu mudditapiṭṭhāni katvā vibhaja; saññāṇarahito potthako ekameva pattaṃ tiṭṭhati
 5093	Icchitaṃ mānadaṇḍaṃ dassehi
 5094	 · samiñjanaṃ vā yugakaraṇaṃ vā alabbhaṃ

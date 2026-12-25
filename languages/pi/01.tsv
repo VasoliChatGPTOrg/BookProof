@@ -13,7 +13,7 @@
 13	Uccinako
 14	Upanītā vikārā: {0}. Uccinitāni aṅgāni: {1}. Parivattitā lekhā: {2}. Rītipattena abhibhūtā vikārā: {3}.
 15	Vidhī āvaliyā anukkamena pavattanti. Ekeko vidhi sodhitassa pāṭhalekhesu attano uccinakena uccinitānaṃ aṅgānaṃ style-visesanaṃ parivatteti; na kiñci rītipattaṃ sampādīyati, na kiñci ānīyati vā pavattīyati vā. Vīmaṃsā na kiñci parivatteti; “Yojehi” sampaṭicchite vikāre ekena kammena likhati, yaṃ “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
-16	Vattamānaṃ yuttividhānaṃ pantigatā rītiyo nānujānāti, tasmā “Yojehi” paṭikkhipīyissati; paṭhamaṃ tā yuttividhāne anujānāhi.
+16	Vattamānaṃ yuttiparikkhāvidhānaṃ pantigatā rītiyo nānujānāti, tasmā “Yojehi” paṭikkhipīyissati; paṭhamaṃ tā yuttiparikkhāvidhāne anujānāhi.
 17	style-visesanaṃ
 18	apaññattaṃ
 19	Sampaṭicchito · {0}. {1} · {2} · {3}: {4} → {5}
@@ -125,7 +125,7 @@
 125	Serbikā: Lātinikāto Kirillikaṃ
 126	Taṃ likhite vidhī nissaṃsayaṃ anugacchati.
 127	Sabbā uddharaṇasaññā tibindūni rekhā ca ASCII-akkharehi likhati tesaṃ yantavidhānānaṃ atthāya, yāni aññaṃ na gaṇhanti.
-128	Saralā virāmasaññā
+128	Suddhā virāmasaññā
 129	Yassa pāṭhassa bhāsā Serbikā, tassa sakalapadāni parivatteti. Aññabhāsāya pāṭho, videsikapadāni, Romakā aṅkā, saṅketo, ṭhānanāmāni ca yathālikhitāni tiṭṭhanti; saṃsayitaṃ lj, nj, dž vā sambhavanto Romako aṅko vā ovādena saha parivattīyati.
 130	Uddharaṇasaññā, lopasaññā, rekhā, tibindūni ca ekekassa pāṭhassa bhāsāya cārittena likhati: Serbikāya „…“, Aṅgalikāya “…”. Bhāsārahito pāṭho potthakassa bhāsaṃ anugacchati; dutiyarahitā saññā yathālikhitā tiṭṭhati.
 131	Bhāsānugatā virāmasaññā
@@ -228,11 +228,11 @@
 228	Khīlassa nāmena yuttena XML-ID-nāmena bhavitabbaṃ: ādimhi akkharaṃ vā heṭṭhārekhā vā, tato akkharāni, aṅkā, sandhirekhā, bindū, heṭṭhārekhā vā.
 229	Nibbeṭhetuṃ asuññaṃ anuññātaṃ pantigataṃ aṅgaṃ uccina.
 230	Anuññātaṃ pantigataṃ veṭhanaṃ uccina.
-231	Saralaṃ pāṭhaṃ vā anuññātaṃ saṇṭhapanaṃ vā lakkhassa rītiyā anurūpaṃ vā uccina.
+231	Suddhapāṭhaṃ vā anuññātaṃ saṇṭhapanaṃ vā lakkhassa rītiyā anurūpaṃ vā uccina.
 232	Paṭilipiphalakassa pāṭhe akkharāni santi, yāni XHTML-paṇṇe ṭhapetuṃ na sakkā.
 233	Paṭilipiphalake ṭhitaṃ allīyāpanassa pamāṇaṃ atikkamati. Appataraṃ uccinitaṃ allīyāpehi.
 234	Paṭilipiphalake allīyāpetabbo anuññāto pāṭho natthi.
-235	Paṭilipiphalakassa lañchanāni atigambhīraṃ antogatāni. Saralaṃ pāṭhaṃ allīyāpehi.
+235	Paṭilipiphalakassa lañchanāni atigambhīraṃ antogatāni. Suddhapāṭhaṃ allīyāpehi.
 236	Ime uccinitā piṇḍā saṇṭhānaṃ vā ID-nāmaṃ vā ahāpetvā ekato sampādetuṃ na sakkā.
 237	Idaṃ uccinitaṃ racanāyaṃ vibhajituṃ vā pantichedena chindituṃ vā na sakkā.
 238	Ime piṇḍā saṇṭhānaṃ vā visesanāni vā ahāpetvā ekīkātuṃ na sakkā.
@@ -246,7 +246,7 @@
 246	Lekhasūciṃ XHTML-aṅgassa anto ṭhapehi, tassa antogataṃ vā uccina.
 247	Lekhasūciṃ XML-aṅgassa vā lañchanassa vā anto ṭhapehi.
 248	Uccinitena vinā lekhasūciṃ tattha ṭhapehi, yattha visayacchedo bhavitabbo.
-249	Vattamānaṃ yuttividhānaṃ allīyāpitaṃ saṇṭhānaṃ nānujānāti.
+249	Vattamānaṃ yuttiparikkhāvidhānaṃ allīyāpitaṃ saṇṭhānaṃ nānujānāti.
 250	Pidahanalañchanassa nāmaṃ parivattehi
 251	Vivaraṇalañchanassa nāmaṃ parivattehi
 252	Anuññātesu pantigatesu lañchanesu, khaṇḍikāya vā sīsassa vā lañchanesu nāmaṃ parivattehi. Saṇṭhānabhājanāni videsikāni aṅgāni ca pabhave eva sampādetabbāni.

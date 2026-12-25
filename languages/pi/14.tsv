@@ -10,11 +10,11 @@
 3910	Imassa pabhavassa anto dassanapadese sambandhehi. Imissā ruciyā parivattanaṃ ubho ṭhānāni rakkhati.
 3911	Sahagamanaṃ
 3912	{0} · {1}. {2}
-3913	“Idāni samīkarohi” pavattakhaṇḍato samīkaroti. Vajjitā khaṇḍā visuṃyeva tiṭṭhanti.
+3913	“Idāni samīkarohi” vattamānakhaṇḍato samīkaroti. Vajjitā khaṇḍā visuṃyeva tiṭṭhanti.
 3914	Baddhaṃ
 3915	Hatthena
 3916	Idāni samīkarohi
-3917	Uccinite pabhave pavattakhaṇḍato samīkarohi.
+3917	Uccinite pabhave vattamānakhaṇḍato samīkarohi.
 3918	Sahagamanavikappā
 3919	A=A
 3920	Vikārā: {0} · idheva kammaṃ
@@ -182,7 +182,7 @@
 4082	Saṃyojehi
 4083	Nibandhanāni navīkarohi
 4084	Jāla-API
-4085	Zotero-jāla-API puna dassehi
+4085	Zotero-jāla-API navīkarohi
 4086	Zotero-jāla-API visaṃyojehi
 4087	Saṃsandanaṃ ārabha
 4088	Kammaṭṭhānasannivesā
@@ -249,9 +249,9 @@
 4149	Antarāni vā dissamānaṃ pāṭhaṃ vā anāropetvā suññaṃ atthasaññāṇaṃ pakkhipa. Tassa mudditaṃ vohārañca asādhāraṇaṃ XML-ID-nāmañca sampādehi. Parivattitanāmā XML-sambandhā ekato navīkarīyanti; yuttā pubbalekhā visuṃ nivattanakammaṃ honti.
 4150	Saññāṇassa ID (XML-nāmaṃ)
 4151	Muddito piṭṭhavohāro
-4152	Pavattaṃ yuttiparikkhāvidhānaṃ imissā adhoṭippaniyā āvassakāni aṅgāni vā visesanāni vā nānujānāti.
-4153	Pavattaṃ yuttiparikkhāvidhānaṃ pabhavavisesanena ca paṭinidhipāṭhavisesanena ca yuttāni rūpaṅgāni nānujānāti.
-4154	Pavattaṃ vidhānaṃ imassa piṭṭhasaññāṇassa āvassakāni aṅgāni vā visesanāni vā nānujānāti.
+4152	Vattamānaṃ yuttiparikkhāvidhānaṃ imissā adhoṭippaniyā āvassakāni aṅgāni vā visesanāni vā nānujānāti.
+4153	Vattamānaṃ yuttiparikkhāvidhānaṃ pabhavavisesanena ca paṭinidhipāṭhavisesanena ca yuttāni rūpaṅgāni nānujānāti.
+4154	Vattamānaṃ vidhānaṃ imassa piṭṭhasaññāṇassa āvassakāni aṅgāni vā visesanāni vā nānujānāti.
 4155	Puna gaṇehi
 4156	Khīlo
 4157	Aññoññaniddeso
@@ -276,13 +276,13 @@
 4176	Vijjamānaṃ ID-nāmaṃ uccina, potthakassa anto niddesaṃ vā http, https, mailto, tel iti URL-nāmaṃ vā likha. Antogatāni lakkhāni vattamānehi pubbalekhehi saha parikkhīyanti. Vikārā sādhāraṇaṃ pubbalekhañca nivattanitihāsañca anugacchanti.
 4177	Sambandhaniddeso
 4178	#existing-id, chapter.xhtml#existing-id, https://example.com vā
-4179	Pavattaṃ yuttiparikkhāvidhānaṃ nave vā parivattite vā sambandhe nānujānāti. Vijjamānaṃ sambandhaṃ apanetuṃ sakkā; tassa pāṭho ca ganthakāravisesanāni ca rakkhīyanti.
+4179	Vattamānaṃ yuttiparikkhāvidhānaṃ nave vā parivattite vā sambandhe nānujānāti. Vijjamānaṃ sambandhaṃ apanetuṃ sakkā; tassa pāṭho ca ganthakāravisesanāni ca rakkhīyanti.
 4180	Sambandhaṃ apanehi
 4181	Antaṭippanī pakkhittā; tassā pāṭho {0} iti lekhe hoti.
 4182	Sampādake vivaṭe adhoṭippaniyā pasaṅgo parivatto. Tava navatarāni sampādanāni rakkhitāni.
 4183	Adhoṭippaniyā niddeso ca pāṭho ca paṭisambandhā ca navīkatā.
 4184	“{0}” anukkamaṇikāyaṃ āropitaṃ, lekho: {1}.
-4185	Anukkamaṇikā puna janitā. Vatthūni: {0}, lekho: {1}.
+4185	Anukkamaṇikā puna nipphāditā. Vatthūni: {0}, lekho: {1}.
 4186	{1} iti lekhe anukkamaṇikāya vatthūni bhavissanti: {0}. Āropiyamānāni saññāpitaṭṭhānāni: {2}; apanīyamānā ṭhānarahitā ṭhānaniddesā: {3}.
 4187	{0}  ({1})
 4188	Ṭhānaṃ gaccha
@@ -297,4 +297,4 @@
 4197	Niddeso {0} apanetabbo? So attano ṭippaniyā pacchimo niddeso, tasmā {1} iti lekhe ṭippanīpāṭhopi lopīyati: “{2}”. “Nivattehi” ubho puna ṭhapeti.
 4198	Niddeso {0} ca tassa paṭisambandho ca apanetabbā? Ṭippanīpāṭho aññesaṃ niddesānaṃ atthāya tiṭṭhati: {1}.
 4199	Anukkamaṇikaṃ pakkhipa
-4200	Pavattaṃ yuttiparikkhāvidhānaṃ yācitaṃ rūpaṅgaṃ vā visesanāni vā nānujānāti.
+4200	Vattamānaṃ yuttiparikkhāvidhānaṃ yācitaṃ rūpaṅgaṃ vā visesanāni vā nānujānāti.

@@ -108,7 +108,7 @@ Rename	Nāmaṃ parivattehi
 Discard	Chaḍḍehi
 Restore	Puna ṭhapehi
 Reset	Ādito ṭhapehi
-Refresh	Puna dassehi
+Refresh	Navīkarohi
 Update	Navīkarohi
 Import	Ānehi
 Export	Nīhara
@@ -298,3 +298,24 @@ Underline	Heṭṭhārekhā
 ! float, own window / dock again / pin	visuṃ karohi / paccānehi / thirīkarohi
 ! tool	parikkhāro
 ! Languages in running text	Serbikā, Aṅgalikā, Jammanikā, Pharansikā, Yonakā (Greek), Romakā; scripts Kirillikā, Lātinikā
+! active, current / inactive / on / off, disabled	vattamāna / avattamāna / pavatta, pavattehi / nivārita, nivārehi. Pavatta is never “active”
+! well-formed / malformed	susaṇṭhita / dussaṇṭhita
+! Manage (command)	Saṃvidaha
+! Compare (command) / comparison	Saṃsandehi / saṃsandanaṃ
+! Refresh	The same verb as Update: Navīkarohi, navīkaraṇaṃ. Puna dassehi only for “show or render again”
+! skip, skipped	laṅgheti, laṅghita
+! structure / structure detection	saṇṭhānaṃ / saṇṭhānagavesanaṃ. Racanā is only the Design view
+! plain text / plain punctuation / smart punctuation	suddhapāṭho / suddhā virāmasaññā / bhāsānugatā virāmasaññā
+! raw source	suddhapabhavo
+! calibrate, calibration	tuleti, tulanā
+! verify, verification	nicchināti (Nicchināhi), nicchayo; parikkhā is only a check
+! generated	nipphādita; made by BookProof itself: BookProof-kata
+! Pink / Yellow	Setarattaṃ / Pītaṃ
+! Match case / Ignore case	Akkharākāraṃ gaṇehi / Akkharākāraṃ mā gaṇehi
+! validation profile	yuttiparikkhāvidhānaṃ
+! page label / printed page label	piṭṭhavohāro / muddito piṭṭhavohāro
+! key	kuñcikā for a key of the keyboard (disākuñcikā, arrow key) and for an access key (API-kuñcikā); the context or the first member tells which
+! button / node	gaṇṭhikā / vatthu
+! linked (participle) / link	sambaddha / sambandho
+! must be	Instrumental with bhavitabbaṃ, or icchitabba with the nominative
+! Names of commands in a sentence	In “…”, letter for letter as the caption of the command stands

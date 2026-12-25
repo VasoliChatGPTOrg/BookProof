@@ -2,7 +2,7 @@
 3002	Kammante aniyatākāro kosamaggo atthi: {0}
 3003	Kammanto vitthāritaparimāṇassa mariyādaṃ atikkamati.
 3004	Kammantassa paṇṇāvaliyaṃ dvikkhattuṃ āgataṃ khettaṃ atthi: {0}
-3005	Kammantassa paṇṇāvali {0} iti ettha ananulomā vā dubbikatā vā. Kammanto na vivaṭo na ca vikato.
+3005	Kammantassa paṇṇāvali {0} iti ettha ananulomā vā dussaṇṭhitā vā. Kammanto na vivaṭo na ca vikato.
 3006	Kammantassa piṭṭhasambandhe suñño tulanākhīlo atthi. Kammanto na vivaṭo na ca vikato.
 3007	Kammantassa upaparikkhāvatthā avijjamānā vā ayuttā vā (Options, Profile, Mapping, Reviewed vā). Kammanto na vivaṭo na ca vikato.
 3008	Kammantassa yuttiparikkhāvidhānaṃ ayuttaṃ: {0} Kammanto na vivaṭo na ca vikato.
@@ -10,9 +10,9 @@
 3010	Kammantassa vāro {0} ananuññāto. Ayaṃ BookProof vāre 1 ca 2 ca anujānāti. Taṃ anulomena BookProof-vārena vivara; paṇṇaṃ vattamānaṃ kammaṭṭhānañca avikatāni.
 3011	Pubbadassanato paraṃ pabhavo vikato. Sampādanānaṃ yojanato pubbe navaṃ pubbadassanaṃ vivara.
 3012	Mūlaṃ paṭhanamattaṃ.
-3013	Kammantassa paṇṇāvali JSON-vatthu bhavitabbā.
+3013	Kammantassa paṇṇāvaliyā JSON-vatthunā bhavitabbaṃ.
 3014	Pubbalekhesu yojiyamānesu sodhitaṃ vikataṃ; vattamānena potthakena puna ghaṭehi.
-3015	Sodhitaṃ EPUB-potthako bhavitabbaṃ.
+3015	Sodhitena EPUB-potthakena bhavitabbaṃ.
 3016	Itihāse puna ṭhapiyamāne nisajjā vikatā. Tava vattamānaṃ kammaṃ rakkhitaṃ.
 3017	Phalakaṭṭhapanavavatthā ananuññātā; parikkhārānaṃ khemā pākatikavavatthā puna ṭhapitā. Anulomapaṭilipiṃ rakkha.
 3018	Kammaṭṭhānassa rakkhito sanniveso ananuññāto; tassa khemā pākatikavavatthā puna ṭhapitā.
@@ -21,7 +21,7 @@
 3021	Likhitapadesu sayaṃsodhanaṃ pavattehi
 3022	Likhitavirāmasaññāto pubbepi sodhehi
 3023	Ekekissā pantiyā ekaṃ vidhiṃ likha: bhāsā, pabhavapadaṃ, ādeso ca, tab-akkharehi vibhattā.
-3024	Imā vavatthā imasmiṃ kammante tassa ca pākaṭa-ādesāvaliyaṃ yojīyanti.
+3024	Imā vavatthā imasmiṃ kammante tassa ca pākaṭādesāvaliyaṃ yojīyanti.
 3025	Padassa anurūpatāya mahantakkharāni anurakkha
 3026	Antogatā OCR-dosaparikkhā
 3027	Byākaraṇadāyako {0} iti bhāsāya alabbho.
@@ -54,7 +54,7 @@
 3054	OCR-dāyako
 3055	Dāyakesu alabbhesu akkharayojanā byākaraṇañca laṅghīyanti.
 3056	Dāyakānaṃ nighaṇḍū paṭhanamattā.
-3057	Niruddhaṃ
+3057	Nivāritaṃ
 3058	{0} · {1}\n{2} → {3}
 3059	Sabbā bhāsā
 3060	Imasmiṃ kammante ke parikkhāvidhī sabbāsu bhāsāsu ekissā vā bhāsāya pavattantīti uccina.
@@ -74,9 +74,9 @@
 3074	Parikkhā
 3075	Padese saṃyuttakkharāni sodhehi
 3076	Byākaraṇaṃ
-3077	Nighaṇḍū paṭipādehi
-3078	Upekkhāvaliṃ paṭipādehi
-3079	Bhāsā paṭipādehi
+3077	Nighaṇḍū saṃvidaha
+3078	Upekkhāvaliṃ saṃvidaha
+3079	Bhāsā saṃvidaha
 3080	Missakkharamālā
 3081	OCR-parikkhā
 3082	OCR-dosā
@@ -93,7 +93,7 @@
 3093	Nighaṇḍū
 3094	Akkharasanniveso
 3095	Upaladdhiyo parissāvehi
-3096	Tāyeva upaladdhiyo dasseti, yāsaṃ pāṭhe, sādhane, paṇṇe, upadese vā ayaṃ pāṭho atthi; “purimaṃ” ca “anantaraṃ” ca parissāvitaṃ āvaliṃ anuvattanti.
+3096	Tāyeva upaladdhiyo dasseti, yāsaṃ pāṭhe, sādhane, paṇṇe, upadese vā ayaṃ pāṭho atthi; “Purimo doso” ca “Anantaro doso” ca parissāvitaṃ āvaliṃ anuvattanti.
 3097	Imissā upaladdhiyā sayaṃpavatto ādeso natthi.
 3098	{0} ({1})
 3099	{0} · akkharaṃ {1}
@@ -117,7 +117,7 @@
 3117	Sodhanupadesaṃ ādisa
 3118	Pabhavasambandho
 3119	Uccinitapāṭho
-3120	Ānītā ādesāvali UTF-8 bhavitabbā.
+3120	Ānītā ādesāvali UTF-8-saṅketena likhitabbā.
 3121	Āvaliyaṃ sabbā sodhanupekkhā apanetabbā?
 3122	Ayaṃ sodhanupekkhā apanetabbā? {0}
 3123	Imissā upekkhāya vattamānaṃ pabhavaṭṭhānaṃ na laddhaṃ.
@@ -205,8 +205,8 @@
 3205	Vaṇṇo
 3206	Nīlaṃ
 3207	Haritaṃ
-3208	Pāṭalaṃ
-3209	Pītakaṃ
+3208	Setarattaṃ
+3209	Pītaṃ
 3210	Anuvaṇṇito pāṭho: “{0}”
 3211	Ṭippanī
 3212	Paṇṇasaññāya nāmaṃ
@@ -294,7 +294,7 @@
 3294	Anantaraṃ pabhavapiṭṭhaṃ
 3295	Purimaṃ pabhavapiṭṭhaṃ
 3296	Potthakassa ādi
-3297	Potthakassa anto
+3297	Potthakassa pariyosānaṃ
 3298	Anantaro paricchedo
 3299	Anantaraṃ sīsaṃ
 3300	Anantaraṃ dassanaphalakaṃ

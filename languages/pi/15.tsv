@@ -1,6 +1,6 @@
-4201	Pavattaṃ yuttiparikkhāvidhānaṃ khīlaṅgāni ca href-visesanāni ca nānujānāti.
-4202	Pavattaṃ yuttiparikkhāvidhānaṃ imāya āṇāya yācitāni koṭṭhakāvaliyā aṅgāni vā visesanāni vā nānujānāti.
-4203	Pavattaṃ yuttiparikkhāvidhānaṃ imaṃ nāmapantiyā aṅgaṃ nānujānāti.
+4201	Vattamānaṃ yuttiparikkhāvidhānaṃ khīlaṅgāni ca href-visesanāni ca nānujānāti.
+4202	Vattamānaṃ yuttiparikkhāvidhānaṃ imāya āṇāya yācitāni koṭṭhakāvaliyā aṅgāni vā visesanāni vā nānujānāti.
+4203	Vattamānaṃ yuttiparikkhāvidhānaṃ imaṃ nāmapantiyā aṅgaṃ nānujānāti.
 4204	Imassa rūpassa vā koṭṭhakāvaliyā vā anekā nāmapantiyo santi. Nāmapantiṃ sampādetuṃ paṭhamaṃ XHTML sodhehi.
 4205	Imasmiṃ ārūḷhe potthake rūpaṃ uccina.
 4206	Paṭilipiphalake koṭṭhakāvali vā tab-vibhatto pāṭho vā natthi.
@@ -16,7 +16,7 @@
 4216	Saññāṇassa ID-nāmaṃ attano XHTML-lekhe asādhāraṇaṃ hotu.
 4217	Saññāṇassa ID-nāmatthāya antararahitaṃ yuttaṃ XML-nāmaṃ likha.
 4218	Mudditaṃ piṭṭhavohāraṃ likha.
-4219	Pavattaṃ yuttiparikkhāvidhānaṃ piṭṭhasaññāṇassa imaṃ sampādanaṃ nānujānāti.
+4219	Vattamānaṃ yuttiparikkhāvidhānaṃ piṭṭhasaññāṇassa imaṃ sampādanaṃ nānujānāti.
 4220	Nāmapantiṃ sampādetuṃ rūpaṃ vā koṭṭhakāvaliṃ vā uccina.
 4221	Sambandhituṃ pāṭhaṃ uccina, vijjamānassa vā sambandhassa anto lekhasūciṃ ṭhapehi.
 4222	Koṭṭhakaṃ vibhajituṃ anekarājiyo vā anekathambhe vā byāpente koṭṭhake lekhasūciṃ ṭhapehi.
@@ -31,11 +31,11 @@
 4231	Pabhavarūpaṃ navīkarohi
 4232	Pabhavasambandhaṃ navīkarohi
 4233	Pabhavo, uccinitaṃ, lakkhapubbalekhā, vidhānaṃ vā parivattaṃ. Vattamānassa pāṭhassa sambandhasampādakaṃ puna vivara.
-4234	Sambandho pavatte pubbalekhe navīkato. “Nivattehi” purimāni lañchanāni puna ṭhapeti.
+4234	Sambandho vattamāne pubbalekhe navīkato. “Nivattehi” purimāni lañchanāni puna ṭhapeti.
 4235	Pabhavo, uccinitaṃ, upakaraṇāni, yuttiparikkhāvidhānaṃ vā parivattaṃ. Vattamānassa pāṭhassa rūpasampādakaṃ puna vivara.
 4236	Rūpañca paṇṇāvali ca ekena kammena navīkatā. “Nivattehi” purimaṃ pabhavāvatthaṃ puna ṭhapeti.
-4237	Rūpassa visesanāni pavatte pubbalekhe navīkatāni. “Nivattehi” purimāni lañchanāni puna ṭhapeti.
-4238	Koṭṭhakāvali pavatte pubbalekhe navīkatā. “Nivattehi” tassā purimaṃ pāṭhañca saṇṭhānañca puna ṭhapeti.
+4237	Rūpassa visesanāni vattamāne pubbalekhe navīkatāni. “Nivattehi” purimāni lañchanāni puna ṭhapeti.
+4238	Koṭṭhakāvali vattamāne pubbalekhe navīkatā. “Nivattehi” tassā purimaṃ pāṭhañca saṇṭhānañca puna ṭhapeti.
 4239	Pabhavo, uccinitaṃ, yuttiparikkhāvidhānaṃ vā parivattaṃ. Vattamānassa pāṭhassa koṭṭhakāvalisampādakaṃ puna vivara.
 4240	Rūpasamīkaraṇaṃ yojitaṃ.
 4241	{0} iti lakkhassa aññoññaniddeso pubbalekhe āropito.
@@ -44,7 +44,7 @@
 4244	Paṭhanakkamena āvaliyaṃ ṭhapetabbāni nāmapantiyuttāni rūpāni: {0}.
 4245	Paṭhanakkamena āvaliyaṃ ṭhapetabbāni nāmapantiyuttāni rūpāni: {0}. Asādhāraṇaṃ lakkhaṇaṃ vinā, tasmā sambandhaṃ vinā ṭhapetabbāni: {1}.
 4246	{0}. {1}  ({2})
-4247	Rūpāvali janitā, rūpāni: {0}.
+4247	Rūpāvali nipphāditā, rūpāni: {0}.
 4248	Sampādake vivaṭe piṭṭhasaññāṇassa pasaṅgo parivatto. Tava navatarāni sampādanāni rakkhitāni.
 4249	Piṭṭhasaññāṇaṃ navīkataṃ; pāṭho ca padantarāni ca rakkhitāni.
 4250	Khīlassa nāme dīyamāne pabhavo vā lekhasūci vā parivattā; kiñci na pakkhittaṃ.
@@ -73,7 +73,7 @@
 4273	Pakaraṇacchedo
 4274	Mudditapiṭṭhaṃ sayaṃ vaḍḍhehi
 4275	Saññāṇatthāya PDF-piṭṭhaṃ gaṇha
-4276	Pavattapabhavassa vaḍḍhanaṃ
+4276	Vattamānapabhavassa vaḍḍhanaṃ
 4277	Potthakapāṭho idheva yante paṭipādīyati
 4278	Gaṇitaṃ pubbadassanaṃ
 4279	Rītikkamo
@@ -118,7 +118,7 @@
 4318	Kammaṭṭhānañca paṭṭikañca yathāruci karohi
 4319	Pacchā vinicchina
 4320	Sabbe vāre chaḍḍehi
-4321	Pubbalekhasaññāṇaṃ pabhavassa sampādanāni na tāva yojitānīti ñāpeti. “Yojehi” sabbe aniṭṭhite sodhitassa pubbalekhe, CSS-pubbalekhe ca apavattakaṇṇikānaṃ pubbalekhe ca, yuttiparikkhato pacchā patiṭṭhāpeti. “Rakkha” kammantaṃ likhati; “Nīhara” sodhitassa paṭilipiṃ likhati. Pubbalekhassa yojanaṃ kammantaṃ na rakkhati.
+4321	Pubbalekhasaññāṇaṃ pabhavassa sampādanāni na tāva yojitānīti ñāpeti. “Yojehi” sabbe aniṭṭhite sodhitassa pubbalekhe, CSS-pubbalekhe ca avattamānakaṇṇikānaṃ pubbalekhe ca, yuttiparikkhato pacchā patiṭṭhāpeti. “Rakkha” kammantaṃ likhati; “Nīhara” sodhitassa paṭilipiṃ likhati. Pubbalekhassa yojanaṃ kammantaṃ na rakkhati.
 4322	Sodhitassa pabhave vivara
 4323	yojanādosā
 4324	yojanādosā natthi
@@ -126,11 +126,11 @@
 4326	Itihāso
 4327	aniṭṭhito pubbalekho natthi
 4328	{0} · {1} · Nivattehi: {2} · Puna karohi: {3}
-4329	Pavattapabhavassa pubbalekho: {0}
+4329	Vattamānapabhavassa pubbalekho: {0}
 4330	Labbhaṃ itihāsakammaṃ natthi.
 4331	yojanādosehi yutto pubbalekho
 4332	Aniṭṭhitā pubbalekhā patiṭṭhāpitaṃ itihāsaṃ nivārenti.
-4333	Saṅketo ca racanā ca pavattapabhavassa pubbalekhitihāsaṃ sādhāraṇaṃ dhārenti. Sodhitassa patiṭṭhāpitāni kammāni, sodhanāni ca ādesā ca saṇṭhānasampādanāni ca, ekaṃ paricchinnaṃ nivattanitihāsaṃ dhārenti. Patiṭṭhāpite itihāse gamanato pure sabbe aniṭṭhite pubbalekhe niṭṭhāpehi.
+4333	Saṅketo ca racanā ca vattamānapabhavassa pubbalekhitihāsaṃ sādhāraṇaṃ dhārenti. Sodhitassa patiṭṭhāpitāni kammāni, sodhanāni ca ādesā ca saṇṭhānasampādanāni ca, ekaṃ paricchinnaṃ nivattanitihāsaṃ dhārenti. Patiṭṭhāpite itihāse gamanato pure sabbe aniṭṭhite pubbalekhe niṭṭhāpehi.
 4334	Sodhitassa patiṭṭhāpitaṃ kammaṃ
 4335	labbhaṃ
 4336	alabbhaṃ
@@ -153,7 +153,7 @@
 4353	Aniṭṭhitā pubbalekhā natthi. Kammantassa patiṭṭhāpitā vikārā rakkhitabbā siyuṃ.
 4354	Rakkhitā sannivesā na tāva santi. Āropetuṃ “Vattamānaṃ sannivesaṃ rakkha” iti āṇaṃ yojehi.
 4355	Tava kammaṭṭhānāni na tāva santi. Kātuṃ “Kammaṭṭhānañca paṭṭikañca yathāruci karohi” iti āṇaṃ yojehi.
-4356	Yojanādosā na diṭṭhā. Ayaṃ pubbalekho tathāpi yojetabbo, pavattena yuttiparikkhāvidhānena ca anuññātabbo.
+4356	Yojanādosā na diṭṭhā. Ayaṃ pubbalekho tathāpi yojetabbo, vattamānena yuttiparikkhāvidhānena ca anuññātabbo.
 4357	Uccinitaṃ pubbalekhaṃ vivara
 4358	{0} · {1} · {2}:{3}
 4359	Aniṭṭhitā pubbalekhā: {0} · yojanādosehi yuttā: {1}
@@ -265,12 +265,12 @@
 4465	 Rakkhito patiṭṭhāpito itihāso, khaṇalekhā: {0}, {1} MiB; apanītā purāṇakhaṇalekhā: {2}. Eko khaṇalekho avassaṃ rakkhīyati, atimahantopi.
 4466	potthakassa pacchimaṃ patiṭṭhāpitaṃ kammaṃ puna karohi.
 4467	Lekhassa pubbalekhasampādanaṃ puna karohi
-4468	pavattassa upakaraṇassa pubbalekhasampādanaṃ puna karohi · saṅketassa ca racanāya ca eko itihāso.
+4468	vattamānassa upakaraṇassa pubbalekhasampādanaṃ puna karohi · saṅketassa ca racanāya ca eko itihāso.
 4469	Sodhitassa patiṭṭhāpitaṃ kammaṃ puna karohi
 4470	Mūlaṃ paṭhanamattaṃ; tassa sampādanīyo pubbalekhitihāso natthi.
 4471	potthakassa pacchimaṃ patiṭṭhāpitaṃ kammaṃ nivattehi.
 4472	Lekhassa pubbalekhasampādanaṃ nivattehi
-4473	pavattassa upakaraṇassa pubbalekhasampādanaṃ nivattehi · saṅketassa ca racanāya ca eko itihāso.
+4473	vattamānassa upakaraṇassa pubbalekhasampādanaṃ nivattehi · saṅketassa ca racanāya ca eko itihāso.
 4474	Sodhitassa patiṭṭhāpitaṃ kammaṃ nivattehi
 4475	Anukūlapaṭilipi
 4476	Aññena paṇṇanāmena anukūlapaṭilipiṃ rakkha. Mūlakammantassa vavatthā upari lekhanato rakkhitā.

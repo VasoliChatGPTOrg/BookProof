@@ -23,7 +23,7 @@ of a text. Abbreviations of the file formats stay and are joined with a hyphen t
 | upasaggo | Prefix | the prefix of grammar |
 | aṭṭhakaṃ | Byte | a group of eight |
 | parissāvanaṃ | Filter | the water strainer of a monk |
-| gaṇṭhikā | Button | the block that fastens a robe |
+| gaṇṭhikā | Button | the block that fastens a robe; not used for a node, which is *vatthu* |
 | vātapānaṃ | Window | a window of a house |
 | kammaṭṭhānaṃ | Workspace | place or field of work; the sense “subject of meditation” is not meant |
 | veṭheti, nibbeṭheti | Wrap, unwrap | to wrap round, to unwrap |
@@ -31,7 +31,7 @@ of a text. Abbreviations of the file formats stay and are joined with a hyphen t
 | paṇṇasaññā | Bookmark | a sign made with a leaf |
 | masi | Ink | soot, ink |
 | puñchanī | Eraser | a cloth for wiping |
-| kuñcikā | Key | a key of a door |
+| kuñcikā | Key | a key of a door; here both a key of the keyboard (*disākuñcikā* “arrow key”) and an access key (*API-kuñcikā*) |
 
 ## New words and new senses
 
@@ -79,3 +79,20 @@ of a text. Abbreviations of the file formats stay and are joined with a hyphen t
 | khaṇalekho | Snapshot | “record of a moment” |
 | anumānaṃ | Heuristic | “inference” |
 | akkharasanniveso | Typography | “arrangement of letters” |
+
+## Doubtful words
+
+| Word | Here | Doubt |
+| --- | --- | --- |
+| susaṇṭhita, dussaṇṭhita | Well-formed, malformed | “well shaped, badly shaped”; in the texts of bodies and things, not of writing |
+| saṃvidahati | Manage | “to arrange, provide”; preferred to *paṭipādeti* and to *vidheti*, which is no Pali present |
+| vattamāna | Active, current | one word for both; *pavatta* “going on” is kept for On |
+| nivārita | Off, blocked | “held back”; one word for a switch that is off and for something that is prevented |
+| navīkaroti | Refresh, update | “to make new”; formed like *ekīkaroti*, one word for both English terms |
+| tuleti, tulanā | Calibrate, calibration | “to weigh, compare”; the fixing of a scale is a new sense |
+| suddhapāṭho, suddhapabhavo | Plain text, raw source | *suddha* “pure, mere”; *sarala* is Sanskrit in the sense “plain” and is avoided |
+| bhāsānugatā virāmasaññā | Smart punctuation | “signs that follow the language”, a description |
+| saṇṭhānagavesanaṃ | Structure detection | “search for the structure”; to detect a single thing is *sañjānāti* |
+| setaratta | Pink | “whitish red”; *pāṭala*, from the trumpet flower, would also be possible |
+| paṭinidhi-apagamo | Fallback offset | “distance as a substitute”; the hiatus is kept for clearness |
+| akkharākāro | Case of letters | “form of the letter”; the Indian scripts have no case |

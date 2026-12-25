@@ -23,7 +23,7 @@
 5123	Lañchanaṃ parivattehi
 5124	Pāṭhamuddakkharaṃ
 5125	Vivarīyati…
-5126	Nisedhitaṃ · yāva puna dassanaṃ, tāva kammaṭṭhāne navāni phalāni natthi
+5126	Nisedhitaṃ · yāva anantaraṃ navīkaraṇaṃ, tāva kammaṭṭhāne navāni phalāni natthi
 5127	Saṃsandīyati, sanniveso ca karīyati…
 5128	Yutti parikkhīyati…
 5129	PDF-piṭṭhaṃ dassīyati…
@@ -50,8 +50,8 @@
 5150	Bhāsā {0}
 5151	Paṭṭikā
 5152	Uccinito pāṭho natthi
-5153	style-visesanena vā janitena saṇṭhapanagaṇena vā ujukaṃ saṇṭhapitaṃ pāṭhaṃ heṭṭhārekhāya aṅketi, sanāmarītīhi dāyāgatamattaṃ pāṭhaṃ vajjetvā. Saññāṇāni potthakaṃ na kadāci pavisanti.
-5154	Saṃsanditesu potthakesu nānābhūtaṃ pāṭhaṃ aṅketi. Saññāṇānaṃ nivattanaṃ saṃsandanañca parissāvanāni ca uccinitaṃ vikārañca rakkhati; saññāṇāni potthakaṃ na kadāci pavisanti.
+5153	style-visesanena vā nipphāditena saṇṭhapanagaṇena vā ujukaṃ saṇṭhapitaṃ pāṭhaṃ heṭṭhārekhāya aṅketi, sanāmarītīhi dāyāgatamattaṃ pāṭhaṃ vajjetvā. Saññāṇāni potthakaṃ na kadāci pavisanti.
+5154	Saṃsanditesu potthakesu nānābhūtaṃ pāṭhaṃ aṅketi. Saññāṇānaṃ nivāraṇaṃ saṃsandanañca parissāvanāni ca uccinitaṃ vikārañca rakkhati; saññāṇāni potthakaṃ na kadāci pavisanti.
 5155	Kammantato {0} apanetabbaṃ?
 5156	Zotero-potthakālayato nibandhanāni navīkarohi
 5157	Pantiubbedho
@@ -90,17 +90,17 @@
 5190	Samīkaraṇaṃ
 5191	Antaraṃ
 5192	Pāṭhappavāho
-5193	CSS ca rītiyo ca
+5193	CSS rītiyo ca
 5194	Pāṭho
 5195	Anumānāni
 5196	Saṇṭhānaṃ
 5197	Parivattanaṃ
 5198	Upaparikkhā
 5199	Chadanaṃ
-5200	Mātikā ca anukkamaṇikā ca
+5200	Mātikā anukkamaṇikā ca
 5201	Anugāminiyo pantiyo
 5202	Nipphatti
-5203	Pattañca bandhanañca
+5203	Pattaṃ bandhanañca
 5204	Nipphattipadeso
 5205	Pubbaparikkhā
 5206	Muddanaṃ
@@ -163,7 +163,7 @@
 5263	Adhoṭippanīniddesā
 5264	Adhoṭippanī apanītā
 5265	Adhoṭippanīpāṭho parivatto
-5266	Janito CSS-pāṭho
+5266	Nipphādito CSS-pāṭho
 5267	Paṭicchanno pāṭho
 5268	Ānayanaṃ
 5269	Pantigatā rīti
@@ -186,9 +186,9 @@
 5286	PURE\n{0}\n\nPACCHĀ\n{1}
 5287	Sakalo potthako
 5288	Ayuttaṃ vidhānaṃ.
-5289	Pavattaṃ yuttiparikkhāvidhānaṃ paṭilikhitāni pantigatasaññāṇāni nānujānāti.
+5289	Vattamānaṃ yuttiparikkhāvidhānaṃ paṭilikhitāni pantigatasaññāṇāni nānujānāti.
 5290	{0}, aññāni: {1}
-5291	Pavattaṃ yuttiparikkhāvidhānaṃ nānujānāti: {0}. Pubbalekhe sampādehi, vidhānaṃ vā sayaṃ parivattehi; pubbalekhā rakkhitā.
+5291	Vattamānaṃ yuttiparikkhāvidhānaṃ nānujānāti: {0}. Pubbalekhe sampādehi, vidhānaṃ vā sayaṃ parivattehi; pubbalekhā rakkhitā.
 5292	Imesaṃ pubbalekhānaṃ yojanaṃ ime dose janeyya: {0}. Pubbalekhe sodhehi; te rakkhitā, potthako ca aparivattito.
 5293	Yuttiparikkhāvidhāne avijjamānaṃ: {0}.
 5294	Paṭilikhite pantigatasaṇṭhapane ananuññātaṃ saññāṇaṃ atthi.
@@ -262,19 +262,19 @@
 5362	Ayaṃ kuñcikā kiṃ paṭhituṃ anuññātāti Zotero pucchīyati…
 5363	Zotero-jāla-API saṃyojitaṃ, nāmaṃ: {0}.
 5364	Zotero imaṃ kuñcikaṃ paṭikkhipi: sā micchā vā, nivattitā vā, kañci potthakālayaṃ paṭhituṃ ananuññātā vā. Sā puna na pesīyati; yuttāya kuñcikāya saṃyojehi.
-5365	Zotero BookProof-payogaṃ puna pucchanato pure āgametuṃ yāci. Pubbe paṭhitāni nibandhanāni labbhantiyeva; katipayamuhuttānaṃ accayena puna dassehi.
-5366	Zotero-jāla-API pāpuṇituṃ na sakkā. Pubbe paṭhitāni nibandhanāni labbhantiyeva; saṃyojane paccāgate puna dassehi.
+5365	Zotero BookProof-payogaṃ puna pucchanato pure āgametuṃ yāci. Pubbe paṭhitāni nibandhanāni labbhantiyeva; katipayamuhuttānaṃ accayena navīkarohi.
+5366	Zotero-jāla-API pāpuṇituṃ na sakkā. Pubbe paṭhitāni nibandhanāni labbhantiyeva; saṃyojane paccāgate navīkarohi.
 5367	Zotero-jāla-API yena ākārena paṭivacanaṃ adāsi, taṃ BookProof na paṭhati.
 5368	Zotero-jāla-API na saṃyojitaṃ.
 5369	Imasmiṃ yante kuñcikaṃ dhārehi
 5370	Imasmiṃ yante BookProof-payogassa surakkhito guyhakoso natthi, tasmā kuñcikā na dhārīyissati: yāva BookProof na pidahīyati, tāvadeva rakkhīyati, cakke na kadāci likhīyati.
-5371	Dhāritā kuñcikā yāva visaṃyojanā imassa yantavidhānassa surakkhite guyhakose (Credential Manager, Keychain, Secret Service vā) rakkhīyati, puna dassaneyeva ca Zotero-potthakālayaṃ pesīyati. Aññathā yāva BookProof na pidahīyati, tāvadeva kuñcikā rakkhīyati.
+5371	Dhāritā kuñcikā yāva visaṃyojanā imassa yantavidhānassa surakkhite guyhakose (Credential Manager, Keychain, Secret Service vā) rakkhīyati, navīkaraṇeyeva ca Zotero-potthakālayaṃ pesīyati. Aññathā yāva BookProof na pidahīyati, tāvadeva kuñcikā rakkhīyati.
 5372	Imissā nisajjāya kiñci Secret Service (yathā GNOME Keyring vā KWallet vā) secret-tool-dvārena paṭivacanaṃ na deti, tasmā kuñcikā na dhārīyissati: yāva BookProof na pidahīyati, tāvadeva rakkhīyati, cakke na kadāci likhīyati.
 5373	BookProof tava Zotero-potthakālaye paṭhatiyeva. Taṃ potthakapāṭhaṃ na kadāci peseti, tava potthakālayañca na kadāci parivatteti. Visaṃyojanaṃ kuñcikaṃ apaneti, kammante ṭhitāni sabbāni nibandhanāni ca uddharaṇāni ca rakkhati.
-5374	Zotero-jāla-API-kuñcikā imasmiṃ yante dhāritā. Tāya saṃyojetuṃ puna dassehi.
+5374	Zotero-jāla-API-kuñcikā imasmiṃ yante dhāritā. Tāya saṃyojetuṃ navīkarohi.
 5375	Yāva visaṃyojanā kuñcikā imasmiṃ yante dhāritā.
 5376	Yantavidhānassa guyhakoso kuñcikaṃ rakkhituṃ paṭikkhipi, tasmā sā na dhārīyissati, yāva BookProof na pidahīyati, tāvadeva tiṭṭhati.
-5377	Yantavidhānassa guyhakoso dhāritaṃ kuñcikaṃ dātuṃ paṭikkhipi, tasmā Zotero-potthakālayaṃ kiñci na pesitaṃ. Pavesaṃ anujānitvā puna dassehi, kuñcikāya vā saṃyojehi.
+5377	Yantavidhānassa guyhakoso dhāritaṃ kuñcikaṃ dātuṃ paṭikkhipi, tasmā Zotero-potthakālayaṃ kiñci na pesitaṃ. Pavesaṃ anujānitvā puna navīkarohi, kuñcikāya vā saṃyojehi.
 5378	Zotero-jāla-API visaṃyojitaṃ, yantavidhānassa pana guyhakoso kuñcikaṃ apanetuṃ paṭikkhipi. BookProof taṃ puna na yojessati; tattha “{0}” iti vatthuṃ apanehi.
 5379	Zotero-jāla-API visaṃyojitaṃ, tassa kuñcikā ca apanītā; rakkhitāni uddharaṇāni aparivattitāni.
 5380	Rakkhitā Zotero-jāla-API-kuñcikā natthi. Kuñcikāya saṃyojehi.

@@ -31,8 +31,8 @@
 3331	Ganthāvali
 3332	Sīsaṃ
 3333	Uddhaṭāni pākaṭaṃ āropitāni ca nibandhanāni {0} iti rītiyā {1} iti ettha lekhasūciyā ṭhāne ekena kammena pakkhipati; “Nivattehi” taṃ paṭinivatteti.
-3334	Vatthūni: {0} · sambandhāni uddharaṇāni: {1}
-3335	Vajjitāni sambandhāni uddharaṇāni: {0}, yasmā tesaṃ pāṭho potthakassa paṭhanakkame (spine) idāni natthi.
+3334	Vatthūni: {0} · sambaddhāni uddharaṇāni: {1}
+3335	Vajjitāni sambaddhāni uddharaṇāni: {0}, yasmā tesaṃ pāṭho potthakassa paṭhanakkame (spine) idāni natthi.
 3336	Vatthūni
 3337	… aññāni ca vatthūni: {0}.
 3338	Ganthāvaliṃ pakkhipa
@@ -47,7 +47,7 @@
 3347	Lekhasūciyā ṭhāne
 3348	Potthakassa ante
 3349	Attano lekhe
-3350	Imā vavatthā kammantena saha rakkhīyanti. Vijjamānāya nipphāditaganthāvaliyā vikāre yojetuṃ tassā ca uddharaṇāni ekato navīkātuṃ “Uddharaṇāni puna dassehi” iti pīḷehi.
+3350	Imā vavatthā kammantena saha rakkhīyanti. Vijjamānāya nipphāditaganthāvaliyā vikāre yojetuṃ tassā ca uddharaṇāni ekato navīkātuṃ “Navīkarohi” iti pīḷehi.
 3351	Imāni nibandhanāni anuddhaṭānipi āropehi
 3352	Paṭhamaṃ uddharaṇaṃ sambandhehi, ganthāvalivavatthāsu vā nibandhanāni uccina.
 3353	Lekhasūciṃ potthakassa paṭhanakkame ṭhite paricchede ṭhapehi, ganthāvalivavatthāsu vā aññaṃ ṭhānaṃ uccina.
@@ -57,7 +57,7 @@
 3357	{0} ganthāvaliṃ na vavatthapeti, tasmā yāva sā kammantassa rīti hoti, tāva “Ganthāvaliṃ pakkhipa” paṭikkhittaṃ.
 3358	Ṭhānaṃ: {0}
 3359	Vavatthā yojehi
-3360	Ganthāvalivavatthā kammante rakkhitā. Yāva “Ganthāvaliṃ pakkhipa” vā “Puna dassehi” vā tā yojeti, tāva potthako avikato.
+3360	Ganthāvalivavatthā kammante rakkhitā. Yāva “Ganthāvaliṃ pakkhipa” vā “Navīkarohi” vā tā yojeti, tāva potthako avikato.
 3361	Rītiyo pariyesa
 3362	Uddharaṇarītiyo
 3363	Pariyesanassa anurūpā rīti natthi.
@@ -84,13 +84,13 @@
 3384	Pubbadassane adassitāni: {0}
 3385	Uddharaṇānaṃ ganthāvaliyā ca pubbadassanāya rītiṃ uccina.
 3386	Potthake uddharaṇāni (ādito {0} / {1})
-3387	Potthake ajjāpi sambandhāni uddharaṇāni natthi; ganthāvali potthakālayassa ādinibandhanāni dasseti.
+3387	Potthake ajjāpi sambaddhāni uddharaṇāni natthi; ganthāvali potthakālayassa ādinibandhanāni dasseti.
 3388	Kammante pubbadassanāya nissayā natthi.
 3389	Ayaṃ rīti ganthāvaliṃ na vavatthapeti.
 3390	Pubbadassanaṃ dassetuṃ na sakkā: {0}
 3391	Rītiṃ yojehi
 3392	Idāni kammantassa uddharaṇarīti {0}. Potthake uddharaṇapāṭho avikato.
-3393	BookProof-payogena nipphāditāni uddharaṇāni nipphāditaganthāvaliñca {0} ({1}) iti rītiyā potthakassa vattamānena paṭhanakkamena puna dasseti, yathā tesaṃ saṅkhyā, ṭhānāni, vassapaccayā ca potthakaṃ anuvattanti. Sambandho uddharaṇapāṭho tayā sampāditāni ca nipphāditauddharaṇāni yathālikhitāni tiṭṭhanti. Yāva na yojesi, tāva kiñci na vikarīyati; yojanaṃ ekaṃ kammaṃ, “Nivattehi” taṃ paṭinivatteti.
+3393	BookProof-payogena nipphāditāni uddharaṇāni nipphāditaganthāvaliñca {0} ({1}) iti rītiyā potthakassa vattamānena paṭhanakkamena puna dasseti, yathā tesaṃ saṅkhyā, ṭhānāni, vassapaccayā ca potthakaṃ anuvattanti. Sambaddho uddharaṇapāṭho tayā sampāditāni ca nipphāditauddharaṇāni yathālikhitāni tiṭṭhanti. Yāva na yojesi, tāva kiñci na vikarīyati; yojanaṃ ekaṃ kammaṃ, “Nivattehi” taṃ paṭinivatteti.
 3394	Vikārā: {0}; lekhā: {1}.
 3395	Nipphāditāni uddharaṇāni ganthāvali ca pageva kammantassa rītiyā potthakassa ca paṭhanakkamena samenti.
 3396	Uddharaṇaṃ {0} · {1}#{2}
@@ -104,17 +104,17 @@
 3404	Pacchā: {0}
 3405	(natthi)
 3406	Yathālikhitaṃ rakkhitaṃ
-3407	Sabbāni nipphāditauddharaṇāni ganthāvali ca puna dassetuṃ sakkā.
-3408	{0}#{1} iti ettha sambandho pāṭho “{2}” iti tiṭṭhati; rīti “{3}” iti dasseti.
+3407	Sabbāni nipphāditauddharaṇāni ganthāvali ca navīkātuṃ sakkā.
+3408	{0}#{1} iti ettha sambaddho pāṭho “{2}” iti tiṭṭhati; rīti “{3}” iti dasseti.
 3409	{0}#{1} iti ettha nipphāditauddharaṇaṃ “{2}” iti sampāditaṃ tiṭṭhati; rīti “{3}” iti dasseti.
-3410	{0}#{1} iti ettha nipphāditauddharaṇaṃ sambandhassa uddharaṇapāṭhassa anto hoti, “{2}” iti ca tiṭṭhati; rīti “{3}” iti dasseti.
+3410	{0}#{1} iti ettha nipphāditauddharaṇaṃ sambaddhassa uddharaṇapāṭhassa anto hoti, “{2}” iti ca tiṭṭhati; rīti “{3}” iti dasseti.
 3411	{0}#{1} iti etassa rīti kiñci pāṭhaṃ na dasseti, taṃ yathālikhitaṃ tiṭṭhati.
 3412	{0}#{1} iti ettha nipphāditaganthāvaliyaṃ nipphāditavatthūhi aññampi atthi, tasmā sā yathālikhitā tiṭṭhati.
 3413	{0}#{1} iti ettha nipphāditaganthāvali suddhapāṭhena sīsena nārabhati, tasmā tassā sīsaṃ “{2}” yathālikhitaṃ tiṭṭhati, na rakkhitaṃ “{3}”.
 3414	{0}#{1} iti ettha nipphāditauddharaṇassa adhoṭippaniyaṃ “{2}” iti uddharaṇato aññampi atthi, tasmā sā yathālikhitā tiṭṭhati; rīti pāṭhe “{3}” iti dasseti.
-3415	Punadassanaṃ yojehi
-3416	Puna dassitāni uddharaṇāni ganthāvalivatthūni ca: {0}; lekhā: {1}.
-3417	Punadassanaṃ sodhitaṃ vikaroti. Sodhitassa lekhaṃ uccina; mūlaṃ PDF-paṇṇañca paṭhanamattāni.
+3415	Navīkaraṇaṃ yojehi
+3416	Navīkatāni uddharaṇāni ganthāvalivatthūni ca: {0}; lekhā: {1}.
+3417	Navīkaraṇaṃ sodhitaṃ vikaroti. Sodhitassa lekhaṃ uccina; mūlaṃ PDF-paṇṇañca paṭhanamattāni.
 3418	Ganthanibandhanānaṃ ānayanaṃ gaṇakayantapayoge labbhati.
 3419	Imassa yantassa potthakālayo
 3420	Kammantassa potthakālayo
@@ -125,7 +125,7 @@
 3425	Ānayane vivaṭe imassa yantassa potthakālayo vikato. Vattamānāni nibandhanāni passituṃ ānayanaṃ puna ārabha.
 3426	Imassa yantassa potthakālayaṃ paṭhituṃ na sakkā.
 3427	Paṭhamaṃ kammante ganthanibandhanāni ānehi.
-3428	“{0}” pāṭhaṃ avikaritvā nibandhanehi sambandhaṃ, saṅkhyā: {1}.
+3428	“{0}” iti pāṭho avikatoyeva nibandhanehi sambaddho, saṅkhyā: {1}.
 3429	Nibandhanaṃ gavesa
 3430	Ganthanibandhanāni
 3431	Ṭhānaniddeso natthi
@@ -139,7 +139,7 @@
 3439	Sambandhehi
 3440	{1} iti ettha uddharaṇapāṭho “{0}”. Pāṭho puna na likhīyati.
 3441	muddanavāro {0}
-3442	Imasmiṃ kammante sambandhāni uddharaṇāni natthi.
+3442	Imasmiṃ kammante sambaddhāni uddharaṇāni natthi.
 3443	Visaṃyojehi
 3444	Uccinite uddharaṇāni
 3445	Imasmiṃ lekhe uddharaṇāni
@@ -156,7 +156,7 @@
 3456	Adho nehi
 3457	Apanehi
 3458	Āropehi
-3459	Uccinite ekaṃ sambandhaṃ uddharaṇaṃ natthi. Taṃ uccina, “Vijjamānaṃ sambandhehi” iti vā pāṭhaṃ sambandhehi.
+3459	Uccinite ekaṃ sambaddhaṃ uddharaṇaṃ natthi. Taṃ uccina, “Vijjamānaṃ sambandhehi” iti vā pāṭhaṃ sambandhehi.
 3460	“{0}” navīkataṃ, uddhaṭanibandhanāni: {1}; pāṭho avikato.
 3461	{0} iti ettha lekhasūciyā ṭhāne. Uddharaṇaṃ attano pāṭhassa “{1}” iti bhāsāya dassīyati.
 3462	Uccinitapāṭho: “{0}”
@@ -196,14 +196,14 @@
 3496	Potthake nipphāditaganthāvali natthi.
 3497	Ganthāvaliṃ gaccha
 3498	{0} iti ettha ganthāvali vivaṭā.
-3499	Piṭṭhacchāyāya pāṭhatalato niddesasaññāṇāni gaṇha, ekekaṃ attano piṭṭhacchāyāya saṃsanda, tato nicchinehi vā sodhehi vā. Diṭṭhā anumitā ca vohārā yāva na nicchinesi, tāva anicchitā tiṭṭhanti; piṭṭhacchāyā paṭhīyatiyeva.
+3499	Piṭṭhacchāyāya pāṭhatalato niddesasaññāṇāni gaṇha, ekekaṃ attano piṭṭhacchāyāya saṃsandehi, tato nicchināhi vā sodhehi vā. Diṭṭhā anumitā ca vohārā yāva na nicchināsi, tāva anicchitā tiṭṭhanti; piṭṭhacchāyā paṭhīyatiyeva.
 3500	Niddesakkamo
 3501	Paṭhamaṃ piṭṭhacchāyāya niddesakkamaṃ vavatthapehi: nāmaṃ, saṅkhyāto pubbe mudditaṃ upasaggañca (A, B); muddanavārassa mudditapiṭṭhasaṅkhyāya upasaggo na dātabbo.
 3502	Kamassa nāmaṃ
 3503	Saññāṇassa upasaggo
 3504	Kamaṃ vavatthapehi
 3505	Piṭṭhacchāyāto ānehi
-3506	Nicchinehi
+3506	Nicchināhi
 3507	Vohāraṃ sodhehi
 3508	Imissaṃ piṭṭhacchāyāyaṃ āropehi
 3509	Vohāro
@@ -275,10 +275,10 @@
 3575	Potthake pageva piṭṭhāvali vā piṭṭhasaññāṇāni vā santi, tāni ca rakkhitāni; niddesā paṭhanīyasaññāṇāniyeva.
 3576	{0} ganthassa sammatakkamo, na ekassa muddanavārassa piṭṭhagaṇanaṃ, tasmā piṭṭhāvali na likhitā.
 3577	Potthake maggadesakalekho natthi, tasmā piṭṭhāvali na likhitā.
-3578	1094a1 vā A19 vā iti ādiṃ sammataniddesaṃ sodhite, mūle, piṭṭhacchāyāyañca saṃsanda. Ekassa kamassa samānā vohārā ujukaṃ samenti; añño kamo tayā thirīkatāhi anurūpatāhiyeva labbhati, na kadāci sadisapāṭhena. Avijjamānāni, punaruttāni, saṅkitāni, ekassa anekāni, viruddhāni ca anurūpāni āvaliyaṃ dassīyanti, nānumīyanti. Anurūpassa dassanaṃ tassa pabhavassa khaṇḍameva cāleti.
+3578	1094a1 vā A19 vā iti ādiṃ sammataniddesaṃ sodhite, mūle, piṭṭhacchāyāyañca saṃsandehi. Ekassa kamassa samānā vohārā ujukaṃ samenti; añño kamo tayā thirīkatāhi anurūpatāhiyeva labbhati, na kadāci sadisapāṭhena. Avijjamānāni, punaruttāni, saṅkitāni, ekassa anekāni, viruddhāni ca anurūpāni āvaliyaṃ dassīyanti, nānumīyanti. Anurūpassa dassanaṃ tassa pabhavassa khaṇḍameva cāleti.
 3579	Saṃsandanīyā pabhavā
 3580	Piṭṭhacchāyā
-3581	Saṃsanda
+3581	Saṃsandehi
 3582	Saṃsandanāya ekampi pabhavaṃ uccina.
 3583	Yathātathāni {0}, saṃsayitāni {1}, aparipuṇṇāni {2}, aṭṭhapitāni {3}, avijjamānāni {4}, viruddhāni {5}.
 3584	Ekassa ṭhānaniddesassa anekāni anurūpāni ettha: {0}; ṭhānaṃ uccina.

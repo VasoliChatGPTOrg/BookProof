@@ -4,11 +4,11 @@
 2104	“{0}” iti XPath-vākyaṃ “{1}” iti kiccaṃ avhayati, taṃ XPath 1.0-kiccaṃ na hoti.
 2105	“{0}” iti XPath-vākyassa anurūpāni aṅgāni mariyādaṃ atikkamanti: ekasmiṃ lekhe {1}, potthake {2}. Nīhaṭe tassa yojanato pubbe taṃ parimitaṃ karohi.
 2106	“{0}” iti XPath-vākye nānāniyatākārā mariyādaṃ atikkamanti: {1}. Nīhaṭe tassa yojanato pubbe taṃ parimitaṃ karohi.
-2107	“{0}” iti XPath-vākyaṃ “{1}” iti “{2}” iti saññāhi saha re:test-kiccassa deti; so g ca i ca saññāhi yutto niyatākāro na hoti.
+2107	“{0}” iti XPath-vākyaṃ “{1}” iti ākāraṃ “{2}” iti saññāhi saha re:test-kiccassa deti; so g ca i ca saññāhi yutto niyatākāro na hoti.
 2108	“{0}” iti XPath-vākyaṃ nivāritaṃ: “{1}” iti niyatākāro ekasmiṃ pāṭhe {2} ms atikkami.
 2109	“{0}” iti XPath-vākye “{1}” iti upasaggo atthi, tassa nibbacanaṃ natthi. Nibbacanayuttā upasaggā: {2}.
-2110	“{0}” iti XPath-vākyaṃ pāṭhe, visesanāni, aññe vā gaṇṭhī uccināti, ye aṅgāni na honti.
-2111	“{0}” iti XPath-vākye “{1}” iti aniyatapadaṃ atthi; racanāsañjānane aniyatapadāni na santi.
+2110	“{0}” iti XPath-vākyaṃ pāṭhe, visesanāni, aññāni vā vatthūni uccināti, yāni aṅgāni na honti.
+2111	“{0}” iti XPath-vākye “{1}” iti aniyatapadaṃ atthi; saṇṭhānagavesane aniyatapadāni na santi.
 2112	Muddanassa dosaparikkhāya .zip-paṇṇaṃ uccina.
 2113	Muddanassa .pdf-paṇṇaṃ uccina.
 2114	Muddanavidhānassa .bpprint-paṇṇaṃ uccina.
@@ -27,7 +27,7 @@
 2127	Idaṃ paṇṇaṃ OPF-bhaṇḍikālekho na hoti.
 2128	OPF-paṇṇe muddanāya upakārakaṃ nidānaṃ natthi.
 2129	Muddanamattaṃ CSS, panti {0}: @import na yojīyati, yasmā muddanamattaṃ CSS aññaṃ rītipattaṃ na āneti.
-2130	Muddanamatte CSS-pāṭhe piṇḍo, pāṭho, ṭippanī, koṭṭhako vā apihito; tato kiñci na yojīyati.
+2130	Muddanamatte CSS-pāṭhe piṇḍo, pāṭho, ṭippanī, koṭṭhako vā na pihito; tato kiñci na yojīyati.
 2131	Muddanamattaṃ CSS, panti {0}: “{1}” na yojīyati, yasmā muddanamattaṃ CSS kiñci upakaraṇaṃ na niddisati.
 2132	Muddanamattaṃ CSS, panti {0}: {1} na yojīyati. Muddanamattaṃ CSS rītividhī, @media, @supports, @page ca gaṇhāti.
 2133	Muddanamattaṃ CSS, panti {0}: “{1}” na yojīyati, yasmā taṃ yantalekhaṃ pavatteyya, attano agghaṃ vā gūheyya.
@@ -41,9 +41,9 @@
 2141	Piṭṭhagaṇanāya vacanāni mariyādaṃ atikkamanti: {0}; tato paraṃ vacanāni na yojīyanti.
 2142	Vidhāne PDF/UA-1 vuttaṃ, paṇṇaṃ pana taṃ na paṭijānāti.
 2143	{0} × {1} mm
-2144	Paṇṇaṃ {0} iti paṭijānāti, taṃ pana virujjhati: {1}
+2144	Paṇṇaṃ {0} iti paṭijānāti, tena pana virujjhati: {1}
 2145	Vidhāne {0} vuttaṃ, paṇṇaṃ pana {1} iti paṭijānāti.
-2146	Paṇṇaṃ {0} iti paṭijānāti. Sā muddanakārakassa paṭiññā; idha upari vuttāniyeva kāraṇāni parikkhitāni. veraPDF iti ādi añño parikkhako idaṃ paṇṇaṃ na parikkhi.
+2146	Paṇṇaṃ {0} iti paṭijānāti. Sā muddanakārakassa paṭiññā; idha upari vuttāniyeva kāraṇāni parikkhitāni. veraPDF iti ādiko añño parikkhako idaṃ paṇṇaṃ na parikkhi.
 2147	Lañchitapaṇṇe paṭinidhipāṭhena vinā rūpāni: {0}; potthakassa rūpānaṃ tāni vaṇṇento alt-pāṭho dātabbo.
 2148	{0} iti muddakkharaṃ paṇṇe na antoṭhapitaṃ; dassako vā muddanayantaṃ vā taṃ attano muddakkharena ādisati.
 2149	Paṇṇe muddakkharāni: {0}, antoṭhapitāni {1}, ekadesā {2}: {3}.
@@ -56,17 +56,17 @@
 2156	bhāsaṃ na vadati.
 2157	attano pāṭho saññitoti na vadati.
 2158	nīhaṭassa adhippāyaṃ na vadati.
-2159	racanārukkho natthi.
+2159	saṇṭhānarukkho natthi.
 2160	XMP-nidānaṃ natthi.
 2161	Vidhāne bahimuddanaṃ {0} mm vuttaṃ, paṇṇe pana bahimuddanacaturassaṃ natthi: tassa piṭṭhāni chede niṭṭhanti.
 2162	natthi
 2163	anulomatā natthi
-2164	Vidhānaṃ lañchitaṃ PDF-paṇṇaṃ icchati, paṇṇe pana racanārukkho natthi.
+2164	Vidhānaṃ lañchitaṃ PDF-paṇṇaṃ icchati, paṇṇe pana saṇṭhānarukkho natthi.
 2165	Paṇṇe piṭṭhāni: {0}; pattacaturassaṃ {1}, chedacaturassaṃ {2}, bahimuddanacaturassaṃ {3}.
 2166	Paṇṇe piṭṭhassa {0} parimāṇaṃ {1}; vidhāne {2} × {3} mm vuttaṃ.
 2167	Lañchitapaṇṇe sīsakoṭṭhakena vinā koṭṭhakāvaliyo: {0}.
-2168	Paṇṇaṃ lañchitaṃ: racanaṅgāni {0} ({1}).
-2169	Antoṭhapitassa chadanassa yuttaṃ paṇṇanāmaṃ anuññātaṃ rūpañca bhavitabbaṃ, paramaṃ parimāṇaṃ 1 MiB.
+2168	Paṇṇaṃ lañchitaṃ: saṇṭhānaṅgāni {0} ({1}).
+2169	Antoṭhapitassa chadanassa yuttaṃ paṇṇanāmaṃ anuññātaṃ rūpañca icchitabbaṃ, paramaṃ parimāṇaṃ 1 MiB.
 2170	“{0}” iti pakāsanadivaso 2026-05-01 iti īdiso divaso na hoti. PDF-paṇṇaṃ pakāsanadivasaṃ na vadati.
 2171	Uccinitapiṭṭhāni na vuttāni. Yathāruci piṭṭhapadese tāni niddisa, yathā 5-9, 12 vā 20-, sabbāni vā piṭṭhāni uccina.
 2172	Yathāruci piṭṭhapadese “{0}” kiñci piṭṭhaṃ na niddisati. Piṭṭhasaṅkhyā padese ca likha, yathā 5-9, 12 vā 20-.
@@ -74,7 +74,7 @@
 2174	Yathāruci piṭṭhapadeso “{0}” pacchimaṃ piṭṭhaṃ ({1}) atikkamati. Nīhaṭaṃ tasmiṃ piṭṭhe niṭṭhāti.
 2175	“{0}” iti agghāpanaṃ 0 paṭṭhāya yāva {1} tārakānaṃ saṅkhyā na hoti. PDF-paṇṇaṃ agghāpanaṃ na vadati.
 2176	Vidhānaṃ chadanaṃ vajjeti, tasmā chadanādesarūpaṃ na muddīyati.
-2177	Potthakassa attano chadanapiṭṭhaṃ atthi, vidhānañca taṃ icchati, tasmā chadanādesarūpaṃ na muddīyati. Ādesaṃ muddetuṃ “Pabhavassa chadanarūpaṃ paṭhamaṃ gaṇha” iti nirodhehi.
+2177	Potthakassa attano chadanapiṭṭhaṃ atthi, vidhānañca taṃ icchati, tasmā chadanādesarūpaṃ na muddīyati. Ādesaṃ muddetuṃ “Pabhavassa chadanarūpaṃ paṭhamaṃ gaṇha” iti nivārehi.
 2178	Vidhānaṃ chadanassa ṭhāne abhidhānapiṭṭhaṃ karoti, tasmā chadanādesarūpaṃ na muddīyati.
 2179	Aviññātā muddanavavatthā: {0}
 2180	“{0}” iti muddanavavatthā {1} iti agghaṃ na paṭiggaṇhāti.
@@ -85,7 +85,7 @@
 2185	Pakāsanadivaso
 2186	Pakāsako
 2187	Ganthamālā
-2188	Yathāruci pattaparimāṇassa antā {0} mm paṭṭhāya yāva {1} mm bhavitabbā.
+2188	Yathāruci pattaparimāṇassa antā {0} mm paṭṭhāya yāva {1} mm vaṭṭanti.
 2189	Muddanassa dosaparikkhā vivaṭapotthakato pabhavato ca aññasmiṃ paṇṇe rakkhitabbā.
 2190	Muddane likhitabbaṃ piṭṭhaṃ natthi.
 2191	Likhitaṃ PDF-paṇṇaṃ tassa pāṭhassa parikkhāya puna paṭhituṃ na sakkā.
@@ -98,7 +98,7 @@
 2198	Muddanārocanaṃ vivaṭapotthakato pabhavato ca aññasmiṃ paṇṇe rakkhitabbaṃ.
 2199	Rakkhitabbānaṃ muddanavidhānānaṃ paramā saṅkhyā: {0}.
 2200	Vārassa {0} muddanavidhānapaṇṇāni ananuññātāni.
-2201	Ekeko yathāruci pariyanto 0 paṭṭhāya yāva {0} µm bhavitabbo.
+2201	Ekeko yathāruci pariyanto 0 paṭṭhāya yāva {0} µm vaṭṭati.
 2202	Imasmiṃ gaṇakayante muddanupaṭṭhānaṃ natthi.
 2203	Muddanayantaṃ muddanaṃ na paṭiggaṇhi: {0}
 2204	Taṃ na paṭivadati.
@@ -153,7 +153,7 @@
 2253	Muddanāya āropitaṃ
 2254	Paṭiyāditaṃ nīhaṭaṃ
 2255	Pabhavo
-2256	Kammaṭṭhāne saṃsanda
+2256	Kammaṭṭhāne saṃsandehi
 2257	vikatā piṇḍā: {0}
 2258	Vikāre uccinite tassa piṭṭhaṃ dissati. Enter dvikkhattuṃ phusanaṃ vā EPUB-potthake tassa pabhavaṃ vivarati.
 2259	Vikāro
@@ -164,7 +164,7 @@
 2264	Sakale muddane paṭiyādite vikārānaṃ āvali dissati.
 2265	{0}. Pabhavo: {1} Paṭiyāditaṃ nīhaṭaṃ: {2}
 2266	[abhejjantarāni: {0}]
-2267	Racanā
+2267	Saṇṭhānaṃ
 2268	Rīti
 2269	Muddanāya vikatā potthakassa piṇḍā: {0}. EPUB-potthako yathābhūto tiṭṭhati.
 2270	Pāṭho
@@ -191,7 +191,7 @@
 2291	Vitthārikaṃ
 2292	yanta-px
 2293	didot
-2294	Anto
+2294	Pariyosānaṃ
 2295	Potthakassa ante
 2296	Paricchedassa ante
 2297	Pattānurūpaṃ
@@ -210,7 +210,7 @@
 2310	N-piṭṭhajālaṃ
 2311	Natthi
 2312	Pakati
-2313	Niruddhaṃ
+2313	Nivāritaṃ
 2314	Vajjehi
 2315	Piṭṭhacchedo
 2316	Piṭṭhasaṅkhyā
@@ -226,7 +226,7 @@
 2326	pt
 2327	Dakkhiṇapiṭṭhaṃ
 2328	Dakkhiṇaṃ
-2329	Vidhi
+2329	Rekhā
 2330	Uccinitaṃ
 2331	Paṭipāṭiyā
 2332	Serbikā: Kirillikā → Lātinikā
@@ -234,7 +234,7 @@
 2334	Puṭo 16
 2335	Puṭo 32
 2336	Yathāruci puṭo
-2337	Alaṅkatā virāmasaññā
+2337	Bhāsānugatā virāmasaññā
 2338	Yathāpotthakaṃ
 2339	Pabhavo / vijjamānaṃ
 2340	Upari
@@ -260,7 +260,7 @@
 2360	Thambhantaraṃ
 2361	Thambhā
 2362	Pubbe ca pacchā ca
-2363	Paṭiyādanavikāre saṃsanda
+2363	Paṭiyādanavikāre saṃsandehi
 2364	Mudditā mātikā
 2365	Parivattanārocanaṃ
 2366	Paṭilipiyo

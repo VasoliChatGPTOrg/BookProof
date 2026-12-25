@@ -1,4 +1,4 @@
 AutomationText.AutomationReport	Ārocanaṃ nīhara
-AutomationText.AutomationReportExported	Vīmaṃsāya ārocanaṃ nīhaṭaṃ; vikārā: {0}; lakkhaṃ: {1}.
+AutomationText.AutomationReportExported	Vīmaṃsāya ārocanaṃ {1} iti paṇṇe nīhaṭaṃ; vikārā: {0}.
 PreparationText.ChooseAutomationReportDestination	Vīmaṃsāya ārocanassa .json-paṇṇaṃ uccina.
 PreparationText.TheAutomationReportMustUseADifferentPath	Vīmaṃsāya ārocanaṃ vivaṭapotthakato pabhavato ca aññasmiṃ paṇṇe rakkhitabbaṃ.

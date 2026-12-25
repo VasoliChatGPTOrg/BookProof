@@ -15,10 +15,10 @@
 3615	{0}: na dassīyati; anurūpaṃ passituṃ tassa khaṇḍaṃ dassehi.
 3616	{0}: tattha aniṭṭhito pubbalekho atthi; paṭhamaṃ taṃ yojehi vā chaḍḍehi vā.
 3617	{0} dassīyati, pabhavo: {1}.
-3618	Pavattaṃ yuttiparikkhāvidhānaṃ uddharaṇassa āvassakaṃ span-aṅgañca ID-visesanañca nānujānāti.
-3619	Pavattaṃ yuttiparikkhāvidhānaṃ ṭippanīrītiyā uddharaṇassa āvassakāni ṭippanīlañchanāni nānujānāti: a, aside, p, span iti aṅgāni, id, href, epub:type, role, xmlns:epub iti visesanāni ca.
-3620	Potthake janitā ganthāvali {0} iti lekhe atthiyeva, ekasmiñca potthake ekāyeva hoti. Aññaṃ janetuṃ paṭhamaṃ taṃ sampādehi vā apanehi vā.
-3621	Imasmiṃ lekhe janitā ganthāvali atthiyeva, ekasmiñca potthake ekāyeva hoti. Aññaṃ janetuṃ paṭhamaṃ taṃ sampādehi vā apanehi vā.
+3618	Vattamānaṃ yuttiparikkhāvidhānaṃ uddharaṇassa āvassakaṃ span-aṅgañca ID-visesanañca nānujānāti.
+3619	Vattamānaṃ yuttiparikkhāvidhānaṃ ṭippanīrītiyā uddharaṇassa āvassakāni ṭippanīlañchanāni nānujānāti: a, aside, p, span iti aṅgāni, id, href, epub:type, role, xmlns:epub iti visesanāni ca.
+3620	Potthake nipphāditā ganthāvali {0} iti lekhe atthiyeva, ekasmiñca potthake ekāyeva hoti. Aññaṃ nipphādetuṃ paṭhamaṃ taṃ sampādehi vā apanehi vā.
+3621	Imasmiṃ lekhe nipphāditā ganthāvali atthiyeva, ekasmiñca potthake ekāyeva hoti. Aññaṃ nipphādetuṃ paṭhamaṃ taṃ sampādehi vā apanehi vā.
 3622	Ganthāvali piṇḍānaṃ antare vā khaṇḍikāya sīmāyaṃ vā ṭhapetabbā, na sīsassa vā āvaliyā vā koṭṭhakāvaliyā vā pantigatassa aṅgassa vā anto.
 3623	Potthake niṇṇītāni uddharaṇāni vā visuṃ gahitāni nibandhanāni vā natthi. Uddharaṇaṃ sambandhehi, ganthāvaliyā vavatthāsu vā nibandhanāni uccina.
 3624	Ayaṃ rīti sabbāni uddhaṭāni nibandhanāni suññāni katvā dasseti, tasmā ganthāvali na pakkhittā. Nibandhanānaṃ nidānaṃ paripūrehi, aññaṃ vā rītiṃ uccina.
@@ -30,9 +30,9 @@
 3630	Lekhasūci aññassa uddharaṇassa pāṭhe ṭhitā. Taṃ tassa uddharaṇassa pure vā pacchā vā ṭhapehi.
 3631	Ayaṃ lekho potthakassa paṭhanakkame (spine) natthi, tasmā tasmiṃ uddharaṇaṃ neva gaṇīyeyya na ganthāvaliyaṃ dissetha. Uddharaṇaṃ paṭhanakkamassa lekhe āropehi.
 3632	Uddharaṇāni navīkātuṃ paṭhamaṃ {0} iti lekhassa pubbalekhaṃ yojehi vā chaḍḍehi vā; navīkaraṇaṃ taṃ lekhaṃ puna likhati.
-3633	Potthakassa paṭhanakkame uddharaṇāni natthi, janitā ganthāvalipi natthi, tasmā navīkātabbaṃ natthi. Paṭhamaṃ uddharaṇāni āropehi vā sambandhehi vā.
+3633	Potthakassa paṭhanakkame uddharaṇāni natthi, nipphāditā ganthāvalipi natthi, tasmā navīkātabbaṃ natthi. Paṭhamaṃ uddharaṇāni āropehi vā sambandhehi vā.
 3634	Navīkaraṇassa pubbadassanato pacchā potthako vā tassa uddharaṇāni vā parivattāni. Vattamāne vikāre upaparikkhituṃ puna navīkarohi.
-3635	Uddharaṇarīti imesaṃ nibandhanānaṃ pāṭhaṃ na janeti. Aññāni nibandhanāni uccina, tesaṃ nidānaṃ vā āropehi.
+3635	Uddharaṇarīti imesaṃ nibandhanānaṃ pāṭhaṃ na dasseti. Aññāni nibandhanāni uccina, tesaṃ nidānaṃ vā āropehi.
 3636	Ekissā khaṇḍikāya anto yaṃ uccinitaṃ ID-nāmarahitāni sakalāni pantigatāni aṅgāni dhāreti, uddharaṇapāṭhañca na dhāreti, taṃyeva ādisituṃ sakkā. Uddharaṇaṃ lekhasūciyā ṭhāne āropehi.
 3637	Kammantassa uddharaṇarīti “{0}” imasmiṃ BookProof-payoge na labbhati. Aññaṃ rītiṃ uccina; potthake uddharaṇapāṭho aparivattito.
 3638	Kammantassa ānītaṃ uddharaṇarītiṃ “{0}” paṭhituṃ na sakkā: {1} Aññaṃ rītiṃ uccina; potthake uddharaṇapāṭho aparivattito.
@@ -126,7 +126,7 @@
 3726	Antare sodhiyamāne nisajjā parivattā. Tava vattamānaṃ kammaṃ rakkhitaṃ; puna saṃsandehi.
 3727	Ayaṃ vikāro XHTML-lekhānaṃ sīmaṃ atikkamati. Te lekhe visuṃ visuṃ sampādehi.
 3728	Ayaṃ vikāro purāṇo; puna saṃsandehi.
-3729	Ayaṃ vikāro janitāni piṇḍantarāniyeva phusati. Samantā ṭhitaṃ pāṭhaṃ sampādehi.
+3729	Ayaṃ vikāro nipphāditāni piṇḍantarāniyeva phusati. Samantā ṭhitaṃ pāṭhaṃ sampādehi.
 3730	Ime sodhitassa vinicchaye sampaṭiccha
 3731	+ 
 3732	Sabbā jātiyo
@@ -193,7 +193,7 @@
 3793	Saṃsandanaṃ vattamāne patiṭṭhāpite pabhave vaṇṇeti.
 3794	Saṃsandanaṃ patiṭṭhāpite pabhave vaṇṇeti; sodhitassa pubbalekhā aniṭṭhitā, te na saṃsanditā.
 3795	 · patiṭṭhāpitaṃ / pubbalekhā aniṭṭhitā
-3796	Patiṭṭhāpito pabhavo parivatto. Puna dassite saṃsandanaṃ navīkarīyati.
+3796	Patiṭṭhāpito pabhavo parivatto. Navīkaraṇe saṃsandanaṃ puna karīyati.
 3797	 · purāṇaṃ
 3798	Pantigataṃ
 3799	Vikārā: 24
@@ -286,8 +286,8 @@
 3886	Saṃsandanavatthu: {0}. Vattamānāya āvaliyā vikārā: {1}. Ayaṃ samūho āvaliparissāvanehi paṭicchannepi vikāre saṅgaṇhāti.
 3887	Sodhitaṃ rakkhitaṃ; upaparikkhāvinicchayo likhito.
 3888	Ayaṃ sodhitassa vikāro upaparikkhitoyeva.
-3889	PDF-piṭṭhena {0} saha hatthena parikkhitaṃ · {1:yyyy-MM-dd HH:mm} UTC
-3890	Purimā PDF-parikkhā imassa vikārassa vā pasaṅgassa vā purāṇā. Piṭṭhacchāyaṃ oloketvā puna parikkha.
+3889	PDF-piṭṭhena {0} saha hatthena nicchitaṃ · {1:yyyy-MM-dd HH:mm} UTC
+3890	Purimo PDF-nicchayo imassa vikārassa vā pasaṅgassa vā purāṇo. Piṭṭhacchāyaṃ oloketvā puna nicchināhi.
 3891	{0}: {1}
 3892	Patiṭṭhāpitaṃ saṃsandanaṃ · sodhitassa pubbalekhānaṃ ṭhānaṃ na diṭṭhaṃ
 3893	Vikāro {0} · {1} · Patiṭṭhāpito

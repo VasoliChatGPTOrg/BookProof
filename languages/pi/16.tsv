@@ -20,7 +20,7 @@
 4520	Paṭṭikaṃ samiñjehi vā pasārehi vā
 4521	Saṃsandanākāro
 4522	Sodhanaphalakaṃ
-4523	Pavattaṃ pubbalekhaṃ chaḍḍehi
+4523	Vattamānaṃ pubbalekhaṃ chaḍḍehi
 4524	Kammaṭṭhānaparikkhāre bandha, visuṃ karohi, thirīkarohi, paṭicchādehi vā
 4525	Sampādanākāro
 4526	EPUB-gavesanaphalakaṃ
@@ -30,24 +30,24 @@
 4530	Saṃsandanakammaṭṭhānassa rakkhitaṃ sannivesaṃ āropehi
 4531	Sampādanakammaṭṭhānassa rakkhitaṃ sannivesaṃ āropehi
 4532	Tividha-PDF-kammaṭṭhānassa rakkhitaṃ sannivesaṃ āropehi
-4533	Puna kātabbaṃ pavattaṃ pubbalekhasampādanaṃ natthi; patiṭṭhāpitaṃ kammaṃ puna kātuṃ paṭhamaṃ pubbalekhe yojehi vā chaḍḍehi vā.
-4534	Nivattetabbaṃ pavattaṃ pubbalekhasampādanaṃ natthi; patiṭṭhāpitaṃ kammaṃ nivattetuṃ paṭhamaṃ pubbalekhe yojehi vā chaḍḍehi vā.
+4533	Puna kātabbaṃ vattamānaṃ pubbalekhasampādanaṃ natthi; patiṭṭhāpitaṃ kammaṃ puna kātuṃ paṭhamaṃ pubbalekhe yojehi vā chaḍḍehi vā.
+4534	Nivattetabbaṃ vattamānaṃ pubbalekhasampādanaṃ natthi; patiṭṭhāpitaṃ kammaṃ nivattetuṃ paṭhamaṃ pubbalekhe yojehi vā chaḍḍehi vā.
 4535	Kammaṭṭhānasannivesaṃ yojetuṃ vā rakkhituṃ vā paṭhamaṃ potthakapabhavaṃ vivara.
 4536	Sampādanasannivesaṃ yojetuṃ EPUB-potthakaṃ vivara.
 4537	Tividha-PDF-sannivesatthāya mūlañca sodhitañca PDF-pabhavañca vivara.
 4538	PDF-samīkaraṇaphalakaṃ
-4539	Pavattaṃ pubbalekhaṃ vā patiṭṭhāpitaṃ kammaṃ vā puna karohi
-4540	Potthakasaṅkhepaṃ puna dassehi
+4539	Vattamānaṃ pubbalekhaṃ vā patiṭṭhāpitaṃ kammaṃ vā puna karohi
+4540	Potthakasaṅkhepaṃ navīkarohi
 4541	Vattamānaṃ kammaṭṭhānasannivesaṃ pākatikaṃ karohi
 4542	Pabhavathambhānaṃ parimāṇaṃ akkharaphalakena parivattehi
 4543	Vattamānaṃ EPUB-pabhavaṃ apanehi
 4544	Mūlaṃ OCR-pabhavaṃ apanehi
 4545	Vattamānaṃ kammaṭṭhānasannivesaṃ imasmiṃ kammante rakkha
 4546	Paṭhamaṃ dve vā adhike vā pabhavathambhe dassehi.
-4547	Pavattassa upakaraṇassa chaḍḍetabbo pubbalekho natthi.
+4547	Vattamānassa upakaraṇassa chaḍḍetabbo pubbalekho natthi.
 4548	Tividhaṃ PDF-saṃsandanaṃ
 4549	Duvidhasaṃsandanaṃ
-4550	Pavattaṃ pubbalekhaṃ vā patiṭṭhāpitaṃ kammaṃ vā nivattehi
+4550	Vattamānaṃ pubbalekhaṃ vā patiṭṭhāpitaṃ kammaṃ vā nivattehi
 4551	Yuttiparikkhāphalakaṃ
 4552	{0}: pākatiko sanniveso puna ṭhapito · rakkhitaṭṭhānāni aparivattitāni
 4553	 pākatiko
@@ -63,7 +63,7 @@
 4563	Pidahanato pure paṇṇalekhanaṃ niṭṭhāpīyati…
 4564	Paṇṇalekhanaṃ pavattati. Navāni sampādanāni arakkhitāni tiṭṭhanti.
 4565	Yāva lekhassa parivattanaṃ niṭṭhāti, tāva āgamehi.
-4566	Saṅkhepaṃ puna dassehi
+4566	Saṅkhepaṃ navīkarohi
 4567	Kammantato apanītaṃ: {0}; vikāraṃ thiraṃ kātuṃ rakkha.
 4568	Mūlaṃ attano piṭṭhatulanāya saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Sodhitañca cakke mūlapaṇṇañca aparivattitāni.
 4569	Sodhitaṃ attano sampādanitihāsena saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Mūlañca cakke EPUB-paṇṇañca aparivattitāni; sampādanāni rakkhituṃ paṭhamaṃ nīhara vā rakkha vā.
@@ -144,19 +144,19 @@
 4644	{0} iti nāmaṃ {1} iti nāmena parivattehi (atthayuttaṃ daḷhīkaraṇaṃ; CSS-uccinakā parivatteyyuṃ)
 4645	Bhāsaṃ ṭhapehi
 4646	Lañchanavisesanāni saṇṭhapehi
-4647	Pavattaṃ vidhānaṃ imasmiṃ aṅge ubho bhāsāvisesanāni nānujānāti. “Dāyāgataṃ” vijjamānāni bhāsāvisesanāni apanetuṃ sakkoti.
+4647	Vattamānaṃ vidhānaṃ imasmiṃ aṅge ubho bhāsāvisesanāni nānujānāti. “Dāyāgataṃ” vijjamānāni bhāsāvisesanāni apanetuṃ sakkoti.
 4648	Lekhabhāsāya lakkhaṃ purāṇaṃ.
 4649	Bhāsāya lakkhaṃ idāni alabbhaṃ.
 4650	Pabhavo parivatto. Vattamānassa lakkhassa bhāsāsallāpaṃ puna vivara.
 4651	Aviññāto CSS-guṇo “{0}”.
-4652	Pavattena vidhānena anuññātaṃ visesanaṃ; tassa agghaṃ sayaṃ likha
+4652	Vattamānena vidhānena anuññātaṃ visesanaṃ; tassa agghaṃ sayaṃ likha
 4653	Visesananāmaṃ
 4654	Aggho: {0}
-4655	Pavattavidhānato, potthakato, rītipattato vā gaṇo
+4655	Vattamānavidhānato, potthakato, rītipattato vā gaṇo
 4656	Antalañchanaṃ
 4657	@-vidhi
 4658	CSS-@-vidhi; tassa pubbabhāgañca piṇḍañca sayaṃ paripūrehi
-4659	Pavattena vidhānena anuññātaṃ aṅgaṃ
+4659	Vattamānena vidhānena anuññātaṃ aṅgaṃ
 4660	Potthake yojitaṃ ID
 4661	CSS-guṇo
 4662	CSS-guṇo vā yathāruci guṇo vā; tassa agghaṃ sayaṃ likha
@@ -179,7 +179,7 @@
 4679	Visesanāni yojehi
 4680	Lakkhe bhāsaṃ yojehi
 4681	Lakkhe yojehi
-4682	Pavattena vidhānena anuññātāni visesanāni parivattehi, apanehi, āropehi vā. Parivattitaṃ ID-nāmaṃ sabbesu tassa sambandhesu ca ID-niddesesu ca navīkarīyati; yojitaṃ ID-nāmaṃ apanetuṃ na sakkā, ID-nāmāni ca asādhāraṇāneva tiṭṭhanti. Yojanaṃ aniṭṭhite pubbalekhe iminā vikārena saha ekena kammena patiṭṭhāpeti, taṃ “Nivattehi” paṭinivatteti.
+4682	Vattamānena vidhānena anuññātāni visesanāni parivattehi, apanehi, āropehi vā. Parivattitaṃ ID-nāmaṃ sabbesu tassa sambandhesu ca ID-niddesesu ca navīkarīyati; yojitaṃ ID-nāmaṃ apanetuṃ na sakkā, ID-nāmāni ca asādhāraṇāneva tiṭṭhanti. Yojanaṃ aniṭṭhite pubbalekhe iminā vikārena saha ekena kammena patiṭṭhāpeti, taṃ “Nivattehi” paṭinivatteti.
 4683	<{0}> iti aṅgassa visesanāni
 4684	BCP 47-bhāsālañchanaṃ
 4685	Bhāsāvavatthaṃ uccina.
@@ -234,7 +234,7 @@
 4734	Icchito pantivitthāro thambhehi
 4735	{0} (sampādanāni: {1})
 4736	sr-Latn, sr-Cyrl, en-GB, …
-4737	Pavattaṃ vidhānaṃ ettha bhāsāvisesanāni nānujānāti. “Dāyāgataṃ” tāni apanetuṃ sakkoti.
+4737	Vattamānaṃ vidhānaṃ ettha bhāsāvisesanāni nānujānāti. “Dāyāgataṃ” tāni apanetuṃ sakkoti.
 4738	aviññātā
 4739	Aviññātā bhāsā (suññāni visesanāni)
 4740	Pubbadassanaṃ pubbalekhaṃ karohi
@@ -282,7 +282,7 @@
 4782	XHTML-lañchanaṃ
 4783	Pacchā
 4784	Pacchā · {0}
-4785	Pure
+4785	Pubbe
 4786	Pure · {0}
 4787	Anurūpāni: {0} · paṇṇāni: {1} · Pure / Pacchā · yathālikhito ādesapāṭho (niyatākārassa ādeso natthi)\nVikārā pabhavapubbalekhā tiṭṭhanti. Ādesassa nivattanaṃ sakalaṃ samūhaṃ puna ṭhapeti; “Pubbalekhe yojehi” taṃ patiṭṭhāpeti.
 4788	Ādesassa pubbadassanaṃ
@@ -290,11 +290,11 @@
 4790	Ādiṭṭhāni anurūpāni: {0}, sodhitassa pubbalekhapaṇṇāni: {1} · ādesassa nivattanaṃ samūhaṃ puna ṭhapeti
 4791	Ādesasamūho nivattito · aññe pubbalekhā rakkhitā
 4792	Ādesato pure vattamānāya nisajjāya gavesanaṃ pavattehi.
-4793	Pavatte pubbalekhe ṭhapitāni visodhanasampādanāni: {0} · {1} imaṃ sampādanaṃ nivatteti
+4793	Vattamāne pubbalekhe ṭhapitāni visodhanasampādanāni: {0} · {1} imaṃ sampādanaṃ nivatteti
 4794	Antogatā XHTML-upadesā saṅgayhanti…
 4795	Vattamāno HTML-lekho
 4796	Bhāsāsampādanaṃ nisedhitaṃ.
 4797	Bhāsāya lakkhaṃ parivattaṃ; vattamānaṃ lakkhaṃ uccinitvā puna ghaṭehi.
-4798	{0}: bhāsā pavatte pubbalekhe navīkatā · “Nivattehi” taṃ puna ṭhapeti
+4798	{0}: bhāsā vattamāne pubbalekhe navīkatā · “Nivattehi” taṃ puna ṭhapeti
 4799	{0} · antogatā upadesā: {1}{2} · Enter/Tab pakkhipati, Escape nisedheti
 4800	Visodhanavikārā na uccinitā
