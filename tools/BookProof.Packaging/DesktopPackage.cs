@@ -35,7 +35,7 @@ internal sealed class DesktopPackage( string root )
         var extension = mac ? ".dylib" : ".so";
         foreach ( var file in new[]
         {
-            "BookProof", "BookProof.dll", "BookProof.runtimeconfig.json", "samples/revision.epub",
+            "BookProof", "BookProof.dll", "BookProof.runtimeconfig.json", "samples/revision.epub", "licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt",
             "libhostfxr" + extension, "libpdfium" + extension, "libSkiaSharp" + extension
         } )
         {

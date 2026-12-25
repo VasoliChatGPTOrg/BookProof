@@ -30,6 +30,8 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
             "The bundled PeachPDF license is missing its copyright holder" );
         Assert.True( BundledAssets.License( "PEACHPDF-THIRD-PARTY-LICENSES.md" ).Contains( "Hyphenation patterns", StringComparison.Ordinal ),
             "The bundled PeachPDF notices are missing the hyphenation patterns" );
+        // Issue #673 ("licenses"): the phone and browser heads carry the notices of Skia, HarfBuzz and .NET as the desktop does.
+        Assert.Contains( "HarfBuzz", BundledAssets.License( "PACKAGE-LICENSES.txt" ), StringComparison.Ordinal );
     }
 
     internal void WorkspaceSize( string name, int width, int height, bool touch )
