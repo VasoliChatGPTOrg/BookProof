@@ -28,6 +28,8 @@
     <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
     <Compile Include="../BookProof.App.Tests/GuiCaptureReport.cs" Link="GuiCaptureReport.cs" />
     <Compile Include="../BookProof.App.Tests/StatusTexts.cs" Link="StatusTexts.cs" />
+    <Compile Include="../BookProof.App.Tests/MemoryDocument.cs" Link="MemoryDocument.cs" />
+    <Compile Include="../BookProof.App.Tests/ScriptedStorage.cs" Link="ScriptedStorage.cs" />
     <Compile Include="../BookProof.App.Tests/WorkspacePickerProbe.cs" Link="WorkspacePickerProbe.cs" />
     <Using Include="Xunit" />
     <Using Include="Avalonia" />
