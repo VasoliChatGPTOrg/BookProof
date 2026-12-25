@@ -109,49 +109,44 @@ Suprasliensis, Psalterium Sinaiticum) in a normalized Cyrillic spelling.
 | възложити | to apply a style, a colour, a design | to lay on, as one lays on a garment; съврьшити stays for changes and drafts |
 | особьноѥ оукрашеніѥ | direct formatting | what belongs to one place only |
 | праздьнꙑѩ оутвари | unused styles | праздьнъ, idle, in the canon |
-| слоужьба | one use of a style or a class | service |
+| слоужьба | one use of a style or a class; a role in the markup | service; роль is a loan of modern Russian |
 | испꙑтъ | audit | from испꙑтати |
 | тѧжесть | severity | in the canon weight |
-| ветъхъ | stale | in the canon old, worn |
+| ветъхъ | stale, out of date | in the canon old, worn |
 | соуровꙑи источьникъ, видимоѥ писаніѥ | raw source, rendered text | соуровъ is unworked, green (Luke 23:31) |
-| неразлѫчьнъ | nonbreaking | inseparable |
+| неразлѫчьнъ | nonbreaking | from разлѫчити (Matthew 19:6): the space keeps two words from being parted |
 | поустоѥ мѣсто | space between words | an empty place |
 | оулоучьшеніѥ | optimization | from лоучии; doubtful |
 | члѣнъ | module | joint, member |
 | съврьшитель | handler of a command | in the canon the one who completes (Hebrews 12:2) |
 | троѥточіѥ | ellipsis | three points |
-| непрѣломьнъ | nonbreaking; stands instead of неразлѫчьнъ above | what is not broken, from прѣломити |
 | багърѣница, плочьнꙑи камꙑкъ, пѣсъчьнꙑи камꙑкъ | palettes Burgundy, Slate, Sandstone | purple cloth, stone of slabs, stone of sand |
 | прѣчрьтати | strikethrough | прѣ- + чрьта, beside подъчрьтати |
 | оутварь-наслѣдьница | surviving style of a merge | the style that inherits the references |
 | дословьно | literal | до слова, to the word |
-| прѣдъименіѥ | namespace prefix of XML | прѣдъ + имѧ: what stands before the name |
-| пространьство именъ | namespace | an extent of names |
+| прѣдъименіѥ | prefix of an XML namespace, also in XPath | прѣдъ + имѧ: what stands before the name |
 | сѫщьство | entity of XML | in the canon being, οὐσία |
 | множитель | quantifier of a regular expression | множити + -тель; doubtful |
 | дѣлатель | process of the system | in the canon workman |
 | показаніѥ | evidence for a proposal | from показати |
 | окъньце | pane | a small window |
 | мѣрило | ruler | in the canon a measure, a balance |
-| обьзоръ, чрьтежь строкъ | source overview, line map | from обьзьрѣти, чрьтати; doubtful |
+| обьзьрѣніѥ, чрьтежь строкъ | overview, line map | from обьзьрѣти; обьзоръ is not in the canon |
 | съгꙑбати | fold the code | to bend together |
 | пригвоздити, отъгвоздити | pin, unpin a tab | to nail; the second is formed after it |
 | дебельство | weight of a font | дебелъ + -ьство |
 | жлъто | sepia | yellow; doubtful |
-| прѣтвореніѥ | transformation by rules | from прѣтворити |
 | съказаніѥ | article of a dictionary | in the canon explanation |
 | прѣломъ съмꙑсла | thematic break | a break of the sense |
 | сътиснѫти | compress | to press together |
 | искоусьноѥ число | checksum | a number for testing |
-| оумѣреніѥ, оумѣрити | calibration of pages and of the printer | from мѣра: bringing to measure |
+| оумѣреніѥ, оумѣрити | calibration of pages and of the printer | from мѣра: bringing to measure; not съмѣреніѥ, which is humility |
 | оутврьжденіѥ по PDF | verification against the PDF | in the canon confirmation |
-| четвороѫгльникъ | rectangle | четꙑре + ѫгълъ, after τετράγωνος |
 | двоꙗкъ, двоꙗко | ambiguous | in the canon twofold |
 | съотвѣтьство | mapping | from отъвѣтъ; doubtful |
-| прѣставленіѥ | offset | from прѣставити: moving to another place |
+| прѣставленіѥ | offset, shift in print and calibration | from прѣставити: moving to another place; съдвигъ is Russian. A place in a text is мѣсто |
 | домꙑслъ | heuristic | from домꙑслити сѧ: what one works out by thought |
 | прѣломъ повѣсти | scene break | break of the narrative |
-| прѣдълогъ | prefix | what is laid before |
 | прѣтвореніѥ | transformation, conversion | canon |
 | оуготованіѥ | preparation for the print | canon |
 | распознаніѥ | diagnostics | раз- + познаніѥ, after διάγνωσις |
@@ -167,18 +162,15 @@ Suprasliensis, Psalterium Sinaiticum) in a normalized Cyrillic spelling.
 | ошоуѭѭ, одеснѫѭ | left, right | canon (Matthew 25:33) |
 | лице, хрьбьтъ | front (recto), back (verso) of a sheet | face, back |
 | стоѩ, лежѧ | portrait, landscape | standing, lying |
-| зрьцало | mirrored margins | mirror |
+| зрьцало | mirrored margins; the screen of the reader | mirror; the second is doubtful |
 | готови краи | margin presets | готовъ, ready |
-| програма | program | πρόγραμμα; doubtful |
 | пространьство именъ | namespace | a space of names; doubtful |
 | обꙑчаи ѩзꙑка | citation locale | the custom of a language; doubtful |
-| прѣдъименіѥ | prefix | what stands before the name |
 | подобіѥ | parallel between two works | in the canon likeness |
-| показаніѥ, показаніꙗ | evidence of a change | from показати |
 | оукроухъ измѣненіꙗ | hunk of a comparison | in the canon a morsel |
 | съборъ расмотреніꙗ | review batch | a gathering for review |
 | сѫдъ | review decision | in the canon judgement |
-| минѫти, минѫто | to skip, skipped | in the canon to pass by |
+| минѫти, миноуѥтъ, миновено | to skip, skips, skipped | in the canon to pass by |
 | чрѣда | queue of changes | in the canon turn, course (Luke 1:8) |
 | прѣзьрѣти | to ignore | in the canon to overlook |
 | цѣдило | filter as a thing | from цѣдити (Matthew 23:24); procedure: процѣжденіѥ |
@@ -190,29 +182,24 @@ Suprasliensis, Psalterium Sinaiticum) in a normalized Cyrillic spelling.
 | стьза | track of the overview | in the canon path |
 | прѣчисти числа | renumber | to count again |
 | възвратьнꙑи съвѫзъ | backlink | a link that returns |
-| прѣломъ съмꙑсла | thematic break | after прѣломъ страницѧ |
-| мѣрило | ruler | in the canon a measure |
 | рѧдъ правилъ | CSS cascade | the order of rules; doubtful |
-| основьнъ | built-in | from основаніѥ; doubtful |
-| пригвоздити, отъгвоздити | pin, unpin | to nail, to draw the nail |
+| въгражденъ | built-in | from въградити: built into it; doubtful. основьнъ is base |
 
 ## Second reading of blocks 16 to 18
 
 | Word | Meaning | How it is formed |
 | --- | --- | --- |
 | олово | Graphite, the dark grey theme | lead, the metal; оловьць is the pencil |
-| сѫпрѫгъ, сѫпрѫзи | pair of tags or brackets | yoke, pair, in the canon (Luke 14:19) |
-| оумѣреніѥ | calibration | мѣра; not съмѣреніѥ, which is humility |
+| сѫпрѫгъ, сѫпрѫзи | pair of tags or brackets | yoke, pair, in the canon (Luke 14:19); чета is a pair of notes or labels |
 | съсѫдъ | this device, this computer | in the canon vessel, instrument |
 | троѥ, дъвоѥ съравьненіѥ | three-way, two-way comparison | the collective numerals трои, дъвои |
-| прѣдълогъ | prefix of a word | прѣдъ + root of лежати, after πρόθεσις; прѣдъложеніѥ is only a proposal |
+| прѣдълогъ | prefix of a word, a number, a label or a command | прѣдъ + root of лежати, after πρόθεσις; прѣдъложеніѥ is only a proposal |
 
 - `пріѥмлетъ`, `глаголетъ`: `і` before the vowel and `е` after the consonant, as the rules above say.
 - The tab character is `TAB` in Latin letters.
 
 | Word | Meaning | How it is formed |
 | --- | --- | --- |
-| зрьцало | also the screen of the reader | in the canon mirror; doubtful |
 | срьбьскъ | Serbian | from *sьrb-, therefore ь in the root, not сръбьскъ |
 | кꙑсть, трьсть, оловьць | marker, pen, pencil | brush, reed, a thing of lead; the first and the third are doubtful |
 
@@ -225,7 +212,7 @@ Second reading of blocks 01 to 03:
 
 | Word | Meaning | How it is formed |
 | --- | --- | --- |
-| писаніꙗ програмъ | program code inside a text, where Code is not the view | писаніѥ + програма |
+| писаніꙗ повелѣніи | program code inside a text, where Code is not the view | writings of commands; doubtful |
 | належѧтъ дроугъ на дроуга | overlap | належати, to lie upon |
 | чета | pair | common Slavonic, in the canon a company; not чѧта, a coin |
 | събꙑтіѥ | event of a script | in the canon fulfilment, happening |
@@ -234,16 +221,14 @@ Second reading of blocks 01 to 03:
 
 | Word | Meaning | How it is formed |
 | --- | --- | --- |
-| неразлѫчьнъ | nonbreaking; again instead of непрѣломьнъ | from разлѫчити (Matthew 19:6): the space keeps two words from being parted |
 | оутврьжденъ | verified | from оутврьдити; провѣренъ is Russian |
-| мьнимъ | likely, supposed | from мьнѣти; вѣроѩтьнъ in this sense is Russian |
+| мьнимъ | possible, likely, supposed | from мьнѣти; вѣроѩтьнъ in this sense is Russian, чаѥмъ is only pending |
 | деснъ, not правъ | right-hand | правъ is only straight or valid |
 | чисмѧ, pl. чисмена | digit | число is only a number |
 | великаꙗ и малаꙗ | case of letters | великаꙗ писмена, малаꙗ писмена |
 
-- `къжьдо` is declined in its first part: f. acc. `кѫѭжьдо`, gen. `коѥѩжьдо`, dat. and loc. `коѥижьдо`.
+- `къжьдо` is declined in its first part: f. acc. `кѫѭжьдо`, gen. `коѥѩжьдо`, dat. and loc. `коѥижьдо`; the second part is `-жьдо`, not `-ждо`.
 - `инъ`, `самъ`, `тъжде` are pronouns: `инѣхъ`, `инѣмь`, f. pl. `тꙑжде`. The feminine of `сии` is `си`, not `сꙗ`.
-- What something is meant for stands in the dative, not after `за`: `Избери повѣданію мѣтѫ`.
 
 ## Second reading of blocks 13 to 15
 
@@ -256,20 +241,34 @@ Second reading of blocks 01 to 03:
 | Word | Meaning | How it is formed |
 | --- | --- | --- |
 | изоставлено | left out | from изоставити; оставлено is what is kept as it was |
-| слоужьба | also a role in the markup | service; роль is a loan of modern Russian |
-| програма | the menu Application | πρόγραμμα; орѫдіѥ is a tool |
 
 ## Second reading of blocks 07 to 09
 
-- `програма` is not used in these blocks. The program is named: `BookProof`; another program is `орѫдіѥ`, as in blocks 10 and 18.
+- `програма` is not used. The program is named: `BookProof`, also as the menu Application; another program is `орѫдіѥ`.
 - The long participle and the long comparative have `-и` in the nominative singular masculine and `-іꙗ` in the feminine: `грѧдꙑи`,
   `дѣѩи`, but `грѧдѫщіꙗ`, `сѫщіꙗ`, `наимьньшіꙗ`. `грѧдѫщии` is not a masculine nominative singular; `грѧдѫщеѥ` is right.
-- What a thing is meant for stands in the dative, with `на` and the accusative or with `ради`, not with `за`.
+- What a thing is meant for stands in the dative (`Избери повѣданію мѣтѫ`), with `на` and the accusative or with `ради`, not with `за`, which is Russian here. `за край`, beyond the edge, is right.
 - `зависѣти` is not in the canon: `по` with the dative, or `не по страницамъ`.
-- A namespace prefix is `прѣдъименіѥ`, a prefix of a word or a number `прѣдълогъ`.
 
 | Word | Meaning | How it is formed |
 | --- | --- | --- |
 | равьномѣріѥ | aspect ratio, proportions | равьнъ + мѣра; not съмѣрьность, which is modesty; doubtful |
-| четвороѫгъльникъ | rectangle; stands instead of четвороѫгльникъ above | from ѫгълъ, therefore with ъ before л |
-| миновати, миноуѥтъ | to skip, to leave out, in the present | in the canon to pass by |
+| четвороѫгъльникъ | rectangle | четꙑре + ѫгълъ, after τετράγωνος |
+
+## Agreement of all blocks
+
+- The active source, draft or profile is `дѣиствоуѩи` (Ephesians 2:2), f. `дѣиствоуѭщіꙗ`; `дѣѩи` needs an object, `нꙑнѣшьнии` is only current. `дѣѥтъ` stays for a thing that is on.
+- Comparatives after a consonant have `е`: `мьне`, `наимьне`, `шире`.
+- "First" before an imperative is `прѣжде` (Matthew 5:24). One spelling of each: `оуже`, `понѣ`, `доньдеже`, `по томь`, `абіѥ`, `пожьди`, `повъторити`, `своистьво`.
+- "This" in the masculine is `сь`; `сии` is the nominative plural.
+- `з` is written for `ѕ` everywhere: `отъврьзи`, `двизаѥтъ`, `ковьчезѣ`.
+- Feminine `ь`-stems have `-іѭ` in the instrumental: `оутваріѭ`, `записіѭ`. `одежда`, `межда` and `стьза` are soft: pl. `одеждѧ`, `междѧ`, dat. `стьзи`.
+
+| Word | Meaning | How it is formed |
+| --- | --- | --- |
+| писаніꙗ script | scripts | the Latin word stands after a Slavonic noun, like съвитъкъ EPUB |
+| съврьшитель събꙑтіꙗ | event handler | see both words above |
+| сѣданіѥ | session | sitting; дѣланіѥ is work; doubtful |
+| каноничьскъ | canonical | from канонъ |
+
+Most doubtful of all: познавьникъ, мѣта, снопъ, прѣдъименіѥ, домꙑслъ, въгражденъ, писаніꙗ повелѣніи, сѣданіѥ.

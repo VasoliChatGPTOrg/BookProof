@@ -67,8 +67,8 @@ Running header	Врьхъ страницѧ
 Duplex	На обою страноу
 Booklet	Кънижица
 Hyphenation	Прѣносъ словесъ
-Minimum widow lines	Наимьнѥ строкъ вьдовиць
-Minimum orphan lines	Наимьнѥ строкъ сиротъ
+Minimum widow lines	Наимьне строкъ вьдовиць
+Minimum orphan lines	Наимьне строкъ сиротъ
 PDF outline / bookmarks	Очрьтаніѥ PDF / закладъкꙑ
 Transliteration	Прѣписаніѥ инѣми писменꙑ
 Accessibility	Достѫпьность
@@ -283,7 +283,7 @@ Underline	Подъчрьтати
 ! formatting	оукрашеніѥ
 ! structure	строѥніѥ
 ! typography	писменьство
-! boundary	межда
+! boundary	межда, gen. and pl. междѧ
 ! reference (in the text or the code)	оуказаніѥ
 ! review	расмотреніѥ; расмотрити
 ! status	състоꙗніѥ
@@ -312,3 +312,35 @@ Underline	Подъчрьтати
 ! extension of a file name	коньць имене
 ! comment	тлъкованіѥ
 ! error text of the system	съставъ повѣдаѥтъ is wrong, write: повѣдано отъ сѫщаѥго строꙗ: {0}
+! each	къжьдо, каꙗжьдо, коѥжьдо; never -ждо
+! this	m. сь, f. си, n. се; nom. pl. m. сии
+! participles as adjectives	nom. sg. m. грѧдꙑи, дѣиствоуѩи, сꙑи; f. грѧдѫщіꙗ; n. грѧдѫщеѥ
+! comparatives	мьне, наимьне, шире, with е after a consonant
+! already / at least / then / until	оуже / понѣ / по томь / доньдеже
+! first, before anything else	прѣжде with the imperative: Прѣжде избери…
+! what a thing is meant for	the dative, not за with the accusative
+! active (source, draft, profile)	дѣиствоуѩи: Дѣиствоуѩи оуставъ испꙑтаніꙗ не попоущаѥтъ…; current is нꙑнѣшьн-
+! possible, likely	мьнимъ; чаѥмъ is only pending
+! nonbreaking	неразлѫчьнъ
+! read only, in a sentence	ѥстъ тъкъмо чьтенію
+! skipped / compressed	миновено / сътисновенъ
+! navigation document / navigation in the source	грамота пѫтевожденіꙗ / хожденіѥ
+! overview	обьзьрѣніѥ
+! offset	прѣставленіѥ in print and calibration; мѣсто for a place in the source
+! prefix	прѣдъименіѥ (XML, XPath); прѣдълогъ (word, number, label, command)
+! three-way, two-way	троѥ съравьненіѥ, дъвоѥ съравьненіѥ
+! width	широта
+! pane	окъньце
+! heuristics	домꙑсли
+! calibration	оумѣреніѥ
+! another program	орѫдіѥ; this program is BookProof
+! code (program text)	писаніꙗ повелѣніи; script is писаніꙗ script
+! event handler	съврьшитель събꙑтіꙗ
+! session	сѣданіѥ
+! built-in	въгражденъ
+! stale	ветъхъ
+! unused	праздьнъ
+! supported, unsupported	пріѥмлемъ, непріѥмлемъ
+! reference library	кънижьница источьникъ
+! increase / decrease	оумъножити, of a font and a window възвеличити / оумалити
+! go to	къ with the dative: Къ строцѣ
