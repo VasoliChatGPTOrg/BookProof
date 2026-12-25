@@ -194,3 +194,22 @@ Added with the second reading of blocks 04 to 06:
 | Σημεῖον ἐμπορικόν | trademark sign | sign of the merchant |
 | Φιλόλογος | Literary (book theme) | fond of words and letters; λογοτεχνικός is modern |
 | Μικρὰ καὶ μεγάλα χωρίς, ὁμοίως | match case, ignore case | small and large letters apart, alike; μέγεθος γραμμάτων is the font size |
+
+Added in the second reading of blocks 16 to 18:
+
+| Word | Here | Ancient sense or formation |
+| --- | --- | --- |
+| Ὄργανον | device | instrument; replaces μηχανή, which now means only the computer |
+| Πλοήγησις | EPUB navigation document, navigation map | piloting; πορεία stays only for moving through a text |
+| Πρᾶγμα | object (of a program error) | thing |
+| Δημιουργός | creator of a work (Zotero) | craftsman, maker; ποιητής reads as "poet" |
+| Μεγάλα καὶ μικρὰ γράμματα | letter case | large and small letters; μέγεθος γραμμάτων reads as the size of the font |
+
+Added in the second reading of blocks 13 to 15:
+
+| Word | Here | Ancient sense or formation |
+| --- | --- | --- |
+| Σύστημα (ἀναφορῶν) | reference scheme, also in the messages of block 13 | a whole put together from parts; ἀρίθμησις is only the numbering itself |
+| Λῆμμα (πίνακος) | index entry | something taken, a heading; ἐγγραφή is an account |
+| Ἔμπροσθεν, ὄπισθεν | before, after (a column) | in front, behind; πρό and μετά do not stand alone in Attic prose |
+| Ἐπηνωρθοῦτο | was being corrected | ἐπανορθόω takes a double augment in Attic |
