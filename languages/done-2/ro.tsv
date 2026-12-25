@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Export raport
+AutomationText.AutomationReportExported	Raportul rulării de probă a fost exportat în {1}. Modificări: {0}.
+PreparationText.ChooseAutomationReportDestination	Alegeți un fișier .json pentru raportul rulării de probă.
+PreparationText.TheAutomationReportMustUseADifferentPath	Raportul rulării de probă trebuie salvat în alt fișier decât o carte sau o sursă deschisă.

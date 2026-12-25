@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Esportare relatione
+AutomationText.AutomationReportExported	Relatione de illu cursu de proba esportata ad {1}. Mutationes: {0}.
+PreparationText.ChooseAutomationReportDestination	Elige una carta .json pro illa relatione de illu cursu de proba.
+PreparationText.TheAutomationReportMustUseADifferentPath	Illa relatione de illu cursu de proba debet essere salvata in una carta altra de unu libru apertu aut de una fonte.

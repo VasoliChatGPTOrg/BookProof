@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Exporta relationem
+AutomationText.AutomationReportExported	Relatio experimenti in {1} exportata est. Mutationes: {0}.
+PreparationText.ChooseAutomationReportDestination	Elige fasciculum .json pro relatione experimenti.
+PreparationText.TheAutomationReportMustUseADifferentPath	Relatio experimenti in alio fasciculo servanda est quam in libro vel fonte aperto.

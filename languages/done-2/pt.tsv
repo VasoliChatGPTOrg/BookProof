@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Exportar relatório
+AutomationText.AutomationReportExported	Relatório da simulação exportado para {1}. Alterações: {0}.
+PreparationText.ChooseAutomationReportDestination	Escolha um arquivo .json para o relatório da simulação.
+PreparationText.TheAutomationReportMustUseADifferentPath	O relatório da simulação deve ser salvo em um arquivo diferente dos livros e origens abertos.

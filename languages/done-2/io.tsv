@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Exportacar raporto
+AutomationText.AutomationReportExported	Raporto pri la proba exekuto exportacita a {1}. Chanji: {0}.
+PreparationText.ChooseAutomationReportDestination	Elektez .json-arkivo por la raporto pri la proba exekuto.
+PreparationText.TheAutomationReportMustUseADifferentPath	La raporto pri la proba exekuto devas konservesar en arkivo diferanta de apertita libro o fonto.

@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Exporta renuntiationem
+AutomationText.AutomationReportExported	Renuntiatio prolusionis in {1} exportata est. Mutationes: {0}.
+PreparationText.ChooseAutomationReportDestination	Delige fasciculum .json renuntiationi prolusionis.
+PreparationText.TheAutomationReportMustUseADifferentPath	Renuntiatio prolusionis in alio fasciculo servanda est atque in libro aut fonte aperto.
