@@ -156,13 +156,18 @@ public sealed class PackageStoreTests : IDisposable
         var expected = Package( _producer, [], "" );
         ModuleFiles.Write( _root.FullName, Work, new ModulePlan( [ _producer ], [] ) );
         var foreign = Directory.CreateDirectory( Path.Combine( _root.FullName, "foreign" ) ).FullName;
-        File.Copy( Path.Combine( Cache, _producer.FileName ), Path.Combine( foreign, _producer.FileName ) );
+        var archive = Path.Combine( foreign, _producer.FileName );
+        File.Copy( Path.Combine( Cache, _producer.FileName ), archive );
+        using ( var zip = ZipFile.Open( archive, ZipArchiveMode.Update ) )
+        {
+            zip.Comment = "foreign";
+        }
         new XElement( "configuration", new XElement( "packageSources", new XElement( "clear" ),
             new XElement( "add", new XAttribute( "key", "foreign" ), new XAttribute( "value", foreign ) ) ) ).Save( Path.Combine( _root.FullName, "nuget.config" ) );
         var consumer = WriteProject( "Consumer.csproj", new XElement( "ItemGroup",
             new XElement( "BookProofModuleReference", new XAttribute( "Include", _producer.Id ) ) ) );
         var packages = Path.Combine( _root.FullName, "packages" );
-        string[] restore = [ "restore", consumer, "-p:RestorePackagesPath=" + packages ];
+        string[] restore = [ "restore", consumer, "-p:RestorePackagesPath=" + packages, "-p:NuGetAudit=false" ];
 
         var feed = Directory.CreateDirectory( Path.Combine( Work, "feed" ) ).FullName;
         Assert.Contains( _producer.Id, await Repository.RunAsync( _root.FullName, 1, "dotnet", restore ) );

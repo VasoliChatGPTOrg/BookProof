@@ -248,14 +248,16 @@ to verified compiler inputs and policy (#703).
 
 * **Identity.** A package is `BookProof.Module.<name>`. `build/modules.json` states its ID, base version and required files.
 * **Version.** `<base>-ci.h<hash>`, where the hash covers the source of the module, its production inputs, the shared build
-  policy and the exact versions of its dependencies. An unchanged module keeps its version. Tests, documentation and the
-  product version do not enter it. The four-part product version belongs to the applications only.
+  policy and the exact versions of its dependencies. An unchanged module keeps its version. The shared policy includes
+  `Directory.Build.props`, the license, the notices and the package readme, so a change there gives every module a new
+  version. Test sources, `docs/` and the four-part version that a build passes as `BuildVersion` do not enter the hash.
 * **Compatibility.** A `-ci.` version is a prerelease and promises no API compatibility. Consumers pin it exactly, and the
   contract tests prove the combination in the lock. Its hash has no order, so never pick the "highest" one. A stable
   version, once one is published, follows SemVer: a break of the public API raises the first number of the base version.
   Set `EnablePackageValidation` and `PackageValidationBaselineVersion` of the SDK against the last stable package then.
 * **Source.** In binary mode NuGet uses the generated `.bookproof/modules/nuget.config`. Its source mapping lets only the
   verified feed supply `BookProof.Module.*`. An archive with the same name and version on another source is ignored.
+  NuGet does not check a package that is already in its global packages folder. Clear it when a local feed was rebuilt.
 * **Bytes.** Two builds of one version differ, because the assembly names its commit and NuGet writes new archive metadata.
   The first verified archive is the package. A durable feed must therefore be read before a module is built again.
 * **Publication.** Nothing is published to a registry yet. The order is the order of the lock, dependencies first, so an

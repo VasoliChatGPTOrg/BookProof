@@ -45,7 +45,7 @@ internal static class ModuleFiles
     // archive with the name and version of a module out of the tests that produce its evidence.
     private static XElement Sources()
     {
-        return new XElement( "configuration",
+        return new( "configuration",
             new XElement( "packageSources", Add( "bookproof-modules", "feed" ), Add( "nuget.org", "https://api.nuget.org/v3/index.json" ) ),
             new XElement( "packageSourceMapping", Map( "bookproof-modules", "BookProof.Module.*" ), Map( "nuget.org", "*" ) ) );
 
