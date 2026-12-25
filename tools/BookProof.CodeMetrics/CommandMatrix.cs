@@ -46,11 +46,7 @@ internal static class CommandMatrix
                 throw new InvalidDataException( $"Full has no handler for '{id}'." );
             }
         }
-        if ( entries.Count == 0 )
-        {
-            throw new InvalidDataException( "The Full catalog is empty." );
-        }
-        return entries;
+        return entries.Count > 0 ? entries : throw new InvalidDataException( "The Full catalog is empty." );
     }
 
     private static string ReadStates( JsonElement item )
@@ -61,7 +57,7 @@ internal static class CommandMatrix
 
     private static string Files( IEnumerable<string> names ) => string.Join( "<br>", names.Select( name => $"`{name}`" ) );
 
-    internal static string Render( Dictionary<string, CatalogCommand> commands, CommandSources sources, CommandEvidence evidence, CommandEditions editions )
+    private static string Render( Dictionary<string, CatalogCommand> commands, CommandSources sources, CommandEvidence evidence, CommandEditions editions )
     {
         var rows = new List<string>();
         var unplaced = 0;

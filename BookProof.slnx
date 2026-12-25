@@ -144,6 +144,7 @@
   <Project Path="tests/BookProof.Tests/BookProof.Tests.csproj" />
   <Project Path="tests/BookProof.App.Tests/BookProof.App.Tests.csproj" />
   <Project Path="tools/BookProof.Catalogs/BookProof.Catalogs.csproj" />
+  <Project Path="tools/BookProof.CodeMetrics/BookProof.CodeMetrics.csproj" />
   <Project Path="tools/BookProof.ModuleBuild/BookProof.ModuleBuild.csproj" />
   <Project Path="tools/BookProof.Packaging/BookProof.Packaging.csproj" />
 </Solution>

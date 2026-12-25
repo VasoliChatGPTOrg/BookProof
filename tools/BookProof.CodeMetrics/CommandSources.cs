@@ -44,7 +44,7 @@ internal sealed class CommandSources
             // #704. The Shell menu section "save" shares its name with a command. Only placements count.
             if ( surface && name != "ShellMenu.cs" )
             {
-                _placements[ name ] = Literals( unit ).ToHashSet();
+                _placements[ name ] = [ .. Literals( unit ) ];
             }
         }
         foreach ( var ( name, unit ) in _files )
@@ -96,10 +96,13 @@ internal sealed class CommandSources
 
     private string? Resolve( ExpressionSyntax? expression )
     {
-        if ( expression is LiteralExpressionSyntax { Token.Value: string id } )
-            return id;
-        if ( expression == null )
-            return null;
+        switch ( expression )
+        {
+            case null:
+                return null;
+            case LiteralExpressionSyntax { Token.Value: string id }:
+                return id;
+        }
         var type = expression.Ancestors().OfType<TypeDeclarationSyntax>().FirstOrDefault();
         var key = expression is IdentifierNameSyntax ? type?.Identifier.ValueText + "." + expression : expression.ToString();
         return _constants.GetValueOrDefault( key );
@@ -122,16 +125,9 @@ internal sealed class CommandSources
             {
                 ids.Add( id );
             }
-            if ( key is CollectionExpressionSyntax collection )
-            {
-                foreach ( var item in collection.Elements.OfType<ExpressionElementSyntax>() )
-                {
-                    if ( Resolve( item.Expression ) is { } member )
-                    {
-                        ids.Add( member );
-                    }
-                }
-            }
+            if ( key is not CollectionExpressionSyntax collection )
+                continue;
+            ids.UnionWith( collection.Elements.OfType<ExpressionElementSyntax>().Select( item => Resolve( item.Expression ) ).OfType<string>() );
         }
     }
 
@@ -140,7 +136,7 @@ internal sealed class CommandSources
         var ids = new HashSet<string>();
         foreach ( var table in unit.DescendantNodes().OfType<CollectionExpressionSyntax>() )
         {
-            if ( table.Parent is ArgumentSyntax || table.Parent is ArrowExpressionClauseSyntax )
+            if ( table.Parent is ArgumentSyntax or ArrowExpressionClauseSyntax )
                 continue;
             var group = new HashSet<string>();
             foreach ( var item in table.Elements.OfType<ExpressionElementSyntax>() )
@@ -157,7 +153,7 @@ internal sealed class CommandSources
                 }
             }
             ids.UnionWith( group );
-            if ( table.Parent?.Parent is PropertyDeclarationSyntax property && property.Parent is TypeDeclarationSyntax type )
+            if ( table.Parent?.Parent is PropertyDeclarationSyntax { Parent: TypeDeclarationSyntax type } property )
             {
                 _tables[ type.Identifier.ValueText + "." + property.Identifier.ValueText ] = group;
             }
@@ -216,22 +212,16 @@ internal sealed class CommandSources
             if ( creation.ArgumentList is not { } arguments )
                 continue;
             var type = creation.Type.ToString();
-            if ( type is "MenuPlacement" or "PanelPlacement" or "RibbonButton" or "RibbonCheckBox" )
+            var commands = type switch
             {
-                if ( Resolve( arguments.Arguments.ElementAtOrDefault( type is "RibbonButton" or "RibbonCheckBox" ? 0 : 1 )?.Expression ) is { } id )
-                {
-                    Add( _placements, name, id );
-                }
-            }
-            if ( type == "RibbonChoiceMenu" )
+                "RibbonButton" or "RibbonCheckBox" => arguments.Arguments.Take( 1 ).Select( arg => arg.Expression ),
+                "MenuPlacement" or "PanelPlacement" => arguments.Arguments.Skip( 1 ).Take( 1 ).Select( arg => arg.Expression ),
+                "RibbonChoiceMenu" => arguments.Arguments.Select( arg => arg.Expression ).OfType<TupleExpressionSyntax>().Select( tuple => tuple.Arguments[ 1 ].Expression ),
+                _ => []
+            };
+            foreach ( var id in commands.Select( Resolve ).OfType<string>() )
             {
-                foreach ( var tuple in arguments.Arguments.Select( arg => arg.Expression ).OfType<TupleExpressionSyntax>() )
-                {
-                    if ( Resolve( tuple.Arguments[ 1 ].Expression ) is { } id )
-                    {
-                        Add( _placements, name, id );
-                    }
-                }
+                Add( _placements, name, id );
             }
         }
     }
@@ -261,41 +251,39 @@ internal sealed class CommandSources
                         }
                     }
                 }
-                if ( file == "AppearanceCommands.cs" && access.ToString() == "Languages.Select" &&
-                    _tables.TryGetValue( "AppearanceCommands.Languages", out var languages ) )
+                switch ( access.ToString() )
                 {
-                    foreach ( var language in languages )
-                    {
-                        Add( _placements, file, language );
-                    }
-                }
-                if ( access.ToString() == "StudioThemes.Choices" && file == "AppearanceCommands.cs" &&
-                    access.Parent is ForEachStatementSyntax loop && loop.Statement.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>()
-                        .Any( call => call.Expression.ToString() == "router.Register" && call.ArgumentList.Arguments.First().Expression.ToString() == loop.Identifier.ValueText + ".Command" ) )
-                {
-                    _handlers[ file ].UnionWith( Literals( _files[ "StudioThemes.cs" ] ).Where( value => value.StartsWith( "theme-", StringComparison.Ordinal ) ) );
-                }
-                if ( access.ToString() == "ValidationCategoryMenu.Choices" )
-                {
-                    _placements[ file ].UnionWith( _handlers[ "ProblemFilterCommands.cs" ].Where( key => key.StartsWith( "problem-category-", StringComparison.Ordinal ) ) );
-                }
-                if ( access.ToString() == "host.BuiltIn" && file == "WorkspaceLayoutPicker.cs" &&
-                    _files[ "StudioWindow.WorkspaceRibbon.cs" ].DescendantNodes().OfType<MemberAccessExpressionSyntax>()
-                        .Any( member => member.ToString() == "window.Workspaces.Choices" ) )
-                {
-                    _placements[ file ].UnionWith( _handlers[ "WorkspaceRegistry.cs" ] );
+                    case "Languages.Select" when file == "AppearanceCommands.cs" && _tables.TryGetValue( "AppearanceCommands.Languages", out var languages ):
+                        foreach ( var language in languages )
+                        {
+                            Add( _placements, file, language );
+                        }
+                        break;
+                    case "StudioThemes.Choices" when file == "AppearanceCommands.cs" && RegistersChoices( access ):
+                        _handlers[ file ].UnionWith( Literals( _files[ "StudioThemes.cs" ] ).Where( value => value.StartsWith( "theme-", StringComparison.Ordinal ) ) );
+                        break;
+                    case "ValidationCategoryMenu.Choices":
+                        _placements[ file ].UnionWith( _handlers[ "ProblemFilterCommands.cs" ].Where( key => key.StartsWith( "problem-category-", StringComparison.Ordinal ) ) );
+                        break;
+                    case "host.BuiltIn" when file == "WorkspaceLayoutPicker.cs" && _files[ "StudioWindow.WorkspaceRibbon.cs" ].DescendantNodes()
+                        .OfType<MemberAccessExpressionSyntax>().Any( member => member.ToString() == "window.Workspaces.Choices" ):
+                        _placements[ file ].UnionWith( _handlers[ "WorkspaceRegistry.cs" ] );
+                        break;
                 }
             }
         }
-        if ( _files[ "StudioWindow.SourceEditing.cs" ].DescendantNodes().OfType<InvocationExpressionSyntax>().Any( call => call.Expression.ToString() == "SourceFormattingMenu.Entries" ) )
+        if ( _files[ "StudioWindow.SourceEditing.cs" ].DescendantNodes().OfType<InvocationExpressionSyntax>().All( call => call.Expression.ToString() != "SourceFormattingMenu.Entries" ) )
+            return;
+        foreach ( var spread in _files[ "SourceFormattingMenu.cs" ].DescendantNodes().OfType<SpreadElementSyntax>() )
         {
-            foreach ( var spread in _files[ "SourceFormattingMenu.cs" ].DescendantNodes().OfType<SpreadElementSyntax>() )
+            if ( _tables.TryGetValue( spread.Expression.ToString(), out var group ) )
             {
-                if ( _tables.TryGetValue( spread.Expression.ToString(), out var group ) )
-                {
-                    _placements[ "SourceFormattingMenu.cs" ].UnionWith( group );
-                }
+                _placements[ "SourceFormattingMenu.cs" ].UnionWith( group );
             }
         }
     }
+
+    private static bool RegistersChoices( MemberAccessExpressionSyntax access ) =>
+        access.Parent is ForEachStatementSyntax loop && loop.Statement.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>()
+            .Any( call => call.Expression.ToString() == "router.Register" && call.ArgumentList.Arguments.First().Expression.ToString() == loop.Identifier.ValueText + ".Command" );
 }
