@@ -76,3 +76,11 @@ No native speaker exists and no specialist has reviewed this text. The new words
 - सेब्बिअ, अंगलिअ, लत्तिण, किरिल्लिअ: Serbian, English, Latin, Cyrillic, adapted to the sounds of Prakrit.
 - गुरुलहुभेओ, letter case: difference of large and small letters.
 - पोट्टलअं, package: bundle.
+- पाअजुत्तं and पाअहीणं, serif and sans-serif: with feet, without feet.
+- समवित्थारं, monospace: of equal width.
+- पिंगलं, sepia: tawny.
+- फुसणिआ, eraser: what wipes.
+- झुणिलेवो, media overlay: layer of sound.
+- रूअलेवओ, format painter: one who paints the form.
+- सअंकज्जं, automation: work that does itself.
+- मोक्खक्कमो, escape sequence: sequence of release.

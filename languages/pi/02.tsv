@@ -1,0 +1,300 @@
+301	Khaṇḍassa ID-nāmaṃ vattamāne lakkhapabhave saṃsayitaṃ: {0}
+302	Khaṇḍassa ID-nāmaṃ vattamāne lakkhapabhave natthi: {0}
+303	Idaṃ upakaraṇaṃ paṭhanamattaṃ: {0}
+304	Pabhavo “{0}” iti akkharasaṅketaṃ paññāpeti, yaṃ BookProof paṭhituṃ na sakkoti. Paṇṇaṃ UTF-8 iti rakkha, anuññātaṃ vā akkharasaṅketaṃ paññāpehi. Na kiñci ānītaṃ.
+305	Pākaṭaṃ potthakagataṃ niddesaṃ likha, yassa ādimhi vā ante vā suññantaraṃ natthi.
+306	XHTML-mūlaṅgaṃ
+307	XHTML-likhanavidhi
+308	XML-likhanavidhi
+309	{0} Panti {1}, ṭhānaṃ {2}.
+310	“{0}” iti ādilañchanaṃ (panti {1}, ṭhānaṃ {2}) “{3}” iti antalañchanena na sameti.
+311	Paṇṇaṃ akāle niṭṭhitaṃ. Imāni aṅgāni na pihitāni: {0}.
+312	{0} iti paṭhiyamāne paṇṇaṃ akāle niṭṭhitaṃ.
+313	“{0}” iti padaṃ ettha na apekkhitaṃ. Apekkhitaṃ padaṃ “{1}” vā “{2}” vā.
+314	“{0}” iti padaṃ ettha na apekkhitaṃ. Apekkhitaṃ padaṃ “{1}”.
+315	“{0}” iti padaṃ ettha na apekkhitaṃ. Suññantaraṃ apekkhitaṃ.
+316	“{0}”, soḷasaṅkiko aggho {1}, visesane ayuttaṃ akkharaṃ.
+317	“{0}”, soḷasaṅkiko aggho {1}, ayuttaṃ akkharaṃ.
+318	Nāmaṃ “{0}” iti akkharena (soḷasaṅkiko aggho {1}) ārabhituṃ na sakkā.
+319	“{0}” iti akkharaṃ (soḷasaṅkiko aggho {1}) nāme ṭhapetuṃ na sakkā.
+320	“]]>” iti akkharapāṭhe na anuññātaṃ.
+321	“{0}” iti visesanassa nāmaṃ dviguṇaṃ.
+322	“{0}” iti upasaggo apaññatto.
+323	Niddeso “{0}” iti apaññattaṃ saṅketanāmaṃ niddisati.
+324	EntityName iti paṭhiyamāne doso uppanno.
+325	Soḷasaṅkikassa saṅketaniddesassa ayutto likhanavidhi.
+326	Dasaṅkikassa saṅketaniddesassa ayutto likhanavidhi.
+327	Ekato adhikāni mūlaṅgāni santi.
+328	Mūlaṅgaṃ natthi.
+329	Mūlabhūmiyaṃ ṭhitaṃ vatthu ayuttaṃ.
+330	Anapekkhitaṃ antalañchanaṃ.
+331	Eko uddhaṭapāṭho na pihito.
+332	XML-vaṇṇanāyaṃ “--” iti na anuññātaṃ, “-” iti ca antimaṃ akkharaṃ bhavituṃ na sakkoti.
+333	Anapekkhitā XML-paññatti. XML-paññattiyā lekhassa ādimhiyeva bhavitabbaṃ, tassā purato suññantarampi na anuññātaṃ.
+334	Abhayatthāya imasmiṃ XML-lekhe DTD nivāritaṃ. DTD-paṭhanaṃ anujānituṃ XmlReaderSettings iti ettha DtdProcessing iti guṇaṃ Parse iti ṭhapehi, vavatthañca XmlReader.Create iti kiccassa dehi.
+335	Dinne akkharasaṅkete ayuttaṃ akkharaṃ.
+336	Ayuttā nāmakhettapaññatti.
+337	“{0}” iti vārassa saṅkhyā ayuttā.
+338	“{0}” iti paṇṇaṃ vivarituṃ na sakkā, aññena yantakammena hi yojīyati.
+339	“{0}” iti paṇṇaṃ na diṭṭhaṃ.
+340	“{0}” iti maggassa eko bhāgo na diṭṭho.
+341	“{0}” iti maggaṃ pavisituṃ na anuññātaṃ.
+342	“{0}” iti paṇṇaṃ pubbeva atthi.
+343	“{0}” iti maggo vā tassa eko bhāgo vā atidīgho.
+344	Paṭhanamattaṃ paṇṇavidhānaṃ: “{0}”
+345	“{0}” iti etassa atthāya cakke okāso nappahoti.
+346	Cakke okāso nappahoti.
+347	Sotassa antato paraṃ paṭhituṃ na sakkā.
+348	Kosagatassa ekassa paṇṇassa sīsaṃ bhinnaṃ.
+349	Kosassa “End of Central Directory” iti nibandhanaṃ na diṭṭhaṃ.
+350	Uddhaṭassa vatthuno CRC32-saṅkhyā kosassa apekkhitena agghena na sameti.
+351	Kosavatthu ananuññātena saṅkhipanavidhinā saṅkhittaṃ.
+352	Ayutto ākāro “{0}”, ṭhānaṃ {1}. {2}
+353	) iti saññā nappahonti.
+354	) iti saññā atibahū.
+355	“{0}” iti gaṇanāsaññāya purato na kiñci atthi.
+356	Antogatā gaṇanāsaññā “{0}”.
+357	[] iti samūho na pihito.
+358	[x-y] iti padeso paṭilomena likhito.
+359	\\{0} iti akkharajātiṃ akkharapadese ṭhapetuṃ na sakkā.
+360	{{x,y}} iti ayuttaṃ, yadā x > y.
+361	Gaṇanāsaññāya gahitasamūhassa ca saṅkhyāhi Int32.MaxValue iti anatikkamantīhi bhavitabbaṃ.
+362	Ākārassa ante \\ iti ayuttaṃ.
+363	\\{0} iti mocanasaññā aviññātā.
+364	Soḷasaṅkikā aṅkā nappahonti vā ayuttā vā.
+365	Aviññāto guṇo “{0}”.
+366	Niddeso apaññattaṃ samūhasaṅkhyaṃ {0} niddisati.
+367	Niddeso “{0}” iti apaññattaṃ samūhanāmaṃ niddisati.
+368	Ayuttaṃ samūhanāmaṃ: samūhanāmāni padakkharena ārabhitabbāni.
+369	Aviññātā samūharacanā.
+370	Niyatākārayantassa kālo atikkanto, yadā dinne pāṭhe ākārassa anurūpaṃ gavesati. Bahūhi kāraṇehi evaṃ hoti, yathā atidīghena pāṭhena, antogatāhi gaṇanāsaññāhi pacchāniddesehi ca jātena atibahunā punarāvattanena.
+371	Aṭṭhakāni {0} (ṭhānaṃ {1}) dinnato akkharasaṅketato Unicode iti parivattetuṃ na sakkā.
+372	Yantavidhānena ārocitaṃ: {0}
+373	Kosassa “Central Directory” iti bhinnaṃ.
+374	“End Of Central Directory” iti ettha apekkhitā vatthusaṅkhyā “Central Directory” iti ettha vatthusaṅkhyāya na sameti.
+375	“Central Directory” iti etassa ṭhānaṃ Int64 iti ettha ṭhapetuṃ na sakkā.
+376	Vibhattā vā bahūsu paṇṇesu patthaṭā vā kosā na anuññātā.
+377	Guyhalikhitānaṃ vatthūnaṃ guyhapadaṃ icchitabbaṃ.
+378	Saṃsandanaṃ
+379	Sampādakaṃ paccāgaccha
+380	Duvidhaṃ
+381	Tividhaṃ
+382	Pabhavā
+383	Samūhupaparikkhā
+384	Paṇṇaṃ uccina…
+385	Pabhavaguṇā
+386	Pabhavaṃ apanehi
+387	Mūla-OCR
+388	Vattamāna-EPUB
+389	Chāyā-PDF
+390	Rītisaṃsandanaṃ
+391	HTML-saṇṭhānaṃ
+392	Bhedavikappā
+393	Paṭhamo vikāro
+394	Pacchimo vikāro
+395	Sabbe vikārā
+396	Thirīkataṃ
+397	Puna ṭhapitaṃ
+398	Laṅghitaṃ
+399	Vikārāvatthā
+400	Saṇṭhapanaṃ
+401	Pakārā
+402	Dissamānā vikārā
+403	Upaparikkhārocanaṃ
+404	Samūho
+405	Pantiyā pantiyā paṭhanaṃ
+406	Dissamānā saṃsandanapabhavā
+407	Saṃsandanatthāya mūlaṃ dassehi
+408	Saṃsandanatthāya chāyā-PDF dassehi
+409	Saṃsandanapabhavesu ekampi dissamānaṃ ṭhapehi.
+410	Mūlaṃ paṭicchāditaṃ. Taṃ sambaddhameva tiṭṭhati, saṃsandanañca na parivattitaṃ.
+411	Mūlaṃ puna dissati.
+412	Chāyā-PDF paṭicchāditaṃ. Taṃ attano samīkaraṇena saha sambaddhameva tiṭṭhati.
+413	Chāyā-PDF dissati.
+414	Mūlaṃ dassetuṃ paṭhamaṃ taṃ sambandhehi.
+415	Chāyā-PDF dassetuṃ paṭhamaṃ taṃ sambandhehi.
+416	Dissamāne saṃsandanapabhave uccinituṃ saṃsandanassa kammaṭṭhānaṃ vivara.
+417	Nisedhehi
+418	Sannivesassa upakaraṇena pariyantavatiyā dhanasaṅkhyāya bhavitabbaṃ: {0}
+419	Pidaha
+420	Dāyāgataṃ
+421	Pubbadassanaṃ
+422	Rakkha
+423	Tattha gaccha
+424	Uccinitāya rītiyā yojanāni
+425	Ānehi…
+426	{0} · {1}
+427	Yojehi
+428	[abhejjantaraṃ]
+429	Yojetabbe ādese uccina
+430	Pabhavaṭṭhānaṃ {0}: {1} · {2} → {3}
+431	Vattamāna-HTML
+432	Pakkhipa
+433	Bhāsā
+434	Aniyamitaṃ
+435	Vattamāno vaggo
+436	Sakalo potthako
+437	Nīhara…
+438	Upanītā vikārā: {0}
+439	Uccinitaṃ
+440	Majjhe samīkarohi
+441	Vāmato samīkarohi
+442	Dakkhiṇato samīkarohi
+443	Pubbalekhesu yojehi
+444	EPUB nīhara
+445	Paṭhamaṃ sodhita-EPUB-potthakaṃ vivara.
+446	Nāmaṃ parivattehi
+447	Yuttiparikkhā
+448	Samīkaraṇaṃ
+449	Phuṭṭhāni paṇṇāni
+450	Doso
+451	Ovādo
+452	poṇaṃ
+453	Vikappehi allīyāpehi
+454	Mūlaṃ
+455	Sodhitaṃ
+456	Pubbalekho
+457	Sampādanīyaṃ
+458	Paṭhanamattaṃ
+459	Adhoṭippaniyo
+460	{0} · {1} · {2} · {3}
+461	Pāṭho
+462	{0} · {1} · {2}
+463	Bahikatā ayuttā pubbalekhā ({0})
+464	Vikappā
+465	Vikārā
+466	Aṅgāni nehi
+467	CSS-parivattanavidhī
+468	HTML-parivattanavidhī
+469	Pāṭhaparivattanavidhī
+470	CSS
+471	Aṅgaṃ
+472	Saṇṭhapanaṃ
+473	Khaṇḍikā
+474	Rīti
+475	Akkharasanniveso
+476	Aññe samūhā
+477	Sālāya anantarāni vatthūni
+478	Sālāya purimāni vatthūni
+479	Antopavesassa parimāṇaṃ thambhehi
+480	Vāmapariyanto
+481	Pantiantaraṃ
+482	Dakkhiṇapariyanto
+483	{0} {1}
+484	Nivāritaṃ
+485	Pavattaṃ
+486	{0} · {1}
+487	EPUB-piṭṭhaṃ {0}
+488	Upaparikkhā
+489	Ekekassa HTML-upakaraṇassa attano sampādako pubbalekho ca atthi. Uccinanaṃ, likhanaṃ, allīyāpanaṃ, khaṇḍikāsampādanañca tasmiṃyeva paṇṇe tiṭṭhanti. EPUB-paṇṇānaṃ ekīkaraṇaṃ vā vibhajanaṃ vā visuṃ saṇṭhānāṇāya kātabbaṃ, idha taṃ na labbhati.
+490	Aññā kaṇṇikā
+491	Andhakāro
+492	Āloko
+493	Mātikā
+494	potthako na uccinito
+495	Vitthāre samāvesehi
+496	Sodhitassa pubbalekhe yojitāni sodhanāni: {0}.
+497	Sodhanesu vivaṭesu pabhavo vā uccinitaṃ vā vidhānaṃ vā parivattitaṃ. Tava navatarāni sampādanāni rakkhitāni.
+498	Lekhe tadanurūpaṃ vatthuṃ uccina.
+499	Vattamāna-XHTML
+500	Pavattaṃ
+501	Nivāritaṃ
+502	Ayojitāni sampādanāni na antokatāni.
+503	Phuṭṭhaṃ padaṃ nighaṇḍumhi gavesa
+504	Padaṃ gavesituṃ taṃ phusa, pāṭhaṃ sampādetuṃ vā F2 pīḷehi.
+505	Phusanena
+506	Nighaṇḍubhāsā
+507	Sayaṃ
+508	Nighaṇḍumhi padaṃ gavesa
+509	Padaṃ tassa bhāsāya ānītesu nighaṇḍūsu gavesati. Tāniyeva paṇṇāni paṭhīyanti; padaṃ wiktionary.org iti ṭhānaṃ tadā eva pesīyati, yadā “Wiktionary iti ettha vivara” pīḷesi. Yaṃ padaṃ nighaṇḍumhi natthi, taṃ na doso. Tayā āropito nighaṇḍu bhāsākhette ṭhitāya bhāsāya niyamīyati.
+510	Padaṃ
+511	Gavesa
+512	Padavaṇṇanā
+513	Ānītā nighaṇḍū
+514	Nighaṇḍuṃ āropehi…
+515	Nighaṇḍuṃ apanehi
+516	“{1}” iti padassa diṭṭhā padavaṇṇanā: {0}.
+517	Imissā bhāsāya ānītesu nighaṇḍūsu “{0}” iti padaṃ natthi. Na tena taṃ padaṃ sadosaṃ hoti.
+518	Gavesanaṃ sabbe nighaṇḍū parikkhituṃ nāsakkhi.
+519	Imissā bhāsāya ({0}) nighaṇḍu na ānīto. Padāni gavesituṃ StarDict-nighaṇḍuṃ āropehi.
+520	bhāsā aniyamitā
+521	Padaṃ likha, gavesanassa vivaraṇato pubbe vā lekhasūciṃ pade ṭhapehi.
+522	{0} — {1} ({2})\n{3}
+523	yathātathaṃ
+524	aññākkharākāraṃ
+525	padarūpaṃ
+526	aññalipiyā
+527	{0} · {1} · sīsapadāni: {2}
+528	{0} — paṭhituṃ na sakkā: {1}
+529	“{0}” iti nighaṇḍu āropito (sīsapadāni: {1}).
+530	{0} nighaṇḍūnaṃ āvalito apanītaṃ; tassa paṇṇāni na phuṭṭhāni.
+531	Uccinito nighaṇḍu parivattito. Navīkataṃ āvaliṃ upaparikkhitvā puna ghaṭehi.
+532	Nighaṇḍūnaṃ āvaliṃ rakkhituṃ na sakkā.
+533	StarDict-nighaṇḍuṃ (.ifo) ānehi
+534	Nighaṇḍu na āropito: {0}
+535	Wiktionary iti ettha vivara
+536	Padassa piṭṭhaṃ wiktionary.org iti ṭhāne tava jāladassakena vivarati. Padaṃ tadā eva pesīyati, yadā imaṃ gaṇṭhikaṃ pīḷesi.
+537	Padassa piṭṭhaṃ {0} iti ṭhāne jāladassakena vivaṭaṃ.
+538	{0} iti ṭhānassa jāladassakaṃ vivarituṃ na sakkā; na kiñci pesitaṃ.
+539	Padaṃ pāṭhassa passe gavesa
+540	Vaṇṇalepo
+541	Padaṃ gavesa
+542	Nighaṇḍuvavatthā
+543	Ṭippaniṃ āropehi
+544	{0} · {1}
+545	Ānītā nighaṇḍū eva paṭhīyanti. Padaṃ tadā eva pesīyati, yadā Wiktionary vivarasi.
+546	Nighaṇḍu
+547	Imissā khaṇḍikāya XHTML-lañchanāni rakkhituṃ taṃ saṅkete sampādehi.
+548	Uccinitā khaṇḍikā idāni natthi.
+549	Ādeso XHTML-paṇṇānaṃ sīmaṃ atikkamituṃ na sakkoti. Ekekasmiṃ paṇṇe visuṃ ādisa.
+550	EPUB-piṭṭhaṃ {0}
+551	 · #{0}
+552	Paṭhamaṃ sampādanīyaṃ sodhita-EPUB-potthakaṃ vivara.
+553	{0} iti ettha ādesapadesā aññamaññaṃ ajjhottharanti ayuttā vā
+554	{0} iti ettha dassitapāṭhassa padesā aññamaññaṃ ajjhottharanti
+555	Ādesapāṭhe niyatākārassa gahitasamūhānaṃ parisarassa vā ādesā na anuññātā. Yathālikhitaṃ ādesaṃ yojehi, yattha $1, ${{name}}, $&, $$ iti vā evarūpā vā saññā natthi.
+556	Dassitapāṭhe pariyesanaṃ
+557	Ādeso ekaṃ Unicode-akkharaṃ vibhajituṃ na sakkoti. Niyatākāraṃ tathā sodhehi yathā sakalāni akkharāni gaṇhāti.
+558	Ādeso sampādanīye sodhite eva labbhati.
+559	Paṭhamaṃ sodhitassa pariyesanaphalaṃ uccina.
+560	Dassitapāṭhassa padeso pabhavena nissaṃsayaṃ na sambaddho. “Gavesa” puna pavattehi.
+561	Sodhitaṃ parivattitaṃ. Ādesassa pubbadassanaṃ puna pavattehi.
+562	Pabhavo parivattito. Na kiñci ādiṭṭhaṃ; pubbadassanaṃ puna pavattehi: {0}
+563	Pariyesanato pacchā pabhavo parivattito. “Gavesa” puna pavattehi: {0}
+564	Imasmiṃ dassite anurūpe BookProof-kataṃ vibhājakaṃ vā ananuññātā vā aparipuṇṇā vā pāṭhasīmā atthi. Ekassa paṇṇassa anto sakalaṃ pāṭhaṃ uccinitvā puna ghaṭehi.
+565	Vattamāno pabhavo. 
+566	{0} · {1} · {2} · {3}
+567	Uddhaṃ gatā bindupantiyo dutiyarahitaṃ antogataṃ dassenti. Tiriyaṃ gatā bindupantiyo anurūpaṃ pāṭhaṃ samīkātuṃ āropitaṃ antaraṃ dassenti.
+568	Potthakarūpaṃ
+569	{0} iti rūpassa niddesaṃ saṅkete passa.
+570	Imasmiṃ piṭṭhe pāṭho vā rūpaṃ vā natthi, yattha masi patiṭṭhaheyya.
+571	Piṭṭhe masi
+572	{0} dassetuṃ na sakkā.
+573	<{0}> iti aṅgassa antogataṃ passituṃ taṃ saṅkete vivara.
+574	Khaṇḍikāya pāṭho
+575	Ujukaṃ saṇṭhapitā padesā: {0}
+576	Lekhadassanassa mānadaṇḍo CSS-rūpakaṇehi
+577	Ayojito pubbalekho. 
+578	Yattha likhituṃ icchasi tattha phusa, uccinitaṃ pāṭhaṃ sampādetuṃ vā F2 pīḷehi.
+579	Idaṃ rūpaṃ uccina, tato tassa pabhavañca sugamaṃ vaṇṇanañca parivattetuṃ “Rūpaṃ pakkhipa vā sampādehi vā” yojehi.
+580	{0} · thūlatā {1} · vitthāro {2} · {3} · akkhararūpāni: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	tiriyaṃ
+583	uju
+584	{0} × {1} rūpakaṇā
+585	Ayutto ayojito pubbalekho. 
+586	Īdisassa upakaraṇassa pubbadassanaṃ natthi.
+587	Saṅkete vivara
+588	Pāṭhaṃ uccinitvā paṭilikha. Imaṃ pabhavaṃ parivattetuṃ na sakkā.
+589	{0} ca {1} ca iti pabhavathambhānaṃ parimāṇaṃ parivattehi
+590	Saṅketakhaṇḍassa racanākhaṇḍassa ca parimāṇaṃ parivattehi
+591	Lekhassa dvinnaṃ dassanānaṃ parimāṇaṃ parivattehi
+592	Parimāṇaṃ parivattetuṃ kaḍḍha, vāmadakkhiṇā disākuñcikā vā pīḷehi. Home vā dvikkhattuṃ phusanaṃ vā khaṇḍe samīkaroti.
+593	Parimāṇaṃ parivattetuṃ kaḍḍha, uparimaheṭṭhimā disākuñcikā vā pīḷehi. Home vā dvikkhattuṃ phusanaṃ vā khaṇḍe samīkaroti.
+594	Parimāṇaṃ parivattetuṃ kaḍḍha, vāmadakkhiṇā disākuñcikā vā pīḷehi. Home vā dvikkhattuṃ phusanaṃ vā sabbe pabhavathambhe samīkaroti.
+595	{0} · {1}
+596	Pubbadassanaṃ natthi: imāni aṭṭhakāni paṭhitabbaṃ muddakkharaṃ na honti.
+597	Pubbadassanaṃ natthi: imāni aṭṭhakāni paṭhitabbaṃ rūpaṃ na honti.
+598	Sampādanāni sodhitassa pubbalekhaṃ parivattenti. “Yojehi”, “Rakkha”, “Nīhara” ca mūlapabhavaṃ na kadāci vināsenti.
+599	Ayutto pubbalekho
+600	Ayutto pabhavo
