@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	보고서 내보내기
+AutomationText.AutomationReportExported	변경 {0}개가 포함된 모의 실행 보고서를 {1}(으)로 내보냈습니다.
+PreparationText.ChooseAutomationReportDestination	모의 실행 보고서를 저장할 .json 파일을 선택하세요.
+PreparationText.TheAutomationReportMustUseADifferentPath	모의 실행 보고서는 열려 있는 책이나 소스와 다른 파일에 저장해야 합니다.

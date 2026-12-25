@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Xuất báo cáo
+AutomationText.AutomationReportExported	Đã xuất báo cáo chạy thử gồm {0} thay đổi sang {1}.
+PreparationText.ChooseAutomationReportDestination	Chọn một tệp .json cho báo cáo chạy thử.
+PreparationText.TheAutomationReportMustUseADifferentPath	Báo cáo chạy thử phải được lưu vào tệp khác với sách hoặc nguồn đang mở.

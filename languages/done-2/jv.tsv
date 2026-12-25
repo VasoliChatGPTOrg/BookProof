@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Ekspor laporan
+AutomationText.AutomationReportExported	Laporan uji coba diekspor menyang {1}; cacahe owahan: {0}.
+PreparationText.ChooseAutomationReportDestination	Pilih file .json kanggo laporan uji coba.
+PreparationText.TheAutomationReportMustUseADifferentPath	Laporan uji coba kudu disimpen ing file sing beda saka buku utawa sumber sing kabukak.

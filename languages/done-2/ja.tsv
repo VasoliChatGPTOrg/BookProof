@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	レポートをエクスポート
+AutomationText.AutomationReportExported	{0}件の変更を含む試行レポートを「{1}」にエクスポートしました。
+PreparationText.ChooseAutomationReportDestination	試行レポートの保存先には.jsonファイルを選択してください。
+PreparationText.TheAutomationReportMustUseADifferentPath	試行レポートは、開いている書籍やソースとは別のファイルに保存してください。

@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Ekspor laporan
+AutomationText.AutomationReportExported	Laporan simulasi berisi {0} perubahan diekspor ke {1}.
+PreparationText.ChooseAutomationReportDestination	Pilih file .json untuk laporan simulasi.
+PreparationText.TheAutomationReportMustUseADifferentPath	Laporan simulasi harus disimpan ke file yang berbeda dari buku atau sumber yang sedang terbuka.

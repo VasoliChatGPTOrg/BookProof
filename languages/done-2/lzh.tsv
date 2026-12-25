@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	輸出報單
+AutomationText.AutomationReportExported	已輸出試行報單至 {1}，改數：{0}。
+PreparationText.ChooseAutomationReportDestination	為試行報單擇一 .json 檔。
+PreparationText.TheAutomationReportMustUseADifferentPath	試行報單必存於他檔，勿同於已開之書或其所出。

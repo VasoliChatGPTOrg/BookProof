@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	ส่งออกรายงาน
+AutomationText.AutomationReportExported	ส่งออกรายงานการทดลองเรียกใช้ที่มีการเปลี่ยนแปลง {0} รายการไปยัง {1} แล้ว
+PreparationText.ChooseAutomationReportDestination	เลือกไฟล์ .json สำหรับรายงานการทดลองเรียกใช้
+PreparationText.TheAutomationReportMustUseADifferentPath	ต้องบันทึกรายงานการทดลองเรียกใช้เป็นไฟล์อื่นที่ไม่ใช่หนังสือหรือแหล่งข้อมูลที่เปิดอยู่

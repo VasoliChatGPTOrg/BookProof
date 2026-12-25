@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	导出报告
+AutomationText.AutomationReportExported	已将包含 {0} 处更改的试运行报告导出到 {1}。
+PreparationText.ChooseAutomationReportDestination	为试运行报告选择 .json 文件。
+PreparationText.TheAutomationReportMustUseADifferentPath	试运行报告必须保存到与已打开的书籍或来源不同的文件。

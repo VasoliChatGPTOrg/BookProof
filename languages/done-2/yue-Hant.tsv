@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	匯出報告
+AutomationText.AutomationReportExported	將有 {0} 項改動嘅試行報告匯出咗去 {1}。
+PreparationText.ChooseAutomationReportDestination	為試行報告揀一個 .json 檔案。
+PreparationText.TheAutomationReportMustUseADifferentPath	試行報告要儲存去另一個檔案，唔可以係開咗嘅書或者來源。
