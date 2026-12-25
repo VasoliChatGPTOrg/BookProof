@@ -303,6 +303,15 @@ public static class StudioControls
         return s;
     }
 
+    /// <summary>An icon and its caption, which takes more lines where the row has too little width for it (#521).</summary>
+    public static StackPanel IconLabel( Control icon, TextBlock caption ) => new IconLabelRow
+    {
+        Orientation = Orientation.Horizontal,
+        Classes = { StudioClasses.InlineRow },
+        VerticalAlignment = VerticalAlignment.Center,
+        Children = { icon, caption }
+    };
+
     /// <summary>A row with the spacing of <see cref="Row"/> that goes on below where the controls do not fit beside each other (#471).</summary>
     public static WrapPanel WrappingRow( params IEnumerable<Control> controls )
     {

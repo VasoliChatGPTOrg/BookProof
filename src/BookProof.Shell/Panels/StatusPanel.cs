@@ -80,6 +80,7 @@ public sealed class StatusPanel
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         SourcePositionStatus = RegisterControl( names, "StudioSourcePosition", Text( "", StudioClasses.Muted ) );
         SourcePositionStatus.IsVisible = false;
+        SourcePositionStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         SourcePositionStatus.Classes.Add( StudioClasses.SourcePosition );
         ZoomLabel = RegisterControl( names, "StudioZoomLabel", Text( "100%" ) );
         ZoomSlider = RegisterControl( names,
@@ -234,12 +235,18 @@ public sealed class StatusPanel
     {
         var document = new Grid
         {
-            ColumnDefinitions = new( "*,Auto,Auto" ),
+            ColumnDefinitions = new( "*,Auto" ),
             Classes = { StudioClasses.StatusDocument }
         };
-        document.Children.Add( DocumentStatus );
-        Place( document, SourcePositionStatus, 0, 1 );
-        Place( document, views, 0, 2 );
+        // The document gives way before the position in its source, and both before the choice of the synchronization.
+        DockPanel.SetDock( SourcePositionStatus, Dock.Right );
+        var location = new DockPanel
+        {
+            Classes = { StudioClasses.StatusDocument },
+            Children = { SourcePositionStatus, DocumentStatus }
+        };
+        document.Children.Add( location );
+        Place( document, views, 0, 1 );
         return document;
     }
 }

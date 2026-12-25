@@ -1,5 +1,21 @@
 namespace Vipl.BookProof.UI.Dialogs;
 
+/// <summary>How high the panes of a <see cref="DialogPanes"/> are when they stand under each other.</summary>
+public enum StackedPanes
+{
+    /// <summary>The panes before the last one are lists that scroll in a height of their own; the last one holds fields and takes the height they need.</summary>
+    ListsThenFields,
+
+    /// <summary>Every pane is a list or a text that scrolls in a height of its own.</summary>
+    Lists,
+
+    /// <summary>Every pane takes the height that it needs.</summary>
+    FullHeight,
+
+    /// <summary>The panes limit their own lists, so side by side they can be asked for their full height too.</summary>
+    OwnHeights
+}
+
 /// <summary>
 /// The panes of a dialog, each under its heading, side by side in the columns that a layout metric names. A dialog that is too narrow for them shows
 /// them one under the other (#573).
@@ -8,7 +24,7 @@ public sealed partial class DialogPanes : Grid
 {
     private readonly ( Control? Heading, Control Pane )[] _panes;
     private readonly string _columns;
-    private readonly bool _ownHeights;
+    private readonly StackedPanes _heights;
     private bool? _stacked;
 
     protected override Type StyleKeyOverride => typeof( Grid );
@@ -22,12 +38,12 @@ public sealed partial class DialogPanes : Grid
     public partial double StackedHeight { get; set; }
 
     /// <param name="columns">The layout metric that names the widths of the columns.</param>
-    /// <param name="ownHeights">Whether the panes limit their own lists, so that they can be asked for their full height.</param>
+    /// <param name="heights">The heights of stacked panes.</param>
     /// <param name="panes">The panes with their headings, the lists first and the fields last.</param>
-    public DialogPanes( string columns, bool ownHeights, params ( Control? Heading, Control Pane )[] panes )
+    public DialogPanes( string columns, StackedPanes heights, params ( Control? Heading, Control Pane )[] panes )
     {
         _columns = columns;
-        _ownHeights = ownHeights;
+        _heights = heights;
         _panes = panes;
         foreach ( var ( heading, pane ) in panes )
         {
@@ -45,7 +61,7 @@ public sealed partial class DialogPanes : Grid
     }
 
     /// <summary>Whether the height at this width follows from the panes. Otherwise a list among them fills whatever height it gets.</summary>
-    internal bool HasOwnHeight( double width ) => _ownHeights || Stacks( width );
+    internal bool HasOwnHeight( double width ) => _heights == StackedPanes.OwnHeights || Stacks( width );
 
     private bool Stacks( double width ) => width < StackBelow;
 
@@ -62,20 +78,32 @@ public sealed partial class DialogPanes : Grid
         _stacked = stacked;
         ColumnDefinitions = stacked ? new( "*" ) : StudioLayout.Columns( _columns );
         RowDefinitions.Clear();
+        // Panes without headings have no row for them, or the space between the rows would push them down.
+        var headed = _panes.Any( pane => pane.Heading is not null );
+        var rows = headed ? 2 : 1;
         if ( !stacked )
         {
-            RowDefinitions.AddRange( [ new( GridLength.Auto ), new( GridLength.Star ) ] );
+            if ( headed )
+            {
+                RowDefinitions.Add( new( GridLength.Auto ) );
+            }
+
+            RowDefinitions.Add( new( GridLength.Star ) );
         }
 
         for ( var index = 0; index < _panes.Length; index ++ )
         {
             var ( heading, pane ) = _panes[ index ];
-            var row = stacked ? index * 2 : 0;
+            var row = stacked ? index * rows : 0;
             if ( stacked )
             {
-                // The lists come first and scroll in a height of their own. The last pane holds the fields and takes the height that they need.
-                var listed = !_ownHeights && index < _panes.Length - 1;
-                RowDefinitions.AddRange( [ new( GridLength.Auto ), new( listed ? new( StackedHeight ) : GridLength.Auto ) ] );
+                var listed = _heights == StackedPanes.Lists || _heights == StackedPanes.ListsThenFields && index < _panes.Length - 1;
+                if ( headed )
+                {
+                    RowDefinitions.Add( new( GridLength.Auto ) );
+                }
+
+                RowDefinitions.Add( new( listed ? new( StackedHeight ) : GridLength.Auto ) );
             }
 
             if ( heading is not null )
@@ -83,7 +111,7 @@ public sealed partial class DialogPanes : Grid
                 Place( heading, row, stacked ? 0 : index );
             }
 
-            Place( pane, row + 1, stacked ? 0 : index );
+            Place( pane, row + rows - 1, stacked ? 0 : index );
         }
 
         return;

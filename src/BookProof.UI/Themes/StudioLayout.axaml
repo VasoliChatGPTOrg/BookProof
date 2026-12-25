@@ -150,6 +150,10 @@
       <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumWidth">320</x:Double>
       <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumHeight">560</x:Double>
       <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">600</x:Double>
+      <x:Double x:Key="Studio.Layout.CloseDocumentDialog.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.PresentationDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.TypographyDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.TypographyDialog.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio-style-usage-dialog">
@@ -243,6 +247,8 @@
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
   <Style Selector="Window.studio Button.studio-command-search.studio-compact">
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="3,0" />
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
   <!-- Only the header row collapses. The picker's flyout also descends from the compact button. -->
@@ -292,6 +298,12 @@
   <Style Selector="Window.studio StackPanel.studio-field-label">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Panel.FieldLabelGap}" />
   </Style>
+  <Style Selector="Window.studio StackPanel.studio-field-label &gt; TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="Window.studio ComboBox">
+    <Setter Property="TextBlock.TextTrimming" Value="CharacterEllipsis" />
+  </Style>
   <Style Selector="Window.studio StackPanel.studio-inline-row">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
   </Style>
@@ -337,6 +349,13 @@
   </Style>
   <Style Selector="Window.studio Grid.studio-dialog-pair">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Dialog.Pair.ColumnGap}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-dialog-pair &gt; StackPanel.studio-dialog-pair-field">
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+  </Style>
+  <!-- A row that is longer than its list and a caption that is longer than its panel take more lines (#573, #521). -->
+  <Style Selector="Window.studio DockPanel.studio-dialog-panel ListBoxItem, Window.studio DockPanel.studio-dialog-panel Button, Window.studio StackPanel.studio-dialog-form Button, Window.studio WrapPanel.studio-wrap-row Button">
+    <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-dialog-pair-field">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Dialog.Pair.LabelGap}" />
