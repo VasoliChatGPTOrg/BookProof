@@ -62,9 +62,10 @@ internal static class ModuleFiles
 
     private static XElement Versions( ModulePlan plan )
     {
-        var project = new XElement( "Project", new XElement( "PropertyGroup",
-            new XElement( "BookProofUsePrebuiltModules", new XAttribute( "Condition", "'$(BookProofUsePrebuiltModules)' == ''" ), "true" ),
-            new XElement( "RestoreConfigFile", new XAttribute( "Condition", Enabled ), "$(MSBuildThisFileDirectory)" + SourcesName ) ) );
+        var project = new XElement( "Project",
+            new XElement( "PropertyGroup",
+                new XElement( "BookProofUsePrebuiltModules", new XAttribute( "Condition", "'$(BookProofUsePrebuiltModules)' == ''" ), "true" ),
+                new XElement( "RestoreConfigFile", new XAttribute( "Condition", Enabled ), "$(MSBuildThisFileDirectory)" + SourcesName ) ) );
         foreach ( var module in plan.Modules )
         {
             var producing = $"{Building( module.Id )} And '$(MSBuildProjectFullPath)' == {FullPath( module )}";
