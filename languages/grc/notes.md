@@ -8,7 +8,7 @@
 - Oxytones take the grave before a following word, also before a Latin word or an argument.
 - Punctuation: ; asks a question, · stands for the semicolon and the colon inside a sentence, : only after a label,
   «…» for quotation, ’ for elision.
-- Commands stand in the aorist infinitive, instructions in the second person singular of the aorist imperative.
+- Commands stand in the aorist infinitive (Χρήσασθαι with the dative for "use" and "enable"), instructions in the second person singular of the aorist imperative.
 - Abbreviations and formats (EPUB, PDF, CSS) stay in Latin letters, neuter and indeclinable.
 
 No native reader exists, and nobody has reviewed the text.
@@ -61,7 +61,7 @@ Ancient words in a transferred sense:
 | Ταινία | ribbon | band |
 | Ὀμφάλιον | button | small boss |
 | Ἀτραπός | shortcut | short path |
-| Σύμβολον, Σύνθημα | identifier, password | token of recognition, watchword |
+| Σύμβολον, Σύνθημα | identifier, password | token of recognition, watchword; a typographic symbol is σημεῖον |
 | Ἐγγραφή | account | enrolment |
 | Κιβωτός | archive (zip) | chest |
 | Πινακίς | clipboard | small writing tablet |
@@ -75,6 +75,75 @@ Ancient words in a transferred sense:
 | Κυλίνδειν | scroll | roll |
 | Βαθμίς, Βούλευμα | stage, plan | step, resolution |
 | Ἀκίς | serif | point, barb |
+| Στοά | gallery (of styles) | colonnade |
+| Ἔφεδρος | fallback, backup | the athlete who waits to fight the winner |
+| Μετάθεσις, Ἀντιστοιχία | offset, mapping or correspondence | change of place, standing in corresponding rows |
+| Φυσικὴ σελίς | physical page (counted in the file or print) | the page by nature, against its printed label |
+| Σχηματίσαι, Σχηματισμός | render, rendering | give a shape |
+| Βεβαίωσις, Βεβαιῶσαι | verification, verify | confirming |
+| Λόγος συνάψεως | line unwrap factor | ratio of joining |
+| Νόμος, Ἔθος τῶν τεχνιτῶν | paper standard, trade convention | law against custom of craftsmen; withdrawn λελυμένος, current κύριος |
+| Περίβλημα ἐπιστολῆς | envelope | what is thrown round a letter |
+| Στάσις· ὀρθή, πλαγία | orientation: portrait, landscape | standing: upright, sideways |
+| Μεταποίησις | conversion | remaking |
+| Ὑπόδειγμα | header or footer template | pattern shown for copying |
+| Διηθῆσαι | filter (verb) | strain through |
+| Συμπλοκαὶ γραμμάτων | ligatures | interweaving of letters |
+| Ἄλλη εἰκὼν καλύμματος | replacement cover image | another picture for the cover |
+| Πυκνότης | resolution | closeness |
+| Δημιουργός | producer (PDF), creator of a work (Zotero) | craftsman, maker; ποιητής reads as "poet" |
+| Χορηγός | provider (spelling, grammar, OCR) | the citizen who pays for a chorus, hence a supplier |
+| Παρορᾶν, Παρορώμενα | ignore, ignored findings | overlook, things overlooked |
+| Ὀθόνη | screen | fine linen, sail |
+| Κάλαμος, Γραφίς, Χρωστήρ | pen, pencil, marker | reed pen, stylus, one who colours |
+| Παραθέσθαι | cite | quote as evidence |
+| Σύστημα | reference scheme, JSON object | a whole put together from parts; ἀντικείμενον is Modern Greek in this sense |
+| Ὄργανον | device, tool | instrument |
+| Μηχανή | computer | contrivance |
+| Συνεδρία | session | sitting together |
+| Γλυφή | glyph | carving |
+| Λῆμμα (πίνακος) | index entry, headword | something taken, a heading; ἐγγραφή is an account |
+| Ὁμάς | group | late word for a unit |
+| Κεκυρωμένος, Κυρῶσαι | committed, commit | ratified, ratify |
+| Συμπτύξαι, Σύμπτυξις, Ἀναπτύξαι | collapse, folding, expand | fold together, folding, unfold |
+| Συμπλήρωσις | completion of code | filling up |
+| Κάθαρσις | cleanup | cleansing |
+| Σύζυγος | matching (tag, bracket) | yoked together |
+| Ἰδιωτικὴ ἰδιότης | CSS custom property | private property |
+| Συνάψαι, Διαζεῦξαι | connect, disconnect | join, unyoke |
+| Ταμιεῖον τῶν ἀπορρήτων | credential storage | treasury of secrets |
+| Πρόχειρος ἀποθήκη | cache | store ready to hand |
+| Ἱστός | web | loom, web |
+| Σφραγίς, Ἀσφράγιστος | digital signature, unsigned | seal, unsealed |
+| Φυλακή | quarantine | custody |
+| Κατακομίσαι | download | bring down |
+| Μολύβδαινα | Graphite (theme) | lead ore, plumbago |
+| Κενὸν ἄτμητον | nonbreaking space, hard space | uncut |
+| Διακεκομμένον, Στικτόν | dashed, dotted | broken through, spotted |
+| Μέτροις ὡρισμένον | backed by coordinates | bounded by measures |
+| Τῷ χαρακτῆρι Tab κεχωρισμένα | separated by tabs | the name of the character stays Latin; πτυχή is the tab of a window |
+| Ὁ ἐξ ἀρχῆς | original (project, colours, design) | which was from the beginning; ἀρχαῖος is "ancient, classic" |
+| Μηδὲν ἐπ’ αὐτῷ γράψαι | not to overwrite | write nothing upon it; ἐπιγράψαι means "inscribe" |
+| Ἐν στίχῳ μόρφωσις | inline formatting | shaping within the line |
+| Ἄμεσος μόρφωσις, Ἐπιχώριος μόρφωσις | direct formatting, local formatting | with nothing between (Aristotle); of the place |
+| Ἐκμαγεῖον | snapshot | impression in wax |
+| Διάκοσμος | book design | orderly arrangement |
+| Πινάκιον (χρωμάτων) | palette | small tablet, also the painter's |
+| Μόριον, Χρεία, Δύναμις | module, dependency, capability | part, need, power |
+| Χειριστής | command handler | manager, administrator |
+| Σημεῖον δικαίου συγγραφέως, Σημεῖον ἐμπορικόν | copyright sign, trademark sign | sign of the right of the writer, sign of the merchant |
+| Φιλόλογος | Literary (book theme) | fond of words and letters; λογοτεχνικός is modern |
+| Μικρὰ καὶ μεγάλα χωρίς, ὁμοίως | match case, ignore case | small and large letters apart, alike; μέγεθος γραμμάτων is the font size |
+| Πρᾶγμα | object (of a program error) | thing |
+| Ἔμπροσθεν, ὄπισθεν | before, after (a column) | in front, behind |
+| Εὖ συντεταγμένος | well-formed | well arranged |
+| Δεδεμένος, Διὰ χειρός | locked, manual (synchronization) | bound, by hand |
+| Τὰ συνακολουθοῦντα | sync group | the things that follow along |
+| Παραλαβεῖν, Παρειλημμένος | inherit, inherited (styles, settings, language) | take over from another |
+| Ἕωλος | stale, out of date | kept till the morrow, stale |
+| Ἴδιος | unique | one's own; μοναδικός means "solitary" |
+| Ῥοή | flow, reflow of text | stream |
+| Δευτέρα ἐπιγραφή | subtitle | second title |
 
 New or rare formations:
 
@@ -82,6 +151,7 @@ New or rare formations:
 | --- | --- | --- |
 | Σήμανσις | Code, markup | σημαίνω + -σις, giving signs |
 | Συνακολούθησις | synchronization | συνακολουθέω + -σις, following along |
+| Συγκυλῖσαι | scroll together | σύν + κυλίνδω |
 | Ἀπεικόνισμα | scan | ἀπεικονίζω + -μα, what has been portrayed |
 | Ὑποσχόλιον | footnote | ὑπό + σχόλιον, comment below |
 | Ἐπισχόλιον | endnote | ἐπί + σχόλιον, comment added after |
@@ -89,127 +159,35 @@ New or rare formations:
 | Τυπῶσαι, Τύπωσις | print, printing | τυπόω, to impress, for the press |
 | Τυπωτήρ | printer | τυπόω + -τήρ, the agent |
 | Τυπογραφία | typography | τύπος + -γραφία |
+| Στοιχειοθεσία | typesetting | στοιχεῖον + θέσις, setting of letters |
 | Μεταγραμματισμός | transliteration | μεταγραμματίζω + -μός, change of letters |
 | Μεγέθυνσις | zoom | μεγεθύνω + -σις, making large |
 | Κανονικὴ ῥῆσις | regular expression | an expression made by rule |
+| Κανονισμός | normalization | κανονίζω + -μός, bringing to rule |
 | Ἰσοπλατῆ γράμματα | monospace | ἴσος + πλάτος, of equal width |
 | Ἑκκαιδεκαδικός | hexadecimal | ἑκκαίδεκα + -ικός, after δεκαδικός |
-| Πλοήγησις | navigation (document, NCX) | πλοηγέω + -σις, piloting; a navigation map is πίναξ, since χάρτης is paper |
-| Κανονισμός | normalization | κανονίζω + -μός, bringing to rule |
+| Πλοήγησις | navigation (document, NCX, following) | πλοηγέω + -σις, piloting; a navigation map is πίναξ, since χάρτης is paper |
 | Μεταγραπτός | editable | μεταγράφω + -τός, that can be rewritten |
-| Στοά | gallery (of styles) | the ancient colonnade, in a transferred sense |
 | Ἀκρίβωσις | calibration (PDF pages, printer) | ἀκριβόω + -σις, making exact |
-| Ἔφεδρος | fallback | ancient: the athlete who waits to take the next turn |
-| Μετάθεσις, Ἀντιστοιχία | offset, mapping | change of place; standing in corresponding rows |
-| Φυσικὴ σελίς | physical page (counted in the file or print) | the page by nature, against its printed label |
-| Σχηματίσαι | render, lay out | σχηματίζω, to give a shape |
-| Βεβαίωσις, Βεβαιῶσαι | verification, verify against the PDF | confirming |
 | Πρόθεμα | prefix (XPath, page label, word) | προτίθημι + -μα, what is put before |
-| Λόγος συνάψεως | line unwrap factor | λόγος, ratio, of joining |
-| Νόμος, Ἔθος τῶν τεχνιτῶν | paper standard, trade convention | law against custom of craftsmen; withdrawn: λελυμένος, current: κύριος |
-| Περίβλημα ἐπιστολῆς | envelope | what is thrown round a letter |
 | Εἰκόνες φωτὶ γεγραμμέναι | photographic prints | pictures drawn by light |
-| Στάσις· ὀρθή, πλαγία | orientation: portrait, landscape | standing: upright, sideways |
-| Μεταποίησις | conversion | remaking |
-| Ὑπόδειγμα | header or footer template | pattern shown for copying |
-| Διηθῆσαι | filter (verb) | to strain through |
-| Συμπλοκαὶ γραμμάτων | ligatures | interweaving of letters |
-| Ἄλλη εἰκὼν καλύμματος | replacement cover image | another picture for the cover |
-| Πυκνότης | resolution, density | closeness |
-| Δημιουργός | producer (PDF metadata) | craftsman |
-| Χορηγός | provider (spelling, grammar, OCR) | Attic: the citizen who pays for a chorus, hence a supplier |
-| Παρορᾶν, Παρορώμενα | ignore, ignored findings | to overlook, things overlooked |
-| Ὀθόνη | screen | fine linen, sail; doubtful in this sense |
-| Κάλαμος, Γραφίς, Χρωστήρ | pen, pencil, marker | reed pen, stylus, one who colours |
-| Παραθέσθαι | cite | to quote as evidence |
-| Σύστημα ἀναφορῶν | reference scheme | a whole put together from parts |
-| Ὄργανον ἐξαγωγῆς | output device | instrument |
-| Ἐπιτραπέζιον πρόγραμμα | desktop application | of the table; πρόγραμμα is a public notice, doubtful |
-| Συνεδρία | session | sitting together |
-| Γλυφή | glyph | carving |
-| Λῆμμα | index entry | something taken, a heading |
-| Ἔφεδρος | fallback | the athlete who waits to fight the winner |
-| Συμπεπλεγμένα γράμματα | ligatures | letters woven together |
-| Ὁμάς | group | late word for a unit, doubtful |
 | Εὑρετική | heuristics | the art of finding, from εὑρετικός |
-
-Added with blocks 16 to 18, in a transferred sense unless a formation is given:
-
-| Word | Here | Ancient sense or formation |
-| --- | --- | --- |
-| Κεκυρωμένος, κυρῶσαι | committed, commit | ratified, ratify |
-| Σύμπτυξις, συμπτύξαι, ἀναπτύξαι | folding, collapse, expand | folding together, fold up, unfold |
-| Συμπλήρωσις | completion of code | filling up |
-| Κάθαρσις | cleanup of markup | cleansing |
-| Ἀκρίβωσις | calibration | ἀκριβόω + -σις, making exact |
-| Σύζυγος | matching tag or bracket | yoked together |
-| Ἰδιωτικὴ ἰδιότης | CSS custom property | private property |
-| Σύμπλεγμα γραμμάτων | ligature | what is plaited together |
-| Συνάψαι, διαζεῦξαι | connect, disconnect | join, unyoke |
-| Ταμιεῖον τῶν ἀπορρήτων | credential storage | treasury of secrets |
-| Μηχανή | computer, device | machine, contrivance |
-| Ἱστός | web | loom, web |
-| Ἐπιτραπέζιον πρόγραμμα | desktop application | ἐπί + τράπεζα, on the table |
-| Σφραγίς, ἀσφράγιστος | digital signature, unsigned | seal, unsealed |
-| Φυλακή | quarantine | custody |
-| Κατακομίσαι | download | bring down |
+| Ἐπιτραπέζιον πρόγραμμα | desktop application | ἐπί + τράπεζα, on the table; πρόγραμμα is a public notice |
 | Ἐναρκτήρ | launcher | ἐνάρχομαι + -τήρ, the agent |
-| Μολύβδαινα | Graphite (theme) | lead ore, plumbago |
-| Στοιχειοθεσία | typesetting | στοιχεῖον + θέσις, setting of letters |
-| Κενὸν ἄτμητον | nonbreaking space | uncut |
-| Ἄντικρυς μόρφωσις | direct formatting | straight, outright |
-| Μεταγραπτός | editable | μεταγράφω + -τός |
-| Πορεία | navigation | journey |
 
-Added with the second reading of blocks 07 to 09:
+## Grammar settled in the readings
 
-| Word | Here | Ancient sense or formation |
-| --- | --- | --- |
-| Διακεκομμένον | dashed (line, rectangle) | broken through; dotted is στικτόν |
-| Χρῆσθαι (with dative) | enable an option | use; κινῆσαι alone reads as "move" |
-| Μέτροις ὡρισμένον | backed by coordinates | bounded by measures |
+- Perfect ηὑρημένος, aorist ηὑρέθη and ἀνεῴχθη; ἐπανορθόω takes a double augment (ἐπηνωρθοῦτο).
+- δεῖ with accusative and infinitive; questions with βούλῃ and infinitive; elision and aspiration in μεθ’ ὑπογραφῆς, ἀφ’ ἑνός.
+- The path of an export stands after a colon: ἐξήχθη εἰς: {1}.
 
-Added in the second reading of blocks 10 to 12:
+## Doubtful words
 
-| Word | Here | Ancient sense or formation |
-| --- | --- | --- |
-| Σύστημα JSON | JSON object | a whole put together from parts; ἀντικείμενον in this sense is Modern Greek |
-| Τῷ χαρακτῆρι Tab κεχωρισμένα | separated by tabs | the name of the character stays Latin; πτυχή is the tab of a window |
-| Τὸ ἐξ ἀρχῆς ἔργον | original project | that which was from the beginning; ἀρχαῖον reads as "ancient" |
-| Μηδὲν ἐπ’ αὐτῷ γράψαι | not to overwrite | nothing is written upon it; ἐπιγράψαι means "inscribe" |
-
-
-Added with the second reading of blocks 04 to 06:
-
-| Word | Here | Ancient sense or formation |
-| --- | --- | --- |
-| Ἐν στίχῳ μόρφωσις | inline formatting | shaping within the line; not μόρφωσις στίχου, which would shape the whole line |
-| Ἄμεσος μόρφωσις | direct formatting | ἄμεσος, with nothing between (Aristotle) |
-| Ἐκμαγεῖον | snapshot of a validation | impression in wax |
-| Διάκοσμος | book design | orderly arrangement |
-| Πινάκιον (χρωμάτων) | palette | small tablet, also the painter's |
-| Μόριον, Χρεία, Δύναμις | module, dependency, capability | part, need, power |
-| Χειριστής | command handler | manager, administrator |
-| Σημεῖον δικαίου συγγραφέως | copyright sign | sign of the right of the writer |
-| Σημεῖον ἐμπορικόν | trademark sign | sign of the merchant |
-| Φιλόλογος | Literary (book theme) | fond of words and letters; λογοτεχνικός is modern |
-| Μικρὰ καὶ μεγάλα χωρίς, ὁμοίως | match case, ignore case | small and large letters apart, alike; μέγεθος γραμμάτων is the font size |
-
-Added in the second reading of blocks 16 to 18:
-
-| Word | Here | Ancient sense or formation |
-| --- | --- | --- |
-| Ὄργανον | device | instrument; replaces μηχανή, which now means only the computer |
-| Πλοήγησις | EPUB navigation document, navigation map | piloting; πορεία stays only for moving through a text |
-| Πρᾶγμα | object (of a program error) | thing |
-| Δημιουργός | creator of a work (Zotero) | craftsman, maker; ποιητής reads as "poet" |
-| Μεγάλα καὶ μικρὰ γράμματα | letter case | large and small letters; μέγεθος γραμμάτων reads as the size of the font |
-
-Added in the second reading of blocks 13 to 15:
-
-| Word | Here | Ancient sense or formation |
-| --- | --- | --- |
-| Σύστημα (ἀναφορῶν) | reference scheme, also in the messages of block 13 | a whole put together from parts; ἀρίθμησις is only the numbering itself |
-| Λῆμμα (πίνακος) | index entry | something taken, a heading; ἐγγραφή is an account |
-| Ἔμπροσθεν, ὄπισθεν | before, after (a column) | in front, behind; πρό and μετά do not stand alone in Attic prose |
-| Ἐπηνωρθοῦτο | was being corrected | ἐπανορθόω takes a double augment in Attic |
+- Σύστημα: at once reference scheme, JSON object and operating system.
+- Ὁμάς: a late word; the sync group therefore is τὰ συνακολουθοῦντα.
+- Ὀθόνη for the screen, Ἱστός for the web, Ἐπιτραπέζιον πρόγραμμα for the desktop application: calques.
+- Πρόχειρος ἀποθήκη for the cache: a description, no ancient term.
+- Πλοήγησις: late, and used both for the EPUB document and for moving through a text.
+- Συνακολούθησις, Συνακολουθῆσαι νῦν: "follow along", not strictly "bring to the same place"; the captions are long.
+- Παρών for both "active" and "current": the texts do not distinguish them.
+- Ἐναρκτήρ, Ἐπισχόλιον, Ὑποσχόλιον: formations without an ancient witness.

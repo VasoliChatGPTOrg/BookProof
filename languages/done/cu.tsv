@@ -2832,7 +2832,7 @@ PrintSetupText.PrintSettingsKeepCategory	Съхранити сь родъ, ѥг�
 PrintSetupText.PrintSettingsModifiedOnly	Тъкъмо измѣненаꙗ
 PrintSetupText.PrintSettingsNoBook	Не сѫщамъ кънигамъ отврьстамъ, оустроѥніꙗ наслѣдоуѭтъ тъкъмо отъ съсѫда и отъ обꙑчьнꙑихъ цѣнъ.
 PrintSetupText.PrintSettingsNoMatch	Ни ѥдино оустроѥніѥ печатьлѣніꙗ не съвъпадаѥтъ.
-PrintSetupText.PrintSettingsPagesRightToLeft	Страницѧ кънигъ идѫтъ отъ десна на лѣво, тѣмьже кънигꙑ съшиваѭтъ сѧ на деснѣѥмь краи, аще оуставъ не полагаѥтъ края.
+PrintSetupText.PrintSettingsPagesRightToLeft	Страницѧ кънигъ идѫтъ отъ десна на лѣво, тѣмьже кънигꙑ съшиваѭтъ сѧ на деснѣѥмь краи, аще оуставъ не полагаѥтъ краꙗ.
 PrintSetupText.PrintSettingsRedo	Пакꙑ сътворити измѣненіѥ печатьлѣніꙗ
 PrintSetupText.PrintSettingsRedoNamed	Пакꙑ сътворити измѣненіѥ печатьлѣніꙗ: {0}
 PrintSetupText.PrintSettingsResetCategory	Родъ въ начѧло
@@ -3275,10 +3275,10 @@ ReadingText.CleanReadingHidden	Дѣлалище пакꙑ показано ѥс�
 ReadingText.CleanReadingShown	Чисто зрьцало: веди стрѣлѫ къ горьнюѥмоу краю, да ꙗвитъ сѧ поѩсъ; Escape въставлꙗѥтъ дѣлалище.
 ReadingText.AnnotationMarginBoth	Приписи на обою краю
 ReadingText.AnnotationMarginLeft	Приписи на лѣвѣѥмь краи
-ReadingText.AnnotationMarginNone	Безъ края приписъ
+ReadingText.AnnotationMarginNone	Безъ краꙗ приписъ
 ReadingText.AnnotationMarginRight	Приписи на деснѣѥмь краи
 ReadingText.AnnotationMarginSide	Краи приписъ
-ReadingText.AnnotationMarginWidth	Широта края приписъ
+ReadingText.AnnotationMarginWidth	Широта краꙗ приписъ
 ReadingText.ReadingColumns	Стлъпи
 ReadingText.ReadingColumnsAutomatic	Стлъпи о себѣ
 ReadingText.ReadingColumnsCount	Стлъпи: {0}
