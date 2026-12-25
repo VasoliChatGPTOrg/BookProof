@@ -16,17 +16,26 @@ public static class PackageDocument
             string.Join( "; ", item.Attributes().Select( attribute => $"{attribute.Name.LocalName}={attribute.Value}" ) ),
             ( string? ) item.Attribute( MarkupAttributes.Property ) ?? ( string? ) item.Attribute( MarkupAttributes.Name ) ) );
 
-    /// <summary>Writes the package as UTF-8 with its declaration and derives the book's metadata from it.</summary>
+    /// <summary>
+    /// Writes the package as UTF-8 with its declaration and derives the book's metadata from it. Fonts whose key comes from an identifier that
+    /// changes stay readable (#705).
+    /// </summary>
     public static void Write( Book book, XDocument package )
     {
-        var text = package.ToString( SaveOptions.DisableFormatting );
-        if ( package.Declaration is { } declaration )
-        {
-            var encoding = declaration.Encoding is null || declaration.Encoding.Equals( "utf-8", StringComparison.OrdinalIgnoreCase ) ? declaration.Encoding : "utf-8";
-            text = new XDeclaration( declaration.Version, encoding, declaration.Standalone ) + text;
-        }
-
-        book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( text ) ];
+        var fonts = ObfuscatedFontEdits.Capture( book );
+        book.Resources[ book.PackagePath! ] = Bytes( package );
         book.ReadPackageMetadata( package );
+        fonts?.KeepIn( book );
+    }
+
+    /// <summary>The bytes of a file of the container as UTF-8 with its declaration.</summary>
+    internal static ImmutableArray<byte> Bytes( XDocument document )
+    {
+        var text = document.ToString( SaveOptions.DisableFormatting );
+        if ( document.Declaration is not { } declaration )
+            return [ .. Encoding.UTF8.GetBytes( text ) ];
+
+        var encoding = declaration.Encoding is null || declaration.Encoding.Equals( "utf-8", StringComparison.OrdinalIgnoreCase ) ? declaration.Encoding : "utf-8";
+        return [ .. Encoding.UTF8.GetBytes( new XDeclaration( declaration.Version, encoding, declaration.Standalone ) + text ) ];
     }
 }

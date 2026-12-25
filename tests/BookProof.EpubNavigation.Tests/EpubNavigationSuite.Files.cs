@@ -77,4 +77,39 @@ public sealed partial class EpubNavigationSuite
             return null;
         }
     }
+
+    // Issue #705, third and fourth criterion ("encryption.xml names no removed file, keeps its other entries, and is removed with its last
+    // one", "Each edit stays one undoable step"), and the first for a renamed font. EPUB 3.3, section 4.2.6.3.2, names each file by its path
+    // from the root of the container.
+    [ Fact( DisplayName = "The encryption file names a renamed font at its new path, leaves out a removed one, goes with its last entry and comes back with Undo" ) ]
+    public async Task EncryptionFileFollowsTheFonts()
+    {
+        const string encryption = "META-INF/encryption.xml";
+        var token = TestContext.Current.CancellationToken;
+        var book = await ContentsBook( ContentsNavigation );
+        book.Resources[ "my fonts/body.ttf" ] = [ 9, 1, 0, 0 ];
+        book.Resources[ "title.ttf" ] = [ 8, 1, 0, 0 ];
+        book.Resources[ encryption ] = [ .. System.Text.Encoding.UTF8.GetBytes( Entries( Entry( "my%20fonts/body.ttf" ) + Entry( "/title.ttf" ) ) ) ];
+        var session = new EditingSession( new ReviewProject
+        {
+            After = book
+        } );
+        await session.RenameResourceAsync( "my fonts/body.ttf", "text.ttf", token );
+        Assert.Equal( Entries( Entry( "my%20fonts/text.ttf" ) + Entry( "/title.ttf" ) ), Source( session, encryption ) );
+        Assert.Equal( [ 9, 1, 0, 0 ], session.Project.After!.Resources[ "my fonts/text.ttf" ] );
+        await session.RemoveResourceAsync( "title.ttf", token );
+        Assert.Equal( Entries( Entry( "my%20fonts/text.ttf" ) ), Source( session, encryption ) );
+        await session.RemoveResourceAsync( "my fonts/text.ttf", token );
+        Assert.False( session.Project.After!.Resources.ContainsKey( encryption ) );
+        for ( var step = 0; step < 3; step ++ )
+        {
+            await session.UndoAsync( ct: token );
+        }
+
+        Assert.Equal( Entries( Entry( "my%20fonts/body.ttf" ) + Entry( "/title.ttf" ) ), Source( session, encryption ) );
+        return;
+
+        static string Entries( string entries ) => "<encryption xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\" xmlns:enc=\"http://www.w3.org/2001/04/xmlenc#\">" + entries + "</encryption>";
+        static string Entry( string path ) => "<enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://www.idpf.org/2008/embedding\" /><enc:CipherData><enc:CipherReference URI=\"" + path + "\" /></enc:CipherData></enc:EncryptedData>";
+    }
 }
