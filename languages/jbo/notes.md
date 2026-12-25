@@ -106,7 +106,6 @@ Written from memory of the CLL and the gismu list, without a parser and without 
 | snigau | sinxa gasnu | x1 marks x2 with the sign x3 (blocks 13 to 18) |
 | jisygau | jinsa gasnu | x1 cleans up x2 (blocks 13 to 18) |
 | nacygau | namcu gasnu | x1 gives numbers to x2; `krefu nacygau` is "renumber" (blocks 13 to 18) |
-| maptygau | mapti gasnu | x1 matches x2 to x3, calibrates (blocks 13 to 18) |
 | bregau | bredi gasnu | x1 prepares x2 (blocks 13 to 18) |
 | mulgau | mulno gasnu | x1 completes x2 (blocks 13 to 18) |
 | plogau, tolplogau | polje gasnu, to'e | x1 folds / unfolds x2 (blocks 13 to 18) |
@@ -115,4 +114,4 @@ Written from memory of the CLL and the gismu list, without a parser and without 
 | cibmei, relmei | ci mei, re mei | threesome, pair; three-way, two-way (blocks 13 to 18) |
 | jetycipra | jetnu cipra | x1 verifies x2 by x3; `se jetycipra` is verified (blocks 07 and 12) |
 | cargau | carna gasnu | x1 turns x2 over (blocks 07 to 11) |
-| matygau | mapti gasnu | the short form of maptygau, x1 matches x2 to x3, calibrates (blocks 07 to 12) |
+| matygau | mapti gasnu | x1 matches x2 to x3, calibrates |

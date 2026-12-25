@@ -39,10 +39,10 @@
 4839	{0} · {1} · krasi {2}:{3}
 4840	lo nu liste lo bartu lerfu pe la'o gy. CSS .gy. pu klama lo jimte be lo ni pagbu .i ko pilno lo satci krasi judri
 4841	ko punji lo ci'astu lo mapti bartu lerfu pe la'o gy. CSS .gy.
-4842	lo mapti bartu lerfu pe la'o gy. CSS .gy.
+4842	lo mapti bartu lerfu pe CSS
 4843	lo krasi .a lo ci'astu pu cenba .i pu na klama lo mapti krasi
 4844	lo tcita cu sevzi ganlo · no sepli fanmo tcita
-4845	lo mapti tcita pe la'o gy. XML .gy. · {0}
+4845	lo mapti tcita pe XML · {0}
 4846	lo krasi .a lo ci'astu pu cenba .i pu na klama lo sitna
 4847	{0} · {1} · lo datni pe lo datnyvei poi se tcidu po'o
 4848	lo se samjo'e krasi cu se srana lo na'e drani zaslerpoi .i ko cikre ri pu lo nu klama lo pagbu
@@ -113,7 +113,7 @@
 4913	fadgau lo se zbasu klesi pe lo se tamgau
 4914	vimcu lo fanmo tcita
 4915	vimcu lo cfari tcita
-4916	ko pamoi cuxna lo lerpoi poi do tamgau fi ke'a
+4916	ko pamoi cuxna lo lerpoi poi ba se tamgau
 4917	lo se cuxna cu fendi lo lerfu pe la'o gy. Unicode .gy.
 4918	lo se cuxna be fi lo krasi cu to'e cabna
 4919	lo vi krasi cu skicu lo jicmu judri .i ko pilno lo cukta tezu'e lo nu klama lo datnyvei pe ri .i lo srana judri na se smadi
@@ -135,7 +135,7 @@
 4935	lo se zbasu tarmi liste po'u la'o gy. {0} .gy. pe lo sirji se tamgau cu spofu .i ko xruti lo tarmi liste gi'a cikre ri ne'i lo mifra pu lo nu za'u re'u sirji tamgau
 4936	jongau lo tarmi liste pe lo sirji se tamgau ba lo drata tarmi pe lo cukta
 4937	ko cikre lo zaslerpoi pe la'o gy. XHTML .gy. pu lo nu pilno lo jufpoi tarmi
-4938	pagbu cmene li {0}
+4938	{0} moi pagbu cmene
 4939	lo gafcku pu cenba ca lo nu nerbei lo pixra .i lo cabna cukta .e lo zaslerpoi be do pu se ralte
 4940	lo se cmene tarmi cu ka'e galfi lo gafcku pe la'o gy. EPUB .gy. po'o
 4941	la'o gy. {0} .gy. cu nitcu lo tcitypau po'u la'o gy. head .gy. pe la'o gy. XHTML .gy. tezu'e lo samjo'e be lo tarmi liste
@@ -192,7 +192,7 @@
 4992	pu fliba lo nu kansa muvdu .i {0}
 4993	lo cabna jvinu tanbo cu bartu lo se jarco kansa muvdu girzu
 4994	pilno lo se pajni lerfu tarmi cikre
-4995	lo valsi lerfu pe la'o gy. ASCII .gy.
+4995	lo valsi lerfu pe ASCII
 4996	lo datni cu se cirko .i lo valsi lerfu pe la'o gy. ASCII .gy. cu claxu lo sinxa ja lerfu poi na ka'e se xruti
 4997	stali lo ka se ciska .i lo valsi cu vasru lo lerfu poi na mapti la'o gy. ASCII .gy.
 4998	fadgau la'o gy. Unicode .gy.
