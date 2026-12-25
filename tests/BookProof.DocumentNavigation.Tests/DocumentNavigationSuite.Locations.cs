@@ -133,18 +133,22 @@ public sealed partial class DocumentNavigationSuite
     }
 
     // #684 and #667 transfer the original CoreSuite.NavigationAndValidation scenario to its package.
+    // The way from a page of the scan to the text is the one SyncPlanner takes when the PDF leads (#611).
     [ Fact( DisplayName = "PDF inverse navigation requires one calibrated physical page and preserves printed labels" ) ]
     public async Task RequiresCalibratedPage()
     {
         using var map = await MapPagesAsync( "<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>", "<p>Start Alpha.</p><p id='beta'>Beta.</p>" );
         var mapping = new PageMapping();
-        Assert.True( map.FromPdf( 2, mapping, BookSide.Revision ) is null );
+        Assert.True( FromPdf( 2, BookSide.Revision ) is null );
         mapping.Calibrate( map.OriginalPages[ 0 ], 1 );
-        Assert.Equal( "beta", map.FromPdf( 2, mapping, BookSide.Revision )?.Location.ElementId );
+        Assert.Equal( "beta", FromPdf( 2, BookSide.Revision )?.Location.ElementId );
         Assert.Equal( "ii", map.PageFor( new( BookSide.Revision, "revision.html", "beta", 1 ) )?.Label );
         mapping.Calibrate( map.OriginalPages[ 1 ], 1 );
-        Assert.True( map.FromPdf( 1, mapping, BookSide.Revision ) is null );
-        Assert.True( map.FromPdf( 3, mapping, BookSide.Original ) is null && map.OriginalPages[ 0 ].Label == "i" );
+        Assert.True( FromPdf( 1, BookSide.Revision ) is null );
+        Assert.True( FromPdf( 3, BookSide.Original ) is null && map.OriginalPages[ 0 ].Label == "i" );
+        return;
+
+        NavigationTarget? FromPdf( int physicalPage, BookSide target ) => map.PrintedPagesOn( physicalPage, mapping ) is [ var marker ] ? map.FromPrintedPage( marker, target ) : null;
     }
 
     // #684 and #667 transfer the original CoreSuite.NavigationAndValidation scenario to its package.

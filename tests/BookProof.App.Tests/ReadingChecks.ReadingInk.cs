@@ -71,7 +71,7 @@ public sealed partial class ReadingChecks
         var buffer = RewriteDraft( studio, "book.xhtml", "The sublime follows.", "The sublime comes later." );
         Execute( studio, "view-code" );
         ShowDesign();
-        Assert.True( Shows( 1, 0 ) && ReadingInk.Orphans( studio.State.Ink, BookSide.Revision, "book.xhtml", null, buffer.Draft ) is [ { Tool: InkTool.Marker } ],
+        Assert.True( Shows( 1, 0 ) && BlockInk.Read( studio.State.Ink, ( _, _ ) => buffer.Draft ).Single( block => block.Place.State == BookmarkState.Missing ).Strokes is [ { Tool: InkTool.Marker } ],
             "The stroke of a rewritten block was drawn over the new text or lost" );
 
         // #439 ("A list of orphaned strokes with a way to remove them"). The list of marks says what became of the text and is where the lost ink is removed.
