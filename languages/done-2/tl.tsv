@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	I-export ang ulat
+AutomationText.AutomationReportExported	Na-export ang ulat ng dry run sa {1}. Mga pagbabago: {0}.
+PreparationText.ChooseAutomationReportDestination	Pumili ng .json file para sa ulat ng dry run.
+PreparationText.TheAutomationReportMustUseADifferentPath	Dapat i-save ang ulat ng dry run sa file na iba sa nakabukas na aklat o source.

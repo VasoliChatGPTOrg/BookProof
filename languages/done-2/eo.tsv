@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Eksporti raporton
+AutomationText.AutomationReportExported	La raporto pri la provrulo estas eksportita al {1}. Ŝanĝoj: {0}.
+PreparationText.ChooseAutomationReportDestination	Elektu dosieron .json por la raporto pri la provrulo.
+PreparationText.TheAutomationReportMustUseADifferentPath	La raporto pri la provrulo devas esti konservita en alian dosieron ol malfermita libro aŭ fonto.

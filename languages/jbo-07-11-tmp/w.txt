@@ -1,0 +1,340 @@
+NOTINDICT {'kracku': 16, 'zaslerpoi': 24, 'jufpoi': 35, 'gafcku': 25, 'tolgau': 5, 'tcitypau': 13, 'ckuvlaste': 25, "ci'astu": 1, "purja'o": 15, 'pirtcidu': 13, 'jetycipra': 12, 'tolcurmi': 3, 'tolzanru': 7, "cu'avla": 3, 'selkai': 10, "vlajo'e": 11, 'sirgau': 10, 'cfacanlu': 11, "so'umei": 1, 'lertai': 53, 'mm': 3, 'gubgau': 15, 'toljundi': 18, 'korcanlu': 42, 'px': 3, 'ppi': 2, 'sverigen': 1, 'cicero': 1, 'cm': 1, 'didot': 1, 'in': 1, 'pc': 1, 'b': 1, 'pt': 1, 'srpskis': 1, 'paxamei': 1, 'ciremei': 1, 'indows': 3, 'fadgau': 5, 'sozmei': 1, 'xamei': 1, 'ffice': 1, 'ath': 6, 'page': 2, 'nicode': 1, 'vomei': 1, 'p': 1, 'html': 1, 'body': 1, "priba'o": 2, 'heck': 1, 'cmegau': 2}
+bakfu 8 gis baf | x1 is a bundle/package/cluster/clump/pack [shape/form] containing x2, held together by x3.
+bancu 5 gis bac | x1 exceeds/is beyond limit/boundary x2 from x3 in property/amount x4 (ka/ni).
+bangu 41 gis ['ban', 'bau'] | x1 is a/the language/dialect used by x2 to express/communicate x3 (si'o/du'u, not quote).
+banzu 2 gis baz | x1 (object) suffices/is enough/sufficient for purpose x2 under conditions x3.
+bapli 1 gis ['bap', 'bai'] | x1 [force] (ka) forces/compels event x2 to occur; x1 determines property x2 to manifest.
+barbei 22 luj  | x1 exports x2 to x3 from x4 via x5.
+barda 13 gis bra | x1 is big/large in property/dimension(s) x2 (ka) as compared with standard/norm x3.
+barna 2 gis ba'a | x1(s) is a/are mark(s)/spot(s) on x2 of material x3.
+bartu 19 gis bar | x1 is on the outside of x2; x1 is exterior to x2.
+basti 65 gis bas | x1 replaces/substitutes for/instead of x2 in circumstance x3; x1 is a replacement/substitute.
+basygau 16 luj  | $g_1$ (agent) replaces/substitutes $b_1$ for/instead of $b_2$ in circumstance $b_3$.
+batke 7 gis  | x1 is a button/knob/[handle] on/for item x2, with purpose x3, made of material x4.
+bemro 1 gis ['bem', "be'o"] | x1 reflects North American culture/nationality/geography in aspect x2.
+benji 8 gis ['bej', "be'i"] | x1 transfers/sends/transmits x2 to receiver x3 from transmitter/origin x4 via means/medium x5.
+birti 3 gis bit | x1 is certain/sure/positive/convinced that x2 is true.
+blanu 2 gis bla | x1 is blue [color adjective].
+bliku 22 gis bli | x1 is a block [3-dimensional shape/form] of material x2, surfaces/sides x3.
+bredi 10 gis ['red', 'bre'] | x1 is ready/prepared for x2 (event).
+bregau 16 luj  | $g_1$ prepares/readies $b_1$ for $b_2$.
+cabna 22 gis cab | x1 is current at/in the present of/during/concurrent/simultaneous with x2 in time.
+cabra 11 gis ca'a | x1 is apparatus/mechanism/device/equipment for function x2 controlled/[triggered] by x3 (agent).
+canja 2 gis caj | x1 exchanges/trades/barters commodity x2 for x3 with x4; x1, x4 is a trader/merchant/businessman.
+canko 1 gis ca'o | x1 is a window/portal/opening [portal] in wall/building/structure x2.
+canlu 12 gis ['cal', "ca'u"] | x1 is space/volume/region/room [at-least-3-dimensional area] occupied by x2.
+carna 3 gis car | x1 turns about vector x2 towards direction x3, turning angular distance / to face point x4
+cartu 3 gis cat | x1 is a chart/diagram/map of/about x2 showing formation/data-points x3.
+catlu 5 gis cta | x1 looks at/examines/views/inspects/regards/watches/gazes at x2.
+catni 9 gis ca'i | x1 has authority/is an official in/on/over matter/sphere/persons x2 derived on basis x3.
+cenba 14 gis cne | x1 varies/changes in property/quantity x2 (ka/ni) in amount/degree x3 under conditions x4.
+certu 3 gis cre | x1 is an expert/pro/has prowess in/is skilled at x2 (event/activity) by standard x3.
+cfari 16 gis cfa | x1 [state/event/process] commences/initiates/starts/begins to occur; (intransitive verb).
+cikre 15 gis  | x1 repairs/mends/fixes x2 for use x3.
+cimei 2 cma  | quantifier selbri: convert 3 to cardinal selbri; x1 is a set with the trio of members x2.
+cimoi 1 cma  | quantified selbri: convert 3 to ordinal selbri; x1 is third among x2 ordered by rule x3.
+cipra 56 gis cip | x1 (process/event) is a test for/proof of property/state x2 in subject x3 (individ./set/mass).
+cirko 1 gis cri | x1 loses person/thing x2 at/near x3; x1 loses property/feature x2 in conditions/situation x3.
+ciska 40 gis ci'a | x1 inscribes/writes x2 on display/storage medium x3 with writing implement x4; x1 is a scribe.
+ciste 2 gis ci'e | x1 (mass) is a system interrelated by structure x2 among components x3 (set) displaying x4 (ka).
+citri 4 gis cir | x1 is a history of x2 according to x3 (person)/from point-of-view x3.
+ckupau 29 luj  | $p_1$ is a chapter of book $c_1=p_2$.
+clani 15 gis cla | x1 is long in dimension/direction x2 (default longest dimension) by measurement standard x3.
+claxu 29 gis cau | x1 is without/lacking/free of/lacks x2; x1 is x2-less.
+cliva 1 gis ['liv', "li'a"] | x1 leaves/goes away/departs/parts/separates from x2 via route x3.
+cmaci 1 gis  | x1 is a mathematics of type/describing x2.
+cmacku 1 luj  | $cu_1$ is a booklet/brochure about $cu_2$, written by $cu_3$ for intended audience $cu_4$ in medium $cu_5$=$cm_1$.
+cmalu 11 gis cma | x1 is small in property/dimension(s) x2 (ka) as compared with standard/norm x3.
+cmene 65 gis ['cme', "me'e"] | x1 (quoted word(s)) is a/the name/title/tag of x2 to/used-by namer/name-user x3 (person).
+cmima 32 gis ['mim', 'cmi'] | x1 is a member/element of set x2; x1 belongs to group x2; x1 is amid/among/amongst group x2.
+cnino 7 gis ['nin', "ni'o"] | x1 is new/unfamiliar/novel to observer x2 in feature x3 (ka) by standard x4; x1 is a novelty.
+cnita 39 gis ['nit', "ni'a"] | x1 is directly/vertically beneath/below/under/underneath/down from x2 in frame of reference x3.
+cpacu 7 gis cpa | x1 gets/procures/acquires/obtains/accepts x2 from source x3 [previous possessor not implied].
+cpedu 2 gis cpe | x1 requests/asks/petitions/solicits for x2 of/from x3 in manner/form x4.
+crane 11 gis cra | x1 is anterior/ahead/forward/(in/on) the front of x2 which faces/in-frame-of-reference x3.
+crino 2 gis ri'o | x1 is green/verdant [color adjective].
+ctuca 1 gis ctu | x1 teaches audience x2 ideas/methods/lore x3 (du'u) about subject(s) x4 by method x5 (event).
+cukta 149 gis cku | x1 is a book containing work x2 by author x3 for audience x4 preserved in medium x5.
+culno 2 gis clu | x1 is full/completely filled with x2.
+cumki 8 gis ['cum', "cu'i"] | x1 (event/state/property) is possible under conditions x2; x1 may/might occur; x1 is a maybe.
+curmi 43 gis cru | x1 (agent) lets/permits/allows x2 (event) under conditions x3; x1 grants privilege x2.
+cusku 50 gis ['cus', 'sku'] | x1 (agent) expresses/says x2 (sedu'u/text/lu'e concept) for audience x3 via expressive medium x4.
+cuxna 81 gis ['cux', "cu'a"] | x1 chooses/selects x2 [choice] from set/sequence of alternatives x3 (complete set).
+dacti 18 gis dai | x1 is a material object enduring in space-time; x1 is a thing.
+darno 5 gis ['dar', "da'o"] | x1 is far/distant from x2 in property x3 (ka).
+dasri 3 gis sri | x1 is a ribbon/tape/strip/band/stripe of material x2.
+datni 39 gis  | x1 (du'u) [fact/measurement] is data/information/statistic(s) about x2 gathered by method x3.
+datnyvei 73 luj  | $x_1=v_1$ is a file consisting of information $x_2=d_1=v_2$ about $x_3=d_2=v_3$ in medium $x_4=v_4$.
+demri'a 1 luj  | $r_1$ (event/state) compacts/compresses/concentrates/packs/condenses $x_2=d_1$ in property $x_3=d_2$ (ka) at location/locus $x_4=d_3$.
+denmi 3 gis dem | x1 is dense/concentrated/packed/intense in property x2 (ka) at location/locus x3.
+denpa 5 gis ['dep', "de'a"] | x1 awaits/waits/pauses for/until x2 at state x3 before starting/continuing x4 (activity/process).
+detri 8 gis det | x1 is the date [day,{week},{month},year] of event/state x2, at location x3, by calendar x4.
+dinju 1 gis ['dij', "di'u"] | x1 is a building/edifice for purpose x2.
+djuno 11 gis ['jun', "ju'o"] | x1 knows fact(s) x2 (du'u) about subject x3 by epistemology x4.
+drani 34 gis dra | x1 is correct/proper/right/perfect in property/aspect x2 (ka) in situation x3 by standard x4.
+drata 32 gis dat | x1 isn't the-same-thing-as/is different-from/other-than x2 by standard x3; x1 is something else.
+dukse 2 gis ['dus', "du'e"] | x1 is an excess of/too much of x2 by standard x3.
+dukti 1 gis dut | x1 is polar opposite from/contrary to x2 in property/on scale x3 (property/si'o).
+dunda 3 gis ['dud', "du'a"] | x1 [donor] gives/donates gift/present x2 to recipient/beneficiary x3 [without payment/exchange].
+dunli 7 gis ['dun', "du'i"] | x1 is equal/congruent to/as much as x2 in property/dimension/quantity x3.
+facki 37 gis ['fak', "fa'i"] | x1 discovers/finds out x2 (du'u) about subject/object x3; x1 finds (fi) x3 (object).
+fadni 20 gis fad | x1 [member] is ordinary/common/typical/usual in property x2 (ka) among members of x3 (set).
+fanmo 17 gis ['fam', "fa'o"] | x1 is an end/finish/termination of thing/process x2; [not necessarily implying completeness].
+fanta 7 gis  | x1 prevents/keeps/stops/restrains/constrains event x2 from occurring.
+fapro 5 gis ['fap', 'pro'] | x1 opposes/balances/contends against opponent(s) x2 (person/force ind./mass) about x3 (abstract).
+farna 7 gis ['far', "fa'a"] | x1 is the direction of x2 (object/event) from origin/in frame of reference x3.
+farvi 13 gis fav | x1 develops/evolves towards/into x2 from x3 through stages x4.
+fasnu 8 gis fau | x1 (event) is an event that happens/occurs/takes place; x1 is an incident/happening/occurrence.
+fatci 8 gis fac | x1 (du'u) is a fact/reality/truth/actuality, in the absolute.
+fendi 22 gis fed | x1 (agent) divides/partitions/separates x2 into sections/parts/ind. x3 by method/partition x4.
+finti 3 gis ['fin', "fi'i"] | x1 invents/creates/composes/authors x2 for function/purpose x3 from existing elements/ideas x4.
+fliba 7 gis fli | x1 fails at doing x2 (state/event); x1 is a failure at its role in x2.
+frica 13 gis fic | x1 differs/is distinct from/contrasts with/is unlike x2 in property/dimension/quantity x3.
+frili 1 gis fil | x1 (action) is easy/simple/facile for x2 (agent) under conditions x3; x2 does x1 freely/easily.
+fukpi 7 gis ['fuk', "fu'i"] | x1 is a copy/replica/duplicate/clone of x2 in form/medium x3 made by method x4 (event).
+fukygau 1 luj  | $g_1$ (agent) creates copy $f_1$ of $f_2$ in form/medium $f_3$ by method $f_4$ (event).
+fulta 1 gis ['ful', 'flu'] | x1 (passive) floats on/in fluid (gas/liquid) x2; x1 is buoyant.
+ga'orgau 1 luj  | $gas_1$ shuts $gan_1$, preventing passage/access to $gan_2$ by $gan_3$.
+gacri 34 gis gai | x1 is a cover/[lid/top] for covering/concealing/sheltering x2.
+gafygau 3 luj  | x1 (agent) causes x2 (event) to modify/alter/change/transform/convert x3 into x4
+galfi 73 gis ['gaf', "ga'i"] | x1 (event) modifies/alters/changes/transforms/converts x2 into x3.
+ganlo 1 gis ga'o | x1 (portal/passage/entrance-way) is closed/shut/not open, preventing passage/access to x2 by x3 (something being blocked).
+ganra 15 gis gan | x1 is broad/wide in dimension x2 [2nd most significant dimension] by standard x3.
+gapru 26 gis gap | x1 is directly/vertically above/upwards-from x2 in gravity/frame of reference x3.
+gasnu 23 gis gau | x1 [person/agent] is an agentive cause of event x2; x1 does/brings about x2.
+gerna 3 gis ['gen', "ge'a"] | x1 is the grammar/rules/defining form of language x2 for structure/text x3.
+gi'onai 1 cma  | logical connective: bridi-tail afterthought exclusive or; Latin 'aut'.
+girzu 4 gis ['gir', 'gri'] | x1 is group/cluster/team showing common property (ka) x2 due to set x3 linked by relations x4.
+gradu 3 gis rau | x1 [magnitude] is a unit/degree of/on scale/reference standard x2 (si'o) measuring property x3.
+gunka 14 gis ['gun', "gu'a"] | x1 [person] labors/works on/at x2 [activity] with goal/objective x3.
+jadni 1 gis ['jad', "ja'i"] | x1 (object) adorns/decorates x2; x1 is an adornment/decoration of x2; x2 is fancy/decorated.
+jalge 34 gis ['jag', "ja'e"] | x1 (action/event/state) is a result/outcome/conclusion of antecedent x2 (event/state/process).
+jamfu 2 gis ['jaf', 'jma'] | x1 is a/the foot [body-part] of x2; [metaphor: lowest portion] (adjective:) x1 is pedal.
+jarco 44 gis ja'o | x1 (agent) shows/exhibits/displays/[reveals]/demonstrates x2 (property) to audience x3.
+jarki 1 gis jak | x1 is narrow in dimension x2 [2nd most significant dimension] by standard x3.
+javni 155 gis jva | x1 is a rule prescribing/mandating/requiring x2 (event/state) within system/community x3.
+jbini 11 gis ['bin', "bi'i"] | x1 is between/among set of points/bounds/limits x2 (set)/amidst mass x2 in property x3 (ka).
+jdari 1 gis jar | x1 is firm/hard/resistant/unyielding to force x2 under conditions x3.
+jdikygau 10 luj  | $g_1$ reduces $j_1$ in property/quantity $j_2$ by amount $j_3$.
+jetnu 4 gis ['jet', "je'u"] | x1 (du'u) is true/truth by standard/epistemology/metaphysics x2.
+jibni 4 gis jbi | x1 is near/close to/approximates x2 in property/quantity x3 (ka/ni).
+jicmu 4 gis cmu | x1 is a basis/foundation/underlying or fundamental principle of x2; x1 is at the bottom of x2.
+jimpe 1 gis jmi | x1 understands/comprehends fact/truth x2 (du'u) about subject x3; x1 understands (fi) x3.
+jimte 3 gis jit | x1 is a limit/extreme/bound/border/[confinement] of x2 in property/domain x3.
+jinsa 2 gis jis | x1 (object) is clean/pure of material/contaminant/dirt x2 by standard x3.
+jitfa 3 gis jif | x1 (du'u) is false/is an untruth by standard/epistemology/metaphysics x2.
+jitro 6 gis tro | x1 has control over/harnesses/manages/directs/conducts x2 in x3 (activity/event/performance).
+jmina 17 gis min | x1 adds/combines x2 to/with x3, with result x4; x1 augments x2 by amount x3.
+jongau 13 luj  | $g_1$ (agent) causes $j_1$ to be joined to/connected to/united with $j_2$ at common locus $j_3$.
+jorne 7 gis ['jon', "jo'e"] | x1 is joined to/connects to/is united with x2 at common locus x3; x1 and x2 are a union.
+jubme 1 gis ['jub', 'jbu'] | x1 is a table/flat solid upper surface of material x2, supported by legs/base/pedestal x3.
+judri 1 gis  | x1 is an address of/are coordinates of x2 in system x3.
+jufra 22 gis ['juf', "ju'a"] | x1 (text) is a sentence/statement about x2 [topic/subject/predicate/focus] in language x3.
+julne 12 gis ju'e | x1 is a net/filter allowing passage of x2, prohibiting passage of x3, netting properties x4.
+jundi 2 gis ['jud', "ju'i"] | x1 is attentive towards/attends/tends/pays attention to object/affair x2.
+jungo 1 gis jug | x1 reflects Chinese [Mandarin, Cantonese, Wu, etc.] culture/nationality/language in aspect x2.
+jvinu 10 gis ['vin', "ji'u"] | x1 is the view/scene/panorama/sight/prospect of x2 (object/location) from point-of-view x3.
+kacma 1 gis  | x1 is a camera/photographic equipment recording illumination type x2 images to medium x3.
+kadno 1 gis  | x1 reflects Canadian culture/nationality in aspect x2.
+kajde 4 gis jde | x1 (event/experience) warns/cautions x2 (person) of/about danger x3 (event/state/property).
+kakne 7 gis ka'e | x1 is able to do/be/capable of doing/being x2 (event/state) under conditions x3 (event/state).
+kalri 2 gis kar | x1 (portal/passage/entrance-way) is open/ajar/not shut permitting passage/access to x2 by x3.
+kamju 15 gis  | x1 is a column/pillar of material x2.
+kampu 1 gis kau | x1 (property - ka) is common/general/universal among members of set x2 (complete set).
+kansa 6 gis kan | x1 is with/accompanies/is a companion of x2, in state/condition/enterprise x3 (event/state).
+karbi 16 gis kab | x1 [observer] compares x2 with x3 in property x4 (ka), determining comparison x5 (state).
+karda 3 gis  | x1 is a card [small nearly-2-dimensional shape/form] of material x2, shape x3.
+kargau 40 luj  | $g_1$ opens portal/passage/entranceway $k_1$, permitting access to $k_2$ by $k_3$.
+katna 14 gis ka'a | x1 (tool/blade/force) cuts [through]/splits/divides x2 (object) into pieces x3.
+kibro 1 exp  | x1 pertains to the internet/cyberspace in aspect x2.
+klama 12 gis kla | x1 comes/goes to destination x2 from origin x3 via route x4 using means/vehicle x5.
+klesi 8 gis ['kle', 'lei'] | x1 (mass/si'o) is a class/category/subgroup/subset within x2 with defining property x3 (ka).
+kojna 1 gis ['koj', "ko'a"] | x1 is a corner/point/at-least-3-dimensional [solid] angle [shape/form] in/on x2, of material x3.
+korbi 28 gis ['kor', 'koi'] | x1 is an edge/margin/border/curb/boundary of x2 next-to/bordering-on x3.
+krasi 94 gis kra | x1 (site/event) is a source/start/beginning/origin of x2 (object/event/process).
+krefu 37 gis ['ref', "ke'u"] | x1 (event) is the x3'rd recurrence/repetition of x2 (abstract); x2 happens again in [form] x1.
+kunti 37 gis kut | x1 [container] is empty/vacant of x2 [material]; x1 is hollow.
+kurfa 22 gis kur | x1 is a right-angled shape/form defined by set of vertices x2, dimensions x3 (default 2).
+kuspe 25 gis ['kup', "ku'e"] | x1 ranges/extends/spans/persists/reaches across/over interval/gap/area/scope/extent/range x2.
+labyxu'e 1 luj  | x1 is rose.
+lamji 3 gis ['lam', "la'i"] | x1 is adjacent/beside/next to/in contact with x2 in property/sequence x3 in direction x4.
+lanzu 7 gis laz | x1 (mass) is a family with members including x2 bonded/tied/joined according to standard x3.
+lasna 10 gis la'a | x1 (agent) fastens/connects/attaches/binds/lashes x2 to x3 with fastener x4.
+latmo 4 gis la'o | x1 reflects Latin/Roman/Romance culture/empire/language in aspect x2.
+lerfu 66 gis ['ler', "le'u"] | x1 (la'e zo BY/word-bu) is a letter/digit/symbol in alphabet/character-set x2 representing x3.
+lerpoi 71 luj  | $p_1$ is a character string (sequence of letterals) in alphabet/character-set $l_2$ representing $l_3$
+lidne 44 gis li'e | x1 precedes/leads x2 in sequence x3; x1 is former/preceding/previous; x2 is latter/following.
+linji 59 gis ['lij', "li'i"] | x1 is a line/among lines [1-dimensional shape/form] defined by set of points x2.
+liste 77 gis ste | x1 (physical object) is a list/catalog/register of sequence/set x2 in order x3 in medium x4.
+logji 2 gis loj | x1 [rules/methods] is a logic for deducing/concluding/inferring/reasoning to/about x2 (du'u).
+mapti 43 gis mat | x1 fits/matches/suits/is compatible/appropriate/corresponds to/with x2 in property/aspect x3.
+matygau 26 luj  | $x_1=g_1$ makes $x_2=m_1$ match/fit/be compatible with $x_3=m_2$ in property/aspect $x_4=m_3$.
+merli 2 gis mre | x1 (agent) measures/evaluates x2 [quantity] as x3 units on scale x4 (si'o), with accuracy x5.
+midju 5 gis mij | x1 is in/at the middle/center/midpoint/[is a focus] of x2; (adjective:) x1 is central.
+mifra 11 gis mif | x1 is encoded/cipher text of plain-text x2 by code/coding system x3; x1 is in code; x3 is a code.
+milxe 2 gis mli | x1 is mild/non-extreme/gentle/middling/somewhat in property x2 (ka); x1 is not very x2.
+minde 15 gis ['mid', "mi'e"] | x1 issues commands/orders to x2 for result x3 (event/state) to happen; x3 is commanded to occur.
+minji 22 gis mi'i | x1 is a machine for use/function x2; [automated apparatus, without direct function control].
+minra 4 gis mir | x1 reflects/mirrors/echoes x2 [object/radiation] to observer/point x3 as x4; x2 bounces on x1.
+mintu 2 gis ['mit', "mi'u"] | x1 is the same/identical thing as x2 by standard x3; (x1 and x2 interchangeable).
+mipri 3 gis mip | x1 keeps x2 secret/hidden from x3 by method x4; x2 is a secret; x1 hides/conceals x2.
+mixre 3 gis ['mix', 'xre'] | x1 (mass) is a mixture/blend/colloid/commingling with ingredients including x2.
+mlana 1 gis mla | x1 is to the side of/lateral to x2 and facing x3 from point of view/in-frame-of-reference x4.
+mleca 7 gis ['mec', "me'a"] | x1 is less than x2 in property/quantity x3 (ka/ni) by amount x4.
+mokca 7 gis moc | x1 is a point/instant/moment [0-dimensional shape/form] in/on/at time/place x2.
+morna 39 gis ['mon', "mo'a"] | x1 is/reflects/represents a pattern of forms/events x2 arranged according to structure x3.
+mulno 20 gis ['mul', "mu'o"] | x1 (event) is complete/done/finished; x1 (object) has become whole in property x2 by standard x3.
+muvdu 19 gis ['muv', "mu'u"] | x1 (object) moves to destination/receiver x2 [away] from origin x3 over path/route x4.
+muvgau 11 luj  | $g_1$ moves $m_1$ to destination $m_2$ from origin $m_3$ over path/route $m_4$.
+nabmi 7 gis nam | x1 (event/state) is a problem to/encountered by x2 in situation/task/inquiry x3.
+namcu 53 gis ['nac', "na'u"] | x1 (li) is a number/quantifier/digit/value/figure (noun); refers to the value and not the symbol.
+narju 1 gis naj | x1 is orange [color adjective].
+nelci 1 gis ['nel', 'nei'] | x1 is fond of/likes/has a taste for x2 (object/state).
+nenri 26 gis ['ner', "ne'i"] | x1 is in/inside/within x2; x1 is on the inside/interior of x2 [totally within the bounds of x2].
+nerbei 8 luj  | x1 imports x2 to x3 from x4 via x5 .
+nibli 1 gis ['nib', "ni'i"] | x1 logically necessitates/entails/implies action/event/state x2 under rules/logic system x3.
+nicte 4 gis cte | x1 is a nighttime of day x2 at location x3; (adjective:) x1 is at night/nocturnal.
+nilbra 49 luj  | x1 is the size of x2 in property/dimension x3 on scale x4.
+ningau 4 luj  | $x_1=g_1=c_2$ renovates/renews/updates $x_2=c_1$, making it new in property $x_3=c_3$ by standard $x_4=c_4$.
+nitcu 20 gis tcu | x1 needs/requires/is dependent on/[wants] necessity x2 for purpose/action/stage of process x3.
+notci 56 gis ['not', 'noi'] | x1 is a message/notice/memorandum about subject x2 from author x3 to intended audience x4.
+nuncne 38 luj  | $x_1=n_1$ is a change in property/quantity $x_2=c_2$ (ka/ni) of amount/degree $x_3=c_3$ under conditions $x_4=c_4$.
+pagbu 41 gis ['pag', 'pau'] | x1 is a part/component/piece/portion/segment of x2 [where x2 is a whole/mass]; x2 is partly x1.
+pajni 6 gis pai | x1 judges/referees/arbitrates/is a judge determining/deciding matter x2 (abstract).
+pamei 16 cma  | quantified selbri: convert 1 to cardinal selbri; x1 is a set with single/sole/only member x2.
+pamoi 51 cma  | quantified selbri: convert 1 to ordinal selbri; x1 is first among x2 ordered by rule x3.
+papri 261 gis  | x1 is a [physical] page/leaf of book/document/bound mass of pages x2.
+parbi 6 gis pab | x1 (me'o, fraction) is a ratio/rate of x2 (quantity) with respect to x3 (quantity), [x2:x3].
+pelji 64 gis ple | x1 is paper from source x2.
+pelxu 1 gis pel | x1 is yellow/golden [color adjective].
+pemci 1 gis pem | x1 is a poem/verse about plot/theme/subject/pattern x2 by author x3 for intended audience x4.
+penbi 5 gis peb | x1 is a pen using ink x2 applied by process x3.
+pilji 2 gis pi'i | x1 is the product/total/result of factors/multiplicands (x2 and x3) x2 multiplied by x3.
+pilno 127 gis pli | x1 uses/employs x2 [tool, apparatus, machine, agent, acting entity, material] for purpose x3.
+pinsi 2 gis pis | x1 is a pencil/crayon/stylus applying lead/marking material x2, frame/support [of material] x3.
+pinta 7 gis pin | x1 is flat/level/horizontal in gravity/frame of reference x2.
+pixra 51 gis ['pir', 'xra'] | x1 is a picture/illustration representing/showing x2, made by artist x3 in medium x4.
+platu 8 gis pla | x1 (agent) plans/designs/plots plan/arrangement/plot/[schematic] x2 for state/process x3.
+plipe 1 gis ['pip', "pi'e"] | x1 (agent/object) leaps/jumps/springs/bounds to x2 from x3 reaching height x4 propelled by x5.
+pluta 9 gis ['lut', "lu'a"] | x1 is a route/path/way/course/track to x2 from x3 via/defined by points including x4 (set).
+polje 4 gis plo | x1 (force) folds/creases x2 at locus/loci/forming crease(s)/bend(s) x3.
+ponjo 1 gis ['pon', "po'o"] | x1 reflects Japanese culture/nationality/language in aspect x2.
+porpi 6 gis ['pop', "po'i"] | x1 breaks/fractures/shatters/[splits/splinters/cracks] into pieces x2.
+porsi 19 gis ['por', 'poi'] | x1 [ordered set] is sequenced/ordered/listed by comparison/rules x2 on unordered set x3.
+prenu 2 gis pre | x1 is a person/people (noun) [not necessarily human]; x1 displays personality/a persona.
+prigau 9 luj  | $g_1$ (agent) prints $p_1$ onto $p_2$ using $p_3$ (tool/method).
+prina 250 gis pri | x1 is a print/impression/image on/in surface x2 of/made by/using tool/press/implement/object x3.
+pritu 11 gis  | x1 is to the right/right-hand side of x2 which faces/in-frame-of-reference x3.
+pruce 22 gis ['ruc', "ru'e"] | x1 is a process with inputs x2, outputs/results x3, passing through steps/stages x4.
+punji 2 gis ['puj', "pu'i"] | x1 (agent) puts/places/sets x2 on/at surface/locus x3.
+ralju 4 gis ral | x1 is principal/chief/leader/main/[staple], most significant among x2 (set) in property x3 (ka).
+ralte 40 gis ra'e | x1 retains/keeps/holds x2 in its possession.
+ranji 5 gis ra'i | x1 (event/state) continues/persists over interval x2; x1 (property - ka) is continuous over x2.
+refygau 3 luj  | $g_1$ redoes $g_2=k_2$ for the $k_3$th time.
+rejgau 38 luj  | $g_1$ records / saves $r_2$ onto medium $r_4$.
+remei 7 cma  | quantified selbri: convert 2 to cardinal selbri; x1 is a set with the pair of members x2.
+remoi 3 cma  | quantified selbri: convert 2 to ordinal selbri; x1 is second among x2 ordered by rule x3.
+renro 7 gis ['rer', "re'o"] | x1 throws/launches/casts/hurls x2 to/at/in direction x3 (propulsion derives internally to x1).
+retsku 1 luj  | $c_1=p_3$ asks/puts question $c_2=p_1$ (sedu'u/text/lu'e concept) of/to $c_3=p_4$ via expressive medium $c_4$ about subject $p_2$.
+rinka 2 gis ['rik', "ri'a"] | x1 (event/state) effects/physically causes effect x2 (event/state) under conditions x3.
+rivbi 2 gis riv | x1 avoids/evades/shuns/escapes/skirts [fate] x2 (event) through action/state x3 (event).
+romoi 9 cma  | quantified selbri: is final among; convert all to ordinal selbri; x1 is last among x2, rule x3.
+rupnu 1 gis ['rup', "ru'u"] | x1 is measured in major-money-units (dollar/yuan/ruble) as x2 (quantity), monetary system x3.
+sabji 6 gis sab | x1 [source] provides/supplies/furnishes x2 [supply/commodity] to x3 [recipient].
+salpo 3 gis sa'o | x1 is sloped/inclined/slanted/aslant with angle x2 to horizon/frame x3.
+samjo'e 21 luj  | Computer $j=1=s_1$ is connected to computer $j_2=s_1$ via medium $j_3$.
+sampu 3 gis sap | x1 is simple/unmixed/uncomplicated in property x2 (ka).
+samselpla 19 luj  | $x_1=p_2$ is computer program source code created by $x_2=p_1$ with intended result (state/process) $x_3=p_3=s_2$ on computer $x_4=s_1$.
+sarcu 1 gis sa'u | x1 (abstract) is necessary/required for continuing state/process x2 under conditions x3.
+satci 2 gis  | x1 [measurement/match] is exact/precise to precision x2 in property/quantity x3 (ka/ni).
+secau 8 cma  | claxu modal, 2nd place (lacking)                  without ...
+sefta 18 gis sfe | x1 is surface/face [bounded shape/form] of [higher-dimension] object x2, on side x3, edges x4.
+selci 1 gis sle | x1 is a cell/atom/unit/molecule of x2; x1 is an indivisible, most basic subunit of x2.
+selci'a 28 luj  | x1 is writing / a written thing / written text written by x2 on x3 with writing implement x4.
+selcmi 73 luj  | x1 is the set whose members are x2; x2 are the members of x1.
+selfu 1 gis ['sef', "se'u"] | x1 (agent) serves x2 with service x3 (activity); x1 is a servant (noun) of x2 performing x3.
+selgu'a 37 luj  | x1 is a task/work done by x2 with goal/objective  x3.
+senta 15 gis set | x1 is a layer/stratum [shape/form] of x2 [material] within structure/continuum/composite x3.
+sepi'o 13 cma  | pilno modal, 2nd place (instrumental) tool/machine/apparatus/acting entity;  using (tool) ...
+sepli 26 gis ['sep', 'sei'] | x1 is apart/separate from x2, separated by partition/wall/gap/interval/separating medium x3.
+setca 29 gis se'a | x1 (agent) inserts/interposes/puts/deposits x2 into interior x3/into among/between members of x3.
+sevzi 2 gis ['sez', "se'i"] | x1 is a self/ego/id/identity-image of x2.
+simsa 5 gis smi | x1 is similar/parallel to x2 in property/quantity x3 (ka/ni); x1 looks/appears like x2.
+sinxa 82 gis sni | x1 is a sign/symbol/signal representing/referring/signifying/meaning x2 to observer x3.
+sirji 1 gis sir | x1 is straight/direct/line segment/interval between x2 and x3; (adjective:)  x1 is linear.
+sisku 22 gis sis | x1 seeks/searches/looks for property x2 among set x3 (complete specification of set).
+sisti 4 gis sti | x1 [agent] ceases/stops/halts/ends activity/process/state x2 [not necessarily completing it].
+sitna 36 gis sit | x1 cites/quotes/refers to/makes reference to source x2 for information/statement x3 (du'u).
+skami 5 gis sam | x1 is a computer for purpose x2.
+skari 16 gis ska | x1 is/appears to be of color/hue x2 as perceived/seen by x3 under conditions x4.
+skicu 18 gis ski | x1 tells about/describes x2 (object/event/state) to audience x3 with description x4 (property).
+slabu 3 gis sau | x1 is old/familiar/well-known to observer x2 in feature x3 (ka) by standard x4.
+slovo 1 gis ['lov', "lo'o"] | x1 reflects Slavic language/culture/ethos in aspect x2.
+smacu 2 gis  | x1 is a mouse of species/breed x2.
+smadi 12 gis  | x1 guesses/conjectures/surmises x2 (du'u) is true about subject x3; [epistemology].
+snada 1 gis sad | x1 [agent] succeeds in/achieves/completes/accomplishes x2 as a result of effort/attempt/try x3.
+snura 3 gis ['nur', "nu'a"] | x1 is secure/safe from threat x2 (event).
+so'imei 5 cma  | quantified selbri: convert many to cardinal; x1 is a set with many members x2 of total set x3.
+spisa 37 gis spi | x1 [object/substance] is a piece/portion/lump/chunk/particle of x2 [substance].
+spuda 1 gis spu | x1 answers/replies to/responds to person/object/event/situation/stimulus x2 with response x3.
+sraji 17 gis raj | x1 is vertical/upright/erect/plumb/oriented straight up and down in reference frame/gravity x2.
+srana 11 gis ra'a | x1 pertains to/is germane/relevant to/concerns/is related/associated with/is about x2.
+srera 6 gis sre | x1 errs in doing/being/making mistake x2 (event), an error under conditions x3 by standard x4.
+stali 1 gis sta | x1 remains/stays at/abides/lasts with x2.
+stati 1 gis  | x1 has a talent/aptitude/innate skill for doing/being x2.
+steci 36 gis ['tec', "te'i"] | x1 (ka) is specific/particular/specialized/[special]/a defining property of x2 among x3 (set).
+stidi 11 gis ['sid', "ti'i"] | x1 (agent) suggests/proposes idea/action x2 to audience x3; x1 (event) inspires x2 in/among x3.
+stika 36 gis tik | x1 (event) adjusts/regulates/changes x2 (ka/ni) in amount/degree x3.
+stodi 3 gis sto | x1 is constant/invariant/unchanging in property x2 (ka) in response to stimulus/conditions x3.
+stura 14 gis ['tur', "su'a"] | x1 is a structure/arrangement/organization of x2 [set/system/complexity].
+stuzi 111 gis ['tuz', 'stu'] | x1 is an inherent/inalienable site/place/position/situation/spot/location of x2 (object/event).
+tadji 2 gis  | x1 [process] is a method/technique/approach/means for doing x2 (event) under conditions x3.
+tamgau 3 luj  | $g_1$ defines $t_2$ into form $t_1$.
+tanbo 7 gis ta'o | x1 is a board/plank [3-dimensional long flat rectangle] of material x2.
+tanxe 1 gis ['tax', "ta'e"] | x1 is a box/carton/trunk/crate for contents x2, and made of material x3.
+tarci 5 gis tar | x1 is a star/sun with stellar properties x2.
+tarmi 33 gis ['tam', 'tai'] | x1 [ideal] is the conceptual shape/form of object/abstraction/manifestation x2 (object/abstract).
+tcaci 4 gis cac | x1 is a custom/habit/[ritual/rut] of x2 under conditions x3.
+tcidu 34 gis tid | x1 [agent] reads x2 [text] from surface/document/reading material x3; x1 is a reader.
+tcila 2 gis til | x1 is a detail/feature/particular of x2.
+tcini 1 gis  | x1 [state/property] is a situation/condition/state/position/are conditions/circumstances of x2.
+tcita 35 gis  | x1 is a label/tag of x2 showing information x3.
+temci 7 gis ['tem', 'tei'] | x1 is the time-duration/interval/period/[elapsed time] from time/event x2 to time/event x3.
+tezu'e 28 cma  | zukte modal, 3rd place                            purposefully; (as an action) with goal ...
+tordu 8 gis ['tor', "to'u"] | x1 is short in dimension/direction x2 (default longest dimension) by measurement standard x3.
+traji 10 gis rai | x1 is superlative in property x2 (ka), the x3 extreme (ka; default ka zmadu) among set/range x4.
+tricu 2 gis ric | x1 is a tree of species/cultivar x2.
+trixe 14 gis ['rix', "ti'e"] | x1 is posterior/behind/back/in the rear of x2 which faces/in-frame-of-reference x3.
+troci 7 gis ['toc', 'toi'] | x1 tries/attempts/makes an effort to do/attain x2 (event/state/property) by actions/method x3.
+tsali 1 gis tsa | x1 is strong/powerful/[tough] in property/quality x2 (ka) by standard x3.
+tutci 2 gis tci | x1 is a tool/utensil/resource/instrument/implement used for doing x2; [form determines function].
+valsi 41 gis ['val', 'vla'] | x1 is a word meaning/causing x2 in language x3; (adjective: x1 is lexical/verbal).
+vamji 13 gis ['vam', "va'i"] | x1 (ni) is the equivalent value/worth of x2 [item(s) of value] to x3 for use/appreciation x4.
+vasru 58 gis ['vas', 'vau'] | x1 contains/holds/encloses/includes contents x2 within; x1 is a vessel containing x2.
+vidni 5 gis  | x1 is a video monitor/CRT/screen [machine] serving function x2.
+vimcu 53 gis ['vic', "vi'u"] | x1 removes/subtracts/deducts/takes away x2 from x3 with/leaving result/remnant/remainder x4.
+viska 1 gis ['vis', "vi'a"] | x1 sees/views/perceives visually x2 under conditions x3.
+vlaste 18 luj  | $x_1=l_1$ is a dictionary with words $x_2=l_2=v_1$  in order $x_3=l_3$, medium $x_4=l_4$, and language $x_5=v_3$.
+vreji 8 gis ['rej', 'vei'] | x1 is a record of x2 (data/facts/du'u) about x3 (object/event) preserved in medium x4.
+xagzengau 1 luj  | $g_1$ (agent) improves $z_1=x_1$ for x2 by amount $z_3$.
+xamgu 1 gis ['xag', 'xau'] | x1 (object/event) is good/beneficial/nice/[acceptable] for x2 by standard x3.
+xance 10 gis ['xan', "xa'e"] | x1 is a/the hand [body-part] of x2; [metaphor: manipulating tool, waldo].
+xatra 4 gis xa'a | x1 is a letter/missive/[note] to intended audience x2 from author/originator x3 with content x4.
+xinmo 11 gis xim | x1 is a quantity of ink of color/pigment x2 used by writing device x3.
+xrani 1 gis xai | x1 (event) injures/harms/damages victim x2 in property x3 (ka) resulting in injury x4 (state).
+xruti 22 gis xru | x1 (agent) returns x2 to origin/earlier state x3 from x4; x1 moves/gives x2 back to x3 from x4.
+xunre 1 gis ['xun', "xu'e"] | x1 is red/crimson/ruddy [color adjective].
+xusra 7 gis ['xus', "xu'a"] | x1 (agent) asserts/claims/declares x2 (du'u) is true [can be used for epistemology of authority].
+zanru 12 gis ['zar', 'zau'] | x1 approves of/gives favor to plan/action x2 (object/event).
+zasni 1 gis zas | x1 is temporary/not permanent/expected to change in property x2 (ka) by standard/expectant x3.
+zasti 2 gis ['zat', "za'i"] | x1 exists/is real/actual/reality for x2 under metaphysics x3.
+zbasu 17 gis zba | x1 makes/assembles/builds/manufactures/creates x2 out of materials/parts/components x3.
+zenba 2 gis ['zen', "ze'a"] | x1 (experiencer) increases/is incremented/augmented in property/quantity x2 by amount x3.
+zengau 3 luj  | x1 increases/augments x2 (experiencer) in property/quantity x3 by amount x4.
+zifre 1 gis ['zif', "zi'e"] | x1 is free/at liberty to do/be x2 (event/state) under conditions x3.
+zmadu 15 gis ['zma', 'mau'] | x1 exceeds/is more than x2 in property/quantity x3 (ka/ni) by amount/excess x4.
+zmanei 3 luj  | $n_1$ prefers $n_2=z_1$ over $z_2$, because of property/quantity $z_3$, by margin $z_4$.
+zmiku 11 gis zmi | x1 is automatic in function x2 under conditions x3.
+zukte 5 gis ['zuk', "zu'e"] | x1 is a volitional entity employing means/taking action x2 for purpose/goal x3/to end x3.
+zunle 9 gis zul | x1 is to the left/left-hand side of x2 which faces/in-frame-of-reference x3.
+zvati 30 gis zva | x1 (object/event) is at/attending/present at x2 (event/location).

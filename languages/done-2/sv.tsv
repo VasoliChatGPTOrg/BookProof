@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Exportera rapport
+AutomationText.AutomationReportExported	Rapporten om testkörningen har exporterats till {1}. Ändringar: {0}.
+PreparationText.ChooseAutomationReportDestination	Välj en .json-fil för rapporten om testkörningen.
+PreparationText.TheAutomationReportMustUseADifferentPath	Rapporten om testkörningen måste sparas i en annan fil än en öppen bok eller källa.

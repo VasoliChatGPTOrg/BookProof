@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Safirisha ripoti
+AutomationText.AutomationReportExported	Ripoti ya jaribio imesafirishwa kwenda {1}. Mabadiliko: {0}.
+PreparationText.ChooseAutomationReportDestination	Chagua faili ya .json ya ripoti ya jaribio.
+PreparationText.TheAutomationReportMustUseADifferentPath	Ripoti ya jaribio lazima ihifadhiwe katika faili tofauti na kitabu kilichofunguliwa au chanzo.

@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Bericht exportieren
+AutomationText.AutomationReportExported	Bericht des Probelaufs exportiert. Änderungen: {0}; Ziel: {1}.
+PreparationText.ChooseAutomationReportDestination	Wählen Sie eine .json-Datei für den Bericht des Probelaufs aus.
+PreparationText.TheAutomationReportMustUseADifferentPath	Der Bericht des Probelaufs muss in einer anderen Datei gespeichert werden als ein geöffnetes Buch oder eine geöffnete Quelle.

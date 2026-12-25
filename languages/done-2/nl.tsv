@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Rapport exporteren
+AutomationText.AutomationReportExported	Rapport van de proefrun geëxporteerd. Wijzigingen: {0}; bestand: {1}.
+PreparationText.ChooseAutomationReportDestination	Kies een .json-bestand voor het rapport van de proefrun.
+PreparationText.TheAutomationReportMustUseADifferentPath	Het rapport van de proefrun moet in een ander bestand worden opgeslagen dan een geopend boek of een geopende bron.

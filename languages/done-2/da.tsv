@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Eksporter rapport
+AutomationText.AutomationReportExported	Rapporten om prøvekørslen er eksporteret til {1}. Ændringer: {0}.
+PreparationText.ChooseAutomationReportDestination	Vælg en .json-fil til rapporten om prøvekørslen.
+PreparationText.TheAutomationReportMustUseADifferentPath	Rapporten om prøvekørslen skal gemmes i en anden fil end en åben bog eller kilde.

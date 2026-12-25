@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Export report
+AutomationText.AutomationReportExported	We don export di test run report wit {0} change go {1}.
+PreparationText.ChooseAutomationReportDestination	Choose one .json file for di test run report.
+PreparationText.TheAutomationReportMustUseADifferentPath	You must save di test run report for file wey different from any open book or source.
