@@ -1,0 +1,300 @@
+301	ID aṇtarə nūrəm aiβi.gātə̄uš ciθrəm bižuuaṱ frāiiō vā asti: {0}
+302	ID aṇtarə nūrəm aiβi.gātə̄uš ciθrəm naštəm: {0}
+303	Īm gaēθa framərətə̄e aēuua asti: {0}
+304	Ciθrəm nipixštīm “{0}” framraoiti, yąm BookProof nōiṱ tauuaiti framərətə̄e. Darəzəm UTF-8 nipāiia, upastātąm nipixštīm vā framrauua. Naēciṱ ābərətəm.
+305	Paitidaēsəm yujiia nōiṱ haδa rauuaŋha parō pasca vā.
+306	XHTML varəšajiš
+307	XHTML rāštiš
+308	XML rāštiš
+309	{0} Karšō {1}, gātuš {2}.
+310	Vīšātəm upadaxštəm '{0}' karše {1}, gātuuō {2}, nōiṱ haδa basta upadaxšta '{3}' haṇjasaiti.
+311	Darəzahe karanō parō zrū jasaṱ. Imā haṇdāmąn nōiṱ basta həṇti: {0}.
+312	Darəzahe karanō parō zrū jasaṱ yaδa {0} framairiieite.
+313	Baxəδrəm '{0}' iδa nōiṱ x́iiāṱ. Imaṱ x́iiāṱ: '{1}' vā '{2}'.
+314	Baxəδrəm '{0}' iδa nōiṱ x́iiāṱ. Imaṱ x́iiāṱ: '{1}'.
+315	Baxəδrəm '{0}' iδa nōiṱ x́iiāṱ. Rauuō x́iiāṱ.
+316	'{0}', xšuuaš.dasō arəjō {1}, nōiṱ raθβiiō upadātahe nipaēsō asti.
+317	'{0}', xšuuaš.dasō arəjō {1}, nōiṱ raθβiiō nipaēsō asti.
+318	Nąma haca nipaēsāṱ '{0}', xšuuaš.dasō arəjō {1}, nōiṱ tauuaiti fratacitə̄e.
+319	Nipaēsō '{0}', xšuuaš.dasō arəjō {1}, aṇtarə nąma nōiṱ dāitiiō asti.
+320	']]>' aṇtarə mąθrəm nipaēsanąm nōiṱ dāitīm asti.
+321	Upadātahe nąma '{0}' bižuuaṱ asti.
+322	Parō.nąma '{0}' nōiṱ fraoxtəm asti.
+323	Paitidaēsō auui ENTITY '{0}' yaṱ nōiṱ fraoxtəm asti.
+324	Āstārō yaδa EntityName framairiieite.
+325	Araθβiia rāštiš xšuuaš.dasō marahe ENTITY paitidaēsahe.
+326	Araθβiia rāštiš dasō marahe ENTITY paitidaēsahe.
+327	Varəšajī haṇdāmąn frāiiō aēuuahmāṱ həṇti.
+328	Varəšajī haṇdāma naštəm.
+329	Mąθrō varəšajī barəzahi araθβiiō asti.
+330	Bastəm upadaxštəm iδa nōiṱ x́iiāṱ.
+331	Mąθrō aṇtarə uxδō.daxšta nōiṱ bastō asti.
+332	XML aiβiuuacō '--' nōiṱ dāraiiōiṱ, uta '-' hē ustəmō nipaēsō nōiṱ x́iiāṱ.
+333	XML fraoxtiš iδa nōiṱ x́iiāṱ. XML fraoxtiš paoiriia aṇtarə nipixštəm x́iiāṱ, uta naēciṱ rauuō parō dąm dāitīm asti.
+334	Pāθrāi DTD aṇtarə imaṱ XML nipixštəm nōiṱ dāitīm asti. Yezi DTD vaši, xᵛaēpaiθīm DtdProcessing aṇtarə XmlReaderSettings auui Parse nida, uta nidāta auui XmlReader.Create fraēšiia.
+335	Araθβiiō nipaēsō aṇtarə dātąm nipixštīm.
+336	Nąmanąm maēθanahe fraoxtiš araθβiia.
+337	Frakərətōiš marō '{0}' araθβiiō asti.
+338	Darəzō '{0}' nōiṱ tauuaiti vīšātə̄e, yaṱ dim ainiiō tacō yujiieiti.
+339	Darəzō '{0}' nōiṱ vistō.
+340	Baγa paθō '{0}' nōiṱ vista.
+341	Paṇtā̊ '{0}' nōiṱ paitizaṇtō asti.
+342	Darəzō '{0}' parō asti.
+343	Paṇtā̊ '{0}' frāiiō darəγō asti, baγa vā hē frāiiō darəγa asti.
+344	Caxrəm framərətə̄e aēuua : '{0}'
+345	Aṇtarə caxrəm nōiṱ asti rauuō yaṱ darəzāi '{0}' x́iiāṱ.
+346	Aṇtarə caxrəm nōiṱ asti rauuō.
+347	Pasca karanəm darəzahe nōiṱ tauuaiti framərətə̄e.
+348	Darəzahe vaγδanəm aṇtarə haṇbārəm vīnaštəm asti.
+349	Haṇbārahe hąmārahe karanō nōiṱ vistō.
+350	Marō CRC32 vīšātahe mąθrahe nōiṱ haδa mara haṇbārahe haṇjasaiti.
+351	Haṇbārahe baxəδrəm hąmązitəm asti paθa yō nōiṱ upastātō.
+352	Framānəm '{0}' araθβīm gātuuō {1}. {2}
+353	“)” kasiiō həṇti.
+354	“)” frāiiō həṇti.
+355	Marō.daxštəm '{0}' pasca naēciṱ hištaiti.
+356	Marō.daxštəm '{0}' aṇtarə aniiaṱ hištaiti.
+357	Hąmārō [] nōiṱ bastō asti.
+358	Aṇtarə.gātuš [x-y] apasi rāštō asti.
+359	Zaṇtuš \\{0} aṇtarə nipaēsanąm aṇtarə.gātūm nōiṱ dāitiiō asti.
+360	{{x,y}} yaδa x > y nōiṱ dāitīm asti.
+361	Mara vąθβanąm marō.daxštanąm ca nōiṱ masiiaŋhō Int32.MaxValue hiiārə.
+362	\\ ustəme gātuuō framānahe nōiṱ dāitīm asti.
+363	Azaṇtō nipaēsa: \\{0}.
+364	Xšuuaš.dasō mara kasiiō həṇti araθβiia vā.
+365	Azaṇtəm xᵛaēpaiθīm '{0}'.
+366	Paitidaēsō auui vąθβąm {0} yā nōiṱ asti.
+367	Paitidaēsō auui vąθβąm nąma '{0}' yā nōiṱ asti.
+368	Vąθβaiiā̊ nąma araθβīm: nąma haca vacō.nipaēsāṱ fratacāṱ.
+369	Vąθβaiiā̊ hąmstāitiš azaṇta.
+370	Regex zruuā irixtō yaδa framānəm aṇtarə mąθrəm isōiṱ. Aēša pouru.baṱ jasaiti: mąθrō frāiiō mazā̊ asti, marō.daxšta aṇtarə marō.daxšta hištəṇti, paitidaēsa apasi daēsaiieiṇti, aniiaṱ vā.
+371	Aštō.baγā̊ {0} gātuuō {1} haca dātaiiā̊ nipixštōiṱ auui Unicode nōiṱ tauuaiti uruuaēštə̄e.
+372	Zaiiō.hąmstāitiš mraoiti: {0}
+373	Haṇbārahe hąmārō vīnaštō.
+374	Baxəδranąm marō karane haṇbārahe hąmārahe nōiṱ haδa mara aṇtarə hąmārəm haṇjasaiti.
+375	Gātuš haṇbārahe hąmārahe aṇtarə Int64 nōiṱ tauuaiti dərətə̄e.
+376	Vībaxta haṇbāra nōiṱ upastāta həṇti.
+377	Guzra baxəδra guzrō.vacō isəṇti.
+378	Haṇdarəštiš
+379	Auui vīrāstārəm paitijasa
+380	2 paθąm
+381	3 paθąm
+382	Ciθra
+383	Vąθβaiiā̊ aiβidarəštiš
+384	Darəzəm vīcina…
+385	Ciθrahe xᵛaēpaiθiia
+386	Ciθrəm apabara
+387	Būnahe OCR
+388	Nūrəm EPUB
+389	Spaxštōiš PDF
+390	Paēsaŋhąm haṇdarəštiš
+391	HTML hąmstāitiš
+392	Haṇdarəštōiš varəna
+393	Paoiriiō uruuaēsō
+394	Ustəmō uruuaēsō
+395	Vīspe uruuaēsa
+396	Upastūtō
+397	Paitibərətō
+398	Parairixtō
+399	Uruuaēsahe stāitiš
+400	Frapixštiš
+401	Sarəδa
+402	Vaēnəmna uruuaēsa
+403	Aiβidarəštōiš srauuō
+404	Vąθβa
+405	Framərəitiš karšō karšō
+406	Vaēnəmna paitidaēsahe ciθra
+407	Būnəm paitidaēsəm daēsaiia
+408	Spaxštōiš PDF paitidaēsəm daēsaiia
+409	Aēuuəm paitidaēsahe ciθrəm frāiiō vā vaēnəmnəm dāraiia.
+410	Būnō nōiṱ vaēniieite. Aipibastō hištaiti uta haṇdarəštiš nōiṱ uruuaēšta.
+411	Būnō bitīm vaēniieite.
+412	Spaxštōiš PDF nōiṱ vaēniieite. Aipibastəm hištaiti haδa hąmrāšti.
+413	Spaxštōiš PDF vaēniieite.
+414	Būnəm aipibaṇda parō yaṱ dim daēsaiiāhi.
+415	Spaxštōiš PDF aipibaṇda parō yaṱ diṱ daēsaiiāhi.
+416	Haṇdarəštōiš varəzō.gātūm vīšāiia, yaθa hē vaēnəmna paitidaēsahe ciθra vīcināhi.
+417	Raēcaiia
+418	Haṇdāitōiš arəjō raθβiiō marō x́iiāṱ masiiā̊ 0: {0}
+419	Baṇdaiia
+420	Raēxnaŋhaṱ
+421	Parō.darəštiš
+422	Nipāiia
+423	Fracara auui
+424	Yaθra vīcitəm paēsō yujiieite
+425	Ābara…
+426	{0} · {1}
+427	Vərəziia
+428	[askəṇdəm rauuō]
+429	Paitištāitīš vīcina yā̊ vərəziiāhi
+430	Ciθrahe gātuš {0}: {1} · {2} → {3}
+431	Nūrəm HTML
+432	Aṇtarə.bara
+433	Hizuua
+434	Nōiṱ fraoxta
+435	Nūrəm baγa
+436	Hauruuō naskō
+437	Uzbara…
+438	Upadišta uruuaēsa: {0}
+439	Gərəptəm
+440	Hąmrāštiš maiδiiōi
+441	Hąmrāštiš haoiie
+442	Hąmrāštiš dašine
+443	Upakarštaēibiiō vərəziia
+444	EPUB uzbara
+445	Paoirīm Vīrāstəm EPUB vīšāiia.
+446	Nąma uruuaēsaiia
+447	Ratuparštiš
+448	Hąmrāštiš
+449	Uruuaēsəmna darəza
+450	Āstārō
+451	Zaēnō
+452	sritō
+453	Haδa varənāiš nibara
+454	Būnō
+455	Vīrāstō
+456	Upakarštəm
+457	Vīrāstə̄e dāitīm
+458	Framərətə̄e aēuua
+459	Pāδō.vacā̊
+460	{0} · {1} · {2} · {3}
+461	Mąθrō
+462	{0} · {1} · {2}
+463	Araθβiia upakaršta apaspāta ({0})
+464	Varəna
+465	Uruuaēsa
+466	Haṇdāmąn š́āuuaiia
+467	CSS uruuaēsahe tkaēša
+468	HTML uruuaēsahe tkaēša
+469	Mąθrahe uruuaēsahe tkaēša
+470	CSS
+471	Haṇdāma
+472	Frapixštiš
+473	Vacastaštiš
+474	Paēsō
+475	Nipaēsō.taštiš
+476	Aniiā̊ vąθβā̊
+477	Apara baxəδra darəsō.stānahe
+478	Pauruua baxəδra darəsō.stānahe
+479	Aṇtarə.š́ūitōiš masō stūnābīš
+480	Haoiiō karanō
+481	Karšanąm rauuō
+482	Dašinō karanō
+483	{0} {1}
+484	Ayuxtəm
+485	Yuxtəm
+486	{0} · {1}
+487	EPUB var. {0}
+488	Aiβiuuaēna
+489	Vīspa HTML gaēθa xᵛaēpaiθīm vīrāstārəm upakarštəm ca dāraiieiti. Gərəptəm, nipixštiš, nibərətiš uta vacastaštinąm vīrāštiš aṇtarə aom darəzəm hištəṇti. EPUB darəzanąm hąmraēθβitiš vībaxtiš vā aniiąm hąmstāitōiš sāsnąm isaiti uta iδa nōiṱ upastāta asti.
+490	Aniia duuara
+491	Tąθriiō
+492	Raoxšnō
+493	Hāiti.hąmārō
+494	naēciš naskō gərəptō
+495	Fraθō fraskəmbahe
+496	Ərəš.kərətaiiō auui Vīrāstahe upakarštəm varəštā̊: {0}.
+497	Ciθrəm, gərəptəm nidāitiš vā uruuaēšta yaδa ərəš.kərətaiiō vīšātā̊ ā̊ŋharə. Tauua nauuā̊ vīrāštaiiō dərətā̊.
+498	Hacimnəm haṇdāma aṇtarə nipixštəm gəuruuaiia.
+499	Nūrəm XHTML
+500	Yuxtəm
+501	Ayuxtəm
+502	Auuarəštā̊ vīrāštaiiō nōiṱ aṇtarə həṇti.
+503	Vacō isa yaδa aiβijaniieite
+504	Vacō aiβijana yaθa dim isāhi, aŋguštīm F2 vā yaθa mąθrəm vīrāδaiiāhi.
+505	Yaδa aiβijaniieite
+506	Vacō.naskahe hizuua
+507	Xᵛatō
+508	Vacō aṇtarə vacō.naskəm isa
+509	Vacō isaiti aṇtarə vacō.naską yōi hē hizuuaiiāi ābərəta. Auue darəza aēuua framairiieiṇte; vacō auui wiktionary.org aēuua fraēšiieite yaδa “Aṇtarə Wiktionary vīšāiia” aiβijanāhi. Vacō yaṱ aṇtarə vacō.naskəm nōiṱ asti nōiṱ āstārō asti. Vacō.naskō yim upabarāhi hizuuąm gəuruuaiieiti yā aṇtarə šōiθrəm “Hizuua” hištaiti.
+510	Vacō
+511	Isa
+512	Āzaiṇtaiiō
+513	Ābərəta vacō.naska
+514	Vacō.naskəm upabara…
+515	Vacō.naskəm apabara
+516	Āzaiṇtaiiō vistā̊, “{1}”: {0}.
+517	Naēciš ābərətō vacō.naskō aiŋ́hā̊ hizuuaiiā̊ “{0}” dāraiieiti. Auuaṱ vacō nōiṱ āstārəm kərənaoiti.
+518	Nōiṱ vīspe vacō.naska paitiparšta.
+519	Naēciš vacō.naskō aiŋ́hāi hizuuaiiāi ābərətō ({0}). StarDict vacō.naskəm upabara, yaθa vacā̊ isāhi.
+520	hizuua nōiṱ dāta
+521	Vacō nipaēsa, sūkąm vā aṇtarə vacō nida parō yaṱ isāhi.
+522	{0} — {1} ({2})\n{3}
+523	ərəzu
+524	ainiiō nipaēsō.masō
+525	vacō kərəfš
+526	ainiia nipixštiš
+527	{0} · {1} · sarō.vacā̊: {2}
+528	{0} — nōiṱ tauuaiti framərətə̄e: {1}
+529	Vacō.naskō “{0}” upabərətō (sarō.vacā̊: {1}).
+530	{0} haca vacō.naskanąm hąmārāṱ apabərətō; hē darəza nōiṱ uruuaēšta.
+531	Gərəptō vacō.naskō uruuaēštō. Nauuəm hąmārəm aiβiuuaēna uta bitīm yātaiia.
+532	Vacō.naskanąm hąmārō nōiṱ nipātō.
+533	StarDict vacō.naskəm ābara (.ifo)
+534	Vacō.naskō nōiṱ upabərətō: {0}
+535	Aṇtarə Wiktionary vīšāiia
+536	Vacaŋhō varəkəm aṇtarə wiktionary.org tauua vīuuaēnana vīšāiti. Vacō aēuua fraēšiieite yaδa imaṱ aŋguštīm aiβijanāhi.
+537	Vacaŋhō varəkō aṇtarə {0} vīuuaēnana vīšātō.
+538	Vīuuaēnanəm auui {0} nōiṱ tauuaṱ vīšātə̄e; naēciṱ fraēštəm.
+539	Vacō upa mąθrəm isa
+540	Aiβiraocō
+541	Vacō isa
+542	Vacō.naskahe nidāta
+543	Aiβiuuacō upabara
+544	{0} · {1}
+545	Ābərəta vacō.naska aēuua framairiieiṇte. Vacō aēuua fraēšiieite yaδa Wiktionary vīšāiiāhi.
+546	Vacō.naskō
+547	Imąm vacastaštīm aṇtarə Dātəm vīrāδaiia, yaθa hē XHTML upadaxšta dāraiiāhi.
+548	Gərəpta vacastaštiš aparəm nōiṱ asti.
+549	Paitištāitiš tarō karanəm XHTML darəzanąm nōiṱ tauuaiti taxtə̄e. Vīspəm darəzəm vīnā paitištāiia.
+550	EPUB varəkō {0}
+551	 · #{0}
+552	Paoirīm EPUB Vīrāstəm vīšāiia, yō vīrāstə̄e dāitiiō.
+553	Paitištāitōiš aṇtarə.gātauuō haṇjasəṇti araθβiia vā həṇti aṇtarə {0}
+554	Vaēnəmnahe mąθrahe aṇtarə.gātauuō haṇjasəṇti aṇtarə {0}
+555	Regex vąθβanąm paitištāitaiiō aṇtarə paitištāitōiš mąθrəm nōiṱ upastātā̊. Arš.vacō paitištāitīm yujiia nōiṱ haδa $1, ${{name}}, $&, $$ hama rāšti vā.
+556	Vaēnəmnahe mąθrahe isō
+557	Paitištāitiš Unicode nipaēsəm nōiṱ tauuaiti vībaxtə̄e. Regex uruuaēsaiia, yaθa hauruuą nipaēsą viṇdāṱ.
+558	Paitištāitiš aēuua Vīrāstahe mąθrāi asti yō vīrāstə̄e dāitiiō.
+559	Paoirīm vistəm aṇtarə Vīrāste gəuruuaiia.
+560	Vaēnəmnahe mąθrahe aṇtarə.gātuš nōiṱ drəuuō asti. “Viṇda” bitīm tacaiia.
+561	Vīrāstō uruuaēštō. Paitištāitōiš parō.darəštīm bitīm tacaiia.
+562	Ciθrəm uruuaēštəm. Naēciṱ paitištātəm; parō.darəštīm bitīm tacaiia: {0}
+563	Ciθrəm uruuaēštəm pasca isəm. “Viṇda” bitīm tacaiia: {0}
+564	Imaṱ haṇjamanəm xᵛatō kərətəm vīdarətīm anupastātəm karanəm vā mąθrahe dāraiieiti. Hauruuəm mąθrəm aṇtarə aēuuəm darəzəm gəuruuaiia uta bitīm yātaiia.
+565	Yuxtəm ciθrəm. 
+566	{0} · {1} · {2} · {3}
+567	Ərəδβa karša haδa kasu.daxštāiš mąθrəm daēsaiieiṇti yō nōiṱ haδa haša asti. Paθana karša haδa kasu.daxštāiš rauuō daēsaiieiṇti yaṱ upabərətəm asti, yaθa hamō mąθrō hąmrāštō x́iiāṱ.
+568	Naskahe kərəfš
+569	Kəhrpō paitidaēsəm auui {0} aṇtarə Dātəm vaēna.
+570	Aēm varəkō naēcīm mąθrəm kəhrpəm vā dāraiieiti yahmi karštəm hištāṱ.
+571	Karštəm upairi varəkəm
+572	{0} nōiṱ tauuaiti daēsaiiatə̄e.
+573	Haṇdāma <{0}> aṇtarə Dātəm vīšāiia, yaθa hē mąθrəm vaēnāhi.
+574	Vacastaštōiš mąθrō
+575	Aṇtarə.gātauuō ərəzaoš frapixštōiš: {0}
+576	Nipixštahe darəsō vīmānəm CSS paēsō.baγābīš
+577	Auuarəštəm upakarštəm. 
+578	Aiβijana yaθra nipaēsaiiāhi, aŋguštīm F2 vā yaθa gərəptəm mąθrəm vīrāδaiiāhi.
+579	Imąm kəhrpəm gəuruuaiia, pascaēta “Kəhrpəm aṇtarə.bara vīrāδaiia vā” yujiia, yaθa hē ciθrəm hupərəθβəm framrūitīm ca uruuaēsaiiāhi.
+580	{0} · gouruš {1} · fraθō {2} · {3} · nipaēsa: {4:N0}
+581	AaBbCc 0123 ČćĐđŠšŽž
+582	paiti.sritō
+583	ərəδβō
+584	{0} × {1} paēsō.baγā̊
+585	Araθβīm auuarəštəm upakarštəm. 
+586	Ahmāi gaēθaiiā̊ sarəδāi naēciš parō.darəštiš asti.
+587	Aṇtarə Dātəm vīšāiia
+588	Mąθrəm gəuruuaiia uta haṇtaša. Imaṱ ciθrəm nōiṱ tauuaiti uruuaēštə̄e.
+589	Masō ciθrahe stūnanąm {0} uta {1} uruuaēsaiia
+590	Masō Dātahe Taštōiš ca fraskəmbanąm uruuaēsaiia
+591	Masō duuaiiā̊ nipixštahe darəsaiiā̊ uruuaēsaiia
+592	Θaṇjaiia, haoīm dašinəm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, fraskəmbą hamą kərənaoiti.
+593	Θaṇjaiia, uparəm aδarəm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, fraskəmbą hamą kərənaoiti.
+594	Θaṇjaiia, haoīm dašinəm vā išūm aiβijana, yaθa masō uruuaēsaiiāhi. Home, bižuuaṱ aiβijaitiš vā, vīspā̊ ciθrahe stūnā̊ hamā̊ kərənaoiti.
+595	{0} · {1}
+596	Naēciš parō.darəštiš: imā̊ aštō.baγā̊ nōiṱ θβarštəm həṇti yaṱ tauuaiti framərətə̄e.
+597	Naēciš parō.darəštiš: imā̊ aštō.baγā̊ nōiṱ kərəfš həṇti yā tauuaiti framərətə̄e.
+598	Vīrāštaiiō Vīrāstahe upakarštəm uruuaēsaiieiṇti. “Vərəziia”, “Nipāiia” uta “Uzbara” būnəm ciθrəm nōiṱ yauuaēca tauruuaiieiṇti.
+599	Araθβīm upakarštəm
+600	Araθβīm ciθrəm
