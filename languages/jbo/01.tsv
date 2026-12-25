@@ -23,10 +23,10 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	cu'avla ja me la'o gy. XPath .gy.
 25	{0} da nuncne gi'e se stidi .i {1} da tcitypau gi'e se cuxna .i {2} da selci'a gi'e cenba .i {3} da nuncne gi'e daspo lo samjo'e
-26	lo javni cu se pilno po'i lo liste .i ro javni cu cuxna lo tcitypau lo xadni be lo cukta selci'a pe lo gafcku sepi'o lo cu'avla pe la'o gy. CSS .gy. .a lo se ciska pe la'o gy. XPath .gy. noi lo salpo linji cu pamoi ke'a to lo tcitypau cmene cu se lidne zoi gy. h: .gy. toi .i ri cmegau ja gacri ja tolgacri ja vimcu lo tcitypau gi'a galfi pa tcita selkai .i lo cu'avla cu tcidu lo selci'a pe pu lo nu pilno ro javni .i na curmi tu'a lo samselpla .e lo fasnu spuda .e lo se nenri datni .e lo darno samjo'e .i lo nuncne poi daspo lo samjo'e na ka'e se zanru .i lo nu cipra gasnu cu galfi no da .i lo nu pilno cu ciska lo se zanru nuncne ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
+26	lo javni cu se pilno po'i lo liste .i ro javni cu cuxna lo tcitypau lo xadni be lo cukta selci'a pe lo gafcku sepi'o lo cu'avla pe la'o gy. CSS .gy. .a lo se ciska pe la'o gy. XPath .gy. zi'e noi lo salpo linji cu pamoi ke'a to lo tcitypau cmene cu se lidne zoi gy. h: .gy. toi .i ri cmegau ja gacri ja tolgacri ja vimcu lo tcitypau gi'a galfi pa tcita selkai .i lo cu'avla cu tcidu lo selci'a pe pu lo nu pilno ro javni .i na curmi tu'a lo samselpla .e lo fasnu spuda .e lo se nenri datni .e lo darno samjo'e .i lo nuncne poi daspo lo samjo'e na ka'e se zanru .i lo nu cipra gasnu cu galfi no da .i lo nu pilno cu ciska lo se zanru nuncne ca pa nu gasnu .i ka'e tolgau ri .i noroi galfi lo kracku
 27	(se vimcu)
 28	te muvgau
-29	muvgau lo tcitypau poi lo krasi cu'avla cu cuxna ku'o lo lidne ja se lidne ja nenri be lo pa tcitypau poi lo stuzi cu'avla cu cuxna fi lo mintu selci'a .i curmi tu'a lo cu'avla pe la'o gy. CSS .gy. .e lo se ciska pe la'o gy. XPath .gy. poi zoi gy. / .gy. .a zoi gy. ( .gy. cu pamoi ke'a .i lo nu cipra gasnu cu galfi no da .i lo steci cmene cu kansa lo tcitypau lo nu muvdu .i seki'ubo ro samjo'e za'o drani
+29	muvgau lo tcitypau poi lo krasi cu'avla cu cuxna ku'o lo lidne ja se lidne ja nenri be lo pa tcitypau poi lo stuzi cu'avla cu cuxna fi lo mintu selci'a .i curmi tu'a lo cu'avla pe la'o gy. CSS .gy. .e lo se ciska pe la'o gy. XPath .gy. zi'e poi zoi gy. / .gy. .a zoi gy. ( .gy. cu pamoi ke'a .i lo nu cipra gasnu cu galfi no da .i lo steci cmene cu kansa lo tcitypau lo nu muvdu .i seki'ubo ro samjo'e za'o drani
 30	la'o gy. {0} .gy. .i la'o gy. {1} .gy. na ka'e muvdu .i {2}
 31	{0}: {1} → {2} · lo steci cmene poi muvdu: {3}
 32	lo linji poi krasi ja fanmo lo nu muvdu
@@ -276,7 +276,7 @@
 276	lo cukta datnyvei pe la'o gy. EPUB .gy. cu krefu .i la'o gy. {0} .gy.
 277	lo cukta datnyvei cu krefu .i la'o gy. {0} .gy.
 278	lo mulno nilbra be la'o gy. EPUB .gy. cu zmadu lo jimte
-279	lo tcidu porsi be la'o gy. EPUB .gy. cu vasru no selci'a pe la'o gy. XHTML .gy. poi ka'e se tcidu
+279	lo tcidu porsi be la'o gy. EPUB .gy. cu vasru no selci'a pe la'o gy. XHTML .gy. zi'e poi ka'e se tcidu
 280	la'o gy. EPUB .gy. cu claxu la'o gy. META-INF/container.xml .gy.
 281	la'o gy. EPUB .gy. cu claxu lo bakfu datnyvei
 282	la'o gy. EPUB .gy. cu claxu lo pluta be lo bakfu

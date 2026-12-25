@@ -34,7 +34,7 @@
 334	lo vi selci'a pe la'o gy. XML .gy. na curmi tu'a la'o gy. DTD .gy. ki'u lo nu snura .i tezu'e lo nu curmi kei ko punji la'o gy. Parse .gy. lo selkai po'u la'o gy. DtdProcessing .gy. pe la'o gy. XmlReaderSettings .gy. gi'e benji lo se stika la'o gy. XmlReader.Create .gy.
 335	lo se skicu lerfu mifra cu vasru lo na'e drani lerfu
 336	lo nu skicu lo cmene selcmi na drani
-337	lo namcu pe lo se farvi po'u zoi gy. {0} .gy. na drani
+337	lo namcu pe lo se farvi zi'e po'u zoi gy. {0} .gy. na drani
 338	na ka'e pilno lo datnyvei po'u la'o gy. {0} .gy. ki'u lo nu lo drata samselpla ca'o pilno ri
 339	na facki fi lo datnyvei po'u la'o gy. {0} .gy.
 340	na facki fi lo pagbu be lo pluta po'u la'o gy. {0} .gy.
@@ -249,7 +249,7 @@
 549	lo basti na ka'e pagre lo korbi be lo datnyvei pe la'o gy. XHTML .gy. .i ko sepli basygau vi ro datnyvei
 550	{0} moi papri EPUB
 551	 · #{0}
-552	ko pamoi kargau lo gafcku pe la'o gy. EPUB .gy. poi ka'e se gafygau
+552	ko pamoi kargau lo gafcku pe la'o gy. EPUB .gy. zi'e poi ka'e se gafygau
 553	lo basti kuspe na drani gi'a simxu gacri vi la'o gy. {0} .gy.
 554	lo lerpoi kuspe cu simxu gacri vi la'o gy. {0} .gy.
 555	lo basti lerpoi na ka'e pilno lo se kavbu .e lo vanbi pe lo javni morna .i ko pilno lo satci basti poi claxu zoi gy. $1 .gy. .e zoi gy. ${{name}} .gy. .e zoi gy. $& .gy. .e zoi gy. $$ .gy. .e lo simsa gerna

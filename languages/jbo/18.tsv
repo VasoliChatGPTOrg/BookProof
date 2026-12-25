@@ -32,9 +32,9 @@
 5132	sisku ro stuzi to reroi danre la'o gy. Shift .gy. toi .i sisku lo te minde po'o .i {0}
 5133	jarco lo se prina papri sinxa po'u la'o gy. doc-pagebreak .gy. pe lo cukta .e lo papri tcita .i la'o gy. BookProof .gy. noroi finti lo papri sepli .i lo cukta poi claxu lo sinxa cu jarco no da
 5134	la'o gy. macOS .gy. pu fanta lo nu pilno lo vi fukpi be la'o gy. BookProof .gy. be'o noi claxu lo snura sinxa .i ganai do lacri lo krasi be ri gi xu do curmi lo nu kargau lo vi fukpi po'o [y/N]
-5135	ko gasnu la'o gy. BookProof.sh .gy. ne'i la'o gy. Terminal .gy. tezu'e lo nu pajni gi'e curmi lo vi fukpi pu lo nu kargau ri
+5135	ko gasnu tu'a la'o gy. BookProof.sh .gy. ne'i la'o gy. Terminal .gy. tezu'e lo nu pajni gi'e curmi lo vi fukpi pu lo nu kargau ri
 5136	pu rivbi lo nu la'o gy. BookProof .gy. cu cfari
-5137	la'o gy. macOS .gy. na ka'e curmi lo vi fukpi be la'o gy. BookProof .gy. .i ko birti lo du'u do ka'e galfi lo datnyvau be ri .i ba bo ko krefu gasnu la'o gy. BookProof.sh .gy.
+5137	la'o gy. macOS .gy. na ka'e curmi lo vi fukpi be la'o gy. BookProof .gy. .i ko birti lo du'u do ka'e galfi lo datnyvau be ri .i ba bo ko krefu gasnu tu'a la'o gy. BookProof.sh .gy.
 5138	lo datnyvei cipra pu facki lo nu lo bakfu pe la'o gy. BookProof .gy. cu spofu .i ko tcidu lo gapru datni .i ba bo ko cpacu lo cnino fukpi lo ralju stuzi pe la'o gy. GitHub .gy.
 5139	skari morna pe lo samselpla
 5140	klesi
@@ -50,7 +50,7 @@
 5150	bangu {0}
 5151	dasri
 5152	no se cuxna lerpoi
-5153	cnita linji lo lerpoi poi sirji se tamgau fi'o pilno la'o gy. style .gy. .a lo se zbasu klesi ku'o gi'e na srana lo lerpoi poi cerda lo se cmene tarmi ku'o po'o .i lo barna noroi nerkla lo cukta
+5153	cnita linji lo lerpoi poi sirji se tamgau sepi'o la'o gy. style .gy. .a lo se zbasu klesi ku'o gi'e na srana lo lerpoi poi cerda lo se cmene tarmi ku'o po'o .i lo barna noroi nerkla lo cukta
 5154	barna lo lerpoi poi frica ne'i lo se karbi cukta .i lo nu mipri lo barna cu ralte lo nu karbi .e lo julne .e lo se cuxna nuncne .i lo barna noroi nerkla lo cukta
 5155	xu vimcu la'o gy. {0} .gy. lo selgu'a
 5156	ningau lo vreji fi'o krasi la'o gy. Zotero .gy.
@@ -79,7 +79,7 @@
 5179	basygau
 5180	ralte lo re da
 5181	stidi lo cmene .e lo tcita selkai .e lo klesi .e lo steci cmene .e lo samjo'e pe la'o gy. XHTML .gy. ca lo nu ciska lo tcita .i no da se setca pu lo nu do cuxna lo se stidi .i la'o gy. {0}+Space .gy. ro roi cpedu lo se stidi
-5182	lo pamoi nu cfari ne'i la'o gy. macOS .gy. .i ko gasnu la'o gy. BookProof.sh .gy. ne'i la'o gy. Terminal .gy. .i lo vi se farvi cu claxu lo sinxa po'u la'o gy. Apple Developer ID .gy. gi'e pu na se birti la'o gy. Apple .gy. .i la'o gy. macOS .gy. ka'e xusra lo du'u lo samselpla poi claxu lo sinxa cu spofu .i la'o gy. BookProof.sh .gy. cu cipra ro datnyvei pe lo bakfu gi'e ba bo cpedu lo nu do curmi lo nu vimcu lo fanta sinxa la'o gy. BookProof.app .gy. po'o .i ko curmi tu'a lo samselpla poi do lacri lo krasi be ke'a ku'o po'o .i ba lo nu do curmi cu ka'e fadni kargau la'o gy. BookProof.app .gy.
+5182	lo pamoi nu cfari ne'i la'o gy. macOS .gy. .i ko gasnu tu'a la'o gy. BookProof.sh .gy. ne'i la'o gy. Terminal .gy. .i lo vi se farvi cu claxu lo sinxa po'u la'o gy. Apple Developer ID .gy. gi'e pu na se birti la'o gy. Apple .gy. .i la'o gy. macOS .gy. ka'e xusra lo du'u lo samselpla poi claxu lo sinxa cu spofu .i la'o gy. BookProof.sh .gy. cu cipra ro datnyvei pe lo bakfu gi'e ba bo cpedu lo nu do curmi lo nu vimcu lo fanta sinxa la'o gy. BookProof.app .gy. po'o .i ko curmi tu'a lo samselpla poi do lacri lo krasi be ke'a ku'o po'o .i ba lo nu do curmi cu ka'e fadni kargau la'o gy. BookProof.app .gy.
 5183	javni selcmi
 5184	papri se stika
 5185	nu cukta lasna
@@ -117,7 +117,7 @@
 5217	ningau lo nu sitna .e lo krasi liste
 5218	krasi judri
 5219	nu jorne la'o gy. Zotero .gy.
-5220	nu jorne lo kibro API pe la'o gy. Zotero .gy.
+5220	nu jorne la'o gy. Zotero API .gy. pe lo kibro
 5221	lo samselpla lerpoi vreji po'u la'o gy. {0} .gy. cu claxu lo lerpoi be bau la'o gy. {1} .gy.
 5222	la'o gy. EPUB 2 .gy. cu nitcu lo nu lo tcidu porsi cu sinxa lo cmima be lo datnyvei liste be'o poi me la'o gy. NCX .gy.
 5223	.ei la'o gy. NCX .gy. pe la'o gy. EPUB 2 .gy. cu vasru lo pluta liste poi vasru su'o pa cmima
@@ -215,9 +215,9 @@
 5315	lo vi krasi ckusro na se friti
 5316	lo ckiku pe la'o gy. Zotero API .gy. na curmi lo nu tcidu su'o ckusro
 5317	lo ckiku pe la'o gy. Zotero API .gy. cu vasru lo lerfu .e lo namcu lerfu po'o
-5318	la'o gy. Zotero .gy. pu tolzanru lo ckiku .i lo ckiku ba na se benji pu lo nu do jongau fi'o pilno lo drani ckiku
+5318	la'o gy. Zotero .gy. pu tolzanru lo ckiku .i lo ckiku ba na se benji pu lo nu do jongau sepi'o lo drani ckiku
 5319	la'o gy. Zotero .gy. pu cpedu lo nu la'o gy. BookProof .gy. cu denpa .i ko krefu troci ba lo mentu be li so'o
-5320	lo kibro API pe la'o gy. Zotero .gy. na spuda .i ko cipra lo nu jorne lo kibro
+5320	la'o gy. Zotero API .gy. pe lo kibro na spuda .i ko cipra lo nu jorne lo kibro
 5321	jongau
 5322	sepygau
 5323	krefu cipra
@@ -231,7 +231,7 @@
 5331	ko ningau la'o gy. Zotero .gy. .a la'o gy. BookProof .gy. .i ba bo ko krefu cipra
 5332	lo drata pu spuda bu'u lo stuzi pe la'o gy. Zotero .gy.
 5333	ko ga'orgau lo samselpla poi pilno la'o gy. port 23119 .gy. ku'o gi'a krefu cfari gasnu la'o gy. Zotero .gy. .i ba bo ko krefu cipra
-5334	la'o gy. BookProof .gy. cu tcidu la'o gy. Zotero .gy. ne'i lo vi skami gi'e noroi galfi lo ckusro be do .i lo nu sepygau cu ralte ro vreji .e ro nu sitna poi ba'o zvati lo selgu'a
+5334	la'o gy. BookProof .gy. cu tcidu la'o gy. Zotero .gy. ne'i lo vi skami gi'e noroi galfi lo ckusro be do .i lo nu sepygau cu ralte ro vreji .e ro nu sitna poi ca zvati lo selgu'a
 5335	la'o gy. Zotero .gy. cu jorne
 5336	la'o gy. Zotero .gy. cu sepli .i lo se rejgau nu sitna pu na cenba
 5337	ka'e jongau la'o gy. Zotero Desktop .gy. ne'i lo skami samselpla po'o
@@ -260,26 +260,26 @@
 5360	ckiku pe la'o gy. Zotero API .gy.
 5361	lo ckiku pe la'o gy. Zotero API .gy. cu vasru lo lerfu .e lo namcu lerfu po'o
 5362	ca te preti la'o gy. Zotero .gy. lo se curmi be lo vi ckiku…
-5363	lo kibro API pe la'o gy. Zotero .gy. cu jorne fi'o cmene la'o gy. {0} .gy.
-5364	la'o gy. Zotero .gy. pu tolzanru lo vi ckiku .i ri srera gi'a na ca se curmi gi'a na curmi lo nu tcidu su'o ckusro .i ri ba na se benji .i ko jongau fi'o pilno lo drani ckiku
+5363	la'o gy. Zotero API .gy. pe lo kibro cu jorne fi'o cmene la'o gy. {0} .gy.
+5364	la'o gy. Zotero .gy. pu tolzanru lo vi ckiku .i ri srera gi'a na ca se curmi gi'a na curmi lo nu tcidu su'o ckusro .i ri ba na se benji .i ko jongau sepi'o lo drani ckiku
 5365	la'o gy. Zotero .gy. pu cpedu lo nu la'o gy. BookProof .gy. cu denpa .i lo vreji poi pu se tcidu cu stali lo ka bredi .i ko ningau ba lo mentu be li so'o
-5366	lo kibro API pe la'o gy. Zotero .gy. na spuda .i lo vreji poi pu se tcidu cu stali lo ka bredi .i ko ningau ba lo nu krefu jorne
-5367	lo kibro API pe la'o gy. Zotero .gy. pu spuda fi'o tarmi lo na ka'e se tcidu be la'o gy. BookProof .gy.
-5368	lo kibro API pe la'o gy. Zotero .gy. na jorne
+5366	la'o gy. Zotero API .gy. pe lo kibro na spuda .i lo vreji poi pu se tcidu cu stali lo ka bredi .i ko ningau ba lo nu krefu jorne
+5367	la'o gy. Zotero API .gy. pe lo kibro pu spuda fi'o tarmi lo na ka'e se tcidu be la'o gy. BookProof .gy.
+5368	la'o gy. Zotero API .gy. pe lo kibro na jorne
 5369	rejgau lo ckiku ne'i lo vi skami
-5370	lo vi skami cu claxu lo snura ckiku sorcu .i se ki'u bo lo ckiku ba na se rejgau .i lo ckiku cu se ralte pu lo nu la'o gy. BookProof .gy. cu se ga'orgau kei po'o gi'e noroi se ciska lo datni sorcu
-5371	lo se rejgau ckiku cu se ralte lo snura ckiku sorcu pe lo vi skami to la'o gy. Credential Manager .gy. .a la'o gy. Keychain .gy. .a la'o gy. Secret Service .gy. toi pu lo nu do sepygau .i lo ckiku cu se benji la'o gy. Zotero .gy. ca lo nu do ningau kei po'o .i lo ckiku poi na se rejgau cu se ralte pu lo nu la'o gy. BookProof .gy. cu se ga'orgau kei po'o
-5372	no me la'o gy. Secret Service .gy. to mu'a la'o gy. GNOME Keyring .gy. .a la'o gy. KWallet .gy. toi cu spuda fi'o pilno la'o gy. secret-tool .gy. ca lo cabna gunka .i se ki'u bo lo ckiku ba na se rejgau .i lo ckiku cu se ralte pu lo nu la'o gy. BookProof .gy. cu se ga'orgau kei po'o gi'e noroi se ciska lo datni sorcu
-5373	la'o gy. BookProof .gy. cu tcidu lo do ckusro pe la'o gy. Zotero .gy. gi'e noroi benji lo cukta lerpoi gi'e noroi galfi lo ckusro .i lo nu sepygau cu vimcu lo ckiku gi'e ralte ro vreji .e ro nu sitna poi ba'o zvati lo selgu'a
-5374	lo ckiku pe lo kibro API pe la'o gy. Zotero .gy. cu se rejgau ne'i lo vi skami .i ko ningau tezu'e lo nu jongau fi'o pilno ri
+5370	lo vi skami cu claxu lo snura ckiku sorcu .i se ki'u bo lo ckiku ba na se rejgau .i lo ckiku cu se ralte pu lo nu la'o gy. BookProof .gy. cu se ga'orgau kei po'o gi'e noroi se ciska fi lo datni sorcu
+5371	lo se rejgau ckiku cu se ralte lo snura ckiku sorcu pe lo vi skami to la'o gy. Credential Manager .gy. .a la'o gy. Keychain .gy. .a la'o gy. Secret Service .gy. toi pu lo nu do sepygau .i lo ckiku cu se benji fi la'o gy. Zotero .gy. ca lo nu do ningau kei po'o .i lo ckiku poi na se rejgau cu se ralte pu lo nu la'o gy. BookProof .gy. cu se ga'orgau kei po'o
+5372	no me la'o gy. Secret Service .gy. to mu'a la'o gy. GNOME Keyring .gy. .a la'o gy. KWallet .gy. toi cu spuda sepi'o la'o gy. secret-tool .gy. ca lo cabna gunka .i se ki'u bo lo ckiku ba na se rejgau .i lo ckiku cu se ralte pu lo nu la'o gy. BookProof .gy. cu se ga'orgau kei po'o gi'e noroi se ciska fi lo datni sorcu
+5373	la'o gy. BookProof .gy. cu tcidu lo do ckusro pe la'o gy. Zotero .gy. gi'e noroi benji lo cukta lerpoi gi'e noroi galfi lo ckusro .i lo nu sepygau cu vimcu lo ckiku gi'e ralte ro vreji .e ro nu sitna poi ca zvati lo selgu'a
+5374	lo ckiku pe la'o gy. Zotero API .gy. pe lo kibro cu se rejgau ne'i lo vi skami .i ko ningau tezu'e lo nu jongau sepi'o ri
 5375	lo ckiku cu se rejgau ne'i lo vi skami pu lo nu do sepygau
 5376	lo ckiku sorcu pe lo skami pu na curmi lo nu rejgau lo ckiku .i se ki'u bo lo ckiku cu se ralte pu lo nu la'o gy. BookProof .gy. cu se ga'orgau kei po'o
-5377	lo ckiku sorcu pe lo skami pu na curmi lo nu cpacu lo se rejgau ckiku .i se ki'u bo no da pu se benji la'o gy. Zotero .gy. .i ko curmi gi'e krefu ningau .i ja ko jongau fi'o pilno lo ckiku
-5378	lo kibro API pe la'o gy. Zotero .gy. cu sepli .i ku'i lo ckiku sorcu pe lo skami pu na curmi lo nu vimcu lo ckiku .i la'o gy. BookProof .gy. ba na krefu pilno ri .i ko vimcu lo cmima po'u la'o gy. {0} .gy. lo ckiku sorcu
-5379	lo kibro API pe la'o gy. Zotero .gy. cu sepli .i lo ckiku pe ri pu se vimcu .i lo se rejgau nu sitna pu na cenba
-5380	no ckiku pe lo kibro API pe la'o gy. Zotero .gy. cu se rejgau .i ko jongau fi'o pilno lo ckiku
-5381	ko pamoi jongau lo kibro API pe la'o gy. Zotero .gy.
-5382	ka'e jongau lo kibro API pe la'o gy. Zotero .gy. ne'i lo skami samselpla po'o
+5377	lo ckiku sorcu pe lo skami pu na curmi lo nu cpacu lo se rejgau ckiku .i se ki'u bo no da pu se benji fi la'o gy. Zotero .gy. .i ko curmi gi'e krefu ningau .i ja ko jongau sepi'o lo ckiku
+5378	la'o gy. Zotero API .gy. pe lo kibro cu sepli .i ku'i lo ckiku sorcu pe lo skami pu na curmi lo nu vimcu lo ckiku .i la'o gy. BookProof .gy. ba na krefu pilno ri .i ko vimcu lo cmima po'u la'o gy. {0} .gy. lo ckiku sorcu
+5379	la'o gy. Zotero API .gy. pe lo kibro cu sepli .i lo ckiku pe ri pu se vimcu .i lo se rejgau nu sitna pu na cenba
+5380	no ckiku pe la'o gy. Zotero API .gy. pe lo kibro cu se rejgau .i ko jongau sepi'o lo ckiku
+5381	ko pamoi jongau la'o gy. Zotero API .gy. pe lo kibro
+5382	ka'e jongau la'o gy. Zotero API .gy. pe lo kibro ne'i lo skami samselpla po'o
 5383	lo selgu'a cu claxu lo vreji poi pu se tcidu fi la'o gy. Zotero .gy.
 5384	{0} da pu cenba ne'i la'o gy. Zotero .gy. .i {1} da pu na cenba .i {2} da na ca zvati lo ckusro .i {3} da pu na se tcidu .i lo nu ningau cu basygau fi lo se galfi vreji po'o gi'e pa se tolgau gi'e ralte lo drata lo ka se rejgau
 5385	vreji pe lo selgu'a

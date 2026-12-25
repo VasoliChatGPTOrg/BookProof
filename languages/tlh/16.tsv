@@ -10,9 +10,9 @@
 4510	rInpa' ja'meH QIn labmeH mIw yIloS.
 4511	rInpa' tIgh tetlh labmeH mIw yIloS.
 4512	vummeH pa'vetlh ngaSbe' BookProof.
-4513	'olmeH Qorwagh poStaHvIS choH jInmol. Qu' yIta'qa'.
+4513	'olmeH Qorwagh poStaHvIS jInmol choHlu'pu'. Qu' yIta'qa'.
 4514	nIteb SeHlaw nab
-4515	nIteb SeHlaw nab cheghmoHlu'pu' · jan Da'angmeH, SeHlawmey tetlh pagh ra'meH mu'mey nejmeH Daq yIlo'
+4515	nIteb SeHlaw nab cheghmoHlu'pu' · jan Da'angmeH, SeHlawmey tetlh, ra'meH mu'mey nejmeH Daq ghap yIlo'
 4516	Hal tutmey chuq yIrapmoH
 4517	paq 'ay' SeHlaw
 4518	DaH ghItlhHommey lo'taHvIS paq 'ay' tetlh chu'choHmoHlu'pu'
@@ -21,10 +21,10 @@
 4521	nuDmeH mIw
 4522	lughmoHghach SeHlaw
 4523	DaH ghItlhHom yIwoD
-4524	vummeH pa' janmey tIrar, tItlhabmoH, tIngaDmoH, tISo' ghap
+4524	vummeH pa' janmey tIrar, tItlhabmoH, tIngaDmoH pagh tISo'
 4525	choHmeH mIw
 4526	EPUB paqDaq nejmeH SeHlaw
-4527	choqmeH labmeH ghap botbogh QaghDaq yIjaH
+4527	choqmeH mIw, labmeH mIw ghap botbogh Qagh yIghoS
 4528	nuDwI' yISo'
 4529	nuDwI' SeHlaw
 4530	nuDmeH pa' nab choqlu'pu'bogh yIlo'
@@ -34,46 +34,46 @@
 4534	DaH ghItlhHomDaq choH Data'Ha'laHbogh tu'lu'be'; paq choH lo'lu'pu'bogh Data'Ha'pa', ghItlhHommey tIlo' pagh tIwoD.
 4535	vummeH pa' nab Dalo'pa' pagh Dachoqpa', paq Hal yIpoSmoH.
 4536	choHmeH nab Dalo'meH, EPUB yIpoSmoH.
-4537	wej Hal PDF nab Dalo'meH, mung paq, paq chu', PDF je yIpoSmoH.
+4537	wej Hal PDF nab Dalo'meH, mung paq, paq chu', PDF je tIpoSmoH.
 4538	PDF tay'moHmeH SeHlaw
 4539	DaH ghItlhHom choH, paq choH lo'lu'pu'bogh ghap yIta'qa'
 4540	paq 'ay' tetlh yIleghqa'
-4541	DaH vummeH pa' nab yImotlhmoHqa'
-4542	leQmey lo'taHvIS Hal tut juvmeH mI' yIchoH
+4541	DaH vummeH pa' nab yImotlhqa'moH
+4542	leQmey Dalo'taHvIS Hal tut juvmeH mI' yIchoH
 4543	DaH EPUB Hal yIteq
 4544	mung OCR Hal yIteq
 4545	jInmolvamDaq DaH vummeH pa' nab yIchoq
-4546	wa'DIch cha' Hal tut, law' ghap tI'ang.
-4547	woDlaHbogh ghItlhHom ghajbe' DaH jo.
+4546	wa'DIch cha' Hal tut, Hal tut law' ghap tI'ang.
+4547	DaH ghItlhHom DawoDlaHbogh ghajbe' jovam.
 4548	wej Hal PDF nuDmeH mIw
 4549	cha' paq nuDmeH mIw
 4550	DaH ghItlhHom choH, paq choH lo'lu'pu'bogh ghap yIta'Ha'
 4551	'olmeH mIw SeHlaw
-4552	{0} nab motlh cheghmoHlu'pu' · nabmey choqlu'pu'bogh pollu'pu'
+4552	{0} nab motlh cheghmoHlu'pu' · nabmey luchoqlu'pu'bogh lupollu'pu'
 4553	 motlh
-4554	{0}{1} nab lo'lu'pu' · ghItlhHommey, laDmeH Daqmey je pollu'pu'
+4554	{0}{1} nab lo'lu'pu' · ghItlhHommey, laDmeH Daqmey je lupollu'pu'
 4555	jInmolvamDaq {0} nab lanlu'pu' · DapolmeH, jInmol yIchoq
-4556	nab “{0}” lo'lu'pu'; ghItlhHommey, laDmeH Daqmey je pollu'pu'
+4556	nab “{0}” lo'lu'pu'; ghItlhHommey, laDmeH Daqmey je lupollu'pu'
 4557	 choqlu'pu'bogh
 4558	DuHmeylIjDaq nabmey choqlaHbe'pu' BookProof; pagh choHlu'pu'
-4559	choqlu'be'choH nab “{0}”
+4559	nab “{0}” choqbe'choHlu'
 4560	nab “{0}” choqlu'pu'; DuHmeylIj tlhej
-4561	nabmey choqlu'pu'bogh choHlu'pu': {0}
-4562	vummeH pa'meylIj le' choHlu'pu': {0}
+4561	nabmey luchoqlu'pu'bogh luchoHlu'pu': {0}
+4562	vummeH pa'meylIj le' luchoHlu'pu': {0}
 4563	SoQpa' BookProof, ta ghItlhmeH mIw rInmoHtaH…
-4564	ta ghItlhtaH BookProof. wej choqlu' choHmey chu'.
+4564	ta ghItlhtaH BookProof. choHmey chu''e' wej luchoqlu'.
 4565	rInpa' ghItlh choHmeH mIw yIloS.
 4566	'ay' tetlh yIleghqa'
-4567	jInmolDaq teqlu'pu' {0}; choH DapolmeH, yIchoq.
-4568	jInmolDaq mung paq, tenwalDaj mI'mey je teqlu'; lo'laHbe'choH cha' paq nuDmeH mIw, wuqta'ghachmeyDaj je. paq chu', De' jengva'Daq mung ta je choHlu'be'.
-4569	jInmolDaq paq chu', choH qunDaj je teqlu'; lo'laHbe'choH cha' paq nuDmeH mIw, wuqta'ghachmeyDaj je. mung paq, De' jengva'Daq EPUB ta je choHlu'be'; choHmey DapolmeH, wa'DIch yIlab pagh yIchoq.
-4570	{0} paq chu' ghItlhHom wej lo'lu'bogh woDlu'.
+4567	jInmolDaq {0} teqlu'pu'; choH DapolmeH, yIchoq.
+4568	jInmolDaq mung paq, tenwalDaj mI'mey je luteqlu'; lo'laHbe'choH cha' paq nuDmeH mIw, wuqta'ghachmeyDaj je. paq chu', De' jengva'Daq mung ta je luchoHlu'be'.
+4569	jInmolDaq paq chu', choH qunDaj je luteqlu'; lo'laHbe'choH cha' paq nuDmeH mIw, wuqta'ghachmeyDaj je. mung paq, De' jengva'Daq EPUB ta je luchoHlu'be'; choHmey DapolmeH, wa'DIch yIlab pagh yIchoq.
+4570	{0} paq chu' ghItlhHom'e' wej lo'lu'bogh woDlu'.
 4571	paq Datampa', rInpa' ta ghItlhmeH mIw yIloS.
 4572	EPUB choHtaH · naDev vum De'wI'
-4573	ghun DuH tetlh
+4573	nIqHom DuH tetlh
 4574	wa'DIch jInmol yIchoq pagh yIpoSmoH.
-4575	Qorwagh poStaHvIS choH qun. mIw DawIvpa', yIpoSmoHqa'.
-4576	QIHlu'pu' toDmeH velqa'; cheghmoHlaHbe' BookProof.
+4575	Qorwagh poStaHvIS qun choHlu'pu'. mIw DawIvpa', yIpoSmoHqa'.
+4576	toDmeH velqa' QIHlu'pu'; cheghmoHlaHbe' BookProof.
 4577	rItlh ghom wov
 4578	rItlh ghom Hurgh
 4579	qIjbogh baS
@@ -84,7 +84,7 @@
 4584	jIH Hol: English
 4585	jIH Hol: Srpski (latinica)
 4586	jIH Hol: Српски (ћирилица)
-4587	{0} {1} ghItlhHom choH · qun rap lo' ngoq HaSta je · paq lo'lu'pu'bogh choHlu'be'
+4587	{0} {1} ghItlhHom choH · qun rap lulo' ngoq HaSta je · paq lo'lu'pu'bogh choHlu'be'
 4588	ta'qa'lu'pu'
 4589	ta'Ha'lu'pu'
 4590	Ha'quj yImachmoH
@@ -99,16 +99,16 @@
 4599	DaH nab yIchoq…
 4600	vummeH pa' yIlI'…
 4601	vummeH pa' yIlab…
-4602	vummeH pa', Ha'quj je yIchoH…
-4603	tetlh poStaHvIS choH ghItlhHommey. Qu' DawIvpa', yIpoSmoHqa'.
-4604	Qu'mey qaStaHbogh tIqIl
-4605	Qu'mey qaStaHbogh qIllu'pu' · DaH Doch 'angbogh pol vummeH pa'
+4602	vummeH pa', Ha'quj je tIchoH…
+4603	tetlh poStaHvIS ghItlhHommey luchoHlu'pu'. Qu' DawIvpa', yIpoSmoHqa'.
+4604	qaStaHbogh Qu'mey tIqIl
+4605	qaStaHbogh Qu'mey luqIllu'pu' · DaH Doch 'angbogh pol vummeH pa'
 4606	{0} (+{1})
 4607	BookProof chaw'mey, QInmey je
 4608	vummeH pa'wIj
 4609	vummeH pa' {0} lablu'pu'; ghoch: {1}.
-4610	pollu'be'choH vummeH pa'vetlh.
-4611	cha' yInuD
+4610	vummeH pa'vetlh polbe'choHlu'.
+4611	cha' tInuD
 4612	velqa' yItlhap
 4613	yIpe'
 4614	EPUB
@@ -121,9 +121,9 @@
 4621	pongDaj DIvI' Hol pong ghap yInej
 4622	De'wI' pat ({0})
 4623	{0} · jIHvaD {1} lo'lu'; mughlu'be'pu'
-4624	{0} · ngutlhmeyvamvaD ngutlh Segh ghajbe' De'wI'vam
+4624	{0} · ngutlhmeyvamvaD ngutlh tu'qom ghajbe' De'wI'vam
 4625	pongvam ghajbogh Hol tu'lu'be'.
-4626	DaH choH. paq, HolDaj, ghItlhHommeylIj je choHlu'be'.
+4626	DaH jIH Hol choHlu'. paq, HolDaj, ghItlhHommeylIj je luchoHlu'be'.
 4627	jo 'ay' ghap ngu' rarwI' “{0}”, 'ach paqDaq tu'lu'be'.
 4628	rarwI' ghorlu'pu'bogh
 4629	Hal Doch per SamlaHbe' BookProof; Say'moHghach qIllu'pu'.
@@ -138,16 +138,16 @@
 4638	SoSvo' Hol yISuq
 4639	Hol DachoHmeH, wa' XHTML ghItlh 'aw' Doch poQlu'.
 4640	{0}; Hal Daq {1}
-4641	wa' mu'tlhegh ghom ngaqbogh BookProof qoDDaq mu'mey tIwIv. tenwal Deghmey, QInHom rarwI'mey, ID ghajbogh Dochmey naQ je tIwIvQo'.
-4642	class Doch De' chIm yIteq (chaq choH Doch De' wIvwI'mey)
-4643	class mu'mey cha'logh lo'lu'bogh tIteq (chaq choH lo'laHghach naQ wIvwI'mey)
-4644	{0} pong yIchoH: {1} (qech potlh; chaq choH CSS wIvwI'mey)
+4641	wa' mu'tlhegh meS lo'laHbogh BookProof qoDDaq mu'mey tIwIv. tenwal Deghmey, QInHom rarwI'mey, ID ghajbogh Dochmey naQ je tIwIvQo'.
+4642	class Doch De' chIm yIteq (chaq Doch De' wIvwI'mey SIgh)
+4643	class mu'mey cha'logh lulo'lu'bogh tIteq (chaq lo'laHghach naQ wIvwI'mey SIgh)
+4644	{0} pong yIchoH: {1} (qech potlh; chaq CSS wIvwI'mey SIgh)
 4645	Hol yIwIv
 4646	Doch per Doch De' nab yImotlhmoH
 4647	DochvamDaq cha' Hol Doch De' chaw'be' DuH ghomvam. Hol Doch De' teqlaH “SoSvo' Hol yISuq”.
 4648	ngo' ghItlh Hol DoS.
-4649	tu'lu'be'choH Hol DoS.
-4650	choH Hal. DaH DoSvaD Hol Qorwagh yIpoSmoHqa'.
+4649	Hol DoS tu'be'choHlu'.
+4650	Hal choHlu'pu'. DaH DoSvaD Hol Qorwagh yIpoSmoHqa'.
 4651	CSS Dotlh Sovbe'lu'bogh “{0}”.
 4652	Doch De'vam chaw' DuH ghomvam; lo'laHghachDaj yIghItlh
 4653	Doch De' pong
@@ -155,7 +155,7 @@
 4655	DuH ghomvam, paq, tIgh tetlh ghap buv
 4656	SoQmoHbogh Doch per
 4657	@ chut
-4658	CSS @ chut; taghwI'Daj ngoghDaj je yIghItlh
+4658	CSS @ chut; bI'reSDaj, ngoghDaj je tIghItlh
 4659	Dochvam chaw' DuH ghomvam
 4660	paqDaq ID lo'lu'bogh
 4661	CSS Dotlh
@@ -175,11 +175,11 @@
 4675	Doch De'vaD lo'laHghachvam Del EPUB nab
 4676	CSS ngogh
 4677	Doch De' yIchel
-4678	tavamDaq DoSvam, qoDDaj Dochmey je SeH. EPUB ngaSwI' Hol, latlh tamey je choHlu'be'.
+4678	tavamDaq DoSvam, qoDDaj Dochmey je SeH. EPUB ngaSwI' Hol, latlh tamey je luchoHlu'be'.
 4679	Doch De' yIlo'
 4680	DoSvaD Hol yIlo'
 4681	DoSvaD yIlo'
-4682	Doch De' chaw'bogh DuH ghomvam yIchoH, yIteq, yIchel ghap. ID DachoHchugh, Hoch rarwI'Daj choHlu' je. lo'lu'taHchugh ID, DateqlaHbe'; ID rap ghajlaHbe' cha' Doch. bIlo'DI', ghItlhHommey loStaHbogh, choHvam je lo'lu'; wa' mIw 'oH 'ej Data'Ha'laH.
+4682	Doch De' chaw'bogh DuH ghomvam yIchoH, yIteq pagh yIchel. ID DachoHchugh, Hoch rarwI'Daj choHlu' je. ID lo'taHchugh vay', DateqlaHbe'; ID rap lughajlaHbe' cha' Doch. bIlo'DI', loStaHbogh ghItlhHommey, choHvam je lulo'lu'; wa' mIw 'oH 'ej Data'Ha'laH.
 4683	<{0}> Doch De'
 4684	BCP 47 Hol per
 4685	Hol DuH yIwIv.
@@ -191,14 +191,14 @@
 4691	Hol chuplaHbe' BookProof: yapbe' ngoDmey.
 4692	{0} ({1}) · {2}
 4693	Hol ngu'meH BookProof, 'ay' tIq yIwIv.
-4694	wIvDaq cha' ngutlh pat, law' ghap tu'lu'.
+4694	wIvDaq cha' ngutlh pat, ngutlh pat law' ghap tu'lu'.
 4695	DIch motlh
 4696	DIch tIn
 4697	Doch Doch De'
 4698	 #{0}
 4699	Doch Hol
 4700	Doch <{0}>
-4701	pIm lang, xml:lang je; per Dalo'DI', lo'laHghach DawIvpu'bogh ghaj cha'.
+4701	pIm lang, xml:lang je; per Dalo'DI', lo'laHghach DawIvpu'bogh lughaj cha'.
 4702	SoSvo' yISuq
 4703	XHTML Hol; SoSvo' Suqlu'pu': {0}
 4704	mu'mey Holmey
@@ -213,21 +213,21 @@
 4713	lo'laHghach
 4714	pagh maqlu'pu'
 4715	HTML Say'moHlu'bogh yIlegh
-4716	{0} choH chuplu'bogh · mu'mey choHlu'be' · Doch teqlu'be', mIr choHlu'be'. chaq CSS wIvwI'mey, laDlaHghach qech, HaSta tIgh je choH class Doch De' potlhmoHbogh Doch per je. bIngDaq Hal yInuD. ghItlhHommey Dalo'pa', EPUB lo'lu'pu'bogh choHlu'be'.
+4716	{0} choH chuplu'bogh · mu'mey luchoHlu'be' · Doch teqlu'be', mIr choHlu'be'. chaq CSS wIvwI'mey, laDlaHghach qech, HaSta tIgh je choH class Doch De' potlhmoHbogh Doch per je. bIngDaq Hal yInuD. ghItlhHommey Dalo'pa', EPUB lo'lu'pu'bogh choHlu'be'.
 4717	XHTML Hal chuplu'bogh
 4718	yIteq
 4719	class Doch De' chIm yIteq
 4720	{0} yIteq
-4721	class mu'mey cha'logh lo'lu'bogh tIteq
+4721	class mu'mey cha'logh lulo'lu'bogh tIteq
 4722	DoSvam Hol Doch De' yIteq; vaj SoSvo' Hol Suq.
 4723	paq Holmey
 4724	Hol yIngu'
 4725	srpski Hol (ćirilica)
 4726	srpski Hol (latinica)
-4727	DoSvamvaD lang, xml:lang je yIghItlh. Hol per ngutlh tIn, ngutlh mach je motlhmoHlu'.
-4728	cha' Hol Doch De' yIchImmoH; vaj DoSvam Hol Sovbe'lu' 'e' maqlu'.
+4727	DoSvamvaD lang, xml:lang je tIghItlh. Hol per ngutlh tIn, ngutlh mach je lumotlhmoHlu'.
+4728	cha' Hol Doch De' tIchImmoH; vaj DoSvam Hol Sovbe'lu' 'e' maqlu'.
 4729	{0}{1} · Hal {2}:{3}
-4730	bIlo'pa', choHmey tInuD. ghItlhDaq qonwI' tIgh tu'lu'chugh, mu'meyDaj choHlu'be'; Daq chIm potlh ngaSbogh Doch choHlu'be' je.
+4730	bIlo'pa', choHmey tInuD. ghItlhDaq qonwI' tIgh tu'lu'chugh, mu'meyDaj luchoHlu'be'; Daq chIm potlh ngaSbogh Doch choHlu'be' je.
 4731	Hal nab motlhmoHmeH DuHmey
 4732	Hal tlhegh tIq yIwav
 4733	bI'elmoHmeH, tab yIlo'
@@ -244,7 +244,7 @@
 4744	Hal wIvlu'pu'bogh velqa' yItlhap
 4745	Hal 'ay'mey tIpoSmoH
 4746	'ay' SoQmoHghach
-4747	XML Doch per rarlu'boghDaq yIjaH
+4747	XML Doch per rarlu'bogh yIghoS
 4748	 · laDlu' neH
 4749	jo Hal yIwIv
 4750	Hal 'ay' SoQmoHlaHbe', Doch per rarlaHbe' je BookProof: {0}
@@ -257,7 +257,7 @@
 4757	{0} · {1}: {2}
 4758	Hal Doch De' nab yImotlhmoH
 4759	tlheghDaq tutDaq je yIjaH…
-4760	CSS Degh rarlu'boghDaq yIjaH
+4760	CSS Degh rarlu'bogh yIghoS
 4761	paq rarwI' DoS yIpoSmoH
 4762	{0} · {1} · Hal pu'jIn · {2} tlhegh · ghItlhmeH Degh tlhegh {3}
 4763	ngaSbogh Doch pong yIchoH…
@@ -271,30 +271,30 @@
 4771	velqa' lanmeH mIw
 4772	mu'mey motlh
 4773	velqa' buq mu'mey nungbogh jIH
-4774	mu'tlhegh ghom tIgh lo' mu'mey motlh. ngutlh tIgh ngaqlu'bogh Dalo'chugh, qech potlh, Hur rarwI'mey QobHa' je pollu'. DoS tIgh Dalo'chugh, DaH tlhegh tIgh pollu'. ghunmey, wanI'mey, Dochmey lanlu'pu'bogh, velqa' buq IDmey, CSS lI'lu'pu'bogh je teqlu'. wa' mu'tlhegh ghomDaq velqa' yIlan; tenwal Deghmey, QInHom rarwI'mey, IDmey je Qanlu'.
-4775	ngutlh tIgh ngaqlu'bogh
+4774	mu'tlhegh meS tIgh lo' mu'mey motlh. ngutlh tIgh lo'laHbogh BookProof DawIvchugh, qech potlh, Hur rarwI'mey Qobbe' je lupollu'. DoS tIgh Dalo'chugh, DaH tlhegh tIgh pollu'. nIqHom, wanI'mey, Dochmey lulanlu'pu'bogh, velqa' buq IDmey, CSS lI'lu'pu'bogh je luteqlu'. wa' mu'tlhegh meSDaq velqa' yIlan; tenwal Deghmey, QInHom rarwI'mey, IDmey je luQanlu'.
+4775	ngutlh tIgh lo'laHbogh BookProof
 4776	Doch pong yIchoH
-4777	Hal wIv ngaSbogh Doch pong yIchoH. latlh tlhegh Doch per ngaqlu'bogh mojlaH tlhegh Doch per; latlh mu'tlhegh ghom 'ay' pong ghap Doch per mojlaH mu'tlhegh ghom 'ay' pong ghap. IDmey, Hoch Doch De' je pollu'. chaq choH CSS wIvwI'mey qech je.
+4777	Hal wIv ngaSbogh Doch pong yIchoH. latlh tlhegh Doch per lo'laHbogh BookProof mojlaH tlhegh Doch per; latlh mu'tlhegh meS 'ay' pong ghap Doch per mojlaH mu'tlhegh meS 'ay' pong ghap. IDmey, Hoch Doch De' je lupollu'. chaq CSS wIvwI'mey, qech je SIgh.
 4778	Hal Doch pong yIchoH
 4779	wIv yIvel
-4780	XHTML body qoDDaq tlhegh Dochmey naQ vel Doch per chu'. mu'mey, Doch permey je pollu'. chaq tIgh choH Doch per chu'.
+4780	XHTML body qoDDaq tlhegh Dochmey naQ vel Doch per chu'. mu'mey, Doch permey je lupollu'. chaq tIgh choH Doch per chu'.
 4781	Hal wIv yIvel
 4782	XHTML Doch per
 4783	choHlu'pu'DI'
 4784	choHlu'pu'DI' · {0}
 4785	choHlu'pa'
 4786	choHlu'pa' · {0}
-4787	tu'lu'pu': {0} · {1} ta · choHlu'pa' / choHlu'pu'DI' · tamwI' mu'mey motlh (nejmeH nab lo'lu'be')\nHal ghItlhHommey 'oHtaH choHmey'e'. tammeH mIw Data'Ha'chugh, choH ghom naQ Data'Ha'; ghItlhHommey Dalo'chugh, paq chu'Daq lanlu'.
+4787	tu'lu'pu': {0} · {1} ta · choHlu'pa' / choHlu'pu'DI' · tamwI' mu'mey motlh (nejmeH nab lo'lu'be')\nHal ghItlhHommey bIHtaH choHmey'e'. tammeH mIw Data'Ha'chugh, choH ghom naQ Data'Ha'; ghItlhHommey Dalo'chugh, paq chu'Daq lulanlu'.
 4788	tamlu'pa' yIlegh
 4789	Hoch DatammeH, Doch tu'lu'pu'bogh tetlh naQ poQlu': pe'lu'be'pu', jo juSlu'be'pu', cha' ta 'elbe' Doch, DaqDaj Sovlu'. nejmeH mIw yImachmoH 'ej yInIDqa'.
 4790	{0} Doch tamlu'pu'; paq chu' ghItlhHom tamey: {1} · tammeH mIw Data'Ha'chugh, choH ghom naQ Data'Ha'
-4791	tammeH mIw ta'Ha'lu'pu' · latlh ghItlhHommey pollu'pu'
+4791	tammeH mIw ta'Ha'lu'pu' · latlh ghItlhHommey lupollu'pu'
 4792	bItampa', Qu'vamDaq nejmeH mIw yIchu'.
 4793	DaH ghItlhHomDaq {0} Say'moHghach choH lanlu'pu' · choHvam ta'Ha' {1}
 4794	XHTML qeSmey boSlI' BookProof…
 4795	HTML ghItlhvam
 4796	Hol choHmeH mIw qIllu'pu'.
-4797	choH Hol DoS; DaH DoS yIwIv 'ej yInIDqa'.
+4797	Hol DoS choHlu'pu'; DaH DoS yIwIv 'ej yInIDqa'.
 4798	DaH ghItlhHomDaq {0} Hol choHlu'pu' · Data'Ha'laH
 4799	{0} · {1} qeS{2} · lan Enter/Tab, qIl Escape
 4800	Say'moHghach choH wIvlu'be'pu'

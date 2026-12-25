@@ -3,7 +3,7 @@
 2103	lo javni pe la'o gy. XPath .gy. ka'e vasru su'e {0} lerfu
 2104	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu pilno zoi gy. {1} .gy. noi na me lo te minde pe la'o gy. XPath 1.0 .gy.
 2105	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu mapti za'u {1} tcitypau ne'i pa selci'a .a za'u {2} tcitypau ne'i lo cukta .i ko pamoi jdikygau lo javni
-2106	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu cipra za'u {1} drata javni morna .i ko pamoi jdikygau lo javni
+2106	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu cipra fi za'u {1} drata javni morna .i ko pamoi jdikygau lo javni
 2107	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu benji zoi gy. {1} .gy. .e lo sinxa po'u zoi gy. {2} .gy. la'o gy. re:test .gy. .i ri na javni morna sepi'o lo sinxa po'u zoi gy. g .gy. .e zoi gy. i .gy.
 2108	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. pu sisti .i lo temci be lo nu pilno lo javni morna po'u zoi gy. {1} .gy. ge'u pa lerpoi cu zmadu la'o gy. {2} ms .gy.
 2109	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. cu pilno lo cfari tcita po'u zoi gy. {1} .gy. noi na se djuno .i lo se djuno cfari tcita cu du zoi gy. {2} .gy.
@@ -19,7 +19,7 @@
 2119	lo basti gacri pixra po'u la'o gy. {0} .gy. cu zmadu la'o gy. {1} MB .gy. lo ni barda .i lo prina cu pilno lo gacri pe lo cukta
 2120	na ka'e tcidu lo basti gacri pixra po'u la'o gy. {0} .gy. .i lo prina cu pilno lo gacri pe lo cukta
 2121	lo prina cipra datni pe la'o gy. BookProof .gy. cu vasru lo lerpoi be lo cukta\nlo prenu poi rejgau lo vi datnyvei pu cuxna lo nu jmina lo lerpoi be lo cukta .i lo se facki .e lo ve skicu .e lo se ralte ve pruce cu vasru lo se cusku be lo cukta .i ko dunda lo vi datnyvei lo prenu poi ka'e te dunda lo cukta ku'o po'o\n
-2122	lo prina cipra datni pe la'o gy. BookProof .gy. na vasru lo lerpoi be lo cukta\nlo vi datnyvei cu vasru lo prina se stika .e lo cipra be la'o gy. PDF .gy. be'o .e lo lertai .e lo papri kurfa .e lo pixra .e lo klesi be lo se facki .i lo zifre lerpoi se stika .e lo ve skicu be lo se facki be'o .e lo selci'a pluta .e lo lerpoi .e lo tcita selkai vamji pe lo se ralte ve pruce cu se vimcu .i ja lo ni clani cu basti ri\n
+2122	lo prina cipra datni pe la'o gy. BookProof .gy. na vasru lo lerpoi be lo cukta\nlo vi datnyvei cu vasru lo prina se stika .e lo cipra be fi la'o gy. PDF .gy. be'o .e lo lertai .e lo papri kurfa .e lo pixra .e lo klesi be lo se facki .i lo zifre lerpoi se stika .e lo ve skicu be lo se facki be'o .e lo selci'a pluta .e lo lerpoi .e lo tcita selkai vamji pe lo se ralte ve pruce cu se vimcu .i ja lo ni clani cu basti ri\n
 2123	lo lertai lanzu po'u la'o gy. {0} .gy. na zvati lo skami gi'e na se sabji lo cukta .i lo prina cu pilno lo basti lertai
 2124	lo curmi vreji pe lo lertai po'u la'o gy. {0} .gy. na curmi lo nu setca ri to la'o gy. OS/2 fsType {1} .gy. toi
 2125	lo curmi vreji pe lo lertai po'u la'o gy. {0} .gy. cu curmi lo nu setca lo mulno lertai po'o to la'o gy. OS/2 fsType {1} .gy. toi .i ku'i la'o gy. PDF .gy. cu vasru lo lertai pagbu po'o
@@ -43,7 +43,7 @@
 2143	{0} × {1} mm
 2144	lo datnyvei cu xusra la'o gy. {0} .gy. gi'e fapro ri .i {1}
 2145	lo javni selcmi cu cusku la'o gy. {0} .gy. .i ku'i lo datnyvei cu xusra la'o gy. {1} .gy.
-2146	lo datnyvei cu xusra la'o gy. {0} .gy. .i lo prina samselpla cu krasi lo nu xusra .i lo gapru se nitcu po'o pu se cipra .i no drata cipra samselpla mu'a la'o gy. veraPDF .gy. pu cipra lo vi datnyvei
+2146	lo datnyvei cu xusra la'o gy. {0} .gy. .i lo prina samselpla cu krasi lo nu xusra .i lo gapru se nitcu po'o pu se cipra .i no drata cipra samselpla mu'a la'o gy. veraPDF .gy. pu cipra fi lo vi datnyvei
 2147	{0} pixra pe lo se tcita datnyvei cu claxu lo basti lerpoi .i lo pixra pe lo cukta cu nitcu lo basti lerpoi poi skicu ri
 2148	lo lertai po'u la'o gy. {0} .gy. na nenri lo datnyvei .i lo jarco samselpla ja prina minji ba basygau lo drata lertai ri
 2149	{0} lertai ne'i lo datnyvei .i {1} da se setca .i {2} da lertai pagbu .i la'o gy. {3} .gy.
@@ -86,16 +86,16 @@
 2186	gubgau
 2187	cukta porsi
 2188	.ei lo ni lo korbi be lo steci pelji cu clani cu nenri la'o gy. {0} mm .gy. bi'o la'o gy. {1} mm .gy.
-2189	.ei lo prina cipra datni cu se rejgau fo lo datnyvei poi drata ro se kargau cukta .e ro krasi
+2189	.ei lo prina cipra datni cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 2190	lo prina cu claxu lo papri poi ba se ciska
-2191	na ka'e tcidu lo se ciska poi me la'o gy. PDF .gy. .i ja'e bo na ka'e cipra lo se vasru be ri
-2192	.ei la'o gy. PDF .gy. cu se rejgau fo lo datnyvei poi drata ro se kargau cukta .e ro krasi
+2191	na ka'e tcidu lo se ciska poi me la'o gy. PDF .gy. .i ja'e bo na ka'e cipra fi lo se vasru be ri
+2192	.ei la'o gy. PDF .gy. cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 2193	lo datnyvei na me lo prina javni selcmi pe la'o gy. BookProof .gy.
 2194	lo datnyvei be lo prina javni selcmi cu vasru za'u {0} lerfu
-2195	.ei lo prina javni selcmi cu se rejgau fo lo datnyvei poi drata ro se kargau cukta .e ro krasi
+2195	.ei lo prina javni selcmi cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 2196	.ei lo prina javni selcmi cu se cmene lo cmene poi vasru su'e {0} lerfu
 2197	lo galfi javni pe lo prina javni selcmi na drani
-2198	.ei lo prina ve skicu cu se rejgau fo lo datnyvei poi drata ro se kargau cukta .e ro krasi
+2198	.ei lo prina ve skicu cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 2199	su'e {0} prina javni selcmi ka'e se ralte
 2200	na ka'e pilno lo prina javni selcmi datnyvei be lo {0} moi farvi
 2201	.ei lo ni ro steci korcanlu cu ganra cu nenri la'o gy. 0 µm .gy. bi'o la'o gy. {0} µm .gy.

@@ -25,7 +25,7 @@ Dry run	waHmeH mIw
 Accept	yIlaj
 Reject	yIlajQo'
 Soft hyphen	tlheghHom So'lu'bogh
-Contents	'ay' tetlh
+Contents	paq 'ay'mey
 Index	mu' tetlh
 Manifest	jo tetlh
 Reading order (spine)	laDmeH mIr
@@ -97,7 +97,7 @@ Cut	yIpe'
 Paste	velqa' yIlan
 Find	yInej
 Search	yInej
-Filter	tetlh yInupmoH
+Filter	tetlh yIQIb
 Select	yIwIv
 Choose	yIwIv
 Show	yI'ang
@@ -148,15 +148,15 @@ Edition	paq Segh
 Chapter	paq 'ay'
 Section	'ay'
 Page	tenwal
-Paragraph	mu'tlhegh ghom
+Paragraph	mu'tlhegh meS
 Sentence	mu'tlhegh
 Word	mu'
 Character	ngutlh
 Line	tlhegh
-Column	tut
-Row	mIr
+Column	war
+Row	wev
 Cell	pa'Hom
-Table	De' 'echlet
+Table	wa'chaw
 List	tetlh
 Image	mIllogh
 Cover	paq tlhop
@@ -179,7 +179,7 @@ Selector	wIvwI'
 Style sheet	tIgh tetlh
 Source	Hal
 Text	mu'mey
-Font	ngutlh Segh
+Font	ngutlh tu'qom
 Size	juvmeH mI'
 Spacing	Daq chIm
 Margin	HeH
@@ -275,4 +275,7 @@ Underline	bIng tlhegh
 ! as one step	wa' mIw 'oH
 ! selected / chosen	wIvlu'pu'bogh (after the noun), plural luwIvlu'pu'bogh
 ! failed	luj; damaged: QIHlu'pu'
+! contents	paq 'ay'mey as the name (heading, caption, panel); in a sentence or compound 'ay' tetlh, because paq 'ay'mey is also "chapters": 'ay' tetlh yIchoH, 'ay' tetlh Hal
+! column, row	of a table or a grid war, wev; a column of text on a page or pane and a column position in source code tut; a chain or series (also the spine) mIr
+! software	nIqHom (also a script in a book); pixel: HaStay'
 ! notes.md	holds the other words of the program, with their parts

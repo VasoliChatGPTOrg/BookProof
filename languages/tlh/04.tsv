@@ -2,7 +2,7 @@
 902	EPUB ngaSwI' ghItlhDaq {0} Doch tu'be'lu'.
 903	tenwal tetlh lo'lu'pa' chIjmeH ghItlh choHlu'pu'; tenwal tetlh yIpoSmoHqa'.
 904	page-list chIjmeH ghItlh 'ay'Daq tetlh DachoHlaHbogh tu'be'lu'.
-905	'ay' tetlh lo'lu'pa' chIjmeH ghItlh choHlu'pu'. 'ay' tetlh yIpoSmoHqa'.
+905	'ay' tetlh lo'lu'pa' chIjmeH ghItlh choHlu'pu'. “paq 'ay'mey” yIpoSmoHqa'.
 906	EPUB paqvamDaq EPUB 3 chIjmeH ghItlh tu'be'lu', vaj pagh choHlaH vay'.
 907	ngu'meH mu' yIghItlh; 'oH poQ EPUB.
 908	pong yIghItlh; 'oH poQ EPUB.
@@ -15,7 +15,7 @@
 915	{0}: wa' lo'laHghach neH DachoHlaHbogh tu'be'lu'; choHbe'lu'pu'.
 916	{0}: chImlaHbe'; paq De' teqbe' BookProof, pol neH.
 917	{0}: ngutlhmey pollaHbe'bogh XML ngaS.
-918	PNG, JPEG, GIF, WebP mIllogh, TrueType, OpenType, WOFF, WOFF2 ngutlh Segh ghap neH tamlaH vay'; {0}: {1}.
+918	PNG, JPEG, GIF, WebP mIllogh, TrueType, OpenType, WOFF, WOFF2 ngutlh tu'qom ghap neH tamlaH vay'; {0}: {1}.
 919	ta {0}: ID “{1}” ghajbogh Doch tu'be'lu'.
 920	paqDaq ta {0} tu'be'lu'.
 921	jo tetlhDaq tavam tu'be'lu'.
@@ -29,7 +29,7 @@
 929	64 MiB jo veH juSlaHbe' tamwI'.
 930	{0} 'oH tamwI''e', 'ach {2} 'oH {1}'e'. lughtaHmeH rarwI'meyDaj jo tetlh Doch je, ta Segh rap yIwIv.
 931	nIbchu' tamwI' De', {0} De' je; pagh choHlu'pu'.
-932	tamwI' yIwIv: PNG, JPEG, GIF, WebP mIllogh, TrueType, OpenType, WOFF, WOFF2 ngutlh Segh ghap.
+932	tamwI' yIwIv: PNG, JPEG, GIF, WebP mIllogh, TrueType, OpenType, WOFF, WOFF2 ngutlh tu'qom ghap.
 933	{0} tamlu'pa' paq chu' choHlu'pu'. tamwI' yIwIvqa'.
 934	Doch yIchel
 935	tenwal yIchel
@@ -81,7 +81,7 @@
 981	ghItlh vorghDaq ngoghmey luwIvlu'pu'bogh tIvIHmoH
 982	latlh paq De'
 983	yI'elHa'moH
-984	wa'logh nav tenwal pong Hoch mIr, 'ej laDmeH mIrDaq tenwal DeghDaj rar. 'ay' tetlh laDmeH mIr je luchoHbe'lu'.
+984	wa'logh nav tenwal pong Hoch wev, 'ej laDmeH mIrDaq tenwal DeghDaj rar. 'ay' tetlh laDmeH mIr je luchoHbe'lu'.
 985	tenwal per
 986	{0} tenwal; Seng ghaj {1}.
 987	tenwal Degh rarwI'
@@ -107,7 +107,7 @@
 1007	laDmeH mIr motlh HurDaq
 1008	{0} poSmoHlu'pu'.
 1009	paq nab
-1010	'ay' tetlh
+1010	paq 'ay'mey
 1011	jo tetlh yIchoH
 1012	nab Doch ghajbe' paq chu'.
 1013	yIjaH
@@ -122,7 +122,7 @@
 1022	pong “{0}”
 1023	lo'wI': {0} ({1})
 1024	{0} lo' ({1})
-1025	'ay' tetlh
+1025	paq 'ay'mey
 1026	laDmeH mIr ghItlh, 'ay' pongDaj ghap rar Hoch Doch. Doch vorgh patlh juSlaH Doch patlh, 'ach wa' patlh neH. laDmeH mIrDaq Doch vorgh nungchugh Doch, Degh ghaj. toc tetlh neH ghItlhqa'lu'; wa' mIw 'oH; Data'Ha'laH.
 1027	'ay' pongmey tIchel
 1028	laDmeH mIr tlha'taHvIS BookProof, 'ay' pongmeyvo' Dochmey chenmoH; DanuDmeH, 'ay' tetlh choHwI'Daq lu'anglu'. Dochmey tu'lu'pu'bogh permey lupollu', 'ej Dochmey lugh Dachelpu'bogh lupollu' je; Dalo'pa' pagh ghItlhlu'.
@@ -151,14 +151,14 @@
 1051	'ay' tetlh choHbe'lu'pu'.
 1052	{0} 'ay' pongmey lubuSbe'lu'pu'bogh, ID Hutlhmo': {1}
 1053	{0} · {1}\n\n{2}\n\n{3}\n{4}\n{5:N0} byte lo'lu'pu'bogh\n\n{6}
-1054	PNG, JPEG, GIF, WebP mIllogh, TrueType, OpenType, WOFF, WOFF2 ngutlh Segh ghap neH tamlaH vay'.
+1054	PNG, JPEG, GIF, WebP mIllogh, TrueType, OpenType, WOFF, WOFF2 ngutlh tu'qom ghap neH tamlaH vay'.
 1055	mung paq jo laDlu' neH.
 1056	{0} yItam
 1057	Hevam, rarwI'meyDaj, jo tetlh DochDaj je pol tammeH mIw; De' vorgh DacheghmoHmeH, Data'Ha'laH.
 1058	jo tamlaHbe'pu' BookProof: {0}
 1059	{0} · {1} · nuDwI'Daq jo De'
 1060	{0} tamlu'pu': {1:N0} byte; HeDaj, rarwI'meyDaj, jo tetlh DochDaj je luchoHbe'lu'pu'. De' vorgh DacheghmoHmeH, Data'Ha'laH.
-1061	DatammeH, paqDaq paq chu' mIllogh ngutlh Segh ghap yIwIv.
+1061	DatammeH, paqDaq paq chu' mIllogh ngutlh tu'qom ghap yIwIv.
 1062	ghItlh yIchel
 1063	rarwI'mey tInej
 1064	laDmeH mIrDaq tlhopDaq yIvIHmoH
@@ -174,7 +174,7 @@
 1074	ghItlh chu' DachenmoHmeH, ghItlhmeH DeghDaq {0} yIwav
 1075	{0} wavlu'pu'; {1} ghItlhDaq taH chuv, laDmeH mIrDaq 'oH tlha' ghItlhvam, 'ej vIHpu'bogh ID tlha' rarwI'mey.
 1076	ghItlh chu' ponglu'taHvIS, Hal ghItlhmeH Degh ghap choHlu'pu'; pagh wavlu'pu'.
-1077	mIllogh ngutlh Segh ghap wIvlu'pu'bogh yItam
+1077	mIllogh ngutlh tu'qom ghap wIvlu'pu'bogh yItam
 1078	EPUB ngaSwI' paq De' DachoHmeH, EPUB paq chu' yIpoSmoH.
 1079	paq De' DachoHpa', EPUB ngaSwI' ghItlhHom yIlo' pagh yIwoD.
 1080	paq De' yIchoH
@@ -187,7 +187,7 @@
 1087	wa'DIch paqDaq paq chu' ta yIwIv.
 1088	'ay' wavwI'
 1089	ta wIvlu'pu'bogh DoS ghajbogh rarwI'mey tInej
-1090	Dachbogh Doch, DaqDaj je pong 'olwI' QInmey; not Delbogh mu'mey 'ogh. rItlhmey maqbogh paq neH lunuDlu'; rItlh maqbe'chugh, qIj mu'mey 'ej chIS tenwal 'e' Harlu'. mIlloghDaq mu'mey tu'lu'chugh pagh rItlh 'emDaq Doch leghlu'chugh, DanuDnIS SoH.
+1090	Dachbogh Doch, DaqDaj je pong 'olwI' QInmey; not luDelbogh mu'mey 'ogh. rItlhmey maqbogh paq neH lunuDlu'; rItlh maqbe'chugh, qIj mu'mey 'ej chIS tenwal 'e' Harlu'. mIlloghDaq mu'mey tu'lu'chugh pagh rItlh 'emDaq Doch leghlu'chugh, DanuDnIS SoH.
 1091	laDlaHghach nuDmeH mIw: {0} Qagh, {1} ghuH.
 1092	patlh rapDaq cha'logh 'ay' pong
 1093	'ay' pong chIm
@@ -199,7 +199,7 @@
 1099	Hol maqbe' ghItlh
 1100	patlh juSbogh 'ay' pong
 1101	pong per ghap Hutlhbogh SVG
-1102	nach pa'Hom Hutlhbogh De' 'echlet
+1102	nach pa'Hom Hutlhbogh wa'chaw
 1103	Hoch Segh
 1104	Hoch Seng patlh
 1105	style Doch De' yIchaw'
@@ -220,8 +220,8 @@
 1120	ghItlhHom nungbogh jIH · {0} Qagh · {1} ghuH
 1121	Qagh
 1122	Qaghmey
-1123	Segh yIwIv; 'olmeH mIw Sengmey tetlh yInupmoH
-1124	Seng patlh yIwIv; 'olmeH mIw Sengmey tetlh yInupmoH
+1123	Segh yIwIv; 'olmeH mIw Sengmey tetlh yIQIb
+1124	Seng patlh yIwIv; 'olmeH mIw Sengmey tetlh yIQIb
 1125	chu'
 1126	ngo'
 1127	Segh
@@ -238,7 +238,7 @@
 1138	paq chu''e' wej 'ollu'.
 1139	laDlaHghach yInuD
 1140	Sengmey tInej
-1141	tetlh DanupmoHmeH, 'olwI' QIn mu'mey, chut, Seng patlh, Segh, Dotlh, Hal Daq ghap yIghItlh.
+1141	tetlh DaQIbmeH, 'olwI' QIn mu'mey, chut, Seng patlh, Segh, Dotlh, Hal Daq ghap yIghItlh.
 1142	qeS
 1143	qeSmey
 1144	{0}. mu'mey lulo'lu'pu'bogh Da'olmeH, 'ej 'olmeH mIw DapoSmoHmeH, yI'uy. loSbogh ghItlhHommey lupollu', 'ach lu'olbe'lu'.

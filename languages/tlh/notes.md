@@ -60,7 +60,7 @@ the books at hand. Words marked (?) should be looked up first by a reviewer.
 | Synchronization | tay'taHghach | staying together |
 | Page | tenwal | page of a book (?) |
 | Character, letter | ngutlh | written character |
-| Paragraph | mu'tlhegh ghom | group of sentences, like *mu'ghom* |
+| Paragraph | mu'tlhegh meS | published word: knot of sentences |
 | Block | ngogh | block, lump |
 | Element, item | Doch | thing |
 | Tag | Doch per | label of a thing |
@@ -75,16 +75,19 @@ the books at hand. Words marked (?) should be looked up first by a reviewer.
 | Style sheet | tIgh tetlh | list of styles |
 | Colour / palette / theme | rItlh / rItlh tetlh / rItlh ghom | pigment / list / group of pigments |
 | Contrast | rItlh chuq | distance between colours |
-| Font | ngutlh Segh | kind of letter |
+| Font | ngutlh tu'qom | published word: form of the letters |
 | Size / zoom | juvmeH mI' / tInmoHmeH mI' | number for measuring / for enlarging |
 | Width / height | chuq SaS / chuq chong | horizontal / vertical distance |
 | Space, spacing | Daq chIm; ngutlh chIm | empty place; empty character |
 | Margin / border | HeH / veH | edge / boundary |
 | Layout | nab | plan |
 | Alignment | mu'mey lurgh | direction of the words |
-| Pixel | meyrI'Hom | small square |
-| Table / row / column / cell | De' 'echlet / mIr / tut / pa'Hom | data board / chain / column / little room |
-| Contents | 'ay' tetlh | list of sections |
+| Pixel | HaStay' | published word |
+| Table / row / column / cell | wa'chaw / wev / war / pa'Hom | published words for table, row and column; little room |
+| Column of text, column position in source code | tut | column, pillar |
+| Software, script | nIqHom | published word: software |
+| Contents (name, heading) | paq 'ay'mey | published term: parts of the book |
+| Contents (in a sentence or compound), outline | 'ay' tetlh | list of sections; *paq 'ay'mey* would read as chapters there |
 | Chapter / section | paq 'ay' / 'ay' | part of the book / part |
 | Heading | 'ay' pong | name of a section |
 | Reading order (spine) | laDmeH mIr | chain for reading |
@@ -117,7 +120,7 @@ the books at hand. Words marked (?) should be looked up first by a reviewer.
 | Current / stale (result) | chu' / ngo' | new / old |
 | Proofing | Hol nuDmeH mIw | procedure for examining the language |
 | Accessibility | laDlaHghach | ability to read |
-| Alternative text | mIllogh Delbogh mu'mey | words that describe the picture |
+| Alternative text | mIllogh luDelbogh mu'mey | words that describe the picture |
 | Normalization | motlhmoHghach | making usual |
 | Optimization / cleanup | nIvmoHghach / Say'moHghach | making superior / clean |
 | Print | navDaq ghItlh | write on paper |
@@ -161,7 +164,7 @@ Names of languages without a canon word stay in their own form: *srpski Hol*; it
 | Book design | paq HaSta | appearance of the book |
 | Style library | tIgh tetlh | list of styles, the same word as style sheet and gallery |
 | Em dash / en dash | tlheghHom tIq / tlheghHom ngaj | long / short small line |
-| Nonbreaking space | ngutlh chIm rarbogh | empty character that connects |
+| Nonbreaking space | rarbogh ngutlh chIm | empty character that connects |
 | Unused / selected | lo'be'lu'bogh / wIvlu'pu'bogh | |
 
 ## More words, from blocks 07 to 12

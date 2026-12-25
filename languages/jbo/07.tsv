@@ -13,8 +13,8 @@
 1813	sitna {0}
 1814	lo catni sitna poi zvati ti gi'e na se jicmu lo krasi papri .a lo prina papri .i {0}
 1815	{0} · ca'o sisku lo EPUB papri
-1816	na djuno lo EPUB stuzi · na'e drani mifra
-1817	na djuno lo EPUB stuzi
+1816	na djuno fi lo EPUB stuzi · na'e drani mifra
+1817	na djuno fi lo EPUB stuzi
 1818	lo stuzi cu srana lo romoi drani se platu .i lo mifra zaslerpoi na drani
 1819	lo se cuxna dacti papri pe la'o gy. PDF .gy. cu {0} moi lo {1} papri .i ka'e sepli ca lo nu xance muvgau
 1820	no papri sinxa pe lo kracku cu mapti lo vi dacti papri
@@ -24,14 +24,14 @@
 1824	lo prina tcita pe lo kracku cu du zoi gy. {0} .gy. .i krasi la'o gy. {1} .gy. .i sinxa la'o gy. {2} .gy.
 1825	lo krasi pe lo kracku cu du la'o gy. {0} .gy. .i lo se kakne jufpoi ja bliku cu du la'o gy. {1} .gy.
 1826	¶{0}
-1827	na djuno lo jufpoi
+1827	na djuno fi lo jufpoi
 1828	EPUB papri na'e pamei
 1829	no PDF cu se kargau
 1830	EPUB papri secau lo PDF papri
 1831	PDF papri {0}/{1}
 1832	lo dacti papri pe la'o gy. PDF .gy. cu {0} moi lo {1} papri .i {2}
 1833	pu fliba lo nu facki fi lo stuzi .i {0}
-1834	na ka'e djuno lo stuzi
+1834	na ka'e djuno fi lo stuzi
 1835	na'e se djuno
 1836	lo prina papri tcita cu du zoi gy. {0} .gy. .i sinxa la'o gy. {1} .gy.
 1837	tcidu {0}
@@ -128,7 +128,7 @@
 1928	lo jetycipra pe la'o gy. PDF .gy. pu se vimcu
 1929	 .i {0}
 1930	no me la'o gy. PDF .gy. cu se kargau .i ko kargau lo krasi papri pixra tezu'e lo nu sitna
-1931	lo se purja'o papri pe la'o gy. PDF .gy. cu se tcidu po'o · lo {0} moi be lo {1} dacti papri .i {2}
+1931	lo se purja'o papri pe la'o gy. PDF .gy. cu se tcidu po'o · lo {0} moi be lo {1} dacti papri .i {2} 
 1932	no sitna kurfa
 1933	lo xance sitna kurfa .i no pajni jetycipra cu se rejgau
 1934	{0} · PDF papri {1}/{2} · {3}
@@ -138,7 +138,7 @@
 1938	 .i lo linji porpi kurfa cu sinxa lo stuzi poi lo se jarco sitna tcita pu se tcidu ke'a
 1939	xance sitna kurfa .i ti na sinxa lo nu lo nuncne cu se jetycipra
 1940	na ka'e tcidu lo lerpoi senta be la'o gy. PDF .gy. .i lo papri pixra cu kansa muvdu sepi'o lo se matygau papri sinxa po'o
-1941	lo {0} moi papri be la'o gy. PDF .gy. cu se tcidu po'o
+1941	lo {0} moi papri be la'o gy. PDF .gy. cu se tcidu po'o 
 1942	la'o gy. PDF .gy. pu cenba .i ja lo kurfa na drani .i ko krefu cuxna lo sitna stuzi
 1943	jetycipra lo se cuxna nuncne lo PDF
 1944	{0} steci matygau stuzi .i ko cuxna lo pinta linji tezu'e lo nu galfi ja vimcu ri
@@ -150,7 +150,7 @@
 1950	se krasi lo cabna stuzi be lo kracku .a lo se cuxna nuncne
 1951	EPUB papri {0} → PDF {1} · {2}{3}
 1952	 · na'e pamei sinxa
-1953	lo sinxa na zvati
+1953	 lo sinxa na zvati
 1954	 · bartu PDF
 1955	vimcu lo vi steci matygau stuzi .i lo basti frica ka'e ba se pilno
 1956	vimcu ro steci matygau stuzi .i lo namcu basti frica na se vimcu
@@ -199,7 +199,7 @@
 1999	curmi ja tolcurmi lo nicte skari be lo PDF to jarco po'o toi
 2000	ko denpa lo nu snada jarco lo se cuxna papri be la'o gy. PDF .gy.
 2001	vimcu lo pixra PDF
-2002	lo nu muvgau lo ve pruce po'u la'o gy. {0} .gy. cu se tolzanru ne'i la'o gy. {1} .gy. .i ko cipra lo cu'avla .e lo stuzi pe lo ve pruce
+2002	lo nu muvgau lo ve pruce po'u la'o gy. {0} .gy. cu se tolzanru ne'i la'o gy. {1} .gy. .i ko cipra fi lo cu'avla .e lo stuzi pe lo ve pruce
 2003	lo pruce liste ka'e vasru su'e {0} ve pruce
 2004	lo ve pruce po'u la'o gy. {0} .gy. cu kuspe la'o gy. {1} .gy. po'o .i ri na selci'a ne'i lo cukta
 2005	ko cuxna lo datnyvei pe la'o gy. .bpautomation .gy. tezu'e lo nu rejgau lo pruce liste
@@ -273,10 +273,10 @@
 2073	lo tcitypau javni na ka'e galfi lo pluta selci'a po'u la'o gy. {0} .gy.
 2074	pu fliba lo nu bregau la'o gy. {0} .gy. .i {1}
 2075	na ka'e tcidu lo datnyvei be lo pruce liste
-2076	.ei lo pruce liste cu se rejgau fo lo datnyvei poi drata ro se kargau cukta .e ro krasi
+2076	.ei lo pruce liste cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 2077	lo datnyvei na vasru lo galfi javni pe la'o gy. BookProof .gy.
 2078	lo datnyvei be lo galfi javni cu vasru za'u {0} lerfu
-2079	.ei lo javni cu se rejgau fo lo datnyvei poi drata ro se kargau cukta .e ro krasi
+2079	.ei lo javni cu se rejgau vi lo datnyvei poi drata ro se kargau cukta .e ro krasi
 2080	lo {0} moi nuncne cu tcidu lo lerpoi poi lo {1} moi nuncne cu ciska .i ko ji'a zanru lo {1} moi nuncne .i ja ko tolzanru lo {0} moi nuncne
 2081	.ei ro selci'a cu se pluta lo steci
 2082	.ei ro galfi javni cu se cmene lo steci cmene poi vasru su'e {0} lerfu .i lo curmi lerfu cu lerfu ja namcu ja vlajo'e ja cnita linji

@@ -22,9 +22,9 @@
 1822	paq Daq tu'be'lu'.
 1823	PDF Hal yIpoSmoH.
 1824	mung EPUB tenwal per: {0}; Hal: {1}; Degh: {2}
-1825	mung Hal: {0}; mu'tlhegh ghom ngogh ghap lo'laHbogh BookProof: {1}.
+1825	mung Hal: {0}; mu'tlhegh meS ngogh ghap lo'laHbogh BookProof: {1}.
 1826	¶{0}
-1827	mu'tlhegh ghom Sovbe'lu'
+1827	mu'tlhegh meS Sovbe'lu'
 1828	EPUB tenwal DuH law'
 1829	PDF poSbe'
 1830	EPUB tenwal rarbe'lu'
@@ -35,7 +35,7 @@
 1835	Sovbe'lu'
 1836	EPUB tenwal per: {0}; Degh: {1}.
 1837	laDmeH Daq {0}
-1838	mu'mey tIwIv, pagh mu'tlhegh ghom lo'laHbogh BookProof yIghoS.
+1838	mu'mey tIwIv, pagh mu'tlhegh meS lo'laHbogh BookProof yIghoS.
 1839	muj Hal ghItlhHom. tenwal Daqmey loybe' BookProof Qavbogh HaSta lugh lo'taHvIS.
 1840	paqvamDaq QInHom rarwI' veb tu'be'lu'.
 1841	paqvamDaq QInHom rarwI' vorgh tu'be'lu'.
@@ -44,7 +44,7 @@
 1844	QInHom veb
 1845	QInHom vorgh
 1846	QInHommey tI'ang
-1847	paq 'ay' tetlh
+1847	paq 'ay'mey
 1848	'ay' pong DaghoSpa' Hal ghItlhHom muj yIlughmoH pagh yIwoD. Qavbogh HaSta lugh Del 'ay' tetlh.
 1849	ghItlhHomvamDaq 'ay' pongvam choHlu'pu', pagh DuH law' ghaj. paq 'ay' tetlh leghqa'lu'pu'; DaH 'ay' pong tu'lu'bogh yIwIvqa'.
 1850	DaH choH tetlhDaq choHvam tu'be'lu'; yInejqa'.
@@ -62,7 +62,7 @@
 1862	paqmey poS
 1863	bIng QInHom nabvam chaw'be' 'olmeH DuH ghom lo'lu'bogh.
 1864	mu' tetlh Doch poQbogh mu' chaw'be' 'olmeH DuH ghom lo'lu'bogh.
-1865	bIng QInHom DalanmeH mu'tlhegh ghom mu'meyDaq wa' ghItlhmeH Degh yIlan; rarwI' qoDDaq yIlanQo'.
+1865	bIng QInHom DalanmeH mu'tlhegh meS mu'meyDaq wa' ghItlhmeH Degh yIlan; rarwI' qoDDaq yIlanQo'.
 1866	bIng QInHom chenmoHlu'taHvIS, paq chu' ghItlhHommeyDaj ghap choHlu'pu'. Halvam Dalo'taHvIS yInIDqa'.
 1867	QInHomvam 'angbogh rarwI' tu'be'lu'. wa'DIch ngoqDaq QInHom rarwI' lugh yIchel.
 1868	QInHom rarwI' lugh, bIng QInHom, cheghmeH rarwI' ghap yIwIv.
@@ -141,7 +141,7 @@
 1941	PDF tenwal {0}; laDlu' neH. 
 1942	PDF choHlu'pu' pagh muj meyrI'. chovmeH Daq yIwIvqa'.
 1943	PDF lo'taHvIS choHvam yI'ol
-1944	tenwal rarwI'mey: {0}. DachoHmeH pagh DateqmeH mIr yIwIv.
+1944	tenwal rarwI'mey: {0}. DachoHmeH pagh DateqmeH wev yIwIv.
 1945	EPUB per mI'meyvaD chuq motlh
 1946	Dach mung Degh pagh DuH law' ghaj · {0}
 1947	tenwal rarwI' tu'be'lu'. chuq motlh lo' per mI'mey.
@@ -213,21 +213,21 @@
 2013	XHTML lugh 'oHbe' ghItlh'e', vaj laDpu'be' loymeH chutmey 'ej choHbe'lu'.
 2014	ngaj Degh {0}; chaq mu'mey motlh 'oH.
 2015	QInHommey 'IHmoHwI'mey je 'ang je Hov Deghmey.
-2016	cha' mu'tlhegh ghom joj 'oH Degh Daq'e'.
-2017	ghItlhvamDaq mu'tlhegh ghommey wav mu'tlhegh ghommey chIm: {0:P0}.
+2016	cha' mu'tlhegh meS joj 'oH Degh Daq'e'.
+2017	ghItlhvamDaq mu'tlhegh meSmey wav mu'tlhegh meSmey chIm: {0:P0}.
 2018	ngogh tlha' mu'mey motlh.
 2019	ngutlhmey tIn neH ghaj ngogh.
 2020	moHaq 'oH {0}'e'; motlh rarbogh tlheghHom pol.
-2021	'ay' tagh pagh 'ay' bertlham 'oH mu'tlhegh ghom chIm'e'.
-2022	wej 'ay' pong Seghvam perlu', vaj patlh {0} lo'lu'.
+2021	'ay' tagh pagh 'ay' bertlham 'oH mu'tlhegh meS chIm'e'.
+2022	DaH 'ay' pong Seghvam perlu'be', vaj patlh {0} lo'lu'.
 2023	ngogh veb tagh mI' ({0}); chaq tetlh mu'tlhegh chu' ghap tagh je.
-2024	mu'mey latlh Dochmey je Hutlh mu'tlhegh ghom.
+2024	mu'mey latlh Dochmey je Hutlh mu'tlhegh meS.
 2025	'ay' pong ngaS ngogh: {0}.
 2026	paqDaq patlh {0} lo'taH 'ay' pong Seghvam.
 2027	paq 'ay' mI' neH ngaS ngogh ({0}).
 2028	paq latlh DaqmeyDaq tlheghHom ghajbogh {0} tu'lu' (tu'lu'pu': {1}).
 2029	paq latlh DaqmeyDaq tlheghHom ghajbogh {0} tu'be'lu'.
-2030	tlhegh wavwI'mey ngaS mu'tlhegh ghom; chaq bom mu'mey 'oH 'ej ngutlhmey chIm lo'.
+2030	tlhegh wavwI'mey ngaS mu'tlhegh meS; chaq bom mu'mey 'oH 'ej ngutlhmey chIm lo'.
 2031	mu'mey vorghvo' chev ngogh.
 2032	cha' tlhe'bogh ngutlh Deghmey joj bIH mu'mey'e': {0}.
 2033	paq latlh DaqmeyDaq mu' rarlu'pu'bogh {0} tu'lu' (tu'lu'pu': {1}).
@@ -236,30 +236,30 @@
 2036	ngogh chuq motlh {0:P0} 'oH ngogh wa'DIch chuq'e'; tlhegh rarmeH mI': {1:P0}.
 2037	mu'tlhegh taHmoH ngogh veb ({0}).
 2038	chaq tenwal mI' 'oH mI' mob'e'; mu'meyDaq pollaw'pu' OCR.
-2039	cha' mu'tlhegh ghom joj 'oHbe' Degh Daq'e'.
+2039	cha' mu'tlhegh meS joj 'oHbe' Degh Daq'e'.
 2040	rInbe'taH mu'tlhegh vorgh; tlha' ngogh.
 2041	rInbe' ngogh wa'DIch mu'tlhegh ({0}).
-2042	mu'tlhegh ghomvam chIm retlhDaq latlh mu'tlhegh ghom chIm tu'lu'.
-2043	mIwvam lo'taHvIS {1} mu'tlhegh ghom 'elmoH ghItlh; chuq: {0}.
+2042	mu'tlhegh meSvam chIm retlhDaq latlh mu'tlhegh meS chIm tu'lu'.
+2043	mIwvam lo'taHvIS {1} mu'tlhegh meS 'elmoH ghItlh; chuq: {0}.
 2044	mIwvam lo'taHvIS {1} mu'tlheghHom per paq; Degh: {0}.
-2045	lut 'ay' wavwI' Degh {0} neH ngaS mu'tlhegh ghom.
+2045	lut 'ay' wavwI' Degh {0} neH ngaS mu'tlhegh meS.
 2046	ngogh chuq motlh {0:P0} neH 'oH ngogh wa'DIch chuq'e'; tlhegh rarmeH mI' {1:P0} SIchbe'.
-2047	mu'tlhegh ghomvam neH 'elmoHlu' (chuq: {0}); chaq qonwI' wIv 'oH.
+2047	mu'tlhegh meSvam neH 'elmoHlu' (chuq: {0}); chaq qonwI' wIv 'oH.
 2048	mu'tlheghHomvam neH per {0}; chaq ngutlh motlh 'oH.
 2049	latlh ghItlhDaq 'oHtaH nIvbogh 'ay' pong'e'; chaq nIteb mI'mey lo' ghItlhvetlh.
 2050	patlh {1} 'ay' pong tlha' patlh {0} 'ay' pong; vaj patlh juSlu'.
-2051	mu'mey jojDaq wa' mu'tlhegh ghom chIm tu'lu'; chaq lut 'ay' wavwI' 'oH.
-2052	ngutlh tIgh ghaj mu'tlhegh ghom chIm ({0}); chaq Daq chIm chenmoH qonwI' 'e' wIvpu'.
-2053	mu'tlhegh ghom tagh {0} ngutlh chIm; chuq: {1}.
+2051	mu'mey jojDaq wa' mu'tlhegh meS chIm tu'lu'; chaq lut 'ay' wavwI' 'oH.
+2052	ngutlh tIgh ghaj mu'tlhegh meS chIm ({0}); chaq Daq chIm chenmoH qonwI' 'e' wIvpu'.
+2053	mu'tlhegh meS tagh {0} ngutlh chIm; chuq: {1}.
 2054	tlhegh chuqmey DanuDmeH yapbe' ngoghmey.
 2055	ngogh wa'DIch bertlham 'oH “:”'e'; chaq ngogh chu' tagh je.
 2056	{0} yItlhe'moH; DeghmeyDaj tIteq
-2057	mu'tlhegh ghommey wavpu'bogh OCR tIrar: {0}
+2057	mu'tlhegh meSmey wavpu'bogh OCR tIrar: {0}
 2058	mu' wavlu'pu'bogh {0} yIrar
 2059	{0} tlheghHom yIpol 'ej 'ay'meyDaj tIrar
 2060	{0} yIper: 'ay' pong patlh {1}
 2061	ghoH loymeH qeSmey lulajlu'pu'bogh. loymeH chutmey tIchu'qa'.
-2062	mu'tlhegh ghom chIm yIteq
+2062	mu'tlhegh meS chIm yIteq
 2063	{0} patlh yIchoH: 'ay' pong patlh {1}
 2064	ngutlhmey chIm lo'bogh 'elmoHghach yItam: CSS {0}
 2065	lut 'ay' wavwI' {0} yItam

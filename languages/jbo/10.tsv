@@ -1,16 +1,16 @@
-2701	va'o lo nu kunti kei pilno lo cukta datni
+2701	va'o lo nu kunti kei ku pilno lo cukta datni
 2702	basti tarci namcu
-2703	va'o lo nu kunti kei pilno lo tarci namcu pe la'o gy. Calibre .gy. .i lo namcu cu nenri li no bi'o li mu .i mu'a li vo pi mu
+2703	va'o lo nu kunti kei ku pilno lo tarci namcu pe la'o gy. Calibre .gy. .i lo namcu cu nenri li no bi'o li mu .i mu'a li vo pi mu
 2704	basti cukta porsi
-2705	va'o lo nu kunti kei pilno lo cukta datni
+2705	va'o lo nu kunti kei ku pilno lo cukta datni
 2706	basti cukta porsi namcu
-2707	va'o lo nu kunti kei pilno lo cukta datni
+2707	va'o lo nu kunti kei ku pilno lo cukta datni
 2708	basti tcita
-2709	va'o lo nu kunti kei pilno lo cukta datni
+2709	va'o lo nu kunti kei ku pilno lo cukta datni
 2710	basti cmene
-2711	va'o lo nu kunti kei pilno lo cukta datni
+2711	va'o lo nu kunti kei ku pilno lo cukta datni
 2712	basti porsi cmene
-2713	va'o lo nu kunti kei pilno lo cukta datni
+2713	va'o lo nu kunti kei ku pilno lo cukta datni
 2714	traji cmalu ni linji sraji
 2715	dunli ganra lertai lanzu
 2716	dunli ganra lertai nilbra
@@ -36,7 +36,7 @@
 2736	frili tcidu jbini mifra
 2737	se tcita PDF
 2738	zmanei lo gacri pixra pe lo krasi
-2739	va'o lo nu se curmi kei lo basti pixra cu se prigau tu'a lo cukta poi claxu lo gacri papri ku'o po'o .i va'o lo nu na se curmi kei lo basti pixra cu basti lo gacri papri pe lo cukta
+2739	va'o lo nu se curmi kei lo basti pixra cu se prigau fi lo cukta poi claxu lo gacri papri ku'o po'o .i va'o lo nu na se curmi kei lo basti pixra cu basti lo gacri papri pe lo cukta
 2740	ralte lo krasi lertai nilbra
 2741	zbasu lo prina ckuvlaste
 2742	pilno lo nilbra be lo jalge cabra
@@ -167,7 +167,7 @@
 2867	pu fliba lo nu zbasu lo prina poi ba se karbi .i {0}
 2868	la'o gy. {0} .gy. cu nitcu lo kracku .a lo prina se stika poi pu se galfi ne'i lo vi selgu'a ku'o lo nu karbi lo prina
 2869	no da ka'e se karbi fi lo prina .i lo selgu'a cu claxu lo kracku .e lo lidne javni selcmi
-2870	pu rejgau lo prina cipra datni fo la'o gy. {0} .gy.
+2870	pu rejgau lo prina cipra datni vi la'o gy. {0} .gy.
 2871	lo prina cipra datni na pu se rejgau .i {0}
 2872	ca'o zbasu lo prina morna…
 2873	lo cukta .a lo zaslerpoi .a lo prina javni selcmi .a lo prina jvinu pu cenba .i ko krefu troci
@@ -176,7 +176,7 @@
 2876	pu barbei la'o gy. PDF .gy. noi vasru {0} pelji sefta ku'o la'o gy. {1} .gy.
 2877	pu fliba lo nu purja'o lo prina .i {0}
 2878	lo nu prigau cu nitcu lo samselpla pe lo jubme skami .i lo vi farvi cu claxu lo prina samselpla
-2879	pu rejgau lo prina ve skicu fo la'o gy. {0} .gy.
+2879	pu rejgau lo prina ve skicu vi la'o gy. {0} .gy.
 2880	lo prina ve skicu na pu se rejgau .i {0}
 2881	pu setca la'o gy. {0} .gy. lo prina javni selcmi
 2882	na ka'e setca lo gacri .i {0}
@@ -192,7 +192,7 @@
 2892	nu nilbra galfi
 2893	mapti lo pelji
 2894	prigau
-2895	no prina minji cu bredi bu'u ti .i la'o gy. barbei PDF .gy. cu rejgau lo mintu prina fo lo datnyvei .i ro samselpla ka'e prigau ri
+2895	no prina minji cu bredi bu'u ti .i la'o gy. barbei PDF .gy. cu rejgau lo mintu prina vi lo datnyvei .i ro samselpla ka'e prigau ri
 2896	ca'o retsku fi lo prina minji fe lo se kakne be ri…
 2897	pa sefta
 2898	re sefta · carna lo clani korbi
@@ -282,7 +282,7 @@
 2982	ko pilno ja renro lo zaslerpoi .i ba bo ko basygau fi lo cukta
 2983	ko pilno ja renro lo zaslerpoi be la'o gy. {0} .gy. .i ba bo ko tolgau ja refygau lo se pilno nuncne
 2984	lo lerpoi vasru cu srana lo drata gunka temci
-2985	ko rejgau lo mapti fukpi fo lo drata datnyvei cmene .i lo krasi selgu'a cu snura lo nu se basygau
+2985	ko rejgau lo mapti fukpi vi lo datnyvei poi lo cmene be ke'a cu drata .i lo krasi selgu'a cu snura lo nu se basygau
 2986	ko pamoi cikre lo na'e drani krasi zaslerpoi .i ba bo ko gafygau lo vi se vasru
 2987	lo zaslerpoi cu fapro ne'i la'o gy. {0} .gy. .i ko krefu kargau ja renro lo zaslerpoi
 2988	lo citri be lo zaslerpoi na mapti lo krasi

@@ -15,10 +15,10 @@
 1515	pagbu sinxa
 1516	canja cmene sinxa
 1517	{0} ({1})
-1518	no selci'a pe la'o gy. XHTML .gy. ku .e no nenri pixra pe la'o gy. SVG .gy. ku .e no nenri tarmi liste be lo cukta cu sitna lo vi tarmi poi lo pilno cu zbasu ke'a .i lo se barna tarmi po'o ba se vimcu ca pa nu gasnu .i ka'e tolgau ri
+1518	no lo selci'a pe la'o gy. XHTML .gy. ku .e no lo nenri pixra pe la'o gy. SVG .gy. ku .e no lo nenri tarmi liste be lo cukta cu sitna lo vi tarmi poi lo pilno cu zbasu ke'a .i lo se barna tarmi po'o ba se vimcu ca pa nu gasnu .i ka'e tolgau ri
 1519	pu vimcu {0} na'e se pilno tarmi .i lo nu tolgau cu xruti ri
 1520	lo sitna pe la'o gy. {0} .gy. na ka'e se tcidu gi'e cumki pilno lo vi tarmi .i lo tarmi cu se ralte pu lo nu do snigau ri
-1521	ningau ro jufpoi poi pilno lo vi tarmi .i lo nu barbei cu pilno lo klesi pe la'o gy. CSS .gy. poi ka'e krefu se pilno
+1521	ningau ro jufpoi poi pilno lo vi tarmi .i lo nu barbei cu pilno lo klesi pe la'o gy. CSS .gy. zi'e poi ka'e krefu se pilno
 1522	ningau lo se cmene tarmi
 1523	ningau la'o gy. {0} .gy. lo ka mapti lo se cuxna
 1524	pilno fi lo cukta
@@ -39,7 +39,7 @@
 1539	lo se platu ca se cmene la'o gy. {0} .gy.
 1540	cmene be lo skari selcmi
 1541	purja'o lo cukta skari
-1542	pu pilno lo cukta skari morna lo se cmene tarmi pe la'o gy. EPUB .gy. .i lo jibni se tamgau .e la'o gy. CSS .gy. pe lo finti poi se nerbei cu se ralte .i ka'e tolgau ri
+1542	pu pilno lo cukta skari morna lo se cmene tarmi pe la'o gy. EPUB .gy. .i lo jibni se tamgau .e la'o gy. CSS .gy. pe lo finti zi'e poi se nerbei cu se ralte .i ka'e tolgau ri
 1543	pu vimcu lo se rejgau cukta skari morna .i lo cabna se tamgau be lo lerpoi na cenba .i ka'e tolgau ri
 1544	cmene be lo se rejgau tarmi selcmi
 1545	{0} tarmi ve skicu cu nenri lo vi selcmi .i lo nu pilno cu ningau lo vi kampu ve skicu lo mulno cukta .i lo jibni nuncne .e lo se nerbei pe la'o gy. CSS .gy. cu stali
@@ -271,7 +271,7 @@
 1771	drata
 1772	bakfu je pluta selci'a
 1773	lo papri tcita poi se prigau pe la'o gy. EPUB .gy. · {0} .i ri na papri namcu lo gafygau .a la'o gy. PDF .gy.\n{1} · {2} moi krasi linji
-1774	 · se tcidu po'o
+1774	· se tcidu po'o
 1775	 · se tcidu po'o
 1776	{0} ({1})
 1777	fanmo notci

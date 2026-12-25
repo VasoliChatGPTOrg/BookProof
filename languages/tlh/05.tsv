@@ -10,7 +10,7 @@
 1210	tetlhDaq 'olmeH mIw Seng vorgh yIpoSmoH
 1211	tetlhDaq 'olmeH mIw Seng veb yIpoSmoH
 1212	tetlhDaq Seng tu'be'lu'. yI'olqa', pagh latlh Seng patlh latlh Segh ghap yIwIv.
-1213	tetlhDaq laDlaHghach Seng tu'be'lu'. laDlaHghach yInuD, pagh nupmoHwI'mey tIchoH.
+1213	tetlhDaq laDlaHghach Seng tu'be'lu'. laDlaHghach yInuD, pagh QIbwI'mey tIchoH.
 1214	'olmeH mIw Sengmey tI'ang: Hoch Seng patlh
 1215	'olmeH mIw Qaghmey neH tI'ang
 1216	'olmeH mIw ghuHmey neH tI'ang
@@ -43,7 +43,7 @@
 1243	bIng ngutlh
 1244	Dung ngutlh
 1245	ngutlh tIn
-1246	wa'DIch paq chu' mu'tlhegh ghom DachoHlaHbogh yIwIv.
+1246	wa'DIch paq chu' mu'tlhegh meS DachoHlaHbogh yIwIv.
 1247	wa'DIch mu'mey tIwIv.
 1248	ghItlhHomDaq tlheghHom So'lu'bogh lanlu'pu'.
 1249	botlh tlhegh
@@ -53,7 +53,7 @@
 1253	tIgh yIlo': {0}
 1254	nIvmoHghach yIlo'
 1255	Dotlh yIlo': {0}
-1256	mu'tlhegh ghom wIvDaq yIlo'
+1256	mu'tlhegh meS wIvDaq yIlo'
 1257	lughmoHghachmey lunuDlu'pu'bogh tIlo'
 1258	mu'mey luwIvlu'pu'bogh mu' veb je tIrar; rarbogh ngutlh chIm yIlo'
 1259	paqvo' lo'laHghach Suq De' Daq chIm. pong ghajbogh tIgh jeylaH Doch tIgh, !important chutmey je.
@@ -70,12 +70,12 @@
 1270	rItlh ghommey tInej…
 1271	yIchoH…
 1272	{0}   {1} ({2})
-1273	paq chu' mu'mey wIvvaD ngutlh Segh lo'lu'pu'.
-1274	ngutlh Segh lo'laHbe'pu' BookProof: {0}
+1273	paq chu' mu'mey wIvvaD ngutlh tu'qom lo'lu'pu'.
+1274	ngutlh tu'qom lo'laHbe'pu' BookProof: {0}
 1275	ngutlh lanlu'pu'
 1276	ngutlh tIghmey
 1277	rItlh yIwIv: {0}
-1278	ngutlh Segh yIwIv
+1278	ngutlh tu'qom yIwIv
 1279	tetlh yImachmoH
 1280	qIj
 1281	SuD 'ej Hurgh; bIQ'a' rur
@@ -98,15 +98,15 @@
 1298	mu' tlhegh
 1299	{0} yInupmoH
 1300	{0} yIQaw'
-1301	mu'tlhegh ghom wIvDaq ngutlh tIgh mob lo'lu'pu'.
-1302	mu'tlhegh ghommey luwIvlu'pu'bogh: {0}. Dotlhmey luwIvlu'pu'bogh neH luchoHlu'. latlh Dotlhmey, pong ghajbogh tIghmey je luchoHbe'lu'. poQlu'chugh, CSS juvmeH Segh yIghItlh.
-1303	Qorwagh poStaHvIS, mu'tlhegh ghom wIv Hal ghap choHlu'pu'. DaH wIvvaD mu'tlhegh ghom ngutlh tIgh yIpoSmoHqa'.
+1301	mu'tlhegh meS wIvDaq ngutlh tIgh mob lo'lu'pu'.
+1302	mu'tlhegh meSmey luwIvlu'pu'bogh: {0}. Dotlhmey luwIvlu'pu'bogh neH luchoHlu'. latlh Dotlhmey, pong ghajbogh tIghmey je luchoHbe'lu'. poQlu'chugh, CSS juvmeH Segh yIghItlh.
+1303	Qorwagh poStaHvIS, mu'tlhegh meS wIv Hal ghap choHlu'pu'. DaH wIvvaD mu'tlhegh meS ngutlh tIgh yIpoSmoHqa'.
 1304	{0} velqa' yIchenmoH…
 1305	tlheghHom tIq (—)
 1306	tlheghHom ngaj (–)
 1307	DIvI' Hol jatlhmeH Deghmey
 1308	Doch perchaj pol tIghmey ngo'. Doch per pIm DawIvmeH, tIgh chu' yIchenmoH.
-1309	ngutlh Segh
+1309	ngutlh tu'qom
 1310	juvmeH mI' (em, pt, px, %)
 1311	DaleghmeH, DungDaq jIH Degh yIlan · Dalo'meH, yI'uy
 1312	« » Deghmey
@@ -128,7 +128,7 @@
 1328	OCR tlheghmey luwavlu'law'pu'bogh tItay'moH
 1329	Doch per ngo' yIpol
 1330	poS 'elmeH Daq
-1331	mu'tlhegh ghommey luwIvlu'pu'bogh tlhegh Daq chIm choHlu'pu' · Data'Ha'laH
+1331	mu'tlhegh meSmey luwIvlu'pu'bogh tlhegh Daq chIm choHlu'pu' · Data'Ha'laH
 1332	cha'logh
 1333	wa'logh
 1334	bIng Dung je Deghmey
@@ -140,7 +140,7 @@
 1340	pong ghajbogh tIgh lo'be'lu'bogh Qaw'lu'pu'. Data'Ha'laH.
 1341	wIvvo' {0} chu'choHmoHlu'pu'. ngutlh tIgh mob latlh pollu'pu'. Data'Ha'laH.
 1342	 · buv pong tu'be'lu'
-1343	pagh mu'tlhegh ghom wIvlu'pu'.
+1343	pagh mu'tlhegh meS wIvlu'pu'.
 1344	paqDaq lo'wI' tIgh lo'be'lu'bogh tu'be'lu'.
 1345	mu'mey Dararbogh; jojchajDaq “,” yIlan
 1346	NFC · ngutlhmey tItay'moH
@@ -161,17 +161,17 @@
 1361	tIgh nIvmoHghach nungbogh jIH chenmoHlI' BookProof…
 1362	Hal choHmey luchuplu'bogh tInuDchu'. DaqIlchugh, paq chu' choHbe'lu'. Dalo'chugh, wa'logh Hoch choHlu'; paq chu' vorgh DacheghmoHmeH, Data'Ha'laH.
 1363	nabqa'meH qeSmey
-1364	qaSqa'bogh mu'tlhegh ghom chovnatlh yIwIv, 'ej tIgh chu' pongDaj yIlaj. CSSDaj XHTML choHmey je 'angchu' nungbogh jIH. CSS lI'lu'pu'bogh choHbe'lu'. Dalo'DI', wa' mIw 'oH; Data'Ha'laH.
+1364	qaSqa'bogh mu'tlhegh meS chovnatlh yIwIv, 'ej tIgh chu' pongDaj yIlaj. CSS rap, XHTML choHmey je 'angchu' nungbogh jIH. CSS lI'lu'pu'bogh choHbe'lu'. Dalo'DI', wa' mIw 'oH; Data'Ha'laH.
 1365	yoS
 1366	tIgh lajlu'pu'bogh pong
 1367	Dotlhmey luteqlu'pu'bogh: {0} · span teqlu'pu'bogh: {1} · span tay'moHlu'pu'bogh: {2} · chutmey lulo'be'lu'bogh luteqlu'pu'bogh: {3} · chovnatlhmey lutay'moHlu'pu'bogh: {4} · buSbe'lu'pu': {5}
-1368	tenwal lo'bogh laDwI'Daq tenwal chu' tagh mu'tlhegh ghommey luwIvlu'pu'bogh. tenwal wavwI' DateqmeH, Data'Ha'laH.
-1369	CSS buv lo'taHvIS mu'tlhegh ghommey luwIvlu'pu'bogh mu'mey lurgh choHlu'pu' · Data'Ha'laH
-1370	mu'tlhegh ghom choH lo'laHbe'pu' BookProof: {0}
-1371	mu'tlhegh ghom tIgh lo'lu'pu' · CSS lo'qa'laHbogh vay' · Data'Ha'laH
-1372	mu'tlhegh ghom tIghmey
-1373	mu'tlhegh ghom Doch per
-1374	mu'tlhegh ghommey luwIvlu'pu'bogh Doch per choHlu'pu' · Data'Ha'laH
+1368	tenwal lo'bogh laDwI'Daq tenwal chu' tagh mu'tlhegh meSmey luwIvlu'pu'bogh. tenwal wavwI' DateqmeH, Data'Ha'laH.
+1369	CSS buv lo'taHvIS mu'tlhegh meSmey luwIvlu'pu'bogh mu'mey lurgh choHlu'pu' · Data'Ha'laH
+1370	mu'tlhegh meS choH lo'laHbe'pu' BookProof: {0}
+1371	mu'tlhegh meS tIgh lo'lu'pu' · CSS lo'qa'laHbogh vay' · Data'Ha'laH
+1372	mu'tlhegh meS tIghmey
+1373	mu'tlhegh meS Doch per
+1374	mu'tlhegh meSmey luwIvlu'pu'bogh Doch per choHlu'pu' · Data'Ha'laH
 1375	lughmoHghach nungbogh jIH chenmoHlI' BookProof…
 1376	lughmoHpa' yIlegh
 1377	{1} Suqlu'pu'; mung: {0}
@@ -216,17 +216,17 @@
 1416	paq HaStavam yIchoq; rItlh ghom moj…
 1417	tIgh yIchoq
 1418	tIgh choqlu'pu': {0} · {1} · CSS lo'qa'laHbogh vay'
-1419	HaStaDaq mu'tlhegh ghom yIwIv, pagh qoDDajDaq ngoq ghItlhmeH Degh yIlan.
-1420	wa'DIch HalvamDaq mu'tlhegh ghom yIwIv.
-1421	{0} · mu'tlhegh ghom {1}{2}{3}
-1422	{0} · {1} mu'tlhegh ghom wIvlu'pu'
+1419	HaStaDaq mu'tlhegh meS yIwIv, pagh qoDDajDaq ngoq ghItlhmeH Degh yIlan.
+1420	wa'DIch HalvamDaq mu'tlhegh meS yIwIv.
+1421	{0} · mu'tlhegh meS {1}{2}{3}
+1422	{0} · {1} mu'tlhegh meS wIvlu'pu'
 1423	mu'mey luwIvlu'pu'bogh
 1424	[tlheghHom So'lu'bogh]
 1425	'emDaq Daq chIm
 1426	tlhopDaq Daq chIm
 1427	tIgh {0} chenmoHlu'pu', wIvwI' {1} ghaj; tIgh tetlhvo' yIlo'.
 1428	tIghvam Dotlhmey: {0}. paqvo' Suqlu'pu'bogh: {1}.
-1429	tIgh chu' {0}: {1} 'oH mung'e'. ngutlh tIgh mob Dotlhmey ghajnISbogh tIgh chu' tIwIv; mu'tlhegh ghommey luwIvlu'pu'bogh, latlh tIghmey je luchoHbe'lu'.
+1429	tIgh chu' {0}: {1} 'oH mung'e'. ngutlh tIgh mob Dotlhmey ghajnISbogh tIgh chu' tIwIv; mu'tlhegh meSmey luwIvlu'pu'bogh, latlh tIghmey je luchoHbe'lu'.
 1430	{0} Sar
 1431	yIlI'
 1432	yIchel
@@ -278,19 +278,19 @@
 1478	ghItlhvam ({0})
 1479	Doch tu'lu'DI', tIgh wIvlu'pu'bogh buv neH choHlu'. latlh buvmey, Doch tIghmey, ngutlh tIgh mob je lupollu'; wa' mIw 'oH; Data'Ha'laH.
 1480	Dochmey tu'lu'pu'bogh
-1481	pollu'pu': {0} · mu'tlhegh ghom {1} · <{2}> {3} (Doch per pIm poQ tIgh chu')
+1481	pollu'pu': {0} · mu'tlhegh meS {1} · <{2}> {3} (Doch per pIm poQ tIgh chu')
 1482	tIgh yItam
 1483	{0} rarwI' tamlu'; {1} pollu'.
 1484	tIgh chu'
 1485	{0} ({1} lo' tIghvam)
-1486	mu'tlhegh ghom wIvvo' ({2}) tIgh {0} ({1}) yIchu'choHmoH. paqDaq tIghvam lo' {3} Doch. Dotlhmey luwIvlu'pu'bogh neH num BookProof; Sarchugh De' Daq, lo'laHghach yIghItlh. latlh ngutlh tIgh mob pollu'. DaqIlchugh, paq choHbe'lu'.
+1486	mu'tlhegh meS wIvvo' ({2}) tIgh {0} ({1}) yIchu'choHmoH. paqDaq tIghvam lo' {3} Doch. Dotlhmey luwIvlu'pu'bogh neH num BookProof; Sarchugh De' Daq, lo'laHghach yIghItlh. latlh ngutlh tIgh mob pollu'. DaqIlchugh, paq choHbe'lu'.
 1487	tIgh lo' Qorwagh poStaHvIS, paq choHlu'pu'; tIgh lo' yIpoSmoHqa'.
-1488	{0} lo' {1} mu'tlhegh ghom
-1489	paq lo'lu'pu'bogh nuD: Hoch tIgh buv ghajbogh Dochmey togh; mu'tlhegh qoDDaq Dochmey, buv law' ghajbogh Dochmey je togh. tIgh buv Hutlhchugh mu'tlhegh ghom, Doch per tIgh motlh lo'.
+1488	{0} lo' {1} mu'tlhegh meS
+1489	paq lo'lu'pu'bogh nuD: Hoch tIgh buv ghajbogh Dochmey togh; mu'tlhegh qoDDaq Dochmey, buv law' ghajbogh Dochmey je togh. tIgh buv Hutlhchugh mu'tlhegh meS, Doch per tIgh motlh lo'.
 1490	paqDaq tIghvam lo'be'lu'.
 1491	{0} — {1}logh lo'lu'
-1492	{0} ghItlhDaq, mu'tlhegh ghom {1}, tIgh lo' poSmoHlu'pu'.
-1493	{0} · mu'tlhegh ghom {1} · <{2}> {3}
+1492	{0} ghItlhDaq, mu'tlhegh meS {1}, tIgh lo' poSmoHlu'pu'.
+1493	{0} · mu'tlhegh meS {1} · <{2}> {3}
 1494	paqvamDaq 'oH lo' {0} Doch; DachoqDI' Hoch choHlu'.
 1495	{1} tavo' {0} tIgh lI'lu'pu'. DateqmeH, Data'Ha'laH.
 1496	{1} mojpu' {0} tIgh; {2} rarwI' vIHmoHlu'pu'; Data'Ha'laH.

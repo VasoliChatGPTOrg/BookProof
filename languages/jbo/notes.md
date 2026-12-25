@@ -114,3 +114,5 @@ Written from memory of the CLL and the gismu list, without a parser and without 
 | toljundi | to'e jundi | x1 ignores x2 (blocks 13 to 18) |
 | cibmei, relmei | ci mei, re mei | threesome, pair; three-way, two-way (blocks 13 to 18) |
 | jetycipra | jetnu cipra | x1 verifies x2 by x3; `se jetycipra` is verified (blocks 07 and 12) |
+| cargau | carna gasnu | x1 turns x2 over (blocks 07 to 11) |
+| matygau | mapti gasnu | the short form of maptygau, x1 matches x2 to x3, calibrates (blocks 07 to 12) |

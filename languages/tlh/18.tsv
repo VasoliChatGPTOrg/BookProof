@@ -3,25 +3,25 @@
 5103	tlhegh nab ghajbe' BookProof Degh.
 5104	24 juvmeH mI' motlh lo'nIS BookProof Degh nab.
 5105	naDev srpski Hol jIH mu'mey tu'lu'be'.
-5106	{0} · {1}\n\nghItlhvamDaq ghItlhHom wej lo'lu'bogh tu'lu'. jInmol Dachoqchugh, Hoch ghItlhHom choqlu' je. bIwoDchugh, ghItlhHomvam neH woDlu'. bISoQmoHchugh, not EPUB jo teqlu'.
-5107	paq mu'mey lo'lu'pu'bogh Del 'olwI' QInvam; loStaH HalDaj ghItlhHom. ghItlhHomvetlh yIlo' pagh yIwoD, ghIq 'olmeH mIw yIchu'; pagh DaH Hal pab Qaghmey tIlegh.
+5106	{0} · {1}\n\nghItlhvamDaq ghItlhHom'e' wej lo'lu'bogh tu'lu'. jInmol Dachoqchugh, Hoch ghItlhHom choqlu' je. bIwoDchugh, ghItlhHomvam neH woDlu'. bISoQmoHchugh, not EPUB jo teqlu'.
+5107	paq mu'mey lulo'lu'pu'bogh Del 'olwI' QInvam; loStaH HalDaj ghItlhHom. ghItlhHomvetlh yIlo' pagh yIwoD, ghIq 'olmeH mIw yIchu'; pagh DaH Hal pab Qaghmey tIlegh.
 5108	Doch pIHbe'lu'bogh; Exception 'oHbe': {0}
 5109	UTF-8
 5110	lo'lu'DI' UTF-8
-5111	'olmeH DuH ghom choHlu'pu' · lo' 'olmeH mIw, labmeH mIw je · DapolmeH, jInmol yIchoq
+5111	'olmeH DuH ghom choHlu'pu' · lulo' 'olmeH mIw, labmeH mIw je · DapolmeH, jInmol yIchoq
 5112	'olmeH mIw: {0}
 5113	rInpa' jan ghItlh ghap Qu' yIloS.
 5114	XHTML
 5115	De'wI' velqa' buq lo'laHbe' BookProof.
-5116	HalvaD wIvlu'pu'bogh ra'vam Dalo'laHbe'.
+5116	Hal wIvlu'pu'bogh SeHlaHbe' ra'meH mu'vam.
 5117	yItam…
 5118	mIlloghvam laDlaHbe' BookProof.
-5119	jIHDaq neH Deghmey: · Daq chIm, → tab, ° ngutlh chIm rarbogh, ¬ tlheghHom So'lu'bogh, ↵ tlhegh wavwI', ¶ mu'tlhegh ghom bertlham. velqa' Datlhapchugh pagh bIlabchugh, mung mu'mey pollu'.
+5119	jIHDaq neH Deghmey: · Daq chIm, → tab, ° rarbogh ngutlh chIm, ¬ tlheghHom So'lu'bogh, ↵ tlhegh wavwI', ¶ mu'tlhegh meS bertlham. velqa' Datlhapchugh pagh bIlabchugh, mung mu'mey lupollu'.
 5120	{0} · {1} · {2}:{3}
 5121	{0} · {1}
-5122	jIH Hol: {0} · DaH 'oH lo' vummeH pa' poSbogh · paq Hol choHlu'be'
+5122	jIH Hol: {0} · DaH 'oH lo' poSbogh vummeH pa' · paq Hol choHlu'be'
 5123	Doch per yIchoH
-5124	mu'mey ngutlh Segh
+5124	mu'mey ngutlh tu'qom
 5125	poSmoHtaH BookProof…
 5126	qIllu'pu' · Daleghqa'pa', Doch tu'lu'bogh chu' ghajbe' vummeH pa'
 5127	cha' paq nuDtaH 'ej nab chenmoHtaH BookProof…
@@ -31,12 +31,12 @@
 5131	jIH Qu'
 5132	Hoch DaqDaq yInej (cha'logh Shift yI'uy); ra'meH mu'mey neH: {0}
 5133	paq nav tenwal Deghmey (doc-pagebreak), tenwal permeyDaj je 'ang. not tenwal wavwI' 'ogh BookProof: Degh ghajbe'chugh paq, pagh 'anglu'.
-5134	BookProof velqa'vam bot macOS: qI'lu'be'pu'. mungDaj Davoqchugh, velqa'vam neH poS 'e' Dachaw''a'? [y/N]
-5135	velqa'vam Suqlu'pu'bogh DapoSmoHpa', DanuDmeH 'ej Dachaw'meH, Terminal lo'taHvIS BookProof.sh yIchu'.
+5134	BookProof velqa'vam bot macOS: qI'lu'be'pu'. mungDaj Davoqchugh, poS velqa'vam neH 'e' Dachaw''a'? [y/N]
+5135	velqa'vam Suqlu'pu'bogh DapoSmoHpa', DanuDmeH 'ej Dachaw'meH, Terminal Dalo'taHvIS BookProof.sh yIchu'.
 5136	BookProof taghmeH mIw qIllu'pu'.
 5137	BookProof velqa'vam chaw'laHbe'pu' macOS. buqDaj DachoHlaH 'e' yI'ol, ghIq BookProof.sh yIchu'qa'.
 5138	luj BookProof ta 'olmeH mIw. Dung De' yInuD, ghIq GitHub DaqDaq BookProof velqa' chu' yISuq 'ej yIpoSmoH.
-5139	ghun rItlh ghom
+5139	nIqHom rItlh ghom
 5140	Segh
 5141	{0} {1}
 5142	Segh pabtaHvIS 'olwI' QInmey: {0}
@@ -49,11 +49,11 @@
 5149	Qorwagh yISoQmoH
 5150	Hol {0}
 5151	Ha'quj
-5152	mu'mey wIvlu'pu'bogh tu'lu'be'
-5153	ngutlh tIgh mob ghajchugh mu'mey (style Doch De', buv lIngpu'bogh BookProof ghap), bIngDaq tlhegh 'ang; tIgh pong ghajbogh neH lo'chugh mu'mey, 'angbe'. not paqDaq Deghmeyvam lanlu'.
-5154	cha' paqDaq mu'mey pImbogh per. Deghmey Dachu'Ha'chugh, nuDmeH mIw, tetlh nupmoHwI'meyDaj, choH wIvlu'pu'bogh je pollu'; not paqDaq Deghmeyvam lanlu'.
+5152	mu'mey luwIvlu'pu'bogh tu'lu'be'
+5153	ngutlh tIgh mob lughajchugh mu'mey (style Doch De', buv lIngpu'bogh BookProof ghap), bIngDaq tlhegh 'ang; pong ghajbogh tIgh neH lulo'chugh mu'mey, 'angbe'. not paqDaq Deghmeyvam lulanlu'.
+5154	cha' paqDaq pImbogh mu'mey per. Deghmey Dachu'Ha'chugh, nuDmeH mIw, tetlh QIbwI'meyDaj, choH wIvlu'pu'bogh je lupollu'; not paqDaq Deghmeyvam lulanlu'.
 5155	jInmolDaq {0} Dateq DaneH'a'?
-5156	Zotero lo'taHvIS Hal De' yIchu'choHmoH
+5156	Zotero Dalo'taHvIS Hal De' yIchu'choHmoH
 5157	tlhegh chuq chong
 5158	paq chu' DanuDmeH, mung paq mung PDF ghap yIwIv
 5159	choHmeH mIw
@@ -69,24 +69,24 @@
 5169	De'wI' Qu'
 5170	vummeH pa' chenmoHwI'
 5171	{0} vummeH pa'
-5172	poSmoHlu'pu' vummeH pa' {0}.
+5172	wejHa' vummeH pa' {0} poSmoHlu'pu'.
 5173	paq chu'Daq {0} ngu'bogh {1} Daq 'ang nejmeH SeHlaw.
 5174	nejmeH Segh muj, cha'logh tu'lu'bogh nejmeH Segh ghap: {0}.
-5175	muj ghun DuH tetlh Doch pagh cha'logh tu'lu': {0}.
+5175	muj nIqHom DuH tetlh Doch pagh cha'logh tu'lu': {0}.
 5176	muj Ha'quj Doch pagh cha'logh tu'lu': {0}.
-5177	Dach vummeH pa' De', cha'logh tu'lu', muj ghap: {0}.
+5177	Dach vummeH pa' De', cha'logh tu'lu' pagh muj: {0}.
 5178	pong {0} ngu'meH mu' rap ghap ghaj vummeH pa' pollu'pu'bogh. Datam DaneH'a', pagh cha' Dapol 'ej mI' ghaj pong chu' DaneH'a'?
 5179	yItam
-5180	cha' yIpol
+5180	cha' tIpol
 5181	Doch per DaghItlhtaHvIS, XHTML pong, Doch De', buv, ID, rarwI' je chup BookProof. qeS DawIvpa', pagh lanlu'; reH qeSmey DapoQmeH, {0}+Space yI'uy.
-5182	macOS De'wI'Daq wa'DIch bItaghDI': Terminal lo'taHvIS BookProof.sh yIchu'. Apple Developer ID qI'be' BookProof, 'ej 'olbe'pu' Apple. qI'lu'be'pu'bogh ghun Suqlu'pu'bogh ngu'DI' macOS, chaq “QIHlu'pu'” jatlh. Hoch ghun ta 'ol taghwI', ghIq ghel; bIchaw'chugh, BookProof.app velqa'vam neH botbe'choH macOS. mungDaj Davoqchugh neH, yIchaw'. ghIq motlh BookProof.app DapoSmoHlaH.
+5182	macOS De'wI'Daq wa'DIch bItaghDI': Terminal Dalo'taHvIS BookProof.sh yIchu'. Apple Developer ID qI'be' BookProof, 'ej 'olbe'pu' Apple. nIqHom qI'lu'be'pu'bogh ngu'DI' macOS, chaq “QIHlu'pu'” jatlh. Hoch nIqHom ta 'ol taghwI', ghIq ghel; bIchaw'chugh, BookProof.app velqa'vam neH botbe'choH macOS. mungDaj Davoqchugh neH, yIchaw'. ghIq motlh BookProof.app DapoSmoHlaH.
 5183	DuH ghom
 5184	tenwal nab
 5185	paq baghmeH mIw
 5186	tutmey
 5187	nungbogh jIH
 5188	DuHmey
-5189	ngutlh Seghmey
+5189	ngutlh tu'qommey
 5190	mu'mey lurgh
 5191	Daq chIm
 5192	mu'mey vIHtaHghach
@@ -97,7 +97,7 @@
 5197	choHmeH mIw
 5198	nuDmeH mIw
 5199	paq tlhop
-5200	'ay' tetlh & mu' tetlh
+5200	paq 'ay'mey & mu' tetlh
 5201	yor/pIrmuS tlheghmey
 5202	ghoch
 5203	nav beQ & baghmeH mIw
@@ -113,22 +113,22 @@
 5213	paq Seghmey tInuD
 5214	Hal De' ghom yIlI'
 5215	Hal Daqmey
-5216	Halmey lo'lu'pu'bogh
-5217	Hal permey, Hal tetlh je yIchu'choHmoH
+5216	Halmey lulo'lu'pu'bogh
+5217	Hal permey, Hal tetlh je tIchu'choHmoH
 5218	Hal Quv
 5219	Zotero rarwI'
 5220	Zotero Web API rarwI'
 5221	{1} mu'mey ghajbe' jIH mu' tetlh {0}
 5222	EPUB 2vaD, jo tetlh NCX Doch ngu'nIS laDmeH mIr.
 5223	chIjmeH pu'jIn ngaSnIS EPUB 2 NCX; Doch rav: 1.
-5224	XHTML Dochmeyvam ngaqbe' EPUB 2: {0}.
+5224	XHTML Dochmeyvam chaw'be' EPUB 2: {0}.
 5225	EPUB 3vaD, wa' jo tetlh Doch neH nav Dotlh ghajnIS.
 5226	toc nav Doch ngaSnIS EPUB 3 chIjmeH ghItlh.
 5227	EPUB chutmeyvamvaD OPF ngaSwI' lugh poQlu'.
 5228	EPUB ngaSwI' choH mI' {0} poQ chutmey luwIvlu'pu'bogh. tu'lu'pu': {1}.
-5229	tIgh tetlhmey lI'lu'bogh tInuDnIS; qoDDaq jomey Suqbe' BookProof.
+5229	tIgh tetlhmey lulI'lu'bogh DanuDnIS; qoDDaq jo Suqbe' BookProof.
 5230	paq HurDaq Doch ngu' CSS URL.
-5231	{0}: content/counter chutmey yInuD; mu'mey choHmey 'oHbe'.
+5231	{0}: nIteb content/counter chutmey tInuD; mu'mey choHmey bIHbe'.
 5232	paq De': {0}
 5233	choHlu'pu'
 5234	rarwI'vamDaq cheghmeH rarwI' tu'lu'be'.
@@ -149,12 +149,12 @@
 5249	EPUB mu'mey 'olmeH mIw
 5250	EPUB chIjmeH mIw
 5251	EPUB ngaSwI' choH mI'
-5252	wanI' ghun
+5252	wanI' nIqHom
 5253	URL chu'lu'bogh
 5254	Hur CSS jo
 5255	Hur jo
 5256	bIng QInHom chellu'pu'
-5257	choH bIng QInHom Daq
+5257	bIng QInHom Daq choHlu'pu'
 5258	bIng QInHom mu'mey
 5259	bIng QInHom per choHlu'pu'
 5260	vIHpu' bIng QInHom
@@ -162,14 +162,14 @@
 5262	bIng QInHom mojpu' mu'mey motlh
 5263	bIng QInHom rarwI'mey
 5264	bIng QInHom teqlu'pu'
-5265	bIng QInHom mu'mey choHlu'pu'
+5265	bIng QInHom mu'mey luchoHlu'pu'
 5266	mu'mey lIngpu'bogh CSS
-5267	mu'mey So'lu'bogh
+5267	mu'mey luSo'lu'bogh
 5268	lI'meH mIw
 5269	tlhegh tIgh
 5270	bIng QInHom cheghmeH rarwI' Dach
 5271	tIgh tetlh Dach
-5272	tenwal retlhDaq mu'mey choHlu'pu'
+5272	tenwal retlhDaq mu'mey luchoHlu'pu'
 5273	tenwal ID Dach
 5274	tenwal per choHlu'pu'
 5275	tenwal per Dach
@@ -188,34 +188,34 @@
 5288	muj DuH ghom.
 5289	tlhegh ngutlh tIgh velqa' chaw'be' 'olmeH DuH ghomvam.
 5290	{0}; latlh: {1}
-5291	{0} chaw'be' 'olmeH DuH ghomvam. ghItlhHommey pagh DuH ghom yIchoH; ghItlhHommey pollu'pu'.
-5292	ghItlhHommeyvam lo'lu'chugh, qaS {0}. ghItlhHommey tIlughmoH; pollu'pu' 'ej paq choHlu'be'.
+5291	{0} chaw'be' 'olmeH DuH ghomvam. ghItlhHommey tIchoH pagh DuH ghom yIchoH; ghItlhHommey lupollu'pu'.
+5292	ghItlhHommeyvam lulo'lu'chugh, qaS {0}. ghItlhHommey tIlughmoH; lupollu'pu' 'ej paq choHlu'be'.
 5293	{0} Hutlh 'olmeH DuH ghom.
-5294	tlhegh ngutlh tIgh velqa'Daq ngaqlu'be'bogh Doch per tu'lu'.
-5295	wej tut poQ Hoch tammeH mIr; tab lo'taHvIS tIwav.
+5294	tlhegh ngutlh tIgh velqa'Daq Doch per lo'laHbe'bogh BookProof tu'lu'.
+5295	wej war poQ Hoch tammeH wev; tab Dalo'taHvIS tIwav.
 5296	{1} mu'vaD tamwI'mey pIm ghaj mu' {0}.
-5297	ghItlhmeH rItlh DachelmeH, mu'tlhegh ghomDaq yIwev.
-5298	Hol lugh, wa' mung mu', tamwI' lugh je yIghItlh.
-5299	chImbe'nIS rarbogh mu'mey, 'ej Daq chIm ngaSlaHbe'.
+5297	ghItlhmeH rItlh DachelmeH, mu'tlhegh meSDaq yIwev.
+5298	Hol lugh, wa' mung mu', tamwI' lugh je tIghItlh.
+5299	chImnISbe' rarbogh mu'mey, 'ej Daq chIm ngaSlaHbe'.
 5300	ngutlhmey ngaSbogh mu' yIghItlh.
 5301	muj ngutlh tIgh lughmoHmeH DuHmey.
-5302	mu'mey nejlu'bogh, tamwI' lugh je yIghItlh; nab: ngo' => chu'.
+5302	mu'mey lunejlu'bogh, tamwI' lugh je tIghItlh; nab: ngo' => chu'.
 5303	tamwI'vam chupbe' 'olwI' QIn.
 5304	wa'DIch laDwI' QInvaD mu'mey tIwIv.
-5305	choHpa' Daleghpa', wa' lughmoHghach, law' ghap yIwIv.
+5305	choHpa' Daleghpa', wa' lughmoHghach, lughmoHghach law' ghap yIwIv.
 5306	jatlhmeH Degh, mu' rarmeH mIw, OCR ghap lughmoHghachvaD Hol per lugh yIwIv.
 5307	lajQo'pu' De'wI' pegh polmeH pat, pagh lujpu'.
-5308	tugh jangbe'pu' De'wI' pegh polmeH pat.
+5308	nom jangbe'pu' De'wI' pegh polmeH pat.
 5309	pegh pongDaq ASCII ngutlhmey, mI'mey, rarbogh tlheghHommey, bIng tlheghmey, mevmeH Deghmey ghap neH tu'lu'; rav: 1, 'aqroS: 64.
 5310	pegh polmeH pat QanlaHbogh ghajbe' De'wI'vam, vaj pegh pollu'be'pu'.
-5311	jangpu' Hal De' ghom, 'ach jangDaj nab laDlaHbe' BookProof.
+5311	jangpu' Hal De' ghom, 'ach De' nobbogh nab laDlaHbe' BookProof.
 5312	De'wI'vamDaq neH Hal De' ghom laDlaH BookProof.
-5313	De'wI'vamDaq jangbe' Hal De' ghom ghun.
+5313	De'wI'vamDaq jangbe' Hal De' ghom nIqHom.
 5314	ghomwIj
 5315	Hal De' ghomvetlh nobbe' Halvam.
 5316	ghom laD 'e' chaw'be' Zotero API ngaQHa'moHwI'.
 5317	Zotero API ngaQHa'moHwI'Daq ngutlhmey mI'mey je neH tu'lu'.
-5318	API ngaQHa'moHwI' lajQo'pu' Zotero. ngaQHa'moHwI' lugh lo'taHvIS Dararpa', ngeHqa'be' BookProof.
+5318	API ngaQHa'moHwI' lajQo'pu' Zotero. ngaQHa'moHwI' lugh Dalo'taHvIS Dararpa', ngeHqa'be' BookProof.
 5319	ghelqa'pa' BookProof, loS 'e' poQ Zotero. tugh yInIDqa'.
 5320	Zotero Web API SIchlaHbe' BookProof. Internet rarwI' yI'ol.
 5321	yIrar
@@ -224,17 +224,17 @@
 5324	De'wI'vamDaq Zotero nejtaH BookProof…
 5325	QaptaH Zotero 'ej ghomDaj laDlaH BookProof.
 5326	De'wI'vamDaq Qapbe' Zotero.
-5327	Zotero 7, choH mI' chu' law' ghap yItagh, ghIq yI'olqa'.
-5328	QaptaH Zotero, 'ach ghomDaj laD latlh ghunmey 'e' chaw'be'.
-5329	Zotero ghunDaq “Settings” yIpoSmoH, “Advanced” yIwIv, 'ej “Allow other applications on this computer to communicate with Zotero” yIchu'; ghIq yI'olqa'.
-5330	jang Zotero choH mI'vam, 'ach jangDaj nab laDlaHbe' BookProof.
+5327	Zotero 7, Zotero chu' ghap yItagh, ghIq yI'olqa'.
+5328	QaptaH Zotero, 'ach ghomDaj laD latlh nIqHom 'e' chaw'be'.
+5329	Zotero nIqHomDaq “Settings” yIpoSmoH, “Advanced” yIwIv, 'ej “Allow other applications on this computer to communicate with Zotero” yIchu'; ghIq yI'olqa'.
+5330	jang Zotero choH mI'vam, 'ach De' nobbogh nab laDlaHbe' BookProof.
 5331	Zotero BookProof ghap yIchu'choHmoH, ghIq yI'olqa'.
-5332	Zotero DaqDaq jangpu' latlh ghun.
-5333	port 23119 lo'bogh ghun yISoQmoH, pagh Zotero yItaghqa'; ghIq yI'olqa'.
-5334	De'wI'vamDaq Zotero laD neH BookProof 'ej not ghomlIj choH. Dachevchugh, Hoch Hal De', Hoch Hal per je pol jInmol.
+5332	Zotero DaqDaq jangpu' latlh nIqHom.
+5333	port 23119 lo'bogh nIqHom yISoQmoH, pagh Zotero yItaghqa'; ghIq yI'olqa'.
+5334	De'wI'vamDaq Zotero laD neH BookProof 'ej not ghomlIj choH. Dachevchugh, Hoch Hal De', Hoch Hal per je poltaH jInmol.
 5335	Zotero rarlu'pu'.
-5336	Zotero chevlu'pu'; Hal permey choqlu'pu'bogh choHlu'be'.
-5337	De'wI' ghunDaq neH Zotero Desktop DararlaH.
+5336	Zotero chevlu'pu'; Hal permey luchoqlu'pu'bogh luchoHlu'be'.
+5337	De'wI' nIqHomDaq neH Zotero Desktop DararlaH.
 5338	ghom
 5339	paq ghom
 5340	Hoch Doch
@@ -244,52 +244,52 @@
 5344	jInmolDaq {0} yIchel
 5345	'anglu'bogh: {0}; Hoch Hal De': {1}.
 5346	jangbe' Zotero. Hal De' laDlu'pu'bogh 'anglu': {0} / {1}.
-5347	jangbe' Zotero, 'ej Hal De' laDlu'pu'boghDaq rurbogh Doch tu'lu'be'.
+5347	jangbe' Zotero, 'ej rurbogh Hal De' laDlu'pu'bogh tu'lu'be'.
 5348	rurbogh Hal De' tu'lu'be'.
 5349	{0} · jInmolDaq
 5350	wa'DIch Zotero yIrar.
 5351	jangbe' Zotero 'ej ghommeyDaj wej laD BookProof. rarwI' yI'ol.
-5352	jInmolDaq {0} Hal De' chellu'pu'; pa' tu'lu'pu': {1}; Zotero ghomDaq choHlu'pu': {2}. choHlu'pu'boghvaD, Zotero lo'taHvIS Hal De' yIchu'choHmoH.
+5352	jInmolDaq {0} Hal De' chellu'pu'; pa' tu'lu'pu': {1}; Zotero ghomDaq choHlu'pu': {2}. Dachu'choHmoHmeH, “Zotero Dalo'taHvIS Hal De' yIchu'choHmoH” yIlo'.
 5353	Zotero Desktop
 5354	Zotero Web
 5355	{0} ({1})
 5356	ngaQHa'moHwI' lajQo'pu' Zotero. Hal De' laDlu'pu'bogh 'anglu': {0} / {1}.
 5357	loS BookProof 'e' poQ Zotero. Hal De' laDlu'pu'bogh 'anglu': {0} / {1}.
-5358	DaH Zotero laDlaHbe' BookProof, 'ej Hal De' laDlu'pu'boghDaq rurbogh Doch tu'lu'be'.
-5359	zotero.org/settings/keys DaqDaq ngaQHa'moHwI' yIchenmoH; ghomlIj, latlh ghommey Dalo'bogh je laDlaHnIS. ghIq naDev velqa' yIlan. ghItlhmeH chaw' poQlu'be'.
+5358	DaH Zotero laDlaHbe' BookProof, 'ej rurbogh Hal De' laDlu'pu'bogh tu'lu'be'.
+5359	zotero.org/settings/keys DaqDaq ngaQHa'moHwI' yIchenmoH; ghomlIj, latlh ghommey Dalo'bogh je laDmeH chaw' ghajnIS. ghIq naDev velqa' yIlan. ghItlhmeH chaw' poQlu'be'.
 5360	Zotero API ngaQHa'moHwI'
 5361	Zotero API ngaQHa'moHwI'Daq ngutlhmey mI'mey je neH tu'lu'.
 5362	nuq laDlaH ngaQHa'moHwI'vam? Zotero gheltaH BookProof…
 5363	Zotero Web API rarlu'pu'; pong: {0}.
-5364	ngaQHa'moHwI'vam lajQo'pu' Zotero: muj, qIllu'pu', pagh ghom laD 'e' chaw'be'. ngeHqa'be' BookProof; ngaQHa'moHwI' lugh lo'taHvIS yIrar.
+5364	ngaQHa'moHwI'vam lajQo'pu' Zotero: muj, qIllu'pu', pagh ghom laD 'e' chaw'be'. ngeHqa'be' BookProof; ngaQHa'moHwI' lugh Dalo'taHvIS yIrar.
 5365	ghelqa'pa' BookProof, loS 'e' poQ Zotero. Hal De' laDlu'pu'bogh Dalo'laHtaH; tugh yIleghqa'.
 5366	Zotero Web API SIchlaHbe' BookProof. Hal De' laDlu'pu'bogh Dalo'laHtaH; cheghDI' rarwI', yIleghqa'.
-5367	jangpu' Zotero Web API, 'ach jangDaj nab laDlaHbe' BookProof.
+5367	jangpu' Zotero Web API, 'ach De' nobbogh nab laDlaHbe' BookProof.
 5368	Zotero Web API rarlu'be'pu'.
 5369	De'wI'vamDaq ngaQHa'moHwI' yIpol
 5370	pegh polmeH pat QanlaHbogh ghajbe' De'wI'vam, vaj ngaQHa'moHwI' pollu'be': SoQDI' BookProof, woDlu', 'ej not De' jengva'Daq ghItlhlu'.
 5371	ngaQHa'moHwI' Dapolchugh, De'wI'vam pegh polmeH patDaq (Credential Manager, Keychain, Secret Service ghap) 'oHtaH; Dachevpa', pollu'. Daleghqa'DI' neH, Zotero ghomvaD ngeHlu'. Dapolbe'chugh, SoQDI' BookProof, woDlu'.
 5372	DaH secret-tool lo'taHvIS jangbe' Secret Service (GNOME Keyring KWallet ghap rur), vaj ngaQHa'moHwI' pollu'be': SoQDI' BookProof, woDlu', 'ej not De' jengva'Daq ghItlhlu'.
-5373	Zotero ghommeylIj laD neH BookProof. not paq mu'mey ngeH 'ej not ghomlIj choH. Dachevchugh, ngaQHa'moHwI' teqlu', 'ach Hoch Hal De', Hoch Hal per je pol jInmol.
+5373	Zotero ghommeylIj laD neH BookProof. not paq mu'mey ngeH 'ej not ghomlIj choH. Dachevchugh, ngaQHa'moHwI' teqlu', 'ach Hoch Hal De', Hoch Hal per je poltaH jInmol.
 5374	De'wI'vamDaq Zotero Web API ngaQHa'moHwI' pollu'pu'. DararmeH, yIleghqa'.
 5375	Dachevpa', De'wI'vamDaq ngaQHa'moHwI' pollu'.
-5376	ngaQHa'moHwI' pol 'e' lajQo'pu' De'wI' pegh polmeH pat, vaj SoQDI' BookProof, woDlu'.
-5377	ngaQHa'moHwI' pollu'pu'bogh nobQo'pu' De'wI' pegh polmeH pat, vaj Zotero ghomvaD pagh ngeHlu'pu'. yIchaw' 'ej yIleghqa', pagh ngaQHa'moHwI' lo'taHvIS yIrar.
+5376	ngaQHa'moHwI' pol 'e' lajQo' De'wI' pegh polmeH pat, vaj SoQDI' BookProof, woDlu'.
+5377	ngaQHa'moHwI' pollu'pu'bogh nobQo'pu' De'wI' pegh polmeH pat, vaj Zotero ghomvaD pagh ngeHlu'pu'. yIchaw' 'ej yIleghqa', pagh ngaQHa'moHwI' Dalo'taHvIS yIrar.
 5378	Zotero Web API chevlu'pu', 'ach ngaQHa'moHwI' teqQo'pu' De'wI' pegh polmeH pat. lo'qa'be' BookProof; pa' Doch “{0}” yIteq.
-5379	Zotero Web API chevlu'pu' 'ej ngaQHa'moHwI'Daj teqlu'pu'; Hal permey choqlu'pu'bogh choHlu'be'.
-5380	Zotero Web API ngaQHa'moHwI' pollu'be'pu'. ngaQHa'moHwI' lo'taHvIS yIrar.
+5379	Zotero Web API chevlu'pu' 'ej ngaQHa'moHwI'Daj teqlu'pu'; Hal permey luchoqlu'pu'bogh luchoHlu'be'.
+5380	Zotero Web API ngaQHa'moHwI' pollu'be'pu'. ngaQHa'moHwI' Dalo'taHvIS yIrar.
 5381	wa'DIch Zotero Web API yIrar.
-5382	De'wI' ghunDaq neH Zotero Web API DararlaH.
+5382	De'wI' nIqHomDaq neH Zotero Web API DararlaH.
 5383	jInmolDaq Zotero Hal De' tu'lu'be'.
-5384	Zotero ghomDaq choHlu'pu': {0}; choHlu'be'pu': {1}; ghomDajDaq tu'lu'be'choH: {2}; laDlu'be'pu': {3}. bIchu'choHmoHchugh, Hal De' choHlu'pu'bogh neH tamlu', wa' mIw 'oH 'ej Data'Ha'laH; latlh choqlu'pu'bogh pollu'.
+5384	Zotero ghomDaq choHlu'pu': {0}; choHlu'be'pu': {1}; ghomDajDaq tu'be'choHlu': {2}; laDlu'be'pu': {3}. bIchu'choHmoHchugh, Hal De' choHlu'pu'bogh neH tamlu', wa' mIw 'oH 'ej Data'Ha'laH; latlh choqlu'pu'bogh pollu'.
 5385	jInmol Hal De'
 5386	yIchu'choHmoH
 5387	{0} yIchu'choHmoH
 5388	Zotero ghomDaq choHlu'pu': {0}
 5389	choHlu'be'pu'
-5390	Zotero ghomDajDaq tu'lu'be'choH; Hal De' choqlu'pu'bogh pollu'
+5390	Zotero ghomDajDaq tu'be'choHlu'; Hal De' choqlu'pu'bogh pollu'
 5391	laDlu'be'pu', ghomDaj laDlaHbe'mo' BookProof; Hal De' choqlu'pu'bogh pollu'
-5392	Zotero lo'taHvIS Hal De' chu'choHmoHlu'pu'bogh: {0}; pa' tu'lu'be'choHbogh: {1}, laDlu'be'pu'bogh: {2}; cha' ghomvam choqlu'pu'bogh pollu'. Hal permey lIngqa'lu'meH, yIleghqa'.
+5392	Zotero lo'taHvIS Hal De' chu'choHmoHlu'pu'bogh: {0}; pa' tu'be'choHlu'bogh: {1}, laDlu'be'pu'bogh: {2}; cha' ghomvam choqlu'pu'bogh pollu'. Hal permey lulIngqa'lu'meH, yIleghqa'.
 5393	Segh
 5394	pong
 5395	jaj

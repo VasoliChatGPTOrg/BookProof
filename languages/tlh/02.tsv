@@ -170,7 +170,7 @@
 470	CSS
 471	Doch
 472	ngutlh tIgh
-473	mu'tlhegh ghom
+473	mu'tlhegh meS
 474	tIgh
 475	ngutlh HaSta
 476	latlh ghommey
@@ -186,11 +186,11 @@
 486	{0} · {1}
 487	EPUB tenwal {0}
 488	yInuD
-489	choHmeH Daq, ghItlhHom je ghaj Hoch HTML jo. tavam qoDDaq ratlh wIv, mu' chu', velqa' lanlu'bogh, mu'tlhegh ghom choHmey je. EPUB tamey tay'moHmeH pagh wavmeH, latlh ra'meH mu' poQlu'; naDev tu'be'lu'.
+489	choHmeH Daq, ghItlhHom je ghaj Hoch HTML jo. tavam qoDDaq ratlh wIv, mu' chu', velqa' lanlu'bogh, mu'tlhegh meS choHmey je. EPUB tamey tay'moHmeH pagh wavmeH, latlh ra'meH mu' poQlu'; naDev tu'be'lu'.
 490	latlh 'echletHommey
 491	Hurgh
 492	wov
-493	'ay' tetlh
+493	paq 'ay'mey
 494	pagh paq wIvlu'pu'
 495	SeHlaw chuq SaS yIlo'
 496	paq chu' ghItlhHomDaq lughmoHghachmey lulo'lu'pu': {0}.
@@ -244,8 +244,8 @@
 544	{0} · {1}
 545	mu'ghommey lulI'lu'pu'bogh neH lulaDlu'. Wiktionary DapoSmoHDI' neH mu' ngeHlu'.
 546	mu'ghom
-547	XHTML permeyDaj DapolmeH, ngoqDaq mu'tlhegh ghomvam yIchoH.
-548	mu'tlhegh ghom wIvlu'pu'bogh tu'be'choHlu'.
+547	XHTML permeyDaj DapolmeH, ngoqDaq mu'tlhegh meSvam yIchoH.
+548	mu'tlhegh meS wIvlu'pu'bogh tu'be'choHlu'.
 549	XHTML ta veHmey juSlaHbe' tamwI'. Hoch taDaq nIteb yItam.
 550	EPUB tenwal {0}
 551	 · #{0}
@@ -271,17 +271,17 @@
 571	tenwalDaq ghItlhmeH rItlh
 572	{0} 'anglaHbe' BookProof.
 573	De'Daj DaleghmeH, ngoqDaq <{0}> Doch yIpoSmoH.
-574	mu'tlhegh ghom mu'mey
+574	mu'tlhegh meS mu'mey
 575	{0} ngutlh tIgh mob chuq
 576	ghItlh jIH juvwI' (CSS px)
 577	ghItlhHom'e' wej lo'lu'bogh. 
 578	DaghItlhmeH, Daq yI'uy, pagh mu'mey luwIvlu'pu'bogh DachoHmeH, F2 yI'uy.
-579	mIllogh yIwIv; ghIq HalDaj, mu'mey Delbogh je DachoHmeH, mIllogh lanmeH leQ yIlo'.
+579	mIllogh yIwIv; ghIq HalDaj, luDelbogh mu'mey je DachoHmeH, mIllogh lanmeH leQ yIlo'.
 580	{0} · pI' {1} · SaS {2} · {3} · {4:N0} ngutlh
 581	AaBbCc 0123 ČćĐđŠšŽž
 582	ron
 583	chong
-584	{0} × {1} meyrI'Hom
+584	{0} × {1} HaStay'
 585	ghItlhHom muj'e' wej lo'lu'bogh. 
 586	jo Seghvam nungbogh jIH tu'be'lu'.
 587	ngoqDaq yIpoSmoH
@@ -293,7 +293,7 @@
 593	juvmeH mI' DachoHmeH, veH yIluH, pagh Dung bIng ghap naQjejHom leQ yI'uy. Qorwagh 'ay'mey DarapmoHmeH, Home yI'uy, pagh cha'logh veH yI'uy.
 594	juvmeH mI' DachoHmeH, veH yIluH, pagh poS nIH ghap naQjejHom leQ yI'uy. Hoch Hal tut DarapmoHmeH, Home yI'uy, pagh cha'logh veH yI'uy.
 595	{0} · {1}
-596	nungbogh jIH tu'be'lu': De'vam laDlaHbe' BookProof; ngutlh Segh 'oHbe'.
+596	nungbogh jIH tu'be'lu': De'vam laDlaHbe' BookProof; ngutlh tu'qom 'oHbe'.
 597	nungbogh jIH tu'be'lu': De'vam laDlaHbe' BookProof; mIllogh 'oHbe'.
 598	paq chu' ghItlhHom choH choHmeylIj. mung Hal choHbe' lo'meH, choqmeH, labmeH mIwmey je.
 599	ghItlhHom muj

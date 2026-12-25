@@ -1,6 +1,6 @@
 3001	lo selgu'a cu vasru lo krefu datnyvei .i la'o gy. {0} .gy.
 3002	lo selgu'a cu vasru lo na'e fadni pluta .i la'o gy. {0} .gy.
-3003	lo selgu'a cu bancu lo jimte be lo mulno nilbra
+3003	lo mulno nilbra be lo selgu'a cu dukse
 3004	lo selgu'a datnyvei liste cu vasru lo krefu setca stuzi .i la'o gy. {0} .gy.
 3005	lo selgu'a datnyvei liste cu na'e mapti ja na'e drani bu'u la'o gy. {0} .gy. .i lo selgu'a na pu se kargau gi'e na pu se galfi
 3006	lo papri matygau be lo selgu'a cu vasru lo kunti matygau stuzi .i lo selgu'a na pu se kargau gi'e na pu se galfi
@@ -17,7 +17,7 @@
 3017	na ka'e pilno lo tanbo stuzi se stika .i lo snura fadni pu se xruti .i ko rejgau lo mapti fukpi
 3018	na ka'e pilno lo se rejgau gunka stuzi morna .i lo snura fadni be ri pu se xruti
 3019	na ka'e pilno lo farvi be lo gunka stuzi se stika .i lo fadni jvinu pu se xruti
-3020	lo gunka stuzi se stika na ka'e mulno se xruti .i ko rejgau lo mapti fukpi fo lo drata datnyvei cmene .i .ei lo krasi selgu'a na se galfi
+3020	lo gunka stuzi se stika na ka'e mulno se xruti .i ko rejgau lo mapti fukpi vi lo datnyvei poi lo cmene be ke'a cu drata .i .ei lo krasi selgu'a na se galfi
 3021	curmi lo nu zmiku cikre lo se ciska valsi
 3022	ji'a cikre pu lo se ciska lerfu sinxa
 3023	ko ciska ne'i ro linji fe pa javni .i lo bangu .e lo krasi valsi .e lo basti cu sepli fi lo lerfu be la'o gy. Tab .gy.
@@ -31,7 +31,7 @@
 3031	no se rejgau ja zasni se toljundi cu zasti
 3032	{0} · {1} · {2} · {3}
 3033	ko pajni lo vi cumki pirtcidu srera ne'i lo krasi be ri
-3034	ko curmi lo pirtcidu sabji ne'i lo bangu cipra te cuxna tezu'e lo nu cipra lo se pirtcidu
+3034	ko curmi lo pirtcidu sabji ne'i lo bangu cipra te cuxna tezu'e lo nu cipra fi lo se pirtcidu
 3035	cumki pirtcidu linji porpi
 3036	cumki mixre simsa lerfu
 3037	cumki krefu lerpoi
@@ -59,8 +59,8 @@
 3059	ro bangu
 3060	ko cuxna lo cipra javni poi srana ro bangu .a lo steci bangu ne'i lo vi selgu'a
 3061	{0} cumki se facki
-3062	ca'o cipra lo se cuxna kuspe
-3063	lo vi se zmanei cu se rejgau fo lo selgu'a
+3062	ca'o cipra fi lo se cuxna kuspe
+3063	lo vi se zmanei cu se rejgau vi lo selgu'a
 3064	vimcu ro se toljundi
 3065	vimcu lo se cuxna se toljundi
 3066	{0} cumki krefu lerpoi
@@ -101,7 +101,7 @@
 3101	…{0}[{1}]{2}…
 3102	{0} · {1} · bangu {2}\n{3}\nse stidi · {4}
 3103	lo {0} moi linji · lo {1} moi kamju
-3104	{0} · bangu cipra pa cukta sepi'o lo vlaste .e lo javni .i na nitcu lo karbi cukta
+3104	{0} · bangu cipra fi pa cukta sepi'o lo vlaste .e lo javni .i na nitcu lo karbi cukta
 3105	ko pilno la'o gy. cipra .gy. tezu'e lo nu liste lo nabmi be lo cabna gafcku
 3106	se zanru
 3107	se toljundi
@@ -132,7 +132,7 @@
 3132	lo gasnu valsi .e lo zukte valsi ne'i zoi gy. {0} .gy. na mapti .i lo se stidi zukte valsi cu du zoi gy. {1} .gy.
 3133	ko cuxna lo vlaste datnyvei poi la'o gy. BookProof .gy. ka'e pilno
 3134	ko cuxna lo vlaste stuzi poi drata lo selgu'a .e lo krasi datnyvei be ri
-3135	lo vlaste datnyvei cu kunti gi'a bancu lo nilbra jimte
+3135	lo vlaste datnyvei cu kunti gi'a dukse barda
 3136	{0} → {1}
 3137	ko cuxna pa valsi ne'i pa bangu
 3138	zoi gy. {0} .gy. na zvati lo valsi lerfu vlaste
@@ -143,13 +143,13 @@
 3143	no bangu se facki cu mapti lo vi julne
 3144	lo vi fasnu cu se toljundi ca lo vi gunka temci
 3145	xu toljundi lo mapti se facki pe zoi gy. {0} .gy. ne'i la'o gy. {1} .gy. to kuspe la'o gy. {2} .gy. toi
-3146	lo toljundi javni pu se rejgau fo lo vi selgu'a
-3147	ca'o cipra lo se galfi krasi
-3148	na cipra lo vi kuspe
+3146	lo toljundi javni pu se rejgau vi lo vi selgu'a
+3147	ca'o cipra fi lo se galfi krasi
+3148	na cipra fi lo vi kuspe
 3149	lo bangu cipra na srana lo vi kuspe ne'i lo vi selgu'a
 3150	lo vi kuspe cu krefu cpacu lo fadni bangu cipra
 3151	xruti lo fadni bangu cipra
-3152	na cipra lo se cuxna
+3152	na cipra fi lo se cuxna
 3153	lo ca'o cipra cu denpa .i ki'u bo lo zaslerpoi na drani
 3154	ca'o denpa lo nu lo gafcku lerpoi cu drani
 3155	lo vi se facki ba'o se zanru ja se toljundi
@@ -262,7 +262,7 @@
 3262	lo lerpoi be lo stuzi sinxa po'u la'o gy. {0} .gy. ba'o zvati la'o gy. {1} .gy.
 3263	{0}%
 3264	li {0} ce'i lo cukta ba'o se tcidu · {1}
-3265	na djuno lo ni ba'o tcidu .i ko kargau lo selci'a pe lo tcidu porsi
+3265	na djuno fi lo ni ba'o tcidu .i ko kargau lo selci'a pe lo tcidu porsi
 3266	jmina lo stuzi sinxa
 3267	tcidu notci
 3268	gafygau lo notci

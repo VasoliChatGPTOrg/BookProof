@@ -2,9 +2,9 @@
 602	{0} — paqvamDaq
 603	{0} — CSS Segh motlh
 604	{0} — De'wI'Daq tu'be'lu'
-605	paq Hal chu'lu'pu'bogh neH. laDmeH nab SeH jIH meyrI'Hommey; tenwal permey, CSS lablu'bogh je SeHbe'.
+605	paq Hal chu'lu'pu'bogh neH. laDmeH nab SeH jIH HaStay'mey; tenwal permey, CSS lablu'bogh je SeHbe'.
 606	jIH yIlo'
-607	paq ngutlh Segh
+607	paq ngutlh tu'qom
 608	EPUB ngutlh HaSta
 609	bIng HeH
 610	botlh
@@ -20,7 +20,7 @@
 620	nav chuq 30% juSlaHbe' Hoch HeH.
 621	XML/CSS 'ay'mey SoQmoHmeH DuH yIchu'
 622	paq CSS yItlha'
-623	ngutlh Segh
+623	ngutlh tu'qom
 624	rurchuqbogh XML permey, CSS [ ] je tIwewmoH
 625	'elmeH tutmey · ghItlhHom choH Tab, Shift+Tab je
 626	HeHmey tIrapmoH
@@ -30,12 +30,12 @@
 630	nav chuq chong
 631	nav chuq SaS
 632	ngutlh HaSta
-633	laDmeH ngutlh Segh
+633	laDmeH ngutlh tu'qom
 634	laDmeH HeHmey
 635	ngutlh chuq rap
 636	ngutlh juvmeH mI', Daq chIm, mu'mey chuq SaS je wIv laDwI'; paq choHbe'chu'.
 637	1 paq mu'mey tIn law' bIng QInHom tIn puS.
-638	mu'tlhegh ghommey jojDaq Daq chIm 'ang mu'tlhegh ghom cha'DIch. chuq SaS, mu'mey lurgh je DawIvpu'DI', tlheghmey luwavlu'meH mIw 'ang je.
+638	mu'tlhegh meSmey jojDaq Daq chIm 'ang mu'tlhegh meS cha'DIch. chuq SaS, mu'mey lurgh je DawIvpu'DI', tlheghmey luwavlu'meH mIw 'ang je.
 639	tenwal juv
 640	qamHom Hutlh
 641	nav ngo'
@@ -55,12 +55,12 @@
 655	jIH wavlu'bogh nab · paq Hal chu'lu'pu'bogh
 656	yor HeH
 657	mu'mey chuq SaS 'aqroS (px)
-658	cha' HaSta Qorwagh 'ay'Daq ngutlh Segh rap, tInmoHmeH mI' rap, tut chuq SaS rap je tIlo'. mu'mey mob 'ang HeHmey. vebbogh mu'mey rap tay'moH Daqmey chIm. DuHmeychaj pol paq tIghmey PDF je.
+658	cha' HaSta Qorwagh 'ay'Daq ngutlh tu'qom rap, tInmoHmeH mI' rap, tut chuq SaS rap je tIlo'. mu'mey mob 'ang HeHmey. vebbogh mu'mey rap tay'moH Daqmey chIm. DuHmeychaj pol paq tIghmey PDF je.
 659	ngutlh juvmeH mI' (pt)
 660	ngutlh HaSta rap DuHmey
 661	juvmeH Seghmey
 662	Da'elmoHDI' ngutlhmey chIm tIlo'
-663	jIH meyrI'Hommey
+663	jIH HaStay'mey
 664	{0} jIH DuH
 665	Hal tlheghmey tIwav
 666	tInmoHmeH mI'
@@ -90,10 +90,10 @@
 690	PDF: choHvamvaD tenwal Daq tu'be'lu'pu'
 691	{0}: Hal chuqvam HurDaq taH wIv
 692	mu'mey luwIvlu'pu'bogh velqa' yItlhap
-693	latlh jIHDaq ghItlh choHlu'pu'; DachoHpa', mu'tlhegh ghomvam yIpoSmoHqa'.
+693	latlh jIHDaq ghItlh choHlu'pu'; DachoHpa', mu'tlhegh meSvam yIpoSmoHqa'.
 694	{0} · Qavbogh XHTML lugh 'ang nungbogh jIH. HaStaDaq DachoHqa'meH, Hal Qaghmey tIlughmoH.
 695	mung laDlu' neH · {0}. mu'mey tIwIv; velqa' DatlhapmeH, {1} yIlo', pagh Qorwagh DuH tetlh yIlo'. naDev paq mu'mey choHlaHbe' vay'.
-696	mu'tlhegh ghom yIwIv
+696	mu'tlhegh meS yIwIv
 697	ghItlh chu'lu'pu'bogh. 
 698	{0} · {1}
 699	{0} yISoQmoH
@@ -215,7 +215,7 @@
 815	pagh ghItlh wIvlu'pu'
 816	wavlu'
 817	velqa' DatlhapmeH pagh Dape'meH, ngoqDaq HaStaDaq ghap mu'mey tIwIv.
-818	mu'mey Dape'meH, choHmeH mIwDaq mu'tlhegh ghom yIpoSmoH, pagh ngoq yIlo'.
+818	mu'mey Dape'meH, choHmeH mIwDaq mu'tlhegh meS yIpoSmoH, pagh ngoq yIlo'.
 819	velqa' buqDaq mu'mey luwIvlu'pu'bogh lupe'lu'pu'.
 820	velqa' buqDaq mu'mey luwIvlu'pu'bogh velqa' lanlu'pu'.
 821	velqa' buq
@@ -229,7 +229,7 @@
 829	yI'elmoH
 830	tlhopDaq…
 831	'emDaq…
-832	mu'tlhegh ghom Daq chIm
+832	mu'tlhegh meS Daq chIm
 833	ngogh Dotlhmey
 834	wIvvo' yIchu'choHmoH
 835	tIgh chu'lu'pu'bogh
@@ -249,7 +249,7 @@
 849	rItlh ghom QIjmeH mu'mey
 850	rItlh ghom yIlI'
 851	rItlh ghom yIlab
-852	De' 'echlet yIlan…
+852	wa'chaw yIlan…
 853	velqa' buqvo'
 854	Unicode…
 855	Degh
@@ -277,7 +277,7 @@
 877	{1} ghItlhDaq tenwal Degh 'oHbe' #{0}'e'.
 878	{0}: DoSvam lo' cha' tenwal, latlh joq.
 879	body ngogh'a'mey jojDaq, ngogh'a' bI'reSDaq, bertlhamDaq ghap 'ay' wavwI' yIlan; cha' DopDaq mu'mey tu'nISlu'.
-880	latlh ghItlhDaq DavIHmoHmeH, mu'tlhegh ghomDaq, 'ay' pongDaq, latlh ngoghDaq ghap ghItlhmeH Degh yIlan, pagh ngoghmey tIwIv.
+880	latlh ghItlhDaq DavIHmoHmeH, mu'tlhegh meSDaq, 'ay' pongDaq, latlh ngoghDaq ghap ghItlhmeH Degh yIlan, pagh ngoghmey tIwIv.
 881	Doch {0} ({1}): {2}
 882	Doch vorgh patlh juSqu' Dochvam patlh; wa' patlh neH chaw'lu'.
 883	{1} ghItlhDaq ID {0} ghajbogh Doch tu'be'lu'.
