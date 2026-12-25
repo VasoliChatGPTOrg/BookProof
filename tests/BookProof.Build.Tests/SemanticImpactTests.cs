@@ -60,9 +60,6 @@ public sealed class SemanticImpactTests
         var regex = Path.Combine( generated, assembly, assembly + ".RegexGenerator", "RegexGenerator.g.cs" );
         var foreign = Path.Combine( project, assembly + ".dll" );
 
-        bool Accepts( string[] outputs, params string[] providers ) =>
-            CompilerIndex.CatalogOutputs( project, generated, [ "Localization/BookModelErrors.resx" ], outputs, providers );
-
         Assert.True( Accepts( [ regex, catalog ], analyzer ) );
         Assert.False( Accepts( [ regex, catalog ] ) );
         Assert.False( Accepts( [ regex, catalog ], foreign ) );
@@ -70,6 +67,10 @@ public sealed class SemanticImpactTests
         Assert.False( Accepts( [ regex ], analyzer ) );
         Assert.False( Accepts( [ catalog, "RegexGenerator.g.cs" ], analyzer ) );
         Assert.False( Accepts( [ catalog, regex, "Other.g.cs" ], analyzer ) );
+        return;
+
+        bool Accepts( string[] outputs, params string[] providers ) =>
+            CompilerIndex.CatalogOutputs( project, generated, [ "Localization/BookModelErrors.resx" ], outputs, providers );
     }
 
     private static readonly string CoreLibraryPath = Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), typeof( object ).Assembly.GetName().Name + ".dll" );
@@ -90,6 +91,17 @@ public sealed class SemanticImpactTests
         static SymbolFingerprint Read( string parameter, string body ) =>
             Assert.Single( Index( $"public class A {{ public int Value(int x = {parameter}) => {body}; }}" ).Symbols,
                 item => item.Id.Contains( "M:A.Value", StringComparison.Ordinal ) );
+    }
+
+    // #675 and #703. A dialog setter restricted to initialization changes the binary contract of derived views.
+    [ Fact ]
+    public void InitOnlySetterInvalidatesConsumers()
+    {
+        var mutable = Index( "public class View { public bool Resize { get; protected set; } }" );
+        var initial = Index( "public class View { public bool Resize { get; protected init; } }" );
+        var before = Assert.Single( mutable.Symbols, symbol => symbol.Id.EndsWith( "P:View.Resize", StringComparison.Ordinal ) );
+        var after = Assert.Single( initial.Symbols, symbol => symbol.Id == before.Id );
+        Assert.NotEqual( before.Contract, after.Contract );
     }
 
     // #703. A newly applicable overload or an extension method can change binding without editing the caller.

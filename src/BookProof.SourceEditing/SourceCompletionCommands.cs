@@ -4,7 +4,7 @@ namespace Vipl.BookProof.SourceEditing;
 public sealed class SourceCompletionCommands( Func<SourceEditingSession?> current, Func<BookSide, string, bool> hasEditor, Func<string, string> text )
 {
     public const string Complete = "source-complete";
-    public const string Automatic = "source-auto-complete";
+    private const string Automatic = "source-auto-complete";
     private const string Stylesheet = "stylesheet";
 
     public static SourceShortcut Shortcut { get; } = new( ConsoleKey.Spacebar );

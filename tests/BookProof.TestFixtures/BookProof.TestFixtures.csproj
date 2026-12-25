@@ -4,6 +4,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../BookProof.Document.TestFixtures/BookProof.Document.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../../src/BookProof.Markup/BookProof.Markup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />

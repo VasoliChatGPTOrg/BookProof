@@ -6,7 +6,10 @@ namespace Vipl.BookProof.App.Tests;
 /// <summary>Replaces individual pickers and writers for one test window and uses the native storage for the rest.</summary>
 internal sealed class ScriptedStorage : IWorkspaceStorage
 {
-    private readonly WorkspaceStorage _native = new();
+    // #575: the working copies of picked documents, kept apart from those of the application.
+    internal PickedDocuments Documents { get; set; } = new( Path.Combine( Path.GetTempPath(), "bookproof-documents-" + Guid.NewGuid() ) );
+
+    private WorkspaceStorage Native => field ??= new( Documents );
 
     internal Func<string, string[], Task<string?>>? Pick { get; set; }
 
@@ -34,74 +37,80 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     internal Func<IReadOnlyList<NamedStyle>, string, Task>? WriteStyleLibrary { get; set; }
 
     public Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns )
-        => Pick?.Invoke( title, patterns ) ?? _native.PickAsync( storage, title, patterns );
+        => Pick?.Invoke( title, patterns ) ?? Native.PickAsync( storage, title, patterns );
 
-    public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => _native.ReadImageAsync( path, ct );
+    public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => Native.ReadImageAsync( path, ct );
 
-    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => ReadResource?.Invoke( path, ct ) ?? _native.ReadResourceAsync( path, ct );
+    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => ReadResource?.Invoke( path, ct ) ?? Native.ReadResourceAsync( path, ct );
 
     public Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
-        => SavePath?.Invoke( name, pattern ) ?? _native.SavePathAsync( storage, name, pattern );
+        => SavePath?.Invoke( name, pattern ) ?? Native.SavePathAsync( storage, name, pattern );
 
     // #686 (reference export from the browser build): a test window given a save picker of its own saves as the browser does,
     // into the picker's file instead of a path; the picker answers with a file or with null for a cancelled save.
     internal Func<string, Task<IPickedFile?>>? SaveEpubFile { get; set; }
 
-    public bool SavesToPaths => SaveEpubFile is null && _native.SavesToPaths;
+    public Task RefreshAsync( IStorageProvider storage, string path ) => Documents.RefreshAsync( path );
+
+    public bool CanWrite( string path ) => Native.CanWrite( path );
+
+    public bool SavesToPaths => SaveEpubFile is null && Native.SavesToPaths;
 
     public Task<IPickedFile?> SaveEpubFileAsync( IStorageProvider storage, string name )
-        => SaveEpubFile?.Invoke( name ) ?? _native.SaveEpubFileAsync( storage, name );
+        => SaveEpubFile?.Invoke( name ) ?? Native.SaveEpubFileAsync( storage, name );
 
     public Task SaveProjectAsync( ReviewProject project, string path )
-        => SaveProject?.Invoke( project, path ) ?? _native.SaveProjectAsync( project, path );
+        => SaveProject?.Invoke( project, path ) ?? Native.SaveProjectAsync( project, path );
 
     // Since 016e03c1, without an issue, a scripted writer replaces the native one for a test window and the native one
     // writes otherwise. Issue #500 (TD-53): the choice is made before either writer runs, so exactly one of them receives
     // the protected paths and enumerates them.
     public Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths )
-        => WriteRevision is { } write ? write( revision, path, protectedPaths ) : _native.WriteRevisionAsync( revision, path, protectedPaths );
+        => WriteRevision is { } write ? write( revision, path, protectedPaths ) : Native.WriteRevisionAsync( revision, path, protectedPaths );
 
     // #659, #608: inject an editor change after writing the reference copy but before reporting completion.
     internal Action? RevisionBytesWritten { get; set; }
 
     public async Task WriteRevisionBytesAsync( Book revision, string path, IEnumerable<string?> protectedPaths, Func<Task<byte[]>> export )
     {
-        await _native.WriteRevisionBytesAsync( revision, path, protectedPaths, export );
+        await Native.WriteRevisionBytesAsync( revision, path, protectedPaths, export );
         RevisionBytesWritten?.Invoke();
     }
 
     public Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths )
-        => WriteReport is { } write ? write( report, path, protectedPaths ) : _native.WriteReportAsync( report, path, protectedPaths );
+        => WriteReport is { } write ? write( report, path, protectedPaths ) : Native.WriteReportAsync( report, path, protectedPaths );
 
     public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths )
-        => WriteStyleLibrary?.Invoke( styles, path ) ?? _native.WriteStyleLibraryAsync( styles, path, protectedPaths );
+        => WriteStyleLibrary?.Invoke( styles, path ) ?? Native.WriteStyleLibraryAsync( styles, path, protectedPaths );
 
-    public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => _native.WriteWorkspaceAsync( workspace, path, protectedPaths );
+    public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => Native.WriteWorkspaceAsync( workspace, path, protectedPaths );
 
     // #648 (2d15ab14). The writer may return after a second view has replaced the project plan.
     internal Action? AutomationPlanWritten { get; set; }
 
     public async Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths )
     {
-        await _native.WriteAutomationPlanAsync( plan, path, protectedPaths );
+        await Native.WriteAutomationPlanAsync( plan, path, protectedPaths );
         AutomationPlanWritten?.Invoke();
     }
 
-    public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => _native.WriteTransformRulesAsync( serialized, path, protectedPaths );
+    public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => Native.WriteTransformRulesAsync( serialized, path, protectedPaths );
 
-    public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintProfileAsync( profile, path, protectedPaths );
+    public Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths ) => Native.WriteAutomationReportAsync( report, path, protectedPaths );
 
-    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintPdfAsync( pdf, path, protectedPaths );
+    public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => Native.WritePrintProfileAsync( profile, path, protectedPaths );
 
-    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintReportAsync( report, path, protectedPaths );
+    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => Native.WritePrintPdfAsync( pdf, path, protectedPaths );
 
-    public Task WritePrintDiagnosticsAsync( byte[] diagnostics, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintDiagnosticsAsync( diagnostics, path, protectedPaths );
+    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) => Native.WritePrintReportAsync( report, path, protectedPaths );
 
-    public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => _native.WriteReviewReportAsync( report, path, protectedPaths );
+    public Task WritePrintDiagnosticsAsync( byte[] diagnostics, string path, IEnumerable<string?> protectedPaths ) => Native.WritePrintDiagnosticsAsync( diagnostics, path, protectedPaths );
+
+    public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => Native.WriteReviewReportAsync( report, path, protectedPaths );
 
     public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )
-        => _native.WriteBookDesignAsync( design, palette, path, protectedPaths );
+        => Native.WriteBookDesignAsync( design, palette, path, protectedPaths );
 
     public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths )
-        => _native.WriteProofingDictionaryAsync( path, language, entries, protectedPaths );
+        => Native.WriteProofingDictionaryAsync( path, language, entries, protectedPaths );
 }

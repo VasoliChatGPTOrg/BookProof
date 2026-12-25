@@ -1,10 +1,13 @@
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Projects;
+using Vipl.BookProof.SourceModel;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
 
 // #654 and #581. The window owns controls, so this host rejects any attempt to use a Code editor in Design.
-internal sealed class DesignSelectionHost( EditingSession session, List<string>? log = null ) : ISourceSelectionHost, ISourceEditHost, IDisposable
+public sealed class DesignSelectionHost( EditingSession session, List<string>? log = null ) : ISourceSelectionHost, ISourceEditHost, IDisposable
 {
     private readonly SourceCommandWorkflows _commands = new();
     private readonly LatestOperation _transforms = new();

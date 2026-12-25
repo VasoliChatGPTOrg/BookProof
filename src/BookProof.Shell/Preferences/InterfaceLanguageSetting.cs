@@ -68,7 +68,7 @@ public sealed class InterfaceLanguageSetting( string settingsPath )
     }
 
     /// <summary>The culture of numbers and dates: the system's for System, otherwise the one that goes with the language.</summary>
-    public static CultureInfo Formatting( InterfaceLanguage language, CultureInfo system ) =>
+    private static CultureInfo Formatting( InterfaceLanguage language, CultureInfo system ) =>
         language.Locale is null ? system : Shown( language, system ).FormattingCulture( system );
 
     /// <summary>The interface culture the saved language selects on this system.</summary>
@@ -102,8 +102,22 @@ public sealed class InterfaceLanguageSetting( string settingsPath )
         }
     }
 
-    private static bool HasCatalog( InterfaceLocale locale ) => locale == InterfaceLocales.English
-        || ShellText.Resources.GetResourceSet( CultureInfo.GetCultureInfo( locale.Catalog ), createIfNotExists: true, tryParents: false ) is not null;
+    private static bool HasCatalog( InterfaceLocale locale )
+    {
+        if ( locale == InterfaceLocales.English )
+            return true;
+        CultureInfo catalog;
+        try
+        {
+            catalog = CultureInfo.GetCultureInfo( locale.Catalog );
+        }
+        catch ( CultureNotFoundException )
+        {
+            // #675: Windows can reject a catalog name such as la-CLASSIC even when another language is selected.
+            return false;
+        }
+        return ShellText.Resources.GetResourceSet( catalog, createIfNotExists: true, tryParents: false ) is not null;
+    }
 
     private static bool Finds( CultureInfo culture, CultureInfo wanted )
     {

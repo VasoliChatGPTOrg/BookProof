@@ -11,7 +11,7 @@ namespace Vipl.BookProof.View.TestFixtures;
 public static class FingerGestures
 {
     /// <summary>The moves that the platform reports while a finger drags something, and while it flicks a page.</summary>
-    public const int SlowMoves = 30;
+    private const int SlowMoves = 30;
     public const int FastMoves = 4;
 
     /// <summary>More taps than even a busy machine needs until two of them follow each other as fast as a person taps.</summary>

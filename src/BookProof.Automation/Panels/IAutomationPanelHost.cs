@@ -29,5 +29,9 @@ public interface IAutomationPanelHost
 
     Task WritePlanAsync( AutomationPlan plan, string path );
 
+    Task<string?> SaveReportPathAsync();
+
+    Task WriteReportAsync( AutomationRunReport report, string path );
+
     Task RefreshEditorsAsync();
 }

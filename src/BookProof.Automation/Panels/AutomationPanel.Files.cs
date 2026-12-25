@@ -29,4 +29,16 @@ public sealed partial class AutomationPanel
             host.Report( result.Refusal ?? ControlsText.Format( AutomationText.AutomationExported, result.Plan.Stages.Length, result.FileName ) );
         }
     }
+
+    public async Task ExportReportAsync()
+    {
+        if ( host.CommandRefused( AutomationCommands.Report ) || Automation is not { } automation )
+            return;
+        var changes = automation.Preview?.Changes.Length ?? 0;
+        var result = await automation.ExportReportAsync( host.SaveReportPathAsync, host.WriteReportAsync );
+        if ( result is not null )
+        {
+            host.Report( result.Refusal ?? ControlsText.Format( AutomationText.AutomationReportExported, changes, result.FileName ) );
+        }
+    }
 }

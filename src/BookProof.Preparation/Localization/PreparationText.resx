@@ -18,6 +18,9 @@
   <data name="ChooseAutomationPlanDestination" xml:space="preserve">
     <value>Choose a .bpautomation file for the automation plan.</value>
   </data>
+  <data name="ChooseAutomationReportDestination" xml:space="preserve">
+    <value>Choose a .json file for the dry run report.</value>
+  </data>
   <data name="ChooseTransformRulesDestination" xml:space="preserve">
     <value>Choose a .bprules file for the rules.</value>
   </data>
@@ -236,6 +239,9 @@
   </data>
   <data name="TheTransformRulesFileIsTooLarge" xml:space="preserve">
     <value>The transform rules file is larger than {0} characters.</value>
+  </data>
+  <data name="TheAutomationReportMustUseADifferentPath" xml:space="preserve">
+    <value>The dry run report must be saved to a different file than an open book or source.</value>
   </data>
   <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
     <value>The rules must be saved to a different file than an open book or source.</value>

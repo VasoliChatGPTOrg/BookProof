@@ -1,6 +1,6 @@
 # Build and test tools (#675)
 
-Inventory at `445bd037e`. Git history contains 37 deleted Python paths under
+Inventory at `15e1c18d3`. Git history contains 37 deleted Python paths under
 `scripts/` and 38 under `tests/`. None remain tracked. Third-party submodules
 are inventoried by commit. Historical measurement commands in documentation
 refer to their original revisions.
@@ -46,7 +46,7 @@ helpers in `verification-summary/` serve these purposes.
 
 ## Test entry points
 
-Of 77 test projects, 71 import `build/test-host/Tests.props` and six provide
+Of 80 projects under `tests/`, 71 import `build/test-host/Tests.props` and nine provide
 fixtures. Use `dotnet test` for discovery and execution. The twelve workspace
 files named `Program.cs` contain xUnit tests. The App test executable handles
 captures and probes and delegates test execution to xUnit. The trimmed Reading
@@ -65,6 +65,7 @@ Run from the repository root after adding a script, test project or build entry 
 ```sh
 git ls-files scripts .github/actions tests/browser tests/runners
 git grep -l 'Tests.props' -- 'tests/*/*.csproj'
+git grep -L 'Tests.props' -- 'tests/*/*.csproj'
 git log --diff-filter=D --format= --name-only -- '*.py' | sort -u
 node --test .github/actions/verification-summary/*.test.cjs
 ```
@@ -73,3 +74,32 @@ The [toolchain policy](../.github/actions/verification-summary/toolchain.test.cj
 checks tracked Python paths, dependency files and invocations in workflow,
 script and build files, including MSBuild packaging projects and publish profiles.
 It does not inspect untracked files or execute commands extracted from source.
+
+## Verification cost after the migration
+
+The [MOD-01 baseline](design/MODULE-INVENTORY-644.md#8-baseline-metrics)
+records 59.1 minutes elapsed and 165.1 runner minutes for build 855.
+That included integration and a failed desktop job. The table below covers
+only module workers. It cannot establish an end-to-end speedup.
+
+| GitHub checks | Packages reused in preparation | Workers passed / started | Elapsed | Runner minutes | Qodana | CodeQL including tracing | InspectCode | Test execution |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2518](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7993045442) · two leaves | 59 | 2 / 2 | 11m 17s | 18.82 | 7.01 | 3.91 | 1.87 | 0.25 |
+| [2529](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7995472875) · shared contracts and UI | 21 | 38 / 40 | 85m 24s | 411.87 | 152.98 | 84.61 | 43.17 | 4.79 |
+| [2606](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8009655508) · SDK update | 0 | 61 / 61 | 125m 25s | 569.70 | 201.58 | 122.30 | 57.24 | 6.52 |
+| [2621](https://github.com/VasoliChatGPTOrg/BookProof/issues/670#issuecomment-8014229274) · multiple source changes | 3 | 58 / 58 | 114m 24s | 517.88 | 183.10 | 108.62 | 52.52 | 5.99 |
+
+Use the [timing commands](CI-ARTIFACTS.md#module-timings) with the saved job
+list and logs from the same attempt. Elapsed time runs from the first worker
+start to the last finish. The last four columns show selected phases in runner
+minutes, summed across source and test projects. Job totals include setup and
+artifact transfer. Worker success alone does not establish application acceptance.
+
+In 2518 only Reading production code and the Lexicon test changed across the
+[accumulated pushes](https://github.com/VasoliChatGPTOrg/BookProof/compare/b6912a360...8e07f2cc1).
+Neither had downstream module consumers. No unrelated worker ran. The Lexicon
+worker still inspected production code. Later test-only changes reused verified
+binaries while running the updated tests. The [Core job](https://github.com/VasoliChatGPTOrg/BookProof/issues/703#issuecomment-8014804110)
+took 311 seconds versus 468 for its original build and
+[Markup](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8015001040)
+took 225 versus 519. Job times include variation in runner performance.

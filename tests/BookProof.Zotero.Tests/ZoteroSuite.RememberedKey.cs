@@ -157,7 +157,9 @@ public sealed partial class ZoteroSuite
         store.RefuseReads = true;
         var sent = api.Requests.Count;
         var locked = device.Start();
-        await Assert.ThrowsAsync<CredentialStoreException>( () => Refresh( locked ) );
+        // #675 and #603. Preserve the scripted native refusal code across a lazy read after restart.
+        var refusal = await Assert.ThrowsAsync<CredentialStoreException>( () => Refresh( locked ) );
+        Assert.Equal( - 128, refusal.PlatformCode );
         Assert.True( locked.Status is null && locked.KeyRemembered && api.Requests.Count == sent, "A refused read sent something or forgot the choice" );
         store.RefuseReads = false;
 

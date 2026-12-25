@@ -115,7 +115,7 @@ public sealed record PrintSettingDefinition( string Key,
     public const int MaximumTextLength = 64 * 1024;
 
     /// <summary>The longest name an open choice accepts, such as the name of an installed font family.</summary>
-    public const int MaximumNameLength = 256;
+    private const int MaximumNameLength = 256;
 
     /// <summary>Whether a print uses the setting, rather than only the interface.</summary>
     public bool Printed => !InterfaceOnly;

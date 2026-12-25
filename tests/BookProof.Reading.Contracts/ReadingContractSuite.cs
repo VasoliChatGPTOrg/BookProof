@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Startup;
@@ -19,7 +20,7 @@ using Vipl.BookProof.UI.Localization;
 
 namespace Vipl.BookProof.Reading.Contracts;
 
-internal sealed class ReadingContractSuite : BookFixtureSuite
+internal abstract class ReadingContractSuite : BookFixtureSuite
 {
     private static ServiceProvider OpenReader( EditionText text )
     {
@@ -331,9 +332,12 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             .ToHashSet( StringComparer.OrdinalIgnoreCase );
         expected.Add( "BookProof.Reading.Contracts.dll" );
         expected.Add( "BookProof.TestFixtures.dll" );
+        // #675. BookFixtureSuite inherits PortableBookFixtures from the shared document test assembly.
+        expected.Add( "BookProof.Document.TestFixtures.dll" );
         var delivered = files.OfType<string>().Where( file => file.StartsWith( "BookProof.", StringComparison.OrdinalIgnoreCase ) &&
             file.EndsWith( ".dll", StringComparison.OrdinalIgnoreCase ) && !file.EndsWith( ".resources.dll", StringComparison.OrdinalIgnoreCase ) ).ToArray();
-        Check( expected.SetEquals( delivered ), string.Join( ", ", delivered ) );
+        expected.SymmetricExceptWith( delivered );
+        Check( expected.Count == 0, string.Join( ", ", expected ) );
         Check( !files.Contains( "BookProof.dll" ) );
         Check( files.Contains( "BookProof.Reading.dll" ) && files.Contains( "BookProof.Workspaces.Reading.dll" ) );
         foreach ( var excluded in new[]
@@ -352,6 +356,10 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
     /// <summary>Beside the .NET runtime of a self-contained output, a reader delivers only the libraries that shape and draw text.</summary>
     internal static Task CheckNativeLibraries()
     {
+        // #671 and #675. Portable test builds omit the RID. A published reader must match its native host.
+        var manifest = ReadingStudioModules.Manifest;
+        Check( manifest.TargetFramework == "net11.0", manifest.TargetFramework );
+        Check( manifest.RuntimeIdentifier.Length == 0 || manifest.RuntimeIdentifier == RuntimeInformation.RuntimeIdentifier, manifest.RuntimeIdentifier );
         string[] drawing = [ "libHarfBuzzSharp", "libSkiaSharp" ];
         string[] runtime = [ "libSystem.", "libclr", "libcoreclr", "libhostfxr", "libhostpolicy", "libmscor" ];
         var native = Path.DirectorySeparatorChar + "native" + Path.DirectorySeparatorChar;

@@ -55,6 +55,26 @@ function selector(files) {
   };
 }
 
+// #675. Keep the original binary key when a fixture moves from linked source to a test library.
+// Only the production key uses these historical names. Test receipts always use the current paths and bytes.
+function binaryEntry(entry) {
+  const documents = 'tests/BookProof.Document.TestFixtures';
+  if (!entry.inputs) return entry;
+  const previousLinks = new Map([
+    ['tests/BookProof.ReviewEngine.TestFixtures', ['ReviewEngine', 'ComparisonFixtures.cs']],
+    ['tests/BookProof.SourceEditing.TestFixtures', ['SourceEditing', 'DesignSelectionHost.cs']]
+  ]);
+  const fixtures = 'tests/BookProof.TestFixtures';
+  const linked = entry.id === 'BookProof.Module.PrintModel' ? ['DocumentFixtures.cs', 'PortableBookFixtures.cs'] : ['DocumentFixtures.cs'];
+  const previous = entry.inputs.includes(fixtures) ? [] : linked.map(file => fixtures + '/' + file);
+  return {...entry, inputs: entry.inputs.flatMap(path => {
+    if (path === documents) return previous;
+    if (!previousLinks.has(path)) return [path];
+    const [owner, file] = previousLinks.get(path);
+    return entry.id === 'BookProof.Module.' + owner ? [] : ['tests/BookProof.' + owner + '.Tests/' + file];
+  })};
+}
+
 function plan(registry, files) {
   if (registry.schema !== 1 || !Array.isArray(registry.modules)) throw new Error('Unsupported module registry schema');
   const select = selector(files);
@@ -112,9 +132,9 @@ function plan(registry, files) {
     const fingerprint = digest({module: entry, files: source, dependencies: resolved});
     // #670. Fixtures and the test host are consumed only by test projects.
     const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
-    const localInputs = {module: entry, files: select([...shared, ...production])};
+    const localInputs = {module: binaryEntry(entry), files: select([...shared, ...production])};
     const binary = digest({...localInputs, dependencies: resolved});
-    const configuration = digest({module: entry, files: Object.fromEntries(Object.entries(localInputs.files)
+    const configuration = digest({module: localInputs.module, files: Object.fromEntries(Object.entries(localInputs.files)
       .filter(([path]) => !path.startsWith(posix.dirname(entry.project) + '/') || !path.endsWith('.cs')))});
     const item = {...entry, fingerprint, binary, configuration, local: digest(localInputs), version: entry.version + '-ci.h' + binary.slice(0, 32),
       resolved_dependencies: resolved, submodules: pins(source)};
@@ -138,12 +158,13 @@ function plan(registry, files) {
     has_prebuilt_print: entries.some(entry => entry.project === 'src/BookProof.Print/BookProof.Print.csproj')};
 }
 
-// #703, #675. Catalog and opaque-reference evidence plus syntax-only indexer cleanup. This does
+// #703, #675. Advisory impact records, indexer evidence and integration-only Qodana cache settings. This does
 // not change any completed package, mandatory check or source fingerprint. An old receipt
 // without the reference set still falls back to fresh work. Match the reviewed files only.
 function policyInputs(files, policy) {
   const paths = ['scripts/module-plan.cjs', 'scripts/semantic-impact.cjs', 'tools/BookProof.ModuleBuild/CompilerIndex.cs',
-    'tools/BookProof.ModuleBuild/BindingSurface.cs'];
+    'tools/BookProof.ModuleBuild/BindingSurface.cs', '.github/workflows/qodana.yml', 'scripts/module-worker.cjs',
+    'tools/BookProof.ModuleBuild/PackageStore.Worker.cs'];
   if (!policy || Object.keys(policy).length !== paths.length || paths.some(path =>
     !policy[path] || files[path]?.[0] !== '100644' || files[path][1] !== policy[path].blob ||
     !/^[a-f0-9]{40}$/.test(policy[path].previous))) return files;

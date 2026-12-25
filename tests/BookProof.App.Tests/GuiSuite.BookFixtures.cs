@@ -347,10 +347,10 @@ public abstract partial class GuiSuite
     /// </summary>
     private protected static void DoubleClickAt( Window window, Point point )
     {
-        const int MostPresses = 12;
+        const int mostPresses = 12;
         var counted = 0;
         window.AddHandler( InputElement.PointerPressedEvent, Count, RoutingStrategies.Tunnel );
-        for ( var press = 0; press < MostPresses && counted < 2; press ++ )
+        for ( var press = 0; press < mostPresses && counted < 2; press ++ )
         {
             window.MouseDown( point, MouseButton.Left );
             window.MouseUp( point, MouseButton.Left );
@@ -638,9 +638,9 @@ public abstract partial class GuiSuite
     }
 
     /// <summary>The shared dialog shell's action row and its buttons in reading order.</summary>
-    private protected static ( StackPanel Row, Button[] Buttons ) ShellActions( Window dialog )
+    private protected static ( Panel Row, Button[] Buttons ) ShellActions( Window dialog )
     {
-        var actions = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
+        var actions = dialog.GetVisualDescendants().OfType<WrapPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
         return ( actions, [ .. actions.Children.OfType<Button>() ] );
     }
 }

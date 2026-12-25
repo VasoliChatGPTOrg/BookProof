@@ -9,8 +9,6 @@ public sealed record PrintRibbonCommand( PrintRibbonBinding Binding, string Titl
 {
     public string Id => Binding.Id;
 
-    public int Issue => Binding.Issue;
-
     public string Label => ShortLabel ?? Title;
 
     public bool Checkable => Binding.Checkable;

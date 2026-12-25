@@ -54,7 +54,7 @@ public sealed partial class ZoteroSuite
             () => revision,
             new( Record( "citation-library" ), Record( "zotero-update-records" ), Record( "zotero-connect" ), Record( "zotero-web-connect" ), Record( "zotero-web-refresh" ), Record( "zotero-web-disconnect" ) ) );
         var browse = bindings[ "citation-library" ];
-        var update = bindings[ "zotero-update-records" ];
+        var update = bindings[ ZoteroCommandState.UpdateRecords ];
         Assert.True( browse.Reason() == ZoteroUiText.ZoteroConnectFirst && update.Reason() == ZoteroUiText.ZoteroConnectFirst && calls.Count == 0 );
         desktop.Remember( true );
         Assert.True( browse.Reason() == revision && update.Reason() == revision && bindings[ "zotero-connect" ].Reason() is null );

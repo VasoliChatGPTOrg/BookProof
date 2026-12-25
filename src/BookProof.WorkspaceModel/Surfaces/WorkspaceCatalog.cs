@@ -35,6 +35,14 @@ public sealed record WorkspaceDescriptor( WorkspaceKind Kind,
     /// </summary>
     public ImmutableArray<string> Panes { get; init; } = [];
 
+    // Equivalent registrations can allocate their own arrays. Tab order and the frontmost pane still matter.
+    public bool Equals( WorkspaceDescriptor? other ) =>
+        other is not null && Kind == other.Kind && Mode == other.Mode && First == other.First && Arrangement == other.Arrangement
+        && ContentEquality.Same( Tabs, other.Tabs ) && ContentEquality.Same( Optional, other.Optional ) && ContentEquality.Same( Panes, other.Panes );
+
+    public override int GetHashCode() =>
+        HashCode.Combine( Kind, Mode, First, Arrangement, ContentEquality.Hash( Tabs ), ContentEquality.Hash( Optional ), ContentEquality.Hash( Panes ) );
+
     /// <summary>Whether the workspace can show the tab at all, in its header or on request.</summary>
     public bool Offers( StudioRibbonTab tab ) => Tabs.Contains( tab ) || Optional.Contains( tab );
 }

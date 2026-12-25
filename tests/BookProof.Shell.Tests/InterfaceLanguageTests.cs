@@ -62,6 +62,21 @@ public sealed class InterfaceLanguageTests : IDisposable
         Assert.Equal( InterfaceLocales.English, InterfaceLanguageSetting.Shown( InterfaceLanguage.System, absent.InterfaceCulture ) );
     }
 
+    // #675, Windows demo 2669: probing la-CLASSIC must not stop startup or rewrite a choice saved on another platform.
+    [ Fact ]
+    public void ClassicalLatinPreferenceSurvivesAnUnavailableCatalog()
+    {
+        const string saved = "\"la-x-classic\"";
+        File.WriteAllText( SettingsPath, saved );
+        var setting = new InterfaceLanguageSetting( SettingsPath );
+        var requested = setting.Saved.Locale;
+        Assert.NotNull( requested );
+        Assert.Equal( "la-x-classic", requested.Tag );
+        var shown = InterfaceLanguageSetting.Available.Contains( requested ) ? requested : InterfaceLocales.English;
+        Assert.Equal( shown.InterfaceCulture, setting.SavedCulture );
+        Assert.Equal( saved, File.ReadAllText( SettingsPath ) );
+    }
+
     // #60 and #521. System shows Serbian in the script its culture means, whichever name the operating system uses.
     [ Theory ]
     [ InlineData( "sr", "sr-Cyrl-RS" ) ]

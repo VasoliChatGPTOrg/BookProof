@@ -43,18 +43,20 @@ internal static class CompilerIndex
         {
             return false;
         }
-        if ( outputs.Length == expected.Count + 1 )
+        if ( outputs.Length != expected.Count + 1 )
         {
-            const string assembly = "System.Text.RegularExpressions.Generator";
-            var pack = Path.GetFullPath( Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", "..", "packs",
-                "Microsoft.NETCore.App.Ref", Environment.Version.ToString(), "analyzers", "dotnet", "cs" ) );
-            var providers = analyzers.Where( file => Path.GetFileName( file ) == assembly + ".dll" );
-            if ( !providers.SequenceEqual( [ Path.Combine( pack, assembly + ".dll" ) ] ) )
-            {
-                return false;
-            }
-            expected.Add( Path.Combine( generated, assembly, assembly + ".RegexGenerator", "RegexGenerator.g.cs" ) );
+            return expected.SetEquals( outputs );
         }
+
+        const string assembly = "System.Text.RegularExpressions.Generator";
+        var pack = Path.GetFullPath( Path.Combine( RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", "..", "packs",
+            "Microsoft.NETCore.App.Ref", Environment.Version.ToString(), "analyzers", "dotnet", "cs" ) );
+        var providers = analyzers.Where( file => Path.GetFileName( file ) == assembly + ".dll" );
+        if ( !providers.SequenceEqual( [ Path.Combine( pack, assembly + ".dll" ) ] ) )
+        {
+            return false;
+        }
+        expected.Add( Path.Combine( generated, assembly, assembly + ".RegexGenerator", "RegexGenerator.g.cs" ) );
         return expected.SetEquals( outputs );
     }
 

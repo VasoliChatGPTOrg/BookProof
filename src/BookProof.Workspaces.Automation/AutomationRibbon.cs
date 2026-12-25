@@ -4,7 +4,7 @@ namespace Vipl.BookProof.Workspaces.Automation;
 
 /// <summary>
 /// The Automation workspace's own ribbon (#598, the V17 reference): Plan (the Automation panel, plan file import and export)
-/// and Run (the dry run of the plan and Apply of its chosen stages). Stages are edited in the panel; every command keeps the
+/// and Run (the dry run of the plan, Apply of its chosen stages and the report of the run). Stages are edited in the panel; every command keeps the
 /// refusals of the session's guarded automation path.
 /// </summary>
 internal static class AutomationRibbon
@@ -19,12 +19,13 @@ internal static class AutomationRibbon
         RibbonGroupContent Plan() => new( text( "RibbonAutomationPlan" ),
             0,
             new RibbonButton( "panel-automation", text( "AutomationPanel" ), "panels", RibbonCommandSize.Large ),
-            new RibbonColumn( new RibbonButton( "automation-import", text( "AutomationImport" ), "download", RibbonCommandSize.Small ),
-                new RibbonButton( "automation-export", text( "AutomationExport" ), "upload", RibbonCommandSize.Small ) ) );
+            new RibbonColumn( Small( "automation-import", "AutomationImport", "download" ), Small( "automation-export", "AutomationExport", "upload" ) ) );
 
         RibbonGroupContent Run() => new( text( "RibbonAutomationRun" ),
             0,
             new RibbonButton( "automation-dry-run", text( "AutomationDryRun" ), "skip", RibbonCommandSize.Large, Primary: true ),
-            new RibbonColumn( new RibbonButton( "automation-apply", text( "AutomationApply" ), "apply-next", RibbonCommandSize.Small ) ) );
+            new RibbonColumn( Small( "automation-apply", "AutomationApply", "apply-next" ), Small( "automation-report", "AutomationReport", "export-epub" ) ) );
+
+        RibbonButton Small( string id, string titleKey, string icon ) => new( id, text( titleKey ), icon, RibbonCommandSize.Small );
     }
 }

@@ -14,6 +14,12 @@ internal interface IWorkspaceStorage
 
     Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern );
 
+    /// <summary>Reads again what an earlier session chose, where the path stands for a document of the system (#575).</summary>
+    Task RefreshAsync( IStorageProvider storage, string path );
+
+    /// <summary>Whether a save to the path still reaches the place that was chosen.</summary>
+    bool CanWrite( string path );
+
     /// <summary>
     /// Whether file commands save to paths the application writes itself. Not so in the browser, where a save picker gives a file the
     /// browser stores or downloads and the application never sees a path.
@@ -40,6 +46,8 @@ internal interface IWorkspaceStorage
     Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths );
 
     Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths );
+
+    Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths );
 
     Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths );
 

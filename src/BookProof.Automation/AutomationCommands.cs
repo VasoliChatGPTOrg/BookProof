@@ -7,12 +7,14 @@ public sealed class AutomationCommands( Func<AutomationSession?> current, Func<s
     public const string Apply = "automation-apply";
     public const string Import = "automation-import";
     public const string Export = "automation-export";
+    public const string Report = "automation-report";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [
         ( DryRun, "AutomationDryRun", "skip" ),
         ( Apply, "AutomationApply", "apply-next" ),
         ( Import, "AutomationImport", "download" ),
-        ( Export, "AutomationExport", "upload" )
+        ( Export, "AutomationExport", "upload" ),
+        ( Report, "AutomationReport", "export-epub" )
     ];
 
     internal static string StageTitle( AutomationStageKind kind ) => kind switch
@@ -24,13 +26,14 @@ public sealed class AutomationCommands( Func<AutomationSession?> current, Func<s
     };
 
     /// <summary>Register one atomic group on the shared router. Each invocation checks the active view.</summary>
-    public ImmutableArray<string> Register<T>( CommandRegistry<T> router, Func<Task> dryRun, Func<Task> apply, Func<Task> import, Func<Task> export )
+    public ImmutableArray<string> Register<T>( CommandRegistry<T> router, Func<Task> dryRun, Func<Task> apply, Func<Task> import, Func<Task> export, Func<Task> report )
         where T : ICommandDeclaration => router.RegisterGroup( () =>
     {
         router.Register( DryRun, dryRun, () => Unavailable( DryRun ) );
         router.Register( Apply, apply, () => Unavailable( Apply ) );
         router.Register( Import, import, () => Unavailable( Import ) );
         router.Register( Export, export, () => Unavailable( Export ) );
+        router.Register( Report, report, () => Unavailable( Report ) );
     } );
 
     private string? Unavailable( string id )
@@ -42,9 +45,10 @@ public sealed class AutomationCommands( Func<AutomationSession?> current, Func<s
         {
             DryRun or Apply when revisionUnavailable() is { } reason => reason,
             DryRun or Export when session.Plan.Stages.IsEmpty => text( "AutomationPlanEmpty" ),
-            DryRun or Apply when session.Running => text( "AutomationDryRunRunning" ),
+            DryRun or Apply or Report when session.Running => text( "AutomationDryRunRunning" ),
             Apply when session.Preview is { } preview => preview.Refusal ?? ( stageChosen() ? null : text( "AutomationNoStageChosen" ) ),
             Apply => text( "AutomationDryRunFirst" ),
+            Report when session.Preview is null => text( "AutomationDryRunFirst" ),
             _ => null
         };
     }

@@ -11,6 +11,42 @@ public sealed partial class PrintModelSuite
 
     private static PrintArtifacts PrintOfPages( int pages, params ( string Key, object Value )[] settings ) => new( [], [], pages, 420, 595, PrintPlan( pages, settings ), [], [] );
 
+    // #675, #591. A preview can reconstruct page metadata while retaining the original PDF buffers.
+    [ Fact ]
+    public void ComparesPrintMetadataInPageOrder()
+    {
+        var print = PrintOfPages( 2 ) with
+        {
+            PagesPdf = [ 1 ],
+            PageTexts = [ "first", "second" ],
+            PageSources = [ [ new( "chapter.xhtml", "intro" ) ], default ]
+        };
+        var copy = print with
+        {
+            PageTexts = [ "first", "second" ],
+            PageSources = [ [ new( "chapter.xhtml", "intro" ) ], default ]
+        };
+
+        Assert.Equal( print, copy );
+        Assert.Equal( print.GetHashCode(), copy.GetHashCode() );
+        Assert.NotEqual( print, copy with
+        {
+            PageSources = [ default, copy.PageSources[ 0 ] ]
+        } );
+        Assert.NotEqual( print, copy with
+        {
+            PageTexts = [ "second", "first" ]
+        } );
+        Assert.NotEqual( print, copy with
+        {
+            PagesPdf = [ 1 ]
+        } );
+    }
+
+    // #675. Empty profile text selects the shared map without running labels.
+    [ Fact ]
+    public void BlankPageMapUsesEmptyMap() => Assert.Same( PrintPageMap.Empty, PrintPageMap.Parse( "  \n\t" ) );
+
     /// <summary>A part as its units, its named pages or sheets and the pages it prints, all from 1.</summary>
     private static string PartOf( PrintOutputPart part )
     {

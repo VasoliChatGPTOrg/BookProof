@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
@@ -32,6 +33,43 @@ public sealed partial class PreparationSuite
             ct: TestContext.Current.CancellationToken );
         var withoutFirst = chained.Reconsider( [ chained.Changes[ 0 ] ], ct: TestContext.Current.CancellationToken );
         Assert.True( withoutFirst.Files.IsEmpty && withoutFirst.LeftOut.SetEquals( chained.Changes ), "A change that builds on a rejected change was written: " + string.Join( " | ", withoutFirst.LeftOut ) );
+    }
+
+    // #429, the V17 reference's "Export report" of the Automation ribbon: the file names every stage with its result, every proposed
+    // change with what became of it (#598) and the documents Apply would write. A stage that was refused says why.
+    [ Fact( DisplayName = "The dry run report lists stages, the outcome of every change and the changed documents without the book's folder" ) ]
+    public async Task ReportsTheDryRun()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<p>a</p><p>x</p>" ) ) ];
+        var preview = PreviewAutomation( new( [ LiteralStage( "Chain", ( "a", "b" ), ( "b", "c" ), ( "x", "y" ) ) ] ), book );
+        var report = AutomationRunReports.Create( preview.Reconsider( [ preview.Changes[ 0 ] ], ct ), Path.Combine( "private folder", "book.epub" ) );
+        Assert.Equal( [ AutomationChangeOutcome.Rejected, AutomationChangeOutcome.BuildsOnRejected, AutomationChangeOutcome.Written ], report.Changes.Select( change => change.Outcome ) );
+        Assert.Equal( [ "a.xhtml" ], report.ChangedFiles );
+
+        var directory = Directory.CreateTempSubdirectory( "bookproof-automation-report-" );
+        try
+        {
+            var path = Path.Combine( directory.FullName, "report.json" );
+            await AutomationRunReports.WriteAsync( report, path, [], ct );
+            var text = await File.ReadAllTextAsync( path, ct );
+            // #429 and #675. The file and in-memory export must implement the same versioned format.
+            Assert.Equal( AutomationRunReports.Serialize( report ), text );
+            Assert.DoesNotContain( "private folder", text, StringComparison.Ordinal );
+            using var json = JsonDocument.Parse( text );
+            var root = json.RootElement;
+            Assert.Equal( AutomationRunReports.CurrentVersion, root.GetProperty( "version" ).GetInt32() );
+            Assert.Equal( ( AutomationRunReports.FormatName, "book.epub" ), ( root.GetProperty( "format" ).GetString(), root.GetProperty( "book" ).GetString() ) );
+            var stage = Assert.Single( root.GetProperty( "stages" ).EnumerateArray() );
+            Assert.Equal( ( "Chain", "text", 3 ),
+                ( stage.GetProperty( "name" ).GetString(), stage.GetProperty( "kind" ).GetString(), stage.GetProperty( "changes" ).GetInt32() ) );
+            Assert.Equal( [ "rejected", "buildsOnRejected", "written" ], root.GetProperty( "changes" ).EnumerateArray().Select( change => change.GetProperty( "outcome" ).GetString() ) );
+            await Assert.ThrowsAsync<BookOperationRefusedException>( () => AutomationRunReports.WriteAsync( report, path, [ path ], ct ) );
+        }
+        finally
+        {
+            directory.Delete( true );
+        }
     }
 
     // #598: reject a CSS dependency and an allowed HTML finding without losing the remaining changes.

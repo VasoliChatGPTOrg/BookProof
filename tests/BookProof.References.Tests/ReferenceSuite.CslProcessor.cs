@@ -208,7 +208,9 @@ public sealed partial class ReferenceSuite
     [ Fact( DisplayName = "CSL note style positions distinguish first, ibid, ibid with locator, near-note and subsequent citations" ) ]
     public void NotePositions()
     {
-        var style = CslStyle.Parse( CslNoteStyleFixture, ct: TestContext.Current.CancellationToken );
+        // #675. Exercise the imported UTF-8 style through the same position checks as the text fixture.
+        var style = CslStyle.Parse( Encoding.UTF8.GetBytes( CslNoteStyleFixture ), ct: TestContext.Current.CancellationToken );
+        Assert.Equal( "urn:bookproof:test:note", style.Id );
         var clusters = new CslCluster[]
         {
             new( "n1", [ new( "petrovic2020", "45" ) ], 1 ),

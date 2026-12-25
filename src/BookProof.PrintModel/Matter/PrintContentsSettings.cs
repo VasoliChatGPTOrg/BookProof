@@ -51,7 +51,7 @@ public sealed record PrintContentsSettings( PrintContentsSource Source, Immutabl
         OutlineKey = "pdfOutline", DuplicateKey = "tocDuplicate", MaxLinksKey = "tocMaxLinks", ThresholdKey = "tocThreshold";
 
     /// <summary>The fallback links of the profile (#589): how few generated entries call for them, how many are added at most, and whether a label may repeat.</summary>
-    public PrintContentsLinks Links { get; init; } = new( 0, 0, false );
+    public PrintContentsLinks Links { get; private init; } = new( 0, 0, false );
 
     /// <summary>The settings of the level expressions, from level 1.</summary>
     public static ImmutableArray<string> LevelKeys { get; } = [ "tocLevel1", "tocLevel2", "tocLevel3" ];

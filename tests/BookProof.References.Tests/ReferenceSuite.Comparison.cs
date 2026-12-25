@@ -194,6 +194,18 @@ public sealed partial class ReferenceSuite
             && a19.Target( witnesses[ 2 ] )?.Pages.SequenceEqual( [ 3 ] ) == true
             && a19.Equivalents[ 1 ].Correspondence?.Provenance.Evidence == ConcordanceBasis,
             "A19 does not lead to B33 in the B edition and to its scan page with the recorded basis" );
+        // #675. Rebuilding the same scan match preserves equality, but a different page changes the target.
+        var hit = Assert.IsType<ReferenceWitnessMatch>( a19.Target( witnesses[ 2 ] ) );
+        var copy = hit with
+        {
+            Pages = [ 3 ]
+        };
+        Assert.Equal( hit, copy );
+        Assert.Equal( hit.GetHashCode(), copy.GetHashCode() );
+        Assert.NotEqual( hit, copy with
+        {
+            Pages = [ 4 ]
+        } );
         var a21 = CompareKantLabel( KantA, "A21" );
         Assert.True( a21.OneToMany.SequenceEqual( [ KantB.Id ] )
             && a21.Target( witnesses[ 1 ] ) is null

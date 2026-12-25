@@ -884,6 +884,7 @@
         "AutomationImport",
         "AutomationNoStageChosen",
         "AutomationPlanEmpty",
+        "AutomationReport",
         "WorkspaceNotIncluded"
       ]
     },

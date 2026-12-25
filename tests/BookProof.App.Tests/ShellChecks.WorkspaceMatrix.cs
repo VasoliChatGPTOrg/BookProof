@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.App.Tests;
 
 // Issue #471 ("V17 new groups and panels at width/scale/theme/locale ..., verify no overlap and no hidden-target mutations"; "Exercise session
@@ -44,7 +43,8 @@ public sealed partial class ShellChecks
                 Dispatcher.UIThread.RunJobs();
                 foreach ( var tab in ShowEachRibbonTab( studio, width ) )
                 {
-                    faults.AddRange( GuiCaptureReport.Faults( studio ).Select( fault => $"{kind}, {tab} at {width}: {fault}" ) );
+                    faults.AddRange( GuiCaptureReport.Faults( studio )
+                        .Select( fault => $"{kind}, {tab} at {width}: {fault}" ) );
                 }
             }
 
@@ -70,6 +70,12 @@ public sealed partial class ShellChecks
         ResizeStudio( studio, WorkspaceWidths[ 0 ] );
         Settle( studio );
         Assert.All( [ "StudioBeforeChange", "StudioAfterChange" ], name => Assert.InRange( Find<TextBox>( studio, name ).Bounds.Width, 150, WorkspaceWidths[ 0 ] ) );
+        // #675: the last action wraps below the editors in a narrow dock and must remain reachable.
+        var pane = Find<TabItem>( studio, "StudioCorrectionTab" );
+        var reviewed = studio.Commands[ "reviewed" ].OfType<Button>().Single( button => button.GetVisualAncestors().Any( ancestor => ReferenceEquals( ancestor, pane.Content ) ) );
+        reviewed.BringIntoView();
+        Settle( studio );
+        Assert.True( reviewed.Bounds.Height > 0 && LayoutValue.Unchanged( ShownBounds( studio, reviewed ).Height, reviewed.Bounds.Height ) );
 
         Execute( studio, "workspace-review" );
         ResizeStudio( studio, WorkspaceWidths[ 0 ] );

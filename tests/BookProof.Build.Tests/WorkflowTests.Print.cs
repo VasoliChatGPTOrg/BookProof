@@ -37,11 +37,23 @@ public sealed partial class WorkflowTests
             Assert.True( steps.IndexOf( check ) < steps.IndexOf( verify ) );
         }
 
-        var upload = steps[ steps.IndexOf( check ) + 1 ];
+        // #675: on Windows the crash report must be collected before the evidence upload.
+        var next = steps.IndexOf( check ) + 1;
+        const string pictures = "${{ runner.temp }}/native-desktop/*.png";
+        const string crashes = "${{ runner.temp }}/native-desktop/BookProof-crash-*.txt";
+        if ( windows )
+        {
+            var collect = steps[ next ++ ];
+            Assert.Equal( "${{ failure() && steps.native.outcome == 'failure' }}", Field( collect, "if" ) );
+            Assert.Contains( "BookProof-crash-*.txt", Field( collect, "run" ) );
+            Assert.Contains( "Copy-Item", Field( collect, "run" ) );
+        }
+
+        var upload = steps[ next ];
         Assert.Equal( "actions/upload-artifact@v7", Field( upload, "uses" ) );
         Assert.Contains( "steps.native.outcome == 'failure'", Field( upload, "if" ) );
         Assert.Equal( $"native-desktop-{platform}", Field( upload[ "with" ], "name" ) );
-        Assert.Equal( "${{ runner.temp }}/native-desktop/*.png", Field( upload[ "with" ], "path" ) );
+        Assert.Equal( windows ? pictures + "\n" + crashes : pictures, Field( upload[ "with" ], "path" )?.TrimEnd() );
     }
 
     // #687 and #675. Linux skipped the native round trip in 2596. A skipped check must not certify either package.
@@ -172,17 +184,21 @@ public sealed partial class WorkflowTests
         return Field( checkout[ "with" ], "submodules" );
     }
 
-    // #675. Run 2479 restored another composition's assembly index through the branch fallback.
+    // #675 and #703. Run 2479 restored another composition's index. Four later indexes used 9.19 GB.
+    // Always inspect the restored composition without reading or writing a shared Rider index.
     [ Fact ]
-    public void QodanaCacheFollowsVerifiedPackages()
+    public void QodanaScansVerifiedPackagesWithoutSharedIndexes()
     {
         var steps = Steps( Load( "qodana.yml" )[ "jobs" ][ "qodana" ] ).ToList();
         var scan = Assert.Single( steps, step => Field( step, "name" ) == "Qodana Scan" );
         var restore = Assert.Single( steps, step => Field( step, "uses" ) == RestoreComposition );
         Assert.True( steps.IndexOf( restore ) < steps.IndexOf( scan ) );
-        var fallback = Field( scan[ "with" ], "additional-cache-key" );
-        Assert.Contains( "hashFiles('.bookproof/modules/feed/*.nupkg')", fallback, StringComparison.Ordinal );
-        Assert.Equal( fallback + "${{ github.sha }}", Field( scan[ "with" ], "primary-cache-key" ) );
+        var inputs = scan[ "with" ];
+        Assert.Equal( "false", Field( inputs, "use-caches" ) );
+        Assert.Null( Field( inputs, "primary-cache-key" ) );
+        Assert.Null( Field( inputs, "additional-cache-key" ) );
+        Assert.Equal( "true", Field( inputs, "upload-result" ) );
+        Assert.Equal( "false", Field( inputs, "pr-mode" ) );
     }
 
     // #522 and #667. Reusable Qodana keeps a complete source checkout unless the caller supplies Print.

@@ -3,17 +3,17 @@ namespace Vipl.BookProof.Projection;
 public sealed partial class TextProjection
 {
     /// <summary>Compares coverage inside matching tokens without exposing the projection’s source nodes.</summary>
-    public bool SameFormatting( TextToken token, TextProjection other, TextToken matched ) => FormattingAt( token ).SetEquals( other.FormattingAt( matched ) );
+    public bool SameFormatting( TextToken token, TextProjection other, TextToken matched ) =>
+        SameCoverage<TextStyle>( token, other, matched, segment => [ segment.Style ] );
 
-    public bool SameDeclaredStyles( TextToken token, TextProjection other, TextToken matched ) => DeclaredStylesAt( token ).SetEquals( other.DeclaredStylesAt( matched ) );
+    public bool SameDeclaredStyles( TextToken token, TextProjection other, TextToken matched ) =>
+        SameCoverage( token, other, matched, segment => SourceOwnerParts.Styles( segment.Node.ParentElement ) );
 
-    public bool SameSemantics( TextToken token, TextProjection other, TextToken matched ) => SemanticsAt( token ).SetEquals( other.SemanticsAt( matched ) );
+    public bool SameSemantics( TextToken token, TextProjection other, TextToken matched ) =>
+        SameCoverage( token, other, matched, segment => SourceOwnerParts.Semantics( segment.Node.ParentElement ) );
 
-    private ImmutableHashSet<ProjectedValue<TextStyle>> FormattingAt( TextToken token ) => CoverageAt<TextStyle>( token, segment => [ segment.Style ] );
-
-    private ImmutableHashSet<ProjectedValue<SourceOwnerPart>> DeclaredStylesAt( TextToken token ) => CoverageAt( token, segment => SourceOwnerParts.Styles( segment.Node.ParentElement ) );
-
-    private ImmutableHashSet<ProjectedValue<SourceOwnerPart>> SemanticsAt( TextToken token ) => CoverageAt( token, segment => SourceOwnerParts.Semantics( segment.Node.ParentElement ) );
+    private bool SameCoverage<T>( TextToken token, TextProjection other, TextToken matched, Func<TextSegment, IEnumerable<T>> values ) where T : notnull =>
+        CoverageAt( token, values ).SetEquals( other.CoverageAt( matched, values ) );
 
     /// <summary>Normalizes coverage across adjacent text nodes, so an inert wrapper does not create a change.</summary>
     private ImmutableHashSet<ProjectedValue<T>> CoverageAt<T>( TextToken token, Func<TextSegment, IEnumerable<T>> values ) where T : notnull

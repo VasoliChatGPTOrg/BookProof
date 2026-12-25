@@ -8,8 +8,8 @@ namespace Vipl.BookProof.Shell.Docking;
 /// <summary>Shares panel toggles, aliases and accessible state between the ribbon, menus and command search.</summary>
 public sealed class PanelToggles
 {
-    public const string SourceToolPane = "source";
-    public const string AnnotationsPane = "annotations";
+    private const string SourceToolPane = "source";
+    private const string AnnotationsPane = "annotations";
     public const string PublicationPane = "publication";
     public const string AutomationPane = "automation";
     public const string NotesPane = "notes";

@@ -8,6 +8,19 @@ namespace Vipl.BookProof.Formatting.Tests;
 // (#677); their assertions are unchanged.
 public sealed partial class FormattingSuite
 {
+    // #675. Renaming a saved style returns its persisted name without breaking class references in the book.
+    [ Fact ]
+    public async Task RenamePreservesStyleIdentity()
+    {
+        var book = await ChapterBook( ( "one.xhtml", "<p>Body text.</p>" ) );
+        var original = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Original" );
+        BookStyles.Save( book, original );
+        var renamed = StyleCatalogMaintenance.Rename( book, original.Id, "  Revised  " );
+        var saved = Assert.Single( BookStyles.SavedCatalog( book ), item => item.Id == original.Id );
+        Assert.Equal( ( original.Id, original.ClassName, "Revised" ), ( renamed.Id, renamed.ClassName, renamed.Name ) );
+        Assert.Equal( ( renamed.ClassName, renamed.Name ), ( saved.ClassName, saved.Name ) );
+    }
+
     // Issue #252 ("usage count per style" and "find instances", introduced with c7d01f66): every element that
     // carries a style's class counts, inline elements and elements with several classes included, and each use is
     // located by document, block, tag and source offset.

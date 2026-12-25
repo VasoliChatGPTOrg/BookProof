@@ -197,5 +197,5 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         } );
     }
 
-    public static string RecentCommand( RecentWorkspaceFile entry ) => $"recent:{entry.Kind}:{entry.Path}";
+    private static string RecentCommand( RecentWorkspaceFile entry ) => $"recent:{entry.Kind}:{entry.Path}";
 }

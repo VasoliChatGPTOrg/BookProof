@@ -6,6 +6,20 @@ namespace Vipl.BookProof.BookModel.Tests;
 
 public sealed partial class BookSuite
 {
+    // #618, #675. Arabic digits, vowels and separators do not choose the base direction of dir=auto.
+    [ Theory ]
+    [ InlineData( "١٢٣، ٤", false ) ]
+    [ InlineData( "۱۲۳ abc", false ) ]
+    [ InlineData( "\u07C0abc", true ) ]
+    [ InlineData( "١٢٣ abc שלום", false ) ]
+    [ InlineData( "\u064Eabc", false ) ]
+    [ InlineData( "١٢٣ שלום abc", true ) ]
+    [ InlineData( "\u200Eשלום", false ) ]
+    [ InlineData( "\u200Fabc", true ) ]
+    [ InlineData( "\u061Cabc", true ) ]
+    public void FirstStrongDirection( string text, bool rightToLeft ) =>
+        Assert.Equal( rightToLeft, TextDirection.FirstStrongIsRightToLeft( text ) );
+
     // Issue #618 (base direction from dir on the element, inherited, html/body, and the language): dir on the element or its
     // nearest ancestor decides, auto takes the first strong character, and without dir a right-to-left language decides. Moved
     // here with the type from DocumentSurfacesSuite, since the print reads the directions of a book too.

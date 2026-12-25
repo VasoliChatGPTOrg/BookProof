@@ -25,6 +25,7 @@
     <x:Double x:Key="Studio.Layout.WorkspaceDesigner.Height">680</x:Double>
     <x:Double x:Key="Studio.Layout.WorkspaceDesigner.MinWidth">640</x:Double>
     <x:Double x:Key="Studio.Layout.WorkspaceDesigner.MinHeight">480</x:Double>
+    <x:Double x:Key="Studio.Layout.WorkspaceDesigner.PagesMinHeight">0</x:Double>
     <Thickness x:Key="Studio.Layout.WorkspaceDesigner.RowGap">0,0,0,8</Thickness>
     <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PagePadding">0,8,0,0</Thickness>
     <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewGap">0,8,0,8</Thickness>
@@ -98,6 +99,9 @@
       <x:Boolean x:Key="Studio.Layout.Shell.SingleToolPanel">True</x:Boolean>
       <x:Double x:Key="Studio.Layout.Shell.StackedBelow">600</x:Double>
       <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">0</x:Double>
+      <!-- The columns of the workspace designer keep the height of their fields, and the dialog scrolls. -->
+      <x:Double x:Key="Studio.Layout.WorkspaceDesigner.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.WorkspaceDesigner.PagesMinHeight">400</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio Border.studio-workspace-designer-preview">
@@ -138,6 +142,9 @@
   </Style>
   <Style Selector="Window.studio TextBlock.studio-status-language">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-status-failure">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-status-issues">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
@@ -410,6 +417,7 @@
     <Setter Property="ClipToBounds" Value="True" />
   </Style>
   <Style Selector="Window.studio TabControl.studio-workspace-designer-tabs">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PagesMinHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PagePadding}" />
   </Style>
   <Style Selector="Window.studio.studio-touch TabControl.studio-ribbon TabItem">

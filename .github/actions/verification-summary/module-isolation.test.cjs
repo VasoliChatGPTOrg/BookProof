@@ -147,7 +147,7 @@ test('review transactions track participating producers and shared fixtures with
       }
     }
   }
-  const path = 'tests/BookProof.ReviewEngine.Tests/ComparisonFixtures.cs';
+  const path = 'tests/BookProof.ReviewEngine.TestFixtures/ComparisonFixtures.cs';
   const after = plan(registry, {...files, [path]: ['100644', 'changed']});
   assert.notEqual(contract(after), contract(original));
   assert.deepEqual(after.modules.map(item => item.version), original.modules.map(item => item.version));
@@ -180,9 +180,64 @@ test('editing sessions leave portable ribbon layouts reusable', () => {
 test('typography only follows document fixtures while formatting also follows sessions', () => {
   const fingerprint = (result, name) => result.modules.find(entry => entry.id === id(name)).fingerprint;
   for (const file of ['BookFixtureSuite.Sessions.cs', 'DocumentFixtures.cs']) {
-    const path = 'tests/BookProof.TestFixtures/' + file;
+    const path = (file === 'DocumentFixtures.cs' ? 'tests/BookProof.Document.TestFixtures/' : 'tests/BookProof.TestFixtures/') + file;
     const after = plan(registry, {...files, [path]: ['100644', 'edited']});
     assert.notEqual(fingerprint(after, 'Formatting'), fingerprint(original, 'Formatting'), path);
     assert.equal(fingerprint(after, 'Typography') !== fingerprint(original, 'Typography'), file === 'DocumentFixtures.cs', path);
+  }
+});
+
+// #675. Moving linked helpers must not republish production libraries or reuse the old test result.
+test('document fixture library preserves production keys and invalidates all consuming tests', () => {
+  const folder = 'tests/BookProof.Document.TestFixtures';
+  const previous = structuredClone(registry);
+  const consumers = new Set();
+  for (const entry of previous.modules) {
+    if (!entry.inputs?.includes(folder)) continue;
+    consumers.add(entry.id);
+    const links = [];
+    if (!entry.inputs.includes('tests/BookProof.TestFixtures')) links.push('tests/BookProof.TestFixtures/DocumentFixtures.cs');
+    if (entry.id === id('PrintModel')) links.push('tests/BookProof.TestFixtures/PortableBookFixtures.cs');
+    entry.inputs.splice(entry.inputs.indexOf(folder), 1, ...links);
+  }
+  assert.ok(consumers.has(id('BookModel')) && consumers.has(id('PrintModel')) && consumers.has(id('Projects')));
+  const before = plan(previous, files);
+  const edited = plan(registry, {...files, [folder + '/DocumentFixtures.cs']: ['100644', 'edited']});
+  for (const [i, entry] of original.modules.entries()) {
+    for (const field of ['local', 'configuration', 'binary', 'version']) {
+      assert.equal(before.modules[i][field], entry[field], entry.id);
+      assert.equal(edited.modules[i][field], entry[field], entry.id);
+    }
+    assert.equal(before.modules[i].fingerprint !== entry.fingerprint, consumers.has(entry.id), entry.id);
+    assert.equal(edited.modules[i].fingerprint !== entry.fingerprint, consumers.has(entry.id), entry.id);
+  }
+});
+
+// #675 and #703. Each shared host is compiled once and invalidates only its own consumers.
+test('shared comparison and selection helpers preserve binaries and recheck the affected suites', () => {
+  for (const [owner, consumer, file] of [
+    ['ReviewEngine', 'Review', 'ComparisonFixtures.cs'],
+    ['SourceEditing', 'Formatting', 'DesignSelectionHost.cs']
+  ]) {
+    const folder = 'tests/BookProof.' + owner + '.TestFixtures';
+    const previous = structuredClone(registry);
+    for (const entry of previous.modules) {
+      const index = entry.inputs?.indexOf(folder) ?? -1;
+      if (index < 0) continue;
+      if (entry.id === id(owner)) entry.inputs.splice(index, 1);
+      else entry.inputs[index] = 'tests/BookProof.' + owner + '.Tests/' + file;
+    }
+    const before = plan(previous, files);
+    const edited = plan(registry, {...files, [folder + '/' + file]: ['100644', 'edited']});
+    for (const [i, entry] of original.modules.entries()) {
+      for (const field of ['local', 'configuration', 'binary', 'version']) {
+        assert.equal(before.modules[i][field], entry[field], entry.id);
+        assert.equal(edited.modules[i][field], entry[field], entry.id);
+      }
+      assert.equal(edited.modules[i].fingerprint !== entry.fingerprint, [id(owner), id(consumer)].includes(entry.id), entry.id);
+    }
+    for (const [i, contract] of original.contracts.entries()) {
+      assert.equal(edited.contracts[i].key !== contract.key, owner === 'ReviewEngine' && contract.id === 'review-transactions', contract.id);
+    }
   }
 });

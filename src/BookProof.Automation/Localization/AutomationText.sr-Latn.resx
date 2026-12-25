@@ -654,6 +654,12 @@
   <data name="AutomationPanel" xml:space="preserve">
     <value>Plan automatizacije</value>
   </data>
+  <data name="AutomationReport" xml:space="preserve">
+    <value>Izvezi izveštaj</value>
+  </data>
+  <data name="AutomationReportExported" xml:space="preserve">
+    <value>Izveštaj probnog pokretanja je izvezen, izmena: {0}, u {1}.</value>
+  </data>
   <data name="AutomationExported" xml:space="preserve">
     <value>Izvezeno faza: {0} u {1}.</value>
   </data>

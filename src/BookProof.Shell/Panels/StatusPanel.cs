@@ -14,6 +14,9 @@ public sealed class StatusPanel
 
     public Grid Root { get; }
 
+    /// <summary>A failure can name a long path. More lines than this would take the room of the document on a phone.</summary>
+    private const int FailureLines = 4;
+
     private readonly StatusLayout _layout;
 
     public Button ValidationStatus { get; }
@@ -120,6 +123,13 @@ public sealed class StatusPanel
             reading,
             Row( ZoomStep( "zoom-out", ShellText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", ShellText.ZoomIn, 1 ), ZoomLabel ) ) );
         Root.Children.Add( _layout );
+        GlobalStatus.PropertyChanged += ( _, change ) =>
+        {
+            if ( change.Property == TextBlock.TextProperty )
+            {
+                MarkFailure( false );
+            }
+        };
         return;
 
         IEnumerable<Control> CreateFields( StatusPosition position )
@@ -135,6 +145,24 @@ public sealed class StatusPanel
                 yield return divider;
             }
         }
+    }
+
+    /// <summary>
+    /// Shows why an operation failed. The reason is often long and the bar is its only place, so it goes before the other texts and is never cut to one
+    /// line (#61, #63). The next message ends this.
+    /// </summary>
+    public void ShowFailure( string message )
+    {
+        GlobalStatus.Text = message;
+        MarkFailure( true );
+    }
+
+    private void MarkFailure( bool failed )
+    {
+        GlobalStatus.Classes.Set( StudioClasses.StatusFailure, failed );
+        // A chrome text states its single line itself, which no style can change.
+        ( GlobalStatus.TextWrapping, GlobalStatus.MaxLines ) = failed ? ( TextWrapping.Wrap, FailureLines ) : ( TextWrapping.NoWrap, 1 );
+        _layout.MessageFirst = failed;
     }
 
     public void ShowDrafts( int count ) => ( ( TextBlock ) Drafts.Content! ).Text = ControlsText.Format( ShellText.StatusDraftCount, count );

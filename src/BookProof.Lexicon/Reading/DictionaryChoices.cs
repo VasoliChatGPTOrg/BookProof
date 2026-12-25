@@ -19,9 +19,9 @@ public sealed class DictionaryClickChoice( DictionaryReading reading ) : IStudio
 /// <summary>Chooses the language words are looked up in; the automatic choice takes the language of the text.</summary>
 public sealed class DictionaryLanguageChoice( DictionaryReading reading ) : IStudioChoiceCommand
 {
-    public const string Prefix = "dictionary-language:";
+    private const string Prefix = "dictionary-language:";
 
-    public const string Automatic = "auto";
+    private const string Automatic = "auto";
 
     public string Id => Prefix;
 

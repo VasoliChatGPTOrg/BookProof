@@ -270,7 +270,7 @@ public sealed partial class ShellChecks
         Assert.True( Preserved( studio.Session.Project.After!, initial ) );
         return;
 
-        void Clean( TopLevel surface, string name )
+        static void Clean( TopLevel surface, string name )
         {
             Dispatcher.UIThread.RunJobs();
             surface.UpdateLayout();

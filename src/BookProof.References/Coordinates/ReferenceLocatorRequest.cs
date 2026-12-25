@@ -10,7 +10,7 @@ internal sealed class ReferenceLocatorRequest( EditingSession session, Func<Edit
     private readonly ReferenceSystemLibrary _library = session.Project.References;
     private readonly long _version = session.ChangeVersion;
 
-    public ReferenceLocatorWorkbench? Open( ReferenceSelection? selection, Func<string, Task> copy, bool showStatus ) =>
+    private ReferenceLocatorWorkbench? Open( ReferenceSelection? selection, Func<string, Task> copy, bool showStatus ) =>
         _revision is null || !Current() ? null : new( _revision, _library, selection, copy )
         {
             IsCurrent = Current,

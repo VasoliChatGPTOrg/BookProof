@@ -5,6 +5,70 @@ namespace Vipl.BookProof.WorkspaceModel.Tests;
 
 public sealed class WorkspaceSuite
 {
+    // #675, #421 and #467. Identical workspace registrations agree across hosts, including which pane opens in front.
+    [ Fact ]
+    public void ComparesWorkspaceRegistrationsByContent()
+    {
+        var layout = Register();
+        var another = Register();
+        Assert.Equal( layout, another );
+        Assert.Equal( layout.GetHashCode(), another.GetHashCode() );
+        Assert.NotEqual( layout, another with
+        {
+            Panes = [ "notes", "outline" ]
+        } );
+        Assert.NotEqual( layout, another with
+        {
+            Tabs = [ StudioRibbonTab.Home ]
+        } );
+        Assert.NotEqual( layout, another with
+        {
+            Optional = []
+        } );
+        return;
+
+        static WorkspaceDescriptor Register() =>
+            new( WorkspaceKind.Edit, WorkMode.Edit, StudioRibbonTab.Home, [ StudioRibbonTab.Home, StudioRibbonTab.View ], [ StudioRibbonTab.Design ] )
+            {
+                Panes = [ "outline", "notes" ]
+            };
+    }
+
+    // #647 and #675. An absent module keeps its saved slot. Invalid IDs cannot claim the next region.
+    [ Fact ]
+    public void RestoresOnlyPortableModulePanes()
+    {
+        var pane = "module-".PadRight( PortableIdentifier.MaximumLength, 'x' );
+        var invalid = pane + "x";
+        var saved = new WorkspaceDockingState
+        {
+            Panes = new( StringComparer.Ordinal )
+            {
+                [ pane ] = new()
+                {
+                    Region = ToolDockRegion.Left,
+                    Pinned = true
+                },
+                [ invalid ] = new()
+                {
+                    Region = ToolDockRegion.Right
+                }
+            },
+            Selected = new()
+            {
+                [ ToolDockRegion.Left ] = pane,
+                [ ToolDockRegion.Right ] = invalid
+            }
+        };
+
+        var restored = WorkspaceDockingState.Normalize( saved );
+        Assert.True( restored.Panes[ pane ].Pinned );
+        Assert.Equal( pane, restored.Selected[ ToolDockRegion.Left ] );
+        Assert.DoesNotContain( invalid, restored.Panes.Keys );
+        Assert.DoesNotContain( ToolDockRegion.Right, restored.Selected.Keys );
+        Assert.Equal( invalid, saved.Selected[ ToolDockRegion.Right ] );
+    }
+
     // #432 and #647: pre-workspace layout files keep their original defaults without loading a Studio package.
     [ Fact( DisplayName = "Legacy layouts keep their original initial tabs and optional ribbons in either mode" ) ]
     public void LegacyLayouts()

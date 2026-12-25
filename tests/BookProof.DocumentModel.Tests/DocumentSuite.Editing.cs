@@ -4,6 +4,21 @@ namespace Vipl.BookProof.DocumentModel.Tests;
 
 public sealed partial class DocumentSuite
 {
+    // #686 and #675. Both hosts append the uncertainty marker without changing the stored label or source offset.
+    [ Fact ]
+    public void UncertaintyOnlyChangesDisplayText()
+    {
+        SourceMark mark = new( 17, "7", true );
+        Assert.Equal( "7?", mark.Text );
+        Assert.Equal( mark.Label + SourceMark.UncertainSuffix, mark.Text );
+        var confirmed = mark with
+        {
+            Uncertain = false
+        };
+        Assert.Equal( "7", confirmed.Text );
+        Assert.Equal( 17, confirmed.Offset );
+    }
+
     // #643. Inline markup and page identities are a document-only guarantee.
     [ Fact( DisplayName = "Design edits preserve inline tags, links and page marker identities" ) ]
     public void PreserveDesignMarkup()

@@ -22,6 +22,14 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
 
+## 2026-12-25 — picked files on a phone (#575)
+
+- **What was wrong.** A picker of Android gives an address without a path. The file commands took that for a cancelled choice, so Open,
+  Save and Export did nothing and said nothing. About 25 commands ask for a path this way.
+- **What is new.** `WorkspaceStorage` gives each picked document a working copy (`PickedDocuments`), so every command keeps working
+  with a path. The desktop changes only where a picker gives no path, for example a file of a remote folder.
+- **Limits.** Checked headless with documents in memory. The pickers of Android and iOS themselves are not driven yet.
+
 ## 2026-12-23, evening: decisions of the owner, and what comes next
 
 - **Decisions** (21:20 UTC, given in the session of the Opus runner):
@@ -80,6 +88,24 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-23 — the reason of a failure can be read in the status bar (#61, #63)
+
+- **What was wrong.** A command that fails answers only in the status bar, where the message was cut to its first words and looked like any other.
+- **What is new.** `StatusPanel.ShowFailure` owns the state until the next message. The reason takes the room of the position and the note on processing;
+  if that is not enough it gets a row of its own, up to four lines, and it is drawn in the color of a danger.
+- **Checks.** `ShellChecks.StatusBarShowsFailure` (1920 to 480 DIP) and `SingleViewTests.PhoneStatus` (390 and 320), in English and both Serbian scripts.
+- **Limits.** A reason of more than four lines is still cut. What a message says is not part of this change.
+
+## 2026-12-23 — dialogs that a phone can use to their last field (#573)
+
+- **How it was found.** A trial ran every available command and pressed every enabled button of the single view with touch, at 390 × 844, 844 × 390 and 1280 × 800.
+- **What was wrong.** The heading of a dialog does not scroll. On a phone on its side it left the body 20 DIP in *Source coordinates*, whose fields then lay
+  under the buttons. *Citation style* and *Customize workspace* lost fields too, and a long row of the accessibility audit was cut. Check boxes were too small.
+- **What is new.** `DialogSections` scrolls heading and body together when the body gets too little room, `DialogPanes` puts panes under each other on
+  a narrow dialog, and the buttons wrap. The dialogs of References have phone sizes, so a phone shows them unscaled.
+- **Check.** `SingleViewTests.DialogTargets` opens fourteen dialogs at three sizes: touch size, names, nothing cut, every field comes into view.
+- **Limits.** Other dialogs with a stated minimum width over 366 are still scaled down on an upright phone. Dialogs that need a selection were not opened.
+
 ## 2026-12-23 — the program on a real desktop, and long books (#63)
 
 - **Method.** The program ran in a real window system on Linux (Xvfb with Openbox, later with Metacity), driven by keyboard and mouse, at 100, 150 and
@@ -109,7 +135,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   the phone. `ComponentCatalog` shows 14 shared controls in up to six states in six themes and is part of `--capture-gui`. Each kind of
   defect has a check, listed in [agent tooling](AGENT-TOOLING.md#which-check-reports-which-defect-399).
 - **Found by them.** Disabled toggles and the icon of a disabled split button looked available, and two captions of the Home tab
-  lay 3 DIP under the second row of buttons. Both are corrected in the shared styles, with nine new approved pictures. The 347 captures show no other accidental overlap.
+  lay 3 DIP under the second row of buttons. Both are corrected; the owner approved the new pictures on 23 December. The 347 captures show no other accidental overlap.
 - **Published site.** Checked at its address: version 0.3.0.785 of 6 December works, but is not today's main
   ([platforms](PLATFORMS.md#the-published-browser-site-on-23-december-2026-399)).
 - **Limits.** A divider handle, a layered panel and a window of the single view are no fault by rule. Not verified: real

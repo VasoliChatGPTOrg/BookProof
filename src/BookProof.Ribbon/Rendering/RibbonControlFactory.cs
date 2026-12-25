@@ -125,7 +125,7 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
     }
 
     /// <summary>Enables a menu item tagged with a command id when that command is available now, and returns why it is not.</summary>
-    public string? ReadAvailability( MenuItem item )
+    private string? ReadAvailability( MenuItem item )
     {
         var reason = host.Unavailable( ( string ) item.Tag! );
         item.IsEnabled = reason is null;

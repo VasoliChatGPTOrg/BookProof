@@ -20,7 +20,7 @@ public sealed class ValidationReportCommands( Func<string?> unavailable )
         yield return ( Text, FindingsText.ExportValidationTextReport );
     }
 
-    public static string Help( string? reason, string? failure ) => reason ?? ( failure is null
+    private static string Help( string? reason, string? failure ) => reason ?? ( failure is null
         ? FindingsText.ReportExportHelp : ControlsText.Format( FindingsText.ReportExportRetryHelp, failure ) );
 
     public static void Refresh( IReadOnlyDictionary<string, List<Control>> commands, string? reason, string? failure )

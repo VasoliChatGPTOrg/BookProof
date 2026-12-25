@@ -256,7 +256,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         var time = DateTimeOffset.UtcNow;
         try
         {
-            issues = [ .. inspect?.Invoke( frozen ) ?? Inspect( frozen, cancellationToken ) ];
+            issues = [ .. inspect?.Invoke( frozen ) ?? InspectSnapshot( frozen, cancellationToken ) ];
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
@@ -272,9 +272,9 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             ValidationReportSnapshot.Capture( after, before, frozen.Profile, input.Version, issues, failure, time ) );
     }
 
-    public static IEnumerable<InspectionRow> Inspect( ReviewProject project ) => Inspect( project, CancellationToken.None );
+    public static IEnumerable<InspectionRow> Inspect( ReviewProject project ) => InspectSnapshot( project, CancellationToken.None );
 
-    private static IEnumerable<InspectionRow> Inspect( ReviewProject project, CancellationToken cancellationToken )
+    private static IEnumerable<InspectionRow> InspectSnapshot( ReviewProject project, CancellationToken cancellationToken )
     {
         var findings = Inspector.InspectIssues( project.After!, project.Profile, cancellationToken );
         return project.Before is null ? findings : findings.Concat( SemanticInspector.CompareSemantics( project.Before, project.After!, cancellationToken ).Where( row => row.Severity != InformationSeverity ) );

@@ -86,6 +86,12 @@ public sealed record ReferenceWitnessMatch( ReferenceWitness Witness, ReferenceM
 
     public ImmutableArray<int> Pages { get; init; } = [];
 
+    public bool Equals( ReferenceWitnessMatch? other ) =>
+        ReferenceEquals( this, other ) || other is not null && Witness == other.Witness && Status == other.Status
+        && Lookup == other.Lookup && ComparedLibrary == other.ComparedLibrary && ContentEquality.Same( Pages, other.Pages );
+
+    public override int GetHashCode() => HashCode.Combine( Witness, Status, Lookup, ComparedLibrary, ContentEquality.Hash( Pages ) );
+
     /// <summary>The text from the first match to the end of the last, for an exact or conflicting match in a text.</summary>
     public ( ReferencePlace Start, ReferencePlace End )? Span => Status is ReferenceMatchStatus.Exact or ReferenceMatchStatus.Conflicting ? Lookup?.Span : null;
 
@@ -151,7 +157,7 @@ public sealed record ReferenceComparison( ReferenceLocator Query, ImmutableArray
 public static class ReferenceComparisons
 {
     /// <summary>No requirement for an arbitrary number of sources: the revision, the original and a scan at most.</summary>
-    public const int MaximumWitnesses = 3;
+    private const int MaximumWitnesses = 3;
 
     public static ReferenceComparison Compare( ReferenceSystemLibrary library, ReferenceLocator query, IReadOnlyList<ReferenceWitness> witnesses, CancellationToken ct = default )
     {

@@ -69,7 +69,12 @@ test('verified reuse is reported only for an accepted receipt', async t => {
   }};
   await fixture(t).job.status(core);
   assert.deepEqual(messages, ['false']);
-  await fixture(t, 'hit').job.status(core);
+  const {root, env, job} = fixture(t, 'hit');
+  await job.status(core);
+  const decision = JSON.parse(readFileSync(join(root, '.bookproof/module-cache', env.MODULE_ID + '.impact.json')));
+  assert.equal(decision.head, env.GITHUB_SHA);
+  assert.equal(decision.build, 'skip');
+  assert.equal(decision.reason, 'verified package');
   assert.equal(messages[1], 'true');
   assert.match(messages[2], /Reused a verified package/);
 });
@@ -112,8 +117,15 @@ for (const defect of ['patch', 'hint', 'failure']) {
 // #670. Source reuse must leave the full test pipeline intact.
 test('a verified binary is retested without changing its origin', t => {
   const {job, calls, env, root} = fixture(t, 'retest');
+  // #675. Run 2651 published the old Core decision even though it only reran the tests.
+  const cache = join(root, '.bookproof/module-cache');
+  mkdirSync(cache, {recursive: true});
+  const file = join(cache, env.MODULE_ID + '.impact.json');
+  writeFileSync(file, JSON.stringify({head: 'b'.repeat(40), inspect: 'run', qodana: 'run'}));
   env.GITHUB_OUTPUT = join(root, 'output');
   job.build();
+  assert.deepEqual(JSON.parse(readFileSync(file)), {owner: env.MODULE_ID, head: env.GITHUB_SHA,
+    base: 'b'.repeat(40), inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified binary with fresh tests'});
   assert.equal(readFileSync(env.GITHUB_OUTPUT, 'utf8').trim(), 'retested_source=' + 'b'.repeat(40));
   assert.equal(calls.filter(call => call[1] === 'inspectcode').length, 1);
   assert.equal(calls.filter(call => call[1] === 'test').length, 2);

@@ -82,7 +82,13 @@ public sealed class RibbonStrip : Panel
                 {
                     Header = group.Label
                 };
-                item.Click += ( _, _ ) => group.OpenAt( button );
+                item.Click += ( _, _ ) =>
+                {
+                    if ( !group.CommandsOpen )
+                    {
+                        group.OpenAt( button );
+                    }
+                };
                 menu.Items.Add( item );
             }
         };
@@ -265,7 +271,7 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         return width;
     }
 
-    public double FullWidth
+    private double FullWidth
     {
         get
         {
@@ -302,11 +308,11 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         if ( size == Size )
             return;
         Size = size;
-        if ( _flyout.IsOpen )
+        if ( CommandsOpen )
         {
             _flyout.Hide();
         }
         _full.Classes.Set( StudioClasses.RibbonCompact, size == RibbonGroupSize.Compact );
-        Child = size == RibbonGroupSize.Collapsed || _flyout.IsOpen ? _button : _full;
+        Child = size == RibbonGroupSize.Collapsed || CommandsOpen ? _button : _full;
     }
 }

@@ -46,6 +46,16 @@ public sealed class CoreSuite
     [ InlineData( null, false ) ]
     public void PortableNames( string? name, bool valid ) => Assert.Equal( valid, PortableIdentifier.IsValid( name ) );
 
+    // #643 and #675. The portable file format accepts 64 characters including the first and last.
+    [ Fact ]
+    public void PortableNameLengthBoundary()
+    {
+        Assert.Equal( 64, PortableIdentifier.MaximumLength );
+        var longest = new string( 'x', PortableIdentifier.MaximumLength );
+        Assert.True( PortableIdentifier.IsValid( longest ) );
+        Assert.False( PortableIdentifier.IsValid( longest + "x" ) );
+    }
+
     // #643. A feature dependency or embedded catalog would make feature edits rebuild the shared assembly.
     [ Fact ]
     public void ContractsStayIndependent()

@@ -22,10 +22,10 @@ public static partial class PrintOutputFakeMargins
     public const string RightClass = "bookproof-no-fake-margin-right";
 
     /// <summary>The share of the book's paragraphs that must take the same margin for it to count as the page's, not the text's.</summary>
-    public const double RepeatedShare = 0.5;
+    private const double RepeatedShare = 0.5;
 
     /// <summary>The fewest paragraphs that show a repetition; in a shorter text a shared margin says nothing about the layout.</summary>
-    public const int MinimumParagraphs = 6;
+    private const int MinimumParagraphs = 6;
 
     /// <summary>The print stylesheet of the removal classes.</summary>
     public const string Css = $".{LeftClass} {{ margin-left: 0 !important }} .{RightClass} {{ margin-right: 0 !important }}";

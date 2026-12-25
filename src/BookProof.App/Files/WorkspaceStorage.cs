@@ -5,8 +5,14 @@ using Vipl.BookProof.Ribbon;
 namespace Vipl.BookProof.App.Files;
 
 /// <summary>Uses the window's native storage provider for paths and the Core writers for atomic output.</summary>
-internal sealed class WorkspaceStorage : IWorkspaceStorage
+/// <remarks>
+/// A picker that gives no usable path gives a document, and <see cref="PickedDocuments"/> stands between it and the commands. On iOS a picked
+/// file has a path, but the system allows it only through the picked object.
+/// </remarks>
+internal sealed class WorkspaceStorage( PickedDocuments? documents = null ) : IWorkspaceStorage
 {
+    private readonly PickedDocuments _documents = documents ?? new( PickedDocuments.DefaultRoot );
+
     public async Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct )
     {
         var bytes = await ReadWithinLimitAsync( path, RichContentText.ImageExceedsResourceLimit, ct );
@@ -45,14 +51,26 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
                 Patterns = patterns
             } ]
         } );
-        return picked is [ var file, .. ] ? file.TryGetLocalPath() : null;
+        return picked is [ var file, .. ] ? UsablePath( file ) ?? await _documents.OpenAsync( new StorageDocument( file ) ) : null;
     }
 
     public async Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
     {
         var picked = await storage.SaveFilePickerAsync( SaveOptions( name, pattern ) );
-        return picked?.TryGetLocalPath() is { } path ? FilePatterns.WithExtension( path, pattern, File.Exists ) : null;
+        if ( picked is null )
+            return null;
+        return UsablePath( picked ) is { } path ? FilePatterns.WithExtension( path, pattern, File.Exists ) : await _documents.PlaceAsync( new StorageDocument( picked ) );
     }
+
+    private static string? UsablePath( IStorageFile file ) => OperatingSystem.IsIOS() ? null : file.TryGetLocalPath();
+
+    public Task RefreshAsync( IStorageProvider storage, string path )
+    {
+        _documents.Reopen = async access => await storage.OpenFileBookmarkAsync( access ) is { } file ? new StorageDocument( file ) : null;
+        return _documents.RefreshAsync( path );
+    }
+
+    public bool CanWrite( string path ) => _documents.CanWrite( path );
 
     /// <summary>The save dialog for a path. A dialog without a title of its own shows the name of the running program on Linux.</summary>
     internal static FilePickerSaveOptions SaveOptions( string name, string pattern ) => new()
@@ -82,48 +100,69 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
                 Patterns = [ FilePatterns.Epub ], MimeTypes = [ EpubFormat.MimeType ]
             } ]
         } );
-        return picked is null ? null : new PickedStorageFile( picked );
+        return picked is null ? null : new StorageDocument( picked );
     }
 
-    private sealed class PickedStorageFile( IStorageFile file ) : IPickedFile
+    private sealed class StorageDocument( IStorageFile file ) : IPickedDocument
     {
         public string Name => file.Name;
+
+        public string Address => file.Path.ToString();
+
+        public Task<Stream> OpenReadAsync() => file.OpenReadAsync();
+
+        public async Task<string?> KeepAccessAsync() => file.CanBookmark ? await file.SaveBookmarkAsync() : null;
 
         public Task<Stream> OpenWriteAsync() => file.OpenWriteAsync();
 
         public void Dispose() => file.Dispose();
     }
 
-    public Task SaveProjectAsync( ReviewProject project, string path ) => project.SaveAsync( path );
+    public Task SaveProjectAsync( ReviewProject project, string path ) =>
+        _documents.WriteAsync( path, project.SaveAsync( path ) );
 
-    public Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths ) => EpubExport.WriteCopyAsync( revision, path, protectedPaths );
+    public Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, EpubExport.WriteCopyAsync( revision, path, protectedPaths ) );
 
     public Task WriteRevisionBytesAsync( Book revision, string path, IEnumerable<string?> protectedPaths, Func<Task<byte[]>> export ) =>
-        EpubExport.WriteBytesAsync( revision, path, protectedPaths, export );
+        _documents.WriteAsync( path, EpubExport.WriteBytesAsync( revision, path, protectedPaths, export ) );
 
-    public Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths ) => ValidationReportExport.WriteAsync( report, path, protectedPaths );
+    public Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, ValidationReportExport.WriteAsync( report, path, protectedPaths ) );
 
-    public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths ) => StyleLibrary.WriteAsync( styles, path, protectedPaths );
+    public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, StyleLibrary.WriteAsync( styles, path, protectedPaths ) );
 
-    public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => ComparisonReviewReports.WriteAsync( report, path, protectedPaths );
+    public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, ComparisonReviewReports.WriteAsync( report, path, protectedPaths ) );
 
-    public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )
-        => BookDesignFile.WriteAsync( design, palette, path, protectedPaths );
+    public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, BookDesignFile.WriteAsync( design, palette, path, protectedPaths ) );
 
-    public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => CustomWorkspaceFile.WriteAsync( workspace, path, protectedPaths );
+    public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, CustomWorkspaceFile.WriteAsync( workspace, path, protectedPaths ) );
 
-    public Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths ) => AutomationPlanFile.WriteAsync( plan, path, protectedPaths );
+    public Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, AutomationPlanFile.WriteAsync( plan, path, protectedPaths ) );
 
-    public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => TransformRuleFile.WriteAsync( serialized, path, protectedPaths );
+    public Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, AutomationRunReports.WriteAsync( report, path, protectedPaths ) );
 
-    public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => PrintProfileFile.WriteAsync( profile, path, protectedPaths );
+    public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, TransformRuleFile.WriteAsync( serialized, path, protectedPaths ) );
 
-    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WritePdfAsync( pdf, path, protectedPaths );
+    public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, PrintProfileFile.WriteAsync( profile, path, protectedPaths ) );
 
-    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WriteReportAsync( report, path, protectedPaths );
+    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, PrintOutputFiles.WritePdfAsync( pdf, path, protectedPaths ) );
 
-    public Task WritePrintDiagnosticsAsync( byte[] diagnostics, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WriteDiagnosticsAsync( diagnostics, path, protectedPaths );
+    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, PrintOutputFiles.WriteReportAsync( report, path, protectedPaths ) );
 
-    public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths )
-        => ProofingDictionaryFile.WriteAsync( path, language, entries, protectedPaths );
+    public Task WritePrintDiagnosticsAsync( byte[] diagnostics, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, PrintOutputFiles.WriteDiagnosticsAsync( diagnostics, path, protectedPaths ) );
+
+    public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, ProofingDictionaryFile.WriteAsync( path, language, entries, protectedPaths ) );
 }

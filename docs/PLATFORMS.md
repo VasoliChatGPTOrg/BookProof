@@ -195,6 +195,10 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   (about 4.6 MB Brotli) and passes the fully trimmed publish. Android and iOS keep the print inspector without
   the engine (#700, #647) and say that print needs the desktop. Print hands the PDF to the browser, see
   [Printing](#printing-418).
+- **Picked files (#575).** The pickers of Android and iOS give documents, not paths. Each chosen document gets a working copy in
+  the application's own folder (`PickedDocuments`). Commands read and write the copy, and a save then goes into the document. The
+  application asks the system to keep the access, so a remembered project opens and saves again after a restart. Where the
+  system refuses, the last copy opens and saving says why it asks for a new place. 32 copies are kept.
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
 - **Safe area (#651).** The view reaches behind the status bar, a camera cutout and the home indicator, and

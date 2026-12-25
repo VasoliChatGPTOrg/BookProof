@@ -35,7 +35,7 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
     /// profile rescales the book. They are normal declarations without specificity (<c>:where</c>), so any rule of the book
     /// for the element wins, as over a presentational hint.
     /// </summary>
-    public string LegacySizeCss { get; init; } = "";
+    public string LegacySizeCss { get; private init; } = "";
 
     private const string FontKey = "font", SizeKey = "size", PreserveSizeKey = "preserveSize", SizeScaleKey = "sizeMap", FallbackKey = "fallback", MonoSizeKey = "monoSize";
     private const string EmbedFamilyKey = "embedFamily", EmbedAllKey = "embedAll", SubsetKey = "subsetFonts", UnicodeLigaturesKey = "keepLigatures", ShapingLigaturesKey = "fontLigatures";

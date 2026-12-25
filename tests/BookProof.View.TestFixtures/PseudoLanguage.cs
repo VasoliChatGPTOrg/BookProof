@@ -19,8 +19,7 @@ namespace Vipl.BookProof.View.TestFixtures;
 /// </summary>
 public static partial class PseudoLanguage
 {
-    public const string RightToLeft = "he";
-    public const string Alias = "it";
+    private const string RightToLeft = "he";
     public const string AliasTarget = "la-x-vulgar";
 
     /// <summary>A culture of no registered language, whose catalogs hold only every second entry.</summary>

@@ -37,10 +37,8 @@ public interface IParagraphPropertyDialogs
 /// What the paragraph property workflows need from the workspace that hosts them beyond a style target: the edit
 /// queue, the command refusal, the captured paragraphs and the one transaction that changes the selected paragraphs.
 /// </summary>
-public interface IParagraphPropertyHost : IStyleTargetHost
+public interface IParagraphPropertyHost : IStyleSelectionHost
 {
-    string SelectedStyleId { get; set; }
-
     /// <summary>The properties the paragraph dialog offers, in the order and with the captions the workspace shows.</summary>
     IReadOnlyList<ParagraphPropertyCaption> ParagraphProperties { get; }
 

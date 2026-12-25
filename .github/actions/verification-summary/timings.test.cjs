@@ -46,6 +46,7 @@ test('phase attribution, failure and incomplete log warnings use only the record
   const logs = mkdtempSync(join(tmpdir(), 'bp-times-'));
   t.after(() => rmSync(logs, {recursive: true, force: true}));
   writeFileSync(join(logs, '1.log'), [
+    time(12) + ' ' + owner(1) + ': finished source Semantic index and evidence in 2.00s',
     time(10) + ' ' + owner(1) + ': finished source Qodana in 10.00s',
     time(20) + ' ' + owner(1) + ': finished source quality in 20.00s',
     time(20) + ' ' + owner(1) + ': finished test project 1 Run tests in 5.00s'
@@ -61,6 +62,7 @@ test('phase attribution, failure and incomplete log warnings use only the record
   const split = report(pages, {logs, 'split-scopes': true});
   assert.ok(split.includes('| test project 1 Run tests | 5.00 | 0.083 | 0 |'));
   assert.ok(split.includes('| source Qodana | 10.00 | 0.167 | 0 |'));
+  assert.ok(split.includes('| source Semantic index and evidence | 2.00 | 0.033 | 0 |'));
   assert.equal(events(time(10) + ' ' + owner(2) + ': finished tests Qodana in 3.00s', owner(1)).length, 0);
   assert.throws(() => report(page(job(1, 4)), {logs}), /outside/);
 });
@@ -78,15 +80,37 @@ test('complete phase sets require a build and test for every contiguous host', (
     assert.equal(complete(rows), true);
   }
   assert.equal(complete([...rows, rows[0]]), false);
+  // #675. Optional in historical logs, the index timer must succeed exactly once when present.
+  const index = {scope: 'source', phase: 'Semantic index and evidence'};
+  assert.equal(complete([...rows, index]), true);
+  assert.equal(complete([...rows, index, index]), false);
+  assert.equal(complete([...rows, {...index, failed: true}]), false);
   assert.equal(complete(rows.slice(1)), false);
   // #670. Test-only runs require explicit source verification and all test phases.
   const tests = rows.filter(row => row.scope !== 'source');
   assert.equal(complete(tests), false);
   const check = {scope: 'source', phase: 'Verify cached binary'};
   assert.equal(complete([check, ...tests]), true);
+  assert.equal(complete([check, index, ...tests]), false);
   assert.equal(complete([check, ...tests.slice(1)]), false);
   assert.equal(complete([check, ...rows]), false);
   assert.equal(complete(rows.filter(row => row.scope !== 'test project 1')), false);
+});
+
+// #675, #703. A package retest still builds the test host. Count it separately only with complete evidence.
+test('the timing summary distinguishes a verified binary retest from a new source build', t => {
+  const logs = mkdtempSync(join(tmpdir(), 'bp-retest-'));
+  t.after(() => rmSync(logs, {recursive: true, force: true}));
+  const phases = ['source Verify cached binary', 'tests Cleanup and Debug build', 'tests InspectCode', 'tests Qodana',
+    'tests CodeQL traced build', 'tests CodeQL analysis', 'test project 1 Release build', 'test project 1 Run tests'];
+  const lines = phases.map((phase, i) => time(i + 1) + ' ' + owner(1) + ': finished ' + phase + ' in 1.00s');
+  writeFileSync(join(logs, '1.log'), lines.join('\n'));
+  const summary = report(page(job(1)), {logs});
+  assert.match(summary, /1 retested\./);
+  assert.doesNotMatch(summary, /partial phase data|1 built/);
+  writeFileSync(join(logs, '1.log'), lines.slice(0, -1).join('\n'));
+  assert.match(report(page(job(1)), {logs}), /partial phase data/);
+  assert.doesNotMatch(report(page(job(1)), {logs}), /1 retested/);
 });
 
 // #670. Jobs from other attempts and missing pages must never inflate the verified count.

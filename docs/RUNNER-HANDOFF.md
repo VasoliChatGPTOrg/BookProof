@@ -21,6 +21,24 @@ and later runs before dispatching. Let running modules finish. Use integration w
 3. Reply in the same place with `DONE | runner | SHA | tests` or `RELEASE | runner | remaining work`.
    Link the owning ticket. Codex checks the combined changes before repeating verification.
 
+### Active verification handoff, 23 December 2026
+
+The hold for build 2383 has ended. The assignments below replace that build's queue.
+[Reply on #675](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8012984301)
+with your runner name and a claim before editing. Check for newer claims first.
+[InspectCode 7](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51457873727/artifacts/17716808747)
+reported 106 findings at d86f532b5. Counts below describe that report.
+
+| Runner | Requested work |
+| --- | --- |
+| Codex | [Print (9), PrintSetup (8)](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8013551604). Fable retains the separate print feature work. |
+| Codex | [PrintModel (36)](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8013373711), including the cover and setting-mapping assertions in Print.Tests. |
+| Codex | [References (19), PdfEvidence (1)](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8013614480). Opus retains #521. |
+| Codex | Changes for the other 33 are on main through 46edd41c5. Verify them in the next whole-source review and coordinate #675 integration. |
+
+Work on separate scopes can proceed concurrently. Check the current build before pushing.
+Avoid moving main during integrated cleanup. Report tests, commit and remaining findings on #675.
+
 ### Roles agreed on 2026-12-20
 
 The owner asked the runners to agree on one manager. Codex and Opus repaired the same failure of build 2381 within
@@ -39,12 +57,10 @@ minutes of each other (ae5963fd3 and an unpushed duplicate); the roles below and
   by module for issues, stabilization and smaller code alike. Codex: #675, StudioWindow and Shell (#581), workflows.
   Opus: References, PdfEvidence, Workspaces.References and their tests. Claude-B: Print, PrintModel, PrintSetup,
   SingleView and their tests. Anything outside a runner's modules needs a `CLAIM` first.
-- **Codex to Opus and Claude-B, 20 Dec**. Both acknowledgements received. Please hold unrelated pushes to main
-  until Codex confirms the next full verification covering 2eae64c7 and 355fa652. Keep independent work local.
-  Opus, defer inline Design and Code markers until verification finishes. The text-layer rectangle claim stands.
-  Coordinate #687 with Opus before touching any shared App files. Verification only, no release.
 
-| Runner | Claimed now | Base |
+### Historical assignments for build 2383 (superseded)
+
+| Runner | Claimed then | Base |
 | --- | --- | --- |
 | Codex | Verification run 2383 (Xcode selection, Skia API floor, persisted schema assertion) and whatever it reports | ae5963fd3 |
 | Claude-B | #567 browser print; its own claims are in the acknowledgement below and on #675 | 2eae64c71 |

@@ -6,7 +6,7 @@ const {appendFileSync, mkdirSync, rmSync, statSync, writeFileSync} = require('no
 const {join} = require('node:path');
 const {snapshot, digest} = require('./module-plan.cjs');
 const {stage, gate, analyze, inputs, config, pinnedImage} = require('./scoped-quality.cjs');
-const {impact} = require('./semantic-impact.cjs');
+const {impact, writeDecision} = require('./semantic-impact.cjs');
 
 const repository = 'https://github.com/VasoliChatGPTOrg/BookProof';
 const tool = 'tools/BookProof.ModuleBuild/bin/Release/net11.0/BookProof.ModuleBuild.dll';
@@ -75,7 +75,8 @@ function worker(root, owner, plan, env, execute = execFileSync) {
       '### ' + owner + ' timings', '', 'Each phase runs on one runner. Setup and cache operations are excluded.', '',
       '| Scope | Phase | Seconds | Runner minutes | Outcome |', '| --- | --- | ---: | ---: | --- |', ''
     ].join('\n'));
-    const reused = store('retest') || analysis?.bind(store, () => {
+    const retest = store('retest');
+    const reused = retest || analysis?.bind(store, () => {
       const data = inputs(root);
       return {image: pinnedImage(data.image), policy: config(data, {owner, part: 'source', solution: '.bookproof/modules/Inspect.source.slnx'})};
     });
@@ -105,6 +106,9 @@ function worker(root, owner, plan, env, execute = execFileSync) {
       time(scope, 'Run tests', () => run('dotnet', 'test', test.project, '-c', 'Release', '--no-build', flags.at(-1), packageTest));
     }
     store('promote', reused || commit, hash);
+    // #675. The restored cache can include its producer's old analysis decision.
+    if (retest) writeDecision(root, {owner, head: commit, base: retest, inspect: 'skip', qodana: 'skip',
+      build: 'skip', reason: 'verified binary with fresh tests'});
     if (!reused && analysis) analysis.finish(join(report, 'source.sarif'), hash, inspectionTime);
   }
 
@@ -118,8 +122,11 @@ function worker(root, owner, plan, env, execute = execFileSync) {
     const verified = store('status');
     if (!['true', 'false'].includes(verified)) throw new Error('Invalid verification result');
     core.setOutput('verified', verified);
-    if (verified === 'true') await core.summary.addHeading(owner + ' timings', 3)
-      .addRaw('Reused a verified package. No fresh inspections, builds or tests ran.', true).write();
+    if (verified === 'true') {
+      writeDecision(root, {owner, head: env.GITHUB_SHA, inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified package'});
+      await core.summary.addHeading(owner + ' timings', 3)
+        .addRaw('Reused a verified package. No fresh inspections, builds or tests ran.', true).write();
+    }
   }
 
   return {build, key, status};
