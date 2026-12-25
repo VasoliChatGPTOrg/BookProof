@@ -118,7 +118,7 @@
 2818	Vacastaštaiiō
 2819	PDF nidāta
 2820	Vaγδana pāδaca
-2821	Starətəm darəzasca
+2821	Starətəm bastišca
 2822	Hąmstāitōiš vistiš
 2823	Mąθrahe hamō.kərətiš
 2824	Uruuaēsahe tkaēša
@@ -127,7 +127,7 @@
 2827	{0}: apaitizaṇtəm nidātəm, dərətəm nōiṱ uruuaēštəm
 2828	Ima šōiθra iδa nōiṱ vərəziieiṇti, uzbāre anuruuaēšta nipisiieiṇte. Apaspātəm arəjō gəuruuaiia yaθa hē šōiθrəm daēsiiāite; Enter auui diṱ jasaiti.
 2829	Nidāitōiš vista ({0})
-2830	Frakarštōiš nidātanąm vąθβəm
+2830	Frakarštōiš nidātanąm vąθβa
 2831	Iməm sarəδəm dāraiia yaδa ainiiō frakarštōiš aiβiiā̊ŋhanō.varəkō vīšiieite
 2832	Uruuaēšta nidāta aēuua
 2833	Naēciš naskō vīšātō, aṱ nidāta haca zaiiāṱ dāitiiaēibiiasca aēuua haxšəṇte.
@@ -137,7 +137,7 @@
 2837	Frakarštōiš nidātahe uruuaēsəm paitiuuərəziia: {0}
 2838	Sarəδəm paitinaiia
 2839	{0} paitinaiia
-2840	Vąθβəm paitinaiia
+2840	Vąθβąm paitinaiia
 2841	Uruuaēsahe tkaēša aṇtarə nidāitīm nipāta: {0}. Dīš Mąθrahe, CSS uta HTML tkaēšanąm sāsnā̊ vīrāδaiieiṇti (#454–#456).
 2842	Frakarštōiš nidātəm isa
 2843	Aṇtarə frakarštōiš nidāitīm "{0}" nipātəm. Vīrāstahe frakarštiš āiš nidātāiš haṇdāta, nōiṱ haδa auuāiš yaēšąm šōiθrəm mraoti yaṱ frakarštiš dīš nōiṱ nūrəm vərəziieiti.
@@ -164,8 +164,8 @@
 2864	Nidāitīm “{0}” yujiia
 2865	Parō: Būnō
 2866	Parō: nidāitiš parō “{0}”
-2867	Frakarštiš haṇdarəštə̄e nōiṱ kərəta: {0}
-2868	{0} Būnəm isaiti, frakarštōiš nidātəm vā ahmi kairiie uruuaēštəm, yaθa frakarštīm haṇdarəsāṱ.
+2867	Frakarštiš haṇdarəštə̄e nōiṱ bauuaṱ: {0}
+2868	{0} Būnəm isaiti, frakarštōiš nidātəm vā ahmi kairiie uruuaēštəm, yaθa frakarštīm haṇdarəsaiiāṱ.
 2869	Naēciṱ haṇdarəštə̄e asti: kairīm naēcīm Būnəm nōiṱ pauruuąm nidāitīm dāraiieiti.
 2870	Frakarštōiš vaēδō.srauuā̊ nipāta: {0}.
 2871	Frakarštōiš vaēδō.srauuā̊ nōiṱ nipāta: {0}
@@ -174,7 +174,7 @@
 2874	Parō.parštōiš zaēnā̊: {0}.
 2875	PDF uzbərətəm auui {1}, varəka: {0}.
 2876	PDF uzbərətəm auui {1}, starətanąm arəδa: {0}.
-2877	Frakarštōiš parō.darəštiš nōiṱ kərəta: {0}
+2877	Frakarštōiš parō.darəštiš nōiṱ bauuaṱ: {0}
 2878	Frakarštiš stānō.zaiiehe BookProof isaiti; īm frakərətiš naēciṱ frakarštōiš zaiiəm dāraiieiti.
 2879	Frakarštōiš srauuō nipātəm: {0}.
 2880	Frakarštōiš srauuō nōiṱ nipātəm: {0}
@@ -237,7 +237,7 @@
 2937	PDF XMP aiβiuuaēδą aēuua mraoti yezi frasrāuuanahe aiiarə asti, aṱ ima uzbārahe šōiθra nōiṱ auui PDF nipixšta: {0}.
 2938	PDF/A aiβiuuaēδanąm yaoxštīš aēuua paitizānaiti yā̊ mraoti, aṱ ima uzbārahe šōiθra nōiṱ auui PDF nipixšta: {0}.
 2939	Aiβiuuacaŋhō paitidaēsō "{0}" {1} naēciṱ aiβiuuacō frakaršte naske naiieiti; hē baṇdō naēcīm gātūm naiieiti.
-2940	Aiβiuuacaŋhō paitidaēsō "{0}" {1} auui ID naiieiti yaṱ hē nipixštahe haṇdāmąn ({2}) dāraiieiṇti; frakarštiš dim auui paoirīm haṇbaṇdaiti.
+2940	Aiβiuuacaŋhō paitidaēsō "{0}" {1} auui ID naiieiti yaṱ hē nipixštahe haṇdāmąn ({2}) dāraiieiṇti; frakarštiš dim auui paoirīm haṇbaṇdaiieiti.
 2941	Nidāitōiš uzbārahe hizuua nōiṱ hizuuaiiā̊ upadaxštəm yaθa “sr-Latn” asti. Naskahe hizuua yuxta.
 2942	Nidāitiš uua yujiieiti: "naēciṱ vacastaštinąm rauuō" uta "tusiiō karšō aṇtarə vacastaštīš". Ainiiō ainīm auuastāiieiti, aṱ naēciš vərəziieiti.
 2943	Frakarštiš nidātəm "{0}" nōiṱ vərəziieiti yaθa nidāitiš mraoti: īm frakərətiš diṱ nōiṱ tauuaiti kərətə̄e.
@@ -254,11 +254,11 @@
 2954	Karšō.barəzā̊ {1} nōiṱ tauuaiti haδa kambišta haṇdarəštə̄e, yaθa nipixšta dərəta: {0}.
 2955	Kasu.fraoxtaiiō {1} hē gaonəm dāraiieiṇti: {0}, yaṱ gaonahe vīzaṇtiš gaona haca kasu.fraoxtibiiō nōiṱ apabaraiti yā̊ nōiṱ vīstāraiieiti.
 2956	{0}, karša {1}
-2957	{0} nōiṱ hama paēsō.naska haṇbaṇdaiti yaθa paoirīm nipixštəm; frakarštōiš haṇdāta vīspō paēsō.naskō vīspahmāi naskāi vərəziieiti.
+2957	{0} nōiṱ hama paēsō.naska haṇbaṇdaiieiti yaθa paoirīm nipixštəm; frakarštōiš haṇdāta vīspō paēsō.naskō vīspahmāi naskāi vərəziieiti.
 2958	Frakarštōiš haṇdāitiš kəhrpəm {0} nōiṱ tauuaiti karštə̄e.
 2959	Frakarštōiš haṇdāitiš {0} nōiṱ tauuaiti ānītə̄e; yaṱ auui diṱ paitidaēsaiieiti nōiṱ haδa diṱ frakaršta.
 2960	{0} nōiṱ tauuaiti framərətə̄e haδa nipaēsō.ratu yim mraoti; nōiṱ frakarštəm.
-2961	{1} mąθrəm dāraiieiti yim frakarštiš nōiṱ tauuaiti yaθa naskō zaošaiti nipixštə̄e: <{0}>, {2}×. Frakarštą varəką haδa naska haṇdarəsa.
+2961	{1} mąθrəm dāraiieiti yim frakarštiš nōiṱ tauuaiti yaθa naskō zaošaiti nipixštə̄e: <{0}>, {2}×. Frakarštą varəką haδa naska haṇdarəsaiia.
 2962	Mārō.uxδəm {0} pərəθu haca hē varəkāṱ, yō diṱ kərəṇtaiti.
 2963	Mąθrō “{0}” kərəstō haca caθru.karanāṱ yaṱ dim dāraiieiti.
 2964	Frakarštōiš haṇdāitiš upadāta {1} {0} paoiriiehe body vā haṇdāmanō nōiṱ vərəziieiti.

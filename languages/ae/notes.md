@@ -284,6 +284,7 @@ nūrəm (now), bitīm (again), frāiiō (more), aθa (so).
 | tacaṱ.mąθra- m, tacaṱ.vaγδana- n | running text, running head | running text; running header |
 | caxra- n | attested "wheel" | disk |
 | vīspō.darəsa- m | view of all | overview |
+| haδa.dāta- | given together with | built-in, bundled |
 | hąmuruuaēsa- m, hąmuruuaēsaiia, vīuruuaēsaiia | turn together, turn apart | fold in the source; collapse, expand |
 | paēsō.taxti- f | running down of styles | cascade (CSS) |
 | stānō.zaiia- n | tool that stands in its place | desktop computer |

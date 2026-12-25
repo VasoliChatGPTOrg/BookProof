@@ -49,7 +49,7 @@
 3349	Xᵛaēpaiθiie nipixšte
 3350	Ima nidāta haδa kairiia nipāta. “Upaoxtīš paitinauuaiia” yujiia yaθa uruuaēsa upastāte fratašte naskō.hąmāre vərəziiąn, hē upaoxtaiiasca hama gāmana nauuā̊ kiriiąn.
 3351	Imā̊ mərətīš aṇtarə nidaθa yezi anupaoxta
-3352	Paoirīm upaoxtīm haṇbaṇda mərətīš vā Naskō.hąmārahe nidātaēšu gəuruuaiia.
+3352	Paoirīm upaoxtīm haṇbaṇdaiia mərətīš vā Naskō.hąmārahe nidātaēšu gəuruuaiia.
 3353	Sūkąm aṇtarə hāitīm naskahe framərətōiš rāštōiš nidaθa, ainīm vā gātūm Naskō.hąmārahe nidātaēšu vīcina.
 3354	Upaoxtinąm sarəδō: {0}. {1} Kairiiehe paēsō {2} imaṱ vīcinaoiti; ainiiaṱ paēsō aδairi Upaoxtōiš paēsō vīcina yaθa diṱ uruuaēsaiiāhi.
 3355	Upaoxtaiiō pāδō.vacahu hištəṇti.
@@ -68,10 +68,10 @@
 3368	Upaoxtōiš hizuua
 3369	Paēsaŋhō dāitiia
 3370	Aṇgliia (Haθra.yuxtā̊ Daŋ́hāuuō)
-3371	Sərəbiia (Latīniia)
-3372	Sərəbiia (Kiriliia)
+3371	Sərba (Hrōma)
+3372	Sərba (Kirira)
 3373	{0} · {1} · nauua kərəta {2}
-3374	Aṇtarō paēsō
+3374	Haδa.dātəm paēsō
 3375	Haca xᵛaēpaiθiiāṱ darəzāṱ ābərətəm, kairiie dərətəm
 3376	taša–yārə
 3377	taša
@@ -79,7 +79,7 @@
 3379	upanąma
 3380	aiβiuuacā̊
 3381	upaoxtōiš sarəδō nōiṱ fraoxtō
-3382	Aṇtarō paēsō uruuaēštəm yaṱ haca kairīm diṱ vīcinaoṱ (nipāta frakərətiš {0}). Diṱ bitīm yujiia yaθa nūrəm frakərətiš nipāiiāṱ.
+3382	Haδa.dātəm paēsō uruuaēštəm yaṱ haca kairīm diṱ vīcinaoṱ (nipāta frakərətiš {0}). Diṱ bitīm yujiia yaθa nūrəm frakərətiš nipāiiāṱ.
 3383	Parō.darəštiš vīspā̊ yuxtahe paēsaŋhō baγā̊ tašaiti.
 3384	Parō.darəštiš nōiṱ tašaiti: {0}
 3385	Paēsō vīcina yaθa upaoxtīš naskō.hąmārəmca parō.darəsāhi.
@@ -90,7 +90,7 @@
 3390	Parō.darəštiš nōiṱ tauuaiti taštə̄e: {0}
 3391	Paēsō yujiia
 3392	Kairiiehe upaoxtōiš paēsō nūrəm {0} asti. Upaoxtinąm mąθrō ahmi naske nōiṱ uruuaēštō.
-3393	BookProof frataštā̊ upaoxtīš frataštəmca naskō.hąmārəm bitīm {0} ({1}) tašaiti, naskahe nūrəm framərətōiš rāšta, yaθa aēšąm māra, gātauuō yārahe pasca.vacā̊sca naskəm haxšəṇte. Haṇbastanąm upaoxtinąm mąθrō vīrāštā̊sca frataštā̊ upaoxtaiiō yaθa nipixšta hištəṇti. Naēciṱ uruuaēsaite vīspəm ā ahmāṱ yaṱ paitinauuaiiəm vərəziiāhi, yaṱ aēuuəm gāma asti.
+3393	BookProof frataštā̊ upaoxtīš frataštəmca naskō.hąmārəm bitīm {0} ({1}) tašaiti, naskahe nūrəm framərətōiš rāšta, yaθa aēšąm māra, gātauuō yārahe pasca.vacā̊sca naskəm haxšəṇte. Haṇbastanąm upaoxtinąm mąθrō vīrāstā̊sca frataštā̊ upaoxtaiiō yaθa nipixšta hištəṇti. Naēciṱ uruuaēsaite vīspəm ā ahmāṱ yaṱ paitinauuaiiəm vərəziiāhi, yaṱ aēuuəm gāma asti.
 3394	Uruuaēsa: {0}; nipixšta: {1}.
 3395	Frataštā̊ upaoxtaiiō naskō.hąmārasca haδa kairiiehe paēsaŋha naskaheca framərətōiš rāšti haṇjasəṇti.
 3396	Upaoxtiš {0} · {1}#{2}
@@ -106,7 +106,7 @@
 3406	Yaθa nipixštəm dərətəm
 3407	Vīspa fratašta upaoxtiš naskō.hąmārasca tauuaiti paitinauuitə̄e.
 3408	Haṇbastō mąθrō {0}#{1} “{2}” hištaiti; paēsō “{3}” tašaiti.
-3409	Fratašta upaoxtiš {0}#{1} auui “{2}” vīrāšta, aθa hištaiti; paēsō “{3}” tašaiti.
+3409	Fratašta upaoxtiš {0}#{1} auui “{2}” vīrāsta, aθa hištaiti; paēsō “{3}” tašaiti.
 3410	Fratašta upaoxtiš {0}#{1} aṇtarə haṇbastahe upaoxtōiš mąθrəm asti, “{2}” hištaiti; paēsō “{3}” tašaiti.
 3411	Paēsō naēcīm mąθrəm {0}#{1} tašaiti, yaθa nipixštəm hištaiti.
 3412	Frataštō naskō.hąmārō {0}#{1} ainīm mąθrəm haδa frataštāiš baxəδrāiš dāraiieiti, yaθa nipixštō hištaiti.
@@ -136,7 +136,7 @@
 3436	Baγa
 3437	Vacastaštiš
 3438	Naskō.baγa
-3439	Haṇbaṇda
+3439	Haṇbaṇdaiia
 3440	Upaoxtōiš mąθrō “{0}” {1}. Mąθrō nōiṱ bitīm nipisiieite.
 3441	frasrūitiš {0}
 3442	Naēciš upaoxtiš ahmi kairiie haṇbasta.
@@ -156,7 +156,7 @@
 3456	Aora š́āuuaiia
 3457	Apabara
 3458	Upabara
-3459	Naēciš aēuua haṇbasta upaoxtiš gərəpte asti. Dim gəuruuaiia, mąθrəm vā “Haṇbaṇda” haṇbaṇda.
+3459	Naēciš aēuua haṇbasta upaoxtiš gərəpte asti. Dim gəuruuaiia, mąθrəm vā “Haṇbaṇdaiia” haṇbaṇdaiia.
 3460	“{0}” nauua kərətəm, upaoxtā̊ mərətaiiō: {1}; mąθrō nōiṱ uruuaēštō.
 3461	Sūkaiia {0}. Upaoxtiš hē mąθrahe hizuuaiia “{1}” tašta.
 3462	Gərəptō mąθrō: “{0}”
@@ -196,7 +196,7 @@
 3496	Naskō naēcīm frataštəm naskō.hąmārəm dāraiieiti.
 3497	Auui naskō.hąmārəm jasa
 3498	Naskō.hąmārō {0} vīšātō.
-3499	Paitidaēsahe daxšta haca spaxštōiš mąθrāṱ gəuruuaiia, vīspəm haδa hē spaxštōiš varəka haṇdarəsa, pasca diṱ haiθiiō.pərəsa ərəšaiia vā. Darəšta mataca upanāmąn anāstūta hištəṇti vīspəm ā ahmāṱ yaṱ dīš haiθiiō.pərəsāhi; spaxštiš aēuua framairiieite.
+3499	Paitidaēsahe daxšta haca spaxštōiš mąθrāṱ gəuruuaiia, vīspəm haδa hē spaxštōiš varəka haṇdarəsaiia, pasca diṱ haiθiiō.pərəsa ərəšaiia vā. Darəšta mataca upanāmąn anāstūta hištəṇti vīspəm ā ahmāṱ yaṱ dīš haiθiiō.pərəsāhi; spaxštiš aēuua framairiieite.
 3500	Paitidaēsahe yaoxštiš
 3501	Paoirīm spaxštə̄e yaoxštīm framrauua: nąma parō.vacasca yaṱ parō hē mārą frakarštəm (A, B), nōiṱ vā parō.vacō frasrūitōiš frakarštaēibiiō varəkō.māraēibiiō.
 3502	Yaoxštōiš nąma
@@ -262,7 +262,7 @@
 3562	Naēciš paitidaēsahe gātuš gərəptəm dāraiieiti.
 3563	Paoirīm paitidaēsahe yaoxštīm Ciθrahe gātušu framrauua.
 3564	Naskō hē paitidaēsahe yaoxštaiiō vā uruuaēšta yaδa gātu.daēsa vīšāta. Dīš bitīm vīšāiia.
-3565	{0} {1} daēsiieite.
+3565	{0} daēsiieite aṇtarə {1}.
 3566	“{0}” ({1})
 3567	Mąθrəm vīrāste gəuruuaiia, pasca gātu.daēsą vīšāiia yaθa dim haδa hē gātu.daēsa upauuacāhi.
 3568	{0} hē yaoxšta bitaštəm vīmanəm vā; diṱ paitipərəsa, pasca upauuaca.
@@ -275,10 +275,10 @@
 3575	Naskō varəkō.hąmārəm varəkō.daxšta vā dāraiieiti, tā dərəta; paitidaēsa framərətə̄e daxšta aēuua həṇti.
 3576	{0} varəzahe raθβīm asti, nōiṱ aēuuaiiā̊ frasrūitōiš varəkō.māra, aṱ naēciš varəkō.hąmārō nipixštō.
 3577	Naskō naēciṱ vīcārahe nipixštəm dāraiieiti, aṱ naēciš varəkō.hąmārō nipixštō.
-3578	Raθβīm paitidaēsəm haṇdarəsa, yaθa 1094a1 A19 vā, vīrāste, būne spaxštaca. Hama upanāmąn aēuuaiiā̊ yaoxštōiš xᵛatō haṇjasəṇti; ainiia yaoxštiš aēuua āstūtāiš hamō.daēsāiš vista, naēciš hama mąθra. Našta, bitašta, vīmana, aēuuəm auui pourūš, paitiiāraca haṇjamana daēsiieiṇte, nōiṱ maniieiṇte. Haṇjamanahe daēsaθəm hē ciθrahe fraskəmbəm aēuua š́āuuaiieiti.
+3578	Raθβīm paitidaēsəm haṇdarəsaiia, yaθa 1094a1 A19 vā, vīrāste, būne spaxštaca. Hama upanāmąn aēuuaiiā̊ yaoxštōiš xᵛatō haṇjasəṇti; ainiia yaoxštiš aēuua āstūtāiš hamō.daēsāiš vista, naēciš hama mąθra. Našta, bitašta, vīmana, aēuuəm auui pourūš, paitiiāraca haṇjamana daēsiieiṇte, nōiṱ maniieiṇte. Haṇjamanahe daēsaθəm hē ciθrahe fraskəmbəm aēuua š́āuuaiieiti.
 3579	Ciθra haṇdarəštə̄e
 3580	Spaxštiš
-3581	Haṇdarəsa
+3581	Haṇdarəsaiia
 3582	Kambištəm aēuuəm ciθrəm haṇdarəštə̄e vīcina.
 3583	Ərəzu {0}, bi.arəθa {1}, apərəna {2}, anidāta {3}, našta {4}, paitiiāra {5}.
 3584	Aēuuō gātu.daēsō haδa pourubiiō haṇjasaiti: {0}; gātūm vīcina.

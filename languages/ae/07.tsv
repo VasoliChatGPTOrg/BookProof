@@ -30,7 +30,7 @@
 1830	EPUB var. abastō
 1831	PDF varəkō {0}/{1}
 1832	PDF varəkahe astuuatō mārō: {0} haca {1}. {2}
-1833	Gātə̄uš ištiš nōiṱ kərəta: {0}
+1833	Gātə̄uš ištiš nōiṱ bauuaṱ: {0}
 1834	Gātuš anupastātō
 1835	azaṇtəm
 1836	Frakaršta EPUB upanąma: {0}; daxštəm: {1}.
@@ -49,7 +49,7 @@
 1849	Imaṱ sarō nūrəm upakaršte uruuaēštəm bi.arəθəm vā. Naskahe sarō.hąmārō nauuō kərətō; nūrəm sarō bitīm gəuruuaiia.
 1850	Uruuaēsō nōiṱ frāiiō aṇtarə Uruuaēsą asti; bitīm isa.
 1851	Auuaṱ miždəm nōiṱ frāiiō upastātəm; bitīm isa.
-1852	Ištiš nōiṱ kərəta: {0}
+1852	Ištiš nōiṱ bauuaṱ: {0}
 1853	Nūrəm nipixštəm · paoirīm būnahe vīrāstahe vā ciθrəm gəuruuaiia. PDF nōiṱ ištōiš mąθrō asti.
 1854	Aiŋ́he frakərəta Viṇda nōiṱ asti.
 1855	Vīrāstō EPUB · {0}
@@ -77,7 +77,7 @@
 1877	Frakarštəm EPUB daxštəm vīcina; naēciṱ nipixštəm š́auuaite. Nidaθa / nauuaiia dim auui nūrəm PDF varəkəm astuuaṇtəm baṇdaiieiti.
 1878	Upastāta PDF hąmmāitōiš gātauuō
 1879	Upastaiiā̊ š́ūitiš
-1880	PDF aṇtarə haθra.taxtōiš vąθβəm nidaθa
+1880	PDF aṇtarə haθra.taxtōiš vąθβąm nidaθa
 1881	Naēciṱ PDF ānītəm.
 1882	Naēciš ciθrahe varəkō gərəptō
 1883	Nūrəm PDF varəkahe astuuatō parō.darəštiš, framərətə̄e aēuua. Vīšāiia dim kasauue paitidaēsāi, θri.darəsəm yujiia vīspaiiāi ciθrahe stūnaiiāi.
@@ -102,7 +102,7 @@
 1902	PDF varəkəm hąmrāδaiia
 1903	Aparō PDF varəkō
 1904	Naēciṱ PDF ānītəm
-1905	Būnahe spaxštōiš PDF vīšāiia yaθa vīspa θrī ciθra haṇdarəsāhi.
+1905	Būnahe spaxštōiš PDF vīšāiia yaθa vīspa θrī ciθra haṇdarəsaiiāhi.
 1906	PDF varəkō
 1907	PDF varəka aēuuaiia haṇtacaiṇtiia stūnaiia daēsiieiṇte.
 1908	Xšapō gaona (darəštə̄e aēuua)
@@ -146,7 +146,7 @@
 1946	Naštəm bi.arəθəm vā būnahe daxštəm · {0}
 1947	Naēciš fraoxtō gātuš. Mārō.upanāmąn upastaiiā̊ š́ūitīm yujiieiṇti.
 1948	Naēciṱ ciθrahe varəkō.daxštəm ahmi gātuuō/uruuaēse. Būnahe EPUB daxštəm vīcina.
-1949	PDF taštiš nōiṱ kərəta: {0}
+1949	PDF taštiš nōiṱ bauuaṱ: {0}
 1950	Haca nūrəm būnahe gātaoṱ / gərəptāṱ uruuaēsāṱ
 1951	EPUB var. {0} → PDF {1} · {2}{3}
 1952	 · bi.arəθəm daxštəm
@@ -154,7 +154,7 @@
 1954	 · tarō PDF
 1955	Imąm fraoxtąm hąmmāitīm apabara; upastaiiā̊ rāštiš vərəziiāṱ.
 1956	Vīspā̊ fraoxtā̊ hąmmāitīš apabara; mārahe upastaiiā̊ š́ūitīm dāraiia.
-1957	Gərəptəm EPUB daxštəm auui nūrəm PDF varəkəm astuuaṇtəm haṇbaṇda.
+1957	Gərəptəm EPUB daxštəm auui nūrəm PDF varəkəm astuuaṇtəm haṇbaṇdaiia.
 1958	Haca EPUB var. {0} · {1} → PDF {2}.
 1959	Fraoxtō hąmmātō gātuš.
 1960	→ hąmmāitiš isiieite
@@ -292,7 +292,7 @@
 2092	Tkaēšahe “{0}” framānəm paitištāitišca fraēštəm nipaēsą ({1}) dāraiieiṇti.
 2093	Tkaēšō “{0}” darəγəm zruuānəm {1} tacaṱ, auuastātō. Hē tkaēšō.framānəm kasaiia.
 2094	Tkaēšō “{0}” frāiiō haca haṇjamanaēibiiō ({1}) viṇdaiti. Hē framānəm aṇtarə.gātūm vā kasaiia.
-2095	Tkaēšahe “{0}” paitištāitiš “{1}” yujiieiti, yaṱ nōiṱ tauuaiti pərənaiieitə̄e. $1 ${{name}} vā framānahe vąθβāi yujiia, $0 vīspāi haṇjamanāi, $$ $ nipaēsāi.
+2095	Tkaēšahe “{0}” paitištāitiš “{1}” yujiieiti, yaṱ nōiṱ tauuaiti pərənaiieitə̄e. $1 ${{name}} vā framānahe vąθβaiiāi yujiia, $0 vīspāi haṇjamanāi, $$ $ nipaēsāi.
 2096	Xᵛatō.varəzahe framaitōiš darəzō frakərətīm {0} dāraiieiti, yąm imaṱ zaiiəm nōiṱ framaraiti.
 2097	Īm BookProof frakərətiš “{0}” uruuaēsahe tkaēšą nōiṱ paitizānaiti.
 2098	Uruuaēsahe tkaēšanąm darəza, frakərətiš {0}, apaitizaṇta.
