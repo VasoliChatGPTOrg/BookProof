@@ -29,22 +29,22 @@
 3929	Saṃsandanupaparikkhāya ārocanassa .json-paṇṇaṃ uccina.
 3930	Saṃsandanupaparikkhāya ārocanassa maggo mūlassa, sodhitassa, PDF-paṇṇassa, kammantassa vā maggato añño hotu.
 3931	Paṇṇe uccīyamāne saṃsandanaṃ parivattaṃ; upaparikkhāya ārocanaṃ puna nīhara.
-3932	Upaparikkhāya ārocanaṃ nīhaṭaṃ. Antarāni: {0} (avinicchitāni: {1}, upaparikkhitāni: {2}, atikkantāni: {3}, puna ṭhapitāni: {4}).
+3932	Upaparikkhāya ārocanaṃ nīhaṭaṃ. Antarāni: {0} (avinicchitāni: {1}, upaparikkhitāni: {2}, laṅghitāni: {3}, puna ṭhapitāni: {4}).
 3933	Nānābhūtāni pabhavapaṇṇāni: {0}.
 3934	XHTML-pabhavā ca CSS-pabhavā ca samānāyeva.
 3935	Vikāro 1 / 24 · OCR-sodhanaṃ
-3936	Pāṭhakhaṇḍānaṃ ṭhānaṃ vinimaya
+3936	Pāṭhakhaṇḍānaṃ ṭhānaṃ parivattehi
 3937	Sodhanaṃ yojetvā anantaraṃ gaccha
 3938	Adhoṭippaniyo ca antaṭippaniyo ca saṃsandehi
 3939	Padhānapāṭhaṃ saṃsandehi
 3940	Padhānapāṭhañca adhoṭippaniyo ca saṃsandehi
 3941	Paṭhamo dissamāno vikāro
 3942	Pacchimo dissamāno vikāro
-3943	Vattamānehi parissāvanehi anurūpā vikārā natthi.
+3943	Vattamānānaṃ parissāvanānaṃ anurūpā vikārā natthi.
 3944	Pāṭhavatthuṃ saṃsandituṃ mūlañca sodhitañca vivara.
 3945	Uccinitassa vikārassa mūlapāṭhaṃ puna ṭhapehi
 3946	Paṭhamaṃ dissamānaṃ vikāraṃ uccina.
-3947	Vikārānaṃ paṇṇavasena samūhanaṃ parivattehi
+3947	Vikārānaṃ paṇṇavasena samūhakaraṇaṃ parivattehi
 3948	Saṃsandane gūḷhasandhirekhānaṃ agaṇanaṃ parivattehi
 3949	Saṃsandane suññantarassa agaṇanaṃ parivattehi
 3950	Saṃsandane paṭicchannapāṭhassa saṅgahaṃ parivattehi
@@ -60,12 +60,12 @@
 3960	Pāṭhavibhāgo
 3961	Vikāraṃ thirīkarohi
 3962	Hatthena sampādehi
-3963	Vikāraṃ atikkama
+3963	Vikāraṃ laṅghehi
 3964	Avinicchitaṃ karohi
 3965	Uccinitā vikārā
 3966	Uccinite vikāre upaparikkha
-3967	Saṃsandanassa ārocanaṃ
-3968	Vikāro {0} atikkanto; so anupaparikkhitoyeva, potthakā ca aparivattitā.
+3967	Saṃsandanupaparikkhāya ārocanaṃ
+3968	Vikāro {0} laṅghito; so anupaparikkhitoyeva, potthakā ca aparivattitā.
 3969	Uccinitassa vikārassa apanetabbo vinicchayo natthi.
 3970	Vikāro {0} puna avinicchito; potthakā sabbāni sampādanāni rakkhanti.
 3971	Vikārāvaliyaṃ ekaṃ vā adhike vā vikāre uccina; Ctrl vā Shift vā uccinitaṃ vaḍḍheti.
@@ -81,7 +81,7 @@
 3981	Vārassa {0} kammaṭṭhānapaṇṇāni ananuññātāni.
 3982	Kammaṭṭhānaṃ anekavāraṃ niddisati: {0}.
 3983	Kammaṭṭhānassa vatthu “{0}” ayuttaṃ.
-3984	Kammaṭṭhānaṃ kiñci paṭṭikāya kaṇṇikaṃ na dasseti.
+3984	Kammaṭṭhānaṃ kañci paṭṭikāya kaṇṇikaṃ na dasseti.
 3985	Kammaṭṭhānaṃ “{0}” iti kaṇṇikāya vivarīyati, taṃ pana na dasseti.
 3986	Kammaṭṭhānassa sanniveso tassa kammajātiyā na sameti.
 3987	Kammaṭṭhānassa, paṭṭikāya kaṇṇikāya, samūhassa vā nāmaṃ dātabbaṃ; akkharānaṃ avadhi: {0}.
@@ -97,7 +97,7 @@
 3997	Sambandho
 3998	Dassanākāro
 3999	Bhāsāsodhanaṃ
-4000	Pabhavathambhe māpehi…
+4000	Pabhavathambhaparimāṇaṃ parivattehi…
 4001	Mānadaṇḍo
 4002	Parimāṇaṃ
 4003	Saṇṭhānaṃ
@@ -105,7 +105,7 @@
 4005	Vidhānaṃ
 4006	Mātikāpadaṃ
 4007	Nissayā
-4008	Atisambandho
+4008	Sambandho
 4009	CSS sampādehi
 4010	Sakalo potthako
 4011	Pabhavavisayo
@@ -176,7 +176,7 @@
 4076	Pabhave gavesa
 4077	Uddharaṇāni
 4078	Navīkarohi
-4079	Nāmapanti ca anukkamaṇikā
+4079	Nāmapantiyo anukkamaṇikā ca
 4080	Anukkamaṇikāpadaṃ saññāpehi
 4081	Zotero
 4082	Saṃyojehi
@@ -294,7 +294,7 @@
 4194	{1} iti lekhe anukkamaṇikā navīkatāyeva, vatthūni: {0}.
 4195	Anukkamaṇikāvatthūni
 4196	Potthake saññāpitaṃ anukkamaṇikāpadaṃ natthi. Paṭhamaṃ “Anukkamaṇikāpadaṃ saññāpehi” iti āṇāya padāni saññāpehi.
-4197	Niddesaṃ {0} apanetabbaṃ? So attano ṭippaniyā pacchimo niddeso, tasmā {1} iti lekhe ṭippanīpāṭhopi lopīyati: “{2}”. “Nivattehi” ubho puna ṭhapeti.
+4197	Niddeso {0} apanetabbo? So attano ṭippaniyā pacchimo niddeso, tasmā {1} iti lekhe ṭippanīpāṭhopi lopīyati: “{2}”. “Nivattehi” ubho puna ṭhapeti.
 4198	Niddeso {0} ca tassa paṭisambandho ca apanetabbā? Ṭippanīpāṭho aññesaṃ niddesānaṃ atthāya tiṭṭhati: {1}.
 4199	Anukkamaṇikaṃ pakkhipa
 4200	Pavattaṃ yuttiparikkhāvidhānaṃ yācitaṃ rūpaṅgaṃ vā visesanāni vā nānujānāti.

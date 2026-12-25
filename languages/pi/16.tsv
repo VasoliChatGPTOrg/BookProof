@@ -39,7 +39,7 @@
 4539	Pavattaṃ pubbalekhaṃ vā patiṭṭhāpitaṃ kammaṃ vā puna karohi
 4540	Potthakasaṅkhepaṃ puna dassehi
 4541	Vattamānaṃ kammaṭṭhānasannivesaṃ pākatikaṃ karohi
-4542	Pabhavathambhe akkharaphalakena māpehi
+4542	Pabhavathambhānaṃ parimāṇaṃ akkharaphalakena parivattehi
 4543	Vattamānaṃ EPUB-pabhavaṃ apanehi
 4544	Mūlaṃ OCR-pabhavaṃ apanehi
 4545	Vattamānaṃ kammaṭṭhānasannivesaṃ imasmiṃ kammante rakkha
@@ -65,7 +65,7 @@
 4565	Yāva lekhassa parivattanaṃ niṭṭhāti, tāva āgamehi.
 4566	Saṅkhepaṃ puna dassehi
 4567	Kammantato apanītaṃ: {0}; vikāraṃ thiraṃ kātuṃ rakkha.
-4568	Mūlaṃ attano piṭṭhamāpanena saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Sodhitañca cakke mūlapaṇṇañca aparivattitāni.
+4568	Mūlaṃ attano piṭṭhatulanāya saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Sodhitañca cakke mūlapaṇṇañca aparivattitāni.
 4569	Sodhitaṃ attano sampādanitihāsena saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Mūlañca cakke EPUB-paṇṇañca aparivattitāni; sampādanāni rakkhituṃ paṭhamaṃ nīhara vā rakkha vā.
 4570	Chaḍḍitā ayojitā sodhitassa pubbalekhā: {0}.
 4571	Potthakassa ādesato pure yāva paṇṇalekhanaṃ niṭṭhāti, tāva āgamehi.
@@ -94,8 +94,8 @@
 4594	Anapekkhito doso {0} iti kammaṃ upacchindi. Dosavicayassa ārocanaṃ ettha rakkhitaṃ: {1}.
 4595	Anapekkhito doso {0} iti kammaṃ upacchindi. Dosavicayassa ārocanaṃ rakkhituṃ na sakkā.
 4596	Sannivesaṃ ādito ṭhapehi
-4597	Sannivese saṃvidahehi…
-4598	Kammaṭṭhānāni saṃvidahehi…
+4597	Sannivese saṃvidaha…
+4598	Kammaṭṭhānāni saṃvidaha…
 4599	Vattamānaṃ sannivesaṃ rakkha…
 4600	Kammaṭṭhānaṃ ānehi…
 4601	Kammaṭṭhānaṃ nīhara…
@@ -199,7 +199,7 @@
 4699	Aṅgabhāsā
 4700	Aṅgaṃ <{0}>
 4701	Vijjamānāni lang ca xml:lang ca na samenti; lañchanassa yojanaṃ ubhosu uccinitaṃ agghaṃ ṭhapeti.
-4702	Mātaraṅgato dāyāgataṃ
+4702	Janakaṅgato dāyāgataṃ
 4703	Dāyāgatā XHTML-bhāsā: {0}
 4704	Pāṭhabhāsā
 4705	{0} · pāṭhapadesā: {1}
@@ -239,7 +239,7 @@
 4739	Aviññātā bhāsā (suññāni visesanāni)
 4740	Pubbadassanaṃ pubbalekhaṃ karohi
 4741	Sahagataṃ pabhavabyākaraṇaṃ avijjamānaṃ: {0}
-4742	Pabhavapantiṃ uccinituṃ phusa. Uddhaṃ/Adho, Page Up/Page Down, Home, End iti gaṇṭhikā pantīsu gacchanti. Ayaṃ saṅkhepo mudditapiṭṭhānaṃ vā PDF-piṭṭhānaṃ vā na hoti.
+4742	Pabhavapantiṃ uccinituṃ phusa. Uddhaṃ/Adho, Page Up/Page Down, Home, End iti kuñcikā pantīsu gacchanti. Ayaṃ pantipaṭo mudditapiṭṭhānaṃ vā PDF-piṭṭhānaṃ vā paṭo na hoti.
 4743	Pabhavapiṇḍe samiñjehi
 4744	Uccinitaṃ pabhavaṃ paṭilikha
 4745	Pabhavapiṇḍe pasārehi
@@ -286,7 +286,7 @@
 4786	Pure · {0}
 4787	Anurūpāni: {0} · paṇṇāni: {1} · Pure / Pacchā · yathālikhito ādesapāṭho (niyatākārassa ādeso natthi)\nVikārā pabhavapubbalekhā tiṭṭhanti. Ādesassa nivattanaṃ sakalaṃ samūhaṃ puna ṭhapeti; “Pubbalekhe yojehi” taṃ patiṭṭhāpeti.
 4788	Ādesassa pubbadassanaṃ
-4789	Sabbesaṃ ādesatthaṃ sakalāni phalāni icchitabbāni: na chinnāni, na atikkantāni upakaraṇāni, na paṇṇasīmaṃ atikkamantāni vā aṭṭhapitāni vā anurūpāni. Pariyesanaṃ saṅkhipitvā puna ghaṭehi.
+4789	Sabbesaṃ ādesatthaṃ sakalāni phalāni icchitabbāni: na chinnāni, na laṅghitāni upakaraṇāni, na paṇṇasīmaṃ atikkamantāni vā aṭṭhapitāni vā anurūpāni. Pariyesanaṃ saṅkhipitvā puna ghaṭehi.
 4790	Ādiṭṭhāni anurūpāni: {0}, sodhitassa pubbalekhapaṇṇāni: {1} · ādesassa nivattanaṃ samūhaṃ puna ṭhapeti
 4791	Ādesasamūho nivattito · aññe pubbalekhā rakkhitā
 4792	Ādesato pure vattamānāya nisajjāya gavesanaṃ pavattehi.

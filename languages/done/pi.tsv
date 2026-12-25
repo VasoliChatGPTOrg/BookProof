@@ -3619,7 +3619,7 @@ ReferenceUiText.ActiveProfileDisallowsCitation	Pavattaṃ yuttiparikkhāvidhāna
 ReferenceUiText.ActiveProfileDisallowsCitationNote	Pavattaṃ yuttiparikkhāvidhānaṃ ṭippanīrītiyā uddharaṇassa āvassakāni ṭippanīlañchanāni nānujānāti: a, aside, p, span iti aṅgāni, id, href, epub:type, role, xmlns:epub iti visesanāni ca.
 ReferenceUiText.BibliographyAlreadyGenerated	Potthake janitā ganthāvali {0} iti lekhe atthiyeva, ekasmiñca potthake ekāyeva hoti. Aññaṃ janetuṃ paṭhamaṃ taṃ sampādehi vā apanehi vā.
 ReferenceUiText.BibliographyAlreadyInDocument	Imasmiṃ lekhe janitā ganthāvali atthiyeva, ekasmiñca potthake ekāyeva hoti. Aññaṃ janetuṃ paṭhamaṃ taṃ sampādehi vā apanehi vā.
-ReferenceUiText.BibliographyBelongsBetweenBlocks	Ganthāvali piṇḍānaṃ antare vā khaṇḍikāya sīmāyaṃ vā ṭhapetabbā, na sīsassa āvaliyā koṭṭhakāvaliyā pantigatassa aṅgassa vā anto.
+ReferenceUiText.BibliographyBelongsBetweenBlocks	Ganthāvali piṇḍānaṃ antare vā khaṇḍikāya sīmāyaṃ vā ṭhapetabbā, na sīsassa vā āvaliyā vā koṭṭhakāvaliyā vā pantigatassa aṅgassa vā anto.
 ReferenceUiText.BibliographyHasNoCitations	Potthake niṇṇītāni uddharaṇāni vā visuṃ gahitāni nibandhanāni vā natthi. Uddharaṇaṃ sambandhehi, ganthāvaliyā vavatthāsu vā nibandhanāni uccina.
 ReferenceUiText.BibliographyIsEmpty	Ayaṃ rīti sabbāni uddhaṭāni nibandhanāni suññāni katvā dasseti, tasmā ganthāvali na pakkhittā. Nibandhanānaṃ nidānaṃ paripūrehi, aññaṃ vā rītiṃ uccina.
 ReferenceUiText.BibliographyNeedsCaret	Pāṭhaṃ anuccinitvā ganthāvaliyā ṭhāne lekhasūciṃ ṭhapehi.
@@ -3633,7 +3633,7 @@ ReferenceUiText.CitationRefreshDraftPending	Uddharaṇāni navīkātuṃ paṭha
 ReferenceUiText.CitationRefreshHasNothing	Potthakassa paṭhanakkame uddharaṇāni natthi, janitā ganthāvalipi natthi, tasmā navīkātabbaṃ natthi. Paṭhamaṃ uddharaṇāni āropehi vā sambandhehi vā.
 ReferenceUiText.CitationRefreshOutOfDate	Navīkaraṇassa pubbadassanato pacchā potthako vā tassa uddharaṇāni vā parivattāni. Vattamāne vikāre upaparikkhituṃ puna navīkarohi.
 ReferenceUiText.CitationRendersNoText	Uddharaṇarīti imesaṃ nibandhanānaṃ pāṭhaṃ na janeti. Aññāni nibandhanāni uccina, tesaṃ nidānaṃ vā āropehi.
-ReferenceUiText.CitationReplacementRefused	Ekissā khaṇḍikāya anto yaṃ uccinitaṃ ID-nāmarahitāni sakalāni pantigatāni aṅgāni dhāreti, uddharaṇapāṭhañca na dhāreti, tasseva ādeso sakkā. Uddharaṇaṃ lekhasūciyā ṭhāne āropehi.
+ReferenceUiText.CitationReplacementRefused	Ekissā khaṇḍikāya anto yaṃ uccinitaṃ ID-nāmarahitāni sakalāni pantigatāni aṅgāni dhāreti, uddharaṇapāṭhañca na dhāreti, taṃyeva ādisituṃ sakkā. Uddharaṇaṃ lekhasūciyā ṭhāne āropehi.
 ReferenceUiText.CitationStyleUnavailable	Kammantassa uddharaṇarīti “{0}” imasmiṃ BookProof-payoge na labbhati. Aññaṃ rītiṃ uccina; potthake uddharaṇapāṭho aparivattito.
 ReferenceUiText.CitationStyleUnreadable	Kammantassa ānītaṃ uddharaṇarītiṃ “{0}” paṭhituṃ na sakkā: {1} Aññaṃ rītiṃ uccina; potthake uddharaṇapāṭho aparivattito.
 ReferenceUiText.CslDisambiguationBudgetExceeded	Uddharaṇānaṃ asandehakaraṇaṃ uddharaṇaracanānaṃ avadhiṃ ({0}) atikkamati.
@@ -3704,7 +3704,7 @@ ReferencesErrors.InvalidReferenceSystems	Niddesakkamesu ayuttā vā ananuññāt
 ReferencesErrors.MalformedReferenceSystems	Kammantassa niddesakkamā dussaṇṭhitā, ṭhānaṃ: {0}.
 ReferencesErrors.ReferenceAnchorChanged	Pabhavaṭṭhānassa pāṭho idāni sodhitena na sameti. Taṃ puna uccina.
 ReferencesErrors.ReferenceAnchorDraftPending	Pabhavaṭṭhānassa khīlaṃ parivattetuṃ paṭhamaṃ tassa lekhassa sampādanāni yojehi vā chaḍḍehi vā.
-ReferencesErrors.ReferenceComparisonWitnessCount	Nānāsakkhī saṃsandehi; appatamo gaṇo eko, avadhi: {0}.
+ReferencesErrors.ReferenceComparisonWitnessCount	Ekaṃ vā adhike vā nānāsakkhī saṃsandehi; avadhi: {0}.
 ReferencesErrors.ReferenceCorrespondenceExists	Ayaṃ samānatā pubbeva likhitā.
 ReferencesErrors.ReferenceCorrespondenceOtherWork	Samānatā ekasseva ganthassa muddanavāre sambandhati. Tasseva ganthassa kamato ṭhānaniddesaṃ uccina.
 ReferencesErrors.ReferenceCorrespondenceSameScheme	Samānatā dvinnaṃ nānākamānaṃ ṭhānaniddese sambandhati. Ekasmiṃ kame samānā vohārā ekameva ṭhānaṃ niddisanti.
@@ -3774,7 +3774,7 @@ ReviewText.ChangeObservationLocations	Mūlaṃ: {0}\nSodhitaṃ: {1}
 ReviewText.ChangeOverviewAccessible	Vikārānaṃ saṅkhepadassanaṃ. {0}
 ReviewText.ChangeOverviewChoose	Vikārassa ṭhānaṃ ñātuṃ saññāṇaṃ uccina.
 ReviewText.ChangeOverviewEmpty	Saṅkhepadassane dissamānā vikārā natthi.
-ReviewText.ChangeOverviewHelp	Upari: mūlaṃ. Heṭṭhā: sodhitaṃ. Puṇṇāni saññāṇāni parivattitaṃ pāṭhaṃ paṭicchādenti; tucchāni pakkhepassa vā lopassa vā khīlā. Pariyantarekhā uccinitaṃ vikāraṃ sambandhanti. Tiriyaṃ saññāṇāni upaparikkhitāni. Samīpatamaṃ dissamānaṃ vikāraṃ uccinituṃ maggaṃ phusa. Saragaṇṭhikā saṃsandanassa kamena gacchanti; Home/End paṭhamaṃ/pacchimaṃ vikāraṃ gacchati; Enter uccinitaṃ vikāraṃ paccāgacchati. Ghanāni saññāṇāni aññamaññaṃ paṭicchādeyyuṃ; akkharaphalakaṃ pana sabbe dissamāne vikāre gacchati. Aniṭṭhitā pubbalekhā vajjitā.
+ReviewText.ChangeOverviewHelp	Upari: mūlaṃ. Heṭṭhā: sodhitaṃ. Puṇṇāni saññāṇāni parivattitaṃ pāṭhaṃ pharanti; tucchāni pakkhepassa vā lopassa vā khīlā. Pariyantarekhā uccinitaṃ vikāraṃ sambandhanti. Tiriyaṃ saññāṇāni upaparikkhitāni. Samīpatamaṃ dissamānaṃ vikāraṃ uccinituṃ maggaṃ phusa. Disākuñcikā saṃsandanassa kamena gacchanti; Home/End paṭhamaṃ/pacchimaṃ vikāraṃ gacchati; Enter uccinitaṃ vikāraṃ paccāgacchati. Ghanāni saññāṇāni aññamaññaṃ ajjhotthareyyuṃ; akkharaphalakaṃ pana sabbe dissamāne vikāre gacchati. Aniṭṭhitā pubbalekhā vajjitā.
 ReviewText.ChangeOverviewPosition	{0} / {1} · {2}
 ReviewText.ChangeOverviewSelection	Vikāro {0} / {1}: {2}; {3}.\nMūlaṃ: {4}\nSodhitaṃ: {5}
 ReviewText.ChangePageSuffix	 · piṭṭhaṃ {0}
@@ -3782,7 +3782,7 @@ ReviewText.ChangeParagraphDetail	{0} · {1} ¶ {2}
 ReviewText.ChangePendingState	Upaparikkhitabbaṃ
 ReviewText.ChangeRemoved	Apanītaṃ
 ReviewText.ChangeReviewedState	Upaparikkhitaṃ
-ReviewText.ChangeSkippedState	Atikkantaṃ
+ReviewText.ChangeSkippedState	Laṅghitaṃ
 ReviewText.ChangeTypeFilter	Vikārajāti
 ReviewText.ChangeTypeObserved	Diṭṭhaṃ antaraṃ
 ReviewText.ChangeTypeSuggestion	Upadeso — upaparikkhitabbo
@@ -3818,17 +3818,17 @@ ReviewText.PreviewPunctuation	Virāmasaññā
 ReviewText.PreviousChange	Purimo vikāro
 ReviewText.PreviousFile	Purimaṃ paṇṇaṃ
 ReviewText.RemovedLineMarker	− 
-ReviewText.RestoredChangesCount	Mūlapāṭhaṃ puna ṭhapitā: {0}; idāni antaraṃ natthi
+ReviewText.RestoredChangesCount	Mūlapāṭhe puna ṭhapitā: {0}; idāni antaraṃ natthi
 ReviewText.RestoredChangesFilter	Puna ṭhapitaṃ
 ReviewText.ReviewBatchCounts	Dissamānā vikārapadesā: {0}; navā vinicchayā: {1}; pubbeva upaparikkhitā: {2}; paṇṇāni: {3}; vajjitā vikārapadesā: {4}.
 ReviewText.ReviewBatchDrafts	Vajjitā aniṭṭhitā pabhavapubbalekhā: {0}. “Nivattehi” pubbalekhānañca sodhitassa ca sādhāraṇaṃ itihāsavidhiṃ anugacchati.
 ReviewText.ReviewBatchFile	{0} · dissamānā vikārapadesā: {1} · navā vinicchayā: {2}
 ReviewText.ReviewBatchFiles	Imasmiṃ samūhe paṇṇāni
-ReviewText.ReviewBatchHelp	Āvaliyaṃ ṭhitesu paṇṇesu vattamānehi vikāraparissāvanehi anurūpā vikārapadesāyeva saṅgahitā. Ayaṃ visayo sampādakassa dassanapadesaṃ na nissāya hoti. “Sampaṭiccha” sodhitassa pāṭhaṃ rakkhati, vinicchaye ca likhati, pabhavaṃ na paṭilikhati. Sakalo samūho ekameva patiṭṭhāpitaṃ kammaṃ hoti; “Nivattehi” tasseva vinicchaye puna ṭhapeti, samūhato bahi pacchimavinicchaye rakkhati.
+ReviewText.ReviewBatchHelp	Āvaliyaṃ ṭhitesu paṇṇesu vattamānānaṃ vikāraparissāvanānaṃ anurūpā vikārapadesāyeva saṅgahitā. Ayaṃ visayo sampādakassa dassanapadesaṃ na nissito. “Sampaṭiccha” sodhitassa pāṭhaṃ rakkhati, vinicchaye ca likhati, pabhavaṃ na paṭilikhati. Sakalo samūho ekameva patiṭṭhāpitaṃ kammaṃ hoti; “Nivattehi” tasseva vinicchaye puna ṭhapeti, samūhato bahi pacchimavinicchaye rakkhati.
 ReviewText.ReviewBatchSelectedChanges	Visayo: vikārāvaliyaṃ uccinitā vikārāyeva, ye vattamānāni parissāvanāni dassenti.
 ReviewText.ReviewBatchSelectedFile	Visayo: {0} iti paṇṇe khīlena baddhā dissamānā vikārapadesā. Sodhitaṃ rakkhitaṃ.
 ReviewText.ReviewBatchTitle	Sodhitassa samūhavinicchayānaṃ pubbadassanaṃ
-ReviewText.ReviewBatchVisibleQueue	Visayo: vattamānehi parissāvanehi anurūpā vikārāvali, āvaliyaṃ ṭhitesu sabbesu paṇṇesu.
+ReviewText.ReviewBatchVisibleQueue	Visayo: vattamānānaṃ parissāvanānaṃ anurūpā vikārāvali, āvaliyaṃ ṭhitesu sabbesu paṇṇesu.
 ReviewText.ReviewBatchWholeBook	Sakalapotthakassa upaparikkhā
 ReviewText.ReviewFilter	Upaparikkhāparissāvanaṃ
 ReviewText.ReviewedChangesFilter	Upaparikkhitaṃ
@@ -3836,7 +3836,7 @@ ReviewText.ReviewedCount	Upaparikkhitā: {0}
 ReviewText.ReviewedProgress	Upaparikkhitā: {0} / {1}
 ReviewText.SearchChanges	Vikāre pariyesa…
 ReviewText.SideBySide	Passena passaṃ
-ReviewText.SkippedChangesFilter	Atikkantaṃ
+ReviewText.SkippedChangesFilter	Laṅghitaṃ
 ReviewText.SourceComparisonChangePosition	Vikāro {0} / {1} · paṇṇaṃ {2} / {3}
 ReviewText.SourceComparisonExplanation	Patiṭṭhāpite XHTML-pabhave ca CSS-pabhave ca pantiyā pantiṃ saṃsandeti, pāṭhasaṃsandanato visuṃ. Paṇṇāni maggena yugāni honti, nānānāmā lekhā paṭhanakkamaṃ anugacchanti. Pantisaṅkhyā attano attano passassa honti.
 ReviewText.SourceComparisonFileEntry	{0} · vikārā: {1}
@@ -3861,7 +3861,7 @@ ReviewText.DiffGranularityCharacters	akkharāni
 ReviewText.DiffGranularityWords	padāni
 ReviewText.Excluded	Vajjitaṃ
 ReviewText.FootnotesAndEndnotes	Adhoṭippaniyo/antaṭippaniyo
-ReviewText.GroupChangesByFile	Vikāre paṇṇavasena samūhehi
+ReviewText.GroupChangesByFile	Vikāre paṇṇavasena samūhe karohi
 ReviewText.IgnoreSoftHyphens	Gūḷhasandhirekhā mā gaṇehi
 ReviewText.IgnoreSoftHyphensHelp	Pāṭhasaṃsandane U+00AD iti gūḷhasandhirekhā mā gaṇehi. Pākatikā sandhirekhā gaṇīyanti. Pabhavassa gūḷhasandhirekhā rakkhitā.
 ReviewText.IgnoreWhitespace	Suññantaraṃ mā gaṇehi
@@ -3929,22 +3929,22 @@ ReviewText.StatusReviewedOfTotal	Upaparikkhitā: {0} / {1}
 ReviewText.ChooseComparisonReviewReportDestination	Saṃsandanupaparikkhāya ārocanassa .json-paṇṇaṃ uccina.
 ReviewText.TheComparisonReviewReportMustUseADifferentPath	Saṃsandanupaparikkhāya ārocanassa maggo mūlassa, sodhitassa, PDF-paṇṇassa, kammantassa vā maggato añño hotu.
 ReviewText.ReviewReportComparisonChanged	Paṇṇe uccīyamāne saṃsandanaṃ parivattaṃ; upaparikkhāya ārocanaṃ puna nīhara.
-ReviewText.ReviewReportExported	Upaparikkhāya ārocanaṃ nīhaṭaṃ. Antarāni: {0} (avinicchitāni: {1}, upaparikkhitāni: {2}, atikkantāni: {3}, puna ṭhapitāni: {4}).
+ReviewText.ReviewReportExported	Upaparikkhāya ārocanaṃ nīhaṭaṃ. Antarāni: {0} (avinicchitāni: {1}, upaparikkhitāni: {2}, laṅghitāni: {3}, puna ṭhapitāni: {4}).
 ReviewText.SourceFilesDiffer	Nānābhūtāni pabhavapaṇṇāni: {0}.
 ReviewText.TheSourcesAreIdentical	XHTML-pabhavā ca CSS-pabhavā ca samānāyeva.
 ReviewText.Change1Of24OCRCorrection	Vikāro 1 / 24 · OCR-sodhanaṃ
-ReviewText.SwapTextPanes	Pāṭhakhaṇḍānaṃ ṭhānaṃ vinimaya
+ReviewText.SwapTextPanes	Pāṭhakhaṇḍānaṃ ṭhānaṃ parivattehi
 ReviewText.ApplyCorrectionAndNext	Sodhanaṃ yojetvā anantaraṃ gaccha
 ReviewText.CompareFootnotesAndEndnotes	Adhoṭippaniyo ca antaṭippaniyo ca saṃsandehi
 ReviewText.CompareMainText	Padhānapāṭhaṃ saṃsandehi
 ReviewText.CompareMainTextAndFootnotes	Padhānapāṭhañca adhoṭippaniyo ca saṃsandehi
 ReviewText.FirstVisibleChange	Paṭhamo dissamāno vikāro
 ReviewText.LastVisibleChange	Pacchimo dissamāno vikāro
-ReviewText.NoChangesMatchTheCurrentFilters	Vattamānehi parissāvanehi anurūpā vikārā natthi.
+ReviewText.NoChangesMatchTheCurrentFilters	Vattamānānaṃ parissāvanānaṃ anurūpā vikārā natthi.
 ReviewText.OpenAnOriginalAndRevisionToCompareContent	Pāṭhavatthuṃ saṃsandituṃ mūlañca sodhitañca vivara.
 ReviewText.RestoreOriginalTextForSelectedChange	Uccinitassa vikārassa mūlapāṭhaṃ puna ṭhapehi
 ReviewText.SelectAVisibleChangeFirst	Paṭhamaṃ dissamānaṃ vikāraṃ uccina.
-ReviewText.ToggleChangesGroupingByFile	Vikārānaṃ paṇṇavasena samūhanaṃ parivattehi
+ReviewText.ToggleChangesGroupingByFile	Vikārānaṃ paṇṇavasena samūhakaraṇaṃ parivattehi
 ReviewText.ToggleIgnoringSoftHyphensInComparison	Saṃsandane gūḷhasandhirekhānaṃ agaṇanaṃ parivattehi
 ReviewText.ToggleIgnoringWhitespaceInComparison	Saṃsandane suññantarassa agaṇanaṃ parivattehi
 ReviewText.ToggleIncludingHiddenTextInComparison	Saṃsandane paṭicchannapāṭhassa saṅgahaṃ parivattehi
@@ -3960,12 +3960,12 @@ ReviewText.ReviewBatchChanged	Saṃsandanaṃ vā samūhassa visayo vā parivatt
 ReviewText.RibbonTextGranularity	Pāṭhavibhāgo
 ReviewText.RibbonConfirmChange	Vikāraṃ thirīkarohi
 ReviewText.RibbonEditManually	Hatthena sampādehi
-ReviewText.RibbonSkipChange	Vikāraṃ atikkama
+ReviewText.RibbonSkipChange	Vikāraṃ laṅghehi
 ReviewText.RibbonMarkUnresolved	Avinicchitaṃ karohi
 ReviewText.RibbonSelectedChanges	Uccinitā vikārā
 ReviewText.RibbonReviewSelectedChanges	Uccinite vikāre upaparikkha
-ReviewText.RibbonComparisonReviewReport	Saṃsandanassa ārocanaṃ
-ReviewText.ChangeSkipped	Vikāro {0} atikkanto; so anupaparikkhitoyeva, potthakā ca aparivattitā.
+ReviewText.RibbonComparisonReviewReport	Saṃsandanupaparikkhāya ārocanaṃ
+ReviewText.ChangeSkipped	Vikāro {0} laṅghito; so anupaparikkhitoyeva, potthakā ca aparivattitā.
 ReviewText.ChangeAlreadyUnresolved	Uccinitassa vikārassa apanetabbo vinicchayo natthi.
 ReviewText.ChangeMarkedUnresolved	Vikāro {0} puna avinicchito; potthakā sabbāni sampādanāni rakkhanti.
 ReviewText.ReviewBatchSelectChanges	Vikārāvaliyaṃ ekaṃ vā adhike vā vikāre uccina; Ctrl vā Shift vā uccinitaṃ vaḍḍheti.
@@ -3981,7 +3981,7 @@ RibbonContractsErrors.TooManyCustomWorkspaces	Sakāni kammaṭṭhānāni avadhi
 RibbonContractsErrors.UnsupportedWorkspaceVersion	Vārassa {0} kammaṭṭhānapaṇṇāni ananuññātāni.
 RibbonContractsErrors.WorkspaceDuplicateEntry	Kammaṭṭhānaṃ anekavāraṃ niddisati: {0}.
 RibbonContractsErrors.WorkspaceEntryIsInvalid	Kammaṭṭhānassa vatthu “{0}” ayuttaṃ.
-RibbonContractsErrors.WorkspaceHasNoTabs	Kammaṭṭhānaṃ kiñci paṭṭikāya kaṇṇikaṃ na dasseti.
+RibbonContractsErrors.WorkspaceHasNoTabs	Kammaṭṭhānaṃ kañci paṭṭikāya kaṇṇikaṃ na dasseti.
 RibbonContractsErrors.WorkspaceInitialTabNotOffered	Kammaṭṭhānaṃ “{0}” iti kaṇṇikāya vivarīyati, taṃ pana na dasseti.
 RibbonContractsErrors.WorkspaceLayoutDoesNotFit	Kammaṭṭhānassa sanniveso tassa kammajātiyā na sameti.
 RibbonContractsErrors.WorkspaceNameIsInvalid	Kammaṭṭhānassa, paṭṭikāya kaṇṇikāya, samūhassa vā nāmaṃ dātabbaṃ; akkharānaṃ avadhi: {0}.
@@ -3997,7 +3997,7 @@ RibbonText.Image	Rūpaṃ
 RibbonText.Link	Sambandho
 RibbonText.Presentation	Dassanākāro
 RibbonText.Proofing	Bhāsāsodhanaṃ
-RibbonText.ResizeSourceColumns	Pabhavathambhe māpehi…
+RibbonText.ResizeSourceColumns	Pabhavathambhaparimāṇaṃ parivattehi…
 RibbonText.Ruler	Mānadaṇḍo
 RibbonText.Size	Parimāṇaṃ
 RibbonText.Structure	Saṇṭhānaṃ
@@ -4005,7 +4005,7 @@ RibbonText.Table	Koṭṭhakāvali
 RibbonText.ValidationProfileCommand	Vidhānaṃ
 RibbonText.RibbonTocEntry	Mātikāpadaṃ
 RibbonText.RibbonReferences	Nissayā
-RibbonText.RibbonHyperlink	Atisambandho
+RibbonText.RibbonHyperlink	Sambandho
 RibbonText.RibbonEditCss	CSS sampādehi
 RibbonText.RibbonWholeBook	Sakalo potthako
 RibbonText.RibbonSourceScope	Pabhavavisayo
@@ -4076,7 +4076,7 @@ RibbonText.RibbonApplyDraft	Pubbalekhaṃ yojehi
 RibbonText.RibbonFindInSource	Pabhave gavesa
 RibbonText.RibbonCitations	Uddharaṇāni
 RibbonText.RibbonRefreshCitations	Navīkarohi
-RibbonText.RibbonCaptionsAndIndex	Nāmapanti ca anukkamaṇikā
+RibbonText.RibbonCaptionsAndIndex	Nāmapantiyo anukkamaṇikā ca
 RibbonText.RibbonMarkIndexEntry	Anukkamaṇikāpadaṃ saññāpehi
 RibbonText.RibbonZotero	Zotero
 RibbonText.RibbonConnectZotero	Saṃyojehi
@@ -4194,7 +4194,7 @@ RichContentText.IndexReading	Anukkamaṇikā paṭhīyati…
 RichContentText.IndexSummary	{1} iti lekhe anukkamaṇikā navīkatāyeva, vatthūni: {0}.
 RichContentText.IndexTerms	Anukkamaṇikāvatthūni
 RichContentText.NoIndexTerms	Potthake saññāpitaṃ anukkamaṇikāpadaṃ natthi. Paṭhamaṃ “Anukkamaṇikāpadaṃ saññāpehi” iti āṇāya padāni saññāpehi.
-RichContentText.RemoveFootnoteAndBody	Niddesaṃ {0} apanetabbaṃ? So attano ṭippaniyā pacchimo niddeso, tasmā {1} iti lekhe ṭippanīpāṭhopi lopīyati: “{2}”. “Nivattehi” ubho puna ṭhapeti.
+RichContentText.RemoveFootnoteAndBody	Niddeso {0} apanetabbo? So attano ṭippaniyā pacchimo niddeso, tasmā {1} iti lekhe ṭippanīpāṭhopi lopīyati: “{2}”. “Nivattehi” ubho puna ṭhapeti.
 RichContentText.RemoveFootnoteReferenceOnly	Niddeso {0} ca tassa paṭisambandho ca apanetabbā? Ṭippanīpāṭho aññesaṃ niddesānaṃ atthāya tiṭṭhati: {1}.
 RichContentText.RibbonInsertIndex	Anukkamaṇikaṃ pakkhipa
 RichContentText.ActiveProfileDisallowsImage	Pavattaṃ yuttiparikkhāvidhānaṃ yācitaṃ rūpaṅgaṃ vā visesanāni vā nānujānāti.
@@ -4254,8 +4254,8 @@ RichContentText.FootnotesRenumbered	Adhoṭippaniyo puna gaṇitā, lekhā: {0}.
 RichContentText.RibbonRemoveFootnote	Adhoṭippaniṃ apanehi
 RichContentText.DeleteSelectedTableConfirmation	Uccinitā koṭṭhakāvali rājīhi ca nāmapantiyā ca saha lopetabbā?
 RichContentText.ListStructureUpdatedDraft	Āvaliyā saṇṭhānaṃ sādhāraṇe pubbalekhe navīkataṃ. “Nivattehi” labbhati; patiṭṭhāpetuṃ yojehi.
-RichContentText.PageFromPdfRequiresScan	Saññāṇatthāya PDF-piṭṭhaṃ gaṇhituṃ paṭhamaṃ PDF-piṭṭhacchāyaṃ vivaritvā tassā piṭṭhāni māpehi.
-RichContentText.PdfPageHasNoPrintedLabel	PDF-piṭṭhassa {0} māpito muddito vohāro natthi; tato saññāṇaṃ pakkhipituṃ paṭhamaṃ taṃ māpehi.
+RichContentText.PageFromPdfRequiresScan	Saññāṇatthāya PDF-piṭṭhaṃ gaṇhituṃ paṭhamaṃ PDF-piṭṭhacchāyaṃ vivaritvā tassā piṭṭhāni tulehi.
+RichContentText.PdfPageHasNoPrintedLabel	PDF-piṭṭhassa {0} tulito muddito vohāro natthi; tato saññāṇaṃ pakkhipituṃ paṭhamaṃ taṃ tulehi.
 RichContentText.PdfPageLabelAmbiguous	PDF-piṭṭhassa {0} anekā mudditā vohārā santi; vohāraṃ saññāṇasampādake uccina.
 RichContentText.RemoveSelectedImageConfirmation	Uccinitaṃ rūpaṃ imamhā lekhā apanetabbaṃ? Rūpapaṇṇaṃ potthake ṭhassati.
 RichContentText.RibbonDeleteTable	Koṭṭhakāvaliṃ lopehi
@@ -4343,8 +4343,8 @@ ShellText.LayoutNameReserved	Idaṃ sahajassa sannivesassa nāmaṃ. Aññaṃ n
 ShellText.LayoutNameTaken	Aññassa rakkhitassa sannivesassa idaṃ nāmaṃ atthi.
 ShellText.LayoutNameTooLong	Nāmaṃ atidīghaṃ.
 ShellText.ManageLayoutsHelp	Tava rakkhitasannivesānaṃ nāmaṃ parivattehi, te paṭilikha vā lopehi vā. Sahajā sannivesā parivattetuṃ na sakkā.
-ShellText.ManageLayoutsTitle	Sannivese saṃvidahehi
-ShellText.ManageWorkspacesTitle	Kammaṭṭhānāni saṃvidahehi
+ShellText.ManageLayoutsTitle	Sannivese saṃvidaha
+ShellText.ManageWorkspacesTitle	Kammaṭṭhānāni saṃvidaha
 ShellText.ManageWorkspacesHelp	Tava kammaṭṭhānānaṃ nāmaṃ parivattehi, tāni paṭilikha vā lopehi vā. Sahajāni kammaṭṭhānāni parivattetuṃ na sakkā.
 ShellText.MoveEntryEarlier	Purato nehi
 ShellText.MoveEntryLater	Pacchato nehi
@@ -4539,7 +4539,7 @@ ShellText.PDFAlignmentPanel	PDF-samīkaraṇaphalakaṃ
 ShellText.RedoActiveDraftOrCommittedTransaction	Pavattaṃ pubbalekhaṃ vā patiṭṭhāpitaṃ kammaṃ vā puna karohi
 ShellText.RefreshBookOutline	Potthakasaṅkhepaṃ puna dassehi
 ShellText.ResetCurrentWorkspaceLayoutToDefaults	Vattamānaṃ kammaṭṭhānasannivesaṃ pākatikaṃ karohi
-ShellText.ResizeSourceColumnsWithKeyboard	Pabhavathambhe akkharaphalakena māpehi
+ShellText.ResizeSourceColumnsWithKeyboard	Pabhavathambhānaṃ parimāṇaṃ akkharaphalakena parivattehi
 ShellText.RibbonRemoveCurrentEpubSource	Vattamānaṃ EPUB-pabhavaṃ apanehi
 ShellText.RibbonRemoveOriginalOcrSource	Mūlaṃ OCR-pabhavaṃ apanehi
 ShellText.SaveCurrentWorkspaceLayoutInThisProject	Vattamānaṃ kammaṭṭhānasannivesaṃ imasmiṃ kammante rakkha
@@ -4565,7 +4565,7 @@ ShellText.AFileWriteIsInProgressNewEditsRemain	Paṇṇalekhanaṃ pavattati. Na
 ShellText.WaitForTheDocumentChangeToFinish	Yāva lekhassa parivattanaṃ niṭṭhāti, tāva āgamehi.
 ShellText.RefreshOutline	Saṅkhepaṃ puna dassehi
 ShellText.BookSourceRemoved	Kammantato apanītaṃ: {0}; vikāraṃ thiraṃ kātuṃ rakkha.
-ShellText.RemoveOriginalConsequence	Mūlaṃ attano piṭṭhamāpanena saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Sodhitañca cakke mūlapaṇṇañca aparivattitāni.
+ShellText.RemoveOriginalConsequence	Mūlaṃ attano piṭṭhatulanāya saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Sodhitañca cakke mūlapaṇṇañca aparivattitāni.
 ShellText.RemoveRevisionConsequence	Sodhitaṃ attano sampādanitihāsena saha kammantato apagacchati, saṃsandanañca tassa upaparikkhitā vinicchayā ca idāni na yujjanti. Mūlañca cakke EPUB-paṇṇañca aparivattitāni; sampādanāni rakkhituṃ paṭhamaṃ nīhara vā rakkha vā.
 ShellText.RemoveRevisionDiscardsDrafts	Chaḍḍitā ayojitā sodhitassa pubbalekhā: {0}.
 ShellText.WaitForTheFileWriteBeforeReplacingABook	Potthakassa ādesato pure yāva paṇṇalekhanaṃ niṭṭhāti, tāva āgamehi.
@@ -4594,8 +4594,8 @@ ShellText.CommandFailedMessage	{0} iti kammaṃ niṭṭhāpetuṃ na sakkā: {1
 ShellText.UnexpectedCommandFailureWithReport	Anapekkhito doso {0} iti kammaṃ upacchindi. Dosavicayassa ārocanaṃ ettha rakkhitaṃ: {1}.
 ShellText.UnexpectedCommandFailureWithoutReport	Anapekkhito doso {0} iti kammaṃ upacchindi. Dosavicayassa ārocanaṃ rakkhituṃ na sakkā.
 ShellText.RibbonResetLayout	Sannivesaṃ ādito ṭhapehi
-ShellText.ManageLayoutsCommand	Sannivese saṃvidahehi…
-ShellText.ManageWorkspacesCommand	Kammaṭṭhānāni saṃvidahehi…
+ShellText.ManageLayoutsCommand	Sannivese saṃvidaha…
+ShellText.ManageWorkspacesCommand	Kammaṭṭhānāni saṃvidaha…
 ShellText.SaveCurrentLayoutCommand	Vattamānaṃ sannivesaṃ rakkha…
 ShellText.ImportWorkspaceCommand	Kammaṭṭhānaṃ ānehi…
 ShellText.ExportWorkspaceCommand	Kammaṭṭhānaṃ nīhara…
@@ -4699,7 +4699,7 @@ SourceEditingText.ElementIdSuffix	 #{0}
 SourceEditingText.ElementLanguage	Aṅgabhāsā
 SourceEditingText.ElementTarget	Aṅgaṃ <{0}>
 SourceEditingText.ExistingLangAndXmlLangDisagreeApplyingATag	Vijjamānāni lang ca xml:lang ca na samenti; lañchanassa yojanaṃ ubhosu uccinitaṃ agghaṃ ṭhapeti.
-SourceEditingText.InheritFromParent	Mātaraṅgato dāyāgataṃ
+SourceEditingText.InheritFromParent	Janakaṅgato dāyāgataṃ
 SourceEditingText.InheritedXHTMLLanguage	Dāyāgatā XHTML-bhāsā: {0}
 SourceEditingText.LanguageInventoryContent	Pāṭhabhāsā
 SourceEditingText.LanguageInventoryCount	{0} · pāṭhapadesā: {1}
@@ -4739,7 +4739,7 @@ SourceEditingText.UnknownLanguage	aviññātā
 SourceEditingText.UnknownLanguageMode	Aviññātā bhāsā (suññāni visesanāni)
 SourceEditingText.UsePreviewAsDraft	Pubbadassanaṃ pubbalekhaṃ karohi
 SourceEditingText.BundledSourceGrammarIsMissing	Sahagataṃ pabhavabyākaraṇaṃ avijjamānaṃ: {0}
-SourceEditingText.ClickToSelectASourceLineUpDownPage	Pabhavapantiṃ uccinituṃ phusa. Uddhaṃ/Adho, Page Up/Page Down, Home, End iti gaṇṭhikā pantīsu gacchanti. Ayaṃ saṅkhepo mudditapiṭṭhānaṃ vā PDF-piṭṭhānaṃ vā na hoti.
+SourceEditingText.ClickToSelectASourceLineUpDownPage	Pabhavapantiṃ uccinituṃ phusa. Uddhaṃ/Adho, Page Up/Page Down, Home, End iti kuñcikā pantīsu gacchanti. Ayaṃ pantipaṭo mudditapiṭṭhānaṃ vā PDF-piṭṭhānaṃ vā paṭo na hoti.
 SourceEditingText.CollapseSourceFolds	Pabhavapiṇḍe samiñjehi
 SourceEditingText.CopySelectedSource	Uccinitaṃ pabhavaṃ paṭilikha
 SourceEditingText.ExpandSourceFolds	Pabhavapiṇḍe pasārehi
@@ -4786,7 +4786,7 @@ SourceEditingText.Before	Pure
 SourceEditingText.Before2	Pure · {0}
 SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	Anurūpāni: {0} · paṇṇāni: {1} · Pure / Pacchā · yathālikhito ādesapāṭho (niyatākārassa ādeso natthi)\nVikārā pabhavapubbalekhā tiṭṭhanti. Ādesassa nivattanaṃ sakalaṃ samūhaṃ puna ṭhapeti; “Pubbalekhe yojehi” taṃ patiṭṭhāpeti.
 SourceEditingText.PreviewReplacement	Ādesassa pubbadassanaṃ
-SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	Sabbesaṃ ādesatthaṃ sakalāni phalāni icchitabbāni: na chinnāni, na atikkantāni upakaraṇāni, na paṇṇasīmaṃ atikkamantāni vā aṭṭhapitāni vā anurūpāni. Pariyesanaṃ saṅkhipitvā puna ghaṭehi.
+SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	Sabbesaṃ ādesatthaṃ sakalāni phalāni icchitabbāni: na chinnāni, na laṅghitāni upakaraṇāni, na paṇṇasīmaṃ atikkamantāni vā aṭṭhapitāni vā anurūpāni. Pariyesanaṃ saṅkhipitvā puna ghaṭehi.
 SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	Ādiṭṭhāni anurūpāni: {0}, sodhitassa pubbalekhapaṇṇāni: {1} · ādesassa nivattanaṃ samūhaṃ puna ṭhapeti
 SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	Ādesasamūho nivattito · aññe pubbalekhā rakkhitā
 SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing	Ādesato pure vattamānāya nisajjāya gavesanaṃ pavattehi.
@@ -4869,7 +4869,7 @@ SourceEditingText.EditAttributesOfTheSelectedElement	Uccinitassa aṅgassa vises
 SourceEditingText.SourceHasNoDiagnostics	Pabhavadosā natthi: {0}.
 SourceEditingText.CompleteXHTMLNamesClassesIDsLinksAndResources	XHTML-nāmāni, gaṇe, ID-nāmāni, sambandhe, upakaraṇāni ca paripūrehi
 SourceEditingText.EnableFoldingInCodeAndSplitPreferencesForThis	Imassa XML-upakaraṇassa vā CSS-upakaraṇassa vā samiñjanaṃ saṅketavibhattarucīsu pavattehi.
-SourceEditingText.FindInCurrentRawSource	Vattamāne amissite pabhave gavesa
+SourceEditingText.FindInCurrentRawSource	Vattamāne suddhapabhave gavesa
 SourceEditingText.FixTheActiveXHTMLDraftBeforeChangingItsLanguage	Bhāsaṃ parivattetuṃ paṭhamaṃ pavattaṃ XHTML-pubbalekhaṃ sodhehi.
 SourceEditingText.FixTheInvalidSourceDraftBeforeChangingStructure	Saṇṭhānaṃ parivattetuṃ paṭhamaṃ ayuttaṃ pabhavapubbalekhaṃ sodhehi.
 SourceEditingText.FixTheInvalidSourceDraftBeforeTransformingIt	Pabhavaṃ parivattetuṃ paṭhamaṃ ayuttaṃ pabhavapubbalekhaṃ sodhehi.
@@ -4882,7 +4882,7 @@ SourceEditingText.OpenLocalSourceReference	Antogataṃ pabhavaniddesaṃ vivara
 SourceEditingText.OpenStylesheetSource	Rītipattassa pabhavaṃ vivara
 SourceEditingText.PreviewCleanHTMLTransformations	HTML-visodhanavikārānaṃ pubbadassanaṃ
 SourceEditingText.RenameContainingSourceTag	Dhārakassa pabhavalañchanassa nāmaṃ parivattehi
-SourceEditingText.ReplaceInCurrentRawSource	Vattamāne amissite pabhave ādisa
+SourceEditingText.ReplaceInCurrentRawSource	Vattamāne suddhapabhave ādisa
 SourceEditingText.SelectARevisionParagraphInDesignOrCodeFirst	Paṭhamaṃ racanāyaṃ vā saṅkete vā sodhitassa khaṇḍikaṃ uccina.
 SourceEditingText.SelectARevisionParagraphInDesignOrPlaceThe	Racanāyaṃ sodhitassa khaṇḍikaṃ uccina, saṅketassa vā lekhasūciṃ aṅge ṭhapehi.
 SourceEditingText.SelectAWritableRevisionXHTMLResourceFirst	Paṭhamaṃ sodhitassa lekhanīyaṃ XHTML-upakaraṇaṃ uccina.
@@ -4939,11 +4939,11 @@ StyleEngineErrors.HeadingStyle	Sīsaṃ {0}
 StyleEngineErrors.ImageContextChanged	Rūpe ānīyamāne sodhitaṃ parivattaṃ. Tava vattamāno potthako ca pubbalekhā ca rakkhitā.
 StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB	Sanāmā rītiyo sodhitaṃ EPUB-potthakameva parivattetuṃ sakkonti.
 StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink	{0} iti lekhassa rītipattasambandhatthaṃ XHTML-head-aṅgaṃ icchitabbaṃ.
-StyleEngineErrors.OptimizationAppearanceChanged	Vikārā atikkantā, yesaṃ gaṇito ākappo rakkhituṃ na sakkā.
+StyleEngineErrors.OptimizationAppearanceChanged	Vikārā laṅghitā, yesaṃ gaṇito ākappo rakkhituṃ na sakkā.
 StyleEngineErrors.OptimizationMergeSpans	Samānāni anantarāni janitāni span-aṅgāni ekīkarohi
 StyleEngineErrors.OptimizationRemoveSpan	Niratthakaṃ janitaṃ span-aṅgaṃ apanehi
 StyleEngineErrors.OptimizationUncertainReferences	Ayojitā vidhī rakkhitā, yasmā yantalekhā vā apaṭhanīyaṃ XML vā janite gaṇe niddiseyya.
-StyleEngineErrors.OptimizationUnsupportedCss	Atikkantaṃ: pabhavalañchanāni, ganthakāruccinakā, sāpekkhavidhī, ananuññātaṃ CSS vā ākappassa niyataṃ sādhanaṃ nivārenti.
+StyleEngineErrors.OptimizationUnsupportedCss	Laṅghitaṃ: pabhavalañchanāni, ganthakāruccinakā, sāpekkhavidhī, ananuññātaṃ CSS vā ākappassa niyataṃ sādhanaṃ nivārenti.
 StyleEngineErrors.OptimizationVisualEmphasis	Janitaṃ mūlagaṇaṃ dassanathūlena vā dassanapoṇena vā lañchanena saha sādhāraṇaṃ karohi
 StyleEngineErrors.PlaceImageCaretOrSelectImage	Rūpaṃ pakkhipituṃ lekhasūciṃ pāṭhe ṭhapehi, tassa vā visesanāni sampādetuṃ vijjamānaṃ rūpaṃ uccina.
 StyleEngineErrors.QuoteStyle	Uddhaṭapāṭho
@@ -4967,7 +4967,7 @@ SynchronizationText.LockedSynchronizationFollowNavigation	Baddhaṃ sahagamana�
 SynchronizationText.ManualSynchronizationKeepIndependentPositions	Hatthena sahagamanaṃ: visuṃ ṭhānāni rakkha
 SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText	Pavattalekhe atthayuttaṃ ṭhānaṃ natthi. Pāṭhaṃ uccina, khaṇḍikaṃ vā vaṭṭanena gaccha.
 SynchronizationText.OpenADocumentInEachSelectedBookSourceBefore	Sahagamanato pure ekekasmiṃ uccinite potthakapabhave lekhaṃ vivara.
-SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	Uccinitā pabhavā samīkatā · PDF-sambandho piṭṭhakhīle nissāya hoti
+SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors	Uccinitā pabhavā samīkatā · PDF-sambandho piṭṭhakhīle nissito
 SynchronizationText.ShowAndLoadAtLeastTwoSelectedSourcesTo	Sahagamanatthaṃ dve vā adhike vā uccinite pabhave dassetvā āropehi.
 SynchronizationText.SyncAllLabel	PDF + Mūlaṃ + Sodhitaṃ
 SynchronizationText.SyncBooksLabel	Mūlaṃ + Sodhitaṃ
@@ -4977,7 +4977,7 @@ SynchronizationText.SyncGroupPDFOriginalRevision	Sahagamanasamūho: PDF + Mūla�
 SynchronizationText.SyncGroupPDFRevision	Sahagamanasamūho: PDF + Sodhitaṃ
 SynchronizationText.SyncLockedMenu	Baddhaṃ — gamanaṃ anugaccha
 SynchronizationText.SyncManualMenu	Hatthena — icchāya samīkarohi
-SynchronizationText.SyncNeedsPdfCalibration	PDF: piṭṭhamāpanaṃ icchitabbaṃ
+SynchronizationText.SyncNeedsPdfCalibration	PDF: piṭṭhatulanā icchitabbā
 SynchronizationText.SyncNoPdfMarker	PDF: pabhave piṭṭhasaññāṇaṃ natthi
 SynchronizationText.SyncNoOriginalAnchor	Mūlaṃ: asandiddho pāṭhakhīlo vā piṭṭhakhīlo vā natthi
 SynchronizationText.SyncNoRevisionAnchor	Sodhitaṃ: asandiddho pāṭhakhīlo vā piṭṭhakhīlo vā natthi
@@ -4993,7 +4993,7 @@ SynchronizationText.SynchronizationFailed	Sahagamanaṃ na siddhaṃ: {0}
 SynchronizationText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup	Pavattakhaṇḍo dissamānassa sahagamanasamūhassa bahi tiṭṭhati.
 TypographyErrors.ApplyTypographyCorrection	Upaparikkhitaṃ akkharasannivesasodhanaṃ yojehi
 TypographyErrors.AsciiFoldingChange	ASCII-akkharayojanā
-TypographyErrors.AsciiFoldingLossy	Sāvasesaṃ: ASCII-akkharayojanā saññā vā akkharāni vā jahāti, tāni tato puna ṭhapetuṃ na sakkā.
+TypographyErrors.AsciiFoldingLossy	Hānisahitaṃ: ASCII-akkharayojanā saññā vā akkharāni vā jahāti, tāni tato puna ṭhapetuṃ na sakkā.
 TypographyErrors.AsciiFoldingNoSpelling	Yathālikhitaṃ ṭhapitaṃ: pade ASCII-akkharayojanāya vinā akkharāni santi.
 TypographyErrors.CanonicalNormalizationChange	Niyataṃ Unicode-samīkaraṇaṃ
 TypographyErrors.ConfusableScriptChange	{0} · {1} → {2}
@@ -5031,7 +5031,7 @@ UiText.BookProof	{0} · BookProof
 UiText.BundledBooksDidNotProduceTheirExpectedEditorialDifferences	Sahagatā potthakā apekkhitāni sampādanantarāni na janesuṃ.
 UiText.ChangeNavigationFailedMessage	Vikāragamanaṃ na siddhaṃ: {0}
 UiText.CheckedSourceSelectedSuffix	 · parikkhito pabhavo uccinito
-UiText.CodeComparisonHelp	Amissitassa pabhavassa dassanaṃ. Atthavikārā “Vikārā” iti phalake nāmena dassitā; dissamānānaṃ antarasaññānaṃ atthāya racanaṃ vā vibhattaṃ vā yojehi.
+UiText.CodeComparisonHelp	Suddhapabhavassa dassanaṃ. Atthavikārā “Vikārā” iti phalake nāmena dassitā; dissamānānaṃ antarasaññānaṃ atthāya racanaṃ vā vibhattaṃ vā yojehi.
 UiText.ContinuousPositionDetail	Nirantare sampādakapavāhe dassitapattassa saṅkhyā natthi.
 UiText.CouldNotOpenResourceMessage	Upakaraṇaṃ vivarituṃ na sakkā: {0}
 UiText.Demo	Nidassanaṃ
@@ -5082,13 +5082,13 @@ UiText.RenderedSheetPosition	Sampādakapattaṃ {0}/{1}
 UiText.RenderedSheetPositionDetail	Dassitaṃ sampādakapattaṃ: {0} / {1}; ayaṃ piṭṭhavibhāgo dassanamattāya hoti.
 UiText.ReplacePdfWithoutSaving	Arakkhitvā ādisa
 UiText.ReplaceSourcePDF	Pabhava-PDF ādisa
-UiText.ResizeVisibleSourcesHelp	Dissamāne pabhave tesaṃ sampādake anādisitvā māpehi.
+UiText.ResizeVisibleSourcesHelp	Dissamānānaṃ pabhavānaṃ parimāṇaṃ tesaṃ sampādake anādisitvā parivattehi.
 UiText.ResourceOpenedWithoutRangeSuffix	 · upakaraṇaṃ vivaṭaṃ; niyato padeso na ārocito
 UiText.RevisedEpubSourceHeader	SODHITAṂ EPUB
 UiText.SaveFileTitle	Nāmantarena rakkha
 UiText.SaveProjectThenClose	Kammantaṃ rakkhitvā pidaha
 UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	Paraṃ gamanato pure vattamāno kammanto rakkhitabbo? “Rakkha” sabbe pabhavapubbalekhe saṅgaṇhāti. “Chaḍḍehi” vivaṭesu ca apavattesu ca paṇṇesu sabbe ayojite pabhavapubbalekhe chaḍḍeti. “Nisedhehi” vattamānaṃ nisajjaṃ rakkhati.
-UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	PDF-ādesato pure vattamāno kammanto rakkhitabbo? “Arakkhitvā ādisa” sabbe potthakapubbalekhe rakkhati, navāya pana piṭṭhacchāyāya māpanañca PDF-parikkhañca ādito ṭhapeti.
+UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	PDF-ādesato pure vattamāno kammanto rakkhitabbo? “Arakkhitvā ādisa” sabbe potthakapubbalekhe rakkhati, navāya pana piṭṭhacchāyāya tulanañca PDF-parikkhañca ādito ṭhapeti.
 UiText.ShowDocumentPages	Potthakaṃ attano piṭṭhasaññāṇesu mudditapiṭṭhāni katvā vibhaja; saññāṇarahito potthako ekameva pattaṃ tiṭṭhati
 UiText.ShowTheOptionalRuler	Icchitaṃ mānadaṇḍaṃ dassehi
 UiText.SourceAnalysisUnavailableSuffix	 · samiñjanaṃ vā yugakaraṇaṃ vā alabbhaṃ
@@ -5105,7 +5105,7 @@ UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof-saññāṇaṃ attan
 UiText.TheSerbianInterfaceCatalogIsMissing	Imasmiṃ payogavāre Serbikā payogapāṭhāvali avijjamānā.
 UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\nImassa lekhassa ayojito pubbalekho atthi. “Kammantaṃ rakkha” sabbe vivaṭe pubbalekhe saṅgaṇhāti. “Chaḍḍehi” imameva pubbalekhaṃ phusati. Pidahanaṃ upakaraṇaṃ EPUB-potthakato na kadāci apaneti.
 UiText.ThisFindingDescribesCommittedContentItsSourceHasA	Ayaṃ upaladdhi patiṭṭhāpitaṃ pāṭhaṃ vaṇṇeti; tassa pabhavassa aniṭṭhito pubbalekho atthi. Taṃ pubbalekhaṃ yojetvā vā chaḍḍetvā vā yuttiparikkhaṃ pavattehi, vattamāne vā pabhavassa yojanādose olokehi.
-UiText.UnhandledNonExceptionObject	Aniṇṇītaṃ Exception-rahitaṃ vatthu: {0}
+UiText.UnhandledNonExceptionObject	Aggahitaṃ vatthu, na Exception: {0}
 UiText.Utf8	UTF-8
 UiText.Utf8OnApply	Yojane UTF-8
 UiText.ValidationProfileChanged	Yuttiparikkhāvidhānaṃ parivattitaṃ · yuttiparikkhā ca nīharaṇañca taṃ yojenti · taṃ thiraṃ kātuṃ kammantaṃ rakkha
@@ -5124,7 +5124,7 @@ UiText.ChangeParagraphTag	Lañchanaṃ parivattehi
 UiText.SelectedTextFont	Pāṭhamuddakkharaṃ
 UiText.WorkOpening	Vivarīyati…
 UiText.RefreshCanceled	Nisedhitaṃ · yāva puna dassanaṃ, tāva kammaṭṭhāne navāni phalāni natthi
-UiText.WorkRefreshing	Saṃsandīyati ca sannivesīyati ca…
+UiText.WorkRefreshing	Saṃsandīyati, sanniveso ca karīyati…
 UiText.WorkValidating	Yutti parikkhīyati…
 UiText.WorkRenderingPdf	PDF-piṭṭhaṃ dassīyati…
 UiText.WorkSearching	Pariyesīyati…
@@ -5313,7 +5313,7 @@ ZoteroErrors.ReferenceProviderLoopbackOnly	Gaṇanayantassa nissayālayo imasmā
 ZoteroErrors.ReferenceProviderNotRunning	Nissayālayassa payogo imasmiṃ gaṇanayante paṭivacanaṃ na deti.
 ZoteroErrors.ReferenceProviderOwnLibrary	Mama potthakālayo
 ZoteroErrors.ReferenceProviderUnknownLibrary	So nissayālayo iminā dāyakena na dīyati.
-ZoteroErrors.ZoteroWebKeyCannotRead	Zotero-API-kuñcikā kiñci potthakālayaṃ paṭhituṃ na anuññātā.
+ZoteroErrors.ZoteroWebKeyCannotRead	Zotero-API-kuñcikā kañci potthakālayaṃ paṭhituṃ na anuññātā.
 ZoteroErrors.ZoteroWebKeyMalformed	Zotero-API-kuñcikāyaṃ akkharāni ca saṅkhyā cāyeva vaṭṭanti.
 ZoteroErrors.ZoteroWebKeyRefused	Zotero API-kuñcikaṃ paṭikkhipi. Yāva yuttāya kuñcikāya na saṃyojesi, tāva sā puna na pesīyati.
 ZoteroErrors.ZoteroWebThrottled	Zotero BookProof-payogaṃ puna pucchanato pure āgametuṃ yāci. Katipayamuhuttānaṃ accayena puna ghaṭehi.
@@ -5361,7 +5361,7 @@ ZoteroUiText.ZoteroWebKeyLabel	Zotero-API-kuñcikā
 ZoteroUiText.ZoteroWebKeyMalformedHint	Zotero-API-kuñcikāyaṃ akkharāni ca saṅkhyā cāyeva vaṭṭanti.
 ZoteroUiText.ZoteroWebChecking	Ayaṃ kuñcikā kiṃ paṭhituṃ anuññātāti Zotero pucchīyati…
 ZoteroUiText.ZoteroWebStatusConnected	Zotero-jāla-API saṃyojitaṃ, nāmaṃ: {0}.
-ZoteroUiText.ZoteroWebStatusRefused	Zotero imaṃ kuñcikaṃ paṭikkhipi: sā micchā vā, nivattitā vā, kiñci potthakālayaṃ paṭhituṃ ananuññātā vā. Sā puna na pesīyati; yuttāya kuñcikāya saṃyojehi.
+ZoteroUiText.ZoteroWebStatusRefused	Zotero imaṃ kuñcikaṃ paṭikkhipi: sā micchā vā, nivattitā vā, kañci potthakālayaṃ paṭhituṃ ananuññātā vā. Sā puna na pesīyati; yuttāya kuñcikāya saṃyojehi.
 ZoteroUiText.ZoteroWebStatusThrottled	Zotero BookProof-payogaṃ puna pucchanato pure āgametuṃ yāci. Pubbe paṭhitāni nibandhanāni labbhantiyeva; katipayamuhuttānaṃ accayena puna dassehi.
 ZoteroUiText.ZoteroWebStatusUnreachable	Zotero-jāla-API pāpuṇituṃ na sakkā. Pubbe paṭhitāni nibandhanāni labbhantiyeva; saṃyojane paccāgate puna dassehi.
 ZoteroUiText.ZoteroWebStatusInvalid	Zotero-jāla-API yena ākārena paṭivacanaṃ adāsi, taṃ BookProof na paṭhati.
