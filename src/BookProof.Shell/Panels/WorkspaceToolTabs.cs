@@ -17,7 +17,12 @@ public static class WorkspaceToolTabs
     {
         tabs.Items.Add( correction );
         tabs.Items.Add( Pane( ValidationPane, ControlsText.Validation, validation ) );
-        tabs.Items.Add( Pane( FindPane, ShellText.FindInEPUB, find ) );
+        tabs.Items.Add( Pane( FindPane, ShellText.FindInEPUB, new ScrollViewer
+        {
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Content = find,
+            Classes = { StudioClasses.FindScroll }
+        } ) );
         tabs.Items.Add( Pane( PdfAlignmentPane, alignmentTitle, alignment ) );
         SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultBottom( mode ) ) );
     }

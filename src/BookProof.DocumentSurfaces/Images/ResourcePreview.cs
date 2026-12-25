@@ -3,7 +3,7 @@ using SkiaSharp;
 
 namespace Vipl.BookProof.DocumentSurfaces;
 
-/// <summary>A display copy of a committed image, or a sample drawn with a committed font; the resource bytes are only read.</summary>
+/// <summary>A display copy of a committed image, or a sample drawn with a committed font, which the book may ship obfuscated (#706); the resource bytes are only read.</summary>
 public sealed class ResourcePreview : IDisposable
 {
     // A font sample is drawn in black ink on white paper, so every theme shows the same glyphs at the same size.
@@ -20,11 +20,11 @@ public sealed class ResourcePreview : IDisposable
 
     public string Description { get; }
 
-    public static ResourcePreview Create( BookResource resource, ImmutableArray<byte> bytes ) => resource switch
+    public static ResourcePreview Create( BookResource resource, ImmutableArray<byte> bytes, ObfuscatedFonts fonts ) => resource switch
     {
         { IsText: true } => new( null, DocumentSurfacesText.NoPreviewForThisResource ),
         { Group: ResourceGroup.Images } => ImagePreview( bytes ),
-        { Group: ResourceGroup.Fonts } => FontPreview( bytes ),
+        { Group: ResourceGroup.Fonts } => FontPreview( fonts.Readable( resource.Path, bytes ) ),
         _ => new( null, DocumentSurfacesText.NoPreviewForThisResource )
     };
 

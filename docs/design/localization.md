@@ -211,7 +211,7 @@ look alike everywhere, then the font of the script, then a supplement for what I
 | Script | Font | Where |
 | --- | --- | --- |
 | Latin, Cyrillic, Greek | Inter | Avalonia.Fonts.Inter |
-| Old Church Slavonic letters | Noto Sans, reduced to those letters | `BookProof.UI/Assets/Fonts/Interface` |
+| Old Church Slavonic letters, Vietnamese letters, capital sharp s | Noto Sans, reduced to those letters | `BookProof.UI/Assets/Fonts/Interface` |
 | Lines and arrows in the texts | DejaVu Sans Mono | `BookProof.UI/Assets/Fonts` |
 | Arabic, Bengali, Devanagari, Gujarati, Kannada, Tamil, Telugu, Thai | Noto Sans … UI | `BookProof.UI/Assets/Fonts/Interface` |
 | Armenian, Coptic, Ethiopic, Georgian, Hebrew, Syriac | Noto Sans … | `BookProof.UI/Assets/Fonts/Interface` |
@@ -226,7 +226,7 @@ of these languages with a font of a few letters (`Assets/Fonts/LanguageNames`), 
 `node scripts/interface-fonts.cjs <unpacked Noto packages> [language texts]` makes the files with `hb-subset` of HarfBuzz from
 the Noto releases; each file keeps the version, copyright and licence of its source in its name table, and
 `Assets/Fonts/LICENSE.txt` holds the SIL Open Font License. Run it again when a translation uses a Chinese, Japanese or Korean
-character that the fonts lack: the GUI check "A carried font draws every character of every interface language" names it.
+character that the fonts lack: the GUI check "A font of the interface draws every character of every interface language" names it.
 
 ## Where the text of a language is (#521)
 

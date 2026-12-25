@@ -226,10 +226,27 @@ internal sealed partial class SingleViewSuite
         foreach ( var command in commands )
         {
             var running = studio.ExecuteAsync( command );
+            if ( command is "mode-edit" or "view-code" )
+            {
+                Wait( () => running );
+                Settle( view );
+                // The dialogs about a text need a selected word.
+                if ( studio.Views[ BookSide.Revision ].Editors.Values.FirstOrDefault() is { } code )
+                {
+                    code.Focus();
+                    code.Select( code.Text.IndexOf( '>', code.Text.IndexOf( "<p", StringComparison.Ordinal ) ) + 1, 5 );
+                    Settle( view );
+                }
+
+                continue;
+            }
+
             WaitForState( () => Asked() is not null, () => command + " opens no dialog: " + studio.GlobalStatus.Text );
             Settle( view );
             var dialog = Asked()!;
             Assert.True( new Rect( 0, 0, width, height ).Contains( OnScreen( dialog ) ), command + " leaves the view: " + OnScreen( dialog ) );
+            var scale = OnScreen( dialog ).Width / dialog.Bounds.Width;
+            Assert.True( studio.MinHeight > height || scale > 0.99, $"{command} is shown at {scale:P0} of its size" );
             CheckTargets( dialog );
             var faults = GuiCaptureReport.Faults( view ).Except( known ).ToArray();
             Assert.True( faults.Length == 0, command + ": " + string.Join( "; ", faults ) );

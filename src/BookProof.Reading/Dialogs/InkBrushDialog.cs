@@ -35,7 +35,7 @@ public sealed class InkBrushDialog : DialogView
         Content = Forms.ScrollingForm( [ DialogTitle( Title ) ],
             save,
             FormFields( Labeled( ReadingText.InkInstrument, instrument ),
-                Labeled( ReadingText.InkColorCode, Row( [ .. InkBrushCommands.Colors.Select( Swatch ), color ] ) ),
+                Labeled( ReadingText.InkColorCode, WrappingRow( [ .. InkBrushCommands.Colors.Select( Swatch ), color ] ) ),
                 Labeled( ReadingText.InkWidth, width ),
                 invalid,
                 paper ) );

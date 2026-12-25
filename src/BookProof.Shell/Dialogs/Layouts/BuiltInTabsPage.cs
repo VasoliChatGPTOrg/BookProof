@@ -50,7 +50,7 @@ internal sealed class BuiltInTabsPage
             Classes = { StudioClasses.DialogForm },
             Children =
             {
-                Text( ShellText.WorkspaceTabPlace ), _place, Row( _earlier, _later ), WrappedText( ShellText.WorkspaceTabsHelp ), Row( blank, reset )
+                WrappedText( ShellText.WorkspaceTabPlace ), _place, WrappingRow( _earlier, _later ), WrappedText( ShellText.WorkspaceTabsHelp ), WrappingRow( blank, reset )
             }
         };
         View = new()

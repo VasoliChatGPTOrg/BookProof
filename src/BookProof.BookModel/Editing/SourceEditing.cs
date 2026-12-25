@@ -18,6 +18,7 @@ public sealed partial class Book
 
     public async Task<Book> ApplyTextSourcesAsync( IEnumerable<TextResourceEdit> edits, CancellationToken ct )
     {
+        var fonts = ObfuscatedFontEdits.Capture( this );
         var reload = false;
         var reloadMetadata = false;
         foreach ( var edit in edits )
@@ -54,7 +55,12 @@ public sealed partial class Book
                 throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, edit.Path, FailureReason.Of( error ) ), error );
             }
         }
-        return reload ? await BookSnapshot.Capture( this, ct ).RestoreAsync( preserveMetadata: !reloadMetadata, ct ).ConfigureAwait( false ) : this;
+        if ( !reload )
+            return this;
+
+        var restored = await BookSnapshot.Capture( this, ct ).RestoreAsync( preserveMetadata: !reloadMetadata, ct ).ConfigureAwait( false );
+        fonts?.KeepIn( restored );
+        return restored;
     }
 
     /// <summary>Replace one document only after parsing succeeds. Other archive resources stay byte-identical.</summary>

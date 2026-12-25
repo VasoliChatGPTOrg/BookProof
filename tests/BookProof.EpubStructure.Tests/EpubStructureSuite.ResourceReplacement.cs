@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubStructure.Localization;
@@ -95,6 +96,44 @@ public sealed partial class EpubStructureSuite
         Assert.Equal( png, session.Project.After!.Resources[ "images/cover.png" ] );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.Equal( otherPng, session.Project.After!.Resources[ "images/cover.png" ] );
+    }
+
+    // Issue #705, first and fourth criterion ("a replaced font is obfuscated like the one before it", "Each edit stays one undoable step, and
+    // Undo returns the bytes of the font, the package and encryption.xml"). The masks are the SHA-1 of the identifiers, computed with sha1sum.
+    [ Fact( DisplayName = "An obfuscated font is replaced by a plain file, stays obfuscated for the identifier of the book when that changes, and goes back with Undo" ) ]
+    public async Task ReplacesObfuscatedFonts()
+    {
+        const string font = "fonts/body.ttf", encryption = "META-INF/encryption.xml";
+        const string sampleKey = "cafa0d697f41a1ac114569e04cdd5c8ca5c11c63", numberKey = "fd99bb2f10e47349db0213141533aa9f5a2930eb";
+        var token = TestContext.Current.CancellationToken;
+        byte[] first = [ 0, 1, 0, 0, 0, 12 ], second = [ 0, 1, 0, 0, 0, 13 ];
+        var book = await LoadSourceSample( "revision.epub", token );
+        book.Resources[ font ] = Masked( first, sampleKey );
+        book.Resources[ encryption ] = [ .. "<encryption xmlns='urn:oasis:names:tc:opendocument:xmlns:container'><EncryptedData xmlns='http://www.w3.org/2001/04/xmlenc#'><EncryptionMethod Algorithm='http://www.idpf.org/2008/embedding'/><CipherData><CipherReference URI='fonts/body.ttf'/></CipherData></EncryptedData></encryption>"u8 ];
+        var before = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value );
+        var session = new EditingSession( new ReviewProject
+        {
+            After = book
+        } );
+        var refusal = await Assert.ThrowsAsync<InvalidDataException>( () => session.ReplaceResourceAsync( font, [ .. first ], token ) );
+        Assert.Equal( ErrorText.Format( EpubStructureErrors.TheReplacementHasTheSameBytesAs, font ), refusal.Message );
+
+        await session.ReplaceResourceAsync( font, [ .. second ], token );
+        Assert.Equal( Masked( second, sampleKey ), session.Project.After!.Resources[ font ] );
+        await session.EditMetadataAsync( PackageMetadata.Read( session.Project.After ) with
+        {
+            Identifier = "urn:isbn:9788675601586"
+        }, token );
+        Assert.Equal( Masked( second, numberKey ), session.Project.After!.Resources[ font ] );
+        Assert.Equal( before[ encryption ], session.Project.After.Resources[ encryption ] );
+
+        await session.UndoAsync( ct: token );
+        Assert.Equal( Masked( second, sampleKey ), session.Project.After!.Resources[ font ] );
+        await session.UndoAsync( ct: token );
+        Assert.Equal( before, session.Project.After!.Resources.ToDictionary( pair => pair.Key, pair => pair.Value ) );
+        return;
+
+        static ImmutableArray<byte> Masked( byte[] bytes, string key ) => [ .. bytes.Zip( Convert.FromHexString( key ), ( value, mask ) => ( byte ) ( value ^ mask ) ) ];
     }
 
     // ef8e9f834, #679 (67ad232f5) and #646. The command replaces the file that the inspector shows. It refuses a file of the Original and

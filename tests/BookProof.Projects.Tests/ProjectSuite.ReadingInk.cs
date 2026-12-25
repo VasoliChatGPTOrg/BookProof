@@ -76,14 +76,15 @@ public sealed partial class ProjectSuite
             && session.HistoryCount == history + 4, "Erasing did not remove exactly one whole stroke as one step" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Workspace.Ink.SequenceEqual( [ underline, margin, dot ] ), "Undo did not bring the erased stroke back" );
-        // After edits a stroke follows its block; a stroke whose block text is gone is an orphan and is reported, not moved.
+        // After edits a stroke follows its block; a stroke whose block text is gone is an orphan and is reported, not moved. It is read
+        // as the list of marks reads it (#439), since nothing else asked for orphans (#611).
         var moved = source.Replace( "<p>Kant", "<h1>Critique</h1><p>Kant", StringComparison.Ordinal );
         Assert.True( ReadingInk.Resolve( underline, moved ) is { State: BookmarkState.Moved } place
             && moved.Substring( place.Offset, place.Length ) == underline.Excerpt
-            && ReadingInk.Orphans( session.Workspace.Ink, BookSide.Revision, "a.xhtml", null, moved ).IsEmpty,
+            && !Orphans( moved ).Any(),
             "A stroke did not follow its block after an edit before it" );
         var rewritten = source.Replace( "The sublime follows.", "The sublime comes later.", StringComparison.Ordinal );
-        Assert.True( ReadingInk.Orphans( session.Workspace.Ink, BookSide.Revision, "a.xhtml", null, rewritten ).SequenceEqual( [ margin, dot ] )
+        Assert.True( Orphans( rewritten ).SequenceEqual( [ margin, dot ] )
             && ReadingInk.Resolve( underline, rewritten ).State == BookmarkState.Exact,
             "Strokes of a rewritten block are not reported as orphans" );
         // Ink follows a renamed resource and is restored from the saved project after a restart; invalid saved strokes are dropped.
@@ -117,6 +118,11 @@ public sealed partial class ProjectSuite
             "Invalid saved strokes were restored" );
         Assert.True( SameResources( book, bytes ), "Drawing or erasing changed the book" );
         return;
+
+        IEnumerable<InkStroke> Orphans( string now ) => BlockInk.Read( session.Workspace.Ink, ( _, _ ) => now )
+            .Where( block => block.Place.State == BookmarkState.Missing )
+            .SelectMany( block => block.Strokes );
+
         ( int Start, int End ) Block( string text )
         {
             var start = source.IndexOf( text, StringComparison.Ordinal );

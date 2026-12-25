@@ -1,9 +1,8 @@
 using System.Globalization;
 using System.IO.Compression;
-using Vipl.BookProof.Preferences;
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Preferences.Tests;
 
 /// <summary>#521: the application carries 70 languages as one archive, which every catalog asks for its texts.</summary>
 public sealed class InterfaceLanguageFilesTests

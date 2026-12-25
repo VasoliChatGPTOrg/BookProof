@@ -161,7 +161,36 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ MemberData( nameof( SmallScreens ) ) ]
     public void DialogTargets( int width, int height ) => _suite.DialogTargets(
         [ "validation-profile", "proof-options", "proof-rules", "manage-languages", "autocorrect-options", "ink-settings", "licenses", "source-coordinates", "citation-style", "workspace-customize",
-            "accessibility-audit", "toc", "metadata", "zotero-web-connect" ], width, height );
+            "accessibility-audit", "toc", "metadata", "zotero-web-connect", "autocorrect-list", "workspace-manage" ], width, height );
+
+    // Issue #573, criterion 2 (nothing is cut off): a phone used to scale these dialogs down to about half their size, and at full size the form of a
+    // style had no width, buttons stood outside Table of contents and Source comparison, and long rows of a list were cut.
+    [ AvaloniaTheory( DisplayName = "The dialogs of an open book show their fields at full size on a small screen" ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
+    public void EditingDialogTargets( int width, int height ) => _suite.DialogTargets(
+        [ "mode-edit", "view-code", "change-types", "clean-html", "history", "drafts", "new-style", "optimize-styles", "book-themes", "source-diff", "typography", "document-language", "insert-image",
+            "publication-readiness", "dictionary-lookup", "print-text-rules", "print-css-rules" ], width, height );
+
+    // Issue #521 (every interface language) and #573, criterion 2 (nothing is cut off): German and Finnish captions were cut at the edge of these panes.
+    [ AvaloniaTheory( DisplayName = "A long caption of a pane's command takes more lines instead of being cut" ) ]
+    [ InlineData( "workspace-structure" ) ]
+    [ InlineData( "workspace-review" ) ]
+    [ InlineData( "workspace-references" ) ]
+    public void LongCaptions( string workspace ) => _suite.LongCaptions( workspace );
+
+    // Issue #573, criterion 2: the replacement tools stood below the edge of the pane, and nothing scrolled to them.
+    [ AvaloniaTheory( DisplayName = "A small screen scrolls to the replacement tools" ) ]
+    [ InlineData( 390, 844 ) ]
+    [ InlineData( 800, 1280 ) ]
+    public void ReplaceOnSmallScreen( int width, int height ) => _suite.ReplaceOnSmallScreen( width, height );
+
+    // Issue #61 (the status bar keeps its choices) and #521: a long position in the source pushed the choice of the synchronization out of the bar.
+    [ AvaloniaFact( DisplayName = "Long texts about the document leave the synchronization in the status bar" ) ]
+    public void StatusBarKeepsSynchronization() => _suite.StatusBarKeepsSynchronization();
+
+    // Issue #399 (the header fits a narrow window), found in the sweep for #521: half of the magnifier was outside the button at 1024.
+    [ AvaloniaFact( DisplayName = "The search command of a narrow header shows its whole icon" ) ]
+    public void NarrowHeaderSearch() => _suite.NarrowHeaderSearch();
 
     // #421, found while its workspaces were tried on a phone: the open tab cannot move into More tabs, so its caption gives way to the commands behind it.
     // The Serbian captions are the longest.

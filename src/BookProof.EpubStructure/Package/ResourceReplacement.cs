@@ -30,12 +30,16 @@ public static class ResourceReplacement
 
     extension( EditingSession session )
     {
-        /// <summary>Replace the binary contents in place, preserving the manifest and all links in one undoable change.</summary>
+        /// <summary>
+        /// Replace the binary contents in place, preserving the manifest and all links in one undoable change. A font that the book ships
+        /// obfuscated is given and compared as a program loads it, and is obfuscated again (#705).
+        /// </summary>
         public Task ReplaceResourceAsync( string path, ImmutableArray<byte> bytes, CancellationToken ct = default )
             => session.EditRevisionAsync( book =>
             {
-                Validate( book.GetResource( path ), book.Resources[ path ].AsSpan(), bytes.AsSpan() );
-                book.Resources[ path ] = bytes;
+                var current = ObfuscatedFonts.Of( book.Resources, book.Metadata ).Readable( path, book.Resources[ path ] );
+                Validate( book.GetResource( path ), current.AsSpan(), bytes.AsSpan() );
+                ObfuscatedFontEdits.Replace( book, path, bytes );
             },
                 ErrorText.Format( EpubStructureErrors.TheRevisionChangedBeforeWasReplaced, path ),
                 ct );

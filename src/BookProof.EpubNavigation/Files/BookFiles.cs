@@ -104,6 +104,7 @@ public static partial class BookFiles
         var bytes = book.Resources[ path ];
         book.Resources.Remove( path );
         book.Resources.Add( target, bytes );
+        ObfuscatedFontEdits.Rename( book, path, target );
         return target;
     }
 
@@ -131,6 +132,7 @@ public static partial class BookFiles
         RemoveEntries( book, package, path );
         PackageDocument.Write( book, package );
         book.Resources.Remove( path );
+        ObfuscatedFontEdits.Remove( book, path );
     }
 
     /// <summary>Removes the manifest item, the spine entry and the guide references of a file.</summary>

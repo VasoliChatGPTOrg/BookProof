@@ -1,11 +1,15 @@
 <Project>
   <!-- #673. The licence and notice files that the NuGet packages supply for the libraries in a download: SkiaSharp and HarfBuzzSharp with the
        native Skia and HarfBuzz, and the .NET libraries. The Licences dialog shows them from the program. A published folder also has them under
-       licenses/, as THIRD-PARTY-NOTICES.md states. Both heads reference the WebAssembly assets, whose notices are those of every platform. -->
+       licenses/, as THIRD-PARTY-NOTICES.md states. Both heads reference the WebAssembly assets, whose notices are those of every platform.
+       The package folder ends in a slash when a restore states it, but not always where the environment does, as in the Qodana container. -->
+  <PropertyGroup>
+    <PackageNoticeRoot>$([MSBuild]::EnsureTrailingSlash( '$(NuGetPackageRoot)' ))</PackageNoticeRoot>
+  </PropertyGroup>
   <ItemGroup>
-    <PackageNotice Include="$(NuGetPackageRoot)skiasharp.nativeassets.webassembly/$(SkiaSharpVersion)/LICENSE.txt" Part="1" Link="licenses/SkiaSharp-LICENSE.txt" />
-    <PackageNotice Include="$(NuGetPackageRoot)skiasharp.nativeassets.webassembly/$(SkiaSharpVersion)/THIRD-PARTY-NOTICES.txt" Part="2" Link="licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt" />
-    <PackageNotice Include="$(NuGetPackageRoot)microsoft.extensions.configuration.json/$(MicrosoftExtensionsVersion)/THIRD-PARTY-NOTICES.TXT" Part="3" Link="licenses/dotnet-THIRD-PARTY-NOTICES.txt" />
+    <PackageNotice Include="$(PackageNoticeRoot)skiasharp.nativeassets.webassembly/$(SkiaSharpVersion)/LICENSE.txt" Part="1" Link="licenses/SkiaSharp-LICENSE.txt" />
+    <PackageNotice Include="$(PackageNoticeRoot)skiasharp.nativeassets.webassembly/$(SkiaSharpVersion)/THIRD-PARTY-NOTICES.txt" Part="2" Link="licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt" />
+    <PackageNotice Include="$(PackageNoticeRoot)microsoft.extensions.configuration.json/$(MicrosoftExtensionsVersion)/THIRD-PARTY-NOTICES.TXT" Part="3" Link="licenses/dotnet-THIRD-PARTY-NOTICES.txt" />
     <EmbeddedResource Include="@(PackageNotice)" LogicalName="BookProof.Bundled.PACKAGE-LICENSES.txt#%(Part)" />
   </ItemGroup>
 </Project>

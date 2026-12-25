@@ -69,7 +69,7 @@ public abstract class KeptListDialog<T> : DialogView where T : class
                 Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    _list, Text( texts.NameLabel ), _name, Row( _rename, _duplicate, _delete )
+                    _list, Text( texts.NameLabel ), _name, WrappingRow( _rename, _duplicate, _delete )
                 }
             } );
     }

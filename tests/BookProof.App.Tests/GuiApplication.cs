@@ -18,6 +18,8 @@ internal static class GuiApplication
     public static AppBuilder BuildAvaloniaApp()
     {
         PseudoLanguage.Install();
+        // #521: the available languages are read once, so the languages are there before any check asks, whatever runs first.
+        StudioRuntime.InstallLanguages();
         return App.ConfigureFonts( AppBuilder.Configure<App>().UseHeadless( new AvaloniaHeadlessPlatformOptions
         {
             UseHeadlessDrawing = false

@@ -44,6 +44,8 @@
       <x:Double x:Key="Studio.Layout.ReferenceLocators.MinWidth">296</x:Double>
       <x:Double x:Key="Studio.Layout.SourceCoordinates.MinHeight">240</x:Double>
       <x:Double x:Key="Studio.Layout.SourceCoordinates.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.CitationRefreshDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.CitationRefreshDialog.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio-citation-style-dialog">

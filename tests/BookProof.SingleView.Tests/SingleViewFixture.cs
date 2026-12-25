@@ -31,6 +31,8 @@ public sealed class SingleViewFixture : IDisposable
     public static AppBuilder BuildAvaloniaApp()
     {
         PseudoLanguage.Install();
+        // #521: the available languages are read once, so the languages are there before any check asks, whatever runs first.
+        Vipl.BookProof.App.Startup.StudioRuntime.InstallLanguages();
         return BookProofApp.ConfigureFonts( AppBuilder.Configure<BookProofApp>()
             .UseHeadless( new AvaloniaHeadlessPlatformOptions
             {

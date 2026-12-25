@@ -70,9 +70,9 @@ for (const name of complete) {
         if (font) reduce(font, 0, '*', join(target, `Noto${name}-${weight}.ttf`));
     }
 }
-// What the bundled Inter lacks in the scripts it draws: Old Church Slavonic letters.
+// What the bundled Inter lacks in the scripts it draws: Old Church Slavonic letters, and the Vietnamese letters and capital sharp s.
 for (const weight of ['Regular', 'Bold']) {
-    reduce(find(`NotoSans-${weight}.ttf`), 0, characters(0x0460, 0x052F) + characters(0x1C80, 0x1C88) + characters(0x2DE0, 0x2DFF) + characters(0xA640, 0xA69F),
+    reduce(find(`NotoSans-${weight}.ttf`), 0, characters(0x0460, 0x052F) + characters(0x1C80, 0x1C88) + characters(0x1E00, 0x1EFF) + characters(0x2DE0, 0x2DFF) + characters(0xA640, 0xA69F),
         join(target, `NotoSans-${weight}.ttf`));
 }
 for (const { name, face, tags, names, letters } of scripts) {

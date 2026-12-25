@@ -226,7 +226,8 @@ public sealed partial class ShellChecks
     // The interface text is Serbian under a Serbian culture and neutral English under one without a catalog, and
     // every template of the application's catalog parses as a composite format. #649 with the owner direction of
     // 2026-12-15 under #644: the Current HTML caption is read from the catalog of the shared controls, which owns
-    // it now; the translated and the fallback text it must show are unchanged.
+    // it now; the translated and the fallback text it must show are unchanged. #521, owner decision of 2026-12-23: German
+    // has a catalog now, so Icelandic stands for a culture without one; the fallback that is asserted is the same.
     [ AvaloniaFact( DisplayName = "UI resources translate Serbian, fall back to neutral English and keep every format template valid" ) ]
     public void UiResourcesTranslateSerbian()
     {
@@ -235,7 +236,7 @@ public sealed partial class ShellChecks
         {
             CheckInterfaceText( "sr-Latn-RS", "Nijedan dokument nije izabran", "Trenutni HTML",
                 "PDF · scan.pdf · Samo za čitanje · PDF strana 7 od 286 · Originalne boje skena" );
-            foreach ( var culture in new[] { CultureInfo.CurrentUICulture, CultureInfo.GetCultureInfo( "de-DE" ) } )
+            foreach ( var culture in new[] { CultureInfo.CurrentUICulture, CultureInfo.GetCultureInfo( "is-IS" ) } )
             {
                 var resources = UiText.Resources.GetResourceSet( culture, true, true )!;
                 foreach ( DictionaryEntry entry in resources )
@@ -247,7 +248,7 @@ public sealed partial class ShellChecks
                 }
             }
 
-            CheckInterfaceText( "de-DE", "No document selected", "Current HTML", "PDF · scan.pdf · Read-only · PDF page 7 of 286 · Original scan colors" );
+            CheckInterfaceText( "is-IS", "No document selected", "Current HTML", "PDF · scan.pdf · Read-only · PDF page 7 of 286 · Original scan colors" );
         }
         finally
         {

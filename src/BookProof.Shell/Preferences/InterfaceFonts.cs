@@ -15,7 +15,7 @@ public static class InterfaceFonts
     private const string Latin = "fonts:Inter#Inter", Carried = "fonts:BookProof", CarriedNames = "fonts:BookProofNames", Files = "fonts:BookProofFiles";
     private const string Assets = "avares://BookProof.UI/Assets/Fonts/", FamilySeparator = ", ";
 
-    /// <summary>What Inter lacks in every script: Old Church Slavonic letters, and the lines and arrows in the texts of the interface.</summary>
+    /// <summary>What Inter lacks in every script: Old Church Slavonic and Vietnamese letters, and the lines and arrows in the texts of the interface.</summary>
     private const string Supplement = Carried + "#Noto Sans, " + Assets + "#DejaVu Sans Mono";
 
     /// <summary>A font that is too large to load for everybody: its family, its file and the interface fonts that systems install.</summary>

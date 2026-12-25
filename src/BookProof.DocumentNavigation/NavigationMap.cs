@@ -315,9 +315,6 @@ public sealed partial class NavigationMap : IDisposable
     public PageMarker[] PrintedPagesOn( int physicalPage, PageMapping mapping ) =>
         [ .. OriginalPages.Where( marker => mapping.Resolve( marker, OriginalPages ) == physicalPage ) ];
 
-    public NavigationTarget? FromPdf( int physicalPage, PageMapping mapping, BookSide target ) =>
-        PrintedPagesOn( physicalPage, mapping ) is [ var marker ] ? FromPrintedPage( marker, target ) : null;
-
     public NavigationTarget? FromPrintedPage( PageMarker marker, BookSide target )
     {
         var original = LocationAt( BookSide.Original, marker.Position );

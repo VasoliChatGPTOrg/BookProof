@@ -66,7 +66,7 @@ public sealed class TransformRulesDialog : OrderedRulesDialog<TextTransformRule,
             Pair( AutomationText.TransformRuleName, NameField, AutomationText.TransformRuleKind, _kind ),
             Labeled( AutomationText.TransformRulePattern, _pattern ),
             Labeled( AutomationText.TransformRuleReplacement, _replacement ),
-            Row( _matchCase, _wholeWord ) );
+            WrappingRow( _matchCase, _wholeWord ) );
     }
 
     private TextTransformPreview Preview => Selection!.Preview;

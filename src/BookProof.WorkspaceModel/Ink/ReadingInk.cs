@@ -114,10 +114,6 @@ public static class ReadingInk
     public static IEnumerable<InkStroke> In( IEnumerable<InkStroke> strokes, BookSide side, string path, string? book ) =>
         strokes.Where( stroke => stroke.Side == side && stroke.Path == path && ( stroke.Book is null || book is null || stroke.Book == book ) );
 
-    /// <summary>The strokes of a resource whose block is no longer found in its current source.</summary>
-    public static ImmutableArray<InkStroke> Orphans( IEnumerable<InkStroke> strokes, BookSide side, string path, string? book, string? source ) =>
-        [ .. In( strokes, side, path, book ).Where( stroke => Resolve( stroke, source ).State == BookmarkState.Missing ) ];
-
     /// <summary>The strokes without the one erased; erasing removes a whole stroke, never a part of one.</summary>
     public static ImmutableArray<InkStroke> Erase( ImmutableArray<InkStroke> strokes, string id ) => strokes.RemoveAll( stroke => stroke.Id == id );
 

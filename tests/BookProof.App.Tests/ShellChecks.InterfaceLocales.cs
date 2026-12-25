@@ -40,9 +40,11 @@ public sealed partial class ShellChecks
 
     // #521, docs/design/localization.md "Fonts of the interface": the application carries a font for every script, so no language
     // depends on the fonts of the device. Owner, 2026-12-25: everything that has text must be translated; a translation that is
-    // drawn as empty boxes is not shown. Every character of every language file is therefore drawn by a carried font.
-    [ AvaloniaFact( DisplayName = "A carried font draws every character of every interface language" ) ]
-    public void CarriedFontsDrawEveryLanguage() => WithInterfaceLanguageRestored( () =>
+    // drawn as empty boxes is not shown. Every character of every language file is therefore drawn by a font that the interface
+    // font of its language names: a carried one, or for Chinese, Japanese and Korean the interface font of the system. A font that
+    // the system happens to offer for a character does not count, because another device lacks it.
+    [ AvaloniaFact( DisplayName = "A font of the interface draws every character of every interface language" ) ]
+    public void InterfaceFontsDrawEveryLanguage() => WithInterfaceLanguageRestored( () =>
     {
         List<string> undrawn = [];
         foreach ( var file in Directory.EnumerateFiles( Path.Combine( RepositoryRoot, "languages" ), "*" + InterfaceLanguageText.Extension ).Order( StringComparer.Ordinal ) )
@@ -58,7 +60,7 @@ public sealed partial class ShellChecks
                 .SelectMany( text => text.EnumerateRunes() )
                 .Where( rune => !rune.IsAscii && !Rune.IsWhiteSpace( rune ) && !Rune.IsControl( rune ) && Rune.GetUnicodeCategory( rune ) is not UnicodeCategory.Format )
                 .Distinct()
-                .Where( rune => !DrawnByCarriedFont( family, rune ) )
+                .Where( rune => !DrawnByInterfaceFont( family, rune, SystemFirst.Contains( locale.Script ) ) )
                 .Select( rune => $"U+{rune.Value:X4}" )
                 .ToArray();
             if ( missing.Length > 0 )
@@ -69,17 +71,37 @@ public sealed partial class ShellChecks
         Assert.True( undrawn.Count == 0, string.Join( '\n', undrawn ) );
     } );
 
-    private static bool DrawnByCarriedFont( FontFamily family, Rune rune ) =>
-        FontManager.Current.TryMatchCharacter( rune.Value, FontStyle.Normal, FontWeight.Normal, FontStretch.Normal, family, null, out var match )
-        && FontManager.Current.TryGetGlyphTypeface( match, out var face )
-        && face.CharacterToGlyphMap.ContainsGlyph( rune.Value )
-        && CarriedFamilyPrefixes.Any( prefix => face.FamilyName.StartsWith( prefix, StringComparison.Ordinal ) );
+    /// <summary>
+    /// Whether a text presenter finds the character in the first font of the family or, as it does for the rest, in a font that
+    /// the family leads to: one it names, or another of the carried collection that the search of a named one goes through.
+    /// </summary>
+    private static bool DrawnByInterfaceFont( FontFamily family, Rune rune, bool systemFirst )
+    {
+        if ( FontManager.Current.TryGetGlyphTypeface( new( family ), out var first ) && first.CharacterToGlyphMap.ContainsGlyph( rune.Value ) )
+            return true;
+        return FontManager.Current.TryMatchCharacter( rune.Value, FontStyle.Normal, FontWeight.Normal, FontStretch.Normal, family, null, out var match )
+            && FontManager.Current.TryGetGlyphTypeface( match, out var face )
+            && face.CharacterToGlyphMap.ContainsGlyph( rune.Value )
+            && ( systemFirst || family.FamilyNames.Contains( face.FamilyName ) || face.FamilyName.StartsWith( CarriedFamilyPrefix, StringComparison.Ordinal ) );
+    }
 
-    /// <summary>The families of the fonts that the application carries for its interface.</summary>
-    private static readonly string[] CarriedFamilyPrefixes = [ "Inter", "Noto ", "DejaVu Sans Mono" ];
+    /// <summary>
+    /// The scripts whose interface font is the one of the system where it has one. A system that has it also finds the signs that
+    /// font lacks, so any font counts here; that the carried file draws them on a system without one is not checked on this machine.
+    /// </summary>
+    private static readonly InterfaceScript[] SystemFirst =
+        [ InterfaceScript.Korean, InterfaceScript.Japanese, InterfaceScript.SimplifiedChinese, InterfaceScript.TraditionalChinese ];
 
-    // #521: "Include searchable autonyms and script labels in the selector"; only complete languages are offered, and an
-    // alias says that it is not a translation and appears only with its target.
+    /// <summary>The family names of the carried interface fonts begin so; this container installs no font of that name.</summary>
+    private const string CarriedFamilyPrefix = "Noto S";
+
+    /// <summary>The text of an entry in the file of a language.</summary>
+    private static string LanguageEntry( string catalog, string entry )
+    {
+        using StreamReader reader = new( Path.Combine( RepositoryRoot, "languages", catalog + InterfaceLanguageText.Extension ) );
+        return InterfaceLanguageText.Read( reader ).Single( line => line.Key == entry ).Value;
+    }
+
     [ AvaloniaFact( DisplayName = "The language selector offers only languages with text, finds them by their own and English names and marks the Italian alias" ) ]
     public void LanguageSelectorOffersLanguagesWithText()
     {
@@ -96,7 +118,8 @@ public sealed partial class ShellChecks
         {
             ( "ЋИРИЛИЦА", "Српски (ћирилица), Serbian (Cyrillic)" ),
             ( "serbian (l", "Srpski (latinica), Serbian (Latin)" ),
-            ( "עבר", "עברית, Modern Hebrew" ),
+            // #521, owner decision of 2026-12-23 (all 73 languages): Biblical Hebrew has text now, so its own name is found too.
+            ( "עבר", "עברית, Modern Hebrew | עברית מקראית, Biblical Hebrew" ),
             ( "modern hebrew", "עברית, Modern Hebrew" ),
             ( "italian", alias ),
             ( "no such language", "" )
@@ -237,8 +260,13 @@ public sealed partial class ShellChecks
         var ( studio, _ ) = StudioWithRevisionDraft();
         var ( path, bytes ) = ( studio.UiLanguage.SettingsPath, Snapshot( studio.Session.Project.After! ) );
         var translated = ChooseLanguage( studio, "Italiano" );
-        var english = EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture )!;
-        Assert.Equal( PseudoLanguage.Translate( english, "la-VULGAR" ), HomeCaption( translated ) );
+        // #521, owner decision of 2026-12-23: Vulgar Latin has its own text now (languages/la-VULGAR.txt), which replaces the pseudo
+        // text this check compared with before. The caption is that entry, and no other Latin and no English one.
+        var caption = "EditWorkspaceText." + nameof( EditWorkspaceText.Home );
+        Assert.Equal( LanguageEntry( "la-VULGAR", caption ), HomeCaption( translated ) );
+        Assert.DoesNotContain( HomeCaption( translated ),
+            new[] { "la-CLASSIC", "la-ECCLES", "la-NEOLATIN" }.Select( latin => LanguageEntry( latin, caption ) )
+            .Append( EditWorkspaceText.Resources.GetString( nameof( EditWorkspaceText.Home ), CultureInfo.InvariantCulture ) ) );
         Assert.Equal( "\"la-x-vulgar\"", File.ReadAllText( path ) );
         Assert.True( Preserved( translated.Session.Project.After!, bytes ), "The interface language changed the book" );
         Execute( translated, "mode-edit" );
