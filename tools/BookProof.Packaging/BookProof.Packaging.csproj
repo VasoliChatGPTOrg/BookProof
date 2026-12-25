@@ -6,4 +6,8 @@
   <ItemGroup>
     <InternalsVisibleTo Include="BookProof.Build.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The launcher reads its messages from the language files (#521) without a reference to the module that owns their format. -->
+    <Compile Include="../../src/BookProof.Preferences/InterfaceLanguageText.cs" Link="InterfaceLanguageText.cs" />
+  </ItemGroup>
 </Project>

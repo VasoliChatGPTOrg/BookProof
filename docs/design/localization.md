@@ -262,7 +262,11 @@ imported together with that list; a translation whose English text has changed s
 CatalogTests and InterfaceCatalogTests hold every culture to the same rules, without a list of their own:
 
 - **All or nothing.** A culture is shipped by every catalog or by none, because a window would otherwise mix two languages.
-- **One key schema.** Each language has exactly the neutral keys, and has text wherever English has text.
+- **Later entries.** A language is complete when it enters `languages/`. An English entry that is added afterwards shows English
+  there until the next round of translation (`status` and `missing` list it), so new text need not wait for 70 translations; Serbian
+  still needs it at once. After removing an English entry or changing its arguments run the catalog program with `prune`, which
+  drops the lines that no longer fit.
+- **One key schema.** Apart from that, each language has exactly the neutral keys, and has text wherever English has text.
 - **Same arguments.** Every entry parses as a .NET composite format and takes the same arguments as English
   ([#626](https://github.com/VasoliChatGPTOrg/BookProof/issues/626)). Literal braces, such as the page map's `{{page}}`, are
   doubled.

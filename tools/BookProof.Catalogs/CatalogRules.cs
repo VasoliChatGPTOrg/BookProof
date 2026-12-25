@@ -86,6 +86,28 @@ public static partial class CatalogRules
         return catalog.Entries( locale ).Count( entry => english.GetValueOrDefault( entry.Key ) == entry.Value );
     }
 
+    /// <summary>
+    /// Drops the translations that no longer fit: the English entry is gone or takes other arguments now. The interface shows such an
+    /// entry in English until the language is brought up to date. Returns the entries it dropped.
+    /// </summary>
+    public static ImmutableArray<string> Prune( ImmutableArray<InterfaceCatalog> catalogs, InterfaceLocale locale )
+    {
+        var dropped = ImmutableArray.CreateBuilder<string>();
+        var known = catalogs.ToDictionary( catalog => catalog.Name, catalog => catalog.English().ToDictionary( StringComparer.Ordinal ), StringComparer.Ordinal );
+        foreach ( var name in catalogs[ 0 ].Languages.Catalogs( locale ).ToArray() )
+        {
+            var english = known.GetValueOrDefault( name, [] );
+            var entries = catalogs[ 0 ].Languages.Entries( locale, name );
+            var unfit = entries.Where( entry => Problem( english.GetValueOrDefault( entry.Key ), entry.Value, locale ) is not null ).ToArray();
+            if ( unfit.Length > 0 )
+            {
+                dropped.AddRange( unfit.Select( entry => $"{locale.Tag} {name}.{entry.Key}" ) );
+                catalogs[ 0 ].Languages.Write( locale, name, [ .. entries.Except( unfit ) ] );
+            }
+        }
+        return dropped.ToImmutable();
+    }
+
     /// <summary>What is wrong with one translation, or null.</summary>
     public static string? Problem( string? english, string text, InterfaceLocale locale )
     {

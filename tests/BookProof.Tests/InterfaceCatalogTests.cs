@@ -29,6 +29,12 @@ public sealed class InterfaceCatalogTests : IDisposable
     private void Write( string file, params ( string Key, string Text )[] entries ) => File.WriteAllText( Path.Combine( _sources.FullName, file ),
         Header + string.Concat( entries.Select( entry => $"<data name=\"{entry.Key}\" xml:space=\"preserve\"><value>{entry.Text}</value></data>" ) ) + "</root>" );
 
+    // #521, for the languages of languages/ (70 languages by owner decision of 2026-12-23; this rule by the coordinator on 2026-12-25, to
+    // be confirmed by the owner): a language is complete when it enters, and an English entry added later shows English there
+    // until the next round, because no new text could otherwise be pushed before 70 translations of it exist. The build output
+    // lists what is behind. A tenth of the entries is the limit: beyond it a language is not behind but partial.
+    private const int LargestLagDivisor = 10;
+
     // #521: "one canonical resource-key schema, with exact key parity"; every culture on disk is a registered language and
     // passes the rules a translator is held to.
     [ Fact ]
@@ -43,7 +49,16 @@ public sealed class InterfaceCatalogTests : IDisposable
         foreach ( var culture in cultures )
         {
             var locale = Assert.Single( InterfaceLocales.All, locale => locale.Catalog == culture );
-            Assert.Empty( catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, locale ) ) );
+            var missing = catalogs.SelectMany( catalog => CatalogRules.Missing( catalog, locale ).Select( entry => $"{catalog.Name}.{entry.Key}" ) ).ToArray();
+            if ( catalogs[ 0 ].Languages.Catalogs( locale ).Any() )
+            {
+                TestContext.Current.SendDiagnosticMessage( $"{locale.Tag} lacks {missing.Length} entries: {string.Join( ' ', missing )}" );
+                Assert.InRange( missing.Length, 0, catalogs.Sum( catalog => catalog.English().Length ) / LargestLagDivisor );
+            }
+            else
+            {
+                Assert.Empty( missing );
+            }
             Assert.Empty( catalogs[ 0 ].Languages.Catalogs( locale ).Except( catalogs.Select( catalog => catalog.Name ) ) );
             Assert.DoesNotContain( CatalogRules.Problems( catalogs, locale ), problem => locale.Tag != "sr-Cyrl" || !problem.Contains( "repeats English", StringComparison.Ordinal ) );
         }
@@ -102,6 +117,15 @@ public sealed class InterfaceCatalogTests : IDisposable
         Assert.Equal( 0, CatalogExchange.Import( catalogs, Hebrew, CatalogExchange.Export( catalogs, Hebrew ) ) );
         Assert.Equal( "סגור", Assert.Single( catalogs[ 1 ].Entries( Hebrew ) ).Value );
         Assert.Equal( one, InterfaceCatalog.All( _sources.FullName )[ 0 ].Entries( Hebrew ).ToDictionary() );
+    }
+
+    // #521: a removed English entry, and one with other arguments, leave every language with a line that must go; the others stay.
+    [ Fact ]
+    public void PruneDropsWhatNoLongerFits()
+    {
+        WritePolish( ( "One.Open", "Otwórz" ), ( "One.Lines", "Pierwszy" ), ( "One.Old", "Stary" ), ( "Three.Copy", "Kopiuj" ), ( "Two.Close", "Zamknij" ) );
+        Assert.Equal( [ "pl One.Open", "pl One.Old", "pl Three.Copy" ], CatalogRules.Prune( InterfaceCatalog.All( _sources.FullName ), Polish ) );
+        Assert.Equal( "One.Lines\tPierwszy\nTwo.Close\tZamknij\n", File.ReadAllText( Path.Combine( _root.FullName, "languages", "pl.txt" ) ) );
     }
 
     // #521: an entry that is only a space in English, such as a separator, is translated by a space.
