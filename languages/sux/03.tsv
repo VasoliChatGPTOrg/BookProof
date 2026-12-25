@@ -2,7 +2,7 @@
 602	{0} — eš₂-gar₃-bi-a
 603	{0} — im-ri-a CSS niĝin₂-na
 604	{0} — nu-ĝar-ra
-605	ama-sar kiĝ₂-ĝa₂ eš₂-gar₃-ra dili-bi. pixel igi-du₈-ke₄ ki-ĝar šid-da ib₂-kur₂-re, mu-ĝar-ra im-gid₂-da kišib₃-ra ḫe₂-a CSS e₃-a ḫe₂-a nu-ub-kur₂-re.
+605	ama-sar kiĝ₂-ĝa₂ eš₂-gar₃-ra dili-bi. pixel igi-du₈-a-ke₄ ki-ĝar šid-da ib₂-kur₂-re, mu-ĝar-ra im-gid₂-da kišib₃-ra ḫe₂-a CSS e₃-a ḫe₂-a nu-ub-kur₂-re.
 606	igi-du₈ gen₆-na-ab
 607	šu-gu₂-sum eš₂-gar₃-ra
 608	nam-gu₂-sum EPUB
@@ -17,7 +17,7 @@
 617	gal-bi šag₄-dub-ba, %
 618	gun₃ CSS (#RRGGBB)
 619	niĝ₂-šag₄-ga igi-du₈ dub-ba
-620	zag dili-dili gid₂-da im-ma-ka 30%-ta diri nu-ub-da-me.
+620	zag dili-dili gid₂-da im-ma-ka 30%-ta nu-ub-da-diri-ge.
 621	gurum XML/CSS kiĝ₂-ĝa₂
 622	CSS eš₂-gar₃-ra us₂-ab
 623	šu-gu₂-sum
@@ -26,7 +26,7 @@
 626	zag min₃-a sa₂-ab
 627	daĝal dili
 628	kab₂-du₁₁-ga ulutim₂ nu-tuku
-629	ĝeš-ḫur mu-sar niĝ₂-ĝal₂-la-bi, šag₄-ge-zu-gin₇. sar-ra nu-kur₂-re-da mu-sar ama-sar-ra-še₃ ĝen-ne₂-de₃ tag-ga-ab, gag ti tag-ga-ab ḫe₂-a.
+629	ĝeš-ḫur mu-sar niĝ₂-ĝal₂-la-bi, šag₄-ge-zu-gin₇. sar-ra nu-kur₂-re-da mu-sar ama-sar-ra-še₃ du-de₃ tag-ga-ab, gag ti tag-ga-ab ḫe₂-a.
 630	sukud im-ma
 631	daĝal im-ma
 632	nam-gu₂-sum
@@ -57,7 +57,7 @@
 657	daĝal sar-ra gal-bi (px)
 658	šu-gu₂-sum, gur₄-gur₄ u₃ daĝal us₂-sar-ra dili-am₃ ab-tur igi-dub min₃-a-ba ĝar-ra-ab. zag ĝiskim-ĝiskim-ma-e šag₄ tab-ba nu-tuku ib₂-zu-zu. ki-sug₄-e niĝ₂-sa₂ zid eĝer-ra si ib₂-sa₂-e. ulutim₂ eš₂-gar₃-ra u₃ PDF niĝ₂-ĝar-ra-bi nu-ub-kur₂-re.
 659	gal-bi šu-gu₂-sum (pt)
-660	niĝ₂-ĝar-ra nam-gu₂-sum dili-am₃
+660	niĝ₂-ĝar-ra nam-gu₂-sum dili-a
 661	niĝ₂-gid₂-da
 662	zag-su₃-še₃ ki-sug₄ ĝar-ra-ab
 663	pixel igi-du₈-a
@@ -73,7 +73,7 @@
 673	ḫur a-ge₆ dili šu ba-ur₃.
 674	igi-du₈ min₃-kam šu₂-ab
 675	igi-du₈ min₃-kam ba-šu₂.
-676	{0} igi-du₈ min₃-kam im-šu dili-am₃-ka dalla ba-e₃.
+676	{0} igi-du₈ min₃-kam im-šu dili-a-ka dalla ba-e₃.
 677	dub na-me la-ba-dar.
 678	igi-du₈ min₃-kam
 679	šag₄-dub
@@ -103,7 +103,7 @@
 703	šu₂-a dub-ba si la-ba-sa₂: {0}
 704	kur₂-ra šu₂-ab
 705	{0} ba-šu₂ · niĝ₂-ĝal₂-la EPUB ba-uru₃
-706	bar-še₃ du₈-ab
+706	du₈-ḫa-ab
 707	im-šu nu-zid nu-gen₆-na. igi “gen₆-na-ab”, “uru₃-ab”, “e₃-ab”-še₃ ama-sar si sa₂-ab.
 708	ki-šu-tag gu-ul-la-ab
 709	zag-dub a₂-gub₃-bu-še₃ de₆-ab
@@ -117,10 +117,10 @@
 717	{0} saĝ zag-dub-ba-ka gag ba-du₃
 718	{0} gag-bi ba-zi
 719	u₄ en₃-tar šu₂-a ĝal₂ i₃-taka₄-a dub ba-kur₂. šu₂-a ba-taka₄.
-720	kiĝ₂-ĝeš-ḫur til-bi-še₃ la-ba-uru₃. dub ĝal₂ ib₂-taka₄.
+720	kiĝ₂-ĝeš-ḫur til-bi-še₃ la-ba-uru₃. dub ĝal₂ taka₄-a-am₃.
 721	im-šu nu-gen₆-na. “gen₆-na-ab”-e eš₂-gar₃ ib₂-kur₂-re; “uru₃-ab”-e kiĝ₂-ĝeš-ḫur ib₂-uru₃-e.
 722	gag zi-ga-ab
-723	en-na kiĝ₂ dub-ba ḫe₂-a im-sar-ra ḫe₂-a ib₂-til-la-še₃ gub-ba-ab.
+723	en-na kiĝ₂ dub-ba ḫe₂-a im-sar-ra ḫe₂-a ba-til-la-še₃ gub-ba-ab.
 724	šu-tag-ga. im-šu nu-gen₆-na nu-ĝal₂.
 725	igi-dub-e XHTML zid til-la dalla ib₂-e₃-de₃ · šag₄-dub nu-zid: {0}
 726	im-šu nu-zid ba-uru₃. igi-dub-e ki-bi nu-ub-da-ĝa₂-ĝa₂; šag₄-dub si sa₂-ab, im-šu šub-ba-ab ḫe₂-a.
@@ -142,11 +142,11 @@
 742	igi-du₈ kiĝ₂-ĝa₂. 
 743	 (kiĝ₂-ĝa₂)
 744	niĝ₂-ĝal₂-la u₄-da ama-sar-gin₇ dalla e₃-ab.
-745	eš₂-gar₃ nam-gu₂-sum u₃ gun₃ zu-a-da igi bar-ra-ab. XHTML u₃ CSS til-la-še₃ šag₄-dub ḫe₂-a min₃-dar ḫe₂-a ĝal₂ taka₄-ab. script eš₂-gar₃-ra igi-dub-ba kiĝ₂ nu-ub-ak-e.
+745	eš₂-gar₃ nam-gu₂-sum u₃ gun₃ šu-ti-a-da igi bar-ra-ab. XHTML u₃ CSS til-la-še₃ šag₄-dub ḫe₂-a min₃-dar ḫe₂-a ĝal₂ taka₄-ab. script eš₂-gar₃-ra igi-dub-ba kiĝ₂ nu-ub-ak-e.
 746	 igi-bi-še₃ niĝ₂-ĝal₂-la HTML dab₅-ba-ab.
 747	HTML u₄-da-še₃ šag₄-dub u₃ igi-dub keše₂-da dalla e₃-ab.
 748	igi-du₈ {0}{1}
-749	{0}{1} kur₂-ra igi-du₈-ke₄ im-šu ib₂-uru₃-e.{2}
+749	{0}{1} kur₂-ra igi-du₈-a-ke₄ im-šu ib₂-uru₃-e.{2}
 750	{0}: ama-sar HTML nu-ĝal₂-la ({1})
 751	{0}: zag sar-ra sa₂-a ku-nu-a
 752	{0}: im-šu nu-zid šag₄-dub-ba ba-uru₃
@@ -185,7 +185,7 @@
 785	ki-šu-tag ḫe₂-a igi-du₈ dub-ba ḫe₂-a kur₂-re-de₃ ama-sar EPUB dab₅-ba-ab. PDF niĝ₂-šu im-gid₂-da ni₂-ba ib₂-tuku.
 786	igi-bi-še₃ dub eš₂-gar₃-ra HTML/XHTML dab₅-ba-ab.
 787	igi-bi-še₃ ama-sar eš₂-gar₃-ra HTML/XHTML dab₅-ba-ab.
-788	šu₂-de₃ dub eš₂-gar₃-ra ĝal₂ taka₄-a dab₅-ba-ab.
+788	šu₂-e-de₃ dub eš₂-gar₃-ra ĝal₂ taka₄-a dab₅-ba-ab.
 789	ki-bi kur₂-re-de₃ dub eš₂-gar₃-ra ĝal₂ taka₄-a dab₅-ba-ab.
 790	mu-sar gur-ra
 791	igi-du₈ min₃-dar: šag₄-dub u₃ igi-dub
@@ -214,8 +214,8 @@
 814	igi-dub
 815	dub nu-dab₅-ba
 816	min₃-dar
-817	gaba-ri ak-e-de₃ ku₅-de₃ ḫe₂-a šag₄-dub-ba ḫe₂-a igi-dub-ba ḫe₂-a sar-ra dab₅-ba-ab.
-818	sar-ra ku₅-de₃ sa-ĝar-ra šu tag-ge-de₃ ĝal₂ taka₄-ab, šag₄-dub ĝal₂ taka₄-ab ḫe₂-a.
+817	gaba-ri ak-e-de₃ kud-re₆-de₃ ḫe₂-a šag₄-dub-ba ḫe₂-a igi-dub-ba ḫe₂-a sar-ra dab₅-ba-ab.
+818	sar-ra kud-re₆-de₃ sa-ĝar-ra šu tag-ge-de₃ ĝal₂ taka₄-ab, šag₄-dub ĝal₂ taka₄-ab ḫe₂-a.
 819	sar-ra dab₅-ba ba-ku₅, dub-dal-ba-na-a ba-ĝar.
 820	gaba-ri sar-ra dab₅-ba dub-dal-ba-na-a ba-ĝar.
 821	dub-dal-ba-na
@@ -243,7 +243,7 @@
 843	kiĝ₂ ulutim₂-ma
 844	nam-sa₆-ga
 845	ĝa₂-dub-ba
-846	mu-šid me-lam₂ eš₂-gar₃
+846	mu-šid me-lam₂ eš₂-gar₃-ra
 847	me-lam₂ gen₆-na-ab
 848	me me-lam₂-ma
 849	inim-pad₃-da me-lam₂-ma
@@ -261,8 +261,8 @@
 861	mu-šid im-ri-a
 862	{0} eš₂-gar₃-bi-a i₃-ĝal₂-la-am₃.
 863	dub gibil-e .xhtml ib₂-kiĝ₂-kiĝ₂.
-864	NCX-e ĝeš-ḫur ĝiri₃-ĝen-na ḫe₂-en-tuku, eĝer-bi-ta ki-ru-gu₂ mu-šid ama-inim-ma-še₃ dur ḫe₂-ĝar.
-865	im-dul alan JPEG, PNG, GIF, WebP, SVG ḫe₂-a šag₄ eš₂-gar₃-bi-ka ḫe₂-am₃.
+864	NCX-e ĝeš-ḫur ĝiri₃-ĝen-na ḫe₂-tuku, eĝer-bi-ta ki-ru-gu₂ mu-šid ama-inim-ma-še₃ dur ḫe₂-ĝar.
+865	im-dul alan JPEG, PNG, GIF, WebP, SVG ḫe₂-a šag₄ eš₂-gar₃-ba-ka ḫe₂-am₃.
 866	mu-dub-ba dub gibil-la-še₃ sar-ra-ab.
 867	mu im-sar-ra pisan-dub-ba nu-me-a sar-ra-ab: gu₂-sum, šid, “-”, “_”, “.”.
 868	mu-ĝar-ra im-gid₂-da kišib₃-ra sar-ra-ab.
@@ -283,7 +283,7 @@
 883	{1}-a me-dim₂ ID {0} ib₂-tuku-a nu-ĝal₂.
 884	{0}: “{1}” ID dur-še₃ nu-tuku
 885	{0} dub šag₄-ga in-nu.
-886	{0} us₂-šid-da-a nu-ĝal₂; lu₂-šid-e us₂-šid-da-ta sa₂ nu-ub-da-du₁₁.
+886	{0} us₂-šid-da-a nu-ĝal₂; lu₂-šid-e us₂-šid-da-ta sa₂ nu-ub-da-be₂.
 887	{0} us₂-šid-da-a diri nu-ub-da-tum₃.
 888	{0} gu₃ de₂-a ib₂-tuku, šag₄-bi gu₃ ib₂-de₂-e; ur₅-še₃ šag₄-bi dub gu₃ de₂-a nu-tuku-še₃ nu-ub-da-tum₃.
 889	{0} su šag₄ ib₂-dab₅-be₂-a nu-tuku.
@@ -297,4 +297,4 @@
 897	mu-pad₃-da {0}-še₃ i₃-ĝal₂: {1}, {2}-ta ḫe₂-a. igi-bi-še₃ mu-pad₃-da-bi kur₂-ra-ab, zi-ga-ab ḫe₂-a.
 898	igi kiĝ₂ gen₆-ne₂-še₃ im-sar eš₂-gar₃-ra ba-kur₂. min₃-kam ak-ab.
 899	{0} dub ĝiri₃-ĝen-na-am₃; eš₂-gar₃ EPUB 3-e ib₂-kiĝ₂-kiĝ₂.
-900	dub ĝiri₃-ĝen-na-e toc nav mu-šid niĝ₂-dili-da nu-tuku.
+900	dub ĝiri₃-ĝen-na-ke₄ toc nav mu-šid niĝ₂-dili-da nu-tuku.

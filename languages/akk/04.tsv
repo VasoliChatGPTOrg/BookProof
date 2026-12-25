@@ -3,7 +3,7 @@
 903	Ṭuppi alakti uttakkir lāma minût pānī iššaknu; minût pānī tūrma piti.
 904	Ina page-list ša ṭuppi alakti minûtu sadirtu ana nukkuri jānu.
 905	Ṭuppi alakti uttakkir lāma minût rēšī iššaknu. Minût rēšī tūrma piti.
-906	EPUB annû ṭuppi alakti EPUB 3 ana nukkuri ul išu.
+906	EPUB annû ṭuppi alakti EPUB 3 ana nukkuri ul īšu.
 907	Muʾaddâ šuṭur; EPUB iḫaššeḫšu.
 908	Nibīta šuṭur; EPUB iḫaššeḫši.
 909	“{0}” ul ID XML šalmu.
@@ -12,9 +12,9 @@
 912	“{0}” ul šikin giṭṭi.
 913	Šumu XHTMLma ṭuppi alakti ibbašši.
 914	Šumu ištēnma ṭuppi alakti ibbašši.
-915	{0} šīma ēda ana nukkuri ul išu; kīma ibšû kūl.
+915	{0} šīma ēda ana nukkuri ul īšu; kīma ibšû kūl.
 916	{0} rīqu ul immaggar; BookProof ṭēma ša ibaššû ukâl, ul inassaḫšu.
-917	{0} miḫṣāti ša XML lā ukallu išu.
+917	{0} miḫṣāti ša XML lā ukallu īšu.
 918	Ṣalmū PNG, JPEG, GIF u WebP u zīmū TrueType, OpenType, WOFF u WOFF2ma uštepellū; {0} {1} šū.
 919	Ina giṭṭi {0} binītu ša ID “{1}” jānu.
 920	Giṭṭu {0} ina iškāri jānu.
@@ -27,7 +27,7 @@
 927	Ṭēm naruqqi uttakkir lāma nukkuru iššaknu. Ṭēm iškāri tūrma piti.
 928	Ina ṭuppi naruqqi binītu metadata jānu.
 929	Pūḫu eli miṣri būši, 64 MiB, lā irabbi.
-930	Pūḫu {0} šū, {1} {2} šū. Giṭṭa ša šikni ištēn usuq, ḫissātūšu u šumšu ina minût giṭṭī kīna ikallû.
+930	Pūḫu {0} šū, {1} {2} šū. Giṭṭa ša šikni ištēn usuq, ḫissātūšu u šumšu ina minût giṭṭī lū kīnū.
 931	Uṭṭēt pūḫi itti uṭṭēt {0} mitḫārā; mimma ul uttakkir.
 932	Ana pūḫi ṣalam PNG, JPEG, GIF ū WebP ū zīm TrueType, OpenType, WOFF ū WOFF2 usuq.
 933	Gabarû uttakkir lāma {0} uštepīlu. Pūḫa tūrma usuq.
@@ -54,10 +54,10 @@
 954	{0} · sidir šasê {1}
 955	Naktamu ša inanna: {0}
 956	Nibītu
-957	Qereb {0} ina qīt {1} ruddi, kullu riksi ana libbīšu iredde. Turru izâssunūti.
+957	Qereb {0} ina qīt {1} ruddu, kal riksī ša ana libbīšu illakū ireddûšu. Turru izâssunūti.
 958	Nukkur minût rēšī
 959	Zikir giṭṭi
-960	Miḫṣāti, mīnī, pirkī, pirkī šaplûti u tikpī epuš. Giṭṭu ša zikiršu uttakkaru ina pisannīšu ikalla u zibbassu ukâl, kullu riksi ana libbīšu ina epišti šuāti ūtaddaš.
+960	Miḫṣāti, mīnī, pirkī, pirkī šaplûti u tikpī epuš. Giṭṭu ša zikiršu uttakkaru ištu pisannīšu ul uṣṣi u zibbassu ukâl, kal riksī ša ana libbīšu illakū ina epišti šuāti ūtaddašū.
 961	Abāl giṭṭi ṣalmi…
 962	Rubbê nērebi
 963	ID, šikin giṭṭī u šiknī nukkir. ID ša uttakkaru ina sidir šasê u ina ḫissāt naruqqi šanâti uštepēl; ana nukkur href zikir būši nukkir.
@@ -68,7 +68,7 @@
 968	Puḫḫur ṭuppi ṣabti itti arkî
 969	Puḫḫuru itti ṭuppi arkî
 970	Ummânu
-971	Šīmū nukkurūtu ina naruqqi ina ištēt epišti iššaṭṭarū, Turru utâršināti. Kullu binīti, simti u ruddê šanî ša ṭēmi ikkalli, mimma ul innassaḫ.
+971	Šīmū nukkurūtu ina naruqqi ina ištēt epišti iššaṭṭarū, Turru utâršināti. Kal binâti, simāti u ruddê šanûti ša ṭēmi innaṣṣarū, mimma ul innassaḫ.
 972	Muʾaddû
 973	Kīma ibšû kūl: {0}
 974	Lišānu (BCP 47)
@@ -81,7 +81,7 @@
 981	Šūtuq libnāti ṣabtāti ana ṭuppi maḫrî
 982	Ṭēmu šanû
 983	Ṣuḫḫur nērebi
-984	Kullu sidri pāna kanka ištēššu izakkar u ana šimat pānīšu ina sidir šasê irakkas. Minût rēšī u sidir šasê ul uttakkarū.
+984	Sidru ištēn ištēn pāna kanka ištēššu izakkar u ana šimat pānīšu ina sidir šasê rakis. Minût rēšī u sidir šasê ul uttakkarū.
 985	Nīb pāni
 986	Pānū: {0}; itti marušti: {1}.
 987	Rikis šimat pāni
@@ -102,14 +102,14 @@
 1002	Riksū ša giṭṭi
 1003	Maruštu arkītu
 1004	Ṭuppa usuq, libnātīšu tammar.
-1005	Iškāru minût rēšī ul išu.
+1005	Iškāru minût rēšī ul īšu.
 1006	Riksu ša giṭṭa annâ itti šanî irakkasu jānu.
 1007	ul ina sidir šasê ištēni
 1008	{0} peti.
 1009	Tāmarti pitqi
 1010	Minût rēšī
 1011	Nukkur minût giṭṭī
-1012	Gabarû binâti pitqi ul išu.
+1012	Gabarû binâti pitqi ul īšu.
 1013	Alāku ana
 1014	Giṭṭū (minût giṭṭī)
 1015	{0} — maruštu: {1}
@@ -123,15 +123,15 @@
 1023	{0} ippuššu ({1})
 1024	{0} ippuš ({1})
 1025	Minût rēšī
-1026	Kullu šumi ana ṭuppi ina sidir šasê ū ana ištēn rēšīšu irakkas. Šumu eli šumi maḫrî ina simmilti ištētma išappil; šumū ša ina sidir šasê pān maḫrî izzazzū šimta našû. Minût tocma ina ištēt epišti iššaṭṭar, Turru utârši.
+1026	Šumu ištēn ištēn ana ṭuppi ina sidir šasê ū ana ištēn rēšīšu rakis. Šumu eli šumi maḫrî ina simmilti ištētma išappil; šumū ša ina sidir šasê pān maḫrî izzazzū šimta našû. Minût tocma ina ištēt epišti iššaṭṭar, Turru utârši.
 1027	Rēšū ina libbi
-1028	Šumū ištu rēšī kīma sidir šasê uṣṣû, ina mutaqqin minût rēšī ana barê ippettû. Nībī šumī ša ibaššû u šumū qāti šalmūtu ikkallū; adi tašakkanu mimma ul iššaṭṭar.
+1028	Šumū ištu rēšī kīma sidir šasê uṣṣû, ina mutaqqin minût rēšī ana barê ippettû. Nībū šumī ša ibaššû u šumū qāti šalmūtu innaṣṣarū; adi tašakkanu mimma ul iššaṭṭar.
 1029	Rēšū 1 adi {0}
 1030	Kīma naktami epēšu
 1031	›
 1032	Binâtu šanâtu: {0}
 1033	Ṣabāt {0}
-1034	Liginna ša ṭuppi alakti šukun ū idi, arka minût rēšī tunakkar.
+1034	Liginna ša ṭuppi alakti šukun ū idi, arkānu minût rēšī tunakkar.
 1035	Naktamu ana {0} šakin.
 1036	Gabarû uttakkir adi naktamu innassaqu; tūrma usuqšu.
 1037	Naktamu ul uttakkir.
@@ -142,7 +142,7 @@
 1042	Ṭēm iškāri uttakkir. Turru nukkurta utâr, Naṣāru ina šipri ukâlši.
 1043	Ṭēm iškāri ul uttakkir: {0}
 1044	Ṭēm iškāri kīma ibšû.
-1045	Gabarâ EPUB ša ṭuppi alakti išû piti, minût rēšīšu tunakkar.
+1045	Gabarâ EPUB ša ṭuppi alakti īšû piti, minût rēšīšu tunakkar.
 1046	Minût pānī šaknat; pānū: {0}.
 1047	Minût pānī ul uttakkir.
 1048	Minût pānī kīma ibšû.
@@ -165,18 +165,18 @@
 1065	Ana arki ina sidir šasê
 1066	Nasāḫ giṭṭi
 1067	Nukkur zikir giṭṭi
-1068	{0} ruddi. Turru inassaḫšu.
+1068	{0} ruddu. Turru inassaḫšu.
 1069	{0} ina sidir šasê šūtuq. Turru utâršu.
 1070	Epišti giṭṭi ul iššakin: {0}
 1071	{0} itti šumīšu ina minût giṭṭī nasiḫ. Turru ušallamšu.
-1072	Zikir {0} ana {1} uttakkir itti kullu riksi ana libbīšu. Turru zikra labīra ušallam.
+1072	Zikir {0} ana {1} uttakkir itti kal riksī ša ana libbīšu illakū. Turru zikra labīra ušallam.
 1073	Ṭuppu eššu
 1074	Zâz {0} ina qan ṭuppi ana ṭuppi ešši
 1075	{0} zīz; rēḫtu ina {1} ibašši, arkīšu ina sidir šasê, u riksū ana ID šūtuqūti ireddûšu.
 1076	Išdu ū qan ṭuppi uttakkir adi ṭuppu eššu innabbû; mimma ul izzīz.
 1077	Šupêl ṣalmi ū zīmi ṣabti
 1078	Gabarâ EPUB piti, ṭēm naruqqīšu tunakkar.
-1079	Liginna ša ṭuppi naruqqi šukun ū idi, arka ṭēm iškāri tunakkar.
+1079	Liginna ša ṭuppi naruqqi šukun ū idi, arkānu ṭēm iškāri tunakkar.
 1080	Nukkur ṭēm iškāri
 1081	Ruddê ṭuppi arki ṣabti
 1082	Nukkur zikir giṭṭi ṣabti
@@ -184,10 +184,10 @@
 1084	Šūtuq ṭuppi ṣabti ana pāni
 1085	Šūtuq ṭuppi ṣabti ana arki
 1086	Gabarâ EPUB piti, giṭṭīšu turadda, zikiršunu tunakkar, tanassaḫ ū tušettiq.
-1087	Maḫra giṭṭi gabarê ina Iškāri ṣabat.
+1087	Ina rēši giṭṭi gabarê ina Iškāri ṣabat.
 1088	Ḫīp kiṣri
 1089	Atê ḫissāti ana giṭṭi ṣabti
-1090	Atâtu ša ḫalqu u ašaršu iqabbâ; taklimtu ul ibbanni. Nakār šinâti ša iškāru iqabbû issanniq; šiṭru balu šinīti kīma ṣalmi, pānu kīma peṣî immanni. Šiṭra eli ṣalmī u ina šinâti ša ibarrâ ina īnīka biri.
+1090	Atâtu ša ḫalqu u ašaršu iqabbâ; taklimtu ul ibbanni. Nakār šinâti ša iškāru iqabbû issanniq; šiṭru balu šinīti kīma ṣalmi, pānu kīma peṣî immannu. Šiṭra eli ṣalmī u ina šinâti ša ibarrâ ina īnīka biri.
 1091	Tasniqti petê ana kalāma: ḫiṭâtu {0}, šūdâtu {1}.
 1092	Rēšu šinīšu ina simmilti ištēt
 1093	Rēšu rīqu
@@ -211,11 +211,11 @@
 1111	Ṭēm iškāri
 1112	Šiknū ṭēm iškāri
 1113	Šakān ṣimdati
-1114	Kalâ šūṣê adi tasniqtu ḫiṭâti iqabbû
+1114	Kalê šūṣê adi tasniqtu ḫiṭâti iqabbû
 1115	Gabarû kunnu
 1116	Gabarû kunnu + tasniqti ṭēmi ša labīri
 1117	Pišru
-1118	Ḫīṭ liginni ul išlim. {0}
+1118	Tasniqti liginni ul išlim. {0}
 1119	Amār liginni · nukkurātu {0} · ḫiṭâtu {1} · šūdâtu {2}
 1120	Amār liginni · ḫiṭâtu {0} · šūdâtu {1}
 1121	Ḫiṭītu
@@ -255,7 +255,7 @@
 1155	Kunukkū
 1156	Taḫsisātu
 1157	Tasniqti labīri
-1158	Šanû
+1158	Šanûtu
 1159	Naruqqu
 1160	Pānū
 1161	 · Liginnū lā sanqū (uḫḫurūtu {0}, lā šalmūtu {1})
@@ -271,15 +271,15 @@
 1171	Tasniqtu baṭlat
 1172	 · Tēlītu baṭlat; Tasniqta šūlik
 1173	Tēlītu baṭlat · Tasniqta šūlik
-1174	Kimāti ša ṭuppī nabnīti lā nukkurūti ša BookProof ibnû, ša nabnâti nabâti u bunnannê ina šumi, mugur. Qabûšunu šiknī CSS ša ṣimdatu annītu imaggaru lū ippušū. Rēš zikir kimti ēdiššišu ul imaṣṣi.
+1174	Kimāti ša ṭuppī nabnīti lā nukkurūti ša BookProof ibnû, ša nabnâti nabâti u bunnannê ina šumi, mugur. Qabûšunu šiknī CSS ša ṣimdatu annītu imaggaru līpušū. Rēš zikir kimti ēdiššišu ul imaṣṣi.
 1175	Šūdûtu
 1176	Šūdâtu
 1177	Iškāru arki tasniqti uttakkir; tūrma šūlikši.
 1178	Marušti tasniqti ul ippeti: {0}
-1179	Atītu annītu ša kal iškāri šī, ašra ištēn ina išdi ul išât. Paraṣša u pišerša biri.
+1179	Atītu annītu ša kal iškāri šī, ašra ištēn ina išdi ul īšu. Paraṣša u pišerša biri.
 1180	Marušti tasniqti baṭlat; Tasniqta šūlik u atīta ša inanna ṣabat.
 1181	Išid tasniqti uttakkir; Tasniqta šūlik lāma ana atīti annīti tallaku.
-1182	Ṣalam tasniqti jānu. Maḫra Tasniqta šūlik.
+1182	Ṣalam tasniqti jānu. Ina rēši Tasniqta šūlik.
 1183	 · balu liginnī
 1184	 · tēlītu kunnatu baṭiltu uddât
 1185	Ṭuppi ṭēm tasniqti kīma HTML šūṣu
@@ -293,8 +293,8 @@
 1193	Šūṣê ṭuppi ṭēm tasniqti HTML
 1194	Šūṣê ṭuppi ṭēm tasniqti šiṭri
 1195	Ṣalam tasniqti ṣabta kīma JSON šūṣi; miṣru, pû, ašrū, manzāz baṭāli u liginnū ezbūtu šaṭrū. Annû liginnī ul išakkan u šipra ul inaṣṣar.
-1196	Ṭuppi ṭēmi ul ūṣi: {0} Enūma libbaka tūrma epuš.
+1196	Ṭuppi ṭēmi ul ūṣi: {0} Enūma elīka ṭābu tūrma epuš.
 1197	Šūṣê ṭuppi ṭēm tasniqti JSON
 1198	Ana ṭuppi ṭēm tasniqti ašar šakāni JSON, HTML ū šiṭri usuq.
-1199	Ḫarrān ṭuppi ṭēmi ša labīri, gabarê, PDF u giṭṭi šipri lā mitḫurat.
+1199	Ḫarrān ṭuppi ṭēmi itti ša labīri, gabarê, PDF u giṭṭi šipri lū lā mitḫurat.
 1200	Dunnu|Parṣu|Ašru|Šipirtu|Pišru

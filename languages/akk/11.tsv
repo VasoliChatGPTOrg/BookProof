@@ -1,5 +1,5 @@
 3001	Šipru šum naruqqi eṣpa ukâl: {0}
-3002	Šipru ḫarrān naruqqi lā kīnta ukâl: {0}
+3002	Šipru ḫarrān naruqqi lā kitta ukâl: {0}
 3003	Šipru petû miṣir minīti ittiq.
 3004	Minût šipri eqla eṣpa ukâl: {0}
 3005	Minût šipri ina {0} ul imaḫḫar ū ul šutēšurat. Šipru ul ippeti u ul uttakkir.
@@ -8,16 +8,16 @@
 3008	Ṣimdat tasniqti ša šipri ul šalmat: {0} Šipru ul ippeti u ul uttakkir.
 3009	Pî šipri ḫaliq ū ul šalim. BookProof pî šipri 1 u 2 īde.
 3010	Pî šipri {0} lā edû. BookProof annû pî 1 u 2 īde. Ina pî BookProof ša imaḫḫaru pitišu; giṭṭu u ašar šipri ša inanna ul ittakrū.
-3011	Išdu arki tāmarti ittakir. Tāmarta eššeta piti, arkiš nukkurāti šukun.
+3011	Išdu arki tāmarti ittakir. Tāmarta eššeta piti, arkānu nukkurāti šukun.
 3012	Labīru ana šasêma.
 3013	Minût šipri binīt JSON lū šī.
 3014	Gabarû ina šakān liginnī ittakir; ina iškāri ša inanna tūrma epuš.
 3015	Gabarû EPUB lū šū.
-3016	Mūšabu ina šullum alkakāti ittakir. Šipirka ša inanna kīl.
+3016	Mūšabu ina šullum alkakāti ittakir. Šipirka ša inanna kūl.
 3017	Têrēt dappī lā edâtu; unātu ana kajjāni šalmi šullumā. Tamšīl šutamḫuri uṣur.
 3018	Šikitti ašar šipri naṣirtu lā edītu; ana šikitti šuāti kajjānu šalmu šullum.
 3019	Pî têrēt ašar šipri lā edû; tāmarātu kajjānātu šullumā.
-3020	Têrēt ašar šipri gamriš ul uštallimā. Tamšīl šutamḫuri ina zikir giṭṭi šanîm uṣur; šipru labīru lā uttakkar.
+3020	Têrēt ašar šipri gamriš ul uštallimā. Tamšīl šutamḫuri ina zikir giṭṭi šanî uṣur; šipru labīru lā uttakkar.
 3021	Šūluk tuqqun ramāni ana amāti šaṭrāti
 3022	Maḫar šimāt parāsi šaṭrāti tuqqunūma
 3023	Ina šumi šumi paraṣ ištēn šuṭur: lišānu, amat išdi u pūḫu, ina tab parsū.
@@ -25,7 +25,7 @@
 3025	Ina maḫār amati miḫṣāti rabâti kullu
 3026	Sakikkû OCR ša BookProof
 3027	Nādin paraṣ lišāni ana {0} ul ibašši.
-3028	Milka milka ina ašrišu biri, arkiš zikrī ū amāti lā edûti nukkir.
+3028	Milka milka ina ašrišu biri, arkānu zikrī ū amāti lā edûti nukkir.
 3029	Amātu ša miḫṣātīšina ballā ul innamrā.
 3030	Ina miṣri annî atât OCR ul innamrā.
 3031	Muššurāt piqitti naṣrātu ū ša ūmi annî jānu.
@@ -33,7 +33,7 @@
 3033	Ḫiṭât OCR annâti ša minde ibaššâ ina ašar išdīšina biri.
 3034	Ana tasniqāt OCR nādin OCR ina Nisqī piqitti šūlik.
 3035	Minde ḫīp šumi ša OCR
-3036	Minde miḫiṣtu mašiltu ša lišāni šanîm
+3036	Minde miḫiṣtu mašiltu ša ṭupšarrūti šanīti
 3037	Minde šiṭru ša šinīšu
 3038	Tasniqātu ša piqittu ušallaku
 3039	Miṣir tasniqti kajjānu
@@ -47,12 +47,12 @@
 3047	Miṣir ṣâti
 3048	Amatu
 3049	Naṣār šumi
-3050	Muššurta ṣabat, išidša atû ū usuḫši.
+3050	Muššurta ṣabat, išissa atu ū usuḫši.
 3051	{0} · Šumū šipri: {1} · Šumū ramāni: {2}
 3052	Nībī lišāni ša piqittu ina ramāniša ana šipri annî isanniqu ṣabat.
 3053	Miḫṣātu ṣamdātu
 3054	Nādin OCR
-3055	Šiṭir amāti u paraṣ lišāni ittetiqū, šumma nādinūšunu ul ibaššû.
+3055	Šiṭir amāti u paraṣ lišāni innettiqū, šumma nādinūšunu lā ibaššû.
 3056	Ṣât nādinī ana šasêma.
 3057	Kali
 3058	{0} · {1}\n{2} → {3}
@@ -66,8 +66,8 @@
 3066	Qibâtu ša minde šanâ ({0})
 3067	Nadê atīti
 3068	{0} · Nesûtu rēštītu {1} · Nesûtu šanītu {2}
-3069	Ana ašri rēštî alāku
-3070	Ana qibīti šanīti alāku
+3069	Alāku ana ašri rēštî
+3070	Alāku ana qibīti šanīti
 3071	Atât eṣpūti ul irīḫā
 3072	Nisqū tuqqun ramāni
 3073	Minât pūḫī ša tuqqun ramāni
@@ -83,7 +83,7 @@
 3083	Ṣât ramāni
 3084	Ṣât šipri
 3085	Nisqū piqitti
-3086	Parṣī piqitti
+3086	Parṣū piqitti
 3087	Šiṭru šanû
 3088	Šupêl atâti māḫirāti kalāma
 3089	Šiṭir amāti
@@ -91,7 +91,7 @@
 3091	Pūḫu taklu jānu
 3092	Ana {0} ṣât šiṭir amāti jānu. Giṭṭi .bookproofdict ša lišāni šuāti ina {1} šukun.
 3093	Ṣâtu
-3094	Šikitti miḫṣāti
+3094	Šikin šiṭri
 3095	Napê atâti
 3096	Atâti ša šiṭiršina, šībūssina, giṭṭašina ū milikšina šiṭra annâ ukallu-ma ukallam; maḫrû u arkû minûta napīta ireddû.
 3097	Atītu annītu pūḫa ina ramānišu ul īšu.
@@ -110,7 +110,7 @@
 3110	Milik piqitti ul ṣabit
 3111	Dappi marṣāt piqitti
 3112	Lā parsātu
-3113	Ṣât ramāni ittakrā. Tūrma pitišināti, arkiš nukkurāti uṣur.
+3113	Ṣât ramāni ittakrā. Tūrma pitišināti, arkānu nukkurāti uṣur.
 3114	Marṣātu
 3115	Pūḫū piqitti šaknūtu: {0}.
 3116	Magār milkī manûti kalāma
@@ -131,7 +131,7 @@
 3131	Ašar šakāni ša ina .bookproofdict iqattû usuq.
 3132	Mitgurti bēl epišti u epišti ina “{0}”. Epištu qabītu “{1}”.
 3133	Giṭṭi ṣâti ša BookProof edâ usuq.
-3134	Ana ṣâti ašar šakāni ša ul šipru u ul giṭṭūšu usuq.
+3134	Ana ṣâti ašar šakāni ša lā šipru u lā giṭṭūšu usuq.
 3135	Giṭṭi ṣâti rīq ū miṣir minīti ittiq.
 3136	{0} → {1}
 3137	Amata ištēt ina lišāni ištēnma ṣabat.
@@ -140,7 +140,7 @@
 3140	{0}: “{1}” → “{2}”
 3141	Birītu dannatu maḫar šimat parāsi ḫalqat
 3142	Birītu maḫar šimat parāsi
-3143	Atīt piqitti ana napî annî ul imaḫḫar.
+3143	Atīt piqitti ana nappīti annīti ul imaḫḫar.
 3144	Ašru annû ana mūšabi annî muššur.
 3145	Atâtu māḫirātu ana “{0}” ina {1}, ina libbi {2}, umtaššarā?
 3146	Paraṣ muššuri ina šipri annî naṣir.
@@ -150,8 +150,8 @@
 3150	Mišiḫtu annītu piqitta leqīta tūrma ireddi.
 3151	Šullum piqitti leqīti
 3152	Šūṣê ṣibti ultu piqitti
-3153	Tasniqti ūmi kaliat, aššum liginnu ul šalmu.
-3154	Šiṭir gabarê šalmu ana sanāqi uqqâ.
+3153	Tasniqti ūmi kalât, aššum liginnu lā šalmu.
+3154	Šiṭir gabarê šalmu ana sanāqi uqaʾʾa.
 3155	Atītu annītu magrat ū muššurat.
 3156	Labīru u PDF ana šasêma. Ana tuqquni ū muššuri ana atīti ina gabarê alik.
 3157	Muššur kalāma
@@ -160,7 +160,7 @@
 3160	Tasniqti ūmi
 3161	Maruštu maḫrītu
 3162	Maruštu arkītu
-3163	Tasniqāt šikitti miḫṣāti
+3163	Tasniqāt šikin šiṭri
 3164	Alāku ina marṣāt piqitti
 3165	Minût rēšī
 3166	Naktamu
@@ -212,7 +212,7 @@
 3212	Zikir šimti
 3213	Ezēb mušāli elli
 3214	Unūt šasê
-3215	Ana pān išdi alāku
+3215	Alāku ana pān išdi
 3216	Šinīta kīma #RRGGBB u rupša ultu {0} adi {1} šuṭur.
 3217	Šinītu u rupšu ul innaṣrū.
 3218	Ṣulmu elmēšu
@@ -236,7 +236,7 @@
 3236	Ruddê taḫsisti
 3237	Ṣulmu
 3238	Nīb pāni
-3239	Pān išdi
+3239	Pānū išdi
 3240	Iškāru minût pānī ul īšu; pānū ultu šimāt pānīšu illeqqû.
 3241	Pānū ultu minût pānī ša iškāri illeqqû.
 3242	Šumū minût pānī ša ašra lā ikaššadū: {0}; ul manû.
@@ -251,7 +251,7 @@
 3251	Šiṭir mukallimti “{0}” ina {1} ul ibašši.
 3252	Šimtu ruddât: {0}
 3253	miḫrū mādūtu
-3254	Ašrū mādūtu ina {1} ana “{0}” imaḫḫarū; ašru qerbu ṣabit u šimtu ul ittakrat.
+3254	Ašrū mādūtu ina {1} ana “{0}” imaḫḫarū; ašru qerbu ṣabit u šimtu ul ittakir.
 3255	{0}, ultu {1}
 3256	{0} — {1} · {2}
 3257	{0} — {1}
@@ -266,8 +266,8 @@
 3266	Ruddê šimti
 3267	Mukallimātu
 3268	Nukkur mukallimti
-3269	Ana mukallimti alāku
-3270	Ana šimti alāku
+3269	Alāku ana mukallimti
+3270	Alāku ana šimti
 3271	Nasāḫ mukallimti
 3272	Nasāḫ šimti
 3273	Kullum mukallimāti
@@ -283,7 +283,7 @@
 3283	Šiddū ina ramānišunu
 3284	Šiddū: {0}
 3285	Šiddu ištēn
-3286	Parās šiddī ina pān išdi
+3286	Parās šiddī ina pānī išdi
 3287	Ina rēši šiddī mādūti ū šiddī ina ramānišunu usuq.
 3288	Ana arki ina minût rēšī
 3289	Ana pāni ina minût rēšī

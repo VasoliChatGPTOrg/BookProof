@@ -1,14 +1,14 @@
-2101	Gišḫur XPath “{0}” mīna, šiṭra ū kītta uṣṣi, binâti ul inassaq.
+2101	Gišḫur XPath “{0}” mīna, šiṭra ū kitta inaddin, binâti ul inassaq.
 2102	“{0}” ul gišḫur XPath 1.0 šalmu.
 2103	Gišḫur XPath mala {0} miḫṣātimma ukâl.
 2104	Gišḫur XPath “{0}” “{1}” išassi, šī ul epišti XPath 1.0.
-2105	Gišḫur XPath “{0}” eli {1} binâti ina ṭuppi ištēn ū eli {2} ina iškāri imaḫḫar. Ṣuḫḫiršu, arkiš ana tēlīti liqe.
-2106	Gišḫur XPath “{0}” eli {1} gišḫur miḫṣāti aḫûti isanniq. Ṣuḫḫiršu, arkiš ana tēlīti liqe.
+2105	Gišḫur XPath “{0}” eli {1} binâti ina ṭuppi ištēn ū eli {2} ina iškāri imaḫḫar. Ṣuḫḫiršu, arkānu ana tēlīti liqe.
+2106	Gišḫur XPath “{0}” eli {1} gišḫurrī miḫṣāti aḫûti isanniq. Ṣuḫḫiršu, arkānu ana tēlīti liqe.
 2107	Gišḫur XPath “{0}” “{1}” itti ittāti “{2}” ana re:test inaddin, šū ul gišḫur miḫṣāti itti ittāti g u i.
 2108	Gišḫur XPath “{0}” kali: gišḫur miḫṣāti “{1}” ina šiṭri ištēn eli {2} ms illik.
 2109	Gišḫur XPath “{0}” rēš zikri “{1}” ša lā šaknu izakkar. Rēš zikrī šaknūtu {2} šunu.
-2110	Gišḫur XPath “{0}” šiṭra, simāti ū qaqqarī ša lā binâtu inassaq.
-2111	Gišḫur XPath “{0}” muttakkira “{1}” izakkar; ina uddû pitqi muttakkirū jānu.
+2110	Gišḫur XPath “{0}” šiṭra, simāti ū mimma šanâ ša lā binâtu inassaq.
+2111	Gišḫur XPath “{0}” muttakkira “{1}” izakkar; ina uddê pitqi muttakkirū jānu.
 2112	Giṭṭi .zip ana sakikkê kanīki usuq.
 2113	Giṭṭi .pdf ana kanīki usuq.
 2114	Giṭṭi .bpprint ana ṣimdat kanāki usuq.
@@ -18,19 +18,19 @@
 2118	Ṣalam pūḫi ša naktami “{0}” ul ṣalam PNG, JPEG, GIF ū WebP. Kanīku naktam iškāri ileqqe.
 2119	Ṣalam pūḫi ša naktami “{0}” eli {1} MB rabi. Kanīku naktam iškāri ileqqe.
 2120	Ṣalam pūḫi ša naktami “{0}” ul iššassi. Kanīku naktam iškāri ileqqe.
-2121	Sakikkû kanīki ša BookProof itti šiṭir iškāri.\nŠa giṭṭī annûti iṣṣuru šiṭir iškāri ana šūrubi issuq: atâtu, ṭuppi ṭēmi u kibsū kullūtu ša iškāru iqabbû ukallū. Ašar iškāra ana nadāni magrumma idinšunūti.\n
-2122	Sakikkû kanīki ša BookProof balu šiṭir iškāri.\nGiṭṭū annûtu têrēt kanāki, tasniqāt PDF šaṭri, zīmīšu, itât pānīšu u ṣalmīšu, u šiknī atâti ukallū. Têrētu ša šiṭri, pišrū atâti, ḫarrānāt ṭuppī u šīmū šiṭri u simāti ša kibsī kullūti ezbū ū arākšunu ina qaštāti šaṭir.\n
+2121	Sakikkû kanīki ša BookProof itti šiṭir iškāri.\nŠa giṭṭī annûti iṣṣuru šiṭir iškāri ana šūrubi issuq: atâtu, ṭuppi ṭēmi u kibsū kullūtu ša iškāru iqabbû ukallū. Ašar nadān iškāri magrūma idinšunūti.\n
+2122	Sakikkû kanīki ša BookProof balu šiṭir iškāri.\nGiṭṭū annûtu têrēt kanāki, tasniqāt PDF šaṭri, zīmīšu, itât pānīšu u ṣalmīšu, u šiknī atâti ukallū. Têrētu ša šiṭri, pišrū atâti, ḫarrānāt ṭuppī u šīmū šiṭri u simāti ša kibsī kullūti ezbū ū mūrakšunu ina qaštāti šaṭir.\n
 2123	Qinni zīmi “{0}” ina nēpeši ul šakin u iškāru ul inaddinšu. Kanīku zīm pūḫi ileqqe.
 2124	Zakût zīmi “{0}” uḫḫuza ul inaddin (OS/2 fsType {1}).
 2125	Zakût zīmi “{0}” uḫḫuz zīmi gamrimma inaddin (OS/2 fsType {1}), u PDF zīmī kīma zittima uḫḫaz.
 2126	Zakût zīmi “{0}” uḫḫuz ṣalam tikpīma inaddin (OS/2 fsType {1}), u PDF uṣurāti uḫḫaz.
 2127	Giṭṭu ul ṭuppi naruqqi OPF.
 2128	Giṭṭi OPF ṭēm iškāri ša kanīku ileqqû ul iqabbi.
-2129	CSS ša kanākima, šumu {0}: @import ul epuš, aššum CSS ša kanākima ṭuppi nabnīti šanâ ul ubbal.
+2129	CSS ša kanākima, šumu {0}: @import ul illeqqe, aššum CSS ša kanākima ṭuppi nabnīti šanâ lā ubbalu.
 2130	Ina CSS ša kanākima libittu, šiṭru, taḫsistu ū qaštu ul edlet; mimma ina libbišu ul illeqqe.
-2131	CSS ša kanākima, šumu {0}: “{1}” ul illeqqe, aššum CSS ša kanākima būša ul izakkar.
+2131	CSS ša kanākima, šumu {0}: “{1}” ul illeqqe, aššum CSS ša kanākima būša lā izakkaru.
 2132	CSS ša kanākima, šumu {0}: {1} ul illeqqe. CSS ša kanākima parṣī nabnīti, @media, @supports u @page ileqqe.
-2133	CSS ša kanākima, šumu {0}: “{1}” ul illeqqe, aššum script ušallak ū šīmšu upazzar.
+2133	CSS ša kanākima, šumu {0}: “{1}” ul illeqqe, aššum script ušallaku ū šīmšu upazzaru.
 2134	CSS ša kanākima eli {0} miḫṣāti arik; mimma ina libbišu ul illeqqe.
 2135	Minût pānī, šumu {0}: "{1}" ul šutēšuru; center, outside ū inside šuṭur.
 2136	Minût pānī, šumu {0}: "{1}" ul nīb pāni rēštî: none, mīna adi {2} ū mīna Rūmāja adi {3} šuṭur, arki rēšimma ina ṭēmika; rēšu ša maḫar mīni Rūmāja ina miḫiṣti lišāni lā iqatti.
@@ -44,13 +44,13 @@
 2144	Giṭṭu {0} iqabbi u ittišu ittakir: {1}
 2145	Ṣimdatu {0} iqabbi, u giṭṭu {1} iqabbi.
 2146	Giṭṭu {0} iqabbi. Nēpeš kanāki iqbīšu, annakam ana ḫišiḫāti elâtima saniq; sāniqu aḫû kīma veraPDF giṭṭa annâ ul isniq.
-2147	Ṣalmū balu šiṭir pūḫi ina giṭṭi ša kunukkī: {0}; ṣalmū iškāri šiṭir pūḫi ša ukallamšunūti iḫaššeḫū.
+2147	Ṣalmū balu šiṭir pūḫi ina giṭṭi ša kunukkī: {0}; ṣalmū iškāri šiṭir pūḫi ša ukallamūšunūti iḫaššeḫū.
 2148	Zīmu {0} ina giṭṭi ul uḫḫuz; āmiru ū kāniku ina zīm ramānišu ušpêlšu.
 2149	Zīmū ina giṭṭi: {0}, uḫḫuzūtu {1}, kīma zitti {2}: {3}.
 2150	Rēšū ša simmilta ittiqū ina giṭṭi ša kunukkī: {0}.
 2151	Ṣalmu ina pāni {0} ina {1} ppi ikkannak ({2} × {3} px ina {4} × {5} mm), šapal {6} ppi ša ṣimdatu iqabbû: tikpū ṣalam iškāri īṣū.
-2152	Ṣalmū šaknūtu ina giṭṭi: {0}; ppi šaplû {1} ppi šū; ṣalmū ša eli tikpīšunu ṣeḫrū ana {2} iṣṣaḫḫarū.
-2153	mimma: kīma ina iškāri kullū
+2152	Ṣalmū šaknūtu ina giṭṭi: {0}; ppi šaplû {1} ppi šū; ṣalmū ša eli tikpīšunu ṣeḫrū ana {2} uṣṣaḫḫarū.
+2153	lā mimma: kīma ina iškāri kullū
 2154	āmirī nibīssu ana kullumi ul išâl.
 2155	zīmū kalāma ul uḫḫuzū.
 2156	lišāna ul iqabbi.
@@ -93,7 +93,7 @@
 2193	Giṭṭu ul ṣimdat kanāki ša BookProof.
 2194	Giṭṭi ṣimdat kanāki eli {0} miḫṣāti rabi.
 2195	Ṣimdat kanāki ina giṭṭi ša lā iškāru u lā išdu petû lū naṣrat.
-2196	Ṣimdat kanāki zikra ša mala {0} miḫṣāti taḫaššeḫ.
+2196	Ṣimdat kanāki zikra ša mala {0} miḫṣāti iḫaššeḫ.
 2197	Parṣū šupêli ša ṣimdat kanāki ul šalmū.
 2198	Ṭuppi ṭēm kanīki ina giṭṭi ša lā iškāru u lā išdu petû lū naṣir.
 2199	Eli {0} ṣimdāt kanāki ul innaṣṣarā.
@@ -102,7 +102,7 @@
 2202	Ina nēpeši annî šipir kāniki jānu.
 2203	Kāniku kanīka ul imḫur: {0}
 2204	Ul ippal.
-2205	Ḫāʾiṭ šēti kanīka ul ukallim. Pāna annâ uznāti petâ idin, ū Šūṣê PDF epuš u giṭṭa kunuk.
+2205	Ḫāʾiṭ šēti kanīka ul ukallim. Ana pāni annî petê uznāti idin, ū Šūṣê PDF epuš u giṭṭa kunuk.
 2206	{0} · {1} × {2} px ina {3:0.###} ppi
 2207	{0} · {1:0.###} ppi, mušālu kīnu jānu
 2208	{0} ({1})
@@ -121,9 +121,9 @@
 2221	Erimmū (sidir C, DL)
 2222	Sidir A ša ISO
 2223	Sidir B ša ISO
-2224	Niāri ISO lā naksu (RA, SRA)
+2224	Niār ISO lā naksu (RA, SRA)
 2225	Japan (sidir B ša JIS)
-2226	America elītu
+2226	America ša iltāni
 2227	Ṣalmū ša nūri
 2228	Sweden (SIS)
 2229	{0} · {1} · {2}
@@ -133,7 +133,7 @@
 2233	labīru
 2234	lā naksu
 2235	Minâtu ša ramāni…
-2236	Minât niāri šaniātu…
+2236	Minât niāri šanâtu…
 2237	Leqê minīti
 2238	×
 2239	Mēlû ša ramāni
@@ -145,7 +145,7 @@
 2245	{0}, {1}
 2246	Paraṣ tamkārī, ul kittu: kānikū ana minâti ṣeḫriš aḫâti inakkisūšu.
 2247	Minâtu ša ramānika.
-2248	{0}, kittu nasiḫtu. {1} adīni minīta iqabbi.
+2248	{0}, kittu nasiḫtu. {1} adi inanna minīta iqabbi.
 2249	{0}, kittu ša inanna.
 2250	{0}, kittu nasiḫtu.
 2251	Erimmu, ul pān iškāri.
@@ -155,10 +155,10 @@
 2255	Išdu
 2256	Šutamḫuru ina ašar šipri
 2257	libnātu nukkurātu: {0}
-2258	Ṣabāt nukkurti pānša ukallam. Enter ū lapātu šinīšu išidša ina EPUB ipette.
+2258	Ṣabāt nukkurti pānša ukallam. Enter ū lapātu šinīšu išissa ina EPUB ipette.
 2259	Nukkurtu
 2260	Ina kanīki ezib
-2261	Libitti iškāri ana kanīki ul uttakkir. Šikitti miḫṣāti u têrēt pāni ina pānī uktallamā.
+2261	Libitti iškāri ana kanīki ul uttakkir. Šikin šiṭri u têrēt pāni ina pānī uktallamā.
 2262	Ina kanīkimma; EPUB kīma šaknu izzaz
 2263	pān {0}
 2264	Nukkurātu immannâ ištu kanīku gamru uštatersû.
@@ -170,7 +170,7 @@
 2270	Šiṭru
 2271	Nukkurāt tersīti
 2272	Šina pānū
-2273	Minītu kīntu
+2273	Minītu kittu
 2274	Pānū kalāma
 2275	ASCII (itti ḫulqi)
 2276	Ina išdi
@@ -184,7 +184,7 @@
 2284	Nibīt pirsi
 2285	cicero
 2286	cm
-2287	Lā parsu
+2287	Sadru
 2288	Pānu ša inanna
 2289	Ša ramāni
 2290	Qabû / ina ramānišu
@@ -201,11 +201,11 @@
 2301	in
 2302	ISO-8859-2
 2303	ISO-8859-5
-2304	Šutamḫuṣu
+2304	Ana kilallān
 2305	Rapšu
 2306	Šumēlu
 2307	Itû arku
-2308	Ša qāti
+2308	Ina qāti
 2309	mm
 2310	Bītāt pānī
 2311	Jānu
@@ -220,7 +220,7 @@
 2320	PDF/A-2u
 2321	PDF/UA-1
 2322	Pirsa pirsa ultu rēši
-2323	Šimāt parāsi pašṭātu
+2323	Šimāt parāsi kajjānātu
 2324	Arku
 2325	Kullu
 2326	pt
@@ -246,11 +246,11 @@
 2346	Windows-1250
 2347	Windows-1251
 2348	Windows-1252
-2349	Minītu kīntu
+2349	Minītu kittu
 2350	Ruddê paraṣ šupêli
-2351	Têrēt PDF ruqqātu
+2351	Têrēt PDF atrātu
 2352	Šutēšur kanāki: qablu
-2353	Šutēšur kanāki: šutamḫuṣu
+2353	Šutēšur kanāki: ana kilallān
 2354	Šutēšur kanāki: šumēlu
 2355	Šutēšur kanāki: imittu
 2356	Parṣū šupêli kalāma
@@ -269,8 +269,8 @@
 2369	Šimāt nakāsi
 2370	CSS ša kanāki
 2371	Nasāḫ rikis amati ina qīt šumi
-2372	Uddû pirsī
-2373	Uddû rēšī
+2372	Uddê pirsī
+2373	Uddê rēšī
 2374	Sakikkû tersīti
 2375	Kanāku
 2376	Pānu u arkatu

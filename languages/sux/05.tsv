@@ -16,7 +16,7 @@
 1216	en-nu-uĝ₃ kab₂-du₁₁-ga dili-bi mu-šid-da dalla e₃-ab
 1217	na-de₅ kab₂-du₁₁-ga dili-bi mu-šid-da dalla e₃-ab
 1218	EPUBCheck kiĝ₂ ak-ab
-1219	EPUBCheck šag₄ BookProof-bi-ka nu-ĝal₂. kab₂-du₁₁-ga BookProof EPUBCheck in-nu, niĝ₂-e₃-a-bi u₄-na-me nu-ub-be₂; igi pa e₃-de₃-še₃ EPUBCheck ni₂-ba kiĝ₂ ak-ab.
+1219	EPUBCheck šag₄ BookProof-ba-ka nu-ĝal₂. kab₂-du₁₁-ga BookProof EPUBCheck in-nu, niĝ₂-e₃-a-bi u₄-na-me nu-ub-be₂; igi pa e₃-de₃-še₃ EPUBCheck ni₂-ba kiĝ₂ ak-ab.
 1220	kab₂-du₁₁-ga kiĝ₂-ĝa₂ taka₄-ab
 1221	kab₂-du₁₁-ga na-me kiĝ₂ nu-ub-ak-e.
 1222	nam-ulutim₂ mu-sar-ra gaba-ri ak-a gen₆-na-ab
@@ -25,12 +25,12 @@
 1225	nam-ulutim₂ mu-sar-ra šu-ta zi-ga-ab
 1226	nam-ulutim₂ mu-sar-ra gaba-ri ak-ab
 1227	igi-bi-še₃ nam-ulutim₂ mu-sar-ra gi-dub-ba-ta ḫe₂-a niĝ₂-dab₅-ta ḫe₂-a gaba-ri ak-ab.
-1228	ulutim₂ mu-tuku dim₂-ma-ab
+1228	ulutim₂ mu tuku-a dim₂-ma-ab
 1229	ulutim₂ šu ur₃-ra-ab
 1230	ki-sug₄ nu-ku₅-da ĝar-ra-ab
 1231	dal-tur dul-la ĝar-ra-ab
 1232	gam-ma
-1233	ulutim₂ mu-tuku kur₂-ra-ab
+1233	ulutim₂ mu tuku-a kur₂-ra-ab
 1234	ki-sug₄ nu-ku₅-da im-šu-a ba-ĝar.
 1235	ulutim₂ sa₆-ga-ab
 1236	gal-tur kur₂-ra-ab
@@ -44,7 +44,7 @@
 1244	an-ta-sar
 1245	GU₂-SUM GAL
 1246	igi-bi-še₃ sa-ĝar-ra igi-kar₂-ra šu-tag-ga dab₅-ba-ab.
-1247	igi-bi-še₃ sar-ra ulutim₂ šum₂-mu-dam dab₅-ba-ab.
+1247	igi-bi-še₃ sar-ra ulutim₂ šum₂-mu-de₃ dab₅-ba-ab.
 1248	dal-tur dul-la im-šu-a ba-ĝar.
 1249	ḫur šag₄-ga
 1250	si-sa₂-a nam-gu₂-sum
@@ -56,7 +56,7 @@
 1256	sa-ĝar-ra dab₅-ba-še₃ gen₆-na-ab
 1257	si-sa₂-a en₃-tar-ra gen₆-na-ab
 1258	inim pad₃-da inim eĝer-ra-da ki-sug₄ nu-ku₅-da-ta keše₂-da-ab
-1259	gana₂ sug₄-ga eš₂-gar₃-ta šu ib₂-te-ĝe₂₆. inim mu-sar-ra ĝal₂-la u₃ ĝarza !important ulutim₂ mu-tuku-ta ḫe₂-diri.
+1259	gana₂ sug₄-ga eš₂-gar₃-ta šu ib₂-te-ĝe₂₆. inim mu-sar-ra ĝal₂-la u₃ ĝarza !important ulutim₂ mu tuku-a-ta ḫe₂-diri.
 1260	mu dim₂-ma
 1261	ĝeštin
 1262	a-ge₆ libir
@@ -80,7 +80,7 @@
 1280	ge₆
 1281	za-gin₃ ge₆
 1282	sig₇ ge₆
-1283	su₄ ge₆
+1283	sa₅ ge₆
 1284	ge₆-babbar
 1285	nam-ulutim₂ mu-sar-ra gaba-ri ak-a sar-ra dab₅-ba im-šu-a ba-gen₆.
 1286	ulutim₂ dim₂-ma-ab
@@ -99,7 +99,7 @@
 1299	{0} tur-ra-ab
 1300	{0} šu ur₃-ra-ab
 1301	nam-ulutim₂ šu-ta sa-ĝar-ra dab₅-ba-a ba-gen₆.
-1302	sa-ĝar-ra dab₅-ba: {0}. me ĝiskim-tuku dili-bi ib₂-kur₂-re. me ĝiskim nu-tuku u₃ ulutim₂ mu-tuku sa₁₀-bi nu-ub-kur₂-re. ki al-kiĝ₂-ĝa₂ gid₂-da CSS niĝ₂-gid₂-da-bi-da sar-ra-ab.
+1302	sa-ĝar-ra dab₅-ba: {0}. me ĝiskim tuku-a dili-bi ib₂-kur₂-re. me ĝiskim nu-tuku u₃ ulutim₂ mu tuku-a sa₁₀-bi nu-ub-kur₂-re. ki al-kiĝ₂-ĝa₂ gid₂-da CSS niĝ₂-gid₂-da-bi-da sar-ra-ab.
 1303	u₄ ab-inim-ma ĝal₂ i₃-taka₄-a sa-ĝar-ra dab₅-ba ḫe₂-a ama-sar-bi ḫe₂-a ba-kur₂. niĝ₂-dab₅ u₄-da-še₃ nam-ulutim₂ sa-ĝar-ra min₃-kam ĝal₂ taka₄-ab.
 1304	{0} tab-ba-ab…
 1305	dal gid₂-da (—)
@@ -108,24 +108,24 @@
 1308	ulutim₂ ĝal₂-la zag-šu₄-bi nu-ub-kur₂-re. zag-šu₄ kur₂ suḫ₅-ḫe-de₃ ulutim₂ gibil dim₂-ma-ab.
 1309	im-ri-a šu-gu₂-sum
 1310	gal-bi (em, pt, px, %)
-1311	igi du₈-de₃ ugu-ba gub-ba · gen₆-ne₂-de₃ tag-ga-ab
+1311	igi du₈-de₃ ugu-ba gub-ba-ab · gen₆-ne₂-de₃ tag-ga-ab
 1312	ĝiskim « »
 1313	saĝ-sar
 1314	dadag-ga
 1315	za-gin₃
 1316	sig₇
 1317	dadag-ga nu-ĝal₂
-1318	su₄ babbar
-1319	ku₃-sig₁₇
+1318	sa₅-babbar
+1319	sig₁₇
 1320	{0}\n\nID: {1}\nim-ri-a: {2}
 1321	{0} gu-ul-la-ab
 1322	nam-ulutim₂ mu-sar-ra šu-ta im-šu kiĝ₂-ĝa₂-ta ba-zi.
-1323	gaba-ri nam-ulutim₂ mu-sar-ra ba-ak. sar-ra ki-tum₃-ma dab₅-ba-ab, “nam-ulutim₂ mu-sar-ra gaba-ri ak-a gen₆-na-ab” suḫ₅-ḫa-ab.
+1323	gaba-ri nam-ulutim₂ mu-sar-ra ba-ak. sar-ra ki-du dab₅-ba-ab, “nam-ulutim₂ mu-sar-ra gaba-ri ak-a gen₆-na-ab” suḫ₅-ḫa-ab.
 1324	nam-ulutim₂ mu-sar-ra im-šu teš₂-ba-ka ba-gibil. “gi₄-ab” i₃-ĝal₂; til-bi-še₃ “gen₆-na-ab”.
 1325	 · me-dim₂ {0}
 1326	gu₂-sum Unicode XHTML-e ib₂-da-uru₃-e-a sar-ra-ab.
-1327	[nu-dalla]
-1328	mu-sar OCR-e in-dar-ra ḫi-ḫi-ab
+1327	[dalla nu-e₃-a]
+1328	mu-sar OCR-e ib₂-dar-ra ḫi-ḫi-ab
 1329	zag-šu₄ ĝal₂-la taka₄-ab
 1330	zag-su₃ a₂-gub₃-bu
 1331	dal-ba-na mu-sar sa-ĝar-ra dab₅-ba-ka ba-kur₂ · “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄
@@ -137,9 +137,9 @@
 1337	{0} — ḫi-ḫi-a: {1}
 1338	{0} kur₂-ra-ab…
 1339	ulutim₂ kur₂-ra-ab
-1340	ulutim₂ mu-tuku kiĝ₂ nu-tuku šu ba-ur₃. “gi₄-ab” i₃-ĝal₂.
+1340	ulutim₂ mu tuku-a kiĝ₂ nu-tuku šu ba-ur₃. “gi₄-ab” i₃-ĝal₂.
 1341	{0} niĝ₂-dab₅-ta ba-gibil. nam-ulutim₂ ki-ba ni₂-ba ĝal₂-la ba-uru₃. “gi₄-ab” i₃-ĝal₂.
-1342	 · im-ri-a mu-tuku nu-ĝal₂
+1342	 · im-ri-a mu tuku-a nu-ĝal₂
 1343	sa-ĝar-ra nu-dab₅-ba.
 1344	eš₂-gar₃-e ulutim₂ lu₂ kiĝ₂ nu-tuku nu-tuku.
 1345	inim keše₂-de₃-dam, “,” dal-ba-na-ba
@@ -156,7 +156,7 @@
 1356	sikil ni₂-tuku
 1357	nam-ulutim₂ dim₂-ma teš₂-a se₃-ga-ab
 1358	EPUB til-la
-1359	sikil ulutim₂ dim₂-ma daĝal suḫ₅-ḫa-ka igi bar-ra-ab. ulutim₂ dub-sar-ra, inim-šag₄-bi u₃ sar-ra ib₂-uru₃-e. niĝ₂ inim min₃-a ib₂-dib-be₂. a-ra₂ dim₂-ma gibil-e ulutim₂ mu-tuku igi-še₃ ib₂-ĝa₂-ĝa₂, u₄-šu₂-uš šu ba-ab ib₂-kiĝ₂-kiĝ₂.
+1359	sikil ulutim₂ dim₂-ma daĝal suḫ₅-ḫa-ka igi bar-ra-ab. ulutim₂ dub-sar-ra, inim-šag₄-bi u₃ sar-ra ib₂-uru₃-e. niĝ₂ šag₄ min₃-a ib₂-dib-be₂. a-ra₂ dim₂-ma gibil-e ulutim₂ mu tuku-a igi-še₃ ib₂-ĝa₂-ĝa₂, u₄-šu₂-uš šu ba-a ib₂-kiĝ₂-kiĝ₂.
 1360	a-ra₂ nam-sa₆-ga
 1361	igi-bar-ra nam-sa₆-ga ulutim₂-ma ib₂-dim₂-me…
 1362	niĝ₂-kur₂ ama-sar-ra igi-še₃ ĝar-ra zid-de₃-eš₂ en₃ tar-ra-ab. “taka₄-ab”-e igi-kar₂-ra nu-ub-kur₂-re. “gen₆-na-ab”-e teš₂-bi-še₃ ib₂-sar-re; “gi₄-ab”-e igi-kar₂-ra igi-du ki-bi-še₃ ib₂-gi₄-gi₄.
@@ -176,7 +176,7 @@
 1376	si-sa₂-a igi bar-ra-ab
 1377	{0}-ta šu-ti-a: {1}
 1378	me-dim₂-bi-a ni₂-ba ĝar-ra-am₃ (me-te “style”): {0}. ulutim₂ me-dim₂-ma-ta ib₂-diri.
-1379	{0}-e in-ĝar, {1}-a, mu-sar {2}: {3}
+1379	{0}-e ib₂-ĝar, {1}-a, mu-sar {2}: {3}
 1380	{0} … {1}   {2}
 1381	ĝiskim du₁₁-ga ba-ĝar.
 1382	ĝarza ĝiskim du₁₁-ga
@@ -209,7 +209,7 @@
 1409	ulutim₂ sa₂-a ḫi-ḫi-ab
 1410	ulutim₂ diri
 1411	dim₂-ma eš₂-gar₃-ra diri
-1412	su₄
+1412	sa₅
 1413	ulutim₂ kiĝ₂ nu-tuku zi-ga-ab
 1414	ulutim₂ ki-bi ĝar-ra-ab
 1415	zag-su₃ a₂-zid-da
@@ -225,14 +225,14 @@
 1425	ki-sug₄ eĝer-bi-ta
 1426	ki-sug₄ igi-bi-ta
 1427	ulutim₂ {0} suḫ₅-suḫ₅ {1}-da ba-dim₂; mu-šid ulutim₂-ta gen₆-na-ab.
-1428	me ulutim₂-bi-e in-pad₃-da: {0}. eš₂-gar₃-ta šu-ti-a: {1}.
+1428	me ulutim₂-bi-e ib₂-pad₃-da: {0}. eš₂-gar₃-ta šu-ti-a: {1}.
 1429	ulutim₂ gibil {0} {1}-ta saĝ ib₂-du₃-e. me ki-ba ulutim₂-e ib₂-pad₃-de₃-a ĝiskim ĝar-ra-ab; sa-ĝar-ra dab₅-ba u₃ ulutim₂ kur₂ nu-ub-kur₂-re.
 1430	{0}, numun kur₂
 1431	ku₄-ra-ab
 1432	daḫ-ḫa-ab
 1433	{0} — {1}-da gaba ib₂-ri
 1434	gaba-ri-gin₇ daḫ-ḫa-ab
-1435	igi niĝ₂-na-me kur₂-re-še₃ inim-pad₃-da dili-dili kab₂ ib₂-du₁₁. inim-pad₃-da gaba ib₂-ri-a gaba-ri im-ri-a gibil-da-gin₇ saĝ ib₂-du₃-e; ur₅-še₃ ulutim₂ ĝal₂-la nu-ub-kur₂-re. “ki-bi ĝar-ra-ab”-e im-ri-a ĝal₂-la u₃ mu-pad₃-da-bi ib₂-uru₃-e. ku₄-ra kiĝ₂ “gi₄-ab” dili-am₃.
+1435	igi niĝ₂-na-me kur₂-re-še₃ inim-pad₃-da dili-dili kab₂ ib₂-be₂. inim-pad₃-da gaba ib₂-ri-a gaba-ri im-ri-a gibil-da-gin₇ saĝ ib₂-du₃-e; ur₅-še₃ ulutim₂ ĝal₂-la nu-ub-kur₂-re. “ki-bi ĝar-ra-ab”-e im-ri-a ĝal₂-la u₃ mu-pad₃-da-bi ib₂-uru₃-e. ku₄-ra kiĝ₂ “gi₄-ab” dili-am₃.
 1436	inim-pad₃-da ĝal₂-la ki-bi ĝar-ra-ab
 1437	dib-ba-ab
 1438	ki kiĝ₂ {0}
@@ -256,10 +256,10 @@
 1456	{0} · {1}:{2} · šag₄ {3}-ka
 1457	ĝarza mu im-ri-a ib₂-pad₃-de₃-a
 1458	e₃-ab
-1459	inim-pad₃-da ĝiskim-tuku suḫ₅-suḫ₅-bi, niĝ₂-gid₂-da-bi u₃ sa₁₀ CSS-bi-da ĝa₂-dub-ba a-ra₂ tuku-a ib₂-sar-re, eš₂-gar₃ kur₂-e ib₂-da-ku₄-ku₄. eš₂-gar₃ nu-ub-kur₂-re.
+1459	inim-pad₃-da ĝiskim tuku-a suḫ₅-suḫ₅-bi, niĝ₂-gid₂-da-bi u₃ sa₁₀ CSS-bi-da ĝa₂-dub-ba a-ra₂ tuku-a ib₂-sar-re, eš₂-gar₃ kur₂-e ib₂-da-ku₄-ku₄. eš₂-gar₃ nu-ub-kur₂-re.
 1460	inim-pad₃-da ulutim₂-ma ba-e₃: {0}, {1}-še₃.
 1461	ḫi-ḫi-ab
-1462	ulutim₂ zag-šu₄ dili-am₃ me dili-am₃-da ib₂-pad₃-de₃-a ĝiskim-da saĝ ib₂-du₃-e. saĝ-sar, inim-du₁₁-ga u₃ kiĝ₂ kur₂ ni₂-ba ib₂-taka₄-taka₄, en-na ĝiskim bi₂-ĝar-ra-še₃.
+1462	ulutim₂ zag-šu₄ dili-a me dili-a-da ib₂-pad₃-de₃-a ĝiskim-da saĝ ib₂-du₃-e. saĝ-sar, inim-du₁₁-ga u₃ kiĝ₂ kur₂ ni₂-ba ib₂-taka₄-taka₄, en-na ĝiskim ba-ĝar-ra-še₃.
 1463	ulutim₂ šag₄-ba ḫi-ḫi-dam
 1464	mu-pad₃-da ulutim₂ taka₄-a-še₃ ib₂-du-a: {0}; inim-pad₃-da mu-šid-ta ib₂-e₃-a: {1}.
 1465	ulutim₂ taka₄-a
@@ -268,7 +268,7 @@
 1468	CSS eš₂-gar₃-ra
 1469	ulutim₂ BookProof
 1470	nam-ulutim₂ šu-ta
-1471	ulutim₂ mu-tuku
+1471	ulutim₂ mu tuku-a
 1472	nu-pad₃-da
 1473	{0} ¶
 1474	igi-bar-ra ulutim₂
@@ -283,7 +283,7 @@
 1483	mu-pad₃-da ki-bi ĝa₂-ĝa₂-dam: {0}; taka₄-a: {1}.
 1484	ulutim₂ gibil-bi
 1485	{0} (ulutim₂ u₄-da-ke₄ {1} ib₂-tuku)
-1486	ulutim₂ teš₂-ba {0} ({1}) sa-ĝar-ra dab₅-ba {2}-ta šu gibil-ab. šag₄ eš₂-gar₃-ra-ka me-dim₂ {3} ib₂-tuku. me ki-ba ĝiskim-tuku dili-bi ib₂-ku₄-ku₄; gana₂ ḫi-ḫi-a sa₁₀ sar-ra ib₂-kiĝ₂-kiĝ₂. kur₂-ra ki-ba ni₂-ba ĝal₂-la ib₂-taka₄-taka₄. “taka₄-ab”-e eš₂-gar₃ nu-ub-kur₂-re.
+1486	ulutim₂ teš₂-ba {0} ({1}) sa-ĝar-ra dab₅-ba {2}-ta šu gibil-ab. šag₄ eš₂-gar₃-ra-ka me-dim₂ {3} ib₂-tuku. me ki-ba ĝiskim tuku-a dili-bi ib₂-ku₄-ku₄; gana₂ ḫi-ḫi-a sa₁₀ sar-ra ib₂-kiĝ₂-kiĝ₂. kur₂-ra ki-ba ni₂-ba ĝal₂-la ib₂-taka₄-taka₄. “taka₄-ab”-e eš₂-gar₃ nu-ub-kur₂-re.
 1487	u₄ kiĝ₂ ulutim₂-ma ĝal₂ i₃-taka₄-a eš₂-gar₃ ba-kur₂; “kiĝ₂ ulutim₂-ma” min₃-kam ĝal₂ taka₄-ab.
 1488	{0}: sa-ĝar-ra ib₂-tuku-a {1}
 1489	me-dim₂ eš₂-gar₃ gen₆-na-ka im-ri-a ulutim₂ dili-dili ib₂-tuku-a du₃-a-bi ib₂-šid-e, kiĝ₂ šag₄ mu-sar-ra u₃ me-dim₂ im-ri-a šar₂-ra-bi-da. sa-ĝar-ra im-ri-a ulutim₂ nu-tuku-e ulutim₂ saĝ-ĝar-ra zag-šu₄-ba ib₂-tuku.
@@ -294,7 +294,7 @@
 1494	eš₂-gar₃-bi-a me-dim₂ {0}-e ib₂-tuku; “uru₃-ab”-e du₃-a-bi ib₂-kur₂-re.
 1495	inim-pad₃-da ulutim₂-ma ba-ku₄: {0}, {1}-ta; “gi₄-ab”-e ib₂-zi-zi.
 1496	ulutim₂ {0} {1}-a ba-ḫi; mu-pad₃-da ba-de₆: {2}, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄.
-1497	di-ku₅ niĝ₂-sa₆-ga\nulutim₂ mu-tuku-e eš₂-gar₃-zu dili-am₃ ib₂-uru₃-e.
+1497	di-ku₅ niĝ₂-sa₆-ga\nulutim₂ mu tuku-a-e eš₂-gar₃-zu dili-am₃ ib₂-uru₃-e.
 1498	{0} → {1} · {2}
 1499	eĝer “igi bar-ra-ab” u₃ “gen₆-na-ab”-ka dili-bi niĝ₂-na-me ib₂-kur₂-re. ĝiskim du₁₁-ga, keše₂-da inim-ma u₃ ĝarza OCR-še₃ eme suḫ₅-ḫa-ab; sar-ra eme kur₂-ra nu-ub-kur₂-re. sar-ra eme nu-tuku eme suḫ₅-ḫa ib₂-us₂-e. eme Englandᵏⁱ, eme Serbiaᵏⁱ, eme Germaniaᵏⁱ u₃ eme Franciaᵏⁱ ĝarza ĝiskim du₁₁-ga saĝ-ĝar-ra ib₂-tuku. šag₄-dub, mu-pad₃-da u₃ zag-šu₄ ib₂-uru₃-e.
 1500	zag-šu₄ eme

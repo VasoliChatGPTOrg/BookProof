@@ -1,7 +1,7 @@
 1	HTML
 2	+ {0}  {1}
 3	− {0}  {1}
-4	Šumū nukkurūtu ša ul ukallamū: {0}.
+4	Šumū nukkurūtu ša lā kullumū: {0}.
 5	Ina kibsi šūluku
 6	Magrat · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 7	Sakpat · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -12,8 +12,8 @@
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	Nāsiqu
 14	Nukkurātu qabâtu: {0}. Binâtu nasqātu: {1}. Ṭuppū nukkurūtu: {2}. Nukkurātu ša ṭuppi nabnīti elīšina dannu: {3}.
-15	Parṣū kīma sidrīšunu illakū. Kullu parṣi simat style ša binâti ša nāsiqšu inassaqu ina ṭuppī qerbi ša gabarê unakkar; ṭuppi nabnīti ul uttakkar, mimma ul ibbabbal u ul uššallak. Šūluk tāmarti mimma ul unakkar; Šakānu nukkurāti magrāti ina ištēt epišti išaṭṭar, Turru utâršināti. Labīru matīma ul uttakkar.
-16	Ṣimdat tasniqti ša illaku nabnâti ina šumi ul imaggar, Šakānu issakkip; maḫra ina ṣimdat tasniqti mugur.
+15	Parṣū kīma sidrīšunu illakū. Kal parṣī simat style ša binâti ša nāsiqšunu inassaqu ina ṭuppī qerbi ša gabarê unakkarū; ṭuppi nabnīti ul uttakkar, mimma ul ibbabbal u ul illak. Šūluk tāmarti mimma ul unakkar; Šakānu nukkurāti magrāti ina ištēt epišti išaṭṭar, Turru utâršināti. Labīru matīma ul uttakkar.
+16	Ṣimdat tasniqti ša illaku nabnâti ina šumi ul imaggar, Šakānu issakkip; ina rēši ina ṣimdat tasniqti muguršināti.
 17	simat style
 18	lā qabû
 19	Magrat · {0}. {1} · {2} · {3}: {4} → {5}
@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Nāsiqu ū XPath
 25	Nukkurātu qabâtu: {0}. Binâtu nasqātu: {1}. Ṭuppū nukkurūtu: {2}. Nukkurātu ša riksa iḫeppâ: {3}.
-26	Parṣū kīma sidrīšunu illakū. Kullu parṣi ina qereb ṭuppī qerbi ša gabarê binâti inassaq, ina nāsiq CSS ū ina qībi XPath ša ina / ušarrû (zikrū binâti rēš zikri h: ileqqû); zikiršina unakkar, ulabbaššināti, ipaṭṭaršināti, inassaḫšināti ū ištēt simta unakkar. Nāsiqū ṭuppī kīma lāma kal parṣī išassû. Script, epšētu ša ramānišina illakā, qerbu šūrubu u ḫissātu rūqātu issakkipū; nukkurtu ša riksa iḫeppû ul immaggar. Šūluk tāmarti mimma ul unakkar; Šakānu nukkurāti magrāti ina ištēt epišti išaṭṭar, Turru utâršināti. Labīru matīma ul uttakkar.
+26	Parṣū kīma sidrīšunu illakū. Parṣu ištēn ištēn ina qereb ṭuppī qerbi ša gabarê binâti inassaq, ina nāsiq CSS ū ina qībi XPath ša ina / ušarrû (zikrū binâti rēš zikri h: ileqqû); zikiršina unakkar, ulabbaššināti, ipaṭṭaršināti, inassaḫšināti ū ištēt simta unakkar. Nāsiqū ṭuppī kīma ša lāma alāk parṣī ibaššû išassû. Script, epšētu ša ina ramānišina illakā, qerbu šūrubu u ḫissātu rūqātu issakkipū; nukkurtu ša riksa iḫeppû ul immaggar. Šūluk tāmarti mimma ul unakkar; Šakānu nukkurāti magrāti ina ištēt epišti išaṭṭar, Turru utâršināti. Labīru matīma ul uttakkar.
 27	(nasiḫ)
 28	Ašar šakāni
 29	Binâti ša nāsiq išdi inassaqu pān, arki ū ana qereb binīti ištēt ša nāsiq ašar šakāni inassaqu ina ṭuppi šuāti šūtiq. Nāsiq CSS ū qību XPath ša ina / ū ( ušarrû immaḫḫar. Šūluk tāmarti mimma ul unakkar; ID itti binâtīšunu ettiqū, riksū ikaššadū.
@@ -58,8 +58,8 @@
 58	Išdu itti nukkurāti magrāti
 59	Išdu maḫrû
 60	Nukkurtu {0} ša parṣi “{1}” ina {2}: {3}.
-61	Nukkurtu {0} ša parṣi “{1}” ina {2}: {3}. Šiṭra ša nukkurātu {4} išaṭṭarā išassi; ittišināma immaggar, u ašar šiṭiršina labīru ibaššû ukallam.
-62	Nukkurta ṣabat, išidša maḫrâ u arkâ tušamḫar.
+61	Nukkurtu {0} ša parṣi “{1}” ina {2}: {3}. Šiṭra ša nukkurātu {4} išaṭṭarā išassi; ittišināma immaggar, u ašar šiṭiršina labīru ibaššû kullumat.
+62	Nukkurta ṣabat, išissa maḫrâ u arkâ tuštamaḫḫar.
 63	Išdu kīma šaṭru
 64	Šūluk tāmarti
 65	{0} {1}
@@ -69,7 +69,7 @@
 69	“{0}” ēdiššišu illik; Šakānu nukkurātīšu magrātima išaṭṭar.
 70	Šūluk tāmarti ša parṣi ṣabti
 71	Parṣū arki šūluk tāmarti uttakkirū. Tūrma šūlikšu, nukkurāt parṣī annûti tammar.
-72	Nukkurātu qabâtu: {0}. Miḫrū: {1}. Ṭuppū nukkurūtu: {2}. Miḫrū rīqūtu ša ētequ: {3}.
+72	Nukkurātu qabâtu: {0}. Miḫrū: {1}. Ṭuppū nukkurūtu: {2}. Miḫrū rīqūtu ša etqū: {3}.
 73	↵
 74	Sakāpu
 75	Sakāp kalāma
@@ -115,21 +115,21 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Ina kal ṭuppī qerbi ša gabarê tuqqun šiṭir OCR iqabbi. Kullu parṣi kali adi tušallakušu; ašar šībūtu ibaššûma nukkurta iqabbi. Taḫsisātu, riksū u šimātu rīqātu ša ṭēma išû ukallū. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi. Kulla nukkurti qabīti itti šībūtīša biri, arka magrāti ina ištēt epišti šukun; Turru utâršināti. Labīru matīma ul uttakkar.
+118	Ina kal ṭuppī qerbi ša gabarê tuqqun šiṭir OCR iqabbi. Parṣu ištēn ištēn kali adi tušallakušu; ašar šībūtu ibaššûma nukkurta iqabbi. Taḫsisātu, riksū u šimātu rīqātu ša ṭēma īšû kullū. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi. Kal nukkurāti qabâti itti šībūtīšina biri, arkānu magrāti ina ištēt epišti šukun; Turru utâršināti. Labīru matīma ul uttakkar.
 119	Šiṭir ASCII (ina ḫulqi)
-120	Miḫṣāti ša šimāti našâ ina ASCII išaṭṭar, kīma đ ana dj u ß ana ss. Kullu nukkurti ṭēma uḫallaq u šūdûta ukâl; amatu ša ina ASCII ul iššaṭṭaru, kīma amat Kirillīti, kīma šaṭrat ikkallu.
+120	Miḫṣāti ša šimāti našâ ina ASCII išaṭṭar, kīma đ ana dj u ß ana ss. Nukkurtu ištēt ištēt ṭēma uḫallaq u šūdûta ukâl; amatu ša ina ASCII lā iššaṭṭaru, kīma amat Kirillīti, kīma šaṭrat innezzib.
 121	{0} ⚠
 122	Serbītu: Kirillītu ana Latinīti
-123	Šiṭir ummâni ina kal ṭuppī qerbi ša gabarê ana mitḫurti utâr; kunukkī, simāti, mukallimāti, santakka u ašrāti matīma ul ulappat. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi; kulla nukkurti biri, magrāti ina ištēt epišti šukun; Turru utâršināti. Labīru matīma ul uttakkar.
+123	Šiṭir ummâni ina kal ṭuppī qerbi ša gabarê ana mitḫurti utâr; kunukkī, simāti, mukallimāti, santakka u ašrāti matīma ul ulappat. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi; kal nukkurāti biri, magrāti ina ištēt epišti šukun; Turru utâršināti. Labīru matīma ul uttakkar.
 124	Mitḫurtu
 125	Serbītu: Latinītu ana Kirillīti
 126	Kīma parṣī šaṭrūti illak, tukultašu kīnat.
-127	Kal šimāt qabê, ellipsis u pirkī ina ASCII išaṭṭar, ana nēpešī ša mimma šaniam ul imaḫḫarū.
-128	Šimātu ASCII
-129	Amāti šalmāti ša šiṭri ša lišānšu Serbītu unakkar. Šiṭru ina lišāni šanīti, amātu aḫâtu, mīnū Rūmāʾītu, santakku u ašrātu kīma šaṭrū ikkallū; lj, nj ū dž ša lā kīnū ū mīnu ša mīn Rūmāʾīti imaššalu itti šūdûti uttakkar.
-130	Šimāt qabê, apostroph, pirkī u ellipsis kīma lišān kullu šiṭri išaṭṭaru išaṭṭar: „…“ ina Serbīti, “…” ina Anglīti. Šiṭru balu lišāni arki lišān iškāri illak; šimtu balu tappê kīma šaṭrat ikkallu.
-131	Šimātu kīma lišāni
-132	Šiṭra ša lišānšu lā qabât kīma nukkuru
+127	Kal šimāt qabê, šalāšat tikpī u pirkī ina ASCII išaṭṭar, ana nēpešī ša mimma šanâ lā imaḫḫarū.
+128	Šimāt parāsi kajjānātu
+129	Amāti šalmāti ša šiṭri ša lišānšu Serbītu unakkar. Šiṭru ina lišāni šanīti, amātu aḫâtu, mīnū Rūmāʾīti, santakku u ašrātu kīma šaṭrū innezzibū; lj, nj ū dž ša lā kīnū ū mīnu ša mīn Rūmāʾīti imaššalu itti šūdûti uttakkar.
+130	Šimāt qabê, šimāt elēni, pirkī u šalāšat tikpī kīma lišān šiṭri išaṭṭaru išaṭṭar: „…“ ina Serbīti, “…” ina Anglīti. Šiṭru balu lišāni arki lišān iškāri illak; šimtu balu tappê kīma šaṭrat innezzib.
+131	Šimāt parāsi damqātu
+132	Nukkur šiṭri ša lišānšu lā qabâtma
 133	Nukkurtu {0} ({1}) ina {2}: {3}. {4}
 134	{0} · {1}
 135	{0}: “{1}” · {2}
@@ -149,8 +149,8 @@
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Têrēti amur, miḫrīšina tammar. Amāru mimma ul unakkar.
 151	Têrētu arki amāri uttakkirā. Tūrma amur, miḫrī têrēti annâti tammar.
-152	Ukallam ašar kanāku ina kal ṭuppī sidir šasê ša gabarê rēš pirsī, ḫīp pānī, šurrû šasê, ṣalma rēštâ u šumī minût rēšī uttû. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi, kulla miḫri itti ṭuppīšu, šumīšu, šiddīšu u binītīšu ukallam. Ina iškāri mimma ul uttakkar: Naṣār têrēti têrēti annâti ina ṣimdat kanāki ina ištēt epišti inaṣṣar, Turru ša ḫāʾiṭi utâršināti. Labīru matīma ul uttakkar.
-153	Atê pitqi
+152	Ukallam ašar kanāku ina kal ṭuppī sidir šasê ša gabarê rēš pirsī, ḫīp pānī, šurrû šasê, ṣalma rēštâ u šumī minût rēšī uttû. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi, kal miḫrī itti ṭuppīšunu, šumīšunu, šiddīšunu u binītīšunu ukallam. Ina iškāri mimma ul uttakkar: Naṣār têrēti têrēti annâti ina ṣimdat kanāki ina ištēt epišti inaṣṣar, Turru ša ḫāʾiṭi utâršināti. Labīru matīma ul uttakkar.
+153	Uddê pitqi
 154	Rēš pirsi ({0})
 155	Minût rēšī, simmiltu {0}
 156	Paraṣ ḫīpi ({0})
@@ -172,7 +172,7 @@
 172	Ṭuppū ša gišḫurru unakkaru
 173	Nukkurātu qabâtu
 174	Arki sakāpi maḫrî ul iqqabbâ: {0}
-175	Gišḫurru tūrma illik: nukkurātu šaṭrātu {0}, sakpātu {1}, ša ul iqqabbâ {2}.
+175	Gišḫurru tūrma illik: nukkurātu šaṭrātu {0}, sakpātu {1}, ša lā iqqabbâ {2}.
 176	Šumū nukkurūtu ša ṭuppi nasqi
 177	Šūluk tāmarti ša gišḫurri
 178	Šūluk tāmarti ezib; mimma ul uttakkir.
@@ -196,7 +196,7 @@
 196	Kibsu {0} kali.
 197	Kibsu {0} tūrma illak.
 198	Kibsu {0} ištu gišḫurri nasiḫ.
-199	Epšēt kullu kibsi; kibsū nasqūtu iššakkanū
+199	Epšēt kal kibsī; kibsū nasqūtu iššakkanū
 200	{0}. {1} · {2} · parṣū: {3}
 201	{0}. {1} · {2} · parṣū: {3} · kali
 202	Ṭuppū ša kibsu nasqu ina libbīšunu illaku (balu nisqi: kal ṭuppī qerbi)
@@ -211,7 +211,7 @@
 211	Nukkurāt mitḫurti magrātu ({0}) ina ṭuppī gabarê ({1}) ina ištēt epišti šaknā; Turru utâršināti.
 212	Šipru uttakkir adi barê pitqi petû; têrētūšu ul innaṣrā.
 213	Têrēt pitqi ina ṣimdat kanāki naṣrā; Turru ša ḫāʾiṭi utâršināti. Iškāru ul uttakkir.
-214	Ṣimdat kanāki têrēt pitqi annâti ištu ulla ukâl; mimma ul innaṣir.
+214	Ṣimdat kanāki têrēt pitqi annâti ina maḫri ukâl; mimma ul innaṣir.
 215	Nukkurāt šiṭri magrātu ({0}) ina ṭuppī gabarê ({1}) ina ištēt epišti šaknā; Turru utâršināti.
 216	Gišḫur alāk ramāni
 217	Kibsū ({0}) ana {1} šūṣû.
@@ -222,14 +222,14 @@
 222	Šūluku
 223	Ina gišḫur alāk ramāni kibsū adīni jānu.
 224	Šūluk tāmarti ša gišḫurri illak.
-225	Maḫra šūluk tāmarti ša gišḫurri epuš.
+225	Ina rēši šūluk tāmarti ša gišḫurri epuš.
 226	Ina kibsī ša illikū ištēn usuq.
-227	ID {0} ina ṭuppi annî ištu ulla ibašši.
+227	ID {0} ina ṭuppi annî ina maḫri ibašši.
 228	Zikir tarkulli ID XML šalmu lū šū: miḫiṣtu ū pirku šaplû, arkīšu miḫṣātu, mīnū, pirkū, tikpū ū pirkū šaplûtu.
 229	Ana paṭāri binīta edīta ina šumi ša lā rīqat usuq.
 230	Binīta mulabbišta edīta ina šumi usuq.
 231	Usuq: šiṭru ēdu, bunnannû edûtu ū nabnīt kišitti.
-232	Šiṭir lēʾi miḫṣāti ukâl ša ina XHTML ul innaṣṣarā.
+232	Šiṭir lēʾi miḫṣāti ukâl ša ina XHTML lā innaṣṣarā.
 233	Qereb lēʾi eli miṣri ṭepê rabi. Ṣibta ṣeḫerta ṭepi.
 234	Lēʾu šiṭra edâ ana ṭepê ul ukâl.
 235	Kunukkū lēʾi magal šaplū. Šiṭra ēda ṭepi.
@@ -237,15 +237,15 @@
 237	Ṣibtu annītu ina Uṣurti ul izzâz u ḫīp šumi ul imaḫḫar.
 238	Libnātu annâtu ul ipaḫḫurā balu ḫulluq pitqīšina ū simātīšina.
 239	Šumu rēštû šuma maḫrâ iḫaššeḫ lāma nērebšu irabbû.
-240	Kišitti # ID ša ibaššû ina būši XML lū ukallim.
-241	Riksū ana būšī iškāri ū ana URL http, https, mailto u tel šaṭrūti illakū. URL ša illakū ina ramānišunu u ša ḫarrānī šanâti kalû.
-242	Ḫissat riksi šuṭur, balu miḫṣāt ṣīti u birīti ina rēšīša u qītīša.
+240	Kišitti # ID ša ibaššû ina būši XML likallim.
+241	Riksū ana būšī iškāri ū ana URL http, https, mailto u tel šaṭrūti illakū. URL ša ina ramānišunu illakū u ša ḫarrānī šanâti kalû.
+242	Ḫissat riksi šuṭur, balu miḫṣāt nēpeši u birīti ina rēšīša u qītīša.
 243	Minûtu annītu binâti ša lā šumū ukâl. Pitiqša ina Santakki biri.
 244	Ana ṣuḫḫur nērebi minûtu qerbītu qīt šumīša lū šī. Qerba arkâ ina Santakki biri.
 245	Ana šūrub tarkulli qan ṭuppi ina šiṭir sadīri ū rēši šukun.
 246	Qan ṭuppi ina qereb binīt XHTML šukun ū qerebša ṣabat.
 247	Qan ṭuppi ina qereb binīt XML ū kunukki šukun.
-248	Qan ṭuppi ašar ḫīp ṭēmi iššakkanu šukun, balu ṣibti.
+248	Qan ṭuppi ašar ḫīp alakti iššakkanu šukun, balu ṣibti.
 249	Ṣimdat tasniqti ša illaku pitqa ša ṭepê ul imaggar.
 250	Nukkur kunukki ša edēli
 251	Nukkur kunukki ša petê
@@ -253,19 +253,19 @@
 253	Qan ṭuppi ina binīti ša qereb ṭuppi šukun, simātīša tunakkar.
 254	Sadīrī ša itti aḫāmiš izzazzū ū šumī ša ištēt minût XHTML ṣabat.
 255	Šumī minûti ṣabat, nērebšunu turabba ū tuṣaḫḫar.
-256	Maḫra qereb išdi ša iltabbašu ṣabat.
+256	Ina rēši qereb išdi ša ultabbašu ṣabat.
 257	{0} šinīšu šaṭir.
 258	{0} ul zikir simti ū šīmu šalmu.
 259	Binītu uttakkir lāma simātūša iššaknā. Simāti tūrma piti.
-260	ID {0} ina ṭuppi annî ištu ulla ibašši.
+260	ID {0} ina ṭuppi annî ina maḫri ibašši.
 261	{0} ul ID šalmu; ID zikir XML ša lā birītu u lā “:”.
 262	Riksū ū ḫissāt ID ({1}) ana {0} adīni illakū; nukkiršunūti ū zikir ID nukkir.
-263	Ḫīp ṭēmi ina šiṭir sadīri ū birīt libnāti ša zumri ū kiṣri iššakkan, ul ina qereb rēšī, minâti, arê ū bunnannê šumi.
+263	Ḫīp alakti ina šiṭir sadīri ū birīt libnāti ša zumri ū kiṣri iššakkan, ul ina qereb rēšī, minâti, arê ū bunnannê šumi.
 264	Binītu annītu libitta ū qerba lā edâ ukâl; zikirša ina išdi nukkir.
 265	Qerba edâ ša šumima ina abi ša imaḫḫarušu puṭur.
-266	Paṭāru simāti kīma ID, lišāni, kimāti ū ḫissāti inassaḫ. Maḫra ina išdi nukkiršināti.
+266	Paṭāru simāti kīma ID, lišāni, kimāti ū ḫissāti inassaḫ. Ina rēši ina išdi nukkiršināti.
 267	Qerba šalma ša šumima ina qereb zumur XHTML lubbiš; libnātu ū binâtu lā edâtu ina išdima uttakkarā.
-268	Ṭuppi qerbi EPUB šurša html ina ašar zikrī XHTML lū išu.
+268	Ṭuppi qerbi EPUB šurša html ina ašar zikrī XHTML lū īšu.
 269	Kunukki XML ul gamir.
 270	Šidda ina qereb šumi ṣabti ša išdi usuq.
 271	Šuma ina qereb išdi ša inanna usuq.
@@ -282,18 +282,18 @@
 282	Ḫarrān naruqqi EPUB ḫalqat.
 283	Išid EPUB šurša html ina ašar zikrī XHTML iḫaššeḫ.
 284	Šūṣê EPUB gabarâ EPUB iḫaššeḫ.
-285	Šūṣû tamšīla barâ aḫê lū ibni. Ḫarrāna ša ištu labīri, gabarê, PDF u giṭṭi šipri šanât usuq.
+285	Šūṣû tamšīla barâ aḫâ libni. Ḫarrāna ša ištu labīri, gabarê, PDF u giṭṭi šipri šanât usuq.
 286	Giṭṭu eli miṣri 512 MiB rabi.
 287	Ḫarrān EPUB gamirtu lā šalmat.
 288	Paraṣ CSS lā šalim.
 289	Šumu {0}, šiddu {1}: {2}
 290	{0}: {1}
 291	Ṭuppu ḫalqu ina sidir šasê: {0}
-292	Ṭuppū qerbi HTML/XHTMLma uttakkarū.
+292	Ṭuppū qerbi HTML/XHTML ēdiššišunu uttakkarū.
 293	Ḫissātu ana būšī ša iškāri petîma annakam ippettâ.
 294	Kišitti ḫissati ul būšu ina iškāri petî: {0}
 295	Būšu annû ina minût giṭṭī ša gabarê EPUB ul iššaṭṭar.
-296	Qereb būši maḫra lū šakin.
+296	Qereb būši ina rēši lū šakin.
 297	Ina minût giṭṭī šumū ša būši annî ul mitḫārū. Lāma nukkurīšu ina Santakki šutēšeršunūti.
 298	Būšu ul ibašši: {0}
 299	Ḫarrān būši ištu iškāri uṣṣi.

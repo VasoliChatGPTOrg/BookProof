@@ -26,6 +26,7 @@ Literary Sumerian of the Old Babylonian schools in transliteration. No native sp
 - Inanimate nouns have no plural. `dub` is document and documents, `niĝ₂-kur₂` change and changes.
 - **Number:** the noun stands before the number: `dub {0}`, `niĝ₂-kur₂: {0}`. An ordinal takes `-kam`: `ĝiri₃-gub {0}-kam`.
 - Adjectives and participles follow the noun: `dub gibil`, `im-šu nu-zid`, `me-dim₂ dab₅-ba`.
+- Genitive before another case: `-a-ke₄` (ergative), `-a-ka` (locative); `-bi` with the genitive is `-ba`: `šag₄ im-sar-ba-ka` inside this file. A participle that is itself the noun has no `-ke₄`: `mu-pad₃-da-e`, `igi-kar₂-ra-e`.
 - Possessive: `-bi` its, `-zu` your. The reader is addressed as "you, singular" (`-zu`), rarely needed.
 - Places: `šag₄ X-a-ka` inside, `bar X-a-ka` outside, `ugu X-a-ka` over, `igi X-a-še₃` before, `eĝer X-a-ka` after, `da X-a-ka` beside, `dal-ba-na` between, `an-ta` above, `ki-ta` below, `a₂-gub₃-bu` left, `a₂-zid-da` right, `murub₄` middle.
 
@@ -41,20 +42,20 @@ Literary Sumerian of the Old Babylonian schools in transliteration. No native sp
 | It does not do it | `nu-ub-` + marû base | `nu-ub-kur₂-re` stays unchanged |
 | It cannot be done | `nu-ub-da-` + marû base | `nu-ub-da-šid-e` cannot be read |
 | It must be done | marû base + `-dam` | `suḫ₅-ḫe-dam`, `ĝa₂-ĝa₂-dam` |
-| It may, let it | `ḫe₂-` + base | `ḫe₂-ĝal₂` |
+| It may, let it | `ḫe₂-` + base, never `ḫe₂-en-` | `ḫe₂-ĝal₂`, `ḫe₂-tuku` |
 | Do not | `na-ab-` + marû base | `na-ab-kur₂-re` |
 | In order to | marû base + `-de₃` | `sar-re-de₃`, `ĝal₂ taka₄-taka₄-de₃` |
 | In progress (…) | marû base + `-dam` with `…` | `ib₂-šid-e…` |
-| Is, is not | `-am₃`; `nu-…-am₃` | `nam-tag-am₃` |
+| Is, is not | `-am₃`; `in-nu` after a noun, `nu-…-am₃` after a participle | `nam-tag-am₃`, `alan in-nu`, `nu-uru₃-a-am₃` |
 | There is, there is not | `i₃-ĝal₂`, `nu-ĝal₂` | `dub nu-ĝal₂` |
 | Has, has not | `ib₂-tuku`, `nu-tuku` | `mu nu-tuku` |
 | Needs | `ib₂-kiĝ₂-kiĝ₂` | `mu ib₂-kiĝ₂-kiĝ₂` |
 
-Marû bases: ĝar → ĝa₂-ĝa₂, gi₄ → gi₄-gi₄, ku₄ → ku₄-ku₄, taka₄ → taka₄-taka₄, zi → zi-zi, sar → sar-re, kur₂ → kur₂-re, šid → šid-e, dab₅ → dab₅-be₂, e₃ → e₃-de₃, de₆ → tum₃, pad₃ → pad₃-de₃, gen₆ → gen₆-ne₂, dim₂ → dim₂-me, uru₃ → uru₃-e, suḫ₅ → suḫ₅-ḫe, daḫ → daḫ-ḫe, sa₂ → sa₂-e, ti → te-ĝe₂₆, ak → ak-e, dar → dar-re, ḫi → ḫi-ḫi, bala → bala-e, ur₃ → ur₃-re, tag → tag-ge, du₁₁ → be₂, ĝen → du.
+Marû bases: ĝar → ĝa₂-ĝa₂, gi₄ → gi₄-gi₄, ku₄ → ku₄-ku₄, taka₄ → taka₄-taka₄, zi → zi-zi, sar → sar-re, kur₂ → kur₂-re, šid → šid-e, dab₅ → dab₅-be₂, e₃ → e₃-de₃, de₆ → tum₃, pad₃ → pad₃-de₃, gen₆ → gen₆-ne₂, dim₂ → dim₂-me, uru₃ → uru₃-e, suḫ₅ → suḫ₅-ḫe, daḫ → daḫ-ḫe, sa₂ → sa₂-e, ti → te-ĝe₂₆, ak → ak-e, dar → dar-re, ḫi → ḫi-ḫi, bala → bala-e, ur₃ → ur₃-re, tag → tag-ge, du₁₁ → be₂, ĝen → du (in order to go: `du-de₃`), kud → kud-re₆ (imperative `ku₅-ra₂-ab`), bad → bad-re₆ (imperative `bad-ra₂-ab`), til → til-le, šu₂ → šu₂-e, du₃ → du₃-e. In a clause about something finished, and for a lasting state, the ḫamṭu base stays: `BookProof-e ib₂-dim₂-ma`, `ib₂-gub`.
 
 ## Clauses
 
-- If: `tukum-bi …`. When: `u₄ …-a`. After, first: prospective `u₃-ba-` + base (`dub ĝal₂ u₃-ba-taka₄`), or `igi-bi-še₃` beforehand. Until: `en-na …-a-še₃`. Because: `mu …-a-še₃`.
+- If: `tukum-bi …`. When: `u₄ …-a`. After, first: prospective `u₃-ba-` + base (`dub ĝal₂ u₃-ba-taka₄`), or `igi-bi-še₃` beforehand. Before doing something: `igi` + marû base + `-še₃` (`igi sar-re-še₃ …-ab`), never the prospective, which means *after*. Until: `en-na …-a-še₃`. Because: `mu …-a-še₃`.
 - And: `u₃`. Or: `ḫe₂-a` after each member (`dub ḫe₂-a alan ḫe₂-a`), in short captions a comma or a stroke.
 - Only: `dili-bi`. All, every: `du₃-a-bi`. Any, none: `na-me` with a negated verb (`niĝ₂-na-me la-ba-kur₂` nothing changed). Never: `u₄-na-me nu-`. Again: `min₃-kam`. Other, different: `kur₂`. More than one: `1-ta diri`. At least one: `1 ḫe₂-a diri ḫe₂-a`. Exceeds: `zag-bi ib₂-diri`.
 - "Undo reverses it": `“gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄`. "The Original is never changed": `libir-ra u₄-na-me nu-ub-kur₂-re`. "Could not be …, failed": `si la-ba-sa₂`.
@@ -243,7 +244,7 @@ EPUB, HTML, CSS, OCR, PDF, ID and names stay as they are and take endings with a
 | kud dal-ba-na | scene break | cut between |
 | gu₂-sum keše₂-da | ligature | tied signs |
 | ĝiskim inim-ma | punctuation | signs of the word |
-| dim₂-ma sar-ra | typography | shaping of the writing |
+| dim₂-ma sar-ra | text shaping | shaping of the writing |
 | si-sa₂ ni₂-ba | autocorrect | straightening by itself |
 | gu₂ šub, niĝ₂-gu₂-šub | to ignore, ignored finding | to neglect |
 | lu₂-šum₂-ma | provider | one who gives |
@@ -254,3 +255,19 @@ EPUB, HTML, CSS, OCR, PDF, ID and names stay as they are and take endings with a
 | gi-na | canonical | firm, standard |
 | umuš-ta | inferred | from reasoning |
 | im-la₂ | volume of a cited work | bound clay |
+| niĝ₂-gid₂-da | unit of measure | thing of length |
+| dub-u₄-da | log | tablet of the day |
+| lu₂-ak, inim-ak | subject, verb of a sentence | one who does, word of doing; doubtful |
+| sa₅-babbar | pink | red and white; doubtful |
+| inim niĝ₂-e₃-a | output intent (PDF) | word about the output; doubtful |
+| saĝ du₃ | to begin | to set up the head; doubtful |
+| sig₁₇, sig₇, za-gin₃ | yellow, green, blue | colour words; the borders between them are doubtful |
+| gal-bi, daĝal-bi | size, scope | its bigness, its width; set before the genitive against the classical order; doubtful |
+| apostrophe, script, event | the same | left as foreign words |
+| niĝ₂-zu-zu | demo | thing that makes known; doubtful, near niĝ₂-zu metadata |
+| i₃-gin₇ | smooth (scrolling) | like oil; doubtful |
+| sar-ra su | body text | writing of the body; doubtful |
+| ki-du | target, destination | place where it goes; doubtful |
+| ib₂-du | goes (of a program part) | the regular prefix of this text; the classical form of an intransitive verb would be `i₃-du`; doubtful |
+| gi-diš-ninda | ruler | read `ninda`, not `nindan`, with the older reading of the sign; doubtful |
+| ku₅-ra₂-ab | cut! | imperative of kud; the spelling is doubtful |

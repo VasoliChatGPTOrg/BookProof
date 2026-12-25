@@ -10,7 +10,7 @@
 3310	Alāku
 3311	Šasû
 3312	Barû
-3313	Pān išdi
+3313	Pānū išdi
 3314	Šimāt šiṭri
 3315	Pirku šaplû
 3316	Kibir taḫsisāti qatnu
@@ -27,19 +27,19 @@
 3327	Iškāru annû minût pānī u šimāt pānī ul īšu.
 3328	Pānū ša nībšunu {1}: {0}
 3329	Pān išdi {0} · {1} ina {2}
-3330	Pān išdi ittakrū; pāna tūrma usuq.
+3330	Pānū išdi ittakrū; pāna tūrma usuq.
 3331	Minût išdī
 3332	Rēšu
-3333	Šaṭārī nasḫūti u ša ina ṭēmi šūrubū, ina {0} šaṭrūti, ina qan ṭuppi ina {1} ina ištēt epišti ša Turru utâršu ušerreb.
+3333	Šaṭārī zakrūti u ša ina ṭēmi šūrubū, ina {0} šaṭrūti, ina qan ṭuppi ina {1} ina ištēt epišti ša Turru utâršu ušerreb.
 3334	Šumū: {0} · nisḫū raksūtu: {1}
-3335	Nisḫū raksūtu ezbūtu: {0}, aššum šiṭiršunu ina sidir šasê ša iškāri ul ibašši.
+3335	Nisḫū raksūtu ezbūtu: {0}, aššum šiṭiršunu ina sidir šasê ša iškāri lā ibaššû.
 3336	Šumū
 3337	… u šumū šanûtu: {0}.
 3338	Šūrub minût išdī
 3339	Minût išdī ina liginni šūrubat, šumū: {0}.
 3340	Ṭuppu ū qan ṭuppi ina petê apti minût išdī ittakir, mimma ul šūrub.
-3341	Šaṭārī nasḫūti u ša ina ṭēmi šūrubū, ina {0} šaṭrūti, arki libitti aḫrīti ša {1} ina ištēt epišti ša Turru utâršu ušerreb.
-3342	Šaṭārī nasḫūti u ša ina ṭēmi šūrubū, ina {0} šaṭrūti, ina ṭuppi ešši arki {1} ina ištēt epišti ša Turru utâršu ušerreb.
+3341	Šaṭārī zakrūti u ša ina ṭēmi šūrubū, ina {0} šaṭrūti, arki libitti aḫrīti ša {1} ina ištēt epišti ša Turru utâršu ušerreb.
+3342	Šaṭārī zakrūti u ša ina ṭēmi šūrubū, ina {0} šaṭrūti, ina ṭuppi ešši arki {1} ina ištēt epišti ša Turru utâršu ušerreb.
 3343	Minût išdī ina {1} šūrubat, šumū: {0}.
 3344	Simmilat rēši
 3345	Rēšu {0}
@@ -59,7 +59,7 @@
 3359	Leqê têrēti
 3360	Têrēt minût išdī ina šipri naṣrā. Iškāru ul uttakkar adi Šūrub minût išdī ū Šanîš barû ileqqûšināti.
 3361	Buʾʾû parṣī nisḫi
-3362	Parṣī nisḫi
+3362	Parṣū nisḫi
 3363	Parṣu ana buʾʾî ul imaḫḫar.
 3364	Abāl giṭṭi CSL…
 3365	Giṭṭi parṣi ul illeqqe: {0}
@@ -70,9 +70,9 @@
 3370	Anglītu (United States)
 3371	Serbītu (Latinītu)
 3372	Serbītu (Kirillītu)
-3373	{0} · {1} · uddušu {2}
+3373	{0} · {1} · udduš {2}
 3374	Paraṣ BookProof
-3375	Ultu giṭṭi nēpeši annî šūrub u ina šipri kīl
+3375	Ultu giṭṭi nēpeši annî šūrub u ina šipri kūl
 3376	ummânu u ūmu
 3377	ummânu
 3378	ina mīni
@@ -103,14 +103,14 @@
 3403	Maḫru: {0}
 3404	Arku: {0}
 3405	(jānu)
-3406	Kīma šaṭru kīl
+3406	Kīma šaṭru kūl
 3407	Nisḫū bašmūtu kalāma u minût išdī šanîš ibbarrû.
 3408	Šiṭru raksu ina {0}#{1} “{2}” izzaz; parṣu “{3}” išaṭṭar.
 3409	Nisḫu bašmu ina {0}#{1} ana “{2}” nukkur u izzaz; parṣu “{3}” išaṭṭar.
 3410	Nisḫu bašmu ina {0}#{1} ina libbi šiṭir nisḫi raksi šakin u “{2}” izzaz; parṣu “{3}” išaṭṭar.
 3411	Parṣu ana {0}#{1} šiṭra ul išaṭṭar, kīma šaṭru izzaz.
 3412	Minût išdī bašimtu ina {0}#{1} eli šumīša bašmūti qerba šanâ ukâl u kīma šaṭrat izzaz.
-3413	Minût išdī bašimtu ina {0}#{1} ina rēši ša šiṭri kajjāni ul ušarra, rēšša “{2}” kīma šaṭru izzaz, ul “{3}” naṣru.
+3413	Minût išdī bašimtu ina {0}#{1} ina rēši ša šiṭri ēdi ul ušarra, rēšša “{2}” kīma šaṭru izzaz, ul “{3}” naṣru.
 3414	Taḫsisti šapli ša nisḫi bašmi ina {0}#{1} eli nisḫi “{2}” ukâl u kīma šaṭrat izzaz; parṣu “{3}” ina šiṭri išaṭṭar.
 3415	Šakān barê šanî
 3416	Nisḫū u šumū minût išdī ša šanîš barû: {0}; ṭuppū: {1}.
@@ -148,7 +148,7 @@
 3448	Riksū ana šaṭārī girginakkimma innassaḫū. Šiṭir nisḫi, minût išdī, taḫsisātu, ID u šaṭārū kīma šaknū izzazzū.
 3449	Riksū nisḫi ša innassaḫū: {0}.
 3450	Riksū nisḫi nasḫūtu: {0}; šiṭru ul ittakir.
-3451	Šaṭārū nasḫūtu, ina sidri
+3451	Šaṭārū zakrūtu, ina sidri
 3452	Šiṭir maḫri
 3453	Šiṭir arki
 3454	Puzzur ummâni
@@ -157,7 +157,7 @@
 3457	Nasāḫu
 3458	Ruddû
 3459	Ina ṣibti nisḫu raksu ištēn jānu. Ṣabassu, ū ina Rakās bašî šiṭra rukus.
-3460	“{0}” uddušu, šaṭārī ({1}) inassaḫ; šiṭru ul ittakir.
+3460	“{0}” udduš, šaṭārī ({1}) izakkar; šiṭru ul ittakir.
 3461	Ina qan ṭuppi ina {0}. Nisḫu ina lišān šiṭrišu “{1}” iššaṭṭar.
 3462	Šiṭru ṣabtu: “{0}”
 3463	Šiṭru ṣabtu
@@ -168,35 +168,35 @@
 3468	Qan ṭuppi, liginnu ū girginakku ina epēš nisḫi ittakir. Mimma ul šūrub; tūrma ruddi.
 3469	Ṣibtu, liginnu ū girginakku ittakir. Ana rakāsi nisḫa tūrma ṣabat.
 3470	Nisḫu “{0}” ina {1} šūrub.
-3471	Šaṭārū ša girginak šipri annî. Mimma ultu girginak šēti ul iššassi. Lapātu šinīšu ana ašri ša šaṭāra inassaḫu illak.
-3472	Šaṭārū: {0} · nasḫū: {1} · lā nasḫū: {2} · nisḫū: {3} · ašrū lā amrūtu: {4}
+3471	Šaṭārū ša girginak šipri annî. Mimma ultu girginak šēti ul iššassi. Lapātu šinīšu ana ašri ša šaṭāra izakkaru illak.
+3472	Šaṭārū: {0} · zakrū: {1} · lā zakrū: {2} · nisḫū: {3} · ašrū lā amrūtu: {4}
 3473	Išdū
-3474	Ašrū ša išda inassaḫū
+3474	Ašrū ša išda izakkarū
 3475	{0}. {1} — “{2}”
 3476	{0} · {1} {2}
 3477	{0} — “{1}” — {2}
 3478	šiṭir nisḫi ina iškāri ul ibašši
 3479	šiṭir nisḫi ultu šiṭri mitḫāri ša itêšu ul ipparras
 3480	šiṭir nisḫi nukkur
-3481	Ana nisḫi alāku
+3481	Alāku ana nisḫi
 3482	Nisḫu ina {0} peti.
 3483	Nisḫu ina šiṭri ša inanna ul innamir. Išda u nukkurāti uḫḫurāti siniq.
-3484	Išdu annû ina gabarê ul nasiḫ.
+3484	Išdu annû ina gabarê ul zakir.
 3485	Buʾʾû išdī
 3486	Ultu {0}, girginakku {1}
 3487	Nisḫū: {0}
-3488	Ul nasiḫ
+3488	Ul zakir
 3489	Išdū šipri iššassû…
 3490	Išdu ana buʾʾî ul imaḫḫar.
-3491	Nasāḫ nisḫi ultu išdi annî…
+3491	Ruddê nisḫi ša išdi annî…
 3492	Nukkur nisḫi…
 3493	Riksa ša birīt nisḫi u išdīšu inassaḫ. Šiṭir iškāri kīma šaknu izzaz.
 3494	Minût išdī
 3495	Minût išdī bašimtu ina {0} ibašši.
 3496	Iškāru minût išdī bašimta ul īšu.
-3497	Ana minût išdī alāku
+3497	Alāku ana minût išdī
 3498	Minût išdī ina {0} petât.
-3499	Šimāt ḫissati ultu siḫip šiṭri ša ṣalam pāni liqe, ištēt ištēt itti ṣalam pāniša šutamḫir, arkiš bīrši ū tuqqinši. Nībū amrūtu u ḫassūtu lā burrū adi tubarrûšunūti; ṣalam pāni iššassīma.
+3499	Šimāt ḫissati ultu siḫip šiṭri ša ṣalam pāni liqe, ištēt ištēt itti ṣalam pāniša šutamḫir, arkānu bīrši ū tuqqinši. Nībū amrūtu u ḫassūtu lā burrū adi tubarrušunūti; ṣalam pāni iššassīma.
 3500	Sidir ḫissāti
 3501	Ina rēši ana ṣalam pāni sidra šukun: zikra u rēša ša maḫar mīnīšu kanku (A, B), ū balu rēši ana mīn pānī kankūti ša mūṣê.
 3502	Zikir sidri
@@ -219,7 +219,7 @@
 3519	kanku {0}
 3520	pānu kanku ul šasi
 3521	ṣalam pāni jānu
-3522	ultu ṣalam pāni šanîm
+3522	ultu ṣalam pāni šanî
 3523	kīma “{0}” šasi
 3524	kīma {0} šasīma
 3525	nību šanû
@@ -236,7 +236,7 @@
 3536	“{0}” ul nīb sidri annî.
 3537	{0} ina pān PDF {1} kullum.
 3538	Iškāru, ṣalam pāni ū sidrū ḫissāti ittakrū; mimma ul kullum.
-3539	Ḫissata kīnta kīma A51, B75, 514a ū A51–53 ina sidrī ḫissāti ša šipri annî atu. Ašrū nisḫi ultu šiṭrimma illeqqû: alāk šiṭri, zīmū, rubbû, tāmarti šasê u ṣimdat kanāki ul unakkarūšunūti; ul šimāt pān išdi ša iškāri u ul mīn pānī kanīki šunu. Qabâ ṣabta itti ašar nisḫišu muššil, ū tamšīl EPUB ša ḫissāt sidri ištēn ukallamu šūṣi.
+3539	Ḫissata kitta kīma A51, B75, 514a ū A51–53 ina sidrī ḫissāti ša šipri annî atu. Ašrū nisḫi ultu šiṭrimma illeqqû: alāk šiṭri, zīmū, rubbû, tāmarti šasê u ṣimdat kanāki ul unakkarūšunūti; ul šimāt pān išdi ša iškāri u ul mīn pānī kanīki šunu. Qabâ ṣabta itti ašar nisḫišu muššil, ū tamšīl EPUB ša ḫissāt sidri ištēn ukallamu šūṣi.
 3540	Sidru
 3541	Sidrū kalāma
 3542	Ašar nisḫi
@@ -246,9 +246,9 @@
 3546	Qabû
 3547	Muššul qabê
 3548	Ḫissāti ina qan ṭuppi ina nēbeḫ manzāzi kullumu
-3549	Nisqu ana nēbeḫ manzāzi ul kīl: šipru annû têrēt tāmarti ḫissāti ša pî BookProof ešši ukâl.
+3549	Nisqu ana nēbeḫ manzāzi ul kūl: šipru annû têrēt tāmarti ḫissāti ša pî BookProof ešši ukâl.
 3550	Nībī ḫissāti itê šiṭri ina Santakki u Uṣurti kullumu
-3551	Nisqu ana kullum nībī itê šiṭri ul kīl: šipru annû têrēt tāmarti ḫissāti ša pî BookProof ešši ukâl.
+3551	Nisqu ana kullum nībī itê šiṭri ul kūl: šipru annû têrēt tāmarti ḫissāti ša pî BookProof ešši ukâl.
 3552	Sidra kīma minût pānī ša EPUB šaṭāruma (manê pānī ša mūṣê išdi ištēnma)
 3553	Šūṣê EPUB itti ḫissāti…
 3554	Sidir ḫissāti nasqu “{0}” kīma nībi ū mišiḫti ul išassi.
@@ -262,9 +262,9 @@
 3562	Ašar išdi ṣibta ul ukâl.
 3563	Ina rēši ina Ašrāt išdi sidir ḫissāti šukun.
 3564	Iškāru ū sidrū ḫissātišu ina petê ašrī nisḫi ittakrū. Tūrma pitišunūti.
-3565	{0} ina {1} uktallam.
+3565	{0} ina {1} kullum.
 3566	“{0}” ({1})
-3567	Maḫar petê ašrī nisḫi šiṭra ina gabarê ṣabat, itti ašar nisḫišu ana muššuli.
+3567	Maḫar petê ašrī nisḫi šiṭra ina gabarê ṣabat, itti ašar nisḫišu ana nisḫi.
 3568	{0} ina sidrišu šanû ū lā kīnu; maḫar nisḫi siniqšu.
 3569	Ašar išdi ša {0} ṣibta ul ukâl.
 3570	Ina sidrī nasqūti ašar išdi ša ṣibta ukallu jānu, ašar nisḫi ana muššuli ul ibašši.
@@ -275,7 +275,7 @@
 3575	Iškāru minût pānī ū šimāt pānī īšūma, šina kullā; ḫissātu šimātu ana šasêma.
 3576	{0} ana šipir ummâni kīn, ul ana manê pānī ša mūṣê ištēn, minût pānī ul šaṭrat.
 3577	Iškāru ṭuppi alakti ul īšu, minût pānī ul šaṭrat.
-3578	Ḫissata kīnta kīma 1094a1 ū A19 ina gabarê, labīri u ṣalam pāni šutamḫir. Nībū mitḫārūtu ša sidri ištēn išariš imaḫḫarū; sidru šanû ina miḫrī ša tubirrušunūtima ikkaššad, matīma ul ina šiṭri mašli. Miḫrū ḫalqūtu, šanûtu, lā kīnūtu, ša ištēn ana mādūti u nakrūtu immannû, ul uštaḫḫasū. Kullum miḫri dappa ša išdišuma ušettaq.
+3578	Ḫissata kitta kīma 1094a1 ū A19 ina gabarê, labīri u ṣalam pāni šutamḫir. Nībū mitḫārūtu ša sidri ištēn išariš imaḫḫarū; sidru šanû ina miḫrī ša tubirrušunūtima ikkaššad, matīma ul ina šiṭri mašli. Miḫrū ḫalqūtu, šanûtu, lā kīnūtu, ša ištēn ana mādūti u nakrūtu immannû, ul uḫtassasū. Kullum miḫri dappa ša išdišuma ušettaq.
 3579	Išdū ana šutamḫuri
 3580	Ṣalam pāni
 3581	Šutamḫuru

@@ -47,7 +47,7 @@
 3347	ki gi-dub-ba-ka
 3348	til-la eš₂-gar₃-ra-ka
 3349	dub ni₂-ba-a
-3350	niĝ₂-ĝar-ra-bi kiĝ₂-ĝeš-ḫur-da ib₂-uru₃-e. niĝ₂-kur₂ mu-šid ama-inim-ma dim₂-ma-še₃ gen₆-ne₂-de₃ u₃ mu-pad₃-da-bi kiĝ₂ dili-še₃ gibil-la-de₃ “mu-pad₃-da gibil-la-ab” tag-ga-ab.
+3350	niĝ₂-ĝar-ra-bi kiĝ₂-ĝeš-ḫur-da ib₂-uru₃-e. niĝ₂-kur₂ mu-šid ama-inim-ma dim₂-ma-še₃ gen₆-ne₂-de₃ u₃ mu-pad₃-da-bi kiĝ₂ dili-še₃ gibil-e-de₃ “mu-pad₃-da gibil-la-ab” tag-ga-ab.
 3351	inim-sar-bi mu-pad₃-da nu-tuku daḫ-ḫa-ab
 3352	igi-bi-še₃ mu-pad₃-da keše₂-da-ab, “niĝ₂-ĝar-ra mu-šid ama-inim-ma”-a inim-sar dab₅-ba-ab ḫe₂-a.
 3353	gi-dub-ba ki-ru-gu₂ us₂-šid-da eš₂-gar₃-ra-ka ĝar-ra-ab, “niĝ₂-ĝar-ra mu-šid ama-inim-ma”-a ki kur₂ suḫ₅-ḫa-ab ḫe₂-a.
@@ -120,7 +120,7 @@
 3420	ĝa₂-dub-ba kiĝ₂-ĝeš-ḫur-ra
 3421	ki-du suḫ₅-ḫa-ab
 3422	ki-du ku₄-ra
-3423	inim-sar: {0} · ku₄-ku₄-dam: {1} · min₃-kam: {2} · du₁₄: {3} · nu-zid: {4}. inim-sar gibil dili-bi ib₂-ku₄-ku₄.
+3423	inim-sar: {0} · ku₄-ku₄-dam: {1} · min₃-tab-ba: {2} · du₁₄: {3} · nu-zid: {4}. inim-sar gibil dili-bi ib₂-ku₄-ku₄.
 3424	inim-sar ama-inim-ma ba-ku₄: {0}.
 3425	u₄ ku₄-ra ĝal₂ taka₄-a-a ĝa₂-dub-ba ki-bi-a ba-kur₂. inim-sar u₄-da igi du₈-de₃ min₃-kam ku₄-ra-ab.
 3426	ĝa₂-dub-ba ama-inim-ma ki-bi-a šid-e-da si la-ba-sa₂.
@@ -190,7 +190,7 @@
 3490	ama-inim kiĝ₂-kiĝ₂-da sa₂-a nu-ĝal₂.
 3491	ama-inim-bi mu pad₃-da-ab…
 3492	mu-pad₃-da šu tag-ga-ab…
-3493	dur dal-ba-na mu-pad₃-da u₃ ama-inim-bi-ka ib₂-zi-zi. sar-ra eš₂-gar₃-ra nu-ub-kur₂-re.
+3493	dur dal-ba-na mu-pad₃-da u₃ ama-inim-ba-ka ib₂-zi-zi. sar-ra eš₂-gar₃-ra nu-ub-kur₂-re.
 3494	mu-šid ama-inim-ma
 3495	mu-šid ama-inim-ma dim₂-ma {0}-a i₃-ĝal₂.
 3496	eš₂-gar₃-e mu-šid ama-inim-ma dim₂-ma nu-tuku.
@@ -222,7 +222,7 @@
 3522	alan-dub kur₂-ra-ta
 3523	“{0}”-gin₇ šid-da
 3524	{0}-gin₇ šid-da-am₃
-3525	mu-ĝar-ra min₃-kam
+3525	mu-ĝar-ra min₃-tab-ba
 3526	{0}: “{1}”
 3527	sar-ra-a nu-ĝar-ra
 3528	ki-bi sar-ra-a ba-zaḫ₂
@@ -233,10 +233,10 @@
 3533	{0} si ba-sa₂, zid-bi ba-pad₃.
 3534	{0} im-gid₂-da PDF {1}-a ba-daḫ.
 3535	ĝeš-ḫur {0} ba-ĝar.
-3536	“{0}” mu-ĝar-ra ĝeš-ḫur-bi nu-am₃.
+3536	“{0}” mu-ĝar-ra ĝeš-ḫur-bi in-nu.
 3537	{0} im-gid₂-da PDF {1}-a dalla ba-e₃.
 3538	eš₂-gar₃, alan-dub, ĝeš-ḫur mu-pad₃-da ḫe₂-a ba-kur₂; niĝ₂-na-me dalla la-ba-e₃.
-3539	mu-pad₃-da gi-na, A51, B75, 514a, A51–53-gin₇, ĝeš-ḫur mu-pad₃-da kiĝ₂-ĝeš-ḫur-bi-a pad₃-da-ab. ki-inim-ma sar-ra dili-bi-ta ib₂-e₃-de₃: ĝen-na sar-ra, šu-gu₂-sum, gur₄-gur₄, igi-du₈ šid-da u₃ dub-ĝar-ra kišib₃-ra-e nu-ub-kur₂-re; ĝiskim im-gid₂-da ama-sar-ra eš₂-gar₃-ra nu-am₃, šid im-gid₂-da kišib₃-ra dim₂-ma nu-am₃. inim-du₁₁-ga dab₅-ba ki-inim-ma-bi-da gaba-ri ak-ab, gaba-ri EPUB mu-pad₃-da ĝeš-ḫur dili dalla ib₂-e₃-de₃-a e₃-ab ḫe₂-a.
+3539	mu-pad₃-da gi-na, A51, B75, 514a, A51–53-gin₇, ĝeš-ḫur mu-pad₃-da kiĝ₂-ĝeš-ḫur-bi-a pad₃-da-ab. ki-inim-ma sar-ra dili-bi-ta ib₂-e₃-de₃: ĝen-na sar-ra, šu-gu₂-sum, gur₄-gur₄, igi-du₈ šid-da u₃ dub-ĝar-ra kišib₃-ra-e nu-ub-kur₂-re; ĝiskim im-gid₂-da ama-sar-ra eš₂-gar₃-ra in-nu, šid im-gid₂-da kišib₃-ra dim₂-ma in-nu. inim-du₁₁-ga dab₅-ba ki-inim-ma-bi-da gaba-ri ak-ab, gaba-ri EPUB mu-pad₃-da ĝeš-ḫur dili dalla ib₂-e₃-de₃-a e₃-ab ḫe₂-a.
 3540	ĝeš-ḫur
 3541	ĝeš-ḫur du₃-a-bi
 3542	ki-inim-ma
@@ -259,30 +259,30 @@
 3559	{0} · {1} · zu-a, sar-ra-a nu-ĝar-ra ({2})
 3560	{0} · {1} · ki ama-sar-ra na-me mu-ĝar-ra-bi nu-tuku
 3561	niĝ₂-dab₅-ba: {0}
-3562	ki ama-sar-ra na-me niĝ₂-dab₅ nu-ub-tuku.
+3562	ki ama-sar-ra na-me niĝ₂-dab₅ nu-tuku.
 3563	igi-bi-še₃ ĝeš-ḫur mu-pad₃-da “ki ama-sar-ra”-a ĝar-ra-ab.
 3564	u₄ ki-inim-ma mu-pad₃-da ĝal₂ taka₄-a-a eš₂-gar₃, ĝeš-ḫur mu-pad₃-da-bi ḫe₂-a ba-kur₂. min₃-kam ĝal₂ taka₄-ab.
 3565	{0} {1}-a dalla ib₂-e₃-de₃.
 3566	“{0}” ({1})
-3567	inim-du₁₁-ga ki-inim-ma-bi-da ak-de₃ sar-ra igi-kar₂-ra-a dab₅-ba-ab, eĝer-bi-ta ki-inim-ma mu-pad₃-da ĝal₂ taka₄-ab.
-3568	{0} ĝeš-ḫur-bi-a min₃-kam-am₃, nu-gen₆-na-am₃ ḫe₂-a; mu u₃-na-pad₃, igi-bi-še₃ kab₂ du₁₁-ga-ab.
-3569	ki ama-sar-ra {0}-a na-me niĝ₂-dab₅ nu-ub-tuku.
-3570	ĝeš-ḫur suḫ₅-ḫa na-me ki ama-sar-ra niĝ₂-dab₅ tuku-a nu-tuku; ki-inim-ma gaba-ri ak-dam nu-ĝal₂.
+3567	inim-du₁₁-ga ki-inim-ma-bi-da ak-e-de₃ sar-ra igi-kar₂-ra-a dab₅-ba-ab, eĝer-bi-ta ki-inim-ma mu-pad₃-da ĝal₂ taka₄-ab.
+3568	{0} ĝeš-ḫur-bi-a min₃-tab-ba-am₃, nu-gen₆-na-am₃ ḫe₂-a; igi mu pad₃-de₃-še₃ kab₂ du₁₁-ga-ab.
+3569	ki ama-sar-ra {0}-a na-me niĝ₂-dab₅ nu-tuku.
+3570	ĝeš-ḫur suḫ₅-ḫa na-me ki ama-sar-ra niĝ₂-dab₅ tuku-a nu-tuku; ki-inim-ma gaba-ri ak-e-dam nu-ĝal₂.
 3571	gaba-ri {0} ba-ak
 3572	gaba-ri EPUB ba-e₃: ĝiskim mu-pad₃-da {1}-a {0}, mu-šid im-gid₂-da-a {2}. kiĝ₂-ĝeš-ḫur u₃ igi-kar₂-ra-bi la-ba-kur₂.
 3573	ĝiskim eš₂-gar₃-e u₄-bi-ta ib₂-tuku-a ba-uru₃, min₃-kam la-ba-sar: {0}.
-3574	ki ama-sar-ra sar-ra-a ki nu-tuku ba-taka₄: {0}; mu-ĝar-ra min₃-kam, nu-gen₆-na ḫe₂-a, inim im-gid₂-da nu-tuku: {1}; ĝiskim saĝ me-dim₂-ma-bi-ka gub-ba: {2}.
+3574	ki ama-sar-ra sar-ra-a ki nu-tuku ba-taka₄: {0}; mu-ĝar-ra min₃-tab-ba, nu-gen₆-na ḫe₂-a, inim im-gid₂-da nu-tuku: {1}; ĝiskim saĝ me-dim₂-ba-ka gub-ba: {2}.
 3575	eš₂-gar₃-e mu-šid im-gid₂-da, ĝiskim im-gid₂-da ḫe₂-a u₄-bi-ta ib₂-tuku, ba-uru₃; mu-pad₃-da ĝiskim šid-e-dam dili-bi-am₃.
-3576	{0} eš₂-gar₃ til-la-še₃ gi-na-am₃, šid im-gid₂-da pa-e₃-a dili nu-am₃; mu-šid im-gid₂-da la-ba-sar.
+3576	{0} eš₂-gar₃ til-la-še₃ gi-na-am₃, šid im-gid₂-da pa-e₃-a dili in-nu; mu-šid im-gid₂-da la-ba-sar.
 3577	eš₂-gar₃-e dub ĝiri₃-ĝen-na nu-tuku; mu-šid im-gid₂-da la-ba-sar.
-3578	mu-pad₃-da gi-na, 1094a1, A19-gin₇, igi-kar₂-ra, libir-ra u₃ alan-dub-ba gaba sa₂-ab. mu-ĝar-ra sa₂-a ĝeš-ḫur dili-a ni₂-bi-a ib₂-sa₂-e; ĝeš-ḫur kur₂-ra-še₃ ki-sa₂ gen₆-na-zu dili-bi-ta ib₂-du, sar-ra sa₂-a-ta u₄-na-me nu. niĝ₂-sa₂ la₂-i₃, min₃-kam, nu-gen₆-na, 1-ta diri, du₁₄-a ib₂-šid-e, umuš-ta nu-ub-be₂. niĝ₂-sa₂ dalla e₃-e ab-tur ama-sar-bi dili-bi ib₂-tum₃.
+3578	mu-pad₃-da gi-na, 1094a1, A19-gin₇, igi-kar₂-ra, libir-ra u₃ alan-dub-ba gaba sa₂-ab. mu-ĝar-ra sa₂-a ĝeš-ḫur dili-a ni₂-bi-a ib₂-sa₂-e; ĝeš-ḫur kur₂-ra-še₃ ki-sa₂ gen₆-na-zu dili-bi-ta ib₂-du, sar-ra sa₂-a-ta u₄-na-me nu. niĝ₂-sa₂ la₂-i₃, min₃-tab-ba, nu-gen₆-na, 1-ta diri, du₁₄-a ib₂-šid-e, umuš-ta nu-ub-be₂. niĝ₂-sa₂ dalla e₃-e ab-tur ama-sar-bi dili-bi ib₂-tum₃.
 3579	ama-sar gaba sa₂-e-dam
 3580	alan-dub
 3581	gaba sa₂-ab
 3582	ama-sar gaba sa₂-e-dam 1 ḫe₂-a diri ḫe₂-a suḫ₅-ḫa-ab.
 3583	zid-bi {0}, šag₄ min₃-a {1}, nu-til-la {2}, nu-ĝar-ra {3}, la₂-i₃ {4}, du₁₄-a {5}.
 3584	ki-inim-ma dili 1-ta diri-da ib₂-sa₂, šag₄-bi: {0}; ki-bi suḫ₅-ḫa-ab.
-3585	“{0}” ki-inim-ma ĝeš-ḫur suḫ₅-ḫa nu-am₃.
+3585	“{0}” ki-inim-ma ĝeš-ḫur suḫ₅-ḫa in-nu.
 3586	ba-sar: {0} {1}-da ib₂-sa₂. “gi₄-ab”-e ib₂-zi-zi.
 3587	ki-sa₂ {0} = {1} ba-zi. “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄.
 3588	{0} ({1})

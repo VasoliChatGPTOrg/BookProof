@@ -93,7 +93,7 @@ Add	daḫ-ḫa-ab
 Undo	gi₄-ab
 Redo	gibil ak-ab
 Copy	gaba-ri ak-ab
-Cut	ku₅-ra-ab
+Cut	ku₅-ra₂-ab
 Paste	se₃-ga-ab
 Find	pad₃-da-ab
 Search	kiĝ₂-kiĝ₂-ab
@@ -283,3 +283,7 @@ Underline	ḫur ki-ta
 ! other commands	Create: dim₂-ma-ab; join: ḫi-ḫi-ab; split: dar-ra-ab; compare: gaba sa₂-ab; skip: dib-ba-ab; move: de₆-ab; pin: gag du₃-ab; redock: keše₂-da-ab; look up a word: inim kiĝ₂-kiĝ₂-ab; stale: sumun-na
 ! languages	eme + land with ᵏⁱ: eme Serbiaᵏⁱ, eme Englandᵏⁱ, eme Germaniaᵏⁱ, eme Franciaᵏⁱ, eme Greciaᵏⁱ; scripts: sar Latin, sar Cyrillic
 ! more words	Content document: dub šag₄-ga; content: šag₄; markup: zag-šu₄; body: su; root: ur₂; namespace: mu-ki; prefix: saĝ-mu; active: kiĝ₂-ĝa₂; heuristic: ĝalga; allow, permit: šu ba-ab (does not allow: šu nu-ub-ba-e); outside: bar X-a-ka; digit, number: šid; duplicate, repeated: min₃-tab-ba; exceeds the limit: zag-bi ib₂-diri; is not: in-nu
+! supported	Supported: šu-ti-a; not supported: šu nu-ti-a, in a sentence šu nu-ub-te-ĝe₂₆. nu-zu-a is only Unknown
+! before	Before doing X: igi + marû base + -še₃; first: igi-bi-še₃. Before / After as labels: igi-bi-ta / eĝer-bi-ta
+! body text	Body text: sar-ra su (in it: sar-ra su-ka); main text of a book: sar-ra saĝ-ĝa₂
+! settled words	Target, destination: ki-du; transform rule: ĝarza bala; named: mu tuku-a; start: saĝ du₃-ab; typography: nam-gu₂-sum; no longer: i₃-ne-eš₂ nu-; session: u₄-kiĝ₂; ignore: gu₂ šub-ba-ab; computer: ĝeš-šita₅; device: ĝeš-kiĝ₂; plain punctuation: ĝiskim inim-ma dili-bi; smart punctuation: ĝiskim inim-ma galam-ma

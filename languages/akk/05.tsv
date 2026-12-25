@@ -9,8 +9,8 @@
 1209	Nukkur ṣimdat tasniqti…
 1210	Petê marušti tasniqti maḫrīti ša minûti
 1211	Petê marušti tasniqti arkīti ša minûti
-1212	Ina minûti marṣāt tasniqti jānu. Tasniqta šūlik ū dunna ū zēra šaniam usuq.
-1213	Ina minûti atâtu ša petê ana kalāma jānu. Tasniqti petê ana kalāma šūlik ū nappītī nukkir.
+1212	Ina minûti marṣāt tasniqti jānu. Tasniqta šūlik ū dunna ū zēra šanâ usuq.
+1213	Ina minûti atâtu ša petê ana kalāma jānu. Tasniqti petê ana kalāma šūlik ū nappâti nukkir.
 1214	Minût marṣāt tasniqti ša kal dunnī
 1215	Minût ḫiṭât tasniqtima
 1216	Minût šūdât tasniqtima
@@ -24,14 +24,14 @@
 1224	Tēdīqū iškāri
 1225	Nasāḫ bunnannê ina šumi
 1226	Muššul bunnannê ina šumi
-1227	Maḫra bunnannê ina šumi ištu qan ṭuppi ū ṣibti muššil.
+1227	Ina rēši bunnannê ina šumi ištu qan ṭuppi ū ṣibti muššil.
 1228	Epēš nabnīti nabīti
 1229	Pašāṭ nabnīti
-1230	Šūrub birīti lā ḫepīti
+1230	Šūrub birīti dannati
 1231	Šūrub rikis amati katmi
 1232	Qaddu
 1233	Nukkur nabnīti nabīti
-1234	Birītu lā ḫepītu ana liginni šūrubat.
+1234	Birītu dannatu ana liginni šūrubat.
 1235	Tuqqun nabnâti
 1236	Nukkur minīt miḫṣāti
 1237	Pirku
@@ -43,8 +43,8 @@
 1243	Šaplû
 1244	Elû
 1245	MIḪṢĀTU RABBÂTU
-1246	Maḫra sadīra ša gabarê ša uttakkaru ṣabat.
-1247	Maḫra šiṭra ana bunnî ṣabat.
+1246	Ina rēši sadīra ša gabarê ša uttakkaru ṣabat.
+1247	Ina rēši šiṭra ana bunnannê ṣabat.
 1248	Rikis amati katmu ana liginni šūrub.
 1249	Pirku qablû
 1250	Tuqqunāt šikin šiṭri
@@ -55,8 +55,8 @@
 1255	Šakān šikni: {0}
 1256	Šakānu ina sadīrī ṣabtūti
 1257	Šakān tuqqunāti barâti
-1258	Amāti qabâti ana amati arkīti ina birīti lā ḫepīti rukus
-1259	Eqlū rīqūtu ša iškāri ileqqû. Qabû ina šumi ša ibaššû u parṣū !important eli nabnīti nabīti ibaššû idanninū.
+1258	Rakās amāti qabâti ana amati arkīti ina birīti dannati
+1259	Eqlū rīqūtu ša iškāri ileqqû. Qabû ina šumi ša ibaššû u parṣū !important eli nabnīti nabīti minde idanninū.
 1260	Zikir lubušti
 1261	Karānu
 1262	Ṣulmu labīru
@@ -89,17 +89,17 @@
 1289	Pirku arku
 1290	Pirku qablû
 1291	Pirik mīni
-1292	Pirku naddû
+1292	Pirku nadû
 1293	Rikis amati
 1294	Rikis amati / šimat maṭî
 1295	Šimat maṭî
-1296	Rikis amati lā ḫepû
+1296	Rikis amati dannu
 1297	Rikis amati katmu
 1298	Zuʾʾunu
 1299	Ṣuḫḫur {0}
 1300	Pašāṭ {0}
 1301	Bunnannû ina sadīrī ṣabtūti šaknū.
-1302	Sadīrū ṣabtūtu: {0}. Šiknū ša šimta našûma uttakkarū. Šiknū balu šimti u nabnâtu nabâtu ša mitḫāri šīmīšunu ukallū. Arkāt CSS itti middātīšina šuṭur, ašar iḫḫaššeḫā.
+1302	Sadīrū ṣabtūtu: {0}. Šiknū ša šimta našûma uttakkarū. Šiknū balu šimti u nabnâtu nabâtu ša mitḫāri šīmīšunu ukallū. Minât CSS itti middātīšina šuṭur, ašar iḫḫaššeḫā.
 1303	Ṣibit sadīrī ū išissa uttakkir adi aptu petât. Ana ṣibti ša inanna bunnannê sadīri tūrma piti.
 1304	Eṣēp {0}…
 1305	Pirku arku (—)
@@ -126,7 +126,7 @@
 1326	Mīn Unicode ša XHTML ukallu šuṭur.
 1327	[lā kullumtu]
 1328	Puḫḫur šumī ša OCR iḫpû
-1329	Kunukka ša ibaššû kullu
+1329	Kulli kunukki ša ibaššû
 1330	Nērebu ša šumēli
 1331	Birīt šumī ša sadīrī ṣabtūti uttakkir · Turru ušallamši
 1332	Šinīšu
@@ -146,22 +146,22 @@
 1346	NFC · Puḫḫur miḫṣāti
 1347	NFD · Zâz miḫṣāti
 1348	Mitḫurti šimāt miḫṣāti zīzāti (NFC)
-1349	Itti birâti lā ḫepâti
-1350	Birâti lā ḫepâti kullu
-1351	Pūḫū kīma šaṭrū, kīma libbīka, ištēn ina kulli šumi: labīru => eššu. Parṣū kīma sidrīšunu illakū, miḫṣāti rabbâti u ṣeḫrēti isanniqū. Mitḫurti šimāti šimta ḫaliqta matīma ul iqabbi.
+1349	Itti birâti dannāti
+1350	Kulli birâti dannāti
+1351	Pūḫū kīma šaṭrū, kīma libbīka, ištēn ina šumi šumi: labīru => eššu. Parṣū kīma sidrīšunu illakū, miḫṣāti rabbâti u ṣeḫrēti isanniqū. Mitḫurti šimāti šimta ḫaliqta matīma ul iqabbi.
 1352	Pūḫū OCR kīma šaṭrū
-1353	Arkû
+1353	Arki
 1354	Tuqqun nabnâti šakin; giṭṭū: {0}. Turru ibašši.
-1355	Maḫrû
+1355	Maḫar
 1356	Ullulu itti naṣāri
 1357	Puḫḫur bunnannê banûti
 1358	Kal EPUB
-1359	Ullul nabnâti banâti ina miṣri nasqi amur. Nabnât ummâni, ṭēmu u šiṭru naṣrū. Ša lā kīnu ezib. Nukkur pitqi nabnâti nabâti iqabbi u anna matīma išâl.
+1359	Ullul nabnâti banâti ina miṣri nasqi amur. Nabnât ummâni, ṭēmu u šiṭru naṣrū. Ša lā kīnu ezib. Nukkur pitqi nabnâti nabâti iqabbi u anna kajjāna išâl.
 1360	Šikin tuqquni
-1361	Amār tuqqun nabnâti innepeš…
+1361	Amār tuqqun nabnâti inneppuš…
 1362	Nukkurāt išdi qabâti kīma ibaššâ biri. Ezēbu gabarâ ul unakkar. Šakānu ina ištēt epišti ukân; Turru gabarâ maḫrâ ušallam.
 1363	Milkū ana nukkur pitqi
-1364	Gišḫur sadīri ša šunnû ṣabat u zikir nabnītīšu ešši mugur. Amāru CSS ša mitḫāri u nukkurāt XHTML kīma ibaššâ ukallam. CSS bablu ul ulappat. Šakānu epišta ištēt ibanni ša Turru utârru.
+1364	Gišḫur sadīri ša šunnû ṣabat u zikir nabnītīšu ešši mugur. Amāru CSS ša mitḫāri u nukkurāt XHTML kīma ibaššâ ukallam. CSS bablu ul ulappat. Šakānu epišta ištēt ibanni ša Turru utarru.
 1365	Miṣru
 1366	Zikir nabnīti magirti
 1367	Šiknū nasḫūtu: {0} · Span nasḫūtu: {1} · Span puḫḫurūtu: {2} · Parṣū lā epšūtu nasḫūtu: {3} · Gišḫurrū puḫḫurūtu: {4} · Ezbūtu: {5}
@@ -172,7 +172,7 @@
 1372	Nabnât sadīri
 1373	Kunuk sadīri
 1374	Kunuk sadīrī ṣabtūti uttakkir · Turru ušallamšu
-1375	Amār tuqqunāti innepeš…
+1375	Amār tuqqunāti inneppuš…
 1376	Amār tuqqunāti
 1377	Ištu {0} leqi: {1}
 1378	Ina binīti annīti ramāniša šakin (simat style): {0}. Eli nabnât binīti dān.
@@ -194,11 +194,11 @@
 1394	Nasāḫ riksī amati katmūti
 1395	Nasāḫu
 1396	Nukkur zikir lubušti
-1397	Lubuštu ramānša, nabnâtīša u manzāzša ukâl; puḫur šinât iškāri ul uttakkar.
+1397	Lubuštu ramānša, nabnâtīša u manzāssa ukâl; puḫur šinât iškāri ul uttakkar.
 1398	Nukkur zikir lubušti “{0}”
 1399	Nukkur zikir {0}
 1400	Nukkur zikri
-1401	Zikru eššu ša BookProof ukallamuma unakkar. Nāsiqša {0} u kullu ḫissati ana libbīša ina iškāri ul uttakkarū.
+1401	Zikru eššu ša BookProof ukallamuma unakkar. Nāsiqša {0} u kal ḫissātīša ina iškāri ul uttakkarū.
 1402	Šupêl šimāt qabê išarāti
 1403	Lubušti iškāri
 1404	Lubšāt iškāri
@@ -217,7 +217,7 @@
 1417	Naṣār nabnīti
 1418	Nabnītu naṣirtu: {0} · {1} · CSS ana šunnî
 1419	Ina Uṣurti sadīra ṣabat ū ina Santakki qan ṭuppi ina qerbīšu šukun.
-1420	Maḫra sadīra ina išdi ša illaku ṣabat.
+1420	Ina rēši sadīra ina išdi ša illaku ṣabat.
 1421	{0} · sadīru {1}{2}{3}
 1422	{0} · sadīrū ṣabtūtu: {1}
 1423	Šiṭru ṣabtu
@@ -232,13 +232,13 @@
 1432	Ruddû
 1433	{0} — itti {1} ul mitḫār
 1434	Ruddû kīma tamšīli
-1435	Kullu pišri issanniq lāma mimma uttakkaru. Pišrū ša lā mitḫārū kīma tamšīlī ša kimti ešši ušarrû, nabnâtu ša ibaššâ ikkallâ; Šupêlu kimta ša ibaššû u ḫissātīša ukâl. Abālu ina Turri epištu ištēt šī.
+1435	Kal pišrī issanniqū lāma mimma uttakkaru. Pišrū ša lā mitḫārū kīma tamšīlī ša kimti ešši ušarrû, nabnâtu ša ibaššâ innaṣṣarā; Šupêlu kimta ša ibaššû u ḫissātīša ukâl. Abālu ina Turri epištu ištēt šī.
 1436	Šupêl pišri ša ibaššû
 1437	Etēqu
 1438	Ašrāt {0}
 1439	Kimātu
 1440	Epištu ina epēši rēštî
-1441	Iškāru kimāti ul išu.
+1441	Iškāru kimāti ul īšu.
 1442	Atê ašrāti…
 1443	Alāku ana epēši rēštî
 1444	Kal kimāt iškāri: ašar ittaṣâ, parṣū ša izakkarūšināti, kī maṣi innepšā u mīna ina epēšīšina rēštî ippušā.
@@ -248,7 +248,7 @@
 1448	Binītu ša kimta annīta našât jānu, epištu ana kullumi ul ibašši.
 1449	Petê parṣi
 1450	{0} ištu minût kimāti peti.
-1451	{0} ḫiṭīta išu ū arki šasê kimāti uttakkir, mimma ul ippeti.
+1451	{0} ḫiṭīta īšu ū arki šasê kimāti uttakkir, mimma ul ippeti.
 1452	{0} · {1} · {2} · {3}:{4}
 1453	Kimāt iškāri iššassâ…
 1454	{0} · epšētu: {1} · ṭuppū: {2}
@@ -256,10 +256,10 @@
 1456	{0} · {1}:{2} · ina qereb {3}
 1457	Parṣū ša kimta izakkarū
 1458	Šūṣû
-1459	Pišrū nasqūtu itti nāsiqīšunu, middātīšunu u šīmī CSS ana girginak ša pâ išû iššaṭṭarū, ša iškārū šanûtu ibbalūšu. Iškāru ul uttakkar.
+1459	Pišrū nasqūtu itti nāsiqīšunu, middātīšunu u šīmī CSS ana girginakki ša pâ īšû iššaṭṭarū, ša iškārū šanûtu ubbalūšu. Iškāru ul uttakkar.
 1460	Pišrū nabnâti ({0}) ana {1} šūṣû.
 1461	Puḫḫuru
-1462	Nabnâtu ša kunukka ištēn itti šiknī mitḫārūti iqabbâ šimta našâ. Rēšū, nisḫū u epšētu šanâtu aḫê ikkallū, adi šimta tašakkanušunūti.
+1462	Nabnâtu ša kunukka ištēn itti šiknī mitḫārūti iqabbâ šimta našâ. Rēšū, nisḫū u epšētu šanâtu aḫê izzazzū, adi šimta tašakkanušunūti.
 1463	Nabnâtu ša ana libbīša ipaḫḫurā
 1464	Ḫissātu ša ana nabnīti rēḫti ettiqā: {0}; pišrū ša ištu puḫri uṣṣû: {1}.
 1465	Nabnītu rēḫtu
@@ -276,17 +276,17 @@
 1476	Ḫissātu ša {1} ina {2} šupêlā: {0}; Turru ušallamšināti.
 1477	Šupêlu
 1478	Ṭuppu ša inanna ({0})
-1479	Ina kullu binīti atīti kimat nabnīti nasiqtima uttakkar. Kimātu šanâtu, nabnâtu ina šumi u šiknū ina ašrīšunu ikkallū, u šupêlu ina Turri epištu ištēt šū.
+1479	Ina kal binâti atâti kimat nabnīti nasiqtima uttakkar. Kimātu šanâtu, nabnâtu ina šumi u šiknū ina ašrīšunu innaṣṣarū, u šupêlu ina Turri epištu ištēt šū.
 1480	Binâtu atâtu
-1481	Kūl: {0} · sadīru {1} · <{2}> {3} (nabnīt pūḫi kunukka šaniam iḫaššeḫ)
+1481	Kūl: {0} · sadīru {1} · <{2}> {3} (nabnīt pūḫi kunukka šanâ iḫaššeḫ)
 1482	Šupêl nabnīti
 1483	Ḫissātu ša uštepellā: {0}; kullātu: {1}.
 1484	Ina nabnīti
 1485	{0} (nabnītu ša inanna {1} ippuš)
-1486	Nabnīta ša mitḫāri {0} ({1}) ištu sadīrī ṣabtūti ({2}) uddiš. Ina kal iškāri binâtu ({3}) ippušāši. Šiknū nasqūtuma ettiqū; eqlū lā mitḫārūtu šīma iḫaššeḫū. Šiknū aḫûtu ina ašrīšunu ikallû. Ezēbu iškāra ul unakkar.
+1486	Nabnīta ša mitḫāri {0} ({1}) ištu sadīrī ṣabtūti ({2}) uddiš. Ina kal iškāri binâtu ({3}) ippušāši. Šiknū nasqūtuma ettiqū; eqlū lā mitḫārūtu šīma iḫaššeḫū. Šiknū aḫûtu ina ašrīšunu innaṣṣarū. Ezēbu iškāra ul unakkar.
 1487	Iškāru uttakkir adi Epēš nabnīti petû; Epēš nabnīti tūrma piti.
-1488	{0} ina sadīrī innepeš: {1}
-1489	Kal binâti ša iškāri kunni ša kimat kulli nabnīti našâ imannu, itti epšēti ina šumi u binâti ša kimāti mādāti. Sadīru balu kimat nabnīti nabnīta kajjānta ša kunukkīšu ippuš.
+1488	{0} ina sadīrī inneppuš: {1}
+1489	Ana nabnīti nabnīti kal binâti ša iškāri kunni ša kimtaša našâ imannu, itti epšēti ina šumi u binâti ša kimāti mādāti. Sadīru balu kimat nabnīti nabnīta kajjānta ša kunukkīšu ippuš.
 1490	Nabnītu annītu ina iškāri ul epšet.
 1491	{0} — epšētu: {1}
 1492	Epēš nabnīti ina {0}, sadīru {1}, peti.
@@ -296,5 +296,5 @@
 1496	Nabnâtu ({0}) ana {1} puḫḫurā; ḫissātu ša ītiqā: {2}, u Turru ušallamšināti.
 1497	Dīn dumqi\nNabnītu nabītu iškārka mitḫāriš ukâl.
 1498	{0} → {1} · {2}
-1499	Nukkurātu arki Amāri u Šakānima illakā. Ana šimāt qabê, rakās amāti u parṣī OCR lišāna usuq; šiṭrū ša lišāna šanīta našû ul illappatū. Šiṭru balu lišāni lišāna nasiqta ileqqe. Anglītu, Serbītu, Germanītu u Frankītu paraṣ šimāt qabê kajjāna išâ. Santakku, ḫissātu u kunukkū naṣrū.
+1499	Nukkurātu arki Amāri u Šakānima illakā. Ana šimāt qabê, rakās amāti u parṣī OCR lišāna usuq; šiṭrū ša lišāna šanīta našû ul illappatū. Šiṭru balu lišāni lišāna nasiqta ileqqe. Anglītu, Serbītu, Germanītu u Frankītu paraṣ šimāt qabê kajjāna īšâ. Santakku, ḫissātu u kunukkū naṣrū.
 1500	Kunuk lišāni

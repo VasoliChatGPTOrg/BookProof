@@ -10,10 +10,10 @@
 4510	Šūṣê ṭuppi ṭēmi quʾʾi adi iqattû.
 4511	Šūṣê girginak nabnâti quʾʾi adi iqattû.
 4512	Mūṣû annû ašar šipri šuāti ul īšu.
-4513	Šipru ittakir inūma apti kunni petû. Epišta šanîš epuš.
+4513	Šipru ittakir inūma apti kunni petât. Epišta šanîš epuš.
 4514	Šikitti dappī ina ramānišu
 4515	Šikitti dappī ina ramānišu šullumat · ana kullum unūti “Dappū” ū “Buʾʾû qibâti” šūlik
-4516	Šutamḫur šiddī išdi
+4516	Mitḫāriš šakān šiddī išdi
 4517	Dappi ḫāṭi iškāri
 4518	Minût rēšī ša iškāri ištu liginnī inanna uddušat
 4519	Dappi nukkurāti
@@ -24,7 +24,7 @@
 4524	Rakāsu, neqelpû, retû ū puzzur unūt ašar šipri
 4525	Alāk nukkuri
 4526	Dappi atê ina EPUB
-4527	Alāk ana ḫiṭīti ša naṣāra ū šūṣâ ikallû
+4527	Alāku ana ḫiṭīti ša naṣāra ū šūṣâ ikallû
 4528	Puzzur ḫāʾiṭi
 4529	Dappi ḫāʾiṭi
 4530	Petê šikitti šutamḫuri naṣirti
@@ -43,7 +43,7 @@
 4543	Nasāḫ išid EPUB ša inanna
 4544	Nasāḫ išid OCR ša labīri
 4545	Naṣār šikitti ašar šipri ša inanna ina šipri annî
-4546	Ina maḫri šiddī išdi šinā ū mādūti kullim.
+4546	Ina rēši šiddī išdi šinā ū mādūti kullim.
 4547	Būšu ša inanna liginna ana nadê ul īšu.
 4548	Šutamḫur šalāšti ša PDF
 4549	Šutamḫur šitta
@@ -56,7 +56,7 @@
 4556	Šikittu “{0}” petât; liginnū u manzāzū šasê naṣrū
 4557	 naṣirtu
 4558	Šiknātu ana biblāt libbika ul iššaṭrā; mimma ul uttakkir
-4559	Šikittu “{0}” ul naṣrat inanna
+4559	Šikittu “{0}” inanna ul naṣrat
 4560	Šikittu “{0}” itti biblāt libbika naṣrat
 4561	Šiknātu naṣrātu uddušā: {0}
 4562	Ašrū šipri ša ramāni uddušū: {0}
@@ -66,12 +66,12 @@
 4566	Šanîš barê minût rēšī
 4567	{0} ištu šipri nasiḫ; ana naṣār nukkurti šipra uṣur.
 4568	Labīru itti tarāṣ pānīšu ištu šipri uṣṣi, u šutamḫuru u purussûšu barûtu ibaṭṭilū. Gabarû u giṭṭi labīri ina kippati ul uttakkarū.
-4569	Gabarû itti alkakāt nukkurīšu ištu šipri uṣṣi, u šutamḫuru u purussûšu barûtu ibaṭṭilū. Labīru u giṭṭi EPUB ina kippati ul uttakkarū; ana naṣār nukkurāti ina maḫri šūṣi ū uṣur.
+4569	Gabarû itti alkakāt nukkurīšu ištu šipri uṣṣi, u šutamḫuru u purussûšu barûtu ibaṭṭilū. Labīru u giṭṭi EPUB ina kippati ul uttakkarū; ana naṣār nukkurāti ina rēši šūṣi ū uṣur.
 4570	Liginnū gabarê lā šaknūtu ša innaddû: {0}.
 4571	Lāma šupêl iškāri šaṭār giṭṭi quʾʾi.
 4572	Nukkur EPUB · šipru ina nēpeši annî
 4573	Minût qibât BookProof
-4574	Ina maḫri šipra uṣur ū piti.
+4574	Ina rēši šipra uṣur ū piti.
 4575	Alkakātu ittakrā inūma tāmartašina petât. Lāma kibsa tanassaqu tūrma pitēšina.
 4576	Tamšīl šūzubi ḫepi u ul uštallam.
 4577	Tēdīqu namru
@@ -146,7 +146,7 @@
 4646	Šutēšur simāt kunukki
 4647	Ṣimdatu ša inanna simāt lišāni kilallīn ina binīti annīti ul imaggar. Aplūtu simāt lišāni ša ibaššâ inassaḫ.
 4648	Kišitti lišān ṭuppi baṭlat.
-4649	Kišitti lišāni ul ibašši inanna.
+4649	Kišitti lišāni inanna ul ibašši.
 4650	Išdu ittakir. Ana kišitti ša inanna apti lišāni tūrma piti.
 4651	Šikin CSS “{0}” lā edû.
 4652	Simtu ša ṣimdatu ša inanna imaggaru; šīmša ina qātika šuṭur
@@ -179,7 +179,7 @@
 4679	Šakān simāti
 4680	Šakān lišāni ana kišitti
 4681	Šakānu ana kišitti
-4682	Simāti ša ṣimdatu ša inanna imaggaru nukkir, usuḫ ū ruddi. ID nukkuru ina kal riksī u ḫissāt ID ša ana šâšu illakū uddaš; ID ša adīni epšu ul innassaḫ, u kal ID ēdu. Šakānu liginnī uḫḫurūti itti nukkurti annīti ina ištēt epišti ukān; Turru utâršu.
+4682	Simāti ša ṣimdatu ša inanna imaggaru nukkir, usuḫ ū ruddi. ID nukkuru ina kal riksī u ḫissāt ID ša ana šâšu illakū ūtaddaš; ID ša adīni epšu ul innassaḫ, u kal ID ēdu. Šakānu liginnī uḫḫurūti itti nukkurti annīti ina ištēt epišti ukān; Turru utâršu.
 4683	Simāt <{0}>
 4684	Kunuk lišāni BCP 47
 4685	Têrti lišāni usuq.
@@ -190,15 +190,15 @@
 4690	Išid XHTML ša inanna
 4691	Šībūtu ana milik lišāni ul imaṣṣi.
 4692	{0} ({1}) · {2}
-4693	Ana atê lišāni šiṭra arka ṣabat.
-4694	Ṣibtu ṭupšarrūti mādāti ukâl.
+4693	Ana uddê lišāni šiṭra arka ṣabat.
+4694	Ṣibtu eli ṭupšarrūti ištēt ukâl.
 4695	Tukultu qablītu
 4696	Tukultu rabītu
 4697	Simāt binīti
 4698	 #{0}
 4699	Lišān binīti
 4700	Binīt <{0}>
-4701	lang u xml:lang ša ibaššâ aḫāmeš lā mitgurā; šakān kunukki kilallīn ana šīmi nasqi utâr.
+4701	lang u xml:lang ša ibaššâ aḫāmeš ul mitgurā; šakān kunukki kilallīn ana šīmi nasqi utâr.
 4702	Aplūtu ištu abi
 4703	Lišān XHTML ša aplūti: {0}
 4704	Lišānāt qerbi
@@ -211,7 +211,7 @@
 4711	Kunuk lišāni
 4712	Ḫiṭīt tasniqti lišāni
 4713	Šīmu
-4714	lā šaknat
+4714	ul šaknat
 4715	Amār ullul HTML
 4716	Nukkurātu qabâtu: {0} · šiṭru ul uttakkar · binâtu ul innassaḫā u sidiršina ul uttakkar. Simāt class u kunukkū kubbuti minde miḫrī CSS, ṭēma ana petê ana kalāma u nanmurta unakkarū. Išda kīna šapliš biri. EPUB kunnu adi “Šakān liginnī” ul uttakkar.
 4717	Išid XHTML qabû
@@ -221,14 +221,14 @@
 4721	Nasāḫ kimāti ša adi šinīšu
 4722	Simāt lišāni ša kišitti annīti usuḫma lišān aplūtiša šūlik.
 4723	Lišānāt iškāri
-4724	Atê lišāni
+4724	Uddê lišāni
 4725	Serbītu (Kirillītu)
 4726	Serbītu (Latinītu)
-4727	lang u xml:lang kilallīn ina kišitti annīti šukun. Miḫṣāt kunuk lišāni uštēšerā.
+4727	lang u xml:lang kilallīn ina kišitti annīti šukun. Miḫṣāt kunuk lišāni uštešširā.
 4728	Simāt lišāni kilallīn rīqāti šukun; lišān kišitti annīti ina qibīti lā edât.
 4729	{0}{1} · išdu {2}:{3}
 4730	Lāma šakāni nukkurāti biri. Šiṭru ina ṭuppī ša nabnât ummâni īšû u qerbu šanû ša ašrū rīqūtu ina libbišu kabtū kīma ibaššû izzaz.
-4731	Nisiq šutēšur išdi
+4731	Nisqū šutēšur išdi
 4732	Zâz šumī išdi arkūti
 4733	Nērebu ina uznāti
 4734	Rupuš šumi ša libbi ina šiddī
@@ -244,20 +244,20 @@
 4744	Muššul išdi ṣabti
 4745	Petê kipṣāt išdi
 4746	Kapāṣu
-4747	Alāk ana kunuk XML maḫri
+4747	Alāku ana kunuk XML mitḫāri
 4748	 · ana šasêma
 4749	Ṣabāt išid būši
 4750	Kapāṣu u miḫrū išdi ul ibaššû: {0}
 4751	Simātu…
 4752	Amār ullul HTML…
-4753	Mullû XHTML…
+4753	Mullê XHTML…
 4754	Lišān ṭuppi HTML ša inanna…
 4755	Lišān binīti…
 4756	Atû ina išdi ša inanna…
 4757	{0} · {1}: {2}
 4758	Šutēšur simāt išdi
-4759	Alāk ana šumi u šiddi…
-4760	Alāk ana qaran CSS maḫirti
+4759	Alāku ana šumi u šiddi…
+4760	Alāku ana qaran CSS mitḫarti
 4761	Petê ḫissati qerbīti
 4762	{0} · {1} · tāmarti išdi · šumū: {2} · šum qan ṭuppi: {3}
 4763	Nukkur zikir binīti ša lamât…
@@ -269,9 +269,9 @@
 4769	Ṭepû
 4770	Kīma nabnīt kišitti
 4771	Šikin ṭepê
-4772	Šiṭru pašṭu
+4772	Šiṭru ēdu
 4773	Amār šiṭir lēʾi
-4774	Šiṭru pašṭu nabnīt sadīri īšu. Bunnannû edûtu kubbut ṭēmi u riksī kīdi šalmūti inaṣṣarū. “Kīma nabnīt kišitti” nabnīta ina šumi ša inanna inaṣṣar. Script, epšētu, būšū šūrubūtu, ID ša lēʾi u CSS šūrubu innassaḫū. Ina ištēn sadīri ṭepi; šimāt pānī, riksū taḫsisāti u ID ša ibaššû naṣrū.
+4774	Šiṭru ēdu nabnīt sadīri īšu. Bunnannû edûtu kubbut ṭēmi u riksī kīdi šalmūti inaṣṣarū. “Kīma nabnīt kišitti” nabnīta ina šumi ša inanna inaṣṣar. Script, epšētu, būšū šūrubūtu, ID ša lēʾi u CSS šūrubu innassaḫū. Ina ištēn sadīri ṭepi; šimāt pānī, riksū taḫsisāti u ID ša ibaššû naṣrū.
 4775	Bunnannû edûtu
 4776	Nukkur zikir binīti
 4777	Zikir binīti ša ṣibit išdi lamât nukkir. Kunukkū ina šumi ana kunukkī ina šumi edûti šanûti iturrū; sadīrū u rēšū ana kunukkī sadīri ū rēši šanûti iturrū. ID u kal simāti naṣrū. Miḫrū CSS u ṭēmu minde ittakkirū.
@@ -290,11 +290,11 @@
 4790	Miḫrū šupêlū: {0} · giṭṭū liginnī gabarê: {1} · Turri šupêli illata ušallam
 4791	Illat šupêli turrat · liginnū šanûtu naṣrū
 4792	Lāma šupêli Atâ ina mūšabi ša inanna šūlik.
-4793	Nukkurāt ullulī ina liginni ša inanna šaknā: {0} · {1} nukkurta annīta utâr
+4793	Nukkurāt ulluli ina liginni ša inanna šaknā: {0} · {1} nukkurta annīta utâr
 4794	Milkū XHTML qerbûtu uptaḫḫarū…
 4795	Ṭuppi HTML ša inanna
 4796	Nukkur lišāni ezib.
-4797	Kišitti lišāni ittakrat; kišitta ša inanna ṣabatma šanîš epuš.
+4797	Kišitti lišāni ittakir; kišitta ša inanna ṣabatma šanîš epuš.
 4798	Lišān {0} ina liginni ša inanna uddušat · Turru ušallamši
 4799	{0} · milkū qerbûtu: {1}{2} · Enter/Tab ušerreb, Escape izzib
-4800	Nukkurti ullulī ṣabittu jānu
+4800	Nukkurti ulluli ṣabittu jānu

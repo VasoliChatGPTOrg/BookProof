@@ -194,3 +194,29 @@ No native or specialist reader has reviewed this text.
 | riksātu | licence, notice | contract |
 | bābu | port | gate |
 | išdu, pl. išdū | source | treated as masculine in adjectives (išdū kunnūtu) |
+
+## From the second reading of blocks 07 to 12
+
+- The feminine of kīnu is kittu (gen. kitti, acc. kitta), not *kīntu*. It is written like kittu "truth, standard"; the context decides.
+- Nouns and infinitives with a doubled last radical take -i in the construct: kulli, burri, turri. The stative of kullu is kūl, like kūn; kīl is only the imperative.
+- `ul` becomes `lā` in every clause with ša, aššum, šumma, adi.
+- mūraku: length. atru "additional" (f. pl. atrātu): advanced settings. šamātu: to mark a term. ina mēti: percent.
+- "To cite" as a verb is zakāru "name" in blocks 07 to 12, because nasāḫu also means "remove"; nasḫu "excerpted" stays for the cited record.
+- Doubtful, not checked against a dictionary: arkiš "afterwards", annakam "here" (better known from the older dialects), kunnu f. kuntu "committed", nesûtu "offset", neḫelṣû "creep", muttakkiru "variable", tikpu "pixel", uḫtassas "is guessed" (Dt of ḫasāsu), qaddu "italic".
+
+## From the second reading of blocks 13 to 18
+
+- kunnu "confirm" and šurrû "begin" have kunni and šurrê in the construct.
+- "Corresponding, paired, matching" is mitḫāru, f. mitḫartu; not maḫru, which reads like maḫrû "previous".
+- "Plain" text is šiṭru ēdu, plain punctuation šimāt parāsi kajjānātu; not pašṭu, which means "erased".
+- "Generated" is banû for CSS, classes and styles, and bašmu for pages and the bibliography.
+- ṣiliptu, "diagonal" in the mathematical texts, is used for diagonal marks.
+- Doubtful, not checked against a dictionary: išammit "marks" from šamātu (vowel of the durative); uštapêl, lištapêl as passive of šupêlu; ati as stative of atû "find"; quʾʾû for a delay; uštaddan "is assumed"; ḫalāpu for a gliding pane.
+
+## From the second reading of blocks 01 to 06
+
+- New formations: šalāšat tikpī "three dots" for ellipsis; šimat elēni "mark of above" for apostrophe; šimat zakûti (©) "mark of privilege" and šimat zikri naṣri (™) "mark of a protected name" for the copyright and trademark signs.
+- "Each X" is X ištēn ištēn or the doubled noun (šumi šumi); "every" is kal with the plural. *kullu* in this sense is not an Akkadian word; kullu is only the verb "to hold".
+- išû "have" is conjugated īšu, pl. īšû, īšâ, for the feminine singular too. The stative of ruddû is ruddu, ruddi is the imperative.
+- A dental or sibilant before the suffixes in š gives ss: išissa, manzāssa, tēlīssu.
+- Doubtful, not checked against a dictionary: ištu ulla "already", ḫīp ṭēmi "thematic break", birītu dannatu "hard space".

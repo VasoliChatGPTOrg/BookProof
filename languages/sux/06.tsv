@@ -15,11 +15,11 @@
 1515	ĝiskim sa-gid₂-da
 1516	ĝiskim trademark
 1517	{0} ({1})
-1518	ulutim₂ lu₂-bi XHTML na-me-e, SVG šag₄-ba na-me-e, dub-ulutim₂ šag₄-ba na-me-e eš₂-gar₃-ra-ka mu-bi nu-ub-pad₃-de₃. ulutim₂ ĝiskim-tuku dili-bi kiĝ₂ dili-še₃ ib₂-zi-zi, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄.
+1518	ulutim₂ lu₂-bi XHTML na-me-e, SVG šag₄-ba na-me-e, dub-ulutim₂ šag₄-ba na-me-e eš₂-gar₃-ra-ka mu-bi nu-ub-pad₃-de₃. ulutim₂ ĝiskim tuku-a dili-bi kiĝ₂ dili-še₃ ib₂-zi-zi, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄.
 1519	ulutim₂ kiĝ₂ nu-tuku ba-zi: {0}; “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄.
-1520	mu-pad₃-da {0}-a nu-ub-da-šid-e, ulutim₂-bi ḫe₂-en-tuku. ib₂-taka₄-taka₄, en-na ĝiskim bi₂-ĝar-ra-še₃.
+1520	mu-pad₃-da {0}-a nu-ub-da-šid-e, ulutim₂-bi ḫe₂-tuku. ib₂-taka₄-taka₄, en-na ĝiskim ba-ĝar-ra-še₃.
 1521	sa-ĝar-ra ulutim₂-bi ib₂-tuku-a du₃-a-bi šu gibil-ab. “e₃-ab”-e im-ri-a CSS min₃-kam kiĝ₂-ĝa₂ ib₂-tuku.
-1522	ulutim₂ mu-tuku šu gibil-ab
+1522	ulutim₂ mu tuku-a šu gibil-ab
 1523	{0} niĝ₂-dab₅-gin₇ šu gibil-ab
 1524	eš₂-gar₃-ra gen₆-na-ab
 1525	me-lam₂ eš₂-gar₃-ra ĝal₂-la
@@ -28,7 +28,7 @@
 1528	dili-dili-še₃ gun₃ šid 16-ta gu₂-sum 6-da sar-ra-ab.
 1529	dur
 1530	gun₃ im-gid₂-da
-1531	sar-ra su-ka
+1531	sar-ra su
 1532	gun₃ eš₂-gar₃-ra {0} ba-gen₆; dim₂-ma eĝer-bi-ta gen₆-na-e nu-ub-kur₂-re.
 1533	dim₂-ma {0} {1}-še₃ ba-e₃.
 1534	“{0}” kiĝ₂-ĝa₂ i₃-ĝal₂; ur₅-še₃ dim₂-ma “{1}”-gin₇ ib₂-ku₄-ku₄.
@@ -39,17 +39,17 @@
 1539	mu dim₂-ma {0}-še₃ ba-kur₂.
 1540	mu gu₂-ĝar-ra gun₃
 1541	igi-bar-ra gun₃ eš₂-gar₃-ra
-1542	me-lam₂ eš₂-gar₃-ra ulutim₂ mu-tuku EPUB-ka ba-gen₆. nam-ulutim₂ ki-ba u₃ CSS dub-sar-ra ku₄-ra ba-uru₃. “gi₄-ab” i₃-ĝal₂.
+1542	me-lam₂ eš₂-gar₃-ra ulutim₂ mu tuku-a EPUB-ka ba-gen₆. nam-ulutim₂ ki-ba u₃ CSS dub-sar-ra ku₄-ra ba-uru₃. “gi₄-ab” i₃-ĝal₂.
 1543	me-lam₂ eš₂-gar₃-ra uru₃-a ba-zi. nam-ulutim₂ sar-ra u₄-da la-ba-kur₂; “gi₄-ab” i₃-ĝal₂.
 1544	mu gu₂-ĝar-ra ulutim₂ uru₃-a
 1545	inim-pad₃-da ulutim₂ gu₂-ĝar-ra-bi-a: {0}. gen₆-na-e inim-pad₃-da teš₂-ba-bi šag₄ eš₂-gar₃ til-la-ka ib₂-gibil-e; kur₂-ra ki-ba u₃ CSS ku₄-ra ib₂-taka₄-taka₄.
-1546	gu₂-ĝar-ra ulutim₂ mu-tuku u₄-da EPUB-bi-a ba-uru₃. “gi₄-ab” i₃-ĝal₂.
-1547	me-lam₂-bi-e u₄ ba-gen₆-na dili-bi inim-pad₃-da ulutim₂ mu-tuku EPUB ib₂-kur₂-re. “uru₃-ab”-e ulutim₂ u₄-da ni₂-ba ib₂-dab₅-be₂; gu₂-ĝar-ra uru₃-a šu ur₃-ra-e CSS gen₆-na nu-ub-kur₂-re. igi BookProof u₃ niĝ₂-šag₄-ga šid-da ni₂-ba i₃-ĝal₂.
+1546	gu₂-ĝar-ra ulutim₂ mu tuku-a u₄-da EPUB-bi-a ba-uru₃. “gi₄-ab” i₃-ĝal₂.
+1547	me-lam₂-bi-e u₄ ba-gen₆-na dili-bi inim-pad₃-da ulutim₂ mu tuku-a EPUB ib₂-kur₂-re. “uru₃-ab”-e ulutim₂ u₄-da ni₂-ba ib₂-dab₅-be₂; gu₂-ĝar-ra uru₃-a šu ur₃-ra-e CSS gen₆-na nu-ub-kur₂-re. igi BookProof u₃ niĝ₂-šag₄-ga šid-da ni₂-ba i₃-ĝal₂.
 1548	gu₂-ĝar-ra gun₃ eš₂-gar₃ ni₂-ba ba-zi; gun₃-e dim₂-ma gen₆-na ib₂-us₂-e.
 1549	gu₂-ĝar-ra gun₃ ni₂-zu-ĝar-ra
 1550	me-lam₂ uru₃-a šu ur₃-ra-ab
-1551	šu-gu₂-sum su-ka
-1552	sar-ra su-ka: {0}
+1551	šu-gu₂-sum su
+1552	sar-ra su: {0}
 1553	ki-ĝar im-gid₂-da
 1554	gun₃ im-ma
 1555	ḫa-la dim₂-ma-ka
@@ -82,7 +82,7 @@
 1582	mu-šid gun₃ {0} ba-ḫul.
 1583	mu-šid me-lam₂ eš₂-gar₃-ra uru₃-a ba-ḫul: {0}.
 1584	me-lam₂ eš₂-gar₃-ra mu-dili zid, ulutim₂ 1 ḫe₂-a diri ḫe₂-a u₃ mu gu₂-sum {0}-ta nu-diri ib₂-kiĝ₂-kiĝ₂.
-1585	me-lam₂ eš₂-gar₃-ra-a inim-pad₃-da ulutim₂ mu-tuku nu-zid ḫe₂-a min₃-tab-ba ḫe₂-a i₃-ĝal₂.
+1585	me-lam₂ eš₂-gar₃-ra-a inim-pad₃-da ulutim₂ mu tuku-a nu-zid ḫe₂-a min₃-tab-ba ḫe₂-a i₃-ĝal₂.
 1586	nam-dub-sar
 1587	tur-ra
 1588	gibil
@@ -94,7 +94,7 @@
 1594	gu₂-ĝar-ra gun₃ dim₂-ma-ke₄ mu u₃ gun₃ šid 16-ta 5 ib₂-kiĝ₂-kiĝ₂.
 1595	eĝer eš₂-gar₃ BookProof-a ĝal₂ taka₄-a-ka dim₂-ma na-me la-ba-gen₆; ur₅-še₃ dim₂-ma libir-ra ki-bi-še₃ gi₄-gi₄-de₃ nu-ĝal₂.
 1596	eš₂-gar₃-e gun₃ dim₂-ma-bi ib₂-tuku.
-1597	im-sar dim₂-ma eš₂-gar₃-ra a-ra₂ {0} BookProof-e nu-ub-zu.
+1597	im-sar dim₂-ma eš₂-gar₃-ra a-ra₂ {0} BookProof-e šu nu-ub-te-ĝe₂₆.
 1598	ulutim₂ ki-bi-ĝar-ra im-ri-a kur₂-da suḫ₅-ḫa-ab.
 1599	ki-tum₃ .bpstyles ĝa₂-dub-ba ulutim₂-še₃ suḫ₅-ḫa-ab.
 1600	ḫi-ḫi-de₃ ulutim₂ 1 ḫe₂-a diri ḫe₂-a suḫ₅-ḫa-ab, ulutim₂ taka₄-a in-nu.
@@ -103,13 +103,13 @@
 1603	ku₄-ku₄-de₃ ulutim₂ 1 ḫe₂-a diri ḫe₂-a suḫ₅-ḫa-ab.
 1604	{0} ur₅-gin₇ nu-ub-da-ku₄-ku₄; gaba-ri daḫ-ḫa-ab, dib-ba-ab ḫe₂-a.
 1605	igi ulutim₂ ki-ba ki-bi ĝa₂-ĝa₂-še₃ im-šu {0} gen₆-na-ab, šub-ba-ab ḫe₂-a.
-1606	ĝa₂-dub-ba ulutim₂ nu-ub-da-šid-e: inim-pad₃-da mu-dili tuku CSS zu-a-da ib₂-kiĝ₂-kiĝ₂.
+1606	ĝa₂-dub-ba ulutim₂ nu-ub-da-šid-e: inim-pad₃-da mu-dili tuku CSS šu-ti-a-da ib₂-kiĝ₂-kiĝ₂.
 1607	ĝa₂-dub-ba ulutim₂-ke₄ kaskal kur₂ ib₂-kiĝ₂-kiĝ₂: libir-ra, igi-kar₂-ra, PDF, ama-sar kiĝ₂-ĝeš-ḫur-ra in-nu.
 1608	BookProof-bi-e ĝa₂-dub-ba ulutim₂ a-ra₂ 1 ib₂-šid-e, a-ra₂ {0} nu-ub-šid-e.
-1609	niĝ₂-dab₅-a kur₂-ra ulutim₂ ki-ba BookProof-e in-dim₂-ma ku₄-ku₄-de₃ nu-ĝal₂. igi-bi-še₃ nam-ulutim₂ ki-ba gen₆-na-ab.
-1610	ulutim₂ mu-tuku-e {0} {1}-a nu-ub-da-ĝa₂-ĝa₂, mu ĝarza dub-sar-ra kala-ga ib₂-diri-ga-še₃. niĝ₂-kur₂ na-me la-ba-gen₆.
+1609	niĝ₂-dab₅-a kur₂-ra ulutim₂ ki-ba BookProof-e ib₂-dim₂-ma ku₄-ku₄-de₃ nu-ĝal₂. igi-bi-še₃ nam-ulutim₂ ki-ba gen₆-na-ab.
+1610	ulutim₂ mu tuku-a-e {0} {1}-a nu-ub-da-ĝa₂-ĝa₂, mu ĝarza dub-sar-ra kala-ga ib₂-diri-ga-še₃. niĝ₂-kur₂ na-me la-ba-gen₆.
 1611	me igi-bar-ra nam-ulutim₂ ki-ba-ke₄ igi-še₃ ib₂-ĝa₂-ĝa₂-a dili-bi suḫ₅-ḫa-ab.
-1612	igi šu gibil-še₃ sa-ĝar-ra ulutim₂ mu-tuku ki-du ib₂-tuku-a dili-bi dab₅-ba-ab.
+1612	igi šu gibil-e-še₃ sa-ĝar-ra ulutim₂ mu tuku-a ki-du ib₂-tuku-a dili-bi dab₅-ba-ab.
 1613	{0} im-ri-a dub-ulutim₂ eš₂-gar₃ ni₂-ba-ka-am₃; mu im-ri-a ama-sar-ra kur₂-ra-ab.
 1614	ulutim₂ kiĝ₂ nu-tuku BookProof-a dim₂-ma dili-bi šu ib₂-da-ur₃-re. gaba-ri ni₂-ba tuku-de₃ ulutim₂ ku₄-ra tab-ba-ab.
 1615	ulutim₂-bi šag₄ eš₂-gar₃-ra-ka kiĝ₂ ib₂-tuku. igi šu ur₃-re-še₃ sa-ĝar-ra-bi-a ulutim₂ kur₂ gen₆-na-ab.
@@ -153,7 +153,7 @@
 1653	ĝeš-ḫur sa-ĝar-ra min₃-tab-ba šu ba-a ulutim₂-še₃ ku₄-ra-ab
 1654	sa-ĝar-ra sa₂-a: {0}
 1655	ulutim₂ sa₆-ga
-1656	šag₄ daĝal-bi-ka ĝeš-ḫur sa-ĝar-ra min₃-tab-ba na-me zid-de₃-eš₂ ulutim₂-še₃ nu-ub-da-ku₄-ku₄.
+1656	šag₄ daĝal-ba-ka ĝeš-ḫur sa-ĝar-ra min₃-tab-ba na-me zid-de₃-eš₂ ulutim₂-še₃ nu-ub-da-ku₄-ku₄.
 1657	daĝal u₃ a-ra₂ nam-sa₆-ga zid suḫ₅-ḫa-ab.
 1658	ĝeš-ḫur igi-še₃ ĝar-ra dab₅-ba-ab, mu ulutim₂ gibil-bi gen₆-na-ab.
 1659	ĝiskim du₁₁-ga daḫ-ḫe-de₃ sar-ra šag₄ me-dim₂ dili-a-ka dab₅-ba-ab, gi-dub-ba sar-ra su-ka ĝar-ra-ab ḫe₂-a.
@@ -164,7 +164,7 @@
 1664	mu dim₂-ma eš₂-gar₃-ra kur₂-ra-ab
 1665	dim₂-ma libir-ra eš₂-gar₃-ra ki-bi-še₃ gi₄-ab
 1666	kud im-gid₂-da
-1667	šid mu-šid-bi zag šid zu-a-ta ib₂-diri. šid-bi šag₄-dub-ba en₃ tar-ra-ab.
+1667	šid mu-šid-bi zag šid šu-ti-a-ta ib₂-diri. šid-bi šag₄-dub-ba en₃ tar-ra-ab.
 1668	ID sig₄ ib₂-kiĝ₂-kiĝ₂.
 1669	sig₄ “{0}” min₃-še₃ ba-sar.
 1670	sig₄ teš₂-bi ib₂-kiĝ₂-kiĝ₂, niĝin₂-na-am₃: {0}.
@@ -178,13 +178,13 @@
 1678	ki a₂-aĝ₂-ĝa₂ gub-ba ba-dim₂ ḫe₂-a ki-bi i₃-ne-eš₂ nu-ĝal₂ ḫe₂-a: {0}
 1679	a₂-aĝ₂-ĝa₂ šag₄-ga mu-dili ib₂-kiĝ₂-kiĝ₂.
 1680	a₂-aĝ₂-ĝa₂ šag₄-ga “{0}” mu-šid a₂-aĝ₂-ĝa₂-ka inim-pad₃-da ib₂-kiĝ₂-kiĝ₂.
-1681	a₂-aĝ₂-ĝa₂ šag₄-ga “{0}”-e a₂-ĝal₂ ama-sar-ra zu-a pad₃-de₃-dam.
+1681	a₂-aĝ₂-ĝa₂ šag₄-ga “{0}”-e a₂-ĝal₂ ama-sar-ra šu-ti-a pad₃-de₃-dam.
 1682	a₂-aĝ₂-ĝa₂ šag₄-ga “{0}” lu₂-kiĝ₂ a₂-ĝal₂ ama-sar-ra al-kiĝ₂-ĝa₂-še₃ nu-tuku.
 1683	saĝ-mu a₂-aĝ₂-ĝa₂ “{0}” u₃ “{1}” teš₂-bi-še₃ ib₂-šu₂.
 1684	a₂-aĝ₂-ĝa₂ mu-dili ib₂-kiĝ₂-kiĝ₂.
 1685	inim-pad₃-da a₂-aĝ₂-ĝa₂-ka ID ḫe₂-a ĝiri₃-lugud₂-da ḫe₂-a min₃-tab-ba-am₃: {0}
-1686	sig₄-e a₂-aĝ₂-ĝa₂ “{0}” ugu “{1}”-a ib₂-ĝa₂-ĝa₂, a₂-aĝ₂-ĝa₂ ḫe₂-a ki-bi ḫe₂-a nu-zu-a.
-1687	a₂-aĝ₂-ĝa₂ “{0}” sig₄-e ugu “{1}”-a 1-ta diri ba-ĝar.
+1686	sig₄-e a₂-aĝ₂-ĝa₂ “{0}” ugu “{1}”-a-ka ib₂-ĝa₂-ĝa₂, a₂-aĝ₂-ĝa₂ ḫe₂-a ki-bi ḫe₂-a nu-zu-a.
+1687	a₂-aĝ₂-ĝa₂ “{0}” sig₄-e ugu “{1}”-a-ka 1-ta diri ba-ĝar.
 1688	a₂-ĝal₂ dub-ba a₂-aĝ₂-ĝa₂-še₃ suḫ₅-ḫa-ab.
 1689	a₂-aĝ₂-ĝa₂-bi-še₃ a₂-ĝal₂ dub-ba “{0}” lu₂-kiĝ₂ 1-ta diri ib₂-dab₅-be₂.
 1690	sar-ra na-me
@@ -219,7 +219,7 @@
 1719	“ama-sar igi-bi-gin₇”-e zag-šu₄, me-te u₃ gu₂-sum ama-sar zid-bi ib₂-kiĝ₂-kiĝ₂. “sar-ra dalla e₃-a”-e sar-ra kab₂-du₁₁-ga-še₃ dalla e₃-a ib₂-kiĝ₂-kiĝ₂; sar-ra dul-la, zag-šu₄, script, mu-ĝar-ra im-gid₂-da u₃ mu-pad₃-da šag₄-ba nu-ĝal₂; ama-sar-ra-še₃ du-bi zag-šu₄ dal-ba-na ĝal₂-la ḫe₂-tuku.
 1720	ĝeš-ḫur inim-ma (.NET)
 1721	ki-bi ĝar-ra-ab…
-1722	ki-bi-ĝar-ra sar-ra ni₂-ba-am₃. mu-pad₃-da niĝ₂ Regex-e in-dab₅-ba BookProof-e nu-ub-zu. ki-bi-ĝar-ra dalla e₃-a-e ĝeš-keše₂ šag₄ mu-sar-ra ib₂-uru₃-e, sar-ra ĝar-ra si ib₂-sa₂-e; ama-sar igi-bi-gin₇ XHTML zid ḫe₂-taka₄.
+1722	ki-bi-ĝar-ra sar-ra ni₂-ba-am₃. mu-pad₃-da niĝ₂ Regex-e ib₂-dab₅-ba BookProof-e šu nu-ub-te-ĝe₂₆. ki-bi-ĝar-ra dalla e₃-a-e ĝeš-keše₂ šag₄ mu-sar-ra ib₂-uru₃-e, sar-ra ĝar-ra si ib₂-sa₂-e; ama-sar igi-bi-gin₇ XHTML zid ḫe₂-taka₄.
 1723	niĝ₂-šu ki-bi-ĝar-ra
 1724	ama-sar igi-kar₂-ra
 1725	kiĝ₂
@@ -295,6 +295,6 @@
 1795	{0} · {1} · niĝ₂-sa₂ sar-ra dalla e₃-a · {2} · ama-sar {3}:{4}
 1796	{0} · {1} · niĝ₂-sa₂ ama-sar-ra {2}:{3}
 1797	eĝer kiĝ₂-kiĝ₂ sar-ra dalla e₃-a-ka eš₂-gar₃ ba-kur₂. “pad₃-da-ab” min₃-kam kiĝ₂ ak-ab.
-1798	eĝer kiĝ₂-kiĝ₂-bi-ka ama-sar ba-kur₂. “pad₃-da-ab” min₃-kam kiĝ₂ ak-ab.
+1798	eĝer kiĝ₂-kiĝ₂-ba-ka ama-sar ba-kur₂. “pad₃-da-ab” min₃-kam kiĝ₂ ak-ab.
 1799	Enter-e a₂-aĝ₂-ĝa₂ dab₅-ba kiĝ₂ ib₂-ak-e · Esc-e ib₂-šu₂-e
 1800	a₂-aĝ₂-ĝa₂ sa₂-a

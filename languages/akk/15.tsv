@@ -3,7 +3,7 @@
 4203	Ṣimdat tasniqti ša inanna binīt taklimti annīta ul imaggar.
 4204	Ṣalmu ū arû annû taklimāti mādāti īšu. Lāma taklimta tunakkaru XHTML-šu tuqqin.
 4205	Būš ṣalmi ina iškāri annî petî usuq.
-4206	Lēʾu arâ ū šiṭra ša uznāti zīza ul ukâl.
+4206	Lēʾu arâ ū šiṭra ša ina uznāti zīzu ul ukâl.
 4207	Arû muššulu bītāti puḫḫurāti īšu; arâ balu bītāti puḫḫurāti muššil.
 4208	Nukkur ṭēm šimat pāni
 4209	Minât ṣalmi mīnū šalmūtu ša tikpī eli 0 lū šina, ū ana minīti ina ramānišu rīqā lizzizā.
@@ -20,22 +20,22 @@
 4220	Ana nukkur taklimti ṣalma ū arâ ṣabat.
 4221	Šiṭra ana rakāsi ṣabat, ū qan ṭuppi ina libbi riksi ša ibaššû šukun.
 4222	Ana zâzi qan ṭuppi ina bīti ša sidrī ū šiddī mādūti ikattamu šukun.
-4223	Ina maḫri qan ṭuppi ina libbi ištēn bīt arê šukun.
+4223	Ina rēši qan ṭuppi ina libbi ištēn bīt arê šukun.
 4224	Ana puḫḫuri šiṭra ina bītāti šitta ū mādāti ša arê ištēn ṣabat.
 4225	Minât arê eli 0 ina miṣir sidrī, šiddī u bītāti usuq; ina ašar šūrubi šiṭru lā ṣabit.
 4226	Bītātu ṣabtātu ina šikin rēši, miṣri ū ḫissāt rēši nakrā; arû ul ittakir.
 4227	Puḫḫuru mitḫarta ša bītāti šalmāti ina libbi ištēn kiṣir sidrī iḫaššeḫ; arû ul ittakir.
-4228	Arû sidra ištēn u šidda ištēn lū ukâl.
+4228	Arû sidra ištēn u šidda ištēn likīl.
 4229	Pitiq sidrī, šiddī ū bītāti puḫḫurāti ša arê annî lā edû ū lā gamir. Lāma qibât arê tušallaku ina Santakki nukkiršu.
 4230	Iškāru ṣalma ša taklimta īšû ul īšu.
 4231	Udduš ṣalam išdi
 4232	Udduš riksi išdi
 4233	Išdu, ṣibtu, liginnī kišitti ū ṣimdatu ittakrū. Ana qerbi ša inanna mutaqqin riksi tūrma piti.
-4234	Riksu ina liginni ša inanna uddušu. Turru kunukkī maḫrûti ušallam.
+4234	Riksu ina liginni ša inanna udduš. Turru kunukkī maḫrûti ušallam.
 4235	Išdu, ṣibtu, būšū ū ṣimdat tasniqti ittakrū. Ana qerbi ša inanna mutaqqin ṣalmi tūrma piti.
 4236	Ṣalmu u minût giṭṭī ina ištēt epišti uddušū. Turru kibis išdi maḫrâ ušallam.
 4237	Simāt ṣalmi ina liginni ša inanna uddušā. Turru kunukkī maḫrûti ušallam.
-4238	Arû ina liginni ša inanna uddušu. Turru qerebšu u pitiqšu maḫrâ ušallam.
+4238	Arû ina liginni ša inanna udduš. Turru qerebšu u pitiqšu maḫrâ ušallam.
 4239	Išdu, ṣibtu ū ṣimdat tasniqti ittakrū. Ana qerbi ša inanna mutaqqin arê tūrma piti.
 4240	Šutēšur ṣalmi šakin.
 4241	Ḫissat qerbi ana {0} ana liginni ruddât.
@@ -53,7 +53,7 @@
 4253	Taḫsisāt šapli šanîš manâ, ṭuppū: {0}.
 4254	Nasāḫ taḫsisti šapli
 4255	Arû ṣabtu itti sidrīšu u taklimtišu lippašiṭ?
-4256	Pitiq minûti ina liginni ša ištēniš uddušu. Turru ibašši; ana kunni šukunšu.
+4256	Pitiq minûti ina liginni ištēn udduš. Turru ibašši; ana kunni šukunšu.
 4257	Lāma pān PDF ana šimti tušallaku PDF ša ṣalam pānī pitēma pānīšu turuṣ.
 4258	Pān PDF {0} nība kanka tarṣa ul īšu; lāma šimta ištu libbišu tušerrebu turussu.
 4259	Nībū kankūtu mādūtu ana pān PDF {0} illakū; nība ina mutaqqin šimti usuq.
@@ -86,12 +86,12 @@
 4286	Puzzur dappi
 4287	Puzzur dappi (ina Tāmarti tūrma piti)
 4288	DOM
-4289	Šum nēbeḫ manzāzi {0} lā šalim ū adi šinīšu šaṭir.
+4289	Šum nēbeḫ manzāzi {0} ul šalim ū adi šinīšu šaṭir.
 4290	Šipru ina nēpeši annî
 4291	Šūtuq, neqelpê ū puzzur dappi
 4292	Nukkurtu ṣabittu jānu.
 4293	Nisqū ▾
-4294	Nisiq dappi ana {0}
+4294	Nisqū dappi ana {0}
 4295	Tēlīt CSS ša ummâni ana ṣibti, lāma têrēt šasê ana zīmi u rubbê. “Ballu” ša sadīrū ṣabtūtu šīmī nakrūti īšû.
 4296	Retê dappi
 4297	Kanāku
@@ -103,8 +103,8 @@
 4303	Ana barêšu ū šakān nabnītišu sadīra ṣabat.
 4304	Ṭēmu
 4305	Amār uṣurti · epišti iškāri jānu · šipru ina nēpeši annî
-4306	liginnū: {0}
-4307	marṣātu: {0}
+4306	Liginnū: {0}
+4307	Marṣātu: {0}
 4308	Rubbû
 4309	Ṣuḫḫuru
 4310	Ruddê kiṣri
@@ -118,7 +118,7 @@
 4318	Nukkur ašar šipri u nēbeḫi
 4319	Purussû arkāniš
 4320	Nadê kal tamšīlī
-4321	Šimat liginni ša nukkurāt išdi adīni lā šaknā ukallam. Šakānu kal liginnī gabarê uḫḫurūti, CSS u uznāti lā petâti qerbu, arki tasniqti ukān. Naṣāru šipra išaṭṭar; Šūṣû tamšīl gabarê išaṭṭar. Šakān liginni šipra ul inaṣṣar.
+4321	Šimat liginni ša nukkurāt išdi adīni lā šaknā ukallam. Šakānu kal liginnī gabarê uḫḫurūti, itti CSS u uznāti lā petâti, arki tasniqti ukān. Naṣāru šipra išaṭṭar; Šūṣû tamšīl gabarê išaṭṭar. Šakān liginni šipra ul inaṣṣar.
 4322	Petê išdī Gabarê
 4323	ḫiṭât parṣi
 4324	ḫiṭât parṣi jānu
@@ -138,7 +138,7 @@
 4338	liginnu balu ḫiṭât parṣi
 4339	Zikir šikitti
 4340	Šikittu dappī, minâti u tāmarāt išdi inaṣṣar. Itti biblāt libbika naṣrat u ina kal šiprī tušallakši.
-4341	Šikittu naṣirtu zikra annâ īšu. Naṣāru ušpâlši.
+4341	Šikittu naṣirtu zikra annâ īšu. Naṣāru ušpêlši.
 4342	Annû zikir šikitti ša BookProof. Zikra šanâ usuq.
 4343	Šikittu naṣirtu šanītu zikra annâ īšu.
 4344	Zikru arik.
@@ -183,15 +183,15 @@
 4383	Uznātu, kiṣrū u qibâtu ša ramāni
 4384	Uznātu ša ramāni
 4385	Uznātu ša BookProof
-4386	Ašar uznu ukallamu
+4386	Ašar uznu uktallamu
 4387	Ina muḫḫi
-4388	Ina “Uznātu šaniātu”
+4388	Ina “Uznātu šanâtu”
 4389	Puzzurat
 4390	Šurrû ina rīqi
 4391	Uznātu ana rēši
 4392	“Uznātu ana rēši” uznāt ašar šipri ša BookProof tūrma ukallam. “Šurrû ina rīqi” kal uznāti inassaḫ. Kilallān uznāti ša ramānika kīma šâtina inassaḫū, u Turru utâršināti.
 4393	Amār nēbeḫi ša uzni ṣabitti
-4394	Tamšīlu ša {0:g} šūzub · lā naṣir · Naṣāru ina qibītika šipra išaṭṭar
+4394	Tamšīlu ša {0:g} šūzub · ul naṣir · Naṣāru ina qibītika šipra išaṭṭar
 4395	Tamšīlū šūzubi nadû
 4396	Ašar šipri {0} peti. Qibâtušu ša annakam lā edâ u kalâ: {1}.
 4397	Ašar šipri itti biblāt libbi ul innaṣṣar.
@@ -205,7 +205,7 @@
 4405	Neqelpû
 4406	Puzzuru
 4407	Dappi {0} · {1}
-4408	Nisiq dappi
+4408	Nisqū dappi
 4409	Retû
 4410	Kullumu
 4411	Nasāḫ sikkati
@@ -232,7 +232,7 @@
 4432	Rubbê {0} · {1}
 4433	Ana rubbê iškāra ū PDF ṣabat.
 4434	Petû ezib, aššu mūšabu ittakir ū šaṭār giṭṭi ušarri.
-4435	Šipru ittakir inūma šupêl PDF ukannu. Tūrma piti.
+4435	Šipru ittakir inūma šupêl PDF tukannu. Tūrma piti.
 4436	Gabarû EPUB lū šū. Mūšabu ul ittakir.
 4437	Lāma petê šipri šanî šaṭār giṭṭi quʾʾi.
 4438	Edēl šipri
@@ -262,7 +262,7 @@
 4462	Giṭṭū qerbūtu
 4463	Šiprū qerbūtu
 4464	{0} dappi {1}
-4465	 Alkakātu kunnātu naṣrātu: tamšīlū {0}, {1} MiB; tamšīlū labīrūtu ša naksū: {2}. Tamšīlu ištēn lū irīaḫ, šumma eli miṣri rabi kīma šâtima.
+4465	 Alkakātu kunnātu naṣrātu: tamšīlū {0}, {1} MiB; tamšīlū labīrūtu ša naksū: {2}. Tamšīlu ištēn kajjāniš irīaḫ, šumma eli miṣri rabi kīma šâtima.
 4466	epišti iškāri kunnata aḫrīta šunni.
 4467	Šunnê nukkur liginni ṭuppi
 4468	nukkur liginni ša būši ša inanna šunni · alkakātu ištētma ana Santakki u Uṣurti.
@@ -278,14 +278,14 @@
 4478	Uṣṣi…
 4479	Epištu aḫrītu ul išlim: {0} Inūma libbaka šanîš epuš.
 4480	Šipru liginnī uḫḫurūti īšu: {0}, itti ḫiṭât parṣi: {1}. Ana barêšunu ū alāki ana šâšunu “Liginnū uḫḫurūtu” piti. Šakānu nukkurāt išdi ukān; Naṣāru šipra išaṭṭar.
-4481	Šipir {0}
+4481	{0}: šipru
 4482	Šipra uṣur u liginnī šalmūti šukun. Šūṣû epištu aḫītu.
 4483	Šipru nukkurāt qerbi uḫḫurāti ul īšu.
 4484	Šanîš šūṣû
 4485	Šanîš naṣāru
 4486	Ul innaṣir
 4487	Innaṣṣar…
-4488	● Lā naṣir
+4488	● Lā naṣru
 4489	Nanmurtu
 4490	Lāma iškāra annâ tanassaḫu liginnīšu šukun ū idi.
 4491	šakāni.

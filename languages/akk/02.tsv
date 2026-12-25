@@ -1,7 +1,7 @@
 301	ID kišitti ina išdi ša inanna ul ištēn: {0}
 302	ID kišitti ina išdi ša inanna ḫaliq: {0}
 303	Būšu annû ana šasêma: {0}
-304	Išdu paraṣ miḫṣāti “{0}” iqabbi, ša BookProof ul išassû. Giṭṭa ina UTF-8 uṣur ū paraṣ miḫṣāti edâ qibi. Mimma ul īrub.
+304	Išdu paraṣ miḫṣāti “{0}” iqabbi, ša BookProof lā išassû. Giṭṭa ina UTF-8 uṣur ū paraṣ miḫṣāti edâ qibi. Mimma ul īrub.
 305	Ḫissata ša iškāri annî gamirta šuṭur, balu birīti ina rēšīša ū qītīša.
 306	Šuruš XHTML
 307	Paraṣ XHTML
@@ -35,16 +35,16 @@
 335	Miḫiṣtu ina paraṣ miḫṣāti qabî lā šalmat.
 336	Qabê ašar zikrī lā šalim.
 337	Mīn pî '{0}' lā šalim.
-338	Giṭṭu '{0}' ul ippette, aššu nēpešu šanû ukâlšu.
+338	Giṭṭu '{0}' ul ippette, aššu nēpešu šanû ukallušu.
 339	Giṭṭu '{0}' ul innamir.
 340	Zittu ša ḫarrāni '{0}' ul innamir.
 341	Erēbu ana ḫarrāni '{0}' ul immaggar.
-342	Giṭṭu '{0}' ištu ulla ibašši.
+342	Giṭṭu '{0}' ina maḫri ibašši.
 343	Ḫarrānu '{0}' ū zittaša magal arkat.
 344	Kippatu ana šasêma: '{0}'
 345	Ina kippati ašru ana '{0}' ul imaṣṣi.
 346	Ina kippati ašru ul imaṣṣi.
-347	Arki qīt šiṭri šasû ul ile''i.
+347	Arki qīt šiṭri mimma ul iššassi.
 348	Rēš giṭṭi ina pisanni ḫepi.
 349	Šaṭāru aḫrû ša minût pisanni ul innamir.
 350	Nikkas CRC32 ša šiṭri petî itti ša pisannu iqabbû ul mitḫār.
@@ -65,10 +65,10 @@
 365	Šiknu '{0}' ul edi.
 366	Ḫissatu ana mīn puḫri {0} ša lā ibaššû.
 367	Ḫissatu ana zikir puḫri '{0}' ša lā ibaššû.
-368	Zikir puḫri lā šalim: ina miḫiṣti amati lū ušarri.
+368	Zikir puḫri lā šalim: ina miḫiṣti amati lišarri.
 369	Šikin puḫri ul edi.
-370	Adān regex ītiq adi miḫir gišḫurri ina šiṭri ubta''û. Annû ina šiṭri magal arki ū ina târi mâdi ibbašši, ša mīn šunnî ina qereb mīn šunnî, ḫissātu ana arki u mimma šanû ušabšû.
-371	Uṭṭētu {0} ina manzāzi {1} ištu paraṣ miḫṣāti qabî ana Unicode ul utarrā.
+370	Adān regex ītiq adi miḫir gišḫurri ina šiṭri ubtaʾʾû. Annû ina šiṭri magal arki ū ina târi mâdi ibbašši, ša mīn šunnî ina qereb mīn šunnî, ḫissātu ana arki u mimma šanû ušabšû.
+371	Uṭṭētu {0} ina manzāzi {1} ištu paraṣ miḫṣāti qabî ana Unicode ul iturrā.
 372	Nēpešu iqabbi: {0}
 373	Minût pisanni ḫepât.
 374	Mīn šumī ša qīt minût pisanni iqabbû itti mīn šumī ina minût pisanni ul mitḫār.
@@ -80,7 +80,7 @@
 380	2 išdū
 381	3 išdū
 382	Išdū
-383	Barê puḫri
+383	Barê illati
 384	Nasāq giṭṭi…
 385	Šiknū išdi
 386	Nasāḫ išdi
@@ -101,7 +101,7 @@
 401	Šiknū
 402	Nukkurātu kullumātu
 403	Ṭuppi ṭēm barê
-404	Puḫru
+404	Illatu
 405	Šasû šuma ana šumi
 406	Išdū ḫissati kullumūtu
 407	Kullum labīri ša ḫissati
@@ -111,9 +111,9 @@
 411	Labīru tūrma kullum.
 412	Ṣalmū PDF puzzurū. Itti šutēšurīšunu raksū.
 413	Ṣalmū PDF kullumū.
-414	Labīra ṭuḫḫi, arka tukallamšu.
-415	Ṣalmī PDF ṭuḫḫi, arka tukallamšunūti.
-416	Ašar šipri Šutamḫuru piti, išdī ḫissati ša ukallamū tanassaq.
+414	Labīra ṭuḫḫi, arkānu tukallamšu.
+415	Ṣalmī PDF ṭuḫḫi, arkānu tukallamšunūti.
+416	Ašar šipri Šutamḫuru piti, išdī ḫissati kullumūti tanassaq.
 417	Ezēbu
 418	Mīnu ša šikitti lū gamir u eli 0 lū rabi: {0}
 419	Edēlu
@@ -125,7 +125,7 @@
 425	Abālu…
 426	{0} · {1}
 427	Šakānu
-428	[birītu lā ḫepītu]
+428	[birītu dannatu]
 429	Pūḫī ša iššakkanū usuq
 430	Ašru ina išdi {0}: {1} · {2} → {3}
 431	HTML ša inanna
@@ -142,7 +142,7 @@
 442	Ana imitti
 443	Šakānu ina liginnī
 444	Šūṣê EPUB
-445	Maḫra gabarâ EPUB piti.
+445	Ina rēši EPUB gabarê piti.
 446	Nukkur zikri
 447	Tasniqtu
 448	Šutēšuru
@@ -186,7 +186,7 @@
 486	{0} · {1}
 487	pān EPUB {0}
 488	Barû
-489	Kullu būš HTML mutaqqinšu u liginnāšu išu. Ṣibtu, šaṭāru, ṭepû u nukkur sadīrī ina qereb giṭṭi šuāti ikkallū. Puḫḫur ū zâz giṭṭī EPUB qibīta aḫīta ša pitqi iḫaššeḫ, ša annakam ul ibaššû.
+489	Būš HTML ištēn ištēn mutaqqinšu u liginnašu īšu. Ṣibtu, šaṭāru, ṭepû u nukkur sadīrī ištu giṭṭi šuāti ul uṣṣû. Puḫḫur ū zâz giṭṭī EPUB qibīta aḫīta ša pitqi iḫaššeḫ, ša annakam lā ibaššû.
 490	Uznātu šanâtu
 491	Eklu
 492	Namru
@@ -206,7 +206,7 @@
 506	Lišān ṣâti
 507	Ina ramānišu
 508	Barê amati ina ṣâti
-509	Amata ina ṣâti ša ana lišānīša bablā ubaʾʾa. Giṭṭū šunūtima iššassû; amatu ana wiktionary.org illak enūma Petû ina Wiktionary takabbasuma. Amatu ša ina ṣâti lā ibaššû ul ḫiṭītu. Ṣâtu ša turaddû lišāna ša ina eqli Lišānu ileqqâ.
+509	Amata ina ṣâti ša ana lišānīša bablā ubaʾʾa. Giṭṭū šunuma iššassû; amatu ana wiktionary.org illak enūma Petû ina Wiktionary takabbasuma. Amatu ša ina ṣâti lā ibaššû ul ḫiṭītu. Ṣâtu ša turaddû lišāna ša ina eqli Lišānu šaknat ileqqâ.
 510	Amatu
 511	Buʾʾû
 512	Pišrū
@@ -246,17 +246,17 @@
 546	Ṣâtu
 547	Sadīra annâ ina Santakki nukkir, kunukkūšu ša XHTML innaṣṣarū.
 548	Sadīru ṣabtu ul ibašši.
-549	Šupêlu itê giṭṭī XHTML ul ittiq. Ina kulli giṭṭi aḫê šupēl.
+549	Šupêlu itê giṭṭī XHTML ul ettiq. Ina kal giṭṭī aḫê šupēl.
 550	Pān EPUB {0}
 551	 · #{0}
-552	Maḫra gabarâ EPUB ša uttakkaru piti.
+552	Ina rēši gabarâ EPUB ša uttakkaru piti.
 553	Mišḫātu ša šupêli ina {0} itrubā ū lā šalmā
 554	Mišḫātu ša šiṭri kullumi ina {0} itrubā
 555	Pūḫ ṣibti u qerbi ša regex ina šiṭir pūḫi ul edû. Šiṭra kīma šaṭru šukun, balu $1, ${{name}}, $&, $$ ū mimma ša kīma šunu.
 556	Buʾʾû ina šiṭri kullumi
-557	Šupêlu miḫiṣti Unicode ul izâz. Regex šutēšer, miḫṣāti gamrāti lū uttâ.
+557	Šupêlu miḫiṣti Unicode ul izâz. Regex šutēšer, miḫṣāti gamrāti limḫur.
 558	Šupêlu ina qereb gabarê ša uttakkaruma ibašši.
-559	Maḫra atīta ša buʾʾî ina gabarê ṣabat.
+559	Ina rēši atīta ša buʾʾî ina gabarê ṣabat.
 560	Mišiḫti šiṭri kullumi ana išdi kīniš ul raksat. Atâ tūrma šūlik.
 561	Gabarû uttakkir. Šupêla tūrma amur.
 562	Išdu uttakkir. Mimma ul uštepīl; tūrma amur: {0}
@@ -264,19 +264,19 @@
 564	Miḫru annû birīta ša BookProof iškunu ū itâ lā edâ ū lā gamra ša šiṭri ukâl. Šiṭra gamra ina qereb giṭṭi ṣabat u tūrma epuš.
 565	Išdu ša illaku. 
 566	{0} · {1} · {2} · {3}
-567	Šumū zaqpūtu ša tikpī qerba ša miḫra lā išû ukallamū. Šumū naddûtu ša tikpī birīta ša ana šutēšur šiṭri mitḫāri ruddât ukallamū.
+567	Šumū zaqpūtu ša tikpī qerba ša miḫra lā īšû ukallamū. Šumū nadûtu ša tikpī birīta ša ana šutēšur šiṭri mitḫāri ruddât ukallamū.
 568	Ṣalmu ša iškāri
 569	Ḫissat ṣalmi ana {0} ina Santakki amur.
 570	Ina pāni annî šiṭru ū ṣalmu ša ṣulmu elīšu izzazzu jānu.
 571	Ṣulmu ina pāni
-572	{0} ul ukallam.
+572	{0} ul uktallam.
 573	Binīta <{0}> ina Santakki piti, qerebša tammar.
 574	Šiṭir sadīri
 575	Mišḫātu ša bunnannê ina šumi: {0}
 576	Qan middati ša ṭuppi ina tikpī CSS
 577	Liginnu lā šaknu. 
 578	Ašar tašaṭṭaru luput, ū F2 kubus, šiṭra ṣabta tunakkar.
-579	Ṣalma annâ ṣabat, arka ina Šūrub ū nukkur ṣalmi išissu u taklimtašu nukkir.
+579	Ṣalma annâ ṣabat, arkānu ina Šūrub ū nukkur ṣalmi išissu u taklimtašu nukkir.
 580	{0} · kubru {1} · rupšu {2} · {3} · miḫṣātu: {4:N0}
 581	AaBbCc 0123 ČćĐđŠšŽž
 582	šapsu

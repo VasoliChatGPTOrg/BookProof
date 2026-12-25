@@ -1,18 +1,18 @@
 1	HTML
 2	+ {0}  {1}
 3	− {0}  {1}
-4	mu-sar kur₂-ra diri nu-dalla e₃-a: {0}.
+4	mu-sar kur₂-ra diri dalla nu-e₃-a: {0}.
 5	ĝiri₃-gub-ba ĝar-ra-ab
 6	šu-ti-a · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 7	gur-ra · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 8	niĝ₂-kur₂ {0}, ĝarza “{1}”, {2}-a: {3}. {4} zid-da igi-bi-ta: {5}; eĝer-bi-ta: {6}.
-9	niĝ₂-kur₂ {0}, ĝarza “{1}”, {2}-a: {3}. {4} zid-da igi-bi-ta: {5}; eĝer-bi-ta: {6}. inim dub-ulutim₂-ma “important” in-sar-ra inim gibil-ta ib₂-diri.
+9	niĝ₂-kur₂ {0}, ĝarza “{1}”, {2}-a: {3}. {4} zid-da igi-bi-ta: {5}; eĝer-bi-ta: {6}. inim dub-ulutim₂-ma “important” ib₂-sar-ra inim gibil-ta ib₂-diri.
 10	{0} ({1})
 11	kiĝ₂ ulutim₂-ma
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	suḫ₅-suḫ₅
 14	niĝ₂-kur₂ igi-še₃ ĝar-ra: {0}. me-dim₂ dab₅-ba: {1}. dub kur₂-ra: {2}. niĝ₂-kur₂ dub-ulutim₂-e ib₂-diri-ga: {3}.
-15	ĝarza us₂ mu-šid-bi-gin₇ kiĝ₂ ib₂-ak-e. ĝarza dili-dili-e me-te “style” me-dim₂ suḫ₅-suḫ₅-bi ba-ab-suḫ₅-a, dub šag₄-ga igi-kar₂-ra-ka, ib₂-kur₂-re; dub-ulutim₂ na-me šu nu-ub-tag-ge, niĝ₂-na-me nu-ub-ku₄-ku₄, kiĝ₂ nu-ub-ak-e. kiĝ₂ nu-gen₆-na niĝ₂-na-me nu-ub-kur₂-re; “gen₆-na-ab”-e niĝ₂-kur₂ šu-ti-a kiĝ₂ dili-še₃ ib₂-sar-re, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
+15	ĝarza us₂ mu-šid-bi-gin₇ kiĝ₂ ib₂-ak-e. ĝarza dili-dili-e me-te “style” me-dim₂ suḫ₅-suḫ₅-bi ib₂-suḫ₅-ḫe-a, dub šag₄-ga igi-kar₂-ra-ka, ib₂-kur₂-re; dub-ulutim₂ na-me šu nu-ub-tag-ge, niĝ₂-na-me nu-ub-ku₄-ku₄, kiĝ₂ nu-ub-ak-e. kiĝ₂ nu-gen₆-na-e niĝ₂-na-me nu-ub-kur₂-re; “gen₆-na-ab”-e niĝ₂-kur₂ šu-ti-a kiĝ₂ dili-še₃ ib₂-sar-re, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
 16	dub-ĝar-ra kab₂-du₁₁-ga kiĝ₂-ĝa₂-e ulutim₂ šag₄ mu-sar-ra šu nu-ub-ba-e, “gen₆-na-ab” ib₂-gur-re; igi-bi-še₃ dub-ĝar-ra kab₂-du₁₁-ga-ka šu ba-ab.
 17	me-te “style”
 18	nu-sar-ra
@@ -23,10 +23,10 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	suḫ₅-suḫ₅, XPath
 25	niĝ₂-kur₂ igi-še₃ ĝar-ra: {0}. me-dim₂ dab₅-ba: {1}. dub kur₂-ra: {2}. niĝ₂-kur₂ dur ib₂-kud-re₆-a: {3}.
-26	ĝarza us₂ mu-šid-bi-gin₇ kiĝ₂ ib₂-ak-e. ĝarza dili-dili-e me-dim₂ su dub šag₄-ga igi-kar₂-ra-ka ib₂-suḫ₅-ḫe, suḫ₅-suḫ₅ CSS-ta ḫe₂-a inim XPath “/”-ta saĝ ib₂-du₃-a-ta ḫe₂-a (mu me-dim₂-ma saĝ-mu h: ib₂-tuku); mu-bi ib₂-kur₂-re, ib₂-dul-e, ib₂-du₈-e, ib₂-zi-zi, me-te dili ib₂-kur₂-re ḫe₂-a. suḫ₅-suḫ₅-e dub igi ĝarza na-me kiĝ₂ nu-ak-a-še₃ ib₂-šid-e. script, event handler, niĝ₂ šag₄-ba si-ga u₃ mu-pad₃-da ki su₃-ra ib₂-gur-re; niĝ₂-kur₂ dur ib₂-kud-re₆-a šu nu-ub-da-te-ĝe₂₆. kiĝ₂ nu-gen₆-na niĝ₂-na-me nu-ub-kur₂-re; “gen₆-na-ab”-e niĝ₂-kur₂ šu-ti-a kiĝ₂ dili-še₃ ib₂-sar-re, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
+26	ĝarza us₂ mu-šid-bi-gin₇ kiĝ₂ ib₂-ak-e. ĝarza dili-dili-e me-dim₂ su dub šag₄-ga igi-kar₂-ra-ka ib₂-suḫ₅-ḫe, suḫ₅-suḫ₅ CSS-ta ḫe₂-a inim XPath “/”-ta saĝ ib₂-du₃-a-ta ḫe₂-a (mu me-dim₂-ma saĝ-mu h: ib₂-tuku); mu-bi ib₂-kur₂-re, ib₂-dul-e, ib₂-du₈-e, ib₂-zi-zi, me-te dili ib₂-kur₂-re ḫe₂-a. suḫ₅-suḫ₅-e dub igi ĝarza na-me kiĝ₂ nu-ak-a-še₃ ib₂-šid-e. script, me-te event, niĝ₂ šag₄-ga ĝar-ra u₃ mu-pad₃-da ki su₃-ra ib₂-gur-re; niĝ₂-kur₂ dur ib₂-kud-re₆-a šu nu-ub-da-te-ĝe₂₆. kiĝ₂ nu-gen₆-na-e niĝ₂-na-me nu-ub-kur₂-re; “gen₆-na-ab”-e niĝ₂-kur₂ šu-ti-a kiĝ₂ dili-še₃ ib₂-sar-re, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
 27	(ba-zi)
 28	ki-tum₃
-29	me-dim₂ suḫ₅-suḫ₅ ama-sar-ra-ke₄ ib₂-suḫ₅-ḫe-a, igi me-dim₂ dili-a-še₃, eĝer-bi-še₃, šag₄-bi-še₃ ḫe₂-a de₆-ab; me-dim₂ dili-bi suḫ₅-suḫ₅ ki-tum₃-ma-ke₄ dub dili-am₃-a ib₂-suḫ₅-ḫe. suḫ₅-suḫ₅ CSS ḫe₂-a inim XPath “/”-ta “(”-ta saĝ ib₂-du₃-a ḫe₂-a šu ba-ab-ti. kiĝ₂ nu-gen₆-na niĝ₂-na-me nu-ub-kur₂-re; ID me-dim₂-bi-da ib₂-du, dur ki-bi-še₃ ib₂-du.
+29	me-dim₂ suḫ₅-suḫ₅ ama-sar-ra-ke₄ ib₂-suḫ₅-ḫe-a, igi me-dim₂ dili-a-še₃, eĝer-bi-še₃, šag₄-bi-še₃ ḫe₂-a de₆-ab; me-dim₂ dili-bi suḫ₅-suḫ₅ ki-du-ke₄ dub dili-a ib₂-suḫ₅-ḫe. suḫ₅-suḫ₅ CSS ḫe₂-a inim XPath “/”-ta “(”-ta saĝ ib₂-du₃-a ḫe₂-a šu ib₂-te-ĝe₂₆. kiĝ₂ nu-gen₆-na-e niĝ₂-na-me nu-ub-kur₂-re; ID me-dim₂-bi-da ib₂-du, dur ki-bi-še₃ ib₂-du.
 30	{0}: {1} nu-ub-da-tum₃: {2}
 31	{0}: {1} → {2}; ID ib₂-du-a: {3}
 32	mu-sar de₆-a-ta u₃ mu-sar ĝar-ra-še₃
@@ -34,10 +34,10 @@
 34	niĝ₂ ib₂-tum₃-a igi du₈-de₃ “igi-bar-ra” kiĝ₂ ak-ab.
 35	suḫ₅-suḫ₅ me-dim₂ de₆-a-ke₄ eš₂-gar₃-ra niĝ₂-na-me nu-ub-suḫ₅-ḫe.
 36	ki
-37	eĝer ki-tum₃-ma-ka
-38	igi ki-tum₃-ma-ka
-39	saĝ ki-tum₃-ma-ka
-40	til ki-tum₃-ma-ka
+37	eĝer ki-du-ka
+38	igi ki-du-ka
+39	saĝ ki-du-ka
+40	til ki-du-ka
 41	niĝ₂ tum₃-dam
 42	me-dim₂ ib₂-tum₃: {0}; dub: {1}.
 43	ki-tum₃-e me-dim₂ 1-ta diri ib₂-suḫ₅-ḫe
@@ -64,11 +64,11 @@
 64	kiĝ₂ nu-gen₆-na
 65	{0} {1}
 66	kiĝ₂ nu-gen₆-na ba-gur: {0}
-67	niĝ₂-kur₂ ĝarza-ke₄ ib₂-ak-e-a igi du₈-de₃ “kiĝ₂ nu-gen₆-na” kiĝ₂ ak-ab. en-na ba-gen₆-na-še₃ niĝ₂-na-me nu-ub-kur₂-re.
+67	niĝ₂-kur₂ ĝarza-e ib₂-ak-e-a igi du₈-de₃ “kiĝ₂ nu-gen₆-na” kiĝ₂ ak-ab. en-na ba-gen₆-na-še₃ niĝ₂-na-me nu-ub-kur₂-re.
 68	ĝarza ugu gaba-ri igi-kar₂-ra-ka kiĝ₂ ib₂-ak-e…
 69	“{0}” dili-bi kiĝ₂ ba-ak; “gen₆-na-ab”-e niĝ₂-kur₂ šu-ti-a-bi dili-bi ib₂-sar-re.
 70	ĝarza dab₅-ba: kiĝ₂ nu-gen₆-na
-71	eĝer kiĝ₂ nu-gen₆-na-ka ĝarza ba-kur₂. niĝ₂-kur₂ ĝarza-bi-ne igi du₈-de₃ min₃-kam ak-ab.
+71	eĝer kiĝ₂ nu-gen₆-na-ka ĝarza ba-kur₂. niĝ₂-kur₂ ĝarza-bi igi du₈-de₃ min₃-kam ak-ab.
 72	niĝ₂-kur₂ igi-še₃ ĝar-ra: {0}. niĝ₂-sa₂: {1}. dub kur₂-ra: {2}. niĝ₂-sa₂ sug₄-ga dib-ba: {3}.
 73	↵
 74	gur-ra-ab
@@ -84,7 +84,7 @@
 84	ki-še₃ de₆-ab
 85	an-še₃ de₆-ab
 86	mu
-87	ĝarza en-na-bi-še₃ nu-ĝal₂. saĝ du₃-de₃ ĝarza daḫ-ḫa-ab.
+87	ĝarza en-na-bi-še₃ nu-ĝal₂. saĝ du₃-e-de₃ ĝarza daḫ-ḫa-ab.
 88	pad₃-da-ab
 89	ĝeš-ḫur inim-ma
 90	ĝarza zi-ga-ab
@@ -99,7 +99,7 @@
 99	inim til-la dili-bi
 100	ĝarza e₃-ab
 101	ĝarza ba-e₃: {0}, {1}-še₃.
-102	ĝarza us₂ mu-šid-bi-gin₇ ugu sar-ra dub šag₄-ga igi-kar₂-ra-ka kiĝ₂ ib₂-ak-e, ugu zag-šu₄-ka u₄-na-me nu. kiĝ₂ nu-gen₆-na niĝ₂-na-me nu-ub-kur₂-re; “gen₆-na-ab”-e niĝ₂-kur₂ šu-ti-a kiĝ₂ dili-še₃ ib₂-sar-re, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
+102	ĝarza us₂ mu-šid-bi-gin₇ ugu sar-ra dub šag₄-ga igi-kar₂-ra-ka kiĝ₂ ib₂-ak-e, ugu zag-šu₄-ka u₄-na-me in-nu. kiĝ₂ nu-gen₆-na-e niĝ₂-na-me nu-ub-kur₂-re; “gen₆-na-ab”-e niĝ₂-kur₂ šu-ti-a kiĝ₂ dili-še₃ ib₂-sar-re, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
 103	ĝarza ku₄-ra-ab
 104	ĝarza ba-ku₄: {0}, {1}-ta; “kiĝ₂ nu-gen₆-na” min₃-kam ak-ab.
 105	ĝarza la-ba-e₃: {0}
@@ -115,21 +115,21 @@
 115	 
 116	; 
 117	{0}: {1}
-118	dub šag₄-ga igi-kar₂-ra du₃-a-bi-a si-sa₂-a sar-ra OCR igi-še₃ ib₂-ĝa₂-ĝa₂. ĝarza dili-dili nu-kiĝ₂-ĝa₂-am₃ en-na kiĝ₂-ĝa₂ bi₂-ĝar-ra-še₃; ki nam-lu₂-inim-ma i₃-ĝal₂-la dili-bi-a niĝ₂-kur₂ igi-še₃ ib₂-ĝa₂-ĝa₂. inim-daḫ, dur u₃ ĝiskim sug₄-ga šag₄ ib₂-tuku-a nu-ub-kur₂-re. igi-bar-ra-e gaba-ri igi-kar₂-ra u₃ im-šu zid-bi ib₂-šid-e. niĝ₂-kur₂ dili-dili nam-lu₂-inim-ma-bi-da en₃ tar-ra-ab, eĝer-bi-ta šu-ti-a kiĝ₂ dili-še₃ gen₆-na-ab; “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
+118	dub šag₄-ga igi-kar₂-ra du₃-a-bi-a si-sa₂-a sar-ra OCR igi-še₃ ib₂-ĝa₂-ĝa₂. ĝarza dili-dili nu-kiĝ₂-ĝa₂-am₃ en-na kiĝ₂-ĝa₂ ba-ĝar-ra-še₃; ki nam-lu₂-inim-ma i₃-ĝal₂-la dili-bi-a niĝ₂-kur₂ igi-še₃ ib₂-ĝa₂-ĝa₂. inim-daḫ, dur u₃ ĝiskim sug₄-ga šag₄ ib₂-tuku-a nu-ub-kur₂-re. igi-bar-ra-e gaba-ri igi-kar₂-ra u₃ im-šu zid-bi ib₂-šid-e. niĝ₂-kur₂ dili-dili nam-lu₂-inim-ma-bi-da en₃ tar-ra-ab, eĝer-bi-ta šu-ti-a kiĝ₂ dili-še₃ gen₆-na-ab; “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
 119	sar ASCII (niĝ₂ ib₂-zi-zi)
-120	gu₂-sum ĝiskim-tuku ASCII-a ib₂-sar-re: đ dj-gin₇, ß ss-gin₇. niĝ₂-kur₂ dili-dili-e niĝ₂-zu ib₂-zi-zi, en-nu-uĝ₃ ib₂-tuku; inim sar ASCII nu-tuku, inim Cyrillic-gin₇, sar-ra-gin₇ ib₂-taka₄-taka₄.
+120	gu₂-sum ĝiskim tuku-a ASCII-a ib₂-sar-re: đ dj-gin₇, ß ss-gin₇. niĝ₂-kur₂ dili-dili-e niĝ₂-zu ib₂-zi-zi, en-nu-uĝ₃ ib₂-tuku; inim sar ASCII nu-tuku, inim Cyrillic-gin₇, sar-ra-gin₇ ib₂-taka₄-taka₄.
 121	{0} ⚠
 122	eme Serbiaᵏⁱ: Cyrillic → Latin
-123	sar-ra dub-sar-ra dub šag₄-ga igi-kar₂-ra du₃-a-bi-a ib₂-dili-e; zag-šu₄, me-te, inim-bar, šag₄-dub u₃ kaskal u₄-na-me nu. igi-bar-ra-e gaba-ri igi-kar₂-ra u₃ im-šu zid-bi ib₂-šid-e; niĝ₂-kur₂ dili-dili en₃ tar-ra-ab, šu-ti-a kiĝ₂ dili-še₃ gen₆-na-ab; “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
+123	sar-ra dub-sar-ra-še₃ dub šag₄-ga igi-kar₂-ra du₃-a-bi-a nam-dili ib₂-ak-e; zag-šu₄, me-te, inim-bar, šag₄-dub u₃ kaskal u₄-na-me in-nu. igi-bar-ra-e gaba-ri igi-kar₂-ra u₃ im-šu zid-bi ib₂-šid-e; niĝ₂-kur₂ dili-dili en₃ tar-ra-ab, šu-ti-a kiĝ₂ dili-še₃ gen₆-na-ab; “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
 124	nam-dili
 125	eme Serbiaᵏⁱ: Latin → Cyrillic
 126	ĝarza sar-ra-bi ib₂-us₂-e, inim min₃ nu-ĝal₂.
 127	ĝiskim du₁₁-ga, ĝiskim “…” u₃ dal du₃-a-bi ASCII-a ib₂-sar-re, ĝeš-kiĝ₂ niĝ₂ kur₂ šu nu-te-ĝe₂₆-da-še₃.
-128	ĝiskim ASCII
-129	sar-ra eme-bi eme Serbiaᵏⁱ-am₃ inim til-la-ta ib₂-bala-e. sar-ra eme kur₂-ra, inim kur-kur-ra, šid Roma, šag₄-dub u₃ kaskal sar-ra-gin₇ ib₂-taka₄-taka₄; lj, nj, dž inim min₃-a ḫe₂-a šid Roma ḫe₂-ĝal₂-la ḫe₂-a en-nu-uĝ₃-da ib₂-bala-e.
-130	ĝiskim du₁₁-ga, apostrof, dal u₃ ĝiskim “…” eme sar-ra-gin₇ ib₂-sar-re: eme Serbiaᵏⁱ „…“, eme Englandᵏⁱ “…”. sar-ra eme nu-tuku eme eš₂-gar₃-ra ib₂-us₂-e; ĝiskim tab-ba nu-tuku sar-ra-gin₇ ib₂-taka₄-taka₄.
-131	ĝiskim eme-gin₇
-132	sar-ra eme nu-sar-ra-bi u₃-bi bala-ab
+128	ĝiskim inim-ma dili-bi
+129	sar-ra eme-bi eme Serbiaᵏⁱ-am₃ inim til-la-ta ib₂-bala-e. sar-ra eme kur₂-ra, inim kur-kur-ra, šid Roma, šag₄-dub u₃ kaskal sar-ra-gin₇ ib₂-taka₄-taka₄; lj, nj, dž šag₄ min₃-a ḫe₂-a šid Roma ḫe₂-ĝal₂-la ḫe₂-a en-nu-uĝ₃-da ib₂-bala-e.
+130	ĝiskim du₁₁-ga, apostrophe, dal u₃ ĝiskim “…” eme sar-ra-gin₇ ib₂-sar-re: eme Serbiaᵏⁱ „…“, eme Englandᵏⁱ “…”. sar-ra eme nu-tuku eme eš₂-gar₃-ra ib₂-us₂-e; ĝiskim tab-ba nu-tuku sar-ra-gin₇ ib₂-taka₄-taka₄.
+131	ĝiskim inim-ma galam-ma
+132	sar-ra eme nu-sar-ra-bi-da bala-ab
 133	niĝ₂-kur₂ {0} ({1}), {2}-a: {3}. {4}
 134	{0} · {1}
 135	{0}: “{1}” · {2}
@@ -142,12 +142,12 @@
 142	niĝ₂-ĝar-ra uru₃-ab
 143	kud nu-ĝal₂
 144	igi-bi-ta kud im-gid₂-da
-145	im-gid₂-da a₂-zid-da-ta saĝ ib₂-du₃
-146	im-gid₂-da a₂-gub₃-bu-ta saĝ ib₂-du₃
+145	im-gid₂-da a₂-zid-da-ta saĝ ib₂-du₃-e
+146	im-gid₂-da a₂-gub₃-bu-ta saĝ ib₂-du₃-e
 147	 / 
 148	niĝ₂-sa₂ {0}: {1}, {2}-a, mu-sar {3}, us₂-sar {4}, me-dim₂ <{5}>, ᵍᵉˢ̌dim-gal #{6}. ama-sar sar-ra-gin₇ dalla ib₂-e₃-de₃; eš₂-gar₃ nu-ub-kur₂-re.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
-150	niĝ₂-ĝar-ra a-na ib₂-sa₂-e-a igi du₈-de₃ igi bar-ra-ab. igi-bar-ra-e niĝ₂-na-me nu-ub-kur₂-re.
+150	niĝ₂-ĝar-ra-e a-na ib₂-sa₂-e-a igi du₈-de₃ igi bar-ra-ab. igi-bar-ra-e niĝ₂-na-me nu-ub-kur₂-re.
 151	eĝer igi-bar-ra-ka niĝ₂-ĝar-ra ba-kur₂. niĝ₂-ĝar-ra-bi a-na ib₂-sa₂-e-a igi du₈-de₃ min₃-kam igi bar-ra-ab.
 152	dub us₂-šid-da igi-kar₂-ra du₃-a-bi-a, ki kišib₃-ra-e saĝ ki-ru-gu₂, kud im-gid₂-da, saĝ šid-da, alan saĝ-ĝa₂ u₃ niĝ₂-dili mu-šid saĝ-ĝa₂ ib₂-pad₃-de₃-a dalla ib₂-e₃-de₃. igi-bar-ra-e gaba-ri igi-kar₂-ra u₃ im-šu zid-bi ib₂-šid-e, niĝ₂-sa₂ dili-dili dub, mu-sar, us₂-sar u₃ me-dim₂-bi-da mu-šid-da ib₂-ĝa₂-ĝa₂. eš₂-gar₃-ra niĝ₂-na-me nu-ub-kur₂-re: “niĝ₂-ĝar-ra uru₃-ab”-e niĝ₂-ĝar-ra-bi dub-ĝar-ra kišib₃-ra-ka kiĝ₂ dili-še₃ ib₂-uru₃-e, “gi₄-ab” nu-banda₃-ke₄ ki-bi-še₃ ib₂-gi₄-gi₄. libir-ra u₄-na-me nu-ub-kur₂-re.
 153	ĝeš-keše₂ pad₃-da
@@ -155,8 +155,8 @@
 155	kun₅ mu-šid saĝ-ĝa₂ {0}
 156	ĝarza kud-da ({0})
 157	alan saĝ-ĝa₂, kišib₃-ra-ta zi-ga: {0}
-158	šid-da ki-ta saĝ ib₂-du₃
-159	ĝarza an-ta, {0}
+158	šid-da ki-ta saĝ ib₂-du₃-e
+159	dal an-ta, {0}
 160	saĝ ki-ru-gu₂: {0}. kud im-gid₂-da: {1}. niĝ₂-dili mu-šid saĝ-ĝa₂ kun₅-bi-gin₇: {2}. dub nu-šid-da: {3}.
 161	dub nu-šid-da
 162	ĝiri₃-gub CSS daḫ-ḫa-ab
@@ -196,7 +196,7 @@
 196	ĝiri₃-gub {0}-kam nu-kiĝ₂-ĝa₂-am₃.
 197	ĝiri₃-gub {0}-kam min₃-kam kiĝ₂ ib₂-ak-e.
 198	ĝiri₃-gub {0}-kam ĝeš-ḫur-ta ba-zi.
-199	niĝ₂ ĝiri₃-gub dili-dili-e in-ak-a; ĝiri₃-gub suḫ₅-ḫa ib₂-gen₆-ne₂
+199	niĝ₂ ĝiri₃-gub dili-dili-e ib₂-ak-a; ĝiri₃-gub suḫ₅-ḫa ib₂-gen₆-ne₂
 200	{0}. {1} · {2} · ĝarza: {3}
 201	{0}. {1} · {2} · ĝarza: {3} · nu-kiĝ₂-ĝa₂
 202	dub ĝiri₃-gub suḫ₅-ḫa-ke₄ kiĝ₂ ib₂-ak-e-a (na-me nu-suḫ₅-ḫa: dub šag₄-ga du₃-a-bi)
@@ -226,9 +226,9 @@
 226	ĝiri₃-gub kiĝ₂ ak-a 1 ḫe₂-a diri ḫe₂-a suḫ₅-ḫa-ab.
 227	ID {0} dub-bi-a kiĝ₂-ĝa₂ i₃-ĝal₂.
 228	mu ᵍᵉˢ̌dim-gal-la ID XML zid ḫe₂-am₃: saĝ-bi gu₂-sum ḫe₂-a “_” ḫe₂-a, eĝer-bi-ta gu₂-sum, šid, “-”, “.”, “_”.
-229	me-dim₂ šag₄ mu-sar-ra nu-sug₄-ga BookProof-e ib₂-zu-a du₈-de₃ suḫ₅-ḫa-ab.
-230	me-dim₂ dul-la šag₄ mu-sar-ra BookProof-e ib₂-zu-a suḫ₅-ḫa-ab.
-231	sar-ra dili-bi ḫe₂-a, nam-ulutim₂ zu-a ḫe₂-a, ulutim₂ ki-tum₃-ma-gin₇ ḫe₂-a suḫ₅-ḫa-ab.
+229	me-dim₂ šag₄ mu-sar-ra nu-sug₄-ga šu-ti-a du₈-de₃ suḫ₅-ḫa-ab.
+230	me-dim₂ dul-la šag₄ mu-sar-ra šu-ti-a suḫ₅-ḫa-ab.
+231	sar-ra dili-bi ḫe₂-a, nam-ulutim₂ šu-ti-a ḫe₂-a, ulutim₂ ki-du-gin₇ ḫe₂-a suḫ₅-ḫa-ab.
 232	sar-ra dub-dal-ba-na-ka gu₂-sum XHTML-e nu-ub-da-uru₃-e i₃-ĝal₂.
 233	niĝ₂ dub-dal-ba-na-ka zag-bi ib₂-diri. niĝ₂-dab₅ tur-ra se₃-ga-ab.
 234	dub-dal-ba-na-ka sar-ra se₃-ge-de₃ nu-ĝal₂.
@@ -249,23 +249,23 @@
 249	dub-ĝar-ra kab₂-du₁₁-ga kiĝ₂-ĝa₂-e ĝeš-keše₂ se₃-ga-bi šu nu-ub-ba-e.
 250	mu zag-šu₄ til-la kur₂-ra-ab
 251	mu zag-šu₄ saĝ-ĝa₂ kur₂-ra-ab
-252	mu šag₄ zag-šu₄ mu-sar-ra zu-a-ka ḫe₂-a, zag-šu₄ sa-ĝar-ra u₃ saĝ-sar-ra-ka ḫe₂-a kur₂-ra-ab. pisan ĝeš-keše₂ u₃ me-dim₂ kur₂-ra ama-sar-ra šu tag-ge-dam.
+252	mu šag₄ zag-šu₄ mu-sar-ra šu-ti-a-ka ḫe₂-a, zag-šu₄ sa-ĝar-ra u₃ saĝ-sar-ra-ka ḫe₂-a kur₂-ra-ab. pisan ĝeš-keše₂ u₃ me-dim₂ kur₂-ra ama-sar-ra šu tag-ge-dam.
 253	me-te me-dim₂-ma šu tag-ge-de₃ gi-dub-ba me-dim₂ su dub-ba-ka ĝar-ra-ab.
 254	sa-ĝar-ra us₂-sa ḫe₂-a, niĝ₂-dili mu-šid XHTML dili-a ḫe₂-a dab₅-ba-ab.
 255	šag₄-še₃ ḫe₂-a bar-še₃ ḫe₂-a tum₃-de₃ niĝ₂-dili mu-šid-da dab₅-ba-ab.
 256	igi-bi-še₃ šag₄ ama-sar-ra dul-e-de₃ dab₅-ba-ab.
 257	{0} min₃-še₃ ba-sar.
-258	{0} mu me-te-a zid nu, sa₁₀ zid nu.
+258	{0} mu me-te-a nu-zid ḫe₂-a sa₁₀ nu-zid ḫe₂-a.
 259	igi me-te-bi gen₆-ne₂-še₃ me-dim₂ ba-kur₂. “me-te” min₃-kam ĝal₂ taka₄-ab.
 260	ID {0} dub-bi-a kiĝ₂-ĝa₂ i₃-ĝal₂.
 261	{0} ID nu-zid-am₃; ID mu XML-am₃, ki-sug₄ nu-tuku, “:” nu-tuku.
 262	{0}-še₃ dur ḫe₂-a mu-pad₃-da ID ḫe₂-a ib₂-du: {1}; kur₂-ra-ab, ID-bi mu kur₂-ra-ab ḫe₂-a.
-263	dal šag₄ sa-ĝar-ra-ka ḫe₂-a, dal-ba-na lagab su-ka ḫe₂-a sa-gid₂-da-ka ḫe₂-a ib₂-du; šag₄ saĝ-sar, mu-šid, us₂-dal, nam-ulutim₂ mu-sar-ra-ka nu.
-264	me-dim₂-bi-a lagab ḫe₂-a niĝ₂ nu-zu-a ḫe₂-a i₃-ĝal₂; mu-bi ama-sar-ra kur₂-ra-ab.
-265	niĝ₂ šag₄ mu-sar-ra zu-a dili-bi, ama sa₂-a-ka, du₈-ḫa-ab.
+263	dal šag₄ sa-ĝar-ra-ka ḫe₂-a, dal-ba-na lagab su-ka ḫe₂-a sa-gid₂-da-ka ḫe₂-a ib₂-du; šag₄ saĝ-sar, mu-šid, us₂-dal, nam-ulutim₂ mu-sar-ra-ka in-nu.
+264	me-dim₂-bi-a lagab ḫe₂-a niĝ₂ šu nu-ti-a ḫe₂-a i₃-ĝal₂; mu-bi ama-sar-ra kur₂-ra-ab.
+265	niĝ₂ šag₄ mu-sar-ra šu-ti-a dili-bi, ama sa₂-a-ka, du₈-ḫa-ab.
 266	du₈-ḫa-e me-te ib₂-zi-zi: ID, eme, im-ri-a, mu-pad₃-da. igi-bi-še₃ ama-sar-ra šu tag-ga-ab.
-267	niĝ₂ šag₄ mu-sar-ra til-la dili-bi šag₄ su XHTML-ka dul-la-ab; me-dim₂ lagab u₃ me-dim₂ nu-zu-a ama-sar-ra šu tag-ge-dam.
-268	dub šag₄-ga EPUB-e ur₂ html, mu-ki XHTML-a, ib₂-kiĝ₂-kiĝ₂.
+267	niĝ₂ šag₄ mu-sar-ra til-la dili-bi šag₄ su XHTML-ka dul-la-ab; me-dim₂ lagab u₃ me-dim₂ šu nu-ti-a ama-sar-ra šu tag-ge-dam.
+268	dub šag₄-ga EPUB-ke₄ ur₂ html, mu-ki XHTML-a, ib₂-kiĝ₂-kiĝ₂.
 269	zag-šu₄ XML nu-til-la.
 270	us₂-sar šag₄ mu-sar dab₅-ba ama-sar-ra-ka suḫ₅-ḫa-ab.
 271	mu-sar šag₄ ama-sar u₄-da-ka suḫ₅-ḫa-ab.
@@ -293,7 +293,7 @@
 293	mu-pad₃-da niĝ₂-ĝal₂-la eš₂-gar₃ ĝal₂ taka₄-a-ba-še₃ dili-bi ki-ta ĝal₂ ib₂-taka₄-taka₄.
 294	ki-du mu-pad₃-da niĝ₂-ĝal₂-la eš₂-gar₃ ĝal₂ taka₄-a-ba in-nu: {0}
 295	niĝ₂-ĝal₂-la-bi mu-šid im-sar-ra EPUB igi-kar₂-ra-ka nu-ub-da-sar-re.
-296	šag₄ niĝ₂-ĝal₂-la igi-bi-še₃ saĝ du₃-de₃-dam.
+296	šag₄ niĝ₂-ĝal₂-la igi-bi-še₃ saĝ du₃-e-dam.
 297	mu-šid im-sar-ra-ka mu niĝ₂-ĝal₂-la-bi-še₃ sar-ra teš₂-bi nu-sa₂. igi šu tag-ge-še₃ šag₄-dub-ba si sa₂-ab.
 298	niĝ₂-ĝal₂-la nu-ĝal₂-la: {0}
 299	kaskal niĝ₂-ĝal₂-la bar eš₂-gar₃-ra-še₃ ib₂-du.

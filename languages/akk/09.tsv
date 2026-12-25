@@ -8,11 +8,11 @@
 2408	Pānu kanku arkû
 2409	Šutēšur šiṭir iškāri
 2410	Manzāzu
-2411	Parṣī ḫīp pāni
+2411	Parṣū ḫīp pāni
 2412	Manê pānī
 2413	Nesût pānī
 2414	Mišiḫti pānī
-2415	Têrēt pāni ruqqātu
+2415	Têrēt pāni atrātu
 2416	Minīt niāri
 2417	Têrēt sadīri ša kanāki
 2418	Šikin PDF
@@ -32,10 +32,10 @@
 2432	Manzāz kerki
 2433	Têrēt kerki
 2434	Minīt kerki
-2435	Kull nabnât išdi
+2435	Kulli nabnât išdi
 2436	Birītu arki, ša kanāki
 2437	Birītu maḫri, ša kanāki
-2438	Uddû minût rēšī
+2438	Uddê minût rēšī
 2439	Ašar minût rēšī
 2440	Šupêl miḫṣāti
 2441	Puḫḫur šumī
@@ -118,7 +118,7 @@
 2518	Office 2003
 2519	Kīdû
 2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} ša pāni
-2521	Gišḫurrī kibrī
+2521	Gišḫurrū kibrī
 2522	Imittu
 2523	Ṭuppi ummâni · kasû
 2524	Elû
@@ -131,7 +131,7 @@
 2531	Libnāt iškāri ša ana kanīki nukkurā: {0} (šiṭru {1}, pitqu {2}, nabnītu {3}).
 2532	Mimma kanīka annâ ul ikalla.
 2533	Atât tasniqti maḫri
-2534	Ša kanīk gabarê annî ina ṣimdati ša inanna ukallu, u ša kīma iškāru u ṣimdatu iqabbû ul ikkannaku. Mimma ul uttakkar.
+2534	Ša kanīk gabarê annî ina ṣimdati ša inanna ukallu, u ša kīma iškāru u ṣimdatu iqabbû lā ikkannaku. Mimma ul uttakkar.
 2535	Šiṭir iškāri ana sakikkê šūrubu
 2536	Taḫsistu: {0}
 2537	Šūṣê PDF pānī iškāri išaṭṭar.
@@ -143,19 +143,19 @@
 2543	Ṣimdatu {0}: pānū {1}, kerkū {2} (aḫī kerkī {3}).
 2544	Tasniqti maḫar kanāki
 2545	Šūdûtu: {0}
-2546	Minītu kīntu ibašši šumma mušālu tikpīšu kīniš iqabbi.
+2546	Minītu kittu ibašši šumma mušālu tikpīšu kīniš iqabbi.
 2547	arkatu
 2548	Ina šikitti atâtu: {0}.
 2549	Kerkū kepûtu aḫī kilallān iḫaššeḫū, u ṣimdatu aḫa ištēnma ikannak.
 2550	pānu
 2551	Ina kanīki pānū jānu.
 2552	Kibrū kāniki ina kerki eqel kanāki ul izzibū.
-2553	Kibrū kāniki, nesûtu kāniki u šimāt nakāsi ina kerki annî ašra ana pānī ul izzibū. Kerka rabâ ū kibrī ṣeḫrūti usuq.
+2553	Kibrū kāniki, nesût kāniki u šimāt nakāsi ina kerki annî ašra ana pānī ul izzibū. Kerka rabâ ū kibrī ṣeḫrūti usuq.
 2554	Kibrū eqla ana šiṭri ul izzibū.
-2555	Nesûtu kāniki pānī u atartašunu ana kibir kāniki ša kerki ušettaq: itti nesûti pānū {0} × {1} mm iḫaššeḫū, u eqel kanāki {2} × {3} mm šū. Nesûta ū kibrī kāniki ṣuḫḫir, ū pānī ana kerki šutamḫir; ina minīti kīnti mimma ul urabba.
+2555	Nesût kāniki pānī u atartašunu ana kibir kāniki ša kerki ušettaq: itti nesûti pānū {0} × {1} mm iḫaššeḫū, u eqel kanāki {2} × {3} mm šū. Nesûta ū kibrī kāniki ṣuḫḫir, ū pānī ana kerki šutamḫir; ina minīti kitti mimma ul urtabba.
 2556	Pānu {0} ina {1}
 2557	Pānu itti atartišu eqel kanāki ša kerki ittiq.
-2558	Kerku pānī annûti ina minītišunu ul inašši: pānū ša aḫi ištēn itti atartišunu {0} × {1} mm iḫaššeḫū, u eqel kanāki ša kerki {2} × {3} mm šū. Kerka rabâ, pānī īṣūti ana aḫi, kibrī kāniki ṣeḫrūti ū atarta ṣeḫerta usuq, ū pānī ana kerki šutamḫir; ina minīti kīnti mimma ul urabba.
+2558	Kerku pānī annûti ina minītišunu ul inašši: pānū ša aḫi ištēn itti atartišunu {0} × {1} mm iḫaššeḫū, u eqel kanāki ša kerki {2} × {3} mm šū. Kerka rabâ, pānī īṣūti ana aḫi, kibrī kāniki ṣeḫrūti ū atarta ṣeḫerta usuq, ū pānī ana kerki šutamḫir; ina minīti kitti mimma ul urtabba.
 2559	Tāmarti kanīki uštatersi…
 2560	{0} %
 2561	Aḫū kerkī ul uktallamū: pānū ša aḫi ištēn itti atartišunu {0} × {1} mm iḫaššeḫū, u kerku {2} × {3} mm ikannak.
@@ -189,23 +189,23 @@
 2589	Ḫâṭu…
 2590	Giṭṭa ana {0} usuq
 2591	Pāris pirsī
-2592	Uddû pirsī (XPath)
+2592	Uddê pirsī (XPath)
 2593	Birīt šiddī
 2594	Šiddū
 2595	Ina kanīki: šumu rīqu ša {0} em ina birīt sadīrī
 2596	Ina kanīki: mēlê šumi ša iškāri, {0} × minīt zīmi
 2597	Ina kanīki: birīt šumī {0} pt kīniš
-2598	Ina kanīki: mēlê šumi {0} × minīt zīmi, ana miṣri šaplî šūlû
+2598	Ina kanīki: mēlê šumi {0} × minīt zīmi, ana miṣri šaplî šūlu
 2599	Ina kanīki: birītu ina birīt sadīrī jānu
 2600	Ina kanīki: mēlê šumi {0} × minīt zīmi
-2601	Qībū kurûtu ša iškāri ša šinīssunu ukallū, aššum kanīku ul izâssunūti: {0}
-2602	Mēlê šumī ša iškāri ša itti miṣri šaplî ul šutamḫurū, aššum ana minīt zīmi ul šaknū: {0}
+2601	Qībū kurûtu ša iškāri ša šinīssunu ukallū, aššum kanīku lā izâssunūti: {0}
+2602	Mēlê šumī ša iškāri ša itti miṣri šaplî lā šutamḫurū, aššum ana minīt zīmi lā šaknū: {0}
 2603	Mēlê šumī ša parṣī u nabnât iškāri ša ana miṣri šaplî šūlû: {0}; iškāru ukâlšunūti
 2604	Ina kanīki: birītu maḫar sadīri sadīri u arkišu
 2605	Simāt style ša iškāri ša kanīku izzibu: {0}; iškāru ukâlšināti
 2606	Ina kanīki ul illeqqe adi {0} illaku
 2607	Tamšīlū
-2608	Kull minâti naktami
+2608	Kulli minâti naktami
 2609	Ṣalam pūḫi itti minâtīšu ana eqel šiṭri ušamḫar; šumma kali, ṣalmu eqla umalla. Pān naktami ša iškāri kīma iškāru ušabnûšu ikkannak.
 2610	Ṣalam pūḫi ša naktami
 2611	Giṭṭi PNG, JPEG, GIF ū WebP ina nēpeši annî, ana kanīkima: ṣimdatu ḫarrānšu ukâl, u ṣalmu ana šipri u ana EPUB ul umtaššal. Naktam iškāri ina ašar šipri Šūpû naktam iškāri unakkar.
@@ -213,11 +213,11 @@
 2613	Neḫelṣû ana kerki
 2614	Šimāt nakāsi u kepî
 2615	Šamāt riksī ina tāmarti
-2616	Kull kibsī qablûti ša tersīti
-2617	PDF lā ṣuḫḫuru
+2616	Kulli kibsī qablûti ša tersīti
+2617	PDF lā kapṣu
 2618	Tuqqun rikis amati ša OCR ina qīt šumi
 2619	Amāti ša rikis amati ina qīt šumi iprusu upaḫḫar.
-2620	Uddû rēšī balu bunnannê
+2620	Uddê rēšī balu bunnannê
 2621	Leqê kibrī @page ša ṭuppi
 2622	Kibrū @page ša iškāri ileʾʾû; kibrū ṣimdati pūḫšunu.
 2623	Pānu u arkatu
@@ -225,8 +225,8 @@
 2625	Uḫḫuz qinni zīmi zakri
 2626	Uḫḫuzu ina zakût zīmi inneppuš.
 2627	Paraṣ miḫṣāti ša išdi
-2628	Ina abāl išdi illeqqe; šiṭir EPUB petî šanîš ul iptaššar.
-2629	Šupêl nēreb entity ina CSS
+2628	Ina abāl išdi illeqqe; šiṭir EPUB petî šanîš ul ippaššar.
+2629	Šupêl nēreb zikir pūḫi ina CSS
 2630	Mēlê šumi kīnu (0 = ina ramānišu)
 2631	Petê qībī CSS kurûti ina tēlīti qablîti
 2632	CSS atru (ana kanākima)
@@ -238,7 +238,7 @@
 2638	Napê qībī zīmi
 2639	Napê kibrī
 2640	Napê birīti qerbīti
-2641	Zīm šiṭri
+2641	Zīm šiṭir libbi
 2642	Miḫṣātu ṣamdātu ša zīmi
 2643	Gišḫur šum šapli
 2644	Birīt šum šapli
@@ -256,7 +256,7 @@
 2656	Ana sidir bītāt pānī: sidrū pānī kī maṣi ina aḫi ištēn ša kerki izzazzū.
 2657	Kibir kasê qerbû
 2658	Ašar kibri qerbî
-2659	Ina muḫḫi kibir kasê ana kibri elî ša pāni pāni uraddi, ana iškāri ū lēʾi ša ina itêšu elî kasû.
+2659	Ina muḫḫi kibir kasê ana kibri elî ša pāni pāni uradda, ana iškāri ū lēʾi ša ina itêšu elî kasû.
 2660	Kibir kāniki dannu
 2661	Gišḫur šum muḫḫi
 2662	Birīt šum muḫḫi
@@ -266,22 +266,22 @@
 2666	Sidir pānī
 2667	Nēreb šumi rēštî
 2668	Rēš minût amāti
-2669	Rēš minût amāti kanikti ša ina iškāri kiṣra ul īšû u arki ṭuppi aḫrî izzazzu. Minût amāti ina kiṣir iškāri rēš kiṣri šuāti ukâl. Šumma ul šakin, rēšu amat minût amāti ina lišān tēlīti šū. Rīqu rēša ul ikannak.
+2669	Rēš minût amāti kanikti ša ina iškāri kiṣra lā īšû u arki ṭuppi aḫrî izzazzu. Minût amāti ina kiṣir iškāri rēš kiṣri šuāti ukâl. Šumma lā šakin, rēšu amat minût amāti ina lišān tēlīti šū. Rīqu rēša ul ikannak.
 2670	{0} ultu CSS ša iškāri
 2671	kajjānu {0}
 2672	{0} ultu unūt tēlīti
 2673	Ṣimdat unūt išdi
 2674	Minâtu ša išdi ša ana unūti šaknā kī ippaššarā.
-2675	Uddû gišḫurrī qaddi
-2676	Kull miḫṣāti ṣamdāti ša Unicode
-2677	Kull rēši itti sadīri arkî
-2678	Mitḫāriš kull sadīrī
+2675	Uddê gišḫurrī qaddi
+2676	Kulli miḫṣāti ṣamdāti ša Unicode
+2677	Kulli rēši itti sadīri arkî
+2678	Mitḫāriš kulli sadīrī
 2679	Birīt šumī
 2680	Šutēšur arê šikitti ana sidri
 2681	Arû ša ṭēmi balu nasāqi šūpî matīma ul ippaṭṭarū.
 2682	Zâz amāti arkāti
 2683	Gišḫur kibrī
-2684	Gišḫurrū parṣū, ul kittāt niāri. Nukkur itê kibrī ša ramāni utâr. Kibir kasê ana itê qerbî uraddâ, ū ana elî ašar ašaršu kīam iqabbû.
+2684	Gišḫurrū parṣū, ul kittāt niāri. Nukkur itê kibrī ša ramāni utâr. Kibir kasê ana itê qerbî urtadda, ū ana elî ašar ašaršu kīam iqabbû.
 2685	Pūḫ ummâni
 2686	Rīqu ṭēm iškāri ileqqe.
 2687	Pūḫ ummâni ana sadāri

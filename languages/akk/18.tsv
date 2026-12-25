@@ -1,5 +1,5 @@
 5101	Lišān binīti ṣabitti…
-5102	Ana šurrî EPUB piti
+5102	Ana šurrê EPUB piti
 5103	Šimat BookProof uṣurta ša šiddī ul īšu.
 5104	Šimat BookProof apti tāmarti kajjānta ša 24 lū īšu.
 5105	Minût amāt Serbīti ina BookProof annî ḫalqat.
@@ -8,7 +8,7 @@
 5108	Ḫiṭītu lā edûtu ša Exception ul šī: {0}
 5109	UTF-8
 5110	UTF-8 ina šakāni
-5111	Ṣimdat tasniqti ittakrat · tasniqtu u Šūṣû ušallakūši · ana naṣāriša šipra uṣur
+5111	Ṣimdat tasniqti ittakir · tasniqtu u Šūṣû ušallakūši · ana naṣāriša šipra uṣur
 5112	Tasniqtu: {0}
 5113	Epišti unūti ū ṭuppi ša inanna quʾʾi.
 5114	XHTML
@@ -27,15 +27,15 @@
 5127	Šutamḫuru u šikittu inneppušū…
 5128	Issanniq…
 5129	Pān PDF uktallam…
-5130	Ubtaʾʾâ…
+5130	Ubtaʾʾa…
 5131	epišti BookProof
 5132	Buʾʾû ašar kalāma (Shift adi šinīšu); qibâtuma: {0}
 5133	Šimāt pānī kankūti ša iškāri ramānišu (doc-pagebreak) itti nībīšina ukallam. BookProof ḫīp pāni matīma ul ibanni: iškāru balu šimāti mimma ul ukallam.
 5134	macOS tamšīl BookProof annâ ša kunukka lā īšû ikla. Šumma išissu taklāta, tamšīlu annûma lippeti? [y/N]
 5135	Lāma petê tamšīli annî ša ištu šēti ilqû, ana barêšu u magārišu BookProof.sh ina Terminal šūlik.
-5136	Šurrû BookProof ezib.
-5137	macOS tamšīl BookProof annâ ul imgur. Biri šumma pisannašu tunakkar, arkišu BookProof.sh tūrma šūlik.
-5138	Sanāq šulum giṭṭī ša naruqqi BookProof ul išlim. Pišra eliš biri, arkišu tamšīla ešša ištu mūṣî kīni ša GitHub leqēma piti.
+5136	Šurrê BookProof ezib.
+5137	macOS tamšīl BookProof annâ ul imgur. Biri šumma pisannašu tunakkar, arkānu BookProof.sh tūrma šūlik.
+5138	Sanāq šulum giṭṭī ša naruqqi BookProof ul išlim. Pišra eliš biri, arkānu tamšīla ešša ištu mūṣî kīni ša GitHub leqēma piti.
 5139	Tēdīq BookProof
 5140	Zēru
 5141	{0} {1}
@@ -51,7 +51,7 @@
 5151	Nēbeḫu
 5152	Šiṭru ṣabtu jānu
 5153	Ana šiṭri ša bunnannûšu ina simat style ū ina kimat bunnannê banīti šaknū pirka šaplâ išakkan, ul ana šiṭri ša nabnâti ša zikra īšâma ireddû. Šimātu ana iškāri matīma ul irrubā.
-5154	Šiṭra ša ina birīt iškārī šutamḫurūti nakru išimmit. Kalê šimāti šutamḫura, nappâtišu u nukkurta ṣabitta inaṣṣar; šimātu ana iškāri matīma ul irrubā.
+5154	Šiṭra ša ina birīt iškārī šutamḫurūti nakru išammit. Kalê šimāti šutamḫura, nappâtišu u nukkurta ṣabitta inaṣṣar; šimātu ana iškāri matīma ul irrubā.
 5155	{0} ištu šipri linnasiḫ?
 5156	Udduš šaṭārī ištu Zotero
 5157	Mēlê šumi
@@ -67,19 +67,19 @@
 5167	Ḫissātu / Šitʾālu
 5168	Petû ana kalāma
 5169	Alāk ramāni
-5170	Bānû ašar šipri
+5170	Bāni ašar šipri
 5171	Ašar šipri {0}
 5172	Ašar šipri {0} ina maḫri peti.
 5173	Atû ašrī ša Gabarû {0} inambû ukallam: {1}.
-5174	Zēr buʾʾê {0} lā šalim ū adi šinīšu šaṭir.
-5175	Šaṭār {0} ina minût qibât BookProof lā šalim ū adi šinīšu šaṭir.
-5176	Šaṭār {0} ina nēbeḫi lā šalim ū adi šinīšu šaṭir.
-5177	Šaṭār ašar šipri {0} ḫaliq, adi šinīšu šaṭir ū lā šalim.
+5174	Zēr buʾʾê {0} ul šalim ū adi šinīšu šaṭir.
+5175	Šaṭār {0} ina minût qibât BookProof ul šalim ū adi šinīšu šaṭir.
+5176	Šaṭār {0} ina nēbeḫi ul šalim ū adi šinīšu šaṭir.
+5177	Šaṭār ašar šipri {0} ḫaliq, adi šinīšu šaṭir ū ul šalim.
 5178	Ašar šipri ša zikiršu {0}, ū ša muʾaddûšu ištēnma, ina maḫri naṣir. Lištapêl, ū kilallān ina zikri itti mīni linnaṣrū?
 5179	Šupêlu
 5180	Naṣār kilallīn
 5181	Ina šaṭār kunukki zikrī, simāti, kimāti, ID u riksī ša XHTML iqabbi. Adi milka tanassaqu mimma ul irrub; {0}+Space milkī kajjāniš irriš.
-5182	Šurrû rēštû ina macOS: BookProof.sh ina Terminal šūlik. BookProof annû kunuk Apple Developer ID ul īšu u ina maḫar Apple ul šaṭir. macOS nēpeša balu kunukki ša ištu šēti leqû minde “ḫepi” iqabbi. BookProof.sh kal giṭṭī ša naruqqi isanniq, arkišu lāma BookProof.app annâma ipaṭṭaru išâl. Tamšīla ša išissu taklātama mugur. Arki magāri BookProof.app kīma kajjāni ippette.
+5182	Šurrû rēštû ina macOS: BookProof.sh ina Terminal šūlik. BookProof annû kunuk Apple Developer ID ul īšu u ina maḫar Apple ul šaṭir. macOS nēpeša balu kunukki ša ištu šēti leqû minde “ḫepi” iqabbi. BookProof.sh kal giṭṭī ša naruqqi isanniq, arkānu lāma BookProof.app annâma ipaṭṭaru išâl. Tamšīla ša išissu taklātama mugur. Arki magāri BookProof.app kīma kajjāni ippette.
 5183	Ṣimdatu
 5184	Têrēt pāni
 5185	Kasû
@@ -108,7 +108,7 @@
 5208	Amār kanāki
 5209	Mūṣû annû unūt ḫissāti ul īšu.
 5210	Mūṣû annû Zotero ul īšu.
-5211	Šaṭār dappi {0} lā šalim ū adi šinīšu šaṭir.
+5211	Šaṭār dappi {0} ul šalim ū adi šinīšu šaṭir.
 5212	Dappu annû ina mūṣî annî ul šakin.
 5213	Šutamḫur mūṣî
 5214	Abāl girginak išdī
@@ -120,13 +120,13 @@
 5220	Rikis API šēti ša Zotero
 5221	Minût amāt BookProof {0} ina {1} šiṭra ul īšu
 5222	EPUB 2 sidir šasê ana šum NCX ša minût giṭṭī iḫaššeḫ.
-5223	NCX ša EPUB 2 minût alāki ša ištēn šuma ū eli ištēn īšû lū ukâl.
+5223	NCX ša EPUB 2 minût alāki ša ištēn šuma ū eli ištēn īšû likīl.
 5224	EPUB 2 binât XHTML annâti ul īde: {0}.
 5225	EPUB 3 ina minût giṭṭī šuma ištēnma ša šikna nav īšû iḫaššeḫ.
-5226	Ṭuppi alakti ša EPUB 3 binīt nav ša toc lū ukâl.
+5226	Ṭuppi alakti ša EPUB 3 binīt nav ša toc likīl.
 5227	Parṣū EPUB annûtu naruqqa OPF šalma iḫaššeḫū.
 5228	Parṣū nasqūtu pî naruqqi {0} iḫaššeḫū. Ša innamru: {1}.
-5229	Ṭuppū nabnīti šūrubūtu barâ ina qāti iḫaššeḫū; būšū ša ina libbišunu ul ubbalū.
+5229	Ṭuppū nabnīti šūrubūtu barâ ina qāti iḫaššeḫū; būšū ša ina libbišunu ul ibbabbalū.
 5230	URL ša CSS ana kīdi iškāri illak.
 5231	{0}: parṣī content/counter aḫê ina nukkurāt amāti biri.
 5232	Ṭēm iškāri: {0}
@@ -150,7 +150,7 @@
 5250	Alāku ina EPUB
 5251	Pî naruqqi EPUB
 5252	Ēpiš epišti
-5253	URL ša uššallaku
+5253	URL ša uštallaku
 5254	Būš CSS ša kīdi
 5255	Būšu ša kīdi
 5256	Taḫsisti šapli ruddât
@@ -192,7 +192,7 @@
 5292	Šakān liginnī annûti {0} ušerreb. Liginnī tuqqin; naṣrū u iškāru ul ittakir.
 5293	Ṣimdat tasniqti {0} ul īšu.
 5294	Bunnannû muššulūtu ša ina šumi kunukka lā edâ ukallū.
-5295	Kal sidir šupêli šiddī šalāšat ša uznāti zīzū iḫaššeḫ.
+5295	Kal sidir šupêli šiddī šalāšat ša ina uznāti zīzū iḫaššeḫ.
 5296	Amatu {0} pūḫī ša aḫāmeš nakrū īšu: {1}.
 5297	Ana ruddê ṣulmi ina muḫḫi sadīri eṣir.
 5298	Lišāna šalimta, amat išdi ištēt u pūḫa šalma šuṭur.
@@ -201,12 +201,12 @@
 5301	Têrēt tuqqun šikin šiṭri ul šalmā.
 5302	Šiṭra lā rīqa u pūḫa šalma kīma old => new šuṭur.
 5303	Atītu pūḫa annâ ul iqabbi.
-5304	Ina maḫri šiṭra ana mukallimti ṣabat.
+5304	Ina rēši šiṭra ana mukallimti ṣabat.
 5305	Lāma amāri tuqqunta ištēt ū eli ištēt ṣabat.
 5306	Ana tuqqun šimāt qabê, rakās amāti ū OCR kunuk lišāni šalma usuq.
 5307	Bīt niṣirti ša nēpeši erišta iskip ū ul ušallim.
 5308	Bīt niṣirti ša nēpeši ina adanni ul īpul.
-5309	Zikir niṣirti ištu 1 adi 64 miḫṣāt ASCII, mīnī, rikis amati, pirkī šaplûti ū tikpī ukâl.
+5309	Zikir niṣirti ištu 1 adi 64 miḫṣāt ASCII, mīnī, riksī amati, pirkī šaplûti ū tikpī ukâl.
 5310	Nēpešu annû bīt niṣirti dannu ul īšu; niṣirtu ul naṣrat.
 5311	Girginak ḫissāti ina šikni ša BookProof lā išassû īpul.
 5312	Girginak ḫissāti ša paššūri ištu nēpeši annîma iššassi.
@@ -224,13 +224,13 @@
 5324	Zotero ina nēpeši annî ubtaʾʾa…
 5325	Zotero illak u girginakkašu iššassi.
 5326	Zotero ina nēpeši annî ul illak.
-5327	Zotero 7 ū arkâ šūlik, arkišu tūrma siniq.
+5327	Zotero 7 ū arkâ šūlik, arkānu tūrma siniq.
 5328	Zotero illak, girginakkašu ana nēpešī šanûti ana šasê ul inaddin.
-5329	Ina Zotero Settings piti, Advanced usuq u “Allow other applications on this computer to communicate with Zotero” šūlik, arkišu tūrma siniq.
+5329	Ina Zotero Settings piti, Advanced usuq u “Allow other applications on this computer to communicate with Zotero” šūlik, arkānu tūrma siniq.
 5330	Pû ša Zotero annû ina šikni ša BookProof lā išassû ippal.
-5331	Zotero ū BookProof uddiš, arkišu tūrma siniq.
+5331	Zotero ū BookProof uddiš, arkānu tūrma siniq.
 5332	Mimma šanû ašar Zotero išemmû īpul.
-5333	Nēpeša ša bāba 23119 iṣbatu edil ū Zotero tūrma šūlik, arkišu tūrma siniq.
+5333	Nēpeša ša bāba 23119 iṣbatu edil ū Zotero tūrma šūlik, arkānu tūrma siniq.
 5334	BookProof ištu Zotero ina nēpeši annî išassima u girginakkaka matīma ul unakkar. Paṭāru kal šaṭārī u nisḫī ša ina šipri ibaššû inaṣṣar.
 5335	Zotero rakis.
 5336	Zotero paṭir; nisḫū naṣrūtu ul ittakrū.
@@ -245,9 +245,9 @@
 5345	Šaṭārū kullumū: {0} ina {1}.
 5346	Zotero ul ippal. Šaṭārū ša ina maḫri šasû kullumū: {0} ina {1}.
 5347	Zotero ul ippal, u ina šaṭārī ša ina maḫri šasû miḫru jānu.
-5348	Šaṭāru maḫru ul ibašši.
+5348	Šaṭāru mitḫāru ul ibašši.
 5349	{0} · ina šipri
-5350	Ina maḫri Zotero rukus.
+5350	Ina rēši Zotero rukus.
 5351	Zotero ul ippal u girginakkūšu adīni ul šasû. Riksa biri.
 5352	Šaṭārū ša ana šipri ruddû: {0}; ina maḫri ibaššû: {1}; ina Zotero nukkurū u ana “Udduš šaṭārī ištu Zotero” ezbū: {2}.
 5353	Zotero Desktop
@@ -256,14 +256,14 @@
 5356	Zotero namzāqa iskip. Šaṭārū ša ina maḫri šasû kullumū: {0} ina {1}.
 5357	Zotero BookProof quʾʾâ iqbi. Šaṭārū ša ina maḫri šasû kullumū: {0} ina {1}.
 5358	Zotero inanna ul iššassi, u ina šaṭārī ša ina maḫri šasû miḫru jānu.
-5359	Ina zotero.org/settings/keys namzāqa ša girginakkaka u puḫrī ša ištu libbišunu tanassaḫu išassû bini, arkišu annakam ṭepīšu. Qibīt šaṭāri ul iḫḫaššeḫ.
+5359	Ina zotero.org/settings/keys namzāqa ša girginakkaka u puḫrī ša ištu libbišunu tazakkaru išassû bini, arkānu annakam ṭepīšu. Qibīt šaṭāri ul iḫḫaššeḫ.
 5360	Namzāq API ša Zotero
 5361	Namzāq API ša Zotero miḫṣāti u mīnīma ukâl.
 5362	Zotero ša namzāqu annû išassû iššâl…
 5363	API šēti ša Zotero kīma {0} rakis.
-5364	Zotero namzāqa annâ iskip: lā kīn, baṭil ū girginakka ajjâmma ul išassi. Tūrma ul iššappar; itti namzāqi šalmi rukus.
+5364	Zotero namzāqa annâ iskip: ul kīn, baṭil ū girginakka ajjâmma ul išassi. Tūrma ul iššappar; itti namzāqi šalmi rukus.
 5365	Zotero BookProof lāma erēši šanî quʾʾâ iqbi. Šaṭārū ša ina maḫri šasû ibaššû; arkāniš šanîš biri.
-5366	API šēti ša Zotero ul ikkaššad. Šaṭārū ša ina maḫri šasû ibaššû; inūma riksu itūru šanîš biri.
+5366	API šēti ša Zotero ul ikkaššad. Šaṭārū ša ina maḫri šasû ibaššû; inūma riksu iturru šanîš biri.
 5367	API šēti ša Zotero ina šikni ša BookProof lā išassû īpul.
 5368	API šēti ša Zotero ul rakis.
 5369	Naṣār namzāqi ina unūti annīti
@@ -278,18 +278,18 @@
 5378	API šēti ša Zotero paṭir, bīt niṣirti ša nēpeši nasāḫ namzāqi iskip. BookProof tūrma ul ušallakšu; šuma “{0}” ašariš usuḫ.
 5379	API šēti ša Zotero paṭir u namzāqšu nasiḫ; nisḫū naṣrūtu ul ittakrū.
 5380	Namzāq API šēti ša Zotero ul naṣir. Itti namzāqi rukus.
-5381	Ina maḫri API šēti ša Zotero rukus.
+5381	Ina rēši API šēti ša Zotero rukus.
 5382	API šēti ša Zotero ina nēpeš paššūrima irrakkas.
 5383	Šipru šaṭāra ša ištu Zotero šasû ul īšu.
-5384	Ina Zotero nukkurū: {0}; lā nukkurū: {1}; ina girginakkīšunu ul ibaššû inanna: {2}; lā šasû: {3}. Uddušu šaṭārī nukkurūtima ina ištēn kibis Turri ušpâl, u šanûti kīma naṣrū inaṣṣar.
+5384	Ina Zotero nukkurū: {0}; lā nukkurū: {1}; ina girginakkīšunu inanna ul ibaššû: {2}; lā šasû: {3}. Uddušu šaṭārī nukkurūtima ina ištēn kibis Turri ušpêl, u šanûti kīma naṣrū inaṣṣar.
 5385	Šaṭārū šipri
 5386	Uddušu
 5387	Udduš {0}
 5388	ina Zotero nukkur: {0}
 5389	lā nukkur
-5390	ina girginakkišu ša Zotero ul ibašši inanna; šaṭāru naṣru irīaḫ
+5390	ina girginakkišu ša Zotero inanna ul ibašši; šaṭāru naṣru irīaḫ
 5391	lā šasi, aššu girginakkašu ul iššassi; šaṭāru naṣru irīaḫ
-5392	Šaṭārū ša ištu Zotero uddušū: {0}; ša ašariš ul ibaššû inanna: {1}, lā šasû: {2}; kilallān kīma naṣrū izzazzū. Šanîš barû nisḫī tūrma ukallam.
+5392	Šaṭārū ša ištu Zotero uddušū: {0}; ša inanna ašariš lā ibaššû: {1}, lā šasû: {2}; kilallān kīma naṣrū izzazzū. Šanîš barû nisḫī tūrma ukallam.
 5393	šiknu
 5394	nibītu
 5395	ūmu

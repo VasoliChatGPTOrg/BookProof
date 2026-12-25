@@ -15,9 +15,9 @@
 3915	Ina qāti
 3916	Šutēšuru inanna
 3917	Išdī ṣabtūti ištu dappi ša inanna šutēšir.
-3918	Nisiq mitḫāriš alāki
+3918	Nisqū mitḫāriš alāki
 3919	A=A
-3920	nukkurātu: {0} · šipru ina nēpeši annî
+3920	Nukkurātu: {0} · šipru ina nēpeši annî
 3921	Nukkurtu ṣabittu ina labīri tarkulla ēda ul īšu. Nukkurta ša inanna usuq.
 3922	Alāku ina išdi ṣabti ina ramānišu ireddi.
 3923	Manzāzū adi šutēšuri ina ramānišunu izzazzū.
@@ -29,9 +29,9 @@
 3929	Ana ṭuppi ṭēm barê ašar šakāni .json usuq.
 3930	Ḫarrān ṭuppi ṭēm barê itti ḫarrān labīri, gabarê, PDF ū šipri lū nakrat.
 3931	Šutamḫuru ittakir inūma ašar šakāni innassaqu; ṭuppi ṭēm barê tūrma šūṣi.
-3932	Ṭuppi ṭēm barê šūṣu. Nukkurātu: {0} (lā parsātu: {1}, bariātu: {2}, etqātu: {3}, šullumātu: {4}).
+3932	Ṭuppi ṭēm barê šūṣu. Nukkurātu: {0} (lā parsātu: {1}, barâtu: {2}, etqātu: {3}, šullumātu: {4}).
 3933	Giṭṭū išdi nakrūtu: {0}.
-3934	Išdū XHTML u CSS mitḫarū.
+3934	Išdū XHTML u CSS mitḫārū.
 3935	Nukkurtu 1 ina 24 · tuqqunti OCR
 3936	Šupêl dappī šiṭri
 3937	Šakān tuqqunti u arkītu
@@ -40,10 +40,10 @@
 3940	Šutamḫur šiṭri rabî u taḫsisāt šapli
 3941	Nukkurtu rēštītu ša innammaru
 3942	Nukkurtu aḫrītu ša innammaru
-3943	Nukkurtu ša itti nappâti inanna mitḫarat ul ibašši.
+3943	Nukkurtu ša itti nappâti inanna mitḫārat ul ibašši.
 3944	Ana šutamḫur qerbi labīra u gabarâ piti.
 3945	Šullum šiṭir labīri ana nukkurti ṣabitti
-3946	Ina maḫri nukkurta ša innammaru ṣabat.
+3946	Ina rēši nukkurta ša innammaru ṣabat.
 3947	Šupêl puḫḫur nukkurāti ina giṭṭi
 3948	Šupêl muššur riksī amati katmūti ina šutamḫuri
 3949	Šupêl muššur ašrī rīqūti ina šutamḫuri
@@ -58,7 +58,7 @@
 3958	Lāma illata tamaggaru tuqqunta uḫḫurta šukun ū šiṭirša ša Gabarê šullim.
 3959	Šutamḫuru ū miṣir illati ittakir. Amāra ša illati tūrma piti.
 3960	Minīt kiṣir šiṭri
-3961	Kunnu nukkurti
+3961	Kunni nukkurti
 3962	Nukkuru ina qāti
 3963	Etēq nukkurti
 3964	Šamāt “lā parsat”
@@ -68,8 +68,8 @@
 3968	Nukkurtu {0} etqet; lā barītu šī u iškārū ul ittakrū.
 3969	Nukkurtu ṣabittu purussâ ša innassaḫu ul īšu.
 3970	Nukkurtu {0} tūrma lā parsat; iškārū kal nukkurātišunu ukallū.
-3971	Ina minût Nukkurāti nukkurta ištēn ū mādāti ṣabat; Ctrl ū Shift ana ṣibti uraddi.
-3972	Iškārī kilallān piti u šutamḫura quʾʾi adi iqattû; arkišu ṭuppi ṭēm barê šūṣi.
+3971	Ina minût Nukkurāti nukkurta ištēt ū mādāti ṣabat; Ctrl ū Shift ana ṣibti uraddi.
+3972	Iškārī kilallān piti u šutamḫura quʾʾi adi iqattû; arkānu ṭuppi ṭēm barê šūṣi.
 3973	Šikin šiṭri ištēn
 3974	Ana šikin šiṭri ištēn ina dappī Uṣurti kilallān Šutamḫura piti.
 3975	Ana ašar šipri giṭṭi .bpworkspace usuq.
@@ -167,7 +167,7 @@
 4067	Šupêl ṣalmi
 4068	Šiṭir pūḫi
 4069	Šikittu
-4070	Alāk ana ḫissati
+4070	Alāku ana ḫissati
 4071	Šanîš manû
 4072	Nukkur ḫissati
 4073	Nukkur riksi
@@ -184,7 +184,7 @@
 4084	API ša šēti
 4085	Šanîš barê API šēti ša Zotero
 4086	Paṭār API šēti ša Zotero
-4087	Šurrû šutamḫuri
+4087	Šurrê šutamḫuri
 4088	Šiknāt ašar šipri
 4089	{0} · ša inanna
 4090	Šutamḫur šalāšti
@@ -212,7 +212,7 @@
 4112	Ṣalma ina iškāri annî usuq
 4113	Sidru rēštû: {0}
 4114	Sidru rēštû kīma rēš šiddī
-4115	sidrū: {0} × šiddū: {1}
+4115	Sidrū: {0} × šiddū: {1}
 4116	Šiṭru ṣabtu ana kišitti nasiqti ina ḫissati qerbīti irrakkas; šiṭru ramānšu ul uttakkar.
 4117	Kišittu
 4118	{0} — {1}
@@ -222,8 +222,8 @@
 4122	Nukkur taklimti arê
 4123	Nīb rikis târi
 4124	Šiṭir taḫsisti šapli
-4125	Ḫissat taḫsisti, qerebša u riksī târi ištēniš bini ū nukkir. Liginnū uḫḫurūtu šalmūtu ina maḫri kīma kibis Turri aḫî iššakkanū. Bunnannû ša ina šumi u ID ša ibaššû naṣrū.
-4126	Mīnū sidir šasê ireddû; taḫsistu ša adi mādūti nabât mīna ištēn ukâl u riksū târiša ukallamūšu. Ana naṣār nībišu sidra pušuṭ. Šimātu balu mīni matīma ul uttakkarā.
+4125	Ḫissat taḫsisti, qerebša u riksī târi ištēniš bini ū nukkir. Liginnū uḫḫurūtu šalmūtu ina rēši kīma kibis Turri aḫî iššakkanū. Bunnannû ša ina šumi u ID ša ibaššû naṣrū.
+4126	Mīnū sidir šasê ireddû; taḫsistu ša adi mādūti nabât mīna ištēn ukâl u riksū târiša ukallamūšu. Ana naṣār nībišu sidra muššir. Šimātu balu mīni matīma ul uttakkarā.
 4127	{0}: {1} → {2} (riksū târi: {3})
 4128	Ḫissātu manâtu ina sidir šasê: {0}; nībū ša uttakkarū: {1}.
 4129	Nīb ḫissati
@@ -246,7 +246,7 @@
 4146	Šūrub ū nukkur šimat pāni
 4147	Šūrub ū nukkur arê
 4148	Iškāru rēšī, ṣalmī, arê ū tarkullī ša ID-šunu ēdu ul īšu.
-4149	Šimta rīqta ša ṭēmi šūrib; birītu ū šiṭru ša innammaru ul uraddâ. Nībša kanka u ID XML ēda nukkir. Riksū XML qerbûtu ša zikiršunu nukkuru ištēniš uddašū; liginnū šalmūtu kibis Turri aḫâ ibannû.
+4149	Šimta rīqta ša ṭēmi šūrib; birīta ū šiṭra ša innammaru ul uraddi. Nībša kanka u ID XML ēda nukkir. Riksū XML qerbûtu ša zikiršunu nukkuru ištēniš ūtaddašū; liginnū šalmūtu kibis Turri aḫâ ibannû.
 4150	ID šimti (zikir XML)
 4151	Nīb pāni kanki
 4152	Ṣimdat tasniqti ša inanna binâti ū simāti ša taḫsisti šapli annītu iḫaššeḫu ul imaggar.
@@ -285,7 +285,7 @@
 4185	Minût amāti tūrma banât. Šumū: {0}, ina {1}.
 4186	Minût amāti ina {1} šumī ukâl: {0}. Ašrū šamtūtu ša uraddû: {2}; ašrū nisḫi balu šimti ša innassaḫū: {3}.
 4187	{0}  ({1})
-4188	Alāk ana ašri
+4188	Alāku ana ašri
 4189	Šumu annû ana ašri šamti ul ireddi. Kīma šaṭru naṣir.
 4190	Minût amāti
 4191	Ašru annû ina liginni {0} ša inanna ul innammar. Liginna tuqqin ū šukun.
@@ -293,8 +293,8 @@
 4193	Minût amāti iššassi…
 4194	Minût amāti ina {1} uddušat u šumī ukâl: {0}.
 4195	Šumū minût amāti
-4196	Iškāru amata šamitta ul īšu. Ina maḫri amāti ina “Šamāt šum minût amāti” šimit.
+4196	Iškāru amata šamitta ul īšu. Ina rēši amāti ina “Šamāt šum minût amāti” šimit.
 4197	Ḫissatu {0} linnasiḫ? Ḫissatu aḫrītu ša taḫsistiša šī; qereb taḫsisti ina {1} kīma šâtima ippaššiṭ: “{2}”. Turru kilallīšina ušallam.
-4198	Ḫissatu {0} u rikis târiša linnasḫū? Qereb taḫsisti ana ḫissātiša šaniāti izzaz: {1}.
+4198	Ḫissatu {0} u rikis târiša linnasḫū? Qereb taḫsisti ana ḫissātiša šanâti izzaz: {1}.
 4199	Šūrub minût amāti
 4200	Ṣimdat tasniqti ša inanna binīt ṣalmi ū simātiša ša tēršu ul imaggar.
