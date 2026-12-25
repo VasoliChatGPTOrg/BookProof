@@ -1,4 +1,5 @@
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
@@ -9,19 +10,60 @@ public partial class App
     /// <summary>Startup arguments of the platform head; a single view has no command line.</summary>
     public static string[] StartupArguments { get; set; } = [];
 
+    /// <summary>Asks the platform to let the application finish some work in the background. iOS suspends it at once otherwise.</summary>
+    public static Action<Task> KeepRunning { get; set; } = static _ =>
+    {
+    };
+
     /// <summary>A single view has no window to move, minimize or close, so the workspace draws no window buttons.</summary>
     internal static bool DrawsWindowChrome => false;
 
     private void ShowMainWindow()
     {
-        // Android can create its activity more than once, so it asks for a view each time; the browser and iOS keep one.
         if ( ApplicationLifetime is IActivityApplicationLifetime activity )
         {
-            activity.MainViewFactory = CreateSingleView;
+            activity.MainViewFactory = RetainedSingleView();
         }
         else if ( ApplicationLifetime is ISingleViewApplicationLifetime single )
         {
             single.MainView = CreateSingleView();
+        }
+
+        this.TryGetFeature<IActivatableLifetime>()?.Deactivated += KeepWork;
+    }
+
+    internal static void KeepWork( object? sender, ActivatedEventArgs change )
+    {
+        if ( change.Kind == ActivationKind.Background && SingleViewHost.Current.Workspace is StudioWindow studio )
+        {
+            KeepRunning( studio.KeepWorkAsync() );
+        }
+    }
+
+    /// <summary>
+    /// Android destroys its activity and creates another one in the same process when the person changes the system's
+    /// language, its font size or its display size. The new activity shows the view of the old one again, so the open book,
+    /// its drafts, reading positions and undo history stay. A view that another activity still shows is not taken from it.
+    /// </summary>
+    internal static Func<SingleViewHost> RetainedSingleView()
+    {
+        SingleViewHost? view = null;
+        return () =>
+        {
+            if ( view is not { Parent: null, Workspace: StudioWindow } )
+                return view = CreateSingleView();
+            view.Loaded += ShowAgain;
+            return view;
+        };
+
+        static void ShowAgain( object? sender, RoutedEventArgs args )
+        {
+            var view = ( SingleViewHost ) sender!;
+            view.Loaded -= ShowAgain;
+            if ( view.Workspace is StudioWindow studio )
+            {
+                studio.Events.Start( studio.ShowAgainAsync );
+            }
         }
     }
 

@@ -69,17 +69,14 @@ public sealed class WorkspaceRecovery( string root,
 
     /// <summary>
     /// Writes a recovery version now when the work changed since the last one. It never applies drafts, writes the
-    /// user's project, or changes its saved state; one version is written at a time.
+    /// user's project, or changes its saved state; one version is written at a time. A version that is being written
+    /// lacks the edits since its start, so it is followed by another one.
     /// </summary>
-    public Task WriteAsync()
-    {
-        if ( !_recoveryWrite.IsCompleted )
-            return _recoveryWrite;
-        return _recoveryWrite = WriteChangedRecoveryVersionAsync();
-    }
+    public Task WriteAsync() => _recoveryWrite = WriteChangedRecoveryVersionAsync( _recoveryWrite );
 
-    private async Task WriteChangedRecoveryVersionAsync()
+    private async Task WriteChangedRecoveryVersionAsync( Task running )
     {
+        await running;
         var signature = RecoverySignature();
         if ( _closed || signature == _recorded || Session is { Dirty: false, HasDrafts: false } )
             return;

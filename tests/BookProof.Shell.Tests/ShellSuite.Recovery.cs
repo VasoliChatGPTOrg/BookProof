@@ -100,6 +100,15 @@ public sealed partial class ShellSuite
             await recovery.WriteAsync();
             await recovery.WriteAsync();
             Assert.True( failures.Count == 0 && Directory.GetDirectories( recovery.Directory ).Length == 1 );
+
+            // #518. A phone leaves the application while a version is being written. The edits made since that version began were not recorded.
+            session.UpdateDraft( source, "<second" );
+            _ = recovery.WriteAsync();
+            session.UpdateDraft( source, "<third" );
+            await recovery.WriteAsync();
+            Assert.Empty( failures );
+            Assert.Contains( Directory.GetFiles( recovery.Directory, "drafts.json", SearchOption.AllDirectories ),
+                file => File.ReadAllText( file ).Contains( "third", StringComparison.Ordinal ) );
             await recovery.ClearAfterSaveAsync();
             Assert.False( Directory.EnumerateDirectories( recovery.Directory ).Any() );
             await recovery.OfferAsync( Restore, _ => Task.FromResult( false ), messages.Add );
