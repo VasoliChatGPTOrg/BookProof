@@ -1,0 +1,8 @@
+# Opus-9: #518, the mobile runtimes that nobody has started yet
+
+The owner has decided (comment 8009641176 on #518) that emulator and simulators are enough. What stays: a start on iOS 17, a start on Android 16 and 17, memory pages of 16 KB, and that the packages really contain what the requirements of the stores name (apart from signing). Goal: the ticket is closed, and one new ticket holds real devices and signing (tell me before you create it).
+
+- Read #518, #575, #691 and `docs/PLATFORMS.md`, `scripts/smoke_android.sh`, `scripts/smoke-ios.cjs`, `scripts/ios-simulator.cjs`, their tests and the Android and iOS jobs of the workflows (read only).
+- This machine has no Android SDK and no Xcode. What can be proven without them, prove here on the packages or their parts: alignment of the native libraries for 16 KB pages (ELF `p_align` of every `.so` in the packages that the APK takes them from, and the zip alignment that the build asks for), minimum and target versions, used permissions, privacy manifests, architectures. Look whether the Android SDK and an emulator with KVM can be installed here (dl.google.com may be closed); if so, use them.
+- What needs the server: write the smallest change of the workflow to Codex on #675 (which system images, which runtime, how long it takes) and prepare the scripts and their tests, so that Codex only has to wire them. Opus-6 works in the same scripts for #575: agree with that session first (session_015ZYaejTRxLGfT8njvHBRHF).
+- In between: startup time and size on the phones, what the application loads before the first picture, and whether it can load less. Measure in the headless single view and in the browser build with Chromium.

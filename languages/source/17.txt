@@ -1,0 +1,308 @@
+# SourceEditingText
+4801	NoLocalXHTMLCompletionsInThisSourceContext	No local XHTML completions in this source context
+4802	ReadingTheLanguageTarget	Reading the language target…
+4803	SourceAttributesAreAlreadyFormatted	Source attributes are already formatted
+4804	SourceCompletionTruncated	 of {0}; type more to narrow
+4805	SourceContextChangedRequestCompletionAgain	Source context changed; request completion again.
+4806	SourceContextChangedWhileTheCleanupPreviewWasOpen	Source/context changed while the cleanup preview was open; generate a new preview.
+4807	SourceOrSelectionChangedRetryTheStructuralCommandFrom	Source or selection changed; retry the structural command from the current selection.
+4808	SourceProfileOrSelectionChangedTheLanguageEditWas	Source, profile or selection changed; the language edit was not applied.
+4809	SourceStructureIsUnchanged	Source structure is unchanged
+4810	SourceStructureUpdatedInTheActiveDraft	Source structure updated in the active draft · {0} undoes this edit
+4811	SourceTagAttributesFormattedTextWhitespacePreserved	Source tag attributes formatted · text whitespace preserved · {0} undoes this edit
+4812	TargetLanguageIsUnchanged	Target language is unchanged.
+4813	TheActiveProfileDoesNotPermitElements	The active validation profile does not permit {0}. Change the profile explicitly to add it.
+4814	TheCleanupPreviewDoesNotMatchThisDraft	The cleanup preview does not match this draft.
+4815	TheSelectedParagraphHasNoExactSourceTarget	The selected paragraph has no exact source target.
+4816	ContentSelectionUnchanged	The selected content is unchanged.
+4817	EditableDraft	Editable draft
+4818	ReadOnlyCodeHelpPrefix	Read-only source. Select and copy text; book content cannot be edited here. 
+4819	SourceEditorIdentity	{0} source code · {1} · {2}
+4820	SourceLineOverviewNavigation	{0} · {1} · source line {2} · overview navigation
+4821	CommittedSource	Committed source
+4822	SourceDiagnosticIdentity	{0} · {1} · {2} · {3}:{4} · {5} · {6}
+4823	SourceFindingIdentity	{0} · {1}
+4824	SourceSyntaxDiagnostics	Source syntax diagnostics
+4825	SourceSyntaxErrorsSelectToOpenTheExactRange	Source errors and warnings · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.
+4826	RibbonDrafts	Drafts
+4827	RibbonEditHtml	Edit HTML
+4828	RibbonSourceEditor	Source editor
+4829	CodeAndSplitPreferences	Code and Split preferences…
+4830	MissingSourceSyntaxColor	Missing source syntax color: {0}
+4831	CSSEscapedURLsRequireExplicitResourceNavigationInBook	CSS-escaped URLs require explicit resource navigation in Book.
+4832	PlaceTheCaretInsideACompleteCSSUrlOr	Place the caret inside a complete CSS url(...) or quoted @import reference.
+4833	PlaceTheCaretInsideACompleteHrefSrcPoster	Place the caret inside a complete href, src, poster or data attribute value.
+4834	PlaceTheCaretInsideACompleteLocalResourceReference	Place the caret inside a complete local resource reference value.
+4835	TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference	The reference attribute is duplicated; use an unambiguous reference.
+4836	FindingThePairedSourceTagOrBracket	Finding the paired source tag or bracket…
+4837	ResolvingALocalSourceReference	Resolving a local source reference…
+4838	SourceOrCaretChangedRetryGoToLineFrom	Source or caret changed; retry Go to line from the current editor.
+4839	SourcePositionStatus	{0} · {1} · source {2}:{3}
+4840	CSSBracketIndexingReachedItsRegionLimitUseExplicit	CSS bracket indexing reached its region limit. Use explicit source coordinates.
+4841	PlaceTheCaretOnAPairedCSSDelimiter	Place the caret on a paired CSS delimiter.
+4842	PairedCSSBracket	Paired CSS bracket
+4843	SourceOrCaretChangedPairedSourceNavigationWasNot	Source or caret changed; paired source navigation was not applied.
+4844	SelfClosingTagNoSeparateClosingTag	Self-closing tag · no separate closing tag
+4845	PairedXMLTag	Paired XML tag · {0}
+4846	SourceOrCaretChangedReferenceNavigationWasNotApplied	Source or caret changed; reference navigation was not applied.
+4847	ReadOnlyResourceMetadata	{0} · {1} · read-only resource metadata
+4848	TheTargetSourceHasAnInvalidDraftFixIt	The target source has an invalid draft. Fix it before navigating to a fragment.
+4849	SourceOrTargetChangedReferenceNavigationWasNotApplied	Source or target changed; reference navigation was not applied.
+4850	LocalReferenceOpened	{0} · {1}{2} · local reference opened
+4851	SelectSourceRangeFirst	Select the source range to transform first.
+4852	SourceFormattingLongLines	Lines still longer than {1} columns after formatting: {0}.
+4853	SourceLineFormattingChange	Format source line boundary.
+4854	AttributesChanged	Attributes changed, with every reference to a renamed ID. Undo reverses the change.
+4855	AttributesContextChanged	The selection changed before the attributes were applied.
+4856	AttributesCouldNotBeChanged	The attributes could not be changed: {0}
+4857	AttributesUnchanged	Attributes unchanged.
+4858	DetectedLanguageApplied	Language applied to the selected range.
+4859	LanguageInventoryChanged	The book changed. Reopen the language inventory to navigate.
+4860	CouldNotOpenSourceDiagnosticMessage	Could not open source diagnostic: {0}
+4861	SourceDiagnosticIsStaleSelectTheCurrentError	Source diagnostic is stale; select the current error.
+4862	SourceError	{0} · {1} · source error {2}:{3}
+4863	SourceNavigationUnavailableMessage	Source navigation unavailable: {0}
+4864	DesignParagraphBreakInserted	Paragraph break inserted.
+4865	DesignParagraphsMerged	Paragraphs joined.
+4866	DesignSoftBreakInserted	Line break inserted.
+4867	DesignRangeEdited	The selected blocks were edited.
+4868	EditAttributesOfTheSelectedElement	Edit attributes of the selected element
+4869	SourceHasNoDiagnostics	No source diagnostics in {0}.
+4870	CompleteXHTMLNamesClassesIDsLinksAndResources	Complete XHTML names classes IDs links and resources
+4871	EnableFoldingInCodeAndSplitPreferencesForThis	Enable folding in Code and Split preferences for this XML/CSS resource.
+4872	FindInCurrentRawSource	Find in current raw source
+4873	FixTheActiveXHTMLDraftBeforeChangingItsLanguage	Fix the active XHTML draft before changing its language.
+4874	FixTheInvalidSourceDraftBeforeChangingStructure	Fix the invalid source draft before changing structure.
+4875	FixTheInvalidSourceDraftBeforeTransformingIt	Fix the invalid source draft before transforming it.
+4876	FormatSource	Format source
+4877	FormatXHTMLAttributesWithoutChangingText	Format XHTML attributes without changing text
+4878	GoToMatchingXMLTagOrCSSBracket	Go to matching XML tag or CSS bracket
+4879	GoToSourceLineAndColumn	Go to source line and column
+4880	MatchingTagsRequiresXMLOrXHTMLSource	Matching tags requires XML or XHTML source.
+4881	OpenLocalSourceReference	Open local source reference
+4882	OpenStylesheetSource	Open stylesheet source
+4883	PreviewCleanHTMLTransformations	Preview Clean HTML transformations
+4884	RenameContainingSourceTag	Rename containing source tag
+4885	ReplaceInCurrentRawSource	Replace in current raw source
+4886	SelectARevisionParagraphInDesignOrCodeFirst	Select a revision paragraph in Design or Code first.
+4887	SelectARevisionParagraphInDesignOrPlaceThe	Select a revision paragraph in Design, or place the Code caret in an element.
+4888	SelectAWritableRevisionXHTMLResourceFirst	Select a writable revision XHTML resource first.
+4889	SelectWritableRevisionXHTMLInCodeOrSplitFirst	Select writable revision XHTML in Code or Split first.
+4890	SetCurrentHTMLDocumentLanguage	Set current HTML document language
+4891	SetSelectedXHTMLElementLanguage	Set selected XHTML element language
+4892	SourceFoldingIsRefreshingRetryShortly	Source folding is refreshing; retry shortly.
+4893	ThisRevisionHasNoStylesheetResource	This revision has no stylesheet resource.
+4894	ThisSourceHasNoCompleteMultilineFoldableRegions	This source has no complete multiline foldable regions.
+4895	ThisSourceIsReadOnlyUseFindToInspect	This source is read-only. Use Find to inspect it; replacement requires writable revision XHTML.
+4896	ToggleCurrentSourceFolding	Toggle current source folding
+4897	UnwrapContainingSourceInlineElement	Unwrap containing source inline element
+4898	UseCodeOrSplitInATextualBookResource	Use Code or Split in a textual book resource first.
+4899	WrapSourceSelectionInAnInlineTag	Wrap source selection in an inline tag
+4900	PasteContextChanged	The source or selection changed while paste options were open. Your newer edits were preserved.
+4901	PasteAddedToDraft	Clipboard content added to the Revision draft.
+4902	SelectXhtmlForFormatting	Select an XHTML paragraph in Design, Code or Split.
+4903	RibbonValidateSource	Validate source
+4904	RibbonSourceOperationScope	Source operation scope
+4905	CompleteWhileTypingCommand	Complete While Typing
+4906	CompletionOfferedWhileTyping	Completion is offered while typing tags and attributes.
+4907	CompletionOnRequestOnly	Completion is offered on request only.
+# SourceModelErrors
+4908	InlineFormattingChange	Toggle inline formatting
+4909	InlineFormattingRequiresBodyText	Select supported XHTML body text without cutting through markup.
+4910	InlineFormattingSplitsAnEntity	The selection splits an XML character reference. Select the complete character.
+4911	InvalidLanguageTag	Enter a well-formed BCP 47 language tag, such as sr-Latn, sr-Cyrl or en-GB. Use Inherit or Unknown for an empty language setting.
+4912	LanguageTagLengthLimit	Language tags are limited to {0} characters.
+4913	OptimizationNormalizeClasses	Normalize generated formatting classes
+4914	RemoveClosingTag	Remove closing tag
+4915	RemoveOpeningTag	Remove opening tag
+4916	SelectTextForInlineFormatting	Select text to format first.
+4917	TheSelectionSplitsAUnicodeCharacter	The selection splits a Unicode character.
+4918	TheSourceSelectionIsOutOfDate	The source selection is out of date.
+4919	ThisSourceDeclaresABaseURIUseBookTo	This source declares a base URI. Use Book to navigate its resources; relative resolution is not assumed.
+# StarDictText
+4920	StarDictFileMissing	The StarDict file {0} is missing.
+4921	StarDictFileTooLarge	The StarDict file {0} is larger than the supported {1} MB.
+4922	StarDictIndexInvalid	The StarDict file {0} is damaged.
+4923	StarDictInfoFileExpected	Choose the .ifo file of a StarDict dictionary.
+4924	StarDictInfoInvalid	{0} is not a StarDict dictionary information file.
+4925	StarDictVersionNotSupported	StarDict version “{0}” is not supported.
+# StorageErrors
+4926	CannotResolveTheExportPath	Cannot resolve the export path: {0}
+4927	ArchiveEntryLengthDiffers	The file is damaged: {0} is not as long as the archive states.
+# StyleEngineErrors
+4928	AStyleNeedsASingleValidClassToken	A style needs a single valid class token.
+4929	AnotherNamedStyleAlreadyOwnsThisClass	Another named style already owns this class.
+4930	BodyTextStyle	Body text
+4931	DirectFormattingCascadeConflict	Cannot apply {0} in {1}: the declaration in {2} ({3}) controls the selected content. Adjust that rule or choose another value.
+4932	DirectFormattingRequiresRevision	Direct formatting requires an editable Revision EPUB.
+4933	DirectFormattingUnresolvedValue	The requested value for {0} in {1} cannot be resolved in the supported CSS model. Nothing was changed.
+4934	DirectStylesheetChanged	The generated direct-formatting stylesheet '{0}' was changed outside the formatting commands. Its existing CSS has been preserved.
+4935	DirectStylesheetDamaged	The generated direct-formatting stylesheet '{0}' is damaged. Repair it in Code or restore it before applying more direct formatting.
+4936	DirectStylesheetLinkChange	Link the direct-formatting stylesheet after the book's other head styles.
+4937	FixTheXHTMLDraftBeforeApplyingAParagraphStyle	Fix the XHTML draft before applying a paragraph style.
+4938	HeadingStyle	Heading {0}
+4939	ImageContextChanged	The Revision changed while importing an image. Your current book and drafts have been retained.
+4940	NamedStylesCanOnlyChangeTheRevisionEPUB	Named styles can only change the revision EPUB.
+4941	NeedsAnXHTMLHeadForItsStylesheetLink	{0} needs an XHTML head for its stylesheet link.
+4942	OptimizationAppearanceChanged	Skipped transformations whose computed appearance could not be preserved.
+4943	OptimizationMergeSpans	Merge equivalent adjacent generated spans
+4944	OptimizationRemoveSpan	Remove a redundant generated span
+4945	OptimizationUncertainReferences	Unused rules were retained because scripts or unreadable XML may reference generated classes.
+4946	OptimizationUnsupportedCss	Skipped: source markup, authored selectors, conditional rules or unsupported CSS prevent a reliable appearance proof.
+4947	OptimizationVisualEmphasis	Share a generated base with visual bold or italic markup
+4948	PlaceImageCaretOrSelectImage	Place the caret in body text to insert an image, or select an existing image to edit its attributes.
+4949	QuoteStyle	Quote
+4950	SelectAnXHTMLParagraph	Select an XHTML paragraph.
+4951	SelectDirectFormattingProperties	Select at least one supported direct-formatting property with a value.
+4952	StyleNameAlreadyUsed	Another style is already named {0}.
+4953	StyleNameAndIdLimits	A style needs a name of at most {0} characters and a stable ID.
+4954	StyleUpdateAppearanceUnavailable	The supported CSS model could not establish equivalent appearance for the local override cleanup. No changes were committed.
+4955	StyleUpdateTargetChanged	The selected content or named style changed while its update was being prepared. Preview the current selection again.
+4956	SubtitleStyle	Subtitle
+4957	TheDocumentChangedWhileApplyingTheStyleYourDrafts	The document changed while applying the style. Your drafts are retained; select the paragraph and retry.
+4958	TheGeneratedNamedStylesheetWasChangedOutsideTheStyle	The generated named stylesheet was changed outside the style editor; preserve and review it in source before editing styles: {0}
+4959	TheNamedStyleNoLongerExists	The named style no longer exists.
+4960	TheNamedStylesCatalogIsDamaged	The named styles catalog is damaged: {0}
+4961	TheParagraphSelectionIsStaleSelectItAgain	The paragraph selection is stale; select it again.
+4962	TheTextChangedBeforeItsCharacterFormattingWasApplied	The text changed before its character formatting was applied. Select it again.
+4963	UnsupportedParagraphStyleTag	Unsupported paragraph style tag.
+4964	UnsupportedValue	Unsupported {0} value: {1}
+# SynchronizationText
+4965	ActiveSourceDraftIsInvalidFixItBeforeAligning	Active source draft is invalid; fix it before aligning from Code.
+4966	LockedSynchronizationFollowNavigation	Locked synchronization: follow navigation
+4967	ManualSynchronizationKeepIndependentPositions	Manual synchronization: keep independent positions
+4968	NoSemanticLocationInTheActiveDocumentSelectText	No semantic location in the active document. Select text or scroll to a paragraph.
+4969	OpenADocumentInEachSelectedBookSourceBefore	Open a document in each selected book source before synchronizing.
+4970	SelectedSourcesAlignedPDFLinkageUsesPageAnchors	Selected sources aligned · PDF linkage uses page anchors
+4971	ShowAndLoadAtLeastTwoSelectedSourcesTo	Show and load at least two selected sources to synchronize.
+4972	SyncAllLabel	PDF + Original + Revision
+4973	SyncBooksLabel	Original + Revision
+4974	SyncGroupOriginalRevision	Sync group: Original + Revision
+4975	SyncGroupPDFOriginal	Sync group: PDF + Original
+4976	SyncGroupPDFOriginalRevision	Sync group: PDF + Original + Revision
+4977	SyncGroupPDFRevision	Sync group: PDF + Revision
+4978	SyncLockedMenu	Locked — follow navigation
+4979	SyncManualMenu	Manual — align on demand
+4980	SyncNeedsPdfCalibration	PDF: page calibration required
+4981	SyncNoPdfMarker	PDF: no source page marker
+4982	SyncNoOriginalAnchor	Original: no unambiguous text/page anchor
+4983	SyncNoRevisionAnchor	Revision: no unambiguous text/page anchor
+4984	SyncNowFromTheActiveSource	Sync now from the active source
+4985	SyncPdfOriginalLabel	PDF + Original
+4986	SyncPdfRevisionLabel	PDF + Revision
+4987	SyncPreparing	Preparing synchronization for these books…
+4988	SyncPdfTextUnmatched	PDF: no page of the scan's text matches this passage
+4989	SmoothSynchronizedScrolling	Smooth synchronized scrolling
+4990	SyncScrolling	Sync scrolling
+4991	Synchronization	Synchronization
+4992	SynchronizationFailed	Synchronization failed: {0}
+4993	TheActivePaneIsOutsideTheVisibleSynchronizationGroup	The active pane is outside the visible synchronization group.
+# TypographyErrors
+4994	ApplyTypographyCorrection	Apply reviewed typography correction
+4995	AsciiFoldingChange	ASCII spelling
+4996	AsciiFoldingLossy	Lossy: the ASCII spelling drops marks or letters that cannot be restored from it.
+4997	AsciiFoldingNoSpelling	Left as written: the word has letters without an ASCII spelling.
+4998	CanonicalNormalizationChange	Canonical Unicode normalization
+4999	ConfusableScriptChange	{0} · {1} to {2}
+5000	ExpandPresentationLigature	Expand presentation ligature
+5001	JoinOcrLineWrap	Join likely OCR line wrap
+5002	PlaceCaretForAuthorCharacter	Place a single caret in XHTML body text to insert this character.
+5003	PlainPunctuationChange	Plain punctuation
+5004	PunctuationUnknownQuoteConvention	Left as written: the quotation marks of this text's language are not known. Declare the language or choose plain punctuation.
+5005	PunctuationUnpairedQuote	Left as written: this quotation mark has no partner, or it could either open or close a quotation.
+5006	RemoveDiscretionaryHyphen	Remove discretionary hyphen
+5007	SelectQuoteConvention	Choose an explicit quote convention for this language.
+5008	SelectTypographyTextOrCurrentHtml	Select author text or choose the current HTML resource as the correction scope.
+5009	SerbianTransliterationChange	Serbian transliteration
+5010	TextCaseChange	Text case change
+5011	TextChangeNeedsWellFormedXhtml	The text cannot be changed because the XHTML is not well-formed at line {0}, column {1}. Nothing was changed.
+5012	TextChangeSplitByMarkup	Left as written: the change would have to move markup inside this text.
+5013	TransliterationAmbiguousDigraph	Check this word: a prefix may end inside its lj, nj or dž, which was read as one letter.
+5014	TransliterationOutsideAlphabet	Left as written: the word has characters outside the Serbian alphabet, such as a foreign word, a formula or a name with digits.
+5015	TransliterationPossibleRomanNumeral	Check this word: it may be a Roman numeral, which stays in Latin letters.
+5016	TypographyChangeLimit	The preview exceeds the correction limit. Select a smaller range.
+5017	TypographyHyphenAsDash	Hyphen used as a dash
+5018	TypographyStraightApostrophe	Straight apostrophe
+5019	TypographyStraightQuote	Straight quotation mark
+5020	TypographyThreeDots	Three dots
+5021	UnsupportedAuthorCharacter	Choose a nonbreaking space or discretionary soft hyphen.
+5022	WhitespaceNormalizationChange	Normalize whitespace
+# UiText
+5023	ABundledLicenseIsMissing	A bundled license is missing.
+5024	AppearanceLocalProcessing	Appearance: {0} · local processing
+5025	ApplicationName	BookProof
+5026	AvailableInDesignOrSplitViewSourceCodeIs	Available in Design or Split view; source code is continuous.
+5027	Book	Book
+5028	BookCss	book.css
+5029	BookDocumentStatus	{0} · {1} · {2} · {3} · {4}
+5030	BookProof	{0} · BookProof
+5031	BundledBooksDidNotProduceTheirExpectedEditorialDifferences	Bundled books did not produce their expected editorial differences.
+5032	ChangeNavigationFailedMessage	Change navigation failed: {0}
+5033	CheckedSourceSelectedSuffix	 · checked source selected
+5034	CodeComparisonHelp	Raw source view. Semantic changes are named in Changes; use Design or Split for visual difference marks.
+5035	ContinuousPositionDetail	Continuous editor flow has no rendered sheet number.
+5036	CouldNotOpenResourceMessage	Could not open resource: {0}
+5037	Demo	Demo
+5038	DemoLoadFailed	Demo could not be loaded: {0}
+5039	DemoLoadedLocalProcessing	Demo loaded · local processing
+5040	DesignAndSplitAreAvailableForHTMLXHTMLDocuments	Design and Split are available for HTML/XHTML documents. This resource uses Code.
+5041	DesignComparisonHelp	In Design, removed Original text is struck through and inserted Revision text is underlined. Color is an additional cue. Changes also names Added, Removed or Changed text.
+5042	Discard	Discard
+5043	DiscardThisDraft	Discard this draft
+5044	DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Display dark document paper without changing book colors or the PDF scan.
+5045	DocumentStatusWithError	{0} · {1}
+5046	Documents	Documents
+5047	DraftComparisonHelp	This edited pane shows its draft or last valid preview without committed difference marks. Comparison and Changes use committed sources.
+5048	EditableSharedDraft	Editable · shared draft
+5049	Fonts	Fonts
+5050	Help	Help
+5051	HtmlSourceHeading	HTML SOURCE
+5052	Images	Images
+5053	Inspector	Inspector
+5054	InspectorHiddenPanelsOrSearchCommandsCanShowIt	Inspector hidden · Panels or Search commands can show it again
+5055	InterfaceLanguageAppliesAtNextStart	Interface language: {0} · applies when BookProof starts again · the book language is unchanged
+5056	InvalidConfiguration	Invalid Studio configuration. Window dimensions, operation delays and PDF rendering/cache limits must be valid positive values; debounces may be zero.
+5057	Language2	Language…
+5058	LicensesAndThirdPartyNotices	Licenses and third-party notices
+5059	LightDocumentPaper	Light document paper
+5060	LinkedPreviewEditable	Linked preview · editable
+5061	MissingBundledResource	Missing bundled resource: {0}
+5062	NativePDFImageFontVerificationFailed	Native PDF/image/font verification failed.
+5063	NativeSvgVerificationFailed	Native SVG rendering verification failed.
+5064	NativeTextShapingVerificationFailed	Native text shaping verification failed.
+5065	NoPdf	No PDF
+5066	EpubEditor	EPUB editor
+5067	OpenStylesheet	Open stylesheet
+5068	Opened	Opened {0}
+5069	OriginalPDF	Original PDF
+5070	PDF	PDF
+5071	PDFAlignment	PDF alignment
+5072	PDFZoom	PDF zoom
+5073	PackageOpf	package.opf
+5074	PdfDocumentStatus	PDF · {0} · Read-only · PDF page {1} of {2} · {3}
+5075	PdfThreeWayLayout	PDF 3-way
+5076	PreviewWindowTitle	BookProof · Design preview
+5077	ProjectSnapshotSavedNewerChangesRemainUnsaved	Project snapshot saved; newer changes remain unsaved
+5078	ReadOnlyOriginal	Read-only original
+5079	RecoveryCopyCouldNotBeWritten	The recovery version could not be written: {0}
+5080	RecoveryCouldNotBeRestored	The recovery version could not be restored: {0}
+5081	RenderedSheetPosition	Editor sheet {0}/{1}
+5082	RenderedSheetPositionDetail	Rendered editor sheet: {0} of {1}; this is view-only pagination.
+5083	ReplacePdfWithoutSaving	Replace without saving
+5084	ReplaceSourcePDF	Replace source PDF
+5085	ResizeVisibleSourcesHelp	Resize the visible sources without replacing their editors.
+5086	ResourceOpenedWithoutRangeSuffix	 · resource opened; no exact range reported
+5087	RevisedEpubSourceHeader	REVISED EPUB
+5088	SaveFileTitle	Save as
+5089	SaveProjectThenClose	Save project, then close
+5090	SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	Save the current project before continuing? Save includes all source drafts. Discard discards all unapplied source drafts across open and inactive files. Cancel keeps the current session.
+5091	SaveTheCurrentProjectBeforeReplacingThePDFReplace	Save the current project before replacing the PDF? Replace without saving retains all book drafts, but resets calibration and PDF verification for the new scan.
+5092	ShowDocumentPages	Split the book into its printed pages at its own page markers; a book without markers stays one sheet
+5093	ShowTheOptionalRuler	Show the optional ruler
+5094	SourceAnalysisUnavailableSuffix	 · folding/matching unavailable
+5095	SourceColumnsBalanced	Source columns balanced
+5096	SourceFoldingLimitSuffix	 · limited to {0} regions
+5097	SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged	Source folding updated · book text and draft history unchanged{0}
+5098	SourcePosition	{0} · {1} · Source {2}:{3}
+5099	SourceRegionLimitHelp	\nUp to {0} fold regions and tag/bracket pairs are indexed.
+5100	SourceRegionLimitSuffix	 · folding/highlight region limit reached

@@ -1,0 +1,302 @@
+# ReadingText
+3301	ReadPreviousChapter	Previous chapter
+3302	ReadPreviousHeading	Previous heading
+3303	ReadPreviousScreen	Previous screen
+3304	RibbonChapters	Chapters
+3305	RibbonCleanScreen	Clean screen
+3306	RibbonDraw	Draw
+3307	RibbonFlow	Flow
+3308	RibbonHighlightText	Highlight
+3309	RibbonMargins	Margins
+3310	RibbonNavigation	Navigation
+3311	RibbonReading	Reading
+3312	RibbonReviewMarks	Review
+3313	RibbonSourcePages	Source pages
+3314	RibbonTextMarks	Text marks
+3315	RibbonUnderlineText	Underline
+3316	AnnotationMarginNarrower	Narrower note margin
+3317	AnnotationMarginWider	Wider note margin
+3318	OpenATextResourceToAddABookmark	Open a text resource to add a bookmark.
+3319	ReadAtFirstChapter	This is the first chapter of the book.
+3320	ReadAtLastChapter	This is the last chapter of the book.
+3321	ReadOpenDesignFirst	Open the reading view of a document first.
+3322	SelectABookmark	Select a bookmark.
+3323	SelectAnAnnotation	Select an annotation.
+3324	SelectTextToAnnotate	Select the text to annotate first.
+3325	NoNextSourcePage	There is no later source page in the book.
+3326	NoPreviousSourcePage	There is no earlier source page in the book.
+3327	NoSourcePages	This book has no page list and no page markers.
+3328	SourcePageLabelShared	{0} pages are labelled {1}
+3329	SourcePagePlace	Source page {0} · {1} of {2}
+3330	SourcePagesChanged	The source pages changed; choose the page again.
+# ReferenceUiText
+3331	BibliographyDefaultHeading	Bibliography
+3332	BibliographyHeading	Heading
+3333	BibliographyIntro	Inserts the cited and explicitly included records, rendered in {0}, at the caret in {1} as one undoable edit.
+3334	BibliographySummary	{0} entries · {1} linked citations
+3335	CitationsLeftOut	{0} linked citations are left out because their text is no longer in the book’s reading order (spine).
+3336	BibliographyEntries	Entries
+3337	BibliographyMoreEntries	… and {0} more entries.
+3338	BibliographyInsert	Insert bibliography
+3339	BibliographyInserted	Inserted the bibliography of {0} entries in the draft.
+3340	BibliographyContextChanged	The document or caret changed while the bibliography dialog was open, so nothing was inserted.
+3341	BibliographyIntroEndOfBook	Inserts the cited and explicitly included records, rendered in {0}, after the last block of {1} as one undoable change.
+3342	BibliographyIntroOwnDocument	Inserts the cited and explicitly included records, rendered in {0}, in a new document after {1} as one undoable change.
+3343	BibliographyPlaced	Inserted the bibliography of {0} entries in {1}.
+3344	BibliographyHeadingLevel	Heading level
+3345	BibliographyHeadingLevelOption	Heading {0}
+3346	BibliographyPlacement	Placement
+3347	BibliographyPlacementCaret	At the caret
+3348	BibliographyPlacementEndOfBook	At the end of the book
+3349	BibliographyPlacementOwnDocument	In its own document
+3350	BibliographySettingsIntro	These settings are saved with the project. Use Refresh citations to apply changes to the existing generated bibliography and update its citations in the same step.
+3351	BibliographyAdditionalItems	Also include these records when uncited
+3352	BibliographyNeedsRecords	Link a citation or select records in Bibliography settings first.
+3353	BibliographyNeedsReadingOrder	Place the caret in a chapter in the book’s reading order, or choose a different placement in Bibliography settings.
+3354	BibliographySettingsCitationFormat	Citation format: {0}. {1} The project style {2} decides this; choose another style under Citation style to change it.
+3355	BibliographySettingsNoteStyle	Citations go into footnotes.
+3356	BibliographySettingsInTextStyle	Citations stay in the text.
+3357	BibliographySettingsNoBibliography	{0} defines no bibliography, so Insert bibliography is refused while it is the project style.
+3358	BibliographySettingsPreviewPlacement	Placement: {0}
+3359	BibliographySettingsUse	Use settings
+3360	BibliographySettingsChanged	The bibliography settings are saved in the project. The book is unchanged until Insert bibliography or Refresh uses them.
+3361	CitationStyleSearch	Search styles
+3362	CitationStyleList	Citation styles
+3363	CitationStyleNoMatch	No style matches the search.
+3364	CitationStyleImport	Import CSL file…
+3365	CitationStyleImportFailed	The style file cannot be used: {0}
+3366	CitationStyleImported	{0} (imported)
+3367	CitationStyleProjectMarker	{0} · project style
+3368	CitationStyleLocale	Citation language
+3369	CitationStyleLocaleDefault	Style default
+3370	CitationLocaleEnglishUnitedStates	English (United States)
+3371	CitationLocaleSerbianLatin	Serbian (Latin)
+3372	CitationLocaleSerbianCyrillic	Serbian (Cyrillic)
+3373	CitationStyleDetails	{0} · {1} · updated {2}
+3374	CitationStyleOriginBundled	Bundled style
+3375	CitationStyleOriginImported	Imported from a local file and kept in the project
+3376	CitationFormatAuthorDate	author-date
+3377	CitationFormatAuthor	author
+3378	CitationFormatNumeric	numeric
+3379	CitationFormatLabel	label
+3380	CitationFormatNote	notes
+3381	CitationFormatUnknown	citation format not stated
+3382	CitationStyleVersionChanged	The bundled style has changed since the project chose it (saved version {0}). Using it again saves the current version.
+3383	CitationStyleAllRendered	The preview renders every part of the style it uses.
+3384	CitationStyleFindings	The preview reports {0} things it does not render:
+3385	CitationStylePreviewChoose	Choose a style to preview the citations and bibliography.
+3386	CitationStylePreviewCitations	Citations in the book (first {0} of {1})
+3387	CitationStylePreviewLibrary	The book has no linked citations yet; the bibliography shows the first library records.
+3388	CitationStylePreviewEmpty	The project has no references to preview.
+3389	CitationStylePreviewNoBibliography	This style defines no bibliography.
+3390	CitationStylePreviewFailed	The preview could not be rendered: {0}
+3391	CitationStyleUse	Use style
+3392	CitationStyleChanged	The project citation style is now {0}. Citation text in the book is unchanged.
+3393	RefreshCitationsIntro	Renders the citations BookProof generated and the generated bibliography again in {0} ({1}), in the book’s current reading order, so their numbers, positions and year suffixes follow the book. Linked citation text and generated citations you edited stay as written. Nothing changes until you apply the refresh, which is one undoable edit.
+3394	RefreshCitationsSummary	Changes: {0}; documents: {1}.
+3395	RefreshCitationsUpToDate	The generated citations and bibliography already match the project style and the book’s reading order.
+3396	RefreshCitationsCitationLocation	Citation {0} · {1}#{2}
+3397	RefreshCitationsEntryLocation	Bibliography entry {0} · {1}#{2}
+3398	RefreshCitationsLanguageLocation	Bibliography language · {0}#{1}
+3399	RefreshCitationsHeadingLocation	Bibliography heading · {0}#{1}
+3400	RefreshCitationsNoteNumberLocation	Note number of citation {0} · {1}#{2}
+3401	RefreshCitationsIntoNoteLocation	Citation {0} moves into a footnote · {1}#{2}
+3402	RefreshCitationsIntoTextLocation	Citation {0} moves from its footnote into the text · {1}#{2}
+3403	RefreshCitationsBefore	Before: {0}
+3404	RefreshCitationsAfter	After: {0}
+3405	RefreshCitationsNone	(none)
+3406	RefreshCitationsKept	Kept as written
+3407	RefreshCitationsNothingKept	Every generated citation and the bibliography can be refreshed.
+3408	RefreshCitationsKeptLinked	Linked text at {0}#{1} stays “{2}”; the style renders “{3}”.
+3409	RefreshCitationsKeptEdited	The generated citation at {0}#{1} was edited to “{2}” and stays; the style renders “{3}”.
+3410	RefreshCitationsKeptInsideLinked	The generated citation at {0}#{1} lies inside linked citation text and stays “{2}”; the style renders “{3}”.
+3411	RefreshCitationsKeptEmpty	The style renders no text for {0}#{1}, which stays as written.
+3412	RefreshCitationsKeptBibliography	The generated bibliography at {0}#{1} holds content besides its generated entries and stays as written.
+3413	RefreshCitationsKeptHeading	The generated bibliography at {0}#{1} does not begin with a heading of plain text, so its heading “{2}” stays as written instead of the saved “{3}”.
+3414	RefreshCitationsKeptNote	The footnote of the generated citation at {0}#{1} holds more than the citation “{2}” and stays as written; the style renders “{3}” in the text.
+3415	RefreshCitationsApply	Apply refresh
+3416	RefreshCitationsApplied	Refreshed citations and bibliography entries: {0}; documents: {1}.
+3417	RefreshCitationsRevisionOnly	Refresh changes the Revision. Select a Revision document; the Original and the PDF are read-only.
+3418	ReferenceImportDesktopOnly	Bibliographic library import is available in the desktop app.
+3419	ReferenceImportLocal	Local library
+3420	ReferenceImportProject	Project library
+3421	ReferenceImportChooseDestination	Choose a destination
+3422	ReferenceImportDestination	Import destination
+3423	ReferenceImportSummary	Records: {0} · To import: {1} · Duplicates: {2} · Conflicts: {3} · Invalid: {4}. Only new records will be imported.
+3424	ReferenceImportCompleted	Bibliographic records imported: {0}.
+3425	LocalReferenceLibraryChanged	The local library changed while the import was open. Start the import again to see the current records.
+3426	LocalReferenceLibraryInvalid	The local bibliographic library could not be read.
+3427	ImportABibliographicLibraryFirst	Import a bibliographic library into the project first.
+3428	CitationLinked	Linked “{0}” to {1} record(s) without changing its text.
+3429	CitationLinkFilter	Find a record
+3430	CitationLinkRecords	Bibliographic records
+3431	CitationLocatorNone	No locator
+3432	CitationLocatorType	Locator
+3433	CitationLocatorValue	Locator value
+3434	CitationLocatorPage	Page
+3435	CitationLocatorChapter	Chapter
+3436	CitationLocatorSection	Section
+3437	CitationLocatorParagraph	Paragraph
+3438	CitationLocatorVolume	Volume
+3439	LinkCitation	Link
+3440	CitationLinkSelectedText	Citation text “{0}” in {1}. The text is not rewritten.
+3441	CitationRecordEdition	edition {0}
+3442	NoLinkedCitations	No citations are linked in this project.
+3443	UnlinkCitationsScope	Unlink
+3444	UnlinkCitationsSelection	Citations at the selection
+3445	UnlinkCitationsDocument	Citations in this document
+3446	UnlinkCitationsBook	All citations in the book
+3447	UnlinkCitations	Unlink
+3448	UnlinkCitationsKeepsText	Only the links to library records are removed. The citation text, bibliography, notes, IDs and records stay as they are.
+3449	UnlinkCitationsSummary	{0} citation link(s) will be removed.
+3450	CitationsUnlinked	Removed {0} citation link(s); the text is unchanged.
+3451	CitationEditItems	Cited records, in order
+3452	CitationPrefix	Prefix
+3453	CitationSuffix	Suffix
+3454	CitationSuppressAuthor	Suppress author
+3455	CitationMoveUp	Move up
+3456	CitationMoveDown	Move down
+3457	CitationRemoveRecord	Remove
+3458	CitationAddRecord	Add
+3459	SelectALinkedCitation	No single linked citation is at the selection. Select it, or link the text with Link existing.
+3460	CitationEdited	Updated “{0}” to cite {1} record(s); the text is unchanged.
+3461	CitationInsertionPoint	At the caret in {0}. The citation is rendered in the language “{1}” of its text.
+3462	CitationSelectedText	Selected text: “{0}”
+3463	CitationPlacement	Selected text
+3464	CitationKeepSelection	Keep it and add the citation at the caret
+3465	CitationReplaceSelection	Replace it with the citation
+3466	CitationPreviewEmpty	Add a record to see the citation.
+3467	InsertCitation	Insert
+3468	CitationInsertionContextChanged	The caret, draft or library changed while the citation was being composed. Nothing was inserted; add it again.
+3469	CitationLinkContextChanged	The selection, draft or library changed. Select the citation again to link it.
+3470	CitationInserted	Inserted the citation “{0}” in {1}.
+3471	ReferenceUsageHelp	The records of this project's own library. Nothing is read from an online library. A double click goes to the place that cites the record.
+3472	ReferenceUsageSummary	Records: {0} · cited: {1} · not cited: {2} · citations: {3} · places not found: {4}
+3473	ReferenceUsageSources	Sources
+3474	ReferenceUsageLocations	Places that cite the source
+3475	ReferenceUsageLocationRow	{0}. {1} — “{2}”
+3476	ReferenceUsageLocatorRow	{0} · {1} {2}
+3477	ReferenceUsageLostRow	{0} — “{1}” — {2}
+3478	ReferenceUsageMissing	the cited text is no longer in the book
+3479	ReferenceUsageAmbiguous	the cited text can no longer be told apart from the same text nearby
+3480	ReferenceUsageTextChanged	the cited text was changed
+3481	ReferenceUsageGoTo	Go to citation
+3482	ReferenceUsageOpened	Opened the citation in {0}.
+3483	ReferenceUsageContextChanged	The citation could not be located in the current text. Check the source and any pending edits.
+3484	ReferenceUsageNoPlaces	This source is not cited in the revision.
+3485	ReferenceUsageFilter	Search the sources
+3486	ReferenceUsageOrigin	From {0}, library {1}
+3487	ReferenceUsageCitations	Citations: {0}
+3488	ReferenceUsageNotCited	Not cited
+3489	ReferenceUsageReading	Reading the sources of the project…
+3490	ReferenceUsageNoMatch	No source matches the search.
+3491	ReferenceUsageCite	Cite this source…
+3492	ReferenceUsageEdit	Edit citation…
+3493	ReferenceUsageUnlinkHelp	Removes the link between the citation and its source. The text of the book stays the same.
+3494	BibliographyLabel	Bibliography
+3495	ReferenceUsageBibliographyIn	The generated bibliography is in {0}.
+3496	ReferenceUsageNoBibliography	The book has no generated bibliography.
+3497	ReferenceUsageGoToBibliography	Go to bibliography
+3498	ReferenceUsageBibliographyOpened	Opened the bibliography in {0}.
+3499	SourceCoordinatesHelp	Capture reference markers from the scan's text layer, compare each with its scan page, then verify or correct it. Observed and inferred labels stay unconfirmed until you verify them; the scan itself is only read.
+3500	SourceCoordinatesScheme	Reference scheme
+3501	SourceCoordinatesNoScheme	Define a scheme for the scan first: a name and the prefix printed before its numbers (A, B), or no prefix for the edition's printed page numbers.
+3502	SourceCoordinatesSchemeName	Scheme name
+3503	SourceCoordinatesSchemePrefix	Marker prefix
+3504	SourceCoordinatesDefine	Define scheme
+3505	SourceCoordinatesImport	Import from scan
+3506	SourceCoordinatesVerify	Verify
+3507	SourceCoordinatesCorrect	Correct label
+3508	SourceCoordinatesAssign	Add on this scan page
+3509	SourceCoordinatesLabel	Label
+3510	SourceCoordinatesShow	Show in scan and text
+3511	SourceCoordinatesList	Coordinates
+3512	SourceCoordinatesSelected	Selected coordinate
+3513	SourceCoordinatesSummary	{0} coordinates: {1} observed, {2} inferred, {3} verified, {4} without provenance · {5} uncertain · {6} not placed
+3514	SourceCoordinatesObserved	observed
+3515	SourceCoordinatesInferred	inferred
+3516	SourceCoordinatesVerifiedState	verified
+3517	SourceCoordinatesUnrecorded	without provenance
+3518	SourceCoordinatesPdfPage	PDF page {0}
+3519	SourceCoordinatesPrinted	printed {0}
+3520	SourceCoordinatesNoPrinted	no printed page read
+3521	SourceCoordinatesNoScanPage	no scan page
+3522	SourceCoordinatesOtherScan	from another scan
+3523	SourceCoordinatesReadAs	read as “{0}”
+3524	SourceCoordinatesAlso	also read as {0}
+3525	SourceCoordinatesDuplicate	label repeated
+3526	SourceCoordinatesPlaced	{0}: “{1}”
+3527	SourceCoordinatesUnplaced	not placed in the text
+3528	SourceCoordinatesLost	place lost in the text
+3529	SourceCoordinatesImported	Imported from {0}: {1} added, {2} already captured, {3} agree with existing places, {4} conflict with them, {5} not placed.
+3530	SourceCoordinatesUnsupported	Labels of this scheme cannot be told apart from ordinary numbers in the scan; add them on their scan page.
+3531	SourceCoordinatesNoText	The scan has no text layer to read markers from; add labels on their scan page.
+3532	SourceCoordinatesVerifiedStatus	{0} is verified against the scan.
+3533	SourceCoordinatesCorrected	{0} is corrected and verified.
+3534	SourceCoordinatesAssigned	{0} is added on PDF page {1}.
+3535	SourceCoordinatesDefined	The scheme {0} is defined.
+3536	SourceCoordinatesLabelUnreadable	“{0}” is not a label of this scheme.
+3537	SourceCoordinatesShown	{0} is shown on PDF page {1}.
+3538	SourceCoordinatesContextChanged	The book, the scan or the reference systems changed; nothing was shown.
+3539	ReferenceLocatorsHelp	Find a canonical reference such as A51, B75, 514a or A51–53 in the reference schemes of this project. Locators come from the text alone: reflow, fonts, zoom, the reading view and the print profile do not change them, and they are neither the book's source page markers nor generated print page numbers. Copy the selected quotation with its locator, or export an EPUB copy that shows one scheme's references.
+3540	ReferenceLocatorScheme	Scheme
+3541	ReferenceLocatorAllSchemes	All schemes
+3542	ReferenceLocatorText	Locator
+3543	ReferenceLocatorFind	Find
+3544	ReferenceLocatorResults	Results
+3545	ReferenceLocatorShow	Show in text
+3546	ReferenceLocatorQuotation	Quotation
+3547	ReferenceLocatorCopy	Copy quotation
+3548	ReferenceLocatorStatusOption	Show the references at the caret in the status bar
+3549	ReferenceLocatorStatusNotStored	The status bar choice was not kept: this project holds reference view settings from a newer version of BookProof.
+3550	ReferenceLocatorInlineOption	Show the reference labels beside the text in Code and Design
+3551	ReferenceLocatorInlineNotStored	The choice to show labels beside the text was not kept: this project holds reference view settings from a newer version of BookProof.
+3552	ReferenceLocatorPageList	Also write the scheme as the EPUB page list (pagination of one source edition only)
+3553	ReferenceLocatorExport	Export EPUB with references…
+3554	ReferenceLocatorNoScheme	No chosen reference scheme reads “{0}” as a label or range.
+3555	ReferenceLocatorSummary	{0} found, {1} ambiguous, {2} incomplete, {3} not placed, {4} missing.
+3556	ReferenceLocatorFound	{0} · {1} · found at “{2}” in {3}
+3557	ReferenceLocatorAmbiguousPlace	{0} · {1} · ambiguous: {2} at “{3}” in {4}
+3558	ReferenceLocatorIncompletePlace	{0} · {1} · incomplete range: {2} at “{3}” in {4}
+3559	ReferenceLocatorUnresolved	{0} · {1} · known, but not placed in the text ({2})
+3560	ReferenceLocatorMissing	{0} · {1} · no coordinate has this label
+3561	ReferenceLocatorAtSelection	At the selection: {0}
+3562	ReferenceLocatorAtNothing	No reference coordinate holds the selection.
+3563	ReferenceLocatorsNoSchemes	Define a reference scheme in Source coordinates first.
+3564	ReferenceLocatorsContextChanged	The book or its reference systems changed while the reference locators were open. Open them again.
+3565	ReferenceLocatorShown	Showing {0} in {1}.
+3566	ReferenceQuotationFormat	“{0}” ({1})
+3567	ReferenceQuotationNoSelection	Select text in the revision before opening the reference locators to quote it with its locator.
+3568	ReferenceQuotationAmbiguous	{0} is repeated or uncertain in its scheme; check it before citing.
+3569	ReferenceQuotationUncovered	No coordinate of {0} holds the selection.
+3570	ReferenceQuotationNoLocator	No chosen scheme has a coordinate that holds the selection, so there is no locator to copy.
+3571	ReferenceQuotationCopied	Copied {0}
+3572	ReferenceExportDone	Exported an EPUB copy with {0} reference markers of {1}, {2} of them in the page list. The project and its revision are unchanged.
+3573	ReferenceExportCarried	{0} markers the book already carries were kept and not written again.
+3574	ReferenceExportLeftOut	{0} coordinates without a place in the text were left out; {1} repeated or uncertain labels have no page semantics; {2} markers stand at the start of their element.
+3575	ReferenceExportExistingPagination	The book already has a page list or page markers, which were kept; the references are readable markers only.
+3576	ReferenceExportCanonical	{0} is canonical for the work rather than the pagination of one edition, so no page list was written.
+3577	ReferenceExportNoNavigation	The book has no navigation document, so no page list was written.
+3578	EditionComparisonHelp	Compare a canonical reference such as 1094a1 or A19 across the revision, the original and the scan. Equal labels of one scheme match directly; another scheme is reached only through correspondences you confirmed, never by similar text. Missing, repeated, uncertain, one-to-many and conflicting matches are listed, not guessed. Showing a match moves only the pane of its source.
+3579	EditionComparisonSources	Sources to compare
+3580	EditionComparisonScan	Scan
+3581	EditionComparisonCompare	Compare
+3582	EditionComparisonNoSources	Choose at least one source to compare.
+3583	EditionComparisonSummary	{0} exact, {1} ambiguous, {2} incomplete, {3} not placed, {4} missing, {5} conflicting.
+3584	EditionComparisonOneToMany	One locator corresponds to several in: {0}; choose the place.
+3585	EditionComparisonUnreadable	“{0}” is not a locator of the chosen scheme.
+3586	EditionComparisonConfirmedStatus	Recorded: {0} corresponds to {1}. Undo removes it.
+3587	EditionComparisonRemovedStatus	Removed the correspondence {0} = {1}. Undo restores it.
+3588	EditionComparisonLocator	{0} ({1})
+3589	EditionComparisonSameLabel	same label
+3590	EditionComparisonByCorrespondence	confirmed correspondence: {0}
+3591	EditionComparisonNoBasis	no basis stated
+3592	EditionComparisonPartial	(covers more or less than the compared locator)
+3593	EditionComparisonAt	at “{0}” in {1}
+3594	EditionComparisonPages	on scan pages {0}–{1}
+3595	EditionComparisonPage	on scan page {0}
+3596	EditionComparisonExact	exact {0}
+3597	EditionComparisonConflicting	conflicts with the compared locator, found {0}
+3598	EditionComparisonAmbiguous	ambiguous: {0} places, none chosen
+3599	EditionComparisonIncomplete	incomplete: a range bound is not placed
+3600	EditionComparisonUnresolved	known, but not placed in this source

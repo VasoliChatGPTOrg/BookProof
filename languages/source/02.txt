@@ -1,0 +1,307 @@
+# BookModelErrors
+301	TheFragmentIDIsAmbiguousInTheCurrentTarget	The fragment ID is ambiguous in the current target source: {0}
+302	TheFragmentIDIsMissingInTheCurrentTarget	The fragment ID is missing in the current target source: {0}
+303	ThisResourceIsReadOnly	This resource is read only: {0}
+304	UnknownDeclaredEncoding	The source declares the encoding “{0}”, which BookProof cannot read. Save the file as UTF-8 or declare a supported encoding. Nothing was imported.
+305	UseAnExplicitLocalReferenceWithoutLeadingOrTrailing	Use an explicit local reference without leading or trailing whitespace.
+306	XhtmlRootRule	XHTML root
+307	XhtmlSyntaxRule	XHTML syntax
+308	XmlSyntaxRule	XML syntax
+309	XmlPosition	{0} Line {1}, position {2}.
+310	XmlTagMismatch	The '{0}' start tag on line {1} position {2} does not match the end tag of '{3}'.
+311	XmlUnclosedElements	Unexpected end of file has occurred. The following elements are not closed: {0}.
+312	XmlUnexpectedEnd	Unexpected end of file while parsing {0} has occurred.
+313	XmlUnexpectedTokenOfTwo	'{0}' is an unexpected token. The expected token is '{1}' or '{2}'.
+314	XmlUnexpectedToken	'{0}' is an unexpected token. The expected token is '{1}'.
+315	XmlExpectedSpace	'{0}' is an unexpected token. Expecting whitespace.
+316	XmlInvalidAttributeCharacter	'{0}', hexadecimal value {1}, is an invalid attribute character.
+317	XmlInvalidCharacter	'{0}', hexadecimal value {1}, is an invalid character.
+318	XmlInvalidNameStart	Name cannot begin with the '{0}' character, hexadecimal value {1}.
+319	XmlInvalidNameCharacter	The '{0}' character, hexadecimal value {1}, cannot be included in a name.
+320	XmlCharacterDataEnd	']]>' is not allowed in character data.
+321	XmlDuplicateAttribute	'{0}' is a duplicate attribute name.
+322	XmlUndeclaredPrefix	'{0}' is an undeclared prefix.
+323	XmlUndeclaredEntity	Reference to undeclared entity '{0}'.
+324	XmlInvalidEntityName	An error occurred while parsing EntityName.
+325	XmlInvalidHexadecimalReference	Invalid syntax for a hexadecimal numeric entity reference.
+326	XmlInvalidDecimalReference	Invalid syntax for a decimal numeric entity reference.
+327	XmlMultipleRoots	There are multiple root elements.
+328	XmlMissingRoot	Root element is missing.
+329	XmlInvalidRootData	Data at the root level is invalid.
+330	XmlUnexpectedEndTag	Unexpected end tag.
+331	XmlUnclosedLiteral	There is an unclosed literal string.
+332	XmlInvalidComment	An XML comment cannot contain '--', and '-' cannot be the last character.
+333	XmlDeclarationNotFirst	Unexpected XML declaration. The XML declaration must be the first node in the document, and no whitespace characters are allowed to appear before it.
+334	XmlDtdRefused	For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.
+335	XmlInvalidEncoding	Invalid character in the given encoding.
+336	XmlInvalidNamespace	Invalid namespace declaration.
+337	XmlInvalidVersion	Version number '{0}' is invalid.
+338	FileInUse	The process cannot access the file '{0}' because it is being used by another process.
+339	FileMissing	Could not find file '{0}'.
+340	FolderMissing	Could not find a part of the path '{0}'.
+341	AccessDenied	Access to the path '{0}' is denied.
+342	FileExists	The file '{0}' already exists.
+343	PathTooLong	The path '{0}' is too long, or a component of the specified path is too long.
+344	ReadOnlyDisk	Read-only file system : '{0}'
+345	DiskFullForPath	There is not enough space on the disk for '{0}'.
+346	DiskFull	There is not enough space on the disk.
+347	StreamEnded	Unable to read beyond the end of the stream.
+348	ArchiveHeaderDamaged	A local file header is corrupt.
+349	ArchiveDirectoryMissing	End of Central Directory record could not be found.
+350	ArchiveChecksumMismatch	The CRC32 checksum of the extracted data does not match the expected value from the archive.
+351	ArchiveCompressionUnsupported	The archive entry was compressed using an unsupported compression method.
+352	PatternInvalid	Invalid pattern '{0}' at offset {1}. {2}
+353	PatternOpenGroup	Not enough )'s.
+354	PatternClosedTwice	Too many )'s.
+355	PatternNothingToRepeat	Quantifier '{0}' following nothing.
+356	PatternNestedRepeat	Nested quantifier '{0}'.
+357	PatternOpenSet	Unterminated [] set.
+358	PatternReversedRange	[x-y] range in reverse order.
+359	PatternClassInRange	Cannot include class \\{0} in character range.
+360	PatternReversedCount	Illegal {{x,y}} with x > y.
+361	PatternCountTooLarge	Quantifier and capture group numbers must be less than or equal to Int32.MaxValue.
+362	PatternEndsWithEscape	Illegal \\ at end of pattern.
+363	PatternUnknownEscape	Unrecognized escape sequence \\{0}.
+364	PatternInvalidHexadecimal	Insufficient or invalid hexadecimal digits.
+365	PatternUnknownProperty	Unknown property '{0}'.
+366	PatternUnknownGroupNumber	Reference to undefined group number {0}.
+367	PatternUnknownGroupName	Reference to undefined group name '{0}'.
+368	PatternInvalidGroupName	Invalid group name: Group names must begin with a word character.
+369	PatternUnknownGroup	Unrecognized grouping construct.
+370	PatternTimedOut	The Regex engine has timed out while trying to match a pattern to an input string. This can occur for many reasons, including very large inputs or excessive backtracking caused by nested quantifiers, back-references and other factors.
+371	BytesNotReadable	Unable to translate bytes {0} at index {1} from specified code page to Unicode.
+372	SystemReason	Reported by the system: {0}
+373	ArchiveDirectoryDamaged	Central Directory corrupt.
+374	ArchiveCountMismatch	Number of entries expected in End Of Central Directory does not correspond to number of entries in Central Directory.
+375	ArchiveOffsetInvalid	Offset to Central Directory cannot be held in an Int64.
+376	ArchiveSplit	Split or spanned archives are not supported.
+377	ArchiveEncrypted	A password is required for encrypted entries.
+# CompareWorkspaceText
+378	Comparison	Comparison
+379	ReturnToEditor	Return to editor
+380	Label2Way	2-way
+381	Label3Way	3-way
+382	Sources	Sources
+383	BatchReview	Batch review
+384	RibbonChooseFile	Choose file…
+385	RibbonSourceProperties	Source properties
+386	RibbonRemoveSource	Remove source
+387	RibbonOriginalOcr	Original OCR
+388	RibbonCurrentEpub	Current EPUB
+389	RibbonScannedPdf	Scanned PDF
+390	RibbonStyleComparison	Style comparison
+391	RibbonHtmlStructure	HTML structure
+392	RibbonDiffOptions	Diff options
+393	RibbonFirstChange	First change
+394	RibbonLastChange	Last change
+395	RibbonAllChanges	All changes
+396	RibbonConfirmed	Confirmed
+397	RibbonRestored	Restored
+398	RibbonSkipped	Skipped
+399	RibbonChangeStatus	Change status
+400	RibbonFormatting	Formatting
+401	RibbonTypes	Types
+402	RibbonVisibleChanges	Visible changes
+403	RibbonReviewReport	Review report
+404	RibbonBatch	Batch
+405	UniformTypographyGroup	Line-by-line reading
+406	VisibleReferenceSources	Visible reference sources
+407	ShowOriginalReference	Show the original reference
+408	ShowPdfReference	Show the scanned PDF reference
+409	KeepOneReferenceVisible	Keep at least one reference source visible.
+410	OriginalReferenceHiddenStatus	The original is out of view. It stays attached and the comparison is unchanged.
+411	OriginalReferenceShownStatus	The original is in view again.
+412	PdfReferenceHiddenStatus	The scanned PDF is out of view. It stays attached with its alignment.
+413	PdfReferenceShownStatus	The scanned PDF is in view.
+414	AttachOriginalToShowIt	Attach an original before showing it.
+415	AttachPdfToShowIt	Attach a scanned PDF before showing it.
+416	ReferenceSourcesNeedComparison	Open the Compare workspace to choose its visible reference sources.
+# ControlsText
+417	Cancel	Cancel
+418	InvalidLayoutMetric	The layout resource must be a finite positive number: {0}
+419	CloseDialog	Close
+420	Inherited	Inherited
+421	Preview	Preview
+422	Save	Save
+423	StyleUsageGoTo	Go to
+424	StyleUsageLocations	Uses of the selected style
+425	RibbonImport	Import…
+426	TwoPartDetail	{0} · {1}
+427	Apply	Apply
+428	NonbreakingSpaceMarker	[nonbreaking space]
+429	ChooseTextOccurrences	Choose replacements to apply
+430	CleanupChangeRow	Source offset {0}: {1} · {2} → {3}
+431	CurrentHtml	Current HTML
+432	Insert	Insert
+433	Language	Language
+434	NotSpecified	Unspecified
+435	RibbonCurrentSection	Current section
+436	RibbonEntireBook	Entire book
+437	RibbonExport	Export…
+438	TypographyProposedCount	{0} proposed changes
+439	OptimizationSelection	Selection
+440	AlignCenter	Align center
+441	AlignLeft	Align left
+442	AlignRight	Align right
+443	ApplyToDrafts	Apply to drafts
+444	ExportEPUB	Export EPUB
+445	OpenARevisionEPUBFirst	Open a revision EPUB first.
+446	RibbonRename	Rename
+447	Validation	Validation
+448	Alignment	Alignment
+449	OptimizationAffectedFiles	Affected files
+450	AccessibilityError	Error
+451	AccessibilityWarning	Warning
+452	FontSlantItalic	italic
+453	PasteWithOptions	Paste with options
+454	Original	Original
+455	Revision	Revision
+456	Draft	Draft
+457	Editable	Editable
+458	ReadOnly	Read-only
+459	Footnotes	Footnotes
+460	FourPartDetail	{0} · {1} · {2} · {3}
+461	Text	Text
+462	ThreePartDetail	{0} · {1} · {2}
+463	LanguageInventoryExcluded	Invalid drafts excluded ({0})
+464	Options2	Options
+465	Changes	Changes
+466	MoveElements	Move elements
+467	PrintCommandCssRules	CSS transform rules
+468	PrintCommandHtmlRules	HTML transform rules
+469	PrintCommandTextRules	Text transform rules
+470	Css	CSS
+471	Element	Element
+472	Formatting	Formatting
+473	Paragraph	Paragraph
+474	Style	Style
+475	Typography	Typography
+476	MoreRibbonGroups	More groups
+477	RibbonNextGalleryItems	Next gallery items
+478	RibbonPreviousGalleryItems	Previous gallery items
+479	IndentationSizeInColumns	Indentation size in columns
+480	LeftMargin	Left margin
+481	LineSpacing	Line spacing
+482	RightMargin	Right margin
+483	NumberedName	{0} {1}
+484	Off	Off
+485	On	On
+486	CombinedPositions	{0} · {1}
+487	PdfPositionLabel	EPUB p. {0}
+488	Review	Review
+489	ResourceEditingHelp	Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.
+490	MoreTabs	More tabs
+491	Dark	Dark
+492	Light	Light
+493	Contents	Contents
+494	NoBookSelected	no book selected
+495	FitWidth	Fit width
+496	TypographyApplied	Applied corrections to the Revision draft: {0}.
+497	TypographyContextChanged	The source, selection or profile changed while corrections were open. Your newer edits were preserved.
+498	SelectMatchingDocumentObject	Select the corresponding object in the document.
+499	OptimizationCurrentHtml	Current XHTML
+500	CommandStateOn	On
+501	CommandStateOff	Off
+502	DraftsNotIncluded	Unapplied edits are not included.
+# DictionaryUiText
+503	DictionaryClickCommandTitle	Look up a word when it is clicked
+504	DictionaryClickHelp	Click a word to look it up, or press F2 to edit the text.
+505	DictionaryClickLabel	On click
+506	DictionaryLanguage	Dictionary language
+507	DictionaryLanguageAutomatic	Auto
+508	DictionaryLookupCommandTitle	Look up word in dictionary
+509	DictionaryLookupHelp	Looks the word up in the dictionaries imported for its language. Only those files are read; the word is sent to wiktionary.org only when you press Open in Wiktionary. A word a dictionary lacks is not a mistake. A dictionary you add is assigned the language in the Language field.
+510	DictionaryLookupWord	Word
+511	DictionaryLookupFind	Look up
+512	DictionaryLookupResults	Articles
+513	DictionaryLookupDictionaries	Imported dictionaries
+514	DictionaryLookupAdd	Add dictionary…
+515	DictionaryLookupRemove	Remove dictionary
+516	DictionaryLookupFound	Articles found for “{1}”: {0}.
+517	DictionaryLookupNotFound	No imported dictionary of this language has “{0}”. That does not make the word a mistake.
+518	DictionaryLookupIncomplete	The lookup could not check every dictionary.
+519	DictionaryLookupNoDictionary	No dictionary is imported for this language ({0}). Add a StarDict dictionary to look words up.
+520	DictionaryLookupNoLanguage	language not set
+521	DictionaryLookupNoWord	Type a word, or place the caret in a word before opening the look-up.
+522	DictionaryLookupMatchRow	{0} — {1} ({2})\n{3}
+523	DictionaryLookupMatchExact	exact
+524	DictionaryLookupMatchCase	different case
+525	DictionaryLookupMatchForm	word form
+526	DictionaryLookupMatchScript	other script
+527	DictionaryLookupDictionaryRow	{0} · {1} · headwords: {2}
+528	DictionaryLookupUnavailableRow	{0} — cannot be read: {1}
+529	DictionaryLookupAdded	Added the dictionary “{0}” (headwords: {1}).
+530	DictionaryLookupRemoved	Removed {0} from the dictionary list; its files are untouched.
+531	DictionaryLookupSourceChanged	The selected dictionary has changed. Review the updated list and try again.
+532	DictionaryLookupNotSaved	The dictionary list could not be saved.
+533	DictionaryLookupImportTitle	Import a StarDict dictionary (.ifo)
+534	DictionaryLookupRefused	The dictionary was not added: {0}
+535	DictionaryLookupOnline	Open in Wiktionary
+536	DictionaryLookupOnlineHelp	Opens the word's page on wiktionary.org in your browser. The word is sent only when you press this button.
+537	DictionaryLookupOnlineOpened	The word's page on {0} was opened in the browser.
+538	DictionaryLookupOnlineFailed	The browser could not be opened for {0}; nothing was sent.
+539	DictionaryPopupCommandTitle	Look up word beside the text
+540	DictionaryPopupHighlight	Highlight
+541	DictionaryPopupLabel	Look up word
+542	DictionaryPopupManage	Dictionary settings
+543	DictionaryPopupNote	Add note
+544	DictionaryPopupOrigin	{0} · {1}
+545	DictionaryPopupPrivacy	Only the imported dictionaries are read. The word is sent only when you open Wiktionary.
+546	DictionaryPopupTitle	Dictionary
+# DocumentModelErrors
+547	DesignMarkupRequiresCodeEditing	Edit this paragraph in Code to preserve its XHTML markup.
+548	TheSelectedParagraphNoLongerExists	The selected paragraph no longer exists.
+# DocumentNavigationErrors
+549	AReplacementCannotCrossXHTMLFileBoundariesReplaceEach	A replacement cannot cross XHTML file boundaries. Replace each file separately.
+550	EpubPageLandmark	EPUB page {0}
+551	LandmarkIdSuffix	 · #{0}
+552	OpenAnEditableRevisionEPUBFirst	Open an editable revision EPUB first.
+553	OverlappingOrInvalidReplacementRangesIn	Overlapping or invalid replacement ranges in {0}
+554	OverlappingRenderedTextRangesIn	Overlapping rendered text ranges in {0}
+555	RegexCaptureContextSubstitutionsAreNotSupportedInReplacement	Regex capture/context substitutions are not supported in replacement text. Use a literal replacement without $1, ${{name}}, $&, $$ or related substitution syntax.
+556	RenderedSearchSource	Rendered search
+557	ReplacementCannotSplitAUnicodeScalarAdjustTheRegex	Replacement cannot split a Unicode scalar. Adjust the regex to match complete characters.
+558	ReplacementIsAvailableOnlyForEditableRevisionContent	Replacement is available only for editable revision content.
+559	SelectARevisionSearchResultFirst	Select a revision search result first.
+560	TheRenderedTextRangeIsNotSafelyMappedRun	The rendered text range is not safely mapped. Run Find again.
+561	TheRevisionChangedPreviewReplacementAgain	The revision changed. Preview replacement again.
+562	TheSourceChangedNothingWasReplacedPreviewAgain	The source changed. Nothing was replaced; preview again: {0}
+563	TheSourceChangedSinceSearchRunFindAgain	The source changed since search. Run Find again: {0}
+564	ThisRenderedMatchIncludesAGeneratedSeparatorOrAn	This rendered match includes a generated separator or an unsupported/partial text boundary. Select complete text within a file and retry.
+# DocumentSurfacesText
+565	ActiveSourceHelpPrefix	Active source. 
+566	BookSourceIdentity	{0} · {1} · {2} · {3}
+567	CompareAlignmentHelp	Vertical dotted lines mark unpaired content. Horizontal dotted lines mark space added to align matching text.
+568	DesignBookImage	Book image
+569	DesignImageOpenInCode	See the image reference for {0} in Code.
+570	InkNeedsText	This page has no text or picture for ink to stand on.
+571	InkSurface	Ink on the page
+572	MediaUnavailable	Cannot display {0}.
+573	DesignMediaOpenInCode	Open the <{0}> element in Code to view its content.
+574	DesignParagraphText	Text of the paragraph
+575	DirectFormattingRanges	{0} direct formatting ranges
+576	DocumentRulerName	Document view ruler in CSS pixels
+577	DraftHelpPrefix	Unapplied draft. 
+578	EditDesignParagraphHelp	Click where you want to type, or press F2 to edit the selected text.
+579	EditImageHelp	Select this image, then use Insert or edit image to change its source and accessible description.
+580	FontPreviewDetails	{0} · weight {1} · width {2} · {3} · {4:N0} glyphs
+581	FontPreviewSample	AaBbCc 0123 ČćĐđŠšŽž
+582	FontSlantOblique	oblique
+583	FontSlantUpright	upright
+584	ImagePixelSize	{0} × {1} pixels
+585	InvalidDraftHelpPrefix	Invalid unapplied draft. 
+586	NoPreviewForThisResource	No preview for this kind of resource.
+587	OpenElementInCode	Open in Code
+588	ReadOnlySourceHeaderHelp	Select and copy text. This source cannot be changed.
+589	ResizeAndSourceColumns	Resize {0} and {1} source columns
+590	ResizeCodeAndDesignPanes	Resize Code and Design panes
+591	ResizeDocumentViews	Resize the two views of the document
+592	ResizeSideBySidePanesHelp	Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.
+593	ResizeStackedPanesHelp	Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes.
+594	SourceColumnDividerHelp	Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.
+595	SourceFileAndResource	{0} · {1}
+596	TheseBytesAreNotAReadableFont	No preview: these bytes are not a readable font.
+597	TheseBytesAreNotAReadableImage	No preview: these bytes are not a readable image.
+598	WritableSourceHeaderHelp	Edits change the revision draft. Apply, Save and Export never overwrite the original source.
+599	InvalidDraft	Invalid draft
+600	InvalidSource	Invalid source

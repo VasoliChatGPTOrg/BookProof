@@ -1,0 +1,302 @@
+# RichContentText
+4201	ActiveProfileDisallowsLinks	The active validation profile does not allow anchor elements and href attributes.
+4202	ActiveProfileDisallowsTableEdit	The active validation profile does not permit the table elements or attributes requested by this command.
+4203	CaptionDisallowedByProfile	The active validation profile does not allow this caption element.
+4204	CaptionIsAmbiguous	This figure or table has multiple captions. Correct its XHTML before editing the caption.
+4205	ChooseAnImageInThisBook	Choose an image resource in this loaded book.
+4206	ClipboardHasNoTable	The clipboard holds no table or tab-separated text.
+4207	ClipboardTableHasSpans	The copied table has merged cells; copy a table without row or column spans.
+4208	EditPageMarker	Edit page marker metadata
+4209	ImageDimensionsMustBePositive	Image dimensions must be positive whole pixel counts, or empty for automatic sizing.
+4210	ImageExceedsResourceLimit	An imported image must not exceed the 64 MiB resource limit.
+4211	ImageFormatNotSupported	Choose a PNG, JPEG, GIF or WebP image.
+4212	InsertTableAfterParagraph	Place the caret in a body paragraph or heading. The new table is inserted after that block.
+4213	LinkSelectionOverlapsAnchor	Select one existing link to edit it, or select unlinked phrasing content. Nested and overlapping links are not supported.
+4214	PageMarkerCaretRequired	Place a single caret in body text or select an existing page marker.
+4215	PageMarkerContextChanged	The Revision or its drafts changed while the page marker was prepared. Retry with the current source.
+4216	PageMarkerIdDuplicate	The marker ID must be unique within its XHTML document.
+4217	PageMarkerIdInvalid	Enter a valid XML name for the marker ID, without spaces.
+4218	PageMarkerLabelRequired	Enter the printed page label.
+4219	ProfileDisallowsPageMarker	The active validation profile does not allow this page marker edit.
+4220	SelectFigureOrTableForCaption	Select a figure or table to edit its caption.
+4221	SelectLinkTextOrExistingAnchor	Select text to link, or place the caret inside an existing link.
+4222	SelectSpanningTableCell	Place the caret in a cell that spans several rows or columns to split it.
+4223	SelectTableCellFirst	Place the caret inside one table cell first.
+4224	SelectTableCellsToMerge	Select text across two or more cells of one table to merge them.
+4225	TableCreationRangeInvalid	Choose positive table dimensions within the supported row, column and cell limits, with a collapsed insertion caret.
+4226	TableMergeHeadersConflict	The selected cells differ in header kind, scope or header references; the table was not changed.
+4227	TableMergeNotRectangular	Merge needs a rectangle of whole cells inside one row group; the table was not changed.
+4228	TableMustRetainRowAndColumn	A table must retain at least one row and one column.
+4229	TableStructureNotEditable	This table has unsupported or incomplete row, column or span structure. Edit it in Code before using table commands.
+4230	TheBookHasNoCaptionedFigures	The book has no figure with a caption.
+4231	UpdateSourceImage	Update source image
+4232	UpdateSourceLink	Update source link
+4233	LinkContextChanged	The source, selection, target drafts or profile changed. Reopen the link editor for the current content.
+4234	LinkUpdatedDraft	Link updated in the active draft. Undo restores the previous markup.
+4235	ImageEditContextChanged	The source, selection, resources or validation profile changed. Reopen the image editor for the current content.
+4236	ImageImportedWithManifest	Image and manifest updated in one transaction. Undo restores the preceding source checkpoint.
+4237	ImageUpdatedDraft	Image attributes updated in the active draft. Undo restores the previous markup.
+4238	TableUpdatedDraft	Table updated in the active draft. Undo restores its previous content and structure.
+4239	TableEditContextChanged	The source, selection or validation profile changed. Reopen the table editor for the current content.
+4240	ImageAlignmentApplied	Image alignment applied.
+4241	CrossReferenceInserted	Cross-reference to {0} added to the draft.
+4242	CaptionApplied	Caption applied.
+4243	NoCaptionedFigures	The book has no figure with a caption, so there is nothing to list.
+4244	FigureListPreview	{0} captioned figures will be listed in reading order.
+4245	FigureListPreviewUnlinked	{0} captioned figures will be listed in reading order. {1} have no unique identifier and will be listed without a link.
+4246	FigureListPreviewLine	{0}. {1}  ({2})
+4247	FigureListGenerated	List of {0} figures generated.
+4248	PageMarkerEditContextChanged	The page marker context changed while the editor was open. Your newer edits were preserved.
+4249	PageMarkerUpdated	Page marker updated; text and word spacing preserved.
+4250	AnchorTargetChanged	The source or caret changed while the anchor was being named; nothing was inserted.
+4251	AnchorInserted	Inserted the anchor {0} in the draft; links can now target it.
+4252	FootnoteRemoved	Footnote reference removed.
+4253	FootnotesRenumbered	Footnotes renumbered in {0} documents.
+4254	RibbonRemoveFootnote	Remove footnote
+4255	DeleteSelectedTableConfirmation	Delete the selected table, including its rows and caption?
+4256	ListStructureUpdatedDraft	List structure updated in the shared draft. Undo is available; apply to commit.
+4257	PageFromPdfRequiresScan	Open the scanned PDF and calibrate its pages before using a PDF page for a marker.
+4258	PdfPageHasNoPrintedLabel	PDF page {0} has no calibrated printed label; calibrate it before inserting a marker from it.
+4259	PdfPageLabelAmbiguous	Several printed labels map to PDF page {0}; choose the label in the marker editor instead.
+4260	RemoveSelectedImageConfirmation	Remove the selected image from this document? The image file will remain in the book.
+4261	RibbonDeleteTable	Delete table
+4262	RibbonInsertCaption	Insert caption
+4263	RibbonListOfFigures	List of figures
+4264	RibbonRemoveImage	Remove image
+4265	SelectedImageRemoved	Selected image removed
+4266	SelectedTableDeleted	Selected table deleted
+4267	ThematicBreakInserted	Inserted a thematic break in the draft; Undo removes it with any paragraph split.
+4268	BulletedList	Bulleted list
+4269	NumberedList	Numbered list
+4270	IndentListItems	Indent list items
+4271	OutdentListItems	Outdent list items
+4272	RibbonEndnote	Endnote
+4273	RibbonThematicBreak	Thematic break
+4274	RibbonAutoIncrementPrintedPage	Auto-increment printed page
+4275	RibbonUsePdfPageForMarker	Use PDF page for marker
+# ShellText
+4276	ActiveSourceZoom	Active source zoom
+4277	BookContentIsProcessedLocally	Book content is processed locally
+4278	ComputedPreview	Computed preview
+4279	CssCascade	Cascade
+4280	DockBottom	Dock bottom
+4281	DockLeft	Dock left
+4282	DockRight	Dock right
+4283	DockedToolsRequireControlContent	Docked tools require control content.
+4284	DragToMoveThisTabDragOutsideTheWorkspace	Drag to move this tab; drag outside the workspace to float.
+4285	FloatInSeparateWindow	Float in separate window
+4286	HidePanel	Hide panel
+4287	HidePanelReopenFromView	Hide panel (reopen from View)
+4288	InspectorDom	DOM
+4289	InvalidStatusRegistration	Invalid or duplicate status item {0}.
+4290	LocalProcessing	Local processing
+4291	MoveFloatOrHidePanel	Move, float or hide panel
+4292	NoSelectedChange	No selected change.
+4293	Options	Options ▾
+4294	PanelOptionsFor	Panel options for {0}
+4295	ParagraphFormattingValuesHelp	Computed author CSS for the selection, before reading font and zoom overrides. Mixed means the selected paragraphs have different values.
+4296	PinPanel	Pin panel
+4297	PrintSettingsTab	Print
+4298	ReadingEditingComparisonValidationAndPDFRenderingProcessBook	Reading, editing, comparison, validation and PDF rendering process book content locally.
+4299	ResetZoom	Reset zoom
+4300	Saved	✓ Saved
+4301	SelectAParagraph	Select a paragraph
+4302	SelectAParagraphToInspectItsStructure	Select a paragraph to inspect its structure.
+4303	SelectAParagraphToInspectOrStyleIt	Select a paragraph to inspect or style it.
+4304	Semantics	Semantics
+4305	StaticPreviewStatus	Design preview · no book actions · local processing
+4306	StatusDraftCount	{0} drafts
+4307	StatusIssueCount	{0} issues
+4308	ZoomIn	Zoom in
+4309	ZoomOut	Zoom out
+4310	AddRibbonGroup	Add group
+4311	AddRibbonTab	Add tab
+4312	ApplyAllSourceDrafts	Apply all source drafts
+4313	CommandCatalog	Commands
+4314	CommandSize	Command size
+4315	CommandSizeIcon	Icon only
+4316	CommandSizeLarge	Large
+4317	CommandSizeSmall	Small
+4318	CustomizeRibbonTitle	Customize workspace and ribbon
+4319	DecideLater	Decide later
+4320	DiscardRecoveryVersions	Discard all versions
+4321	DraftAndProjectStateHelp	A draft marker means source edits are not yet applied. Apply commits every pending Revision draft, including CSS and inactive tabs, after validation. Save writes the project; Export writes a Revision copy. Applying a draft does not save the project.
+4322	DraftHistory	Open Revision sources
+4323	DraftWithSyntaxErrors	syntax errors
+4324	DraftWithoutSyntaxErrors	no syntax errors
+4325	DuplicateStyle	Duplicate
+4326	History	History
+4327	HistoryCleanSource	no pending draft
+4328	HistoryDraftRow	{0} · {1} · Undo: {2} · Redo: {3}
+4329	HistoryDraftTarget	Active source draft: {0}
+4330	HistoryEmpty	No available history step.
+4331	HistoryInvalidDraft	draft with syntax errors
+4332	HistoryPendingDrafts	Committed history is blocked by unresolved drafts.
+4333	HistoryPolicyHelp	Code and Design share draft history for the active source. Committed Revision transactions share one bounded Undo/Redo history for corrections, replacement and structural edits. Resolve all pending drafts before stepping committed history.
+4334	HistoryRevisionTarget	Committed Revision transaction
+4335	HistoryStepAvailable	available
+4336	HistoryStepUnavailable	unavailable
+4337	HistoryTransactionSummary	Revision transactions: {0} Undo, {1} Redo · {2:0.0} MiB retained · {3} older checkpoints trimmed.
+4338	HistoryValidDraft	draft without syntax errors
+4339	LayoutName	Layout name
+4340	LayoutNameHelp	The layout keeps panels, sizes and source views. It is saved with your preferences and can be used in every project.
+4341	LayoutNameReplaces	A saved layout has this name. Saving replaces it.
+4342	LayoutNameReserved	This is the name of a built-in layout. Choose another name.
+4343	LayoutNameTaken	Another saved layout has this name.
+4344	LayoutNameTooLong	The name is too long.
+4345	ManageLayoutsHelp	Rename, copy or delete your saved layouts. Built-in layouts cannot be changed.
+4346	ManageLayoutsTitle	Manage layouts
+4347	ManageWorkspacesTitle	Manage workspaces
+4348	ManageWorkspacesHelp	Rename, copy or delete your own workspaces. Built-in workspaces cannot be changed.
+4349	MoveEntryEarlier	Move earlier
+4350	MoveEntryLater	Move later
+4351	NewRibbonGroupName	New group
+4352	NewRibbonTabName	New tab
+4353	NoPendingDrafts	No pending drafts. Committed project changes may still need Save.
+4354	NoSavedLayouts	There are no saved layouts yet. Use Save current layout to add one.
+4355	NoKeptWorkspaces	There are no workspaces of your own yet. Use Customize workspace and ribbon to create one.
+4356	NoSyntaxErrorsDraftStillRequiresApply	No syntax errors detected. This draft still needs Apply and the active validation profile must permit it.
+4357	OpenSelectedDraft	Open selected draft
+4358	PendingDraftRow	{0} · {1} · {2}:{3}
+4359	PendingDraftSummary	{0} pending drafts · {1} with syntax errors
+4360	PendingDrafts	Pending drafts
+4361	PlaceCommand	Place in selected group
+4362	ProjectSaved	Project saved
+4363	ProjectUnsavedHelp	The project has unsaved changes.
+4364	RecoverUnsavedWork	Recover unsaved work
+4365	RecoveryExplanation	BookProof ended without closing this work. Choose a version to open it as unsaved work; restoring does not save the project, and Save still writes it only when you choose to.
+4366	RecoveryVersionCaption	{0:g} · {1} · {2} drafts · {3} invalid
+4367	RecoveryVersions	Recovery versions
+4368	Redo	Redo
+4369	RenameLayoutTitle	Rename layout "{0}"
+4370	RestoreSelectedVersion	Restore selected version
+4371	RibbonApplySelectedDrafts	Apply selected drafts
+4372	RibbonDelete	Delete
+4373	SaveCurrentLayout	Save current layout
+4374	SearchCommands	Search commands…
+4375	SelectDraftsToApply	Select the valid source drafts to apply. Unselected drafts will stay pending.
+4376	Undo	Undo
+4377	UnresolvedWorkspaceCommand	Unknown command: {0}
+4378	UnsavedProject	Unsaved project
+4379	WorkspaceEntryName	Tab or group name
+4380	WorkspaceName	Workspace name
+4381	WorkspaceNameTaken	Another kept workspace already has this name.
+4382	WorkspaceOpensWith	Opens with
+4383	WorkspaceOwnTabs	Own tabs, groups and commands
+4384	WorkspaceOwnTabsPage	Own tabs
+4385	WorkspaceBuiltInTabs	Built-in tabs
+4386	WorkspaceTabPlace	Where the tab is shown
+4387	TabInHeader	In the header
+4388	TabUnderMoreTabs	Under More tabs
+4389	TabHidden	Hidden
+4390	StartBlankWorkspace	Start blank
+4391	ResetWorkspaceTabs	Reset tabs
+4392	WorkspaceTabsHelp	Reset tabs shows the tabs of the built-in workspace again. Start blank removes every tab. Both also remove your own tabs, and Undo brings them back.
+4393	WorkspaceRibbonPreview	Ribbon preview of the selected tab
+4394	RecoveredVersionNotSaved	Recovered the version from {0:g} · unsaved · Save writes the project when you choose
+4395	RecoveryVersionsDiscarded	Recovery versions discarded
+4396	CustomWorkspaceOpenedUnresolved	Workspace {0} opened. {1} of its commands are unknown here and shown disabled.
+4397	WorkspaceCouldNotBeStored	The workspace could not be stored with the preferences.
+4398	WorkspaceImportCancelled	Importing {0} was cancelled; the kept workspaces are unchanged.
+4399	WorkspaceImportRefused	{0} was not imported: {1}
+4400	WorkspaceImported	Workspace {0} imported from {1}. Open it from the workspace picker.
+4401	WorkspaceImportedUnresolved	Workspace {0} imported. {1} commands are unknown here and stay in the definition unresolved: {2}.
+4402	WorkspaceKept	Workspace {0} is kept and open. Drafts, history and reading positions are unchanged.
+4403	WorkspaceMigrated	The saved layout in {1} was imported as workspace {0}.
+4404	WorkspaceOpened	{0} workspace opened. Drafts, history and reading positions are unchanged.
+4405	Float	Float
+4406	Hide	Hide
+4407	Panel	{0} panel · {1}
+4408	PanelOptions	Panel options
+4409	Pin	Pin
+4410	Show	Show
+4411	Unpin	Unpin
+4412	EPUBExportFailedMessage	EPUB export failed: {0}
+4413	ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe	Export blocked: resolve validation errors or explicitly change the profile.
+4414	ProjectSaveFailedMessage	Project save failed: {0}
+4415	ProofingDictionaryExportFailed	Dictionary export failed.
+4416	ReportExportFailedMessage	Report export failed: {0}
+4417	ReviewedEPUBExportedProjectSaveIsSeparate	Reviewed EPUB exported · project save is separate
+4418	ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved	Reviewed EPUB snapshot exported; newer changes remain unsaved
+4419	StyleLibraryExportFailedMessage	The style library was not written; the destination and the book are unchanged.
+4420	ValidationFailedError	Validation failed: {0}
+4421	WaitForTheCurrentFileWriteBeforeExporting	Wait for the current file write before exporting.
+4422	WaitForTheEPUBExportBeforeSavingAProject	Wait for the EPUB export before saving a project.
+4423	WaitForTheReportExportBeforeSavingAProject	Wait for the report export before saving a project.
+4424	ShortcutAltPrefix	Alt+
+4425	ShortcutAlternatives	{0} or {1}
+4426	ShortcutControlPrefix	Ctrl+
+4427	ShortcutInBookSuffix	 in Book
+4428	ShortcutMacCommand	⌘
+4429	ShortcutMacOption	⌥
+4430	ShortcutMacShift	⇧
+4431	ShortcutShiftPrefix	Shift+
+4432	ZoomDescription	{0} zoom · {1}
+4433	SelectSourceToZoom	Select a book or PDF to zoom.
+4434	InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Input opening canceled because the current session changed or a file write started.
+4435	ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Project changed while confirming PDF replacement. Open again.
+4436	TheRevisionMustBeAnEPUBTheCurrentSession	The revision must be an EPUB. The current session has not been changed.
+4437	WaitForTheFileWriteBeforeOpeningAnotherProject	Wait for the file write before opening another project.
+4438	CloseProject	Close project
+4439	DocumentViewPreferences	Document view preferences…
+4440	InterfaceLanguageTitle	Interface language
+4441	MenuApplication	Application
+4442	MenuSaveAndExport	Save & export
+4443	MenuSources	Sources
+4444	NewProject	New project
+4445	OpenEpub	Open EPUB
+4446	OpenOriginalBook	Open original book
+4447	OpenOriginalPDF	Open original PDF
+4448	OpenProject	Open project
+4449	Project	Project
+4450	ProjectProperties	Project properties
+4451	RevertProject	Revert to saved project
+4452	SaveProject	Save project
+4453	SaveProjectAs	Save project as…
+4454	SerbianCyrillicLanguageName	Српски (ћирилица)
+4455	SerbianLanguageName	Srpski (latinica)
+4456	Settings	Settings
+4457	SettingsChoice	{0}: {1}
+4458	System	System
+4459	Theme	Theme
+4460	BookProofProject	BookProof project
+4461	NoRecentFiles	No recent items
+4462	RecentFiles	Recent files
+4463	RecentProjects	Recent projects
+4464	ToolPanelAction	{0} {1} panel
+4465	CommittedHistoryRetentionHelp	 Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.
+4466	RedoCommittedHistoryHelp	redo the latest committed book transaction.
+4467	RedoDocumentDraftEdit	Redo document draft edit
+4468	RedoDraftHistoryHelp	redo the active resource draft edit · one history shared by Code and Design.
+4469	RedoRevisionTransaction	Redo committed Revision transaction
+4470	TheOriginalIsReadOnlyItHasNoEditable	The original is read only; it has no editable draft history.
+4471	UndoCommittedHistoryHelp	undo the latest committed book transaction.
+4472	UndoDocumentDraftEdit	Undo document draft edit
+4473	UndoDraftHistoryHelp	undo the active resource draft edit · one history shared by Code and Design.
+4474	UndoRevisionTransaction	Undo committed Revision transaction
+4475	CompatibilityCopy	Compatibility copy
+4476	CompatibilitySaveHelp	Save a compatibility copy with a different filename. Original project settings are protected from overwrite.
+4477	EpubExportHelp	Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.
+4478	ExportingEPUB	Exporting…
+4479	FileWriteRetryHelp	Last attempt failed: {0} Retry when ready.
+4480	ProjectHasPendingDraftsHelp	The project has {0} pending drafts, including {1} with syntax errors. Open Pending drafts to inspect or navigate them. Apply confirms source changes; Save writes the project.
+4481	ProjectSaveCommandName	{0} project
+4482	ProjectSaveHelp	Save the portable project, applying valid drafts. Export is a separate action.
+4483	ProjectSavedHelp	The project has no pending content changes.
+4484	RetryEpubExport	Retry export
+4485	RetryProjectSave	Retry save
+4486	SaveFailed	Save failed
+4487	Saving	Saving…
+4488	Unsaved	● Unsaved
+4489	Appearance	Appearance
+4490	ApplyOrDiscardTheBookDraftsBeforeRemovingIt	Apply or discard this book's drafts before removing it.
+4491	BeforeApplyingFragment	applying.
+4492	BeforeExportingFragment	exporting.
+4493	BeforeSavingFragment	saving.
+4494	Document	Document
+4495	FindInEPUB	Find in EPUB
+4496	FixOrDiscardTheInvalidDraftInBefore	Fix or discard the invalid draft in {0} before {1}
+4497	NoBlockingSourceOrValidationErrorIsAvailable	No blocking source or validation error is available.
+4498	OpenABookOrSourcePDFBeforeSavingA	Open a book or source PDF before saving a project.
+4499	OpenARevisionAndRunValidationBeforeExportingIts	Open a revision and run Validation before exporting its report.
+4500	Panels	Panels

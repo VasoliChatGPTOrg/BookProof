@@ -1,0 +1,303 @@
+# AutomationText
+1	AutomationKindHtml	HTML
+2	AutomationLineAdded	+ {0}  {1}
+3	AutomationLineRemoved	− {0}  {1}
+4	AutomationLinesNotShown	{0} more changed lines are not shown.
+5	AutomationStageKeepRules	Use in stage
+6	CssChangeAccepted	Accepted · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+7	CssChangeRejected	Rejected · {0}. {1} · {2} · {3} · {4}: {5} → {6}
+8	CssCompareChange	Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}.
+9	CssCompareOverridden	Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}. A stylesheet declaration marked important overrides the new declaration.
+10	CssEffectiveValue	{0} ({1})
+11	CssRuleOperations	Style operations
+12	CssRuleOperationsExample	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
+13	CssRuleSelector	Selector
+14	CssRulesDryRunSummary	Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes a stylesheet overrides: {3}.
+15	CssRulesHelp	Rules run in the order listed. Each rule changes the style attribute of the elements its selector chooses in the Revision’s content documents; no stylesheet is edited and nothing is loaded or run. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.
+16	CssRulesInlineStylesRefused	The active validation profile does not permit inline styles, so Apply will be refused; allow them in the validation profile first.
+17	CssSourceStyleAttribute	style attribute
+18	CssValueNone	not declared
+19	HtmlChangeAccepted	Accepted · {0}. {1} · {2} · {3}: {4} → {5}
+20	HtmlChangeBlocked	Cannot be accepted · {0}. {1} · {2} · {3}: a link in {5} points to “{4}”
+21	HtmlChangeRejected	Rejected · {0}. {1} · {2} · {3}: {4} → {5}
+22	HtmlRuleOperation	Operation
+23	HtmlRuleOperationExample	h2 · wrap in div · unwrap · remove · set class=note · unset class
+24	HtmlRuleSelector	Selector or XPath
+25	HtmlRulesDryRunSummary	Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes that would break a link: {3}.
+26	HtmlRulesHelp	Rules run in the order listed. Each rule selects elements in the body of the Revision’s content documents, by a CSS selector or by an XPath expression that starts with a slash (element names take the prefix h:), and renames, wraps, unwraps or removes them or changes one attribute. Selectors read the documents as they are before any rule runs. Scripts, event handlers, embedded content and remote references are refused, and a change that would break a link cannot be accepted. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.
+27	HtmlTagsRemoved	(removed)
+28	MoveDestinationSelector	Destination
+29	MoveElementsHelp	Move the elements the source selector chooses before, after or into the one element the destination selector chooses in the same document. A CSS selector or an XPath expression starting with / or ( is accepted. The dry run changes nothing; ids move with their elements, so links keep resolving.
+30	MoveFindingRefused	{0}: {1} cannot move: {2}
+31	MoveFindingRow	{0}: {1} → {2}; ids that move: {3}
+32	MoveLocations	Lines the move takes from and inserts at
+33	MoveNoIds	none
+34	MoveNotPreviewed	Run Preview to see what would move.
+35	MoveNothingChosen	The elements to move choose nothing in the book.
+36	MovePosition	Position
+37	MovePositionAfter	After the destination
+38	MovePositionBefore	Before the destination
+39	MovePositionFirstChild	At the start of the destination
+40	MovePositionLastChild	At the end of the destination
+41	MovePreview	Planned moves
+42	MoveReady	{0} elements move in {1} documents.
+43	MoveRefusalAmbiguous	the destination chooses more than one element
+44	MoveRefusalCycle	the destination lies inside a moved element
+45	MoveRefusalNoDestination	the destination is not in this document
+46	MoveRefusalStructure	the destination does not admit these elements there
+47	MoveRefused	A document refuses the move; nothing can be written.
+48	MoveSourceSelector	Elements to move
+49	TransformAccept	Accept
+50	TransformAcceptAll	Accept all
+51	TransformAcceptedCount	Accepted: {0} of {1}.
+52	TransformApply	Apply accepted changes
+53	TransformChangeAccepted	Accepted · {0}. {1} · {2}: “{3}” → “{4}”
+54	TransformChangeRejected	Rejected · {0}. {1} · {2}: “{3}” → “{4}”
+55	TransformChangeStateAccepted	accepted
+56	TransformChangeStateRejected	rejected
+57	TransformChanges	Proposed changes
+58	TransformCompareAfter	Source with the accepted changes
+59	TransformCompareBefore	Source before
+60	TransformCompareChange	Change {0} of rule “{1}” in {2} is {3}.
+61	TransformCompareDerived	Change {0} of rule “{1}” in {2} is {3}. It reads text that changes {4} write, so it is accepted only with them and shown where their original text lies.
+62	TransformCompareNone	Select a change to compare its source before and after.
+63	TransformCompareSource	Source as written
+64	TransformDryRun	Dry run
+65	TransformDryRunNote	{0} {1}
+66	TransformDryRunRefused	The dry run was refused: {0}
+67	TransformDryRunRequired	Run a dry run to list the changes the rules would make. Nothing changes until you apply them.
+68	TransformDryRunRunning	Running the rules over copies of the Revision…
+69	TransformDryRunSelectedOnly	Only “{0}” ran; Apply writes its accepted changes alone.
+70	TransformDryRunSelectedRule	Dry run selected rule
+71	TransformDryRunStale	The rules changed after the dry run. Run it again to list the changes of these rules.
+72	TransformDryRunSummary	Proposed changes: {0}. Matches: {1}. Documents changed: {2}. Empty matches skipped: {3}.
+73	TransformLineBreakMarker	↵
+74	TransformReject	Reject
+75	TransformRejectAll	Reject all
+76	TransformRuleAdd	Add rule
+77	TransformRuleDefaultName	Rule {0}
+78	TransformRuleDocuments	Documents the rule reads
+79	TransformRuleEnabled	Rule is on
+80	TransformRuleKind	Match
+81	TransformRuleList	Rules
+82	TransformRuleLiteral	Literal text
+83	TransformRuleMatchCase	Match case
+84	TransformRuleMoveDown	Move down
+85	TransformRuleMoveUp	Move up
+86	TransformRuleName	Name
+87	TransformRuleNone	There are no rules yet. Add a rule to start.
+88	TransformRulePattern	Find
+89	TransformRuleRegex	Regular expression
+90	TransformRuleRemove	Remove rule
+91	TransformRuleReplacement	Replace with
+92	TransformRuleRow	{0}. {1}
+93	TransformRuleRowFound	{0} · changes: {1}, matches: {2}
+94	TransformRuleRowOff	{0} (off)
+95	TransformRuleRowProblem	{0} (cannot run)
+96	TransformRuleScope	Scope
+97	TransformRuleScopeAll	Every content document
+98	TransformRuleScopeListed	Chosen documents
+99	TransformRuleWholeWord	Whole words only
+100	TransformRulesExport	Export rules
+101	TransformRulesExported	Exported {0} rules to {1}.
+102	TransformRulesHelp	Rules run in the order listed over the text of the Revision's content documents, never over its markup. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.
+103	TransformRulesImport	Import rules
+104	TransformRulesImported	Imported {0} rules from {1}; run the dry run again.
+105	TransformRulesNotExported	The rules were not exported: {0}
+106	TransformRulesNotImported	The rules were not imported: {0}
+107	TransformTabMarker	⇥
+108	HeuristicChangeDetail	{0}. Evidence: {1}
+109	HeuristicChangeKind	{0} · {1}
+110	HeuristicConfidenceHigh	high confidence
+111	HeuristicConfidenceLow	low confidence
+112	HeuristicConfidenceMedium	medium confidence
+113	HeuristicEvidenceAgainst	− {0}
+114	HeuristicEvidenceFor	+ {0}
+115	HeuristicEvidenceSeparator	 
+116	HeuristicFindingSeparator	; 
+117	HeuristicRuleFound	{0}: {1}
+118	HeuristicsHelp	Proposes repairs of OCR text in every content document of the Revision. Each rule is off until you switch it on, and it proposes a change only where the evidence supports one. Notes, links and meaningful empty markers are kept. A preview reads copies of the Revision and its valid drafts. Review each proposal with its evidence, then apply the accepted ones as one step that Undo reverses. The Original is never changed.
+119	NormalizationAsciiFolding	ASCII spelling (lossy)
+120	NormalizationAsciiHelp	Spells letters with marks in ASCII, such as đ as dj and ß as ss. Every change loses information and carries a warning; a word without an ASCII spelling, such as a Cyrillic word, is left as written.
+121	NormalizationChangeWarned	{0} ⚠
+122	NormalizationCyrillicToLatin	Serbian Cyrillic to Latin
+123	NormalizationHelp	Normalizes the author text of every content document of the Revision, never its markup, attributes, comments, code or addresses. A preview reads copies of the Revision and its valid drafts; review each change and apply the accepted ones as one step that Undo reverses. The Original is never changed.
+124	NormalizationKind	Normalization
+125	NormalizationLatinToCyrillic	Serbian Latin to Cyrillic
+126	NormalizationNoWarning	It follows the documented rules without a doubt.
+127	NormalizationPlainHelp	Writes every quotation mark, ellipsis and dash in ASCII, for systems that accept nothing else.
+128	NormalizationPlainPunctuation	Plain punctuation
+129	NormalizationScriptHelp	Converts whole words of text whose language is Serbian. Text in another language, foreign words, Roman numerals, code and addresses stay as written; an ambiguous lj, nj or dž or a possible Roman numeral is converted with a warning.
+130	NormalizationSmartHelp	Writes quotation marks, apostrophes, dashes and ellipses as the language of each text writes them: „…“ in Serbian, “…” in English. Text without a language follows the book's language; a mark without a partner is left as written.
+131	NormalizationSmartPunctuation	Smart punctuation
+132	NormalizationUnspecified	Also convert text that declares no language
+133	PreparationCompareChange	Change {0} ({1}) in {2} is {3}. {4}
+134	PreparationDocumentNoteRow	{0} · {1}
+135	PreparationNoteRow	{0}: “{1}” · {2}
+136	PreparationNotes	Left as written
+137	PreparationPreview	Preview
+138	PreparationPreviewRequired	Preview the changes to list them. Nothing changes until you apply the accepted ones.
+139	PreparationPreviewRunning	Reading copies of the Revision…
+140	PreparationPreviewStale	The options changed after the preview. Preview again to list the changes of these options.
+141	PreparationSummary	Proposed changes: {0}. Documents changed: {1}. Places left as written: {2}.
+142	StructureApply	Store settings
+143	StructureBreakNone	no break
+144	StructureBreakPage	page break before
+145	StructureBreakRecto	starts on a right-hand page
+146	StructureBreakVerso	starts on a left-hand page
+147	StructureLevelCountSeparator	 / 
+148	StructureMatchNote	Match {0}: {1} in {2}, line {3}, column {4}, element <{5}>, anchor #{6}. The source is shown as written; the book is not changed.
+149	StructureMatchRow	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
+150	StructurePreviewRequired	Preview the settings to see what they match. A preview changes nothing.
+151	StructurePreviewStale	The settings changed after the preview. Preview again to see what these settings match.
+152	StructureReviewHelp	Previews where the print output finds chapter starts, page breaks, the reading start, the first image and the contents entries in every spine document of the Revision. A preview reads copies of the Revision and its valid drafts and lists each match with its document, line, column and element. Nothing in the book changes: Store settings keeps these settings in the print profile as one step that the inspector’s Undo reverses. The Original is never changed.
+153	StructureReviewTitle	Structure detection
+154	StructureRoleChapter	Chapter start ({0})
+155	StructureRoleLevel	Contents level {0}
+156	StructureRolePageBreak	Break rule ({0})
+157	StructureRoleRemovedImage	First image, left out of the print: {0}
+158	StructureRoleStart	Reading starts here
+159	StructureRuleAbove	rule above, {0}
+160	StructureSummary	Chapter starts: {0}. Page breaks: {1}. Contents entries by level: {2}. Documents not read: {3}.
+161	StructureUnreadable	Documents not read
+162	AutomationAddCssStage	Add CSS stage
+163	AutomationAddHtmlStage	Add HTML stage
+164	AutomationAddMoveStage	Add move stage
+165	AutomationAddTextStage	Add text stage
+166	AutomationApplied	Applied {0} stages of the plan to {1} documents as one step.
+167	AutomationApply	Apply chosen stages
+168	AutomationChangeBuildsOnRejected	{0} (builds on a rejected change)
+169	AutomationChangeNew	{0} (new)
+170	AutomationChangeRow	{0}. {1} · {2}: “{3}” → “{4}”
+171	AutomationChangeSeparator	; 
+172	AutomationChangedDocuments	Documents the plan changes
+173	AutomationChangesHeading	Proposed changes
+174	AutomationChangesNoLongerProposed	No longer proposed after an earlier rejection: {0}
+175	AutomationChangesReconsidered	The plan was run again: {0} changes are written, {1} rejected, {2} no longer proposed.
+176	AutomationComparison	Changed lines of the chosen document
+177	AutomationDryRun	Dry run plan
+178	AutomationDryRunCanceled	The dry run was canceled; nothing changed.
+179	AutomationDryRunRefused	The plan cannot be applied: {0}
+180	AutomationDryRunRequired	The plan changed; run it as a dry run before applying it.
+181	AutomationDryRunStage	Stage {0} of {1}: {2}
+182	AutomationDryRunStarting	Starting the dry run…
+183	AutomationDryRunSummary	Dry run: {0} stages ran, {1} changes in {2} documents. Nothing is applied yet.
+184	AutomationEditStage	Edit rules
+185	AutomationExport	Export plan
+186	AutomationImport	Import plan
+187	AutomationKindMove	Move
+188	AutomationRemoveStage	Remove stage
+189	AutomationResultRan	{0}. {1}: changes {2}, documents {3}
+190	AutomationResultRefused	{0}. {1}: refused — {2}
+191	AutomationResultSkipped	{0}. {1}: did not run
+192	AutomationResultsHeading	Dry run by stage
+193	AutomationStageEveryDocument	Stage {0} runs on every content document.
+194	AutomationStageKept	The rules of stage {0} were kept; run the plan again.
+195	AutomationStageMoved	Stage {0} now runs as stage {1}.
+196	AutomationStageOff	Stage {0} is turned off.
+197	AutomationStageOn	Stage {0} runs again.
+198	AutomationStageRemoved	Stage {0} was removed from the plan.
+199	AutomationStageResults	What each stage did; the chosen stages are applied
+200	AutomationStageRow	{0}. {1} · {2} · rules: {3}
+201	AutomationStageRowOff	{0}. {1} · {2} · rules: {3} · off
+202	AutomationStageScope	Documents the chosen stage runs on (none chosen: every content document)
+203	AutomationStageScoped	Stage {0} runs on {1} chosen documents.
+204	AutomationStages	Stages of the plan
+205	AutomationToggleStage	Turn on or off
+206	TransformRulesNothingWritten	The accepted changes leave every document as it was, so nothing was written.
+207	CssRulesApplied	Applied the accepted CSS changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.
+208	HeuristicsApplied	Applied the accepted heuristic proposals ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.
+209	HtmlRulesApplied	Applied the accepted HTML changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.
+210	MoveElementsApplied	{0} elements moved in {1} documents.
+211	NormalizationApplied	Applied the accepted normalization changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.
+212	StructureSettingsProjectChanged	The project changed while the structure review was open, so its settings were not stored.
+213	StructureSettingsStored	Stored the structure settings in the print profile; the inspector’s Undo reverses it. The book was not changed.
+214	StructureSettingsUnchanged	The print profile already states these structure settings, so nothing was stored.
+215	TransformRulesApplied	Applied the accepted transform changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.
+216	AutomationPanel	Automation plan
+217	AutomationExported	Exported {0} stages to {1}.
+218	AutomationImported	Imported {0} stages from {1}.
+219	AutomationNotImported	{0} was not imported: {1}
+220	RibbonAutomation	Automation
+221	RibbonAutomationPlan	Plan
+222	RibbonAutomationRun	Run
+223	AutomationPlanEmpty	The automation plan has no stages yet.
+224	AutomationDryRunRunning	The dry run of the plan is running.
+225	AutomationDryRunFirst	Run the plan as a dry run first.
+226	AutomationNoStageChosen	Choose at least one stage that ran.
+# BlockEditingErrors
+227	AnchorIdAlreadyUsed	The ID {0} is already used in this document.
+228	AnchorIdInvalid	An anchor name must be a valid XML ID: a letter or underscore followed by letters, digits, hyphens, periods or underscores.
+229	ChooseANonemptySupportedInlineElementToUnwrap	Choose a nonempty supported inline element to unwrap.
+230	ChooseASupportedInlineWrapper	Choose a supported inline wrapper.
+231	ChoosePasteMode	Choose plain text, supported formatting or matching the target style.
+232	ClipboardContainsInvalidCharacters	Clipboard text contains characters that cannot be stored in XHTML.
+233	ClipboardContentTooLarge	Clipboard content exceeds the paste limit. Paste a smaller selection.
+234	ClipboardHasNoSupportedText	The clipboard has no supported text to paste.
+235	ClipboardMarkupTooDeep	Clipboard markup is nested too deeply. Paste plain text instead.
+236	DesignBlockRangeUnavailable	These selected blocks cannot be edited together without losing their structure or identity.
+237	DesignParagraphBreakUnavailable	This selection cannot be split or given a line break in Design.
+238	DesignParagraphMergeUnavailable	These blocks cannot be joined without losing their structure or attributes.
+239	FirstListItemCannotBeIndented	The first item needs a preceding list item before it can be indented.
+240	LinkFragmentRequiresXml	A fragment target must identify an existing ID in an XML resource.
+241	LinkProtocolNotAllowed	Links may use local book resources or explicit http, https, mailto and tel URLs. Executable and other URL schemes are blocked.
+242	LinkReferenceRequired	Enter a link reference without leading, trailing or control characters.
+243	ListContainsUnsupportedChildren	This list contains children other than list items. Review its structure in Code.
+244	ListOutdentRequiresTrailingNestedList	Outdent requires the nested list to be the last content in its parent item. Review trailing content in Code.
+245	PlaceTheCaretInTextForAnAnchor	Place the caret in paragraph or heading text to insert an anchor.
+246	PlaceTheCaretInsideAnXHTMLElementOrSelect	Place the caret inside an XHTML element or select its content.
+247	PlaceTheCaretInsideAnXMLElementOrTag	Place the caret inside an XML element or tag.
+248	PlaceTheCaretWhereTheThematicBreakGoes	Place the caret where the thematic break goes, without a selection.
+249	ProfileDisallowsPaste	The active validation profile does not allow the pasted structure.
+250	RenameClosingTag	Rename closing tag
+251	RenameOpeningTag	Rename opening tag
+252	RenameWithinSupportedInlineTagsOrWithinParagraphHeading	Rename within supported inline tags or within paragraph/heading tags. Structural containers and foreign elements require explicit source editing.
+253	SelectABodyElementToEditItsAttributes	Place the caret in an element of the document body to edit its attributes.
+254	SelectAdjacentParagraphsOrListItems	Select adjacent paragraphs or items in one XHTML list.
+255	SelectListItemsToChangeNesting	Select list items to indent or outdent.
+256	SelectSourceContentToWrapFirst	Select source content to wrap first.
+257	TheAttributeIsListedTwice	{0} is listed twice.
+258	TheAttributeIsNotValidXml	{0} is not a valid attribute name or value.
+259	TheElementChangedBeforeItsAttributesWereApplied	The element changed before its attributes were applied. Open Attributes again.
+260	TheIDIsAlreadyUsedInThisDocument	The ID {0} is already used in this document.
+261	TheIDIsNotValid	{0} is not a valid ID; an ID is an XML name without spaces or colons.
+262	TheIDIsStillReferenced	{0} is still referenced by {1} links or ID references; change them or rename the ID instead.
+263	ThematicBreaksBelongBetweenBlocks	A thematic break goes in paragraph text or between blocks of the body or a section, not inside headings, lists, tables or inline formatting.
+264	ThisElementContainsBlockOrUnsupportedContentRenameIt	This element contains block or unsupported content; rename it explicitly in source.
+265	UnwrapOnlySupportedPhrasingContentInACompatibleParent	Unwrap only supported phrasing content in a compatible parent.
+266	UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	Unwrap would remove attributes such as IDs, language, classes or references. Edit these explicitly in source first.
+267	WrapOnlyCompletePhrasingContentInsideTheXHTMLBody	Wrap only complete phrasing content inside the XHTML body; block or unsupported elements require explicit source editing.
+# BookModelErrors
+268	AnEPUBContentDocumentMustHaveAnHtmlRoot	An EPUB content document must have an html root in the XHTML namespace.
+269	AnXMLTagIsIncomplete	An XML tag is incomplete.
+270	ChooseAColumnWithinTheSelectedSourceLine	Choose a column within the selected source line.
+271	ChooseALineWithinTheCurrentSource	Choose a line within the current source.
+272	ChooseAnEPUBHTMLOrXHTMLFile	Choose an EPUB, HTML or XHTML file.
+273	ChooseAnEpubDestinationForTheReviewedCopy	Choose an .epub destination for the reviewed copy.
+274	CssSyntaxRule	CSS syntax
+275	DocumentExceedsThe64MiBLimit	Document exceeds the 64 MiB limit.
+276	DuplicateEPUBResource	Duplicate EPUB resource: {0}
+277	DuplicateResource	Duplicate resource: {0}
+278	EPUBExceedsTheDecompressedSizeLimit	EPUB exceeds the decompressed size limit.
+279	EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB has no readable XHTML documents in its spine.
+280	EPUBIsMissingMETAINFContainerXml	EPUB is missing META-INF/container.xml.
+281	EPUBPackageFileIsMissing	EPUB package file is missing.
+282	EPUBPackagePathIsMissing	EPUB package path is missing.
+283	EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB source requires an html root in the XHTML namespace.
+284	ExportEPUBRequiresARevisionEPUB	Export EPUB requires a revision EPUB.
+285	ExportMustCreateASeparateReviewedCopyChooseA	Export must create a separate reviewed copy. Choose a different path from the original, revision, PDF, or project input.
+286	FileExceedsThe512MiBInputLimit	File exceeds the 512 MiB input limit.
+287	InvalidAbsoluteEPUBPath	Invalid absolute EPUB path.
+288	InvalidCssSyntax	Invalid CSS syntax.
+289	LineColumn	Line {0}, column {1}: {2}
+290	Message	{0}: {1}
+291	MissingSpineDocument	Missing spine document: {0}
+292	OnlyHTMLXHTMLContentDocumentsCanBeEdited	Only HTML/XHTML content documents can be edited.
+293	OnlyReferencesToResourcesInThisLoadedBookCan	Only references to resources in this loaded book can be opened here.
+294	ReferenceTargetIsNotAResourceInThisLoaded	Reference target is not a resource in this loaded book: {0}
+295	ResourceCannotBeRegistered	This resource cannot be registered in the Revision EPUB manifest.
+296	ResourceContentMustBeInitialized	Resource content must be initialized.
+297	ResourceManifestConflict	The manifest has conflicting registrations for this resource. Resolve them in Code before editing it.
+298	ResourceNoLongerExists	Resource no longer exists: {0}
+299	ResourcePathEscapesTheBook	Resource path escapes the book.
+300	SelectAnHTMLXHTMLContentDocument	Select an HTML/XHTML content document.

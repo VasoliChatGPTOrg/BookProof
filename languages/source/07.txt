@@ -1,0 +1,304 @@
+# NavigationText
+1801	NoMatchingCommands	No matching commands
+1802	SearchByCommandPanelOrStyle	Search by command, panel or style…
+1803	SearchCategories	Search categories
+1804	SearchCommands2	Search commands
+1805	SearchEverywhere	Search Everywhere
+1806	SearchEverywhereHint	Enter opens the selected result · the category strip narrows the results · Esc closes
+1807	SearchEverywhereNoResults	No matching results
+1808	SearchEverywherePrompt	Search text, commands, headings, files and changes…
+1809	SearchEverywhereResults	Search results
+1810	SearchEverywhereSearching	Searching…
+1811	AmbiguousOriginalPrintedPage	More than one original EPUB marker resolves to this physical page; no unique source location is claimed.
+1812	BookSourcePositionDetail	{0} source: {1}. {2}
+1813	CanonicalReferencePosition	Ref. {0}
+1814	CanonicalReferencePositionDetail	Canonical references here (independent of source and print pages): {0}
+1815	EPUBPResolving	{0} · EPUB p. resolving
+1816	EPUBPositionUnavailableInvalidCode	EPUB position unavailable · invalid Code
+1817	EPUBPositionUnknown	EPUB position unknown
+1818	InvalidCodeDesignPositionDetail	Position describes the last-valid Design preview; its Code draft is invalid.
+1819	ManualPhysicalPageDetail	Selected physical PDF page: {0} of {1}; it can remain independent in Manual mode.
+1820	MissingOriginalPrintedPage	No original EPUB marker resolves to this physical page.
+1821	MissingPrintedPageAtPosition	No printed EPUB page marker at this location.
+1822	NoBookPosition	No book position.
+1823	OpenAPDFReference	Open a PDF reference.
+1824	OriginalPrintedPageDetail	Printed original EPUB label: {0}; source: {1}; marker: {2}
+1825	OriginalSourcePositionDetail	Original source: {0}; supported paragraph/block: {1}.
+1826	ParagraphNumber	¶{0}
+1827	ParagraphPositionUnknown	Paragraph unknown
+1828	PdfPositionAmbiguous	EPUB p. ambiguous
+1829	PdfPositionNotLoaded	PDF not loaded
+1830	PdfPositionUnmapped	EPUB p. unmapped
+1831	PhysicalPdfIndex	PDF page {0}/{1}
+1832	PhysicalPdfIndexDetail	Physical PDF index: {0} of {1}. {2}
+1833	PositionLookupFailed	Position lookup failed: {0}
+1834	PositionUnavailable	Position unavailable
+1835	PrintedLabelUnknown	unknown
+1836	PrintedPageAtPosition	Printed EPUB label: {0}; marker: {1}.
+1837	ReadingPosition	Reading {0}
+1838	SelectTextOrNavigateToASupportedParagraph	Select text or navigate to a supported paragraph.
+1839	TheSourceDraftIsInvalidPrintedPagePositionsAre	The source draft is invalid. Printed-page positions are not guessed from its last-valid preview.
+1840	NoNextNote	There is no later note reference in this book.
+1841	NoPreviousNote	There is no earlier note reference in this book.
+1842	NotePlace	Note reference {0} of {1}
+1843	NoteTargetMissing	its note is not in the book
+1844	RibbonNextNote	Next note
+1845	RibbonPreviousNote	Previous note
+1846	RibbonShowNotes	Show notes
+1847	ShowBookContents	Book contents
+1848	FixOrDiscardTheInvalidSourceDraftBeforeNavigating	Fix or discard the invalid source draft before navigating to a heading. The outline describes the last valid preview.
+1849	ThisHeadingChangedOrIsAmbiguousInTheCurrent	This heading changed or is ambiguous in the current draft. The Book outline was refreshed; select the current heading again.
+1850	SearchEverywhereChangeHidden	The change is no longer listed in Changes; search again.
+1851	SearchEverywherePlaceUnavailable	That result is no longer available; search again.
+1852	SearchFailed	Search failed: {0}
+1853	CurrentDocumentSelectAnOriginalRevisionBookSourceFirst	Current document · select an original/revision book source first. PDF is not a text search target.
+1854	FindNotIncluded	This edition does not include Find.
+1855	FindRevisionTarget	Revision EPUB · {0}
+1856	FindSkippedResource	{0}: {1}
+1857	RenderedSearchInvalidDraft	Invalid source draft; rendered search is unavailable.
+1858	RenderedSearchRequiresContent	Rendered search requires HTML/XHTML content.
+1859	RevisionEPUBOpenARevisionFirst	Revision EPUB · open a revision first.
+1860	NoReplacementToUndo	There is no replacement to undo in this view.
+1861	SearchStructureDetail	{0} · {1} · line {2}
+1862	SearchLoadedBooks	loaded books
+# NotesErrors
+1863	ActiveProfileDisallowsFootnote	The active validation profile does not allow this footnote structure.
+1864	ActiveProfileDisallowsIndexEntries	The active validation profile does not allow the elements an index entry needs.
+1865	FootnoteCaretRequired	Place a single caret inside paragraph text, outside an existing link, to insert a footnote.
+1866	FootnoteContextChanged	The Revision or its drafts changed while the footnote was prepared. Retry with the current source.
+1867	FootnoteReferenceRequired	This note has no incoming reference. Add a valid note reference in Code first.
+1868	FootnoteTargetInvalid	Select a valid note reference, footnote body or reciprocal backlink.
+1869	FootnoteTargetRequiresContentId	A footnote link must target a unique ID in a local XHTML resource.
+1870	FootnoteTextRequired	Enter a reference label, footnote text and backlink label.
+1871	NoNumberedFootnotes	The revision has no numbered note references to renumber.
+1872	SelectAnIndexTerm	Select the term to index.
+1873	TheBookHasNoIndexTerms	The book has no marked index term.
+# PdfEvidenceText
+1874	NoPDFIsBoundToTheRenderer	No PDF is bound to the renderer.
+1875	ThePDFDisplayImageCannotBeAllocated	The PDF display image cannot be allocated.
+1876	ThePDFPageImageCannotBeDecoded	The PDF page image cannot be decoded.
+1877	ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument	Choose a printed EPUB marker without moving any document. Set / update anchors it to the current physical PDF page.
+1878	ExistingPDFCalibrationAnchors	Existing PDF calibration anchors
+1879	FallbackOffset	Fallback offset
+1880	IncludePDFInSyncGroup	Include PDF in sync group
+1881	NoPDFLoaded	No PDF loaded.
+1882	NoSourcePageSelected	No source page selected
+1883	OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF	Optional read-only preview of the current physical PDF page. Expand for a compact reference or use 3-way for the full source column.
+1884	OriginalEPUBMarkerForPDFCalibration	Original EPUB marker for PDF calibration
+1885	PDFSource	PDF source
+1886	PDFSourcePreview	PDF source preview
+1887	PhysicalPDFPage	Physical PDF page
+1888	SelectAnExistingAnchorToAdjustOrRemoveIt	Select an existing anchor to adjust or remove it. Selection retains all document positions.
+1889	EnterPercentagesOfTheScannedPageMeasuredFromIts	Enter percentages of the scanned page measured from its top-left corner. This is a manual reference, not OCR or proof of textual equivalence.
+1890	PDFReferenceRegion	PDF reference region
+1891	ReferenceRectanglePDFPage	Reference rectangle · PDF page {0}
+1892	RegionHeight	Height
+1893	RegionPercentLabel	{0} (%)
+1894	RegionPercentOfImage	{0} percent of PDF image
+1895	RegionWidth	Width
+1896	RegionX	X
+1897	RegionY	Y
+1898	SetReferenceRectangle	Set reference rectangle
+1899	UseANonemptyRectangleCompletelyInsideThePage	Use a nonempty rectangle completely inside the page.
+1900	ClearReferenceRectangle	Clear reference rectangle
+1901	ContinuousPdfView	Continuous PDF view
+1902	FitPDFPage	Fit PDF page
+1903	NextPDFPage	Next PDF page
+1904	NoPDFLoaded2	No PDF loaded
+1905	OpenTheOriginalScannedPDFToCompareAllThree	Open the original scanned PDF to compare all three sources.
+1906	PDFPage	PDF page
+1907	PdfContinuousShown	PDF pages are shown in one continuous column.
+1908	PdfNightColors	Night colors (display only)
+1909	PdfPageCount	/ {0}
+1910	PdfPageRenderFailed	PDF page {0} could not be rendered. Use Render this PDF page again to retry.\n{1}
+1911	PdfSinglePageShown	The PDF is shown one page at a time.
+1912	PreviousPDFPage	Previous PDF page
+1913	RenderingPDFPage	Rendering PDF page {0}…
+1914	RetryPage	Retry page
+1915	SetReferenceRectangleEllipsis	Set reference rectangle…
+1916	ZoomInPDF	Zoom in PDF
+1917	ZoomOutPDF	Zoom out PDF
+1918	ClearPdfVerificationCaption	Clear PDF verification
+1919	ClearPdfVerificationHelp	Remove the manual verification against PDF page {0}.
+1920	CreatePdfVerificationHelp	Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.
+1921	FitPage	Fit page
+1922	ManualPDFReferenceRectangleSetNoReviewVerificationRecorded	Manual PDF reference rectangle set · no review verification recorded
+1923	ManualPDFVerificationRecordedForChangePhysicalPDFPage	Manual PDF verification recorded for change {0} · physical PDF page {1}
+1924	NoPdfRegionHelp	No coordinate-backed reference region.
+1925	OpenAPDFFirst	Open a PDF first.
+1926	PDFNightColorsDisplayOnlyOriginalPDFUnchanged	PDF night colors · display only · original PDF unchanged
+1927	PDFOriginalColorsRestoredOriginalPDFUnchanged	PDF original colors restored · original PDF unchanged
+1928	PDFVerificationCleared	PDF verification cleared
+1929	PdfAppearanceHelpSuffix	 {0}.
+1930	PdfInspectorEmpty	No PDF loaded. Open the source scan for a read-only reference.
+1931	PdfInspectorHelp	Read-only PDF preview · physical page {0} of {1}. {2}. 
+1932	PdfInspectorNoRegion	No reference rectangle.
+1933	PdfInspectorRegion	Manual reference rectangle; no review verification recorded.
+1934	PdfInspectorStatus	{0} · PDF page {1} of {2} · {3}
+1935	PdfInspectorUnavailable	No PDF preview available.
+1936	PdfNightColorsHelp	Night colors (display only; turn off to inspect original scan colors)
+1937	PdfOriginalColors	Original scan colors
+1938	PdfLabelEvidenceHelp	 The dashed rectangle marks where the shown reference label was read.
+1939	PdfRegionHelp	Manual reference rectangle. This does not mark any change verified.
+1940	PdfTextUnreadable	The PDF text layer could not be read; the scan synchronizes only by calibrated page markers.
+1941	ReadOnlyPdfPageHelp	Read-only PDF page {0}. 
+1942	ThePDFChangedOrTheRectangleIsInvalidSelect	The PDF changed or the rectangle is invalid. Select the reference region again.
+1943	VerifyAgainstPdfCaption	Verify selected change against PDF
+1944	ExplicitAnchorsSelectARowToAdjustOrRemove	{0} explicit anchors. Select a row to adjust or remove it.
+1945	FallbackOffsetForNumericEPUBLabels	Fallback offset for numeric EPUB labels
+1946	MissingOrAmbiguousOriginalMarker	Missing or ambiguous original marker · {0}
+1947	NoExplicitAnchorsNumericLabelsUseTheFallbackOffset	No explicit anchors. Numeric labels use the fallback offset.
+1948	NoSourcePageMarkerAtThisLocationChangeChoose	No source page marker at this location/change. Choose an original EPUB marker.
+1949	PDFRenderingFailedMessage	PDF rendering failed: {0}
+1950	PdfAnchorFollowSelection	From current original location / selected change
+1951	PdfAnchorLabel	EPUB p. {0} → PDF {1} · {2}{3}
+1952	PdfAnchorMarkerAmbiguous	 · ambiguous marker
+1953	PdfAnchorMarkerMissing	 · missing marker
+1954	PdfAnchorPageOutOfRange	 · outside PDF
+1955	PdfAnchorRemoveHelp	Remove this explicit calibration; fallback mapping may apply.
+1956	PdfAnchorResetHelp	Remove all explicit calibrations; retain the numeric fallback offset.
+1957	PdfAnchorSetHelp	Link the selected EPUB marker to the current physical PDF page.
+1958	PdfMappingBasedOnAnchor	Based on EPUB p. {0} · {1} → PDF {2}.
+1959	PdfMappingExplicit	Direct calibrated anchor.
+1960	PdfMappingNeedsCalibration	→ calibration required
+1961	PdfMappingNumeric	Numeric label difference from calibrated anchor.
+1962	PdfMappingOffset	Numeric EPUB label + fallback offset {0:+0;-0;0}.
+1963	PdfMappingOrdinal	Marker-order continuation from calibrated anchor; printed labels are nonnumeric.
+1964	PdfMappingOutOfRange	 · outside the loaded PDF
+1965	PdfMappingPhysicalPage	→ Physical PDF page {0}
+1966	PdfMappingUnresolved	No unambiguous effective mapping.
+1967	PdfMarkerLabel	EPUB p. {0} · {1}
+1968	PdfMarkerMissing	Missing marker · {0}
+1969	PhysicalPDFPageForCalibration	Physical PDF page for calibration
+1970	PDFExceedsTheMiBLimit	PDF exceeds the {0} MiB limit.
+1971	PDFHasNoReadablePages	PDF has no readable pages.
+1972	OpenPDF	Open PDF
+1973	PDFReplacedCalibrationResetForTheNewScan	PDF replaced · calibration reset for the new scan
+1974	PdfSourceRemoved	Removed the scanned PDF from the project; save to keep the change.
+1975	RemoveAnchor	Remove anchor
+1976	RemovePdfConsequence	The scan, its page calibration, rectangles and verifications leave the project and the comparison returns to two books. Both books and the PDF file on disk stay unchanged.
+1977	ResetAnchors	Reset anchors
+1978	SetUpdateAnchor	Set / update anchor
+1979	VerifySelectedChange	Verify selected change
+1980	WaitForTheFileWriteBeforeReplacingTheSource	Wait for the file write before replacing the source PDF.
+1981	ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification	Apply or discard revision drafts before recording PDF verification.
+1982	CalibratePDFPageAnchor	Calibrate PDF page anchor
+1983	ClearPDFReferenceRectangle	Clear PDF reference rectangle
+1984	FitPDFWidth	Fit PDF width
+1985	NoExplicitAnchorsToReset	No explicit anchors to reset.
+1986	OpenAnOriginalPDFFirst	Open an original PDF first.
+1987	RemovePDFPageAnchor	Remove PDF page anchor
+1988	RenderThisPDFPageAgain	Render this PDF page again
+1989	ResetPDFPageAnchors	Reset PDF page anchors
+1990	SelectACommittedChangeFirst	Select a committed change first.
+1991	SelectAnOriginalPageMarkerOrAChangeWith	Select an original page marker or a change with a known source page first.
+1992	SelectAnUnambiguousOriginalPageMarkerFirst	Select an unambiguous original page marker first.
+1993	SetPDFReferenceRectangle	Set PDF reference rectangle
+1994	ShowTheOriginalPDFInThreeWayCompareFirst	Show the original PDF in three-way Compare first.
+1995	ShowTheSelectedChangeSResolvedPhysicalPDFPage	Show the selected change's resolved physical PDF page, or calibrate its page anchor first.
+1996	PdfRegionNeedsSinglePage	Switch the PDF to the single-page view to set or clear a reference rectangle.
+1997	ThisMarkerHasNoExplicitAnchor	This marker has no explicit anchor.
+1998	ToggleManualVerificationOfSelectedChangeAgainstPDF	Toggle manual verification of selected change against PDF
+1999	TogglePDFNightColorsDisplayOnly	Toggle PDF night colors (display only)
+2000	WaitForTheSelectedPDFPageToRenderSuccessfully	Wait for the selected PDF page to render successfully.
+2001	RibbonRemoveScannedPdf	Remove scanned PDF
+# PreparationText
+2002	AutomationMoveStageRefused	The move of stage “{0}” is refused in {1}; check its selectors and position.
+2003	AutomationPlanHasTooManyStages	An automation plan can hold at most {0} stages.
+2004	AutomationStageScopeIsNoDocument	The stage "{0}" is limited to "{1}", which is no content document of the book.
+2005	ChooseAutomationPlanDestination	Choose a .bpautomation file for the automation plan.
+2006	ChooseTransformRulesDestination	Choose a .bprules file for the rules.
+2007	CssRuleChangeNeedsEarlierChange	Style change {0} builds on change {1}, which is not accepted.
+2008	CssRuleNeedsOperation	Rule “{0}” has no style operation.
+2009	CssRuleNeedsSelector	Rule “{0}” has no selector.
+2010	CssRuleOperationNotValid	Rule “{0}” has an operation on “{1}” that cannot run: a property name is not valid, or a value is empty, unbalanced, remote or executable.
+2011	CssRuleSelectorNotValid	Rule “{0}” has a selector that cannot be read: {1}
+2012	CssRuleSelectsNoElement	Rule “{0}” selects a pseudo-element, which has no style attribute to change.
+2013	HeuristicDocumentUnreadable	The document is not well-formed XHTML, so no heuristic read it and it stays as written.
+2014	HeuristicEvidenceAmbiguousMarker	The marker {0} is short and can also be ordinary text.
+2015	HeuristicEvidenceAsteriskMarkers	Asterisks also mark notes and ornaments.
+2016	HeuristicEvidenceBetweenParagraphs	The marker stands between two text paragraphs.
+2017	HeuristicEvidenceBlankSeparators	Empty paragraphs separate {0:P0} of the neighbouring paragraphs in this document.
+2018	HeuristicEvidenceBodyTextFollows	Body text follows the block.
+2019	HeuristicEvidenceCapitals	The block is set in capital letters.
+2020	HeuristicEvidenceCompoundPrefix	{0} is a prefix that usually keeps its hyphen.
+2021	HeuristicEvidenceContainerEdge	The empty paragraph starts or ends its section.
+2022	HeuristicEvidenceDefaultHeadingLevel	No heading of this kind is marked yet, so the level is {0}.
+2023	HeuristicEvidenceDigitContinuation	The next block starts with a digit ({0}), which can also open a list or a new sentence.
+2024	HeuristicEvidenceEmptyParagraph	The paragraph shows no text or other content.
+2025	HeuristicEvidenceHeadingKeyword	The block names a heading: {0}.
+2026	HeuristicEvidenceHeadingLevelFromBook	Headings of this kind already use level {0} in the book.
+2027	HeuristicEvidenceHeadingNumber	The block holds only a chapter number ({0}).
+2028	HeuristicEvidenceHyphenatedFormFound	The hyphenated form {0} occurs elsewhere in the book (occurrences: {1}).
+2029	HeuristicEvidenceHyphenatedFormMissing	The hyphenated form {0} does not occur elsewhere in the book.
+2030	HeuristicEvidenceIndentedLines	The paragraph holds line breaks and may be verse aligned with spaces.
+2031	HeuristicEvidenceIsolatedBlock	The block stands apart from the text before it.
+2032	HeuristicEvidenceItalicMarkers	The words {0} stand between two plain-text italic markers.
+2033	HeuristicEvidenceJoinedWordFound	The joined word {0} occurs elsewhere in the book (occurrences: {1}).
+2034	HeuristicEvidenceJoinedWordMissing	The joined word {0} does not occur elsewhere in the book.
+2035	HeuristicEvidenceLineEndHyphen	The line ends with the hyphen in {0}.
+2036	HeuristicEvidenceLongLine	The first block reaches {0:P0} of the median block length; the unwrap factor is {1:P0}.
+2037	HeuristicEvidenceLowercaseContinuation	The next block continues the sentence ({0}).
+2038	HeuristicEvidenceMayBePageNumber	A bare Arabic number can also be a page number that OCR left in the text.
+2039	HeuristicEvidenceNotBetweenParagraphs	The marker does not stand between two text paragraphs.
+2040	HeuristicEvidenceNotIsolated	The block follows text whose sentence is still open.
+2041	HeuristicEvidenceOpenSentence	The first block ends without closing its sentence ({0}).
+2042	HeuristicEvidenceRepeatedBlank	The empty paragraph stands next to another empty paragraph.
+2043	HeuristicEvidenceRepeatedIndent	The document indents {1} paragraphs by {0} this way.
+2044	HeuristicEvidenceRepeatedItalicMarkers	The book marks {1} phrases with {0} this way.
+2045	HeuristicEvidenceSceneMarker	The paragraph holds only the scene break marker {0}.
+2046	HeuristicEvidenceShortLine	The first block reaches only {0:P0} of the median block length, below the unwrap factor of {1:P0}.
+2047	HeuristicEvidenceSingleIndent	Only this paragraph is indented by {0}, which may be a deliberate alignment.
+2048	HeuristicEvidenceSingleItalicMarkers	Only this phrase is marked with {0}, which may be a literal character.
+2049	HeuristicEvidenceSkipAcrossDocuments	The heading it falls under is in another document, which may be numbered on its own.
+2050	HeuristicEvidenceSkippedHeadingLevel	The level {0} heading falls under a level {1} heading and skips a level.
+2051	HeuristicEvidenceSoftSceneBreak	A single empty paragraph between text can mark a scene break.
+2052	HeuristicEvidenceStyledSpacer	The empty paragraph has its own formatting ({0}) and may be a deliberate spacer.
+2053	HeuristicEvidenceTypedIndent	The paragraph begins with {0} space characters as wide as {1}.
+2054	HeuristicEvidenceUnknownLineLength	There are too few blocks to compare line lengths.
+2055	HeuristicEvidenceWeakEnding	The first block ends with a colon, which can also introduce a new block.
+2056	HeuristicItalicize	Set {0} in italics without its markers
+2057	HeuristicJoinParagraphs	Join paragraphs split by OCR: {0}
+2058	HeuristicJoinWord	Join the split word {0}
+2059	HeuristicKeepCompoundHyphen	Keep the hyphen in {0} and join the split
+2060	HeuristicMarkHeading	Mark {0} as a level {1} heading
+2061	HeuristicProposalsOverlap	The accepted heuristic proposals overlap. Run the heuristics again.
+2062	HeuristicRemoveBlankParagraph	Remove an empty paragraph
+2063	HeuristicRenumberHeading	Make {0} a level {1} heading
+2064	HeuristicReplaceEntityIndent	Replace the typed indent with the CSS indent {0}
+2065	HeuristicReplaceSceneBreak	Replace the scene break {0}
+2066	HeuristicSceneReplacementInvalid	A scene break replacement may have at most {0} characters and no control characters.
+2067	HtmlMoveRefused	The move cannot be written: a document refuses it or nothing would move.
+2068	HtmlRuleChangeBreaksLink	Change {0} would take away “{1}”, which a link in {2} points to. Change the link first or leave this change out.
+2069	HtmlRuleChangeNeedsEarlierChange	Change {0} changes an element that change {1} changes first; accept change {1} as well.
+2070	HtmlRuleOperationNotValid	Rule “{0}” has no operation it can run. Write an element name or “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” or “unset NAME”; scripts, event handlers, embedded content and remote references are refused.
+2071	HtmlRuleResultNotWellFormed	The accepted changes would leave {0} not well-formed: {1}
+2072	HtmlTransformNavigationCannotBeRead	The navigation resource {0} cannot be read. Repair it before applying HTML rules.
+2073	HtmlTransformNavigationDocumentReadOnly	Element transforms cannot change the navigation document {0}.
+2074	PreparationDocumentRefused	{0} could not be prepared: {1}
+2075	TheAutomationPlanFileCannotBeRead	The automation plan file cannot be read.
+2076	TheAutomationPlanFileMustUseADifferentPath	The automation plan must be saved to a different file than an open book or source.
+2077	TheTransformRulesFileCannotBeRead	The file is not a BookProof transform rules file.
+2078	TheTransformRulesFileIsTooLarge	The transform rules file is larger than {0} characters.
+2079	TheTransformRulesFileMustUseADifferentPath	The rules must be saved to a different file than an open book or source.
+2080	TransformChangeNeedsEarlierChange	Change {0} reads text that change {1} writes. Accept change {1} as well, or leave change {0} out.
+2081	TransformDocumentPathRepeated	Each document needs its own path.
+2082	TransformRuleIdNotValid	Each transform rule needs its own id of at most {0} letters, digits, hyphens or underscores.
+2083	TransformRuleIdUnknown	No rule has the id {0}
+2084	TransformRuleInvalidRegex	The regular expression of rule “{0}” is not valid near character {1}.
+2085	TransformRuleListsNoResources	Rule “{0}” applies only to listed resources but lists none.
+2086	TransformRuleNameNotValid	A transform rule needs a name of at most {0} characters.
+2087	TransformRuleNeedsPattern	Rule “{0}” has no text to find.
+2088	TransformRuleReplacementNotText	The replacement of rule “{0}” contains a character that XHTML text cannot hold.
+2089	TransformRuleResourceNotContent	Rule “{0}” lists {1}, which is not one of the XHTML content documents it can change.
+2090	TransformRuleScopeNotValid	Rule “{0}” must either apply to every content document or list distinct resource paths.
+2091	TransformRuleSplitsCharacter	Rule “{0}” would split a Unicode character in {1}. Make the pattern match whole characters.
+2092	TransformRuleTextTooLong	The pattern and the replacement of rule “{0}” may each have at most {1} characters.
+2093	TransformRuleTimedOut	Rule “{0}” took too long on {1} and was stopped. Simplify its regular expression.
+2094	TransformRuleTooManyMatches	Rule “{0}” matches more than {1} times. Narrow its pattern or its scope.
+2095	TransformRuleUnsupportedSubstitution	The replacement of rule “{0}” uses “{1}”, which it cannot fill in. Use $1 or ${{name}} for a group of the pattern, $0 for the whole match and $$ for a dollar sign.
+2096	UnsupportedAutomationPlanVersion	The automation plan file has version {0}, which this application does not read.
+2097	UnsupportedTransformRuleKind	This version of BookProof does not support “{0}” transform rules.
+2098	UnsupportedTransformRulesVersion	Transform rules files of version {0} are not supported.
+2099	XPathDocumentNotReadable	“{0}” is not well-formed XHTML and was not searched. Line {1}, column {2}: {3}
+2100	XPathEvaluationTimedOut	The XPath expression “{0}” stopped in “{1}”: it ran longer than {2} ms in one document. Narrow it before the output uses it.
