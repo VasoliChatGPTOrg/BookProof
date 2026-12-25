@@ -109,10 +109,11 @@ Further words of blocks 01 to 03:
 - ⲕⲗⲏⲣⲟⲛⲟⲙⲉⲓ Inherit (a setting): to inherit, widened. ⲥⲧⲟⲭⲁⲥⲙⲟⲥ Heuristics: conjecture. ⲇⲓⲁⲅⲛⲱⲥⲓⲥ Diagnostics. ⲉⲫⲏⲙⲉⲣⲓⲥ Log: day-book.
 - ϩⲛⲁⲁⲩ Device, tool: thing, vessel. ⲙⲏⲭⲁⲛⲏ Engine. ⲡⲣⲟⲅⲣⲁⲙⲙⲁ ⲛⲧⲉⲧⲣⲁⲡⲉⲍⲁ Desktop application: program of the table.
 - ⲕⲓⲃⲱⲧⲟⲥ Package of an EPUB: chest. ϩⲟⲣⲟⲥ Definition. ⲭⲣⲏⲥⲓⲥ Usage. ⲙⲉⲗⲟⲥ Module: member. ϩⲣⲟϣ Severity: weight.
-- ⲡⲁⲧⲣⲓⲁ Font family. ⲕⲉⲣⲁⲓⲁ Serif: small stroke of a letter. ⲙⲟⲣⲫⲏ Glyph: form. ⲕⲗⲓⲙⲁⲝ Scale of sizes: ladder. ⲡⲉⲣⲓⲥⲥⲟⲛ, ⲁⲣⲧⲓⲟⲛ odd, even.
+- ⲡⲁⲧⲣⲓⲁ Font family. ⲙⲟⲣⲫⲏ Glyph: form. ⲕⲗⲓⲙⲁⲝ Scale of sizes: ladder. ⲡⲉⲣⲓⲥⲥⲟⲛ, ⲁⲣⲧⲓⲟⲛ odd, even.
 - ϭⲓⲛⲕⲱⲧⲉ Orientation: way of turning. ⲧⲥⲃⲕⲟ Compress: to make small. ⲙⲟⲩⲣ Binding. ⲧⲱϣ ⲉⲧⲥⲃⲧⲱⲧ Preset: prepared setting.
 - ϭⲓⲛϩⲙⲟⲟⲥ Session: sitting. ϯϣⲓ Calibration: to give measure. ⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ ⲛⲥⲩⲙⲫⲱⲛⲓⲁ Compatibility copy: copy of agreement.
 - ⲭⲟⲣⲏⲅⲟⲥ Provider: one who supplies. ⲕⲁⲛⲱⲛ ⲛⲧⲙⲱⲡ Ignore rule: rule of not reckoning. ⲙⲁⲉⲓⲛ ⲛⲣⲏⲧⲟⲛ Punctuation: sign of the sentence. ⲥⲟⲟⲩⲧⲛ ⲛⲁⲩⲧⲟⲙⲁⲧⲟⲛ AutoCorrect.
 - ϩⲟⲧϩⲧ ⲉϥⲟⲛϩ Live check: living examination. ⲟⲑⲟⲛⲏ Screen: linen sheet, as in later Greek. ⲥⲟⲧⲉ Mouse pointer: arrow. ϩⲁⲧⲉ Flow.
 - ⲕⲁϣ Pen, ⲕⲁϣ ⲛⲧⲁϩⲧ Pencil: reed of lead, ⲕⲁϣ ⲛϫⲱϭⲉ Marker: reed of dyeing. ⲕⲩⲁⲛⲟⲛ blue, ⲟⲩⲣⲧ pink: rose, ⲕⲣⲟⲕⲟⲥ yellow: saffron, ⲏⲗⲉⲕⲧⲣⲟⲛ amber.
 - ⲧⲁⲩⲟ Cite: to utter, to mention. ϣⲁϫⲉ ⲙⲙⲛⲧⲙⲛⲧⲣⲉ Quotation. ⲥⲩⲙⲫⲱⲛⲓⲁ Correspondence. ⲁⲙⲫⲓⲃⲟⲗⲟⲥ ambiguous. ⲇⲓⲕⲧⲩⲟⲛ Network, online: net.
+- ϩⲩⲡⲟⲕⲉⲓⲙⲉⲛⲟⲛ Subject, ϩⲣⲏⲙⲁ (ⲡⲉ-) Verb: terms of the Greek grammarians. ⲕⲣⲓⲥⲓⲥ Rating: judgement. ⲡⲗⲉⲩⲣⲁ (ⲧⲉ-) Edge: side.
