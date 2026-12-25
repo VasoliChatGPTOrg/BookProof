@@ -123,6 +123,45 @@ public sealed class PrintEngineTests
         }
     }
 
+    // #663. The verifier requires only the declared assets. A Print package without PeachDrawing.Core.dll or without the
+    // fork's license passed it, and the package carried the text catalogs of the module among its notices.
+    [ Fact ]
+    public async Task PrintPackageDeclaresEveryEngineAssemblyAndNotice()
+    {
+        var items = await ItemsAsync( "Print", "PeachNotice", "-p:BookProofBuildingModule=BookProof.Module.Print" );
+        var notices = items.GetProperty( "PeachNotice" ).EnumerateArray()
+            .Select( item => $"notices/{item.GetProperty( "LogicalName" ).GetString()}/{Path.GetFileName( item.GetProperty( "Identity" ).GetString() )}" )
+            .ToArray();
+        Assert.NotEmpty( notices );
+        var engine = Path.Combine( Root, Fork );
+        Assert.SkipUnless( Directory.Exists( Path.Combine( engine, "src" ) ), "Check out the PeachPDF submodule first." );
+        var projects = new HashSet<string>( StringComparer.Ordinal );
+        Follow( Source( "Print", "BookProof.Print.csproj" ) );
+
+        using var registry = OpenModuleRegistry();
+        var module = registry.RootElement.GetProperty( "modules" ).EnumerateArray().Single( item => item.GetProperty( "id" ).GetString() == "BookProof.Module.Print" );
+        var declared = module.GetProperty( "assets" ).EnumerateArray().Select( item => item.GetString()! ).Where( path => !path.Contains( "BookProof.Print.", StringComparison.Ordinal ) );
+        Assert.Equal( projects.Select( path => $"lib/net11.0/{Path.GetFileNameWithoutExtension( path )}.dll" ).Concat( notices ).Order( StringComparer.Ordinal ),
+            declared.Order( StringComparer.Ordinal ) );
+        return;
+
+        void Follow( string project )
+        {
+            var references = XElement.Load( project ).Descendants( "ProjectReference" )
+                .Where( item => ( string? ) item.Attribute( "ReferenceOutputAssembly" ) != "false" )
+                .Select( item => ( string? ) item.Attribute( "Include" ) )
+                .OfType<string>();
+            foreach ( var reference in references )
+            {
+                var path = Path.GetFullPath( Path.Combine( Path.GetDirectoryName( project )!, reference.Replace( '\\', '/' ) ) );
+                if ( projects.Add( path ) )
+                {
+                    Follow( path );
+                }
+            }
+        }
+    }
+
     [ Fact ]
     public void BothHeadsAndDistributionPackagesCarryTheNotices()
     {

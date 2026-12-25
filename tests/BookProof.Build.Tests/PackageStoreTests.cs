@@ -148,6 +148,30 @@ public sealed class PackageStoreTests : IDisposable
         Assert.Contains( expected, output );
     }
 
+    // #663. Core of b26df7451 was restored three times out of four from another source that offered its name and version.
+    // The tests of a module would then prove foreign bytes. Only the verified feed may supply a module.
+    [ Fact ]
+    public async Task RestoreTakesModulesFromTheVerifiedFeedOnly()
+    {
+        var expected = Package( _producer, [], "" );
+        ModuleFiles.Write( _root.FullName, Work, new ModulePlan( [ _producer ], [] ) );
+        var foreign = Directory.CreateDirectory( Path.Combine( _root.FullName, "foreign" ) ).FullName;
+        File.Copy( Path.Combine( Cache, _producer.FileName ), Path.Combine( foreign, _producer.FileName ) );
+        new XElement( "configuration", new XElement( "packageSources", new XElement( "clear" ),
+            new XElement( "add", new XAttribute( "key", "foreign" ), new XAttribute( "value", foreign ) ) ) ).Save( Path.Combine( _root.FullName, "nuget.config" ) );
+        var consumer = WriteProject( "Consumer.csproj", new XElement( "ItemGroup",
+            new XElement( "BookProofModuleReference", new XAttribute( "Include", _producer.Id ) ) ) );
+        var packages = Path.Combine( _root.FullName, "packages" );
+        string[] restore = [ "restore", consumer, "-p:RestorePackagesPath=" + packages ];
+
+        var feed = Directory.CreateDirectory( Path.Combine( Work, "feed" ) ).FullName;
+        Assert.Contains( _producer.Id, await Repository.RunAsync( _root.FullName, 1, "dotnet", restore ) );
+        File.Copy( Path.Combine( Cache, _producer.FileName ), Path.Combine( feed, _producer.FileName ) );
+        await Repository.RunAsync( _root.FullName, 0, "dotnet", restore );
+        var name = _producer.FileName.ToLowerInvariant();
+        Assert.Equal( expected, PackageVerifier.Hash( Path.Combine( packages, _producer.Id.ToLowerInvariant(), _producer.Version, name ) ) );
+    }
+
     private string WriteProject( string path, XElement? items = null )
     {
         var project = Path.Combine( _root.FullName, path );

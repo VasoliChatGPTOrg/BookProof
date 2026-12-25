@@ -44,6 +44,7 @@
   </Target>
   <Import Project="PeachPDF.Notices.props" />
   <ItemGroup Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'">
-    <PeachNotice Include="@(EmbeddedResource)" />
+    <!-- #663. Only the notices of the fork state a LogicalName. The text catalogs of this project are embedded resources too. -->
+    <PeachNotice Include="@(EmbeddedResource->HasMetadata('LogicalName'))" />
   </ItemGroup>
 </Project>

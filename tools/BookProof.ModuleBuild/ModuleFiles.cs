@@ -5,6 +5,7 @@ namespace Vipl.BookProof.ModuleBuild;
 internal static class ModuleFiles
 {
     private const string Enabled = "'$(BookProofUsePrebuiltModules)' == 'true'";
+    private const string SourcesName = "nuget.config";
     private const string Identity = "'%(BookProofModuleReference.Identity)' != ''";
 
     internal static void Write( string root, string work, ModulePlan plan )
@@ -12,6 +13,7 @@ internal static class ModuleFiles
         Directory.CreateDirectory( work );
         Versions( plan ).Save( Path.Combine( work, "ModuleVersions.props" ) );
         References( plan ).Save( Path.Combine( work, "ModuleReferences.targets" ) );
+        Sources().Save( Path.Combine( work, SourcesName ) );
         var removed = plan.Modules
             .Select( entry => entry.Project )
             .Concat( plan.Modules.SelectMany( item => item.Tests ).Select( test => test.Project ) )
@@ -39,6 +41,20 @@ internal static class ModuleFiles
         }
     }
 
+    // #663. NuGet takes an exact version from whichever source answers first. Package source mapping keeps a foreign
+    // archive with the name and version of a module out of the tests that produce its evidence.
+    private static XElement Sources()
+    {
+        return new XElement( "configuration",
+            new XElement( "packageSources", Add( "bookproof-modules", "feed" ), Add( "nuget.org", "https://api.nuget.org/v3/index.json" ) ),
+            new XElement( "packageSourceMapping", Map( "bookproof-modules", "BookProof.Module.*" ), Map( "nuget.org", "*" ) ) );
+
+        static XElement Add( string key, string value ) => new( "add", new XAttribute( "key", key ), new XAttribute( "value", value ) );
+
+        static XElement Map( string key, string pattern ) =>
+            new( "packageSource", new XAttribute( "key", key ), new XElement( "package", new XAttribute( "pattern", pattern ) ) );
+    }
+
     private static string FullPath( Module module ) =>
         $"$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '../../{module.Project}'))";
 
@@ -48,7 +64,7 @@ internal static class ModuleFiles
     {
         var project = new XElement( "Project", new XElement( "PropertyGroup",
             new XElement( "BookProofUsePrebuiltModules", new XAttribute( "Condition", "'$(BookProofUsePrebuiltModules)' == ''" ), "true" ),
-            new XElement( "RestoreAdditionalProjectSources", "$(RestoreAdditionalProjectSources);$(MSBuildThisFileDirectory)feed" ) ) );
+            new XElement( "RestoreConfigFile", new XAttribute( "Condition", Enabled ), "$(MSBuildThisFileDirectory)" + SourcesName ) ) );
         foreach ( var module in plan.Modules )
         {
             var producing = $"{Building( module.Id )} And '$(MSBuildProjectFullPath)' == {FullPath( module )}";
