@@ -262,7 +262,7 @@ public sealed partial class ShellChecks
         var translated = ChooseLanguage( studio, "Italiano" );
         // #521, owner decision of 2026-12-23: Vulgar Latin has its own text now (languages/la-VULGAR.txt), which replaces the pseudo
         // text this check compared with before. The caption is that entry, and no other Latin and no English one.
-        var caption = "EditWorkspaceText." + nameof( EditWorkspaceText.Home );
+        const string caption = "EditWorkspaceText." + nameof( EditWorkspaceText.Home );
         Assert.Equal( LanguageEntry( "la-VULGAR", caption ), HomeCaption( translated ) );
         Assert.DoesNotContain( HomeCaption( translated ),
             new[] { "la-CLASSIC", "la-ECCLES", "la-NEOLATIN" }.Select( latin => LanguageEntry( latin, caption ) )

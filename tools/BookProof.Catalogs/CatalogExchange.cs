@@ -37,11 +37,9 @@ public static class CatalogExchange
     public static int Import( IEnumerable<InterfaceCatalog> catalogs, InterfaceLocale locale, string answer )
     {
         var entries = Missing( catalogs, locale );
-        if ( Lines( answer ).FirstOrDefault() != Identity( entries ) )
-        {
-            throw new InvalidDataException( "The answer belongs to another list. Export the missing entries again." );
-        }
-        return Import( locale, Lines( answer )[ 1 .. ], entries.Index().ToDictionary( item => Number( item.Index + 1 ), Entry? ( item ) => item.Item ) );
+        return Lines( answer ).FirstOrDefault() != Identity( entries )
+            ? throw new InvalidDataException( "The answer belongs to another list. Export the missing entries again." )
+            : Import( locale, Lines( answer )[ 1 .. ], entries.Index().ToDictionary( item => Number( item.Index + 1 ), Entry? ( item ) => item.Item ) );
     }
 
     /// <summary>
@@ -85,12 +83,12 @@ public static class CatalogExchange
         foreach ( var line in lines )
         {
             var parts = line.Split( Separator, 2 );
-            if ( parts.Length < 2 || !places.TryGetValue( parts[ 0 ], out var place ) )
+            if ( parts.Length < 2 || !places.TryGetValue( parts[ 0 ], out var entry ) )
             {
                 problems.Add( "No entry has the number of this line: " + line );
                 continue;
             }
-            if ( place is not { } entry )
+            if ( entry is null )
                 continue;
             var text = InterfaceLanguageText.Unescaped( parts[ 1 ] );
             text = locale.RightToLeft ? CatalogRules.Isolated( text ) : text;

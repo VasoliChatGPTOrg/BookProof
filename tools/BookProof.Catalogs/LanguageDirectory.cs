@@ -9,7 +9,7 @@ public sealed class LanguageDirectory( string path )
 {
     private readonly Dictionary<string, SortedDictionary<string, ImmutableArray<KeyValuePair<string, string>>>> _languages = [];
 
-    public string File( InterfaceLocale locale ) => Path.Combine( path, locale.Catalog + InterfaceLanguageText.Extension );
+    private string File( InterfaceLocale locale ) => Path.Combine( path, locale.Catalog + InterfaceLanguageText.Extension );
 
     /// <summary>The names of the catalogs that a language has text for.</summary>
     public IEnumerable<string> Catalogs( InterfaceLocale locale ) => Language( locale ).Keys;
@@ -37,15 +37,15 @@ public sealed class LanguageDirectory( string path )
         if ( _languages.TryGetValue( locale.Catalog, out var known ) )
             return known;
         SortedDictionary<string, ImmutableArray<KeyValuePair<string, string>>> language = new( StringComparer.Ordinal );
-        if ( System.IO.File.Exists( File( locale ) ) )
+        _languages[ locale.Catalog ] = language;
+        if ( !System.IO.File.Exists( File( locale ) ) )
+            return language;
+        using StreamReader reader = new( File( locale ) );
+        foreach ( var catalog in InterfaceLanguageText.Read( reader ).GroupBy( entry => entry.Key[ .. entry.Key.IndexOf( '.' ) ],
+            entry => KeyValuePair.Create( entry.Key[ ( entry.Key.IndexOf( '.' ) + 1 ) .. ], entry.Value ) ) )
         {
-            using StreamReader reader = new( File( locale ) );
-            foreach ( var catalog in InterfaceLanguageText.Read( reader ).GroupBy( entry => entry.Key[ .. entry.Key.IndexOf( '.' ) ],
-                entry => KeyValuePair.Create( entry.Key[ ( entry.Key.IndexOf( '.' ) + 1 ) .. ], entry.Value ) ) )
-            {
-                language[ catalog.Key ] = [ .. catalog ];
-            }
+            language[ catalog.Key ] = [ .. catalog ];
         }
-        return _languages[ locale.Catalog ] = language;
+        return language;
     }
 }
