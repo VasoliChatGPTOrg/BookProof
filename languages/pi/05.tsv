@@ -16,7 +16,7 @@
 1216	Yuttiparikkhāya ovāde eva dassehi
 1217	Yuttiparikkhāya upadese eva dassehi
 1218	EPUBCheck pavattehi
-1219	EPUBCheck imasmiṃ nimmāne natthi. BookProof iti antoparikkhā EPUBCheck na hoti, tassa phalañca na kadāci āroceti; pakāsanato pubbe EPUBCheck visuṃ pavattehi.
+1219	EPUBCheck imasmiṃ nimmāne natthi. BookProof-antoparikkhā EPUBCheck na hoti, tassa phalañca na kadāci āroceti; pakāsanato pubbe EPUBCheck visuṃ pavattehi.
 1220	Pavattamānaṃ yuttiparikkhaṃ nisedhehi
 1221	Yuttiparikkhā na pavattati.
 1222	Paṭilikhitaṃ pantigataṃ saṇṭhapanaṃ yojehi
@@ -58,7 +58,7 @@
 1258	Niyamitāni padāni anantarena padena abhejjantarena bandha
 1259	Suññāni khettāni potthakato dāyaṃ gaṇhanti. Vijjamānā pantigatā paññattiyo !important-vidhī ca sanāmaṃ rītiṃ abhibhavituṃ sakkonti.
 1260	Vesanāmaṃ
-1261	Pāṭalaṃ
+1261	Muddikālohitaṃ
 1262	Porāṇamasi
 1263	Vanaṃ
 1264	Ekavaṇṇaṃ
@@ -128,10 +128,10 @@
 1328	Sambhavante OCR-pantichede ekīkarohi
 1329	Vijjamānaṃ lañchanaṃ rakkha
 1330	Vāmo antopaveso
-1331	Uccinitānaṃ khaṇḍikānaṃ pantiantaraṃ parivattitaṃ · “Nivattehi” taṃ puna ṭhapeti
+1331	Uccinitānaṃ khaṇḍikānaṃ pantyantaraṃ parivattitaṃ · “Nivattehi” taṃ puna ṭhapeti
 1332	Dviguṇaṃ
 1333	Ekaguṇaṃ
-1334	Heṭṭhupariuddharaṇasaññā
+1334	Heṭṭhupari uddharaṇasaññā
 1335	Rītiyo vidhehi
 1336	Missaṃ
 1337	{0} — missaṃ: {1}
@@ -141,7 +141,7 @@
 1341	{0} uccinitato navīkataṃ. Visuṃ padesikaṃ saṇṭhapanaṃ rakkhitaṃ. “Nivattehi” labbhaṃ.
 1342	 · sanāmo gaṇo natthi
 1343	Khaṇḍikā na uccinitā.
-1344	Potthake ayojitā attano rītiyo na santi.
+1344	Potthake ayojitā tayā katā rītiyo na santi.
 1345	Bandhitabbāni padāni, virāmehi vibhattāni
 1346	NFC · Akkharāni saṃyojehi
 1347	NFD · Akkharāni viyojehi
@@ -259,12 +259,12 @@
 1459	Saññitāni nibbacanāni attano uccinakehi, mānehi, CSS-agghehi ca saha vāravante saṅgahe likhīyanti, yaṃ aññe potthakā ānetuṃ sakkonti. Potthako na parivattati.
 1460	Nīhaṭāni rītinibbacanāni: {0}; lakkhaṃ: {1}.
 1461	Ekīkarohi
-1462	Yā rītiyo tadeva lañchanaṃ teheva guṇehi paññāpenti, tā ādito saññitā honti. Sīsāni, uddhaṭavacanāni, aññāni ca kiccāni visuṃ tiṭṭhanti, yāva te na saññesi.
+1462	Yā rītiyo tadeva lañchanaṃ teheva guṇehi paññāpenti, tā ādito saññitā honti. Sīsāni, uddhaṭavacanāni, aññāni ca kiccāni visuṃ tiṭṭhanti, yāva tāni na saññesi.
 1463	Tāya ekīkātabbā rītiyo
 1464	Avasissamānaṃ rītiṃ gacchantā niddesā: {0}; saṅgahato apagacchantāni nibbacanāni: {1}.
 1465	Avasissamānā rīti
 1466	Nāmaṃ
-1467	Imasmiṃ potthake idāni na yojitaṃ.
+1467	Imasmiṃ potthake na tāva yojitaṃ.
 1468	Potthakassa CSS
 1469	Antokatā rīti
 1470	Ujukaṃ saṇṭhapanaṃ

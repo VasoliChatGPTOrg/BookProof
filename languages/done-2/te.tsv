@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	నివేదిక ఎగుమతి చేయి
+AutomationText.AutomationReportExported	ట్రయల్ రన్ నివేదికను {1}కు ఎగుమతి చేసింది. మార్పులు: {0}.
+PreparationText.ChooseAutomationReportDestination	ట్రయల్ రన్ నివేదిక కోసం .json ఫైల్‌ను ఎంచుకోండి.
+PreparationText.TheAutomationReportMustUseADifferentPath	ట్రయల్ రన్ నివేదికను తెరిచి ఉన్న పుస్తకం లేదా మూలం కాకుండా వేరే ఫైల్‌లో సేవ్ చేయాలి.

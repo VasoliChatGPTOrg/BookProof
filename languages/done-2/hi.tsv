@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	रिपोर्ट निर्यात करें
+AutomationText.AutomationReportExported	परीक्षण रन की रिपोर्ट {1} में निर्यात की गई, परिवर्तन: {0}।
+PreparationText.ChooseAutomationReportDestination	परीक्षण रन की रिपोर्ट के लिए .json फ़ाइल चुनें।
+PreparationText.TheAutomationReportMustUseADifferentPath	परीक्षण रन की रिपोर्ट को खुली पुस्तक या स्रोत से अलग फ़ाइल में सहेजना होगा।

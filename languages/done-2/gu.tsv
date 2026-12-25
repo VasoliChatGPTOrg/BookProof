@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	અહેવાલ નિકાસ કરો
+AutomationText.AutomationReportExported	અજમાયશી રનનો અહેવાલ {1}માં નિકાસ કર્યો. ફેરફારો: {0}.
+PreparationText.ChooseAutomationReportDestination	અજમાયશી રનના અહેવાલ માટે .json ફાઇલ પસંદ કરો.
+PreparationText.TheAutomationReportMustUseADifferentPath	અજમાયશી રનનો અહેવાલ ખુલ્લા પુસ્તક કે સ્રોતથી અલગ ફાઇલમાં સાચવવો જરૂરી છે.

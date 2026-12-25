@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	ವರದಿ ರಫ್ತು ಮಾಡಿ
+AutomationText.AutomationReportExported	ಪ್ರಾಯೋಗಿಕ ರನ್ ವರದಿಯನ್ನು {1} ಗೆ ರಫ್ತು ಮಾಡಲಾಗಿದೆ. ಬದಲಾವಣೆಗಳು: {0}.
+PreparationText.ChooseAutomationReportDestination	ಪ್ರಾಯೋಗಿಕ ರನ್ ವರದಿಗಾಗಿ .json ಫೈಲ್ ಆರಿಸಿ.
+PreparationText.TheAutomationReportMustUseADifferentPath	ಪ್ರಾಯೋಗಿಕ ರನ್ ವರದಿಯನ್ನು ತೆರೆದ ಪುಸ್ತಕ ಅಥವಾ ಆಕರಕ್ಕಿಂತ ಬೇರೆ ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಬೇಕು.

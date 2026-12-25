@@ -26,7 +26,7 @@
 26	Vidhī āvaliyā anukkamena pavattanti. Ekeko vidhi sodhitassa pāṭhalekhānaṃ body-aṅge aṅgāni uccināti CSS-uccinakena vā slash-saññāya ārabhantena XPath-vacanena vā (aṅganāmāni h: iti upasaggaṃ gaṇhanti), tesaṃ nāmaṃ parivatteti, tāni veṭheti, nibbeṭheti, apaneti vā, ekaṃ visesanaṃ vā parivatteti. Uccinakā lekhe tathā paṭhanti yathā te sabbavidhīnaṃ pavattanato pubbe honti. Yantalekhā, ghaṭanāsu pavattakā, antoṭhapitāni vatthūni, dūraniddesā ca paṭikkhipīyanti; yo vikāro sambandhaṃ chindeyya, taṃ sampaṭicchituṃ na sakkā. Vīmaṃsā na kiñci parivatteti; “Yojehi” sampaṭicchite vikāre ekena kammena likhati, yaṃ “Nivattehi” paṭinivatteti. Mūlaṃ na kadāci parivattati.
 27	(apanītaṃ)
 28	Lakkhaṭṭhānaṃ
-29	Pabhavassa uccinakena uccinitāni aṅgāni tasmiṃyeva lekhe lakkhaṭṭhānassa uccinakena uccinitassa ekassa aṅgassa purato vā pacchato vā anto vā nehi. CSS-uccinako vā / iti vā ( iti vā ārabhantaṃ XPath-vacanaṃ vā anuññātaṃ. Vīmaṃsā na kiñci parivatteti; ID-nāmāni attano aṅgehi saha gacchanti, tasmā sambandhā na chijjanti.
+29	Pabhavassa uccinakena uccinitāni aṅgāni tasmiṃyeva lekhe lakkhaṭṭhānassa uccinakena uccinitassa ekassa aṅgassa purato vā pacchato vā anto vā nehi. CSS-uccinako vā / iti vā ( iti vā saññāya ārabhantaṃ XPath-vacanaṃ vā anuññātaṃ. Vīmaṃsā na kiñci parivatteti; ID-nāmāni attano aṅgehi saha gacchanti, tasmā sambandhā na chijjanti.
 30	{0}: {1} netuṃ na sakkā: {2}
 31	{0}: {1} → {2}; gacchantāni ID-nāmāni: {3}
 32	Yato pantiyo nīyanti yattha ca pakkhipīyanti
@@ -80,11 +80,11 @@
 80	Anurūpaṃ
 81	Vidhī
 82	Yathālikhito pāṭho
-83	Akkharākāraṃ rakkha
+83	Akkharākāraṃ gaṇehi
 84	Adho nehi
 85	Uddhaṃ nehi
 86	Nāmaṃ
-87	Idāni vidhī na santi. Ārabhituṃ vidhiṃ āropehi.
+87	Vidhī na tāva santi. Ārabhituṃ vidhiṃ āropehi.
 88	Gavesa
 89	Niyatākāro
 90	Vidhiṃ apanehi
@@ -180,7 +180,7 @@
 180	Kammakkamo parivattito; yojanato pubbe taṃ vīmaṃsa.
 181	Pabbaṃ {0} / {1}: {2}
 182	Vīmaṃsā ārabhati…
-183	Vīmaṃsā: pavattāni pabbāni: {0}, vikārā: {1}, lekhā: {2}. Idāni na kiñci yojitaṃ.
+183	Vīmaṃsā: pavattāni pabbāni: {0}, vikārā: {1}, lekhā: {2}. Na tāva kiñci yojitaṃ.
 184	Vidhī sampādehi
 185	Kammakkamaṃ nīhara
 186	Kammakkamaṃ ānehi
@@ -220,7 +220,7 @@
 220	Sayaṃpavatti
 221	Kammakkamo
 222	Pavattehi
-223	Sayaṃpavattiyā kammakkame idāni pabbāni na santi.
+223	Sayaṃpavattiyā kammakkame pabbāni na tāva santi.
 224	Kammakkamassa vīmaṃsā pavattati.
 225	Paṭhamaṃ kammakkamaṃ vīmaṃsa.
 226	Pavattesu pabbesu ekampi uccina.

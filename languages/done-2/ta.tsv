@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	அறிக்கையை ஏற்றுமதி செய்
+AutomationText.AutomationReportExported	சோதனை ஓட்ட அறிக்கை {1} கோப்பிற்கு ஏற்றுமதி செய்யப்பட்டது. மாற்றங்கள்: {0}.
+PreparationText.ChooseAutomationReportDestination	சோதனை ஓட்ட அறிக்கைக்கு .json கோப்பு ஒன்றைத் தேர்வுசெய்யவும்.
+PreparationText.TheAutomationReportMustUseADifferentPath	சோதனை ஓட்ட அறிக்கையைத் திறந்துள்ள நூல் அல்லது மூலம் அல்லாத வேறு கோப்பில் சேமிக்க வேண்டும்.

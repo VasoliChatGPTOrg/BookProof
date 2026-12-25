@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	प्रतिवेदनं बहिर्नीयताम्
+AutomationText.AutomationReportExported	परीक्षणचालनस्य प्रतिवेदनं {1} इत्यत्र बहिर्नीतम् (परिवर्तनसङ्ख्या: {0})।
+PreparationText.ChooseAutomationReportDestination	परीक्षणचालनस्य प्रतिवेदनाय .json-सञ्चिका चीयताम्।
+PreparationText.TheAutomationReportMustUseADifferentPath	परीक्षणचालनस्य प्रतिवेदनम् उद्घाटितात् ग्रन्थात् आकरात् वा भिन्नायां सञ्चिकायां रक्ष्यताम्।

@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	প্রতিবেদন রপ্তানি করুন
+AutomationText.AutomationReportExported	{0}টি পরিবর্তনসহ পরীক্ষামূলক চালনার প্রতিবেদন {1}-এ রপ্তানি করা হয়েছে।
+PreparationText.ChooseAutomationReportDestination	পরীক্ষামূলক চালনার প্রতিবেদনের জন্য একটি .json ফাইল বেছে নিন।
+PreparationText.TheAutomationReportMustUseADifferentPath	পরীক্ষামূলক চালনার প্রতিবেদন খোলা বই বা উৎস থেকে ভিন্ন একটি ফাইলে সংরক্ষণ করতে হবে।
