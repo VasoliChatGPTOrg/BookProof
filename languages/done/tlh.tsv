@@ -1350,9 +1350,9 @@ FormattingText.NormalizeWhitespaceIncludeNonbreaking	rarbogh ngutlhmey chIm tIch
 FormattingText.NormalizeWhitespaceKeepNonbreaking	rarbogh ngutlhmey chIm tIpol
 FormattingText.OcrSubstitutionHelp	ngutlh tammeH chutmey; Dalo'be'laH. wa' tlheghDaq wa' chut yIghItlh: ngo' => chu'. vangtaHvIS chutmey, mIr lutlha', 'ej ngutlh tIn ngutlh mach je qIm. not Dachbogh ngutlh Degh loy motlhmoHghach.
 FormattingText.OcrSubstitutions	OCR ngutlh tammeH chutmey
-FormattingText.OptimizationAfter	choHpu'DI'
+FormattingText.OptimizationAfter	choHlu'pu'DI'
 FormattingText.OptimizationApplied	{0} taDaq tIgh nIvmoHghach lo'lu'pu'. Data'Ha'laH.
-FormattingText.OptimizationBefore	choHpa'
+FormattingText.OptimizationBefore	choHlu'pa'
 FormattingText.OptimizationConservative	Say'moHghach yep
 FormattingText.OptimizationConsolidate	ngutlh tIgh lIngpu'bogh BookProof yItay'moH
 FormattingText.OptimizationEntireEpub	EPUB naQ
@@ -2994,7 +2994,7 @@ ProjectsErrors.MissingBook	Dach paq: {0}
 ProjectsErrors.NoBookToRemove	DopvetlhDaq paq Dateqbogh tu'be'lu'.
 ProjectsErrors.NotABookProofProject	BookProof jInmol 'oHbe'.
 ProjectsErrors.OpenABookFirst	wa'DIch paq yIpoSmoH.
-ProjectsErrors.OpenARevisionEPUBFirst	wa'DIch paq chu' EPUB yIpoSmoH.
+ProjectsErrors.OpenARevisionEPUBFirst	wa'DIch EPUB paq chu' yIpoSmoH.
 ProjectsErrors.OpenARevisionFirst	wa'DIch paq chu' yIpoSmoH.
 ProjectsErrors.OptimizationTargetChanged	paq chu', ghItlhHommey, DuH ghom ghap choHlu'pu'. nIvmoHghach mIllogh yIleghqa'.
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	cha' paq nuDmeH mIw chuq lo'laHbe' BookProof. jInmol poSmoHbe'lu'pu' 'ej choHbe'lu'pu'.
@@ -3203,8 +3203,8 @@ PublishingText.EpubCheck	EPUBCheck
 PublishingText.RibbonPrintAndPdf	nav / PDF
 PublishingText.RibbonExportGroup	yIlab
 ReadingText.AnnotationColor	rItlh
-ReadingText.AnnotationColorBlue	chal rItlh
-ReadingText.AnnotationColorGreen	Sor rItlh
+ReadingText.AnnotationColorBlue	SuD; chal rur
+ReadingText.AnnotationColorGreen	SuDqu'
 ReadingText.AnnotationColorPink	Doq 'ej wov
 ReadingText.AnnotationColorYellow	SuD 'ej wov
 ReadingText.AnnotationNoteExcerpt	QIn ghajbogh mu'mey: “{0}”
@@ -4396,7 +4396,7 @@ ShellText.RecoveryVersionsDiscarded	toDmeH velqa'mey luwoDlu'pu'
 ShellText.CustomWorkspaceOpenedUnresolved	vummeH pa' {0} poSmoHlu'pu'. naDev ra'meH mu'meyDaj luSovbe'lu'bogh: {1}; chu'laHbe' BookProof.
 ShellText.WorkspaceCouldNotBeStored	DuHmeylIjDaq vummeH pa' choqlaHbe' BookProof.
 ShellText.WorkspaceImportCancelled	{0} lI'meH mIw qIllu'pu'; vummeH pa'mey lupollu'bogh luchoHlu'be'.
-ShellText.WorkspaceImportRefused	{0} lI'lu'be'pu': {1}
+ShellText.WorkspaceImportRefused	{0} lI'laHbe' BookProof: {1}
 ShellText.WorkspaceImported	vummeH pa' {0} lI'lu'pu'; mung: {1}. vummeH pa' tetlhDaq yIpoSmoH.
 ShellText.WorkspaceImportedUnresolved	vummeH pa' {0} lI'lu'pu'. naDev ra'meH mu'mey luSovbe'lu'bogh: {1}; QIjmeH De'Daq ratlh: {2}.
 ShellText.WorkspaceKept	vummeH pa' {0} pollu' 'ej poSmoHlu'pu'. ghItlhHommey, qun, laDmeH Daqmey je luchoHlu'be'.
@@ -5000,7 +5000,7 @@ TypographyErrors.ConfusableScriptChange	{0} · {1} → {2}
 TypographyErrors.ExpandPresentationLigature	ngutlhmey lurarlu'pu'bogh tIchev
 TypographyErrors.JoinOcrLineWrap	OCR tlhegh wavlu'pu'bogh yItay'moH
 TypographyErrors.PlaceCaretForAuthorCharacter	ngutlhvam DalanmeH, XHTML ghItlh mu'meyDaq wa' ghItlhmeH Degh yIlan.
-TypographyErrors.PlainPunctuationChange	mu'tlhegh Degh motlh
+TypographyErrors.PlainPunctuationChange	Degh nap
 TypographyErrors.PunctuationUnknownQuoteConvention	choHlu'be'pu': mu'meyvam Hol jatlhmeH Deghmey Sovbe' BookProof. Hol yImaq pagh mu'tlhegh Degh motlh yIwIv.
 TypographyErrors.PunctuationUnpairedQuote	choHlu'be'pu': latlh jatlhmeH Degh rarlu'bogh ghajbe' Deghvam, pagh bI'reS bertlham ghap 'oSlaH.
 TypographyErrors.RemoveDiscretionaryHyphen	tlheghHom So'lu'bogh yIteq

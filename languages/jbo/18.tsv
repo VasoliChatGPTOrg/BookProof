@@ -1,14 +1,14 @@
 5101	bangu be lo se cuxna tcitypau…
-5102	ko kargau EPUB tezu'e lo nu cfari
+5102	ko kargau la'o gy. EPUB .gy. tezu'e lo nu cfari
 5103	lo sinxa be la'o gy. BookProof .gy. cu claxu lo linji pluta
 5104	.ei lo sinxa be la'o gy. BookProof .gy. cu pilno lo fadni jvinu tanxe poi se nilbra li 24
 5105	lo samselpla lerpoi be bau la .srpskis. cu se claxu lo vi se farvi
 5106	{0} · {1}\n\nlo vi selci'a cu se srana lo na'e se pilno zaslerpoi .i lo nu rejgau lo selgu'a cu srana ro kalri zaslerpoi .i lo nu renro cu srana lo vi zaslerpoi po'o .i lo nu ga'orgau noroi vimcu lo datnyvei la'o gy. EPUB .gy.
-5107	lo vi se facki cu skicu lo se pilno .i lo krasi pe ri cu se srana lo denpa zaslerpoi .i ko pilno ja renro lo vi zaslerpoi gi'e gasnu lo drani cipra .i ja ko pilno lo gerna srera liste pe lo cabna krasi
+5107	lo vi se facki cu skicu lo se pilno .i lo krasi be lo se facki cu se srana lo denpa zaslerpoi .i ko pilno ja renro lo vi zaslerpoi gi'e gasnu lo drani cipra .i ja ko pilno lo gerna srera liste pe lo cabna krasi
 5108	lo srera dacti poi na se jitro cu na me la'o gy. Exception .gy. .i {0}
 5109	UTF-8
 5110	UTF-8 ca lo nu pilno
-5111	lo javni selcmi pu cenba · lo drani cipra .e lo nu barbei cu pilno ri · ko rejgau lo selgu'a tezu'e lo nu ralte ri
+5111	lo javni selcmi pu cenba · lo drani cipra .e lo nu barbei cu pilno lo cnino · ko rejgau lo selgu'a tezu'e lo nu ralte lo nuncne
 5112	drani cipra: {0}
 5113	ko denpa lo nu lo nu lo cabna tutci ja selci'a cu gunka cu mulno
 5114	XHTML
@@ -16,10 +16,10 @@
 5116	lo vi te minde cu na'e bredi lo se cuxna krasi
 5117	basygau…
 5118	na ka'e tolmifygau lo pixra
-5119	jvinu sinxa po'o: · canlu, → tab, ° na'e porpi canlu, ¬ mipri vlajo'e, ↵ linji sepli, ¶ jufpoi fanmo .i lo nu fukygau .e lo nu barbei cu ralte lo krasi lerpoi
+5119	jvinu sinxa po'o: · canlu, → la'o gy. tab .gy., ° na'e porpi canlu, ¬ mipri vlajo'e, ↵ linji sepli, ¶ jufpoi fanmo .i lo nu fukygau .e lo nu barbei cu ralte lo krasi lerpoi
 5120	{0} · {1} · {2}:{3}
 5121	{0} · {1}
-5122	bangu be lo samselpla: {0} · lo kalri gunka stuzi ca pilno ri · lo bangu be lo cukta na cenba
+5122	bangu be lo samselpla: {0} · lo kalri gunka stuzi ca pilno lo vi bangu · lo bangu be lo cukta na cenba
 5123	galfi lo tcita
 5124	lertai be lo lerpoi
 5125	ca kargau…
@@ -28,10 +28,10 @@
 5128	ca drani cipra…
 5129	ca cupra lo papri pe la'o gy. PDF .gy.…
 5130	ca sisku…
-5131	lo nu gasnu fi lo samselpla
-5132	sisku ro stuzi to reroi danre la'o gy. Shift .gy. toi .i sisku lo te minde po'o .i {0}
-5133	jarco lo se prina papri sinxa po'u la'o gy. doc-pagebreak .gy. pe lo cukta .e lo papri tcita .i la'o gy. BookProof .gy. noroi finti lo papri sepli .i lo cukta poi claxu lo sinxa cu jarco no da
-5134	la'o gy. macOS .gy. pu fanta lo nu pilno lo vi fukpi be la'o gy. BookProof .gy. be'o noi claxu lo snura sinxa .i ganai do lacri lo krasi be ri gi xu do curmi lo nu kargau lo vi fukpi po'o [y/N]
+5131	lo nu pilno lo samselpla
+5132	sisku fi ro stuzi to reroi danre la'o gy. Shift .gy. toi .i sisku lo te minde po'o .i {0}
+5133	jarco lo papri tcita .e lo se prina papri sinxa pe lo cukta zi'e po'u la'o gy. doc-pagebreak .gy. .i la'o gy. BookProof .gy. noroi finti lo papri sepli .i lo cukta poi claxu lo sinxa cu jarco no da
+5134	la'o gy. macOS .gy. pu fanta lo nu pilno lo vi fukpi be la'o gy. BookProof .gy. be'o noi claxu lo snura sinxa .i ganai do lacri lo krasi be lo vi fukpi gi xu do curmi lo nu kargau lo vi fukpi po'o [y/N]
 5135	ko gasnu tu'a la'o gy. BookProof.sh .gy. ne'i la'o gy. Terminal .gy. tezu'e lo nu pajni gi'e curmi lo vi fukpi pu lo nu kargau ri
 5136	pu rivbi lo nu la'o gy. BookProof .gy. cu cfari
 5137	la'o gy. macOS .gy. na ka'e curmi lo vi fukpi be la'o gy. BookProof .gy. .i ko birti lo du'u do ka'e galfi lo datnyvau be ri .i ba bo ko krefu gasnu tu'a la'o gy. BookProof.sh .gy.
