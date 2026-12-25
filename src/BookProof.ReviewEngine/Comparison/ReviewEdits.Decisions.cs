@@ -26,10 +26,14 @@ public static partial class ReviewEdits
         ImmutableHashSet<string> reviewed, CancellationToken ct ) =>
         MatchReviewed( reviewed, ComparisonEngine.Compare( original, revision, options, ct ) );
 
-    /// <summary>Only a unique, unchanged baseline/content identity can carry a decision into a new comparison.</summary>
-    private static ImmutableHashSet<string> MatchReviewed( ImmutableHashSet<string> reviewed, Comparison comparison ) => reviewed.Intersect(
-        comparison.Changes
-            .GroupBy( change => change.Fingerprint, StringComparer.Ordinal )
-            .Where( group => group.Count() == 1 )
-            .Select( group => group.Key ) );
+    /// <summary>
+    /// Only a unique, unchanged baseline/content identity can carry a decision into a new comparison. A decision of an earlier
+    /// version about the same text takes over the identity that the text has now.
+    /// </summary>
+    private static ImmutableHashSet<string> MatchReviewed( ImmutableHashSet<string> reviewed, Comparison comparison ) => [ .. comparison.Changes
+        .GroupBy( change => change.Fingerprint, StringComparer.Ordinal )
+        .Where( group => group.Count() == 1 )
+        .Select( group => group.Single() )
+        .Where( change => reviewed.Contains( change.Fingerprint ) || change.FormerFingerprint is { } former && reviewed.Contains( former ) )
+        .Select( change => change.Fingerprint ) ];
 }
