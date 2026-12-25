@@ -14,10 +14,10 @@ The text was written by a language model. No specialist in Coptic has reviewed i
 - Written together with the following word: articles (ⲡ-, ⲧ-, ⲛ-, ⲟⲩ-, ϩⲉⲛ-), ⲡⲉⲓ-, ⲡⲉⲕ-, ⲕⲉ-, the one-letter ⲛ-/ⲙ- (genitive, attribute, object) and ⲉ-, the bases of the verb with their subject pronoun (ⲁⲩ-, ⲉϥ-, ⲙⲡⲟⲩ-, ⲛⲅ-), the prefixes ⲣⲉϥ-, ⲙⲛⲧ-, ⲁⲧ-, ϭⲓⲛ-, ϣⲣⲡ-, and ⲣ- in compound verbs (ⲣϩⲱⲃ).
 - Written apart: ϩⲛ, ⲙⲛ, ϩⲓ, ϩⲁ, ϣⲁ, ϫⲓⲛ, ⲛⲧⲉ, ⲛⲥⲁ, ⲉϫⲛ, ϩⲓⲧⲛ, ϩⲓϫⲛ, ⲁϫⲛ, ⲕⲁⲧⲁ, ⲉⲧⲃⲉ, ⲟⲩⲛ, ⲙⲛ “there is not”, the noun subject after ⲁ, ⲙⲡⲉ, ⲙⲁⲣⲉ, ϣⲁⲣⲉ, ⲉⲧⲣⲉ, and the second member of ⲙⲁ ⲛ-: ⲙⲁ ⲛⲣϩⲱⲃ.
 - ⲛ becomes ⲙ before ⲡ and ⲙ (ⲙⲡϫⲱⲱⲙⲉ, ϩⲙ ⲡϫⲱⲱⲙⲉ, ⲙⲡⲏⲅⲏ “the sources”), not before ⲃ. ⲙⲛ “and” never changes. ⲛ + plural article: ⲛⲛ- (ⲛⲛⲥⲉⲗⲓⲥ), before ⲡ and ⲙ: ⲛⲙ- (ⲛⲙⲡⲏⲅⲏ). ⲉ + ⲟⲩ- is ⲉⲩ-.
-- Before two consonants the articles are ⲡⲉ-, ⲧⲉ-, ⲛⲉ-: ⲡⲉⲥⲧⲓⲭⲟⲥ, ⲧⲉⲡⲗⲁⲝ, ⲛⲉⲥⲭⲉⲇⲓⲟⲛ.
+- Before two consonants, and before ⲭ, ⲫ, ⲯ, which count as two, the articles are ⲡⲉ-, ⲧⲉ-, ⲛⲉ-: ⲡⲉⲥⲧⲓⲭⲟⲥ, ⲧⲉⲡⲗⲁⲝ, ⲛⲉⲥⲭⲉⲇⲓⲟⲛ, ⲡⲉⲥϩⲁⲓ, ⲡⲉⲥⲙⲟⲧ, ⲡⲉⲡⲣⲟⲃⲗⲏⲙⲁ, ⲡⲉⲭⲁⲣⲁⲕⲧⲏⲣ. ⲛ + ⲛⲉ-: ⲛⲛⲉⲡⲣⲟⲃⲗⲏⲙⲁ.
 - ⲧ + ϩ is ⲑ: ⲑⲓⲕⲱⲛ, ⲑⲩⲗⲏ, ⲑⲁⲏ; but ⲧⲉϩⲓⲏ. ⲡ + ϩ stays ⲡϩ.
 - Latin words, formats and names stay in Latin letters and take Coptic prefixes with a hyphen: ⲡ-EPUB, ⲙⲡ-EPUB, ⲧⲡⲏⲅⲏ ⲛ-HTML, ϩⲙ ⲡ-PDF. ⲛ- does not change before a Latin letter.
-- Nothing is attached to a placeholder. Put a noun or a separate preposition before it: ⲡⲧⲟⲙⲟⲥ {0}, ϩⲛ {0}, ⲛⲧⲉ {0}, ⲃⲁⲑⲙⲟⲥ {0}.
+- Nothing is attached to a placeholder. Put a noun or a separate preposition before it: ⲡⲧⲟⲙⲟⲥ {0}, ϩⲛ {0}, ⲃⲁⲑⲙⲟⲥ {0}. ⲛⲧⲉ {0} is only the genitive; an object needs a noun: ⲟⲩⲱⲛ ⲙⲡⲧⲟⲙⲟⲥ {0}.
 
 ## Grammar of the interface
 
@@ -27,6 +27,9 @@ The text was written by a language model. No specialist in Coptic has reviewed i
 - Captions and labels are nouns without an article; in sentences nouns have one.
 - **Number**: the noun first, then a colon and the number: ⲛϣⲓⲃⲉ: {0}. In a sentence too: “… (ⲛⲉⲅⲅⲣⲁⲫⲟⲛ: {1})”.
 - Fixed phrases: “as one step” ϩⲛ ⲟⲩⲥⲟⲡ ⲛⲟⲩⲱⲧ; “Undo reverses it” ϣⲁⲣⲉ “ⲃⲱⲗ ⲉⲃⲟⲗ” ⲕⲧⲟϥ ⲉⲡⲁϩⲟⲩ; “The Original is never changed” ⲙⲉⲩϣⲓⲃⲉ ⲙⲡⲉⲡⲣⲱⲧⲟⲧⲩⲡⲟⲛ ⲉⲛⲉϩ; “try again” ϫⲱⲛⲧ ⲛⲕⲉⲥⲟⲡ; “only” ⲙⲙⲁⲧⲉ; “not supported” ⲛⲥⲉϣⲱⲡ ⲙⲙⲟϥ ⲁⲛ.
+
+- **Relative and circumstantial**: a definite noun takes ⲉⲧⲉ ⲛⲥⲉ-…ⲁⲛ, ⲉⲧⲉⲣⲉ; an indefinite one ⲉⲛⲥⲉ-…ⲁⲛ, ⲉⲣⲉ.
+- **Indefinite subject** of the present: ⲟⲩⲛ ⲟⲩⲙⲉⲗⲟⲥ ⲕⲱ … or the aorist ϣⲁⲣⲉ ⲟⲩⲥϩⲁⲓ ⲟⲩⲱϩ …, not a bare ⲟⲩ-. Lasting states are stative: ⲙⲏⲛ ⲉⲃⲟⲗ, ⲟⲣϫ, ⲟⲩⲟⲧⲃ ⲉ-.
 
 ## Gender of the common nouns
 
@@ -105,8 +108,9 @@ Further words of blocks 01 to 03:
 - ⲙⲣⲣⲉ ⲛⲕⲧⲟ Backlink: bond of returning.
 - ⲕⲗⲏⲣⲟⲛⲟⲙⲉⲓ Inherit (a setting): to inherit, widened. ⲥⲧⲟⲭⲁⲥⲙⲟⲥ Heuristics: conjecture. ⲇⲓⲁⲅⲛⲱⲥⲓⲥ Diagnostics. ⲉⲫⲏⲙⲉⲣⲓⲥ Log: day-book.
 - ϩⲛⲁⲁⲩ Device, tool: thing, vessel. ⲙⲏⲭⲁⲛⲏ Engine. ⲡⲣⲟⲅⲣⲁⲙⲙⲁ ⲛⲧⲉⲧⲣⲁⲡⲉⲍⲁ Desktop application: program of the table.
+- ⲕⲓⲃⲱⲧⲟⲥ Package of an EPUB: chest. ϩⲟⲣⲟⲥ Definition. ⲭⲣⲏⲥⲓⲥ Usage. ⲙⲉⲗⲟⲥ Module: member. ϩⲣⲟϣ Severity: weight.
 - ⲡⲁⲧⲣⲓⲁ Font family. ⲕⲉⲣⲁⲓⲁ Serif: small stroke of a letter. ⲙⲟⲣⲫⲏ Glyph: form. ⲕⲗⲓⲙⲁⲝ Scale of sizes: ladder. ⲡⲉⲣⲓⲥⲥⲟⲛ, ⲁⲣⲧⲓⲟⲛ odd, even.
-- ϭⲓⲛⲕⲱⲧⲉ Orientation: way of turning. ⲧⲥⲃⲕⲟ Compress: to make small. ⲙⲟⲩⲣ Binding. ⲥⲩⲥⲧⲁⲥⲓⲥ Structure. ⲧⲱϣ ⲉⲧⲥⲃⲧⲱⲧ Preset: prepared setting.
+- ϭⲓⲛⲕⲱⲧⲉ Orientation: way of turning. ⲧⲥⲃⲕⲟ Compress: to make small. ⲙⲟⲩⲣ Binding. ⲧⲱϣ ⲉⲧⲥⲃⲧⲱⲧ Preset: prepared setting.
 - ϭⲓⲛϩⲙⲟⲟⲥ Session: sitting. ϯϣⲓ Calibration: to give measure. ⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ ⲛⲥⲩⲙⲫⲱⲛⲓⲁ Compatibility copy: copy of agreement.
 - ⲭⲟⲣⲏⲅⲟⲥ Provider: one who supplies. ⲕⲁⲛⲱⲛ ⲛⲧⲙⲱⲡ Ignore rule: rule of not reckoning. ⲙⲁⲉⲓⲛ ⲛⲣⲏⲧⲟⲛ Punctuation: sign of the sentence. ⲥⲟⲟⲩⲧⲛ ⲛⲁⲩⲧⲟⲙⲁⲧⲟⲛ AutoCorrect.
 - ϩⲟⲧϩⲧ ⲉϥⲟⲛϩ Live check: living examination. ⲟⲑⲟⲛⲏ Screen: linen sheet, as in later Greek. ⲥⲟⲧⲉ Mouse pointer: arrow. ϩⲁⲧⲉ Flow.

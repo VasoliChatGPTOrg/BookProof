@@ -263,7 +263,7 @@ Underline	ϣⲱⲗϩ ϩⲁⲣⲟϥ
 ! Address	second person singular masculine: ⲕ-, ⲡⲉⲕ-, ⲛⲅ-
 ! Quotation marks	“…”; a command named in a sentence stands in them: “ⲧⲁϫⲣⲟ”
 ! Number	noun first, colon, number: ⲛϣⲓⲃⲉ: {0}
-! Placeholders	nothing is attached to {0}: ⲡⲧⲟⲙⲟⲥ {0}, ϩⲛ {0}, ⲛⲧⲉ {0}
+! Placeholders	nothing is attached to {0}: ⲡⲧⲟⲙⲟⲥ {0}, ϩⲛ {0}. ⲛⲧⲉ {0} is only “of {0}”, never the object: ⲟⲩⲱⲛ ⲙⲡⲧⲟⲙⲟⲥ {0}, in a caption ϣⲓⲃⲉ: {0}
 ! Latin words	prefix with a hyphen: ⲡ-EPUB, ⲙⲡ-EPUB, ⲛ-HTML
 ! States	ⲁⲩ-…ϥ (ⲁⲩϣⲟⲡϥ) or stative; negative ⲙⲡⲟⲩ-…ϥ
 ! Replace X with Y	ϯ ⲛY ⲛϣⲉⲃⲓⲱ ⲛX
@@ -287,3 +287,11 @@ Underline	ϣⲱⲗϩ ϩⲁⲣⲟϥ
 ! namespace, root, syntax, fragment, prefix	ⲭⲱⲣⲁ ⲛⲣⲁⲛ, ⲛⲟⲩⲛⲉ, ⲥⲩⲛⲧⲁⲝⲓⲥ, ⲕⲗⲁⲥⲙⲁ, ϣⲟⲣⲡ ⲛⲣⲁⲛ
 ! outdent, wrap, unwrap	ⲥⲱⲕ ⲉⲃⲟⲗ, ϭⲱⲱⲗⲉ, ϥⲓ ⲙⲡϭⲱⲱⲗⲉ
 ! Serbian, English, Latin script, Cyrillic script	ⲙⲛⲧⲥⲉⲣⲃⲟⲥ, ⲙⲛⲧⲁⲅⲅⲗⲟⲥ, ⲥϩⲁⲓ ⲛϩⲣⲱⲙⲁⲓⲟⲥ, ⲥϩⲁⲓ ⲛⲕⲩⲣⲓⲗⲗⲟⲥ
+! Article before two consonants, ⲭ, ⲫ, ⲯ	ⲡⲉ-, ⲧⲉ-, ⲛⲉ-: ⲡⲉⲥϩⲁⲓ, ⲡⲉⲥⲙⲟⲧ, ⲡⲉⲅⲣⲁⲙⲙⲁ, ⲡⲉⲡⲣⲟⲃⲗⲏⲙⲁ, ⲡⲉⲭⲁⲣⲁⲕⲧⲏⲣ, ⲧⲉⲭⲱⲣⲁ; not ⲡⲥϩⲁⲓ, ⲡⲭⲁⲣⲁⲕⲧⲏⲣ
+! needs, new (after a noun), could not	ⲣⲭⲣⲉⲓⲁ ⲛ-, ⲛⲃⲣⲣⲉ, ⲙⲡⲟⲩϣ- (not ⲣⲭⲣⲓⲁ, ⲃⲣⲣⲉ, ⲙⲡⲟⲩⲉϣ-)
+! indefinite subject in the present	ⲟⲩⲛ ⲟⲩ- … or the aorist ϣⲁⲣⲉ ⲟⲩ- …; never a bare ⲟⲩ- before the verb
+! structure, package, gallery	ⲕⲱⲧ, ⲕⲓⲃⲱⲧⲟⲥ (ⲧ-), ⲥⲟⲟⲩϩⲥ (ⲧ-)
+! definition, font family, usage	ϩⲟⲣⲟⲥ (ⲡ-), ⲡⲁⲧⲣⲓⲁ ⲛⲧⲩⲡⲟⲥ ⲛⲥϩⲁⲓ (ⲧ-), ⲭⲣⲏⲥⲓⲥ (ⲧ-)
+! expand, collapse	ⲡⲱⲣϣ ⲉⲃⲟⲗ, ϭⲱⲗ
+! normalization, semantics, direct formatting	ϭⲓⲛϯⲕⲁⲛⲱⲛ, ⲛⲟⲏⲙⲁ, ϭⲓⲛϯⲥⲙⲟⲧ ⲉⲧⲥⲟⲩⲧⲱⲛ
+! more than one	ϩⲟⲩⲟ ⲉⲩ-: ⲛϩⲟⲩⲟ ⲉⲩⲥⲟⲡ
