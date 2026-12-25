@@ -171,7 +171,11 @@ public sealed partial class EditingSession
 
     private void OnBufferChanged( object? sender, EventArgs args )
     {
-        if ( sender is SourceBuffer buffer && ( !_acceptingBuffers.Suppressed || buffer.Modified ) )
+        if ( sender is not SourceBuffer buffer )
+            return;
+        Workspace.FollowEdit( buffer.Side, buffer.Path, buffer.Marked, buffer.Draft );
+        buffer.Marked = buffer.Draft;
+        if ( !_acceptingBuffers.Suppressed || buffer.Modified )
         {
             Touch( SessionChangeKind.DraftChanged, buffer.Side, buffer.Path );
         }
