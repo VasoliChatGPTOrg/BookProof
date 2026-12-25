@@ -28,6 +28,7 @@ public sealed partial class SingleViewHost
     {
         _inputPane?.StateChanged -= FollowKeyboard;
         _inputPane = null;
+        _keyboardHeight = 0;
         base.OnDetachedFromVisualTree( e );
     }
 
