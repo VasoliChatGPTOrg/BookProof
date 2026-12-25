@@ -261,7 +261,7 @@ Second reading of blocks 01 to 03:
 
 ## Second reading of blocks 07 to 09
 
-- `програма` is not used any more. The program is named: `BookProof`; another program is `орѫдіѥ`.
+- `програма` is not used in these blocks. The program is named: `BookProof`; another program is `орѫдіѥ`, as in blocks 10 and 18.
 - The long participle and the long comparative have `-и` in the nominative singular masculine and `-іꙗ` in the feminine: `грѧдꙑи`,
   `дѣѩи`, but `грѧдѫщіꙗ`, `сѫщіꙗ`, `наимьньшіꙗ`. `грѧдѫщии` is not a masculine nominative singular; `грѧдѫщеѥ` is right.
 - What a thing is meant for stands in the dative, with `на` and the accusative or with `ради`, not with `за`.

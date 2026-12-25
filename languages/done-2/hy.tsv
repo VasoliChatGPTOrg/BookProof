@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Արտահանել հաշվետվությունը
+AutomationText.AutomationReportExported	Փորձարկման հաշվետվությունն արտահանվեց {1} ֆայլ։ Փոփոխություններ՝ {0}։
+PreparationText.ChooseAutomationReportDestination	Փորձարկման հաշվետվության համար ընտրեք .json ֆայլ։
+PreparationText.TheAutomationReportMustUseADifferentPath	Փորձարկման հաշվետվությունը պետք է պահել այլ ֆայլում, ոչ թե բաց գրքի կամ աղբյուրի ֆայլում։

@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Експортувати звіт
+AutomationText.AutomationReportExported	Звіт про пробний запуск експортовано. Змін: {0}, файл: {1}.
+PreparationText.ChooseAutomationReportDestination	Виберіть файл .json для звіту про пробний запуск.
+PreparationText.TheAutomationReportMustUseADifferentPath	Звіт про пробний запуск слід зберегти в інший файл, ніж відкрита книга або джерело.

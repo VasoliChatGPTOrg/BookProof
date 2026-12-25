@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Exportovat protokol
+AutomationText.AutomationReportExported	Protokol o zkušebním běhu exportován do souboru {1}; změny: {0}.
+PreparationText.ChooseAutomationReportDestination	Pro protokol o zkušebním běhu zvolte soubor .json.
+PreparationText.TheAutomationReportMustUseADifferentPath	Protokol o zkušebním běhu je třeba uložit do jiného souboru, než je otevřená kniha nebo zdroj.

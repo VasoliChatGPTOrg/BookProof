@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Vie raportti
+AutomationText.AutomationReportExported	Koeajoraportti vietiin. Muutoksia: {0}, tiedosto: {1}.
+PreparationText.ChooseAutomationReportDestination	Valitse koeajoraportille .json-tiedosto.
+PreparationText.TheAutomationReportMustUseADifferentPath	Koeajoraportti on tallennettava eri tiedostoon kuin avoin kirja tai lähde.

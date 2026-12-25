@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Jelentés exportálása
+AutomationText.AutomationReportExported	A próbafuttatás jelentése {0} változással exportálva ide: {1}.
+PreparationText.ChooseAutomationReportDestination	Válasszon .json fájlt a próbafuttatás jelentéséhez.
+PreparationText.TheAutomationReportMustUseADifferentPath	A próbafuttatás jelentését más fájlba kell menteni, mint egy megnyitott könyv vagy forrás.

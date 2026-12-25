@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Eksportuj raport
+AutomationText.AutomationReportExported	Wyeksportowano raport z przebiegu próbnego (liczba zmian: {0}) do {1}.
+PreparationText.ChooseAutomationReportDestination	Wybierz plik .json dla raportu z przebiegu próbnego.
+PreparationText.TheAutomationReportMustUseADifferentPath	Raport z przebiegu próbnego trzeba zapisać w innym pliku niż otwarta książka lub źródło.

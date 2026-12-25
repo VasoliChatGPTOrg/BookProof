@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Ἐξαγαγεῖν ἀπαγγελίαν
+AutomationText.AutomationReportExported	Ἡ ἀπαγγελία τῆς πείρας ἐξήχθη εἰς: {1}. Μεταβολαί: {0}.
+PreparationText.ChooseAutomationReportDestination	Ἑλοῦ δέλτον .json τῇ ἀπαγγελίᾳ τῆς πείρας.
+PreparationText.TheAutomationReportMustUseADifferentPath	Τὴν ἀπαγγελίαν τῆς πείρας δεῖ σωθῆναι εἰς ἄλλην δέλτον ἢ τὴν ἀνοιχθέντος βιβλίου ἢ πηγῆς.

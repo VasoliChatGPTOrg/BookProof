@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Εξαγωγή έκθεσης
+AutomationText.AutomationReportExported	Έγινε εξαγωγή της έκθεσης δοκιμαστικής εκτέλεσης. Αλλαγές: {0}. Αρχείο: {1}.
+PreparationText.ChooseAutomationReportDestination	Επιλέξτε αρχείο .json για την έκθεση δοκιμαστικής εκτέλεσης.
+PreparationText.TheAutomationReportMustUseADifferentPath	Η έκθεση δοκιμαστικής εκτέλεσης πρέπει να αποθηκευτεί σε διαφορετικό αρχείο από ένα ανοιχτό βιβλίο ή μια πηγή.

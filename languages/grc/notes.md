@@ -177,3 +177,20 @@ Added in the second reading of blocks 10 to 12:
 | Τῷ χαρακτῆρι Tab κεχωρισμένα | separated by tabs | the name of the character stays Latin; πτυχή is the tab of a window |
 | Τὸ ἐξ ἀρχῆς ἔργον | original project | that which was from the beginning; ἀρχαῖον reads as "ancient" |
 | Μηδὲν ἐπ’ αὐτῷ γράψαι | not to overwrite | nothing is written upon it; ἐπιγράψαι means "inscribe" |
+
+
+Added with the second reading of blocks 04 to 06:
+
+| Word | Here | Ancient sense or formation |
+| --- | --- | --- |
+| Ἐν στίχῳ μόρφωσις | inline formatting | shaping within the line; not μόρφωσις στίχου, which would shape the whole line |
+| Ἄμεσος μόρφωσις | direct formatting | ἄμεσος, with nothing between (Aristotle) |
+| Ἐκμαγεῖον | snapshot of a validation | impression in wax |
+| Διάκοσμος | book design | orderly arrangement |
+| Πινάκιον (χρωμάτων) | palette | small tablet, also the painter's |
+| Μόριον, Χρεία, Δύναμις | module, dependency, capability | part, need, power |
+| Χειριστής | command handler | manager, administrator |
+| Σημεῖον δικαίου συγγραφέως | copyright sign | sign of the right of the writer |
+| Σημεῖον ἐμπορικόν | trademark sign | sign of the merchant |
+| Φιλόλογος | Literary (book theme) | fond of words and letters; λογοτεχνικός is modern |
+| Μικρὰ καὶ μεγάλα χωρίς, ὁμοίως | match case, ignore case | small and large letters apart, alike; μέγεθος γραμμάτων is the font size |

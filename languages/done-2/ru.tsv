@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	Экспортировать отчет
+AutomationText.AutomationReportExported	Отчет о пробном запуске экспортирован. Изменений: {0}, файл: {1}.
+PreparationText.ChooseAutomationReportDestination	Выберите файл .json для отчета о пробном запуске.
+PreparationText.TheAutomationReportMustUseADifferentPath	Отчет о пробном запуске нужно сохранить в файл, отличный от открытой книги или источника.
