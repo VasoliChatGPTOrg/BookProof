@@ -41,7 +41,7 @@ public sealed partial class ReviewProject
             Profile,
             PageMapping,
             [ .. Reviewed.Order( StringComparer.Ordinal ) ],
-            JsonSerializer.SerializeToElement( workspace, ProjectJson.Default.WorkspaceState ),
+            WorkspaceSettings( workspace ),
             [ .. PdfRegions ],
             [ .. PdfVerifications ] )
         {
