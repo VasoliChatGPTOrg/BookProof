@@ -115,7 +115,7 @@ AutomationText.HeuristicEvidenceFor	+ {0}
 AutomationText.HeuristicEvidenceSeparator	 
 AutomationText.HeuristicFindingSeparator	; 
 AutomationText.HeuristicRuleFound	{0}: {1}
-AutomationText.HeuristicsHelp	Ina kal ṭuppī qerbi ša gabarê tuqqun šiṭir OCR iqabbi. Parṣu ištēn ištēn kali adi tušallakušu; ašar šībūtu ibaššûma nukkurta iqabbi. Taḫsisātu, riksū u šimātu rīqātu ša ṭēma īšû kullū. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi. Kal nukkurāti qabâti itti šībūtīšina biri, arka magrāti ina ištēt epišti šukun; Turru utâršināti. Labīru matīma ul uttakkar.
+AutomationText.HeuristicsHelp	Ina kal ṭuppī qerbi ša gabarê tuqqun šiṭir OCR iqabbi. Parṣu ištēn ištēn kali adi tušallakušu; ašar šībūtu ibaššûma nukkurta iqabbi. Taḫsisātu, riksū u šimātu rīqātu ša ṭēma īšû kullū. Amāru tamšīlī gabarê u liginnīšu šalmūti išassi. Kal nukkurāti qabâti itti šībūtīšina biri, arkānu magrāti ina ištēt epišti šukun; Turru utâršināti. Labīru matīma ul uttakkar.
 AutomationText.NormalizationAsciiFolding	Šiṭir ASCII (ina ḫulqi)
 AutomationText.NormalizationAsciiHelp	Miḫṣāti ša šimāti našâ ina ASCII išaṭṭar, kīma đ ana dj u ß ana ss. Nukkurtu ištēt ištēt ṭēma uḫallaq u šūdûta ukâl; amatu ša ina ASCII lā iššaṭṭaru, kīma amat Kirillīti, kīma šaṭrat innezzib.
 AutomationText.NormalizationChangeWarned	{0} ⚠
@@ -211,7 +211,7 @@ AutomationText.MoveElementsApplied	Binâtu ša ītiqā: {0}; ṭuppū: {1}.
 AutomationText.NormalizationApplied	Nukkurāt mitḫurti magrātu ({0}) ina ṭuppī gabarê ({1}) ina ištēt epišti šaknā; Turru utâršināti.
 AutomationText.StructureSettingsProjectChanged	Šipru uttakkir adi barê pitqi petû; têrētūšu ul innaṣrā.
 AutomationText.StructureSettingsStored	Têrēt pitqi ina ṣimdat kanāki naṣrā; Turru ša ḫāʾiṭi utâršināti. Iškāru ul uttakkir.
-AutomationText.StructureSettingsUnchanged	Ṣimdat kanāki têrēt pitqi annâti ištu ulla ukâl; mimma ul innaṣir.
+AutomationText.StructureSettingsUnchanged	Ṣimdat kanāki têrēt pitqi annâti ina maḫri ukâl; mimma ul innaṣir.
 AutomationText.TransformRulesApplied	Nukkurāt šiṭri magrātu ({0}) ina ṭuppī gabarê ({1}) ina ištēt epišti šaknā; Turru utâršināti.
 AutomationText.AutomationPanel	Gišḫur alāk ramāni
 AutomationText.AutomationExported	Kibsū ({0}) ana {1} šūṣû.
@@ -224,7 +224,7 @@ AutomationText.AutomationPlanEmpty	Ina gišḫur alāk ramāni kibsū adīni jā
 AutomationText.AutomationDryRunRunning	Šūluk tāmarti ša gišḫurri illak.
 AutomationText.AutomationDryRunFirst	Ina rēši šūluk tāmarti ša gišḫurri epuš.
 AutomationText.AutomationNoStageChosen	Ina kibsī ša illikū ištēn usuq.
-BlockEditingErrors.AnchorIdAlreadyUsed	ID {0} ina ṭuppi annî ištu ulla ibašši.
+BlockEditingErrors.AnchorIdAlreadyUsed	ID {0} ina ṭuppi annî ina maḫri ibašši.
 BlockEditingErrors.AnchorIdInvalid	Zikir tarkulli ID XML šalmu lū šū: miḫiṣtu ū pirku šaplû, arkīšu miḫṣātu, mīnū, pirkū, tikpū ū pirkū šaplûtu.
 BlockEditingErrors.ChooseANonemptySupportedInlineElementToUnwrap	Ana paṭāri binīta edīta ina šumi ša lā rīqat usuq.
 BlockEditingErrors.ChooseASupportedInlineWrapper	Binīta mulabbišta edīta ina šumi usuq.
@@ -245,7 +245,7 @@ BlockEditingErrors.ListOutdentRequiresTrailingNestedList	Ana ṣuḫḫur nēreb
 BlockEditingErrors.PlaceTheCaretInTextForAnAnchor	Ana šūrub tarkulli qan ṭuppi ina šiṭir sadīri ū rēši šukun.
 BlockEditingErrors.PlaceTheCaretInsideAnXHTMLElementOrSelect	Qan ṭuppi ina qereb binīt XHTML šukun ū qerebša ṣabat.
 BlockEditingErrors.PlaceTheCaretInsideAnXMLElementOrTag	Qan ṭuppi ina qereb binīt XML ū kunukki šukun.
-BlockEditingErrors.PlaceTheCaretWhereTheThematicBreakGoes	Qan ṭuppi ašar ḫīp ṭēmi iššakkanu šukun, balu ṣibti.
+BlockEditingErrors.PlaceTheCaretWhereTheThematicBreakGoes	Qan ṭuppi ašar ḫīp alakti iššakkanu šukun, balu ṣibti.
 BlockEditingErrors.ProfileDisallowsPaste	Ṣimdat tasniqti ša illaku pitqa ša ṭepê ul imaggar.
 BlockEditingErrors.RenameClosingTag	Nukkur kunukki ša edēli
 BlockEditingErrors.RenameOpeningTag	Nukkur kunukki ša petê
@@ -257,10 +257,10 @@ BlockEditingErrors.SelectSourceContentToWrapFirst	Ina rēši qereb išdi ša ult
 BlockEditingErrors.TheAttributeIsListedTwice	{0} šinīšu šaṭir.
 BlockEditingErrors.TheAttributeIsNotValidXml	{0} ul zikir simti ū šīmu šalmu.
 BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied	Binītu uttakkir lāma simātūša iššaknā. Simāti tūrma piti.
-BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument	ID {0} ina ṭuppi annî ištu ulla ibašši.
+BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument	ID {0} ina ṭuppi annî ina maḫri ibašši.
 BlockEditingErrors.TheIDIsNotValid	{0} ul ID šalmu; ID zikir XML ša lā birītu u lā “:”.
 BlockEditingErrors.TheIDIsStillReferenced	Riksū ū ḫissāt ID ({1}) ana {0} adīni illakū; nukkiršunūti ū zikir ID nukkir.
-BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	Ḫīp ṭēmi ina šiṭir sadīri ū birīt libnāti ša zumri ū kiṣri iššakkan, ul ina qereb rēšī, minâti, arê ū bunnannê šumi.
+BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	Ḫīp alakti ina šiṭir sadīri ū birīt libnāti ša zumri ū kiṣri iššakkan, ul ina qereb rēšī, minâti, arê ū bunnannê šumi.
 BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	Binītu annītu libitta ū qerba lā edâ ukâl; zikirša ina išdi nukkir.
 BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	Qerba edâ ša šumima ina abi ša imaḫḫarušu puṭur.
 BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	Paṭāru simāti kīma ID, lišāni, kimāti ū ḫissāti inassaḫ. Ina rēši ina išdi nukkiršināti.
@@ -339,7 +339,7 @@ BookModelErrors.FileInUse	Giṭṭu '{0}' ul ippette, aššu nēpešu šanû uka
 BookModelErrors.FileMissing	Giṭṭu '{0}' ul innamir.
 BookModelErrors.FolderMissing	Zittu ša ḫarrāni '{0}' ul innamir.
 BookModelErrors.AccessDenied	Erēbu ana ḫarrāni '{0}' ul immaggar.
-BookModelErrors.FileExists	Giṭṭu '{0}' ištu ulla ibašši.
+BookModelErrors.FileExists	Giṭṭu '{0}' ina maḫri ibašši.
 BookModelErrors.PathTooLong	Ḫarrānu '{0}' ū zittaša magal arkat.
 BookModelErrors.ReadOnlyDisk	Kippatu ana šasêma: '{0}'
 BookModelErrors.DiskFullForPath	Ina kippati ašru ana '{0}' ul imaṣṣi.
@@ -411,8 +411,8 @@ CompareWorkspaceText.OriginalReferenceHiddenStatus	Labīru puzzur. Rakis u šuta
 CompareWorkspaceText.OriginalReferenceShownStatus	Labīru tūrma kullum.
 CompareWorkspaceText.PdfReferenceHiddenStatus	Ṣalmū PDF puzzurū. Itti šutēšurīšunu raksū.
 CompareWorkspaceText.PdfReferenceShownStatus	Ṣalmū PDF kullumū.
-CompareWorkspaceText.AttachOriginalToShowIt	Labīra ṭuḫḫi, arka tukallamšu.
-CompareWorkspaceText.AttachPdfToShowIt	Ṣalmī PDF ṭuḫḫi, arka tukallamšunūti.
+CompareWorkspaceText.AttachOriginalToShowIt	Labīra ṭuḫḫi, arkānu tukallamšu.
+CompareWorkspaceText.AttachPdfToShowIt	Ṣalmī PDF ṭuḫḫi, arkānu tukallamšunūti.
 CompareWorkspaceText.ReferenceSourcesNeedComparison	Ašar šipri Šutamḫuru piti, išdī ḫissati kullumūti tanassaq.
 ControlsText.Cancel	Ezēbu
 ControlsText.InvalidLayoutMetric	Mīnu ša šikitti lū gamir u eli 0 lū rabi: {0}
@@ -576,7 +576,7 @@ DocumentSurfacesText.DirectFormattingRanges	Mišḫātu ša bunnannê ina šumi:
 DocumentSurfacesText.DocumentRulerName	Qan middati ša ṭuppi ina tikpī CSS
 DocumentSurfacesText.DraftHelpPrefix	Liginnu lā šaknu. 
 DocumentSurfacesText.EditDesignParagraphHelp	Ašar tašaṭṭaru luput, ū F2 kubus, šiṭra ṣabta tunakkar.
-DocumentSurfacesText.EditImageHelp	Ṣalma annâ ṣabat, arka ina Šūrub ū nukkur ṣalmi išissu u taklimtašu nukkir.
+DocumentSurfacesText.EditImageHelp	Ṣalma annâ ṣabat, arkānu ina Šūrub ū nukkur ṣalmi išissu u taklimtašu nukkir.
 DocumentSurfacesText.FontPreviewDetails	{0} · kubru {1} · rupšu {2} · {3} · miḫṣātu: {4:N0}
 DocumentSurfacesText.FontPreviewSample	AaBbCc 0123 ČćĐđŠšŽž
 DocumentSurfacesText.FontSlantOblique	šapsu
@@ -685,7 +685,7 @@ DocumentSurfacesText.LoadingResourcePreview	Amāru ibbabbal…
 DocumentSurfacesText.PreviewOfResource	Amār {0}
 DocumentSurfacesText.ChangeLocatedInActivePane	Nukkurtu ṣabittu atât · dappu ša illakuma
 DocumentSurfacesText.ChangeLocatedInGroup	Nukkurtu ṣabittu atât · puḫru raksu
-DocumentSurfacesText.ChangeNavigationDraftsRetained	Liginnū gabarê kullū; šukun ū idi, arka nukkurāti kunnāti tubaʾʾa
+DocumentSurfacesText.ChangeNavigationDraftsRetained	Liginnū gabarê kullū; šukun ū idi, arkānu nukkurāti kunnāti tubaʾʾa
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: tarkulli šiṭri kullumu jānu
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: tarkulli pāni ana nukkurti annīti ul innamir
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ṣibtu eli mišiḫti išdi annî illak
@@ -803,7 +803,7 @@ DocumentSurfacesText.DocumentShownInItsOwnWindow	{0} ina apti ramānišu kullum.
 DocumentSurfacesText.NoDocumentIsFloating	Ṭuppu ina apti ramānišu jānu.
 DocumentSurfacesText.RedockDocument	Rakāsu
 DocumentSurfacesText.DragToRedock	Eli uznāt ṭuppī šudud, ṭuppu ana dappi itâr
-DocumentSurfacesText.SelectAnOpenBookDocumentToFloat	Ṭuppi iškāri petâ ana paṭāri ṣabat.
+DocumentSurfacesText.SelectAnOpenBookDocumentToFloat	Ṭuppi iškāri petâ ana neqelpê ṣabat.
 DocumentSurfacesText.LocationSelected	{0} · {1}{2} · ašru ṣabit
 DocumentSurfacesText.ThisElementHasNoVisibleDesignBlockUseCode	Binītu annītu libitta kullumta ina Uṣurti ul īšu. Išissa ina Santakki amur.
 DocumentSurfacesText.ToggleCodeAndDesignLinkedScrolling	Alāk Santakki u Uṣurti: rakāsu ū paṭāru
@@ -827,8 +827,8 @@ EditWorkspaceText.RibbonPasteSpecial	Ṭepû aḫû…
 EditWorkspaceText.RibbonFormatPainter	Leqê bunnannê
 EditWorkspaceText.RibbonDecreaseIndent	Ṣuḫḫur nērebi
 EditWorkspaceText.RibbonIncreaseIndent	Rubbê nērebi
-EditWorkspaceText.RibbonBefore	Maḫra…
-EditWorkspaceText.RibbonAfter	Arka…
+EditWorkspaceText.RibbonBefore	Maḫar…
+EditWorkspaceText.RibbonAfter	Arki…
 EditWorkspaceText.RibbonParagraphSpacing	Birīt sadīrī
 EditWorkspaceText.RibbonBlockProperties	Šiknū libitti
 EditWorkspaceText.RibbonUpdateFromSelection	Uddušu ina ṣibti
@@ -859,9 +859,9 @@ EditWorkspaceText.RibbonUsePdfPage	Pān PDF epēšu…
 EditWorkspaceText.RibbonLinks	Riksū
 EditWorkspaceText.RibbonStyleActions	Epšēt nabnīti
 EditWorkspaceText.StyleInventoryCommandTitle	Minût kimāti
-EpubNavigationErrors.AFileWithThatNameExists	{0} ina iškāri annî ištu ulla ibašši.
+EpubNavigationErrors.AFileWithThatNameExists	{0} ina iškāri annî ina maḫri ibašši.
 EpubNavigationErrors.ANewDocumentMustBeXhtml	Ṭuppu eššu zibbata .xhtml iḫaššeḫ.
-EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	NCX navMap lū īšu, arka pirsu ša minût išdī ištu libbīšu irrakkas.
+EpubNavigationErrors.BibliographyNeedsNcxNavigationMap	NCX navMap lū īšu, arkānu pirsu ša minût išdī ištu libbīšu irrakkas.
 EpubNavigationErrors.CoverMediaTypeNotSupported	Naktamu ṣalam JPEG, PNG, GIF, WebP ū SVG ina iškāri annî lū šū.
 EpubNavigationErrors.EnterADocumentTitle	Nibīt ṭuppi ešši šuṭur.
 EpubNavigationErrors.EnterAFileName	Zikir giṭṭi balu pisanni šuṭur: miḫṣātu, mīnū, pirkū, pirkū šaplûtu u tikpū.
@@ -1031,7 +1031,7 @@ EpubStructureText.UseAsCover	Kīma naktami epēšu
 EpubStructureText.BreadcrumbSeparator	›
 EpubStructureText.MoreDomElements	Binâtu šanâtu: {0}
 EpubStructureText.SelectElement	Ṣabāt {0}
-EpubStructureText.ApplyOrDiscardTheNavigationDraftFirst	Liginna ša ṭuppi alakti šukun ū idi, arka minût rēšī tunakkar.
+EpubStructureText.ApplyOrDiscardTheNavigationDraftFirst	Liginna ša ṭuppi alakti šukun ū idi, arkānu minût rēšī tunakkar.
 EpubStructureText.BookCoverChanged	Naktamu ana {0} šakin.
 EpubStructureText.BookCoverContextChanged	Gabarû uttakkir adi naktamu innassaqu; tūrma usuqšu.
 EpubStructureText.BookCoverCouldNotBeChanged	Naktamu ul uttakkir.
@@ -1076,7 +1076,7 @@ EpubStructureText.SectionBreakInserted	{0} zīz; rēḫtu ina {1} ibašši, ark�
 EpubStructureText.SectionBreakTargetChanged	Išdu ū qan ṭuppi uttakkir adi ṭuppu eššu innabbû; mimma ul izzīz.
 EpubStructureText.ReplaceTheSelectedImageOrFont	Šupêl ṣalmi ū zīmi ṣabti
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Gabarâ EPUB piti, ṭēm naruqqīšu tunakkar.
-EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Liginna ša ṭuppi naruqqi šukun ū idi, arka ṭēm iškāri tunakkar.
+EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Liginna ša ṭuppi naruqqi šukun ū idi, arkānu ṭēm iškāri tunakkar.
 EpubStructureText.EditBookMetadata	Nukkur ṭēm iškāri
 EpubStructureText.AddADocumentAfterTheSelection	Ruddê ṭuppi arki ṣabti
 EpubStructureText.RenameTheSelectedFile	Nukkur zikir giṭṭi ṣabti
@@ -1210,7 +1210,7 @@ FindingsText.EditValidationProfile	Nukkur ṣimdat tasniqti…
 FindingsText.PreviousValidationProblem	Petê marušti tasniqti maḫrīti ša minûti
 FindingsText.NextValidationProblem	Petê marušti tasniqti arkīti ša minûti
 FindingsText.NoValidationProblemsListed	Ina minûti marṣāt tasniqti jānu. Tasniqta šūlik ū dunna ū zēra šanâ usuq.
-FindingsText.NoAccessibilityProblemsListed	Ina minûti atâtu ša petê ana kalāma jānu. Tasniqti petê ana kalāma šūlik ū nappītī nukkir.
+FindingsText.NoAccessibilityProblemsListed	Ina minûti atâtu ša petê ana kalāma jānu. Tasniqti petê ana kalāma šūlik ū nappâti nukkir.
 FindingsText.ListProblemsOfEverySeverity	Minût marṣāt tasniqti ša kal dunnī
 FindingsText.ListOnlyValidationErrors	Minût ḫiṭât tasniqtima
 FindingsText.ListOnlyValidationWarnings	Minût šūdât tasniqtima
@@ -1531,7 +1531,7 @@ FormattingText.BookColorPaper	Šinīt pāni
 FormattingText.BookColorText	Šiṭir libbi
 FormattingText.BookColorsApplied	Šinât iškāri {0} šaknā; lubšātu ša arkâ iššakkanā ukallāšināti.
 FormattingText.BookDesignExported	Lubuštu {0} ana {1} šūṣât.
-FormattingText.BookDesignImportCollision	“{0}” ištu ulla šaṭir, lubuštu kīma “{1}” ibbabbal.
+FormattingText.BookDesignImportCollision	“{0}” ina maḫri šaṭir, lubuštu kīma “{1}” ibbabbal.
 FormattingText.BookDesignImportNoPalette	Giṭṭu puḫur šinâti ul ukâl.
 FormattingText.BookDesignImportPalette	Puḫur šinâti: {0}
 FormattingText.BookDesignImportSummary	Lubuštu “{0}” kīma pišri ešši innaṣṣar, nabnâtu: {1}; nabnâtu šaknātu ša iškāri ul uttakkarā.
@@ -1572,9 +1572,9 @@ FormattingText.SaveBookThemeAs	Naṣār nabnâti ša inanna kīma tēdīqi ešš
 FormattingText.TextColor	Šinīt šiṭri
 FormattingText.Weight	Kubru
 FormattingText.AcademicBookTheme	Ša ummâni
-FormattingText.BookPaletteNameAlreadyExists	Puḫur šinâti ša zikri annî ištu ulla ibašši.
-FormattingText.BookThemeNameAlreadyExists	Tēdīq iškāri naṣru zikra annâ ištu ulla īšu. Zikra šanâ usuq ū puḫra naṣra maḫrâ pušuṭ.
-FormattingText.BookThemeNameIsBuiltIn	Lubušti BookProof zikra annâ ištu ulla īšu.
+FormattingText.BookPaletteNameAlreadyExists	Puḫur šinâti ša zikri annî ina maḫri ibašši.
+FormattingText.BookThemeNameAlreadyExists	Tēdīq iškāri naṣru zikra annâ ina maḫri īšu. Zikra šanâ usuq ū puḫra naṣra maḫrâ pušuṭ.
+FormattingText.BookThemeNameIsBuiltIn	Lubušti BookProof zikra annâ ina maḫri īšu.
 FormattingText.BuiltinBookThemesAreReadOnly	Tēdīqū iškāri ša BookProof ul ippaššiṭū u ul uštepellū. Nabnâti ša inanna kīma tēdīqi ešši uṣur.
 FormattingText.ChooseBookDesignDestination	Ana lubušti iškāri ašar šakāni .bpdesign usuq.
 FormattingText.ClassicBookTheme	Ša labīrūti
@@ -1593,7 +1593,7 @@ FormattingText.TheBookDesignFileCannotBeRead	Giṭṭi lubušti iškāri ul iš�
 FormattingText.TheBookDesignFileMustUseADifferentPath	Ḫarrān giṭṭi lubušti iškāri itti ša labīri, gabarê, PDF u giṭṭi šipri lū lā mitḫurat.
 FormattingText.TheBookDesignPaletteIsInvalid	Puḫur šinât lubušti zikra u šinâti 5 ša mīn 16 iḫaššeḫ.
 FormattingText.TheBookHasNoOriginalDesign	Ištu iškāru ina BookProof ippetû lubuštu ul iššakin, lubuštu labīrtu ana šullumi jānu.
-FormattingText.TheBookHasNoOwnPalette	Iškāru šinât lubuštīšu ištu ulla ippuš.
+FormattingText.TheBookHasNoOwnPalette	Iškāru šinât lubuštīšu ina maḫri ippuš.
 FormattingText.UnsupportedBookDesignVersion	Giṭṭū lubušti iškāri ša pî {0} ul edû.
 FormattingText.ChooseADifferentReplacementStyle	Ana pūḫi nabnīta ša kimti šanīti usuq.
 FormattingText.ChooseStyleLibraryDestination	Ana girginak nabnâti ašar šakāni .bpstyles usuq.
@@ -1602,17 +1602,17 @@ FormattingText.ImportedStyleCopyName	{0} ({1})
 FormattingText.NoStyleReferencesToReplace	Ina miṣri nasqi binītu ša nabnīt pūḫi ileqqû jānu.
 FormattingText.NoStylesChosenForImport	Ana abāli nabnīta ištēt usuq.
 FormattingText.StyleImportActionNotAllowed	{0} kīma annî ul irrub; tamšīla ruddi ū etiqši.
-FormattingText.StyleReplacementBlockedByDrafts	Liginnī ša {0} šukun ū idi, arka nabnīta ašariš tušpêl.
+FormattingText.StyleReplacementBlockedByDrafts	Liginnī ša {0} šukun ū idi, arkānu nabnīta ašariš tušpêl.
 FormattingText.TheStyleLibraryCannotBeRead	Girginak nabnâti ul iššassi: pišrī ša muʾaddûšunu ēdu itti CSS edî iḫaššeḫ.
 FormattingText.TheStyleLibraryMustUseADifferentPath	Ḫarrān girginak nabnâti itti ša labīri, gabarê, PDF u giṭṭi šipri lū lā mitḫurat.
 FormattingText.UnsupportedStyleLibraryVersion	BookProof annû girginak nabnâti ša pî 1 išassi, ul pî {0}.
 FormattingText.NoLocalStyleChangesToPromote	Ṣibtu nukkurāt nabnīti ša BookProof ibnû ana šūtuqi ul īšu. Ina rēši bunnannê ina šumi šukun.
 FormattingText.StyleUpdateCascadeConflict	Nabnītu nabītu {0} ina {1} ul ukân, aššu paraṣ ummâni elīša dannu. Nukkurtu ul kunnat.
 FormattingText.StyleUpdateChooseOfferedProperties	Šiknī ša ina amār bunnannê ina šumi qabûma usuq.
-FormattingText.StyleUpdateRequiresMatchingParagraphs	Sadīrī ša kalûšunu nabnīt kišitti ippušū ṣabat, arka tuddaš.
+FormattingText.StyleUpdateRequiresMatchingParagraphs	Sadīrī ša kalûšunu nabnīt kišitti ippušū ṣabat, arkānu tuddaš.
 FormattingText.BookClassStylesCannotBeRenamed	{0} kimat ṭuppī nabnīti ša iškāri šī; zikir kimti ina išdi nukkir.
 FormattingText.OnlyUnusedUserStylesCanBeDeleted	Nabnâtu lā epšātu ša ina BookProof epšāma ippaššiṭā. Nabnīta babilta eṣip, tamšīla aḫâ tunakkar.
-FormattingText.StyleIsStillUsed	Nabnītu annītu ina iškāri adīni epšet. Ina sadīrī šunūti nabnīta šanīta šukun, arka pušussi.
+FormattingText.StyleIsStillUsed	Nabnītu annītu ina iškāri adīni epšet. Ina sadīrī šunūti nabnīta šanīta šukun, arkānu pušussi.
 FormattingText.StyleUsageCannotBeVerified	Epēš nabnīti ul issanniq adi script ū XML ša lā iššassû minde izakkarūši.
 FormattingText.CssPropertyComputed	{0}: {1}
 FormattingText.CssPropertyInherited	{0} ištu {1} leqi
@@ -1675,7 +1675,7 @@ ModuleText.SessionParticipantScopeRequired	Kal ša ina '{0}' izzazzū itti miṣ
 ModuleText.ModuleDependencyMissing	Zittu '{0}' zitta '{1}' iḫaššeḫ, ša ḫalqat.
 ModuleText.CommandsLackHandlers	Qibâtu ša ēpiša lā īšâ: {0}
 ModuleText.DuplicateCommand	Qibītu ša šinīšu šaṭrat: {0}
-ModuleText.PendingCommandPlacementsAreStale	Manzāzū uḫḫurūtu ša qibâti ištu ulla epšū ū ul šaknū: {0}
+ModuleText.PendingCommandPlacementsAreStale	Manzāzū uḫḫurūtu ša qibâti ina maḫri epšū ū ul šaknū: {0}
 ModuleText.ContentCommandIdRequired	Qibīt qerbi muʾaddâ lū īšu.
 ModuleText.ContentCommandDefinitionRequired	Qibīt qerbi '{0}' pišra ina minût qibâti lū īšu.
 ModuleText.ContentCommandScopeInvalid	Qibīt qerbi “{0}” leʾût išdi edīta liqbi.
@@ -1845,7 +1845,7 @@ NavigationText.RibbonNextNote	Taḫsistu arkītu
 NavigationText.RibbonPreviousNote	Taḫsistu maḫrītu
 NavigationText.RibbonShowNotes	Kullum taḫsisāti
 NavigationText.ShowBookContents	Minût rēšī iškāri
-NavigationText.FixOrDiscardTheInvalidSourceDraftBeforeNavigating	Liginni išdi lā šalma tuqqin ū idi, arkiš ana rēši alik. Minût rēšī tāmarta šalimta aḫrīta ukallam.
+NavigationText.FixOrDiscardTheInvalidSourceDraftBeforeNavigating	Liginni išdi lā šalma tuqqin ū idi, arkānu ana rēši alik. Minût rēšī tāmarta šalimta aḫrīta ukallam.
 NavigationText.ThisHeadingChangedOrIsAmbiguousInTheCurrent	Rēšu annû ittakir ū ina liginni ša inanna ul paris. Minût rēšī iškāri uddušat; rēša ša inanna tūrma ṣabat.
 NavigationText.SearchEverywhereChangeHidden	Nukkurtu ina Nukkurāti ul ibašši; tūrma buʾʾi.
 NavigationText.SearchEverywherePlaceUnavailable	Atītu šī ul ibašši; tūrma buʾʾi.
@@ -1977,8 +1977,8 @@ PdfEvidenceText.RemovePdfConsequence	Ṣalam pāni, tiriṣ pānīšu, mitḫār
 PdfEvidenceText.ResetAnchors	Tarkullī ana rēši turru
 PdfEvidenceText.SetUpdateAnchor	Šakān / udduš tarkulli
 PdfEvidenceText.VerifySelectedChange	Burri nukkurti ṣabitti
-PdfEvidenceText.WaitForTheFileWriteBeforeReplacingTheSource	Šaṭār giṭṭi quʾʾi, arkiš išid PDF šupēl.
-PdfEvidenceText.ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification	Liginnī gabarê šukun ū idi, arkiš burra ina PDF šuṭur.
+PdfEvidenceText.WaitForTheFileWriteBeforeReplacingTheSource	Šaṭār giṭṭi quʾʾi, arkānu išid PDF šupēl.
+PdfEvidenceText.ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification	Liginnī gabarê šukun ū idi, arkānu burra ina PDF šuṭur.
 PdfEvidenceText.CalibratePDFPageAnchor	Tarāṣ tarkulli pān PDF
 PdfEvidenceText.ClearPDFReferenceRectangle	Nasāḫ mitḫarti ḫissat PDF
 PdfEvidenceText.FitPDFWidth	Rupuš PDF ana apti
@@ -2069,7 +2069,7 @@ PreparationText.HtmlRuleChangeBreaksLink	Nukkurtu {0} “{1}” ša riksu ina {2
 PreparationText.HtmlRuleChangeNeedsEarlierChange	Nukkurtu {0} binīta ša nukkurtu {1} ina rēši unakkaru unakkar; nukkurta {1} mugur-ma.
 PreparationText.HtmlRuleOperationNotValid	Ana parṣi “{0}” epištu ša illaku jānu. Zikir binīti ū “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” ū “unset NAME” šuṭur; script, mukīl epšēti, qerbu uḫḫuzu u ḫissātu rūqātu sakpū.
 PreparationText.HtmlRuleResultNotWellFormed	Nukkurātu magrātu {0} lā šutēšura izzibā: {1}
-PreparationText.HtmlTransformNavigationCannotBeRead	Būš alakti {0} ul iššassi. Tuqqinšu, arkiš parṣī HTML šukun.
+PreparationText.HtmlTransformNavigationCannotBeRead	Būš alakti {0} ul iššassi. Tuqqinšu, arkānu parṣī HTML šukun.
 PreparationText.HtmlTransformNavigationDocumentReadOnly	Šupêl binâti ṭuppi alakti {0} ul unakkar.
 PreparationText.PreparationDocumentRefused	Šutērsê {0} ul išlim: {1}
 PreparationText.TheAutomationPlanFileCannotBeRead	Giṭṭi gišḫur alāk ramāni ul iššassi.
@@ -2097,13 +2097,13 @@ PreparationText.UnsupportedAutomationPlanVersion	Giṭṭi gišḫur alāk ramā
 PreparationText.UnsupportedTransformRuleKind	Pû annû ša BookProof parṣī šupêli “{0}” ul īde.
 PreparationText.UnsupportedTransformRulesVersion	Giṭṭū parṣī šupêli ša pî {0} lā edû.
 PreparationText.XPathDocumentNotReadable	“{0}” paraṣ XHTML ul šutēšur u ul ubtaʾʾi. Šumu {1}, šiddu {2}: {3}
-PreparationText.XPathEvaluationTimedOut	Gišḫur XPath “{0}” ina “{1}” kali: ina ṭuppi ištēn eli {2} ms illik. Ṣuḫḫiršu, arkiš ana tēlīti liqe.
+PreparationText.XPathEvaluationTimedOut	Gišḫur XPath “{0}” ina “{1}” kali: ina ṭuppi ištēn eli {2} ms illik. Ṣuḫḫiršu, arkānu ana tēlīti liqe.
 PreparationText.XPathExpressionNotNodeSet	Gišḫur XPath “{0}” mīna, šiṭra ū kitta inaddin, binâti ul inassaq.
 PreparationText.XPathExpressionNotValid	“{0}” ul gišḫur XPath 1.0 šalmu.
 PreparationText.XPathExpressionTooLong	Gišḫur XPath mala {0} miḫṣātimma ukâl.
 PreparationText.XPathFunctionNotSupported	Gišḫur XPath “{0}” “{1}” išassi, šī ul epišti XPath 1.0.
-PreparationText.XPathMatchLimitReached	Gišḫur XPath “{0}” eli {1} binâti ina ṭuppi ištēn ū eli {2} ina iškāri imaḫḫar. Ṣuḫḫiršu, arkiš ana tēlīti liqe.
-PreparationText.XPathPatternLimitReached	Gišḫur XPath “{0}” eli {1} gišḫurrī miḫṣāti aḫûti isanniq. Ṣuḫḫiršu, arkiš ana tēlīti liqe.
+PreparationText.XPathMatchLimitReached	Gišḫur XPath “{0}” eli {1} binâti ina ṭuppi ištēn ū eli {2} ina iškāri imaḫḫar. Ṣuḫḫiršu, arkānu ana tēlīti liqe.
+PreparationText.XPathPatternLimitReached	Gišḫur XPath “{0}” eli {1} gišḫurrī miḫṣāti aḫûti isanniq. Ṣuḫḫiršu, arkānu ana tēlīti liqe.
 PreparationText.XPathPatternNotValid	Gišḫur XPath “{0}” “{1}” itti ittāti “{2}” ana re:test inaddin, šū ul gišḫur miḫṣāti itti ittāti g u i.
 PreparationText.XPathPatternTimedOut	Gišḫur XPath “{0}” kali: gišḫur miḫṣāti “{1}” ina šiṭri ištēn eli {2} ms illik.
 PreparationText.XPathPrefixNotDefined	Gišḫur XPath “{0}” rēš zikri “{1}” ša lā šaknu izakkar. Rēš zikrī šaknūtu {2} šunu.
@@ -2712,8 +2712,8 @@ PrintSetupText.PrintSettingMetaTitleHelp	Rīqu ṭēm iškāri ileqqe.
 PrintSetupText.PrintSettingMetaTitleSort	Pūḫ nibīti ana sadāri
 PrintSetupText.PrintSettingMetaTitleSortHelp	Rīqu ṭēm iškāri ileqqe.
 PrintSetupText.PrintSettingMinLeading	Mēlê šumi: miṣru šaplû
-PrintSetupText.PrintSettingMono	Qinnu mitḫāru
-PrintSetupText.PrintSettingMonoSize	Minīt qinni mitḫāri
+PrintSetupText.PrintSettingMono	Qinnu ša rupši ištēn
+PrintSetupText.PrintSettingMonoSize	Minīt rupši ištēn
 PrintSetupText.PrintSettingNoParaSpace	Nasāḫ birīt sadīrī
 PrintSetupText.PrintSettingNumberStart	Mīnu kanku rēštû
 PrintSetupText.PrintSettingOddEven	Nesût pānī imitti / šumēli
@@ -2748,10 +2748,10 @@ PrintSetupText.PrintSettingRangeCustomHelp	Pānū ṣibti kīma tāmartu ultu 1 
 PrintSetupText.PrintSettingRangeHelp	Ša Šūṣê PDF išaṭṭaru: pānī kalāma, pāna ša tāmartu ukallamu, ū pānī zakrūti ina mišiḫti pānī ša ramāni. Šikittu u mīn pānī ša kanīki gamri izzazzū. Ina kerkī tēlītu kerku kalāma ša ištēn ina pānī našû, itti aḫīšu kilallān.
 PrintSetupText.PrintSettingRemoveFirstImage	Nasāḫ ṣalmi rēštî
 PrintSetupText.PrintSettingRenumberHeadings	Tuqqun simmilāt rēšī ina sidri
-PrintSetupText.PrintSettingSans	Qinnu balu qarnī
+PrintSetupText.PrintSettingSans	Qinnu balu appī
 PrintSetupText.PrintSettingSceneBreaks	Šutēšur ḫīp alakti
 PrintSetupText.PrintSettingSceneReplacement	Pūḫ ḫīp alakti
-PrintSetupText.PrintSettingSerif	Qinnu ša qarnī
+PrintSetupText.PrintSettingSerif	Qinnu itti appī
 PrintSetupText.PrintSettingSheetOrientation	Manzāz kerki
 PrintSetupText.PrintSettingSheetPaper	Kerku kīnu
 PrintSetupText.PrintSettingSheetScale	Minīt pāni ina kerki
@@ -2933,7 +2933,7 @@ PrintText.PrintIndexLocatorRepeated	Šum minût amāti "{0}" šanîš ana {1} ik
 PrintText.PrintIndexLocatorUnresolved	Šum minût amāti "{0}" ana {1} ikaššad, ašar iškāru amat minûti lā išammitu; minût amāti kaniktu pāna šuāta izzib.
 PrintText.PrintIndexPageLabelsUnsettled	Nībū pānī ša minût amāti kanikti ul ikūnū: pānū ša šumū izakkarū minde itti pānī amātīšunu ul mitḫārū.
 PrintText.PrintIndexSectionMissing	Ina iškāri kiṣir minût amāti jānu; minût amāti kaniktu ina ṭuppi ša ramānišu arki aḫrî, šapal rēš minût amāti ša ṣimdati izzaz.
-PrintText.PrintInstalledFontAgainstLicense	{0} Kanīku šiṭra ina zīmi šakni annî išakkan, u nēpešu zīma ša ileqqû ultu PDF ul izzib. Zīma šanâ usuq, arkiš PDF idin.
+PrintText.PrintInstalledFontAgainstLicense	{0} Kanīku šiṭra ina zīmi šakni annî išakkan, u nēpešu zīma ša ileqqû ultu PDF ul izzib. Zīma šanâ usuq, arkānu PDF idin.
 PrintText.PrintMetadataNeedsPublicationDate	PDF ṭēm XMP itti ūm šūpîma iqabbi, eqlū tēlīti annûtu ina PDF ul iššaṭṭarū: {0}.
 PrintText.PrintMetadataNotInPdfA	PDF/A šikin ṭēmi ša iqabbûma inaddin, eqlū tēlīti annûtu ina PDF ul iššaṭṭarū: {0}.
 PrintText.PrintNoteReferenceUnresolved	Ḫissat taḫsisti "{0}" ina {1} ana taḫsisti ša iškāri kanki ul ikaššad; rikissa ašra ul ikaššad.
@@ -2979,14 +2979,14 @@ ProjectionErrors.SourceMarkerMissing	Šimat išdi ḫalqat.
 ProjectionErrors.UnreferencedNoteLabel	Taḫsistu balu ḫissati {0}
 ProjectsErrors.ARetainedProjectAttachmentConflictsWithACurrentEntry	Giṭṭu ṭuḫḫû naṣru ša šipri itti šumi ša inanna ittakir: {0}
 ProjectsErrors.AnnotationsChanged	Mukallimātu ina birīt ittakrā; tūrma epuš.
-ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook	Liginnī šukun ū idi, arkiš iškāra šupēl.
-ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	Liginnī ša {0} šukun ū idi, arkiš Turra ū Šunnâ ša nukkurāti kunnāti epuš.
+ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook	Liginnī šukun ū idi, arkānu iškāra šupēl.
+ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	Liginnī ša {0} šukun ū idi, arkānu Turra ū Šunnâ ša nukkurāti kunnāti epuš.
 ProjectsErrors.BufferBelongsToAnotherSession	Šiṭru ana mūšabi šanî šū.
 ProjectsErrors.CompatibilityCopyRequired	Tamšīl šutamḫuri ina zikir giṭṭi šanî uṣur. Šipru labīru ul uštappêl.
-ProjectsErrors.ContentRequiresValidDrafts	Liginnī išdi lā šalmūti tuqqin, arkiš qerba annâ nukkir.
+ProjectsErrors.ContentRequiresValidDrafts	Liginnī išdi lā šalmūti tuqqin, arkānu qerba annâ nukkir.
 ProjectsErrors.DraftConflictInReloadOrDiscardTheDraft	Liginnū ina {0} ittakrū; liginna tūrma piti ū idi.
 ProjectsErrors.DraftHistoryNoLongerMatchesTheSource	Alkakāt liginni itti išdi ul mitḫārā.
-ProjectsErrors.FixOrDiscardTheInvalidDraftOf	Liginni {0} ul šalim. Tuqqinšu ū idīšu, arkiš Gabarû uttakkar; liginnū šalmūtu itti nukkurti ikunnū.
+ProjectsErrors.FixOrDiscardTheInvalidDraftOf	Liginni {0} ul šalim. Tuqqinšu ū idīšu, arkānu Gabarû uttakkar; liginnū šalmūtu itti nukkurti ikunnū.
 ProjectsErrors.InkChanged	Ṣulmu ina birīt ittakir; tūrma epuš.
 ProjectsErrors.InvalidProjectManifest	Minût šipri lā šalimtu.
 ProjectsErrors.InvalidWorkspaceSettings	Têrēt ašar šipri lā šalmātu; tāmarātu kajjānātu šullumā.
@@ -3008,7 +3008,7 @@ ProjectsErrors.ProjectReviewStateIsMissingOrInvalidOptionsProfile	Manzāz barê 
 ProjectsErrors.ProjectValidationProfileIsInvalidTheProjectHasNot	Ṣimdat tasniqti ša šipri ul šalmat: {0} Šipru ul ippeti u ul uttakkir.
 ProjectsErrors.ProjectVersionIsMissingOrInvalidBookProofSupportsProject	Pî šipri ḫaliq ū ul šalim. BookProof pî šipri 1 u 2 īde.
 ProjectsErrors.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1	Pî šipri {0} lā edû. BookProof annû pî 1 u 2 īde. Ina pî BookProof ša imaḫḫaru pitišu; giṭṭu u ašar šipri ša inanna ul ittakrū.
-ProjectsErrors.SourceTransformationChanged	Išdu arki tāmarti ittakir. Tāmarta eššeta piti, arkiš nukkurāti šukun.
+ProjectsErrors.SourceTransformationChanged	Išdu arki tāmarti ittakir. Tāmarta eššeta piti, arkānu nukkurāti šukun.
 ProjectsErrors.TheOriginalIsReadOnly	Labīru ana šasêma.
 ProjectsErrors.TheProjectManifestMustBeAJSONObject	Minût šipri binīt JSON lū šī.
 ProjectsErrors.TheRevisionChangedWhileApplyingDraftsRetryWithThe	Gabarû ina šakān liginnī ittakir; ina iškāri ša inanna tūrma epuš.
@@ -3025,7 +3025,7 @@ ProofingText.AutocorrectOptionsHelp	Têrētu annâtu ana šipri annî u ana min�
 ProofingText.AutocorrectPreserveCase	Ina maḫār amati miḫṣāti rabâti kullu
 ProofingText.BuiltInOcrProvider	Sakikkû OCR ša BookProof
 ProofingText.GrammarProofingUnavailable	Nādin paraṣ lišāni ana {0} ul ibašši.
-ProofingText.MixedScriptSuggestionsHelp	Milka milka ina ašrišu biri, arkiš zikrī ū amāti lā edûti nukkir.
+ProofingText.MixedScriptSuggestionsHelp	Milka milka ina ašrišu biri, arkānu zikrī ū amāti lā edûti nukkir.
 ProofingText.NoMixedScriptsFound	Amātu ša miḫṣātīšina ballā ul innamrā.
 ProofingText.NoOcrFindings	Ina miṣri annî atât OCR ul innamrā.
 ProofingText.NoProofingIgnoreRules	Muššurāt piqitti naṣrātu ū ša ūmi annî jānu.
@@ -3110,7 +3110,7 @@ ProofingText.ProofingSuggestionChoicesHelp	Pūḫa ša ana atīti ṣabitti u at
 ProofingText.ProofingSuggestionsEmpty	Milik piqitti ul ṣabit
 ProofingText.RibbonProofingIssuesPanel	Dappi marṣāt piqitti
 ProofingText.RibbonUnresolved	Lā parsātu
-ProofingText.PersonalDictionaryChanged	Ṣât ramāni ittakrā. Tūrma pitišināti, arkiš nukkurāti uṣur.
+ProofingText.PersonalDictionaryChanged	Ṣât ramāni ittakrā. Tūrma pitišināti, arkānu nukkurāti uṣur.
 ProofingText.RibbonIssues	Marṣātu
 ProofingText.ProofingReplacementsApplied	Pūḫū piqitti šaknūtu: {0}.
 ProofingText.RibbonAcceptListedSuggestions	Magār milkī manûti kalāma
@@ -3496,7 +3496,7 @@ ReferenceUiText.ReferenceUsageBibliographyIn	Minût išdī bašimtu ina {0} iba�
 ReferenceUiText.ReferenceUsageNoBibliography	Iškāru minût išdī bašimta ul īšu.
 ReferenceUiText.ReferenceUsageGoToBibliography	Alāku ana minût išdī
 ReferenceUiText.ReferenceUsageBibliographyOpened	Minût išdī ina {0} petât.
-ReferenceUiText.SourceCoordinatesHelp	Šimāt ḫissati ultu siḫip šiṭri ša ṣalam pāni liqe, ištēt ištēt itti ṣalam pāniša šutamḫir, arkiš bīrši ū tuqqinši. Nībū amrūtu u ḫassūtu lā burrū adi tubarrušunūti; ṣalam pāni iššassīma.
+ReferenceUiText.SourceCoordinatesHelp	Šimāt ḫissati ultu siḫip šiṭri ša ṣalam pāni liqe, ištēt ištēt itti ṣalam pāniša šutamḫir, arkānu bīrši ū tuqqinši. Nībū amrūtu u ḫassūtu lā burrū adi tubarrušunūti; ṣalam pāni iššassīma.
 ReferenceUiText.SourceCoordinatesScheme	Sidir ḫissāti
 ReferenceUiText.SourceCoordinatesNoScheme	Ina rēši ana ṣalam pāni sidra šukun: zikra u rēša ša maḫar mīnīšu kanku (A, B), ū balu rēši ana mīn pānī kankūti ša mūṣê.
 ReferenceUiText.SourceCoordinatesSchemeName	Zikir sidri
@@ -3690,7 +3690,7 @@ ReferenceUiText.SourceCoordinatesOcrNoLanguages	Lišānāt OCR ul nadnā; pānū
 ReferenceUiText.SourceCoordinatesAssignAtCaret	Ruddû ašar qan ṭuppi
 ReferenceUiText.SourceCoordinatesImportRevisionPageMarkers	Abāl šimāt gabarê
 ReferenceUiText.SourceCoordinatesImportOriginalPageMarkers	Abāl šimāt labīri
-ReferenceUiText.SourceCoordinatesNoCaret	Qan ṭuppi ina šiṭir ṭuppi ina Santakki ū Uṣurti šukun, arkišu ašrāt išdi tūrma piti.
+ReferenceUiText.SourceCoordinatesNoCaret	Qan ṭuppi ina šiṭir ṭuppi ina Santakki ū Uṣurti šukun, arkānu ašrāt išdi tūrma piti.
 ReferenceUiText.SourceCoordinatesOriginalSide	ina labīri
 ReferencesErrors.BibliographyHeadingInvalid	Rēš minût išdī šuṭur; miḫṣātu lā eli {0}.
 ReferencesErrors.BibliographyHeadingInvalidCharacters	Rēš minût išdī miḫṣāti ša ina XHTML lā šalmā ul ukâl.
@@ -3969,7 +3969,7 @@ ReviewText.ChangeSkipped	Nukkurtu {0} etqet; lā barītu šī u iškārū ul itt
 ReviewText.ChangeAlreadyUnresolved	Nukkurtu ṣabittu purussâ ša innassaḫu ul īšu.
 ReviewText.ChangeMarkedUnresolved	Nukkurtu {0} tūrma lā parsat; iškārū kal nukkurātišunu ukallū.
 ReviewText.ReviewBatchSelectChanges	Ina minût Nukkurāti nukkurta ištēt ū mādāti ṣabat; Ctrl ū Shift ana ṣibti uraddi.
-ReviewText.CompareBothBooksBeforeExportingTheReviewReport	Iškārī kilallān piti u šutamḫura quʾʾi adi iqattû; arkišu ṭuppi ṭēm barê šūṣi.
+ReviewText.CompareBothBooksBeforeExportingTheReviewReport	Iškārī kilallān piti u šutamḫura quʾʾi adi iqattû; arkānu ṭuppi ṭēm barê šūṣi.
 ReviewText.UniformTypography	Šikin šiṭri ištēn
 ReviewText.UniformTypographyRequiresCompare	Ana šikin šiṭri ištēn ina dappī Uṣurti kilallān Šutamḫura piti.
 RibbonContractsErrors.ChooseWorkspaceDestination	Ana ašar šipri giṭṭi .bpworkspace usuq.
@@ -5086,7 +5086,7 @@ UiText.ResizeVisibleSourcesHelp	Nukkur minīt išdī ša innammarū balu šupêl
 UiText.ResourceOpenedWithoutRangeSuffix	 · būšu peti; mišiḫtu kittu ul qabât
 UiText.RevisedEpubSourceHeader	EPUB GABARÊ
 UiText.SaveFileTitle	Naṣāru kīma
-UiText.SaveProjectThenClose	Naṣār šipri, arkišu edēlu
+UiText.SaveProjectThenClose	Naṣār šipri, arkānu edēlu
 UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	Lāma šutebrî šipru ša inanna linnaṣir? Naṣāru kal liginnī išdi ukâl. Nadû kal liginnī išdi lā šaknūti ina giṭṭī petûti u edlūti inaddi. Ezēbu mūšaba inaṣṣar.
 UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	Lāma šupêl PDF šipru ša inanna linnaṣir? Šupêlu balu naṣāri kal liginnī iškāri inaṣṣar, u tarāṣa u burra PDF ana ṣalam pānī ešši ana rēši utâr.
 UiText.ShowDocumentPages	Zâz iškāri ana pānīšu kankūti ina šimāt pānīšu; iškāru balu šimāti kerku ištēn irīaḫ
@@ -5134,8 +5134,8 @@ UiText.PageBreaksHelp	Šimāt pānī kankūti ša iškāri ramānišu (doc-pageb
 UiText.MacLaunchPermissionPrompt	macOS tamšīl BookProof annâ ša kunukka lā īšû ikla. Šumma išissu taklāta, tamšīlu annûma lippeti? [y/N]
 UiText.MacLaunchNeedsTerminal	Lāma petê tamšīli annî ša ištu šēti ilqû, ana barêšu u magārišu BookProof.sh ina Terminal šūlik.
 UiText.MacLaunchCanceled	Šurrê BookProof ezib.
-UiText.MacLaunchPreparationFailed	macOS tamšīl BookProof annâ ul imgur. Biri šumma pisannašu tunakkar, arkišu BookProof.sh tūrma šūlik.
-UiText.MacLaunchIntegrityFailed	Sanāq šulum giṭṭī ša naruqqi BookProof ul išlim. Pišra eliš biri, arkišu tamšīla ešša ištu mūṣî kīni ša GitHub leqēma piti.
+UiText.MacLaunchPreparationFailed	macOS tamšīl BookProof annâ ul imgur. Biri šumma pisannašu tunakkar, arkānu BookProof.sh tūrma šūlik.
+UiText.MacLaunchIntegrityFailed	Sanāq šulum giṭṭī ša naruqqi BookProof ul išlim. Pišra eliš biri, arkānu tamšīla ešša ištu mūṣî kīni ša GitHub leqēma piti.
 UiText.ApplicationTheme	Tēdīq BookProof
 UiText.RibbonProblemCategory	Zēru
 UiText.ValidationFamilyCount	{0} {1}
@@ -5179,7 +5179,7 @@ UiText.WorkspaceCollisionQuestion	Ašar šipri ša zikiršu {0}, ū ša muʾadd�
 UiText.ReplaceWorkspace	Šupêlu
 UiText.KeepBothWorkspaces	Naṣār kilallīn
 UiText.CompleteWhileTypingHelp	Ina šaṭār kunukki zikrī, simāti, kimāti, ID u riksī ša XHTML iqabbi. Adi milka tanassaqu mimma ul irrub; {0}+Space milkī kajjāniš irriš.
-UiText.MacLaunchReadme	Šurrû rēštû ina macOS: BookProof.sh ina Terminal šūlik. BookProof annû kunuk Apple Developer ID ul īšu u ina maḫar Apple ul šaṭir. macOS nēpeša balu kunukki ša ištu šēti leqû minde “ḫepi” iqabbi. BookProof.sh kal giṭṭī ša naruqqi isanniq, arkišu lāma BookProof.app annâma ipaṭṭaru išâl. Tamšīla ša išissu taklātama mugur. Arki magāri BookProof.app kīma kajjāni ippette.
+UiText.MacLaunchReadme	Šurrû rēštû ina macOS: BookProof.sh ina Terminal šūlik. BookProof annû kunuk Apple Developer ID ul īšu u ina maḫar Apple ul šaṭir. macOS nēpeša balu kunukki ša ištu šēti leqû minde “ḫepi” iqabbi. BookProof.sh kal giṭṭī ša naruqqi isanniq, arkānu lāma BookProof.app annâma ipaṭṭaru išâl. Tamšīla ša išissu taklātama mugur. Arki magāri BookProof.app kīma kajjāni ippette.
 UiText.PrintGroupProfile	Ṣimdatu
 UiText.PrintGroupPageSetup	Têrēt pāni
 UiText.PrintGroupBinding	Kasû
@@ -5324,13 +5324,13 @@ ZoteroUiText.ZoteroCheckAgain	Šanîš sanāqu
 ZoteroUiText.ZoteroStatusChecking	Zotero ina nēpeši annî ubtaʾʾa…
 ZoteroUiText.ZoteroStatusAvailable	Zotero illak u girginakkašu iššassi.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ina nēpeši annî ul illak.
-ZoteroUiText.ZoteroStartInstructions	Zotero 7 ū arkâ šūlik, arkišu tūrma siniq.
+ZoteroUiText.ZoteroStartInstructions	Zotero 7 ū arkâ šūlik, arkānu tūrma siniq.
 ZoteroUiText.ZoteroStatusDisabled	Zotero illak, girginakkašu ana nēpešī šanûti ana šasê ul inaddin.
-ZoteroUiText.ZoteroEnableInstructions	Ina Zotero Settings piti, Advanced usuq u “Allow other applications on this computer to communicate with Zotero” šūlik, arkišu tūrma siniq.
+ZoteroUiText.ZoteroEnableInstructions	Ina Zotero Settings piti, Advanced usuq u “Allow other applications on this computer to communicate with Zotero” šūlik, arkānu tūrma siniq.
 ZoteroUiText.ZoteroStatusUnsupported	Pû ša Zotero annû ina šikni ša BookProof lā išassû ippal.
-ZoteroUiText.ZoteroUpdateInstructions	Zotero ū BookProof uddiš, arkišu tūrma siniq.
+ZoteroUiText.ZoteroUpdateInstructions	Zotero ū BookProof uddiš, arkānu tūrma siniq.
 ZoteroUiText.ZoteroStatusInvalid	Mimma šanû ašar Zotero išemmû īpul.
-ZoteroUiText.ZoteroPortInstructions	Nēpeša ša bāba 23119 iṣbatu edil ū Zotero tūrma šūlik, arkišu tūrma siniq.
+ZoteroUiText.ZoteroPortInstructions	Nēpeša ša bāba 23119 iṣbatu edil ū Zotero tūrma šūlik, arkānu tūrma siniq.
 ZoteroUiText.ZoteroReadOnlyNote	BookProof ištu Zotero ina nēpeši annî išassima u girginakkaka matīma ul unakkar. Paṭāru kal šaṭārī u nisḫī ša ina šipri ibaššû inaṣṣar.
 ZoteroUiText.ZoteroConnected	Zotero rakis.
 ZoteroUiText.ZoteroDisconnected	Zotero paṭir; nisḫū naṣrūtu ul ittakrū.
@@ -5356,7 +5356,7 @@ ZoteroUiText.ZoteroLibrarySourceName	{0} ({1})
 ZoteroUiText.ZoteroLibraryRefused	Zotero namzāqa iskip. Šaṭārū ša ina maḫri šasû kullumū: {0} ina {1}.
 ZoteroUiText.ZoteroLibraryThrottled	Zotero BookProof quʾʾâ iqbi. Šaṭārū ša ina maḫri šasû kullumū: {0} ina {1}.
 ZoteroUiText.ZoteroLibraryNoRememberedMatch	Zotero inanna ul iššassi, u ina šaṭārī ša ina maḫri šasû miḫru jānu.
-ZoteroUiText.ZoteroWebInstructions	Ina zotero.org/settings/keys namzāqa ša girginakkaka u puḫrī ša ištu libbišunu tazakkaru išassû bini, arkišu annakam ṭepīšu. Qibīt šaṭāri ul iḫḫaššeḫ.
+ZoteroUiText.ZoteroWebInstructions	Ina zotero.org/settings/keys namzāqa ša girginakkaka u puḫrī ša ištu libbišunu tazakkaru išassû bini, arkānu annakam ṭepīšu. Qibīt šaṭāri ul iḫḫaššeḫ.
 ZoteroUiText.ZoteroWebKeyLabel	Namzāq API ša Zotero
 ZoteroUiText.ZoteroWebKeyMalformedHint	Namzāq API ša Zotero miḫṣāti u mīnīma ukâl.
 ZoteroUiText.ZoteroWebChecking	Zotero ša namzāqu annû išassû iššâl…
