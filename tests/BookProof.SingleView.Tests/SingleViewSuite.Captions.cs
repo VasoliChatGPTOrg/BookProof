@@ -1,6 +1,3 @@
-using Vipl.BookProof.App;
-using Vipl.BookProof.UI.Themes;
-
 namespace Vipl.BookProof.SingleView.Tests;
 
 internal sealed partial class SingleViewSuite
@@ -71,11 +68,11 @@ internal sealed partial class SingleViewSuite
         TouchTest( 1024,
             768,
             false,
-            ( view, _, studio ) =>
+            ( _, _, studio ) =>
     {
         var search = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( StudioClasses.CommandSearch ) );
         Assert.Contains( StudioClasses.Compact, search.Classes );
-        var glyph = Assert.IsAssignableFrom<Panel>( search.Content ).Children[ 0 ];
+        var glyph = Assert.IsType<Panel>( search.Content, exactMatch: false ).Children[ 0 ];
         Assert.True( search.Bounds.Width >= glyph.Bounds.Width && OnScreen( search ).Contains( OnScreen( glyph ) ),
             $"The icon at {OnScreen( glyph )} leaves the button at {OnScreen( search )}" );
     } );
