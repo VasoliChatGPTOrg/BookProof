@@ -113,7 +113,7 @@
 4913	pona e nimi kulupu ilo pi selo toki
 4914	weka e nimi ilo pini
 4915	weka e nimi ilo open
-4916	o wile e toki. ni la sina ken pana e selo toki. ni li nanpa wan.
+4916	o wile e toki. ni li pini la sina ken pana e selo.
 4917	ijo wile li kipisi e sitelen lili “Unicode”.
 4918	ijo wile pi toki ilo li tan tenpo pini.
 4919	toki ilo ni li toki e nimi “URI” mama. o tawa ijo lipu ona kepeken supa pi insa lipu. ilo li ken ala sona e nasin lili ona.
@@ -131,8 +131,8 @@
 4931	{0} li ken ala lon {1}: toki lon {2} ({3}) li lawa e ijo wile. o ante e lawa ni, anu o wile e sona insa ante.
 4932	selo pi nasin ala li wile e lipu pona “EPUB” pi ken ante.
 4933	nasin “CSS” pi ilo ni la sona insa pi {0} lon {1} li ken ala lon. ante li lon ala.
-4934	lipu nasin ilo '{0}' pi selo pi nasin ala li ante tan pali ante. toki “CSS” ona li awen.
-4935	lipu nasin ilo '{0}' pi selo pi nasin ala li pakala. o pona e ona lon toki ilo, anu o lon sin e ona. ni li pini la sina ken pana e selo sin.
+4934	lipu nasin ilo “{0}” pi selo pi nasin ala li ante tan pali ante. toki “CSS” ona li awen.
+4935	lipu nasin ilo “{0}” pi selo pi nasin ala li pakala. o pona e ona lon toki ilo, anu o lon sin e ona. ni li pini la sina ken pana e selo sin.
 4936	o pana e linja tawa lipu nasin pi selo pi nasin ala lon monsi pi lipu nasin ante ale lon ijo “head”.
 4937	o pona e toki pali “XHTML”. ni li pini la sina ken kepeken nasin sitelen pi leko toki.
 4938	nimi suli {0}
@@ -153,7 +153,7 @@
 4953	nasin sitelen li wile e nimi e nimi “ID” awen. suli ken pi nimi li sitelen lili {0}.
 4954	nasin “CSS” pi ilo ni li ken ala sona e ni: weka pi selo ni la lukin li awen sama. ante li lon ala.
 4955	ilo li pali la ijo wile anu nasin sitelen li ante. o lukin lili sin e ijo wile pi tenpo ni.
-4956	nimi suli nanpa tu
+4956	nimi lipu nanpa tu
 4957	nasin sitelen li kama la lipu li ante. toki pali sina li awen. o wile e leko toki, o pali sin.
 4958	lipu nasin ilo li ante tan pali ante. o awen e ona, o lukin pona e ona lon toki ilo. ni li pini la sina ken ante e nasin sitelen: {0}
 4959	nasin sitelen ni li lon ala lon tenpo ni.
@@ -181,7 +181,7 @@
 4981	lipu “PDF”: open pi lipu lili li lon ala toki ilo
 4982	lipu mama: ma wan pi toki anu lipu lili li lon ala
 4983	lipu pona: ma wan pi toki anu lipu lili li lon ala
-4984	o tawa sama lipu pi tenpo ni
+4984	tawa sama tan lipu pi tenpo ni
 4985	lipu “PDF” + lipu mama
 4986	lipu “PDF” + lipu pona
 4987	ilo li pali e tawa sama tawa lipu suli ni…
@@ -200,8 +200,8 @@
 5000	kipisi e sitelen lili wan
 5001	wan e nimi pi kipisi linja “OCR”
 5002	sina wile pana e sitelen lili ni la o pana e palisa sitelen wan lon toki “XHTML”.
-5003	sitelen open pi kalama ala
-5004	ante ala: ilo li sona ala e sitelen toki pi nasin toki ni. o toki e nasin toki, anu o wile e “sitelen open pi kalama ala”.
+5003	sitelen lili pi namako ala
+5004	ante ala: ilo li sona ala e sitelen toki pi nasin toki ni. o toki e nasin toki, anu o wile e “sitelen lili pi namako ala”.
 5005	ante ala: sitelen toki ni li jo ala e sama, anu ona li ken open li ken pini.
 5006	weka e kipisi len
 5007	o wile e nasin pi sitelen toki tawa nasin toki ni.
@@ -230,7 +230,7 @@
 5030	{0} · BookProof
 5031	lipu suli pi ilo ni li jo ala e ante pi wile ilo.
 5032	tawa ante li pakala: {0}
-5033	 · toki ilo pi lukin pini li wile
+5033	 · sina wile e toki ilo pi lukin pini
 5034	lukin pi toki ilo. linja “ante” li toki e nimi pi ante sona. sina wile lukin e sitelen ante la o kepeken lukin lipu anu lukin tu.
 5035	ilo sitelen pi awen tawa li jo ala e nanpa lipu.
 5036	ijo lipu li ken ala open: {0}
@@ -276,14 +276,14 @@
 5076	BookProof · lukin lili pi lukin lipu
 5077	poki pali li awen. ante sin li awen ala
 5078	lipu mama pi lukin taso
-5079	toki awen li ken ala sitelen: {0}
+5079	ilo li ken ala sitelen e toki awen: {0}
 5080	toki awen li ken ala lon sin: {0}
 5081	lipu {0}/{1} pi ilo sitelen
 5082	lipu pi ilo sitelen: {0} tan {1}. lipu lili ni li tawa lukin taso.
 5083	esun, awen ala
 5084	esun e lipu “PDF”
 5085	ante e suli pi lipu lukin. ilo sitelen ona li awen.
-5086	 · ijo lipu li open. ma ona li sona ala
+5086	 · ijo lipu li open. ilo li sona ala e ma ona
 5087	lipu pona “EPUB”
 5088	awen kepeken nimi sin
 5089	awen e poki pali, pini

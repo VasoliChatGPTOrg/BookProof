@@ -53,11 +53,11 @@
 4553	 open
 4554	nasin leko{1} {0} li open · toki pali en ma lukin li awen
 4555	nasin leko {0} li lon poki pali ni · o awen e poki pali. ni la ona li awen
-4556	nasin leko "{0}" li open. toki pali en ma lukin li awen
+4556	nasin leko “{0}” li open. toki pali en ma lukin li awen
 4557	 awen
 4558	ilo li ken ala sitelen e nasin leko lon wile sina. ante li lon ala
-4559	nasin leko "{0}" li awen ala lon tenpo ni
-4560	nasin leko "{0}" li awen lon wile sina
+4559	nasin leko “{0}” li awen ala lon tenpo ni
+4560	nasin leko “{0}” li awen lon wile sina
 4561	nasin leko awen li sin: {0}
 4562	tomo pali sina li sin: {0}
 4563	ilo li pini e sitelen pi lipu ilo. ni li pini la ona li pini…
@@ -106,7 +106,7 @@
 4606	{0} (+{1})
 4607	lipu lawa en toki sona pi ilo “BookProof”
 4608	tomo pali mi
-4609	tomo pali {0} li pana weka tawa {1}.
+4609	tomo pali {0} li tawa {1}.
 4610	tomo pali ni li awen ala lon tenpo ni.
 4611	lukin poka
 4612	jo sama
@@ -211,10 +211,10 @@
 4711	nimi pi nasin toki
 4712	pakala pi nasin toki
 4713	sona insa
-4714	ala li toki
+4714	ala
 4715	lukin lili pi pona “HTML”
-4716	ante ken: {0} · toki li ante ala · ijo ilo ala li weka, ala li tawa. sona ilo “class” en nimi ilo wawa li ken ante e ni: nimi alasa “CSS”, ken pi jan ale, lukin. o lukin pona e toki ilo lon anpa. lipu “EPUB” awen li ante ala. “kepeken toki pali” taso li ante e ona.
-4717	toki ilo “XHTML” ken
+4716	ante kama: {0} · toki li ante ala · ijo ilo ala li weka, ala li tawa. sona ilo “class” en nimi ilo wawa li ken ante e ni: nimi alasa “CSS”, ken pi jan ale, lukin. o lukin pona e toki ilo lon anpa. lipu “EPUB” awen li ante ala. “kepeken toki pali” taso li ante e ona.
+4717	toki ilo “XHTML” kama
 4718	weka
 4719	weka e sona ilo “class” pi jo ala
 4720	weka e {0}
@@ -225,7 +225,7 @@
 4725	toki Sopisi (sitelen “Cyrillic”)
 4726	toki Sopisi (sitelen “Latin”)
 4727	pana e “lang” e “xml:lang” lon ma ni. suli sitelen pi nimi pi nasin toki li kama pona.
-4728	sona tu pi nasin toki li kama jo ala. ni li toki e ni: nasin toki pi ma ni li sona ala.
+4728	sona tu pi nasin toki li kama jo ala. ni li toki e ni: ilo li sona ala e nasin toki pi ma ni.
 4729	{0}{1} · toki ilo {2}:{3}
 4730	o lukin pona e ante. ni li pini la o kepeken ona. toki lon lipu pi nasin sitelen pi jan sitelen li ante ala. ijo ante li wile e ma ala ona la ona li ante ala kin.
 4731	ken pi pona nasin pi toki ilo
@@ -297,4 +297,4 @@
 4797	ma tawa pi nasin toki li ante. o wile e ma pi tenpo ni, o pali sin.
 4798	nasin toki {0} li sin lon toki pali pi tenpo ni · “pali monsi” li weka e ni
 4799	{0} · nimi ken {1}{2} · nena “Enter” anu “Tab” li pana, nena “Escape” li pini
-4800	ante pona ala li wile
+4800	sina wile ala e ante pona

@@ -1,6 +1,6 @@
 3901	{0}: {1}
 3902	ante kama pi len ala ({0})
-3903	ante wile ala
+3903	sina wile ala e ante
 3904	tenpo kama
 3905	ante monsi pi len ala ({0})
 3906	ni li jo sama e toki pi lipu mama, li pana e ona lon lipu pona (lipu mama → lipu pona). lipu mama li ante ala.
@@ -13,14 +13,14 @@
 3913	tawa sama li kama tan supa lukin pi tenpo ni. supa lukin pi lon ala li tawa ala.
 3914	tawa wan
 3915	tan sina
-3916	o tawa sama
+3916	kama sama
 3917	lipu wile li tawa sama supa lukin pi tenpo ni.
 3918	ken pi tawa sama
 3919	A=A
 3920	ante {0} · pali li lon ilo sina
 3921	ante wile li jo ala e ma nimi wan lon lipu mama. o wile e ante pi tenpo ni.
 3922	sina tawa lon lipu wile la lipu ante li tawa sama tan ilo.
-3923	lipu li tawa ala sama. “o tawa sama” taso li ante e ni.
+3923	lipu li tawa ala sama. “kama sama” taso li ante e ni.
 3924	tawa sama {0} · {1}
 3925	kulupu pi tawa sama: {0} · supa lukin pi lon ala li awen ante
 3926	supa lukin sama li tawa pona tawa kipisi toki pi supa lawa.
@@ -29,7 +29,7 @@
 3929	o wile e ma pi lipu “.json” tawa lipu toki pi lukin poka.
 3930	lipu toki pi lukin poka o jo e nasin poki ante. ona o sama ala lipu mama, o sama ala lipu pona, o sama ala lipu “PDF”, o sama ala lipu open pi poki pali.
 3931	sina wile e ma la lukin poka li ante. o pana weka sin e lipu toki.
-3932	lipu toki li pana weka. ante: {0} (pini ala: {1}, lukin pini: {2}, lukin ala: {3}, lon sin: {4}).
+3932	lipu toki li tawa weka. ante: {0} (pini ala: {1}, lukin pini: {2}, lukin ala: {3}, lon sin: {4}).
 3933	lipu ilo ante: {0}.
 3934	toki ilo “XHTML” en “CSS” li sama.
 3935	ante 1 tan 24 · ante pona “OCR”
@@ -65,7 +65,7 @@
 3965	ante wile
 3966	lukin pona e ante wile
 3967	lipu toki pi lukin poka
-3968	ante {0} li lukin ala. ona li awen wile e lukin pona. lipu suli li ante ala.
+3968	sina lukin ala e ante {0}. ona li awen wile e lukin pona. lipu suli li ante ala.
 3969	ante wile li jo ala e wile awen. sina ken weka e ala.
 3970	ante {0} li pini ala lon tenpo ni. lipu suli li awen e ante ale.
 3971	o wile e ante wan anu mute lon linja ante. nena “Ctrl” anu “Shift” li pana sin e ijo wile.
@@ -80,9 +80,9 @@
 3980	suli ken pi tomo pali sina li {0}.
 3981	ilo li sona ala e lipu tomo pi nanpa ante {0}.
 3982	tomo pali li toki e {0} lon tenpo mute. ona o lon tenpo wan taso.
-3983	ijo "{0}" pi tomo pali li pakala.
+3983	ijo “{0}” pi tomo pali li pakala.
 3984	tomo pali li jo ala e nena lipu pi linja ilo.
-3985	tomo pali li open kepeken nena lipu "{0}". taso ona li len e nena ni.
+3985	tomo pali li open kepeken nena lipu “{0}”. taso ona li len e nena ni.
 3986	nasin leko pi tomo pali li tan pali ante. ona li sama ala pali pi tomo ni.
 3987	tomo pali en nena lipu en kulupu pi linja ilo li wile e nimi. suli ken li sitelen lili {0}.
 3988	kepeken toki pali
@@ -92,7 +92,7 @@
 3992	weka e toki pali
 3993	lipu “EPUB” ale
 3994	toki anpa
-3995	toki “HTML”
+3995	HTML
 3996	sitelen
 3997	linja tawa
 3998	lukin
@@ -100,7 +100,7 @@
 4000	ante e suli palisa…
 4001	palisa nanpa
 4002	suli
-4003	nasin insa
+4003	nasin lipu
 4004	sitelen leko
 4005	poki nasin
 4006	ijo pi linja kipisi
@@ -167,16 +167,16 @@
 4067	esun e sitelen
 4068	toki sitelen
 4069	nasin leko
-4070	tawa sitelen toki
+4070	tawa linja pi toki lili
 4071	nanpa sin
-4072	ante e sitelen toki
+4072	ante e linja pi toki lili
 4073	ante e linja tawa
 4074	open e ma tawa
 4075	kepeken toki pali
 4076	alasa lon toki ilo
 4077	nimi pi lipu sona
 4078	lukin sin
-4079	nimi sitelen, linja nimi
+4079	nimi sitelen, nimi ale
 4080	pana lon linja pi nimi ale
 4081	Zotero
 4082	kama wan
@@ -196,7 +196,7 @@
 4096	nasin pi linja pi lipu sona
 4097	nasin pi lipu sona
 4098	ante e nimi pi lipu sona
-4099	linja tawa nimi lon
+4099	wan e nimi lon
 4100	weka e linja pi lipu sona
 4101	tomo lipu “Zotero”
 4102	pana lon linja pi nimi ale
@@ -222,12 +222,12 @@
 4122	ante e nimi pi sitelen leko
 4123	nimi pi linja monsi
 4124	toki pi toki anpa
-4125	lon ni la sina ken pali e sitelen toki e toki insa e linja monsi lon tenpo wan. toki pali pona li kama kepeken pini lon open: ni li pali ante tawa “pali monsi”. selo nimi en nimi “ID” li awen.
+4125	lon ni la sina ken pali e linja pi toki lili e toki insa e linja monsi lon tenpo wan. toki pali pona li kama kepeken pini lon open: ni li pali ante tawa “pali monsi”. selo nimi en nimi “ID” li awen.
 4126	nanpa li sama nasin lukin. sitelen mute li tawa toki lili wan la ona li jo e nanpa wan, linja monsi ona li pana e nanpa ni. sina wile awen e nimi la o weka e wile lon linja ona. sitelen pi nanpa ala li ante ala.
 4127	{0}: {1} → {2} (linja monsi: {3})
-4128	sitelen toki pi jo nanpa lon nasin lukin: {0}; nimi ante: {1}.
-4129	nimi pi sitelen toki
-4130	sitelen toki: {0} · toki lili: {1} · sitelen ale tawa ona: {2}
+4128	linja pi toki lili pi jo nanpa lon nasin lukin: {0}; nimi ante: {1}.
+4129	nimi pi linja pi toki lili
+4130	linja tawa: {0} · toki lili: {1} · linja ale tawa ona: {2}
 4131	toki sitelen (sitelen li namako taso la o pana ala)
 4132	toki sona (title)
 4133	o wile e sitelen lon, anu o kama jo e lipu “PNG”, “JPEG”, “GIF”, “WebP”. o pana e toki sitelen. sina wile la o pana e suli e toki sona. sitelen lon li kepeken toki pali sama e tenpo pini sama pi “pali monsi”.
@@ -237,10 +237,10 @@
 4137	kama jo e lipu sitelen
 4138	linja pi nimi ale lon {0} li jo e nimi ni. ma ona li {1}. ma ni li kama lon pini ona.
 4139	nimi ni li kama sin lon linja pi nimi ale lon {0}.
-4140	nimi pi linja nimi
+4140	nimi pi linja pi nimi ale
 4141	pana
 4142	pana e sitelen leko
-4143	pana e sitelen toki
+4143	pana e linja tawa insa
 4144	pana anu ante e toki anpa
 4145	pana anu ante e sitelen
 4146	pana anu ante e open pi lipu lili
@@ -256,7 +256,7 @@
 4156	ma nimi
 4157	linja tawa insa
 4158	nasin poka sitelen
-4159	ijo pi linja nimi
+4159	ijo pi linja pi nimi ale
 4160	wan e leko lili
 4161	nanpa sin e toki anpa
 4162	kipisi e leko lili
@@ -293,8 +293,8 @@
 4193	ilo li lukin e linja pi nimi ale…
 4194	linja pi nimi ale lon {1} li sin. ona li jo e ijo {0}.
 4195	ijo pi linja pi nimi ale
-4196	lipu suli li jo ala e nimi pi linja nimi. o kepeken “pana lon linja pi nimi ale”. ni li nanpa wan.
-4197	sina wile ala wile weka e sitelen toki {0}? ona li sitelen pini tawa toki lili ona. tan ni la toki insa lon {1} li weka kin: “{2}”. “pali monsi” li lon sin e tu ni.
-4198	sina wile ala wile weka e sitelen toki {0} e linja monsi ona? toki insa li awen tawa sitelen ante ona: {1}.
+4196	lipu suli li jo ala e nimi pi linja pi nimi ale. o kepeken “pana lon linja pi nimi ale”. ni li nanpa wan.
+4197	sina wile ala wile weka e linja {0}? ona li linja pini tawa toki lili ona. tan ni la toki insa lon {1} li weka kin: “{2}”. “pali monsi” li lon sin e tu ni.
+4198	sina wile ala wile weka e linja {0} e linja monsi ona? toki insa li awen tawa linja ante ona: {1}.
 4199	pana e linja pi nimi ale
 4200	poki nasin pi tenpo ni li ken ala e ijo ilo sitelen ni anu sona ilo ona.

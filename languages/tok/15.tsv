@@ -15,7 +15,7 @@
 4215	ilo li pali e open pi lipu lili la lipu pona anu toki pali ona li ante. o pali sin kepeken toki ilo pi tenpo ni.
 4216	nimi “ID” pi sitelen sona o lon tenpo wan taso lon lipu “XHTML” ona.
 4217	o pana e nimi “XML” pona tawa nimi “ID”. ona o jo ala e ma ala.
-4218	o pana e nimi pi lipu lili walo.
+4218	o pana e nimi pi lipu lili tan lipu walo.
 4219	poki nasin pi tenpo ni li ken ala e ante ni pi open pi lipu lili.
 4220	o wile e sitelen anu sitelen leko. ni la sina ken ante e nimi sitelen ona.
 4221	o wile e toki tawa linja tawa, anu o pana e palisa sitelen lon insa pi linja tawa lon.
@@ -89,10 +89,10 @@
 4289	ijo {0} pi linja lon li pakala anu li lon tenpo mute.
 4290	pali li lon ilo sina
 4291	tawa anu weka tan kulupu anu len e supa ilo
-4292	ante wile li lon ala.
+4292	sina wile ala e ante.
 4293	ken ▾
 4294	ken pi supa ilo {0}
-4295	nasin “CSS” pini pi jan sitelen tawa ijo wile. kulupu sitelen sina en suli lukin sina li lon ala ni. “nasin mute” li toki e ni: leko toki wile li jo e sona insa ante.
+4295	nasin “CSS” pini pi jan sitelen tawa ijo wile. kulupu sitelen sina en suli lukin sina li lon ala ni. “ante mute” li toki e ni: leko toki wile li jo e sona insa ante.
 4296	awen e supa ilo
 4297	pana lon lipu walo
 4298	lukin en ante en lukin poka en alasa pakala en sitelen “PDF” li pali e lipu suli lon ilo sina taso.
@@ -166,7 +166,7 @@
 4366	{0:g} · {1} · toki pali {2} · pakala {3}
 4367	toki awen
 4368	pali sinpin
-4369	nimi sin tawa nasin leko "{0}"
+4369	nimi sin tawa nasin leko “{0}”
 4370	lon sin e toki awen wile
 4371	kepeken toki pali wile
 4372	weka ale
@@ -196,7 +196,7 @@
 4396	tomo pali {0} li open. ilo ni li sona ala e pali ona {1}. nena ona li ken ala.
 4397	ilo li ken ala awen e tomo pali lon wile sina.
 4398	kama jo pi {0} li pali ala. tomo pali awen li ante ala.
-4399	ilo li kama jo ala e {0}: {1}
+4399	lipu ilo {0} li kama ala: {1}
 4400	tomo pali {0} li kama tan {1}. o open e ona lon linja pi tomo pali.
 4401	tomo pali {0} li kama. ilo ni li sona ala e pali {1}. ona li awen lon tomo, taso ona li ken ala: {2}.
 4402	tomo pali {0} li awen, li open. toki pali en tenpo pini en ma lukin li ante ala.
@@ -214,8 +214,8 @@
 4414	awen pi poki pali li pakala: {0}
 4415	pana weka pi lipu nimi li pakala.
 4416	pana weka pi lipu toki li pakala: {0}
-4417	lipu “EPUB” pi lukin pini li pana weka · awen pi poki pali li pali ante
-4418	lipu “EPUB” pi lukin pini li pana weka · ante sin li awen ala
+4417	lipu “EPUB” pi lukin pini li tawa weka · awen pi poki pali li pali ante
+4418	lipu “EPUB” pi lukin pini li tawa weka · ante sin li awen ala
 4419	ilo li sitelen ala e kulupu pi nasin sitelen. ma tawa en lipu suli li ante ala.
 4420	alasa pakala li pakala: {0}
 4421	ilo li sitelen e lipu ilo. ona o pini. ni li pini la o pana weka.
@@ -240,7 +240,7 @@
 4440	nasin toki ilo
 4441	ilo
 4442	awen, pana weka
-4443	lipu open
+4443	lipu lukin
 4444	poki pali sin
 4445	open e lipu “EPUB”
 4446	open e lipu mama
@@ -261,7 +261,7 @@
 4461	ijo pi tenpo poka li lon ala
 4462	lipu pi tenpo poka
 4463	poki pali pi tenpo poka
-4464	supa ilo {0} {1}
+4464	{0} e supa ilo {1}
 4465	 tenpo pini awen: sama awen {0}, {1} MiB; sama awen pi tenpo pini li weka: {2}. sama awen wan li awen lon tenpo ale. ona li suli ike la ona li awen kin.
 4466	pali sinpin e ante awen pini pi lipu suli.
 4467	pali sinpin e ante pi toki pali
@@ -278,7 +278,7 @@
 4478	ilo li pana weka…
 4479	pali pini li pakala: {0} sina wile la o pali sin.
 4480	poki pali li jo e toki pali {0}. pakala nasin li lon {1}. o open e supa “toki pali”. ni la sina ken lukin e ona, li ken tawa ona. “kepeken” li awen e ante toki ilo. “awen” li sitelen e poki pali.
-4481	poki pali {0}
+4481	{0} · poki pali
 4482	awen e poki pali tawa, kepeken toki pali pona. pana weka li pali ante.
 4483	poki pali li jo ala e ante pi awen ala.
 4484	pana weka sin

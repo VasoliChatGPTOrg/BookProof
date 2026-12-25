@@ -4,7 +4,7 @@
 3604	linja wile la ma lon lipu sona li ken sama ma pi nasin nanpa ante. sina lukin e ni la o toki e ni: ona li sama. o pana kin e tan. ma li tan lipu sona ante la ilo li awen e ona lon linja ante. ona li toki poka.
 3605	nasin nanpa sama
 3606	ma sama lon lipu sona
-3607	tan (linja nimi, nanpa pana, lipu lili)
+3607	tan (linja pi ma sama, nanpa pana, lipu lili)
 3608	ma li sama lon
 3609	weka e ma sama
 3610	lukin lon supa ona
@@ -14,7 +14,7 @@
 3614	lukin poka li pini la {0} li ante. ilo li ante ala e ona.
 3615	{0} li len. o lukin e supa ona. ni la sina ken lukin e sama.
 3616	{0} li jo e toki pali lon ma ni. o kepeken ona anu o weka e ona. ni li nanpa wan.
-3617	ilo li pana e {0} lon {1}.
+3617	{0} li lon lukin lon {1}.
 3618	nimi pi lipu sona li wile e ijo ilo “span” e sona ilo “ID”. poki nasin pi tenpo ni li ken ala e ona.
 3619	nimi pi lipu sona lon toki lili li wile e ijo ilo “a”, “aside”, “p”, “span” e sona ilo “id”, “href”, “epub:type”, “role”, “xmlns:epub”. poki nasin pi tenpo ni li ken ala e ona.
 3620	linja pi lipu sona li lon {0}. lipu suli li ken jo e linja wan taso. o ante e ona anu o weka e ona. ni li pini la o pali e linja sin.
@@ -33,7 +33,7 @@
 3633	nasin lukin pi lipu suli li jo ala e nimi pi lipu sona. linja pi lipu sona li lon ala kin. tan ni la lukin sin li ken pali e ala. o pana sin e nimi pi lipu sona. ni li nanpa wan.
 3634	lukin lili li pini la lipu suli anu nimi pi lipu sona li ante. o lukin sin. ni la sina ken lukin e ante pi tenpo ni.
 3635	nasin pi lipu sona li pana e toki ala tan lipu sona ni. o wile e lipu sona ante anu o pana sin e sona lipu ona.
-3636	esun li ken lon ni taso: toki wile li lon insa pi leko toki wan, li jo e ijo ilo ale lili, li jo ala e nimi “ID”, li jo ala e nimi pi lipu sona. ken ala la o pana sin e nimi pi lipu sona lon palisa sitelen.
+3636	esun li ken lon ni taso: toki wile li lon insa pi leko toki wan, li kipisi ala e ijo ilo lili, li jo ala e nimi “ID”, li jo ala e nimi pi lipu sona. ken ala la o pana sin e nimi pi lipu sona lon palisa sitelen.
 3637	nasin pi lipu sona “{0}” pi poki pali li lon ala ilo “BookProof” ni. o wile e nasin ante. nimi pi lipu sona lon lipu suli li ante ala.
 3638	ilo li ken ala lukin e nasin pi lipu sona “{0}” pi poki pali: {1} o wile e nasin ante. nimi pi lipu sona lon lipu suli li ante ala.
 3639	nimi pi lipu sona o sama ala. ni li wile e pali mute ike. suli ken: {0}.
@@ -127,7 +127,7 @@
 3727	ante ni li lon lipu “XHTML” mute. o ante e lipu wan, o ante e lipu ante lon tenpo ante.
 3728	ante ni li tan tenpo pini. o lukin poka sin.
 3729	ante ni li ante taso e ma pi insa leko. ilo li pali e ma ni. o ante e toki poka ona.
-3730	ken e ante ni pi lipu pona
+3730	ken e wile ni pi lipu pona
 3731	+ 
 3732	nasin ale
 3733	ale
@@ -280,12 +280,12 @@
 3880	toki pi lipu mama li lon sin lipu pona.
 3881	ilo li pali e wile pi lukin pona…
 3882	wile awen pi lipu pona: {0}; lukin pini: {1}. “pali monsi” wan li weka e wile pi kulupu ale.
-3883	leko ante pi lukin lili li lukin pini. pali sin li lon ala tawa “pali monsi”.
+3883	sina lukin pini e leko ante pi lukin lili. pali sin li lon ala tawa “pali monsi”.
 3884	alasa lili pi lukin pona: {0}; alasa: {1}; ma pali: {2}.
 3885	ala
 3886	insa pi lukin poka: {0}. linja ante pi tenpo ni li jo e ante {1}. kulupu ni li jo kin e ante ni: alasa lili li len e ona.
 3887	lipu pona li awen. wile pi lukin pona li awen kin.
-3888	ante ni pi lipu pona li lukin pini.
+3888	sina lukin pini e ante ni pi lipu pona.
 3889	jan li lukin pona e ni lon lipu lili {0} pi lipu “PDF” · {1:yyyy-MM-dd HH:mm} UTC
 3890	lukin pona pini pi lipu “PDF” li tan tenpo pini tawa ante ni. o lukin e sitelen lipu. ni li pini la o lukin pona sin.
 3891	{0}: {1}
@@ -296,5 +296,5 @@
 3896	ni li pana e ante pona lon lipu pona, li wile e ante kama (ante pona → lipu pona). lipu mama li ante ala.
 3897	{0} tan {1}
 3898	ante {0} tan {1} · {2} · {3} · {4}
-3899	kama tenpo kama
+3899	pana tawa tenpo kama
 3900	kama lukin pini

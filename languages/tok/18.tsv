@@ -30,7 +30,7 @@
 5130	ilo li alasa…
 5131	pali pi lukin ilo
 5132	alasa lon ale (nena “Shift” lon tenpo tu); pali taso: {0}
-5133	ni li sitelen e open pi lipu lili walo tan lipu suli (doc-pagebreak) e nimi ona. ilo “BookProof” li pali ala e lipu lili sin. lipu suli li jo ala e open la ala li lukin.
+5133	ni li sitelen e open pi lipu lili walo tan lipu suli (doc-pagebreak) e nimi ona. ilo “BookProof” li pali ala e lipu lili sin. lipu suli li jo ala e open la sina lukin e ala.
 5134	ilo “macOS” li awen e ilo “BookProof” ni: ona li jo ala e nimi pi jan pali. ma ona li pona tawa sina la, sina wile ala wile open e ilo ni taso? [y/N]
 5135	o open e lipu “BookProof.sh” lon ilo “Terminal”. ni la sina ken lukin pona e ilo ni, li ken toki e ni: ona li ken open.
 5136	open pi ilo “BookProof” li pali ala.
@@ -49,7 +49,7 @@
 5149	pini e lupa
 5150	nasin toki {0}
 5151	linja ilo
-5152	toki wile ala
+5152	sina wile ala e toki
 5153	ni li pana e linja anpa tawa toki pi selo pi nasin ala: selo ni li tan sona ilo “style” anu nimi kulupu ilo. toki li kepeken nasin sitelen taso la linja li lon ala. sitelen sona ni li kama ala lon lipu suli.
 5154	ni li pana e sitelen sona tawa toki ante pi lipu suli tu. sina len e sitelen sona la lukin poka en alasa lili en ante wile li awen. sitelen sona ni li kama ala lon lipu suli.
 5155	sina wile ala wile weka e {0} tan poki pali?
@@ -60,7 +60,7 @@
 5160	lukin poka
 5161	lukin
 5162	lipu walo / nasin leko
-5163	nasin insa
+5163	nasin lipu
 5164	lukin pona / pona toki
 5165	pana tawa jan ale
 5166	nasin sitelen / pona sitelen
@@ -81,7 +81,7 @@
 5181	sina sitelen e nimi ilo la ilo li pana e nimi ken “XHTML”: nimi ilo, sona ilo, nimi kulupu, nimi “ID”, linja tawa. sina wile ala la ala li kama lon toki. {0}+Space li alasa e nimi ken lon tenpo ale.
 5182	open nanpa wan lon ilo “macOS”: o open e lipu “BookProof.sh” lon ilo “Terminal”. ilo ni li jo ala e nimi “Apple Developer ID”, li jo ala e lukin pona pi kulupu “Apple”. ken la ilo “macOS” li toki e ni: ilo li pakala. taso ni li tan nimi weka. lipu “BookProof.sh” li lukin e lipu ilo ale. ni li pini la ona li toki e wile, li weka e awen tan ilo “BookProof.app” ni taso. ma ona li pona tawa sina la taso o toki e “y”. ni li pini la ilo “BookProof.app” li open sama ilo ante.
 5183	poki nasin
-5184	nasin lipu
+5184	nasin pi lipu lili
 5185	wan lipu
 5186	palisa
 5187	lukin lili
@@ -90,15 +90,15 @@
 5190	nasin poka
 5191	ma ala
 5192	tawa toki
-5193	toki “CSS” en nasin sitelen
+5193	nasin “CSS” en nasin sitelen
 5194	toki
-5195	alasa ilo
-5196	nasin insa
+5195	pilin ilo
+5196	nasin lipu
 5197	ante
 5198	lukin pona
 5199	sinpin lipu
 5200	linja kipisi en linja pi nimi ale
-5201	sewi en anpa lipu
+5201	sewi lipu en anpa lipu
 5202	pana
 5203	supa lipu en wan lipu
 5204	lipu pi pana ni
@@ -131,7 +131,7 @@
 5231	{0}: o lukin e lawa “content” e lawa “counter” lon tenpo ante. ante toki li toki ala e ona.
 5232	sona lipu: {0}
 5233	ante
-5234	linja monsi li tawa ala sitelen toki ni.
+5234	linja monsi li tawa ala linja ni pi toki lili.
 5235	sona ilo “href” li weka
 5236	(nimi “ID” ala)
 5237	linja tawa li ken ala tawa lipu lili ni: nimi “ID” li lon ala.
@@ -201,15 +201,15 @@
 5301	nasin pi pona sitelen li pakala.
 5302	o pana e sitelen alasa e ijo esun pona, kepeken nasin ni: pini => sin.
 5303	ijo alasa ni li pana ala e ijo esun ni.
-5304	o wile e toki. ni li pini la sina ken pana e toki sina.
+5304	o wile e toki tawa toki sina.
 5305	o wile e ante pona wan anu mute. ni li pini la sina ken lukin lili.
 5306	o wile e nimi pona pi nasin toki tawa ante pona pi sitelen toki, pi wan nimi, pi lukin “OCR”.
 5307	poki len pi ilo suli li ken ala anu li pakala.
 5308	poki len pi ilo suli li toki ala lon tenpo ken.
-5309	nimi pi ijo len li jo e sitelen “ASCII” tan 1 tawa 64. ni taso li ken: sitelen toki lili, nanpa, linja lili, linja anpa, sike lili.
+5309	nimi pi ijo len li jo e sitelen “ASCII” tan 1 tawa 64. ni taso li ken: sitelen lili toki, nanpa, linja lili, linja anpa, sike lili.
 5310	ilo suli ni li jo ala e poki len pona. tan ni la ijo len li awen ala.
 5311	tomo pi lipu sona li toki kepeken nasin ante. ilo “BookProof” li sona ala e ona.
-5312	tomo pi lipu sona pi ilo suli li ken lukin taso, li ken tan ilo ni taso.
+5312	ilo li lukin taso e tomo pi lipu sona pi ilo suli, li ken ni tan ilo suli ni taso.
 5313	ilo pi lipu sona li toki ala lon ilo suli ni.
 5314	tomo lipu mi
 5315	ma ni li jo ala e tomo ni pi lipu sona.
@@ -222,7 +222,7 @@
 5322	kama weka
 5323	lukin sin
 5324	ilo li alasa e ilo “Zotero” lon ilo suli ni…
-5325	ilo “Zotero” li pali. tomo lipu ona li ken lukin.
+5325	ilo “Zotero” li pali. ilo “BookProof” li ken lukin e tomo lipu ona.
 5326	ilo “Zotero” li pali ala lon ilo suli ni.
 5327	o open e ilo “Zotero” 7 anu sin. ni li pini la o lukin sin.
 5328	ilo “Zotero” li pali. taso ona li ken ala e ni: ilo ante li lukin e tomo lipu ona.
@@ -255,7 +255,7 @@
 5355	{0} ({1})
 5356	ilo “Zotero” li weka e nimi open. lukin: lipu sona {0} tan {1} pi lukin pini.
 5357	ilo “Zotero” li wile e ni: ilo “BookProof” o awen. lukin: lipu sona {0} tan {1} pi lukin pini.
-5358	ilo “Zotero” li ken ala lukin lon tenpo ni. lipu sona ala pi lukin pini li sama.
+5358	ilo li ken ala lukin e ilo “Zotero” lon tenpo ni. lipu sona ala pi lukin pini li sama.
 5359	o pali e nimi open lon zotero.org/settings/keys. ona o ken lukin e tomo lipu sina e kulupu pi lipu sona sina. ni li pini la o pana jo e ona lon ni. ona o ken ala ante: ni li wile ala.
 5360	nimi open “API” pi ilo “Zotero”
 5361	nimi open “API” pi ilo “Zotero” li jo e sitelen lili toki e nanpa taso.
@@ -288,7 +288,7 @@
 5388	ante lon ilo “Zotero”: {0}
 5389	ante ala
 5390	ona li weka tan tomo lipu “Zotero”. lipu sona awen li awen
-5391	ilo li lukin ala e ona: tomo lipu ona li ken ala lukin. lipu sona awen li awen
+5391	ilo li lukin ala e ona: ilo li ken ala lukin e tomo lipu ona. lipu sona awen li awen
 5392	lipu sona sin tan ilo “Zotero”: {0}; weka: {1}; lukin ala: {2}. tu ni li awen. lukin sin li sitelen sin e nimi pi lipu sona.
 5393	nasin
 5394	nimi lipu
