@@ -1,6 +1,6 @@
 1501	lughmoHghach nungbogh jIH
 1502	lughmoHghachmey luchuplu'bogh: {0}
-1503	rapbe' lughmoHghach nungbogh jIH, Hal ghItlhHom je.
+1503	rapbe' lughmoHghach nungbogh jIH Hal ghItlhHom je.
 1504	lughmoHghach nungbogh jIH 'anglaHbe' BookProof: {0}
 1505	Dalo'pa', DuHmeyvam nungbogh jIH yIlegh.
 1506	lughmoHghach yoS
@@ -15,11 +15,11 @@
 1515	§ Degh
 1516	™ Degh
 1517	{0} ({1})
-1518	lo'wI' tIghmeyvam lo'be' paq XHTML, SVG, tIgh tetlh je. tIghmey luwIvlu'pu'bogh neH teqlu'; wa' mIw 'oH; Data'Ha'laH.
+1518	lo'wI' tIghmeyvam lo'be' paq XHTML, SVG, tIgh tetlh je. tIghmey luwIvlu'pu'bogh neH luteqlu'; wa' mIw 'oH; Data'Ha'laH.
 1519	{0} tIgh lo'be'lu'bogh teqlu'pu'; Data'Ha'laH.
-1520	{0}: rarwI'mey laDlaHbe'pu' BookProof; chaq tIghmeyvam lo'taH. bIH DawIvbe'chugh, pollu'.
+1520	{0}: rarwI'mey laDlaHbe'pu' BookProof; chaq tIghmeyvam lo'taH. bIH DawIvbe'chugh, lupollu'.
 1521	tIghvam lo'bogh Hoch mu'tlhegh ghom yIchu'choHmoH. CSS buv lo'qa'laHbogh vay' lo' labmeH mIw.
-1522	tIgh pong ghajbogh yIchu'choHmoH
+1522	pong ghajbogh tIgh yIchu'choHmoH
 1523	wIv rurmeH {0} yIchu'choHmoH
 1524	paqDaq yIlo'
 1525	paq rItlh ghommey tu'lu'bogh
@@ -34,18 +34,18 @@
 1534	“{0}” lo'lu'pu', vaj “{1}” 'oH paq HaSta lI'lu'bogh pong'e'.
 1535	rItlh tetlh Hutlh ta.
 1536	rItlh tetlh: {0}
-1537	{1} tIgh ghajbogh paq HaSta “{0}” choqlu'; paq tIghmey lulo'lu'pu'bogh choHbe'lu'.
+1537	{1} tIgh ghajbogh paq HaSta “{0}” choqlu'; paq tIghmey lulo'lu'pu'bogh luchoHbe'lu'.
 1538	paq HaSta {0} lI'lu'pu'.
 1539	paq HaSta pong choHlu'pu': {0}.
 1540	rItlh tetlh pong
 1541	paq rItlhmey nungbogh jIH
-1542	EPUB tIghmey pong ghajboghDaq paq rItlh ghom lo'lu'pu'. ngutlh tIgh mob, qonwI' CSS lI'lu'pu'bogh je pollu'pu'. Data'Ha'laH.
+1542	pong ghajbogh EPUB tIghmeyDaq paq rItlh ghom lo'lu'pu'. ngutlh tIgh mob, qonwI' CSS lI'lu'pu'bogh je lupollu'pu'. Data'Ha'laH.
 1543	paq rItlh ghom choqlu'pu'bogh teqlu'pu'. DaH mu'mey ngutlh tIgh choHbe'lu'pu'; Data'Ha'laH.
 1544	tIgh ghom choqlu'pu'bogh pong
-1545	ghomvamDaq tIghmey: {0}. Dalo'chugh, paq naQDaq tIghmeyvam luchu'choHmoHlu'; ngutlh tIgh mob, CSS lI'lu'pu'bogh je pollu'.
-1546	EPUBvamDaq tIghmeyvam ghom choqlu'pu'. Data'Ha'laH.
-1547	rItlh ghom Dalo'DI' neH, EPUB tIghmey pong ghajbogh choHlu'. DachoqDI', DaH tIghmey ghajbogh paq pollu'; ghom choqlu'pu'bogh DaQaw'chugh, CSS lo'lu'pu'bogh choHbe'lu'. BookProof HaSta laDmeH DuHmey je choHbe' rItlh ghommeyvam.
-1548	paq rItlh tetlh nIteb teqlu'pu'; paq HaSta lo'lu'pu'bogh tlha' rItlhmey.
+1545	ghomvamDaq tIghmey: {0}. Dalo'chugh, paq naQDaq tIghmeyvam luchu'choHmoHlu'; ngutlh tIgh mob, CSS lI'lu'pu'bogh je lupollu'.
+1546	EPUB paqvamDaq tIghmeyvam ghom choqlu'pu'. Data'Ha'laH.
+1547	rItlh ghom Dalo'DI' neH, pong ghajbogh EPUB tIghmey luchoHlu'. DachoqDI', DaH tIghmey'e' ghajbogh paq lupollu'; ghom choqlu'pu'bogh DaQaw'chugh, CSS lo'lu'pu'bogh choHbe'lu'. BookProof HaSta laDmeH DuHmey je choHbe' rItlh ghommeyvam.
+1548	paq rItlh tetlh le' teqlu'pu'; paq HaSta lo'lu'pu'bogh tlha' rItlhmey.
 1549	rItlh tetlh le'
 1550	rItlh ghom choqlu'pu'bogh yIQaw'
 1551	paq mu'mey ngutlh Segh
@@ -58,65 +58,65 @@
 1558	mu'tlhegh ghom chovnatlh
 1559	paq 'ay' I
 1560	1. bIng QInHom
-1561	jatlhlu'pu'bogh mu'mey
+1561	mu'mey lujatlhlu'pu'bogh
 1562	CSS lIngpu'bogh BookProof
 1563	paq HaSta yIlI'
 1564	SoSvo' yISuq
 1565	{0} velqa'
 1566	paq rItlh ghom choqlu'pu'bogh
 1567	tIgh chu'
-1568	paq HaSta wa'DIch cheghmoHlu'pu'; ghIq mu'mey luchoHlu'pu'bogh pollu'pu'.
+1568	paq HaSta wa'DIch cheghmoHlu'pu'; ghIq mu'mey luchoHlu'pu'bogh lupollu'pu'.
 1569	paq HaSta nungbogh jIH yIlegh
 1570	yIchoq 'ej yIlo'
 1571	tIghmeyvam tIchoq; rItlh ghom chu' yIchenmoH
 1572	mu'mey rItlh
 1573	ngutlh pI'
 1574	DuSaQ
-1575	pongvam ghajpu' latlh rItlh tetlh.
-1576	pongvam ghajpu' paq rItlh ghom choqlu'pu'bogh. pong pIm yIwIv, pagh ghom ngo' yIQaw'.
-1577	pongvam lo'pu' BookProof paq HaSta.
+1575	wejHa' pongvam ghaj latlh rItlh tetlh.
+1576	wejHa' pongvam ghaj paq rItlh ghom choqlu'pu'bogh. pong pIm yIwIv, pagh ghom ngo' yIQaw'.
+1577	wejHa' pongvam lo' BookProof paq HaSta.
 1578	BookProof paq rItlh ghommey Qaw'laHbe' vay', 'ej choHlaHbe' vay'. DaH tIghmey tIchoq; rItlh ghom chu' yIchenmoH.
 1579	paq HaSta labmeH .bpdesign ghoch yIwIv.
 1580	tIQ
-1581	QIHlu'pu' paq HaSta wa'DIch De' {0}.
-1582	QIHlu'pu' rItlh tetlhmey ta {0}.
-1583	QIHlu'pu' paq rItlh ghommey luchoqlu'pu'bogh tetlh: {0}.
+1581	paq HaSta wa'DIch De' {0} QIHlu'pu'.
+1582	rItlh tetlhmey ta {0} QIHlu'pu'.
+1583	paq rItlh ghommey luchoqlu'pu'bogh tetlh QIHlu'pu': {0}.
 1584	ngu'meH mu' lugh, wa' tIgh latlh joq, pong je ghajnIS paq rItlh ghom; pongDaq {0} ngutlh juSlaHbe' vay'.
-1585	paq rItlh ghomDaq muj tIghmey pong ghajbogh, pagh cha'logh tu'lu'.
+1585	paq rItlh ghomDaq muj pong ghajbogh tIghmey, pagh cha'logh tu'lu'.
 1586	lut
 1587	nap
 1588	DaHjaj
 1589	{0} ({1})
 1590	QeD
-1591	paq rItlhmey lulo'lu'pa' choHpu' paq; rItlhmey tIwIvqa'.
+1591	paq rItlhmey lulo'lu'pa' paq choHlu'pu'; rItlhmey tIwIvqa'.
 1592	paq HaSta ta laDlaHbe' BookProof.
 1593	He pIm lo'nIS paq HaSta ta; mung paq, paq chu', PDF, jInmol ta ghap He lo'laHbe'.
 1594	pong, vagh 16 pat rItlh mI' je ghajnIS paq HaSta rItlh tetlh.
 1595	BookProofDaq paq poSmoHlu'pu'DI', pagh paq HaSta lo'lu'pu'; vaj paq HaSta wa'DIch cheghmoHlaHbe' BookProof.
-1596	paq HaStaDaj rItlhmey lo'taH paq.
+1596	wejHa' paq HaStaDaj rItlhmey lo'taH paq.
 1597	paq HaSta ta choH mI' {0} Sovbe' BookProof.
 1598	buv pIm ghajbogh tIgh chu' yIwIv.
 1599	tIgh tetlh labmeH .bpstyles ghoch yIwIv.
-1600	tay'moHmeH wa' tIgh, latlh joq yIwIv; tIgh taHbogh yIwIvQo'.
+1600	tay'moHmeH wa' tIgh, latlh joq yIwIv; taHbogh tIgh yIwIvQo'.
 1601	{0} ({1})
-1602	yoS wIvlu'pu'boghDaq tIgh chu' SuqlaHbogh Doch tu'be'lu'.
+1602	yoSvamDaq tIgh chu' SuqlaHbogh Doch tu'be'lu'.
 1603	lI'meH wa' tIgh, latlh joq yIwIv.
 1604	mIwvam lo'taHvIS {0} lI'laHbe' BookProof; velqa' yIchel, pagh yIbuSQo'.
 1605	naDev tIgh Datampa', {0} ghItlhHommey tIlo' pagh tIwoD.
 1606	tIgh tetlh laDlaHbe' BookProof: ngu'meH mu' le' ghajnIS Hoch tIgh, 'ej CSS Sovlu'bogh lo'nIS.
 1607	He pIm lo'nIS tIgh tetlh; mung paq, paq chu', PDF, jInmol ta ghap He lo'laHbe'.
 1608	tIgh tetlh choH mI' 1 laD BookProofvam; choH mI' {0} laDlaHbe'.
-1609	wIvDaq ngutlh tIgh mob nummeH BookProof tu'be'lu'. wa'DIch ngutlh tIgh mob yIlo'.
-1610	{1} ghItlhDaq {0} wIvlaHbe' tIgh pong ghajbogh, 'oH jeymo' qonwI' chut HoS. pagh choHlu'pu'.
+1609	wIvDaq ngutlh tIgh mob numlaHbogh BookProof tu'be'lu'. wa'DIch ngutlh tIgh mob yIlo'.
+1610	{1} ghItlhDaq {0} wIvlaHbe' pong ghajbogh tIgh, 'oH jeymo' qonwI' chut HoS. pagh choHlu'pu'.
 1611	Dotlhmey 'angbogh ngutlh tIgh mob nungbogh jIH neH tIwIv.
 1612	tIgh Dachu'choHmoHpa', tIghvam lo'bogh mu'tlhegh ghommey neH tIwIv.
 1613	{0}: paq tIgh tetlhmey buv 'oH; HalDaq buv pong yIchoH.
-1614	BookProofDaq chenmoHlu'pu'bogh tIghmey lulo'be'lu'bogh neH Qaw'laH vay'. tIgh lI'lu'pu'bogh velqa' DaSeHmeH, velqa' yIchenmoH.
+1614	BookProofDaq tIghmey luchenmoHlu'pu'bogh 'ej lulo'be'lu'bogh neH Qaw'laH vay'. tIgh lI'lu'pu'bogh velqa' DaSeHmeH, velqa' yIchenmoH.
 1615	paqDaq tIghvam lo'lu'taH. DaQaw'pa', mu'tlhegh ghommeyvamDaq latlh tIgh yIlo'.
-1616	tIgh lo' 'ollaHbe' BookProof: chaq tIgh lo' De'wI' ghun, XML'e' laDlaHbe'bogh BookProof ghap.
+1616	tIgh lo' 'ollaHbe' BookProof: chaq tIgh lo' nIqHom, XML'e' laDlaHbe'bogh BookProof ghap.
 1617	{0}: {1}
-1618	{1}vo' {0} Suqlu'pu'
-1619	ghItlhlu'pu' {0}
+1618	{0} Suqlu'pu'; mung: {1}
+1619	{0} ghItlhlu'pu'
 1620	mu'tlhegh ghom ngutlh tIgh
 1621	paq HaSta yIlI'
 1622	tIghmey
@@ -142,7 +142,7 @@
 1642	ngutlh chIm Say'moHghach
 1643	lo'lu': {0} {{ {1} }} · {2}:{3}
 1644	jeylu'pu': {0} {{ {1} }} · {2}:{3}
-1645	{0}, SImlu'pu' {1}, ghItlhlu'pu' {2} {3}
+1645	{0}, SImlu'pu': {1}, ghItlhlu'pu': {2} {3}
 1646	chut yIpoSmoH: {0}
 1647	tIgh yIchoH…
 1648	rItlhmey tIlo'
@@ -150,12 +150,12 @@
 1650	ngutlh yImachmoH
 1651	ngutlh yItInmoH
 1652	ngutlh'a' mach
-1653	mu'tlhegh ghom chovnatlh lajlu'pu'bogh qaSqa'bogh je yInum
+1653	qaSqa'bogh mu'tlhegh ghom chovnatlh lajlu'pu'bogh yInum
 1654	{0} mu'tlhegh ghom rap
 1655	tIgh nIvmoHlu'pu'bogh
 1656	yoSvamDaq mu'tlhegh ghom chovnatlh numlaHbogh BookProof tu'be'lu'; paq QIHlaH.
-1657	nIvmoHmeH yoS lugh, mIw lugh je yIwIv.
-1658	chovnatlh chuplu'bogh yIwIv, 'ej tIgh chu'Daj pong yIlaj.
+1657	nIvmoHmeH yoS lugh, mIw lugh je tIwIv.
+1658	chovnatlh chuplu'bogh yIwIv, 'ej tIghDaj chu' pong yIlaj.
 1659	jatlhmeH Deghmey DachelmeH, wa' Doch qoDDaq mu'mey tIwIv, pagh paq mu'meyDaq ghItlhmeH Degh yIlan.
 1660	'ay' pong {0}
 1661	le'
@@ -175,16 +175,16 @@
 1675	Dachbogh bobcho' “{1}” wuv bobcho' “{0}”.
 1676	vangwI' Hutlhbogh ra'meH mu'mey: {0}
 1677	cha'logh ra'meH mu' tu'lu': {0}
-1678	ra'meH mu' Daqmey loSbogh: vangchoHpu', pagh lanbe'choHlu': {0}
+1678	loSbogh ra'meH mu' Daqmey: vangchoHpu', pagh lanbe'choHlu': {0}
 1679	ngu'meH mu' ghajnIS mu'mey ra'meH mu'.
 1680	ra'meH mu' tetlhDaq mu'mey ra'meH mu' “{0}” QIjnISlu'.
 1681	Hal laH Sovlu'bogh maqnIS mu'mey ra'meH mu' “{0}”.
-1682	mu'mey ra'meH mu' “{0}”: Hal laH poQlu'boghvaD vangwI' Dach.
+1682	mu'mey ra'meH mu' “{0}”: vangwI' Hutlh Hal laH poQlu'bogh.
 1683	Suvchuq ra'meH mu' moHaqmey “{0}” “{1}” je.
 1684	ngu'meH mu' ghajnIS ra'meH mu'.
 1685	ra'meH mu' tetlhDaq cha'logh ID mIw ngaj ghap tu'lu': {0}
-1686	“{1}”Daq ra'meH mu' “{0}” lan bobcho', 'ach ra'meH mu' Daq ghap Sovbe'lu'.
-1687	“{1}”Daq cha'logh, latlh joq ra'meH mu' “{0}” lan bobcho'mey.
+1686	“{1}” DaqDaq ra'meH mu' “{0}” lan bobcho', 'ach ra'meH mu' Daq ghap Sovbe'lu'.
+1687	“{1}” DaqDaq cha'logh, latlh joq ra'meH mu' “{0}” lan bobcho'mey.
 1688	ra'meH mu'vaD ghItlh laH yIwIv.
 1689	ra'meH mu'vamvaD ghItlh laH “{0}” maq cha' vangwI', latlh joq.
 1690	mu'mey vay'
@@ -196,7 +196,7 @@
 1696	 · ngogh {0}, mu'mey {1}
 1697	{0} · {1} · {2}:{3} · {4}
 1698	nejmeH DuHmey
-1699	mu'mey naQ nejlu'DI', Unicode ngutlhmey nIbchu' nejlu'. mu' naQ nejlu'DI', mu' ngutlhmey bIH Unicode ngutlhmey'e', ngutlh Deghmey'e', mI'mey'e', _'e' je. nejmeH nab lo'lu'DI', .NET UTF-16 lo'lu': Hol tIgh buSbe', tlheghmeyDaq vang ^ $ je, tlhegh chu' rurbe' DoD, 'ej poH 'aqroS 'oH {0} ms'e'. ngutlh Degh teqbe'lu', 'ej motlhmoHbe'lu'. nupmoHwI'Daj ghaj choHmey tetlh; ngutlh tIn qImHa'.
+1699	mu'mey nap lunejlu'DI', Unicode ngutlhmey nIbchu' nejlu'. mu' naQ nejlu'DI', mu' ngutlhmey bIH Unicode ngutlhmey'e', ngutlh Deghmey'e', mI'mey'e', _'e' je. nejmeH nab lo'lu'DI', .NET UTF-16 lo'lu': Hol tIgh buSbe', tlheghmeyDaq vang ^ $ je, tlhegh chu' rurbe' “.”, 'ej poH 'aqroS 'oH {0} ms'e'. ngutlh Degh teqbe'lu', 'ej motlhmoHbe'lu'. nupmoHwI'Daj ghaj choHmey tetlh; ngutlh tIn qImHa'.
 1700	Hal, ghItlhHommey je · ngoq poSmoH
 1701	Hal
 1702	Hol nuDmeH mu'mey lu'anglu'bogh; Hal lugh, ghItlhHommey lugh je lo' · choHwI' chu'lu'pu'bogh poSmoH (ngoqDaq chaq HTML permey ngaS)
@@ -210,16 +210,16 @@
 1710	 · {0}: ta veH mu' chu' veH ghap juS, pagh Hal Daq DIch Hutlh
 1711	 · {0} jo laDlaHbe' BookProof
 1712	ngutlh tIn yIqImHa'
-1713	mu'mey naQ
+1713	mu'mey nap
 1714	ngutlh tIn yIqIm
 1715	Doch veb tu'lu'bogh
 1716	tampa' yIlegh
 1717	Hoch tampa' yIlegh
 1718	Doch vorgh tu'lu'bogh
-1719	HalDaq Doch per, Doch De', Hal ngutlhmey nIbchu' je nejlu'. mu'mey lu'anglu'boghDaq Hol nuDmeH mu'mey luleghlu'bogh nejlu'; mu'mey luSo'lu'bogh, Doch per, De'wI' ghun, tenwal per, rarwI' per je nejbe'lu'. HalDaq DajaHDI', chaq jojDaq HTML permey tu'lu'.
+1719	HalDaq Doch per, Doch De', Hal ngutlhmey nIbchu' je lunejlu'. mu'mey lu'anglu'bogh lunejlu'DI', Hol nuDmeH mu'mey luleghlu'bogh neH lunejlu'; mu'mey luSo'lu'bogh, Doch per, nIqHom, tenwal per, rarwI' per je lunejbe'lu'. HalDaq DajaHDI', chaq jojDaq HTML permey tu'lu'.
 1720	nejmeH nab (.NET)
 1721	yItam…
-1722	mu'mey nap 'oH tamwI''e'. regex ghommey lo'laHbe' tamwI'. mu'mey lu'anglu'bogh tamlu'DI', mu'tlhegh nab pollu', 'ej mu'mey lulanlu'bogh ngutlhmey le' ngoqmoH BookProof; Hal tamlu'DI', XHTML lugh ratlhnIS Hal.
+1722	mu'mey nap 'oH tamwI''e'. regex ghommey lo'laHbe' tamwI'. mu'mey lu'anglu'bogh lutamlu'DI', mu'tlhegh nab pollu', 'ej mu'mey lulanlu'bogh ngutlhmey le' tam ngoqHommey; Hal tamlu'DI', XHTML lugh ratlhnIS Hal.
 1723	tammeH janmey
 1724	paq chu' Hal
 1725	Qu'mey
@@ -228,7 +228,7 @@
 1728	nejmeH mu'mey Segh
 1729	nejmeH DoS
 1730	nejmeH DoS yIwIv, 'ej mu'mey tIghItlh.
-1731	tamlu'pu'bogh yIta'Ha'
+1731	tammeH mIw yIta'Ha'
 1732	Unicode · ngutlh Degh teqbe'lu', motlhmoHbe'lu'
 1733	mu' naQ
 1734	tut
@@ -264,10 +264,10 @@
 1764	ngu'meH mu' Hutlh rarwI'
 1765	QInHomvam DoS ghajbogh rarwI' tu'be'lu'
 1766	rarwI' Hutlhbogh QInHom
-1767	tetlhDaq ghItlhHommey wej lo'lu'bogh tu'be'lu'
+1767	tetlhDaq ghItlhHommey'e' wej lulo'lu'bogh tu'be'lu'
 1768	QInHommey lu'anglu'bogh
 1769	QInHommey lu'anglu'bogh: {0}/{1} · Seng ghaj {2}
-1770	Seng ghajbogh
+1770	Seng ghaj
 1771	latlh
 1772	EPUB ngaSwI' chIjmeH ghItlh je
 1773	EPUB nav tenwal per: {0}. choHwI' nav beQ mI' 'oHbe', 'ej PDF tenwal mI' 'oHbe'.\n{1} · Hal tlhegh {2}
@@ -290,11 +290,11 @@
 1790	Hal
 1791	Hol nuDmeH mu'mey lu'anglu'bogh
 1792	EPUB paq chu'
-1793	choHpu' Dochmey tu'lu'bogh; yInejqa'.
+1793	Dochmey tu'lu'bogh luchoHlu'pu'; yInejqa'.
 1794	nejlI' BookProof… · De'wI'vamDaq neH vang
-1795	{0} · {1} · mu'mey lu'anglu'boghDaq tu'lu'pu' · {2} · Hal {3}:{4}
-1796	{0} · {1} · HalDaq tu'lu'pu' {2}:{3}
-1797	mu'mey lu'anglu'bogh nejlu'pu'DI' choHpu' paq. yInejqa'.
-1798	nejlu'pu'DI' choHpu' Hal. yInejqa'.
+1795	{0} · {1} · mu'mey lu'anglu'bogh; tu'lu'pu' · {2} · Hal {3}:{4}
+1796	{0} · {1} · HalDaq tu'lu'pu': {2}:{3}
+1797	mu'mey lu'anglu'bogh lunejlu'pu'DI' paq choHlu'pu'. yInejqa'.
+1798	nejlu'pu'DI' Hal choHlu'pu'. yInejqa'.
 1799	ra'meH mu' wIvlu'pu'bogh chu' Enter · SoQmoH Esc
 1800	rapbogh ra'meH mu'mey

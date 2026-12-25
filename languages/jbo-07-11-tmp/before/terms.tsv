@@ -1,0 +1,273 @@
+Original	kracku
+Revision	gafcku
+Draft	zaslerpoi
+Comparison	nu karbi
+Changes	nuncne
+Correction	nu cikre
+Reviewed	se pajni
+Synchronization	nu kansa muvdu
+Code	mifra
+Design	se platu
+Split	fendi
+Workspace	gunka stuzi
+Panels	tanbo
+Inspector	selkai tanbo
+Recovery versions	xruti fukpi
+Annotations	tcidu notci
+Highlight	skari barna
+Bookmarks	stuzi sinxa
+Ink	xinmo
+OCR	pirtcidu
+Scan	papri pixra
+Source coordinates	krasi judri
+Rules	javni
+Dry run	cipra gasnu
+Accept	zanru
+Reject	tolzanru
+Soft hyphen	mipri vlajo'e
+Contents	ckupau liste
+Index	ckuvlaste
+Manifest	datnyvei liste
+Reading order (spine)	tcidu porsi
+Page list	papri liste
+Page marker	papri sinxa
+Page break	papri sepli
+Metadata	cukta datni
+Resources	cukta datnyvei
+Anchor	samjo'e stuzi
+Footnote	cnita notci
+Endnote	fanmo notci
+Caption	skicu jufra
+Heading	pagbu cmene
+Styles	tarmi
+Theme	skari morna
+Proofing	bangu cipra
+Spelling	valsi lerfu
+Grammar	gerna
+Dictionary	vlaste
+Suggestion	se stidi
+Validation	drani cipra
+Findings	se facki
+Problems	nabmi
+Citations	nu sitna
+Bibliography	krasi liste
+References	krasi vreji
+Locator	krasi stuzi
+Citation style	sitna tarmi
+edition	nunpri
+Print profile	prina javni selcmi
+Preflight	prina cipra
+Imposition	papri stuzi morna
+Signature 16	paxamei papri bakfu
+Bleed	bartu prina
+Crop marks	katna sinxa
+Gutter	nenri korcanlu
+Creep per sheet	pelji ke papri muvdu
+Running header	gapru jufra
+Duplex	remei sefta prina
+Booklet	cmacku
+Hyphenation	nu valsi fendi
+Minimum widow lines	su'o linji pe lo papri krasi
+Minimum orphan lines	su'o linji pe lo papri fanmo
+PDF outline / bookmarks	PDF stuzi sinxa
+Transliteration	nu lerfu basygau
+Accessibility	ka frili tcidu
+Image without alternative text	pixra secau lo basti lerpoi
+Text with too little contrast	na'e banzu skari frica lerpoi
+Language	bangu
+Open	kargau
+Save	rejgau
+Save as	rejgau fo lo drata
+Close	ga'orgau
+Cancel	rivbi
+Apply	pilno
+OK	je'e
+Yes	go'i
+No	na go'i
+Insert	setca
+Delete	vimcu
+Remove	vimcu
+Replace	basygau
+Edit	gafygau
+Add	jmina
+Undo	tolgau
+Redo	refygau
+Copy	fukygau
+Cut	fukyvi'u
+Paste	fukse'a
+Find	sisku
+Search	sisku
+Filter	julne
+Select	cuxna
+Choose	cuxna
+Show	jarco
+Hide	mipri
+Move up	gapru muvgau
+Move down	cnita muvgau
+Rename	cmegau
+Discard	renro
+Restore	xruti
+Reset	krasi xruti
+Refresh	ningau
+Update	ningau
+Import	nerbei
+Export	barbei
+Preview	purja'o
+Print	prigau
+Publish	gubgau
+Run	gasnu
+Stop	sisti
+Continue	rangau
+Retry	krefu troci
+Browse	catlu sisku
+New	cnino
+Duplicate	fukygau
+Merge	jongau
+Undock	sepygau
+Zoom	jvinu nilbra
+Settings	se stika
+Preferences	se zmanei
+Options	te cuxna
+Default	fadni
+Custom	steci
+Automatic	zmiku
+None	no da
+All	ro da
+Current	cabna
+Previous	lidne
+Next	se lidne
+First	pamoi
+Last	romoi
+File	datnyvei
+Folder	datnyvau
+Path	pluta
+Document	selci'a
+Book	cukta
+Project	selgu'a
+Edition	nunpri
+Chapter	ckupau
+Section	pagbu
+Page	papri
+Paragraph	jufpoi
+Sentence	jufra
+Word	valsi
+Character	lerfu
+Line	linji
+Column	kamju
+Row	pinta linji
+Cell	selci
+Table	cartu
+List	liste
+Image	pixra
+Cover	gacri
+Link	samjo'e
+Target	se samjo'e
+Label	tcita
+Note	notci
+Marker	sinxa
+Selection	se cuxna
+Caret	ci'astu
+Range	kuspe
+Block	bliku
+Element	tcitypau
+Attribute	tcita selkai
+Property	selkai
+Value	vamji
+Class	klesi
+Tag	tcita
+Selector	cu'avla
+Style sheet	tarmi liste
+Source	krasi
+Text	lerpoi
+Font	lertai
+Size	nilbra
+Spacing	ni sepli
+Margin	korcanlu
+Indent	cfacanlu
+Alignment	nu sirgau
+Colour	skari
+Border	korbi
+Layout	stuzi morna
+Panel	tanbo
+Tab	karda
+Window	canko
+Dialog	preti canko
+Ribbon	dasri
+Toolbar	tutci dasri
+Status bar	tcini dasri
+Button	batke
+Field	setca stuzi
+Shortcut	sutra batke
+Command	te minde
+View	jvinu
+Theme	skari morna
+Light	gusni
+Dark	manku
+High contrast	mutce skari frica
+Error	srera
+Warning	kajde
+Message	notci
+Valid	drani
+Invalid	na'e drani
+Unsaved	na'e se rejgau
+Saved	se rejgau
+Applied	se pilno
+Pending	denpa
+Missing	se claxu
+Empty	kunti
+Unknown	na'e se djuno
+Available	bredi
+Unavailable	na'e bredi
+Read only	se tcidu po'o
+Printer	prina minji
+Paper	pelji
+Sheet	spisa pelji
+Header	gapru jufra
+Footer	cnita jufra
+Outline	stura liste
+Profile	javni selcmi
+Reader	tcidu
+Editor	gafygau
+Author	finti
+Title	cmene
+Publisher	gubgau
+Year	nanca
+Language	bangu
+Library	ckusro
+Collection	selcmi
+Record	vreji
+Item	cmima
+Identifier	steci cmene
+API key	ckiku la'o gy. API .gy.
+Account	pilno vreji
+Password	mipri valsi
+Rule	javni
+Pattern	morna
+Regular expression	javni morna
+Match	mapti
+Replacement	basti
+History	citri
+Version	se farvi
+Backup	snura fukpi
+Report	ve skicu
+Result	jalge
+Quotation marks	sitna sinxa
+Dash	sepli linji
+Superscript	gapru lerfu
+Subscript	cnita lerfu
+Bold	rotsu
+Italic	salpo
+Underline	cnita linji
+! commands	bare selbri with the agent as x1, object after it: kargau lo cukta; no ko in captions
+! instructions	ko + selbri: ko kargau lo cukta; first: ko pamoi …; again: krefu …
+! done by the program	pu + selbri without x1: pu rejgau lo selgu'a; cannot: na ka'e; can: ka'e
+! sentences	bridi joined with .i; the first has no .i; no full stop, comma, colon, question mark or capital
+! brackets	to … toi in Lojban text; (…) and · → — only in data rows
+! ellipsis	… stays at the end of a caption where English has it
+! numbers	{0} srera, {0} da; ordinal lo {0} moi linji; lone number li {0}; percent li {0} ce'i
+! names	la'o gy. EPUB .gy. in sentences; bare name after the selbri in captions: kargau EPUB
+! inserted text	names la'o gy. {0} .gy.; literal text zoi gy. {0} .gy.; an inserted sentence or reason after .i
+! see notes.md	every lujvo and its places
+! dash family	Em dash: clani sepli linji; En dash: tordu sepli linji; Hyphen: vlajo'e; nonbreaking: na'e porpi (na'e porpi canlu)
+! more words	stage ve pruce; plan pruce liste; package bakfu; navigation document pluta selci'a; entry cmima; level senta; extension cmene fanmo; byte bivmei; media type datni klesi; reference sitna; anchor samjo'e stuzi
+! more words	palette skari selcmi; gallery jarco liste; program samselpla; clipboard fukpi vasru; whitespace kunti lerfu; syntax gerna; severity ni vajni; category klesi; status tcini; stale to'e cabna; committed se pilno; formatting se tamgau; structure stura

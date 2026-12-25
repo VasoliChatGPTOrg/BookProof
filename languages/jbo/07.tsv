@@ -8,10 +8,10 @@
 1808	sisku lo lerpoi .a lo te minde .a lo pagbu cmene .a lo datnyvei .a lo nuncne…
 1809	sisku jalge
 1810	ca'o sisku…
-1811	za'u pa papri sinxa pe lo kracku cu mapti lo vi dacti papri .i ja'e bo no pamei krasi stuzi cu se cusku
-1812	krasi pe la'o gy. {0} .gy. .i {1} .i {2}
+1811	za'u pa papri sinxa pe lo kracku cu mapti lo vi dacti papri .i ja'e bo no lo pamei krasi stuzi cu se cusku
+1812	lo krasi pe la'o gy. {0} .gy. .i {1} .i {2}
 1813	sitna {0}
-1814	lo catni sitna poi zvati ti gi'e na jalge lo krasi papri .a lo prina papri .i {0}
+1814	lo catni sitna poi zvati ti gi'e na se jicmu lo krasi papri .a lo prina papri .i {0}
 1815	{0} · ca'o sisku lo EPUB papri
 1816	na djuno lo EPUB stuzi · na'e drani mifra
 1817	na djuno lo EPUB stuzi
@@ -27,16 +27,16 @@
 1827	na djuno lo jufpoi
 1828	EPUB papri na'e pamei
 1829	no PDF cu se kargau
-1830	EPUB papri secau PDF papri
+1830	EPUB papri secau lo PDF papri
 1831	PDF papri {0}/{1}
 1832	lo dacti papri pe la'o gy. PDF .gy. cu {0} moi lo {1} papri .i {2}
-1833	pu fliba lo nu facki lo stuzi .i {0}
+1833	pu fliba lo nu facki fi lo stuzi .i {0}
 1834	na ka'e djuno lo stuzi
 1835	na'e se djuno
 1836	lo prina papri tcita cu du zoi gy. {0} .gy. .i sinxa la'o gy. {1} .gy.
 1837	tcidu {0}
-1838	ko cuxna lo lerpoi ja klama lo se kakne jufpoi
-1839	lo krasi zaslerpoi na drani .i lo stuzi be lo prina papri na se smadi fi lo romoi drani se platu
+1838	ko cuxna lo lerpoi gi'a klama lo se kakne jufpoi
+1839	lo krasi zaslerpoi na drani .i lo stuzi be lo prina papri na se smadi sepi'o lo romoi drani se platu
 1840	no notci sitna cu se lidne ti ne'i lo cukta
 1841	no notci sitna cu lidne ti ne'i lo cukta
 1842	lo {0} moi be lo {1} notci sitna
@@ -68,26 +68,26 @@
 1868	ko cuxna lo drani notci sitna .a lo cnita notci .a lo xruti samjo'e be ri
 1869	.ei lo samjo'e be lo cnita notci cu samjo'e lo pamei steci cmene ne'i lo selci'a poi nenri lo cukta gi'e me la'o gy. XHTML .gy.
 1870	ko ciska lo sitna tcita .e lo lerpoi be lo cnita notci be'o .e lo tcita be lo xruti samjo'e
-1871	no notci sitna pe lo gafcku cu se namcu .i no da ka'e se namcu basygau
+1871	no notci sitna pe lo gafcku cu se nacygau .i no da ka'e krefu se nacygau
 1872	ko cuxna lo valsi poi ba cmima lo ckuvlaste
 1873	no valsi pe lo cukta cu se sinxa fi lo ckuvlaste
 1874	no me la'o gy. PDF .gy. cu jorne lo jarco samselpla
-1875	na ka'e bredi gasnu lo pixra poi jarco la'o gy. PDF .gy.
+1875	na ka'e bregau lo pixra poi jarco la'o gy. PDF .gy.
 1876	na ka'e tcidu lo papri pixra pe la'o gy. PDF .gy.
-1877	ko cuxna lo prina papri sinxa .i no selci'a cu muvdu .i lo batke be la'o gy. zbasu ja ningau .gy. cu jongau ri lo cabna dacti papri pe la'o gy. PDF .gy.
-1878	matygau stuzi pe lo PDF
+1877	ko cuxna lo prina papri sinxa .i no selci'a cu muvdu .i lo batke be la'o gy. zbasu ja ningau lo stuzi .gy. cu jongau lo sinxa lo cabna dacti papri pe la'o gy. PDF .gy.
+1878	lo matygau stuzi pe lo PDF
 1879	basti frica
 1880	jmina PDF lo kansa muvdu girzu
 1881	no me la'o gy. PDF .gy. cu se kargau
 1882	no krasi papri cu se cuxna
-1883	lo vi purja'o be lo cabna dacti papri pe la'o gy. PDF .gy. cu se tcidu po'o gi'e na sarcu .i ko barda gasnu ri tezu'e lo nu cmalu sitna .i ja ko pilno lo cimei jvinu tezu'e lo nu viska lo mulno krasi kamju
-1884	papri sinxa pe lo kracku tezu'e lo nu matygau PDF
+1883	lo se purja'o papri pe la'o gy. PDF .gy. cu se tcidu po'o gi'e na sarcu .i ko bragau lo jvinu tezu'e lo nu cmalu sitna .i ja ko pilno lo cimei jvinu tezu'e lo nu viska lo mulno krasi kamju
+1884	lo papri sinxa pe lo kracku tezu'e lo nu matygau lo PDF
 1885	krasi PDF
 1886	purja'o lo krasi PDF
-1887	dacti papri pe lo PDF
+1887	lo dacti papri pe lo PDF
 1888	ko cuxna lo matygau stuzi tezu'e lo nu galfi ja vimcu ri .i lo nu cuxna na muvgau lo selci'a stuzi
-1889	ko ciska lo ce'i namcu be lo papri pixra .i lo krasi be lo nu merli cu gapru zunle kojna .i ti xance sitna gi'e na pirtcidu gi'e na jetnu nibli lo nu lo lerpoi cu dunli
-1890	sitna stuzi ne'i PDF
+1889	ko ciska lo ce'i namcu pe lo papri pixra .i lo krasi be lo nu merli cu gapru zunle kojna .i ti xance sitna gi'e na pirtcidu gi'e na jetnu nibli lo nu lo lerpoi cu dunli
+1890	lo sitna stuzi ne'i lo PDF
 1891	sitna kurfa · PDF papri {0}
 1892	ni sraji
 1893	{0} (%)
@@ -120,37 +120,37 @@
 1920	rejgau lo nu do xance karbi lo vi se pilno nuncne lo se jarco papri pixra .i ti na zanru lo gafcku
 1921	mapti lo papri
 1922	lo xance sitna kurfa pe la'o gy. PDF .gy. pu se zbasu · no pajni jetycipra cu se rejgau
-1923	lo xance jetycipra pe la'o gy. PDF .gy. pu se rejgau tu'a lo nuncne pe li {0} · lo {1} moi dacti papri
+1923	lo xance jetycipra pe la'o gy. PDF .gy. pu se rejgau fi'o srana lo nuncne pe li {0} · lo {1} moi dacti papri
 1924	no sitna stuzi cu se judri
 1925	ko pamoi kargau la'o gy. PDF .gy.
-1926	nicte skari pe la'o gy. PDF .gy. · jarco po'o · lo krasi PDF na se galfi
-1927	lo krasi skari be la'o gy. PDF .gy. pu xruti · lo krasi PDF na se galfi
+1926	lo nicte skari pe la'o gy. PDF .gy. · jarco po'o · lo krasi PDF na se galfi
+1927	lo krasi skari be la'o gy. PDF .gy. pu se xruti · lo krasi PDF na se galfi
 1928	lo jetycipra pe la'o gy. PDF .gy. pu se vimcu
 1929	 .i {0}
 1930	no me la'o gy. PDF .gy. cu se kargau .i ko kargau lo krasi papri pixra tezu'e lo nu sitna
-1931	lo purja'o be la'o gy. PDF .gy. cu se tcidu po'o · lo {0} moi be lo {1} dacti papri .i {2} 
+1931	lo se purja'o papri pe la'o gy. PDF .gy. cu se tcidu po'o · lo {0} moi be lo {1} dacti papri .i {2}
 1932	no sitna kurfa
 1933	lo xance sitna kurfa .i no pajni jetycipra cu se rejgau
 1934	{0} · PDF papri {1}/{2} · {3}
 1935	na ka'e purja'o la'o gy. PDF .gy.
-1936	nicte skari to jarco po'o .i ko na curmi ri tezu'e lo nu catlu lo krasi skari be lo papri pixra toi
+1936	nicte skari to jarco po'o .i ko tolcurmi lo nicte skari tezu'e lo nu catlu lo krasi skari be lo papri pixra toi
 1937	krasi skari be lo papri pixra
 1938	 .i lo linji porpi kurfa cu sinxa lo stuzi poi lo se jarco sitna tcita pu se tcidu ke'a
 1939	xance sitna kurfa .i ti na sinxa lo nu lo nuncne cu se jetycipra
 1940	na ka'e tcidu lo lerpoi senta be la'o gy. PDF .gy. .i lo papri pixra cu kansa muvdu sepi'o lo se matygau papri sinxa po'o
-1941	se tcidu po'o papri pe la'o gy. PDF .gy. lo {0} moi 
+1941	lo {0} moi papri be la'o gy. PDF .gy. cu se tcidu po'o
 1942	la'o gy. PDF .gy. pu cenba .i ja lo kurfa na drani .i ko krefu cuxna lo sitna stuzi
 1943	jetycipra lo se cuxna nuncne lo PDF
 1944	{0} steci matygau stuzi .i ko cuxna lo pinta linji tezu'e lo nu galfi ja vimcu ri
 1945	basti frica tu'a lo namcu EPUB tcita
-1946	lo sinxa pe lo kracku na zvati ja na'e pamei · {0}
+1946	lo sinxa pe lo kracku cu na'e zvati ja na'e pamei · {0}
 1947	no steci matygau stuzi .i lo namcu tcita cu pilno lo basti frica
 1948	no krasi papri sinxa cu zvati lo vi stuzi ja nuncne .i ko cuxna lo papri sinxa pe lo kracku
 1949	pu fliba lo nu jarco la'o gy. PDF .gy. .i {0}
-1950	fi lo cabna stuzi be lo kracku .a lo se cuxna nuncne
+1950	se krasi lo cabna stuzi be lo kracku .a lo se cuxna nuncne
 1951	EPUB papri {0} → PDF {1} · {2}{3}
 1952	 · na'e pamei sinxa
-1953	 · sinxa na zvati
+1953	lo sinxa na zvati
 1954	 · bartu PDF
 1955	vimcu lo vi steci matygau stuzi .i lo basti frica ka'e ba se pilno
 1956	vimcu ro steci matygau stuzi .i lo namcu basti frica na se vimcu
@@ -160,20 +160,20 @@
 1960	→ nitcu lo nu matygau
 1961	lo frica be lo namcu tcita bei lo matygau stuzi
 1962	namcu EPUB tcita .i lo basti frica cu du la'o gy. {0:+0;-0;0} .gy.
-1963	lo porsi be lo sinxa cu ranji fi lo matygau stuzi .i lo prina tcita na namcu
+1963	lo sinxa porsi cu ranji fi'o krasi lo matygau stuzi .i lo prina tcita na namcu
 1964	 · bartu lo se kargau PDF
 1965	→ dacti PDF papri {0}
-1966	no pamei stuzi cu mapti
+1966	no lo pamei stuzi cu mapti
 1967	EPUB papri {0} · {1}
-1968	sinxa na zvati · {0}
+1968	lo sinxa na zvati · {0}
 1969	dacti PDF papri tezu'e lo nu matygau
 1970	la'o gy. PDF .gy. cu zmadu la'o gy. {0} MiB .gy. lo ni barda
 1971	no papri be la'o gy. PDF .gy. ka'e se tcidu
 1972	kargau PDF
-1973	la'o gy. PDF .gy. pu se basygau · ro matygau stuzi pu krasi xruti tu'a lo cnino papri pixra
-1974	lo papri pixra poi me la'o gy. PDF .gy. pu se vimcu lo selgu'a .i ko rejgau tezu'e lo nu ralte lo nuncne
+1973	la'o gy. PDF .gy. pu se basygau · ro matygau stuzi pu krasi se xruti tu'a lo cnino papri pixra
+1974	lo papri pixra poi me la'o gy. PDF .gy. pu se vimcu fi lo selgu'a .i ko rejgau tezu'e lo nu ralte lo nuncne
 1975	vimcu lo stuzi
-1976	lo papri pixra .e lo matygau stuzi be ri be'o .e lo kurfa .e lo jetycipra ba se vimcu lo selgu'a .i lo nu karbi ba xruti lo re cukta .i ro re cukta .e lo PDF datnyvei na se galfi
+1976	lo papri pixra .e lo matygau stuzi be ri be'o .e lo kurfa .e lo jetycipra ba se vimcu fi lo selgu'a .i lo nu karbi ba se xruti fi lo re cukta .i ro re cukta .e lo PDF datnyvei na se galfi
 1977	krasi xruti lo stuzi
 1978	zbasu ja ningau lo stuzi
 1979	jetycipra lo se cuxna nuncne
@@ -182,7 +182,7 @@
 1982	matygau lo PDF papri stuzi
 1983	vimcu lo sitna kurfa pe lo PDF
 1984	mapti lo ganra be lo PDF
-1985	no steci matygau stuzi ka'e krasi xruti
+1985	no steci matygau stuzi ka'e krasi se xruti
 1986	ko pamoi kargau lo krasi poi me la'o gy. PDF .gy.
 1987	vimcu lo PDF papri stuzi
 1988	krefu jarco lo vi PDF papri
@@ -199,43 +199,43 @@
 1999	curmi ja tolcurmi lo nicte skari be lo PDF to jarco po'o toi
 2000	ko denpa lo nu snada jarco lo se cuxna papri be la'o gy. PDF .gy.
 2001	vimcu lo pixra PDF
-2002	lo nu muvgau lo ve pruce be la'o gy. {0} .gy. cu se tolzanru ne'i la'o gy. {1} .gy. .i ko cipra lo cu'avla .e lo stuzi be ri
+2002	lo nu muvgau lo ve pruce po'u la'o gy. {0} .gy. cu se tolzanru ne'i la'o gy. {1} .gy. .i ko cipra lo cu'avla .e lo stuzi pe lo ve pruce
 2003	lo pruce liste ka'e vasru su'e {0} ve pruce
-2004	lo ve pruce be la'o gy. {0} .gy. cu kuspe la'o gy. {1} .gy. po'o .i ri na selci'a ne'i lo cukta
+2004	lo ve pruce po'u la'o gy. {0} .gy. cu kuspe la'o gy. {1} .gy. po'o .i ri na selci'a ne'i lo cukta
 2005	ko cuxna lo datnyvei pe la'o gy. .bpautomation .gy. tezu'e lo nu rejgau lo pruce liste
 2006	ko cuxna lo datnyvei pe la'o gy. .bprules .gy. tezu'e lo nu rejgau lo javni
 2007	lo {0} moi tarmi nuncne cu nitcu lo {1} moi nuncne .i ri na se zanru
-2008	lo javni be la'o gy. {0} .gy. cu claxu lo tarmi te minde
-2009	lo javni be la'o gy. {0} .gy. cu claxu lo cu'avla
-2010	lo javni be la'o gy. {0} .gy. cu vasru lo te minde pe la'o gy. {1} .gy. noi na ka'e se gasnu .i lo selkai cmene na drani .i ja lo vamji cu kunti ja na'e mulno ja darno ja samselpla
-2011	lo javni be la'o gy. {0} .gy. cu vasru lo cu'avla poi na ka'e se tcidu .i {1}
-2012	lo javni be la'o gy. {0} .gy. cu cuxna lo jitfa tcitypau noi claxu lo tarmi tcita selkai
-2013	lo stura be lo selci'a na drani la'o gy. XHTML .gy. .i ja'e bo no smadi pruce cu tcidu ri .i ri na se galfi
+2008	lo javni po'u la'o gy. {0} .gy. cu claxu lo tarmi te minde
+2009	lo javni po'u la'o gy. {0} .gy. cu claxu lo cu'avla
+2010	lo javni po'u la'o gy. {0} .gy. cu vasru lo te minde poi srana la'o gy. {1} .gy. gi'e na ka'e se gasnu .i lo selkai cmene na drani .i ja lo vamji cu kunti ja na'e mulno ja darno ja samselpla
+2011	lo javni po'u la'o gy. {0} .gy. cu vasru lo cu'avla poi na ka'e se tcidu .i {1}
+2012	lo javni po'u la'o gy. {0} .gy. cu cuxna lo jitfa tcitypau noi claxu lo tarmi tcita selkai
+2013	lo stura be lo selci'a na drani fo la'o gy. XHTML .gy. .i ja'e bo no smadi pruce cu tcidu lo selci'a .i ri na se galfi
 2014	lo sinxa po'u zoi gy. {0} .gy. cu tordu gi'e ka'e fadni lerpoi
 2015	lo tarci lerfu ji'a cu sinxa lo notci .a lo jadni
 2016	lo sinxa cu jbini re lerpoi jufpoi
-2017	lo kunti jufpoi cu fendi la'o gy. {0:P0} .gy. lo lamji jufpoi ne'i lo vi selci'a
+2017	lo kunti jufpoi cu fendi lo lamji jufpoi ne'i lo vi selci'a .i lo parbi cu du la'o gy. {0:P0} .gy.
 2018	lo ralju lerpoi cu se lidne lo bliku
 2019	ro lerfu be lo bliku cu barda lerfu
 2020	zoi gy. {0} .gy. cu cfari valsi pagbu gi'e ta'e ralte lo vlajo'e
-2021	lo kunti jufpoi cu cfari ja fanmo lo pagbu be lo cukta
+2021	lo kunti jufpoi cu krasi ja fanmo lo pagbu be lo cukta
 2022	no pagbu cmene be lo vi klesi pu se sinxa .i ja'e bo lo senta cu {0} moi
-2023	lo se lidne bliku cu cfari fi lo namcu lerfu po'u zoi gy. {0} .gy. noi ka'e ji'a krasi lo liste ja cnino jufra
+2023	lo namcu lerfu po'u zoi gy. {0} .gy. cu krasi lo se lidne bliku gi'e ka'e ji'a krasi lo liste ja cnino jufra
 2024	lo jufpoi cu jarco no lerpoi .e no drata
 2025	lo bliku cu vasru lo valsi be lo pagbu cmene .i zoi gy. {0} .gy.
 2026	lo pagbu cmene be lo vi klesi cu pilno lo {0} moi senta ne'i lo cukta
 2027	lo bliku cu vasru lo ckupau namcu po'o .i zoi gy. {0} .gy.
 2028	lo vlajo'e tarmi po'u zoi gy. {0} .gy. ji'a zvati lo cukta to {1} stuzi toi
 2029	lo vlajo'e tarmi po'u zoi gy. {0} .gy. na zvati lo drata stuzi ne'i lo cukta
-2030	lo jufpoi cu vasru lo linji porpi .i ri ka'e pemci poi se sirgau fi lo kunti lerfu
+2030	lo jufpoi cu vasru lo linji porpi .i ri ka'e pemci gi'e se sirgau sepi'o lo kunti lerfu
 2031	lo bliku cu sepli lo lidne lerpoi
 2032	lo valsi po'u zoi gy. {0} .gy. cu jbini re salpo sinxa ne'i lo sampu lerpoi
 2033	lo jorne valsi po'u zoi gy. {0} .gy. ji'a zvati lo cukta to {1} stuzi toi
 2034	lo jorne valsi po'u zoi gy. {0} .gy. na zvati lo drata stuzi ne'i lo cukta
-2035	lo linji cu fanmo fi lo vlajo'e pe zoi gy. {0} .gy.
-2036	lo ni lo pamoi bliku cu clani cu du la'o gy. {0:P0} .gy. lo midju ni lo bliku cu clani .i lo linji jongau parbi cu du la'o gy. {1:P0} .gy.
-2037	lo se lidne bliku cu ranji lo jufra to zoi gy. {0} .gy. toi
-2038	lo sepli namcu lerfu ka'e papri namcu poi lo pirtcidu pu na vimcu
+2035	lo linji cu se fanmo lo vlajo'e pe zoi gy. {0} .gy.
+2036	la'o gy. {0:P0} .gy. cu parbi lo ni lo pamoi bliku cu clani kei lo midju ni lo bliku cu clani .i lo linji jongau parbi cu du la'o gy. {1:P0} .gy.
+2037	lo se lidne bliku cu rangau lo jufra to zoi gy. {0} .gy. toi
+2038	lo sepli namcu lerfu ka'e me lo papri namcu poi lo pirtcidu pu na vimcu fi lo lerpoi
 2039	lo sinxa na jbini re lerpoi jufpoi
 2040	lo bliku cu se lidne lo lerpoi poi lo jufra be ke'a na mulno
 2041	lo pamoi bliku cu fanmo secau lo nu lo jufra cu mulno to zoi gy. {0} .gy. toi
@@ -243,17 +243,17 @@
 2043	lo selci'a cu pilno zoi gy. {0} .gy. lo cfacanlu be {1} jufpoi
 2044	lo cukta cu pilno zoi gy. {0} .gy. lo sinxa be {1} jufra pagbu
 2045	lo jufpoi cu vasru lo fasnu sepli sinxa po'u zoi gy. {0} .gy. po'o
-2046	lo ni lo pamoi bliku cu clani cu du la'o gy. {0:P0} .gy. po'o lo midju ni lo bliku cu clani .i ri mleca lo linji jongau parbi noi du la'o gy. {1:P0} .gy.
-2047	lo vi jufpoi po'o cu se cfacanlu zoi gy. {0} .gy. .i ju'o cu'i ri se zukte sirgau
+2046	la'o gy. {0:P0} .gy. po'o cu parbi lo ni lo pamoi bliku cu clani kei lo midju ni lo bliku cu clani .i lo parbi cu mleca lo linji jongau parbi noi du la'o gy. {1:P0} .gy.
+2047	lo vi jufpoi po'o cu pilno zoi gy. {0} .gy. lo cfacanlu .i ju'o cu'i ri se zukte sirgau
 2048	lo vi jufra pagbu po'o cu se sinxa zoi gy. {0} .gy. .i ju'o cu'i ri fadni lerfu
-2049	lo gapru pagbu cmene cu nenri lo drata selci'a noi ka'e se sepli namcu
+2049	lo gapru pagbu cmene cu nenri lo drata selci'a noi ka'e sepli se nacygau
 2050	lo pagbu cmene pe lo {0} moi senta cu cnita lo pagbu cmene pe lo {1} moi senta .i pa senta na zvati
 2051	lo pamei kunti jufpoi poi jbini lo lerpoi ka'e sinxa lo fasnu sepli
-2052	lo kunti jufpoi cu se tamgau fi zoi gy. {0} .gy. .i ju'o cu'i ri se zukte sepli
-2053	lo jufpoi cu cfari fi {0} kunti lerfu noi dunli zoi gy. {1} .gy. lo ni ganra
+2052	lo kunti jufpoi cu te tamgau zoi gy. {0} .gy. .i ju'o cu'i lo jufpoi cu se zukte sepli
+2053	lo jufpoi cu se krasi {0} kunti lerfu noi dunli zoi gy. {1} .gy. lo ni ganra
 2054	lo bliku cu so'umei .i na ka'e karbi lo ni lo linji cu clani
-2055	lo pamoi bliku cu fanmo fi lo re mokca lerfu noi ka'e ji'a krasi lo cnino bliku
-2056	salpo gasnu zoi gy. {0} .gy. gi'e vimcu lo sinxa be ri
+2055	lo pamoi bliku cu se fanmo lo re mokca lerfu noi ka'e ji'a krasi lo cnino bliku
+2056	gasnu lo nu zoi gy. {0} .gy. cu salpo kei gi'e vimcu lo salpo sinxa
 2057	jongau lo jufpoi poi lo pirtcidu pu fendi .i zoi gy. {0} .gy.
 2058	jongau lo se fendi valsi po'u zoi gy. {0} .gy.
 2059	ralte lo vlajo'e be zoi gy. {0} .gy. gi'e jongau lo se fendi
@@ -267,7 +267,7 @@
 2067	na ka'e ciska lo nu muvgau .i lo selci'a cu tolzanru ri .i ja no da ba muvdu
 2068	lo {0} moi nuncne ba vimcu la'o gy. {1} .gy. noi se samjo'e lo samjo'e ne'i la'o gy. {2} .gy. .i ko pamoi galfi lo samjo'e .i ja ko tolzanru lo vi nuncne
 2069	lo {0} moi nuncne cu galfi lo tcitypau poi lo {1} moi nuncne cu pamoi galfi .i ko ji'a zanru lo {1} moi nuncne
-2070	lo javni be la'o gy. {0} .gy. cu claxu lo te minde poi ka'e se gasnu .i ko ciska lo tcitypau cmene .a la'o gy. rename to NAME .gy. .a la'o gy. wrap in NAME .gy. .a la'o gy. unwrap .gy. .a la'o gy. remove .gy. .a la'o gy. set NAME=VALUE .gy. .a la'o gy. unset NAME .gy. .i lo samselpla .e lo fasnu te minde .e lo se setca .e lo darno sitna cu se tolzanru
+2070	lo javni po'u la'o gy. {0} .gy. cu claxu lo te minde poi ka'e se gasnu .i ko ciska lo tcitypau cmene .a la'o gy. rename to NAME .gy. .a la'o gy. wrap in NAME .gy. .a la'o gy. unwrap .gy. .a la'o gy. remove .gy. .a la'o gy. set NAME=VALUE .gy. .a la'o gy. unset NAME .gy. .i lo samselpla .e lo fasnu te minde .e lo se setca .e lo darno sitna cu se tolzanru
 2071	lo se zanru nuncne cu rinka lo nu lo stura be la'o gy. {0} .gy. na drani .i {1}
 2072	na ka'e tcidu lo pluta selci'a po'u la'o gy. {0} .gy. .i ko pamoi cikre ri .i ba bo ko pilno lo javni pe la'o gy. HTML .gy.
 2073	lo tcitypau javni na ka'e galfi lo pluta selci'a po'u la'o gy. {0} .gy.
@@ -279,22 +279,22 @@
 2079	.ei lo javni cu se rejgau fo lo datnyvei poi drata ro se kargau cukta .e ro krasi
 2080	lo {0} moi nuncne cu tcidu lo lerpoi poi lo {1} moi nuncne cu ciska .i ko ji'a zanru lo {1} moi nuncne .i ja ko tolzanru lo {0} moi nuncne
 2081	.ei ro selci'a cu se pluta lo steci
-2082	.ei ro galfi javni cu se cmene lo steci cmene be su'e {0} lerfu .i lo curmi lerfu cu lerfu ja namcu ja vlajo'e ja cnita linji
+2082	.ei ro galfi javni cu se cmene lo steci cmene poi vasru su'e {0} lerfu .i lo curmi lerfu cu lerfu ja namcu ja vlajo'e ja cnita linji
 2083	no javni cu se steci cmene zoi gy. {0} .gy.
-2084	lo javni morna be lo javni be la'o gy. {0} .gy. na drani jibni lo {1} moi lerfu
-2085	lo javni be la'o gy. {0} .gy. cu srana lo se liste datnyvei po'o .i ku'i no datnyvei cu se liste
-2086	.ei lo galfi javni cu se cmene lo cmene be su'e {0} lerfu
-2087	lo javni be la'o gy. {0} .gy. cu claxu lo lerpoi poi ba se sisku
-2088	lo basti pe lo javni be la'o gy. {0} .gy. cu vasru lo lerfu poi lo lerpoi pe la'o gy. XHTML .gy. na ka'e vasru
-2089	lo javni be la'o gy. {0} .gy. cu liste la'o gy. {1} .gy. .i ri na cmima lo selci'a poi me la'o gy. XHTML .gy. gi'e ka'e se galfi
-2090	.ei lo javni be la'o gy. {0} .gy. cu srana ro selci'a gi'onai liste lo drata pluta
-2091	lo javni be la'o gy. {0} .gy. ba fendi pa lerfu pe la'o gy. Unicode .gy. ne'i la'o gy. {1} .gy. .i ko gasnu lo nu lo morna cu mapti lo mulno lerfu
-2092	lo morna .e lo basti pe lo javni be la'o gy. {0} .gy. ka'e vasru su'e {1} lerfu
-2093	lo javni be la'o gy. {0} .gy. pu dukse temci tu'a la'o gy. {1} .gy. gi'e se sisti .i ko sampu gasnu lo javni morna
-2094	lo javni be la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna .a lo kuspe be ri
-2095	lo basti pe lo javni be la'o gy. {0} .gy. cu pilno zoi gy. {1} .gy. noi na ka'e se basti .i ko pilno zoi gy. $1 .gy. .a zoi gy. ${{name}} .gy. tu'a lo girzu be lo morna .i ko pilno zoi gy. $0 .gy. tu'a lo mulno mapti .i ko pilno zoi gy. $$ .gy. tu'a lo rupnu sinxa
+2084	lo javni morna be lo javni po'u la'o gy. {0} .gy. na drani bu'u lo jibni be lo {1} moi lerfu
+2085	lo javni po'u la'o gy. {0} .gy. cu srana lo se liste datnyvei po'o .i ku'i no datnyvei cu se liste
+2086	.ei lo galfi javni cu se cmene lo cmene poi vasru su'e {0} lerfu
+2087	lo javni po'u la'o gy. {0} .gy. cu claxu lo lerpoi poi ba se sisku
+2088	lo basti pe lo javni po'u la'o gy. {0} .gy. cu vasru lo lerfu poi lo lerpoi pe la'o gy. XHTML .gy. na ka'e vasru
+2089	lo javni po'u la'o gy. {0} .gy. cu liste la'o gy. {1} .gy. .i ri na cmima lo selci'a poi me la'o gy. XHTML .gy. gi'e ka'e se galfi
+2090	.ei lo javni po'u la'o gy. {0} .gy. cu srana ro selci'a gi'onai liste lo drata pluta
+2091	lo javni po'u la'o gy. {0} .gy. ba fendi pa lerfu pe la'o gy. Unicode .gy. ne'i la'o gy. {1} .gy. .i ko gasnu lo nu lo morna cu mapti lo mulno lerfu
+2092	lo morna .e lo basti pe lo javni po'u la'o gy. {0} .gy. ka'e vasru su'e {1} lerfu
+2093	lo javni po'u la'o gy. {0} .gy. pu dukse temci tu'a la'o gy. {1} .gy. gi'e se sisti .i ko gasnu lo nu lo javni morna cu sampu
+2094	lo javni po'u la'o gy. {0} .gy. cu mapti za'u {1} stuzi .i ko jdikygau lo morna .a lo kuspe be ri
+2095	lo basti pe lo javni po'u la'o gy. {0} .gy. cu pilno zoi gy. {1} .gy. noi na ka'e se basti .i ko pilno zoi gy. $1 .gy. .a zoi gy. ${{name}} .gy. tu'a lo girzu be lo morna .i ko pilno zoi gy. $0 .gy. tu'a lo mulno mapti .i ko pilno zoi gy. $$ .gy. tu'a lo rupnu sinxa
 2096	lo farvi be lo pruce liste datnyvei cu {0} moi .i lo vi samselpla na ka'e tcidu ri
 2097	lo vi farvi be la'o gy. BookProof .gy. na kakne lo nu pilno lo galfi javni pe la'o gy. {0} .gy.
 2098	na ka'e pilno lo galfi javni datnyvei be lo {0} moi farvi
-2099	lo stura be la'o gy. {0} .gy. na drani la'o gy. XHTML .gy. .i na pu sisku ne'i ri .i lo {1} moi linji .e lo {2} moi kamju .i {3}
-2100	lo javni pe la'o gy. XPath .gy. po'u zoi gy. {0} .gy. pu sisti ne'i la'o gy. {1} .gy. .i ri pu temci za'u la'o gy. {2} ms .gy. ne'i pa selci'a .i ko pamoi jdikygau ri
+2099	lo stura be la'o gy. {0} .gy. na drani fo la'o gy. XHTML .gy. .i na pu sisku ne'i lo selci'a .i lo {1} moi linji .e lo {2} moi kamju .i {3}
+2100	lo javni be fi la'o gy. XPath .gy. be'o po'u zoi gy. {0} .gy. pu sisti ne'i la'o gy. {1} .gy. .i lo temci be lo nu pilno lo javni pa selci'a cu zmadu la'o gy. {2} ms .gy. .i ko pamoi jdikygau lo javni

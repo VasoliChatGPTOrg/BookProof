@@ -2,57 +2,57 @@
 3002	lo selgu'a cu vasru lo na'e fadni pluta .i la'o gy. {0} .gy.
 3003	lo selgu'a cu bancu lo jimte be lo mulno nilbra
 3004	lo selgu'a datnyvei liste cu vasru lo krefu setca stuzi .i la'o gy. {0} .gy.
-3005	lo selgu'a datnyvei liste na mapti ja na drani bu'u la'o gy. {0} .gy. .i lo selgu'a na pu se kargau gi'e na pu se galfi
+3005	lo selgu'a datnyvei liste cu na'e mapti ja na'e drani bu'u la'o gy. {0} .gy. .i lo selgu'a na pu se kargau gi'e na pu se galfi
 3006	lo papri matygau be lo selgu'a cu vasru lo kunti matygau stuzi .i lo selgu'a na pu se kargau gi'e na pu se galfi
-3007	lo pajni tcini be lo selgu'a na zvati ja na drani to la'o gy. Options .gy. .a la'o gy. Profile .gy. .a la'o gy. Mapping .gy. .a la'o gy. Reviewed .gy. toi .i lo selgu'a na pu se kargau gi'e na pu se galfi
+3007	lo pajni tcini be lo selgu'a cu na'e zvati ja na'e drani to la'o gy. Options .gy. .a la'o gy. Profile .gy. .a la'o gy. Mapping .gy. .a la'o gy. Reviewed .gy. toi .i lo selgu'a na pu se kargau gi'e na pu se galfi
 3008	lo drani cipra javni selcmi pe lo selgu'a na drani .i {0} .i lo selgu'a na pu se kargau gi'e na pu se galfi
-3009	lo farvi namcu be lo selgu'a na zvati ja na drani .i la'o gy. BookProof .gy. ka'e pilno lo pamoi .e lo remoi farvi
+3009	lo farvi namcu be lo selgu'a cu na'e zvati ja na'e drani .i la'o gy. BookProof .gy. ka'e pilno lo pamoi .e lo remoi farvi
 3010	na ka'e pilno lo {0} moi farvi be lo selgu'a .i lo vi samselpla ka'e pilno lo pamoi .e lo remoi farvi .i ko kargau ri sepi'o lo mapti farvi be la'o gy. BookProof .gy. .i lo datnyvei .e lo cabna gunka stuzi na se galfi
 3011	lo krasi pu cenba ba lo nu purja'o .i ko pamoi krefu purja'o .i ba bo ko pilno lo nuncne
 3012	lo kracku cu se tcidu po'o
-3013	.ei lo selgu'a datnyvei liste cu dacti pe la'o gy. JSON .gy.
+3013	.ei lo selgu'a datnyvei liste cu me lo dacti pe la'o gy. JSON .gy.
 3014	lo gafcku pu cenba ca lo nu pilno lo zaslerpoi .i ko krefu troci sepi'o lo cabna cukta
-3015	.ei lo gafcku cu cukta pe la'o gy. EPUB .gy.
+3015	.ei lo gafcku cu me lo cukta pe la'o gy. EPUB .gy.
 3016	lo gunka temci pu cenba ca lo nu xruti lo citri .i lo cabna se gunka be do cu se ralte
-3017	na ka'e pilno lo tanbo stuzi se stika .i lo snura fadni pu xruti .i ko rejgau lo mapti fukpi
-3018	na ka'e pilno lo se rejgau gunka stuzi morna .i lo snura fadni be ri pu xruti
-3019	na ka'e pilno lo farvi be lo gunka stuzi se stika .i lo fadni jvinu pu xruti
-3020	lo gunka stuzi se stika na ka'e mulno xruti .i ko rejgau lo mapti fukpi fo lo drata datnyvei cmene .i .ei lo krasi selgu'a na se galfi
+3017	na ka'e pilno lo tanbo stuzi se stika .i lo snura fadni pu se xruti .i ko rejgau lo mapti fukpi
+3018	na ka'e pilno lo se rejgau gunka stuzi morna .i lo snura fadni be ri pu se xruti
+3019	na ka'e pilno lo farvi be lo gunka stuzi se stika .i lo fadni jvinu pu se xruti
+3020	lo gunka stuzi se stika na ka'e mulno se xruti .i ko rejgau lo mapti fukpi fo lo drata datnyvei cmene .i .ei lo krasi selgu'a na se galfi
 3021	curmi lo nu zmiku cikre lo se ciska valsi
 3022	ji'a cikre pu lo se ciska lerfu sinxa
-3023	ko ciska pa javni ne'i ro linji .i lo bangu .e lo krasi valsi .e lo basti cu se sepli lo karda lerfu
+3023	ko ciska ne'i ro linji fe pa javni .i lo bangu .e lo krasi valsi .e lo basti cu sepli fi lo lerfu be la'o gy. Tab .gy.
 3024	lo vi se stika cu srana lo vi selgu'a .e lo steci basti liste be ri
 3025	ralte lo barda lerfu ca lo nu lo valsi cu mapti
 3026	nenri pirtcidu cipra
 3027	no gerna sabji cu bredi tu'a la'o gy. {0} .gy.
-3028	ko pajni ro se stidi ne'i lo lerpoi .i ba bo galfi lo na'e slabu cmene .a lo na'e slabu valsi
-3029	no valsi pe lo mixre lerfu cu se facki
-3030	no cumki pirtcidu srera cu se facki ne'i lo vi kuspe
+3028	ko pajni ro se stidi ne'i lo lerpoi .i ba bo ko galfi lo na'e slabu cmene .a lo na'e slabu valsi
+3029	no valsi pe lo mixre lerfu cu te facki
+3030	no cumki pirtcidu srera cu te facki ne'i lo vi kuspe
 3031	no se rejgau ja zasni se toljundi cu zasti
 3032	{0} · {1} · {2} · {3}
 3033	ko pajni lo vi cumki pirtcidu srera ne'i lo krasi be ri
 3034	ko curmi lo pirtcidu sabji ne'i lo bangu cipra te cuxna tezu'e lo nu cipra lo se pirtcidu
 3035	cumki pirtcidu linji porpi
-3036	cumki simsa lerfu pe lo mixre
+3036	cumki mixre simsa lerfu
 3037	cumki krefu lerpoi
-3038	cipra poi cmima lo nu bangu cipra
+3038	lo cipra poi pagbu lo nu bangu cipra
 3039	fadni cipra kuspe
 3040	lo vi vlaste ca'o vasru lo vi valsi be lo se cuxna bangu
 3041	{0} cmima ba se barbei
 3042	lo vi vlaste cu vasru no cmima poi ka'e se barbei
-3043	{0} krefu ne'i lo datnyvei .i {1} mei ca'o cmima .i {2} mei cu cnino
+3043	{0} krefu ne'i lo datnyvei .i {1} da ca'o cmima .i {2} da cnino
 3044	bangu la'o gy. {0} .gy. · {1} · {2} cmima
 3045	cnino cmima
 3046	vimcu lo cmima
 3047	vlaste kuspe
 3048	valsi
 3049	rejgau lo cmima
-3050	ko cuxna lo se toljundi tezu'e lo nu facki lo krasi be ri kei .a lo nu vimcu ri
+3050	ko cuxna lo se toljundi tezu'e lo nu facki fi lo krasi be ri kei .a lo nu vimcu ri
 3051	{0} · {1} cmima pe lo selgu'a · {2} cmima pe do
 3052	ko cuxna lo bangu tcita poi lo zmiku bangu cipra ba pilno ne'i lo vi selgu'a
 3053	jarco jorne lerfu
 3054	pirtcidu sabji
-3055	lo valsi lerfu cipra .e lo gerna cipra .a se gasnu va'o lo nu lo sabji na'e bredi
+3055	lo valsi lerfu cipra .e lo gerna cipra na se gasnu va'o lo nu lo sabji cu na'e bredi
 3056	lo vlaste pe lo sabji cu se tcidu po'o
 3057	na se curmi
 3058	{0} · {1}\n{2} → {3}
@@ -91,7 +91,7 @@
 3091	no birti basti
 3092	no valsi lerfu vlaste cu srana la'o gy. {0} .gy. .i ko punji lo datnyvei poi me la'o gy. .bookproofdict .gy. gi'e srana lo vi bangu ku'o la'o gy. {1} .gy.
 3093	vlaste
-3094	lerfu morna
+3094	lerfu tadji
 3095	julne lo se facki
 3096	jarco lo se facki poi lo lerpoi ja krasi ja datnyvei ja se stidi be ke'a cu vasru lo vi lerpoi ku'o po'o .i lo lidne .e lo se lidne cu mapti lo se julne liste
 3097	lo vi se facki cu claxu lo zmiku basti
@@ -117,18 +117,18 @@
 3117	basygau lo bangu se stidi
 3118	krasi lerpoi
 3119	se cuxna lerpoi
-3120	.ei lo se nerbei basti liste cu se mifra la'o gy. UTF-8 .gy.
+3120	.ei lo se nerbei basti liste cu mifra fi la'o gy. UTF-8 .gy.
 3121	xu vimcu ro se liste se toljundi
 3122	xu vimcu lo vi se toljundi .i {0}
-3123	na ka'e facki lo cabna krasi stuzi be lo vi se toljundi
+3123	na ka'e facki fi lo cabna krasi stuzi be lo vi se toljundi
 3124	lo vlaste pu se barbei fi la'o gy. {0} .gy.
 3125	{0} vlaste cmima pu se nerbei
-3126	lo valsi pu se jmina lo vlaste
+3126	lo valsi pu se jmina fi lo vlaste
 3127	lo se vimcu se facki ka'e krefu se jarco ca lo se lidne cipra
 3128	{0} · {1} · {2} · {3}
 3129	gunka temci · {0} · {1} · {2}
 3130	cikre lo se ciska valsi
-3131	ko cuxna lo se barbei stuzi poi fanmo fi la'o gy. .bookproofdict .gy.
+3131	ko cuxna lo se barbei stuzi poi se fanmo la'o gy. .bookproofdict .gy.
 3132	lo gasnu valsi .e lo zukte valsi ne'i zoi gy. {0} .gy. na mapti .i lo se stidi zukte valsi cu du zoi gy. {1} .gy.
 3133	ko cuxna lo vlaste datnyvei poi la'o gy. BookProof .gy. ka'e pilno
 3134	ko cuxna lo vlaste stuzi poi drata lo selgu'a .e lo krasi datnyvei be ri
@@ -160,7 +160,7 @@
 3160	ca'o cipra
 3161	lidne nabmi
 3162	se lidne nabmi
-3163	lerfu morna cipra
+3163	lerfu tadji cipra
 3164	klama lo bangu nabmi
 3165	ckupau liste
 3166	gacri
@@ -189,12 +189,12 @@
 3189	{0} da fanta lo nu barbei
 3190	gubgau cipra
 3191	ka bredi lo nu gubgau
-3192	ti skicu lo se vasru be lo gafcku be'o .e lo za'o se nitcu be lo nu barbei .i lo fanta cmima cu fanta lo nu barbei la'o gy. EPUB .gy. .i .ei do catlu lo drata pu lo nu gubgau .i no da se galfi ti
+3192	ti skicu lo se vasru be lo gafcku be'o .e lo za'o se nitcu be lo nu barbei .i lo fanta cmima cu fanta lo nu barbei la'o gy. EPUB .gy. .i .ei do catlu lo drata pu lo nu gubgau .i no da se galfi bu'u ti
 3193	bredi lo nu barbei
 3194	{0} · {1} · {2}
 3195	cikre lo se cuxna
 3196	gubgau tanbo
-3197	{0} · {1} · {2} ckupau .i se jarco fi lo se pilno gafcku .i {3} zaslerpoi cu denpa .i {4}
+3197	{0} · {1} · {2} ckupau .i krasi fa lo se pilno gafcku .i {3} zaslerpoi cu denpa .i {4}
 3198	ka bredi lo nu gubgau · {0}
 3199	se gubgau
 3200	gubgau
@@ -213,7 +213,7 @@
 3213	cliva lo jinsa vidni
 3214	tcidu tutci
 3215	klama lo krasi papri
-3216	ko ciska lo skari tai la'o gy. #RRGGBB .gy. .i ko ciska lo ni ganra noi nenri li {0} bi'o li {1}
+3216	ko ciska lo skari tai la'o gy. #RRGGBB .gy. .i ko ciska lo ni ganra poi nenri li {0} bi'o li {1}
 3217	lo skari .e lo ni ganra na ka'e se rejgau
 3218	narju xinmo
 3219	blanu xinmo
@@ -228,7 +228,7 @@
 3228	penbi
 3229	pinsi
 3230	pu vimcu lo xinmo pe zoi gy. {0} .gy. .i lo nu tolgau cu xruti ri
-3231	lerpoi poi cnita lo xinmo
+3231	lo lerpoi poi cnita lo xinmo
 3232	penbi se stika
 3233	linji ganra
 3234	cmegau fi lo stuzi sinxa
@@ -239,7 +239,7 @@
 3239	krasi papri
 3240	lo cukta cu claxu lo papri liste .i lo papri cu se krasi lo papri sinxa pe lo cukta
 3241	lo papri cu se krasi lo papri liste pe lo cukta
-3242	{0} cmima be lo papri liste cu samjo'e no da gi'e na se liste ti
+3242	{0} cmima be lo papri liste cu samjo'e no da gi'e na cmima lo vi liste
 3243	julne lo stuzi sinxa
 3244	stuzi sinxa
 3245	pu jmina lo notci zoi gy. {0} .gy. .i lo cukta na se galfi
@@ -252,13 +252,13 @@
 3252	pu jmina lo stuzi sinxa po'u la'o gy. {0} .gy.
 3253	so'i da mapti
 3254	so'i stuzi ne'i la'o gy. {1} .gy. cu mapti zoi gy. {0} .gy. .i lo traji jibni pu se cuxna .i lo stuzi sinxa na se galfi
-3255	{0} · fi {1}
+3255	{0} · se krasi la'o gy. {1} .gy.
 3256	{0} — {1} · {2}
 3257	{0} — {1}
 3258	lo lerpoi na zvati
 3259	pu muvdu
 3260	pu vimcu lo stuzi sinxa po'u la'o gy. {0} .gy.
-3261	lo stuzi sinxa pu se cmegau la'o gy. {0} .gy.
+3261	lo stuzi sinxa pu te cmegau la'o gy. {0} .gy.
 3262	lo lerpoi be lo stuzi sinxa po'u la'o gy. {0} .gy. ba'o zvati la'o gy. {1} .gy.
 3263	{0}%
 3264	li {0} ce'i lo cukta ba'o se tcidu · {1}
@@ -284,7 +284,7 @@
 3284	{0} kamju
 3285	pa kamju
 3286	fendi lo kamju bu'u lo krasi papri
-3287	ko pamoi cuxna lo so'imei kamju ja zmiku kamju
+3287	ko pamoi cuxna lo so'imei ja zmiku kamju
 3288	trixe klama ne'i lo ckupau liste
 3289	crane klama ne'i lo ckupau liste
 3290	vimcu lo xinmo linji

@@ -179,7 +179,10 @@ Names of languages without a canon word stay in their own form: *srpski Hol*; it
 | Ambiguous | DuH law' (ghaj) | has many possibilities |
 | Scene break | lut 'ay' wavwI' | divider of the parts of a story |
 | Page map | tenwal pu'jIn | map of the pages |
-| Duplicate, repeated passage | mu'mey qaSqa'bogh | words that occur again |
+| Duplicate, repeated passage | qaSqa'bogh mu'mey | words that occur again; the subject stands after the verb |
+| Fold (paper) | wolmoH | crease, fold |
+| Sort order | patlh | order, as of the alphabet |
+| Prepare (the print) | chenmoH, choH | make, change; *ghuHmoH* means warn |
 | Override of metadata | … tamwI' | substitute (author, title and so on) |
 | Series | paq mIr | chain of books |
 | Envelope | QIn buq | bag for a message |

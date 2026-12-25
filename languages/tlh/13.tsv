@@ -1,22 +1,22 @@
 3601	HalvamDaq rurbogh Doch tu'lu'be'
 3602	{0} · {1} · {2}: {3}
 3603	'ay' rap
-3604	mIr wIvlu'pu'bogh Hal Daq, paqvam latlh pat Hal Daq je yI'ol: wa' 'ay' rap lungu'chugh, 'ay' rap yIqon, meq DanuDpu'bogh yIqon je. latlh paq pat Hal Daq 'oHchugh, rurbogh 'ay' 'oH; pIm tetlhDaj.
-3605	pat rap
-3606	Hal Daq rap
+3604	mIr wIvlu'pu'bogh Hal Daq, paqvam latlh pat Hal Daq je tI'ol: wa' 'ay' rap lungu'chugh, 'ay' rap yIqon, meq DanuDpu'bogh yIqon je. latlh paq pat Hal Daq 'oHchugh, rurbogh 'ay' 'oH; pIm tetlhDaj.
+3605	'ay' rap pat
+3606	'ay' rap Hal Daq
 3607	meq (mu' tetlh, paq Segh, tenwal)
 3608	'ay' rap yI'ol
 3609	'ay' rap yIteq
 3610	Qorwagh 'ay'DajDaq yI'ang
 3611	Hoch HalDaq yI'ang
 3612	wa'DIch nuDmeH tetlh mIr yIwIv.
-3613	paq Segh nuDmeH Qorwagh poSmoHlu'taHvIS choH jInmol. Qorwagh yIpoSmoHqa'.
-3614	nuDlu'pu'DI' choHpu' {0}; vaj choHbe' BookProof.
-3615	'anglu'be' {0}; rurbogh Doch DaleghmeH, Qorwagh 'ay'Daj yI'ang.
+3613	paq Segh nuDmeH Qorwagh poSmoHlu'taHvIS jInmol choHlu'pu'. Qorwagh yIpoSmoHqa'.
+3614	nuDlu'pu'DI' {0} choHlu'pu'; vaj choHbe' BookProof.
+3615	{0} 'anglu'be'; rurbogh Doch DaleghmeH, Qorwagh 'ay'Daj yI'ang.
 3616	pa' loStaH {0} ghItlhHom; wa'DIch yIlo' pagh yIwoD.
-3617	DaH 'anglu' {0}; Daq: {1}.
-3618	Hal per chenmoHmeH, span Doch, ID Doch De' je poQlu', 'ach chaw'be' 'olmeH DuH ghomvam.
-3619	QInHom Hal per tIgh lo'lu'chugh, Dochmeyvam poQlu': a, aside, p, span; Doch De'meyvam poQlu' je: id, href, epub:type, role, xmlns:epub. chaw'be' 'olmeH DuH ghomvam.
+3617	DaH {0} 'anglu'; Daq: {1}.
+3618	Hal per chenmoHmeH, span Doch, ID Doch De' je lupoQlu', 'ach chaw'be' 'olmeH DuH ghomvam.
+3619	QInHom Hal per tIgh lo'lu'chugh, Dochmeyvam lupoQlu': a, aside, p, span; Doch De'meyvam lupoQlu' je: id, href, epub:type, role, xmlns:epub. chaw'be' 'olmeH DuH ghomvam.
 3620	{0} ghItlhDaq Hal tetlh lIngpu' BookProof; wa' Hal tetlh neH ngaSlaH paq. latlh DalIngpa', Hal tetlhvam yIchoH pagh yIteq.
 3621	ghItlhvamDaq Hal tetlh lIngpu' BookProof; wa' Hal tetlh neH ngaSlaH paq. latlh DalIngpa', Hal tetlhvam yIchoH pagh yIteq.
 3622	ngoghmey joj, mu'tlhegh ghom HeH ghap 'oH Hal tetlh Daq'e'. 'ay' pong, tetlh, De' 'echlet, tlhegh Doch ghap qoDDaq DalanlaHbe'.
@@ -31,21 +31,21 @@
 3631	paq laDmeH mIrDaq ghItlhvam tu'lu'be', vaj pa' Hal per tu'lu'chugh, mI' ghajbe' 'ej Hal tetlhDaq 'oHbe'. laDmeH mIr ghItlhDaq Hal per yIchel.
 3632	Hal permey Dachu'choHmoHpa', {0} ghItlhHom yIlo' pagh yIwoD; ghItlhvetlh ghItlhqa' BookProof.
 3633	laDmeH mIrDaq Hal per tu'lu'be', Hal tetlh lIngbe'pu' BookProof je; vaj pagh chu'choHmoHlaH. wa'DIch Hal permey tIchel pagh tIrar.
-3634	choHpa' Daleghpu'DI', choH paq pagh choH Hal permeyDaj. DaH choHmey DanuDmeH, Hal permey tIchu'choHmoHqa'.
+3634	choHpa' Daleghpu'DI', paq choHlu'pu' pagh Hal permeyDaj luchoHlu'pu'. DaH choHmey DanuDmeH, Hal permey tIchu'qa'moH.
 3635	Hal De'meyvamvaD mu'mey lIngbe' Hal per tIgh. latlh Hal De' yIwIv pagh Hal De' yInaQmoH.
-3636	wa' mu'tlhegh ghom qoDDaq tlhegh Dochmey naQ wIvlu'pu'chugh, 'ej ID ghajbe'chugh, 'ej Hal per mu'mey ngaSbe'chugh neH, DatamlaH. ghItlhmeH DeghDaq Hal per yIchel.
-3637	naDev jInmol Hal per tIgh “{0}” tu'lu'be'. latlh tIgh yIwIv; paqDaq Hal per mu'mey choHlu'be'.
-3638	jInmol Hal per tIgh “{0}” laDlaHbe' BookProof: {1} latlh tIgh yIwIv; paqDaq Hal per mu'mey choHlu'be'.
-3639	Hal permey chevlu'meH, tlhoy law' Hal per lIngnISlu'bogh; 'aqroS: {0}.
+3636	wa' mu'tlhegh ghom qoDDaq tlhegh Dochmey naQ DawIvpu'chugh, 'ej ID ghajbe'chugh, 'ej Hal per mu'mey ngaSbe'chugh neH, DatamlaH. ghItlhmeH DeghDaq Hal per yIchel.
+3637	naDev jInmol Hal per tIgh “{0}” tu'lu'be'. latlh tIgh yIwIv; paqDaq Hal per mu'mey luchoHlu'be'.
+3638	jInmol Hal per tIgh “{0}” laDlaHbe' BookProof: {1} latlh tIgh yIwIv; paqDaq Hal per mu'mey luchoHlu'be'.
+3639	Hal permey luchevlu'meH, tlhoy law' Hal per lIngnISlu'bogh; 'aqroS: {0}.
 3640	Hal per tIghDaq Hal per Hol De'Daq ghap tlhoy law' Dochmey pagh tlhoy law' patlhmey; Doch 'aqroS: {0}; patlh 'aqroS: {1}.
-3641	Hal De'Daq wa'logh neH tu'lu'be' Doch ID “{0}”.
+3641	Hal De'Daq cha'logh Doch ID “{0}” tu'lu'.
 3642	Hal De' Dach, vaj “{0}”vaD Doch chIm lIng tIghvam.
 3643	Hol rurbogh Hal per Hol De' tu'lu'be': {0}.
 3644	mu' “{0}” Delbe' Hal per Hol De'mey; vaj pagh lIng mu'vam.
 3645	Hal De'Daq “{0}” tu'lu'be', 'ach ngu' Hal per; vaj lIngbe' BookProof.
-3646	tlhegh {1}: tIgh Doch De' “{0}” ngaqbe' BookProof; pagh choH.
-3647	tlhegh {1}: tIgh Doch “{0}” ngaqbe' BookProof; pagh lIng.
-3648	tlhegh {1}: tIgh DuH “{0}” ngaqbe' BookProof; DuH motlh lo'lu'.
+3646	tlhegh {1}: tIgh Doch De' “{0}” lo'laHbe' BookProof; pagh choH.
+3647	tlhegh {1}: tIgh Doch “{0}” lo'laHbe' BookProof; pagh lIng.
+3648	tlhegh {1}: tIgh DuH “{0}” lo'laHbe' BookProof; DuH motlh lo'lu'.
 3649	tetlhDaq latlh {0} Hal per 'olwI' QIn tu'lu'be'.
 3650	CSL JSON lugh 'oHbe' Hal De''e', pagh ID ghajbe' wa' Doch.
 3651	tlhoy tIn Hal De'; 'aqroS: {0} byte.
@@ -57,36 +57,36 @@
 3657	CSL 1.0 tIgh lugh 'oHbe' Hal per tIgh'e'.
 3658	tlhoy tIn Hal per tIgh; 'aqroS: {0} ngutlh.
 3659	macro “{0}” chu' Hal per tIgh, 'ach Delbe'.
-3660	CSL choH mI' “{0}” ngaqbe' BookProof; CSL 1.0 tIgh yIwIv.
-3661	tlhoy law' Hal DangoqDaq lIngnISbogh BookProof; 'aqroS: {0} Hal perlu'bogh.
+3660	CSL choH mI' “{0}” lo'laHbe' BookProof; CSL 1.0 tIgh yIwIv.
+3661	tlhoy law' Hal'e' nItebHa' lIngnISbogh BookProof; 'aqroS: {0} Hal perlu'bogh.
 3662	tlhoy law' Hal tetlh Doch lIngnISbogh BookProof; 'aqroS: {0}.
 3663	{0} chellu'pu'; Daq: “{1}”, PDF tenwal {2}.
-3664	paq DeghmeyvaD lI'lu'pu'. chellu'pu': {0}; qonlu'pu'bogh: {1}; Daqmey rap: {2}; Daqmey pIm: {3}; lanlu'be'bogh: {4}; pat per 'oHbe'bogh: {5}.
+3664	paq Deghmey lulI'lu'pu'. chellu'pu': {0}; qonlu'pu'bogh: {1}; Daqmey rap: {2}; Daqmey pIm: {3}; lanlu'be'bogh: {4}; pat per 'oHbe'bogh: {5}.
 3665	{0} chuq chellu'pu', 'ach bertlham ghajbe'; Daq ngu'laHbe' BookProof.
 3666	latlh patmey ({1}) ngu' {0} Hal Daq Degh.
-3667	mu'meyvam poSmoHlu'be'pu'.
+3667	mu'meyvam lupoSmoHlu'be'pu'.
 3668	laDmeH mIr ghItlh mu'meyDaq ghItlhmeH Degh yIlan; Doch per qoDDaq yIlanQo'.
 3669	ghItlhvamDaq ghItlhmeH Degh tlha'bogh mu'mey tu'lu'be'.
 3670	ID ghajbogh Doch qoDDaq ghItlhmeH Degh tlha'bogh mu'mey tu'lu'be'; wa'DIch mu'tlhegh ghomvaD ID yInob.
-3671	ghItlhmeH DeghDaq wa'logh neH tu'lu'be' Doch ID, vaj Daq ngu'laHbe' BookProof.
+3671	ghItlhmeH DeghDaq Doch ID'e' cha'logh lo'lu'bogh tu'lu', vaj Daq ngu'laHbe' BookProof.
 3672	wa' DaqDaq permey
-3673	cha' Doch wIvlu'pu'bogh yI'ol
+3673	cha' Doch wIvlu'pu'bogh tI'ol
 3674	naDev latlh per tu'lu'be'
-3675	cha' paq rurbogh 'ay' yI'ol
+3675	cha' paqDaq rurbogh 'ay' yI'ol
 3676	rurbogh 'ay' yIteq
 3677	qonlu'pu': latlh paqDaq {1} rur {0}. Data'Ha'laH.
 3678	rurbogh 'ay' teqlu'pu': {0}, {1} je. Data'Ha'laH.
 3679	{0} · {2} paqDaq {1} rurbogh 'ay': {3}
 3680	{0} = {1} (Daq rap)
-3681	wa' DaqDaq permeyvam tu'lu'be'choH, pagh 'ay' rap qonlu'pu'.
-3682	mu'meyDaq wa' Daq rap ghaj cha' permeyvam.
+3681	wa' DaqDaq permeyvam tu'be'choHlu', pagh 'ay' rap qonlu'pu'.
+3682	mu'meyDaq wa' Daq rap lughaj cha' permeyvam.
 3683	tenwal mIlloghDaq meyrI' qonlu'pu'
 3684	mu'mey ngaSbe'bogh {0} tenwal laDpu' OCR; {1} laDlaHbe'.
 3685	Tesseract OCR jomlu'be'pu', vaj mu'mey ngaSbe'bogh tenwalmey laDlaHbe' BookProof.
 3686	mu'mey ngaSbe'bogh tenwalmeyvaD OCR Holmey (Tesseract ngoqmey, deu+lat rur)
 3687	Tesseract Hol ngoq tetlh (deu+lat rur) 'oHbe' “{0}”'e'; pagh lI'lu'pu'.
 3688	OCR HolmeyvamvaD De' ghajbe' Tesseract: {0}. De' yIjom, pagh OCR Holmey tIchoH pagh tIteq; pagh lI'lu'pu'.
-3689	OCR Hol wIvlu'be'pu', vaj mu'mey ngaSbe'bogh tenwalmey laDlu'be'pu'.
+3689	OCR Hol wIvlu'be'pu', vaj mu'mey ngaSbe'bogh tenwalmey lulaDlu'be'pu'.
 3690	ghItlhmeH DeghDaq yIchel
 3691	paq chu' Deghmey tIlI'
 3692	mung paq Deghmey tIlI'
@@ -95,12 +95,12 @@
 3695	Hal tetlh pong yIghItlh; 'aqroS: {0} ngutlh.
 3696	Hal tetlh pongDaq XHTML ngutlh muj DalanlaHbe'.
 3697	jInmol Hal De' ghomDaq wa' Hal De' yIwIv, pagh Hal De' law' tIwIv.
-3698	Hal De'meyvam rarlu'pu' mu'meyvam.
+3698	DaH Hal De'meyvam rar mu'meyvam.
 3699	paq chu' rurbe'choH Hal per 'ay' wIvlu'pu'bogh. yIwIvqa'.
 3700	Hal per Daq pong DachoHpa', ghItlhDaj choHmey tIlo' pagh tIwoD.
-3701	choH Hal per ghom. yIpoSmoHqa' 'ej yInIDqa'.
-3702	Hal per ghomDaq Hal De' muj, Daq pong muj, ngaqlu'be'bogh Doch ghap tu'lu'.
-3703	Hal Daq patmeyDaq paq, Hal, pat, per, Quv ghap muj tu'lu', pagh ngaqlu'be'bogh Doch tu'lu'.
+3701	Hal per ghom choHlu'pu'. yIpoSmoHqa' 'ej yInIDqa'.
+3702	Hal per ghomDaq Hal De' muj, Daq pong muj, Doch lo'laHbe'bogh BookProof ghap tu'lu'.
+3703	Hal Daq patmeyDaq paq, Hal, pat, per, Quv ghap muj tu'lu', pagh Doch lo'laHbe'bogh BookProof tu'lu'.
 3704	jInmol Hal Daq patmey nab muj tu'lu'; Daq: {0}.
 3705	paq chu' rurbe'choH Hal Quv mu'mey. tIwIvqa'.
 3706	Hal Quv Daq pong DachoHpa', ghItlhDaj choHmey tIlo' pagh tIwoD.
@@ -113,20 +113,20 @@
 3713	Hal Daq patvamDaq pervam DaghItlhlaHbe'.
 3714	ghItlh wIvlu'pu'bogh ghItlhHom loStaH. mu'mey velqa' Datlhappa', yIlo' pagh yIwoD; vaj mu'meyvetlh Del Hal Daq.
 3715	pat chenmoHlaHbe' BookProof: mu'mey motlh neH 'oHnIS pongDaj'e', 'ej permeyDaj laDlaHghach QaHnIS moHaqDaj.
-3716	Hal Daq pat tu'lu'be'choH. Hal Quv yIpoSmoHqa' 'ej yInIDqa'.
-3717	jInmolvamDaq Hal Daq pat tu'lu'be'choH.
-3718	choH Hal Daq patmey. tIpoSmoHqa' 'ej yInIDqa'.
+3716	Hal Daq pat tu'be'choHlu'. Hal Quv yIpoSmoHqa' 'ej yInIDqa'.
+3717	jInmolvamDaq Hal Daq pat tu'be'choHlu'.
+3718	Hal Daq patmey luchoHlu'pu'. tIpoSmoHqa' 'ej yInIDqa'.
 3719	wa' mu'tlhegh ghom qoDDaq Hal per mu'mey tIwIv; Doch per yIwavQo'.
 3720	laDmeH mIrDaq paq chu' ghItlh yIpoSmoH, mu'mey DaneHbogh tIwIv; Doch per yIwavQo'.
-3721	nab choH mI' {0} lo' jInmol Hal Daq patmey; choH mI' {1} laD BookProof. BookProof chu' law'Daq jInmol yIpoSmoH.
+3721	nab choH mI' {0} lo' jInmol Hal Daq patmey; choH mI' {1} laD BookProof. jInmol DapoSmoHmeH, BookProof chu' yIlo'.
 3722	cha' paq pIm 'ay'mey rar rurbogh 'ay'. wa' paq cha' patvaD, 'ay' rap yI'ol.
-3723	choH choH ghom chaw'lu'pu'bogh. DaH choHpa' yIleghqa'.
+3723	choH ghom chaw'lu'pu'bogh choHlu'pu'. DaH choHpa' yIleghqa'.
 3724	choH ghomvamvaD Hal ta yIwIv.
-3725	choH DanuDpa', mung paq, paq chu' je yIpoSmoH.
-3726	choH DalughmoHtaHvIS choH vummeH poH. Qu'lIj pollu'pu'; cha' paq yInuDqa'.
+3725	choH DanuDpa', mung paq, paq chu' je tIpoSmoH.
+3726	choH DalughmoHtaHvIS vummeH poH choHlu'pu'. Qu'lIj pollu'pu'; cha' paq tInuDqa'.
 3727	XHTML ghItlh veHmey 'el choHvam. Hoch ghItlh yIchoH; nIteb Hoch yIqel.
-3728	ngo' choHvam; cha' paq yInuDqa'.
-3729	ngogh wavwI' lIngpu'bogh BookProof neH choH choHvam. mu'mey retlhDaq 'oHbogh yIchoH.
+3728	ngo' choHvam; cha' paq tInuDqa'.
+3729	ngogh wavwI' lIngpu'bogh BookProof neH choH choHvam. retlhDaq mu'mey tIchoH.
 3730	paq chu' wuqta'ghachmeyvam tIlaj
 3731	+ 
 3732	Hoch Segh
@@ -141,30 +141,30 @@
 3741	tIgh
 3742	mu'mey
 3743	choHlu'pu'
-3744	rap mu'mey, 'ach pIm ngogh Doch permey. choH Doch qech; qonwI' Hech yInuD.
+3744	rap mu'mey, 'ach pIm ngogh Doch permey. Doch qech choHlu'pu'; qonwI' Hech yInuD.
 3745	wa' joDaq pIm CSS Hal. chaq leghlu'DI' rap.
 3746	paq chu'Daq bIng QInHom tu'lu', 'ach mung paq QInHommeyDaq mu'meyDaq ghap rapbogh Doch tu'lu'be'. nIteb rarlu'; yInuD.
 3747	mung paqDaq bIng QInHom tu'lu', 'ach paq chu' QInHommeyDaq mu'meyDaq ghap rapbogh Doch tu'lu'be'. nIteb rarlu'; yInuD.
-3748	taDaj qoDDaq pagh latlh taDaq vIHpu' bIng QInHom; mu'meyDaj rarwI'Daj je lo'taHvIS tu'lu', 'ej naDev choHmeyDaj 'anglu'. nIteb rarlu'; yInuD.
+3748	taDaj qoDDaq pagh latlh taDaq vIHpu' bIng QInHom; mu'meyDaj rarwI'Daj je lulo'lu'taHvIS tu'lu', 'ej naDev choHmeyDaj lu'anglu'. nIteb rarlu'; yInuD.
 3749	paq chu' mu'mey motlhDaq mung paq bIng QInHom tu'lu'. nIteb rarlu'; yInuD.
 3750	paq chu'Daq bIng QInHom moj mung paq mu'mey motlh. nIteb rarlu'; yInuD.
 3751	mu'mey pImDaq bIng QInHom rarlu'pu'bogh rarwI' tu'lu'.
 3752	mI' pIm per pIm ghap ghaj bIng QInHom rarlu'pu'bogh rarwI'.
 3753	pIm bIng QInHom rarlu'pu'bogh mu'mey.
-3754	rap mu'mey, 'ach pIm qech permey, Hol, Doch Qu', rarwI' DoS ghap. rarwI'chaj potlhchaj je yInuD.
-3755	raplu'chu'bogh mu'meyDaq pIm ngutlh pI', tlhe'bogh ngutlh, Dung ngutlh, bIng ngutlh ghap.
+3754	rap mu'mey, 'ach pIm qech permey, Hol, Doch Qu', rarwI' DoS ghap. rarwI'chaj potlhchaj je tInuD.
+3755	rapchu'bogh mu'meyDaq pIm ngutlh pI', tlhe'bogh ngutlh, Dung ngutlh, bIng ngutlh ghap.
 3756	paq chu'Daq nav tenwal wavwI' tu'lu', 'ach mung paqDaq rapbogh Doch tu'lu'be'. nIteb rarlu'; yInuD.
 3757	mung paqDaq nav tenwal wavwI' tu'lu', 'ach paq chu'Daq rapbogh Doch tu'lu'be'. nIteb rarlu'; yInuD.
 3758	mu'mey pImDaq nav tenwal wavwI' rarlu'pu'bogh tu'lu': vIHpu' wavwI'.
 3759	tenwal per pIm ghaj nav tenwal wavwI' rarlu'pu'bogh.
-3760	mu'tlhegh ghommey tay'moHlu'pu': wa' paq chu' mu'tlhegh ghomDaq mung mu'tlhegh ghom veH 'el mu'mey rap. jo veH neH qellu'be'.
+3760	mu'tlhegh ghommey lutay'moHlu'pu': wa' paq chu' mu'tlhegh ghomDaq mung mu'tlhegh ghom veH 'el mu'mey rap. jo veH neH qellu'be'.
 3761	mu'tlhegh ghom wavlu'pu': wa' mung mu'tlhegh ghomDaq paq chu' mu'tlhegh ghom veH 'el mu'mey rap. jo veH neH qellu'be'.
-3762	choHvamDaq pIm mu'tlhegh Deghmey neH. nuq lugh 'e' ngu'be' ngoDvam.
-3763	choH tu'pu' QInHom paq De' ghap nuDmeH mIw. nIteb rarlu'; choH potlhDaj je yInuD.
+3762	choHvamDaq pIm mu'tlhegh Deghmey neH. paq lugh ngu'be' ngoDvam.
+3763	choH tu'pu' QInHom paq De' ghap nuDmeH mIw. nIteb rarlu'; choH potlhDaj je tInuD.
 3764	rap mu'mey, 'ach pIm buvmey tlhegh tIgh Hal ghap. chaq leghlu'DI' rap.
 3765	pIm CSS Hal mu'mey. chaq leghlu'DI' rap.
-3766	pIm mu'mey. meq yInuD 'ej mu'mey lugh yIngu'.
-3767	wa' paqDaq neH mu'mey tu'lu'. chaq Dach mu'mey: qeS 'oH, nIteb chenmoHlu'. chaq chIch mu'mey chellu'pu' pagh teqlu'pu'.
+3766	pIm mu'mey. meq yInuD 'ej mu'mey lugh tIngu'.
+3767	wa' paqDaq neH mu'mey tu'lu'. chaq Dach mu'mey: qeS 'oH, nIteb chenmoHlu'. chaq chIch mu'mey luchellu'pu' pagh luteqlu'pu'.
 3768	{0} · {1}
 3769	{0} · {1} choH
 3770	{0} · {1} choH
@@ -173,8 +173,8 @@
 3773	mung paq: {0}\npaq chu': {1}
 3774	choH 'ang'eghbogh nab. {0}
 3775	choH DaSammeH, Degh yIwIv.
-3776	nabDaq choHmey leghlu'bogh tu'lu'be'.
-3777	Dung: mung paq. bIng: paq chu'. mu'mey choHlu'pu'bogh 'oS Degh buy'; chellu'pu'bogh teqlu'pu'bogh ghap Doch Daq 'oS Degh chIm. choH wIvlu'pu'bogh rar tlheghmey. nuDlu'pu'bogh choH 'oS tlhe'bogh Degh. choH leghlu'bogh Sumqu' DawIvmeH, He yI'uy. mIr pab lurgh leQmey; wa'DIch choHDaq Qav choHDaq ghap jaH Home/End; choH wIvlu'pu'bogh chegh Enter. law'chugh Deghmey, chaq So''egh; Hoch choH leghlu'bogh SIch leQmey. ghItlhHommey loStaHbogh qellu'be'.
+3776	nabDaq choHmey luleghlu'bogh tu'lu'be'.
+3777	Dung: mung paq. bIng: paq chu'. mu'mey luchoHlu'pu'bogh 'oS Degh buy'; Doch chellu'pu'bogh, Doch teqlu'pu'bogh ghap Daq 'oS Degh chIm. choH wIvlu'pu'bogh lurar tlheghmey. nuDlu'pu'bogh choH 'oS tlhe'bogh Degh. choH leghlu'bogh Sumqu' DawIvmeH, He yI'uy. mIr lupab lurgh leQmey; choH wa'DIch choH Qav ghap ghoS Home/End; choH wIvlu'pu'bogh chegh Enter. law'chugh Deghmey, chaq So''egh; Hoch choH leghlu'bogh luSIch leQmey. loStaHbogh ghItlhHommey luqellu'be'.
 3778	{0} / {1} · {2}
 3779	choH {0} / {1}: {2}; {3}.\nmung paq: {4}\npaq chu': {5}
 3780	 · tenwal {0}
@@ -185,15 +185,15 @@
 3785	juSlu'pu'
 3786	choH Segh
 3787	choH tu'lu'pu'bogh
-3788	qeS — yInuDnIS
+3788	qeS — DanuDnIS
 3789	choH Seghmey, ngoDmey je
-3790	ngoDmey lo'lu'pu'bogh nab; laDlu' neH. chaq Dach mu'mey net ja'chugh, yInuD. pImchugh tlhegh ngutlh tIgh CSS Hal ghap, chaq leghlu'DI' Qagh tu'lu'be'. ta veHmey qelbe' mu'tlhegh ghom ngoDmey. nuDmeH DuHmey wIvlu'pu'bogh pab mu'mey nab je; tenwal, QInHom, paq De' QInmey 'anglu' je. ghItlhHommey loStaHbogh qellu'be'.
-3791	{0} ngoD · mu'mey nuDlu'bogh: {1}
+3790	ngoDmey lulo'lu'pu'bogh nab; laDlu' neH. chaq Dach mu'mey net ja'chugh, tInuD. pImchugh tlhegh ngutlh tIgh CSS Hal ghap, chaq leghlu'DI' Qagh tu'lu'be'. ta veHmey qelbe' mu'tlhegh ghom ngoDmey. nuDmeH DuHmey luwIvlu'pu'bogh pab mu'mey nab je; tenwal, QInHom, paq De' QInmey lu'anglu' je. loStaHbogh ghItlhHommey luqellu'be'.
+3791	{0} ngoD · mu'mey lunuDlu'bogh: {1}
 3792	jo Sovbe'lu'bogh
 3793	DaH Hal lo'lu'pu'bogh nuDlu'pu'.
 3794	Hal lo'lu'pu'bogh nuDlu'pu'; loStaH paq chu' ghItlhHommey 'ej wej nuDlu'.
 3795	 · lo'lu'pu' / loStaH ghItlhHommey
-3796	choH Hal lo'lu'pu'bogh. Daleghqa'DI', cha' paq nuDqa' BookProof.
+3796	Hal lo'lu'pu'bogh choHlu'pu'. Daleghqa'DI', cha' paq nuDqa' BookProof.
 3797	 · ngo'
 3798	tlheghDaq
 3799	24 choH
@@ -218,17 +218,17 @@
 3818	choH vorgh
 3819	ta vorgh
 3820	− 
-3821	{0} mung mu'mey cheghmoHlu'pu'; DaH rap
+3821	{0} mung mu'mey lucheghmoHlu'pu'; DaH rap
 3822	cheghmoHlu'pu'
-3823	choHmey leghlu'bogh: {0}; wuqta'ghachmey chu': {1}; nuDlu'pu'bogh: {2}; tamey: {3}; choHmey qellu'be'bogh: {4}.
-3824	Hal ghItlhHommey loStaHbogh qellu'be'bogh: {0}. ghItlhHom, paq chu' je qun pab ta'Ha'meH mIw.
-3825	{0} · choHmey leghlu'bogh: {1} · wuqta'ghachmey chu': {2}
+3823	choHmey luleghlu'bogh: {0}; wuqta'ghachmey chu': {1}; nuDlu'pu'bogh: {2}; tamey: {3}; choHmey luqellu'be'bogh: {4}.
+3824	Hal loStaHbogh ghItlhHommey luqellu'be'bogh: {0}. ghItlhHom, paq chu' je qun pab ta'Ha'meH mIw.
+3825	{0} · choHmey luleghlu'bogh: {1} · wuqta'ghachmey chu': {2}
 3826	choH ghomvamDaq tamey
-3827	tetlhvamDaq tamey choHmey neH qellu', 'ej choH tetlh nupmoHwI' pabnIS choHmeyvam. jIH 'ay' leghlu'bogh wuvbe'. bIlajchugh, paq chu' mu'mey pollu' 'ej wuqta'ghachmey qonlu'; Hal velqa' tlhaplu'be'. wa' mIw 'oH choH ghom naQ'e'; Data'Ha'chugh, wuqta'ghachmeyvam neH Data'Ha' 'ej latlh wuqta'ghachmey pollu'.
+3827	tetlhvamDaq tamey choHmey neH luqellu', 'ej choH tetlh nupmoHwI' lupabnIS choHmeyvam. jIH 'ay' leghlu'bogh luwuvbe'. bIlajchugh, paq chu' mu'mey lupollu' 'ej wuqta'ghachmey luqonlu'; Hal velqa' tlhaplu'be'. wa' mIw 'oH choH ghom naQ'e'; Data'Ha'chugh, wuqta'ghachmeyvam neH Data'Ha' 'ej latlh wuqta'ghachmey lupollu'.
 3828	qellu'bogh: choH tetlhDaq choHmey DawIvpu'bogh neH, DaH 'angchugh tetlh nupmoHwI'.
-3829	qellu'bogh: {0} taDaq choHmey leghlu'bogh. paq chu' pollu'.
+3829	qellu'bogh: {0} taDaq choHmey luleghlu'bogh. paq chu' pollu'.
 3830	paq chu' wuqta'ghach ghom: choHpa' yIlegh
-3831	qellu'bogh: Hoch ta tetlhvamDaq, tetlh nupmoHwI' pabbogh choHmey.
+3831	qellu'bogh: Hoch ta tetlhvamDaq, tetlh nupmoHwI' lupabbogh choHmey.
 3832	paq naQ nuDmeH mIw
 3833	nuDmeH tetlh nupmoHwI'
 3834	nuDlu'pu'
@@ -238,7 +238,7 @@
 3838	retlhDaq
 3839	juSlu'pu'
 3840	choH {0} / {1} · ta {2} / {3}
-3841	XHTML, CSS Hal je lo'lu'pu'bogh nuD: wa' tlhegh, ghIq tlhegh veb. mu'mey nuDmeH mIw 'oHbe'. He rap ghajchugh tamey, rarlu'; pImchugh ghItlh pongmey, laDmeH mIr pablu'. tlhegh mI'mey ghaj Hoch paq.
+3841	XHTML, CSS Hal je lulo'lu'pu'bogh nuD: wa' tlhegh, ghIq tlhegh veb. mu'mey nuDmeH mIw 'oHbe'. He rap lughajchugh tamey, lurarlu'; pImchugh ghItlh pongmey, laDmeH mIr pablu'. tlhegh mI'mey ghaj Hoch paq.
 3842	{0} · {1} choH
 3843	ta choHlu'pu'bogh
 3844	tavamDaq tlhegh choHlu'pu'bogh tu'lu'be'.
@@ -249,51 +249,51 @@
 3849	choHmey: {0} / {1}{2}
 3850	choH {0} · {1} · {2}
 3851	lughmoHghach
-3852	choH Seghmey lo'lu'pu'bogh poj BookProof…
-3853	choH cha' paq nuDmeH mIw. bIjaHpa', choH Seghmey tIpoSmoHqa'.
+3852	choH Seghmey lulo'lu'pu'bogh poj BookProof…
+3853	cha' paq nuDmeH mIw choHlu'pu'. bIjaHpa', choH Seghmey tIpoSmoHqa'.
 3854	nuDlu'bogh: {0} · Hal lo'lu'pu'bogh
 3855	nuDmeH DuHmey
-3856	nuDlu'bogh: {0}. Daq chIm buSHa'lu': {1}. tlheghHom So'lu'bogh buSHa'lu': {2}. mu'mey So'lu'bogh: {3}. Hal lo'lu'pu'bogh nuDlu'; ghItlhHommey loStaHbogh nuDlu'be'. HTML ghItlhvam / EPUB naQ: ghItlh jIH neH SeH.
-3857	nuDmeH DuHmey choHlu'pu' · Hal lo'lu'pu'bogh · ghItlhHommey pollu'pu'
+3856	nuDlu'bogh: {0}. Daq chIm buSHa'lu': {1}. tlheghHom So'lu'bogh buSHa'lu': {2}. mu'mey luSo'lu'bogh: {3}. Hal lo'lu'pu'bogh nuDlu'; loStaHbogh ghItlhHommey lunuDlu'be'. HTML ghItlhvam / EPUB naQ: ghItlh jIH neH SeH.
+3857	nuDmeH DuHmey luchoHlu'pu' · Hal lo'lu'pu'bogh · ghItlhHommey lupollu'pu'
 3858	 · le'
-3859	DaH mu'mey nuDmeH, {0} nuDlu'; Hal lo'lu'pu'bogh, ghItlhHommey je pollu'.
+3859	DaH mu'mey nuDmeH BookProof, {0} nuD; Hal lo'lu'pu'bogh, ghItlhHommey je lupollu'.
 3860	ngutlhmey
 3861	mu'mey
 3862	qellu'be'
 3863	bIng/bertlham QInHommey
-3864	ta pabtaHvIS choHmey tIghommoH
+3864	ta DapabtaHvIS choHmey tIghommoH
 3865	tlheghHom So'lu'bogh yIbuSHa'
-3866	mu'mey nuDlu'DI', U+00AD tlheghHom So'lu'bogh yIbuSHa'. tlheghHom motlh qellu'taH. HalDaq tlheghHommey So'lu'bogh pollu'.
+3866	mu'mey lunuDlu'DI', U+00AD tlheghHom So'lu'bogh yIbuSHa'. tlheghHom motlh qellu'taH. HalDaq tlheghHommey luSo'lu'bogh lupollu'.
 3867	Daq chIm yIbuSHa'
-3868	mu'mey neH tInuD, Daq chIm yInuDQo'. mu' veHmey, ngutlh tIn ngutlh mach je, mu'tlhegh Deghmey, mI'mey je qellu'taH. paq mu'mey, lablu'bogh Daq chIm je choHlu'be'.
-3869	mu'mey So'lu'bogh tIqel
-3870	CSS, HTML chutmey ngaqbogh BookProof So'chugh mu'mey, tIqel. ghunmey, tIgh ngoq je qellu'be'; not jo chu'lu', not jo Suqlu'.
+3868	mu'mey neH tInuD, Daq chIm yInuDQo'. mu' veHmey, ngutlh tIn ngutlh mach je, mu'tlhegh Deghmey, mI'mey je luqellu'taH. paq mu'mey, Daq chIm lablu'bogh je luchoHlu'be'.
+3869	mu'mey luSo'lu'bogh tIqel
+3870	mu'mey So'chugh CSS, HTML chutmey lo'laHbogh BookProof, tIqel. nIqHom, tIgh ngoq je luqellu'be'; not jo chu'lu', not jo Suqlu'.
 3871	qellu'
 3872	DuHmey · Hoch mu'mey
 3873	DuHmey · QInHommey
 3874	qech mu'mey
 3875	Hal choHmey
 3876	mu'mey
-3877	choH Seghmey DanuDmeH, mung paq, paq chu' je yIpoSmoH.
+3877	choH Seghmey DanuDmeH, mung paq, paq chu' je tIpoSmoH.
 3878	paq chu'Daq lughmoHghach lo'lu'pu'.
 3879	paq chu' rur lughmoHghach; paq choHlu'be'.
-3880	paq chu'Daq mung mu'mey cheghmoHlu'pu'.
-3881	nuDmeH ra' DawIvpu'bogh ta'taH BookProof…
-3882	paq chu' wuqta'ghachmey qonlu'pu'bogh: {0}; nuDlu'pu'bogh: {1}. wa'logh Data'Ha'chugh, wuqta'ghach ghom naQ Data'Ha'.
-3883	choHmey Daleghpu'bogh nuDlu'pu'. ta'Ha'meH mIw chu' chellu'be'.
-3884	nuDmeH tetlh nupmoHwI': {0}; nejlu'bogh: {1}; mu'mey nuDlu'bogh: {2}.
+3880	paq chu'Daq mung mu'mey lucheghmoHlu'pu'.
+3881	nuDmeH Qu' DawIvpu'bogh ta'taH BookProof…
+3882	paq chu' wuqta'ghachmey luqonlu'pu'bogh: {0}; nuDlu'pu'bogh: {1}. wa'logh Data'Ha'chugh, wuqta'ghach ghom naQ Data'Ha'.
+3883	choHmey Daleghpu'bogh lunuDlu'pu'. ta'Ha'meH mIw chu' chellu'be'.
+3884	nuDmeH tetlh nupmoHwI': {0}; nejlu'bogh: {1}; mu'mey lunuDlu'bogh: {2}.
 3885	pagh
 3886	nuDlu'bogh: {0}. DaH {1} choH 'ang tetlh. choH ghomvamDaq choHmey So'bogh tetlh nupmoHwI' tu'lu' je.
 3887	paq chu' pollu'pu'; wuqta'ghach qonlu'pu'.
 3888	paq chu' choHvam nuDlu'pu'.
-3889	nuv 'olpu'; PDF tenwal {0} · {1:yyyy-MM-dd HH:mm} UTC
+3889	'olpu' nuv; PDF tenwal {0} · {1:yyyy-MM-dd HH:mm} UTC
 3890	ngo' choHvam PDF 'olmeH QIn. tenwal mIllogh DanuDpu'DI', yI'olqa'.
 3891	{0}: {1}
-3892	lo'lu'pu'bogh nuDlu'pu' · paq chu' ghItlhHommey Samlu'be'pu'
+3892	Hal lo'lu'pu'bogh nuDlu'pu' · paq chu' ghItlhHommey luSamlu'be'pu'
 3893	choH {0} · {1} · lo'lu'pu'
 3894	paq chu' mu'mey pol 'ej nuDlu'pu'bogh choH 'oH 'e' qon; velqa' tlhaplu'be'.
 3895	yIlo' & veb
-3896	paq chu'Daq mu'mey lughmoHlu'pu'bogh ghItlh 'ej choH veb wIv (lughmoHghach → paq chu'); not mung paq choHlu'.
+3896	paq chu'Daq mu'mey lulughmoHlu'pu'bogh ghItlh 'ej choH veb wIv (lughmoHghach → paq chu'); not mung paq choHlu'.
 3897	{0} / {1}
 3898	choH {0} / {1} · {2} · {3} · {4}
 3899	yIloSmoH

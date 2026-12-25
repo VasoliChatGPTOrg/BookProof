@@ -1,4 +1,4 @@
-2401	vebvaD yIrar
+2401	Doch vebvaD yIrar
 2402	nav paq tlhegh chuq
 2403	HeH tlheghmey
 2404	HeHmey
@@ -39,14 +39,14 @@
 2439	'ay' tetlh Daq
 2440	ngutlh tammeH mIw
 2441	tlheghmey tIrar
-2442	cha' tenwal retlh
+2442	cha' tenwal tay'
 2443	paq tenwalmey
 2444	tenwal law'
 2445	nav beQ mIllogh
 2446	wa' tenwal
 2447	tlhegh mob SeHmeH mIw
-2448	DaH: paq chu'
-2449	nungpu'bogh: {0}
+2448	choHpu'DI': paq chu'
+2449	choHpa': {0}
 2450	tenwalmey pIm: {0} / {1}
 2451	nav paqvamDaq tu'be'lu'
 2452	rap Hoch tenwalmey
@@ -71,12 +71,12 @@
 2471	juvmeH mI'
 2472	pIrmuS tlhegh
 2473	yor tlhegh
-2474	loymeH chut
+2474	loymeH chutmey
 2475	yIchu'
 2476	HTML
 2477	mu' wavmeH mIw
 2478	nuDwI'
-2479	veb yIrar
+2479	Doch veb yIrar
 2480	tlhegh chuq
 2481	paq De'
 2482	wavwI'mey
@@ -109,7 +109,7 @@
 2509	poS
 2510	{0} · {1}
 2511	{0} mm
-2512	cha' tenwal retlhDaq HeHmey tItammoH
+2512	cha' tenwal tay'Daq HeHmey tItam
 2513	paq HeH tamlu'bogh
 2514	jojDaq
 2515	lang
@@ -123,15 +123,15 @@
 2523	ghItlh 'ItlhvaD · baghlu'
 2524	Dung
 2525	tIn
-2526	cha' HeH tam
+2526	HeHmey lutamlu'bogh
 2527	{1} taDaq lablu'pu': tenwalmey {0}.
-2528	{1} taDaq lablu'pu': nav beQmey {0}.
+2528	{1} taDaq lablu'pu': navmey beQ {0}.
 2529	PDF ghItlhbe'lu'pu': {0}
 2530	labmeH mIw botbogh Dochmey: {0}
 2531	nav paqvaD paq ngoghmey luchoHlu'pu'bogh: {0} (mu'mey {1}, paq nab {2}, tIgh {3}).
 2532	nav paqvam botbogh Doch tu'be'lu'.
 2533	ghItlhpa' nuDwI' QInmey
-2534	DuH ghomvam lo'taHvIS paq chu'vam nav paq Dochmey 'angbogh, 'ej Dochmey ghItlhlaHbe'bogh BookProof paq DuH ghom je pabtaHvIS. pagh choHlu'.
+2534	paqvam chu' nav paq Dochmey 'ang Qorwaghvam; DuH ghomvam lo'lu'. paq DuH ghom je pabtaHvIS, Dochmey ghItlhlaHbe'bogh BookProof 'ang je. pagh choHlu'.
 2535	nuDmeH De'Daq paq mu'mey yIchel
 2536	QInHom: {0}
 2537	paq tenwalmey ghItlh “PDF yIlab”.
@@ -139,51 +139,51 @@
 2539	tenwalmey lughItlhlu'bogh: {0} ({1} / {2}).
 2540	nuDmeH De' yIchoq…
 2541	ja'meH QIn yIchoq…
-2542	nav beQmey lughItlhlu'bogh: {0} ({1} / {2}).
+2542	navmey beQ lughItlhlu'bogh: {0} ({1} / {2}).
 2543	DuH ghom {0}: {1} tenwal, {2} nav beQ ({3} nav Dop).
 2544	nav paq: ghItlhpa' nuDmeH mIw
 2545	ghuH: {0}
 2546	juvmeH mI' teH 'angmeH, meyrI'Hommey mI' lugh ja'nIS jIH.
 2547	Dub
 2548	tenwal nab 'olwI' QInmey: {0}.
-2549	cha' Dop poQ nav ghomlu'bogh, 'ach wa' Dop neH ghItlh DuH ghom.
+2549	cha' Dop poQ navmey beQ luwolmoHlu'bogh, 'ach wa' Dop neH ghItlh DuH ghom.
 2550	tlhop
 2551	tenwal Hutlh nav paq.
-2552	nav beQDaq ghItlhmeH Daq chImmoH ghItlhmeH jan HeHmey; Daq tu'be'lu'choH.
-2553	nav beQvamDaq tenwalmeyvaD yapbe' Daq: 'oH lo' ghItlhmeH jan HeHmey, vIHmoHmeH mI'mey, pe'meH Deghmey je. nav beQ tInqu' pagh HeHmey machqu' yIwIv.
+2552	nav beQDaq ghItlhmeH Daq chImmoH ghItlhmeH jan HeHmey, vaj Daq tu'be'lu'.
+2553	navvam beQDaq tenwalmeyvaD yapbe' Daq: 'oH lo' ghItlhmeH jan HeHmey, vIHmoHmeH mI'mey, pe'meH Deghmey je. nav beQ tInqu' HeHmey machqu' ghap yIwIv.
 2554	mu'meyvaD Daq choqbe' HeHmey.
-2555	nav beQ ghItlhmeH jan HeHDaq tenwalmey HeH pe'lu'bogh je vIHmoH ghItlhmeH jan mI'mey: {0} × {1} mm poQ tenwalmey, 'ach ghItlhmeH Daq 'oH {2} × {3} mm'e'. mI'mey pagh ghItlhmeH jan HeHmey tImachmoH, pagh “nav yIteb” yIwIv; juvmeH mI' teH lo'lu'chugh, pagh choHlu'.
+2555	nav beQ ghItlhmeH jan HeHDaq tenwalmey HeH pe'lu'bogh je vIHmoH ghItlhmeH jan mI'mey: {0} × {1} mm poQ tenwalmey, 'ach ghItlhmeH Daq 'oH {2} × {3} mm'e'. mI'mey ghItlhmeH jan HeHmey ghap tImachmoH, pagh “nav yIteb” yIwIv; juvmeH mI' teH lo'lu'chugh, pagh choHlu'.
 2556	tenwal {0} / {1}
 2557	nav beQ ghItlhmeH Daq veH juS tenwal HeH pe'lu'bogh je.
-2558	juvmeH mI'chaj lo'taHvIS tenwalmeyvam qenglaHbe' nav beQ: wa' Dop tenwalmey HeH pe'lu'bogh je poQlu' {0} × {1} mm, 'ach ghItlhmeH Daq 'oH {2} × {3} mm'e'. nav beQ tInqu', tenwalmey puS, ghItlhmeH jan HeHmey machqu', HeH pe'lu'bogh 'ej machqu'bogh ghap yIwIv, pagh “nav yIteb” yIwIv; juvmeH mI' teH lo'lu'chugh, pagh choHlu'.
-2559	nav paq mIllogh ghuHmoHlI'…
+2558	juvmeH mI'chaj lo'taHvIS tenwalmeyvam qenglaHbe' nav beQ: {0} × {1} mm poQ wa' Dop tenwalmey HeH pe'lu'bogh je, 'ach ghItlhmeH Daq 'oH {2} × {3} mm'e'. nav beQ tInqu', tenwalmey puS, ghItlhmeH jan HeHmey machqu', HeH pe'lu'bogh 'ej machqu'bogh ghap yIwIv, pagh “nav yIteb” yIwIv; juvmeH mI' teH lo'lu'chugh, pagh choHlu'.
+2559	nav paq mIllogh chenmoHlI'…
 2560	{0} %
-2561	nav Dopmey 'anglaHbe' BookProof: wa' Dop tenwalmey HeH pe'lu'bogh je poQlu' {0} × {1} mm, 'ach {2} × {3} mm ghItlhlaH nav beQ.
+2561	nav Dopmey 'anglaHbe' BookProof: {0} × {1} mm poQ wa' Dop tenwalmey HeH pe'lu'bogh je, 'ach {2} × {3} mm ghItlhlaH nav beQ.
 2562	nav beQ {0} / {1}, {2}
-2563	{0} tenwal ghajbogh nav ghom chenmoHlaHbe' nav beQmey naQ; loS tenwal ghaj Hoch nav beQ. 4, 8, 12, 16 joq rurbogh mI' yIwIv.
-2564	tenwal juvmeH mI' ghajbogh nav lo'lu'chugh, HeH ghItlhlaHbe'bogh ghItlhmeH janDaq paw mu'mey. HeHmey tIn pagh nav beQ tIn yIwIv.
+2563	{0} tenwal ghajbogh nav ghom chenmoHlaHbe' navmey beQ; loS tenwal ghaj Hoch nav beQ. 4, 8, 12, 16 joq rurbogh mI' yIwIv.
+2564	tenwal juvmeH mI' ghajbogh nav lo'lu'chugh, ghItlhmeH jan HeHDaq paw mu'mey; pa' ghItlhlaHbe' jan. HeHmey tIn nav beQ tIn ghap yIwIv.
 2565	tenwal veH juSmoH nIH poS je tenwal vIHmoHmeH mI'; HurDaq mu'mey tu'lu'.
 2566	nav paq tenwalmey
-2567	mIllogh naQbe' · paq naQ ghuHmoHlI'…
+2567	mIllogh naQbe' · nav paq naQ chenmoHlI'…
 2568	{0}, ghItlhbe'lu'
 2569	chu'choHmoHlI'…
 2570	ghItlhlu': tenwalmey {0}
-2571	ghItlhlu': nav beQmey {0}
+2571	ghItlhlu': navmey beQ {0}
 2572	ghItlhlu': tenwalvam
-2573	ghItlhlu': nav beQvam
+2573	ghItlhlu': navvam beQ
 2574	paq DuH ghom
 2575	OPF tavo' paq De' yIlI'…
 2576	{0} tavo' nav paq De' lI'lu'pu': {1}.
 2577	lo'laHghachvam lo'laHbe' nav paq: {0}.
 2578	mu'mey lurgh
-2579	mIllogh Delbogh mu'mey Dachbogh mIllogh De'vo' yIlan
+2579	Dachchugh mIllogh Delbogh mu'mey, mIllogh De'vo' tIlan
 2580	Dub vIHmoHmeH mI' SaS
 2581	Dub lughmoHmeH mI': waHmeH nav beQ yIghItlh, tlhop Dub je chuq yIjuv, 'ej lurgh Dopvo' mI'vetlh yIghItlh. nIHDaq bIngDaq je Dub vIHmoH + mI'mey.
 2582	Dub vIHmoHmeH mI' chong
 2583	baghmeH HeH
 2584	mu'tlhegh ghom joj tlhegh chIm yIlan
 2585	tlhegh chIm chuq chong
-2586	mu'tlhegh ghom chImmey 'utbe'bogh tIteq
+2586	'utbe'bogh mu'tlhegh ghommey chIm tIteq
 2587	HeH pe'lu'bogh
 2588	wavwI'mey tIlan; DoS tlhopDaq (XPath)
 2589	tamey tIlegh…
@@ -195,28 +195,28 @@
 2595	nav paqDaq: mu'tlhegh ghom joj tlhegh chIm {0} em
 2596	nav paqDaq: paq tlhegh chuq motlh, {0} × ngutlh juvmeH mI'
 2597	nav paqDaq: tlhegh chuq {0} pt
-2598	nav paqDaq: tlhegh chuq {0} × ngutlh juvmeH mI', ravDaq SallaHmoHlu'pu'
+2598	nav paqDaq: tlhegh chuq {0} × ngutlh juvmeH mI', ravDaq SalmoHlu'pu'
 2599	nav paqDaq: mu'tlhegh ghom joj Daq chIm tu'be'lu'
 2600	nav paqDaq: tlhegh chuq {0} × ngutlh juvmeH mI'
-2601	rItlhmeyDaj polbogh paq tIgh mu'tlhegh ngajmey, wavbe'mo' nav paq: {0}
-2602	paq tlhegh chuqmey ravvaD nuDbe'lu'bogh, ngutlh juvmeH mI' lo'be'mo': {0}
-2603	paq chutmey tIghmey je tlhegh chuqmey ravDaq SalmoHlu'pu'bogh: {0}; choHbe'lu' paqDaq
+2601	rItlhmeychaj polbogh paq tIgh mu'tlheghmey ngaj, wavbe'mo' nav paq: {0}
+2602	paq tlhegh chuqmey: ngutlh juvmeH mI' lo'be'mo', rav lo'taHvIS lunuDbe'lu': {0}
+2603	ravDaq paq chutmey tIghmey je tlhegh chuqmey luSalmoHlu'pu'bogh: {0}; paqDaq choHbe'lu'
 2604	nav paqDaq: Hoch mu'tlhegh ghom Dung bIng je Daq chIm
-2605	nav paqvo' tIgh Doch De' teqlu'bogh: {0}; choHbe'lu' paqDaq
+2605	nav paqvo' tIgh Doch De' teqlu'bogh: {0}; paqDaq choHbe'lu'
 2606	QaptaHvIS {0}, nav paqDaq lo'be'lu'
 2607	velqa'mey
-2608	paq tlhop SaS chong je yIpol
-2609	mu'mey DaqDaq tamwI' mIllogh lan 'ej SaSDaj chongDaj je pol; mevlu'chugh, Daq teb mIllogh. paq tlhop motlh ghItlhlu'DI' paq tIgh lo'lu'.
+2608	paq tlhop chuqmey tay' tIpol
+2609	mu'mey DaqDaq tamwI' mIllogh lan 'ej chuqmeyDaj tay' pol; mevlu'chugh, Daq teb mIllogh. paq tlhop motlh ghItlhlu'DI' paq tIgh lo'lu'.
 2610	paq tlhop tamwI' mIllogh
 2611	De'wI'vamDaq PNG, JPEG, GIF, WebP ta ghap; nav paqDaq neH lo'lu': HeDaj pol DuH ghom, 'ach jInmolDaq EPUB paqDaq joq mIllogh lanbe'lu'. paq tlhop motlh choH “paq tlhop”; maqmeH vummeH pa'Daq tu'lu'.
 2612	paq tlhop
 2613	nav vIHmoHmeH mI'
-2614	pe'meH Deghmey, ghommeH Deghmey je
+2614	pe'meH Deghmey, wolmoHmeH Deghmey je
 2615	mIlloghDaq rarwI'mey tIper
 2616	choHmeH mIw jojmey tIpol
 2617	PDF machmoHbe'lu'bogh
 2618	OCR tlhegh bertlham tlheghHommey tItI'
-2619	tlhegh bertlhamDaq tlheghHom wavbogh mu'mey rar.
+2619	tlhegh bertlhamDaq mu'mey wavpu'bogh tlheghHom rar.
 2620	'ay' pongmey luperbe'lu'bogh tInej
 2621	ghItlh @page HeHmey tIlo'
 2622	potlh paq @page HeHmey; Dachchugh bIH, DuH ghom HeHmey lulo'lu'.
@@ -225,13 +225,13 @@
 2625	ngutlh Segh ghomvam yIlan
 2626	ngutlh Segh lanlu'meH chaw'Daj pabnISlu'.
 2627	Hal ngutlh ngoq
-2628	Hal lI'lu'DI' lo'lu'; EPUB poSbogh mu'mey lulaDqa'be'lu'.
-2629	ngutlh chImmey lo'bogh 'elmoHghach yItam: CSS
+2628	Hal lI'lu'DI' lo'lu'; EPUB poS mu'mey lulaDqa'be'lu'.
+2629	ngutlhmey chIm lo'bogh 'elmoHghach yItam: CSS
 2630	tlhegh chuq le' (0 = nIteb)
-2631	jojDaq CSS mu'tlhegh ngajmey tInaQmoH
-2632	CSS latlh (nav paq neH)
+2631	jojDaq CSS mu'tlheghmey ngaj tInaQmoH
+2632	latlh CSS (nav paq neH)
 2633	nav paqDaq neH lo'lu'; paq tIgh tetlhmey luchoHbe'lu'.
-2634	HeHmey nep qaSqa'bogh tIteq
+2634	qaSqa'bogh HeHmey nep tIteq
 2635	ngutlh Segh ghom motlh
 2636	rItlhmey tIteq
 2637	float tIghmey tIteq
@@ -239,7 +239,7 @@
 2639	HeHmey tIteq
 2640	padding tIghmey tIteq
 2641	mu'mey motlh ngutlh Segh
-2642	ngutlh rarlu'bogh tIlo'
+2642	ngutlhmey lurarlu'bogh tIlo'
 2643	pIrmuS tlhegh Segh
 2644	pIrmuS tlhegh chuq
 2645	pIrmuS tlhegh chovnatlh
@@ -256,7 +256,7 @@
 2656	tenwal law' lanmeH nab lo'lu'DI': nav beQ DopDaq tenwal mIrmey mI'.
 2657	baghmeH qoD HeH
 2658	qoD HeH Daq
-2659	“yorDaq” wIvlu'chugh, Hoch tenwal Dung HeHDaq baghmeH qoD HeH chellu'; yorDaq baghlu'bogh paqvaD 'oH.
+2659	“yorDaq” wIvlu'chugh, Hoch tenwal Dung HeHDaq baghmeH qoD HeH chellu'; yorDaq paq baghlu'chugh yIlo'.
 2660	ghItlhmeH jan HeH motlh
 2661	yor tlhegh Segh
 2662	yor tlhegh chuq
@@ -271,9 +271,9 @@
 2671	motlh {0}
 2672	{0}; mung: laDmeH jan
 2673	Hal jan DuH ghom
-2674	Hal juvmeH mI'mey jan lo'bogh yajmeH mIw.
+2674	jan lo'bogh Hal juvmeH mI'mey yajmeH mIw.
 2675	tlhe'bogh ngutlh Deghmey tIghov
-2676	Unicode ngutlh rarlu'bogh tIpol
+2676	Unicode ngutlhmey lurarlu'bogh tIpol
 2677	'ay' pong mu'tlhegh ghom veb je yIrar
 2678	mu'tlhegh ghommey tIwavQo'
 2679	tlhegh joj chuq
@@ -284,17 +284,17 @@
 2684	tIghmey bIH HeH ghommey'e', nav chutmey bIHbe'. HeH DachoHchugh, le'choH HeHmey. qoD HeHDaq baghmeH qoD HeH chellu', pagh Dung HeHDaq, yorDaq 'oHtaHchugh.
 2685	qonwI' tamwI'
 2686	chImchugh, paq De' lo'lu'.
-2687	qonwI' SIrgh tamwI'
+2687	qonwI' patlh tamwI'
 2688	chImchugh, paq De' lo'lu'.
 2689	Delbogh mu'mey tamwI'
 2690	chImchugh, paq De' lo'lu'.
 2691	ISBN tamwI'
 2692	chImchugh, paq De' lo'lu'.
 2693	Hol tamwI'
-2694	chImchugh, paq De' lo'lu'. PDF Hol pong tenwal Hol je 'oH; paq mu'mey nabmeH wavmeH je Holchaj lo'lu'.
+2694	chImchugh, paq De' lo'lu'. PDF Hol pong tenwal Hol je 'oH; paq mu'mey nabmeH 'ej wavmeH Holchaj lo'lu'.
 2695	paq De' tenwal yIlan
 2696	chenmoHwI' tamwI'
 2697	chImchugh, paq De' lo'lu'.
 2698	maqmeH jaj tamwI'
-2699	chImchugh, paq De' lo'lu'. jaj 2026-05-01, 2026-05, 2026 ghap rurbogh; PDF chenmoHmeH jaj 'oH.
+2699	chImchugh, paq De' lo'lu'. 2026-05-01, 2026-05, 2026 ghap rurbogh jaj yIghItlh; PDF chenmoHmeH jaj 'oH.
 2700	maqwI' tamwI'

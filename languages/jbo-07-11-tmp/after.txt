@@ -1,0 +1,93 @@
+07 1813 | sitna pa | 7 sitna p
+07 1831 | datni papri pa/pa | 12 datni papri 
+07 1837 | tcidu pa | 7 tcidu p
+07 1891 | datni papri pa | 13 datni papri p
+07 1934 | datni papri pa/pa | 12 datni papri 
+07 1951 | datni papri pa | 13 datni papri p
+07 1951 | datni pa | 7 datni p
+07 1958 | datni papri pa | 13 datni papri p
+07 1958 | datni pa | 7 datni p
+07 1965 | dacti datni papri pa | 19 dacti datni papri p
+07 1967 | datni papri pa | 13 datni papri p
+08 2108 | lo javni be fi la'o gy. abc .gy. be'o po'u zoi gy. abc .gy. pu sisti .i lo temci be lo nu pilno lo javni morna po'u zoi gy. abc .gy. ku'o pa lerpoi cu zmadu la'o gy. abc .gy. | 158 ku'o pa lerpoi cu zmadu l
+08 2143 | pa mm | 3 pa 
+08 2206 | pa px | 3 pa 
+08 2206 | pa ppi | 3 pa 
+08 2207 | pa ppi | 3 pa 
+08 2215 | steci pa | 7 steci p
+08 2216 | dinju platu (ARCH) | 12 dinju platu 
+08 2218 | kadno (CAN/CGSB) | 6 kadno 
+08 2220 | jungo (GB/T 148) | 6 jungo 
+08 2221 | xatra vasru (C, DL) | 12 xatra vasru 
+08 2222 | datni A porsi | 8 datni A 
+08 2223 | datni B porsi | 8 datni B 
+08 2224 | na'e se katna datni (RA, SRA) | 20 na'e se katna datni 
+08 2225 | ponjo (datni B porsi) | 6 ponjo 
+08 2228 | la .sverigen. (SIS) | 4 la .
+08 2263 | papri pa | 7 papri p
+08 2265 | krasi pa | 7 krasi p
+08 2265 | se bregau jalge pa | 17 se bregau jalge p
+08 2266 | [pa na'e porpi canlu] | 0 
+08 2275 | ASCII to na'e mulno toi | 0 
+08 2285 | cicero | 2 ci
+08 2302 | datni-8859-2 | 0 
+08 2303 | datni-8859-5 | 0 
+08 2309 | mm | 0 
+08 2319 | A-2b | 0 
+08 2320 | A-2u | 0 
+08 2321 | UA-1 | 0 
+08 2343 | UTF-16 | 0 
+08 2344 | UTF-8 | 0 
+08 2346 | Windows-1250 | 0 
+08 2347 | Windows-1251 | 0 
+08 2348 | Windows-1252 | 0 
+09 2458 | pa px, pa | 8 pa px, p
+09 2503 | gapru pa | 7 gapru p
+09 2503 | pritu pa | 7 pritu p
+09 2503 | cnita pa | 7 cnita p
+09 2503 | zunle pa pa | 10 zunle pa p
+09 2506 | gapru pa/pa | 6 gapru 
+09 2506 | bartu pa/pa | 6 bartu 
+09 2506 | cnita pa/pa | 6 cnita 
+09 2506 | nenri pa/pa | 6 nenri 
+09 2507 | gapru pa | 7 gapru p
+09 2507 | bartu pa | 7 bartu p
+09 2507 | cnita pa | 7 cnita p
+09 2507 | nenri pa pa | 10 nenri pa p
+09 2511 | pa mm | 3 pa 
+09 2517 | gapru / pritu ja bartu / cnita / zunle ja nenri .i ti se cmene tcaci gi'e na pelji catni javni .i lo pamoi xamei cu cmima lo korcanlu liste pe la'o gy. abc .gy. | 6 gapru 
+09 2518 | Office 2003 | 0 
+09 2570 | papri pa | 7 papri p
+09 2571 | spisa pelji pa | 13 spisa pelji p
+09 2592 | facki fi lo ckupau (datni) | 19 facki fi lo ckupau 
+09 2621 | pilno lo @page korcanlu pe lo selci'a | 9 pilno lo 
+09 2629 | basygau lo cfacanlu pe datni lo lerfu cfacanlu | 38 acanlu pe datni lo lerfu 
+09 2676 | ralte lo jorne lerfu pe datni | 24 ralte lo jorne lerfu pe 
+10 2725 | vimcu ji'a lo drata selkai pe datni | 30  ji'a lo drata selkai pe 
+10 2732 | pixra mokca denmi to DPI .i li no krasi toi | 21 pixra mokca denmi to 
+10 2733 | ni xamgu fa lo se galfi pixra pe datni | 33  fa lo se galfi pixra pe 
+10 2766 | lo javni pe @page | 12 lo javni pe 
+10 2767 | lo javni pe p | 12 lo javni pe 
+10 2768 | lo javni pe html ja body | 12 lo javni pe 
+10 2771 | cfari tcidu stuzi (datni) | 18 cfari tcidu stuzi 
+10 2775 | se krasi lo datni pe lo cukta (pa) | 30 asi lo datni pe lo cukta 
+10 2786 | pa .i ki'u bo la'o gy. abc .gy. cu se curmi .i la'o gy. abc .gy. pe lo javni selcmi na se pilno | 90 pe lo javni selcmi na se 
+10 2787 | pa .i ki'u bo la'o gy. abc .gy. cu se curmi .i la'o gy. abc .gy. pe lo javni selcmi na se pilno | 90 pe lo javni selcmi na se 
+10 2793 | datni pe lo pamoi senta | 18 datni pe lo pamoi 
+10 2794 | datni pe lo remoi senta | 18 datni pe lo remoi 
+10 2795 | datni pe lo cimoi senta | 18 datni pe lo cimoi 
+10 2956 | linji pa | 7 linji p
+10 2973 | cnita notci pa | 13 cnita notci p
+10 2979 | notci pa | 7 notci p
+11 3055 | lo valsi lerfu cipra .e lo gerna cipra na se gasnu va'o lo nu lo sabji na'e bredi | 76 va'o lo nu lo sabji na'e 
+11 3068 | pamoi stuzi pa | 13 pamoi stuzi p
+11 3068 | krefu stuzi pa | 13 krefu stuzi p
+11 3090 | lerfu ciste pa | 13 lerfu ciste p
+11 3090 | se stidi pa | 10 se stidi p
+11 3090 | krasi stuzi pa | 13 krasi stuzi p
+11 3102 | bangu pa | 7 bangu p
+11 3202 | EPUBCheck | 0 
+11 3203 | prina / datni | 6 prina 
+11 3220 | skari tai #RRGGBB | 10 skari tai 
+11 3224 | xinmo (pa) | 6 xinmo 
+1531 92

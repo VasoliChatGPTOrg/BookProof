@@ -113,3 +113,4 @@ Written from memory of the CLL and the gismu list, without a parser and without 
 | tolmifygau | to'e mifra gasnu | x1 decodes x2 (blocks 13 to 18) |
 | toljundi | to'e jundi | x1 ignores x2 (blocks 13 to 18) |
 | cibmei, relmei | ci mei, re mei | threesome, pair; three-way, two-way (blocks 13 to 18) |
+| jetycipra | jetnu cipra | x1 verifies x2 by x3; `se jetycipra` is verified (blocks 07 and 12) |
