@@ -13,6 +13,7 @@ public partial class App : Application
     // Text presenters can request $Default before inheriting a control's font.
     // Always resolve that request to a bundled font, including on font-minimal desktops.
     public static AppBuilder ConfigureFonts( AppBuilder builder ) => builder.WithInterFont()
+        .ConfigureFonts( InterfaceFonts.Register )
         .With( new FontManagerOptions
         {
             DefaultFamilyName = "fonts:Inter#Inter"

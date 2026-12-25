@@ -17,14 +17,6 @@ public static class InterfacePresentation
     public static void Apply( Application application, InterfaceLocale locale )
     {
         application.Resources[ DirectionResource ] = locale.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        // The bundled font is the theme's own choice, so only another script replaces it.
-        if ( InterfaceFonts.Installed( locale.Script ) is null )
-        {
-            application.Resources.Remove( FontResource );
-        }
-        else
-        {
-            application.Resources[ FontResource ] = InterfaceFonts.Family( locale.Script );
-        }
+        application.Resources[ FontResource ] = InterfaceFonts.Family( locale.Script );
     }
 }
