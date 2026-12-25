@@ -1,7 +1,7 @@
 1	HTML
 2	+ {0}  {1}
 3	− {0}  {1}
-4	Aniia uruuaēšta karša nōiṱ disiieiṇte: {0}.
+4	Aniie uruuaēšta karša nōiṱ disiieiṇte: {0}.
 5	Aṇtarə paδəm yujiia
 6	Paitizaṇtō · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 7	Apaspātō · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -12,9 +12,9 @@
 12	font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green
 13	Vīciθrəm
 14	Upadišta uruuaēsa: {0}. Gərəpta haṇdāmąn: {1}. Uruuaēšta nipixšta: {2}. Uruuaēsa yą paēsō.naskō tauruuaiieiti: {3}.
-15	Tkaēša tacəṇti yaθa aṇtarə hąmārəm hištəṇti. Vīspō tkaēšō paēsō upadātəm uruuaēsaiieiti haṇdāmanąm yā hē vīciθrəm vīcinaiti aṇtarə mąθrō.nipixšta Vīrāstahe; naēciš paēsō.naskō vīrāδiieite, naēciṱ ābairiieite, naēciṱ tacaiti. Auuarəšta taxtiš naēciṱ uruuaēsaiieiti; “Vərəziia” paitizaṇtą uruuaēsą nipaēsaiti aēuua gāmana, yim “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
-16	Yuxta ratuparštōiš nidāitiš aṇtarə.karša paēsā̊ nōiṱ paitizanaiti, aθa “Vərəziia” apaspaiiieite; paoirīm dīš paitizana aṇtarə ratuparštōiš nidāitīm.
-17	paēsō upadātəm
+15	Tkaēša tacəṇti yaθa aṇtarə hąmārəm hištəṇti. Vīspō tkaēšō style upadātəm uruuaēsaiieiti haṇdāmanąm yā hē vīciθrəm vīcinaiti aṇtarə mąθrō.nipixšta Vīrāstahe; naēciš paēsō.naskō vīrāδiieite, naēciṱ ābairiieite, naēciṱ tacaiti. Auuarəšta taxtiš naēciṱ uruuaēsaiieiti; “Vərəziia” paitizaṇtą uruuaēsą nipaēsaiti aēuua gāmana, yaṱ “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
+16	Yuxta ratuparštōiš nidāitiš aṇtarə.karša paēsā̊ nōiṱ paitizanaiti, aθa “Vərəziia” apaspaiieite; paoirīm dīš paitizana aṇtarə ratuparštōiš nidāitīm.
+17	style upadātəm
 18	nōiṱ fraoxtəm
 19	Paitizaṇtō · {0}. {1} · {2} · {3}: {4} → {5}
 20	Nōiṱ tauuaiti paitizaṇtə̄e · {0}. {1} · {2} · {3}: baṇdō aṇtarə {5} auui “{4}” daēsaiieiti
@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Vīciθrəm XPath vā
 25	Upadišta uruuaēsa: {0}. Gərəpta haṇdāmąn: {1}. Uruuaēšta nipixšta: {2}. Uruuaēsa yōi baṇdəm scaṇdaiieiṇti: {3}.
-26	Tkaēša tacəṇti yaθa aṇtarə hąmārəm hištəṇti. Vīspō tkaēšō haṇdāmąn gəuruuaiieiti aṇtarə tanūm mąθrō.nipixštanąm Vīrāstahe, CSS vīciθra XPath uxδa vā, yaṱ haca / fratacaiti (nāmąn haṇdāmanąm h: parō barəṇti), uta nąma uruuaēsaiieiti, aiβiuuaŋhaiieiti, vīuuaŋhaiieiti, apabaraiti vā, aēuuəm upadātəm uruuaēsaiieiti vā. Vīciθra nipixšta framarəṇti yaθa həṇti parō vīspą tkaēšą. Tacō.nipixšta, jasō.zaiia, aṇtarə.dātō mąθrō uta dūire paitidaēsa apaspaiiieiṇte, uta uruuaēsō yō baṇdəm scaṇdaiieiti nōiṱ tauuaiti paitizaṇtə̄e. Auuarəšta taxtiš naēciṱ uruuaēsaiieiti; “Vərəziia” paitizaṇtą uruuaēsą nipaēsaiti aēuua gāmana, yim “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
+26	Tkaēša tacəṇti yaθa aṇtarə hąmārəm hištəṇti. Vīspō tkaēšō haṇdāmąn gəuruuaiieiti aṇtarə tanūm mąθrō.nipixštanąm Vīrāstahe, CSS vīciθra XPath uxδa vā, yaṱ haca / fratacaiti (nāmąn haṇdāmanąm h: parō barəṇti), uta nąma uruuaēsaiieiti, aiβiuuaŋhaiieiti, vīuuaŋhaiieiti, apabaraiti vā, aēuuəm upadātəm uruuaēsaiieiti vā. Vīciθra nipixšta framarəṇti yaθa həṇti parō vīspą tkaēšą. Tacō.nipixšta, jasō.zaiia, aṇtarə.dātō mąθrō uta dūire paitidaēsa apaspaiieiṇte, uta uruuaēsō yō baṇdəm scaṇdaiieiti nōiṱ tauuaiti paitizaṇtə̄e. Auuarəšta taxtiš naēciṱ uruuaēsaiieiti; “Vərəziia” paitizaṇtą uruuaēsą nipaēsaiti aēuua gāmana, yaṱ “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
 27	(apabərətəm)
 28	Aiβi.gātuš
 29	Haṇdāmąn š́āuuaiia, yā ciθrahe vīciθrəm vīcinaiti, parō, pasca, aṇtarə vā aēuuəm haṇdāma, yaṱ aiβi.gātə̄uš vīciθrəm vīcinaiti aṇtarə haməm nipixštəm. CSS vīciθrəm XPath uxδəm vā, yaṱ haca / ( vā fratacaiti, paitizanaite. Auuarəšta taxtiš naēciṱ uruuaēsaiieiti; ID haδa haṇdāmə̄nīš š́auuaite, aθa baṇda hištəṇti.
@@ -38,7 +38,7 @@
 38	Parō aiβi.gātūm
 39	Paoiriie gātuuō aiβi.gātə̄uš
 40	Ustəme gātuuō aiβi.gātə̄uš
-41	Framita š́ūitaiiō
+41	Framitā̊ š́ūitaiiō
 42	Š́auuaite haṇdāmąn: {0}, aṇtarə nipixšta: {1}.
 43	aiβi.gātuš frāiiō aēuuahmāṱ haṇdāmanō vīcinaiti
 44	aiβi.gātuš aṇtarə š́ūtəm haṇdāma hištaiti
@@ -58,8 +58,8 @@
 58	Ciθrəm haδa paitizaṇtāiš uruuaēsāiš
 59	Ciθrəm parō
 60	Uruuaēsō {0} tkaēšahe “{1}” aṇtarə {2}: {3}.
-61	Uruuaēsō {0} tkaēšahe “{1}” aṇtarə {2}: {3}. Mąθrəm framaraiti yim uruuaēsa {4} nipaēsəṇti, aθa haδa auuaēibiiō aēuua paitizanaite uta disiieite yaθra būnō mąθrō hištaiti.
-62	Uruuaēsəm gəuruuaiia, yaθa hē ciθrəm parō pasca ca haṇdarəsāhi.
+61	Uruuaēsō {0} tkaēšahe “{1}” aṇtarə {2}: {3}. Mąθrəm framaraiti yim uruuaēsa {4} nipaēsəṇti, aθa haδa auuāiš aēuua paitizanaite uta disiieite yaθra būnō mąθrō hištaiti.
+62	Uruuaēsəm gəuruuaiia, yaθa hē ciθrəm parō pascaca haṇdarəsāhi.
 63	Ciθrəm yaθa nipixštəm
 64	Auuarəšta taxtiš
 65	{0} {1}
@@ -88,7 +88,7 @@
 88	Viṇda
 89	Tkaēšō.framānəm
 90	Tkaēšəm apabara
-91	Haca ana paitištāiia
+91	Ana paitištāiia
 92	{0}. {1}
 93	{0} · uruuaēsa: {1}, haṇjamana: {2}
 94	{0} (ayuxtō)
@@ -99,7 +99,7 @@
 99	Hauruua vacā̊ aēuua
 100	Tkaēšą uzbara
 101	Uzbərəta tkaēša: {0}, auui {1}.
-102	Tkaēša yaθa aṇtarə hąmārəm hištəṇti upairi mąθrəm mąθrō.nipixštanąm Vīrāstahe tacəṇti, nōiṱ yauuaēca upairi upadaxšta. Auuarəšta taxtiš naēciṱ uruuaēsaiieiti; “Vərəziia” paitizaṇtą uruuaēsą nipaēsaiti aēuua gāmana, yim “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
+102	Tkaēša yaθa aṇtarə hąmārəm hištəṇti upairi mąθrəm mąθrō.nipixštanąm Vīrāstahe tacəṇti, nōiṱ yauuaēca upairi upadaxšta. Auuarəšta taxtiš naēciṱ uruuaēsaiieiti; “Vərəziia” paitizaṇtą uruuaēsą nipaēsaiti aēuua gāmana, yaṱ “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
 103	Tkaēšą ābara
 104	Ābərəta tkaēša: {0}, haca {1}; auuarəštąm taxtīm bitīm tacaiia.
 105	Tkaēša nōiṱ uzbərəta: {0}
@@ -115,20 +115,20 @@
 115	 
 116	; 
 117	{0}: {1}
-118	Baēšaza OCR mąθrahe upadaēsaiieiti aṇtarə vīspa mąθrō.nipixšta Vīrāstahe. Vīspō tkaēšō ayuxtō asti vīspəm ā ahmāṱ yaṱ dim yujiiāhi, uta uruuaēsəm aēuua auuaθra upadaēsaiieiti yaθra dim vīkaiiō upastauuaiti. Aiβiuuacā̊, baṇda uta tusiia daxšta yā arəθəm dāraiieiṇti dərəta hištəṇti. Parō.darəštiš haṇtaštīš Vīrāstahe hē ca raθβiia upakaršta framaraiti. Vīspąm upadištīm haδa vīkaiia aiβiuuaēna, pascaēta paitizaṇtā̊ aēuua gāmana vərəziia, yim “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
+118	Baēšaza OCR mąθrahe upadaēsaiieiti aṇtarə vīspa mąθrō.nipixšta Vīrāstahe. Vīspō tkaēšō ayuxtō asti vīspəm ā ahmāṱ yaṱ dim yujiiāhi, uta uruuaēsəm aēuua auuaθra upadaēsaiieiti yaθra dim vīkaiiō upastauuaiti. Aiβiuuacā̊, baṇda uta tusiia daxšta yā arəθəm dāraiieiṇti dərəta hištəṇti. Parō.darəštiš haṇtaštīš Vīrāstahe hēca raθβiia upakaršta framaraiti. Vīspąm upadištīm haδa vīkaiia aiβiuuaēna, pascaēta paitizaṇtā̊ aēuua gāmana vərəziia, yaṱ “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
 119	ASCII vacō.rāštiš (haδa ziiānaiia)
-120	Nipaēsą haδa daxštāiš ASCII nipaēsāiš nipaēsaiti, yaθa đ yaθa dj uta ß yaθa ss. Vīspō uruuaēsō ziiānąm baraiti uta zaēnō dāraiieiti; vacō yeŋ́he ASCII vacō.rāštiš nōiṱ asti, yaθa Kirirąm vacō, hištaiti yaθa nipixštəm.
+120	Nipaēsą haδa daxštāiš ASCII nipaēsāiš nipaēsaiti, yaθa đ yaθa dj uta ß yaθa ss. Vīspō uruuaēsō ziiānąm baraiti uta zaēnō dāraiieiti; vacō yeŋ́he ASCII vacō.rāštiš nōiṱ asti, yaθa Kirirəm vacō, hištaiti yaθa nipixštəm.
 121	{0} ⚠
 122	Sərba: Kirira auui Hrōmąm
-123	Tašānō mąθrəm vīspanąm mąθrō.nipixštanąm Vīrāstahe hamō.kərənaoiti, nōiṱ yauuaēca hē upadaxšta, upadāta, aiβiuuacā̊, dātəm, gātūš vā. Parō.darəštiš haṇtaštīš Vīrāstahe hē ca raθβiia upakaršta framaraiti; vīspəm uruuaēsəm aiβiuuaēna uta paitizaṇtą aēuua gāmana vərəziia, yim “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
+123	Tašānō mąθrəm vīspanąm mąθrō.nipixštanąm Vīrāstahe hamō.kərənaoiti, nōiṱ yauuaēca hē upadaxšta, upadāta, aiβiuuacā̊, dātəm, gātūš vā. Parō.darəštiš haṇtaštīš Vīrāstahe hēca raθβiia upakaršta framaraiti; vīspəm uruuaēsəm aiβiuuaēna uta paitizaṇtą aēuua gāmana vərəziia, yaṱ “Apauuərəziia” paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
 124	Hamō.kərətiš
 125	Sərba: Hrōma auui Kirirąm
-126	Nipixštąnąm tkaēšanąm anu tacaiti nōiṱ haδa vīmanaŋha.
-127	Vīspą uxδō.daxšta, “…” uta darəγō.karšą ASCII nipaēsāiš nipaēsaiti, aēibiiō zaiiaēibiiō yā naēciṱ aniiaṱ paitizanəṇti.
+126	Nipixštą tkaēšą anu tacaiti nōiṱ haδa vīmanaŋha.
+127	Vīspą uxδō.daxšta, “…” uta darəγō.karšą ASCII nipaēsāiš nipaēsaiti, aēibiiō zaiiaēibiiō yā naēciṱ ainiiaṱ paitizanəṇti.
 128	Huška skəṇdō.daxšta
-129	Hauruua vacā̊ mąθrahe uruuaēsaiieiti yeŋ́he hizuua Sərba asti. Mąθrō ainiiaiiā̊ hizuuaiiā̊, aniia vacā̊, Hrōma mara, dātəm uta gātauuō hištəṇti yaθa nipixšta; vīmanō lj, nj, dž vā, Hrōmō vā marō yō x́iiāṱ, haδa zaēnaŋha uruuaēsiieite.
-130	Uxδō.daxšta, “’”, darəγō.karšą uta “…” nipaēsaiti yaθa hizuua kahmāiciṱ mąθrahe dīš nipaēsaiti: „…“ Sərbaiia, “…” Iŋgiraiia. Mąθrō nōiṱ haδa hizuuaiia naskahe hizuuąm hacaite; daxštəm nōiṱ haδa haša hištaiti yaθa nipixštəm.
-131	Cistiuuaiti skəṇdō.daxšta
+129	Hauruua vacā̊ mąθrahe uruuaēsaiieiti yeŋ́he hizuua Sərba asti. Mąθrō ainiiaiiā̊ hizuuaiiā̊, ainiia vacā̊, Hrōma mara, dātəm uta gātauuō hištəṇti yaθa nipixšta; vīmanō lj, nj, dž vā, Hrōmō vā marō yō x́iiāṱ, haδa zaēnaŋha uruuaēsiieite.
+130	Uxδō.daxšta, “’”, darəγō.karšą uta “…” nipaēsaiti yaθa hizuua kaheciṱ mąθrahe dīš nipaēsaiti: „…“ Sərbaiia, “…” Iŋgiraiia. Mąθrō nōiṱ haδa hizuuaiia naskahe hizuuąm hacaite; daxštəm nōiṱ haδa haša hištaiti yaθa nipixštəm.
+131	Cistiuuąn skəṇdō.daxšta
 132	Mąθrəm yō naēcīm hizuuąm framraoiti aipi uruuaēsaiia
 133	Uruuaēsō {0} ({1}) aṇtarə {2}: {3}. {4}
 134	{0} · {1}
@@ -137,7 +137,7 @@
 137	Parō.darəštiš
 138	Uruuaēsanąm parō.darəštīm tacaiia, yaθa dīš vaēnāhi. Naēciṱ uruuaēsiieite, vīspəm ā ahmāṱ yaṱ paitizaṇtą vərəziiāhi.
 139	Haṇtaštaiiō Vīrāstahe framairiieiṇte…
-140	Varəna uruuaēšta pasca parō.darəštīm. Bitīm dąm tacaiia, yaθa aēšąm varənanąm uruuaēsą vaēnāhi.
+140	Varəna uruuaēšta pasca parō.darəštīm. Bitīm dim tacaiia, yaθa aēšąm varənanąm uruuaēsą vaēnāhi.
 141	Upadišta uruuaēsa: {0}. Uruuaēšta nipixšta: {1}. Gātauuō yōi hištəṇti yaθa nipixšta: {2}.
 142	Nidāta nipāiia
 143	naēciš skəṇdō
@@ -148,8 +148,8 @@
 148	Haṇjamanəm {0}: {1} aṇtarə {2}, karšō {3}, stūna {4}, haṇdāma <{5}>, nāmō.gātuš #{6}. Ciθrəm disiieite yaθa nipixštəm; naskō nōiṱ uruuaēštō.
 149	{0}. {1} · {2} {3}:{4} · <{5}> #{6} · {7}
 150	Nidātanąm parō.darəštīm tacaiia, yaθa vaēnāhi yaṱ viṇdəṇti. Parō.darəštiš naēciṱ uruuaēsaiieiti.
-151	Nidāta uruuaēšta pasca parō.darəštīm. Bitīm dąm tacaiia, yaθa vaēnāhi yaṱ ima nidāta viṇdəṇti.
-152	Daēsaiieiti yaθra frakarštiš hāitinąm aγra, varəkō.skəṇdą, framərətōiš aγrəm, paoirīm kəhrpəm uta hāiti.hąmārahe baxəδra viṇdaiti aṇtarə vīspa parštōiš nipixšta Vīrāstahe. Parō.darəštiš haṇtaštīš Vīrāstahe hē ca raθβiia upakaršta framaraiti uta vīspəm haṇjamanəm haδa nipixšta, karša, stūnaiia uta haṇdāmana daēsaiieiti. Naēciṱ aṇtarə naskəm uruuaēsiieite: “Nidāta nipāiia” ima nidāta aṇtarə frakarštōiš nidāitīm nipāiti aēuua gāmana, yim “Apauuərəziia” aiβiiāxštrō paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
+151	Nidāta uruuaēšta pasca parō.darəštīm. Bitīm dim tacaiia, yaθa vaēnāhi yaṱ ima nidāta viṇdəṇti.
+152	Daēsaiieiti yaθra frakarštiš hāitinąm aγra, varəkō.skəṇdą, framərətōiš aγrəm, paoirīm kəhrpəm uta hāiti.hąmārahe baxəδra viṇdaiti aṇtarə vīspa parštōiš nipixšta Vīrāstahe. Parō.darəštiš haṇtaštīš Vīrāstahe hēca raθβiia upakaršta framaraiti uta vīspəm haṇjamanəm haδa nipixšta, karša, stūnaiia uta haṇdāmana daēsaiieiti. Naēciṱ aṇtarə naskəm uruuaēsiieite: “Nidāta nipāiia” ima nidāta aṇtarə frakarštōiš nidāitīm nipāiti aēuua gāmana, yaṱ “Apauuərəziia” aiβiiāxštrō paitibaraiti. Būnō nōiṱ yauuaēca uruuaēsiieite.
 153	Hąmstāitōiš vistiš
 154	Hāitōiš aγrəm ({0})
 155	Hāiti.hąmārahe barəzō {0}
@@ -171,13 +171,13 @@
 171	; 
 172	Nipixšta yā framaitiš uruuaēsaiieiti
 173	Upadišta uruuaēsa
-174	Aparəm nōiṱ upadišta pasca paurum apaspāitīm: {0}
+174	Aparəm nōiṱ upadišta pasca pauruuąm apaspāitīm: {0}
 175	Framaitiš bitīm tacaṱ: nipixšta uruuaēsa {0}, apaspāta {1}, aparəm nōiṱ upadišta {2}.
 176	Uruuaēšta karša vīcitahe nipixštahe
 177	Framaitīm auuarəštąm tacaiia
 178	Auuarəšta taxtiš irixta; naēciṱ uruuaēštəm.
 179	Framaitiš nōiṱ tauuaiti varəštə̄e: {0}
-180	Framaitiš uruuaēšta; auuarəštąm dąm tacaiia parō yaṱ dąm vərəziiāhi.
+180	Framaitiš uruuaēšta; auuarəštąm dim tacaiia parō yaṱ dim vərəziiāhi.
 181	Paδəm {0}, vīspa {1}: {2}
 182	Auuarəšta taxtiš fratacaiti…
 183	Auuarəšta taxtiš: tacən paδa {0}, uruuaēsa {1} aṇtarə nipixšta {2}. Nūrəm naēciṱ varəštəm.
@@ -199,13 +199,13 @@
 199	Vīspahe paδahe varəzō; vīcita paδa vərəziieiṇte
 200	{0}. {1} · {2} · tkaēša: {3}
 201	{0}. {1} · {2} · tkaēša: {3} · ayuxtəm
-202	Nipixšta yāiš upairi vīcitəm paδəm tacaiti (yezi naēciṱ vīcitəm: vīspa mąθrō.nipixšta)
+202	Nipixšta yā upairi vīcitəm paδəm tacaiti (yezi naēciṱ vīcitəm: vīspa mąθrō.nipixšta)
 203	Paδəm {0} upairi vīcita nipixšta tacaiti: {1}.
 204	Framatōiš paδa
 205	Yujiia vīyujiia vā
 206	Paitizaṇta uruuaēsa vīspa nipixšta hərəzəṇti yaθa ā̊ŋharə, aθa naēciṱ nipixštəm.
 207	Paitizaṇta CSS uruuaēsa ({0}) auui nipixšta Vīrāstahe ({1}) varəšta aēuua gāmana; “Apauuərəziia” dīš paitibaraiti.
-208	Paitizaṇtā̊ manahiia upadištaiiō ({0}) auui nipixšta Vīrāstahe ({1}) varəštā̊ aēuua gāmana; “Apauuərəziia” dīš paitibaraiti.
+208	Paitizaṇtā̊ parō.maitinąm upadištaiiō ({0}) auui nipixšta Vīrāstahe ({1}) varəštā̊ aēuua gāmana; “Apauuərəziia” dīš paitibaraiti.
 209	Paitizaṇta HTML uruuaēsa ({0}) auui nipixšta Vīrāstahe ({1}) varəšta aēuua gāmana; “Apauuərəziia” dīš paitibaraiti.
 210	Š́ūta haṇdāmąn: {0}, aṇtarə nipixšta: {1}.
 211	Paitizaṇta hamō.kərətōiš uruuaēsa ({0}) auui nipixšta Vīrāstahe ({1}) varəšta aēuua gāmana; “Apauuərəziia” dīš paitibaraiti.
@@ -230,28 +230,28 @@
 230	Upastātəm aṇtarə.karšəm aiβiuuaŋhanəm vīcina.
 231	Huškəm mąθrəm, upastātąm frapixštīm, aiβi.gātə̄uš vā paēsō vīcina.
 232	Haṇtaštō.gātə̄uš mąθrō nipaēsą dāraiieiti yōi aṇtarə XHTML nōiṱ tauuaiti nipātə̄e.
-233	Haṇtaštō.gātə̄uš mąθrō masiiō asti nibərətōiš karanāṱ. Kasiiō gərəptəm nibara.
+233	Haṇtaštō.gātə̄uš mąθrō masiiā̊ asti nibərətōiš karanāṱ. Kasiiō gərəptəm nibara.
 234	Haṇtaštō.gātuš naēcīm upastātəm mąθrəm nibərətə̄e dāraiieiti.
 235	Haṇtaštō.gātə̄uš upadaxšta frāiiō jafra həṇti. Huškəm mąθrəm nibara.
 236	Ima gərəpta haṇdāta haθra nōiṱ tauuaiti vīrāstə̄e nōiṱ haδa ziiānaiia hąmstāitōiš zaṇti.daxštahe vā.
 237	Imaṱ gərəptəm aṇtarə Taštīm nōiṱ tauuaiti vībaxtə̄e karšō.skəṇdəm vā dātə̄e.
 238	Ima haṇdāta nōiṱ tauuaiti hąmraēθβitə̄e nōiṱ haδa ziiānaiia hąmstāitōiš upadātanąm vā.
 239	Paoirīm baxəδrəm paurum hąmārahe baxəδrəm isaiti, parō yaṱ aṇtarə š́auuaite.
-240	Baṇdahe #-aiβi.gātuš ID daēsaiia yaṱ aṇtarə XML gaēθąm asti.
-241	Baṇda naskahe gaēθā̊ http, https, mailto, tel gātūš vā daēsaiieiṇti. Tacō.gātauuō aniie ca URL sarəδa apaspaiiieiṇte.
+240	Baṇdahe #-aiβi.gātuš ID daēsaiiōiṱ yaṱ aṇtarə XML gaēθąm asti.
+241	Baṇda naskahe gaēθā̊ http, https, mailto, tel gātūš vā daēsaiieiṇti. Tacō.gātauuō aniieca URL sarəδa apaspaiieiṇte.
 242	Baṇdahe paitidaēsəm nipaēsa nōiṱ haδa rauuaŋha parō pasca vā, nōiṱ haδa guzrāiš nipaēsāiš.
-243	Aēm hąmārō aniia haṇdāmąn dāraiieiti yā nōiṱ hąmārahe baxəδra həṇti. Hē hąmstāitīm aṇtarə Dātəm aiβiuuaēna.
-244	Uzš́ūitiš isaiti yaθa aṇtarə hąmārō ustəməm x́iiāṱ aṇtarə hē baxəδrəm. Aparəm mąθrəm aṇtarə Dātəm aiβiuuaēna.
-245	Sūkąm aṇtarə mąθrəm vacastaštōiš sarahō vā nida, yaθa nāmō.gātūm aṇtarə.barāhi.
+243	Aēm hąmārō ainiia haṇdāmąn dāraiieiti yā nōiṱ hąmārahe baxəδra həṇti. Hē hąmstāitīm aṇtarə Dātəm aiβiuuaēna.
+244	Uzš́ūitiš isaiti yaθa aṇtarə.hąmārō ustəmō x́iiāṱ aṇtarə hē baxəδrəm. Aparəm mąθrəm aṇtarə Dātəm aiβiuuaēna.
+245	Sūkąm aṇtarə mąθrəm vacastaštōiš saraŋhō vā nida, yaθa nāmō.gātūm aṇtarə.barāhi.
 246	Sūkąm aṇtarə XHTML haṇdāma nida, hē mąθrəm vā gəuruuaiia.
 247	Sūkąm aṇtarə XML haṇdāma upadaxštəm vā nida.
 248	Sūkąm nida yaθra vīdarətiš x́iiāṱ, nōiṱ haδa gərəpta.
 249	Yuxta ratuparštōiš nidāitiš nibərətąm hąmstāitīm nōiṱ paitizanaiti.
 250	Bastəm upadaxštəm: nąma uruuaēsaiia
 251	Vīšātəm upadaxštəm: nąma uruuaēsaiia
-252	Nąma uruuaēsaiia aṇtarə upastāta aṇtarə.karša upadaxšta, aṇtarə vacastaštōiš sarahō vā upadaxšta. Hąmstāitōiš haṇdāmąn aniia ca aṇtarə ciθrəm vīrāδaiia.
+252	Nąma uruuaēsaiia aṇtarə upastāta aṇtarə.karša upadaxšta, aṇtarə vacastaštōiš saraŋhō vā upadaxšta. Hąmstāitōiš haṇdāmąn ainiiaca aṇtarə ciθrəm vīrāδaiia.
 253	Sūkąm aṇtarə haṇdāma nipixštahe tanuuō nida, yaθa hē upadāta vīrāδaiiāhi.
-254	Hąmkarana vacastaštīš, baxəδra vā aēuuahe XHTML hąmārahe gəuruuaiia.
+254	Hąmkaranā̊ vacastaštīš, baxəδra vā aēuuahe XHTML hąmārahe gəuruuaiia.
 255	Hąmārahe baxəδra gəuruuaiia, yaθa dīš aṇtarə uz vā š́āuuaiiāhi.
 256	Paoirīm ciθrahe mąθrəm gəuruuaiia, yaθa dim aiβiuuaŋhaiiāhi.
 257	{0} aṇtarə hąmārəm bižuuaṱ hištaiti.
@@ -264,8 +264,8 @@
 264	Imaṱ haṇdāma haṇdātəm anupastātəm vā mąθrəm dāraiieiti; hē nąma aṇtarə ciθrəm uruuaēsaiia.
 265	Upastātəm aṇtarə.karšəm mąθrəm aēuua vīuuaŋhaiia, aṇtarə haṇdāma yaṱ dim paitizanaiti.
 266	Vīuuaŋhaitiš upadāta apabarōiṱ, yaθa ID, hizuuąm, zaṇtūš paitidaēsą vā. Paoirīm dīš aṇtarə ciθrəm vīrāδaiia.
-267	Hauruuəm aṇtarə.karšəm mąθrəm aēuua aṇtarə XHTML tanūm aiβiuuaŋhaiia; haṇdāta anupastāta ca haṇdāmąn aṇtarə ciθrəm vīrāδaiia.
-268	EPUB mąθrō.nipixštəm html varəšajīm aṇtarə XHTML nąmanąm maēθanəm isaiti.
+267	Hauruuəm aṇtarə.karšəm mąθrəm aēuua aṇtarə XHTML tanūm aiβiuuaŋhaiia; haṇdāta anupastātaca haṇdāmąn aṇtarə ciθrəm vīrāδaiia.
+268	EPUB mąθrō.nipixštəm html varəšajīm aṇtarə XHTML nāmanąm maēθanəm isaiti.
 269	XML upadaxštəm nōiṱ hauruuəm asti.
 270	Stūnąm aṇtarə gərəptəm ciθrahe karšəm vīcina.
 271	Karšəm aṇtarə nūrəm ciθrəm vīcina.
@@ -277,13 +277,13 @@
 277	Gaēθa bižuuaṱ asti: {0}
 278	EPUB vīšātəm masiiō asti masaŋhō karanāṱ.
 279	EPUB naskō aṇtarə parštīm naēciṱ XHTML nipixštəm dāraiieiti yaṱ tauuaiti framərətə̄e.
-280	EPUB naske META-INF/container.xml našta.
+280	EPUB naske META-INF/container.xml naštō.
 281	EPUB haṇbārahe darəzō naštō.
 282	EPUB haṇbārahe paṇtā̊ naštō.
-283	EPUB ciθrəm html varəšajīm aṇtarə XHTML nąmanąm maēθanəm isaiti.
+283	EPUB ciθrəm html varəšajīm aṇtarə XHTML nāmanąm maēθanəm isaiti.
 284	EPUB uzbərəitiš Vīrāstəm EPUB isaiti.
-285	Uzbərəitiš aniiąm aiβidarəštąm haṇtaštīm kərənaoiti. Vīcina būnāṱ, vīrāstāṱ, PDF darəzāṱ kairiiehe vā ciθrāṱ aniiəm paṇtąm.
-286	Darəzō masiiō asti karanāṱ 512 MiB.
+285	Uzbərəitiš ainiiąm aiβidarəštąm haṇtaštīm kərənaoiti. Vīcina būnāṱ, vīrāstāṱ, PDF darəzāṱ kairiiehe vā ciθrāṱ ainīm paṇtąm.
+286	Darəzō masiiā̊ asti karanāṱ 512 MiB.
 287	Araθβiiō hauruuō EPUB paṇtā̊.
 288	Araθβiia CSS rāštiš.
 289	Karšō {0}, stūna {1}: {2}
@@ -293,8 +293,8 @@
 293	Paitidaēsa auui gaēθā̊ ahe vīšātahe naskahe aēuua iδa tauuaiti vīšātə̄e.
 294	Paitidaēsahe aiβi.gātuš nōiṱ gaēθa ahe vīšātahe naskahe asti: {0}
 295	Īm gaēθa aṇtarə Vīrāstahe EPUB darəzō.hąmārəm nōiṱ tauuaiti nipixštə̄e.
-296	Gaēθaiiā̊ mąθrō x́iiāṱ fratāštō.
-297	Darəzō.hąmārō aiŋ́hā̊ gaēθaiiā̊ frāiiō aniia baxəδra dāraiieiti. Dīš aṇtarə Dātəm rāzaiia parō yaṱ dąm vīrāδaiiāhi.
+296	Gaēθaiiā̊ mąθrō x́iiāṱ frataštō.
+297	Darəzō.hąmārō aiŋ́hā̊ gaēθaiiā̊ baxəδra dāraiieiti yā haθra nōiṱ hištəṇti. Dīš aṇtarə Dātəm rāzaiia parō yaṱ dim vīrāδaiiāhi.
 298	Gaēθa aparəm nōiṱ asti: {0}
 299	Gaēθaiiā̊ paṇtā̊ haca naskāṱ uzjasaiti.
 300	HTML/XHTML mąθrō.nipixštəm gəuruuaiia.

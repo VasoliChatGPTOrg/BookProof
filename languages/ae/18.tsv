@@ -1,10 +1,10 @@
 5101	Gərəptahe haṇdāmanō hizuua…
 5102	EPUB vīšāiia yaθa fratacaiiāhi
 5103	BookProof daxštəm naēcim vector paṇtąm dāraiieiti.
-5104	BookProof daxštəm hē kānōnīm 24-baγąm darəsahe caθru.gaošəm yujiiōiṱ.
-5105	Sərba hizuuaiiā̊ hąmārō haca aiŋ́hāṱ frakərətōiṱ naštō.
+5104	BookProof daxštəm hē kānōnīm 24-baγəm darəsahe caθru.gaošəm yujiiōiṱ.
+5105	Sərbaiiā̊ hizuuaiiā̊ hąmārō haca aiŋ́hāṱ frakərətōiṱ naštō.
 5106	{0} · {1}\n\nImaṱ nipixštəm auuarəštəm upakarštəm dāraiieiti. “Kairīm nipāiia” vīspa vīšāta upakaršta haδa.baraiti. “Hərəza” aēuua imaṱ upakarštəm uruuaēsaiieiti. Bastiš gaēθąm nauuaciṱ haca EPUB apabaraiti.
-5107	Imaṱ vistəm varəštəm mąθrəm daēsaiieiti; hē ciθrəm upamanəmnəm upakarštəm dāraiieiti. Auuaṱ upakarštəm vərəziia hərəza vā, pascaēta Ratuparštīm tacaiia, hē vā nūrahe ciθrahe taštōiš vista yujiia.
+5107	Imaṱ vistəm varəštəm mąθrəm daēsaiieiti; hē ciθrəm upamanəmnəm upakarštəm dāraiieiti. Auuaṱ upakarštəm vərəziia hərəza vā, pascaēta Ratuparštīm tacaiia, hē vā nūrahe ciθrahe taštōiš vaēδō.srauuā̊ yujiia.
 5108	Agərəptō āstārō nōiṱ Exception: {0}
 5109	UTF-8
 5110	UTF-8 yaδa vərəziiāhi
@@ -30,12 +30,12 @@
 5130	Ištiš…
 5131	BookProof varəzəm
 5132	Vīspaθa isa (Shift bižuuaṱ); sāsnā̊ aēuua: {0}
-5133	Naskahe xᵛaēpaiθiia karštahe varəkahe daxšta (doc-pagebreak) haδa aēšąm varəkō.upanāməniš daēsaiieiti. BookProof varəkō.skəṇdą nauuaciṱ tašaiti: naskō nōiṱ haδa daxštāiš naēcim daēsaiieiti.
-5134	macOS īm nōiṱ daxštąm BookProof haṇtaštīm pairi.darəzaiiaṱ. Yezi hē ciθrāi zrazdaiiehi, aēuua aiŋ́he haṇtaštə̄e vīšātīm paitizanāhi? [y/N]
-5135	BookProof.sh aṇtarə Terminal tacaiia yaθa īmąm ābərətąm haṇtaštīm aiβiuuaēnāhi paitizanāhica parō hē vīšātīm.
+5133	Naskahe xᵛaēpaiθiia frakarštahe varəkahe daxšta (doc-pagebreak) haδa aēšąm varəkō.upanāmə̄bīš daēsaiieiti. BookProof varəkō.skəṇdą nauuaciṱ tašaiti: naskō nōiṱ haδa daxštāiš naēcim daēsaiieiti.
+5134	macOS imąm nōiṱ daxštąm BookProof haṇtaštīm pairi.darəzaiiaṱ. Yezi hē ciθrāi zrazdaiiehi, aēuua aiŋ́he haṇtaštə̄e vīšātīm paitizanāhi? [y/N]
+5135	BookProof.sh aṇtarə Terminal tacaiia yaθa imąm ābərətąm haṇtaštīm aiβiuuaēnāhi paitizanāhica parō hē vīšātīm.
 5136	BookProof fratacanəm irixtəm.
-5137	macOS nōiṱ tauuaṱ aiŋ́he BookProof haṇtaštə̄e paitizanā̊ dātə̄e. Paitipərəsa yaṱ hē maēθanəm uruuaēsaiiehi, pascaēta BookProof.sh bitīm tacaiia.
-5138	BookProof haṇdarəzahe darəzanąm hauruuatātō paitiparštiš nōiṱ bauuaṱ. Vaēδa upara paitipərəsa, pascaēta nauuąm haṇtaštīm haca BookProof xᵛaēpaiθiiāṱ GitHub frakərətōiṱ ābara vīšāiiaca.
+5137	macOS nōiṱ tauuaṱ imąm BookProof haṇtaštīm paitizaṇtə̄e. Paitipərəsa yaṱ hē maēθanəm uruuaēsaiiehi, pascaēta BookProof.sh bitīm tacaiia.
+5138	BookProof haṇbārahe darəzanąm hauruuatātō paitiparštiš nōiṱ bauuaṱ. Vaēδą upara paitipərəsa, pascaēta nauuąm haṇtaštīm haca BookProof xᵛaēpaiθiiāṱ GitHub frakərətōiṱ ābara vīšāiiaca.
 5139	BookProof vaŋhanəm
 5140	Sarəδō
 5141	{0} {1}
@@ -50,8 +50,8 @@
 5150	Hizuua {0}
 5151	Aiβiiā̊ŋhanəm
 5152	Naēciš gərəptō mąθrō
-5153	Aδarō.karšaiti mąθrəm yō rāšta frapixštō asti, style upadāta taštaiia vā frapixštōiš class, nōiṱ mąθrəm yō aēuua haca nāmō.paēsə̄biiō raēxnaiieiti. Daxšta nauuaciṱ auui naskəm jasəṇti.
-5154	Mąθrəm daxšaiieiti yō aṇtarə haṇdarəšta naska vī aniiō asti. Daxšta vīyuxta haṇdarəštīm, hē vīzaṇtīš gərəptəmca uruuaēsəm dāraiieiṇti; daxšta nauuaciṱ auui naskəm jasəṇti.
+5153	Aδarō.karšaiti mąθrəm yō ərəzu frapixštō asti, style upadāta tašta vā frapixštōiš class, nōiṱ mąθrəm yō aēuua haca nāmō.paēsə̄biiō haxšaite. Daxšta nauuaciṱ auui naskəm jasəṇti.
+5154	Mąθrəm daxšaiieiti yō aṇtarə haṇdarəšta naska vī ainiiō asti. Daxšta vīyuxta haṇdarəštīm, hē vīzaṇtīš gərəptəmca uruuaēsəm dāraiieiṇti; daxšta nauuaciṱ auui naskəm jasəṇti.
 5155	{0} haca kairiiāṱ apabarāhi?
 5156	Mərətīš haca Zotero nauuaiia
 5157	Karšahe barəzō
@@ -59,11 +59,11 @@
 5159	Vīrāδaiia
 5160	Haṇdarəsaiia
 5161	Framərətiš
-5162	Frakaršti / Mąθrō.tašti
+5162	Frakarštiš / Mąθrō.taštiš
 5163	Hąmstāitiš
-5164	Aiβidarəšti / Hizuuō.paršti
+5164	Aiβidarəštiš / Hizuuō.parštiš
 5165	Frasrāuuanəm
-5166	Paēsā̊ / Nipaēsō.tašti
+5166	Paēsā̊ / Nipaēsō.taštiš
 5167	Paitidaēsa / Vaēδō.isanəm
 5168	Hupərəθβəm
 5169	Xᵛatō.varəzō
@@ -79,7 +79,7 @@
 5179	Paitištāiia
 5180	Uua dāraiia
 5181	XHTML nāmąn, upadāta, zaṇtūš, ID baṇdąca upadaēsaiieiti yaδa upadaxštəm nipaēsahi. Naēciṱ aṇtarə.bairiieite parō yaṱ upadištīm vīcinahi; {0}+Space hamaθa upadištīš isaiti.
-5182	Paoirīm fratacanəm macOS: BookProof.sh aṇtarə Terminal tacaiia. Īm frakərətiš naēciṱ Apple Developer ID daxštəm dāraiieiti, Apple dim nōiṱ paitizanaṱ. macOS nōiṱ daxštəm ābərətəm zaēm skastəm framruiiāṱ. Fratacō.zaiiəm vīspą haṇdarəzahe darəzą paitiparsaiti, pascaēta pərəsaiti parō pairi.darəzahe apabərətīm haca aēuuāṱ imaṱ BookProof.app. Aēuua ābərətīm paitizana yeŋ́hā̊ ciθrāi zrazdaiiehi. Pasca paitizaṇtīm BookProof.app dāitiia vīšaiieite.
+5182	Paoirīm fratacanəm macOS: BookProof.sh aṇtarə Terminal tacaiia. Īm frakərətiš naēciṱ Apple Developer ID daxštəm dāraiieiti, Apple dim nōiṱ paitizanaṱ. macOS nōiṱ daxštəm ābərətəm zaiiəm skastəm framruiiāṱ. Fratacō.zaiiəm vīspą haṇbārahe darəzą paitipərəsaiti, pascaēta pərəsaiti parō pairi.darəzahe apabərətīm haca aēuuāṱ ahmāṱ BookProof.app. Aēuua ābərətīm paitizana yeŋ́hā̊ ciθrāi zrazdaiiehi. Pasca paitizaṇtīm BookProof.app dāitiia vīšaiieite.
 5183	Nidāitiš
 5184	Varəkō.nidāta
 5185	Naskō.bastiš
@@ -90,7 +90,7 @@
 5190	Hąmrāštiš
 5191	Rauuō
 5192	Mąθrahe taxtiš
-5193	CSS paēsā̊ ca
+5193	CSS uta paēsā̊
 5194	Mąθrō
 5195	Parō.maitaiiō
 5196	Hąmstāitiš
@@ -98,9 +98,9 @@
 5198	Aiβiuuaēna
 5199	Vastrəm
 5200	Hāiti.hąmārō, vacō.hąmārō
-5201	Taciṇtō vaγδana
+5201	Tacaṱ.vaγδana
 5202	Uzbārō
-5203	Starətəm darəzō ca
+5203	Starətəm bastišca
 5204	Uzbārahe aṇtarə.gātuš
 5205	Parō.parštiš
 5206	Frakarša
@@ -120,14 +120,14 @@
 5220	Zotero web API hąmyuxtiš
 5221	BookProof hąmārō {0} naēcim mąθrəm {1} dāraiieiti
 5222	EPUB 2 isaiti yaṱ parštiš auui darəzō.hąmārahe NCX baxəδrəm daēsaiiāṱ.
-5223	EPUB 2 NCX navMap haδa aēuua baxəδra frāiiō vā dāraiiōiṱ.
-5224	EPUB 2 imā XHTML haṇdāmąn nōiṱ paitizanaiti: {0}.
+5223	EPUB 2 NCX paθō.hąmārəm haδa aēuua baxəδra frāiiō vā dāraiiōiṱ.
+5224	EPUB 2 ima XHTML haṇdāmąn nōiṱ paitizanaiti: {0}.
 5225	EPUB 3 ərəš aēuuəm darəzō.hąmārahe baxəδrəm haδa nav xᵛaēpaiθiia isaiti.
-5226	EPUB 3 frašūitōiš nipixštəm toc nav haṇdāma dāraiiōiṱ.
-5227	Raθβiiō OPF haṇdarəzō aēibiiō EPUB tkaēšaēibiiō isiieite.
-5228	Gərəpta tkaēša haṇdarəzahe frakərətīm {0} isəṇti. Vista: {1}.
+5226	EPUB 3 paθō.nipixštəm toc nav haṇdāma dāraiiōiṱ.
+5227	Raθβiiō OPF haṇbārō aēibiiō EPUB tkaēšaēibiiō isiieite.
+5228	Gərəpta tkaēša haṇbārahe frakərətīm {0} isəṇti. Vista: {1}.
 5229	Ābərəta paēsō.naska xᵛaēpaiθiiąm aiβidarəštīm isəṇti; aṇtara gaēθā̊ nōiṱ ābairiieiṇte.
-5230	CSS URL bāiδi naskāṱ daēsaiieiti.
+5230	CSS URL niš haca naskāṱ daēsaiieiti.
 5231	{0}: content/counter tkaēšą vī haca mąθrahe vīmaiδiiāṱ aiβiuuaēna.
 5232	Aiβiuuaēδa: {0}
 5233	Uruuaēštō
@@ -137,9 +137,9 @@
 5237	Varəkō nōiṱ tauuaiti ID hąmyuxtə̄e.
 5238	aria-label title vā auui varəkahe daxštəm upabara.
 5239	BŪNAHE AIβIUUACŌ\n{0}\n\nVĪRĀSTAHE AIβIUUACŌ\n{1}
-5240	Haṇdarəzahe aiβiuuaēδa
-5241	{0} · daxštahe gātūm paitipərəsa
-5242	{0}: daxšta {1}. Nipixšta ID ca vīzaṇta.
+5240	Haṇbārahe aiβiuuaēδa
+5241	{0} · daxštahe gātūm haiθiiō.pərəsa
+5242	{0}: daxšta {1}. Nipixšta uta ID vīzaṇta.
 5243	Skastō pāδō.vacaŋhō paitidaēsō
 5244	Skastō aṇtarə baṇdō
 5245	CSS mąθrəm gaozaiieiti
@@ -148,11 +148,11 @@
 5248	Bitaštəm ID
 5249	EPUB mąθrahe haδō.stāitiš
 5250	EPUB frašūitiš
-5251	EPUB haṇdarəzahe frakərətiš
-5252	Event sāsna
-5253	Taciṇtō URL
-5254	Bāiδiia CSS gaēθa
-5255	Bāiδiia gaēθa
+5251	EPUB haṇbārahe frakərətiš
+5252	Jasō.zaiiəm
+5253	Tacaṱ URL
+5254	Tarō.naska CSS gaēθa
+5255	Tarō.naska gaēθa
 5256	Pāδō.vacō upabərətəm
 5257	Pāδō.vacaŋhō pairi.mąθrō uruuaēštō
 5258	Pāδō.vacaŋhąm tanuuō
@@ -187,13 +187,13 @@
 5287	Hauruuō naskō
 5288	Araθβiia nidāitiš.
 5289	Yuxta ratuparštōiš nidāitiš haṇtašta aṇtarə.karša daxšta nōiṱ paitizanaiti.
-5290	{0}, aniiaca {1}
+5290	{0}, ainiiaca {1}
 5291	Yuxta ratuparštōiš nidāitiš {0} nōiṱ paitizanaiti. Upakaršta vīrāδaiia nidāitīm vā xᵛatō uruuaēsaiia; upakaršta dərəta.
 5292	Aēšąm upakarštanąm varəštiš {0} ābarāṱ. Upakaršta rāzaiia; tā dərəta, naskō anuruuaēštō.
 5293	Ratuparštōiš nidāitiš {0} nōiṱ dāraiieiti.
 5294	Haṇtašta aṇtarə.karša frapixštiš anupastātəm daxštəm dāraiieiti.
-5295	Vīspō paitištāitōiš rasma ərəš θrāiiō stūnā̊ duuarə̄bīš vībaxtā̊ isaiti.
-5296	Vacō {0} paiti aniiō aniiəm paitištāitīš dāraiieiti {1}.
+5295	Vīspō paitištāitōiš rasma ərəš tišrō stūnā̊ duuarə̄bīš vībaxtā̊ isaiti.
+5296	Vacō {0} paiti ainiiō ainīm paitištāitīš dāraiieiti {1}.
 5297	Auui vacastaštīm karša yaθa karštəm upabarāhi.
 5298	Raθβiiąm hizuuąm, aēuuəm ciθrahe vacō raθβiiąmca paitištāitīm nipaēsa.
 5299	Baṇdō.vacā̊ nōiṱ tusiia hiiārə, nōiṱ haδa rauuə̄bīš.
@@ -201,23 +201,23 @@
 5301	Nipaēsō.taštōiš ərəš.kərətōiš nidāta araθβiia.
 5302	Nōiṱ tusīm sādrəm framānəm raθβiiąmca paitištāitīm nipaēsa: hanəm => nauuəm.
 5303	Vistəm imąm paitištāitīm nōiṱ upadaēsaiieiti.
-5304	Paoirīm mąθrəm āzaiṇtə̄e gəuruuaiia.
+5304	Mąθrəm āzaiṇtə̄e paoirīm gəuruuaiia.
 5305	Aēuuąm fraoxtąm ərəš.kərətīm frāiiō vā gəuruuaiia parō parō.darəštīm.
 5306	Raθβīm hizuuaiiā̊ upadaxštəm vīcina uxδō.daxštanąm, baṇdō.vacaŋhąm OCR vā ərəš.kərətibiiō.
 5307	Zaiiehe guzrō.stānəm istəm apaspāiiaṱ nōiṱ vā vərəziiaṱ.
 5308	Zaiiehe guzrō.stānəm aṇtarə zruuānəm nōiṱ paitimraoṱ.
-5309	Guzrahe nąma 1 auui 64 ASCII nipaēsą, mārą, kasu.karšą, aδarō.karšą puṇcą vā dāraiieiti.
+5309	Guzrahe nąma 1 auui 64 ASCII nipaēsą, mārą, kasu.karšą, aδarō.karšą viṇdūš vā dāraiieiti.
 5310	Imaṱ zaiiəm naēciṱ pātəm guzrō.stānəm dāraiieiti; auuaṱ guzrəm nōiṱ dərətəm.
-5311	Paitidaēsahe naskō.stānəm kaθa paitimraoṱ yaθa BookProof nōiṱ framaraiti.
-5312	Stānō.zaiiehe paitidaēsahe naskō.stānəm aēuua haca ahmāṱ zaiiāṱ framariiete.
+5311	Paitidaēsahe naskō.stānəm auuaθa paitimraoṱ yaθa BookProof nōiṱ framaraiti.
+5312	Stānō.zaiiehe paitidaēsahe naskō.stānəm aēuua haca ahmāṱ zaiiāṱ framariieite.
 5313	Paitidaēsahe naskō.stānahe zaiiəm ahmi zaiie nōiṱ paitimraoiti.
 5314	Mana naskō.stānəm
-5315	Auuaṱ paitidaēsahe naskō.stānəm nōiṱ haca ahmāṱ dātārō asti.
+5315	Auuaṱ paitidaēsahe naskō.stānəm nōiṱ haca ahmāṱ frabarəθraṱ asti.
 5316	Zotero API vīšāθrəm nōiṱ dāitīm naēciṱ naskō.stānəm framərətə̄e.
 5317	Zotero API vīšāθrəm nipaēsą mārąca aēuua dāraiieiti.
 5318	Zotero API vīšāθrəm apaspāiiaṱ. Nōiṱ bitīm fraēšiieite parō yaṱ haδa raθβiia vīšāθra hąmyujiiāhi.
-5319	Zotero BookProof upamanaiiaṱ parō bitīm frasəm. Pasca kamnəm zruuānəm bitīm yātaiia.
-5320	Auui Zotero web API nōiṱ tauuaiti jaṇtə̄e. Internet hąmyuxtīm paitipərəsa.
+5319	Zotero BookProof upamanaiiaṱ parō bitīm frasąm. Pasca kamnəm zruuānəm bitīm yātaiia.
+5320	Auui Zotero web API nōiṱ tauuaiti gaṇtə̄e. Internet hąmyuxtīm paitipərəsa.
 5321	Hąmyujiia
 5322	Vīyujiia
 5323	Bitīm paitipərəsa
@@ -225,13 +225,13 @@
 5325	Zotero tacaiti, hē naskō.stānəm tauuaiti framərətə̄e.
 5326	Zotero ahmi zaiie nōiṱ tacaiti.
 5327	Zotero 7 aparąm vā fratacaiia, pascaēta bitīm paitipərəsa.
-5328	Zotero tacaiti, aṱ aniia zaiia hē naskō.stānəm framərətə̄e nōiṱ paitizanaiti.
+5328	Zotero tacaiti, aṱ ainiia zaiia hē naskō.stānəm framərətə̄e nōiṱ paitizanaiti.
 5329	Aṇtarə Zotero “Settings” vīšāiia, “Advanced” vīcina “Allow other applications on this computer to communicate with Zotero” yujiiaca, pascaēta bitīm paitipərəsa.
-5330	Īm Zotero frakərətiš kaθa paitimraoiti yaθa BookProof nōiṱ framaraiti.
+5330	Īm Zotero frakərətiš auuaθa paitimraoiti yaθa BookProof nōiṱ framaraiti.
 5331	Zotero BookProof vā nauuaiia, pascaēta bitīm paitipərəsa.
 5332	Ainiiaṱ paitimraoṱ yaθra Zotero surunaoiti.
 5333	Zaiiəm baṇdaiia yaṱ port 23119 yujiieiti, Zotero vā bitīm fratacaiia, pascaēta bitīm paitipərəsa.
-5334	BookProof aēuua haca Zotero ahmi zaiie framaraiti, tauua naskō.stānəm nauuaciṱ uruuaēsaiieiti. Vīyuxtiš vīspą mərətīš upaoxtīšca parō kairiie dāraiieiti.
+5334	BookProof aēuua haca Zotero ahmi zaiie framaraiti, tauua naskō.stānəm nauuaciṱ uruuaēsaiieiti. Vīyuxtiš vīspā̊ mərətīš upaoxtīšca parō kairiie dāraiieiti.
 5335	Zotero hąmyuxtəm.
 5336	Zotero vīyuxtəm; nipātā̊ upaoxtaiiō anuruuaēštā̊.
 5337	Zotero Desktop aēuua stānō.zaiiehe BookProof tauuaiti hąmyuxtə̄e.
@@ -256,24 +256,24 @@
 5356	Zotero vīšāθrəm apaspāiiaṱ. Daēsitā̊ parō framərətā̊ mərətaiiō: {0} haca {1}.
 5357	Zotero BookProof upamanaiiaṱ. Daēsitā̊ parō framərətā̊ mərətaiiō: {0} haca {1}.
 5358	Zotero nūrəm nōiṱ tauuaiti framərətə̄e, naēciš parō framərəta mərətiš haṇjasaiti.
-5359	Vīšāθrəm zotero.org/settings/keys taša yaṱ tauua naskō.stānəm vąθβąca framarāṱ haca yaēibiiō upaoxtīš dāraiiehi, pascaēta diṱ iδa nibara. Nipixštōiš paitizaṇtiš nōiṱ isiieite.
+5359	Vīšāθrəm zotero.org/settings/keys taša yaṱ tauua naskō.stānəm vąθβā̊sca framarāṱ haca yaēibiiō upaoxtīš dāraiiehi, pascaēta diṱ iδa nibara. Nipixštōiš paitizaṇtiš nōiṱ isiieite.
 5360	Zotero API vīšāθrəm
 5361	Zotero API vīšāθrəm nipaēsą mārąca aēuua dāraiieiti.
 5362	Zotero pərəsiieite yaṱ imaṱ vīšāθrəm framarāṱ…
 5363	Zotero web API yaθa {0} hąmyuxtəm.
-5364	Zotero imaṱ vīšāθrəm apaspāiiaṱ: diṱ nōiṱ ərəzuš, apabərətəm, nōiṱ vā dāitīm naēciṱ naskō.stānəm framərətə̄e. Nōiṱ bitīm fraēšiieite; haδa raθβiia vīšāθra hąmyujiia.
-5365	Zotero BookProof upamanaiiaṱ parō bitīm frasəm. Parō framərətā̊ mərətaiiō upastātā̊ mānaiieiṇti; pasca kamnəm zruuānəm paitinauuaiia.
-5366	Auui Zotero web API nōiṱ tauuaiti jaṇtə̄e. Parō framərətā̊ mərətaiiō upastātā̊ mānaiieiṇti; paitinauuaiia yaδa hąmyuxtiš bitīm asti.
-5367	Zotero web API kaθa paitimraoṱ yaθa BookProof nōiṱ framaraiti.
+5364	Zotero imaṱ vīšāθrəm apaspāiiaṱ: diṱ nōiṱ ərəzu, apabərətəm, nōiṱ vā dāitīm naēciṱ naskō.stānəm framərətə̄e. Nōiṱ bitīm fraēšiieite; haδa raθβiia vīšāθra hąmyujiia.
+5365	Zotero BookProof upamanaiiaṱ parō bitīm frasąm. Parō framərətā̊ mərətaiiō upastātā̊ mānaiieiṇti; pasca kamnəm zruuānəm paitinauuaiia.
+5366	Auui Zotero web API nōiṱ tauuaiti gaṇtə̄e. Parō framərətā̊ mərətaiiō upastātā̊ mānaiieiṇti; paitinauuaiia yaδa hąmyuxtiš bitīm asti.
+5367	Zotero web API auuaθa paitimraoṱ yaθa BookProof nōiṱ framaraiti.
 5368	Zotero web API nōiṱ hąmyuxtəm.
 5369	Vīšāθrəm ahmi zaiie dāraiia
-5370	Imaṱ zaiiəm BookProof naēciṱ pātəm guzrō.stānəm daδāiti; auuaṱ vīšāθrəm nōiṱ mānaiieiti: aēuua dāriieite vīspəm ā ahmāṱ yaṱ BookProof baṇdiieite, nauuaciṱ dādare nipixšiieite.
+5370	Imaṱ zaiiəm BookProof naēciṱ pātəm guzrō.stānəm daδāiti; auuaṱ vīšāθrəm nōiṱ mānaiieiti: aēuua dāriieite vīspəm ā ahmāṱ yaṱ BookProof baṇdiieite, nauuaciṱ caxre nipixšiieite.
 5371	Dərətəm vīšāθrəm ahe zaiiehe pāte guzrō.stāne mānaiieiti (Credential Manager, Keychain Secret Service vā) vīspəm ā ahmāṱ yaṱ vīyujiiāhi; auui Zotero aēuua fraēšiieite yaδa paitinauuaiiāhi. Aniiaθa vīšāθrəm aēuua dāriieite vīspəm ā ahmāṱ yaṱ BookProof baṇdiieite.
-5372	Naēciš Secret Service (yaθa GNOME Keyring KWallet vā) ahmi hastre secret-tool paitimraoiti; auuaṱ vīšāθrəm nōiṱ mānaiieiti: aēuua dāriieite vīspəm ā ahmāṱ yaṱ BookProof baṇdiieite, nauuaciṱ dādare nipixšiieite.
-5373	BookProof aēuua tauua Zotero naskō.stāna framaraiti. Naskahe mąθrəm nauuaciṱ fraēšiieiti, tauua naskō.stānəm nauuaciṱ uruuaēsaiieiti. Vīyuxtiš vīšāθrəm apabaraiti, vīspą mərətīš upaoxtīšca parō kairiie dāraiieiti.
+5372	Naēciš Secret Service (yaθa GNOME Keyring KWallet vā) ahmi hadiši secret-tool paitimraoiti; auuaṱ vīšāθrəm nōiṱ mānaiieiti: aēuua dāriieite vīspəm ā ahmāṱ yaṱ BookProof baṇdiieite, nauuaciṱ caxre nipixšiieite.
+5373	BookProof aēuua tauua Zotero naskō.stāna framaraiti. Naskahe mąθrəm nauuaciṱ fraēšiieiti, tauua naskō.stānəm nauuaciṱ uruuaēsaiieiti. Vīyuxtiš vīšāθrəm apabaraiti, vīspā̊ mərətīš upaoxtīšca parō kairiie dāraiieiti.
 5374	Zotero web API vīšāθrəm ahmi zaiie dərətəm. Paitinauuaiia yaθa haδa ana hąmyujiiāhi.
 5375	Vīšāθrəm ahmi zaiie dərətəm vīspəm ā ahmāṱ yaṱ vīyujiiāhi.
-5376	Zaiiehe guzrō.stānəm vīšāθrəm nōiṱ paitizanaṱ; auuaṱ diṱ nōiṱ dariieite, mānaiieiti aēuua vīspəm ā ahmāṱ yaṱ BookProof baṇdiieite.
+5376	Zaiiehe guzrō.stānəm vīšāθrəm nōiṱ paitizanaṱ; auuaṱ diṱ nōiṱ dāriieite, mānaiieiti aēuua vīspəm ā ahmāṱ yaṱ BookProof baṇdiieite.
 5377	Zaiiehe guzrō.stānəm dərətəm vīšāθrəm nōiṱ daδāṱ; auuaṱ naēciṱ auui Zotero fraēštəm. Paitizana bitīm paitinauuaiia, haδa vā vīšāθra hąmyujiia.
 5378	Zotero web API vīyuxtəm, aṱ zaiiehe guzrō.stānəm vīšāθrahe apabərətīm nōiṱ paitizanaṱ. BookProof diṱ nōiṱ bitīm yujiieiti; baxəδrəm “{0}” auuaθra apabara.
 5379	Zotero web API vīyuxtəm, hē vīšāθrəm apabərətəm; nipātā̊ upaoxtaiiō anuruuaēštā̊.
@@ -281,7 +281,7 @@
 5381	Paoirīm Zotero web API hąmyujiia.
 5382	Zotero web API aēuua stānō.zaiiehe BookProof tauuaiti hąmyuxtə̄e.
 5383	Kairīm naēcīm mərətīm haca Zotero framərətąm dāraiieiti.
-5384	Zotero uruuaēštā̊: {0}; anuruuaēštā̊: {1}; nōiṱ nūrəm naskō.stāne: {2}; nōiṱ framərətā̊: {3}. “Nauuaiia” aēuua uruuaēštā̊ mərətīš aēuua Apauuərəziia gāmana paitištāiieiti, aniiā̊ yaθa nipātā̊ dāraiieiti.
+5384	Zotero uruuaēštā̊: {0}; anuruuaēštā̊: {1}; nōiṱ nūrəm naskō.stāne: {2}; nōiṱ framərətā̊: {3}. “Nauuaiia” aēuua uruuaēštā̊ mərətīš aēuua Apauuərəziia gāmana paitištāiieiti, ainiiā̊ yaθa nipātā̊ dāraiieiti.
 5385	Kairiiehe mərətaiiō
 5386	Nauuaiia
 5387	{0} nauuaiia

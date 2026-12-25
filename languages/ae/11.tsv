@@ -6,8 +6,8 @@
 3006	Kairiiehe varəkanąm rāštiš tusīm hąmmāitōiš gātūm dāraiieiti. Kairīm nōiṱ vīšātəm nōiṱ uruuaēštəm.
 3007	Kairiiehe aiβidarəštōiš stāitiš našta araθβiia vā (Options, Profile, Mapping Reviewed vā). Kairīm nōiṱ vīšātəm nōiṱ uruuaēštəm.
 3008	Kairiiehe ratuparštōiš nidāitiš araθβiia: {0} Kairīm nōiṱ vīšātəm nōiṱ uruuaēštəm.
-3009	Kairiiehe frakərətiš našta araθβiia vā. BookProof kairiiehe frakərətī 1 2 ca paitizānaiti.
-3010	Kairiiehe frakərətiš {0} apaitizaṇta. Aēm BookProof frakərətī 1 2 ca paitizānaiti. Diṱ haθra.yuxta BookProof frakərəti vīšāiia; darəzō nūrəm varəzō.gātuš ca nōiṱ uruuaēšta.
+3009	Kairiiehe frakərətiš našta araθβiia vā. BookProof kairiiehe frakərətī 1 uta 2 paitizānaiti.
+3010	Kairiiehe frakərətiš {0} apaitizaṇta. Aēm BookProof frakərətī 1 uta 2 paitizānaiti. Diṱ haθra.yuxta BookProof frakərəti vīšāiia; darəzō nūrəm varəzō.gātušca nōiṱ uruuaēšta.
 3011	Ciθrəm pasca parō.darəštīm uruuaēštəm. Nauuąm parō.darəštīm vīšāiia, pasca uruuaēsą vərəziia.
 3012	Būnō framərətə̄e aēuua asti.
 3013	Kairiiehe darəzō.hąmārō JSON object x́iiāṱ.
@@ -17,11 +17,11 @@
 3017	Apaitizaṇta fraskəmbanąm nidāta; dāitiia zaiia paitibərəta. Haθra.yuxtąm haṇtaštīm nipāiia.
 3018	Apaitizaṇta nipāta varəzō.gātə̄uš haṇdāitiš; dāitiia nidāta hē paitibərəta.
 3019	Apaitizaṇta varəzō.gātə̄uš nidātanąm frakərətiš; dāitiia darəsa paitibərəta.
-3020	Varəzō.gātə̄uš nidāta nōiṱ vīspa tauuaiti paitibərətə̄e. Haθra.yuxtąm haṇtaštīm aniia darəzō.nāmana nipāiia; būnahe kairīm nōiṱ uruuaēštəm x́iiāṱ.
+3020	Varəzō.gātə̄uš nidāta nōiṱ vīspa tauuaiti paitibərətə̄e. Haθra.yuxtąm haṇtaštīm ainiia darəzō.nāmana nipāiia; būnahe kairīm nōiṱ uruuaēštəm x́iiāṱ.
 3021	Nipixštaēibiiō vacə̄biiō xᵛatō.ərəš.kərətīm yujiia
 3022	Parō nipixšta skəṇdō.daxšta ərəšaiia
-3023	Aēuuəm tkaēšəm vīspahmi karše nipaēsa: hizuua, ciθrahe vacō paitištāitiš ca, aṇtarə dīš tab.
-3024	Ima nidāta ahmāi kairiiāi hē fraoxtāi paitištāitinąm hąmārāi ca vərəziieiṇti.
+3023	Aēuuəm tkaēšəm vīspahmi karše nipaēsa: hizuua, ciθrahe vacō paitištāitišca, aṇtarə dīš tab.
+3024	Ima nidāta ahmāi kairiiāi hē fraoxtāi paitištāitinąm hąmārāica vərəziieiṇti.
 3025	Bərəzatō nipaēsą dāraiia yaδa vacō haṇjasaiti
 3026	Aṇtarō OCR vaēδō.srauuā̊
 3027	Uxδō.taštōiš frabarəta anupastātō: {0}.
@@ -52,7 +52,7 @@
 3052	Hizuuanąm upadaxšta gəuruuaiia yā xᵛatō hizuuō.paršta ahmi kairiie həṇti.
 3053	Darəštōiš haṇbaṇda
 3054	OCR frabarəta
-3055	Vacō.rāštiš uxδō.taštiš ca auuaharštā̊ yaδa aēšąm frabarətārō anupastāta.
+3055	Vacō.rāštiš uxδō.taštišca auuaharštā̊ yaδa aēšąm frabarətārō anupastāta.
 3056	Frabarətrąm vacō.naska framərətə̄e aēuua həṇti.
 3057	Ayuxtəm
 3058	{0} · {1}\n{2} → {3}
@@ -91,9 +91,9 @@
 3091	Naēciš zrazda paitištāitiš
 3092	Naēciš vacō.rāštōiš vacō.naskō: {0}. Aiŋ́hā̊ hizuuaiiā̊ .bookproofdict darəzəm aṇtarə {1} nidaθa.
 3093	Vacō.naska
-3094	Nipixštō.paēsō
+3094	Nipaēsō.taštiš
 3095	Vista vīzana
-3096	Aēuua vista daēsaiieiti yaēšąm mąθrō, daxštəm, darəzō upadištiš vā iməm mąθrəm dāraiieiti; pauruuō aparō ca vīzaṇtəm hąmārəm haxšəṇte.
+3096	Aēuua vista daēsaiieiti yaēšąm mąθrō, daxštəm, darəzō upadištiš vā iməm mąθrəm dāraiieiti; pauruuō aparasca vīzaṇtəm hąmārəm haxšəṇte.
 3097	Imaṱ vistəm naēcīm xᵛatō paitištāitīm dāraiieiti.
 3098	{0} ({1})
 3099	{0} · nipaēsō {1}
@@ -101,12 +101,12 @@
 3101	…{0}[{1}]{2}…
 3102	{0} · {1} · Hizuua {2}\n{3}\nUpadištiš: {4}
 3103	karšō {0}, stūna {1}
-3104	{0} · aēuuahe naskahe hizuuō.parštiš paiti vacō.naską tkaēšą ca; naēciš paitidaēsahe naskō isiieite.
+3104	{0} · aēuuahe naskahe hizuuō.parštiš paiti vacō.naską tkaēšąsca; naēciš paitidaēsahe naskō isiieite.
 3105	Paitipərəsa tacaiia yaθa nūrəm vīrāstahe hizuuō.parštōiš ązā̊ daēsiieiṇte.
 3106	Paitizaṇtəm
 3107	Tarō.matəm
 3108	Upadištaiiō
-3109	Paitištāitīm vīcina gərəptāi vistāi vistaēibiiō ca yā haδa diṱ haṇjasəṇti.
+3109	Paitištāitīm vīcina gərəptāi vistāi vistaēibiiasca yā haδa diṱ haṇjasəṇti.
 3110	Naēciš hizuuō.parštōiš upadištiš gərəpta
 3111	Hizuuō.parštōiš ązaŋhąm fraskəmbō
 3112	Avīcita
@@ -129,7 +129,7 @@
 3129	Hadiš · {0} · {1}: {2}
 3130	Nipixštəm vacō ərəšaiia
 3131	Darəzəm vīcina yeŋ́he karanō .bookproofdict asti.
-3132	Kartə̄uš vərəziiō.vacaŋhō ca hąmrāštiš “{0}”. Upadištəm vərəziiō.vacō “{1}”.
+3132	Kartə̄uš vərəziiō.vacaŋhasca hąmrāštiš “{0}”. Upadištəm vərəziiō.vacō “{1}”.
 3133	Paitizaṇtəm BookProof vacō.naskahe darəzəm vīcina.
 3134	Vacō.naskāi ainīm paṇtąm vīcina, nōiṱ kairīm hē vā ciθra.
 3135	Vacō.naskahe darəzō tusiiō, masiiā̊ vā haca karanāṱ.
@@ -153,14 +153,14 @@
 3153	Juua parštiš hištaiti yaṱ upakarštəm araθβīm asti.
 3154	Raθβīm vīrāstahe mąθrəm parštə̄e upamanaiieiti.
 3155	Imaṱ vistəm nūrəm paitizaṇtəm tarō.matəm vā asti.
-3156	Būnō PDF ca framərətə̄e aēuua həṇti. Auui vistəm vīrāste jasa yaθa diṱ ərəšaiiāhi tarō.maniiāhi vā.
+3156	Būnō uta PDF framərətə̄e aēuua həṇti. Auui vistəm vīrāste jasa yaθa diṱ ərəšaiiāhi tarō.maniiāhi vā.
 3157	Vīspa tarō.maniia
 3158	Hakərəṱ tarō.maniia
 3159	Paoirīm hizuuō.parštōiš vistəm gəuruuaiia.
 3160	Juua parštiš
 3161	Pauruuəm ązō
 3162	Aparəm ązō
-3163	Nipixštō.paēsaŋhō parštaiiō
+3163	Nipaēsō.taštōiš parštaiiō
 3164	Hizuuō.parštōiš ązā̊ vīcara
 3165	Hāiti.hąmārō
 3166	Vastrəm
@@ -189,7 +189,7 @@
 3189	Uzbārō auuastātō. Baxəδra yā dim auuastāiieiṇti: {0}.
 3190	Frasrāuuanahe parštaiiō
 3191	Frasrāuuanahe frarāstiš
-3192	Yaṱ vīrāstō dāraiieiti yaṱ ca hē uzbārō nūrəm isaiti. Auuastāiiaṇta baxəδra EPUB uzbārəm auuastāiieiṇti; aniia parō frasrāuuanəm darəštīm arəjəṇti. Naēciṱ iδa uruuaēsaite.
+3192	Yaṱ vīrāstō dāraiieiti yaṱca hē uzbārō nūrəm isaiti. Auuastāiiaṇta baxəδra EPUB uzbārəm auuastāiieiṇti; ainiia parō frasrāuuanəm darəštīm arəjəṇti. Naēciṱ iδa uruuaēsaite.
 3193	Frasrāuuanəm uzbərətə̄e frarāstəm.
 3194	{0} · {1}: {2}
 3195	Gərəptəm rāδaiia
@@ -213,8 +213,8 @@
 3213	Yaoždātəm daēsanəm baṇdaiia
 3214	Framərətōiš zaiia
 3215	Auui ciθrahe varəkəm jasa
-3216	Gaonəm yaθa #RRGGBB fraθō ca haca {0} vīspəm ā {1} nipaēsa.
-3217	Gaonəm fraθō ca nōiṱ tauuaiti nipātə̄e.
+3216	Gaonəm yaθa #RRGGBB fraθasca haca {0} vīspəm ā {1} nipaēsa.
+3217	Gaonəm fraθasca nōiṱ tauuaiti nipātə̄e.
 3218	Zaranaēnəm karštəm
 3219	Axšaēnəm karštəm
 3220	Gaonəm yaθa #RRGGBB

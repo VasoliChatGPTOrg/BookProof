@@ -1,4 +1,4 @@
-4801	Naēcīš naskahe XHTML upadištaiiō ahmi ciθrahe gātuuō
+4801	Naēciš naskahe XHTML upadištiš ahmi ciθrahe gātuuō
 4802	Hizuuaiiā̊ aiβi.gātə̄uš framərətiš…
 4803	Ciθrahe upadāta parō frapixšta
 4804	 haca {0}; frāiiō nipaēsa yaθa kasaiiāhi
@@ -17,11 +17,11 @@
 4817	Vīrāstauue upakarštəm
 4818	Ciθrəm framərətə̄e aēuua. Mąθrəm gəuruuaiia haṇtašaca; naskahe mąθrō iδa nōiṱ tauuaiti vīrāstə̄e. 
 4819	{0} ciθrahe dātəm · {1} · {2}
-4820	{0} · {1} · ciθrahe karšō {2} · hauruuō.darəštōiš frašūitiš
+4820	{0} · {1} · ciθrahe karšō {2} · vīspō.darəsahe frašūitiš
 4821	Varəštəm ciθrəm
 4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
 4823	{0} · {1}
-4824	Ciθrahe taštōiš vista
+4824	Ciθrahe taštōiš vaēδō.srauuā̊
 4825	Ciθrahe āstāra zaēnā̊ca · gəuruuaiia yaθa ərəš aṇtarə.gātūm vīšaiiāhi. Upanāmąn “upakarštəm”/“varəštəm” paitiparštəm mąθrəm daēsaiieiṇti; nidāitōiš parštaiiō vī mānaiieiṇti.
 4826	Upakaršta
 4827	HTML vīrāδaiia
@@ -35,7 +35,7 @@
 4835	Paitidaēsahe upadātəm bitaštəm; aēuuō.arəθəm paitidaēsəm yujiia.
 4836	Hąmyuxtəm ciθrahe upadaxštəm aŋkuš vā isiieite…
 4837	Naskahe ciθrahe paitidaēsō isiieite…
-4838	Ciθrəm sūka vā uruuaēštəm; “Auui karšəm jasa” haca nūrāṱ vīrāθrāṱ bitīm yātaiia.
+4838	Ciθrəm sūka vā uruuaēštəm; “Auui karšəm jasa” haca nūrāṱ vīrāθraṱ bitīm yātaiia.
 4839	{0} · {1} · ciθrəm {2}:{3}
 4840	CSS aŋkunąm hąmārō hē baγanąm karanəm āiiapa. Ciθrahe gātūš xᵛatō yujiia.
 4841	Sūkąm auui hąmyuxtəm CSS vībaxti.daxštəm nida.
@@ -48,7 +48,7 @@
 4848	Aiβi.gātə̄uš ciθrəm araθβīm upakarštəm dāraiieiti. Diṱ rāzaiia parō baγąm auui frašūitīm.
 4849	Ciθrəm aiβi.gātuš vā uruuaēštəm; auui paitidaēsəm frašūitiš nōiṱ varəšta.
 4850	{0} · {1}{2} · naskahe paitidaēsō vīšātō
-4851	Paoirīm ciθrahe aṇtarə.gātūm uruuaēsāi gəuruuaiia.
+4851	Ciθrahe aṇtarə.gātūm uruuaēsāi paoirīm gəuruuaiia.
 4852	Karša yōi pasca frapixštīm nūrəmciṱ darəγiiaŋhō haca {1} stūnābiiō: {0}.
 4853	Ciθrahe karšō.karanəm frapaēsaiia.
 4854	Upadāta uruuaēšta, haδa vīspāiš paitidaēsāiš uruuaēštahe ID. “Apauuərəziia” uruuaēsəm paitibaraiti.
@@ -106,56 +106,56 @@
 4906	Pərənitiš daēsiieite yaδa upadaxšta upadāta nipaēsahi.
 4907	Pərənitiš aēuua daēsiieite yaδa dim isahi.
 4908	Aṇtarə.karšąm frapixštīm yujiia vīyujiia vā
-4909	Upastātəm XHTML tanuuō mąθrəm gəuruuaiia, nipixštīm nōiṱ kərəṇtō.
+4909	Upastātəm XHTML tanuuō mąθrəm gəuruuaiia, nipixštīm mā kərəṇtō.
 4910	Gərəptəm XML nipaēsahe paitidaēsəm vībajaiti. Hauruuəm nipaēsəm gəuruuaiia.
-4911	Hutaštəm BCP 47 hizuuaiiā̊ upadaxštəm nipaēsa, yaθa sr-Latn, sr-Cyrl en-GB vā. “Raēxnaiia” “Azaṇta” vā tusiiāi hizuuaiiā̊ nidātāi yujiia.
+4911	Hutaštəm BCP 47 hizuuaiiā̊ upadaxštəm nipaēsa, yaθa sr-Latn, sr-Cyrl en-GB vā. “Haxša” “Azaṇta” vā tusiiāi hizuuaiiā̊ nidātāi yujiia.
 4912	Hizuuaiiā̊ upadaxšta nōiṱ frāiiō haca {0} nipaēsaēibiiō.
 4913	Xᵛatō.tašta frapixštōiš zaṇtūš hamaiia
 4914	Bastōiš upadaxštəm apabara
 4915	Vīšātōiš upadaxštəm apabara
-4916	Paoirīm mąθrəm frapixštə̄e gəuruuaiia.
+4916	Mąθrəm frapixštə̄e paoirīm gəuruuaiia.
 4917	Gərəptəm Unicode nipaēsəm vībajaiti.
 4918	Ciθrahe gərəptəm hanəm.
-4919	Imaṱ ciθrəm būnō.URI fraoxti. “Naskō” yujiia yaθa auui hē gaēθā̊ š́auuāhi; nazdiiā̊ paitidaēsa nōiṱ zaṇta.
+4919	Imaṱ ciθrəm būnō.URI framraoiti. “Naskō” yujiia yaθa auui hē gaēθā̊ š́auuāhi; nazdiiā̊ paitidaēsa nōiṱ zaṇta.
 4920	StarDict darəzō {0} naštō.
 4921	StarDict darəzō {0} maziiā̊ haca upastātəm {1} MB.
 4922	StarDict darəzō {0} skastō.
 4923	StarDict vacō.naskahe .ifo darəzəm vīcina.
 4924	{0} nōiṱ StarDict vacō.naskahe vaēδō.darəzō asti.
 4925	StarDict frakərətiš “{0}” nōiṱ upastāta.
-4926	Uzbərətōiš paṇtā̊ nōiṱ tauuaiti vīstə̄e: {0}
-4927	Darəzō skastō: {0} nōiṱ auuauuaṱ darəγəm yaθa haṇbārō framraoiti.
+4926	Uzbərətōiš paṇtā̊ nōiṱ tauuaiti vistə̄e: {0}
+4927	Darəzō skastō: {0} nōiṱ auuauuaṱ darəγō yaθa haṇbārō framraoiti.
 4928	Paēsō aēuuəm raθβīm class nąma isaiti.
 4929	Ainiiaṱ nāmō.paēsō parō imąm zaṇtūm dāraiieiti.
-4930	Fratəmō mąθrō
+4930	Tanuuō mąθrō
 4931	{0} nōiṱ tauuaiti varəštə̄e aṇtarə {1}: fraoxtiš aṇtarə {2} ({3}) gərəptəm mąθrəm xšaiieiti. Auuəm tkaēšəm uruuaēsaiia ainiiaṱ vā arəjō vīcina.
-4932	Rāšta frapixštiš vīrāstauue Vīrāstahe EPUB isaiti.
-4933	Istəm arəjō {0} aṇtarə {1} nōiṱ tauuaiti vīstə̄e haδa upastātāiš CSS tkaēšāiš. Naēciṱ uruuaēštəm.
-4934	Taštō rāštaiiā̊ frapixštōiš paēsō.naskō “{0}” bāiδi frapixštōiš sāsnābiiō uruuaēštō. Hē haṇtəm CSS dərətəm.
-4935	Taštō rāštaiiā̊ frapixštōiš paēsō.naskō “{0}” skastō. Dim aṇtarə Dātəm rāzaiia paitibara vā parō frāiiō rāštąm frapixštīm.
-4936	Rāštaiiā̊ frapixštōiš paēsō.naskəm pasca aniią naskahe head paēsą hąmyujiia.
+4932	Ərəzuuī frapixštiš vīrāstauue Vīrāstahe EPUB isaiti.
+4933	Istəm arəjō {0} aṇtarə {1} nōiṱ tauuaiti vistə̄e haδa upastātāiš CSS tkaēšāiš. Naēciṱ uruuaēštəm.
+4934	Taštō ərəzuuiiā̊ frapixštōiš paēsō.naskō “{0}” niš haca frapixštōiš sāsnābiiō uruuaēštō. Hē haṇtəm CSS dərətəm.
+4935	Taštō ərəzuuiiā̊ frapixštōiš paēsō.naskō “{0}” skastō. Dim aṇtarə Dātəm rāzaiia paitibara vā parō frāiiō ərəzuuīm frapixštīm.
+4936	Ərəzuuiiā̊ frapixštōiš paēsō.naskəm pasca ainiią naskahe head paēsą hąmyujiia.
 4937	XHTML upakarštəm rāzaiia parō vacastaštōiš paēsaŋhō varəštīm.
 4938	Sarō {0}
-4939	Vīrāstō uruuaēštō yaδa kərəfš ābariiata. Tauua nūrəm naskō upakaršta ca dərəta.
+4939	Vīrāstō uruuaēštō yaδa kərəfš ābariiata. Tauua nūrəm naskō upakarštaca dərəta.
 4940	Nāmō.paēsā̊ aēuua Vīrāstahe EPUB uruuaēsaiieiṇti.
 4941	{0} XHTML head hē paēsō.naskahe baṇdāi isaiti.
-4942	Tarō.bərəta uruuaēsa yaēšąm haṇdarəštō paēsō nōiṱ tauuaṱ dāraiieitə̄e.
+4942	Parairixta uruuaēsa yaēšąm hąmāritəm paēsō nōiṱ tauuaṱ dāraiieitə̄e.
 4943	Hama nazdišta xᵛatō.tašta span hąmraēθβaiia
 4944	Anaiβištəm xᵛatō.taštəm span apabara
-4945	Ayuxta tkaēša dərəta, yaṱ scripts nōiṱ framərəta XML vā xᵛatō.taštą zaṇtūš daēsaiiąn.
-4946	Tarō.bərətəm: ciθrahe nipixštiš, tašānō vīciθra, yezi.tkaēša anupastātəm CSS vā paēsaŋhō haiθiiąm parštīm hąmstaiieiṇti.
+4945	Ayaoxta tkaēša dərəta, yaṱ tacō.nipixšta nōiṱ framərəta XML vā xᵛatō.taštą zaṇtūš daēsaiiąn.
+4946	Parairixtəm: ciθrahe nipixštiš, tašānō vīciθra, yezi.tkaēša anupastātəm CSS vā paēsaŋhō haiθiiąm parštīm hąmstaiieiṇti.
 4947	Taštəm būnəm haδa vaēnəmna stūra srita vā nipixšti hąmyujiia
-4948	Sūkąm auui fratəməm mąθrəm nida yaθa kəhrpəm aṇtarə.barāhi, haṇtąm vā kəhrpəm gəuruuaiia yaθa hē upadāta vīrāδaiiāhi.
+4948	Sūkąm auui tanuuō mąθrəm nida yaθa kəhrpəm aṇtarə.barāhi, haitīm vā kəhrpəm gəuruuaiia yaθa hē upadāta vīrāδaiiāhi.
 4949	Upaoxtəm
 4950	XHTML vacastaštīm gəuruuaiia.
-4951	Aēuuəm frāiiō vā upastātəm rāštaiiā̊ frapixštōiš xᵛaēpaiθīm haδa arəjaŋha gəuruuaiia.
+4951	Aēuuəm frāiiō vā upastātəm ərəzuuiiā̊ frapixštōiš xᵛaēpaiθīm haδa arəjaŋha gəuruuaiia.
 4952	Ainiiaṱ paēsō parō {0} nąma dāraiieiti.
 4953	Paēsō nąma isaiti, nōiṱ frāiiō haca {0} nipaēsaēibiiō, dərəzrəm IDca.
 4954	Upastāta CSS tkaēša nōiṱ tauuaiiən hamąm darəštīm haiθiiaiieitə̄e yaδa nazdā̊ uruuaēsa yaoždaθāite. Naēciš uruuaēsō varəštō.
-4955	Gərəptō mąθrō nāmō.paēsō vā uruuaēštō yaδa hē nauuō.kərətiš frataštā. Nūrahe gərəptahe parō.darəštīm bitīm vīšāiia.
+4955	Gərəptō mąθrō nāmō.paēsō vā uruuaēštəm yaδa hē nauuō.kərətiš fratašta. Nūrahe gərəptahe parō.darəštīm bitīm vīšāiia.
 4956	Aδarō.nąma
 4957	Nipixštəm uruuaēštəm yaδa paēsō vərəziiata. Tauua upakaršta dərəta; vacastaštīm gəuruuaiia, bitīm yātaiia.
-4958	Taštō nāmō.paēsaŋhąm naskō bāiδi paēsaŋhąm vīrāθraṱ uruuaēštō; dim dāraiia aiβiuuaēnaca aṇtarə ciθrəm parō paēsaŋhąm vīrāstīm: {0}
+4958	Taštō nāmō.paēsaŋhąm naskō niš haca paēsaŋhąm vīrāθraṱ uruuaēštō; dim dāraiia aiβiuuaēnaca aṇtarə ciθrəm parō paēsaŋhąm vīrāstīm: {0}
 4959	Nāmō.paēsō nōiṱ nūrəm asti.
 4960	Nāmō.paēsaŋhąm hąmārō skastō: {0}
 4961	Vacastaštōiš gərəptəm hanəm; bitīm diṱ gəuruuaiia.
@@ -168,13 +168,13 @@
 4968	Naēciš arəθahe gātuš aṇtarə yuxtəm nipixštəm. Mąθrəm gəuruuaiia, auui vacastaštīm vā tacaiia.
 4969	Kahmāiciṱ gərəptāi naskahe ciθrāi nipixštəm vīšāiia parō haθra.taxtīm.
 4970	Gərəpta ciθra hąmrāšta · PDF hąmyuxtiš varəkahe gātūš yujiieiti
-4971	Duua gərəpta ciθra frāiiō vā daēsaiia ābaraca haθra.taxtə̄e.
+4971	Duiie gərəpte ciθre frāiiō vā daēsaiia ābaraca haθra.taxtə̄e.
 4972	PDF + Būnō + Vīrāstō
 4973	Būnō + Vīrāstō
-4974	Haθra.taxtōiš vąθβəm: Būnō + Vīrāstō
-4975	Haθra.taxtōiš vąθβəm: PDF + Būnō
-4976	Haθra.taxtōiš vąθβəm: PDF + Būnō + Vīrāstō
-4977	Haθra.taxtōiš vąθβəm: PDF + Vīrāstō
+4974	Haθra.taxtōiš vąθβa: Būnō + Vīrāstō
+4975	Haθra.taxtōiš vąθβa: PDF + Būnō
+4976	Haθra.taxtōiš vąθβa: PDF + Būnō + Vīrāstō
+4977	Haθra.taxtōiš vąθβa: PDF + Vīrāstō
 4978	Dərəzrō — frašūitīm hacaite
 4979	Zastō.varštō — hąmrāzaiia yaδa vašahi
 4980	PDF: varəkanąm hąmmāitiš isiieite
@@ -190,14 +190,14 @@
 4990	Haθra tacaiia
 4991	Haθra.taxtiš
 4992	Haθra.taxtiš nōiṱ bauuaṱ: {0}
-4993	Yuxtō fraskəmbō bāiδi vaēnəmnāṱ haθra.taxtōiš vąθβāṱ asti.
+4993	Yuxtō fraskəmbō niš haca vaēnəmnaiiāṱ haθra.taxtōiš vąθβaiiāṱ asti.
 4994	Aiβidarəštąm nipaēsō.taštōiš ərəš.kərətīm vərəziia
 4995	ASCII vacō.rāštiš
 4996	Haδa ziiānaiia: ASCII vacō.rāštiš daxšta nipaēsą vā hərəzaiti yā haca aiŋ́hāṱ nōiṱ tauuaiti paitibərətə̄e.
 4997	Yaθa nipixštəm aθa dərətəm: vacō nipaēsą nōiṱ haδa ASCII rāšti dāraiieiti.
 4998	Kānōniia Unicode hamō.kərətiš
 4999	{0} · {1} auui {2}
-5000	Daēsahe hąmbastəm nipaēsəm vīuruuaēsaiia
+5000	Daēsahe haṇbaṇdəm vīuruuaēsaiia
 5001	OCR karšō.uruuaēsəm hąmyujiia yō bauuāṱ
 5002	Aēuuąm sūkąm auui XHTML tanuuō mąθrəm nida yaθa imaṱ nipaēsəm aṇtarə.barāhi.
 5003	Huška skəṇdō.daxšta
@@ -207,17 +207,17 @@
 5007	Uxδō.daxštanąm tkaēšəm aiŋ́he hizuuaiiāi vīcina.
 5008	Tašānō mąθrəm gəuruuaiia nūrąm vā HTML gaēθąm yaθa ərəš.kərətōiš aṇtarə.gātūm vīcina.
 5009	Sərbaiiā̊ nipixštōiš uruuaēsō
-5010	Nipaēsanąm masaŋhō uruuaēsō
+5010	Nipaēsō.masaŋhō uruuaēsō
 5011	Mąθrō nōiṱ tauuaiti uruuaēštə̄e, yaṱ XHTML nōiṱ hutaštəm karše {0}, stūnaiia {1}. Naēciṱ uruuaēštəm.
 5012	Yaθa nipixštəm aθa dərətəm: uruuaēsō nipixštīm aṇtarə imaṱ mąθrəm š́āuuaiiāṱ.
 5013	Imaṱ vacō paitipərəsa: parō.vacō aṇtarə hē lj, nj dž vā karanəm dāraiiāṱ, yaṱ yaθa aēuuō nipaēsō framərətəm.
-5014	Yaθa nipixštəm aθa dərətəm: vacō nipaēsą bāiδi Sərbaiiāṱ nipixštōiṱ dāraiieiti, yaθa ainiiaṱ vacō, framānəm nąma vā haδa mārāiš.
-5015	Imaṱ vacō paitipərəsa: Hrōmō marō bauuāṱ, yō Latinaēšu nipaēsaēšu mānaiieiti.
+5014	Yaθa nipixštəm aθa dərətəm: vacō nipaēsą niš haca Sərbaiiāṱ nipixštōiṱ dāraiieiti, yaθa ainiiaṱ vacō, mārō.uxδəm nąma vā haδa mārāiš.
+5015	Imaṱ vacō paitipərəsa: Hrōmō marō bauuāṱ, yō Hrōmaēšu nipaēsaēšu mānaiieiti.
 5016	Parō.darəštiš ərəš.kərətinąm karanəm tarō.jasaiti. Kasiiaŋhəm aṇtarə.gātūm gəuruuaiia.
 5017	Kasu.karšō yaθa darəγō.karšō yuxtō
 5018	Rāštō apostrof
 5019	Rāštəm uxδō.daxštəm
-5020	Θrāiiō puṇca
+5020	Θrāiiō viṇdauuō
 5021	Askəṇdəm rauuō guzrəm kasu.karšəm vā vīcina.
 5022	Rauuā̊ hamaiia
 5023	Haδa.dāta paitizaṇtiš našta.
@@ -232,13 +232,13 @@
 5032	Auui uruuaēsəm frašūitiš nōiṱ bauuaṱ: {0}
 5033	 · paitiparštəm ciθrəm gərəptəm
 5034	Sādrahe ciθrahe darəsō. Arəθahe uruuaēsa Uruuaēsaēšu nāmąn dāraiieiṇti; Taštīm Vībaxtəm vā yujiia vaēnəmnanąm vīmaiδiianąm daxštaēibiiō.
-5035	Haṇtacaṱ vīrāstāṱ naēcim taštahe starətahe mārəm dāraiieiti.
+5035	Vīrāθrō haṇtacaṱ nipixštəm naēcim taštahe starətahe mārəm dāraiieiti.
 5036	Gaēθa nōiṱ tauuaṱ vīšātə̄e: {0}
 5037	Daēsō.naskō
 5038	Daēsō.naskō nōiṱ tauuaṱ ābərətə̄e: {0}
 5039	Daēsō.naskō ābərətō · iδa vərəziieite
 5040	Taštiš Vībaxtəmca HTML/XHTML nipixštaēibiiō upastāta. Īm gaēθa Dātəm yujiieiti.
-5041	Aṇtarə Taštīm apabərətō Būnahe mąθrō tarō.karštō, aṇtarə.bərətō Vīrāstahe mąθrō aδarō.karštō. Gaonəm ainiiaṱ daxštəm. Uruuaēsa aipi upabərətəm, apabərətəm uruuaēštəm vā mąθrəm framraoiṇti.
+5041	Aṇtarə Taštīm apabərətō Būnahe mąθrō tarō.karštō, aṇtarə.bərətō Vīrāstahe mąθrō aδarō.karštō. Gaonəm ainiiaṱ daxštəm. Uruuaēsa aipi upabərətəm, apabərətəm uruuaēštəm vā mąθrəm framruuaṇti.
 5042	Hərəza
 5043	Imaṱ upakarštəm hərəza
 5044	Tąθrīm nipixštō.pąstəm daēsaiia, naskahe gaona PDF spaxštišca anuruuaēšta.
@@ -259,9 +259,9 @@
 5059	Raoxšnō nipixštō.pąstō
 5060	Hąmbasta parō.darəštiš · vīrāstauue
 5061	Haδa.dāta gaēθa našta: {0}
-5062	PDF/kəhrpō/θβarštahe paitiparštiš nōiṱ bauuaṱ.
-5063	SVG taštōiš paitiparštiš nōiṱ bauuaṱ.
-5064	Mąθrō.taštōiš paitiparštiš nōiṱ bauuaṱ.
+5062	PDF/kəhrpō/θβarštahe haiθiiō.parštiš nōiṱ bauuaṱ.
+5063	SVG taštōiš haiθiiō.parštiš nōiṱ bauuaṱ.
+5064	Mąθrō.taštōiš haiθiiō.parštiš nōiṱ bauuaṱ.
 5065	Naēciṱ PDF
 5066	EPUB vīrāsta
 5067	Paēsō.naskəm vīšāiia
@@ -279,17 +279,17 @@
 5079	Paitibərətōiš frakərətiš nōiṱ tauuaṱ nipixštə̄e: {0}
 5080	Paitibərətōiš frakərətiš nōiṱ tauuaṱ paitibərətə̄e: {0}
 5081	Vīrāθrō starətəm {0}/{1}
-5082	Taštəm vīrāθrō starətəm: {0} haca {1}; aēm varəkō.baxtō aēuua darəsāi asti.
-5083	Paitištāiia, nōiṱ nipāiia
+5082	Taštəm vīrāθrō starətəm: {0} haca {1}; īm varəkō.baxtiš aēuua darəsāi asti.
+5083	Paitištāiia nōiṱ haδa nipāiti
 5084	Ciθrahe PDF paitištāiia
 5085	Vaēnəmna ciθra masaiia, aēšąm vīrāstārō nōiṱ paitištāta.
 5086	 · gaēθa vīšāta; naēciš ərəš aṇtarə.gātuš
 5087	VĪRĀSTŌ EPUB
 5088	Nipāiia yaθa
 5089	Kairīm nipāiia, pascaēta baṇdaiia
-5090	Nūrəm kairīm nipāiiāhi parō fracarətīm? “Nipāiia” vīspa ciθrahe upakaršta haδa.baraiti. “Hərəza” vīspa auuarəšta ciθrahe upakaršta vīšātaēšu ayuxtaēšuca darəzaēšu hərəzaiti. “Raēcaiia” nūrəm hastrəm dāraiieiti.
-5091	Nūrəm kairīm nipāiiāhi parō PDF paitištāitīm? “Paitištāiia, nōiṱ nipāiia” vīspa naskahe upakaršta dāraiieiti, aṱ hąmmāitīm PDF paitiparštīmca nauuaiiāi spaxštə̄e paitinaiieiti.
-5092	Naskəm auui hē karštą varəką xᵛaēpaiθiiāiš varəkō.daxštāiš vībaja; naskō nōiṱ haδa daxštāiš aēuuəm starətəm mānaiieiti
+5090	Nūrəm kairīm nipāiiāhi parō fracarətīm? “Nipāiia” vīspa ciθrahe upakaršta haδa.baraiti. “Hərəza” vīspa auuarəšta ciθrahe upakaršta vīšātaēšu ayuxtaēšuca darəzaēšu hərəzaiti. “Raēcaiia” nūrəm hadiš dāraiieiti.
+5091	Nūrəm kairīm nipāiiāhi parō PDF paitištāitīm? “Paitištāiia nōiṱ haδa nipāiti” vīspa naskahe upakaršta dāraiieiti, aṱ hąmmāitīm PDF haiθiiō.parštīmca nauuaiiāi spaxštə̄e paitinaiieiti.
+5092	Naskəm auui hē frakarštą varəką xᵛaēpaiθiiāiš varəkō.daxštāiš vībaja; naskō nōiṱ haδa daxštāiš aēuuəm starətəm mānaiieiti
 5093	Vīmānəm varənahe daēsaiia
 5094	 · hąmuruuaēsō/hąmyuxtiš anupastāta
 5095	Ciθrahe stūnā̊ hamitā̊

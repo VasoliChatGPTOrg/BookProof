@@ -5,7 +5,7 @@
 2705	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
 2706	Ainiiō mārō naskō.rasmaini
 2707	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
-2708	Aniia upadaxšta
+2708	Ainiia upadaxšta
 2709	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
 2710	Ainiiaṱ nąma
 2711	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
@@ -22,10 +22,10 @@
 2722	yuxtəm
 2723	Naēmō
 2724	Paoiriia karša: kambištəm
-2725	Aniia CSS xᵛaēpaiθiia apabərətə̄e
+2725	Ainiia CSS xᵛaēpaiθiia apabərətə̄e
 2726	Uzbārahe zaiiehe nidāitiš
 2727	Frāiiō varəkō.māranąm rāštiš
-2728	Aēuuəm uxδəm vīspahmi karše aṇtarə ; vā; # aiβiuuacō vīšāiieiti. Māra yaθa astuuā̊ varəkō: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Sarəδa: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Uruuaēsō: align = outside, inside center vā. Framāna {{physical}} {{historical}} ca nāmaiieiṇti. Naēciṱ aiŋ́he tacaiti.
+2728	Aēuuəm uxδəm vīspahmi karše aṇtarə ; vā; # aiβiuuacō vīšāiieiti. Māra yaθa astuuā̊ varəkō: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Sarəδa: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Uruuaēsō: align = outside, inside center vā. Framāna {{physical}} uta {{historical}} nāmaiieiṇti. Naēciṱ aiŋ́he tacaiti.
 2729	Kərəstəm masō
 2730	Uzbārəm hąmθaṇjaiia
 2731	Uzbārahe ratuš
@@ -44,8 +44,8 @@
 2744	Skəṇdō.daxšta
 2745	Varəkanąm aṇtarə.gātuš
 2746	Xᵛaδātō varəkanąm aṇtarə.gātuš
-2747	Gərəptahe varəka yaθa parō.darəštiš dīš māraiieiti, haca 1. 5-9, 12 varəką haca 5 vīspəm ā 9, varəkəm 12 ca nipaēsaiti, 20- varəkəm 20 vīspą ca aparą, -4 paoiriią caθβārō varəką.
-2748	Yaṱ “PDF uzbara” nipaēsaiti: vīspą varəką, varəkəm yim parō.darəštiš daēsaiieiti, varəką vā xᵛaδātahe aṇtarə.gātə̄uš. Haṇdāitiš varəkō.māra ca vīspaiiā̊ frakarštōiš hištəṇti. Starətaēšu uzbārō vīspa starəta asti yā ōiium aēšąm varəkanąm baraiti, haδa uuaēibiia arəδaēibiia.
+2747	Gərəptahe varəka yaθa parō.darəštiš dīš māraiieiti, haca 1. 5-9, 12 varəką haca 5 vīspəm ā 9 uta varəkəm 12 nipaēsaiti, 20- varəkəm 20 vīspąsca aparą, -4 paoiriią caθβārō varəką.
+2748	Yaṱ “PDF uzbara” nipaēsaiti: vīspą varəką, varəkəm yim parō.darəštiš daēsaiieiti, varəką vā xᵛaδātahe aṇtarə.gātə̄uš. Haṇdāitiš varəkō.māraca vīspaiiā̊ frakarštōiš hištəṇti. Starətaēšu uzbārō vīspa starəta asti yā ōiium aēšąm varəkanąm baraiti, haδa uuaēibiia arəδaēibiia.
 2749	Paoiriiąm kəhrpəm apabara
 2750	Saraŋhąm barəzaŋhąm rāštīm baēšaziia
 2751	Sans-serif θβarštəm
@@ -55,7 +55,7 @@
 2755	Starətahe naēmō
 2756	Astuuaṱ starətəm
 2757	Varəkahe masō starəte
-2758	“Starətəm hąmrāδaiia” varəką hamaθa vaxšaiieiti kasaiieiti vā yaθa asō pərənaiieiti yaṱ frakaršanəm tauuaiti frakarštə̄e. Starətahe darəsō parō.parštiš ca mātīm mraoti. Haiθiia masaŋha naēciṱ uruuaēsaite.
+2758	“Starətəm hąmrāδaiia” varəką hamaθa vaxšaiieiti kasaiieiti vā yaθa asō pərənaiieiti yaṱ frakaršanəm tauuaiti frakarštə̄e. Starətahe darəsō parō.parštišca mātīm mraoti. Haiθiia masaŋha naēciṱ uruuaēsaite.
 2759	Varəka paiti haṇdarəzəm
 2760	Xᵛaδātō haṇdarəzō diṱ yujiieiti: mārō yō caθβārō bajaiti, yaṱ vīspəm haṇdaraxtəm starətəm caθβārō varəką baraiti.
 2761	Paoirīm masō
@@ -107,9 +107,9 @@
 2807	Naskahe CSS naēciṱ aēšąm frakarštōiš nidātanąm mraoti.
 2808	Naskahe CSS {0} mraoti. Nidātəm yaṱ nidāitiš nōiṱ mraoti diṱ haxšaite.
 2809	Paēsō.naska frāiiō haca nipaēsaēibiiō ({1}) naēcīm baγąm gəuruuaiieiṇti: {0}.
-2810	Hāiti.hąmārō vacō.hąmārō ca
-2811	Vastrəm aiβiuuaēδa ca
-2812	CSS paēsā̊ ca
+2810	Hāiti.hąmārō vacō.hąmārasca
+2811	Vastrəm aiβiuuaēδaca
+2812	CSS paēsā̊sca
 2813	Vaēδō.srauuā̊
 2814	Θβaršta
 2815	Parō.maitaiiō
@@ -117,9 +117,9 @@
 2817	Varəkō.nidāta
 2818	Vacastaštaiiō
 2819	PDF nidāta
-2820	Vaγδana pāδa ca
-2821	Starətəm darəzō ca
-2822	Hąmstāitōiš aiβizaṇtiš
+2820	Vaγδana pāδaca
+2821	Starətəm darəzasca
+2822	Hąmstāitōiš vistiš
 2823	Mąθrahe hamō.kərətiš
 2824	Uruuaēsahe tkaēša
 2825	{0} uruuaēsaiia
@@ -130,7 +130,7 @@
 2830	Frakarštōiš nidātanąm vąθβəm
 2831	Iməm sarəδəm dāraiia yaδa ainiiō frakarštōiš aiβiiā̊ŋhanō.varəkō vīšiieite
 2832	Uruuaēšta nidāta aēuua
-2833	Naēciš naskō vīšātō, aṱ nidāta haca zaiiāṱ dāitiiaēibiiō ca aēuua haxšəṇte.
+2833	Naēciš naskō vīšātō, aṱ nidāta haca zaiiāṱ dāitiiaēibiiasca aēuua haxšəṇte.
 2834	Naēciṱ frakarštōiš nidātəm vistəm.
 2835	Naskahe varəka haca dašināṱ auui haoiiəm tacəṇti, aṱ hē darəzō dašine karane asti, yezi nidāitiš ainīm karanəm nōiṱ mraoti.
 2836	Frakarštōiš nidātahe uruuaēsəm paitiuuərəziia
@@ -138,7 +138,7 @@
 2838	Sarəδəm paitinaiia
 2839	{0} paitinaiia
 2840	Vąθβəm paitinaiia
-2841	Uruuaēsahe tkaēša aṇtarə nidāitīm nipāta: {0}. Dīš Mąθrahe, CSS HTML ca tkaēšanąm sāsnā̊ vīrāδaiieiṇti (#454–#456).
+2841	Uruuaēsahe tkaēša aṇtarə nidāitīm nipāta: {0}. Dīš Mąθrahe, CSS uta HTML tkaēšanąm sāsnā̊ vīrāδaiieiṇti (#454–#456).
 2842	Frakarštōiš nidātəm isa
 2843	Aṇtarə frakarštōiš nidāitīm "{0}" nipātəm. Vīrāstahe frakarštiš āiš nidātāiš haṇdāta, nōiṱ haδa auuāiš yaēšąm šōiθrəm mraoti yaṱ frakarštiš dīš nōiṱ nūrəm vərəziieiti.
 2844	Frakarštōiš nidātahe uruuaēsəm apauuərəziia
@@ -151,8 +151,8 @@
 2851	Varəkō.haṇdāitiš
 2852	Frarāstiš
 2853	Frakarštōiš uzbārō
-2854	Nipixštō.paēsō
-2855	Mąθrahe hamō.kərətiš, parō.maitaiiō hąmstāitōiš aiβizaṇtiš ca bitīm haxšəṇte.
+2854	Nipaēsō.taštiš
+2855	Mąθrahe hamō.kərətiš, parō.maitaiiō hąmstāitōiš vistišca bitīm haxšəṇte.
 2856	Kairīm dərətąm frakarštōiš nidāitīm "{0}" yujiieiti.
 2857	Frakarštōiš nidāitiš nōiṱ tauuaiti nipātə̄e.
 2858	Frakarštōiš nidāitiš "{0}" pauruuaiiā̊ haṇtaštiš asti.
@@ -185,7 +185,7 @@
 2885	Nidāitōiš darəzəm ābara…
 2886	Frakarštōiš nidāitiš "{0}" haca {1} ābərəta.
 2887	{0} nōiṱ tauuaiti ābərətə̄e: {1}
-2888	Frakarštiš PDF vaēδō.srauuaŋhąm ca nidāta vərəziieiti yā nidāitiš mraoti: {0}.
+2888	Frakarštiš PDF vaēδō.srauuaŋhąmca nidāta vərəziieiti yā nidāitiš mraoti: {0}.
 2889	Frakaršanəm
 2890	Pąstahe arəδa
 2891	Pąstō
@@ -239,7 +239,7 @@
 2939	Aiβiuuacaŋhō paitidaēsō "{0}" {1} naēciṱ aiβiuuacō frakaršte naske naiieiti; hē baṇdō naēcīm gātūm naiieiti.
 2940	Aiβiuuacaŋhō paitidaēsō "{0}" {1} auui ID naiieiti yaṱ hē nipixštahe haṇdāmąn ({2}) dāraiieiṇti; frakarštiš dim auui paoirīm haṇbaṇdaiti.
 2941	Nidāitōiš uzbārahe hizuua nōiṱ hizuuaiiā̊ upadaxštəm yaθa “sr-Latn” asti. Naskahe hizuua yuxta.
-2942	Nidāitiš uua yujiieiti: "naēciṱ vacastaštinąm rauuō" "tusiiō karšō aṇtarə vacastaštīš" ca. Ainiiō ainīm auuastāiieiti, aṱ naēciš vərəziieiti.
+2942	Nidāitiš uua yujiieiti: "naēciṱ vacastaštinąm rauuō" uta "tusiiō karšō aṇtarə vacastaštīš". Ainiiō ainīm auuastāiieiti, aṱ naēciš vərəziieiti.
 2943	Frakarštiš nidātəm "{0}" nōiṱ vərəziieiti yaθa nidāitiš mraoti: īm frakərətiš diṱ nōiṱ tauuaiti kərətə̄e.
 2944	CSS tkaēša aṇtarə frakarštōiš nidāitīm isəṇti yaṱ aṇtarə.karša paēsā̊ dərəta.
 2945	Parō.maitaiiō {0} nōiṱ tauuaiti framərətə̄e; yaθa nipixštəm frakarəšiieite.
@@ -282,7 +282,7 @@
 2982	Upakaršta vərəziia hərəza vā, pasca naskəm paitištāiia.
 2983	{0} upakaršta vərəziia hərəza vā, pasca varəštą uruuaēsą apauuərəziia paitiuuərəziia vā.
 2984	Mąθrahe haṇbārō aniiehe hadišō asti.
-2985	Haθra.yuxtąm haṇtaštīm aniia darəzō.nāmana nipāiia. Būnahe kairīm haca upairi.nipixštōiṱ pātəm.
+2985	Haθra.yuxtąm haṇtaštīm ainiia darəzō.nāmana nipāiia. Būnahe kairīm haca upairi.nipixštōiṱ pātəm.
 2986	Araθβiia ciθrahe upakaršta ərəšaiia, pasca iməm mąθrəm vīrāδaiia.
 2987	Upakarštahe paitiiārō: {0}; upakarštəm bitīm ānaiia hərəza vā.
 2988	Upakarštahe uruuaēsō.hąmārō nōiṱ frāiiō haδa ciθra haṇjasaiti.
@@ -294,7 +294,7 @@
 2994	Naēciš naskō auuahmi arəδe apabərətə̄e.
 2995	Nōiṱ BookProof kairīm.
 2996	Paoirīm naskəm vīšāiia.
-2997	Paoirīm vīrāstəm EPUB vīšāiia.
+2997	Paoirīm Vīrāstəm EPUB vīšāiia.
 2998	Paoirīm vīrāstəm vīšāiia.
 2999	Vīrāstō, upakaršta nidāitiš vā uruuaēštəm. Vahiiō.kərətīm bitīm parō.darəsa.
 3000	Kairiiehe haṇdarəštōiš aṇtarə.gātuš apaitizaṇtō. Kairīm nōiṱ vīšātəm nōiṱ uruuaēštəm.

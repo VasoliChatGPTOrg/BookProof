@@ -3,12 +3,12 @@
 2103	XPath uxδəm fraēštəm nipaēsą ({0}) dāraiieiti.
 2104	XPath uxδəm “{0}” “{1}” zbaiieiti, yaṱ nōiṱ XPath 1.0 varəzəm asti.
 2105	XPath uxδəm “{0}” frāiiō haca {1} haṇdāmąn viṇdaiti aēuuahmi nipixšte, {2} vā naske. Diṱ kasaiia parō uzbārəm.
-2106	XPath uxδəm “{0}” frāiiō haca {1} aniia tkaēšō.framāna pərəsaiti. Diṱ kasaiia parō uzbārəm.
-2107	XPath uxδəm “{0}” “{1}” haδa daxštāiš “{2}” auui re:test baraiti; imaṱ nōiṱ tkaēšō.framānəm haδa daxštāiš g i ca asti.
+2106	XPath uxδəm “{0}” frāiiō haca {1} ainiia tkaēšō.framāna pərəsaiti. Diṱ kasaiia parō uzbārəm.
+2107	XPath uxδəm “{0}” “{1}” haδa daxštāiš “{2}” auui re:test baraiti; imaṱ nōiṱ tkaēšō.framānəm haδa daxštāiš g uta i asti.
 2108	XPath uxδəm “{0}” auuastātəm: tkaēšō.framānəm “{1}” frāiiō haca {2} ms aēuuahmi mąθre tacaṱ.
 2109	XPath uxδəm “{0}” parō.vacō “{1}” yujiieiti, yaṱ nōiṱ fraoxtəm. Fraoxta parō.vacā̊: {2}.
-2110	XPath uxδəm “{0}” mąθrəm, upadāta aniia vā gəuruuaiieiti, yā nōiṱ haṇdāmąn həṇti.
-2111	XPath uxδəm “{0}” uruuaēsō.nąma “{1}” yujiieiti; hąmstāitōiš aiβizaṇtiš naēciṱ uruuaēsō.nąma dāraiieiti.
+2110	XPath uxδəm “{0}” mąθrəm, upadāta ainiia vā gəuruuaiieiti, yā nōiṱ haṇdāmąn həṇti.
+2111	XPath uxδəm “{0}” uruuaēsō.nąma “{1}” yujiieiti; hąmstāitōiš vistiš naēciṱ uruuaēsō.nąma dāraiieiti.
 2112	Frakarštōiš vaēδō.srauuə̄biiō .zip darəzəm vīcina.
 2113	Frakarštə̄e .pdf darəzəm vīcina.
 2114	Frakarštōiš nidāitə̄e .bpprint darəzəm vīcina.
@@ -18,8 +18,8 @@
 2118	Paitištāitōiš vastrahe kərəfš “{0}” nōiṱ PNG, JPEG, GIF WebP vā kərəfš asti. Frakarštiš naskahe xᵛaēpaiθīm vastrəm yujiieiti.
 2119	Paitištāitōiš vastrahe kərəfš “{0}” masiiehi haca {1} MB asti. Frakarštiš naskahe xᵛaēpaiθīm vastrəm yujiieiti.
 2120	Paitištāitōiš vastrahe kərəfš “{0}” nōiṱ tauuaiti framərətə̄e. Frakarštiš naskahe xᵛaēpaiθīm vastrəm yujiieiti.
-2121	BookProof frakarštōiš vaēδō.srauuā̊ haδa naskahe mąθra.\nYō imą darəzą nipāiiaṱ hāu naskahe mąθrəm vīcinaoṱ: vista, srauuō dərəta paδa ca dāraiieiṇti yaṱ naskō mraoti. Dīš aēuua baxšaiia yaθra naskō dāitiiō baxšaite.\n
-2122	BookProof frakarštōiš vaēδō.srauuā̊ nōiṱ haδa naskahe mąθra.\nIme darəza frakarštōiš nidāta dāraiieiṇti, nipixštahe PDF paitiparštīš, hē θβaršta, varəkanąm caθru.karana kəhrpō ca, vistanąm sarəδą ca. Xᵛatō.mąθra nidāta, vistanąm vaēδa, nipixštanąm paθō, dərətanąm paδanąm mąθrō upadātanąm arəjā̊ ca auuaharšta, hē vā drājō [ ] aṇtarə nipixštəm.\n
+2121	BookProof frakarštōiš vaēδō.srauuā̊ haδa naskahe mąθra.\nYō imą darəzą nipāiiaṱ hāu naskahe mąθrəm vīcinaoṱ: vista, srauuō dərəta paδaca dāraiieiṇti yaṱ naskō mraoti. Dīš aēuua baxšaiia yaθra naskō dāitiiō baxšaite.\n
+2122	BookProof frakarštōiš vaēδō.srauuā̊ nōiṱ haδa naskahe mąθra.\nIme darəza frakarštōiš nidāta dāraiieiṇti, nipixštahe PDF paitiparštīš, hē θβaršta, varəkanąm caθru.karana kəhrpasca, vistanąm sarəδąsca. Xᵛatō.mąθra nidāta, vistanąm vaēδa, nipixštanąm paθō, dərətanąm paδanąm mąθrō upadātanąm arəjā̊sca auuaharšta, hē vā drājō [ ] aṇtarə nipixštəm.\n
 2123	Θβarštəm “{0}” nōiṱ nidātəm asti, naskō diṱ nōiṱ dāraiieiti. Frakarštiš upastaiiā̊ θβarštəm yujiieiti.
 2124	Θβarštahe “{0}” paitizaṇtiš aṇtarə.dāitīm nōiṱ paitizānaiti (OS/2 fsType {1}).
 2125	Θβarštahe “{0}” paitizaṇtiš vīspahe θβarštahe aēuua aṇtarə.dāitīm paitizānaiti (OS/2 fsType {1}), aṱ PDF θβaršta baγābīš aēuua aṇtarə.daθaiti.
@@ -29,7 +29,7 @@
 2129	Frakarštōiš CSS, karšō {0}: @import nōiṱ yuxtəm, yaṱ frakarštōiš CSS naēcīm ainīm paēsō.naskəm ānaiieiti.
 2130	Frakarštōiš CSS haṇdātəm, mąθrəm, aiβiuuacō aŋkūm vā dāraiieiti yaṱ nōiṱ bastəm; naēciṱ hē yuxtəm.
 2131	Frakarštōiš CSS, karšō {0}: “{1}” nōiṱ yuxtəm, yaṱ frakarštōiš CSS naēcīm gaēθąm mraoti.
-2132	Frakarštōiš CSS, karšō {0}: {1} nōiṱ yuxtəm. Frakarštōiš CSS paēsaŋhąm tkaēšą, @media, @supports @page ca paitizānaiti.
+2132	Frakarštōiš CSS, karšō {0}: {1} nōiṱ yuxtəm. Frakarštōiš CSS paēsaŋhąm tkaēšą, @media, @supports uta @page paitizānaiti.
 2133	Frakarštōiš CSS, karšō {0}: “{1}” nōiṱ yuxtəm, yaṱ script tacaiiāṱ hē arəjō vā gaozaiieiti.
 2134	Frakarštōiš CSS frāiiō haca nipaēsaēibiiō ({0}); naēciṱ hē yuxtəm.
 2135	Varəkō.rāštiš, karšō {0}: "{1}" naēciš hąmrāštiš asti; center, outside inside vā nipaēsa.
@@ -44,7 +44,7 @@
 2144	Darəzō {0} mraoti aṱ paitiiārəm dāraiieiti: {1}
 2145	Nidāitiš {0} mraoti, aṱ darəzō {1} mraoti.
 2146	Darəzō {0} mraoti. Fraoxtiš frakarštōiš zaiiehe asti, iδa parštiš uparaēibiiō istaēibiiō aēuua; naēciš xᵛaδātō ratuparštiš, yaθa veraPDF, imaṱ darəzəm pərəsaṱ.
-2147	Kəhrpō nōiṱ haδa aniia mąθra upadaxštauuaiṇti darəze: {0}; naskahe kəhrpō alt mąθrəm isəṇti yō dīš mraoti.
+2147	Kəhrpō nōiṱ haδa ainiia mąθra upadaxštauuaiṇti darəze: {0}; naskahe kəhrpō alt mąθrəm isəṇti yō dīš mraoti.
 2148	Θβarštəm {0} nōiṱ aṇtarə darəzəm dātəm; darəštōiš zaiiəm frakaršanəm vā diṱ xᵛaēpaiθiia θβaršta paitištāiieiti.
 2149	Θβaršta aṇtarə darəzəm: {0}, aṇtarə.dāta {1}, baγābīš {2}: {3}.
 2150	Sarā̊ yā barəzō tarō jasəṇti upadaxštauuaiṇti darəze: {0}.
@@ -66,10 +66,10 @@
 2166	Darəzahe varəkō {0} {1} asti; nidāitiš {2} × {3} mm mraoti.
 2167	Katō.stāna nōiṱ haδa vaγδanō.kata upadaxštauuaiṇti darəze: {0}.
 2168	Darəzō upadaxšta dāraiieiti: hąmstāitōiš haṇdāmąn {0} ({1}).
-2169	Aṇtarə.dātəm vastrəm raθβīm darəzō.nąma paitizaṇtąm kəhrpəm ca isaiti, fraēštəm 1 MiB.
+2169	Aṇtarə.dātəm vastrəm raθβīm darəzō.nąma paitizaṇtąm kəhrpəmca isaiti, fraēštəm 1 MiB.
 2170	Frasrāuuanahe aiiarə “{0}” nōiṱ aiiarə yaθa 2026-05-01 asti. PDF naēciṱ frasrāuuanahe aiiarə mraoti.
 2171	Gərəpta varəka nōiṱ fraoxta. Dīš xᵛaδāte varəkanąm aṇtarə.gātuuō nipaēsa, yaθa 5-9, 12 20- vā, vīspą vā varəką vīcina.
-2172	“{0}” xᵛaδāte varəkanąm aṇtarə.gātuuō naēcīm varəkəm mraoti. Varəkō.mārą aṇtarə.gātūš ca nipaēsa, yaθa 5-9, 12 20- vā.
+2172	“{0}” xᵛaδāte varəkanąm aṇtarə.gātuuō naēcīm varəkəm mraoti. Varəkō.mārą aṇtarə.gātūšca nipaēsa, yaθa 5-9, 12 20- vā.
 2173	Xᵛaδātō varəkanąm aṇtarə.gātuš “{0}” naēcīm aiŋ́hā̊ frakarštōiš varəkəm mraoti. Hē ustəmō varəkō {1} asti.
 2174	Xᵛaδātō varəkanąm aṇtarə.gātuš “{0}” tarō ustəməm varəkəm {1} jasaiti. Uzbārō ana varəka karanəm dāraiieiti.
 2175	Arəjahe mārō “{0}” nōiṱ stāranąm mārō haca 0 vīspəm ā {1} asti. PDF naēcīm arəjahe mārəm mraoti.
@@ -98,7 +98,7 @@
 2198	Frakarštōiš srauuō aniiahmi darəze nipāiia, nōiṱ vīšāte naske ciθre vā.
 2199	Fraēštəm frakarštōiš nidāitaiiō dāraiieiṇte: {0}.
 2200	Frakarštōiš nidāitōiš darəza, frakərətiš {0}, apaitizaṇta.
-2201	Vīspō xᵛaδātō karanō aṇtarə 0 {0} ca mikrometer x́iiāṱ.
+2201	Vīspō xᵛaδātō karanō aṇtarə 0 uta {0} mikrometer x́iiāṱ.
 2202	Imaṱ zaiiəm naēcīm frakaršanahe varəzəm dāraiieiti.
 2203	Frakaršanəm frakarštīm nōiṱ paitizānaṱ: {0}
 2204	Nōiṱ paitimrūite.
@@ -107,7 +107,7 @@
 2207	{0} · {1:0.###} ppi, nōiṱ darəxtəm daēsanəm
 2208	{0} ({1})
 2209	Š́āuuaiia
-2210	Aniia nąma: {0}.
+2210	Ainiia nąma: {0}.
 2211	Xᵛaēpaiθiiehe masaŋhō karana haca {0:0.###} vīspəm ā {1:0.###} {2}.
 2212	Naēciṱ pąstahe masō haδa “{0}” haṇjasaiti. Hē māna aδairi nipaēsa.
 2213	A5, JIS, ANSI, pairi.vastrəm, māna isa…
@@ -158,7 +158,7 @@
 2258	Uruuaēsahe gərəptəm hē varəkəm daēsaiieiti. Enter biš.aiβijaitiš vā hē ciθrəm EPUB vīšāiieiti.
 2259	Uruuaēsō
 2260	Haca frakarštōiṱ auuaharštəm
-2261	Naēciṱ naskahe haṇdātəm frakarštə̄e uruuaēštəm. Nipixštō.paēsō varəkō.nidāta ca varəkaēšu daēsiieiṇte.
+2261	Naēciṱ naskahe haṇdātəm frakarštə̄e uruuaēštəm. Nipaēsō.taštiš varəkō.nidātaca varəkaēšu daēsiieiṇte.
 2262	Frakaršta aēuua; EPUB yaθa asti hištaiti
 2263	var. {0}
 2264	Uruuaēsa daēsiieiṇte yaδa vīspa frakarštiš frarāsta.
@@ -228,13 +228,13 @@
 2328	Dašinō
 2329	Karšō
 2330	Gərəptəm
-2331	Pasca aniiəm
+2331	Pasca ainīm
 2332	Sərəbiia Kiriliia → Latīniia
 2333	Kasuš karanō
 2334	Haṇdarəzō 16
 2335	Haṇdarəzō 32
 2336	Xᵛaδātō haṇdarəzō
-2337	Srīra skəṇdō.daxšta
+2337	Cistiuuąn skəṇdō.daxšta
 2338	Yaθa naske
 2339	Ciθrəm / upastātəm
 2340	Uparō
@@ -255,11 +255,11 @@
 2355	Frakarštōiš hąmrāštiš: dašinō
 2356	Vīspe uruuaēsahe tkaēša
 2357	Darəzō.karanō
-2358	Tarō.karanəm frakaršanahe karana ca
+2358	Tarō.karanəm frakaršanahe karanaca
 2359	Darəγa vacā̊ skəṇda
 2360	Stūnanąm rauuō
 2361	Stūnā̊
-2362	Parō pasca ca
+2362	Parō pascaca
 2363	Frarāstōiš uruuaēsą haṇdarəsa
 2364	Frakarštō hāiti.hąmārō
 2365	Kəhrpō.uruuaēsahe srauuō
@@ -277,12 +277,12 @@
 2377	PDF uzbara
 2378	Draoγa karaną apabara
 2379	Paēsā̊ vīzana
-2380	Paoiriia kərəfš ainiiō mąθrō ca
+2380	Paoiriia kərəfš ainiiō mąθrasca
 2381	Paoiriiehe karšahe aṇtarə.š́ūitiš
 2382	Varəkəm hąmrāδaiia
 2383	Frakarštōiš θβarštəm
 2384	Frakarštōiš θβarštəm vaxšaiia
-2385	Θβarštanąm māna, sarəδa aṇtarə.dāitiš ca
+2385	Θβarštanąm māna, sarəδa aṇtarə.dāitišca
 2386	Frakarštōiš θβarštəm kasaiia
 2387	Frakarštōiš θβarštahe masō
 2388	Tacaṱ.pāδō

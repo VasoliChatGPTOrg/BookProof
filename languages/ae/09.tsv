@@ -27,15 +27,15 @@
 2427	Frakarštōiš nidāitīm nipāiia
 2428	Skəṇdō.daxštanąm hamō.kərətiš
 2429	Kəhrpō.uruuaēsahe varəną paitinaiia
-2430	Vaγδanahe pāδahe ca framāna
-2431	Hāitinąm baγanąm ca skəṇda
+2430	Vaγδanahe pāδaheca framāna
+2431	Hāitinąm baγanąmca skəṇda
 2432	Starətahe naēmō
 2433	Starətahe nidāta
 2434	Starətahe masō
 2435	Ciθrahe paēsā̊ dāraiia
 2436	Frakarštōiš rauuō pasca
 2437	Frakarštōiš rauuō parō
-2438	Hāiti.hąmārahe aiβizaṇtiš
+2438	Hāiti.hąmārahe vistiš
 2439	Hāiti.hąmārahe gātuš
 2440	Nipixštōiš uruuaēsō
 2441	Karšą haṇdarəzaiia
@@ -44,7 +44,7 @@
 2444	Pourauuō varəka
 2445	Starətahe parō.darəštiš
 2446	Aēuuō varəkō
-2447	Ustəmanąm paoiriianąm ca karšanąm pāθrəm
+2447	Ustəmanąm paoiriianąmca karšanąm pāθrəm
 2448	Pasca: Vīrāstō
 2449	Parō: {0}
 2450	Aniie varəka: {0} haca {1}
@@ -131,7 +131,7 @@
 2531	Naskahe haṇdāta frakarštə̄e uruuaēšta: {0} (mąθrō {1}, hąmstāitiš {2}, paēsō {3}).
 2532	Naēciṱ imąm frakarštīm auuastāiieiti.
 2533	Parō.parštōiš vista
-2534	Yaṱ ahe vīrāstahe frakarštiš haδa nūrəm nidāiti dāraiieiti, yaṱ ca nōiṱ tauuaiti frakarštə̄e yaθa naskō nidāitiš ca mraoti. Naēciṱ uruuaēsaite.
+2534	Yaṱ ahe vīrāstahe frakarštiš haδa nūrəm nidāiti dāraiieiti, yaṱca nōiṱ tauuaiti frakarštə̄e yaθa naskō nidāitišca mraoti. Naēciṱ uruuaēsaite.
 2535	Naskahe mąθrəm aṇtarə vaēδō.srauuā̊ nidaθa
 2536	Aiβiuuacō: {0}
 2537	“PDF uzbara” naskahe varəką nipaēsaiti.
@@ -150,9 +150,9 @@
 2550	fratarō
 2551	Frakarštiš naēcīm varəkəm dāraiieiti.
 2552	Frakaršanahe karana naēciṱ rauuō starəte auuahərəzəṇti.
-2553	Frakaršanahe karana, š́ūitaiiō karətō.daxšta ca naēciṱ rauuō varəkaēibiiō ahmi starəte auuahərəzəṇti. Masiiō starətəm kasiiaŋhō vā karaną vīcina.
+2553	Frakaršanahe karana, š́ūitaiiō karətō.daxštaca naēciṱ rauuō varəkaēibiiō ahmi starəte auuahərəzəṇti. Masiiō starətəm kasiiaŋhō vā karaną vīcina.
 2554	Karana naēciṱ rauuō mąθrāi auuahərəzəṇti.
-2555	Frakaršanahe š́ūitaiiō varəką hē tarō.karanəm ca aṇtarə starətahe frakaršanō.karanəm š́āuuaiieiṇti: haδa š́ūitibiiō varəka {0} × {1} mm isəṇti, aṱ frakarštōiš asō {2} × {3} mm asti. Š́ūitīš frakaršanahe vā karaną kasaiia, varəką vā auui starətəm hąmrāδaiia; haiθiia masaŋha naēciṱ uruuaēsaite.
+2555	Frakaršanahe š́ūitaiiō varəką hē tarō.karanəmca aṇtarə starətahe frakaršanō.karanəm š́āuuaiieiṇti: haδa š́ūitibiiō varəka {0} × {1} mm isəṇti, aṱ frakarštōiš asō {2} × {3} mm asti. Š́ūitīš frakaršanahe vā karaną kasaiia, varəką vā auui starətəm hąmrāδaiia; haiθiia masaŋha naēciṱ uruuaēsaite.
 2556	Varəkō {0} haca {1}
 2557	Varəkō haδa hē tarō.karana tarō starətahe frakarštōiš asō jasaiti.
 2558	Starətəm imą varəką xᵛaēpaiθiia masaŋha nōiṱ tauuaiti bərətə̄e: aēuuahe arəδahe varəka {0} × {1} mm haδa tarō.karana isəṇti, aṱ starətahe frakarštōiš asō {2} × {3} mm asti. Masiiō starətəm, kamną varəką paiti arəδəm, kasiiaŋhō frakaršanahe karaną kasiiō tarō.karanəm vā vīcina, varəką vā auui starətəm hąmrāδaiia; haiθiia masaŋha naēciṱ uruuaēsaite.
@@ -178,7 +178,7 @@
 2578	Hąmrāštiš
 2579	Naštəm alt haca kəhrpō aiβiuuaēδaēibiiō pərənaiia
 2580	Aparahe arəδahe š́ūitiš tarasca
-2581	Aparahe arəδahe frakaršanō.hąmmāitiš: parštōiš starətəm frakarša, maiia cuuaṱ aparō arəδō haca fratarāṱ hištaiti, paitiiaṇcəm dūrəm nipaēsa. Frāiiō haca 0 dašinəm aora ca š́āuuaiieiti yaθa aparō arəδō frakarəšiieite.
+2581	Aparahe arəδahe frakaršanō.hąmmāitiš: parštōiš starətəm frakarša, maiia cuuaṱ aparō arəδō haca fratarāṱ hištaiti, paitiiaṇcəm dūrəm nipaēsa. Frāiiō haca 0 dašinəm aoraca š́āuuaiieiti yaθa aparō arəδō frakarəšiieite.
 2582	Aparahe arəδahe š́ūitiš aora
 2583	Darəzō.karanō
 2584	Tusīm karšəm aṇtarə vacastaštīš nidaθa
@@ -200,8 +200,8 @@
 2600	Frakaršta: karšō.barəzō {0} × θβarštahe masō
 2601	Naskahe kasu.fraoxtaiiō yā̊ hē gaonəm dāraiieiṇti, yaṱ frakarštiš dīš nōiṱ vībajaiti: {0}
 2602	Naskahe karšō.barəzā̊ yā nōiṱ haδa kambišta haṇdarəšta, yaṱ nōiṱ θβarštahe masaŋha māta həṇti: {0}
-2603	Naskahe tkaēšanąm paēsaŋhąm ca karšō.barəzā̊ auui kambištəm uzbərəta: {0}; naskō dīš dāraiieiti
-2604	Frakaršta: rauuō parō pasca ca vīspąm vacastaštīm
+2603	Naskahe tkaēšanąm paēsaŋhąmca karšō.barəzā̊ auui kambištəm uzbərəta: {0}; naskō dīš dāraiieiti
+2604	Frakaršta: rauuō parō pascaca vīspąm vacastaštīm
 2605	Naskahe style upadāta yā frakarštiš auuahərəzaiti: {0}; naskō dīš dāraiieiti
 2606	Nōiṱ yuxtəm frakaršta yaδa {0} yuxtəm asti
 2607	Haṇtaštaiiō
@@ -211,7 +211,7 @@
 2611	PNG, JPEG, GIF WebP vā darəzō ahmi zaiie, frakaršta aēuua yuxtō: nidāitiš hē paṇtąm dāraiieiti, kərəfš nōiṱ auui kairīm nōiṱ auui EPUB haṇtašta. “Naskahe vastrəm” Frasrāuuanahe varəzō.gātuuō naskahe xᵛaēpaiθīm vastrəm uruuaēsaiieiti.
 2612	Vastrəm
 2613	Fraš́ūitiš paiti starətəm
-2614	Karətō.daxšta niuruuaēsō.daxšta ca
+2614	Karətō.daxšta niuruuaēsō.daxštaca
 2615	Baṇdą parō.darəšta daxštaiia
 2616	Kəhrpō.uruuaēsahe maiδiia paδa dāraiia
 2617	Ahąmθaxtəm PDF
@@ -238,7 +238,7 @@
 2638	Θβarštanąm fraoxtīš vīzana
 2639	Karaną vīzana
 2640	Aṇtarə.rauuā̊ vīzana
-2641	Mąθrahe θβarštəm
+2641	Tanuuō θβarštəm
 2642	Θβarštahe haṇbaṇda
 2643	Pāδahe nidāitiš
 2644	Pāδahe dūrəm
@@ -247,7 +247,7 @@
 2647	Pāδō.vacā̊
 2648	Aiβiuuacaŋhąm sarō
 2649	Fratarahe arəδahe š́ūitiš tarasca
-2650	Frakaršanahe hąmmāitiš: vīspahe starətahe fratarəm arəδəm š́āuuaiieiti yaθa frakarəšiieite, yaθa frakaršanahe š́ūitīm paitibaraiti. Frāiiō haca 0 dašinəm aora ca š́āuuaiieiti.
+2650	Frakaršanahe hąmmāitiš: vīspahe starətahe fratarəm arəδəm š́āuuaiieiti yaθa frakarəšiieite, yaθa frakaršanahe š́ūitīm paitibaraiti. Frāiiō haca 0 dašinəm aoraca š́āuuaiieiti.
 2651	Fratarahe arəδahe š́ūitiš aora
 2652	Rūmiia māra naskahe aγre
 2653	Varəka tarasca
@@ -291,7 +291,7 @@
 2691	Ainiiō ISBN
 2692	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
 2693	Ainiia hizuua
-2694	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite. PDF frataštahe ca nāmanō varəkahe hizuuąm nāmaiieiti; naskahe mąθrō xᵛaēpaiθiiaiia hizuuaiia haṇdātō skəṇdō ca.
+2694	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite. PDF frataštaheca nāmanō varəkahe hizuuąm nāmaiieiti; naskahe mąθrō xᵛaēpaiθiiaiia hizuuaiia haṇdātō skəṇdasca.
 2695	Aiβiuuaēδanąm varəkəm aṇtarə.bara
 2696	Ainiiō taxšō
 2697	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
