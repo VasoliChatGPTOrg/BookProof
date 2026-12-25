@@ -443,3 +443,13 @@ run number has a new product version. Never replace a package under an
 existing version or downgrade a user's project in place. Check a copy with
 the previous reader and retain the original if the newer schema cannot be
 opened safely.
+
+An older build treats the data of a newer one as follows (#673):
+
+- It refuses a project with a newer format version, and changes nothing.
+- It keeps the settings and files of modules it does not have or whose
+  version is newer, and writes them back.
+- With newer workspace settings it opens the book, restores safe views and
+  asks for a copy under another name. It does not overwrite the original.
+- It leaves out a single note, bookmark, ink stroke or proofing decision that
+  it cannot read, and writes the entry back unchanged when the project is saved.

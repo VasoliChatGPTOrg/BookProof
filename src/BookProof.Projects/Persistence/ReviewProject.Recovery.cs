@@ -41,7 +41,16 @@ public sealed partial class ReviewProject
 
         project.ReplaceWorkspace( WorkspaceState.Restore( saved, project.Before, project.After, !project.PdfContent.IsDefault ) );
         if ( project.LoadWarnings.Count == 0 )
+        {
+            // With a warning the original file is protected as a whole.
+            if ( saved is not null )
+            {
+                project.KeepUnreadEntries( workspaceJson!.Value );
+            }
+
             return;
+        }
+
         project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
         project.LoadWarnings.Add( ProjectsErrors.CompatibilityCopyRequired );
     }
