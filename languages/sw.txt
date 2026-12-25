@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Katika Usanifu, maandishi ya Asilia yaliyoondolewa h
 UiText.Discard	Tupa
 UiText.DiscardThisDraft	Tupa rasimu hii
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Onyesha karatasi ya hati ya giza bila kubadilisha rangi za kitabu wala skani ya PDF.
+UiText.DocumentAccessLost	BookProof haiwezi tena kuhifadhi kwenye {0}. Chagua mahali pa kuhifadhi.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Hati
 UiText.DraftComparisonHelp	Paneli hii iliyohaririwa inaonyesha rasimu yake au hakikisho lake la mwisho lililo halali bila alama za tofauti zilizotekelezwa. Ulinganisho na Mabadiliko hutumia vyanzo vilivyotekelezwa.

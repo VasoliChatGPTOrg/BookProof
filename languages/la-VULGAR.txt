@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	In Figura, illu testu tollitu de illu Originale est 
 UiText.Discard	Iectare
 UiText.DiscardThisDraft	Iectare ista minuta
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Mostrat papiru oscuru de documentu sine mutare illos colores de illu libru aut illas imagines de illu PDF.
+UiText.DocumentAccessLost	BookProof non potet plus salvare in {0}. Elige ubi salvare illu.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documentos
 UiText.DraftComparisonHelp	Istu quadru emendatu mostrat sua minuta aut sua ultima previsione valida sine segnos de differentias confirmatas. Comparatione et Mutationes usant illas fontes confirmatas.

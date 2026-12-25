@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	في التصميم، يظهر نص الأصل ال�
 UiText.Discard	تجاهل
 UiText.DiscardThisDraft	تجاهل هذه المسودة
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	عرض ورق مستند داكن من دون تغيير ألوان الكتاب أو صورة PDF الممسوحة.
+UiText.DocumentAccessLost	لم يعد بإمكان BookProof الحفظ في ⁨{0}⁩. اختر مكان الحفظ.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	المستندات
 UiText.DraftComparisonHelp	يعرض هذا الجزء المحرَّر مسودته أو آخر معاينة صالحة بلا علامات الاختلافات المطبَّقة. تستخدم المقارنة والتغييرات المصادر المطبَّقة.

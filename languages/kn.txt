@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ವಿನ್ಯಾಸದಲ್ಲಿ, ತೆಗೆ�
 UiText.Discard	ತ್ಯಜಿಸಿ
 UiText.DiscardThisDraft	ಈ ಕರಡನ್ನು ತ್ಯಜಿಸಿ
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ಪುಸ್ತಕದ ಬಣ್ಣಗಳನ್ನು ಅಥವಾ PDF ಸ್ಕ್ಯಾನ್ ಅನ್ನು ಬದಲಾಯಿಸದೆ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಡಾರ್ಕ್ ಕಾಗದದಲ್ಲಿ ತೋರಿಸಿ.
+UiText.DocumentAccessLost	BookProof ಇನ್ನು {0} ಗೆ ಉಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಎಲ್ಲಿ ಉಳಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು
 UiText.DraftComparisonHelp	ಸಂಪಾದಿಸಿದ ಈ ಪೇನ್ ತನ್ನ ಕರಡನ್ನು ಅಥವಾ ಕೊನೆಯ ಮಾನ್ಯ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ವ್ಯತ್ಯಾಸದ ಗುರುತುಗಳಿಲ್ಲದೆ ತೋರಿಸುತ್ತದೆ. ಹೋಲಿಕೆ ಮತ್ತು ಬದಲಾವಣೆಗಳು ಅನ್ವಯಿಸಿದ ಸೋರ್ಸ್ ಅನ್ನು ಬಳಸುತ್ತವೆ.

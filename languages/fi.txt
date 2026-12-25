@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Taitossa alkuperäisen poistettu teksti on yliviivat
 UiText.Discard	Hylkää
 UiText.DiscardThisDraft	Hylkää tämä luonnos
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Näytä asiakirjan paperi tummana muuttamatta kirjan värejä tai skannattua PDF:ää.
+UiText.DocumentAccessLost	BookProof ei voi enää tallentaa kohteeseen {0}. Valitse tallennuspaikka.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Asiakirjat
 UiText.DraftComparisonHelp	Tämä muokattu ruutu näyttää luonnoksensa tai viimeisen kelvollisen esikatselun ilman käyttöön otetun sisällön eromerkintöjä. Vertailu ja Muutokset käyttävät käyttöön otettuja lähdekoodeja.

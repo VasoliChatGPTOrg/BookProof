@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	У режимі «Конструктор» вилу�
 UiText.Discard	Відкинути
 UiText.DiscardThisDraft	Відкинути цю чернетку
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Показувати темний папір документа, не змінюючи кольорів книги або скану PDF.
+UiText.DocumentAccessLost	BookProof більше не може зберігати в {0}. Виберіть, куди зберегти.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Документи
 UiText.DraftComparisonHelp	Ця відредагована панель показує чернетку або останній коректний перегляд без позначок відмінностей у застосованому вмісті. «Порівняння» та «Зміни» використовують застосований код.

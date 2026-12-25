@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	በ«ንድፍ» ውስጥ የተወገደ የኦሪ
 UiText.Discard	ጣል
 UiText.DiscardThisDraft	ይህን ረቂቅ ጣል
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	የመጽሐፉን ቀለሞች ወይም የPDF ቅኝቱን ሳይለውጥ የሰነዱን ወረቀት በጨለማ ያሳያል።
+UiText.DocumentAccessLost	BookProof ከእንግዲህ ወደ {0} ማስቀመጥ አይችልም። የት እንደሚቀመጥ ይምረጡ።
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ሰነዶች
 UiText.DraftComparisonHelp	ይህ አርትዖት ያለበት ንጣፍ ያለ የተተገበሩ ልዩነቶች ምልክት ረቂቁን ወይም የመጨረሻውን ትክክለኛ ቅድመ እይታ ያሳያል። «ንጽጽር» እና «ለውጦች» የተተገበሩ ምንጮችን ይጠቀማሉ።

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	En vue Visuel, le texte supprimé de l’Original es
 UiText.Discard	Abandonner
 UiText.DiscardThisDraft	Abandonner ce brouillon
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Afficher le papier du document en sombre sans changer les couleurs du livre ni le scan PDF.
+UiText.DocumentAccessLost	BookProof ne peut plus enregistrer dans {0}. Choisissez où l’enregistrer.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documents
 UiText.DraftComparisonHelp	Ce volet modifié affiche son brouillon ou le dernier aperçu valide, sans les marques de différence du contenu appliqué. Comparaison et Modifications utilisent les sources appliquées.

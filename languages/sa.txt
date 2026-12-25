@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	विन्यासदृश्ये मूलप
 UiText.Discard	त्यज्यताम्
 UiText.DiscardThisDraft	एषः पाण्डुलेखः त्यज्यताम्
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ग्रन्थस्य वर्णान् PDF-पृष्ठबिम्बं च अपरिवर्त्य श्यामं प्रलेखकागदं दर्श्यताम्।
+UiText.DocumentAccessLost	BookProof इदानीं {0} इत्यत्र रक्षितुं न शक्नोति। कुत्र रक्षणीयम् इति निर्दिश्यताम्।
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	प्रलेखाः
 UiText.DraftComparisonHelp	सम्पाद्यमाने अस्मिन् दृश्यकक्षे पाण्डुलेखः अन्तिमं मान्यं पूर्वदर्शनं वा दृश्यते, स्थिरीकृतभेदचिह्नानि विना। तुलना परिवर्तनानि च स्थिरीकृतान् आकरान् आश्रयन्ते।

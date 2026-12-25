@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	I Design är borttagen originaltext genomstruken och
 UiText.Discard	Förkasta
 UiText.DiscardThisDraft	Förkasta utkastet
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Visa mörkt dokumentpapper utan att ändra bokens färger eller PDF-skanningen.
+UiText.DocumentAccessLost	BookProof kan inte längre spara till {0}. Välj var det ska sparas.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokument
 UiText.DraftComparisonHelp	Den redigerade rutan visar sitt utkast eller den senaste giltiga förhandsgranskningen, utan tillämpade skillnadsmarkeringar. Jämförelse och Ändringar använder tillämpade källor.

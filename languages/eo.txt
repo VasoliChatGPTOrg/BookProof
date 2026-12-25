@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	En Dezajno, forigita teksto de la Originalo estas tr
 UiText.Discard	Forĵeti
 UiText.DiscardThisDraft	Forĵeti ĉi tiun malneton
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Montri malhelan dokumentpaperon sen ŝanĝi la kolorojn de la libro aŭ la PDF-skanaĵon.
+UiText.DocumentAccessLost	BookProof ne plu povas konservi en {0}. Elektu, kien konservi ĝin.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumentoj
 UiText.DraftComparisonHelp	Ĉi tiu redaktata subfenestro montras sian malneton aŭ la lastan validan antaŭrigardon sen aplikitaj markoj de diferencoj. Komparo kaj Ŝanĝoj uzas aplikitajn fontojn.

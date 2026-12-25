@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	A Tervező nézetben az Eredetiből eltávolított s
 UiText.Discard	Elvetés
 UiText.DiscardThisDraft	Piszkozat elvetése
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Sötét dokumentumpapírt jelenít meg a könyv színeinek vagy a szkennelt PDF-nek a módosítása nélkül.
+UiText.DocumentAccessLost	A BookProof már nem tud ide menteni: {0}. Válassza ki, hová mentse.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumentumok
 UiText.DraftComparisonHelp	Ez a szerkesztett ablaktábla a piszkozatát vagy az utolsó érvényes előnézetet mutatja, a véglegesített eltérések jelei nélkül. Az Összehasonlítás és a Változások a véglegesített forrásokat használja.

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	در طراحی، متن برداشته‌شدهٔ �
 UiText.Discard	دور انداختن
 UiText.DiscardThisDraft	دور انداختن این پیش‌نویس
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	نمایش کاغذ تیرهٔ سند بدون تغییر رنگ‌های کتاب یا اسکن PDF.
+UiText.DocumentAccessLost	BookProof دیگر نمی‌تواند در ⁨{0}⁩ ذخیره کند. محل ذخیره را انتخاب کنید.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	سندها
 UiText.DraftComparisonHelp	این قاب ویرایش‌شده پیش‌نویس خود یا آخرین پیش‌نمایش معتبر را بدون علامت‌های تفاوت ثبت‌شده نشان می‌دهد. «مقایسه» و «تغییرات» از کدهای منبع ثبت‌شده استفاده می‌کنند.

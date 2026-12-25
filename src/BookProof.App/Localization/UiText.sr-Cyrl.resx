@@ -79,6 +79,9 @@
   <data name="Documents" xml:space="preserve">
     <value>Документи</value>
   </data>
+  <data name="DocumentAccessLost" xml:space="preserve">
+    <value>BookProof више не може да сачува у {0}. Изаберите где да се сачува.</value>
+  </data>
   <data name="DraftComparisonHelp" xml:space="preserve">
     <value>Ово уређено окно приказује свој нацрт или последњи исправан преглед без ознака потврђених разлика. Поређење и Измене користе потврђене изворе.</value>
   </data>

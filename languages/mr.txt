@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	डिझाइनमध्ये मूळ प्�
 UiText.Discard	टाकून द्या
 UiText.DiscardThisDraft	हा मसुदा टाकून द्या
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	पुस्तकाचे रंग किंवा PDF स्कॅन न बदलता दस्तऐवजाचा कागद गडद दाखवा.
+UiText.DocumentAccessLost	BookProof आता {0} मध्ये जतन करू शकत नाही. कुठे जतन करायचे ते निवडा.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	दस्तऐवज
 UiText.DraftComparisonHelp	हा संपादित उपखंड त्याचा मसुदा किंवा शेवटचे वैध पूर्वावलोकन दाखवतो, लागू केलेल्या फरकांच्या खुणा नाही. “तुलना” आणि “बदल” लागू केलेले स्रोत वापरतात.

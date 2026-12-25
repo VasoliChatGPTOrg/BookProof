@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ડિઝાઇનમાં મૂળ પાઠન�
 UiText.Discard	છોડી દો
 UiText.DiscardThisDraft	આ ડ્રાફ્ટ છોડી દો
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	પુસ્તકના રંગ કે PDF સ્કૅન બદલ્યા વિના દસ્તાવેજનો ઘેરો કાગળ બતાવો.
+UiText.DocumentAccessLost	BookProof હવે {0} માં સાચવી શકતું નથી. ક્યાં સાચવવું તે પસંદ કરો.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	દસ્તાવેજો
 UiText.DraftComparisonHelp	સંપાદિત થયેલું આ ફલક તેનો ડ્રાફ્ટ અથવા છેલ્લું માન્ય પૂર્વાવલોકન બતાવે છે, લાગુ કરેલ તફાવતનાં ચિહ્નો વિના. “સરખામણી” અને “ફેરફારો” લાગુ કરેલ સ્રોત વાપરે છે.

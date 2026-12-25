@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Racanāyaṃ apanīto mūlapāṭho majjharekhāya, 
 UiText.Discard	Chaḍḍehi
 UiText.DiscardThisDraft	Imaṃ pubbalekhaṃ chaḍḍehi
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Potthakavaṇṇe vā PDF-piṭṭhacchāyaṃ vā aparivattetvā kaṇhaṃ lekhapattaṃ dassehi.
+UiText.DocumentAccessLost	BookProof idāni {0} iti ṭhāne rakkhituṃ na sakkoti. Kattha rakkhitabbaṃ taṃ uccina.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Lekhā
 UiText.DraftComparisonHelp	Ayaṃ sampādito khaṇḍo attano pubbalekhaṃ vā pacchimaṃ yuttaṃ pubbadassanaṃ vā patiṭṭhāpitehi antarasaññāṇehi vinā dasseti. Saṃsandanañca vikārā ca patiṭṭhāpite pabhave yojenti.

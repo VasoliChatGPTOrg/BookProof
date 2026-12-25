@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Ing Desain, teks Asli sing dicopot dicoret lan teks 
 UiText.Discard	Buwang
 UiText.DiscardThisDraft	Buwang draf iki
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Tampilake kertas dokumen peteng tanpa ngowahi werna buku utawa pindaian PDF.
+UiText.DocumentAccessLost	BookProof wis ora bisa nyimpen menyang {0}. Pilih papan kanggo nyimpen.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumen
 UiText.DraftComparisonHelp	Panel sing diedit iki nampilake drafe utawa pratinjau valid pungkasan tanpa tandha beda sing ditetepake. Bandhingan lan Owahan nganggo sumber sing wis ditetepake.

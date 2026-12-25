@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	lukin lipu la toki weka pi lipu mama li jo e linja i
 UiText.Discard	weka
 UiText.DiscardThisDraft	weka e toki pali ni
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	lipu li kama pimeja. kule pi lipu suli en sitelen lipu “PDF” li ante ala.
+UiText.DocumentAccessLost	ilo “BookProof” li ken ala awen lon {0}. o wile e ma awen.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	lipu
 UiText.DraftComparisonHelp	supa lukin ni li ante. ona li pana e toki pali anu lukin lili pona pini, li pana ala e sitelen pi ante awen. lukin poka en linja “ante” li kepeken toki ilo awen.

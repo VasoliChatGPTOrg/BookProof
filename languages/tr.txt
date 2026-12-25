@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Tasarım görünümünde kaldırılan orijinal metni
 UiText.Discard	At
 UiText.DiscardThisDraft	Bu taslağı at
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Kitap renklerini veya PDF taramasını değiştirmeden koyu belge kâğıdı göster.
+UiText.DocumentAccessLost	BookProof artık {0} konumuna kaydedemiyor. Nereye kaydedileceğini seçin.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Belgeler
 UiText.DraftComparisonHelp	Düzenlenen bu bölme, taslağını veya son geçerli önizlemesini uygulanmış fark işaretleri olmadan gösterir. Karşılaştırma ve Değişiklikler uygulanmış kaynakları kullanır.

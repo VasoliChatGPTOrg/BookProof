@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ב"מחשבת" יעבור קו בתוך דברי ה�
 UiText.Discard	השלך
 UiText.DiscardThisDraft	השלך את הגלם הזה
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	הראה את המגלה על גמא חשך, ולא ישנו צבעי הספר או צלם ה־PDF.
+UiText.DocumentAccessLost	לא יוכל עוד BookProof לשמור אל ⁨{0}⁩. בחר אנה ישמר.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	מגלות
 UiText.DraftComparisonHelp	הצלע הזאת אשר תתקן תראה את גלמה או את מחזהו הנכון האחרון, בלא תוי ההבדל אשר הוקמו. המערכה ו"חליפות" תקחנה את המקורות אשר הוקמו.

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	辣设计里向，拿脱个原本文本有删除线�
 UiText.Discard	掼脱
 UiText.DiscardThisDraft	掼脱搿个草稿
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	显示深色文档纸头，勿改书个颜色，也勿改 PDF 扫描件。
+UiText.DocumentAccessLost	BookProof 勿能再保存到 {0} 了。请选择保存个地方。
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	文档
 UiText.DraftComparisonHelp	搿个编辑过个窗格显示伊个草稿或者上一个有效个预览，勿带提交好个差异标记。“对照”搭“改动”用个是提交好个源码。

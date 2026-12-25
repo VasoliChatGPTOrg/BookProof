@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	No modo Visual, o texto removido do Original aparece
 UiText.Discard	Descartar
 UiText.DiscardThisDraft	Descartar este rascunho
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Mostrar papel escuro no documento sem alterar as cores do livro nem a digitalização em PDF.
+UiText.DocumentAccessLost	O BookProof não pode mais salvar em {0}. Escolha onde salvar.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documentos
 UiText.DraftComparisonHelp	Este painel editado mostra o rascunho ou a última prévia válida, sem marcas de diferença do conteúdo aplicado. Comparação e Alterações usam o conteúdo aplicado.

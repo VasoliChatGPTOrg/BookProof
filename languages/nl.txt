@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	In Ontwerp is verwijderde tekst van het Origineel do
 UiText.Discard	Verwerpen
 UiText.DiscardThisDraft	Dit concept verwerpen
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Geef donker documentpapier weer zonder de kleuren van het boek of de PDF-scan te wijzigen.
+UiText.DocumentAccessLost	BookProof kan niet meer opslaan in {0}. Kies waar u wilt opslaan.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documenten
 UiText.DraftComparisonHelp	Dit bewerkte deelvenster toont het concept of het laatste geldige voorbeeld zonder vastgelegde verschilmarkeringen. Vergelijking en Wijzigingen gebruiken vastgelegde bronnen.

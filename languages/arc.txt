@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	בבנינא, כתב עתיקא די התעדי עם
 UiText.Discard	רמי
 UiText.DiscardThisDraft	רמי גלמא דנה
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	החוי ניר נשתונא חשוך בלא שנוי גוני ספרא או צלם PDF.
+UiText.DocumentAccessLost	BookProof לא יכל עוד למנטר ב⁨{0}⁩. בחר אן תנטר.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	נשתוניא
 UiText.DraftComparisonHelp	כתלא דנה די השנית מהחוא גלמה או חזוא קדמיא כשירא אחריא, בלא רשמי פרשיא מהקמיא. שויתא ושנויא לפם מבועיא מהקמיא.

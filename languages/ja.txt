@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	デザインでは、削除された原本のテキ�
 UiText.Discard	破棄
 UiText.DiscardThisDraft	この下書きを破棄
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	書籍の色やPDFのスキャンを変えずに、文書の用紙を暗く表示します。
+UiText.DocumentAccessLost	BookProof は {0} に保存できなくなりました。保存先を選択してください。
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	文書
 UiText.DraftComparisonHelp	編集中のこのペインには、下書きまたは最後の有効なプレビューが、確定済みの差異のマークなしで表示されます。「比較」と「変更」は確定済みソースを使用します。

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ܒ“ܐܣܟܡܐ” ܟܬܝܒܬܐ ܕܨܚܚܐ ܩܕܡܝ�
 UiText.Discard	ܫܕܝ
 UiText.DiscardThisDraft	ܫܕܝ ܪܘܫܡܐ ܗܢܐ
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ܚܘܐ ܟܪܛܝܣܐ ܚܫܘܟܐ ܕܫܛܪܐ ܕܠܐ ܫܘܚܠܦܐ ܕܓܘܢ̈ܐ ܕܟܬܒܐ ܐܘ ܕܨܘܪܬ ܕܦܐ ܒ-PDF.
+UiText.DocumentAccessLost	BookProof ܠܐ ܡܫܟܚ ܬܘܒ ܕܢܛܪ ܒ-⁨{0}⁩. ܓܒܝ ܐܝܟܐ ܕܢܬܢܛܪ.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	ܫܛܪ̈ܐ
 UiText.DraftComparisonHelp	ܠܘܚܐ ܗܢܐ ܕܐܬܬܩܢ ܡܚܘܐ ܪܘܫܡܗ ܐܘ ܚܙܬܗ ܩܕܡܝܬܐ ܫܪܝܪܬܐ ܐܚܪܝܬܐ، ܕܠܐ ܢܝܫ̈ܐ ܕܫܘܚܠܦ̈ܐ ܡܫܡ̈ܠܝܐ. “ܦܘܚܡܐ” ܘ“ܫܘܚܠܦ̈ܐ” ܦܠܚܝܢ ܒܡܒܘ̈ܥܐ ܡܫܡ̈ܠܝܐ.

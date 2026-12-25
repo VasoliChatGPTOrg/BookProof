@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Sa Disenyo, may guhit sa gitna ang inalis na teksto 
 UiText.Discard	I-discard
 UiText.DiscardThisDraft	I-discard ang draft na ito
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Ipakita ang madilim na papel ng dokumento nang hindi binabago ang mga kulay ng aklat o ang scan na PDF.
+UiText.DocumentAccessLost	Hindi na makakapag-save ang BookProof sa {0}. Piliin kung saan ito ise-save.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Mga dokumento
 UiText.DraftComparisonHelp	Ipinapakita ng ine-edit na pane na ito ang draft nito o ang huling valid na preview nang walang na-commit na marka ng pagkakaiba. Mga na-commit na source ang gamit ng Paghahambing at Mga pagbabago.

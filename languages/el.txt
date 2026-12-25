@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Στη Σχεδίαση, το κείμενο του 
 UiText.Discard	Απόρριψη
 UiText.DiscardThisDraft	Απόρριψη αυτού του προσχεδίου
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Εμφάνιση σκούρου χαρτιού εγγράφου χωρίς αλλαγή των χρωμάτων του βιβλίου ή της σάρωσης PDF.
+UiText.DocumentAccessLost	Το BookProof δεν μπορεί πλέον να αποθηκεύσει στο {0}. Επιλέξτε πού θα αποθηκευτεί.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Έγγραφα
 UiText.DraftComparisonHelp	Αυτό το πλαίσιο με αλλαγές δείχνει το προσχέδιό του ή την τελευταία έγκυρη προεπισκόπηση, χωρίς τη σήμανση εφαρμοσμένων διαφορών. Η Σύγκριση και οι Αλλαγές χρησιμοποιούν εφαρμοσμένες πηγές.

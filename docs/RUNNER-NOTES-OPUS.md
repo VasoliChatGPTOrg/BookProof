@@ -22,6 +22,14 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 - **Ownership.** The runner is unassigned from every issue, as the owner asked, and the label stays. It does not touch
   issues assigned to VasoliChatGPT.
 
+## 2026-12-25 — picked files on a phone (#575)
+
+- **What was wrong.** A picker of Android gives an address without a path. The file commands took that for a cancelled choice, so Open,
+  Save and Export did nothing and said nothing. About 25 commands ask for a path this way.
+- **What is new.** `WorkspaceStorage` gives each picked document a working copy (`PickedDocuments`), so every command keeps working
+  with a path. The desktop changes only where a picker gives no path, for example a file of a remote folder.
+- **Limits.** Checked headless with documents in memory. The pickers of Android and iOS themselves are not driven yet.
+
 ## 2026-12-23, evening: decisions of the owner, and what comes next
 
 - **Decisions** (21:20 UTC, given in the session of the Opus runner):

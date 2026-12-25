@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	喺「設計」入面，移除咗嘅原版文字會�
 UiText.Discard	捨棄
 UiText.DiscardThisDraft	捨棄呢份草稿
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	顯示深色文件紙張，唔會改本書顏色或者 PDF 掃描圖。
+UiText.DocumentAccessLost	BookProof 已經無法儲存到 {0}。請揀選儲存位置。
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	文件
 UiText.DraftComparisonHelp	呢個編輯咗嘅窗格顯示緊草稿或者上次有效嘅預覽，冇已提交嘅差異標記。比對同「改動」用已提交嘅原始碼。

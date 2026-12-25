@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	డిజైన్‌లో, అసలు ప్ర�
 UiText.Discard	విస్మరించు
 UiText.DiscardThisDraft	ఈ డ్రాఫ్ట్‌ను విస్మరించు
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	పుస్తకం రంగులను లేదా PDF స్కాన్‌ను మార్చకుండా పత్రాన్ని ముదురు కాగితంపై చూపుతుంది.
+UiText.DocumentAccessLost	BookProof ఇకపై {0}లో సేవ్ చేయలేదు. ఎక్కడ సేవ్ చేయాలో ఎంచుకోండి.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	పత్రాలు
 UiText.DraftComparisonHelp	సవరించిన ఈ పేన్ తన డ్రాఫ్ట్‌ను లేదా చివరి చెల్లుబాటయ్యే ప్రివ్యూను, వర్తింపజేసిన తేడాల గుర్తులు లేకుండా చూపుతుంది. పోలిక, మార్పులు వర్తింపజేసిన మూలాలను ఉపయోగిస్తాయి.

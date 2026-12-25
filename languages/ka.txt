@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	დიზაინში ორიგინალი
 UiText.Discard	მოცილება
 UiText.DiscardThisDraft	ამ მონახაზის მოცილება
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	დოკუმენტის მუქი ქაღალდის ჩვენება წიგნის ფერებისა და PDF-სკანის შეუცვლელად.
+UiText.DocumentAccessLost	BookProof-ს აღარ შეუძლია შენახვა აქ: {0}. აირჩიეთ, სად შეინახოს.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	დოკუმენტები
 UiText.DraftComparisonHelp	ეს რედაქტირებული არე აჩვენებს თავის მონახაზს ან ბოლო მართებულ გადახედვას დაფიქსირებული განსხვავებების ნიშნების გარეშე. „შედარება“ და „ცვლილებები“ დაფიქსირებულ საწყის კოდს ეყრდნობა.

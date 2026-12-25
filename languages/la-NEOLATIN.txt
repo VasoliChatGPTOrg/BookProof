@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	In Compositione textus Archetypi sublatus linea tran
 UiText.Discard	Abjice
 UiText.DiscardThisDraft	Abjice hanc schedam
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Ostende chartam obscuram documenti, coloribus libri et phototypo PDF non mutatis.
+UiText.DocumentAccessLost	BookProof in {0} servare iam non potest. Elige ubi servetur.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documenta
 UiText.DraftComparisonHelp	Haec area redacta schedam suam vel ultimum specimen validum sine signis discrepantiarum confirmatarum ostendit. Collatio et Variantes fontibus confirmatis utuntur.

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ডিজাইনে মূল পাঠের স�
 UiText.Discard	বাতিল করে দিন
 UiText.DiscardThisDraft	এই খসড়া বাতিল করে দিন
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	বইয়ের রং বা PDF স্ক্যান না বদলে ডকুমেন্টের কাগজ গাঢ় দেখান।
+UiText.DocumentAccessLost	BookProof আর {0}-এ সংরক্ষণ করতে পারছে না। কোথায় সংরক্ষণ করবেন তা বেছে নিন।
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ডকুমেন্ট
 UiText.DraftComparisonHelp	সম্পাদিত এই পেনে প্রয়োগকৃত পার্থক্যের চিহ্ন ছাড়া খসড়া বা সর্বশেষ বৈধ প্রিভিউ দেখানো হয়। তুলনা ও পরিবর্তন প্রয়োগকৃত উৎস ব্যবহার করে।

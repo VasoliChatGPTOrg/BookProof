@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	igi-dub-ba sar-ra libir-ra zi-ga ḫur šag₄-ga ib
 UiText.Discard	šub-ba-ab
 UiText.DiscardThisDraft	im-šu-bi šub-ba-ab
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	im dub-ba ge₆ dalla e₃-ab; gun₃ eš₂-gar₃-ra u₃ alan-dub PDF nu-ub-kur₂-re.
+UiText.DocumentAccessLost	BookProof-e {0}-še₃ uru₃-e-de₃ nu-mu-un-da-ĝal₂. ki uru₃-e-de₃ suḫ₅-ḫa-ab.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	dub
 UiText.DraftComparisonHelp	ab-tur šu-tag-ga-bi-e im-šu-bi ḫe₂-a igi-bar-ra zid til-la ḫe₂-a dalla ib₂-e₃-de₃, ĝiskim niĝ₂-kur₂ gen₆-na nu-tuku. gaba-sa₂ u₃ niĝ₂-kur₂ ama-sar gen₆-na-ta kiĝ₂ ib₂-ak-e.

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Ἐν τῇ Ὄψει τὸ μὲν ἀφῃρημέ
 UiText.Discard	Ἀποβαλεῖν
 UiText.DiscardThisDraft	Ἀποβαλεῖν τοῦτο τὸ σχεδίασμα
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Δεῖξαι σκοτεινὸν χάρτην συγγράμματος ἄνευ μεταβολῆς τῶν χρωμάτων τοῦ βιβλίου ἢ τοῦ ἀπεικονίσματος PDF.
+UiText.DocumentAccessLost	Τὸ BookProof οὐκέτι δύναται σῴζειν εἰς {0}. Ἑλοῦ ὅπου σωθήσεται.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Συγγράμματα
 UiText.DraftComparisonHelp	Τοῦτο τὸ μεταγραφόμενον πλαίσιον δείκνυσι τὸ σχεδίασμα ἢ τὴν τελευταίαν δόκιμον πρόοψιν ἄνευ σημείων τῶν κεκυρωμένων διαφορῶν. Ἡ Παραβολὴ καὶ αἱ Μεταβολαὶ ταῖς κεκυρωμέναις πηγαῖς χρῶνται.

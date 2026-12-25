@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	디자인에서 제거된 원본 텍스트에는 취
 UiText.Discard	버리기
 UiText.DiscardThisDraft	이 초안 버리기
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	책의 색이나 PDF 스캔을 변경하지 않고 문서 용지를 어둡게 표시합니다.
+UiText.DocumentAccessLost	BookProof에서 더 이상 {0}에 저장할 수 없습니다. 저장할 위치를 선택하세요.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	문서
 UiText.DraftComparisonHelp	편집한 이 창에는 확정된 차이 표시 없이 초안 또는 마지막 유효한 미리 보기가 표시됩니다. 비교와 변경 사항은 확정된 소스를 사용합니다.

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	डिज़ाइन में मूल का ह
 UiText.Discard	त्यागें
 UiText.DiscardThisDraft	यह ड्राफ़्ट त्यागें
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	पुस्तक के रंग या PDF स्कैन बदले बिना दस्तावेज़ का काग़ज़ गहरा दिखाएँ।
+UiText.DocumentAccessLost	BookProof अब {0} में सहेज नहीं सकता। चुनें कि इसे कहाँ सहेजना है।
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	दस्तावेज़
 UiText.DraftComparisonHelp	संपादित किया गया यह फलक अपना ड्राफ़्ट या अंतिम मान्य पूर्वावलोकन दिखाता है, लागू पाठ के अंतर के चिह्नों के बिना। “तुलना” और “परिवर्तन” लागू स्रोतों का उपयोग करते हैं।

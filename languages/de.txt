@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	In Design ist entfernter Text des Originals durchges
 UiText.Discard	Verwerfen
 UiText.DiscardThisDraft	Diesen Entwurf verwerfen
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Zeigt dunkles Dokumentpapier an, ohne die Farben des Buches oder den PDF-Scan zu ändern.
+UiText.DocumentAccessLost	BookProof kann nicht mehr in {0} speichern. Wählen Sie einen Speicherort.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumente
 UiText.DraftComparisonHelp	Dieser bearbeitete Bereich zeigt seinen Entwurf oder die letzte gültige Vorschau ohne Marken der übernommenen Unterschiede. „Vergleich“ und „Änderungen“ verwenden übernommene Quelltexte.

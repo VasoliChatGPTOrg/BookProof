@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ڈیزائن وچ اصل دے ہٹائے متن اُ
 UiText.Discard	سُٹ دیو
 UiText.DiscardThisDraft	ایہ کھرڑا سُٹ دیو
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	کتاب دے رنگ یا PDF سکین تبدیل کیتے بغیر دستاویز دا گوڑھا کاغذ وکھاؤ۔
+UiText.DocumentAccessLost	BookProof ہن ⁨{0}⁩ وچ محفوظ نہیں کر سکدا۔ چݨو کہ کتھے محفوظ کرنا اے۔
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	دستاویزاں
 UiText.DraftComparisonHelp	ایہ سودھیا جا رہیا پینل اپنا کھرڑا یا چھیکڑلی درست جھلک وکھاندا اے، لاگو ہوئے فرق دے نشاناں توں بغیر۔ مقابلہ تے تبدیلیاں لاگو ہوئے سورس ورتدے نیں۔

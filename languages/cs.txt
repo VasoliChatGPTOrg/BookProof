@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	V zobrazení Návrh je odebraný text originálu př
 UiText.Discard	Zahodit
 UiText.DiscardThisDraft	Zahodit tento koncept
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Zobrazí tmavý papír dokumentu, aniž změní barvy knihy nebo sken PDF.
+UiText.DocumentAccessLost	BookProof už nemůže ukládat do {0}. Zvolte, kam se má uložit.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumenty
 UiText.DraftComparisonHelp	Tento upravený panel zobrazuje svůj koncept nebo poslední platný náhled bez vyznačení použitých rozdílů. Porovnání a Změny používají použité zdroje.

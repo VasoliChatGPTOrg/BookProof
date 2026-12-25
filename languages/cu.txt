@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Въ Зрацѣ отъѩтоѥ писаніѥ прь
 UiText.Discard	Отъврѣщи
 UiText.DiscardThisDraft	Отъврѣщи сь прѣдъписъ
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Показати тьмьнѫѭ хартіѭ грамотꙑ безъ измѣненіꙗ шаръ кънигъ и сънимъка PDF.
+UiText.DocumentAccessLost	BookProof не можетъ ѥще съхранити въ {0}. Избери, къде съхранити.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Грамотꙑ
 UiText.DraftComparisonHelp	Се правимоѥ окъньце показаѥтъ прѣдъписъ или послѣдьнеѥ право прѣдъзьрѣніѥ безъ знаменъ съврьшенꙑихъ различіи. Съравьненіѥ и Измѣненіꙗ чьтѫтъ съврьшенꙑѩ источьникꙑ.

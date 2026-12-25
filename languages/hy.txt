@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	«Դիզայն» տեսքում Բնօրինակի �
 UiText.Discard	Դեն նետել
 UiText.DiscardThisDraft	Դեն նետել այս սևագիրը
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Ցուցադրել փաստաթղթի մուգ թուղթ՝ առանց գրքի գույները կամ PDF սկանը փոխելու։
+UiText.DocumentAccessLost	BookProof-ն այլևս չի կարող պահել {0}-ում։ Ընտրեք, թե որտեղ պահել։
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Փաստաթղթեր
 UiText.DraftComparisonHelp	Խմբագրված այս փեղկը ցուցադրում է իր սևագիրը կամ վերջին վավեր նախադիտումը՝ առանց կիրառված տարբերությունների նշումների։ Համեմատությունը և «Փոփոխություններ» վահանակն օգտագործում են կիրառված աղբյուրները։

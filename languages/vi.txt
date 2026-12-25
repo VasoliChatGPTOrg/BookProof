@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Trong Thiết kế, văn bản Bản gốc bị gỡ
 UiText.Discard	Bỏ
 UiText.DiscardThisDraft	Bỏ bản nháp này
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Hiện nền tài liệu tối mà không thay đổi màu của sách hoặc bản quét PDF.
+UiText.DocumentAccessLost	BookProof không còn lưu được vào {0}. Hãy chọn nơi lưu.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Tài liệu
 UiText.DraftComparisonHelp	Ngăn đã chỉnh sửa này hiện bản nháp hoặc bản xem trước hợp lệ gần nhất, không có dấu khác biệt đã áp dụng. So sánh và Thay đổi dùng nguồn đã áp dụng.

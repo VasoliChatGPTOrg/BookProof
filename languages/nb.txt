@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	I Utforming er fjernet tekst fra originalen gjennoms
 UiText.Discard	Forkast
 UiText.DiscardThisDraft	Forkast dette utkastet
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Vis mørkt dokumentpapir uten å endre farger i boken eller den skannede PDF-en.
+UiText.DocumentAccessLost	BookProof kan ikke lenger lagre til {0}. Velg hvor det skal lagres.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumenter
 UiText.DraftComparisonHelp	Denne redigerte ruten viser utkastet eller den siste gyldige forhåndsvisningen, uten forskjellsmerker. Sammenligning og Endringer bruker kildene uten utkast.

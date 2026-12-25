@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	In Forma textus Originalis amotus linea transfigitur
 UiText.Discard	Abjice
 UiText.DiscardThisDraft	Abjice hoc schema
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Ostende chartam documenti obscuram sine mutatione colorum libri vel imaginis scansæ PDF.
+UiText.DocumentAccessLost	BookProof in {0} servare iam non potest. Elige ubi servetur.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documenta
 UiText.DraftComparisonHelp	Hoc quadrum recensitum schema suum vel ultimam prævisionem validam ostendit sine signis differentiarum ratarum. Collatio et mutationes fontibus ratis utuntur.

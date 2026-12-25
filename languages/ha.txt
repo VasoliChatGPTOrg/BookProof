@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	A Zane, ana soke rubutun Asali da aka cire da layi, 
 UiText.Discard	Yi watsi
 UiText.DiscardThisDraft	Yi watsi da wannan daftari
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Nuna takarda mai duhu ba tare da canja launukan littafi ko sikan na PDF ba.
+UiText.DocumentAccessLost	BookProof ba zai iya ajiyewa a {0} ba kuma. Zaɓi inda za a ajiye shi.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Takardu
 UiText.DraftComparisonHelp	Wannan fanel da aka gyara yana nuna daftarinsa ko ingantaccen samfoti na ƙarshe ba tare da alamomin tabbatattun bambance-bambance ba. Kwatantawa da Canje-canje suna amfani da tabbatattun tushe.

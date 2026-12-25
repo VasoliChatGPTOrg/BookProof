@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ในมุมมองออกแบบ ข้อ
 UiText.Discard	ละทิ้ง
 UiText.DiscardThisDraft	ละทิ้งฉบับร่างนี้
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	แสดงกระดาษเอกสารสีมืดโดยไม่เปลี่ยนสีของหนังสือหรือภาพสแกน PDF
+UiText.DocumentAccessLost	BookProof ไม่สามารถบันทึกไปยัง {0} ได้อีกต่อไป เลือกตำแหน่งที่จะบันทึก
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	เอกสาร
 UiText.DraftComparisonHelp	บานหน้าต่างที่แก้ไขนี้แสดงฉบับร่างหรือตัวอย่างล่าสุดที่ถูกต้อง โดยไม่มีเครื่องหมายความแตกต่างของฉบับที่นำไปใช้แล้ว “การเปรียบเทียบ” และ “การเปลี่ยนแปลง” ใช้ซอร์สที่นำไปใช้แล้ว

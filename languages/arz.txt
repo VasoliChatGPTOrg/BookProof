@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	في التصميم، نص الأصل اللي ات�
 UiText.Discard	ارمي
 UiText.DiscardThisDraft	ارمي المسودة دي
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	اعرض ورق المستند غامق من غير ما تغيّر ألوان الكتاب أو صورة السكانر في الـ PDF.
+UiText.DocumentAccessLost	BookProof مبقاش يقدر يحفظ في ⁨{0}⁩. اختار تحفظه فين.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	المستندات
 UiText.DraftComparisonHelp	الجزء المتعدل ده بيعرض المسودة بتاعته أو آخر معاينة سليمة من غير علامات الفروق المعتمدة. المقارنة والتغييرات بيستخدموا المصادر المعتمدة.

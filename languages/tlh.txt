@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	HaSta jIHDaq, mung mu'mey luteqlu'pu'bogh 'el tlhegh
 UiText.Discard	yIwoD
 UiText.DiscardThisDraft	ghItlhHomvam yIwoD
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ghItlh nav Hurgh yI'ang; paq rItlhmey, PDF tenwal mIllogh je luchoHlu'be'.
+UiText.DocumentAccessLost	DaH {0}Daq choqlaHbe' BookProof. nuqDaq choqlu' 'e' yIwIv.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ghItlhmey
 UiText.DraftComparisonHelp	ghItlhHomDaj, nungbogh jIH lugh Qav ghap 'ang Qorwagh 'ay'vam; choH Deghmey 'angbe'. Hal lo'lu'pu'bogh lulo' nuDmeH mIw, choHmey SeHlaw je.

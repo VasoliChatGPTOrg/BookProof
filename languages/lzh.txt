@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	於版式中，原本所除之文，橫線貫之；�
 UiText.Discard	捨
 UiText.DiscardThisDraft	捨此草稿
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	示篇紙以暗色，不改書之色，亦不改 PDF 影本。
+UiText.DocumentAccessLost	BookProof 不復能存於 {0}。擇所存之處。
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	諸篇
 UiText.DraftComparisonHelp	此幅已修，所示乃其草稿，或最近合式之預覽，無已定異文之記。對校與異文，皆用已定之底文。

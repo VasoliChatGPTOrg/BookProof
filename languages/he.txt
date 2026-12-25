@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	בתצוגת העיצוב טקסט שהוסר מהנ
 UiText.Discard	מחיקה
 UiText.DiscardThisDraft	מחיקת הטיוטה הזאת
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	הצגת נייר כהה למסמך ללא שינוי צבעי הספר או סריקת ה-PDF.
+UiText.DocumentAccessLost	BookProof כבר לא יכול לשמור אל ⁨{0}⁩. יש לבחור היכן לשמור.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	מסמכים
 UiText.DraftComparisonHelp	החלונית הזאת, שנערכה, מציגה את הטיוטה שלה או את התצוגה התקינה האחרונה, ללא סימוני ההבדלים של הקוד שהוחל. ההשוואה והשינויים משתמשים בקוד שהוחל.

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	En Diseño, el texto eliminado del Original aparece 
 UiText.Discard	Descartar
 UiText.DiscardThisDraft	Descartar este borrador
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Muestra el papel oscuro del documento sin cambiar los colores del libro ni el escaneo del PDF.
+UiText.DocumentAccessLost	BookProof ya no puede guardar en {0}. Elija dónde guardarlo.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documentos
 UiText.DraftComparisonHelp	Este panel editado muestra su borrador o la última vista previa válida, sin las marcas de diferencia del contenido aplicado. Comparación y Cambios usan el código fuente aplicado.

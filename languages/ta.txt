@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	வடிவமைப்புக் காட்ச
 UiText.Discard	கைவிடு
 UiText.DiscardThisDraft	இந்த வரைவைக் கைவிடு
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	நூலின் நிறங்களையோ PDF ஸ்கேனையோ மாற்றாமல் ஆவணக் காகிதத்தை அடர் நிறத்தில் காட்டும்.
+UiText.DocumentAccessLost	BookProof இனி {0} இல் சேமிக்க முடியாது. எங்கு சேமிப்பது என்பதைத் தேர்ந்தெடுக்கவும்.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ஆவணங்கள்
 UiText.DraftComparisonHelp	திருத்தப்பட்ட இந்தப் பகுதி, உறுதிசெய்த வேறுபாட்டுக் குறிகள் இல்லாமல் அதன் வரைவை அல்லது கடைசியாகச் செல்லத்தக்க முன்னோட்டத்தைக் காட்டுகிறது. ஒப்பீடும் மாற்றங்களும் உறுதிசெய்த மூலங்களைப் பயன்படுத்துகின்றன.

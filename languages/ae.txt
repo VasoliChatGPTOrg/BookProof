@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Aṇtarə Taštīm apabərətō Būnahe mąθrō tar
 UiText.Discard	Hərəza
 UiText.DiscardThisDraft	Imaṱ upakarštəm hərəza
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Tąθrīm nipixštō.pąstəm daēsaiia, naskahe gaona PDF spaxštišca anuruuaēšta.
+UiText.DocumentAccessLost	BookProof nūrəm {0} nōiṱ nipāiieiti. Vīcina kuθra nipāiiāhi.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Nipixšta
 UiText.DraftComparisonHelp	Aēm vīrāstō fraskəmbō hē upakarštəm ustəmąm vā raθβiiąm parō.darəštīm daēsaiieiti, nōiṱ haδa varəštanąm vīmaiδiianąm daxštāiš. Haṇdarəštiš Uruuaēsaca varəšta ciθra yujiieiṇti.

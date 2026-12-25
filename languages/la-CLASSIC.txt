@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	In specie scriptum exemplaris sublatum linea inducta
 UiText.Discard	Abice
 UiText.DiscardThisDraft	Abice haec adversaria
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Chartam documenti obscuram ostende coloribus libri et imagine PDF non mutatis.
+UiText.DocumentAccessLost	BookProof in {0} servare iam non potest. Elige ubi servetur.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documenta
 UiText.DraftComparisonHelp	Haec area adversaria sua aut postremum prospectum rectum sine notis discrepantiarum receptarum ostendit. Comparatio et mutationes fontibus receptis utuntur.

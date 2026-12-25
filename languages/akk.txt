@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Ina Uṣurti šiṭir Labīri nasḫu pirka ina qabl
 UiText.Discard	Nadû
 UiText.DiscardThisDraft	Nadê liginni annî
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Kullum niār ṭuppi ekli balu nukkur šināt iškāri ū ṣalam pāni ša PDF.
+UiText.DocumentAccessLost	BookProof ana {0} naṣāra ul ileʾʾi. Ašar inaṣṣaru usuq.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Ṭuppū
 UiText.DraftComparisonHelp	Dappu nukkuru annû liginnašu ū amāršu šalma aḫrâ balu šimāt nukkurāti kunnāti ukallam. Šutamḫuru u Nukkurātu išdī kunnūti ušallakū.

@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	ne'i lo se platu lo se vimcu lerpoi pe lo kracku cu 
 UiText.Discard	renro
 UiText.DiscardThisDraft	renro lo vi zaslerpoi
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	jarco lo manku selci'a pelji gi'e na galfi lo cukta skari .a lo papri pixra pe la'o gy. PDF .gy.
+UiText.DocumentAccessLost	la'o gy. BookProof .gy. ca na kakne lo nu rejgau fi la'o gy. {0} .gy. .i ko cuxna lo stuzi poi rejgau fi ke'a
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	selci'a
 UiText.DraftComparisonHelp	lo vi se gafygau jvinu tanbo cu jarco lo zaslerpoi .a lo romoi drani purja'o be ri gi'e claxu lo frica barna .i lo nu karbi .e lo nuncne liste cu pilno lo se pilno krasi

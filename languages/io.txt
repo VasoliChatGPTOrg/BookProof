@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	En Aspekto, forigita texto dil originalo esas trastr
 UiText.Discard	Abandonar
 UiText.DiscardThisDraft	Abandonar ca klado
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Montras obskura dokumento-papero sen chanjar la kolori dil libro o la PDF-skanuro.
+UiText.DocumentAccessLost	BookProof ne plus povas konservar en {0}. Selektez ube konservar ol.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumenti
 UiText.DraftComparisonHelp	Ca redaktita panelo montras sua klado o lasta valida prevido sen aplikita difero-marki. Komparo e Chanji uzas aplikita fonti.

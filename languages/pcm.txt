@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	For Design, line dey cross Original text wey dem com
 UiText.Discard	Throw am away
 UiText.DiscardThisDraft	Throw dis draft away
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Show dark paper for document without changing book color dem or di PDF scan.
+UiText.DocumentAccessLost	BookProof no fit save for {0} again. Choose where to save am.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Document dem
 UiText.DraftComparisonHelp	Dis pane wey you edit dey show im draft or im last correct preview without mark for difference wey don apply. Compare and “Change dem” dey use source dem wey don apply.

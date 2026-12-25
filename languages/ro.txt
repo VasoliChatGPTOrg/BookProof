@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	În Proiectare, textul eliminat din Original este t�
 UiText.Discard	Renunțare
 UiText.DiscardThisDraft	Renunțare la această ciornă
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Afișează documentul pe hârtie întunecată, fără a schimba culorile cărții sau scanarea PDF.
+UiText.DocumentAccessLost	BookProof nu mai poate salva în {0}. Alegeți unde să salveze.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documente
 UiText.DraftComparisonHelp	Acest panou editat își afișează ciorna sau ultima previzualizare validă, fără semnele diferențelor aplicate. Comparația și Modificări folosesc sursele aplicate.

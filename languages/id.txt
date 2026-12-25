@@ -5050,6 +5050,7 @@ UiText.DesignComparisonHelp	Di Desain, teks asli yang dihapus dicoret dan teks r
 UiText.Discard	Buang
 UiText.DiscardThisDraft	Buang draf ini
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Tampilkan kertas dokumen gelap tanpa mengubah warna buku atau pindaian PDF.
+UiText.DocumentAccessLost	BookProof tidak dapat lagi menyimpan ke {0}. Pilih tempat menyimpannya.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumen
 UiText.DraftComparisonHelp	Panel yang diedit ini menampilkan drafnya atau pratinjau valid terakhir tanpa tanda perbedaan dari teks yang diterapkan. Perbandingan dan Perubahan memakai sumber yang diterapkan.
