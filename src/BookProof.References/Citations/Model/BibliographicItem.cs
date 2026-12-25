@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.References;
@@ -68,6 +69,13 @@ public sealed record BibliographicMetadata
 
     public ImmutableArray<BibliographicCreator> Creators { get; init; } = [];
 
+    /// <summary>
+    /// The details a newer BookProof keeps for the record, as it wrote them (#428). They have no effect here, and a save writes them back, so a
+    /// further detail of a record needs no new version of the citation library. Null when there are none.
+    /// </summary>
+    [ JsonExtensionData ]
+    public Dictionary<string, JsonElement>? Unknown { get; init; }
+
     /// <summary>The members of version 2 with their CSL variables, in the order of the record.</summary>
     internal static ImmutableArray<( string Name, string Variable, Func<BibliographicMetadata, string?> Read )> Publication { get; } =
     [
@@ -85,7 +93,8 @@ public sealed record BibliographicMetadata
     /// <summary>The CSL date variable of <see cref="AccessDate"/>; the other members are text.</summary>
     internal const string AccessedVariable = "accessed";
 
-    internal bool StatesPublication => Publication.Any( member => member.Read( this ) is not null );
+    /// <summary>Whether a build that reads version 1 alone would lose a detail of this record.</summary>
+    internal bool StatesPublication => Unknown is { Count: > 0 } || Publication.Any( member => member.Read( this ) is not null );
 
     /// <summary>The record as version 1 of the citation library keeps it.</summary>
     internal BibliographicMetadata WithoutPublication() => this with
@@ -105,12 +114,16 @@ public sealed record BibliographicMetadata
     public bool IsValid => !Creators.IsDefault && Creators.All( creator => creator is { IsValid: true } );
 
     internal long HistoryBytes => CitationLibrary.TextBytes( Type, Title, Date, Edition, Doi, Isbn, Issn, Language, Container ) +
-        Publication.Sum( member => CitationLibrary.TextBytes( member.Read( this ) ) ) + Creators.Sum( creator => creator.HistoryBytes );
+        Publication.Sum( member => CitationLibrary.TextBytes( member.Read( this ) ) ) +
+        ( Unknown?.Sum( member => CitationLibrary.TextBytes( member.Key, member.Value.GetRawText() ) ) ?? 0 ) + Creators.Sum( creator => creator.HistoryBytes );
 
     public bool Equals( BibliographicMetadata? other ) => other is not null && Type == other.Type && Title == other.Title &&
         Date == other.Date && Edition == other.Edition && Doi == other.Doi && Isbn == other.Isbn && Issn == other.Issn &&
         Language == other.Language && Container == other.Container && Publication.All( field => field.Read( this ) == field.Read( other ) ) &&
-        ContentEquality.Same( Creators, other.Creators );
+        SameUnknown( Unknown, other.Unknown ) && ContentEquality.Same( Creators, other.Creators );
+
+    private static bool SameUnknown( Dictionary<string, JsonElement>? left, Dictionary<string, JsonElement>? right ) => ( left?.Count ?? 0 ) == ( right?.Count ?? 0 ) &&
+        ( left is null || left.All( member => right!.TryGetValue( member.Key, out var value ) && JsonElement.DeepEquals( member.Value, value ) ) );
 
     public override int GetHashCode() =>
         HashCode.Combine( HashCode.Combine( Type, Title, Date, Edition, Doi, Isbn, Issn, Language ), Container, Publisher, Volume, Pages, ContentEquality.Hash( Creators ) );

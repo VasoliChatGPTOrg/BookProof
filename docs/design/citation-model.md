@@ -231,9 +231,16 @@ reader's library. `CoreSuite.Citations` checks both the readable text and the ab
 | 2 (#428) | Also `Publisher`, `PublisherPlace`, `Volume`, `Issue`, `Pages`, `Series`, `SeriesNumber`, `Url` and `AccessDate` of a record |
 
 BookProof reads both. It writes version 2 only when a record states one of the new details, and version 1 otherwise, so
-an unaffected project still opens in an older build. An older build refuses a version 2 project and changes nothing; if it
-opened the project, its next save would delete the details. For the same reason a member this version does not know refuses
-the library, and a later version is refused with its number. The device library follows the same rule.
+an unaffected project still opens in an older build.
+
+**A project with these details cannot be opened by a build from before version 2.** That build refuses it and changes nothing.
+If it opened the project, its next save would delete the details.
+
+Version 2 is meant to be the last such break for records. From this build on a record keeps the details it does not know
+(`BibliographicMetadata.Unknown`) and writes them back unchanged, also when *Update from Zotero* replaces the rest. A further
+detail of a record is therefore added **without raising the version**. The version rises only for a change that an earlier
+build cannot keep whole. Such a library, and one with a member unknown outside the record's details, is refused with a message
+that says the project was not opened or changed. The device library follows the same rules.
 
 Records saved before version 2 get their details in two ways: *Update from Zotero* lists them as changed fields, and importing
 the same BibTeX, RIS or CSL JSON file again completes a record that is otherwise equal. Existing citations and the bibliography

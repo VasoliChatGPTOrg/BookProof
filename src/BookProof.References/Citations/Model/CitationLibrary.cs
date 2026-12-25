@@ -61,7 +61,10 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
         } : null;
     }
 
-    /// <summary>Version 2 adds the publisher, place, volume, issue, pages, series and address of a record (#428).</summary>
+    /// <summary>
+    /// Version 2 adds the publisher, place, volume, issue, pages, series and address of a record (#428). From version 2 on a record also keeps
+    /// details it does not know, so a further detail does not raise the version; a later version is a library that this one cannot keep whole.
+    /// </summary>
     public const int CurrentVersion = 2;
 
     /// <summary>The version of a library whose records state none of those.</summary>
@@ -175,7 +178,10 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
     }
 }
 
-/// <summary>A member that this version does not know refuses the library; read without it, the next save would delete it.</summary>
+/// <summary>
+/// A member that this version does not know refuses the library, because the next save would delete it; only the details of a record are kept
+/// unread (<see cref="BibliographicMetadata.Unknown"/>).
+/// </summary>
 [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNameCaseInsensitive = true, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow ) ]
 [ JsonSerializable( typeof( CitationLibrary ) ) ]
 internal sealed partial class CitationProjectJson : JsonSerializerContext;

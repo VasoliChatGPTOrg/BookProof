@@ -111,7 +111,7 @@ public sealed partial class ReferenceSuite
             RewriteProjectManifest( path, manifest =>
             {
                 manifest[ "Citations" ]![ "SchemaVersion" ] = 2;
-                manifest[ "Citations" ]![ "Items" ]![ 0 ]![ "Metadata" ]![ "Genre" ] = "Dissertation";
+                manifest[ "Citations" ]![ "Items" ]![ 0 ]![ "Reviewed" ] = true;
             } );
             Assert.Equal( ReferencesErrors.InvalidCitationLibrary, ( await RefusedAsync( path ) ).Message );
         } );
@@ -119,6 +119,56 @@ public sealed partial class ReferenceSuite
 
         static Task<InvalidDataException> RefusedAsync( string path ) =>
             Assert.ThrowsAsync<InvalidDataException>( () => ReferenceProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
+    }
+
+    // The forward rule that goes with version 2: a further detail of a record must not lock this build out as version 2 locks out older ones. It comes
+    // back unchanged after saves, a style change and an update of the record from its provider, and it keeps the library at version 2.
+    [ Fact( DisplayName = "Details of a newer BookProof in a citation record return unchanged after saves and an update of the record" ) ]
+    public async Task UnknownRecordDetailsReturn()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var project = new ReviewProject
+        {
+            After = await CitationBook()
+        };
+        new EditingSession( project ).ChangeCitations( project.Citations, CitationRecords() );
+        var genre = JsonNode.Parse( """{"Text":"Dissertation čćж","Pages":[1.50,null]}""" )!;
+        await WithTemporaryProjectAsync( async path =>
+        {
+            await project.SaveAsync( path, token );
+            RewriteProjectManifest( path,
+                manifest =>
+            {
+                manifest[ "Citations" ]![ "SchemaVersion" ] = 2;
+                manifest[ "Citations" ]![ "Items" ]![ 0 ]![ "Metadata" ]![ "Genre" ] = genre.DeepClone();
+            } );
+            var opened = await ReferenceProject.LoadAsync( path, cancellationToken: token );
+            var saved = opened.Citations.Items[ 0 ];
+            Assert.NotEqual( project.Citations.Items[ 0 ], saved );
+            var read = saved with
+            {
+                Metadata = CitationRecords().Items[ 0 ].Metadata with
+                {
+                    Title = "Ново"
+                }
+            };
+            PagedLibrary provider = new( new()
+            {
+                [ read.Key.Library ] = [ read ]
+            }, [], 1 );
+            var refresh = await ReferenceMetadataRefresh.ReadAsync( opened.Citations, [ read.Key ], provider, token );
+            refresh.Commit( new( opened ) );
+            var reopened = await ReopenAtAsync( opened, path );
+            Assert.Equal( opened.Citations, reopened.Citations );
+            RewriteProjectManifest( path,
+                manifest =>
+            {
+                var citations = manifest[ "Citations" ]!;
+                Assert.Equal( 2, citations[ "SchemaVersion" ]!.GetValue<int>() );
+                Assert.Equal( "Ново", citations[ "Items" ]![ 0 ]![ "Metadata" ]![ "Title" ]!.GetValue<string>() );
+                Assert.True( JsonNode.DeepEquals( genre, citations[ "Items" ]![ 0 ]![ "Metadata" ]![ "Genre" ] ) );
+            } );
+        } );
     }
 
     // A project from before this change holds the same record without the details. Importing its file again must complete it once; a record that
