@@ -214,6 +214,13 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   All three heads keep the messages of .NET (`UseSystemResourceKeys=false`, #521), because the interface translates the
   reasons of errors from them. The WebAssembly and Android SDKs would replace the messages by keys. The build grows by
   these texts, which has not been measured, and the default of the iOS SDK has not been checked.
+- **A new Android activity (#518).** The activity stays when the person turns the device or changes the language, the
+  font size or the display size of the system. For other changes, such as new colours of the system, Android destroys the
+  activity and creates another one. The new activity shows the view of the old one, so the workspace keeps its drafts,
+  reading positions and undo history. A paragraph that was open for editing in Design is closed.
+- **Leaving the screen (#518).** A phone may end an application in the background without a word. The workspace writes
+  its recovery version when the application leaves the screen instead of 15 seconds after the last edit, and iOS is
+  asked for the time to finish the file. The next start offers that version.
 - **Touch layouts (#573).** The view chooses a form factor from its size and input
   (`Shell/WorkspaceFormFactor.cs`): a touch screen is a tablet, a view narrower than 600 DIP (or a touch
   screen whose shorter side is) is a phone, and the desktop browser without touch keeps the desktop layout.
