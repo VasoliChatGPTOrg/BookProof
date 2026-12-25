@@ -135,6 +135,7 @@ public sealed class ReferenceMetadataRefresh
             ( nameof( BibliographicMetadata.Issn ), before.Issn == after.Issn ),
             ( nameof( BibliographicMetadata.Language ), before.Language == after.Language ),
             ( nameof( BibliographicMetadata.Container ), before.Container == after.Container ),
+            .. BibliographicMetadata.Publication.Select( field => ( field.Name, field.Read( before ) == field.Read( after ) ) ),
             ( nameof( BibliographicMetadata.Creators ), before.Creators.SequenceEqual( after.Creators ) ),
             ( nameof( BibliographicItem.Version ), saved.Version == current.Version )
         ];

@@ -223,6 +223,22 @@ The round trip back into a project is the `.bookproof` file, which keeps the lib
 in-EPUB representation of citation metadata is deliberately not written, so a published book never discloses a
 reader's library. `CoreSuite.Citations` checks both the readable text and the absence of that data in the archive.
 
+## Versions of the citation library
+
+| Version | Content |
+| --- | --- |
+| 1 | Records with type, title, container, date, edition, DOI, ISBN, ISSN, language and creators; citations; style and bibliography settings |
+| 2 (#428) | Also `Publisher`, `PublisherPlace`, `Volume`, `Issue`, `Pages`, `Series`, `SeriesNumber`, `Url` and `AccessDate` of a record |
+
+BookProof reads both. It writes version 2 only when a record states one of the new details, and version 1 otherwise, so
+an unaffected project still opens in an older build. An older build refuses a version 2 project and changes nothing; if it
+opened the project, its next save would delete the details. For the same reason a member this version does not know refuses
+the library, and a later version is refused with its number. The device library follows the same rule.
+
+Records saved before version 2 get their details in two ways: *Update from Zotero* lists them as changed fields, and importing
+the same BibTeX, RIS or CSL JSON file again completes a record that is otherwise equal. Existing citations and the bibliography
+change only with Refresh.
+
 ## CSL processor
 
 `CslProcessor` (`BookProof.References/Csl`, #391) renders citation clusters and bibliography entries from a CSL 1.0 style,
@@ -279,8 +295,7 @@ per citation or entry, item and cite counts, and CSL JSON size and depth. Styles
 entities or a resolver. The bundled locales are the unmodified CSL files for en-US, sr-Latn-RS and sr-Cyrl-RS
 (CC BY-SA 3.0, see THIRD-PARTY-NOTICES.md); another language falls back to en-US with a finding unless the caller
 supplies its locale file. `CslItemData.FromBibliographic` and `CslCluster.FromOccurrence` render the project's own
-records; their offline snapshot holds no page, volume or publisher, so styles render those parts empty until the
-snapshot carries them. Add citation (#388) orders clusters in the reading order and stores the generated text; Refresh (#394)
+records, including the publication details of version 2 below. Add citation (#388) orders clusters in the reading order and stores the generated text; Refresh (#394)
 renders it again. A group's delimiter also separates the outputs of the children of the branch a child
 `cs:choose` selects, as CSL 1.0.2 specifies; the Chicago styles depend on it.
 

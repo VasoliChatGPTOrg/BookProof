@@ -55,9 +55,10 @@ public sealed partial class ZoteroSuite
         [
           { "key": "KANT1781", "version": 41, "library": { "type": "user", "id": 7001, "name": "Reader" },
             "data": { "key": "KANT1781", "itemType": "book", "title": "Kritik der reinen Vernunft", "date": "1781", "edition": "1", "language": "de",
+                      "publisher": "Hartknoch", "place": "Riga", "series": "Philosophische Bibliothek", "seriesNumber": "505", "url": "https://example.org/kant", "accessDate": "2024-01-02T09:30:00Z",
                       "ISBN": "978-3-16-148410-0", "creators": [ { "creatorType": "author", "firstName": "Immanuel", "lastName": "Kant" }, { "creatorType": "editor", "name": "Akademie der Wissenschaften" } ] } },
           { "key": "ANDR1945", "version": 42, "library": { "type": "group", "id": 88, "name": "Seminar" },
-            "data": { "key": "ANDR1945", "itemType": "bookSection", "title": "Проклета авлија", "date": "1954", "bookTitle": "Сабрана дела",
+            "data": { "key": "ANDR1945", "itemType": "bookSection", "title": "Проклета авлија", "date": "1954", "bookTitle": "Сабрана дела", "volume": "4", "pages": "7-130",
                       "creators": [ { "creatorType": "author", "firstName": "Иво", "lastName": "Андрић" }, { "creatorType": "", "lastName": "Nameless" } ] } },
           { "key": "NOTE0001", "version": 43, "library": { "type": "user", "id": 7001 }, "data": { "itemType": "note", "note": "<p>not a work</p>" } },
           { "version": 44, "data": { "itemType": "book", "title": "No key" } }
@@ -123,6 +124,10 @@ public sealed partial class ZoteroSuite
         Assert.True( kant is { Version: "41", Metadata: { Type: "book", Title: "Kritik der reinen Vernunft", Date: "1781", Edition: "1", Language: "de", Isbn: "978-3-16-148410-0" } }
             && kant.Metadata.Creators.SequenceEqual( [ new( "author", "Kant", "Immanuel" ), new( "editor", Literal: "Akademie der Wissenschaften" ) ] ),
             "The book's metadata snapshot is incomplete" );
+        // #428, pillar 4: without the publication details no style could write a complete bibliography from a complete Zotero record.
+        Assert.True( kant.Metadata is { Publisher: "Hartknoch", PublisherPlace: "Riga", Series: "Philosophische Bibliothek", SeriesNumber: "505", Url: "https://example.org/kant", AccessDate: "2024-01-02" }
+            && page.Items[ 1 ].Metadata is { Volume: "4", Pages: "7-130", Publisher: null },
+            "The publication details of the records were not read" );
         Assert.True( page.Items[ 1 ].Metadata is { Type: "chapter", Title: "Проклета авлија", Container: "Сабрана дела" }
             && page.Items[ 1 ].Metadata.Creators.Single() == new BibliographicCreator( "author", "Андрић", "Иво" ),
             "Non-Latin metadata, the CSL type or the container were not kept, or a creator without a role was" );
