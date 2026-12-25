@@ -161,6 +161,72 @@ if ! grep -Fxq 'BookProof smoke completed.' "$output/workflow.txt"; then
 fi
 cat "$output/workflow.txt"
 
+# #575, acceptance 3. The commands ask the pickers of the system, and this script answers them as a person does: it reads the
+# window and taps. The report of each run is read for its own process.
+window="$output/window.xml"
+
+tap_text() {
+    # The first shown control whose text or description is one of the given ones, for example "[100,200][300,400]".
+    local bounds
+    timeout 20 adb exec-out uiautomator dump /dev/tty >"$window" 2>/dev/null || return 1
+    bounds=$(tr '>' '\n' <"$window" | grep -E "(text|content-desc)=\"($1)\"" | grep -Eo 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -n 1 || true)
+    [[ $bounds =~ \[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\] ]] || return 1
+    adb shell input tap $(((BASH_REMATCH[1] + BASH_REMATCH[3]) / 2)) $(((BASH_REMATCH[2] + BASH_REMATCH[4]) / 2))
+}
+
+run_check() { # <intent extra> <evidence name> <step>…
+    local extra=$1 name=$2 step pid answered=0 asked ask
+    shift 2
+    adb shell am force-stop "$package"
+    if ! timeout 90 adb shell am start -W -n "$activity" --ez "$package.$extra" true >"$output/$name-launch.log" 2>&1; then
+        printf 'The %s check did not start. See %s-launch.log.\n' "$name" "$name" >&2
+        return 1
+    fi
+    pid=$(adb shell pidof -s "$package" | tr -d '\r' || true)
+    for ((check = 0; check < workflow_checks; check++)); do
+        timeout 5 adb logcat -d --pid="$pid" >"$output/$name.log" 2>&1 || true
+        grep -Eo 'BookProof smoke .*' "$output/$name.log" | tr -d '\r' >"$output/$name.txt" || true
+        if grep -Eq '^BookProof smoke (completed\.|failed: )' "$output/$name.txt"; then
+            break
+        fi
+        if [[ -z $pid || $(adb shell pidof -s "$package" | tr -d '\r') != "$pid" ]]; then
+            printf 'BookProof exited during the %s check. See %s.log.\n' "$name" "$name" >&2
+            return 1
+        fi
+        # Each question is answered once. A save picker has a button, an open picker lists the files.
+        asked=$(grep -c '^BookProof smoke asks: ' "$output/$name.txt" || true)
+        if (( asked > answered )); then
+            ask=$(grep '^BookProof smoke asks: ' "$output/$name.txt" | tail -n 1)
+            if [[ $ask == *'asks: save' ]]; then
+                tap_text 'SAVE|Save' && answered=$asked
+            else
+                tap_text '[^"]*\.epub' && answered=$asked
+            fi
+            timeout 20 adb exec-out screencap -p >"$output/$name-picker-$asked.png" 2>/dev/null || true
+        fi
+        sleep 1
+    done
+    cat "$output/$name.txt"
+    if grep '^BookProof smoke failed: ' "$output/$name.txt" >&2; then
+        return 1
+    fi
+    for step in "$@"; do
+        if ! grep -q "^BookProof smoke passed: $step: " "$output/$name.txt"; then
+            printf 'The %s check did not report the step %s. See %s.log and window.xml.\n' "$name" "$step" "$name" >&2
+            return 1
+        fi
+    done
+    if ! grep -Fxq 'BookProof smoke completed.' "$output/$name.txt"; then
+        printf 'The %s check did not finish. See %s.log and window.xml.\n' "$name" "$name" >&2
+        return 1
+    fi
+}
+
+run_check smokefiles files save 'save again' export open leave
+# Ending the process as the system does it leaves the unsaved edit to the recovery of the next start.
+run_check smokerestart restart preference recovery save reopen
+app_pid=$(adb shell pidof -s "$package" | tr -d '\r' || true)
+
 adb shell dumpsys activity activities >"$output/activities.txt"
 if ! awk -v activity="$activity" '
     /mResumedActivity|topResumedActivity/ && (index($0, " " activity " ") || index($0, " " activity "}")) { found = 1 }

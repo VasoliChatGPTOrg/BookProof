@@ -74,6 +74,10 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "The packaged workflow edits the demo, exports it, opens the export and a scan, and reports each step" ) ]
     public void PackagedWorkflow() => _suite.PackagedWorkflow();
 
+    // Issue #575, acceptance 3: the check of the pickers and the one after a restart, with documents in memory in place of the system's.
+    [ AvaloniaFact( DisplayName = "The packaged file check saves, exports and opens picked documents, and the check after a restart finds the edit, the appearance and the document" ) ]
+    public void PackagedFilesAndRestart() => _suite.PackagedFilesAndRestart();
+
     // Issue #575 (coordination on #675, comment 8000429486): only the explicit argument starts the workflow, and a failed step gives its reason.
     [ AvaloniaFact( DisplayName = "An ordinary start runs no packaged workflow, and a step that fails is reported with its reason" ) ]
     public void PackagedWorkflowFailure() => _suite.PackagedWorkflowFailure();

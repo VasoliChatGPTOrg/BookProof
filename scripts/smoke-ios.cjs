@@ -1,8 +1,8 @@
 'use strict';
 
 // #575. Keep each attempt's diagnostics. Retry only CoreSimulator setup timeouts.
-const {execFileSync} = require('node:child_process');
-const {copyFileSync, existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
+const {execFileSync, spawn} = require('node:child_process');
+const {copyFileSync, existsSync, globSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
 
@@ -46,19 +46,32 @@ function running(services, bundle, pid) {
 
 const WORKFLOW_MS = 240000;
 const STEPS = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'];
+const FILE_STEPS = ['save', 'save again', 'export', 'open', 'leave'];
+const RESTART_STEPS = ['preference', 'recovery', 'save', 'reopen'];
 
-/** #575, acceptance 2. The lines are the contract of src/BookProof.SingleView/Startup/PackagedWorkflow.cs. */
-function report(text) {
+/** #575, acceptance 3. simctl has no taps, so a small test of Xcode answers the pickers of the system. */
+function answerPickers(identifier, output) {
+  const log = openSync(join(output, 'pickers.log'), 'w');
+  const child = spawn('xcodebuild', ['test', '-project', 'tests/ios-pickers/Pickers.xcodeproj', '-scheme', 'Pickers',
+    '-destination', 'id=' + identifier, '-derivedDataPath', join(output, 'pickers-build'), '-quiet'], {stdio: ['ignore', log, log]});
+  const state = {code: null};
+  child.on('exit', code => { state.code = code ?? 1; });
+  child.on('error', () => { state.code = 1; });
+  return state;
+}
+
+/** #575, acceptance 2. The lines are the contract of src/BookProof.SingleView/Startup/PackagedCheck.cs. */
+function report(text, steps = STEPS) {
   const lines = text.split(/\r?\n/);
   const failed = lines.find(line => line.startsWith('BookProof smoke failed: '));
   if (failed) throw new Error(failed);
   if (!lines.includes('BookProof smoke completed.')) return false;
-  const missing = STEPS.filter(step => !lines.some(line => line.startsWith('BookProof smoke passed: ' + step + ': ')));
+  const missing = steps.filter(step => !lines.some(line => line.startsWith('BookProof smoke passed: ' + step + ': ')));
   if (missing.length) throw new Error('The workflow did not report ' + missing.join(', '));
   return true;
 }
 
-async function attempt({app, bundle, executable}, device, output, run, now, sleep) {
+async function attempt({app, bundle, executable}, device, output, run, now, sleep, answer) {
   const {identifier, name, booted} = device;
   const screenshot = join(output, 'demo.png');
   const candidate = join(output, 'demo-partial.png');
@@ -105,17 +118,33 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       else if (time >= deadline) throw new Error(bundle + ' did not register on ' + name);
       await sleep(1000);
     }
-    const workflowDeadline = now() + WORKFLOW_MS;
-    for (;;) {
-      const text = existsSync(workflow.log) ? readFileSync(workflow.log, 'utf8') : '';
-      save('workflow.txt', text);
-      if (report(text)) break;
-      if (!running(run('spawn', identifier, 'launchctl', 'list'), bundle, pid)) throw new Error(bundle + ' exited during the document workflow on ' + name);
-      if (now() >= workflowDeadline) throw new Error('The document workflow did not finish on ' + name);
-      await sleep(1000);
-    }
+    const processOf = text => text.split(/\r?\n/).find(line => line.startsWith(prefix))?.slice(prefix.length).trim();
+    const finish = async (check, steps, process, stopped = () => false) => {
+      const deadline = now() + WORKFLOW_MS;
+      for (;;) {
+        const text = existsSync(workflow.log) ? readFileSync(workflow.log, 'utf8') : '';
+        save(check + '.txt', text);
+        if (report(text, steps)) return;
+        if (stopped()) throw new Error('No one answered the pickers on ' + name + '. See pickers.log');
+        if (!running(run('spawn', identifier, 'launchctl', 'list'), bundle, process)) throw new Error(bundle + ' exited during the document ' + check + ' on ' + name);
+        if (now() >= deadline) throw new Error('The document ' + check + ' did not finish on ' + name);
+        await sleep(1000);
+      }
+    };
+    await finish('workflow', STEPS, pid);
     copyFileSync(workflow.book, join(output, 'exported.epub'));
     if (readFileSync(workflow.book).subarray(0, 2).toString() !== 'PK') throw new Error('The exported EPUB is no archive on ' + name);
+
+    // #575, acceptance 3. The first check leaves an edit without a save, and the next process has to offer it.
+    rmSync(workflow.log, {force: true});
+    const files = processOf(run('launch', '--terminate-running-process', identifier, bundle, '--smoke-files'));
+    const pickers = answer(identifier, output);
+    await finish('files', FILE_STEPS, files, () => pickers.code !== null);
+    run('terminate', identifier, bundle);
+    rmSync(workflow.log, {force: true});
+    for (const end = now() + WORKFLOW_MS; pickers.code === null && now() < end;) await sleep(1000);
+    rmSync(join(output, 'pickers-build'), {recursive: true, force: true});
+    await finish('restart', RESTART_STEPS, processOf(run('launch', '--terminate-running-process', identifier, bundle, '--smoke-restart')));
     run('io', identifier, 'screenshot', candidate);
     if (!readFileSync(candidate).subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {
       throw new Error('Invalid PNG screenshot on ' + name);
@@ -138,14 +167,14 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
   }
 }
 
-async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay) {
+async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, answer = answerPickers) {
   mkdirSync(output, {recursive: true});
   try {
     const candidates = devices(inventory, family);
     for (const [index, device] of candidates.entries()) {
       const directory = join(output, 'attempt-' + (index + 1));
       try {
-        await attempt(target, device, directory, run, now, sleep);
+        await attempt(target, device, directory, run, now, sleep, answer);
         return device;
       } catch (error) {
         const command = error.spawnargs?.[1];

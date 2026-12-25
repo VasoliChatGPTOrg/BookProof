@@ -272,7 +272,7 @@ The iOS build stores the arm64 simulator app in `simulator.tar` to preserve exec
 Separate runners install the same build on an iPhone and an iPad from the newest available iOS runtimes.
 Each launches with `--smoke`, checks that the app remains running, and publishes the model, runtime, screenshot
 and diagnostics as `BookProof-ios-simulator-smoke-iPhone` or `BookProof-ios-simulator-smoke-iPad`.
-Both must pass. Document pickers, restart persistence and signed device builds remain open in #575.
+Both must pass. Signed device builds remain open in #575.
 
 Both platforms start the application with an explicit smoke argument, which opens the demo and then runs
 `src/BookProof.SingleView/Startup/PackagedWorkflow.cs` inside the installed application. It types into the chapter
@@ -281,7 +281,14 @@ reads it back, opens it in the workspace, opens a scan and checks that the rende
 bundled samples and its own files in the application's temporary folder. No ordinary start reaches it. Each step
 writes `BookProof smoke passed: <step>: …`. The last line is `BookProof smoke completed.` or `BookProof smoke
 failed: <step>: <reason>`. The jobs keep it as `workflow.txt`, the iOS jobs with `exported.epub`. The headless
-single-view suite runs the same class. It does not use the system's document picker or on-screen keyboard.
+single-view suite runs the same class. It does not use the
+on-screen keyboard.
+
+Two more checks follow (#575, acceptance 3). `PackagedFiles.cs` saves the demo as a project, saves it again, exports it and opens the
+export through the real pickers of the system, and leaves an edit without a save. The process is ended, and `PackagedRestart.cs`
+has to find the chosen appearance, the offered edit and the document of the project. On Android `smoke_android.sh` reads the window
+of the picker and taps. On iOS `simctl` has no taps, so `smoke-ios.cjs` starts the small Xcode test in `tests/ios-pickers`. New evidence:
+`files.txt`, `restart.txt`, and pictures of the pickers or `pickers.log`.
 
 ### Android without Google services and on Chinese devices (#399)
 

@@ -29,13 +29,22 @@ public sealed class AndroidApp : AvaloniaAndroidApplication<BookProofApp>
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden ) ]
 public sealed class MainActivity : AvaloniaMainActivity
 {
+    private static readonly ( string Extra, string[] Arguments )[] SmokeChecks =
+    [
+        ( "org.bookproof.app.smoke", [ "--demo", "--smoke" ] ), ( "org.bookproof.app.smokefiles", [ "--demo", "--smoke-files" ] ),
+        ( "org.bookproof.app.smokerestart", [ "--smoke-restart" ] )
+    ];
+
     protected override void OnCreate( Bundle? savedInstanceState )
     {
         BookProofApp.StartupArguments = Intent?.GetBooleanExtra( "org.bookproof.app.demo", false ) == true ? [ "--demo" ] : [];
-        // The smoke check edits, exports and reopens the demo, so it always starts with it (#575).
-        if ( Intent?.GetBooleanExtra( "org.bookproof.app.smoke", false ) == true )
+        // Each check of the smoke script has its own argument, and the first two work on the demo (#575).
+        foreach ( var ( extra, arguments ) in SmokeChecks )
         {
-            BookProofApp.StartupArguments = [ "--demo", "--smoke" ];
+            if ( Intent?.GetBooleanExtra( extra, false ) == true )
+            {
+                BookProofApp.StartupArguments = arguments;
+            }
         }
 
         base.OnCreate( savedInstanceState );
