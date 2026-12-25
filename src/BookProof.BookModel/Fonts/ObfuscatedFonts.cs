@@ -50,6 +50,12 @@ public sealed class ObfuscatedFonts
         return font;
     }
 
+    /// <summary>The resources that the encryption file names with a method other than those of the fonts, so that only the key of a reading system opens them.</summary>
+    internal static FrozenSet<string> Protected( IReadOnlyDictionary<string, ImmutableArray<byte>> resources ) => Methods( resources )
+        .Where( entry => entry.Value is not ( EncryptionNames.EpubObfuscation or EncryptionNames.AdobeObfuscation ) )
+        .Select( entry => entry.Key )
+        .ToFrozenSet( StringComparer.Ordinal );
+
     private static ImmutableArray<byte>? Opened( ImmutableArray<byte> font, string method, string identifier ) => method switch
     {
         // EPUB 3.3 §4.4.3 mandates SHA-1 for font interoperability. This identifier is never used for authentication.

@@ -2,6 +2,7 @@ using System.Buffers;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Xml;
 using System.Xml.Linq;
 using Vipl.BookProof.BookModel.Localization;
 
@@ -103,14 +104,15 @@ public sealed partial class Book
         foreach ( var entry in archive.Entries )
         {
             ct.ThrowIfCancellationRequested();
-            if ( entry.FullName.EndsWith( '/' ) )
+            if ( entry.FullName.EndsWith( '/' ) || entry.FullName.EndsWith( '\\' ) )
                 continue;
             if ( entry.Length > MaximumResourceBytes || ( total += entry.Length ) > MaximumBookBytes )
             {
                 throw new InvalidDataException( BookModelErrors.EPUBExceedsTheDecompressedSizeLimit );
             }
 
-            var key = NormalizePath( entry.FullName );
+            // Archives of old Windows tools separate folders with the character of that system.
+            var key = NormalizePath( entry.FullName.Replace( '\\', '/' ) );
             if ( Resources.ContainsKey( key ) )
             {
                 throw new InvalidDataException( ErrorText.Format( BookModelErrors.DuplicateEPUBResource, key ) );
@@ -130,25 +132,31 @@ public sealed partial class Book
             throw new InvalidDataException( BookModelErrors.EPUBIsMissingMETAINFContainerXml );
         }
 
-        var containerXml = ReadXml( container );
-        PackagePath = NormalizePath( containerXml.Descendants().FirstOrDefault( x => x.Name.LocalName == EpubElements.Rootfile )?.Attribute( MarkupAttributes.FullPath )?.Value
+        // A container may offer the book in other formats as well, such as a PDF.
+        var rootfiles = Named( EpubFormat.ContainerPath, () => ReadXml( container ) ).Descendants().Where( x => x.Name.LocalName == EpubElements.Rootfile ).ToArray();
+        var rootfile = rootfiles.FirstOrDefault( x => ( string? ) x.Attribute( MarkupAttributes.MediaType ) == EpubFormat.MediaTypeFor( EpubFormat.PackageExtension ) ) ?? rootfiles.FirstOrDefault();
+        PackagePath = NormalizePath( rootfile?.Attribute( MarkupAttributes.FullPath )?.Value.TrimStart( '/' )
             ?? throw new InvalidDataException( BookModelErrors.EPUBPackagePathIsMissing ) );
         if ( !Resources.TryGetValue( PackagePath, out var opf ) )
         {
             throw new InvalidDataException( BookModelErrors.EPUBPackageFileIsMissing );
         }
 
-        var package = ReadXml( opf );
-        var manifest = EpubFormat.PackageChildren( package, EpubElements.Manifest ).ToDictionary( x => ( string? ) x.Attribute( MarkupAttributes.Id ) ?? Guid.NewGuid().ToString() );
+        var package = Named( PackagePath, () => ReadXml( opf ) );
+        var items = EpubFormat.PackageChildren( package, EpubElements.Manifest ).ToArray();
+        // An identifier that stands twice names the first item, as for every other reader.
+        var manifest = items.ToLookup( x => ( string? ) x.Attribute( MarkupAttributes.Id ) ?? "" );
         ReadPackageMetadata( package );
+        RestoreComposedNames( items );
 
+        var encrypted = ObfuscatedFonts.Protected( Resources );
         var seen = new HashSet<string>();
         foreach ( var item in EpubFormat.PackageChildren( package, EpubElements.Spine ) )
         {
             ct.ThrowIfCancellationRequested();
-            if ( !manifest.TryGetValue( ( string? ) item.Attribute( MarkupAttributes.Idref ) ?? "", out var resource ) )
-                continue;
-            var path = ResolvePath( PackagePath, ( string? ) resource.Attribute( MarkupAttributes.Href ) ?? "" );
+            var id = ( string? ) item.Attribute( MarkupAttributes.Idref ) ?? "";
+            var href = ( string? ) manifest[ id ].FirstOrDefault()?.Attribute( MarkupAttributes.Href );
+            var path = FindPath( PackagePath, href ) ?? href ?? id;
             if ( !seen.Add( path ) )
                 continue;
             if ( !Resources.TryGetValue( path, out var content ) )
@@ -156,7 +164,7 @@ public sealed partial class Book
                 _importWarnings.Add( ErrorText.Format( BookModelErrors.MissingSpineDocument, path ) );
                 continue;
             }
-            if ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
+            if ( !IsContentDocument( manifest[ id ].First(), path ) )
                 continue;
             await AddAsync( path, content, true ).ConfigureAwait( false );
         }
@@ -165,13 +173,11 @@ public sealed partial class Book
             throw new InvalidDataException( BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine );
         }
 
-        foreach ( var item in manifest.Values )
+        foreach ( var item in items )
         {
             ct.ThrowIfCancellationRequested();
-            if ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
-                continue;
-            var path = ResolvePath( PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ?? "" );
-            if ( !seen.Add( path ) || !Resources.TryGetValue( path, out var content ) )
+            if ( FindPath( PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ) is not { } path || !IsContentDocument( item, path )
+                || !seen.Add( path ) || !Resources.TryGetValue( path, out var content ) )
                 continue;
             await AddAsync( path, content, false ).ConfigureAwait( false );
         }
@@ -186,7 +192,47 @@ public sealed partial class Book
                 return;
             }
 
-            await AddDocumentAsync( path, Decode( content ), ct, inSpine ).ConfigureAwait( false );
+            if ( encrypted.Contains( path ) )
+            {
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.EPUBIsProtected, path ) );
+            }
+
+            await AddDocumentAsync( path, Named( path, () => Decode( content ) ), ct, inSpine ).ConfigureAwait( false );
+        }
+    }
+
+    /// <summary>Whether a manifest item is text to read: by its media type or, where that is an old or a wrong one, by the extension of its file.</summary>
+    private static bool IsContentDocument( XElement item, string path ) =>
+        ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) )?.Split( ';' )[ 0 ].Trim().ToLowerInvariant() is EpubFormat.Xhtml or EpubFormat.Html
+        || EpubFormat.IsStandaloneDocument( Path.GetExtension( path ).ToLowerInvariant() );
+
+    /// <summary>Reads a file of the book; a failure says which file it is about.</summary>
+    private static T Named<T>( string path, Func<T> read )
+    {
+        try
+        {
+            return read();
+        }
+        catch ( Exception error ) when ( error is XmlException or DecoderFallbackException or InvalidDataException )
+        {
+            throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, path, FailureReason.Of( error ) ), error );
+        }
+    }
+
+    /// <summary>
+    /// Gives a file the name under which the manifest lists it where the two differ only in how Unicode writes an accented letter, as they do in
+    /// archives of macOS. The container format takes such names for the same.
+    /// </summary>
+    private void RestoreComposedNames( XElement[] items )
+    {
+        var listed = items.Select( item => FindPath( PackagePath!, ( string? ) item.Attribute( MarkupAttributes.Href ) ) ).OfType<string>().ToHashSet( StringComparer.Ordinal );
+        foreach ( var path in listed.Where( path => !Resources.ContainsKey( path ) ).ToArray() )
+        {
+            var composed = path.Normalize();
+            if ( Resources.Keys.FirstOrDefault( key => !listed.Contains( key ) && key.Normalize() == composed ) is not { } stored )
+                continue;
+            Resources[ path ] = Resources[ stored ];
+            Resources.Remove( stored );
         }
     }
 
