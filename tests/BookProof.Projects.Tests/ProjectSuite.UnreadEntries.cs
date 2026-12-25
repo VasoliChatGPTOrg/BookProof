@@ -19,9 +19,9 @@ public sealed partial class ProjectSuite
         ReadingAnnotation note = new( "known", AnnotationKind.Note, ReadingAnnotations.Colors[ 0 ], BookSide.Revision, document.Path, 0, excerpt.Length, excerpt, "Mine" );
         var project = new ReviewProject
         {
-            After = book
+            After = book,
+            Workspace = { Annotations = [ note ] }
         };
-        project.Workspace.Annotations = [ note ];
         Dictionary<string, JsonNode> newer = new()
         {
             [ "Annotations" ] = Annotation( "color", entry => entry[ "Color" ] = "Ultraviolet" ),
