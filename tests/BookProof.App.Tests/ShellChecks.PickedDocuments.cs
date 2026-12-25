@@ -64,7 +64,7 @@ public sealed partial class ShellChecks
         };
         Execute( lost, "save" );
         Assert.Equal( UiText.Format( UiText.DocumentAccessLost, "kept.bookproof" ), reason );
-        Assert.True( kept.Writes == 2 && moved.Writes == 1 && moved.Bytes.Length > 0 );
+        Assert.True( kept.Writes == 2 && moved is { Writes: 1, Bytes.Length: > 0 } );
         return;
 
         StudioWindow Restart( Func<string, MemoryDocument?> reopen )

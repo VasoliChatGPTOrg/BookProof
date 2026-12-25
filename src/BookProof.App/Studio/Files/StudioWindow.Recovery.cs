@@ -39,6 +39,12 @@ public sealed partial class StudioWindow
     {
         var restored = false;
         var path = RecoverySession.ProjectArchive( recovery.Version );
+        if ( recovery.Version.ProjectPath is { } project )
+        {
+            // On a phone the path stands for a document, whose access the system has to give again before the project can be saved (#575).
+            await Storage.RefreshAsync( StorageProvider, project );
+        }
+
         await ReplaceInputAsync( async request => restored = await ProjectReader.LoadProjectAsync( path, false, request, recovery ) );
         return restored;
     }

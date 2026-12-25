@@ -17,8 +17,10 @@ internal static class Program
 {
     private static void Main( string[] args )
     {
-        // The smoke check edits, exports and reopens the demo, so it always starts with it (#575).
-        BookProofApp.StartupArguments = args.Contains( "--smoke" ) ? [ "--demo", "--smoke" ] : args.Contains( "--demo" ) ? [ "--demo" ] : [];
+        // Each check of the smoke script has its own argument, and the first two work on the demo (#575).
+        BookProofApp.StartupArguments = args.Contains( "--smoke-restart" ) ? [ "--smoke-restart" ]
+            : args.FirstOrDefault( argument => argument is "--smoke" or "--smoke-files" ) is { } check ? [ "--demo", check ]
+            : args.Contains( "--demo" ) ? [ "--demo" ] : [];
         UIApplication.Main( args, null, typeof( AppDelegate ) );
     }
 }

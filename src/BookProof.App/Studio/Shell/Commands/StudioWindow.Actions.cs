@@ -193,7 +193,7 @@ public sealed partial class StudioWindow
         // The system of a phone can withdraw the access to a document it once gave, and the project then needs a place again (#575).
         if ( _liveProjectPath is { } lost && !Storage.CanWrite( lost ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.DocumentAccessLost, System.IO.Path.GetFileName( lost ) );
+            GlobalStatus.Text = UiText.Format( UiText.DocumentAccessLost, Path.GetFileName( lost ) );
             _liveProjectPath = null;
         }
 
