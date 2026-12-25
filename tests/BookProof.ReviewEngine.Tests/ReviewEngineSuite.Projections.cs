@@ -48,7 +48,7 @@ public sealed partial class ReviewEngineSuite
         var b = await Html( revision );
         var comparison = Compare( a, b );
         var change = comparison.Changes.Single();
-        TextEditor.Replace( comparison.After, change.AfterStart, change.AfterLength, change.BeforeText );
+        TextEditor.Replace( comparison, change, change.BeforeText );
         return ( a, b );
     }
 
@@ -108,7 +108,7 @@ public sealed partial class ReviewEngineSuite
             Assert.True( c.Changes.Count > 0 );
             foreach ( var h in c.Changes.OrderByDescending( x => x.AfterStart ) )
             {
-                TextEditor.Replace( c.After, h.AfterStart, h.AfterLength, h.BeforeText );
+                TextEditor.Replace( c, h, h.BeforeText );
             }
 
             Assert.Empty( Compare( a, b ).Changes );
