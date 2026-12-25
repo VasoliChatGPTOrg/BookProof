@@ -44,6 +44,8 @@ public sealed partial class RecoverySession : IDisposable
     private const string VersionNameFormat = "yyyyMMdd'T'HHmmssfffffff'Z'";
 
     private readonly FileStream _lock;
+    private readonly CancellationTokenSource _closing = new();
+    private Task _writing = Task.CompletedTask;
 
     // By far the largest part of a project. It does not change while the reader edits, so one copy serves every version (#63).
     private ( ImmutableArray<byte> Content, string File ) _scan;
@@ -73,6 +75,8 @@ public sealed partial class RecoverySession : IDisposable
     public async Task<RecoveryVersion> SaveAsync( EditingSession session, string? projectPath, CancellationToken cancellationToken = default )
     {
         ObjectDisposedException.ThrowIf( _disposed, this );
+        using var work = CancellationTokenSource.CreateLinkedTokenSource( _closing.Token, cancellationToken );
+        var token = work.Token;
         var created = DateTimeOffset.UtcNow;
         var modified = session.Buffers.Where( buffer => buffer.Modified ).ToArray();
         RecoveredDraft[] drafts = [ .. modified.Select( buffer => new RecoveredDraft( buffer.Side, buffer.Path, buffer.Draft ) ) ];
@@ -84,18 +88,28 @@ public sealed partial class RecoverySession : IDisposable
             modified.Count( buffer => buffer.Error is not null ) );
         System.IO.Directory.CreateDirectory( version.Directory );
         var scan = session.Project.PdfContent;
-        await session.Project.SaveWithoutScanAsync( ProjectArchive( version ), cancellationToken ).ConfigureAwait( false );
-        version = version with
+        var project = session.Project.SaveWithoutScanAsync( ProjectArchive( version ), token );
+
+        // Closing waits for the writer, so no part of it may need the thread that closes.
+        var writing = Task.Run( WriteAsync, CancellationToken.None );
+        _writing = writing;
+        return await writing.ConfigureAwait( false );
+
+        async Task<RecoveryVersion> WriteAsync()
         {
-            Scan = await KeepScanAsync( scan, version, cancellationToken ).ConfigureAwait( false )
-        };
-        await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, DraftsFile ), drafts, RecoveryJson.Default.RecoveredDraftArray, cancellationToken ).ConfigureAwait( false );
-        await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, VersionFile ), version with
-        {
-            Directory = ""
-        }, RecoveryJson.Default.RecoveryVersion, cancellationToken ).ConfigureAwait( false );
-        RemoveOlderVersions( version.Directory );
-        return version;
+            await project.ConfigureAwait( false );
+            var written = version with
+            {
+                Scan = await KeepScanAsync( scan, version, token ).ConfigureAwait( false )
+            };
+            await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, DraftsFile ), drafts, RecoveryJson.Default.RecoveredDraftArray, token ).ConfigureAwait( false );
+            await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, VersionFile ), written with
+            {
+                Directory = ""
+            }, RecoveryJson.Default.RecoveryVersion, token ).ConfigureAwait( false );
+            RemoveOlderVersions( version.Directory );
+            return written;
+        }
     }
 
     /// <summary>The complete versions of every workspace that ended without closing, newest first; running workspaces are skipped.</summary>
@@ -155,7 +169,7 @@ public sealed partial class RecoverySession : IDisposable
         {
             if ( System.IO.Directory.Exists( directory ) && IsAbandoned( directory ) )
             {
-                System.IO.Directory.Delete( directory, true );
+                RemoveFolder( directory );
             }
         }
     }
@@ -170,24 +184,34 @@ public sealed partial class RecoverySession : IDisposable
             return;
         foreach ( var directory in System.IO.Directory.EnumerateDirectories( root ).Where( IsUnfinished ).ToArray() )
         {
-            try
-            {
-                System.IO.Directory.Delete( directory, true );
-            }
-            catch ( Exception error ) when ( error is IOException or UnauthorizedAccessException )
-            {
-                // Another program removes it at the same time, or still reads it. The next start tries again.
-            }
+            RemoveFolder( directory );
+        }
+    }
+
+    private static void RemoveFolder( string directory )
+    {
+        try
+        {
+            System.IO.Directory.Delete( directory, true );
+        }
+        catch ( Exception error ) when ( error is IOException or UnauthorizedAccessException )
+        {
+            // Another program removes it at the same time, or still reads it. The next start tries again.
         }
     }
 
     private static bool IsUnfinished( string directory ) => File.Exists( Path.Combine( directory, LockFile ) ) && IsAbandoned( directory )
         && !System.IO.Directory.EnumerateDirectories( directory ).Any( version => File.Exists( Path.Combine( version, VersionFile ) ) );
 
-    /// <summary>Stops recording without removing the versions, as a process that ends unexpectedly leaves them.</summary>
+    /// <summary>Stops recording without removing the versions, as a process that ends unexpectedly leaves them. A version being written ends first.</summary>
     public void Abandon()
     {
+        if ( _disposed )
+            return;
         _disposed = true;
+        _closing.Cancel();
+        ( ( IAsyncResult ) _writing ).AsyncWaitHandle.WaitOne();
+        _closing.Dispose();
         _lock.Dispose();
     }
 
@@ -197,7 +221,7 @@ public sealed partial class RecoverySession : IDisposable
         if ( _disposed )
             return;
         Abandon();
-        System.IO.Directory.Delete( Directory, true );
+        RemoveFolder( Directory );
     }
 
     /// <summary>Removes complete versions beyond the retention limit and versions whose writing was interrupted.</summary>

@@ -40,6 +40,12 @@ public sealed partial class StudioWindow
         var restored = false;
         var path = RecoverySession.ProjectArchive( recovery.Version );
         await ReplaceInputAsync( async request => restored = await ProjectReader.LoadProjectAsync( path, false, request, recovery ) );
+        if ( restored )
+        {
+            // The drafts arrive after the views were built from the committed books, and Design shows a draft only when it is built.
+            await RefreshAfterDraftEditAsync();
+        }
+
         return restored;
     }
 }
