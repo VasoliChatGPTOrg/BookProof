@@ -2186,16 +2186,16 @@ PrintModelText.PrintTitlePagePublicationDate	اشاعت دی تریخ
 PrintModelText.PrintTitlePagePublisher	پبلشر
 PrintModelText.PrintTitlePageSeries	سلسلہ
 PrintModelText.ThePaperSizeIsOutsideTheLimits	کاغذ دے اپنی مرضی دے سائز دے پاسے {0} mm توں {1} mm تیکر ہونے چاہیدے نیں۔
-PrintModelText.ThePrintDiagnosticsMustUseADifferentPath	چھپائی دی تشخیص کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنا لازم اے۔
+PrintModelText.ThePrintDiagnosticsMustUseADifferentPath	چھپائی دی تشخیص کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنی لازم اے۔
 PrintModelText.ThePrintHasNothingToWrite	چھپائی وچ لکھن لئی کوئی صفحہ نہیں۔
 PrintModelText.ThePrintPdfCannotBeReadBack	لکھی ہوئی PDF اپنا مواد جانچن لئی مُڑ نہیں پڑھی جا سکدی۔
-PrintModelText.ThePrintPdfMustUseADifferentPath	PDF کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنا لازم اے۔
+PrintModelText.ThePrintPdfMustUseADifferentPath	PDF کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنی لازم اے۔
 PrintModelText.ThePrintProfileFileCannotBeRead	ایہ فائل BookProof دی چھپائی پروفائل نہیں۔
 PrintModelText.ThePrintProfileFileIsTooLarge	چھپائی پروفائل دی فائل {0} اکھراں توں وڈی اے۔
-PrintModelText.ThePrintProfileFileMustUseADifferentPath	چھپائی پروفائل کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنا لازم اے۔
+PrintModelText.ThePrintProfileFileMustUseADifferentPath	چھپائی پروفائل کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنی لازم اے۔
 PrintModelText.ThePrintProfileNameIsNotValid	چھپائی پروفائل دا ناں چاہیدا اے، ودھ توں ودھ {0} اکھراں دا۔
 PrintModelText.ThePrintProfileRulesAreNotValid	چھپائی پروفائل دے بدلن دے قاعدے درست نہیں۔
-PrintModelText.ThePrintReportMustUseADifferentPath	چھپائی رپورٹ کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنا لازم اے۔
+PrintModelText.ThePrintReportMustUseADifferentPath	چھپائی رپورٹ کھلی کتاب یا سورس توں وکھری فائل وچ محفوظ کرنی لازم اے۔
 PrintModelText.TooManyPrintProfiles	ودھ توں ودھ رکھیاں جا سکن والیاں چھپائی پروفائلاں: {0}۔
 PrintModelText.UnsupportedPrintProfileVersion	ورژن {0} دیاں چھپائی پروفائل فائلاں نہیں چلدیاں۔
 PrintModelText.CustomMarginRange	اپنی مرضی دا ہر حاشیہ 0 تے {0} مائیکرو میٹر دے وچکار ہونا لازم اے۔
