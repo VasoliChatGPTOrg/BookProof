@@ -282,6 +282,9 @@
   <data name="ReferenceImportDestination" xml:space="preserve">
     <value>Import destination</value>
   </data>
+  <data name="ReferenceImportCompletes" xml:space="preserve">
+    <value>Already here without publication details, to be completed from the file: {0}.</value>
+  </data>
   <data name="ReferenceImportSummary" xml:space="preserve">
     <value>Records: {0} · To import: {1} · Duplicates: {2} · Conflicts: {3} · Invalid: {4}. Only new records will be imported.</value>
   </data>

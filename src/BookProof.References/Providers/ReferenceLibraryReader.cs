@@ -82,6 +82,8 @@ public sealed class ReferenceLibraryReader( IReferenceProvider provider )
             metadata.Isbn,
             metadata.Issn,
             metadata.Container,
+            metadata.Publisher,
+            metadata.Series,
             .. metadata.Creators.SelectMany( creator => new[] { creator.Family, creator.Given, creator.Literal } ) ];
         return search
             .Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries )
