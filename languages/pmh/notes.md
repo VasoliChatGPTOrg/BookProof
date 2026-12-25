@@ -84,3 +84,71 @@ No native speaker exists and no specialist has reviewed this text. The new words
 - रूअलेवओ, format painter: one who paints the form.
 - सअंकज्जं, automation: work that does itself.
 - मोक्खक्कमो, escape sequence: sequence of release.
+- सारवणं, optimization: setting in order (सारवइ of the grammarians).
+- अभंगरित्तट्ठाणं, nonbreaking space: empty place that does not break.
+- आणापबंधो, script (program): composition of commands.
+- मूलावअवो, root element: root member.
+- णामखेत्तं, namespace: field of names.
+- XML-सत्ता, entity: a being.
+- गंठी, node: knot.
+- सोलसमूलअं and दसमूलअं, hexadecimal and decimal: with sixteen or ten as root.
+- गहणगणो, capture group: group that takes hold.
+- परिमाणचिंधं, quantifier: sign of quantity.
+- जहक्खर, literal: according to the letters.
+- चक्कं, disk: wheel.
+- पवाहो, stream: flow; पवाहेह, reflow: let flow.
+- परंपराअअं, inherited: come down in succession.
+- चित्तसाला, gallery: picture hall.
+- पंतिमाला, line map: garland of lines.
+- माणदंडो, ruler: measuring rod.
+- पसंगावली, context menu: list for the occasion.
+- तक्कालरूअं, snapshot: the form of that moment.
+- वण्णावली, palette: row of colours.
+- रीइसंगहो, style library: collection of styles.
+- कोणुत्तिचिंधाइं, guillemets: angular quotation marks.
+- लोवबिंदुणो, ellipsis: dots of omission.
+- थूलबिंदू, bullet: thick dot.
+- लेहाहिआरचिंधं, copyright sign: mark of the right in a writing.
+- वणिअचिंधं, trademark sign: mark of a merchant.
+- संजुत्तक्खरं, ligature: joined letter.
+- घडओ, module: component.
+- अवेक्खा, dependency: need of another.
+- सामत्थं, capability: ability.
+- णिव्वाहओ, handler: one who carries out.
+- जोणअ, जम्मण, फरंसिअ, मज्झजुरोव: Greek, German, French, Central Europe, adapted to the sounds of Prakrit.
+- पओओ, application: what is put to use.
+- वावारकालो, session: time of activity.
+- ववहारो, transaction: one completed dealing.
+- माणसुद्धी, calibration: correctness of measure.
+- पमज्जणं, cleanup: wiping clean.
+- संकोओ, folding of code: contraction.
+- पूरणं, completion while typing: filling up.
+- दोसणिण्णओ, diagnostic: determination of a fault.
+- लोवचिंधं, apostrophe: sign of elision.
+- गणणजंतं, computer: calculating device; तंतं, operating system.
+- गूढभंडारं, credential storage: hidden treasury.
+- विस्सजालं, internet: net of the world.
+- हत्थंकणं, digital signature: mark of the hand.
+- घडणापालओ, event handler: keeper of events.
+- अंगारवण्णा, the theme Graphite: coal-coloured.
+- सच्चवणं, verification: seeing that it is true, from the Prakrit verb सच्चवेइ.
+- अणुसंधाणं, mapping of pages: joining one to the other.
+- अणुकप्पो, fallback: the second-best rule.
+- पिट्ठमाला, page map: row of pages.
+- सिद्धववत्था, preset: settings that stand ready.
+- पडिरूअं, template: model form.
+- सअंसुद्धी, autocorrect: correction that comes by itself.
+- उवेक्खा, ignore entry: passing over.
+- दाआरो, provider: giver.
+- पाढथरो, text layer: layer of text.
+- संदब्भपद्धई, reference scheme: way of naming places.
+- संगई, correspondence: agreement of two places.
+- थोरलेहणी, marker pen: thick pen.
+- सुद्धपडो, clean screen: pure cloth.
+- आगमो, णिग्गमो, input, output: coming in, going out.
+- सज्जीकरणं, preparation of the print: making ready.
+- लेहपुडं, envelope: fold for a letter.
+- सीसलेहणी, pencil: lead pen.
+- अणुमाणविही, heuristic processing: procedure by inference.
+- उवलक्खणं, detection: noticing by a sign.
+- अंसरूअं, font subset: a part of the letter forms.

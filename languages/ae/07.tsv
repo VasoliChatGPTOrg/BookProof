@@ -3,20 +3,20 @@
 1803	Sarəδą isa
 1804	Sāsnā̊ isa
 1805	Vīspaθra isa
-1806	Enter gərəptəm miždəm vīšāiieiti · sarəδanąm rasma miždā̊ vīzānaiti · Esc baṇdaiieiti
+1806	Enter gərəptəm miždəm vīšāiieiti · sarəδanąm rasma mižda vīzānaiti · Esc baṇdaiieiti
 1807	Naēciṱ miždəm vistəm
 1808	Mąθrəm, sāsnā̊, sarā̊, darəzą uruuaēsą ca isa…
-1809	Ištōiš miždā̊
+1809	Ištōiš mižda
 1810	Ištiš…
 1811	Būnahe EPUB daxšta frāiiō haca aēuuahmāṱ ahmi varəke astuuaiṇti həṇti; naēciš aēuuō ciθrahe gātuš fraoxtō.
 1812	{0} ciθrəm: {1}. {2}
 1813	Paitid. {0}
-1814	Raθβiia paitidaēsa iδa (nōiṱ ciθrahe nōiṱ frakarštōiš varəkaēibiiō): {0}
+1814	Raθβiia paitidaēsa iδa (nōiṱ haca ciθrahe frakarštōiš vā varəkaēibiiō): {0}
 1815	{0} · EPUB var. isiieite
 1816	EPUB gātuš anupastātō · araθβīm Dātəm
 1817	EPUB gātuš azaṇtō
 1818	Gātuš ustəmąm raθβiiąm Taštōiš parō.darəštīm daēsaiieiti; aiŋ́hā̊ Dātahe upakarštəm araθβīm asti.
-1819	Gərəptō PDF varəkō astuuā̊: {0} haca {1}; Zastō.varšta stāta xᵛaδātō hištaiti.
+1819	Gərəptō PDF varəkō astuuā̊: {0} haca {1}; Zastō.varštaiia stāta xᵛaδātō hištaiti.
 1820	Naēciṱ būnahe EPUB daxštəm ahmi varəke astuuaiṇti asti.
 1821	Naēciṱ frakarštahe EPUB varəkahe daxštəm ahmi gātuuō.
 1822	Naēciš naskahe gātuš.
@@ -42,7 +42,7 @@
 1842	Aiβiuuacaŋhō paitidaēsō {0} haca {1}
 1843	hē aiβiuuacō nōiṱ aṇtarə naskəm
 1844	Aparəm aiβiuuacō
-1845	Paouruuīm aiβiuuacō
+1845	Pauruuəm aiβiuuacō
 1846	Aiβiuuacā̊ daēsaiia
 1847	Naskahe hāiti.hąmārō
 1848	Araθβīm ciθrahe upakarštəm ərəšaiia hərəza vā, pasca auui sarō jasa. Sarō.hąmārō ustəmąm raθβiiąm parō.darəštīm daēsaiieiti.
@@ -51,19 +51,19 @@
 1851	Auuaṱ miždəm nōiṱ frāiiō upastātəm; bitīm isa.
 1852	Ištiš nōiṱ kərəta: {0}
 1853	Nūrəm nipixštəm · paoirīm būnahe vīrāstahe vā ciθrəm gəuruuaiia. PDF nōiṱ ištōiš mąθrō asti.
-1854	Ahmi frakərəta Viṇda nōiṱ asti.
+1854	Aiŋ́he frakərəta Viṇda nōiṱ asti.
 1855	Vīrāstō EPUB · {0}
 1856	{0}: {1}
 1857	Araθβīm ciθrahe upakarštəm; taštahe mąθrahe ištiš anupastāta.
 1858	Taštahe mąθrahe ištiš HTML/XHTML mąθrəm isaiti.
 1859	Vīrāstō EPUB · paoirīm vīrāstəm vīšāiia.
-1860	Ahmi darəse naēciš paitištāitiš apauuərəzə̄e.
+1860	Ahmi darəse naēciš paitištāitiš apauuarštə̄e.
 1861	{0} · {1} · karšō {2}
 1862	ānīta naska
 1863	Yuxta ratuparštōiš nidāitiš imąm pāδō.vacaŋhō hąmstāitīm nōiṱ paitizānaiti.
 1864	Yuxta ratuparštōiš nidāitiš haṇdāmąn yā vacō.hąmārahe baxəδrəm isaiti nōiṱ paitizānaiti.
 1865	Aēuuąm sūkąm aṇtarə vacastaštōiš mąθrəm nidaθa, nōiṱ aṇtarə baṇdəm, yaθa pāδō.vacō aṇtarə.bairiiāṱ.
-1866	Vīrāstō hē upakaršta vā uruuaēštəm yaδa pāδō.vacō frarāstəm. Haca nūrəm ciθrāṱ bitīm yātaiia.
+1866	Vīrāstō hē upakaršta vā uruuaēšta yaδa pāδō.vacō frarāstəm. Haca nūrəm ciθrāṱ bitīm yātaiia.
 1867	Imaṱ aiβiuuacō nōiṱ paitidaēsəm dāraiieiti. Paoirīm raθβīm paitidaēsəm Dāte upabara.
 1868	Raθβīm aiβiuuacaŋhō paitidaēsəm, pāδō.vacō paiti.baṇdəm vā gəuruuaiia.
 1869	Pāδō.vacaŋhō baṇdō auui aēuuəm ID aṇtarə naskahe XHTML gaēθąm naiiāṱ.
@@ -86,7 +86,7 @@
 1886	PDF ciθrahe parō.darəštiš
 1887	PDF varəkō astuuā̊
 1888	Upastātəm gātūm gəuruuaiia yaθa dim vīrāδaiiāhi apabarāhi vā. Gərəptəm vīspą nipixštanąm gātūš dāraiieiti.
-1889	Spaxštōiš varəkahe satō.baγā̊ nipaēsa, haca uparāṱ haoiiāṱ karanāṱ māta. Imaṱ zastō.varštō paitidaēsō asti, nōiṱ OCR nōiṱ haiθiiō.parštiš hamahe mąθrahe.
+1889	Spaxštōiš varəkahe satō.baγā̊ nipaēsa, haca uparāṱ haoiiāṱ karanāṱ mātā̊. Imaṱ zastō.varštō paitidaēsō asti, nōiṱ OCR nōiṱ haiθiiō.parštiš hamahe mąθrahe.
 1890	PDF paitidaēsahe asō
 1891	Paitidaēsahe caθru.karanəm · PDF varəkō {0}
 1892	Barəzō
@@ -102,9 +102,9 @@
 1902	PDF varəkəm hąmrāδaiia
 1903	Aparō PDF varəkō
 1904	Naēciṱ PDF ānītəm
-1905	Būnahe spaxštōiš PDF vīšāiia yaθa vīspe θrāiiō ciθra haṇdarəsāhi.
+1905	Būnahe spaxštōiš PDF vīšāiia yaθa vīspa θrī ciθra haṇdarəsāhi.
 1906	PDF varəkō
-1907	PDF varəka aēuuaiia haṇtacaṇtiia stūnaiia daēsiieiṇte.
+1907	PDF varəka aēuuaiia haṇtacaiṇtiia stūnaiia daēsiieiṇte.
 1908	Xšapō gaona (darəštə̄e aēuua)
 1909	/ {0}
 1910	PDF varəkō {0} nōiṱ tauuaiti taštə̄e. “Iməm PDF varəkəm bitīm taša” yujiia.\n{1}
@@ -117,7 +117,7 @@
 1917	PDF kasaiia
 1918	PDF haiθiiō.parštīm apabara
 1919	Zastō.varštąm haiθiiō.parštīm paiti PDF varəkəm {0} apabara.
-1920	Xᵛąm haṇdarəštīm ahe varəštahe uruuaēsahe haδa darəštahe spaxštōiš varəka fraoxtąm mərətīm kərənu. Imaṱ vīrāstəm nōiṱ paitizānaiti.
+1920	Xᵛąm haṇdarəštīm ahe varəštahe uruuaēsahe haδa darəštaiiā̊ spaxštōiš varəka fraoxtąm mərətīm kərənu. Imaṱ vīrāstəm nōiṱ paitizānaiti.
 1921	Varəkəm hąmrāδaiia
 1922	Zastō.varštəm PDF paitidaēsahe caθru.karanəm nidātəm · naēciš haiθiiō.parštiš nipāta
 1923	Zastō.varšta PDF haiθiiō.parštiš nipāta: uruuaēsō {0} · PDF varəkō astuuā̊ {1}
@@ -205,61 +205,61 @@
 2005	Xᵛatō.varəzahe framaitə̄e .bpautomation darəzəm vīcina.
 2006	Tkaēšaēibiiō .bprules darəzəm vīcina.
 2007	Paēsaŋhō uruuaēsō {0} uruuaēsəm {1} isaiti, yō nōiṱ paitizaṇtō.
-2008	Tkaēšō “{0}” naēciṱ paēsaŋhō varəzəm dāraiieiti.
+2008	Tkaēšō “{0}” naēcīm paēsaŋhō varəzəm dāraiieiti.
 2009	Tkaēšō “{0}” naēciṱ vīciθrəm dāraiieiti.
-2010	Tkaēšō “{0}” varəzəm “{1}” dāraiieiti yaṱ nōiṱ tauuaiti taxtə̄e: xᵛaēpaiθiiehe nąma araθβīm, arəjō vā tusīm, ahąmrāštəm, dūrāṱ, script vā.
+2010	Tkaēšō “{0}” varəzəm “{1}” dāraiieiti yō nōiṱ tauuaiti taxtə̄e: xᵛaēpaiθiiehe nąma araθβīm, arəjō vā tusīm, ahąmrāštəm, dūrāṱ, script vā.
 2011	Tkaēšō “{0}” vīciθrəm dāraiieiti yaṱ nōiṱ tauuaiti framərətə̄e: {1}
 2012	Tkaēšō “{0}” draoγō.haṇdāma gəuruuaiieiti, yaṱ naēciṱ style upadātəm dāraiieiti.
 2013	Nipixštəm nōiṱ raθβīm XHTML asti; naēciš parō.maitiš diṱ framaraiti, yaθa nipixštəm hištaiti.
 2014	Daxštəm {0} kasu asti, dāitiiō mąθrō vā asti.
 2015	Stārō.daxšta aiβiuuacā̊ paēsā̊ ca daēsaiieiṇti.
-2016	Daxštəm aṇtarə duua mąθrahe vacastaštī hištaiti.
-2017	Ahmi nipixšte tusiiā̊ vacastaštaiiō hamanąm vacastaštinąm {0:P0} vībajəṇti.
+2016	Daxštəm aṇtarə duiie mąθrahe vacastaštī hištaiti.
+2017	Ahmi nipixšte tusiiā̊ vacastaštaiiō nazdištanąm vacastaštinąm {0:P0} vībajəṇti.
 2018	Mąθrō pasca haṇdātəm asti.
 2019	Haṇdātəm bərəzaṱbiiō nipaēsaēibiiō nipixštəm.
 2020	{0} parō.vacō asti yaṱ hē kasu.karšəm dāraiieiti.
-2021	Tusi vacastaštiš baγąm paoirīm ustəməm vā asti.
+2021	Tusiia vacastaštiš hē baγaiiā̊ paoiriia ustəma vā asti.
 2022	Naēciṱ ahe sarəδahe sarō daxštauuaṱ, aṱ barəzō {0} asti.
-2023	Aparəm haṇdātəm haca māra ({0}) āγəmaṱ; hāu hąmārəm nauuəm uxδəm vā vīšāiiāṱ.
-2024	Vacastaštiš naēciṱ mąθrəm nōiṱ ainīm daēsaiieiti.
+2023	Aparəm haṇdātəm haca mārāṱ ({0}) āγəmaṱ; auuaṱ hąmārəm nauuəm uxδəm vā vīšāiiāṱ.
+2024	Vacastaštiš naēcīm mąθrəm nōiṱ ainīm daēsaiieiti.
 2025	Haṇdātəm sarō nāmaiieiti: {0}.
 2026	Ahe sarəδahe sarā̊ ahmi naske barəzō {0} yujiieiṇti.
 2027	Haṇdātəm hāitōiš mārəm aēuua dāraiieiti ({0}).
-2028	Taxšta kasu.karšō.kərəfš {0} aniiaθra ahmi naske asti (gātauuō: {1}).
+2028	Kasu.karšō.kərəfš {0} aniiaθra ahmi naske asti (gātauuō: {1}).
 2029	Kasu.karšō.kərəfš {0} naēciθra aniiaθra ahmi naske asti.
 2030	Vacastaštiš karšō.skəṇdą dāraiieiti, gāθa vā asti rauuə̄bīš hąmrāšta.
 2031	Haṇdātəm vītarəm haca pauruuāṱ mąθrāṱ hištaiti.
-2032	Vacā̊ {0} aṇtarə duua srita daxšta hištəṇti.
+2032	Vacā̊ {0} aṇtarə duiie srite daxšte hištəṇti.
 2033	Haṇdaraxtəm vacō {0} aniiaθra ahmi naske asti (gātauuō: {1}).
 2034	Haṇdaraxtəm vacō {0} naēciθra aniiaθra ahmi naske asti.
 2035	Karšahe karanō kasu.karšō asti: {0}.
 2036	Paoirīm haṇdātəm maiδiiehe drājaŋhō {0:P0} asti; haṇdarəzahe mātiš {1:P0} asti.
 2037	Aparəm haṇdātəm uxδəm fracaraiti ({0}).
 2038	Xᵛatō mārō varəkō.mārō vā asti yim OCR mąθre auuahərəzaṱ.
-2039	Daxštəm nōiṱ aṇtarə duua mąθrahe vacastaštī hištaiti.
+2039	Daxštəm nōiṱ aṇtarə duiie mąθrahe vacastaštī hištaiti.
 2040	Haṇdātəm pasca mąθrəm asti yeŋ́he uxδəm nōiṱ bastəm.
 2041	Paoirīm haṇdātəm nōiṱ uxδahe karane asti ({0}).
-2042	Tusi vacastaštiš pasca ainiiąm tusīm vacastaštīm hištaiti.
-2043	Ahmi nipixšte vacastaštaiiō ({1}) {0} aθa aṇtarə.š́ūta.
+2042	Tusiia vacastaštiš pasca ainiiąm tusiiąm vacastaštīm hištaiti.
+2043	Ahmi nipixšte vacastaštaiiō ({1}) {0} aθa aṇtarə.š́ūtā̊.
 2044	Ahmi naske uxδa ({1}) {0} aθa daxštauuaṇta.
 2045	Vacastaštiš srauuō.skəṇdahe daxštəm {0} aēuua dāraiieiti.
 2046	Paoirīm haṇdātəm maiδiiehe drājaŋhō {0:P0} aēuua asti, aδairi haṇdarəzahe mātīm {1:P0}.
 2047	Īm aēuua vacastaštiš {0} aṇtarə.š́ūta; hąmrāštiš vā zaošāṱ asti.
 2048	Imaṱ aēuua uxδəm {0} daxštauuaṱ; nipaēsō vā aēuua asti.
-2049	Sarō yaṱ aδairi asti aniiahmi nipixšte asti, yaṱ xᵛaēpaiθiia māra dāraiieiti.
-2050	Barəzaŋhō {0} sarō aδairi barəzaŋhō {1} sarō asti, aēuuəm barəzō tarō.
-2051	Aēuua tusi vacastaštiš aṇtarə mąθrəm srauuō.skəṇdəm vā daēsaiieiti.
-2052	Tusi vacastaštiš xᵛaēpaiθiiąm frapixštīm ({0}) dāraiieiti, rauuō vā zaošāṱ asti.
+2049	Sarō yaṱ aδairi asti aniiahmi nipixšte asti, yaṱ xᵛaēpaiθiią mārą dāraiieiti.
+2050	Barəzaŋhō {0} sarō aδairi barəzaŋhō {1} sarō asti, aēuuəm barəzō tarō jasaiti.
+2051	Aēuua tusiia vacastaštiš aṇtarə mąθrəm srauuō.skəṇdəm vā daēsaiieiti.
+2052	Tusiia vacastaštiš xᵛaēpaiθiiąm frapixštīm ({0}) dāraiieiti, rauuō vā zaošāṱ asti.
 2053	Vacastaštiš haca rauuō.nipaēsaēibiiō ({0}) āiti, fraθō {1}.
 2054	Haṇdāta kamna həṇti karšanąm drājaŋhe haṇdarəštə̄e.
-2055	Paoirīm haṇdātəm bi.sūkāiia karanəm dāraiieiti, yā nauuəm haṇdātəm vā vīšāiieiti.
+2055	Paoirīm haṇdātəm bi.sūkaiia karanəm dāraiieiti, yā nauuəm haṇdātəm vā vīšāiieiti.
 2056	{0} sritō kərənu, daxšta apabara
 2057	Vacastaštīš OCR vībaxtā̊ haṇdarəzaiia: {0}
 2058	Vībaxtəm vacō {0} haṇdarəzaiia
 2059	Kasu.karšəm {0} dāraiia, vībaxtəm haṇdarəzaiia
 2060	{0} sarō kərənu, barəzō {1}
 2061	Paitizaṇtā̊ parō.maitōiš upadištaiiō upairi aniiā̊ həṇti. Parō.maitīš bitīm tacaiia.
-2062	Tusīm vacastaštīm apabara
+2062	Tusiiąm vacastaštīm apabara
 2063	{0} sarō kərənu, barəzō {1}
 2064	Nipixštąm aṇtarə.š́ūitīm CSS aṇtarə.š́ūiti {0} paitištāiia
 2065	Srauuō.skəṇdəm {0} paitištāiia
@@ -267,7 +267,7 @@
 2067	Š́ūitiš nōiṱ tauuaiti nipixštə̄e: nipixštəm dim apaspaiieiti, naēciṱ vā š́auuaite.
 2068	Uruuaēsō {0} “{1}” apabarāṱ, auui yaṱ baṇdō {2} naiieiti. Paoirīm baṇdəm uruuaēsaiia iməm vā uruuaēsəm auuahərəza.
 2069	Uruuaēsō {0} haṇdāma uruuaēsaiieiti yaṱ uruuaēsō {1} paoirīm uruuaēsaiieiti; uruuaēsəm {1} paitizana.
-2070	Tkaēšō “{0}” naēciṱ varəzəm dāraiieiti yaṱ tauuaiti taxtə̄e. Haṇdāmanō nąma nipaēsa, “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” vā “unset NAME”; script, on… varəza, aṇtarə.dāta dūrāṱ paitidaēsa ca apaspāta.
+2070	Tkaēšō “{0}” naēcīm varəzəm dāraiieiti yō tauuaiti taxtə̄e. Haṇdāmanō nąma nipaēsa, “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” vā “unset NAME”; script, on… varəza, aṇtarə.dāta dūrāṱ paitidaēsa ca apaspāta.
 2071	Paitizaṇta uruuaēsa {0} araθβīm kərənuiiąn: {1}
 2072	Vīcārahe gaēθa {0} nōiṱ tauuaiti framərətə̄e. Paoirīm dim baēšaziia, pasca HTML tkaēšą vərəziia.
 2073	Haṇdāmanąm uruuaēsa vīcārahe nipixštəm {0} nōiṱ tauuaiti uruuaēštə̄e.
@@ -281,19 +281,19 @@
 2081	Vīspəm nipixštəm xᵛaēpaiθīm paṇtąm isaiti.
 2082	Vīspō uruuaēsahe tkaēšō xᵛaēpaiθīm ID isaiti: nipaēsa, māra, kasu.karša aδarō.karša vā, fraēštəm {0}.
 2083	Naēciš tkaēšō ID {0} dāraiieiti
-2084	Tkaēšahe “{0}” tkaēšō.framānəm araθβīm asti, nazdiiō nipaēsō {1}.
+2084	Tkaēšahe “{0}” tkaēšō.framānəm araθβīm asti, nazdiiō nipaēsāṱ {1}.
 2085	Tkaēšō “{0}” hąmārahe gaēθābiiō aēuua vərəziieiti, aṱ naēcīm mraoti.
 2086	Uruuaēsahe tkaēšō nąma isaiti, fraēštəm nipaēsa ({0}).
-2087	Tkaēšō “{0}” naēciṱ mąθrəm vistə̄e dāraiieiti.
+2087	Tkaēšō “{0}” naēcīm mąθrəm vistə̄e dāraiieiti.
 2088	Tkaēšahe “{0}” paitištāitiš nipaēsəm dāraiieiti yim XHTML mąθrō nōiṱ dāraiieiti.
 2089	Tkaēšō “{0}” {1} mraoti, yaṱ nōiṱ XHTML mąθrō.nipixštəm asti yaṱ tauuaiti uruuaēštə̄e.
-2090	Tkaēšō “{0}” vīspaēibiiō mąθrō.nipixštaēibiiō vərəziiāṱ aniiā̊ aniiā̊ vā gaēθanąm paθō mruiiāṱ.
+2090	Tkaēšō “{0}” vīspaēibiiō mąθrō.nipixštaēibiiō vərəziiāṱ aniią aniią vā gaēθanąm paθō mruiiāṱ.
 2091	Tkaēšō “{0}” Unicode nipaēsəm {1} vībajāṱ. Framānəm auui vīspą nipaēsą kərənu.
 2092	Tkaēšahe “{0}” framānəm paitištāitiš ca fraēštəm nipaēsą ({1}) dāraiieiṇti.
 2093	Tkaēšō “{0}” darəγəm zruuānəm {1} tacaṱ, auuastātō. Hē tkaēšō.framānəm kasaiia.
 2094	Tkaēšō “{0}” frāiiō haca haṇjamanaēibiiō ({1}) viṇdaiti. Hē framānəm aṇtarə.gātūm vā kasaiia.
-2095	Tkaēšahe “{0}” paitištāitiš “{1}” yujiieiti, yaṱ nōiṱ tauuaiti pərənə̄e. $1 ${{name}} vā framānahe vąθβāi yujiia, $0 vīspāi haṇjamanāi, $$ $ nipaēsāi.
-2096	Xᵛatō.varəzahe framaitōiš darəzō frakərətīm {0} dāraiieiti, yąm īm zaiiəm nōiṱ framaraiti.
+2095	Tkaēšahe “{0}” paitištāitiš “{1}” yujiieiti, yaṱ nōiṱ tauuaiti pərənaiieitə̄e. $1 ${{name}} vā framānahe vąθβāi yujiia, $0 vīspāi haṇjamanāi, $$ $ nipaēsāi.
+2096	Xᵛatō.varəzahe framaitōiš darəzō frakərətīm {0} dāraiieiti, yąm imaṱ zaiiəm nōiṱ framaraiti.
 2097	Īm BookProof frakərətiš “{0}” uruuaēsahe tkaēšą nōiṱ paitizānaiti.
 2098	Uruuaēsahe tkaēšanąm darəza, frakərətiš {0}, apaitizaṇta.
 2099	“{0}” nōiṱ raθβīm XHTML asti, nōiṱ ištəm. Karšō {1}, stūna {2}: {3}

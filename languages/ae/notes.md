@@ -33,6 +33,9 @@ dictionaries (Bartholomae) and grammars (Hoffmann and Forssman), not looked up; 
 | kəhrp- f | kəhrp- | kərəfš, kəhrpəm, kəhrpa, kəhrpe, kəhrpaṱ, kəhrpō, kəhrpi | kəhrpō, kəhrpō, -, -, kəhrpąm, - |
 | paṇtan- m | paṇtan- | paṇtā̊, paṇtąm, paθa, -, paθaṱ, paθō, paiθi | paṇtānō, paθō, -, -, paθąm, - |
 
+Feminine adjectives in -a- and -iia- follow baγā- (`tusiia vacastaštiš`, `tusiiąm vacastaštīm`). Comparatives: m masiiā̊, f masiiehi, n masiiō.
+*Two* duua m, duiie f/n (before -ca `duuaēca`) with the dual (`duiie daxšte`). *Many* pouru-: m pl pourauuō, pourūš, loc pourušu; f paoirīš.
+
 Pronouns: *this* aēm m, īm f, imaṱ n; acc iməm, imąm, imaṱ; gen ahe, f aiŋ́hā̊; ins ana; abl ahmāṱ; loc ahmi, f aiŋ́he; pl ime, imā̊, ima;
 gen pl aēšąm. *That, it* hāu m/f, auuaṱ n. Enclitic *it* dim (n diṱ), pl dīš; *of it, to it* hē. *Which* yō, yā, yaṱ; acc yim, yąm,
 yaṱ; gen yeŋ́he, f yeŋ́hā̊; loc yahmi; pl yōi, yā̊, yā; gen pl yaēšąm. *All, every* vīspa- (pl m vīspe). *Other* aniia- (ainiiō, ainiia, ainiiaṱ; pl aniie).
@@ -213,5 +216,30 @@ nūrəm (now), bitīm (again), frāiiō (more), aθa (so).
 | vīuuaēnana- n | instrument of looking about | browser |
 | guzrō.vacah- n | secret word | password |
 | vīšāθra- n | instrument of opening | key (API) |
+| āstūta-, anāstūta- | attested "professed" | confirmed, unconfirmed |
+| yaoxšti- f | attested "skill" | reference scheme, metadata schema |
+| aŋku- m | hook | bracket, parenthesis |
+| harəθra- n | attested "care" | attention |
+| uruuaiti- f | attested "agreement" | trade convention |
+| haxša-, haxta- | follow | inherit, inherited |
+| hadiš- n | attested "dwelling, seat" | session |
+| frabarətar- m | attested name of a priest, "bringer" | provider |
+| kasu.fraoxti- f | small declaration | CSS shorthand |
+| parō.maiti- f | thinking before | heuristic |
+| tarō.maiti- f, tarō.maniia, tarō.mata- | attested "contempt" | ignored finding; ignore, ignored |
+| hąmmaiia, hąmmāiti- f | measure together | calibrate, calibration |
+| haiθiiō.pərəsa, haiθiiō.paršti- f | ask for the true | verify, verification |
+| srauuō.skəṇda- m | break of the report | scene break |
+| mārō.uxδa- n | utterance of numbers | formula |
+| hamō.daēsa- m | same pointing | correspondence |
+| vaēδō.srauuah- n | report of knowledge | diagnostics |
+| pairi.vastra- n | garment around | envelope |
+| haṇbaṇda- m | bond together | ligature; haṇbaṇdaiia "link" |
+| upastā- f | attested "help" | fallback |
+| haθra.yuxta- | yoked together | compatible |
+| niuruuaēsa- m | turning down | fold (of a sheet) |
+| hamō.kərəti- f | making alike | normalization |
+| karəta- m | cut | trim |
+| aγra- n | top, first part | beginning; aγre "at the start" |
 
 Doubtful above all: character, element, byte, pixel, browser, contrast, metadata, button.

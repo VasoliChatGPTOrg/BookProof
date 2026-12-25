@@ -41,10 +41,10 @@
 2441	Karšą haṇdarəzaiia
 2442	Paitiiaṇca varəka
 2443	Mąθrahe varəka
-2444	Paoiriš varəka
+2444	Pourauuō varəka
 2445	Starətahe parō.darəštiš
 2446	Aēuuō varəkō
-2447	Uštəmanąm paoiriianąm ca karšanąm pāθrəm
+2447	Ustəmanąm paoiriianąm ca karšanąm pāθrəm
 2448	Pasca: Vīrāstō
 2449	Parō: {0}
 2450	Aniie varəka: {0} haca {1}
@@ -52,7 +52,7 @@
 2452	naēciš varəkō ainiiō
 2453	darəšta varəka aniie
 2454	darəšta varəka hama
-2455	{0}, aniia
+2455	{0}, ainiiō
 2456	Aṇtarə.dātəm vastrəm · {0}
 2457	Paitištāitōiš vastrahe parō.darəštiš
 2458	{0} × {1} px, {2}
@@ -96,7 +96,7 @@
 2496	Naskō · vouru
 2497	Nōiṱ haδa karana
 2498	Aδarō
-2499	Paoiriia nāumā̊
+2499	Paoiriiā̊ nāumā̊
 2500	Xᵛaδātō
 2501	Xᵛaδāta karana…
 2502	Xᵛaδāta karana fraēštəm {0:0.###} {1} pərəθauuō. Ainiiąm nidāitīm vīcina yaθa hē karaną vīrāδaiiāhi.
@@ -114,7 +114,7 @@
 2514	Maδəmō
 2515	Ązuš
 2516	Dāitiiō
-2517	Uparō / dašinō niš vā / aδarō / haoiiō aṇtarō vā. Nāmauuaitīš uruuāitaiiō, nōiṱ pąstahe ratauuō: paoiriia xšuuaš Word karananąm hąmārahe həṇti.
+2517	Uparō / dašinō niš vā / aδarō / haoiiō aṇtarō vā. Nāmauuaitīš uruuaitaiiō, nōiṱ pąstahe ratauuō: paoiriia xšuuaš Word karananąm hąmārahe həṇti.
 2518	Office 2003
 2519	Niš
 2520	{0}/{4} / {1}/{4} / {2}/{4} / {3}/{4} varəkahe
@@ -155,12 +155,12 @@
 2555	Frakaršanahe š́ūitaiiō varəką hē tarō.karanəm ca aṇtarə starətahe frakaršanō.karanəm š́āuuaiieiṇti: haδa š́ūitibiiō varəka {0} × {1} mm isəṇti, aṱ frakarštōiš asō {2} × {3} mm asti. Š́ūitīš frakaršanahe vā karaną kasaiia, varəką vā auui starətəm hąmrāδaiia; haiθiia masaŋha naēciṱ uruuaēsaite.
 2556	Varəkō {0} haca {1}
 2557	Varəkō haδa hē tarō.karana tarō starətahe frakarštōiš asō jasaiti.
-2558	Starətəm imą varəką xᵛaēpaiθiia masaŋha nōiṱ tauuaiti bərətə̄e: aēuuahe arəδahe varəka {0} × {1} mm haδa tarō.karana isəṇti, aṱ starətahe frakarštōiš asō {2} × {3} mm asti. Masiiō starətəm, kamna varəka paiti arəδəm, kasiiaŋhō frakaršanahe karaną kasiiō tarō.karanəm vā vīcina, varəką vā auui starətəm hąmrāδaiia; haiθiia masaŋha naēciṱ uruuaēsaite.
+2558	Starətəm imą varəką xᵛaēpaiθiia masaŋha nōiṱ tauuaiti bərətə̄e: aēuuahe arəδahe varəka {0} × {1} mm haδa tarō.karana isəṇti, aṱ starətahe frakarštōiš asō {2} × {3} mm asti. Masiiō starətəm, kamną varəką paiti arəδəm, kasiiaŋhō frakaršanahe karaną kasiiō tarō.karanəm vā vīcina, varəką vā auui starətəm hąmrāδaiia; haiθiia masaŋha naēciṱ uruuaēsaite.
 2559	Frakarštōiš parō.darəštiš frarāδiieite…
 2560	{0} %
 2561	Starətanąm arəδa nōiṱ tauuaiti darəštə̄e: aēuuahe arəδahe varəka {0} × {1} mm haδa tarō.karana isəṇti, aṱ starətəm {2} × {3} mm frakaršaiti.
 2562	Starətəm {0} haca {1}, {2}
-2563	Haṇdarəzō varəkanąm ({0}) nōiṱ tauuaiti vīspaēibiiō starətaēibiiō kərətə̄e, yōi caθβārō varəką dāraiieiṇti. Mārəm vīcina yō caθβārō bajaiti.
+2563	Haṇdarəzō varəkanąm ({0}) nōiṱ tauuaiti vīspaēibiiō haṇdaraxtaēibiiō starətaēibiiō kərətə̄e, yā caθβārō varəką dāraiieiṇti. Mārəm vīcina yō caθβārō bajaiti.
 2564	Mąθrō auui karanəm jasaiti yim frakaršanəm nōiṱ frakaršaiti, yezi varəka xᵛaēpaiθiiehe masaŋhō pąste frakaršta. Pərəθūš karaną masiiō vā starətəm vīcina.
 2565	Ayuxtō/yuxtō š́ūitiš mąθrahe asō tarō varəkahe karanəm š́āuuaiieiti.
 2566	Frakarštōiš varəka
@@ -178,12 +178,12 @@
 2578	Hąmrāštiš
 2579	Naštəm alt haca kəhrpō aiβiuuaēδaēibiiō pərənaiia
 2580	Aparahe arəδahe š́ūitiš tarasca
-2581	Aparahe arəδahe frakaršanō.hąmmāitiš: parštōiš starətəm frakarša, maiiō cuuaṱ aparō arəδō haca fratarāṱ hištaiti, paitiiaṇcəm dūrəm nipaēsa. Frāiiō haca 0 dašinəm aora ca š́āuuaiieiti yaθa aparō arəδō frakarəšiieite.
+2581	Aparahe arəδahe frakaršanō.hąmmāitiš: parštōiš starətəm frakarša, maiia cuuaṱ aparō arəδō haca fratarāṱ hištaiti, paitiiaṇcəm dūrəm nipaēsa. Frāiiō haca 0 dašinəm aora ca š́āuuaiieiti yaθa aparō arəδō frakarəšiieite.
 2582	Aparahe arəδahe š́ūitiš aora
 2583	Darəzō.karanō
 2584	Tusīm karšəm aṇtarə vacastaštīš nidaθa
-2585	Tusi karšahe barəzō
-2586	Frāiiō tusīš vacastaštīš apabara
+2585	Tusiiehe karšahe barəzō
+2586	Frāiiō tusiiā̊ vacastaštīš apabara
 2587	Tarō.karanəm
 2588	Skəṇdą parō aṇtarə.bara (XPath)
 2589	Vīuuaēna…
@@ -192,7 +192,7 @@
 2592	Hāitīš aiβizana (XPath)
 2593	Stūnanąm rauuō
 2594	Stūnā̊
-2595	Frakaršta: tusi karšō {0} em aṇtarə vacastaštīš
+2595	Frakaršta: tusiiō karšō {0} em aṇtarə vacastaštīš
 2596	Frakaršta: naskahe xᵛaēpaiθīm karšō.barəzō, {0} × θβarštahe masō
 2597	Frakaršta: karša ərəzu {0} pt vītarəm
 2598	Frakaršta: karšō.barəzō {0} × θβarštahe masō, auui kambištəm uzbərətəm
@@ -211,7 +211,7 @@
 2611	PNG, JPEG, GIF WebP vā darəzō ahmi zaiie, frakaršta aēuua yuxtō: nidāitiš hē paṇtąm dāraiieiti, kərəfš nōiṱ auui kairīm nōiṱ auui EPUB haṇtašta. “Naskahe vastrəm” Frasrāuuanahe varəzō.gātuuō naskahe xᵛaēpaiθīm vastrəm uruuaēsaiieiti.
 2612	Vastrəm
 2613	Fraš́ūitiš paiti starətəm
-2614	Karətō.daxšta nuruuaēsō.daxšta ca
+2614	Karətō.daxšta niuruuaēsō.daxšta ca
 2615	Baṇdą parō.darəšta daxštaiia
 2616	Kəhrpō.uruuaēsahe maiδiia paδa dāraiia
 2617	Ahąmθaxtəm PDF
@@ -225,7 +225,7 @@
 2625	Fraoxtəm θβarštəm aṇtarə.daθa
 2626	Aṇtarə.dāitiš aδairi θβarštahe paitizaṇtīm asti.
 2627	Ciθrahe nipaēsō.ratuš
-2628	Yuxtəm yaδa ciθrəm ābairiieite; vīšātahe EPUB mąθrō naēciš bitīm framərətō.
+2628	Yuxtəm yaδa ciθrəm ābairiieite; vīšātahe EPUB mąθrō nōiṱ bitīm framərətō.
 2629	Nipixštā̊ aṇtarə.š́ūitīš CSS paitištāiia
 2630	Ərəzu karšō.barəzō (0 = xᵛatō)
 2631	CSS kasu.fraoxtīš maiδiie uzbāre vīstāraiia
@@ -249,7 +249,7 @@
 2649	Fratarahe arəδahe š́ūitiš tarasca
 2650	Frakaršanahe hąmmāitiš: vīspahe starətahe fratarəm arəδəm š́āuuaiieiti yaθa frakarəšiieite, yaθa frakaršanahe š́ūitīm paitibaraiti. Frāiiō haca 0 dašinəm aora ca š́āuuaiieiti.
 2651	Fratarahe arəδahe š́ūitiš aora
-2652	Rūmiia māra naskahe āγəmaṱ
+2652	Rūmiia māra naskahe aγre
 2653	Varəka tarasca
 2654	N varəkanąm rāštiš diṱ yujiieiti: caiti varəka haθra hištəṇti vīspahmi starətahe arəδe.
 2655	Varəka aora
@@ -266,7 +266,7 @@
 2666	Varəkanąm rāštiš
 2667	Paoiriiehe karšahe aṇtarə.š́ūitiš
 2668	Vacō.hąmārahe sarō
-2669	Frakarštahe vacō.hąmārahe sarō, yezi hāu naēcīm xᵛaēpaiθiiąm baγąm naske dāraiieiti, pasca ustəməm nipixštəm hištaiti. Vacō.hąmārō yō naskahe baγaiia asti aiŋ́hā̊ sarō dāraiieiti. Nōiṱ nidātəm: sarō vacō.hąmārahe vacō uzbārahe hizuua asti. Tusīm: naēciṱ sarō frakarəšiieite.
+2669	Frakarštahe vacō.hąmārahe sarō, yezi hāu naēcīm xᵛaēpaiθiiąm baγąm naske dāraiieiti, pasca ustəməm nipixštəm hištaiti. Vacō.hąmārō yō naskahe baγaiia asti aiŋ́hā̊ sarō dāraiieiti. Nōiṱ nidātəm: sarō vacō.hąmārahe vacō uzbārahe hizuuaiia asti. Tusīm: naēciṱ sarō frakarəšiieite.
 2670	{0} haca naskahe CSS
 2671	dāitiiō {0}
 2672	{0} haca uzbārahe zaiiāṱ
@@ -281,17 +281,17 @@
 2681	Vaēδō.katō.stāna nōiṱ rāštaiieiṇte nōiṱ haδa fraoxta varəna.
 2682	Darəγa vacā̊ skəṇda
 2683	Karanahe nidāitiš
-2684	Nidāitaiiō uruuāitaiiō həṇti, nōiṱ pąstahe ratauuō. Karanahe vīrāštiš karaną xᵛaδātą kərənaoiti. Darəzō.aṇtarə.karanəm aṇtarāi karanāi upabairiieite, uparāi vā yaθra hē gātuš aθa mraoti.
-2685	Aniia taša
+2684	Nidāitaiiō uruuaitaiiō həṇti, nōiṱ pąstahe ratauuō. Karanahe vīrāštiš karaną xᵛaδātą kərənaoiti. Darəzō.aṇtarə.karanəm aṇtarāi karanāi upabairiieite, uparāi vā yaθra hē gātuš aθa mraoti.
+2685	Ainiiō taša
 2686	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
-2687	Aniia taša rāštə̄e
+2687	Ainiiō taša rāštə̄e
 2688	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
-2689	Aniia vaēδō.uxtiš
+2689	Ainiia vaēδō.uxtiš
 2690	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
 2691	Ainiiō ISBN
 2692	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
-2693	Aniia hizuua
-2694	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite. PDF frataštahe ca nāmanō varəkahe hizuuąm nāmaiieiti; naskahe mąθrō xᵛaēpaiθiia hizuua haṇdātō skəṇdō ca.
+2693	Ainiia hizuua
+2694	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite. PDF frataštahe ca nāmanō varəkahe hizuuąm nāmaiieiti; naskahe mąθrō xᵛaēpaiθiiaiia hizuuaiia haṇdātō skəṇdō ca.
 2695	Aiβiuuaēδanąm varəkəm aṇtarə.bara
 2696	Ainiiō taxšō
 2697	Tusīm haca naskahe aiβiuuaēδaēibiiō haxšaite.
