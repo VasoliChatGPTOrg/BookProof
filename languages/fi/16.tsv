@@ -1,7 +1,7 @@
 4501	Näyttö
 4502	Sivumerkit
 4503	Muokattuja luonnoksia ei ole.
-4504	Validointivirheet estävät viennin. Tarkasta vahvistettu revisio avaamalla Validointi.
+4504	Validointivirheet estävät viennin. Tarkasta käyttöön otettu revisio avaamalla Validointi.
 4505	Validointi epäonnistui. Suorita Validointi, kun olet korjannut profiilin tai syötteen: {0}
 4506	Näkymä
 4507	Odota nykyisen tiedoston kirjoituksen valmistumista.
@@ -27,16 +27,16 @@
 4527	Siirry tallennuksen tai viennin estävään virheeseen
 4528	Piilota Tarkastin
 4529	Tarkastin-paneeli
-4530	Lataa tallennettu Vertaa-työtilan asettelu
-4531	Lataa tallennettu Muokkaa-työtilan asettelu
+4530	Lataa tallennettu Vertailu-työtilan asettelu
+4531	Lataa tallennettu Muokkaus-työtilan asettelu
 4532	Lataa kolmisuuntaisen PDF-työtilan tallennettu asettelu
-4533	Ei uudelleen tehtävää aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon tekemistä uudelleen.
-4534	Ei kumottavaa aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon kumoamista.
+4533	Ei uudelleen tehtävää aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen käyttöön otetun toiminnon tekemistä uudelleen.
+4534	Ei kumottavaa aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen käyttöön otetun toiminnon kumoamista.
 4535	Avaa kirja ennen työtilan asettelun käyttämistä tai tallentamista.
-4536	Käytä Muokkaa-asettelua avaamalla EPUB.
+4536	Käytä Muokkaus-asettelua avaamalla EPUB.
 4537	Käytä kolmisuuntaista PDF-asettelua avaamalla alkuperäinen, revisio ja PDF.
 4538	PDF-kohdistus-paneeli
-4539	Tee aktiivinen luonnos tai vahvistettu toiminto uudelleen
+4539	Tee aktiivinen luonnos tai käyttöön otettu toiminto uudelleen
 4540	Päivitä kirjan jäsennys
 4541	Palauta nykyisen työtilan oletusasettelu
 4542	Muuta lähdepalstojen kokoa näppäimistöllä
@@ -47,7 +47,7 @@
 4547	Aktiivisella resurssilla ei ole hylättävää luonnosta.
 4548	Kolmisuuntainen PDF-vertailu
 4549	Kaksisuuntainen vertailu
-4550	Kumoa aktiivinen luonnos tai vahvistettu toiminto
+4550	Kumoa aktiivinen luonnos tai käyttöön otettu toiminto
 4551	Validointi-paneeli
 4552	Oletusasettelu palautettu: {0} · tallennetut asettelut säilyivät
 4553	 (oletus)
@@ -84,7 +84,7 @@
 4584	Käyttöliittymän kieli: English
 4585	Käyttöliittymän kieli: Srpski (latinica)
 4586	Käyttöliittymän kieli: Српски (ћирилица)
-4587	{0}: luonnosmuokkaus, {1} · Koodin ja Taiton yhteinen historia · vahvistettu kirja ei muuttunut
+4587	{0}: luonnosmuokkaus, {1} · Koodin ja Taiton yhteinen historia · käyttöön otettu kirja ei muuttunut
 4588	Tehty uudelleen
 4589	Kumottu
 4590	Pienennä valintanauha
@@ -108,11 +108,11 @@
 4608	Oma työtila
 4609	Työtila {0} viety tiedostoon {1}.
 4610	Kyseistä työtilaa ei enää säilytetä.
-4611	Vertaa
+4611	Vertailu
 4612	Kopioi
 4613	Leikkaa
 4614	EPUB
-4615	Muokkaa
+4615	Muokkaus
 4616	Tiedosto
 4617	Valitse kaikki
 4618	Lähdekoodi
@@ -179,7 +179,7 @@
 4679	Käytä määritteitä
 4680	Aseta kieli kohteelle
 4681	Käytä kohteeseen
-4682	Muuta, poista tai lisää määritteitä, jotka käytössä oleva profiili sallii. Muutettu tunnus päivittyy kaikkiin siihen osoittaviin linkkeihin ja viittauksiin. Käytössä olevaa tunnusta ei voi poistaa, ja tunnukset pysyvät yksilöllisinä. Käyttöönotto vahvistaa odottavat luonnokset ja tämän muutoksen yhtenä toimintona, jonka voi kumota.
+4682	Muuta, poista tai lisää määritteitä, jotka käytössä oleva profiili sallii. Muutettu tunnus päivittyy kaikkiin siihen osoittaviin linkkeihin ja viittauksiin. Käytössä olevaa tunnusta ei voi poistaa, ja tunnukset pysyvät yksilöllisinä. Käytä-komento ottaa odottavat luonnokset ja tämän muutoksen käyttöön yhtenä toimintona, jonka voi kumota.
 4683	Elementin <{0}> määritteet
 4684	BCP 47 -kielitunnus
 4685	Valitse kieliasetus.
@@ -213,7 +213,7 @@
 4713	Arvo
 4714	ei määritelty
 4715	Esikatsele HTML:n siivous
-4716	Ehdotettuja muokkauksia: {0} · tekstisolmut eivät muutu · elementtejä ei poisteta eikä järjestetä uudelleen. Luokkamääritteet ja korostustagit voivat vaikuttaa CSS:n osumiin, saavutettavuuden semantiikkaan ja ulkoasuun. Tarkasta tarkka lähdekoodi alta. Vahvistettu EPUB ei muutu, ennen kuin luonnokset otetaan käyttöön.
+4716	Ehdotettuja muokkauksia: {0} · tekstisolmut eivät muutu · elementtejä ei poisteta eikä järjestetä uudelleen. Luokkamääritteet ja korostustagit voivat vaikuttaa CSS:n osumiin, saavutettavuuden semantiikkaan ja ulkoasuun. Tarkasta tarkka lähdekoodi alta. Käyttöön otettu EPUB ei muutu, ennen kuin valitset Käytä luonnoksia.
 4717	Ehdotettu XHTML-lähdekoodi
 4718	Poista
 4719	Poista tyhjät class-määritteet
@@ -224,7 +224,7 @@
 4724	Tunnista kieli
 4725	Serbia (kyrillinen)
 4726	Serbia (latinalainen)
-4727	Aseta tälle kohteelle sekä lang että xml:lang. Kielitunnuksen kirjainkoko yhtenäistetään.
+4727	Aseta tälle kohteelle sekä lang että xml:lang. Kielitunnuksen kirjainkoko normalisoidaan.
 4728	Aseta molemmat kielimääritteet tyhjiksi, jolloin kohteen kieli merkitään tuntemattomaksi.
 4729	{0}{1} · lähdekoodi {2}:{3}
 4730	Tarkasta muutokset ennen käyttöönottoa. Tekijän tyylejä käyttävien asiakirjojen teksti ja muu tyhjämerkeille herkkä sisältö säilyvät ennallaan.
@@ -284,10 +284,10 @@
 4784	Jälkeen · {0}
 4785	Ennen
 4786	Ennen · {0}
-4787	Osumia {0} · tiedostoja {1} · Ennen / Jälkeen · korvausteksti sellaisenaan (ei säännöllisen lausekkeen korvauksia)\nMuutokset jäävät lähdekoodin luonnoksiksi. Kumoa korvaus palauttaa koko joukon; Käytä luonnoksia vahvistaa sen.
+4787	Osumia {0} · tiedostoja {1} · Ennen / Jälkeen · korvausteksti sellaisenaan (ei säännöllisen lausekkeen korvauksia)\nMuutokset jäävät lähdekoodin luonnoksiksi. Kumoa korvaus -komento palauttaa koko joukon; Käytä luonnoksia -komento ottaa sen käyttöön.
 4788	Esikatsele korvaus
-4789	Korvaa kaikki edellyttää täydellisiä tuloksia: ei katkaistuja tuloksia, ohitettuja resursseja eikä osumia, jotka ylittävät tiedostojen rajat tai joille ei löydy paikkaa. Rajaa hakua ja yritä uudelleen.
-4790	Korvattuja osumia: {0}, revision luonnostiedostoja: {1} · Kumoa korvaus palauttaa koko joukon
+4789	Korvaa kaikki -komento edellyttää täydellisiä tuloksia: ei katkaistuja tuloksia, ohitettuja resursseja eikä osumia, jotka ylittävät tiedostojen rajat tai joille ei löydy paikkaa. Rajaa hakua ja yritä uudelleen.
+4790	Korvattuja osumia: {0}, revision luonnostiedostoja: {1} · Kumoa korvaus -komento palauttaa koko joukon
 4791	Joukkokorvaus kumottu · muut luonnokset säilyivät
 4792	Suorita Etsi nykyisessä istunnossa ennen korvaamista.
 4793	Aktiiviseen luonnokseen tehtyjä siivousmuokkauksia: {0} · {1} kumoaa tämän muokkauksen
@@ -295,6 +295,6 @@
 4795	Nykyinen HTML-asiakirja
 4796	Kielen muokkaus peruutettu.
 4797	Kielen kohde muuttui. Valitse nykyinen kohde ja yritä uudelleen.
-4798	{0}: kieli päivitetty aktiiviseen luonnokseen · Kumoa palauttaa sen
+4798	{0}: kieli päivitetty aktiiviseen luonnokseen · Kumoa-komento palauttaa sen
 4799	{0} · paikallisia ehdotuksia {1}{2} · Enter/Sarkain lisää, Esc peruuttaa
 4800	Siivousmuutoksia ei ole valittu

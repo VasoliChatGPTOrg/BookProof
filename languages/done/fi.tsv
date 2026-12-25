@@ -23,7 +23,7 @@ AutomationText.HtmlRuleOperation	Toiminto
 AutomationText.HtmlRuleOperationExample	h2 · wrap in div · unwrap · remove · set class=note · unset class
 AutomationText.HtmlRuleSelector	Valitsin tai XPath
 AutomationText.HtmlRulesDryRunSummary	Ehdotettuja muutoksia: {0}. Valittuja elementtejä: {1}. Muuttuvia asiakirjoja: {2}. Muutoksia, jotka katkaisisivat linkin: {3}.
-AutomationText.HtmlRulesHelp	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö poimii elementtejä revision sisältöasiakirjojen body-osasta CSS-valitsimella tai vinoviivalla alkavalla XPath-lausekkeella (elementtien nimiin tulee etuliite h:) ja nimeää ne uudelleen, ympäröi ne, purkaa niiden ympäröinnin, poistaa ne tai muuttaa yhtä määritettä. Valitsimet lukevat asiakirjat sellaisina kuin ne ovat ennen sääntöjen suoritusta. Skriptit, tapahtumakäsittelijät, upotettu sisältö ja etäviittaukset torjutaan, eikä linkin katkaisevaa muutosta voi hyväksyä. Koeajo ei muuta mitään. Käytä-painike kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+AutomationText.HtmlRulesHelp	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö poimii elementtejä revision sisältöasiakirjojen body-osasta CSS-valitsimella tai vinoviivalla alkavalla XPath-lausekkeella (elementtien nimiin tulee etuliite h:) ja nimeää ne uudelleen, ympäröi ne, purkaa niiden ympäröinnin, poistaa ne tai muuttaa yhtä määritettä. Valitsimet lukevat asiakirjat sellaisina kuin ne ovat ennen sääntöjen suoritusta. Komentosarjat, tapahtumankäsittelijät, upotettu sisältö ja etäviittaukset torjutaan, eikä linkin katkaisevaa muutosta voi hyväksyä. Koeajo ei muuta mitään. Käytä-painike kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
 AutomationText.HtmlTagsRemoved	(poistettu)
 AutomationText.MoveDestinationSelector	Kohde
 AutomationText.MoveElementsHelp	Siirrä lähdevalitsimen poimimat elementit kohdevalitsimen poimiman yhden elementin eteen, perään tai sisään samassa asiakirjassa. Valitsimeksi käy CSS-valitsin tai XPath-lauseke, jonka alussa on / tai (. Koeajo ei muuta mitään. Tunnukset siirtyvät elementtien mukana, joten linkit toimivat edelleen.
@@ -260,7 +260,7 @@ BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied	Elementti muu
 BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument	Tunnus {0} on jo käytössä tässä asiakirjassa.
 BlockEditingErrors.TheIDIsNotValid	{0} ei ole kelvollinen tunnus. Tunnus on XML-nimi, jossa ei ole välilyöntejä eikä kaksoispisteitä.
 BlockEditingErrors.TheIDIsStillReferenced	Tunnukseen {0} viitataan edelleen (linkkejä tai tunnusviittauksia: {1}). Muuta viittaukset tai nimeä tunnus uudelleen.
-BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	Temaattinen katkos kuuluu kappaleen tekstiin tai body-osan tai osion lohkojen väliin, ei otsikoiden, luetteloiden, taulukoiden tai tekstinsisäisen muotoilun sisään.
+BlockEditingErrors.ThematicBreaksBelongBetweenBlocks	Temaattinen katkos kuuluu kappaleen tekstiin tai body-osan tai osion lohkojen väliin, ei otsikoiden, luetteloiden, taulukoiden tai tekstimuotoilun sisään.
 BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt	Tässä elementissä on lohkoja tai ei-tuettua sisältöä; nimeä se uudelleen lähdekoodissa.
 BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent	Pura vain tuettu tekstinsisäinen sisältö yhteensopivan yläelementin sisältä.
 BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses	Purkaminen poistaisi määritteitä, kuten tunnuksia, kielen, luokkia tai viittauksia. Muokkaa niitä ensin lähdekoodissa.
@@ -523,7 +523,7 @@ DictionaryUiText.DictionaryLookupMatchRow	{0} – {1} ({2})\n{3}
 DictionaryUiText.DictionaryLookupMatchExact	täsmällinen
 DictionaryUiText.DictionaryLookupMatchCase	eri kirjainkoko
 DictionaryUiText.DictionaryLookupMatchForm	taivutusmuoto
-DictionaryUiText.DictionaryLookupMatchScript	toinen kirjaimisto
+DictionaryUiText.DictionaryLookupMatchScript	toinen kirjoitusjärjestelmä
 DictionaryUiText.DictionaryLookupDictionaryRow	{0} · {1} · hakusanoja: {2}
 DictionaryUiText.DictionaryLookupUnavailableRow	{0} – ei voi lukea: {1}
 DictionaryUiText.DictionaryLookupAdded	Lisättiin sanakirja ”{0}” (hakusanoja: {1}).
@@ -577,7 +577,7 @@ DocumentSurfacesText.DocumentRulerName	Asiakirjanäkymän viivain CSS-pikselein�
 DocumentSurfacesText.DraftHelpPrefix	Käyttöön ottamaton luonnos. 
 DocumentSurfacesText.EditDesignParagraphHelp	Napsauta kohtaa, johon haluat kirjoittaa, tai muokkaa valittua tekstiä painamalla F2.
 DocumentSurfacesText.EditImageHelp	Valitse tämä kuva ja muuta sitten sen lähdettä ja saavutettavaa kuvausta kuvan lisäys- tai muokkauskomennolla.
-DocumentSurfacesText.FontPreviewDetails	{0} · paksuus {1} · leveys {2} · {3} · glyfejä {4:N0}
+DocumentSurfacesText.FontPreviewDetails	{0} · paksuus {1} · leveys {2} · {3} · glyyfejä {4:N0}
 DocumentSurfacesText.FontPreviewSample	AaBbCc 0123 ÅåÄäÖöŠšŽž
 DocumentSurfacesText.FontSlantOblique	kalteva
 DocumentSurfacesText.FontSlantUpright	pysty
@@ -602,7 +602,7 @@ DocumentSurfacesText.ReadOnlyInvalidSource	Vain luku · Virheellinen lähdekoodi
 DocumentSurfacesText.BookFontChoice	{0} – tässä kirjassa
 DocumentSurfacesText.GenericFontChoice	{0} – yleinen CSS-perhe
 DocumentSurfacesText.MissingFontChoice	{0} – ei asennettu
-DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	Vain aktiivinen kirjalähde. Näkymän pikselit ohjaavat lukunäkymän mittoja, eivät painettuja sivunumeroita tai vietävää CSS:ää.
+DocumentSurfacesText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry	Vain aktiivinen kirjalähde. Näkymän pikselit ohjaavat lukunäkymän mittoja, eivät painettujen sivujen nimiöitä tai vietävää CSS:ää.
 DocumentSurfacesText.ApplyView	Käytä näkymää
 DocumentSurfacesText.BookFont	Kirjan fontti
 DocumentSurfacesText.BookTypography	EPUB:n typografia
@@ -622,7 +622,7 @@ DocumentSurfacesText.EnableXMLCSSFolding	Käytä XML/CSS-laskostusta
 DocumentSurfacesText.FollowBookCss	Noudata kirjan CSS:ää
 DocumentSurfacesText.Font	Fontti
 DocumentSurfacesText.HighlightMatchingXMLTagsCSSBrackets	Korosta vastaavat XML-tagit / CSS-sulkeet
-DocumentSurfacesText.IndentationColumnsTabShiftTabEditTheDraft	Sisennyksen sarakkeet · Tab / Vaihto+Tab muokkaa luonnosta
+DocumentSurfacesText.IndentationColumnsTabShiftTabEditTheDraft	Sisennyksen sarakkeet · Sarkain / Vaihto+Sarkain muokkaa luonnosta
 DocumentSurfacesText.Justify	Tasaa molemmat reunat
 DocumentSurfacesText.MonospaceFontFamily	Tasalevyinen
 DocumentSurfacesText.NeutralProofingTypography	Neutraali oikoluku
@@ -742,7 +742,7 @@ DocumentSurfacesText.SourceDocumentSuffix	 · Lähdeasiakirja
 DocumentSurfacesText.ActiveViewPrefix	Aktiivinen näkymä. 
 DocumentSurfacesText.ActiveViewSuffix	 (aktiivinen)
 DocumentSurfacesText.CodeViewHelp	Näytä nykyinen resurssi lähdekoodina.
-DocumentSurfacesText.DesignViewHelp	Esikatsele kirja tuetulla typografialla ja väreillä. Koko XHTML ja CSS näkyvät Koodi- tai Jaettu-näkymässä. Kirjan skriptejä ei suoriteta Taitossa.
+DocumentSurfacesText.DesignViewHelp	Esikatsele kirja tuetulla typografialla ja väreillä. Koko XHTML ja CSS näkyvät Koodi- tai Jaettu-näkymässä. Kirjan komentosarjoja ei suoriteta Taitossa.
 DocumentSurfacesText.SelectHtmlResourceFirstSuffix	 Valitse ensin HTML-resurssi.
 DocumentSurfacesText.SplitViewHelp	Näytä nykyisen HTML:n Koodi ja Taitto linkitettyinä.
 DocumentSurfacesText.View2	{0}-näkymä{1}
@@ -754,7 +754,7 @@ DocumentSurfacesText.BlockBoundariesRequireDesign	Lohkojen rajat näkyvät Taitt
 DocumentSurfacesText.CloseCurrentDocumentTab	Sulje nykyinen asiakirjavälilehti
 DocumentSurfacesText.CodeAndSplitViewPreferencesUpdated	Koodi- ja Jaettu-näkymien asetukset päivitettiin
 DocumentSurfacesText.CodeViewHTMLXMLCSS	Koodinäkymä: HTML XML CSS
-DocumentSurfacesText.CompareReadsWholeBooks	Vertailu lukee kokonaisia kirjoja XHTML-tiedostojen rajojen yli. Jos haluat nähdä vain nykyisen HTML-resurssin, siirry Muokkaus-työtilaan.
+DocumentSurfacesText.CompareReadsWholeBooks	Vertailu-työtila lukee kokonaisia kirjoja XHTML-tiedostojen rajojen yli. Jos haluat nähdä vain nykyisen HTML-resurssin, siirry Muokkaus-työtilaan.
 DocumentSurfacesText.ContinuousLayout	Jatkuva asettelu
 DocumentSurfacesText.CurrentHTMLFile	Nykyinen HTML-tiedosto
 DocumentSurfacesText.DesignView	Taittonäkymä · XHTML-esikatselu
@@ -769,7 +769,7 @@ DocumentSurfacesText.MoveCurrentDocumentTabLeft	Siirrä nykyinen asiakirjavälil
 DocumentSurfacesText.MoveCurrentDocumentTabRight	Siirrä nykyinen asiakirjavälilehti oikealle
 DocumentSurfacesText.MoveOnlyBetweenUnpinnedTabs	Välilehteä voi siirtää vain kiinnittämättömien paikkojen välillä.
 DocumentSurfacesText.NextDocumentTab	Seuraava asiakirjavälilehti
-DocumentSurfacesText.OcrDifferencesRequireCompare	OCR-eromerkit näyttävät vertailun; siirry Vertailuun.
+DocumentSurfacesText.OcrDifferencesRequireCompare	OCR-eromerkit näyttävät vertailun; siirry Vertailu-työtilaan.
 DocumentSurfacesText.OcrDifferencesRequireDesign	OCR-eromerkit näkyvät Taitto- ja Jaettu-näkymässä.
 DocumentSurfacesText.OpenAnotherDocumentToSwitchTabs	Avaa toinen asiakirja, niin voit vaihtaa välilehteä.
 DocumentSurfacesText.PageBreaksHidden	Piilota sivunvaihdot
@@ -938,7 +938,7 @@ EpubStructureText.ApplyManifest	Käytä manifestia
 EpubStructureText.ApplyMetadata	Käytä metatietoja
 EpubStructureText.ApplyPageList	Käytä sivuluetteloa
 EpubStructureText.ApplyTableOfContents	Käytä sisällystä
-EpubStructureText.BlocksMoved	Sisältö linkkeineen siirrettiin asiakirjaan {0}. Kumoa siirtää sen takaisin.
+EpubStructureText.BlocksMoved	Sisältö linkkeineen siirrettiin asiakirjaan {0}. Kumoa-komento siirtää sen takaisin.
 EpubStructureText.BookCoverHelp	Valittu kuva saa EPUB:n kansiominaisuuden; sen muu käyttö tekstissä ja sen tavut eivät muutu.
 EpubStructureText.BookCoverImage	Kansikuva
 EpubStructureText.BookHasNoCover	Kirjassa ei ole ilmoitettu kansikuvaa.
@@ -954,7 +954,7 @@ EpubStructureText.ContentsRowTarget	{0}
 EpubStructureText.ContentsRowTargetInSpine	{0} · lukemisjärjestys {1}
 EpubStructureText.CurrentBookCover	Nykyinen kansi: {0}
 EpubStructureText.DocumentTitle	Nimi
-EpubStructureText.DocumentsMerged	Asiakirjan {0} sisältö lisättiin asiakirjan {1} loppuun, ja kaikki linkit siihen seuraavat mukana. Kumoa erottaa ne taas.
+EpubStructureText.DocumentsMerged	Asiakirjan {0} sisältö lisättiin asiakirjan {1} loppuun, ja kaikki linkit siihen seuraavat mukana. Kumoa-komento erottaa ne taas.
 EpubStructureText.EditTableOfContents	Muokkaa sisällysluetteloa
 EpubStructureText.FileName	Tiedostonimi
 EpubStructureText.FileNameExplanation	Käytä kirjaimia, numeroita, yhdysmerkkejä, alaviivoja ja pisteitä. Uudelleen nimetty tiedosto pysyy kansiossaan ja säilyttää tiedostopäätteensä, ja kaikki linkit siihen päivitetään samalla.
@@ -1039,14 +1039,14 @@ EpubStructureText.ManifestChanged	Manifesti päivitettiin. Muutettuja kohteita: 
 EpubStructureText.ManifestCouldNotBeChanged	Manifestia ei voitu muuttaa.
 EpubStructureText.ManifestUnchanged	Manifesti ei muuttunut.
 EpubStructureText.Metadata	Metatiedot
-EpubStructureText.MetadataChanged	Metatiedot muutettiin. Kumoa palauttaa ne, ja Tallenna säilyttää muutoksen projektissa.
+EpubStructureText.MetadataChanged	Metatiedot muutettiin. Kumoa-komento palauttaa ne, ja Tallenna-komento säilyttää muutoksen projektissa.
 EpubStructureText.MetadataCouldNotBeChanged	Metatietoja ei voitu muuttaa: {0}
 EpubStructureText.MetadataUnchanged	Metatiedot eivät muuttuneet.
 EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument	Avaa EPUB-revisio, jossa on navigointiasiakirja, niin voit muokata sen sisällysluetteloa.
 EpubStructureText.PageListChanged	Sivuluettelo otettiin käyttöön. Sivuja: {0}.
 EpubStructureText.PageListCouldNotBeChanged	Sivuluetteloa ei voitu muuttaa.
 EpubStructureText.PageListUnchanged	Sivuluettelo ei muuttunut.
-EpubStructureText.TableOfContentsChanged	Sisällysluettelo muutettiin. Kumoa palauttaa sen, ja Tallenna säilyttää muutoksen projektissa.
+EpubStructureText.TableOfContentsChanged	Sisällysluettelo muutettiin. Kumoa-komento palauttaa sen, ja Tallenna-komento säilyttää muutoksen projektissa.
 EpubStructureText.TableOfContentsCouldNotBeChanged	Sisällysluetteloa ei voitu muuttaa: {0}
 EpubStructureText.TableOfContentsUnchanged	Sisällysluettelo ei muuttunut.
 EpubStructureText.TocHeadingsSkipped	{0} Ohitettuja otsikoita ilman tunnusta: {1}
@@ -1054,10 +1054,10 @@ EpubStructureText.CommittedResourceDetails	{0} · {1}\n\n{2}\n\n{3}\n{4}\nKäytt
 EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced	Vain PNG-, JPEG-, GIF- ja WebP-kuvat sekä TrueType-, OpenType-, WOFF- ja WOFF2-fontit voi korvata.
 EpubStructureText.OriginalResourcesAreReadOnly	Alkuperäisen resurssit ovat vain luettavissa.
 EpubStructureText.ReplaceResourceTitle	Korvaa {0}
-EpubStructureText.ReplacementKeepsThePathReferencesAndManifestEntry	Korvaaminen säilyttää tämän polun, siihen osoittavat viittaukset ja manifestin kohdan; Kumoa palauttaa aiemmat tavut.
+EpubStructureText.ReplacementKeepsThePathReferencesAndManifestEntry	Korvaaminen säilyttää tämän polun, siihen osoittavat viittaukset ja manifestin kohdan; Kumoa-komento palauttaa aiemmat tavut.
 EpubStructureText.ResourceCouldNotBeReplaced	Resurssia ei voitu korvata: {0}
 EpubStructureText.ResourceMetadataInInspector	{0} · {1} · resurssin metatiedot Tarkastimessa
-EpubStructureText.ResourceReplaced	{0} korvattiin (tavuja: {1:N0}); polku, viittaukset ja manifestin kohta eivät muuttuneet. Kumoa palauttaa aiemmat tavut.
+EpubStructureText.ResourceReplaced	{0} korvattiin (tavuja: {1:N0}); polku, viittaukset ja manifestin kohta eivät muuttuneet. Kumoa-komento palauttaa aiemmat tavut.
 EpubStructureText.SelectARevisionImageOrFontInBookToReplaceIt	Valitse Kirja-paneelista revision kuva tai fontti, jonka haluat korvata.
 EpubStructureText.AddDocument	Lisää asiakirja
 EpubStructureText.FindReferences	Etsi viittaukset
@@ -1065,11 +1065,11 @@ EpubStructureText.MoveEarlierInSpine	Siirrä aiemmaksi lukemisjärjestyksessä
 EpubStructureText.MoveLaterInSpine	Siirrä myöhemmäksi lukemisjärjestyksessä
 EpubStructureText.RemoveFile	Poista tiedosto
 EpubStructureText.RenameFile	Nimeä tiedosto uudelleen
-EpubStructureText.DocumentAdded	{0} lisättiin. Kumoa poistaa sen.
-EpubStructureText.DocumentMoved	{0} siirrettiin lukemisjärjestyksessä. Kumoa siirtää sen takaisin.
+EpubStructureText.DocumentAdded	{0} lisättiin. Kumoa-komento poistaa sen.
+EpubStructureText.DocumentMoved	{0} siirrettiin lukemisjärjestyksessä. Kumoa-komento siirtää sen takaisin.
 EpubStructureText.FileOperationFailed	Tiedostotoimintoa ei suoritettu: {0}
-EpubStructureText.FileRemoved	{0} ja sen kohta manifestissa poistettiin. Kumoa palauttaa ne.
-EpubStructureText.FileRenamed	{0} sai uuden nimen {1}, ja kaikki linkit siihen päivitettiin. Kumoa palauttaa vanhan nimen.
+EpubStructureText.FileRemoved	{0} ja sen kohta manifestissa poistettiin. Kumoa-komento palauttaa ne.
+EpubStructureText.FileRenamed	{0} sai uuden nimen {1}, ja kaikki linkit siihen päivitettiin. Kumoa-komento palauttaa vanhan nimen.
 EpubStructureText.NewDocumentTitle	Uusi asiakirja
 EpubStructureText.SectionBreakHeading	Jaa {0} kohdistimen kohdalta uuteen asiakirjaan
 EpubStructureText.SectionBreakInserted	{0} jaettiin; loppuosa jatkuu asiakirjassa {1}, joka on lukemisjärjestyksessä seuraavana, ja linkit siirrettyihin tunnuksiin seuraavat mukana.
@@ -1216,7 +1216,7 @@ FindingsText.ListOnlyValidationErrors	Näytä vain validointivirheet
 FindingsText.ListOnlyValidationWarnings	Näytä vain validointivaroitukset
 FindingsText.ListOnlyValidationSuggestions	Näytä vain validointiehdotukset
 FindingsText.RunEpubCheck	Suorita EPUBCheck
-FindingsText.EpubCheckUnavailable	EPUBCheck ei sisälly tähän versioon. BookProofin sisäiset tarkistukset eivät ole EPUBCheck eivätkä koskaan ilmoita sen tulosta; suorita EPUBCheck erikseen ennen julkaisemista.
+FindingsText.EpubCheckUnavailable	EPUBCheck ei sisälly tähän ohjelmaversioon. BookProofin sisäiset tarkistukset eivät ole EPUBCheck eivätkä koskaan ilmoita sen tulosta; suorita EPUBCheck erikseen ennen julkaisemista.
 FindingsText.CancelRunningValidation	Peruuta käynnissä oleva validointi
 FindingsText.NoValidationRunning	Validointi ei ole käynnissä.
 FormattingText.ApplyCopiedInlineFormatting	Käytä kopioitua tekstimuotoilua
@@ -1266,7 +1266,7 @@ FormattingText.BookPaletteOcean	Meri
 FormattingText.BookPaletteOffice	Toimisto
 FormattingText.BookPaletteSandstone	Hiekkakivi
 FormattingText.BookPaletteSlate	Liuskekivi
-FormattingText.BookStyleTargetChanged	Kirja tai sen luonnokset muuttuivat, kun tyyli-ikkuna oli avoinna. Avaa ikkuna uudelleen, niin näet nykyiset tyylit.
+FormattingText.BookStyleTargetChanged	Kirja tai sen luonnokset muuttuivat, kun tyylin valintaikkuna oli avoinna. Avaa valintaikkuna uudelleen, niin näet nykyiset tyylit.
 FormattingText.BrowseForThemes	Selaa teemoja…
 FormattingText.ChangeLanguage	Vaihda…
 FormattingText.CharacterChoice	{0}   {1} ({2})
@@ -1300,7 +1300,7 @@ FormattingText.DecreaseValue	Pienennä: {0}
 FormattingText.DeleteNamedStyleAction	Poista {0}
 FormattingText.DirectParagraphFormattingApplied	Suora muotoilu otettiin käyttöön valituissa kappaleissa.
 FormattingText.DirectParagraphFormattingHelp	Valittuja kappaleita: {0}. Vain valitut ominaisuudet muuttuvat. Valitsemattomat ominaisuudet ja jaetut nimetyt tyylit säilyttävät arvonsa. Anna CSS-mitat tarvittaessa yksiköineen.
-FormattingText.DirectParagraphTargetChanged	Kappalevalinta tai sen lähdekoodi muuttui, kun ikkuna oli avoinna. Avaa kappaleen muotoilu uudelleen nykyiselle valinnalle.
+FormattingText.DirectParagraphTargetChanged	Kappalevalinta tai sen lähdekoodi muuttui, kun valintaikkuna oli avoinna. Avaa kappaleen muotoilu uudelleen nykyiselle valinnalle.
 FormattingText.DuplicateNamedStyleAction	Monista {0}…
 FormattingText.EmDashChoice	Pitkä ajatusviiva (—)
 FormattingText.EnDashChoice	Lyhyt ajatusviiva (–)
@@ -1321,14 +1321,14 @@ FormattingText.IDClass	{0}\n\nTunnus: {1}\nLuokka: {2}
 FormattingText.IncreaseValue	Suurenna: {0}
 FormattingText.InlineFormattingCleared	Suora tekstimuotoilu poistettiin aktiivisesta luonnoksesta.
 FormattingText.InlineFormattingCopied	Tekstimuotoilu kopioitiin. Valitse kohdeteksti ja sitten Käytä kopioitua tekstimuotoilua.
-FormattingText.InlineFormattingUpdatedDraft	Tekstimuotoilu päivitettiin jaettuun luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.
+FormattingText.InlineFormattingUpdatedDraft	Tekstimuotoilu päivitettiin yhteiseen luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.
 FormattingText.InspectedElementSuffix	 · elementti {0}
 FormattingText.InvalidUnicodeCodePoint	Anna Unicode-koodipiste, jonka voi tallentaa XHTML-muotoon.
 FormattingText.InvisibleCharacter	[näkymätön]
 FormattingText.JoinOcrLineWraps	Yhdistä todennäköiset OCR-rivinvaihdot
 FormattingText.KeepExistingTag	Säilytä nykyinen tagi
 FormattingText.LeftIndent	Vasen sisennys
-FormattingText.LineSpacingApplied	Valittujen kappaleiden riviväli muutettiin · Kumoa palauttaa sen
+FormattingText.LineSpacingApplied	Valittujen kappaleiden riviväli muutettiin · Kumoa-komento palauttaa sen
 FormattingText.LineSpacingDouble	Kaksinkertainen
 FormattingText.LineSpacingSingle	Yksinkertainen
 FormattingText.LowHighQuotes	Ala- ja ylälainausmerkit
@@ -1359,19 +1359,19 @@ FormattingText.OptimizationEntireEpub	Koko EPUB
 FormattingText.OptimizationExplanation	Esikatsele luotujen tyylien siivous valitussa laajuudessa. Tekijän tyylit, semantiikka ja teksti säilyvät. Epävarmat tapaukset ohitetaan. Uudelleenjärjestely ehdottaa nimettyjä tyylejä ja pyytää aina hyväksynnän.
 FormattingText.OptimizationMode	Optimointitapa
 FormattingText.OptimizationPreparing	Valmistellaan tyylien optimoinnin esikatselua…
-FormattingText.OptimizationPreviewExplanation	Tarkasta ehdotetut lähdekoodin muutokset. Peruuta-painike jättää revision ennalleen. Käytä-painike ottaa kaikki muutokset käyttöön kerralla; Kumoa palauttaa edeltävän revision.
+FormattingText.OptimizationPreviewExplanation	Tarkasta ehdotetut lähdekoodin muutokset. Peruuta-painike jättää revision ennalleen. Käytä-painike ottaa kaikki muutokset käyttöön kerralla; Kumoa-komento palauttaa edeltävän revision.
 FormattingText.OptimizationRefactor	Uudelleenjärjestelyn ehdotukset
 FormattingText.OptimizationRefactorApproval	Valitse toistuva kappalemalli ja hyväksy sen uuden tyylin nimi. Esikatselu näyttää yhteisen CSS:n ja tarkat XHTML-muutokset. Tuotu CSS säilyy koskemattomana. Käyttöönotto on yksi toiminto, jonka voi kumota.
 FormattingText.OptimizationScope	Laajuus
 FormattingText.OptimizationStyleName	Hyväksytyn tyylin nimi
 FormattingText.OptimizationSummary	Poistettuja ominaisuuksia: {0} · Poistettuja span-elementtejä: {1} · Yhdistettyjä span-elementtejä: {2} · Poistettuja käyttämättömiä sääntöjä: {3} · Yhdistettyjä malleja: {4} · Ohitettuja: {5}
-FormattingText.PageBreakInserted	Valitut kappaleet alkavat nyt uudelta sivulta sivuttavissa lukuohjelmissa; Kumoa poistaa sivunvaihdon.
-FormattingText.ParagraphAlignmentApplied	Valitut kappaleet tasattiin uudelleenkäytettävällä CSS-luokalla · Kumoa palauttaa ne
+FormattingText.PageBreakInserted	Valitut kappaleet alkavat nyt uudelta sivulta sivuttavissa lukuohjelmissa; Kumoa-komento poistaa sivunvaihdon.
+FormattingText.ParagraphAlignmentApplied	Valitut kappaleet tasattiin uudelleenkäytettävällä CSS-luokalla · Kumoa-komento palauttaa ne
 FormattingText.ParagraphChangeCouldNotBeApplied	Kappaleen muutosta ei voitu ottaa käyttöön: {0}
 FormattingText.ParagraphStyleAppliedReusableCSSUndoAvailable	Kappaletyyli otettiin käyttöön · uudelleenkäytettävä CSS · Voi kumota
 FormattingText.ParagraphStyles	Kappaletyylit
 FormattingText.ParagraphTag	Kappaleen tagi
-FormattingText.ParagraphTagChanged	Valittujen kappaleiden tagi vaihdettiin · Kumoa palauttaa sen
+FormattingText.ParagraphTagChanged	Valittujen kappaleiden tagi vaihdettiin · Kumoa-komento palauttaa sen
 FormattingText.PreparingTypographyPreview	Valmistellaan korjausten esikatselua…
 FormattingText.PreviewTypographyCorrections	Esikatsele korjaukset
 FormattingText.PropertySourceInherited	Peritty elementistä {0}: {1}
@@ -1466,14 +1466,14 @@ FormattingText.StyleMergeSurvivor	Säilyvä tyyli
 FormattingText.StyleName	Nimi
 FormattingText.StyleNotUsedYet	Ei vielä käytössä tässä kirjassa.
 FormattingText.StyleOriginAuthor	Kirjan CSS
-FormattingText.StyleOriginBuiltIn	Sisäinen tyyli
+FormattingText.StyleOriginBuiltIn	Valmis tyyli
 FormattingText.StyleOriginGenerated	Suora muotoilu
 FormattingText.StyleOriginNamed	Nimetty tyyli
 FormattingText.StyleOriginUndefined	Ei määritetty
 FormattingText.StyleParagraphCount	{0} ¶
 FormattingText.StylePreview	Tyylin esikatselu
 FormattingText.StyleRenamed	Tyylin uusi nimi on {0}; sen valitsin {1} ei muuttunut.
-FormattingText.StyleReplaced	Korvattuja viittauksia: {0}. Tyylin {1} tilalla on nyt {2}; Kumoa palauttaa ne.
+FormattingText.StyleReplaced	Korvattuja viittauksia: {0}. Tyylin {1} tilalla on nyt {2}; Kumoa-komento palauttaa ne.
 FormattingText.StyleReplacementAction	Korvaa
 FormattingText.StyleReplacementDocument	Nykyinen asiakirja ({0})
 FormattingText.StyleReplacementHelp	Vain valitun tyylin luokka vaihtuu kussakin löytyneessä elementissä. Muut luokat, tekstinsisäiset tyylit ja paikalliset ohitukset säilyvät, ja korvauksen voi kumota yhtenä toimintona.
@@ -1492,8 +1492,8 @@ FormattingText.StyleUsageRow	{0} – käyttökertoja: {1}
 FormattingText.StyleUseOpened	Avattiin tyylin käyttökohta: {0}, kappale {1}.
 FormattingText.StyleUseRow	{0} · kappale {1} · <{2}> {3}
 FormattingText.StyleUsedByElements	Tyyliä käyttäviä elementtejä tässä kirjassa: {0}; tallennus muuttaa ne kaikki.
-FormattingText.StylesImported	Tuotuja tyylimäärityksiä: {0}, tiedosto: {1}. Kumoa poistaa ne.
-FormattingText.StylesMerged	Yhdistettyjä tyylejä: {0}, säilyvä tyyli: {1}; siirrettyjä viittauksia: {2}. Kumoa palauttaa ne.
+FormattingText.StylesImported	Tuotuja tyylimäärityksiä: {0}, tiedosto: {1}. Kumoa-komento poistaa ne.
+FormattingText.StylesMerged	Yhdistettyjä tyylejä: {0}, säilyvä tyyli: {1}; siirrettyjä viittauksia: {2}. Kumoa-komento palauttaa ne.
 FormattingText.TheJudgementOfTasteANamedStyleKeepsYour	Makuarvostelma\nNimetty tyyli pitää kirjan yhtenäisenä.
 FormattingText.TypographyChangeRow	{0} → {1} · {2}
 FormattingText.TypographyCorrectionsHelp	Muutokset tehdään vasta, kun olet esikatsellut ne ja ottanut ne käyttöön. Valitse kieli lainausmerkkejä, sanojen sitomista ja OCR-sääntöjä varten; muunkieliseksi merkitty teksti säilyy koskemattomana. Merkitsemätön teksti käyttää valittua kieltä. Englannille, serbialle, saksalle ja ranskalle on oletuslainausmerkit. Koodi, viittaukset ja merkintäkoodi on suojattu.
@@ -1516,7 +1516,7 @@ FormattingText.UnicodeSection	Pykälämerkki
 FormattingText.UnicodeTrademark	Tavaramerkki
 FormattingText.UnusedStyleRow	{0} ({1})
 FormattingText.UnusedStylesHelp	Mikään kirjan XHTML-tiedosto, upotettu SVG tai upotettu tyylitiedosto ei viittaa näihin omiin tyyleihin. Vain valitut tyylit poistetaan yhtenä toimintona, jonka voi kumota.
-FormattingText.UnusedStylesRemoved	Poistettuja käyttämättömiä tyylejä: {0}; Kumoa palauttaa ne.
+FormattingText.UnusedStylesRemoved	Poistettuja käyttämättömiä tyylejä: {0}; Kumoa-komento palauttaa ne.
 FormattingText.UnusedStylesUncertain	Tiedoston {0} viittauksia ei voitu lukea, ja se saattaa yhä käyttää näitä tyylejä. Ne säilytetään, ellet valitse niitä.
 FormattingText.UpdateEveryParagraphUsingThisStyleExportUsesA	Päivitä kaikki tätä tyyliä käyttävät kappaleet. Vienti käyttää uudelleenkäytettävää CSS-luokkaa.
 FormattingText.UpdateNamedStyle	Päivitä nimetty tyyli
@@ -1574,8 +1574,8 @@ FormattingText.Weight	Paksuus
 FormattingText.AcademicBookTheme	Akateeminen
 FormattingText.BookPaletteNameAlreadyExists	Samanniminen paletti on jo olemassa.
 FormattingText.BookThemeNameAlreadyExists	Tallennetulla kirjan teemalla on jo tämä nimi. Valitse toinen nimi tai poista ensin aiemmin tallennettu joukko.
-FormattingText.BookThemeNameIsBuiltIn	Sisäinen ulkoasu käyttää jo tätä nimeä.
-FormattingText.BuiltinBookThemesAreReadOnly	Sisäisiä kirjan teemoja ei voi poistaa tai korvata. Tallenna sen sijaan nykyiset tyylit uudeksi teemaksi.
+FormattingText.BookThemeNameIsBuiltIn	Valmis ulkoasu käyttää jo tätä nimeä.
+FormattingText.BuiltinBookThemesAreReadOnly	Valmiita kirjan teemoja ei voi poistaa tai korvata. Tallenna sen sijaan nykyiset tyylit uudeksi teemaksi.
 FormattingText.ChooseBookDesignDestination	Valitse kirjan ulkoasulle .bpdesign-kohdetiedosto.
 FormattingText.ClassicBookTheme	Klassinen
 FormattingText.DamagedBookDesignOrigin	Alkuperäisen ulkoasun tietue {0} on vioittunut.
@@ -1613,7 +1613,7 @@ FormattingText.StyleUpdateRequiresMatchingParagraphs	Valitse kappaleita, jotka k
 FormattingText.BookClassStylesCannotBeRenamed	{0} on kirjan omien tyylitiedostojen luokka; nimeä luokka uudelleen lähdekoodissa.
 FormattingText.OnlyUnusedUserStylesCanBeDeleted	Vain BookProofissa luodut käyttämättömät tyylit voi poistaa. Jos haluat hallita erillistä kopiota, monista tuotu tyyli.
 FormattingText.StyleIsStillUsed	Tyyli on yhä käytössä kirjassa. Ota kyseisissä kappaleissa käyttöön toinen tyyli ennen sen poistamista.
-FormattingText.StyleUsageCannotBeVerified	Tyylin käyttöä ei voi varmistaa, koska skriptit tai lukukelvoton XML saattavat viitata siihen.
+FormattingText.StyleUsageCannotBeVerified	Tyylin käyttöä ei voi varmistaa, koska komentosarjat tai lukukelvoton XML saattavat viitata siihen.
 FormattingText.CssPropertyComputed	{0}: {1}
 FormattingText.CssPropertyInherited	peritty {0} elementistä {1}
 FormattingText.CssPropertySpecified	määritetty {0}
@@ -1633,7 +1633,7 @@ FormattingText.RibbonCustomizeColors	Mukauta värejä
 FormattingText.RibbonUseDesignColors	Käytä ulkoasun värejä
 FormattingText.RibbonConfusableCharacters	Samannäköiset merkit
 FormattingText.RibbonCyrillicLatin	Kyrilliset → latinalaiset
-FormattingText.RibbonDehyphenate	Poista tavutus
+FormattingText.RibbonDehyphenate	Poista tavuviivat
 FormattingText.RibbonLatinCyrillic	Latinalaiset → kyrilliset
 FormattingText.RibbonLigatures	Ligatuurit
 FormattingText.RibbonQuotes	Lainausmerkit
@@ -1716,7 +1716,7 @@ NavigationText.NextResult	Seuraava tulos
 NavigationText.PreviewReplace	Esikatsele korvaus
 NavigationText.PreviewReplaceAll	Esikatsele kaikki korvaukset
 NavigationText.PreviousResult	Edellinen tulos
-NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	Haku raa’asta lähdekoodista kattaa tagit, määritteet ja lähdekoodin täsmälliset merkit. Haku näkyvästä tekstistä kattaa näkyvän oikolukutekstin ilman piilotettua tekstiä, tageja, skriptejä sekä sivu- ja viittausnimiöitä; lähdekoodiin siirryttäessä välissä voi olla merkintäkoodia.
+NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters	Haku raa’asta lähdekoodista kattaa tagit, määritteet ja lähdekoodin täsmälliset merkit. Haku näkyvästä tekstistä kattaa näkyvän oikolukutekstin ilman piilotettua tekstiä, tageja, komentosarjoja sekä sivu- ja viittausnimiöitä; lähdekoodiin siirryttäessä välissä voi olla merkintäkoodia.
 NavigationText.RegularExpressionDotNet	Säännöllinen lauseke (.NET)
 NavigationText.Replace	Korvaa…
 NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre	Korvaava teksti on sananmukaista. Säännöllisen lausekkeen sieppaus- ja kontekstikorvauksia ei tueta. Korvaus näkyvässä tekstissä säilyttää tekstinsisäisen rakenteen ja koodaa lisätyn tekstin erikoismerkit; raa’an lähdekoodin on pysyttävä kelvollisena XHTML:nä.
@@ -1917,7 +1917,7 @@ PdfEvidenceText.ZoomInPDF	Lähennä PDF:ää
 PdfEvidenceText.ZoomOutPDF	Loitonna PDF:ää
 PdfEvidenceText.ClearPdfVerificationCaption	Poista PDF-varmennus
 PdfEvidenceText.ClearPdfVerificationHelp	Poista käsin tehty varmennus PDF-sivua {0} vasten.
-PdfEvidenceText.CreatePdfVerificationHelp	Kirjaa nimenomaisesti, että olet itse verrannut tätä vahvistettua muutosta näkyvään skannattuun sivuun. Tämä ei hyväksy revisiota.
+PdfEvidenceText.CreatePdfVerificationHelp	Kirjaa nimenomaisesti, että olet itse verrannut tätä käyttöön otettua muutosta näkyvään skannattuun sivuun. Tämä ei hyväksy revisiota.
 PdfEvidenceText.FitPage	Sovita sivu
 PdfEvidenceText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded	PDF:n vertailualue asetettu käsin · tarkastuksen varmennusta ei kirjattu
 PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage	PDF-varmennus kirjattu käsin muutokselle {0} · fyysinen PDF-sivu {1}
@@ -1987,7 +1987,7 @@ PdfEvidenceText.OpenAnOriginalPDFFirst	Avaa ensin alkuperäinen PDF.
 PdfEvidenceText.RemovePDFPageAnchor	Poista PDF-sivun ankkuri
 PdfEvidenceText.RenderThisPDFPageAgain	Piirrä tämä PDF-sivu uudelleen
 PdfEvidenceText.ResetPDFPageAnchors	Nollaa PDF-sivujen ankkurit
-PdfEvidenceText.SelectACommittedChangeFirst	Valitse ensin vahvistettu muutos.
+PdfEvidenceText.SelectACommittedChangeFirst	Valitse ensin käyttöön otettu muutos.
 PdfEvidenceText.SelectAnOriginalPageMarkerOrAChangeWith	Valitse ensin alkuperäisen sivumerkki tai muutos, jonka lähdesivu tunnetaan.
 PdfEvidenceText.SelectAnUnambiguousOriginalPageMarkerFirst	Valitse ensin yksiselitteinen alkuperäisen sivumerkki.
 PdfEvidenceText.SetPDFReferenceRectangle	Aseta PDF:n vertailualue
@@ -2067,7 +2067,7 @@ PreparationText.HeuristicSceneReplacementInvalid	Kohtauksenvaihdon korvaavassa t
 PreparationText.HtmlMoveRefused	Siirtoa ei voi kirjoittaa: jokin asiakirja estää sen tai mikään ei siirtyisi.
 PreparationText.HtmlRuleChangeBreaksLink	Muutos {0} poistaisi kohteen ”{1}”, johon tiedostossa {2} oleva linkki osoittaa. Muuta ensin linkkiä tai jätä tämä muutos pois.
 PreparationText.HtmlRuleChangeNeedsEarlierChange	Muutos {0} koskee elementtiä, jota muutos {1} muuttaa ensin; hyväksy myös muutos {1}.
-PreparationText.HtmlRuleOperationNotValid	Säännössä ”{0}” ei ole toimintoa, jonka voisi suorittaa. Kirjoita elementin nimi tai ”rename to NAME”, ”wrap in NAME”, ”unwrap”, ”remove”, ”set NAME=VALUE” tai ”unset NAME”; komentosarjat, tapahtumankäsittelijät, upotettu sisältö ja etäviittaukset hylätään.
+PreparationText.HtmlRuleOperationNotValid	Säännössä ”{0}” ei ole toimintoa, jonka voisi suorittaa. Kirjoita elementin nimi tai ”rename to NAME”, ”wrap in NAME”, ”unwrap”, ”remove”, ”set NAME=VALUE” tai ”unset NAME”; komentosarjat, tapahtumankäsittelijät, upotettu sisältö ja etäviittaukset torjutaan.
 PreparationText.HtmlRuleResultNotWellFormed	Hyväksyttyjen muutosten jälkeen tiedosto {0} ei olisi hyvinmuodostettu: {1}
 PreparationText.HtmlTransformNavigationCannotBeRead	Navigointiresurssia {0} ei voi lukea. Korjaa se ennen HTML-sääntöjen käyttöönottoa.
 PreparationText.HtmlTransformNavigationDocumentReadOnly	Elementtimuunnokset eivät voi muuttaa navigointiasiakirjaa {0}.
@@ -2749,7 +2749,7 @@ PrintSetupText.PrintSettingRangeHelp	Mitä Vie PDF -komento kirjoittaa: kaikki s
 PrintSetupText.PrintSettingRemoveFirstImage	Poista ensimmäinen kuva
 PrintSetupText.PrintSettingRenumberHeadings	Korjaa otsikkotasojen järjestys
 PrintSetupText.PrintSettingSans	Päätteetön fonttiperhe
-PrintSetupText.PrintSettingSceneBreaks	Yhtenäistä kohtauksenvaihdot
+PrintSetupText.PrintSettingSceneBreaks	Normalisoi kohtauksenvaihdot
 PrintSetupText.PrintSettingSceneReplacement	Kohtauksenvaihdon korvaus
 PrintSetupText.PrintSettingSerif	Päätteellinen fonttiperhe
 PrintSetupText.PrintSettingSheetOrientation	Arkin suunta
@@ -2875,7 +2875,7 @@ PrintSetupText.PrintOutputWarnings	Varoituksia esitarkistuksessa: {0}.
 PrintSetupText.PrintPdfExportedPages	PDF vietiin tiedostoon {1}. Sivuja: {0}.
 PrintSetupText.PrintPdfExportedSheets	PDF vietiin tiedostoon {1}. Arkin puolia: {0}.
 PrintSetupText.PrintPreviewFailed	Tulosteen esikatselua ei voitu tehdä: {0}
-PrintSetupText.PrintPreviewNeedsDesktop	Tulostaminen edellyttää työpöytäsovellusta; tässä versiossa ei ole tulostusmoduulia.
+PrintSetupText.PrintPreviewNeedsDesktop	Tulostaminen edellyttää työpöytäsovellusta; tässä ohjelmaversiossa ei ole tulostusmoduulia.
 PrintSetupText.PrintReportExported	Tulostusraportti tallennettiin tiedostoon {0}.
 PrintSetupText.PrintReportNotExported	Tulostusraporttia ei tallennettu: {0}
 PrintSetupText.PrintProfileCoverAdded	Tulostusprofiiliin upotettiin {0}.
@@ -2906,7 +2906,7 @@ PrintSetupText.PrintJobNeedsHand	Tämä tulostin ei käännä paperia itse, jote
 PrintSetupText.PrintJobBusy	Edellistä tulostetta lähetetään vielä tulostimeen.
 PrintSetupText.PrintJobNotPrinted	Ei tulostettu: {0}
 PrintSetupText.PrintJobSent	Tuloste lähetettiin tulostimeen {0}.
-PrintSetupText.PrintJobHandedOver	Tuloste siirrettiin tämän laitteen tulostusikkunaan.
+PrintSetupText.PrintJobHandedOver	Tuloste siirrettiin tämän laitteen tulostuksen valintaikkunaan.
 PrintSetupText.PrintWorkLayingOut	Asetellaan tulostetta…
 PrintSetupText.PrintWorkPrinting	Lähetetään tulostetta…
 PrintSetupText.PrintPreviewStopped	Tulosteen asettelu pysäytettiin. Se alkaa uudelleen, kun kirja tai profiili seuraavan kerran muuttuu.
@@ -2980,13 +2980,13 @@ ProjectionErrors.UnreferencedNoteLabel	Viite ilman viittausta {0}
 ProjectsErrors.ARetainedProjectAttachmentConflictsWithACurrentEntry	Säilytetty projektin liite on ristiriidassa nykyisen kohteen kanssa: {0}
 ProjectsErrors.AnnotationsChanged	Merkinnät muuttuivat tällä välin; yritä uudelleen.
 ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook	Ota luonnokset käyttöön tai hylkää ne ennen kirjan korvaamista.
-ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	Ota tiedoston {0} luonnokset käyttöön tai hylkää ne ennen vahvistettujen muutosten kumoamista tai tekemistä uudelleen.
+ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo	Ota tiedoston {0} luonnokset käyttöön tai hylkää ne ennen käyttöön otettujen muutosten kumoamista tai tekemistä uudelleen.
 ProjectsErrors.BufferBelongsToAnotherSession	Puskuri kuuluu toiseen istuntoon.
 ProjectsErrors.CompatibilityCopyRequired	Tallenna yhteensopivuuskopio eri tiedostonimellä. Alkuperäinen projekti on suojattu korvaamiselta.
 ProjectsErrors.ContentRequiresValidDrafts	Korjaa virheelliset lähdekoodin luonnokset ennen tämän sisällön muokkaamista.
 ProjectsErrors.DraftConflictInReloadOrDiscardTheDraft	Luonnosristiriita tiedostossa {0}; lataa luonnos uudelleen tai hylkää se.
 ProjectsErrors.DraftHistoryNoLongerMatchesTheSource	Luonnoksen historia ei enää vastaa lähdekoodia.
-ProjectsErrors.FixOrDiscardTheInvalidDraftOf	Tiedostolla {0} on virheellinen luonnos. Korjaa tai hylkää se, ennen kuin revisio muuttuu; kelvolliset luonnokset vahvistetaan muutoksen mukana.
+ProjectsErrors.FixOrDiscardTheInvalidDraftOf	Tiedostolla {0} on virheellinen luonnos. Korjaa tai hylkää se, ennen kuin revisio muuttuu; kelvolliset luonnokset otetaan käyttöön muutoksen mukana.
 ProjectsErrors.InkChanged	Muste muuttui tällä välin; yritä uudelleen.
 ProjectsErrors.InvalidProjectManifest	Projektin manifesti on virheellinen.
 ProjectsErrors.InvalidWorkspaceSettings	Työtilan asetukset ovat virheellisiä; oletusnäkymät palautettiin.
@@ -2994,7 +2994,7 @@ ProjectsErrors.MissingBook	Kirja puuttuu: {0}
 ProjectsErrors.NoBookToRemove	Tällä puolella ei ole poistettavaa kirjaa.
 ProjectsErrors.NotABookProofProject	Tämä ei ole BookProof-projekti.
 ProjectsErrors.OpenABookFirst	Avaa ensin kirja.
-ProjectsErrors.OpenARevisionEPUBFirst	Avaa ensin revision EPUB.
+ProjectsErrors.OpenARevisionEPUBFirst	Avaa ensin EPUB-revisio.
 ProjectsErrors.OpenARevisionFirst	Avaa ensin revisio.
 ProjectsErrors.OptimizationTargetChanged	Revisio, luonnokset tai profiili muuttui. Esikatsele optimointi uudelleen.
 ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot	Projektin vertailun laajuutta ei tueta. Projektia ei ole avattu eikä muutettu.
@@ -3025,15 +3025,15 @@ ProofingText.AutocorrectOptionsHelp	Nämä asetukset koskevat tätä projektia j
 ProofingText.AutocorrectPreserveCase	Säilytä kirjainkoko, kun sana täsmää
 ProofingText.BuiltInOcrProvider	Sisäinen OCR-tarkistus
 ProofingText.GrammarProofingUnavailable	Kieliopin tarkistus ei ole käytettävissä kielelle {0}.
-ProofingText.MixedScriptSuggestionsHelp	Tarkista jokainen ehdotus asiayhteydessään, ennen kuin muokkaat vieraita nimiä tai termejä.
+ProofingText.MixedScriptSuggestionsHelp	Tarkasta jokainen ehdotus asiayhteydessään, ennen kuin muokkaat vieraita nimiä tai termejä.
 ProofingText.NoMixedScriptsFound	Useaa kirjoitusjärjestelmää sekoittavia sanoja ei löytynyt.
 ProofingText.NoOcrFindings	Tästä laajuudesta ei löytynyt mahdollisia OCR-virheitä.
 ProofingText.NoProofingIgnoreRules	Tallennettuja tai tilapäisiä oikoluvun ohituksia ei ole.
 ProofingText.OcrEvidenceAt	{0} · {1} · {2} · {3}
-ProofingText.OcrFindingsAreCandidates	Tarkista nämä mahdolliset OCR-virheet niiden asiayhteydessä.
+ProofingText.OcrFindingsAreCandidates	Tarkasta nämä mahdolliset OCR-virheet niiden asiayhteydessä.
 ProofingText.OcrProofingProviderUnavailable	Ota OCR-tarkistus käyttöön oikoluvun valinnoissa, jotta voit suorittaa sen.
 ProofingText.PossibleOcrLineWrap	Mahdollinen OCR:n rivinvaihto
-ProofingText.PossibleOcrLookalike	Mahdollinen toisen kirjaimiston samannäköinen merkki
+ProofingText.PossibleOcrLookalike	Mahdollinen toisen kirjoitusjärjestelmän samannäköinen merkki
 ProofingText.PossibleOcrRepetition	Mahdollisesti kahdentunut teksti
 ProofingText.ProofingChecksInRun	Oikolukuun sisältyvät tarkistukset
 ProofingText.ProofingDefaultScope	Tarkistuksen oletuslaajuus
@@ -3174,7 +3174,7 @@ PublishingText.PublicationFindingListed	lueteltu navigointiasiakirjassa
 PublishingText.PublicationFindingMissing	puuttuu
 PublishingText.PublicationFindingNoDrafts	kaikki muutokset on otettu käyttöön
 PublishingText.PublicationFindingPendingDrafts	muutettuja luonnoksia: {0}; vienti ottaa ne käyttöön
-PublishingText.PublicationFindingValidationAwaitsDrafts	tulokset kuvaavat vahvistettua revisiota, eivät muutettuja luonnoksia: {0}
+PublishingText.PublicationFindingValidationAwaitsDrafts	tulokset kuvaavat käyttöön otettua revisiota, eivät muutettuja luonnoksia: {0}
 PublishingText.PublicationFindingValidationBlocks	viennin estäviä virheitä: {0}
 PublishingText.PublicationFindingValidationCurrent	ajan tasalla, ei virheitä eikä varoituksia
 PublishingText.PublicationFindingValidationErrors	virheitä: {0}; profiili sallii viennin
@@ -3194,7 +3194,7 @@ PublishingText.PublicationReadinessReady	Julkaisu on valmis vietäväksi.
 PublishingText.PublicationReadinessRow	{0} · {1}: {2}
 PublishingText.PublicationReadinessSettle	Selvitä valittu
 PublishingText.PublicationPanel	Julkaisupaneeli
-PublishingText.PublicationPanelState	{0} · {1} · lukuja: {2}. Näytetään vahvistetusta revisiosta; odottavia luonnoksia: {3}. {4}
+PublishingText.PublicationPanelState	{0} · {1} · lukuja: {2}. Näytetään käyttöön otetusta revisiosta; odottavia luonnoksia: {3}. {4}
 PublishingText.PublicationReadinessShown	Julkaisuvalmius: {0}
 PublishingText.RibbonPublication	Julkaisu
 PublishingText.RibbonPublishing	Julkaiseminen
@@ -3227,7 +3227,7 @@ ReadingText.InkOnPicture	kuva
 ReadingText.InkOpened	Avattiin kohdan ”{0}” muste.
 ReadingText.InkPen	Kynä
 ReadingText.InkPencil	Lyijykynä
-ReadingText.InkRemoved	Kohdan ”{0}” muste poistettiin; Kumoa palauttaa sen.
+ReadingText.InkRemoved	Kohdan ”{0}” muste poistettiin; Kumoa-komento palauttaa sen.
 ReadingText.InkSampleText	Musteen alla oleva teksti
 ReadingText.InkSettings	Kynän ja tussin asetukset
 ReadingText.InkWidth	Viivan leveys
@@ -3583,8 +3583,8 @@ ReferenceUiText.EditionComparisonNoSources	Valitse vähintään yksi vertailtava
 ReferenceUiText.EditionComparisonSummary	Täsmällisiä {0}, monitulkintaisia {1}, epätäydellisiä {2}, sijoittamattomia {3}, puuttuvia {4}, ristiriitaisia {5}.
 ReferenceUiText.EditionComparisonOneToMany	Yhdellä lähdekohdalla on useita vastineita lähteissä: {0}; valitse paikka.
 ReferenceUiText.EditionComparisonUnreadable	”{0}” ei ole valitun järjestelmän lähdekohta.
-ReferenceUiText.EditionComparisonConfirmedStatus	Kirjattu: {0} vastaa kohtaa {1}. Kumoa poistaa sen.
-ReferenceUiText.EditionComparisonRemovedStatus	Vastaavuus {0} = {1} poistettiin. Kumoa palauttaa sen.
+ReferenceUiText.EditionComparisonConfirmedStatus	Kirjattu: {0} vastaa kohtaa {1}. Kumoa-komento poistaa sen.
+ReferenceUiText.EditionComparisonRemovedStatus	Vastaavuus {0} = {1} poistettiin. Kumoa-komento palauttaa sen.
 ReferenceUiText.EditionComparisonLocator	{0} ({1})
 ReferenceUiText.EditionComparisonSameLabel	sama nimiö
 ReferenceUiText.EditionComparisonByCorrespondence	vahvistettu vastaavuus: {0}
@@ -3643,7 +3643,7 @@ ReferenceUiText.CslFindingEmptyOutput	”{0}” jää tässä tyylissä tyhjäks
 ReferenceUiText.CslFindingLocaleFallback	Mikään viittausten kielitiedosto ei vastaa kieltä: {0}.
 ReferenceUiText.CslFindingMissingTerm	Mikään viittausten kielitiedosto ei määritä termiä ”{0}”, joten siitä ei tule tekstiä.
 ReferenceUiText.CslFindingUnresolvedItem	Lähdeviittaus viittaa kohteeseen ”{0}”, jota ei ole bibliografisissa tiedoissa. Se jätetään pois.
-ReferenceUiText.CslFindingUnsupportedAttribute	Rivi {1}: tyylin määritettä ”{0}” ei tueta, eikä se vaikuta mihinkään.
+ReferenceUiText.CslFindingUnsupportedAttribute	Rivi {1}: viittaustyylin määritettä ”{0}” ei tueta, eikä se vaikuta mihinkään.
 ReferenceUiText.CslFindingUnsupportedElement	Rivi {1}: tyylin elementtiä ”{0}” ei tueta, eikä siitä tule tekstiä.
 ReferenceUiText.CslFindingUnsupportedValue	Rivi {1}: tyylin asetusta ”{0}” ei tueta, joten käytetään oletusta.
 ReferenceUiText.CslFindingsOmitted	Lähdeviittausten havaintoja, joita ei luetella: {0}.
@@ -3674,8 +3674,8 @@ ReferenceUiText.EditionComparisonConfirmColocated	Vahvista valittu pari
 ReferenceUiText.EditionComparisonNoColocated	Tässä paikassa ei ole muuta nimiötä
 ReferenceUiText.EditionComparisonConfirmParallel	Vahvista teosten rinnakkaiskohta
 ReferenceUiText.EditionComparisonRemoveParallel	Poista rinnakkaiskohta
-ReferenceUiText.EditionComparisonParallelStatus	Kirjattu: {0} on rinnakkainen toisen teoksen kohdan {1} kanssa. Kumoa poistaa sen.
-ReferenceUiText.EditionComparisonParallelRemovedStatus	Kohtien {0} ja {1} rinnakkaisuus poistettiin. Kumoa palauttaa sen.
+ReferenceUiText.EditionComparisonParallelStatus	Kirjattu: {0} on rinnakkainen toisen teoksen kohdan {1} kanssa. Kumoa-komento poistaa sen.
+ReferenceUiText.EditionComparisonParallelRemovedStatus	Kohtien {0} ja {1} rinnakkaisuus poistettiin. Kumoa-komento palauttaa sen.
 ReferenceUiText.EditionComparisonParallelRow	{0} · kohdan {1} rinnakkaiskohta teoksessa {2}: {3}
 ReferenceUiText.EditionComparisonColocatedPair	{0} = {1} (sama paikka)
 ReferenceUiText.EditionComparisonNotColocated	Nämä nimiöt eivät enää ole samassa paikassa, tai vastaavuus on jo kirjattu.
@@ -3759,7 +3759,7 @@ ReviewText.ChangeEvidencePageBreakMoved	Vastaava painettu sivunvaihto on eri tek
 ReviewText.ChangeEvidencePageBreakRelabeled	Vastaavalla painetulla sivunvaihdolla on eri sivunimiö.
 ReviewText.ChangeEvidenceParagraphMerged	Kappaleita yhdistettiin: vastaava teksti ylittää alkuperäisen kappalerajan yhden revision kappaleen sisällä. Pelkkää resurssin rajaa ei lasketa.
 ReviewText.ChangeEvidenceParagraphSplit	Kappale jaettiin: vastaava teksti ylittää revision kappalerajan yhden alkuperäisen kappaleen sisällä. Pelkkää resurssin rajaa ei lasketa.
-ReviewText.ChangeEvidencePunctuation	Tässä tekstikohdassa vain välimerkit eroavat. Tämä ei osoita, kumpi versio on oikea.
+ReviewText.ChangeEvidencePunctuation	Tässä muutoskohdassa vain välimerkit eroavat. Tämä ei osoita, kumpi versio on oikea.
 ReviewText.ChangeEvidenceSemantic	Viitteiden tai metatietojen tarkistus löysi eron. Automaattinen vastaavuus ja eron merkitys on tarkastettava.
 ReviewText.ChangeEvidenceStyleDeclarations	Luokat tai style-määritteen määrittelyt eroavat vastaavissa teksteissä. Laskettu ulkoasu voi silti olla sama.
 ReviewText.ChangeEvidenceStylesheet	CSS-lähdekoodi on erilainen. Laskettu ulkoasu voi silti olla sama.
@@ -3787,13 +3787,13 @@ ReviewText.ChangeTypeFilter	Muutoksen tyyppi
 ReviewText.ChangeTypeObserved	Havaittu ero
 ReviewText.ChangeTypeSuggestion	Ehdotus – tarkastettava
 ReviewText.ChangeTypes	Muutostyypit ja perusteet
-ReviewText.ChangeTypesHelp	Yleiskuva vahvistetun sisällön havainnoista, vain luku. Mahdollisesti puuttuvat sanat on tarkastettava. Tekstinsisäisen muotoilun ja CSS-lähdekoodin muutokset eivät osoita ulkoasun virhettä. Kappaleiden vertailu ei huomioi tiedostojen rajoja. Teksti ja rakenne noudattavat valittua vertailun laajuutta; mukana ovat myös sivujen, viitteiden ja metatietojen havainnot. Odottavat luonnokset eivät ole mukana.
+ReviewText.ChangeTypesHelp	Yleiskuva käyttöön otetun sisällön havainnoista, vain luku. Mahdollisesti puuttuvat sanat on tarkastettava. Tekstimuotoilun ja CSS-lähdekoodin muutokset eivät osoita ulkoasun virhettä. Kappaleiden vertailu ei huomioi tiedostojen rajoja. Teksti ja rakenne noudattavat valittua vertailun laajuutta; mukana ovat myös sivujen, viitteiden ja metatietojen havainnot. Odottavat luonnokset eivät ole mukana.
 ReviewText.ChangeTypesSummary	Havaintoja: {0} · tekstin laajuus: {1}
 ReviewText.ChangeUnknownResource	Tuntematon resurssi
-ReviewText.ComparisonCurrentHelp	Vertailu kuvaa nykyisiä vahvistettuja lähdekoodeja.
-ReviewText.ComparisonDraftsPendingHelp	Vertailu kuvaa vahvistettuja lähdekoodeja. Revisiossa on odottavia luonnoksia, joita ei ole vertailtu.
-ReviewText.ComparisonDraftsPendingSuffix	 · vahvistettu / luonnoksia odottaa
-ReviewText.ComparisonStaleHelp	Vahvistettu lähdekoodi muuttui. Vertailu ajantasaistuu, kun se päivitetään.
+ReviewText.ComparisonCurrentHelp	Vertailu kuvaa nykyisiä käyttöön otettuja lähdekoodeja.
+ReviewText.ComparisonDraftsPendingHelp	Vertailu kuvaa käyttöön otettuja lähdekoodeja. Revisiossa on odottavia luonnoksia, joita ei ole vertailtu.
+ReviewText.ComparisonDraftsPendingSuffix	 · käyttöön otettu / luonnoksia odottaa
+ReviewText.ComparisonStaleHelp	Käyttöön otettu lähdekoodi muuttui. Vertailu ajantasaistuu, kun se päivitetään.
 ReviewText.ComparisonStaleSuffix	 · vanhentunut
 ReviewText.InlineView	Tekstissä
 ReviewText.Label24Changes	24 muutosta
@@ -3824,7 +3824,7 @@ ReviewText.ReviewBatchCounts	Näkyviä muutoskohtia: {0}; uusia päätöksiä: {
 ReviewText.ReviewBatchDrafts	Pois jätettyjä odottavia luonnoksia: {0}. Kumoaminen noudattaa luonnosten ja revision yhteisen historian periaatteita.
 ReviewText.ReviewBatchFile	{0} · näkyviä muutoskohtia: {1} · uusia päätöksiä: {2}
 ReviewText.ReviewBatchFiles	Joukon tiedostot
-ReviewText.ReviewBatchHelp	Mukana ovat vain lueteltujen tiedostojen muutoskohdat, jotka vastaavat nykyisiä Muutokset-suodattimia. Laajuus ei riipu siitä, mikä editorissa on näkyvissä. Hyväksy säilyttää revision tekstin ja kirjaa päätökset kopioimatta sisältöä. Koko joukko kumotaan yhtenä vahvistettuna toimintona. Kumoa palauttaa vain sen päätökset ja säilyttää myöhemmät päätökset joukon ulkopuolella.
+ReviewText.ReviewBatchHelp	Mukana ovat vain lueteltujen tiedostojen muutoskohdat, jotka vastaavat nykyisiä Muutokset-suodattimia. Laajuus ei riipu siitä, mikä editorissa on näkyvissä. Hyväksy-komento säilyttää revision tekstin ja kirjaa päätökset kopioimatta sisältöä. Koko joukko on yksi käyttöön otettu toiminto, jonka voi kumota. Kumoa-komento palauttaa vain sen päätökset ja säilyttää myöhemmät päätökset joukon ulkopuolella.
 ReviewText.ReviewBatchSelectedChanges	Laajuus: vain Muutokset-luettelossa valitut muutokset, jotka nykyiset suodattimet näyttävät.
 ReviewText.ReviewBatchSelectedFile	Laajuus: näkyvät muutoskohdat, joiden ankkuri on tiedostossa {0}. Revisio säilyy.
 ReviewText.ReviewBatchTitle	Esikatsele revision joukkopäätökset
@@ -3838,7 +3838,7 @@ ReviewText.SearchChanges	Hae muutoksista…
 ReviewText.SideBySide	Rinnakkain
 ReviewText.SkippedChangesFilter	Ohitettu
 ReviewText.SourceComparisonChangePosition	Muutos {0}/{1} · tiedosto {2}/{3}
-ReviewText.SourceComparisonExplanation	Vertaa vahvistettuja XHTML- ja CSS-lähdekoodeja rivi riviltä erillään tekstin vertailusta. Tiedostot paritetaan polun perusteella, ja erinimiset asiakirjat lukemisjärjestyksen mukaan. Kummallakin kirjalla on omat rivinumeronsa.
+ReviewText.SourceComparisonExplanation	Vertaa käyttöön otettuja XHTML- ja CSS-lähdekoodeja rivi riviltä erillään tekstin vertailusta. Tiedostot paritetaan polun perusteella, ja erinimiset asiakirjat lukemisjärjestyksen mukaan. Kummallakin kirjalla on omat rivinumeronsa.
 ReviewText.SourceComparisonFileEntry	{0} · muutoksia {1}
 ReviewText.SourceComparisonFileLabel	Muuttunut tiedosto
 ReviewText.SourceComparisonNoChanges	Tässä tiedostossa ei ole muuttuneita rivejä.
@@ -3849,14 +3849,14 @@ ReviewText.SourceFileRemoved	{0} (vain alkuperäisessä)
 ReviewText.VisibleChangeCount	Muutoksia {0}/{1}{2}
 ReviewText.FindChangeLocation	Muutos {0} · {1} · {2}
 ReviewText.Correction	Korjaus
-ReviewText.AnalyzingChangeTypes	Analysoidaan vahvistettuja muutostyyppejä…
+ReviewText.AnalyzingChangeTypes	Analysoidaan käyttöön otettujen muutosten tyyppejä…
 ReviewText.ChangeTypesStale	Vertailu muuttui. Avaa muutostyypit uudelleen ennen siirtymistä.
-ReviewText.ComparisonContentCommittedSources	Vertailun sisältö: {0} · vahvistetut lähdekoodit
+ReviewText.ComparisonContentCommittedSources	Vertailun sisältö: {0} · käyttöön otetut lähdekoodit
 ReviewText.ComparisonOptions	Vertailun valinnat
-ReviewText.ComparisonOptionsSummary	Vertailun sisältö: {0}. Ohita tyhjämerkit: {1}. Ohita tavutusvihjeet: {2}. Piilotettu teksti: {3}. Vahvistetut lähdekoodit; odottavia luonnoksia ei vertailla. Nykyinen HTML / Koko EPUB vaikuttaa vain asiakirjan näkymään.
-ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	Vertailun valinnat päivitetty · vahvistetut lähdekoodit · luonnokset säilyivät
+ReviewText.ComparisonOptionsSummary	Vertailun sisältö: {0}. Ohita tyhjämerkit: {1}. Ohita tavutusvihjeet: {2}. Piilotettu teksti: {3}. Käyttöön otetut lähdekoodit; odottavia luonnoksia ei vertailla. Nykyinen HTML / Koko EPUB vaikuttaa vain asiakirjan näkymään.
+ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained	Vertailun valinnat päivitetty · käyttöön otetut lähdekoodit · luonnokset säilyivät
 ReviewText.CustomOptionsSuffix	 · mukautettu
-ReviewText.DiffGranularityChanged	Tekstierot näytetään nyt tarkkuudella: {0}. Vahvistetut lähdekoodit ja luonnokset säilyivät.
+ReviewText.DiffGranularityChanged	Tekstierot näytetään nyt tarkkuudella: {0}. Käyttöön otetut lähdekoodit ja luonnokset säilyivät.
 ReviewText.DiffGranularityCharacters	merkit
 ReviewText.DiffGranularityWords	sanat
 ReviewText.Excluded	Ei mukana
@@ -3889,8 +3889,8 @@ ReviewText.RevisionAlreadyReviewed	Tämä revision muutos on jo tarkastettu.
 ReviewText.ChangePdfVerificationDetails	Varmennettu käsin PDF-sivua {0} vasten · {1:yyyy-MM-dd HH:mm} UTC
 ReviewText.ChangePdfVerificationStale	Aiempi PDF-varmennus on vanhentunut tämän muutoksen tai sen ympäristön osalta. Varmenna uudelleen, kun olet katsonut skannauksen.
 ReviewText.ChangeSourceAnchor	{0}: {1}
-ReviewText.CommittedChangeDraftsExcluded	Vahvistettu vertailu · revision luonnoksia ei paikannettu
-ReviewText.CommittedChangeHeader	Muutos {0} · {1} · Vahvistettu
+ReviewText.CommittedChangeDraftsExcluded	Käyttöön otetun sisällön vertailu · revision luonnoksia ei paikannettu
+ReviewText.CommittedChangeHeader	Muutos {0} · {1} · Käyttöön otettu
 ReviewText.AcceptKeepsTheRevision	Säilyttää revision tekstin ja merkitsee muutoksen tarkastetuksi; mitään ei kopioida kumpaankaan suuntaan.
 ReviewText.ApplyNext	Käytä ja jatka
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Kirjoittaa korjatun tekstin revisioon ja valitsee seuraavan muutoksen (korjaus → revisio); alkuperäinen ei koskaan muutu.
@@ -3971,7 +3971,7 @@ ReviewText.ChangeMarkedUnresolved	Muutos {0} on taas ratkaisematta; kirjojen kai
 ReviewText.ReviewBatchSelectChanges	Valitse yksi tai useampi muutos Muutokset-luettelosta. Ctrl- tai Shift-näppäin lisää valintaan.
 ReviewText.CompareBothBooksBeforeExportingTheReviewReport	Avaa molemmat kirjat ja anna vertailun valmistua ennen tarkastusraportin vientiä.
 ReviewText.UniformTypography	Yhtenäinen typografia
-ReviewText.UniformTypographyRequiresCompare	Jos haluat käyttää yhtenäistä typografiaa molemmissa Taitto-ruuduissa, avaa Vertaa-työtila.
+ReviewText.UniformTypographyRequiresCompare	Jos haluat käyttää yhtenäistä typografiaa molemmissa Taitto-ruuduissa, avaa Vertailu-työtila.
 RibbonContractsErrors.ChooseWorkspaceDestination	Valitse työtilalle .bpworkspace-tiedosto.
 RibbonContractsErrors.NumberedWorkspaceName	{0} ({1})
 RibbonContractsErrors.TheWorkspaceFileCannotBeRead	Työtilatiedostoa ei voi lukea.
@@ -4029,7 +4029,7 @@ RibbonText.RibbonIgnore	Ohita
 RibbonText.RibbonReplacementLists	Korvausluettelot…
 RibbonText.RibbonAutocorrect	Automaattinen korjaus
 RibbonText.RibbonFixOcrErrors	Korjaa OCR-virheet
-RibbonText.RibbonNormalizeTypography	Yhtenäistä typografia
+RibbonText.RibbonNormalizeTypography	Normalisoi typografia
 RibbonText.RibbonCleanup	Siivous
 RibbonText.RibbonOptions	Valinnat…
 RibbonText.RibbonTextCleanup	Tekstin siivous
@@ -4122,7 +4122,7 @@ RichContentText.EditFigureCaption	Muokkaa kuvatekstiä
 RichContentText.EditTableCaption	Muokkaa taulukkotekstiä
 RichContentText.FootnoteBacklinkLabel	Paluulinkin nimiö
 RichContentText.FootnoteBodyText	Alaviitteen teksti
-RichContentText.FootnoteEditingHelp	Luo tai muokkaa viitteen viittausta, tekstiä ja molemminsuuntaisia paluulinkkejä yhdessä. Kelvolliset odottavat luonnokset otetaan ensin käyttöön erikseen kumottavana toimintona. Olemassa oleva tekstinsisäinen muotoilu ja tunnukset säilyvät.
+RichContentText.FootnoteEditingHelp	Luo tai muokkaa viitteen viittausta, tekstiä ja molemminsuuntaisia paluulinkkejä yhdessä. Kelvolliset odottavat luonnokset otetaan ensin käyttöön erikseen kumottavana toimintona. Olemassa oleva tekstimuotoilu ja tunnukset säilyvät.
 RichContentText.FootnoteNumberingHelp	Numerot noudattavat kirjan lukemisjärjestystä. Viite, johon viitataan useasti, pitää yhden numeron, ja sen paluulinkit näyttävät sen. Jos haluat säilyttää nimiön, poista rivin valinta. Symboleja, joissa ei ole numeroita, ei koskaan muuteta.
 RichContentText.FootnoteNumberingRow	{0}: {1} → {2} (paluulinkkejä {3})
 RichContentText.FootnoteNumberingSummary	Numeroituja viittauksia lukemisjärjestyksessä: {0}; muuttuvia nimiöitä: {1}.
@@ -4194,7 +4194,7 @@ RichContentText.IndexReading	Luetaan hakemistoa…
 RichContentText.IndexSummary	Tiedoston {1} hakemisto on ajan tasalla. Kohtia: {0}.
 RichContentText.IndexTerms	Hakemiston kohdat
 RichContentText.NoIndexTerms	Kirjassa ei ole merkittyjä hakemistotermejä. Merkitse ensin termejä komennolla Merkitse hakemistoon.
-RichContentText.RemoveFootnoteAndBody	Poistetaanko viittaus {0}? Se on viimeinen viittaus viitteeseensä, joten myös viitteen teksti poistetaan tiedostosta {1}: ”{2}”. Kumoa palauttaa molemmat.
+RichContentText.RemoveFootnoteAndBody	Poistetaanko viittaus {0}? Se on viimeinen viittaus viitteeseensä, joten myös viitteen teksti poistetaan tiedostosta {1}: ”{2}”. Kumoa-komento palauttaa molemmat.
 RichContentText.RemoveFootnoteReferenceOnly	Poistetaanko viittaus {0} ja sen paluulinkki? Viitteen teksti säilyy muita viittauksia varten (niitä on {1}).
 RichContentText.RibbonInsertIndex	Lisää hakemisto
 RichContentText.ActiveProfileDisallowsImage	Käytössä oleva validointiprofiili ei salli pyydettyä kuvaelementtiä tai sen määritteitä.
@@ -4231,11 +4231,11 @@ RichContentText.TheBookHasNoCaptionedFigures	Kirjassa ei ole kuvaa, jolla on kuv
 RichContentText.UpdateSourceImage	Päivitä lähdekoodin kuva
 RichContentText.UpdateSourceLink	Päivitä lähdekoodin linkki
 RichContentText.LinkContextChanged	Lähdekoodi, valinta, kohteiden luonnokset tai profiili muuttui. Avaa linkkieditori uudelleen nykyiselle sisällölle.
-RichContentText.LinkUpdatedDraft	Linkki päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkintäkoodin.
+RichContentText.LinkUpdatedDraft	Linkki päivitetty aktiiviseen luonnokseen. Kumoa-komento palauttaa aiemman merkintäkoodin.
 RichContentText.ImageEditContextChanged	Lähdekoodi, valinta, resurssit tai validointiprofiili muuttui. Avaa kuvaeditori uudelleen nykyiselle sisällölle.
-RichContentText.ImageImportedWithManifest	Kuva ja manifesti päivitetty yhtenä toimintona. Kumoa palauttaa edeltävän lähdekoodin.
-RichContentText.ImageUpdatedDraft	Kuvan määritteet päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkintäkoodin.
-RichContentText.TableUpdatedDraft	Taulukko päivitetty aktiiviseen luonnokseen. Kumoa palauttaa sen aiemman sisällön ja rakenteen.
+RichContentText.ImageImportedWithManifest	Kuva ja manifesti päivitetty yhtenä toimintona. Kumoa-komento palauttaa edeltävän lähdekoodin.
+RichContentText.ImageUpdatedDraft	Kuvan määritteet päivitetty aktiiviseen luonnokseen. Kumoa-komento palauttaa aiemman merkintäkoodin.
+RichContentText.TableUpdatedDraft	Taulukko päivitetty aktiiviseen luonnokseen. Kumoa-komento palauttaa sen aiemman sisällön ja rakenteen.
 RichContentText.TableEditContextChanged	Lähdekoodi, valinta tai validointiprofiili muuttui. Avaa taulukkoeditori uudelleen nykyiselle sisällölle.
 RichContentText.ImageAlignmentApplied	Kuvan tasaus otettu käyttöön.
 RichContentText.CrossReferenceInserted	Ristiviittaus kohteeseen {0} lisätty luonnokseen.
@@ -4253,7 +4253,7 @@ RichContentText.FootnoteRemoved	Alaviitteen viittaus poistettu.
 RichContentText.FootnotesRenumbered	Alaviitteet numeroitu uudelleen. Asiakirjoja: {0}.
 RichContentText.RibbonRemoveFootnote	Poista alaviite
 RichContentText.DeleteSelectedTableConfirmation	Poistetaanko valittu taulukko riveineen ja taulukkoteksteineen?
-RichContentText.ListStructureUpdatedDraft	Luettelon rakenne päivitetty yhteiseen luonnokseen. Sen voi kumota; vahvista se valitsemalla Käytä.
+RichContentText.ListStructureUpdatedDraft	Luettelon rakenne päivitetty yhteiseen luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.
 RichContentText.PageFromPdfRequiresScan	Avaa skannattu PDF ja kalibroi sen sivut ennen PDF-sivun käyttämistä merkissä.
 RichContentText.PdfPageHasNoPrintedLabel	PDF-sivulla {0} ei ole kalibroitua painettua nimiötä. Kalibroi se ennen merkin lisäämistä sivulta.
 RichContentText.PdfPageLabelAmbiguous	PDF-sivua {0} vastaa useita painettuja nimiöitä. Valitse nimiö merkkieditorissa.
@@ -4264,7 +4264,7 @@ RichContentText.RibbonListOfFigures	Kuvaluettelo
 RichContentText.RibbonRemoveImage	Poista kuva
 RichContentText.SelectedImageRemoved	Valittu kuva poistettu
 RichContentText.SelectedTableDeleted	Valittu taulukko poistettu
-RichContentText.ThematicBreakInserted	Temaattinen katkos lisätty luonnokseen; Kumoa poistaa sen ja mahdollisen kappaleen jaon.
+RichContentText.ThematicBreakInserted	Temaattinen katkos lisätty luonnokseen; Kumoa-komento poistaa sen ja mahdollisen kappaleen jaon.
 RichContentText.BulletedList	Luettelomerkit
 RichContentText.NumberedList	Numeroitu luettelo
 RichContentText.IndentListItems	Sisennä luettelon kohtia
@@ -4318,7 +4318,7 @@ ShellText.CommandSizeSmall	Pieni
 ShellText.CustomizeRibbonTitle	Mukauta työtilaa ja valintanauhaa
 ShellText.DecideLater	Päätä myöhemmin
 ShellText.DiscardRecoveryVersions	Hylkää kaikki versiot
-ShellText.DraftAndProjectStateHelp	Luonnosmerkki tarkoittaa, että lähdekoodin muokkauksia ei ole vielä otettu käyttöön. Käytä vahvistaa validoinnin jälkeen kaikki revision odottavat luonnokset, myös CSS:n ja taustalla olevat välilehdet. Tallenna kirjoittaa projektin, ja Vie kirjoittaa kopion revisiosta. Luonnoksen käyttöönotto ei tallenna projektia.
+ShellText.DraftAndProjectStateHelp	Luonnosmerkki tarkoittaa, että lähdekoodin muokkauksia ei ole vielä otettu käyttöön. Käytä-komento ottaa validoinnin jälkeen käyttöön kaikki revision odottavat luonnokset, myös CSS:n ja taustalla olevat välilehdet. Tallenna-komento kirjoittaa projektin, ja Vie-komento kirjoittaa kopion revisiosta. Luonnoksen käyttöönotto ei tallenna projektia.
 ShellText.DraftHistory	Avoimet revision lähdekoodit
 ShellText.DraftWithSyntaxErrors	syntaksivirheitä
 ShellText.DraftWithoutSyntaxErrors	ei syntaksivirheitä
@@ -4329,9 +4329,9 @@ ShellText.HistoryDraftRow	{0} · {1} · Kumoa: {2} · Tee uudelleen: {3}
 ShellText.HistoryDraftTarget	Aktiivinen lähdekoodin luonnos: {0}
 ShellText.HistoryEmpty	Historiassa ei ole käytettävissä olevaa vaihetta.
 ShellText.HistoryInvalidDraft	luonnos, jossa on syntaksivirheitä
-ShellText.HistoryPendingDrafts	Ratkaisemattomat luonnokset estävät vahvistetun historian käytön.
-ShellText.HistoryPolicyHelp	Koodilla ja Taitolla on yhteinen luonnoshistoria aktiivisessa lähdekoodissa. Revision vahvistetuilla toiminnoilla on yksi yhteinen, rajattu kumoamishistoria korjauksille, korvauksille ja rakenteen muokkauksille. Ratkaise kaikki odottavat luonnokset ennen kuin siirryt vahvistetussa historiassa.
-ShellText.HistoryRevisionTarget	Vahvistettu revision toiminto
+ShellText.HistoryPendingDrafts	Ratkaisemattomat luonnokset estävät käyttöön otettujen muutosten historian käytön.
+ShellText.HistoryPolicyHelp	Koodilla ja Taitolla on yhteinen luonnoshistoria aktiivisessa lähdekoodissa. Revision käyttöön otetuilla toiminnoilla on yksi yhteinen, rajattu kumoamishistoria korjauksille, korvauksille ja rakenteen muokkauksille. Ratkaise kaikki odottavat luonnokset ennen kuin siirryt käyttöön otettujen muutosten historiassa.
+ShellText.HistoryRevisionTarget	Käyttöön otettu revision toiminto
 ShellText.HistoryStepAvailable	käytettävissä
 ShellText.HistoryStepUnavailable	ei käytettävissä
 ShellText.HistoryTransactionSummary	Revision toiminnot: kumottavia {0}, uudelleen tehtäviä {1} · säilytetty {2:0.0} MiB · karsittuja vanhempia vaiheita {3}.
@@ -4350,7 +4350,7 @@ ShellText.MoveEntryEarlier	Siirrä aiemmaksi
 ShellText.MoveEntryLater	Siirrä myöhemmäksi
 ShellText.NewRibbonGroupName	Uusi ryhmä
 ShellText.NewRibbonTabName	Uusi välilehti
-ShellText.NoPendingDrafts	Ei odottavia luonnoksia. Vahvistetut projektin muutokset voivat silti olla tallentamatta.
+ShellText.NoPendingDrafts	Ei odottavia luonnoksia. Käyttöön otetut projektin muutokset voivat silti olla tallentamatta.
 ShellText.NoSavedLayouts	Tallennettuja asetteluja ei vielä ole. Lisää sellainen valitsemalla Tallenna nykyinen asettelu.
 ShellText.NoKeptWorkspaces	Omia työtiloja ei vielä ole. Luo sellainen valitsemalla Mukauta työtilaa ja valintanauhaa.
 ShellText.NoSyntaxErrorsDraftStillRequiresApply	Syntaksivirheitä ei löytynyt. Tämä luonnos on vielä otettava käyttöön, ja käytössä olevan validointiprofiilin on sallittava se.
@@ -4389,9 +4389,9 @@ ShellText.TabUnderMoreTabs	Lisää välilehtiä -valikossa
 ShellText.TabHidden	Piilotettu
 ShellText.StartBlankWorkspace	Aloita tyhjästä
 ShellText.ResetWorkspaceTabs	Palauta välilehdet
-ShellText.WorkspaceTabsHelp	Palauta välilehdet näyttää taas valmiin työtilan välilehdet. Aloita tyhjästä poistaa kaikki välilehdet. Molemmat poistavat myös omat välilehdet, ja Kumoa palauttaa ne.
+ShellText.WorkspaceTabsHelp	Palauta välilehdet -komento näyttää taas valmiin työtilan välilehdet. Aloita tyhjästä -komento poistaa kaikki välilehdet. Molemmat poistavat myös omat välilehdet, ja Kumoa-komento palauttaa ne.
 ShellText.WorkspaceRibbonPreview	Valitun välilehden valintanauhan esikatselu
-ShellText.RecoveredVersionNotSaved	Palautettu versio ajalta {0:g} · tallentamatta · Tallenna kirjoittaa projektin, kun haluat
+ShellText.RecoveredVersionNotSaved	Palautettu versio ajalta {0:g} · tallentamatta · projekti kirjoitetaan vasta, kun valitset Tallenna
 ShellText.RecoveryVersionsDiscarded	Palautusversiot hylätty
 ShellText.CustomWorkspaceOpenedUnresolved	Työtila {0} avattu. Täällä tuntemattomia, käytöstä poistettuina näytettäviä komentoja: {1}.
 ShellText.WorkspaceCouldNotBeStored	Työtilaa ei voitu tallentaa asetuksiin.
@@ -4462,22 +4462,22 @@ ShellText.NoRecentFiles	Ei viimeaikaisia kohteita
 ShellText.RecentFiles	Viimeisimmät tiedostot
 ShellText.RecentProjects	Viimeisimmät projektit
 ShellText.ToolPanelAction	{0} paneeli {1}
-ShellText.CommittedHistoryRetentionHelp	 Säilytetty vahvistettu historia: tilannekopioita {0}, {1} MiB; karsittuja vanhempia tilannekopioita {2}. Vähintään yksi tilannekopio säilytetään, vaikka se ylittäisi enimmäiskoon.
-ShellText.RedoCommittedHistoryHelp	tee uudelleen viimeisin vahvistettu kirjan toiminto.
+ShellText.CommittedHistoryRetentionHelp	 Säilytetty käyttöön otettujen muutosten historia: tilannekopioita {0}, {1} MiB; karsittuja vanhempia tilannekopioita {2}. Vähintään yksi tilannekopio säilytetään, vaikka se ylittäisi enimmäiskoon.
+ShellText.RedoCommittedHistoryHelp	tee uudelleen viimeisin käyttöön otettu kirjan toiminto.
 ShellText.RedoDocumentDraftEdit	Tee asiakirjan luonnosmuokkaus uudelleen
 ShellText.RedoDraftHistoryHelp	tee aktiivisen resurssin luonnosmuokkaus uudelleen · Koodilla ja Taitolla on yhteinen historia.
-ShellText.RedoRevisionTransaction	Tee vahvistettu revision toiminto uudelleen
+ShellText.RedoRevisionTransaction	Tee käyttöön otettu revision toiminto uudelleen
 ShellText.TheOriginalIsReadOnlyItHasNoEditable	Alkuperäinen on vain luku -tilassa; sillä ei ole muokattavaa luonnoshistoriaa.
-ShellText.UndoCommittedHistoryHelp	kumoa viimeisin vahvistettu kirjan toiminto.
+ShellText.UndoCommittedHistoryHelp	kumoa viimeisin käyttöön otettu kirjan toiminto.
 ShellText.UndoDocumentDraftEdit	Kumoa asiakirjan luonnosmuokkaus
 ShellText.UndoDraftHistoryHelp	kumoa aktiivisen resurssin luonnosmuokkaus · Koodilla ja Taitolla on yhteinen historia.
-ShellText.UndoRevisionTransaction	Kumoa vahvistettu revision toiminto
+ShellText.UndoRevisionTransaction	Kumoa käyttöön otettu revision toiminto
 ShellText.CompatibilityCopy	Yhteensopivuuskopio
 ShellText.CompatibilitySaveHelp	Tallenna yhteensopivuuskopio eri tiedostonimellä. Projektin alkuperäiset asetukset on suojattu päällekirjoitukselta.
 ShellText.EpubExportHelp	Ota kelvolliset luonnokset käyttöön, validoi ja vie erillinen tarkastettu EPUB-kopio. Tämä ei tallenna projektia.
 ShellText.ExportingEPUB	Viedään…
 ShellText.FileWriteRetryHelp	Viime yritys epäonnistui: {0} Yritä uudelleen, kun olet valmis.
-ShellText.ProjectHasPendingDraftsHelp	Projektissa on odottavia luonnoksia: {0}, joista {1} sisältää syntaksivirheitä. Tarkastele niitä avaamalla Odottavat luonnokset. Käytä vahvistaa lähdekoodin muutokset, ja Tallenna kirjoittaa projektin.
+ShellText.ProjectHasPendingDraftsHelp	Projektissa on odottavia luonnoksia: {0}, joista {1} sisältää syntaksivirheitä. Tarkastele niitä avaamalla Odottavat luonnokset. Käytä-komento vahvistaa lähdekoodin muutokset, ja Tallenna-komento kirjoittaa projektin.
 ShellText.ProjectSaveCommandName	{0} (projekti)
 ShellText.ProjectSaveHelp	Tallenna siirrettävä projekti ja ota kelvolliset luonnokset käyttöön. Vienti on erillinen toiminto.
 ShellText.ProjectSavedHelp	Projektissa ei ole odottavia sisällön muutoksia.
@@ -4501,7 +4501,7 @@ ShellText.Panels	Paneelit
 ShellText.RibbonDisplay	Näyttö
 ShellText.RibbonPageMarkers	Sivumerkit
 ShellText.ThereAreNoModifiedDrafts	Muokattuja luonnoksia ei ole.
-ShellText.ValidationExportBlocked	Validointivirheet estävät viennin. Tarkasta vahvistettu revisio avaamalla Validointi.
+ShellText.ValidationExportBlocked	Validointivirheet estävät viennin. Tarkasta käyttöön otettu revisio avaamalla Validointi.
 ShellText.ValidationExportRetryRequired	Validointi epäonnistui. Suorita Validointi, kun olet korjannut profiilin tai syötteen: {0}
 ShellText.View	Näkymä
 ShellText.WaitForTheCurrentFileWriteToFinish	Odota nykyisen tiedoston kirjoituksen valmistumista.
@@ -4527,16 +4527,16 @@ ShellText.FindInEPUBPanel	Etsi EPUB:stä -paneeli
 ShellText.GoToBlockingSaveOrExportError	Siirry tallennuksen tai viennin estävään virheeseen
 ShellText.HideInspector	Piilota Tarkastin
 ShellText.InspectorPanel	Tarkastin-paneeli
-ShellText.LoadSavedCompareWorkspaceLayout	Lataa tallennettu Vertaa-työtilan asettelu
-ShellText.LoadSavedEditWorkspaceLayout	Lataa tallennettu Muokkaa-työtilan asettelu
+ShellText.LoadSavedCompareWorkspaceLayout	Lataa tallennettu Vertailu-työtilan asettelu
+ShellText.LoadSavedEditWorkspaceLayout	Lataa tallennettu Muokkaus-työtilan asettelu
 ShellText.LoadSavedPDF3WayWorkspaceLayout	Lataa kolmisuuntaisen PDF-työtilan tallennettu asettelu
-ShellText.NoActiveDraftEditToRedoApplyDiscardDrafts	Ei uudelleen tehtävää aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon tekemistä uudelleen.
-ShellText.NoActiveDraftEditToUndoApplyDiscardDrafts	Ei kumottavaa aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen vahvistetun toiminnon kumoamista.
+ShellText.NoActiveDraftEditToRedoApplyDiscardDrafts	Ei uudelleen tehtävää aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen käyttöön otetun toiminnon tekemistä uudelleen.
+ShellText.NoActiveDraftEditToUndoApplyDiscardDrafts	Ei kumottavaa aktiivisen luonnoksen muokkausta. Ota luonnokset käyttöön tai hylkää ne ennen käyttöön otetun toiminnon kumoamista.
 ShellText.OpenABookSourceBeforeUsingOrSavingA	Avaa kirja ennen työtilan asettelun käyttämistä tai tallentamista.
-ShellText.OpenARevisionEPUBForTheEditLayout	Käytä Muokkaa-asettelua avaamalla EPUB.
+ShellText.OpenARevisionEPUBForTheEditLayout	Käytä Muokkaus-asettelua avaamalla EPUB.
 ShellText.OpenOriginalRevisionAndPDFSourcesForThePDF	Käytä kolmisuuntaista PDF-asettelua avaamalla alkuperäinen, revisio ja PDF.
 ShellText.PDFAlignmentPanel	PDF-kohdistus-paneeli
-ShellText.RedoActiveDraftOrCommittedTransaction	Tee aktiivinen luonnos tai vahvistettu toiminto uudelleen
+ShellText.RedoActiveDraftOrCommittedTransaction	Tee aktiivinen luonnos tai käyttöön otettu toiminto uudelleen
 ShellText.RefreshBookOutline	Päivitä kirjan jäsennys
 ShellText.ResetCurrentWorkspaceLayoutToDefaults	Palauta nykyisen työtilan oletusasettelu
 ShellText.ResizeSourceColumnsWithKeyboard	Muuta lähdepalstojen kokoa näppäimistöllä
@@ -4547,7 +4547,7 @@ ShellText.ShowAtLeastTwoSourceColumnsFirst	Näytä ensin vähintään kaksi läh
 ShellText.TheActiveResourceHasNoDraftToDiscard	Aktiivisella resurssilla ei ole hylättävää luonnosta.
 ShellText.ThreeWayPDFComparison	Kolmisuuntainen PDF-vertailu
 ShellText.TwoWayComparison	Kaksisuuntainen vertailu
-ShellText.UndoActiveDraftOrCommittedTransaction	Kumoa aktiivinen luonnos tai vahvistettu toiminto
+ShellText.UndoActiveDraftOrCommittedTransaction	Kumoa aktiivinen luonnos tai käyttöön otettu toiminto
 ShellText.ValidationPanel	Validointi-paneeli
 ShellText.DefaultLayoutRestoredSavedSlotsRetained	Oletusasettelu palautettu: {0} · tallennetut asettelut säilyivät
 ShellText.DefaultLayoutSuffix	 (oletus)
@@ -4584,7 +4584,7 @@ ShellText.SystemInterfaceLanguage	Käyttöliittymän kieli: Järjestelmä
 ShellText.EnglishInterfaceLanguage	Käyttöliittymän kieli: English
 ShellText.SerbianInterfaceLanguage	Käyttöliittymän kieli: Srpski (latinica)
 ShellText.SerbianCyrillicInterfaceLanguage	Käyttöliittymän kieli: Српски (ћирилица)
-ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0}: luonnosmuokkaus, {1} · Koodin ja Taiton yhteinen historia · vahvistettu kirja ei muuttunut
+ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged	{0}: luonnosmuokkaus, {1} · Koodin ja Taiton yhteinen historia · käyttöön otettu kirja ei muuttunut
 ShellText.Redid	Tehty uudelleen
 ShellText.Undid	Kumottu
 ShellText.CollapseRibbon	Pienennä valintanauha
@@ -4608,11 +4608,11 @@ ShellText.BookProofLicensesAndNotices	BookProofin lisenssit ja huomautukset
 ShellText.NewWorkspaceName	Oma työtila
 ShellText.WorkspaceExported	Työtila {0} viety tiedostoon {1}.
 ShellText.WorkspaceNoLongerKept	Kyseistä työtilaa ei enää säilytetä.
-ShellText.Compare	Vertaa
+ShellText.Compare	Vertailu
 ShellText.Copy	Kopioi
 ShellText.Cut	Leikkaa
 ShellText.EPUB	EPUB
-ShellText.Edit	Muokkaa
+ShellText.Edit	Muokkaus
 ShellText.File	Tiedosto
 ShellText.SelectAll	Valitse kaikki
 ShellText.Source	Lähdekoodi
@@ -4679,7 +4679,7 @@ SourceEditingText.AppliesToThisTargetAndItsDescendantsInThis	Koskee tätä kohde
 SourceEditingText.ApplyAttributes	Käytä määritteitä
 SourceEditingText.ApplyLanguageToTarget	Aseta kieli kohteelle
 SourceEditingText.ApplyToTarget	Käytä kohteeseen
-SourceEditingText.AttributesExplanation	Muuta, poista tai lisää määritteitä, jotka käytössä oleva profiili sallii. Muutettu tunnus päivittyy kaikkiin siihen osoittaviin linkkeihin ja viittauksiin. Käytössä olevaa tunnusta ei voi poistaa, ja tunnukset pysyvät yksilöllisinä. Käyttöönotto vahvistaa odottavat luonnokset ja tämän muutoksen yhtenä toimintona, jonka voi kumota.
+SourceEditingText.AttributesExplanation	Muuta, poista tai lisää määritteitä, jotka käytössä oleva profiili sallii. Muutettu tunnus päivittyy kaikkiin siihen osoittaviin linkkeihin ja viittauksiin. Käytössä olevaa tunnusta ei voi poistaa, ja tunnukset pysyvät yksilöllisinä. Käytä-komento ottaa odottavat luonnokset ja tämän muutoksen käyttöön yhtenä toimintona, jonka voi kumota.
 SourceEditingText.AttributesOfElement	Elementin <{0}> määritteet
 SourceEditingText.BCP47LanguageTag	BCP 47 -kielitunnus
 SourceEditingText.ChooseALanguageSetting	Valitse kieliasetus.
@@ -4713,7 +4713,7 @@ SourceEditingText.LanguageValidationError	Kielen validointivirhe
 SourceEditingText.NewAttributeValue	Arvo
 SourceEditingText.NoLanguageDeclared	ei määritelty
 SourceEditingText.PreviewCleanHTML	Esikatsele HTML:n siivous
-SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	Ehdotettuja muokkauksia: {0} · tekstisolmut eivät muutu · elementtejä ei poisteta eikä järjestetä uudelleen. Luokkamääritteet ja korostustagit voivat vaikuttaa CSS:n osumiin, saavutettavuuden semantiikkaan ja ulkoasuun. Tarkasta tarkka lähdekoodi alta. Vahvistettu EPUB ei muutu, ennen kuin luonnokset otetaan käyttöön.
+SourceEditingText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr	Ehdotettuja muokkauksia: {0} · tekstisolmut eivät muutu · elementtejä ei poisteta eikä järjestetä uudelleen. Luokkamääritteet ja korostustagit voivat vaikuttaa CSS:n osumiin, saavutettavuuden semantiikkaan ja ulkoasuun. Tarkasta tarkka lähdekoodi alta. Käyttöön otettu EPUB ei muutu, ennen kuin valitset Käytä luonnoksia.
 SourceEditingText.ProposedXhtmlSource	Ehdotettu XHTML-lähdekoodi
 SourceEditingText.RemoveAttribute	Poista
 SourceEditingText.RemoveEmptyClassAttributes	Poista tyhjät class-määritteet
@@ -4724,7 +4724,7 @@ SourceEditingText.RibbonBookLanguages	Kirjan kielet
 SourceEditingText.RibbonDetectLanguage	Tunnista kieli
 SourceEditingText.SerbianCyrillic	Serbia (kyrillinen)
 SourceEditingText.SerbianLatin	Serbia (latinalainen)
-SourceEditingText.SetBothLangAndXmlLangOnThisTarget	Aseta tälle kohteelle sekä lang että xml:lang. Kielitunnuksen kirjainkoko yhtenäistetään.
+SourceEditingText.SetBothLangAndXmlLangOnThisTarget	Aseta tälle kohteelle sekä lang että xml:lang. Kielitunnuksen kirjainkoko normalisoidaan.
 SourceEditingText.SetBothLanguageAttributesToEmptyExplicitlyMarkingThis	Aseta molemmat kielimääritteet tyhjiksi, jolloin kohteen kieli merkitään tuntemattomaksi.
 SourceEditingText.Source3	{0}{1} · lähdekoodi {2}:{3}
 SourceEditingText.SourceFormattingHelp	Tarkasta muutokset ennen käyttöönottoa. Tekijän tyylejä käyttävien asiakirjojen teksti ja muu tyhjämerkeille herkkä sisältö säilyvät ennallaan.
@@ -4784,10 +4784,10 @@ SourceEditingText.After	Jälkeen
 SourceEditingText.After2	Jälkeen · {0}
 SourceEditingText.Before	Ennen
 SourceEditingText.Before2	Ennen · {0}
-SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	Osumia {0} · tiedostoja {1} · Ennen / Jälkeen · korvausteksti sellaisenaan (ei säännöllisen lausekkeen korvauksia)\nMuutokset jäävät lähdekoodin luonnoksiksi. Kumoa korvaus palauttaa koko joukon; Käytä luonnoksia vahvistaa sen.
+SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex	Osumia {0} · tiedostoja {1} · Ennen / Jälkeen · korvausteksti sellaisenaan (ei säännöllisen lausekkeen korvauksia)\nMuutokset jäävät lähdekoodin luonnoksiksi. Kumoa korvaus -komento palauttaa koko joukon; Käytä luonnoksia -komento ottaa sen käyttöön.
 SourceEditingText.PreviewReplacement	Esikatsele korvaus
-SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	Korvaa kaikki edellyttää täydellisiä tuloksia: ei katkaistuja tuloksia, ohitettuja resursseja eikä osumia, jotka ylittävät tiedostojen rajat tai joille ei löydy paikkaa. Rajaa hakua ja yritä uudelleen.
-SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	Korvattuja osumia: {0}, revision luonnostiedostoja: {1} · Kumoa korvaus palauttaa koko joukon
+SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources	Korvaa kaikki -komento edellyttää täydellisiä tuloksia: ei katkaistuja tuloksia, ohitettuja resursseja eikä osumia, jotka ylittävät tiedostojen rajat tai joille ei löydy paikkaa. Rajaa hakua ja yritä uudelleen.
+SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores	Korvattuja osumia: {0}, revision luonnostiedostoja: {1} · Kumoa korvaus -komento palauttaa koko joukon
 SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained	Joukkokorvaus kumottu · muut luonnokset säilyivät
 SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing	Suorita Etsi nykyisessä istunnossa ennen korvaamista.
 SourceEditingText.CleanupEditsPlacedInTheActiveDraft	Aktiiviseen luonnokseen tehtyjä siivousmuokkauksia: {0} · {1} kumoaa tämän muokkauksen
@@ -4795,7 +4795,7 @@ SourceEditingText.CollectingLocalXHTMLSuggestions	Kerätään paikallisia XHTML-
 SourceEditingText.LanguageDocumentTarget	Nykyinen HTML-asiakirja
 SourceEditingText.LanguageEditCanceled	Kielen muokkaus peruutettu.
 SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry	Kielen kohde muuttui. Valitse nykyinen kohde ja yritä uudelleen.
-SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	{0}: kieli päivitetty aktiiviseen luonnokseen · Kumoa palauttaa sen
+SourceEditingText.LanguageUpdatedInTheActiveDraftUndoRestoresIt	{0}: kieli päivitetty aktiiviseen luonnokseen · Kumoa-komento palauttaa sen
 SourceEditingText.LocalSuggestionsEnterTabInsertsEscapeCancels	{0} · paikallisia ehdotuksia {1}{2} · Enter/Sarkain lisää, Esc peruuttaa
 SourceEditingText.NoCleanupChangesSelected	Siivousmuutoksia ei ole valittu
 SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext	Tässä lähdekoodin kohdassa ei ole paikallisia XHTML-täydennyksiä
@@ -4818,11 +4818,11 @@ SourceEditingText.EditableDraft	Muokattava luonnos
 SourceEditingText.ReadOnlyCodeHelpPrefix	Lähdekoodi on vain luku -tilassa. Tekstiä voi valita ja kopioida, mutta kirjan sisältöä ei voi muokata tässä. 
 SourceEditingText.SourceEditorIdentity	{0}, lähdekoodi · {1} · {2}
 SourceEditingText.SourceLineOverviewNavigation	{0} · {1} · lähdekoodin rivi {2} · siirtyminen yleiskuvassa
-SourceEditingText.CommittedSource	Vahvistettu lähdekoodi
+SourceEditingText.CommittedSource	Käyttöön otettu lähdekoodi
 SourceEditingText.SourceDiagnosticIdentity	{0} · {1} · {2} · {3}:{4} · {5} · {6}
 SourceEditingText.SourceFindingIdentity	{0} · {1}
 SourceEditingText.SourceSyntaxDiagnostics	Lähdekoodin syntaksivirheet
-SourceEditingText.SourceSyntaxErrorsSelectToOpenTheExactRange	Lähdekoodin virheet ja varoitukset · avaa tarkka alue valitsemalla. Luonnos- ja Vahvistettu-merkinnät kertovat, mikä teksti tarkistettiin; profiilin tarkistukset ovat erikseen.
+SourceEditingText.SourceSyntaxErrorsSelectToOpenTheExactRange	Lähdekoodin virheet ja varoitukset · avaa tarkka alue valitsemalla. Merkinnät Luonnos ja Käyttöön otettu kertovat, mikä teksti tarkistettiin; profiilin tarkistukset ovat erikseen.
 SourceEditingText.RibbonDrafts	Luonnokset
 SourceEditingText.RibbonEditHtml	Muokkaa HTML:ää
 SourceEditingText.RibbonSourceEditor	Lähdekoodieditori
@@ -4905,12 +4905,12 @@ SourceEditingText.RibbonSourceOperationScope	Lähdekooditoiminnon laajuus
 SourceEditingText.CompleteWhileTypingCommand	Täydennä kirjoitettaessa
 SourceEditingText.CompletionOfferedWhileTyping	Täydennyksiä tarjotaan tageja ja määritteitä kirjoitettaessa.
 SourceEditingText.CompletionOnRequestOnly	Täydennyksiä tarjotaan vain pyydettäessä.
-SourceModelErrors.InlineFormattingChange	Tekstinsisäisen muotoilun vaihto
+SourceModelErrors.InlineFormattingChange	Tekstimuotoilun vaihto
 SourceModelErrors.InlineFormattingRequiresBodyText	Valitse tuettua XHTML:n leipätekstiä merkintäkoodia katkaisematta.
 SourceModelErrors.InlineFormattingSplitsAnEntity	Valinta katkaisee XML-merkkiviittauksen. Valitse koko merkki.
 SourceModelErrors.InvalidLanguageTag	Anna oikein muodostettu BCP 47 -kielitunnus, esimerkiksi sr-Latn, sr-Cyrl tai en-GB. Jos kieliasetus on tyhjä, käytä valintaa Peri tai Tuntematon.
 SourceModelErrors.LanguageTagLengthLimit	Kielitunnuksessa voi olla enintään {0} merkkiä.
-SourceModelErrors.OptimizationNormalizeClasses	Yhtenäistä luodut muotoiluluokat
+SourceModelErrors.OptimizationNormalizeClasses	Normalisoi luodut muotoiluluokat
 SourceModelErrors.RemoveClosingTag	Poista lopputagi
 SourceModelErrors.RemoveOpeningTag	Poista alkutagi
 SourceModelErrors.SelectTextForInlineFormatting	Valitse ensin muotoiltava teksti.
@@ -4951,7 +4951,7 @@ StyleEngineErrors.SelectAnXHTMLParagraph	Valitse XHTML-kappale.
 StyleEngineErrors.SelectDirectFormattingProperties	Valitse vähintään yksi tuettu suoran muotoilun ominaisuus, jolla on arvo.
 StyleEngineErrors.StyleNameAlreadyUsed	Toisella tyylillä on jo nimi {0}.
 StyleEngineErrors.StyleNameAndIdLimits	Tyylillä on oltava pysyvä tunnus ja nimi, jossa on enintään {0} merkkiä.
-StyleEngineErrors.StyleUpdateAppearanceUnavailable	Tuetulla CSS-mallilla ei voitu varmistaa, että ulkoasu säilyy samana paikallisten ohitusten siivouksessa. Muutoksia ei vahvistettu.
+StyleEngineErrors.StyleUpdateAppearanceUnavailable	Tuetulla CSS-mallilla ei voitu varmistaa, että ulkoasu säilyy samana paikallisten ohitusten siivouksessa. Muutoksia ei otettu käyttöön.
 StyleEngineErrors.StyleUpdateTargetChanged	Valittu sisältö tai nimetty tyyli muuttui päivitystä valmisteltaessa. Esikatsele nykyinen valinta uudelleen.
 StyleEngineErrors.SubtitleStyle	Alaotsikko
 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts	Asiakirja muuttui tyyliä käytettäessä. Luonnokset säilytettiin. Valitse kappale ja yritä uudelleen.
@@ -5019,7 +5019,7 @@ TypographyErrors.TypographyStraightApostrophe	Suora heittomerkki
 TypographyErrors.TypographyStraightQuote	Suora lainausmerkki
 TypographyErrors.TypographyThreeDots	Kolme pistettä
 TypographyErrors.UnsupportedAuthorCharacter	Valitse sitova välilyönti tai tavutusvihje.
-TypographyErrors.WhitespaceNormalizationChange	Yhtenäistä tyhjämerkit
+TypographyErrors.WhitespaceNormalizationChange	Normalisoi tyhjämerkit
 UiText.ABundledLicenseIsMissing	Mukana toimitettu lisenssi puuttuu.
 UiText.AppearanceLocalProcessing	Ulkoasu: {0} · käsitellään paikallisesti
 UiText.ApplicationName	BookProof
@@ -5044,7 +5044,7 @@ UiText.DiscardThisDraft	Hylkää tämä luonnos
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Näytä asiakirjan paperi tummana muuttamatta kirjan värejä tai skannattua PDF:ää.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Asiakirjat
-UiText.DraftComparisonHelp	Tämä muokattu ruutu näyttää luonnoksensa tai viimeisen kelvollisen esikatselun ilman vahvistettuja eromerkintöjä. Vertailu ja Muutokset käyttävät vahvistettuja lähdekoodeja.
+UiText.DraftComparisonHelp	Tämä muokattu ruutu näyttää luonnoksensa tai viimeisen kelvollisen esikatselun ilman käyttöön otetun sisällön eromerkintöjä. Vertailu ja Muutokset käyttävät käyttöön otettuja lähdekoodeja.
 UiText.EditableSharedDraft	Muokattava · yhteinen luonnos
 UiText.Fonts	Fontit
 UiText.Help	Ohje
@@ -5087,7 +5087,7 @@ UiText.ResourceOpenedWithoutRangeSuffix	 · resurssi avattu; tarkkaa aluetta ei 
 UiText.RevisedEpubSourceHeader	KORJATTU EPUB
 UiText.SaveFileTitle	Tallenna nimellä
 UiText.SaveProjectThenClose	Tallenna projekti ja sulje
-UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	Tallennetaanko nykyinen projekti ennen jatkamista? Tallenna sisältää kaikki lähdekoodin luonnokset. Hylkää hylkää kaikki käyttöön ottamattomat lähdekoodin luonnokset avoimista ja taustalla olevista tiedostoista. Peruuta säilyttää nykyisen istunnon.
+UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll	Tallennetaanko nykyinen projekti ennen jatkamista? Tallenna-painike tallentaa myös kaikki lähdekoodin luonnokset. Hylkää-painike hylkää kaikki käyttöön ottamattomat lähdekoodin luonnokset avoimista ja taustalla olevista tiedostoista. Peruuta-painike säilyttää nykyisen istunnon.
 UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace	Tallennetaanko nykyinen projekti ennen PDF:n korvaamista? Korvaa tallentamatta säilyttää kaikki kirjan luonnokset, mutta nollaa kalibroinnin ja PDF-varmennukset uutta skannausta varten.
 UiText.ShowDocumentPages	Jaa kirja painettuihin sivuihin sen omien sivumerkkien kohdalta; kirja, jossa ei ole merkkejä, pysyy yhtenä arkkina
 UiText.ShowTheOptionalRuler	Näytä valinnainen viivain
@@ -5102,9 +5102,9 @@ UiText.SourceSelectedLanguageMenu	Valitun elementin kieli…
 UiText.StartOpenBook	Aloita avaamalla EPUB
 UiText.TheBookProofMarkHasNoVectorPath	BookProof-merkillä ei ole vektoripolkua.
 UiText.TheBookProofMarkMustUseItsCanonical24Unit	BookProof-merkin on käytettävä vakiomuotoista 24 yksikön viewBox-aluetta.
-UiText.TheSerbianInterfaceCatalogIsMissing	Serbiankielinen käyttöliittymäluettelo puuttuu tästä koontiversiosta.
-UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\nTässä asiakirjassa on luonnos, jota ei ole otettu käyttöön. Tallenna projekti sisältää kaikki avoimet luonnokset. Hylkää koskee vain tätä luonnosta. Sulkeminen ei koskaan poista resurssia EPUB:stä.
-UiText.ThisFindingDescribesCommittedContentItsSourceHasA	Tämä havainto kuvaa vahvistettua sisältöä, mutta sen lähdekoodissa on odottava luonnos. Ota luonnos käyttöön tai hylkää se ja suorita Validointi, tai käytä lähdekoodin nykyisiä syntaksivirheitä.
+UiText.TheSerbianInterfaceCatalogIsMissing	Serbiankielinen käyttöliittymäluettelo puuttuu tästä ohjelmaversiosta.
+UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes	{0} · {1}\n\nTässä asiakirjassa on luonnos, jota ei ole otettu käyttöön. Tallenna projekti -komento tallentaa myös kaikki avoimet luonnokset. Hylkää-painike koskee vain tätä luonnosta. Sulkeminen ei koskaan poista resurssia EPUB:stä.
+UiText.ThisFindingDescribesCommittedContentItsSourceHasA	Tämä havainto kuvaa käyttöön otettua sisältöä, mutta sen lähdekoodissa on odottava luonnos. Ota luonnos käyttöön tai hylkää se ja suorita Validointi, tai käytä lähdekoodin nykyisiä syntaksivirheitä.
 UiText.UnhandledNonExceptionObject	Käsittelemätön objekti, joka ei ole Exception: {0}
 UiText.Utf8	UTF-8
 UiText.Utf8OnApply	UTF-8 käyttöönotossa
@@ -5156,8 +5156,8 @@ UiText.RemoveSourceTitle	Poistetaanko {0} projektista?
 UiText.ZoteroUpdateRecordsTitle	Päivitä tietueet Zoterosta
 UiText.LineHeight	Rivikorkeus
 UiText.ComparisonNeedsAnOriginal	Valitse alkuperäinen kirja tai PDF, johon revisiota verrataan
-UiText.WorkspaceEditTitle	Muokkaa
-UiText.WorkspaceCompareTitle	Vertaa
+UiText.WorkspaceEditTitle	Muokkaus
+UiText.WorkspaceCompareTitle	Vertailu
 UiText.WorkspaceReadingTitle	Lukeminen
 UiText.WorkspacePrintTitle	Tulostus / ladonta
 UiText.WorkspaceStructureTitle	Rakenne
@@ -5170,7 +5170,7 @@ UiText.WorkspaceAutomationTitle	Automaatio
 UiText.WorkspaceDesignerTitle	Työtilan suunnittelu
 UiText.WorkspaceCommandTitle	Työtila {0}
 UiText.WorkspaceAlreadyOpen	Työtila {0} on jo avoinna.
-UiText.FileReferencesListed	Etsi luettelee paikat, joissa revisio mainitsee tiedoston {0}. Paikkoja: {1}.
+UiText.FileReferencesListed	Etsi-toiminto luettelee paikat, joissa revisio mainitsee tiedoston {0}. Paikkoja: {1}.
 UiText.InvalidSearchRegistration	Virheellinen tai toistuva hakuluokka {0}.
 UiText.InvalidMenuRegistration	Virheellinen tai toistuva sovellusvalikon rekisteröinti: {0}.
 UiText.InvalidRibbonRegistration	Virheellinen tai toistuva valintanauhan rekisteröinti: {0}.
@@ -5179,7 +5179,7 @@ UiText.WorkspaceCollisionQuestion	Työtila, jonka nimi on {0} tai jolla on sama 
 UiText.ReplaceWorkspace	Korvaa
 UiText.KeepBothWorkspaces	Säilytä molemmat
 UiText.CompleteWhileTypingHelp	Tarjoa XHTML-nimiä, määritteitä, luokkia, tunnuksia ja linkkejä tagia kirjoitettaessa. Mitään ei lisätä ennen ehdotuksen valitsemista; {0}+välilyönti pyytää aina ehdotuksia.
-UiText.MacLaunchReadme	Ensimmäinen käynnistys macOS:ssä: suorita BookProof.sh Päätteessä. Tällä koontiversiolla ei ole Apple Developer ID -allekirjoitusta, eikä Apple ole notarisoinut sitä. macOS voi väittää ladattua allekirjoittamatonta ohjelmaa vaurioituneeksi. Käynnistin tarkistaa kaikki paketin ohjelmatiedostot ja kysyy sitten, poistetaanko karanteeni vain tästä BookProof.app-ohjelmasta. Hyväksy vain lataus, jonka lähteeseen luotat. Hyväksymisen jälkeen BookProof.app avautuu normaalisti.
+UiText.MacLaunchReadme	Ensimmäinen käynnistys macOS:ssä: suorita BookProof.sh Päätteessä. Tällä ohjelmaversiolla ei ole Apple Developer ID -allekirjoitusta, eikä Apple ole notarisoinut sitä. macOS voi väittää ladattua allekirjoittamatonta ohjelmaa vaurioituneeksi. Käynnistin tarkistaa kaikki paketin ohjelmatiedostot ja kysyy sitten, poistetaanko karanteeni vain tästä BookProof.app-ohjelmasta. Hyväksy vain lataus, jonka lähteeseen luotat. Hyväksymisen jälkeen BookProof.app avautuu normaalisti.
 UiText.PrintGroupProfile	Profiili
 UiText.PrintGroupPageSetup	Sivun asetukset
 UiText.PrintGroupBinding	Sidonta
@@ -5291,7 +5291,7 @@ ValidationErrors.ProfileFindingsAndMore	{0} ja {1} muuta
 ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges	Käytössä oleva validointiprofiili ei salli seuraavia: {0}. Muokkaa luonnoksia tai muuta profiilia itse; luonnokset säilytettiin.
 ValidationErrors.TheDraftsWouldBreakTheBook	Näiden luonnosten käyttöönotto aiheuttaisi seuraavat virheet: {0}. Korjaa luonnokset; ne säilytettiin, eikä kirja muuttunut.
 ValidationErrors.TheValidationProfileIsMissing	Validointiprofiilista puuttuu {0}.
-ValidationErrors.UnknownInlineFormatting	Kopioidussa tekstinsisäisessä muotoilussa on merkintä, jota ei tueta.
+ValidationErrors.UnknownInlineFormatting	Kopioidussa tekstimuotoilussa on merkintä, jota ei tueta.
 WorkspaceModelErrors.AutocorrectListNeedsThreeColumns	Jokaisella korvausrivillä on oltava täsmälleen kolme sarkaimin eroteltua saraketta.
 WorkspaceModelErrors.ConflictingAutocorrectRule	Sanalla {0} on ristiriitaisia korvauksia kielelle {1}.
 WorkspaceModelErrors.DrawOnTextToAddInk	Lisää mustetta piirtämällä kappaleen päälle.
@@ -5301,7 +5301,7 @@ WorkspaceModelErrors.InvalidProofingTerm	Anna termi, jossa on kirjaimia.
 WorkspaceModelErrors.InvalidTypographyOptions	Typografian korjausasetukset eivät kelpaa.
 WorkspaceModelErrors.InvalidTypographySubstitution	Anna malli, joka ei ole tyhjä, ja kelvollinen korvaus muodossa vanha => uusi.
 WorkspaceModelErrors.ProofingReplacementNotOffered	Havainto ei tarjoa tätä korvausta.
-WorkspaceModelErrors.SelectTextToAnnotate	Valitse ensin teksti, johon merkintä tulee.
+WorkspaceModelErrors.SelectTextToAnnotate	Valitse ensin teksti, johon merkintä lisätään.
 WorkspaceModelErrors.SelectTypographyCorrections	Valitse vähintään yksi korjaus ennen esikatselua.
 WorkspaceModelErrors.TypographyLanguageRequired	Valitse kelvollinen kielitunnus lainausmerkkien, sanojen sitomisen tai OCR:n korjauksia varten.
 ZoteroDesktopErrors.CredentialStoreRefused	Järjestelmän tunnistetietojen tallennustila hylkäsi pyynnön tai epäonnistui.
@@ -5381,7 +5381,7 @@ ZoteroUiText.ZoteroWebNoStoredKey	Zoteron verkko-API:n avainta ei ole tallennett
 ZoteroUiText.ZoteroWebConnectFirst	Yhdistä ensin Zoteron verkko-API.
 ZoteroUiText.ZoteroWebDesktopOnly	Zoteron verkko-API:n voi yhdistää vain työpöytäsovelluksessa.
 ZoteroUiText.ZoteroMetadataNoRecords	Projektissa ei ole Zoterosta luettuja tietueita.
-ZoteroUiText.ZoteroMetadataSummary	Muuttunut Zoterossa: {0}; ennallaan: {1}; ei enää kirjastossaan: {2}; lukematta: {3}. Päivitä korvaa vain muuttuneet tietueet yhtenä toimintona, jonka voi kumota, ja säilyttää muut tallennetussa muodossa.
+ZoteroUiText.ZoteroMetadataSummary	Muuttunut Zoterossa: {0}; ennallaan: {1}; ei enää kirjastossaan: {2}; lukematta: {3}. Päivitä-komento korvaa vain muuttuneet tietueet yhtenä toimintona, jonka voi kumota, ja säilyttää muut tallennetussa muodossa.
 ZoteroUiText.ZoteroMetadataRecords	Projektin tietueet
 ZoteroUiText.ZoteroMetadataUpdate	Päivitä
 ZoteroUiText.ZoteroMetadataUpdateCount	Päivitä ({0})
@@ -5389,7 +5389,7 @@ ZoteroUiText.ZoteroMetadataChanged	muuttunut Zoterossa: {0}
 ZoteroUiText.ZoteroMetadataUnchanged	ennallaan
 ZoteroUiText.ZoteroMetadataMissing	ei enää Zotero-kirjastossaan; tallennettu tietue säilyy
 ZoteroUiText.ZoteroMetadataUnavailable	ei luettu, koska sen kirjastoa ei voitu lukea; tallennettu tietue säilyy
-ZoteroUiText.ZoteroMetadataUpdated	Zoterosta päivitettyjä tietueita: {0}; siellä ei enää olevia: {1}, lukematta: {2}; nämä säilyivät tallennetussa muodossa. Päivitä muodostaa lähdeviittaukset uudelleen.
+ZoteroUiText.ZoteroMetadataUpdated	Zoterosta päivitettyjä tietueita: {0}; siellä ei enää olevia: {1}, lukematta: {2}; nämä säilyivät tallennetussa muodossa. Päivitä-komento muodostaa lähdeviittaukset uudelleen.
 ZoteroUiText.ZoteroFieldType	tyyppi
 ZoteroUiText.ZoteroFieldTitle	nimi
 ZoteroUiText.ZoteroFieldDate	päiväys

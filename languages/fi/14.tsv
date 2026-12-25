@@ -71,7 +71,7 @@
 3971	Valitse yksi tai useampi muutos Muutokset-luettelosta. Ctrl- tai Shift-näppäin lisää valintaan.
 3972	Avaa molemmat kirjat ja anna vertailun valmistua ennen tarkastusraportin vientiä.
 3973	Yhtenäinen typografia
-3974	Jos haluat käyttää yhtenäistä typografiaa molemmissa Taitto-ruuduissa, avaa Vertaa-työtila.
+3974	Jos haluat käyttää yhtenäistä typografiaa molemmissa Taitto-ruuduissa, avaa Vertailu-työtila.
 3975	Valitse työtilalle .bpworkspace-tiedosto.
 3976	{0} ({1})
 3977	Työtilatiedostoa ei voi lukea.
@@ -129,7 +129,7 @@
 4029	Korvausluettelot…
 4030	Automaattinen korjaus
 4031	Korjaa OCR-virheet
-4032	Yhtenäistä typografia
+4032	Normalisoi typografia
 4033	Siivous
 4034	Valinnat…
 4035	Tekstin siivous
@@ -222,7 +222,7 @@
 4122	Muokkaa taulukkotekstiä
 4123	Paluulinkin nimiö
 4124	Alaviitteen teksti
-4125	Luo tai muokkaa viitteen viittausta, tekstiä ja molemminsuuntaisia paluulinkkejä yhdessä. Kelvolliset odottavat luonnokset otetaan ensin käyttöön erikseen kumottavana toimintona. Olemassa oleva tekstinsisäinen muotoilu ja tunnukset säilyvät.
+4125	Luo tai muokkaa viitteen viittausta, tekstiä ja molemminsuuntaisia paluulinkkejä yhdessä. Kelvolliset odottavat luonnokset otetaan ensin käyttöön erikseen kumottavana toimintona. Olemassa oleva tekstimuotoilu ja tunnukset säilyvät.
 4126	Numerot noudattavat kirjan lukemisjärjestystä. Viite, johon viitataan useasti, pitää yhden numeron, ja sen paluulinkit näyttävät sen. Jos haluat säilyttää nimiön, poista rivin valinta. Symboleja, joissa ei ole numeroita, ei koskaan muuteta.
 4127	{0}: {1} → {2} (paluulinkkejä {3})
 4128	Numeroituja viittauksia lukemisjärjestyksessä: {0}; muuttuvia nimiöitä: {1}.
@@ -294,7 +294,7 @@
 4194	Tiedoston {1} hakemisto on ajan tasalla. Kohtia: {0}.
 4195	Hakemiston kohdat
 4196	Kirjassa ei ole merkittyjä hakemistotermejä. Merkitse ensin termejä komennolla Merkitse hakemistoon.
-4197	Poistetaanko viittaus {0}? Se on viimeinen viittaus viitteeseensä, joten myös viitteen teksti poistetaan tiedostosta {1}: ”{2}”. Kumoa palauttaa molemmat.
+4197	Poistetaanko viittaus {0}? Se on viimeinen viittaus viitteeseensä, joten myös viitteen teksti poistetaan tiedostosta {1}: ”{2}”. Kumoa-komento palauttaa molemmat.
 4198	Poistetaanko viittaus {0} ja sen paluulinkki? Viitteen teksti säilyy muita viittauksia varten (niitä on {1}).
 4199	Lisää hakemisto
 4200	Käytössä oleva validointiprofiili ei salli pyydettyä kuvaelementtiä tai sen määritteitä.

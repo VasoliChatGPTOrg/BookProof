@@ -2,7 +2,7 @@
 602	{0} – tässä kirjassa
 603	{0} – yleinen CSS-perhe
 604	{0} – ei asennettu
-605	Vain aktiivinen kirjalähde. Näkymän pikselit ohjaavat lukunäkymän mittoja, eivät painettuja sivunumeroita tai vietävää CSS:ää.
+605	Vain aktiivinen kirjalähde. Näkymän pikselit ohjaavat lukunäkymän mittoja, eivät painettujen sivujen nimiöitä tai vietävää CSS:ää.
 606	Käytä näkymää
 607	Kirjan fontti
 608	EPUB:n typografia
@@ -22,7 +22,7 @@
 622	Noudata kirjan CSS:ää
 623	Fontti
 624	Korosta vastaavat XML-tagit / CSS-sulkeet
-625	Sisennyksen sarakkeet · Tab / Vaihto+Tab muokkaa luonnosta
+625	Sisennyksen sarakkeet · Sarkain / Vaihto+Sarkain muokkaa luonnosta
 626	Tasaa molemmat reunat
 627	Tasalevyinen
 628	Neutraali oikoluku
@@ -142,7 +142,7 @@
 742	Aktiivinen näkymä. 
 743	 (aktiivinen)
 744	Näytä nykyinen resurssi lähdekoodina.
-745	Esikatsele kirja tuetulla typografialla ja väreillä. Koko XHTML ja CSS näkyvät Koodi- tai Jaettu-näkymässä. Kirjan skriptejä ei suoriteta Taitossa.
+745	Esikatsele kirja tuetulla typografialla ja väreillä. Koko XHTML ja CSS näkyvät Koodi- tai Jaettu-näkymässä. Kirjan komentosarjoja ei suoriteta Taitossa.
 746	 Valitse ensin HTML-resurssi.
 747	Näytä nykyisen HTML:n Koodi ja Taitto linkitettyinä.
 748	{0}-näkymä{1}
@@ -154,7 +154,7 @@
 754	Sulje nykyinen asiakirjavälilehti
 755	Koodi- ja Jaettu-näkymien asetukset päivitettiin
 756	Koodinäkymä: HTML XML CSS
-757	Vertailu lukee kokonaisia kirjoja XHTML-tiedostojen rajojen yli. Jos haluat nähdä vain nykyisen HTML-resurssin, siirry Muokkaus-työtilaan.
+757	Vertailu-työtila lukee kokonaisia kirjoja XHTML-tiedostojen rajojen yli. Jos haluat nähdä vain nykyisen HTML-resurssin, siirry Muokkaus-työtilaan.
 758	Jatkuva asettelu
 759	Nykyinen HTML-tiedosto
 760	Taittonäkymä · XHTML-esikatselu
@@ -169,7 +169,7 @@
 769	Siirrä nykyinen asiakirjavälilehti oikealle
 770	Välilehteä voi siirtää vain kiinnittämättömien paikkojen välillä.
 771	Seuraava asiakirjavälilehti
-772	OCR-eromerkit näyttävät vertailun; siirry Vertailuun.
+772	OCR-eromerkit näyttävät vertailun; siirry Vertailu-työtilaan.
 773	OCR-eromerkit näkyvät Taitto- ja Jaettu-näkymässä.
 774	Avaa toinen asiakirja, niin voit vaihtaa välilehteä.
 775	Piilota sivunvaihdot

@@ -31,11 +31,11 @@
 4231	Päivitä lähdekoodin kuva
 4232	Päivitä lähdekoodin linkki
 4233	Lähdekoodi, valinta, kohteiden luonnokset tai profiili muuttui. Avaa linkkieditori uudelleen nykyiselle sisällölle.
-4234	Linkki päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkintäkoodin.
+4234	Linkki päivitetty aktiiviseen luonnokseen. Kumoa-komento palauttaa aiemman merkintäkoodin.
 4235	Lähdekoodi, valinta, resurssit tai validointiprofiili muuttui. Avaa kuvaeditori uudelleen nykyiselle sisällölle.
-4236	Kuva ja manifesti päivitetty yhtenä toimintona. Kumoa palauttaa edeltävän lähdekoodin.
-4237	Kuvan määritteet päivitetty aktiiviseen luonnokseen. Kumoa palauttaa aiemman merkintäkoodin.
-4238	Taulukko päivitetty aktiiviseen luonnokseen. Kumoa palauttaa sen aiemman sisällön ja rakenteen.
+4236	Kuva ja manifesti päivitetty yhtenä toimintona. Kumoa-komento palauttaa edeltävän lähdekoodin.
+4237	Kuvan määritteet päivitetty aktiiviseen luonnokseen. Kumoa-komento palauttaa aiemman merkintäkoodin.
+4238	Taulukko päivitetty aktiiviseen luonnokseen. Kumoa-komento palauttaa sen aiemman sisällön ja rakenteen.
 4239	Lähdekoodi, valinta tai validointiprofiili muuttui. Avaa taulukkoeditori uudelleen nykyiselle sisällölle.
 4240	Kuvan tasaus otettu käyttöön.
 4241	Ristiviittaus kohteeseen {0} lisätty luonnokseen.
@@ -53,7 +53,7 @@
 4253	Alaviitteet numeroitu uudelleen. Asiakirjoja: {0}.
 4254	Poista alaviite
 4255	Poistetaanko valittu taulukko riveineen ja taulukkoteksteineen?
-4256	Luettelon rakenne päivitetty yhteiseen luonnokseen. Sen voi kumota; vahvista se valitsemalla Käytä.
+4256	Luettelon rakenne päivitetty yhteiseen luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.
 4257	Avaa skannattu PDF ja kalibroi sen sivut ennen PDF-sivun käyttämistä merkissä.
 4258	PDF-sivulla {0} ei ole kalibroitua painettua nimiötä. Kalibroi se ennen merkin lisäämistä sivulta.
 4259	PDF-sivua {0} vastaa useita painettuja nimiöitä. Valitse nimiö merkkieditorissa.
@@ -64,7 +64,7 @@
 4264	Poista kuva
 4265	Valittu kuva poistettu
 4266	Valittu taulukko poistettu
-4267	Temaattinen katkos lisätty luonnokseen; Kumoa poistaa sen ja mahdollisen kappaleen jaon.
+4267	Temaattinen katkos lisätty luonnokseen; Kumoa-komento poistaa sen ja mahdollisen kappaleen jaon.
 4268	Luettelomerkit
 4269	Numeroitu luettelo
 4270	Sisennä luettelon kohtia
@@ -118,7 +118,7 @@
 4318	Mukauta työtilaa ja valintanauhaa
 4319	Päätä myöhemmin
 4320	Hylkää kaikki versiot
-4321	Luonnosmerkki tarkoittaa, että lähdekoodin muokkauksia ei ole vielä otettu käyttöön. Käytä vahvistaa validoinnin jälkeen kaikki revision odottavat luonnokset, myös CSS:n ja taustalla olevat välilehdet. Tallenna kirjoittaa projektin, ja Vie kirjoittaa kopion revisiosta. Luonnoksen käyttöönotto ei tallenna projektia.
+4321	Luonnosmerkki tarkoittaa, että lähdekoodin muokkauksia ei ole vielä otettu käyttöön. Käytä-komento ottaa validoinnin jälkeen käyttöön kaikki revision odottavat luonnokset, myös CSS:n ja taustalla olevat välilehdet. Tallenna-komento kirjoittaa projektin, ja Vie-komento kirjoittaa kopion revisiosta. Luonnoksen käyttöönotto ei tallenna projektia.
 4322	Avoimet revision lähdekoodit
 4323	syntaksivirheitä
 4324	ei syntaksivirheitä
@@ -129,9 +129,9 @@
 4329	Aktiivinen lähdekoodin luonnos: {0}
 4330	Historiassa ei ole käytettävissä olevaa vaihetta.
 4331	luonnos, jossa on syntaksivirheitä
-4332	Ratkaisemattomat luonnokset estävät vahvistetun historian käytön.
-4333	Koodilla ja Taitolla on yhteinen luonnoshistoria aktiivisessa lähdekoodissa. Revision vahvistetuilla toiminnoilla on yksi yhteinen, rajattu kumoamishistoria korjauksille, korvauksille ja rakenteen muokkauksille. Ratkaise kaikki odottavat luonnokset ennen kuin siirryt vahvistetussa historiassa.
-4334	Vahvistettu revision toiminto
+4332	Ratkaisemattomat luonnokset estävät käyttöön otettujen muutosten historian käytön.
+4333	Koodilla ja Taitolla on yhteinen luonnoshistoria aktiivisessa lähdekoodissa. Revision käyttöön otetuilla toiminnoilla on yksi yhteinen, rajattu kumoamishistoria korjauksille, korvauksille ja rakenteen muokkauksille. Ratkaise kaikki odottavat luonnokset ennen kuin siirryt käyttöön otettujen muutosten historiassa.
+4334	Käyttöön otettu revision toiminto
 4335	käytettävissä
 4336	ei käytettävissä
 4337	Revision toiminnot: kumottavia {0}, uudelleen tehtäviä {1} · säilytetty {2:0.0} MiB · karsittuja vanhempia vaiheita {3}.
@@ -150,7 +150,7 @@
 4350	Siirrä myöhemmäksi
 4351	Uusi ryhmä
 4352	Uusi välilehti
-4353	Ei odottavia luonnoksia. Vahvistetut projektin muutokset voivat silti olla tallentamatta.
+4353	Ei odottavia luonnoksia. Käyttöön otetut projektin muutokset voivat silti olla tallentamatta.
 4354	Tallennettuja asetteluja ei vielä ole. Lisää sellainen valitsemalla Tallenna nykyinen asettelu.
 4355	Omia työtiloja ei vielä ole. Luo sellainen valitsemalla Mukauta työtilaa ja valintanauhaa.
 4356	Syntaksivirheitä ei löytynyt. Tämä luonnos on vielä otettava käyttöön, ja käytössä olevan validointiprofiilin on sallittava se.
@@ -189,9 +189,9 @@
 4389	Piilotettu
 4390	Aloita tyhjästä
 4391	Palauta välilehdet
-4392	Palauta välilehdet näyttää taas valmiin työtilan välilehdet. Aloita tyhjästä poistaa kaikki välilehdet. Molemmat poistavat myös omat välilehdet, ja Kumoa palauttaa ne.
+4392	Palauta välilehdet -komento näyttää taas valmiin työtilan välilehdet. Aloita tyhjästä -komento poistaa kaikki välilehdet. Molemmat poistavat myös omat välilehdet, ja Kumoa-komento palauttaa ne.
 4393	Valitun välilehden valintanauhan esikatselu
-4394	Palautettu versio ajalta {0:g} · tallentamatta · Tallenna kirjoittaa projektin, kun haluat
+4394	Palautettu versio ajalta {0:g} · tallentamatta · projekti kirjoitetaan vasta, kun valitset Tallenna
 4395	Palautusversiot hylätty
 4396	Työtila {0} avattu. Täällä tuntemattomia, käytöstä poistettuina näytettäviä komentoja: {1}.
 4397	Työtilaa ei voitu tallentaa asetuksiin.
@@ -262,22 +262,22 @@
 4462	Viimeisimmät tiedostot
 4463	Viimeisimmät projektit
 4464	{0} paneeli {1}
-4465	 Säilytetty vahvistettu historia: tilannekopioita {0}, {1} MiB; karsittuja vanhempia tilannekopioita {2}. Vähintään yksi tilannekopio säilytetään, vaikka se ylittäisi enimmäiskoon.
-4466	tee uudelleen viimeisin vahvistettu kirjan toiminto.
+4465	 Säilytetty käyttöön otettujen muutosten historia: tilannekopioita {0}, {1} MiB; karsittuja vanhempia tilannekopioita {2}. Vähintään yksi tilannekopio säilytetään, vaikka se ylittäisi enimmäiskoon.
+4466	tee uudelleen viimeisin käyttöön otettu kirjan toiminto.
 4467	Tee asiakirjan luonnosmuokkaus uudelleen
 4468	tee aktiivisen resurssin luonnosmuokkaus uudelleen · Koodilla ja Taitolla on yhteinen historia.
-4469	Tee vahvistettu revision toiminto uudelleen
+4469	Tee käyttöön otettu revision toiminto uudelleen
 4470	Alkuperäinen on vain luku -tilassa; sillä ei ole muokattavaa luonnoshistoriaa.
-4471	kumoa viimeisin vahvistettu kirjan toiminto.
+4471	kumoa viimeisin käyttöön otettu kirjan toiminto.
 4472	Kumoa asiakirjan luonnosmuokkaus
 4473	kumoa aktiivisen resurssin luonnosmuokkaus · Koodilla ja Taitolla on yhteinen historia.
-4474	Kumoa vahvistettu revision toiminto
+4474	Kumoa käyttöön otettu revision toiminto
 4475	Yhteensopivuuskopio
 4476	Tallenna yhteensopivuuskopio eri tiedostonimellä. Projektin alkuperäiset asetukset on suojattu päällekirjoitukselta.
 4477	Ota kelvolliset luonnokset käyttöön, validoi ja vie erillinen tarkastettu EPUB-kopio. Tämä ei tallenna projektia.
 4478	Viedään…
 4479	Viime yritys epäonnistui: {0} Yritä uudelleen, kun olet valmis.
-4480	Projektissa on odottavia luonnoksia: {0}, joista {1} sisältää syntaksivirheitä. Tarkastele niitä avaamalla Odottavat luonnokset. Käytä vahvistaa lähdekoodin muutokset, ja Tallenna kirjoittaa projektin.
+4480	Projektissa on odottavia luonnoksia: {0}, joista {1} sisältää syntaksivirheitä. Tarkastele niitä avaamalla Odottavat luonnokset. Käytä-komento vahvistaa lähdekoodin muutokset, ja Tallenna-komento kirjoittaa projektin.
 4481	{0} (projekti)
 4482	Tallenna siirrettävä projekti ja ota kelvolliset luonnokset käyttöön. Vienti on erillinen toiminto.
 4483	Projektissa ei ole odottavia sisällön muutoksia.

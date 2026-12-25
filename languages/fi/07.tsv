@@ -117,7 +117,7 @@
 1917	Loitonna PDF:ää
 1918	Poista PDF-varmennus
 1919	Poista käsin tehty varmennus PDF-sivua {0} vasten.
-1920	Kirjaa nimenomaisesti, että olet itse verrannut tätä vahvistettua muutosta näkyvään skannattuun sivuun. Tämä ei hyväksy revisiota.
+1920	Kirjaa nimenomaisesti, että olet itse verrannut tätä käyttöön otettua muutosta näkyvään skannattuun sivuun. Tämä ei hyväksy revisiota.
 1921	Sovita sivu
 1922	PDF:n vertailualue asetettu käsin · tarkastuksen varmennusta ei kirjattu
 1923	PDF-varmennus kirjattu käsin muutokselle {0} · fyysinen PDF-sivu {1}
@@ -187,7 +187,7 @@
 1987	Poista PDF-sivun ankkuri
 1988	Piirrä tämä PDF-sivu uudelleen
 1989	Nollaa PDF-sivujen ankkurit
-1990	Valitse ensin vahvistettu muutos.
+1990	Valitse ensin käyttöön otettu muutos.
 1991	Valitse ensin alkuperäisen sivumerkki tai muutos, jonka lähdesivu tunnetaan.
 1992	Valitse ensin yksiselitteinen alkuperäisen sivumerkki.
 1993	Aseta PDF:n vertailualue
@@ -267,7 +267,7 @@
 2067	Siirtoa ei voi kirjoittaa: jokin asiakirja estää sen tai mikään ei siirtyisi.
 2068	Muutos {0} poistaisi kohteen ”{1}”, johon tiedostossa {2} oleva linkki osoittaa. Muuta ensin linkkiä tai jätä tämä muutos pois.
 2069	Muutos {0} koskee elementtiä, jota muutos {1} muuttaa ensin; hyväksy myös muutos {1}.
-2070	Säännössä ”{0}” ei ole toimintoa, jonka voisi suorittaa. Kirjoita elementin nimi tai ”rename to NAME”, ”wrap in NAME”, ”unwrap”, ”remove”, ”set NAME=VALUE” tai ”unset NAME”; komentosarjat, tapahtumankäsittelijät, upotettu sisältö ja etäviittaukset hylätään.
+2070	Säännössä ”{0}” ei ole toimintoa, jonka voisi suorittaa. Kirjoita elementin nimi tai ”rename to NAME”, ”wrap in NAME”, ”unwrap”, ”remove”, ”set NAME=VALUE” tai ”unset NAME”; komentosarjat, tapahtumankäsittelijät, upotettu sisältö ja etäviittaukset torjutaan.
 2071	Hyväksyttyjen muutosten jälkeen tiedosto {0} ei olisi hyvinmuodostettu: {1}
 2072	Navigointiresurssia {0} ei voi lukea. Korjaa se ennen HTML-sääntöjen käyttöönottoa.
 2073	Elementtimuunnokset eivät voi muuttaa navigointiasiakirjaa {0}.

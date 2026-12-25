@@ -18,11 +18,11 @@
 4818	Lähdekoodi on vain luku -tilassa. Tekstiä voi valita ja kopioida, mutta kirjan sisältöä ei voi muokata tässä. 
 4819	{0}, lähdekoodi · {1} · {2}
 4820	{0} · {1} · lähdekoodin rivi {2} · siirtyminen yleiskuvassa
-4821	Vahvistettu lähdekoodi
+4821	Käyttöön otettu lähdekoodi
 4822	{0} · {1} · {2} · {3}:{4} · {5} · {6}
 4823	{0} · {1}
 4824	Lähdekoodin syntaksivirheet
-4825	Lähdekoodin virheet ja varoitukset · avaa tarkka alue valitsemalla. Luonnos- ja Vahvistettu-merkinnät kertovat, mikä teksti tarkistettiin; profiilin tarkistukset ovat erikseen.
+4825	Lähdekoodin virheet ja varoitukset · avaa tarkka alue valitsemalla. Merkinnät Luonnos ja Käyttöön otettu kertovat, mikä teksti tarkistettiin; profiilin tarkistukset ovat erikseen.
 4826	Luonnokset
 4827	Muokkaa HTML:ää
 4828	Lähdekoodieditori
@@ -105,12 +105,12 @@
 4905	Täydennä kirjoitettaessa
 4906	Täydennyksiä tarjotaan tageja ja määritteitä kirjoitettaessa.
 4907	Täydennyksiä tarjotaan vain pyydettäessä.
-4908	Tekstinsisäisen muotoilun vaihto
+4908	Tekstimuotoilun vaihto
 4909	Valitse tuettua XHTML:n leipätekstiä merkintäkoodia katkaisematta.
 4910	Valinta katkaisee XML-merkkiviittauksen. Valitse koko merkki.
 4911	Anna oikein muodostettu BCP 47 -kielitunnus, esimerkiksi sr-Latn, sr-Cyrl tai en-GB. Jos kieliasetus on tyhjä, käytä valintaa Peri tai Tuntematon.
 4912	Kielitunnuksessa voi olla enintään {0} merkkiä.
-4913	Yhtenäistä luodut muotoiluluokat
+4913	Normalisoi luodut muotoiluluokat
 4914	Poista lopputagi
 4915	Poista alkutagi
 4916	Valitse ensin muotoiltava teksti.
@@ -151,7 +151,7 @@
 4951	Valitse vähintään yksi tuettu suoran muotoilun ominaisuus, jolla on arvo.
 4952	Toisella tyylillä on jo nimi {0}.
 4953	Tyylillä on oltava pysyvä tunnus ja nimi, jossa on enintään {0} merkkiä.
-4954	Tuetulla CSS-mallilla ei voitu varmistaa, että ulkoasu säilyy samana paikallisten ohitusten siivouksessa. Muutoksia ei vahvistettu.
+4954	Tuetulla CSS-mallilla ei voitu varmistaa, että ulkoasu säilyy samana paikallisten ohitusten siivouksessa. Muutoksia ei otettu käyttöön.
 4955	Valittu sisältö tai nimetty tyyli muuttui päivitystä valmisteltaessa. Esikatsele nykyinen valinta uudelleen.
 4956	Alaotsikko
 4957	Asiakirja muuttui tyyliä käytettäessä. Luonnokset säilytettiin. Valitse kappale ja yritä uudelleen.
@@ -219,7 +219,7 @@
 5019	Suora lainausmerkki
 5020	Kolme pistettä
 5021	Valitse sitova välilyönti tai tavutusvihje.
-5022	Yhtenäistä tyhjämerkit
+5022	Normalisoi tyhjämerkit
 5023	Mukana toimitettu lisenssi puuttuu.
 5024	Ulkoasu: {0} · käsitellään paikallisesti
 5025	BookProof
@@ -244,7 +244,7 @@
 5044	Näytä asiakirjan paperi tummana muuttamatta kirjan värejä tai skannattua PDF:ää.
 5045	{0} · {1}
 5046	Asiakirjat
-5047	Tämä muokattu ruutu näyttää luonnoksensa tai viimeisen kelvollisen esikatselun ilman vahvistettuja eromerkintöjä. Vertailu ja Muutokset käyttävät vahvistettuja lähdekoodeja.
+5047	Tämä muokattu ruutu näyttää luonnoksensa tai viimeisen kelvollisen esikatselun ilman käyttöön otetun sisällön eromerkintöjä. Vertailu ja Muutokset käyttävät käyttöön otettuja lähdekoodeja.
 5048	Muokattava · yhteinen luonnos
 5049	Fontit
 5050	Ohje
@@ -287,7 +287,7 @@
 5087	KORJATTU EPUB
 5088	Tallenna nimellä
 5089	Tallenna projekti ja sulje
-5090	Tallennetaanko nykyinen projekti ennen jatkamista? Tallenna sisältää kaikki lähdekoodin luonnokset. Hylkää hylkää kaikki käyttöön ottamattomat lähdekoodin luonnokset avoimista ja taustalla olevista tiedostoista. Peruuta säilyttää nykyisen istunnon.
+5090	Tallennetaanko nykyinen projekti ennen jatkamista? Tallenna-painike tallentaa myös kaikki lähdekoodin luonnokset. Hylkää-painike hylkää kaikki käyttöön ottamattomat lähdekoodin luonnokset avoimista ja taustalla olevista tiedostoista. Peruuta-painike säilyttää nykyisen istunnon.
 5091	Tallennetaanko nykyinen projekti ennen PDF:n korvaamista? Korvaa tallentamatta säilyttää kaikki kirjan luonnokset, mutta nollaa kalibroinnin ja PDF-varmennukset uutta skannausta varten.
 5092	Jaa kirja painettuihin sivuihin sen omien sivumerkkien kohdalta; kirja, jossa ei ole merkkejä, pysyy yhtenä arkkina
 5093	Näytä valinnainen viivain

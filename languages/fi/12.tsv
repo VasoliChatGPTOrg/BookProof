@@ -283,8 +283,8 @@
 3583	Täsmällisiä {0}, monitulkintaisia {1}, epätäydellisiä {2}, sijoittamattomia {3}, puuttuvia {4}, ristiriitaisia {5}.
 3584	Yhdellä lähdekohdalla on useita vastineita lähteissä: {0}; valitse paikka.
 3585	”{0}” ei ole valitun järjestelmän lähdekohta.
-3586	Kirjattu: {0} vastaa kohtaa {1}. Kumoa poistaa sen.
-3587	Vastaavuus {0} = {1} poistettiin. Kumoa palauttaa sen.
+3586	Kirjattu: {0} vastaa kohtaa {1}. Kumoa-komento poistaa sen.
+3587	Vastaavuus {0} = {1} poistettiin. Kumoa-komento palauttaa sen.
 3588	{0} ({1})
 3589	sama nimiö
 3590	vahvistettu vastaavuus: {0}

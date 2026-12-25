@@ -25,15 +25,15 @@
 3025	Säilytä kirjainkoko, kun sana täsmää
 3026	Sisäinen OCR-tarkistus
 3027	Kieliopin tarkistus ei ole käytettävissä kielelle {0}.
-3028	Tarkista jokainen ehdotus asiayhteydessään, ennen kuin muokkaat vieraita nimiä tai termejä.
+3028	Tarkasta jokainen ehdotus asiayhteydessään, ennen kuin muokkaat vieraita nimiä tai termejä.
 3029	Useaa kirjoitusjärjestelmää sekoittavia sanoja ei löytynyt.
 3030	Tästä laajuudesta ei löytynyt mahdollisia OCR-virheitä.
 3031	Tallennettuja tai tilapäisiä oikoluvun ohituksia ei ole.
 3032	{0} · {1} · {2} · {3}
-3033	Tarkista nämä mahdolliset OCR-virheet niiden asiayhteydessä.
+3033	Tarkasta nämä mahdolliset OCR-virheet niiden asiayhteydessä.
 3034	Ota OCR-tarkistus käyttöön oikoluvun valinnoissa, jotta voit suorittaa sen.
 3035	Mahdollinen OCR:n rivinvaihto
-3036	Mahdollinen toisen kirjaimiston samannäköinen merkki
+3036	Mahdollinen toisen kirjoitusjärjestelmän samannäköinen merkki
 3037	Mahdollisesti kahdentunut teksti
 3038	Oikolukuun sisältyvät tarkistukset
 3039	Tarkistuksen oletuslaajuus
@@ -174,7 +174,7 @@
 3174	puuttuu
 3175	kaikki muutokset on otettu käyttöön
 3176	muutettuja luonnoksia: {0}; vienti ottaa ne käyttöön
-3177	tulokset kuvaavat vahvistettua revisiota, eivät muutettuja luonnoksia: {0}
+3177	tulokset kuvaavat käyttöön otettua revisiota, eivät muutettuja luonnoksia: {0}
 3178	viennin estäviä virheitä: {0}
 3179	ajan tasalla, ei virheitä eikä varoituksia
 3180	virheitä: {0}; profiili sallii viennin
@@ -194,7 +194,7 @@
 3194	{0} · {1}: {2}
 3195	Selvitä valittu
 3196	Julkaisupaneeli
-3197	{0} · {1} · lukuja: {2}. Näytetään vahvistetusta revisiosta; odottavia luonnoksia: {3}. {4}
+3197	{0} · {1} · lukuja: {2}. Näytetään käyttöön otetusta revisiosta; odottavia luonnoksia: {3}. {4}
 3198	Julkaisuvalmius: {0}
 3199	Julkaisu
 3200	Julkaiseminen
@@ -227,7 +227,7 @@
 3227	Avattiin kohdan ”{0}” muste.
 3228	Kynä
 3229	Lyijykynä
-3230	Kohdan ”{0}” muste poistettiin; Kumoa palauttaa sen.
+3230	Kohdan ”{0}” muste poistettiin; Kumoa-komento palauttaa sen.
 3231	Musteen alla oleva teksti
 3232	Kynän ja tussin asetukset
 3233	Viivan leveys

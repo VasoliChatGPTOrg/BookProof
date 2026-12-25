@@ -16,7 +16,7 @@
 1216	Näytä vain validointivaroitukset
 1217	Näytä vain validointiehdotukset
 1218	Suorita EPUBCheck
-1219	EPUBCheck ei sisälly tähän versioon. BookProofin sisäiset tarkistukset eivät ole EPUBCheck eivätkä koskaan ilmoita sen tulosta; suorita EPUBCheck erikseen ennen julkaisemista.
+1219	EPUBCheck ei sisälly tähän ohjelmaversioon. BookProofin sisäiset tarkistukset eivät ole EPUBCheck eivätkä koskaan ilmoita sen tulosta; suorita EPUBCheck erikseen ennen julkaisemista.
 1220	Peruuta käynnissä oleva validointi
 1221	Validointi ei ole käynnissä.
 1222	Käytä kopioitua tekstimuotoilua
@@ -66,7 +66,7 @@
 1266	Toimisto
 1267	Hiekkakivi
 1268	Liuskekivi
-1269	Kirja tai sen luonnokset muuttuivat, kun tyyli-ikkuna oli avoinna. Avaa ikkuna uudelleen, niin näet nykyiset tyylit.
+1269	Kirja tai sen luonnokset muuttuivat, kun tyylin valintaikkuna oli avoinna. Avaa valintaikkuna uudelleen, niin näet nykyiset tyylit.
 1270	Selaa teemoja…
 1271	Vaihda…
 1272	{0}   {1} ({2})
@@ -100,7 +100,7 @@
 1300	Poista {0}
 1301	Suora muotoilu otettiin käyttöön valituissa kappaleissa.
 1302	Valittuja kappaleita: {0}. Vain valitut ominaisuudet muuttuvat. Valitsemattomat ominaisuudet ja jaetut nimetyt tyylit säilyttävät arvonsa. Anna CSS-mitat tarvittaessa yksiköineen.
-1303	Kappalevalinta tai sen lähdekoodi muuttui, kun ikkuna oli avoinna. Avaa kappaleen muotoilu uudelleen nykyiselle valinnalle.
+1303	Kappalevalinta tai sen lähdekoodi muuttui, kun valintaikkuna oli avoinna. Avaa kappaleen muotoilu uudelleen nykyiselle valinnalle.
 1304	Monista {0}…
 1305	Pitkä ajatusviiva (—)
 1306	Lyhyt ajatusviiva (–)
@@ -121,14 +121,14 @@
 1321	Suurenna: {0}
 1322	Suora tekstimuotoilu poistettiin aktiivisesta luonnoksesta.
 1323	Tekstimuotoilu kopioitiin. Valitse kohdeteksti ja sitten Käytä kopioitua tekstimuotoilua.
-1324	Tekstimuotoilu päivitettiin jaettuun luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.
+1324	Tekstimuotoilu päivitettiin yhteiseen luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.
 1325	 · elementti {0}
 1326	Anna Unicode-koodipiste, jonka voi tallentaa XHTML-muotoon.
 1327	[näkymätön]
 1328	Yhdistä todennäköiset OCR-rivinvaihdot
 1329	Säilytä nykyinen tagi
 1330	Vasen sisennys
-1331	Valittujen kappaleiden riviväli muutettiin · Kumoa palauttaa sen
+1331	Valittujen kappaleiden riviväli muutettiin · Kumoa-komento palauttaa sen
 1332	Kaksinkertainen
 1333	Yksinkertainen
 1334	Ala- ja ylälainausmerkit
@@ -159,19 +159,19 @@
 1359	Esikatsele luotujen tyylien siivous valitussa laajuudessa. Tekijän tyylit, semantiikka ja teksti säilyvät. Epävarmat tapaukset ohitetaan. Uudelleenjärjestely ehdottaa nimettyjä tyylejä ja pyytää aina hyväksynnän.
 1360	Optimointitapa
 1361	Valmistellaan tyylien optimoinnin esikatselua…
-1362	Tarkasta ehdotetut lähdekoodin muutokset. Peruuta-painike jättää revision ennalleen. Käytä-painike ottaa kaikki muutokset käyttöön kerralla; Kumoa palauttaa edeltävän revision.
+1362	Tarkasta ehdotetut lähdekoodin muutokset. Peruuta-painike jättää revision ennalleen. Käytä-painike ottaa kaikki muutokset käyttöön kerralla; Kumoa-komento palauttaa edeltävän revision.
 1363	Uudelleenjärjestelyn ehdotukset
 1364	Valitse toistuva kappalemalli ja hyväksy sen uuden tyylin nimi. Esikatselu näyttää yhteisen CSS:n ja tarkat XHTML-muutokset. Tuotu CSS säilyy koskemattomana. Käyttöönotto on yksi toiminto, jonka voi kumota.
 1365	Laajuus
 1366	Hyväksytyn tyylin nimi
 1367	Poistettuja ominaisuuksia: {0} · Poistettuja span-elementtejä: {1} · Yhdistettyjä span-elementtejä: {2} · Poistettuja käyttämättömiä sääntöjä: {3} · Yhdistettyjä malleja: {4} · Ohitettuja: {5}
-1368	Valitut kappaleet alkavat nyt uudelta sivulta sivuttavissa lukuohjelmissa; Kumoa poistaa sivunvaihdon.
-1369	Valitut kappaleet tasattiin uudelleenkäytettävällä CSS-luokalla · Kumoa palauttaa ne
+1368	Valitut kappaleet alkavat nyt uudelta sivulta sivuttavissa lukuohjelmissa; Kumoa-komento poistaa sivunvaihdon.
+1369	Valitut kappaleet tasattiin uudelleenkäytettävällä CSS-luokalla · Kumoa-komento palauttaa ne
 1370	Kappaleen muutosta ei voitu ottaa käyttöön: {0}
 1371	Kappaletyyli otettiin käyttöön · uudelleenkäytettävä CSS · Voi kumota
 1372	Kappaletyylit
 1373	Kappaleen tagi
-1374	Valittujen kappaleiden tagi vaihdettiin · Kumoa palauttaa sen
+1374	Valittujen kappaleiden tagi vaihdettiin · Kumoa-komento palauttaa sen
 1375	Valmistellaan korjausten esikatselua…
 1376	Esikatsele korjaukset
 1377	Peritty elementistä {0}: {1}
@@ -266,14 +266,14 @@
 1466	Nimi
 1467	Ei vielä käytössä tässä kirjassa.
 1468	Kirjan CSS
-1469	Sisäinen tyyli
+1469	Valmis tyyli
 1470	Suora muotoilu
 1471	Nimetty tyyli
 1472	Ei määritetty
 1473	{0} ¶
 1474	Tyylin esikatselu
 1475	Tyylin uusi nimi on {0}; sen valitsin {1} ei muuttunut.
-1476	Korvattuja viittauksia: {0}. Tyylin {1} tilalla on nyt {2}; Kumoa palauttaa ne.
+1476	Korvattuja viittauksia: {0}. Tyylin {1} tilalla on nyt {2}; Kumoa-komento palauttaa ne.
 1477	Korvaa
 1478	Nykyinen asiakirja ({0})
 1479	Vain valitun tyylin luokka vaihtuu kussakin löytyneessä elementissä. Muut luokat, tekstinsisäiset tyylit ja paikalliset ohitukset säilyvät, ja korvauksen voi kumota yhtenä toimintona.
@@ -292,8 +292,8 @@
 1492	Avattiin tyylin käyttökohta: {0}, kappale {1}.
 1493	{0} · kappale {1} · <{2}> {3}
 1494	Tyyliä käyttäviä elementtejä tässä kirjassa: {0}; tallennus muuttaa ne kaikki.
-1495	Tuotuja tyylimäärityksiä: {0}, tiedosto: {1}. Kumoa poistaa ne.
-1496	Yhdistettyjä tyylejä: {0}, säilyvä tyyli: {1}; siirrettyjä viittauksia: {2}. Kumoa palauttaa ne.
+1495	Tuotuja tyylimäärityksiä: {0}, tiedosto: {1}. Kumoa-komento poistaa ne.
+1496	Yhdistettyjä tyylejä: {0}, säilyvä tyyli: {1}; siirrettyjä viittauksia: {2}. Kumoa-komento palauttaa ne.
 1497	Makuarvostelma\nNimetty tyyli pitää kirjan yhtenäisenä.
 1498	{0} → {1} · {2}
 1499	Muutokset tehdään vasta, kun olet esikatsellut ne ja ottanut ne käyttöön. Valitse kieli lainausmerkkejä, sanojen sitomista ja OCR-sääntöjä varten; muunkieliseksi merkitty teksti säilyy koskemattomana. Merkitsemätön teksti käyttää valittua kieltä. Englannille, serbialle, saksalle ja ranskalle on oletuslainausmerkit. Koodi, viittaukset ja merkintäkoodi on suojattu.

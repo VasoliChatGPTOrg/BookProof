@@ -38,7 +38,7 @@
 938	Käytä metatietoja
 939	Käytä sivuluetteloa
 940	Käytä sisällystä
-941	Sisältö linkkeineen siirrettiin asiakirjaan {0}. Kumoa siirtää sen takaisin.
+941	Sisältö linkkeineen siirrettiin asiakirjaan {0}. Kumoa-komento siirtää sen takaisin.
 942	Valittu kuva saa EPUB:n kansiominaisuuden; sen muu käyttö tekstissä ja sen tavut eivät muutu.
 943	Kansikuva
 944	Kirjassa ei ole ilmoitettu kansikuvaa.
@@ -54,7 +54,7 @@
 954	{0} · lukemisjärjestys {1}
 955	Nykyinen kansi: {0}
 956	Nimi
-957	Asiakirjan {0} sisältö lisättiin asiakirjan {1} loppuun, ja kaikki linkit siihen seuraavat mukana. Kumoa erottaa ne taas.
+957	Asiakirjan {0} sisältö lisättiin asiakirjan {1} loppuun, ja kaikki linkit siihen seuraavat mukana. Kumoa-komento erottaa ne taas.
 958	Muokkaa sisällysluetteloa
 959	Tiedostonimi
 960	Käytä kirjaimia, numeroita, yhdysmerkkejä, alaviivoja ja pisteitä. Uudelleen nimetty tiedosto pysyy kansiossaan ja säilyttää tiedostopäätteensä, ja kaikki linkit siihen päivitetään samalla.
@@ -139,14 +139,14 @@
 1039	Manifestia ei voitu muuttaa.
 1040	Manifesti ei muuttunut.
 1041	Metatiedot
-1042	Metatiedot muutettiin. Kumoa palauttaa ne, ja Tallenna säilyttää muutoksen projektissa.
+1042	Metatiedot muutettiin. Kumoa-komento palauttaa ne, ja Tallenna-komento säilyttää muutoksen projektissa.
 1043	Metatietoja ei voitu muuttaa: {0}
 1044	Metatiedot eivät muuttuneet.
 1045	Avaa EPUB-revisio, jossa on navigointiasiakirja, niin voit muokata sen sisällysluetteloa.
 1046	Sivuluettelo otettiin käyttöön. Sivuja: {0}.
 1047	Sivuluetteloa ei voitu muuttaa.
 1048	Sivuluettelo ei muuttunut.
-1049	Sisällysluettelo muutettiin. Kumoa palauttaa sen, ja Tallenna säilyttää muutoksen projektissa.
+1049	Sisällysluettelo muutettiin. Kumoa-komento palauttaa sen, ja Tallenna-komento säilyttää muutoksen projektissa.
 1050	Sisällysluetteloa ei voitu muuttaa: {0}
 1051	Sisällysluettelo ei muuttunut.
 1052	{0} Ohitettuja otsikoita ilman tunnusta: {1}
@@ -154,10 +154,10 @@
 1054	Vain PNG-, JPEG-, GIF- ja WebP-kuvat sekä TrueType-, OpenType-, WOFF- ja WOFF2-fontit voi korvata.
 1055	Alkuperäisen resurssit ovat vain luettavissa.
 1056	Korvaa {0}
-1057	Korvaaminen säilyttää tämän polun, siihen osoittavat viittaukset ja manifestin kohdan; Kumoa palauttaa aiemmat tavut.
+1057	Korvaaminen säilyttää tämän polun, siihen osoittavat viittaukset ja manifestin kohdan; Kumoa-komento palauttaa aiemmat tavut.
 1058	Resurssia ei voitu korvata: {0}
 1059	{0} · {1} · resurssin metatiedot Tarkastimessa
-1060	{0} korvattiin (tavuja: {1:N0}); polku, viittaukset ja manifestin kohta eivät muuttuneet. Kumoa palauttaa aiemmat tavut.
+1060	{0} korvattiin (tavuja: {1:N0}); polku, viittaukset ja manifestin kohta eivät muuttuneet. Kumoa-komento palauttaa aiemmat tavut.
 1061	Valitse Kirja-paneelista revision kuva tai fontti, jonka haluat korvata.
 1062	Lisää asiakirja
 1063	Etsi viittaukset
@@ -165,11 +165,11 @@
 1065	Siirrä myöhemmäksi lukemisjärjestyksessä
 1066	Poista tiedosto
 1067	Nimeä tiedosto uudelleen
-1068	{0} lisättiin. Kumoa poistaa sen.
-1069	{0} siirrettiin lukemisjärjestyksessä. Kumoa siirtää sen takaisin.
+1068	{0} lisättiin. Kumoa-komento poistaa sen.
+1069	{0} siirrettiin lukemisjärjestyksessä. Kumoa-komento siirtää sen takaisin.
 1070	Tiedostotoimintoa ei suoritettu: {0}
-1071	{0} ja sen kohta manifestissa poistettiin. Kumoa palauttaa ne.
-1072	{0} sai uuden nimen {1}, ja kaikki linkit siihen päivitettiin. Kumoa palauttaa vanhan nimen.
+1071	{0} ja sen kohta manifestissa poistettiin. Kumoa-komento palauttaa ne.
+1072	{0} sai uuden nimen {1}, ja kaikki linkit siihen päivitettiin. Kumoa-komento palauttaa vanhan nimen.
 1073	Uusi asiakirja
 1074	Jaa {0} kohdistimen kohdalta uuteen asiakirjaan
 1075	{0} jaettiin; loppuosa jatkuu asiakirjassa {1}, joka on lukemisjärjestyksessä seuraavana, ja linkit siirrettyihin tunnuksiin seuraavat mukana.

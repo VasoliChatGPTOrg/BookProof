@@ -223,7 +223,7 @@
 523	täsmällinen
 524	eri kirjainkoko
 525	taivutusmuoto
-526	toinen kirjaimisto
+526	toinen kirjoitusjärjestelmä
 527	{0} · {1} · hakusanoja: {2}
 528	{0} – ei voi lukea: {1}
 529	Lisättiin sanakirja ”{0}” (hakusanoja: {1}).
@@ -277,7 +277,7 @@
 577	Käyttöön ottamaton luonnos. 
 578	Napsauta kohtaa, johon haluat kirjoittaa, tai muokkaa valittua tekstiä painamalla F2.
 579	Valitse tämä kuva ja muuta sitten sen lähdettä ja saavutettavaa kuvausta kuvan lisäys- tai muokkauskomennolla.
-580	{0} · paksuus {1} · leveys {2} · {3} · glyfejä {4:N0}
+580	{0} · paksuus {1} · leveys {2} · {3} · glyyfejä {4:N0}
 581	AaBbCc 0123 ÅåÄäÖöŠšŽž
 582	kalteva
 583	pysty

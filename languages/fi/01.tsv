@@ -23,7 +23,7 @@
 23	h2 · wrap in div · unwrap · remove · set class=note · unset class
 24	Valitsin tai XPath
 25	Ehdotettuja muutoksia: {0}. Valittuja elementtejä: {1}. Muuttuvia asiakirjoja: {2}. Muutoksia, jotka katkaisisivat linkin: {3}.
-26	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö poimii elementtejä revision sisältöasiakirjojen body-osasta CSS-valitsimella tai vinoviivalla alkavalla XPath-lausekkeella (elementtien nimiin tulee etuliite h:) ja nimeää ne uudelleen, ympäröi ne, purkaa niiden ympäröinnin, poistaa ne tai muuttaa yhtä määritettä. Valitsimet lukevat asiakirjat sellaisina kuin ne ovat ennen sääntöjen suoritusta. Skriptit, tapahtumakäsittelijät, upotettu sisältö ja etäviittaukset torjutaan, eikä linkin katkaisevaa muutosta voi hyväksyä. Koeajo ei muuta mitään. Käytä-painike kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
+26	Säännöt suoritetaan luettelon järjestyksessä. Kukin sääntö poimii elementtejä revision sisältöasiakirjojen body-osasta CSS-valitsimella tai vinoviivalla alkavalla XPath-lausekkeella (elementtien nimiin tulee etuliite h:) ja nimeää ne uudelleen, ympäröi ne, purkaa niiden ympäröinnin, poistaa ne tai muuttaa yhtä määritettä. Valitsimet lukevat asiakirjat sellaisina kuin ne ovat ennen sääntöjen suoritusta. Komentosarjat, tapahtumankäsittelijät, upotettu sisältö ja etäviittaukset torjutaan, eikä linkin katkaisevaa muutosta voi hyväksyä. Koeajo ei muuta mitään. Käytä-painike kirjoittaa hyväksytyt muutokset yhtenä toimintona, jonka voi kumota. Alkuperäistä ei koskaan muuteta.
 27	(poistettu)
 28	Kohde
 29	Siirrä lähdevalitsimen poimimat elementit kohdevalitsimen poimiman yhden elementin eteen, perään tai sisään samassa asiakirjassa. Valitsimeksi käy CSS-valitsin tai XPath-lauseke, jonka alussa on / tai (. Koeajo ei muuta mitään. Tunnukset siirtyvät elementtien mukana, joten linkit toimivat edelleen.
@@ -260,7 +260,7 @@
 260	Tunnus {0} on jo käytössä tässä asiakirjassa.
 261	{0} ei ole kelvollinen tunnus. Tunnus on XML-nimi, jossa ei ole välilyöntejä eikä kaksoispisteitä.
 262	Tunnukseen {0} viitataan edelleen (linkkejä tai tunnusviittauksia: {1}). Muuta viittaukset tai nimeä tunnus uudelleen.
-263	Temaattinen katkos kuuluu kappaleen tekstiin tai body-osan tai osion lohkojen väliin, ei otsikoiden, luetteloiden, taulukoiden tai tekstinsisäisen muotoilun sisään.
+263	Temaattinen katkos kuuluu kappaleen tekstiin tai body-osan tai osion lohkojen väliin, ei otsikoiden, luetteloiden, taulukoiden tai tekstimuotoilun sisään.
 264	Tässä elementissä on lohkoja tai ei-tuettua sisältöä; nimeä se uudelleen lähdekoodissa.
 265	Pura vain tuettu tekstinsisäinen sisältö yhteensopivan yläelementin sisältä.
 266	Purkaminen poistaisi määritteitä, kuten tunnuksia, kielen, luokkia tai viittauksia. Muokkaa niitä ensin lähdekoodissa.

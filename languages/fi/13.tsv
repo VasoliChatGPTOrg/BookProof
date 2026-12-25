@@ -43,7 +43,7 @@
 3643	Mikään viittausten kielitiedosto ei vastaa kieltä: {0}.
 3644	Mikään viittausten kielitiedosto ei määritä termiä ”{0}”, joten siitä ei tule tekstiä.
 3645	Lähdeviittaus viittaa kohteeseen ”{0}”, jota ei ole bibliografisissa tiedoissa. Se jätetään pois.
-3646	Rivi {1}: tyylin määritettä ”{0}” ei tueta, eikä se vaikuta mihinkään.
+3646	Rivi {1}: viittaustyylin määritettä ”{0}” ei tueta, eikä se vaikuta mihinkään.
 3647	Rivi {1}: tyylin elementtiä ”{0}” ei tueta, eikä siitä tule tekstiä.
 3648	Rivi {1}: tyylin asetusta ”{0}” ei tueta, joten käytetään oletusta.
 3649	Lähdeviittausten havaintoja, joita ei luetella: {0}.
@@ -74,8 +74,8 @@
 3674	Tässä paikassa ei ole muuta nimiötä
 3675	Vahvista teosten rinnakkaiskohta
 3676	Poista rinnakkaiskohta
-3677	Kirjattu: {0} on rinnakkainen toisen teoksen kohdan {1} kanssa. Kumoa poistaa sen.
-3678	Kohtien {0} ja {1} rinnakkaisuus poistettiin. Kumoa palauttaa sen.
+3677	Kirjattu: {0} on rinnakkainen toisen teoksen kohdan {1} kanssa. Kumoa-komento poistaa sen.
+3678	Kohtien {0} ja {1} rinnakkaisuus poistettiin. Kumoa-komento palauttaa sen.
 3679	{0} · kohdan {1} rinnakkaiskohta teoksessa {2}: {3}
 3680	{0} = {1} (sama paikka)
 3681	Nämä nimiöt eivät enää ole samassa paikassa, tai vastaavuus on jo kirjattu.
@@ -159,7 +159,7 @@
 3759	Vastaavalla painetulla sivunvaihdolla on eri sivunimiö.
 3760	Kappaleita yhdistettiin: vastaava teksti ylittää alkuperäisen kappalerajan yhden revision kappaleen sisällä. Pelkkää resurssin rajaa ei lasketa.
 3761	Kappale jaettiin: vastaava teksti ylittää revision kappalerajan yhden alkuperäisen kappaleen sisällä. Pelkkää resurssin rajaa ei lasketa.
-3762	Tässä tekstikohdassa vain välimerkit eroavat. Tämä ei osoita, kumpi versio on oikea.
+3762	Tässä muutoskohdassa vain välimerkit eroavat. Tämä ei osoita, kumpi versio on oikea.
 3763	Viitteiden tai metatietojen tarkistus löysi eron. Automaattinen vastaavuus ja eron merkitys on tarkastettava.
 3764	Luokat tai style-määritteen määrittelyt eroavat vastaavissa teksteissä. Laskettu ulkoasu voi silti olla sama.
 3765	CSS-lähdekoodi on erilainen. Laskettu ulkoasu voi silti olla sama.
@@ -187,13 +187,13 @@
 3787	Havaittu ero
 3788	Ehdotus – tarkastettava
 3789	Muutostyypit ja perusteet
-3790	Yleiskuva vahvistetun sisällön havainnoista, vain luku. Mahdollisesti puuttuvat sanat on tarkastettava. Tekstinsisäisen muotoilun ja CSS-lähdekoodin muutokset eivät osoita ulkoasun virhettä. Kappaleiden vertailu ei huomioi tiedostojen rajoja. Teksti ja rakenne noudattavat valittua vertailun laajuutta; mukana ovat myös sivujen, viitteiden ja metatietojen havainnot. Odottavat luonnokset eivät ole mukana.
+3790	Yleiskuva käyttöön otetun sisällön havainnoista, vain luku. Mahdollisesti puuttuvat sanat on tarkastettava. Tekstimuotoilun ja CSS-lähdekoodin muutokset eivät osoita ulkoasun virhettä. Kappaleiden vertailu ei huomioi tiedostojen rajoja. Teksti ja rakenne noudattavat valittua vertailun laajuutta; mukana ovat myös sivujen, viitteiden ja metatietojen havainnot. Odottavat luonnokset eivät ole mukana.
 3791	Havaintoja: {0} · tekstin laajuus: {1}
 3792	Tuntematon resurssi
-3793	Vertailu kuvaa nykyisiä vahvistettuja lähdekoodeja.
-3794	Vertailu kuvaa vahvistettuja lähdekoodeja. Revisiossa on odottavia luonnoksia, joita ei ole vertailtu.
-3795	 · vahvistettu / luonnoksia odottaa
-3796	Vahvistettu lähdekoodi muuttui. Vertailu ajantasaistuu, kun se päivitetään.
+3793	Vertailu kuvaa nykyisiä käyttöön otettuja lähdekoodeja.
+3794	Vertailu kuvaa käyttöön otettuja lähdekoodeja. Revisiossa on odottavia luonnoksia, joita ei ole vertailtu.
+3795	 · käyttöön otettu / luonnoksia odottaa
+3796	Käyttöön otettu lähdekoodi muuttui. Vertailu ajantasaistuu, kun se päivitetään.
 3797	 · vanhentunut
 3798	Tekstissä
 3799	24 muutosta
@@ -224,7 +224,7 @@
 3824	Pois jätettyjä odottavia luonnoksia: {0}. Kumoaminen noudattaa luonnosten ja revision yhteisen historian periaatteita.
 3825	{0} · näkyviä muutoskohtia: {1} · uusia päätöksiä: {2}
 3826	Joukon tiedostot
-3827	Mukana ovat vain lueteltujen tiedostojen muutoskohdat, jotka vastaavat nykyisiä Muutokset-suodattimia. Laajuus ei riipu siitä, mikä editorissa on näkyvissä. Hyväksy säilyttää revision tekstin ja kirjaa päätökset kopioimatta sisältöä. Koko joukko kumotaan yhtenä vahvistettuna toimintona. Kumoa palauttaa vain sen päätökset ja säilyttää myöhemmät päätökset joukon ulkopuolella.
+3827	Mukana ovat vain lueteltujen tiedostojen muutoskohdat, jotka vastaavat nykyisiä Muutokset-suodattimia. Laajuus ei riipu siitä, mikä editorissa on näkyvissä. Hyväksy-komento säilyttää revision tekstin ja kirjaa päätökset kopioimatta sisältöä. Koko joukko on yksi käyttöön otettu toiminto, jonka voi kumota. Kumoa-komento palauttaa vain sen päätökset ja säilyttää myöhemmät päätökset joukon ulkopuolella.
 3828	Laajuus: vain Muutokset-luettelossa valitut muutokset, jotka nykyiset suodattimet näyttävät.
 3829	Laajuus: näkyvät muutoskohdat, joiden ankkuri on tiedostossa {0}. Revisio säilyy.
 3830	Esikatsele revision joukkopäätökset
@@ -238,7 +238,7 @@
 3838	Rinnakkain
 3839	Ohitettu
 3840	Muutos {0}/{1} · tiedosto {2}/{3}
-3841	Vertaa vahvistettuja XHTML- ja CSS-lähdekoodeja rivi riviltä erillään tekstin vertailusta. Tiedostot paritetaan polun perusteella, ja erinimiset asiakirjat lukemisjärjestyksen mukaan. Kummallakin kirjalla on omat rivinumeronsa.
+3841	Vertaa käyttöön otettuja XHTML- ja CSS-lähdekoodeja rivi riviltä erillään tekstin vertailusta. Tiedostot paritetaan polun perusteella, ja erinimiset asiakirjat lukemisjärjestyksen mukaan. Kummallakin kirjalla on omat rivinumeronsa.
 3842	{0} · muutoksia {1}
 3843	Muuttunut tiedosto
 3844	Tässä tiedostossa ei ole muuttuneita rivejä.
@@ -249,14 +249,14 @@
 3849	Muutoksia {0}/{1}{2}
 3850	Muutos {0} · {1} · {2}
 3851	Korjaus
-3852	Analysoidaan vahvistettuja muutostyyppejä…
+3852	Analysoidaan käyttöön otettujen muutosten tyyppejä…
 3853	Vertailu muuttui. Avaa muutostyypit uudelleen ennen siirtymistä.
-3854	Vertailun sisältö: {0} · vahvistetut lähdekoodit
+3854	Vertailun sisältö: {0} · käyttöön otetut lähdekoodit
 3855	Vertailun valinnat
-3856	Vertailun sisältö: {0}. Ohita tyhjämerkit: {1}. Ohita tavutusvihjeet: {2}. Piilotettu teksti: {3}. Vahvistetut lähdekoodit; odottavia luonnoksia ei vertailla. Nykyinen HTML / Koko EPUB vaikuttaa vain asiakirjan näkymään.
-3857	Vertailun valinnat päivitetty · vahvistetut lähdekoodit · luonnokset säilyivät
+3856	Vertailun sisältö: {0}. Ohita tyhjämerkit: {1}. Ohita tavutusvihjeet: {2}. Piilotettu teksti: {3}. Käyttöön otetut lähdekoodit; odottavia luonnoksia ei vertailla. Nykyinen HTML / Koko EPUB vaikuttaa vain asiakirjan näkymään.
+3857	Vertailun valinnat päivitetty · käyttöön otetut lähdekoodit · luonnokset säilyivät
 3858	 · mukautettu
-3859	Tekstierot näytetään nyt tarkkuudella: {0}. Vahvistetut lähdekoodit ja luonnokset säilyivät.
+3859	Tekstierot näytetään nyt tarkkuudella: {0}. Käyttöön otetut lähdekoodit ja luonnokset säilyivät.
 3860	merkit
 3861	sanat
 3862	Ei mukana
@@ -289,8 +289,8 @@
 3889	Varmennettu käsin PDF-sivua {0} vasten · {1:yyyy-MM-dd HH:mm} UTC
 3890	Aiempi PDF-varmennus on vanhentunut tämän muutoksen tai sen ympäristön osalta. Varmenna uudelleen, kun olet katsonut skannauksen.
 3891	{0}: {1}
-3892	Vahvistettu vertailu · revision luonnoksia ei paikannettu
-3893	Muutos {0} · {1} · Vahvistettu
+3892	Käyttöön otetun sisällön vertailu · revision luonnoksia ei paikannettu
+3893	Muutos {0} · {1} · Käyttöön otettu
 3894	Säilyttää revision tekstin ja merkitsee muutoksen tarkastetuksi; mitään ei kopioida kumpaankaan suuntaan.
 3895	Käytä ja jatka
 3896	Kirjoittaa korjatun tekstin revisioon ja valitsee seuraavan muutoksen (korjaus → revisio); alkuperäinen ei koskaan muutu.

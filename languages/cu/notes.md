@@ -215,3 +215,32 @@ Suprasliensis, Psalterium Sinaiticum) in a normalized Cyrillic spelling.
 | зрьцало | also the screen of the reader | in the canon mirror; doubtful |
 | срьбьскъ | Serbian | from *sьrb-, therefore ь in the root, not сръбьскъ |
 | кꙑсть, трьсть, оловьць | marker, pen, pencil | brush, reed, a thing of lead; the first and the third are doubtful |
+
+Second reading of blocks 01 to 03:
+
+- Verbs in `-нѫти` have the passive participle in `-новенъ`: `отъриновенъ`, so also `миновено` (skipped) and `сътисновенъ` (compressed), not `минѫто`, `сътиснѫтъ`.
+- `і` stands before a vowel in pronouns and verbs as well: `сіѩ`, `сіѭ`, `развіѥши`; also in the genitive plural `знаменіи`, `вещіи`, `оутваріи`. The ending `-ии` belongs to adjectives, participles and pronouns.
+- `степень`: nominative plural `степене`, accusative plural `степени`. `межда`: genitive singular and nominative and accusative plural `междѧ`.
+- Soft long adjectives after a consonant: `нꙑнѣшьнѫѭ`, `нꙑнѣшьнѧѩ`, `дольнѧѩ`; the participle of `стоꙗти` is `стоѩщ-`.
+
+| Word | Meaning | How it is formed |
+| --- | --- | --- |
+| писаніꙗ програмъ | program code inside a text, where Code is not the view | писаніѥ + програма |
+| належѧтъ дроугъ на дроуга | overlap | належати, to lie upon |
+| чета | pair | common Slavonic, in the canon a company; not чѧта, a coin |
+| събꙑтіѥ | event of a script | in the canon fulfilment, happening |
+
+## Second reading of blocks 04 to 06
+
+| Word | Meaning | How it is formed |
+| --- | --- | --- |
+| неразлѫчьнъ | nonbreaking; again instead of непрѣломьнъ | from разлѫчити (Matthew 19:6): the space keeps two words from being parted |
+| оутврьжденъ | verified | from оутврьдити; провѣренъ is Russian |
+| мьнимъ | likely, supposed | from мьнѣти; вѣроѩтьнъ in this sense is Russian |
+| деснъ, not правъ | right-hand | правъ is only straight or valid |
+| чисмѧ, pl. чисмена | digit | число is only a number |
+| великаꙗ и малаꙗ | case of letters | великаꙗ писмена, малаꙗ писмена |
+
+- `къжьдо` is declined in its first part: f. acc. `кѫѭжьдо`, gen. `коѥѩжьдо`, dat. and loc. `коѥижьдо`.
+- `инъ`, `самъ`, `тъжде` are pronouns: `инѣхъ`, `инѣмь`, f. pl. `тꙑжде`. The feminine of `сии` is `си`, not `сꙗ`.
+- What something is meant for stands in the dative, not after `за`: `Избери повѣданію мѣтѫ`.

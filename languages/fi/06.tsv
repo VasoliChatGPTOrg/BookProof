@@ -16,7 +16,7 @@
 1516	Tavaramerkki
 1517	{0} ({1})
 1518	Mikään kirjan XHTML-tiedosto, upotettu SVG tai upotettu tyylitiedosto ei viittaa näihin omiin tyyleihin. Vain valitut tyylit poistetaan yhtenä toimintona, jonka voi kumota.
-1519	Poistettuja käyttämättömiä tyylejä: {0}; Kumoa palauttaa ne.
+1519	Poistettuja käyttämättömiä tyylejä: {0}; Kumoa-komento palauttaa ne.
 1520	Tiedoston {0} viittauksia ei voitu lukea, ja se saattaa yhä käyttää näitä tyylejä. Ne säilytetään, ellet valitse niitä.
 1521	Päivitä kaikki tätä tyyliä käyttävät kappaleet. Vienti käyttää uudelleenkäytettävää CSS-luokkaa.
 1522	Päivitä nimetty tyyli
@@ -74,8 +74,8 @@
 1574	Akateeminen
 1575	Samanniminen paletti on jo olemassa.
 1576	Tallennetulla kirjan teemalla on jo tämä nimi. Valitse toinen nimi tai poista ensin aiemmin tallennettu joukko.
-1577	Sisäinen ulkoasu käyttää jo tätä nimeä.
-1578	Sisäisiä kirjan teemoja ei voi poistaa tai korvata. Tallenna sen sijaan nykyiset tyylit uudeksi teemaksi.
+1577	Valmis ulkoasu käyttää jo tätä nimeä.
+1578	Valmiita kirjan teemoja ei voi poistaa tai korvata. Tallenna sen sijaan nykyiset tyylit uudeksi teemaksi.
 1579	Valitse kirjan ulkoasulle .bpdesign-kohdetiedosto.
 1580	Klassinen
 1581	Alkuperäisen ulkoasun tietue {0} on vioittunut.
@@ -113,7 +113,7 @@
 1613	{0} on kirjan omien tyylitiedostojen luokka; nimeä luokka uudelleen lähdekoodissa.
 1614	Vain BookProofissa luodut käyttämättömät tyylit voi poistaa. Jos haluat hallita erillistä kopiota, monista tuotu tyyli.
 1615	Tyyli on yhä käytössä kirjassa. Ota kyseisissä kappaleissa käyttöön toinen tyyli ennen sen poistamista.
-1616	Tyylin käyttöä ei voi varmistaa, koska skriptit tai lukukelvoton XML saattavat viitata siihen.
+1616	Tyylin käyttöä ei voi varmistaa, koska komentosarjat tai lukukelvoton XML saattavat viitata siihen.
 1617	{0}: {1}
 1618	peritty {0} elementistä {1}
 1619	määritetty {0}
@@ -133,7 +133,7 @@
 1633	Käytä ulkoasun värejä
 1634	Samannäköiset merkit
 1635	Kyrilliset → latinalaiset
-1636	Poista tavutus
+1636	Poista tavuviivat
 1637	Latinalaiset → kyrilliset
 1638	Ligatuurit
 1639	Lainausmerkit
@@ -216,7 +216,7 @@
 1716	Esikatsele korvaus
 1717	Esikatsele kaikki korvaukset
 1718	Edellinen tulos
-1719	Haku raa’asta lähdekoodista kattaa tagit, määritteet ja lähdekoodin täsmälliset merkit. Haku näkyvästä tekstistä kattaa näkyvän oikolukutekstin ilman piilotettua tekstiä, tageja, skriptejä sekä sivu- ja viittausnimiöitä; lähdekoodiin siirryttäessä välissä voi olla merkintäkoodia.
+1719	Haku raa’asta lähdekoodista kattaa tagit, määritteet ja lähdekoodin täsmälliset merkit. Haku näkyvästä tekstistä kattaa näkyvän oikolukutekstin ilman piilotettua tekstiä, tageja, komentosarjoja sekä sivu- ja viittausnimiöitä; lähdekoodiin siirryttäessä välissä voi olla merkintäkoodia.
 1720	Säännöllinen lauseke (.NET)
 1721	Korvaa…
 1722	Korvaava teksti on sananmukaista. Säännöllisen lausekkeen sieppaus- ja kontekstikorvauksia ei tueta. Korvaus näkyvässä tekstissä säilyttää tekstinsisäisen rakenteen ja koodaa lisätyn tekstin erikoismerkit; raa’an lähdekoodin on pysyttävä kelvollisena XHTML:nä.

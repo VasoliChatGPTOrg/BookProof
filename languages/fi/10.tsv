@@ -49,7 +49,7 @@
 2749	Poista ensimmäinen kuva
 2750	Korjaa otsikkotasojen järjestys
 2751	Päätteetön fonttiperhe
-2752	Yhtenäistä kohtauksenvaihdot
+2752	Normalisoi kohtauksenvaihdot
 2753	Kohtauksenvaihdon korvaus
 2754	Päätteellinen fonttiperhe
 2755	Arkin suunta
@@ -175,7 +175,7 @@
 2875	PDF vietiin tiedostoon {1}. Sivuja: {0}.
 2876	PDF vietiin tiedostoon {1}. Arkin puolia: {0}.
 2877	Tulosteen esikatselua ei voitu tehdä: {0}
-2878	Tulostaminen edellyttää työpöytäsovellusta; tässä versiossa ei ole tulostusmoduulia.
+2878	Tulostaminen edellyttää työpöytäsovellusta; tässä ohjelmaversiossa ei ole tulostusmoduulia.
 2879	Tulostusraportti tallennettiin tiedostoon {0}.
 2880	Tulostusraporttia ei tallennettu: {0}
 2881	Tulostusprofiiliin upotettiin {0}.
@@ -206,7 +206,7 @@
 2906	Edellistä tulostetta lähetetään vielä tulostimeen.
 2907	Ei tulostettu: {0}
 2908	Tuloste lähetettiin tulostimeen {0}.
-2909	Tuloste siirrettiin tämän laitteen tulostusikkunaan.
+2909	Tuloste siirrettiin tämän laitteen tulostuksen valintaikkunaan.
 2910	Asetellaan tulostetta…
 2911	Lähetetään tulostetta…
 2912	Tulosteen asettelu pysäytettiin. Se alkaa uudelleen, kun kirja tai profiili seuraavan kerran muuttuu.
@@ -280,13 +280,13 @@
 2980	Säilytetty projektin liite on ristiriidassa nykyisen kohteen kanssa: {0}
 2981	Merkinnät muuttuivat tällä välin; yritä uudelleen.
 2982	Ota luonnokset käyttöön tai hylkää ne ennen kirjan korvaamista.
-2983	Ota tiedoston {0} luonnokset käyttöön tai hylkää ne ennen vahvistettujen muutosten kumoamista tai tekemistä uudelleen.
+2983	Ota tiedoston {0} luonnokset käyttöön tai hylkää ne ennen käyttöön otettujen muutosten kumoamista tai tekemistä uudelleen.
 2984	Puskuri kuuluu toiseen istuntoon.
 2985	Tallenna yhteensopivuuskopio eri tiedostonimellä. Alkuperäinen projekti on suojattu korvaamiselta.
 2986	Korjaa virheelliset lähdekoodin luonnokset ennen tämän sisällön muokkaamista.
 2987	Luonnosristiriita tiedostossa {0}; lataa luonnos uudelleen tai hylkää se.
 2988	Luonnoksen historia ei enää vastaa lähdekoodia.
-2989	Tiedostolla {0} on virheellinen luonnos. Korjaa tai hylkää se, ennen kuin revisio muuttuu; kelvolliset luonnokset vahvistetaan muutoksen mukana.
+2989	Tiedostolla {0} on virheellinen luonnos. Korjaa tai hylkää se, ennen kuin revisio muuttuu; kelvolliset luonnokset otetaan käyttöön muutoksen mukana.
 2990	Muste muuttui tällä välin; yritä uudelleen.
 2991	Projektin manifesti on virheellinen.
 2992	Työtilan asetukset ovat virheellisiä; oletusnäkymät palautettiin.
@@ -294,7 +294,7 @@
 2994	Tällä puolella ei ole poistettavaa kirjaa.
 2995	Tämä ei ole BookProof-projekti.
 2996	Avaa ensin kirja.
-2997	Avaa ensin revision EPUB.
+2997	Avaa ensin EPUB-revisio.
 2998	Avaa ensin revisio.
 2999	Revisio, luonnokset tai profiili muuttui. Esikatsele optimointi uudelleen.
 3000	Projektin vertailun laajuutta ei tueta. Projektia ei ole avattu eikä muutettu.

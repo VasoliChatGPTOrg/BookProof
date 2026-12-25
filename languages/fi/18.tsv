@@ -2,9 +2,9 @@
 5102	Aloita avaamalla EPUB
 5103	BookProof-merkillä ei ole vektoripolkua.
 5104	BookProof-merkin on käytettävä vakiomuotoista 24 yksikön viewBox-aluetta.
-5105	Serbiankielinen käyttöliittymäluettelo puuttuu tästä koontiversiosta.
-5106	{0} · {1}\n\nTässä asiakirjassa on luonnos, jota ei ole otettu käyttöön. Tallenna projekti sisältää kaikki avoimet luonnokset. Hylkää koskee vain tätä luonnosta. Sulkeminen ei koskaan poista resurssia EPUB:stä.
-5107	Tämä havainto kuvaa vahvistettua sisältöä, mutta sen lähdekoodissa on odottava luonnos. Ota luonnos käyttöön tai hylkää se ja suorita Validointi, tai käytä lähdekoodin nykyisiä syntaksivirheitä.
+5105	Serbiankielinen käyttöliittymäluettelo puuttuu tästä ohjelmaversiosta.
+5106	{0} · {1}\n\nTässä asiakirjassa on luonnos, jota ei ole otettu käyttöön. Tallenna projekti -komento tallentaa myös kaikki avoimet luonnokset. Hylkää-painike koskee vain tätä luonnosta. Sulkeminen ei koskaan poista resurssia EPUB:stä.
+5107	Tämä havainto kuvaa käyttöön otettua sisältöä, mutta sen lähdekoodissa on odottava luonnos. Ota luonnos käyttöön tai hylkää se ja suorita Validointi, tai käytä lähdekoodin nykyisiä syntaksivirheitä.
 5108	Käsittelemätön objekti, joka ei ole Exception: {0}
 5109	UTF-8
 5110	UTF-8 käyttöönotossa
@@ -56,8 +56,8 @@
 5156	Päivitä tietueet Zoterosta
 5157	Rivikorkeus
 5158	Valitse alkuperäinen kirja tai PDF, johon revisiota verrataan
-5159	Muokkaa
-5160	Vertaa
+5159	Muokkaus
+5160	Vertailu
 5161	Lukeminen
 5162	Tulostus / ladonta
 5163	Rakenne
@@ -70,7 +70,7 @@
 5170	Työtilan suunnittelu
 5171	Työtila {0}
 5172	Työtila {0} on jo avoinna.
-5173	Etsi luettelee paikat, joissa revisio mainitsee tiedoston {0}. Paikkoja: {1}.
+5173	Etsi-toiminto luettelee paikat, joissa revisio mainitsee tiedoston {0}. Paikkoja: {1}.
 5174	Virheellinen tai toistuva hakuluokka {0}.
 5175	Virheellinen tai toistuva sovellusvalikon rekisteröinti: {0}.
 5176	Virheellinen tai toistuva valintanauhan rekisteröinti: {0}.
@@ -79,7 +79,7 @@
 5179	Korvaa
 5180	Säilytä molemmat
 5181	Tarjoa XHTML-nimiä, määritteitä, luokkia, tunnuksia ja linkkejä tagia kirjoitettaessa. Mitään ei lisätä ennen ehdotuksen valitsemista; {0}+välilyönti pyytää aina ehdotuksia.
-5182	Ensimmäinen käynnistys macOS:ssä: suorita BookProof.sh Päätteessä. Tällä koontiversiolla ei ole Apple Developer ID -allekirjoitusta, eikä Apple ole notarisoinut sitä. macOS voi väittää ladattua allekirjoittamatonta ohjelmaa vaurioituneeksi. Käynnistin tarkistaa kaikki paketin ohjelmatiedostot ja kysyy sitten, poistetaanko karanteeni vain tästä BookProof.app-ohjelmasta. Hyväksy vain lataus, jonka lähteeseen luotat. Hyväksymisen jälkeen BookProof.app avautuu normaalisti.
+5182	Ensimmäinen käynnistys macOS:ssä: suorita BookProof.sh Päätteessä. Tällä ohjelmaversiolla ei ole Apple Developer ID -allekirjoitusta, eikä Apple ole notarisoinut sitä. macOS voi väittää ladattua allekirjoittamatonta ohjelmaa vaurioituneeksi. Käynnistin tarkistaa kaikki paketin ohjelmatiedostot ja kysyy sitten, poistetaanko karanteeni vain tästä BookProof.app-ohjelmasta. Hyväksy vain lataus, jonka lähteeseen luotat. Hyväksymisen jälkeen BookProof.app avautuu normaalisti.
 5183	Profiili
 5184	Sivun asetukset
 5185	Sidonta
@@ -191,7 +191,7 @@
 5291	Käytössä oleva validointiprofiili ei salli seuraavia: {0}. Muokkaa luonnoksia tai muuta profiilia itse; luonnokset säilytettiin.
 5292	Näiden luonnosten käyttöönotto aiheuttaisi seuraavat virheet: {0}. Korjaa luonnokset; ne säilytettiin, eikä kirja muuttunut.
 5293	Validointiprofiilista puuttuu {0}.
-5294	Kopioidussa tekstinsisäisessä muotoilussa on merkintä, jota ei tueta.
+5294	Kopioidussa tekstimuotoilussa on merkintä, jota ei tueta.
 5295	Jokaisella korvausrivillä on oltava täsmälleen kolme sarkaimin eroteltua saraketta.
 5296	Sanalla {0} on ristiriitaisia korvauksia kielelle {1}.
 5297	Lisää mustetta piirtämällä kappaleen päälle.
@@ -201,7 +201,7 @@
 5301	Typografian korjausasetukset eivät kelpaa.
 5302	Anna malli, joka ei ole tyhjä, ja kelvollinen korvaus muodossa vanha => uusi.
 5303	Havainto ei tarjoa tätä korvausta.
-5304	Valitse ensin teksti, johon merkintä tulee.
+5304	Valitse ensin teksti, johon merkintä lisätään.
 5305	Valitse vähintään yksi korjaus ennen esikatselua.
 5306	Valitse kelvollinen kielitunnus lainausmerkkien, sanojen sitomisen tai OCR:n korjauksia varten.
 5307	Järjestelmän tunnistetietojen tallennustila hylkäsi pyynnön tai epäonnistui.
@@ -281,7 +281,7 @@
 5381	Yhdistä ensin Zoteron verkko-API.
 5382	Zoteron verkko-API:n voi yhdistää vain työpöytäsovelluksessa.
 5383	Projektissa ei ole Zoterosta luettuja tietueita.
-5384	Muuttunut Zoterossa: {0}; ennallaan: {1}; ei enää kirjastossaan: {2}; lukematta: {3}. Päivitä korvaa vain muuttuneet tietueet yhtenä toimintona, jonka voi kumota, ja säilyttää muut tallennetussa muodossa.
+5384	Muuttunut Zoterossa: {0}; ennallaan: {1}; ei enää kirjastossaan: {2}; lukematta: {3}. Päivitä-komento korvaa vain muuttuneet tietueet yhtenä toimintona, jonka voi kumota, ja säilyttää muut tallennetussa muodossa.
 5385	Projektin tietueet
 5386	Päivitä
 5387	Päivitä ({0})
@@ -289,7 +289,7 @@
 5389	ennallaan
 5390	ei enää Zotero-kirjastossaan; tallennettu tietue säilyy
 5391	ei luettu, koska sen kirjastoa ei voitu lukea; tallennettu tietue säilyy
-5392	Zoterosta päivitettyjä tietueita: {0}; siellä ei enää olevia: {1}, lukematta: {2}; nämä säilyivät tallennetussa muodossa. Päivitä muodostaa lähdeviittaukset uudelleen.
+5392	Zoterosta päivitettyjä tietueita: {0}; siellä ei enää olevia: {1}, lukematta: {2}; nämä säilyivät tallennetussa muodossa. Päivitä-komento muodostaa lähdeviittaukset uudelleen.
 5393	tyyppi
 5394	nimi
 5395	päiväys
