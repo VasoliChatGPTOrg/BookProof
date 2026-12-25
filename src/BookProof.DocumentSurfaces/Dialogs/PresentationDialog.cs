@@ -138,7 +138,7 @@ public sealed class PresentationDialog : DialogView
             Content = form,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         } );
-        Place( root, Row( reset, cancel, _apply ), 1 );
+        Place( root, WrappingRow( reset, cancel, _apply ), 1 );
         Content = root;
         foreach ( var field in _fields.Values )
         {

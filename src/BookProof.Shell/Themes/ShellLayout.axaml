@@ -102,6 +102,11 @@
       <!-- The columns of the workspace designer keep the height of their fields, and the dialog scrolls. -->
       <x:Double x:Key="Studio.Layout.WorkspaceDesigner.MinHeight">240</x:Double>
       <x:Double x:Key="Studio.Layout.WorkspaceDesigner.PagesMinHeight">400</x:Double>
+      <x:Double x:Key="Studio.Layout.KeptListDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.KeptListDialog.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.LicensesDialog.MinHeight">240</x:Double>
+      <x:Double x:Key="Studio.Layout.LicensesDialog.MinWidth">296</x:Double>
+      <x:Double x:Key="Studio.Layout.WorkspaceDesigner.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio Border.studio-workspace-designer-preview">
@@ -277,6 +282,9 @@
   <Style Selector="Window.studio Grid.studio-status-document">
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
+  </Style>
+  <Style Selector="Window.studio DockPanel.studio-status-document">
+    <Setter Property="HorizontalSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-source-position">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Status.Margin}" />

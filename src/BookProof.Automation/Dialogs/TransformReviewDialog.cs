@@ -145,13 +145,10 @@ public abstract class TransformReviewDialog<TSelection> : OperationDialogView<La
         options.Children.Add( FormFields( fields ) );
         Place( options, Text( notesHeading, StudioClasses.Muted ), 1 );
         Place( options, notes, 2 );
-        var body = new Grid
+        var body = new DialogPanes( "TransformRules.Columns", StackedPanes.FullHeight, ( null, options ), ( null, Review() ) )
         {
-            ColumnDefinitions = new( "Auto,*" ),
             Classes = { StudioClasses.TransformRulesBody }
         };
-        body.Children.Add( options );
-        Place( body, Review(), 0, 1 );
         Content = Forms.PreviewForm( [ DialogTitle( title ), WrappedText( help ) ], ApplyButton, body );
         ShowReview();
     }

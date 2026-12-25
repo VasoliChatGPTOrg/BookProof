@@ -20,14 +20,10 @@ public sealed class SourceCleanupDialog : DialogView
         };
         var before = Source( SourceEditingText.CurrentXhtmlSource, source );
         var after = Source( SourceEditingText.ProposedXhtmlSource, source );
-        var columns = new Grid
+        var columns = new DialogPanes( "SourceCleanup.Columns", StackedPanes.Lists, ( null, before ), ( null, after ) )
         {
-            ColumnDefinitions = new( "*,*" ),
             Classes = { StudioClasses.SourceCleanupColumns }
         };
-        columns.Children.Add( before );
-        Grid.SetColumn( after, 1 );
-        columns.Children.Add( after );
         var apply = new Button
         {
             Content = SourceEditingText.UsePreviewAsDraft,

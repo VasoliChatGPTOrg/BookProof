@@ -73,7 +73,7 @@ public sealed class TableOfContentsDialog : DialogView
             [
                 DialogTitle( Title ),
                 WrappedText( EpubStructureText.TableOfContentsExplanation ),
-                Row( Forms.ActionButton( "ContentsAdd", EpubStructureText.AddContentsEntry, Add ),
+                WrappingRow( Forms.ActionButton( "ContentsAdd", EpubStructureText.AddContentsEntry, Add ),
                     Forms.ActionButton( "ContentsRemove", EpubStructureText.RemoveContentsEntry, Remove ),
                     Forms.ActionButton( "ContentsUp", EpubStructureText.MoveContentsEntryUp, () => Move( - 1 ) ),
                     Forms.ActionButton( "ContentsDown", EpubStructureText.MoveContentsEntryDown, () => Move( 1 ) ),

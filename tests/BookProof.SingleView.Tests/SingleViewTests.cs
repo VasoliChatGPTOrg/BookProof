@@ -113,7 +113,9 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     public void ModulePane( string pane, int width, int height ) => _suite.ModulePane( pane, width, height );
 
     /// <summary>An upright phone, a phone on its side and a tablet.</summary>
-    public static TheoryData<int, int> SmallScreens => [ ( 390, 844 ), ( 844, 390 ), ( 1280, 800 ) ];
+    private static readonly ( int Width, int Height )[] ScreenSizes = [ ( 390, 844 ), ( 844, 390 ), ( 1280, 800 ) ];
+
+    public static TheoryData<int, int> SmallScreens => [ .. ScreenSizes ];
 
     // #421 and #463: a workspace opens with its own pane on a small screen too. #573, criterion 2: the pane takes no more than half of the room from the text.
     [ AvaloniaTheory( DisplayName = "A workspace that opens with a pane leaves half of a small screen to the text" ) ]
@@ -157,11 +159,58 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     // Issue #573, criterion 1 (touch targets) and criterion 4 (names): a sweep of every command found check boxes of 32 DIP, step buttons of 34 and a
     // text without a name in these dialogs. The workspace checks above do not open them. It also found parts of Source coordinates, Citation style,
     // Customize workspace and the audit out of reach on a phone (criterion 2, nothing is cut off), so every field has to come into view.
-    [ AvaloniaTheory( DisplayName = "A finger can press the check boxes, the fields and the buttons of a dialog on a small screen" ) ]
-    [ MemberData( nameof( SmallScreens ) ) ]
-    public void DialogTargets( int width, int height ) => _suite.DialogTargets(
-        [ "validation-profile", "proof-options", "proof-rules", "manage-languages", "autocorrect-options", "ink-settings", "licenses", "source-coordinates", "citation-style", "workspace-customize",
-            "accessibility-audit", "toc", "metadata", "zotero-web-connect" ], width, height );
+    //
+    // Issue #573, criterion 2 (nothing is cut off), for the dialogs of an open book: a phone used to scale these dialogs down to about half their size,
+    // and at full size the form of a style had no width, buttons stood outside Table of contents and Source comparison, and long rows of a list were cut.
+    [ AvaloniaTheory( DisplayName = "A finger can press the check boxes, the fields and the buttons of a dialog on a small screen, at full size" ) ]
+    [ MemberData( nameof( DialogScreens ) ) ]
+    public void DialogTargets( string dialogs, int width, int height ) => _suite.DialogTargets( DialogGroups[ dialogs ], width, height );
+
+    private static readonly Dictionary<string, string[]> DialogGroups = new()
+    {
+        [ "settings" ] = [ "validation-profile", "proof-options", "proof-rules", "manage-languages", "autocorrect-options", "ink-settings", "licenses", "source-coordinates", "citation-style",
+            "workspace-customize", "accessibility-audit", "toc", "metadata", "zotero-web-connect", "autocorrect-list", "workspace-manage" ],
+        [ "open book" ] = [ "mode-edit", "view-code", "change-types", "clean-html", "history", "drafts", "new-style", "optimize-styles", "book-themes", "source-diff", "typography",
+            "document-language", "insert-image", "publication-readiness", "dictionary-lookup", "print-text-rules", "print-css-rules" ]
+    };
+
+    /// <summary>Each group of dialogs on each small screen.</summary>
+    public static TheoryData<string, int, int> DialogScreens
+    {
+        get
+        {
+            TheoryData<string, int, int> data = [];
+            foreach ( var dialogs in DialogGroups.Keys )
+            {
+                foreach ( var ( width, height ) in ScreenSizes )
+                {
+                    data.Add( dialogs, width, height );
+                }
+            }
+            return data;
+        }
+    }
+
+    // Issue #521 (every interface language) and #573, criterion 2 (nothing is cut off): German and Finnish captions were cut at the edge of these panes.
+    [ AvaloniaTheory( DisplayName = "A long caption of a pane's command takes more lines instead of being cut" ) ]
+    [ InlineData( "workspace-structure" ) ]
+    [ InlineData( "workspace-review" ) ]
+    [ InlineData( "workspace-references" ) ]
+    public void LongCaptions( string workspace ) => _suite.LongCaptions( workspace );
+
+    // Issue #573, criterion 2: the replacement tools stood below the edge of the pane, and nothing scrolled to them.
+    [ AvaloniaTheory( DisplayName = "A small screen scrolls to the replacement tools" ) ]
+    [ InlineData( 390, 844 ) ]
+    [ InlineData( 800, 1280 ) ]
+    public void ReplaceOnSmallScreen( int width, int height ) => _suite.ReplaceOnSmallScreen( width, height );
+
+    // Issue #61 (the status bar keeps its choices) and #521: a long position in the source pushed the choice of the synchronization out of the bar.
+    [ AvaloniaFact( DisplayName = "Long texts about the document leave the synchronization in the status bar" ) ]
+    public void StatusBarKeepsSynchronization() => _suite.StatusBarKeepsSynchronization();
+
+    // Issue #399 (the header fits a narrow window), found in the sweep for #521: half of the magnifier was outside the button at 1024.
+    [ AvaloniaFact( DisplayName = "The search command of a narrow header shows its whole icon" ) ]
+    public void NarrowHeaderSearch() => _suite.NarrowHeaderSearch();
 
     // #421, found while its workspaces were tried on a phone: the open tab cannot move into More tabs, so its caption gives way to the commands behind it.
     // The Serbian captions are the longest.

@@ -100,9 +100,9 @@ public sealed class ProofingIssuesPanel
             Classes = { StudioClasses.DialogForm },
             Children =
             {
-                StudioControls.Row( Text( ProofingText.ToolSourceContext ), _proofContext ),
-                StudioControls.Row( Text( ProofingText.ToolSelection ), _proofSelection ),
-                StudioControls.Row( Text( ControlsText.Language ), _proofLanguage ),
+                WrappingRow( Text( ProofingText.ToolSourceContext ), _proofContext ),
+                WrappingRow( Text( ProofingText.ToolSelection ), _proofSelection ),
+                WrappingRow( Text( ControlsText.Language ), _proofLanguage ),
                 _count,
                 _basis,
                 _search,

@@ -286,13 +286,10 @@ public abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDia
                 Children = { _editor, _problem }
             }
         }, 2 );
-        var body = new Grid
+        var body = new DialogPanes( "TransformRules.Columns", StackedPanes.FullHeight, ( null, rules ), ( null, Review() ) )
         {
-            ColumnDefinitions = new( "Auto,*" ),
             Classes = { StudioClasses.TransformRulesBody }
         };
-        body.Children.Add( rules );
-        Place( body, Review(), 0, 1 );
         return body;
     }
 

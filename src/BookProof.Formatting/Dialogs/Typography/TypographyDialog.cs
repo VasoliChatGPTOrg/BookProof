@@ -88,14 +88,14 @@ public sealed partial class TypographyDialog : OperationDialogView<LatestOperati
         } );
         preview.Click += ( _, _ ) => Events.Start( () => PreviewTask = PreviewAsync() );
         return FormFields( Pair( FormattingText.TypographyScope, _scope, FormattingText.TypographyLanguage, _language ),
-            Row( _smart, _quotes ),
+            WrappingRow( _smart, _quotes ),
             _bind,
             WrappedText( FormattingText.NonbreakingWords ),
             _words,
-            Row( _normalize, _remove ),
+            WrappingRow( _normalize, _remove ),
             WrappedText( FormattingText.OcrSubstitutionHelp ),
             _substitutions,
-            Row( preview, _summary ),
+            WrappingRow( preview, _summary ),
             _changes,
             _error );
     }

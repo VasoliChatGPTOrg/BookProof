@@ -141,9 +141,9 @@ public sealed class WorkspaceDesignerDialog : DialogView
             Children =
             {
                 Docked( Text( ShellText.WorkspaceOwnTabs, StudioClasses.Strong ), Dock.Top ),
-                Docked( Row( _moveUp, _moveDown, _remove ), Dock.Bottom ),
+                Docked( WrappingRow( _moveUp, _moveDown, _remove ), Dock.Bottom ),
                 Docked( Pair( ShellText.WorkspaceEntryName, _entryName, ShellText.CommandSize, _size ), Dock.Bottom ),
-                Docked( Row( addTab, _addGroup ), Dock.Bottom ),
+                Docked( WrappingRow( addTab, _addGroup ), Dock.Bottom ),
                 _structure
             }
         };
