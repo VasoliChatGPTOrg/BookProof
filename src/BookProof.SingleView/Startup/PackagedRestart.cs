@@ -39,9 +39,7 @@ internal sealed class PackagedRestart( StudioWindow workspace, Action<string> wr
         Pass( "the unsaved edit is back" );
 
         Step( "save" );
-        await Workspace.ExecuteAsync( ProjectFileCommands.Save );
-        await Workspace.WhenIdleAsync();
-        Require( Workspace.Session is { Dirty: false, HasDrafts: false }, "The recovered project was not saved: " + Workspace.GlobalStatus.Text );
+        await SaveAsync();
         Pass( "into the document of the earlier process" );
 
         Step( "reopen" );

@@ -56,11 +56,4 @@ internal sealed class PackagedFiles( StudioWindow workspace, Action<string> writ
         await Workspace.WriteRecoveryVersionAsync();
         Pass( "an edit without a save" );
     }
-
-    private async Task SaveAsync()
-    {
-        await Workspace.ExecuteAsync( ProjectFileCommands.Save );
-        await Workspace.WhenIdleAsync();
-        Require( Workspace.Session is { Dirty: false, HasDrafts: false }, "The project was not saved: " + Workspace.GlobalStatus.Text );
-    }
 }

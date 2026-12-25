@@ -102,6 +102,13 @@ internal abstract class PackagedCheck( StudioWindow workspace, Action<string> wr
         return editor.Text.IndexOf( '>', paragraph ) + 1;
     }
 
+    protected async Task SaveAsync()
+    {
+        await workspace.ExecuteAsync( "save" );
+        await workspace.WhenIdleAsync();
+        Require( workspace.Session is { Dirty: false, HasDrafts: false }, "The project was not saved: " + workspace.GlobalStatus.Text );
+    }
+
     /// <summary>Raises the text input event that a keyboard raises.</summary>
     protected async Task TypeAsync( TextEditor editor, int offset, string text )
     {
