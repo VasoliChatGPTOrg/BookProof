@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ಸ್ಥಿರ �
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	ಸರಿಸಿ
 PrintSetupText.PaperCatalogAliases	{0} ಎಂದೂ ಕರೆಯುತ್ತಾರೆ.
+PrintSetupText.PaperCatalogAnyPrinter	ಎಲ್ಲಾ ಕಾಗದದ ಗಾತ್ರಗಳು
 PrintSetupText.PaperCatalogLimits	ನಿಮ್ಮ ಸ್ವಂತ ಗಾತ್ರದ ಬದಿಗಳ ಉದ್ದ {0:0.###} ನಿಂದ {1:0.###} {2} ವರೆಗೆ ಇರಬಹುದು.
 PrintSetupText.PaperCatalogNoMatch	“{0}” ಗೆ ಹೊಂದುವ ಕಾಗದದ ಗಾತ್ರವಿಲ್ಲ. ಅದರ ಅಳತೆಗಳನ್ನು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಬಹುದು.
+PrintSetupText.PaperCatalogOfPrinter	{0} ನ ಕಾಗದಗಳು
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} ನಲ್ಲಿ ಅಂತಹ ಕಾಗದವಿಲ್ಲ. “ಎಲ್ಲಾ ಕಾಗದದ ಗಾತ್ರಗಳು” ಉಳಿದವುಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.
+PrintSetupText.PaperCatalogPrinterUnknown	ಈ ಪ್ರಿಂಟರ್ ತನ್ನ ಕಾಗದಗಳನ್ನು ತಿಳಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಎಲ್ಲಾ ಗಾತ್ರಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, ಲಕೋಟೆ, ಅಳತೆಗಳನ್ನು ಹುಡುಕಿ…
 PrintSetupText.PaperCatalogTitle	{0} · ಕ್ಯಾಟಲಾಗ್
 PrintSetupText.PaperCustomName	ಕಸ್ಟಮ್ {0}

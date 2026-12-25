@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, नियतं �
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	स्थानान्तरणम्
 PrintSetupText.PaperCatalogAliases	नामान्तरम्: {0}।
+PrintSetupText.PaperCatalogAnyPrinter	सर्वाणि कागदपरिमाणानि
 PrintSetupText.PaperCatalogLimits	स्वकीयपरिमाणस्य धाराः {0:0.###} तः {1:0.###} {2} पर्यन्तं दीर्घाः भवितुम् अर्हन्ति।
 PrintSetupText.PaperCatalogNoMatch	“{0}” इत्यनेन सङ्गतं कागदपरिमाणं नास्ति। तस्य आयामाः अधः लेखितुं शक्यन्ते।
+PrintSetupText.PaperCatalogOfPrinter	{0} इत्यस्य कागदानि
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} इत्यस्य तादृशं कागदं नास्ति। “सर्वाणि कागदपरिमाणानि” इति शेषाणि दर्शयति।
+PrintSetupText.PaperCatalogPrinterUnknown	इदं मुद्रणयन्त्रं स्वकागदानि न निर्दिशति, अतः सर्वाणि परिमाणानि दर्शितानि।
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, पत्त्रपुटम्, आयामाः वा गवेष्यन्ताम्…
 PrintSetupText.PaperCatalogTitle	{0} · नामावली
 PrintSetupText.PaperCustomName	स्वेष्टम् {0}

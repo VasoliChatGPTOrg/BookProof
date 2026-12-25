@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, geen vast scherm
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Verplaatsen
 PrintSetupText.PaperCatalogAliases	Ook wel {0} genoemd.
+PrintSetupText.PaperCatalogAnyPrinter	Alle papierformaten
 PrintSetupText.PaperCatalogLimits	De zijden van uw eigen formaat kunnen {0:0.###} tot {1:0.###} {2} lang zijn.
 PrintSetupText.PaperCatalogNoMatch	Geen papierformaat komt overeen met “{0}”. De afmetingen kunnen hieronder worden getypt.
+PrintSetupText.PaperCatalogOfPrinter	Papier van {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} heeft zulk papier niet. “Alle papierformaten” toont de overige.
+PrintSetupText.PaperCatalogPrinterUnknown	Deze printer geeft zijn papier niet op, dus worden alle formaten getoond.
 PrintSetupText.PaperCatalogSearch	Zoek op A5, JIS, ANSI, envelop, afmetingen…
 PrintSetupText.PaperCatalogTitle	{0} · catalogus
 PrintSetupText.PaperCustomName	Aangepast {0}

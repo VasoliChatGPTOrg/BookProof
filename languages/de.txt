@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, kein fester Bilds
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Verschieben
 PrintSetupText.PaperCatalogAliases	Auch {0} genannt.
+PrintSetupText.PaperCatalogAnyPrinter	Alle Papierformate
 PrintSetupText.PaperCatalogLimits	Die Kanten eines eigenen Formats können {0:0.###} bis {1:0.###} {2} lang sein.
 PrintSetupText.PaperCatalogNoMatch	Kein Papierformat passt zu „{0}“. Die Maße können unten eingegeben werden.
+PrintSetupText.PaperCatalogOfPrinter	Papiere von {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} hat kein solches Papier. „Alle Papierformate“ zeigt die übrigen.
+PrintSetupText.PaperCatalogPrinterUnknown	Dieser Drucker nennt seine Papiere nicht, daher werden alle Formate aufgeführt.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, Umschlag, Maße suchen…
 PrintSetupText.PaperCatalogTitle	{0} · Katalog
 PrintSetupText.PaperCustomName	Benutzerdefiniert {0}

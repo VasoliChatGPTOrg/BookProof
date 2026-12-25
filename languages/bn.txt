@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, নির্দ�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	স্থানান্তর করুন
 PrintSetupText.PaperCatalogAliases	অন্য নাম: {0}।
+PrintSetupText.PaperCatalogAnyPrinter	সব কাগজের আকার
 PrintSetupText.PaperCatalogLimits	আপনার নিজের আকারের প্রান্ত {0:0.###} থেকে {1:0.###} {2} দীর্ঘ হতে পারে।
 PrintSetupText.PaperCatalogNoMatch	“{0}”-এর সঙ্গে কোনো কাগজের আকার মেলে না। এর মাপ নিচে টাইপ করা যায়।
+PrintSetupText.PaperCatalogOfPrinter	{0}-এর কাগজ
+PrintSetupText.PaperCatalogPrinterNoMatch	{0}-এ এমন কোনো কাগজ নেই। “সব কাগজের আকার” বাকিগুলো দেখায়।
+PrintSetupText.PaperCatalogPrinterUnknown	এই প্রিন্টার তার কাগজের নাম জানায় না, তাই সব আকার দেখানো হয়েছে।
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, খাম, মাপ খুঁজুন…
 PrintSetupText.PaperCatalogTitle	{0} · ক্যাটালগ
 PrintSetupText.PaperCustomName	কাস্টম {0}

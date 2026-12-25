@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, mušālu kīnu j�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Šūtuqu
 PrintSetupText.PaperCatalogAliases	Zikiršu šanû {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Kala minīt niāri
 PrintSetupText.PaperCatalogLimits	Itât minīti ša ramānika ultu {0:0.###} adi {1:0.###} {2} arkā.
 PrintSetupText.PaperCatalogNoMatch	Minīt niāri ana “{0}” ul imaḫḫar. Minâtīša šapliš šuṭur.
+PrintSetupText.PaperCatalogOfPrinter	Niārū ša {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} niāra annâ ul īšu. “Kala minīt niāri” šanûti ukallam.
+PrintSetupText.PaperCatalogPrinterUnknown	Kāniku annû niārīšu ul izakkar, ana annîm kala minâtim šaṭrā.
 PrintSetupText.PaperCatalogSearch	Buʾʾû A5, JIS, ANSI, erimmi, minâti…
 PrintSetupText.PaperCatalogTitle	{0} · minûtu
 PrintSetupText.PaperCustomName	{0} ša ramāni

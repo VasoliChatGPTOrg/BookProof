@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, supa lukin li ken
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	tawa
 PrintSetupText.PaperCatalogAliases	nimi ante: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	suli ale pi lipu walo
 PrintSetupText.PaperCatalogLimits	poka pi suli sina li ken open lon {0:0.###}, li ken pini lon {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	suli ala pi lipu walo li sama “{0}”. sina ken sitelen e suli ona lon anpa.
+PrintSetupText.PaperCatalogOfPrinter	lipu walo pi {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} li jo ala e lipu walo ni. “suli ale pi lipu walo” li pana lukin e ante.
+PrintSetupText.PaperCatalogPrinterUnknown	ilo ni li toki ala e lipu walo ona. tan ni la suli ale li lon.
 PrintSetupText.PaperCatalogSearch	o alasa e A5, JIS, ANSI, poki pana, suli…
 PrintSetupText.PaperCatalogTitle	{0} · linja ale
 PrintSetupText.PaperCustomName	{0} sina

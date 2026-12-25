@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sine tela fixa
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Movere
 PrintSetupText.PaperCatalogAliases	Dictu et {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Totas mesuras de papiru
 PrintSetupText.PaperCatalogLimits	Illos latos de tua mesura potent essere longos de {0:0.###} ad {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Nulla mesura de papiru concordat con «{0}». Suas mesuras se potent iscribere iosu.
+PrintSetupText.PaperCatalogOfPrinter	Papiros de {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} non abet tale papiru. «Totas mesuras de papiru» mostrat illos alteros.
+PrintSetupText.PaperCatalogPrinterUnknown	Istu impressore non nominat suos papiros, per hoc totas mesuras sunt mostratas.
 PrintSetupText.PaperCatalogSearch	Circare A5, JIS, ANSI, bustas, mesuras…
 PrintSetupText.PaperCatalogTitle	{0} · catalogu
 PrintSetupText.PaperCustomName	{0} propriu

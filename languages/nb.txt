@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ingen fast skjerm
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Flytt
 PrintSetupText.PaperCatalogAliases	Kalles også {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Alle papirformater
 PrintSetupText.PaperCatalogLimits	Kantene i ditt eget format kan være {0:0.###} til {1:0.###} {2} lange.
 PrintSetupText.PaperCatalogNoMatch	Ingen papirformater passer til «{0}». Du kan skrive inn målene nedenfor.
+PrintSetupText.PaperCatalogOfPrinter	Papir i {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} har ikke slikt papir. «Alle papirformater» viser de andre.
+PrintSetupText.PaperCatalogPrinterUnknown	Denne skriveren oppgir ikke papirene sine, så alle formater vises.
 PrintSetupText.PaperCatalogSearch	Søk etter A5, JIS, ANSI, konvolutt, mål…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	Egendefinert {0}

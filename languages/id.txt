@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, tanpa layar tetap
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Pindahkan
 PrintSetupText.PaperCatalogAliases	Disebut juga {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Semua ukuran kertas
 PrintSetupText.PaperCatalogLimits	Panjang sisi ukuran Anda sendiri bisa {0:0.###} hingga {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Tidak ada ukuran kertas yang cocok dengan “{0}”. Dimensinya dapat diketik di bawah.
+PrintSetupText.PaperCatalogOfPrinter	Kertas {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} tidak memiliki kertas seperti itu. “Semua ukuran kertas” menampilkan yang lain.
+PrintSetupText.PaperCatalogPrinterUnknown	Printer ini tidak menyebutkan kertasnya, jadi semua ukuran ditampilkan.
 PrintSetupText.PaperCatalogSearch	Cari A5, JIS, ANSI, amplop, dimensi…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	Kustom {0}

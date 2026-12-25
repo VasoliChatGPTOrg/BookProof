@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, tanpa layar tetep
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Pindhah
 PrintSetupText.PaperCatalogAliases	Uga diarani {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Kabeh ukuran kertas
 PrintSetupText.PaperCatalogLimits	Dawane pinggir ukuran dhewe bisa {0:0.###} nganti {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Ora ana ukuran kertas sing cocog karo “{0}”. Ukurane bisa diketik ing ngisor.
+PrintSetupText.PaperCatalogOfPrinter	Kertas {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} ora duwe kertas kaya ngono. “Kabeh ukuran kertas” nampilake liyane.
+PrintSetupText.PaperCatalogPrinterUnknown	Printer iki ora nyebutake kertase, mula kabeh ukuran ditampilake.
 PrintSetupText.PaperCatalogSearch	Telusuri A5, JIS, ANSI, amplop, ukuran…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	{0} khusus

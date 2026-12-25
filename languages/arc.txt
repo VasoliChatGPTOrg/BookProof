@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi, בל�
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	היבל
 PrintSetupText.PaperCatalogAliases	שמה אף ⁨{0}⁩.
+PrintSetupText.PaperCatalogAnyPrinter	כל משחת ניר
 PrintSetupText.PaperCatalogLimits	סטרי משחתא די לך מן ⁨{0:0.###}⁩ עד ⁨{1:0.###}⁩ ⁨{2}⁩.
 PrintSetupText.PaperCatalogNoMatch	לא איתי משחת ניר שויה ל־״⁨{0}⁩״. כתב משחתה תחתא.
+PrintSetupText.PaperCatalogOfPrinter	נירין די ⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	⁨{0}⁩ לא איתי לה ניר כדנה. ״כל משחת ניר״ מחוה אחרניא.
+PrintSetupText.PaperCatalogPrinterUnknown	מאן חתמא דנה לא קרא שם נירוהי, על כן כל משחתא כתיבן.
 PrintSetupText.PaperCatalogSearch	בקר A5, JIS, ANSI, כסוי אגרה, משחן…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · רשימתא
 PrintSetupText.PaperCustomName	⁨{0}⁩ כרעותך

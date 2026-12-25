@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, առանց որո
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Տեղափոխել
 PrintSetupText.PaperCatalogAliases	Այլ անվանումներ՝ {0}։
+PrintSetupText.PaperCatalogAnyPrinter	Թղթի բոլոր չափերը
 PrintSetupText.PaperCatalogLimits	Ձեր սահմանած չափի կողմերը կարող են լինել {0:0.###}-ից {1:0.###} {2}։
 PrintSetupText.PaperCatalogNoMatch	«{0}» հարցմանը համապատասխանող թղթի չափ չկա։ Չափերը կարելի է մուտքագրել ներքևում։
+PrintSetupText.PaperCatalogOfPrinter	{0} տպիչի թղթերը
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} տպիչը նման թուղթ չունի։ «Թղթի բոլոր չափերը» ցույց է տալիս մնացածը։
+PrintSetupText.PaperCatalogPrinterUnknown	Այս տպիչը չի նշում իր թղթերը, ուստի թվարկված են բոլոր չափերը։
 PrintSetupText.PaperCatalogSearch	Որոնեք A5, JIS, ANSI, ծրար, չափեր…
 PrintSetupText.PaperCatalogTitle	{0} · կատալոգ
 PrintSetupText.PaperCustomName	Հատուկ {0}

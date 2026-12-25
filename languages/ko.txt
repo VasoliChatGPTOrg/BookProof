@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###}ppi, 고정 화면 없�
 PrintSetupText.LabelWithUnit	{0}({1})
 PrintSetupText.MoveElementsLabel	이동
 PrintSetupText.PaperCatalogAliases	다른 이름: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	모든 용지 크기
 PrintSetupText.PaperCatalogLimits	사용자 지정 크기의 각 변은 {0:0.###}~{1:0.###}{2}입니다.
 PrintSetupText.PaperCatalogNoMatch	“{0}”과(와) 일치하는 용지 크기가 없습니다. 아래에 치수를 입력할 수 있습니다.
+PrintSetupText.PaperCatalogOfPrinter	{0}의 용지
+PrintSetupText.PaperCatalogPrinterNoMatch	{0}에는 해당 용지가 없습니다. “모든 용지 크기”에서 나머지를 볼 수 있습니다.
+PrintSetupText.PaperCatalogPrinterUnknown	이 프린터는 용지 정보를 알려 주지 않으므로 모든 크기를 표시합니다.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, 봉투, 치수 검색…
 PrintSetupText.PaperCatalogTitle	{0} · 카탈로그
 PrintSetupText.PaperCustomName	사용자 지정 {0}

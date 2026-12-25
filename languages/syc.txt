@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi، ܕܠ
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	ܫܢܐ
 PrintSetupText.PaperCatalogAliases	ܡܬܩܪܐ ܐܦ ⁨{0}⁩.
+PrintSetupText.PaperCatalogAnyPrinter	ܟܠ ܡܫܘܚܬܐ ܕܟܪܛܝܣܐ
 PrintSetupText.PaperCatalogLimits	ܓܒ̈ܐ ܕܡܫܘܚܬܐ ܕܝܠܟ ܡܨܝܢ ܕܢܗܘܘܢ ܡܢ ⁨{0:0.###}⁩ ܥܕܡܐ ܠ-⁨{1:0.###}⁩ ⁨{2}⁩.
 PrintSetupText.PaperCatalogNoMatch	ܠܝܬ ܡܫܘܚܬܐ ܕܟܪܛܝܣܐ ܕܠܚܡܐ ܠ-“⁨{0}⁩”. ܡܨܐ ܐܢܬ ܕܬܟܬܘܒ ܡܫ̈ܘܚܬܗ ܠܬܚܬ.
+PrintSetupText.PaperCatalogOfPrinter	ܟܪ̈ܛܝܣܐ ܕ-⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	ܠܝܬ ܠ-⁨{0}⁩ ܟܪܛܝܣܐ ܕܐܝܟ ܗܢܐ. “ܟܠ ܡܫܘܚܬܐ ܕܟܪܛܝܣܐ” ܡܚܘܐ ܠܫܪܟܐ.
+PrintSetupText.PaperCatalogPrinterUnknown	ܗܢܐ ܛܒܘܥܐ ܠܐ ܡܫܡܗ ܟܪ̈ܛܝܣܘܗܝ، ܡܛܠ ܗܢܐ ܟܠ ܡܫ̈ܘܚܬܐ ܟܬܝ̈ܒܢ.
 PrintSetupText.PaperCatalogSearch	ܒܥܝ A5، JIS، ANSI، ܥܛܦܐ، ܡܫ̈ܘܚܬܐ…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · ܩܛܠܘܓܐ
 PrintSetupText.PaperCustomName	ܕܝܠܢܝܐ ⁨{0}⁩

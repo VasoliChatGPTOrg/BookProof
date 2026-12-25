@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, безъ стоѩ
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Прѣставити
 PrintSetupText.PaperCatalogAliases	Именоуѥтъ сѧ и {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Вьсѧ мѣрꙑ хартіѩ
 PrintSetupText.PaperCatalogLimits	Длъгота краѥвъ своѥѩ мѣрꙑ можетъ бꙑти отъ {0:0.###} до {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Ни ѥдина мѣра хартіѩ не съвъпадаѥтъ съ «{0}». Мѣрꙑ ѥѩ можеши въписати ниже.
+PrintSetupText.PaperCatalogOfPrinter	Хартіѩ печатьника {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} не иматъ таковꙑѩ хартіѩ. «Вьсѧ мѣрꙑ хартіѩ» ꙗвлꙗѥтъ и прочѧѩ.
+PrintSetupText.PaperCatalogPrinterUnknown	Сь печатьникъ не нарицаѥтъ своихъ хартіи, тѣмь же вьсѧ мѣрꙑ сѫтъ ꙗвлѥнꙑ.
 PrintSetupText.PaperCatalogSearch	Ищи A5, JIS, ANSI, вълагалище, мѣрꙑ…
 PrintSetupText.PaperCatalogTitle	{0} · съписъ
 PrintSetupText.PaperCustomName	Своѥ: {0}

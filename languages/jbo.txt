@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi · no stodi vidni
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	muvgau
 PrintSetupText.PaperCatalogAliases	ji'a se cmene la'o gy. {0} .gy.
+PrintSetupText.PaperCatalogAnyPrinter	ro pelji nilbra
 PrintSetupText.PaperCatalogLimits	lo ni lo korbi be lo do steci pelji cu clani ka'e nenri li {0:0.###} bi'o li {1:0.###} .i lo gradu cu du la'o gy. {2} .gy.
 PrintSetupText.PaperCatalogNoMatch	no pelji nilbra cu mapti zoi gy. {0} .gy. .i ko ciska lo nilbra lo cnita
+PrintSetupText.PaperCatalogOfPrinter	lo pelji pe la'o gy. {0} .gy.
+PrintSetupText.PaperCatalogPrinterNoMatch	la'o gy. {0} .gy. na ponse lo simsa pelji .i zoi gy. ro pelji nilbra .gy. jarco lo drata
+PrintSetupText.PaperCatalogPrinterUnknown	lo vi prina minji na cmene lo pelji pe ri .i se ki'u bo ro nilbra cu se liste
 PrintSetupText.PaperCatalogSearch	sisku la'o gy. A5, JIS, ANSI .gy. .a lo xatra vasru .a lo nilbra…
 PrintSetupText.PaperCatalogTitle	{0} · liste
 PrintSetupText.PaperCustomName	steci {0}

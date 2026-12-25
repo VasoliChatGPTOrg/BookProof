@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi，冇固定螢幕
 PrintSetupText.LabelWithUnit	{0}（{1}）
 PrintSetupText.MoveElementsLabel	搬動
 PrintSetupText.PaperCatalogAliases	又叫 {0}。
+PrintSetupText.PaperCatalogAnyPrinter	所有紙張尺寸
 PrintSetupText.PaperCatalogLimits	自訂尺寸嘅每邊可以係 {0:0.###} 到 {1:0.###} {2} 長。
 PrintSetupText.PaperCatalogNoMatch	冇紙張尺寸符合「{0}」。可以喺下面輸入佢嘅尺寸。
+PrintSetupText.PaperCatalogOfPrinter	{0} 嘅紙張
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} 冇呢種紙。「所有紙張尺寸」會列出其他。
+PrintSetupText.PaperCatalogPrinterUnknown	呢部打印機冇講明佢嘅紙張，所以列出晒所有尺寸。
 PrintSetupText.PaperCatalogSearch	搜尋 A5、JIS、ANSI、信封、尺寸…
 PrintSetupText.PaperCatalogTitle	{0} · 尺寸清單
 PrintSetupText.PaperCustomName	自訂 {0}

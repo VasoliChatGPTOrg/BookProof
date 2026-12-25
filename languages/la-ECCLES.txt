@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sine quadro visif
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Move
 PrintSetupText.PaperCatalogAliases	Etiam vocatur {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Omnes magnitudines chartæ
 PrintSetupText.PaperCatalogLimits	Latera magnitudinis propriæ a {0:0.###} ad {1:0.###} {2} longa esse possunt.
 PrintSetupText.PaperCatalogNoMatch	Nulla magnitudo chartæ cum «{0}» congruit. Mensuræ ejus infra scribi possunt.
+PrintSetupText.PaperCatalogOfPrinter	Chartæ impressorii {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} talem chartam non habet. «Omnes magnitudines chartæ» ceteras ostendit.
+PrintSetupText.PaperCatalogPrinterUnknown	Hoc impressorium chartas suas non nominat; ideo omnes magnitudines ostenduntur.
 PrintSetupText.PaperCatalogSearch	Quære A5, JIS, ANSI, involucrum, mensuras…
 PrintSetupText.PaperCatalogTitle	{0} · catalogus
 PrintSetupText.PaperCustomName	Propria {0}

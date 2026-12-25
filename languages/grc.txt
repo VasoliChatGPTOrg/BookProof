@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ἄνευ ὡρι
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Κινῆσαι
 PrintSetupText.PaperCatalogAliases	Καλεῖται καὶ {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Πάντα τὰ μεγέθη χάρτου
 PrintSetupText.PaperCatalogLimits	Τὰ ἄκρα τοῦ ἰδίου μεγέθους δύναται μῆκος ἔχειν ἀπὸ {0:0.###} ἕως {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Οὐδὲν μέγεθος χάρτου τῷ «{0}» συμπίπτει. Τὰ μέτρα αὐτοῦ κάτω γράφειν ἔξεστιν.
+PrintSetupText.PaperCatalogOfPrinter	Χάρται τοῦ {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	Ὁ {0} τοιοῦτον χάρτην οὐκ ἔχει. Τὸ «Πάντα τὰ μεγέθη χάρτου» τοὺς ἄλλους δείκνυσιν.
+PrintSetupText.PaperCatalogPrinterUnknown	Οὗτος ὁ τυπωτὴρ τοὺς ἑαυτοῦ χάρτας οὐκ ὀνομάζει· διὸ πάντα τὰ μεγέθη καταλέγεται.
 PrintSetupText.PaperCatalogSearch	Ζήτησον A5, JIS, ANSI, περίβλημα, μέτρα…
 PrintSetupText.PaperCatalogTitle	{0} · κατάλογος
 PrintSetupText.PaperCustomName	Ἴδιον {0}

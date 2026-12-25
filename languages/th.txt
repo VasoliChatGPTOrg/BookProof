@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi ไม่มีข
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	ย้าย
 PrintSetupText.PaperCatalogAliases	เรียกอีกอย่างว่า {0}
+PrintSetupText.PaperCatalogAnyPrinter	ขนาดกระดาษทั้งหมด
 PrintSetupText.PaperCatalogLimits	ขอบของขนาดที่กำหนดเองยาวได้ตั้งแต่ {0:0.###} ถึง {1:0.###} {2}
 PrintSetupText.PaperCatalogNoMatch	ไม่มีขนาดกระดาษที่ตรงกับ “{0}” พิมพ์ขนาดด้านล่างได้
+PrintSetupText.PaperCatalogOfPrinter	กระดาษของ {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} ไม่มีกระดาษแบบนี้ “ขนาดกระดาษทั้งหมด” จะแสดงขนาดอื่น ๆ
+PrintSetupText.PaperCatalogPrinterUnknown	เครื่องพิมพ์นี้ไม่ได้ระบุกระดาษของตน จึงแสดงทุกขนาด
 PrintSetupText.PaperCatalogSearch	ค้นหา A5, JIS, ANSI, ซองจดหมาย, ขนาด…
 PrintSetupText.PaperCatalogTitle	{0} · แค็ตตาล็อก
 PrintSetupText.PaperCustomName	{0} กำหนดเอง

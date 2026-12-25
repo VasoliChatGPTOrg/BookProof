@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, निश्च�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	हलवा
 PrintSetupText.PaperCatalogAliases	याला {0} असेही म्हणतात.
+PrintSetupText.PaperCatalogAnyPrinter	सर्व कागद आकार
 PrintSetupText.PaperCatalogLimits	तुमच्या स्वतःच्या आकाराच्या कडा {0:0.###} ते {1:0.###} {2} लांब असू शकतात.
 PrintSetupText.PaperCatalogNoMatch	“{0}” शी जुळणारा कागदाचा आकार नाही. त्याची मापे खाली लिहिता येतात.
+PrintSetupText.PaperCatalogOfPrinter	{0} चे कागद
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} मध्ये असा कागद नाही. “सर्व कागद आकार” बाकीचे दाखवतो.
+PrintSetupText.PaperCatalogPrinterUnknown	हा प्रिंटर त्याचे कागद सांगत नाही, म्हणून सर्व आकार दाखवले आहेत.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, लिफाफा, मापे शोधा…
 PrintSetupText.PaperCatalogTitle	{0} · कॅटलॉग
 PrintSetupText.PaperCustomName	सानुकूल {0}

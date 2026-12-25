@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, bez pevné obrazo
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Přesunout
 PrintSetupText.PaperCatalogAliases	Jiný název: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Všechny formáty papíru
 PrintSetupText.PaperCatalogLimits	Strany vlastního formátu mohou měřit {0:0.###} až {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Hledání „{0}“ neodpovídá žádný formát papíru. Rozměry můžete zadat níže.
+PrintSetupText.PaperCatalogOfPrinter	Papíry tiskárny {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} takový papír nemá. „Všechny formáty papíru“ zobrazí i ostatní.
+PrintSetupText.PaperCatalogPrinterUnknown	Tato tiskárna své papíry neuvádí, proto jsou uvedeny všechny formáty.
 PrintSetupText.PaperCatalogSearch	Hledat A5, JIS, ANSI, obálku, rozměry…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	Vlastní {0}

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, நிலைய�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	நகர்த்து
 PrintSetupText.PaperCatalogAliases	வேறு பெயர்கள்: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	அனைத்துக் காகித அளவுகளும்
 PrintSetupText.PaperCatalogLimits	உங்கள் சொந்த அளவின் விளிம்புகள் {0:0.###} முதல் {1:0.###} {2} வரை நீளமாக இருக்கலாம்.
 PrintSetupText.PaperCatalogNoMatch	“{0}” உடன் பொருந்தும் காகித அளவு இல்லை. அதன் பரிமாணங்களைக் கீழே தட்டச்சிடலாம்.
+PrintSetupText.PaperCatalogOfPrinter	{0} இன் காகிதங்கள்
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} இல் அத்தகைய காகிதம் இல்லை. “அனைத்துக் காகித அளவுகளும்” மற்றவற்றைக் காட்டும்.
+PrintSetupText.PaperCatalogPrinterUnknown	இந்த அச்சுப்பொறி தன் காகிதங்களைத் தெரிவிப்பதில்லை, எனவே அனைத்து அளவுகளும் காட்டப்படுகின்றன.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, உறை, பரிமாணங்களைத் தேடு…
 PrintSetupText.PaperCatalogTitle	{0} · பட்டியல்
 PrintSetupText.PaperCustomName	தனிப்பயன் {0}

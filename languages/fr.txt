@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppp, sans écran fixe
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Déplacer
 PrintSetupText.PaperCatalogAliases	Autres noms : {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Tous les formats de papier
 PrintSetupText.PaperCatalogLimits	Les côtés de votre format peuvent mesurer de {0:0.###} à {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Aucun format de papier ne correspond à « {0} ». Vous pouvez saisir ses dimensions ci-dessous.
+PrintSetupText.PaperCatalogOfPrinter	Papiers de {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} n’a pas ce papier. « Tous les formats de papier » affiche les autres.
+PrintSetupText.PaperCatalogPrinterUnknown	Cette imprimante n’indique pas ses papiers ; tous les formats sont donc affichés.
 PrintSetupText.PaperCatalogSearch	Rechercher A5, JIS, ANSI, enveloppe, dimensions…
 PrintSetupText.PaperCatalogTitle	{0} · catalogue
 PrintSetupText.PaperCustomName	Personnalisé {0}

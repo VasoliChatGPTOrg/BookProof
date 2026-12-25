@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi، بد
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	انتقال
 PrintSetupText.PaperCatalogAliases	نام دیگر: ⁨{0}⁩.
+PrintSetupText.PaperCatalogAnyPrinter	همهٔ اندازه‌های کاغذ
 PrintSetupText.PaperCatalogLimits	اضلاع اندازهٔ دلخواه می‌تواند از ⁨{0:0.###}⁩ تا ⁨{1:0.###}⁩ ⁨{2}⁩ باشد.
 PrintSetupText.PaperCatalogNoMatch	هیچ اندازهٔ کاغذی با «⁨{0}⁩» مطابقت ندارد. ابعاد آن را می‌توان در پایین نوشت.
+PrintSetupText.PaperCatalogOfPrinter	کاغذهای ⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	⁨{0}⁩ چنین کاغذی ندارد. «همهٔ اندازه‌های کاغذ» بقیه را نشان می‌دهد.
+PrintSetupText.PaperCatalogPrinterUnknown	این چاپگر کاغذهایش را اعلام نمی‌کند، بنابراین همهٔ اندازه‌ها فهرست شده‌اند.
 PrintSetupText.PaperCatalogSearch	جستجوی A5، JIS، ANSI، پاکت، ابعاد…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · کاتالوگ
 PrintSetupText.PaperCustomName	⁨{0}⁩ سفارشی

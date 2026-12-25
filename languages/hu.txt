@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, nincs rögzített
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Áthelyezés
 PrintSetupText.PaperCatalogAliases	Más néven: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Minden papírméret
 PrintSetupText.PaperCatalogLimits	A saját méret élei {0:0.###} és {1:0.###} {2} közötti hosszúságúak lehetnek.
 PrintSetupText.PaperCatalogNoMatch	Egyetlen papírméret sem felel meg ennek: „{0}”. A méretei alább beírhatók.
+PrintSetupText.PaperCatalogOfPrinter	A(z) {0} papírjai
+PrintSetupText.PaperCatalogPrinterNoMatch	A(z) {0} nyomtatónak nincs ilyen papírja. A „Minden papírméret” a többit is megjeleníti.
+PrintSetupText.PaperCatalogPrinterUnknown	Ez a nyomtató nem adja meg a papírjait, ezért minden méret szerepel.
 PrintSetupText.PaperCatalogSearch	Keresés: A5, JIS, ANSI, boríték, méretek…
 PrintSetupText.PaperCatalogTitle	{0} · katalógus
 PrintSetupText.PaperCustomName	Egyéni {0}

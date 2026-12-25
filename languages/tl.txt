@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, walang nakatakdan
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Ilipat
 PrintSetupText.PaperCatalogAliases	Tinatawag ding {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Lahat ng laki ng papel
 PrintSetupText.PaperCatalogLimits	Maaaring {0:0.###} hanggang {1:0.###} {2} ang haba ng mga gilid ng sarili mong laki.
 PrintSetupText.PaperCatalogNoMatch	Walang laki ng papel na tumutugma sa “{0}”. Maaaring i-type sa ibaba ang mga sukat nito.
+PrintSetupText.PaperCatalogOfPrinter	Mga papel ng {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	Walang ganoong papel ang {0}. Ipinapakita ng “Lahat ng laki ng papel” ang iba pa.
+PrintSetupText.PaperCatalogPrinterUnknown	Hindi sinasabi ng printer na ito ang mga papel nito, kaya nakalista ang lahat ng laki.
 PrintSetupText.PaperCatalogSearch	Maghanap ng A5, JIS, ANSI, sobre, sukat…
 PrintSetupText.PaperCatalogTitle	{0} · catalog
 PrintSetupText.PaperCustomName	Custom {0}

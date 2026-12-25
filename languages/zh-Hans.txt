@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi，无固定屏幕
 PrintSetupText.LabelWithUnit	{0}（{1}）
 PrintSetupText.MoveElementsLabel	移动
 PrintSetupText.PaperCatalogAliases	也称 {0}。
+PrintSetupText.PaperCatalogAnyPrinter	所有纸张大小
 PrintSetupText.PaperCatalogLimits	自定义大小的边长可为 {0:0.###} 到 {1:0.###} {2}。
 PrintSetupText.PaperCatalogNoMatch	没有与“{0}”匹配的纸张大小。可在下方输入尺寸。
+PrintSetupText.PaperCatalogOfPrinter	{0} 的纸张
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} 没有这种纸张。“所有纸张大小”会列出其他纸张。
+PrintSetupText.PaperCatalogPrinterUnknown	此打印机未说明其纸张，因此列出所有大小。
 PrintSetupText.PaperCatalogSearch	搜索 A5、JIS、ANSI、信封、尺寸…
 PrintSetupText.PaperCatalogTitle	{0} · 规格目录
 PrintSetupText.PaperCustomName	自定义 {0}

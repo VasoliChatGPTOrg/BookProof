@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, స్థిర �
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	జరుపు
 PrintSetupText.PaperCatalogAliases	మరో పేరు: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	అన్ని కాగితం పరిమాణాలు
 PrintSetupText.PaperCatalogLimits	మీ సొంత పరిమాణం అంచుల పొడవు {0:0.###} నుండి {1:0.###} {2} వరకు ఉండవచ్చు.
 PrintSetupText.PaperCatalogNoMatch	“{0}”తో సరిపోలే కాగితం పరిమాణం లేదు. దాని కొలతలను కింద టైప్ చేయవచ్చు.
+PrintSetupText.PaperCatalogOfPrinter	{0} కాగితాలు
+PrintSetupText.PaperCatalogPrinterNoMatch	{0}లో అలాంటి కాగితం లేదు. “అన్ని కాగితం పరిమాణాలు” మిగతావాటిని చూపుతుంది.
+PrintSetupText.PaperCatalogPrinterUnknown	ఈ ప్రింటర్ తన కాగితాలను తెలియజేయదు, కాబట్టి అన్ని పరిమాణాలు చూపబడ్డాయి.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, కవరు, కొలతలను వెతకండి…
 PrintSetupText.PaperCatalogTitle	{0} · కేటలాగ్
 PrintSetupText.PaperCustomName	అనుకూలం {0}

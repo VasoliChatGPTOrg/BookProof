@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ei kiinteää nä
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Siirrä
 PrintSetupText.PaperCatalogAliases	Muita nimiä: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Kaikki paperikoot
 PrintSetupText.PaperCatalogLimits	Oman koon reunojen pituus voi olla {0:0.###}–{1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Mikään paperikoko ei vastaa hakua ”{0}”. Mitat voi kirjoittaa alle.
+PrintSetupText.PaperCatalogOfPrinter	Tulostimen {0} paperit
+PrintSetupText.PaperCatalogPrinterNoMatch	Tulostimessa {0} ei ole tällaista paperia. ”Kaikki paperikoot” näyttää muut.
+PrintSetupText.PaperCatalogPrinterUnknown	Tämä tulostin ei ilmoita papereitaan, joten kaikki koot näytetään.
 PrintSetupText.PaperCatalogSearch	Hae: A5, JIS, ANSI, kirjekuori, mitat…
 PrintSetupText.PaperCatalogTitle	{0} · luettelo
 PrintSetupText.PaperCustomName	Mukautettu {0}

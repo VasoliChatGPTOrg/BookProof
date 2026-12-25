@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi، بل
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	نقل
 PrintSetupText.PaperCatalogAliases	يُسمى أيضًا ⁨{0}⁩.
+PrintSetupText.PaperCatalogAnyPrinter	كل مقاسات الورق
 PrintSetupText.PaperCatalogLimits	يمكن أن يكون طول أضلاع مقاسك الخاص من ⁨{0:0.###}⁩ إلى ⁨{1:0.###}⁩ ⁨{2}⁩.
 PrintSetupText.PaperCatalogNoMatch	لا يوجد مقاس ورق يطابق «⁨{0}⁩». يمكن كتابة أبعاده أدناه.
+PrintSetupText.PaperCatalogOfPrinter	أوراق ⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	لا يوجد في ⁨{0}⁩ ورق كهذا. «كل مقاسات الورق» يعرض البقية.
+PrintSetupText.PaperCatalogPrinterUnknown	هذه الطابعة لا تذكر أوراقها، لذا تُعرض كل المقاسات.
 PrintSetupText.PaperCatalogSearch	ابحث عن A5 أو JIS أو ANSI أو مظروف أو أبعاد…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · الكتالوج
 PrintSetupText.PaperCustomName	مقاس مخصص ⁨{0}⁩

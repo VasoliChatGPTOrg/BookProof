@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, без фіксо
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Перемістити
 PrintSetupText.PaperCatalogAliases	Інші назви: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Усі формати паперу
 PrintSetupText.PaperCatalogLimits	Сторони власного формату можуть мати довжину від {0:0.###} до {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Немає формату паперу, що відповідає «{0}». Розміри можна ввести нижче.
+PrintSetupText.PaperCatalogOfPrinter	Папір принтера {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	У {0} немає такого паперу. «Усі формати паперу» показує решту.
+PrintSetupText.PaperCatalogPrinterUnknown	Цей принтер не повідомляє про свій папір, тому показано всі формати.
 PrintSetupText.PaperCatalogSearch	Пошук: A5, JIS, ANSI, конверт, розміри…
 PrintSetupText.PaperCatalogTitle	{0} · каталог
 PrintSetupText.PaperCustomName	Власний {0}

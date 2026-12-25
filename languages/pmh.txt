@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, थिरं द�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	अवअवणअणं
 PrintSetupText.PaperCatalogAliases	अण्णं णामं: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	सव्वाइं पत्तपरिमाणाइं
 PrintSetupText.PaperCatalogLimits	णिअपरिमाणस्स पेरंता {0:0.###} आढविअ {1:0.###} {2} जाव दीहा होउं तीरंति.
 PrintSetupText.PaperCatalogNoMatch	“{0}” इइ पत्तपरिमाणं णत्थि. तस्स माणाइं हेट्ठं लिहिउं तीरइ.
+PrintSetupText.PaperCatalogOfPrinter	{0} इइ जंतस्स पत्ताइं
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} इइ जंतस्स तारिसं पत्तं णत्थि. “सव्वाइं पत्तपरिमाणाइं” सेसाइं दंसेइ.
+PrintSetupText.PaperCatalogPrinterUnknown	इमं मुद्दणजंतं अप्पणो पत्ताइं ण कहेइ, तम्हा सव्वाइं परिमाणाइं दंसिआइं.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, लेहपुडं, माणाइं गवेसेह…
 PrintSetupText.PaperCatalogTitle	{0} · सूई
 PrintSetupText.PaperCustomName	सच्छंदं {0}

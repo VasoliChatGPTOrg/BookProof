@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, không có màn h
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Di chuyển
 PrintSetupText.PaperCatalogAliases	Còn gọi là {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Mọi khổ giấy
 PrintSetupText.PaperCatalogLimits	Các cạnh của khổ giấy riêng có thể dài từ {0:0.###} đến {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Không có khổ giấy nào khớp với “{0}”. Bạn có thể nhập kích thước ở bên dưới.
+PrintSetupText.PaperCatalogOfPrinter	Giấy của {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} không có giấy như vậy. “Mọi khổ giấy” liệt kê các khổ khác.
+PrintSetupText.PaperCatalogPrinterUnknown	Máy in này không cho biết giấy của nó, nên mọi khổ đều được liệt kê.
 PrintSetupText.PaperCatalogSearch	Tìm A5, JIS, ANSI, phong bì, kích thước…
 PrintSetupText.PaperCatalogTitle	{0} · danh mục
 PrintSetupText.PaperCustomName	{0} tùy chỉnh

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sem tela fixa
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Mover
 PrintSetupText.PaperCatalogAliases	Também chamado de {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Todos os tamanhos de papel
 PrintSetupText.PaperCatalogLimits	Os lados de um tamanho próprio podem ter de {0:0.###} a {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Nenhum tamanho de papel corresponde a “{0}”. As dimensões podem ser digitadas abaixo.
+PrintSetupText.PaperCatalogOfPrinter	Papéis de {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} não tem esse papel. “Todos os tamanhos de papel” mostra os demais.
+PrintSetupText.PaperCatalogPrinterUnknown	Esta impressora não informa seus papéis, por isso todos os tamanhos são mostrados.
 PrintSetupText.PaperCatalogSearch	Pesquisar A5, JIS, ANSI, envelope, dimensões…
 PrintSetupText.PaperCatalogTitle	{0} · catálogo
 PrintSetupText.PaperCustomName	Personalizado {0}

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sine quadro certo
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Move
 PrintSetupText.PaperCatalogAliases	Dicitur etiam {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Omnes magnitudines chartae
 PrintSetupText.PaperCatalogLimits	Latera magnitudinis tuae a {0:0.###} ad {1:0.###} {2} longa esse possunt.
 PrintSetupText.PaperCatalogNoMatch	Nulla magnitudo chartae cum “{0}” congruit. Mensurae infra scribi possunt.
+PrintSetupText.PaperCatalogOfPrinter	Chartae praeli {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} talem chartam non habet. “Omnes magnitudines chartae” ceteras ostendit.
+PrintSetupText.PaperCatalogPrinterUnknown	Hoc praelum chartas suas non nominat; ideo omnes magnitudines ostenduntur.
 PrintSetupText.PaperCatalogSearch	Quaere A5, JIS, ANSI, involucrum epistolae, mensuras…
 PrintSetupText.PaperCatalogTitle	{0} · catalogus
 PrintSetupText.PaperCustomName	{0} (arbitrarium)

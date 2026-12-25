@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi، کو
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	ہلاؤ
 PrintSetupText.PaperCatalogAliases	ایہنوں ⁨{0}⁩ وی آکھدے نیں۔
+PrintSetupText.PaperCatalogAnyPrinter	کاغذ دے سارے سائز
 PrintSetupText.PaperCatalogLimits	تہاڈے اپنے سائز دے پاسے ⁨{0:0.###}⁩ توں ⁨{1:0.###}⁩ ⁨{2}⁩ تیکر لمے ہو سکدے نیں۔
 PrintSetupText.PaperCatalogNoMatch	“⁨{0}⁩” نال کاغذ دا کوئی سائز نہیں رلدا۔ ناپ تھلے لکھے جا سکدے نیں۔
+PrintSetupText.PaperCatalogOfPrinter	⁨{0}⁩ دے کاغذ
+PrintSetupText.PaperCatalogPrinterNoMatch	⁨{0}⁩ کول ایہو جیہا کاغذ نہیں۔ “کاغذ دے سارے سائز” باقی وکھاندا اے۔
+PrintSetupText.PaperCatalogPrinterUnknown	ایہہ پرنٹر اپنے کاغذ نہیں دسدا، ایس لئی سارے سائز وکھائے گئے نیں۔
 PrintSetupText.PaperCatalogSearch	A5، JIS، ANSI، لفافہ، ناپ کھوجو…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · کیٹلاگ
 PrintSetupText.PaperCustomName	اپنی مرضی دا ⁨{0}⁩

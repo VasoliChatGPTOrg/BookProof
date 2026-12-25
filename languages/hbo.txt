@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi, אי�
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	העבר
 PrintSetupText.PaperCatalogAliases	גם ⁨{0}⁩ יקרא לו.
+PrintSetupText.PaperCatalogAnyPrinter	כל גדל גמא
 PrintSetupText.PaperCatalogLimits	צלעות הגדל אשר כרצונך תהיינה מן ⁨{0:0.###}⁩ עד ⁨{1:0.###}⁩ ⁨{2}⁩.
 PrintSetupText.PaperCatalogNoMatch	אין גדל גמא דומה ל־"⁨{0}⁩". את מדותיו תוכל לכתוב למטה.
+PrintSetupText.PaperCatalogOfPrinter	גמאי ⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	אין ל־⁨{0}⁩ גמא כזה. "כל גדל גמא" יראה את הנותרים.
+PrintSetupText.PaperCatalogPrinterUnknown	כלי החקיקה הזה לא יקרא בשם את גמאיו, על כן נכתבו כל הגדלים.
 PrintSetupText.PaperCatalogSearch	בקש A5, JIS, ANSI, מעטפת, מדות…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · מפקד
 PrintSetupText.PaperCustomName	כרצונך ⁨{0}⁩

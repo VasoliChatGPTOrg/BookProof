@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi, לל�
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	העברה
 PrintSetupText.PaperCatalogAliases	נקרא גם ⁨{0}⁩.
+PrintSetupText.PaperCatalogAnyPrinter	כל גודלי הנייר
 PrintSetupText.PaperCatalogLimits	בגודל אישי אורך הצלעות יכול להיות מ-⁨{0:0.###}⁩ עד ⁨{1:0.###}⁩ ⁨{2}⁩.
 PrintSetupText.PaperCatalogNoMatch	אין גודל נייר שמתאים ל-"⁨{0}⁩". אפשר להקליד את המידות למטה.
+PrintSetupText.PaperCatalogOfPrinter	הניירות של ⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	ב-⁨{0}⁩ אין נייר כזה. "כל גודלי הנייר" מציג את השאר.
+PrintSetupText.PaperCatalogPrinterUnknown	המדפסת הזאת אינה מפרטת את הניירות שלה, ולכן מוצגים כל הגדלים.
 PrintSetupText.PaperCatalogSearch	חיפוש A5, JIS, ANSI, מעטפה, מידות…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · קטלוג
 PrintSetupText.PaperCustomName	מותאם אישית ⁨{0}⁩

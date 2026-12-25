@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, fără ecran fix
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Mutare
 PrintSetupText.PaperCatalogAliases	Numită și {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Toate dimensiunile de hârtie
 PrintSetupText.PaperCatalogLimits	Laturile dimensiunii proprii pot avea între {0:0.###} și {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Nicio dimensiune de hârtie nu corespunde cu „{0}”. Dimensiunile pot fi tastate mai jos.
+PrintSetupText.PaperCatalogOfPrinter	Hârtiile imprimantei {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} nu are o astfel de hârtie. „Toate dimensiunile de hârtie” le afișează pe celelalte.
+PrintSetupText.PaperCatalogPrinterUnknown	Această imprimantă nu își declară hârtiile, așa că sunt afișate toate dimensiunile.
 PrintSetupText.PaperCatalogSearch	Căutați A5, JIS, ANSI, plic, dimensiuni…
 PrintSetupText.PaperCatalogTitle	{0} · catalog
 PrintSetupText.PaperCustomName	Particularizat: {0}

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppp, sin pantalla fija
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Mover
 PrintSetupText.PaperCatalogAliases	También llamado {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Todos los tamaños de papel
 PrintSetupText.PaperCatalogLimits	Los bordes de un tamaño propio pueden medir de {0:0.###} a {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Ningún tamaño de papel coincide con «{0}». Puede escribir sus dimensiones más abajo.
+PrintSetupText.PaperCatalogOfPrinter	Papeles de {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} no tiene ese papel. «Todos los tamaños de papel» muestra los demás.
+PrintSetupText.PaperCatalogPrinterUnknown	Esta impresora no indica sus papeles, por lo que se muestran todos los tamaños.
 PrintSetupText.PaperCatalogSearch	Buscar A5, JIS, ANSI, sobre, dimensiones…
 PrintSetupText.PaperCatalogTitle	{0} · catálogo
 PrintSetupText.PaperCustomName	{0} personalizado
