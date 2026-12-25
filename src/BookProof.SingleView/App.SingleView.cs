@@ -38,9 +38,9 @@ public partial class App
             // The layout metrics of the form factor are in place before the workspace reads them while it is built.
             host.UpdateFormFactor();
             var window = CreateMainWindow( StartupArguments );
-            if ( StartupArguments.Contains( PackagedWorkflow.Argument ) && window is StudioWindow workspace )
+            if ( window is StudioWindow workspace && PackagedCheck.For( StartupArguments, workspace ) is { } check )
             {
-                workspace.Opened += ( _, _ ) => workspace.Events.Start( () => PackagedWorkflow.RunAsync( workspace ) );
+                workspace.Opened += ( _, _ ) => workspace.Events.Start( check );
             }
 
             window.Show();
