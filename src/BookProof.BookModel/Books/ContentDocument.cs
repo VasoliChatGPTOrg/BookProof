@@ -137,7 +137,8 @@ public sealed class ContentDocument
         {
             if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
             {
-                meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Xhtml + EpubFormat.Utf8Parameter );
+                // HTML names this one value for the declaration, in its XML syntax as well.
+                meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Html + EpubFormat.Utf8Parameter );
             }
         }
     }

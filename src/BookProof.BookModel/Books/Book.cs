@@ -220,9 +220,8 @@ public sealed partial class Book
         }
     }
 
-    /// <summary>Whether a reference has an address of its own. A path from the root is none, although Unix takes it for the address of a file.</summary>
-    public static bool IsRemote( string value ) => value.StartsWith( "//", StringComparison.Ordinal )
-        || !value.StartsWith( '/' ) && Uri.TryCreate( value, UriKind.Absolute, out var uri ) && uri.Scheme is not "data";
+    /// <summary>Whether a reference has an address of its own, whether that is a valid one or not. A path from the root is none.</summary>
+    public static bool IsRemote( string value ) => value.StartsWith( "//", StringComparison.Ordinal ) || LinkUris.Scheme( value ) is not ( null or LinkUris.DataScheme );
 
     /// <summary>The book path that a reference names, whether a file stands there or not; null for an address, for data and for a path that leaves the book.</summary>
     public static string? FindPath( string from, string? href )
@@ -242,6 +241,11 @@ public sealed partial class Book
     public static string ResolvePath( string from, string href )
     {
         var path = Uri.UnescapeDataString( href.Split( '#' )[ 0 ].Split( '?' )[ 0 ] );
+        if ( path.StartsWith( '/' ) )
+        {
+            throw new InvalidDataException( BookModelErrors.InvalidAbsoluteEPUBPath );
+        }
+
         return NormalizePath( ( from.Contains( '/' ) ? from[ .. ( from.LastIndexOf( '/' ) + 1 ) ] : "" ) + path );
     }
 

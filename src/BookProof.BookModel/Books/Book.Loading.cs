@@ -11,6 +11,7 @@ namespace Vipl.BookProof.BookModel;
 public sealed partial class Book
 {
     private const int StreamReadBufferBytes = 80 * 1024;
+    private const int ArchiveNameCodePage = 437;
     private const long MaximumBookBytes = 512L * 1024 * 1024;
     public const long MaximumResourceBytes = 64L * 1024 * 1024;
 
@@ -99,7 +100,7 @@ public sealed partial class Book
 
     private async Task ReadArchiveAsync( CancellationToken ct )
     {
-        await using var archive = new ZipArchive( new MemoryStream( Storage( OriginalContent ), writable: false ), ZipArchiveMode.Read );
+        await using var archive = OpenArchive();
         long total = 0;
         foreach ( var entry in archive.Entries )
         {
@@ -122,6 +123,19 @@ public sealed partial class Book
             var content = await DeclaredContent.ReadAsync( input, entry.Length, key, ct ).ConfigureAwait( false );
             Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( content );
         }
+    }
+
+    /// <summary>Names without the mark of UTF-8 are UTF-8 all the same in most books, and otherwise in the code page of DOS that the ZIP format names.</summary>
+    private ZipArchive OpenArchive()
+    {
+        var archive = Open( null );
+        if ( !archive.Entries.Any( entry => entry.FullName.Contains( Rune.ReplacementChar.ToString(), StringComparison.Ordinal ) ) )
+            return archive;
+        archive.Dispose();
+        Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+        return Open( Encoding.GetEncoding( ArchiveNameCodePage ) );
+
+        ZipArchive Open( Encoding? names ) => new( new MemoryStream( Storage( OriginalContent ), writable: false ), ZipArchiveMode.Read, false, names );
     }
 
     /// <summary>Reads the package and its documents; a document that <paramref name="known"/> holds is taken over rather than parsed.</summary>

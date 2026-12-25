@@ -40,7 +40,7 @@ public static class SourceNavigation
         => Resolve( book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal ), from, reference );
 
     /// <summary>Whether a reference names no file of the book, as a web address does, or data that is written into the reference itself.</summary>
-    public static bool IsExternal( string reference ) => Book.IsRemote( reference ) || reference.StartsWith( "data:", StringComparison.OrdinalIgnoreCase );
+    public static bool IsExternal( string reference ) => Book.IsRemote( reference ) || LinkUris.Scheme( reference ) is not null;
 
     public static bool DeclaresBase( SourceElement element ) => element.Attribute( "base", XmlNamespaces.Xml ) is not null ||
         element.Local == HtmlTags.Base && element.Attributes.Any( attribute => attribute.Name == MarkupAttributes.Href );
