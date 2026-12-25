@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	pana weka e lipu toki
+AutomationText.AutomationReportExported	pana weka e lipu toki pi pali lukin tawa {1} li pini. ante: {0}.
+PreparationText.ChooseAutomationReportDestination	o wile e lipu ilo .json tawa lipu toki pi pali lukin.
+PreparationText.TheAutomationReportMustUseADifferentPath	lipu toki pi pali lukin o awen lon lipu ilo ante, lon ala lipu open, lon ala lipu mama.

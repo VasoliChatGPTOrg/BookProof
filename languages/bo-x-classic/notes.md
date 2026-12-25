@@ -166,7 +166,7 @@
 | གུག་རྟགས | bracket | "bent sign" |
 | ཤུལ་འཛིན | inherit | "to take over an estate" |
 | བསྒྲུབས་ཟིན་པའི | committed | "already accomplished", against མ་བསྒྲུབས་པའི |
-| ངོས་ལེན་པའི | supported | "acknowledged" by the program |
+| ངོ་ཤེས་པའི | supported | "known" to the program |
 | སྐྱོན་བརྟག | diagnostics, lint | "examining faults" |
 | ཚད་སྒྲིག | calibration | "adjusting the measure" |
 | ཆོག་མཆན | licence | "note of permission" |
@@ -182,7 +182,7 @@
 | མེད་ཚབ | fallback | "in place of what is absent" |
 | སྤོ་ཚད | offset, shift | "measure of moving" |
 | ཟླ་སྦྱོར | mapping of pages | "joining in pairs" |
-| ར་སྤྲོད | verification against the scan | the old word for giving proof; the command is ར་སྤྲད |
+| བདེན་བརྟག | verification against the scan | "examining whether it is true"; the command is བདེན་པར་བརྟག, the state བདེན་པར་བརྟགས་པ |
 | ཁས་ལེན | claim of conformance in a PDF | "to assert", as in a debate |
 | བཏགས་པའི་ཆ་ཤས | pseudo-element | "component that exists by designation" |
 | སྐར་རྟགས, ཉིས་ཚེག | asterisk, colon | "star sign", "two dots" |

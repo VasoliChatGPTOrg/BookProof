@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	ანგარიშის ექსპორტი
+AutomationText.AutomationReportExported	საცდელი გაშვების ანგარიში ექსპორტირებულია; ცვლილებები: {0}, ფაილი: {1}.
+PreparationText.ChooseAutomationReportDestination	აირჩიეთ .json ფაილი საცდელი გაშვების ანგარიშისთვის.
+PreparationText.TheAutomationReportMustUseADifferentPath	საცდელი გაშვების ანგარიში უნდა შეინახოს სხვა ფაილში და არა გახსნილი წიგნის ან წყაროს ფაილში.

@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	སྙན་ཞུ་ཕྱིར་བསྐྱལ
+AutomationText.AutomationReportExported	འགྱུར་བ {0} ཅན་གྱི་ཚོད་ལྟའི་སྙན་ཞུ་ {1} ལ་ཕྱིར་བསྐྱལ་ལོ།
+PreparationText.ChooseAutomationReportDestination	ཚོད་ལྟའི་སྙན་ཞུའི་ཕྱིར .json ཡིག་ཆ་ཞིག་འདོམས་ཤིག།
+PreparationText.TheAutomationReportMustUseADifferentPath	ཚོད་ལྟའི་སྙན་ཞུ་ནི་ཕྱེ་བའི་གླེགས་བམ་མམ་ཁུངས་དཔེ་ལས་གཞན་པའི་ཡིག་ཆར་གཞག་དགོས་སོ།

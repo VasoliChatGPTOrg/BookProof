@@ -1,0 +1,4 @@
+AutomationText.AutomationReport	ሪፖርት ወደ ውጭ ላክ
+AutomationText.AutomationReportExported	የሙከራ ሂደቱ ሪፖርት ወደ {1} ተልኳል፤ ለውጦች፦ {0}።
+PreparationText.ChooseAutomationReportDestination	ለሙከራ ሂደቱ ሪፖርት የ.json ፋይል ይምረጡ።
+PreparationText.TheAutomationReportMustUseADifferentPath	የሙከራ ሂደቱ ሪፖርት ከተከፈተ መጽሐፍ ወይም ምንጭ በተለየ ፋይል መቀመጥ አለበት።
