@@ -160,3 +160,20 @@ Added with blocks 16 to 18, in a transferred sense unless a formation is given:
 | Ἄντικρυς μόρφωσις | direct formatting | straight, outright |
 | Μεταγραπτός | editable | μεταγράφω + -τός |
 | Πορεία | navigation | journey |
+
+Added with the second reading of blocks 07 to 09:
+
+| Word | Here | Ancient sense or formation |
+| --- | --- | --- |
+| Διακεκομμένον | dashed (line, rectangle) | broken through; dotted is στικτόν |
+| Χρῆσθαι (with dative) | enable an option | use; κινῆσαι alone reads as "move" |
+| Μέτροις ὡρισμένον | backed by coordinates | bounded by measures |
+
+Added in the second reading of blocks 10 to 12:
+
+| Word | Here | Ancient sense or formation |
+| --- | --- | --- |
+| Σύστημα JSON | JSON object | a whole put together from parts; ἀντικείμενον in this sense is Modern Greek |
+| Τῷ χαρακτῆρι Tab κεχωρισμένα | separated by tabs | the name of the character stays Latin; πτυχή is the tab of a window |
+| Τὸ ἐξ ἀρχῆς ἔργον | original project | that which was from the beginning; ἀρχαῖον reads as "ancient" |
+| Μηδὲν ἐπ’ αὐτῷ γράψαι | not to overwrite | nothing is written upon it; ἐπιγράψαι means "inscribe" |

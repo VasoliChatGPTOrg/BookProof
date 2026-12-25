@@ -280,3 +280,17 @@ Underline	Ընդգծված
 ! pane	փեղկ
 ! typography	տիպագրություն
 ! formatting	ձևաչափում
+! Committed	կիրառված; գրանցված only for recorded, registered or written to a file, հաստատված only for confirmed or approved
+! Quotation	քաղվածք
+! output, input (print)	արտածում, մուտք; output device: արտածման սարք
+! rendered text, render a citation	արտապատկերված տեքստ; ձևավորել
+! scope, this build, connect (Zotero)	ընդգրկույթ, հավաքվածք, կապակցել
+! overwrite	փոխարինել
+! normalize, calibrate, overlap, install	նորմալացնել, տրամաչափել, հատվել, տեղակայել
+! scene break, thematic break, separator	տեսարանների բաժանիչ, թեմատիկ ընդհատում, բաժանիչ
+! preset, batch, ligature	նախադրվածք, փաթեթ, կցագիր
+! declaration (CSS), shorthand	հայտարարություն, համառոտ
+! reference scheme, index term, navigation	հղման համակարգ, տերմին, նավարկում
+! change or page with its number	թիվ {0} փոփոխությունը, թիվ {0} էջը; a label: Փոփոխություն {0}, Էջ {0}
+! X of Y	{0} / {1}
+! Undo reverses it	«Հետարկել» հրամանը չեղարկում է

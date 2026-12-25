@@ -244,3 +244,32 @@ Second reading of blocks 01 to 03:
 - `къжьдо` is declined in its first part: f. acc. `кѫѭжьдо`, gen. `коѥѩжьдо`, dat. and loc. `коѥижьдо`.
 - `инъ`, `самъ`, `тъжде` are pronouns: `инѣхъ`, `инѣмь`, f. pl. `тꙑжде`. The feminine of `сии` is `си`, not `сꙗ`.
 - What something is meant for stands in the dative, not after `за`: `Избери повѣданію мѣтѫ`.
+
+## Second reading of blocks 13 to 15
+
+- Soft long adjectives: genitive `нꙑнѣшьнꙗѥго`, not `-ꙗаѥго`; `нꙑнѣшьниимь`, `нꙑнѣшьниимъ`, `нꙑнѣшьниими` with two `и`; dative `обьщюѥмоу`.
+- `знамѧ` has the instrumental plural `знаменꙑ`, like `писменꙑ`, `именꙑ`.
+- `слѣдовати` takes the dative. The future is not formed with `бѫдетъ` and an infinitive.
+- "May" and "perhaps" is `негли` (Luke 20:13) or `мьнимо`; `ѥда` asks or warns.
+- A pane is `окъньце`, a panel `дъска`.
+
+| Word | Meaning | How it is formed |
+| --- | --- | --- |
+| изоставлено | left out | from изоставити; оставлено is what is kept as it was |
+| слоужьба | also a role in the markup | service; роль is a loan of modern Russian |
+| програма | the menu Application | πρόγραμμα; орѫдіѥ is a tool |
+
+## Second reading of blocks 07 to 09
+
+- `програма` is not used any more. The program is named: `BookProof`; another program is `орѫдіѥ`.
+- The long participle and the long comparative have `-и` in the nominative singular masculine and `-іꙗ` in the feminine: `грѧдꙑи`,
+  `дѣѩи`, but `грѧдѫщіꙗ`, `сѫщіꙗ`, `наимьньшіꙗ`. `грѧдѫщии` is not a masculine nominative singular; `грѧдѫщеѥ` is right.
+- What a thing is meant for stands in the dative, with `на` and the accusative or with `ради`, not with `за`.
+- `зависѣти` is not in the canon: `по` with the dative, or `не по страницамъ`.
+- A namespace prefix is `прѣдъименіѥ`, a prefix of a word or a number `прѣдълогъ`.
+
+| Word | Meaning | How it is formed |
+| --- | --- | --- |
+| равьномѣріѥ | aspect ratio, proportions | равьнъ + мѣра; not съмѣрьность, which is modesty; doubtful |
+| четвороѫгъльникъ | rectangle; stands instead of четвороѫгльникъ above | from ѫгълъ, therefore with ъ before л |
+| миновати, миноуѥтъ | to skip, to leave out, in the present | in the canon to pass by |
