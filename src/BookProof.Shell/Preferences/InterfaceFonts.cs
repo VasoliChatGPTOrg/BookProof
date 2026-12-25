@@ -1,55 +1,110 @@
 using System.Text;
+using Avalonia.Media.Fonts;
 using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.Shell.Preferences;
 
 /// <summary>
-/// The fonts that draw the interface in each script (#521). The bundled Inter covers Latin, Cyrillic and Greek everywhere.
-/// The other scripts name the interface fonts that Windows, macOS and iOS, and Android and Linux install, in this order; a
-/// system that has none of them is asked for any font with the character. docs/design/localization.md holds the table.
+/// The fonts that draw the interface in each script (#521). The application carries a font for every script, so no language
+/// depends on the device. The Chinese, Japanese and Korean ones are large: such a script uses the interface font of the
+/// system where there is one, and otherwise a file of the host, which is read only when such a language is shown.
+/// docs/design/localization.md holds the table.
 /// </summary>
 public static class InterfaceFonts
 {
-    private const string Bundled = "fonts:Inter#Inter";
+    private const string Latin = "fonts:Inter#Inter", Carried = "fonts:BookProof", CarriedNames = "fonts:BookProofNames", Files = "fonts:BookProofFiles";
+    private const string Assets = "avares://BookProof.UI/Assets/Fonts/", FamilySeparator = ", ";
 
-    /// <summary>The interface font of a script, which starts with the bundled one so that Latin text looks alike everywhere.</summary>
-    public static FontFamily Family( InterfaceScript script ) => Installed( script ) is { } families ? new( Bundled + ", " + families ) : FontFamily.Default;
+    /// <summary>What Inter lacks in every script: Old Church Slavonic letters, and the lines and arrows in the texts of the interface.</summary>
+    private const string Supplement = Carried + "#Noto Sans, " + Assets + "#DejaVu Sans Mono";
 
-    /// <summary>Whether this device has a glyph for every letter of the language's own name.</summary>
-    public static bool CanDraw( InterfaceLocale locale )
+    /// <summary>A font that is too large to load for everybody: its family, its file and the interface fonts that systems install.</summary>
+    private sealed record LargeFont( string Family, string File, string Installed );
+
+    /// <summary>The fonts loaded from files of the host while the application runs.</summary>
+    private sealed class LoadedFonts : FontCollectionBase
     {
-        var family = Family( locale.Script );
-        return locale.Name.EnumerateRunes().Where( Rune.IsLetter ).All( letter => HasGlyph( family, letter.Value ) );
+        public override Uri Key { get; } = new( Files );
     }
 
-    private static bool HasGlyph( FontFamily family, int character ) =>
-        FontManager.Current.TryGetGlyphTypeface( new( family ), out var face ) && face.CharacterToGlyphMap.ContainsGlyph( character )
-        || FontManager.Current.TryMatchCharacter( character, FontStyle.Normal, FontWeight.Normal, FontStretch.Normal, family, null, out var match )
-        && FontManager.Current.TryGetGlyphTypeface( match, out var found ) && found.CharacterToGlyphMap.ContainsGlyph( character );
+    private static LoadedFonts _loaded = new();
+    private static Func<string, Stream>? _openFile;
 
-    /// <summary>The installed fonts that draw a script, or null when the bundled font does.</summary>
-    internal static string? Installed( InterfaceScript script ) => script switch
+    /// <summary>
+    /// Gives the font manager of the application the fonts that it carries, and a place for the large ones, which
+    /// <paramref name="openFile"/> opens by file name; without it the host relies on the fonts of its system for them.
+    /// </summary>
+    public static void Register( FontManager fonts, Func<string, Stream>? openFile )
+    {
+        ( _loaded, _openFile ) = ( new(), openFile );
+        fonts.AddFontCollection( new EmbeddedFontCollection( new( Carried ), new( Assets + "Interface" ) ) );
+        fonts.AddFontCollection( new EmbeddedFontCollection( new( CarriedNames ), new( Assets + "LanguageNames" ) ) );
+        fonts.AddFontCollection( _loaded );
+    }
+
+    /// <summary>The interface font of a script, which starts with the Latin one so that Latin text looks alike everywhere.</summary>
+    public static FontFamily Family( InterfaceScript script ) => Compose( Large( script ) is { } font
+        ? font.Installed + FamilySeparator + Files + "#" + font.Family
+        : CarriedFamily( script ) is { } family ? Carried + "#" + family : null );
+
+    /// <summary>The font of a language's own name, which is there before the font of its script is.</summary>
+    public static FontFamily NameFamily( InterfaceScript script ) => Large( script ) is { } font ? Compose( CarriedNames + "#" + font.Family ) : Family( script );
+
+    private static FontFamily Compose( string? families ) => new( string.Join( FamilySeparator, new[] { Latin, families, Supplement }.OfType<string>() ) );
+
+    /// <summary>Whether this device can draw the interface in a language, if need be after its font is loaded.</summary>
+    public static bool CanDraw( InterfaceLocale locale ) => _openFile is not null || IsReady( locale );
+
+    /// <summary>Whether everything that draws the interface in a language is there.</summary>
+    public static bool IsReady( InterfaceLocale locale ) => Large( locale.Script ) is not { } font
+        || Draws( _loaded, font.Family, locale.Name )
+        || font.Installed.Split( FamilySeparator ).Any( family => Draws( FontManager.Current.SystemFonts, family, locale.Name ) );
+
+    /// <summary>Loads the font of a language where neither the application nor the system has it yet.</summary>
+    public static void Prepare( InterfaceLocale locale )
+    {
+        if ( _openFile is null || IsReady( locale ) || Large( locale.Script ) is not { } font )
+            return;
+
+        using var file = _openFile( font.File );
+        if ( !_loaded.TryAddGlyphTypeface( file, out _ ) )
+        {
+            throw new InvalidDataException( font.File );
+        }
+    }
+
+    private static bool Draws( IFontCollection fonts, string family, string text ) =>
+        fonts.TryGetGlyphTypeface( family, FontStyle.Normal, FontWeight.Normal, FontStretch.Normal, out var face )
+        && text.EnumerateRunes().Where( Rune.IsLetter ).All( letter => face.CharacterToGlyphMap.ContainsGlyph( letter.Value ) );
+
+    private static LargeFont? Large( InterfaceScript script ) => script switch
+    {
+        InterfaceScript.Korean => new( "Noto Sans CJK KR", "NotoSansKR-Regular.otf", "Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR" ),
+        InterfaceScript.Japanese => new( "Noto Sans CJK JP", "NotoSansJP-Regular.otf", "Yu Gothic UI, Hiragino Sans, Noto Sans CJK JP, Noto Sans JP, IPAPGothic" ),
+        InterfaceScript.SimplifiedChinese => new( "Noto Sans CJK SC", "NotoSansSC-Regular.otf", "Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC, Noto Sans SC, WenQuanYi Zen Hei" ),
+        InterfaceScript.TraditionalChinese => new( "Noto Sans CJK TC", "NotoSansTC-Regular.otf", "Microsoft JhengHei UI, PingFang TC, Noto Sans CJK TC, Noto Sans TC, WenQuanYi Zen Hei" ),
+        _ => null
+    };
+
+    /// <summary>The carried font of a script, or null when Inter draws it.</summary>
+    private static string? CarriedFamily( InterfaceScript script ) => script switch
     {
         InterfaceScript.Latin or InterfaceScript.Cyrillic or InterfaceScript.Greek => null,
-        InterfaceScript.Armenian => "Segoe UI, Mshtakan, Noto Sans Armenian, DejaVu Sans",
-        InterfaceScript.Georgian => "Segoe UI, Helvetica Neue, Noto Sans Georgian, DejaVu Sans",
-        InterfaceScript.Coptic => "Segoe UI Historic, Noto Sans Coptic",
-        InterfaceScript.Arabic => "Segoe UI, Geeza Pro, Noto Naskh Arabic UI, Noto Sans Arabic, DejaVu Sans",
-        InterfaceScript.Hebrew => "Segoe UI, Arial Hebrew, Noto Sans Hebrew, DejaVu Sans",
-        InterfaceScript.Syriac => "Segoe UI Historic, Noto Sans Syriac",
-        InterfaceScript.Devanagari => "Nirmala UI, Kohinoor Devanagari, Noto Sans Devanagari UI, Noto Sans Devanagari",
-        InterfaceScript.Bengali => "Nirmala UI, Kohinoor Bangla, Noto Sans Bengali UI, Noto Sans Bengali",
-        InterfaceScript.Gujarati => "Nirmala UI, Kohinoor Gujarati, Noto Sans Gujarati UI, Noto Sans Gujarati",
-        InterfaceScript.Tamil => "Nirmala UI, Tamil Sangam MN, Noto Sans Tamil UI, Noto Sans Tamil",
-        InterfaceScript.Telugu => "Nirmala UI, Kohinoor Telugu, Noto Sans Telugu UI, Noto Sans Telugu",
-        InterfaceScript.Kannada => "Nirmala UI, Noto Sans Kannada, Kannada Sangam MN, Noto Sans Kannada UI",
-        InterfaceScript.Tibetan => "Microsoft Himalaya, Kailasa, Noto Serif Tibetan",
-        InterfaceScript.Thai => "Leelawadee UI, Thonburi, Noto Sans Thai UI, Noto Sans Thai, Loma",
-        InterfaceScript.Ethiopic => "Ebrima, Kefa, Noto Sans Ethiopic",
-        InterfaceScript.Korean => "Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, Noto Sans KR",
-        InterfaceScript.Japanese => "Yu Gothic UI, Hiragino Sans, Noto Sans CJK JP, Noto Sans JP, IPAPGothic",
-        InterfaceScript.SimplifiedChinese => "Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC, Noto Sans SC, WenQuanYi Zen Hei",
-        InterfaceScript.TraditionalChinese => "Microsoft JhengHei UI, PingFang TC, Noto Sans CJK TC, Noto Sans TC, WenQuanYi Zen Hei",
+        InterfaceScript.Armenian => "Noto Sans Armenian",
+        InterfaceScript.Georgian => "Noto Sans Georgian",
+        InterfaceScript.Coptic => "Noto Sans Coptic",
+        InterfaceScript.Arabic => "Noto Sans Arabic UI",
+        InterfaceScript.Hebrew => "Noto Sans Hebrew",
+        InterfaceScript.Syriac => "Noto Sans Syriac",
+        InterfaceScript.Devanagari => "Noto Sans Devanagari UI",
+        InterfaceScript.Bengali => "Noto Sans Bengali UI",
+        InterfaceScript.Gujarati => "Noto Sans Gujarati UI",
+        InterfaceScript.Tamil => "Noto Sans Tamil UI",
+        InterfaceScript.Telugu => "Noto Sans Telugu UI",
+        InterfaceScript.Kannada => "Noto Sans Kannada UI",
+        InterfaceScript.Tibetan => "Noto Serif Tibetan",
+        InterfaceScript.Thai => "Noto Sans Thai UI",
+        InterfaceScript.Ethiopic => "Noto Sans Ethiopic",
         _ => throw new ArgumentOutOfRangeException( nameof( script ), script, null )
     };
 }

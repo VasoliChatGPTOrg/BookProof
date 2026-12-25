@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Security.Cryptography;
+using System.Text;
 using Avalonia.Automation;
 using Avalonia.Media;
 using Vipl.BookProof.Modules;
@@ -36,6 +37,46 @@ public sealed partial class ShellChecks
         Pump( studio.Successor!.AdoptionTask );
         return studio.Successor;
     }
+
+    // #521, docs/design/localization.md "Fonts of the interface": the application carries a font for every script, so no language
+    // depends on the fonts of the device. Owner, 2026-12-25: everything that has text must be translated; a translation that is
+    // drawn as empty boxes is not shown. Every character of every language file is therefore drawn by a carried font.
+    [ AvaloniaFact( DisplayName = "A carried font draws every character of every interface language" ) ]
+    public void CarriedFontsDrawEveryLanguage() => WithInterfaceLanguageRestored( () =>
+    {
+        List<string> undrawn = [];
+        foreach ( var file in Directory.EnumerateFiles( Path.Combine( RepositoryRoot, "languages" ), "*" + InterfaceLanguageText.Extension ).Order( StringComparer.Ordinal ) )
+        {
+            var locale = InterfaceLocales.All.Single( locale => locale.Catalog == Path.GetFileNameWithoutExtension( file ) );
+            InterfacePresentation.Apply( Application.Current!, locale );
+            Assert.True( InterfaceFonts.IsReady( locale ), locale.Tag );
+            var family = InterfaceFonts.Family( locale.Script );
+            using StreamReader reader = new( file );
+            var missing = InterfaceLanguageText.Read( reader )
+                .Select( entry => entry.Value )
+                .Append( locale.Name )
+                .SelectMany( text => text.EnumerateRunes() )
+                .Where( rune => !rune.IsAscii && !Rune.IsWhiteSpace( rune ) && !Rune.IsControl( rune ) && Rune.GetUnicodeCategory( rune ) is not UnicodeCategory.Format )
+                .Distinct()
+                .Where( rune => !DrawnByCarriedFont( family, rune ) )
+                .Select( rune => $"U+{rune.Value:X4}" )
+                .ToArray();
+            if ( missing.Length > 0 )
+            {
+                undrawn.Add( $"{locale.Tag}: {string.Join( ' ', missing )}" );
+            }
+        }
+        Assert.True( undrawn.Count == 0, string.Join( '\n', undrawn ) );
+    } );
+
+    private static bool DrawnByCarriedFont( FontFamily family, Rune rune ) =>
+        FontManager.Current.TryMatchCharacter( rune.Value, FontStyle.Normal, FontWeight.Normal, FontStretch.Normal, family, null, out var match )
+        && FontManager.Current.TryGetGlyphTypeface( match, out var face )
+        && face.CharacterToGlyphMap.ContainsGlyph( rune.Value )
+        && CarriedFamilyPrefixes.Any( prefix => face.FamilyName.StartsWith( prefix, StringComparison.Ordinal ) );
+
+    /// <summary>The families of the fonts that the application carries for its interface.</summary>
+    private static readonly string[] CarriedFamilyPrefixes = [ "Inter", "Noto ", "DejaVu Sans Mono" ];
 
     // #521: "Include searchable autonyms and script labels in the selector"; only complete languages are offered, and an
     // alias says that it is not a translation and appears only with its target.
