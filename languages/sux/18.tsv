@@ -1,0 +1,300 @@
+5101	eme me-dim₂ dab₅-ba…
+5102	saĝ ĝa₂-ĝa₂-de₃ EPUB ĝal₂ taka₄-ab
+5103	ĝiskim BookProof-a kaskal vector nu-tuku.
+5104	ĝiskim BookProof-a view box ĝarza 24 ib₂-kiĝ₂-kiĝ₂.
+5105	mu-šid igi-kiĝ₂ eme Serbiaᵏⁱ BookProof-bi-a la₂-i₃-am₃.
+5106	{0} · {1}\n\ndub-bi-e im-šu nu-gen₆-na ib₂-tuku. “kiĝ₂-ĝeš-ḫur uru₃-ab”-e im-šu ĝal₂ taka₄-a du₃-a-bi ib₂-uru₃-e. “šub-ba-ab”-e im-šu-bi dili-bi ib₂-šub-be₂. šu₂-e-bi niĝ₂-ĝal₂-la EPUB-ta u₄-na-me nu-ub-zi-zi.
+5107	niĝ₂-pad₃-da-bi-e šag₄ gen₆-na ib₂-be₂; ama-sar-bi im-šu gub-ba ib₂-tuku. im-šu-bi gen₆-na-ab ḫe₂-a šub-ba-ab ḫe₂-a, “kab₂-du₁₁-ga” ak-ab; niĝ₂-a-zu ama-sar u₄-da-ka igi bar-ra-ab ḫe₂-a.
+5108	niĝ₂ Exception nu-me-a šu la-ba-ti: {0}
+5109	UTF-8
+5110	“gen₆-na-ab”-ta UTF-8
+5111	dub-ĝar-ra kab₂-du₁₁-ga ba-kur₂ · “kab₂-du₁₁-ga” u₃ “e₃-ab”-e kiĝ₂ ib₂-ak-e · uru₃-e-de₃ kiĝ₂-ĝeš-ḫur uru₃-ab
+5112	kab₂-du₁₁-ga: {0}
+5113	en-na kiĝ₂ u₄-da niĝ₂-šu ḫe₂-a dub-ba ḫe₂-a ba-til-la-še₃ gub-ba-ab.
+5114	XHTML
+5115	dub-dal-ba-na ugula nu-ĝal₂-la-am₃.
+5116	a₂-aĝ₂-ĝa₂-bi ama-sar dab₅-ba-še₃ nu-ĝal₂-la-am₃.
+5117	ki-bi ĝar-ra-ab…
+5118	alan nu-ub-da-šid-e.
+5119	ĝiskim igi-du₈ dili-bi: · ki-sug₄, → tab, ° ki-sug₄ nu-ku₅-da, ¬ dal-tur dul-la, ↵ kud mu-sar-ra, ¶ til sa-ĝar-ra. “gaba-ri ak-ab” u₃ “e₃-ab”-e sar-ra saĝ-ĝa₂ ib₂-uru₃-e.
+5120	{0} · {1} · {2}:{3}
+5121	{0} · {1}
+5122	eme igi-kiĝ₂: {0} · ki-kiĝ₂ ĝal₂ taka₄-a-e i₃-ne-eš₂ kiĝ₂ ib₂-ak-e · eme eš₂-gar₃-ra la-ba-kur₂
+5123	zag-šu₄ kur₂-ra-ab
+5124	šu-gu₂-sum sar-ra
+5125	ĝal₂ ib₂-taka₄-taka₄…
+5126	ba-taka₄ · ki-kiĝ₂-e en-na min₃-kam ba-gibil-la-še₃ niĝ₂-e₃-a gibil nu-tuku
+5127	gaba ib₂-sa₂-e, ki-ĝar ib₂-dim₂-me…
+5128	kab₂ ib₂-du₁₁-ge…
+5129	im-gid₂-da PDF dalla ib₂-e₃-de₃…
+5130	ib₂-kiĝ₂-kiĝ₂…
+5131	kiĝ₂ igi-kiĝ₂
+5132	ki du₃-a-bi-a kiĝ₂-kiĝ₂-ab (Shift min₃-še₃); a₂-aĝ₂-ĝa₂ dili-bi: {0}
+5133	ĝiskim im-gid₂-da kišib₃ ra-a eš₂-gar₃-ra ni₂-ba (doc-pagebreak) mu-ĝar-ra im-gid₂-da-bi-da dalla ib₂-e₃-de₃. BookProof-e kud im-gid₂-da u₄-na-me ni₂-bi-a nu-ub-dim₂-me: eš₂-gar₃ ĝiskim nu-tuku-e na-me nu-ub-e₃-de₃.
+5134	macOS-e gaba-ri BookProof kišib₃ nu-tuku-bi en-nu-uĝ₃-a ba-ĝar. tukum-bi ki-bi-ta gen₆-na-am₃, gaba-ri-bi dili-bi ĝal₂ taka₄-taka₄-de₃ šu ba-e-dam? [y/N]
+5135	ĝal₂ taka₄-taka₄-de₃ igi-bi-še₃ BookProof.sh Terminal-a kiĝ₂ ak-ab: gaba-ri de₆-a-bi en₃ tar-ra-ab, šu ba-ab.
+5136	zi-ga BookProof-a ba-taka₄.
+5137	macOS-e gaba-ri BookProof-bi šu la-ba-ba. pisan-dub-ba-bi kur₂-re-de₃ šu ba-a-zu kab₂ du₁₁-ga-ab, eĝer-bi-ta BookProof.sh min₃-kam kiĝ₂ ak-ab.
+5138	kab₂-du₁₁-ga im-sar pisan BookProof-a si la-ba-sa₂. niĝ₂-dili-dili an-ta igi bar-ra-ab, eĝer-bi-ta gaba-ri gibil GitHub release zid-ta de₆-ab, pisan-ta e₃-ab.
+5139	me-lam₂ BookProof-a
+5140	numun
+5141	{0} {1}
+5142	niĝ₂-pad₃-da kab₂-du₁₁-ga numun-ta: {0}
+5143	niĝ₂-gig-ga kab₂-du₁₁-ga numun du₃-a-bi mu-šid-da dalla e₃-ab
+5144	niĝ₂-gig-ga kab₂-du₁₁-ga {0} dili-bi mu-šid-da dalla e₃-ab
+5145	kab₂-du₁₁-ga ba-taka₄ · niĝ₂-e₃-a til-la igi-du ba-uru₃
+5146	im-šu ({0})
+5147	ab-lal₃ tur-ra-ab
+5148	ab-lal₃ gu-la-ab, ki-bi-še₃ gi₄-ab
+5149	ab-lal₃ šu₂-ab
+5150	eme {0}
+5151	bar-si
+5152	sar-ra dab₅-ba nu-ĝal₂
+5153	sar-ra nam-ulutim₂ dili-bi tuku-a, me-te style-ta ḫe₂-a im-ri-a nam-ulutim₂ dim₂-ma-ta ḫe₂-a, ḫur ki-ta ib₂-ĝa₂-ĝa₂; sar-ra ulutim₂ mu tuku-a dili-bi-ta šu ti-a bar-ta-am₃. ĝiskim-bi eš₂-gar₃-ra u₄-na-me nu-ub-ku₄-ku₄.
+5154	sar-ra eš₂-gar₃ gaba-sa₂-a-ka kur₂-ra ĝiskim ib₂-ĝa₂-ĝa₂. u₄ ĝiskim ba-zi-ga-a gaba-sa₂, sim-bi u₃ niĝ₂-kur₂ dab₅-ba uru₃-a-am₃; ĝiskim-bi eš₂-gar₃-ra u₄-na-me nu-ub-ku₄-ku₄.
+5155	{0} kiĝ₂-ĝeš-ḫur-ta zi-zi-dam?
+5156	inim-sar Zotero-ta šu gibil-ab
+5157	sukud mu-sar
+5158	igi-kar₂-ra gaba sa₂-e-de₃ eš₂-gar₃ libir-ra ḫe₂-a PDF libir-ra ḫe₂-a suḫ₅-ḫa-ab
+5159	šu-tag
+5160	gaba-sa₂
+5161	šid-da
+5162	kišib₃-ra / ki-ĝar gu₂-sum
+5163	ĝeš-keše₂
+5164	en₃-tar / kab₂-du₁₁-ga inim-ma
+5165	pa-e₃
+5166	ulutim₂ / nam-gu₂-sum
+5167	dub-mu-pad₃-da / kiĝ₂-kiĝ₂
+5168	nam-ku₄-ku₄
+5169	kiĝ₂-ni₂-ba
+5170	ĝeš-ḫur ki-kiĝ₂
+5171	ki-kiĝ₂ {0}
+5172	ki-kiĝ₂ {0} saĝ-ta ĝal₂ taka₄-a-am₃.
+5173	“pad₃-da-ab”-e ki igi-kar₂-ra-ke₄ {0} ib₂-pad₃-de₃-a mu-šid-da ib₂-sar-re: {1}.
+5174	numun kiĝ₂-kiĝ₂ {0} nu-zid ḫe₂-a min₃-tab-ba ḫe₂-a.
+5175	sar-ra mu-šid BookProof-a {0}-še₃ nu-zid ḫe₂-a min₃-tab-ba ḫe₂-a.
+5176	sar-ra bar-si {0}-še₃ nu-zid ḫe₂-a min₃-tab-ba ḫe₂-a.
+5177	sar-ra ki-kiĝ₂ {0}-še₃ la₂-i₃, min₃-tab-ba, nu-zid ḫe₂-a.
+5178	ki-kiĝ₂ mu {0} ḫe₂-a mu-dili-bi ḫe₂-a tuku-a saĝ-ta uru₃-a-am₃. ki-bi ĝa₂-ĝa₂-dam ḫe₂-a, min₃-a-bi mu šid tuku-a-ta uru₃-e-dam ḫe₂-a?
+5179	ki-bi ĝar-ra-ab
+5180	min₃-a-bi uru₃-ab
+5181	u₄ zag-šu₄ ib₂-sar-re-a mu, me-te, im-ri-a, ID, dur XHTML igi-še₃ ib₂-ĝa₂-ĝa₂. en-na na-de₅ ba-suḫ₅-ḫa-še₃ niĝ₂-na-me nu-ub-ĝa₂-ĝa₂; {0}+Space-e u₄ du₃-a-bi-a na-de₅ ib₂-kiĝ₂-kiĝ₂.
+5182	macOS-a zi-ga saĝ-ĝa₂: BookProof.sh Terminal-a kiĝ₂ ak-ab. BookProof-bi kišib₃ Apple Developer ID nu-tuku, Apple-e la-ba-gen₆. macOS-e BookProof kišib₃ nu-tuku de₆-a “ba-ḫul” ḫe₂-be₂. BookProof.sh-e im-sar pisan-na du₃-a-bi kab₂ ib₂-du₁₁-ge, eĝer-bi-ta en-nu-uĝ₃ BookProof.app-bi dili-bi zi-zi-de₃ en₃ ib₂-tar-re. niĝ₂ de₆-a ki-bi gen₆-na dili-bi šu ba-ab. eĝer-bi-ta BookProof.app ĝarza-bi-gin₇ ĝal₂ ib₂-taka₄-taka₄.
+5183	dub-ĝar-ra
+5184	niĝ₂-ĝar-ra im-gid₂-da
+5185	keše₂-da
+5186	us₂-sar
+5187	igi-bar-ra
+5188	niĝ₂-ĝar-ra
+5189	šu-gu₂-sum
+5190	zag-sa₂
+5191	dal-ba-na
+5192	du sar-ra
+5193	CSS, ulutim₂
+5194	sar-ra
+5195	ĝalga
+5196	ĝeš-keše₂
+5197	kur₂-ra-ab
+5198	en₃-tar
+5199	im-dul
+5200	mu-šid saĝ-ĝa₂, mu-šid inim-ma
+5201	saĝ-dub, suḫuš-dub
+5202	niĝ₂-e₃-a
+5203	im-dub, keše₂-da
+5204	saĝ-til e₃-a
+5205	kab₂-du₁₁-ga igi kišib₃-ra-še₃
+5206	kišib₃ ra-ab
+5207	alan im-dul ki-bi-ĝar-ra suḫ₅-ḫa-ab
+5208	igi-bar-ra kišib₃-ra
+5209	BookProof a-ra₂-bi-a niĝ₂-šu dub-mu-pad₃-da nu-ĝal₂.
+5210	BookProof a-ra₂-bi-a Zotero nu-ĝal₂.
+5211	sar-ra iz-zi {0}-še₃ nu-zid ḫe₂-a min₃-tab-ba ḫe₂-a.
+5212	iz-zi-bi BookProof a-ra₂-bi-a nu-ĝar-ra-am₃.
+5213	pa-e₃-a gaba sa₂-ab
+5214	ĝa₂-dub-ba ama-inim-ma ku₄-ra-ab
+5215	ki-inim-ma mu-pad₃-da
+5216	ama-inim kiĝ₂ ak-a
+5217	mu-pad₃-da u₃ mu-šid ama-inim-ma gibil-la-ab
+5218	ki ama-sar-ra
+5219	dur Zotero
+5220	dur Zotero web API
+5221	mu-šid igi-kiĝ₂ {0} sar-ra eme {1} nu-tuku
+5222	EPUB 2-e ib₂-kiĝ₂-kiĝ₂: us₂-šid-da (spine) niĝ₂-dili NCX mu-šid im-sar-ra-še₃ ḫe₂-du.
+5223	NCX EPUB 2-ka ĝeš-ḫur ĝiri₃-ĝen-na (navMap) niĝ₂-dili 1 ḫe₂-a diri ḫe₂-a tuku-a ḫe₂-ĝal₂.
+5224	EPUB 2-e me-dim₂ XHTML-bi šu nu-ub-te-ĝe₂₆: {0}.
+5225	EPUB 3-e mu-šid im-sar-ra niĝ₂-dili me nav tuku-a dili-bi ib₂-kiĝ₂-kiĝ₂.
+5226	dub ĝiri₃-ĝen-na EPUB 3-ka me-dim₂ nav toc ḫe₂-ĝal₂.
+5227	ĝarza EPUB-bi-e pisan OPF zid ib₂-kiĝ₂-kiĝ₂.
+5228	ĝarza dab₅-ba-e a-ra₂ pisan-na {0} ib₂-kiĝ₂-kiĝ₂. pad₃-da: {1}.
+5229	dub-ulutim₂ ku₄-ra en₃ tar-re-dam; niĝ₂-ĝal₂-la šag₄-bi-a nu-ub-tum₃.
+5230	URL CSS bar eš₂-gar₃-ra-ka-še₃ ib₂-du.
+5231	{0}: ĝarza content/counter dili-bi igi bar-ra-ab, niĝ₂-kur₂ sar-ra-ta bar-ta.
+5232	niĝ₂-zu: {0}
+5233	kur₂-ra
+5234	mu-pad₃-da-bi-še₃ dur gi₄-a nu-ĝal₂.
+5235	href la₂-i₃
+5236	(ID nu-ĝal₂)
+5237	im-gid₂-da ID-ta nu-ub-da-keše₂-de₃.
+5238	ĝiskim im-gid₂-da-ra aria-label ḫe₂-a title ḫe₂-a daḫ-ḫa-ab.
+5239	inim-daḫ libir-ra\n{0}\n\ninim-daḫ igi-kar₂-ra\n{1}
+5240	niĝ₂-zu pisan-na
+5241	{0} · ki ĝiskim-ma kab₂ du₁₁-ga-ab
+5242	{0}: ĝiskim {1}. dub u₃ ID-ta ba-bar.
+5243	mu-pad₃-da inim-daḫ ki-ta ku₅-da
+5244	dur šag₄-ga ku₅-da
+5245	CSS-e šag₄ ib₂-dul-e
+5246	ku₄-ra CSS
+5247	šid-da CSS
+5248	ID min₃-tab-ba
+5249	sa₂-a šag₄ EPUB
+5250	ĝiri₃-ĝen-na EPUB
+5251	a-ra₂ pisan EPUB
+5252	me-te event
+5253	URL kiĝ₂ ak-e
+5254	niĝ₂-ĝal₂-la CSS bar-ra
+5255	niĝ₂-ĝal₂-la bar-ra
+5256	inim-daḫ ki-ta ba-daḫ
+5257	ki ᵍᵉˢ̌dim-gal inim-daḫ ki-ta ba-kur₂
+5258	sar-ra inim-daḫ ki-ta
+5259	mu-ĝar-ra inim-daḫ ki-ta ba-kur₂
+5260	inim-daḫ ki-ta ba-de₆
+5261	inim-daḫ ki-ta sar-ra saĝ-ĝa₂-še₃ ba-de₆
+5262	inim-daḫ ki-ta sar-ra saĝ-ĝa₂-ta ba-de₆
+5263	mu-pad₃-da inim-daḫ ki-ta
+5264	inim-daḫ ki-ta ba-zi
+5265	sar-ra inim-daḫ ki-ta ba-kur₂
+5266	šag₄ CSS-e dim₂-ma
+5267	šag₄ dul-la
+5268	ku₄-ra
+5269	ulutim₂ mu-sar-ra
+5270	dur gi₄-a inim-daḫ ki-ta la₂-i₃
+5271	dub-ulutim₂ la₂-i₃
+5272	ki im-gid₂-da ba-kur₂
+5273	ID im-gid₂-da la₂-i₃
+5274	mu-ĝar-ra im-gid₂-da ba-kur₂
+5275	mu-ĝar-ra im-gid₂-da la₂-i₃
+5276	ki-du mu-šid im-gid₂-da ĝiskim im-gid₂-da in-nu
+5277	ĝiskim im-gid₂-da ba-daḫ
+5278	ĝiskim im-gid₂-da ba-zi
+5279	mu-ĝar-ra im-gid₂-da min₃-tab-ba
+5280	me-te šu nu-ba-a
+5281	im-ri-a šu nu-ba-a
+5282	me CSS šu nu-ba-a
+5283	me-dim₂ šu nu-ba-a
+5284	niĝ₂-zu šu nu-ba-a
+5285	inim-daḫ ki-ta mu-pad₃-da nu-tuku
+5286	igi-bi-še₃\n{0}\n\neĝer-bi\n{1}
+5287	eš₂-gar₃ til-la
+5288	dub-ĝar-ra nu-zid.
+5289	dub-ĝar-ra kab₂-du₁₁-ga kiĝ₂-ĝa₂-e ĝiskim mu-sar-ra gaba-ri ak-a šu nu-ub-ba-e.
+5290	{0} u₃ kur₂-ra {1}
+5291	dub-ĝar-ra kab₂-du₁₁-ga kiĝ₂-ĝa₂-e {0} šu nu-ub-ba-e. im-šu šu tag-ga-ab ḫe₂-a dub-ĝar-ra ni₂-zu kur₂-ra-ab ḫe₂-a; im-šu uru₃-a-am₃.
+5292	im-šu-bi gen₆-ne₂-bi {0} ib₂-ku₄-ku₄. im-šu si sa₂-ab; uru₃-a-am₃, eš₂-gar₃ la-ba-kur₂.
+5293	dub-ĝar-ra kab₂-du₁₁-ga-a {0} la₂-i₃-am₃.
+5294	nam-ulutim₂ mu-sar-ra gaba-ri ak-a ĝiskim šu nu-ti-a ib₂-tuku.
+5295	dal-sar ki-bi-ĝar-ra dili-dili-e us₂-sar eš₅ tab-ta dar-ra ib₂-kiĝ₂-kiĝ₂.
+5296	inim {0} {1}-še₃ ki-bi-ĝar-ra nu-sa₂-a ib₂-tuku.
+5297	a-ge₆ daḫ-ḫe-de₃ sa-ĝar-ra-a ḫur-ra-ab.
+5298	eme zid, inim ama-sar-ra dili, ki-bi-ĝar-ra zid sar-ra-ab.
+5299	inim keše₂-da nu-sug₄-ga ḫe₂-am₃, ki-sug₄ nu-tuku.
+5300	inim nu-sug₄-ga gu₂-sum tuku-a sar-ra-ab.
+5301	niĝ₂-ĝar-ra si-sa₂-a nam-gu₂-sum nu-zid.
+5302	ĝeš-ḫur sar-ra nu-sug₄-ga u₃ ki-bi-ĝar-ra zid sar-ra-ab: libir => gibil.
+5303	niĝ₂-pad₃-da-e ki-bi-ĝar-ra-bi igi-še₃ nu-ub-ĝa₂-ĝa₂.
+5304	igi-bi-še₃ sar-ra inim-bar-še₃ dab₅-ba-ab.
+5305	igi bar-re-de₃ igi-bi-še₃ si-sa₂-a 1 ḫe₂-a diri ḫe₂-a dab₅-ba-ab.
+5306	si-sa₂-a ĝiskim du₁₁-ga, inim keše₂-da, OCR-še₃ zag-šu₄ eme zid suḫ₅-ḫa-ab.
+5307	ĝa₂-nun inim-dul-la ugula-ke₄ kiĝ₂ ba-gur ḫe₂-a si la-ba-sa₂ ḫe₂-a.
+5308	ĝa₂-nun inim-dul-la ugula-ke₄ u₄-bi-a inim la-ba-gi₄.
+5309	mu inim-dul-la gu₂-sum ASCII 1-ta 64-še₃: gu₂-sum, šid, “-”, “_”, “.”.
+5310	ugula-bi ĝa₂-nun inim-dul-la zid nu-tuku, mu-bi-še₃ inim-dul-la la-ba-uru₃.
+5311	ĝa₂-dub-ba dub-mu-pad₃-da inim BookProof-e nu-ub-da-šid-e ba-gi₄.
+5312	ĝa₂-dub-ba dub-mu-pad₃-da ĝa₂-nun-na niĝ₂-šu-bi-ta dili-bi ib₂-šid-e.
+5313	ĝa₂-dub-ba dub-mu-pad₃-da niĝ₂-šu-bi-a inim nu-ub-gi₄-gi₄.
+5314	ĝa₂-dub-ba-ĝu₁₀
+5315	ĝa₂-dub-ba dub-mu-pad₃-da-bi ki-bi-a nu-ĝal₂.
+5316	ᵍᵉˢ̌ĝal₂-taka₄ API Zotero-e ĝa₂-dub-ba na-me šid-e-de₃ šu ba-a nu-tuku.
+5317	ᵍᵉˢ̌ĝal₂-taka₄ API Zotero gu₂-sum u₃ šid dili-bi ib₂-tuku.
+5318	Zotero-e ᵍᵉˢ̌ĝal₂-taka₄ API ba-gur. en-na ᵍᵉˢ̌ĝal₂-taka₄ zid-ta ba-keše₂-da-še₃ min₃-kam nu-ub-ĝen.
+5319	Zotero-e BookProof gub-bu-de₃ ba-du₁₁. u₄ tur-ta min₃-kam ak-ab.
+5320	Zotero web API sa₂ nu-ub-da-du₁₁-ge. dur internet kab₂ du₁₁-ga-ab.
+5321	keše₂-da-ab
+5322	du₈-ḫa-ab
+5323	min₃-kam kab₂ du₁₁-ga-ab
+5324	Zotero niĝ₂-šu-bi-a ib₂-kiĝ₂-kiĝ₂…
+5325	Zotero-e kiĝ₂ ib₂-ak-e, ĝa₂-dub-ba-bi šid-e-dam.
+5326	Zotero-e niĝ₂-šu-bi-a kiĝ₂ nu-ub-ak-e.
+5327	Zotero 7 ḫe₂-a gibil-bi ḫe₂-a kiĝ₂ ak-ab, eĝer-bi-ta min₃-kam kab₂ du₁₁-ga-ab.
+5328	Zotero-e kiĝ₂ ib₂-ak-e, niĝ₂-kiĝ₂ kur₂-ra-ra ĝa₂-dub-ba-bi šid-e-de₃ šu nu-ub-ba-e.
+5329	Zotero-a Settings ĝal₂ taka₄-ab, Advanced suḫ₅-ḫa-ab, “Allow other applications on this computer to communicate with Zotero” kiĝ₂-ĝa₂-še₃ ĝar-ra-ab, eĝer-bi-ta min₃-kam kab₂ du₁₁-ga-ab.
+5330	a-ra₂ Zotero-bi-e inim BookProof-e nu-ub-da-šid-e ib₂-gi₄-gi₄.
+5331	Zotero ḫe₂-a BookProof ḫe₂-a šu gibil-ab, eĝer-bi-ta min₃-kam kab₂ du₁₁-ga-ab.
+5332	ki Zotero-e ĝeštu ib₂-ĝa₂-ĝa₂-a niĝ₂ kur₂-ra-e inim ba-gi₄.
+5333	niĝ₂-kiĝ₂ port 23119-a kiĝ₂ ak-e šu₂-ab ḫe₂-a Zotero min₃-kam zi-ga-ab ḫe₂-a, eĝer-bi-ta min₃-kam kab₂ du₁₁-ga-ab.
+5334	BookProof-e Zotero niĝ₂-šu-bi-a dili-bi ib₂-šid-e, ĝa₂-dub-ba-zu u₄-na-me nu-ub-kur₂-re. “du₈-ḫa-ab”-e inim-sar u₃ mu-pad₃-da kiĝ₂-ĝeš-ḫur-ra ĝal₂-la du₃-a-bi ib₂-uru₃-e.
+5335	Zotero keše₂-da-am₃.
+5336	Zotero ba-du₈; mu-pad₃-da uru₃-a la-ba-kur₂.
+5337	Zotero Desktop BookProof Desktop dili-bi-a keše₂-de₃-dam.
+5338	ĝa₂-dub-ba
+5339	gu₂-ĝar-ra
+5340	niĝ₂-dili du₃-a-bi
+5341	mu-dub-ba, dub-sar, mu-an-na, mu-dili kiĝ₂-kiĝ₂-ab
+5342	kur₂-ra ku₄-ra-ab
+5343	kiĝ₂-ĝeš-ḫur-še₃ daḫ-ḫa-ab
+5344	{0} kiĝ₂-ĝeš-ḫur-še₃ daḫ-ḫa-ab
+5345	inim-sar dalla e₃-a: {0} / {1}.
+5346	Zotero-e inim nu-ub-gi₄-gi₄. inim-sar igi-bi-še₃ šid-da dalla e₃-a: {0} / {1}.
+5347	Zotero-e inim nu-ub-gi₄-gi₄, inim-sar igi-bi-še₃ šid-da sa₂-a nu-ĝal₂.
+5348	inim-sar sa₂-a nu-ĝal₂.
+5349	{0} · kiĝ₂-ĝeš-ḫur-ra
+5350	igi-bi-še₃ Zotero keše₂-da-ab.
+5351	Zotero-e inim nu-ub-gi₄-gi₄, ĝa₂-dub-ba-bi en-na i₃-ne-eš₂ la-ba-šid. dur-bi kab₂ du₁₁-ga-ab.
+5352	inim-sar kiĝ₂-ĝeš-ḫur-še₃ ba-daḫ: {0}; saĝ-ta ĝal₂-la: {1}; Zotero-a kur₂-ra, “Zotero-ta šu gibil-ab”-še₃ taka₄-a: {2}.
+5353	Zotero Desktop
+5354	Zotero web
+5355	{0} ({1})
+5356	Zotero-e ᵍᵉˢ̌ĝal₂-taka₄ ba-gur. inim-sar igi-bi-še₃ šid-da dalla e₃-a: {0} / {1}.
+5357	Zotero-e BookProof gub-bu-de₃ ba-du₁₁. inim-sar igi-bi-še₃ šid-da dalla e₃-a: {0} / {1}.
+5358	Zotero i₃-ne-eš₂ nu-ub-da-šid-e, inim-sar igi-bi-še₃ šid-da sa₂-a nu-ĝal₂.
+5359	zotero.org/settings/keys-a ᵍᵉˢ̌ĝal₂-taka₄ dim₂-ma-ab: ĝa₂-dub-ba-zu u₃ gu₂-ĝar-ra mu-pad₃-da-zu šid-e-de₃ šu ḫe₂-ba-e; eĝer-bi-ta ki-bi-a se₃-ga-ab. sar-re-de₃ šu ba-a nu-ub-kiĝ₂-kiĝ₂.
+5360	ᵍᵉˢ̌ĝal₂-taka₄ API Zotero
+5361	ᵍᵉˢ̌ĝal₂-taka₄ API Zotero gu₂-sum u₃ šid dili-bi ib₂-tuku.
+5362	ᵍᵉˢ̌ĝal₂-taka₄-bi-e a-na ib₂-da-šid-e Zotero-ra en₃ ib₂-tar-re…
+5363	Zotero web API mu {0}-ta keše₂-da-am₃.
+5364	Zotero-e ᵍᵉˢ̌ĝal₂-taka₄-bi ba-gur: nu-zid ḫe₂-a, zi-ga ḫe₂-a, ĝa₂-dub-ba na-me nu-ub-da-šid-e ḫe₂-a. min₃-kam nu-ub-ĝen; ᵍᵉˢ̌ĝal₂-taka₄ zid-ta keše₂-da-ab.
+5365	Zotero-e BookProof gub-bu-de₃ ba-du₁₁. inim-sar igi-bi-še₃ šid-da i₃-ĝal₂; u₄ tur-ta gibil-la-ab.
+5366	Zotero web API sa₂ nu-ub-da-du₁₁-ge. inim-sar igi-bi-še₃ šid-da i₃-ĝal₂; u₄ dur-bi ba-gi₄-a gibil-la-ab.
+5367	Zotero web API-e inim BookProof-e nu-ub-da-šid-e ba-gi₄.
+5368	Zotero web API nu-keše₂-da-am₃.
+5369	ᵍᵉˢ̌ĝal₂-taka₄ niĝ₂-šu-bi-a uru₃-ab
+5370	niĝ₂-šu-bi BookProof-ra ĝa₂-nun inim-dul-la zid nu-ub-šum₂-mu, mu-bi-še₃ ᵍᵉˢ̌ĝal₂-taka₄ nu-ub-uru₃-e: en-na BookProof ba-šu₂-a-še₃ dili-bi i₃-ĝal₂, ĝa₂-nun-na u₄-na-me nu-ub-sar-re.
+5371	ᵍᵉˢ̌ĝal₂-taka₄ uru₃-a ĝa₂-nun inim-dul-la zid ugula-ka (Credential Manager, Keychain, Secret Service) en-na ba-du₈-ḫa-še₃ i₃-ĝal₂; u₄ “gibil-la-ab” ba-tag-ga-a dili-bi Zotero-še₃ ib₂-du. tukum-bi nu-uru₃-a, ᵍᵉˢ̌ĝal₂-taka₄ en-na BookProof ba-šu₂-a-še₃ dili-bi i₃-ĝal₂.
+5372	kiĝ₂ u₄-da-bi-a Secret Service (GNOME Keyring, KWallet-gin₇) secret-tool-ta inim nu-ub-gi₄-gi₄, mu-bi-še₃ ᵍᵉˢ̌ĝal₂-taka₄ nu-ub-uru₃-e: en-na BookProof ba-šu₂-a-še₃ dili-bi i₃-ĝal₂, ĝa₂-nun-na u₄-na-me nu-ub-sar-re.
+5373	BookProof-e ĝa₂-dub-ba Zotero-zu dili-bi ib₂-šid-e. sar-ra eš₂-gar₃-ra u₄-na-me nu-ub-tum₃, ĝa₂-dub-ba-zu u₄-na-me nu-ub-kur₂-re. “du₈-ḫa-ab”-e ᵍᵉˢ̌ĝal₂-taka₄ ib₂-zi-zi, inim-sar u₃ mu-pad₃-da kiĝ₂-ĝeš-ḫur-ra ĝal₂-la du₃-a-bi ib₂-uru₃-e.
+5374	ᵍᵉˢ̌ĝal₂-taka₄ Zotero web API niĝ₂-šu-bi-a uru₃-a-am₃. keše₂-de₃ “gibil-la-ab” tag-ga-ab.
+5375	ᵍᵉˢ̌ĝal₂-taka₄ niĝ₂-šu-bi-a en-na ba-du₈-ḫa-še₃ uru₃-a-am₃.
+5376	ĝa₂-nun inim-dul-la ugula-ke₄ ᵍᵉˢ̌ĝal₂-taka₄ uru₃-e-bi ba-gur, mu-bi-še₃ nu-ub-uru₃-e, en-na BookProof ba-šu₂-a-še₃ dili-bi i₃-ĝal₂.
+5377	ĝa₂-nun inim-dul-la ugula-ke₄ ᵍᵉˢ̌ĝal₂-taka₄ uru₃-a šum₂-mu-bi ba-gur, mu-bi-še₃ Zotero-še₃ niĝ₂-na-me la-ba-ĝen. šu ba-ab, min₃-kam gibil-la-ab ḫe₂-a, ᵍᵉˢ̌ĝal₂-taka₄-ta keše₂-da-ab ḫe₂-a.
+5378	Zotero web API ba-du₈, ĝa₂-nun inim-dul-la ugula-ke₄ ᵍᵉˢ̌ĝal₂-taka₄ zi-zi-bi ba-gur. BookProof-e min₃-kam kiĝ₂ nu-ub-ak-e; niĝ₂-dili “{0}” ki-bi-ta zi-ga-ab.
+5379	Zotero web API ba-du₈, ᵍᵉˢ̌ĝal₂-taka₄-bi ba-zi; mu-pad₃-da uru₃-a la-ba-kur₂.
+5380	ᵍᵉˢ̌ĝal₂-taka₄ Zotero web API uru₃-a nu-ĝal₂. ᵍᵉˢ̌ĝal₂-taka₄-ta keše₂-da-ab.
+5381	igi-bi-še₃ Zotero web API keše₂-da-ab.
+5382	Zotero web API BookProof Desktop dili-bi-a keše₂-de₃-dam.
+5383	kiĝ₂-ĝeš-ḫur-e inim-sar Zotero-ta šid-da nu-tuku.
+5384	Zotero-a kur₂-ra: {0}; nu-kur₂-ra: {1}; ĝa₂-dub-ba-bi-a nu-ub-ĝal₂: {2}; nu-šid-da: {3}. “šu gibil-ab”-e inim-sar kur₂-ra dili-bi ki-bi ib₂-ĝa₂-ĝa₂, ĝiri₃-gub “gi₄-ab” dili-am₃, kur₂-ra uru₃-a-bi-gin₇ ib₂-taka₄.
+5385	inim-sar kiĝ₂-ĝeš-ḫur-ra
+5386	šu gibil-ab
+5387	{0} šu gibil-ab
+5388	Zotero-a kur₂-ra: {0}
+5389	nu-kur₂-ra
+5390	ĝa₂-dub-ba Zotero-bi-a nu-ub-ĝal₂; inim-sar uru₃-a ib₂-taka₄
+5391	nu-šid-da, mu ĝa₂-dub-ba-bi nu-ub-da-šid-e-a-še₃; inim-sar uru₃-a ib₂-taka₄
+5392	inim-sar Zotero-ta šu ba-gibil: {0}; nu-ub-ĝal₂: {1}, nu-šid-da: {2}, min₃-a-bi uru₃-a-bi-gin₇. “gibil-la-ab”-e mu-pad₃-da min₃-kam ib₂-sar-re.
+5393	numun
+5394	mu-dub-ba
+5395	u₄
+5396	pa-e₃-a
+5397	eme
+5398	pisan
+5399	dub-sar
+5400	a-ra₂

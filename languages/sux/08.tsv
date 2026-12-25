@@ -1,0 +1,300 @@
+2101	inim XPath “{0}”-e šid, sar-ra, zid-lul ḫe₂-a ib₂-dim₂-me, me-dim₂ nu-ub-dab₅-be₂.
+2102	“{0}” inim XPath 1.0 zid nu-am₃.
+2103	inim XPath gu₂-sum {0}-ta diri nu-ub-da-tuku.
+2104	inim XPath “{0}”-e “{1}” gu₃ ib₂-de₂-e; kiĝ₂ XPath 1.0 nu-am₃.
+2105	niĝ₂-sa₂ inim XPath “{0}” me-dim₂ {1}-ta dub dili-a, {2}-ta eš₂-gar₃-ra ib₂-diri. niĝ₂-e₃-a-e u₃-na-te, igi-bi-še₃ tur-ra-ab.
+2106	inim XPath “{0}”-e ĝeš-ḫur inim-ma kur₂-kur₂ {1}-ta diri kab₂ ib₂-be₂. niĝ₂-e₃-a-e u₃-na-te, igi-bi-še₃ tur-ra-ab.
+2107	inim XPath “{0}”-e “{1}” ĝiskim “{2}”-da re:test-še₃ ib₂-šum₂-mu; ĝeš-ḫur inim-ma ĝiskim g u₃ i-da nu-am₃.
+2108	inim XPath “{0}” ba-gub: ĝeš-ḫur inim-ma “{1}” sar-ra dili-a {2} ms-ta ba-diri.
+2109	inim XPath “{0}”-e saĝ-daḫ “{1}” ib₂-tuku, nu-ĝar-ra-am₃. saĝ-daḫ ĝar-ra: {2}.
+2110	inim XPath “{0}”-e sar-ra, me-te, niĝ₂ kur₂ me-dim₂ nu-me-a ib₂-dab₅-be₂.
+2111	inim XPath “{0}”-e niĝ₂-kur₂-kur₂ “{1}” ib₂-tuku; ĝeš-keše₂ pad₃-da niĝ₂-kur₂-kur₂ nu-tuku.
+2112	niĝ₂-a-zu kišib₃-ra-še₃ im-sar .zip suḫ₅-ḫa-ab.
+2113	kišib₃-ra-še₃ im-sar .pdf suḫ₅-ḫa-ab.
+2114	dub-ĝar-ra kišib₃-ra-še₃ im-sar .bpprint suḫ₅-ḫa-ab.
+2115	inim-gi₄-a kišib₃-ra-še₃ im-sar .txt suḫ₅-ḫa-ab.
+2116	alan im-dul ki-bi-ĝar-ra “{0}” nu-ĝal₂. kišib₃-ra-e im-dul eš₂-gar₃-ra ni₂-ba šu ib₂-te-ĝe₂₆.
+2117	alan im-dul ki-bi-ĝar-ra “{0}” kaskal til-la nu-tuku. kišib₃-ra-e im-dul eš₂-gar₃-ra ni₂-ba šu ib₂-te-ĝe₂₆.
+2118	alan im-dul ki-bi-ĝar-ra “{0}” alan PNG, JPEG, GIF, WebP nu-am₃. kišib₃-ra-e im-dul eš₂-gar₃-ra ni₂-ba šu ib₂-te-ĝe₂₆.
+2119	alan im-dul ki-bi-ĝar-ra “{0}” {1} MB-ta ib₂-diri. kišib₃-ra-e im-dul eš₂-gar₃-ra ni₂-ba šu ib₂-te-ĝe₂₆.
+2120	alan im-dul ki-bi-ĝar-ra “{0}” nu-ub-da-šid-e. kišib₃-ra-e im-dul eš₂-gar₃-ra ni₂-ba šu ib₂-te-ĝe₂₆.
+2121	niĝ₂-a-zu kišib₃-ra BookProof-a, sar-ra eš₂-gar₃-ra-da.\nlu₂ im-sar-bi ba-uru₃-a sar-ra eš₂-gar₃-ra ba-daḫ: niĝ₂-pad₃-da, inim-gi₄-a u₃ ĝiri₃-gub uru₃-a inim eš₂-gar₃-ra ib₂-tuku. ki eš₂-gar₃ šum₂-mu-dam dili-bi-a šum₂-ma-ab.\n
+2122	niĝ₂-a-zu kišib₃-ra BookProof-a, sar-ra eš₂-gar₃-ra nu-me-a.\nim-sar-bi niĝ₂-ĝar-ra kišib₃-ra, kab₂-du₁₁-ga PDF sar-ra, šu-gu₂-sum-bi, e₂ im-gid₂-da-bi, alan-bi u₃ numun niĝ₂-pad₃-da ib₂-tuku. niĝ₂-ĝar-ra sar-ra, inim-dalla niĝ₂-pad₃-da, kaskal dub-ba, sar-ra u₃ sa₁₀ me-te ĝiri₃-gub uru₃-a ba-taka₄, gid₂-da-bi šag₄ [ ] ki-bi-a ba-sar ḫe₂-a.\n
+2123	im-ri-a šu-gu₂-sum “{0}” nu-ĝar-ra, eš₂-gar₃-e nu-ub-tuku. kišib₃-ra-e šu-gu₂-sum a₂-taḫ šu ib₂-te-ĝe₂₆.
+2124	inim-šu-bar-ra šu-gu₂-sum “{0}” šag₄-ĝar nu-ub-šum₂-mu (OS/2 fsType {1}).
+2125	inim-šu-bar-ra šu-gu₂-sum “{0}” šag₄-ĝar šu-gu₂-sum til-la dili-bi ib₂-šum₂-mu (OS/2 fsType {1}); PDF-e ḫa-la šu-gu₂-sum dili-bi šag₄-ga ib₂-ĝa₂-ĝa₂.
+2126	inim-šu-bar-ra šu-gu₂-sum “{0}” šag₄-ĝar alan bitmap dili-bi ib₂-šum₂-mu (OS/2 fsType {1}); PDF-e ĝeš-ḫur gu₂-sum šag₄-ga ib₂-ĝa₂-ĝa₂.
+2127	im-sar-bi dub pisan OPF nu-am₃.
+2128	im-sar OPF niĝ₂-zu kišib₃-ra-e šu te-ĝe₂₆-dam nu-ub-be₂.
+2129	CSS kišib₃-ra dili-bi, mu-sar {0}: @import kiĝ₂ nu-tuku, mu CSS kišib₃-ra dili-bi-e dub-ulutim₂ kur₂-ra nu-ub-ku₄-ku₄-a-še₃.
+2130	CSS kišib₃-ra dili-bi lagab, sar-ra, inim-daḫ, ĝiskim ( ) nu-šu₂-a ib₂-tuku; niĝ₂-na-me-bi kiĝ₂ nu-tuku.
+2131	CSS kišib₃-ra dili-bi, mu-sar {0}: “{1}” kiĝ₂ nu-tuku, mu CSS kišib₃-ra dili-bi-e niĝ₂-ĝal₂-la nu-ub-pad₃-de₃-a-še₃.
+2132	CSS kišib₃-ra dili-bi, mu-sar {0}: {1} kiĝ₂ nu-tuku. CSS kišib₃-ra dili-bi-e ĝarza ulutim₂, @media, @supports u₃ @page šu ib₂-te-ĝe₂₆.
+2133	CSS kišib₃-ra dili-bi, mu-sar {0}: “{1}” kiĝ₂ nu-tuku, mu script kiĝ₂ ḫe₂-ak-a-še₃, sa₁₀-bi gu₂-sum dul-la-ta ḫe₂-dul-a-še₃ ḫe₂-a.
+2134	CSS kišib₃-ra dili-bi gu₂-sum {0}-ta ib₂-diri; niĝ₂-na-me-bi kiĝ₂ nu-tuku.
+2135	ĝeš-ḫur im-gid₂-da, mu-sar {0}: "{1}" zag-sa₂ nu-am₃; center, outside, inside ḫe₂-a sar-ra-ab.
+2136	ĝeš-ḫur im-gid₂-da, mu-sar {0}: "{1}" mu-ĝar-ra im-gid₂-da saĝ-ĝa₂ nu-am₃: none, šid {2}-ta nu-diri, šid Roma {3}-ta nu-diri ḫe₂-a sar-ra-ab, saĝ-daḫ igi-bi-še₃ ḫe₂-ĝal₂; saĝ-daḫ igi šid Roma-ka gu₂-sum inim-ma-ta nu-til-e-dam.
+2137	ĝeš-ḫur im-gid₂-da, mu-sar {0}: "{1}" saĝ-til im-gid₂-da nu-am₃: im-gid₂-da im-ma 1-ta {2}-še₃ ib₂-šid-e, til-la igi saĝ-ĝa₂-ka nu-ub-da-ĝal₂.
+2138	ĝeš-ḫur im-gid₂-da, mu-sar {0}: im-gid₂-da {1} mu-sar igi-du-e šid ba-šum₂; saĝ-til-bi la-ba-gen₆.
+2139	ĝeš-ḫur im-gid₂-da, mu-sar {0}: "{1}" saĝ-til im-gid₂-da, numun saĝ-dub, suḫuš-dub, zag-sa₂ ḫe₂-a nu-am₃; la-ba-gen₆.
+2140	ĝeš-ḫur im-gid₂-da, mu-sar {0}: "{1}" inim mu-sar igi-du min₃-kam ib₂-be₂; la-ba-gen₆.
+2141	ĝeš-ḫur im-gid₂-da inim {0}-ta ib₂-diri; inim eĝer-bi la-ba-gen₆.
+2142	dub-ĝar-ra-e PDF/UA-1 ib₂-be₂, im-sar-e inim-bi nu-ub-ĝa₂-ĝa₂.
+2143	{0} × {1} mm
+2144	im-sar-e inim {0} ib₂-ĝa₂-ĝa₂, gaba ib₂-ri: {1}
+2145	dub-ĝar-ra-e {0} ib₂-be₂, im-sar-e inim {1} ib₂-ĝa₂-ĝa₂.
+2146	im-sar-e inim {0} ib₂-ĝa₂-ĝa₂. inim-bi ĝeš-kiĝ₂-ti kišib₃-ra-kam; niĝ₂ an-ta šid-da dili-bi kab₂ ba-du₁₁; lu₂-kab₂-du₁₁-ga bar-ra veraPDF-gin₇ im-sar-bi kab₂ la-ba-du₁₁.
+2147	alan im-sar zag-šu₄-a inim-bi nu-tuku: {0}; alan eš₂-gar₃-ra-ke₄ inim alan-na (alt) ib₂-kiĝ₂-kiĝ₂.
+2148	šu-gu₂-sum {0} im-sar-ra šag₄-ga nu-ĝar-ra; igi-du₈ ḫe₂-a ᵍᵉˢ̌kišib₃-ra ḫe₂-a šu-gu₂-sum ni₂-ba ki-bi ib₂-ĝa₂-ĝa₂.
+2149	šu-gu₂-sum im-sar-ra: {0}, šag₄-ga ĝar-ra {1}, ḫa-la-še₃ {2}: {3}.
+2150	saĝ-sar im-sar zag-šu₄-a kun₅ ib₂-dib-be₂-a: {0}.
+2151	alan im-gid₂-da {0}-a {1} ppi-ta kišib₃ ib₂-ra-ra ({2} × {3} px ugu {4} × {5} mm-ka), {6} ppi dub-ĝar-ra-e ib₂-be₂-a-ta ib₂-tur: px alan eš₂-gar₃-ra ba-tur.
+2152	alan im-sar-ra ĝar-ra: {0}; nam-sig tur-bi {1} ppi-am₃; alan px-bi-ta tur-ra {2}-še₃ ib₂-kur₂-re.
+2153	niĝ₂-na-me: eš₂-gar₃-ra-gin₇ ib₂-gub
+2154	mu-dub-ba-bi dalla e₃-de₃ igi-du₈-še₃ nu-ub-be₂.
+2155	šu-gu₂-sum du₃-a-bi šag₄-ga nu-ĝar-ra.
+2156	eme nu-ub-be₂.
+2157	šag₄-bi ĝiskim ĝar-ra nu-ub-be₂.
+2158	output intent nu-ub-be₂.
+2159	ĝeš ĝeš-keše₂-da nu-tuku.
+2160	niĝ₂-zu XMP nu-tuku.
+2161	dub-ĝar-ra-e diri zag-ga {0} mm ib₂-be₂, im-sar e₂ diri zag-ga nu-tuku: im-gid₂-da-bi kud-da ib₂-til-e.
+2162	nu-ĝal₂
+2163	nam-ĝarza nu-ĝal₂
+2164	dub-ĝar-ra-e PDF zag-šu₄-a al ib₂-du₁₁, im-sar ĝeš ĝeš-keše₂-da nu-tuku.
+2165	im-gid₂-da im-sar-ra: {0}; e₂ im {1}, e₂ kud {2}, e₂ diri {3}.
+2166	im-gid₂-da {0} im-sar-ra {1}-am₃; dub-ĝar-ra-e {2} × {3} mm ib₂-be₂.
+2167	us₂-dal im-sar zag-šu₄-a ki-us₂-dal saĝ-ĝa₂ nu-tuku: {0}.
+2168	im-sar zag-šu₄-a-am₃: me-dim₂ ĝeš-keše₂ {0} ({1}).
+2169	im-dul šag₄-ga ĝar-ra-ke₄ mu im-sar zid u₃ alan šu-ti-a 1 MiB-ta nu-diri ib₂-kiĝ₂-kiĝ₂.
+2170	u₄ pa-e₃-a “{0}” u₄ 2026-05-01-gin₇ nu-am₃. PDF-e u₄ pa-e₃-a nu-ub-be₂.
+2171	im-gid₂-da dab₅-ba nu-sar-ra. saĝ-til im-gid₂-da ni₂-zu-ĝar-ra-a sar-ra-ab, 5-9, 12, 20- -gin₇, im-gid₂-da du₃-a-bi suḫ₅-ḫa-ab ḫe₂-a.
+2172	“{0}” saĝ-til im-gid₂-da ni₂-zu-ĝar-ra-a im-gid₂-da nu-ub-pad₃-de₃. šid im-gid₂-da u₃ saĝ-til sar-ra-ab, 5-9, 12, 20- -gin₇.
+2173	saĝ-til im-gid₂-da ni₂-zu-ĝar-ra “{0}” im-gid₂-da kišib₃-ra-bi nu-ub-pad₃-de₃. im-gid₂-da til-la-bi {1}-am₃.
+2174	saĝ-til im-gid₂-da ni₂-zu-ĝar-ra “{0}” im-gid₂-da til-la, {1}, ib₂-diri. niĝ₂-e₃-a im-gid₂-da-bi-a ib₂-til-e.
+2175	sa₁₀ mul-la “{0}” šid mul 0-ta {1}-še₃ nu-am₃. PDF-e sa₁₀ mul-la nu-ub-be₂.
+2176	dub-ĝar-ra-e im-dul ib₂-taka₄-taka₄; alan im-dul ki-bi-ĝar-ra kišib₃ nu-ub-ra-ra.
+2177	eš₂-gar₃-e im-gid₂-da im-dul ni₂-ba ib₂-tuku, dub-ĝar-ra-e ib₂-suḫ₅-ḫe; alan im-dul ki-bi-ĝar-ra kišib₃ nu-ub-ra-ra. ki-bi-ĝar-ra kišib₃ ra-ra-de₃ “alan im-dul ama-sar-ra suḫ₅-ḫa-ab” gub-ba-ab.
+2178	dub-ĝar-ra-e ki im-dul-la-ka im-gid₂-da mu-dub-ba ib₂-dim₂-me; alan im-dul ki-bi-ĝar-ra kišib₃ nu-ub-ra-ra.
+2179	niĝ₂-ĝar-ra kišib₃-ra nu-zu-a: {0}
+2180	niĝ₂-ĝar-ra kišib₃-ra "{0}" sa₁₀ {1} šu nu-ub-te-ĝe₂₆.
+2181	“{0}” mu-šid me CSS zi-zi-dam-a mu me nu-am₃; gu₂ ba-šub.
+2182	inim-dalla
+2183	ISBN
+2184	eme
+2185	u₄ pa-e₃-a
+2186	lu₂-pa-e₃
+2187	us₂-sa eš₂-gar₃
+2188	gal-bi im-ma ni₂-zu-ĝar-ra gu₂ {0} mm-ta {1} mm-še₃ ib₂-kiĝ₂-kiĝ₂.
+2189	niĝ₂-a-zu kišib₃-ra im-sar kur₂-ra uru₃-e-dam; im-sar eš₂-gar₃ ḫe₂-a ama-sar ḫe₂-a ĝal₂ taka₄-a nu-am₃.
+2190	kišib₃-ra im-gid₂-da sar-re-dam nu-tuku.
+2191	PDF sar-ra šag₄-bi kab₂ be₂-de₃ min₃-kam nu-ub-da-šid-e.
+2192	PDF im-sar kur₂-ra uru₃-e-dam; im-sar eš₂-gar₃ ḫe₂-a ama-sar ḫe₂-a ĝal₂ taka₄-a nu-am₃.
+2193	im-sar-bi dub-ĝar-ra kišib₃-ra BookProof-a nu-am₃.
+2194	im-sar dub-ĝar-ra kišib₃-ra gu₂-sum {0}-ta ib₂-diri.
+2195	dub-ĝar-ra kišib₃-ra im-sar kur₂-ra uru₃-e-dam; im-sar eš₂-gar₃ ḫe₂-a ama-sar ḫe₂-a ĝal₂ taka₄-a nu-am₃.
+2196	dub-ĝar-ra kišib₃-ra-ke₄ mu ib₂-kiĝ₂-kiĝ₂, gu₂-sum {0}-ta nu-diri.
+2197	ĝarza bala dub-ĝar-ra kišib₃-ra nu-zid.
+2198	inim-gi₄-a kišib₃-ra im-sar kur₂-ra uru₃-e-dam; im-sar eš₂-gar₃ ḫe₂-a ama-sar ḫe₂-a ĝal₂ taka₄-a nu-am₃.
+2199	dub-ĝar-ra kišib₃-ra {0}-ta diri nu-ub-da-uru₃-e.
+2200	im-sar dub-ĝar-ra kišib₃-ra a-ra₂ {0} šu nu-ub-te-ĝe₂₆.
+2201	zag ni₂-zu-ĝar-ra dili-dili 0-ta {0} µm-še₃ ĝa₂-ĝa₂-dam.
+2202	ĝeš-šita₅-bi kiĝ₂ ᵍᵉˢ̌kišib₃-ra nu-tuku.
+2203	ᵍᵉˢ̌kišib₃-ra-e kišib₃-ra šu la-ba-ti: {0}
+2204	inim nu-ub-gi₄-gi₄.
+2205	igi-niĝin-na-e kišib₃-ra dalla la-ba-e₃. im-gid₂-da-bi zag-dub ĝal₂ ḫe₂-taka₄, “PDF e₃-ab” tag-ga-ab, im-sar-bi kišib₃ ra-ab ḫe₂-a.
+2206	{0} · {1} × {2} px, {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, ab-gal ĝar-ra nu-tuku
+2208	{0} ({1})
+2209	de₆-ab
+2210	mu kur₂-bi {0}.
+2211	gu₂ gal-bi ni₂-zu {0:0.###}-ta {1:0.###} {2}-še₃ ḫe₂-gid₂.
+2212	gal-bi im-ma “{0}”-da sa₂-a nu-ĝal₂. daĝal sukud-bi ki-ta sar-ra-ab.
+2213	A5, JIS, ANSI, im-keše₂, daĝal sukud kiĝ₂-kiĝ₂-ab…
+2214	{0} · mu-šid
+2215	ni₂-zu-ĝar-ra {0}
+2216	šitim (ARCH)
+2217	gal-bi kud eš₂-gar₃-ra
+2218	Canadaᵏⁱ (CAN/CGSB)
+2219	dub tur
+2220	Chinaᵏⁱ (GB/T 148)
+2221	im-keše₂ (us₂-sa C, DL)
+2222	us₂-sa ISO A
+2223	us₂-sa ISO B
+2224	im nu-kud ISO (RA, SRA)
+2225	Japanᵏⁱ (us₂-sa JIS B)
+2226	America an-ta
+2227	kišib₃-ra alan-na
+2228	Swediaᵏⁱ (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	ĝarza dam-gar₃
+2232	im-keše₂
+2233	libir
+2234	nu-kud
+2235	daĝal sukud ni₂-zu-ĝar-ra…
+2236	gal-bi im-ma kur₂-kur₂…
+2237	gal-bi šu ti-ba-ab
+2238	×
+2239	sukud ni₂-zu-ĝar-ra
+2240	daĝal ni₂-zu-ĝar-ra
+2241	im ki-aĝ₂
+2242	numun im-ma
+2243	im mu-bi, ĝarza-bi, gal-bi-ta pad₃-da-ab
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	ĝarza dam-gar₃-ra-kam, ĝarza im-ma nu-am₃: lu₂-kišib₃-ra daĝal sukud tur-bi ḫe₂-kur₂-re.
+2247	daĝal sukud ni₂-zu.
+2248	{0}, ĝarza im-ma zi-ga. {1}-e gal-bi ib₂-be₂.
+2249	{0}, ĝarza im-ma u₄-da.
+2250	{0}, ĝarza im-ma zi-ga.
+2251	im-keše₂-am₃, im-gid₂-da eš₂-gar₃-ra nu-am₃.
+2252	im nu-kud, eĝer kišib₃-ra-ka gal-bi tur-ra-še₃ ib₂-kud-re.
+2253	kišib₃-ra-še₃ ba-daḫ
+2254	niĝ₂-e₃-a dim₂-ma
+2255	ama-sar
+2256	ki-kiĝ₂-a gaba sa₂-ab
+2257	lagab kur₂-ra: {0}
+2258	niĝ₂-kur₂ dab₅-ba-e im-gid₂-da-bi dalla ib₂-e₃-de₃. Enter, min₃-še₃ tag-ga ḫe₂-a ama-sar-bi EPUB-a ĝal₂ ib₂-taka₄-taka₄.
+2259	niĝ₂-kur₂
+2260	kišib₃-ra-ta ba-taka₄
+2261	lagab eš₂-gar₃-ra na-me kišib₃-ra-še₃ la-ba-kur₂. dim₂-ma sar-ra u₃ niĝ₂-ĝar-ra im-gid₂-da im-gid₂-da-a dalla ib₂-e₃-de₃.
+2262	kišib₃-ra dili-bi-a; EPUB nu-ub-kur₂-re
+2263	im-gid₂-da {0}
+2264	niĝ₂-kur₂ u₄ kišib₃-ra du₃-a-bi ba-dim₂-ma-a ib₂-šid-e.
+2265	{0}. ama-sar: {1} niĝ₂-e₃-a dim₂-ma: {2}
+2266	[ki-sug₄ nu-ku₅-da: {0}]
+2267	ĝeš-keše₂
+2268	ulutim₂
+2269	lagab eš₂-gar₃-ra kišib₃-ra-še₃ kur₂-ra: {0}. EPUB nu-ub-kur₂-re.
+2270	sar-ra
+2271	niĝ₂-kur₂ dim₂-me-da
+2272	2-ta
+2273	gal-bi zid
+2274	im-gid₂-da du₃-a-bi
+2275	ASCII (gu₂-sum ib₂-zaḫ₂-e)
+2276	ki ama-sar-ra-ka
+2277	saĝ-bi
+2278	gu₂ keše₂-da-a
+2279	mu-dub-ba eš₂-gar₃-ra
+2280	eš₂-gar₃ tur
+2281	min₃-a-bi
+2282	ki-ta im-gid₂-da-ka
+2283	murub₄
+2284	mu-dub-ba ki-ru-gu₂
+2285	cicero
+2286	cm
+2287	nu-kud
+2288	im-gid₂-da u₄-da
+2289	ni₂-zu-ĝar-ra
+2290	du₁₁-ga, ni₂-bi-a
+2291	dili-dili
+2292	px ĝeš-kiĝ₂
+2293	didot
+2294	til-la-bi
+2295	til-la eš₂-gar₃-ra
+2296	til-la ki-ru-gu₂
+2297	im-dub-da sa₂-ab
+2298	ĝarza XPath a₂-kala-ga-ta
+2299	saĝ-sar-ta dim₂-ma-ab
+2300	im-gid₂-da mu-dub-ba dim₂-ma
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	zag min₃-a-bi
+2305	daĝal-la
+2306	a₂-gub₃-bu
+2307	gu₂ gid₂-da
+2308	šu-ta
+2309	mm
+2310	N-ta, dal u₃ us₂
+2311	nu-ĝal₂
+2312	saĝ-ĝar-ra
+2313	nu-kiĝ₂-ĝa₂
+2314	taka₄-ab
+2315	kud im-gid₂-da
+2316	šid im-gid₂-da
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	ki-ru-gu₂ dili-dili-ta gibil
+2323	ĝiskim inim-ma saĝ-ĝar-ra
+2324	sukud-ra
+2325	uru₃-ab
+2326	pt
+2327	igi im-gid₂-da
+2328	a₂-zid-da
+2329	dal
+2330	niĝ₂-dab₅
+2331	us₂-sa
+2332	Serbiaᵏⁱ Cyrillic → Latin
+2333	gu₂ lugud₂-da
+2334	im-gurum 16
+2335	im-gurum 32
+2336	im-gurum ni₂-zu-ĝar-ra
+2337	ĝiskim inim-ma galam-ma
+2338	eš₂-gar₃-ra-gin₇
+2339	ama-sar, ĝal₂-la
+2340	an-ta
+2341	ĝiri₃-bi
+2342	ĝal₂-la šu ti-ba-ab
+2343	UTF-16
+2344	UTF-8
+2345	murgu₂ im-gid₂-da
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	gal-bi zid
+2350	ĝarza bala daḫ-ḫa-ab
+2351	niĝ₂-ĝar-ra PDF galam-ma
+2352	zag-sa₂ kišib₃-ra: murub₄
+2353	zag-sa₂ kišib₃-ra: zag min₃-a-bi
+2354	zag-sa₂ kišib₃-ra: a₂-gub₃-bu
+2355	zag-sa₂ kišib₃-ra: a₂-zid-da
+2356	ĝarza bala du₃-a-bi
+2357	gu₂ keše₂-da
+2358	diri zag-ga u₃ zag ᵍᵉˢ̌kišib₃-ra
+2359	inim gid₂-da dar-ra-ab
+2360	dal-ba-na us₂-sar
+2361	us₂-sar
+2362	igi-bi u₃ eĝer-bi
+2363	niĝ₂-kur₂ dim₂-me-da gaba sa₂-ab
+2364	mu-šid saĝ-ĝa₂ kišib₃-ra
+2365	inim-gi₄-a bala
+2366	gaba-ri
+2367	im-dul kišib₃-ra
+2368	a-ra₂ im-dul-la
+2369	ĝiskim kud
+2370	CSS kišib₃-ra
+2371	dal-tur til-la mu-sar zi-ga-ab
+2372	ki-ru-gu₂ pad₃-da-ab
+2373	saĝ-sar pad₃-da-ab
+2374	niĝ₂-a-zu bala
+2375	kišib₃ ra-ab
+2376	igi u₃ murgu₂
+2377	PDF e₃-ab
+2378	zag lul zi-ga-ab
+2379	ulutim₂ sim-ma-ab
+2380	alan saĝ-ĝa₂ u₃ inim alan-na
+2381	zag-su₃ mu-sar saĝ-ĝa₂ kišib₃-ra
+2382	im-gid₂-da sa₂-ab
+2383	šu-gu₂-sum kišib₃-ra
+2384	šu-gu₂-sum kišib₃-ra gal-la-ab
+2385	kun₅, im-ri-a u₃ šag₄-ĝar šu-gu₂-sum
+2386	šu-gu₂-sum kišib₃-ra tur-ra-ab
+2387	gal-bi šu-gu₂-sum kišib₃-ra
+2388	suḫuš-dub im-gid₂-da
+2389	inim-daḫ ki-ta kišib₃-ra
+2390	zag šag₄-ga
+2391	saĝ-dub im-gid₂-da
+2392	kiĝ₂ niĝ₂-umuš
+2393	kiĝ₂ niĝ₂-umuš ĝar-ra-ab
+2394	inim-dar
+2395	ki-ĝar im-gid₂-da
+2396	mu-šid inim-ma kišib₃-ra
+2397	sar gu₂-sum ku₄-ra
+2398	niĝ₂-kur₂ dim₂-me-da igi bar-ra-ab
+2399	nu-banda₃ niĝ₂-ĝar-ra kišib₃-ra
+2400	teš₂-bi uru₃-ab

@@ -1,0 +1,273 @@
+Original	Labīru
+Revision	Gabarû
+Draft	Liginnu
+Comparison	Šutamḫuru
+Changes	Nukkurātu
+Correction	Tuqquntu
+Reviewed	Bari
+Synchronization	Mitḫāriš alāku
+Code	Santakku
+Design	Uṣurtu
+Split	Zīzu
+Workspace	Ašar šipri
+Panels	Dappū
+Inspector	Ḫāʾiṭu
+Recovery versions	Tamšīlū šūzubi
+Annotations	Mukallimātu
+Highlight	Namirtu
+Bookmarks	Šimāt šāsî
+Ink	Ṣulmu
+OCR	OCR
+Scan	Ṣalam pāni
+Source coordinates	Ašrāt išdi
+Rules	Parṣū
+Dry run	Šūluk tāmarti
+Accept	Magāru
+Reject	Sakāpu
+Soft hyphen	Rikis amati katmu
+Contents	Minût rēšī
+Index	Minût amāti
+Manifest	Minût giṭṭī
+Reading order (spine)	Sidir šasê
+Page list	Minût pānī
+Page marker	Šimat pāni
+Page break	Ḫīp pāni
+Metadata	Ṭēm iškāri
+Resources	Būšū
+Anchor	Tarkullu
+Footnote	Taḫsisti šapli
+Endnote	Taḫsisti qīti
+Caption	Taklimtu
+Heading	Rēšu
+Styles	Nabnâtu
+Theme	Tēdīqu
+Proofing	Piqittu
+Spelling	Šiṭir amāti
+Grammar	Paraṣ lišāni
+Dictionary	Ṣâtu
+Suggestion	Milku
+Validation	Tasniqtu
+Findings	Atâtu
+Problems	Marṣātu
+Citations	Nisḫū
+Bibliography	Minût išdī
+References	Ḫissātu
+Locator	Ašar nisḫi
+Citation style	Paraṣ nisḫi
+edition	mūṣû
+Print profile	Ṣimdat kanāki
+Preflight	Tasniqti maḫri
+Imposition	Sidir pānī
+Signature 16	Kiṣir niāri 16
+Bleed	Atartu
+Crop marks	Šimāt nakāsi
+Gutter	Kibru qerbû
+Creep per sheet	Neḫelṣû ana kerki
+Running header	Šum muḫḫi
+Duplex	Pānu u arkatu
+Booklet	Ṭuppu ṣeḫru
+Hyphenation	Zâz amāti
+Minimum widow lines	Šumū almatti: miṣru šaplû
+Minimum orphan lines	Šumū ekî: miṣru šaplû
+PDF outline / bookmarks	Minût rēšī PDF / šimātu
+Transliteration	Šupêl miḫṣāti
+Accessibility	Petû ana kalāma
+Image without alternative text	Ṣalmu balu šiṭir pūḫi
+Text with too little contrast	Šiṭru ša šinātūšu lā nakrā
+Language	Lišānu
+Open	Petû
+Save	Naṣāru
+Save as	Naṣāru kīma
+Close	Edēlu
+Cancel	Ezēbu
+Apply	Šakānu
+OK	Magir
+Yes	Anna
+No	Ulla
+Insert	Šūrubu
+Delete	Pašāṭu
+Remove	Nasāḫu
+Replace	Šupêlu
+Edit	Nukkuru
+Add	Ruddû
+Undo	Turru
+Redo	Šunnû
+Copy	Muššulu
+Cut	Nakāsu
+Paste	Ṭepû
+Find	Atû
+Search	Buʾʾû
+Filter	Napû
+Select	Ṣabātu
+Choose	Nasāqu
+Show	Kullumu
+Hide	Puzzuru
+Move up	Šūlû
+Move down	Šūrudu
+Rename	Nukkur zikri
+Discard	Nadû
+Restore	Šullumu
+Reset	Ana rēši turru
+Refresh	Šanîš barû
+Update	Uddušu
+Import	Abālu
+Export	Šūṣû
+Preview	Amāru
+Print	Kanāku
+Publish	Šūpû
+Run	Šūluku
+Stop	Kalû
+Continue	Šutebrû
+Retry	Šanîš epēšu
+Browse	Ḫâṭu
+New	Eššu
+Duplicate	Eṣēpu
+Merge	Puḫḫuru
+Undock	Paṭāru
+Zoom	Rubbû
+Settings	Têrētu
+Preferences	Biblāt libbi
+Options	Nisqū
+Default	Kajjānu
+Custom	Ša ramāni
+Automatic	Ina ramānišu
+None	Jānu
+All	Kalāma
+Current	Ša inanna
+Previous	Maḫrû
+Next	Arkû
+First	Rēštû
+Last	Aḫrû
+File	Giṭṭu
+Folder	Pisannu
+Path	Ḫarrānu
+Document	Ṭuppu
+Book	Iškāru
+Project	Šipru
+Edition	Mūṣû
+Chapter	Pirsu
+Section	Kiṣru
+Page	Pānu
+Paragraph	Sadīru
+Sentence	Qību
+Word	Amatu
+Character	Miḫiṣtu
+Line	Šumu
+Column	Šiddu
+Row	Sidru
+Cell	Bītu
+Table	Arû
+List	Minûtu
+Image	Ṣalmu
+Cover	Naktamu
+Link	Riksu
+Target	Kišittu
+Label	Nību
+Note	Taḫsistu
+Marker	Šimtu
+Selection	Ṣibtu
+Caret	Qan ṭuppi
+Range	Mišiḫtu
+Block	Libittu
+Element	Binītu
+Attribute	Simtu
+Property	Šiknu
+Value	Šīmu
+Class	Kimtu
+Tag	Kunukku
+Selector	Nāsiqu
+Style sheet	Ṭuppi nabnīti
+Source	Išdu
+Text	Šiṭru
+Font	Zīmu
+Size	Minītu
+Spacing	Birītu
+Margin	Kibru
+Indent	Nērebu
+Alignment	Šutēšuru
+Colour	Šinītu
+Border	Itû
+Layout	Šikittu
+Panel	Dappu
+Tab	Uznu
+Window	Aptu
+Dialog	Apti šâli
+Ribbon	Nēbeḫu
+Toolbar	Nēbeḫ unūti
+Status bar	Nēbeḫ manzāzi
+Button	Sikkatu
+Field	Eqlu
+Shortcut	Urḫu kurû
+Command	Qibītu
+View	Tāmartu
+Theme	Tēdīqu
+Light	Namru
+Dark	Eklu
+High contrast	Šinâtu nakrātu
+Error	Ḫiṭītu
+Warning	Šūdûtu
+Message	Šipirtu
+Valid	Šalmu
+Invalid	Lā šalmu
+Unsaved	Lā naṣru
+Saved	Naṣru
+Applied	Šaknu
+Pending	Uḫḫuru
+Missing	Ḫalqu
+Empty	Rīqu
+Unknown	Lā edû
+Available	Bašû
+Unavailable	Lā bašû
+Read only	Ana šasêma
+Printer	Kāniku
+Paper	Niāru
+Sheet	Kerku
+Header	Šum muḫḫi
+Footer	Šum šapli
+Outline	Minût rēšī
+Profile	Ṣimdatu
+Reader	Šāsû
+Editor	Mutaqqinu
+Author	Ummânu
+Title	Nibītu
+Publisher	Mušēṣû
+Year	Šattu
+Language	Lišānu
+Library	Girginakku
+Collection	Puḫru
+Record	Šaṭāru
+Item	Šumu
+Identifier	Muʾaddû
+API key	Namzāq API
+Account	Nikkassu
+Password	Amat niṣirti
+Rule	Parṣu
+Pattern	Gišḫurru
+Regular expression	Gišḫur miḫṣāti
+Match	Miḫru
+Replacement	Pūḫu
+History	Alkakātu
+Version	Pû
+Backup	Tamšīl maṣṣarti
+Report	Ṭuppi ṭēmi
+Result	Tēlītu
+Quotation marks	Šimāt qabê
+Dash	Pirku
+Superscript	Elû
+Subscript	Šaplû
+Bold	Kabru
+Italic	Qaddu
+Underline	Pirku šaplû
+!commands	Infinitive in the nominative on every caption, button, menu and dialog title: Petû, Naṣāru. With an object the infinitive stands in the construct state before the genitive: Naṣār šipri, Petê ṭuppi, Nasāq giṭṭi, Ruddê parṣi, Šūṣê ṭuppi ṭēmi. Weak verbs have -ê in the construct (petê, barê, ruddê, šūṣê, šūlê, rubbê, ṭepê, muššul, nukkur, šūrub, puḫḫur).
+!instructions	In sentences address the reader with the masculine singular imperative: piti (open), usuq (choose), ṣabat (select), šukun (apply, place), ruddi (add), pušuṭ (delete), usuḫ (remove), šupēl (replace), nukkir (edit, change), amur (look, preview), šūlik (run), siniq (validate), biri (review), šuṭur (type, enter), šisi (read), uṣur (save), šūṣi (export), bil (import), kīl (keep), idi (discard), luput (click), kubus (press), šudud (drag), šūtiq (move), ṭuḫḫi (attach), edil (close), puṭur (undock), alik ana (go to). "Again" is tūrma + imperative: tūrma šūlik "run again".
+!done	"X was saved": stative (naṣir, šakin, šūrub, nasiḫ) or the preterite with ul (Mimma ul uttakkir "nothing was changed", Mimma ul iššaṭir "nothing was written"). "Cannot be opened": ul ippette; changed: ul uttakkar; imported: ul irrub; exported: ul uṣṣi; read: ul iššassi; saved: ul innaṣṣar; found: ul innammar; applied: ul iššakkan; done: ul inneppuš.
+!must	Requirement: precative (lū šalim, lū šakin). Needs: iḫaššeḫ. Only: enclitic -ma (ana šasêma). Unsupported: lā edû. Supported: edû.
+!reversal	"as one step that Undo reverses": ina ištēt epišti; Turru utâršu. "The Original is never changed": Labīru matīma ul uttakkar. "Undo restores it": Turru ušallamšu.
+!numbers	Noun in the plural, colon, number: Liginnū: {0}. In sentences also with the number in brackets: ṭuppū ({0}).
+!plurals	ṭuppū, giṭṭū, iškārū, pirsū, sadīrū, šumū, pānū, parṣū, riksū, liginnū, nukkurātu, tuqqunātu, ḫiṭâtu, šūdâtu, milkū, atâtu, marṣātu, binâtu, libnātu, nabnâtu, šimātu, simātu, šiknū, taḫsisātu, ḫissātu, amātu, miḫṣātu, ṣalmū, šīmū, kimātu, uṭṭētu. Oblique -ī and -āti (-âti). Adjectives -ūtu/-ūti and -ātu/-āti.
+!agreement	Masculine: ṭuppu, giṭṭu, iškāru, gabarû, liginnu, riksu, parṣu. Feminine: lišānu, uznu, ḫarrānu, all nouns in -tu (nukkurtu, binītu, libittu, ṣibtu, atītu), ṣâtu (plural).
+!gabarû	Gen. gabarê, acc. gabarâ, construct gabarê. labīru: gen. labīri, acc. labīra. arû: gen. arê.
+!states	Accepted magir (adj. magru, f. pl. magrātu); rejected sakip (sakpātu); proposed qabû (nukkurātu qabâtu); committed kūn, adj. kunnu; stale baṭil (baṭlātu); open peti; closed edil; on illak; off kali; selected ṣabtu; chosen nasqu; unused lā epšu "not used".
+!other words	program BookProof without ending; kind and type šiknu; location ašru; severity dunnu; category zēru; details pišru; operation epištu; stage kibsu; plan gišḫurru; automation alāk ramāni; package naruqqu; extension zibbatu; browser ḫāʾiṭ šēti; clipboard lēʾu; pane and panel dappu; content qerbu; content documents ṭuppū qerbi; destination ašar šakāni; scope miṣru; preview amāru; system nēpešu; disk kippatu; number mīnu; byte uṭṭetu; pixel tikpu; syntax paraṣ; root šuršu; prefix rēš zikri; name zikru; formatting bunnannû; font family qinnu; font size minīt zīmi; book design lubušti iškāri; search result atītu; confidence tukultu; evidence šībūtu; Unicode, regex, CSS, HTML, ID, URL stay.
+!quotation marks	“…” as in English; ellipsis …; colon without a space before it; comma as in English. The words for "changes nothing" are mimma ul unakkar.
+!foreign words	EPUB, PDF, CSS, Zotero take no ending and stand after the noun as an unchanged genitive: giṭṭi EPUB, paraṣ CSS, minût rēšī PDF. Languages and scripts take -ītu: Serbītu, Anglītu, Germanītu, Frankītu, Jamanītu (Greek), Kirillītu, Latinītu.

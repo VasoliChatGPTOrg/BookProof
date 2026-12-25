@@ -1,0 +1,300 @@
+2101	Gišḫur XPath “{0}” mīna, šiṭra ū kītta uṣṣi, binâti ul inassaq.
+2102	“{0}” ul gišḫur XPath 1.0 šalmu.
+2103	Gišḫur XPath mala {0} miḫṣātimma ukâl.
+2104	Gišḫur XPath “{0}” “{1}” išassi, šī ul epišti XPath 1.0.
+2105	Gišḫur XPath “{0}” eli {1} binâti ina ṭuppi ištēn ū eli {2} ina iškāri imaḫḫar. Ṣuḫḫiršu, arkiš ana tēlīti liqe.
+2106	Gišḫur XPath “{0}” eli {1} gišḫur miḫṣāti aḫûti isanniq. Ṣuḫḫiršu, arkiš ana tēlīti liqe.
+2107	Gišḫur XPath “{0}” “{1}” itti ittāti “{2}” ana re:test inaddin, šū ul gišḫur miḫṣāti itti ittāti g u i.
+2108	Gišḫur XPath “{0}” kali: gišḫur miḫṣāti “{1}” ina šiṭri ištēn eli {2} ms illik.
+2109	Gišḫur XPath “{0}” rēš zikri “{1}” ša lā šaknu izakkar. Rēš zikrī šaknūtu {2} šunu.
+2110	Gišḫur XPath “{0}” šiṭra, simāti ū qaqqarī ša lā binâtu inassaq.
+2111	Gišḫur XPath “{0}” muttakkira “{1}” izakkar; ina uddû pitqi muttakkirū jānu.
+2112	Giṭṭi .zip ana sakikkê kanīki usuq.
+2113	Giṭṭi .pdf ana kanīki usuq.
+2114	Giṭṭi .bpprint ana ṣimdat kanāki usuq.
+2115	Giṭṭi .txt ana ṭuppi ṭēm kanīki usuq.
+2116	Ṣalam pūḫi ša naktami “{0}” ul ibašši. Kanīku naktam iškāri ileqqe.
+2117	Ṣalam pūḫi ša naktami “{0}” ina ḫarrāni gamirti ul zakir. Kanīku naktam iškāri ileqqe.
+2118	Ṣalam pūḫi ša naktami “{0}” ul ṣalam PNG, JPEG, GIF ū WebP. Kanīku naktam iškāri ileqqe.
+2119	Ṣalam pūḫi ša naktami “{0}” eli {1} MB rabi. Kanīku naktam iškāri ileqqe.
+2120	Ṣalam pūḫi ša naktami “{0}” ul iššassi. Kanīku naktam iškāri ileqqe.
+2121	Sakikkû kanīki ša BookProof itti šiṭir iškāri.\nŠa giṭṭī annûti iṣṣuru šiṭir iškāri ana šūrubi issuq: atâtu, ṭuppi ṭēmi u kibsū kullūtu ša iškāru iqabbû ukallū. Ašar iškāra ana nadāni magrumma idinšunūti.\n
+2122	Sakikkû kanīki ša BookProof balu šiṭir iškāri.\nGiṭṭū annûtu têrēt kanāki, tasniqāt PDF šaṭri, zīmīšu, itât pānīšu u ṣalmīšu, u šiknī atâti ukallū. Têrētu ša šiṭri, pišrū atâti, ḫarrānāt ṭuppī u šīmū šiṭri u simāti ša kibsī kullūti ezbū ū arākšunu ina qaštāti šaṭir.\n
+2123	Qinni zīmi “{0}” ina nēpeši ul šakin u iškāru ul inaddinšu. Kanīku zīm pūḫi ileqqe.
+2124	Zakût zīmi “{0}” uḫḫuza ul inaddin (OS/2 fsType {1}).
+2125	Zakût zīmi “{0}” uḫḫuz zīmi gamrimma inaddin (OS/2 fsType {1}), u PDF zīmī kīma zittima uḫḫaz.
+2126	Zakût zīmi “{0}” uḫḫuz ṣalam tikpīma inaddin (OS/2 fsType {1}), u PDF uṣurāti uḫḫaz.
+2127	Giṭṭu ul ṭuppi naruqqi OPF.
+2128	Giṭṭi OPF ṭēm iškāri ša kanīku ileqqû ul iqabbi.
+2129	CSS ša kanākima, šumu {0}: @import ul epuš, aššum CSS ša kanākima ṭuppi nabnīti šanâ ul ubbal.
+2130	Ina CSS ša kanākima libittu, šiṭru, taḫsistu ū qaštu ul edlet; mimma ina libbišu ul illeqqe.
+2131	CSS ša kanākima, šumu {0}: “{1}” ul illeqqe, aššum CSS ša kanākima būša ul izakkar.
+2132	CSS ša kanākima, šumu {0}: {1} ul illeqqe. CSS ša kanākima parṣī nabnīti, @media, @supports u @page ileqqe.
+2133	CSS ša kanākima, šumu {0}: “{1}” ul illeqqe, aššum script ušallak ū šīmšu upazzar.
+2134	CSS ša kanākima eli {0} miḫṣāti arik; mimma ina libbišu ul illeqqe.
+2135	Minût pānī, šumu {0}: "{1}" ul šutēšuru; center, outside ū inside šuṭur.
+2136	Minût pānī, šumu {0}: "{1}" ul nīb pāni rēštî: none, mīna adi {2} ū mīna Rūmāja adi {3} šuṭur, arki rēšimma ina ṭēmika; rēšu ša maḫar mīni Rūmāja ina miḫiṣti lišāni lā iqatti.
+2137	Minût pānī, šumu {0}: "{1}" ul mišiḫti pānī: pānū kīnūtu ultu 1 adi {2} immannû, u mišiḫtu maḫar rēšīša ul iqatti.
+2138	Minût pānī, šumu {0}: pānū {1} ina šumi maḫrî manûtu; mišiḫtu annītu ul iššakkan.
+2139	Minût pānī, šumu {0}: "{1}" ul mišiḫti pānī, ul šikin šum muḫḫi ū šum šapli u ul šutēšuru; ul iššakkan.
+2140	Minût pānī, šumu {0}: "{1}" ša šumu maḫrû iqbû šanîš iqabbi; ul iššakkan.
+2141	Minût pānī eli {0} qībī ukâl; qībū ša arkišunu ul iššakkanū.
+2142	Ṣimdatu PDF/UA-1 iqabbi, u giṭṭu ul iqabbīšu.
+2143	{0} × {1} mm
+2144	Giṭṭu {0} iqabbi u ittišu ittakir: {1}
+2145	Ṣimdatu {0} iqabbi, u giṭṭu {1} iqabbi.
+2146	Giṭṭu {0} iqabbi. Nēpeš kanāki iqbīšu, annakam ana ḫišiḫāti elâtima saniq; sāniqu aḫû kīma veraPDF giṭṭa annâ ul isniq.
+2147	Ṣalmū balu šiṭir pūḫi ina giṭṭi ša kunukkī: {0}; ṣalmū iškāri šiṭir pūḫi ša ukallamšunūti iḫaššeḫū.
+2148	Zīmu {0} ina giṭṭi ul uḫḫuz; āmiru ū kāniku ina zīm ramānišu ušpêlšu.
+2149	Zīmū ina giṭṭi: {0}, uḫḫuzūtu {1}, kīma zitti {2}: {3}.
+2150	Rēšū ša simmilta ittiqū ina giṭṭi ša kunukkī: {0}.
+2151	Ṣalmu ina pāni {0} ina {1} ppi ikkannak ({2} × {3} px ina {4} × {5} mm), šapal {6} ppi ša ṣimdatu iqabbû: tikpū ṣalam iškāri īṣū.
+2152	Ṣalmū šaknūtu ina giṭṭi: {0}; ppi šaplû {1} ppi šū; ṣalmū ša eli tikpīšunu ṣeḫrū ana {2} iṣṣaḫḫarū.
+2153	mimma: kīma ina iškāri kullū
+2154	āmirī nibīssu ana kullumi ul išâl.
+2155	zīmū kalāma ul uḫḫuzū.
+2156	lišāna ul iqabbi.
+2157	ša qerebšu kunukkī īšû ul iqabbi.
+2158	ṭēm kāniki ul iqabbi.
+2159	iṣ pitqi ul īšu.
+2160	ṭēm XMP ul īšu.
+2161	Ṣimdatu atarta ša {0} mm iqabbi, u ina giṭṭi itât atarti jānu: pānūšu ina niksi iqattû.
+2162	jānu
+2163	mitgurtu jānu
+2164	Ṣimdatu PDF ša kunukkī iḫaššeḫ, u ina giṭṭi iṣ pitqi jānu.
+2165	Pānū ina giṭṭi: {0}; itât kerki {1}, itât niksi {2}, itât atarti {3}.
+2166	Pānu {0} ša giṭṭi {1} šū; ṣimdatu {2} × {3} mm iqabbi.
+2167	Arû balu bīt rēši ina giṭṭi ša kunukkī: {0}.
+2168	Giṭṭu kunukkī īšu: binât pitqi {0} ({1}).
+2169	Naktamu uḫḫuzu zikir giṭṭi šalma u ṣalma edâ ša mala 1 MiB iḫaššeḫ.
+2170	Ūm šūpî “{0}” ul ūmu kīma 2026-05-01. PDF ūm šūpî ul iqabbi.
+2171	Pānū ṣabtūtu ul qabû. Ina mišiḫti pānī ša ramāni zukuršunūti, kīma 5-9, 12 ū 20-, ū pānī kalāma usuq.
+2172	“{0}” ina mišiḫti pānī ša ramāni pānī ul izakkar. Mīn pānī u mišḫāti šuṭur, kīma 5-9, 12 ū 20-.
+2173	Mišiḫti pānī ša ramāni “{0}” pāna ša kanīki annî ul izakkar. Pānšu aḫrû {1} šū.
+2174	Mišiḫti pānī ša ramāni “{0}” pāna aḫrâ, {1}, ittiq. Tēlītu ina pāni šuāti iqatti.
+2175	Šīmu “{0}” ul mīn kakkabī ultu 0 adi {1}. PDF šīm kakkabī ul iqabbi.
+2176	Ṣimdatu naktama izzib, ṣalam pūḫi ša naktami ul ikkannak.
+2177	Ana iškāri pān naktami ša ramānišu ibašši u ṣimdatu šuāta inassaq, ṣalam pūḫi ul ikkannak. Ana kanāk pūḫi “Nasāq ṣalam naktami ša išdi” kila.
+2178	Ṣimdatu pān nibīti kūm naktami ibaššim, ṣalam pūḫi ša naktami ul ikkannak.
+2179	Têrti kanāki lā edītu: {0}
+2180	Têrti kanāki "{0}" šīma {1} ul imaḫḫar.
+2181	“{0}” ina minût šiknī CSS ana nasāḫi ul zikir šikni; muššur.
+2182	Pišru
+2183	ISBN
+2184	Lišānu
+2185	Ūm šūpî
+2186	Mušēṣû
+2187	Sidir iškārī
+2188	Minīt niāri ša ramāni itâti ultu {0} mm adi {1} mm iḫaššeḫ.
+2189	Sakikkû kanīki ina giṭṭi ša lā iškāru u lā išdu petû lū naṣrū.
+2190	Ana kanīki pānū ana šaṭāri jānu.
+2191	PDF šaṭru ana sanāq qerbišu ul iššassi.
+2192	PDF ina giṭṭi ša lā iškāru u lā išdu petû lū naṣir.
+2193	Giṭṭu ul ṣimdat kanāki ša BookProof.
+2194	Giṭṭi ṣimdat kanāki eli {0} miḫṣāti rabi.
+2195	Ṣimdat kanāki ina giṭṭi ša lā iškāru u lā išdu petû lū naṣrat.
+2196	Ṣimdat kanāki zikra ša mala {0} miḫṣāti taḫaššeḫ.
+2197	Parṣū šupêli ša ṣimdat kanāki ul šalmū.
+2198	Ṭuppi ṭēm kanīki ina giṭṭi ša lā iškāru u lā išdu petû lū naṣir.
+2199	Eli {0} ṣimdāt kanāki ul innaṣṣarā.
+2200	Giṭṭū ṣimdat kanāki ša pî {0} lā edû.
+2201	Kibru ša ramāni ištēn ištēn ina birīt 0 u {0} mikrometer lū šakin.
+2202	Ina nēpeši annî šipir kāniki jānu.
+2203	Kāniku kanīka ul imḫur: {0}
+2204	Ul ippal.
+2205	Ḫāʾiṭ šēti kanīka ul ukallim. Pāna annâ uznāti petâ idin, ū Šūṣê PDF epuš u giṭṭa kunuk.
+2206	{0} · {1} × {2} px ina {3:0.###} ppi
+2207	{0} · {1:0.###} ppi, mušālu kīnu jānu
+2208	{0} ({1})
+2209	Šūtuqu
+2210	Zikiršu šanû {0}.
+2211	Itât minīti ša ramānika ultu {0:0.###} adi {1:0.###} {2} arkā.
+2212	Minīt niāri ana “{0}” ul imaḫḫar. Minâtīša šapliš šuṭur.
+2213	Buʾʾû A5, JIS, ANSI, erimmi, minâti…
+2214	{0} · minûtu
+2215	{0} ša ramāni
+2216	Ša itinnī (ARCH)
+2217	Minât niksi ša iškārī
+2218	Canada (CAN/CGSB)
+2219	Dappū ṣeḫrūtu
+2220	China (GB/T 148)
+2221	Erimmū (sidir C, DL)
+2222	Sidir A ša ISO
+2223	Sidir B ša ISO
+2224	Niāri ISO lā naksu (RA, SRA)
+2225	Japan (sidir B ša JIS)
+2226	America elītu
+2227	Ṣalmū ša nūri
+2228	Sweden (SIS)
+2229	{0} · {1} · {2}
+2230	★ {0}
+2231	paraṣ tamkārī
+2232	erimmu
+2233	labīru
+2234	lā naksu
+2235	Minâtu ša ramāni…
+2236	Minât niāri šaniātu…
+2237	Leqê minīti
+2238	×
+2239	Mēlû ša ramāni
+2240	Rupšu ša ramāni
+2241	Niāru narāmu
+2242	Šikin niāri
+2243	Niāra ina zikri, kitti ū minīti atû
+2244	{0:0.###} × {1:0.###} {2}
+2245	{0}, {1}
+2246	Paraṣ tamkārī, ul kittu: kānikū ana minâti ṣeḫriš aḫâti inakkisūšu.
+2247	Minâtu ša ramānika.
+2248	{0}, kittu nasiḫtu. {1} adīni minīta iqabbi.
+2249	{0}, kittu ša inanna.
+2250	{0}, kittu nasiḫtu.
+2251	Erimmu, ul pān iškāri.
+2252	Niāru lā naksu, arki kanāki ana minīti ṣeḫerti innakkis.
+2253	Ana kanīki ruddû
+2254	Tēlītu šutērsītu
+2255	Išdu
+2256	Šutamḫuru ina ašar šipri
+2257	libnātu nukkurātu: {0}
+2258	Ṣabāt nukkurti pānša ukallam. Enter ū lapātu šinīšu išidša ina EPUB ipette.
+2259	Nukkurtu
+2260	Ina kanīki ezib
+2261	Libitti iškāri ana kanīki ul uttakkir. Šikitti miḫṣāti u têrēt pāni ina pānī uktallamā.
+2262	Ina kanīkimma; EPUB kīma šaknu izzaz
+2263	pān {0}
+2264	Nukkurātu immannâ ištu kanīku gamru uštatersû.
+2265	{0}. Išdu: {1} Tēlītu šutērsītu: {2}
+2266	[birâtu dannātu: {0}]
+2267	Pitqu
+2268	Nabnītu
+2269	Libnāt iškāri ša ana kanīki nukkurā: {0}. EPUB kīma šaknu izzaz.
+2270	Šiṭru
+2271	Nukkurāt tersīti
+2272	Šina pānū
+2273	Minītu kīntu
+2274	Pānū kalāma
+2275	ASCII (itti ḫulqi)
+2276	Ina išdi
+2277	Rēšu
+2278	Ina ita kasê
+2279	Nibīt iškāri
+2280	Ṭuppu ṣeḫru
+2281	Kilallān
+2282	Šapal pāni
+2283	Qablu
+2284	Nibīt pirsi
+2285	cicero
+2286	cm
+2287	Lā parsu
+2288	Pānu ša inanna
+2289	Ša ramāni
+2290	Qabû / ina ramānišu
+2291	Gamru
+2292	px ša unūti
+2293	didot
+2294	Qītu
+2295	Qīt iškāri
+2296	Qīt pirsi
+2297	Ana kerki
+2298	Dunnun parṣī XPath
+2299	Bašāmu ultu rēšī
+2300	Pān nibīti bašmu
+2301	in
+2302	ISO-8859-2
+2303	ISO-8859-5
+2304	Šutamḫuṣu
+2305	Rapšu
+2306	Šumēlu
+2307	Itû arku
+2308	Ša qāti
+2309	mm
+2310	Bītāt pānī
+2311	Jānu
+2312	Kajjānu
+2313	Kali
+2314	Ezēbu
+2315	Ḫīp pāni
+2316	Mīn pāni
+2317	pc
+2318	PDF
+2319	PDF/A-2b
+2320	PDF/A-2u
+2321	PDF/UA-1
+2322	Pirsa pirsa ultu rēši
+2323	Šimāt parāsi pašṭātu
+2324	Arku
+2325	Kullu
+2326	pt
+2327	Pānu ša imitti
+2328	Imittu
+2329	Pirku
+2330	Ṣibtu
+2331	Ina sidri
+2332	Serbītu: Kirillītu → Latinītu
+2333	Itû kurû
+2334	Kiṣir niāri 16
+2335	Kiṣir niāri 32
+2336	Kiṣir niāri ša ramāni
+2337	Šimāt parāsi damqātu
+2338	Kīma ina iškāri
+2339	Išdu / bašû
+2340	Ina muḫḫi
+2341	Kibsu
+2342	Leqê bašî
+2343	UTF-16
+2344	UTF-8
+2345	Pānu ša šumēli
+2346	Windows-1250
+2347	Windows-1251
+2348	Windows-1252
+2349	Minītu kīntu
+2350	Ruddê paraṣ šupêli
+2351	Têrēt PDF ruqqātu
+2352	Šutēšur kanāki: qablu
+2353	Šutēšur kanāki: šutamḫuṣu
+2354	Šutēšur kanāki: šumēlu
+2355	Šutēšur kanāki: imittu
+2356	Parṣū šupêli kalāma
+2357	Ita kasê
+2358	Atartu u kibrū kāniki
+2359	Zâz amāti arkāti
+2360	Birīt šiddī
+2361	Šiddū
+2362	Maḫru u arku
+2363	Šutamḫur nukkurāt tersīti
+2364	Minût rēšī kaniktu
+2365	Ṭuppi ṭēm tersīti
+2366	Tamšīlū
+2367	Kanāk naktami
+2368	Šikin naktami
+2369	Šimāt nakāsi
+2370	CSS ša kanāki
+2371	Nasāḫ rikis amati ina qīt šumi
+2372	Uddû pirsī
+2373	Uddû rēšī
+2374	Sakikkû tersīti
+2375	Kanāku
+2376	Pānu u arkatu
+2377	Šūṣê PDF
+2378	Nasāḫ kibrī sarrūti
+2379	Napê nabnâti
+2380	Ṣalmu rēštû u šiṭir pūḫi
+2381	Nēreb šumi rēštî ša kanāki
+2382	Pānu ana apti
+2383	Zīm kanāki
+2384	Rubbê zīm kanāki
+2385	Rubbû, qinnū u uḫḫuz zīmī
+2386	Ṣuḫḫur zīm kanāki
+2387	Minīt zīm kanāki
+2388	Šum šapli
+2389	Kanāk taḫsisāt šapli
+2390	Kibru qerbû
+2391	Šum muḫḫi
+2392	Šipir ḫasīsi
+2393	Šūluk šipir ḫasīsi
+2394	Zâz amāti
+2395	Sidir pānī
+2396	Minût amāti kaniktu
+2397	Paraṣ miḫṣāti ša išdi
+2398	Barê nukkurāt tersīti
+2399	Ḫāʾiṭ têrēt kanāki
+2400	Mitḫāriš kullu
