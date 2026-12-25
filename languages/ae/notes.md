@@ -273,5 +273,41 @@ nūrəm (now), bitīm (again), frāiiō (more), aθa (so).
 | aēθra-, srauuaŋhauuaṇt- | of teaching, of reports | academic, literary (theme) |
 | Hrōma-, Kirira- (with nipixšti-) | Rome; Cyril, l becomes r | Latin, Cyrillic script |
 | Sərba-, Iŋgira-, Armana-, Fraŋka-, Yauuana- | names (Yauuana as Old Persian Yauna) | Serbian, English, German, French, Greek |
+| niš haca + abl; tarō.naska- | attested "out"; beyond the book | outside of; external (resource, link) |
+| haṇgata-, haṇjasa- | come together (never haṇjata-, "slain") | matched; match (verb) |
+| hąmārita- | counted together | computed (style) |
+| framraoiti, pl framruuaṇti | attested mrū- "say" | declares, declare |
+| guzrō.stāna- n | place of secrets | credential storage |
+| vahana- n | built, compare Pahlavi wahān | cause |
+| haδō.karša- m | furrow beside | parallel passage |
+| miθβana- n | attested "pair" | pair |
+| tacaṱ.mąθra- m, tacaṱ.vaγδana- n | running text, running head | running text; running header |
+| caxra- n | attested "wheel" | disk |
+| vīspō.darəsa- m | view of all | overview |
+| hąmuruuaēsa- m, hąmuruuaēsaiia, vīuruuaēsaiia | turn together, turn apart | fold in the source; collapse, expand |
+| paēsō.taxti- f | running down of styles | cascade (CSS) |
+| stānō.zaiia- n | tool that stands in its place | desktop computer |
+| huška-, sādra- | attested "dry"; bare | plain (text, punctuation); raw (source) |
+| ərəzuuī- frapixšti- | straight formatting | direct formatting |
+| nāmō.paēsah- n | style with a name | named style |
+| xᵛaδātaiia, xšaiia, vazaiia | make one's own; rule; let fly | customize; manage; float (a panel) |
+| paitimuca, framuca | put on, put off | dock, undock |
+| aojah- n | attested "strength" | emphasis |
+| vaēδō.isana- n, vaēδō.darəza- m, naskō.vaēδa- m | search, file, knowledge of books | research; information file; bibliographic data |
+| uzbāra- m | carrying out | output |
+| naskō.basti- f | binding of the book | binding |
+| mārō.nāman- n | name with a number | numbered name |
+| hauruuatāt- f | attested "wholeness" | integrity |
+| pərənaiia, pərəniti- f | fill, filling | complete, completion |
+| pairi.haṇdāman- n; pairiuuərənuua, vīuuərənuua | limb around; cover around, uncover | containing element; wrap, unwrap |
+| pairi.mąθra- m | text around | context |
+| yaoždaθa, yaoždāiti- f | attested "purify" | clean (HTML), cleanup |
+| fratacana- n, fratacaiia | running forth | launch, start |
+| asəŋgō.gaona- n | colour of stone | graphite (theme) |
+| apostrof, kānōnī- | loans | apostrophe, canonical |
+| pararaēcaiia, parairixta- | leave aside | skip, skipped |
+| θri.arəδa-, bi.arəδa- | of three, of two sides | three-way, two-way (comparison) |
+| nūraiia- | from nūrəm | recent |
+| dušətašta-, hutašta- | dušətašta "badly made", hutašta attested "well made" | malformed, well-formed |
 
 Doubtful above all: character, element, byte, pixel, browser, contrast, metadata, button.
