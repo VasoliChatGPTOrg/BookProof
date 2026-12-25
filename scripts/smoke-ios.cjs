@@ -5,6 +5,8 @@ const {execFileSync} = require('node:child_process');
 const {copyFileSync, existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
+const runtimes = require('./ios-runtime.cjs');
+const {ios, verify} = require('./mobile-package.cjs');
 
 function devices(inventory, family) {
   const candidates = [];
@@ -159,15 +161,17 @@ async function smoke(target, family, inventory, output, run = simctl, now = () =
   }
 }
 
-function setup(output) {
+/** Without a version the newest installed runtimes are used; with one, only that iOS (#518). */
+function setup(output, version, families) {
   const apps = globSync('src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app');
   if (apps.length !== 1) throw new Error('Expected one iOS simulator app');
   const app = apps[0];
   const value = key => execFileSync('plutil', ['-extract', key, 'raw', '-o', '-', join(app, 'Info.plist')], {encoding: 'utf8'}).trim();
   mkdirSync(output, {recursive: true});
-  const json = simctl('list', 'devices', 'available', '-j');
-  writeFileSync(join(output, 'devices.json'), json);
-  return {inventory: JSON.parse(json), target: {app, bundle: value('CFBundleIdentifier'), executable: value('CFBundleExecutable')}};
+  verify(ios, app, join(output, 'package.json'));
+  const inventory = version ? runtimes.inventory(version, families, simctl) : JSON.parse(simctl('list', 'devices', 'available', '-j'));
+  writeFileSync(join(output, 'devices.json'), JSON.stringify(inventory, null, 2));
+  return {inventory, target: {app, bundle: value('CFBundleIdentifier'), executable: value('CFBundleExecutable')}};
 }
 
 module.exports = {setup, smoke, devices, running, report};

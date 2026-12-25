@@ -16,6 +16,8 @@ case "$*" in
     if [[ $BOOKPROOF_SMOKE_TEST != 'emulator-exited' ]]; then
       printf '1\r\n'
     fi ;;
+  'shell getprop ro.build.version.sdk') printf '%s\r\n' "$BOOKPROOF_SMOKE_API" ;;
+  'shell getconf PAGE_SIZE') printf '%s\r\n' "$BOOKPROOF_SMOKE_PAGE" ;;
   'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
   'shell cmd package list packages --user 0 com.google.android.gms')
     if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
@@ -113,11 +115,20 @@ else
   printf 'emulator started\n'
 fi
 `,
-  sdkmanager: '#!/usr/bin/env bash\necho "$*"\n',
+  sdkmanager: String.raw`#!/usr/bin/env bash
+echo "$*"
+if [[ $1 == --list ]]; then
+  echo '  system-images;android-36;google_apis;x86_64 | 7 | Google APIs'
+elif [[ $BOOKPROOF_SMOKE_TEST == 'missing-image' ]]; then
+  exit 1
+fi
+`,
+  // The package itself is checked in mobile-package.test.cjs.
+  node: '#!/usr/bin/env bash\nprintf "%s\\n" "$*" >"$TMPDIR/package-check"\n[[ $BOOKPROOF_SMOKE_TEST != refused-package ]]\n',
   sleep: '#!/usr/bin/env bash\nexit 0\n'
 };
 
-function smoke(t, scenario) {
+function smoke(t, scenario, image, api = '31', page = '4096') {
   const root = mkdtempSync(join(tmpdir(), 'android-smoke-'));
   t.after(() => rmSync(root, {recursive: true, force: true}));
   for (const [tool, body] of Object.entries(commands)) {
@@ -126,14 +137,15 @@ function smoke(t, scenario) {
   const apk = join(root, 'BookProof.apk');
   writeFileSync(apk, '');
   const output = join(root, 'evidence');
-  const result = spawnSync('bash', [join(__dirname, '../../../scripts/smoke_android.sh'), apk, output], {
-    env: {...process.env, TMPDIR: root, ANDROID_HOME: '', PATH: root + ':' + process.env.PATH, BOOKPROOF_SMOKE_TEST: scenario},
+  const result = spawnSync('bash', [join(__dirname, '../../../scripts/smoke_android.sh'), apk, output, ...image ? [image] : []], {
+    env: {...process.env, TMPDIR: root, ANDROID_HOME: '', PATH: root + ':' + process.env.PATH, BOOKPROOF_SMOKE_TEST: scenario,
+      BOOKPROOF_SMOKE_API: api, BOOKPROOF_SMOKE_PAGE: page},
     timeout: 15000, encoding: 'utf8'
   });
   assert.ifError(result.error);
   assert.equal(result.signal, null);
   return {
-    status: result.status, error: result.stderr,
+    status: result.status, error: result.stderr, output: result.stdout,
     has: name => existsSync(join(output, name)),
     read: name => readFileSync(join(output, name), 'latin1')
   };
@@ -198,6 +210,45 @@ for (const [scenario, message, file, detail] of [
     assert.ok(!has('workspace.png'));
   });
 }
+
+// #518. The application targets API 37, so it has to start on Android 16 and 17 and on memory pages of 16 KB too.
+for (const [image, api, page, services] of [
+  ['system-images;android-36;default;x86_64', '36', '4096', 'running'],
+  ['system-images;android-37.0;google_apis;x86_64', '37', '4096', 'google-play'],
+  ['system-images;android-36;google_apis_ps16k;x86_64', '36', '16384', 'google-play']
+]) {
+  test('Android starts on ' + image, t => {
+    const {status, error, read, output} = smoke(t, services, image, api, page);
+    assert.equal(status, 0, error);
+    for (const file of ['sdk.log', 'avd.log']) assert.ok(read(file).includes(image));
+    assert.match(read('device.txt'), new RegExp(`API ${api}, pages of ${page} bytes`));
+    assert.ok(output.includes('PASS ' + image));
+  });
+}
+
+// #518. Evidence for one Android version or page size must not come from another one.
+for (const [scenario, message, image, api, page] of [
+  ['running', 'Expected API 36 with pages of 16384 bytes. The emulator has API 36 and 4096 bytes.', 'system-images;android-36;google_apis_ps16k;x86_64', '36', '4096'],
+  ['running', 'Expected API 37 with pages of 4096 bytes. The emulator has API 36 and 4096 bytes.', 'system-images;android-37.0;default;x86_64', '36', '4096'],
+  ['running', 'Not an x86_64 system image', 'system-images;android-36;default;arm64-v8a'],
+  ['google-play', 'Use the AOSP system image', 'system-images;android-36;default;x86_64', '36'],
+  ['missing-image', 'Could not install system-images;android-36;default;x86_64', 'system-images;android-36;default;x86_64', '36']
+]) {
+  test('Android refuses ' + image + ' for ' + message, t => {
+    const {status, error, has, read} = smoke(t, scenario, image, api, page);
+    assert.notEqual(status, 0);
+    assert.ok(error.includes(message), error);
+    assert.ok(!has('install.log'));
+    if (scenario === 'missing-image') assert.match(read('images.txt'), /android-36;google_apis;x86_64/);
+  });
+}
+
+// #518. A package that a store would refuse is not started.
+test('Android does not start a refused package', t => {
+  const {status, has} = smoke(t, 'refused-package');
+  assert.notEqual(status, 0);
+  assert.ok(!has('sdk.log'));
+});
 
 // #575. Runs 101 and 102 passed both the unsigned package and its signed copy.
 test('Android launches only the signed package', () => {

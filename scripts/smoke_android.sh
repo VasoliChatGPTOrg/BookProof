@@ -1,30 +1,47 @@
 #!/usr/bin/env bash
-# Run the packaged Android app on the minimum supported AOSP image.
+# Run the packaged Android app on one system image, by default the oldest supported Android without Google Play services.
+# #518. Android 16 and 17 and memory pages of 16 KB are other images, for example 'system-images;android-36;google_apis_ps16k;x86_64'.
 set -euo pipefail
 
-if [[ $# != 2 ]]; then
-    printf 'Usage: %s APK OUTPUT_DIRECTORY\n' "$0" >&2
+if [[ $# != 2 && $# != 3 ]]; then
+    printf 'Usage: %s APK OUTPUT_DIRECTORY [SYSTEM_IMAGE]\n' "$0" >&2
     exit 2
 fi
 
 apk=$1
 output=$2
 package=org.bookproof.app
-image='system-images;android-31;default;x86_64'
+image=${3:-system-images;android-31;default;x86_64}
+if [[ ! $image =~ ^system-images\;android-([0-9]+)(\.[0-9]+)?\;([a-z0-9_]+)\;x86_64$ ]]; then
+    printf 'Not an x86_64 system image: %s\n' "$image" >&2
+    exit 2
+fi
+api=${BASH_REMATCH[1]}
+variant=${BASH_REMATCH[3]}
+page_size=4096
+if [[ $variant == *_ps16k ]]; then
+    page_size=16384
+fi
 avd=bookproof-smoke
 hardware_profile=pixel
 port=5554
-boot_timeout=180
+boot_timeout=300
 startup_checks=10
 demo_checks=30
 workflow_checks=180
 export ANDROID_SERIAL="emulator-$port"
 if [[ -n ${ANDROID_HOME:-} ]]; then
-    export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+    build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -n 1)
+    export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$build_tools:$PATH"
 fi
 
 mkdir -p "$output"
-sdkmanager 'platform-tools' 'emulator' "$image" >"$output/sdk.log" 2>&1
+node "$(dirname "$0")/mobile-package.cjs" "$apk" "$output/package.json"
+if ! sdkmanager 'platform-tools' 'emulator' "$image" >"$output/sdk.log" 2>&1; then
+    sdkmanager --list 2>/dev/null | grep -E 'system-images;android-[0-9.]+;[a-z0-9_]+;x86_64' >"$output/images.txt" || true
+    printf 'Could not install %s. See sdk.log, and images.txt for the images that exist.\n' "$image" >&2
+    exit 1
+fi
 if adb devices | grep -E "^$ANDROID_SERIAL[[:space:]]" >/dev/null; then
     printf 'A device is already using %s.\n' "$ANDROID_SERIAL" >&2
     exit 1
@@ -63,17 +80,28 @@ until [[ $(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\
     sleep 1
 done
 
-# Listing succeeds with an empty result when Play services are absent.
+# #518. The device must be the one that was asked for: a wrong page size would prove nothing about 16 KB pages.
+device_api=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
+device_page_size=$(adb shell getconf PAGE_SIZE | tr -d '\r')
+if [[ $device_api != "$api" || $device_page_size != "$page_size" ]]; then
+    printf 'Expected API %s with pages of %s bytes. The emulator has API %s and %s bytes.\n' "$api" "$page_size" "$device_api" "$device_page_size" >&2
+    exit 1
+fi
+
+# Only the images named default have no Play services (#575). Listing succeeds with an empty result when they are absent.
 if ! timeout 10 adb shell cmd package list packages --user 0 com.google.android.gms >"$output/play-services.txt" 2>&1; then
     printf 'Could not verify whether Google Play services are installed. See play-services.txt.\n' >&2
     exit 1
 fi
-if grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-services.txt"; then
+if [[ $variant == default ]] && grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-services.txt"; then
     printf 'The emulator has Google Play services. Use the AOSP system image.\n' >&2
     exit 1
 fi
 
-adb shell getprop ro.build.fingerprint >"$output/device.txt"
+{
+    adb shell getprop ro.build.fingerprint
+    printf 'API %s, pages of %s bytes\n' "$device_api" "$device_page_size"
+} >"$output/device.txt"
 if ! timeout 120 adb install "$apk" >"$output/install.log" 2>&1; then
     printf 'The Android APK failed to install. See install.log.\n' >&2
     exit 1
@@ -187,4 +215,4 @@ if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.l
     exit 1
 fi
 mv -- "$screenshot" "$output/workspace.png"
-printf 'PASS Android 12 AOSP startup and document workflow (PID %s)\n' "$app_pid"
+printf 'PASS %s startup and document workflow (PID %s)\n' "$image" "$app_pid"
