@@ -289,3 +289,21 @@ Underline	ܣܪܛܐ ܬܚܬܝܐ
 ! browser, program, disk, archive	ܟܪܘܟܐ, ܦܪܘܓܪܡܐ, ܕܝܣܩܘܣ, ܐܪܟܝܘܢ
 ! on, off	ܕܠܝܩ, ܕܥܝܟ
 ! again	ܡܢ ܕܪܝܫ
+! feminine plural perfect	Written with yod and syame: ܐܫܬܚܠܦ̈ܝ, ܐܬܬܪܝܡ̈ܝ; verbs that end in ܝ take only the syame: ܐܬܩܪܝ̈. Masculine: ܐܫܬܚܠܦܘ
+! place of the syame	One place for each word in all blocks: ܦܘܩܕܢ̈ܐ, ܥܘܗܕܢ̈ܐ, ܟܢܦ̈ܐ, ܪ̈ܘܫܡܐ, ܦܪܓܪ̈ܦܐ, ܬܓ̈ܐ, ܐܣܛܘܟܣ̈ܐ, ܡܟܬܒܢܘ̈ܬܐ, ܡܢ̈ܘܬܐ, ܟܪܩܛܝܪ̈ܐ
+! feminine suffix	Plain ܗ, without a dot
+! before and after	{0} ← {1}, the arrow to the left
+! syntax	ܪܘܟܒܐ
+! correct, fix (command)	ܬܪܨ
+! direct formatting	ܨܘܒܬܐ ܕܠܐ ܙܢܐ
+! export (noun), output	ܐܦܩܬܐ, ܡܦܩܐ; exported ܐܬܬܦܩ, imported ܐܬܬܥܠ
+! publishing, publication	ܡܟܪܙܢܘܬܐ; publication date ܝܘܡܐ ܕܡܦܩܢܘܬܐ
+! rating	ܕܘܪܓܐ
+! description	ܦܘܫܩܐ
+! gallery	ܒܝܬ ܬܚܘܝܬܐ
+! transliterate (command)	ܟܬܘܒ ܒܐܬܘ̈ܬܐ ܐܚܪ̈ܢܝܬܐ
+! compare (command, workspace)	ܦܚܡ
+! brackets	ܩܫܬܐ, pl. ܩܫ̈ܬܬܐ
+! binding (of a book)	ܐܣܪܐ
+! orientation	ܦܢܝܬܐ
+! body, block, inline, semantic	body of a document, body text = ܦܓܪܐ; block = ܓܘܫܡܐ; inline = ܕܒܓܘ ܣܪܛܐ; semantic = ܣܘܟܠܢܝܐ

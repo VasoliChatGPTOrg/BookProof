@@ -46,6 +46,9 @@ No native speaker has reviewed this text; there is none. It was written by Claud
 | גלם | draft | "raw piece", not yet shaped |
 | עקר | code | "root, stock" of the page |
 | בנין | design view | "building", the text as laid out |
+| אשרן | structure | the structure of the temple, Ezra 5:3 |
+| פלוגא | split view | "division", from פלג |
+| פשט | expand | "spread out", the opposite of קפל |
 | מבוע | source | "spring" |
 | כתל | panel, pane | "wall" |
 | תרע | tab | "gate" to a document |

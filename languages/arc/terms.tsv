@@ -8,7 +8,7 @@ Reviewed	מעין
 Synchronization	מהך כחדה
 Code	עקרא
 Design	בנינא
-Split	פלג
+Split	פלוגא
 Workspace	אתר עבידתא
 Panels	כתליא
 Inspector	בחונא
@@ -280,7 +280,7 @@ Underline	קו תחתי
 ! Compare	שוי
 ! Location, position	אתרא
 ! Information, data	מנדעא
-! Format, formatting	צורתא
+! Style and formatting	style צורתא, plural without ending צורן ; formatting beside styles צורת כתבא (Clear formatting העדי צורת כתבא) ; direct formatting צורה ישירה ; paragraph styles צורן לפסקתא but paragraph formatting צורת פסקתא ; character styles צורן לאתיא but typography צורת אתיא ; font style (upright, italic) רכינת אתיא
 ! Internet, online	רשתא, ברשתא
 ! Computer	חשובא
 ! Program	BookProof by its name, another program: מאן עבידה, מאני עבידה
@@ -300,3 +300,10 @@ Underline	קו תחתי
 ! Fixed sentences	as one step that Undo reverses: בעבידה חדה, ו״הפך״ יבטלנה ; Undo restores it: ״הפך״ יהתיבנה ; The Original is never changed: עתיקא לא ישתנא לעלם ; Open X first: לקדמין פתח X ; choose again: בחר תנינות ; try again: נסי תנינות ; Nothing was changed: לא השתני מנדעם ; X is not in Y: X לא איתי ב־Y
 ! Matches	שוין, emphatic שויא
 ! Module (part of the program), handler, capability	חלקא ; עבד ; יכלתא
+! Edit and change	השני for both: the object says which (השני דתיא, השני שמא). The Edit workspace is named ״השני״ in sentences. The noun Changes is שנויא
+! Evidence and citation	שהדותא for both: evidence stands only beside findings and proposed repairs, citation only in the citation tools, so no reader meets both in one place
+! Structure and design	Structure of an EPUB אשרנא (Ezra 5:3), structure detection השכחת אשיא ; Design view בנינא ; Book design (the look) בנין ספרא
+! Split	The view פלוגא, the command פלג
+! Expand, collapse	פשט, קפל ; Open is פתח
+! Before → after	Written with ← : {0} ← {1}
+! Times	זמן is masculine (Daniel 6:11): זמן חד, תרין זמנין

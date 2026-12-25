@@ -265,9 +265,9 @@ Underline	تھلے لیک
 ! verb forms	Past passive کیتا گیا / کیتی گئی / کیتے گئے; present کیتا جاندا اے; ability کیتا جا سکدا اے / نہیں کیتا جا سکدا; future کرے گا / کرن گے; purpose کرن لئی; before doing کرن توں پہلاں
 ! gender	Feminine: سودھ، فائل (فائلاں)، دستاویز (دستاویزاں)، سطر (سطراں)، کلاس (کلاساں)، خاصیت (خاصیتاں)، قدر (قدراں)، کمانڈ (کمانڈاں)، سٹائل شیٹ (شیٹاں)، تصویر (تصویراں)، فہرست، لسٹ، جھلک، آزمائش، جانچ، پڑتال، لبھت، پروفائل، تھیم، لغت، سپائن، رینج، سرخی، چون. Masculine: اصل، کھرڑا (کھرڑے)، پیرا (پیرے)، وسیلہ (وسیلے)، قاعدہ (قاعدے)، مینی فیسٹ، سٹائل، ٹیگ، لنک، وصف، اکھر، سورس، فولڈر، پراجیکٹ، میل، منظر، ورژن
 ! quotation marks	“…”; the name of a command inside a sentence stands in them: “واپس کرو” نال پلٹیا جا سکدا اے
-! punctuation	۔ ، ؛ ؟ and … ; Latin digits as in English; · → — stay
+! punctuation	۔ ، ؛ ؟ and … ; Latin digits as in English; · — stay; “before → after” is written with ←
 ! numbers	Noun, colon, number: تبدیلیاں: {0}. Page {0} is صفحہ {0}
-! foreign names	EPUB, HTML, CSS, XML, PDF, ID, URL stay Latin, without endings; the postposition stands apart: EPUB دا، ID توں بغیر
+! foreign names	EPUB, HTML, CSS, XML, PDF, ID, URL stay Latin, without endings; the postposition stands apart: EPUB دا، ID توں بغیر. Masculine: EPUB، CSS، XHTML; feminine: PDF، ID
 ! edit and revision	سودھنا = to edit, سودھ = the Revision (the book), درستی = Correction, سودھن جوگا = editable
 ! change and replace	تبدیل کرو / تبدیلی = change; بدلو / بدل = replace / replacement
 ! split	Never the imperative ونڈو for “split”, it reads as “window”: ونڈ کرو, ونڈ دتا گیا

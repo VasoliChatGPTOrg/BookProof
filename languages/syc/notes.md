@@ -81,3 +81,7 @@ No native reader has reviewed them. Loans from Greek are used in the form that S
 | ܥܘܓܠܐ | Scrolling | rolling |
 | ܕܠܝܩ, ܕܥܝܟ | On, off | "lit", "put out" |
 | ܦܘܛܘܓܪܦܝܐ | Photography | from φωτογραφία, built like ܛܘܦܘܓܪܦܝܐ; ܢܘܗܪܐ, "light", already means an annotation |
+| ܪܘܟܒܐ | Syntax | "composition" |
+| ܨܘܒܬܐ ܕܠܐ ܙܢܐ | Direct formatting | "formatting without a style" |
+| ܦܘܫܩܐ | Description | explanation |
+| ܒܝܬ ܬܚܘܝܬܐ | Gallery | "house of showing" |

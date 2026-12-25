@@ -120,3 +120,7 @@ Words that blocks 07 to 12 add:
 | Amber | חשמל | Ezek 1:4 |
 | Pink | אדמדם | reddish (Lev 13:19) |
 | Progress | מהלך | a journey (Jonah 3:3) |
+| Structure | בנין | the building of the temple vision (Ezek 41:12) |
+| Layout | תכונה | the arrangement of the house (Ezek 43:11) |
+| Series | שדרה | ranks, rows (2 Kgs 11:8) |
+| Inferred | נחשב | reckoned |
