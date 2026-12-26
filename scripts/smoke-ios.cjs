@@ -105,11 +105,29 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
     const pid = launch.split(/\r?\n/).find(line => line.startsWith(prefix))?.slice(prefix.length).trim();
     if (!/^[1-9]\d*$/.test(pid)) throw new Error('Missing process ID for ' + bundle);
     const deadline = now() + 15000;
-    let since;
+    let since, retried = false;
+    // #691, 2718. A cold simulator can stall launchctl after returning a valid app PID.
+    // Repeat only the read, once per launch. Time spent without observations cannot prove liveness.
+    function alive() {
+      const probe = () => running(run('spawn', identifier, 'launchctl', 'list'), bundle, pid);
+      try {
+        return probe();
+      } catch (error) {
+        if (error.code !== 'ETIMEDOUT' || retried) throw error;
+        retried = true;
+        save('launchctl-timeout.txt', error.message);
+        const text = observe();
+        save('workflow.txt', text);
+        report(text);
+        const present = probe();
+        if (present) since = undefined;
+        return present;
+      }
+    }
     for (;;) {
-      const services = run('spawn', identifier, 'launchctl', 'list');
+      const present = alive();
       const time = now();
-      if (running(services, bundle, pid)) {
+      if (present) {
         if (demoObservedMs === undefined) observe();
         since ??= time;
         if (time - since >= 10000) break;
@@ -122,7 +140,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       const text = observe();
       save('workflow.txt', text);
       if (report(text)) break;
-      if (!running(run('spawn', identifier, 'launchctl', 'list'), bundle, pid)) throw new Error(bundle + ' exited during the document workflow on ' + name);
+      if (!alive()) throw new Error(bundle + ' exited during the document workflow on ' + name);
       if (now() >= workflowDeadline) throw new Error('The document workflow did not finish on ' + name);
       await sleep(1000);
     }

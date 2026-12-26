@@ -46,7 +46,7 @@ test('the application must match both PID and exact bundle', () => {
 const WORKFLOW = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
   + 'BookProof smoke completed.\n';
 
-function fixture(t, failure, demoAt = 0) {
+function fixture(t, failure, demoAt = 0, probeTimeouts = 0) {
   const output = mkdtempSync(join(tmpdir(), 'ios-smoke-'));
   const data = mkdtempSync(join(tmpdir(), 'ios-data-'));
   mkdirSync(join(data, 'tmp'));
@@ -57,6 +57,11 @@ function fixture(t, failure, demoAt = 0) {
   let now = 0;
   function run(...args) {
     calls.push(args);
+    if (args[2] === 'launchctl' && now >= 3000 && probeTimeouts > 0) {
+      probeTimeouts--;
+      now += 45000;
+      throw Object.assign(new Error('launchctl timed out'), {code: 'ETIMEDOUT'});
+    }
     if (args[0] === failure && args.includes('ready')) {
       throw Object.assign(new Error('timed out'), {code: 'ETIMEDOUT', spawnargs: ['simctl', ...args], stdout: 'setup progress'});
     }
@@ -78,6 +83,24 @@ function fixture(t, failure, demoAt = 0) {
     if (now === demoAt) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), WORKFLOW);
   })};
 }
+
+// #691, iPad 2718. Only the failed read can repeat. The gap must not count towards ten live seconds.
+test('restart liveness observation on the original process after a stalled lookup', async t => {
+  const {start, output, calls} = fixture(t, undefined, 0, 1);
+  assert.equal((await start()).demoObservedMs, 0);
+  assert.equal(calls.filter(call => call[2] === 'launchctl').length, 15);
+  assert.equal(calls.filter(call => call[0] === 'launch').length, 1);
+  assert.match(readFileSync(join(output, 'attempt-1/launchctl-timeout.txt'), 'utf8'), /timed out/);
+});
+
+// #691. A completed report cannot stand in for a second failed process check.
+test('reject repeated launchctl timeouts even with a complete workflow', async t => {
+  const {start, output, calls} = fixture(t, undefined, 0, 2);
+  await assert.rejects(start(), /launchctl timed out/);
+  assert.equal(calls.filter(call => call[0] === 'launch').length, 1);
+  assert.equal(readFileSync(join(output, 'attempt-1/workflow.txt'), 'utf8'), WORKFLOW);
+  assert.ok(!existsSync(join(output, 'attempt-1/demo.png')));
+});
 
 // #691. Sample the demo marker before and after the independent ten-second liveness gate.
 for (const demoAt of [0, 3000, 12000]) {
