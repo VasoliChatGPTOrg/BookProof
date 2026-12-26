@@ -62,6 +62,12 @@ exclude:
   - name: csharp_injection_rule-CommandInjection
     paths:
       - src/BookProof.References/Coordinates/Capture/TesseractOcr.cs
+  # The measurement tool (#543) starts Git to read the files of a baseline revision. The program name is fixed, it
+  # starts without a shell and with an argument list, and the only variable argument, the revision, follows
+  # --end-of-options (run 2693).
+  - name: csharp_injection_rule-CommandInjection
+    paths:
+      - tools/BookProof.CodeMetrics/SourceFiles.cs
 
 # No failure condition here: the workflow judges the problem count of every severity against the
 # falling QODANA_BASELINE variable (.github/actions/verification-summary/qodana.cjs).
