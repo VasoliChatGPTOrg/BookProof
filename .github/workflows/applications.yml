@@ -103,7 +103,8 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: BookProof-${{ matrix.target }}
-          path: download/*
+          # #691. Only the signed APK was installed and exercised on the emulator.
+          path: ${{ matrix.target == 'android-apk' && 'download/*-Signed.apk' || 'download/*' }}
           compression-level: 0
           if-no-files-found: error
           retention-days: 30

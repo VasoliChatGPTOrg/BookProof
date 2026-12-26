@@ -54,3 +54,14 @@ test('Manual C# scans explicitly select a full database', () => {
     assert.match(workflow, /codeql-action\/analyze@v4[\s\S]*upload: always/);
   }
 });
+
+// #691, #675. Checks 2704 retained two APKs. Applications must offer only the emulator input.
+test('Android downloads select the signed APK tested by Checks', () => {
+  const {matchesGlob} = require('node:path');
+  const apps = readFileSync('.github/workflows/applications.yml', 'utf8');
+  const checks = readFileSync('.github/workflows/build.yml', 'utf8');
+  const pattern = apps.split("matrix.target == 'android-apk' && '")[1].split("'")[0];
+  const files = ['org.bookproof.app.apk', 'org.bookproof.app-Signed.apk'];
+  assert.deepEqual(files.filter(name => matchesGlob('download/' + name, pattern)), [files[1]]);
+  assert.ok(checks.includes('scripts/smoke_android.sh ' + pattern.replace('download/', 'artifacts/android/')));
+});
