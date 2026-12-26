@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Ĉi tiu stilo difinas neniun 
 ReferenceUiText.CitationStylePreviewFailed	Ne eblis bildigi la antaŭrigardon: {0}
 ReferenceUiText.CitationStyleUse	Uzi stilon
 ReferenceUiText.CitationStyleChanged	La citostilo de la projekto nun estas {0}. La cita teksto en la libro ne ŝanĝiĝis.
+ReferenceUiText.ReferenceImportCompletes	Jam ĉi tie sen eldonaj detaloj, kompletigota el la dosiero: {0}.
 ReferenceUiText.RefreshCitationsIntro	Denove bildigas la citojn generitajn de BookProof kaj la generitan bibliografion laŭ {0} ({1}), en la aktuala legordo de la libro, por ke iliaj numeroj, pozicioj kaj jarsufiksoj sekvu la libron. La teksto de ligitaj citoj kaj la generitaj citoj, kiujn vi redaktis, restas kiel skribitaj. Nenio ŝanĝiĝas, ĝis vi aplikos la refreŝigon, kiu estas unu malfarebla redakto.
 ReferenceUiText.RefreshCitationsSummary	Ŝanĝoj: {0}; dokumentoj: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	La generitaj citoj kaj bibliografio jam kongruas kun la projekta stilo kaj la legordo de la libro.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	La referenca skemo ne plu estas difi
 ReferencesErrors.ReferenceSystemsChanged	La referencaj sistemoj ŝanĝiĝis. Remalfermu ilin kaj provu denove.
 ReferencesErrors.SelectExistingCitationText	Elektu la citotekston ene de unu alineo, sen dividi markon.
 ReferencesErrors.SelectQuotationText	Elektu la citotan tekston en dokumento de la revizio, kiu estas en la legordo, sen dividi markon.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Ĉi tiu projekto enhavas citajn datumojn de pli nova BookProof (formato {0}; ĉi tiu versio legas ĝis {1}). Por protekti tiujn datumojn, la projekto ne estis malfermita nek ŝanĝita. Malfermu ĝin en pli nova BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	La referencaj sistemoj de la projekto uzas la formatversion {0}; ĉi tiu BookProof legas la version {1}. Malfermu la projekton en pli nova BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Paralelo ligas tekstolokojn de du malsamaj verkoj. Por du skemoj de unu verko anstataŭe konfirmu korespondon.
 ReviewEngineErrors.ReviewBatchIsStale	La aprobita trarigarda aro ŝanĝiĝis. Antaŭrigardu denove ĝian aktualan amplekson.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Ne eblas atingi la retan API de Zotero. Kontro
 ZoteroUiText.ZoteroConnect	Konekti
 ZoteroUiText.ZoteroDisconnect	Malkonekti
 ZoteroUiText.ZoteroCheckAgain	Kontroli denove
+ZoteroUiText.ZoteroFieldAccessDate	dato de aliro
+ZoteroUiText.ZoteroFieldIssue	numero
+ZoteroUiText.ZoteroFieldPages	paĝoj
+ZoteroUiText.ZoteroFieldPublisher	eldonejo
+ZoteroUiText.ZoteroFieldPublisherPlace	eldonloko
+ZoteroUiText.ZoteroFieldSeries	serio
+ZoteroUiText.ZoteroFieldSeriesNumber	numero en la serio
+ZoteroUiText.ZoteroFieldVolume	volumo
 ZoteroUiText.ZoteroStatusChecking	Serĉado de Zotero sur ĉi tiu komputilo…
 ZoteroUiText.ZoteroStatusAvailable	Zotero funkcias kaj ĝia biblioteko estas legebla.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ne funkcias sur ĉi tiu komputilo.

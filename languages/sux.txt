@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ĝarza-bi mu-šid ama-inim-ma
 ReferenceUiText.CitationStylePreviewFailed	igi-bar-ra sar-re-da si la-ba-sa₂: {0}
 ReferenceUiText.CitationStyleUse	ĝarza šu ti-ba-ab
 ReferenceUiText.CitationStyleChanged	ĝarza mu-pad₃-da kiĝ₂-ĝeš-ḫur-ra u₄-da {0}-am₃. sar-ra mu-pad₃-da eš₂-gar₃-ra la-ba-kur₂.
+ReferenceUiText.ReferenceImportCompletes	inim pa-e₃-a nu-me-a ki-ba al-ĝal₂, im-ta ba-ab-si-si: {0}.
 ReferenceUiText.RefreshCitationsIntro	mu-pad₃-da BookProof-e ba-dim₂-ma u₃ mu-šid ama-inim-ma dim₂-ma min₃-kam {0}-gin₇ ({1}) ib₂-sar-re, us₂-šid-da u₄-da eš₂-gar₃-ra-ka; šid-bi, ki-bi u₃ eĝer-daḫ mu-an-na-bi eš₂-gar₃ ib₂-us₂-e. sar-ra mu-pad₃-da keše₂-da u₃ mu-pad₃-da dim₂-ma šu ba-tag-ga-zu sar-ra-gin₇ ib₂-gub. en-na gibil-la ba-gen₆-na-še₃ niĝ₂-na-me nu-ub-kur₂-re; kiĝ₂ dili-am₃, “gi₄-ab”-e ki-bi-še₃ ib₂-gi₄-gi₄.
 ReferenceUiText.RefreshCitationsSummary	niĝ₂-kur₂: {0}; dub: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	mu-pad₃-da u₃ mu-šid ama-inim-ma dim₂-ma u₄-bi-ta ĝarza kiĝ₂-ĝeš-ḫur-ra-da u₃ us₂-šid-da eš₂-gar₃-ra-da ib₂-sa₂.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	ĝeš-ḫur mu-pad₃-da kiĝ₂-ĝe
 ReferencesErrors.ReferenceSystemsChanged	dub-ĝeš-ḫur-ra ba-kur₂. min₃-kam ĝal₂ taka₄-ab, min₃-kam ak-ab.
 ReferencesErrors.SelectExistingCitationText	sar-ra mu-pad₃-da šag₄ sa-ĝar-ra dili-ka dab₅-ba-ab, zag-šu₄ na-ab-dar-re.
 ReferencesErrors.SelectQuotationText	sar-ra inim-du₁₁-ga-še₃ dub igi-kar₂-ra us₂-šid-da-ka dab₅-ba-ab, zag-šu₄ na-ab-dar-re.
+ReferencesErrors.UnsupportedCitationLibraryVersion	kiĝ₂-ĝeš-ḫur-bi inim mu-pad₃-da BookProof gibil-la-ka i₃-tuku (dim₂-ma {0}; ne-e en-na {1} i₃-šid-e). inim-bi uru₃-de₃ kiĝ₂-ĝeš-ḫur ĝal₂ nu-ub-taka₄ nu-ub-kur₂. BookProof gibil-la-ka ĝal₂ taka₄-ab.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	dub-ĝeš-ḫur-ra kiĝ₂-ĝeš-ḫur-ra a-ra₂ {0} ib₂-tuku; BookProof-bi-e a-ra₂ {1} ib₂-šid-e. kiĝ₂-ĝeš-ḫur BookProof gibil-a ĝal₂ taka₄-ab.
 ReferencesErrors.ReferenceParallelSameWork	ki-gaba-ri-e ki sar-ra kiĝ₂-dub-sar-ra min₃-a ib₂-keše₂-de₃. ĝeš-ḫur min₃ kiĝ₂-dub-sar-ra dili-še₃ ki-sa₂ gen₆-na-ab.
 ReviewEngineErrors.ReviewBatchIsStale	kiĝ₂-teš₂-a en₃-tar-ra gen₆-na ba-kur₂. daĝal-bi u₄-da min₃-kam igi bar-ra-ab.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero web API sa₂ nu-ub-da-be₂. dur inter
 ZoteroUiText.ZoteroConnect	keše₂-da-ab
 ZoteroUiText.ZoteroDisconnect	du₈-ḫa-ab
 ZoteroUiText.ZoteroCheckAgain	min₃-kam kab₂ du₁₁-ga-ab
+ZoteroUiText.ZoteroFieldAccessDate	u₄ ku₄-ra
+ZoteroUiText.ZoteroFieldIssue	dub
+ZoteroUiText.ZoteroFieldPages	im-gid₂-da
+ZoteroUiText.ZoteroFieldPublisher	lu₂-pa-e₃
+ZoteroUiText.ZoteroFieldPublisherPlace	ki pa-e₃-a
+ZoteroUiText.ZoteroFieldSeries	us₂-sa eš₂-gar₃
+ZoteroUiText.ZoteroFieldSeriesNumber	šid us₂-sa-ka
+ZoteroUiText.ZoteroFieldVolume	im-la₂
 ZoteroUiText.ZoteroStatusChecking	Zotero ĝeš-šita₅-bi-a ib₂-kiĝ₂-kiĝ₂…
 ZoteroUiText.ZoteroStatusAvailable	Zotero-e kiĝ₂ ib₂-ak-e, ĝa₂-dub-ba-bi šid-e-dam.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero-e ĝeš-šita₅-bi-a kiĝ₂ nu-ub-ak-e.

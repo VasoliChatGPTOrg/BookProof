@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Gaya ini tidak mendefinisikan
 ReferenceUiText.CitationStylePreviewFailed	Pratinjau tidak dapat dirender: {0}
 ReferenceUiText.CitationStyleUse	Gunakan gaya
 ReferenceUiText.CitationStyleChanged	Gaya sitasi proyek sekarang {0}. Teks sitasi dalam buku tidak berubah.
+ReferenceUiText.ReferenceImportCompletes	Sudah ada di sini tanpa detail publikasi, akan dilengkapi dari berkas: {0}.
 ReferenceUiText.RefreshCitationsIntro	Merender ulang sitasi dan daftar pustaka buatan BookProof dalam {0} ({1}), menurut urutan baca buku saat ini, sehingga nomor, posisi, dan akhiran tahunnya mengikuti buku. Teks sitasi tertaut dan sitasi buatan otomatis yang Anda edit tetap seperti tertulis. Tidak ada yang berubah sampai Anda menerapkan penyegaran, yang merupakan satu pengeditan yang dapat diurungkan.
 ReferenceUiText.RefreshCitationsSummary	Perubahan: {0}; dokumen: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Sitasi dan daftar pustaka buatan otomatis sudah sesuai dengan gaya proyek dan urutan baca buku.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Skema referensi tidak lagi didefinis
 ReferencesErrors.ReferenceSystemsChanged	Sistem referensi berubah. Buka kembali dan coba lagi.
 ReferencesErrors.SelectExistingCitationText	Pilih teks sitasi di dalam satu paragraf, tanpa memotong tag.
 ReferencesErrors.SelectQuotationText	Pilih teks yang akan dikutip dalam dokumen revisi yang termasuk urutan baca, tanpa memotong tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Proyek ini berisi data sitasi dari BookProof yang lebih baru (format {0}; versi ini membaca hingga {1}). Untuk melindungi data itu, proyek tidak dibuka atau diubah. Buka di BookProof yang lebih baru.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Sistem referensi proyek memakai format versi {0}; BookProof ini membaca versi {1}. Buka proyek di BookProof yang lebih baru.
 ReferencesErrors.ReferenceParallelSameWork	Paralel menghubungkan bagian teks dari dua karya yang berbeda. Untuk dua skema dari satu karya, konfirmasikan padanan.
 ReviewEngineErrors.ReviewBatchIsStale	Kumpulan tinjauan yang disetujui berubah. Lihat lagi pratinjau cakupannya saat ini.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API web Zotero tidak dapat dijangkau. Periksa 
 ZoteroUiText.ZoteroConnect	Hubungkan
 ZoteroUiText.ZoteroDisconnect	Putuskan
 ZoteroUiText.ZoteroCheckAgain	Periksa lagi
+ZoteroUiText.ZoteroFieldAccessDate	tanggal akses
+ZoteroUiText.ZoteroFieldIssue	nomor
+ZoteroUiText.ZoteroFieldPages	halaman
+ZoteroUiText.ZoteroFieldPublisher	penerbit
+ZoteroUiText.ZoteroFieldPublisherPlace	tempat terbit
+ZoteroUiText.ZoteroFieldSeries	seri
+ZoteroUiText.ZoteroFieldSeriesNumber	nomor dalam seri
+ZoteroUiText.ZoteroFieldVolume	jilid
 ZoteroUiText.ZoteroStatusChecking	Mencari Zotero di komputer ini…
 ZoteroUiText.ZoteroStatusAvailable	Zotero berjalan dan pustakanya dapat dibaca.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero tidak berjalan di komputer ini.

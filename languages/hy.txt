@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Այս ոճը մատենագ�
 ReferenceUiText.CitationStylePreviewFailed	Չհաջողվեց ձևավորել նախադիտումը՝ {0}
 ReferenceUiText.CitationStyleUse	Օգտագործել ոճը
 ReferenceUiText.CitationStyleChanged	Նախագծի մեջբերման ոճն այժմ {0} է։ Գրքի մեջբերումների տեքստը չի փոխվել։
+ReferenceUiText.ReferenceImportCompletes	Արդեն այստեղ է առանց հրատարակման տվյալների, կլրացվի ֆայլից՝ {0}։
 ReferenceUiText.RefreshCitationsIntro	BookProof-ի ստեղծած մեջբերումները և մատենագիտությունը կրկին ձևավորում է {0} ոճով ({1})՝ գրքի ընթացիկ ընթերցման կարգով, որպեսզի դրանց համարները, դիրքերը և տարեթվերի վերջածանցները համապատասխանեն գրքին։ Կապված մեջբերումների տեքստը և ձեր խմբագրած ստեղծված մեջբերումները մնում են այնպես, ինչպես գրված են։ Ոչինչ չի փոխվում, մինչև չկիրառեք թարմացումը, որը մեկ հետարկելի խմբագրում է։
 ReferenceUiText.RefreshCitationsSummary	Փոփոխություններ՝ {0}, փաստաթղթեր՝ {1}։
 ReferenceUiText.RefreshCitationsUpToDate	Ստեղծված մեջբերումները և մատենագիտությունն արդեն համապատասխանում են նախագծի ոճին և գրքի ընթերցման կարգին։
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Հղման համակարգն այլ
 ReferencesErrors.ReferenceSystemsChanged	Հղման համակարգերը փոխվել են։ Կրկին բացեք դրանք և նորից փորձեք։
 ReferencesErrors.SelectExistingCitationText	Ընտրեք մեջբերման տեքստը մեկ պարբերության ներսում՝ առանց թեգը կիսելու։
 ReferencesErrors.SelectQuotationText	Ընտրեք մեջբերվող տեքստը խմբագրության ընթերցման կարգի որևէ փաստաթղթում՝ առանց թեգը կիսելու։
+ReferencesErrors.UnsupportedCitationLibraryVersion	Այս նախագիծը պարունակում է ավելի նոր BookProof-ի մեջբերումների տվյալներ (ձևաչափ՝ {0}. այս տարբերակը կարդում է մինչև {1})։ Այդ տվյալները պաշտպանելու համար նախագիծը չի բացվել և չի փոխվել։ Բացեք այն ավելի նոր BookProof-ում։
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Նախագծի հղման համակարգերն օգտագործում են ձևաչափի {0} տարբերակը, իսկ այս BookProof-ը կարդում է {1} տարբերակը։ Նախագիծը բացեք BookProof-ի ավելի նոր տարբերակով։
 ReferencesErrors.ReferenceParallelSameWork	Զուգահեռը կապում է երկու տարբեր երկերի հատվածներ։ Մեկ երկի երկու համակարգերի համար փոխարենը հաստատեք համապատասխանություն։
 ReviewEngineErrors.ReviewBatchIsStale	Վերանայման հաստատված փաթեթը փոխվել է։ Կրկին նախադիտեք դրա ընթացիկ ընդգրկույթը։
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero-ի վեբ API-ն հասանելի չէ�
 ZoteroUiText.ZoteroConnect	Կապակցել
 ZoteroUiText.ZoteroDisconnect	Անջատել
 ZoteroUiText.ZoteroCheckAgain	Կրկին ստուգել
+ZoteroUiText.ZoteroFieldAccessDate	դիտման ամսաթիվ
+ZoteroUiText.ZoteroFieldIssue	համար
+ZoteroUiText.ZoteroFieldPages	էջեր
+ZoteroUiText.ZoteroFieldPublisher	հրատարակիչ
+ZoteroUiText.ZoteroFieldPublisherPlace	հրատարակման վայր
+ZoteroUiText.ZoteroFieldSeries	մատենաշար
+ZoteroUiText.ZoteroFieldSeriesNumber	համարը մատենաշարում
+ZoteroUiText.ZoteroFieldVolume	հատոր
 ZoteroUiText.ZoteroStatusChecking	Zotero-ն որոնվում է այս համակարգչում…
 ZoteroUiText.ZoteroStatusAvailable	Zotero-ն աշխատում է, և դրա գրադարանը հնարավոր է կարդալ։
 ZoteroUiText.ZoteroStatusNotRunning	Zotero-ն այս համակարգչում չի աշխատում։

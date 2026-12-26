@@ -276,23 +276,25 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
     private static string Escape( string part ) => part.Replace( "%", "%25", StringComparison.Ordinal ).Replace( "/", "%2F", StringComparison.Ordinal );
 
     /// <summary>
-    /// The CSL item for a project record's offline snapshot. The snapshot keeps the type, title, container, edition, date,
-    /// identifiers, language and creators; other CSL variables (pages, volume, publisher) are not part of it and render empty.
+    /// The CSL item for a project record's offline snapshot: its type, title, container, edition, dates, identifiers, language, publication
+    /// (publisher, place, volume, issue, pages, series and address) and creators. A CSL variable outside the snapshot renders empty.
     /// </summary>
     public static CslItemData FromBibliographic( BibliographicItem item )
     {
         var metadata = item.Metadata;
         var variables = ImmutableDictionary.CreateBuilder<string, string>( StringComparer.Ordinal );
-        foreach ( var ( name, value ) in new[]
-        {
+        ( string Name, string? Value )[] fields =
+        [
             ( "title", metadata.Title ),
             ( "container-title", metadata.Container ),
             ( "edition", metadata.Edition ),
             ( "DOI", metadata.Doi ),
             ( "ISBN", metadata.Isbn ),
             ( "ISSN", metadata.Issn ),
-            ( "language", metadata.Language )
-        } )
+            ( "language", metadata.Language ),
+            .. BibliographicMetadata.Publication.Where( field => field.Variable != BibliographicMetadata.AccessedVariable ).Select( field => ( field.Variable, field.Read( metadata ) ) )
+        ];
+        foreach ( var ( name, value ) in fields )
         {
             if ( !string.IsNullOrWhiteSpace( value ) )
             {
@@ -306,6 +308,10 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
         if ( !string.IsNullOrWhiteSpace( metadata.Date ) )
         {
             dates = dates.Add( "issued", ParseRaw( metadata.Date ) );
+        }
+        if ( !string.IsNullOrWhiteSpace( metadata.AccessDate ) )
+        {
+            dates = dates.Add( BibliographicMetadata.AccessedVariable, ParseRaw( metadata.AccessDate ) );
         }
         var type = metadata.Type is { Length: > 0 } declared ? ImportedTypes.GetValueOrDefault( declared, declared ) : DefaultType;
         return new( IdOf( item.Key ), type, variables.ToImmutable(), names, dates );

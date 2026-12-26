@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Wannan salo bai ayyana manaza
 ReferenceUiText.CitationStylePreviewFailed	Ba a iya nuna samfotin ba: {0}
 ReferenceUiText.CitationStyleUse	Yi amfani da salo
 ReferenceUiText.CitationStyleChanged	Salon ambato na aikin yanzu shi ne {0}. Rubutun ambato a littafin bai canza ba.
+ReferenceUiText.ReferenceImportCompletes	Yana nan tun da ba tare da bayanan wallafawa ba, za a cika shi daga fayil ɗin: {0}.
 ReferenceUiText.RefreshCitationsIntro	Yana sake rubuta ambaton da BookProof ya samar da manazartar da ya samar a salon {0} ({1}), bisa jerin karatu na yanzu na littafin, don lambobinsu, wurarensu da haruffan da ke bayan shekara su bi littafin. Rubutun ambaton da aka haɗa da ambaton da aka samar waɗanda kuka gyara suna zama yadda aka rubuta su. Babu abin da yake canzawa sai kun aiwatar da sabuntawar, wadda gyara ɗaya ce da za a iya warwarewa.
 ReferenceUiText.RefreshCitationsSummary	Canje-canje: {0}; takardu: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Ambato da manazartar da aka samar sun riga sun dace da salon aikin da jerin karatu na littafin.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Ba a ƙara ayyana tsarin isharar a w
 ReferencesErrors.ReferenceSystemsChanged	Tsare-tsaren ishara sun canza. Sake buɗe su kuma sake gwadawa.
 ReferencesErrors.SelectExistingCitationText	Zaɓi rubutun ambaton a cikin sakin layi ɗaya, ba tare da raba tambari ba.
 ReferencesErrors.SelectQuotationText	Zaɓi rubutun da za a ɗauko a takardar Gyararre da ke jerin karatu, ba tare da raba tambari ba.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Wannan aiki yana ɗauke da bayanan ambato na sabuwar BookProof (tsari {0}; wannan siga tana karantawa har zuwa {1}). Don kare waɗannan bayanan, ba a buɗe aikin ba kuma ba a canza shi ba. Buɗe shi a sabuwar BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Tsare-tsaren ishara na aikin suna amfani da sigar tsari {0}; wannan BookProof yana karanta siga {1}. Buɗe aikin a sabuwar BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Kwatankwaci yana haɗa rubutun littattafai biyu mabambanta. Ga tsare-tsare biyu na littafi ɗaya, tabbatar da daidaituwa a maimakon haka.
 ReviewEngineErrors.ReviewBatchIsStale	Rukunin bita da aka amince da shi ya canza. Sake yin samfotin iyakarsa ta yanzu.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Ba a iya kaiwa ga API na yanar gizo na Zotero 
 ZoteroUiText.ZoteroConnect	Haɗa
 ZoteroUiText.ZoteroDisconnect	Yanke haɗi
 ZoteroUiText.ZoteroCheckAgain	Sake dubawa
+ZoteroUiText.ZoteroFieldAccessDate	kwanan watan shiga
+ZoteroUiText.ZoteroFieldIssue	fitowa
+ZoteroUiText.ZoteroFieldPages	shafuka
+ZoteroUiText.ZoteroFieldPublisher	mawallafi
+ZoteroUiText.ZoteroFieldPublisherPlace	wurin wallafawa
+ZoteroUiText.ZoteroFieldSeries	jerin littattafai
+ZoteroUiText.ZoteroFieldSeriesNumber	lamba a cikin jerin
+ZoteroUiText.ZoteroFieldVolume	mujalladi
 ZoteroUiText.ZoteroStatusChecking	Ana neman Zotero a wannan kwamfuta…
 ZoteroUiText.ZoteroStatusAvailable	Zotero yana aiki kuma ana iya karanta laburarensa.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ba ya aiki a wannan kwamfuta.

@@ -23,12 +23,19 @@ public static class ReferenceUsageText
             : place;
     }
 
-    /// <summary>What the record itself states beyond its row: kind, container, identifiers, language and where it was imported from.</summary>
+    /// <summary>What the record itself states beyond its row: kind, container, publication, identifiers, language and where it was imported from.</summary>
     public static string Details( BibliographicItem item )
     {
         var metadata = item.Metadata;
         string?[] parts = [ metadata.Type,
             metadata.Container,
+            Labelled( CitationRecordText.LocatorLabel( "volume" ), metadata.Issue is null ? metadata.Volume : $"{metadata.Volume} ({metadata.Issue})".TrimStart() ),
+            Labelled( CitationRecordText.LocatorLabel( "page" ), metadata.Pages ),
+            metadata.PublisherPlace,
+            metadata.Publisher,
+            metadata.Series,
+            metadata.SeriesNumber,
+            metadata.Url,
             Labelled( "DOI", metadata.Doi ),
             Labelled( "ISBN", metadata.Isbn ),
             Labelled( "ISSN", metadata.Issn ),

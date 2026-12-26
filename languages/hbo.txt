@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	אין במשפט הזה ספ
 ReferenceUiText.CitationStylePreviewFailed	המחזה לא יכל להעשות: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	קח משפט
 ReferenceUiText.CitationStyleChanged	משפט העדות אשר למלאכה הוא עתה ⁨{0}⁩. דברי העדות אשר בספר לא שנו.
+ReferenceUiText.ReferenceImportCompletes	כבר נמצא פה בלא דברי ההשמעה, ומן הספר ישלם: ⁨{0}⁩.
 ReferenceUiText.RefreshCitationsIntro	יכתוב שנית את העדות אשר עשה BookProof ואת ספר העדים העשוי, כמשפט ⁨{0}⁩ (⁨{1}⁩) וכסדר הקריאה אשר בספר, למען ילכו מספריהם, מקומותיהם ואותות השנים אחרי הספר. דברי עדות קשורים ועדות עשויות אשר תקנת יעמדו ככתבם. לא יומר דבר עד אשר תקים את אשר חדש, ומעשה אחד הוא אשר תוכל להשיב אחור.
 ReferenceUiText.RefreshCitationsSummary	חליפות: ⁨{0}⁩; מגלות: ⁨{1}⁩.
 ReferenceUiText.RefreshCitationsUpToDate	העדות העשויות וספר העדים כבר כמשפט המלאכה וכסדר הקריאה אשר בספר.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	מתכנת המקומות איננה
 ReferencesErrors.ReferenceSystemsChanged	סדרי המקומות שנו. פתח אותם שנית ונסה.
 ReferencesErrors.SelectExistingCitationText	בחר את דברי העדות בתוך פסקה אחת, ואל תבתר חותם.
 ReferencesErrors.SelectQuotationText	בחר את הדברים להזכיר במגלת משנה אשר בסדר הקריאה, ואל תבתר חותם.
+ReferencesErrors.UnsupportedCitationLibraryVersion	המלאכה הזאת נושאת דברי עדות מ־BookProof חדש ממנו (תבנית ⁨{0}⁩; זה יקרא עד ⁨{1}⁩). למען שמור הדברים ההם לא נפתחה המלאכה ולא שנתה. פתח אותה ב־BookProof חדש.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	סדרי המקומות אשר למלאכה כתובים בדור ⁨{0}⁩; BookProof הזה יקרא את דור ⁨{1}⁩. פתח את המלאכה ב־BookProof חדש ממנו.
 ReferencesErrors.ReferenceParallelSameWork	מקבילה תקשור מאמרים אשר בשני ספרים נבדלים. לשתי מתכנות אשר לספר אחד הקם מחברת תחתיה.
 ReviewEngineErrors.ReviewBatchIsStale	אגדת הפקודה אשר קבלת שנתה. ראה שנית את מחזה גבולה.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero web API לא ענה. ראה את הקש
 ZoteroUiText.ZoteroConnect	קשור
 ZoteroUiText.ZoteroDisconnect	הפרד
 ZoteroUiText.ZoteroCheckAgain	בחן שנית
+ZoteroUiText.ZoteroFieldAccessDate	יום הביאה
+ZoteroUiText.ZoteroFieldIssue	מחברת
+ZoteroUiText.ZoteroFieldPages	דלתות
+ZoteroUiText.ZoteroFieldPublisher	משמיע
+ZoteroUiText.ZoteroFieldPublisherPlace	מקום ההשמעה
+ZoteroUiText.ZoteroFieldSeries	שדרת ספרים
+ZoteroUiText.ZoteroFieldSeriesNumber	מספר בשדרה
+ZoteroUiText.ZoteroFieldVolume	כרך
 ZoteroUiText.ZoteroStatusChecking	מבקש את Zotero במכונה הזאת…
 ZoteroUiText.ZoteroStatusAvailable	Zotero פועל, ובית ספריו פתוח לקרוא.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero לא יפעל במכונה הזאת.

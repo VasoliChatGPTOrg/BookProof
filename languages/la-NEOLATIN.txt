@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Hic stylus bibliographiam non
 ReferenceUiText.CitationStylePreviewFailed	Specimen confici non potuit: {0}
 ReferenceUiText.CitationStyleUse	Utere stylo
 ReferenceUiText.CitationStyleChanged	Stylus citandi operis nunc est {0}. Textus citationum in libro immutatus est.
+ReferenceUiText.ReferenceImportCompletes	Iam hic adest sine notitiis editionis; ex documento complebitur: {0}.
 ReferenceUiText.RefreshCitationsIntro	Citationes a BookProof confectas et bibliographiam confectam iterum stylo {0} ({1}) secundum praesentem ordinem legendi libri componit, ut numeri, loci et literae annis additae librum sequantur. Textus citationum conjunctarum et citationes confectae quas ipse redegisti manent ut scriptae sunt. Nihil mutatur, donec renovationem applices, quae unus actus revocabilis est.
 ReferenceUiText.RefreshCitationsSummary	Mutationes: {0}; documenta: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Citationes et bibliographia confectae cum stylo operis et ordine legendi libri jam congruunt.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Ratio locorum in hoc opere non jam d
 ReferencesErrors.ReferenceSystemsChanged	Systemata locorum mutata sunt. Aperi ea denuo et iterum tenta.
 ReferencesErrors.SelectExistingCitationText	Selige textum citationis intra unam paragraphum, nulla tessera dissecta.
 ReferencesErrors.SelectQuotationText	Selige textum afferendum in documento recensionis, quod in ordine legendi est, nulla tessera dissecta.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Hoc opus data citationum recentioris BookProof continet (forma {0}; haec versio usque ad {1} legit). Ad ea data servanda opus nec apertum nec mutatum est. Aperi illud in recentiore BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Systemata locorum operis redactione formati {0} utuntur; hoc BookProof redactionem {1} legit. Aperi opus in recentiore BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Parallelismus locos duorum operum diversorum conjungit. Pro duabus rationibus unius operis respondentiam comproba.
 ReviewEngineErrors.ReviewBatchIsStale	Cumulus recognitionis probatus mutatus est. Posce denuo specimen ambitus praesentis.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API Web Zotero attingi non potest. Inspice con
 ZoteroUiText.ZoteroConnect	Connecte
 ZoteroUiText.ZoteroDisconnect	Disjunge
 ZoteroUiText.ZoteroCheckAgain	Inspice denuo
+ZoteroUiText.ZoteroFieldAccessDate	dies aditus
+ZoteroUiText.ZoteroFieldIssue	fasciculus
+ZoteroUiText.ZoteroFieldPages	paginae
+ZoteroUiText.ZoteroFieldPublisher	bibliopola
+ZoteroUiText.ZoteroFieldPublisherPlace	locus editionis
+ZoteroUiText.ZoteroFieldSeries	series librorum
+ZoteroUiText.ZoteroFieldSeriesNumber	numerus in serie
+ZoteroUiText.ZoteroFieldVolume	volumen
 ZoteroUiText.ZoteroStatusChecking	Zotero in hac machina quaeritur…
 ZoteroUiText.ZoteroStatusAvailable	Zotero apertum est, et bibliotheca ejus legi potest.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero in hac machina apertum non est.

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	اس اسٹائل میں کت
 ReferenceUiText.CitationStylePreviewFailed	پیش منظر رینڈر نہیں ہو سکا: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	اسٹائل استعمال کریں
 ReferenceUiText.CitationStyleChanged	پروجیکٹ کے حوالوں کا اسٹائل اب ⁨{0}⁩ ہے۔ کتاب میں حوالوں کا متن نہیں بدلا۔
+ReferenceUiText.ReferenceImportCompletes	اشاعت کی تفصیلات کے بغیر پہلے سے یہاں موجود ہے، فائل سے مکمل کیا جائے گا: ⁨{0}⁩۔
 ReferenceUiText.RefreshCitationsIntro	BookProof کے بنائے ہوئے حوالے اور کتابیات کتاب کی موجودہ مطالعے کی ترتیب میں ⁨{0}⁩ (⁨{1}⁩) میں دوبارہ رینڈر کرتا ہے، تاکہ ان کے نمبر، مقام اور سال کے لاحقے کتاب کے مطابق رہیں۔ لنک شدہ حوالوں کا متن اور وہ تیار کردہ حوالے جن میں آپ نے ترمیم کی، جوں کے توں رہتے ہیں۔ ریفریش لاگو کرنے تک کچھ نہیں بدلتا، اور یہ ایک ہی ترمیم ہے جسے کالعدم کیا جا سکتا ہے۔
 ReferenceUiText.RefreshCitationsSummary	تبدیلیاں: ⁨{0}⁩؛ دستاویزات: ⁨{1}⁩۔
 ReferenceUiText.RefreshCitationsUpToDate	تیار کردہ حوالے اور کتابیات پہلے ہی پروجیکٹ کے اسٹائل اور کتاب کی مطالعے کی ترتیب کے مطابق ہیں۔
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	حوالہ اسکیم اب اس پر
 ReferencesErrors.ReferenceSystemsChanged	حوالہ نظام بدل گئے۔ انہیں دوبارہ کھول کر پھر کوشش کریں۔
 ReferencesErrors.SelectExistingCitationText	حوالے کا متن ایک ہی پیراگراف کے اندر، ٹیگ کو توڑے بغیر منتخب کریں۔
 ReferencesErrors.SelectQuotationText	اقتباس کا متن مطالعے کی ترتیب کی کسی نظرثانی شدہ دستاویز میں، ٹیگ کو توڑے بغیر منتخب کریں۔
+ReferencesErrors.UnsupportedCitationLibraryVersion	اس پروجیکٹ میں نئے BookProof کا حوالہ جاتی ڈیٹا ہے (فارمیٹ ⁨{0}⁩؛ یہ ورژن ⁨{1}⁩ تک پڑھتا ہے)۔ اس ڈیٹا کی حفاظت کے لیے پروجیکٹ نہ کھولا گیا نہ بدلا گیا۔ اسے نئے BookProof میں کھولیں۔
 ReferencesErrors.UnsupportedReferenceSystemsVersion	پروجیکٹ کے حوالہ نظام فارمیٹ ورژن ⁨{0}⁩ استعمال کرتے ہیں؛ یہ BookProof ورژن ⁨{1}⁩ پڑھتا ہے۔ پروجیکٹ کو نئے BookProof میں کھولیں۔
 ReferencesErrors.ReferenceParallelSameWork	متوازی مقام دو مختلف تصانیف کی عبارتوں کو جوڑتا ہے۔ ایک تصنیف کی دو اسکیموں کے لیے اس کے بجائے مطابقت کی تصدیق کریں۔
 ReviewEngineErrors.ReviewBatchIsStale	منظور شدہ جائزہ بیچ بدل گیا۔ اس کے موجودہ دائرے کا پیش منظر دوبارہ دیکھیں۔
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero ویب API تک رسائی نہیں ہ�
 ZoteroUiText.ZoteroConnect	منسلک کریں
 ZoteroUiText.ZoteroDisconnect	منقطع کریں
 ZoteroUiText.ZoteroCheckAgain	دوبارہ جانچیں
+ZoteroUiText.ZoteroFieldAccessDate	رسائی کی تاریخ
+ZoteroUiText.ZoteroFieldIssue	شمارہ
+ZoteroUiText.ZoteroFieldPages	صفحات
+ZoteroUiText.ZoteroFieldPublisher	ناشر
+ZoteroUiText.ZoteroFieldPublisherPlace	مقامِ اشاعت
+ZoteroUiText.ZoteroFieldSeries	سلسلہ
+ZoteroUiText.ZoteroFieldSeriesNumber	سلسلے میں نمبر
+ZoteroUiText.ZoteroFieldVolume	جلد
 ZoteroUiText.ZoteroStatusChecking	اس کمپیوٹر پر Zotero تلاش ہو رہا ہے…
 ZoteroUiText.ZoteroStatusAvailable	Zotero چل رہا ہے اور اس کی لائبریری پڑھی جا سکتی ہے۔
 ZoteroUiText.ZoteroStatusNotRunning	Zotero اس کمپیوٹر پر نہیں چل رہا۔

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	呢個格式冇定義參考�
 ReferenceUiText.CitationStylePreviewFailed	預覽呈現唔到：{0}
 ReferenceUiText.CitationStyleUse	用呢個格式
 ReferenceUiText.CitationStyleChanged	專案嘅引用格式而家係 {0}。書入面嘅引用文字冇改過。
+ReferenceUiText.ReferenceImportCompletes	已經喺度，但係冇出版資料，會由檔案補全：{0}。
 ReferenceUiText.RefreshCitationsIntro	將 BookProof 產生嘅引用同參考書目，用 {0}（{1}）再呈現一次，跟本書目前嘅閱讀次序，等佢哋嘅編號、位置同年份後綴都跟返本書。連結咗嘅引用文字，同你改過嘅自動引用，會照原樣留低。套用之前乜都唔會改；成次重新整理算一次可以復原嘅編輯。
 ReferenceUiText.RefreshCitationsSummary	改動：{0}；文件：{1}。
 ReferenceUiText.RefreshCitationsUpToDate	自動產生嘅引用同參考書目，已經同專案格式同本書閱讀次序一致。
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	呢個專案已經冇定義呢個參
 ReferencesErrors.ReferenceSystemsChanged	參照系統改過。請重新開啟再試。
 ReferencesErrors.SelectExistingCitationText	請喺同一段入面揀選引用文字，唔好切開標籤。
 ReferencesErrors.SelectQuotationText	請喺閱讀次序入面嘅修訂版文件揀選要引述嘅文字，唔好切開標籤。
+ReferencesErrors.UnsupportedCitationLibraryVersion	呢個專案有較新版 BookProof 嘅引用資料（格式 {0}；呢個版本讀到 {1}）。為咗保護呢啲資料，專案冇開啟亦冇更改。請用較新版 BookProof 開啟。
 ReferencesErrors.UnsupportedReferenceSystemsVersion	專案嘅參照系統用格式版本 {0}；呢個 BookProof 讀嘅係版本 {1}。請用較新嘅 BookProof 開啟專案。
 ReferencesErrors.ReferenceParallelSameWork	平行段落係用嚟連結兩部唔同著作嘅段落。如果係同一部著作嘅兩個系統，請改為確認對應。
 ReviewEngineErrors.ReviewBatchIsStale	批准咗嘅批次審閱改過。請再預覽佢目前嘅範圍。
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	連唔到 Zotero Web API。請檢查互聯網�
 ZoteroUiText.ZoteroConnect	連接
 ZoteroUiText.ZoteroDisconnect	中斷連接
 ZoteroUiText.ZoteroCheckAgain	再檢查
+ZoteroUiText.ZoteroFieldAccessDate	存取日期
+ZoteroUiText.ZoteroFieldIssue	期
+ZoteroUiText.ZoteroFieldPages	頁面
+ZoteroUiText.ZoteroFieldPublisher	出版社
+ZoteroUiText.ZoteroFieldPublisherPlace	出版地
+ZoteroUiText.ZoteroFieldSeries	叢書
+ZoteroUiText.ZoteroFieldSeriesNumber	叢書入面嘅編號
+ZoteroUiText.ZoteroFieldVolume	冊
 ZoteroUiText.ZoteroStatusChecking	喺呢部電腦搵緊 Zotero…
 ZoteroUiText.ZoteroStatusAvailable	Zotero 執行緊，佢嘅書庫讀得到。
 ZoteroUiText.ZoteroStatusNotRunning	Zotero 冇喺呢部電腦執行。

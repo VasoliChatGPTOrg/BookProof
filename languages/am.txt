@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ይህ ቅጥ ዋቢ መጻ�
 ReferenceUiText.CitationStylePreviewFailed	ቅድመ እይታው ሊቀናበር አልቻለም፦ {0}
 ReferenceUiText.CitationStyleUse	ቅጡን ተጠቀም
 ReferenceUiText.CitationStyleChanged	የፕሮጀክቱ የማጣቀሻ ቅጥ አሁን {0} ነው። በመጽሐፉ ውስጥ ያለው የማጣቀሻ ጽሑፍ አልተቀየረም።
+ReferenceUiText.ReferenceImportCompletes	ያለ ህትመት ዝርዝሮች አስቀድሞ እዚህ አለ፤ ከፋይሉ ይሟላል፦ {0}።
 ReferenceUiText.RefreshCitationsIntro	BookProof የፈጠራቸውን ማጣቀሻዎችና የተፈጠረውን ዋቢ መጻሕፍት በመጽሐፉ የአሁኑ የንባብ ቅደም ተከተል በ{0} ({1}) እንደገና ያቀናብራል፤ በዚህም ቁጥሮቻቸው፣ ቦታዎቻቸውና የዓመት ቅጥያዎቻቸው መጽሐፉን ይከተላሉ። የተገናኘ የማጣቀሻ ጽሑፍና እርስዎ የቀየሯቸው የተፈጠሩ ማጣቀሻዎች እንደተጻፉ ይቆያሉ። እድሳቱን እስኪተገብሩ ድረስ ምንም አይቀየርም፤ እድሳቱም ሊቀለበስ የሚችል አንድ አርትዖት ነው።
 ReferenceUiText.RefreshCitationsSummary	ለውጦች፦ {0}፤ ሰነዶች፦ {1}።
 ReferenceUiText.RefreshCitationsUpToDate	የተፈጠሩት ማጣቀሻዎችና ዋቢ መጻሕፍቱ አስቀድመው ከፕሮጀክቱ ቅጥና ከመጽሐፉ የንባብ ቅደም ተከተል ጋር ይዛመዳሉ።
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	የማመሳከሪያ ዘዴው ከ�
 ReferencesErrors.ReferenceSystemsChanged	የማመሳከሪያ ሥርዓቶቹ ተለውጠዋል። እንደገና ይክፈቷቸውና ይሞክሩ።
 ReferencesErrors.SelectExistingCitationText	ታግ ሳይከፍሉ በአንድ አንቀጽ ውስጥ ያለውን የማጣቀሻ ጽሑፍ ይምረጡ።
 ReferencesErrors.SelectQuotationText	ታግ ሳይከፍሉ በንባብ ቅደም ተከተሉ ውስጥ ባለ የክለሳ ሰነድ የሚጠቅሱትን ጽሑፍ ይምረጡ።
+ReferencesErrors.UnsupportedCitationLibraryVersion	ይህ ፕሮጀክት የአዲስ BookProof የጥቅስ ውሂብ ይዟል (ቅርጸት {0}፤ ይህ ስሪት እስከ {1} ያነባል)። ያንን ውሂብ ለመጠበቅ ፕሮጀክቱ አልተከፈተም፣ አልተቀየረምም። በአዲስ BookProof ይክፈቱት።
 ReferencesErrors.UnsupportedReferenceSystemsVersion	የፕሮጀክቱ የማመሳከሪያ ሥርዓቶች የቅርጸት ስሪት {0} ይጠቀማሉ፤ ይህ BookProof የሚያነበው ስሪት {1} ነው። ፕሮጀክቱን በአዲስ BookProof ይክፈቱ።
 ReferencesErrors.ReferenceParallelSameWork	ትይዩ የሁለት የተለያዩ ሥራዎችን ምንባቦች ያገናኛል። ለአንድ ሥራ ሁለት ዘዴዎች በምትኩ ተዛምዶ ያረጋግጡ።
 ReviewEngineErrors.ReviewBatchIsStale	የጸደቀው የግምገማ ምድብ ተለውጧል። የአሁኑን ወሰን ቅድመ እይታ እንደገና ይመልከቱ።
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	የZotero ድር APIን ማግኘት አይቻ
 ZoteroUiText.ZoteroConnect	አገናኝ
 ZoteroUiText.ZoteroDisconnect	ግንኙነት አቋርጥ
 ZoteroUiText.ZoteroCheckAgain	እንደገና ፈትሽ
+ZoteroUiText.ZoteroFieldAccessDate	የተደረሰበት ቀን
+ZoteroUiText.ZoteroFieldIssue	እትም ቁጥር
+ZoteroUiText.ZoteroFieldPages	ገጾች
+ZoteroUiText.ZoteroFieldPublisher	አሳታሚ
+ZoteroUiText.ZoteroFieldPublisherPlace	የህትመት ቦታ
+ZoteroUiText.ZoteroFieldSeries	ተከታታይ
+ZoteroUiText.ZoteroFieldSeriesNumber	በተከታታዩ ውስጥ ያለ ቁጥር
+ZoteroUiText.ZoteroFieldVolume	ቅጽ
 ZoteroUiText.ZoteroStatusChecking	Zoteroን በዚህ ኮምፒውተር ላይ በመፈለግ ላይ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero እየሠራ ነው፤ ቤተ መጻሕፍቱም ሊነበብ ይችላል።
 ZoteroUiText.ZoteroStatusNotRunning	Zotero በዚህ ኮምፒውተር ላይ እየሠራ አይደለም።

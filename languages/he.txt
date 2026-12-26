@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	הסגנון הזה אינו 
 ReferenceUiText.CitationStylePreviewFailed	לא ניתן להציג תצוגה מקדימה: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	שימוש בסגנון
 ReferenceUiText.CitationStyleChanged	סגנון הציטוט של הפרויקט הוא כעת ⁨{0}⁩. הטקסט של הציטוטים בספר לא השתנה.
+ReferenceUiText.ReferenceImportCompletes	כבר נמצא כאן בלי פרטי פרסום, ויושלם מהקובץ: ⁨{0}⁩.
 ReferenceUiText.RefreshCitationsIntro	יצירה מחדש של הציטוטים והביבליוגרפיה שנוצרו ב-BookProof, בסגנון ⁨{0}⁩ (⁨{1}⁩) ולפי סדר הקריאה הנוכחי של הספר, כך שהמספרים, המיקומים וסיומות השנה שלהם יתאימו לספר. טקסט של ציטוטים מקושרים וציטוטים שנוצרו ונערכו נשארים כפי שנכתבו. דבר אינו משתנה עד להחלת הרענון, שהוא עריכה אחת שאפשר לבטל.
 ReferenceUiText.RefreshCitationsSummary	שינויים: ⁨{0}⁩; מסמכים: ⁨{1}⁩.
 ReferenceUiText.RefreshCitationsUpToDate	הציטוטים והביבליוגרפיה שנוצרו כבר תואמים לסגנון הפרויקט ולסדר הקריאה של הספר.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	שיטת ההפניה כבר אינ�
 ReferencesErrors.ReferenceSystemsChanged	מערכות ההפניה השתנו. יש לפתוח אותן מחדש ולנסות שוב.
 ReferencesErrors.SelectExistingCitationText	יש לבחור את טקסט הציטוט בתוך פסקה אחת, בלי לחצות תגית.
 ReferencesErrors.SelectQuotationText	יש לבחור את הטקסט למובאה במסמך של הנוסח המתוקן שנמצא בסדר הקריאה, בלי לחצות תגית.
+ReferencesErrors.UnsupportedCitationLibraryVersion	הפרויקט הזה מכיל נתוני ציטוט של BookProof חדש יותר (תבנית ⁨{0}⁩; הגרסה הזאת קוראת עד ⁨{1}⁩). כדי להגן על הנתונים האלה הפרויקט לא נפתח ולא שונה. יש לפתוח אותו ב-BookProof חדש יותר.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	מערכות ההפניה של הפרויקט משתמשות בתבנית בגרסה ⁨{0}⁩; העותק הזה של BookProof קורא את גרסה ⁨{1}⁩. יש לפתוח את הפרויקט בגרסה חדשה יותר של BookProof.
 ReferencesErrors.ReferenceParallelSameWork	מקבילה מקשרת בין קטעים של שתי יצירות שונות. לשתי שיטות של אותה יצירה יש לאשר התאמה.
 ReviewEngineErrors.ReviewBatchIsStale	אצוות הבדיקה שאושרה השתנתה. יש להציג שוב תצוגה מקדימה של התחום הנוכחי שלה.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	לא ניתן להגיע אל ה-Web API של 
 ZoteroUiText.ZoteroConnect	התחברות
 ZoteroUiText.ZoteroDisconnect	ניתוק
 ZoteroUiText.ZoteroCheckAgain	בדיקה חוזרת
+ZoteroUiText.ZoteroFieldAccessDate	תאריך גישה
+ZoteroUiText.ZoteroFieldIssue	גיליון
+ZoteroUiText.ZoteroFieldPages	עמודים
+ZoteroUiText.ZoteroFieldPublisher	הוצאה לאור
+ZoteroUiText.ZoteroFieldPublisherPlace	מקום ההוצאה
+ZoteroUiText.ZoteroFieldSeries	סדרה
+ZoteroUiText.ZoteroFieldSeriesNumber	מספר בסדרה
+ZoteroUiText.ZoteroFieldVolume	כרך
 ZoteroUiText.ZoteroStatusChecking	חיפוש Zotero במחשב הזה…
 ZoteroUiText.ZoteroStatusAvailable	Zotero פועל ואפשר לקרוא את הספרייה שלו.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero אינו פועל במחשב הזה.

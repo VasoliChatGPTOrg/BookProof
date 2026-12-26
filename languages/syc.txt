@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ܒܙܢܐ ܗܢܐ ܠܝܬ ܩܛܠ
 ReferenceUiText.CitationStylePreviewFailed	ܚܙܬܐ ܩܕܡܝܬܐ ܠܐ ܐܬܡܨܝܬ ܠܡܬܥܒܕܘ: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	ܐܬܚܫܚ ܒܙܢܐ
 ReferenceUiText.CitationStyleChanged	ܙܢܐ ܕܣܗܕ̈ܘܬܐ ܕܦܘܠܚܢܐ ܗܫܐ ܐܝܬܘܗܝ ⁨{0}⁩. ܟܬܝܒܬܐ ܕܣܗܕ̈ܘܬܐ ܒܟܬܒܐ ܠܐ ܐܫܬܚܠܦܬ.
+ReferenceUiText.ReferenceImportCompletes	ܡܢ ܟܕܘ ܐܝܬܘܗܝ ܗܪܟܐ ܕܠܐ ܫܪ̈ܒܐ ܕܡܦܩܬܐ، ܘܡܢ ܟܢܝܫܐ ܢܫܬܡܠܐ: ⁨{0}⁩.
 ReferenceUiText.RefreshCitationsIntro	ܟܬܒ ܡܢ ܕܪܝܫ ܣܗܕ̈ܘܬܐ ܘܩܛܠܘܓܐ ܕܟܬ̈ܒܐ ܕܥܒܕ BookProof، ܒܙܢܐ ⁨{0}⁩ (⁨{1}⁩)، ܒܛܟܣܐ ܗܫܝܐ ܕܩܪܝܢܐ ܕܟܬܒܐ، ܐܝܟܢܐ ܕܡܢܝܢܝ̈ܗܝܢ، ܕܘܟ̈ܝܬܗܝܢ ܘܐܬܘ̈ܬܐ ܕܒܬܪ ܫܢܬܐ ܢܐܙܠܢ ܒܬܪ ܟܬܒܐ. ܟܬܝܒܬܐ ܕܣܗܕ̈ܘܬܐ ܐܣܝܪ̈ܬܐ ܘܣܗܕ̈ܘܬܐ ܕܐܢܬ ܬܩܢܬ ܩܝ̈ܡܢ ܐܝܟ ܕܟܬܝ̈ܒܢ. ܡܕܡ ܠܐ ܡܫܬܚܠܦ ܥܕܡܐ ܕܬܫܡܠܐ ܚܘܕܬܐ، ܕܐܝܬܘܗܝ ܫܘܚܠܦܐ ܚܕ ܕܡܬܗܦܟ.
 ReferenceUiText.RefreshCitationsSummary	ܫܘܚܠܦ̈ܐ: ⁨{0}⁩؛ ܫܛܪ̈ܐ: ⁨{1}⁩.
 ReferenceUiText.RefreshCitationsUpToDate	ܣܗܕ̈ܘܬܐ ܘܩܛܠܘܓܐ ܕܟܬ̈ܒܐ ܕܐܬܥܒܕܘ ܡܢ ܟܕܘ ܠܚܡܝܢ ܠܙܢܐ ܕܦܘܠܚܢܐ ܘܠܛܟܣܐ ܕܩܪܝܢܐ ܕܟܬܒܐ.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	ܛܟܣܐ ܕܕܘܟܪ̈ܢܐ ܠܐ ܬܘ�
 ReferencesErrors.ReferenceSystemsChanged	ܣܘܣܛܡ̈ܐ ܕܕܘܟܪ̈ܢܐ ܐܫܬܚܠܦܘ. ܦܬܚ ܐܢܘܢ ܡܢ ܕܪܝܫ ܘܢܣܐ ܬܘܒ.
 ReferencesErrors.SelectExistingCitationText	ܓܒܝ ܟܬܝܒܬܐ ܕܣܗܕܘܬܐ ܒܓܘ ܚܕ ܦܪܓܪܦܐ، ܟܕ ܠܐ ܦܠܓ ܐܢܬ ܬܓܐ.
 ReferencesErrors.SelectQuotationText	ܓܒܝ ܟܬܝܒܬܐ ܕܡܐܡܪܐ ܒܫܛܪܐ ܕܨܚܚܐ ܡܬܪܨܐ ܕܒܛܟܣܐ ܕܩܪܝܢܐ، ܟܕ ܠܐ ܦܠܓ ܐܢܬ ܬܓܐ.
+ReferencesErrors.UnsupportedCitationLibraryVersion	ܗܢܐ ܦܘܠܚܢܐ ܐܚܝܕ ܝܕ̈ܥܬܐ ܕܣܗܕ̈ܘܬܐ ܕ-BookProof ܚܕܬܐ ܝܬܝܪ (ܐܣܟܡܐ ⁨{0}⁩؛ ܗܢܐ ܩܪܐ ܥܕܡܐ ܠ-⁨{1}⁩). ܕܢܬܢܛܪ̈ܢ ܗܠܝܢ ܝܕ̈ܥܬܐ ܦܘܠܚܢܐ ܠܐ ܐܬܦܬܚ ܘܠܐ ܐܫܬܚܠܦ. ܦܬܚܝܗܝ ܒ-BookProof ܚܕܬܐ ܝܬܝܪ.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	ܣܘܣܛܡ̈ܐ ܕܕܘܟܪ̈ܢܐ ܕܦܘܠܚܢܐ ܟܬܝܒܝܢ ܒܨܚܚܐ ⁨{0}⁩؛ BookProof ܗܢܐ ܩܪܐ ܨܚܚܐ ⁨{1}⁩. ܦܬܚ ܦܘܠܚܢܐ ܒ-BookProof ܚܕܬܐ ܡܢܗ.
 ReferencesErrors.ReferenceParallelSameWork	ܕܘܡܝܐ ܐܣܪ ܕܘܟ̈ܝܬܐ ܕܬܪܝܢ ܣܝ̈ܡܐ ܡܫܚ̈ܠܦܐ. ܠܬܪܝܢ ܛܟܣ̈ܐ ܕܚܕ ܣܝܡܐ ܫܪܪ ܐܘܝܘܬܐ.
 ReviewEngineErrors.ReviewBatchIsStale	ܟܢܫܐ ܕܒܘܩܝܐ ܕܐܬܩܒܠ ܐܫܬܚܠܦ. ܚܙܝ ܡܢ ܕܪܝܫ ܬܚܘܡܗ ܕܗܫܐ.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	ܠܐ ܡܨܝܐ ܕܢܬܡܛܐ API ܕ-Zotero ܒܐ�
 ZoteroUiText.ZoteroConnect	ܐܩܦ
 ZoteroUiText.ZoteroDisconnect	ܦܣܘܩ ܢܩܝܦܘܬܐ
 ZoteroUiText.ZoteroCheckAgain	ܒܚܘܪ ܡܢ ܕܪܝܫ
+ZoteroUiText.ZoteroFieldAccessDate	ܣܝܩܘܡܐ ܕܡܥܠܬܐ
+ZoteroUiText.ZoteroFieldIssue	ܡܢܝܢܐ
+ZoteroUiText.ZoteroFieldPages	ܕ̈ܦܐ
+ZoteroUiText.ZoteroFieldPublisher	ܡܦܩܢܐ
+ZoteroUiText.ZoteroFieldPublisherPlace	ܐܬܪܐ ܕܡܦܩܬܐ
+ZoteroUiText.ZoteroFieldSeries	ܫܫܠܬܐ
+ZoteroUiText.ZoteroFieldSeriesNumber	ܡܢܝܢܐ ܒܫܫܠܬܐ
+ZoteroUiText.ZoteroFieldVolume	ܦܢܩܝܬܐ
 ZoteroUiText.ZoteroStatusChecking	ܒܥܐ Zotero ܒܚܫܘܒܐ ܗܢܐ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero ܪܗܛ ܘܒܝܬ ܟܬ̈ܒܐ ܕܝܠܗ ܡܨܐ ܕܢܬܩܪܐ.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ܠܐ ܪܗܛ ܒܚܫܘܒܐ ܗܢܐ.

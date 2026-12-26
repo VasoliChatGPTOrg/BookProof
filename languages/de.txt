@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Dieser Stil definiert kein Li
 ReferenceUiText.CitationStylePreviewFailed	Die Vorschau konnte nicht dargestellt werden: {0}
 ReferenceUiText.CitationStyleUse	Stil verwenden
 ReferenceUiText.CitationStyleChanged	Der Zitierstil des Projekts ist jetzt {0}. Der Text der Zitationen im Buch ist unverändert.
+ReferenceUiText.ReferenceImportCompletes	Bereits ohne Publikationsangaben vorhanden, wird aus der Datei ergänzt: {0}.
 ReferenceUiText.RefreshCitationsIntro	Stellt die von BookProof erzeugten Zitationen und das erzeugte Literaturverzeichnis erneut in {0} ({1}) dar, in der aktuellen Lesereihenfolge des Buches, sodass ihre Nummern, Positionen und Jahreszusätze dem Buch folgen. Verknüpfter Zitationstext und von Ihnen bearbeitete erzeugte Zitationen bleiben, wie sie sind. Nichts ändert sich, bis Sie die Aktualisierung anwenden; sie ist eine einzige Bearbeitung, die rückgängig gemacht werden kann.
 ReferenceUiText.RefreshCitationsSummary	Änderungen: {0}; Dokumente: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Die erzeugten Zitationen und das Literaturverzeichnis entsprechen bereits dem Projektstil und der Lesereihenfolge des Buches.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Das Referenzschema ist in diesem Pro
 ReferencesErrors.ReferenceSystemsChanged	Die Referenzsysteme wurden geändert. Öffnen Sie sie erneut und versuchen Sie es noch einmal.
 ReferencesErrors.SelectExistingCitationText	Wählen Sie den Zitationstext innerhalb eines Absatzes aus, ohne ein Tag zu zerteilen.
 ReferencesErrors.SelectQuotationText	Wählen Sie den zu zitierenden Text in einem Revisionsdokument der Lesereihenfolge aus, ohne ein Tag zu zerteilen.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Dieses Projekt enthält Zitationsdaten einer neueren BookProof-Version (Format {0}; diese Version liest bis {1}). Zum Schutz dieser Daten wurde das Projekt weder geöffnet noch geändert. Öffnen Sie es in einer neueren BookProof-Version.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Die Referenzsysteme des Projekts verwenden die Formatversion {0}; dieses BookProof liest Version {1}. Öffnen Sie das Projekt in einem neueren BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Eine Parallelstelle verbindet Textstellen zweier verschiedener Werke. Bestätigen Sie für zwei Schemas eines Werks stattdessen eine Entsprechung.
 ReviewEngineErrors.ReviewBatchIsStale	Der bestätigte Prüfstapel wurde geändert. Rufen Sie die Vorschau seines aktuellen Umfangs erneut auf.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Die Zotero-Web-API ist nicht erreichbar. Prüf
 ZoteroUiText.ZoteroConnect	Verbinden
 ZoteroUiText.ZoteroDisconnect	Trennen
 ZoteroUiText.ZoteroCheckAgain	Erneut prüfen
+ZoteroUiText.ZoteroFieldAccessDate	Zugriffsdatum
+ZoteroUiText.ZoteroFieldIssue	Heft
+ZoteroUiText.ZoteroFieldPages	Seiten
+ZoteroUiText.ZoteroFieldPublisher	Verlag
+ZoteroUiText.ZoteroFieldPublisherPlace	Erscheinungsort
+ZoteroUiText.ZoteroFieldSeries	Reihe
+ZoteroUiText.ZoteroFieldSeriesNumber	Nummer in der Reihe
+ZoteroUiText.ZoteroFieldVolume	Band
 ZoteroUiText.ZoteroStatusChecking	Zotero wird auf diesem Computer gesucht…
 ZoteroUiText.ZoteroStatusAvailable	Zotero läuft, und seine Bibliothek kann gelesen werden.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero läuft auf diesem Computer nicht.

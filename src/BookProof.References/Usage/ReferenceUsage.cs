@@ -41,7 +41,17 @@ public sealed record ReferenceUsage( ImmutableArray<UsedReference> References, i
         var metadata = item.Metadata;
         return metadata.Creators
             .SelectMany( creator => new[] { creator.Family, creator.Given, creator.Literal } )
-            .Concat( [ metadata.Title, metadata.Date, metadata.Container, metadata.Edition, metadata.Doi, metadata.Isbn, metadata.Issn, item.Key.Item ] );
+            .Concat( [ metadata.Title,
+                metadata.Date,
+                metadata.Container,
+                metadata.Edition,
+                metadata.Doi,
+                metadata.Isbn,
+                metadata.Issn,
+                metadata.Publisher,
+                metadata.PublisherPlace,
+                metadata.Series,
+                item.Key.Item ] );
     }
 
     public static ReferenceUsage Read( CitationLibrary library, Book revision, CancellationToken cancellationToken = default )

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	لا يعرّف هذا الن
 ReferenceUiText.CitationStylePreviewFailed	تعذّر عرض المعاينة: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	استخدام النمط
 ReferenceUiText.CitationStyleChanged	أصبح نمط الاستشهاد في المشروع ⁨{0}⁩. لم يتغير نص الاستشهادات في الكتاب.
+ReferenceUiText.ReferenceImportCompletes	موجود هنا من دون تفاصيل النشر، وسيُستكمل من الملف: ⁨{0}⁩.
 ReferenceUiText.RefreshCitationsIntro	يعيد عرض الاستشهادات التي أنشأها BookProof وقائمة المراجع المنشأة بنمط ⁨{0}⁩ (⁨{1}⁩)، بحسب ترتيب القراءة الحالي في الكتاب، لتتبع أرقامها ومواضعها ولواحق سنواتها الكتاب. يبقى نص الاستشهادات المرتبطة والاستشهادات المنشأة التي حررتها كما كُتب. لا يتغير أي شيء حتى تطبّق التحديث، وهو تعديل واحد يمكن التراجع عنه.
 ReferenceUiText.RefreshCitationsSummary	التغييرات: ⁨{0}⁩؛ المستندات: ⁨{1}⁩.
 ReferenceUiText.RefreshCitationsUpToDate	تطابق الاستشهادات وقائمة المراجع المنشأة بالفعل نمط المشروع وترتيب القراءة في الكتاب.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	لم يعد نظام الإحالة 
 ReferencesErrors.ReferenceSystemsChanged	تغيّرت أنظمة الإحالة. أعد فتحها وحاول مجددًا.
 ReferencesErrors.SelectExistingCitationText	حدد نص الاستشهاد داخل فقرة واحدة، من دون تجزئة وسم.
 ReferencesErrors.SelectQuotationText	حدد النص المراد اقتباسه في مستند من النسخة المنقحة ضمن ترتيب القراءة، من دون تجزئة وسم.
+ReferencesErrors.UnsupportedCitationLibraryVersion	يحتوي هذا المشروع على بيانات استشهاد من إصدار أحدث من BookProof (التنسيق ⁨{0}⁩؛ هذا الإصدار يقرأ حتى ⁨{1}⁩). لحماية تلك البيانات لم يُفتح المشروع ولم يُغيَّر. افتحه في إصدار أحدث من BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	تستخدم أنظمة الإحالة الخاصة بالمشروع إصدار التنسيق ⁨{0}⁩؛ ونسخة BookProof هذه تقرأ الإصدار ⁨{1}⁩. افتح المشروع في نسخة أحدث من BookProof.
 ReferencesErrors.ReferenceParallelSameWork	تربط الموازاة بين مواضع من عملين مختلفين. إذا كان النظامان لعمل واحد فأكّد التناظر بدلًا من ذلك.
 ReviewEngineErrors.ReviewBatchIsStale	تغيّرت دفعة المراجعة المعتمدة. عاين نطاقها الحالي مجددًا.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	يتعذّر الوصول إلى واجهة Zo
 ZoteroUiText.ZoteroConnect	اتصال
 ZoteroUiText.ZoteroDisconnect	قطع الاتصال
 ZoteroUiText.ZoteroCheckAgain	إعادة الفحص
+ZoteroUiText.ZoteroFieldAccessDate	تاريخ الوصول
+ZoteroUiText.ZoteroFieldIssue	العدد
+ZoteroUiText.ZoteroFieldPages	الصفحات
+ZoteroUiText.ZoteroFieldPublisher	الناشر
+ZoteroUiText.ZoteroFieldPublisherPlace	مكان النشر
+ZoteroUiText.ZoteroFieldSeries	السلسلة
+ZoteroUiText.ZoteroFieldSeriesNumber	الرقم في السلسلة
+ZoteroUiText.ZoteroFieldVolume	مجلد
 ZoteroUiText.ZoteroStatusChecking	جارٍ البحث عن Zotero على هذا الحاسوب…
 ZoteroUiText.ZoteroStatusAvailable	يعمل Zotero ويمكن قراءة مكتبته.
 ZoteroUiText.ZoteroStatusNotRunning	لا يعمل Zotero على هذا الحاسوب.

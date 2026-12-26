@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	الستايل ده مفيه�
 ReferenceUiText.CitationStylePreviewFailed	ماقدرناش نعرض المعاينة: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	استخدم الستايل
 ReferenceUiText.CitationStyleChanged	ستايل الاستشهاد بتاع المشروع بقى ⁨{0}⁩. نص الاستشهادات في الكتاب ما اتغيرش.
+ReferenceUiText.ReferenceImportCompletes	موجود هنا من غير تفاصيل النشر، وهيتكمّل من الملف: ⁨{0}⁩.
 ReferenceUiText.RefreshCitationsIntro	بيكتب الاستشهادات اللي BookProof ولّدها وقايمة المراجع المتولدة من جديد بستايل ⁨{0}⁩ (⁨{1}⁩)، بترتيب القراية الحالي بتاع الكتاب، علشان أرقامها وأماكنها وحروف السنين تمشي مع الكتاب. نص الاستشهادات المربوطة والاستشهادات المتولدة اللي عدّلتها بيفضلوا زي ما هم. مفيش حاجة بتتغير لحد ما تطبق التجديد، وهو تعديل واحد ينفع تتراجع عنه.
 ReferenceUiText.RefreshCitationsSummary	التغييرات: ⁨{0}⁩؛ المستندات: ⁨{1}⁩.
 ReferenceUiText.RefreshCitationsUpToDate	الاستشهادات المتولدة وقايمة المراجع مطابقة أصلًا لستايل المشروع ولترتيب القراية بتاع الكتاب.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	نظام الترقيم ما بقا�
 ReferencesErrors.ReferenceSystemsChanged	أنظمة الإحالة اتغيرت. افتحها تاني وجرّب من جديد.
 ReferencesErrors.SelectExistingCitationText	حدد نص الاستشهاد جوه فقرة واحدة، من غير ما تقسم تاج.
 ReferencesErrors.SelectQuotationText	حدد النص اللي عايز تقتبسه في مستند من ترتيب القراية في النسخة المتعدلة، من غير ما تقسم تاج.
+ReferencesErrors.UnsupportedCitationLibraryVersion	المشروع ده فيه بيانات استشهاد من BookProof أحدث (الصيغة ⁨{0}⁩؛ النسخة دي بتقرا لحد ⁨{1}⁩). علشان نحافظ على البيانات دي المشروع ما اتفتحش ولا اتغيّر. افتحه في BookProof أحدث.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	أنظمة الإحالة بتاعة المشروع بصيغة إصدار ⁨{0}⁩؛ ونسخة BookProof دي بتقرا إصدار ⁨{1}⁩. افتح المشروع في BookProof أحدث.
 ReferencesErrors.ReferenceParallelSameWork	الموازاة بتربط مقاطع من عملين مختلفين. لو عندك نظامين ترقيم لعمل واحد، أكّد تقابل بدلها.
 ReviewEngineErrors.ReviewBatchIsStale	دفعة المراجعة اللي وافقت عليها اتغيرت. عاين نطاقها الحالي تاني.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	ماقدرناش نوصل لـ API الويب 
 ZoteroUiText.ZoteroConnect	اتصل
 ZoteroUiText.ZoteroDisconnect	اقطع الاتصال
 ZoteroUiText.ZoteroCheckAgain	افحص تاني
+ZoteroUiText.ZoteroFieldAccessDate	تاريخ الدخول
+ZoteroUiText.ZoteroFieldIssue	العدد
+ZoteroUiText.ZoteroFieldPages	الصفحات
+ZoteroUiText.ZoteroFieldPublisher	الناشر
+ZoteroUiText.ZoteroFieldPublisherPlace	مكان النشر
+ZoteroUiText.ZoteroFieldSeries	السلسلة
+ZoteroUiText.ZoteroFieldSeriesNumber	الرقم في السلسلة
+ZoteroUiText.ZoteroFieldVolume	مجلد
 ZoteroUiText.ZoteroStatusChecking	بندوّر على Zotero في الكمبيوتر ده…
 ZoteroUiText.ZoteroStatusAvailable	Zotero شغال ومكتبته ينفع تتقري.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero مش شغال على الكمبيوتر ده.

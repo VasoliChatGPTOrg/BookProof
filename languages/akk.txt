@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Parṣu annû minût išdī u
 ReferenceUiText.CitationStylePreviewFailed	Tāmartu ul uktallam: {0}
 ReferenceUiText.CitationStyleUse	Leqê parṣi
 ReferenceUiText.CitationStyleChanged	Paraṣ nisḫi ša šipri inanna {0} šū. Šiṭir nisḫī ina iškāri ul ittakir.
+ReferenceUiText.ReferenceImportCompletes	Annīkiam balu ṭēm mūṣê ibašši, ina ṭuppi uštallam: {0}.
 ReferenceUiText.RefreshCitationsIntro	Nisḫī ša BookProof ibšimu u minût išdī bašimta ina {0} ({1}), ina sidir šasê ša iškāri ša inanna, tūrma išaṭṭar: mīnūšunu, ašrūšunu u zibbāt šanātīšunu iškāra ireddû. Šiṭir nisḫī raksūti u nisḫū bašmūtu ša tunakkiru kīma šaṭrū izzazzū. Mimma ul uttakkar adi barâ šanâ tašakkanu; ištēt epištu ša Turru utâršu šī.
 ReferenceUiText.RefreshCitationsSummary	Nukkurātu: {0}; ṭuppū: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Nisḫū u minût išdī bašmūtu itti paraṣ šipri u sidir šasê ša iškāri mitḫārūma.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Sidir ḫissāti ina šipri annî ul
 ReferencesErrors.ReferenceSystemsChanged	Ṭēm ašrī ittakir. Tūrma pitēšuma šanîš epuš.
 ReferencesErrors.SelectExistingCitationText	Šiṭir nisḫi ina libbi ištēn sadīri ṣabat; kunukka lā tanakkis.
 ReferencesErrors.SelectQuotationText	Šiṭra ana nisḫi ina ṭuppi gabarê ša sidir šasê ṣabat; kunukka lā tanakkis.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Šipru annû ṭēm šumāti ša BookProof eššim ukâl (šiknu {0}; annû adi {1} išassi). Ana naṣār ṭēmi šuāti šipru ul ippeti u ul innakir. Ina BookProof eššim pitēšu.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Ṭēm ašrī ša šipri ina pî {0} šaṭir; BookProof annû pâ {1} išassi. Šipra ina BookProof eššimma piti.
 ReferencesErrors.ReferenceParallelSameWork	Tuʾāmu šiṭrī ša iškārī šinā nakrūti irakkas. Ana sidrī ḫissāti šinā ša iškāri ištēn mitḫurta kīn.
 ReviewEngineErrors.ReviewBatchIsStale	Illat barê magirtu ittakir. Miṣirša ša inanna tūrma amur.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API šēti ša Zotero ul ikkaššad. Rikis š�
 ZoteroUiText.ZoteroConnect	Rakāsu
 ZoteroUiText.ZoteroDisconnect	Paṭāru
 ZoteroUiText.ZoteroCheckAgain	Šanîš sanāqu
+ZoteroUiText.ZoteroFieldAccessDate	ūm erēbi
+ZoteroUiText.ZoteroFieldIssue	ṭuppu
+ZoteroUiText.ZoteroFieldPages	pānū
+ZoteroUiText.ZoteroFieldPublisher	mušēṣû
+ZoteroUiText.ZoteroFieldPublisherPlace	ašar mūṣê
+ZoteroUiText.ZoteroFieldSeries	sidir iškārī
+ZoteroUiText.ZoteroFieldSeriesNumber	minût sidri
+ZoteroUiText.ZoteroFieldVolume	kammu
 ZoteroUiText.ZoteroStatusChecking	Zotero ina nēpeši annî ubtaʾʾa…
 ZoteroUiText.ZoteroStatusAvailable	Zotero illak u girginakkašu iššassi.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ina nēpeši annî ul illak.

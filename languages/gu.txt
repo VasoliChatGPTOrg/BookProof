@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	આ શૈલી ગ્રં
 ReferenceUiText.CitationStylePreviewFailed	પૂર્વાવલોકન રેન્ડર કરી શકાયું નહીં: {0}
 ReferenceUiText.CitationStyleUse	શૈલી વાપરો
 ReferenceUiText.CitationStyleChanged	પ્રોજેક્ટની ઉદ્ધરણ શૈલી હવે {0} છે. પુસ્તકમાં ઉદ્ધરણની ટેક્સ્ટ યથાવત્ છે.
+ReferenceUiText.ReferenceImportCompletes	પ્રકાશનની વિગતો વિના અહીં પહેલેથી છે, ફાઇલમાંથી પૂર્ણ થશે: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProofએ બનાવેલ ઉદ્ધરણો અને બનાવેલ ગ્રંથસૂચિને {0} ({1})માં, પુસ્તકના વર્તમાન વાંચનક્રમ પ્રમાણે ફરી રેન્ડર કરે છે, જેથી તેમના ક્રમાંક, સ્થાન અને વર્ષના પ્રત્યય પુસ્તકને અનુસરે. લિંક કરેલ ઉદ્ધરણની ટેક્સ્ટ અને તમે સંપાદિત કરેલ બનાવેલ ઉદ્ધરણો લખ્યા પ્રમાણે જ રહે છે. તમે રિફ્રેશ લાગુ કરો ત્યાં સુધી કંઈ બદલાતું નથી, અને તે એક જ પૂર્વવત્ કરી શકાય તેવો ફેરફાર છે.
 ReferenceUiText.RefreshCitationsSummary	ફેરફારો: {0}; દસ્તાવેજો: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	બનાવેલ ઉદ્ધરણો અને ગ્રંથસૂચિ પહેલેથી પ્રોજેક્ટની શૈલી અને પુસ્તકના વાંચનક્રમ સાથે મેળ ખાય છે.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	સંદર્ભ પદ્ધત�
 ReferencesErrors.ReferenceSystemsChanged	સંદર્ભ પ્રણાલીઓ બદલાઈ છે. તેમને ફરી ખોલો અને ફરી પ્રયાસ કરો.
 ReferencesErrors.SelectExistingCitationText	ઉદ્ધરણની ટેક્સ્ટ એક જ ફકરાની અંદર, ટૅગને તોડ્યા વિના પસંદ કરો.
 ReferencesErrors.SelectQuotationText	અવતરણ માટેની ટેક્સ્ટ વાંચનક્રમમાંના સંશોધિત દસ્તાવેજમાં, ટૅગને તોડ્યા વિના પસંદ કરો.
+ReferencesErrors.UnsupportedCitationLibraryVersion	આ પ્રોજેક્ટમાં નવા BookProof નો સંદર્ભ ડેટા છે (ફોર્મેટ {0}; આ આવૃત્તિ {1} સુધી વાંચે છે). તે ડેટાના રક્ષણ માટે પ્રોજેક્ટ ખોલ્યો કે બદલ્યો નથી. તેને નવા BookProof માં ખોલો.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	પ્રોજેક્ટની સંદર્ભ પ્રણાલીઓ ફૉર્મેટ વર્ઝન {0} વાપરે છે; આ BookProof વર્ઝન {1} વાંચે છે. પ્રોજેક્ટને વધુ નવા BookProofમાં ખોલો.
 ReferencesErrors.ReferenceParallelSameWork	સમાંતરતા બે જુદી કૃતિઓના અંશોને જોડે છે. એક જ કૃતિની બે પદ્ધતિઓ માટે તેને બદલે અનુરૂપતાની પુષ્ટિ કરો.
 ReviewEngineErrors.ReviewBatchIsStale	મંજૂર કરેલ સમીક્ષા બૅચ બદલાઈ છે. તેના વર્તમાન વ્યાપનું ફરી પૂર્વાવલોકન કરો.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero વેબ API સુધી પહોં
 ZoteroUiText.ZoteroConnect	કનેક્ટ કરો
 ZoteroUiText.ZoteroDisconnect	ડિસ્કનેક્ટ કરો
 ZoteroUiText.ZoteroCheckAgain	ફરી તપાસો
+ZoteroUiText.ZoteroFieldAccessDate	જોયાની તારીખ
+ZoteroUiText.ZoteroFieldIssue	અંક
+ZoteroUiText.ZoteroFieldPages	પૃષ્ઠો
+ZoteroUiText.ZoteroFieldPublisher	પ્રકાશક
+ZoteroUiText.ZoteroFieldPublisherPlace	પ્રકાશન સ્થળ
+ZoteroUiText.ZoteroFieldSeries	શ્રેણી
+ZoteroUiText.ZoteroFieldSeriesNumber	શ્રેણીમાં ક્રમાંક
+ZoteroUiText.ZoteroFieldVolume	ખંડ
 ZoteroUiText.ZoteroStatusChecking	આ કમ્પ્યુટર પર Zotero શોધાય છે…
 ZoteroUiText.ZoteroStatusAvailable	Zotero ચાલુ છે અને તેની લાઇબ્રેરી વાંચી શકાય છે.
 ZoteroUiText.ZoteroStatusNotRunning	આ કમ્પ્યુટર પર Zotero ચાલુ નથી.

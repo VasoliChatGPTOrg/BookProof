@@ -46,6 +46,15 @@ public sealed class ZoteroMetadataDialog : DialogView
         nameof( BibliographicMetadata.Issn ) => "ISSN",
         nameof( BibliographicMetadata.Language ) => ZoteroUiText.ZoteroFieldLanguage,
         nameof( BibliographicMetadata.Container ) => ZoteroUiText.ZoteroFieldContainer,
+        nameof( BibliographicMetadata.Publisher ) => ZoteroUiText.ZoteroFieldPublisher,
+        nameof( BibliographicMetadata.PublisherPlace ) => ZoteroUiText.ZoteroFieldPublisherPlace,
+        nameof( BibliographicMetadata.Volume ) => ZoteroUiText.ZoteroFieldVolume,
+        nameof( BibliographicMetadata.Issue ) => ZoteroUiText.ZoteroFieldIssue,
+        nameof( BibliographicMetadata.Pages ) => ZoteroUiText.ZoteroFieldPages,
+        nameof( BibliographicMetadata.Series ) => ZoteroUiText.ZoteroFieldSeries,
+        nameof( BibliographicMetadata.SeriesNumber ) => ZoteroUiText.ZoteroFieldSeriesNumber,
+        nameof( BibliographicMetadata.Url ) => "URL",
+        nameof( BibliographicMetadata.AccessDate ) => ZoteroUiText.ZoteroFieldAccessDate,
         nameof( BibliographicMetadata.Creators ) => ZoteroUiText.ZoteroFieldCreators,
         _ => ZoteroUiText.ZoteroFieldVersion
     };

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Dis style no get bibliography
 ReferenceUiText.CitationStylePreviewFailed	We no fit render di preview: {0}
 ReferenceUiText.CitationStyleUse	Use dis style
 ReferenceUiText.CitationStyleChanged	Di citation style of di project na {0} now. Citation text inside di book no change.
+ReferenceUiText.ReferenceImportCompletes	E don dey here without publication details, di file go complete am: {0}.
 ReferenceUiText.RefreshCitationsIntro	E go render again di citation dem wey BookProof make and di bibliography wey e make, for {0} ({1}), for di order to read wey di book get now, so dat dia number, position and year suffix go follow di book. Linked citation text and di citation dem wey you don edit go stay as dem write am. Nothing go change until you apply di refresh, wey be one edit wey you fit undo.
 ReferenceUiText.RefreshCitationsSummary	Change dem: {0}; document dem: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Di citation dem wey we make and di bibliography don already match di project style and di order to read of di book.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Di reference scheme no dey defined f
 ReferencesErrors.ReferenceSystemsChanged	Di reference system dem don change. Open dem again and try again.
 ReferencesErrors.SelectExistingCitationText	Select di citation text inside one paragraph, and no cut any tag.
 ReferencesErrors.SelectQuotationText	Select di text wey you wan quote for Revision document wey dey for di order to read, and no cut any tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Dis project get citation data from newer BookProof (format {0}; dis version dey read reach {1}). To protect dat data, we no open or change di project. Open am for newer BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Di reference system dem of di project dey use format version {0}; dis BookProof dey read version {1}. Open di project wit newer BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Parallel dey link passage dem of two different work. For two scheme of one work, confirm say dem match instead.
 ReviewEngineErrors.ReviewBatchIsStale	Di review batch wey you approve don change. See wetin e cover now first again.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	We no fit reach di Zotero web API. Check di in
 ZoteroUiText.ZoteroConnect	Connect am
 ZoteroUiText.ZoteroDisconnect	Disconnect am
 ZoteroUiText.ZoteroCheckAgain	Check am again
+ZoteroUiText.ZoteroFieldAccessDate	date wey you check am
+ZoteroUiText.ZoteroFieldIssue	issue
+ZoteroUiText.ZoteroFieldPages	page dem
+ZoteroUiText.ZoteroFieldPublisher	publisher
+ZoteroUiText.ZoteroFieldPublisherPlace	place wey dem publish am
+ZoteroUiText.ZoteroFieldSeries	series
+ZoteroUiText.ZoteroFieldSeriesNumber	number for di series
+ZoteroUiText.ZoteroFieldVolume	volume
 ZoteroUiText.ZoteroStatusChecking	We dey find Zotero for dis computer…
 ZoteroUiText.ZoteroStatusAvailable	Zotero dey run and we fit read im library.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero no dey run for dis computer.

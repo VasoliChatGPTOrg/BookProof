@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Ten styl nie definiuje biblio
 ReferenceUiText.CitationStylePreviewFailed	Nie udało się wyrenderować podglądu: {0}
 ReferenceUiText.CitationStyleUse	Użyj stylu
 ReferenceUiText.CitationStyleChanged	Styl cytowania projektu to teraz {0}. Tekst cytowań w książce pozostaje bez zmian.
+ReferenceUiText.ReferenceImportCompletes	Jest już tutaj bez danych o publikacji, zostanie uzupełnione z pliku: {0}.
 ReferenceUiText.RefreshCitationsIntro	Ponownie renderuje cytowania i bibliografię wygenerowane przez BookProof w stylu {0} ({1}), według bieżącej kolejności czytania książki, tak aby ich numery, pozycje i oznaczenia literowe przy roku odpowiadały książce. Tekst połączonych cytowań oraz ręcznie zmienione cytowania wygenerowane pozostają bez zmian. Nic się nie zmieni, dopóki nie zastosujesz odświeżenia, które jest jedną zmianą, którą można cofnąć.
 ReferenceUiText.RefreshCitationsSummary	Zmiany: {0}; dokumenty: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Wygenerowane cytowania i bibliografia są już zgodne ze stylem projektu i kolejnością czytania książki.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Schemat odwołań nie jest już zdef
 ReferencesErrors.ReferenceSystemsChanged	Systemy odwołań uległy zmianie. Otwórz je ponownie i spróbuj jeszcze raz.
 ReferencesErrors.SelectExistingCitationText	Zaznacz tekst cytowania wewnątrz jednego akapitu, nie rozdzielając tagu.
 ReferencesErrors.SelectQuotationText	Zaznacz tekst do zacytowania w dokumencie wersji poprawionej należącym do kolejności czytania, nie rozdzielając tagu.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Ten projekt zawiera dane cytowań z nowszego BookProof (format {0}; ta wersja czyta do {1}). Aby chronić te dane, projekt nie został otwarty ani zmieniony. Otwórz go w nowszym BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Systemy odwołań projektu używają formatu w wersji {0}; ten program BookProof odczytuje wersję {1}. Otwórz projekt w nowszej wersji programu BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Paralela łączy fragmenty dwóch różnych dzieł. Dla dwóch schematów jednego dzieła potwierdź odpowiedniość.
 ReviewEngineErrors.ReviewBatchIsStale	Zaakceptowana grupa zmian jest już inna. Ponownie wyświetl podgląd jej bieżącego zakresu.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Nie można nawiązać połączenia z web API Z
 ZoteroUiText.ZoteroConnect	Połącz
 ZoteroUiText.ZoteroDisconnect	Rozłącz
 ZoteroUiText.ZoteroCheckAgain	Sprawdź ponownie
+ZoteroUiText.ZoteroFieldAccessDate	data dostępu
+ZoteroUiText.ZoteroFieldIssue	numer
+ZoteroUiText.ZoteroFieldPages	strony
+ZoteroUiText.ZoteroFieldPublisher	wydawca
+ZoteroUiText.ZoteroFieldPublisherPlace	miejsce wydania
+ZoteroUiText.ZoteroFieldSeries	seria
+ZoteroUiText.ZoteroFieldSeriesNumber	numer w serii
+ZoteroUiText.ZoteroFieldVolume	tom
 ZoteroUiText.ZoteroStatusChecking	Wyszukiwanie Zotero na tym komputerze…
 ZoteroUiText.ZoteroStatusAvailable	Zotero działa i można odczytać jego bibliotekę.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero nie jest uruchomione na tym komputerze.

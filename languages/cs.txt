@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Tento styl nedefinuje bibliog
 ReferenceUiText.CitationStylePreviewFailed	Náhled se nepodařilo vykreslit: {0}
 ReferenceUiText.CitationStyleUse	Použít styl
 ReferenceUiText.CitationStyleChanged	Citační styl projektu je nyní {0}. Text citací v knize je beze změny.
+ReferenceUiText.ReferenceImportCompletes	Už je zde bez údajů o vydání, doplní se ze souboru: {0}.
 ReferenceUiText.RefreshCitationsIntro	Znovu vykreslí citace a bibliografii vytvořené programem BookProof ve stylu {0} ({1}) podle aktuálního pořadí čtení knihy, takže jejich čísla, pozice a přípony roků odpovídají knize. Text propojených citací a vytvořené citace, které jste upravili, zůstávají, jak jsou zapsány. Dokud obnovení nepoužijete, nic se nezmění; jde o jednu úpravu, kterou lze vrátit.
 ReferenceUiText.RefreshCitationsSummary	Změny: {0}; dokumenty: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Vytvořené citace a bibliografie už odpovídají stylu projektu a pořadí čtení knihy.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Referenční schéma už v tomto pro
 ReferencesErrors.ReferenceSystemsChanged	Referenční systémy se změnily. Otevřete je znovu a opakujte akci.
 ReferencesErrors.SelectExistingCitationText	Vyberte text citace uvnitř jednoho odstavce tak, abyste nerozdělili tag.
 ReferencesErrors.SelectQuotationText	Vyberte text k citování v dokumentu revize z pořadí čtení tak, abyste nerozdělili tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Tento projekt obsahuje citační data novější verze BookProof (formát {0}; tato verze čte nejvýše {1}). Kvůli ochraně těchto dat nebyl projekt otevřen ani změněn. Otevřete jej v novější verzi BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Referenční systémy projektu používají formát verze {0}; tento BookProof čte verzi {1}. Otevřete projekt v novější verzi BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Paralela propojuje místa dvou různých děl. Pro dvě schémata jednoho díla potvrďte souvztažnost.
 ReviewEngineErrors.ReviewBatchIsStale	Schválená dávka kontroly se změnila. Zobrazte znovu náhled jejího aktuálního rozsahu.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Webové API Zotero není dosažitelné. Zkontr
 ZoteroUiText.ZoteroConnect	Připojit
 ZoteroUiText.ZoteroDisconnect	Odpojit
 ZoteroUiText.ZoteroCheckAgain	Zkontrolovat znovu
+ZoteroUiText.ZoteroFieldAccessDate	datum přístupu
+ZoteroUiText.ZoteroFieldIssue	číslo
+ZoteroUiText.ZoteroFieldPages	stránky
+ZoteroUiText.ZoteroFieldPublisher	nakladatel
+ZoteroUiText.ZoteroFieldPublisherPlace	místo vydání
+ZoteroUiText.ZoteroFieldSeries	série
+ZoteroUiText.ZoteroFieldSeriesNumber	číslo v sérii
+ZoteroUiText.ZoteroFieldVolume	svazek
 ZoteroUiText.ZoteroStatusChecking	Hledá se Zotero na tomto počítači…
 ZoteroUiText.ZoteroStatusAvailable	Zotero běží a jeho knihovnu lze číst.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero na tomto počítači neběží.

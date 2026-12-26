@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Си оутварь не оп
 ReferenceUiText.CitationStylePreviewFailed	Прѣдъзьрѣніѥ не може бꙑти изложено: {0}
 ReferenceUiText.CitationStyleUse	Пріѩти оутварь
 ReferenceUiText.CitationStyleChanged	Оутварь съвѣдѣтельствъ дѣла нꙑнѣ ѥстъ {0}. Писаніѥ съвѣдѣтельствъ въ кънигахъ не измѣни сѧ.
+ReferenceUiText.ReferenceImportCompletes	Оуже сьде ѥстъ без повѣсти о изданіи, испльнитъ сѧ отъ кънигꙑ: {0}.
 ReferenceUiText.RefreshCitationsIntro	Пакꙑ излагаѥтъ съвѣдѣтельства, ꙗже BookProof сътвори, и сътворенꙑи съписъ кънигъ оутваріѭ {0} ({1}), по нꙑнѣшьнюѥмоу чиноу чьтеніꙗ, да числа, мѣста и писмена при лѣтѣхъ послѣдоуѭтъ кънигамъ. Съвѧзаноѥ писаніѥ и съвѣдѣтельства, ꙗже тꙑ исправи, прѣбꙑваѭтъ ꙗкоже сѫтъ писана. Ничьтоже не измѣнитъ сѧ, доньдеже не съврьшиши обновленіꙗ, ѥже ѥстъ ѥдино дѣꙗніѥ.
 ReferenceUiText.RefreshCitationsSummary	Измѣненіꙗ: {0}; грамотꙑ: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Сътворена съвѣдѣтельства и съписъ кънигъ оуже съвъпадаѭтъ съ оутваріѭ дѣла и съ чиномь чьтеніꙗ кънигъ.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Сего чина оуже нѣст�
 ReferencesErrors.ReferenceSystemsChanged	Чини оуказаніи измѣнишѧ сѧ. Отврьзи ꙗ пакꙑ и искоуси пакꙑ.
 ReferencesErrors.SelectExistingCitationText	Избери писаніѥ съвѣдѣтельства въ ѥдиномь отъдѣлѣ, не раздѣлꙗѩ знаменіꙗ.
 ReferencesErrors.SelectQuotationText	Избери писаніѥ, ѥже приведеши, въ грамотѣ исправленаѥго отъ чина чьтеніꙗ, не раздѣлꙗѩ знаменіꙗ.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Се дѣло иматъ съвѣдѣтельства новѣишаго BookProof (образъ {0}; сь чьтетъ до {1}). Да съхранѧтъ сѧ та, дѣло не бꙑстъ отврьсто ни измѣнено. Отврьзи ѥ въ новѣишемь BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Чини оуказаніи сего дѣла имѫтъ изводъ {0}; сь BookProof чьтетъ изводъ {1}. Отврьзи дѣло въ новѣишиимь BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Подобіѥ съвѧзаѥтъ мѣста дъвою различьноу съписанію. Дъвѣма чинома ѥдиного съписаніꙗ оутврьди съотвѣтьствіѥ.
 ReviewEngineErrors.ReviewBatchIsStale	Пріѩтꙑи съборъ расмотреніꙗ измѣни сѧ. Прѣдъзьри пакꙑ нꙑнѣшьнѫѭ ѥго область.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API мрѣжѧ Zotero недостижьнъ �
 ZoteroUiText.ZoteroConnect	Съѥдинити
 ZoteroUiText.ZoteroDisconnect	Разлѫчити
 ZoteroUiText.ZoteroCheckAgain	Пакꙑ испꙑтати
+ZoteroUiText.ZoteroFieldAccessDate	дьнь приступа
+ZoteroUiText.ZoteroFieldIssue	чисмѧ
+ZoteroUiText.ZoteroFieldPages	страницѧ
+ZoteroUiText.ZoteroFieldPublisher	издатель
+ZoteroUiText.ZoteroFieldPublisherPlace	мѣсто изданіꙗ
+ZoteroUiText.ZoteroFieldSeries	рѧдъ кънигъ
+ZoteroUiText.ZoteroFieldSeriesNumber	число въ рѧдѣ
+ZoteroUiText.ZoteroFieldVolume	томъ
 ZoteroUiText.ZoteroStatusChecking	Ищетъ сѧ Zotero на семь съсѫдѣ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero дѣѥтъ, и кънижьница ѥго можетъ бꙑти чьтена.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero не дѣѥтъ на семь съсѫдѣ.

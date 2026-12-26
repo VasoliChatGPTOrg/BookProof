@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	このスタイルは参考�
 ReferenceUiText.CitationStylePreviewFailed	プレビューを整形できませんでした：{0}
 ReferenceUiText.CitationStyleUse	スタイルを使用
 ReferenceUiText.CitationStyleChanged	プロジェクトの引用スタイルを{0}に変更しました。書籍内の引用テキストは変更されていません。
+ReferenceUiText.ReferenceImportCompletes	出版情報なしですでに存在します。ファイルから補完されます: {0}。
 ReferenceUiText.RefreshCitationsIntro	BookProofが生成した引用と参考文献一覧を、書籍の現在の読み順に従って{0}（{1}）で整形し直し、番号、位置、年の添え字を書籍に合わせます。リンク済みの引用テキストと、編集した生成済みの引用は、そのまま残ります。更新を適用するまで何も変更されません。適用は、元に戻せる1回の編集になります。
 ReferenceUiText.RefreshCitationsSummary	変更：{0}件、文書：{1}個。
 ReferenceUiText.RefreshCitationsUpToDate	生成済みの引用と参考文献一覧は、すでにプロジェクトのスタイルと書籍の読み順に一致しています。
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	この参照体系は、このプロ
 ReferencesErrors.ReferenceSystemsChanged	参照体系が変更されました。開き直してからやり直してください。
 ReferencesErrors.SelectExistingCitationText	タグを分断せずに、1つの段落内で引用テキストを選択してください。
 ReferencesErrors.SelectQuotationText	タグを分断せずに、読み順に含まれる改訂版の文書で、引用するテキストを選択してください。
+ReferencesErrors.UnsupportedCitationLibraryVersion	このプロジェクトには、より新しい BookProof の引用データが含まれています (形式 {0}、このバージョンは {1} まで読み取れます)。データを保護するため、プロジェクトは開かれず、変更もされていません。より新しい BookProof で開いてください。
 ReferencesErrors.UnsupportedReferenceSystemsVersion	プロジェクトの参照体系は形式バージョン{0}ですが、このBookProofが読み取れるのはバージョン{1}です。新しいバージョンのBookProofでプロジェクトを開いてください。
 ReferencesErrors.ReferenceParallelSameWork	並行箇所は、異なる2つの著作の文章を結び付けます。同じ著作の2つの体系については、代わりに対応関係を確定してください。
 ReviewEngineErrors.ReviewBatchIsStale	承認した一括確認の内容が変わりました。現在の対象範囲をもう一度プレビューしてください。
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero Web APIに接続できません。イ�
 ZoteroUiText.ZoteroConnect	接続
 ZoteroUiText.ZoteroDisconnect	切断
 ZoteroUiText.ZoteroCheckAgain	再確認
+ZoteroUiText.ZoteroFieldAccessDate	アクセス日
+ZoteroUiText.ZoteroFieldIssue	号
+ZoteroUiText.ZoteroFieldPages	ページ
+ZoteroUiText.ZoteroFieldPublisher	出版社
+ZoteroUiText.ZoteroFieldPublisherPlace	出版地
+ZoteroUiText.ZoteroFieldSeries	シリーズ
+ZoteroUiText.ZoteroFieldSeriesNumber	シリーズ内の番号
+ZoteroUiText.ZoteroFieldVolume	巻
 ZoteroUiText.ZoteroStatusChecking	このコンピューターでZoteroを探しています…
 ZoteroUiText.ZoteroStatusAvailable	Zoteroは起動しており、ライブラリを読み取れます。
 ZoteroUiText.ZoteroStatusNotRunning	このコンピューターでZoteroが起動していません。

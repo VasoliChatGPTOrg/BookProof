@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Este estilo não define bibli
 ReferenceUiText.CitationStylePreviewFailed	Não foi possível renderizar a prévia: {0}
 ReferenceUiText.CitationStyleUse	Usar estilo
 ReferenceUiText.CitationStyleChanged	O estilo de citação do projeto agora é {0}. O texto das citações no livro não foi alterado.
+ReferenceUiText.ReferenceImportCompletes	Já está aqui sem detalhes de publicação; será completado a partir do arquivo: {0}.
 ReferenceUiText.RefreshCitationsIntro	Renderiza novamente em {0} ({1}) as citações geradas pelo BookProof e a bibliografia gerada, na ordem de leitura atual do livro, para que números, posições e sufixos de ano acompanhem o livro. O texto de citações vinculadas e as citações geradas que você editou permanecem como estão. Nada muda até que você aplique a atualização, que é uma única edição que pode ser desfeita.
 ReferenceUiText.RefreshCitationsSummary	Alterações: {0}; documentos: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	As citações e a bibliografia geradas já correspondem ao estilo do projeto e à ordem de leitura do livro.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	O esquema de referência não está 
 ReferencesErrors.ReferenceSystemsChanged	Os sistemas de referência mudaram. Abra-os novamente e tente outra vez.
 ReferencesErrors.SelectExistingCitationText	Selecione o texto da citação dentro de um único parágrafo, sem dividir uma tag.
 ReferencesErrors.SelectQuotationText	Selecione o texto a citar em um documento da Revisão que esteja na ordem de leitura, sem dividir uma tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Este projeto contém dados de citação de um BookProof mais recente (formato {0}; esta versão lê até {1}). Para proteger esses dados, o projeto não foi aberto nem alterado. Abra-o em um BookProof mais recente.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Os sistemas de referência do projeto usam a versão de formato {0}; este BookProof lê a versão {1}. Abra o projeto em um BookProof mais recente.
 ReferencesErrors.ReferenceParallelSameWork	Um paralelo liga passagens de duas obras diferentes. Para dois esquemas de uma mesma obra, confirme uma correspondência.
 ReviewEngineErrors.ReviewBatchIsStale	O lote de conferência aprovado mudou. Gere novamente a prévia do escopo atual.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Não é possível acessar a API da web do Zote
 ZoteroUiText.ZoteroConnect	Conectar
 ZoteroUiText.ZoteroDisconnect	Desconectar
 ZoteroUiText.ZoteroCheckAgain	Verificar novamente
+ZoteroUiText.ZoteroFieldAccessDate	data de acesso
+ZoteroUiText.ZoteroFieldIssue	número
+ZoteroUiText.ZoteroFieldPages	páginas
+ZoteroUiText.ZoteroFieldPublisher	editora
+ZoteroUiText.ZoteroFieldPublisherPlace	local de publicação
+ZoteroUiText.ZoteroFieldSeries	série
+ZoteroUiText.ZoteroFieldSeriesNumber	número na série
+ZoteroUiText.ZoteroFieldVolume	volume
 ZoteroUiText.ZoteroStatusChecking	Procurando o Zotero neste computador…
 ZoteroUiText.ZoteroStatusAvailable	O Zotero está em execução e a biblioteca dele pode ser lida.
 ZoteroUiText.ZoteroStatusNotRunning	O Zotero não está em execução neste computador.
