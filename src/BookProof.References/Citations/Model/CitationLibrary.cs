@@ -80,7 +80,7 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
     [ JsonRequired ]
     public int SchemaVersion
     {
-        get => _unsupportedVersion ?? ( !Items.IsDefault && Items.Any( item => item?.Metadata?.StatesPublication == true ) ? CurrentVersion : FirstVersion );
+        get => _unsupportedVersion ?? ( !Items.IsDefault && Items.Any( item => item is { Metadata.StatesPublication: true } ) ? CurrentVersion : FirstVersion );
         init => _unsupportedVersion = value is >= FirstVersion and <= CurrentVersion ? null : value;
     }
 
