@@ -18,6 +18,8 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
     <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
+    <!-- The tab shows the application's own mark; without one, browsers ask the site for a favicon it does not have. -->
+    <Content Include="../BookProof.App/Assets/Brand/bookproof.svg" Link="wwwroot/bookproof.svg" />
   </ItemGroup>
   <!-- #567: the print engine runs in the browser interpreter, which throws InvalidProgramException on the PeachPDF fork's
        runtime-async methods. References that arrive transitively drop AdditionalProperties, so this head names every fork

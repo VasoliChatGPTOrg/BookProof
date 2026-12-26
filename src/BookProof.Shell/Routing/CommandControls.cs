@@ -33,7 +33,8 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
         button.VerticalAlignment = VerticalAlignment.Center;
         button.Classes.Add( StudioClasses.CommandSurface );
         button.Classes.Add( primary ? StudioClasses.Primary : StudioClasses.Command );
-        var tone = command?.Tone switch
+        // A primary button is filled with the accent, so a tone would hide its icon.
+        var tone = primary ? null : command?.Tone switch
         {
             CommandTone.Accent => StudioClasses.AccentCommand,
             CommandTone.Success => StudioClasses.SuccessCommand,

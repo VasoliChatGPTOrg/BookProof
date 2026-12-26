@@ -61,6 +61,46 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         view.Close();
     }
 
+    internal void WidenedRibbon( int width, int height, bool demo )
+    {
+        const int WideWidth = 1440;
+        const int WideHeight = 900;
+        var ( wide, _, expected ) = Open( WideWidth, WideHeight, demo: demo );
+        var commands = RibbonCommands( expected );
+        wide.Close();
+        Assert.NotEmpty( commands );
+
+        var ( view, _, studio ) = Open( width, height, demo: demo );
+        view.Width = WideWidth;
+        view.Height = WideHeight;
+        var idle = studio.WhenIdleAsync();
+        Wait( () => idle );
+        Settle( view );
+        report?.Add( view, "single-view-widened-" + ( demo ? "demo-" : "empty-" ) + width, "single-view", "light" );
+        Assert.Equal( commands, RibbonCommands( studio ) );
+        view.Close();
+    }
+
+    /// <summary>The ribbon's visible command buttons with their sizes and the colours of their icons.</summary>
+    private static string[] RibbonCommands( StudioWindow studio ) =>
+    [
+        .. studio.Ribbon.GetVisualDescendants()
+            .OfType<Button>()
+            .Where( button => button.IsEffectivelyVisible && button.Tag is string )
+            .Select( button => button.Tag + " " + button.Bounds.Size + " " +
+                string.Join( ",", button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( icon => icon.Stroke?.ToString() ) ) )
+    ];
+
+    internal void PrimaryIcon()
+    {
+        var ( view, _, studio ) = Open( 1440, 900, demo: false );
+        var open = studio.GetVisualDescendants().OfType<Button>().Single( button => button.IsEffectivelyVisible && button.Classes.Contains( StudioClasses.Primary ) );
+        var icon = open.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
+        Assert.True( studio.TryFindResource( "Studio.OnPrimary", studio.ActualThemeVariant, out var ink ) );
+        Assert.Same( ink, icon.Stroke );
+        view.Close();
+    }
+
     internal void InViewDialog()
     {
         var ( view, host, studio ) = Open( 800, 1280 );
@@ -286,10 +326,10 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
     }
 
     private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height, bool touch = false,
-        Func<SingleViewHost>? create = null )
+        Func<SingleViewHost>? create = null, bool demo = true )
     {
         // The same entry point the browser, Android and iOS heads use.
-        BookProofApp.StartupArguments = [ "--demo" ];
+        BookProofApp.StartupArguments = demo ? [ "--demo" ] : [];
         var host = ( create ?? BookProofApp.CreateSingleView )();
         host.TouchInput = touch;
         var view = new Avalonia.Controls.Window

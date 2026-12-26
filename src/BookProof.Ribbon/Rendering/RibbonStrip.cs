@@ -256,10 +256,22 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         }
     }
 
+    /// <summary>
+    /// Commands of a collapsed group join the group while they are measured. Outside the window they would take the styles of the
+    /// bare Fluent theme and keep them once the group shows them again: wide grey buttons without icons (#573).
+    /// </summary>
     private double MeasureCommands()
     {
+        var shown = Child;
+        if ( _full.Parent is null )
+        {
+            Child = _full;
+        }
+
         _full.Measure( Avalonia.Size.Infinity );
-        return Math.Ceiling( _full.DesiredSize.Width + Padding.Left + Padding.Right + BorderThickness.Right );
+        var width = Math.Ceiling( _full.DesiredSize.Width + Padding.Left + Padding.Right + BorderThickness.Right );
+        Child = shown;
+        return width;
     }
 
     private double MeasureFullCommands()
