@@ -116,7 +116,7 @@ internal static class CatalogMove
                     .ToList();
                 if ( edits.Count == 0 )
                     continue;
-                if ( !Imports( unit, ns ) && !GlobalImport( file, ns ) && !unit.Members.OfType<BaseNamespaceDeclarationSyntax>().Any( item => item.Name.ToString() == ns ) )
+                if ( !Imports( unit, ns ) && !GlobalImport( file, ns ) && unit.Members.OfType<BaseNamespaceDeclarationSyntax>().All( item => item.Name.ToString() != ns ) )
                 {
                     var line = unit.Usings.LastOrDefault( item => item.GlobalKeyword.IsKind( SyntaxKind.GlobalKeyword ) )?.FullSpan.End ?? 0;
                     var newline = text.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n" : "\n";

@@ -59,8 +59,8 @@ internal sealed class CommandEvidence
         {
             if ( literal.Token.Value is not string id || id.Length == 0 || id.Any( c => !char.IsAsciiLetterLower( c ) && !char.IsAsciiDigit( c ) && c != '-' ) )
                 continue;
-            if ( literal.Parent?.Parent is SubpatternSyntax column && column.Parent is PositionalPatternClauseSyntax tuple
-                && tuple.Parent?.Parent is ListPatternSyntax && tuple.Subpatterns.IndexOf( column ) != 0 )
+            if ( literal.Parent?.Parent is SubpatternSyntax { Parent: PositionalPatternClauseSyntax { Parent.Parent: ListPatternSyntax } tuple } column
+                && tuple.Subpatterns.IndexOf( column ) != 0 )
                 continue;
             yield return id;
         }

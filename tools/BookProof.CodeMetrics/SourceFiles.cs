@@ -22,13 +22,7 @@ internal sealed class TextTotals
                 NonblankLines ++;
             }
         }
-        foreach ( var rune in text.EnumerateRunes() )
-        {
-            if ( !Rune.IsWhiteSpace( rune ) )
-            {
-                NonwhitespaceCharacters ++;
-            }
-        }
+        NonwhitespaceCharacters += text.EnumerateRunes().Count( rune => !Rune.IsWhiteSpace( rune ) );
     }
 }
 
@@ -116,11 +110,7 @@ internal static class SourceFiles
         }
         var data = new byte[ int.Parse( size, CultureInfo.InvariantCulture ) ];
         output.ReadExactly( data );
-        if ( output.ReadByte() != '\n' )
-        {
-            throw new InvalidDataException( "Incomplete Git blob." );
-        }
-        return data;
+        return output.ReadByte() == '\n' ? data : throw new InvalidDataException( "Incomplete Git blob." );
     }
 
     private static Process Git( string root, params string[] arguments )

@@ -74,14 +74,13 @@ internal static class CloneCheck
         {
             Console.WriteLine( $"{stale} listed clones were removed or shrank. Run CodeMetrics clones --write." );
         }
-        if ( write )
-        {
-            var kept = regions.Where( ( _, i ) => accept || !added.Contains( i ) ).Select( region => region.Entry ).ToArray();
-            Directory.CreateDirectory( Path.GetDirectoryName( path )! );
-            File.WriteAllText( path, JsonSerializer.Serialize( kept, Json.CloneEntryArray ) + "\n" );
-            return accept || added.Count == 0;
-        }
-        return unmatched.Length == 0 && stale == 0;
+        if ( !write )
+            return unmatched.Length == 0 && stale == 0;
+
+        var kept = regions.Where( ( _, i ) => accept || !added.Contains( i ) ).Select( region => region.Entry ).ToArray();
+        Directory.CreateDirectory( Path.GetDirectoryName( path )! );
+        File.WriteAllText( path, JsonSerializer.Serialize( kept, Json.CloneEntryArray ) + "\n" );
+        return accept || added.Count == 0;
     }
 
     private sealed record Source( string Path, int[] Tokens, int[] Lines );
@@ -183,12 +182,12 @@ internal static class CloneCheck
     {
         var text = SourceText.From( File.ReadAllText( Path.Combine( root, path ) ) );
         var tree = EditionSyntax.Parse( text );
-        var reader = new Tokens( text, ids );
+        var reader = new TokenReader( text, ids );
         reader.Visit( tree );
-        return new Source( path, reader.Values.ToArray(), reader.Lines.ToArray() );
+        return new Source( path, [ .. reader.Values ], [ .. reader.Lines ] );
     }
 
-    private sealed class Tokens( SourceText text, Dictionary<string, int> ids ) : CSharpSyntaxWalker( SyntaxWalkerDepth.Token )
+    private sealed class TokenReader( SourceText text, Dictionary<string, int> ids ) : CSharpSyntaxWalker( SyntaxWalkerDepth.Token )
     {
         internal List<int> Values { get; } = [];
         internal List<int> Lines { get; } = [];
@@ -203,8 +202,8 @@ internal static class CloneCheck
         {
             if ( token.IsMissing || token.Span.IsEmpty )
                 return;
-            if ( token.IsKind( SyntaxKind.DotToken ) && token.Parent is MemberBindingExpressionSyntax &&
-                token.SpanStart > 0 && text[ token.SpanStart - 1 ] == '?' )
+            if ( token.IsKind( SyntaxKind.DotToken ) && token is { Parent: MemberBindingExpressionSyntax, SpanStart: > 0 } &&
+                text[ token.SpanStart - 1 ] == '?' )
                 return;
             var value = token.Kind() switch
             {
