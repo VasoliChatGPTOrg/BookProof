@@ -175,7 +175,8 @@ public sealed partial class ReadingSuite() : ModuleBookFixture<ServiceProvider>(
             BookSide.Original );
     }
 
-    // #437 (8ee06a55). Previewing a relocated row does not move it until the user navigates.
+    // #437 (8ee06a55). Previewing a relocated row does not move it until the user navigates. The second copy stands after the marked passage,
+    // because a mark no longer goes over to a copy that is written before it (#438).
     [ Fact( DisplayName = "Only unique movement updates an anchor and only once" ) ]
     public async Task UniqueMovement()
     {
@@ -191,9 +192,10 @@ public sealed partial class ReadingSuite() : ModuleBookFixture<ServiceProvider>(
             var moved = session.Workspace.Bookmarks.Single();
             Assert.True( target.IsCurrent() && moved.Offset == mark.Offset + 5 && moved.Id == mark.Id );
             Assert.True( view.Locate( moved )?.Place.State == BookmarkState.Exact && session.ChangeVersion == version + 1 );
-            session.UpdateDraft( buffer, source.Replace( Passage, Passage + " " + Passage, StringComparison.Ordinal ) );
+            session.UpdateDraft( buffer, source.Replace( Passage, "text " + Passage + " " + Passage, StringComparison.Ordinal ) );
+            session.UpdateDraft( buffer, source.Replace( Passage, "text text " + Passage + " " + Passage, StringComparison.Ordinal ) );
             var ambiguous = session.ChangeVersion;
-            Assert.True( view.Locate( moved )?.Place == new BookmarkPlace( BookmarkState.Ambiguous, mark.Offset, mark.Length ) );
+            Assert.True( view.Locate( moved )?.Place == new BookmarkPlace( BookmarkState.Ambiguous, mark.Offset + 10, mark.Length ) );
             Assert.True( session.ChangeVersion == ambiguous );
             session.UpdateDraft( buffer, source.Replace( Passage, "Gone", StringComparison.Ordinal ) );
             var missing = session.ChangeVersion;
