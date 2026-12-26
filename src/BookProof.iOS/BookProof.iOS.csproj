@@ -9,8 +9,6 @@
     <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
     <ApplicationId>org.bookproof.app</ApplicationId>
     <ApplicationTitle>BookProof</ApplicationTitle>
-    <!-- The mark of Assets/Brand/bookproof.svg as Assets.xcassets/AppIcon.appiconset, which an upload needs (#518). -->
-    <AppIcon>AppIcon</AppIcon>
     <ApplicationVersion>1</ApplicationVersion>
   </PropertyGroup>
   <!-- #691. Exercise trimming in both Release simulator smoke tests. Keep diagnostic builds untrimmed. -->

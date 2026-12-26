@@ -285,12 +285,11 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
         static ( string Path, string Source )[] Contents( Book book ) => [ .. book.Documents.Select( document => ( document.Path, document.Serialize() ) ) ];
     }
 
-    private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height, bool touch = false,
-        Func<SingleViewHost>? create = null )
+    private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height, bool touch = false )
     {
         // The same entry point the browser, Android and iOS heads use.
         BookProofApp.StartupArguments = [ "--demo" ];
-        var host = ( create ?? BookProofApp.CreateSingleView )();
+        var host = BookProofApp.CreateSingleView();
         host.TouchInput = touch;
         var view = new Avalonia.Controls.Window
         {

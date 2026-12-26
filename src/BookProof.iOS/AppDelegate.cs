@@ -19,26 +19,6 @@ internal static class Program
     {
         // The smoke check edits, exports and reopens the demo, so it always starts with it (#575).
         BookProofApp.StartupArguments = args.Contains( "--smoke" ) ? [ "--demo", "--smoke" ] : args.Contains( "--demo" ) ? [ "--demo" ] : [];
-        BookProofApp.KeepRunning = KeepRunning;
         UIApplication.Main( args, null, typeof( AppDelegate ) );
-    }
-
-    /// <summary>iOS suspends an application as soon as it leaves the screen, unless the application asks for the time to finish.</summary>
-    private static void KeepRunning( Task work )
-    {
-        var application = UIApplication.SharedApplication;
-        var permission = UIApplication.BackgroundTaskInvalid;
-        permission = application.BeginBackgroundTask( End );
-        work.GetAwaiter().OnCompleted( End );
-        return;
-
-        // The system calls this too when its time is over, and wants every permission returned once.
-        void End()
-        {
-            if ( permission == UIApplication.BackgroundTaskInvalid )
-                return;
-            application.EndBackgroundTask( permission );
-            permission = UIApplication.BackgroundTaskInvalid;
-        }
     }
 }

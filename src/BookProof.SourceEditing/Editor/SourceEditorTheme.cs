@@ -28,11 +28,9 @@ public static class SourceEditorTheme
 
         UpdateSyntax();
         owner.ActualThemeVariantChanged += ThemeChanged;
-        owner.AttachedToLogicalTree += ThemeChanged;
         releaseWith( () =>
         {
             owner.ActualThemeVariantChanged -= ThemeChanged;
-            owner.AttachedToLogicalTree -= ThemeChanged;
             foreach ( var binding in bindings )
             {
                 binding.Dispose();
@@ -53,13 +51,6 @@ public static class SourceEditorTheme
             editor.SyntaxHighlighting = SourceSyntax.Get( language, palette );
         }
 
-        // A view that leaves an Android activity has no theme and no resources until the next activity shows it (#518).
-        void ThemeChanged( object? sender, EventArgs args )
-        {
-            if ( owner.FindResource( owner.ActualThemeVariant, "Studio.Syntax.Text" ) is IBrush )
-            {
-                UpdateSyntax();
-            }
-        }
+        void ThemeChanged( object? sender, EventArgs args ) => UpdateSyntax();
     }
 }

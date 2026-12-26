@@ -214,13 +214,6 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   All three heads keep the messages of .NET (`UseSystemResourceKeys=false`, #521), because the interface translates the
   reasons of errors from them. The WebAssembly and Android SDKs would replace the messages by keys. The build grows by
   these texts, which has not been measured, and the default of the iOS SDK has not been checked.
-- **A new Android activity (#518).** The activity stays when the person turns the device or changes the language, the
-  font size or the display size of the system. For other changes, such as new colours of the system, Android destroys the
-  activity and creates another one. The new activity shows the view of the old one, so the workspace keeps its drafts,
-  reading positions and undo history. A paragraph that was open for editing in Design is closed.
-- **Leaving the screen (#518).** A phone may end an application in the background without a word. The workspace writes
-  its recovery version when the application leaves the screen instead of 15 seconds after the last edit, and iOS is
-  asked for the time to finish the file. The next start offers that version.
 - **Touch layouts (#573).** The view chooses a form factor from its size and input
   (`Shell/WorkspaceFormFactor.cs`): a touch screen is a tablet, a view narrower than 600 DIP (or a touch
   screen whose shorter side is) is a phone, and the desktop browser without touch keeps the desktop layout.
@@ -505,7 +498,7 @@ sources were read on 9 December 2026 and again, for the target API level, 16 KB 
 | Apps targeting API 35 or higher support 16 KB memory pages on 64-bit devices; updates that do not are refused from 1 February 2027 | [16 KB page sizes](https://developer.android.com/guide/practices/page-sizes) | Every bundled arm64 and x86_64 library has 16 KB (`0x4000`) ELF `LOAD` alignment: SkiaSharp 4.159.0, HarfBuzzSharp 15.0.0.100, PDFium 160.0.8193 and the .NET 11 and Android 37.2.65 runtime libraries, checked with `readelf -lW` in the NuGet and workload packs (the packs' 4 KB `libc`, `libm`, `libdl`, `liblog` and `libz` are link stubs for system libraries, which are not expected in the APK). The SDK zip-aligns to 16 KB (`AndroidZipAlignment=16`) | Met at the library level. The built APK was not checked with `zipalign -c -P 16` or for RELRO alignment, and the app has not run on a 16 KB device or emulator |
 | Apps with native code ship a 64-bit library for every 32-bit ABI | [64-bit support](https://developer.android.com/google/play/requirements/64-bit) | `android-arm64` and `android-x64` only, no 32-bit ABI | Met |
 | New apps are published as an Android App Bundle (since August 2021) | [App Bundle](https://developer.android.com/guide/app-bundle) | APK only (`AndroidPackageFormat=apk`) | Not met; an upload build would set `aab` |
-| A launcher icon | [Adaptive icons](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive) | The mark of `Assets/Brand/bookproof.svg` as a vector, which every launcher shapes and tints | Added with #518; not yet seen on a device |
+| The app has its own icon | — | `BookProof.Android` declares no icon, so Android shows its default one | Not met |
 | Release signing with an upload key | — | Debug-signed only | Not met; needs the owner's key and approval |
 
 Google also verifies the developers of apps that are installed outside Google Play. Since 30 September 2026 this protects
@@ -527,7 +520,7 @@ sideloaded APK of the workflow is debug-signed and registered to nobody. Registr
 |---|---|---|---|
 | Uploads are built with Xcode 26 or later and an iOS or iPadOS 26 SDK since 28 April 2026 | [Upcoming requirements](https://developer.apple.com/support/upcoming-requirements/) | The Xcode 27 release of the installed `ios` workload (27.3 in December 2026; the `ios` job of build.yml) | Met by the toolchain; no upload build exists |
 | iOS and iPadOS uploads target iOS 13 or later since 9 September 2026 | Same page | iOS 17.0 | Met |
-| Required-reason API use, including from third-party SDKs, is declared in a privacy manifest (`PrivacyInfo.xcprivacy`) since 1 May 2024 | Same page; [.NET guidance](https://github.com/dotnet/macios/blob/main/docs/apple-privacy-manifest.md) | `src/BookProof.iOS/Resources/PrivacyInfo.xcprivacy`, from the symbols of the pinned libraries: `stat`, `fstat` and `lstat` (.NET runtime, SkiaSharp, PDFium) for file times, `clock_gettime_nsec_np` (.NET runtime) for the time since the start, `statfs` and `fstatfs` (.NET runtime) for free space, and `UITextInputMode.activeInputModes` (Avalonia) for the keyboards. None of them reads `NSUserDefaults`. The application collects nothing | Declared with #518; no check reads it in the built application yet. Apple's own check runs only at an upload |
+| Required-reason API use, including from third-party SDKs, is declared in a privacy manifest (`PrivacyInfo.xcprivacy`) since 1 May 2024 | Same page; [.NET guidance](https://github.com/dotnet/macios/blob/main/docs/apple-privacy-manifest.md) | The app has no privacy manifest. On 23 December 2026 the imports of the pinned device libraries were read with `llvm-nm`: `libSystem.Native` uses `stat`, `fstat`, `lstat`, `statfs` and `fstatfs`; CoreCLR, PDFium and SkiaSharp use `stat` and `fstat`; HarfBuzz uses none of the listed functions. No package carries a manifest. The .NET guidance asks every app for the reasons C617.1 (file timestamp), 35F9.1 (system boot time) and E174.1 (disk space) | Not met; an upload build needs the manifest with at least these three reasons |
 | Listed third-party SDKs carry their own privacy manifest and signature | [Third-party SDK requirements](https://developer.apple.com/support/third-party-SDK-requirements/) | None of BookProof's native dependencies (SkiaSharp, HarfBuzz, PDFium) or .NET or Avalonia is on the list | Not applicable on 23 December 2026 |
-| The application carries its icon in an asset catalog | [App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons) | `Assets.xcassets/AppIcon.appiconset`, one opaque picture of 1024 pixels | Added with #518; not yet seen on a device |
+| The app has its own icon | — | `BookProof.iOS` has no asset catalog and names no icon | Not met |
 | A signed arm64 device build with a distribution certificate and provisioning profile | — | Simulator build only; signing needs the owner's identity | Not met; needs the owner's approval |

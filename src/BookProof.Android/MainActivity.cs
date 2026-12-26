@@ -9,7 +9,7 @@ using BookProofApp = Vipl.BookProof.App.App;
 namespace Vipl.BookProof.Android;
 
 /// <summary>Creates the application once per process and applies the bundled fonts.</summary>
-[ Application( Icon = "@mipmap/ic_launcher" ) ]
+[ Application ]
 public sealed class AndroidApp : AvaloniaAndroidApplication<BookProofApp>
 {
     public AndroidApp( IntPtr javaReference, JniHandleOwnership transfer )
@@ -26,10 +26,7 @@ public sealed class AndroidApp : AvaloniaAndroidApplication<BookProofApp>
     MainLauncher = true,
     // The view itself makes room for the keyboard. A view that the system resizes as well would lose the height twice and turn a tablet into a phone (#573).
     WindowSoftInputMode = global::Android.Views.SoftInput.AdjustNothing,
-    // Every change that the workspace can follow by itself. For any other one Android creates a new activity, which shows the same view (#518).
-    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode
-        | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation | ConfigChanges.Touchscreen | ConfigChanges.Locale | ConfigChanges.LayoutDirection
-        | ConfigChanges.FontScale | ConfigChanges.FontWeightAdjustment | ConfigChanges.Density ) ]
+    ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden ) ]
 public sealed class MainActivity : AvaloniaMainActivity
 {
     protected override void OnCreate( Bundle? savedInstanceState )

@@ -15,6 +15,9 @@ public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, 
 {
     private const int SummaryExcerptLength = 68;
 
+    /// <summary>The identity that earlier versions gave the same difference, when they cut it out elsewhere.</summary>
+    public string? FormerFingerprint { get; init; }
+
     public ChangeKind Category => BeforeLength == 0 ? ChangeKind.Added : AfterLength == 0 ? ChangeKind.Removed : ChangeKind.Changed;
 
     public string Kind => Category switch
@@ -106,6 +109,18 @@ public static partial class ComparisonEngine
         var matches = new List<TokenMatchRun>();
         var beforeIndex = 0;
         var afterIndex = 0;
+        var formers = new Dictionary<TokenHunk, TokenHunk>( ReferenceEqualityComparer.Instance );
+        for ( var index = 0; index < hunks.Count; index ++ )
+        {
+            var former = hunks[ index ];
+            var next = index + 1 < hunks.Count ? hunks[ index + 1 ] : new( left.Tokens.Count, 0, right.Tokens.Count, 0 );
+            hunks[ index ] = HunkAlignment.Align( left, right, former, index == 0 ? null : hunks[ index - 1 ], next );
+            if ( hunks[ index ] != former )
+            {
+                formers.Add( hunks[ index ], former );
+            }
+        }
+
         foreach ( var block in hunks )
         {
             ct.ThrowIfCancellationRequested();
@@ -119,6 +134,15 @@ public static partial class ComparisonEngine
             afterIndex = block.AfterIndex + block.AfterCount;
             var ( ls, ll ) = Range( left, block.BeforeIndex, block.BeforeCount );
             var ( rs, rl ) = Range( right, block.AfterIndex, block.AfterCount );
+            if ( formers.GetValueOrDefault( block ) is { } former )
+            {
+                changes.Add( Change( left.Text, right.Text, changes.Count + 1, ls, ll, rs, rl, options ) with
+                {
+                    FormerFingerprint = Former( former )
+                } );
+                continue;
+            }
+
             foreach ( var ( start, length, revisionStart, revisionLength ) in Refine( left.Text, ls, ll, right.Text, rs, rl, options.Granularity, ct ) )
             {
                 changes.Add( Change( left.Text, right.Text, changes.Count + 1, start, length, revisionStart, revisionLength, options ) );
@@ -136,6 +160,13 @@ public static partial class ComparisonEngine
             TokenHunks = hunks.AsReadOnly(),
             RecomputedTokens = recomputed
         };
+
+        string Former( TokenHunk hunk )
+        {
+            var ( ls, ll ) = Range( left, hunk.BeforeIndex, hunk.BeforeCount );
+            var ( rs, rl ) = Range( right, hunk.AfterIndex, hunk.AfterCount );
+            return Change( left.Text, right.Text, 0, ls, ll, rs, rl, options ).Fingerprint;
+        }
     }
 
     private static TextChange Change( string before, string after, int number, int ls, int ll, int rs, int rl, CompareOptions options )
