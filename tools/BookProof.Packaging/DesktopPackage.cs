@@ -36,6 +36,7 @@ internal sealed class DesktopPackage( string root )
         foreach ( var file in new[]
         {
             "BookProof", "BookProof.dll", "BookProof.runtimeconfig.json", "samples/revision.epub", "licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt",
+            "licenses/PDFium-NOTICES.txt",
             "libhostfxr" + extension, "libpdfium" + extension, "libSkiaSharp" + extension
         } )
         {

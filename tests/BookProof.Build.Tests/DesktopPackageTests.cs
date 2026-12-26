@@ -44,8 +44,12 @@ public sealed class DesktopPackageTests : IDisposable
         var output = await Repository.RunAsync( Repository.Root, 0, "dotnet", "msbuild", "build/PackageNotices.props", "-nologo", "-p:NuGetPackageRoot=" + packages, "-getItem:PackageNotice" );
         using var items = JsonDocument.Parse( output );
         var notices = items.RootElement.GetProperty( "Items" ).GetProperty( "PackageNotice" ).EnumerateArray().Select( item => item.GetProperty( "Identity" ).GetString()! ).ToArray();
-        Assert.Equal( 3, notices.Length );
-        Assert.All( notices, notice => Assert.Matches( "^/packages[^a-z](skiasharp|microsoft)[.]", notice ) );
+        // #675, #673. PDFium supplies its notices in the matching upstream release.
+        var bundled = Assert.Single( notices, notice => Path.GetFileName( notice ) == "PDFium-NOTICES.txt" );
+        var version = XElement.Load( Path.Combine( Repository.Root, "Directory.Build.props" ) ).Descendants( "PdfiumVersion" ).Single().Value;
+        Assert.StartsWith( $"PDFium {version} ", File.ReadAllText( bundled ), StringComparison.Ordinal );
+        Assert.Equal( 4, notices.Length );
+        Assert.All( notices.Where( notice => notice != bundled ), notice => Assert.Matches( "^/packages[^a-z](skiasharp|microsoft)[.]", notice ) );
     }
 
     // #673. Fail before creating an unsafe filename or distributing an incomplete publish.
@@ -80,6 +84,7 @@ public sealed class DesktopPackageTests : IDisposable
         foreach ( var file in new[]
         {
             "BookProof", "BookProof.dll", "BookProof.runtimeconfig.json", "samples/revision.epub", "licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt",
+            "licenses/PDFium-NOTICES.txt",
             "libhostfxr.so", "libpdfium.so", "libSkiaSharp.so", "libhostfxr.dylib", "libpdfium.dylib", "libSkiaSharp.dylib"
         } )
         {
@@ -107,10 +112,14 @@ public sealed class DesktopPackageTests : IDisposable
         Assert.Contains( "Hyphenation patterns", File.ReadAllText( Path.Combine( root, "PEACHPDF-THIRD-PARTY-LICENSES.md" ) ) );
         // #673 ("SBOM/licenses"): THIRD-PARTY-NOTICES.md promises the notices of the packages, and a publish without them is refused.
         var binaries = Path.Combine( root, runtime.StartsWith( "osx-", StringComparison.Ordinal ) ? "BookProof.app/Contents/MacOS" : "" );
-        const string packageNotices = "licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt";
-        Assert.True( File.Exists( Path.Combine( binaries, packageNotices ) ) );
-        File.Delete( Path.Combine( publish.FullName, packageNotices ) );
-        Assert.Contains( packageNotices, Assert.Throws<InvalidDataException>( () => _package.Create( runtime, Version, publish.FullName, _root.FullName ) ).Message, StringComparison.Ordinal );
+        foreach ( var notice in new[] { "licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt", "licenses/PDFium-NOTICES.txt" } )
+        {
+            Assert.True( File.Exists( Path.Combine( binaries, notice ) ) );
+            var path = Path.Combine( publish.FullName, notice );
+            File.Delete( path );
+            Assert.Contains( notice, Assert.Throws<InvalidDataException>( () => _package.Create( runtime, Version, publish.FullName, _root.FullName ) ).Message, StringComparison.Ordinal );
+            File.WriteAllText( path, "payload" );
+        }
         var launcher = Path.Combine( root, "BookProof.sh" );
         if ( !OperatingSystem.IsWindows() )
         {
