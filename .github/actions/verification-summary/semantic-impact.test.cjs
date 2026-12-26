@@ -275,7 +275,26 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   writeFileSync(receipt, 'invalid');
   await review(api, async () => ({ok: true, json: () => ({choices: []})}), root);
   assert.equal(compared, context.payload.before + '...' + context.sha);
-  assert.equal(result().impactReview.unavailable, 'GitHub Models response');
+  assert.equal(result().impactReview.unavailable, 'Empty model response after retry');
+  // #703, run 2704. A retry is advisory and cannot extend the deadline or override a refusal.
+  const signals = [];
+  await review(api, async (_, {signal}) => {
+    signals.push(signal);
+    const content = signals.length === 1 ? ' ' :
+      JSON.stringify({predictions: {[consumer.id]: {inspect: 'skip', qodana: 'skip'}}});
+    return {ok: true, json: () => ({choices: [{message: {content}}]})};
+  }, root);
+  assert.equal(signals.length, 2);
+  assert.equal(signals[0], signals[1]);
+  assert.equal(result().impactReview.checks[0].verdict, 'Agrees');
+  let calls = 0;
+  await review(api, async () => {
+    calls++;
+    return {ok: true, json: () => ({choices: [{finish_reason: 'content_filter', message: {content: 'private response'}}]})};
+  }, root);
+  assert.equal(calls, 1);
+  assert.equal(result().impactReview.unavailable, 'Model declined sample');
+  assert.equal(result().impactReview.checks[0].verdict, 'Uncertain');
   // #703. Keep local source in the bounded sample even after multiple dependency patches.
   api.github.rest.repos.compareCommitsWithBasehead = () => ({data: {files: [
     ...[1, 2, 3].map(id => ({filename: 'src/Shared/' + id + '.cs', patch: 'dependency'})),
