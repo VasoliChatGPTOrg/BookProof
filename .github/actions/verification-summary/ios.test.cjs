@@ -43,6 +43,9 @@ test('the application must match both PID and exact bundle', () => {
 });
 
 // The report of src/BookProof.SingleView/Startup/PackagedWorkflow.cs.
+const reportOf = steps => steps.map(step => 'BookProof smoke passed: ' + step + ': done\n').join('') + 'BookProof smoke completed.\n';
+const FILES = reportOf(['save', 'save again', 'export', 'open', 'leave']);
+const RESTART = reportOf(['preference', 'recovery', 'save', 'reopen']);
 const WORKFLOW = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
   + 'BookProof smoke completed.\n';
 
@@ -67,6 +70,13 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0) {
     }
     if (args.at(-1) === 'data') return data + '\n';
     if (args[0] === 'get_app_container') return failure === 'missing-bundle' ? '' : '/device/BookProof.app\n';
+    if (args[0] === 'launch' && args.at(-1) !== '--app-arg=--smoke') {
+      const restart = args.at(-1) === '--app-arg=--smoke-restart';
+      const text = !restart ? (failure === 'pickers' ? 'BookProof smoke asks: save\n' : FILES)
+        : failure === 'recovery' ? 'BookProof smoke failed: recovery: not offered\n' : RESTART;
+      writeFileSync(join(data, 'tmp/bookproof-smoke.log'), text);
+      return 'dev.bookproof: 78\n';
+    }
     if (args[0] === 'launch') {
       const log = failure === 'workflow-failed' ? 'BookProof smoke passed: demo: 3 documents\nBookProof smoke failed: edit: no paragraph\n'
         : failure === 'workflow-incomplete' ? WORKFLOW.replace(/.*scan: .*\n/, '') : failure === 'workflow-silent' ? null : WORKFLOW;
@@ -81,7 +91,7 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0) {
   return {output, calls, start: () => smoke(target, 'iPhone', inventory, output, run, () => now, async ms => {
     now += ms;
     if (now === demoAt) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), WORKFLOW);
-  })};
+  }, () => ({code: failure === 'pickers' ? 1 : null, stop() {}}))};
 }
 
 // #691, iPad 2718. Only the failed read can repeat. The gap must not count towards ten live seconds.
@@ -89,7 +99,7 @@ test('restart liveness observation on the original process after a stalled looku
   const {start, output, calls} = fixture(t, undefined, 0, 1);
   assert.equal((await start()).demoObservedMs, 0);
   assert.equal(calls.filter(call => call[2] === 'launchctl').length, 15);
-  assert.equal(calls.filter(call => call[0] === 'launch').length, 1);
+  assert.deepEqual(calls.filter(call => call[0] === 'launch').map(call => call.at(-1)), ['--app-arg=--smoke', '--app-arg=--smoke-files', '--app-arg=--smoke-restart']);
   assert.match(readFileSync(join(output, 'attempt-1/launchctl-timeout.txt'), 'utf8'), /timed out/);
 });
 
@@ -124,7 +134,7 @@ test('launch demo, keep evidence and preserve an already running simulator', asy
   assert.deepEqual(calls[4], ['launch', '--terminate-running-process', 'ready', target.bundle, '--app-arg=--smoke']);
   assert.equal(calls.filter(call => call[2] === 'launchctl').length, 11);
   assert.ok(!calls.some(call => call[0] === 'shutdown'));
-  for (const file of ['device.json', 'demo.png', 'simulator.log', 'launch.log', 'workflow.txt', 'exported.epub']) assert.ok(existsSync(join(output, 'attempt-1', file)));
+  for (const file of ['device.json', 'demo.png', 'simulator.log', 'launch.log', 'workflow.txt', 'files.txt', 'restart.txt', 'exported.epub']) assert.ok(existsSync(join(output, 'attempt-1', file)));
 });
 
 // #575, run 2390. A failed install lookup must not be mistaken for a successful launch.
@@ -151,6 +161,8 @@ for (const failure of ['install', 'bootstatus', 'get_app_container']) {
 // #575, acceptance 2. A failed step names its reason, and a silent, partial or earlier report is no success.
 for (const [failure, message] of [
   ['workflow-failed', /failed: edit: no paragraph/], ['workflow-incomplete', /did not report scan/],
+  // #575, acceptance 3: a picker that nobody answers and an edit that a restart loses.
+  ['pickers', /No one answered the pickers/], ['recovery', /failed: recovery: not offered/],
   ['workflow-silent', /did not finish/], ['workflow-book', /no archive/]
 ]) {
   test('reject the document workflow after ' + failure, async t => {
@@ -159,7 +171,7 @@ for (const [failure, message] of [
     assert.match(readFileSync(join(output, 'failure.txt'), 'utf8'), message);
     assert.ok(existsSync(join(output, 'attempt-1/workflow.txt')));
     assert.ok(!existsSync(join(output, 'attempt-1/demo.png')));
-    assert.equal(calls.filter(call => call[0] === 'launch').length, 1);
+    assert.equal(calls.filter(call => call[0] === 'launch').length, {pickers: 2, recovery: 3}[failure] ?? 1);
   });
 }
 

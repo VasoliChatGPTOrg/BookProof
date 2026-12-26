@@ -1,8 +1,8 @@
 'use strict';
 
 // #575. Keep each attempt's diagnostics. Retry only CoreSimulator setup timeouts.
-const {execFileSync} = require('node:child_process');
-const {copyFileSync, existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
+const {execFileSync, spawn} = require('node:child_process');
+const {copyFileSync, existsSync, globSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
 
@@ -45,20 +45,38 @@ function running(services, bundle, pid) {
 }
 
 const WORKFLOW_MS = 240000;
+const REGISTRATION_MS = 15000;
+// Building and starting the test that taps comes before the first answer.
+const FILES_MS = 480000;
+const PICKERS_END_MS = 60000;
 const STEPS = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'];
+const FILE_STEPS = ['save', 'save again', 'export', 'open', 'leave'];
+const RESTART_STEPS = ['preference', 'recovery', 'save', 'reopen'];
+const STEPS_OF = {workflow: STEPS, files: FILE_STEPS, restart: RESTART_STEPS};
 
-/** #575, acceptance 2. The lines are the contract of src/BookProof.SingleView/Startup/PackagedWorkflow.cs. */
-function report(text) {
+/** #575, acceptance 3. simctl has no taps, so a small test of Xcode answers the pickers of the system. */
+function answerPickers(identifier, output) {
+  const log = openSync(join(output, 'pickers.log'), 'w');
+  const child = spawn('xcodebuild', ['test', '-project', 'tests/ios-pickers/Pickers.xcodeproj', '-scheme', 'Pickers',
+    '-destination', 'id=' + identifier, '-derivedDataPath', join(output, 'pickers-build'), '-quiet'], {stdio: ['ignore', log, log]});
+  const state = {code: null, stop() { if (state.code === null) child.kill('SIGKILL'); }};
+  child.on('exit', code => { state.code = code ?? 1; });
+  child.on('error', () => { state.code = 1; });
+  return state;
+}
+
+/** #575, acceptance 2. The lines are the contract of src/BookProof.SingleView/Startup/PackagedCheck.cs. */
+function report(text, steps = STEPS) {
   const lines = text.split(/\r?\n/);
   const failed = lines.find(line => line.startsWith('BookProof smoke failed: '));
   if (failed) throw new Error(failed);
   if (!lines.includes('BookProof smoke completed.')) return false;
-  const missing = STEPS.filter(step => !lines.some(line => line.startsWith('BookProof smoke passed: ' + step + ': ')));
+  const missing = steps.filter(step => !lines.some(line => line.startsWith('BookProof smoke passed: ' + step + ': ')));
   if (missing.length) throw new Error('The workflow did not report ' + missing.join(', '));
   return true;
 }
 
-async function attempt({app, bundle, executable}, device, output, run, now, sleep) {
+async function attempt({app, bundle, executable}, device, output, run, now, sleep, answer) {
   const {identifier, name, booted} = device;
   const screenshot = join(output, 'demo.png');
   const candidate = join(output, 'demo-partial.png');
@@ -103,9 +121,13 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
     const launch = run('launch', '--terminate-running-process', identifier, bundle, '--app-arg=--smoke');
     save('launch.log', launch);
     const prefix = bundle + ':';
-    const pid = launch.split(/\r?\n/).find(line => line.startsWith(prefix))?.slice(prefix.length).trim();
-    if (!/^[1-9]\d*$/.test(pid)) throw new Error('Missing process ID for ' + bundle);
-    const deadline = now() + 15000;
+    const processOf = text => {
+      const found = text.split(/\r?\n/).find(line => line.startsWith(prefix))?.slice(prefix.length).trim();
+      if (!/^[1-9]\d*$/.test(found)) throw new Error('Missing process ID for ' + bundle);
+      return found;
+    };
+    let pid = processOf(launch), check = 'workflow', registered = 0;
+    const deadline = now() + REGISTRATION_MS;
     let since, retried = false;
     // #691, 2718. A cold simulator can stall launchctl after returning a valid app PID.
     // Repeat only the read, once per launch. Time spent without observations cannot prove liveness.
@@ -118,8 +140,8 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
         retried = true;
         save('launchctl-timeout.txt', error.message);
         const text = observe();
-        save('workflow.txt', text);
-        report(text);
+        save(check + '.txt', text);
+        report(text, STEPS_OF[check]);
         const present = probe();
         if (present) since = undefined;
         return present;
@@ -136,17 +158,45 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       else if (time >= deadline) throw new Error(bundle + ' did not register on ' + name);
       await sleep(1000);
     }
-    const workflowDeadline = now() + WORKFLOW_MS;
-    for (;;) {
-      const text = observe();
-      save('workflow.txt', text);
-      if (report(text)) break;
-      if (!alive()) throw new Error(bundle + ' exited during the document workflow on ' + name);
-      if (now() >= workflowDeadline) throw new Error('The document workflow did not finish on ' + name);
-      await sleep(1000);
-    }
+    const finish = async (limit = WORKFLOW_MS, stopped = () => false) => {
+      const deadline = now() + limit;
+      for (;;) {
+        const text = observe();
+        save(check + '.txt', text);
+        if (report(text, STEPS_OF[check])) return;
+        if (stopped()) throw new Error('No one answered the pickers on ' + name + '. See pickers.log');
+        // A new process can take a moment to appear in the list, as in the first launch above.
+        if (!alive() && now() >= registered) throw new Error(bundle + ' exited during the document ' + check + ' on ' + name);
+        if (now() >= deadline) throw new Error('The document ' + check + ' did not finish on ' + name + ': ' + (text.trim().split(/\r?\n/).at(-1) || 'empty report'));
+        await sleep(1000);
+      }
+    };
+    const start = (name, argument) => {
+      rmSync(workflow.log, {force: true});
+      check = name;
+      retried = false;
+      const text = run('launch', '--terminate-running-process', identifier, bundle, '--app-arg=' + argument);
+      save(name + '-launch.log', text);
+      pid = processOf(text);
+      registered = now() + REGISTRATION_MS;
+    };
+    await finish();
     copyFileSync(workflow.book, join(output, 'exported.epub'));
     if (readFileSync(workflow.book).subarray(0, 2).toString() !== 'PK') throw new Error('The exported EPUB is no archive on ' + name);
+
+    // #575, acceptance 3. The first check leaves an edit without a save, and the next process has to offer it.
+    start('files', '--smoke-files');
+    const pickers = answer(identifier, output);
+    try {
+      await finish(FILES_MS, () => pickers.code !== null);
+      run('terminate', identifier, bundle);
+      for (const end = now() + PICKERS_END_MS; pickers.code === null && now() < end;) await sleep(1000);
+    } finally {
+      pickers.stop();
+      rmSync(join(output, 'pickers-build'), {recursive: true, force: true});
+    }
+    start('restart', '--smoke-restart');
+    await finish();
     run('io', identifier, 'screenshot', candidate);
     if (!readFileSync(candidate).subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {
       throw new Error('Invalid PNG screenshot on ' + name);
@@ -170,14 +220,14 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
   }
 }
 
-async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay) {
+async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, answer = answerPickers) {
   mkdirSync(output, {recursive: true});
   try {
     const candidates = devices(inventory, family);
     for (const [index, device] of candidates.entries()) {
       const directory = join(output, 'attempt-' + (index + 1));
       try {
-        const demoObservedMs = await attempt(target, device, directory, run, now, sleep);
+        const demoObservedMs = await attempt(target, device, directory, run, now, sleep, answer);
         return {...device, demoObservedMs};
       } catch (error) {
         const command = error.spawnargs?.[1];
