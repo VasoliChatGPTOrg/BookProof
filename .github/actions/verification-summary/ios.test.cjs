@@ -46,7 +46,7 @@ test('the application must match both PID and exact bundle', () => {
 const WORKFLOW = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
   + 'BookProof smoke completed.\n';
 
-function fixture(t, failure) {
+function fixture(t, failure, demoAt = 0) {
   const output = mkdtempSync(join(tmpdir(), 'ios-smoke-'));
   const data = mkdtempSync(join(tmpdir(), 'ios-data-'));
   mkdirSync(join(data, 'tmp'));
@@ -65,7 +65,7 @@ function fixture(t, failure) {
     if (args[0] === 'launch') {
       const log = failure === 'workflow-failed' ? 'BookProof smoke passed: demo: 3 documents\nBookProof smoke failed: edit: no paragraph\n'
         : failure === 'workflow-incomplete' ? WORKFLOW.replace(/.*scan: .*\n/, '') : failure === 'workflow-silent' ? null : WORKFLOW;
-      if (log) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), log);
+      if (log && !demoAt) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), log);
       if (log) writeFileSync(join(data, 'tmp/bookproof-smoke.epub'), failure === 'workflow-book' ? 'text' : 'PK fixture');
       return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
     }
@@ -73,7 +73,21 @@ function fixture(t, failure) {
     if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
     return 'logs';
   }
-  return {output, calls, start: () => smoke(target, 'iPhone', inventory, output, run, () => now, async ms => { now += ms; })};
+  return {output, calls, start: () => smoke(target, 'iPhone', inventory, output, run, () => now, async ms => {
+    now += ms;
+    if (now === demoAt) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), WORKFLOW);
+  })};
+}
+
+// #691. Sample the demo marker before and after the independent ten-second liveness gate.
+for (const demoAt of [0, 3000, 12000]) {
+  test('retain the first demo observation at ' + demoAt + ' ms', async t => {
+    const {start, output, calls} = fixture(t, undefined, demoAt);
+    const device = await start();
+    assert.equal(device.demoObservedMs, demoAt);
+    assert.equal(JSON.parse(readFileSync(join(output, 'attempt-1/startup.json'))).demoObservedMs, demoAt);
+    assert.ok(calls.filter(call => call[2] === 'launchctl').length >= 11);
+  });
 }
 
 // #575, acceptance 2: "with the same workflow". The smoke start opens the demo as before and then edits, exports and reopens it.

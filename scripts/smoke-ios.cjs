@@ -63,7 +63,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
   const screenshot = join(output, 'demo.png');
   const candidate = join(output, 'demo-partial.png');
   mkdirSync(output, {recursive: true});
-  for (const file of [screenshot, candidate]) rmSync(file, {force: true});
+  for (const file of [screenshot, candidate, join(output, 'startup.json')]) rmSync(file, {force: true});
   const save = (file, value) => writeFileSync(join(output, file), value);
   save('device.json', JSON.stringify(device, null, 2));
   let bootedSuccessfully = false;
@@ -88,6 +88,17 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       }
       throw error;
     }
+    // #691. First observation includes simctl launch and polling latency, not installation or boot.
+    let demoObservedMs;
+    function observe() {
+      const text = existsSync(workflow.log) ? readFileSync(workflow.log, 'utf8') : '';
+      if (demoObservedMs === undefined && /^BookProof smoke passed: demo: /m.test(text)) {
+        demoObservedMs = Math.ceil(now() - started);
+        save('startup.json', JSON.stringify({demoObservedMs}));
+      }
+      return text;
+    }
+    const started = now();
     const launch = run('launch', '--terminate-running-process', identifier, bundle, '--smoke');
     save('launch.log', launch);
     const prefix = bundle + ':';
@@ -99,6 +110,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       const services = run('spawn', identifier, 'launchctl', 'list');
       const time = now();
       if (running(services, bundle, pid)) {
+        if (demoObservedMs === undefined) observe();
         since ??= time;
         if (time - since >= 10000) break;
       } else if (since !== undefined) throw new Error(bundle + ' exited during startup on ' + name);
@@ -107,7 +119,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
     }
     const workflowDeadline = now() + WORKFLOW_MS;
     for (;;) {
-      const text = existsSync(workflow.log) ? readFileSync(workflow.log, 'utf8') : '';
+      const text = observe();
       save('workflow.txt', text);
       if (report(text)) break;
       if (!running(run('spawn', identifier, 'launchctl', 'list'), bundle, pid)) throw new Error(bundle + ' exited during the document workflow on ' + name);
@@ -121,6 +133,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       throw new Error('Invalid PNG screenshot on ' + name);
     }
     renameSync(candidate, screenshot);
+    return demoObservedMs;
   } catch (error) {
     if (error.stderr) save('simctl-stderr.log', error.stderr);
     throw error;
@@ -145,8 +158,8 @@ async function smoke(target, family, inventory, output, run = simctl, now = () =
     for (const [index, device] of candidates.entries()) {
       const directory = join(output, 'attempt-' + (index + 1));
       try {
-        await attempt(target, device, directory, run, now, sleep);
-        return device;
+        const demoObservedMs = await attempt(target, device, directory, run, now, sleep);
+        return {...device, demoObservedMs};
       } catch (error) {
         const command = error.spawnargs?.[1];
         writeFileSync(join(directory, 'failure.txt'), command ? command + ': ' + error.message : error.message);

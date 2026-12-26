@@ -12,5 +12,6 @@ for (const family of ['iPhone', 'iPad']) {
   test('BookProof demo on ' + family, async t => {
     const device = await smoke(target, family, inventory, join(output, family.toLowerCase()));
     t.diagnostic(device.name + ' on iOS ' + device.runtime.join('.'));
+    t.diagnostic('Launch to first demo observation (including polling): ' + device.demoObservedMs + ' ms');
   });
 }
