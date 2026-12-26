@@ -228,12 +228,25 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   let prompt;
   await review(api, async (_, options) => {
     prompt = JSON.parse(options.body).messages[1].content;
-    return {ok: true, json: () => ({choices: [{message: {content: '{"predictions":[{"inspect":"run","qodana":"unknown"}]}'}}]})};
+    return {ok: true, json: () => ({choices: [{message: {content: '{"predictions":{"BookProof.Module.Consumer":{"inspect":"run","qodana":"unknown"}}}'}}]})};
   }, root);
   assert.match(prompt, /Overload/);
   assert.doesNotMatch(prompt, /verified package|"skip"/);
   const result = () => JSON.parse(readFileSync(evidence));
   assert.equal(result().impactReview.checks[0].verdict, 'Investigate inspect');
+  // #703, run 2697. A partial response must not shift one prediction to a different package.
+  writeFileSync(evidence, JSON.stringify({prepared: [consumer.id, producer.id]}));
+  const predict = predictions => review(api, async () => ({ok: true, json: () =>
+    ({choices: [{message: {content: JSON.stringify({predictions})}}]})}), root);
+  await predict({[producer.id]: {inspect: 'skip', qodana: 'skip', extra: 'private response'}});
+  const checks = result().impactReview.checks;
+  assert.equal(checks.find(row => row.owner === producer.id).verdict, 'Agrees');
+  assert.equal(checks.find(row => row.owner === consumer.id).verdict, 'Uncertain');
+  assert.equal(result().impactReview.unavailable, 'Incomplete predictions (1/2 valid)');
+  await predict({[consumer.id]: {inspect: 'skip', qodana: 'private response'}});
+  assert.ok(result().impactReview.checks.every(row => row.verdict === 'Uncertain'));
+  assert.doesNotMatch(readFileSync(evidence, 'utf8'), /private response/);
+  writeFileSync(evidence, JSON.stringify({prepared: [consumer.id]}));
   // #675. A reused package may predate multiple superseded pushes. Use its own receipt.
   const cache = join(root, '.bookproof/module-cache');
   mkdirSync(cache, {recursive: true});
@@ -263,6 +276,20 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   await review(api, async () => ({ok: true, json: () => ({choices: []})}), root);
   assert.equal(compared, context.payload.before + '...' + context.sha);
   assert.equal(result().impactReview.unavailable, 'GitHub Models response');
+  // #703. Keep local source in the bounded sample even after multiple dependency patches.
+  api.github.rest.repos.compareCommitsWithBasehead = () => ({data: {files: [
+    ...[1, 2, 3].map(id => ({filename: 'src/Shared/' + id + '.cs', patch: 'dependency'})),
+    {filename: 'src/Consumer/C.cs', patch: 'local'}
+  ]}});
+  await review(api, async (_, options) => {
+    prompt = JSON.parse(options.body).messages[1].content;
+    return {ok: true, json: () => ({choices: [{finish_reason: 'length', message: {content: '{'}}]})};
+  }, root);
+  const [input] = JSON.parse(prompt);
+  assert.equal(input.truncated, true);
+  assert.equal(input.patches.length, 3);
+  assert.equal(input.patches[0][1], 'local');
+  assert.equal(result().impactReview.unavailable, 'Truncated model response');
   api.github.rest.repos.compareCommitsWithBasehead = () => {
     throw Object.assign(new Error('private response'), {status: 404});
   };
