@@ -214,6 +214,47 @@ public sealed class SemanticImpactTests
         }
     }
 
+    // #703. Compare reuse with a clean consumer build, including a default embedded in the caller's IL.
+    [ Fact ]
+    public void ReusableConsumerMatchesCleanBuildUntilAnImportedDefaultChanges()
+    {
+        var cancellation = TestContext.Current.CancellationToken;
+        var core = MetadataReference.CreateFromFile( CoreLibraryPath );
+        var options = new CSharpCompilationOptions( OutputKind.DynamicallyLinkedLibrary, deterministic: true );
+        var addition = CSharpSyntaxTree.ParseText( "namespace Api; public class Extra {}", cancellationToken: cancellation );
+        Assert.Equal( "Extra", BindingSurface.StandaloneClass( addition ) );
+
+        var reused = BuildConsumer( 1, 1 );
+        Assert.Equal( reused, BuildConsumer( 1, 2 ) );
+        Assert.Equal( reused, BuildConsumer( 1, 1, addition ) );
+        Assert.NotEqual( reused, BuildConsumer( 2, 1 ) );
+        return;
+
+        byte[] BuildConsumer( int defaultValue, int increment, SyntaxTree? extra = null )
+        {
+            var source = CSharpSyntaxTree.ParseText(
+                $"namespace Api; public static class Source {{ public static int Read(int value = {defaultValue}) => value + {increment}; }}",
+                cancellationToken: cancellation );
+            var producer = CSharpCompilation.Create( "Producer", [ source ], [ core ], options );
+            if ( extra is not null )
+            {
+                producer = producer.AddSyntaxTrees( extra );
+            }
+            var reference = MetadataReference.CreateFromImage( Emit( producer ) );
+            var client = CSharpSyntaxTree.ParseText( "public class Client { public int Value() => Api.Source.Read(); }",
+                cancellationToken: cancellation );
+            return Emit( CSharpCompilation.Create( "Client", [ client ], [ core, reference ], options ) );
+        }
+
+        byte[] Emit( CSharpCompilation compilation )
+        {
+            using var stream = new MemoryStream();
+            var result = compilation.Emit( stream, cancellationToken: cancellation );
+            Assert.True( result.Success, string.Join( Environment.NewLine, result.Diagnostics ) );
+            return stream.ToArray();
+        }
+    }
+
     private static SymbolIndex Index( string source ) => SymbolIndex.Create( CSharpCompilation.Create( "Sample",
         [ CSharpSyntaxTree.ParseText( source ) ], [ MetadataReference.CreateFromFile( CoreLibraryPath ) ],
         new CSharpCompilationOptions( OutputKind.DynamicallyLinkedLibrary ) ),
