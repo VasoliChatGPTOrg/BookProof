@@ -95,3 +95,19 @@ an unrelated class. The list explains the inputs and never authorizes a cache hi
   Compare zero findings, test counts, package contents, provenance and application checks. Any discrepancy blocks reuse.
 * Keep #703 open for measured speedup, downstream use of persisted cross-module edges, broader per-tool policies and
   automated full-pipeline equivalence and timing reports. Additional checks need production evidence before adoption.
+
+### Compare the verified package feeds
+
+Extract each run's module evidence and verified composition into its own directory with
+`module-evidence.json`, `composition.lock.json` and `feed/` side by side. Use a checkout containing
+both commits and run the following from the repository root.
+
+```sh
+node scripts/module-timings.cjs --feeds --baseline full/module-evidence.json incremental/module-evidence.json
+```
+
+The baseline needs a successful worker for every module. Each lock must match its recorded Git
+plan, archive bytes and transitive tested dependency hashes. The comparison rejects any package
+difference, including a different producer commit. Use plain `--baseline` for timing across
+different inputs. Matching feeds establish package parity only. Check the separate SARIF, TRX
+and application results before concluding that the entire pipeline was equivalent.

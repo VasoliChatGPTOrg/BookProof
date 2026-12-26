@@ -1,8 +1,10 @@
 // #670. Measure a single Actions attempt from saved jobs pages and optional raw job logs.
 const {execFileSync} = require('node:child_process');
 const {existsSync, readFileSync} = require('node:fs');
-const {join} = require('node:path');
-const {parseArgs} = require('node:util');
+const {dirname, join} = require('node:path');
+const {createHash} = require('node:crypto');
+const {snapshot} = require('./module-plan.cjs');
+const {isDeepStrictEqual, parseArgs} = require('node:util');
 const {suffix, timing, outcome, verifiedOwners} = require('../.github/actions/verification-summary/modules.cjs');
 
 const quality = ['Cleanup and Debug build', 'InspectCode', 'Qodana', 'CodeQL traced build', 'CodeQL analysis'];
@@ -197,15 +199,57 @@ function compareBatches(baseline, current, load = historical) {
     (minutes ? Math.abs(minutes).toFixed(2) + (minutes > 0 ? ' more' : ' fewer') : 'unchanged') + ' runner minutes.';
 }
 
+// #703. Compare extracted verified feeds against the plans for the recorded SHAs.
+// Reconstruct tested transitive hashes in the planner's dependency order.
+function composition(root, plan) {
+  const lock = JSON.parse(read(join(root, 'composition.lock.json')));
+  if (lock.schema !== 1 || !plan.modules.length || lock.modules.length !== plan.modules.length)
+    throw new Error('Composition inventory mismatch');
+  const packages = new Map();
+  for (const {id, version, fingerprint, resolved_dependencies: dependencies} of plan.modules) {
+    const item = lock.modules.find(row => row.id === id);
+    const filename = id + '.' + version + '.nupkg';
+    if (item?.package !== filename || item.version !== version || item.fingerprint !== fingerprint ||
+        !isDeepStrictEqual(item.dependencies, dependencies) || !/^[a-f0-9]{40}$/.test(item.source_commit))
+      throw new Error('Composition does not match plan for ' + id);
+    const tested = {};
+    for (const dependency of Object.keys(dependencies)) {
+      const upstream = packages.get(dependency);
+      Object.assign(tested, upstream.tested_dependencies, {[dependency]: upstream.sha256});
+    }
+    const hash = createHash('sha256').update(readFileSync(join(root, 'feed', filename))).digest('hex');
+    if (hash !== item.sha256 || !isDeepStrictEqual(tested, item.tested_dependencies))
+      throw new Error('Package or tested dependency mismatch for ' + id);
+    packages.set(id, item);
+  }
+  return packages;
+}
+
+function compareFeeds(before, after) {
+  const changed = new Set([...before.keys(), ...after.keys()]);
+  for (const id of before.keys()) if (isDeepStrictEqual(before.get(id), after.get(id))) changed.delete(id);
+  if (changed.size) throw new Error('Different package evidence: ' + [...changed].join(', '));
+  return before.size + ' byte-identical module packages with matching provenance and tested dependencies.';
+}
+
 if (require.main === module) {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
-    baseline: {type: 'string'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
+    baseline: {type: 'string'}, feeds: {type: 'boolean'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
   }});
   const pages = positionals.map(path => JSON.parse(read(path)));
+  if (values.feeds && !values.baseline) throw new Error('--feeds requires --baseline');
   if (values.baseline) {
     if (pages.length !== 1) throw new Error('Compare exactly two module evidence artifacts');
-    console.log(compareBatches(JSON.parse(read(values.baseline)), pages[0]));
+    const baseline = JSON.parse(read(values.baseline));
+    console.log(compareBatches(baseline, pages[0]));
+    if (values.feeds) {
+      const feed = (path, evidence) => {
+        const prepare = evidence.jobs.find(job => job.name === 'prepare');
+        return composition(dirname(path), snapshot(process.cwd(), prepare.head_sha));
+      };
+      console.log(compareFeeds(feed(values.baseline, baseline), feed(positionals[0], pages[0])));
+    }
   }
   console.log(report(pages, values));
 }
-module.exports = {compareBatches, complete, events, matrix, measure, report};
+module.exports = {composition, compareFeeds, compareBatches, complete, events, matrix, measure, report};

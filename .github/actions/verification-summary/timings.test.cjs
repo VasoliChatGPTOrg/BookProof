@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {mkdtempSync, rmSync, writeFileSync} = require('node:fs');
+const {mkdirSync, mkdtempSync, rmSync, writeFileSync} = require('node:fs');
 const {tmpdir} = require('node:os');
 const {join} = require('node:path');
 const {complete, measure, events, report} = require('../../../scripts/module-timings.cjs');
@@ -177,4 +177,37 @@ test('compare complete module batches using their own preparation and worker tim
     const broken = {...page(prepare, job(1), {...job(2), ...change})[0], prepared: []};
     assert.throws(() => compare(full, broken));
   }
+});
+
+// #703. Timing alone cannot establish equivalent module outputs or transitive test inputs.
+test('feed comparison checks bytes, plans, producer revisions and indirect dependencies', t => {
+  const {composition, compareFeeds} = require('../../../scripts/module-timings.cjs');
+  const root = mkdtempSync(join(tmpdir(), 'module-feed-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  mkdirSync(join(root, 'feed'));
+  const version = '1.0.0';
+  const modules = [1, 2, 3].map(i => ({id: owner(i), version, fingerprint: String(i).repeat(64),
+    resolved_dependencies: i === 1 ? {} : {[owner(i - 1)]: version}}));
+  const hashes = {};
+  const rows = modules.map(({id, fingerprint, resolved_dependencies}) => {
+    const filename = id + '.' + version + '.nupkg';
+    writeFileSync(join(root, 'feed', filename), id);
+    const tested = {...hashes};
+    hashes[id] = require('node:crypto').createHash('sha256').update(id).digest('hex');
+    return {id, fingerprint, version, package: filename, dependencies: resolved_dependencies,
+      tested_dependencies: tested, sha256: hashes[id], source_commit: 'a'.repeat(40)};
+  });
+  function verify(items) {
+    writeFileSync(join(root, 'composition.lock.json'), JSON.stringify({schema: 1, modules: items}));
+    return composition(root, {modules});
+  }
+  const full = verify(rows);
+  assert.match(compareFeeds(full, verify(rows.toReversed())), /3 byte-identical/);
+  const replaceLast = change => [...rows.slice(0, 2), {...rows[2], ...change}];
+  assert.throws(() => compareFeeds(full, verify(replaceLast({source_commit: 'b'.repeat(40)}))), /M3/);
+  assert.throws(() => verify(replaceLast({tested_dependencies: {[owner(2)]: hashes[owner(2)]}})), /dependency mismatch/);
+  assert.throws(() => verify(replaceLast({fingerprint: '0'.repeat(64)})), /plan/);
+  assert.throws(() => verify(rows.slice(1)), /inventory/);
+  writeFileSync(join(root, 'feed', rows[0].package), 'altered');
+  assert.throws(() => verify(rows), /mismatch for BookProof.Module.M1/);
 });
