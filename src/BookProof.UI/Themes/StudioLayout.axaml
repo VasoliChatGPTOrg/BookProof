@@ -354,7 +354,7 @@
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>
   <!-- A row that is longer than its list and a caption that is longer than its panel take more lines (#573, #521). -->
-  <Style Selector="Window.studio DockPanel.studio-dialog-panel ListBoxItem, Window.studio DockPanel.studio-dialog-panel Button, Window.studio StackPanel.studio-dialog-form Button, Window.studio WrapPanel.studio-wrap-row Button">
+  <Style Selector="Window.studio DockPanel.studio-dialog-panel ListBoxItem, Window.studio DockPanel.studio-dialog-panel Button, Window.studio StackPanel.studio-dialog-form Button, Window.studio WrapPanel.studio-wrap-row Button, Window.studio StackPanel.studio-inspector-text &gt; Button, Window.studio StackPanel.studio-inspector-css &gt; Button">
     <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-dialog-pair-field">

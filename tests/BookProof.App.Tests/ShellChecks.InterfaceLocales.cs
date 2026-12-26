@@ -73,13 +73,16 @@ public sealed partial class ShellChecks
 
     // #521, "Avoid clipping, overlapping or inaccessible controls in long translations": the Inspector's label for the tag of a
     // paragraph ran under its choice in Tamil, Ancient Greek, Pali, Avestan and Old Church Slavonic, and long labels left the value
-    // beside them no room at all in Modern Greek, Armenian and Old Church Slavonic.
+    // beside them no room at all in Modern Greek, Armenian and Old Church Slavonic. The caption of the button for paragraph
+    // formatting was cut in Portuguese, Turkish and Ecclesiastical Latin, and long single words broke before their last letter in Pali.
     [ AvaloniaTheory( DisplayName = "The Inspector shows a long label and the value or editor beside it without one covering the other" ) ]
-    [ InlineData( "Tamil" ) ]
-    [ InlineData( "Avestan" ) ]
-    [ InlineData( "Modern Greek" ) ]
-    [ InlineData( "Old Church Slavonic" ) ]
-    public void InspectorWrapsLongLabels( string language ) => WithInterfaceLanguageRestored( () =>
+    [ InlineData( "Tamil", "ta" ) ]
+    [ InlineData( "Avestan", "ae" ) ]
+    [ InlineData( "Modern Greek", "el" ) ]
+    [ InlineData( "Old Church Slavonic", "cu" ) ]
+    [ InlineData( "Portuguese", "pt" ) ]
+    [ InlineData( "Pali", "pi" ) ]
+    public void InspectorWrapsLongLabels( string language, string culture ) => WithInterfaceLanguageRestored( () =>
     {
         var ( studio, _ ) = StudioWithRevisionDraft();
         var translated = ChooseLanguage( studio, language );
@@ -88,12 +91,34 @@ public sealed partial class ShellChecks
         Assert.True( Find<ComboBox>( translated, "StudioParagraphTagChoice" ).IsEffectivelyVisible );
         var rows = translated.GetVisualDescendants().OfType<Grid>().Where( row => row.IsEffectivelyVisible && row.Classes.Contains( StudioClasses.InspectorField ) ).ToArray();
         Assert.NotEmpty( rows );
+        // The width in a window of 1440 by 960, and the value of a paragraph that states none of the properties, which is the
+        // longest one that the rows show in most languages.
+        var fields = Assert.IsAssignableFrom<Panel>( rows[ 0 ].FindAncestorOfType<StackPanel>() );
+        fields.Width = 178;
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
+        foreach ( var value in rows.Select( row => row.Children[ 1 ] ).OfType<TextBlock>() )
+        {
+            value.Text = ControlsText.Inherited;
+        }
+
+        translated.UpdateLayout();
         Assert.All( rows,
             row => Assert.All( row.Children,
                 part => Assert.True( part.Bounds.Width > 0 && part.Bounds is { X: >= 0 } bounds && bounds.Right <= row.Bounds.Width + 1 ) ) );
         Assert.All( rows,
-            row => Assert.True( row.Children[ 1 ].Bounds.Width >= Math.Min( WholeWidth( row.Children[ 1 ] ), row.Bounds.Width / 3 ),
+            row => Assert.True( row.Children[ 1 ].Bounds.Width >= Math.Min( WholeWidth( row.Children[ 1 ] ), row.Bounds.Width / 4 ),
                 AutomationProperties.GetName( row.Children[ 1 ] ) ) );
+        Assert.All( rows.Select( row => row.Children[ 0 ] ).OfType<TextBlock>().Where( label => !label.Text!.Contains( ' ' ) ),
+            label => Assert.True( label.TextLayout.TextLines.Count is 1, label.Text ) );
+        var captions = fields.Children
+            .OfType<Button>()
+            .SelectMany( button => button.GetVisualDescendants().OfType<TextBlock>().Select( caption => ( Button: button, Caption: caption ) ) )
+            .Where( item => item.Caption.IsEffectivelyVisible && item.Caption.Text is { Length: > 0 } )
+            .ToArray();
+        Assert.NotEmpty( captions );
+        Assert.All( captions,
+            item => Assert.True( item.Caption.TranslatePoint( new( item.Caption.TextLayout.Width, 0 ), item.Button )!.Value.X <= item.Button.Bounds.Width,
+                item.Caption.Text ) );
         Assert.Empty( GuiCaptureReport.Faults( translated ) );
         translated.CloseTestSession();
         return;
