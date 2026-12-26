@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Vipl.BookProof.UI.Diagnostics;
 
 namespace Vipl.BookProof.Shell.Status;
@@ -10,7 +11,7 @@ namespace Vipl.BookProof.Shell.Status;
 public sealed class WorkspaceActivity( WorkProgress reported, EventWork events, Func<Task> command )
 {
     private readonly List<Task> _started = [];
-    private readonly List<Func<Task>> _background = [];
+    private readonly List<( Func<Task> Pending, string Name )> _background = [];
     private readonly List<Func<Task>> _followUps = [];
 
     /// <summary>
@@ -33,7 +34,33 @@ public sealed class WorkspaceActivity( WorkProgress reported, EventWork events, 
     /// Lets <see cref="WhenIdleAsync"/> wait for the latest background work of a feature, such as a search that a document
     /// change queues again; the owner registers it once while the workspace is built.
     /// </summary>
-    public void WaitWhenIdle( Func<Task> pending ) => _background.Add( pending );
+    public void WaitWhenIdle( Func<Task> pending, [ CallerArgumentExpression( nameof( pending ) ) ] string name = "" ) => _background.Add( ( pending, name ) );
+
+    /// <summary>
+    /// What <see cref="WhenIdleAsync"/> waits for now, for a diagnostic log and not for the interface (#575): a packaged application that
+    /// stops on a phone leaves no other trace of the work that did not end. Background work has the expression its owner registered.
+    /// </summary>
+    public IReadOnlyList<string> Pending
+    {
+        get
+        {
+            List<string> pending = [];
+            Add( command().IsCompleted, "command" );
+            Add( _started.All( work => work.IsCompleted ), "started command or navigation" );
+            Add( events.WhenIdle().IsCompleted, "event handler" );
+            pending.AddRange( _background.Where( work => !work.Pending().IsCompleted ).Select( work => work.Name ) );
+            pending.AddRange( reported.Running.Select( work => work.Label ) );
+            return pending;
+
+            void Add( bool ended, string name )
+            {
+                if ( !ended )
+                {
+                    pending.Add( name );
+                }
+            }
+        }
+    }
 
     /// <summary>
     /// Lets <see cref="WhenSettledAsync"/> wait for the latest delayed follow-up of a feature; the owner registers it once
@@ -52,7 +79,7 @@ public sealed class WorkspaceActivity( WorkProgress reported, EventWork events, 
         while ( true )
         {
             _started.RemoveAll( work => work.IsCompleted );
-            Task[] background = [ .. _background.Select( pending => pending() ) ];
+            Task[] background = [ .. _background.Select( work => work.Pending() ) ];
             if ( _started.Count == 0 && command().IsCompleted && background.All( work => work.IsCompleted ) && events.WhenIdle().IsCompleted && reported.WhenIdle().IsCompleted )
                 return;
             await Task.WhenAll( [ .. _started, command(), .. background ] ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.SuppressThrowing );

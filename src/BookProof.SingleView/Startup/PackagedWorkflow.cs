@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using Avalonia.Input;
 using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -21,6 +22,7 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
     internal const string ExportName = "bookproof-smoke.epub";
     internal const string Completed = "BookProof smoke completed.";
     internal const string Failed = "BookProof smoke failed: ";
+    internal const string Started = "BookProof smoke started: ";
     private const string Passed = "BookProof smoke passed: ";
     private const string Chapter = "book.xhtml";
     private const string Typed = "Typed in the packaged application. ";
@@ -30,7 +32,16 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
     private static readonly TimeSpan RenderLimit = TimeSpan.FromSeconds( 60 );
     private static readonly TimeSpan RenderPoll = TimeSpan.FromMilliseconds( 100 );
 
+    /// <summary>
+    /// #575, run 2718: the iPhone stayed alive without an end, and its report named no reason. This is shorter than WORKFLOW_MS of
+    /// scripts/smoke-ios.cjs, so the application names the step and the unfinished work before the script stops it.
+    /// </summary>
+    private static readonly TimeSpan StallLimit = TimeSpan.FromSeconds( 200 );
+    private static readonly TimeSpan AnswerLimit = TimeSpan.FromSeconds( 5 );
+
+    private readonly Lock _gate = new();
     private string _step = "demo";
+    private bool _ended;
 
     internal static void ClearArtifacts()
     {
@@ -46,6 +57,7 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
         var directory = Path.GetTempPath();
         var report = Path.Combine( directory, ReportName );
         ClearArtifacts();
+        Report( Started + workspace.GetType().Name );
 
         await new PackagedWorkflow( workspace, directory, Report ).RunAsync();
         return;
@@ -58,8 +70,10 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
     }
 
     /// <summary>Runs each step after the one before it. The first failure is reported with its step and reason and ends the run.</summary>
-    internal async Task<bool> RunAsync()
+    internal async Task<bool> RunAsync( TimeSpan? limit = null )
     {
+        using var ended = new CancellationTokenSource();
+        var watch = Task.Run( () => ReportStallAsync( limit ?? StallLimit, ended.Token ) );
         try
         {
             await OpenDemoAsync();
@@ -71,12 +85,49 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
         }
         catch ( Exception error )
         {
-            write( Failed + _step + ": " + error.GetType().Name + ": " + error.Message.ReplaceLineEndings( " " ) );
-            return false;
+            return Fail( error );
+        }
+        finally
+        {
+            await ended.CancelAsync();
         }
 
-        write( Completed );
-        return true;
+        await watch;
+        return End( Completed );
+    }
+
+    private bool Fail( Exception error )
+    {
+        End( Failed + _step + ": " + error.GetType().Name + ": " + error.Message.ReplaceLineEndings( " " ) );
+        return false;
+    }
+
+    /// <summary>Writes the last line of the report. False when the report has ended before.</summary>
+    private bool End( string line )
+    {
+        lock ( _gate )
+        {
+            if ( _ended )
+                return false;
+            _ended = true;
+            write( line );
+            return true;
+        }
+    }
+
+    /// <summary>Ends the report of a run that takes too long. It runs outside the interface thread, which may be what does not answer.</summary>
+    private async Task ReportStallAsync( TimeSpan limit, CancellationToken ended )
+    {
+        await Task.Delay( limit, ended ).ConfigureAwait( ConfigureAwaitOptions.SuppressThrowing );
+        if ( ended.IsCancellationRequested )
+            return;
+        var pending = Dispatcher.UIThread.InvokeAsync( () => string.Join( ", ", workspace.PendingWork ) ).GetTask();
+        await Task.WhenAny( pending, Task.Delay( AnswerLimit, ended ) );
+        if ( !ended.IsCancellationRequested )
+        {
+            Fail( new TimeoutException( $"no end after {limit.TotalSeconds:0.#} seconds, " +
+                ( pending.IsCompletedSuccessfully ? $"pending work: [{pending.Result}]" : "the interface thread does not answer" ) ) );
+        }
     }
 
     private async Task OpenDemoAsync()
@@ -220,7 +271,16 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
 
     private static string Text( Book book ) => book.Documents.Single( document => document.Path == Chapter ).Serialize();
 
-    private void Pass( string detail ) => write( Passed + _step + ": " + detail );
+    private void Pass( string detail )
+    {
+        lock ( _gate )
+        {
+            if ( !_ended )
+            {
+                write( Passed + _step + ": " + detail );
+            }
+        }
+    }
 
     private static void Require( bool condition, string reason )
     {
