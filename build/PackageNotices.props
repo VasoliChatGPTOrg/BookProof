@@ -10,6 +10,12 @@
     <PackageNotice Include="$(PackageNoticeRoot)skiasharp.nativeassets.webassembly/$(SkiaSharpVersion)/LICENSE.txt" Part="1" Link="licenses/SkiaSharp-LICENSE.txt" />
     <PackageNotice Include="$(PackageNoticeRoot)skiasharp.nativeassets.webassembly/$(SkiaSharpVersion)/THIRD-PARTY-NOTICES.txt" Part="2" Link="licenses/SkiaSharp-THIRD-PARTY-NOTICES.txt" />
     <PackageNotice Include="$(PackageNoticeRoot)microsoft.extensions.configuration.json/$(MicrosoftExtensionsVersion)/THIRD-PARTY-NOTICES.TXT" Part="3" Link="licenses/dotnet-THIRD-PARTY-NOTICES.txt" />
-    <EmbeddedResource Include="@(PackageNotice)" LogicalName="BookProof.Bundled.PACKAGE-LICENSES.txt#%(Part)" />
   </ItemGroup>
+  <!-- The files join the build in a target, so that they are no files of the project for a code inspection: Qodana reported the .NET notice
+       in its package folder as a problem of the repository (ReassignedToPlainText, server runs 2689 to 2695). -->
+  <Target Name="EmbedPackageNotices" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <EmbeddedResource Include="@(PackageNotice)" LogicalName="BookProof.Bundled.PACKAGE-LICENSES.txt#%(PackageNotice.Part)" />
+    </ItemGroup>
+  </Target>
 </Project>
