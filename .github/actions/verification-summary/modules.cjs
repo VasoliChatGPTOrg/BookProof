@@ -10,6 +10,30 @@ function timing(job) {
   return Number.isFinite(start) && end >= start ? {start, end, seconds: (end - start) / 1000} : null;
 }
 
+// #703. These are runner seconds for cache actions, including misses and failed transfers.
+// The composition job is still running when it reports the completed batch save.
+function cacheCosts(jobs) {
+  const restore = new Set(['Restore previously inspected archives', "Restore this module's package and receipt",
+    'Restore scoped inspection and symbol index']);
+  const save = new Set(['Cache the tested package for later runs', 'Cache verified scoped analysis',
+    'Retain independently verified archives even after a partial run']);
+  let untimed = 0;
+  function duration(names) {
+    let seconds;
+    for (const job of jobs) {
+      for (const step of job.steps ?? []) {
+        if (!names.has(step.name) || step.conclusion === 'skipped') continue;
+        const time = timing(step);
+        if (time) seconds = (seconds ?? 0) + time.seconds;
+        else untimed++;
+      }
+    }
+    return seconds === undefined ? '—' : seconds + 's';
+  }
+  return 'Cache restore ' + duration(restore) + ' · save ' + duration(save) +
+    ' · runner time' + (untimed ? ' · ' + untimed + ' untimed' : '');
+}
+
 function outcome(job) {
   if (!job) return 'Not scheduled';
   if (job.conclusion !== 'success') return job.conclusion || job.status || 'Unknown';
@@ -61,6 +85,10 @@ module.exports = async ({github, context, core}, ids, results, registry, schedul
   const totals = Array.from(states, ([state, entries]) => `${state} · ${entries.length}`);
   const summary = core.summary.addHeading('Module verification', 2).addRaw(totals.join(' | '), true);
   if (registry) summary.addRaw('\n' + verifiedOwners(registry, byId, cached).summary, true);
+  const cacheJobs = jobs.filter(job => job.name === 'prepare' || job.name === 'Verified module composition' ||
+    job.name.endsWith(suffix));
+  const avoided = ids.filter(id => cached.has(id) && !byId.has(id)).length;
+  summary.addRaw('\nAvoided module jobs ' + avoided + '/' + ids.length + ' · ' + cacheCosts(cacheJobs), true);
   const times = entries.map(entry => entry.time).filter(Boolean);
   if (times.length) {
     const first = Math.min(...times.map(time => time.start));

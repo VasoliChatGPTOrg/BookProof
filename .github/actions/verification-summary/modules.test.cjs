@@ -89,3 +89,29 @@ test('the archived summary includes only the preparation job and the package che
   assert.ok(record.failure);
   assert.deepEqual(record.evidence, {jobs: [prepare, failed], total_count: 2, prepared: ['B']});
 });
+
+// #703. Cache time must remain visible when no worker starts. Missing step data cannot prove zero cost.
+test('a fully reused batch reports skipped workers and preparation cache time', async () => {
+  const prepare = {name: 'prepare', steps: [
+    {name: 'Restore previously inspected archives', conclusion: 'success',
+      started_at: '2026-12-24T07:30:00Z', completed_at: '2026-12-24T07:30:08Z'}
+  ]};
+  const data = await summary([prepare], ['success', 'skipped'], {cached: ['A', 'B'], count: 0});
+  assert.match(data.text, /Avoided module jobs 2\/2/);
+  assert.match(data.text, /Cache restore 8s .* save —/);
+  assert.doesNotMatch(data.text, /Longest job/);
+});
+
+// #703. Parallel transfers consume runner time independently. Count failed attempts but never skipped ones.
+test('cache costs exclude unrelated steps and flag incomplete timing data', async () => {
+  const step = {name: 'Restore scoped inspection and symbol index', conclusion: 'success',
+    started_at: '2026-12-24T07:30:00Z', completed_at: '2026-12-24T07:30:05Z'};
+  const first = job('A', 'success', 'success');
+  first.steps.push(step, {...step, name: 'Cache verified scoped analysis', conclusion: 'skipped'});
+  const second = job('B', 'failure', 'failure');
+  second.steps.push({...step, conclusion: 'failure'}, {...step, name: 'Cache the tested package for later runs'},
+    {...step, name: 'Cache verified scoped analysis', completed_at: null});
+  const data = await summary([first, second, {name: 'unrelated', steps: [step]}], ['success', 'failure']);
+  assert.match(data.text, /Cache restore 10s .* save 5s .*1 untimed/);
+  assert.ok(data.failure);
+});
