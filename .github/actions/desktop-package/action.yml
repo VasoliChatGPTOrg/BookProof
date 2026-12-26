@@ -139,4 +139,15 @@ runs:
     - name: Verify Linux distribution dependencies
       if: inputs.rid == 'linux-x64'
       shell: bash
-      run: artifacts/publish/linux-x64/BookProof --verify-distribution
+      env:
+        EXPECTED_VERSION: ${{ inputs.version }}
+      run: |
+        cd artifacts/downloads
+        name="BookProof-$EXPECTED_VERSION-linux-x64"
+        sha256sum --check --strict "$name.tar.gz.sha256"
+        work=$(mktemp -d "$RUNNER_TEMP/BookProof download.XXXXXXXX")
+        trap 'rm -rf -- "$work"' EXIT
+        tar -xzf "$name.tar.gz" -C "$work"
+        "$work/$name/BookProof.sh" --verify-distribution "$work/report.json"
+        jq -e --arg version "$EXPECTED_VERSION" --arg program "$work/$name/BookProof" \
+          '.Version == $version and .Executable == $program' "$work/report.json"

@@ -176,3 +176,34 @@ test('Windows verification measures one launch and preserves independent downloa
   assert.ok(fallback.includes("steps.preview.outcome != 'success'"));
   assert.ok(fallback.includes('path: artifacts/downloads/*'));
 });
+
+// #675, #673. Verify the archive that users download and launch it outside the publish directory.
+test('Linux distribution checks the downloaded tarball through its own launcher', {skip: process.platform !== 'linux'}, t => {
+  const desktop = readFileSync('.github/actions/desktop-package/action.yml', 'utf8');
+  const verify = desktop.split('- name: Verify Linux distribution dependencies')[1].split('- name:')[0];
+  assert.ok(verify.includes("inputs.rid == 'linux-x64'"));
+  assert.ok(!verify.includes('artifacts/publish/'));
+  const {execFileSync} = require('node:child_process');
+  const {mkdirSync} = require('node:fs');
+  const {directory} = fixture(t);
+  const downloads = join(directory, 'artifacts/downloads');
+  const [archive, checksum] = names(version, 'linux-x64');
+  const name = archive.slice(0, -'.tar.gz'.length);
+  mkdirSync(downloads, {recursive: true});
+  mkdirSync(join(directory, name));
+  const launcher = join(directory, name, 'BookProof.sh');
+  writeFileSync(launcher, [
+    '#!/bin/sh', 'set -eu', 'test "$1" = --verify-distribution',
+    'jq -n --arg Version "$ACTUAL" --arg Executable "$(dirname "$0")/BookProof" \'{$Version, $Executable}\' > "$2"'
+  ].join('\n'), {mode: 0o755});
+  execFileSync('tar', ['-czf', join(downloads, archive), name], {cwd: directory});
+  const hash = createHash('sha256').update(readFileSync(join(downloads, archive))).digest('hex');
+  writeFileSync(join(downloads, checksum), hash + '  ' + archive + '\n');
+  const check = actual => execFileSync('bash', ['-eo', 'pipefail', '-c', verify.split('run: |')[1]], {
+    cwd: directory, stdio: 'pipe', env: {...process.env, RUNNER_TEMP: directory, EXPECTED_VERSION: version, ACTUAL: actual}
+  });
+  check(version);
+  assert.throws(() => check('0.0.0.0'));
+  writeFileSync(join(downloads, checksum), '0'.repeat(64) + '  ' + archive + '\n');
+  assert.throws(() => check(version));
+});
