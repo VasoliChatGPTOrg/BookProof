@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
     private void RegisterPrintCommands()
     {
         SessionViews.OnChange( QueuePrintPreview );
-        WaitWhenIdle( () => PrintPreviewTask );
+        Activity.WaitWhenIdle( () => PrintPreviewTask );
         ContentControlsChanged += ShowProjectPrintProfile;
         Printing.RegisterCommands( _commandRouter, PrintRibbon.Commands.Values, () => ProfileEditor, _runtime.PrintProfiles, RevealPrintSettings, ShowPrintProfileChoices );
         Reviews.Register( _commandRouter, RevisionUnavailable );

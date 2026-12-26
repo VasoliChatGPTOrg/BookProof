@@ -8,7 +8,8 @@ public sealed partial class StudioWindow
     /// <summary>What a wait for this window covers (TD-87, #640). Each feature registers its own background work here.</summary>
     private WorkspaceActivity Activity => field ??= new( Work, Events, () => CommandTask );
 
-    private void WaitWhenIdle( Func<Task> pending ) => Activity.WaitWhenIdle( pending );
+    /// <inheritdoc cref="WorkspaceActivity.Pending" />
+    internal IReadOnlyList<string> PendingWork => Activity.Pending;
 
     /// <summary>Completes once no command, event handler, background work or reported operation runs.</summary>
     internal Task WhenIdleAsync() => Activity.WhenIdleAsync();

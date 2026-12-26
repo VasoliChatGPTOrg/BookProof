@@ -97,6 +97,10 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "An ordinary start runs no packaged workflow, and a step that fails is reported with its reason" ) ]
     public void PackagedWorkflowFailure() => _suite.PackagedWorkflowFailure();
 
+    // Issue #575, acceptance 2, run 2718: the iPhone application stayed alive and its workflow did not end, and nothing said where it stopped.
+    [ AvaloniaFact( DisplayName = "A packaged workflow that does not end reports its step and the work it waits for, once" ) ]
+    public void PackagedWorkflowStall() => _suite.PackagedWorkflowStall();
+
     // Issue #518, Android 16 and 17: Android creates its activity again when the person changes the system's language, font size or display size.
     // The second activity started with an empty workspace. AGENTS.md: drafts, unrelated edits, selections and reading positions are preserved.
     [ AvaloniaFact( DisplayName = "A new Android activity shows the same workspace in Code with its draft, its caret and its undo history" ) ]

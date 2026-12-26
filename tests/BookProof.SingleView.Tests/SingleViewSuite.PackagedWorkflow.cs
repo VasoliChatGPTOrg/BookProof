@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using BookProofApp = Vipl.BookProof.App.App;
 using Workflow = Vipl.BookProof.App.PackagedWorkflow;
 
@@ -77,6 +78,32 @@ internal sealed partial class SingleViewSuite
         Assert.True( lines[ ^ 1 ].StartsWith( Workflow.Failed + "export: ", StringComparison.Ordinal ) && lines[ ^ 1 ].Contains( "missing", StringComparison.Ordinal ),
             "The failed export gave no reason: " + lines[ ^ 1 ] );
         Assert.DoesNotContain( Workflow.Completed, lines );
+    } );
+
+    internal void PackagedWorkflowStall() => InScratch( directory =>
+    {
+        var ( view, _, studio ) = Open( 390, 844, true );
+        var held = new TaskCompletionSource();
+        studio.Events.Start( () => held.Task );
+        var lines = new ConcurrentQueue<string>();
+        var reported = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        var run = new Workflow( studio, directory, Write ).RunAsync( TimeSpan.FromMilliseconds( 200 ) );
+        Await( reported.Task );
+        held.SetResult();
+        Await( run );
+        view.Close();
+
+        Assert.False( run.Result );
+        var line = Assert.Single( lines );
+        Assert.StartsWith( Workflow.Failed + "demo: TimeoutException: ", line, StringComparison.Ordinal );
+        Assert.Contains( "event handler", line, StringComparison.Ordinal );
+        return;
+
+        void Write( string text )
+        {
+            lines.Enqueue( text );
+            reported.TrySetResult();
+        }
     } );
 
     private static void InScratch( Action<string> check )
