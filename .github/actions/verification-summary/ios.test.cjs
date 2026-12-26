@@ -120,7 +120,8 @@ test('launch demo, keep evidence and preserve an already running simulator', asy
   assert.deepEqual(calls[1], ['install', 'ready', target.app]);
   assert.deepEqual(calls[2], ['get_app_container', 'ready', target.bundle, 'app']);
   assert.deepEqual(calls[3], ['get_app_container', 'ready', target.bundle, 'data']);
-  assert.deepEqual(calls[4], ['launch', '--terminate-running-process', 'ready', target.bundle, '--smoke']);
+  // #691. A bare --smoke left the iPhone running normally without starting the workflow in 2718.
+  assert.deepEqual(calls[4], ['launch', '--terminate-running-process', 'ready', target.bundle, '--app-arg=--smoke']);
   assert.equal(calls.filter(call => call[2] === 'launchctl').length, 11);
   assert.ok(!calls.some(call => call[0] === 'shutdown'));
   for (const file of ['device.json', 'demo.png', 'simulator.log', 'launch.log', 'workflow.txt', 'exported.epub']) assert.ok(existsSync(join(output, 'attempt-1', file)));

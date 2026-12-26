@@ -99,7 +99,8 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       return text;
     }
     const started = now();
-    const launch = run('launch', '--terminate-running-process', identifier, bundle, '--smoke');
+    // #691, 2718. The iOS runtime forwards only app-arg values into managed Main (macios runtime/monotouch-main.m).
+    const launch = run('launch', '--terminate-running-process', identifier, bundle, '--app-arg=--smoke');
     save('launch.log', launch);
     const prefix = bundle + ':';
     const pid = launch.split(/\r?\n/).find(line => line.startsWith(prefix))?.slice(prefix.length).trim();
