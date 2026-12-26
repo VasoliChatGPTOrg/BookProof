@@ -45,6 +45,9 @@ public sealed partial class ShellChecks
         Pump( next.OfferRecoveryAsync() );
         Assert.True( next.Session.FindBuffer( BookSide.Revision, "book.xhtml" )?.Draft == valid && next.Session.FindBuffer( BookSide.Revision, "second.xhtml" )?.Draft == "<invalid",
             "Restoring lost a valid or invalid draft" );
+        // SAVE-09 (#52): the views were built before the drafts arrived, so Design showed the book without the recovered text, ready to be typed over.
+        Assert.True( next.State.Editor == EditorView.Design && next.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Any( paragraph => paragraph.Editor.Text == "Recovered paragraph" ),
+            "Design does not show the recovered text" );
         Assert.True( next.Session.Dirty && next.SaveLabel.Text == ShellText.Unsaved && File.ReadAllBytes( projectPath ).SequenceEqual( saved ),
             "Restoring a recovery version saved the project or claimed it was saved" );
         Assert.True( RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.Exists( Path.Combine( root, "crashed" ) ), "Restored versions were offered again" );
