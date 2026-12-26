@@ -124,11 +124,9 @@ public sealed partial class EditingSession
         {
             Move = content?.Move.Reversed
         } );
-        var marked = MarkedClosedText();
         Project.ReplaceBook( BookSide.Revision, staged.Book );
         Project.ReplaceReviewed( staged.Reviewed );
         FollowContent( content );
-        FollowClosedText( marked );
         Touch( SessionChangeKind.RevisionCommitted, BookSide.Revision );
         if ( acceptCommittedBuffers is not null )
         {

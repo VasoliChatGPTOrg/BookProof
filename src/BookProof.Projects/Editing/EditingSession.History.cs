@@ -96,7 +96,6 @@ public sealed partial class EditingSession
             Move = previous.Move?.Reversed
         },
             redo );
-        var marked = MarkedClosedText();
         Project.ReplaceBook( BookSide.Revision, staged.Book );
         Project.ReplaceReviewed( staged.Reviewed );
         if ( previous.Sections is { } sections )
@@ -105,7 +104,6 @@ public sealed partial class EditingSession
         }
 
         FollowContent( content );
-        FollowClosedText( marked );
         Touch( SessionChangeKind.HistoryChanged );
         RefreshCleanBuffers();
         ReleaseMissingBuffers();

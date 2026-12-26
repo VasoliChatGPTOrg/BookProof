@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	وسیلہ دو بار موجود ہے: ⁨{0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB کھلنے کے بعد سائز کی حد سے بڑا ہے۔
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB کی مطالعے کی ترتیب (spine) میں کوئی قابلِ مطالعہ XHTML دستاویز نہیں۔
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB میں META-INF/container.xml غائب ہے۔
+BookModelErrors.EPUBIsProtected	«⁨{0}⁩» کاپی کے تحفظ کے ساتھ خفیہ کردہ ہے، اس لیے BookProof یہ کتاب نہیں پڑھ سکتا۔ تحفظ کے بغیر نقل کھولیں۔
 BookModelErrors.EPUBPackageFileIsMissing	EPUB پیکیج فائل غائب ہے۔
 BookModelErrors.EPUBPackagePathIsMissing	EPUB پیکیج کا پاتھ غائب ہے۔
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB سورس میں XHTML نیم اسپیس کا html بنیادی عنصر ہونا ضروری ہے۔
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	غیر منظور شدہ CS
 ValidationErrors.InspectionRuleUnapprovedElement	غیر منظور شدہ عنصر
 ValidationErrors.InspectionRuleUnapprovedMetadata	غیر منظور شدہ میٹا ڈیٹا
 ValidationErrors.InspectionRuleUnreferencedFootnote	بغیر اشارے کا فٹ نوٹ
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML نحو
 ValidationErrors.InspectionSideBySideContext	پہلے\n⁨{0}⁩\n\nبعد\n⁨{1}⁩
+ValidationErrors.InspectionSpineItemIsNotText	«⁨{0}⁩» مطالعے کی ترتیب میں ہے مگر متنی دستاویز نہیں، مثلاً SVG صفحہ۔ مناظر اور طباعت اسے چھوڑ دیتے ہیں؛ برآمد شدہ کتاب اسے برقرار رکھتی ہے۔
 ValidationErrors.InspectionWholeBookLocation	پوری کتاب
 ValidationErrors.InvalidProfile	پروفائل غلط ہے۔
 ValidationErrors.ProfileDisallowsInlineFormatting	توثیق کا فعال پروفائل کاپی کی گئی ان لائن فارمیٹنگ کی اجازت نہیں دیتا۔

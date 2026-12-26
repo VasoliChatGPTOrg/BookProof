@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Gaēθa bižuuaṱ asti: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB vīšātəm masiiō asti masaŋhō karanāṱ.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB naskō aṇtarə parštīm naēciṱ XHTML nipixštəm dāraiieiti yaṱ tauuaiti framərətə̄e.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB naske META-INF/container.xml naštō.
+BookModelErrors.EPUBIsProtected	{0} guzra baxəδra pāta asti, aθa BookProof imaṱ naskəm framarətə̄e nōiṱ tauuaiti. Naskəm apāθrəm vī.sāraiiaŋvha.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB haṇbārahe darəzō naštō.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB haṇbārahe paṇtā̊ naštō.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB ciθrəm html varəšajīm aṇtarə XHTML nāmanąm maēθanəm isaiti.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Apaitizaṇtəm CSS xᵛaē
 ValidationErrors.InspectionRuleUnapprovedElement	Apaitizaṇtəm haṇdāma
 ValidationErrors.InspectionRuleUnapprovedMetadata	Apaitizaṇta aiβiuuaēδa
 ValidationErrors.InspectionRuleUnreferencedFootnote	Pāδō.vacō nōiṱ haδa paitidaēsa
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML rāštiš
 ValidationErrors.InspectionSideBySideContext	PARŌ\n{0}\n\nPASCA\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	{0} aṇtarə parštīm asti, nōiṱ nipištəm yaθa SVG. Daxšta frastərətišca taṱ nōiṱ baraiṇti; nask yō apa.barətō taṱ dāraiieiti.
 ValidationErrors.InspectionWholeBookLocation	Hauruuō naskō
 ValidationErrors.InvalidProfile	Araθβiia nidāitiš.
 ValidationErrors.ProfileDisallowsInlineFormatting	Yuxta ratuparštōiš nidāitiš haṇtašta aṇtarə.karša daxšta nōiṱ paitizanaiti.

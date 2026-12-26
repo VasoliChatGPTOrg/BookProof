@@ -4,7 +4,6 @@ using System.Xml;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
-using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.SourceEditing;
 
@@ -43,7 +42,7 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
             [
                 .. book.GetResourceCatalog()
                     .Where( r => r.Group == ResourceGroup.Styles )
-                    .Select( r => Book.Decode( book.Resources[ r.Path ] ) )
+                    .Select( r => Book.DecodeStylesheet( book.Resources[ r.Path ] ) )
                     .Concat( embeddedStyles )
             ],
             IsStylesheet( book, path ) );
@@ -326,10 +325,7 @@ public static partial class SourceCompletion
             return null;
         var tokenList = attribute is MarkupAttributes.Class or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby;
         var ( replaceStart, replaceEnd ) = ValueRange( source, caret, quoted, tokenList );
-        using var active = new HtmlParser( new HtmlParserOptions
-        {
-            IsKeepingSourceReferences = true
-        } ).ParseDocument( source );
+        using var active = SourceDom.Parse( source );
         var elements = active.All.ToArray();
         var ( values, detail ) = attribute switch
         {

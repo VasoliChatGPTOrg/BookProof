@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Duopla rezurso: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	La EPUB ecedas la limito di deskompresita grandeso.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	La EPUB havas nula lektebla XHTML-dokumento en sua spino.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	En la EPUB mankas META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	“{0}” esas chifrita per kopio-protekto, do BookProof ne povas lektar ca libro. Apertez exemplero sen protekto.
 BookModelErrors.EPUBPackageFileIsMissing	La EPUB-pako-arkivo mankas.
 BookModelErrors.EPUBPackagePathIsMissing	La voyo dil EPUB-pako mankas.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-fonto postulas radiko html en la XHTML-nomo-spaco.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Neaprobita CSS-proprajo
 ValidationErrors.InspectionRuleUnapprovedElement	Neaprobita elemento
 ValidationErrors.InspectionRuleUnapprovedMetadata	Neaprobita metadonaji
 ValidationErrors.InspectionRuleUnreferencedFootnote	Nereferita pednoto
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-sintaxo
 ValidationErrors.InspectionSideBySideContext	ANTEE\n{0}\n\nPOSE\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	“{0}” esas en la lekto-ordino ma ne esas texto-dokumento, exemple SVG-pagino. La vidi e la imprimuro omisas ol; la exportacita libro konservas ol.
 ValidationErrors.InspectionWholeBookLocation	Tota libro
 ValidationErrors.InvalidProfile	Nevalida profilo.
 ValidationErrors.ProfileDisallowsInlineFormatting	La aktiva validigo-profilo ne permisas la kopiita interna formatizo.

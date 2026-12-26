@@ -13,12 +13,6 @@ public interface ISourceMark<out TMark> where TMark : ISourceMark<TMark>
 
     string Excerpt { get; }
 
-    /// <summary>
-    /// What stands at the mark's place since a correction changed its text (#437, #438); empty once the text was deleted while the same words
-    /// still stand elsewhere. Null while the text is the one that was marked.
-    /// </summary>
-    string? Current { get; }
-
     /// <summary>The same mark at another place.</summary>
-    TMark At( string path, int offset, int length, string excerpt, string? current = null );
+    TMark At( string path, int offset, int length, string excerpt );
 }

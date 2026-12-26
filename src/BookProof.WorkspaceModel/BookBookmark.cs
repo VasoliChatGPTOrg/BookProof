@@ -11,8 +11,6 @@ public sealed partial record BookBookmark( string Id, BookSide Side, string Path
     /// <summary>The name of the book the bookmark was placed in; older bookmarks have none.</summary>
     public string? Book { get; init; }
 
-    public string? Current { get; init; }
-
     /// <summary>Visible characters of a label derived from the bookmark's text.</summary>
     private const int LabelLength = 48;
 
@@ -25,13 +23,12 @@ public sealed partial record BookBookmark( string Id, BookSide Side, string Path
         return text.Length == 0 ? System.IO.Path.GetFileName( path ) : text.Length <= LabelLength ? text : text[ .. LabelLength ] + "…";
     }
 
-    public BookBookmark At( string path, int offset, int length, string excerpt, string? current = null ) => this with
+    public BookBookmark At( string path, int offset, int length, string excerpt ) => this with
     {
         Path = path,
         Offset = offset,
         Length = length,
-        Excerpt = excerpt,
-        Current = current
+        Excerpt = excerpt
     };
 
     [ GeneratedRegex( "<[^>]*>?" ) ]
@@ -57,17 +54,6 @@ public enum BookmarkState
 /// <summary>Where a bookmark points now and how certain that is.</summary>
 public readonly record struct BookmarkPlace( BookmarkState State, int Offset, int Length )
 {
-    /// <summary>Finds a mark by the text that stands there since its last correction, and by the text that was marked when that is gone.</summary>
-    public static BookmarkPlace Resolve<TMark>( TMark mark, string? source ) where TMark : ISourceMark<TMark>
-    {
-        if ( mark.Current is "" )
-            return new( BookmarkState.Missing, mark.Offset, mark.Length );
-        var place = ResolveText( mark.Offset, mark.Length, mark.Current ?? mark.Excerpt, source );
-        return mark.Current is null || place.State != BookmarkState.Missing
-            ? place
-            : ResolveText( mark.Offset, mark.Length == 0 ? 0 : mark.Excerpt.Length, mark.Excerpt, source );
-    }
-
     /// <summary>
     /// Finds recorded text in the current source of its resource: at its recorded offset, else at its only occurrence, else at the
     /// occurrence nearest to that offset, which is marked ambiguous. Bookmarks and reading annotations share this anchoring.

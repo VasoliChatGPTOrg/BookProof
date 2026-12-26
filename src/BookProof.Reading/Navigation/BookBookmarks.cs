@@ -28,7 +28,7 @@ public static class BookBookmarks
     /// Finds the bookmark's text in the current source and says how certain the place is. A missing resource is a null
     /// source. Nothing is changed: a stale or ambiguous bookmark stays as it was recorded.
     /// </summary>
-    public static BookmarkPlace Resolve( BookBookmark bookmark, string? source ) => BookmarkPlace.Resolve( bookmark, source );
+    public static BookmarkPlace Resolve( BookBookmark bookmark, string? source ) => BookmarkPlace.ResolveText( bookmark.Offset, bookmark.Length, bookmark.Excerpt, source );
 
     /// <summary>Gives a bookmark another name; an empty name returns to the one derived from its text.</summary>
     public static bool Relabel( List<BookBookmark> bookmarks, string id, string? label )

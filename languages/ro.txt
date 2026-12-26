@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Resursă duplicată: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Fișierul EPUB depășește limita de dimensiune după decomprimare.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Fișierul EPUB nu are niciun document XHTML lizibil în ordinea de citire.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	Din fișierul EPUB lipsește META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	„{0}” este criptat cu protecție la copiere, așa că BookProof nu poate citi această carte. Deschideți o copie fără protecție.
 BookModelErrors.EPUBPackageFileIsMissing	Fișierul de pachet EPUB lipsește.
 BookModelErrors.EPUBPackagePathIsMissing	Calea pachetului EPUB lipsește.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Sursa EPUB trebuie să aibă o rădăcină html în spațiul de nume XHTML.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Proprietate CSS neaprobată
 ValidationErrors.InspectionRuleUnapprovedElement	Element neaprobat
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadate neaprobate
 ValidationErrors.InspectionRuleUnreferencedFootnote	Notă de subsol fără referință
+ValidationErrors.InspectionRuleXhtmlSyntax	Sintaxă XHTML
 ValidationErrors.InspectionSideBySideContext	ÎNAINTE\n{0}\n\nDUPĂ\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	„{0}” este în ordinea de citire, dar nu este un document text, de exemplu o pagină SVG. Vizualizările și tipărirea îl omit; cartea exportată îl păstrează.
 ValidationErrors.InspectionWholeBookLocation	Toată cartea
 ValidationErrors.InvalidProfile	Profil nevalid.
 ValidationErrors.ProfileDisallowsInlineFormatting	Profilul de validare activ nu permite marcajele inline copiate.

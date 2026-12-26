@@ -1,9 +1,0 @@
-# Opus-12: large books stay fast (stabilization)
-
-Read `stabilization.md` first. Your area: time and memory with large books in every view. Modules: `Projection`, `DocumentSurfaces`, `EditorSurfaces`, `TextComparison`, `Synchronization`, `Findings`, `Navigation`, start of the application. (The print engine belongs to Opus-4 and Fable.)
-
-- Make three books in your scratch folder: 300 pages in 20 files; 1,500 pages in 60 files with 3,000 notes, 500 pictures and an index; one chapter of 400 pages in a single file. And a pair of versions for the comparison with 5,000 differences.
-- Measure what a user waits for: start to the first picture, opening, first page of each view, scrolling through the book, a key press in Source and in Design, Undo, search, replace all, change of the chapter, of the view and of the theme, comparing, saving, export; and the memory after an hour of such work, and after closing the book. Use sampled profiles (`dotnet-trace`, `dotnet-counters` and `dotnet-gcdump` come from NuGet), several runs, medians.
-- What is felt: over 100 ms for a key press, over a second without a sign for anything else, work on the UI thread that belongs elsewhere, memory that never comes back, work that grows with the square of the book. Correct the largest first, at its cause, with the numbers before and after in the commit message.
-- A regression check must not depend on the clock: count the work (nodes visited, controls created, layouts, allocations) instead. Look at `docs/design/LOOP-STATUS.md` and the closed performance tickets for what was measured before.
-- An idea of Opus, not examined yet: every selector that begins with `Window.studio` is kept for each control and holds about 50 MB of style objects in the demo. Measure whether that is true and whether another form saves it, before you change it.
