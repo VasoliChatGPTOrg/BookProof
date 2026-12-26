@@ -42,6 +42,30 @@ function components(manifests, version, commit) {
   return [...packages.keys()].sort().map(name => packages.get(name));
 }
 
+// #675. The NuGet graph includes build tools too. Record restore scope without claiming every DLL ships.
+function restoredPackages(manifests) {
+  const packages = new Map();
+  for (const [platform, {nuget}] of manifests) {
+    if (!Array.isArray(nuget) || !nuget.length) throw new Error('Missing NuGet inventory for ' + platform);
+    for (const {id, version, sha512} of nuget) {
+      if (!id || !version || /^bookproof\.module\./i.test(id) || !/^[0-9a-f]{128}$/.test(sha512))
+        throw new Error('Invalid NuGet inventory for ' + platform);
+      const key = id.toLowerCase() + '@' + version;
+      const entry = packages.get(key) ?? {id, version, sha512, platforms: new Set()};
+      if (entry.sha512 !== sha512) throw new Error('Conflicting NuGet restore for ' + key);
+      entry.platforms.add(platform);
+      packages.set(key, entry);
+    }
+  }
+  return [...packages.keys()].sort().map(key => {
+    const entry = packages.get(key);
+    return {type: 'library', name: entry.id, version: entry.version,
+      purl: 'pkg:nuget/' + entry.id + '@' + encodeURIComponent(entry.version),
+      hashes: [{alg: 'SHA-512', content: entry.sha512}],
+      properties: [...entry.platforms].sort().map(value => ({name: 'bookproof:restored-on', value}))};
+  });
+}
+
 function inventory(entries, version, commit, repository) {
   const source = sha => [{type: 'vcs', url: `${repository}/commit/${sha}`}];
   return {
@@ -65,6 +89,7 @@ async function record({context, core}, version, directory = 'artifacts/release-c
   const entries = components(manifests, version, context.sha);
   const repository = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}`;
   const bom = inventory(entries, version, context.sha, repository);
+  bom.components.push(...restoredPackages(manifests));
   await writeFile(join(directory, `BookProof-${version}-Full-modules.cdx.json`), JSON.stringify(bom, null, 2) + '\n');
   const checksums = [];
   for (const file of (await readdir(directory)).filter(name => name.endsWith('.json')).sort()) {
@@ -72,7 +97,7 @@ async function record({context, core}, version, directory = 'artifacts/release-c
   }
   await writeFile(join(directory, 'SHA256SUMS'), checksums.join('\n') + '\n');
   await core.summary.addHeading('Release composition', 3)
-    .addRaw(`Verified ${manifests.size} platform manifests and ${entries.length} modules. CycloneDX inventory and checksums retained.`, true).write();
+    .addRaw(`Verified ${manifests.size} platform manifests and ${entries.length} modules. CycloneDX includes ${bom.components.length - entries.length} external NuGet packages.`, true).write();
 }
 
 module.exports = {components, record};

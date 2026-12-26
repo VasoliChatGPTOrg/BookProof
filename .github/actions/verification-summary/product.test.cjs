@@ -28,9 +28,25 @@ async function fixture(t) {
 // #664. A package can serve multiple targets and retain the original build SHA.
 test('only selected restore targets contribute to the manifest', async t => {
   const {read, core} = await fixture(t);
-  assert.deepEqual(await read(), {targets: {'net11.0': [core.id], 'net11.0/win-x64': [core.id]}, modules: [core]});
+  assert.deepEqual(await read(), {targets: {'net11.0': [core.id], 'net11.0/win-x64': [core.id]}, modules: [core], nuget: []});
   assert.deepEqual((await read('win-x64')).targets, {'net11.0/win-x64': [core.id]});
   await assert.rejects(read('win-arm64'), /No restore target/);
+});
+
+// #675, #673. Include external NuGet restores only for selected targets, with the digest from NuGet.
+test('third-party inventory excludes source projects and unselected runtime packages', async t => {
+  const {assets, read} = await fixture(t);
+  const key = 'Library/1.0.0';
+  const bytes = Buffer.alloc(64, 42);
+  assets.libraries[key] = {type: 'package', sha512: bytes.toString('base64')};
+  assets.libraries['Host/1'] = {type: 'project'};
+  assets.targets['net11.0'][key] = {};
+  assets.targets['net11.0']['Host/1'] = {};
+  assert.deepEqual((await read('win-x64')).nuget, []);
+  assets.targets['net11.0/win-x64'][key] = {};
+  assert.deepEqual((await read()).nuget, [{id: 'Library', version: '1.0.0', sha512: bytes.toString('hex')}]);
+  assets.libraries[key].sha512 = 'invalid';
+  await assert.rejects(read(), /NuGet digest/);
 });
 
 // #664. Host project references are allowed. Restoring a registered module from source bypasses verification.

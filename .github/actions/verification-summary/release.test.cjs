@@ -27,6 +27,7 @@ function targets() {
     const names = registry.modules.map(item => item.id).filter(id => !excluded.includes(id));
     manifests.set(key, {
       schema: 1, edition: 'Full', version, commit, platform, composition_sha256: 'c'.repeat(64),
+      nuget: [{id: 'External', version: '1.0.0', sha512: 'e'.repeat(128)}],
       targets: Object.fromEntries((portable[platform] ?? ['net11.0/' + key]).map(target => [target, names])),
       modules: names.map(id => ({id, version: '1.0.0-ci.haa', sha256: 'd'.repeat(64), source_commit: original}))
     });
@@ -46,7 +47,10 @@ test('one release inventory contains each verified package once and hashes all e
   const summary = {addHeading() { return this; }, addRaw() { return this; }, async write() {}};
   await record({context, core: {summary}}, version, directory);
   const bom = JSON.parse(await readFile(join(directory, `BookProof-${version}-Full-modules.cdx.json`)));
-  assert.equal(bom.components.length, registry.modules.length);
+  assert.equal(bom.components.length, registry.modules.length + 1);
+  const external = bom.components.find(entry => entry.name === 'External');
+  assert.deepEqual(external.hashes, [{alg: 'SHA-512', content: 'e'.repeat(128)}]);
+  assert.deepEqual(external.properties.map(item => item.value), [...manifests.keys()].sort());
   assert.ok(bom.components.find(entry => entry.name === 'BookProof.Module.Print'));
   assert.equal(bom.components[0].externalReferences[0].url, 'https://github.com/owner/BookProof/commit/' + original);
   const checksums = (await readFile(join(directory, 'SHA256SUMS'), 'utf8')).trim().split('\n');
@@ -55,6 +59,19 @@ test('one release inventory contains each verified package once and hashes all e
     const [digest, name] = line.split('  ');
     assert.equal(digest, hash('sha256', await readFile(join(directory, name))));
   }
+});
+
+// #675. A package identity must denote the same archive on every platform.
+test('a conflicting NuGet restore blocks inventory publication', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'bp-conflict-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const manifests = targets();
+  manifests.get('Browser').nuget[0].sha512 = 'f'.repeat(128);
+  for (const [key, item] of manifests) {
+    await writeFile(join(directory, `BookProof-Full-${key}.json`), JSON.stringify(item));
+  }
+  const context = {sha: commit, repo: {owner: 'owner', repo: 'BookProof'}};
+  await assert.rejects(record({context}, version, directory), /Conflicting NuGet/);
 });
 
 // #673. A draft cannot promote missing targets or mixed evidence, even for the same product version.

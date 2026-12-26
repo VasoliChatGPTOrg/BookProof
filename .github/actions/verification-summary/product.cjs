@@ -33,6 +33,7 @@ async function resolve(assets, lock, registry, feed, runtime) {
   const projects = new Set(registry.modules.map(item => basename(item.project).toLowerCase()));
   const entries = new Map(lock.modules.map(item => [item.id.toLowerCase(), item]));
   const selected = new Map();
+  const nuget = new Map();
   const targets = {};
   for (const target of Object.keys(assets.targets).sort()) {
     if (runtime && target.split('/')[1] !== runtime) continue;
@@ -44,7 +45,15 @@ async function resolve(assets, lock, registry, feed, runtime) {
         throw new Error(`Module restored from source: ${project}`);
       }
       const [name, version] = key.split('/');
-      if (!name.toLowerCase().startsWith('bookproof.module.')) continue;
+      if (!name.toLowerCase().startsWith('bookproof.module.')) {
+        if (library.type === 'package') {
+          const digest = Buffer.from(library.sha512 ?? '', 'base64');
+          if (digest.length !== 64 || digest.toString('base64') !== library.sha512)
+            throw new Error('Invalid NuGet digest for ' + key);
+          nuget.set(key, {id: name, version, sha512: digest.toString('hex')});
+        }
+        continue;
+      }
       const entry = entries.get(name.toLowerCase());
       if (!entry || library.type !== 'package' || entry.version !== version) {
         throw new Error(`Unverified module reference: ${key}`);
@@ -60,7 +69,8 @@ async function resolve(assets, lock, registry, feed, runtime) {
     targets[target] = names.sort();
   }
   if (!Object.keys(targets).length) throw new Error(`No restore target for ${runtime}`);
-  return {targets, modules: [...selected.values()].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)};
+  return {targets, modules: [...selected.values()].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+    nuget: [...nuget.keys()].sort().map(key => nuget.get(key))};
 }
 
 function editionModules(platform, registry) {
@@ -122,13 +132,13 @@ async function publish({core, exec}, {PLATFORM: platform, RUNTIME: runtime, BUIL
   const registry = JSON.parse(await readFile('build/modules.json', 'utf8'));
   const path = join(reading ? 'tests' : 'src', 'BookProof.' + platform, 'obj/project.assets.json');
   const assets = JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
-  const {targets, modules} = await resolve(assets, JSON.parse(lock), registry, join(root, 'feed'), runtime);
+  const {targets, modules, nuget} = await resolve(assets, JSON.parse(lock), registry, join(root, 'feed'), runtime);
   verifyEdition(platform, targets, registry, runtime);
   const manifest = {
     schema: 1, edition: reading ? 'Reading' : 'Full', platform, version,
     commit: (await exec.getExecOutput('git', ['rev-parse', 'HEAD'])).stdout.trim(),
     dotnet_sdk: (await exec.getExecOutput('dotnet', ['--version'])).stdout.trim(),
-    composition_sha256: hash('sha256', lock), targets, modules
+    composition_sha256: hash('sha256', lock), targets, modules, nuget
   };
   const output = reading ? 'artifacts/reading-composition.json' : `artifacts/composition/BookProof-Full-${runtime || platform}.json`;
   await mkdir(dirname(output), {recursive: true});

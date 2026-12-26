@@ -412,8 +412,11 @@ Android and the iOS simulator. Each resolves NuGet's SHA-512 against the archive
 pinned by SHA-256 in the composition lock. The quality gate checks one source
 commit, product version and lock across those targets. The
 `BookProof-Full-release-composition` workflow artifact contains the manifests,
-a CycloneDX inventory of first-party modules and `SHA256SUMS`. The inventory
-records the original source commit per package. Third-party notices still
+a CycloneDX inventory and `SHA256SUMS`. The inventory records each first-party
+module's original source commit and archive SHA-256. Other NuGet packages
+carry the SHA-512 from the selected restore targets and a `bookproof:restored-on`
+property per platform. This includes build tools. It does not establish which
+files survived trimming or inventory native files outside NuGet. Third-party notices still
 ship with the product. The separate Windows x64 test preview is outside this
 release set.
 
