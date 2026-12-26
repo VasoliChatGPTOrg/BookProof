@@ -3317,7 +3317,7 @@ ReadingText.RibbonFlow	nasin tawa
 ReadingText.RibbonHighlightText	kule suno
 ReadingText.RibbonMargins	ma selo
 ReadingText.RibbonNavigation	tawa
-ReadingText.RibbonReading	lukin
+ReadingText.RibbonReading	lukin sitelen
 ReadingText.RibbonReviewMarks	lukin pona
 ReadingText.RibbonSourcePages	lipu lili mama
 ReadingText.RibbonTextMarks	sitelen lon toki
@@ -5170,7 +5170,7 @@ UiText.LineHeight	suli linja
 UiText.ComparisonNeedsAnOriginal	o wile e lipu mama anu lipu “PDF”. ni li pini la sina ken lukin poka e lipu pona
 UiText.WorkspaceEditTitle	ante
 UiText.WorkspaceCompareTitle	lukin poka
-UiText.WorkspaceReadingTitle	lukin
+UiText.WorkspaceReadingTitle	lukin sitelen
 UiText.WorkspacePrintTitle	lipu walo / nasin leko
 UiText.WorkspaceStructureTitle	nasin lipu
 UiText.WorkspaceReviewTitle	lukin pona / pona toki

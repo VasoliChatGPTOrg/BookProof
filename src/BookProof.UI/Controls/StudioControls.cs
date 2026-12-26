@@ -206,18 +206,14 @@ public static class StudioControls
     /// <summary>One row of a property grid: the whole label on the left, its value or editor at the right edge, a rule below.</summary>
     public static Control InspectorField( string label, Control control )
     {
-        var row = new Grid
-        {
-            ColumnDefinitions = new( "Auto,*" ),
-            Classes = { StudioClasses.InspectorField }
-        };
-        row.Children.Add( Text( label ) );
         NameField( control, label );
         control.HorizontalAlignment = HorizontalAlignment.Right;
-        Place( row, control, 0, 1 );
         return new Border
         {
-            Child = row,
+            Child = new InspectorRow( Text( label ), control )
+            {
+                Classes = { StudioClasses.InspectorField }
+            },
             Classes = { StudioClasses.PropertyRow }
         };
     }

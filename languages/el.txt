@@ -4509,7 +4509,7 @@ ShellText.NoBlockingSourceOrValidationErrorIsAvailable	Δεν υπάρχει σ�
 ShellText.OpenABookOrSourcePDFBeforeSavingA	Ανοίξτε ένα βιβλίο ή ένα PDF προέλευσης πριν αποθηκεύσετε έργο.
 ShellText.OpenARevisionAndRunValidationBeforeExportingIts	Ανοίξτε μια Αναθεώρηση και εκτελέστε Επικύρωση πριν εξαγάγετε την έκθεσή της.
 ShellText.Panels	Πλαίσια
-ShellText.RibbonDisplay	Εμφάνιση
+ShellText.RibbonDisplay	Απεικόνιση
 ShellText.RibbonPageMarkers	Σημάνσεις σελίδων
 ShellText.ThereAreNoModifiedDrafts	Δεν υπάρχουν τροποποιημένα προσχέδια.
 ShellText.ValidationExportBlocked	Η εξαγωγή εμποδίστηκε από σφάλματα επικύρωσης. Ανοίξτε την Επικύρωση για να εξετάσετε την εφαρμοσμένη Αναθεώρηση.

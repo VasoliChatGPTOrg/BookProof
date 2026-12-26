@@ -4509,7 +4509,7 @@ ShellText.NoBlockingSourceOrValidationErrorIsAvailable	אין שגיאת מקו�
 ShellText.OpenABookOrSourcePDFBeforeSavingA	פתח ספר או PDF מקור בטרם תשמור מלאכה.
 ShellText.OpenARevisionAndRunValidationBeforeExportingIts	פתח משנה ובחן אותה בטרם תוציא את אגרתה.
 ShellText.Panels	צלעות
-ShellText.RibbonDisplay	מראה
+ShellText.RibbonDisplay	הראות
 ShellText.RibbonPageMarkers	תוי הדלתות
 ShellText.ThereAreNoModifiedDrafts	אין גלמים אשר הומרו.
 ShellText.ValidationExportBlocked	המוצא נעצר בשגיאות הבחן. פתח "בחן" למען תפקוד את המשנה אשר הוקמה.

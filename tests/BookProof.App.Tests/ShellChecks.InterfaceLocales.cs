@@ -71,6 +71,67 @@ public sealed partial class ShellChecks
         Assert.True( undrawn.Count == 0, string.Join( '\n', undrawn ) );
     } );
 
+    // #521, "Avoid clipping, overlapping or inaccessible controls in long translations": the Inspector's label for the tag of a
+    // paragraph ran under its choice in Tamil, Ancient Greek, Pali, Avestan and Old Church Slavonic, and long labels left the value
+    // beside them no room at all in Modern Greek, Armenian and Old Church Slavonic.
+    [ AvaloniaTheory( DisplayName = "The Inspector shows a long label and the value or editor beside it without one covering the other" ) ]
+    [ InlineData( "Tamil" ) ]
+    [ InlineData( "Avestan" ) ]
+    [ InlineData( "Modern Greek" ) ]
+    [ InlineData( "Old Church Slavonic" ) ]
+    public void InspectorWrapsLongLabels( string language ) => WithInterfaceLanguageRestored( () =>
+    {
+        var ( studio, _ ) = StudioWithRevisionDraft();
+        var translated = ChooseLanguage( studio, language );
+        Dispatcher.UIThread.RunJobs();
+        translated.UpdateLayout();
+        Assert.True( Find<ComboBox>( translated, "StudioParagraphTagChoice" ).IsEffectivelyVisible );
+        var rows = translated.GetVisualDescendants().OfType<Grid>().Where( row => row.IsEffectivelyVisible && row.Classes.Contains( StudioClasses.InspectorField ) ).ToArray();
+        Assert.NotEmpty( rows );
+        Assert.All( rows,
+            row => Assert.All( row.Children,
+                part => Assert.True( part.Bounds.Width > 0 && part.Bounds is { X: >= 0 } bounds && bounds.Right <= row.Bounds.Width + 1 ) ) );
+        Assert.All( rows,
+            row => Assert.True( row.Children[ 1 ].Bounds.Width >= Math.Min( WholeWidth( row.Children[ 1 ] ), row.Bounds.Width / 3 ),
+                AutomationProperties.GetName( row.Children[ 1 ] ) ) );
+        Assert.Empty( GuiCaptureReport.Faults( translated ) );
+        translated.CloseTestSession();
+        return;
+
+        static double WholeWidth( Control control )
+        {
+            control.Measure( Size.Infinity );
+            return control.DesiredSize.Width;
+        }
+    } );
+
+    // #521, "Treat translation quality as functional correctness", and "inaccessible controls in long translations": a group of the
+    // ribbon has only its caption as a name, and a collapsed one is a button with it. Two groups of one tab that share a caption
+    // cannot be told apart, by a reader or by a screen reader.
+    [ AvaloniaFact( DisplayName = "No ribbon tab names two of its groups alike in any interface language" ) ]
+    public void RibbonGroupsHaveOwnNames() => WithInterfaceLanguageRestored( () =>
+    {
+        using var runtime = StudioRuntime.Create();
+        List<string> alike = [];
+        foreach ( var locale in InterfaceLanguageSetting.Available )
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( locale.Catalog );
+            var tabs = runtime.Ribbons.Pages
+                .Select( page => ( page.Tab, page.Title ) )
+                .Concat( runtime.Ribbons.ContextTabs.Select( tab => ( tab.Tab, tab.Title ) ) )
+                .ToArray();
+            alike.AddRange( Repeated( tabs.Select( tab => tab.Title() ) ).Select( title => $"{locale.Tag}: tab {title}" ) );
+            alike.AddRange( tabs.SelectMany( tab => Repeated( runtime.Ribbons.Sections( tab.Tab ).Select( section => section.Create().Caption ) ),
+                ( tab, caption ) => $"{locale.Tag}: {tab.Tab}, {caption}" ) );
+        }
+        Assert.True( alike.Count == 0, string.Join( '\n', alike ) );
+        return;
+
+        static IEnumerable<string> Repeated( IEnumerable<string> names ) => names.GroupBy( name => name, StringComparer.Ordinal )
+            .Where( group => group.Skip( 1 ).Any() )
+            .Select( group => group.Key );
+    } );
+
     /// <summary>
     /// Whether a text presenter finds the character in the first font of the family or, as it does for the rest, in a font that
     /// the family leads to: one it names, or another of the carried collection that the search of a named one goes through.

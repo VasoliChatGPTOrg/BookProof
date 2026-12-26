@@ -4509,7 +4509,7 @@ ShellText.NoBlockingSourceOrValidationErrorIsAvailable	לא איתי שלות מ
 ShellText.OpenABookOrSourcePDFBeforeSavingA	פתח ספר או PDF מן קדמת די תנטר עבידה.
 ShellText.OpenARevisionAndRunValidationBeforeExportingIts	פתח תקינא ובחן מן קדמת די תנפק הודעתה.
 ShellText.Panels	כתליא
-ShellText.RibbonDisplay	חזותא
+ShellText.RibbonDisplay	החויה
 ShellText.RibbonPageMarkers	רשמי דפא
 ShellText.ThereAreNoModifiedDrafts	לא איתי גלמין משנין.
 ShellText.ValidationExportBlocked	הנפקתא כליאה מן קדם שלות בחינתא. פתח בחינתא לעינה בתקינא מהקמא.
