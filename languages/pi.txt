@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, niyataṃ dassana
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Nehi
 PrintSetupText.PaperCatalogAliases	Aparaṃ nāmaṃ: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Sabbāni pattaparimāṇāni
 PrintSetupText.PaperCatalogLimits	Attano parimāṇassa antā {0:0.###} paṭṭhāya yāva {1:0.###} {2} dīghā bhavituṃ sakkonti.
 PrintSetupText.PaperCatalogNoMatch	“{0}” iti anurūpaṃ pattaparimāṇaṃ natthi. Tassa parimāṇāni heṭṭhā likhituṃ sakkā.
+PrintSetupText.PaperCatalogOfPrinter	{0} iti yantassa pattāni
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} iti yantassa tādisaṃ pattaṃ natthi. “Sabbāni pattaparimāṇāni” sesāni dasseti.
+PrintSetupText.PaperCatalogPrinterUnknown	Idaṃ muddanayantaṃ attano pattāni na ācikkhati, tasmā sabbāni parimāṇāni dassitāni.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, paṇṇāvaraṇaṃ, parimāṇāni pariyesa…
 PrintSetupText.PaperCatalogTitle	{0} · sūci
 PrintSetupText.PaperCustomName	Yathāruci {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	Racanāyaṃ apanīto mūlapāṭho majjharekhāya, 
 UiText.Discard	Chaḍḍehi
 UiText.DiscardThisDraft	Imaṃ pubbalekhaṃ chaḍḍehi
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Potthakavaṇṇe vā PDF-piṭṭhacchāyaṃ vā aparivattetvā kaṇhaṃ lekhapattaṃ dassehi.
+UiText.DocumentAccessLost	BookProof idāni {0} iti ṭhāne rakkhituṃ na sakkoti. Kattha rakkhitabbaṃ taṃ uccina.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Lekhā
 UiText.DraftComparisonHelp	Ayaṃ sampādito khaṇḍo attano pubbalekhaṃ vā pacchimaṃ yuttaṃ pubbadassanaṃ vā patiṭṭhāpitehi antarasaññāṇehi vinā dasseti. Saṃsandanañca vikārā ca patiṭṭhāpite pabhave yojenti.

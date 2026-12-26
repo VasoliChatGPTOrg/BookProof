@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ངེས་པ�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	སྤོ
 PrintSetupText.PaperCatalogAliases	མིང་གཞན {0}.
+PrintSetupText.PaperCatalogAnyPrinter	ཤོག་བུའི་ཆེ་ཆུང་ཐམས་ཅད
 PrintSetupText.PaperCatalogLimits	རང་གི་ཆེ་ཆུང་གི་ངོས་ཀྱི་རིང་ཚད {0:0.###} ནས {1:0.###} {2} བར་རུང་ངོ་།
 PrintSetupText.PaperCatalogNoMatch	“{0}” དང་མཐུན་པའི་ཤོག་བུའི་ཆེ་ཆུང་མེད་དོ། དེའི་ཚད་འོག་ཏུ་འབྲི་རུང་ངོ་།
+PrintSetupText.PaperCatalogOfPrinter	{0} ཡི་ཤོག་བུ
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} ལ་ཤོག་བུ་དེ་ལྟ་བུ་མེད་དོ། “ཤོག་བུའི་ཆེ་ཆུང་ཐམས་ཅད” ཀྱིས་གཞན་རྣམས་སྟོན་ཏོ།
+PrintSetupText.PaperCatalogPrinterUnknown	དཔར་འཁོར་འདིས་རང་གི་ཤོག་བུ་མི་བརྗོད་པས་ཆེ་ཆུང་ཐམས་ཅད་བཀོད་དོ།
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, ཡིག་ཤུབས, ཚད་བཙལ…
 PrintSetupText.PaperCatalogTitle	{0} · ཐོ་གཞུང
 PrintSetupText.PaperCustomName	རང་མོས {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	དབྱིབས་སུ་མ་དཔེ་ལ�
 UiText.Discard	དོར
 UiText.DiscardThisDraft	ཟིན་བྲིས་འདི་དོར
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	གླེགས་བམ་གྱི་ཁ་དོག་གམ PDF ཤོག་བརྙན་མ་བསྒྱུར་བར་ཡིག་ཚགས་ཀྱི་ཤོག་བུ་མུན་པར་སྟོན་ནོ།
+UiText.DocumentAccessLost	BookProof གྱིས་ད་ནི་ {0} ལ་གཞག་མི་ནུས་སོ། གང་དུ་གཞག་པ་འདོམས་ཤིག།
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ཡིག་ཚགས
 UiText.DraftComparisonHelp	བཅོས་བཞིན་པའི་ལྟ་ངོས་འདིས་བསྒྲུབས་ཟིན་པའི་ཁྱད་པར་གྱི་རྟགས་མེད་པར་རང་གི་ཟིན་བྲིས་སམ་རུང་བའི་སྔོན་བལྟ་ཐ་མ་སྟོན་ནོ། དཔེ་བསྡུར་དང་འགྱུར་བས་བསྒྲུབས་ཟིན་པའི་གཞི་ཡིག་སྤྱོད་དོ།

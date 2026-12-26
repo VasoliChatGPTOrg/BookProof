@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi，屏幕勿固定
 PrintSetupText.LabelWithUnit	{0}（{1}）
 PrintSetupText.MoveElementsLabel	移动
 PrintSetupText.PaperCatalogAliases	也叫 {0}。
+PrintSetupText.PaperCatalogAnyPrinter	所有纸头尺寸
 PrintSetupText.PaperCatalogLimits	自定义尺寸个边长可以从 {0:0.###} 到 {1:0.###} {2}。
 PrintSetupText.PaperCatalogNoMatch	呒没纸头尺寸匹配“{0}”。可以辣下头输入尺寸。
+PrintSetupText.PaperCatalogOfPrinter	{0} 个纸头
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} 呒没搿种纸头。“所有纸头尺寸”会列出其他个。
+PrintSetupText.PaperCatalogPrinterUnknown	搿只打印机勿报伊个纸头，所以列出所有尺寸。
 PrintSetupText.PaperCatalogSearch	搜索 A5、JIS、ANSI、信封、尺寸…
 PrintSetupText.PaperCatalogTitle	{0} · 尺寸表
 PrintSetupText.PaperCustomName	自定义 {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	辣设计里向，拿脱个原本文本有删除线�
 UiText.Discard	掼脱
 UiText.DiscardThisDraft	掼脱搿个草稿
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	显示深色文档纸头，勿改书个颜色，也勿改 PDF 扫描件。
+UiText.DocumentAccessLost	BookProof 勿能再保存到 {0} 了。请选择保存个地方。
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	文档
 UiText.DraftComparisonHelp	搿个编辑过个窗格显示伊个草稿或者上一个有效个预览，勿带提交好个差异标记。“对照”搭“改动”用个是提交好个源码。

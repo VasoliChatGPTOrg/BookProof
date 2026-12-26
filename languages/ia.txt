@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sin schermo fixe
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Mover
 PrintSetupText.PaperCatalogAliases	Anque appellate {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Tote le dimensiones de papiro
 PrintSetupText.PaperCatalogLimits	Le lateres de vostre proprie dimension pote mesurar de {0:0.###} a {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Nulle dimension de papiro corresponde a “{0}”. Su mesuras pote esser scribite infra.
+PrintSetupText.PaperCatalogOfPrinter	Papiros de {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} non ha tal papiro. “Tote le dimensiones de papiro” monstra le alteres.
+PrintSetupText.PaperCatalogPrinterUnknown	Iste imprimitor non nomina su papiros, dunque tote le dimensiones es listate.
 PrintSetupText.PaperCatalogSearch	Cercar A5, JIS, ANSI, inveloppe, mesuras…
 PrintSetupText.PaperCatalogTitle	{0} · catalogo
 PrintSetupText.PaperCustomName	{0} personalisate
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	In Designo, le texto removite del Original es cancel
 UiText.Discard	Abandonar
 UiText.DiscardThisDraft	Abandonar iste schizzo
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Monstrar papiro obscur del documento sin cambiar le colores del libro o le scannage PDF.
+UiText.DocumentAccessLost	BookProof non pote plus salvar in {0}. Selige ubi salvar lo.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documentos
 UiText.DraftComparisonHelp	Iste pannello modificate monstra su schizzo o ultime previsualisation valide sin marcas de differentia applicate. Comparation e Cambiamentos usa fontes applicate.

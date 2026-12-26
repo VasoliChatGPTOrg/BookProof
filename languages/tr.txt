@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sabit ekran yok
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Taşı
 PrintSetupText.PaperCatalogAliases	Diğer adları: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Tüm kâğıt boyutları
 PrintSetupText.PaperCatalogLimits	Kendi boyutunuzun kenarları {0:0.###}–{1:0.###} {2} uzunluğunda olabilir.
 PrintSetupText.PaperCatalogNoMatch	“{0}” ile eşleşen kâğıt boyutu yok. Ölçüleri aşağıya yazabilirsiniz.
+PrintSetupText.PaperCatalogOfPrinter	{0} kâğıtları
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} yazıcısında böyle bir kâğıt yok. “Tüm kâğıt boyutları” diğerlerini listeler.
+PrintSetupText.PaperCatalogPrinterUnknown	Bu yazıcı kâğıtlarını bildirmiyor, bu yüzden tüm boyutlar listeleniyor.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, zarf, ölçü ara…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	Özel {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	Tasarım görünümünde kaldırılan orijinal metni
 UiText.Discard	At
 UiText.DiscardThisDraft	Bu taslağı at
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Kitap renklerini veya PDF taramasını değiştirmeden koyu belge kâğıdı göster.
+UiText.DocumentAccessLost	BookProof artık {0} konumuna kaydedemiyor. Nereye kaydedileceğini seçin.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Belgeler
 UiText.DraftComparisonHelp	Düzenlenen bu bölme, taslağını veya son geçerli önizlemesini uygulanmış fark işaretleri olmadan gösterir. Karşılaştırma ve Değişiklikler uygulanmış kaynakları kullanır.

@@ -10,3 +10,15 @@ internal interface IPickedFile : IDisposable
 
     Task<Stream> OpenWriteAsync();
 }
+
+/// <summary>A document of the system that a picker gives without a path the application may use, as on a phone (#575).</summary>
+internal interface IPickedDocument : IPickedFile
+{
+    /// <summary>The address of the document. The same document has the same address each time it is chosen.</summary>
+    string Address { get; }
+
+    Task<Stream> OpenReadAsync();
+
+    /// <summary>Asks the system to keep the access after a restart; null when it does not.</summary>
+    Task<string?> KeepAccessAsync();
+}

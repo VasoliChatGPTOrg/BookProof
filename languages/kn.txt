@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ಸ್ಥಿರ �
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	ಸರಿಸಿ
 PrintSetupText.PaperCatalogAliases	{0} ಎಂದೂ ಕರೆಯುತ್ತಾರೆ.
+PrintSetupText.PaperCatalogAnyPrinter	ಎಲ್ಲಾ ಕಾಗದದ ಗಾತ್ರಗಳು
 PrintSetupText.PaperCatalogLimits	ನಿಮ್ಮ ಸ್ವಂತ ಗಾತ್ರದ ಬದಿಗಳ ಉದ್ದ {0:0.###} ನಿಂದ {1:0.###} {2} ವರೆಗೆ ಇರಬಹುದು.
 PrintSetupText.PaperCatalogNoMatch	“{0}” ಗೆ ಹೊಂದುವ ಕಾಗದದ ಗಾತ್ರವಿಲ್ಲ. ಅದರ ಅಳತೆಗಳನ್ನು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಬಹುದು.
+PrintSetupText.PaperCatalogOfPrinter	{0} ನ ಕಾಗದಗಳು
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} ನಲ್ಲಿ ಅಂತಹ ಕಾಗದವಿಲ್ಲ. “ಎಲ್ಲಾ ಕಾಗದದ ಗಾತ್ರಗಳು” ಉಳಿದವುಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.
+PrintSetupText.PaperCatalogPrinterUnknown	ಈ ಪ್ರಿಂಟರ್ ತನ್ನ ಕಾಗದಗಳನ್ನು ತಿಳಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಎಲ್ಲಾ ಗಾತ್ರಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, ಲಕೋಟೆ, ಅಳತೆಗಳನ್ನು ಹುಡುಕಿ…
 PrintSetupText.PaperCatalogTitle	{0} · ಕ್ಯಾಟಲಾಗ್
 PrintSetupText.PaperCustomName	ಕಸ್ಟಮ್ {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	ವಿನ್ಯಾಸದಲ್ಲಿ, ತೆಗೆ�
 UiText.Discard	ತ್ಯಜಿಸಿ
 UiText.DiscardThisDraft	ಈ ಕರಡನ್ನು ತ್ಯಜಿಸಿ
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ಪುಸ್ತಕದ ಬಣ್ಣಗಳನ್ನು ಅಥವಾ PDF ಸ್ಕ್ಯಾನ್ ಅನ್ನು ಬದಲಾಯಿಸದೆ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಡಾರ್ಕ್ ಕಾಗದದಲ್ಲಿ ತೋರಿಸಿ.
+UiText.DocumentAccessLost	BookProof ಇನ್ನು {0} ಗೆ ಉಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಎಲ್ಲಿ ಉಳಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು
 UiText.DraftComparisonHelp	ಸಂಪಾದಿಸಿದ ಈ ಪೇನ್ ತನ್ನ ಕರಡನ್ನು ಅಥವಾ ಕೊನೆಯ ಮಾನ್ಯ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ವ್ಯತ್ಯಾಸದ ಗುರುತುಗಳಿಲ್ಲದೆ ತೋರಿಸುತ್ತದೆ. ಹೋಲಿಕೆ ಮತ್ತು ಬದಲಾವಣೆಗಳು ಅನ್ವಯಿಸಿದ ಸೋರ್ಸ್ ಅನ್ನು ಬಳಸುತ್ತವೆ.

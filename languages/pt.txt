@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sem tela fixa
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Mover
 PrintSetupText.PaperCatalogAliases	Também chamado de {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Todos os tamanhos de papel
 PrintSetupText.PaperCatalogLimits	Os lados de um tamanho próprio podem ter de {0:0.###} a {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Nenhum tamanho de papel corresponde a “{0}”. As dimensões podem ser digitadas abaixo.
+PrintSetupText.PaperCatalogOfPrinter	Papéis de {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} não tem esse papel. “Todos os tamanhos de papel” mostra os demais.
+PrintSetupText.PaperCatalogPrinterUnknown	Esta impressora não informa seus papéis, por isso todos os tamanhos são mostrados.
 PrintSetupText.PaperCatalogSearch	Pesquisar A5, JIS, ANSI, envelope, dimensões…
 PrintSetupText.PaperCatalogTitle	{0} · catálogo
 PrintSetupText.PaperCustomName	Personalizado {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	No modo Visual, o texto removido do Original aparece
 UiText.Discard	Descartar
 UiText.DiscardThisDraft	Descartar este rascunho
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Mostrar papel escuro no documento sem alterar as cores do livro nem a digitalização em PDF.
+UiText.DocumentAccessLost	O BookProof não pode mais salvar em {0}. Escolha onde salvar.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documentos
 UiText.DraftComparisonHelp	Este painel editado mostra o rascunho ou a última prévia válida, sem marcas de diferença do conteúdo aplicado. Comparação e Alterações usam o conteúdo aplicado.

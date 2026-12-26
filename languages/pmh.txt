@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, थिरं द�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	अवअवणअणं
 PrintSetupText.PaperCatalogAliases	अण्णं णामं: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	सव्वाइं पत्तपरिमाणाइं
 PrintSetupText.PaperCatalogLimits	णिअपरिमाणस्स पेरंता {0:0.###} आढविअ {1:0.###} {2} जाव दीहा होउं तीरंति.
 PrintSetupText.PaperCatalogNoMatch	“{0}” इइ पत्तपरिमाणं णत्थि. तस्स माणाइं हेट्ठं लिहिउं तीरइ.
+PrintSetupText.PaperCatalogOfPrinter	{0} इइ जंतस्स पत्ताइं
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} इइ जंतस्स तारिसं पत्तं णत्थि. “सव्वाइं पत्तपरिमाणाइं” सेसाइं दंसेइ.
+PrintSetupText.PaperCatalogPrinterUnknown	इमं मुद्दणजंतं अप्पणो पत्ताइं ण कहेइ, तम्हा सव्वाइं परिमाणाइं दंसिआइं.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, लेहपुडं, माणाइं गवेसेह…
 PrintSetupText.PaperCatalogTitle	{0} · सूई
 PrintSetupText.PaperCustomName	सच्छंदं {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	विण्णासे मूलस्स अव�
 UiText.Discard	उज्झेह
 UiText.DiscardThisDraft	एअं पंडुलेहं उज्झेह
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	पोत्थअवण्णाणं PDF-पडिबिंबस्स वा परिवत्तणेण विणा लेहस्स कसणं पत्तं दंसेह.
+UiText.DocumentAccessLost	BookProof इण्हिं {0} ति ठाणे रक्खिउं ण सक्कइ. कत्थ रक्खिअव्वं तं वरेह.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	लेहा
 UiText.DraftComparisonHelp	एअं संपाइअं फलअं अप्पणो पंडुलेहं चरिमं वा पमाणिअं पुव्वदंसणं पउत्तभेअचिंधेहिं विणा दंसेइ. तुलणा परिवत्तणाइं च पउत्ते उग्गमे पउंजंति.

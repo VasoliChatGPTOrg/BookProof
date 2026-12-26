@@ -19,7 +19,7 @@ public static class InterfaceFonts
     private const string Supplement = Carried + "#Noto Sans, " + Assets + "#DejaVu Sans Mono";
 
     /// <summary>A font that is too large to load for everybody: its family, its file and the interface fonts that systems install.</summary>
-    private sealed record LargeFont( string Family, string File, string Installed );
+    private sealed record LargeFont( string Name, string File, string Installed );
 
     /// <summary>The fonts loaded from files of the host while the application runs.</summary>
     private sealed class LoadedFonts : FontCollectionBase
@@ -44,11 +44,11 @@ public static class InterfaceFonts
 
     /// <summary>The interface font of a script, which starts with the Latin one so that Latin text looks alike everywhere.</summary>
     public static FontFamily Family( InterfaceScript script ) => Compose( Large( script ) is { } font
-        ? font.Installed + FamilySeparator + Files + "#" + font.Family
+        ? font.Installed + FamilySeparator + Files + "#" + font.Name
         : CarriedFamily( script ) is { } family ? Carried + "#" + family : null );
 
     /// <summary>The font of a language's own name, which is there before the font of its script is.</summary>
-    public static FontFamily NameFamily( InterfaceScript script ) => Large( script ) is { } font ? Compose( CarriedNames + "#" + font.Family ) : Family( script );
+    public static FontFamily NameFamily( InterfaceScript script ) => Large( script ) is { } font ? Compose( CarriedNames + "#" + font.Name ) : Family( script );
 
     private static FontFamily Compose( string? families ) => new( string.Join( FamilySeparator, new[] { Latin, families, Supplement }.OfType<string>() ) );
 
@@ -57,7 +57,7 @@ public static class InterfaceFonts
 
     /// <summary>Whether everything that draws the interface in a language is there.</summary>
     public static bool IsReady( InterfaceLocale locale ) => Large( locale.Script ) is not { } font
-        || Draws( _loaded, font.Family, locale.Name )
+        || Draws( _loaded, font.Name, locale.Name )
         || font.Installed.Split( FamilySeparator ).Any( family => Draws( FontManager.Current.SystemFonts, family, locale.Name ) );
 
     /// <summary>Loads the font of a language where neither the application nor the system has it yet.</summary>

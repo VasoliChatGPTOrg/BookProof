@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi、固定画面な�
 PrintSetupText.LabelWithUnit	{0}（{1}）
 PrintSetupText.MoveElementsLabel	移動
 PrintSetupText.PaperCatalogAliases	別名：{0}。
+PrintSetupText.PaperCatalogAnyPrinter	すべての用紙サイズ
 PrintSetupText.PaperCatalogLimits	独自のサイズの各辺は、{0:0.###}から{1:0.###} {2}までです。
 PrintSetupText.PaperCatalogNoMatch	「{0}」に一致する用紙サイズはありません。寸法は下に入力できます。
+PrintSetupText.PaperCatalogOfPrinter	{0} の用紙
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} にはその用紙がありません。「すべての用紙サイズ」でほかの用紙を表示できます。
+PrintSetupText.PaperCatalogPrinterUnknown	このプリンターは用紙を通知しないため、すべてのサイズを表示しています。
 PrintSetupText.PaperCatalogSearch	A5、JIS、ANSI、封筒、寸法を検索…
 PrintSetupText.PaperCatalogTitle	{0} · カタログ
 PrintSetupText.PaperCustomName	ユーザー設定（{0}）
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	デザインでは、削除された原本のテキ�
 UiText.Discard	破棄
 UiText.DiscardThisDraft	この下書きを破棄
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	書籍の色やPDFのスキャンを変えずに、文書の用紙を暗く表示します。
+UiText.DocumentAccessLost	BookProof は {0} に保存できなくなりました。保存先を選択してください。
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	文書
 UiText.DraftComparisonHelp	編集中のこのペインには、下書きまたは最後の有効なプレビューが、確定済みの差異のマークなしで表示されます。「比較」と「変更」は確定済みソースを使用します。

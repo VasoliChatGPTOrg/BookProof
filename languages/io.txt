@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, nula fixa skreno
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Movar
 PrintSetupText.PaperCatalogAliases	Anke nomata {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Omna paper-formati
 PrintSetupText.PaperCatalogLimits	La lateri di vua propra formato povas esar longa de {0:0.###} til {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Nula paper-formato koincidas kun “{0}”. Lua dimensioni povas enskribesar infre.
+PrintSetupText.PaperCatalogOfPrinter	Paperi di {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} ne havas tala papero. “Omna paper-formati” listigas la altri.
+PrintSetupText.PaperCatalogPrinterUnknown	Ca imprimilo ne nomizas sua paperi, do omna formati listigesas.
 PrintSetupText.PaperCatalogSearch	Serchar A5, JIS, ANSI, kuverto, dimensioni…
 PrintSetupText.PaperCatalogTitle	{0} · katalogo
 PrintSetupText.PaperCustomName	Personala {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	En Aspekto, forigita texto dil originalo esas trastr
 UiText.Discard	Abandonar
 UiText.DiscardThisDraft	Abandonar ca klado
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Montras obskura dokumento-papero sen chanjar la kolori dil libro o la PDF-skanuro.
+UiText.DocumentAccessLost	BookProof ne plus povas konservar en {0}. Selektez ube konservar ol.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumenti
 UiText.DraftComparisonHelp	Ca redaktita panelo montras sua klado o lasta valida prevido sen aplikita difero-marki. Komparo e Chanji uzas aplikita fonti.

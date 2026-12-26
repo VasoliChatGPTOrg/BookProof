@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, առանց որո
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Տեղափոխել
 PrintSetupText.PaperCatalogAliases	Այլ անվանումներ՝ {0}։
+PrintSetupText.PaperCatalogAnyPrinter	Թղթի բոլոր չափերը
 PrintSetupText.PaperCatalogLimits	Ձեր սահմանած չափի կողմերը կարող են լինել {0:0.###}-ից {1:0.###} {2}։
 PrintSetupText.PaperCatalogNoMatch	«{0}» հարցմանը համապատասխանող թղթի չափ չկա։ Չափերը կարելի է մուտքագրել ներքևում։
+PrintSetupText.PaperCatalogOfPrinter	{0} տպիչի թղթերը
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} տպիչը նման թուղթ չունի։ «Թղթի բոլոր չափերը» ցույց է տալիս մնացածը։
+PrintSetupText.PaperCatalogPrinterUnknown	Այս տպիչը չի նշում իր թղթերը, ուստի թվարկված են բոլոր չափերը։
 PrintSetupText.PaperCatalogSearch	Որոնեք A5, JIS, ANSI, ծրար, չափեր…
 PrintSetupText.PaperCatalogTitle	{0} · կատալոգ
 PrintSetupText.PaperCustomName	Հատուկ {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	«Դիզայն» տեսքում Բնօրինակի �
 UiText.Discard	Դեն նետել
 UiText.DiscardThisDraft	Դեն նետել այս սևագիրը
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Ցուցադրել փաստաթղթի մուգ թուղթ՝ առանց գրքի գույները կամ PDF սկանը փոխելու։
+UiText.DocumentAccessLost	BookProof-ն այլևս չի կարող պահել {0}-ում։ Ընտրեք, թե որտեղ պահել։
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Փաստաթղթեր
 UiText.DraftComparisonHelp	Խմբագրված այս փեղկը ցուցադրում է իր սևագիրը կամ վերջին վավեր նախադիտումը՝ առանց կիրառված տարբերությունների նշումների։ Համեմատությունը և «Փոփոխություններ» վահանակն օգտագործում են կիրառված աղբյուրները։

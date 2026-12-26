@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi, בל�
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	היבל
 PrintSetupText.PaperCatalogAliases	שמה אף ⁨{0}⁩.
+PrintSetupText.PaperCatalogAnyPrinter	כל משחת ניר
 PrintSetupText.PaperCatalogLimits	סטרי משחתא די לך מן ⁨{0:0.###}⁩ עד ⁨{1:0.###}⁩ ⁨{2}⁩.
 PrintSetupText.PaperCatalogNoMatch	לא איתי משחת ניר שויה ל־״⁨{0}⁩״. כתב משחתה תחתא.
+PrintSetupText.PaperCatalogOfPrinter	נירין די ⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	⁨{0}⁩ לא איתי לה ניר כדנה. ״כל משחת ניר״ מחוה אחרניא.
+PrintSetupText.PaperCatalogPrinterUnknown	מאן חתמא דנה לא קרא שם נירוהי, על כן כל משחתא כתיבן.
 PrintSetupText.PaperCatalogSearch	בקר A5, JIS, ANSI, כסוי אגרה, משחן…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · רשימתא
 PrintSetupText.PaperCustomName	⁨{0}⁩ כרעותך
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	בבנינא, כתב עתיקא די התעדי עם
 UiText.Discard	רמי
 UiText.DiscardThisDraft	רמי גלמא דנה
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	החוי ניר נשתונא חשוך בלא שנוי גוני ספרא או צלם PDF.
+UiText.DocumentAccessLost	BookProof לא יכל עוד למנטר ב⁨{0}⁩. בחר אן תנטר.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	נשתוניא
 UiText.DraftComparisonHelp	כתלא דנה די השנית מהחוא גלמה או חזוא קדמיא כשירא אחריא, בלא רשמי פרשיא מהקמיא. שויתא ושנויא לפם מבועיא מהקמיא.

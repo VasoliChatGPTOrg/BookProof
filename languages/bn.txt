@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, নির্দ�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	স্থানান্তর করুন
 PrintSetupText.PaperCatalogAliases	অন্য নাম: {0}।
+PrintSetupText.PaperCatalogAnyPrinter	সব কাগজের আকার
 PrintSetupText.PaperCatalogLimits	আপনার নিজের আকারের প্রান্ত {0:0.###} থেকে {1:0.###} {2} দীর্ঘ হতে পারে।
 PrintSetupText.PaperCatalogNoMatch	“{0}”-এর সঙ্গে কোনো কাগজের আকার মেলে না। এর মাপ নিচে টাইপ করা যায়।
+PrintSetupText.PaperCatalogOfPrinter	{0}-এর কাগজ
+PrintSetupText.PaperCatalogPrinterNoMatch	{0}-এ এমন কোনো কাগজ নেই। “সব কাগজের আকার” বাকিগুলো দেখায়।
+PrintSetupText.PaperCatalogPrinterUnknown	এই প্রিন্টার তার কাগজের নাম জানায় না, তাই সব আকার দেখানো হয়েছে।
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, খাম, মাপ খুঁজুন…
 PrintSetupText.PaperCatalogTitle	{0} · ক্যাটালগ
 PrintSetupText.PaperCustomName	কাস্টম {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	ডিজাইনে মূল পাঠের স�
 UiText.Discard	বাতিল করে দিন
 UiText.DiscardThisDraft	এই খসড়া বাতিল করে দিন
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	বইয়ের রং বা PDF স্ক্যান না বদলে ডকুমেন্টের কাগজ গাঢ় দেখান।
+UiText.DocumentAccessLost	BookProof আর {0}-এ সংরক্ষণ করতে পারছে না। কোথায় সংরক্ষণ করবেন তা বেছে নিন।
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ডকুমেন্ট
 UiText.DraftComparisonHelp	সম্পাদিত এই পেনে প্রয়োগকৃত পার্থক্যের চিহ্ন ছাড়া খসড়া বা সর্বশেষ বৈধ প্রিভিউ দেখানো হয়। তুলনা ও পরিবর্তন প্রয়োগকৃত উৎস ব্যবহার করে।

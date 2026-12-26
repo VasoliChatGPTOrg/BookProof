@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ab-gal ĝar-ra nu
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	de₆-ab
 PrintSetupText.PaperCatalogAliases	mu kur₂-bi {0}.
+PrintSetupText.PaperCatalogAnyPrinter	gal im-ma du₃-a-bi
 PrintSetupText.PaperCatalogLimits	gu₂ gal-bi ni₂-zu {0:0.###}-ta {1:0.###} {2}-še₃ ḫe₂-gid₂.
 PrintSetupText.PaperCatalogNoMatch	gal-bi im-ma “{0}”-da sa₂-a nu-ĝal₂. daĝal sukud-bi ki-ta sar-ra-ab.
+PrintSetupText.PaperCatalogOfPrinter	im {0}-a-kam
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} im-bi-gin₇ nu-tuku. “gal im-ma du₃-a-bi” im tak₄-a pa ba-ab-e₃.
+PrintSetupText.PaperCatalogPrinterUnknown	ᵍᵉˢ̌kišib₃-ra-bi mu im-ma-na nu-ub-sa₄, ur₅-ta gal du₃-a-bi ab-sar.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, im-keše₂, daĝal sukud kiĝ₂-kiĝ₂-ab…
 PrintSetupText.PaperCatalogTitle	{0} · mu-šid
 PrintSetupText.PaperCustomName	ni₂-zu-ĝar-ra {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	igi-dub-ba sar-ra libir-ra zi-ga ḫur šag₄-ga ib
 UiText.Discard	šub-ba-ab
 UiText.DiscardThisDraft	im-šu-bi šub-ba-ab
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	im dub-ba ge₆ dalla e₃-ab; gun₃ eš₂-gar₃-ra u₃ alan-dub PDF nu-ub-kur₂-re.
+UiText.DocumentAccessLost	BookProof-e {0}-še₃ uru₃-e-de₃ nu-mu-un-da-ĝal₂. ki uru₃-e-de₃ suḫ₅-ḫa-ab.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	dub
 UiText.DraftComparisonHelp	ab-tur šu-tag-ga-bi-e im-šu-bi ḫe₂-a igi-bar-ra zid til-la ḫe₂-a dalla ib₂-e₃-de₃, ĝiskim niĝ₂-kur₂ gen₆-na nu-tuku. gaba-sa₂ u₃ niĝ₂-kur₂ ama-sar gen₆-na-ta kiĝ₂ ib₂-ak-e.

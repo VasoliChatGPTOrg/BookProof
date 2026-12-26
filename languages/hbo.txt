@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi, אי�
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	העבר
 PrintSetupText.PaperCatalogAliases	גם ⁨{0}⁩ יקרא לו.
+PrintSetupText.PaperCatalogAnyPrinter	כל גדל גמא
 PrintSetupText.PaperCatalogLimits	צלעות הגדל אשר כרצונך תהיינה מן ⁨{0:0.###}⁩ עד ⁨{1:0.###}⁩ ⁨{2}⁩.
 PrintSetupText.PaperCatalogNoMatch	אין גדל גמא דומה ל־"⁨{0}⁩". את מדותיו תוכל לכתוב למטה.
+PrintSetupText.PaperCatalogOfPrinter	גמאי ⁨{0}⁩
+PrintSetupText.PaperCatalogPrinterNoMatch	אין ל־⁨{0}⁩ גמא כזה. "כל גדל גמא" יראה את הנותרים.
+PrintSetupText.PaperCatalogPrinterUnknown	כלי החקיקה הזה לא יקרא בשם את גמאיו, על כן נכתבו כל הגדלים.
 PrintSetupText.PaperCatalogSearch	בקש A5, JIS, ANSI, מעטפת, מדות…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · מפקד
 PrintSetupText.PaperCustomName	כרצונך ⁨{0}⁩
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	ב"מחשבת" יעבור קו בתוך דברי ה�
 UiText.Discard	השלך
 UiText.DiscardThisDraft	השלך את הגלם הזה
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	הראה את המגלה על גמא חשך, ולא ישנו צבעי הספר או צלם ה־PDF.
+UiText.DocumentAccessLost	לא יוכל עוד BookProof לשמור אל ⁨{0}⁩. בחר אנה ישמר.
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	מגלות
 UiText.DraftComparisonHelp	הצלע הזאת אשר תתקן תראה את גלמה או את מחזהו הנכון האחרון, בלא תוי ההבדל אשר הוקמו. המערכה ו"חליפות" תקחנה את המקורות אשר הוקמו.

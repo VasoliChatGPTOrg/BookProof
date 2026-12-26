@@ -2,16 +2,19 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Xml;
-using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 using Vipl.BookProof.CodeMetrics;
 
-if ( args.FirstOrDefault() == "clones" ) return CloneCheck.Run( args[ 1 .. ] );
-
-if ( args.FirstOrDefault() == "move-catalog" ) return CatalogMove.Run( args[ 1 .. ] );
-
-if ( args.FirstOrDefault() == "command-matrix" ) return CommandMatrix.Run( args[ 1 .. ] );
+switch ( args.FirstOrDefault() )
+{
+    case "clones":
+        return CloneCheck.Run( args[ 1 .. ] );
+    case "move-catalog":
+        return CatalogMove.Run( args[ 1 .. ] );
+    case "command-matrix":
+        return CommandMatrix.Run( args[ 1 .. ] );
+}
 
 var report = args.FirstOrDefault() == "report";
 
@@ -82,7 +85,6 @@ Dictionary<string, Summary> Measure( string? revision )
 Summary Summarize( List<FileMetrics> files, TextTotals totals )
 {
     var lines = files.Where( file => file.Extension is ".cs" or ".axaml" ).SelectMany( file => file.Lines ).Where( count => count > 0 ).Order().ToArray();
-    int Tokens( string extension ) => files.Where( file => file.Extension == extension ).Sum( file => file.Lines.Sum() );
     var csharp = Tokens( ".cs" );
     var markup = Tokens( ".axaml" );
     var resources = Tokens( ".resx" );
@@ -102,99 +104,121 @@ Summary Summarize( List<FileMetrics> files, TextTotals totals )
         totals.Bytes,
         totals.NonblankLines,
         totals.NonwhitespaceCharacters );
+
+    int Tokens( string extension ) => files.Where( file => file.Extension == extension ).Sum( file => file.Lines.Sum() );
 }
 
 static FileMetrics Count( string text, string extension )
 {
     var source = SourceText.From( text );
     var counts = new int[ source.Lines.Count ];
-    void Add( int position ) => counts[ source.Lines.GetLineFromPosition( position ).LineNumber ] ++;
-    if ( extension == ".cs" )
+    switch ( extension )
     {
-        var tree = CSharpSyntaxTree.ParseText( source, new CSharpParseOptions( LanguageVersion.Preview ) );
-        foreach ( var token in tree.GetRoot().DescendantTokens() )
-        {
-            if ( !token.IsMissing && token.Span.Length > 0 )
-            {
-                Add( token.SpanStart );
-            }
-        }
+        case ".cs":
+            CountCode( source, Add );
+            break;
+        case ".json":
+            CountJson( text, Add );
+            break;
+        default:
+            CountMarkup( text, source, Add );
+            break;
+    }
+    return new( extension, counts );
 
-        return new( extension, counts );
-    }
-    if ( extension == ".json" )
+    void Add( int position ) => counts[ source.Lines.GetLineFromPosition( position ).LineNumber ] ++;
+}
+
+static void CountCode( SourceText source, Action<int> add )
+{
+    var tree = CSharpSyntaxTree.ParseText( source, new CSharpParseOptions( LanguageVersion.Preview ) );
+    foreach ( var token in tree.GetRoot().DescendantTokens().Where( token => token is { IsMissing: false, Span.Length: > 0 } ) )
     {
-        var bytes = Encoding.UTF8.GetBytes( text );
-        var json = new Utf8JsonReader( bytes );
-        var consumed = 0;
-        while ( json.Read() )
+        add( token.SpanStart );
+    }
+}
+
+static void CountJson( string text, Action<int> add )
+{
+    var bytes = Encoding.UTF8.GetBytes( text );
+    var json = new Utf8JsonReader( bytes );
+    var consumed = 0;
+    while ( json.Read() )
+    {
+        var start = checked( ( int ) json.TokenStartIndex );
+        for ( var position = consumed; position < start; position ++ )
         {
-            var start = checked( ( int ) json.TokenStartIndex );
-            for ( var position = consumed; position < start; position ++ )
+            if ( bytes[ position ] == ',' )
             {
-                if ( bytes[ position ] == ',' )
-                {
-                    Add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, position ) ) );
-                }
-            }
-            Add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, start ) ) );
-            consumed = checked( ( int ) json.BytesConsumed );
-            if ( json.TokenType == JsonTokenType.PropertyName )
-            {
-                Add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, consumed - 1 ) ) );
+                add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, position ) ) );
             }
         }
-        return new( extension, counts );
+        add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, start ) ) );
+        consumed = checked( ( int ) json.BytesConsumed );
+        if ( json.TokenType == JsonTokenType.PropertyName )
+        {
+            add( Encoding.UTF8.GetCharCount( bytes.AsSpan( 0, consumed - 1 ) ) );
+        }
     }
+}
+
+static void CountMarkup( string text, SourceText source, Action<int> add )
+{
     using var reader = XmlReader.Create( new StringReader( text ), new XmlReaderSettings
     {
         DtdProcessing = DtdProcessing.Ignore,
         XmlResolver = null
     } );
+    while ( reader.Read() )
+    {
+        switch ( reader.NodeType )
+        {
+            case XmlNodeType.Element:
+                CountTag();
+                break;
+            case XmlNodeType.EndElement:
+                var name = Position();
+                add( name - 2 );
+                add( name );
+                add( text.IndexOf( '>', name ) );
+                break;
+            case XmlNodeType.Text or XmlNodeType.CDATA when !string.IsNullOrWhiteSpace( reader.Value ):
+                add( Position() );
+                break;
+        }
+    }
+    return;
+
     int Position()
     {
         var info = ( IXmlLineInfo ) reader;
         return source.Lines[ info.LineNumber - 1 ].Start + info.LinePosition - 1;
     }
-    while ( reader.Read() )
-    {
-        if ( reader.NodeType == XmlNodeType.Element )
-        {
-            var name = Position();
-            Add( name - 1 );
-            Add( name );
-            var end = TagEnd( text, name );
-            Add( reader.IsEmptyElement ? end - 1 : end );
-            for ( var index = 0; index < reader.AttributeCount; index ++ )
-            {
-                reader.MoveToAttribute( index );
-                var attribute = Position();
-                Add( attribute );
-                var equals = text.IndexOf( '=', attribute + reader.Name.Length );
-                Add( equals );
-                var value = equals + 1;
-                while ( char.IsWhiteSpace( text[ value ] ) )
-                {
-                    value ++;
-                }
 
-                Add( value );
+    void CountTag()
+    {
+        var name = Position();
+        add( name - 1 );
+        add( name );
+        var end = TagEnd( text, name );
+        add( reader.IsEmptyElement ? end - 1 : end );
+        for ( var index = 0; index < reader.AttributeCount; index ++ )
+        {
+            reader.MoveToAttribute( index );
+            var attribute = Position();
+            add( attribute );
+            var equals = text.IndexOf( '=', attribute + reader.Name.Length );
+            add( equals );
+            var value = equals + 1;
+            while ( char.IsWhiteSpace( text[ value ] ) )
+            {
+                value ++;
             }
-            reader.MoveToElement();
+
+            add( value );
         }
-        else if ( reader.NodeType == XmlNodeType.EndElement )
-        {
-            var name = Position();
-            Add( name - 2 );
-            Add( name );
-            Add( text.IndexOf( '>', name ) );
-        }
-        else if ( reader.NodeType is XmlNodeType.Text or XmlNodeType.CDATA && !string.IsNullOrWhiteSpace( reader.Value ) )
-        {
-            Add( Position() );
-        }
+        reader.MoveToElement();
     }
-    return new( extension, counts );
 }
 
 static int TagEnd( string text, int start )
@@ -203,26 +227,24 @@ static int TagEnd( string text, int start )
     for ( var index = start; index < text.Length; index ++ )
     {
         var current = text[ index ];
-        if ( quote != '\0' )
+        switch ( current )
         {
-            if ( current == quote )
-            {
+            case not '\0' when current == quote:
                 quote = '\0';
-            }
+                break;
+            case '\'' or '"' when quote == '\0':
+                quote = current;
+                break;
+            case '>' when quote == '\0':
+                return index;
         }
-        else if ( current is '\'' or '"' )
-        {
-            quote = current;
-        }
-        else if ( current == '>' )
-            return index;
     }
     throw new InvalidDataException( "Unterminated markup tag." );
 }
 
-sealed record FileMetrics( string Extension, int[] Lines );
+internal sealed record FileMetrics( string Extension, int[] Lines );
 
-sealed record Summary( int SyntaxFiles,
+internal sealed record Summary( int SyntaxFiles,
     int SyntaxTokens,
     int CsharpTokens,
     int MarkupTokens,
@@ -238,7 +260,7 @@ sealed record Summary( int SyntaxFiles,
     long NonblankLines,
     long NonwhitespaceCharacters );
 
-sealed record Comparison( Summary Before, Summary After )
+internal sealed record Comparison( Summary Before, Summary After )
 {
     public double? TokenReductionPercent => Reduction( Before.SyntaxTokens, After.SyntaxTokens );
 
@@ -248,9 +270,9 @@ sealed record Comparison( Summary Before, Summary After )
         before == 0 ? null : Math.Round( 100 * ( 1 - ( double ) after / before ), 2 );
 }
 
-sealed record Measurement( Dictionary<string, Summary> Before, Dictionary<string, Summary> After );
+internal sealed record Measurement( Dictionary<string, Summary> Before, Dictionary<string, Summary> After );
 
 [ JsonSourceGenerationOptions( PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, WriteIndented = true ) ]
 [ JsonSerializable( typeof( Measurement ) ) ]
 [ JsonSerializable( typeof( Dictionary<string, Comparison> ) ) ]
-sealed partial class MeasurementJson : JsonSerializerContext;
+internal sealed partial class MeasurementJson : JsonSerializerContext;

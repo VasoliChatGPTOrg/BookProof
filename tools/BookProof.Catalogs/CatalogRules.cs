@@ -99,11 +99,10 @@ public static partial class CatalogRules
             var english = known.GetValueOrDefault( name, [] );
             var entries = catalogs[ 0 ].Languages.Entries( locale, name );
             var unfit = entries.Where( entry => Problem( english.GetValueOrDefault( entry.Key ), entry.Value, locale ) is not null ).ToArray();
-            if ( unfit.Length > 0 )
-            {
-                dropped.AddRange( unfit.Select( entry => $"{locale.Tag} {name}.{entry.Key}" ) );
-                catalogs[ 0 ].Languages.Write( locale, name, [ .. entries.Except( unfit ) ] );
-            }
+            if ( unfit.Length == 0 )
+                continue;
+            dropped.AddRange( unfit.Select( entry => $"{locale.Tag} {name}.{entry.Key}" ) );
+            catalogs[ 0 ].Languages.Write( locale, name, [ .. entries.ExceptBy( unfit.Select( entry => entry.Key ), entry => entry.Key ) ] );
         }
         return dropped.ToImmutable();
     }

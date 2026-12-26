@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ingen fast skærm
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Flyt
 PrintSetupText.PaperCatalogAliases	Kaldes også {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Alle papirstørrelser
 PrintSetupText.PaperCatalogLimits	Kanterne på din egen størrelse kan være {0:0.###} til {1:0.###} {2} lange.
 PrintSetupText.PaperCatalogNoMatch	Ingen papirstørrelse passer til ”{0}”. Du kan skrive målene nedenfor.
+PrintSetupText.PaperCatalogOfPrinter	Papir i {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} har ikke sådant papir. ”Alle papirstørrelser” viser de øvrige.
+PrintSetupText.PaperCatalogPrinterUnknown	Denne printer oplyser ikke sine papirer, så alle størrelser vises.
 PrintSetupText.PaperCatalogSearch	Søg efter A5, JIS, ANSI, konvolut, mål…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	Tilpasset {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	I Design er fjernet tekst fra originalen gennemstreg
 UiText.Discard	Kassér
 UiText.DiscardThisDraft	Kassér denne kladde
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Vis mørkt dokumentpapir uden at ændre bogens farver eller PDF-scanningen.
+UiText.DocumentAccessLost	BookProof kan ikke længere gemme i {0}. Vælg, hvor der skal gemmes.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumenter
 UiText.DraftComparisonHelp	Denne redigerede rude viser sin kladde eller seneste gyldige forhåndsvisning uden markering af anvendte forskelle. Sammenligning og Ændringer bruger anvendte kilder.

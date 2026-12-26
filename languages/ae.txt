@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, nōiṱ darəxtə
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Š́āuuaiia
 PrintSetupText.PaperCatalogAliases	Ainiia nąma: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Vīspa pąstahe masō
 PrintSetupText.PaperCatalogLimits	Xᵛaēpaiθiiehe masaŋhō karana haca {0:0.###} vīspəm ā {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Naēciṱ pąstahe masō haδa “{0}” haṇjasaiti. Hē māna aδairi nipaēsa.
+PrintSetupText.PaperCatalogOfPrinter	Pąsta {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} aētaṱ pąstəm nōiṱ dāraiieiti. “Vīspa pąstahe masō” aniia daēsaiieiti.
+PrintSetupText.PaperCatalogPrinterUnknown	Aēta frakaršanəm pąsta nōiṱ nāmaiieiti, aθa vīspa masō daēsaiieiṇti.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, pairi.vastrəm, māna isa…
 PrintSetupText.PaperCatalogTitle	{0} · hąmārō
 PrintSetupText.PaperCustomName	{0}, xᵛaδātəm
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	Aṇtarə Taštīm apabərətō Būnahe mąθrō tar
 UiText.Discard	Hərəza
 UiText.DiscardThisDraft	Imaṱ upakarštəm hərəza
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Tąθrīm nipixštō.pąstəm daēsaiia, naskahe gaona PDF spaxštišca anuruuaēšta.
+UiText.DocumentAccessLost	BookProof nūrəm {0} nōiṱ nipāiieiti. Vīcina kuθra nipāiiāhi.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Nipixšta
 UiText.DraftComparisonHelp	Aēm vīrāstō fraskəmbō hē upakarštəm ustəmąm vā raθβiiąm parō.darəštīm daēsaiieiti, nōiṱ haδa varəštanąm vīmaiδiianąm daxštāiš. Haṇdarəštiš Uruuaēsaca varəšta ciθra yujiieiṇti.

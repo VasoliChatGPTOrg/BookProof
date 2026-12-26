@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, નિશ્ચ�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	ખસેડો
 PrintSetupText.PaperCatalogAliases	બીજાં નામ: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	કાગળનાં બધાં કદ
 PrintSetupText.PaperCatalogLimits	તમારા પોતાના કદની ધાર {0:0.###}થી {1:0.###} {2} સુધી લાંબી હોઈ શકે છે.
 PrintSetupText.PaperCatalogNoMatch	કાગળનું કોઈ કદ “{0}” સાથે મેળ ખાતું નથી. તેનાં માપ નીચે લખી શકાય છે.
+PrintSetupText.PaperCatalogOfPrinter	{0} ના કાગળ
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} પાસે આવો કાગળ નથી. “કાગળનાં બધાં કદ” બાકીના બતાવે છે.
+PrintSetupText.PaperCatalogPrinterUnknown	આ પ્રિન્ટર તેના કાગળ જણાવતું નથી, તેથી બધાં કદ બતાવ્યાં છે.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, પરબીડિયું, માપ શોધો…
 PrintSetupText.PaperCatalogTitle	{0} · કૅટલૉગ
 PrintSetupText.PaperCustomName	કસ્ટમ {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	ડિઝાઇનમાં મૂળ પાઠન�
 UiText.Discard	છોડી દો
 UiText.DiscardThisDraft	આ ડ્રાફ્ટ છોડી દો
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	પુસ્તકના રંગ કે PDF સ્કૅન બદલ્યા વિના દસ્તાવેજનો ઘેરો કાગળ બતાવો.
+UiText.DocumentAccessLost	BookProof હવે {0} માં સાચવી શકતું નથી. ક્યાં સાચવવું તે પસંદ કરો.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	દસ્તાવેજો
 UiText.DraftComparisonHelp	સંપાદિત થયેલું આ ફલક તેનો ડ્રાફ્ટ અથવા છેલ્લું માન્ય પૂર્વાવલોકન બતાવે છે, લાગુ કરેલ તફાવતનાં ચિહ્નો વિના. “સરખામણી” અને “ફેરફારો” લાગુ કરેલ સ્રોત વાપરે છે.

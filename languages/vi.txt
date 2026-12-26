@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, không có màn h
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Di chuyển
 PrintSetupText.PaperCatalogAliases	Còn gọi là {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Mọi khổ giấy
 PrintSetupText.PaperCatalogLimits	Các cạnh của khổ giấy riêng có thể dài từ {0:0.###} đến {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Không có khổ giấy nào khớp với “{0}”. Bạn có thể nhập kích thước ở bên dưới.
+PrintSetupText.PaperCatalogOfPrinter	Giấy của {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} không có giấy như vậy. “Mọi khổ giấy” liệt kê các khổ khác.
+PrintSetupText.PaperCatalogPrinterUnknown	Máy in này không cho biết giấy của nó, nên mọi khổ đều được liệt kê.
 PrintSetupText.PaperCatalogSearch	Tìm A5, JIS, ANSI, phong bì, kích thước…
 PrintSetupText.PaperCatalogTitle	{0} · danh mục
 PrintSetupText.PaperCustomName	{0} tùy chỉnh
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	Trong Thiết kế, văn bản Bản gốc bị gỡ
 UiText.Discard	Bỏ
 UiText.DiscardThisDraft	Bỏ bản nháp này
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Hiện nền tài liệu tối mà không thay đổi màu của sách hoặc bản quét PDF.
+UiText.DocumentAccessLost	BookProof không còn lưu được vào {0}. Hãy chọn nơi lưu.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Tài liệu
 UiText.DraftComparisonHelp	Ngăn đã chỉnh sửa này hiện bản nháp hoặc bản xem trước hợp lệ gần nhất, không có dấu khác biệt đã áp dụng. So sánh và Thay đổi dùng nguồn đã áp dụng.

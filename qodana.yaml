@@ -62,6 +62,12 @@ exclude:
   - name: csharp_injection_rule-CommandInjection
     paths:
       - src/BookProof.References/Coordinates/Capture/TesseractOcr.cs
+  # The linter restores packages into its own cache beside the project and reported a notice file of a package there
+  # (cache/nuget/microsoft.extensions.configuration.json/11.0.0/THIRD-PARTY-NOTICES.TXT, runs 2689 and 2691). The rule
+  # is about a file type association of the IDE, and the file belongs to the package.
+  - name: ReassignedToPlainText
+    paths:
+      - cache
 
 # No failure condition here: the workflow judges the problem count of every severity against the
 # falling QODANA_BASELINE variable (.github/actions/verification-summary/qodana.cjs).

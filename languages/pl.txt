@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, bez stałego ekra
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Przenieś
 PrintSetupText.PaperCatalogAliases	Inne nazwy: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Wszystkie rozmiary papieru
 PrintSetupText.PaperCatalogLimits	Krawędzie własnego rozmiaru mogą mieć od {0:0.###} do {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Żaden rozmiar papieru nie pasuje do „{0}”. Wymiary można wpisać poniżej.
+PrintSetupText.PaperCatalogOfPrinter	Papiery drukarki {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} nie ma takiego papieru. „Wszystkie rozmiary papieru” pokazuje pozostałe.
+PrintSetupText.PaperCatalogPrinterUnknown	Ta drukarka nie podaje swoich papierów, dlatego widoczne są wszystkie rozmiary.
 PrintSetupText.PaperCatalogSearch	Szukaj: A5, JIS, ANSI, koperta, wymiary…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	Własny: {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	W widoku wizualnym usunięty tekst oryginału jest p
 UiText.Discard	Porzuć
 UiText.DiscardThisDraft	Porzuć ten szkic
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Wyświetlaj ciemny papier dokumentu bez zmiany kolorów książki i skanu PDF.
+UiText.DocumentAccessLost	BookProof nie może już zapisywać w {0}. Wybierz, gdzie zapisać.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokumenty
 UiText.DraftComparisonHelp	To edytowane okienko pokazuje swój szkic lub ostatni prawidłowy podgląd bez oznaczeń zatwierdzonych różnic. Porównanie i panel „Zmiany” korzystają z zatwierdzonych źródeł.

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi፣ ቋሚ ማያ �
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	ውሰድ
 PrintSetupText.PaperCatalogAliases	{0} ተብሎም ይጠራል።
+PrintSetupText.PaperCatalogAnyPrinter	ሁሉም የወረቀት መጠኖች
 PrintSetupText.PaperCatalogLimits	የራስዎ መጠን ጠርዞች ከ{0:0.###} እስከ {1:0.###} {2} ሊረዝሙ ይችላሉ።
 PrintSetupText.PaperCatalogNoMatch	ከ«{0}» ጋር የሚዛመድ የወረቀት መጠን የለም። ልኬቶቹን ከታች መተየብ ይቻላል።
+PrintSetupText.PaperCatalogOfPrinter	የ{0} ወረቀቶች
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} እንዲህ ያለ ወረቀት የለውም። «ሁሉም የወረቀት መጠኖች» ሌሎቹን ይዘረዝራል።
+PrintSetupText.PaperCatalogPrinterUnknown	ይህ አታሚ ወረቀቶቹን አይገልጽም፤ ስለዚህ ሁሉም መጠኖች ተዘርዝረዋል።
 PrintSetupText.PaperCatalogSearch	A5፣ JIS፣ ANSI፣ ፖስታ፣ ልኬቶች ፈልግ…
 PrintSetupText.PaperCatalogTitle	{0} · ካታሎግ
 PrintSetupText.PaperCustomName	ብጁ {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	በ«ንድፍ» ውስጥ የተወገደ የኦሪ
 UiText.Discard	ጣል
 UiText.DiscardThisDraft	ይህን ረቂቅ ጣል
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	የመጽሐፉን ቀለሞች ወይም የPDF ቅኝቱን ሳይለውጥ የሰነዱን ወረቀት በጨለማ ያሳያል።
+UiText.DocumentAccessLost	BookProof ከእንግዲህ ወደ {0} ማስቀመጥ አይችልም። የት እንደሚቀመጥ ይምረጡ።
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ሰነዶች
 UiText.DraftComparisonHelp	ይህ አርትዖት ያለበት ንጣፍ ያለ የተተገበሩ ልዩነቶች ምልክት ረቂቁን ወይም የመጨረሻውን ትክክለኛ ቅድመ እይታ ያሳያል። «ንጽጽር» እና «ለውጦች» የተተገበሩ ምንጮችን ይጠቀማሉ።

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	⁨{0}⁩ · ⁨{1:0.###}⁩ ppi، مق
 PrintSetupText.LabelWithUnit	⁨{0}⁩ (⁨{1}⁩)
 PrintSetupText.MoveElementsLabel	منتقل کریں
 PrintSetupText.PaperCatalogAliases	دوسرا نام: ⁨{0}⁩۔
+PrintSetupText.PaperCatalogAnyPrinter	کاغذ کے تمام سائز
 PrintSetupText.PaperCatalogLimits	آپ کے اپنے سائز کے کنارے ⁨{0:0.###}⁩ سے ⁨{1:0.###}⁩ ⁨{2}⁩ تک ہو سکتے ہیں۔
 PrintSetupText.PaperCatalogNoMatch	کاغذ کا کوئی سائز “⁨{0}⁩” سے مماثل نہیں۔ ابعاد نیچے ٹائپ کیے جا سکتے ہیں۔
+PrintSetupText.PaperCatalogOfPrinter	⁨{0}⁩ کے کاغذ
+PrintSetupText.PaperCatalogPrinterNoMatch	⁨{0}⁩ میں ایسا کاغذ نہیں۔ “کاغذ کے تمام سائز” باقی دکھاتا ہے۔
+PrintSetupText.PaperCatalogPrinterUnknown	یہ پرنٹر اپنے کاغذ نہیں بتاتا، اس لیے تمام سائز دکھائے گئے ہیں۔
 PrintSetupText.PaperCatalogSearch	A5، JIS، ANSI، لفافہ، ابعاد تلاش کریں…
 PrintSetupText.PaperCatalogTitle	⁨{0}⁩ · کیٹلاگ
 PrintSetupText.PaperCustomName	حسبِ منشا ⁨{0}⁩
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	ڈیزائن میں اصل متن کا ہٹایا گ
 UiText.Discard	ترک کریں
 UiText.DiscardThisDraft	یہ مسودہ ترک کریں
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	کتاب کے رنگ یا PDF اسکین بدلے بغیر دستاویز کا کاغذ گہرا دکھائیں۔
+UiText.DocumentAccessLost	BookProof اب ⁨{0}⁩ میں محفوظ نہیں کر سکتا۔ منتخب کریں کہ کہاں محفوظ کرنا ہے۔
 UiText.DocumentStatusWithError	⁨{0}⁩ · ⁨{1}⁩
 UiText.Documents	دستاویزیں
 UiText.DraftComparisonHelp	ترمیم والا یہ پین اپنا مسودہ یا آخری درست پیش منظر دکھاتا ہے، لاگو شدہ فرق کے نشانات کے بغیر۔ موازنہ اور تبدیلیاں لاگو شدہ سورس استعمال کرتے ہیں۔

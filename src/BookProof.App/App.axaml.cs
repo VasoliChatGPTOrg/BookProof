@@ -1,5 +1,5 @@
-using Avalonia.Platform;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.BookModel.Localization;
 

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ⲙⲛ ⲟⲑⲟ�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	ⲡⲱⲱⲛⲉ
 PrintSetupText.PaperCatalogAliases	ϣⲁⲩⲙⲟⲩⲧⲉ ⲉⲣⲟϥ ⲟⲛ ϫⲉ {0}.
+PrintSetupText.PaperCatalogAnyPrinter	ϣⲓ ⲛⲓⲙ ⲛⲭⲁⲣⲧⲏⲥ
 PrintSetupText.PaperCatalogLimits	ⲛⲉⲡⲗⲉⲩⲣⲁ ⲙⲡⲉⲕϣⲓ ⲙⲙⲓⲛ ⲙⲙⲟⲕ ⲟⲩⲛ ϣϭⲟⲙ ⲉⲧⲣⲉⲩϣⲱⲡⲉ ϫⲓⲛ {0:0.###} ϣⲁ {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	ⲙⲛ ϣⲓ ⲛⲭⲁⲣⲧⲏⲥ ⲧⲱⲙⲛⲧ ⲙⲛ “{0}”. ⲟⲩⲛ ϣϭⲟⲙ ⲉⲥϩⲁⲓ ⲛⲛⲉϥϣⲓ ⲙⲡⲉⲥⲏⲧ.
+PrintSetupText.PaperCatalogOfPrinter	ⲛⲉⲭⲁⲣⲧⲏⲥ ⲛ{0}
+PrintSetupText.PaperCatalogPrinterNoMatch	ⲙⲛⲧⲉ {0} ⲭⲁⲣⲧⲏⲥ ⲛⲧⲉⲓϩⲉ. “ϣⲓ ⲛⲓⲙ ⲛⲭⲁⲣⲧⲏⲥ” ⲧⲥⲁⲃⲟ ⲉⲛⲕⲟⲟⲩⲉ.
+PrintSetupText.PaperCatalogPrinterUnknown	ⲡⲉⲓⲣⲉϥⲧⲱⲱⲃⲉ ⲛϥⲧⲁⲩⲟ ⲁⲛ ⲛⲛⲉϥⲭⲁⲣⲧⲏⲥ, ⲉⲧⲃⲉ ⲡⲁⲓ ϣⲓ ⲛⲓⲙ ⲥⲏϩ.
 PrintSetupText.PaperCatalogSearch	ϣⲓⲛⲉ ⲛⲥⲁ A5, JIS, ANSI, ⲉⲛⲃⲉⲗⲟⲡ, ϣⲓ…
 PrintSetupText.PaperCatalogTitle	{0} · ⲕⲁⲧⲁⲗⲟⲅⲟⲥ
 PrintSetupText.PaperCustomName	ⲕⲁⲧⲁ ⲡⲉⲕⲟⲩⲱϣ {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	ϩⲙ ⲡⲉⲥⲭⲏⲙⲁ, ⲟⲩⲛ ⲟⲩϣⲱ�
 UiText.Discard	ⲛⲟⲩϫⲉ ⲉⲃⲟⲗ
 UiText.DiscardThisDraft	ⲛⲟⲩϫⲉ ⲉⲃⲟⲗ ⲙⲡⲉⲓⲥⲭⲉⲇⲓⲟⲛ
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ⲟⲩⲱⲛϩ ⲛⲟⲩⲭⲁⲣⲧⲏⲥ ⲛⲕⲁⲕⲉ, ⲁϫⲛ ϣⲓⲃⲉ ⲛⲛⲁⲩⲁⲛ ⲙⲡϫⲱⲱⲙⲉ ⲏ ⲛϩⲓⲕⲱⲛ ⲙⲡ-PDF.
+UiText.DocumentAccessLost	BookProof ⲛⲁϣϩⲁⲣⲉϩ ⲁⲛ ϭⲉ ⲉ{0}. ⲥⲱⲧⲡ ⲙⲡⲙⲁ ⲉⲧⲕⲛⲁϩⲁⲣⲉϩ ⲛϩⲏⲧϥ.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ⲉⲅⲅⲣⲁⲫⲟⲛ
 UiText.DraftComparisonHelp	ⲧⲉⲓⲡⲗⲁⲝ ⲉⲧⲟⲩⲥⲙⲓⲛⲉ ⲙⲙⲟⲥ ⲟⲩⲱⲛϩ ⲙⲡⲉⲥⲥⲭⲉⲇⲓⲟⲛ ⲏ ⲡⲉⲥϩⲁⲉ ⲛϣⲣⲡⲛⲁⲩ ⲛⲇⲟⲕⲓⲙⲟⲥ, ⲁϫⲛ ⲙⲁⲉⲓⲛ ⲛϣⲓⲃⲉ. “ϭⲓⲛⲧⲟⲛⲧⲛ” ⲙⲛ “ϣⲓⲃⲉ” ⲭⲣⲱ ⲛⲙⲡⲏⲅⲏ ⲉⲧⲧⲁϫⲣⲏⲩ.

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, ingen fast skärm
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Flytta
 PrintSetupText.PaperCatalogAliases	Kallas även {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Alla pappersformat
 PrintSetupText.PaperCatalogLimits	Kanterna i ditt eget format kan vara {0:0.###} till {1:0.###} {2} långa.
 PrintSetupText.PaperCatalogNoMatch	Inget pappersformat matchar ”{0}”. Du kan skriva in måtten nedan.
+PrintSetupText.PaperCatalogOfPrinter	Papper i {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} har inget sådant papper. ”Alla pappersformat” visar de övriga.
+PrintSetupText.PaperCatalogPrinterUnknown	Den här skrivaren anger inte sina papper, så alla format visas.
 PrintSetupText.PaperCatalogSearch	Sök A5, JIS, ANSI, kuvert, mått…
 PrintSetupText.PaperCatalogTitle	{0} · katalog
 PrintSetupText.PaperCustomName	Anpassat {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	I Design är borttagen originaltext genomstruken och
 UiText.Discard	Förkasta
 UiText.DiscardThisDraft	Förkasta utkastet
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Visa mörkt dokumentpapper utan att ändra bokens färger eller PDF-skanningen.
+UiText.DocumentAccessLost	BookProof kan inte längre spara till {0}. Välj var det ska sparas.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Dokument
 UiText.DraftComparisonHelp	Den redigerade rutan visar sitt utkast eller den senaste giltiga förhandsgranskningen, utan tillämpade skillnadsmarkeringar. Jämförelse och Ändringar använder tillämpade källor.

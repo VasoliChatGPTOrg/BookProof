@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, कोई नि�
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	ले जाएँ
 PrintSetupText.PaperCatalogAliases	अन्य नाम: {0}।
+PrintSetupText.PaperCatalogAnyPrinter	सभी काग़ज़ आकार
 PrintSetupText.PaperCatalogLimits	आपके अपने आकार के किनारे {0:0.###} से {1:0.###} {2} तक लंबे हो सकते हैं।
 PrintSetupText.PaperCatalogNoMatch	कोई काग़ज़ आकार “{0}” से मेल नहीं खाता। उसकी माप नीचे लिखी जा सकती है।
+PrintSetupText.PaperCatalogOfPrinter	{0} के काग़ज़
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} में ऐसा काग़ज़ नहीं है। “सभी काग़ज़ आकार” बाक़ी दिखाता है।
+PrintSetupText.PaperCatalogPrinterUnknown	यह प्रिंटर अपने काग़ज़ नहीं बताता, इसलिए सभी आकार दिखाए गए हैं।
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, लिफ़ाफ़ा, माप खोजें…
 PrintSetupText.PaperCatalogTitle	{0} · कैटलॉग
 PrintSetupText.PaperCustomName	कस्टम {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	डिज़ाइन में मूल का ह
 UiText.Discard	त्यागें
 UiText.DiscardThisDraft	यह ड्राफ़्ट त्यागें
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	पुस्तक के रंग या PDF स्कैन बदले बिना दस्तावेज़ का काग़ज़ गहरा दिखाएँ।
+UiText.DocumentAccessLost	BookProof अब {0} में सहेज नहीं सकता। चुनें कि इसे कहाँ सहेजना है।
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	दस्तावेज़
 UiText.DraftComparisonHelp	संपादित किया गया यह फलक अपना ड्राफ़्ट या अंतिम मान्य पूर्वावलोकन दिखाता है, लागू पाठ के अंतर के चिह्नों के बिना। “तुलना” और “परिवर्तन” लागू स्रोतों का उपयोग करते हैं।

@@ -1,3 +1,4 @@
+using System.Text;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubNavigation.Localization;
 using Xunit;
@@ -89,7 +90,7 @@ public sealed partial class EpubNavigationSuite
         var book = await ContentsBook( ContentsNavigation );
         book.Resources[ "my fonts/body.ttf" ] = [ 9, 1, 0, 0 ];
         book.Resources[ "title.ttf" ] = [ 8, 1, 0, 0 ];
-        book.Resources[ encryption ] = [ .. System.Text.Encoding.UTF8.GetBytes( Entries( Entry( "my%20fonts/body.ttf" ) + Entry( "/title.ttf" ) ) ) ];
+        book.Resources[ encryption ] = [ .. Encoding.UTF8.GetBytes( Entries( Entry( "my%20fonts/body.ttf" ) + Entry( "/title.ttf" ) ) ) ];
         var session = new EditingSession( new ReviewProject
         {
             After = book

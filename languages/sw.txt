@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · ppi {1:0.###}, bila ukubwa wa sk
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Hamisha
 PrintSetupText.PaperCatalogAliases	Pia huitwa {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Kila ukubwa wa karatasi
 PrintSetupText.PaperCatalogLimits	Kingo za ukubwa wako mwenyewe zinaweza kuwa na urefu wa {0:0.###} hadi {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Hakuna ukubwa wa karatasi unaolingana na “{0}”. Vipimo vyake vinaweza kuandikwa hapa chini.
+PrintSetupText.PaperCatalogOfPrinter	Karatasi za {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} haina karatasi kama hiyo. “Kila ukubwa wa karatasi” huonyesha nyingine.
+PrintSetupText.PaperCatalogPrinterUnknown	Printa hii haitaji karatasi zake, kwa hiyo ukubwa wote umeorodheshwa.
 PrintSetupText.PaperCatalogSearch	Tafuta A5, JIS, ANSI, bahasha, vipimo…
 PrintSetupText.PaperCatalogTitle	{0} · katalogi
 PrintSetupText.PaperCustomName	Maalum {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	Katika Usanifu, maandishi ya Asilia yaliyoondolewa h
 UiText.Discard	Tupa
 UiText.DiscardThisDraft	Tupa rasimu hii
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Onyesha karatasi ya hati ya giza bila kubadilisha rangi za kitabu wala skani ya PDF.
+UiText.DocumentAccessLost	BookProof haiwezi tena kuhifadhi kwenye {0}. Chagua mahali pa kuhifadhi.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Hati
 UiText.DraftComparisonHelp	Paneli hii iliyohaririwa inaonyesha rasimu yake au hakikisho lake la mwisho lililo halali bila alama za tofauti zilizotekelezwa. Ulinganisho na Mabadiliko hutumia vyanzo vilivyotekelezwa.

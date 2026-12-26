@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, jIH motlh tu'be'l
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	yIvIHmoH
 PrintSetupText.PaperCatalogAliases	pong latlh: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Hoch nav juvmeH mI'mey
 PrintSetupText.PaperCatalogLimits	juvmeH mI'lIj HeHmey: {0:0.###} – {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	“{0}” rurbogh nav juvmeH mI' tu'be'lu'. bIngDaq chuqmey DaghItlhlaH.
+PrintSetupText.PaperCatalogOfPrinter	{0} navmey
+PrintSetupText.PaperCatalogPrinterNoMatch	nav rurbogh ghajbe' {0}. latlhmey'e' cha' “Hoch nav juvmeH mI'mey”.
+PrintSetupText.PaperCatalogPrinterUnknown	navmeyDaj pongbe' ghItlhmeH janvam, vaj Hoch mI'mey cha'lu'.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, QIn buq, chuqmey joq yInej…
 PrintSetupText.PaperCatalogTitle	{0} · tetlh
 PrintSetupText.PaperCustomName	{0} le'
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	HaSta jIHDaq, mung mu'mey luteqlu'pu'bogh 'el tlhegh
 UiText.Discard	yIwoD
 UiText.DiscardThisDraft	ghItlhHomvam yIwoD
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	ghItlh nav Hurgh yI'ang; paq rItlhmey, PDF tenwal mIllogh je luchoHlu'be'.
+UiText.DocumentAccessLost	DaH {0}Daq choqlaHbe' BookProof. nuqDaq choqlu' 'e' yIwIv.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	ghItlhmey
 UiText.DraftComparisonHelp	ghItlhHomDaj, nungbogh jIH lugh Qav ghap 'ang Qorwagh 'ay'vam; choH Deghmey 'angbe'. Hal lo'lu'pu'bogh lulo' nuDmeH mIw, choHmey SeHlaw je.

@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###}ppi, 고정 화면 없�
 PrintSetupText.LabelWithUnit	{0}({1})
 PrintSetupText.MoveElementsLabel	이동
 PrintSetupText.PaperCatalogAliases	다른 이름: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	모든 용지 크기
 PrintSetupText.PaperCatalogLimits	사용자 지정 크기의 각 변은 {0:0.###}~{1:0.###}{2}입니다.
 PrintSetupText.PaperCatalogNoMatch	“{0}”과(와) 일치하는 용지 크기가 없습니다. 아래에 치수를 입력할 수 있습니다.
+PrintSetupText.PaperCatalogOfPrinter	{0}의 용지
+PrintSetupText.PaperCatalogPrinterNoMatch	{0}에는 해당 용지가 없습니다. “모든 용지 크기”에서 나머지를 볼 수 있습니다.
+PrintSetupText.PaperCatalogPrinterUnknown	이 프린터는 용지 정보를 알려 주지 않으므로 모든 크기를 표시합니다.
 PrintSetupText.PaperCatalogSearch	A5, JIS, ANSI, 봉투, 치수 검색…
 PrintSetupText.PaperCatalogTitle	{0} · 카탈로그
 PrintSetupText.PaperCustomName	사용자 지정 {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	디자인에서 제거된 원본 텍스트에는 취
 UiText.Discard	버리기
 UiText.DiscardThisDraft	이 초안 버리기
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	책의 색이나 PDF 스캔을 변경하지 않고 문서 용지를 어둡게 표시합니다.
+UiText.DocumentAccessLost	BookProof에서 더 이상 {0}에 저장할 수 없습니다. 저장할 위치를 선택하세요.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	문서
 UiText.DraftComparisonHelp	편집한 이 창에는 확정된 차이 표시 없이 초안 또는 마지막 유효한 미리 보기가 표시됩니다. 비교와 변경 사항은 확정된 소스를 사용합니다.

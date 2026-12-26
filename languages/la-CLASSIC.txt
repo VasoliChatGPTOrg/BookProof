@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, sine certa tabula
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Motus
 PrintSetupText.PaperCatalogAliases	Appellatur etiam {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Omnes chartae magnitudines
 PrintSetupText.PaperCatalogLimits	Latera magnitudinis propriae a {0:0.###} ad {1:0.###} {2} longa esse possunt.
 PrintSetupText.PaperCatalogNoMatch	Nulla charta “{0}” congruit. Mensuras infra scribere potes.
+PrintSetupText.PaperCatalogOfPrinter	Chartae machinae {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} talem chartam non habet. “Omnes chartae magnitudines” ceteras ostendit.
+PrintSetupText.PaperCatalogPrinterUnknown	Haec machina chartas suas non nominat; itaque omnes magnitudines ostenduntur.
 PrintSetupText.PaperCatalogSearch	Quaere A5, JIS, ANSI, involucrum epistulae, mensuras…
 PrintSetupText.PaperCatalogTitle	{0} · index
 PrintSetupText.PaperCustomName	{0} (propria)
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	In specie scriptum exemplaris sublatum linea inducta
 UiText.Discard	Abice
 UiText.DiscardThisDraft	Abice haec adversaria
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Chartam documenti obscuram ostende coloribus libri et imagine PDF non mutatis.
+UiText.DocumentAccessLost	BookProof in {0} servare iam non potest. Elige ubi servetur.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Documenta
 UiText.DraftComparisonHelp	Haec area adversaria sua aut postremum prospectum rectum sine notis discrepantiarum receptarum ostendit. Comparatio et mutationes fontibus receptis utuntur.

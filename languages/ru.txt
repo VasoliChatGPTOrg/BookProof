@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, без посто
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Переместить
 PrintSetupText.PaperCatalogAliases	Другие названия: {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Все размеры бумаги
 PrintSetupText.PaperCatalogLimits	Длина сторон собственного размера — от {0:0.###} до {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Нет размера бумаги, подходящего под «{0}». Размеры можно ввести ниже.
+PrintSetupText.PaperCatalogOfPrinter	Бумага принтера {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	В {0} нет такой бумаги. «Все размеры бумаги» показывает остальные.
+PrintSetupText.PaperCatalogPrinterUnknown	Этот принтер не сообщает о своей бумаге, поэтому показаны все размеры.
 PrintSetupText.PaperCatalogSearch	Поиск: A5, JIS, ANSI, конверт, размеры…
 PrintSetupText.PaperCatalogTitle	{0} · каталог
 PrintSetupText.PaperCustomName	Особый {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	В виде «Макет» удаленный тек
 UiText.Discard	Отбросить
 UiText.DiscardThisDraft	Отбросить этот черновик
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Показывать темную бумагу документа, не меняя цвета книги и скан PDF.
+UiText.DocumentAccessLost	BookProof больше не может сохранять в {0}. Выберите, куда сохранить.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Документы
 UiText.DraftComparisonHelp	Эта измененная панель показывает черновик или последний правильный предпросмотр без пометок зафиксированных различий. «Сравнение» и «Изменения» используют зафиксированный исходный код.

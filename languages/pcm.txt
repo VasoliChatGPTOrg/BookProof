@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, no screen wey siz
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Carry am go
 PrintSetupText.PaperCatalogAliases	Dem dey call am {0} too.
+PrintSetupText.PaperCatalogAnyPrinter	Every paper size
 PrintSetupText.PaperCatalogLimits	Di edge dem of your own size fit long from {0:0.###} to {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	No paper size match “{0}”. You fit type im size below.
+PrintSetupText.PaperCatalogOfPrinter	Paper dem for {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	{0} no get dat kain paper. “Every paper size” dey show di oda ones.
+PrintSetupText.PaperCatalogPrinterUnknown	Dis printer no dey tok im paper dem, so every size dey show.
 PrintSetupText.PaperCatalogSearch	Search A5, JIS, ANSI, envelope, size…
 PrintSetupText.PaperCatalogTitle	{0} · catalog
 PrintSetupText.PaperCustomName	Your own {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	For Design, line dey cross Original text wey dem com
 UiText.Discard	Throw am away
 UiText.DiscardThisDraft	Throw dis draft away
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Show dark paper for document without changing book color dem or di PDF scan.
+UiText.DocumentAccessLost	BookProof no fit save for {0} again. Choose where to save am.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Document dem
 UiText.DraftComparisonHelp	Dis pane wey you edit dey show im draft or im last correct preview without mark for difference wey don apply. Compare and “Change dem” dey use source dem wey don apply.

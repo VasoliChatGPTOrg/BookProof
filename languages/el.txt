@@ -2212,8 +2212,12 @@ PrintSetupText.DeviceListedWithoutScreen	{0} · {1:0.###} ppi, χωρίς στα
 PrintSetupText.LabelWithUnit	{0} ({1})
 PrintSetupText.MoveElementsLabel	Μετακίνηση
 PrintSetupText.PaperCatalogAliases	Ονομάζεται επίσης {0}.
+PrintSetupText.PaperCatalogAnyPrinter	Όλα τα μεγέθη χαρτιού
 PrintSetupText.PaperCatalogLimits	Οι πλευρές του δικού σας μεγέθους μπορούν να έχουν μήκος από {0:0.###} έως {1:0.###} {2}.
 PrintSetupText.PaperCatalogNoMatch	Κανένα μέγεθος χαρτιού δεν ταιριάζει με το «{0}». Μπορείτε να γράψετε τις διαστάσεις του παρακάτω.
+PrintSetupText.PaperCatalogOfPrinter	Χαρτιά του {0}
+PrintSetupText.PaperCatalogPrinterNoMatch	Ο {0} δεν έχει τέτοιο χαρτί. Η επιλογή «Όλα τα μεγέθη χαρτιού» εμφανίζει τα υπόλοιπα.
+PrintSetupText.PaperCatalogPrinterUnknown	Αυτός ο εκτυπωτής δεν δηλώνει τα χαρτιά του, γι’ αυτό εμφανίζονται όλα τα μεγέθη.
 PrintSetupText.PaperCatalogSearch	Αναζήτηση A5, JIS, ANSI, φακέλου, διαστάσεων…
 PrintSetupText.PaperCatalogTitle	{0} · κατάλογος
 PrintSetupText.PaperCustomName	Προσαρμοσμένο {0}
@@ -5046,6 +5050,7 @@ UiText.DesignComparisonHelp	Στη Σχεδίαση, το κείμενο του 
 UiText.Discard	Απόρριψη
 UiText.DiscardThisDraft	Απόρριψη αυτού του προσχεδίου
 UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr	Εμφάνιση σκούρου χαρτιού εγγράφου χωρίς αλλαγή των χρωμάτων του βιβλίου ή της σάρωσης PDF.
+UiText.DocumentAccessLost	Το BookProof δεν μπορεί πλέον να αποθηκεύσει στο {0}. Επιλέξτε πού θα αποθηκευτεί.
 UiText.DocumentStatusWithError	{0} · {1}
 UiText.Documents	Έγγραφα
 UiText.DraftComparisonHelp	Αυτό το πλαίσιο με αλλαγές δείχνει το προσχέδιό του ή την τελευταία έγκυρη προεπισκόπηση, χωρίς τη σήμανση εφαρμοσμένων διαφορών. Η Σύγκριση και οι Αλλαγές χρησιμοποιούν εφαρμοσμένες πηγές.
