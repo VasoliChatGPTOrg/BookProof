@@ -40,7 +40,7 @@ public sealed partial class FormattingGallery
     {
         Retire( _stylesPanelCommands );
         List<( string Id, Control Control )> commands = [];
-        var usage = host.Session.Project.After is { } book ? StyleUsage.Counts( book, styles ) : null;
+        var usage = Usage( styles );
         StylesPanelList.Children.Clear();
         foreach ( var style in styles )
         {
@@ -54,6 +54,25 @@ public sealed partial class FormattingGallery
         }
 
         _stylesPanelCommands = commands;
+    }
+
+    // Counting walks every document, and the panel is replaced with each change of the view (#62).
+    private ( BookRevision Book, IReadOnlyList<NamedStyle> Styles, IReadOnlyDictionary<string, int> Counts )? _usage;
+
+    private IReadOnlyDictionary<string, int>? Usage( IReadOnlyList<NamedStyle> styles )
+    {
+        if ( host.Session.Project.After is not { } book )
+        {
+            _usage = null;
+            return null;
+        }
+
+        if ( _usage is not { } known || !ReferenceEquals( known.Styles, styles ) || !known.Book.MatchesCurrent( book ) )
+        {
+            _usage = known = ( BookRevision.Capture( book ), styles, StyleUsage.Counts( book, styles ) );
+        }
+
+        return known.Counts;
     }
 
     public StyleGalleryPresentation BuildStyles( IReadOnlyList<NamedStyle> styles )

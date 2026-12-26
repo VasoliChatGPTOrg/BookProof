@@ -1,0 +1,140 @@
+using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.EpubNavigation;
+using Xunit;
+
+namespace Vipl.BookProof.Navigation.Tests;
+
+// #62 ("Test large EPUBs/scans for responsive scrolling, memory use, and saving"). The panels are refreshed with each change of the view. In a book of 840,000 words
+// (evidence on #63) attaching all their nodes again took seconds, so what did not change has to stay, and what did change has to be shown.
+public sealed partial class NavigationSuite
+{
+    private const string Second = "second.xhtml";
+
+    [ AvaloniaFact( DisplayName = "The resource tree keeps the nodes of files that did not change and shows the headings of a draft" ) ]
+    public async Task ResourceTreeKeepsUnchangedFiles()
+    {
+        var session = await TwoFilesAsync();
+        ResourceExplorer explorer = new( () => session );
+        TreeView tree = new();
+        explorer.Refresh( tree, null );
+        var first = FileNode( tree, Chapter );
+        var second = FileNode( tree, Second );
+        var created = explorer.CreatedNodes;
+        Assert.Equal( [ "h1 #one · One" ], Headings( first ) );
+        second.IsExpanded = true;
+        explorer.Refresh( tree, null );
+        Assert.Equal( created, explorer.CreatedNodes );
+        Assert.Same( first, FileNode( tree, Chapter ) );
+
+        // Only the file with the draft gets new nodes: itself and its two headings. It stays open, and its neighbour stays the same control.
+        var buffer = session.Open( Revision, Second );
+        buffer.Update( buffer.Draft.Replace( "<h1 id='two'>Two</h1>", "<h1 id='two'>Two</h1><h2 id='more'>More</h2>", StringComparison.Ordinal ) );
+        explorer.Refresh( tree, null );
+        Assert.Equal( created + 3, explorer.CreatedNodes );
+        Assert.Same( first, FileNode( tree, Chapter ) );
+        var changed = FileNode( tree, Second );
+        Assert.NotSame( second, changed );
+        Assert.True( changed.IsExpanded );
+        Assert.Equal( [ "h1 #two · Two", "h2 #more · More" ], Headings( changed ) );
+        Assert.Equal( [ Chapter, Second ], Paths( tree ) );
+    }
+
+    [ AvaloniaFact( DisplayName = "The resource tree follows another book, the original beside it and the folders that the reader closed" ) ]
+    public async Task ResourceTreeFollowsBooks()
+    {
+        var session = await TwoFilesAsync();
+        ResourceExplorer explorer = new( () => session );
+        TreeView tree = new();
+        explorer.Refresh( tree, null );
+        var root = Assert.IsType<TreeViewItem>( Assert.Single( tree.Items ) );
+        var text = root.Items.OfType<TreeViewItem>().First( folder => folder.IsExpanded );
+        text.IsExpanded = false;
+        session.Workspace.ActivePath = null;
+        tree.SelectedItem = null;
+
+        // A file between two others takes its place in the order; those of the book before are gone.
+        session.SetBook( Revision, await ChapterBook( ( Chapter, "<h1>One</h1>" ), ( "between.xhtml", "<h1>Between</h1>" ), ( Second, "<h1>Two</h1>" ) ) );
+        session.SetBook( BookSide.Original, await ChapterBook( ( "old.xhtml", "<h1>Old</h1>" ) ) );
+        session.Workspace.ActivePath = null;
+        explorer.Refresh( tree, null );
+        Assert.Equal( 2, tree.ItemCount );
+        Assert.Same( root, tree.Items[ 0 ] );
+        Assert.False( text.IsExpanded );
+        Assert.Equal( [ Chapter, "between.xhtml", Second, "old.xhtml" ], Paths( tree ) );
+
+        session.SetBook( Revision, await ChapterBook( ( Second, "<h1>Two</h1>" ) ) );
+        explorer.Refresh( tree, null );
+        Assert.Equal( [ Second, "old.xhtml" ], Paths( tree ) );
+    }
+
+    [ AvaloniaFact( DisplayName = "The resource tree keeps the chosen resource and heading over a refresh" ) ]
+    public async Task ResourceTreeKeepsSelection()
+    {
+        var session = await TwoFilesAsync();
+        session.Workspace.ActivePath = Second;
+        ResourceExplorer explorer = new( () => session );
+        TreeView tree = new();
+        explorer.Refresh( tree, null );
+        Assert.Same( FileNode( tree, Second ), tree.SelectedItem );
+        var heading = FileNode( tree, Second ).Items.OfType<TreeViewItem>().Single();
+        tree.SelectedItem = heading;
+        explorer.Refresh( tree, null );
+        Assert.Same( heading, tree.SelectedItem );
+
+        // A resource without a document stays chosen while it is inspected, and not after that.
+        var package = Nodes( tree ).First( node => node.Tag is ExplorerResource );
+        tree.SelectedItem = package;
+        explorer.Refresh( tree, ( ExplorerResource ) package.Tag! );
+        Assert.Same( package, tree.SelectedItem );
+        explorer.Refresh( tree, null );
+        Assert.Same( FileNode( tree, Second ), tree.SelectedItem );
+    }
+
+    [ AvaloniaFact( DisplayName = "The notes panel keeps its rows and its selection while the notes stay the same and lists the notes of an applied change" ) ]
+    public async Task NotesKeepUnchangedRows()
+    {
+        const string note = "<p>Text<a id='r1' epub:type='noteref' href='#n1'>1</a>.</p><aside id='n1' epub:type='footnote'><p>First note</p></aside>";
+        var session = new EditingSession();
+        session.SetBook( Revision, await NoteBook( note ) );
+        using BookView view = new( session );
+        NotesPanel panel = new( view, new( view ) );
+        var list = panel.Build().Children.OfType<ListBox>().Single();
+        panel.Refresh();
+        var row = Assert.IsType<ListBoxItem>( Assert.Single( list.Items ) );
+        list.SelectedItem = row;
+        panel.Refresh();
+        Assert.Same( row, Assert.Single( list.Items ) );
+        Assert.Same( row, list.SelectedItem );
+
+        // The same book object with another text: what was read before no longer counts, and the chosen note stays chosen.
+        var book = session.Project.After!;
+        await book.ReplaceDocumentSourceAsync( Chapter,
+            book.GetDocumentSource( Chapter ).Replace( "</body>", "<p>More<a id='r2' epub:type='noteref' href='#gone'>2</a>.</p></body>", StringComparison.Ordinal ),
+            TestContext.Current.CancellationToken );
+        panel.Refresh();
+        Assert.Equal( [ NoteProblem.None, NoteProblem.MissingNote ], list.Items.OfType<ListBoxItem>().Select( item => ( ( NoteEntry ) item.Tag! ).Problem ) );
+        Assert.Equal( "1", ( ( NoteEntry ) ( ( ListBoxItem ) list.SelectedItem! ).Tag! ).Label );
+    }
+
+    private static Task<Book> NoteBook( string body ) => SpineBook( "notes.epub",
+        [ ( Chapter, $"<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body>{body}</body></html>" ) ] );
+
+    private static async Task<EditingSession> TwoFilesAsync()
+    {
+        EditingSession session = new();
+        session.SetBook( Revision, await ChapterBook( ( Chapter, "<h1 id='one'>One</h1>" ), ( Second, "<h1 id='two'>Two</h1>" ) ) );
+        return session;
+    }
+
+    private static IEnumerable<TreeViewItem> Nodes( ItemsControl parent ) => parent.Items.OfType<TreeViewItem>().SelectMany( node => Nodes( node ).Prepend( node ) );
+
+    private static TreeViewItem FileNode( TreeView tree, string path ) =>
+        Nodes( tree ).Single( node => node.Tag is DocumentLocation { Side: Revision } place && place.Path == path );
+
+    private static string[] Paths( TreeView tree ) => [ .. Nodes( tree ).Select( node => node.Tag ).OfType<DocumentLocation>().Select( place => place.Path )
+        .Where( path => path.EndsWith( ".xhtml", StringComparison.Ordinal ) ) ];
+
+    private static IEnumerable<string?> Headings( TreeViewItem file ) => file.Items.OfType<TreeViewItem>().Select( heading => heading.Header as string );
+}

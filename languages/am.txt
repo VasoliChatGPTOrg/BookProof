@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	የተደገመ መርጃ፦ {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUBው ከተፈታ በኋላ ካለው የመጠን ገደብ ይበልጣል።
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUBው በንባብ ቅደም ተከተሉ ውስጥ ሊነበብ የሚችል የXHTML ሰነድ የለውም።
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUBው META-INF/container.xml ይጎድለዋል።
+BookModelErrors.EPUBIsProtected	“{0}” በቅጂ ጥበቃ የተመሰጠረ ስለሆነ BookProof ይህን መጽሐፍ ማንበብ አይችልም። ጥበቃ የሌለውን ቅጂ ይክፈቱ።
 BookModelErrors.EPUBPackageFileIsMissing	የEPUB ጥቅል ፋይል ይጎድላል።
 BookModelErrors.EPUBPackagePathIsMissing	የEPUB ጥቅል ዱካ ይጎድላል።
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	የEPUB ምንጭ በXHTML የስም ቦታ ውስጥ html ሥር ያስፈልገዋል።
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	ያልተፈቀደ የCSS �
 ValidationErrors.InspectionRuleUnapprovedElement	ያልተፈቀደ ኤለመንት
 ValidationErrors.InspectionRuleUnapprovedMetadata	ያልተፈቀደ ሜታዳታ
 ValidationErrors.InspectionRuleUnreferencedFootnote	ያልተጠቀሰ የግርጌ ማስታወሻ
+ValidationErrors.InspectionRuleXhtmlSyntax	የXHTML አገባብ
 ValidationErrors.InspectionSideBySideContext	በፊት\n{0}\n\nበኋላ\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	“{0}” በንባብ ቅደም ተከተል ውስጥ አለ፣ ነገር ግን እንደ SVG ገጽ የጽሑፍ ሰነድ አይደለም። እይታዎቹና ኅትመቱ ይተዉታል፤ ወደ ውጭ የተላከው መጽሐፍ ይይዘዋል።
 ValidationErrors.InspectionWholeBookLocation	መላው መጽሐፍ
 ValidationErrors.InvalidProfile	ልክ ያልሆነ መገለጫ።
 ValidationErrors.ProfileDisallowsInlineFormatting	በሥራ ላይ ያለው የማረጋገጫ መገለጫ የተቀዳውን የመስመር ውስጥ ቅርጸት አይፈቅድም።

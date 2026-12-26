@@ -103,8 +103,11 @@ public sealed partial class NavigationChecks
         filter.Text = "";
         Assert.True( Rows().Length == 2 && studio.State.Bookmarks.Count == 2, "Clearing the filter did not list every bookmark" );
 
-        // A second occurrence before the recorded place makes the moved text ambiguous; the bookmark is not rewritten.
-        code.Document.Insert( code.Text.IndexOf( "<p>Opening", StringComparison.Ordinal ), "<p>Marked sentence</p>" );
+        // A second occurrence makes the moved text ambiguous; the bookmark is not rewritten. The copy stands after the marked sentence, which
+        // moves by a few characters: a copy typed before it no longer takes the bookmark over (#438, "Re-anchor after reflow/document edits
+        // with ambiguous resolution"; ProjectSuite.MarkedText).
+        code.Document.Insert( code.Text.IndexOf( "<p>Closing", StringComparison.Ordinal ), "<p>Marked sentence</p>" );
+        code.Document.Insert( code.Text.IndexOf( "Opening", StringComparison.Ordinal ), "The " );
         code.CaretOffset = 0;
         Dispatcher.UIThread.RunJobs();
         Assert.True( Rows().Any( row => row.EndsWith( ReadingText.BookmarkAmbiguous, StringComparison.Ordinal ) ), "An ambiguous bookmark is not named: " + string.Join( " | ", Rows() ) );

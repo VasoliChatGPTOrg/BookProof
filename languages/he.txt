@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	משאב כפול: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	ה-EPUB חורג ממגבלת הגודל לאחר חילוץ.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	אין בשדרת ה-EPUB מסמכי XHTML קריאים.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	הקובץ META-INF/container.xml חסר ב-EPUB.
+BookModelErrors.EPUBIsProtected	הקובץ ⁨{0}⁩ מוצפן בהגנה מפני העתקה, ולכן BookProof אינו יכול לקרוא את הספר הזה. פתחו עותק ללא הגנה.
 BookModelErrors.EPUBPackageFileIsMissing	קובץ החבילה של ה-EPUB חסר.
 BookModelErrors.EPUBPackagePathIsMissing	נתיב החבילה של ה-EPUB חסר.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	קוד המקור של EPUB חייב לכלול אלמנט שורש html במרחב השמות של XHTML.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	מאפיין CSS שלא א�
 ValidationErrors.InspectionRuleUnapprovedElement	אלמנט שלא אושר
 ValidationErrors.InspectionRuleUnapprovedMetadata	מטא-נתונים שלא אושרו
 ValidationErrors.InspectionRuleUnreferencedFootnote	הערת שוליים ללא הפניה
+ValidationErrors.InspectionRuleXhtmlSyntax	תחביר XHTML
 ValidationErrors.InspectionSideBySideContext	לפני\n⁨{0}⁩\n\nאחרי\n⁨{1}⁩
+ValidationErrors.InspectionSpineItemIsNotText	הקובץ ⁨{0}⁩ נמצא בסדר הקריאה אך אינו מסמך טקסט, למשל עמוד SVG. התצוגות וההדפסה מדלגות עליו; הספר המיוצא שומר אותו.
 ValidationErrors.InspectionWholeBookLocation	הספר כולו
 ValidationErrors.InvalidProfile	פרופיל לא תקין.
 ValidationErrors.ProfileDisallowsInlineFormatting	פרופיל האימות הפעיל אינו מתיר את סימוני העיצוב שהועתקו.

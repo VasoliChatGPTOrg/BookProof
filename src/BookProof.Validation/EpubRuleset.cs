@@ -49,7 +49,7 @@ internal static class EpubRulesetInspection
         var toc = ( string? ) spine?.Attribute( "toc" );
         var item = toc is null ? null : manifest.FirstOrDefault( candidate => ( string? ) candidate.Attribute( MarkupAttributes.Id ) == toc );
         if ( item is null || ( string? ) item.Attribute( "media-type" ) != EpubFormat.MediaTypeFor( EpubFormat.NcxExtension ) ||
-            Resolve( path, ( string? ) item.Attribute( MarkupAttributes.Href ) ) is not { } ncx )
+            Book.FindPath( path, ( string? ) item.Attribute( MarkupAttributes.Href ) ) is not { } ncx )
         {
             yield return new( InspectionRule.EpubNavigationDocument, path, new( nameof( ValidationErrors.Epub2RequiresNcxManifestItem ) ) );
         }
@@ -80,7 +80,7 @@ internal static class EpubRulesetInspection
     {
         var marked = manifest
             .Where( item => Tokens( ( string? ) item.Attribute( "properties" ) ).Contains( "nav", StringComparer.Ordinal ) ).ToArray();
-        if ( marked.Length != 1 || ( string? ) marked[ 0 ].Attribute( "media-type" ) != EpubFormat.Xhtml || Resolve( path, ( string? ) marked[ 0 ].Attribute( MarkupAttributes.Href ) ) is not { } navPath )
+        if ( marked.Length != 1 || ( string? ) marked[ 0 ].Attribute( "media-type" ) != EpubFormat.Xhtml || Book.FindPath( path, ( string? ) marked[ 0 ].Attribute( MarkupAttributes.Href ) ) is not { } navPath )
         {
             yield return new( InspectionRule.EpubNavigationDocument, path, new( nameof( ValidationErrors.Epub3RequiresNavigationItem ) ) );
             yield break;
@@ -103,20 +103,6 @@ internal static class EpubRulesetInspection
             return XDocument.Parse( source );
         }
         catch ( XmlException )
-        {
-            return null;
-        }
-    }
-
-    private static string? Resolve( string path, string? href )
-    {
-        if ( string.IsNullOrWhiteSpace( href ) || Book.IsRemote( href ) )
-            return null;
-        try
-        {
-            return Book.ResolvePath( path, href );
-        }
-        catch ( InvalidDataException )
         {
             return null;
         }

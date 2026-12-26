@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Tài nguyên trùng lặp: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB vượt quá giới hạn kích thước sau giải nén.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB không có tài liệu XHTML đọc được nào trong thứ tự đọc.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB thiếu META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	“{0}” được mã hóa bằng cơ chế chống sao chép nên BookProof không thể đọc sách này. Hãy mở một bản không có bảo vệ.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB thiếu tệp gói.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB thiếu đường dẫn đến tệp gói.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Mã nguồn EPUB phải có phần tử gốc html trong không gian tên XHTML.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Thuộc tính CSS chưa đ�
 ValidationErrors.InspectionRuleUnapprovedElement	Phần tử chưa được chấp thuận
 ValidationErrors.InspectionRuleUnapprovedMetadata	Siêu dữ liệu chưa được chấp thuận
 ValidationErrors.InspectionRuleUnreferencedFootnote	Cước chú không được tham chiếu
+ValidationErrors.InspectionRuleXhtmlSyntax	Cú pháp XHTML
 ValidationErrors.InspectionSideBySideContext	TRƯỚC\n{0}\n\nSAU\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	“{0}” nằm trong thứ tự đọc nhưng không phải tài liệu văn bản, chẳng hạn một trang SVG. Các chế độ xem và bản in bỏ qua nó; sách xuất ra vẫn giữ nó.
 ValidationErrors.InspectionWholeBookLocation	Toàn bộ sách
 ValidationErrors.InvalidProfile	Cấu hình không hợp lệ.
 ValidationErrors.ProfileDisallowsInlineFormatting	Cấu hình xác thực đang dùng không cho phép các dấu định dạng nội tuyến đã sao chép.

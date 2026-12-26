@@ -42,6 +42,9 @@
   <data name="EPUBHasNoReadableXHTMLDocumentsInItsSpine" xml:space="preserve">
     <value>EPUB has no readable XHTML documents in its spine.</value>
   </data>
+  <data name="EPUBIsProtected" xml:space="preserve">
+    <value>“{0}” is encrypted with copy protection, so BookProof cannot read this book. Open a copy without protection.</value>
+  </data>
   <data name="EPUBIsMissingMETAINFContainerXml" xml:space="preserve">
     <value>EPUB is missing META-INF/container.xml.</value>
   </data>

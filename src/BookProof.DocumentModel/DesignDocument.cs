@@ -1,5 +1,4 @@
 using System.Xml;
-using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using Vipl.BookProof.DocumentModel.Localization;
@@ -37,10 +36,7 @@ public sealed partial class DesignDocument : IDisposable
     private DesignDocument( string source, string? path, IReadOnlyDictionary<string, ImmutableArray<byte>>? resources )
     {
         _source = source;
-        Document = new HtmlParser( new HtmlParserOptions
-        {
-            IsKeepingSourceReferences = true
-        }, BrowsingContext.New( CssEnvironment.Configuration ) ).ParseDocument( source );
+        Document = SourceDom.Parse( source, CssEnvironment.Configuration );
         _sourceEnds = ReadSourceEnds( source, out _xhtml );
         Blocks = GetBlocks( Document );
         EstimateBlockEnds();
@@ -52,7 +48,7 @@ public sealed partial class DesignDocument : IDisposable
                 continue;
             var style = Document.CreateElement( HtmlTags.Style );
             style.SetAttribute( MarkupAttributes.DataBookproofInjected, resource );
-            style.TextContent = Book.Decode( bytes );
+            style.TextContent = Book.DecodeStylesheet( bytes );
             Document.Head?.AppendChild( style );
             _injectedStylesheets.Add( style );
         }

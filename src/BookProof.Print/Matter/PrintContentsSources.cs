@@ -1,7 +1,4 @@
 using System.Text.RegularExpressions;
-using System.Xml;
-using System.Xml.Linq;
-using AngleSharp.Html.Parser;
 using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.Print;
@@ -13,8 +10,6 @@ namespace Vipl.BookProof.Print;
 /// </summary>
 internal static partial class PrintContentsSources
 {
-    private const string NcxNavigationPoint = "navPoint", NcxLabel = "navLabel", NcxText = "text", NcxContent = "content", NcxSource = "src";
-
     [ GeneratedRegex( @"\s+" ) ]
     private static partial Regex Whitespace();
 
@@ -38,37 +33,9 @@ internal static partial class PrintContentsSources
         if ( book.NcxPath is not { } ncx || book.DecodedResource( ncx ) is not { } source )
             return [];
 
-        XElement? map;
-        try
-        {
-            using var reader = SourceText.ReadXml( source );
-            map = XDocument.Load( reader ).Root?.Elements().FirstOrDefault( element => element.Name == Name( "navMap" ) );
-        }
-        catch ( XmlException )
-        {
-            return [];
-        }
-
-        List<PrintContentsEntry> entries = [];
-        AddPoints( map, 1 );
-        return entries;
-
-        void AddPoints( XElement? parent, int level )
-        {
-            foreach ( var point in parent?.Elements( Name( NcxNavigationPoint ) ) ?? [] )
-            {
-                var label = Collapsed( point.Element( Name( NcxLabel ) )?.Element( Name( NcxText ) )?.Value ?? "" );
-                var target = ( string? ) point.Element( Name( NcxContent ) )?.Attribute( NcxSource ) ?? "";
-                if ( Entry( label, level, ncx, target ) is { } entry )
-                {
-                    entries.Add( entry );
-                }
-
-                AddPoints( point, level + 1 );
-            }
-        }
-
-        static XName Name( string localName ) => XName.Get( localName, XmlNamespaces.Ncx );
+        return [ .. NcxContents.ReadEntries( source )
+            .Select( entry => Entry( entry.Label, entry.Depth + 1, ncx, entry.Href ) )
+            .OfType<PrintContentsEntry>() ];
     }
 
     /// <summary>
@@ -79,11 +46,10 @@ internal static partial class PrintContentsSources
     internal static IEnumerable<PrintContentsEntry> Links( BookSnapshot book, ImmutableArray<StructureSource> sources, CancellationToken ct )
     {
         var documents = book.ReadingOrder.ToHashSet( StringComparer.Ordinal );
-        var parser = new HtmlParser();
         foreach ( var source in sources )
         {
             ct.ThrowIfCancellationRequested();
-            using var document = parser.ParseDocument( source.Source );
+            using var document = SourceDom.Parse( source.Source );
             foreach ( var link in document.QuerySelectorAll( "a[href]" ) )
             {
                 var types = link.GetAttribute( MarkupAttributes.EpubType );

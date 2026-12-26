@@ -78,18 +78,5 @@ public static class BookAssets
     private static IEnumerable<XElement> Items( Book book ) => book.PackagePath is { } path
         ? EpubFormat.PackageChildren( Book.ReadXml( book.Resources[ path ] ), EpubElements.Manifest ) : [];
 
-    private static string? Target( Book book, XElement item )
-    {
-        var href = ( string? ) item.Attribute( MarkupAttributes.Href );
-        if ( string.IsNullOrWhiteSpace( href ) || Book.IsRemote( href ) )
-            return null;
-        try
-        {
-            return Book.ResolvePath( book.PackagePath!, href );
-        }
-        catch ( InvalidDataException )
-        {
-            return null;
-        }
-    }
+    private static string? Target( Book book, XElement item ) => Book.FindPath( book.PackagePath!, ( string? ) item.Attribute( MarkupAttributes.Href ) );
 }

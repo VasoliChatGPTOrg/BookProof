@@ -78,6 +78,20 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "An ordinary start runs no packaged workflow, and a step that fails is reported with its reason" ) ]
     public void PackagedWorkflowFailure() => _suite.PackagedWorkflowFailure();
 
+    // Issue #518, Android 16 and 17: Android creates its activity again when the person changes the system's language, font size or display size.
+    // The second activity started with an empty workspace. AGENTS.md: drafts, unrelated edits, selections and reading positions are preserved.
+    [ AvaloniaFact( DisplayName = "A new Android activity shows the same workspace in Code with its draft, its caret and its undo history" ) ]
+    public void NewActivityWithCode() => _suite.NewActivityWithCode();
+
+    // The same requirement in Design: its paragraphs end with the view they are in, so the text typed in the new activity did not reach the draft.
+    [ AvaloniaFact( DisplayName = "A new Android activity shows a long book in Design at the same place and takes typed text" ) ]
+    public void NewActivityWithDesign() => _suite.NewActivityWithDesign();
+
+    // Issue #518 and AGENTS.md (drafts and unrelated edits are preserved): Android and iOS end an application in the background without a word. Work of
+    // the last 15 seconds was not in a recovery version then.
+    [ AvaloniaFact( DisplayName = "An application that leaves the screen writes the typed draft to its recovery version at once" ) ]
+    public void LeavesTheScreen() => _suite.LeavesTheScreen();
+
     // Issue #572, criterion 1: replacing a scan while the project has unsaved changes asks through a confirmation
     // dialog that names itself in its constructor. The single-view window joined the view, and was styled, before that
     // constructor ran, so Avalonia refused the name and the browser reported an unexpected error instead of asking.

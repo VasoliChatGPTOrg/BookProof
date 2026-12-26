@@ -93,8 +93,18 @@ internal sealed partial class SingleViewSuite
         }
 
         var source = studio.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Name == "StudioSourcePosition" );
-        source.Text = "XHTML · UTF-8 beim Anwenden · Quelltext in Zeile und Spalte 1:443";
-        Settle( view );
+
+        // The window writes the position of the caret itself once the source view has settled, and in some runs it did so after this text
+        // was set, here and on the GitHub runner (server run 2696): the check then measured the short text of the window. The long text is
+        // set again until it stays.
+        const string longPosition = "XHTML · UTF-8 beim Anwenden · Quelltext in Zeile und Spalte 1:443";
+        for ( var attempt = 0; attempt < 5 && source.Text != longPosition; attempt ++ )
+        {
+            source.Text = longPosition;
+            Settle( view );
+        }
+
+        Assert.True( source.Text == longPosition, "The window replaced the long position: " + source.Text );
         var location = source.FindAncestorOfType<Grid>()!;
         Assert.All( location.Children.Where( child => child.IsVisible ),
             child => Assert.True( OnScreen( location ).Inflate( 1 ).Contains( OnScreen( child ) ), $"{child} at {OnScreen( child )} leaves {OnScreen( location )}" ) );
