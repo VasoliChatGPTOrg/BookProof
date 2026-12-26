@@ -85,6 +85,10 @@ public static class HtmlTags
     public const string Base = "base";
     public const string Form = "form";
     public const string Area = "area";
+    public const string Input = "input";
+    public const string Parameter = "param";
+    public const string MediaSource = "source";
+    public const string Track = "track";
 }
 
 public static class MarkupAttributes
