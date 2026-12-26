@@ -9,7 +9,7 @@ using BookProofApp = Vipl.BookProof.App.App;
 namespace Vipl.BookProof.Android;
 
 /// <summary>Creates the application once per process and applies the bundled fonts.</summary>
-[ Application ]
+[ Application( Icon = "@mipmap/ic_launcher" ) ]
 public sealed class AndroidApp : AvaloniaAndroidApplication<BookProofApp>
 {
     public AndroidApp( IntPtr javaReference, JniHandleOwnership transfer )

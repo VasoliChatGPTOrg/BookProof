@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #518. The launcher and the start screen of Android draw the mark of src/BookProof.App/Assets/Brand/bookproof.svg. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@color/brand" />
+  <foreground android:drawable="@drawable/brand_mark" />
+  <monochrome android:drawable="@drawable/brand_mark" />
+</adaptive-icon>
