@@ -47,7 +47,7 @@ public sealed class DesktopPackageTests : IDisposable
         // #675, #673. PDFium supplies its notices in the matching upstream release.
         var bundled = Assert.Single( notices, notice => Path.GetFileName( notice ) == "PDFium-NOTICES.txt" );
         var version = XElement.Load( Path.Combine( Repository.Root, "Directory.Build.props" ) ).Descendants( "PdfiumVersion" ).Single().Value;
-        Assert.StartsWith( $"PDFium {version} ", File.ReadAllText( bundled ), StringComparison.Ordinal );
+        Assert.StartsWith( $"PDFium {version} ", await File.ReadAllTextAsync( bundled, TestContext.Current.CancellationToken ), StringComparison.Ordinal );
         Assert.Equal( 4, notices.Length );
         Assert.All( notices.Where( notice => notice != bundled ), notice => Assert.Matches( "^/packages[^a-z](skiasharp|microsoft)[.]", notice ) );
     }
