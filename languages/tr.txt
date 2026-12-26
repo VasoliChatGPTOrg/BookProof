@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Bu stil kaynakça tanımlamı
 ReferenceUiText.CitationStylePreviewFailed	Önizleme oluşturulamadı: {0}
 ReferenceUiText.CitationStyleUse	Stili kullan
 ReferenceUiText.CitationStyleChanged	Projenin atıf stili artık {0}. Kitaptaki atıf metinleri değişmedi.
+ReferenceUiText.ReferenceImportCompletes	Yayın ayrıntıları olmadan zaten burada, dosyadan tamamlanacak: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof’un oluşturduğu atıfları ve kaynakçayı, kitabın mevcut okuma sırasına göre {0} ({1}) stiliyle yeniden oluşturur; böylece numaraları, konumları ve yıl ekleri kitaba uyar. Bağlantılı atıf metinleri ve düzenlediğiniz oluşturulmuş atıflar olduğu gibi kalır. Geri alınabilir tek bir düzenleme olan yenilemeyi uygulayana kadar hiçbir şey değişmez.
 ReferenceUiText.RefreshCitationsSummary	Değişiklikler: {0}; belgeler: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Oluşturulan atıflar ve kaynakça, proje stiline ve kitabın okuma sırasına zaten uyuyor.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Başvuru şeması bu projede artık 
 ReferencesErrors.ReferenceSystemsChanged	Başvuru sistemleri değişti. Yeniden açıp tekrar deneyin.
 ReferencesErrors.SelectExistingCitationText	Atıf metnini tek bir paragraf içinde, bir etiketi bölmeden seçin.
 ReferencesErrors.SelectQuotationText	Alıntılanacak metni, okuma sırasındaki bir revizyon belgesinde, bir etiketi bölmeden seçin.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Bu proje daha yeni bir BookProof sürümünün alıntı verilerini içeriyor (biçim {0}; bu sürüm en çok {1} biçimini okur). Bu verileri korumak için proje açılmadı ve değiştirilmedi. Projeyi daha yeni bir BookProof sürümünde açın.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Projenin başvuru sistemleri {0} biçim sürümünü kullanıyor; bu BookProof {1} sürümünü okuyor. Projeyi daha yeni bir BookProof ile açın.
 ReferencesErrors.ReferenceParallelSameWork	Paralel, iki farklı eserin pasajlarını birbirine bağlar. Tek bir eserin iki şeması için bunun yerine denklik onaylayın.
 ReviewEngineErrors.ReviewBatchIsStale	Onaylanan toplu inceleme değişti. Mevcut kapsamını yeniden önizleyin.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero web API’sine ulaşılamıyor. İntern
 ZoteroUiText.ZoteroConnect	Bağlan
 ZoteroUiText.ZoteroDisconnect	Bağlantıyı kes
 ZoteroUiText.ZoteroCheckAgain	Yeniden denetle
+ZoteroUiText.ZoteroFieldAccessDate	erişim tarihi
+ZoteroUiText.ZoteroFieldIssue	sayı
+ZoteroUiText.ZoteroFieldPages	sayfalar
+ZoteroUiText.ZoteroFieldPublisher	yayıncı
+ZoteroUiText.ZoteroFieldPublisherPlace	yayın yeri
+ZoteroUiText.ZoteroFieldSeries	dizi
+ZoteroUiText.ZoteroFieldSeriesNumber	dizideki numara
+ZoteroUiText.ZoteroFieldVolume	cilt
 ZoteroUiText.ZoteroStatusChecking	Bu bilgisayarda Zotero aranıyor…
 ZoteroUiText.ZoteroStatusAvailable	Zotero çalışıyor ve kitaplığı okunabiliyor.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero bu bilgisayarda çalışmıyor.

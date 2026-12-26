@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Walang tinutukoy na bibliogra
 ReferenceUiText.CitationStylePreviewFailed	Hindi ma-render ang preview: {0}
 ReferenceUiText.CitationStyleUse	Gamitin ang istilo
 ReferenceUiText.CitationStyleChanged	{0} na ang istilo ng sitasyon ng proyekto. Hindi nagbago ang teksto ng sitasyon sa aklat.
+ReferenceUiText.ReferenceImportCompletes	Narito na nang walang detalye ng publikasyon, kukumpletuhin mula sa file: {0}.
 ReferenceUiText.RefreshCitationsIntro	Nire-render muli sa {0} ({1}) ang mga sitasyong binuo ng BookProof at ang nabuong bibliograpiya, ayon sa kasalukuyang ayos ng pagbasa ng aklat, para sumunod sa aklat ang mga numero, posisyon at hulapi ng taon ng mga ito. Nananatili kung paano isinulat ang naka-link na teksto ng sitasyon at ang mga nabuong sitasyong in-edit mo. Walang nagbabago hangga’t hindi mo inilalapat ang pag-refresh, na isang pag-edit na maa-undo.
 ReferenceUiText.RefreshCitationsSummary	Mga pagbabago: {0}; mga dokumento: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Tumutugma na ang mga nabuong sitasyon at bibliograpiya sa istilo ng proyekto at sa ayos ng pagbasa ng aklat.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Wala na sa proyektong ito ang kahulu
 ReferencesErrors.ReferenceSystemsChanged	Nagbago ang mga sistema ng sanggunian. Buksang muli ang mga ito at subukan ulit.
 ReferencesErrors.SelectExistingCitationText	Piliin ang teksto ng sitasyon sa loob ng isang talata nang hindi hinahati ang tag.
 ReferencesErrors.SelectQuotationText	Piliin ang tekstong sisipiin sa dokumento ng rebisyon na nasa ayos ng pagbasa, nang hindi hinahati ang tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	May data ng sipi ang proyektong ito mula sa mas bagong BookProof (format {0}; hanggang {1} ang nababasa ng bersyong ito). Para protektahan ang data na iyon, hindi binuksan o binago ang proyekto. Buksan ito sa mas bagong BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Gumagamit ng bersyon {0} ng format ang mga sistema ng sanggunian ng proyekto; bersyon {1} ang binabasa ng BookProof na ito. Buksan ang proyekto sa mas bagong BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Nag-uugnay ang parallel ng mga sipi ng dalawang magkaibang akda. Para sa dalawang iskema ng iisang akda, magkumpirma na lang ng pagkakatumbas.
 ReviewEngineErrors.ReviewBatchIsStale	Nagbago ang naaprubahang batch ng pagsusuri. I-preview muli ang kasalukuyang saklaw nito.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Hindi maabot ang Zotero web API. Suriin ang ko
 ZoteroUiText.ZoteroConnect	Kumonekta
 ZoteroUiText.ZoteroDisconnect	Idiskonekta
 ZoteroUiText.ZoteroCheckAgain	Suriin muli
+ZoteroUiText.ZoteroFieldAccessDate	petsa ng pag-access
+ZoteroUiText.ZoteroFieldIssue	isyu
+ZoteroUiText.ZoteroFieldPages	mga pahina
+ZoteroUiText.ZoteroFieldPublisher	tagapaglathala
+ZoteroUiText.ZoteroFieldPublisherPlace	lugar ng paglalathala
+ZoteroUiText.ZoteroFieldSeries	serye
+ZoteroUiText.ZoteroFieldSeriesNumber	bilang sa serye
+ZoteroUiText.ZoteroFieldVolume	tomo
 ZoteroUiText.ZoteroStatusChecking	Hinahanap ang Zotero sa computer na ito…
 ZoteroUiText.ZoteroStatusAvailable	Tumatakbo ang Zotero at mababasa ang library nito.
 ZoteroUiText.ZoteroStatusNotRunning	Hindi tumatakbo ang Zotero sa computer na ito.

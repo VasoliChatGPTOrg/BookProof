@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Ez a stílus nem határoz meg
 ReferenceUiText.CitationStylePreviewFailed	Az előnézet nem készült el: {0}
 ReferenceUiText.CitationStyleUse	Stílus használata
 ReferenceUiText.CitationStyleChanged	A projekt hivatkozási stílusa mostantól: {0}. A hivatkozások szövege a könyvben változatlan.
+ReferenceUiText.ReferenceImportCompletes	Már itt van kiadási adatok nélkül, a fájlból egészül ki: {0}.
 ReferenceUiText.RefreshCitationsIntro	Újra elkészíti a BookProof által létrehozott hivatkozásokat és a létrehozott irodalomjegyzéket {0} ({1}) stílusban, a könyv aktuális olvasási sorrendjében, hogy a számuk, a helyük és az évszám utáni betűjelük kövesse a könyvet. Az összekapcsolt hivatkozásszövegek és az Ön által szerkesztett létrehozott hivatkozások változatlanok maradnak. Semmi sem módosul, amíg nem alkalmazza a frissítést, amely egyetlen visszavonható szerkesztés.
 ReferenceUiText.RefreshCitationsSummary	Változások: {0}; dokumentumok: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	A létrehozott hivatkozások és az irodalomjegyzék már megfelelnek a projekt stílusának és a könyv olvasási sorrendjének.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	A hivatkozási séma már nem létez
 ReferencesErrors.ReferenceSystemsChanged	A hivatkozási rendszerek megváltoztak. Nyissa meg őket újra, és próbálkozzon ismét.
 ReferencesErrors.SelectExistingCitationText	Jelölje ki a hivatkozás szövegét egy bekezdésen belül, tag megbontása nélkül.
 ReferencesErrors.SelectQuotationText	Jelölje ki az idézendő szöveget a revízió olvasási sorrendjének egyik dokumentumában, tag megbontása nélkül.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Ez a projekt egy újabb BookProof hivatkozási adatait tartalmazza (formátum: {0}; ez a verzió legfeljebb ezt olvassa: {1}). Az adatok védelme érdekében a projekt nem lett megnyitva és nem változott. Nyissa meg egy újabb BookProofban.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	A projekt hivatkozási rendszerei a formátum {0} verzióját használják; ez a BookProof a(z) {1} verziót olvassa. Nyissa meg a projektet újabb BookProofban.
 ReferencesErrors.ReferenceParallelSameWork	A párhuzam két különböző mű szövegrészeit kapcsolja össze. Egyazon mű két sémájához erősítsen meg inkább megfeleltetést.
 ReviewEngineErrors.ReviewBatchIsStale	A jóváhagyott átnézési köteg megváltozott. Tekintse meg újra az aktuális hatókör előnézetét.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	A Zotero webes API nem érhető el. Ellenőriz
 ZoteroUiText.ZoteroConnect	Csatlakozás
 ZoteroUiText.ZoteroDisconnect	Leválasztás
 ZoteroUiText.ZoteroCheckAgain	Ellenőrzés újra
+ZoteroUiText.ZoteroFieldAccessDate	hozzáférés dátuma
+ZoteroUiText.ZoteroFieldIssue	szám
+ZoteroUiText.ZoteroFieldPages	oldalak
+ZoteroUiText.ZoteroFieldPublisher	kiadó
+ZoteroUiText.ZoteroFieldPublisherPlace	megjelenés helye
+ZoteroUiText.ZoteroFieldSeries	sorozat
+ZoteroUiText.ZoteroFieldSeriesNumber	sorozati szám
+ZoteroUiText.ZoteroFieldVolume	kötet
 ZoteroUiText.ZoteroStatusChecking	Zotero keresése ezen a számítógépen…
 ZoteroUiText.ZoteroStatusAvailable	A Zotero fut, és a könyvtára olvasható.
 ZoteroUiText.ZoteroStatusNotRunning	A Zotero nem fut ezen a számítógépen.

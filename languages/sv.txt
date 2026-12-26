@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Stilen definierar ingen litte
 ReferenceUiText.CitationStylePreviewFailed	Förhandsgranskningen gick inte att återge: {0}
 ReferenceUiText.CitationStyleUse	Använd stil
 ReferenceUiText.CitationStyleChanged	Projektets referensstil är nu {0}. Källhänvisningarnas text i boken är oförändrad.
+ReferenceUiText.ReferenceImportCompletes	Finns redan här utan publiceringsuppgifter och kompletteras från filen: {0}.
 ReferenceUiText.RefreshCitationsIntro	Återger på nytt de källhänvisningar som BookProof har skapat och den skapade litteraturförteckningen i {0} ({1}), i bokens aktuella läsordning, så att deras nummer, positioner och årssuffix följer boken. Länkad källhänvisningstext och skapade källhänvisningar som du har redigerat förblir som de är. Inget ändras förrän du tillämpar uppdateringen, som är en redigering som går att ångra.
 ReferenceUiText.RefreshCitationsSummary	Ändringar: {0}; dokument: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	De skapade källhänvisningarna och litteraturförteckningen stämmer redan med projektets stil och bokens läsordning.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Referensschemat är inte längre def
 ReferencesErrors.ReferenceSystemsChanged	Referenssystemen har ändrats. Öppna dem igen och försök på nytt.
 ReferencesErrors.SelectExistingCitationText	Markera källhänvisningens text inom ett enda stycke, utan att dela en tagg.
 ReferencesErrors.SelectQuotationText	Markera texten du vill citera i ett revisionsdokument i läsordningen, utan att dela en tagg.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Det här projektet innehåller citeringsdata från en nyare BookProof (format {0}; den här versionen läser upp till {1}). För att skydda dessa data har projektet varken öppnats eller ändrats. Öppna det i en nyare BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Projektets referenssystem använder formatversion {0}, men den här versionen av BookProof läser version {1}. Öppna projektet i en nyare version av BookProof.
 ReferencesErrors.ReferenceParallelSameWork	En parallell länkar textställen i två olika verk. Bekräfta i stället en motsvarighet för två scheman i samma verk.
 ReviewEngineErrors.ReviewBatchIsStale	Den godkända massgranskningen har ändrats. Förhandsgranska dess aktuella omfattning igen.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zoteros webb-API kan inte nås. Kontrollera in
 ZoteroUiText.ZoteroConnect	Anslut
 ZoteroUiText.ZoteroDisconnect	Koppla från
 ZoteroUiText.ZoteroCheckAgain	Kontrollera igen
+ZoteroUiText.ZoteroFieldAccessDate	åtkomstdatum
+ZoteroUiText.ZoteroFieldIssue	nummer
+ZoteroUiText.ZoteroFieldPages	sidor
+ZoteroUiText.ZoteroFieldPublisher	utgivare
+ZoteroUiText.ZoteroFieldPublisherPlace	utgivningsort
+ZoteroUiText.ZoteroFieldSeries	serie
+ZoteroUiText.ZoteroFieldSeriesNumber	nummer i serien
+ZoteroUiText.ZoteroFieldVolume	volym
 ZoteroUiText.ZoteroStatusChecking	Söker efter Zotero på den här datorn…
 ZoteroUiText.ZoteroStatusAvailable	Zotero körs och dess bibliotek kan läsas.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero körs inte på den här datorn.

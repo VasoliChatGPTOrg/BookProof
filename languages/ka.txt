@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ეს სტილი ბი
 ReferenceUiText.CitationStylePreviewFailed	გადახედვა ვერ შეიქმნა: {0}
 ReferenceUiText.CitationStyleUse	სტილის გამოყენება
 ReferenceUiText.CitationStyleChanged	პროექტის ციტირების სტილი ახლა არის {0}. ციტირებების ტექსტი წიგნში უცვლელია.
+ReferenceUiText.ReferenceImportCompletes	უკვე აქ არის გამოცემის მონაცემების გარეშე, შეივსება ფაილიდან: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof-ის გენერირებულ ციტირებებსა და ბიბლიოგრაფიას ხელახლა აფორმებს სტილით {0} ({1}), წიგნის კითხვის მიმდინარე თანმიმდევრობით, რათა მათი ნომრები, პოზიციები და წლის სუფიქსები წიგნს შეესაბამებოდეს. მიბმული ციტირებების ტექსტი და თქვენ მიერ რედაქტირებული გენერირებული ციტირებები ისე რჩება, როგორც წერია. არაფერი იცვლება, სანამ განახლებას არ გამოიყენებთ; ის ერთი დაბრუნებადი ცვლილებაა.
 ReferenceUiText.RefreshCitationsSummary	ცვლილებები: {0}; დოკუმენტები: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	გენერირებული ციტირებები და ბიბლიოგრაფია უკვე შეესაბამება პროექტის სტილსა და წიგნის კითხვის თანმიმდევრობას.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	მითითების სქ�
 ReferencesErrors.ReferenceSystemsChanged	მითითების სისტემები შეიცვალა. გახსენით ისინი ხელახლა და სცადეთ კიდევ ერთხელ.
 ReferencesErrors.SelectExistingCitationText	მონიშნეთ ციტირების ტექსტი ერთი აბზაცის შიგნით, ტეგის გაუყოფლად.
 ReferencesErrors.SelectQuotationText	მონიშნეთ ციტირებისთვის ტექსტი რედაქციის დოკუმენტში, რომელიც კითხვის თანმიმდევრობაშია, ტეგის გაუყოფლად.
+ReferencesErrors.UnsupportedCitationLibraryVersion	ეს პროექტი შეიცავს უფრო ახალი BookProof-ის ციტირების მონაცემებს (ფორმატი {0}; ეს ვერსია კითხულობს {1}-მდე). ამ მონაცემების დასაცავად პროექტი არ გახსნილა და არ შეცვლილა. გახსენით ის უფრო ახალ BookProof-ში.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	პროექტის მითითების სისტემები ფორმატის {0} ვერსიას იყენებს; ეს BookProof {1} ვერსიას კითხულობს. გახსენით პროექტი უფრო ახალ BookProof-ში.
 ReferencesErrors.ReferenceParallelSameWork	პარალელი ორი სხვადასხვა ნაშრომის პასაჟებს აკავშირებს. ერთი ნაშრომის ორი სქემისთვის დაადასტურეთ შესაბამისობა.
 ReviewEngineErrors.ReviewBatchIsStale	განხილვის დამტკიცებული პაკეტი შეიცვალა. ხელახლა გადახედეთ მის მიმდინარე არეალს.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero-ს ვებ-API მიუწვდო
 ZoteroUiText.ZoteroConnect	დაკავშირება
 ZoteroUiText.ZoteroDisconnect	კავშირის გაწყვეტა
 ZoteroUiText.ZoteroCheckAgain	ხელახლა შემოწმება
+ZoteroUiText.ZoteroFieldAccessDate	წვდომის თარიღი
+ZoteroUiText.ZoteroFieldIssue	ნომერი
+ZoteroUiText.ZoteroFieldPages	გვერდები
+ZoteroUiText.ZoteroFieldPublisher	გამომცემელი
+ZoteroUiText.ZoteroFieldPublisherPlace	გამოცემის ადგილი
+ZoteroUiText.ZoteroFieldSeries	სერია
+ZoteroUiText.ZoteroFieldSeriesNumber	ნომერი სერიაში
+ZoteroUiText.ZoteroFieldVolume	ტომი
 ZoteroUiText.ZoteroStatusChecking	იძებნება Zotero ამ კომპიუტერზე…
 ZoteroUiText.ZoteroStatusAvailable	Zotero გაშვებულია და მისი ბიბლიოთეკა იკითხება.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ამ კომპიუტერზე გაშვებული არ არის.

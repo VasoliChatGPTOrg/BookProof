@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Ayaṃ rīti ganthāvaliṃ n
 ReferenceUiText.CitationStylePreviewFailed	Pubbadassanaṃ dassetuṃ na sakkā: {0}
 ReferenceUiText.CitationStyleUse	Rītiṃ yojehi
 ReferenceUiText.CitationStyleChanged	Idāni kammantassa uddharaṇarīti {0}. Potthake uddharaṇapāṭho avikato.
+ReferenceUiText.ReferenceImportCompletes	Pakāsanavitthāraṃ vinā idha pageva atthi, lekhato pūretabbaṃ: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof-payogena nipphāditāni uddharaṇāni nipphāditaganthāvaliñca {0} ({1}) iti rītiyā potthakassa vattamānena paṭhanakkamena puna dasseti, yathā tesaṃ saṅkhyā, ṭhānāni, vassapaccayā ca potthakaṃ anuvattanti. Sambaddho uddharaṇapāṭho tayā sampāditāni ca nipphāditauddharaṇāni yathālikhitāni tiṭṭhanti. Yāva na yojesi, tāva kiñci na vikarīyati; yojanaṃ ekaṃ kammaṃ, “Nivattehi” taṃ paṭinivatteti.
 ReferenceUiText.RefreshCitationsSummary	Vikārā: {0}; lekhā: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Nipphāditāni uddharaṇāni ganthāvali ca pageva kammantassa rītiyā potthakassa ca paṭhanakkamena samenti.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Niddesakkamo imasmiṃ kammante idā
 ReferencesErrors.ReferenceSystemsChanged	Niddesakkamā parivattā. Te puna vivaritvā puna ghaṭehi.
 ReferencesErrors.SelectExistingCitationText	Ekissā khaṇḍikāya anto uddharaṇapāṭhaṃ uccina, lañchanaṃ mā bhinda.
 ReferencesErrors.SelectQuotationText	Paṭhanakkame ṭhitassa sodhitalekhassa uddharitabbaṃ pāṭhaṃ uccina, lañchanaṃ mā bhinda.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Ayaṃ kammanto navatarassa BookProof-assa uddharaṇadattaṃ dhāreti (ākāro {0}; idaṃ yāva {1} paṭhati). Tassa dattassa rakkhaṇatthaṃ kammanto neva vivaṭo na parivattito. Navatare BookProof-e taṃ vivara.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Kammantassa niddesakkamānaṃ ākāravāro: {0}; ayaṃ BookProof imaṃ vāraṃ paṭhati: {1}. Kammantaṃ navatare BookProof-payoge vivara.
 ReferencesErrors.ReferenceParallelSameWork	Sadisaṭṭhānaṃ dvinnaṃ nānāganthānaṃ ṭhānāni sambandhati. Ekassa ganthassa dvīsu kamesu samānataṃ thirīkarohi.
 ReviewEngineErrors.ReviewBatchIsStale	Anuññāto upaparikkhāsamūho parivatto. Tassa vattamānassa visayassa pubbadassanaṃ puna passa.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero-jāla-API pāpuṇituṃ na sakkā. Mah
 ZoteroUiText.ZoteroConnect	Saṃyojehi
 ZoteroUiText.ZoteroDisconnect	Visaṃyojehi
 ZoteroUiText.ZoteroCheckAgain	Puna parikkha
+ZoteroUiText.ZoteroFieldAccessDate	olokitadivaso
+ZoteroUiText.ZoteroFieldIssue	aṅko
+ZoteroUiText.ZoteroFieldPages	piṭṭhāni
+ZoteroUiText.ZoteroFieldPublisher	pakāsako
+ZoteroUiText.ZoteroFieldPublisherPlace	pakāsanaṭṭhānaṃ
+ZoteroUiText.ZoteroFieldSeries	ganthamālā
+ZoteroUiText.ZoteroFieldSeriesNumber	ganthamālāya saṅkhyā
+ZoteroUiText.ZoteroFieldVolume	khaṇḍo
 ZoteroUiText.ZoteroStatusChecking	Imasmiṃ gaṇanayante Zotero gavesīyati…
 ZoteroUiText.ZoteroStatusAvailable	Zotero pavattati, tassa potthakālayo paṭhituṃ sakkā.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero imasmiṃ gaṇanayante na pavattati.

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Ca stilo definas nula bibliog
 ReferenceUiText.CitationStylePreviewFailed	La prevido ne povis facesar: {0}
 ReferenceUiText.CitationStyleUse	Uzar stilo
 ReferenceUiText.CitationStyleChanged	La cito-stilo dil projeto nun esas {0}. La citajo-texto en la libro ne chanjesis.
+ReferenceUiText.ReferenceImportCompletes	Ja hike sen detali di edito, kompletigota de la dokumento: {0}.
 ReferenceUiText.RefreshCitationsIntro	Riformatizas la citaji genitita da BookProof e la genitita bibliografio segun {0} ({1}), en la nuna lekto-ordino dil libro, por ke lia numeri, pozicioni e yaro-sufixi sequez la libro. La texto di ligita citaji e genitita citaji quin vu redaktis restas quale skribita. Nulo chanjesas ante ke vu aplikas la rifreshigo, qua esas un desfacebla redakto.
 ReferenceUiText.RefreshCitationsSummary	Chanji: {0}; dokumenti: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	La genitita citaji e bibliografio ja koincidas kun la projeto-stilo e la lekto-ordino dil libro.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	La refero-skemo ne plus esas definit
 ReferencesErrors.ReferenceSystemsChanged	La refero-sistemi chanjesis. Riapertez oli e riprobez.
 ReferencesErrors.SelectExistingCitationText	Selektez la cito-texto en un paragrafo, sen tranchar balizo.
 ReferencesErrors.SelectQuotationText	Selektez la citenda texto en dokumento dil revizuro qua esas en la lekto-ordino, sen tranchar balizo.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Ca projeto kontenas citodonaji di plu nova BookProof (formato {0}; ca versiono lektas til {1}). Por protektar ta donaji, la projeto ne apertesis e ne chanjesis. Apertez ol en plu nova BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	La refero-sistemi dil projeto uzas la formato-versiono {0}; ca BookProof lektas la versiono {1}. Apertez la projeto en plu nova BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Paralelajo ligas texto-parti di du diferanta verki. Por du skemi di un verko, vice to konfirmez korespondo.
 ReviewEngineErrors.ReviewBatchIsStale	La aprobita exameno-serio chanjesis. Itere previdez lua nuna domeno.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	La ret-API di Zotero ne povas atingesar. Kontr
 ZoteroUiText.ZoteroConnect	Konektar
 ZoteroUiText.ZoteroDisconnect	Deskonektar
 ZoteroUiText.ZoteroCheckAgain	Itere kontrolar
+ZoteroUiText.ZoteroFieldAccessDate	dato di aceso
+ZoteroUiText.ZoteroFieldIssue	numero
+ZoteroUiText.ZoteroFieldPages	pagini
+ZoteroUiText.ZoteroFieldPublisher	editero
+ZoteroUiText.ZoteroFieldPublisherPlace	editoloko
+ZoteroUiText.ZoteroFieldSeries	serio
+ZoteroUiText.ZoteroFieldSeriesNumber	numero en la serio
+ZoteroUiText.ZoteroFieldVolume	volumo
 ZoteroUiText.ZoteroStatusChecking	Serchas Zotero en ca komputero…
 ZoteroUiText.ZoteroStatusAvailable	Zotero funcionas e lua biblioteko povas lektesar.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ne funcionas en ca komputero.

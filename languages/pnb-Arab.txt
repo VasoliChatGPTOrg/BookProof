@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ایس سٹائل وچ کتا
 ReferenceUiText.CitationStylePreviewFailed	جھلک نہیں بن سکی: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	سٹائل ورتو
 ReferenceUiText.CitationStyleChanged	پراجیکٹ وچ حوالے دا سٹائل ہُن ⁨{0}⁩ اے۔ کتاب وچ حوالیاں دا متن نہیں بدلیا۔
+ReferenceUiText.ReferenceImportCompletes	چھپائی دے ویروے توں بغیر پہلاں ای ایتھے اے، فائل توں پورا کیتا جاوے گا: ⁨{0}⁩۔
 ReferenceUiText.RefreshCitationsIntro	BookProof دے بنائے حوالے تے بنائی ہوئی کتابیات نوں مُڑ ⁨{0}⁩ (⁨{1}⁩) وچ، کتاب دی پڑھن دی موجودہ ترتیب نال بناندا اے، تاں جے اوہناں دے نمبر، تھاواں تے ورھے دے پچھیتر کتاب دے مطابق ہون۔ جُڑے حوالیاں دا متن تے تہاڈے سودھے ہوئے بنائے حوالے جیویں لکھے نیں اونویں ای رہندے نیں۔ جدوں تیکر تسیں تازہ کرنا لاگو نہ کرو کجھ نہیں بدلدا؛ ایہ اکو تبدیلی اے جیہڑی “واپس کرو” نال پلٹی جا سکدی اے۔
 ReferenceUiText.RefreshCitationsSummary	تبدیلیاں: ⁨{0}⁩؛ دستاویزاں: ⁨{1}⁩۔
 ReferenceUiText.RefreshCitationsUpToDate	بنائے حوالے تے کتابیات پہلاں ای پراجیکٹ دے سٹائل تے کتاب دی پڑھن دی ترتیب نال رلدے نیں۔
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	ایس پراجیکٹ وچ حوال�
 ReferencesErrors.ReferenceSystemsChanged	حوالہ نظام تبدیل ہو گئے۔ ایہناں نوں مُڑ کھولو تے مُڑ کوشش کرو۔
 ReferencesErrors.SelectExistingCitationText	حوالے دا متن اکو پیرے وچ چُنو، ٹیگ توڑے بغیر۔
 ReferencesErrors.SelectQuotationText	پڑھن دی ترتیب والی سودھ دی دستاویز وچ اقتباس دا متن چُنو، ٹیگ توڑے بغیر۔
+ReferencesErrors.UnsupportedCitationLibraryVersion	ایس پروجیکٹ وچ نویں BookProof دا حوالیاں دا ڈیٹا اے (فارمیٹ ⁨{0}⁩؛ ایہہ ورژن ⁨{1}⁩ تک پڑھدا اے)۔ اوس ڈیٹا نوں بچان لئی پروجیکٹ نہ کھولیا گیا نہ بدلیا گیا۔ ایہنوں نویں BookProof وچ کھولو۔
 ReferencesErrors.UnsupportedReferenceSystemsVersion	پراجیکٹ دے حوالہ نظام فارمیٹ ورژن ⁨{0}⁩ ورتدے نیں؛ ایہ BookProof ورژن ⁨{1}⁩ پڑھدا اے۔ پراجیکٹ نویں BookProof وچ کھولو۔
 ReferencesErrors.ReferenceParallelSameWork	متوازی دو وکھریاں لکھتاں دے ٹوٹیاں نوں جوڑدا اے۔ اکو لکھت دیاں دو سکیماں لئی ایہدی تھاں مطابقت دی تصدیق کرو۔
 ReviewEngineErrors.ReviewBatchIsStale	پرکھ دا منظور کیتا مجموعہ تبدیل ہو گیا۔ ایہدے موجودہ دائرے دی جھلک مُڑ ویکھو۔
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero ویب API تیکر نہیں اپڑیا
 ZoteroUiText.ZoteroConnect	جُڑو
 ZoteroUiText.ZoteroDisconnect	وکھ ہوو
 ZoteroUiText.ZoteroCheckAgain	مُڑ ویکھو
+ZoteroUiText.ZoteroFieldAccessDate	ویکھن دی تریخ
+ZoteroUiText.ZoteroFieldIssue	شمارہ
+ZoteroUiText.ZoteroFieldPages	صفحے
+ZoteroUiText.ZoteroFieldPublisher	پبلشر
+ZoteroUiText.ZoteroFieldPublisherPlace	چھپن دی تھاں
+ZoteroUiText.ZoteroFieldSeries	سلسلہ
+ZoteroUiText.ZoteroFieldSeriesNumber	سلسلے وچ نمبر
+ZoteroUiText.ZoteroFieldVolume	جلد
 ZoteroUiText.ZoteroStatusChecking	ایس کمپیوٹر اُتے Zotero لبھیا جا رہیا اے…
 ZoteroUiText.ZoteroStatusAvailable	Zotero چل رہیا اے تے اوہدی لائبریری پڑھی جا سکدی اے۔
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ایس کمپیوٹر اُتے نہیں چل رہیا۔

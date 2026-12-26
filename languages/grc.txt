@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Οὗτος ὁ τρόπος 
 ReferenceUiText.CitationStylePreviewFailed	Ἡ πρόοψις οὐκ ἐποιήθη: {0}
 ReferenceUiText.CitationStyleUse	Χρήσασθαι τῷ τρόπῳ
 ReferenceUiText.CitationStyleChanged	Ὁ τρόπος μαρτυριῶν τοῦ ἔργου νῦν ἐστιν ὁ {0}. Τὸ κείμενον τῶν μαρτυριῶν ἐν τῷ βιβλίῳ οὐ μετεβλήθη.
+ReferenceUiText.ReferenceImportCompletes	Ἤδη ἐνταῦθά ἐστιν ἄνευ τῶν περὶ τῆς ἐκδόσεως, ἐκ δὲ τοῦ ἀρχείου πληρωθήσεται· {0}.
 ReferenceUiText.RefreshCitationsIntro	Αὖθις γράφει τὰς μαρτυρίας ἃς τὸ BookProof ἐποίησε καὶ τὸν αὐτόματον κατάλογον βιβλίων κατὰ τὸν τρόπον {0} ({1}), ἐν τῇ νῦν τάξει ἀναγνώσεως τοῦ βιβλίου, ὥστε οἱ ἀριθμοὶ καὶ αἱ θέσεις καὶ τὰ τοῖς ἔτεσιν ἐπιταττόμενα γράμματα τῷ βιβλίῳ ἕπεται. Τὸ κείμενον τῶν συνδεδεμένων μαρτυριῶν, καὶ αἱ αὐτόματοι ἃς αὐτὸς μετέγραψας, μένουσιν ὡς γεγραμμέναι εἰσίν. Οὐδὲν μεταβάλλεται πρὶν ἂν τὴν ἀνανέωσιν ἐφαρμόσῃς, ἥτις μία πρᾶξίς ἐστι καὶ ἀναλυθῆναι δύναται.
 ReferenceUiText.RefreshCitationsSummary	Μεταβολαί: {0}· συγγράμματα: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Αἱ αὐτόματοι μαρτυρίαι καὶ ὁ κατάλογος βιβλίων ἤδη τῷ τρόπῳ τοῦ ἔργου καὶ τῇ τάξει ἀναγνώσεως τοῦ βιβλίου συμφωνοῦσιν.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Τὸ σύστημα ἀναφορ�
 ReferencesErrors.ReferenceSystemsChanged	Τὰ συστήματα ἀναφορῶν μετεβλήθη. Αὖθις ἄνοιξον αὐτὰ καὶ αὖθις πειράθητι.
 ReferencesErrors.SelectExistingCitationText	Ἔκλεξαι τὸ κείμενον τῆς μαρτυρίας ἐντὸς μιᾶς παραγράφου, μηδὲν σήμαντρον τέμνων.
 ReferencesErrors.SelectQuotationText	Ἔκλεξαι τὸ κείμενον ὃ παραθήσῃ, ἐν συγγράμματι τῆς τάξεως ἀναγνώσεως τῆς Διορθώσεως, μηδὲν σήμαντρον τέμνων.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Τοῦτο τὸ ἔργον ἔχει δεδομένα παραπομπῶν νεωτέρου BookProof (σχῆμα {0}· τοῦτο ἀναγιγνώσκει μέχρι τοῦ {1}). Ἵνα ταῦτα σῴζηται, τὸ ἔργον οὔτε ἀνεῴχθη οὔτε μετεβλήθη. Ἄνοιξον αὐτὸ ἐν νεωτέρῳ BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Τὰ συστήματα ἀναφορῶν τοῦ ἔργου γέγραπται κατὰ τὴν παραλλαγὴν {0}· τοῦτο δὲ τὸ BookProof ἀναγιγνώσκει τὴν παραλλαγὴν {1}. Ἄνοιξον τὸ ἔργον ἐν νεωτέρῳ BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Τὸ παράλληλον συνάπτει χωρία δυοῖν διαφόρων ἔργων. Δυοῖν συστήμασιν ἑνὸς ἔργου βεβαίωσον ἀντ’ αὐτοῦ ἀντιστοιχίαν.
 ReviewEngineErrors.ReviewBatchIsStale	Αἱ ἀθρόαι μεταβολαὶ αἱ ἐγκεκριμέναι ἄλλαι ἐγένοντο. Αὖθις ποίησαι πρόοψιν τῆς νῦν ἐκτάσεως.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Τὸ API τοῦ ἱστοῦ τοῦ Zotero 
 ZoteroUiText.ZoteroConnect	Συνάψαι
 ZoteroUiText.ZoteroDisconnect	Διαζεῦξαι
 ZoteroUiText.ZoteroCheckAgain	Αὖθις ἐλέγξαι
+ZoteroUiText.ZoteroFieldAccessDate	ἡμέρα προσόδου
+ZoteroUiText.ZoteroFieldIssue	τεῦχος
+ZoteroUiText.ZoteroFieldPages	σελίδες
+ZoteroUiText.ZoteroFieldPublisher	ἐκδότης
+ZoteroUiText.ZoteroFieldPublisherPlace	τόπος ἐκδόσεως
+ZoteroUiText.ZoteroFieldSeries	σειρὰ βιβλίων
+ZoteroUiText.ZoteroFieldSeriesNumber	ἀριθμὸς ἐν τῇ σειρᾷ
+ZoteroUiText.ZoteroFieldVolume	τόμος
 ZoteroUiText.ZoteroStatusChecking	Ζητεῖται τὸ Zotero ἐν ταύτῃ τῇ μηχανῇ…
 ZoteroUiText.ZoteroStatusAvailable	Τὸ Zotero ἐνεργεῖ καὶ τὴν βιβλιοθήκην αὐτοῦ ἀναγνῶναι ἔξεστιν.
 ZoteroUiText.ZoteroStatusNotRunning	Τὸ Zotero ἐν ταύτῃ τῇ μηχανῇ οὐκ ἐνεργεῖ.

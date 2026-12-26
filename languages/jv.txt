@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Gaya iki ora nemtokake dhapta
 ReferenceUiText.CitationStylePreviewFailed	Pratinjau ora bisa dirender: {0}
 ReferenceUiText.CitationStyleUse	Gunakake gaya
 ReferenceUiText.CitationStyleChanged	Gaya sitasi proyek saiki {0}. Teks sitasi ing buku ora owah.
+ReferenceUiText.ReferenceImportCompletes	Wis ana ing kene tanpa rincian publikasi, bakal dijangkepi saka berkas: {0}.
 ReferenceUiText.RefreshCitationsIntro	Ngrender maneh sitasi sing digawe BookProof lan dhaptar pustaka gaweyan nganggo {0} ({1}), miturut urutan maca buku saiki, supaya nomer, posisi lan akhiran taune manut buku. Teks sitasi sing kasambung lan sitasi gaweyan sing wis panjenengan edit tetep kaya sing ditulis. Ora ana sing owah nganti panyegeran ditrapake, minangka siji editan sing bisa diwurungake.
 ReferenceUiText.RefreshCitationsSummary	Owahan: {0}; dokumen: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Sitasi lan dhaptar pustaka gaweyan wis cocog karo gaya proyek lan urutan maca buku.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Skema referensi iki wis ora ana ing 
 ReferencesErrors.ReferenceSystemsChanged	Sistem referensi owah. Bukak maneh lan coba maneh.
 ReferencesErrors.SelectExistingCitationText	Pilih teks sitasi ing njero siji paragraf, tanpa medhot tag.
 ReferencesErrors.SelectQuotationText	Pilih teks sing arep dikutip ing dokumen revisi sing kalebu urutan maca, tanpa medhot tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Proyek iki ngemot data sitasi saka BookProof sing luwih anyar (format {0}; versi iki maca nganti {1}). Kanggo njaga data kasebut, proyek ora dibukak lan ora diowahi. Bukak ing BookProof sing luwih anyar.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Sistem referensi proyek nganggo format versi {0}; BookProof iki maca versi {1}. Bukak proyek ing BookProof sing luwih anyar.
 ReferencesErrors.ReferenceParallelSameWork	Paralel nyambungake bagean teks saka rong karya sing beda. Kanggo rong skema saka siji karya, konfirmasi korespondensi wae.
 ReviewEngineErrors.ReviewBatchIsStale	Klompok tinjauan sing wis disarujuki owah. Pratinjau maneh cakupane saiki.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API web Zotero ora bisa dihubungi. Priksa samb
 ZoteroUiText.ZoteroConnect	Sambungake
 ZoteroUiText.ZoteroDisconnect	Pedhot
 ZoteroUiText.ZoteroCheckAgain	Priksa maneh
+ZoteroUiText.ZoteroFieldAccessDate	tanggal akses
+ZoteroUiText.ZoteroFieldIssue	nomer
+ZoteroUiText.ZoteroFieldPages	kaca
+ZoteroUiText.ZoteroFieldPublisher	panerbit
+ZoteroUiText.ZoteroFieldPublisherPlace	papan terbit
+ZoteroUiText.ZoteroFieldSeries	seri
+ZoteroUiText.ZoteroFieldSeriesNumber	nomer ing seri
+ZoteroUiText.ZoteroFieldVolume	jilid
 ZoteroUiText.ZoteroStatusChecking	Nggoleki Zotero ing komputer iki…
 ZoteroUiText.ZoteroStatusAvailable	Zotero lagi mlaku lan pustakane bisa diwaca.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ora mlaku ing komputer iki.

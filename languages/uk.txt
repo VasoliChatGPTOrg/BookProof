@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Цей стиль не виз
 ReferenceUiText.CitationStylePreviewFailed	Не вдалося створити попередній перегляд: {0}
 ReferenceUiText.CitationStyleUse	Використати стиль
 ReferenceUiText.CitationStyleChanged	Стиль цитування проєкту тепер {0}. Текст цитувань у книзі не змінено.
+ReferenceUiText.ReferenceImportCompletes	Уже є тут без вихідних даних, буде доповнено з файлу: {0}.
 ReferenceUiText.RefreshCitationsIntro	Заново оформлює цитування, створені в BookProof, і створену бібліографію в стилі {0} ({1}) за поточним порядком читання книги, щоб їхні номери, позиції та літери при роках відповідали книзі. Текст пов’язаних цитувань і відредаговані вами створені цитування залишаються без змін. Нічого не зміниться, доки ви не застосуєте оновлення; це одна дія, яку можна відмінити.
 ReferenceUiText.RefreshCitationsSummary	Змін: {0}; документів: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Створені цитування та бібліографія вже відповідають стилю проєкту й порядку читання книги.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Схему посилань біль
 ReferencesErrors.ReferenceSystemsChanged	Системи посилань змінилися. Відкрийте їх знову й повторіть спробу.
 ReferencesErrors.SelectExistingCitationText	Виділіть текст цитування в межах одного абзацу, не розрізаючи тегу.
 ReferencesErrors.SelectQuotationText	Виділіть текст для цитати в документі редакції з порядку читання, не розрізаючи тегу.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Цей проєкт містить дані цитування новішої версії BookProof (формат {0}; ця версія читає до {1}). Щоб захистити ці дані, проєкт не було відкрито чи змінено. Відкрийте його в новішій версії BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Системи посилань проєкту мають формат версії {0}; цей BookProof читає версію {1}. Відкрийте проєкт у новішому BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Паралель пов’язує уривки двох різних творів. Для двох схем одного твору підтвердьте натомість відповідність.
 ReviewEngineErrors.ReviewBatchIsStale	Схвалений пакет розгляду змінився. Перегляньте його поточний обсяг ще раз.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Веб-API Zotero недосяжний. Пер
 ZoteroUiText.ZoteroConnect	Під’єднати
 ZoteroUiText.ZoteroDisconnect	Від’єднати
 ZoteroUiText.ZoteroCheckAgain	Перевірити знову
+ZoteroUiText.ZoteroFieldAccessDate	дата звернення
+ZoteroUiText.ZoteroFieldIssue	випуск
+ZoteroUiText.ZoteroFieldPages	сторінки
+ZoteroUiText.ZoteroFieldPublisher	видавець
+ZoteroUiText.ZoteroFieldPublisherPlace	місце видання
+ZoteroUiText.ZoteroFieldSeries	серія
+ZoteroUiText.ZoteroFieldSeriesNumber	номер у серії
+ZoteroUiText.ZoteroFieldVolume	том
 ZoteroUiText.ZoteroStatusChecking	Пошук Zotero на цьому комп’ютері…
 ZoteroUiText.ZoteroStatusAvailable	Zotero працює, його бібліотеку можна читати.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero не запущено на цьому комп’ютері.

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	לא איתי לצורתא ד
 ReferenceUiText.CitationStylePreviewFailed	חזוא קדמיא לא יכל למתעבד: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	עבד בצורתא
 ReferenceUiText.CitationStyleChanged	צורת שהדותא די עבידתא כען ⁨{0}⁩. כתב שהדותא בספרא לא השתני.
+ReferenceUiText.ReferenceImportCompletes	איתי תנה בלא מלי מפקא, ויתמלא מן כתבא: ⁨{0}⁩.
 ReferenceUiText.RefreshCitationsIntro	כתב תנינות שהדותא די BookProof עבד ורשימת ספריא עבידתא ב־⁨{0}⁩ (⁨{1}⁩), בסדר מקרא די כען די ספרא, כדי מניניהן, אתריהן ואתי שנתא יהון כדי ספרא. כתב שהדותא קטירתא ושהדותא עבידתא די אנת השנית קאמין כדי כתיבין. מנדעם לא משתנא עד די תהקים חדותא, והוא עבידה חדה, ו״הפך״ יבטלנה.
 ReferenceUiText.RefreshCitationsSummary	שנויא: ⁨{0}⁩; נשתוניא: ⁨{1}⁩.
 ReferenceUiText.RefreshCitationsUpToDate	שהדותא ורשימת ספריא עבידתא שוין מן קדמת דנה לצורת עבידתא ולסדר מקרא די ספרא.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	סדר אתריא לא איתי עו
 ReferencesErrors.ReferenceSystemsChanged	סדרי אתריא השתניו. פתח להון תנינות ונסי.
 ReferencesErrors.SelectExistingCitationText	בחר כתב שהדותא בגו פסקה חדה, בלא פלוג תו.
 ReferencesErrors.SelectQuotationText	בחר כתבא לשהדו בנשתון תקינא די סדר מקרא, בלא פלוג תו.
+ReferencesErrors.UnsupportedCitationLibraryVersion	עבידתא דא אחדא ידיעת סהדון די BookProof חדת (צורה ⁨{0}⁩; דנה קרא עד ⁨{1}⁩). לנטרא ידיעתא הי עבידתא לא פתיחת ולא שנית. פתח לה ב-BookProof חדת.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	סדרי אתריא די עבידתא כתיבין בנסחה ⁨{0}⁩; BookProof דנה קרא נסחה ⁨{1}⁩. פתח עבידתא ב־BookProof חדת.
 ReferencesErrors.ReferenceParallelSameWork	אתר דמה קטר אתרין די תרין ספרין. לתרין סדרין די ספר חד יצב שויותא.
 ReviewEngineErrors.ReviewBatchIsStale	שנויא די קבלת לעיון כחדה השתניו. חזי תחומהון די כען תנינות.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	לא יכל BookProof למטא ל־API די Zo
 ZoteroUiText.ZoteroConnect	קטר
 ZoteroUiText.ZoteroDisconnect	שרי קטרא
 ZoteroUiText.ZoteroCheckAgain	בחן תנינות
+ZoteroUiText.ZoteroFieldAccessDate	זמן מעלא
+ZoteroUiText.ZoteroFieldIssue	מנינא
+ZoteroUiText.ZoteroFieldPages	דפיא
+ZoteroUiText.ZoteroFieldPublisher	מהכרזא
+ZoteroUiText.ZoteroFieldPublisherPlace	אתר מפקא
+ZoteroUiText.ZoteroFieldSeries	שלשלתא
+ZoteroUiText.ZoteroFieldSeriesNumber	מנין בשלשלתא
+ZoteroUiText.ZoteroFieldVolume	כרכא
 ZoteroUiText.ZoteroStatusChecking	בעה Zotero בחשובא דנה…
 ZoteroUiText.ZoteroStatusAvailable	Zotero עבד, ובית ספריה מתקרא.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero לא עבד בחשובא דנה.

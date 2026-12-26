@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Mtindo huu haufafanui bibliog
 ReferenceUiText.CitationStylePreviewFailed	Hakikisho halikuweza kuonyeshwa: {0}
 ReferenceUiText.CitationStyleUse	Tumia mtindo
 ReferenceUiText.CitationStyleChanged	Mtindo wa manukuu wa mradi sasa ni {0}. Maandishi ya manukuu kitabuni hayajabadilishwa.
+ReferenceUiText.ReferenceImportCompletes	Tayari ipo hapa bila maelezo ya uchapishaji, itakamilishwa kutoka kwenye faili: {0}.
 ReferenceUiText.RefreshCitationsIntro	Huumbiza tena manukuu yaliyotengenezwa na BookProof na bibliografia iliyotengenezwa kwa {0} ({1}), katika mfuatano wa sasa wa usomaji wa kitabu, ili nambari, mahali na viambishi tamati vya miaka vifuate kitabu. Maandishi ya manukuu yaliyounganishwa na manukuu yaliyotengenezwa uliyoyahariri hubaki kama yalivyoandikwa. Hakuna kinachobadilika hadi utekeleze, na hiyo ni hatua moja inayoweza kutenduliwa.
 ReferenceUiText.RefreshCitationsSummary	Mabadiliko: {0}; hati: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Manukuu na bibliografia iliyotengenezwa tayari vinalingana na mtindo wa mradi na mfuatano wa usomaji wa kitabu.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Skimu ya marejeleo haijafafanuliwa t
 ReferencesErrors.ReferenceSystemsChanged	Mifumo ya marejeleo imebadilika. Ifungue tena kisha ujaribu tena.
 ReferencesErrors.SelectExistingCitationText	Chagua maandishi ya nukuu ndani ya aya moja, bila kugawa tagi.
 ReferencesErrors.SelectQuotationText	Chagua maandishi ya kunukuu katika hati ya Marekebisho iliyomo katika mfuatano wa usomaji, bila kugawa tagi.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Mradi huu una data ya manukuu ya BookProof mpya zaidi (umbizo {0}; toleo hili husoma hadi {1}). Ili kulinda data hiyo, mradi haukufunguliwa wala kubadilishwa. Ufungue katika BookProof mpya zaidi.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Mifumo ya marejeleo ya mradi inatumia toleo la umbizo {0}; BookProof hii husoma toleo {1}. Fungua mradi katika BookProof mpya zaidi.
 ReferencesErrors.ReferenceParallelSameWork	Usambamba huunganisha vifungu vya kazi mbili tofauti. Kwa skimu mbili za kazi moja, thibitisha ulandanifu badala yake.
 ReviewEngineErrors.ReviewBatchIsStale	Kundi la ukaguzi lililoidhinishwa limebadilika. Hakiki tena mawanda yake ya sasa.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API ya wavuti ya Zotero haifikiki. Angalia muu
 ZoteroUiText.ZoteroConnect	Unganisha
 ZoteroUiText.ZoteroDisconnect	Tenganisha
 ZoteroUiText.ZoteroCheckAgain	Angalia tena
+ZoteroUiText.ZoteroFieldAccessDate	tarehe ya kufikia
+ZoteroUiText.ZoteroFieldIssue	toleo
+ZoteroUiText.ZoteroFieldPages	kurasa
+ZoteroUiText.ZoteroFieldPublisher	mchapishaji
+ZoteroUiText.ZoteroFieldPublisherPlace	mahali pa uchapishaji
+ZoteroUiText.ZoteroFieldSeries	mfululizo
+ZoteroUiText.ZoteroFieldSeriesNumber	nambari katika mfululizo
+ZoteroUiText.ZoteroFieldVolume	juzuu
 ZoteroUiText.ZoteroStatusChecking	Inatafuta Zotero kwenye kompyuta hii…
 ZoteroUiText.ZoteroStatusAvailable	Zotero inaendeshwa na maktaba yake inaweza kusomwa.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero haiendeshwi kwenye kompyuta hii.

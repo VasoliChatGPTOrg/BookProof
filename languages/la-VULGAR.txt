@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Istu istilu non definit bibli
 ReferenceUiText.CitationStylePreviewFailed	Illa previsione non se potet facere: {0}
 ReferenceUiText.CitationStyleUse	Usare istilu
 ReferenceUiText.CitationStyleChanged	Illu istilu de citatione de illu proiectu ora est {0}. Illu testu de illas citationes in illu libru non est mutatu.
+ReferenceUiText.ReferenceImportCompletes	Iam est eccu hic sine detalios de editione, se complet de illu documentu: {0}.
 ReferenceUiText.RefreshCitationsIntro	Format de novo illas citationes que BookProof abet generatas et illa bibliografia generata in {0} ({1}), in illu ordine de lectura presente de illu libru; per istu suos numeros, suas positiones et suas letteras depost illu annu sequent illu libru. Illu testu de citationes ligatas et illas citationes generatas que tu abes emendatas remanent como sunt iscriptos. Nulla re se mutat ante que applicas illa relectura, qui est una sola emendatione qui se potet disfacere.
 ReferenceUiText.RefreshCitationsSummary	Mutationes: {0}; documentos: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Illas citationes et illa bibliografia generatas ia concordant con illu istilu de illu proiectu et con illu ordine de lectura de illu libru.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Illu ischema de referentia non est p
 ReferencesErrors.ReferenceSystemsChanged	Illos sistemas de referentia fuerunt mutatos. Aperi illos de novo et tenta de novo.
 ReferencesErrors.SelectExistingCitationText	Selige illu testu de illa citatione intus in unu paragrafu, sine dividere una tessera.
 ReferencesErrors.SelectQuotationText	Selige illu testu de citare in unu documentu de illa Revisione qui est in illu ordine de lectura, sine dividere una tessera.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Istu proiectu abet datos de citationes de unu BookProof plus novu (forma {0}; ista versione legit usque ad {1}). Per salvare illos datos, illu proiectu non est apertu nec mutatu. Aperi illu in unu BookProof plus novu.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Illos sistemas de referentia de illu proiectu usant illa versione de formatu {0}; istu BookProof leget illa versione {1}. Aperi illu proiectu in unu BookProof plus novu.
 ReferencesErrors.ReferenceParallelSameWork	Unu parallelu ligat passos de duas operas differentes. Pro duos ischemas de una opera confirma una correspondentia.
 ReviewEngineErrors.ReviewBatchIsStale	Illu cumulu de decisiones approbatu fuit mutatu. Previde de novo suu ambitu presente.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Illa API de rete Zotero non respondet. Proba i
 ZoteroUiText.ZoteroConnect	Iungere
 ZoteroUiText.ZoteroDisconnect	Disiungere
 ZoteroUiText.ZoteroCheckAgain	Probare de novo
+ZoteroUiText.ZoteroFieldAccessDate	data de accessu
+ZoteroUiText.ZoteroFieldIssue	numeru
+ZoteroUiText.ZoteroFieldPages	paginas
+ZoteroUiText.ZoteroFieldPublisher	editore
+ZoteroUiText.ZoteroFieldPublisherPlace	locu de editione
+ZoteroUiText.ZoteroFieldSeries	serie
+ZoteroUiText.ZoteroFieldSeriesNumber	numeru in illa serie
+ZoteroUiText.ZoteroFieldVolume	volume
 ZoteroUiText.ZoteroStatusChecking	Zotero se circat in istu computatore…
 ZoteroUiText.ZoteroStatusAvailable	Zotero curret et sua biblioteca se potet legere.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero non curret in istu computatore.

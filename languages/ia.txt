@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Iste stilo non defini un bibl
 ReferenceUiText.CitationStylePreviewFailed	Le previsualisation non poteva esser rendite: {0}
 ReferenceUiText.CitationStyleUse	Usar stilo
 ReferenceUiText.CitationStyleChanged	Le stilo de citation del projecto es ora {0}. Le texto del citationes in le libro non ha cambiate.
+ReferenceUiText.ReferenceImportCompletes	Jam hic sin detalios de publication, a completar ab le file: {0}.
 ReferenceUiText.RefreshCitationsIntro	Rende de novo in {0} ({1}) le citationes que BookProof ha generate e le bibliographia generate, in le ordine de lectura actual del libro, assi que lor numeros, positiones e suffixos de anno seque le libro. Le texto de citationes ligate e le citationes generate que vos ha modificate remane como scribite. Nihil cambia ante que vos applica le refrescamento, que es un sol modification que Disfacer annulla.
 ReferenceUiText.RefreshCitationsSummary	Cambiamentos: {0}; documentos: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Le citationes e le bibliographia generate jam corresponde al stilo del projecto e al ordine de lectura del libro.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Le schema de referentia non es plus 
 ReferencesErrors.ReferenceSystemsChanged	Le systemas de referentia ha cambiate. Reaperi los e proba de novo.
 ReferencesErrors.SelectExistingCitationText	Selige le texto del citation intra un sol paragrapho, sin divider un tag.
 ReferencesErrors.SelectQuotationText	Selige le texto a citar in un documento del Revision in le ordine de lectura, sin divider un tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Iste projecto contine datos de citation de un BookProof plus nove (formato {0}; iste version lege usque a {1}). Pro proteger ille datos, le projecto non esseva aperite ni cambiate. Aperi lo in un BookProof plus nove.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Le systemas de referentia del projecto usa le version de formato {0}; iste BookProof lege le version {1}. Aperi le projecto in un BookProof plus nove.
 ReferencesErrors.ReferenceParallelSameWork	Un parallelo liga passages de duo obras differente. Pro duo schemas de un sol obra, confirma un correspondentia.
 ReviewEngineErrors.ReviewBatchIsStale	Le lot de examine approbate ha cambiate. Previsualisa de novo su ambito actual.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Le API web de Zotero non pote esser attingite.
 ZoteroUiText.ZoteroConnect	Connecter
 ZoteroUiText.ZoteroDisconnect	Disconnecter
 ZoteroUiText.ZoteroCheckAgain	Controlar de novo
+ZoteroUiText.ZoteroFieldAccessDate	data de accesso
+ZoteroUiText.ZoteroFieldIssue	numero
+ZoteroUiText.ZoteroFieldPages	paginas
+ZoteroUiText.ZoteroFieldPublisher	casa editorial
+ZoteroUiText.ZoteroFieldPublisherPlace	loco de publication
+ZoteroUiText.ZoteroFieldSeries	serie
+ZoteroUiText.ZoteroFieldSeriesNumber	numero in le serie
+ZoteroUiText.ZoteroFieldVolume	volumine
 ZoteroUiText.ZoteroStatusChecking	Cerca de Zotero in iste computator…
 ZoteroUiText.ZoteroStatusAvailable	Zotero es in execution e su bibliotheca pote esser legite.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero non es in execution in iste computator.

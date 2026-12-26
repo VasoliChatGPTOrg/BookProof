@@ -20,8 +20,8 @@ public sealed class ReferenceImportPlan
         _project = project;
         _device = device;
         _local = local;
-        Local = import.Preview( local, ct );
-        Project = project is null ? null : import.Preview( project.Library, ct );
+        Local = import.Preview( local, true, ct );
+        Project = project is null ? null : import.Preview( project.Library, true, ct );
     }
 
     public ReferenceImportPreview Local { get; }
@@ -48,14 +48,14 @@ public sealed class ReferenceImportPlan
         {
             case ReferenceImportScope.Project when _project is { IsCurrent: true } && Project is { CanImport: true }:
                 _project.Session.ChangeCitations( _project.Library, Project.Apply( _project.Library ) );
-                return Project.Added.Length;
+                return Project.Written;
             case ReferenceImportScope.Local when Local.CanImport:
                 if ( !await _device.TryReplaceAsync( _local, Local.Apply( _local ), ct ) )
                 {
                     throw new InvalidDataException( ReferenceUiText.LocalReferenceLibraryChanged );
                 }
 
-                return Local.Added.Length;
+                return Local.Written;
             default:
                 return 0;
         }

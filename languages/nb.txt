@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Denne stilen definerer ingen 
 ReferenceUiText.CitationStylePreviewFailed	Forhåndsvisningen kunne ikke gjengis: {0}
 ReferenceUiText.CitationStyleUse	Bruk stil
 ReferenceUiText.CitationStyleChanged	Prosjektets henvisningsstil er nå {0}. Henvisningsteksten i boken er uendret.
+ReferenceUiText.ReferenceImportCompletes	Finnes allerede her uten utgivelsesopplysninger og fullføres fra filen: {0}.
 ReferenceUiText.RefreshCitationsIntro	Gjengir henvisningene som BookProof har generert, og den genererte litteraturlisten på nytt i {0} ({1}), i bokens gjeldende leserekkefølge, slik at numre, plassering og årstallssuffikser følger boken. Koblet henvisningstekst og genererte henvisninger du har redigert, blir stående som skrevet. Ingenting endres før du bruker oppdateringen, som er én redigering som kan angres.
 ReferenceUiText.RefreshCitationsSummary	Endringer: {0}; dokumenter: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	De genererte henvisningene og litteraturlisten stemmer allerede med prosjektstilen og bokens leserekkefølge.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Referanseskjemaet er ikke lenger def
 ReferencesErrors.ReferenceSystemsChanged	Referansesystemene er endret. Åpne dem på nytt, og prøv igjen.
 ReferencesErrors.SelectExistingCitationText	Merk henvisningsteksten i ett avsnitt, uten å dele en tagg.
 ReferencesErrors.SelectQuotationText	Merk teksten du vil sitere, i et revisjonsdokument i leserekkefølgen, uten å dele en tagg.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Dette prosjektet inneholder siteringsdata fra en nyere BookProof (format {0}; denne versjonen leser opptil {1}). For å beskytte disse dataene ble prosjektet verken åpnet eller endret. Åpne det i en nyere BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Prosjektets referansesystemer bruker formatversjon {0}. Denne utgaven av BookProof leser versjon {1}. Åpne prosjektet i en nyere BookProof.
 ReferencesErrors.ReferenceParallelSameWork	En parallell knytter sammen tekststeder i to forskjellige verk. Bekreft et samsvar i stedet når det gjelder to skjemaer for ett verk.
 ReviewEngineErrors.ReviewBatchIsStale	Den godkjente gjennomgangsbunken er endret. Forhåndsvis det gjeldende omfanget på nytt.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Får ikke kontakt med Zotero web-API. Kontroll
 ZoteroUiText.ZoteroConnect	Koble til
 ZoteroUiText.ZoteroDisconnect	Koble fra
 ZoteroUiText.ZoteroCheckAgain	Kontroller igjen
+ZoteroUiText.ZoteroFieldAccessDate	besøksdato
+ZoteroUiText.ZoteroFieldIssue	nummer
+ZoteroUiText.ZoteroFieldPages	sider
+ZoteroUiText.ZoteroFieldPublisher	forlag
+ZoteroUiText.ZoteroFieldPublisherPlace	utgivelsessted
+ZoteroUiText.ZoteroFieldSeries	serie
+ZoteroUiText.ZoteroFieldSeriesNumber	nummer i serien
+ZoteroUiText.ZoteroFieldVolume	bind
 ZoteroUiText.ZoteroStatusChecking	Leter etter Zotero på denne datamaskinen…
 ZoteroUiText.ZoteroStatusAvailable	Zotero kjører, og biblioteket kan leses.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero kjører ikke på denne datamaskinen.

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	इस शैली में
 ReferenceUiText.CitationStylePreviewFailed	पूर्वावलोकन नहीं बनाया जा सका: {0}
 ReferenceUiText.CitationStyleUse	शैली का उपयोग करें
 ReferenceUiText.CitationStyleChanged	प्रोजेक्ट की उद्धरण शैली अब {0} है। पुस्तक में उद्धरणों का पाठ नहीं बदला।
+ReferenceUiText.ReferenceImportCompletes	प्रकाशन विवरण के बिना पहले से यहाँ है, फ़ाइल से पूरा किया जाएगा: {0}।
 ReferenceUiText.RefreshCitationsIntro	BookProof के बनाए उद्धरणों और ग्रंथसूची को {0} ({1}) में, पुस्तक के वर्तमान पठन क्रम के अनुसार फिर से बनाता है, ताकि उनकी संख्याएँ, स्थान और वर्ष-प्रत्यय पुस्तक से मेल खाएँ। लिंक किए गए उद्धरणों का पाठ और आपके संपादित किए बनाए गए उद्धरण जैसे लिखे हैं वैसे ही रहते हैं। जब तक आप रीफ़्रेश लागू नहीं करते, कुछ नहीं बदलता; यह एक ही पूर्ववत करने योग्य संपादन है।
 ReferenceUiText.RefreshCitationsSummary	परिवर्तन: {0}; दस्तावेज़: {1}।
 ReferenceUiText.RefreshCitationsUpToDate	बनाए गए उद्धरण और ग्रंथसूची पहले से प्रोजेक्ट शैली और पुस्तक के पठन क्रम से मेल खाते हैं।
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	यह संदर्भ स्क�
 ReferencesErrors.ReferenceSystemsChanged	संदर्भ प्रणालियाँ बदल गई हैं। उन्हें दोबारा खोलें और फिर से प्रयास करें।
 ReferencesErrors.SelectExistingCitationText	उद्धरण का पाठ एक ही अनुच्छेद के भीतर चुनें, किसी टैग को तोड़े बिना।
 ReferencesErrors.SelectQuotationText	उद्धृत किया जाने वाला पाठ पठन क्रम के किसी संशोधित दस्तावेज़ में चुनें, किसी टैग को तोड़े बिना।
+ReferencesErrors.UnsupportedCitationLibraryVersion	इस प्रोजेक्ट में नए BookProof का उद्धरण डेटा है (फ़ॉर्मैट {0}; यह संस्करण {1} तक पढ़ता है)। उस डेटा की सुरक्षा के लिए प्रोजेक्ट न खोला गया, न बदला गया। इसे नए BookProof में खोलें।
 ReferencesErrors.UnsupportedReferenceSystemsVersion	प्रोजेक्ट की संदर्भ प्रणालियाँ फ़ॉर्मेट वर्शन {0} में हैं; यह BookProof वर्शन {1} पढ़ता है। प्रोजेक्ट को नए BookProof में खोलें।
 ReferencesErrors.ReferenceParallelSameWork	समानांतर संबंध दो अलग रचनाओं के अंश जोड़ता है। एक ही रचना की दो स्कीमों के लिए संगति की पुष्टि करें।
 ReviewEngineErrors.ReviewBatchIsStale	स्वीकृत समीक्षा बैच बदल गया है। उसके वर्तमान दायरे का फिर से पूर्वावलोकन करें।
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero वेब API तक नहीं प�
 ZoteroUiText.ZoteroConnect	कनेक्ट करें
 ZoteroUiText.ZoteroDisconnect	डिस्कनेक्ट करें
 ZoteroUiText.ZoteroCheckAgain	फिर से जाँचें
+ZoteroUiText.ZoteroFieldAccessDate	देखने की तारीख़
+ZoteroUiText.ZoteroFieldIssue	अंक
+ZoteroUiText.ZoteroFieldPages	पृष्ठ
+ZoteroUiText.ZoteroFieldPublisher	प्रकाशक
+ZoteroUiText.ZoteroFieldPublisherPlace	प्रकाशन स्थान
+ZoteroUiText.ZoteroFieldSeries	शृंखला
+ZoteroUiText.ZoteroFieldSeriesNumber	शृंखला में क्रमांक
+ZoteroUiText.ZoteroFieldVolume	खंड
 ZoteroUiText.ZoteroStatusChecking	इस कंप्यूटर पर Zotero ढूँढा जा रहा है…
 ZoteroUiText.ZoteroStatusAvailable	Zotero चल रहा है और उसकी लाइब्रेरी पढ़ी जा सकती है।
 ZoteroUiText.ZoteroStatusNotRunning	इस कंप्यूटर पर Zotero नहीं चल रहा है।

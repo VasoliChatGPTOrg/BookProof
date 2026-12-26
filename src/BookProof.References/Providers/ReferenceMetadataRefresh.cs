@@ -116,6 +116,14 @@ public sealed class ReferenceMetadataRefresh
                 : new( saved, ReferenceMetadataStatus.Missing );
         }
 
+        // The provider does not know the details of a newer BookProof either; replacing the snapshot must not delete them.
+        current = current with
+        {
+            Metadata = current.Metadata with
+            {
+                Unknown = saved.Metadata.Unknown
+            }
+        };
         ImmutableArray<string> fields = [ .. Differences( saved, current ) ];
         return new( saved, fields.IsEmpty ? ReferenceMetadataStatus.Unchanged : ReferenceMetadataStatus.Changed, current, fields );
     }
@@ -135,6 +143,7 @@ public sealed class ReferenceMetadataRefresh
             ( nameof( BibliographicMetadata.Issn ), before.Issn == after.Issn ),
             ( nameof( BibliographicMetadata.Language ), before.Language == after.Language ),
             ( nameof( BibliographicMetadata.Container ), before.Container == after.Container ),
+            .. BibliographicMetadata.Publication.Select( field => ( field.Name, field.Read( before ) == field.Read( after ) ) ),
             ( nameof( BibliographicMetadata.Creators ), before.Creators.SequenceEqual( after.Creators ) ),
             ( nameof( BibliographicItem.Version ), saved.Version == current.Version )
         ];

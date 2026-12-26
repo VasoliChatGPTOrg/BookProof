@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Deze stijl definieert geen bi
 ReferenceUiText.CitationStylePreviewFailed	Het voorbeeld kan niet worden weergegeven: {0}
 ReferenceUiText.CitationStyleUse	Stijl gebruiken
 ReferenceUiText.CitationStyleChanged	De citatiestijl van het project is nu {0}. De citatietekst in het boek is ongewijzigd.
+ReferenceUiText.ReferenceImportCompletes	Staat hier al zonder publicatiegegevens en wordt aangevuld vanuit het bestand: {0}.
 ReferenceUiText.RefreshCitationsIntro	Geeft de door BookProof gegenereerde citaties en de gegenereerde bibliografie opnieuw weer in {0} ({1}), in de huidige leesvolgorde van het boek, zodat de nummers, posities en jaarachtervoegsels het boek volgen. Gekoppelde citatietekst en gegenereerde citaties die u hebt bewerkt, blijven zoals ze zijn geschreven. Er verandert niets totdat u de vernieuwing toepast; dat is één bewerking die u ongedaan kunt maken.
 ReferenceUiText.RefreshCitationsSummary	Wijzigingen: {0}; documenten: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	De gegenereerde citaties en bibliografie komen al overeen met de projectstijl en de leesvolgorde van het boek.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Het verwijzingsschema is niet meer g
 ReferencesErrors.ReferenceSystemsChanged	De verwijzingssystemen zijn gewijzigd. Open ze opnieuw en probeer het nogmaals.
 ReferencesErrors.SelectExistingCitationText	Selecteer de citatietekst binnen één alinea, zonder een tag te splitsen.
 ReferencesErrors.SelectQuotationText	Selecteer de tekst die u wilt citeren in een revisiedocument uit de leesvolgorde, zonder een tag te splitsen.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Dit project bevat citatiegegevens van een nieuwere BookProof (indeling {0}; deze versie leest tot en met {1}). Om die gegevens te beschermen is het project niet geopend of gewijzigd. Open het in een nieuwere BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	De verwijzingssystemen van het project gebruiken indelingsversie {0}; deze BookProof leest versie {1}. Open het project in een nieuwere BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Een parallelplaats verbindt passages van twee verschillende werken. Bevestig voor twee schema’s van één werk een overeenstemming.
 ReviewEngineErrors.ReviewBatchIsStale	De goedgekeurde beoordelingsbatch is gewijzigd. Bekijk het voorbeeld van het huidige bereik opnieuw.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	De Zotero-web-API is niet bereikbaar. Controle
 ZoteroUiText.ZoteroConnect	Verbinden
 ZoteroUiText.ZoteroDisconnect	Verbinding verbreken
 ZoteroUiText.ZoteroCheckAgain	Opnieuw controleren
+ZoteroUiText.ZoteroFieldAccessDate	datum van raadpleging
+ZoteroUiText.ZoteroFieldIssue	nummer
+ZoteroUiText.ZoteroFieldPages	pagina’s
+ZoteroUiText.ZoteroFieldPublisher	uitgever
+ZoteroUiText.ZoteroFieldPublisherPlace	plaats van uitgave
+ZoteroUiText.ZoteroFieldSeries	reeks
+ZoteroUiText.ZoteroFieldSeriesNumber	nummer in de reeks
+ZoteroUiText.ZoteroFieldVolume	deel
 ZoteroUiText.ZoteroStatusChecking	Zotero wordt op deze computer gezocht…
 ZoteroUiText.ZoteroStatusAvailable	Zotero is actief en de bibliotheek kan worden gelezen.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero is niet actief op deze computer.

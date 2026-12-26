@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ఈ శైలి గ్రం
 ReferenceUiText.CitationStylePreviewFailed	ప్రివ్యూను రూపొందించడం సాధ్యం కాలేదు: {0}
 ReferenceUiText.CitationStyleUse	శైలిని ఉపయోగించు
 ReferenceUiText.CitationStyleChanged	ప్రాజెక్ట్ అనులేఖన శైలి ఇప్పుడు {0}. పుస్తకంలోని అనులేఖనాల టెక్స్ట్ మారలేదు.
+ReferenceUiText.ReferenceImportCompletes	ప్రచురణ వివరాలు లేకుండా ఇప్పటికే ఇక్కడ ఉంది, ఫైల్ నుండి పూర్తి చేయబడుతుంది: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof రూపొందించిన అనులేఖనాలను, గ్రంథసూచిని {0} ({1})లో, పుస్తకం ప్రస్తుత పఠన క్రమంలో మళ్లీ రూపొందిస్తుంది; దీంతో వాటి సంఖ్యలు, స్థానాలు, సంవత్సర ప్రత్యయాలు పుస్తకాన్ని అనుసరిస్తాయి. లింక్ చేసిన అనులేఖనాల టెక్స్ట్, మీరు సవరించిన రూపొందించిన అనులేఖనాలు రాసినట్లే ఉంటాయి. రిఫ్రెష్‌ను వర్తింపజేసే వరకు ఏదీ మారదు; అది చర్యరద్దు చేయగల ఒకే సవరణ.
 ReferenceUiText.RefreshCitationsSummary	మార్పులు: {0}; పత్రాలు: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	రూపొందించిన అనులేఖనాలు, గ్రంథసూచి ఇప్పటికే ప్రాజెక్ట్ శైలికి, పుస్తక పఠన క్రమానికి సరిపోతున్నాయి.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	ఈ రిఫరెన్స్ స�
 ReferencesErrors.ReferenceSystemsChanged	రిఫరెన్స్ వ్యవస్థలు మారాయి. వాటిని మళ్లీ తెరిచి, మళ్లీ ప్రయత్నించండి.
 ReferencesErrors.SelectExistingCitationText	ట్యాగ్‌ను విడదీయకుండా, ఒకే పేరా లోపలి అనులేఖన టెక్స్ట్‌ను ఎంచుకోండి.
 ReferencesErrors.SelectQuotationText	ఉల్లేఖించాల్సిన టెక్స్ట్‌ను, ట్యాగ్‌ను విడదీయకుండా, పఠన క్రమంలోని సవరణ ప్రతి పత్రంలో ఎంచుకోండి.
+ReferencesErrors.UnsupportedCitationLibraryVersion	ఈ ప్రాజెక్ట్‌లో కొత్త BookProof యొక్క ఉల్లేఖన డేటా ఉంది (ఫార్మాట్ {0}; ఈ వెర్షన్ {1} వరకు చదువుతుంది). ఆ డేటాను కాపాడటానికి ప్రాజెక్ట్ తెరవబడలేదు, మార్చబడలేదు. దాన్ని కొత్త BookProofలో తెరవండి.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	ప్రాజెక్ట్ రిఫరెన్స్ వ్యవస్థల ఫార్మాట్ వెర్షన్ {0}; ఈ BookProof చదివేది వెర్షన్ {1}. ప్రాజెక్ట్‌ను మరింత కొత్త BookProofలో తెరవండి.
 ReferencesErrors.ReferenceParallelSameWork	సమాంతరం రెండు వేర్వేరు రచనల పాఠ్యభాగాలను కలుపుతుంది. రెండు స్కీమ్‌లూ ఒకే రచనకు చెందినవైతే, సమాంతరం కాకుండా అనురూపతను నిర్ధారించండి.
 ReviewEngineErrors.ReviewBatchIsStale	ఆమోదించిన సమీక్ష బ్యాచ్ మారింది. దాని ప్రస్తుత పరిధి ప్రివ్యూను మళ్లీ చూడండి.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero వెబ్ APIని చేరుక�
 ZoteroUiText.ZoteroConnect	కనెక్ట్ చేయి
 ZoteroUiText.ZoteroDisconnect	డిస్‌కనెక్ట్ చేయి
 ZoteroUiText.ZoteroCheckAgain	మళ్లీ తనిఖీ చేయి
+ZoteroUiText.ZoteroFieldAccessDate	చూసిన తేదీ
+ZoteroUiText.ZoteroFieldIssue	సంచిక
+ZoteroUiText.ZoteroFieldPages	పేజీలు
+ZoteroUiText.ZoteroFieldPublisher	ప్రచురణకర్త
+ZoteroUiText.ZoteroFieldPublisherPlace	ప్రచురణ స్థలం
+ZoteroUiText.ZoteroFieldSeries	సిరీస్
+ZoteroUiText.ZoteroFieldSeriesNumber	సిరీస్‌లో సంఖ్య
+ZoteroUiText.ZoteroFieldVolume	సంపుటి
 ZoteroUiText.ZoteroStatusChecking	ఈ కంప్యూటర్‌లో Zotero కోసం చూస్తోంది…
 ZoteroUiText.ZoteroStatusAvailable	Zotero నడుస్తోంది, దాని లైబ్రరీని చదవవచ్చు.
 ZoteroUiText.ZoteroStatusNotRunning	ఈ కంప్యూటర్‌లో Zotero నడవడం లేదు.

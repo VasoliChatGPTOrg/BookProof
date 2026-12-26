@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	lo vi tarmi cu skicu no krasi
 ReferenceUiText.CitationStylePreviewFailed	na ka'e cupra lo purja'o .i {0}
 ReferenceUiText.CitationStyleUse	pilno lo tarmi
 ReferenceUiText.CitationStyleChanged	lo selgu'a sitna tarmi ca du la'o gy. {0} .gy. .i lo sitna lerpoi ne'i lo cukta pu na cenba
+ReferenceUiText.ReferenceImportCompletes	ba'o zvati ti secau lo datni be lo nu gubgau .i ba se mulgau fi lo datnyvei .i {0}
 ReferenceUiText.RefreshCitationsIntro	krefu cupra lo nu sitna poi la'o gy. BookProof .gy. pu zbasu ke'a ku'o .e lo se zbasu krasi liste tai la'o gy. {0} .gy. to la'o gy. {1} .gy. toi ja'i lo cabna tcidu porsi be lo cukta .i se ki'u bo lo namcu .e lo stuzi .e lo nanca lerfu pe lo nu sitna cu mapti lo cukta .i lo se jongau sitna lerpoi .e lo se zbasu nu sitna poi do pu gafygau ke'a cu stali .i no da cenba pu lo nu do pilno lo nu ningau .i lo nu ningau cu pamei gi'e ka'e se tolgau
 ReferenceUiText.RefreshCitationsSummary	{0} nuncne ne'i {1} selci'a
 ReferenceUiText.RefreshCitationsUpToDate	lo se zbasu nu sitna .e lo se zbasu krasi liste ca mapti lo selgu'a tarmi .e lo tcidu porsi be lo cukta
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	lo judri ciste na ca zasti ne'i lo v
 ReferencesErrors.ReferenceSystemsChanged	lo judri ciste pu cenba .i ko krefu kargau ri gi'e krefu troci
 ReferencesErrors.SelectExistingCitationText	ko cuxna lo sitna lerpoi ne'i pa jufpoi gi'e na fendi lo tcita
 ReferencesErrors.SelectQuotationText	ko cuxna lo se sitna lerpoi ne'i lo selci'a pe lo gafcku zi'e poi cmima lo tcidu porsi ku'o gi'e na fendi lo tcita
+ReferencesErrors.UnsupportedCitationLibraryVersion	lo vi selgu'a cu ponse lo datni be lo nu sitna be'o pe lo cnino zmadu la'o gy. BookProof .gy. to morna li {0} .i lo vi versiio cu tcidu fe'e pu'o li {1} toi .i mu'i lo nu bandu lo datni kei na kargau gi'e na galfi lo selgu'a .i ko kargau ri fi lo cnino zmadu la'o gy. BookProof .gy.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	lo judri ciste pe lo selgu'a cu pilno lo datni tarmi po'u la'o gy. {0} .gy. .i lo vi se farvi be la'o gy. BookProof .gy. cu tcidu la'o gy. {1} .gy. .i ko kargau lo selgu'a sepi'o lo cnino se farvi be la'o gy. BookProof .gy.
 ReferencesErrors.ReferenceParallelSameWork	lo nu panra cu srana lo lerpoi pagbu be re frica se finti .i ko birti lo nu mapti tu'a re judri ciste be pa se finti
 ReviewEngineErrors.ReviewBatchIsStale	lo se zanru pajni selcmi pu cenba .i ko krefu purja'o lo cabna kuspe
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	la'o gy. Zotero API .gy. pe lo kibro na spuda 
 ZoteroUiText.ZoteroConnect	jongau
 ZoteroUiText.ZoteroDisconnect	sepygau
 ZoteroUiText.ZoteroCheckAgain	krefu cipra
+ZoteroUiText.ZoteroFieldAccessDate	detri lo nu klama
+ZoteroUiText.ZoteroFieldIssue	se prina namcu
+ZoteroUiText.ZoteroFieldPages	papri
+ZoteroUiText.ZoteroFieldPublisher	gubgau
+ZoteroUiText.ZoteroFieldPublisherPlace	gubgau stuzi
+ZoteroUiText.ZoteroFieldSeries	cukta porsi
+ZoteroUiText.ZoteroFieldSeriesNumber	namcu pe lo cukta porsi
+ZoteroUiText.ZoteroFieldVolume	cmima cukta
 ZoteroUiText.ZoteroStatusChecking	ca sisku la'o gy. Zotero .gy. ne'i lo vi skami…
 ZoteroUiText.ZoteroStatusAvailable	la'o gy. Zotero .gy. ca gunka .i lo ckusro pe ri ka'e se tcidu
 ZoteroUiText.ZoteroStatusNotRunning	la'o gy. Zotero .gy. na ca gunka ne'i lo vi skami

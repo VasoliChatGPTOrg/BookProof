@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Kiểu này không định ng
 ReferenceUiText.CitationStylePreviewFailed	Không kết xuất được bản xem trước: {0}
 ReferenceUiText.CitationStyleUse	Dùng kiểu
 ReferenceUiText.CitationStyleChanged	Kiểu trích dẫn của dự án bây giờ là {0}. Văn bản trích dẫn trong sách không thay đổi.
+ReferenceUiText.ReferenceImportCompletes	Đã có ở đây nhưng thiếu chi tiết xuất bản, sẽ được bổ sung từ tệp: {0}.
 ReferenceUiText.RefreshCitationsIntro	Kết xuất lại các trích dẫn do BookProof tạo và danh mục tham khảo đã tạo theo {0} ({1}), theo thứ tự đọc hiện tại của sách, để số, vị trí và hậu tố năm của chúng khớp với sách. Văn bản trích dẫn đã liên kết và các trích dẫn đã tạo mà bạn chỉnh sửa giữ nguyên như đã viết. Không có gì thay đổi cho đến khi bạn áp dụng việc làm mới, vốn là một chỉnh sửa có thể hoàn tác.
 ReferenceUiText.RefreshCitationsSummary	Thay đổi: {0}; tài liệu: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Các trích dẫn và danh mục tham khảo đã tạo đã khớp với kiểu của dự án và thứ tự đọc của sách.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Lược đồ tham chiếu không c�
 ReferencesErrors.ReferenceSystemsChanged	Hệ thống tham chiếu đã thay đổi. Hãy mở lại và thử lại.
 ReferencesErrors.SelectExistingCitationText	Chọn văn bản trích dẫn trong một đoạn văn, không cắt ngang thẻ.
 ReferencesErrors.SelectQuotationText	Chọn văn bản cần trích trong một tài liệu của bản hiệu đính thuộc thứ tự đọc, không cắt ngang thẻ.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Dự án này chứa dữ liệu trích dẫn của BookProof mới hơn (định dạng {0}; phiên bản này đọc được đến {1}). Để bảo vệ dữ liệu đó, dự án không được mở hay thay đổi. Hãy mở nó bằng BookProof mới hơn.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Hệ thống tham chiếu của dự án dùng phiên bản định dạng {0}; bản BookProof này đọc phiên bản {1}. Hãy mở dự án bằng BookProof mới hơn.
 ReferencesErrors.ReferenceParallelSameWork	Quan hệ song song nối các đoạn của hai tác phẩm khác nhau. Với hai lược đồ của cùng một tác phẩm, hãy xác nhận quan hệ tương ứng.
 ReviewEngineErrors.ReviewBatchIsStale	Loạt duyệt đã chấp thuận đã thay đổi. Hãy xem trước lại phạm vi hiện tại của nó.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Không thể kết nối tới API web Zotero.
 ZoteroUiText.ZoteroConnect	Kết nối
 ZoteroUiText.ZoteroDisconnect	Ngắt kết nối
 ZoteroUiText.ZoteroCheckAgain	Kiểm tra lại
+ZoteroUiText.ZoteroFieldAccessDate	ngày truy cập
+ZoteroUiText.ZoteroFieldIssue	số
+ZoteroUiText.ZoteroFieldPages	trang
+ZoteroUiText.ZoteroFieldPublisher	nhà xuất bản
+ZoteroUiText.ZoteroFieldPublisherPlace	nơi xuất bản
+ZoteroUiText.ZoteroFieldSeries	bộ sách
+ZoteroUiText.ZoteroFieldSeriesNumber	số trong bộ sách
+ZoteroUiText.ZoteroFieldVolume	tập
 ZoteroUiText.ZoteroStatusChecking	Đang tìm Zotero trên máy tính này…
 ZoteroUiText.ZoteroStatusAvailable	Zotero đang chạy và có thể đọc thư viện của nó.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero không chạy trên máy tính này.

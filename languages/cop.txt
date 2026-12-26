@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ⲡⲉⲓⲥⲙⲟⲧ ⲧⲱ�
 ReferenceUiText.CitationStylePreviewFailed	ⲙⲡⲟⲩϣⲧⲁⲙⲓⲟ ⲙⲡϣⲣⲡⲛⲁⲩ: {0}
 ReferenceUiText.CitationStyleUse	ⲭⲣⲱ ⲙⲡⲉⲥⲙⲟⲧ
 ReferenceUiText.CitationStyleChanged	ⲡⲉⲥⲙⲟⲧ ⲙⲙⲛⲧⲙⲛⲧⲣⲉ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ ⲧⲉⲛⲟⲩ ⲡⲉ {0}. ⲙⲡⲉ ⲡⲉⲥϩⲁⲓ ⲛⲙⲙⲛⲧⲙⲛⲧⲣⲉ ϣⲓⲃⲉ ϩⲙ ⲡϫⲱⲱⲙⲉ.
+ReferenceUiText.ReferenceImportCompletes	ϥϣⲟⲟⲡ ⲙⲡⲉⲓⲙⲁ ⲁϫⲛ ⲛⲉϩⲃⲏⲩⲉ ⲛⲧⲉⲕⲇⲟⲥⲓⲥ, ⲥⲉⲛⲁϫⲟⲕϥ ⲉⲃⲟⲗ ϩⲙ ⲡϫⲱⲱⲙⲉ: {0}.
 ReferenceUiText.RefreshCitationsIntro	ϥⲥϩⲁⲓ ⲛⲕⲉⲥⲟⲡ ⲛⲙⲙⲛⲧⲙⲛⲧⲣⲉ ⲉⲛⲧⲁ BookProof ⲧⲁⲙⲓⲟⲟⲩ ⲙⲛ ⲡⲕⲁⲧⲁⲗⲟⲅⲟⲥ ⲛϫⲱⲱⲙⲉ ⲉⲛⲧⲁⲩⲧⲁⲙⲓⲟϥ, ϩⲙ ⲡⲉⲥⲙⲟⲧ {0} ({1}), ⲕⲁⲧⲁ ⲧⲧⲁⲝⲓⲥ ⲛⲱϣ ⲛⲧⲉⲛⲟⲩ ⲙⲡϫⲱⲱⲙⲉ, ϫⲉⲕⲁⲥ ⲉⲣⲉ ⲛⲉⲩⲏⲡⲉ, ⲛⲉⲩⲙⲁ ⲙⲛ ⲛⲅⲣⲁⲙⲙⲁ ⲉⲧⲟⲩⲏϩ ⲉⲧⲣⲟⲙⲡⲉ ⲟⲩⲱϩ ⲛⲥⲁ ⲡϫⲱⲱⲙⲉ. ⲡⲉⲥϩⲁⲓ ⲛⲙⲙⲛⲧⲙⲛⲧⲣⲉ ⲉⲧⲙⲏⲣ ⲙⲛ ⲛⲉⲛⲧⲁⲕⲥⲙⲛⲧⲟⲩ ϭⲱ ⲛⲑⲉ ⲉⲧⲟⲩⲥⲏϩ ⲙⲙⲟⲥ. ⲙⲛ ⲗⲁⲁⲩ ϣⲓⲃⲉ ϣⲁⲛⲧⲕⲧⲁϫⲣⲟ ⲙⲡⲣⲃⲣⲣⲉ ϩⲛ ⲟⲩⲥⲟⲡ ⲛⲟⲩⲱⲧ. ϣⲁⲣⲉ “ⲃⲱⲗ ⲉⲃⲟⲗ” ⲕⲧⲟϥ ⲉⲡⲁϩⲟⲩ.
 ReferenceUiText.RefreshCitationsSummary	ⲛϣⲓⲃⲉ: {0}. ⲛⲉⲅⲅⲣⲁⲫⲟⲛ: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	ⲙⲙⲛⲧⲙⲛⲧⲣⲉ ⲉⲛⲧⲁⲩⲧⲁⲙⲓⲟⲟⲩ ⲙⲛ ⲡⲕⲁⲧⲁⲗⲟⲅⲟⲥ ⲛϫⲱⲱⲙⲉ ⲧⲱⲙⲛⲧ ϫⲓⲛ ϣⲟⲣⲡ ⲉⲡⲉⲥⲙⲟⲧ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ ⲙⲛ ⲧⲧⲁⲝⲓⲥ ⲛⲱϣ ⲙⲡϫⲱⲱⲙⲉ.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	ⲧⲙⲉⲑⲟⲇⲟⲥ ⲛⲁⲛ�
 ReferencesErrors.ReferenceSystemsChanged	ⲁ ⲛⲥⲩⲥⲧⲏⲙⲁ ⲛⲁⲛⲁⲫⲟⲣⲁ ϣⲓⲃⲉ. ⲟⲩⲱⲛ ⲙⲙⲟⲟⲩ ⲛⲕⲉⲥⲟⲡ ⲛⲅϫⲱⲛⲧ.
 ReferencesErrors.SelectExistingCitationText	ⲥⲱⲧⲡ ⲙⲡⲉⲥϩⲁⲓ ⲛⲧⲙⲛⲧⲙⲛⲧⲣⲉ ϩⲛ ⲟⲩⲡⲁⲣⲁⲅⲣⲁⲫⲟⲥ ⲛⲟⲩⲱⲧ, ⲁϫⲛ ⲡⲱϣ ⲛⲟⲩⲥⲫⲣⲁⲅⲓⲥ.
 ReferencesErrors.SelectQuotationText	ⲥⲱⲧⲡ ⲙⲡⲉⲥϩⲁⲓ ⲉⲧⲕⲛⲁⲧⲁⲩⲟϥ ϩⲛ ⲟⲩⲉⲅⲅⲣⲁⲫⲟⲛ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ϩⲛ ⲧⲧⲁⲝⲓⲥ ⲛⲱϣ, ⲁϫⲛ ⲡⲱϣ ⲛⲟⲩⲥⲫⲣⲁⲅⲓⲥ.
+ReferencesErrors.UnsupportedCitationLibraryVersion	ⲧⲉⲓⲡⲣⲟⲑⲉⲥⲓⲥ ⲟⲩⲛⲧⲥ ⲛⲉϩⲃⲏⲩⲉ ⲙⲙⲛⲧⲙⲛⲧⲣⲉ ⲛⲟⲩBookProof ⲛⲃⲣⲣⲉ (ⲥⲙⲟⲧ {0}; ⲡⲁⲓ ⲱϣ ϣⲁ {1}). ⲉϩⲁⲣⲉϩ ⲉⲛⲉϩⲃⲏⲩⲉ ⲉⲧⲙⲙⲁⲩ ⲙⲡⲟⲩⲟⲩⲱⲛ ⲟⲩⲇⲉ ⲙⲡⲟⲩϣⲓⲃⲉ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ. ⲟⲩⲱⲛ ⲙⲙⲟⲥ ϩⲛ ⲟⲩBookProof ⲛⲃⲣⲣⲉ.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	ⲛⲥⲩⲥⲧⲏⲙⲁ ⲛⲁⲛⲁⲫⲟⲣⲁ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ ⲥⲏϩ ϩⲛ ⲧⲉⲕⲇⲟⲥⲓⲥ {0}. ⲡⲉⲓ-BookProof ϥⲱϣ ⲛⲧⲉⲕⲇⲟⲥⲓⲥ {1}. ⲟⲩⲱⲛ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ ϩⲛ ⲟⲩ-BookProof ⲉϥⲟ ⲛⲃⲣⲣⲉ ⲉⲡⲁⲓ.
 ReferencesErrors.ReferenceParallelSameWork	ϣⲁⲣⲉ ⲟⲩⲡⲁⲣⲁⲗⲗⲏⲗⲟⲛ ⲙⲟⲩⲣ ⲛϩⲉⲛⲥϩⲁⲓ ⲛⲥⲩⲅⲅⲣⲁⲙⲙⲁ ⲥⲛⲁⲩ ⲉⲩϣⲟⲃⲉ. ⲉⲧⲃⲉ ⲙⲉⲑⲟⲇⲟⲥ ⲥⲛⲧⲉ ⲛⲟⲩⲥⲩⲅⲅⲣⲁⲙⲙⲁ ⲛⲟⲩⲱⲧ ⲧⲁϫⲣⲟ ⲛⲟⲩⲥⲩⲙⲫⲱⲛⲓⲁ.
 ReviewEngineErrors.ReviewBatchIsStale	ⲁ ⲡⲥⲱⲟⲩϩ ⲛϩⲁⲡ ⲉⲛⲧⲁⲩϣⲟⲡϥ ϣⲓⲃⲉ. ⲣϣⲣⲡⲛⲁⲩ ⲛⲕⲉⲥⲟⲡ ⲉⲧⲉϥⲧⲟⲓ ⲛⲧⲉⲛⲟⲩ.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	ⲙⲛ ϣϭⲟⲙ ⲉⲡⲱϩ ⲉⲡ-Web API �
 ZoteroUiText.ZoteroConnect	ⲧⲱϭⲉ
 ZoteroUiText.ZoteroDisconnect	ⲡⲱⲣϫ
 ZoteroUiText.ZoteroCheckAgain	ⲙⲟⲩϣⲧ ⲛⲕⲉⲥⲟⲡ
+ZoteroUiText.ZoteroFieldAccessDate	ⲡⲉϩⲟⲟⲩ ⲙⲡⲉⲓ ⲉϩⲟⲩⲛ
+ZoteroUiText.ZoteroFieldIssue	ⲧⲉⲩⲭⲟⲥ
+ZoteroUiText.ZoteroFieldPages	ⲥⲉⲗⲓⲥ
+ZoteroUiText.ZoteroFieldPublisher	ⲣⲉϥⲧⲁϣⲉϫⲱⲱⲙⲉ
+ZoteroUiText.ZoteroFieldPublisherPlace	ⲡⲙⲁ ⲛⲧⲉⲕⲇⲟⲥⲓⲥ
+ZoteroUiText.ZoteroFieldSeries	ⲥⲉⲓⲣⲁ
+ZoteroUiText.ZoteroFieldSeriesNumber	ⲧⲏⲡⲉ ϩⲛ ⲧⲥⲉⲓⲣⲁ
+ZoteroUiText.ZoteroFieldVolume	ⲧⲟⲙⲟⲥ ⲛϫⲱⲱⲙⲉ
 ZoteroUiText.ZoteroStatusChecking	ⲥⲉϣⲓⲛⲉ ⲛⲥⲁ Zotero ϩⲙ ⲡⲉⲓⲣⲉϥⲱⲡ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero ⲣϩⲱⲃ, ⲁⲩⲱ ⲟⲩⲛ ϣϭⲟⲙ ⲉⲱϣ ⲛⲧⲉϥⲃⲓⲃⲗⲓⲟⲑⲏⲕⲏ.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ⲣϩⲱⲃ ⲁⲛ ϩⲙ ⲡⲉⲓⲣⲉϥⲱⲡ.

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	अस्यां शैल�
 ReferenceUiText.CitationStylePreviewFailed	पूर्वदर्शनं रूपयितुं नाशक्यत: {0}
 ReferenceUiText.CitationStyleUse	शैली प्रयुज्यताम्
 ReferenceUiText.CitationStyleChanged	प्रकल्पस्य उल्लेखशैली इदानीं {0} इति। ग्रन्थे उल्लेखपाठः अपरिवर्तितः।
+ReferenceUiText.ReferenceImportCompletes	प्रकाशनविवरणं विना अत्र पूर्वमेव अस्ति, सञ्चिकातः पूरयिष्यते: {0}।
 ReferenceUiText.RefreshCitationsIntro	BookProof-जनिताः उल्लेखाः जनितग्रन्थसूची च ग्रन्थस्य वर्तमाने पठनक्रमे {0} ({1}) इति शैल्या पुनः रूप्यन्ते, येन तेषां सङ्ख्याः, स्थानानि, वर्षप्रत्ययाश्च ग्रन्थम् अनुसरन्ति। सम्बद्धोल्लेखपाठः सम्पादिताः जनितोल्लेखाश्च यथालिखितं तिष्ठन्ति। नवीकरणस्य प्रयोगात् पूर्वं किमपि न परिवर्त्यते; तच्च एकेन प्रत्यावर्तनेन निवर्तनीयम्।
 ReferenceUiText.RefreshCitationsSummary	परिवर्तनसङ्ख्या: {0}; प्रलेखसङ्ख्या: {1}।
 ReferenceUiText.RefreshCitationsUpToDate	जनितोल्लेखाः ग्रन्थसूची च प्रकल्पशैल्या ग्रन्थस्य पठनक्रमेण च पूर्वमेव सङ्गच्छन्ते।
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	इयं सन्दर्भप�
 ReferencesErrors.ReferenceSystemsChanged	सन्दर्भव्यवस्थाः परिवर्तिताः। ताः पुनः उद्घाट्यन्तां, ततः पुनः प्रयत्यताम्।
 ReferencesErrors.SelectExistingCitationText	एकस्मिन् अनुच्छेदे उल्लेखपाठः सूचकम् अविभज्य चीयताम्।
 ReferencesErrors.SelectQuotationText	पठनक्रमस्थे शोधितप्रलेखे उद्धरणीयः पाठः सूचकम् अविभज्य चीयताम्।
+ReferencesErrors.UnsupportedCitationLibraryVersion	अयं प्रकल्पः नवतरस्य BookProof इत्यस्य उद्धरणदत्तांशं धारयति (प्रारूपम् {0}; इदं संस्करणं {1} पर्यन्तं पठति)। तस्य दत्तांशस्य रक्षणार्थं प्रकल्पः न उद्घाटितः न च परिवर्तितः। नवतरे BookProof इत्यस्मिन् तम् उद्घाटयतु।
 ReferencesErrors.UnsupportedReferenceSystemsVersion	प्रकल्पस्य सन्दर्भव्यवस्थानां प्रारूपावृत्तिः {0}, इदं BookProof तु {1} इति आवृत्तिं पठति। प्रकल्पः नवतरे BookProof-कार्यक्रमे उद्घाट्यताम्।
 ReferencesErrors.ReferenceParallelSameWork	समान्तरता द्वयोः भिन्नयोः कृत्योः स्थले सम्बध्नाति। एकस्याः कृतेः द्वयोः पद्धत्योः कृते तु अनुरूपता प्रमाणीक्रियताम्।
 ReviewEngineErrors.ReviewBatchIsStale	अनुमतः समीक्षासमूहः परिवर्तितः। तस्य वर्तमानपरिधेः पूर्वदर्शनं पुनः क्रियताम्।
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero-जाल-API प्राप्तु�
 ZoteroUiText.ZoteroConnect	सम्बध्यताम्
 ZoteroUiText.ZoteroDisconnect	वियोज्यताम्
 ZoteroUiText.ZoteroCheckAgain	पुनः परीक्ष्यताम्
+ZoteroUiText.ZoteroFieldAccessDate	दर्शनदिनाङ्कः
+ZoteroUiText.ZoteroFieldIssue	अङ्कः
+ZoteroUiText.ZoteroFieldPages	पृष्ठानि
+ZoteroUiText.ZoteroFieldPublisher	प्रकाशकः
+ZoteroUiText.ZoteroFieldPublisherPlace	प्रकाशनस्थानम्
+ZoteroUiText.ZoteroFieldSeries	ग्रन्थमाला
+ZoteroUiText.ZoteroFieldSeriesNumber	ग्रन्थमालायां क्रमाङ्कः
+ZoteroUiText.ZoteroFieldVolume	भागः
 ZoteroUiText.ZoteroStatusChecking	अस्मिन् सङ्गणके Zotero अन्विष्यते…
 ZoteroUiText.ZoteroStatusAvailable	Zotero चलति, तस्य ग्रन्थालयश्च पठितुं शक्यते।
 ZoteroUiText.ZoteroStatusNotRunning	Zotero अस्मिन् सङ्गणके न चलति।

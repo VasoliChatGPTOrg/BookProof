@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	इमा रीई गंथ
 ReferenceUiText.CitationStylePreviewFailed	पुव्वदंसणं काउं ण तीरिअं: {0}
 ReferenceUiText.CitationStyleUse	रीइं पउंजेह
 ReferenceUiText.CitationStyleChanged	पकप्पस्स उद्धरणरीई संपइ {0}. पोत्थअस्स उद्धरणपाढो अपरिवत्तिओ.
+ReferenceUiText.ReferenceImportCompletes	पआसणवित्थरं विणा इह पुव्वं चेअ अत्थि, लेहाओ पूरिज्जिहिइ: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof-उप्पाइआइं उद्धरणाइं उप्पाइअं गंथावलिं च {0} ({1}) इइ रीईए पोत्थअस्स संपइएण पढणक्कमेण पुणो दंसेइ, जेण ताणं संखाओ, ठाणाइं, वरिसपच्चआ अ पोत्थअं अणुसरंति. संबद्धो उद्धरणपाढो तुम्हेहिं संपाइआइं उप्पाइआइं उद्धरणाइं च जहा लिहिआइं तहा ठाअंति. जाव तुम्हे इमं ण पउंजेह, ताव ण किं पि परिवत्तइ; तं एक्कं णिअत्तणिज्जं पअं.
 ReferenceUiText.RefreshCitationsSummary	परिवत्तणाइं: {0}; लेहा: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	उप्पाइआइं उद्धरणाइं गंथावली अ पुव्वं च्चेअ पकप्पस्स रीईए पोत्थअस्स पढणक्कमेण अ संवअंति.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	संदब्भपद्धई �
 ReferencesErrors.ReferenceSystemsChanged	संदब्भपद्धईओ परिवत्तिआओ. ताओ पुणो उग्घाडेह, पुणो जअह.
 ReferencesErrors.SelectExistingCitationText	एक्कस्स अणुच्छेअस्स अब्भंतरे उद्धरणपाढं चिणेह, लंछणं मा छिंदेह.
 ReferencesErrors.SelectQuotationText	पढणक्कमस्स संसोहणलेहे उद्धरणजोग्गं पाढं चिणेह, लंछणं मा छिंदेह.
+ReferencesErrors.UnsupportedCitationLibraryVersion	इमो पकप्पो णवअरस्स BookProof-स्स उद्धरणदत्तं धरेइ (आआरो {0}; इमं जाव {1} पढइ). तस्स दत्तस्स रक्खणत्थं पकप्पो ण उग्घाडिओ ण परिवट्टिओ. णवअरे BookProof-म्मि तं उग्घाडेह.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	पकप्पस्स संदब्भपद्धईओ रूअंतरं {0} पउंजंति; इमं BookProof रूअंतरं {1} पढइ. पकप्पं णवअरे BookProof-पओए उग्घाडेह.
 ReferencesErrors.ReferenceParallelSameWork	समाणंतरं दोण्हं भिण्णाणं गंथाणं पाढभाए संबंधेइ. एक्कस्स गंथस्स दोण्हं पद्धईणं कए अणुरूअत्तणं दढीकरेह.
 ReviewEngineErrors.ReviewBatchIsStale	पडिच्छिओ समिक्खासमूहो परिवत्तिओ. तस्स संपइअं पसरं पुणो पुव्वं दंसेह.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero-जालस्स API पाविउ�
 ZoteroUiText.ZoteroConnect	संजोएह
 ZoteroUiText.ZoteroDisconnect	विजोएह
 ZoteroUiText.ZoteroCheckAgain	पुणो परिक्खेह
+ZoteroUiText.ZoteroFieldAccessDate	पेक्खिअदिअहो
+ZoteroUiText.ZoteroFieldIssue	अंको
+ZoteroUiText.ZoteroFieldPages	पिट्ठाइं
+ZoteroUiText.ZoteroFieldPublisher	पआसओ
+ZoteroUiText.ZoteroFieldPublisherPlace	पआसणट्ठाणं
+ZoteroUiText.ZoteroFieldSeries	गंथमाला
+ZoteroUiText.ZoteroFieldSeriesNumber	गंथमालाए संखा
+ZoteroUiText.ZoteroFieldVolume	गंथभाओ
 ZoteroUiText.ZoteroStatusChecking	एअम्मि गणणजंते Zotero ढंढोलिज्जइ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero पवत्तइ, तस्स पोत्थआलअं पढिउं तीरइ.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero एअम्मि गणणजंते ण पवत्तइ.

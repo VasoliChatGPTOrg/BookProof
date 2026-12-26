@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Hæc ratio citandi nullam bib
 ReferenceUiText.CitationStylePreviewFailed	Prævisio reddi non potuit: {0}
 ReferenceUiText.CitationStyleUse	Adhibe rationem
 ReferenceUiText.CitationStyleChanged	Ratio citandi incepti nunc est {0}. Textus citationum in libro non est mutatus.
+ReferenceUiText.ReferenceImportCompletes	Jam hic est sine notitiis editionis; ex documento complebitur: {0}.
 ReferenceUiText.RefreshCitationsIntro	Citationes quas BookProof generavit et bibliographiam generatam iterum reddit in {0} ({1}), secundum ordinem lectionis libri præsentem, ita ut numeri, loci et suffixa annorum librum sequantur. Textus citationum nexarum et citationes generatæ quas recensuisti manent ut scripta sunt. Nihil mutatur antequam renovationem applicas, quæ uno actu fit et revocari potest.
 ReferenceUiText.RefreshCitationsSummary	Mutationes: {0}; documenta: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Citationes et bibliographia generatæ jam cum ratione citandi incepti et cum ordine lectionis libri congruunt.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Systema remissionum in hoc incepto n
 ReferencesErrors.ReferenceSystemsChanged	Apparatus remissionum mutatus est. Iterum eum aperi et tenta.
 ReferencesErrors.SelectExistingCitationText	Selige textum citationis intra unam paragraphum, ita ut nullum indicium scindatur.
 ReferencesErrors.SelectQuotationText	Selige textum citandum in documento Recognitionis quod est in ordine lectionis, ita ut nullum indicium scindatur.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Hoc opus notitias citationum recentioris BookProof continet (forma {0}; hæc editio usque ad {1} legit). Ad eas notitias servandas opus nec apertum nec mutatum est. Aperi illud in recentiore BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Apparatus remissionum incepti forma versionis {0} utitur; hoc BookProof versionem {1} legit. Aperi inceptum in BookProof recentiore.
 ReferencesErrors.ReferenceParallelSameWork	Parallelismus locos duorum operum diversorum conjungit. Pro duobus systematibus unius operis confirma potius correspondentiam.
 ReviewEngineErrors.ReviewBatchIsStale	Cumulus examinis approbatus mutatus est. Iterum prævide ambitum ejus præsentem.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API interretiale Zotero attingi non potest. In
 ZoteroUiText.ZoteroConnect	Connecte
 ZoteroUiText.ZoteroDisconnect	Disjunge
 ZoteroUiText.ZoteroCheckAgain	Iterum inspice
+ZoteroUiText.ZoteroFieldAccessDate	dies aditus
+ZoteroUiText.ZoteroFieldIssue	fasciculus
+ZoteroUiText.ZoteroFieldPages	paginæ
+ZoteroUiText.ZoteroFieldPublisher	domus editoria
+ZoteroUiText.ZoteroFieldPublisherPlace	locus editionis
+ZoteroUiText.ZoteroFieldSeries	series
+ZoteroUiText.ZoteroFieldSeriesNumber	numerus in serie
+ZoteroUiText.ZoteroFieldVolume	volumen
 ZoteroUiText.ZoteroStatusChecking	Zotero in hoc computatro quæritur…
 ZoteroUiText.ZoteroStatusAvailable	Zotero currit et bibliotheca ejus legi potest.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero in hoc computatro non currit.

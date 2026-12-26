@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ಈ ಶೈಲಿಯು ಗ್
 ReferenceUiText.CitationStylePreviewFailed	ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ರೆಂಡರ್ ಮಾಡಲಾಗಲಿಲ್ಲ: {0}
 ReferenceUiText.CitationStyleUse	ಶೈಲಿಯನ್ನು ಬಳಸಿ
 ReferenceUiText.CitationStyleChanged	ಪ್ರಾಜೆಕ್ಟ್‌ನ ಉಲ್ಲೇಖ ಶೈಲಿ ಈಗ {0}. ಪುಸ್ತಕದಲ್ಲಿರುವ ಉಲ್ಲೇಖ ಪಠ್ಯ ಬದಲಾಗಿಲ್ಲ.
+ReferenceUiText.ReferenceImportCompletes	ಪ್ರಕಟಣೆಯ ವಿವರಗಳಿಲ್ಲದೆ ಈಗಾಗಲೇ ಇಲ್ಲಿದೆ, ಕಡತದಿಂದ ಪೂರ್ಣಗೊಳಿಸಲಾಗುತ್ತದೆ: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof ರಚಿಸಿದ ಉಲ್ಲೇಖಗಳು ಮತ್ತು ಗ್ರಂಥಸೂಚಿಯನ್ನು {0} ({1}) ನಲ್ಲಿ, ಪುಸ್ತಕದ ಪ್ರಸ್ತುತ ಓದುವ ಕ್ರಮದಲ್ಲಿ ಮತ್ತೆ ರೆಂಡರ್ ಮಾಡುತ್ತದೆ; ಹೀಗೆ ಅವುಗಳ ಸಂಖ್ಯೆಗಳು, ಸ್ಥಾನಗಳು ಮತ್ತು ವರ್ಷದ ಪ್ರತ್ಯಯಗಳು ಪುಸ್ತಕಕ್ಕೆ ಅನುಗುಣವಾಗಿರುತ್ತವೆ. ಲಿಂಕ್ ಮಾಡಿದ ಉಲ್ಲೇಖ ಪಠ್ಯ ಮತ್ತು ನೀವು ಸಂಪಾದಿಸಿದ ಉಲ್ಲೇಖಗಳು ಬರೆದಂತೆಯೇ ಉಳಿಯುತ್ತವೆ. ನೀವು ರಿಫ್ರೆಶ್ ಅನ್ನು ಅನ್ವಯಿಸುವವರೆಗೆ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ; ಅದು ಅನ್‌ಡು ಮಾಡಬಹುದಾದ ಒಂದೇ ಸಂಪಾದನೆ.
 ReferenceUiText.RefreshCitationsSummary	ಬದಲಾವಣೆಗಳು: {0}; ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	ರಚಿಸಿದ ಉಲ್ಲೇಖಗಳು ಮತ್ತು ಗ್ರಂಥಸೂಚಿ ಈಗಾಗಲೇ ಪ್ರಾಜೆಕ್ಟ್ ಶೈಲಿಗೆ ಮತ್ತು ಪುಸ್ತಕದ ಓದುವ ಕ್ರಮಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	ಈ ಪ್ರಾಜೆಕ್ಟ್�
 ReferencesErrors.ReferenceSystemsChanged	ಪರಾಮರ್ಶನ ವ್ಯವಸ್ಥೆಗಳು ಬದಲಾಗಿವೆ. ಅವುಗಳನ್ನು ಮತ್ತೆ ತೆರೆದು ಮರುಪ್ರಯತ್ನಿಸಿ.
 ReferencesErrors.SelectExistingCitationText	ಒಂದೇ ಪ್ಯಾರಾಗ್ರಾಫ್‌ನ ಒಳಗೆ, ಟ್ಯಾಗ್ ಅನ್ನು ಒಡೆಯದೆ ಉಲ್ಲೇಖ ಪಠ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
 ReferencesErrors.SelectQuotationText	ಓದುವ ಕ್ರಮದಲ್ಲಿರುವ ಪರಿಷ್ಕರಣೆ ಡಾಕ್ಯುಮೆಂಟ್‌ನಲ್ಲಿ, ಟ್ಯಾಗ್ ಅನ್ನು ಒಡೆಯದೆ ಉದ್ಧರಿಸಬೇಕಾದ ಪಠ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+ReferencesErrors.UnsupportedCitationLibraryVersion	ಈ ಪ್ರಾಜೆಕ್ಟ್ ಹೊಸ BookProof ನ ಉಲ್ಲೇಖ ಡೇಟಾವನ್ನು ಹೊಂದಿದೆ (ಫಾರ್ಮ್ಯಾಟ್ {0}; ಈ ಆವೃತ್ತಿ {1} ವರೆಗೆ ಓದುತ್ತದೆ). ಆ ಡೇಟಾವನ್ನು ರಕ್ಷಿಸಲು ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ತೆರೆಯಲಿಲ್ಲ ಅಥವಾ ಬದಲಾಯಿಸಲಿಲ್ಲ. ಅದನ್ನು ಹೊಸ BookProof ನಲ್ಲಿ ತೆರೆಯಿರಿ.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	ಪ್ರಾಜೆಕ್ಟ್‌ನ ಪರಾಮರ್ಶನ ವ್ಯವಸ್ಥೆಗಳು ಸ್ವರೂಪದ ಆವೃತ್ತಿ {0} ಅನ್ನು ಬಳಸುತ್ತವೆ; ಈ BookProof ಆವೃತ್ತಿ {1} ಅನ್ನು ಓದುತ್ತದೆ. ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಹೊಸ BookProof ನಲ್ಲಿ ತೆರೆಯಿರಿ.
 ReferencesErrors.ReferenceParallelSameWork	ಸಮಾನಾಂತರವು ಎರಡು ಬೇರೆ ಕೃತಿಗಳ ಪಠ್ಯಭಾಗಗಳನ್ನು ಜೋಡಿಸುತ್ತದೆ. ಒಂದೇ ಕೃತಿಯ ಎರಡು ಪದ್ಧತಿಗಳಿಗೆ ಅದರ ಬದಲು ಅನುರೂಪತೆಯನ್ನು ದೃಢೀಕರಿಸಿ.
 ReviewEngineErrors.ReviewBatchIsStale	ಅನುಮೋದಿಸಿದ ಪರಿಶೀಲನಾ ಬ್ಯಾಚ್ ಬದಲಾಗಿದೆ. ಅದರ ಪ್ರಸ್ತುತ ವ್ಯಾಪ್ತಿಯ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಮತ್ತೆ ನೋಡಿ.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero ವೆಬ್ API ಅನ್ನು ತಲ
 ZoteroUiText.ZoteroConnect	ಸಂಪರ್ಕಿಸಿ
 ZoteroUiText.ZoteroDisconnect	ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ
 ZoteroUiText.ZoteroCheckAgain	ಮತ್ತೆ ತಪಾಸಣೆ ಮಾಡಿ
+ZoteroUiText.ZoteroFieldAccessDate	ಪ್ರವೇಶ ದಿನಾಂಕ
+ZoteroUiText.ZoteroFieldIssue	ಸಂಚಿಕೆ
+ZoteroUiText.ZoteroFieldPages	ಪುಟಗಳು
+ZoteroUiText.ZoteroFieldPublisher	ಪ್ರಕಾಶಕರು
+ZoteroUiText.ZoteroFieldPublisherPlace	ಪ್ರಕಟಣೆಯ ಸ್ಥಳ
+ZoteroUiText.ZoteroFieldSeries	ಸರಣಿ
+ZoteroUiText.ZoteroFieldSeriesNumber	ಸರಣಿಯಲ್ಲಿನ ಸಂಖ್ಯೆ
+ZoteroUiText.ZoteroFieldVolume	ಸಂಪುಟ
 ZoteroUiText.ZoteroStatusChecking	ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Zotero ಹುಡುಕಲಾಗುತ್ತಿದೆ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero ಚಾಲನೆಯಲ್ಲಿದೆ ಮತ್ತು ಅದರ ಲೈಬ್ರರಿಯನ್ನು ಓದಬಹುದು.
 ZoteroUiText.ZoteroStatusNotRunning	ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Zotero ಚಾಲನೆಯಲ್ಲಿಲ್ಲ.
