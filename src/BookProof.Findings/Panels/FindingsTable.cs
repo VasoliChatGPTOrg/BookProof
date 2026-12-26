@@ -81,6 +81,8 @@ public static class FindingsTable
         var compact = Text( summary, StudioClasses.Strong );
         compact.TextTrimming = TextTrimming.CharacterEllipsis;
         ToolTip.SetTip( compact, summary );
+        var caption = Text( severity, StudioClasses.Strong );
+        caption.TextTrimming = TextTrimming.CharacterEllipsis;
         var panel = new StackPanel
         {
             Classes = { StudioClasses.FindingsRow },
@@ -88,7 +90,7 @@ public static class FindingsTable
             {
                 Columns( StudioClasses.Markers.FindingsColumns,
                     new TrimmingRow( compact, glyph( icon, tone ), compact ),
-                    StudioControls.Row( glyph( icon, tone ), Text( severity, StudioClasses.Strong ) ),
+                    IconLabel( glyph( icon, tone ), caption ),
                     Text( row.Category ),
                     Text( row.Status ) ),
                 WrappedText( row.Finding )

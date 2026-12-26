@@ -4033,7 +4033,7 @@ RibbonText.RibbonEpub2	EPUB 2
 RibbonText.RibbonJson	JSON
 RibbonText.RibbonExportReport	ⲉⲓⲛⲉ ⲉⲃⲟⲗ ⲙⲡⲗⲟⲅⲟⲥ
 RibbonText.RibbonCheckScope	ⲧⲟⲓ ⲙⲡϩⲟⲧϩⲧ
-RibbonText.RibbonChecks	ϩⲟⲧϩⲧ
+RibbonText.RibbonChecks	ⲛϭⲓⲛϩⲟⲧϩⲧ
 RibbonText.RibbonSelectionLanguage	ⲁⲥⲡⲉ ⲙⲡⲉⲧⲥⲟⲧⲡ
 RibbonText.RibbonAddWord	ⲟⲩⲱϩ ⲙⲡϣⲁϫⲉ
 RibbonText.RibbonIgnore	ⲧⲙⲱⲡ
@@ -4509,7 +4509,7 @@ ShellText.NoBlockingSourceOrValidationErrorIsAvailable	ⲙⲛ ϣⲱϥⲧ ⲛⲧ�
 ShellText.OpenABookOrSourcePDFBeforeSavingA	ⲟⲩⲱⲛ ⲛⲟⲩϫⲱⲱⲙⲉ ⲏ ⲟⲩ-PDF ⲙⲡⲏⲅⲏ ϩⲁⲑⲏ ⲙⲡⲁⲧⲕϩⲁⲣⲉϩ ⲉⲩⲡⲣⲟⲑⲉⲥⲓⲥ.
 ShellText.OpenARevisionAndRunValidationBeforeExportingIts	ⲟⲩⲱⲛ ⲛⲟⲩⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲛⲅⲉⲓⲣⲉ ⲛⲧⲇⲟⲕⲓⲙⲏ ϩⲁⲑⲏ ⲙⲡⲁⲧⲕⲉⲓⲛⲉ ⲉⲃⲟⲗ ⲙⲡⲉⲥⲗⲟⲅⲟⲥ.
 ShellText.Panels	ⲡⲗⲁⲝ
-ShellText.RibbonDisplay	ϭⲓⲛⲟⲩⲱⲛϩ
+ShellText.RibbonDisplay	ⲟⲩⲱⲛϩ ⲉⲃⲟⲗ
 ShellText.RibbonPageMarkers	ⲙⲁⲉⲓⲛ ⲛⲥⲉⲗⲓⲥ
 ShellText.ThereAreNoModifiedDrafts	ⲙⲛ ⲥⲭⲉⲇⲓⲟⲛ ⲉⲁϥϣⲓⲃⲉ.
 ShellText.ValidationExportBlocked	ⲁ ⲛϣⲱϥⲧ ⲛⲧⲇⲟⲕⲓⲙⲏ ⲕⲱⲗⲩ ⲙⲡⲉⲓⲛⲉ ⲉⲃⲟⲗ. ⲟⲩⲱⲛ ⲛ“ⲇⲟⲕⲓⲙⲏ” ⲛⲅⲙⲟⲩϣⲧ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲉⲧⲧⲁϫⲣⲏⲩ.

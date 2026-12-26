@@ -845,7 +845,7 @@ EditWorkspaceText.RibbonReplace	取代
 EditWorkspaceText.RibbonRemoveUnused	移除冇用到嘅
 EditWorkspaceText.RibbonStyleUsage	樣式用量
 EditWorkspaceText.RibbonOptimization	最佳化
-EditWorkspaceText.RibbonLibrary	樣式庫
+EditWorkspaceText.RibbonLibrary	資源庫
 EditWorkspaceText.RibbonBookThemeGallery	書本主題庫
 EditWorkspaceText.RibbonApplyTheme	套用主題
 EditWorkspaceText.RibbonThemeProperties	主題特性
