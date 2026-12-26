@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An adaptive icon is 108 dp wide and every launcher shows at least the 66 dp circle in its middle. The 24-unit grid of the mark
+     is drawn 60 dp wide in the middle, so its corners stay inside that circle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <group
+      android:scaleX="2.5"
+      android:scaleY="2.5"
+      android:translateX="24"
+      android:translateY="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M6 4H12.4C16.1 4 18 5.7 18 8.2C18 9.8 17.2 11.1 15.8 11.7C17.6 12.2 18.7 13.5 18.7 15.4C18.7 18.2 16.5 20 12.5 20H6Z M9.2 6.8V10.5H12C13.9 10.5 14.8 9.9 14.8 8.6C14.8 7.4 13.9 6.8 12.1 6.8Z M9.2 13.1V17.2H12.3C14.4 17.2 15.4 16.5 15.4 15.1C15.4 13.8 14.4 13.1 12.3 13.1Z" />
+  </group>
+</vector>
