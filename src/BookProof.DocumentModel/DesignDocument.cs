@@ -1,4 +1,5 @@
 using System.Xml;
+using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using Vipl.BookProof.DocumentModel.Localization;
@@ -93,11 +94,12 @@ public sealed partial class DesignDocument : IDisposable
     /// <summary>One computed property of an element of a parsed document, or null when its style cannot be computed.</summary>
     public static string? ComputedValue( IElement element, string property ) => CssEnvironment.ComputedStyle( element )?.GetPropertyValue( property );
 
-    public static IReadOnlyDictionary<string, string> Formatting( IElement element )
-    {
-        var css = CssEnvironment.ComputedStyle( element );
-        return css?.ToDictionary( p => p.Name, p => p.Value, StringComparer.Ordinal ) ?? [];
-    }
+    public static IReadOnlyDictionary<string, string> Formatting( IElement element ) => Formatting( CssEnvironment.ComputedStyle( element ) );
+
+    /// <summary>The computed properties of an element as one of the many that are read while the document stays as it is.</summary>
+    public static IReadOnlyDictionary<string, string> Formatting( IElement element, StylePass styles ) => Formatting( styles.ComputedStyle( element ) );
+
+    private static Dictionary<string, string> Formatting( ICssStyleDeclaration? css ) => css?.ToDictionary( p => p.Name, p => p.Value, StringComparer.Ordinal ) ?? [];
 
     /// <summary>Selected paragraph indices, excluding an empty endpoint at the next paragraph's start.</summary>
     public ImmutableArray<int> SelectedBlockIndices( DocumentSelection? selection, int fallback = - 1 )

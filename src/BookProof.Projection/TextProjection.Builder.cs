@@ -14,6 +14,7 @@ public sealed partial class TextProjection
         private readonly List<ReadingBlock> _blocks = [];
         private readonly List<PageMarker> _pages = [];
         private readonly Dictionary<IElement, bool> _hidden = [];
+        private readonly StylePass _styles = new();
         private Dictionary<string, PageMarker?> _referencePages = [];
         private readonly Dictionary<string, int> _referencePositions = [];
         private int _blockStart;
@@ -212,8 +213,7 @@ public sealed partial class TextProjection
             result = element.HasAttribute( MarkupAttributes.Hidden );
             try
             {
-                var style = element.Owner?.DefaultView?.GetComputedStyle( element );
-                result |= CssRules.HidesContent( style );
+                result |= CssRules.HidesContent( _styles.ComputedStyle( element ) );
             }
             catch
             {

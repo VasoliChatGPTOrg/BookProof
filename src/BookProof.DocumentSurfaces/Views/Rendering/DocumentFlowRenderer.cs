@@ -62,10 +62,11 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
         var buffer = document.Buffer;
         var positions = renderer.MapPositions( buffer, document.Model );
         var presented = new Dictionary<IElement, Control?>( ReferenceEqualityComparer.Instance );
+        StylePass styles = new();
         for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
         {
             var element = document.Model.Blocks[ index ];
-            var formatting = DesignDocument.Formatting( element );
+            var formatting = DesignDocument.Formatting( element, styles );
             if ( CssProperties.HidesContent( formatting.GetValueOrDefault( CssProperties.Display ), formatting.GetValueOrDefault( CssProperties.Visibility ) ) )
             {
                 presented.Add( element, null );
