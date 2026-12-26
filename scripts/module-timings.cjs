@@ -158,10 +158,54 @@ function report(pages, options = {}, load = historical) {
   return lines.join('\n');
 }
 
+// #703. Compare complete artifacts, including the cost of finding and verifying cached packages.
+function batchCost(evidence, load, baseline) {
+  const cached = preparation([evidence]);
+  const workers = matrix([evidence], cached);
+  const [prepare, extra] = evidence.jobs.filter(job => job.name === 'prepare');
+  if (extra || prepare?.conclusion !== 'success' || !/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(prepare.head_sha) ||
+      !prepare.steps?.some(step => step.name === 'Select modules requiring verification' && step.conclusion === 'success'))
+    throw new Error('Missing successful package selection');
+  const owners = load(prepare.head_sha).modules.map(item => item.id).sort();
+  if (!owners.length || owners.length !== workers.size + cached.size ||
+      owners.some(id => !workers.has(id) && !cached.has(id))) throw new Error('Module inventory incomplete');
+  const outcomes = [...workers.values()].map(outcome);
+  if (baseline && (cached.size || outcomes.some(state => state !== 'Passed')))
+    throw new Error('Expected a baseline with every module worker executed');
+  if (outcomes.some(state => !['Verified cache', 'Passed'].includes(state)))
+    throw new Error('Missing successful worker evidence');
+  const intervals = [prepare, ...workers.values()].map(job => {
+    const interval = timing(job);
+    if (!interval || job.run_id !== prepare.run_id || job.run_attempt !== prepare.run_attempt || job.head_sha !== prepare.head_sha)
+      throw new Error('Incomplete or mixed job timings');
+    return interval;
+  });
+  const seconds = (Math.max(...intervals.map(item => item.end)) - Math.min(...intervals.map(item => item.start))) / 1000;
+  return {owners, seconds, minutes: measure(intervals).minutes, run: prepare.run_id};
+}
+
+function compareBatches(baseline, current, load = historical) {
+  const before = batchCost(baseline, load, true);
+  const after = batchCost(current, load, false);
+  if (before.owners.some((id, i) => id !== after.owners[i]) || before.owners.length !== after.owners.length)
+    throw new Error('Module inventories differ');
+  const seconds = after.seconds - before.seconds;
+  const minutes = after.minutes - before.minutes;
+  const describe = batch => batch.run + ' (' + batch.seconds + 's, ' + batch.minutes.toFixed(2) + ' runner minutes)';
+  return 'Preparation and module jobs: ' + describe(before) + ' → ' + describe(after) + '. ' +
+    (seconds ? Math.abs(seconds) + 's ' + (seconds > 0 ? 'more' : 'less') + ' elapsed' : 'Same elapsed time') + ', ' +
+    (minutes ? Math.abs(minutes).toFixed(2) + (minutes > 0 ? ' more' : ' fewer') : 'unchanged') + ' runner minutes.';
+}
+
 if (require.main === module) {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
-    logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
+    baseline: {type: 'string'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
   }});
-  console.log(report(positionals.map(path => JSON.parse(read(path))), values));
+  const pages = positionals.map(path => JSON.parse(read(path)));
+  if (values.baseline) {
+    if (pages.length !== 1) throw new Error('Compare exactly two module evidence artifacts');
+    console.log(compareBatches(JSON.parse(read(values.baseline)), pages[0]));
+  }
+  console.log(report(pages, values));
 }
-module.exports = {complete, events, matrix, measure, report};
+module.exports = {compareBatches, complete, events, matrix, measure, report};

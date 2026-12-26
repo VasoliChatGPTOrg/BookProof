@@ -275,6 +275,19 @@ This self-contained file includes preparation and worker jobs from one attempt.
 The report credits preparation only when verification and archive upload passed.
 A raw jobs page alone cannot identify the packages verified in preparation.
 
+To compare two retained batches, use the module evidence from an attempt that ran all
+workers as the baseline. Fetch both commits so the report can verify their module lists.
+
+```sh
+node scripts/module-timings.cjs --baseline full/module-evidence.json incremental/module-evidence.json
+```
+
+The comparison includes preparation in both totals, even when all packages came from
+the cache. It rejects partial inventories, changed module lists and unsuccessful jobs.
+It measures the observed difference between runs. Worker execution can include retests
+and cached inspections. Inspect the phase logs before attributing the difference to a
+specific optimization. Integrated checks and application packaging are outside this interval.
+
 The optional `--owners` view reads the manifest from the tested Git commit.
 Fetch that revision if it is absent. The report flags missing package jobs
 and counts a functional area only when each listed package has a passing

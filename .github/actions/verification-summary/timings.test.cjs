@@ -154,3 +154,27 @@ test('verified preparation has no synthetic worker time and never covers blocked
   assert.throws(() => show(evidence([owner(4)], prepare)), /Unregistered/);
   assert.throws(() => show(evidence([owner(1), owner(1)], prepare)), /self-contained/);
 });
+
+// #703, #670. Include preparation even for an empty worker matrix. Never credit missing jobs,
+// failed checks or different inventories as a reduction in verification cost.
+test('compare complete module batches using their own preparation and worker times', () => {
+  const {compareBatches} = require('../../../scripts/module-timings.cjs');
+  const load = () => ({modules: [{id: owner(1)}, {id: owner(2)}]});
+  const prepare = {...job(9, 0, 5), name: 'prepare', steps: [
+    {name: 'Select modules requiring verification', conclusion: 'success'},
+    {name: 'Share verified packages and isolated retest candidates', conclusion: 'success'}
+  ]};
+  const full = {...page(prepare, job(1, 5, 65), job(2, 10, 70))[0], prepared: []};
+  const cached = {...page(prepare)[0], prepared: [owner(1), owner(2)]};
+  const compare = (base, current) => compareBatches(base, current, load);
+  assert.match(compare(full, cached), /65s less elapsed.*2.00 fewer runner minutes/);
+  assert.match(compare(full, {...page(prepare, job(1, 5, 135))[0], prepared: [owner(2)]}),
+    /65s more elapsed.*0.17 more runner minutes/);
+  assert.throws(() => compare(cached, full), /baseline/);
+  assert.throws(() => compare(full, {...cached, prepared: [owner(1)]}), /incomplete/);
+  assert.throws(() => compare(full, {...cached, prepared: [owner(1), owner(3)]}), /incomplete/);
+  for (const change of [{conclusion: 'failure'}, {completed_at: null}, {run_id: 99}, {steps: []}]) {
+    const broken = {...page(prepare, job(1), {...job(2), ...change})[0], prepared: []};
+    assert.throws(() => compare(full, broken));
+  }
+});
