@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Ismétlődő erőforrás: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Az EPUB meghaladja a kicsomagolt méret korlátját.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Az EPUB olvasási sorrendjében nincs olvasható XHTML-dokumentum.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	Az EPUB-ból hiányzik a META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	A(z) „{0}” másolásvédelemmel van titkosítva, ezért a BookProof nem tudja olvasni ezt a könyvet. Nyisson meg egy védelem nélküli példányt.
 BookModelErrors.EPUBPackageFileIsMissing	Hiányzik az EPUB csomagfájlja.
 BookModelErrors.EPUBPackagePathIsMissing	Hiányzik az EPUB csomagfájljának elérési útja.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Az EPUB forrásának az XHTML-névtérbe tartozó html gyökérelemre van szüksége.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Nem jóváhagyott CSS-tulaj
 ValidationErrors.InspectionRuleUnapprovedElement	Nem jóváhagyott elem
 ValidationErrors.InspectionRuleUnapprovedMetadata	Nem jóváhagyott metaadat
 ValidationErrors.InspectionRuleUnreferencedFootnote	Hivatkozás nélküli lábjegyzet
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-szintaxis
 ValidationErrors.InspectionSideBySideContext	ELŐTTE\n{0}\n\nUTÁNA\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	A(z) „{0}” szerepel az olvasási sorrendben, de nem szöveges dokumentum, hanem például SVG-oldal. A nézetek és a nyomtatás kihagyják; az exportált könyv megtartja.
 ValidationErrors.InspectionWholeBookLocation	Teljes könyv
 ValidationErrors.InvalidProfile	Érvénytelen profil.
 ValidationErrors.ProfileDisallowsInlineFormatting	Az aktív validálási profil nem engedélyezi a másolt szövegközi jelöléseket.

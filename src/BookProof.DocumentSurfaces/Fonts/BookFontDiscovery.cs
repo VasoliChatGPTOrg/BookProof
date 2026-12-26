@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
@@ -42,10 +41,7 @@ public static partial class BookFontDiscovery
     {
         foreach ( var path in book.StylesheetPaths )
         {
-            if ( Readable( book.Resources[ path ] ) is { } css )
-            {
-                yield return ( path, css );
-            }
+            yield return ( path, Book.DecodeStylesheet( book.Resources[ path ] ) );
         }
         foreach ( var document in book.AllDocuments )
         {
@@ -58,19 +54,6 @@ public static partial class BookFontDiscovery
         }
     }
 
-    /// <summary>A stylesheet's text, or null when its bytes do not decode; font discovery skips such a stylesheet.</summary>
-    private static string? Readable( ImmutableArray<byte> bytes )
-    {
-        try
-        {
-            return Book.Decode( bytes );
-        }
-        catch ( DecoderFallbackException )
-        {
-            return null;
-        }
-    }
-
     /// <summary>The book resources that the local url() sources of one @font-face rule name, in their order.</summary>
     private static IEnumerable<string> SourceResources( Book book, string stylesheetPath, string? source )
     {
@@ -80,24 +63,10 @@ public static partial class BookFontDiscovery
         }
         foreach ( Match match in SourceUrl().Matches( source ) )
         {
-            if ( Resolve( stylesheetPath, match.Groups[ 1 ].Value.Trim() ) is { } path && book.Resources.ContainsKey( path ) )
+            if ( Book.FindPath( stylesheetPath, match.Groups[ 1 ].Value.Trim() ) is { } path && book.Resources.ContainsKey( path ) )
             {
                 yield return path;
             }
-        }
-    }
-
-    private static string? Resolve( string stylesheetPath, string url )
-    {
-        if ( Book.IsRemote( url ) )
-            return null;
-        try
-        {
-            return Book.ResolvePath( stylesheetPath, url );
-        }
-        catch ( InvalidDataException )
-        {
-            return null;
         }
     }
 }

@@ -24,10 +24,9 @@ public static class Semantics
     public static IElement? ResolveLink( Book book, ContentDocument doc, string href, out ContentDocument? targetDoc )
     {
         targetDoc = null;
-        if ( Book.IsRemote( href ) )
+        if ( Book.FindPath( doc.Path, href ) is not { } targetPath )
             return null;
         var parts = href.Split( '#', 2 );
-        var targetPath = parts[ 0 ].Length == 0 ? doc.Path : Book.ResolvePath( doc.Path, parts[ 0 ] );
         targetDoc = book.FindDocument( targetPath );
         return parts.Length == 2 ? targetDoc?.Dom.GetElementById( Uri.UnescapeDataString( parts[ 1 ] ) ) : null;
     }

@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Būšu ša šinīšu ibaššû: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB petû eli miṣri minīti rabi.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Ina sidir šasê ša EPUB ṭuppū XHTML ša iššassû jānu.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	Ina EPUB META-INF/container.xml ḫaliq.
+BookModelErrors.EPUBIsProtected	{0} ina niṣirti katim, BookProof ṭuppa annâ šasâ ul ile'i. Ṭuppa ša lā niṣirti petē.
 BookModelErrors.EPUBPackageFileIsMissing	Giṭṭi naruqqi EPUB ḫaliq.
 BookModelErrors.EPUBPackagePathIsMissing	Ḫarrān naruqqi EPUB ḫalqat.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Išid EPUB šurša html ina ašar zikrī XHTML iḫaššeḫ.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Šikin CSS lā magru
 ValidationErrors.InspectionRuleUnapprovedElement	Binītu lā magirtu
 ValidationErrors.InspectionRuleUnapprovedMetadata	Ṭēm iškāri lā magru
 ValidationErrors.InspectionRuleUnreferencedFootnote	Taḫsisti šapli balu ḫissati
+ValidationErrors.InspectionRuleXhtmlSyntax	Paraṣ XHTML
 ValidationErrors.InspectionSideBySideContext	MAḪAR\n{0}\n\nARKI\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	{0} ina sidir šasê, ul šaṭāru šū, kīma SVG. Tāmarātu u šaṭār ṭuppi izzibāšu; ṭuppu ša ūṣû ukâlšu.
 ValidationErrors.InspectionWholeBookLocation	Iškāru kalûšu
 ValidationErrors.InvalidProfile	Ṣimdatu lā šalimtu.
 ValidationErrors.ProfileDisallowsInlineFormatting	Ṣimdat tasniqti ša inanna kunukkī ina šumi muššulūti ul imaggar.

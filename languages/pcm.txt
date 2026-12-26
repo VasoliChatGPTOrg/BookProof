@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Resource wey dey two times: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Di EPUB big pass di size limit afta we open di compression.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Di spine of di EPUB no get any XHTML document wey we fit read.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	META-INF/container.xml no dey inside di EPUB.
+BookModelErrors.EPUBIsProtected	“{0}” dey encrypted wit copy protection, so BookProof no fit read dis book. Open copy wey no get protection.
 BookModelErrors.EPUBPackageFileIsMissing	Di EPUB package file no dey.
 BookModelErrors.EPUBPackagePathIsMissing	Di EPUB package path no dey.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB source need html root for di XHTML namespace.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	CSS property wey nobody app
 ValidationErrors.InspectionRuleUnapprovedElement	Element wey nobody approve
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadata wey nobody approve
 ValidationErrors.InspectionRuleUnreferencedFootnote	Footnote wey nothing dey call
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML syntax
 ValidationErrors.InspectionSideBySideContext	BIFOR\n{0}\n\nAFTA\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	“{0}” dey inside di order to read but e no be text document, like SVG page. Di views and di print dey leave am; di book wey dem export still keep am.
 ValidationErrors.InspectionWholeBookLocation	Whole book
 ValidationErrors.InvalidProfile	Profile no correct.
 ValidationErrors.ProfileDisallowsInlineFormatting	Di validation profile wey dey work now no allow di inline mark dem wey you copy.

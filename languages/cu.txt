@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Соугоуба вещь: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB прѣходитъ мѣрѫ разжѧтаѥго съдрьжаніꙗ.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Въ чиноу чьтеніꙗ EPUB нѣстъ грамотъ XHTML, ѩже можемъ чисти.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	Въ EPUB нѣстъ META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	{0} съкръвено ѥстъ хранениѥмь отъ прѣписаниꙗ, тѣмьже BookProof не можетъ чисти книгꙑ сеѩ. Отвьрзи прѣписъ без хранениꙗ.
 BookModelErrors.EPUBPackageFileIsMissing	Нѣстъ съвитъка снопа EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	Нѣстъ пѫти къ съвитъкоу снопа EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Источьникъ EPUB трѣбоуѥтъ корене html въ пространьствѣ именъ XHTML.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Непопоущено св
 ValidationErrors.InspectionRuleUnapprovedElement	Непопоущена стоухіꙗ
 ValidationErrors.InspectionRuleUnapprovedMetadata	Непопоущена съвѣдѣніꙗ
 ValidationErrors.InspectionRuleUnreferencedFootnote	Нижьнии приписъ безъ оуказаніꙗ
+ValidationErrors.InspectionRuleXhtmlSyntax	Съчиненіѥ XHTML
 ValidationErrors.InspectionSideBySideContext	ПРѢЖДЕ\n{0}\n\nПО ТОМЬ\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	{0} ѥстъ въ чиноу чьтеніꙗ, нъ нѣстъ писаниѥ, ꙗкоже страна SVG. Зьрѣниꙗ и печать оставлѣѭтъ ѥ; изнесенꙑѩ книгꙑ хранѧтъ ѥ.
 ValidationErrors.InspectionWholeBookLocation	Вьсѧ кънигꙑ
 ValidationErrors.InvalidProfile	Неправъ оуставъ.
 ValidationErrors.ProfileDisallowsInlineFormatting	Дѣиствоуѩи оуставъ испꙑтаніꙗ не попоущаѥтъ прѣписанаѥго строчьнаѥго оукрашеніꙗ.
