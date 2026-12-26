@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Повторяющийся ресурс: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Размер распакованного EPUB превышает допустимый.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	В порядке чтения EPUB нет читаемых документов XHTML.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	В EPUB отсутствует META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	Файл «{0}» зашифрован защитой от копирования, поэтому BookProof не может прочитать эту книгу. Откройте копию без защиты.
 BookModelErrors.EPUBPackageFileIsMissing	Отсутствует файл пакета EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	Отсутствует путь к пакету EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Исходный код EPUB должен иметь корневой элемент html в пространстве имен XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Неразрешенное 
 ValidationErrors.InspectionRuleUnapprovedElement	Неразрешенный элемент
 ValidationErrors.InspectionRuleUnapprovedMetadata	Неразрешенные метаданные
 ValidationErrors.InspectionRuleUnreferencedFootnote	Сноска без ссылки на нее
-ValidationErrors.InspectionRuleXhtmlSyntax	Синтаксис XHTML
 ValidationErrors.InspectionSideBySideContext	ДО\n{0}\n\nПОСЛЕ\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	Файл «{0}» входит в порядок чтения, но это не текстовый документ, а, например, страница SVG. Представления и печать его пропускают; экспортированная книга его сохраняет.
 ValidationErrors.InspectionWholeBookLocation	Вся книга
 ValidationErrors.InvalidProfile	Недопустимый профиль.
 ValidationErrors.ProfileDisallowsInlineFormatting	Активный профиль проверки не разрешает скопированное строчное форматирование.

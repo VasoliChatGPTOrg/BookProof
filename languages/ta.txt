@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	இருமுறை உள்ள வளம�
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB விரித்த அளவுக்கான வரம்பை மீறுகிறது.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-இன் ஸ்பைனில் படிக்கக்கூடிய XHTML ஆவணங்கள் இல்லை.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-இல் META-INF/container.xml இல்லை.
-BookModelErrors.EPUBIsProtected	“{0}” நகல் பாதுகாப்புடன் மறையாக்கம் செய்யப்பட்டுள்ளது; எனவே BookProof இந்தப் புத்தகத்தைப் படிக்க முடியாது. பாதுகாப்பு இல்லாத நகலைத் திறக்கவும்.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB பேக்கேஜ் கோப்பு இல்லை.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB பேக்கேஜ் பாதை இல்லை.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB மூலத்திற்கு XHTML பெயர்வெளியில் html வேர் உறுப்பு தேவை.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	அனுமதிக்க
 ValidationErrors.InspectionRuleUnapprovedElement	அனுமதிக்கப்படாத உறுப்பு
 ValidationErrors.InspectionRuleUnapprovedMetadata	அனுமதிக்கப்படாத மெட்டாதரவு
 ValidationErrors.InspectionRuleUnreferencedFootnote	சுட்டப்படாத அடிக்குறிப்பு
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML தொடரியல்
 ValidationErrors.InspectionSideBySideContext	முன்\n{0}\n\nபின்\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” வாசிப்பு வரிசையில் உள்ளது, ஆனால் அது உரை ஆவணம் அல்ல; எடுத்துக்காட்டாக SVG பக்கம். காட்சிகளும் அச்சும் அதை விட்டுவிடுகின்றன; ஏற்றுமதி செய்த புத்தகம் அதை வைத்திருக்கும்.
 ValidationErrors.InspectionWholeBookLocation	முழு நூல்
 ValidationErrors.InvalidProfile	செல்லாத சுயவிவரம்.
 ValidationErrors.ProfileDisallowsInlineFormatting	நகலெடுத்த வரியுள் வடிவூட்டலைச் செயலிலுள்ள சரிபார்ப்புச் சுயவிவரம் அனுமதிக்கவில்லை.

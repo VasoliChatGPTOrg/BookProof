@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	ijo lipu li lon tenpo tu: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	lipu “EPUB” li open la ona li suli ike.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	nasin lukin pi lipu “EPUB” li jo ala e lipu “XHTML” pi ken lukin.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	lipu “EPUB” li jo ala e lipu ilo META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	{0} li len tan ni: jan o pali ala e sama ona. ni la ilo BookProof li ken ala lukin e lipu ni. o open e lipu sama pi len ala.
 BookModelErrors.EPUBPackageFileIsMissing	lipu lawa “EPUB” li weka.
 BookModelErrors.EPUBPackagePathIsMissing	nasin poki pi lipu lawa “EPUB” li weka.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	toki ilo “EPUB” li wile e ijo ilo mama “html” lon kulupu nimi “XHTML”.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	sona ijo “CSS” pi ken a
 ValidationErrors.InspectionRuleUnapprovedElement	ijo ilo pi ken ala
 ValidationErrors.InspectionRuleUnapprovedMetadata	sona lipu pi ken ala
 ValidationErrors.InspectionRuleUnreferencedFootnote	toki anpa pi sitelen ala
-ValidationErrors.InspectionRuleXhtmlSyntax	nasin toki “XHTML”
 ValidationErrors.InspectionSideBySideContext	pini\n{0}\n\nkama\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} li lon nasin lukin. taso ona li lipu sitelen ala, li sama lipu SVG. lukin en lipu kiwen li weka e ona. lipu pana li awen jo e ona.
 ValidationErrors.InspectionWholeBookLocation	lipu suli ale
 ValidationErrors.InvalidProfile	poki nasin li pakala.
 ValidationErrors.ProfileDisallowsInlineFormatting	poki nasin pi tenpo ni li ken ala e selo nimi pi jo sama.

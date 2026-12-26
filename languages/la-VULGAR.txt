@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Materia duplicata: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Illu EPUB apertu est plus grande de illu limite de mesura.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Illu EPUB non abet in sua ispina documentos XHTML qui se potent legere.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	In illu EPUB mancat META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	{0} est iscriptu in secretu contra illa copia: BookProof non potet legere istu libru. Aperi una copia sine guardia.
 BookModelErrors.EPUBPackageFileIsMissing	In illu EPUB mancat illa carta de sarcina.
 BookModelErrors.EPUBPackagePathIsMissing	In illu EPUB mancat illa via de illa sarcina.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Illa fonte EPUB abet opus de una radice html in illu ispatiu de nomes XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Proprietate CSS non approba
 ValidationErrors.InspectionRuleUnapprovedElement	Elementu non approbatu
 ValidationErrors.InspectionRuleUnapprovedMetadata	Notitias non approbatas
 ValidationErrors.InspectionRuleUnreferencedFootnote	Nota de pede sine referentia
-ValidationErrors.InspectionRuleXhtmlSyntax	Sintaxe XHTML
 ValidationErrors.InspectionSideBySideContext	ANTE\n{0}\n\nDEPOST\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} est in illu ordine de lectura, mais non est iscriptura, comodo una pagina SVG. Illas vistas et illa impressione illu laxant; illu libru exportatu illu tenet.
 ValidationErrors.InspectionWholeBookLocation	Libru integru
 ValidationErrors.InvalidProfile	Profilu non validu.
 ValidationErrors.ProfileDisallowsInlineFormatting	Illu profilu activu de validatione non permittet illas tesseras in linea copiatas.

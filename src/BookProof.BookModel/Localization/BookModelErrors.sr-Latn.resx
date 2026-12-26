@@ -42,9 +42,6 @@
   <data name="EPUBHasNoReadableXHTMLDocumentsInItsSpine" xml:space="preserve">
     <value>EPUB nema čitljivih XHTML dokumenata u kičmi.</value>
   </data>
-  <data name="EPUBIsProtected" xml:space="preserve">
-    <value>„{0}” je šifrovano zaštitom od kopiranja, pa BookProof ne može da pročita ovu knjigu. Otvorite primerak bez zaštite.</value>
-  </data>
   <data name="EPUBIsMissingMETAINFContainerXml" xml:space="preserve">
     <value>EPUB-u nedostaje META-INF/container.xml.</value>
   </data>

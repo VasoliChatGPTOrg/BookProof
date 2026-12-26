@@ -1,5 +1,5 @@
-using System.Xml;
 using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.EpubNavigation;
 
@@ -36,10 +36,14 @@ public static class SourcePages
         var listed = Listed( book );
         var pages = new List<SourcePage>();
         var resolved = new HashSet<( string Path, string Id )>();
+        var parser = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } );
         for ( var index = 0; index < book.Documents.Count; index ++ )
         {
             var path = book.Documents[ index ].Path;
-            using var dom = SourceDom.Parse( ( source ?? book.GetDocumentSource )( path ) );
+            using var dom = parser.ParseDocument( ( source ?? book.GetDocumentSource )( path ) );
             foreach ( var element in dom.All.Where( element => element.SourceReference is not null ) )
             {
                 var label = !string.IsNullOrEmpty( element.Id ) && listed.TryGetValue( ( path, element.Id ), out var named ) ? named : null;
@@ -75,7 +79,7 @@ public static class SourcePages
         {
             form = PageList.Read( book );
         }
-        catch ( Exception unreadable ) when ( unreadable is InvalidDataException or XmlException )
+        catch ( InvalidDataException )
         {
             return targets;
         }
@@ -83,13 +87,14 @@ public static class SourcePages
         foreach ( var entry in form.Entries )
         {
             var mark = entry.Href.IndexOf( '#' );
-            if ( mark < 0 || mark == entry.Href.Length - 1 || Book.FindPath( form.NavigationPath, entry.Href ) is not { } path )
+            if ( mark < 0 || mark == entry.Href.Length - 1 || Book.IsRemote( entry.Href ) )
             {
                 // An entry without a fragment names no place inside a document; it stays unresolved.
                 targets.TryAdd( ( entry.Href, "" ), entry.Label );
                 continue;
             }
 
+            var path = mark == 0 ? form.NavigationPath : Book.ResolvePath( form.NavigationPath, entry.Href[ .. mark ] );
             targets.TryAdd( ( path, Uri.UnescapeDataString( entry.Href[ ( mark + 1 ) .. ] ) ), entry.Label.Trim() );
         }
         return targets;

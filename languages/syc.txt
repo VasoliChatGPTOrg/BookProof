@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	ܦܘܪܣܐ ܥܦܝܦܐ: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB ܥܒܪ ܬܚܘܡܐ ܕܡܫܘܚܬܐ ܕܒܬܪ ܦܫܛܐ.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	ܠܝܬ ܒ-EPUB ܫܛܪ̈ܐ XHTML ܕܡܬܩܪܝܢ ܒܛܟܣܐ ܕܩܪܝܢܐ.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	ܚܣܝܪ ܒ-EPUB ܛܘܡܣܐ META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	⁨{0}⁩ ܟܬܝܒ ܒܐܪܙܐ ܒܢܛܘܪܬܐ ܕܦܚܡܐ، ܘܡܛܠ ܗܢܐ BookProof ܠܐ ܡܫܟܚ ܕܢܩܪܐ ܟܬܒܐ ܗܢܐ. ܦܬܚ ܦܚܡܐ ܕܠܐ ܢܛܘܪܬܐ.
 BookModelErrors.EPUBPackageFileIsMissing	ܚܣܝܪ ܛܘܡܣܐ ܕܨܪܪܐ ܕ-EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	ܚܣܝܪܐ ܐܘܪܚܐ ܕܨܪܪܐ ܕ-EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	ܡܒܘܥܐ EPUB ܣܢܝܩ ܥܠ ܥܩܪܐ html ܒܬܚܘܡܐ ܕܫܡ̈ܗܐ XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	ܕܝܠܝܬܐ CSS ܕܠܐ ܡ�
 ValidationErrors.InspectionRuleUnapprovedElement	ܐܣܛܘܟܣܐ ܕܠܐ ܡܦܣ
 ValidationErrors.InspectionRuleUnapprovedMetadata	ܝܕܥܬܐ ܕܟܬܒܐ ܕܠܐ ܡܦܣܐ
 ValidationErrors.InspectionRuleUnreferencedFootnote	ܥܘܗܕܢܐ ܬܚܬܝܐ ܕܠܝܬ ܠܗ ܕܘܟܪܢܐ
-ValidationErrors.InspectionRuleXhtmlSyntax	ܪܘܟܒܐ XHTML
 ValidationErrors.InspectionSideBySideContext	ܡܢ ܩܕܡ\n⁨{0}⁩\n\nܡܢ ܒܬܪ\n⁨{1}⁩
-ValidationErrors.InspectionSpineItemIsNotText	⁨{0}⁩ ܐܝܬܘܗܝ ܒܛܟܣܐ ܕܩܪܝܢܐ ܐܠܐ ܠܐ ܗܘܐ ܟܬܒܐ ܕܣܘܪܛܐ، ܐܝܟ ܕܦܐ ܕ SVG. ܚܙܘ̈ܐ ܘܛܒܥܐ ܫܒܩܝܢ ܠܗ؛ ܟܬܒܐ ܕܢܦܩ ܢܛܪ ܠܗ.
 ValidationErrors.InspectionWholeBookLocation	ܟܠܗ ܟܬܒܐ
 ValidationErrors.InvalidProfile	ܛܘܦܣܐ ܠܐ ܫܪܝܪܐ.
 ValidationErrors.ProfileDisallowsInlineFormatting	ܛܘܦܣܐ ܗܫܝܐ ܕܫܘܪܪܐ ܠܐ ܡܦܣ ܢܝܫ̈ܐ ܕܒܓܘ ܣܪܛܐ ܕܐܬܥܬܩܘ.

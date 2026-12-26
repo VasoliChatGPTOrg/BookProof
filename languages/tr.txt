@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Yinelenen kitap dosyası: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB, açılmış boyut sınırını aşıyor.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB’un spine listesinde okunabilir XHTML belgesi yok.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB’da META-INF/container.xml eksik.
-BookModelErrors.EPUBIsProtected	“{0}” kopya korumasıyla şifrelenmiş, bu yüzden BookProof bu kitabı okuyamıyor. Korumasız bir kopya açın.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB paket dosyası eksik.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB paket yolu eksik.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB kaynağının kökü, XHTML ad alanında bir html öğesi olmalıdır.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Onaylanmamış CSS özelli�
 ValidationErrors.InspectionRuleUnapprovedElement	Onaylanmamış öğe
 ValidationErrors.InspectionRuleUnapprovedMetadata	Onaylanmamış meta veri
 ValidationErrors.InspectionRuleUnreferencedFootnote	Göndermesi olmayan dipnot
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML söz dizimi
 ValidationErrors.InspectionSideBySideContext	ÖNCE\n{0}\n\nSONRA\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” okuma sırasında yer alıyor ama bir metin belgesi değil, örneğin bir SVG sayfası. Görünümler ve baskı onu atlar; dışa aktarılan kitap onu korur.
 ValidationErrors.InspectionWholeBookLocation	Tüm kitap
 ValidationErrors.InvalidProfile	Geçersiz profil.
 ValidationErrors.ProfileDisallowsInlineFormatting	Etkin doğrulama profili, kopyalanan satır içi biçimlere izin vermiyor.

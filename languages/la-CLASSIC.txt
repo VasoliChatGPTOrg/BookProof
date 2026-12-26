@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Res iterata: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB explicatus modum magnitudinis excedit.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB in ordine legendi nullum documentum XHTML habet, quod legi possit.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	In EPUB deest META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	{0} arcanis notis contra exscribendum munitum est; itaque BookProof hunc librum legere non potest. Exemplar sine munimento aperi.
 BookModelErrors.EPUBPackageFileIsMissing	Fasciculus sarcinae EPUB deest.
 BookModelErrors.EPUBPackagePathIsMissing	Via sarcinae EPUB deest.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Fons EPUB radicem html in spatio nominum XHTML habere debet.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Proprietas CSS non probata
 ValidationErrors.InspectionRuleUnapprovedElement	Elementum non probatum
 ValidationErrors.InspectionRuleUnapprovedMetadata	Notitia libri non probata
 ValidationErrors.InspectionRuleUnreferencedFootnote	Nota ima sine mentione
-ValidationErrors.InspectionRuleXhtmlSyntax	Compositio XHTML
 ValidationErrors.InspectionSideBySideContext	ANTE\n{0}\n\nPOST\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} in ordine legendi est, sed scriptum non est, velut pagina SVG. Conspectus et impressio id omittunt; liber emissus id servat.
 ValidationErrors.InspectionWholeBookLocation	Totus liber
 ValidationErrors.InvalidProfile	Norma vitiosa est.
 ValidationErrors.ProfileDisallowsInlineFormatting	Norma probandi, quae nunc valet, conformationem intra versum exscriptam non admittit.

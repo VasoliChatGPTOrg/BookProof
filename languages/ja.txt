@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	リソースが重複しています：{0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUBの展開後のサイズが上限を超えています。
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUBのspineに、読み取り可能なXHTML文書がありません。
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUBにMETA-INF/container.xmlがありません。
-BookModelErrors.EPUBIsProtected	「{0}」はコピー保護で暗号化されているため、BookProofはこの本を読めません。保護のないコピーを開いてください。
 BookModelErrors.EPUBPackageFileIsMissing	EPUBのパッケージファイルがありません。
 BookModelErrors.EPUBPackagePathIsMissing	EPUBのパッケージパスがありません。
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUBのソースには、XHTML名前空間のhtmlルートが必要です。
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	未承認のCSSプロパテ
 ValidationErrors.InspectionRuleUnapprovedElement	未承認の要素
 ValidationErrors.InspectionRuleUnapprovedMetadata	未承認のメタデータ
 ValidationErrors.InspectionRuleUnreferencedFootnote	参照されていない脚注
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML構文
 ValidationErrors.InspectionSideBySideContext	変更前\n{0}\n\n変更後\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	「{0}」は読み順に含まれていますが、SVGページなど、テキスト文書ではありません。表示と印刷では省かれ、書き出した本には残ります。
 ValidationErrors.InspectionWholeBookLocation	書籍全体
 ValidationErrors.InvalidProfile	プロファイルが無効です。
 ValidationErrors.ProfileDisallowsInlineFormatting	有効な検証プロファイルでは、コピーしたインラインの書式が許可されていません。

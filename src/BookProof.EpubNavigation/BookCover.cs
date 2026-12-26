@@ -34,7 +34,8 @@ public static class BookCover
         var items = Items( package );
         var item = items.FirstOrDefault( entry => NoteSemantics.HasType( ( string? ) entry.Attribute( MarkupAttributes.Properties ), CoverProperty ) )
             ?? ( CoverMeta( package ) is { } meta ? items.FirstOrDefault( entry => ( string? ) entry.Attribute( MarkupAttributes.Id ) == ( string? ) meta.Attribute( MarkupAttributes.Content ) ) : null );
-        return new( Book.FindPath( packagePath, ( string? ) item?.Attribute( MarkupAttributes.Href ) ), candidates );
+        var href = ( string? ) item?.Attribute( MarkupAttributes.Href );
+        return new( href is null || Book.IsRemote( href ) ? null : Book.ResolvePath( packagePath, href ), candidates );
     }
 
     /// <summary>Makes the image at <paramref name="path"/> the cover, refusing a resource that is not an image of a cover media type.</summary>
@@ -53,7 +54,7 @@ public static class BookCover
         BookAssets.Register( book, path, resource.MediaType, ManifestIdStem );
         var package = PackageDocument.Read( book );
         var items = Items( package );
-        var target = items.Single( item => Book.FindPath( book.PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ) == path );
+        var target = items.Single( item => ( string? ) item.Attribute( MarkupAttributes.Href ) is { } href && !Book.IsRemote( href ) && Book.ResolvePath( book.PackagePath, href ) == path );
         foreach ( var item in items.Where( item => item != target ) )
         {
             SetCoverProperty( item, false );

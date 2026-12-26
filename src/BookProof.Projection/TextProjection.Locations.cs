@@ -48,7 +48,8 @@ public sealed partial class TextProjection
         };
     }
 
-    public string? SourceDocumentAt( int position ) => TextAt( position )?.Document.Path;
+    public string? SourceDocumentAt( int position ) => SegmentAt( position ) is { } segment && position < segment.Start + segment.Length
+        ? segment.Document.Path : null;
 
     /// <summary>The text segment that holds <paramref name="position"/>, or the last one before it; segments are in projection order.</summary>
     private TextSegment? SegmentAt( int position )
@@ -57,38 +58,14 @@ public sealed partial class TextProjection
         return index >= 0 ? Segments[ index ] : null;
     }
 
-    /// <summary>The text segment with the character at <paramref name="position"/>, or null for a line end that only the projection has.</summary>
-    public TextSegment? TextAt( int position ) => SegmentAt( position ) is { } segment && position < segment.Start + segment.Length ? segment : null;
-
-    /// <summary>The parts of a range that the book's own text covers, in order, each inside one segment.</summary>
-    public IEnumerable<( TextSegment Segment, int Start, int Length )> PartsIn( int start, int end )
+    private int SegmentIndexAt( int position )
     {
-        for ( var index = Math.Max( 0, SegmentIndexAt( start ) ); index < Segments.Count && Segments[ index ].Start < end; index ++ )
-        {
-            var segment = Segments[ index ];
-            var from = Math.Max( start, segment.Start );
-            var to = Math.Min( end, segment.Start + segment.Length );
-            if ( from < to )
-            {
-                yield return ( segment, from, to - from );
-            }
-        }
-    }
-
-    /// <summary>The index of the last block that begins at or before <paramref name="position"/>, or -1.</summary>
-    internal int BlockIndexAt( int position ) => LastStartingAt( Blocks, block => block.Start, position );
-
-    private int SegmentIndexAt( int position ) => LastStartingAt( Segments, segment => segment.Start, position );
-
-    /// <summary>The index of the last item, in projection order, that begins at or before the position, or -1.</summary>
-    private static int LastStartingAt<T>( IReadOnlyList<T> items, Func<T, int> start, int position )
-    {
-        var ( low, high ) = ( 0, items.Count - 1 );
+        var ( low, high ) = ( 0, Segments.Count - 1 );
         var found = - 1;
         while ( low <= high )
         {
             var middle = ( low + high ) / 2;
-            if ( start( items[ middle ] ) <= position )
+            if ( Segments[ middle ].Start <= position )
             {
                 found = middle;
                 low = middle + 1;

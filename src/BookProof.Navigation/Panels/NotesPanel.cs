@@ -28,10 +28,6 @@ public sealed class NotesPanel( IBookNavigationHost host, ReadingHistory history
     private readonly TextBlock _notesSummary = WrappedText( "" );
     private Button? _goToNoteReference, _goToNoteBody;
 
-    // Reading the notes walks every document, and a refresh follows each change of the view (#62). The committed book does not change with the view.
-    private ( BookRevision Book, ImmutableArray<NoteEntry> Notes )? _read;
-    private ImmutableArray<NoteEntry> _shown = [];
-
     private NoteEntry? SelectedNote => ( _notesList.SelectedItem as ListBoxItem )?.Tag as NoteEntry;
 
     private BookSide NotesSide => Session.BookFor( State.ActiveSide ) is not null ? State.ActiveSide : Session.Project.After is not null ? BookSide.Revision : BookSide.Original;
@@ -147,67 +143,46 @@ public sealed class NotesPanel( IBookNavigationHost host, ReadingHistory history
             return;
         var side = NotesSide;
         var book = Session.BookFor( side );
+        var keep = SelectedNote;
+        _notesList.Items.Clear();
         if ( book is null )
         {
-            _read = null;
-            Show( [] );
             _notesSummary.Text = ControlsText.NoBookSelected;
             UpdateNoteActions();
             return;
         }
 
-        if ( _read is not { } read || !read.Book.MatchesCurrent( book ) )
-        {
-            _read = read = ( BookRevision.Capture( book ), BookNotes.Read( book ) );
-        }
-
-        var notes = read.Notes;
+        var notes = BookNotes.Read( book );
         var filter = ( _notesFilter.SelectedItem as ViewChoice<NotesFilter> )?.Value ?? NotesFilter.All;
         var query = _notesSearch.Text?.Trim() ?? "";
-        Show( [ .. notes.Where( note => NoteShown( note, filter, query ) ) ] );
-        var summary = ControlsText.Format( NavigationText.NotesSummary, _notesList.ItemCount, notes.Length, notes.Count( note => note.Problem != NoteProblem.None ) );
-        _notesSummary.Text = Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? ControlsText.Format( ControlsText.TwoPartDetail, summary, NavigationText.NotesDraftsNotListed ) : summary;
-        UpdateNoteActions();
-    }
-
-    /// <summary>Lists the notes. The rows of a list that stays the same stay as they are, with the scroll position and the selection.</summary>
-    private void Show( ImmutableArray<NoteEntry> notes )
-    {
-        if ( notes.SequenceEqual( _shown ) )
-            return;
-        var keep = SelectedNote;
-        _shown = notes;
-        _notesList.Items.Clear();
-        foreach ( var note in notes )
+        foreach ( var note in notes.Where( note => NoteShown( note, filter, query ) ) )
         {
-            var item = NoteRow( note );
+            var heading = note.Label.Length > 0 ? ControlsText.Format( ControlsText.TwoPartDetail, note.Label, note.ReferencePath ) : ControlsText.Format( ControlsText.TwoPartDetail, NavigationText.NoteWithoutReference, note.NotePath );
+            var detail = note.Problem == NoteProblem.None ? note.Text : note.Text.Length > 0 ? ControlsText.Format( ControlsText.TwoPartDetail, NoteProblemText( note.Problem ), note.Text ) : NoteProblemText( note.Problem );
+            var item = new ListBoxItem
+            {
+                Tag = note,
+                Content = new StackPanel
+                {
+                    Children =
+                    {
+                        ChromeText( heading, StudioClasses.Strong ), ChromeText( detail, StudioClasses.Muted )
+                    }
+                }
+            };
+            item.Classes.Set( StudioClasses.Markers.NoteProblem, note.Problem != NoteProblem.None );
+            AutomationProperties.SetName( item, ControlsText.Format( ControlsText.TwoPartDetail, heading, detail ) );
+            ToolTip.SetTip( item, detail );
             _notesList.Items.Add( item );
             if ( note == keep )
             {
                 _notesList.SelectedItem = item;
             }
         }
-    }
 
-    private static ListBoxItem NoteRow( NoteEntry note )
-    {
-        var heading = note.Label.Length > 0 ? ControlsText.Format( ControlsText.TwoPartDetail, note.Label, note.ReferencePath ) : ControlsText.Format( ControlsText.TwoPartDetail, NavigationText.NoteWithoutReference, note.NotePath );
-        var detail = note.Problem == NoteProblem.None ? note.Text : note.Text.Length > 0 ? ControlsText.Format( ControlsText.TwoPartDetail, NoteProblemText( note.Problem ), note.Text ) : NoteProblemText( note.Problem );
-        var item = new ListBoxItem
-        {
-            Tag = note,
-            Content = new StackPanel
-            {
-                Children =
-                {
-                    ChromeText( heading, StudioClasses.Strong ), ChromeText( detail, StudioClasses.Muted )
-                }
-            }
-        };
-        item.Classes.Set( StudioClasses.Markers.NoteProblem, note.Problem != NoteProblem.None );
-        AutomationProperties.SetName( item, ControlsText.Format( ControlsText.TwoPartDetail, heading, detail ) );
-        ToolTip.SetTip( item, detail );
-        return item;
+        var summary = ControlsText.Format( NavigationText.NotesSummary, _notesList.ItemCount, notes.Length, notes.Count( note => note.Problem != NoteProblem.None ) );
+        _notesSummary.Text = Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? ControlsText.Format( ControlsText.TwoPartDetail, summary, NavigationText.NotesDraftsNotListed ) : summary;
+        UpdateNoteActions();
     }
 
     public void FocusSearch()

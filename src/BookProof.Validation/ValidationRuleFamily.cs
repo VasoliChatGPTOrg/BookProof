@@ -51,7 +51,7 @@ internal static class ValidationRuleFamilies
             or InspectionRule.EpubContentCompatibility
             => ValidationRuleFamily.Package,
         InspectionRule.UnapprovedElement or InspectionRule.UnapprovedAttribute or InspectionRule.UnapprovedClass or InspectionRule.EventHandler
-            or InspectionRule.HiddenContent or InspectionRule.XhtmlSyntax
+            or InspectionRule.HiddenContent
             => ValidationRuleFamily.Markup,
         InspectionRule.FootnoteAdded or InspectionRule.FootnoteAnchorContextChanged or InspectionRule.FootnoteBodies or InspectionRule.FootnoteLabelChanged
             or InspectionRule.FootnoteMoved or InspectionRule.FootnoteMovedIntoText or InspectionRule.FootnoteMovedOutOfText or InspectionRule.FootnoteReferences

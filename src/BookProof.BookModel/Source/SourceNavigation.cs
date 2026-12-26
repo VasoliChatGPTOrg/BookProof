@@ -1,3 +1,4 @@
+using AngleSharp.Html.Parser;
 using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.BookModel;
@@ -40,7 +41,7 @@ public static class SourceNavigation
         => Resolve( book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal ), from, reference );
 
     /// <summary>Whether a reference names no file of the book, as a web address does, or data that is written into the reference itself.</summary>
-    public static bool IsExternal( string reference ) => Book.IsRemote( reference ) || LinkUris.Scheme( reference ) is not null;
+    public static bool IsExternal( string reference ) => reference.StartsWith( "//", StringComparison.Ordinal ) || Uri.TryCreate( reference, UriKind.Absolute, out _ );
 
     public static bool DeclaresBase( SourceElement element ) => element.Attribute( "base", XmlNamespaces.Xml ) is not null ||
         element.Local == HtmlTags.Base && element.Attributes.Any( attribute => attribute.Name == MarkupAttributes.Href );
@@ -85,7 +86,10 @@ public static class SourceNavigation
         if ( html )
         {
             ct.ThrowIfCancellationRequested();
-            using var document = SourceDom.Parse( source );
+            using var document = new HtmlParser( new HtmlParserOptions
+            {
+                IsKeepingSourceReferences = true
+            } ).ParseDocument( source );
             matches.AddRange( document.All.Where( element => element.Id == id && element.SourceReference is not null ).Select( element => element.SourceReference!.Position.Index ) );
         }
         else

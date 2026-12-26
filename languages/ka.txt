@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	გამეორებული რესუ
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB გაშლილი მონაცემების ზომის ზღვარს აჭარბებს.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-ის კითხვის თანმიმდევრობაში წაკითხვადი XHTML-დოკუმენტები არ არის.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-ს აკლია META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	„{0}“ დაშიფრულია ასლის დაცვით, ამიტომ BookProof ამ წიგნს ვერ წაიკითხავს. გახსენით დაუცველი ასლი.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-ს აკლია პაკეტის ფაილი.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB-ში პაკეტის ბილიკი მითითებული არ არის.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-ის საწყის კოდს სჭირდება html ძირეული ელემენტი XHTML-ის სახელთა სივრცეში.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	დაუმტკიცე
 ValidationErrors.InspectionRuleUnapprovedElement	დაუმტკიცებელი ელემენტი
 ValidationErrors.InspectionRuleUnapprovedMetadata	დაუმტკიცებელი მეტამონაცემები
 ValidationErrors.InspectionRuleUnreferencedFootnote	სქოლიო მითითების გარეშე
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-ის სინტაქსი
 ValidationErrors.InspectionSideBySideContext	მანამდე\n{0}\n\nშემდეგ\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	„{0}“ შედის კითხვის თანმიმდევრობაში, მაგრამ ტექსტური დოკუმენტი არ არის, მაგალითად SVG გვერდია. ხედები და ბეჭდვა მას გამოტოვებს; ექსპორტირებული წიგნი მას ინარჩუნებს.
 ValidationErrors.InspectionWholeBookLocation	მთელი წიგნი
 ValidationErrors.InvalidProfile	არამართებული პროფილი.
 ValidationErrors.ProfileDisallowsInlineFormatting	ვალიდაციის აქტიური პროფილი კოპირებულ ხაზისშიდა ფორმატირებას არ უშვებს.

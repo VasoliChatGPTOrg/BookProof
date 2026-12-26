@@ -69,9 +69,6 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
     {
         if ( element.SourceReference?.Position.Index is not { } opening || !_elements.TryGetValue( opening, out var bounds ) )
             return null;
-        // Scripts and style sheets inside a block are not prose, so the block is edited in Code.
-        if ( element.QuerySelectorAll( "*" ).Any( child => HtmlGrammar.DesignExcludedContainers.Contains( child.LocalName ) ) )
-            return null;
 
         using var nodes = DocumentBlocks.TextNodes( element ).GetEnumerator();
         var ranges = new Dictionary<IText, TextRange>( ReferenceEqualityComparer.Instance );

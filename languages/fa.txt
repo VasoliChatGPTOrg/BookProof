@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	منبع تکراری: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	اندازهٔ EPUB پس از خروج از حالت فشرده از حد مجاز بیشتر است.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB در ترتیب خواندن خود هیچ سند XHTML خوانایی ندارد.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB فایل META-INF/container.xml را ندارد.
-BookModelErrors.EPUBIsProtected	«⁨{0}⁩» با حفاظت در برابر کپی رمزگذاری شده است و BookProof نمی‌تواند این کتاب را بخواند. نسخه‌ای بدون حفاظت باز کنید.
 BookModelErrors.EPUBPackageFileIsMissing	فایل بستهٔ EPUB یافت نشد.
 BookModelErrors.EPUBPackagePathIsMissing	مسیر بستهٔ EPUB یافت نشد.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	کد منبع EPUB باید ریشهٔ html در فضای نام XHTML داشته باشد.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	ویژگی CSS تأییدن
 ValidationErrors.InspectionRuleUnapprovedElement	عنصر تأییدنشده
 ValidationErrors.InspectionRuleUnapprovedMetadata	فرادادهٔ تأییدنشده
 ValidationErrors.InspectionRuleUnreferencedFootnote	پانویس بدون ارجاع
-ValidationErrors.InspectionRuleXhtmlSyntax	نحو XHTML
 ValidationErrors.InspectionSideBySideContext	قبل\n⁨{0}⁩\n\nبعد\n⁨{1}⁩
-ValidationErrors.InspectionSpineItemIsNotText	«⁨{0}⁩» در ترتیب خواندن است اما سند متنی نیست، مانند یک صفحهٔ SVG. نماها و چاپ آن را کنار می‌گذارند؛ کتاب برون‌بری‌شده آن را نگه می‌دارد.
 ValidationErrors.InspectionWholeBookLocation	کل کتاب
 ValidationErrors.InvalidProfile	پروفایل نامعتبر است.
 ValidationErrors.ProfileDisallowsInlineFormatting	پروفایل اعتبارسنجی فعال، نشانه‌های درون‌خطی کپی‌شده را مجاز نمی‌داند.

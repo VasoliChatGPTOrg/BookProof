@@ -65,9 +65,15 @@ public sealed partial class Book
         {
             var href = ( string? ) item.Attribute( MarkupAttributes.Href );
             var type = ( string? ) item.Attribute( MarkupAttributes.MediaType );
-            if ( !string.IsNullOrWhiteSpace( type ) && FindPath( path, href ) is { } resource )
+            if ( string.IsNullOrWhiteSpace( href ) || string.IsNullOrWhiteSpace( type ) || IsRemote( href ) )
+                continue;
+            try
             {
-                mediaTypes.TryAdd( resource, type );
+                mediaTypes.TryAdd( ResolvePath( path, href ), type );
+            }
+            catch ( InvalidDataException )
+            {
+                // Ignore malformed or escaping manifest paths.
             }
         }
         var types = mediaTypes.ToImmutable();

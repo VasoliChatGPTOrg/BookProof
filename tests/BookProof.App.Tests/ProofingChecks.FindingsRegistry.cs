@@ -425,12 +425,7 @@ public sealed partial class ProofingChecks
     private StudioWindow OpenAccessibilityProblems()
     {
         var source = AuditedSource.Replace( "<h1>Title</h1><p>", "<h1 id='duplicate'>Title</h1><p id='duplicate'>", StringComparison.Ordinal );
-        // The book holds the picture, so that the duplicate identifier stays its only validation problem: a reference to a file that is not in
-        // the book is one too (stabilization of December 2026, ValidationSuite).
-        var book = Sample( "revision.epub" );
-        book.Resources[ "a.png" ] = [ .. Convert.FromBase64String( GuiImagePng ) ];
-        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
-        var studio = OpenRevision( book );
+        var studio = OpenRevisionSource( source );
         studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityAuditFinding?>( null );
         Execute( studio, "workspace-review", "validation", "accessibility-audit", "focus-validation" );
         return studio;

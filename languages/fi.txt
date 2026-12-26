@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Resurssi on kahteen kertaan: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB ylittää puretun koon enimmäisrajan.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB:n lukemisjärjestyksessä ei ole luettavia XHTML-asiakirjoja.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB:stä puuttuu META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	”{0}” on salattu kopiosuojauksella, joten BookProof ei voi lukea tätä kirjaa. Avaa suojaamaton kopio.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB:n pakettitiedosto puuttuu.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB:n pakettipolku puuttuu.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB:n lähdekoodin juurielementin on oltava XHTML-nimiavaruuden html.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Hyväksymätön CSS-ominais
 ValidationErrors.InspectionRuleUnapprovedElement	Hyväksymätön elementti
 ValidationErrors.InspectionRuleUnapprovedMetadata	Hyväksymättömät metatiedot
 ValidationErrors.InspectionRuleUnreferencedFootnote	Alaviite, johon ei viitata
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-syntaksi
 ValidationErrors.InspectionSideBySideContext	ENNEN\n{0}\n\nJÄLKEEN\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	”{0}” on lukemisjärjestyksessä, mutta se ei ole tekstiasiakirja vaan esimerkiksi SVG-sivu. Näkymät ja tuloste jättävät sen pois; viety kirja säilyttää sen.
 ValidationErrors.InspectionWholeBookLocation	Koko kirja
 ValidationErrors.InvalidProfile	Profiili ei kelpaa.
 ValidationErrors.ProfileDisallowsInlineFormatting	Käytössä oleva validointiprofiili ei salli kopioituja tekstinsisäisiä merkintöjä.

@@ -199,12 +199,6 @@ NAPOMENA REVIZIJE
   <data name="InspectionRuleUnapprovedMetadata" xml:space="preserve">
     <value>Neodobreni metapodaci</value>
   </data>
-  <data name="InspectionRuleXhtmlSyntax" xml:space="preserve">
-    <value>XHTML sintaksa</value>
-  </data>
-  <data name="InspectionSpineItemIsNotText" xml:space="preserve">
-    <value>„{0}” je u redosledu čitanja, ali nije tekstualni dokument, na primer SVG strana. Prikazi i štampa ga izostavljaju; izvezena knjiga ga zadržava.</value>
-  </data>
   <data name="InspectionRuleUnreferencedFootnote" xml:space="preserve">
     <value>Fusnota bez reference</value>
   </data>

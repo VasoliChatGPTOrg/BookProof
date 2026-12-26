@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	ϩⲩⲗⲏ ⲉⲥⲕⲏⲃ: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	ⲡϣⲓ ⲙⲡ-EPUB ⲙⲛⲛⲥⲁ ⲡⲃⲱⲗ ⲟⲩⲟⲧⲃ ⲉⲡⲧⲟϣ.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	ⲙⲛ ⲉⲅⲅⲣⲁⲫⲟⲛ ⲛ-XHTML ϩⲛ ⲧⲧⲁⲝⲓⲥ ⲛⲱϣ (spine) ⲙⲡ-EPUB ⲉⲩⲛ ϣϭⲟⲙ ⲉⲟϣϥ.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	META-INF/container.xml ϣⲁⲁⲧ ϩⲙ ⲡ-EPUB.
-BookModelErrors.EPUBIsProtected	{0} ϩⲏⲡ ϩⲛ ⲟⲩϩⲁⲣⲉϩ ⲉⲡϫⲱⲱⲙⲉ, ⲉⲧⲃⲉ ⲡⲁⲓ BookProof ⲛⲁϣⲱϣ ⲁⲛ ⲙⲡⲉⲓϫⲱⲱⲙⲉ. ⲟⲩⲱⲛ ⲛⲟⲩϫⲱⲱⲙⲉ ⲁϫⲛ ϩⲁⲣⲉϩ.
 BookModelErrors.EPUBPackageFileIsMissing	ⲡⲧⲟⲙⲟⲥ ⲛⲧⲕⲓⲃⲱⲧⲟⲥ ⲙⲡ-EPUB ϣⲁⲁⲧ.
 BookModelErrors.EPUBPackagePathIsMissing	ⲧⲉϩⲓⲏ ⲛⲧⲕⲓⲃⲱⲧⲟⲥ ⲙⲡ-EPUB ϣⲁⲁⲧ.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	ⲧⲡⲏⲅⲏ ⲙⲡ-EPUB ⲣⲭⲣⲉⲓⲁ ⲛⲟⲩⲛⲟⲩⲛⲉ html ϩⲛ ⲧⲉⲭⲱⲣⲁ ⲛⲣⲁⲛ ⲛ-XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	ⲓⲇⲓⲱⲙⲁ ⲛ-CSS 
 ValidationErrors.InspectionRuleUnapprovedElement	ⲥⲧⲟⲓⲭⲉⲓⲟⲛ ⲉⲙⲡⲟⲩϣⲟⲡϥ
 ValidationErrors.InspectionRuleUnapprovedMetadata	ⲛⲉⲧⲉⲧⲃⲏⲏⲧϥ ⲉⲙⲡⲟⲩϣⲟⲡⲟⲩ
 ValidationErrors.InspectionRuleUnreferencedFootnote	ⲥⲭⲟⲗⲓⲟⲛ ⲙⲡⲉⲥⲏⲧ ⲁϫⲛ ⲁⲛⲁⲫⲟⲣⲁ
-ValidationErrors.InspectionRuleXhtmlSyntax	ⲥⲩⲛⲧⲁⲝⲓⲥ ⲛ-XHTML
 ValidationErrors.InspectionSideBySideContext	ϩⲁⲑⲏ\n{0}\n\nⲙⲛⲛⲥⲱⲥ\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} ϣⲟⲟⲡ ϩⲛ ⲧⲧⲁⲝⲓⲥ ⲛⲱϣ, ⲁⲗⲗⲁ ⲟⲩⲥϩⲁⲓ ⲁⲛ ⲡⲉ, ⲛⲑⲉ ⲛⲟⲩⲥⲉⲗⲓⲥ SVG. ⲛⲉϭⲓⲛⲛⲁⲩ ⲙⲛ ⲡⲧⲩⲡⲟⲥ ⲕⲱ ⲙⲙⲟϥ ⲛⲥⲱⲟⲩ; ⲡϫⲱⲱⲙⲉ ⲉⲧⲟⲩⲛⲁⲧⲁⲁϥ ⲉⲃⲟⲗ ϩⲁⲣⲉϩ ⲉⲣⲟϥ.
 ValidationErrors.InspectionWholeBookLocation	ⲡϫⲱⲱⲙⲉ ⲧⲏⲣϥ
 ValidationErrors.InvalidProfile	ⲭⲁⲣⲁⲕⲧⲏⲣ ⲛⲁⲇⲟⲕⲓⲙⲟⲥ.
 ValidationErrors.ProfileDisallowsInlineFormatting	ⲙⲉⲣⲉ ⲡⲉⲭⲁⲣⲁⲕⲧⲏⲣ ⲛⲇⲟⲕⲓⲙⲏ ⲉⲧⲣϩⲱⲃ ⲉⲡⲓⲧⲣⲉⲡⲉ ⲛⲛⲉⲥⲙⲟⲧ ⲛⲥⲧⲓⲭⲟⲥ ⲉⲛⲧⲁⲩϫⲓ ⲡⲉⲩⲉⲓⲛⲉ.

@@ -49,22 +49,40 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         return label;
     } );
 
-    /// <summary>What a file and its headings show. While none of it changes, the nodes stay as they are.</summary>
-    private sealed record ShownFile( BookResource Resource, bool ReadOnly, string? Source, int Revision );
+    private static IEnumerable<TreeViewItem> ExplorerNodes( ItemsControl parent )
+    {
+        foreach ( var item in parent.Items.OfType<TreeViewItem>() )
+        {
+            yield return item;
+            foreach ( var child in ExplorerNodes( item ) )
+            {
+                yield return child;
+            }
+        }
+    }
 
-    private readonly Dictionary<string, TreeViewItem> _branches = new( StringComparer.Ordinal );
-    private readonly Dictionary<( BookSide Side, string Path ), ( ShownFile Shown, TreeViewItem Node )> _files = [];
+    /// <summary>Tree state carried through one explorer rebuild: whether it is the first fill and which nodes were expanded.</summary>
+    private sealed record ExplorerBuild( TreeView Tree, bool Initial, HashSet<object> Expanded )
+    {
+        internal TreeViewItem Branch( string text, string key, bool defaultExpanded = false, int depth = 2 )
+        {
+            var branch = new TreeViewItem
+            {
+                Header = text,
+                HeaderTemplate = TreeChromeHeader( Tree, depth ),
+                Tag = key,
+                IsExpanded = Initial ? defaultExpanded : Expanded.Contains( key )
+            };
+            ToolTip.SetTip( branch, text );
+            return branch;
+        }
+    }
 
-    /// <summary>How many nodes were created since the start (#62: the tree of a large book is not built again when nothing in it changed).</summary>
-    public int CreatedNodes { get; private set; }
-
-    /// <summary>
-    /// Shows the books as they are now. Nodes of files that did not change stay in the tree, because attaching those of a large book again takes seconds.
-    /// A tree filled for the first time opens the folder of the text; afterwards the reader's own choice stays.
-    /// </summary>
     public void Refresh( TreeView tree, ExplorerResource? inspected )
     {
-        var initial = tree.ItemCount == 0;
+        var build = new ExplorerBuild( tree,
+            tree.ItemCount == 0,
+            [ .. ExplorerNodes( tree ).Where( n => n is { IsExpanded: true, Tag: not null } ).Select( n => n.Tag! ) ] );
         var selected = ( tree.SelectedItem as TreeViewItem )?.Tag;
         if ( selected is ExplorerResource && inspected is null )
         {
@@ -84,139 +102,85 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         }
 
         selected ??= State.ActivePath is null ? null : new DocumentLocation( State.ActiveSide, State.ActivePath );
-        List<TreeViewItem> roots = [];
+        tree.Items.Clear();
         foreach ( var ( side, book ) in new[]
         {
             ( BookSide.Revision, Session.Project.After ),
             ( BookSide.Original, Session.Project.Before )
         } )
         {
-            if ( book is null )
+            if ( book is not null )
             {
-                Forget( side );
-            }
-            else
-            {
-                roots.Add( BookRoot( tree, initial, side, book ) );
+                tree.Items.Add( ExplorerBookRoot( build, side, book ) );
             }
         }
-
-        Place( tree.Items, roots );
-        RestoreSelection( tree, selected );
-    }
-
-    private void Forget( BookSide side )
-    {
-        foreach ( var key in _branches.Keys.Where( key => key.StartsWith( side + ":", StringComparison.Ordinal ) ).ToArray() )
+        foreach ( var root in tree.Items.OfType<TreeViewItem>() )
         {
-            _branches.Remove( key );
+            RestoreExplorerSelection( tree, root, selected );
         }
-
-        ForgetFiles( side, [] );
-    }
-
-    private void ForgetFiles( BookSide side, HashSet<string> kept )
-    {
-        foreach ( var key in _files.Keys.Where( key => key.Side == side && !kept.Contains( key.Path ) ).ToArray() )
-        {
-            _files.Remove( key );
-        }
-    }
-
-    /// <summary>Puts new nodes in the place of those that differ, which stand between the first and the last nodes that both have in common.</summary>
-    private static void Place( ItemCollection items, IReadOnlyList<TreeViewItem> nodes )
-    {
-        var common = Math.Min( items.Count, nodes.Count );
-        var above = Enumerable.Range( 0, common ).TakeWhile( index => ReferenceEquals( items[ index ], nodes[ index ] ) ).Count();
-        var below = Enumerable.Range( 1, common - above ).TakeWhile( index => ReferenceEquals( items[ items.Count - index ], nodes[ ^ index ] ) ).Count();
-        for ( var index = items.Count - below - 1; index >= above; index -- )
-        {
-            items.RemoveAt( index );
-        }
-
-        for ( var index = above; index < nodes.Count - below; index ++ )
-        {
-            items.Insert( index, nodes[ index ] );
-        }
-    }
-
-    private TreeViewItem Node( TreeView tree, string text, object tag, int depth, bool expanded = false )
-    {
-        CreatedNodes ++;
-        return new()
-        {
-            Header = text,
-            HeaderTemplate = TreeChromeHeader( tree, depth ),
-            Tag = tag,
-            IsExpanded = expanded
-        };
-    }
-
-    private TreeViewItem Branch( TreeView tree, string text, string key, bool expanded, int depth = 2 )
-    {
-        if ( !_branches.TryGetValue( key, out var branch ) )
-        {
-            _branches[ key ] = branch = Node( tree, text, key, depth, expanded );
-        }
-
-        branch.Header = text;
-        ToolTip.SetTip( branch, text );
-        return branch;
     }
 
     /// <summary>A book with one folder per resource group, the text group expanded on first fill.</summary>
-    private TreeViewItem BookRoot( TreeView tree, bool initial, BookSide side, Book book )
+    private TreeViewItem ExplorerBookRoot( ExplorerBuild build, BookSide side, Book book )
     {
-        var root = Branch( tree, ControlsText.Format( ControlsText.TwoPartDetail, side, book.Name ) + ( side == BookSide.Original ? NavigationText.ReadOnlySuffix : "" ), side + ":root", initial, 1 );
+        var root = build.Branch( ControlsText.Format( ControlsText.TwoPartDetail, side, book.Name ) + ( side == BookSide.Original ? NavigationText.ReadOnlySuffix : "" ), side + ":root", true, 1 );
         AutomationProperties.SetName( root, ControlsText.Format( NavigationText.Book2, side, book.Name, side == BookSide.Original ? NavigationText.ReadOnlyCommaSuffix : "" ) );
         var catalog = book.GetResourceCatalog();
-        List<TreeViewItem> folders = [];
         foreach ( var group in Enum.GetValues<ResourceGroup>() )
         {
             var resources = catalog.Where( r => r.Group == group ).ToArray();
-            var folder = Branch( tree, ControlsText.Format( NavigationText.ResourceGroupCount, ResourceGroupLabel( group ), resources.Length ), side + ":group:" + group, initial && group == ResourceGroup.Text );
-            Place( folder.Items, [ .. resources.Select( resource => FileNode( tree, side, book, resource ) ) ] );
-            folders.Add( folder );
+            var folder = build.Branch( ControlsText.Format( NavigationText.ResourceGroupCount, ResourceGroupLabel( group ), resources.Length ), side + ":group:" + group, group == ResourceGroup.Text );
+            foreach ( var resource in resources )
+            {
+                folder.Items.Add( ExplorerResourceItem( build, side, book, resource ) );
+            }
+            root.Items.Add( folder );
         }
-
-        Place( root.Items, folders );
-        ForgetFiles( side, [ .. catalog.Select( resource => resource.Path ) ] );
         return root;
     }
 
     /// <summary>A resource with its spine position, role and size; content documents list their outline headings.</summary>
-    private TreeViewItem FileNode( TreeView tree, BookSide side, Book book, BookResource resource )
+    private TreeViewItem ExplorerResourceItem( ExplorerBuild build, BookSide side, Book book, BookResource resource )
     {
-        // Outline headings come from the valid draft preview, or the committed source, and are bound to the draft revision they describe.
-        var buffer = resource.IsContent ? Session.FindBuffer( side, resource.Path ) : null;
-        ShownFile shown = new( resource, !Session.CanEditSource( side, resource.Path ),
-            resource.IsContent ? buffer?.ValidPreview ?? book.GetDocumentSource( resource.Path ) : null, buffer?.Revision ?? 0 );
-        var known = _files.TryGetValue( ( side, resource.Path ), out var previous );
-        if ( known && previous.Shown == shown )
-            return previous.Node;
         var location = new DocumentLocation( side, resource.Path );
-        var role = shown.ReadOnly ? ControlsText.ReadOnly : NavigationText.EditableRevision;
+        var readOnly = !Session.CanEditSource( side, resource.Path );
+        var role = readOnly ? ControlsText.ReadOnly : NavigationText.EditableRevision;
         var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? NavigationText.AuxiliaryPrefix : "" ) + resource.Path;
-        var file = Node( tree, title, resource.IsText ? location : new ExplorerResource( side, resource.Path ), 3, known && previous.Node.IsExpanded );
-        Describe( file, ControlsText.Format( NavigationText.ExplorerResourceDescription, side, resource.Path, role, resource.MediaType, resource.ByteLength ) );
-        if ( shown.Source is { } source )
+        var file = new TreeViewItem
         {
-            AddHeadings( tree, file, location, source, shown.Revision, role );
+            Header = title,
+            HeaderTemplate = TreeChromeHeader( build.Tree, 3 ),
+            Tag = resource.IsText ? location : new ExplorerResource( side, resource.Path ),
+            IsExpanded = build.Expanded.Contains( location )
+        };
+        Describe( file, ControlsText.Format( NavigationText.ExplorerResourceDescription, side, resource.Path, role, resource.MediaType, resource.ByteLength ) );
+        if ( resource.IsContent )
+        {
+            AddExplorerHeadings( build.Tree, file, book, location, role );
         }
 
-        _files[ ( side, resource.Path ) ] = ( shown, file );
         return file;
     }
 
-    private void AddHeadings( TreeView tree, TreeViewItem file, DocumentLocation location, string source, int revision, string role )
+    /// <summary>Outline headings from the valid draft preview, or the committed source, bound to the draft revision they describe.</summary>
+    private void AddExplorerHeadings( TreeView tree, TreeViewItem file, Book book, DocumentLocation location, string role )
     {
+        var buffer = Session.FindBuffer( location.Side, location.Path );
+        var source = buffer?.ValidPreview ?? book.GetDocumentSource( location.Path );
         foreach ( var mark in SourceOutline.Read( source ) )
         {
-            var heading = Node( tree, mark.Label, new ExplorerHeading( location with
+            var heading = new TreeViewItem
             {
-                ElementId = mark.Id,
-                SourceOffset = mark.Offset
-            }, mark.Label, revision ), 4 );
+                Header = mark.Label,
+                HeaderTemplate = TreeChromeHeader( tree, 4 ),
+                Tag = new ExplorerHeading( location with
+                {
+                    ElementId = mark.Id,
+                    SourceOffset = mark.Offset
+                },
+                    mark.Label,
+                    buffer?.Revision ?? 0 )
+            };
             AutomationProperties.SetName( heading, ControlsText.Format( NavigationText.SourceLine2, location.Side, location.Path, mark.Label, mark.Line, role ) );
             file.Items.Add( heading );
             ToolTip.SetTip( heading,
@@ -225,23 +189,20 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
     }
 
     /// <summary>Selects the node whose tag equals the previous selection and expands its ancestors.</summary>
-    private void RestoreSelection( TreeView tree, object? selected )
+    private static bool RestoreExplorerSelection( TreeView tree, TreeViewItem item, object? selected )
     {
-        var node = selected switch
+        if ( Equals( item.Tag, selected ) )
         {
-            string key => _branches.GetValueOrDefault( key ),
-            DocumentLocation document => _files.GetValueOrDefault( ( document.Side, document.Path ) ).Node,
-            ExplorerResource resource => _files.GetValueOrDefault( ( resource.Side, resource.Path ) ).Node,
-            ExplorerHeading { Location: var place } => _files.GetValueOrDefault( ( place.Side, place.Path ) ).Node?.Items.OfType<TreeViewItem>().FirstOrDefault( heading => Equals( heading.Tag, selected ) ),
-            _ => null
-        };
-        node = Equals( node?.Tag, selected ) ? node : null;
-        tree.SelectedItem = node;
-        while ( node?.Parent is TreeViewItem parent )
-        {
-            parent.IsExpanded = true;
-            node = parent;
+            tree.SelectedItem = item;
+            return true;
         }
+        var contains = item.Items.OfType<TreeViewItem>().Any( child => RestoreExplorerSelection( tree, child, selected ) );
+        if ( contains )
+        {
+            item.IsExpanded = true;
+        }
+
+        return contains;
     }
 
     public static string ResourceGroupLabel( ResourceGroup group ) => group switch

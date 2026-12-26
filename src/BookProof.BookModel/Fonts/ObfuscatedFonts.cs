@@ -50,12 +50,6 @@ public sealed class ObfuscatedFonts
         return font;
     }
 
-    /// <summary>The resources that the encryption file names with a method other than those of the fonts, so that only the key of a reading system opens them.</summary>
-    internal static FrozenSet<string> Protected( IReadOnlyDictionary<string, ImmutableArray<byte>> resources ) => MethodsOf( resources )
-        .Where( entry => !Knows( entry.Value ) )
-        .Select( entry => entry.Key )
-        .ToFrozenSet( StringComparer.Ordinal );
-
     /// <summary>Whether the method is one of the two that obfuscate a font, which this program can open and apply.</summary>
     internal static bool Knows( string method ) => method is EncryptionNames.EpubObfuscation or EncryptionNames.AdobeObfuscation;
 

@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Duplisert ressurs: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB-en overskrider grensen for utpakket størrelse.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-en har ingen lesbare XHTML-dokumenter i leserekkefølgen (spine).
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-en mangler META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	«{0}» er kryptert med kopibeskyttelse, så BookProof kan ikke lese denne boken. Åpne en kopi uten beskyttelse.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-ens pakkefil mangler.
 BookModelErrors.EPUBPackagePathIsMissing	Banen til EPUB-ens pakkefil mangler.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-kildekoden må ha html som rotelement i XHTML-navneområdet.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	CSS-egenskap som ikke er go
 ValidationErrors.InspectionRuleUnapprovedElement	Element som ikke er godkjent
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadata som ikke er godkjent
 ValidationErrors.InspectionRuleUnreferencedFootnote	Fotnote uten referanse
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-syntaks
 ValidationErrors.InspectionSideBySideContext	FØR\n{0}\n\nETTER\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	«{0}» er med i leserekkefølgen, men er ikke et tekstdokument, for eksempel en SVG-side. Visningene og utskriften utelater det; den eksporterte boken beholder det.
 ValidationErrors.InspectionWholeBookLocation	Hele boken
 ValidationErrors.InvalidProfile	Ugyldig profil.
 ValidationErrors.ProfileDisallowsInlineFormatting	Den aktive valideringsprofilen tillater ikke de kopierte inline-merkene.

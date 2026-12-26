@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Fayil ɗin littafi da ya maimaitu: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB ɗin ya wuce iyakar girma bayan buɗe matsewa.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB ɗin ba shi da takardun XHTML masu karantuwa a jerin karatunsa.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB ɗin ba shi da META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	An ɓoye “{0}” da kariyar kwafi, don haka BookProof ba zai iya karanta wannan littafin ba. Buɗe kwafi marar kariya.
 BookModelErrors.EPUBPackageFileIsMissing	Fayil ɗin fakiti na EPUB ya ɓace.
 BookModelErrors.EPUBPackagePathIsMissing	Hanyar fakiti ta EPUB ta ɓace.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Tushen EPUB yana buƙatar tushen html a sararin suna na XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Halayyar CSS da ba a amince
 ValidationErrors.InspectionRuleUnapprovedElement	Ɓangaren da ba a amince ba
 ValidationErrors.InspectionRuleUnapprovedMetadata	Bayanan meta da ba a amince ba
 ValidationErrors.InspectionRuleUnreferencedFootnote	Bayanin ƙasa marar ishara
-ValidationErrors.InspectionRuleXhtmlSyntax	Nahawun XHTML
 ValidationErrors.InspectionSideBySideContext	KAFIN\n{0}\n\nBAYAN\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” yana cikin jerin karatu amma ba takardar rubutu ba ce, misali shafin SVG. Nune-nune da bugawa suna barin sa; littafin da aka fitar yana riƙe da shi.
 ValidationErrors.InspectionWholeBookLocation	Dukan littafi
 ValidationErrors.InvalidProfile	Furofayil mara inganci.
 ValidationErrors.ProfileDisallowsInlineFormatting	Furofayil ɗin tantancewa mai aiki bai yarda da alamomin cikin layi da aka kwafa ba.

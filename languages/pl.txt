@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Powtórzony zasób: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Plik EPUB po rozpakowaniu przekracza limit rozmiaru.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	W kolejności czytania pliku EPUB nie ma czytelnych dokumentów XHTML.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	W pliku EPUB brakuje META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	Plik „{0}” jest zaszyfrowany zabezpieczeniem przed kopiowaniem, więc BookProof nie może odczytać tej książki. Otwórz kopię bez zabezpieczenia.
 BookModelErrors.EPUBPackageFileIsMissing	Brakuje pliku pakietu EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	Brakuje ścieżki pakietu EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Kod źródłowy EPUB wymaga elementu głównego html w przestrzeni nazw XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Niedozwolona właściwość
 ValidationErrors.InspectionRuleUnapprovedElement	Niedozwolony element
 ValidationErrors.InspectionRuleUnapprovedMetadata	Niedozwolone metadane
 ValidationErrors.InspectionRuleUnreferencedFootnote	Przypis bez odwołania
-ValidationErrors.InspectionRuleXhtmlSyntax	Składnia XHTML
 ValidationErrors.InspectionSideBySideContext	PRZED\n{0}\n\nPO\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	Plik „{0}” należy do kolejności czytania, ale nie jest dokumentem tekstowym, tylko na przykład stroną SVG. Widoki i wydruk go pomijają; wyeksportowana książka go zachowuje.
 ValidationErrors.InspectionWholeBookLocation	Cała książka
 ValidationErrors.InvalidProfile	Nieprawidłowy profil.
 ValidationErrors.ProfileDisallowsInlineFormatting	Aktywny profil walidacji nie dopuszcza skopiowanego formatowania znaków.

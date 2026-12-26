@@ -72,7 +72,7 @@ public static partial class ReviewEdits
             var replacement = action == ChangeReviewAction.RestoreOriginal ? selected.BeforeText : correction;
             if ( replacement == selected.AfterText )
                 return;
-            TextEditor.Replace( fresh, selected, replacement );
+            TextEditor.Replace( fresh.After, selected.AfterStart, selected.AfterLength, replacement, options.Granularity );
             changed = true;
         },
             ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent,

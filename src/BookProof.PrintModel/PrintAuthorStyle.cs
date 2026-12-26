@@ -234,7 +234,8 @@ public sealed class PrintAuthorStyle
                     continue;
                 }
 
-                var path = Book.FindPath( document.Path, element.GetAttribute( MarkupAttributes.Href ) );
+                var href = element.GetAttribute( MarkupAttributes.Href )!;
+                var path = Book.IsRemote( href ) ? null : Book.ResolvePath( document.Path, href );
                 if ( path is not null && linked.Add( path ) && book.Resources.TryGetValue( path, out var bytes ) && Decoded( bytes ) is { } css )
                 {
                     yield return css;

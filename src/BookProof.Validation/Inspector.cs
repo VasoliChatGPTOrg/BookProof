@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
-using System.Xml;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
@@ -85,8 +84,6 @@ public static partial class Inspector
                 InspectDocument( document );
             }
 
-            InspectReadingOrder();
-
             foreach ( var finding in EpubRulesetInspection.Check( book, side == BookSide.Revision ? profile.Ruleset : EpubRuleset.Custom ) )
             {
                 Issue( finding.Rule, finding.Message.Invariant(), finding.Path, ErrorSeverity,
@@ -100,28 +97,9 @@ public static partial class Inspector
             return _rows;
         }
 
-        /// <summary>Items of the spine that are not text, such as an SVG page, stay in the book and are not among its documents.</summary>
-        private void InspectReadingOrder()
-        {
-            if ( book.PackagePath is not { } packagePath || !book.IsEpub )
-                return;
-            var package = PackageDocument.Read( book );
-            var items = EpubFormat.PackageChildren( package, EpubElements.Manifest ).ToLookup( item => ( string? ) item.Attribute( MarkupAttributes.Id ) ?? "" );
-            var skipped = EpubFormat.PackageChildren( package, EpubElements.Spine )
-                .Select( item => items[ ( string? ) item.Attribute( MarkupAttributes.Idref ) ?? "" ].FirstOrDefault() )
-                .Select( item => Book.FindPath( packagePath, ( string? ) item?.Attribute( MarkupAttributes.Href ) ) )
-                .OfType<string>()
-                .Where( path => book.Resources.ContainsKey( path ) && book.FindDocument( path ) is null );
-            foreach ( var path in skipped )
-            {
-                Issue( InspectionRule.Import, new InspectionMessage( nameof( ValidationErrors.InspectionSpineItemIsNotText ), path ), path );
-            }
-        }
-
         private void InspectDocument( ContentDocument doc )
         {
             _issueDocument = doc;
-            InspectSyntax( doc );
             var ids = new HashSet<string>();
             if ( includeInventory )
             {
@@ -139,27 +117,6 @@ public static partial class Inspector
 
             _issueDocument = null;
             _issueElement = null;
-        }
-
-        /// <summary>A reading system refuses a content document that is not well-formed, although the tolerant parser of the views shows it.</summary>
-        private void InspectSyntax( ContentDocument doc )
-        {
-            if ( !book.IsEpub )
-                return;
-            var source = doc.Serialize();
-            try
-            {
-                using var reader = SourceText.ReadXml( source );
-                while ( reader.Read() )
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-                }
-            }
-            catch ( XmlException error )
-            {
-                var place = SourceDiagnostic.Syntax( source, error );
-                Issue( InspectionRule.XhtmlSyntax, place.Message, doc.Path, ErrorSeverity, new( side, doc.Path, source, place.Offset, place.Length, place.Line, place.Column ) );
-            }
         }
 
         private void InspectElement( ContentDocument doc, IElement e, HashSet<string> ids )
@@ -218,7 +175,7 @@ public static partial class Inspector
                 Issue( InspectionRule.EventHandler, a.Name, location, ErrorSeverity );
             }
 
-            InspectResourceReferences( doc, e, location );
+            InspectResourceReferences( e, location );
             if ( e.LocalName == HtmlTags.Style )
             {
                 _cssSources[ location ] = ( e.TextContent, _sourceIndex.Element( doc, e ) );
@@ -260,15 +217,7 @@ public static partial class Inspector
             return name;
         }
 
-        private static bool IsStylesheetLink( IElement e ) => e.LocalName == HtmlTags.Link && ( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.StylesheetRelation );
-
-        private static bool LoadsResource( IElement link ) => IsStylesheetLink( link ) || ( link.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.IconRelation );
-
-        /// <summary>Whether a reference inside the book leads to a file that the book does not have, or out of the book.</summary>
-        private bool NamesMissingFile( string from, string reference ) => !string.IsNullOrWhiteSpace( reference ) && !SourceNavigation.IsExternal( reference )
-            && ( Book.FindPath( from, reference ) is not { } path || !book.Resources.ContainsKey( path ) );
-
-        private void InspectResourceReferences( ContentDocument doc, IElement e, string location )
+        private void InspectResourceReferences( IElement e, string location )
         {
             foreach ( var name in HtmlGrammar.ResourceReferenceAttributes )
             {
@@ -279,25 +228,16 @@ public static partial class Inspector
                 {
                     Issue( InspectionRule.ExecutableUrl, value, location, ErrorSeverity );
                 }
-                else if ( Book.IsRemote( value ) )
+                else if ( Book.IsRemote( value ) && ( name != MarkupAttributes.Href || e.LocalName == HtmlTags.Link ) )
                 {
-                    // Only a link that a reading system follows for the page is a resource; schema.DC and the like name a vocabulary.
-                    if ( name != MarkupAttributes.Href || e.LocalName == HtmlTags.Link && LoadsResource( e ) )
-                    {
-                        Issue( InspectionRule.ExternalResource, value, location, ErrorSeverity );
-                    }
-                }
-                else if ( book.IsEpub && NamesMissingFile( doc.Path, value ) && !IsStylesheetLink( e ) )
-                {
-                    Issue( InspectionRule.BrokenInternalLink, value, location, ErrorSeverity );
+                    Issue( InspectionRule.ExternalResource, value, location, ErrorSeverity );
                 }
             }
         }
 
         private void InspectLinks( ContentDocument doc, IElement e, string location )
         {
-            if ( e.LocalName == HtmlTags.Anchor && e.GetAttribute( MarkupAttributes.Href ) is { } internalHref && internalHref.Contains( '#' ) && internalHref.Split( '#', 2 )[ 1 ].Length > 0 && !Book.IsRemote( internalHref )
-                && !( book.IsEpub && NamesMissingFile( doc.Path, internalHref ) ) )
+            if ( e.LocalName == HtmlTags.Anchor && e.GetAttribute( MarkupAttributes.Href ) is { } internalHref && internalHref.Contains( '#' ) && internalHref.Split( '#', 2 )[ 1 ].Length > 0 && !Book.IsRemote( internalHref ) )
             {
                 var target = Semantics.ResolveLink( book, doc, internalHref, out _ );
                 if ( target is null )
@@ -310,15 +250,16 @@ public static partial class Inspector
                     Issue( InspectionRule.PageListTargetIsNotAPageMarker, internalHref, location );
                 }
             }
-            if ( !IsStylesheetLink( e ) || e.GetAttribute( MarkupAttributes.Href ) is not { } href || SourceNavigation.IsExternal( href ) )
+            if ( e.LocalName != HtmlTags.Link || !( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.StylesheetRelation ) || e.GetAttribute( MarkupAttributes.Href ) is not { } href || Book.IsRemote( href ) )
                 return;
-            if ( Book.FindPath( doc.Path, href ) is { } path && book.Resources.TryGetValue( path, out var bytes ) )
+            var path = Book.ResolvePath( doc.Path, href );
+            if ( book.Resources.TryGetValue( path, out var bytes ) )
             {
-                _cssSources[ path ] = ( Book.DecodeStylesheet( bytes ), _sourceIndex.Resource( path ) );
+                _cssSources[ path ] = ( Book.Decode( bytes ), _sourceIndex.Resource( path ) );
             }
             else
             {
-                Issue( InspectionRule.MissingStylesheet, Book.FindPath( doc.Path, href ) ?? href, location, ErrorSeverity );
+                Issue( InspectionRule.MissingStylesheet, path, location, ErrorSeverity );
             }
         }
 

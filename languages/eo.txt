@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Duobla rimedo: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	La EPUB superas la limon de malkunpremita grando.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	La EPUB havas neniujn legeblajn XHTML-dokumentojn en sia legordo.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	En la EPUB mankas META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	“{0}” estas ĉifrita per kopiprotekto, do BookProof ne povas legi ĉi tiun libron. Malfermu ekzempleron sen protekto.
 BookModelErrors.EPUBPackageFileIsMissing	La pakaĵdosiero de la EPUB mankas.
 BookModelErrors.EPUBPackagePathIsMissing	La vojo de la EPUB-pakaĵo mankas.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	La fonto de EPUB postulas radikon html en la nomspaco de XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Neaprobita CSS-eco
 ValidationErrors.InspectionRuleUnapprovedElement	Neaprobita elemento
 ValidationErrors.InspectionRuleUnapprovedMetadata	Neaprobitaj metadatumoj
 ValidationErrors.InspectionRuleUnreferencedFootnote	Nereferencata piednoto
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-sintakso
 ValidationErrors.InspectionSideBySideContext	ANTAŬE\n{0}\n\nPOSTE\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” estas en la legordo, sed ne estas teksta dokumento, ekzemple SVG-paĝo. La vidoj kaj la presado preterlasas ĝin; la eksportita libro konservas ĝin.
 ValidationErrors.InspectionWholeBookLocation	Tuta libro
 ValidationErrors.InvalidProfile	Nevalida profilo.
 ValidationErrors.ProfileDisallowsInlineFormatting	La aktiva validokontrola profilo ne permesas la kopiitajn enliniajn markojn.

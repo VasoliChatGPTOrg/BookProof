@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Ressource duplicate: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Le EPUB excede le limite de dimension discomprimite.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Le EPUB non ha documentos XHTML legibile in su spina.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	In le EPUB manca META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	“{0}” es cryptate con protection contra copia, dunque BookProof non pote leger iste libro. Aperi un copia sin protection.
 BookModelErrors.EPUBPackageFileIsMissing	Le file del pacchetto EPUB manca.
 BookModelErrors.EPUBPackagePathIsMissing	Le percurso del pacchetto EPUB manca.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Un fonte EPUB require un radice html in le spatio de nomines XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Proprietate CSS non approba
 ValidationErrors.InspectionRuleUnapprovedElement	Elemento non approbate
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadatos non approbate
 ValidationErrors.InspectionRuleUnreferencedFootnote	Nota al pede sin referentia
-ValidationErrors.InspectionRuleXhtmlSyntax	Syntaxe XHTML
 ValidationErrors.InspectionSideBySideContext	ANTE\n{0}\n\nPOST\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” es in le ordine de lectura ma non es un documento de texto, per exemplo un pagina SVG. Le vistas e le impression lo omitte; le libro exportate lo conserva.
 ValidationErrors.InspectionWholeBookLocation	Libro integre
 ValidationErrors.InvalidProfile	Profilo invalide.
 ValidationErrors.ProfileDisallowsInlineFormatting	Le profilo de validation active non permitte le marcas in linea copiate.

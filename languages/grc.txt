@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Διπλοῦν ἐφόδιον: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Τὸ EPUB ἐκταθὲν ὑπερβαίνει τὸ μέτρον τοῦ μεγέθους.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Τὸ EPUB οὐδὲν ἀναγνωστὸν σύγγραμμα XHTML ἔχει ἐν τῇ ῥάχει.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	Ἄπεστι τοῦ EPUB ἡ δέλτος META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	Τὸ {0} φυλακῇ τῆς ἀντιγραφῆς κέκρυπται, ὥστε τὸ BookProof τόδε τὸ βιβλίον ἀναγνῶναι οὐ δύναται. Ἄνοιξον ἀντίγραφον ἄνευ φυλακῆς.
 BookModelErrors.EPUBPackageFileIsMissing	Ἄπεστιν ἡ δέλτος τῆς συσκευασίας τοῦ EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	Ἄπεστιν ἡ ὁδὸς πρὸς τὴν συσκευασίαν τοῦ EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Ἡ πηγὴ τοῦ EPUB δεῖται ῥίζης html ἐν τῷ χώρῳ ὀνομάτων τοῦ XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Ἰδιότης CSS οὐ �
 ValidationErrors.InspectionRuleUnapprovedElement	Στοιχεῖον οὐ συγκεχωρημένον
 ValidationErrors.InspectionRuleUnapprovedMetadata	Τὰ περὶ βιβλίου οὐ συγκεχωρημένα
 ValidationErrors.InspectionRuleUnreferencedFootnote	Ὑποσχόλιον ἄνευ ἀναφορᾶς
-ValidationErrors.InspectionRuleXhtmlSyntax	Σύνταξις XHTML
 ValidationErrors.InspectionSideBySideContext	ΠΡΟΤΕΡΟΝ\n{0}\n\nΥΣΤΕΡΟΝ\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	Τὸ {0} ἐν τῇ τάξει τῆς ἀναγνώσεως ἐστίν, ἀλλ’ οὐ γράμμα ἐστίν, οἷον σελὶς SVG. Αἱ ὄψεις καὶ ἡ ἐκτύπωσις αὐτὸ παραλείπουσιν· τὸ δὲ ἐξαχθὲν βιβλίον αὐτὸ σῴζει.
 ValidationErrors.InspectionWholeBookLocation	Ὅλον τὸ βιβλίον
 ValidationErrors.InvalidProfile	Ἀδόκιμον σύνταγμα.
 ValidationErrors.ProfileDisallowsInlineFormatting	Τὸ νῦν σύνταγμα δοκιμασίας οὐκ ἐᾷ τὴν ἀντιγραφεῖσαν ἐν στίχῳ μόρφωσιν.

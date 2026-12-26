@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.Projection;
 
@@ -9,7 +10,7 @@ public sealed record InspectionSource( BookSide Side, string Path, [ property: J
     public string Location => $"{Side} · {Path}" + ( Offset.HasValue ? $" · {Line}:{Column}" : " · resource" );
 
     /// <summary>Whether the book still holds the inspected text at this path.</summary>
-    public bool IsCurrent( Book book ) => ( book.FindDocument( Path )?.Serialize() ?? ( book.Resources.TryGetValue( Path, out var bytes ) ? Book.DecodeStylesheet( bytes ) : null ) ) == Text;
+    public bool IsCurrent( Book book ) => ( book.FindDocument( Path )?.Serialize() ?? ( book.Resources.TryGetValue( Path, out var bytes ) ? Book.Decode( bytes ) : null ) ) == Text;
 
     public override string ToString() => Location;
 }
@@ -23,7 +24,7 @@ public sealed class InspectionSourceIndex( Book book, BookSide side, Cancellatio
     {
         if ( book.FindDocument( path ) is { } doc )
             return Document( doc ).Resource;
-        return book.Resources.TryGetValue( path, out var bytes ) ? new( side, path, Book.DecodeStylesheet( bytes ) ) : null;
+        return book.Resources.TryGetValue( path, out var bytes ) ? new( side, path, Book.Decode( bytes ) ) : null;
     }
 
     public InspectionSource Element( ContentDocument doc, IElement element )
@@ -50,7 +51,10 @@ public sealed class InspectionSourceIndex( Book book, BookSide side, Cancellatio
         var source = doc.Serialize();
         var resource = new InspectionSource( side, doc.Path, source );
         var locations = new Dictionary<IElement, InspectionSource>();
-        using var parsed = SourceDom.Parse( source );
+        using var parsed = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } ).ParseDocument( source );
         var original = doc.Dom.All.Where( e => !Injected( e ) ).ToArray();
         var reparsed = parsed.All.Where( e => !Injected( e ) ).ToArray();
         var originalOrder = original.Select( ( e, i ) => ( e, i ) ).ToDictionary( x => x.e, x => x.i );

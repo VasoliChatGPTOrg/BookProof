@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 using PeachDrawing.Text.Unicode;
 
 namespace Vipl.BookProof.Print;
@@ -39,7 +40,7 @@ internal static class PrintHyphenationLanguages
     internal static ( string? UntaggedDocument, ImmutableArray<( string Language, string? DocumentPath )> WithoutBreakpoints ) Inspect(
         string xhtml, CancellationToken cancellationToken )
     {
-        using var document = SourceDom.Parse( xhtml );
+        using var document = new HtmlParser().ParseDocument( xhtml );
         if ( document.Body is not { } body )
             return ( null, [] );
 

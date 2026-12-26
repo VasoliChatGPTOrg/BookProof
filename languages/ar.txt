@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	مورد مكرر: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	يتجاوز ملف EPUB حد الحجم بعد فك الضغط.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	لا يحتوي ترتيب القراءة في ملف EPUB على مستندات XHTML قابلة للقراءة.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	يفتقر ملف EPUB إلى الملف META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	«⁨{0}⁩» مشفّر بحماية النسخ، لذا لا يستطيع BookProof قراءة هذا الكتاب. افتح نسخة غير محمية.
 BookModelErrors.EPUBPackageFileIsMissing	ملف حزمة EPUB مفقود.
 BookModelErrors.EPUBPackagePathIsMissing	مسار حزمة EPUB مفقود.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	يتطلب مصدر EPUB جذر html في مساحة أسماء XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	خاصية CSS غير مع�
 ValidationErrors.InspectionRuleUnapprovedElement	عنصر غير معتمد
 ValidationErrors.InspectionRuleUnapprovedMetadata	بيانات وصفية غير معتمدة
 ValidationErrors.InspectionRuleUnreferencedFootnote	حاشية سفلية بلا إحالة
-ValidationErrors.InspectionRuleXhtmlSyntax	صياغة XHTML
 ValidationErrors.InspectionSideBySideContext	قبل\n⁨{0}⁩\n\nبعد\n⁨{1}⁩
-ValidationErrors.InspectionSpineItemIsNotText	«⁨{0}⁩» موجود في ترتيب القراءة لكنه ليس مستندًا نصيًا، مثل صفحة SVG. تتجاوزه طرق العرض والطباعة، ويحتفظ به الكتاب المُصدَّر.
 ValidationErrors.InspectionWholeBookLocation	الكتاب كله
 ValidationErrors.InvalidProfile	ملف تعريف غير صالح.
 ValidationErrors.ProfileDisallowsInlineFormatting	لا يسمح ملف تعريف التحقق النشط بالتنسيقات السطرية المنسوخة.

@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	ཉིས་ཟློས་ཀྱི་རྒ�
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB བཀྲོལ་བའི་ཆེ་ཆུང་གི་ཚད་ལས་བརྒལ་ལོ།
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB ཀློག་རིམ་ན་བཀླག་རུང་བའི XHTML ཡིག་ཚགས་མེད་དོ།
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB གླེགས་བམ་ན META-INF/container.xml ཆད་དོ།
-BookModelErrors.EPUBIsProtected	{0} ནི་བཤུས་སྲུང་གིས་གསང་བར་བྱས་པས། BookProof གྱིས་དཔེ་ཆ་འདི་ཀློག་མི་ནུས་སོ། སྲུང་བ་མེད་པའི་བཤུས་མ་ཞིག་ཕྱེས་ཤིག
 BookModelErrors.EPUBPackageFileIsMissing	EPUB ཐུམ་གྱི་ཡིག་ཆ་ཆད་དོ།
 BookModelErrors.EPUBPackagePathIsMissing	EPUB ཐུམ་གྱི་གནས་ལམ་ཆད་དོ།
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB གཞི་ཡིག་ལ XHTML མིང་གནས་ཀྱི html རྩ་བ་དགོས་སོ།
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	མ་གནང་བའི
 ValidationErrors.InspectionRuleUnapprovedElement	མ་གནང་བའི་ཆ་ཤས
 ValidationErrors.InspectionRuleUnapprovedMetadata	མ་གནང་བའི་དཔེ་བྱང
 ValidationErrors.InspectionRuleUnreferencedFootnote	སྟོན་བྱེད་མེད་པའི་ཞབས་མཆན
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML སྦྱོར་ཚུལ
 ValidationErrors.InspectionSideBySideContext	སྔོན\n{0}\n\nརྗེས\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} ནི་ཀློག་རིམ་ན་ཡོད་ཀྱང་ཡི་གེའི་ཡིག་ཆ་མ་ཡིན་ཏེ། དཔེར་ན་ SVG ཤོག་ངོས་ལྟ་བུའོ། མཐོང་སྣང་དང་པར་སྐྲུན་གྱིས་དེ་འདོར་ལ། ཕྱིར་བཏོན་པའི་དཔེ་ཆས་དེ་འཛིན་ནོ།
 ValidationErrors.InspectionWholeBookLocation	གླེགས་བམ་ཧྲིལ་པོ
 ValidationErrors.InvalidProfile	སྒྲིག་གཞི་མི་རུང་ངོ་།
 ValidationErrors.ProfileDisallowsInlineFormatting	འཇུག་བཞིན་པའི་རུང་མིན་བརྟག་པའི་སྒྲིག་གཞིས་བཤུས་པའི་ཕྲེང་ནང་རྟགས་མི་གནང་ངོ་།

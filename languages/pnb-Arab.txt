@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	وسیلہ دو واری اے: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB کھلن مگروں سائز دی حد توں ودھ اے۔
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB دی سپائن وچ پڑھن جوگی کوئی XHTML دستاویز نہیں۔
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB وچ META-INF/container.xml غائب اے۔
-BookModelErrors.EPUBIsProtected	«⁨{0}⁩» کاپی حفاظت نال خفیہ کیتی ہوئی اے، ایس لئی BookProof ایہہ کتاب نہیں پڑھ سکدا۔ حفاظت توں بغیر کاپی کھولو۔
 BookModelErrors.EPUBPackageFileIsMissing	EPUB دی پیکج فائل غائب اے۔
 BookModelErrors.EPUBPackagePathIsMissing	EPUB دا پیکج پاتھ غائب اے۔
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB سورس دا روٹ XHTML نیم سپیس وچ html ہونا چاہیدا اے۔
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	نامنظور CSS خاصی
 ValidationErrors.InspectionRuleUnapprovedElement	نامنظور ایلیمنٹ
 ValidationErrors.InspectionRuleUnapprovedMetadata	نامنظور میٹا ڈیٹا
 ValidationErrors.InspectionRuleUnreferencedFootnote	حوالے توں بغیر فٹ نوٹ
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML سنٹیکس
 ValidationErrors.InspectionSideBySideContext	پہلاں\n⁨{0}⁩\n\nبعد وچ\n⁨{1}⁩
-ValidationErrors.InspectionSpineItemIsNotText	«⁨{0}⁩» پڑھن دی ترتیب وچ اے پر لکھت دی دستاویز نہیں، جیویں SVG صفحہ۔ منظر تے چھپائی ایہنوں چھڈ دیندے نیں؛ برآمد کیتی کتاب ایہنوں رکھدی اے۔
 ValidationErrors.InspectionWholeBookLocation	پوری کتاب
 ValidationErrors.InvalidProfile	نادرست پروفائل۔
 ValidationErrors.ProfileDisallowsInlineFormatting	چالو جانچ پروفائل اکھراں دی کاپی کیتی فارمیٹنگ دی اجازت نہیں دیندی۔

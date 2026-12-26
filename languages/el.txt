@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Διπλός πόρος: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Το EPUB υπερβαίνει το όριο αποσυμπιεσμένου μεγέθους.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Το EPUB δεν έχει αναγνώσιμα έγγραφα XHTML στη σειρά ανάγνωσής του.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	Από το EPUB λείπει το META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	Το «{0}» είναι κρυπτογραφημένο με προστασία αντιγραφής, επομένως το BookProof δεν μπορεί να διαβάσει αυτό το βιβλίο. Ανοίξτε ένα αντίγραφο χωρίς προστασία.
 BookModelErrors.EPUBPackageFileIsMissing	Λείπει το αρχείο πακέτου του EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	Λείπει η διαδρομή του πακέτου EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Ο πηγαίος κώδικας EPUB απαιτεί ρίζα html στον χώρο ονομάτων XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Μη εγκεκριμένη
 ValidationErrors.InspectionRuleUnapprovedElement	Μη εγκεκριμένο στοιχείο
 ValidationErrors.InspectionRuleUnapprovedMetadata	Μη εγκεκριμένα μεταδεδομένα
 ValidationErrors.InspectionRuleUnreferencedFootnote	Υποσημείωση χωρίς παραπομπή
-ValidationErrors.InspectionRuleXhtmlSyntax	Σύνταξη XHTML
 ValidationErrors.InspectionSideBySideContext	ΠΡΙΝ\n{0}\n\nΜΕΤΑ\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	Το «{0}» είναι στη σειρά ανάγνωσης αλλά δεν είναι έγγραφο κειμένου, για παράδειγμα σελίδα SVG. Οι προβολές και η εκτύπωση το παραλείπουν· το εξαγόμενο βιβλίο το διατηρεί.
 ValidationErrors.InspectionWholeBookLocation	Όλο το βιβλίο
 ValidationErrors.InvalidProfile	Μη έγκυρο προφίλ.
 ValidationErrors.ProfileDisallowsInlineFormatting	Το ενεργό προφίλ επικύρωσης δεν επιτρέπει την αντιγραμμένη σήμανση εντός γραμμής.

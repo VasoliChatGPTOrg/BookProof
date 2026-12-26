@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	వనరు రెండుసార్లు
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	కుదింపు తీసిన తర్వాత EPUB పరిమాణం పరిమితిని మించింది.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB స్పైన్‌లో చదవదగిన XHTML పత్రాలు లేవు.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUBలో META-INF/container.xml లేదు.
-BookModelErrors.EPUBIsProtected	“{0}” కాపీ రక్షణతో ఎన్‌క్రిప్ట్ చేయబడింది, కాబట్టి BookProof ఈ పుస్తకాన్ని చదవలేదు. రక్షణ లేని ప్రతిని తెరవండి.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB ప్యాకేజీ ఫైల్ లేదు.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB ప్యాకేజీ పాత్ లేదు.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB మూలానికి XHTML నేమ్‌స్పేస్‌లో html రూట్ అవసరం.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	ఆమోదించని
 ValidationErrors.InspectionRuleUnapprovedElement	ఆమోదించని ఎలిమెంట్
 ValidationErrors.InspectionRuleUnapprovedMetadata	ఆమోదించని మెటాడేటా
 ValidationErrors.InspectionRuleUnreferencedFootnote	రిఫరెన్స్ లేని ఫుట్‌నోట్
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML సింటాక్స్
 ValidationErrors.InspectionSideBySideContext	ముందు\n{0}\n\nతర్వాత\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” పఠన క్రమంలో ఉంది, కానీ అది వచన పత్రం కాదు, ఉదాహరణకు SVG పేజీ. వీక్షణలు, ముద్రణ దాన్ని వదిలేస్తాయి; ఎగుమతి చేసిన పుస్తకం దాన్ని ఉంచుతుంది.
 ValidationErrors.InspectionWholeBookLocation	మొత్తం పుస్తకం
 ValidationErrors.InvalidProfile	చెల్లని ప్రొఫైల్.
 ValidationErrors.ProfileDisallowsInlineFormatting	కాపీ చేసిన ఇన్‌లైన్ గుర్తులను సక్రియ ధ్రువీకరణ ప్రొఫైల్ అనుమతించదు.
