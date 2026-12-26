@@ -54,7 +54,7 @@ public static partial class PseudoLanguage
     private static Assembly Loaded( AssemblyLoadContext context, Assembly neutral, AssemblyName name ) => context.LoadFromStream( Satellite( neutral, name ) );
 
     /// <summary>The pseudo text of an English entry.</summary>
-    public static string Translate( string english, string culture )
+    private static string Translate( string english, string culture )
     {
         var text = new StringBuilder();
         var position = 0;

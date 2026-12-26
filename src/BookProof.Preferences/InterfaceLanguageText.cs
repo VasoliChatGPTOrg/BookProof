@@ -9,7 +9,7 @@ namespace Vipl.BookProof.Preferences;
 public static class InterfaceLanguageText
 {
     public const string Extension = ".txt";
-    public const char Separator = '\t';
+    private const char Separator = '\t';
 
     /// <summary>The entries of a file in their order, each under <c>Catalog.Key</c>.</summary>
     public static IEnumerable<KeyValuePair<string, string>> Read( TextReader reader )

@@ -14,7 +14,7 @@ internal sealed class DesktopPackage( string root )
         using var platforms = JsonDocument.Parse( File.ReadAllBytes( Path.Combine( root, "build/desktop-runtimes.json" ) ) );
         if ( platforms.RootElement.EnumerateArray().All( item => item.GetString() != runtime ) )
         {
-            throw new ArgumentException( "Unknown desktop runtime.", nameof( runtime ) );
+            throw new ArgumentOutOfRangeException( nameof( runtime ), runtime, null );
         }
         if ( !Version.TryParse( version, out var parsed ) || parsed.Revision < 0 || version.Any( c => c != '.' && !char.IsAsciiDigit( c ) )
                     || new[]
@@ -22,7 +22,7 @@ internal sealed class DesktopPackage( string root )
                         parsed.Major, parsed.Minor, parsed.Build, parsed.Revision
                     }.Any( part => part > 65534 ) )
         {
-            throw new ArgumentException( "Expected a four-part distribution version with .NET-compatible components.", nameof( version ) );
+            throw new ArgumentOutOfRangeException( nameof( version ), version, null );
         }
         var name = $"BookProof-{version}-{runtime}";
         if ( runtime.StartsWith( "win-", StringComparison.Ordinal ) )

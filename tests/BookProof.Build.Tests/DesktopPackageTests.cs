@@ -52,9 +52,14 @@ public sealed class DesktopPackageTests : IDisposable
     [ Fact ]
     public void InvalidInputsAreRejected()
     {
+        // #675. The framework supplies the localized diagnostic and identifies the rejected packaging input.
+        const string unknown = "linux-unknown";
+        var unsupported = Assert.Throws<ArgumentOutOfRangeException>( "runtime", () => _package.Create( unknown, Version, _root.FullName, _root.FullName ) );
+        Assert.Equal( unknown, unsupported.ActualValue );
         foreach ( var version in new[] { "../unsafe", "0.3.0", "0.3.0.65535" } )
         {
-            Assert.Throws<ArgumentException>( "version", () => _package.Create( "win-x64", version, _root.FullName, _root.FullName ) );
+            var invalid = Assert.Throws<ArgumentOutOfRangeException>( "version", () => _package.Create( "win-x64", version, _root.FullName, _root.FullName ) );
+            Assert.Equal( version, invalid.ActualValue );
         }
         Assert.Throws<InvalidDataException>( () => _package.Create( "linux-x64", Version, _root.FullName, _root.FullName ) );
     }
