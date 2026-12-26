@@ -200,6 +200,12 @@
   <data name="InspectionRuleUnapprovedMetadata" xml:space="preserve">
     <value>Неодобрени метаподаци</value>
   </data>
+  <data name="InspectionRuleXhtmlSyntax" xml:space="preserve">
+    <value>XHTML синтакса</value>
+  </data>
+  <data name="InspectionSpineItemIsNotText" xml:space="preserve">
+    <value>„{0}” је у редоследу читања, али није текстуални документ, на пример SVG страна. Прикази и штампа га изостављају; извезена књига га задржава.</value>
+  </data>
   <data name="InspectionRuleUnreferencedFootnote" xml:space="preserve">
     <value>Фуснота без референце</value>
   </data>

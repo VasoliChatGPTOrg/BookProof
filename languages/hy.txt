@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Կրկնվող ռեսուրս՝ {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB-ը գերազանցում է ապասեղմված չափի սահմանաչափը։
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-ի ընթերցման կարգում չկան ընթեռնելի XHTML փաստաթղթեր։
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-ում բացակայում է META-INF/container.xml ֆայլը։
+BookModelErrors.EPUBIsProtected	«{0}»-ը գաղտնագրված է պատճենման պաշտպանությամբ, ուստի BookProof-ը չի կարող կարդալ այս գիրքը։ Բացեք առանց պաշտպանության օրինակ։
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-ի փաթեթի ֆայլը բացակայում է։
 BookModelErrors.EPUBPackagePathIsMissing	EPUB-ի փաթեթի ուղին բացակայում է։
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-ի սկզբնական կոդը պետք է ունենա html արմատային տարր XHTML անվանատարածքում։
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Չհաստատված CSS հ
 ValidationErrors.InspectionRuleUnapprovedElement	Չհաստատված տարր
 ValidationErrors.InspectionRuleUnapprovedMetadata	Չհաստատված մետատվյալներ
 ValidationErrors.InspectionRuleUnreferencedFootnote	Տողատակ՝ առանց հղման
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML շարահյուսություն
 ValidationErrors.InspectionSideBySideContext	ԱՌԱՋ\n{0}\n\nՀԵՏՈ\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	«{0}»-ը ընթերցման կարգում է, բայց տեքստային փաստաթուղթ չէ, օրինակ՝ SVG էջ է։ Տեսքերն ու տպագրությունը բաց են թողնում այն, իսկ արտահանված գիրքը պահպանում է։
 ValidationErrors.InspectionWholeBookLocation	Ամբողջ գիրքը
 ValidationErrors.InvalidProfile	Անվավեր պրոֆիլ։
 ValidationErrors.ProfileDisallowsInlineFormatting	Վավերացման ակտիվ պրոֆիլը չի թույլատրում պատճենված ներտողային ձևաչափումը։

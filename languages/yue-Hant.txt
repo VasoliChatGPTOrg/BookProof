@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	資源重複：{0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB 解壓之後超過大小上限。
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB 嘅閱讀次序入面冇讀得到嘅 XHTML 文件。
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB 缺少 META-INF/container.xml。
+BookModelErrors.EPUBIsProtected	「{0}」用咗防複製保護加密，所以 BookProof 讀唔到呢本書。請開啟一份冇保護嘅副本。
 BookModelErrors.EPUBPackageFileIsMissing	EPUB 缺少套件檔案。
 BookModelErrors.EPUBPackagePathIsMissing	EPUB 缺少套件路徑。
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB 原始碼一定要有 XHTML 命名空間嘅 html 根元素。
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	未批准嘅 CSS 特性
 ValidationErrors.InspectionRuleUnapprovedElement	未批准嘅元素
 ValidationErrors.InspectionRuleUnapprovedMetadata	未批准嘅中繼資料
 ValidationErrors.InspectionRuleUnreferencedFootnote	冇參照嘅註腳
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML 語法
 ValidationErrors.InspectionSideBySideContext	之前\n{0}\n\n之後\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	「{0}」喺閱讀次序入面，但唔係文字文件，例如 SVG 頁面。檢視同列印都會略過佢；匯出嘅書會保留佢。
 ValidationErrors.InspectionWholeBookLocation	全書
 ValidationErrors.InvalidProfile	設定檔無效。
 ValidationErrors.ProfileDisallowsInlineFormatting	使用緊嘅驗證設定檔唔准用複製咗嘅行內標記。

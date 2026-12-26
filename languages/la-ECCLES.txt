@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Subsidium duplicatum: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB limitem magnitudinis explicatæ excedit.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB in spina sua nulla documenta XHTML legibilia habet.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	In EPUB deest META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	{0} cryptatum est tutela contra transcriptionem; ideo BookProof hunc librum legere non potest. Aperi exemplar sine tutela.
 BookModelErrors.EPUBPackageFileIsMissing	Fasciculus involucri EPUB deest.
 BookModelErrors.EPUBPackagePathIsMissing	Semita involucri EPUB deest.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Fons EPUB radicem html in spatio nominum XHTML habere debet.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Proprietas CSS non approbat
 ValidationErrors.InspectionRuleUnapprovedElement	Elementum non approbatum
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadata non approbata
 ValidationErrors.InspectionRuleUnreferencedFootnote	Nota in calce sine remissione
+ValidationErrors.InspectionRuleXhtmlSyntax	Syntaxis XHTML
 ValidationErrors.InspectionSideBySideContext	ANTEA\n{0}\n\nPOSTEA\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	{0} in ordine lectionis est, sed documentum textus non est, exempli gratia pagina SVG. Conspectus et impressio illud omittunt; liber exportatus illud servat.
 ValidationErrors.InspectionWholeBookLocation	Totus liber
 ValidationErrors.InvalidProfile	Norma invalida.
 ValidationErrors.ProfileDisallowsInlineFormatting	Norma validationis activa signa interna exscripta non permittit.

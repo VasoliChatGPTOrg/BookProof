@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	একই রিসোর্স একাধ�
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB-টি আনকম্প্রেস করা আকারের সীমা ছাড়িয়ে গেছে।
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-এর স্পাইনে পড়ার মতো কোনো XHTML ডকুমেন্ট নেই।
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-এ META-INF/container.xml নেই।
+BookModelErrors.EPUBIsProtected	“{0}” কপি সুরক্ষা দিয়ে এনক্রিপ্ট করা, তাই BookProof এই বইটি পড়তে পারে না। সুরক্ষা ছাড়া একটি কপি খুলুন।
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-এর প্যাকেজ ফাইল নেই।
 BookModelErrors.EPUBPackagePathIsMissing	EPUB-এর প্যাকেজ পাথ নেই।
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB উৎসে XHTML নেমস্পেসে একটি html রুট থাকতে হবে।
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	অননুমোদিত
 ValidationErrors.InspectionRuleUnapprovedElement	অননুমোদিত এলিমেন্ট
 ValidationErrors.InspectionRuleUnapprovedMetadata	অননুমোদিত মেটাডেটা
 ValidationErrors.InspectionRuleUnreferencedFootnote	রেফারেন্সহীন পাদটীকা
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML সিনট্যাক্স
 ValidationErrors.InspectionSideBySideContext	আগে\n{0}\n\nপরে\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	“{0}” পঠনক্রমে আছে, কিন্তু এটি পাঠ্য নথি নয়, যেমন SVG পৃষ্ঠা। ভিউ ও মুদ্রণ এটি বাদ দেয়; রপ্তানি করা বইয়ে এটি থাকে।
 ValidationErrors.InspectionWholeBookLocation	পুরো বই
 ValidationErrors.InvalidProfile	অবৈধ প্রোফাইল।
 ValidationErrors.ProfileDisallowsInlineFormatting	সক্রিয় যাচাই প্রোফাইল কপি করা ইনলাইন ফরম্যাটিং অনুমোদন করে না।

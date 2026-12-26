@@ -1,10 +1,8 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
-using AngleSharp;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
-using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.Findings;
 
@@ -119,10 +117,7 @@ internal static partial class ContrastAudit
     /// <summary>One finding for each pair of colors with too little contrast, at the first element of the document that shows text in it.</summary>
     internal static IEnumerable<AccessibilityFinding> Run( string path, string source, IReadOnlyDictionary<string, string> stylesheets, CancellationToken ct )
     {
-        using var document = new HtmlParser( new HtmlParserOptions
-        {
-            IsKeepingSourceReferences = true
-        }, BrowsingContext.New( CssEnvironment.Configuration ) ).ParseDocument( source );
+        using var document = SourceDom.Parse( source, CssEnvironment.Configuration );
         if ( !ReadLinkedStylesheets( document, path, stylesheets ) )
             return [];
 
@@ -171,8 +166,7 @@ internal static partial class ContrastAudit
     {
         foreach ( var link in document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Where( Unconditional ) )
         {
-            var href = link.GetAttribute( MarkupAttributes.Href )!;
-            if ( Book.IsRemote( href ) || !stylesheets.TryGetValue( Book.ResolvePath( path, href ), out var css ) )
+            if ( Book.FindPath( path, link.GetAttribute( MarkupAttributes.Href ) ) is not { } linked || !stylesheets.TryGetValue( linked, out var css ) )
                 return false;
             var style = document.CreateElement( HtmlTags.Style );
             style.TextContent = css;

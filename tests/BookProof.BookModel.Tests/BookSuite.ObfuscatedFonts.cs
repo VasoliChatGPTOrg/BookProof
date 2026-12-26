@@ -70,8 +70,8 @@ public sealed partial class BookSuite
         var font = SampleFont( 4000 );
         var expected = Obfuscated( font, changedKey, changedLength );
         var written = await BookWithFont();
-        PackageDocument.Write( written, XDocument.Parse( Package( changed ), LoadOptions.PreserveWhitespace ) );
-        var applied = await ( await BookWithFont() ).ApplyTextSourcesAsync( [ new( "book.opf", Package( changed ) ) ], token );
+        PackageDocument.Write( written, XDocument.Parse( ObfuscatedPackage( changed ), LoadOptions.PreserveWhitespace ) );
+        var applied = await ( await BookWithFont() ).ApplyTextSourcesAsync( [ new( "book.opf", ObfuscatedPackage( changed ) ) ], token );
         foreach ( var book in new[] { written, applied } )
         {
             Assert.Equal( expected, book.Resources[ ObfuscatedFontPath ] );
@@ -82,12 +82,12 @@ public sealed partial class BookSuite
 
         async Task<Book> BookWithFont()
         {
-            var book = await PackagedBook( Package( identifier ), EncryptionFile( method, "EPUB/fonts/my%20face.ttf" ) );
+            var book = await PackagedBook( ObfuscatedPackage( identifier ), EncryptionFile( method, "EPUB/fonts/my%20face.ttf" ) );
             book.Resources[ ObfuscatedFontPath ] = Obfuscated( font, key, method == EpubObfuscation ? 1040 : 1024 );
             return book;
         }
 
-        static string Package( string identifier ) => SamplePackage.Replace( SampleIdentifier, identifier, StringComparison.Ordinal );
+        static string ObfuscatedPackage( string identifier ) => SamplePackage.Replace( SampleIdentifier, identifier, StringComparison.Ordinal );
     }
 
     // Issue #705, fifth criterion ("Books without encryption.xml, and fonts that could not be opened before the edit, keep their bytes"), and

@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	ทรัพยากรซ้ำ: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB เกินขีดจำกัดขนาดหลังคลายการบีบอัด
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB ไม่มีเอกสาร XHTML ที่อ่านได้ในลำดับการอ่าน (spine)
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB ไม่มี META-INF/container.xml
+BookModelErrors.EPUBIsProtected	“{0}” ถูกเข้ารหัสลับด้วยการป้องกันการคัดลอก BookProof จึงอ่านหนังสือเล่มนี้ไม่ได้ โปรดเปิดสำเนาที่ไม่มีการป้องกัน
 BookModelErrors.EPUBPackageFileIsMissing	ไม่พบไฟล์แพ็กเกจ EPUB
 BookModelErrors.EPUBPackagePathIsMissing	ไม่มีเส้นทางของแพ็กเกจ EPUB
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	ซอร์ส EPUB ต้องมีรากเป็น html ในเนมสเปซ XHTML
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	คุณสมบัติ
 ValidationErrors.InspectionRuleUnapprovedElement	องค์ประกอบที่ไม่ได้รับอนุมัติ
 ValidationErrors.InspectionRuleUnapprovedMetadata	ข้อมูลเมตาที่ไม่ได้รับอนุมัติ
 ValidationErrors.InspectionRuleUnreferencedFootnote	เชิงอรรถที่ไม่มีจุดอ้างอิง
+ValidationErrors.InspectionRuleXhtmlSyntax	ไวยากรณ์ XHTML
 ValidationErrors.InspectionSideBySideContext	ก่อน\n{0}\n\nหลัง\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	“{0}” อยู่ในลำดับการอ่านแต่ไม่ใช่เอกสารข้อความ เช่น หน้า SVG มุมมองและการพิมพ์จะข้ามไป ส่วนหนังสือที่ส่งออกยังเก็บไว้
 ValidationErrors.InspectionWholeBookLocation	ทั้งเล่ม
 ValidationErrors.InvalidProfile	โปรไฟล์ไม่ถูกต้อง
 ValidationErrors.ProfileDisallowsInlineFormatting	โปรไฟล์การตรวจสอบที่ใช้งานอยู่ไม่อนุญาตการจัดรูปแบบอินไลน์ที่คัดลอกมา

@@ -84,9 +84,9 @@ public static partial class BookNotes
     public static ( string? Path, string? Id ) Target( string from, string? href )
     {
         var mark = href?.IndexOf( '#' ) ?? - 1;
-        if ( href is null || mark < 0 || mark == href.Length - 1 || Book.IsRemote( href ) )
+        if ( href is null || mark < 0 || mark == href.Length - 1 || Book.FindPath( from, href ) is not { } path )
             return ( null, null );
-        return ( mark == 0 ? from : Book.ResolvePath( from, href ), Uri.UnescapeDataString( href[ ( mark + 1 ) .. ] ) );
+        return ( path, Uri.UnescapeDataString( href[ ( mark + 1 ) .. ] ) );
     }
 
     internal static string Excerpt( string text )

@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Duplicitní prostředek: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Soubor EPUB překračuje limit velikosti po rozbalení.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Soubor EPUB nemá v pořadí čtení žádné čitelné dokumenty XHTML.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	V souboru EPUB chybí META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	Soubor „{0}“ je zašifrován ochranou proti kopírování, takže BookProof tuto knihu nedokáže přečíst. Otevřete kopii bez ochrany.
 BookModelErrors.EPUBPackageFileIsMissing	Chybí soubor balíčku EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	Chybí cesta k balíčku EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Zdroj EPUB musí mít kořenový prvek html ve jmenném prostoru XHTML.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Neschválená vlastnost CSS
 ValidationErrors.InspectionRuleUnapprovedElement	Neschválený prvek
 ValidationErrors.InspectionRuleUnapprovedMetadata	Neschválená metadata
 ValidationErrors.InspectionRuleUnreferencedFootnote	Poznámka pod čarou bez odkazu
+ValidationErrors.InspectionRuleXhtmlSyntax	Syntaxe XHTML
 ValidationErrors.InspectionSideBySideContext	PŘED ZMĚNOU\n{0}\n\nPO ZMĚNĚ\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	Soubor „{0}“ je v pořadí čtení, ale není to textový dokument, například stránka SVG. Zobrazení a tisk jej vynechávají; exportovaná kniha jej zachová.
 ValidationErrors.InspectionWholeBookLocation	Celá kniha
 ValidationErrors.InvalidProfile	Neplatný profil.
 ValidationErrors.ProfileDisallowsInlineFormatting	Aktivní validační profil nepovoluje zkopírované řádkové formátování.

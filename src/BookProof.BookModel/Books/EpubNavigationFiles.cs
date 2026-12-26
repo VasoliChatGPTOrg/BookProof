@@ -13,9 +13,7 @@ public static class EpubNavigationFiles
             return null;
         var item = EpubFormat.PackageChildren( Book.ReadXml( book.Resources[ package ] ), EpubElements.Manifest )
             .FirstOrDefault( entry => NoteSemantics.HasType( ( string? ) entry.Attribute( MarkupAttributes.Properties ), NavigationProperty ) );
-        if ( ( string? ) item?.Attribute( MarkupAttributes.Href ) is not { Length: > 0 } href || Book.IsRemote( href ) )
-            return null;
-        var path = Book.ResolvePath( package, href );
+        var path = Book.FindPath( package, ( string? ) item?.Attribute( MarkupAttributes.Href ) );
         return book.FindDocument( path ) is null ? null : path;
     }
 
@@ -34,17 +32,6 @@ public static class EpubNavigationFiles
         var mediaType = EpubFormat.MediaTypeFor( EpubFormat.NcxExtension );
         var item = manifest.FirstOrDefault( entry => named is not null && ( string? ) entry.Attribute( MarkupAttributes.Id ) == named )
                    ?? manifest.FirstOrDefault( entry => ( string? ) entry.Attribute( MarkupAttributes.MediaType ) == mediaType );
-        if ( ( string? ) item?.Attribute( MarkupAttributes.Href ) is not { Length: > 0 } href || Book.IsRemote( href ) )
-            return null;
-
-        try
-        {
-            var path = Book.ResolvePath( package, href );
-            return book.Resources.ContainsKey( path ) ? path : null;
-        }
-        catch ( InvalidDataException )
-        {
-            return null;
-        }
+        return Book.FindPath( package, ( string? ) item?.Attribute( MarkupAttributes.Href ) ) is { } path && book.Resources.ContainsKey( path ) ? path : null;
     }
 }

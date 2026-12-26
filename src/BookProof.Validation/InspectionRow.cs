@@ -122,7 +122,8 @@ public enum InspectionRule
     UnreferencedFootnote,
     EpubPackageVersion,
     EpubNavigationDocument,
-    EpubContentCompatibility
+    EpubContentCompatibility,
+    XhtmlSyntax
 }
 
 public readonly record struct InspectionMessage( string Key, params object?[] Values )

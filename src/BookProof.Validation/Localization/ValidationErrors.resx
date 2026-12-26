@@ -199,6 +199,12 @@ REVISION NOTE
   <data name="InspectionRuleUnapprovedMetadata" xml:space="preserve">
     <value>Unapproved metadata</value>
   </data>
+  <data name="InspectionRuleXhtmlSyntax" xml:space="preserve">
+    <value>XHTML syntax</value>
+  </data>
+  <data name="InspectionSpineItemIsNotText" xml:space="preserve">
+    <value>“{0}” is in the reading order but is not a text document, such as an SVG page. The views and the print leave it out; the exported book keeps it.</value>
+  </data>
   <data name="InspectionRuleUnreferencedFootnote" xml:space="preserve">
     <value>Unreferenced footnote</value>
   </data>

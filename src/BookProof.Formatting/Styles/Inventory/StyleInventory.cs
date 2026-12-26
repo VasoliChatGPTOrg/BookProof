@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Text;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
@@ -115,10 +114,8 @@ public sealed partial class StyleInventory
             var resources = sources.Input.Resources;
             foreach ( var path in resources.Keys.Where( path => path.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) ).Order( StringComparer.Ordinal ) )
             {
-                if ( Decoded( resources[ path ] ) is { } css )
-                {
-                    yield return ( path, Known( path, css ) ?? new( css, [ .. Named( RulesOf( css, path, 0, 0 ) ) ], [] ) );
-                }
+                var css = Book.DecodeStylesheet( resources[ path ] );
+                yield return ( path, Known( path, css ) ?? new( css, [ .. Named( RulesOf( css, path, 0, 0 ) ) ], [] ) );
             }
         }
 
@@ -242,17 +239,4 @@ public sealed partial class StyleInventory
 
     private static StyleClassRule Rule( ICssStyleRule rule, string resource, int offset, int line, string? condition ) =>
         new( rule.SelectorText, resource, offset, line, condition, [ .. rule.Style.Select( property => new StyleClassDeclaration( property.Name, property.Value, property.IsImportant ) ) ] );
-
-    /// <summary>A stylesheet's text, or null when its bytes do not decode.</summary>
-    private static string? Decoded( ImmutableArray<byte> bytes )
-    {
-        try
-        {
-            return Book.Decode( bytes );
-        }
-        catch ( DecoderFallbackException )
-        {
-            return null;
-        }
-    }
 }

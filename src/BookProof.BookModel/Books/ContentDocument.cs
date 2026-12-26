@@ -9,7 +9,13 @@ namespace Vipl.BookProof.BookModel;
 public sealed class ContentDocument
 {
     // Explicit closing tags keep empty page-marker spans from swallowing following text on HTML reload.
-    private static readonly XhtmlMarkupFormatter Formatter = new( false );
+    private static readonly XhtmlFormatter Formatter = new();
+
+    /// <summary>Writes XML: a script or style sheet is text there, so its markup characters are escaped like any others.</summary>
+    private sealed class XhtmlFormatter() : XhtmlMarkupFormatter( false )
+    {
+        public override string LiteralText( ICharacterData text ) => Text( text );
+    }
 
     public required string Path { get; init; }
     public required string OriginalHtml { get; init; }
@@ -131,7 +137,8 @@ public sealed class ContentDocument
         {
             if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
             {
-                meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Xhtml + EpubFormat.Utf8Parameter );
+                // HTML names this one value for the declaration, in its XML syntax as well.
+                meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Html + EpubFormat.Utf8Parameter );
             }
         }
     }
