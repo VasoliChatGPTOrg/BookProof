@@ -35,10 +35,11 @@ internal sealed partial class PackageStore
             var evidence = Receipt( path );
             var dependencies = Dependencies( entry, verified );
             verified.Add( entry.Id, Verify( entry, path, evidence, dependencies ) );
-            if ( prepare )
-            {
-                File.Copy( path, Path.Combine( Feed, entry.FileName ), true );
-            }
+            if ( !prepare )
+                continue;
+
+            File.Copy( path, Path.Combine( Feed, entry.FileName ), true );
+            DropStale( entry, evidence.Sha256 );
         }
         var hashes = Dependencies( module, verified );
         if ( !prepare )
@@ -107,7 +108,9 @@ internal sealed partial class PackageStore
     {
         var package = Path.Combine( Feed, module.FileName );
         _verifier.Verify( package, module, commit );
-        return PackageVerifier.Hash( package );
+        var hash = PackageVerifier.Hash( package );
+        DropStale( module, hash );
+        return hash;
     }
 
     internal void Promote( Module module, string commit, string expectedHash )

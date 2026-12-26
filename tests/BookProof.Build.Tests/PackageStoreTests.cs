@@ -148,6 +148,76 @@ public sealed class PackageStoreTests : IDisposable
         Assert.Contains( expected, output );
     }
 
+    // #663. Core of b26df7451 was restored three times out of four from another source that offered its name and version.
+    // The tests of a module would then prove foreign bytes. Only the verified feed may supply a module.
+    [ Fact ]
+    public async Task RestoreTakesModulesFromTheVerifiedFeedOnly()
+    {
+        var expected = Package( _producer, [], "" );
+        ModuleFiles.Write( _root.FullName, Work, new ModulePlan( [ _producer ], [] ) );
+        var foreign = Directory.CreateDirectory( Path.Combine( _root.FullName, "foreign" ) ).FullName;
+        var archive = Path.Combine( foreign, _producer.FileName );
+        File.Copy( Path.Combine( Cache, _producer.FileName ), archive );
+        await using ( var zip = await ZipFile.OpenAsync( archive, ZipArchiveMode.Update, TestContext.Current.CancellationToken ) )
+        {
+            zip.Comment = "foreign";
+        }
+        new XElement( "configuration", new XElement( "packageSources", new XElement( "clear" ),
+            new XElement( "add", new XAttribute( "key", "foreign" ), new XAttribute( "value", foreign ) ) ) ).Save( Path.Combine( _root.FullName, "nuget.config" ) );
+        var consumer = WriteProject( "Consumer.csproj", new XElement( "ItemGroup",
+            new XElement( "BookProofModuleReference", new XAttribute( "Include", _producer.Id ) ) ) );
+        var packages = Path.Combine( _root.FullName, "packages" );
+        string[] restore = [ "restore", consumer, "-p:RestorePackagesPath=" + packages, "-p:NuGetAudit=false" ];
+
+        var feed = Directory.CreateDirectory( Path.Combine( Work, "feed" ) ).FullName;
+        Assert.Contains( _producer.Id, await Repository.RunAsync( _root.FullName, 1, "dotnet", restore ) );
+        File.Copy( Path.Combine( Cache, _producer.FileName ), Path.Combine( feed, _producer.FileName ) );
+        await Repository.RunAsync( _root.FullName, 0, "dotnet", restore );
+        var name = _producer.FileName.ToLowerInvariant();
+        Assert.Equal( expected, PackageVerifier.Hash( Path.Combine( packages, _producer.Id.ToLowerInvariant(), _producer.Version, name ) ) );
+    }
+
+    // #663. NuGet takes an unpacked version without asking the verified feed. Each step that offers a package for a restore
+    // therefore removes an unpacked one with other bytes, and leaves the same bytes and every other version alone.
+    [ Fact ]
+    public void OfferedPackagesReplaceOtherBytesThatNuGetHasUnpacked()
+    {
+        var restored = Path.Combine( _root.FullName, "packages" );
+        var store = new PackageStore( _root.FullName, new ModulePlan( [ _producer, _consumer ], [] ), restored );
+        PackagePair();
+        var stale = Unpack( _producer, "foreign" );
+        var same = Unpack( _consumer, null );
+        var other = Directory.CreateDirectory( Path.Combine( restored, _producer.Id.ToLowerInvariant(), "1.0.0-ci.h5678" ) );
+        store.Materialize();
+        Assert.False( Directory.Exists( stale ) );
+        Assert.True( Directory.Exists( same ) );
+        Assert.True( other.Exists );
+
+        stale = Unpack( _consumer, "foreign" );
+        store.Candidate( _consumer, Commit );
+        Assert.False( Directory.Exists( stale ) );
+
+        stale = Unpack( _producer, "foreign" );
+        Directory.Move( Cache, Path.Combine( _root.FullName, ".bookproof", "module-upstream" ) );
+        store.Upstream( _consumer, false );
+        Assert.True( Directory.Exists( stale ) );
+        store.Upstream( _consumer, true );
+        Assert.False( Directory.Exists( stale ) );
+        return;
+
+        string Unpack( Module module, string? difference )
+        {
+            var folder = Directory.CreateDirectory( Path.Combine( restored, module.Id.ToLowerInvariant(), module.Version.ToLowerInvariant() ) ).FullName;
+            var archive = Path.Combine( folder, module.FileName.ToLowerInvariant() );
+            File.Copy( Path.Combine( Cache, module.FileName ), archive, true );
+            if ( difference is not null )
+            {
+                File.AppendAllText( archive, difference );
+            }
+            return folder;
+        }
+    }
+
     private string WriteProject( string path, XElement? items = null )
     {
         var project = Path.Combine( _root.FullName, path );

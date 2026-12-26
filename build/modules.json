@@ -1053,7 +1053,20 @@
         "lib/net11.0/sr-Latn/BookProof.Print.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Print.resources.dll",
         "lib/net11.0/PeachBrackets.dll",
-        "lib/net11.0/PeachDrawing.PDF.dll"
+        "lib/net11.0/PeachDrawing.dll",
+        "lib/net11.0/PeachDrawing.Core.dll",
+        "lib/net11.0/PeachDrawing.PDF.dll",
+        "lib/net11.0/PeachDrawing.Text.dll",
+        "lib/net11.0/PeachDrawing.Text.Data.dll",
+        "notices/BookProof.Bundled.PEACHPDF-LICENSE.txt/LICENSE",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#1/THIRD-PARTY-LICENSES.md",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#2/THIRD-PARTY-LICENSES.md",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#3/THIRD-PARTY-LICENSES.md",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#4/THIRD-PARTY-LICENSES.md",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#5/THIRD-PARTY-LICENSES.md",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#6/FTL.TXT",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#7/THIRD-PARTY-LICENSES.md",
+        "notices/BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#8/THIRD-PARTY-LICENSES.md"
       ],
       "dependencies": [
         "BookProof.Module.BookModel",

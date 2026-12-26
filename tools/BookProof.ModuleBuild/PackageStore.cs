@@ -2,12 +2,16 @@ using System.Text.Json;
 
 namespace Vipl.BookProof.ModuleBuild;
 
-internal sealed partial class PackageStore( string root, ModulePlan plan )
+internal sealed partial class PackageStore( string root, ModulePlan plan, string? restored = null )
 {
     private const string LockName = "composition.lock.json";
     private readonly PackageVerifier _verifier = new( root );
     private readonly string _work = Path.Combine( root, ".bookproof", "modules" );
     private readonly string _cache = Path.Combine( root, ".bookproof", "module-cache" );
+
+    /// <summary>The folder that NuGet unpacks packages into and takes them from again.</summary>
+    private readonly string _restored = restored ?? Environment.GetEnvironmentVariable( "NUGET_PACKAGES" ) ??
+        Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.UserProfile ), ".nuget", "packages" );
 
     internal Composition Materialize( string? incoming = null )
     {
@@ -33,12 +37,25 @@ internal sealed partial class PackageStore( string root, ModulePlan plan )
             var evidence = locked is null ? Receipt( package ) : FromLock( locked.Modules[ packages.Count ], module );
             packages.Add( module.Id, Verify( module, package, evidence, dependencies ) );
             File.Copy( package, Path.Combine( feed, module.FileName ), true );
+            DropStale( module, packages[ module.Id ].Sha256 );
         }
 
         ModuleFiles.Write( root, _work, plan );
         var result = new Composition( 1, [ .. packages.Values ] );
         File.WriteAllBytes( destination, JsonSerializer.SerializeToUtf8Bytes( result, BuildJson.Default.Composition ) );
         return result;
+    }
+
+    // #663. NuGet asks no source for a version that it has already unpacked, so source mapping does not apply there. Another build
+    // of the same module version can have other bytes, and a module tested against those would prove nothing about the feed.
+    private void DropStale( Module module, string verified )
+    {
+        var folder = Path.Combine( _restored, module.Id.ToLowerInvariant(), module.Version.ToLowerInvariant() );
+        var archive = Path.Combine( folder, module.FileName.ToLowerInvariant() );
+        if ( Directory.Exists( folder ) && ( !File.Exists( archive ) || PackageVerifier.Hash( archive ) != verified ) )
+        {
+            Directory.Delete( folder, true );
+        }
     }
 
     private static Dictionary<string, string> Dependencies( Module module, Dictionary<string, LockedModule> packages )
