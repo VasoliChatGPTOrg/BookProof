@@ -450,6 +450,10 @@ application menu, settings menu and interface language switch rendered pixel-ide
 untrimmed site. The earlier 55 MB and 21 MB figures predate later features. Android (`TrimMode=partial`,
 an APK of about 99 MB) and iOS were not measured: this workspace has no Android SDK or macOS.
 
+On 26 December 2026 (SDK 11.0.101, Linux) the trimmed site measured 81.1 MB and its ZIP 41.8 MB (41,791,388 bytes),
+without trim warnings. The 70 interface languages (#521) are 8.9 MB of the ZIP. That build passed
+`tests/browser/smoke.mjs` in local Chromium.
+
 
 `dotnet publish src/BookProof.Android -c Release` needs
 the `android` workload (37.2 for SDK 11.0.100), a JDK (the workflow installs Microsoft OpenJDK 21) and the

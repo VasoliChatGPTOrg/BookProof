@@ -69,6 +69,21 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "The demo opens with its scan, whose text layer the single view reads" ) ]
     public void DemoScan() => _suite.DemoScan();
 
+    // Issue #573 (the ribbon follows the form factor): a browser tab reports its size only after the workspace is built, and a device turns or
+    // a tab widens later. The ribbon then showed its commands as wide grey buttons without icons, because their groups had measured them
+    // outside the window. The packaged browser edition showed this at every start without the demo.
+    [ AvaloniaTheory( DisplayName = "A view that becomes wide shows the ribbon commands of a view that was wide from the start" ) ]
+    [ InlineData( 1, 1, false ) ]
+    [ InlineData( 390, 844, false ) ]
+    [ InlineData( 390, 844, true ) ]
+    [ InlineData( 844, 390, true ) ]
+    public void WidenedRibbon( int width, int height, bool demo ) => _suite.WidenedRibbon( width, height, demo );
+
+    // Issue #399, section 4 ("unintended empty icon cells"): Open EPUB, the filled button of a workspace without a book, drew its icon in the
+    // colour of its own surface.
+    [ AvaloniaFact( DisplayName = "The filled Open EPUB button shows its icon in the ink of its text" ) ]
+    public void PrimaryIcon() => _suite.PrimaryIcon();
+
     // Issue #575, acceptance 1 and 2: the packaged mobile application opens the demo, edits, exports and opens an EPUB, and opens a scan. The
     // emulator and simulator jobs run this same workflow, so a defect of the shared code fails here first.
     [ AvaloniaFact( DisplayName = "The packaged workflow edits the demo, exports it, opens the export and a scan, and reports each step" ) ]
