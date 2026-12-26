@@ -647,8 +647,8 @@ jobs:
             const evidence = await require('./.github/actions/verification-summary/modules.cjs')(
               {github, context, core}, registry.modules.map(item => item.id), JSON.parse(process.env.RESULTS), registry, JSON.parse(process.env.SCHEDULE));
             require('node:fs').writeFileSync('module-evidence.json', JSON.stringify(evidence));
-      - name: Review a sample of impact decisions
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+      - name: Report module decisions and review a sample on public pushes
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.repository.private == false))
         uses: actions/github-script@v9
         with:
           script: |

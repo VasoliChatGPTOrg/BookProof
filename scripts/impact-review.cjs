@@ -4,6 +4,7 @@
 const {randomInt} = require('node:crypto');
 const {existsSync, readdirSync, readFileSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
+const {suffix, outcome} = require('../.github/actions/verification-summary/modules.cjs');
 
 // #703. Count all current receipts before sampling. Only whole packages carry test proof.
 function cacheRates(rows, total) {
@@ -88,16 +89,28 @@ function prediction(predictions, owner) {
 
 async function review({context, core, github, token}, infer = fetch, root = process.cwd()) {
   const {before, repository} = context.payload;
-  if (repository.private !== false || context.eventName !== 'push' || context.ref !== 'refs/heads/main') return;
+  const manual = context.eventName === 'workflow_dispatch';
+  if (context.ref !== 'refs/heads/main' || (!manual && (repository.private !== false || context.eventName !== 'push'))) return;
   const evidence = JSON.parse(readFileSync(join(root, 'module-evidence.json')));
   const {modules} = JSON.parse(readFileSync(join(root, 'build/modules.json')));
   const rows = [];
+  // Manual rebuilds disable semantic reuse. Require the actual worker and a skipped restore before counting one.
+  const forced = new Set();
+  if (manual && context.payload.inputs?.rebuild_modules === 'true') {
+    for (const job of evidence.jobs) {
+      if (job.head_sha === context.sha && job.name.endsWith(suffix) && outcome(job) === 'Passed' &&
+          job.steps.some(step => step.name === "Restore this module's package and receipt" && step.conclusion === 'skipped'))
+        forced.add(job.name.slice(0, -suffix.length));
+    }
+  }
   const folder = join(root, '.bookproof/module-cache');
   for (const entry of modules) {
     const {id} = entry;
     const file = join(folder, id + '.impact.json');
     if (evidence.prepared.includes(id)) rows.push({owner: id, base: packageBase(folder, entry),
       inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified package'});
+    else if (forced.has(id)) rows.push({owner: id, head: context.sha,
+      inspect: 'run', qodana: 'run', build: 'run', reason: 'forced rebuild'});
     else if (existsSync(file)) {
       const record = JSON.parse(readFileSync(file));
       if (record.head === context.sha && record.owner === id) {
@@ -106,7 +119,8 @@ async function review({context, core, github, token}, infer = fetch, root = proc
       }
     }
   }
-  const selected = sample(rows);
+  evidence.decisions = rows;
+  const selected = manual ? [] : sample(rows);
   evidence.cacheRates = cacheRates(rows, modules.length);
   reportRates(core.summary, evidence.cacheRates, modules.length);
   if (!selected.length) {

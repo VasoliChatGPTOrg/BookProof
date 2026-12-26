@@ -305,6 +305,41 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.deepEqual(result().cacheRates.build, {reused: 0, executed: 0, unknown: 2});
 });
 
+// #703. A manual comparison needs worker evidence even when the advisory service is disabled.
+test('manual impact reports distinguish forced builds, prepared packages and unknown inputs offline', async t => {
+  const {review} = require('../../../scripts/impact-review.cjs');
+  const {suffix} = require('./modules.cjs');
+  const root = mkdtempSync(join(tmpdir(), 'manual-impact-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  mkdirSync(join(root, 'build'));
+  writeFileSync(join(root, 'build/modules.json'), JSON.stringify({modules: [producer, consumer]}));
+  const path = join(root, 'module-evidence.json');
+  const sha = 'a'.repeat(40);
+  const context = {sha, ref: 'refs/heads/main', eventName: 'workflow_dispatch',
+    payload: {repository: {private: false}, inputs: {rebuild_modules: 'true'}}};
+  const summary = {addHeading: () => summary, addRaw() {}, write() {}};
+  const job = {name: producer.id + suffix, head_sha: sha, conclusion: 'success', steps: [
+    {name: "Restore this module's package and receipt", conclusion: 'skipped'},
+    {name: 'Clean, inspect, build and test the module', conclusion: 'success'}]};
+  async function measure(prepared) {
+    writeFileSync(path, JSON.stringify({jobs: [job], prepared}));
+    await review({context, core: {summary}}, () => assert.fail('unexpected model call'), root);
+    const result = JSON.parse(readFileSync(path));
+    assert.equal(result.impactReview, undefined);
+    return result;
+  }
+  const forced = await measure([]);
+  assert.deepEqual(forced.cacheRates.tests, {executed: 1, reused: 0, unknown: 1});
+  assert.equal(forced.decisions[0].reason, 'forced rebuild');
+  job.head_sha = 'b'.repeat(40);
+  assert.deepEqual((await measure([])).decisions, []);
+  context.payload.inputs.rebuild_modules = 'false';
+  job.head_sha = sha;
+  const warm = await measure([consumer.id]);
+  assert.deepEqual(warm.cacheRates.build, {executed: 0, reused: 1, unknown: 1});
+  assert.equal(warm.decisions[0].owner, consumer.id);
+});
+
 // #703. An independent class in the producer is first mentioned five edges later.
 // All consumers see the transitive producer, including the four unchanged intermediaries.
 test('only the fifth consumer binds the added class', () => {
