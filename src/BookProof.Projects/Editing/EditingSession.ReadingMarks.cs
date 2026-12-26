@@ -50,6 +50,28 @@ public sealed partial class EditingSession
         Touch();
     }
 
+    /// <summary>The marked texts of the revision that no buffer holds; a buffer follows its own edits.</summary>
+    private ( string Path, string Source )[] MarkedClosedText() => Project.After is { } book
+        ?
+        [
+            .. Workspace.MarkedText( BookSide.Revision )
+                .Where( path => FindBuffer( BookSide.Revision, path ) is null && book.FindResource( path ) is { IsText: true } )
+                .Select( path => ( path, book.GetResourceSource( path ) ) )
+        ]
+        : [];
+
+    /// <summary>Keeps the marks on their words after a command, Undo or Redo changed resources that are not open.</summary>
+    private void FollowClosedText( IEnumerable<( string Path, string Source )> marked )
+    {
+        foreach ( var ( path, source ) in marked )
+        {
+            if ( Project.After?.FindResource( path ) is { IsText: true } )
+            {
+                Workspace.FollowEdit( BookSide.Revision, path, source, Project.After.GetResourceSource( path ) );
+            }
+        }
+    }
+
     private Snapshot CaptureAnnotations( Book revision, CancellationToken ct ) =>
         Capture( revision, ct ) with
         {

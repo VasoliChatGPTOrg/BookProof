@@ -52,7 +52,8 @@ public sealed partial class ReviewProject
         var encoded = sections.Where( entry => !entry.Value.InManifest ).Select( entry => ( entry.Key, Bytes: entry.Value.Write() ) ).ToArray();
         var attachments = _additionalEntries.Where( entry => !sections.ContainsKey( entry.Key ) ).ToArray();
 
-        return OutputFile.WriteAsync( path,
+        // The content is captured above, so the writer needs nothing of the calling thread and does not hold up its window.
+        return Task.Run( () => OutputFile.WriteAsync( path,
             async output =>
         {
             await using var archive = new ZipArchive( output, ZipArchiveMode.Create, leaveOpen: true );
@@ -78,6 +79,7 @@ public sealed partial class ReviewProject
             }
         },
             () => ValidateSaveDestination( path ),
+            cancellationToken ),
             cancellationToken );
     }
 

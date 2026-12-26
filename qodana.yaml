@@ -62,12 +62,12 @@ exclude:
   - name: csharp_injection_rule-CommandInjection
     paths:
       - src/BookProof.References/Coordinates/Capture/TesseractOcr.cs
-  # The linter restores packages into its own cache beside the project and reported a notice file of a package there
-  # (cache/nuget/microsoft.extensions.configuration.json/11.0.0/THIRD-PARTY-NOTICES.TXT, runs 2689 and 2691). The rule
-  # is about a file type association of the IDE, and the file belongs to the package.
-  - name: ReassignedToPlainText
+  # The measurement tool (#543) starts Git to read the files of a baseline revision. The program name is fixed, it
+  # starts without a shell and with an argument list, and the only variable argument, the revision, follows
+  # --end-of-options (run 2693).
+  - name: csharp_injection_rule-CommandInjection
     paths:
-      - cache
+      - tools/BookProof.CodeMetrics/SourceFiles.cs
 
 # No failure condition here: the workflow judges the problem count of every severity against the
 # falling QODANA_BASELINE variable (.github/actions/verification-summary/qodana.cjs).
