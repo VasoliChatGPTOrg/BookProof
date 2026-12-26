@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Dubblerad resurs: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB-filen överskrider gränsen för uppackad storlek.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-filen har inga läsbara XHTML-dokument i läsordningen (spine).
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-filen saknar META-INF/container.xml.
+BookModelErrors.EPUBIsProtected	”{0}” är krypterad med kopieringsskydd, så BookProof kan inte läsa den här boken. Öppna en kopia utan skydd.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-paketfilen saknas.
 BookModelErrors.EPUBPackagePathIsMissing	Sökvägen till EPUB-paketet saknas.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-källkod kräver ett html-rotelement i XHTML-namnrymden.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Ej godkänd CSS-egenskap
 ValidationErrors.InspectionRuleUnapprovedElement	Ej godkänt element
 ValidationErrors.InspectionRuleUnapprovedMetadata	Ej godkända metadata
 ValidationErrors.InspectionRuleUnreferencedFootnote	Fotnot utan referens
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-syntax
 ValidationErrors.InspectionSideBySideContext	FÖRE\n{0}\n\nEFTER\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	”{0}” ingår i läsordningen men är inget textdokument, till exempel en SVG-sida. Vyerna och utskriften utelämnar det; den exporterade boken behåller det.
 ValidationErrors.InspectionWholeBookLocation	Hela boken
 ValidationErrors.InvalidProfile	Ogiltig profil.
 ValidationErrors.ProfileDisallowsInlineFormatting	Den aktiva valideringsprofilen tillåter inte den kopierade teckenformateringen.

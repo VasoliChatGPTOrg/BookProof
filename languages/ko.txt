@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	중복된 리소스: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB이 압축 해제 크기 한도를 초과합니다.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB의 읽기 순서(spine)에 읽을 수 있는 XHTML 문서가 없습니다.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB에 META-INF/container.xml이 없습니다.
+BookModelErrors.EPUBIsProtected	“{0}”이(가) 복사 방지로 암호화되어 있어 BookProof에서 이 책을 읽을 수 없습니다. 보호되지 않은 사본을 여십시오.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB 패키지 파일이 없습니다.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB 패키지 경로가 없습니다.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB 소스에는 XHTML 네임스페이스의 html 루트가 필요합니다.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	승인되지 않은 CSS 속
 ValidationErrors.InspectionRuleUnapprovedElement	승인되지 않은 요소
 ValidationErrors.InspectionRuleUnapprovedMetadata	승인되지 않은 메타데이터
 ValidationErrors.InspectionRuleUnreferencedFootnote	참조되지 않은 각주
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML 구문
 ValidationErrors.InspectionSideBySideContext	변경 전\n{0}\n\n변경 후\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	“{0}”은(는) 읽기 순서에 있지만 SVG 페이지처럼 텍스트 문서가 아닙니다. 보기와 인쇄에서는 빠지고, 내보낸 책에는 그대로 남습니다.
 ValidationErrors.InspectionWholeBookLocation	책 전체
 ValidationErrors.InvalidProfile	프로필이 유효하지 않습니다.
 ValidationErrors.ProfileDisallowsInlineFormatting	활성 유효성 검사 프로필이 복사한 인라인 서식을 허용하지 않습니다.

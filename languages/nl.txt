@@ -280,6 +280,7 @@ BookModelErrors.DuplicateResource	Dubbel boekbestand: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	De EPUB overschrijdt de limiet voor de uitgepakte grootte.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	De EPUB heeft geen leesbare XHTML-documenten in de leesvolgorde.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	META-INF/container.xml ontbreekt in de EPUB.
+BookModelErrors.EPUBIsProtected	‘{0}’ is versleuteld met kopieerbeveiliging, dus BookProof kan dit boek niet lezen. Open een exemplaar zonder beveiliging.
 BookModelErrors.EPUBPackageFileIsMissing	Het pakketbestand van de EPUB ontbreekt.
 BookModelErrors.EPUBPackagePathIsMissing	Het pad naar het EPUB-pakket ontbreekt.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	De EPUB-bron vereist een html-hoofdelement in de XHTML-naamruimte.
@@ -5294,7 +5295,9 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Niet-goedgekeurde CSS-eigen
 ValidationErrors.InspectionRuleUnapprovedElement	Niet-goedgekeurd element
 ValidationErrors.InspectionRuleUnapprovedMetadata	Niet-goedgekeurde metadata
 ValidationErrors.InspectionRuleUnreferencedFootnote	Voetnoot zonder verwijzing
+ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-syntaxis
 ValidationErrors.InspectionSideBySideContext	VOOR\n{0}\n\nNA\n{1}
+ValidationErrors.InspectionSpineItemIsNotText	‘{0}’ staat in de leesvolgorde maar is geen tekstdocument, bijvoorbeeld een SVG-pagina. De weergaven en de afdruk laten het weg; het geëxporteerde boek behoudt het.
 ValidationErrors.InspectionWholeBookLocation	Hele boek
 ValidationErrors.InvalidProfile	Ongeldig profiel.
 ValidationErrors.ProfileDisallowsInlineFormatting	Het actieve validatieprofiel staat de gekopieerde inline-opmaak niet toe.
