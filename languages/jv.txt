@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Sumber daya dobel: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB ngluwihi wates ukuran sawise didekompresi.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB ora duwe dokumen XHTML sing bisa diwaca ing spine.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB ora duwe META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	“{0}” dienkripsi nganggo proteksi salinan, mula BookProof ora bisa maca buku iki. Bukaken salinan tanpa proteksi.
 BookModelErrors.EPUBPackageFileIsMissing	File paket EPUB ora ana.
 BookModelErrors.EPUBPackagePathIsMissing	Jalur paket EPUB ora ana.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Sumber EPUB mbutuhake root html ing namespace XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Properti CSS ora disarujuki
 ValidationErrors.InspectionRuleUnapprovedElement	Elemen ora disarujuki
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadata ora disarujuki
 ValidationErrors.InspectionRuleUnreferencedFootnote	Cathetan sikil tanpa referensi
-ValidationErrors.InspectionRuleXhtmlSyntax	Sintaksis XHTML
 ValidationErrors.InspectionSideBySideContext	SADURUNGE\n{0}\n\nSAWISE\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” ana ing urutan maca nanging dudu dhokumen teks, upamane kaca SVG. Tampilan lan cithakan nglewati; buku sing diekspor tetep nyimpen.
 ValidationErrors.InspectionWholeBookLocation	Buku wutuh
 ValidationErrors.InvalidProfile	Profil ora valid.
 ValidationErrors.ProfileDisallowsInlineFormatting	Profil validasi aktif ora ngidini tandha inline sing disalin.

@@ -1,5 +1,6 @@
 using System.Net;
 using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.SourceModel.Localization;
 
@@ -82,7 +83,10 @@ public static class SourceCaretNavigation
     private static SourceReference HtmlReference( string source, int caret, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
-        using var document = SourceDom.Parse( source );
+        using var document = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } ).ParseDocument( source );
         SourceReference? found = null;
         var hasBase = false;
         foreach ( var element in document.All )

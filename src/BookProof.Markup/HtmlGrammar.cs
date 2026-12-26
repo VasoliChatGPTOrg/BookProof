@@ -51,22 +51,6 @@ public static class HtmlGrammar
         HtmlTags.Isolate,
         HtmlTags.Override ] );
 
-    /// <summary>Elements that HTML writes without an end tag, because they never have content.</summary>
-    public static FrozenSet<string> VoidElements { get; } = Set( [ HtmlTags.Area,
-        HtmlTags.Base,
-        HtmlTags.LineBreak,
-        HtmlTags.TableColumn,
-        HtmlTags.Embed,
-        HtmlTags.HorizontalRule,
-        HtmlTags.Image,
-        HtmlTags.Input,
-        HtmlTags.Link,
-        HtmlTags.Meta,
-        HtmlTags.Parameter,
-        HtmlTags.MediaSource,
-        HtmlTags.Track,
-        HtmlTags.WordBreak ] );
-
     /// <summary>Elements whose text is code, keyboard input, program output or a variable name rather than prose; text corrections skip them.</summary>
     public static FrozenSet<string> ComputerText { get; } = Set( [ HtmlTags.Code, HtmlTags.Keyboard, HtmlTags.Sample, HtmlTags.Variable ] );
 
@@ -147,7 +131,6 @@ public static class HtmlGrammar
 
     private const string EventHandlerPrefix = "on";
     public const string StylesheetRelation = "stylesheet";
-    public const string IconRelation = "icon";
     public const string TableColumnScope = "col";
     public const string TableRowScope = "row";
     public const string StylesheetLinks = HtmlTags.Link + "[" + MarkupAttributes.Rel + "~='" + StylesheetRelation + "'][" + MarkupAttributes.Href + "]";

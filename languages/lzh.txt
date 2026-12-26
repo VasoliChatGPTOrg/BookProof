@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	書件重出：{0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB 展開之後，逾大小之限。
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB 讀次之中，無可讀之 XHTML 篇。
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB 闕 META-INF/container.xml。
-BookModelErrors.EPUBIsProtected	{0} 以防鈔之法加密，故 BookProof 不能讀此書。請開無防之本。
 BookModelErrors.EPUBPackageFileIsMissing	EPUB 闕其總檔。
 BookModelErrors.EPUBPackagePathIsMissing	EPUB 闕總檔之徑。
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB 底文必以 XHTML 名域之 html 為根元。
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	未許之 CSS 性
 ValidationErrors.InspectionRuleUnapprovedElement	未許之元
 ValidationErrors.InspectionRuleUnapprovedMetadata	未許之書志
 ValidationErrors.InspectionRuleUnreferencedFootnote	葉下注無引之者
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML 文法
 ValidationErrors.InspectionSideBySideContext	前\n{0}\n\n後\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} 在讀次之中，然非文檔，如 SVG 之頁。諸觀與印皆略之；匯出之書仍存之。
 ValidationErrors.InspectionWholeBookLocation	全書
 ValidationErrors.InvalidProfile	規式違式。
 ValidationErrors.ProfileDisallowsInlineFormatting	所鈔之行內記，今用之核驗規式不許。

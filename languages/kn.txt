@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	ಪುನರಾವರ್ತಿತ ಸಂಪನ
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB ವಿಸ್ತರಿಸಿದ ಗಾತ್ರದ ಮಿತಿಯನ್ನು ಮೀರಿದೆ.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB ನ ಸ್ಪೈನ್‌ನಲ್ಲಿ ಓದಬಹುದಾದ XHTML ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳಿಲ್ಲ.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB ನಲ್ಲಿ META-INF/container.xml ಕಾಣೆಯಾಗಿದೆ.
-BookModelErrors.EPUBIsProtected	“{0}” ನಕಲು ರಕ್ಷಣೆಯಿಂದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ, ಆದ್ದರಿಂದ BookProof ಈ ಪುಸ್ತಕವನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ. ರಕ್ಷಣೆಯಿಲ್ಲದ ಪ್ರತಿಯನ್ನು ತೆರೆಯಿರಿ.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB ಪ್ಯಾಕೇಜ್ ಫೈಲ್ ಕಾಣೆಯಾಗಿದೆ.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB ಪ್ಯಾಕೇಜ್ ಪಾಥ್ ಕಾಣೆಯಾಗಿದೆ.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB ಸೋರ್ಸ್‌ಗೆ XHTML ನೇಮ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ html ರೂಟ್ ಅಗತ್ಯವಿದೆ.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	ಅನುಮೋದಿಸದ
 ValidationErrors.InspectionRuleUnapprovedElement	ಅನುಮೋದಿಸದ ಎಲಿಮೆಂಟ್
 ValidationErrors.InspectionRuleUnapprovedMetadata	ಅನುಮೋದಿಸದ ಮೆಟಾಡೇಟಾ
 ValidationErrors.InspectionRuleUnreferencedFootnote	ರೆಫರೆನ್ಸ್ ಇಲ್ಲದ ಅಡಿಟಿಪ್ಪಣಿ
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML ಸಿಂಟ್ಯಾಕ್ಸ್
 ValidationErrors.InspectionSideBySideContext	ಮೊದಲು\n{0}\n\nನಂತರ\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” ಓದುವ ಕ್ರಮದಲ್ಲಿದೆ, ಆದರೆ ಅದು ಪಠ್ಯ ದಾಖಲೆಯಲ್ಲ, ಉದಾಹರಣೆಗೆ SVG ಪುಟ. ನೋಟಗಳು ಮತ್ತು ಮುದ್ರಣ ಅದನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತವೆ; ರಫ್ತು ಮಾಡಿದ ಪುಸ್ತಕ ಅದನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ.
 ValidationErrors.InspectionWholeBookLocation	ಇಡೀ ಪುಸ್ತಕ
 ValidationErrors.InvalidProfile	ಅಮಾನ್ಯ ಪ್ರೊಫೈಲ್.
 ValidationErrors.ProfileDisallowsInlineFormatting	ನಕಲಿಸಿದ ಇನ್‌ಲೈನ್ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಅನ್ನು ಸಕ್ರಿಯ ಮೌಲ್ಯೀಕರಣ ಪ್ರೊಫೈಲ್ ಅನುಮತಿಸುವುದಿಲ್ಲ.

@@ -271,7 +271,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
     {
         var sources = book.AllDocuments
             .Select( document => document.Serialize() )
-            .Concat( book.StylesheetPaths.Select( path => Book.DecodeStylesheet( book.Resources[ path ] ) ) )
+            .Concat( book.StylesheetPaths.Select( path => Book.Decode( book.Resources[ path ] ) ) )
             .ToArray();
         string prefix;
         do

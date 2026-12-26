@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	डुप्लिकेट संसाधन
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB डीकंप्रेस केलेल्या आकाराच्या मर्यादेपेक्षा मोठे आहे.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB च्या स्पाइनमध्ये वाचता येण्याजोगे XHTML दस्तऐवज नाहीत.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB मध्ये META-INF/container.xml गहाळ आहे.
-BookModelErrors.EPUBIsProtected	“{0}” कॉपी संरक्षणाने एन्क्रिप्ट केलेली आहे, त्यामुळे BookProof हे पुस्तक वाचू शकत नाही. संरक्षण नसलेली प्रत उघडा.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB पॅकेज फाइल गहाळ आहे.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB पॅकेज पथ गहाळ आहे.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB स्रोतात XHTML नेमस्पेसमधील html मूळ घटक आवश्यक आहे.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	मंजूर नसल�
 ValidationErrors.InspectionRuleUnapprovedElement	मंजूर नसलेला घटक
 ValidationErrors.InspectionRuleUnapprovedMetadata	मंजूर नसलेला मेटाडेटा
 ValidationErrors.InspectionRuleUnreferencedFootnote	संदर्भ नसलेली तळटीप
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML सिंटॅक्स
 ValidationErrors.InspectionSideBySideContext	आधी\n{0}\n\nनंतर\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” वाचनक्रमात आहे, पण तो मजकूर दस्तऐवज नाही, उदाहरणार्थ SVG पृष्ठ. दृश्ये आणि मुद्रण तो वगळतात; निर्यात केलेल्या पुस्तकात तो राहतो.
 ValidationErrors.InspectionWholeBookLocation	संपूर्ण पुस्तक
 ValidationErrors.InvalidProfile	अवैध प्रोफाइल.
 ValidationErrors.ProfileDisallowsInlineFormatting	सक्रिय वैधता प्रोफाइल कॉपी केलेल्या इनलाइन फॉरमॅटिंगला परवानगी देत नाही.

@@ -140,7 +140,19 @@ public static class PackageManifest
     }
 
     /// <summary>The book path a local manifest reference names, or null for an empty, remote or unresolvable one.</summary>
-    private static string? ResolvedPath( Book book, string href ) => Book.FindPath( book.PackagePath!, href );
+    private static string? ResolvedPath( Book book, string href )
+    {
+        if ( href.Length == 0 || Book.IsRemote( href ) )
+            return null;
+        try
+        {
+            return Book.ResolvePath( book.PackagePath!, href );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
 
     private static XElement[] Items( XDocument package ) => [ .. EpubFormat.PackageChildren( package, EpubElements.Manifest ) ];
 

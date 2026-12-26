@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	נכס כפיל: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB פתיחא רב מן תחומא.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	בשדרת EPUB לא איתי נשתון XHTML קריא.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	ב־EPUB חסירה META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	⁨{0}⁩ סתיר בנטרתא די פתשגן, וכל קבל דנה BookProof לא יכל למקרא ספרא דנה. פתח פתשגן די לא נטיר.
 BookModelErrors.EPUBPackageFileIsMissing	מגלת תבתא די EPUB חסירה.
 BookModelErrors.EPUBPackagePathIsMissing	ארח תבתא די EPUB חסירה.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	מבוע EPUB חשח לראש html ב־namespace די XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	קנין CSS לא שליט
 ValidationErrors.InspectionRuleUnapprovedElement	הדם לא שליט
 ValidationErrors.InspectionRuleUnapprovedMetadata	מנדע ספרא לא שליט
 ValidationErrors.InspectionRuleUnreferencedFootnote	פשר רגלא בלא רשם
-ValidationErrors.InspectionRuleXhtmlSyntax	דת כתב XHTML
 ValidationErrors.InspectionSideBySideContext	קדם\n⁨{0}⁩\n\nבתר\n⁨{1}⁩
-ValidationErrors.InspectionSpineItemIsNotText	⁨{0}⁩ איתוהי בסדר מקרא ברם לא כתבא הוא, כגון דף SVG. חזותא וטבעא שבקין לה; ספרא די נפק נטר לה.
 ValidationErrors.InspectionWholeBookLocation	כל ספרא
 ValidationErrors.InvalidProfile	צרורא לא כשיר.
 ValidationErrors.ProfileDisallowsInlineFormatting	לפם צרור בחינתא די כען לא שליטין תוי שטתא די פרשגנהון נסיב.

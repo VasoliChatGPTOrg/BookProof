@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Dobleng resource: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	Lampas ang EPUB sa limitasyon sa laki kapag na-decompress.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	Walang nababasang XHTML na dokumento sa spine ng EPUB.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	Walang META-INF/container.xml ang EPUB.
-BookModelErrors.EPUBIsProtected	Naka-encrypt ang “{0}” gamit ang proteksyon laban sa pagkopya, kaya hindi mabasa ng BookProof ang aklat na ito. Magbukas ng kopyang walang proteksyon.
 BookModelErrors.EPUBPackageFileIsMissing	Nawawala ang package file ng EPUB.
 BookModelErrors.EPUBPackagePathIsMissing	Nawawala ang path ng package ng EPUB.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Kailangan ng source ng EPUB ng html root sa XHTML namespace.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Hindi aprubadong CSS proper
 ValidationErrors.InspectionRuleUnapprovedElement	Hindi aprubadong element
 ValidationErrors.InspectionRuleUnapprovedMetadata	Hindi aprubadong metadata
 ValidationErrors.InspectionRuleUnreferencedFootnote	Talababang walang reperensiya
-ValidationErrors.InspectionRuleXhtmlSyntax	Syntax ng XHTML
 ValidationErrors.InspectionSideBySideContext	BAGO\n{0}\n\nPAGKATAPOS\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	Nasa ayos ng pagbasa ang “{0}” ngunit hindi ito dokumentong teksto, halimbawa isang pahinang SVG. Nilalaktawan ito ng mga view at ng pag-print; pinananatili ito ng in-export na aklat.
 ValidationErrors.InspectionWholeBookLocation	Buong aklat
 ValidationErrors.InvalidProfile	Hindi valid na profile.
 ValidationErrors.ProfileDisallowsInlineFormatting	Hindi pinapayagan ng aktibong profile ng pag-validate ang mga kinopyang inline na marka.

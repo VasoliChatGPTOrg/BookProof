@@ -67,7 +67,7 @@ public static class AccessibilityFindings
     {
         var stylesheets = book.Resources.Snapshot()
             .Where( resource => resource.Key.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) )
-            .ToDictionary( resource => resource.Key, resource => Book.DecodeStylesheet( resource.Value ), StringComparer.Ordinal );
+            .ToDictionary( resource => resource.Key, resource => Book.Decode( resource.Value ), StringComparer.Ordinal );
         foreach ( var buffer in session.Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true, Error: null } && stylesheets.ContainsKey( buffer.Path ) ) )
         {
             stylesheets[ buffer.Path ] = buffer.Draft;

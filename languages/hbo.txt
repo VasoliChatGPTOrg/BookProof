@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	אוצר כפול: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	ה־EPUB הפתוח גדול מן הגבול.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	אין ב־EPUB מגלות XHTML אשר תקראנה בסדר הקריאה.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	חסר ב־EPUB הכתב META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	⁨{0}⁩ סתום במשמרת ההעתק, על כן לא יוכל BookProof לקרא את הספר הזה. פתח משנה אשר אין עליו משמרת.
 BookModelErrors.EPUBPackageFileIsMissing	חסר ב־EPUB כתב הצרור.
 BookModelErrors.EPUBPackagePathIsMissing	חסר ב־EPUB הארח אל הצרור.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	שרש מקור EPUB יהיה html במרחב השמות XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	מדת CSS אשר לא נת
 ValidationErrors.InspectionRuleUnapprovedElement	יסוד אשר לא נתן
 ValidationErrors.InspectionRuleUnapprovedMetadata	תולדות אשר לא נתנו
 ValidationErrors.InspectionRuleUnreferencedFootnote	זכרון אשר אין אליו אזכרה
-ValidationErrors.InspectionRuleXhtmlSyntax	משפט XHTML
 ValidationErrors.InspectionSideBySideContext	לפני\n⁨{0}⁩\n\nאחרי\n⁨{1}⁩
-ValidationErrors.InspectionSpineItemIsNotText	⁨{0}⁩ בסדר הקריאה ואיננו כתב, כדף SVG. המראות והדפוס יעזבוהו; והספר היוצא ישמרהו.
 ValidationErrors.InspectionWholeBookLocation	כל הספר
 ValidationErrors.InvalidProfile	סדר מעות.
 ValidationErrors.ProfileDisallowsInlineFormatting	סדר הבחן הפועל לא יתן את התוים אשר בתוך השורה ואשר העתקת.

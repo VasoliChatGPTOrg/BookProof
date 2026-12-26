@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	重复的资源：{0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB 超出解压缩后的大小限制。
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB 的阅读顺序中没有可读取的 XHTML 文档。
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB 缺少 META-INF/container.xml。
-BookModelErrors.EPUBIsProtected	“{0}”已用复制保护加密，因此 BookProof 无法读取这本书。请打开没有保护的副本。
 BookModelErrors.EPUBPackageFileIsMissing	缺少 EPUB 包文件。
 BookModelErrors.EPUBPackagePathIsMissing	缺少 EPUB 包路径。
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB 源代码必须具有 XHTML 命名空间中的 html 根元素。
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	未获准的 CSS 属性
 ValidationErrors.InspectionRuleUnapprovedElement	未获准的元素
 ValidationErrors.InspectionRuleUnapprovedMetadata	未获准的元数据
 ValidationErrors.InspectionRuleUnreferencedFootnote	未被引用的脚注
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML 语法
 ValidationErrors.InspectionSideBySideContext	之前\n{0}\n\n之后\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}”在阅读顺序中，但不是文本文档，例如 SVG 页面。各视图和打印会略过它；导出的书会保留它。
 ValidationErrors.InspectionWholeBookLocation	整本书
 ValidationErrors.InvalidProfile	配置无效。
 ValidationErrors.ProfileDisallowsInlineFormatting	当前验证配置不允许所复制的内联标记。

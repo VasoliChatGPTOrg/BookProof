@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Rasilimali imerudiwa: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB inazidi kikomo cha ukubwa baada ya kufumuliwa.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB haina hati za XHTML zinazosomeka katika mfuatano wake wa usomaji.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB haina META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	“{0}” imesimbwa kwa njia fiche kwa ulinzi wa kunakili, kwa hiyo BookProof haiwezi kusoma kitabu hiki. Fungua nakala isiyo na ulinzi.
 BookModelErrors.EPUBPackageFileIsMissing	Faili ya kifurushi cha EPUB haipo.
 BookModelErrors.EPUBPackagePathIsMissing	Njia ya kifurushi cha EPUB haipo.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Chanzo cha EPUB kinahitaji mzizi wa html katika nafasi ya majina ya XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Sifa ya CSS isiyoidhinishwa
 ValidationErrors.InspectionRuleUnapprovedElement	Kipengele kisichoidhinishwa
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadata isiyoidhinishwa
 ValidationErrors.InspectionRuleUnreferencedFootnote	Tanbihi isiyorejelewa
-ValidationErrors.InspectionRuleXhtmlSyntax	Sintaksia ya XHTML
 ValidationErrors.InspectionSideBySideContext	KABLA\n{0}\n\nBAADA\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” imo katika mfuatano wa usomaji lakini si hati ya maandishi, kwa mfano ukurasa wa SVG. Mionekano na uchapishaji huiacha; kitabu kilichohamishwa huihifadhi.
 ValidationErrors.InspectionWholeBookLocation	Kitabu kizima
 ValidationErrors.InvalidProfile	Wasifu batili.
 ValidationErrors.ProfileDisallowsInlineFormatting	Wasifu wa uthibitishaji unaotumika hauruhusu umbizo la ndani ya mstari lililonakiliwa.

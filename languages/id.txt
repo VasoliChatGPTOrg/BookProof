@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Sumber daya ganda: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB melebihi batas ukuran setelah didekompresi.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB tidak memiliki dokumen XHTML yang dapat dibaca di spine.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB tidak memiliki META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	“{0}” dienkripsi dengan perlindungan salinan, sehingga BookProof tidak dapat membaca buku ini. Buka salinan tanpa perlindungan.
 BookModelErrors.EPUBPackageFileIsMissing	File paket EPUB tidak ada.
 BookModelErrors.EPUBPackagePathIsMissing	Jalur paket EPUB tidak ada.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	Sumber EPUB harus memiliki akar html dalam namespace XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Properti CSS tidak disetuju
 ValidationErrors.InspectionRuleUnapprovedElement	Elemen tidak disetujui
 ValidationErrors.InspectionRuleUnapprovedMetadata	Metadata tidak disetujui
 ValidationErrors.InspectionRuleUnreferencedFootnote	Catatan kaki tanpa referensi
-ValidationErrors.InspectionRuleXhtmlSyntax	Sintaks XHTML
 ValidationErrors.InspectionSideBySideContext	SEBELUM\n{0}\n\nSESUDAH\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” ada dalam urutan baca tetapi bukan dokumen teks, misalnya halaman SVG. Tampilan dan cetakan melewatinya; buku yang diekspor tetap menyimpannya.
 ValidationErrors.InspectionWholeBookLocation	Seluruh buku
 ValidationErrors.InvalidProfile	Profil tidak valid.
 ValidationErrors.ProfileDisallowsInlineFormatting	Profil validasi aktif tidak mengizinkan pemformatan sebaris yang disalin.

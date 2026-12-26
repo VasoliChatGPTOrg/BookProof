@@ -2,7 +2,6 @@ using System.Net;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Xml;
 using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.EpubNavigation;
@@ -54,7 +53,7 @@ public static partial class TableOfContents
         return new( path, source, [ .. entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ] );
     }
 
-    /// <summary>The table of contents, or null when the book has no navigation document or that document has no toc list that can be read.</summary>
+    /// <summary>The table of contents, or null when the book has no navigation document or that document has no toc list.</summary>
     public static TocForm? TryRead( Book book )
     {
         if ( EpubNavigationFiles.NavigationPath( book ) is null )
@@ -63,7 +62,7 @@ public static partial class TableOfContents
         {
             return Read( book );
         }
-        catch ( Exception unreadable ) when ( unreadable is InvalidDataException or XmlException )
+        catch ( InvalidDataException )
         {
             return null;
         }

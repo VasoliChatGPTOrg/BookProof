@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using AngleSharp.Html.Parser;
 using Vipl.BookProof.DocumentNavigation.Localization;
 
 namespace Vipl.BookProof.DocumentNavigation;
@@ -24,7 +25,10 @@ public static partial class SourceOutline
     /// <summary>Parse source references rather than searching for heading text or duplicate identifiers.</summary>
     public static IReadOnlyList<SourceLandmark> Read( string source )
     {
-        using var dom = SourceDom.Parse( source );
+        using var dom = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } ).ParseDocument( source );
         return dom.All
             .Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
             .Select( e =>

@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	niĝ₂-ĝal₂-la min₃-tab-ba: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB bad-ra₂-bi zag gal-bi-ta ib₂-diri.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-e us₂-šid-da-ba dub XHTML šid-e-de₃ nu-tuku.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-a META-INF/container.xml la₂-i₃-am₃.
-BookModelErrors.EPUBIsProtected	{0} en-nu-uĝ₃-ta ba-dul; BookProof-e dub-bi šid-de₃ nu-mu-un-da-an-zu. dub en-nu-uĝ₃ nu-tuku ĝal₂ taka₄-ab.
 BookModelErrors.EPUBPackageFileIsMissing	im-sar pisan EPUB-ka la₂-i₃-am₃.
 BookModelErrors.EPUBPackagePathIsMissing	kaskal pisan EPUB-ka la₂-i₃-am₃.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	ama-sar EPUB-ke₄ ur₂ html, mu-ki XHTML-a, ib₂-kiĝ₂-kiĝ₂.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	me CSS šu nu-ba-a
 ValidationErrors.InspectionRuleUnapprovedElement	me-dim₂ šu nu-ba-a
 ValidationErrors.InspectionRuleUnapprovedMetadata	niĝ₂-zu šu nu-ba-a
 ValidationErrors.InspectionRuleUnreferencedFootnote	inim-daḫ ki-ta mu-pad₃-da nu-tuku
-ValidationErrors.InspectionRuleXhtmlSyntax	eme-si-sa₂ XHTML
 ValidationErrors.InspectionSideBySideContext	igi-bi-ta\n{0}\n\neĝer-bi-ta\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} us₂-šid-da-a i₃-ĝal₂, im-sar nu-me-a, SVG-gin₇. igi-bar-ra u₃ dub-sar-ra-bi ib₂-taka₄; dub e₃-a-e in-dab₅.
 ValidationErrors.InspectionWholeBookLocation	eš₂-gar₃ til-la
 ValidationErrors.InvalidProfile	dub-ĝar-ra nu-zid.
 ValidationErrors.ProfileDisallowsInlineFormatting	dub-ĝar-ra kab₂-du₁₁-ga kiĝ₂-ĝa₂-e ĝiskim mu-sar-ra gaba-ri ak-a šu nu-ub-ba-e.

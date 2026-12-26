@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	cha'logh jo tu'lu': {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB tInqu' ngaSwI' poSmoHlu'DI'; veH juS.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB laDmeH mIrDaq XHTML ghItlh laDlaHbogh vay' tu'be'lu'.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB paqDaq Dach META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	{0}: velqa' QanmeH peghmoHlu'pu', vaj paqvam laDlaHbe' BookProof. velqa' QanHa'lu'bogh yIpoSmoH.
 BookModelErrors.EPUBPackageFileIsMissing	Dach EPUB ngaSwI' ta.
 BookModelErrors.EPUBPackagePathIsMissing	Dach EPUB ngaSwI' He.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	XHTML pong ghomDaq html Doch'a' ghajnIS EPUB Hal.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	CSS Dotlh chaw'lu'be'bogh
 ValidationErrors.InspectionRuleUnapprovedElement	Doch chaw'lu'be'bogh
 ValidationErrors.InspectionRuleUnapprovedMetadata	paq De' chaw'lu'be'bogh
 ValidationErrors.InspectionRuleUnreferencedFootnote	bIng QInHom rarlu'be'bogh
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML pab
 ValidationErrors.InspectionSideBySideContext	choHlu'pa'\n{0}\n\nchoHlu'pu'DI'\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0}: laDmeH mIrDaq tu'lu', 'ach ghItlh 'oHbe'; SVG nav rur. 'oH lajQo' HaSta, 'ej ghItlhlu'DI' lajQo'lu'; paq lI'lu'pu'boghDaq ratlh.
 ValidationErrors.InspectionWholeBookLocation	paq naQ
 ValidationErrors.InvalidProfile	muj DuH ghom.
 ValidationErrors.ProfileDisallowsInlineFormatting	tlhegh ngutlh tIgh velqa' chaw'be' 'olmeH DuH ghomvam.

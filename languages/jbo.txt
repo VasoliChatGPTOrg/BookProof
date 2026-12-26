@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	lo cukta datnyvei cu krefu .i la'o gy. {0} .gy
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	lo mulno nilbra be la'o gy. EPUB .gy. cu zmadu lo jimte
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	lo tcidu porsi be la'o gy. EPUB .gy. cu vasru no selci'a pe la'o gy. XHTML .gy. zi'e poi ka'e se tcidu
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	la'o gy. EPUB .gy. cu claxu la'o gy. META-INF/container.xml .gy.
-BookModelErrors.EPUBIsProtected	la'o gy. {0} .gy. se mipri fi lo fukpi bandu .i seki'ubo la'o gy. BookProof .gy. na ka'e tcidu lo vi cukta .i ko kargau lo fukpi poi na se bandu
 BookModelErrors.EPUBPackageFileIsMissing	la'o gy. EPUB .gy. cu claxu lo bakfu datnyvei
 BookModelErrors.EPUBPackagePathIsMissing	la'o gy. EPUB .gy. cu claxu lo pluta be lo bakfu
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	lo krasi pe la'o gy. EPUB .gy. cu nitcu lo jicmu tcitypau po'u la'o gy. html .gy. noi cmima lo cmene selcmi be la'o gy. XHTML .gy.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	lo na'e se curmi selkai pe 
 ValidationErrors.InspectionRuleUnapprovedElement	na'e se curmi tcitypau
 ValidationErrors.InspectionRuleUnapprovedMetadata	na'e se curmi cukta datni
 ValidationErrors.InspectionRuleUnreferencedFootnote	na'e se sitna cnita notci
-ValidationErrors.InspectionRuleXhtmlSyntax	gerna XHTML
 ValidationErrors.InspectionSideBySideContext	purci\n{0}\n\nbalvi\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	la'o gy. {0} .gy. nenri lo tcidu porsi gi'e ku'i na vlapoi datnyvei to mu'a lo papri be la'o gy. SVG .gy. toi .i lo jvinu .e lo se prina cu claxu ri .i lo cukta poi se barbei cu ralte ri
 ValidationErrors.InspectionWholeBookLocation	mulno cukta
 ValidationErrors.InvalidProfile	lo javni selcmi cu na'e drani
 ValidationErrors.ProfileDisallowsInlineFormatting	lo cabna javni selcmi na curmi lo se fukygau linji nenri tcita

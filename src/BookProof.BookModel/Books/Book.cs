@@ -1,7 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Text.Unicode;
 using System.Xml;
 using System.Xml.Linq;
 using AngleSharp;
@@ -12,13 +11,8 @@ namespace Vipl.BookProof.BookModel;
 
 public sealed partial class Book
 {
-    /// <summary>The encoding that the first line of an XML file or a stylesheet declares.</summary>
-    [ GeneratedRegex( """\A(?:\xEF\xBB\xBF)?\s*(?:<\?xml\b[^>]*?\bencoding\s*=\s*['"]|@charset\s+")([\w.:-]+)""", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant ) ]
+    [ GeneratedRegex( "(?:encoding\\s*=\\s*['\"]|charset\\s*=\\s*['\"]?)([a-zA-Z0-9_-]+)", RegexOptions.IgnoreCase ) ]
     private static partial Regex DeclaredEncoding();
-
-    /// <summary>The encoding that the metadata of an HTML page names. XHTML is UTF-8 whatever it names, so it counts only for text that is not UTF-8.</summary>
-    [ GeneratedRegex( """<meta\b[^>]*\bcharset\s*=\s*['"]?([\w.:-]+)""", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant ) ]
-    private static partial Regex MetadataEncoding();
 
     /// <summary>Encoding declarations are read from the start of a file only.</summary>
     private const int EncodingDeclarationWindow = 4096;
@@ -79,7 +73,7 @@ public sealed partial class Book
         const string documentBase = EpubFormat.DocumentBase;
         // No resource loader is installed. Resources are supplied by the book.
         var context = BrowsingContext.New( CssEnvironment.Configuration );
-        var dom = await context.OpenAsync( request => request.Content( SourceDom.ForHtml( source ) ).Header( contentTypeHeader, utf8Html ).Address( documentBase + path ), ct ).ConfigureAwait( false );
+        var dom = await context.OpenAsync( request => request.Content( source ).Header( contentTypeHeader, utf8Html ).Address( documentBase + path ), ct ).ConfigureAwait( false );
         return new()
         {
             Path = path,
@@ -106,7 +100,7 @@ public sealed partial class Book
                 continue;
             if ( document.Dom.QuerySelectorAll( HtmlGrammar.InjectedStyles ).Any( element => element.GetAttribute( MarkupAttributes.DataBookproofInjected ) == path ) )
                 continue;
-            document.AddStylesheetDecoration( path, DecodeStylesheet( bytes ) );
+            document.AddStylesheetDecoration( path, Decode( bytes ) );
         }
     }
 
@@ -115,9 +109,10 @@ public sealed partial class Book
         foreach ( var link in document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ) )
         {
             ct.ThrowIfCancellationRequested();
-            if ( FindPath( documentPath, link.GetAttribute( MarkupAttributes.Href ) ) is { } path )
+            var href = link.GetAttribute( MarkupAttributes.Href )!;
+            if ( !IsRemote( href ) )
             {
-                yield return path;
+                yield return ResolvePath( documentPath, href );
             }
         }
     }
@@ -127,8 +122,10 @@ public sealed partial class Book
         var root = Path.GetDirectoryName( Path.GetFullPath( sourcePath ) )!;
         foreach ( var element in Documents[ 0 ].Dom.QuerySelectorAll( HtmlGrammar.StandaloneAssets ) )
         {
-            if ( FindPath( Name, element.GetAttribute( element.LocalName == HtmlTags.Link ? MarkupAttributes.Href : MarkupAttributes.Src ) ) is not { } key )
+            var href = element.GetAttribute( element.LocalName == HtmlTags.Link ? MarkupAttributes.Href : MarkupAttributes.Src ) ?? "";
+            if ( IsRemote( href ) || href.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) )
                 continue;
+            var key = ResolvePath( Name, href );
             var full = Path.GetFullPath( Path.Combine( root, key.Replace( '/', Path.DirectorySeparatorChar ) ) );
             if ( !full.StartsWith( root + Path.DirectorySeparatorChar, StringComparison.Ordinal ) )
                 continue;
@@ -155,8 +152,7 @@ public sealed partial class Book
     {
         using var reader = XmlReader.Create( new MemoryStream( bytes ), new XmlReaderSettings
         {
-            // Packages and navigation files of EPUB 2 state a document type. It is passed over, so no entity is declared and nothing is fetched.
-            DtdProcessing = DtdProcessing.Ignore,
+            DtdProcessing = DtdProcessing.Prohibit,
             XmlResolver = null
         } );
         return XDocument.Load( reader, LoadOptions.PreserveWhitespace );
@@ -166,22 +162,6 @@ public sealed partial class Book
     {
         using var reader = SourceReader( bytes );
         return reader.ReadToEnd();
-    }
-
-    /// <summary>
-    /// A stylesheet's text for display and inspection. As CSS has it, bytes that its encoding cannot read become replacement characters, so that a
-    /// sign in a comment never costs the reader the stylesheet; its source is edited only through <see cref="Decode(ImmutableArray{byte})"/>.
-    /// </summary>
-    public static string DecodeStylesheet( ImmutableArray<byte> bytes )
-    {
-        try
-        {
-            return Decode( bytes );
-        }
-        catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
-        {
-            return Encoding.UTF8.GetString( bytes.AsSpan() );
-        }
     }
 
     public static string SourceEncodingName( byte[] bytes )
@@ -196,10 +176,6 @@ public sealed partial class Book
         Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
         var header = Encoding.Latin1.GetString( bytes.AsSpan( 0, Math.Min( EncodingDeclarationWindow, bytes.Length ) ) );
         var declaration = DeclaredEncoding().Match( header );
-        if ( !declaration.Success && ( Ascii.IsValid( bytes ) || !Utf8.IsValid( bytes ) ) )
-        {
-            declaration = MetadataEncoding().Match( header );
-        }
         var encoding = declaration.Success ? ResolveDeclaredEncoding( declaration.Groups[ 1 ].Value ) : new UTF8Encoding( false, true );
         return new StreamReader( new MemoryStream( bytes ), encoding, true );
     }
@@ -220,32 +196,11 @@ public sealed partial class Book
         }
     }
 
-    /// <summary>Whether a reference has an address of its own, whether that is a valid one or not. A path from the root is none.</summary>
-    public static bool IsRemote( string value ) => value.StartsWith( "//", StringComparison.Ordinal ) || LinkUris.Scheme( value ) is not ( null or LinkUris.DataScheme );
-
-    /// <summary>The book path that a reference names, whether a file stands there or not; null for an address, for data and for a path that leaves the book.</summary>
-    public static string? FindPath( string from, string? href )
-    {
-        if ( string.IsNullOrWhiteSpace( href ) || SourceNavigation.IsExternal( href ) )
-            return null;
-        try
-        {
-            return href.StartsWith( '#' ) ? from : ResolvePath( from, href );
-        }
-        catch ( InvalidDataException )
-        {
-            return null;
-        }
-    }
+    public static bool IsRemote( string value ) => value.StartsWith( "//", StringComparison.Ordinal ) || ( Uri.TryCreate( value, UriKind.Absolute, out var uri ) && uri.Scheme is not "data" );
 
     public static string ResolvePath( string from, string href )
     {
         var path = Uri.UnescapeDataString( href.Split( '#' )[ 0 ].Split( '?' )[ 0 ] );
-        if ( path.StartsWith( '/' ) )
-        {
-            throw new InvalidDataException( BookModelErrors.InvalidAbsoluteEPUBPath );
-        }
-
         return NormalizePath( ( from.Contains( '/' ) ? from[ .. ( from.LastIndexOf( '/' ) + 1 ) ] : "" ) + path );
     }
 

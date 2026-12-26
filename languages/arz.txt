@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	مورد متكرر: ⁨{0}⁩
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	كتاب الـ EPUB أكبر من حد الحجم بعد فك الضغط.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	كتاب الـ EPUB مفيهوش مستندات XHTML بتتقري في ترتيب القراية.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	كتاب الـ EPUB ناقصه META-INF/container.xml.
-BookModelErrors.EPUBIsProtected	«⁨{0}⁩» متشفّر بحماية النسخ، فـ BookProof مش هيعرف يقرا الكتاب ده. افتح نسخة من غير حماية.
 BookModelErrors.EPUBPackageFileIsMissing	ملف حزمة الـ EPUB ناقص.
 BookModelErrors.EPUBPackagePathIsMissing	مسار حزمة الـ EPUB ناقص.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	مصدر الـ EPUB لازم يكون الجذر بتاعه html في مساحة أسماء XHTML.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	خاصية CSS مش موا�
 ValidationErrors.InspectionRuleUnapprovedElement	عنصر مش موافق عليه
 ValidationErrors.InspectionRuleUnapprovedMetadata	بيانات وصفية مش موافق عليها
 ValidationErrors.InspectionRuleUnreferencedFootnote	حاشية مالهاش إشارة
-ValidationErrors.InspectionRuleXhtmlSyntax	صياغة XHTML
 ValidationErrors.InspectionSideBySideContext	قبل\n⁨{0}⁩\n\nبعد\n⁨{1}⁩
-ValidationErrors.InspectionSpineItemIsNotText	«⁨{0}⁩» موجود في ترتيب القراية بس مش مستند نصي، زي صفحة SVG. العروض والطباعة بيسيبوه، والكتاب المتصدّر بيحتفظ بيه.
 ValidationErrors.InspectionWholeBookLocation	الكتاب كله
 ValidationErrors.InvalidProfile	بروفايل مش سليم.
 ValidationErrors.ProfileDisallowsInlineFormatting	بروفايل التحقق الشغال مش بيسمح بالتنسيق اللي جوه السطر في النص المنسوخ.

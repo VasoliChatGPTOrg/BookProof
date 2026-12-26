@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	दोवारं साहणं: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB-पोत्थअं वित्थारिअस्स परिमाणस्स मेरं लंघइ.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-पोत्थअस्स पढणक्कमे पढणिज्जो XHTML-लेहो णत्थि.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-पोत्थए META-INF/container.xml णत्थि.
-BookModelErrors.EPUBIsProtected	{0} पडिलिविरक्खाए गूढं, तेण BookProof इमं पोत्थअं पढिउं ण सक्कइ. अरक्खिअं पडिलिविं उग्घाडेहि.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-पोट्टलअस्स संचिआ णत्थि.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB-पोट्टलअस्स मग्गो णत्थि.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-उग्गमस्स मूलावअवो XHTML-णामखेत्ते html होअव्वो.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	अणणुमओ CSS-ध�
 ValidationErrors.InspectionRuleUnapprovedElement	अणणुमओ अवअवो
 ValidationErrors.InspectionRuleUnapprovedMetadata	अणणुमआइं परिअअवत्थूइं
 ValidationErrors.InspectionRuleUnreferencedFootnote	संदब्भरहिअं पाअटिप्पणं
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-पअरअणा
 ValidationErrors.InspectionSideBySideContext	पुव्वं\n{0}\n\nपच्छा\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} पढणक्कमे अत्थि, ण उण पाढलेहो, जहा SVG-पत्तं. दंसणाइं मुद्दणं च तं वज्जेंति; णीहडं पोत्थअं तं धरेइ.
 ValidationErrors.InspectionWholeBookLocation	सव्वं पोत्थअं
 ValidationErrors.InvalidProfile	अप्पमाणिआ रूअरेहा.
 ValidationErrors.ProfileDisallowsInlineFormatting	पवत्तमाणी पमाणपरिक्खारूअरेहा पडिलिहिआइं पंतिगआइं चिंधाइं ण अणुमण्णइ.

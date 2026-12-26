@@ -123,9 +123,10 @@ public sealed class NoteNavigator( Func<EditingSession?> current,
     {
         var href = reference.GetAttribute( MarkupAttributes.Href ) ?? "";
         var mark = href.IndexOf( '#' );
-        if ( mark < 0 || mark == href.Length - 1 )
+        if ( mark < 0 || mark == href.Length - 1 || Book.IsRemote( href ) )
             return false;
-        return book.FindDocument( Book.FindPath( path, href ) )?.Dom.GetElementById( Uri.UnescapeDataString( href[ ( mark + 1 ) .. ] ) ) is not null;
+        var target = mark == 0 ? path : Book.ResolvePath( path, href );
+        return book.FindDocument( target )?.Dom.GetElementById( Uri.UnescapeDataString( href[ ( mark + 1 ) .. ] ) ) is not null;
     }
 
     /// <summary>Note references that can be navigated to; a reference without an identifier has no stable target.</summary>

@@ -33,37 +33,6 @@ public sealed partial class NavigationSuite
         static bool Lists( IEnumerable<ContentsEntry> entries, params ( string Label, string Path, string? ElementId, int Depth )[] expected ) => entries.Select( entry => ( entry.Label, entry.Path, entry.ElementId, entry.Depth ) ).SequenceEqual( expected );
     }
 
-    // Issue #365 (follow the table of contents into the book): EPUB 2 has it in the NCX, whose labels the headings do not replace. #589 read it for
-    // the print only, so the reader saw file names and the publication dashboard (#465) called the contents missing.
-    [ Fact( DisplayName = "Reading contents of an EPUB 2 book follow its NCX" ) ]
-    public async Task FollowsNcx()
-    {
-        const string ncx = "<!DOCTYPE ncx PUBLIC '-//NISO//DTD ncx 2005-1//EN' 'http://127.0.0.1:1/ncx.dtd'><ncx xmlns='http://www.daisy.org/z3986/2005/ncx/' version='2005-1'><navMap>"
-            + "<navPoint id='n1'><navLabel><text>First\n part</text></navLabel><content src='a.html'/>"
-            + "<navPoint id='n2'><navLabel><text>Detail</text></navLabel><content src='a.html#d%20e'/></navPoint></navPoint>"
-            + "<navPoint id='n3'><navLabel><text>Away</text></navLabel><content src='../../gone.html'/></navPoint></navMap></ncx>";
-        const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p id='d e'>No heading</p></body></html>";
-        var book = await EpubBook( "two.epub", "book.opf", new Dictionary<string, string>
-        {
-            [ "book.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf' version='2.0'><metadata/><manifest><item id='ncx' href='toc.ncx' media-type='application/x-dtbncx+xml'/>"
-                + "<item id='a' href='a.html' media-type='application/xhtml+xml'/></manifest><spine toc='ncx'><itemref idref='a'/></spine></package>",
-            [ "toc.ncx" ] = ncx,
-            [ "a.html" ] = chapter
-        } );
-        Assert.True( BookContents.Listed( book ) );
-        Assert.Equal( [ new( "First part", "a.html", null, 0 ), new ContentsEntry( "Detail", "a.html", "d e", 1 ) ], BookContents.Read( book ) );
-    }
-
-    // Issue #365: a navigation document that is not well-formed ended the reading contents; the headings speak instead.
-    [ Fact( DisplayName = "Reading contents survive a navigation document that is not well-formed" ) ]
-    public async Task SurvivesMalformedNavigation()
-    {
-        var book = await ContentsBook( ContentsNavigation.Replace( "</nav>", "&</nav>", StringComparison.Ordinal ) );
-        Assert.False( BookContents.Listed( book ) );
-        Assert.NotEmpty( BookContents.Read( book ) );
-        Assert.Equal( 0, SourcePages.Read( book ).Unresolved );
-    }
-
     // Issue #436: the reading contents filter with ancestors, show the path to an entry, mark missing targets and
     // keep a back and forward history; this protects those behaviours and the bound on the history.
     [ Fact( DisplayName = "Contents navigation filters with ancestors, names the path to an entry, finds the entry being read, marks missing targets and keeps a bounded back and forward history" ) ]

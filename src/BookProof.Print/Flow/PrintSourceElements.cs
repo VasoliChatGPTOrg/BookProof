@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Xml;
 using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.Print;
 
@@ -8,7 +9,10 @@ namespace Vipl.BookProof.Print;
 internal static class PrintSourceElements
 {
     /// <summary>Parses the text of a content document with the place of every element in it.</summary>
-    internal static IDocument Parse( string source ) => SourceDom.Parse( source );
+    internal static IDocument Parse( string source ) => new HtmlParser( new HtmlParserOptions
+    {
+        IsKeepingSourceReferences = true
+    } ).ParseDocument( source );
 
     /// <summary>
     /// Every element below the document element that the source contains with its anchor: its ID when it is an XML name the document

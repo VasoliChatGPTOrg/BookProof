@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	资源重复：{0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB 超过解压之后个大小上限。
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB 个阅读顺序里呒没读得出个 XHTML 文档。
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB 缺脱 META-INF/container.xml。
-BookModelErrors.EPUBIsProtected	“{0}” 用防拷贝保护加密了，所以 BookProof 读勿了搿本书。请打开一份呒没保护个副本。
 BookModelErrors.EPUBPackageFileIsMissing	EPUB 缺脱包文件。
 BookModelErrors.EPUBPackagePathIsMissing	EPUB 缺脱包文件个路径。
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB 源码个根元素一定要是 XHTML 命名空间个 html。
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	呒没批准个 CSS 属性
 ValidationErrors.InspectionRuleUnapprovedElement	呒没批准个元素
 ValidationErrors.InspectionRuleUnapprovedMetadata	呒没批准个元数据
 ValidationErrors.InspectionRuleUnreferencedFootnote	呒没引用个脚注
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML 语法
 ValidationErrors.InspectionSideBySideContext	之前\n{0}\n\n之后\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” 辣阅读顺序里，不过勿是文本文档，比方 SVG 页面。视图搭打印侪跳过伊；导出个书还留牢伊。
 ValidationErrors.InspectionWholeBookLocation	整本书
 ValidationErrors.InvalidProfile	配置无效。
 ValidationErrors.ProfileDisallowsInlineFormatting	当前验证配置勿允许复制来个行内标记。

@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.EpubNavigation;
 
@@ -12,8 +13,8 @@ public sealed record ContentsEntry( string Label, string Path, string? ElementId
 }
 
 /// <summary>
-/// The reading contents of a book: its table of contents where the navigation document or the NCX of EPUB 2 has one that
-/// leads into the book, otherwise the headings of its spine documents. Package resources are not contents.
+/// The reading contents of a book: its table of contents where the navigation document has one that leads into the
+/// book, otherwise the headings of its spine documents. Package resources are not contents.
 /// </summary>
 public static partial class BookContents
 {
@@ -32,19 +33,17 @@ public static partial class BookContents
 
     private static ImmutableArray<ContentsEntry> FromNavigation( Book book )
     {
-        // A book without a table of contents leaves the headings to speak.
-        var listed = TableOfContents.TryRead( book ) is { } form ? Leading( book, form.NavigationPath, form.Entries ) : [];
-        return listed.IsEmpty && EpubNavigationFiles.NcxPath( book ) is { } ncx ? Leading( book, ncx, NcxContents.ReadEntries( Book.Decode( book.Resources[ ncx ] ) ) ) : listed;
-    }
+        // A navigation document without a table of contents leaves the headings to speak.
+        if ( TableOfContents.TryRead( book ) is not { } form )
+            return [];
+        var navigation = form.NavigationPath;
 
-    /// <summary>The entries that lead to a document of the book.</summary>
-    private static ImmutableArray<ContentsEntry> Leading( Book book, string navigation, ImmutableArray<TocEntry> entries ) =>
-    [
-        .. entries
-            .Select( entry => ( Entry: entry, book.FindDocument( Book.FindPath( navigation, entry.Href ) )?.Path ) )
-            .Where( target => target.Path is not null )
-            .Select( target => new ContentsEntry( target.Entry.Label, target.Path!, Fragment( target.Entry.Href ), target.Entry.Depth ) )
-    ];
+        return [ .. form.Entries
+            .Where( entry => !Book.IsRemote( entry.Href ) )
+            .Select( entry => ( Entry: entry, Path: Book.ResolvePath( navigation, entry.Href ) ) )
+            .Where( target => book.FindDocument( target.Path ) is not null )
+            .Select( target => new ContentsEntry( target.Entry.Label, target.Path, Fragment( target.Entry.Href ), target.Entry.Depth ) ) ];
+    }
 
     private static string? Fragment( string href )
     {
@@ -72,7 +71,10 @@ public static partial class BookContents
     /// <summary>The headings of one document in reading order. The highest level in it has the depth 0.</summary>
     public static ImmutableArray<ContentsEntry> Headings( string path, string source )
     {
-        using var dom = SourceDom.Parse( source );
+        using var dom = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } ).ParseDocument( source );
         var headings = dom.All
             .Where( element => HtmlGrammar.Headings.Contains( element.LocalName ) && element.SourceReference is not null )
             .Select( element => ( Element: element, Label: Whitespace().Replace( element.TextContent, " " ).Trim() ) )

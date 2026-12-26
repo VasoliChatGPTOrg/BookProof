@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	Dviguṇaṃ upakaraṇaṃ: {0}
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB-paṇṇaṃ vitthāritaparimāṇassa mariyādaṃ atikkamati.
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-potthakassa paṭhanakkame paṭhitabbo XHTML-lekho natthi.
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-potthake META-INF/container.xml natthi.
-BookModelErrors.EPUBIsProtected	{0} paṭilipirakkhāya guyhalikhitaṃ, tasmā BookProof imaṃ potthakaṃ paṭhituṃ na sakkoti. Arakkhitaṃ paṭilipiṃ vivara.
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-bhaṇḍikāpaṇṇaṃ natthi.
 BookModelErrors.EPUBPackagePathIsMissing	EPUB-bhaṇḍikāya maggo natthi.
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-pabhavassa XHTML-nāmakhette html-mūlaṅgena bhavitabbaṃ.
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	Asammato CSS-guṇo
 ValidationErrors.InspectionRuleUnapprovedElement	Asammataṃ aṅgaṃ
 ValidationErrors.InspectionRuleUnapprovedMetadata	Asammataṃ nidānaṃ
 ValidationErrors.InspectionRuleUnreferencedFootnote	Aniddiṭṭhā adhoṭippanī
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-likhanavidhi
 ValidationErrors.InspectionSideBySideContext	PURE\n{0}\n\nPACCHĀ\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	{0} paṭhanakkame atthi, na pana pāṭhalekho, seyyathāpi SVG-pattaṃ. Dassanāni ca muddaṇañca taṃ vajjenti; nīhaṭapotthakaṃ taṃ dhāreti.
 ValidationErrors.InspectionWholeBookLocation	Sakalo potthako
 ValidationErrors.InvalidProfile	Ayuttaṃ vidhānaṃ.
 ValidationErrors.ProfileDisallowsInlineFormatting	Vattamānaṃ yuttiparikkhāvidhānaṃ paṭilikhitāni pantigatasaññāṇāni nānujānāti.

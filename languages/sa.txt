@@ -280,7 +280,6 @@ BookModelErrors.DuplicateResource	द्विरुक्तं ग्रन्
 BookModelErrors.EPUBExceedsTheDecompressedSizeLimit	EPUB-ग्रन्थः विसम्पीडितपरिमाणस्य सीमाम् अतिक्रामति।
 BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine	EPUB-ग्रन्थस्य पठनक्रमे पठनीयाः XHTML-प्रलेखाः न सन्ति।
 BookModelErrors.EPUBIsMissingMETAINFContainerXml	EPUB-ग्रन्थे META-INF/container.xml नास्ति।
-BookModelErrors.EPUBIsProtected	“{0}” इति प्रतिलिपिरक्षया गूढीकृतम्, अतः BookProof इदं पुस्तकं पठितुं न शक्नोति। रक्षारहितां प्रतिलिपिम् उद्घाटयतु।
 BookModelErrors.EPUBPackageFileIsMissing	EPUB-पोटलिकासञ्चिका अनुपस्थिता।
 BookModelErrors.EPUBPackagePathIsMissing	EPUB-पोटलिकायाः मार्गः अनुपस्थितः।
 BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML	EPUB-आकरे XHTML-नामक्षेत्रे html इति आदितत्त्वम् आवश्यकम्।
@@ -5295,9 +5294,7 @@ ValidationErrors.InspectionRuleUnapprovedCssProperty	अननुमोदित
 ValidationErrors.InspectionRuleUnapprovedElement	अननुमोदितं तत्त्वम्
 ValidationErrors.InspectionRuleUnapprovedMetadata	अननुमोदितं ग्रन्थविवरणम्
 ValidationErrors.InspectionRuleUnreferencedFootnote	अनिर्दिष्टा पादटिप्पणी
-ValidationErrors.InspectionRuleXhtmlSyntax	XHTML-वाक्यरचना
 ValidationErrors.InspectionSideBySideContext	पूर्वम्\n{0}\n\nपश्चात्\n{1}
-ValidationErrors.InspectionSpineItemIsNotText	“{0}” इति पठनक्रमे अस्ति, किन्तु पाठलेखः नास्ति, यथा SVG-पृष्ठम्। दृश्यानि मुद्रणं च तत् त्यजन्ति; निर्यातितं पुस्तकं तत् धारयति।
 ValidationErrors.InspectionWholeBookLocation	समग्रः ग्रन्थः
 ValidationErrors.InvalidProfile	अमान्या रूपरेखा।
 ValidationErrors.ProfileDisallowsInlineFormatting	सक्रिया मान्यतारूपरेखा प्रतिलिखितानि पङ्क्त्यन्तर्गतचिह्नानि नानुमन्यते।
