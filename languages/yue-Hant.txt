@@ -2068,7 +2068,7 @@ PreparationText.HeuristicReplaceEntityIndent	將手打縮排換做 CSS 縮排 {0
 PreparationText.HeuristicReplaceSceneBreak	取代場景分隔 {0}
 PreparationText.HeuristicSceneReplacementInvalid	場景分隔嘅取代內容最多可以有 {0} 個字元，而且唔可以有控制字元。
 PreparationText.HtmlMoveRefused	搬動寫入唔到：有文件拒絕，或者根本冇嘢要搬。
-PreparationText.HtmlRuleChangeBreaksLink	改動 {0} 會攞走「{1}」，但 {2} 入面有連結指住佢。先改個連結，或者唔好做呢項改動。
+PreparationText.HtmlRuleChangeBreaksLink	改動 {0} 會移除「{1}」，但 {2} 入面有連結指住佢。先改個連結，或者唔好做呢項改動。
 PreparationText.HtmlRuleChangeNeedsEarlierChange	改動 {0} 改嘅元素，係改動 {1} 先改過嘅；請連改動 {1} 都接受埋。
 PreparationText.HtmlRuleOperationNotValid	規則「{0}」冇可以執行嘅操作。請寫元素名稱，或者寫「rename to NAME」、「wrap in NAME」、「unwrap」、「remove」、「set NAME=VALUE」或者「unset NAME」；指令碼、事件處理常式、嵌入內容同遠端參照一律唔接受。
 PreparationText.HtmlRuleResultNotWellFormed	接受咗嘅改動會令 {0} 格式唔正確：{1}
@@ -2551,7 +2551,7 @@ PrintSetupText.PrintPreflightSheetRange	寫入嘅印張：{0}（{1} 張，共 {2
 PrintSetupText.PrintPreflightSummary	設定檔 {0}：{1} 頁，印喺 {2} 張印張上（{3} 個印張面）。
 PrintSetupText.PrintPreflightTitle	印前檢查
 PrintSetupText.PrintPreflightWarning	警告：{0}
-PrintSetupText.PrintPreviewActualSizeNote	實際大小要螢幕報啱自己嘅像素密度先準。
+PrintSetupText.PrintPreviewActualSizeNote	實際大小要螢幕報準自己嘅像素密度先準。
 PrintSetupText.PrintPreviewBack	背面
 PrintSetupText.PrintPreviewFindings	版面有檢查結果：{0}。
 PrintSetupText.PrintPreviewFoldedNeedBothSides	摺頁印張要印兩面，但設定檔淨係印一面。
@@ -2602,7 +2602,7 @@ PrintSetupText.PrintSettingColumnGap	欄距
 PrintSetupText.PrintSettingColumns	分欄
 PrintSetupText.PrintSettingComputedBlankLine	列印輸出：段落之間有 {0} em 嘅空白行
 PrintSetupText.PrintSettingComputedBookLine	列印輸出：用本書自己嘅行高，字型大小 × {0}
-PrintSetupText.PrintSettingComputedExactLine	列印輸出：每行相隔啱啱 {0} pt
+PrintSetupText.PrintSettingComputedExactLine	列印輸出：每行相隔正好 {0} pt
 PrintSetupText.PrintSettingComputedMinimumLine	列印輸出：行高係字型大小 × {0}，再加到最小值
 PrintSetupText.PrintSettingComputedNoSpacing	列印輸出：段落之間冇間距
 PrintSetupText.PrintSettingComputedNormalLine	列印輸出：行高係字型大小 × {0}
@@ -2960,7 +2960,7 @@ PrintText.PrintRunningTextDoesNotFit	頁首或者頁尾放唔落：邊界喺佢�
 PrintText.PrintRunningTokenUnknown	頁首或者頁尾寫咗「{0}」，但佢唔係代碼；會照原樣列印。
 PrintText.PrintShorthandsNotExpanded	{1} 入面有 {0} 個簡寫宣告照原樣保留，因為冇十足把握拆開佢哋嘅值。
 PrintText.PrintLineHeightsNotCompared	{1} 入面有 {0} 個行高冇辦法同最小行高比較，所以照原樣保留。
-PrintText.PrintColorShorthandsNotFiltered	{1} 入面有 {0} 個簡寫宣告會保留顏色，因為顏色篩選唔會由冇展開嘅簡寫攞走顏色。
+PrintText.PrintColorShorthandsNotFiltered	{1} 入面有 {0} 個簡寫宣告會保留顏色，因為顏色篩選唔會由冇展開嘅簡寫移除顏色。
 PrintText.PrintStyleSourceLines	{0}，行 {1}
 PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} 連結嘅樣式表同第一份文件唔同；喺列印版面，每個樣式表都會套用去成本書。
 PrintText.ThePrintLayoutCannotDrawAnImage	列印版面畫唔到圖片 {0}。
@@ -3235,7 +3235,7 @@ ReadingText.InkOnPicture	圖片
 ReadingText.InkOpened	開啟咗「{0}」上面嘅筆跡。
 ReadingText.InkPen	墨水筆
 ReadingText.InkPencil	鉛筆
-ReadingText.InkRemoved	移除咗「{0}」上面嘅筆跡；用「復原」就可以攞返。
+ReadingText.InkRemoved	移除咗「{0}」上面嘅筆跡；用「復原」就可以取回。
 ReadingText.InkSampleText	筆跡下面嘅文字
 ReadingText.InkSettings	墨水筆同螢光筆設定
 ReadingText.InkWidth	線條粗幼
@@ -3465,7 +3465,7 @@ ReferenceUiText.CitationMoveUp	上移
 ReferenceUiText.CitationMoveDown	下移
 ReferenceUiText.CitationRemoveRecord	移除
 ReferenceUiText.CitationAddRecord	加入
-ReferenceUiText.SelectALinkedCitation	選取範圍唔係啱啱好有一個連結咗嘅引用。請揀選佢，或者用「連結現有引用」連結啲文字。
+ReferenceUiText.SelectALinkedCitation	選取範圍唔係正好有一個連結咗嘅引用。請揀選佢，或者用「連結現有引用」連結啲文字。
 ReferenceUiText.CitationEdited	更新咗「{0}」，而家引用 {1} 個記錄；文字冇改過。
 ReferenceUiText.CitationInsertionPoint	喺 {0} 嘅游標位置。引用會用佢嗰段文字嘅語言「{1}」呈現。
 ReferenceUiText.CitationSelectedText	揀選咗嘅文字：「{0}」
@@ -3558,7 +3558,7 @@ ReferenceUiText.ReferenceLocatorStatusOption	喺狀態列顯示游標位置嘅�
 ReferenceUiText.ReferenceLocatorStatusNotStored	狀態列嘅選擇冇保留到：呢個專案有較新版本 BookProof 嘅參照檢視設定。
 ReferenceUiText.ReferenceLocatorInlineOption	喺「程式碼」同「設計」嘅文字隔籬顯示參照標示
 ReferenceUiText.ReferenceLocatorInlineNotStored	喺文字隔籬顯示標示嘅選擇冇保留到：呢個專案有較新版本 BookProof 嘅參照檢視設定。
-ReferenceUiText.ReferenceLocatorPageList	同時將系統寫做 EPUB 頁碼表（淨係啱用喺單一來源版次嘅頁碼）
+ReferenceUiText.ReferenceLocatorPageList	同時將系統寫做 EPUB 頁碼表（淨係適用於單一來源版次嘅頁碼）
 ReferenceUiText.ReferenceLocatorExport	匯出有參照嘅 EPUB…
 ReferenceUiText.ReferenceLocatorNoScheme	揀咗嘅參照系統都唔當「{0}」係標示或者範圍。
 ReferenceUiText.ReferenceLocatorSummary	搵到 {0}，唔明確 {1}，唔完整 {2}，未定位 {3}，缺少 {4}。
@@ -3769,11 +3769,11 @@ ReviewText.ChangeEvidencePageBreakMoved	已對應嘅印刷本換頁擺咗喺唔�
 ReviewText.ChangeEvidencePageBreakRelabeled	已對應嘅印刷本換頁，頁碼標示唔同。
 ReviewText.ChangeEvidenceParagraphMerged	段落合併咗：對應文字跨越咗原版嘅段落分界，但係喺修訂版係同一段。單純嘅資源分界唔計。
 ReviewText.ChangeEvidenceParagraphSplit	段落分拆咗：對應文字跨越咗修訂版嘅段落分界，但係喺原版係同一段。單純嘅資源分界唔計。
-ReviewText.ChangeEvidencePunctuation	呢個文字區塊淨係標點唔同。單憑呢點，確定唔到邊個版本先啱。
+ReviewText.ChangeEvidencePunctuation	呢個文字區塊淨係標點唔同。單憑呢點，確定唔到邊個版本先正確。
 ReviewText.ChangeEvidenceSemantic	註釋或者中繼資料審核搵到差異。自動對應同佢嘅意義要審閱。
 ReviewText.ChangeEvidenceStyleDeclarations	對應文字嘅類別或者行內樣式宣告唔同。計算出嚟嘅視覺效果可能一樣。
 ReviewText.ChangeEvidenceStylesheet	CSS 原始碼文字唔同。計算出嚟嘅視覺效果可能一樣。
-ReviewText.ChangeEvidenceText	文字唔同。原因同啱唔啱都要審閱。
+ReviewText.ChangeEvidenceText	文字唔同。原因同正唔正確都要審閱。
 ReviewText.ChangeEvidenceWords	有啲字詞淨係喺其中一邊出現。可能漏咗只係自動建議；亦有可能係特登加入或者刪除。
 ReviewText.ChangeFileCaption	{0} · {1}
 ReviewText.ChangeGroupMany	{0} · {1} 項改動
@@ -4399,7 +4399,7 @@ ShellText.TabUnderMoreTabs	喺「更多分頁」入面
 ShellText.TabHidden	已隱藏
 ShellText.StartBlankWorkspace	由空白開始
 ShellText.ResetWorkspaceTabs	重設分頁
-ShellText.WorkspaceTabsHelp	「重設分頁」會再顯示內置工作區嘅分頁。「由空白開始」會移除所有分頁。兩樣都會移除埋你自己嘅分頁，用「復原」就可以攞返。
+ShellText.WorkspaceTabsHelp	「重設分頁」會再顯示內置工作區嘅分頁。「由空白開始」會移除所有分頁。兩樣都會移除埋你自己嘅分頁，用「復原」就可以取回。
 ShellText.WorkspaceRibbonPreview	揀選咗嘅分頁嘅功能區預覽
 ShellText.RecoveredVersionNotSaved	回復咗 {0:g} 嘅版本 · 未儲存 · 你撳「儲存」先會寫入專案
 ShellText.RecoveryVersionsDiscarded	捨棄咗回復版本
@@ -5233,7 +5233,7 @@ UiText.AnInterfaceCatalogIsMissing	介面文字檔 {0} 冇 {1} 嘅文字
 ValidationErrors.Epub2RequiresNcxManifestItem	EPUB 2 要求 spine 指住檔案清單入面嘅 NCX 項目。
 ValidationErrors.Epub2RequiresNcxNavigationMap	EPUB 2 嘅 NCX 一定要有導覽圖，入面最少要有一個項目。
 ValidationErrors.Epub2UnsupportedContent	EPUB 2 唔支援呢啲 XHTML 元素：{0}。
-ValidationErrors.Epub3RequiresNavigationItem	EPUB 3 要求檔案清單入面啱啱好有一個帶 nav 特性嘅項目。
+ValidationErrors.Epub3RequiresNavigationItem	EPUB 3 要求檔案清單入面正好有一個帶 nav 特性嘅項目。
 ValidationErrors.Epub3RequiresNavigationToc	EPUB 3 嘅導覽文件一定要有 toc 導覽元素。
 ValidationErrors.EpubRulesetPackageMissing	呢啲 EPUB 規則需要有效嘅 OPF 套件。
 ValidationErrors.EpubRulesetVersionMismatch	揀選咗嘅規則要求套件版本 {0}。搵到嘅係 {1}。
@@ -5303,7 +5303,7 @@ ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges	使用緊嘅驗�
 ValidationErrors.TheDraftsWouldBreakTheBook	套用呢啲草稿會帶嚟 {0}。請修正草稿；草稿留低咗，本書冇改過。
 ValidationErrors.TheValidationProfileIsMissing	驗證設定檔缺少 {0}。
 ValidationErrors.UnknownInlineFormatting	複製咗嘅行內格式有唔支援嘅標記。
-WorkspaceModelErrors.AutocorrectListNeedsThreeColumns	每列取代內容一定要啱啱好有三欄，用定位字元分隔。
+WorkspaceModelErrors.AutocorrectListNeedsThreeColumns	每列取代內容一定要正好有三欄，用定位字元分隔。
 WorkspaceModelErrors.ConflictingAutocorrectRule	字詞 {0} 喺 {1} 有互相衝突嘅取代內容。
 WorkspaceModelErrors.DrawOnTextToAddInk	喺段落上面畫就可以加入筆跡。
 WorkspaceModelErrors.InvalidAutocorrectRule	請輸入有效嘅語言、一個來源字詞同一個用得嘅取代內容。
@@ -5380,7 +5380,7 @@ ZoteroUiText.ZoteroWebKeyLabel	Zotero API 金鑰
 ZoteroUiText.ZoteroWebKeyMalformedHint	Zotero API 金鑰淨係有字母同數字。
 ZoteroUiText.ZoteroWebChecking	問緊 Zotero 呢條金鑰可以讀取啲乜…
 ZoteroUiText.ZoteroWebStatusConnected	Zotero Web API 用 {0} 嘅身分連接咗。
-ZoteroUiText.ZoteroWebStatusRefused	Zotero 拒絕咗呢條金鑰：佢唔啱、撤銷咗，或者唔准讀取任何書庫。唔會再傳送佢；請用有效嘅金鑰連接。
+ZoteroUiText.ZoteroWebStatusRefused	Zotero 拒絕咗呢條金鑰：佢唔正確、撤銷咗，或者唔准讀取任何書庫。唔會再傳送佢；請用有效嘅金鑰連接。
 ZoteroUiText.ZoteroWebStatusThrottled	Zotero 要求 BookProof 等一陣先再問。之前讀到嘅記錄仲用得；請過幾分鐘再重新整理。
 ZoteroUiText.ZoteroWebStatusUnreachable	連唔到 Zotero Web API。之前讀到嘅記錄仲用得；連線恢復之後請重新整理。
 ZoteroUiText.ZoteroWebStatusInvalid	Zotero Web API 嘅回應方式 BookProof 讀唔到。
