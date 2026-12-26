@@ -35,6 +35,7 @@ public sealed partial class ShellSuite
         var command = Task.CompletedTask;
         WorkspaceActivity activity = new( reported, events, () => command );
         Assert.True( activity.WhenIdleAsync().IsCompletedSuccessfully );
+        Assert.Empty( activity.Pending );
         switch ( kind )
         {
             case PendingWork.Command:
@@ -59,8 +60,19 @@ public sealed partial class ShellSuite
         var idle = activity.WhenIdleAsync();
         Dispatcher.UIThread.RunJobs();
         Assert.False( idle.IsCompleted );
+        // #575, run 2718: the report of a packaged application that stops names the work that did not end.
+        var pending = Assert.Single( activity.Pending );
+        Assert.Equal( kind switch
+        {
+            PendingWork.Command => "command",
+            PendingWork.Navigation => "started command or navigation",
+            PendingWork.Event => "event handler",
+            PendingWork.Background => "() => work.Task",
+            _ => "search"
+        }, pending );
         work.SetException( new InvalidDataException( "work" ) );
         await idle;
+        Assert.Empty( activity.Pending );
         Assert.Equal( kind == PendingWork.Event ? 1 : 0, failures.Count );
         return;
 
