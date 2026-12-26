@@ -14,12 +14,18 @@ public sealed partial class StyleChecks
     [ AvaloniaFact( DisplayName = "The ribbon font choice offers the book's, the generic and every installed family, shows the selected paragraph's family, lists an unavailable one as not installed, and Design renders embedded and installed families" ) ]
     public void RibbonFontChoiceOffersBook()
     {
-        var installed = FontManager.Current.SystemFonts
+        // #675, run 2697. Locale probes can leave unavailable family names in SystemFonts.
+        // Require a real face with the requested name, independently of the catalog under test.
+        var system = FontManager.Current.SystemFonts;
+        var installed = system
             .Select( family => family.Name )
-            .FirstOrDefault( name => name.Length > 0 && !CssFontFamilies.IsGeneric( name ) && !name.Contains( '\'' ) );
+            .Where( name => name.Length > 0 && !CssFontFamilies.IsGeneric( name ) && !name.Contains( '\'' ) )
+            .ToArray()
+            .First( name => system.TryGetGlyphTypeface( name, FontStyle.Normal, FontWeight.Normal, FontStretch.Normal, out var face )
+                && string.Equals( name, face.FamilyName, StringComparison.OrdinalIgnoreCase ) );
         var book = Sample( "revision.epub" );
         var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Fonts</title><style>@font-face { font-family: 'Proof Face'; src: url(proof.woff2) } @font-face { font-family: 'Embedded Face'; src: url(fonts/embedded.ttf) } @font-face { font-family: 'Obfuscated Face'; src: url(fonts/obfuscated.ttf) } #a { font-family: 'Proof Face', serif } #b { font-family: 'No Such Family', monospace } #c { font-family: '"
-            + ( installed ?? CssFontFamilies.Serif ) + "', serif } #e { font-family: 'Embedded Face', serif } #o { font-family: 'Obfuscated Face', serif }</style></head><body><p id='a'>Alpha</p><p id='b'>Beta</p><p id='c'>Gamma</p><p id='e'>Embedded</p><p id='o'>Obfuscated</p></body></html>";
+            + installed + "', serif } #e { font-family: 'Embedded Face', serif } #o { font-family: 'Obfuscated Face', serif }</style></head><body><p id='a'>Alpha</p><p id='b'>Beta</p><p id='c'>Gamma</p><p id='e'>Embedded</p><p id='o'>Obfuscated</p></body></html>";
         using ( var asset = AssetLoader.Open( new Uri( "avares://BookProof.UI/Assets/Fonts/DejaVuSansMono.ttf" ) ) )
         {
             using var bytes = new MemoryStream();
@@ -56,11 +62,8 @@ public sealed partial class StyleChecks
         var views = studio.Views[ BookSide.Revision ];
         Assert.True( Rendered( "a" ) == StudioControls.Serif && Rendered( "b" ) == StudioControls.Mono,
             "A family missing on this system did not fall back to the next family in its list" );
-        if ( installed is not null )
-        {
-            Assert.Equal( installed, FontCatalog.Resolve( $"'{installed}', serif" ).Name );
-            Assert.Equal( installed, Rendered( "c" ).Name );
-        }
+        Assert.Equal( installed, FontCatalog.Resolve( $"'{installed}', serif" ).Name );
+        Assert.Equal( installed, Rendered( "c" ).Name );
         foreach ( var ( id, name ) in new[] { ( "e", "Embedded Face" ), ( "o", "Obfuscated Face" ) } )
         {
             var embedded = Rendered( id );
