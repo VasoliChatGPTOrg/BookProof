@@ -9,7 +9,10 @@ internal sealed class InspectorRow : Grid
     /// <summary>The part of the row that a value wider than the rest may claim from the label.</summary>
     private const double ValueShare = 0.43;
 
-    private readonly Control _label;
+    /// <summary>The same part beside a label of one word, which would otherwise break inside the word.</summary>
+    private const double ValueShareBesideWord = 0.3;
+
+    private readonly TextBlock _label;
     private readonly Control _value;
 
     public InspectorRow( TextBlock label, Control value )
@@ -30,7 +33,7 @@ internal sealed class InspectorRow : Grid
         if ( label + value <= room )
             return Whole();
 
-        value = Math.Max( room - label, Math.Min( value, room * ValueShare ) );
+        value = Math.Max( room - label, Math.Min( value, room * ( _label.Text?.Contains( ' ' ) is true ? ValueShare : ValueShareBesideWord ) ) );
         _value.Measure( new( value, constraint.Height ) );
         _label.Measure( new( room - _value.DesiredSize.Width, constraint.Height ) );
         return Whole();

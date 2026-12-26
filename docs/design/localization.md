@@ -288,10 +288,10 @@ made inside the test process (`PseudoLanguage`). They check the mirrored layout,
 exists, and never ship.
 
 On 26 December 2026 the main window, its menus and galleries and three dialogs were rendered in all 70 languages and in both
-Serbian scripts, 16 pictures each. No layout report named a clipped, unnamed, overlapping or empty control after two corrections: a
-long label of the Inspector wraps beside its value (`InspectorRow`), and no two groups of a ribbon tab share a name, which a GUI check
-now holds for every language. An agent looked at the main window in every script for missing characters, direction, joined letters and
-cut words. That is no review of the language: no native speaker or scholar has read any of the translations.
+Serbian scripts, 16 pictures each. No layout report named a clipped, unnamed, overlapping or empty control after these corrections: a
+long label of the Inspector wraps beside its value (`InspectorRow`), a long caption of its buttons takes a second line, and no two
+groups of a ribbon tab share a name, which a GUI check now holds for every language. An agent looked at the main window in every
+language for missing characters, direction, joined letters and cut words. That is no review of the language: no native speaker or scholar has read any of the translations.
 
 ## Serbian Cyrillic is generated from Serbian Latin (#521)
 

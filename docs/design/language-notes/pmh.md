@@ -1,0 +1,154 @@
+# Maharashtri Prakrit (pmh)
+
+No native speaker exists and no specialist has reviewed this text. The new words are proposals made for this program.
+
+## Orthography
+
+- Devanagari, in the spelling of the editions of Hāla's Sattasaī and of the grammars of Vararuci and Hemacandra.
+- Single k, g, c, j, t, d and y between vowels are lost (लोक > लोअ); the gap stays open and no ya-śruti is written: पोत्थअं, not पोत्थयं.
+  Single p becomes व (लिवी) or is lost (रूअं). kh, gh, th, dh and bh become ह (लेहो, सोहणं, सुलह). ṭ becomes ड, ṭh becomes ढ (पाढो).
+  A consonant that begins the second part of a compound may stay (पकप्पो, परिक्खापओओ).
+- n is written ण everywhere, also at the beginning of a word. Clusters are assimilated (धम्मो, वग्गो, सद्दो, पंती).
+- Nasals before a consonant and final m are written with anusvara.
+- Nominative singular in -ओ, neuter in -ं, neuter plural in -ाइं; genitive -स्स, locative -म्मि, absolutive -ऊण, passive -इज्जइ.
+- Commands use the second person plural of the imperative in -ह, a polite address to one or several readers.
+- Quotation marks “…”, Western digits, full stop. The danda is not used. Latin names stay in Latin script and form compounds with a hyphen: EPUB-पोत्थअं.
+
+## Old words with a new use
+
+- ढंढोलेह, find: the verb the grammarians give for searching.
+- पेल्लेह, click or press: to push.
+- कड्ढेह, drag: to pull.
+- थोरं, bold: thick.
+- वंकं, italic: bent.
+- मेरा, border: boundary.
+- ओली, table row: row.
+- चिंधं, marker: sign.
+- आएसो, replacement: the substitute of the grammarians.
+- जहण्ण, minimum: lowest.
+- णंगरो, anchor: the anchor of a ship.
+- सोवाणं, stage of a plan: a step of a staircase.
+- गवक्खो, window: the round window of a house.
+- पण्णं, tab: a leaf.
+
+## New words
+
+- संचिआ, file: a gathered bundle of leaves (sañcikā).
+- पेडिआ, folder: a small box.
+- संसोहणं, Revision: purified text.
+- पंडुलेहो, draft: the pale first writing.
+- संकेओ, code: agreed sign.
+- विण्णासो, Design: arrangement on the page.
+- सहगमणं, synchronization: going together.
+- परिक्खापओओ, dry run: use for a trial.
+- गूढसंधिरेहा, soft hyphen: hidden joining line.
+- संचिआसूई, manifest: list of files.
+- परिअअवत्थूइं, metadata: things by which the book is known.
+- वण्णसोहा, theme: beauty of colours.
+- उवलद्धी, finding: what is perceived.
+- पमाणपरिक्खा, validation: test against the authority.
+- ठाणणिद्देसो, locator: pointing out the place.
+- पत्तगोच्छो, signature: cluster of leaves.
+- पत्तपडो, sheet: cloth of paper.
+- पिट्ठट्ठावणं, imposition: placing of pages.
+- बाहिरवित्थारो, bleed: extension outward.
+- बंधणोआसो, gutter: room for the binding.
+- विहवपंती and अणाहपंती, widow and orphan line: literal.
+- लिविअंतरं, transliteration: other script.
+- सुलहत्तणं, accessibility: being easy to reach.
+- विअप्पपाढो, alternative text: text of choice.
+- पडिलेहफलअं, clipboard: board of copies.
+- लेहणचिंधं, caret: writing mark.
+- वरणसुत्तं, selector: rule of choosing.
+- रीइपत्तं, style sheet: leaf of styles.
+- णिअमिअसुत्तं, regular expression: regulated formula.
+- वड्ढणं, zoom: enlarging.
+- सअंचलं, automatic: moving by itself.
+- पट्टिआ, ribbon: strip.
+- कीलओ, button: peg; कीलेह, pin: to fasten with a peg.
+- पलोअओ, browser: one who looks around.
+- कुंचिआ, key: key of a lock.
+- अट्ठअं, byte: group of eight.
+- चित्तबिंदू, pixel: point of a picture.
+- पअरअणा, syntax: arrangement of words.
+- उवसग्गो, prefix of a name: the grammarians' preverb.
+- अक्खरसंकेओ, encoding: agreement about letters.
+- सेब्बिअ, अंगलिअ, लत्तिण, किरिल्लिअ: Serbian, English, Latin, Cyrillic, adapted to the sounds of Prakrit.
+- गुरुलहुभेओ, letter case: difference of large and small letters.
+- पोट्टलअं, package: bundle.
+- पाअजुत्तं and पाअहीणं, serif and sans-serif: with feet, without feet.
+- समवित्थारं, monospace: of equal width.
+- पिंगलं, sepia: tawny.
+- फुसणिआ, eraser: what wipes.
+- झुणिलेवो, media overlay: layer of sound.
+- रूअलेवओ, format painter: one who paints the form.
+- सअंकज्जं, automation: work that does itself.
+- मोक्खक्कमो, escape sequence: sequence of release.
+- सारवणं, optimization: setting in order (सारवइ of the grammarians).
+- अभंगरित्तट्ठाणं, nonbreaking space: empty place that does not break.
+- आणापबंधो, script (program): composition of commands.
+- मूलावअवो, root element: root member.
+- णामखेत्तं, namespace: field of names.
+- XML-सत्ता, entity: a being.
+- गंठी, node: knot.
+- सोलसमूलअं and दसमूलअं, hexadecimal and decimal: with sixteen or ten as root.
+- गहणगणो, capture group: group that takes hold.
+- परिमाणचिंधं, quantifier: sign of quantity.
+- जहक्खर, literal: according to the letters.
+- चक्कं, disk: wheel.
+- पवाहो, stream: flow; पवाहेह, reflow: let flow.
+- परंपराअअं, inherited: come down in succession.
+- चित्तसाला, gallery: picture hall.
+- पंतिमाला, line map: garland of lines.
+- माणदंडो, ruler: measuring rod.
+- पसंगावली, context menu: list for the occasion.
+- तक्कालरूअं, snapshot: the form of that moment.
+- वण्णावली, palette: row of colours.
+- रीइसंगहो, style library: collection of styles.
+- कोणुत्तिचिंधाइं, guillemets: angular quotation marks.
+- लोवबिंदुणो, ellipsis: dots of omission.
+- थूलबिंदू, bullet: thick dot.
+- लेहाहिआरचिंधं, copyright sign: mark of the right in a writing.
+- वणिअचिंधं, trademark sign: mark of a merchant.
+- संजुत्तक्खरं, ligature: joined letter.
+- घडओ, module: component.
+- अवेक्खा, dependency: need of another.
+- सामत्थं, capability: ability.
+- णिव्वाहओ, handler: one who carries out.
+- जोणअ, जम्मण, फरंसिअ, मज्झजुरोव: Greek, German, French, Central Europe, adapted to the sounds of Prakrit.
+- पओओ, application: what is put to use.
+- वावारकालो, session: time of activity.
+- ववहारो, transaction: one completed dealing.
+- माणसुद्धी, calibration: correctness of measure.
+- पमज्जणं, cleanup: wiping clean.
+- संकोओ, folding of code: contraction.
+- पूरणं, completion while typing: filling up.
+- दोसणिण्णओ, diagnostic: determination of a fault.
+- लोवचिंधं, apostrophe: sign of elision.
+- गणणजंतं, computer: calculating device; तंतं, operating system.
+- गूढभंडारं, credential storage: hidden treasury.
+- विस्सजालं, internet: net of the world.
+- हत्थंकणं, digital signature: mark of the hand.
+- घडणापालओ, event handler: keeper of events.
+- अंगारवण्णा, the theme Graphite: coal-coloured.
+- सच्चवणं, verification: seeing that it is true, from the Prakrit verb सच्चवेइ.
+- अणुसंधाणं, mapping of pages: joining one to the other.
+- अणुकप्पो, fallback: the second-best rule.
+- पिट्ठमाला, page map: row of pages.
+- सिद्धववत्था, preset: settings that stand ready.
+- पडिरूअं, template: model form.
+- सअंसुद्धी, autocorrect: correction that comes by itself.
+- उवेक्खा, ignore entry: passing over.
+- दाआरो, provider: giver.
+- पाढथरो, text layer: layer of text.
+- संदब्भपद्धई, reference scheme: way of naming places.
+- संगई, correspondence: agreement of two places.
+- थोरलेहणी, marker pen: thick pen.
+- सुद्धपडो, clean screen: pure cloth.
+- आगमो, णिग्गमो, input, output: coming in, going out.
+- सज्जीकरणं, preparation of the print: making ready.
+- लेहपुडं, envelope: fold for a letter.
+- सीसलेहणी, pencil: lead pen.
+- अणुमाणविही, heuristic processing: procedure by inference.
+- उवलक्खणं, detection: noticing by a sign.
+- अंसरूअं, font subset: a part of the letter forms.

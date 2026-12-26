@@ -40,4 +40,6 @@ Serbian Cyrillic is generated. Edit `*.sr-Latn.resx` and run the catalog program
 ## What a review records
 
 State on #521 who or what wrote the text, which terms were doubtful, and that no native speaker has reviewed it, unless one has.
-For historical and constructed languages also record the orthography and every new word for a modern thing.
+For historical and constructed languages also record the orthography and every new word for a modern thing, in
+[`language-notes/<tag>.md`](language-notes). The notes there were written with the text by a language model on 23 to 25 December
+2026. They name the terms in doubt and are the place where a reviewer of one of these languages begins.
