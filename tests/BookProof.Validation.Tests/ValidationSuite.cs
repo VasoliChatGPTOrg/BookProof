@@ -74,9 +74,13 @@ public sealed class ValidationSuite
         var book = await BookAsync( "<p><a href='gone.xhtml'>a</a><a href='gone.xhtml#b'>b</a><a href='../../away.xhtml'>c</a><img src='gone.png' alt=''/><img src='page.svg' alt=''/>"
             + "<a href='c.xhtml'>d</a><a href='#'>e</a><a href='mailto:x%40example.org'>f</a><img src='data:image/gif;base64,R0lGODlhAQABAAAAACw=' alt=''/></p>",
             "<link rel='stylesheet' href='gone.css'/><link rel='stylesheet' href='../../away.css'/><link rel='schema.DC' href='http://purl.org/dc/elements/1.1/'/>" );
-        Assert.Equal<( InspectionRule?, string )>( [ ( InspectionRule.MissingStylesheet, "gone.css" ), ( InspectionRule.MissingStylesheet, "../../away.css" ),
-            ( InspectionRule.BrokenInternalLink, "gone.xhtml" ), ( InspectionRule.BrokenInternalLink, "gone.xhtml#b" ), ( InspectionRule.BrokenInternalLink, "../../away.xhtml" ),
-            ( InspectionRule.BrokenInternalLink, "gone.png" ) ], Findings( book, InspectionRow.ErrorSeverity ) );
+        Assert.Equal<( InspectionRule?, string )>( [ ( InspectionRule.MissingStylesheet, "gone.css" ),
+            ( InspectionRule.MissingStylesheet, "../../away.css" ),
+            ( InspectionRule.BrokenInternalLink, "gone.xhtml" ),
+            ( InspectionRule.BrokenInternalLink, "gone.xhtml#b" ),
+            ( InspectionRule.BrokenInternalLink, "../../away.xhtml" ),
+            ( InspectionRule.BrokenInternalLink, "gone.png" ) ],
+            Findings( book, InspectionRow.ErrorSeverity ) );
     }
 
     // Stabilization of December 2026: reading systems refuse a chapter that is not well-formed (EPUBCheck RSC-016), and validation called the book clean.

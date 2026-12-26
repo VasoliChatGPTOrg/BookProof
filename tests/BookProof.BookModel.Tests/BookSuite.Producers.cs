@@ -105,7 +105,9 @@ public sealed partial class BookSuite
         string[] types = [ "Application/XHTML+XML", "application/xhtml+xml; charset=utf-8", "text/x-oeb1-document", "application/octet-stream" ];
         var items = string.Concat( types.Select( ( type, index ) => $"<item id='c{index}' href='{index}.html' media-type='{type}'/>" ) );
         var spine = string.Concat( types.Select( ( _, index ) => $"<itemref idref='c{index}'/>" ) );
-        var book = await ProducedAsync( Xhtml( "" ), Package( items, spine ), [ .. types.Select( ( type, index ) => ( $"EPUB/{index}.html", Encoding.UTF8.GetBytes( Xhtml( $"<p>{type}</p>" ) ) ) ) ] );
+        var book = await ProducedAsync( Xhtml( "" ),
+            Package( items, spine ),
+            [ .. types.Select( ( type, index ) => ( $"EPUB/{index}.html", Encoding.UTF8.GetBytes( Xhtml( $"<p>{type}</p>" ) ) ) ) ] );
         Assert.Equal( types, book.Documents.Select( document => document.Dom.Body!.TextContent ) );
     }
 

@@ -63,7 +63,8 @@ public static partial class SourceDom
     {
         if ( !XhtmlDeclaration().IsMatch( source ) )
             return source;
-        return XmlSpelling().Replace( source, match =>
+        return XmlSpelling().Replace( source,
+            match =>
         {
             if ( Written( match ) is not { } written )
                 return match.Value;
