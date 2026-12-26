@@ -44,7 +44,10 @@ jobs:
             const source = context.payload.workflow_run;
             const {version} = require('./.github/actions/verification-summary/downloads.cjs');
             core.setOutput('version', version(source, require('./inputs/BookProof-Full-Browser.json')));
-            core.setOutput('runtimes', require('./build/desktop-runtimes.json'));
+            // Checks started before #675 still use their original cross-publishing action.
+            const {desktop} = require('./.github/actions/verification-summary/distribution.cjs');
+            core.setOutput('runtimes', desktop ?? require('./build/desktop-runtimes.json').map(rid =>
+              ({rid, host: rid.startsWith('win-') ? 'windows-latest' : 'ubuntu-latest'})));
             await core.summary.addLink('Verified checks for ' + source.head_sha, source.html_url).write();
 
   desktop:
@@ -52,8 +55,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rid: ${{ fromJSON(needs.prepare.outputs.runtimes) }}
-    runs-on: ${{ startsWith(matrix.rid, 'win-') && 'windows-latest' || 'ubuntu-latest' }}
+        include: ${{ fromJSON(needs.prepare.outputs.runtimes) }}
+    runs-on: ${{ matrix.host }}
     steps:
       - uses: actions/checkout@v7
         with:

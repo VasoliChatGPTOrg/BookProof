@@ -115,7 +115,7 @@ jobs:
             const {stdout} = await exec.getExecOutput("dotnet", ["msbuild", "src/BookProof.App", "-getProperty:Version", "-nologo"]);
             const version = require("./.github/actions/verification-summary/version.cjs");
             core.setOutput("version", version(stdout.trim(), context.ref, context.runNumber));
-            core.setOutput("runtimes", require("./build/desktop-runtimes.json"));
+            core.setOutput("runtimes", require("./.github/actions/verification-summary/distribution.cjs").desktop);
       - name: Check package and contract boundaries
         id: boundaries
         run: dotnet test tests/BookProof.Architecture.Tests -c Release --results-directory artifacts/boundaries
@@ -1833,8 +1833,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rid: ${{ fromJSON(needs.checks.result == 'failure' && '["win-x64"]' || needs.prepare.outputs.runtimes) }}
-    runs-on: ${{ startsWith(matrix.rid, 'win-') && 'windows-latest' || 'ubuntu-latest' }}
+        include: ${{ fromJSON(needs.checks.result == 'failure' && '[{"rid":"win-x64","host":"windows-latest"}]' || needs.prepare.outputs.runtimes) }}
+    runs-on: ${{ matrix.host }}
     steps:
       - uses: actions/checkout@v7
         with:

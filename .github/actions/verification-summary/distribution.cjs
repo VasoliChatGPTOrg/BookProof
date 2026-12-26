@@ -110,4 +110,12 @@ async function distribute(action, {github, context, core}, env = process.env, di
   await core.summary.addLink('Download BookProof ' + version, published.html_url).write();
 }
 
-module.exports = {distribute, names};
+// #675. Each distribution must run on a compatible host before it becomes a download.
+const hosts = {
+  'win-x64': 'windows-latest', 'win-x86': 'windows-latest', 'win-arm64': 'windows-11-arm',
+  'linux-x64': 'ubuntu-latest', 'linux-arm64': 'ubuntu-24.04-arm',
+  'osx-x64': 'macos-15-intel', 'osx-arm64': 'macos-15'
+};
+const desktop = runtimes.map(rid => ({rid, host: hosts[rid]}));
+
+module.exports = {desktop, distribute, names};

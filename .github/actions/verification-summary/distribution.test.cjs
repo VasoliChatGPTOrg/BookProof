@@ -177,33 +177,54 @@ test('Windows verification measures one launch and preserves independent downloa
   assert.ok(fallback.includes('path: artifacts/downloads/*'));
 });
 
-// #675, #673. Verify the archive that users download and launch it outside the publish directory.
-test('Linux distribution checks the downloaded tarball through its own launcher', {skip: process.platform !== 'linux'}, t => {
-  const desktop = readFileSync('.github/actions/desktop-package/action.yml', 'utf8');
-  const verify = desktop.split('- name: Verify Linux distribution dependencies')[1].split('- name:')[0];
-  assert.ok(verify.includes("inputs.rid == 'linux-x64'"));
-  assert.ok(!verify.includes('artifacts/publish/'));
-  const {execFileSync} = require('node:child_process');
-  const {mkdirSync} = require('node:fs');
-  const {directory} = fixture(t);
-  const downloads = join(directory, 'artifacts/downloads');
-  const [archive, checksum] = names(version, 'linux-x64');
-  const name = archive.slice(0, -'.tar.gz'.length);
-  mkdirSync(downloads, {recursive: true});
-  mkdirSync(join(directory, name));
-  const launcher = join(directory, name, 'BookProof.sh');
-  writeFileSync(launcher, [
-    '#!/bin/sh', 'set -eu', 'test "$1" = --verify-distribution',
-    'jq -n --arg Version "$ACTUAL" --arg Executable "$(dirname "$0")/BookProof" \'{$Version, $Executable}\' > "$2"'
-  ].join('\n'), {mode: 0o755});
-  execFileSync('tar', ['-czf', join(downloads, archive), name], {cwd: directory});
-  const hash = createHash('sha256').update(readFileSync(join(downloads, archive))).digest('hex');
-  writeFileSync(join(downloads, checksum), hash + '  ' + archive + '\n');
-  const check = actual => execFileSync('bash', ['-eo', 'pipefail', '-c', verify.split('run: |')[1]], {
-    cwd: directory, stdio: 'pipe', env: {...process.env, RUNNER_TEMP: directory, EXPECTED_VERSION: version, ACTUAL: actual}
+// #675, #673. The build and the separate downloads workflow must run each package on a compatible host.
+test('each desktop runtime has a native runner and a distribution check', () => {
+  const {desktop} = require('./distribution.cjs');
+  assert.deepEqual(Object.fromEntries(desktop.map(row => [row.rid, row.host])), {
+    'win-arm64': 'windows-11-arm', 'win-x64': 'windows-latest', 'win-x86': 'windows-latest',
+    'linux-arm64': 'ubuntu-24.04-arm', 'linux-x64': 'ubuntu-latest',
+    'osx-arm64': 'macos-15', 'osx-x64': 'macos-15-intel'
   });
-  check(version);
-  assert.throws(() => check('0.0.0.0'));
-  writeFileSync(join(downloads, checksum), '0'.repeat(64) + '  ' + archive + '\n');
-  assert.throws(() => check(version));
+  for (const source of [workflow, readFileSync('.github/workflows/applications.yml', 'utf8')]) {
+    assert.ok(source.includes('runs-on: ${{ matrix.host }}'));
+    assert.ok(source.includes('distribution.cjs'));
+  }
+  const action = readFileSync('.github/actions/desktop-package/action.yml', 'utf8');
+  assert.ok(action.includes("if: startsWith(inputs.rid, 'win-')"));
+  assert.ok(action.includes("if: startsWith(inputs.rid, 'linux-') || startsWith(inputs.rid, 'osx-')"));
 });
+
+// #675, #673. Exercise both archive formats through a fixture launcher outside the publish directory.
+for (const rid of ['linux-x64', 'linux-arm64', 'osx-x64', 'osx-arm64']) {
+  test(rid + ' checks the extracted launcher, executable location, version and checksum', {skip: process.platform !== 'linux'}, t => {
+    const desktop = readFileSync('.github/actions/desktop-package/action.yml', 'utf8');
+    const verify = desktop.split('- name: Verify Unix distribution dependencies')[1].split('- name:')[0];
+    assert.ok(!verify.includes('artifacts/publish/'));
+    const {execFileSync} = require('node:child_process');
+    const {mkdirSync} = require('node:fs');
+    const {directory} = fixture(t);
+    const downloads = join(directory, 'artifacts/downloads');
+    const [archive, checksum] = names(version, rid);
+    const name = 'BookProof-' + version + '-' + rid;
+    const mac = rid.startsWith('osx-');
+    mkdirSync(downloads, {recursive: true});
+    mkdirSync(join(directory, name));
+    writeFileSync(join(directory, name, 'BookProof.sh'), [
+      '#!/bin/sh', 'set -eu', 'test "$1" = --verify-distribution',
+      'jq -n --arg Version "$ACTUAL" --arg Executable "$(dirname "$0")/$PROGRAM" \'{$Version, $Executable}\' > "$2"'
+    ].join('\n'), {mode: 0o755});
+    execFileSync(mac ? 'zip' : 'tar', [mac ? '-qr' : '-czf', join(downloads, archive), name], {cwd: directory});
+    const hash = createHash('sha256').update(readFileSync(join(downloads, archive))).digest('hex');
+    writeFileSync(join(downloads, checksum), hash + '  ' + archive + '\n');
+    const check = (actual, program = mac ? 'BookProof.app/Contents/MacOS/BookProof' : 'BookProof') =>
+      execFileSync('bash', ['-eo', 'pipefail', '-c', verify.split('run: |')[1]], {
+        cwd: directory, stdio: 'pipe', env: {...process.env, RUNNER_TEMP: directory, EXPECTED_VERSION: version,
+          ACTUAL: actual, RUNTIME: rid, PROGRAM: program}
+      });
+    check(version);
+    assert.throws(() => check(version, 'wrong/executable'));
+    assert.throws(() => check('0.0.0.0'));
+    writeFileSync(join(downloads, checksum), '0'.repeat(64) + '  ' + archive + '\n');
+    assert.throws(() => check(version));
+  });
+}

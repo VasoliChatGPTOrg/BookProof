@@ -103,7 +103,7 @@ runs:
         retention-days: 7
     - name: Verify the standalone Windows executable
       id: verify-windows
-      if: inputs.rid == 'win-x64' || inputs.rid == 'win-x86'
+      if: startsWith(inputs.rid, 'win-')
       shell: pwsh
       env:
         EXPECTED_VERSION: ${{ inputs.version }}
@@ -136,18 +136,31 @@ runs:
         "- Executable size in bytes — $($exe.Length)" >> $env:GITHUB_STEP_SUMMARY
         "- Launch through distribution verification and exit in ms — $($verification.ElapsedMilliseconds)" >> $env:GITHUB_STEP_SUMMARY
         $report | ConvertTo-Json -Depth 4
-    - name: Verify Linux distribution dependencies
-      if: inputs.rid == 'linux-x64'
+    - name: Verify Unix distribution dependencies
+      if: startsWith(inputs.rid, 'linux-') || startsWith(inputs.rid, 'osx-')
       shell: bash
       env:
         EXPECTED_VERSION: ${{ inputs.version }}
+        RUNTIME: ${{ inputs.rid }}
       run: |
         cd artifacts/downloads
-        name="BookProof-$EXPECTED_VERSION-linux-x64"
-        sha256sum --check --strict "$name.tar.gz.sha256"
+        name="BookProof-$EXPECTED_VERSION-$RUNTIME"
         work=$(mktemp -d "$RUNNER_TEMP/BookProof download.XXXXXXXX")
         trap 'rm -rf -- "$work"' EXIT
-        tar -xzf "$name.tar.gz" -C "$work"
+        work=$(cd "$work" && pwd -P)
+        case "$RUNTIME" in
+          osx-*)
+            shasum -a 256 --check --strict "$name.zip.sha256"
+            unzip -q "$name.zip" -d "$work"
+            program="$work/$name/BookProof.app/Contents/MacOS/BookProof"
+            ;;
+          linux-*)
+            sha256sum --check --strict "$name.tar.gz.sha256"
+            tar -xzf "$name.tar.gz" -C "$work"
+            program="$work/$name/BookProof"
+            ;;
+          *) exit 1 ;;
+        esac
         "$work/$name/BookProof.sh" --verify-distribution "$work/report.json"
-        jq -e --arg version "$EXPECTED_VERSION" --arg program "$work/$name/BookProof" \
+        jq -e --arg version "$EXPECTED_VERSION" --arg program "$program" \
           '.Version == $version and .Executable == $program' "$work/report.json"
