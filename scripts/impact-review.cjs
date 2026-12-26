@@ -5,6 +5,45 @@ const {randomInt} = require('node:crypto');
 const {existsSync, readdirSync, readFileSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 
+// #703. Count all current receipts before sampling. Only whole packages carry test proof.
+function cacheRates(rows, total) {
+  function count(decide) {
+    let reused = 0, executed = 0;
+    for (const row of rows) {
+      const decision = decide(row);
+      if (decision === 'skip') reused++;
+      if (decision === 'run') executed++;
+    }
+    return {reused, executed, unknown: total - reused - executed};
+  }
+  // Only the fresh build path emits both analysis decisions without an explicit build field.
+  function build(row) {
+    if (row.build !== undefined) return row.build;
+    if (['run', 'skip'].includes(row.inspect) && ['run', 'skip'].includes(row.qodana)) return 'run';
+  }
+  return {
+    inspect: count(row => row.inspect),
+    qodana: count(row => row.qodana),
+    build: count(build),
+    tests: count(row => {
+      if (build(row) === 'run') return 'run';
+      if (row.build === 'skip') return row.reason === 'verified package' ? 'skip' : 'run';
+    })
+  };
+}
+
+function reportRates(summary, rates, total) {
+  const labels = {inspect: 'Source InspectCode', qodana: 'Source Qodana',
+    build: 'Source cleanup, CodeQL and build', tests: 'Test checks and execution'};
+  summary.addHeading('Module cache use', 3);
+  for (const [key, label] of Object.entries(labels)) {
+    const {reused, executed, unknown} = rates[key];
+    const rate = total ? (100 * reused / total).toFixed(1) + '%' : '—';
+    summary.addRaw(label + ': ' + reused + '/' + total + ' reused (' + rate + '), ' +
+      executed + ' executed, ' + unknown + ' unknown.', true);
+  }
+}
+
 function sample(rows, pick = randomInt) {
   const chosen = [];
   for (const decision of ['skip', 'run', null]) {
@@ -58,7 +97,7 @@ async function review({context, core, github, token}, infer = fetch, root = proc
     const {id} = entry;
     const file = join(folder, id + '.impact.json');
     if (evidence.prepared.includes(id)) rows.push({owner: id, base: packageBase(folder, entry),
-      inspect: 'skip', qodana: 'skip', reason: 'verified package'});
+      inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified package'});
     else if (existsSync(file)) {
       const record = JSON.parse(readFileSync(file));
       if (record.head === context.sha && record.owner === id) {
@@ -68,7 +107,12 @@ async function review({context, core, github, token}, infer = fetch, root = proc
     }
   }
   const selected = sample(rows);
-  if (!selected.length) return;
+  evidence.cacheRates = cacheRates(rows, modules.length);
+  reportRates(core.summary, evidence.cacheRates, modules.length);
+  if (!selected.length) {
+    writeFileSync(join(root, 'module-evidence.json'), JSON.stringify(evidence));
+    return core.summary.write();
+  }
   let answers;
   let unavailable;
   let stage = 'GitHub compare';
@@ -125,4 +169,4 @@ async function review({context, core, github, token}, infer = fetch, root = proc
   }
   await summary.write();
 }
-module.exports = {review, sample, compare};
+module.exports = {review, sample, compare, cacheRates};

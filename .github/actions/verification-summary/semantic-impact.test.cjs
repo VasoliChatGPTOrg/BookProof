@@ -297,6 +297,12 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.equal(result().impactReview.unavailable, 'GitHub compare HTTP 404');
   assert.doesNotMatch(readFileSync(evidence, 'utf8'), /private response/);
   assert.deepEqual(result().prepared, [consumer.id]);
+  assert.deepEqual(result().cacheRates.tests, {reused: 1, executed: 0, unknown: 1});
+  // #703. Even a batch with no usable decisions reports missing evidence without calling the model.
+  writeFileSync(evidence, JSON.stringify({prepared: []}));
+  rmSync(join(cache, consumer.id + '.impact.json'));
+  await review(api, async () => assert.fail('No model call without decisions'), root);
+  assert.deepEqual(result().cacheRates.build, {reused: 0, executed: 0, unknown: 2});
 });
 
 // #703. An independent class in the producer is first mentioned five edges later.
@@ -395,4 +401,22 @@ test('binary reuse requires current tool policy, verified bytes and a matching u
   writeFileSync(join(folder, 'semantic-cache/binary.nupkg'), 'changed');
   assert.equal(bind(), undefined);
   assert.equal(calls.length, 1);
+});
+
+// #703. A binary hit reuses source checks but must not receive credit for fresh tests.
+// A missing worker or a partial decision must not silently improve the reported rate.
+test('module cache rates distinguish whole packages, retests, analysis hits and missing evidence', () => {
+  const {cacheRates} = require('../../../scripts/impact-review.cjs');
+  const rows = [
+    {inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified package'},
+    {inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified binary with fresh tests'},
+    {inspect: 'skip', qodana: 'run', reason: 'identical source and compiler reference contracts'},
+    {inspect: 'run', qodana: 'run', reason: 'cold cache'}
+  ];
+  const rates = cacheRates(rows, 5);
+  assert.deepEqual(rates.inspect, {reused: 3, executed: 1, unknown: 1});
+  assert.deepEqual(rates.qodana, {reused: 2, executed: 2, unknown: 1});
+  assert.deepEqual(rates.build, rates.qodana);
+  assert.deepEqual(rates.tests, {reused: 1, executed: 3, unknown: 1});
+  assert.deepEqual(cacheRates([], 0).tests, {reused: 0, executed: 0, unknown: 0});
 });
