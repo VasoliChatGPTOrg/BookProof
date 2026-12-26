@@ -36,12 +36,18 @@ public sealed record SourceCleanupPreview( string Before, string After, IReadOnl
             Unchanged = Unchanged
         };
 
-    public int MapOffset( int offset )
+    /// <summary>Where a position is after the changes; text that a change puts there stands before it.</summary>
+    public int MapOffset( int offset ) => Map( offset, false );
+
+    /// <summary>Where the end of a range is after the changes; text that a change puts there stands after it.</summary>
+    public int MapEnd( int offset ) => Map( offset, true );
+
+    private int Map( int offset, bool end )
     {
         var delta = 0;
         foreach ( var change in Changes )
         {
-            if ( offset < change.Start )
+            if ( offset < change.Start || end && offset == change.Start )
                 break;
             if ( offset < change.Start + change.Length )
                 return change.Start + delta + Math.Min( offset - change.Start, change.After.Length );

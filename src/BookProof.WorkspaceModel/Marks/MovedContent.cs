@@ -46,14 +46,14 @@ public sealed class MovedContent
             return mark;
         if ( _changes is null )
             return mark.At( Move.To.Path, mark.Offset, mark.Length, mark.Excerpt );
-        var place = BookmarkPlace.ResolveText( mark.Offset, mark.Length, mark.Excerpt, _before );
-        if ( place.State == BookmarkState.Missing || !Move.From.Holds( place.Offset, place.Offset + mark.Length ) )
+        var place = BookmarkPlace.Resolve( mark, _before );
+        if ( place.State == BookmarkState.Missing || !Move.From.Holds( place.Offset, place.Offset + place.Length ) )
             return mark;
         var start = Moved( place.Offset );
         return mark.At( Move.To.Path,
             start,
-            Moved( place.Offset + mark.Length ) - start,
-            _after[ start .. Moved( Math.Min( place.Offset + mark.Excerpt.Length, Move.From.End ) ) ] );
+            Moved( place.Offset + place.Length ) - start,
+            _after[ start .. Moved( Math.Min( place.Offset + ( mark.Current ?? mark.Excerpt ).Length, Move.From.End ) ) ] ).Reads( null );
 
         int Moved( int offset ) => Move.To.Start + _changes.MapOffset( offset - Move.From.Start );
     }

@@ -51,6 +51,11 @@ public sealed record InkStroke( string Id, InkTool Tool, string Color, double Wi
     /// <summary>Where the block's box stands in its text; without it the stroke takes the box as it is now, as ink on a picture does.</summary>
     public InkPlace? Place { get; init; }
 
+    /// <summary>A drawing belongs to the words as they stood, so it does not stay on a block whose text was changed (#439).</summary>
+    string? ISourceMark<InkStroke>.Current => null;
+
+    InkStroke ISourceMark<InkStroke>.Reads( string? current ) => this;
+
     public InkStroke At( string path, int offset, int length, string excerpt ) => this with
     {
         Path = path,

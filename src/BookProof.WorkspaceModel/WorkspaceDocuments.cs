@@ -139,6 +139,34 @@ public sealed partial class WorkspaceState
         Ink = [ .. Ink.Select( stroke => content.Follow( side, stroke ) ) ];
     }
 
+    /// <summary>The text resources of a side in which the reader marked words.</summary>
+    public IEnumerable<string> MarkedText( BookSide side ) => Bookmarks
+        .Where( bookmark => bookmark.Side == side )
+        .Select( bookmark => bookmark.Path )
+        .Concat( Annotations.Where( annotation => annotation.Side == side ).Select( annotation => annotation.Path ) )
+        .Distinct( StringComparer.Ordinal );
+
+    /// <summary>Keeps the marks on their words while the text of their resource is edited; a list whose marks all stay is left as it is.</summary>
+    public void FollowEdit( BookSide side, string path, string before, string after )
+    {
+        if ( before == after || !MarkedText( side ).Contains( path, StringComparer.Ordinal ) )
+            return;
+        EditedText edit = new( before, after );
+        for ( var index = 0; index < Bookmarks.Count; index ++ )
+        {
+            if ( Bookmarks[ index ] is var bookmark && bookmark.Side == side && bookmark.Path == path )
+            {
+                Bookmarks[ index ] = edit.Follow( bookmark );
+            }
+        }
+
+        ImmutableArray<ReadingAnnotation> annotations = [ .. Annotations.Select( annotation => annotation.Side == side && annotation.Path == path ? edit.Follow( annotation ) : annotation ) ];
+        if ( !annotations.SequenceEqual( Annotations ) )
+        {
+            Annotations = annotations;
+        }
+    }
+
     private static string ViewKey( BookSide side, string path ) => $"{side}:{path}";
 
     public bool CloseOpenDocument( Book book, DocumentLocation location )
