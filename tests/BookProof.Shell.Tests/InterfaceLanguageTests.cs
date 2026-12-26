@@ -5,6 +5,11 @@ using Xunit;
 
 namespace Vipl.BookProof.Shell.Tests;
 
+// #675, run 2721. ChangedLanguageOutlivesItsCommand changes the process defaults while other tests read translated captions.
+[ CollectionDefinition( DisableParallelization = true ) ]
+public sealed class ProcessCultureCollection;
+
+[ Collection<ProcessCultureCollection> ]
 public sealed class InterfaceLanguageTests : IDisposable
 {
     private readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory( "bookproof-language-" );
