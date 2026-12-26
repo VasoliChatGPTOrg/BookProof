@@ -25,16 +25,19 @@ public sealed record ReadingAnnotation( string Id, AnnotationKind Kind, string C
     /// <summary>The name of the book the annotation was made in; it is shown only while that book is open.</summary>
     public string? Book { get; init; }
 
+    public string? Current { get; init; }
+
     /// <summary>The marked text as the page shows it, without the markup between its characters.</summary>
     [ JsonIgnore ]
     public string Text => SourceText.Visible( Excerpt, 0, Excerpt.Length );
 
-    public ReadingAnnotation At( string path, int offset, int length, string excerpt ) => this with
+    public ReadingAnnotation At( string path, int offset, int length, string excerpt, string? current = null ) => this with
     {
         Path = path,
         Offset = offset,
         Length = length,
-        Excerpt = excerpt
+        Excerpt = excerpt,
+        Current = current
     };
 }
 
@@ -83,7 +86,7 @@ public static class ReadingAnnotations
 
     /// <summary>Where an annotation's text is now, with the same certainty states as bookmarks.</summary>
     public static BookmarkPlace Resolve( ReadingAnnotation annotation, string? source ) =>
-        BookmarkPlace.ResolveText( annotation.Offset, annotation.Length, annotation.Excerpt, source );
+        BookmarkPlace.Resolve( annotation, source );
 
     /// <summary>The annotations of one resource in one book, in source order of their recorded ranges.</summary>
     public static IEnumerable<ReadingAnnotation> In( IEnumerable<ReadingAnnotation> annotations, BookSide side, string path, string? book ) =>

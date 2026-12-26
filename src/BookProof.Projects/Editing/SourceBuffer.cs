@@ -12,6 +12,10 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     public bool ReadOnly { get; } = readOnly;
     public string Baseline { get; private set; } = source;
     public string Draft { get; private set; } = source;
+
+    /// <summary>The draft in which the reader's marks were placed last.</summary>
+    internal string Marked { get; set; } = source;
+
     public string ValidPreview { get; private set; } = source;
     public string? Error { get; private set; }
 
