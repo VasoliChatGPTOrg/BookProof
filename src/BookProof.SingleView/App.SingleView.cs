@@ -80,11 +80,11 @@ public partial class App
             // The layout metrics of the form factor are in place before the workspace reads them while it is built.
             host.UpdateFormFactor();
             var window = CreateMainWindow( StartupArguments );
-            if ( StartupArguments.Contains( PackagedWorkflow.Argument ) && window is StudioWindow workspace )
+            if ( window is StudioWindow workspace && PackagedCheck.For( StartupArguments, workspace ) is { } check )
             {
                 // #691. The driver waits for workspace events to finish, so it cannot be one of them.
                 var driver = new EventWork( workspace.ReportEventFailure );
-                workspace.Opened += ( _, _ ) => driver.Start( () => PackagedWorkflow.RunAsync( workspace ) );
+                workspace.Opened += ( _, _ ) => driver.Start( check );
             }
 
             window.Show();

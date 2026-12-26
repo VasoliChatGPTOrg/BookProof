@@ -56,6 +56,17 @@ case "$*" in
       exit 0
     fi
     printf 'Status: ok\n' ;;
+  'shell am force-stop org.bookproof.app') ;;
+  'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.smokefiles true')
+    printf files >"$TMPDIR/check"
+    printf 'Status: ok\n' ;;
+  'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.smokerestart true')
+    printf restart >"$TMPDIR/check"
+    printf 'Status: ok\n' ;;
+  'exec-out uiautomator dump /dev/tty')
+    [[ $BOOKPROOF_SMOKE_TEST != 'picker-missing' ]] || exit 1
+    printf '<node text="copy.epub" bounds="[10,20][30,40]"/><node text="SAVE" bounds="[100,200][300,400]"/>' ;;
+  'shell input tap '*) printf '%s\n' "$*" >>"$TMPDIR/taps" ;;
   'shell am start'*) printf 'Error: demo launch was not requested\n' ;;
   'shell pidof -s org.bookproof.app')
     if [[ $BOOKPROOF_SMOKE_TEST == 'exited' ]]; then
@@ -75,6 +86,26 @@ case "$*" in
     fi
     printf '    mDrawState=HAS_DRAWN\n' ;;
   'logcat -d --pid=42')
+    report() { printf 'I mono-stdout: BookProof smoke %s\n' "$@"; }
+    taps=$(cat "$TMPDIR/taps" 2>/dev/null | wc -l)
+    case $(cat "$TMPDIR/check" 2>/dev/null) in
+      files)
+        report 'asks: save'
+        (( taps > 0 )) || exit 0
+        report 'passed: save: phone.bookproof' 'passed: save again: done' 'asks: save'
+        (( taps > 1 )) || exit 0
+        report 'passed: export: done' 'asks: open epub'
+        (( taps > 2 )) || exit 0
+        report 'passed: open: copy.epub' 'passed: leave: done' 'completed.'
+        exit 0 ;;
+      restart)
+        if [[ $BOOKPROOF_SMOKE_TEST == 'recovery-lost' ]]; then
+          report 'passed: preference: dark' 'failed: recovery: not offered'
+        else
+          report 'passed: preference: dark' 'passed: recovery: done' 'passed: save: done' 'passed: reopen: done' 'completed.'
+        fi
+        exit 0 ;;
+    esac
     if [[ $BOOKPROOF_SMOKE_TEST != 'demo-not-ready' ]]; then
       printf 'I mono-stdout: BookProof demo loaded.\n'
     fi
@@ -159,6 +190,9 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   assert.ok(read('demo.log').includes('BookProof demo loaded.'));
   // #575, acceptance 1: the packaged application edits, exports and reopens the demo and opens a scan.
   assert.equal(read('workflow.txt').match(/^BookProof smoke passed: (demo|edit|reason|export|reopen|scan): /gm).length, 6);
+  // #575, acceptance 3: the pickers of the system are answered by taps, and the next process finds the edit, the appearance and the document.
+  assert.equal(read('files.txt').match(/^BookProof smoke passed: (save|save again|export|open|leave): /gm).length, 5);
+  assert.equal(read('restart.txt').match(/^BookProof smoke passed: (preference|recovery|save|reopen): /gm).length, 4);
   assert.ok(read('activities.txt').includes('org.bookproof.app/.MainActivity'));
   assert.match(read('logcat.txt'), /application logs/);
   assert.ok(read('workspace.png').startsWith('\x89PNG\r\n\x1a\n'));
@@ -177,6 +211,9 @@ for (const [scenario, message, file, detail] of [
   ['workflow-failed', 'failed: edit: no paragraph', 'workflow.txt', 'passed: demo'],
   ['workflow-incomplete', 'did not report the step scan', 'workflow.log', 'completed'],
   ['workflow-silent', 'did not report the step demo', 'workflow.log', 'demo loaded'],
+  // #575, acceptance 3.
+  ['picker-missing', 'did not report the step save', 'files.log', 'asks: save'],
+  ['recovery-lost', 'failed: recovery: not offered', 'restart.txt', 'passed: preference'],
   ['bad-screenshot', 'did not produce a PNG', 'workspace.png.partial', 'no framebuffer'],
   ['google-play', 'Google Play services'],
   ['exited', 'exited'],
