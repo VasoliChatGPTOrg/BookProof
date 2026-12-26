@@ -82,7 +82,9 @@ public partial class App
             var window = CreateMainWindow( StartupArguments );
             if ( StartupArguments.Contains( PackagedWorkflow.Argument ) && window is StudioWindow workspace )
             {
-                workspace.Opened += ( _, _ ) => workspace.Events.Start( () => PackagedWorkflow.RunAsync( workspace ) );
+                // #691. The driver waits for workspace events to finish, so it cannot be one of them.
+                var driver = new EventWork( workspace.ReportEventFailure );
+                workspace.Opened += ( _, _ ) => driver.Start( () => PackagedWorkflow.RunAsync( workspace ) );
             }
 
             window.Show();

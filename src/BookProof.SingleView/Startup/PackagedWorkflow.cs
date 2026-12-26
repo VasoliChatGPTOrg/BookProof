@@ -32,15 +32,20 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
 
     private string _step = "demo";
 
+    internal static void ClearArtifacts()
+    {
+        foreach ( var name in new[] { ReportName, ExportName, ScanName } )
+        {
+            File.Delete( Path.Combine( Path.GetTempPath(), name ) );
+        }
+    }
+
     /// <summary>Runs the workflow in the workspace a head has just shown and keeps its report beside the exported book.</summary>
     internal static async Task RunAsync( StudioWindow workspace )
     {
         var directory = Path.GetTempPath();
         var report = Path.Combine( directory, ReportName );
-        foreach ( var name in new[] { ReportName, ExportName, ScanName } )
-        {
-            File.Delete( Path.Combine( directory, name ) );
-        }
+        ClearArtifacts();
 
         await new PackagedWorkflow( workspace, directory, Report ).RunAsync();
         return;

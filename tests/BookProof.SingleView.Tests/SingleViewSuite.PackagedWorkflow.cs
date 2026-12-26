@@ -1,9 +1,51 @@
+using BookProofApp = Vipl.BookProof.App.App;
 using Workflow = Vipl.BookProof.App.PackagedWorkflow;
 
 namespace Vipl.BookProof.SingleView.Tests;
 
 internal sealed partial class SingleViewSuite
 {
+    // #691, Android 2704. The normal entry point used to wait for its own Opened handler before reporting the first step.
+    internal static async Task PackagedLaunchAsync()
+    {
+        var saved = BookProofApp.StartupArguments;
+        var report = Path.Combine( Path.GetTempPath(), Workflow.ReportName );
+        var view = new Avalonia.Controls.Window
+        {
+            Width = 390,
+            Height = 844
+        };
+        try
+        {
+            File.Delete( report );
+            BookProofApp.StartupArguments = [ "--demo", Workflow.Argument ];
+            var host = BookProofApp.CreateSingleView();
+            host.TouchInput = true;
+            view.Content = host;
+            view.Show();
+            Settle( view );
+
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource( TestContext.Current.CancellationToken );
+            deadline.CancelAfter( TimeSpan.FromMinutes( 2 ) );
+            while ( true )
+            {
+                var last = File.Exists( report ) ? File.ReadLines( report ).LastOrDefault() : null;
+                if ( last == Workflow.Completed || last?.StartsWith( Workflow.Failed, StringComparison.Ordinal ) == true )
+                {
+                    Assert.Equal( Workflow.Completed, last );
+                    return;
+                }
+                await Task.Delay( 50, deadline.Token );
+            }
+        }
+        finally
+        {
+            BookProofApp.StartupArguments = saved;
+            view.Close();
+            Workflow.ClearArtifacts();
+        }
+    }
+
     internal void PackagedWorkflow() => InScratch( directory =>
     {
         var ( view, _, studio ) = Open( 390, 844, true );

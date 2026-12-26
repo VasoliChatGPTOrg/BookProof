@@ -74,6 +74,10 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "The packaged workflow edits the demo, exports it, opens the export and a scan, and reports each step" ) ]
     public void PackagedWorkflow() => _suite.PackagedWorkflow();
 
+    // #691, Android 2704. Launch with the head arguments instead of invoking the individual workflow steps.
+    [ AvaloniaFact( DisplayName = "The packaged smoke start can wait for workspace events without waiting for itself" ) ]
+    public Task PackagedLaunch() => SingleViewSuite.PackagedLaunchAsync();
+
     // Issue #575 (coordination on #675, comment 8000429486): only the explicit argument starts the workflow, and a failed step gives its reason.
     [ AvaloniaFact( DisplayName = "An ordinary start runs no packaged workflow, and a step that fails is reported with its reason" ) ]
     public void PackagedWorkflowFailure() => _suite.PackagedWorkflowFailure();
