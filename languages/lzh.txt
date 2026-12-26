@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	此體例未定徵引書目�
 ReferenceUiText.CitationStylePreviewFailed	預覽不能書出：{0}
 ReferenceUiText.CitationStyleUse	用此體例
 ReferenceUiText.CitationStyleChanged	校事徵引體例，今為 {0}。書中徵引之文未改。
+ReferenceUiText.ReferenceImportCompletes	此已有之而無刊行之詳，將據檔補之：{0}。
 ReferenceUiText.RefreshCitationsIntro	BookProof 所生之徵引及徵引書目，以 {0}（{1}）依書之今讀次重書，使其編號、次第與年後之綴，皆從乎書。已連之徵引文，及所生而經修之徵引，皆仍其舊。未施行重讀，則一無所改；其施行為一可撤之修。
 ReferenceUiText.RefreshCitationsSummary	改：{0}；篇：{1}。
 ReferenceUiText.RefreshCitationsUpToDate	所生之徵引及徵引書目，已合於校事體例與書之讀次。
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	此引例，校事中已不存。
 ReferencesErrors.ReferenceSystemsChanged	引例諸錄已改。宜再開而再試。
 ReferencesErrors.SelectExistingCitationText	於一段之內選徵引之文，勿析標記。
 ReferencesErrors.SelectQuotationText	於校本讀次之篇中，選所欲引之文，勿析標記。
+ReferencesErrors.UnsupportedCitationLibraryVersion	此校事存新版 BookProof 之引文資料（格式 {0}；此版讀至 {1}）。為護其資料，校事未開亦未改。請以新版 BookProof 開之。
 ReferencesErrors.UnsupportedReferenceSystemsVersion	校事之引例諸錄，其格式版為{0}；此 BookProof 所讀者，版{1}。宜以較新之 BookProof 開此校事。
 ReferencesErrors.ReferenceParallelSameWork	互見者，連二異書之文。若為一書之二引例，則宜定其相當。
 ReviewEngineErrors.ReviewBatchIsStale	所許之彙審已改。宜再預覽今之所及。
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero 網上 API 不可達。宜察網之通�
 ZoteroUiText.ZoteroConnect	連
 ZoteroUiText.ZoteroDisconnect	斷
 ZoteroUiText.ZoteroCheckAgain	再察
+ZoteroUiText.ZoteroFieldAccessDate	閱日
+ZoteroUiText.ZoteroFieldIssue	期
+ZoteroUiText.ZoteroFieldPages	葉
+ZoteroUiText.ZoteroFieldPublisher	刊者
+ZoteroUiText.ZoteroFieldPublisherPlace	刊地
+ZoteroUiText.ZoteroFieldSeries	叢書
+ZoteroUiText.ZoteroFieldSeriesNumber	叢書之次
+ZoteroUiText.ZoteroFieldVolume	卷
 ZoteroUiText.ZoteroStatusChecking	方於此機尋 Zotero…
 ZoteroUiText.ZoteroStatusAvailable	Zotero 方行，其書庫可讀。
 ZoteroUiText.ZoteroStatusNotRunning	此機 Zotero 未行。

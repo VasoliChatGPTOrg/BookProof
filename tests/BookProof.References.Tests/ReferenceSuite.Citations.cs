@@ -152,7 +152,8 @@ public sealed partial class ReferenceSuite
         } ) );
         SourceRejected( () => session.ChangeCitations( session.Project.Citations, library with
         {
-            SchemaVersion = library.SchemaVersion + 1
+            // #428 made version 2 known; the requirement is that a version unknown here is refused.
+            SchemaVersion = CitationLibrary.CurrentVersion + 1
         } ) );
         var incomplete = occurrence with
         {

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Hal tetlh chenmoHbe' tIghvam.
 ReferenceUiText.CitationStylePreviewFailed	nungbogh jIH chenmoHlaHbe' BookProof: {0}
 ReferenceUiText.CitationStyleUse	tIgh yIlo'
 ReferenceUiText.CitationStyleChanged	DaH jInmol Hal per tIgh 'oH {0}'e'. paqDaq Hal per mu'mey luchoHbe'lu'pu'.
+ReferenceUiText.ReferenceImportCompletes	naDev 'oHtaH 'ach maqmeH De' Hutlh. teywI'vo' naQmoHlu': {0}.
 ReferenceUiText.RefreshCitationsIntro	Hal permey Hal tetlh je chenmoHpu'bogh BookProof chenmoHqa'; tIgh: {0} ({1}); DaH paq laDmeH mIr lo'lu', vaj paq pab mI'mey, Daqmey, DIS mojaQmey je. Hal per rarlu'pu'bogh mu'mey, Hal permey DachoHpu'bogh je luchoHbe'lu'. leghqa'meH mIw Dalo'pa' pagh choHlu'; wa' mIw 'oH 'ej Data'Ha'laH.
 ReferenceUiText.RefreshCitationsSummary	choHmey: {0}; ghItlhmey: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	DaH jInmol tIgh paq laDmeH mIr je pab Hal permey Hal tetlh je chenmoHlu'pu'bogh.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	jInmolvamDaq Hal Daq pat tu'be'choHl
 ReferencesErrors.ReferenceSystemsChanged	Hal Daq patmey luchoHlu'pu'. tIpoSmoHqa' 'ej yInIDqa'.
 ReferencesErrors.SelectExistingCitationText	wa' mu'tlhegh meS qoDDaq Hal per mu'mey tIwIv; Doch per yIwavQo'.
 ReferencesErrors.SelectQuotationText	laDmeH mIrDaq paq chu' ghItlh yIpoSmoH, mu'mey DaneHbogh tIwIv; Doch per yIwavQo'.
+ReferencesErrors.UnsupportedCitationLibraryVersion	jInmolvamDaq BookProof chu' law' De' tu'lu' (Segh {0}; {1} neH laDlaH Seghvam). De'vetlh QanmeH, jInmol poSmoHlu'be' 'ej choHlu'be'. BookProof chu'Daq yIpoSmoH.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	nab choH mI' {0} lo' jInmol Hal Daq patmey; choH mI' {1} laD BookProof. jInmol DapoSmoHmeH, BookProof chu' yIlo'.
 ReferencesErrors.ReferenceParallelSameWork	cha' paq pIm 'ay'mey rar rurbogh 'ay'. wa' paq cha' patvaD, 'ay' rap yI'ol.
 ReviewEngineErrors.ReviewBatchIsStale	choH ghom chaw'lu'pu'bogh choHlu'pu'. DaH choHpa' yIleghqa'.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero Web API SIchlaHbe' BookProof. Internet 
 ZoteroUiText.ZoteroConnect	yIrar
 ZoteroUiText.ZoteroDisconnect	yIchev
 ZoteroUiText.ZoteroCheckAgain	yI'olqa'
+ZoteroUiText.ZoteroFieldAccessDate	legh jaj
+ZoteroUiText.ZoteroFieldIssue	paq 'ay'
+ZoteroUiText.ZoteroFieldPages	tenwalmey
+ZoteroUiText.ZoteroFieldPublisher	maqwI'
+ZoteroUiText.ZoteroFieldPublisherPlace	maqmeH Daq
+ZoteroUiText.ZoteroFieldSeries	paq mIr
+ZoteroUiText.ZoteroFieldSeriesNumber	paq mIrDaq mI'
+ZoteroUiText.ZoteroFieldVolume	paq mI'
 ZoteroUiText.ZoteroStatusChecking	De'wI'vamDaq Zotero nejtaH BookProof…
 ZoteroUiText.ZoteroStatusAvailable	QaptaH Zotero 'ej ghomDaj laDlaH BookProof.
 ZoteroUiText.ZoteroStatusNotRunning	De'wI'vamDaq Qapbe' Zotero.

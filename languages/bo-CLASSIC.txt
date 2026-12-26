@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	ལུགས་འདི་�
 ReferenceUiText.CitationStylePreviewFailed	སྔོན་བལྟ་འགོད་པ་མ་གྲུབ་བོ: {0}
 ReferenceUiText.CitationStyleUse	ལུགས་སྤྱད
 ReferenceUiText.CitationStyleChanged	ལས་གཞིའི་ལུང་འདྲེན་ལུགས་ད་ནི {0} ཡིན་ནོ། གླེགས་བམ་ནང་གི་ལུང་འདྲེན་གྱི་ཡི་གེ་མ་བསྒྱུར་རོ།
+ReferenceUiText.ReferenceImportCompletes	དཔར་སྤེལ་གྱི་ཞིབ་ཆ་མེད་པར་འདིར་ཡོད་དེ། ཡིག་ཆ་ནས་ཁ་སྐོང་བར་བྱའོ། {0}།
 ReferenceUiText.RefreshCitationsIntro	BookProof ལས་རིམ་གྱིས་བསྐྲུན་པའི་ལུང་འདྲེན་དང་དཔེ་ཐོ {0} ({1}) ལྟར་གླེགས་བམ་གྱི་ད་ལྟའི་ཀློག་རིམ་བཞིན་སླར་འབྲི་བས། དེ་དག་གི་གྲངས་དང་གནས་དང་ལོའི་རྗེས་འཇུག་གླེགས་བམ་གྱི་རྗེས་སུ་འབྲང་ངོ་། སྦྲེལ་བའི་ལུང་འདྲེན་གྱི་ཡི་གེ་དང་བསྐྲུན་རྗེས་བཅོས་པའི་ལུང་འདྲེན་བྲིས་པ་བཞིན་གནས་སོ། གསར་བལྟ་མ་བསྒྲུབས་ཀྱི་བར་དུ་གང་ཡང་མི་འགྱུར་ལ། དེ་ནི་བཟློག་རུང་བའི་བཅོས་པ་གཅིག་གོ།
 ReferenceUiText.RefreshCitationsSummary	འགྱུར་བ: {0}། ཡིག་ཚགས: {1}།
 ReferenceUiText.RefreshCitationsUpToDate	བསྐྲུན་པའི་ལུང་འདྲེན་དང་དཔེ་ཐོ་ལས་གཞིའི་ལུགས་དང་གླེགས་བམ་གྱི་ཀློག་རིམ་དང་སྔ་ནས་མཐུན་ནོ།
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	གྲངས་ལུགས་འད
 ReferencesErrors.ReferenceSystemsChanged	གནས་སྟོན་མ་ལག་གྱུར་ཏོ། སླར་ཕྱེས་ལ་ཡང་བསྐྱར་བྱོས་ཤིག།
 ReferencesErrors.SelectExistingCitationText	བྱང་བུ་མ་བཅད་པར་དོན་ཚན་གཅིག་གི་ནང་དུ་ལུང་འདྲེན་གྱི་ཡི་གེ་འདོམས་ཤིག།
 ReferencesErrors.SelectQuotationText	བྱང་བུ་མ་བཅད་པར་ཀློག་རིམ་ན་ཡོད་པའི་ཞུས་དཔེའི་ཡིག་ཚགས་ལས་དྲང་བའི་ཡི་གེ་འདོམས་ཤིག།
+ReferencesErrors.UnsupportedCitationLibraryVersion	ལས་གཞི་འདི་ལ BookProof གསར་པའི་ལུང་འདྲེན་གྱི་གཞི་གྲངས་ཡོད་དོ། (རྣམ་པ {0}། འདིས {1} བར་ཀློག་གོ།) གཞི་གྲངས་དེ་བསྲུང་བའི་ཕྱིར་ལས་གཞི་མ་ཕྱེ་མ་བསྒྱུར་རོ། BookProof གསར་པས་ཕྱེ་ཤིག།
 ReferencesErrors.UnsupportedReferenceSystemsVersion	ལས་གཞིའི་གནས་སྟོན་མ་ལག་གི་རྣམ་པའི་དཔེ་རིམ་ནི {0} ཡིན་ཡང BookProof འདིས་དཔེ་རིམ {1} ཀློག་གོ། ལས་གཞི BookProof གསར་བ་ཞིག་གིས་ཕྱེས་ཤིག།
 ReferencesErrors.ReferenceParallelSameWork	མཚུངས་ལུང་གིས་གཞུང་མི་འདྲ་བ་གཉིས་ཀྱི་ལུང་སྦྲེལ་ལོ། གཞུང་གཅིག་གི་གྲངས་ལུགས་གཉིས་ལ་ནི་མཐུན་འབྲེལ་གཏན་ལ་ཕོབ་ཅིག།
 ReviewEngineErrors.ReviewBatchIsStale	བླང་བར་བྱས་པའི་བརྟག་ཚོམས་གྱུར་ཏོ། དེའི་ད་ལྟའི་ཁྱབ་ཁོངས་སླར་སྔོན་བལྟ་བྱོས་ཤིག།
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero དྲ་བའི API ལ་སླེ�
 ZoteroUiText.ZoteroConnect	སྦྲེལ
 ZoteroUiText.ZoteroDisconnect	འབྲེལ་བ་གཅད
 ZoteroUiText.ZoteroCheckAgain	ཡང་བསྐྱར་བརྟག
+ZoteroUiText.ZoteroFieldAccessDate	བལྟས་པའི་ཚེས་གྲངས
+ZoteroUiText.ZoteroFieldIssue	དེབ་གྲངས
+ZoteroUiText.ZoteroFieldPages	ཤོག་ངོས
+ZoteroUiText.ZoteroFieldPublisher	དཔར་སྤེལ་བ
+ZoteroUiText.ZoteroFieldPublisherPlace	དཔར་སྤེལ་བའི་གནས
+ZoteroUiText.ZoteroFieldSeries	དཔེ་ཕྲེང
+ZoteroUiText.ZoteroFieldSeriesNumber	དཔེ་ཕྲེང་ནང་གི་ཨང་གྲངས
+ZoteroUiText.ZoteroFieldVolume	པོད
 ZoteroUiText.ZoteroStatusChecking	རྩིས་འཁོར་འདིར Zotero འཚོལ་བཞིན་པ…
 ZoteroUiText.ZoteroStatusAvailable	Zotero འཁོར་བཞིན་ནོ། དེའི་དཔེ་མཛོད་ཀློག་ནུས་སོ།
 ZoteroUiText.ZoteroStatusNotRunning	རྩིས་འཁོར་འདིར Zotero མི་འཁོར་རོ།

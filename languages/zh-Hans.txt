@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	此样式未定义参考文�
 ReferenceUiText.CitationStylePreviewFailed	无法呈现预览：{0}
 ReferenceUiText.CitationStyleUse	使用样式
 ReferenceUiText.CitationStyleChanged	项目的引文样式现为 {0}。书中的引文文本保持不变。
+ReferenceUiText.ReferenceImportCompletes	已存在但没有出版信息，将从文件补全：{0}。
 ReferenceUiText.RefreshCitationsIntro	按书籍当前的阅读顺序，以 {0}（{1}）重新呈现 BookProof 生成的引文和参考文献表，使编号、位置和年份后缀与书籍一致。已链接的引文文本和经过编辑的已生成引文保持原样。应用刷新之前不会更改任何内容；刷新是一次可撤销的编辑。
 ReferenceUiText.RefreshCitationsSummary	更改：{0}；文档：{1}。
 ReferenceUiText.RefreshCitationsUpToDate	已生成的引文和参考文献表已与项目样式和书籍的阅读顺序一致。
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	此项目中已不再定义该引用
 ReferencesErrors.ReferenceSystemsChanged	引用体系已更改。重新打开后再试。
 ReferencesErrors.SelectExistingCitationText	在一个段落内选择引文文本，不要拆开标签。
 ReferencesErrors.SelectQuotationText	在阅读顺序内的修订版文档中选择要引用的文本，不要拆开标签。
+ReferencesErrors.UnsupportedCitationLibraryVersion	此项目包含较新版 BookProof 的引用数据（格式 {0}；此版本最高读取 {1}）。为保护这些数据，项目未被打开或更改。请在较新版 BookProof 中打开。
 ReferencesErrors.UnsupportedReferenceSystemsVersion	项目的引用体系使用格式版本 {0}；此 BookProof 读取版本 {1}。用更新版本的 BookProof 打开该项目。
 ReferencesErrors.ReferenceParallelSameWork	平行关系用于链接两部不同作品的文段。对于同一作品的两个体系，改为确认对应关系。
 ReviewEngineErrors.ReviewBatchIsStale	已批准的审阅批次已更改。重新预览其当前范围。
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	无法访问 Zotero Web API。检查互联网�
 ZoteroUiText.ZoteroConnect	连接
 ZoteroUiText.ZoteroDisconnect	断开连接
 ZoteroUiText.ZoteroCheckAgain	重新检查
+ZoteroUiText.ZoteroFieldAccessDate	访问日期
+ZoteroUiText.ZoteroFieldIssue	期
+ZoteroUiText.ZoteroFieldPages	页面
+ZoteroUiText.ZoteroFieldPublisher	出版社
+ZoteroUiText.ZoteroFieldPublisherPlace	出版地
+ZoteroUiText.ZoteroFieldSeries	丛书
+ZoteroUiText.ZoteroFieldSeriesNumber	丛书中的编号
+ZoteroUiText.ZoteroFieldVolume	卷
 ZoteroUiText.ZoteroStatusChecking	正在这台计算机上查找 Zotero…
 ZoteroUiText.ZoteroStatusAvailable	Zotero 正在运行，可以读取其库。
 ZoteroUiText.ZoteroStatusNotRunning	Zotero 未在这台计算机上运行。

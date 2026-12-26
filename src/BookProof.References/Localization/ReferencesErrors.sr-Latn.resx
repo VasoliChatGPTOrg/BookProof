@@ -84,6 +84,9 @@
   <data name="SelectQuotationText" xml:space="preserve">
     <value>Izaberite tekst za citiranje u dokumentu revizije iz redosleda čitanja, bez deljenja oznake.</value>
   </data>
+  <data name="UnsupportedCitationLibraryVersion" xml:space="preserve">
+    <value>Projekat sadrži podatke o citatima iz novijeg BookProof-a (format {0}, a ova verzija čita do {1}). Da se ti podaci ne bi izgubili, projekat nije otvoren ni izmenjen. Otvorite ga u novijem BookProof-u.</value>
+  </data>
   <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
     <value>Referentni sistemi projekta koriste verziju formata {0}; ovaj BookProof čita verziju {1}. Otvorite projekat u novijem BookProof-u.</value>
   </data>

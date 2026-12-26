@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	இந்தப் பாண�
 ReferenceUiText.CitationStylePreviewFailed	முன்னோட்டத்தை உருவாக்க முடியவில்லை: {0}
 ReferenceUiText.CitationStyleUse	பாணியைப் பயன்படுத்து
 ReferenceUiText.CitationStyleChanged	திட்டப்பணியின் மேற்கோள் பாணி இப்போது {0}. நூலில் உள்ள மேற்கோள் உரை மாறவில்லை.
+ReferenceUiText.ReferenceImportCompletes	வெளியீட்டு விவரங்கள் இல்லாமல் ஏற்கெனவே இங்கே உள்ளது, கோப்பிலிருந்து நிறைவு செய்யப்படும்: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof உருவாக்கிய மேற்கோள்களையும் நூற்பட்டியலையும், அவற்றின் எண்கள், இடங்கள், ஆண்டு பின்னொட்டுகள் நூலைப் பின்பற்றும்படி, நூலின் தற்போதைய வாசிப்பு வரிசையில் {0} ({1}) பாணியில் மீண்டும் அமைக்கும். இணைத்த மேற்கோள் உரையும் நீங்கள் திருத்திய உருவாக்கப்பட்ட மேற்கோள்களும் எழுதியபடியே இருக்கும். புதுப்பிப்பைச் செயல்படுத்தும் வரை எதுவும் மாறாது; அது ஒரே முறையில் செயல்தவிர்க்கக்கூடிய திருத்தல்.
 ReferenceUiText.RefreshCitationsSummary	மாற்றங்கள்: {0}; ஆவணங்கள்: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	உருவாக்கிய மேற்கோள்களும் நூற்பட்டியலும் ஏற்கெனவே திட்டப்பணியின் பாணிக்கும் நூலின் வாசிப்பு வரிசைக்கும் பொருந்துகின்றன.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	இந்தத் திட்ட�
 ReferencesErrors.ReferenceSystemsChanged	சுட்டுகை முறைமைகள் மாறியுள்ளன. அவற்றை மீண்டும் திறந்து முயலவும்.
 ReferencesErrors.SelectExistingCitationText	குறிச்சொல்லைப் பிரிக்காமல், ஒரே பத்திக்குள் உள்ள மேற்கோள் உரையைத் தேர்ந்தெடுக்கவும்.
 ReferencesErrors.SelectQuotationText	குறிச்சொல்லைப் பிரிக்காமல், வாசிப்பு வரிசையில் உள்ள திருத்திய பதிப்பின் ஆவணத்தில் மேற்கோள் காட்ட வேண்டிய உரையைத் தேர்ந்தெடுக்கவும்.
+ReferencesErrors.UnsupportedCitationLibraryVersion	இந்தத் திட்டத்தில் புதிய BookProof இன் மேற்கோள் தரவு உள்ளது (வடிவம் {0}; இந்தப் பதிப்பு {1} வரை படிக்கும்). அந்தத் தரவைப் பாதுகாக்க, திட்டம் திறக்கப்படவோ மாற்றப்படவோ இல்லை. அதைப் புதிய BookProof இல் திறக்கவும்.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	திட்டப்பணியின் சுட்டுகை முறைமைகள் வடிவப் பதிப்பு {0}-ஐப் பயன்படுத்துகின்றன; இந்த BookProof பதிப்பு {1}-ஐப் படிக்கிறது. புதிய BookProof-இல் திட்டப்பணியைத் திறக்கவும்.
 ReferencesErrors.ReferenceParallelSameWork	இணைத் தொடர்பு இரண்டு வெவ்வேறு படைப்புகளின் உரைப்பகுதிகளை இணைக்கிறது. ஒரே படைப்பின் இரண்டு முறைமைகளுக்கு, அதற்குப் பதிலாக ஒப்புமையை உறுதிசெய்யவும்.
 ReviewEngineErrors.ReviewBatchIsStale	ஒப்புதல் அளித்த மதிப்பாய்வுத் தொகுப்பு மாறியுள்ளது. அதன் தற்போதைய எல்லையை மீண்டும் முன்னோட்டமிடவும்.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero வலை API-ஐ அணுக மு�
 ZoteroUiText.ZoteroConnect	இணை
 ZoteroUiText.ZoteroDisconnect	இணைப்பைத் துண்டி
 ZoteroUiText.ZoteroCheckAgain	மீண்டும் சோதி
+ZoteroUiText.ZoteroFieldAccessDate	அணுகிய தேதி
+ZoteroUiText.ZoteroFieldIssue	இதழ்
+ZoteroUiText.ZoteroFieldPages	பக்கங்கள்
+ZoteroUiText.ZoteroFieldPublisher	பதிப்பாளர்
+ZoteroUiText.ZoteroFieldPublisherPlace	வெளியீட்டு இடம்
+ZoteroUiText.ZoteroFieldSeries	தொடர்
+ZoteroUiText.ZoteroFieldSeriesNumber	தொடரில் எண்
+ZoteroUiText.ZoteroFieldVolume	தொகுதி
 ZoteroUiText.ZoteroStatusChecking	இந்தக் கணினியில் Zotero தேடப்படுகிறது…
 ZoteroUiText.ZoteroStatusAvailable	Zotero இயங்குகிறது; அதன் நூலகத்தைப் படிக்க முடியும்.
 ZoteroUiText.ZoteroStatusNotRunning	இந்தக் கணினியில் Zotero இயங்கவில்லை.

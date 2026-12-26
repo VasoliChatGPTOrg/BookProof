@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Αυτό το στυλ δεν
 ReferenceUiText.CitationStylePreviewFailed	Δεν ήταν δυνατή η απόδοση της προεπισκόπησης: {0}
 ReferenceUiText.CitationStyleUse	Χρήση στυλ
 ReferenceUiText.CitationStyleChanged	Το στυλ παραπομπών του έργου είναι πλέον {0}. Το κείμενο των παραπομπών στο βιβλίο δεν άλλαξε.
+ReferenceUiText.ReferenceImportCompletes	Υπάρχει ήδη εδώ χωρίς στοιχεία έκδοσης και θα συμπληρωθεί από το αρχείο: {0}.
 ReferenceUiText.RefreshCitationsIntro	Αποδίδει ξανά τις παραπομπές και τη βιβλιογραφία που δημιούργησε το BookProof σε μορφή {0} ({1}), με την τρέχουσα σειρά ανάγνωσης του βιβλίου, ώστε οι αριθμοί, οι θέσεις και τα γράμματα μετά το έτος να ακολουθούν το βιβλίο. Το κείμενο των συνδεδεμένων παραπομπών και οι δημιουργημένες παραπομπές που επεξεργαστήκατε μένουν όπως γράφτηκαν. Τίποτα δεν αλλάζει μέχρι να εφαρμόσετε την ανανέωση, που είναι μία αλλαγή με δυνατότητα αναίρεσης.
 ReferenceUiText.RefreshCitationsSummary	Αλλαγές: {0}· έγγραφα: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Οι δημιουργημένες παραπομπές και η βιβλιογραφία αντιστοιχούν ήδη στο στυλ του έργου και στη σειρά ανάγνωσης του βιβλίου.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Το σχήμα αναφοράς δ�
 ReferencesErrors.ReferenceSystemsChanged	Τα συστήματα αναφοράς άλλαξαν. Ανοίξτε τα ξανά και δοκιμάστε πάλι.
 ReferencesErrors.SelectExistingCitationText	Επιλέξτε το κείμενο της παραπομπής μέσα σε μία παράγραφο, χωρίς να κόβεται ετικέτα.
 ReferencesErrors.SelectQuotationText	Επιλέξτε το κείμενο που θα παραθέσετε σε έγγραφο της Αναθεώρησης που ανήκει στη σειρά ανάγνωσης, χωρίς να κόβεται ετικέτα.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Αυτό το έργο περιέχει δεδομένα παραπομπών από νεότερο BookProof (μορφή {0}· αυτή η έκδοση διαβάζει έως {1}). Για την προστασία αυτών των δεδομένων, το έργο δεν ανοίχτηκε ούτε άλλαξε. Ανοίξτε το σε νεότερο BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Τα συστήματα αναφοράς του έργου χρησιμοποιούν την έκδοση μορφής {0}· αυτό το BookProof διαβάζει την έκδοση {1}. Ανοίξτε το έργο σε νεότερο BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Η παραλληλία συνδέει χωρία δύο διαφορετικών έργων. Για δύο σχήματα του ίδιου έργου, επιβεβαιώστε μια αντιστοιχία.
 ReviewEngineErrors.ReviewBatchIsStale	Η εγκεκριμένη ομάδα εξέτασης άλλαξε. Κάντε ξανά προεπισκόπηση του τρέχοντος πεδίου της.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Δεν είναι δυνατή η πρόσβα
 ZoteroUiText.ZoteroConnect	Σύνδεση
 ZoteroUiText.ZoteroDisconnect	Αποσύνδεση
 ZoteroUiText.ZoteroCheckAgain	Νέος έλεγχος
+ZoteroUiText.ZoteroFieldAccessDate	ημερομηνία πρόσβασης
+ZoteroUiText.ZoteroFieldIssue	τεύχος
+ZoteroUiText.ZoteroFieldPages	σελίδες
+ZoteroUiText.ZoteroFieldPublisher	εκδότης
+ZoteroUiText.ZoteroFieldPublisherPlace	τόπος έκδοσης
+ZoteroUiText.ZoteroFieldSeries	σειρά
+ZoteroUiText.ZoteroFieldSeriesNumber	αριθμός στη σειρά
+ZoteroUiText.ZoteroFieldVolume	τόμος
 ZoteroUiText.ZoteroStatusChecking	Αναζήτηση του Zotero σε αυτόν τον υπολογιστή…
 ZoteroUiText.ZoteroStatusAvailable	Το Zotero εκτελείται και η βιβλιοθήκη του μπορεί να διαβαστεί.
 ZoteroUiText.ZoteroStatusNotRunning	Το Zotero δεν εκτελείται σε αυτόν τον υπολογιστή.

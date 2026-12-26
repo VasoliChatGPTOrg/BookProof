@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	nasin ni li jo ala e linja pi
 ReferenceUiText.CitationStylePreviewFailed	ilo li ken ala sitelen e lukin lili: {0}
 ReferenceUiText.CitationStyleUse	kepeken nasin
 ReferenceUiText.CitationStyleChanged	tenpo ni la nasin pi lipu sona lon poki pali li {0}. nimi pi lipu sona lon lipu suli li ante ala.
+ReferenceUiText.ReferenceImportCompletes	ni li lon. taso sona pi pana lipu li lon ala. lipu ni li pana e sona: {0}.
 ReferenceUiText.RefreshCitationsIntro	ni li sitelen sin e nimi pi lipu sona tan ilo “BookProof”, e linja pi lipu sona tan ilo, kepeken nasin {0} ({1}), kepeken nasin lukin pi tenpo ni. ni la nanpa ona en ma ona en sitelen pi tenpo sike ona li sama lipu suli. nimi pi linja tawa en nimi tan ilo pi ante sina li awen sama. sina kepeken ala la ijo ala li ante. ni li pali wan. “pali monsi” li weka e ona.
 ReferenceUiText.RefreshCitationsSummary	ante: {0}; lipu: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	nimi pi lipu sona tan ilo en linja pi lipu sona li sama nasin pi poki pali, li sama nasin lukin pi lipu suli lon tenpo ni.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	nasin nanpa ni li lon ala poki pali 
 ReferencesErrors.ReferenceSystemsChanged	kulupu pi nasin nanpa li ante. o open sin e ona, o pali sin.
 ReferencesErrors.SelectExistingCitationText	o wile e nimi pi lipu sona lon insa pi leko toki wan. o kipisi ala e nimi ilo.
 ReferencesErrors.SelectQuotationText	sina wile jo sama e toki la o wile e ona lon lipu pona pi nasin lukin. o kipisi ala e nimi ilo.
+ReferencesErrors.UnsupportedCitationLibraryVersion	poki pali ni li jo e sona pi nimi tan pi ilo “BookProof” sin (nasin {0}; ilo ni li ken lukin e nasin {1} taso). mi awen e sona ni. tan ni la mi open ala li ante ala e poki pali. o open e ona kepeken ilo “BookProof” sin.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	kulupu pi nasin nanpa pi poki pali li kepeken nanpa ante {0}. ilo “BookProof” ni li sona e nanpa ante {1}. o open e poki pali lon ilo “BookProof” sin.
 ReferencesErrors.ReferenceParallelSameWork	toki poka li wan e kipisi toki pi lipu tu ante. nasin nanpa tu li tan lipu wan la o kepeken ma sama.
 ReviewEngineErrors.ReviewBatchIsStale	kulupu pi lukin pona li ante. o lukin lili sin e ma pali ona.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	ilo “Zotero web API” li ken ala kama. o lu
 ZoteroUiText.ZoteroConnect	kama wan
 ZoteroUiText.ZoteroDisconnect	kama weka
 ZoteroUiText.ZoteroCheckAgain	lukin sin
+ZoteroUiText.ZoteroFieldAccessDate	tenpo lukin
+ZoteroUiText.ZoteroFieldIssue	lipu nanpa
+ZoteroUiText.ZoteroFieldPages	lipu lili
+ZoteroUiText.ZoteroFieldPublisher	kulupu pana
+ZoteroUiText.ZoteroFieldPublisherPlace	ma pi pana lipu
+ZoteroUiText.ZoteroFieldSeries	kulupu lipu
+ZoteroUiText.ZoteroFieldSeriesNumber	nanpa lon kulupu lipu
+ZoteroUiText.ZoteroFieldVolume	lipu kulupu
 ZoteroUiText.ZoteroStatusChecking	ilo li alasa e ilo “Zotero” lon ilo suli ni…
 ZoteroUiText.ZoteroStatusAvailable	ilo “Zotero” li pali. ilo “BookProof” li ken lukin e tomo lipu ona.
 ZoteroUiText.ZoteroStatusNotRunning	ilo “Zotero” li pali ala lon ilo suli ni.

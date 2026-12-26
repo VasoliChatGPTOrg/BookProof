@@ -84,6 +84,9 @@
   <data name="SelectQuotationText" xml:space="preserve">
     <value>Select the text to quote in a revision document of the reading order, without splitting a tag.</value>
   </data>
+  <data name="UnsupportedCitationLibraryVersion" xml:space="preserve">
+    <value>This project holds citation data of a newer BookProof (format {0}; this version reads up to {1}). To protect that data, the project was not opened or changed. Open it in a newer BookProof.</value>
+  </data>
   <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
     <value>The project's reference systems use format version {0}; this BookProof reads version {1}. Open the project in a newer BookProof.</value>
   </data>

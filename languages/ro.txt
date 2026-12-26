@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Acest stil nu definește o bi
 ReferenceUiText.CitationStylePreviewFailed	Previzualizarea nu a putut fi redată: {0}
 ReferenceUiText.CitationStyleUse	Folosire stil
 ReferenceUiText.CitationStyleChanged	Stilul de citare al proiectului este acum {0}. Textul citărilor din carte este neschimbat.
+ReferenceUiText.ReferenceImportCompletes	Există deja aici fără detalii de publicare; se va completa din fișier: {0}.
 ReferenceUiText.RefreshCitationsIntro	Redă din nou în {0} ({1}) citările și bibliografia generate de BookProof, în ordinea de citire curentă a cărții, astfel încât numerele, pozițiile și sufixele anilor să urmeze cartea. Textul citărilor legate și citările generate pe care le-ați editat rămân așa cum sunt scrise. Nimic nu se schimbă până când aplicați reîmprospătarea, care este o singură editare ce se poate anula.
 ReferenceUiText.RefreshCitationsSummary	Modificări: {0}; documente: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Citările și bibliografia generate corespund deja stilului proiectului și ordinii de citire a cărții.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Schema de referință nu mai este de
 ReferencesErrors.ReferenceSystemsChanged	Sistemele de referință s-au modificat. Redeschideți-le și încercați din nou.
 ReferencesErrors.SelectExistingCitationText	Selectați textul citării în interiorul unui singur paragraf, fără a împărți un tag.
 ReferencesErrors.SelectQuotationText	Selectați textul de citat într-un document al reviziei din ordinea de citire, fără a împărți un tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Acest proiect conține date de citare dintr-un BookProof mai nou (format {0}; această versiune citește până la {1}). Pentru a proteja aceste date, proiectul nu a fost deschis și nici modificat. Deschideți-l într-un BookProof mai nou.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Sistemele de referință ale proiectului folosesc versiunea de format {0}; această versiune BookProof citește versiunea {1}. Deschideți proiectul într-o versiune BookProof mai nouă.
 ReferencesErrors.ReferenceParallelSameWork	O paralelă leagă pasaje din două opere diferite. Pentru două scheme ale aceleiași opere, confirmați în schimb o corespondență.
 ReviewEngineErrors.ReviewBatchIsStale	Lotul de revizuire aprobat s-a modificat. Previzualizați din nou domeniul lui curent.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API-ul web Zotero nu poate fi contactat. Verif
 ZoteroUiText.ZoteroConnect	Conectare
 ZoteroUiText.ZoteroDisconnect	Deconectare
 ZoteroUiText.ZoteroCheckAgain	Verificare din nou
+ZoteroUiText.ZoteroFieldAccessDate	data accesării
+ZoteroUiText.ZoteroFieldIssue	număr
+ZoteroUiText.ZoteroFieldPages	pagini
+ZoteroUiText.ZoteroFieldPublisher	editură
+ZoteroUiText.ZoteroFieldPublisherPlace	locul publicării
+ZoteroUiText.ZoteroFieldSeries	serie
+ZoteroUiText.ZoteroFieldSeriesNumber	număr în serie
+ZoteroUiText.ZoteroFieldVolume	volum
 ZoteroUiText.ZoteroStatusChecking	Se caută Zotero pe acest computer…
 ZoteroUiText.ZoteroStatusAvailable	Zotero rulează și biblioteca lui poate fi citită.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero nu rulează pe acest computer.

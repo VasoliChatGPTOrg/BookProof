@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Haec ratio indicem operum non
 ReferenceUiText.CitationStylePreviewFailed	Prospectus parari non potuit: {0}
 ReferenceUiText.CitationStyleUse	Utere ratione
 ReferenceUiText.CitationStyleChanged	Ratio testimoniorum incepti iam est {0}. Verba testimoniorum in libro eadem manent.
+ReferenceUiText.ReferenceImportCompletes	Iam hic est sine editionis indiciis; ex scapo complebitur: {0}.
 ReferenceUiText.RefreshCitationsIntro	Testimonia et indicem operum a BookProof confecta iterum scribit ratione {0} ({1}), ordine legendi libri praesenti, ut numeri, loci, litterae annis additae librum sequantur. Scripta coniuncta et testimonia a te mutata manent, ut scripta sunt. Nihil mutatur, donec redintegrationem adhibeas; una actio est, quam rescindere potes.
 ReferenceUiText.RefreshCitationsSummary	Mutationes: {0}; documenta: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Testimonia et index operum confecta iam rationi incepti et ordini legendi libri respondent.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Haec ratio numerandi in hoc incepto 
 ReferencesErrors.ReferenceSystemsChanged	Rationes numerandi mutatae sunt. Aperi eas iterum et tempta denuo.
 ReferencesErrors.SelectExistingCitationText	Elige scriptum testimonii intra unam particulam neque tesseram divide.
 ReferencesErrors.SelectQuotationText	Elige verba laudanda in documento recognitionis, quod in ordine legendi est, neque tesseram divide.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Hoc opus indicia locorum laudatorum recentioris BookProof continet (forma {0}; haec editio usque ad {1} legit). Ut ea indicia serventur, opus neque apertum neque mutatum est. Aperi id in recentiore BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Rationes numerandi huius incepti forma {0} scriptae sunt; hoc BookProof formam {1} legit. Aperi inceptum in BookProof recentiore.
 ReferencesErrors.ReferenceParallelSameWork	Similitudo locos duorum operum diversorum coniungit. Si duae rationes unius operis sunt, confirma potius congruentiam.
 ReviewEngineErrors.ReviewBatchIsStale	Iudicium universum probatum mutatum est. Prospice iterum praesentes fines eius.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API retis Zotero attingi non potest. Vide, num
 ZoteroUiText.ZoteroConnect	Coniunge
 ZoteroUiText.ZoteroDisconnect	Seiunge
 ZoteroUiText.ZoteroCheckAgain	Inspice iterum
+ZoteroUiText.ZoteroFieldAccessDate	dies aditus
+ZoteroUiText.ZoteroFieldIssue	fasciculus
+ZoteroUiText.ZoteroFieldPages	paginae
+ZoteroUiText.ZoteroFieldPublisher	editor
+ZoteroUiText.ZoteroFieldPublisherPlace	locus editionis
+ZoteroUiText.ZoteroFieldSeries	series
+ZoteroUiText.ZoteroFieldSeriesNumber	numerus in serie
+ZoteroUiText.ZoteroFieldVolume	volumen
 ZoteroUiText.ZoteroStatusChecking	Zotero in hac machina quaeritur…
 ZoteroUiText.ZoteroStatusAvailable	Zotero apertum est, et bibliotheca eius legi potest.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero in hac machina apertum non est.

@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	이 스타일에는 참고 �
 ReferenceUiText.CitationStylePreviewFailed	미리 보기를 렌더링할 수 없습니다: {0}
 ReferenceUiText.CitationStyleUse	스타일 사용
 ReferenceUiText.CitationStyleChanged	프로젝트의 인용 스타일이 {0}(으)로 변경되었습니다. 책의 인용 텍스트는 변경되지 않았습니다.
+ReferenceUiText.ReferenceImportCompletes	출판 정보 없이 이미 있습니다. 파일에서 보완됩니다: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof가 생성한 인용과 참고 문헌을 책의 현재 읽기 순서에 따라 {0}({1})(으)로 다시 렌더링하여 번호, 위치, 연도 접미사가 책과 맞도록 합니다. 연결된 인용 텍스트와 직접 편집한 생성된 인용은 적힌 대로 유지됩니다. 새로 고침을 적용하기 전에는 아무것도 변경되지 않으며, 적용한 내용은 한 번에 실행 취소할 수 있습니다.
 ReferenceUiText.RefreshCitationsSummary	변경 사항: {0}, 문서: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	생성된 인용과 참고 문헌이 이미 프로젝트 스타일 및 책의 읽기 순서와 일치합니다.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	참조 체계가 이 프로젝트에
 ReferencesErrors.ReferenceSystemsChanged	참조 체계가 변경되었습니다. 다시 열고 시도하세요.
 ReferencesErrors.SelectExistingCitationText	태그를 나누지 않고 한 단락 안에서 인용 텍스트를 선택하세요.
 ReferencesErrors.SelectQuotationText	태그를 나누지 않고 읽기 순서에 있는 수정본 문서에서 인용할 텍스트를 선택하세요.
+ReferencesErrors.UnsupportedCitationLibraryVersion	이 프로젝트에는 더 최신 BookProof의 인용 데이터가 들어 있습니다(형식 {0}, 이 버전은 {1}까지 읽습니다). 데이터를 보호하기 위해 프로젝트를 열거나 변경하지 않았습니다. 더 최신 BookProof에서 여십시오.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	프로젝트의 참조 체계는 형식 버전 {0}을(를) 사용하지만 이 BookProof는 버전 {1}을(를) 읽습니다. 더 새로운 BookProof에서 프로젝트를 여세요.
 ReferencesErrors.ReferenceParallelSameWork	병행 구절은 서로 다른 두 저작의 구절을 연결합니다. 한 저작의 두 체계에는 대응 관계를 확정하세요.
 ReviewEngineErrors.ReviewBatchIsStale	승인한 검토 묶음이 변경되었습니다. 현재 범위를 다시 미리 보세요.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero 웹 API에 연결할 수 없습니다. 
 ZoteroUiText.ZoteroConnect	연결
 ZoteroUiText.ZoteroDisconnect	연결 끊기
 ZoteroUiText.ZoteroCheckAgain	다시 확인
+ZoteroUiText.ZoteroFieldAccessDate	접속일
+ZoteroUiText.ZoteroFieldIssue	호
+ZoteroUiText.ZoteroFieldPages	페이지
+ZoteroUiText.ZoteroFieldPublisher	출판사
+ZoteroUiText.ZoteroFieldPublisherPlace	출판지
+ZoteroUiText.ZoteroFieldSeries	시리즈
+ZoteroUiText.ZoteroFieldSeriesNumber	시리즈 내 번호
+ZoteroUiText.ZoteroFieldVolume	권
 ZoteroUiText.ZoteroStatusChecking	이 컴퓨터에서 Zotero를 찾는 중…
 ZoteroUiText.ZoteroStatusAvailable	Zotero가 실행 중이며 라이브러리를 읽을 수 있습니다.
 ZoteroUiText.ZoteroStatusNotRunning	이 컴퓨터에서 Zotero가 실행되고 있지 않습니다.

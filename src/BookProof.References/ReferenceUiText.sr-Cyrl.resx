@@ -283,6 +283,9 @@
   <data name="ReferenceImportDestination" xml:space="preserve">
     <value>Одредиште увоза</value>
   </data>
+  <data name="ReferenceImportCompletes" xml:space="preserve">
+    <value>Већ постоје без података о издању и биће допуњени из датотеке: {0}.</value>
+  </data>
   <data name="ReferenceImportSummary" xml:space="preserve">
     <value>Записи: {0} · За увоз: {1} · Дупликати: {2} · Сукоби: {3} · Неисправни: {4}. Увозе се само нови записи.</value>
   </data>

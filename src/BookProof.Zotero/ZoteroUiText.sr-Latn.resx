@@ -240,6 +240,30 @@
   <data name="ZoteroFieldContainer" xml:space="preserve">
     <value>publikacija</value>
   </data>
+  <data name="ZoteroFieldPublisher" xml:space="preserve">
+    <value>izdavač</value>
+  </data>
+  <data name="ZoteroFieldPublisherPlace" xml:space="preserve">
+    <value>mesto izdanja</value>
+  </data>
+  <data name="ZoteroFieldVolume" xml:space="preserve">
+    <value>tom</value>
+  </data>
+  <data name="ZoteroFieldIssue" xml:space="preserve">
+    <value>broj</value>
+  </data>
+  <data name="ZoteroFieldPages" xml:space="preserve">
+    <value>strane</value>
+  </data>
+  <data name="ZoteroFieldSeries" xml:space="preserve">
+    <value>edicija</value>
+  </data>
+  <data name="ZoteroFieldSeriesNumber" xml:space="preserve">
+    <value>broj u ediciji</value>
+  </data>
+  <data name="ZoteroFieldAccessDate" xml:space="preserve">
+    <value>datum pristupa</value>
+  </data>
   <data name="ZoteroFieldCreators" xml:space="preserve">
     <value>autori</value>
   </data>

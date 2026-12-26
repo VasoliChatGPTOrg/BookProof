@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	این سبک کتاب‌نا
 ReferenceUiText.CitationStylePreviewFailed	پیش‌نمایش ساخته نشد: ⁨{0}⁩
 ReferenceUiText.CitationStyleUse	استفاده از سبک
 ReferenceUiText.CitationStyleChanged	سبک استناد پروژه اکنون ⁨{0}⁩ است. متن استنادها در کتاب تغییری نکرده است.
+ReferenceUiText.ReferenceImportCompletes	از پیش بدون جزئیات نشر اینجا هست و از روی پرونده کامل می‌شود: ⁨{0}⁩.
 ReferenceUiText.RefreshCitationsIntro	استنادها و کتاب‌نامهٔ ساختهٔ BookProof را دوباره با ⁨{0}⁩ (⁨{1}⁩) و به ترتیب خواندن فعلی کتاب می‌سازد تا شماره‌ها، محل‌ها و پسوندهای سال با کتاب هماهنگ باشند. متن استنادهای پیونددار و استنادهای ساخته‌شده‌ای که ویرایش کرده‌اید همان‌گونه می‌مانند. تا تازه‌سازی را اعمال نکنید چیزی تغییر نمی‌کند، و آن یک ویرایش قابل واگرد است.
 ReferenceUiText.RefreshCitationsSummary	تغییرات: ⁨{0}⁩؛ سندها: ⁨{1}⁩.
 ReferenceUiText.RefreshCitationsUpToDate	استنادها و کتاب‌نامهٔ ساخته‌شده با سبک پروژه و ترتیب خواندن کتاب هماهنگ‌اند.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	این طرح ارجاع دیگر د
 ReferencesErrors.ReferenceSystemsChanged	نظام‌های ارجاع تغییر کرده‌اند. آن‌ها را دوباره باز کنید و باز تلاش کنید.
 ReferencesErrors.SelectExistingCitationText	متن استناد را درون یک پاراگراف و بدون شکستن تگ انتخاب کنید.
 ReferencesErrors.SelectQuotationText	متن نقل قول را در سندی ویراسته از ترتیب خواندن و بدون شکستن تگ انتخاب کنید.
+ReferencesErrors.UnsupportedCitationLibraryVersion	این پروژه داده‌های استنادِ نسخهٔ جدیدتری از BookProof را دارد (قالب ⁨{0}⁩؛ این نسخه تا ⁨{1}⁩ را می‌خواند). برای حفاظت از آن داده‌ها، پروژه باز نشد و تغییری نکرد. آن را در BookProof جدیدتر باز کنید.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	نظام‌های ارجاع پروژه از نسخهٔ قالب ⁨{0}⁩ استفاده می‌کنند؛ این BookProof نسخهٔ ⁨{1}⁩ را می‌خواند. پروژه را در BookProof جدیدتری باز کنید.
 ReferencesErrors.ReferenceParallelSameWork	توازی قطعه‌های دو اثر متفاوت را به هم پیوند می‌دهد. برای دو طرح از یک اثر، تناظر را تأیید کنید.
 ReviewEngineErrors.ReviewBatchIsStale	دستهٔ بازبینی تأییدشده تغییر کرده است. دامنهٔ فعلی آن را دوباره پیش‌نمایش کنید.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	API وب Zotero در دسترس نیست. ات
 ZoteroUiText.ZoteroConnect	اتصال
 ZoteroUiText.ZoteroDisconnect	قطع اتصال
 ZoteroUiText.ZoteroCheckAgain	بررسی دوباره
+ZoteroUiText.ZoteroFieldAccessDate	تاریخ دسترسی
+ZoteroUiText.ZoteroFieldIssue	شماره
+ZoteroUiText.ZoteroFieldPages	صفحه‌ها
+ZoteroUiText.ZoteroFieldPublisher	ناشر
+ZoteroUiText.ZoteroFieldPublisherPlace	محل نشر
+ZoteroUiText.ZoteroFieldSeries	مجموعه
+ZoteroUiText.ZoteroFieldSeriesNumber	شماره در مجموعه
+ZoteroUiText.ZoteroFieldVolume	جلد
 ZoteroUiText.ZoteroStatusChecking	در حال جستجوی Zotero در این رایانه…
 ZoteroUiText.ZoteroStatusAvailable	Zotero در حال اجراست و کتابخانهٔ آن خوانده می‌شود.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero در این رایانه در حال اجرا نیست.

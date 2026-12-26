@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Tämä tyyli ei määrittele 
 ReferenceUiText.CitationStylePreviewFailed	Esikatselua ei voitu muodostaa: {0}
 ReferenceUiText.CitationStyleUse	Käytä tyyliä
 ReferenceUiText.CitationStyleChanged	Projektin viittaustyyli on nyt {0}. Kirjan lähdeviittausten teksti ei muuttunut.
+ReferenceUiText.ReferenceImportCompletes	On jo täällä ilman julkaisutietoja, täydennetään tiedostosta: {0}.
 ReferenceUiText.RefreshCitationsIntro	Muotoilee BookProofin luomat lähdeviittaukset ja luodun lähdeluettelon uudelleen tyylillä {0} ({1}) kirjan nykyisessä lukemisjärjestyksessä niin, että numerot, sijainnit ja vuosien kirjainpäätteet vastaavat kirjaa. Linkitetty viittausteksti ja itse muokatut luodut lähdeviittaukset säilyvät ennallaan. Mitään ei muutu, ennen kuin päivitys otetaan käyttöön yhtenä muokkauksena, jonka voi kumota.
 ReferenceUiText.RefreshCitationsSummary	Muutoksia: {0}; asiakirjoja: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Luodut lähdeviittaukset ja lähdeluettelo vastaavat jo projektin tyyliä ja kirjan lukemisjärjestystä.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Viittausjärjestelmää ei enää ol
 ReferencesErrors.ReferenceSystemsChanged	Viittausjärjestelmät muuttuivat. Avaa ne uudelleen ja yritä uudelleen.
 ReferencesErrors.SelectExistingCitationText	Valitse lähdeviittauksen teksti yhden kappaleen sisältä tagia katkaisematta.
 ReferencesErrors.SelectQuotationText	Valitse lainattava teksti lukemisjärjestykseen kuuluvasta revision asiakirjasta tagia katkaisematta.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Tässä projektissa on uudemman BookProofin viitetietoja (muoto {0}; tämä versio lukee enintään muodon {1}). Tietojen suojaamiseksi projektia ei avattu eikä muutettu. Avaa se uudemmassa BookProofissa.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Projektin viittausjärjestelmien tiedot ovat muotoversiota {0}, mutta tämä BookProof lukee versiota {1}. Avaa projekti uudemmassa BookProofissa.
 ReferencesErrors.ReferenceParallelSameWork	Rinnakkaiskohta yhdistää kahden eri teoksen tekstikohtia. Jos kyse on saman teoksen kahdesta järjestelmästä, vahvista sen sijaan vastaavuus.
 ReviewEngineErrors.ReviewBatchIsStale	Hyväksytty tarkastusjoukko muuttui. Esikatsele sen nykyinen laajuus uudelleen.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zoteron verkko-API:hin ei saada yhteyttä. Tar
 ZoteroUiText.ZoteroConnect	Yhdistä
 ZoteroUiText.ZoteroDisconnect	Katkaise yhteys
 ZoteroUiText.ZoteroCheckAgain	Tarkista uudelleen
+ZoteroUiText.ZoteroFieldAccessDate	viittauspäivä
+ZoteroUiText.ZoteroFieldIssue	numero
+ZoteroUiText.ZoteroFieldPages	sivut
+ZoteroUiText.ZoteroFieldPublisher	kustantaja
+ZoteroUiText.ZoteroFieldPublisherPlace	julkaisupaikka
+ZoteroUiText.ZoteroFieldSeries	sarja
+ZoteroUiText.ZoteroFieldSeriesNumber	numero sarjassa
+ZoteroUiText.ZoteroFieldVolume	nide
 ZoteroUiText.ZoteroStatusChecking	Etsitään Zoteroa tältä tietokoneelta…
 ZoteroUiText.ZoteroStatusAvailable	Zotero on käynnissä, ja sen kirjastoa voi lukea.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ei ole käynnissä tällä tietokoneella.

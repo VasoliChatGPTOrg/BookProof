@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	এই স্টাইলে 
 ReferenceUiText.CitationStylePreviewFailed	প্রিভিউ তৈরি করা যায়নি: {0}
 ReferenceUiText.CitationStyleUse	স্টাইল ব্যবহার করুন
 ReferenceUiText.CitationStyleChanged	প্রকল্পের উদ্ধৃতির স্টাইল এখন {0}। বইয়ের উদ্ধৃতির টেক্সট অপরিবর্তিত আছে।
+ReferenceUiText.ReferenceImportCompletes	প্রকাশনার বিবরণ ছাড়া আগে থেকেই এখানে আছে, ফাইল থেকে সম্পূর্ণ করা হবে: {0}।
 ReferenceUiText.RefreshCitationsIntro	BookProof-এর তৈরি উদ্ধৃতি ও গ্রন্থপঞ্জি বইয়ের বর্তমান পঠনক্রমে {0} ({1}) স্টাইলে আবার সাজায়, যাতে তাদের সংখ্যা, অবস্থান ও বছরের সাফিক্স বইয়ের সঙ্গে মেলে। লিঙ্ক করা উদ্ধৃতির টেক্সট এবং আপনার সম্পাদিত তৈরি করা উদ্ধৃতি যেমন আছে তেমনই থাকে। রিফ্রেশ প্রয়োগ না করা পর্যন্ত কিছুই বদলায় না; প্রয়োগটি একটি ধাপ, যা পূর্বাবস্থায় ফেরানো যায়।
 ReferenceUiText.RefreshCitationsSummary	পরিবর্তন: {0}; ডকুমেন্ট: {1}।
 ReferenceUiText.RefreshCitationsUpToDate	তৈরি করা উদ্ধৃতি ও গ্রন্থপঞ্জি ইতিমধ্যেই প্রকল্পের স্টাইল ও বইয়ের পঠনক্রমের সঙ্গে মেলে।
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	রেফারেন্স পদ�
 ReferencesErrors.ReferenceSystemsChanged	রেফারেন্স ব্যবস্থা পরিবর্তিত হয়েছে। এটি আবার খুলে ফের চেষ্টা করুন।
 ReferencesErrors.SelectExistingCitationText	কোনো ট্যাগ না ভেঙে একটি অনুচ্ছেদের ভিতরে উদ্ধৃতির টেক্সট নির্বাচন করুন।
 ReferencesErrors.SelectQuotationText	কোনো ট্যাগ না ভেঙে সংশোধিত পাঠের পঠনক্রমের একটি ডকুমেন্টে উদ্ধৃত করার টেক্সট নির্বাচন করুন।
+ReferencesErrors.UnsupportedCitationLibraryVersion	এই প্রকল্পে নতুনতর BookProof-এর উদ্ধৃতি ডেটা আছে (ফরম্যাট {0}; এই সংস্করণ {1} পর্যন্ত পড়তে পারে)। সেই ডেটা রক্ষার জন্য প্রকল্পটি খোলা বা পরিবর্তন করা হয়নি। এটি নতুনতর BookProof-এ খুলুন।
 ReferencesErrors.UnsupportedReferenceSystemsVersion	প্রকল্পের রেফারেন্স ব্যবস্থা ফরম্যাট ভার্সন {0} ব্যবহার করে; এই BookProof ভার্সন {1} পড়তে পারে। আরও নতুন BookProof-এ প্রকল্পটি খুলুন।
 ReferencesErrors.ReferenceParallelSameWork	সমান্তরাল দুটি ভিন্ন রচনার অংশকে যুক্ত করে। একই রচনার দুটি পদ্ধতির জন্য বরং সঙ্গতি নিশ্চিত করুন।
 ReviewEngineErrors.ReviewBatchIsStale	অনুমোদিত পর্যালোচনা ব্যাচটি পরিবর্তিত হয়েছে। এর বর্তমান পরিধির প্রিভিউ আবার দেখুন।
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Zotero ওয়েব API-তে পৌঁছ
 ZoteroUiText.ZoteroConnect	সংযোগ করুন
 ZoteroUiText.ZoteroDisconnect	সংযোগ বিচ্ছিন্ন করুন
 ZoteroUiText.ZoteroCheckAgain	আবার পরীক্ষা করুন
+ZoteroUiText.ZoteroFieldAccessDate	দেখার তারিখ
+ZoteroUiText.ZoteroFieldIssue	সংখ্যা
+ZoteroUiText.ZoteroFieldPages	পৃষ্ঠা
+ZoteroUiText.ZoteroFieldPublisher	প্রকাশক
+ZoteroUiText.ZoteroFieldPublisherPlace	প্রকাশের স্থান
+ZoteroUiText.ZoteroFieldSeries	সিরিজ
+ZoteroUiText.ZoteroFieldSeriesNumber	সিরিজে ক্রমিক সংখ্যা
+ZoteroUiText.ZoteroFieldVolume	খণ্ড
 ZoteroUiText.ZoteroStatusChecking	এই কম্পিউটারে Zotero খোঁজা হচ্ছে…
 ZoteroUiText.ZoteroStatusAvailable	Zotero চলছে এবং এর লাইব্রেরি পড়া যায়।
 ZoteroUiText.ZoteroStatusNotRunning	এই কম্পিউটারে Zotero চলছে না।

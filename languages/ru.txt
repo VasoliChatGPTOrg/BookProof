@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	В этом стиле нет
 ReferenceUiText.CitationStylePreviewFailed	Не удалось подготовить предпросмотр: {0}
 ReferenceUiText.CitationStyleUse	Использовать стиль
 ReferenceUiText.CitationStyleChanged	Стиль цитирования проекта теперь {0}. Текст ссылок на источники в книге не изменен.
+ReferenceUiText.ReferenceImportCompletes	Уже есть здесь без выходных данных, будет дополнено из файла: {0}.
 ReferenceUiText.RefreshCitationsIntro	Заново оформляет ссылки на источники, созданные BookProof, и созданную библиографию в стиле {0} ({1}) по текущему порядку чтения книги, чтобы номера, позиции и буквы при годе соответствовали книге. Текст связанных ссылок и созданные ссылки, которые вы изменили, остаются как есть. Ничего не меняется, пока вы не примените обновление; это одна правка, которую можно отменить.
 ReferenceUiText.RefreshCitationsSummary	Изменений: {0}; документов: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Созданные ссылки на источники и библиография уже соответствуют стилю проекта и порядку чтения книги.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Эта схема ссылок бо�
 ReferencesErrors.ReferenceSystemsChanged	Системы ссылок изменились. Откройте их снова и повторите попытку.
 ReferencesErrors.SelectExistingCitationText	Выделите текст ссылки на источник внутри одного абзаца, не разрезая тег.
 ReferencesErrors.SelectQuotationText	Выделите текст цитаты в документе редакции из порядка чтения, не разрезая тег.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Этот проект содержит данные цитирования более новой версии BookProof (формат {0}; эта версия читает до {1}). Чтобы защитить эти данные, проект не был открыт или изменён. Откройте его в более новой версии BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Системы ссылок проекта записаны в версии формата {0}, а этот BookProof читает версию {1}. Откройте проект в более новой версии BookProof.
 ReferencesErrors.ReferenceParallelSameWork	Параллель связывает места двух разных произведений. Для двух схем одного произведения подтвердите соответствие.
 ReviewEngineErrors.ReviewBatchIsStale	Одобренный пакет рецензирования изменился. Снова просмотрите его текущую область.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Веб-API Zotero недоступен. Про
 ZoteroUiText.ZoteroConnect	Подключить
 ZoteroUiText.ZoteroDisconnect	Отключить
 ZoteroUiText.ZoteroCheckAgain	Проверить снова
+ZoteroUiText.ZoteroFieldAccessDate	дата обращения
+ZoteroUiText.ZoteroFieldIssue	выпуск
+ZoteroUiText.ZoteroFieldPages	страницы
+ZoteroUiText.ZoteroFieldPublisher	издательство
+ZoteroUiText.ZoteroFieldPublisherPlace	место издания
+ZoteroUiText.ZoteroFieldSeries	серия
+ZoteroUiText.ZoteroFieldSeriesNumber	номер в серии
+ZoteroUiText.ZoteroFieldVolume	том
 ZoteroUiText.ZoteroStatusChecking	Поиск Zotero на этом компьютере…
 ZoteroUiText.ZoteroStatusAvailable	Zotero запущен, его библиотеку можно читать.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero на этом компьютере не запущен.

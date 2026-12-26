@@ -43,23 +43,32 @@ internal static class CslJsonImport
             {
                 Type = Text( item, "type" ),
                 Title = Text( item, "title" ),
-                Date = Date( item ),
+                Date = Date( item, "issued" ),
                 Edition = Text( item, "edition", allowNumber: true ),
                 Doi = Text( item, "DOI" ),
                 Isbn = Text( item, "ISBN" ),
                 Issn = Text( item, "ISSN" ),
                 Language = Text( item, "language" ),
                 Container = Text( item, "container-title" ),
+                Publisher = Text( item, "publisher" ),
+                PublisherPlace = Text( item, "publisher-place" ),
+                Volume = Text( item, "volume", allowNumber: true ),
+                Issue = Text( item, "issue", allowNumber: true ),
+                Pages = Text( item, "page", allowNumber: true ),
+                Series = Text( item, "collection-title" ),
+                SeriesNumber = Text( item, "collection-number", allowNumber: true ),
+                Url = Text( item, "URL" ),
+                AccessDate = Date( item, BibliographicMetadata.AccessedVariable ),
                 Creators = [ .. Creators( item ) ]
             } );
     }
 
-    private static string? Date( JsonElement item )
+    private static string? Date( JsonElement item, string variable )
     {
-        var issued = Property( item, "issued" );
-        if ( ( Text( issued, "literal" ) ?? Text( issued, "raw" ) ) is { } original )
+        var stated = Property( item, variable );
+        if ( ( Text( stated, "literal" ) ?? Text( stated, "raw" ) ) is { } original )
             return original;
-        if ( Property( issued, "date-parts" ) is not { ValueKind: JsonValueKind.Array } parts )
+        if ( Property( stated, "date-parts" ) is not { ValueKind: JsonValueKind.Array } parts )
             return null;
         var dates = new List<string>();
         foreach ( var date in parts.EnumerateArray() )

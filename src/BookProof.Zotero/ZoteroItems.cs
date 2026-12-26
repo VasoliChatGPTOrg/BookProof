@@ -40,6 +40,11 @@ internal static class ZoteroItems
     private static readonly string[] ContainerFields =
         [ "publicationTitle", "bookTitle", "proceedingsTitle", "encyclopediaTitle", "dictionaryTitle", "websiteTitle", "blogTitle", "forumTitle", "programTitle" ];
 
+    /// <summary>What Zotero calls the publisher of a thesis, a report, a recording and a film.</summary>
+    private static readonly string[] PublisherFields = [ "publisher", "university", "institution", "label", "distributor", "studio", "company", "network" ];
+
+    private static readonly string[] SeriesFields = [ "series", "seriesTitle" ];
+
     /// <summary>The library identity the API reports for an object: the account or group ID, shared by the desktop and web API.</summary>
     internal static string LibraryId( bool group, long id ) => ( group ? GroupLibrary : UserLibrary ) + ":" + id.ToString( CultureInfo.InvariantCulture );
 
@@ -153,7 +158,17 @@ internal static class ZoteroItems
                 Isbn = Text( data, "ISBN" ),
                 Issn = Text( data, "ISSN" ),
                 Language = Text( data, "language" ),
-                Container = ContainerFields.Select( field => Text( data, field ) ).FirstOrDefault( value => value is not null ),
+                Container = First( data, ContainerFields ),
+                Publisher = First( data, PublisherFields ),
+                PublisherPlace = Text( data, "place" ),
+                Volume = Text( data, "volume" ),
+                Issue = Text( data, "issue" ),
+                Pages = Text( data, "pages" ),
+                Series = First( data, SeriesFields ),
+                SeriesNumber = Text( data, "seriesNumber" ),
+                Url = Text( data, "url" ),
+                // Zotero gives the moment in UTC; a citation states the day.
+                AccessDate = Text( data, "accessDate" )?.Split( 'T', ' ' )[ 0 ],
                 Creators = [ .. Creators( data ) ]
             },
             Property( element, "version" ) is { ValueKind: JsonValueKind.Number } version ? version.GetRawText() : null );
@@ -187,6 +202,9 @@ internal static class ZoteroItems
             throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ZoteroErrors.ReferenceProviderInvalidResponse, error );
         }
     }
+
+    /// <summary>The first of the members that has a text; an item type has one of them.</summary>
+    private static string? First( JsonElement item, string[] names ) => names.Select( name => Text( item, name ) ).FirstOrDefault( text => text is not null );
 
     /// <summary>The text of a member, or null when it is missing or empty.</summary>
     private static string? Text( JsonElement item, string name ) => JsonFields.Text( item, name ) is { Length: > 0 } text ? text : null;

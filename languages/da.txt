@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Denne stil definerer ingen li
 ReferenceUiText.CitationStylePreviewFailed	Forhåndsvisningen kunne ikke gengives: {0}
 ReferenceUiText.CitationStyleUse	Brug stil
 ReferenceUiText.CitationStyleChanged	Projektets henvisningsstil er nu {0}. Teksten i bogens kildehenvisninger er uændret.
+ReferenceUiText.ReferenceImportCompletes	Findes allerede her uden udgivelsesoplysninger og suppleres fra filen: {0}.
 ReferenceUiText.RefreshCitationsIntro	Gengiver de kildehenvisninger, som BookProof har genereret, og den genererede litteraturliste igen i {0} ({1}) i bogens aktuelle læserækkefølge, så deres numre, positioner og årstalssuffikser følger bogen. Teksten i tilknyttede kildehenvisninger og genererede kildehenvisninger, som du har redigeret, forbliver, som den er skrevet. Intet ændres, før du anvender opdateringen, som er én redigering, der kan fortrydes.
 ReferenceUiText.RefreshCitationsSummary	Ændringer: {0}; dokumenter: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	De genererede kildehenvisninger og litteraturlisten svarer allerede til projektets stil og bogens læserækkefølge.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Referenceskemaet er ikke længere de
 ReferencesErrors.ReferenceSystemsChanged	Referencesystemerne er ændret. Åbn dem igen, og prøv igen.
 ReferencesErrors.SelectExistingCitationText	Markér henvisningsteksten inden for ét afsnit uden at dele et tag.
 ReferencesErrors.SelectQuotationText	Markér den tekst, der skal citeres, i et af revisionens dokumenter i læserækkefølgen uden at dele et tag.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Dette projekt indeholder citationsdata fra en nyere BookProof (format {0}; denne version læser op til {1}). For at beskytte disse data blev projektet ikke åbnet eller ændret. Åbn det i en nyere BookProof.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Projektets referencesystemer bruger formatversion {0}; denne BookProof læser version {1}. Åbn projektet i en nyere BookProof.
 ReferencesErrors.ReferenceParallelSameWork	En parallel forbinder tekststeder i to forskellige værker. Bekræft i stedet en korrespondance, når det gælder to skemaer for ét værk.
 ReviewEngineErrors.ReviewBatchIsStale	Det godkendte gennemgangsbatch er ændret. Forhåndsvis det aktuelle omfang igen.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Der er ingen forbindelse til Zoteros web-API. 
 ZoteroUiText.ZoteroConnect	Tilslut
 ZoteroUiText.ZoteroDisconnect	Afbryd
 ZoteroUiText.ZoteroCheckAgain	Kontroller igen
+ZoteroUiText.ZoteroFieldAccessDate	besøgsdato
+ZoteroUiText.ZoteroFieldIssue	nummer
+ZoteroUiText.ZoteroFieldPages	sider
+ZoteroUiText.ZoteroFieldPublisher	forlag
+ZoteroUiText.ZoteroFieldPublisherPlace	udgivelsessted
+ZoteroUiText.ZoteroFieldSeries	serie
+ZoteroUiText.ZoteroFieldSeriesNumber	nummer i serien
+ZoteroUiText.ZoteroFieldVolume	bind
 ZoteroUiText.ZoteroStatusChecking	Leder efter Zotero på denne computer…
 ZoteroUiText.ZoteroStatusAvailable	Zotero kører, og biblioteket kan læses.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero kører ikke på denne computer.

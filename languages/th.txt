@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	สไตล์นี้ไ�
 ReferenceUiText.CitationStylePreviewFailed	ไม่สามารถแสดงตัวอย่างได้: {0}
 ReferenceUiText.CitationStyleUse	ใช้สไตล์
 ReferenceUiText.CitationStyleChanged	สไตล์การอ้างอิงของโครงการคือ {0} แล้ว ข้อความอ้างอิงในหนังสือไม่เปลี่ยนแปลง
+ReferenceUiText.ReferenceImportCompletes	มีอยู่แล้วที่นี่โดยไม่มีรายละเอียดการพิมพ์ จะเติมให้ครบจากไฟล์: {0}
 ReferenceUiText.RefreshCitationsIntro	จัดรูปแบบการอ้างอิงและบรรณานุกรมที่ BookProof สร้างไว้ใหม่ตาม {0} ({1}) ในลำดับการอ่านปัจจุบันของหนังสือ เพื่อให้หมายเลข ตำแหน่ง และอักษรท้ายปีตรงกับหนังสือ ข้อความอ้างอิงที่ลิงก์ไว้และการอ้างอิงที่สร้างไว้ซึ่งคุณแก้ไขแล้วจะคงไว้ตามที่เขียน ไม่มีสิ่งใดเปลี่ยนจนกว่าคุณจะนำการรีเฟรชไปใช้ ซึ่งเป็นการแก้ไขเดียวที่เลิกทำได้
 ReferenceUiText.RefreshCitationsSummary	การเปลี่ยนแปลง: {0} เอกสาร: {1}
 ReferenceUiText.RefreshCitationsUpToDate	การอ้างอิงและบรรณานุกรมที่สร้างไว้ตรงกับสไตล์ของโครงการและลำดับการอ่านของหนังสืออยู่แล้ว
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	แบบแผนอ้างอิ
 ReferencesErrors.ReferenceSystemsChanged	ระบบการอ้างอิงเปลี่ยนไปแล้ว เปิดใหม่แล้วลองอีกครั้ง
 ReferencesErrors.SelectExistingCitationText	เลือกข้อความการอ้างอิงภายในย่อหน้าเดียวโดยไม่ตัดกลางแท็ก
 ReferencesErrors.SelectQuotationText	เลือกข้อความที่จะยกมาอ้างในเอกสารของฉบับแก้ไขที่อยู่ในลำดับการอ่าน โดยไม่ตัดกลางแท็ก
+ReferencesErrors.UnsupportedCitationLibraryVersion	โครงการนี้มีข้อมูลการอ้างอิงจาก BookProof รุ่นใหม่กว่า (รูปแบบ {0} รุ่นนี้อ่านได้ถึง {1}) เพื่อปกป้องข้อมูลนั้น โครงการจึงไม่ถูกเปิดหรือเปลี่ยนแปลง โปรดเปิดใน BookProof รุ่นใหม่กว่า
 ReferencesErrors.UnsupportedReferenceSystemsVersion	ระบบการอ้างอิงของโครงการใช้รูปแบบเวอร์ชัน {0} แต่ BookProof นี้อ่านเวอร์ชัน {1} เปิดโครงการใน BookProof ที่ใหม่กว่า
 ReferencesErrors.ReferenceParallelSameWork	ข้อความคู่ขนานเชื่อมข้อความของผลงานสองชิ้นที่ต่างกัน สำหรับสองแบบแผนของผลงานเดียวกัน ให้ยืนยันความสอดคล้องแทน
 ReviewEngineErrors.ReviewBatchIsStale	ชุดตรวจทานที่อนุมัติเปลี่ยนไปแล้ว แสดงตัวอย่างขอบเขตปัจจุบันอีกครั้ง
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	ไม่สามารถเข้าถึ�
 ZoteroUiText.ZoteroConnect	เชื่อมต่อ
 ZoteroUiText.ZoteroDisconnect	ยกเลิกการเชื่อมต่อ
 ZoteroUiText.ZoteroCheckAgain	ตรวจสอบอีกครั้ง
+ZoteroUiText.ZoteroFieldAccessDate	วันที่เข้าถึง
+ZoteroUiText.ZoteroFieldIssue	ฉบับที่
+ZoteroUiText.ZoteroFieldPages	หน้า
+ZoteroUiText.ZoteroFieldPublisher	สำนักพิมพ์
+ZoteroUiText.ZoteroFieldPublisherPlace	สถานที่พิมพ์
+ZoteroUiText.ZoteroFieldSeries	ชุดหนังสือ
+ZoteroUiText.ZoteroFieldSeriesNumber	ลำดับในชุด
+ZoteroUiText.ZoteroFieldVolume	เล่ม
 ZoteroUiText.ZoteroStatusChecking	กำลังค้นหา Zotero บนคอมพิวเตอร์เครื่องนี้…
 ZoteroUiText.ZoteroStatusAvailable	Zotero กำลังทำงานและอ่านไลบรารีได้
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ไม่ได้ทำงานอยู่บนคอมพิวเตอร์เครื่องนี้

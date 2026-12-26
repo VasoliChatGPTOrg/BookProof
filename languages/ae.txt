@@ -3398,6 +3398,7 @@ ReferenceUiText.CitationStylePreviewNoBibliography	Imaṱ paēsō naēcīm nask�
 ReferenceUiText.CitationStylePreviewFailed	Parō.darəštiš nōiṱ tauuaiti taštə̄e: {0}
 ReferenceUiText.CitationStyleUse	Paēsō yujiia
 ReferenceUiText.CitationStyleChanged	Kairiiehe upaoxtōiš paēsō nūrəm {0} asti. Upaoxtinąm mąθrō ahmi naske nōiṱ uruuaēštō.
+ReferenceUiText.ReferenceImportCompletes	Iδa asti apa frasrūtōiš saŋhaiiå, haca nipištāṱ pərənəm kərənuiiāṱ: {0}.
 ReferenceUiText.RefreshCitationsIntro	BookProof frataštā̊ upaoxtīš frataštəmca naskō.hąmārəm bitīm {0} ({1}) tašaiti, naskahe nūrəm framərətōiš rāšta, yaθa aēšąm māra, gātauuō yārahe pasca.vacā̊sca naskəm haxšəṇte. Haṇbastanąm upaoxtinąm mąθrō vīrāstā̊sca frataštā̊ upaoxtaiiō yaθa nipixšta hištəṇti. Naēciṱ uruuaēsaite vīspəm ā ahmāṱ yaṱ paitinauuaiiəm vərəziiāhi, yaṱ aēuuəm gāma asti.
 ReferenceUiText.RefreshCitationsSummary	Uruuaēsa: {0}; nipixšta: {1}.
 ReferenceUiText.RefreshCitationsUpToDate	Frataštā̊ upaoxtaiiō naskō.hąmārasca haδa kairiiehe paēsaŋha naskaheca framərətōiš rāšti haṇjasəṇti.
@@ -3726,6 +3727,7 @@ ReferencesErrors.ReferenceSchemeUnavailable	Yaoxštiš nōiṱ nūrəm ahmi kair
 ReferencesErrors.ReferenceSystemsChanged	Paitidaēsahe yaoxštaiiō uruuaēštā̊. Bitīm dīš vīšāiia, bitīm yātaiia.
 ReferencesErrors.SelectExistingCitationText	Upaoxtōiš mąθrəm aṇtarə aēuuąm vacastaštīm gəuruuaiia, upadaxštəm nōiṱ vībaxtəm.
 ReferencesErrors.SelectQuotationText	Upaoxtə̄e mąθrəm vīrāstahe nipixšte framərətōiš rāštōiš gəuruuaiia, upadaxštəm nōiṱ vībaxtəm.
+ReferencesErrors.UnsupportedCitationLibraryVersion	Aēša kairiš yazamnanąm dąm nauuatarahe BookProof dāraiieiti (kərp {0}; aēša vaēδa {1} paiti framarəiti). Ahe dąmanō pāθrāi kairiš nōiṱ vīsta nōiṱ varšta. Nauuatare BookProof dim vīsa.
 ReferencesErrors.UnsupportedReferenceSystemsVersion	Kairiiehe paitidaēsahe yaoxštaiiō frakərətīm {0} dāraiieiṇti; aēm BookProof frakərətīm {1} framaraiti. Kairīm nauuiiahi BookProof vīšāiia.
 ReferencesErrors.ReferenceParallelSameWork	Haδō.karšō mąθrō.baγā̊ duuaiiā̊ vī ainiiaiiā̊ taštaiiā̊ hąmyujiieiti. Duuaēibiia yaoxštibiia aēuuahe taštahe hamō.daēsəm haiθiiaiia.
 ReviewEngineErrors.ReviewBatchIsStale	Paitizaṇta vąθβa uruuaēšta. Hē nūrəm aṇtarə.gātə̄uš parō.darəštīm bitīm vīšāiia.
@@ -5330,6 +5332,14 @@ ZoteroErrors.ZoteroWebUnreachable	Auui Zotero web API nōiṱ tauuaiti gaṇtə�
 ZoteroUiText.ZoteroConnect	Hąmyujiia
 ZoteroUiText.ZoteroDisconnect	Vīyujiia
 ZoteroUiText.ZoteroCheckAgain	Bitīm paitipərəsa
+ZoteroUiText.ZoteroFieldAccessDate	aiiarə aiβi.jasōiš
+ZoteroUiText.ZoteroFieldIssue	baγa
+ZoteroUiText.ZoteroFieldPages	varəka
+ZoteroUiText.ZoteroFieldPublisher	frasrāuuaiiąs
+ZoteroUiText.ZoteroFieldPublisherPlace	frasrūtōiš asah
+ZoteroUiText.ZoteroFieldSeries	naskō.rasma
+ZoteroUiText.ZoteroFieldSeriesNumber	hąxtiš naskō.rasmahe
+ZoteroUiText.ZoteroFieldVolume	naskō.baγa
 ZoteroUiText.ZoteroStatusChecking	Zotero ahmi zaiie isiieite…
 ZoteroUiText.ZoteroStatusAvailable	Zotero tacaiti, hē naskō.stānəm tauuaiti framərətə̄e.
 ZoteroUiText.ZoteroStatusNotRunning	Zotero ahmi zaiie nōiṱ tacaiti.
