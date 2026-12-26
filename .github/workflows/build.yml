@@ -133,7 +133,7 @@ jobs:
           script: require('./scripts/module-plan.cjs').prepare(core)
       - name: Restore previously inspected archives
         if: ${{ !inputs.rebuild_modules }}
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/module-cache/*.nupkg*
           key: bookproof-batch-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -164,7 +164,7 @@ jobs:
           if-no-files-found: error
           overwrite: true
       - name: Restore the last complete package plan for comparison
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/last-composition.json
           key: bookproof-plan-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -632,7 +632,7 @@ jobs:
           merge-multiple: true
       - name: Retain independently verified archives even after a partial run
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request' && fromJSON(needs.prepare.outputs.schedule).count > 0
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/module-cache/*.nupkg*
           key: bookproof-batch-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -695,7 +695,7 @@ jobs:
               JSON.parse(process.env.SNAPSHOT), lock, context.sha);
       - name: Retain the comparison baseline for the next batch
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/last-composition.json
           key: bookproof-plan-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -763,7 +763,7 @@ jobs:
       - name: Restore exact verified contract-test evidence
         id: contract-cache
         if: ${{ !inputs.rebuild_modules }}
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/contract-reports/${{ matrix.contract.id }}
           key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
@@ -855,7 +855,7 @@ jobs:
           if-no-files-found: error
       - name: Save passing contract evidence
         if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/contract-reports/${{ matrix.contract.id }}
           key: bookproof-contract-v3-${{ steps.contract-key.outputs.key }}
@@ -1550,7 +1550,7 @@ jobs:
           fi
           echo "prefix=inspectcode-2026.3.0.2-v3-$INPUT_HASH-$PACKAGE_HASH-" >> "$GITHUB_OUTPUT"
       - name: Restore the inspection caches
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/inspectcode-caches
           key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
@@ -1569,7 +1569,7 @@ jobs:
           "$RUNNER_TEMP/resharper/jb" inspectcode "${{ needs.prepare.outputs.solution }}" --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --caches-home="$RUNNER_TEMP/inspectcode-caches" --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
       - name: Save the inspection caches
         if: ${{ always() && steps.inspect.outcome != 'skipped' }}
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/inspectcode-caches
           key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}

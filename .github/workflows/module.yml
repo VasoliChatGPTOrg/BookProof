@@ -55,7 +55,7 @@ jobs:
           script: require('./scripts/module-worker.cjs').current().key(core)
       - name: Restore this module's package and receipt
         if: ${{ !inputs.rebuild_modules }}
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/module-cache
           key: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -91,7 +91,7 @@ jobs:
       - name: Restore scoped inspection and symbol index
         id: semantic
         if: ${{ !inputs.rebuild_modules && steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name == 'push' }}
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/semantic-cache
           key: bookproof-symbols-v1-${{ inputs.module }}-lookup
@@ -161,13 +161,13 @@ jobs:
           if-no-files-found: error
       - name: Cache the tested package for later runs
         if: steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/module-cache
           key: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Cache verified scoped analysis
         if: steps.worker.outputs.semantic != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/semantic-cache
           key: ${{ steps.worker.outputs.semantic }}
