@@ -99,6 +99,13 @@ function inventory(jobs, sha, load, cached) {
 
 const historical = sha => JSON.parse(execFileSync('git', ['show', sha + ':build/modules.json'], {encoding: 'utf8'}));
 const states = {Passed: 'built', 'Verified cache': 'reused', 'No fresh evidence': 'unknown'};
+function retestReceipt(pages, owner, job) {
+  if (pages.length !== 1 || !Array.isArray(pages[0].decisions)) return false;
+  const [row, duplicate] = pages[0].decisions.filter(item => item.owner === owner);
+  return !duplicate && row?.head === job.head_sha && row?.build === 'skip' &&
+    row.inspect === 'skip' && row.qodana === 'skip' && row.reason === 'verified binary with fresh tests';
+}
+
 function report(pages, options = {}, load = historical) {
   const cached = preparation(pages);
   const jobs = matrix(pages, cached);
@@ -110,7 +117,8 @@ function report(pages, options = {}, load = historical) {
     const outcomeName = job.conclusion ? states[outcome(job)] ?? job.conclusion : 'unfinished';
     const file = options.logs && join(options.logs, job.id + '.log');
     const records = !['reused', 'skipped', 'unfinished'].includes(outcomeName) && file && existsSync(file) ? events(read(file), owner) : [];
-    const state = outcomeName === 'built' && verifiesBinary(records) && complete(records) ? 'retested' : outcomeName;
+    const retested = records.length ? verifiesBinary(records) && complete(records) : retestReceipt(pages, owner, job);
+    const state = outcomeName === 'built' && retested ? 'retested' : outcomeName;
     counts.set(state, (counts.get(state) ?? 0) + 1);
     const url = 'https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/' + job.run_id + '/job/' + job.id;
     const link = '[' + owner + '](' + url + ')';

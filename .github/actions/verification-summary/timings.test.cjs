@@ -22,6 +22,21 @@ function reused(id) {
   return result;
 }
 
+// #703. Checks 2714 retested UI without a source build. Phase logs are optional in the download.
+test('a successful worker with a unique matching binary retest receipt is counted without phase logs', () => {
+  const pages = page(job(1), job(2), {...job(3), conclusion: 'failure'});
+  const receipt = {owner: owner(1), head: 'a'.repeat(40), build: 'skip', inspect: 'skip', qodana: 'skip',
+    reason: 'verified binary with fresh tests'};
+  pages[0].decisions = [receipt, {...receipt, owner: owner(3)}];
+  assert.match(report(pages), /1 built, 1 failure, 1 retested/);
+  assert.match(report(pages), /Missing or partial phase data for BookProof.Module.M1/);
+  for (const rows of [[receipt, receipt], [{...receipt, head: 'b'.repeat(40)}],
+    [{...receipt, build: 'run'}], [{...receipt, reason: 'verified package'}]]) {
+    pages[0].decisions = rows;
+    assert.doesNotMatch(report(pages), /retested/);
+  }
+});
+
 // #670. Compare only the attempt and registry that produced the jobs. No skipped or incomplete cache evidence.
 test('owner evidence distinguishes historical registry, missing jobs and unpublished packages', () => {
   const registry = {modules: [1, 2, 3, 4].map(id => ({id: owner(id)})),
