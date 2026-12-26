@@ -97,25 +97,9 @@ internal static class CompilerIndex
             fallback.Add( "additional files or XAML" );
         }
 
-        var metadata = new List<MetadataReference>();
-        foreach ( var reference in arguments.MetadataReferences )
-        {
-            var path = Path.GetFullPath( reference.Reference, project );
-            var file = Path.GetFileName( path );
-            var hash = PackageVerifier.Hash( path );
-            context.Append( '\0' ).Append( file ).Append( '\0' ).Append( reference.Properties.Kind )
-                .Append( reference.Properties.EmbedInteropTypes ).AppendJoin( ',', reference.Properties.Aliases ).Append( '\0' );
-            if ( references.TryGetValue( file, out var proof ) && proof.Implementation == hash
-                && proof.Contract.Length == 64 && proof.Contract.All( char.IsAsciiHexDigitLower ) )
-            {
-                context.Append( "ref:" ).Append( proof.Contract );
-            }
-            else
-            {
-                context.Append( "exact:" ).Append( hash );
-            }
-            metadata.Add( MetadataReference.CreateFromFile( path, reference.Properties ) );
-        }
+        var metadata = arguments.MetadataReferences.Select( reference =>
+            MetadataReference.CreateFromFile( Path.GetFullPath( reference.Reference, project ), reference.Properties ) ).ToArray();
+        var sourceContext = new StringBuilder();
         var sources = arguments.SourceFiles.Select( file => file.Path ).ToList();
         if ( files.Length > 0 && !catalogs )
         {
@@ -130,12 +114,40 @@ internal static class CompilerIndex
             var tree = CSharpSyntaxTree.ParseText( File.ReadAllText( path ), arguments.ParseOptions, path );
             trees.Add( tree );
             var assemblyInfo = Path.GetDirectoryName( path ) == generatedDirectory && path.EndsWith( ".AssemblyInfo.cs", StringComparison.Ordinal );
-            context.Append( '\0' ).Append( path ).Append( '\0' ).Append( assemblyInfo
+            sourceContext.Append( '\0' ).Append( path ).Append( '\0' ).Append( assemblyInfo
                 ? InspectionMetadata.Source( tree, revision ) : PackageVerifier.Hash( path ) );
         }
         var compilation = CSharpCompilation.Create( arguments.CompilationName, trees, metadata, arguments.CompilationOptions );
-        return compilation.GetDiagnostics().Any( diagnostic => diagnostic.Severity == DiagnosticSeverity.Error )
-            ? throw new InvalidDataException( "Could not reproduce the compiler model" )
-            : SymbolIndex.Create( compilation, SymbolIndex.Hash( context.ToString() ), fallback );
+        var diagnostics = compilation.GetDiagnostics();
+        if ( diagnostics.Any( diagnostic => diagnostic.Severity == DiagnosticSeverity.Error ) )
+        {
+            throw new InvalidDataException( "Could not reproduce the compiler model" );
+        }
+        // #703, run 2704. Bind every reference before deciding whether its contract affected this consumer.
+        // Keep exact inputs for unknown binaries and require a clean model on both sides of an unused hit.
+        var used = fallback.Count == 0 && !diagnostics.Any( diagnostic => diagnostic.Severity == DiagnosticSeverity.Warning )
+            ? compilation.GetUsedAssemblyReferences().ToHashSet() : null;
+        foreach ( var reference in metadata )
+        {
+            var path = reference.FilePath!;
+            var file = Path.GetFileName( path );
+            var hash = PackageVerifier.Hash( path );
+            context.Append( '\0' ).Append( file ).Append( '\0' ).Append( reference.Properties.Kind )
+                .Append( reference.Properties.EmbedInteropTypes ).AppendJoin( ',', reference.Properties.Aliases ).Append( '\0' );
+            if ( !references.TryGetValue( file, out var proof ) || proof.Implementation != hash
+                || proof.Contract.Length != 64 || !proof.Contract.All( char.IsAsciiHexDigitLower ) )
+            {
+                context.Append( "exact:" ).Append( hash );
+            }
+            else if ( used is not null && !used.Contains( reference ) && compilation.GetAssemblyOrModuleSymbol( reference ) is IAssemblySymbol assembly )
+            {
+                context.Append( "unused:" ).Append( assembly.Identity );
+            }
+            else
+            {
+                context.Append( "ref:" ).Append( proof.Contract );
+            }
+        }
+        return SymbolIndex.Create( compilation, SymbolIndex.Hash( context.Append( sourceContext ).ToString() ), fallback );
     }
 }

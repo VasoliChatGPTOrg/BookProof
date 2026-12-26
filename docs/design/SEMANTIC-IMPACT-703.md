@@ -16,8 +16,12 @@ publishing decisions are unchanged.
    The compiler context adds the compiler identity, options, source, analyzer and configuration bytes, references
    and aliases. A reference can use SDK reference metadata only when the implementation in the verified upstream
    archive matches both the producer output and the resolved compiler input by SHA-256. Other references use exact
-   content hashes. This includes unsupported package layouts. The metadata comparison covers all reference declarations,
-   so adding an overload invalidates inspection even when old edges did not mention it.
+   content hashes. This includes unsupported package layouts. After binding against every current reference without
+   warnings or errors, Roslyn's `GetUsedAssemblyReferences` distinguishes unused verified assemblies. Their identity,
+   file name and aliases stay in the inspection key. A change from unused to used (including a better extension
+   overload) replaces that marker with the full contract hash. Older receipts have no unused marker, so they cannot
+   provide an unused hit. The indexer pin preserves existing package identities. This optimization applies only
+   after compiler replay and does not authorize binary reuse, skip runtime tests or change any package receipt.
 4. Only the analysis fingerprint normalizes the reference MVID and the SDK informational version's exact Git suffix.
    Files, assembly versions, NuGet provenance and verification receipts retain their original values. Missing compiler
    inputs, failed binding, detected reflection or dynamic dispatch, XAML and unrecognized generated or additional files prevent reuse.

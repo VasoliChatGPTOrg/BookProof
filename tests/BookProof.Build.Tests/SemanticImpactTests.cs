@@ -245,14 +245,57 @@ public sealed class SemanticImpactTests
                 cancellationToken: cancellation );
             return Emit( CSharpCompilation.Create( "Client", [ client ], [ core, reference ], options ) );
         }
+    }
 
-        byte[] Emit( CSharpCompilation compilation )
+    // #703, run 2704. An unchanged consumer must bind against both versions. An unused verified reference
+    // can change independently, but a consumed constant, a missing proof or a compiler error cannot.
+    [ Fact ]
+    public void OnlyUnusedVerifiedReferencesCanChangeWithoutInvalidatingSourceInspection()
+    {
+        var directory = Directory.CreateTempSubdirectory();
+        try
         {
-            using var stream = new MemoryStream();
-            var result = compilation.Emit( stream, cancellationToken: cancellation );
-            Assert.True( result.Success, string.Join( Environment.NewLine, result.Diagnostics ) );
-            return stream.ToArray();
+            var path = directory.FullName;
+            var file = Path.Combine( path, "Producer.dll" );
+            File.WriteAllLines( Path.Combine( path, "compiler.rsp" ),
+                [ "/target:library", "/out:Consumer.dll", $"/reference:{CoreLibraryPath}", $"/reference:{file}", "Consumer.cs" ] );
+            const string unused = "public class Consumer {}";
+            const string used = "public class Consumer { public int Read() => Api.Value; }";
+            const string overload = "public static class Local { public static int Read(this object item) => 0; public static int Call() => (1).Read(); }";
+            Assert.Equal( Read( unused, 1 ), Read( unused, 2 ) );
+            Assert.NotEqual( Read( used, 1 ), Read( used, 2 ) );
+            Assert.NotEqual( Read( overload, 1 ), Read( overload, 1, extra: "public static int Read(this int item) => item;" ) );
+            Assert.NotEqual( Read( unused, 1, false ), Read( unused, 2, false ) );
+            Assert.Throws<InvalidDataException>( () => Read( "public class Consumer : Missing {}", 1 ) );
+
+            string Read( string consumer, int value, bool verified = true, string extra = "" )
+            {
+                var source = CSharpSyntaxTree.ParseText( $"public static class Api {{ public const int Value = {value}; {extra} }}",
+                    cancellationToken: TestContext.Current.CancellationToken );
+                var producer = CSharpCompilation.Create( "Producer", [ source ], [ MetadataReference.CreateFromFile( CoreLibraryPath ) ],
+                    new CSharpCompilationOptions( OutputKind.DynamicallyLinkedLibrary, deterministic: true ) );
+                File.WriteAllBytes( file, Emit( producer ) );
+                File.WriteAllText( Path.Combine( path, "Consumer.cs" ), consumer );
+                var proofs = new Dictionary<string, ReferenceProof>( StringComparer.Ordinal );
+                if ( verified )
+                {
+                    proofs.Add( "Producer.dll", new( "Producer.dll", PackageVerifier.Hash( file ), InspectionMetadata.Reference( file, string.Empty ) ) );
+                }
+                return CompilerIndex.Read( path, path, proofs, string.Empty ).Context;
+            }
         }
+        finally
+        {
+            directory.Delete( true );
+        }
+    }
+
+    private static byte[] Emit( CSharpCompilation compilation )
+    {
+        using var stream = new MemoryStream();
+        var result = compilation.Emit( stream, cancellationToken: TestContext.Current.CancellationToken );
+        Assert.True( result.Success, string.Join( Environment.NewLine, result.Diagnostics ) );
+        return stream.ToArray();
     }
 
     private static SymbolIndex Index( string source ) => SymbolIndex.Create( CSharpCompilation.Create( "Sample",
