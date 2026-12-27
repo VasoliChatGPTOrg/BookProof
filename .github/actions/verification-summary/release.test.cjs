@@ -126,7 +126,9 @@ test('application comparison binds each product to its own revision, lock, targe
   const folder = join(root, 'BookProof-Full-release-composition');
   await mkdir(folder);
   await writeFile(join(root, 'composition.lock.json'), lock);
-  const read = () => applicationEvidence(root, context.sha, packages, 'https://github.com/owner/BookProof');
+  const {recordOrigin} = require('./downloads.cjs');
+  const prepare = {run_id: 100, run_attempt: 1, head_sha: context.sha};
+  const read = () => applicationEvidence(root, prepare, packages, 'https://github.com/owner/BookProof');
   async function build(product) {
     for (const [key, item] of manifests) {
       Object.assign(item, {version: product, commit: context.sha, composition_sha256: hash('sha256', lock), dotnet_sdk: '11.0.101'});
@@ -135,8 +137,27 @@ test('application comparison binds each product to its own revision, lock, targe
     await record({context, core: {summary}}, product, folder);
   }
   await build(version);
+  // #703. Reusing the same product inventory for both runs must fail even at identical HEAD.
+  assert.throws(read, /missing application Checks attempt/);
+  const origin = {id: 100, run_number: 4, run_attempt: 1, head_sha: context.sha};
+  await assert.rejects(recordOrigin({...origin, run_attempt: 0}, folder), /Missing Checks/);
+  await recordOrigin(origin, folder);
+  assert.throws(read, /checksums/);
+  await build(version);
   const first = read();
+  prepare.run_attempt++;
+  assert.throws(read, /Checks attempt/);
+  prepare.run_attempt--;
+  prepare.run_id++;
+  assert.throws(read, /Checks attempt/);
+  await recordOrigin({...origin, id: 101, run_number: 5}, folder);
+  await build(version);
+  assert.throws(read, /Wrong build/);
   context.sha = 'c'.repeat(40);
+  prepare.head_sha = context.sha;
+  assert.throws(read, /Checks attempt/);
+  await recordOrigin({...origin, id: 101, run_number: 5, head_sha: context.sha}, folder);
+  await record({context: {...context, sha: commit}, core: {summary}}, version, folder);
   assert.throws(read, /Wrong product or source/);
   await rm(join(folder, 'BookProof-' + version + '-Full-modules.cdx.json'));
   await build('1.2.3.5');

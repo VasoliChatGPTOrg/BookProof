@@ -308,17 +308,22 @@ function compareFeeds(before, after) {
 }
 
 // #703. Bind the application inventory to this run before comparing across product versions.
-function applicationEvidence(root, commit, packages, repository = 'https://github.com/VasoliChatGPTOrg/BookProof') {
+function applicationEvidence(root, prepare, packages, repository = 'https://github.com/VasoliChatGPTOrg/BookProof') {
+  const commit = prepare.head_sha;
   const {components, inventory} = require('../.github/actions/verification-summary/release.cjs');
   const folder = join(root, 'BookProof-Full-release-composition');
   const lock = createHash('sha256').update(readFileSync(join(root, 'composition.lock.json'))).digest('hex');
   const files = readdirSync(folder).filter(name => name.endsWith('.json')).sort();
   const sums = [], manifests = new Map(), platforms = new Map();
-  let bom, version;
+  let bom, version, origin;
   for (const name of files) {
     const bytes = readFileSync(join(folder, name));
     sums.push(createHash('sha256').update(bytes).digest('hex') + '  ' + name);
     const item = JSON.parse(bytes);
+    if (name === 'checks-origin.json') {
+      origin = item;
+      continue;
+    }
     const target = /^BookProof-Full-(.+)\.json$/.exec(name)?.[1];
     if (!target) {
       version = item.metadata?.component?.version;
@@ -333,7 +338,12 @@ function applicationEvidence(root, commit, packages, repository = 'https://githu
   }
   if (!bom || read(join(folder, 'SHA256SUMS')).trimEnd() !== sums.join('\n'))
     throw new Error('Missing inventory or inconsistent application checksums');
+  // #703. Identical module feeds and commits can belong to different Checks attempts.
+  if (!origin || origin.head_sha !== commit || origin.id !== prepare.run_id || origin.run_attempt !== prepare.run_attempt ||
+      ![origin.id, origin.run_number, origin.run_attempt].every(value => Number.isSafeInteger(value) && value > 0))
+    throw new Error('Wrong or missing application Checks attempt');
   const entries = components(manifests, version, commit);
+  require('../.github/actions/verification-summary/downloads.cjs').version(origin, manifests.get('Browser'));
   if (entries.length !== packages.size || entries.some(entry => {
     const locked = packages.get(entry.id);
     return !locked || ['version', 'source_commit', 'sha256'].some(key => entry[key] !== locked[key]);
@@ -421,7 +431,7 @@ if (require.main === module) {
         const root = dirname(path), head = prepare.head_sha;
         const plan = snapshot(process.cwd(), head);
         const packages = composition(root, plan);
-        return {plan, packages, applications: values.applications && applicationEvidence(root, head, packages)};
+        return {plan, packages, applications: values.applications && applicationEvidence(root, prepare, packages)};
       };
       const before = feed(values.baseline, baseline), after = feed(positionals[0], pages[0]);
       console.log(compareFeeds(before.packages, after.packages));

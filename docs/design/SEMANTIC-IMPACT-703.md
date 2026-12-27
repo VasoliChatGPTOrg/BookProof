@@ -173,8 +173,10 @@ For each side, extract the associated Applications artifact into
 `BookProof-Full-release-composition/` beside its lock. The checker verifies SHA256SUMS,
 the source revision, the lock digest and the modules for each runtime. It reconstructs
 the CycloneDX inventory from the manifests before comparing SDKs, targets, package
-versions, hashes and provenance across builds. Product versions may differ. Matching
-inputs do not establish identical application binaries or device behavior.
+versions, hashes and provenance across builds. Product versions may differ. The checksummed `checks-origin.json` must identify the same Checks
+run, attempt and commit as preparation, with a run number matching the product version.
+Older inventories lack that evidence and cannot establish application parity.
+Matching inputs do not establish identical application binaries or device behavior.
 
 Add `--trx` to compare the integration test reports in the same invocation. Extract
 each TRX artifact into a directory named after the artifact beside its lock. Use
