@@ -249,3 +249,33 @@ test('feed comparison checks bytes, plans, producer revisions and indirect depen
   writeFileSync(join(root, 'feed', rows[0].package), 'altered');
   assert.throws(() => verify(rows), /mismatch for BookProof.Module.M1/);
 });
+
+// #703. Checks 2732 and 2733 report dated Qodana runs and CodeQL rules in extensions.
+test('integrated parity needs all three healthy reports and matching analyzer and query identities', t => {
+  const {compareSarif} = require('../../../scripts/module-timings.cjs');
+  const full = mkdtempSync(join(tmpdir(), 'sarif-'));
+  t.after(() => rmSync(full, {recursive: true, force: true}));
+  const warm = join(full, 'warm');
+  mkdirSync(warm);
+  function save(root, file, name, extensions = [], results = []) {
+    const tool = {driver: {name, version: '1'}, extensions};
+    writeFileSync(join(root, file), JSON.stringify({version: '2.1.0', runs: [{tool, results}]}));
+  }
+  const pack = {name: 'queries', semanticVersion: '1.2.3', rules: [{id: 'a'}, {id: 'b'}]};
+  for (const root of [full, warm]) {
+    save(root, 'inspectcode.sarif', 'InspectCode');
+    save(root, 'qodana.sarif.json', 'QDNET');
+  }
+  save(full, 'csharp.sarif', 'CodeQL', [pack]);
+  assert.throws(() => compareSarif(full, warm), /ENOENT/);
+  save(warm, 'csharp.sarif', 'CodeQL', [{...pack, rules: pack.rules.toReversed()}]);
+  assert.match(compareSarif(full, warm), /zero findings/);
+  for (const change of [{rules: [{id: 'a'}, {id: 'c'}]}, {semanticVersion: '1.2.4'}]) {
+    save(warm, 'csharp.sarif', 'CodeQL', [{...pack, ...change}]);
+    assert.throws(() => compareSarif(full, warm), /Different analyzer/);
+  }
+  save(warm, 'csharp.sarif', 'InspectCode');
+  assert.throws(() => compareSarif(full, warm), /Expected CodeQL/);
+  save(warm, 'csharp.sarif', 'CodeQL', [pack], [{level: 'note'}]);
+  assert.throws(() => compareSarif(full, warm), /Findings/);
+});

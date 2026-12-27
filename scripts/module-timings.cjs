@@ -3,6 +3,7 @@ const {execFileSync} = require('node:child_process');
 const {existsSync, readFileSync} = require('node:fs');
 const {dirname, join} = require('node:path');
 const {createHash} = require('node:crypto');
+const {analyze} = require('../.github/actions/verification-summary/sarif.cjs');
 const {snapshot} = require('./module-plan.cjs');
 const {isDeepStrictEqual, parseArgs} = require('node:util');
 const {suffix, timing, outcome, verifiedOwners} = require('../.github/actions/verification-summary/modules.cjs');
@@ -253,11 +254,34 @@ function compareFeeds(before, after) {
   return before.size + ' byte-identical module packages with matching provenance and tested dependencies.';
 }
 
+// #703. Compare reported rule identities, including CodeQL query packs, independently of run dates.
+function compareSarif(before, after) {
+  const component = ({name, version, semanticVersion, rules = []}) => {
+    if (!name || !(semanticVersion || version) || rules.some(rule => !rule.id))
+      throw new Error('Incomplete SARIF tool or rule identity');
+    return JSON.stringify([name, version, semanticVersion, rules.map(rule => rule.id).sort()]);
+  };
+  const tools = (root, file, expected) => {
+    const report = JSON.parse(read(join(root, file)));
+    if (analyze(report).results.length) throw new Error('Findings in ' + file);
+    return report.runs.map(({tool}) => {
+      if (tool.driver.name !== expected) throw new Error('Expected ' + expected + ' in ' + file);
+      return JSON.stringify([component(tool.driver), (tool.extensions ?? []).map(component).sort()]);
+    }).sort();
+  };
+  for (const [file, name] of [['inspectcode.sarif', 'InspectCode'], ['csharp.sarif', 'CodeQL'], ['qodana.sarif.json', 'QDNET']]) {
+    if (!isDeepStrictEqual(tools(before, file, name), tools(after, file, name)))
+      throw new Error('Different analyzer versions or reported rules in ' + file);
+  }
+  return 'InspectCode, CodeQL and Qodana: zero findings with matching tool versions and reported rules.';
+}
+
 if (require.main === module) {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
-    baseline: {type: 'string'}, feeds: {type: 'boolean'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
+    baseline: {type: 'string'}, feeds: {type: 'boolean'}, sarif: {type: 'boolean'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
   }});
   const pages = positionals.map(path => JSON.parse(read(path)));
+  if (values.sarif && !values.feeds) throw new Error('--sarif requires --feeds');
   if (values.feeds && !values.baseline) throw new Error('--feeds requires --baseline');
   if (values.baseline) {
     if (pages.length !== 1) throw new Error('Compare exactly two module evidence artifacts');
@@ -269,8 +293,9 @@ if (require.main === module) {
         return composition(dirname(path), snapshot(process.cwd(), prepare.head_sha));
       };
       console.log(compareFeeds(feed(values.baseline, baseline), feed(positionals[0], pages[0])));
+      if (values.sarif) console.log(compareSarif(dirname(values.baseline), dirname(positionals[0])));
     }
   }
   console.log(report(pages, values));
 }
-module.exports = {composition, compareFeeds, compareBatches, complete, events, matrix, measure, report};
+module.exports = {compareSarif, composition, compareFeeds, compareBatches, complete, events, matrix, measure, report};

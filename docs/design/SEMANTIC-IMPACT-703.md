@@ -113,3 +113,11 @@ plan, archive bytes and transitive tested dependency hashes. The comparison reje
 difference, including a different producer commit. Use plain `--baseline` for timing across
 different inputs. Matching feeds establish package parity only. Check the separate SARIF, TRX
 and application results before concluding that the entire pipeline was equivalent.
+
+Add `--sarif` to the feed comparison to check integrated analyzer results. Beside each
+lock place `inspectcode.sarif` from `inspectcode-sarif`, `csharp.sarif` from
+`codeql-sarif` and the root `qodana.sarif.json` from the nested `qodana-report.zip`.
+Use artifacts from the corresponding run. Both sides must have zero results and matching
+driver and extension versions and reported rule IDs, independent of order and run date.
+This checks the reports provided. It cannot establish which rules an analyzer omitted
+from both reports or replace the TRX and application comparisons.
