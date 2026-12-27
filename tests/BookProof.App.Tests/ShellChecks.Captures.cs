@@ -5,6 +5,41 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
+    // #709. The normal ribbon walk has no selected object. Capture actual Code contexts at
+    // the review width and the narrow width, keeping the source unchanged across tab switches.
+    internal void CaptureContextRibbons( GuiCaptureReport report )
+    {
+        var studio = OpenContextRibbonBook();
+        Execute( studio, "theme-light" );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Cell", 1 );
+        var source = code.Text;
+        Capture( StudioRibbonTab.Table );
+        Capture( StudioRibbonTab.Image, "Picture" );
+        Capture( StudioRibbonTab.Link, "Local link" );
+        Capture( StudioRibbonTab.Footnote, "Note content" );
+        Capture( StudioRibbonTab.Source, "Plain paragraph" );
+        Assert.Equal( source, code.Text );
+        studio.CloseTestSession();
+        return;
+
+        void Capture( StudioRibbonTab kind, string? marker = null )
+        {
+            if ( marker is not null )
+            {
+                Assert.Contains( marker, source, StringComparison.Ordinal );
+                code.CaretOffset = source.IndexOf( marker, StringComparison.Ordinal ) + 1;
+                Dispatcher.UIThread.RunJobs();
+            }
+            SelectRibbonPage( studio, kind );
+            foreach ( var ( size, width ) in CaptureWidths.Where( item => item.Name is "normal" or "narrow" ) )
+            {
+                ResizeStudio( studio, width );
+                Assert.Same( RibbonTab( studio, kind ), studio.Ribbon.SelectedItem );
+                report.Add( studio, "context-" + kind.ToString().ToLowerInvariant() + "-light-" + size, "ribbon-tab", "light" );
+            }
+        }
+    }
+
     // Issue #470 (shared contextual validation ribbon; real screenshots per #399): the ribbon captures, which render the
     // Compare tab in the comparison workspace since 9745d4b7 (#354, #359), also render the Validation ribbon of Structure,
     // so a person can review it at every width.

@@ -99,16 +99,22 @@ public sealed partial class ShellChecks
         }
     }
 
+    // #709 reuses the #239 selection fixture for native contextual ribbon captures.
+    private StudioWindow OpenContextRibbonBook()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contexts</title></head><body>"
+            + "<table><tr><td>Cell</td></tr></table><p><img alt='Picture' src='image.png'/><a href='#note'>Local link</a></p>"
+            + "<aside id='note' role='doc-footnote'><p>Note content</p></aside><p>Plain paragraph</p></body></html>";
+        return OpenRevisionSource( source );
+    }
+
     // #239 (6d1fe247) selects real source objects. #647 keeps the selected Source tab after earlier
     // contextual tabs appear and disappear, in the same order no matter which object was visited first.
     [ AvaloniaFact( DisplayName = "Real source selections expose only the matching contextual tabs" ) ]
     public void RealSourceSelectionsExposeOnlyMatchingContextualTabs()
     {
         const string path = "book.xhtml";
-        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contexts</title></head><body>"
-            + "<table><tr><td>Cell</td></tr></table><p><img alt='Picture' src='image.png'/><a href='#note'>Local link</a></p>"
-            + "<aside id='note' role='doc-footnote'><p>Note content</p></aside><p>Plain paragraph</p></body></html>";
-        var studio = OpenRevisionSource( source );
+        var studio = OpenContextRibbonBook();
         var code = PlaceCodeCaret( studio, BookSide.Revision, path, "Cell", 1 );
         var openedSource = code.Text;
         Assert.True( Has( StudioRibbonTab.Source ) && Has( StudioRibbonTab.Table ) );
