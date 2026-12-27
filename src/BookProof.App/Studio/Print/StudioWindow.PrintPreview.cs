@@ -41,12 +41,9 @@ public sealed partial class StudioWindow
                 return;
 
             var count = columns.ColumnDefinitions.Count;
-            foreach ( var child in columns.Children )
+            foreach ( var child in columns.Children.Where( control => control != pane ) )
             {
-                if ( child != pane )
-                {
-                    child.IsVisible = _showPrintEditor;
-                }
+                child.IsVisible = _showPrintEditor;
             }
 
             Grid.SetColumn( pane, _showPrintEditor ? count - 1 : 0 );
