@@ -2,6 +2,7 @@
 // workspace starts, stays on its own origin and reacts to input.
 //
 //   node tests/browser/smoke.mjs <site directory> [<screenshot directory>]
+import { runEngines } from './engines.mjs';
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -91,28 +92,13 @@ const results = [
 const requestedEngines = new Set((process.env.BOOKPROOF_BROWSER_ENGINES ?? 'chromium').split(' '));
 /** Runs one workflow in every requested engine, recording an unavailable, passed or failed run for each. */
 async function inEveryEngine(workflow, exercise) {
-    const runs = [];
-    for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
-        const label = workflow ? `${engine} ${workflow}` : engine;
-        if (!requestedEngines.has(engine)) {
-            const reason = `not installed by this job (BOOKPROOF_BROWSER_ENGINES=${[...requestedEngines].join(' ')})`;
-            runs.push({ engine, status: 'unavailable', reason });
-            console.log(`UNAVAILABLE ${label}: ${reason}`);
-            continue;
-        }
-        let browser;
-        try {
-            browser = await type.launch();
-            const result = await exercise(browser, engine);
-            runs.push({ status: 'passed', ...result });
-            console.log(`PASS ${label}: ${JSON.stringify(result)}`);
-        } catch (error) {
-            failures.push(`${label}: ${error.stack ?? error}`);
-            // #691: an assertion failure on an installed engine fails the job and keeps that engine's own diagnostics.
-            runs.push({ engine, status: 'failed', error: String(error.message ?? error) });
-        } finally {
-            await browser?.close();
-        }
+    const runs = await runEngines({ chromium, firefox, webkit }, requestedEngines, exercise);
+    for (const run of runs) {
+        const label = workflow ? `${run.engine} ${workflow}` : run.engine;
+        // #691. Every installed engine must pass. Keep all diagnostics even if a peer fails.
+        if (run.status === 'failed') failures.push(`${label}: ${run.error}`);
+        else if (run.status === 'unavailable') console.log(`UNAVAILABLE ${label}: ${run.reason}`);
+        else console.log(`PASS ${label}: ${JSON.stringify(run)}`);
     }
     return runs;
 }
