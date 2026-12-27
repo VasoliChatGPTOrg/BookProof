@@ -49,19 +49,22 @@ case "$*" in
     touch "$TMPDIR/home" ;;
   'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
   'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.smoke true')
+    [[ -f $TMPDIR/home ]] || exit 1
+    rm "$TMPDIR/home"
     if [[ $BOOKPROOF_SMOKE_TEST == cold-* ]]; then
       [[ ! -e $TMPDIR/launched ]] || exit 1
       touch "$TMPDIR/launched"
       printf 'Status: timeout\r\nLaunchState: UNKNOWN (-1)\r\nActivity: org.bookproof.app/.MainActivity\r\nWaitTime: 10056\r\nComplete\r\n'
       exit 0
     fi
-    if [[ ! -f $TMPDIR/home || $BOOKPROOF_SMOKE_TEST == 'launch-timeout' ]]; then
+    if [[ $BOOKPROOF_SMOKE_TEST == 'launch-timeout' ]]; then
       printf 'Status: timeout\n'
       exit 0
     fi
     printf 'Status: ok\n' ;;
   'shell am force-stop org.bookproof.app') touch "$TMPDIR/stopped" ;;
   'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.smokefiles true')
+    rm -f "$TMPDIR/home"
     printf files >"$TMPDIR/check"
     printf 'Status: ok\n' ;;
   'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.smokerestart true')
@@ -78,6 +81,11 @@ case "$*" in
     fi
     printf '42\n' ;;
   'shell dumpsys activity activities')
+    # #675, run 2754. HOME resumes the launcher until the next activity starts.
+    if [[ -f $TMPDIR/home ]]; then
+      printf "mResumedActivity: ActivityRecord{a1 u0 com.android.launcher3/.QuickstepLauncher}\n"
+      exit 0
+    fi
     if [[ $BOOKPROOF_SMOKE_TEST == cold-background && ! -e $TMPDIR/stopped ]] ||
        [[ $BOOKPROOF_SMOKE_TEST == restart-background && -e $TMPDIR/stopped ]]; then
       printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.OtherActivity}\n'
