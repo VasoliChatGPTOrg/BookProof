@@ -19,6 +19,7 @@ case "$*" in
   'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
   'shell getprop ro.build.version.sdk') printf '%s\r\n' "$BOOKPROOF_TEST_API" ;;
   'shell getprop ro.build.version.release') printf '%s\r\n' "$BOOKPROOF_TEST_RELEASE" ;;
+  'shell dumpsys meminfo org.bookproof.app') printf ' App Summary\r\n  TOTAL PSS:   612000   TOTAL RSS:   790000\r\n' ;;
   'shell getconf PAGE_SIZE') printf '%s\r\n' "$BOOKPROOF_TEST_PAGE_SIZE" ;;
   'shell cmd package list packages --user 0 com.google.android.gms')
     if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
@@ -191,6 +192,10 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   const {status, error, read, taps, report} = smoke(t, 'running');
   assert.equal(status, 0, error);
   assert.match(report, /^PASS Android 12 AOSP startup and document workflow/m);
+  // #708, acceptance 1. Both figures stand in the log and in the evidence.
+  for (const place of ['on screen', 'in the background']) {
+    assert.ok(read('memory.txt').includes(`Memory ${place}: TOTAL PSS: 612000 TOTAL RSS: 790000`));
+  }
   for (const file of ['sdk.log', 'avd.log']) assert.match(read(file), /system-images;android-31;default;x86_64/);
   assert.match(read('avd.log'), /--device pixel/);
   // #518. Leave the minimum AOSP configuration unchanged.

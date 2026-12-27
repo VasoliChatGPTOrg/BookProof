@@ -187,6 +187,16 @@ if ! grep -Fxq 'BookProof smoke completed.' "$output/workflow.txt"; then
 fi
 cat "$output/workflow.txt"
 
+# #708. Android ends the largest application in the background first. The figures are evidence and decide nothing.
+record_memory() { # <where the application is>
+    printf 'Memory %s: %s\n' "$1" "$(timeout 20 adb shell dumpsys meminfo "$package" | tr -d '\r' | grep 'TOTAL PSS' | xargs || true)" | tee -a "$output/memory.txt"
+}
+record_memory 'on screen'
+timeout 10 adb shell input keyevent KEYCODE_HOME
+# The application saves its work before it returns the memory that it no longer uses.
+sleep 10
+record_memory 'in the background'
+
 # #575, acceptance 3. The commands ask the pickers of the system, and this script answers them as a person does: it reads the
 # window and taps. The report of each run is read for its own process.
 window="$output/window.xml"
