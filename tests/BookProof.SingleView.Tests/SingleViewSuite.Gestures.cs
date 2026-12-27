@@ -40,6 +40,9 @@ internal sealed partial class SingleViewSuite
         Slide( view, Handle( view, StartHandle ), At( some + " words".Length ) - At( code.SelectionStart ) );
         Assert.Equal( " words", code.SelectedText );
 
+        // #573, #675 run 2743. The handle press can still be inside the platform's double-tap window.
+        var doubleTapTime = Application.Current!.PlatformSettings!.GetDoubleTapTime( PointerType.Touch );
+        await Task.Delay( doubleTapTime, TestContext.Current.CancellationToken );
         Tap( view, At( word ) );
         Assert.True( code is { SelectionLength: 0 } && code.CaretOffset == word, "A tap did not place the caret but selected '" + code.SelectedText + "'" );
         Slide( view, Handle( view ), At( some ) - At( word ) );
