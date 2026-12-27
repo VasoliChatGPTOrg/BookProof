@@ -11,6 +11,15 @@ final class PickerTests: XCTestCase {
         // The project first, then the exported EPUB. The picker names its button after what it does with the file.
         let confirm = app.buttons.matching(NSPredicate(format: "label IN {'Save', 'Move', 'Copy'}")).firstMatch
         tap(confirm, "save the project")
+        // #691, 2741. The compact save sheet starts one level above the folder
+        // that Open restores. Choose that folder explicitly before confirming.
+        if confirm.waitForExistence(timeout: 90) && app.frame.width < 600 {
+            let destination = app.cells.matching(NSPredicate(format: "label BEGINSWITH 'BookProof'")).firstMatch
+            if destination.waitForExistence(timeout: 10) && destination.isHittable {
+                destination.tap()
+                wait("exists == false", destination)
+            }
+        }
         tap(confirm, "save the exported EPUB")
         tap(exportedBook(), "open the exported EPUB")
         // A picker that only selects a file on the first tap has a button to open it.
@@ -36,8 +45,13 @@ final class PickerTests: XCTestCase {
 
         // #691, 2739 iPad. Back can land in Recents. On a phone Browse exposes the same locations.
         let browse = app.buttons["Browse"]
-        if browse.exists && browse.isHittable { browse.tap() }
         let local = app.cells.matching(NSPredicate(format: "label IN {'On My iPad', 'On My iPhone'}")).firstMatch
+        // #691, 2741 iPhone. The first tap restores the last directory. Tapping
+        // the selected Browse tab again goes to Locations.
+        if browse.exists && browse.isHittable {
+            if !browse.isSelected { browse.tap() }
+            if !local.waitForExistence(timeout: 5) && browse.isHittable { browse.tap() }
+        }
         if local.waitForExistence(timeout: 5) && local.isHittable {
             local.tap()
             if book.waitForExistence(timeout: 15) { return book }
