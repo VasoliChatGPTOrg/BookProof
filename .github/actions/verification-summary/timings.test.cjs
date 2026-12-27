@@ -279,3 +279,28 @@ test('integrated parity needs all three healthy reports and matching analyzer an
   save(warm, 'csharp.sarif', 'CodeQL', [pack], [{level: 'note'}]);
   assert.throws(() => compareSarif(full, warm), /Findings/);
 });
+
+// #703. Models returned invalid JSON in runs 2765 and 2770. Replay every producer once,
+// distinguishing test-only and upstream changes from an unsafe reuse after a local edit.
+test('producer replay separates identical plans, changed tests and dependency rebinds', () => {
+  const {replay} = require('../../../scripts/module-timings.cjs');
+  const sha = 'b'.repeat(40);
+  const head = 'c'.repeat(40);
+  const modules = [1, 2, 3, 4].map(i => ({id: owner(i), local: 'source', binary: 'binary', fingerprint: 'original'}));
+  const packages = new Map(modules.map(m => [m.id, {source_commit: sha}]));
+  packages.get(owner(4)).source_commit = head;
+  const current = {modules: [modules[3], modules[0], {...modules[1], fingerprint: 'new tests'},
+    {...modules[2], binary: 'new reference', fingerprint: 'updated'}]};
+  const reads = [];
+  const load = revision => {
+    reads.push(revision);
+    return {modules};
+  };
+  assert.deepEqual(replay(head, current, packages, load), {current: [owner(4)], identical: [owner(1)], tests: [owner(2)], dependencies: [owner(3)]});
+  assert.deepEqual(reads, [sha]);
+  assert.throws(() => replay(head, current, packages, () => ({modules: modules.slice(1)})), /Production inputs differ.*M1/);
+  current.modules[3].local = 'changed implementation';
+  assert.throws(() => replay(head, current, packages, load), /Production inputs differ.*M3/);
+  packages.get(owner(1)).source_commit = 'main';
+  assert.throws(() => replay(head, current, packages, load), /Missing producer.*M1/);
+});

@@ -101,6 +101,23 @@ an unrelated class. The list explains the inputs and never authorizes a cache hi
 * Keep #703 open for measured speedup, downstream use of persisted cross-module edges, broader per-tool policies and
   automated full-pipeline equivalence and timing reports. Additional checks need production evidence before adoption.
 
+### Replay package inputs after an advisory review
+
+Use the module evidence and verified composition artifacts from one successful module batch.
+Extract `module-evidence.json`, `composition.lock.json` and `feed/` into the same directory. From a
+checkout containing the batch and producer commits, run the following command.
+
+```sh
+node scripts/module-timings.cjs --replay batch/module-evidence.json
+```
+
+The report checks the batch inventory, lock, archive bytes and tested dependency hashes before
+comparing each module with its recorded source revision. A missing producer or a change to local
+production inputs fails the replay. The report separates packages from the current revision,
+identical earlier plans, test input changes and dependency changes. A source revision can predate
+a successful retest or a dependency rebind. For those cases, review the worker receipts separately.
+Replay does not grant cache hits, substitute for a model verdict or prove clean-build equivalence.
+
 ### Compare the verified package feeds
 
 Extract each run's module evidence and verified composition into its own directory with

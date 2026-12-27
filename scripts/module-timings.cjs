@@ -247,6 +247,42 @@ function composition(root, plan) {
   return packages;
 }
 
+// #703. A binary's source revision can predate the tests or dependency versions in its receipt.
+// Reconstruct the local inputs independently of the advisory model's prediction.
+function replay(head, plan, packages, load) {
+  const producers = new Map();
+  const results = {current: [], identical: [], tests: [], dependencies: []};
+  for (const current of plan.modules) {
+    const sha = packages.get(current.id)?.source_commit;
+    if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Missing producer for ' + current.id);
+    if (sha === head) {
+      results.current.push(current.id);
+      continue;
+    }
+    if (!producers.has(sha)) producers.set(sha, new Map(load(sha).modules.map(item => [item.id, item])));
+    const previous = producers.get(sha).get(current.id);
+    if (!previous || !current.local || previous.local !== current.local)
+      throw new Error('Production inputs differ from ' + sha + ' for ' + current.id);
+    if (isDeepStrictEqual(previous, current)) results.identical.push(current.id);
+    else if (previous.binary === current.binary) results.tests.push(current.id);
+    else results.dependencies.push(current.id);
+  }
+  return results;
+}
+
+function replayReport(path, evidence) {
+  batchCost(evidence, historical, false);
+  const head = evidence.jobs.find(job => job.name === 'prepare').head_sha;
+  const load = sha => snapshot(process.cwd(), sha);
+  const plan = load(head);
+  const packages = composition(dirname(path), plan);
+  const {current, identical, tests, dependencies} = replay(head, plan, packages, load);
+  return ['Producer replay for ' + head + ': ' + current.length + ' from this revision, ' +
+    identical.length + ' matching earlier plans.',
+    'Same binary with changed test inputs: ' + (tests.join(', ') || 'none') + '.',
+    'Same local production inputs with changed dependency versions: ' + (dependencies.join(', ') || 'none') + '.'].join('\n');
+}
+
 function compareFeeds(before, after) {
   const changed = new Set([...before.keys(), ...after.keys()]);
   for (const id of before.keys()) if (isDeepStrictEqual(before.get(id), after.get(id))) changed.delete(id);
@@ -278,11 +314,15 @@ function compareSarif(before, after) {
 
 if (require.main === module) {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
-    baseline: {type: 'string'}, feeds: {type: 'boolean'}, sarif: {type: 'boolean'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
+    replay: {type: 'boolean'}, baseline: {type: 'string'}, feeds: {type: 'boolean'}, sarif: {type: 'boolean'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
   }});
   const pages = positionals.map(path => JSON.parse(read(path)));
   if (values.sarif && !values.feeds) throw new Error('--sarif requires --feeds');
   if (values.feeds && !values.baseline) throw new Error('--feeds requires --baseline');
+  if (values.replay) {
+    if (pages.length !== 1) throw new Error('Replay exactly one module evidence artifact');
+    console.log(replayReport(positionals[0], pages[0]));
+  }
   if (values.baseline) {
     if (pages.length !== 1) throw new Error('Compare exactly two module evidence artifacts');
     const baseline = JSON.parse(read(values.baseline));
@@ -298,4 +338,4 @@ if (require.main === module) {
   }
   console.log(report(pages, values));
 }
-module.exports = {compareSarif, composition, compareFeeds, compareBatches, complete, events, matrix, measure, report};
+module.exports = {replay, compareSarif, composition, compareFeeds, compareBatches, complete, events, matrix, measure, report};
