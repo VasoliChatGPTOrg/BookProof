@@ -199,6 +199,63 @@ test('Qodana reuses a clean pinned scan only with the matching configuration', t
   assert.equal(read(), null);
 });
 
+// #703. Replay one verified pair of reports. A tool-only miss must not evict its peer.
+test('isolated tools invalidate independently while shared compiler inputs invalidate both', t => {
+  const {env, read, output} = fixture(t);
+  const root = join(output, '..');
+  const policy = join(root, 'scope.yaml');
+  const report = join(root, 'qodana.sarif');
+  const receipt = join(root, '.bookproof/module-cache', consumer.id + '.impact.json');
+  writeFileSync(policy, 'original scope');
+  const first = read();
+  assert.equal(first.restore(output), true);
+  first.scanQodana('original image', policy, report, () => writeFileSync(report, sarif));
+  first.finish(output, digest('verified pair'), 12);
+  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+  // Keep the same successful baseline throughout the matrix.
+  delete env.GITHUB_OUTPUT;
+
+  function verify(inspect, qodana, {entry, model, image = 'original image'} = {}) {
+    const step = read(model, entry);
+    rmSync(output, {force: true});
+    rmSync(report);
+    assert.equal(step.restore(output), inspect === 'skip');
+    let scanned = false;
+    step.scanQodana(image, policy, report, () => {
+      scanned = true;
+      writeFileSync(report, sarif);
+    });
+    assert.equal(scanned, qodana === 'run');
+    assert.equal(readFileSync(report, 'utf8'), sarif);
+    step.finish(output, digest('candidate'), 12);
+    const decision = JSON.parse(readFileSync(receipt, 'utf8'));
+    assert.deepEqual([decision.inspect, decision.qodana], [inspect, qodana]);
+  }
+
+  verify('skip', 'skip');
+  verify('skip', 'run', {image: 'changed image'});
+  writeFileSync(policy, 'updated scope');
+  verify('skip', 'run');
+  writeFileSync(policy, 'original scope');
+  writeFileSync(join(root, 'jb'), 'updated inspector');
+  verify('run', 'skip');
+  writeFileSync(join(root, 'jb'), 'inspector');
+
+  const baseline = modules()[1];
+  const retest = modules(consumer.tests[0].project)[1];
+  assert.notEqual(retest.fingerprint, baseline.fingerprint);
+  assert.equal(retest.binary, baseline.binary);
+  verify('skip', 'skip', {entry: retest});
+  const dependent = modules('src/Shared/S.cs')[1];
+  assert.notEqual(dependent.binary, baseline.binary);
+  verify('skip', 'skip', {entry: dependent});
+  verify('run', 'run', {entry: dependent, model: {...index, context: digest('new binding')}});
+  verify('run', 'run', {entry: modules('src/Consumer/C.cs')[1]});
+  verify('run', 'run', {entry: modules('.editorconfig')[1]});
+  env.GITHUB_RUN_NUMBER = '20';
+  verify('run', 'run');
+});
+
 // #703. Review both mistakes without making a model's answer a CI verdict.
 test('impact review samples both outcomes without replacement and reports disagreements', () => {
   const {sample, compare} = require('../../../scripts/impact-review.cjs');
