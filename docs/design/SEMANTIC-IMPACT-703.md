@@ -121,3 +121,19 @@ Use artifacts from the corresponding run. Both sides must have zero results and 
 driver and extension versions and reported rule IDs, independent of order and run date.
 This checks the reports provided. It cannot establish which rules an analyzer omitted
 from both reports or replace the TRX and application comparisons.
+
+For integrated tests, extract each VSTest artifact under its exact artifact name
+in both directories. List the expected suites explicitly so a missing upload on
+both sides cannot count as parity. For example, compare all six GUI shards and
+the Linux and macOS integration suites in Bash with
+
+```sh
+dotnet run --project tools/BookProof.CodeMetrics -c Release -- compare-trx full incremental \
+  gui-tests-{linux,macos}-{1,2,3} BookProof.Tests-{linux,macos}-checks
+```
+
+Each named directory must have one completed TRX with at least one passing test.
+The comparison preserves test IDs, names, repeated results and individual skipped
+outcomes. Runner names, timestamps and execution order do not affect the result.
+Include additional suites by name when checking their coverage. A match applies
+only to the requested artifacts, not to the whole workflow.

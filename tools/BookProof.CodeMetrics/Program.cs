@@ -8,6 +8,8 @@ using Vipl.BookProof.CodeMetrics;
 
 switch ( args.FirstOrDefault() )
 {
+    case "compare-trx":
+        return TestComparison.Run( args[ 1 .. ] );
     case "clones":
         return CloneCheck.Run( args[ 1 .. ] );
     case "move-catalog":
