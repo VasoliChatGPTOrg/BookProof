@@ -22,8 +22,9 @@ const sarif = JSON.stringify({version: '2.1.0', runs: [{tool: {driver: {name: 'I
 function modules(changed) {
   const registry = {schema: 1, modules: [producer, {...consumer, dependencies: [producer.id]}]};
   const files = [producer.project, consumer.project, producer.tests[0].project, consumer.tests[0].project,
-    'src/Consumer/C.cs', 'src/Shared/S.cs', '.editorconfig', 'scripts/semantic-impact.cjs'];
-  return plan(registry, Object.fromEntries(files.map(path => [path, ['100644', path === changed ? 'b' : 'a']]))).modules;
+    'src/Consumer/C.cs', 'src/Shared/S.cs', 'qodana.yaml', '.editorconfig', 'scripts/semantic-impact.cjs'];
+  const batch = plan(registry, Object.fromEntries(files.map(path => [path, ['100644', path === changed ? 'b' : 'a']])));
+  return batch.modules.map(entry => ({...entry, inspectSource: batch.inspectSources?.[entry.id]}));
 }
 
 // #703. Private changes still invalidate local analysis, package versions and all runtime consumers.
@@ -236,7 +237,14 @@ test('isolated tools invalidate independently while shared compiler inputs inval
   verify('skip', 'run', {image: 'changed image'});
   writeFileSync(policy, 'updated scope');
   verify('skip', 'run');
+  // #703. Real policy edits change the Git plan as well as the generated scanner configuration.
+  const updated = modules('qodana.yaml')[1];
+  assert.notEqual(updated.binary, modules()[1].binary);
+  assert.notEqual(updated.fingerprint, modules()[1].fingerprint);
+  verify('skip', 'run', {entry: updated});
+  verify('run', 'run', {entry: updated, model: {...index, context: digest('changed compiler options')}});
   writeFileSync(policy, 'original scope');
+  verify('skip', 'run', {entry: updated});
   writeFileSync(join(root, 'jb'), 'updated inspector');
   verify('run', 'skip');
   writeFileSync(join(root, 'jb'), 'inspector');

@@ -80,6 +80,7 @@ function plan(registry, files) {
   const select = selector(files);
   const roots = [];
   const modules = new Map();
+  const inspectSources = {};
   const visiting = new Set();
   const result = new Map();
   function claim(project, message) {
@@ -133,6 +134,10 @@ function plan(registry, files) {
     // #670. Fixtures and the test host are consumed only by test projects.
     const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
     const localInputs = {module: binaryEntry(entry), files: select([...shared, ...production])};
+    // #703. Only source InspectCode can ignore the scanner policy after a successful compiler replay.
+    const inspectFiles = {...localInputs.files};
+    delete inspectFiles['qodana.yaml'];
+    inspectSources[entry.id] = digest({...localInputs, files: inspectFiles});
     const binary = digest({...localInputs, dependencies: resolved});
     const configuration = digest({module: localInputs.module, files: Object.fromEntries(Object.entries(localInputs.files)
       .filter(([path]) => !path.startsWith(posix.dirname(entry.project) + '/') || !path.endsWith('.cs')))});
@@ -154,7 +159,7 @@ function plan(registry, files) {
     const source = select([posix.dirname(test.project), ...(test.inputs ?? []).map(safe), ...globalInputs]);
     return {...test, key: digest({test, source, dependencies: dependencies(test)}), submodules: pins(source)};
   });
-  return {schema: 1, key: digest(entries), modules: entries, contracts,
+  return {schema: 1, key: digest(entries), modules: entries, contracts, inspectSources,
     has_prebuilt_print: entries.some(entry => entry.project === 'src/BookProof.Print/BookProof.Print.csproj')};
 }
 

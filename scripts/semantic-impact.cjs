@@ -70,8 +70,10 @@ function affected(before, after) {
 function keys(entry, index, tool) {
   const signatures = index.symbols.map(({id, accessibility, contract}) => [id, accessibility, contract]);
   const model = digest({source: entry.local, context: index.context, symbols: index.symbols});
+  const inspectScope = hex(entry.inspectSource)
+    ? digest({source: entry.inspectSource, context: index.context, symbols: index.symbols, tool}) : undefined;
   // Runtime tests and packaging keep their exact input keys.
-  return {inspect: digest({model, tool}), api: digest(signatures), compile: model,
+  return {inspect: digest({model, tool}), inspectScope, api: digest(signatures), compile: model,
     package: entry.binary, tests: entry.fingerprint};
 }
 
@@ -152,7 +154,8 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       if (!env.IMPACT_MATCH) return;
       previous = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
       changed = affected([previous.index], [index]).size;
-      equivalent = previous.keys.inspect === inputs.inspect;
+      equivalent = previous.keys.inspect === inputs.inspect ||
+        (hex(inputs.inspectScope) && previous.keys.inspectScope === inputs.inspectScope);
       if (!equivalent) {
         const differences = [];
         if (previous.local !== entry.local) differences.push('local inputs');
@@ -163,7 +166,8 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       } else if (env.BOOKPROOF_IMPACT === 'observe') reason = 'matching cached evidence, fresh comparison required';
       else if (audit) reason = 'periodic full comparison';
       else {
-        reason = 'identical source and compiler reference contracts';
+        reason = previous.local === entry.local ? 'identical source and compiler reference contracts' :
+          'only Qodana policy changed, identical InspectCode inputs';
         report = previous.report;
       }
     } catch (error) {
@@ -197,7 +201,8 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, '\n' + message.join('\n'));
     if (!inputs || !hex(archive) || !env.GITHUB_OUTPUT) return;
     // #703. A replay can reuse both reports while producing a new package against different references.
-    if (equivalent && reusedQodana && previous.archive === archive && previous.keys.package === inputs.package) return;
+    if (equivalent && reusedQodana && previous.archive === archive && previous.keys.package === inputs.package &&
+        previous.keys.inspectScope === inputs.inspectScope) return;
     const result = readFileSync(output, 'utf8');
     if (!clean(result)) throw new Error('Inspection evidence contains findings');
     mkdirSync(cache, {recursive: true});

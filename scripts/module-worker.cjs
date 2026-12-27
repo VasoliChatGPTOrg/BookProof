@@ -24,7 +24,7 @@ function worker(root, owner, plan, env, execute = execFileSync) {
   const run = runWith({});
   const time = (part, name, action) => stage({owner, part}, name, action, env);
   const jb = join(env.RUNNER_TEMP, 'resharper/jb');
-  const analysis = impact(root, entry, env, jb, () => store('index', env.GITHUB_SHA), plan.modules);
+  const analysis = impact(root, {...entry, inspectSource: plan.inspectSources?.[owner]}, env, jb, () => store('index', env.GITHUB_SHA), plan.modules);
   let inspectionTime;
 
   function inspect(part) {

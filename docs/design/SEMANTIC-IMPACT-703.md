@@ -43,6 +43,13 @@ publishing decisions are unchanged.
    against changed source. Neither prefix proves compiler context, tool or dependency compatibility.
    A clean rebuild bypasses both read and write paths.
 
+The planner also supplies a source InspectCode key that excludes only the repository
+`qodana.yaml`. A policy edit can reuse a prior zero-finding InspectCode report only after
+compiler replay proves identical context, declarations, other local inputs and tool bytes.
+Old records without this key still require the original full key. Qodana retains the
+entire source key even if the generated policy happens to be identical. Binary binding,
+test receipts, package fingerprints and the batch key keep all their original inputs.
+
 An internal edit changes the local inspection key. Scoped Qodana also requires an identical generated policy and
 an immutable digest for the scanner image. Missing registry evidence forces a scan. Only main pushes qualify.
 Every twentieth run forces fresh analysis on selected workers. Clean rebuilds bypass the cache. Runtime tests,
