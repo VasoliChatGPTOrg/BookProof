@@ -9,7 +9,7 @@ const {analyze} = require('../.github/actions/verification-summary/sarif.cjs');
 
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const hex = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
-const prefix = owner => 'bookproof-symbols-v1-' + owner + '-';
+const prefix = (owner, local) => 'bookproof-symbols-v1-' + owner + '-' + (local ? local + '-' : '');
 // #703. Compare the full transitive reference set, including producers hidden behind an unchanged intermediary.
 function compatible(before, after, identifiers) {
   if (!before || !after || !Array.isArray(identifiers) || !Object.keys(after).length ||
@@ -80,8 +80,11 @@ function clean(sarif) {
 }
 
 function trusted(bytes, matched, owner) {
-  if (matched !== prefix(owner) + sha256(bytes)) throw new Error('cache integrity or scope mismatch');
+  const hash = sha256(bytes);
   const record = JSON.parse(bytes);
+  // #703. Both legacy and local-input keys bind the entire record.
+  if (matched !== prefix(owner) + hash && !(hex(record.local) && matched === prefix(owner, record.local) + hash))
+    throw new Error('cache integrity or scope mismatch');
   if (record.owner !== owner || record.ref !== 'refs/heads/main' || record.success !== true ||
       !/^[a-f0-9]{40}$/.test(record.commit) || !hex(record.archive) || !hex(record.keys.inspect) ||
       record.index.fallback.length || !clean(record.report)) throw new Error('unverified previous analysis');
@@ -208,7 +211,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
     const record = JSON.stringify({local: entry.local, tool: sha256(readFileSync(tool)), references: upstream, reference, owner, ref: env.GITHUB_REF, commit: env.GITHUB_SHA, archive,
       success: true, index, keys: inputs, report: result, qodana});
     writeFileSync(path, record);
-    appendFileSync(env.GITHUB_OUTPUT, 'semantic=' + prefix(owner) + sha256(record) + '\n');
+    appendFileSync(env.GITHUB_OUTPUT, 'semantic=' + prefix(owner, entry.local) + sha256(record) + '\n');
   }
   return {bind, capture, prepare, finish, scanQodana, restore(output) {
     if (!report) return false;

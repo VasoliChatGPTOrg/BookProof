@@ -35,8 +35,10 @@ publishing decisions are unchanged.
 5. The trusted main worker saves an index and a zero-finding SARIF result after successful package promotion. The
    Actions key binds the exact record bytes to the module. A restored record needs the matched key, the expected owner,
    a main source revision, verified archive hash, successful status, supported model and valid zero-finding SARIF.
-   A miss or invalid record runs inspection. The owner prefix retrieves the most recent evidence, so an older equivalent
-   entry can be missed after an intervening change. A clean rebuild bypasses both read and write paths.
+   A miss or invalid record runs inspection. The first restore prefix selects the latest result for the owner and its
+   local production inputs, including after a revert. The owner-only fallback supports older records and comparison
+   against changed source. Neither prefix proves compiler context, tool or dependency compatibility.
+   A clean rebuild bypasses both read and write paths.
 
 An internal edit changes the local inspection key. Scoped Qodana also requires an identical generated policy and
 an immutable digest for the scanner image. Missing registry evidence forces a scan. Only main pushes qualify.

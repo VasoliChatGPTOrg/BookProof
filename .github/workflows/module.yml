@@ -95,7 +95,9 @@ jobs:
         with:
           path: .bookproof/semantic-cache
           key: bookproof-symbols-v1-${{ inputs.module }}-lookup
-          restore-keys: bookproof-symbols-v1-${{ inputs.module }}-
+          restore-keys: |
+            ${{ steps.cache-key.outputs.inspection }}
+            bookproof-symbols-v1-${{ inputs.module }}-
       - name: Clean, inspect, build and test the module
         id: worker
         if: steps.receipt.outputs.verified == 'false'

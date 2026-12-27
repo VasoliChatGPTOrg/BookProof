@@ -534,3 +534,27 @@ test('a local edit in a fully restored package still triggers a notice without a
   assert.ok(notices.some(text => text.includes('Investigate local changes')));
   assert.equal(cacheRates.build.reused, 2);
 });
+
+// #703. A newer edit must not hide an older matching inspection after a revert.
+test('the worker prefers local input matches but still verifies legacy and restored records', t => {
+  const {worker} = require('../../../scripts/module-worker.cjs');
+  const {cache, env, output, read} = fixture(t);
+  const lookup = entries => {
+    const outputs = {};
+    worker(join(output, '..'), consumer.id, {modules: entries}, {RUNNER_TEMP: tmpdir()}, () => '{}')
+      .key({setOutput: (name, value) => outputs[name] = value});
+    return outputs.inspection;
+  };
+  const original = lookup(modules());
+  const edited = lookup(modules('src/Consumer/C.cs'));
+  const bytes = readFileSync(cache);
+  const hash = createHash('sha256').update(bytes).digest('hex');
+  assert.equal(env.IMPACT_MATCH, original + hash);
+  assert.notEqual(original, edited);
+  assert.equal(lookup(modules('src/Shared/S.cs')), original);
+  assert.throws(() => trusted(bytes, edited + hash, consumer.id), /integrity/);
+  assert.throws(() => trusted(bytes, original + digest('tampered'), consumer.id), /integrity/);
+  env.IMPACT_MATCH = prefix(consumer.id) + hash;
+  assert.ok(read().restore(output));
+  assert.ok(!read({...index, context: digest('other references')}).restore(output));
+});

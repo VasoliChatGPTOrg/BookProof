@@ -6,7 +6,7 @@ const {appendFileSync, mkdirSync, rmSync, statSync, writeFileSync} = require('no
 const {join} = require('node:path');
 const {snapshot, digest} = require('./module-plan.cjs');
 const {stage, gate, analyze, inputs, config, pinnedImage} = require('./scoped-quality.cjs');
-const {impact, writeDecision} = require('./semantic-impact.cjs');
+const {impact, prefix, writeDecision} = require('./semantic-impact.cjs');
 
 const repository = 'https://github.com/VasoliChatGPTOrg/BookProof';
 const tool = 'tools/BookProof.ModuleBuild/bin/Release/net11.0/BookProof.ModuleBuild.dll';
@@ -114,6 +114,7 @@ function worker(root, owner, plan, env, execute = execFileSync) {
 
   function key(core) {
     const upstream = JSON.parse(store('upstream'));
+    core.setOutput('inspection', prefix(owner, entry.local));
     core.setOutput('filename', entry.id + '.' + entry.version + '.nupkg');
     core.setOutput('key', digest({binary: entry.binary, upstream}));
   }
