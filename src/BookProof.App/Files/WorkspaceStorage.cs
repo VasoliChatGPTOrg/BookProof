@@ -56,7 +56,7 @@ internal sealed class WorkspaceStorage( PickedDocuments? documents = null ) : IW
 
     public async Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
     {
-        var picked = await storage.SaveFilePickerAsync( SaveOptions( name, pattern ) );
+        var picked = await storage.SaveFilePickerAsync( SaveOptions( name, pattern, OperatingSystem.IsAndroid() ) );
         if ( picked is null )
             return null;
         return UsablePath( picked ) is { } path ? FilePatterns.WithExtension( path, pattern, File.Exists ) : await _documents.PlaceAsync( new StorageDocument( picked ) );
@@ -73,17 +73,25 @@ internal sealed class WorkspaceStorage( PickedDocuments? documents = null ) : IW
     public bool CanWrite( string path ) => _documents.CanWrite( path );
 
     /// <summary>The save dialog for a path. A dialog without a title of its own shows the name of the running program on Linux.</summary>
-    internal static FilePickerSaveOptions SaveOptions( string name, string pattern ) => new()
+    /// <remarks>
+    /// Run 2725 (#575): Avalonia for Android appends the default extension to every suggested name, so a book was offered as
+    /// "book.epub.epub". There a name that has its extension goes without the default one.
+    /// </remarks>
+    internal static FilePickerSaveOptions SaveOptions( string name, string pattern, bool appendsExtension = false )
     {
-        Title = UiText.SaveFileTitle,
-        SuggestedFileName = name,
-        DefaultExtension = FilePatterns.Extension( pattern ).TrimStart( '.' ),
-        ShowOverwritePrompt = true,
-        FileTypeChoices = [ new( pattern )
+        var extension = FilePatterns.Extension( pattern );
+        return new()
         {
-            Patterns = [ pattern ]
-        } ]
-    };
+            Title = UiText.SaveFileTitle,
+            SuggestedFileName = name,
+            DefaultExtension = appendsExtension && name.EndsWith( extension, StringComparison.OrdinalIgnoreCase ) ? null : extension.TrimStart( '.' ),
+            ShowOverwritePrompt = true,
+            FileTypeChoices = [ new( pattern )
+            {
+                Patterns = [ pattern ]
+            } ]
+        };
+    }
 
     public bool SavesToPaths => !OperatingSystem.IsBrowser();
 

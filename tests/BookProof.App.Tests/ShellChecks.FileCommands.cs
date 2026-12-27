@@ -125,6 +125,19 @@ public sealed partial class ShellChecks
         Assert.Equal( "Reviewed book.bookproof", options.SuggestedFileName );
         Assert.Equal( FilePatterns.Project, options.FileTypeChoices!.Single().Patterns!.Single() );
         Assert.True( options.ShowOverwritePrompt );
+        Assert.Equal( "bookproof", options.DefaultExtension );
+    }
+
+    // #575, acceptance 3, run 2725: the Android picker offered "revision.bookproof.bookproof", because Avalonia appends the default extension there.
+    [ AvaloniaTheory( DisplayName = "Where the picker appends the default extension, only a name without one gets it" ) ]
+    [ InlineData( "revision.edited.epub", null ) ]
+    [ InlineData( "Revision.EPUB", null ) ]
+    [ InlineData( "revision.edited", "epub" ) ]
+    public void SaveDialogKeepsOneExtension( string name, string? appended )
+    {
+        var options = WorkspaceStorage.SaveOptions( name, FilePatterns.Epub, true );
+        Assert.Equal( name, options.SuggestedFileName );
+        Assert.Equal( appended, options.DefaultExtension );
     }
 
     [ AvaloniaFact( DisplayName = "Command search opens by keyboard and explains unavailable commands" ) ]
