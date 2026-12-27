@@ -37,7 +37,7 @@ Interactive prototype for owner review. The standalone file contains the sample 
 - [x] Visited every workspace and activated each assigned tab, including overflow as needed. Checked the active tab bounds and all five object previews. Inspected the full workspace contact sheet and selected screenshots. The run generated 132 screenshots excluding duplicate final frames.
 - [x] Checked whole-book tab labels and Print without and with its optional editor. Tested book switching and isolation of the assistant activity log.
 - [x] Switched books using Left and Right. Checked that the accessible tab list owns only the book tabs. Each close button remains independently reachable. A right-click on a book leaves the tab semantics intact.
-- [x] Ran axe-core 4.14.1 in Chromium at 91 checkpoints for each theme and viewport combination. All 273 scans returned zero violations for the WCAG 2.0 and 2.1 A and AA tags. The checkpoints include 12 workspace openings, 60 ordinary ribbon activations, five contextual tabs, the workspace chooser, optional Print editor, book menu, bookmark editor, keyboard guide and bindings, search and results, two connection steps, activity, consent, permissions and high contrast. Some checkpoints repeat a view after a different interaction. This is automated coverage only.
+- [x] Ran axe-core 4.14.1 in Chromium at 92 checkpoints for each theme and viewport combination. All 276 scans returned zero violations for the WCAG 2.0 and 2.1 A and AA tags. The checkpoints include 12 workspace openings, 60 ordinary ribbon activations, five contextual tabs, the workspace chooser, prototype controls, optional Print editor, book menu, bookmark editor, keyboard guide and bindings, search and results, two connection steps, activity, consent, permissions and high contrast. Some checkpoints repeat a view after a different interaction. This is automated coverage only.
 - [x] Verified Home and End navigation from the Table tab, including focus through header relayout. At narrow widths the header hides an unreadable title fragment while the book tab stays visible. Exercised changes to the default AI permission for a level separately from an individual command.
 - [x] Preserved the sample book's missing alternative text and low-contrast finding. The diagram has a fallback title and the audit excerpt identifies its contrast enhancement. The original text color remains available for correction.
 - [x] Exercised bookmark creation, rename and removal through pointer and keyboard menus, tooltip dismissal, a custom shortcut, search results, high contrast, F6, simulated connection, denial, one-time consent, undo, per-command policy and hidden-book refusal.
@@ -51,3 +51,63 @@ Run `node docs/design/workspaces-v18/review.mjs` with Playwright and Chromium. S
 ### Trials
 
 Use Alt+W to change workspace, Ctrl+F to search book text, Ctrl+K for commands, Alt+1 through Alt+5 in Search to change scope, F1 for the shortcut list, F6 to move focus and Shift+F10 for a context menu. Home → Connect AI starts a two-step local simulation. Try a bookmark request, refuse it, allow it once, undo the change, then hide the book and repeat. Reload to clear the simulated connection.
+
+## Compact desktop pass (#709)
+
+Use **V18 · Prototype** in the status bar to reveal the review controls. Escape from
+a control closes the strip and returns focus to the toggle. Escape dismisses an open
+tooltip first. The review strip is specific to the HTML. Leave it out of the application.
+
+These measurements compare the V18 shell at 66f7c1002 with the compact prototype in
+Chromium on Linux. Each pair uses the same Light theme, book, panels, viewport and
+Linux window controls. The value is the scroll viewport's client height in CSS pixels.
+Edit keeps document zoom at 100%. Print keeps the same fit-spread mode, which can
+change the rendered page scale to fit the available height.
+
+| Window | Workspace | Before | Compact | Gain |
+| --- | --- | ---: | ---: | ---: |
+| 900 × 690 | Edit | 459 | 504 | 45 |
+| 900 × 690 | Print | 461 | 502 | 41 |
+| 1280 × 800 | Edit | 571 | 614 | 43 |
+| 1280 × 800 | Print | 573 | 612 | 39 |
+
+The hidden review strip accounts for 28 pixels at 900 and 26 at 1280. Only the
+remaining 13–17 pixels come from the application chrome. The native product has
+no review strip. Measure its gains separately. The command rows, group captions
+and document font remain intact. The Print spread now uses one layer of padding
+and keeps both page footers visible. Emulated touch at both widths uses a 42-pixel
+book strip and status bar with 36-pixel close and review targets. This trial covers
+these controls only. It does not establish full touch accessibility.
+
+### Native migration inventory at 10095c584
+
+This is a source review of [registered layouts](../../../src/BookProof.WorkspaceModel/Surfaces/WorkspaceCatalog.cs)
+and the twelve BookProof.Workspaces.* modules. The table compares task tabs.
+Expose shared Home and View consistently, while keeping optional commands available
+through customization. Verify actual rendered order, focus and availability in the
+native application before marking a workspace complete.
+
+| Workspace | Existing native task tabs | Work toward V18 |
+| --- | --- | --- |
+| Reading | Reading, Annotations | Check shared Home, navigation and selection commands. |
+| Edit | Home, Styles, Design, Insert, References, EPUB, Proofing | Split Format from Home, open Format first and move Insert ahead of Styles. Surface proofing as Review. |
+| Compare | Home, Proofing, Compare | Lead with Compare, then Review and Format. Preserve access to optional editing tabs. |
+| Structure | EPUB, Validation | Lead with Structure, retaining EPUB and Validation. |
+| Styles | Styles, Design | Add Format for applying styles to the selection. |
+| References | References | Promote optional Insert to a default tab. |
+| Review | Proofing, Validation | Use the Review label for proofing and offer Format. Preserve optional tools. |
+| Accessibility | Validation, Proofing, EPUB | Add Structure after Validation. Keep access to Proofing and EPUB. |
+| Automation | Automation, Validation | Check preview and apply states. Keep optional EPUB. |
+| Print | Five layout and output tabs | Verify order and page controls. Keep the existing optional editor and optional Validation. |
+| Publishing | Publishing, EPUB, Validation | Check export availability and optional Proofing. |
+| Workspace Designer | View | Give layout editing a dedicated Workspace tab. |
+
+[Persisted tab IDs](../../../src/BookProof.WorkspaceModel/WorkspaceTabs.cs) require care.
+The legacy Review value maps to Compare. Keep that migration for old presets and
+map the new Review label to proofing commands. Preserve existing numeric values.
+Table, Image, Footnote, Link and Source identities already exist. Check selection
+lifetime and the object menu for each. [Print preview](../../../src/BookProof.App/Studio/Print/StudioWindow.PrintPreview.cs)
+already defaults to preview alone and keeps the editor alive. Verify it before
+changing it. The native shell already specifies a 26 DIP status bar and 28 DIP dock
+header. Its 34 DIP ribbon tab and 74 DIP ribbon are candidates for comparison with
+the prototype's 30 and 70 pixels. Preserve touch overrides.

@@ -64,7 +64,21 @@ try {
       await page.goto('http://localhost/bookproof?os='+os+'#reading');
       // V18 review. Optional local axe-core file keeps the standalone prototype offline.
       if(process.env.AXE_CORE_PATH)await page.addScriptTag({path:process.env.AXE_CORE_PATH});
+      // #709. Prototype controls should not permanently reduce the book viewport.
+      const tools=page.locator('#review-tools18');
+      assert(await tools.isHidden());
+      await click('#prototype18');
+      // #709. A tooltip from the review strip must leave the toggle above it clickable.
+      await audit18('prototype controls');
+      await page.locator('#review-tools18 button').first().hover();
+      await page.locator('#tip18').waitFor({state:'visible'});
+      await click('#prototype18');
+      await click('#prototype18');
       await page.selectOption('#demo-theme',theme);
+      await page.locator('#demo-theme').focus();
+      await key('Escape');
+      assert(await tools.isHidden());
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'prototype18');
       const books=page.locator('.book-strip [role=tablist]');
       const tabIds=await page.locator('.book-list [role=tab]').evaluateAll(tabs=>tabs.map(tab=>tab.id));
       assert(tabIds.length>1);
@@ -80,6 +94,14 @@ try {
         await switchTo(name);
         assert.equal(await page.locator('.ribbon-panel.current').getAttribute('data-panel'),tabs[0]);
         if(name!=='Workspace Designer')assert.match(await page.locator('.book-strip [aria-selected=true]').innerText(),/\.epub/);
+        // #709. Keep the original document zoom and recover at least one line of vertical space.
+        if(name==='Edit'||name==='Print'){
+          const area=page.locator(name==='Edit'?'.document-scroll':'.v10-print .v10-scroll').first();
+          const heightNow=await area.evaluate(e=>e.clientHeight);
+          assert(heightNow>=height-195,name+' viewport '+heightNow);
+          assert(await page.locator('.book-list').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+          if(name==='Print')assert(await area.evaluate(e=>e.scrollHeight<=e.clientHeight+1),'Fit spread must show the footer');
+        }
         await snap(name);
         for(const tab of ['Home',...tabs,'View']){
           const selector='.tabs [data-tab="'+tab+'"]';
@@ -104,7 +126,9 @@ try {
       }
       await switchTo('Edit');
       for(const name of ['Table','Image','Footnote','Link','Source']){
+        await click('#prototype18');
         await page.selectOption('#context-select',name);
+        await click('#prototype18');
         assert.equal(await page.locator('.context-tab').innerText(),name);
         assert.equal(await page.locator('.ribbon-panel.current').getAttribute('data-panel'),name);
         await snap('context-'+name);
@@ -169,7 +193,7 @@ try {
       await key('Control+PageUp');assert.equal(await activeBook(),original);
       assert.match(await page.locator('#activity18').innerText(),/Denied by policy/);
       await click('#stop18');await click('#close-log18');
-      await click('#contrast18');await key('F6');await snap('contrast');
+      await click('#prototype18');await click('#contrast18');await click('#prototype18');await key('F6');await snap('contrast');
     } finally {
       await page.screenshot({path:join(dir,'last.png')}).catch(()=>{});
       await page.close();
