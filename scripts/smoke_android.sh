@@ -165,11 +165,11 @@ cat "$output/workflow.txt"
 # window and taps. The report of each run is read for its own process.
 window="$output/window.xml"
 
-tap_text() {
+tap_text() { # <attribute pattern> <value pattern>
     # The first shown control whose text or description is one of the given ones, for example "[100,200][300,400]".
     local bounds
     timeout 20 adb exec-out uiautomator dump /dev/tty >"$window" 2>/dev/null || return 1
-    bounds=$(tr '>' '\n' <"$window" | grep -E "(text|content-desc)=\"($1)\"" | grep -Eo 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -n 1 || true)
+    bounds=$(tr '>' '\n' <"$window" | grep -E " ($1)=\"($2)\"" | grep -Eo 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -n 1 || true)
     [[ $bounds =~ \[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\] ]] || return 1
     adb shell input tap $(((BASH_REMATCH[1] + BASH_REMATCH[3]) / 2)) $(((BASH_REMATCH[2] + BASH_REMATCH[4]) / 2))
 }
@@ -198,9 +198,9 @@ run_check() { # <intent extra> <evidence name> <step>…
         if (( asked > answered )); then
             ask=$(grep '^BookProof smoke asks: ' "$output/$name.txt" | tail -n 1)
             if [[ $ask == *'asks: save' ]]; then
-                tap_text 'SAVE|Save' && answered=$asked
+                tap_text 'text|content-desc' 'SAVE|Save' && answered=$asked
             else
-                tap_text '[^"]*\.epub' && answered=$asked
+                tap_text 'text' '[^"]*\.epub' && answered=$asked
             fi
             timeout 20 adb exec-out screencap -p >"$output/$name-picker-$asked.png" 2>/dev/null || true
         fi

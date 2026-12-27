@@ -65,7 +65,7 @@ case "$*" in
     printf 'Status: ok\n' ;;
   'exec-out uiautomator dump /dev/tty')
     [[ $BOOKPROOF_SMOKE_TEST != 'picker-missing' ]] || exit 1
-    printf '<node text="copy.epub" bounds="[10,20][30,40]"/><node text="SAVE" bounds="[100,200][300,400]"/>' ;;
+    printf '<node text="" content-desc="Preview the file copy.epub" bounds="[403,610][529,736]"/><node text="copy.epub" bounds="[196,1096][497,1147]"/><node content-desc="SAVE" bounds="[100,200][300,400]"/>' ;;
   'shell input tap '*) printf '%s\n' "$*" >>"$TMPDIR/taps" ;;
   'shell am start'*) printf 'Error: demo launch was not requested\n' ;;
   'shell pidof -s org.bookproof.app')
@@ -165,6 +165,7 @@ function smoke(t, scenario) {
   assert.equal(result.signal, null);
   return {
     status: result.status, error: result.stderr,
+    taps: () => readFileSync(join(root, 'taps'), 'utf8').trim().split('\n'),
     has: name => existsSync(join(output, name)),
     read: name => readFileSync(join(output, name), 'latin1')
   };
@@ -180,7 +181,7 @@ test('Android verifies the original cold launch after the device wait expires', 
 });
 
 test('Android 12 AOSP starts the demo without Play services and captures evidence', t => {
-  const {status, error, read} = smoke(t, 'running');
+  const {status, error, read, taps} = smoke(t, 'running');
   assert.equal(status, 0, error);
   for (const file of ['sdk.log', 'avd.log']) assert.match(read(file), /system-images;android-31;default;x86_64/);
   assert.match(read('avd.log'), /--device pixel/);
@@ -193,6 +194,8 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   // #575, acceptance 3: the pickers of the system are answered by taps, and the next process finds the edit, the appearance and the document.
   assert.equal(read('files.txt').match(/^BookProof smoke passed: (save|save again|export|open|leave): /gm).length, 5);
   assert.equal(read('restart.txt').match(/^BookProof smoke passed: (preference|recovery|save|reopen): /gm).length, 4);
+  // #675, Android 2725. DocumentsUI lists the preview icon before the filename. Only the title selects the EPUB.
+  assert.deepEqual(taps(), ['shell input tap 200 300', 'shell input tap 200 300', 'shell input tap 346 1121']);
   assert.ok(read('activities.txt').includes('org.bookproof.app/.MainActivity'));
   assert.match(read('logcat.txt'), /application logs/);
   assert.ok(read('workspace.png').startsWith('\x89PNG\r\n\x1a\n'));
