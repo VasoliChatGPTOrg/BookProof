@@ -65,9 +65,10 @@ test('browser setup and publishing overlap and both results gate the smoke tests
       if test "$1" = publish; then meet publish install; else test "$FAIL" != msbuild; fi
     }
     npm() { meet install publish; }
-    npx() { test "$FAIL" != "$4"; }
+    timeout() { test "$1 $2 $3" = "240s docker pull" && test "$FAIL" = image; }
+    npx() { test "$FAIL" != image && test "$FAIL" != "$4"; }
   `;
-  for (const failure of ['', 'publish', 'msbuild', 'install', 'chromium', 'firefox', 'webkit']) {
+  for (const failure of ['', 'image', 'publish', 'msbuild', 'install', 'chromium', 'firefox', 'webkit']) {
     const sync = mkdtempSync(join(root, 'run-'));
     const output = join(sync, 'output'), engines = join(sync, 'engines');
     writeFileSync(output, '');
@@ -80,6 +81,35 @@ test('browser setup and publishing overlap and both results gate the smoke tests
     assert.equal(result.status, packaged && installed ? 0 : 1, failure + result.stderr);
     assert.equal(readFileSync(output, 'utf8').trim(), packaged ? 'packaged=true' : '');
     const list = ['chromium', 'firefox', 'webkit'].filter(engine => engine !== failure);
+    // #675. Keep the container in step with the package lock and exercise the host fallback above.
+    if (failure === 'image') {
+      const version = require('../../../tests/browser/package-lock.json').packages['node_modules/playwright'].version;
+      const [image, selected] = readFileSync(engines, 'utf8').trim().split('\n');
+      assert.equal(image.split('@')[0], 'BOOKPROOF_PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright:v' + version + '-noble');
+      assert.match(image, /@sha256:[a-f0-9]{64}$/);
+      assert.equal(selected, 'BOOKPROOF_BROWSER_ENGINES=chromium firefox webkit');
+      continue;
+    }
     assert.equal(readFileSync(engines, 'utf8').trim(), installed ? 'BOOKPROOF_BROWSER_ENGINES=' + list.join(' ') : '');
+  }
+});
+
+// #675. A smoke failure must propagate without retrying on a different set of browsers.
+test('browser smoke runs once and preserves failures on the host and in the pinned image', {skip: process.platform !== 'linux'}, t => {
+  const {spawnSync} = require('node:child_process');
+  const {mkdtempSync, readFileSync, rmSync} = require('node:fs');
+  const {tmpdir} = require('node:os');
+  const {join} = require('node:path');
+  const root = mkdtempSync(join(tmpdir(), 'browser-launch-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const workflow = readFileSync('.github/workflows/build.yml', 'utf8');
+  const command = workflow.split('Open, edit, undo and export in the browser')[1].split('run: |')[1].split('- uses:')[0];
+  for (const image of ['', 'pinned']) {
+    const result = spawnSync('bash', ['-e', '-c', 'node() { echo host "$@"; return 21; }; docker() { echo container "$@"; return 22; };' + command],
+      {cwd: root, encoding: 'utf8', env: {...process.env, BOOKPROOF_PLAYWRIGHT_IMAGE: image}});
+    assert.equal(result.status, image ? 22 : 21, result.stderr);
+    assert.equal(result.stdout.trim().split('\n').length, 1);
+    assert.ok(result.stdout.includes((image ? 'pinned node' : 'host') + ' tests/browser/smoke.mjs artifacts/browser/site artifacts/browser-smoke'));
+    if (image) assert.match(result.stdout, /--network none .* -e BOOKPROOF_BROWSER_ENGINES /);
   }
 });

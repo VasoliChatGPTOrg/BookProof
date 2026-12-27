@@ -1452,6 +1452,14 @@ jobs:
           (
             cd tests/browser
             npm ci
+            # #675. Match the Playwright lock. Only setup failures may use the host installer.
+            image=mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+            if timeout 240s docker pull "$image"; then
+              echo "BOOKPROOF_PLAYWRIGHT_IMAGE=$image" >> "$GITHUB_ENV"
+              echo "BOOKPROOF_BROWSER_ENGINES=chromium firefox webkit" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "::notice::Playwright image unavailable. Installing browsers on the runner."
             npx playwright install --with-deps chromium
             engines=chromium
             for engine in firefox webkit; do
@@ -1475,7 +1483,21 @@ jobs:
           version: ${{ needs.prepare.outputs.version }}
           platform: Browser
       - name: Open, edit, undo and export in the browser
-        run: node tests/browser/smoke.mjs artifacts/browser/site artifacts/browser-smoke
+        run: |
+          launch=()
+          if [[ -n "$BOOKPROOF_PLAYWRIGHT_IMAGE" ]]; then
+            mkdir -p artifacts/browser-smoke
+            launch=(docker run --rm --init --network none --shm-size=1g
+              --user "$(id -u):$(id -g)" -e HOME=/home/browser -e BOOKPROOF_BROWSER_ENGINES
+              --tmpfs "/home/browser:uid=$(id -u),gid=$(id -g),mode=0700"
+              -w /bookproof
+              -v "$PWD/tests/browser:/bookproof/tests/browser:ro"
+              -v "$PWD/samples:/bookproof/samples:ro"
+              -v "$PWD/artifacts/browser/site:/bookproof/artifacts/browser/site:ro"
+              -v "$PWD/artifacts/browser-smoke:/bookproof/artifacts/browser-smoke"
+              "$BOOKPROOF_PLAYWRIGHT_IMAGE")
+          fi
+          "${launch[@]}" node tests/browser/smoke.mjs artifacts/browser/site artifacts/browser-smoke
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         continue-on-error: true

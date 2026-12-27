@@ -269,6 +269,12 @@ node tests/browser/smoke.mjs artifacts/browser/site
 dotnet test tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
 ```
 
+The Linux browser job pulls the official Playwright image during WebAssembly publishing.
+When updating Playwright, match the locked version and verify the MCR image digest in build.yml.
+The container only needs loopback networking and writes captures to artifacts/browser-smoke.
+If the pull fails or exceeds four minutes, the runner installs the browsers directly.
+Smoke test failures always fail the job.
+
 Set `BOOKPROOF_SINGLE_VIEW_CAPTURES` to an absolute directory to keep the PNG files, control trees and manifest.
 The Linux job also runs separate tests with Lexicon, Publishing, References and Zotero omitted one at a time.
 
