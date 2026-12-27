@@ -489,3 +489,48 @@ test('module cache rates distinguish whole packages, retests, analysis hits and 
   assert.deepEqual(rates.tests, {reused: 1, executed: 3, unknown: 1});
   assert.deepEqual(cacheRates([], 0).tests, {reused: 0, executed: 0, unknown: 0});
 });
+
+// #703. The changed type can be several projects below its caller. A move out of the caller also changes its inputs.
+test('impact samples follow indirect dependencies, prefer local moves and bound diff excerpts', () => {
+  const {reviewDiff} = require('../../../scripts/impact-review.cjs');
+  const middle = {...producer, id: 'Middle', project: 'src/Middle/M.csproj', dependencies: [producer.id]};
+  const graph = [producer, middle, {...consumer, dependencies: [middle.id]}];
+  const files = Array.from({length: 299}, (_, i) => ({filename: 'src/Shared/' + i + '.cs', patch: 'x'.repeat(1000)}));
+  files.push({filename: 'src/Other/File.cs', previous_filename: 'src/Consumer/File.cs'});
+  const {scope, sample} = reviewDiff(graph, consumer.id, files);
+  assert.deepEqual(scope, {local: 1, upstream: 299, modules: [consumer.id, producer.id], limited: true});
+  assert.equal(sample.patches[0][2], 'src/Consumer/File.cs');
+  assert.equal(sample.patches[1][1].length, 950);
+  assert.equal(sample.patches.length, 3);
+  assert.equal(sample.files.length, 14);
+  assert.equal(sample.truncated, true);
+});
+
+// #703, run 2742. Preserve the independent evidence when GitHub Models supplies an invalid envelope.
+test('a local edit in a fully restored package still triggers a notice without a model', async t => {
+  const {review} = require('../../../scripts/impact-review.cjs');
+  const root = mkdtempSync(join(tmpdir(), 'impact-offline-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  mkdirSync(join(root, 'build'));
+  writeFileSync(join(root, 'build/modules.json'), JSON.stringify({modules: [consumer, producer]}));
+  const file = join(root, 'module-evidence.json');
+  writeFileSync(file, JSON.stringify({prepared: [consumer.id, producer.id]}));
+  const context = {repo: {owner: 'test', repo: 'app'}, eventName: 'push', ref: 'refs/heads/main',
+    sha: 'b'.repeat(40), payload: {repository: {private: false}, before: 'a'.repeat(40)}};
+  const notices = [];
+  const summary = {addHeading: () => summary, addRaw() {}, write() {}};
+  let requests = 0;
+  const repos = {compareCommitsWithBasehead() {
+    requests++;
+    return {data: {files: [{filename: 'src/Consumer/New.cs', patch: 'private text'}]}};
+  }};
+  await review({context, core: {summary, notice: text => notices.push(text)}, github: {rest: {repos}}},
+    async () => new Response('not JSON'), root);
+  assert.equal(requests, 1);
+  const evidence = readFileSync(file, 'utf8');
+  assert.doesNotMatch(evidence, /private text/);
+  const {impactReview, cacheRates} = JSON.parse(evidence);
+  assert.equal(impactReview.checks.find(row => row.owner === consumer.id).scope.local, 1);
+  assert.ok(notices.some(text => text.includes('Investigate local changes')));
+  assert.equal(cacheRates.build.reused, 2);
+});
