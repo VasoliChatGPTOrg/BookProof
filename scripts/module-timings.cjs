@@ -100,10 +100,15 @@ function inventory(jobs, sha, load, cached) {
 
 const historical = sha => JSON.parse(execFileSync('git', ['show', sha + ':build/modules.json'], {encoding: 'utf8'}));
 const states = {Passed: 'built', 'Verified cache': 'reused', 'No fresh evidence': 'unknown'};
-function retestReceipt(pages, owner, job) {
-  if (pages.length !== 1 || !Array.isArray(pages[0].decisions)) return false;
+function decisionFor(pages, owner, job) {
+  if (pages.length !== 1 || !Array.isArray(pages[0].decisions)) return;
   const [row, duplicate] = pages[0].decisions.filter(item => item.owner === owner);
-  return !duplicate && row?.head === job.head_sha && row?.build === 'skip' &&
+  if (!duplicate && row?.head === job.head_sha) return row;
+}
+
+function retestReceipt(pages, owner, job) {
+  const row = decisionFor(pages, owner, job);
+  return row?.build === 'skip' &&
     row.inspect === 'skip' && row.qodana === 'skip' &&
     ['verified binary with fresh tests', 'unchanged source and consumed compiler contracts'].includes(row.reason);
 }
@@ -205,12 +210,23 @@ function batchCost(evidence, load, baseline, feeds = false) {
     return interval;
   });
   const seconds = (Math.max(...intervals.map(item => item.end)) - Math.min(...intervals.map(item => item.start))) / 1000;
-  return {owners, seconds, minutes: measure(intervals).minutes, run: prepare.run_id};
+  // #703. Cold versus cold cannot exercise the incremental path, even with identical output bytes.
+  const reused = cached.size + [...workers].filter(([owner, job]) => {
+    if (outcome(job) === 'Verified cache' || retestReceipt([evidence], owner, job)) return true;
+    const row = decisionFor([evidence], owner, job);
+    return row && row.build === undefined && [row.inspect, row.qodana].includes('skip') &&
+      [row.inspect, row.qodana].every(value => value === 'skip' || value === 'run') &&
+      job.steps.some(step => step.name === 'Restore scoped inspection and symbol index' && step.conclusion === 'success');
+  }).length;
+  return {owners, seconds, minutes: measure(intervals).minutes, run: prepare.run_id, attempt: prepare.run_attempt, reused};
 }
 
 function compareBatches(baseline, current, load = historical, {feeds} = {}) {
   const before = batchCost(baseline, load, true, feeds);
   const after = batchCost(current, load, false);
+  if (feeds && before.run === after.run && before.attempt === after.attempt)
+    throw new Error('Feed comparison requires distinct run attempts');
+  if (feeds && !after.reused) throw new Error('No verified reuse in the incremental batch');
   if (before.owners.some((id, i) => id !== after.owners[i]) || before.owners.length !== after.owners.length)
     throw new Error('Module inventories differ');
   const seconds = after.seconds - before.seconds;
@@ -218,7 +234,8 @@ function compareBatches(baseline, current, load = historical, {feeds} = {}) {
   const describe = batch => batch.run + ' (' + batch.seconds + 's, ' + batch.minutes.toFixed(2) + ' runner minutes)';
   return 'Preparation and module jobs: ' + describe(before) + ' → ' + describe(after) + '. ' +
     (seconds ? Math.abs(seconds) + 's ' + (seconds > 0 ? 'more' : 'less') + ' elapsed' : 'Same elapsed time') + ', ' +
-    (minutes ? Math.abs(minutes).toFixed(2) + (minutes > 0 ? ' more' : ' fewer') : 'unchanged') + ' runner minutes.';
+    (minutes ? Math.abs(minutes).toFixed(2) + (minutes > 0 ? ' more' : ' fewer') : 'unchanged') + ' runner minutes.' +
+    (feeds ? ' Modules with verified reuse: ' + after.reused + '/' + after.owners.length + '.' : '');
 }
 
 // #703. Compare extracted verified feeds against the plans for the recorded SHAs.

@@ -197,12 +197,25 @@ test('compare complete module batches using their own preparation and worker tim
   assert.throws(() => compare(rebound, cached), /baseline/);
 
   // #703. Feed parity requires evidence that even the semantic cache was bypassed.
-  const parity = base => compareBatches(base, cached, load, {feeds: true});
+  const retry = batch => ({...batch, jobs: batch.jobs.map(item => ({...item, run_attempt: 2}))});
+  const parity = (base, next = retry(cached)) => compareBatches(base, next, load, {feeds: true});
   const bypass = name => ({name, conclusion: 'skipped'});
   const clean = {...full, jobs: full.jobs.map(item => ({...item, steps: [...item.steps,
     ...item.name === 'prepare' ? [bypass('Restore previously inspected archives')] :
       [bypass("Restore this module's package and receipt"), bypass('Restore scoped inspection and symbol index')]]}))};
   assert.match(parity(clean), /65s less elapsed/);
+  // #703. A second copy of a clean feed provides no evidence about the reuse path.
+  assert.throws(() => parity(clean, clean), /distinct run attempts/);
+  assert.throws(() => parity(clean, retry(clean)), /No verified reuse/);
+  assert.match(parity(clean, retry(rebound)), /verified reuse: 1\/2/);
+  const hit = {owner: owner(1), head: prepare.head_sha, inspect: 'skip', qodana: 'run'};
+  const partial = retry(full);
+  partial.decisions = [hit];
+  assert.throws(() => parity(clean, partial), /No verified reuse/);
+  partial.jobs[1].steps = [...partial.jobs[1].steps, {name: 'Restore scoped inspection and symbol index', conclusion: 'success'}];
+  assert.match(parity(clean, partial), /verified reuse: 1\/2/);
+  for (const decisions of [[hit, hit], [{...hit, head: 'b'.repeat(40)}], [{...hit, qodana: 'unknown'}]])
+    assert.throws(() => parity(clean, {...partial, decisions}), /No verified reuse/);
   assert.throws(() => parity(full), /bypass/);
   for (const item of clean.jobs) for (const step of item.steps.filter(s => s.conclusion === 'skipped')) {
     step.conclusion = 'success';
