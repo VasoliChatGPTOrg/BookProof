@@ -5,7 +5,7 @@ namespace Vipl.BookProof.CodeMetrics;
 internal sealed class TestComparison
 {
     private static readonly XNamespace Trx = "http://microsoft.com/schemas/VisualStudio/TeamTest/2010";
-    private readonly Dictionary<Result, int> counts = [];
+    private readonly Dictionary<Result, int> _counts = [];
 
     private sealed record Result( Guid Id, string Name, string Outcome );
 
@@ -26,7 +26,7 @@ internal sealed class TestComparison
                 Console.Error.WriteLine( $"{artifact} differs: {string.Join( Environment.NewLine, changes )}" );
                 return 1;
             }
-            Console.WriteLine( $"{artifact}: {baseline.counts.Values.Sum()} matching test results." );
+            Console.WriteLine( $"{artifact}: {baseline._counts.Values.Sum()} matching test results." );
         }
         return 0;
     }
@@ -56,7 +56,7 @@ internal sealed class TestComparison
                 throw new InvalidDataException( $"Unexpected test result for {name}: {outcome}." );
             }
             var result = new Result( id, name, outcome );
-            counts[ result ] = counts.GetValueOrDefault( result ) + 1;
+            _counts[ result ] = _counts.GetValueOrDefault( result ) + 1;
             if ( outcome == "Passed" )
             {
                 passed ++;
@@ -65,22 +65,16 @@ internal sealed class TestComparison
         // #703. VSTest can report notExecuted=0 for skipped rows. Check the actual outcomes above.
         var counters = summary.Element( Trx + "Counters" );
         if ( passed == 0 || ( int? ) counters?.Attribute( "passed" ) != passed ||
-             ( int? ) counters?.Attribute( "total" ) != counts.Values.Sum() || ( int? ) counters?.Attribute( "failed" ) != 0 )
+             ( int? ) counters.Attribute( "total" ) != _counts.Values.Sum() || ( int? ) counters.Attribute( "failed" ) != 0 )
         {
             throw new InvalidDataException( "Missing or inconsistent test results." );
         }
     }
 
-    internal IEnumerable<string> Differences( TestComparison current )
-    {
-        foreach ( var row in counts.Keys.Union( current.counts.Keys ) )
-        {
-            var before = counts.GetValueOrDefault( row );
-            var after = current.counts.GetValueOrDefault( row );
-            if ( before != after )
-            {
-                yield return $"{row.Name} ({row.Id}, {row.Outcome}): {before} -> {after}";
-            }
-        }
-    }
+    internal IEnumerable<string> Differences( TestComparison current ) =>
+        from row in _counts.Keys.Union( current._counts.Keys )
+        let before = _counts.GetValueOrDefault( row )
+        let after = current._counts.GetValueOrDefault( row )
+        where before != after
+        select $"{row.Name} ({row.Id}, {row.Outcome}): {before} -> {after}";
 }
