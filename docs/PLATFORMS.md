@@ -505,6 +505,9 @@ Consequences:
   interprets IL, which is the slowest start and steady state of the four and is why work that would leave the UI
   thread on the desktop holds the page. Android starts from precompiled ReadyToRun code where the profile covers it.
   Run 2742 measured Android display and iOS simulator demo observation separately. Their endpoints differ.
+- **Memory on Android.** The assemblies are packaged uncompressed (`AndroidEnableAssemblyCompression=false`, #708). The .NET for
+  Android host otherwise decompresses each into memory that it keeps until the process ends; uncompressed ones are read in
+  place from the package. The package is larger in exchange.
 - **Reflection and trim warnings.** The browser uses full trimming. The trim, single-file and AOT analyzers read the
   code of every head (TD-75, #621): `build/Mobile.props` turns them on for Android and iOS, and `Directory.Build.targets`
   demands them from every project of `net11.0` and `net11.0-browser`. Partial trimming on mobile can still expose

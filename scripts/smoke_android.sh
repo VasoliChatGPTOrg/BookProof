@@ -44,8 +44,11 @@ if ! grep -Fxq "$avd" "$output/avd-list.log"; then
     exit 1
 fi
 # #518. The Google images killed BookProof behind DocumentsUI with 2560 and 4096 MB (52107945868).
+# #708. BOOKPROOF_ANDROID_MEMORY names a smaller size, to see whether the application stays behind the file picker.
 memory=()
-if [[ $image == *ps16k* ]]; then
+if [[ -n ${BOOKPROOF_ANDROID_MEMORY:-} ]]; then
+    memory=(-memory "$BOOKPROOF_ANDROID_MEMORY")
+elif [[ $image == *ps16k* ]]; then
     memory=(-memory 6144)
 fi
 emulator -avd "$avd" "${memory[@]}" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$output/emulator.log" 2>&1 &
@@ -279,7 +282,10 @@ fi
 
 # #708. Android ends the largest application in the background first. The figures are evidence and decide nothing.
 record_memory() { # <where the application is>
-    printf 'Memory %s: %s\n' "$1" "$(timeout 20 adb shell dumpsys meminfo "$package" | tr -d '\r' | grep 'TOTAL PSS' | xargs || true)" | tee -a "$output/memory.txt"
+    local table="$output/memory-${1// /-}.txt"
+    timeout 20 adb shell dumpsys meminfo "$package" 2>&1 | tr -d '\r' >"$table" || true
+    # The summary names what fills the memory, in kB: "Native Heap: 1000 1200".
+    printf 'Memory %s: %s\n' "$1" "$(grep -E '(Java Heap|Native Heap|Code|Graphics|Private Other|System|TOTAL PSS):' "$table" | xargs || true)" | tee -a "$output/memory.txt"
 }
 record_memory 'on screen'
 timeout 10 adb shell input keyevent KEYCODE_HOME

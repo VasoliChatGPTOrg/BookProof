@@ -19,7 +19,7 @@ case "$*" in
   'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
   'shell getprop ro.build.version.sdk') printf '%s\r\n' "$BOOKPROOF_TEST_API" ;;
   'shell getprop ro.build.version.release') printf '%s\r\n' "$BOOKPROOF_TEST_RELEASE" ;;
-  'shell dumpsys meminfo org.bookproof.app') printf ' App Summary\r\n  TOTAL PSS:   612000   TOTAL RSS:   790000\r\n' ;;
+  'shell dumpsys meminfo org.bookproof.app') printf ' App Summary\r\n         Native Heap:   201000   202000\r\n  TOTAL PSS:   612000   TOTAL RSS:   790000\r\n' ;;
   'shell getconf PAGE_SIZE') printf '%s\r\n' "$BOOKPROOF_TEST_PAGE_SIZE" ;;
   'shell cmd package list packages --user 0 com.google.android.gms')
     if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
@@ -202,7 +202,8 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   assert.match(report, /^PASS Android 12 AOSP startup and document workflow/m);
   // #708, acceptance 1. Both figures stand in the log and in the evidence.
   for (const place of ['on screen', 'in the background']) {
-    assert.ok(read('memory.txt').includes(`Memory ${place}: TOTAL PSS: 612000 TOTAL RSS: 790000`));
+    assert.ok(read('memory.txt').includes(`Memory ${place}: Native Heap: 201000 202000 TOTAL PSS: 612000 TOTAL RSS: 790000`));
+    assert.match(read(`memory-${place.replaceAll(' ', '-')}.txt`), /App Summary/);
   }
   for (const file of ['sdk.log', 'avd.log']) assert.match(read(file), /system-images;android-31;default;x86_64/);
   assert.match(read('avd.log'), /--device pixel/);
@@ -233,6 +234,10 @@ test('Android runs on a named image with 16 KB pages', t => {
   for (const file of ['sdk.log', 'avd.log']) assert.ok(read(file).includes(image));
   // #518. DocumentsUI displaced the app on both 16 KB images in 52107945868.
   assert.match(read('emulator.log'), /-memory 6144/);
+  // #708, acceptance 2. The same workflow can run with the memory at which the system ended the application.
+  const small = smoke(t, 'google-play', {...settings, BOOKPROOF_ANDROID_MEMORY: '2560'});
+  assert.equal(small.status, 0, small.error);
+  assert.match(small.read('emulator.log'), /-memory 2560/);
   assert.match(read('device.txt'), /System: Android 17 google_apis_ps16k, API 37\nPage size: 16384/);
   assert.match(report, /^PASS Android 17 google_apis_ps16k startup and document workflow/m);
   // The evidence must come from the named system.
