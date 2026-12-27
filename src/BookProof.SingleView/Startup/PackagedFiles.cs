@@ -26,6 +26,7 @@ internal sealed class PackagedFiles( StudioWindow workspace, Action<string> writ
         Ask( "save" );
         await SaveAsync();
         var project = Workspace.RecentFiles.Read().First( file => file.Kind == RecentFileKind.Project ).Path;
+        RequireOneExtension( project );
         Pass( Path.GetFileName( project ) );
 
         Step( "save again" );
@@ -49,7 +50,8 @@ internal sealed class PackagedFiles( StudioWindow workspace, Action<string> writ
         var opened = Workspace.Session.Project.After!;
         Require( !ReferenceEquals( opened, edited ), "No book was opened: " + Workspace.GlobalStatus.Text );
         Require( Text( opened ).Contains( Saved + Saved, StringComparison.Ordinal ), "The opened book does not contain the edits." );
-        Pass( Path.GetFileName( opened.SourcePath ) ?? "" );
+        RequireOneExtension( opened.SourcePath! );
+        Pass( Path.GetFileName( opened.SourcePath )! );
 
         Step( "leave" );
         await Workspace.ExecuteAsync( "theme-dark" );
@@ -58,5 +60,13 @@ internal sealed class PackagedFiles( StudioWindow workspace, Action<string> writ
         await TypeAsync( editor, FirstParagraph( editor ), Unsaved );
         await Workspace.WriteRecoveryVersionAsync();
         Pass( "an edit without a save" );
+    }
+
+    /// <summary>Run 2725: the picker of Android offered "revision.bookproof.bookproof".</summary>
+    private static void RequireOneExtension( string path )
+    {
+        var extension = Path.GetExtension( path );
+        Require( extension.Length > 0 && !Path.GetFileNameWithoutExtension( path ).EndsWith( extension, StringComparison.OrdinalIgnoreCase ),
+            "The document has no name with one extension: " + Path.GetFileName( path ) );
     }
 }
