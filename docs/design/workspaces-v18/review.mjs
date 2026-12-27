@@ -53,13 +53,32 @@ try {
     };
     try {
       await page.goto('http://localhost/bookproof?os='+os+'#reading');
+      // V18 review. Optional local axe-core file keeps the standalone prototype offline.
+      if(process.env.AXE_CORE_PATH)await page.addScriptTag({path:process.env.AXE_CORE_PATH});
       await page.selectOption('#demo-theme',theme);
+      const books=page.locator('.book-strip [role=tablist]');
+      const tabIds=await page.locator('.book-list [role=tab]').evaluateAll(tabs=>tabs.map(tab=>tab.id));
+      assert(tabIds.length>1);
+      assert.equal(await books.getAttribute('aria-owns'),tabIds.join(' '));
+      assert.equal(await books.locator('[data-close-book]').count(),0);
+      await page.locator('.book-list [aria-selected=true]').focus();
+      await key('ArrowRight');
+      assert.equal(await page.locator('.book-list [aria-selected=true]').getAttribute('id'),tabIds[1]);
+      await key('ArrowLeft');
+      assert.equal(await page.locator('.book-list [aria-selected=true]').getAttribute('id'),tabIds[0]);
       await key('Alt+w');await snap('chooser');await key('Escape');
       for(const [name,tabs] of Object.entries(workspaces)){
         await switchTo(name);
         assert.equal(await page.locator('.ribbon-panel.current').getAttribute('data-panel'),tabs[0]);
         if(name!=='Workspace Designer')assert.match(await page.locator('.book-strip [aria-selected=true]').innerText(),/\.epub/);
         await snap(name);
+        if(process.env.AXE_CORE_PATH){
+          const failures=await page.evaluate(async()=>{
+            const audit=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+            return audit.violations.map(rule=>[rule.id,rule.nodes.map(node=>node.target)]);
+          });
+          assert.deepEqual(failures,[],width+' / '+name+' accessibility');
+        }
         for(const tab of ['Home',...tabs,'View']){
           const selector='.tabs [data-tab="'+tab+'"]';
           if(await page.locator(selector).isVisible())await click(selector);
