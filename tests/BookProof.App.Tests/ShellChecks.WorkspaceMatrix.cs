@@ -1,3 +1,5 @@
+using Avalonia.Layout;
+
 namespace Vipl.BookProof.App.Tests;
 
 // Issue #471 ("V17 new groups and panels at width/scale/theme/locale ..., verify no overlap and no hidden-target mutations"; "Exercise session
@@ -181,6 +183,49 @@ public sealed partial class ShellChecks
         }
 
         studio.CloseTestSession();
+    }
+
+    // #709. In Checks 2783 the default slider occupies 50 DIP in a status row with a 26 DIP minimum.
+    // Compare the desktop target in the same live window before changing the shipped theme or touch sizes.
+    internal void CaptureDesktopDensity( GuiCaptureReport report )
+    {
+        var studio = OpenDemoDesign();
+        Execute( studio, "theme-light" );
+        var zoom = Find<Slider>( studio, "StudioZoom" );
+        var editor = Find<ContentControl>( studio, "StudioEditorContent" );
+        foreach ( var kind in new[] { WorkspaceKind.Edit, WorkspaceKind.Print } )
+        {
+            Execute( studio, WorkspaceCommand( kind ) );
+            foreach ( var ( width, height ) in new[] { ( 1280, 800 ), ( 900, 690 ) } )
+            {
+                studio.Height = height;
+                ResizeStudio( studio, width );
+                var name = $"density-{kind.ToString().ToLowerInvariant()}-{width}x{height}-";
+                var before = Capture( name + "default" );
+                var value = zoom.Value;
+                var target = StudioLayout.Number( "Status.MinHeight", studio );
+                zoom.MinHeight = target;
+                zoom.Height = target;
+                var compact = Capture( name + "compact" );
+                Assert.True( compact >= before );
+                Assert.Equal( value, zoom.Value );
+                Assert.True( zoom.Bounds.Height >= StudioLayout.Number( "Target.Minimum", studio ) );
+                zoom.ClearValue( Layoutable.HeightProperty );
+                zoom.ClearValue( Layoutable.MinHeightProperty );
+            }
+        }
+
+        studio.CloseTestSession();
+        return;
+
+        double Capture( string name )
+        {
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            SettlePrintPreview( studio );
+            report.Add( studio, name, "workspace", "light" );
+            return editor.Bounds.Height;
+        }
     }
 
     private static string WorkspaceCommand( WorkspaceKind kind ) => "workspace-" + kind.ToString().ToLowerInvariant();
