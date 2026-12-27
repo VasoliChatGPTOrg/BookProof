@@ -17,6 +17,8 @@ case "$*" in
       printf '1\r\n'
     fi ;;
   'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
+  'shell getprop ro.build.version.sdk') printf '%s\r\n' "$BOOKPROOF_TEST_API" ;;
+  'shell getprop ro.build.version.release') printf '%s\r\n' "$BOOKPROOF_TEST_RELEASE" ;;
   'shell getconf PAGE_SIZE') printf '%s\r\n' "$BOOKPROOF_TEST_PAGE_SIZE" ;;
   'shell cmd package list packages --user 0 com.google.android.gms')
     if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
@@ -161,13 +163,13 @@ function smoke(t, scenario, settings = {}) {
   const output = join(root, 'evidence');
   const result = spawnSync('bash', [join(__dirname, '../../../scripts/smoke_android.sh'), apk, output], {
     env: {...process.env, TMPDIR: root, ANDROID_HOME: '', PATH: root + ':' + process.env.PATH, BOOKPROOF_SMOKE_TEST: scenario,
-      BOOKPROOF_TEST_PAGE_SIZE: '4096', ...settings},
+      BOOKPROOF_TEST_PAGE_SIZE: '4096', BOOKPROOF_TEST_API: '31', BOOKPROOF_TEST_RELEASE: '12', ...settings},
     timeout: 15000, encoding: 'utf8'
   });
   assert.ifError(result.error);
   assert.equal(result.signal, null);
   return {
-    status: result.status, error: result.stderr,
+    status: result.status, error: result.stderr, report: result.stdout,
     taps: () => readFileSync(join(root, 'taps'), 'utf8').trim().split('\n'),
     has: name => existsSync(join(output, name)),
     read: name => readFileSync(join(output, name), 'latin1')
@@ -184,8 +186,9 @@ test('Android verifies the original cold launch after the device wait expires', 
 });
 
 test('Android 12 AOSP starts the demo without Play services and captures evidence', t => {
-  const {status, error, read, taps} = smoke(t, 'running');
+  const {status, error, read, taps, report} = smoke(t, 'running');
   assert.equal(status, 0, error);
+  assert.match(report, /^PASS Android 12 AOSP startup and document workflow/m);
   for (const file of ['sdk.log', 'avd.log']) assert.match(read(file), /system-images;android-31;default;x86_64/);
   assert.match(read('avd.log'), /--device pixel/);
   assert.equal(read('avd-list.log').trim(), 'bookproof-smoke');
@@ -206,15 +209,20 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
 
 // #518, review 8002241713, point 3: Android 16 and 17 and memory pages of 16 KB. Those images have Google APIs, which only the AOSP image must not have.
 test('Android runs on a named image with 16 KB pages', t => {
-  const image = 'system-images;android-36;google_apis_ps16k;x86_64';
-  const {status, error, read} = smoke(t, 'google-play', {BOOKPROOF_ANDROID_IMAGE: image, BOOKPROOF_TEST_PAGE_SIZE: '16384'});
+  const image = 'system-images;android-37.0;google_apis_ps16k;x86_64';
+  const settings = {BOOKPROOF_ANDROID_IMAGE: image, BOOKPROOF_TEST_PAGE_SIZE: '16384', BOOKPROOF_TEST_API: '37', BOOKPROOF_TEST_RELEASE: '17'};
+  const {status, error, read, report} = smoke(t, 'google-play', settings);
   assert.equal(status, 0, error);
   for (const file of ['sdk.log', 'avd.log']) assert.ok(read(file).includes(image));
-  assert.match(read('device.txt'), /Page size: 16384/);
-  const small = smoke(t, 'running', {BOOKPROOF_ANDROID_IMAGE: image});
-  assert.notEqual(small.status, 0);
-  assert.ok(small.error.includes('4096 bytes instead of 16384'), small.error);
-  assert.ok(!small.has('install.log'));
+  assert.match(read('device.txt'), /System: Android 17 google_apis_ps16k, API 37\nPage size: 16384/);
+  assert.match(report, /^PASS Android 17 google_apis_ps16k startup and document workflow/m);
+  // The evidence must come from the named system.
+  for (const [setting, message] of [[{BOOKPROOF_TEST_PAGE_SIZE: '4096'}, '4096 bytes instead of 16384'], [{BOOKPROOF_TEST_API: '36'}, 'API 36 instead of 37']]) {
+    const other = smoke(t, 'google-play', {...settings, ...setting});
+    assert.notEqual(other.status, 0);
+    assert.ok(other.error.includes(message), other.error);
+    assert.ok(!other.has('install.log'));
+  }
 });
 
 // #575. Preserve diagnostics and reject incomplete evidence at each startup stage.

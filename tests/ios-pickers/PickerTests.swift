@@ -12,12 +12,22 @@ final class PickerTests: XCTestCase {
         let confirm = app.buttons.matching(NSPredicate(format: "label IN {'Save', 'Move', 'Copy'}")).firstMatch
         tap(confirm, "save the project")
         tap(confirm, "save the exported EPUB")
-        tap(app.cells.matching(NSPredicate(format: "label CONTAINS[c] 'epub'")).firstMatch, "open the exported EPUB")
+        tap(exportedBook(), "open the exported EPUB")
         // A picker that only selects a file on the first tap has a button to open it.
         let open = app.buttons["Open"]
         if open.waitForExistence(timeout: 5) && open.isEnabled { open.tap() }
         // The script ends the application when its report is complete. Until then this test keeps it in the foreground.
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 180), "The check of the files did not finish")
+    }
+
+    /// The picker can hide the extension and name only the file, and it can start in a folder other than the one of the export.
+    private func exportedBook() -> XCUIElement {
+        let book = app.cells.matching(NSPredicate(format: "label CONTAINS[c] 'epub' OR label BEGINSWITH[c] 'revision.edited'")).firstMatch
+        if !book.waitForExistence(timeout: 30) {
+            let recents = app.buttons["Recents"]
+            if recents.exists && recents.isHittable { recents.tap() }
+        }
+        return book
     }
 
     private func tap(_ element: XCUIElement, _ purpose: String) {

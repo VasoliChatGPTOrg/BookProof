@@ -75,6 +75,17 @@ if [[ $image == *';default;'* ]] && grep -Eq '^package:com\.google\.android\.gms
 fi
 
 adb shell getprop ro.build.fingerprint >"$output/device.txt"
+# #518. The report names the system that ran, and another one than the image names is no evidence for it.
+IFS=';' read -r _ platform tag _ <<<"$image"
+expected_api=${platform#android-}
+api=$(adb shell getprop ro.build.version.sdk | tr -d '\r' || true)
+if [[ $api != "${expected_api%%.*}" ]]; then
+    printf 'The emulator runs API %s instead of %s.\n' "$api" "${expected_api%%.*}" >&2
+    exit 1
+fi
+[[ $tag == default ]] && tag=AOSP
+system="Android $(adb shell getprop ro.build.version.release | tr -d '\r') $tag"
+printf 'System: %s, API %s\n' "$system" "$api" >>"$output/device.txt"
 # #518, review 8002241713, point 3. An image for 16 KB pages that runs with 4 KB pages proves nothing.
 page_size=$(adb shell getconf PAGE_SIZE | tr -d '\r' || true)
 printf 'Page size: %s\n' "$page_size" >>"$output/device.txt"
@@ -272,4 +283,4 @@ if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.l
     exit 1
 fi
 mv -- "$screenshot" "$output/workspace.png"
-printf 'PASS Android 12 AOSP startup and document workflow (PID %s)\n' "$app_pid"
+printf 'PASS %s startup and document workflow (PID %s)\n' "$system" "$app_pid"
