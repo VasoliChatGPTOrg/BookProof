@@ -82,6 +82,26 @@ internal sealed partial class SingleViewSuite
         .Where( control => control.TemplatedParent is not ( SplitButton or NumericUpDown ) && control.FindAncestorOfType<ScrollBar>() is null && control.FindAncestorOfType<Slider>() is null )
         .Where( control => control.FindAncestorOfType<ScrollViewer>() is not { } scroll || scroll.Bounds.Intersects( new Rect( control.TranslatePoint( default, scroll ) ?? default, control.Bounds.Size ) ) );
 
+    internal void UnopenedTabs()
+    {
+        var ( view, _, studio ) = Open( 390, 844, true );
+        var pages = studio.Ribbon.Items.OfType<TabItem>().Where( page => page != studio.Ribbon.SelectedItem ).ToArray();
+        var unopened = pages.Where( page => ( ( RibbonStrip ) page.Content! ).Children.Count == 0 ).ToArray();
+        // The window opens with its first tab and then changes to the tab of the workspace.
+        Assert.True( unopened.Length > 4 && unopened.Length >= pages.Length - 1, $"Only {unopened.Length} of {pages.Length} other tabs wait to be opened" );
+        foreach ( var page in unopened )
+        {
+            var strip = ( RibbonStrip ) page.Content!;
+            var groups = strip.Groups;
+            Assert.True( groups.Count > 0, page.Header + " has no group" );
+            studio.Ribbon.SelectedItem = page;
+            Settle( view );
+            Assert.Equal( groups, strip.Children.OfType<RibbonGroup>() );
+            Assert.True( groups.Any( group => group.IsEffectivelyVisible && group.Bounds.Width > 0 ), page.Header + " shows no group" );
+        }
+        view.Close();
+    }
+
     internal void RibbonOverflow()
     {
         TouchTest( 390,

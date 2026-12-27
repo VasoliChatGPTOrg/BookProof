@@ -26,7 +26,9 @@ public sealed partial class StudioWindow
         EditorHost.Content = new WorkspacePreview( Panes, ( id, label, icon ) => Cmd( id, label, icon ) ).Document( screen );
         ReviewActions.Correction.ShowSample( book.OriginalSnippet, book.RevisionSnippet );
 
-        var galleryCards = this.GetLogicalDescendants().OfType<Button>().Where( button => button.Classes.Contains( StudioClasses.StyleCard ) );
+        // A tab that has not been opened keeps its groups outside the window (#708).
+        var groups = RibbonStrips.SelectMany( strip => strip.Groups ).Prepend<ILogical>( this );
+        var galleryCards = groups.SelectMany( part => part.GetLogicalDescendants() ).OfType<Button>().Where( button => button.Classes.Contains( StudioClasses.StyleCard ) );
         foreach ( var control in Commands.Values.SelectMany( controls => controls ).Concat( galleryCards ) )
         {
             control.IsEnabled = true;

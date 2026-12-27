@@ -125,6 +125,11 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "A dialog that names itself in its constructor opens in the view and returns its choice" ) ]
     public void Confirmation() => _suite.Confirmation();
 
+    // Issue #708, criterion 3: a control in the window holds an instance of every style rule for its type, and the tabs that nobody has opened held
+    // two thirds of them on a phone. Their groups join the window, all and in their order, when the tab is opened.
+    [ AvaloniaFact( DisplayName = "The groups of a ribbon tab join the window when the tab is first opened" ) ]
+    public void UnopenedTabs() => _suite.UnopenedTabs();
+
     // Issue #573, criterion 2: the phone's ribbon moves the groups that do not fit into More groups, each of which still
     // opens its own commands, instead of running past the edge of the view.
     [ AvaloniaFact( DisplayName = "A phone ribbon moves the groups that do not fit into More groups" ) ]

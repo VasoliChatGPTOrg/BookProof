@@ -17,11 +17,33 @@ namespace Vipl.BookProof.Ribbon.Rendering;
 /// </summary>
 public sealed class RibbonStrip : Panel
 {
+    private RibbonGroup[] _waiting = [];
+
+    public RibbonStrip()
+    {
+    }
+
+    /// <summary>
+    /// A strip whose groups join it when its tab is first opened. A control in the window holds an instance of every style rule
+    /// for its type, and the tabs that nobody has opened held two thirds of the styles of a phone (#708).
+    /// </summary>
+    public RibbonStrip( IEnumerable<RibbonGroup> groups ) => _waiting = [ .. groups ];
+
+    /// <summary>The groups in their ribbon order, also while the tab has not been opened yet.</summary>
+    public IReadOnlyList<RibbonGroup> Groups => _waiting.Length > 0 ? _waiting : [ .. Children.OfType<RibbonGroup>() ];
+
     /// <summary>The groups that the current width moves into More groups, in their ribbon order.</summary>
     public IReadOnlyList<RibbonGroup> OverflowGroups { get; private set; } = [];
 
     /// <summary>The More groups button once a width has needed it; hidden while every group fits.</summary>
     public Button? OverflowButton { get; private set; }
+
+    protected override void OnAttachedToVisualTree( VisualTreeAttachmentEventArgs e )
+    {
+        base.OnAttachedToVisualTree( e );
+        Children.AddRange( _waiting );
+        _waiting = [];
+    }
 
     protected override Size MeasureOverride( Size availableSize )
     {

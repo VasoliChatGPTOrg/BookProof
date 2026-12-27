@@ -448,9 +448,8 @@ public sealed partial class ProofingChecks
         var list = Find<ListBox>( studio, "StudioProblems" );
         Assert.True( completed.Counts.Errors > 0 && studio.CommandUnavailable( "validation-cancel" ) == FindingsText.NoValidationRunning
             && studio.Commands[ "validation-cancel" ].All( control => !control.IsEnabled ), "Cancel must wait for a running validation" );
-        var placements = studio.Commands[ "validation-cancel" ].ToLookup( control => control.GetLogicalAncestors().OfType<TabItem>().FirstOrDefault()?.Tag );
-        var epubCancel = placements[ StudioRibbonTab.Epub ].OfType<Button>().Single();
-        Assert.True( placements[ StudioRibbonTab.Validation ].Any() && AutomationProperties.GetName( epubCancel ) == FindingsText.CancelRunningValidation,
+        var epubCancel = CommandControls<Button>( studio, "validation-cancel", StudioRibbonTab.Epub ).Single();
+        Assert.True( CommandControls<Control>( studio, "validation-cancel", StudioRibbonTab.Validation ).Any() && AutomationProperties.GetName( epubCancel ) == FindingsText.CancelRunningValidation,
             "Cancel must be one command placed in the Validation ribbon and, with its name, in the EPUB ribbon" );
 
         var validation = gate.StartOutdatedValidation( studio );
