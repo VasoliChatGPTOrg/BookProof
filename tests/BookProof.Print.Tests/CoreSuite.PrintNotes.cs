@@ -221,7 +221,10 @@ public sealed partial class CoreSuite
         Assert.All( pages, page => Assert.False( string.IsNullOrWhiteSpace( page ) ) );
         var text = string.Join( " ", pages.Skip( 1 ) );
         Assert.Equal( markers, Regex.Matches( text, @"Word\d{3}" ).Select( match => match.Value ) );
-        foreach ( var word in new[] { "Startcall", "Firstnote", "Middle", "Nextcall", "Secondnote", "Aftercall", "Tail", "Lastword" } )
+        foreach ( var word in new[]
+        {
+            "Startcall", "Firstnote", "Middle", "Nextcall", "Secondnote", "Aftercall", "Tail", "Lastword"
+        } )
         {
             Assert.Single( Regex.Matches( text, word ) );
         }
