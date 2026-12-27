@@ -1,6 +1,6 @@
 // #670. Measure a single Actions attempt from saved jobs pages and optional raw job logs.
 const {execFileSync} = require('node:child_process');
-const {existsSync, readFileSync} = require('node:fs');
+const {existsSync, readdirSync, readFileSync} = require('node:fs');
 const {dirname, join} = require('node:path');
 const {createHash} = require('node:crypto');
 const {analyze} = require('../.github/actions/verification-summary/sarif.cjs');
@@ -307,6 +307,47 @@ function compareFeeds(before, after) {
   return before.size + ' byte-identical module packages with matching provenance and tested dependencies.';
 }
 
+// #703. Bind the application inventory to this run before comparing across product versions.
+function applicationEvidence(root, commit, packages, repository = 'https://github.com/VasoliChatGPTOrg/BookProof') {
+  const {components, inventory} = require('../.github/actions/verification-summary/release.cjs');
+  const folder = join(root, 'BookProof-Full-release-composition');
+  const lock = createHash('sha256').update(readFileSync(join(root, 'composition.lock.json'))).digest('hex');
+  const files = readdirSync(folder).filter(name => name.endsWith('.json')).sort();
+  const sums = [], manifests = new Map(), platforms = new Map();
+  let bom, version;
+  for (const name of files) {
+    const bytes = readFileSync(join(folder, name));
+    sums.push(createHash('sha256').update(bytes).digest('hex') + '  ' + name);
+    const item = JSON.parse(bytes);
+    const target = /^BookProof-Full-(.+)\.json$/.exec(name)?.[1];
+    if (!target) {
+      version = item.metadata?.component?.version;
+      if (bom || !version || name !== 'BookProof-' + version + '-Full-modules.cdx.json')
+        throw new Error('Unexpected application inventory: ' + name);
+      bom = item;
+      continue;
+    }
+    if (item.composition_sha256 !== lock || !item.dotnet_sdk) throw new Error('Wrong lock or missing SDK for ' + target);
+    manifests.set(target, item);
+    platforms.set(target, {sdk: item.dotnet_sdk, targets: item.targets});
+  }
+  if (!bom || read(join(folder, 'SHA256SUMS')).trimEnd() !== sums.join('\n'))
+    throw new Error('Missing inventory or inconsistent application checksums');
+  const entries = components(manifests, version, commit);
+  if (entries.length !== packages.size || entries.some(entry => {
+    const locked = packages.get(entry.id);
+    return !locked || ['version', 'source_commit', 'sha256'].some(key => entry[key] !== locked[key]);
+  })) throw new Error('Application modules differ from the verified feed');
+  if (!isDeepStrictEqual(bom, inventory(entries, version, commit, repository, manifests)))
+    throw new Error('CycloneDX inventory differs from platform manifests');
+  return {platforms, components: bom.components};
+}
+
+function compareApplications(before, after) {
+  if (!isDeepStrictEqual(before, after)) throw new Error('Different application targets, SDKs or restored packages');
+  return before.platforms.size + ' matching Full platform manifests and ' + before.components.length + ' matching components.';
+}
+
 // #703. Compare reported rule identities, including CodeQL query packs, independently of run dates.
 function compareSarif(before, after) {
   const component = ({name, version, semanticVersion, rules = []}) => {
@@ -331,10 +372,12 @@ function compareSarif(before, after) {
 
 if (require.main === module) {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
+    applications: {type: 'boolean'},
     replay: {type: 'boolean'}, baseline: {type: 'string'}, feeds: {type: 'boolean'}, sarif: {type: 'boolean'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
   }});
   const pages = positionals.map(path => JSON.parse(read(path)));
   if (values.sarif && !values.feeds) throw new Error('--sarif requires --feeds');
+  if (values.applications && !values.feeds) throw new Error('--applications requires --feeds');
   if (values.feeds && !values.baseline) throw new Error('--feeds requires --baseline');
   if (values.replay) {
     if (pages.length !== 1) throw new Error('Replay exactly one module evidence artifact');
@@ -347,12 +390,17 @@ if (require.main === module) {
     if (values.feeds) {
       const feed = (path, evidence) => {
         const prepare = evidence.jobs.find(job => job.name === 'prepare');
-        return composition(dirname(path), snapshot(process.cwd(), prepare.head_sha));
+        const root = dirname(path), head = prepare.head_sha;
+        const packages = composition(root, snapshot(process.cwd(), head));
+        return {packages, applications: values.applications && applicationEvidence(root, head, packages)};
       };
-      console.log(compareFeeds(feed(values.baseline, baseline), feed(positionals[0], pages[0])));
+      const before = feed(values.baseline, baseline), after = feed(positionals[0], pages[0]);
+      console.log(compareFeeds(before.packages, after.packages));
+      if (values.applications) console.log(compareApplications(before.applications, after.applications));
       if (values.sarif) console.log(compareSarif(dirname(values.baseline), dirname(positionals[0])));
     }
   }
   console.log(report(pages, values));
 }
-module.exports = {replay, compareSarif, composition, compareFeeds, compareBatches, complete, events, matrix, measure, report};
+module.exports = {applicationEvidence, compareApplications, replay, compareSarif, composition, compareFeeds,
+  compareBatches, complete, events, matrix, measure, report};

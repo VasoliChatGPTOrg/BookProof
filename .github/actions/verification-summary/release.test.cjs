@@ -111,3 +111,50 @@ test('Full requires every declared restore target and rejects extra runtimes', (
     assert.throws(validate, /Wrong runtime/);
   }
 });
+
+// #703, Applications 2742. Valid release checksums alone do not tie a manifest to the tested feed.
+test('application comparison binds each product to its own revision, lock, targets and restore graph', async t => {
+  const {applicationEvidence, compareApplications} = require('../../../scripts/module-timings.cjs');
+  const {mkdir} = require('node:fs/promises');
+  const root = await mkdtemp(join(tmpdir(), 'bp-applications-'));
+  t.after(() => rm(root, {recursive: true, force: true}));
+  const context = {sha: commit, serverUrl: 'https://github.com', repo: {owner: 'owner', repo: 'BookProof'}};
+  const summary = {addHeading() { return this; }, addRaw() { return this; }, async write() {}};
+  const manifests = targets();
+  const lock = JSON.stringify(components(manifests, version, commit));
+  const packages = new Map(JSON.parse(lock).map(entry => [entry.id, entry]));
+  const folder = join(root, 'BookProof-Full-release-composition');
+  await mkdir(folder);
+  await writeFile(join(root, 'composition.lock.json'), lock);
+  const read = () => applicationEvidence(root, context.sha, packages, 'https://github.com/owner/BookProof');
+  async function build(product) {
+    for (const [key, item] of manifests) {
+      Object.assign(item, {version: product, commit: context.sha, composition_sha256: hash('sha256', lock), dotnet_sdk: '11.0.101'});
+      await writeFile(join(folder, 'BookProof-Full-' + key + '.json'), JSON.stringify(item));
+    }
+    await record({context, core: {summary}}, product, folder);
+  }
+  await build(version);
+  const first = read();
+  context.sha = 'c'.repeat(40);
+  assert.throws(read, /Wrong product or source/);
+  await rm(join(folder, 'BookProof-' + version + '-Full-modules.cdx.json'));
+  await build('1.2.3.5');
+  assert.match(compareApplications(first, read()), /10 matching Full platform manifests/);
+  manifests.get('Browser').nuget[0].version = '2.0.0';
+  const browser = join(folder, 'BookProof-Full-Browser.json');
+  const checksums = join(folder, 'SHA256SUMS');
+  const changed = JSON.stringify(manifests.get('Browser'));
+  const previous = hash('sha256', await readFile(browser));
+  await writeFile(browser, changed);
+  await writeFile(checksums, (await readFile(checksums, 'utf8')).replace(previous, hash('sha256', changed)));
+  assert.throws(read, /CycloneDX inventory differs/);
+  await build('1.2.3.5');
+  assert.throws(() => compareApplications(first, read()), /restored packages/);
+  packages.get('BookProof.Module.Core').sha256 = 'f'.repeat(64);
+  assert.throws(read, /differ from the verified feed/);
+  await writeFile(join(folder, 'SHA256SUMS'), '');
+  assert.throws(read, /checksums/);
+  await writeFile(join(root, 'composition.lock.json'), lock + '\n');
+  assert.throws(read, /Wrong lock/);
+});

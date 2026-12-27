@@ -148,6 +148,14 @@ driver and extension versions and reported rule IDs, independent of order and ru
 This checks the reports provided. It cannot establish which rules an analyzer omitted
 from both reports or replace the TRX and application comparisons.
 
+To compare application inputs, add `--applications` to the `--feeds` comparison.
+For each side, extract the associated Applications artifact into
+`BookProof-Full-release-composition/` beside its lock. The checker verifies SHA256SUMS,
+the source revision, the lock digest and the modules for each runtime. It reconstructs
+the CycloneDX inventory from the manifests before comparing SDKs, targets, package
+versions, hashes and provenance across builds. Product versions may differ. Matching
+inputs do not establish identical application binaries or device behavior.
+
 For integrated tests, extract each VSTest artifact under its exact artifact name
 in both directories. List the expected suites explicitly so a missing upload on
 both sides cannot count as parity. For example, compare all six GUI shards and

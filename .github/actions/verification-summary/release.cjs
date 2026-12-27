@@ -66,7 +66,7 @@ function restoredPackages(manifests) {
   });
 }
 
-function inventory(entries, version, commit, repository) {
+function inventory(entries, version, commit, repository, manifests) {
   const source = sha => [{type: 'vcs', url: `${repository}/commit/${sha}`}];
   return {
     bomFormat: 'CycloneDX', specVersion: '1.6', version: 1,
@@ -74,7 +74,7 @@ function inventory(entries, version, commit, repository) {
     components: entries.map(entry => ({
       type: 'library', name: entry.id, version: entry.version, purl: `pkg:nuget/${entry.id}@${entry.version}`,
       hashes: [{alg: 'SHA-256', content: entry.sha256}], externalReferences: source(entry.source_commit)
-    }))
+    })).concat(restoredPackages(manifests))
   };
 }
 
@@ -88,8 +88,7 @@ async function record({context, core}, version, directory = 'artifacts/release-c
   }
   const entries = components(manifests, version, context.sha);
   const repository = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}`;
-  const bom = inventory(entries, version, context.sha, repository);
-  bom.components.push(...restoredPackages(manifests));
+  const bom = inventory(entries, version, context.sha, repository, manifests);
   await writeFile(join(directory, `BookProof-${version}-Full-modules.cdx.json`), JSON.stringify(bom, null, 2) + '\n');
   const checksums = [];
   for (const file of (await readdir(directory)).filter(name => name.endsWith('.json')).sort()) {
@@ -100,4 +99,4 @@ async function record({context, core}, version, directory = 'artifacts/release-c
     .addRaw(`Verified ${manifests.size} platform manifests and ${entries.length} modules. CycloneDX includes ${bom.components.length - entries.length} external NuGet packages.`, true).write();
 }
 
-module.exports = {components, record};
+module.exports = {components, inventory, record};
