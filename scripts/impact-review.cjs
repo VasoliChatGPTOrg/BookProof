@@ -127,12 +127,13 @@ async function review({context, core, github, token}, infer = fetch, root = proc
     writeFileSync(join(root, 'module-evidence.json'), JSON.stringify(evidence));
     return core.summary.write();
   }
+  const comparisonBase = base => /^[a-f0-9]{40}$/.test(base) ? base : before;
   let answers;
   let unavailable;
   let stage = 'GitHub compare';
   try {
     const data = await Promise.all(selected.map(async ({owner, base}) => {
-      const from = /^[a-f0-9]{40}$/.test(base) ? base : before;
+      const from = comparisonBase(base);
       const {data} = await github.rest.repos.compareCommitsWithBasehead({
         ...context.repo, basehead: from + '...' + context.sha, per_page: 1, request: {timeout: 9000}
       });
@@ -161,14 +162,19 @@ async function review({context, core, github, token}, infer = fetch, root = proc
       stage = 'GitHub Models';
       const response = await infer('https://models.github.ai/inference/chat/completions', request);
       if (!response.ok) throw Object.assign(new Error(), {status: response.status});
-      stage = 'Invalid model envelope';
-      const envelope = await response.json();
-      if (envelope.error || !Array.isArray(envelope.choices)) throw new Error();
+      stage = 'Invalid response JSON';
+      const body = (await response.text()).trim();
+      const envelope = body ? JSON.parse(body) : {choices: []};
+      stage = 'Model service error';
+      if (envelope?.error) throw new Error();
+      stage = 'Missing model choices';
+      if (!Array.isArray(envelope?.choices)) throw new Error();
       choice = envelope.choices[0];
       if (choice?.finish_reason === 'content_filter' || choice?.message?.refusal) {
         stage = 'Model declined sample';
         throw new Error();
       }
+      stage = 'Invalid model content';
       if (choice?.message?.content?.trim() || choice?.finish_reason === 'length') break;
       if (attempt === 2) {
         stage = 'Empty model response after retry';
@@ -187,13 +193,18 @@ async function review({context, core, github, token}, infer = fetch, root = proc
     core.notice('Impact sample available for manual review. Unavailable: ' + unavailable);
   }
   const checks = compare(selected, answers);
+  for (const row of checks) {
+    const from = comparisonBase(row.base);
+    if (/^[a-f0-9]{40}$/.test(from))
+      row.compareUrl = 'https://github.com/' + context.repo.owner + '/' + context.repo.repo + '/compare/' + from + '...' + context.sha;
+  }
   evidence.impactReview = {before, head: context.sha, checks, unavailable};
   writeFileSync(join(root, 'module-evidence.json'), JSON.stringify(evidence));
   const summary = core.summary.addHeading('Impact sample · advisory', 3);
   if (unavailable) summary.addRaw('Manual review required · ' + unavailable, true);
   for (const row of checks) {
     const text = row.owner + ' · InspectCode ' + row.inspect + ' · Qodana ' + row.qodana + ' · ' + row.verdict;
-    summary.addRaw(text, true);
+    summary.addRaw(text + (row.compareUrl ? ' · [Review diff](' + row.compareUrl + ')' : ''), true);
     if (row.verdict.startsWith('Investigate')) core.notice(text);
   }
   await summary.write();

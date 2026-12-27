@@ -103,7 +103,8 @@ function retestReceipt(pages, owner, job) {
   if (pages.length !== 1 || !Array.isArray(pages[0].decisions)) return false;
   const [row, duplicate] = pages[0].decisions.filter(item => item.owner === owner);
   return !duplicate && row?.head === job.head_sha && row?.build === 'skip' &&
-    row.inspect === 'skip' && row.qodana === 'skip' && row.reason === 'verified binary with fresh tests';
+    row.inspect === 'skip' && row.qodana === 'skip' &&
+    ['verified binary with fresh tests', 'unchanged source and consumed compiler contracts'].includes(row.reason);
 }
 
 function report(pages, options = {}, load = historical) {

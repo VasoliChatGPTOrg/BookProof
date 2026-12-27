@@ -221,14 +221,14 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   const evidence = join(root, 'module-evidence.json');
   writeFileSync(evidence, JSON.stringify({prepared: [consumer.id]}));
   const summary = {addHeading: () => summary, addRaw() {}, write() {}};
-  const context = {payload: {repository: {private: false}, before: 'a'.repeat(40)}, eventName: 'push',
+  const context = {repo: {owner: 'test', repo: 'app'}, payload: {repository: {private: false}, before: 'a'.repeat(40)}, eventName: 'push',
     sha: 'b'.repeat(40), ref: 'refs/heads/main'};
   const api = {context, core: {summary, notice() {}}, github: {rest: {repos: {compareCommitsWithBasehead: () =>
     ({data: {files: [{filename: 'src/Shared/S.cs', patch: 'public void Overload()'}]}})}}}};
   let prompt;
   await review(api, async (_, options) => {
     prompt = JSON.parse(options.body).messages[1].content;
-    return {ok: true, json: () => ({choices: [{message: {content: '{"predictions":{"BookProof.Module.Consumer":{"inspect":"run","qodana":"unknown"}}}'}}]})};
+    return Response.json({choices: [{message: {content: '{"predictions":{"BookProof.Module.Consumer":{"inspect":"run","qodana":"unknown"}}}'}}]});
   }, root);
   assert.match(prompt, /Overload/);
   assert.doesNotMatch(prompt, /verified package|"skip"/);
@@ -236,8 +236,7 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.equal(result().impactReview.checks[0].verdict, 'Investigate inspect');
   // #703, run 2697. A partial response must not shift one prediction to a different package.
   writeFileSync(evidence, JSON.stringify({prepared: [consumer.id, producer.id]}));
-  const predict = predictions => review(api, async () => ({ok: true, json: () =>
-    ({choices: [{message: {content: JSON.stringify({predictions})}}]})}), root);
+  const predict = predictions => review(api, async () => Response.json({choices: [{message: {content: JSON.stringify({predictions})}}]}), root);
   await predict({[producer.id]: {inspect: 'skip', qodana: 'skip', extra: 'private response'}});
   const checks = result().impactReview.checks;
   assert.equal(checks.find(row => row.owner === producer.id).verdict, 'Agrees');
@@ -263,6 +262,22 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.equal(result().impactReview.checks[0].base, origin);
   assert.equal(result().impactReview.unavailable, 'GitHub Models HTTP 403');
   assert.equal(result().impactReview.checks[0].verdict, 'Uncertain');
+  // #703, runs 2725–2732. An empty HTTP body is distinct from a model refusal or an invalid payload.
+  assert.equal(result().impactReview.checks[0].compareUrl, 'https://github.com/test/app/compare/' + compared);
+  let requests = 0;
+  await review(api, async () => ++requests === 1 ? new Response('  ') : Response.json({choices: [
+    {message: {content: JSON.stringify({predictions: {[consumer.id]: {inspect: 'skip', qodana: 'skip'}}})}}
+  ]}), root);
+  assert.equal(requests, 2);
+  assert.equal(result().impactReview.checks[0].verdict, 'Agrees');
+  for (const [payload, reason] of [['private response', 'Invalid response JSON'],
+    ['{"error":{"message":"private response"}}', 'Model service error'], ['{}', 'Missing model choices']]) {
+    requests = 0;
+    await review(api, async () => { requests++; return new Response(payload); }, root);
+    assert.equal(requests, 1);
+    assert.equal(result().impactReview.unavailable, reason);
+    assert.doesNotMatch(readFileSync(evidence, 'utf8'), /private response/);
+  }
   // #675. A worker cache hit after preparation uses the same receipt as a prepared package.
   writeFileSync(evidence, JSON.stringify({prepared: []}));
   writeFileSync(join(cache, consumer.id + '.impact.json'), JSON.stringify({
@@ -273,7 +288,7 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.equal(compared, origin + '...' + context.sha);
   writeFileSync(evidence, JSON.stringify({prepared: [consumer.id]}));
   writeFileSync(receipt, 'invalid');
-  await review(api, async () => ({ok: true, json: () => ({choices: []})}), root);
+  await review(api, async () => Response.json({choices: []}), root);
   assert.equal(compared, context.payload.before + '...' + context.sha);
   assert.equal(result().impactReview.unavailable, 'Empty model response after retry');
   // #703, run 2704. A retry is advisory and cannot extend the deadline or override a refusal.
@@ -282,7 +297,7 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
     signals.push(signal);
     const content = signals.length === 1 ? ' ' :
       JSON.stringify({predictions: {[consumer.id]: {inspect: 'skip', qodana: 'skip'}}});
-    return {ok: true, json: () => ({choices: [{message: {content}}]})};
+    return Response.json({choices: [{message: {content}}]});
   }, root);
   assert.equal(signals.length, 2);
   assert.equal(signals[0], signals[1]);
@@ -290,7 +305,7 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   let calls = 0;
   await review(api, async () => {
     calls++;
-    return {ok: true, json: () => ({choices: [{finish_reason: 'content_filter', message: {content: 'private response'}}]})};
+    return Response.json({choices: [{finish_reason: 'content_filter', message: {content: 'private response'}}]});
   }, root);
   assert.equal(calls, 1);
   assert.equal(result().impactReview.unavailable, 'Model declined sample');
@@ -302,7 +317,7 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   ]}});
   await review(api, async (_, options) => {
     prompt = JSON.parse(options.body).messages[1].content;
-    return {ok: true, json: () => ({choices: [{finish_reason: 'length', message: {content: '{'}}]})};
+    return Response.json({choices: [{finish_reason: 'length', message: {content: '{'}}]});
   }, root);
   const [input] = JSON.parse(prompt);
   assert.equal(input.truncated, true);

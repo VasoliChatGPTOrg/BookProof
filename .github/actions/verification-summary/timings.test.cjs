@@ -191,6 +191,10 @@ test('compare complete module batches using their own preparation and worker tim
     inspect: 'skip', qodana: 'skip', reason: 'verified binary with fresh tests'}]};
   assert.throws(() => compare(retest, cached), /baseline/);
   assert.match(compare(full, retest), /Same elapsed time/);
+  // #703. A rebind runs tests against new dependencies while retaining the source binary.
+  const rebound = {...full, decisions: [{...retest.decisions[0], reason: 'unchanged source and consumed compiler contracts'}]};
+  assert.match(report([rebound]), /1 built, 1 retested/);
+  assert.throws(() => compare(rebound, cached), /baseline/);
 
   // #703. Feed parity requires evidence that even the semantic cache was bypassed.
   const parity = base => compareBatches(base, cached, load, {feeds: true});
