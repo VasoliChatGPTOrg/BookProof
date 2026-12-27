@@ -159,6 +159,8 @@ internal sealed partial class SingleViewSuite
         var ( view, _, studio ) = Open( 390, 844, true );
         var held = new TaskCompletionSource();
         studio.Events.Start( () => held.Task );
+        // #675, #691. Only the single-view host exposes the pending work used by the packaged timeout report.
+        Assert.Contains( "event handler", studio.PendingWork );
         var lines = new ConcurrentQueue<string>();
         var reported = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
         var run = new Workflow( studio, directory, Write ).RunAsync( TimeSpan.FromMilliseconds( 200 ) );

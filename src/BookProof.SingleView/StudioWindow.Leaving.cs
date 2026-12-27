@@ -3,6 +3,9 @@ namespace Vipl.BookProof.App;
 // Issue #518: a phone takes the application off the screen, and Android can show it in a new activity afterwards.
 public sealed partial class StudioWindow
 {
+    /// <summary>Work still outstanding when the packaged mobile workflow times out.</summary>
+    internal IReadOnlyList<string> PendingWork => Activity.Pending;
+
     /// <summary>
     /// A phone may end an application in the background without a word, also before the pause after which a workspace writes its recovery version. The reading
     /// positions are read while the views still have their size.
