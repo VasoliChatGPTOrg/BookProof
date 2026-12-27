@@ -80,6 +80,14 @@ public sealed partial class ShellChecks
         Execute( studio, "workspace-review" );
         ResizeStudio( studio, WorkspaceWidths[ 0 ] );
         Settle( studio );
+        // #411, #418 and #471. Review follows the active book. Edit retains the scrollable chapter strip.
+        var bookTab = Assert.Single( studio.DocumentTabs.Items.OfType<TabItem>() );
+        Assert.Equal( studio.State.ActiveSide, Assert.IsType<BookSide>( bookTab.Tag ) );
+        Assert.True( bookTab.IsSelected && Shown( bookTab ) );
+
+        Execute( studio, "workspace-edit" );
+        ResizeStudio( studio, WorkspaceWidths[ 0 ] );
+        Settle( studio );
         var tabs = studio.DocumentTabs.Items.OfType<TabItem>().ToArray();
         Assert.Equal( 2, tabs.Length );
         studio.DocumentTabs.SelectedIndex = 1;
