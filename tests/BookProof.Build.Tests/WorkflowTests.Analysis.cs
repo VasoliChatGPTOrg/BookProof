@@ -52,9 +52,25 @@ public sealed partial class WorkflowTests
         var concurrency = Workflow[ "concurrency" ];
         Assert.Equal( "${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && 'verification-' || '' }}${{ github.workflow }}-${{ github.ref }}", Field( concurrency, "group" ) );
         Assert.Equal( "false", Field( concurrency, "cancel-in-progress" ) );
-        var saves = Steps( Jobs[ "module-builds" ] ).Where( step => Field( step, "uses" ) == "actions/cache/save@v5" ).ToArray();
+        var saves = Steps( Jobs[ "module-builds" ] ).Where( step => Field( step, "uses" ) == "actions/cache/save@v5"
+            && Field( step, "id" ) != "parity-batch" ).ToArray();
         Assert.Equal( 2, saves.Length );
         Assert.All( saves, step => Assert.Contains( "!inputs.verify_only", Field( step, "if" ) ) );
+    }
+
+    // #703. A normal batch can contain older producer commits even when all inputs still match.
+    [ Fact ]
+    public void ColdRehearsalSharesLockedArchivesOnlyWithTheSameVerificationRevision()
+    {
+        var steps = Steps( Jobs[ "module-builds" ] ).ToArray();
+        var save = Assert.Single( steps, step => Field( step, "id" ) == "parity-batch" );
+        Assert.Equal( "actions/cache/save@v5", Field( save, "uses" ) );
+        Assert.Equal( "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && inputs.rebuild_modules", Field( save, "if" ) );
+        Assert.Equal( "bookproof-parity-v1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}", Field( save[ "with" ], "key" ) );
+        Assert.Contains( steps.TakeWhile( step => step != save ), step => Field( step, "name" ) == "Verify receipts and lock the complete composition" );
+        var restore = Assert.Single( Steps( Jobs[ "prepare" ] ), step => Field( step, "name" ) == "Restore previously inspected archives" );
+        Assert.Equal( Field( restore[ "with" ], "path" ), Field( save[ "with" ], "path" ) );
+        Assert.Equal( "${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && format('bookproof-parity-v1-{0}-', github.sha) || '' }}\nbookproof-batch-v1-", Field( restore[ "with" ], "restore-keys" ) );
     }
 
     private static string Commands( YamlNode job ) => string.Join( '\n', Steps( job ).Select( step => Field( step, "run" ) ) );

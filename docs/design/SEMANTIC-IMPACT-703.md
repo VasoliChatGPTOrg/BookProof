@@ -130,6 +130,16 @@ Replay does not grant cache hits, substitute for a model verdict or prove clean-
 
 ### Compare the verified package feeds
 
+For a controlled comparison, use two manual integration verifications on the same main
+commit with `verify_only=true` and `keep=true`. Run the full rebuild first. Once the
+composition is locked, its package archives and receipts are cached under
+`bookproof-parity-v1-<sha>-<run>-<attempt>`. After a successful run, repeat with
+`rebuild_modules=false` and check the restore log for that key. A cache miss falls
+back to normal verified archives. Check the producer hashes before claiming parity.
+Neither rehearsal replaces the main batch or plan. Pushes ignore the rehearsal key.
+This measures reuse on identical inputs. It cannot demonstrate correct invalidation
+after edits, which requires the separate scenarios above.
+
 Extract each run's module evidence and verified composition into its own directory with
 `module-evidence.json`, `composition.lock.json` and `feed/` side by side. Use a checkout containing
 both commits and run the following from the repository root.

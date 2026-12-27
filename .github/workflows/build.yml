@@ -137,7 +137,10 @@ jobs:
         with:
           path: .bookproof/module-cache/*.nupkg*
           key: bookproof-batch-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: bookproof-batch-v1-
+          # #703. Only a verification rehearsal can prefer a cold batch from this exact commit.
+          restore-keys: |-
+            ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && format('bookproof-parity-v1-{0}-', github.sha) || '' }}
+            bookproof-batch-v1-
       - name: Compile standalone package verifier
         run: dotnet build tools/BookProof.ModuleBuild -c Release -m:1
       - name: Select modules requiring verification
@@ -683,6 +686,13 @@ jobs:
             .bookproof/modules/feed/*.nupkg
           include-hidden-files: true
           if-no-files-found: error
+      - name: Retain the locked cold batch for same-commit verification
+        id: parity-batch
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && inputs.rebuild_modules
+        uses: actions/cache/save@v5
+        with:
+          path: .bookproof/module-cache/*.nupkg*
+          key: bookproof-parity-v1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Record the complete verified module plan
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && github.event_name != 'pull_request'
         uses: actions/github-script@v9
