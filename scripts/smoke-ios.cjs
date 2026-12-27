@@ -6,18 +6,19 @@ const {copyFileSync, existsSync, globSync, mkdirSync, openSync, readFileSync, re
 const {join} = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
 
-function devices(inventory, family) {
+// #518, review 8002241713, point 1. A major version limits the choice, for example to the oldest supported iOS 17.
+function devices(inventory, family, major) {
   const candidates = [];
   for (const [runtime, list] of Object.entries(inventory.devices)) {
     const version = /^com\.apple\.CoreSimulator\.SimRuntime\.iOS-(\d+(?:-\d+)*)$/.exec(runtime)?.[1];
-    if (!version) continue;
+    if (!version || major !== undefined && version.split('-')[0] !== major) continue;
     for (const device of list) {
       if (device.isAvailable && device.name.startsWith(family)) candidates.push({
         name: device.name, identifier: device.udid, runtime: version.split('-').map(Number), booted: device.state === 'Booted'
       });
     }
   }
-  if (!candidates.length) throw new Error('No available iOS simulator for ' + family);
+  if (!candidates.length) throw new Error('No available iOS ' + (major === undefined ? '' : major + ' ') + 'simulator for ' + family);
   candidates.sort((a, b) => {
     for (let i = 0; i < Math.max(a.runtime.length, b.runtime.length); i++) {
       const delta = (b.runtime[i] ?? -1) - (a.runtime[i] ?? -1);
@@ -220,10 +221,10 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
   }
 }
 
-async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, answer = answerPickers) {
+async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, answer = answerPickers, major = process.env.BOOKPROOF_IOS_MAJOR) {
   mkdirSync(output, {recursive: true});
   try {
-    const candidates = devices(inventory, family);
+    const candidates = devices(inventory, family, major);
     for (const [index, device] of candidates.entries()) {
       const directory = join(output, 'attempt-' + (index + 1));
       try {
