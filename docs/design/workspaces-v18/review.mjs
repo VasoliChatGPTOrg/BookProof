@@ -60,7 +60,7 @@ try {
         assert.equal(await page.locator('.ribbon-panel.current').getAttribute('data-panel'),tabs[0]);
         if(name!=='Workspace Designer')assert.match(await page.locator('.book-strip [aria-selected=true]').innerText(),/\.epub/);
         await snap(name);
-        if(width>=1600)for(const tab of ['Home',...tabs,'View']){
+        for(const tab of ['Home',...tabs,'View']){
           const selector='.tabs [data-tab="'+tab+'"]';
           if(await page.locator(selector).isVisible())await click(selector);
           else{
@@ -68,7 +68,11 @@ try {
             await page.locator('#popup button').filter({hasText:new RegExp('^'+tab+'$')}).first().click();
           }
           assert.equal(await page.locator('.ribbon-panel.current').getAttribute('data-panel'),tab);
-          await snap(name+'-'+tab);
+          assert(await page.locator('.tabs .tab.active').evaluate(b=>{
+            const r=b.getBoundingClientRect(),nav=b.parentElement.getBoundingClientRect();
+            return r.width>0&&r.left>=nav.left-1&&r.right<=nav.right+1;
+          }),name+' / '+tab+' must be visible');
+          if(width>=1600)await snap(name+'-'+tab);
         }
         if(name==='Print'){
           const editor='.book-strip button[aria-pressed]';
@@ -86,6 +90,27 @@ try {
       await switchTo('Reading');
       await page.locator('.book-strip [aria-selected=true]').click({button:'right'});
       await snap('book-menu');await key('Escape');
+      await page.locator('.bp13-reader-viewport p').first().click({button:'right'});
+      assert(await page.locator('#popup [data-bp=bookmark]').isVisible());
+      await click('#popup [data-bp=bookmark]');
+      await click('.bp15-nav-tabs [data-value=Bookmarks]');
+      await page.locator('.bp15-jump').first().click({button:'right'});
+      await click('#popup [data-bp=renameMark]');await page.fill('#markName18','Reading test');
+      await click('#markSave18');
+      assert.match(await page.locator('.bp15-tree').innerText(),/Reading test/);
+      await page.locator('.bp15-jump').first().press('Shift+F10');
+      await click('#popup [data-bp=removeMark]');
+      assert.doesNotMatch(await page.locator('.bp15-tree').innerText(),/Reading test/);
+      await page.locator('.workspace-picker').hover();
+      await page.locator('#tip18').waitFor({state:'visible'});
+      await key('Escape');
+      assert(await page.locator('#tip18').isHidden());
+      await key('F1');await click('#dialog [data-bp=bindings]');
+      await page.fill('#key-filter18','Print');
+      await click('[data-bind18="go.Print"]');await page.locator('#capture18').press('Control+Shift+U');
+      await click('#take18');await click('#apply-keys18');await key('Control+Shift+U');
+      assert.equal(await page.locator('#workspace-current').innerText(),'Print');
+      await switchTo('Reading');
       await key('Control+f');await page.fill('#query18','Emitor');
       await click('[data-scope18="1"]');await click('#keep18');
       await snap('search');await click('#results18 [aria-label="Close results"]');
@@ -93,9 +118,22 @@ try {
       assert(await page.isDisabled('#choose18'));
       await click('#agree18');await click('#choose18');await click('#enable18');
       await page.selectOption('#try18','bookmark.start');await click('#run18');
-      await snap('consent');await click('#once18');await click('[data-revert18]');
+      await snap('consent');await key('Escape');
+      assert.match(await page.locator('#activity18').innerText(),/Denied/);
+      await click('#run18');await click('#once18');await click('[data-revert18]');
       await click('#activity18 [data-bp="privacy"]');await click('#run18');
       assert.match(await page.locator('#activity18').innerText(),/Blocked/);
+      await click('#activity18 [data-bp=privacy]');
+      await click('#activity18 [data-bp=rights]');await page.fill('#filter18','Bookmark book start');
+      await snap('permissions');
+      await page.selectOption('[data-rule18="bookmark.start"]','Never');await click('#accept18');
+      await click('#run18');assert.match(await page.locator('#activity18').innerText(),/Denied by policy/);
+      const activeBook=()=>page.locator('.book-strip [aria-selected=true]').innerText();
+      const original=await activeBook();
+      await key('Control+PageDown');assert.notEqual(await activeBook(),original);
+      assert.doesNotMatch(await page.locator('#activity18').innerText(),/Denied by policy/);
+      await key('Control+PageUp');assert.equal(await activeBook(),original);
+      assert.match(await page.locator('#activity18').innerText(),/Denied by policy/);
       await click('#stop18');await click('#close-log18');
       await click('#contrast18');await key('F6');await snap('contrast');
     } finally {

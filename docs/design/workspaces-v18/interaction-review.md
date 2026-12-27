@@ -29,15 +29,18 @@ This is the HTML prototype. It uses the V17 command handlers and the same sample
 
 ## Review state
 
-Draft for browser review. The standalone file contains the sample library. The File, export and assistant flows are simulations. The AI demonstration uses only the explicitly registered sample actions. No provider runs, no credentials are collected and no permission is granted outside this tab.
+Interactive prototype for owner review. The standalone file contains the sample library. The File, export and assistant flows are simulations. The AI demonstration uses only the explicitly registered sample actions. No provider runs, no credentials are collected and no permission is granted outside this tab.
 
 - [x] Parse the embedded script and the browser test. Check that all 12 workspace definitions target existing ribbons, all 27 tabs have descriptions and the shared action icons exist.
 - [x] Exercise offline, ask, deny, allow, individual overrides and hidden-book refusal in the isolated JavaScript permission model.
-- [ ] Run `node docs/design/workspaces-v18/review.mjs` with Playwright and Chromium. Set `CHROMIUM_PATH` if using a system browser. Review screenshots in the temporary directory printed by the script.
-- [ ] Check each primary and contextual ribbon at desktop width, then inspect the narrow overflow menus, selection and focus after closing transient UI.
-- [ ] Check each workspace with multiple books. Inspect Print alone and with the editor. Verify no stale annotations or requests after a book change.
-- [ ] Compare keyboard and pointer actions in dialogs, results, notes, editable fields, ribbon groups, navigation, bookmarks and print thumbnails. Check high contrast, dark and light themes. Check the accessible names with a screen reader.
-- [ ] Confirm remaining prototype-only actions and keyboard assignments with the owner before porting any design to application code.
+- [x] Chromium 156 on Linux. Tested the Windows, Linux and macOS window styles at 1680 × 960, 1280 × 800 and 900 × 690 respectively. These are simulated window controls. All three passes finished without a page error or an unexpected network request.
+- [x] Visited every workspace and activated each assigned tab, including overflow as needed. Checked the active tab bounds and all five object previews. Inspected the full workspace contact sheet and selected screenshots. The run generated 132 screenshots excluding duplicate final frames.
+- [x] Checked whole-book tab labels and Print without and with its optional editor. Tested book switching and isolation of the assistant activity log.
+- [x] Exercised bookmark creation, rename and removal through pointer and keyboard menus, tooltip dismissal, a custom shortcut, search results, high contrast, F6, simulated connection, denial, one-time consent, undo, per-command policy and hidden-book refusal.
+
+### Reproduction and limits
+
+Run `node docs/design/workspaces-v18/review.mjs` with Playwright and Chromium. Set `CHROMIUM_PATH` for a system browser. Screenshots go to a temporary directory printed by the script. The test does not exhaust every command, validate native screen readers, test other browser engines or prove that the production application implements the mockup. The selected themes are Light, Dark and Warm Light. The prototype uses its built-in sample texts rather than rendering a supplied EPUB.
 
 ### Trials
 
