@@ -92,7 +92,19 @@ public sealed partial class ShellChecks
         Assert.Equal( 2, tabs.Length );
         studio.DocumentTabs.SelectedIndex = 1;
         Settle( studio );
-        Assert.True( Shown( tabs[ 1 ] ) && !Shown( tabs[ 0 ] ), "The tab of the chosen document is not in view" );
+        Assert.True( Shown( tabs[ 1 ] ), "The tab of the chosen document is not in view" );
+
+        // #675, Checks 2783. Edit can fit both chapter tabs at 480 DIP. Exercise overflow explicitly
+        // with room for either tab, then switch while the last chapter is outside the viewport.
+        studio.DocumentTabs.MaxWidth = Math.Ceiling( tabs.Max( tab => tab.Bounds.Width ) ) + 16;
+        studio.DocumentTabs.SelectedIndex = 0;
+        Settle( studio );
+        Assert.True( Shown( tabs[ 0 ] ) );
+        Assert.False( Shown( tabs[ 1 ] ) );
+        studio.DocumentTabs.SelectedIndex = 1;
+        Settle( studio );
+        Assert.True( Shown( tabs[ 1 ] ) );
+        Assert.False( Shown( tabs[ 0 ] ) );
 
         // The wheel over the strip brings the other tab in, and it stays although it is not the chosen one.
         studio.MouseWheel( tabs[ 1 ].TranslatePoint( new( tabs[ 1 ].Bounds.Width / 2, 10 ), studio )!.Value, new( 0, 5 ) );
@@ -101,7 +113,7 @@ public sealed partial class ShellChecks
         studio.CloseTestSession();
         return;
 
-        bool Shown( TabItem tab ) => LayoutValue.Unchanged( ShownBounds( studio, tab ).Width, tab.Bounds.Width );
+        bool Shown( TabItem tab ) => tab.Bounds.Width > 0 && LayoutValue.Unchanged( ShownBounds( studio, tab ).Width, tab.Bounds.Width );
     }
 
     [ AvaloniaFact( DisplayName = "Reading settings and print settings do not reach each other, and neither reaches the exported book" ) ]
