@@ -363,3 +363,56 @@ test('integrated parity requires all TRX suites even when both downloads omit th
   add(after, 'gui-tests-linux-4');
   assert.throws(() => compare(), /gui-tests-linux-4/);
 });
+
+// #703. A successful retry may retain reports from a failed attempt. Checks and Applications
+// have independent IDs, and two manual dispatches can verify the same commit.
+test('collect only the matching successful manual Checks and Applications reports', t => {
+  const {collect} = require('../../../scripts/collect-verification.cjs');
+  const {execFileSync} = require('node:child_process');
+  const {existsSync, readFileSync} = require('node:fs');
+  const root = mkdtempSync(join(tmpdir(), 'verification collection '));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const checks = {head_repository: {full_name: 'VasoliChatGPTOrg/BookProof'}, id: 45, run_number: 20,
+    head_sha: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
+    head_branch: 'main', run_attempt: 1, conclusion: 'success', event: 'workflow_dispatch',
+    path: '.github/workflows/build.yml', display_title: 'BookProof checks main build 20 [verify-only] [keep]'};
+  const apps = {...checks, id: 46, event: 'workflow_run', path: '.github/workflows/applications.yml',
+    display_title: 'BookProof applications · main 20 [keep]'};
+  function gather(dir, {source, downstream, origin, job, fail} = {}) {
+    collect('45', '46', join(root, dir), (tool, args) => {
+      if (tool === 'unzip') {
+        assert.equal(args.at(-1), 'qodana.sarif.json');
+        return 'report';
+      }
+      assert.equal(tool, 'gh');
+      if (args[0] === 'api') return JSON.stringify(args[1].endsWith('/45') ? {...checks, ...source} : {...apps, ...downstream});
+      if (fail) throw new Error('private signed URL');
+      const target = args[args.indexOf('--dir') + 1];
+      const add = (name, data = {}) => writeFileSync(join(target, name), JSON.stringify(data));
+      if (args[2] === '46') {
+        mkdirSync(target);
+        return add('checks-origin.json', {...checks, ...origin});
+      }
+      const names = args.filter((_, i) => args[i - 1] === '--name');
+      assert.ok(names.includes('contract-results-core-print') && names.includes('gui-tests-macos-3'));
+      for (const name of names) mkdirSync(join(target, name));
+      mkdirSync(join(target, 'bookproof-module-composition/feed'));
+      add('bookproof-module-composition/composition.lock.json');
+      add('inspectcode-sarif/inspectcode.sarif');
+      add('codeql-sarif/csharp.sarif');
+      add('module-evidence-1/module-evidence.json', {jobs: [{name: 'prepare', run_id: 45,
+        run_attempt: 1, head_sha: checks.head_sha, ...job}]});
+    });
+  }
+  assert.throws(() => gather('retry', {source: {run_attempt: 2}}), /first main attempt/);
+  assert.throws(() => gather('failed', {downstream: {conclusion: 'failure'}}), /first main attempt/);
+  assert.throws(() => gather('wrong', {source: {display_title: 'BookProof checks main build 20'}}), /verification-only/);
+  assert.throws(() => gather('other', {origin: {id: 47}}), /origin differs/);
+  assert.throws(() => gather('mixed', {job: {run_attempt: 2}}), /evidence differs/);
+  assert.throws(() => gather('network', {fail: true}), /^Error: Download failed for run 46\. Check artifact retention and network access\.$/);
+  assert.ok(!existsSync(join(root, 'mixed', 'module-evidence.json')));
+  gather('complete');
+  assert.ok(existsSync(join(root, 'complete', 'module-evidence.json')));
+  assert.equal(readFileSync(join(root, 'complete', 'qodana.sarif.json'), 'utf8'), 'report');
+  assert.throws(() => gather('complete'), {code: 'EEXIST'});
+});

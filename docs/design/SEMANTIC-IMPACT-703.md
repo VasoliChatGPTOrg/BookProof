@@ -140,7 +140,20 @@ Neither rehearsal replaces the main batch or plan. Pushes ignore the rehearsal k
 This measures reuse on identical inputs. It cannot demonstrate correct invalidation
 after edits, which requires the separate scenarios above.
 
-Extract each run's module evidence and verified composition into its own directory with
+To collect both sets of reports with GitHub CLI and unzip, use the numeric IDs from
+the four Actions URLs. Run from a checkout containing both commits. Each output
+directory must be new. The collector accepts only successful first attempts on main
+with the verification and retention flags. A retry can mix reports from multiple
+attempts under one artifact name. It also checks the Applications origin against
+Checks and reads the module evidence before making it available for comparison.
+
+```sh
+node scripts/collect-verification.cjs "$FULL_CHECKS" "$FULL_APPS" full
+node scripts/collect-verification.cjs "$WARM_CHECKS" "$WARM_APPS" incremental
+```
+
+Use the combined comparison below to validate all four evidence types. A successful
+download alone does not establish parity. If collecting manually, extract each run's module evidence and verified composition into its own directory with
 `module-evidence.json`, `composition.lock.json` and `feed/` side by side. Use a checkout containing
 both commits and run the following from the repository root.
 

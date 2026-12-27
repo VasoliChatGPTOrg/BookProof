@@ -380,6 +380,17 @@ function compareSarif(before, after) {
   return 'InspectCode, CodeQL and Qodana: zero findings with matching tool versions and reported rules.';
 }
 
+function testArtifacts(suites) {
+  const expected = [...suites].sort();
+  const single = 'BookProof.SingleView.Tests-linux-checks';
+  expected.push('module-boundaries', 'build-policy-tests', 'document-design-macos', single,
+    'BookProof.Build.Tests-linux-checks', 'BookProof.Tests-linux-checks', 'BookProof.Tests-macos-checks');
+  for (const omit of ['Lexicon', 'Publishing', 'PrintWorkspace', 'Zotero', 'References'])
+    expected.push(single + '-without-' + omit);
+  for (const os of ['linux', 'macos']) for (const shard of [1, 2, 3]) expected.push('gui-tests-' + os + '-' + shard);
+  return expected;
+}
+
 // #703. Require the workflow inventory on each side. The existing .NET reader validates
 // the individual reports and compares test IDs, names, multiplicities and outcomes.
 function compareTests(before, after, baseline, current, run = execFileSync) {
@@ -390,13 +401,7 @@ function compareTests(before, after, baseline, current, run = execFileSync) {
   }));
   const suites = contracts(baseline);
   if (!isDeepStrictEqual(suites, contracts(current))) throw new Error('Different contract suites or inputs');
-  const expected = [...suites.keys()].sort();
-  const single = 'BookProof.SingleView.Tests-linux-checks';
-  expected.push('module-boundaries', 'build-policy-tests', 'document-design-macos', single,
-    'BookProof.Build.Tests-linux-checks', 'BookProof.Tests-linux-checks', 'BookProof.Tests-macos-checks');
-  for (const omit of ['Lexicon', 'Publishing', 'PrintWorkspace', 'Zotero', 'References'])
-    expected.push(single + '-without-' + omit);
-  for (const os of ['linux', 'macos']) for (const shard of [1, 2, 3]) expected.push('gui-tests-' + os + '-' + shard);
+  const expected = testArtifacts(suites.keys());
   for (const root of [before, after]) {
     const reports = readdirSync(root, {withFileTypes: true}).filter(item => item.isDirectory() &&
       readdirSync(join(root, item.name)).some(file => file.endsWith('.trx'))).map(item => item.name);
@@ -442,5 +447,5 @@ if (require.main === module) {
   }
   console.log(report(pages, values));
 }
-module.exports = {compareTests, applicationEvidence, compareApplications, replay, compareSarif, composition, compareFeeds,
+module.exports = {testArtifacts, compareTests, applicationEvidence, compareApplications, replay, compareSarif, composition, compareFeeds,
   compareBatches, complete, events, matrix, measure, report};
