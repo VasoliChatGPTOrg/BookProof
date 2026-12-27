@@ -1473,6 +1473,8 @@ body[data-presentation="Fit width"] #editor-page{max-width:none;width:100%}body[
 .header .app-menu-trigger>svg:first-child{width:23px;height:23px}
 .header .drag{display:flex;justify-content:center;overflow:hidden;min-width:30px}
 .header .doc-name{overflow:hidden;text-overflow:ellipsis}
+.header .drag{container-type:inline-size}
+@container (max-width:92px){.header .doc-name{display:none}}
 .header .workspace-picker{max-width:180px}
 .header .workspace-picker span{overflow:hidden;text-overflow:ellipsis}
 [data-os=mac] .window-controls{order:-1;gap:7px;padding:0 8px 0 4px}
@@ -1552,7 +1554,7 @@ body:not(.v10-clean) .bp13-reader-viewport{background:var(--reader-bg);box-shado
 }
 /* V18. Inherit the application palette without recoloring the document. */
 body{--edge18:color-mix(in srgb,var(--fg) 22%,var(--bg));--focus18:var(--accent)}
-body[data-contrast]{--fg:#fff;--bg:#101010;--header:#090909;--header-bg:#090909;--ribbon:#111;--workspace:#1b1b1b;--dock:#080808;--toolbar:#111;--popup-bg:#111;--footer-bg:#111;--muted:#eee;--line:#eee;--control-border:#eee;--input-bg:#111;--accent:#8cfaff;--active:#164460;--hover:#164460;--active-hover:#005266;--active-border:#8cfaff;--selected-text:#fff;--strong:#fff;--caption:#fff;--icon:#fff;--icon-tint:#fff;--focus18:#ffdc49}
+body[data-contrast]{--fg:#fff;--bg:#101010;--header:#090909;--header-bg:#090909;--ribbon:#111;--workspace:#1b1b1b;--dock:#080808;--toolbar:#111;--popup-bg:#111;--footer-bg:#111;--muted:#eee;--line:#eee;--control-border:#eee;--input-bg:#111;--accent:#8cfaff;--active:#164460;--hover:#164460;--active-hover:#005266;--active-border:#8cfaff;--selected-text:#fff;--strong:#fff;--caption:#fff;--icon:#fff;--icon-tint:#fff;--focus18:#ffdc49;--cyan:#8cfaff;--green:#b8ffb2;--violet:#e5caff;--amber:#ffdc49}
 body :is(button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--focus18)!important;outline-offset:-2px}
 body button[aria-disabled=true]{opacity:.56;cursor:not-allowed}
 body[data-contrast] button:is(:disabled,[aria-disabled=true]){opacity:1;color:#bcbcbc;text-decoration:line-through}
@@ -1572,6 +1574,7 @@ body .prototype-tools{overflow-x:auto;white-space:nowrap;gap:10px;scrollbar-widt
 .switcher18 .workspace-option span{display:grid;gap:1px;min-width:0;white-space:normal}
 .switcher18 .workspace-option b{font-weight:600;font-size:13px}
 .switcher18 small,#hits18 small,#levels18 small{color:var(--muted);font-size:12px;font-weight:400}
+.switcher18 .workspace-option[aria-checked=true] small{color:var(--fg)}
 #popup .switcher18 .workspace-option[aria-checked=true]{background:var(--active);box-shadow:inset 3px 0 var(--accent)}
 .switcher18 .workspace-option .icon{width:19px;height:19px;color:var(--accent)}
 #popup .switch-foot18 button{width:auto;display:flex;align-items:center;gap:6px;min-height:30px;font-size:12px}
@@ -1600,7 +1603,7 @@ body .prototype-tools{overflow-x:auto;white-space:nowrap;gap:10px;scrollbar-widt
 .bar18{padding-bottom:8px;border-bottom:1px solid var(--edge18)}
 #levels18>details{border-block-start:1px solid var(--edge18);padding:8px}
 #levels18 summary{cursor:pointer;min-height:30px;line-height:29px}
-#levels18 summary select{float:right}
+#levels18 .level-default18{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0 8px}
 .rule18{display:grid;grid-template-columns:1fr auto;padding:5px 6px 5px 20px;gap:8px;align-items:start}
 .filter18{flex-wrap:wrap}
 #tip18{z-index:2147483600;max-width:min(314px,90vw);padding:9px 12px;font-size:12px;overflow-wrap:anywhere}
@@ -1618,6 +1621,7 @@ body .prototype-tools{overflow-x:auto;white-space:nowrap;gap:10px;scrollbar-widt
 #options18 label{display:inline-flex;align-items:center;gap:3px;margin:6px}
 #results18{position:fixed;z-index:77;top:124px;bottom:64px;left:6px;padding:10px;background:var(--popup-bg);color:var(--fg);width:min(380px,92vw);border:1px solid var(--line);overflow:auto;box-shadow:0 6px 24px #0003}
 #results18 select{min-width:0;flex:1}
+#results18 select,#activity18 select{background:var(--input-bg);color:var(--fg);border:1px solid var(--control-border)}
 #results18 .object18 button{display:grid;grid-template-columns:20px 1fr;text-align:left;width:100%;min-height:42px;padding:6px;border-bottom:1px solid var(--line)}
 #results18 small{grid-column:2;color:var(--muted)}
 #results18 .object18 span{white-space:normal}
@@ -1697,7 +1701,7 @@ function syncControls(){
 function fit(panel){const r=$('.ribbon-content',panel);if(!r?.clientWidth)return;const gs=$$('.group',r);gs.forEach(g=>g.classList.remove('collapsed','compact'));const candidates=[...gs].sort((a,b)=>+b.dataset.priority-+a.dataset.priority||gs.indexOf(b)-gs.indexOf(a));for(const g of candidates){if(r.scrollWidth<=r.clientWidth+1)break;g.classList.add('compact')}for(const g of candidates){if(r.scrollWidth<=r.clientWidth+1)break;g.classList.add('collapsed')} }
 function fitHeader(){if(window.__bp11ready)return v10fitHeader();const nav=$('.tabs'), more=$('.tab-overflow');const ts=$$('.tabs .tab');ts.forEach(t=>t.hidden=t.dataset.tab==='Compare'&&state.workspace!=='compare');more.classList.remove('needed');if(nav.scrollWidth>nav.clientWidth+1){more.classList.add('needed');const order=[...ts].reverse().filter(t=>!t.hidden&&t.dataset.tab!==state.active);for(let t of order){if(nav.scrollWidth<=nav.clientWidth+1)break;t.hidden=true}}}
 function layout(){fitHeader();$$('.ribbon-panel').forEach(fit)}
-function closePopup(){cancelPreview();popup.classList.remove('gallery-popup','app-menu-popup','appearance-popup','palette-popup','v8-context','workspace-menu');popup.hidden=true;popup.innerHTML='';owner?.setAttribute('aria-expanded','false');owner=null}
+function closePopup(){cancelPreview();popup.classList.remove('gallery-popup','app-menu-popup','appearance-popup','palette-popup','v8-context','workspace-menu');popup.hidden=true;popup.innerHTML='';if(owner?.hasAttribute('aria-expanded'))owner.setAttribute('aria-expanded','false');owner=null}
 function position(el){const r=el.getBoundingClientRect();popup.hidden=false;popup.style.left=Math.max(6,Math.min(r.left,innerWidth-popup.offsetWidth-6))+'px';popup.style.top=Math.max(6,Math.min(r.bottom+4,innerHeight-popup.offsetHeight-6))+'px'}
 function menu(el,items=null){if(owner===el&&!popup.hidden){closePopup();return}closePopup();owner=el;el.setAttribute('aria-expanded','true');if(el.hasAttribute('data-group-menu')){const clone=$('.commands',el.closest('.group')).cloneNode(true);popup.append(clone);syncControls();if(window.__bp11ready&&v10def().surface==='reading')syncReadingRibbon14()}else{(items||JSON.parse(el.dataset.menu)).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.dataset.menuItem=t;popup.append(b)})}position(el)}
 function showTab(t){if(window.__bp11ready&&v10def().surface==='publishing'&&['Print Output','Structure'].includes(t)){v10switch(t==='Print Output'?'Print':'Structure');v10setActive(t);return;}if(window.__bp11ready&&!allowedTab(t)){notify('This ribbon is unavailable in the current workspace.');return;}if(window.__bp11ready&&v10def().surface==='print'&&state.active!==t){let g=({'Page Layout':'Page setup',Typesetting:'Fonts',Preparation:'Heuristics','Book Matter':'Cover & metadata','Print Output':'PDF settings'})[t];if(g){p16group=g;p16query='';p16modified=false;}}state.active=t;state.overview=false;body.classList.remove('overview');state.peek=state.collapsed;body.classList.toggle('ribbon-peek',state.peek);body.classList.toggle('ribbons-collapsed',state.collapsed&&!state.peek);$('#overview-btn').textContent='Show all ribbons';$$('.tab').forEach(b=>{const a=b.dataset.tab===t;b.classList.toggle('active',a);b.setAttribute('aria-selected',String(a))});$$('.ribbon-panel').forEach(p=>p.classList.toggle('current',p.dataset.panel===t));if(t==='Review'){state.panels.Issues=true; if(state.workspace!=='compare')state.workspace='editor';}closePopup();renderWorkspace();syncControls();requestAnimationFrame(layout)}
@@ -1812,13 +1816,15 @@ const originalDesignSnapshot={...designs[originalDesign]};
 const galleryOffset={style:0,theme:0};let preview=null;
 function styleCss(name){const v=styleCatalog[name]||styleCatalog['Body text'],d=state.styleDefs?.[name]||{};const size=d['Font size']?.replace(' ','')||`${v.size}px`;return `font-family:${d['Font family']||v.font||'inherit'};font-size:${size};font-weight:${v.weight||400};font-style:${v.italic?'italic':'normal'}`}
 function styleSample(name){const css=styleCss(name).replace('font-family:inherit;',`font-family:${designs[state.theme]?.font||'Georgia'};`);return `<span class="style-sample" style="${esc(css)}">AaBb</span>`}
-function designSample(name){const d=designs[name],i=Object.keys(designs).indexOf(name),font=esc(d.font);let accent=['#725432','#2a4a78','#256d78','#52565a','#965d40','#375a74'][i%6]||d.ink;return `<svg class="design-sample" viewBox="0 0 106 58" aria-hidden="true"><rect x=".5" y=".5" width="105" height="57" rx="1" fill="${d.paper}" stroke="#9995"/><g font-family="${font}" fill="${d.ink}"><text x="6" y="8" font-size="3.5" letter-spacing=".3">CHAPTER I</text><text x="${i===3?53:6}" y="19" ${i===3?'text-anchor="middle"':''} font-size="${i===2?12:10}" font-weight="${d.weight}" ${i===4?'font-style="italic"':''} fill="${accent}">Introduction</text><text x="6" y="28" font-size="5" fill="${accent}" font-weight="600">Heading 1</text><path d="M6 32h94M6 36h88M6 40h94M6 44h63" fill="none" stroke="${d.ink}" stroke-width=".65" opacity=".8"/><text x="10" y="53" font-size="4" font-style="italic">A representative quotation.</text></g>${i===1||i===5?`<path d="M6 22h94" stroke="${accent}" stroke-width="1"/>`:''}</svg>`}
+function designSample(name){const d=designs[name],i=Object.keys(designs).indexOf(name),font=esc(d.font);let accent=['#725432','#2a4a78','#256d78','#52565a','#965d40','#375a74'][i%6]||d.ink;const artwork=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 58" aria-hidden="true"><rect x=".5" y=".5" width="105" height="57" rx="1" fill="${d.paper}" stroke="#9995"/><g font-family="${font}" fill="${d.ink}"><text x="6" y="8" font-size="3.5" letter-spacing=".3">CHAPTER I</text><text x="${i===3?53:6}" y="19" ${i===3?'text-anchor="middle"':''} font-size="${i===2?12:10}" font-weight="${d.weight}" ${i===4?'font-style="italic"':''} fill="${accent}">Introduction</text><text x="6" y="28" font-size="5" fill="${accent}" font-weight="600">Heading 1</text><path d="M6 32h94M6 36h88M6 40h94M6 44h63" fill="none" stroke="${d.ink}" stroke-width=".65" opacity=".8"/><text x="10" y="53" font-size="4" font-style="italic">A representative quotation.</text></g>${i===1||i===5?`<path d="M6 22h94" stroke="${accent}" stroke-width="1"/>`:''}</svg>`;
+  return `<img class="design-sample" alt="" src="data:image/svg+xml,${encodeURIComponent(artwork)}">`;
+}
 function galleryCard(kind,name){return `<button type="button" class="gallery-card" data-gallery="${kind}" title="${esc(name)}" aria-pressed="false">${kind==='style'?styleSample(name):designSample(name)}<span>${esc(name)}</span></button>`}
 function catalog(kind){return Object.keys(kind==='style'?styleCatalog:designs)}
 function inlineCount(g,kind){return kind==='theme'?5:g.classList.contains('home-style-gallery')?3:5}
 function fillInline(kind){const gs=$$(kind==='style'?'#ribbons .gallery.styles':'#ribbons .gallery.themes');for(const g of gs){$$('.gallery-card',g).forEach(x=>x.remove());let count=inlineCount(g,kind);const nav=$('.gallery-navigation',g);nav.insertAdjacentHTML('beforebegin',catalog(kind).slice(galleryOffset[kind],galleryOffset[kind]+count).map(n=>galleryCard(kind,n)).join(''));}}
 function shiftGallery(b,dir){const g=b.closest('.gallery'),kind=g.classList.contains('styles')?'style':'theme';const count=g.closest('.group.compact')?2:inlineCount(g,kind);galleryOffset[kind]=Math.max(0,Math.min(catalog(kind).length-count,galleryOffset[kind]+dir));fillInline(kind);if(g.closest('#popup')){const nav=$('.gallery-navigation',g);$$('.gallery-card',g).forEach(x=>x.remove());nav.insertAdjacentHTML('beforebegin',catalog(kind).slice(galleryOffset[kind],galleryOffset[kind]+inlineCount(g,kind)).map(n=>galleryCard(kind,n)).join(''))}syncControls();requestAnimationFrame(layout)}
-function popupOpen(b,cls,html){if(b.closest('#popup')){const title=b.title,action=b.dataset.action;const original=$$('#ribbons button').find(x=>x.title===title&&x.dataset.action===action&&x.getBoundingClientRect().width>0);b=original||owner||b}closePopup();owner=b;b.setAttribute('aria-expanded','true');popup.classList.add(cls);popup.innerHTML=html;syncControls();position(b);if(cls==='gallery-popup'){const rect=(b.closest('.gallery')||b).getBoundingClientRect();popup.style.left=Math.max(6,Math.min(rect.left,innerWidth-popup.offsetWidth-6))+'px';popup.style.top=Math.max(6,Math.min(rect.top,innerHeight-popup.offsetHeight-6))+'px'}}
+function popupOpen(b,cls,html){if(b.closest('#popup')){const title=b.title,action=b.dataset.action;const original=$$('#ribbons button').find(x=>x.title===title&&x.dataset.action===action&&x.getBoundingClientRect().width>0);b=original||owner||b}closePopup();owner=b;if(cls!=='v8-context')b.setAttribute('aria-expanded','true');popup.classList.add(cls);popup.innerHTML=html;syncControls();position(b);if(cls==='gallery-popup'){const rect=(b.closest('.gallery')||b).getBoundingClientRect();popup.style.left=Math.max(6,Math.min(rect.left,innerWidth-popup.offsetWidth-6))+'px';popup.style.top=Math.max(6,Math.min(rect.top,innerHeight-popup.offsetHeight-6))+'px'}}
 function expandGallery(b){if(owner===b&&!popup.hidden){closePopup();return}const kind=b.closest('.gallery')?.classList.contains('styles')||b.title==='More styles'?'style':'theme';let groups=kind==='style'?['Paragraph','Character'].map(k=>`<div class="gallery-heading">${k} styles</div><div class="expanded-grid style-grid">${catalog(kind).filter(n=>styleCatalog[n].kind===k).map(n=>galleryCard(kind,n)).join('')}</div>`).join(''):`<div class="gallery-heading">Book designs</div><div class="expanded-grid design-grid">${catalog(kind).map(n=>galleryCard(kind,n)).join('')}</div>`;let footer=kind==='style'?[['plus','Create a style','gallery-new'],['layers','Manage styles','gallery-manage'],['eraser','Clear formatting','clear-format']]:[['plus','Create book design','gallery-new-theme'],['folder','Browse for themes…','gallery-import'],['save','Save current design as theme…','gallery-export']];popupOpen(b,'gallery-popup',`<div class="gallery-toolbar"><strong>${kind==='style'?'Styles':'Book design'}</strong><span>Hover to preview · Click to apply</span><button class="gallery-collapse" data-action="collapse-gallery" title="Collapse gallery" aria-label="Collapse gallery">${svg('up')}</button></div>${groups}<div class="gallery-footer">${footer.map(([i,n,a])=>`<button data-action="${a}">${svg(i)} ${n}</button>`).join('')}</div>`);}
 function targetBlock(){return $$('#editor-page > p,#editor-page > blockquote')[state.selection]||$('#editor-page > p')}
 function compareTarget(){return $(`.current-edition [data-diff="${state.change}"] p`)}
@@ -2118,7 +2124,11 @@ const alongside=d.surface==='print'&&showPrintEditor;
 $('#document-host').classList.toggle('with-editor',alongside);
 let live=$('#editor-scroll'),head=$('.editor-head'),code=$('#code-view'),area=$('#document-host .document-area');for(let node of [head,code,live])if(node&&v10surface.contains(node))area.append(node);v10surface.hidden=!d.surface;$('#editor-scroll').hidden=!!d.surface||state.workspace==='compare';$('#comparison-workspace').hidden=!!d.surface||state.workspace!=='compare';const toolbar=$('#document-host .document-toolbar');if(toolbar)toolbar.hidden=!!d.surface;if(d.surface){$('#code-view').hidden=true;$('.editor-head').hidden=true;}v10surface.className='v10-surface'+(d.surface==='print'?' v10-print':'');if(d.surface){let oldscroll=$('.v10-scroll',v10surface)?.scrollTop||0;if(d.surface==='reading')captureReader13();body.classList.toggle('v10-clean',!!(d.surface==='reading'&&v10reader.clean));v10surface.innerHTML=d.surface==='reading'?v10reading():d.surface==='print'?v10printView():d.surface==='designer'?v10designerView():v10aux(d.surface);let sc=$('.v10-scroll',v10surface);if(sc)sc.scrollTop=oldscroll;if(d.surface==='reading'){installReader13();installAnnotations13();installReading15();}let target=$('#bp11-live-editor',v10surface);if(target&&live){target.replaceChildren(head,code,live);target.classList.add('bp12-editor-host');applyEditorMode();}if(alongside)applyEditorMode();if(d.surface==='designer')installDesignerDrag();}body.classList.toggle('v10-clean',!!(d.surface==='reading'&&v10reader.clean));$('#workspace-current').textContent=v10label(v10mode==='__Preview'?'Preview':v10mode);$('.workspace-picker').title='Workspace: '+v10label(v10mode);$('.workspace-picker').setAttribute('aria-label',$('.workspace-picker').title);if(window.__bp11ready){updateStatus11();updateContents12();if(d.surface==='designer')installCanvas12();syncShell18();}}
 function v10allowed(){let d=v10def();return [...d.tabs,...(d.optional||[])]}
-function v10fitHeader(){let nav=$('.tabs'),more=$('.tab-overflow'),d=v10def(),visible=[...d.tabs];if(d.optional?.includes(state.active)&&!visible.includes(state.active))visible.splice(Math.max(0,visible.indexOf('View')),0,state.active);let ts=$$('.tabs .tab');for(let t of ts)t.hidden=!visible.includes(t.dataset.tab)||!allowedTab(t.dataset.tab);for(let n of visible){let t=ts.find(x=>x.dataset.tab===n);if(t)nav.append(t)}more.classList.toggle('needed',!!d.optional?.length);let order=[...visible].reverse().filter(n=>n!==state.active);for(let n of order){if(nav.scrollWidth<=nav.clientWidth+1)break;let t=ts.find(x=>x.dataset.tab===n);if(t)t.hidden=true;more.classList.add('needed')}}
+function v10fitHeader(){let nav=$('.tabs'),more=$('.tab-overflow'),d=v10def(),visible=[...d.tabs];if(d.optional?.includes(state.active)&&!visible.includes(state.active))visible.splice(Math.max(0,visible.indexOf('View')),0,state.active);let ts=$$('.tabs .tab');for(let t of ts)t.hidden=!visible.includes(t.dataset.tab)||!allowedTab(t.dataset.tab);const orderTabs=visible.map(n=>ts.find(x=>x.dataset.tab===n)).filter(Boolean);
+  // Moving an already focused tab with append() drops keyboard focus on every layout pass.
+  const current=ts.filter(t=>orderTabs.includes(t));
+  if(orderTabs.some((t,i)=>current[i]!==t))nav.append(...orderTabs);
+  more.classList.toggle('needed',!!d.optional?.length);let order=[...visible].reverse().filter(n=>n!==state.active);for(let n of order){if(nav.scrollWidth<=nav.clientWidth+1)break;let t=ts.find(x=>x.dataset.tab===n);if(t)t.hidden=true;more.classList.add('needed')}}
 function v10setActive(t){state.active=t;$$('.tab').forEach(b=>{let on=b.dataset.tab===t;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});$$('.ribbon-panel').forEach(p=>p.classList.toggle('current',p.dataset.panel===t));v10fitHeader();requestAnimationFrame(layout)}
 function v10switch(n,force=false){if(!v10defs[n]&&!v10custom[n])return;if(n===v10mode&&!force){closePopup();return}if(v10def().surface==='reading'){captureReader13();readerObserver13?.disconnect();closeDict15();closeDrawer15();}if(!force)v10snap[v10mode]={...layoutSnapshot(),active:state.active};if(!['reading','print'].includes(v10def().surface))editorZoom12=+$('#zoom').value;v10mode=n;
 $('#context-select').value='None';context18();
@@ -2150,7 +2160,7 @@ function v10workspaceMenu(b){
   const entries=[...Object.keys(work18),...Object.keys(v10custom).filter(n=>n!=='__Preview'&&!work18[n])];
   const rows=entries.map(n=>{
     const [icon,hint]=workspaceInfo18(n);
-    return `<button class="workspace-option" data-v10="mode" data-value="${esc(n)}" role="menuitemradio" aria-checked="${n===v10mode}" aria-pressed="${n===v10mode}">
+    return `<button class="workspace-option" data-v10="mode" data-value="${esc(n)}" role="menuitemradio" aria-checked="${n===v10mode}">
       ${svg(icon)}<span><b>${esc(n)}</b><small>${esc(hint)}</small></span>${n===v10mode?svg('check'):''}</button>`;
   });
   popupOpen(b,'workspace-menu',`<div class="switcher18" role="menu" aria-label="Workspaces">
@@ -3278,8 +3288,8 @@ function permissions18(){
       const wrap=document.createElement('details');
       wrap.dataset.level=level;
       wrap.open=!!q||changed||expanded.has(level);
-      wrap.innerHTML=`<summary>${esc(level)} <small>${rows.length} ${rows.length===1?"command":"commands"} · ${list.filter(modified).length} changed</small>
-        <select aria-label="${esc(level)} level" data-rule18="">${options(draft.levels[level])}</select></summary>`+
+      wrap.innerHTML=`<summary>${esc(level)} <small>${rows.length} ${rows.length===1?"command":"commands"} · ${list.filter(modified).length} changed</small></summary>
+        <label class="level-default18">${esc(level)} default<select data-rule18="" aria-label="${esc(level)} default">${options(draft.levels[level])}</select></label>`+
         rows.map(c=>`<div class="rule18"><details><summary>${esc(c.label)} ${c.seen==='ai'?'<small>AI only</small>':''}</summary>
         <small>${esc(c.id)} · ${esc(c.params||'Current book')} · ${c.undo?'Undo available':'No undo'}<br>${esc(c.tip)}</small></details>
         <select aria-label="${esc(c.label)} permission" data-rule18="${esc(c.id)}"><option value="">Inherit (${draft.levels[level]})</option>${options(draft.commands[c.id])}</select></div>`).join('');
@@ -3343,7 +3353,7 @@ function paintLog18(){
     <div class="dialog-actions"><button id="run18" ${pending18?'disabled':''}>Request</button><button id="stop18">Disconnect</button></div>`:'<button data-bp="ai">Connect AI…</button>'}
     <div class="dialog-actions"><button data-bp="rights">Permissions</button><button data-bp="privacy">${esc(commands18.get('privacy').label)}</button></div>
     <h3>Current book</h3><ol>${activityLog18.map((a,i)=>a.book!==currentBook?'':`<li>${esc(a.label)}<small>${esc(a.agent)} · ${esc(a.result)}</small>${a.undo?`<button data-revert18="${i}">Undo</button>`:''}</li>`).join('')}</ol>`;
-  if(!activityPanel18.querySelector('li'))activityPanel18.querySelector('ol').textContent='No requests for this book.';
+  if(!activityPanel18.querySelector('li'))activityPanel18.querySelector('ol').outerHTML='<p>No requests for this book.</p>';
   $('#close-log18').onclick=()=>activityPanel18.hidden=true;
   if(agent18){
     if(available.some(c=>c.id===previous))$('#try18').value=previous;
@@ -3408,9 +3418,11 @@ function context18(){
   b.setAttribute('role','tab');
   b.hidden=value==='None'||!!v10def().surface;
   b.tabIndex=!b.hidden&&value===state.active?0:-1;
-  if(b.hidden)return;
+  if(b.hidden){$('.tabs').removeAttribute('aria-owns');return}
   b.dataset.tab=value;b.textContent=value;b.id='context18';
+  $('.tabs').setAttribute('aria-owns',b.id);
   const panel=tab18(value);
+  panel.setAttribute('role','tabpanel');
   panel.id||='panel18-'+workspaceSlug(value);panel.setAttribute('aria-labelledby',b.id);
   b.setAttribute('aria-controls',panel.id);b.setAttribute('aria-selected',String(state.active===value));
 }
@@ -3559,7 +3571,8 @@ function move18(e,root,selector,activate=false){
   const items=$$(selector,root).filter(visible18),n=items.indexOf(e.target);
   if(!items.length)return;
   const i=e.key==='Home'?0:e.key==='End'?items.length-1:(n+(/Up|Left/.test(e.key)?-1:1)+items.length)%items.length;
-  focus18(items[i]);if(activate)items[i].click();
+  if(activate)items[i].click();
+  focus18(items[i]);
 }
 function installAccess18(){
   register18('bindings','Keyboard shortcuts','settings','Set additional shortcuts for this session.',customizeKeys18,{group:'Settings'});
@@ -3620,7 +3633,7 @@ function installAccess18(){
       e.target.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:r.left+8,clientY:r.top+12}));return;
     }
     if(k==='f6'){
-      stop();const areas=['.tabs .tab.active','.ribbon-panel.current button','.book-item [aria-selected=true]','.dock button','#document-host .bp13-reader-viewport,#document-host .v10-surface,#editor-scroll,#comparison-workspace','#activity18 button,#consent18 button','.status button'].map(s=>$$(s).find(visible18)).filter(Boolean);
+      stop();const areas=['.tabs .tab.active,.context-tab.active','.ribbon-panel.current button','.book-item [aria-selected=true]','.dock button','#document-host .bp13-reader-viewport,#document-host .v10-surface,#editor-scroll,#comparison-workspace','#activity18 button,#consent18 button','.status button'].map(s=>$$(s).find(visible18)).filter(Boolean);
       const n=areas.findIndex(b=>b===e.target||b.contains(e.target)||b.closest('.ribbon-panel,.dock,.status,.tabs')?.contains(e.target));
       focus18(areas[(n+(e.shiftKey?-1:1)+areas.length)%areas.length]);return;
     }
@@ -3631,7 +3644,7 @@ function installAccess18(){
     }
     if(typing||ctrl||e.altKey)return;
     if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
-      if(e.target.closest('.tabs')){stop();move18(e,$('.tabs'),'.tab',true)}
+      if(e.target.closest('.tabs,.context-tab')){stop();move18(e,$('.header'),'.tabs .tab,.context-tab',true)}
       else if(e.target.closest('.ribbon-panel')){stop();move18(e,e.target.closest('.ribbon-panel'),'button')}
     }
     if(k==='escape'&&!activityPanel18.hidden){stop();activityPanel18.hidden=true;focus18($('.workspace-picker'))}
