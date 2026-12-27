@@ -307,9 +307,9 @@ of the picker and taps. On iOS `simctl` has no taps, so `smoke-ios.cjs` starts t
 BookProof uses no Google Play service, Google login or Google file provider. The same APK is meant for every
 Android 12+ device; there is no build of its own for a manufacturer.
 
-| System | State on 23 December 2026 |
+| System | State on 27 December 2026 |
 |---|---|
-| Android 12 AOSP, x64 emulator without Google Play services | Starts with the demo in every complete server run. Editing, export and the document picker are not exercised there (#575) |
+| Android 12 AOSP, x64 emulator without Google Play services | Run 2742 passed demo startup, editing, export, native file pickers, restart and recovery (#575) |
 | Xiaomi MIUI and HyperOS | Untested, no device |
 | Oppo ColorOS, OnePlus OxygenOS and ColorOS | Untested, no device |
 | Vivo OriginOS and Funtouch OS | Untested, no device |
@@ -340,6 +340,13 @@ installed size or performance on a physical device.
 |---|---:|---|
 | [Android APK](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17616561722), partial | 202,953,549 | [Android 12 AOSP](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17617511245) cold display 7.855 s, process start to demo loaded 10.032 s |
 | [iOS simulator tar](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17616889112), untrimmed | 126,076,279 | [iPhone](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17622181949) and [iPad](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/51209798475/artifacts/17622410615) passed. The intervals from the first process log to the screenshot were approximately 12 s and 60 s, respectively. They include the smoke test's wait. |
+| [Android APKs](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097/artifacts/17972724008), partial | 261,931,918 | [Android 12 AOSP](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097/artifacts/17973871169) cold display 9.211 s (ActivityTaskManager). The archive includes both APKs. The installed signed APK alone measured 131,341,866 bytes. |
+| [iOS simulator tar](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097/artifacts/17973890462), partial | 83,550,219 | Launch to first demo observation including polling took 42.340 s on [iPhone](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097/artifacts/17974273256) and 36.467 s on [iPad](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097/artifacts/17974042366). |
+
+The last two rows are from [run 2742](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097)
+at `8478932d3`. The simulator app payload decreased from 854,045,701 to 433,655,409 bytes
+across revisions (49.2%). Other changes between these builds also affect size. The timing
+methods differ between runs. All three targets passed the file picker and restart checks.
 
 For a repeat measurement, use the same artifact names and read `size_in_bytes` from the
 run's artifacts API. Compare Android's `launch.log` and `logcat.txt` and the iOS
@@ -496,7 +503,7 @@ Consequences:
 - **Startup.** The desktop JIT compiles everything at first use; no ReadyToRun image is published. The browser
   interprets IL, which is the slowest start and steady state of the four and is why work that would leave the UI
   thread on the desktop holds the page. Android starts from precompiled ReadyToRun code where the profile covers it.
-  No startup time has been measured on any head for this comparison.
+  Run 2742 measured Android display and iOS simulator demo observation separately. Their endpoints differ.
 - **Reflection and trim warnings.** The browser uses full trimming. The trim, single-file and AOT analyzers read the
   code of every head (TD-75, #621): `build/Mobile.props` turns them on for Android and iOS, and `Directory.Build.targets`
   demands them from every project of `net11.0` and `net11.0-browser`. Partial trimming on mobile can still expose

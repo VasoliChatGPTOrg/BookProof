@@ -65,3 +65,24 @@ test('Android downloads select the signed APK tested by Checks', () => {
   assert.deepEqual(files.filter(name => matchesGlob('download/' + name, pattern)), [files[1]]);
   assert.ok(checks.includes('scripts/smoke_android.sh ' + pattern.replace('download/', 'artifacts/android/')));
 });
+
+// #518, #675. Extra OS versions exercise already verified packages without release privileges.
+test('Mobile review only downloads from successful same-repository main checks', () => {
+  const review = readFileSync('.github/workflows/code-quality-review.yml', 'utf8');
+  const [regular, mobile] = review.split('\n  mobile-runtime:');
+  for (const job of ['review', 'dependencies', 'global-qodana', 'global-inspectcode', 'global-codeql']) {
+    assert.ok(regular.includes(job + ":\n    if: github.ref == 'refs/heads/main' && !inputs.mobile_run"));
+  }
+  const [source, checkout] = mobile.split('uses: actions/checkout@v7');
+  for (const guard of ["inputs.mobile_run != ''", 'actions: read', 'contents: read',
+    'run.head_repository?.id !== context.payload.repository.id', "run.head_branch !== 'main'",
+    "run.path !== '.github/workflows/build.yml'", "run.event !== 'push'", "run.conclusion !== 'success'",
+    "core.setOutput('sha', run.head_sha)"]) assert.ok(source.includes(guard), guard);
+  assert.doesNotMatch(mobile, /: write|secrets:|dotnet publish|gh release/);
+  assert.ok(checkout.includes('ref: ${{ steps.source.outputs.sha }}'));
+  assert.ok(checkout.includes('run-id: ${{ inputs.mobile_run }}'));
+  assert.ok(checkout.includes('scripts/smoke_android.sh download/*-Signed.apk'));
+  assert.ok(checkout.includes('google_apis_ps16k;x86_64'));
+  assert.ok(checkout.includes("BOOKPROOF_IOS_RUNTIME: '17.5'"));
+  assert.ok(checkout.includes('scripts/ios-simulator.cjs'));
+});
