@@ -22,31 +22,27 @@ public sealed partial class StudioWindow
         UpdateBookTabStates();
     }
 
-    private TabItem BookTab( BookSide side )
+    private static TabItem BookTab( BookSide side ) => new()
     {
-        var book = Session.BookFor( side )!;
-        var tab = new TabItem
-        {
-            Classes = { StudioClasses.BookTab },
-            Header = ChromeText( "", StudioClasses.DocumentTabTitle ),
-            Tag = side
-        };
-        Describe( tab, UiText.Format( DocumentSurfacesText.BookTabIdentity, UiText.Caption( side ), book.Name ) );
-        return tab;
-    }
+        Classes = { StudioClasses.BookTab },
+        Header = ChromeText( "", StudioClasses.DocumentTabTitle ),
+        Tag = side
+    };
 
     private void UpdateBookTabStates()
     {
         using ( _rendering.Enter() )
         {
-            foreach ( var tab in DocumentTabs.Items.OfType<TabItem>() )
+            var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
+            DocumentTabs.SelectedItem = PdfFocused ? null : tabs.FirstOrDefault( tab => tab.Tag is BookSide side && side == State.ActiveSide );
+            foreach ( var tab in tabs )
             {
                 if ( tab.Tag is not BookSide side || Session.BookFor( side ) is not { } book )
                     continue;
                 var drafts = Session.Buffers.Where( buffer => buffer.Side == side && buffer.Modified ).ToArray();
                 var title = UiText.Format( DocumentSurfacesText.BookTabIdentity, UiText.Caption( side ), book.Name );
+                Describe( tab, title );
                 DocumentTabController.SetDocumentTabState( tab, title, side == BookSide.Original, drafts.Length > 0, drafts.Any( buffer => buffer.Error is not null ) );
-                tab.IsSelected = !PdfFocused && State.ActiveSide == side;
             }
         }
     }

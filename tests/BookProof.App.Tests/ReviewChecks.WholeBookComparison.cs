@@ -1,4 +1,5 @@
 using System.Text;
+using Avalonia.Automation;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -46,6 +47,27 @@ public sealed partial class ReviewChecks
         Assert.True( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "second.xhtml" ) && restored is { SelectionStart: 12, SelectionLength: 4 }, "Compare lost a source or its selection" );
         Assert.True( buffer.Draft == draft && buffer.Error is not null, "Switching modes overwrote an inactive invalid draft" );
         Assert.True( studio.SearchCommandsFor( DocumentSurfacesText.CurrentHTMLFile ).Single( match => match.Id == "current-html" ).DisabledReason == DocumentSurfacesText.CompareReadsWholeBooks, "The current-HTML command did not explain Compare's book scope" );
+    }
+
+    // #709. Replacing the original keeps the same side in the strip. Both the tooltip and the
+    // accessible name must follow the new book, and the help text must follow programmatic navigation.
+    [ AvaloniaFact( DisplayName = "Whole-book tabs announce the current book and selected side after replacement" ) ]
+    public void BookTabIdentityFollowsReplacement()
+    {
+        var studio = OpenComparison( NavigationBook(), NavigationBook() );
+        var original = Sample( "original.html" );
+        Pump( studio.LoadBookAsync( BookSide.Original, original ) );
+        var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
+        var title = UiText.Format( DocumentSurfacesText.BookTabIdentity, ControlsText.Original, original.Name );
+        Assert.Equal( title, AutomationProperties.GetName( tab ) );
+        Assert.Equal( title, ToolTip.GetTip( tab ) as string );
+
+        studio.ActivateBookSource( BookSide.Original, original.Documents[ 0 ].Path );
+        Assert.True( tab.IsSelected );
+        Assert.Equal( DocumentSurfacesText.ActiveDocumentHelpPrefix + DocumentSurfacesText.ReadOnlyTabHelp, AutomationProperties.GetHelpText( tab ) );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Assert.False( tab.IsSelected );
+        Assert.Equal( DocumentSurfacesText.ReadOnlyTabHelp, AutomationProperties.GetHelpText( tab ) );
     }
 
     [ AvaloniaFact( DisplayName = "Book tabs switch active sources and explicit stylesheet navigation stays available in Compare" ) ]
