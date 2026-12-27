@@ -177,10 +177,6 @@ public sealed partial class WorkflowTests
         Assert.Equal( "boolean", Field( input, "type" ) );
         Assert.Equal( "true", Field( input, "default" ) );
         Assert.False( string.IsNullOrWhiteSpace( Field( input, "description" ) ) );
-        foreach ( var id in new[] { "prepare", "module-builds" } )
-        {
-            Assert.DoesNotContain( Steps( Jobs[ id ] ).SelectMany( step => step.AllNodes ).OfType<YamlScalarNode>(), node => node.Value?.Contains( "inputs.run_integration" ) == true );
-        }
         Assert.All( Steps( Jobs[ "module-builds" ] ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
         Assert.Null( Field( Jobs[ "module-builds" ], "continue-on-error" ) );
 

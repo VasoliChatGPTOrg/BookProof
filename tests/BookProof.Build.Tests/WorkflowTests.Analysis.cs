@@ -71,6 +71,14 @@ public sealed partial class WorkflowTests
         var restore = Assert.Single( Steps( Jobs[ "prepare" ] ), step => Field( step, "name" ) == "Restore previously inspected archives" );
         Assert.Equal( Field( restore[ "with" ], "path" ), Field( save[ "with" ], "path" ) );
         Assert.Equal( "${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && format('bookproof-parity-v1-{0}-', github.sha) || '' }}\nbookproof-batch-v1-", Field( restore[ "with" ], "restore-keys" ) );
+
+        // #675, Checks 2792. Only these two cache fields may refer to integration.
+        // Module selection, verification and promotion must run independently of that choice.
+        Assert.Same( restore[ "with" ][ "restore-keys" ], IntegrationInput( "prepare" ) );
+        Assert.Same( save[ "if" ], IntegrationInput( "module-builds" ) );
+
+        static YamlScalarNode IntegrationInput( string job ) =>
+            Assert.Single( Steps( Jobs[ job ] ).SelectMany( step => step.AllNodes ).OfType<YamlScalarNode>(), node => node.Value?.Contains( "inputs.run_integration" ) == true );
     }
 
     private static string Commands( YamlNode job ) => string.Join( '\n', Steps( job ).Select( step => Field( step, "run" ) ) );
