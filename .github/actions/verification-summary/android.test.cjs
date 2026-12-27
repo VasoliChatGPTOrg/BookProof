@@ -145,7 +145,7 @@ if [[ $1 == '-list-avds' ]]; then
     printf 'bookproof-smoke\n'
   fi
 else
-  printf 'emulator started\n'
+  echo "emulator started $*"
 fi
 `,
   // The package itself is checked in mobile-package.test.cjs.
@@ -193,6 +193,8 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   assert.match(report, /^PASS Android 12 AOSP startup and document workflow/m);
   for (const file of ['sdk.log', 'avd.log']) assert.match(read(file), /system-images;android-31;default;x86_64/);
   assert.match(read('avd.log'), /--device pixel/);
+  // #518. Leave the minimum AOSP configuration unchanged.
+  assert.doesNotMatch(read('emulator.log'), /-memory/);
   assert.equal(read('avd-list.log').trim(), 'bookproof-smoke');
   assert.ok(read('play-services.txt').includes('package:com.google.android.gms.test'));
   assert.match(read('launch.log'), /Status: ok/);
@@ -216,6 +218,8 @@ test('Android runs on a named image with 16 KB pages', t => {
   const {status, error, read, report} = smoke(t, 'google-play', settings);
   assert.equal(status, 0, error);
   for (const file of ['sdk.log', 'avd.log']) assert.ok(read(file).includes(image));
+  // #518. DocumentsUI displaced the app on both 16 KB images in 52107945868.
+  assert.match(read('emulator.log'), /-memory 6144/);
   assert.match(read('device.txt'), /System: Android 17 google_apis_ps16k, API 37\nPage size: 16384/);
   assert.match(report, /^PASS Android 17 google_apis_ps16k startup and document workflow/m);
   // The evidence must come from the named system.

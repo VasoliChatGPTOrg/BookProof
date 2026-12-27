@@ -8,6 +8,10 @@ on:
         description: 'Only check extra mobile runtimes using this successful main Checks run ID'
         type: string
         required: false
+      ios_only:
+        description: 'With mobile_run, recheck only iOS 17'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -213,7 +217,7 @@ jobs:
           analyzer: CodeQL
           report: artifacts/codeql-global/*.sarif
 
-  # #518, #675. Reuse the exact packages and smoke scripts from one trusted run.
+  # #518, #675. Use the current main test driver on unmodified packages from one trusted run.
   mobile-runtime:
     if: github.ref == 'refs/heads/main' && inputs.mobile_run != ''
     permissions:
@@ -222,17 +226,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - system: android-36
-            runner: ubuntu-latest
-            package: android-apk
-          - system: android-37.0
-            runner: ubuntu-latest
-            package: android-apk
-          - system: ios-17
-            runner: xcode-27
-            package: ios-simulator-app
-    runs-on: ${{ matrix.runner }}
+        system: ${{ fromJSON(inputs.ios_only && '["ios-17"]' || '["android-36","android-37.0","ios-17"]') }}
+    # #518. Xcode 27.3 did not offer the iOS 17.5 runtime in 161124010145.
+    runs-on: ${{ matrix.system == 'ios-17' && 'macos-15' || 'ubuntu-latest' }}
     timeout-minutes: 100
     steps:
       - name: Verify the package source
@@ -248,17 +244,17 @@ jobs:
             if (run.head_repository?.id !== context.payload.repository.id || run.head_branch !== 'main' ||
                 run.path !== '.github/workflows/build.yml' || run.event !== 'push' || run.conclusion !== 'success')
               throw Error('Expected a successful main push to BookProof checks');
-            core.setOutput('sha', run.head_sha);
+            core.info('Testing ' + run.head_sha + ' with driver ' + context.sha);
             await core.summary.addLink(run.head_sha, run.html_url).write();
       - uses: actions/checkout@v7
         with:
-          ref: ${{ steps.source.outputs.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.mobile_run }}
-          name: BookProof-${{ matrix.package }}
+          name: BookProof-${{ matrix.system == 'ios-17' && 'ios-simulator-app' || 'android-apk' }}
           path: download
       - uses: actions/setup-java@v6
         if: runner.os == 'Linux'
@@ -284,7 +280,7 @@ jobs:
       - name: Verify iOS 17 on iPhone
         if: runner.os == 'macOS'
         env:
-          DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+          DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
           BOOKPROOF_IOS_FAMILY: iPhone
           BOOKPROOF_IOS_RUNTIME: '17.5'
         uses: actions/github-script@v9

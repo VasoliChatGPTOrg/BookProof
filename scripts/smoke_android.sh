@@ -43,10 +43,16 @@ if ! grep -Fxq "$avd" "$output/avd-list.log"; then
     printf 'The emulator cannot find %s. See avd.log and avd-list.log.\n' "$avd" >&2
     exit 1
 fi
-emulator -avd "$avd" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$output/emulator.log" 2>&1 &
+# #518. The Google images killed BookProof behind DocumentsUI with 2560 and 4096 MB (52107945868).
+memory=()
+if [[ $image == *ps16k* ]]; then
+    memory=(-memory 6144)
+fi
+emulator -avd "$avd" "${memory[@]}" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$output/emulator.log" 2>&1 &
 emulator_pid=$!
 
 cleanup() {
+    timeout 5 adb shell cat /proc/meminfo >"$output/meminfo.txt" 2>/dev/null || true
     timeout 20 adb logcat -d -t 600 >"$output/logcat.txt" 2>&1 || true
     timeout 20 adb emu kill >>"$output/emulator.log" 2>&1 || true
     kill -TERM "$emulator_pid" 2>/dev/null || true

@@ -77,12 +77,22 @@ test('Mobile review only downloads from successful same-repository main checks',
   for (const guard of ["inputs.mobile_run != ''", 'actions: read', 'contents: read',
     'run.head_repository?.id !== context.payload.repository.id', "run.head_branch !== 'main'",
     "run.path !== '.github/workflows/build.yml'", "run.event !== 'push'", "run.conclusion !== 'success'",
-    "core.setOutput('sha', run.head_sha)"]) assert.ok(source.includes(guard), guard);
+    "core.info('Testing ' + run.head_sha + ' with driver ' + context.sha)"]) assert.ok(source.includes(guard), guard);
   assert.doesNotMatch(mobile, /: write|secrets:|dotnet publish|gh release/);
-  assert.ok(checkout.includes('ref: ${{ steps.source.outputs.sha }}'));
+  // #518. The driver needs the emulator fix from main while the APK stays pinned to run 2742.
+  assert.ok(checkout.includes('ref: ${{ github.sha }}'));
   assert.ok(checkout.includes('run-id: ${{ inputs.mobile_run }}'));
   assert.ok(checkout.includes('scripts/smoke_android.sh download/*-Signed.apk'));
   assert.ok(checkout.includes('google_apis_ps16k;x86_64'));
   assert.ok(checkout.includes("BOOKPROOF_IOS_RUNTIME: '17.5'"));
   assert.ok(checkout.includes('scripts/ios-simulator.cjs'));
+});
+
+// #518. Xcode 27.3 offered no iOS 17.5 download in job 161124010145.
+test('An iOS runtime retry leaves both verified Android packages alone', () => {
+  const mobile = readFileSync('.github/workflows/code-quality-review.yml', 'utf8').split('\n  mobile-runtime:')[1];
+  assert.ok(mobile.includes(`inputs.ios_only && '["ios-17"]' || '["android-36","android-37.0","ios-17"]'`));
+  assert.ok(mobile.includes("matrix.system == 'ios-17' && 'macos-15'"));
+  assert.ok(mobile.includes('Xcode_16.4.app/Contents/Developer'));
+  assert.ok(mobile.includes("matrix.system == 'ios-17' && 'ios-simulator-app' || 'android-apk'"));
 });
