@@ -77,7 +77,16 @@ function report(text, steps = STEPS) {
   return true;
 }
 
-async function attempt({app, bundle, executable}, device, output, run, now, sleep, answer) {
+// #691. A Simulator app is also a macOS process. Use the PID from simctl launch, never a name search.
+function hostStatus(pid) {
+  try {
+    return execFileSync('/bin/ps', ['-ww', '-p', pid, '-o', 'stat=', '-o', 'comm='], {encoding: 'utf8', timeout: 5000});
+  } catch {
+    return '';
+  }
+}
+
+async function attempt({app, bundle, executable, processStatus = hostStatus}, device, output, run, now, sleep, answer) {
   const {identifier, name, booted} = device;
   const screenshot = join(output, 'demo.png');
   const candidate = join(output, 'demo-partial.png');
@@ -98,8 +107,8 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       save('installed.txt', installed);
       // The application writes its report and the exported book here. An earlier run must not stand in for this one.
       const data = join(run('get_app_container', identifier, bundle, 'data').trim(), 'tmp');
-      workflow = {log: join(data, 'bookproof-smoke.log'), book: join(data, 'bookproof-smoke.epub')};
-      for (const file of Object.values(workflow)) rmSync(file, {force: true});
+      workflow = {log: join(data, 'bookproof-smoke.log'), book: join(data, 'bookproof-smoke.epub'), program: join(installed, executable)};
+      for (const file of [workflow.log, workflow.book]) rmSync(file, {force: true});
     } catch (error) {
       if (error.code === 'ETIMEDOUT') {
         error.setupTimeout = true;
@@ -129,10 +138,16 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
     };
     let pid = processOf(launch), check = 'workflow', registered = 0;
     const deadline = now() + REGISTRATION_MS;
-    let since, retried = false;
+    let since, retried = false, useHost = false;
+    function hostRunning() {
+      const status = processStatus(pid).trim();
+      save(check + '-process.txt', pid + ' ' + status);
+      return /^[RSIU]\S*\s+/.test(status) && status.replace(/^\S+\s+/, '') === workflow.program;
+    }
     // #691, 2718. A cold simulator can stall launchctl after returning a valid app PID.
     // Repeat only the read, once per launch. Time spent without observations cannot prove liveness.
     function alive() {
+      if (useHost) return hostRunning();
       const probe = () => running(run('spawn', identifier, 'launchctl', 'list'), bundle, pid);
       try {
         return probe();
@@ -143,7 +158,10 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
         const text = observe();
         save(check + '.txt', text);
         report(text, STEPS_OF[check]);
-        const present = probe();
+        // #691, 2727. A second simctl call can block on the same service. Start a new
+        // observation interval only with positive evidence for this installed executable.
+        useHost = hostRunning();
+        const present = useHost || probe();
         if (present) since = undefined;
         return present;
       }
@@ -176,6 +194,7 @@ async function attempt({app, bundle, executable}, device, output, run, now, slee
       rmSync(workflow.log, {force: true});
       check = name;
       retried = false;
+      useHost = false;
       const text = run('launch', '--terminate-running-process', identifier, bundle, '--app-arg=' + argument);
       save(name + '-launch.log', text);
       pid = processOf(text);

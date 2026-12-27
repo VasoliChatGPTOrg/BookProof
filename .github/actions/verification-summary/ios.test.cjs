@@ -52,7 +52,7 @@ const RESTART = reportOf(['preference', 'recovery', 'save', 'reopen']);
 const WORKFLOW = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
   + 'BookProof smoke completed.\n';
 
-function fixture(t, failure, demoAt = 0, probeTimeouts = 0) {
+function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () => '') {
   const output = mkdtempSync(join(tmpdir(), 'ios-smoke-'));
   const data = mkdtempSync(join(tmpdir(), 'ios-data-'));
   mkdirSync(join(data, 'tmp'));
@@ -91,7 +91,7 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0) {
     if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
     return 'logs';
   }
-  return {output, calls, start: () => smoke(target, 'iPhone', inventory, output, run, () => now, async ms => {
+  return {output, calls, start: () => smoke({...target, processStatus}, 'iPhone', inventory, output, run, () => now, async ms => {
     now += ms;
     if (now === demoAt) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), WORKFLOW);
   }, () => ({code: failure === 'pickers' ? 1 : null, stop() {}}))};
@@ -104,6 +104,31 @@ test('restart liveness observation on the original process after a stalled looku
   assert.equal(calls.filter(call => call[2] === 'launchctl').length, 15);
   assert.deepEqual(calls.filter(call => call[0] === 'launch').map(call => call.at(-1)), ['--app-arg=--smoke', '--app-arg=--smoke-files', '--app-arg=--smoke-restart']);
   assert.match(readFileSync(join(output, 'attempt-1/launchctl-timeout.txt'), 'utf8'), /timed out/);
+});
+
+// #691. Run 2727 lost both simctl probes after the demo completed on the original iPhone PID.
+test('observe the installed simulator executable for ten fresh seconds when launchctl stalls', async t => {
+  const probes = [];
+  const {start, calls} = fixture(t, undefined, 0, 2, pid => {
+    probes.push(pid);
+    return 'S   /device/BookProof.app/BookProof\n';
+  });
+  assert.equal((await start()).demoObservedMs, 0);
+  assert.deepEqual(probes, Array(11).fill('78'));
+  assert.equal(calls.filter(call => call[0] === 'launch').length, 3);
+});
+
+// #691. A matching name in another simulator, a zombie or a process that goes away cannot prove startup.
+test('reject a stale simulator process even with a complete report', async t => {
+  for (const status of ['S /other/BookProof.app/BookProof', 'Z /device/BookProof.app/BookProof', '']) {
+    let first = true;
+    const {start} = fixture(t, undefined, 0, 2, () => {
+      if (!first) return status;
+      first = false;
+      return 'R /device/BookProof.app/BookProof';
+    });
+    await assert.rejects(start(), /exited during startup/);
+  }
 });
 
 // #691. A completed report cannot stand in for a second failed process check.
