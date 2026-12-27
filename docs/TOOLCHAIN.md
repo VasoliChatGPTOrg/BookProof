@@ -1,6 +1,6 @@
 # Build and test tools (#675)
 
-Inventory at `15e1c18d3`. Git history contains 37 deleted Python paths under
+Inventory reviewed at `93159ad81`. Git history contains 37 deleted Python paths under
 `scripts/` and 38 under `tests/`. None remain tracked. Third-party submodules
 are inventoried by commit. Historical measurement commands in documentation
 refer to their original revisions.
@@ -27,11 +27,12 @@ Under `scripts/`, names without an extension below use Node CommonJS.
 | `run.sh`, `run.ps1`, `publish.sh`, `publish.ps1` | Local entry points for SDK commands |
 | `preflight`, `runners/Setup-RunnerVMs.ps1` | Inspect capabilities and provision the supported guest images |
 | `GenerateIcons.cs` | Convert the icon source into the shared Avalonia resource |
+| `interface-fonts` | Use HarfBuzz to subset Noto fonts for the localized interface (#521) |
 | `cleanup`, `publish-module-cleanup` | Limit cleanup to owned files and publish verified corrections |
 | `module-matrix`, `module-plan`, `module-worker`, `module-timings` | Emit the Actions graph, select from one Git snapshot, run package gates and reconcile timings |
 | `semantic-impact`, `impact-review` | Check symbol evidence and sample decisions independently for review |
 | `dependency-report`, `integrated-inspection`, `scoped-quality` | Reconcile pins and select integration or module inputs for standard analyzers |
-| `ios-simulator`, `smoke-ios`, `smoke_android.sh` | Drive platform tools and check application startup |
+| `ios-simulator`, `smoke-ios`, `smoke_android.sh` | Drive platform tools and verify startup, editing, system file pickers and recovery after restart |
 | `native-desktop`, `native-desktop.ps1` | Use the program on the desktop of each system with the keyboard (#63) |
 | `packaging/macos-launcher.sh`, `packaging/verify-macos` | Launch and verify the distributed macOS bundle |
 
@@ -55,6 +56,8 @@ Its matching contract tests run before publication.
 
 The 28 Actions test files use `node:test`. Under `tests/browser/`, `smoke.mjs`
 and the document, print and scan workflows drive a browser with a scan fixture.
+`tests/ios-pickers/PickerTests.swift` uses XCUITest to answer native file pickers
+in the simulator while the packaged application checks the document workflow.
 `tests/runners/Test-ImageManifest.ps1` checks the guest image manifest.
 The two scripts in the browser host's `wwwroot` are client code.
 

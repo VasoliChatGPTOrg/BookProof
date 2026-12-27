@@ -8,8 +8,11 @@ tested browser, Android and iOS simulator outputs, then validates all ten
 manifests together. The applications run is the final result for that commit.
 Neither automatic workflow publishes a release. Per branch or tag, the active run finishes and the
 newest pending run picks up accumulated pushes. Use the run's SHA when reporting
-results. Windows x64/x86 execute the single EXE in isolation. Linux x64 also
-checks native dependencies. The other architectures are cross-published.
+results. All seven desktop targets run `--verify-distribution` on compatible
+[hosts](../.github/actions/verification-summary/distribution.cjs). Windows
+x64, x86 and ARM64 run the isolated EXE. Linux and macOS on x64 and ARM64
+verify the archive checksum, extract it and run the packaged launcher.
+The report must identify the expected executable and version.
 
 ## Download a build
 
@@ -76,18 +79,18 @@ The module summary links each package to its job and distinguishes freshly
 tested packages, verified cache hits and work that never started.
 
 The architecture and build policy suites use xUnit and VSTest. The registry
-marks all 49 module suites with `"kind": "test"`. List those projects with
+marks module suites with `"kind": "test"`. List those projects with
 `jq -r '.modules[].tests[] | select(.kind == "test") | .project' build/modules.json`.
 Run a single project with
 `dotnet test tests/BookProof.Build.Tests -c Release` or
 `dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
 Use `--list-tests` to discover cases or `--filter` to select them. A filter
 that selects no tests fails. Shared settings live in `build/test-host`.
-The Core suite also discovers an optional private EPUB round trip. Set
+Register that directory as an input of each package using those settings.
+The ReviewEngine suite also discovers an optional private EPUB round trip. Set
 `BOOKPROOF_KANT_EPUB` to its full path and run
-`dotnet test tests/BookProof.Core.Tests -c Release --filter FullyQualifiedName~RealBookRoundTrip`.
+`dotnet test tests/BookProof.ReviewEngine.Tests -c Release --filter FullyQualifiedName~RealBookRoundTrip`.
 Without that variable, the report marks the case as skipped.
-Include that directory in the registered inputs of each package using them.
 Before the matrix starts, `dotnet test tests/BookProof.Architecture.Tests -c Release`
 checks each package and contract against the registry, including fixtures,
 edition imports and test host inputs. The preparation job retains the
@@ -308,7 +311,9 @@ The comparison includes preparation in both totals, even when all packages came 
 the cache. It rejects partial inventories, changed module lists and unsuccessful jobs.
 It measures the observed difference between runs. Worker execution can include retests
 and cached inspections. Inspect the phase logs before attributing the difference to a
-specific optimization. Integrated checks and application packaging are outside this interval.
+specific optimization. For [feed parity](design/SEMANTIC-IMPACT-703.md#compare-the-verified-package-feeds),
+add `--feeds` and supply the extracted compositions. The baseline must show
+that the batch, worker and semantic caches were bypassed. Integrated checks and application packaging are outside this interval.
 
 The optional `--owners` view reads the manifest from the tested Git commit.
 Fetch that revision if it is absent. The report flags missing package jobs
