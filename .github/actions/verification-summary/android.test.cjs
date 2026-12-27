@@ -17,6 +17,7 @@ case "$*" in
       printf '1\r\n'
     fi ;;
   'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
+  'shell getconf PAGE_SIZE') printf '%s\r\n' "$BOOKPROOF_TEST_PAGE_SIZE" ;;
   'shell cmd package list packages --user 0 com.google.android.gms')
     if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
       printf 'package:com.google.android.gms\r\n'
@@ -148,7 +149,7 @@ fi
   sleep: '#!/usr/bin/env bash\nexit 0\n'
 };
 
-function smoke(t, scenario) {
+function smoke(t, scenario, settings = {}) {
   const root = mkdtempSync(join(tmpdir(), 'android-smoke-'));
   t.after(() => rmSync(root, {recursive: true, force: true}));
   for (const [tool, body] of Object.entries(commands)) {
@@ -158,7 +159,8 @@ function smoke(t, scenario) {
   writeFileSync(apk, '');
   const output = join(root, 'evidence');
   const result = spawnSync('bash', [join(__dirname, '../../../scripts/smoke_android.sh'), apk, output], {
-    env: {...process.env, TMPDIR: root, ANDROID_HOME: '', PATH: root + ':' + process.env.PATH, BOOKPROOF_SMOKE_TEST: scenario},
+    env: {...process.env, TMPDIR: root, ANDROID_HOME: '', PATH: root + ':' + process.env.PATH, BOOKPROOF_SMOKE_TEST: scenario,
+      BOOKPROOF_TEST_PAGE_SIZE: '4096', ...settings},
     timeout: 15000, encoding: 'utf8'
   });
   assert.ifError(result.error);
@@ -199,6 +201,19 @@ test('Android 12 AOSP starts the demo without Play services and captures evidenc
   assert.ok(read('activities.txt').includes('org.bookproof.app/.MainActivity'));
   assert.match(read('logcat.txt'), /application logs/);
   assert.ok(read('workspace.png').startsWith('\x89PNG\r\n\x1a\n'));
+});
+
+// #518, review 8002241713, point 3: Android 16 and 17 and memory pages of 16 KB. Those images have Google APIs, which only the AOSP image must not have.
+test('Android runs on a named image with 16 KB pages', t => {
+  const image = 'system-images;android-36;google_apis_ps16k;x86_64';
+  const {status, error, read} = smoke(t, 'google-play', {BOOKPROOF_ANDROID_IMAGE: image, BOOKPROOF_TEST_PAGE_SIZE: '16384'});
+  assert.equal(status, 0, error);
+  for (const file of ['sdk.log', 'avd.log']) assert.ok(read(file).includes(image));
+  assert.match(read('device.txt'), /Page size: 16384/);
+  const small = smoke(t, 'running', {BOOKPROOF_ANDROID_IMAGE: image});
+  assert.notEqual(small.status, 0);
+  assert.ok(small.error.includes('4096 bytes instead of 16384'), small.error);
+  assert.ok(!small.has('install.log'));
 });
 
 // #575. Preserve diagnostics and reject incomplete evidence at each startup stage.
