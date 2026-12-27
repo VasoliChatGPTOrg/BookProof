@@ -186,6 +186,25 @@ test('compare complete module batches using their own preparation and worker tim
   assert.match(compare(full, {...page(prepare, job(1, 5, 135))[0], prepared: [owner(2)]}),
     /65s more elapsed.*0.17 more runner minutes/);
   assert.throws(() => compare(cached, full), /baseline/);
+  // #703. Checks 2714 ran a successful UI worker that reused the production binary.
+  const retest = {...full, decisions: [{owner: owner(1), head: prepare.head_sha, build: 'skip',
+    inspect: 'skip', qodana: 'skip', reason: 'verified binary with fresh tests'}]};
+  assert.throws(() => compare(retest, cached), /baseline/);
+  assert.match(compare(full, retest), /Same elapsed time/);
+
+  // #703. Feed parity requires evidence that even the semantic cache was bypassed.
+  const parity = base => compareBatches(base, cached, load, {feeds: true});
+  const bypass = name => ({name, conclusion: 'skipped'});
+  const clean = {...full, jobs: full.jobs.map(item => ({...item, steps: [...item.steps,
+    ...item.name === 'prepare' ? [bypass('Restore previously inspected archives')] :
+      [bypass("Restore this module's package and receipt"), bypass('Restore scoped inspection and symbol index')]]}))};
+  assert.match(parity(clean), /65s less elapsed/);
+  assert.throws(() => parity(full), /bypass/);
+  for (const item of clean.jobs) for (const step of item.steps.filter(s => s.conclusion === 'skipped')) {
+    step.conclusion = 'success';
+    assert.throws(() => parity(clean), /bypass/);
+    step.conclusion = 'skipped';
+  }
   assert.throws(() => compare(full, {...cached, prepared: [owner(1)]}), /incomplete/);
   assert.throws(() => compare(full, {...cached, prepared: [owner(1), owner(3)]}), /incomplete/);
   for (const change of [{conclusion: 'failure'}, {completed_at: null}, {run_id: 99}, {steps: []}]) {

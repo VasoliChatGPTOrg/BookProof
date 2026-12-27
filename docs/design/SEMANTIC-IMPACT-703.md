@@ -106,7 +106,9 @@ both commits and run the following from the repository root.
 node scripts/module-timings.cjs --feeds --baseline full/module-evidence.json incremental/module-evidence.json
 ```
 
-The baseline needs a successful worker for every module. Each lock must match its recorded Git
+The feed baseline requires `rebuild_modules=true` and a successful worker for every module. The report checks
+that preparation skipped the batch restore and each worker skipped both archive and semantic restores. A successful
+binary retest is eligible only on the incremental side. Each lock must match its recorded Git
 plan, archive bytes and transitive tested dependency hashes. The comparison rejects any package
 difference, including a different producer commit. Use plain `--baseline` for timing across
 different inputs. Matching feeds establish package parity only. Check the separate SARIF, TRX

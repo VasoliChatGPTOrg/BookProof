@@ -169,7 +169,7 @@ function report(pages, options = {}, load = historical) {
 }
 
 // #703. Compare complete artifacts, including the cost of finding and verifying cached packages.
-function batchCost(evidence, load, baseline) {
+function batchCost(evidence, load, baseline, feeds = false) {
   const cached = preparation([evidence]);
   const workers = matrix([evidence], cached);
   const [prepare, extra] = evidence.jobs.filter(job => job.name === 'prepare');
@@ -180,10 +180,22 @@ function batchCost(evidence, load, baseline) {
   if (!owners.length || owners.length !== workers.size + cached.size ||
       owners.some(id => !workers.has(id) && !cached.has(id))) throw new Error('Module inventory incomplete');
   const outcomes = [...workers.values()].map(outcome);
-  if (baseline && (cached.size || outcomes.some(state => state !== 'Passed')))
+  if (baseline && (cached.size || outcomes.some(state => state !== 'Passed') ||
+      [...workers].some(([owner, job]) => retestReceipt([evidence], owner, job))))
     throw new Error('Expected a baseline with every module worker executed');
   if (outcomes.some(state => !['Verified cache', 'Passed'].includes(state)))
     throw new Error('Missing successful worker evidence');
+  if (baseline && feeds) {
+    // #703. A passing worker can restore inspections or rebind a previous binary.
+    const bypassed = (job, name) => {
+      const matches = job.steps.filter(step => step.name === name);
+      return matches.length === 1 && matches[0].conclusion === 'skipped';
+    };
+    if (!bypassed(prepare, 'Restore previously inspected archives') ||
+        [...workers.values()].some(job => !bypassed(job, "Restore this module's package and receipt") ||
+          !bypassed(job, 'Restore scoped inspection and symbol index')))
+      throw new Error('Feed baseline must bypass all module caches with rebuild_modules=true');
+  }
   const intervals = [prepare, ...workers.values()].map(job => {
     const interval = timing(job);
     if (!interval || job.run_id !== prepare.run_id || job.run_attempt !== prepare.run_attempt || job.head_sha !== prepare.head_sha)
@@ -194,8 +206,8 @@ function batchCost(evidence, load, baseline) {
   return {owners, seconds, minutes: measure(intervals).minutes, run: prepare.run_id};
 }
 
-function compareBatches(baseline, current, load = historical) {
-  const before = batchCost(baseline, load, true);
+function compareBatches(baseline, current, load = historical, {feeds} = {}) {
+  const before = batchCost(baseline, load, true, feeds);
   const after = batchCost(current, load, false);
   if (before.owners.some((id, i) => id !== after.owners[i]) || before.owners.length !== after.owners.length)
     throw new Error('Module inventories differ');
@@ -249,7 +261,7 @@ if (require.main === module) {
   if (values.baseline) {
     if (pages.length !== 1) throw new Error('Compare exactly two module evidence artifacts');
     const baseline = JSON.parse(read(values.baseline));
-    console.log(compareBatches(baseline, pages[0]));
+    console.log(compareBatches(baseline, pages[0], historical, values));
     if (values.feeds) {
       const feed = (path, evidence) => {
         const prepare = evidence.jobs.find(job => job.name === 'prepare');
