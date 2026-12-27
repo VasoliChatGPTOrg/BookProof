@@ -152,6 +152,33 @@ async function previousComposition(github, context) {
   }
 }
 
+// #703. A package cache may include a prior impact record at the same SHA.
+// Manual workers disable the semantic index. Only a binary retest can skip source work on a passing worker.
+function manualDecision(context, jobs, folder, entry, file) {
+  const owner = entry.id, head = context.sha;
+  const [job, duplicate] = jobs.filter(item => item.name === owner + suffix && item.head_sha === head);
+  if (!job || duplicate) return;
+  const forced = context.payload.inputs?.rebuild_modules === 'true';
+  const restore = job.steps?.filter(step => step.name === "Restore this module's package and receipt");
+  if (restore?.length !== 1 || restore[0].conclusion !== (forced ? 'skipped' : 'success')) return;
+  const result = outcome(job);
+  const fresh = {owner, head, inspect: 'run', qodana: 'run', build: 'run'};
+  if (forced) return result === 'Passed' ? {...fresh, reason: 'forced rebuild'} : undefined;
+  const base = packageBase(folder, entry);
+  if (!base) return;
+  const cached = {owner, head, base, inspect: 'skip', qodana: 'skip', build: 'skip'};
+  if (result === 'Verified cache') return {...cached, reason: 'verified package'};
+  if (result !== 'Passed' || !job.steps.some(step =>
+    step.name === 'Restore scoped inspection and symbol index' && step.conclusion === 'skipped')) return;
+  if (existsSync(file)) {
+    const record = JSON.parse(readFileSync(file));
+    if (record.owner === owner && record.head === head && record.base === base &&
+        record.reason === 'verified binary with fresh tests' &&
+        ['build', 'inspect', 'qodana'].every(key => record[key] === 'skip')) return record;
+  }
+  if (base === head) return {...fresh, reason: 'manual source verification'};
+}
+
 async function review({context, core, github, token}, infer = fetch, root = process.cwd()) {
   const {before, repository} = context.payload;
   const manual = context.eventName === 'workflow_dispatch';
@@ -159,23 +186,16 @@ async function review({context, core, github, token}, infer = fetch, root = proc
   const evidence = JSON.parse(readFileSync(join(root, 'module-evidence.json')));
   const {modules} = JSON.parse(readFileSync(join(root, 'build/modules.json')));
   const rows = [];
-  // Manual rebuilds disable semantic reuse. Require the actual worker and a skipped restore before counting one.
-  const forced = new Set();
-  if (manual && context.payload.inputs?.rebuild_modules === 'true') {
-    for (const job of evidence.jobs) {
-      if (job.head_sha === context.sha && job.name.endsWith(suffix) && outcome(job) === 'Passed' &&
-          job.steps.some(step => step.name === "Restore this module's package and receipt" && step.conclusion === 'skipped'))
-        forced.add(job.name.slice(0, -suffix.length));
-    }
-  }
   const folder = join(root, '.bookproof/module-cache');
   for (const entry of modules) {
     const {id} = entry;
     const file = join(folder, id + '.impact.json');
     if (evidence.prepared.includes(id)) rows.push({owner: id, base: packageBase(folder, entry),
       inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified package'});
-    else if (forced.has(id)) rows.push({owner: id, head: context.sha,
-      inspect: 'run', qodana: 'run', build: 'run', reason: 'forced rebuild'});
+    else if (manual) {
+      const decision = manualDecision(context, evidence.jobs, folder, entry, file);
+      if (decision) rows.push(decision);
+    }
     else if (existsSync(file)) {
       const record = JSON.parse(readFileSync(file));
       if (record.head === context.sha && record.owner === id) {

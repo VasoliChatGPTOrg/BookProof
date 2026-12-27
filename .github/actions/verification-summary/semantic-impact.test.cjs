@@ -437,6 +437,35 @@ test('manual impact reports distinguish forced builds, prepared packages and unk
   const warm = await measure([consumer.id]);
   assert.deepEqual(warm.cacheRates.build, {executed: 0, reused: 1, unknown: 1});
   assert.equal(warm.decisions[0].owner, consumer.id);
+
+  // #703. A manual worker on a warm revision may inherit the earlier push's semantic cache decision.
+  const folder = join(root, '.bookproof/module-cache');
+  mkdirSync(folder, {recursive: true});
+  const receipt = join(folder, producer.id + '.1.0.0-ci.h' + 'a'.repeat(32) + '.nupkg.json');
+  const file = join(folder, producer.id + '.impact.json');
+  const base = 'b'.repeat(40);
+  const previous = {owner: producer.id, head: sha, base, inspect: 'skip', qodana: 'skip', build: 'skip'};
+  writeFileSync(file, JSON.stringify({...previous, reason: 'unchanged source and consumed compiler contracts'}));
+  job.steps[0].conclusion = 'success';
+  job.steps.push({name: 'Restore scoped inspection and symbol index', conclusion: 'skipped'});
+  assert.deepEqual((await measure([])).decisions, []);
+  writeFileSync(receipt, JSON.stringify({source_commit: sha}));
+  const fresh = await measure([]);
+  assert.equal(fresh.decisions[0].reason, 'manual source verification');
+  assert.equal(fresh.cacheRates.inspect.executed, 1);
+  writeFileSync(receipt, JSON.stringify({source_commit: base}));
+  assert.deepEqual((await measure([])).decisions, []);
+  writeFileSync(file, JSON.stringify({...previous, reason: 'verified binary with fresh tests'}));
+  const testsOnly = await measure([]);
+  assert.equal(testsOnly.cacheRates.build.reused, 1);
+  assert.equal(testsOnly.cacheRates.tests.executed, 1);
+  job.steps[1].conclusion = 'skipped';
+  assert.deepEqual((await measure([])).decisions, []);
+  job.steps.push({name: 'Verify cached package and its tested dependencies', conclusion: 'success'},
+    {name: 'Publish verified package for dependent modules', conclusion: 'success'});
+  assert.equal((await measure([])).cacheRates.tests.reused, 1);
+  job.conclusion = 'failure';
+  assert.deepEqual((await measure([])).decisions, []);
 });
 
 // #703. An independent class in the producer is first mentioned five edges later.
