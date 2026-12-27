@@ -44,3 +44,42 @@ test('serial browser checks distinguish missing, failed launch and failed teardo
   assert.match(runs[1].error, /close/);
   assert.match(runs[2].reason, /not installed/);
 });
+
+// #675, Checks 2742. Force both branches to meet before either can finish, without starting a real build.
+test('browser setup and publishing overlap and both results gate the smoke tests', {skip: process.platform !== 'linux'}, t => {
+  const {spawnSync} = require('node:child_process');
+  const {mkdtempSync, readFileSync, rmSync, writeFileSync} = require('node:fs');
+  const {tmpdir} = require('node:os');
+  const {join} = require('node:path');
+  const workflow = readFileSync('.github/workflows/build.yml', 'utf8');
+  const command = workflow.split('id: browser-package')[1].split('run: |')[1].split('- name:')[0];
+  const root = mkdtempSync(join(tmpdir(), 'browser-publish-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const mocks = `
+    meet() {
+      touch "$SYNC/$1"
+      until test -f "$SYNC/$2"; do sleep 0.01; done
+      test "$FAIL" != "$1"
+    }
+    dotnet() {
+      if test "$1" = publish; then meet publish install; else test "$FAIL" != msbuild; fi
+    }
+    npm() { meet install publish; }
+    npx() { test "$FAIL" != "$4"; }
+  `;
+  for (const failure of ['', 'publish', 'msbuild', 'install', 'chromium', 'firefox', 'webkit']) {
+    const sync = mkdtempSync(join(root, 'run-'));
+    const output = join(sync, 'output'), engines = join(sync, 'engines');
+    writeFileSync(output, '');
+    writeFileSync(engines, '');
+    const result = spawnSync('bash', ['-e', '-c', mocks + command], {timeout: 5000, encoding: 'utf8',
+      env: {...process.env, SYNC: sync, FAIL: failure, GITHUB_OUTPUT: output, GITHUB_ENV: engines}});
+    assert.ifError(result.error);
+    const packaged = !['publish', 'msbuild'].includes(failure);
+    const installed = !['install', 'chromium'].includes(failure);
+    assert.equal(result.status, packaged && installed ? 0 : 1, failure + result.stderr);
+    assert.equal(readFileSync(output, 'utf8').trim(), packaged ? 'packaged=true' : '');
+    const list = ['chromium', 'firefox', 'webkit'].filter(engine => engine !== failure);
+    assert.equal(readFileSync(engines, 'utf8').trim(), installed ? 'BOOKPROOF_BROWSER_ENGINES=' + list.join(' ') : '');
+  }
+});

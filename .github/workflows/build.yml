@@ -1424,24 +1424,21 @@ jobs:
         uses: ./.github/actions/restore-module-composition
       - name: Install the WebAssembly workloads
         run: dotnet workload install wasm-tools --version "$BOOKPROOF_WORKLOAD_VERSION"
-      - name: Publish the static site and its archive
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      # #675. Both tasks must finish before smoke testing. Preserve the archive if browser setup fails.
+      - name: Publish the static site and install browsers in parallel
         id: browser-package
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
-          dotnet publish src/BookProof.Browser -c Release -o artifacts/browser/publish -p:BuildVersion="$BUILD_VERSION"
-          dotnet msbuild build/Browser.proj -p:BuildVersion="$BUILD_VERSION"
-      - name: Verify restored platform packages
-        if: needs.prepare.outputs.has_modules == 'true'
-        uses: ./.github/actions/product-composition
-        with:
-          version: ${{ needs.prepare.outputs.version }}
-          platform: Browser
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-      - name: Smoke-test the site under its project path
-        run: |
+          (
+            dotnet publish src/BookProof.Browser -c Release -o artifacts/browser/publish -p:BuildVersion="$BUILD_VERSION"
+            dotnet msbuild build/Browser.proj -p:BuildVersion="$BUILD_VERSION"
+            echo "packaged=true" >> "$GITHUB_OUTPUT"
+          ) &
+          publish=$!
           (
             cd tests/browser
             npm ci
@@ -1455,7 +1452,18 @@ jobs:
               fi
             done
             echo "BOOKPROOF_BROWSER_ENGINES=$engines" >> "$GITHUB_ENV"
-          )
+          ) &
+          install=$!
+          status=0
+          wait "$publish" || status=$?
+          wait "$install" || status=$?
+          exit "$status"
+      - name: Verify restored platform packages
+        if: ${{ !cancelled() && steps.browser-package.outputs.packaged == 'true' && needs.prepare.outputs.has_modules == 'true' }}
+        uses: ./.github/actions/product-composition
+        with:
+          version: ${{ needs.prepare.outputs.version }}
+          platform: Browser
       - name: Open, edit, undo and export in the browser
         run: node tests/browser/smoke.mjs artifacts/browser/site artifacts/browser-smoke
       - uses: actions/upload-artifact@v7
@@ -1466,7 +1474,7 @@ jobs:
           path: artifacts/browser-smoke
           if-no-files-found: warn
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && steps.browser-package.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.browser-package.outputs.packaged == 'true' }}
         with:
           name: BookProof-${{ needs.prepare.outputs.version }}-browser
           path: artifacts/browser/BookProof-*-browser.zip
