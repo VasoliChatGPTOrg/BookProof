@@ -36,7 +36,7 @@ jobs:
     outputs:
       findings: ${{ steps.baseline.outputs.count }}
     concurrency:
-      group: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'qodana-baseline' || format('qodana-observe-{0}', github.ref) }}
+      group: ${{ !inputs.has_modules && !inputs.periodic && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'qodana-baseline' || format('qodana-observe-{0}', github.run_id) }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:

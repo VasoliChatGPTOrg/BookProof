@@ -148,6 +148,19 @@ public sealed partial class WorkflowTests
         Assert.All( paths, path => Assert.True( Path.Exists( Path.Combine( Repository.Root, path ) ), path ) );
     }
 
+    // #675. Checks 2727 waited behind the periodic scan although neither job can update the baseline.
+    [ Fact ]
+    public void OnlyQodanaWritersShareTheBaselineLock()
+    {
+        var job = Load( "qodana.yml" )[ "jobs" ][ "qodana" ];
+        var current = Assert.Single( Steps( job ), step => Field( step, "id" ) == "current" );
+        const string writer = "!inputs.has_modules && !inputs.periodic && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'";
+        Assert.Equal( "${{ " + writer + " }}", Field( current, "if" ) );
+        Assert.Equal( "${{ " + writer + " && 'qodana-baseline' || format('qodana-observe-{0}', github.run_id) }}",
+            Field( job[ "concurrency" ], "group" ) );
+        Assert.Equal( "false", Field( job[ "concurrency" ], "cancel-in-progress" ) );
+    }
+
     // #670 and #675. A periodic review within its allowance cannot authorize a release with outstanding findings.
     [ Fact ]
     public void ReleaseEvidenceRequiresAllSourceChecks()
