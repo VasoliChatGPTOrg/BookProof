@@ -34,6 +34,15 @@ final class PickerTests: XCTestCase {
             if book.waitForExistence(timeout: 15) { return book }
         }
 
+        // #691, 2739 iPad. Back can land in Recents. On a phone Browse exposes the same locations.
+        let browse = app.buttons["Browse"]
+        if browse.exists && browse.isHittable { browse.tap() }
+        let local = app.cells.matching(NSPredicate(format: "label IN {'On My iPad', 'On My iPhone'}")).firstMatch
+        if local.waitForExistence(timeout: 5) && local.isHittable {
+            local.tap()
+            if book.waitForExistence(timeout: 15) { return book }
+        }
+
         let recents = app.buttons["Recents"]
         if recents.exists && recents.isHittable { recents.tap() }
         return book
