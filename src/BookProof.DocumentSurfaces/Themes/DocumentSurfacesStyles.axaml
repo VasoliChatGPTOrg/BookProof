@@ -54,27 +54,27 @@
       <x:Double x:Key="Studio.Layout.SourceViewDialog.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio Border.studio-paper">
+  <Style Selector="Border.studio-paper">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
   </Style>
   <!-- A pinned document tab carries an accent bar at its leading edge. -->
-  <Style Selector="Window.studio TabItem.studio-document-tab.studio-pinned">
+  <Style Selector="TabItem.studio-document-tab.studio-pinned">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="BorderThickness" Value="3,0,0,0" />
   </Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider">
+  <Style Selector="GridSplitter.studio-linked-divider">
     <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover">
+  <Style Selector="GridSplitter.studio-linked-divider:pointerover">
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>
-  <Style Selector="Window.studio GridSplitter.studio-linked-divider:focus">
+  <Style Selector="GridSplitter.studio-linked-divider:focus">
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>
-  <Style Selector="Window.studio TabItem.studio-document-tab /template/ Button#CloseDocumentButton">
+  <Style Selector="TabItem.studio-document-tab /template/ Button#CloseDocumentButton">
     <Setter Property="IsVisible" Value="True" />
   </Style>
-  <Style Selector="Window.studio TabItem.studio-tab-dragging">
+  <Style Selector="TabItem.studio-tab-dragging">
     <Setter Property="Opacity" Value="0.65" />
   </Style>
   <!-- Where a dragged document tab will stand: a line between two tabs. -->
@@ -84,10 +84,10 @@
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
-  <Style Selector="Window.studio TabItem.studio-draft">
+  <Style Selector="TabItem.studio-draft">
     <Setter Property="FontStyle" Value="Italic" />
   </Style>
-  <Style Selector="Window.studio Button.studio-design-image-target">
+  <Style Selector="Button.studio-design-image-target">
     <Setter Property="Padding" Value="0" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Background" Value="Transparent" />
@@ -95,7 +95,7 @@
     <Setter Property="MinHeight" Value="0" />
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-dialog-content">
+  <Style Selector="Grid.studio-dialog-content">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dialog.ContentInset}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.Dialog.FormGap}" />
   </Style>
@@ -132,26 +132,26 @@
   <Style Selector="Button.studio-design-code-link">
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-preview-text">
+  <Style Selector="StackPanel.studio-preview-text">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Text.Inset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Preview.Text.Gap}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-preview-heading">
+  <Style Selector="TextBlock.studio-preview-heading">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Heading.FontSize}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-preview-subtitle">
+  <Style Selector="TextBlock.studio-preview-subtitle">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Subtitle.FontSize}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Subtitle.Margin}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-preview-paper">
+  <Style Selector="Border.studio-preview-paper">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Preview.Paper.Margin}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Preview.Paper.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio SelectableTextBlock.studio-preview-paragraph">
+  <Style Selector="SelectableTextBlock.studio-preview-paragraph">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Paragraph.FontSize}" />
     <Setter Property="LineHeight" Value="{DynamicResource Studio.Layout.Preview.Paragraph.LineHeight}" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-preview-code">
+  <Style Selector="TextBox.studio-preview-code">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Preview.Code.FontSize}" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Preview.Code.Padding}" />
@@ -208,7 +208,7 @@
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ReadingDialog.SampleGap}" />
   </Style>
   <!-- The book, its ruler and its guides keep their own direction in a right-to-left interface (#521). -->
-  <Style Selector="views|DocumentFlowPanel, views|DocumentRuler, Window.studio Border.studio-paper">
+  <Style Selector="views|DocumentFlowPanel, views|DocumentRuler, Border.studio-paper">
     <Setter Property="FlowDirection" Value="LeftToRight" />
   </Style>
 </Styles>

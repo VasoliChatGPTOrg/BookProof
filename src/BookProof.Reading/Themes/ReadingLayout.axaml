@@ -18,7 +18,7 @@
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <!-- The bar of the clean screen (#439) stands back until the pointer or the focus is on it. -->
-  <Style Selector="Window.studio Border.studio-clean-reading-bar">
+  <Style Selector="Border.studio-clean-reading-bar">
     <Setter Property="Grid.Row" Value="{DynamicResource Studio.Layout.CleanReading.BarRow}" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Top" />
@@ -34,7 +34,7 @@
     <Setter Property="ItemSpacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
     <Setter Property="LineSpacing" Value="{DynamicResource Studio.Layout.Panel.InlineGap}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-clean-reading-bar:pointerover, Window.studio Border.studio-clean-reading-bar:focus-within">
+  <Style Selector="Border.studio-clean-reading-bar:pointerover, Border.studio-clean-reading-bar:focus-within">
     <Setter Property="Opacity" Value="1" />
   </Style>
   <!-- The sample of an ink brush is drawn over a line of text on the white paper of a book, whatever the theme of the application. -->
@@ -51,14 +51,14 @@
     <Setter Property="Foreground" Value="{DynamicResource Studio.Document.LightInk}" />
   </Style>
   <!-- A color swatch of the Annotations ribbon or of the ink settings; the color the next mark or stroke is made in is outlined in the accent. -->
-  <Style Selector="Window.studio Border.studio-annotation-swatch">
+  <Style Selector="Border.studio-annotation-swatch">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
     <Setter Property="CornerRadius" Value="2" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio ToggleButton:checked Border.studio-annotation-swatch">
+  <Style Selector="ToggleButton:checked Border.studio-annotation-swatch">
     <Setter Property="BorderThickness" Value="2" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
   </Style>

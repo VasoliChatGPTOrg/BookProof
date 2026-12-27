@@ -54,43 +54,43 @@
     <Thickness x:Key="Studio.Layout.PrintPreview.StatusInset">8,4</Thickness>
     <Thickness x:Key="Studio.Layout.PrintPreview.MessageInset">24</Thickness>
   </Styles.Resources>
-  <Style Selector="Window.studio TextBlock.studio-print-preview-problems">
+  <Style Selector="TextBlock.studio-print-preview-problems">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
   </Style>
-  <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport">
+  <Style Selector="ScrollViewer.studio-print-preview-viewport">
     <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-print-settings">
+  <Style Selector="StackPanel.studio-print-settings">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-print-settings-top">
+  <Style Selector="Grid.studio-print-settings-top">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>
   <!-- Issue #443 (cosmetic): the filter and pin toggles share the width of the Undo and Redo icon commands beside them. -->
-  <Style Selector="Window.studio Grid.studio-print-settings-top ToggleButton.studio-icon-command">
+  <Style Selector="Grid.studio-print-settings-top ToggleButton.studio-icon-command">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.IconCommand.Width}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-print-settings-fields">
+  <Style Selector="StackPanel.studio-print-settings-fields">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldGap}" />
   </Style>
-  <Style Selector="Window.studio WrapPanel.studio-print-settings-resets">
+  <Style Selector="WrapPanel.studio-print-settings-resets">
     <Setter Property="ItemSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
     <Setter Property="LineSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-print-settings-findings">
+  <Style Selector="StackPanel.studio-print-settings-findings">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-print-settings-findings-list">
+  <Style Selector="ListBox.studio-print-settings-findings-list">
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.PrintSettings.FindingsMaxHeight}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-print-setting">
+  <Style Selector="StackPanel.studio-print-setting">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-paper-picker">
+  <Style Selector="StackPanel.studio-paper-picker">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-paper-picker-line">
+  <Style Selector="Grid.studio-paper-picker-line">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>
   <!-- Issues #415 and #416: the platform fills an enabled split button; the paper and margin menus stand among the flat commands of their ribbon group. -->
@@ -103,14 +103,14 @@
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
   </Style>
   <!-- Issue #415: the list takes the height the catalog has; what is known about a size keeps its room, so the list does not jump from one size to the next. -->
-  <Style Selector="Window.studio Grid.studio-paper-catalog">
+  <Style Selector="Grid.studio-paper-catalog">
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldGap}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-paper-catalog-detail">
+  <Style Selector="Grid.studio-paper-catalog-detail">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PaperCatalog.DetailMinHeight}" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldGap}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-paper-mark">
+  <Style Selector="TextBlock.studio-paper-mark">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PaperCatalog.MarkInset}" />
   </Style>
   <Style Selector="Window.studio TextBlock#PaperCatalogNoMatch">
@@ -120,30 +120,30 @@
   <Style Selector="StackPanel.studio-gallery-panel UniformGrid#PrintMarginPresets &gt; Button">
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
   </Style>
-  <Style Selector="Window.studio Image.studio-print-cover-preview">
+  <Style Selector="Image.studio-print-cover-preview">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.PrintSettings.CoverPreviewMaxWidth}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.PrintSettings.CoverPreviewMaxHeight}" />
     <Setter Property="Stretch" Value="Uniform" />
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-print-setting-long">
+  <Style Selector="TextBox.studio-print-setting-long">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PrintSettings.LongTextMinHeight}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.PrintSettings.LongTextMaxHeight}" />
   </Style>
   <!-- Issue #419: paper is white in every theme and a sheet side can be blank, so a thumbnail has the edge of its paper to be seen in the light themes. -->
-  <Style Selector="Window.studio Panel.studio-print-preview-thumbnail">
+  <Style Selector="Panel.studio-print-preview-thumbnail">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.PrintPreview.ThumbnailHeight}" />
   </Style>
-  <Style Selector="Window.studio Panel.studio-print-preview-thumbnail &gt; Border">
+  <Style Selector="Panel.studio-print-preview-thumbnail &gt; Border">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.PrintPreview.PaperEdge}" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-print-preview-status">
+  <Style Selector="StackPanel.studio-print-preview-status">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PrintPreview.StatusInset}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-print-preview &gt; Grid &gt; TextBlock">
+  <Style Selector="Border.studio-print-preview &gt; Grid &gt; TextBlock">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PrintPreview.MessageInset}" />
   </Style>
   <Style Selector="Window.studio-paper-catalog-dialog">
@@ -179,7 +179,7 @@
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PrintPreflight.MinHeight}" />
   </Style>
   <!-- Printed sheets and their sketches show the paper, which no interface language mirrors (#521). -->
-  <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport, setup|PaperSketch, setup|MarginSketch">
+  <Style Selector="ScrollViewer.studio-print-preview-viewport, setup|PaperSketch, setup|MarginSketch">
     <Setter Property="FlowDirection" Value="LeftToRight" />
   </Style>
 </Styles>

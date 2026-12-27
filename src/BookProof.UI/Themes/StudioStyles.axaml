@@ -350,68 +350,68 @@
   <Style Selector="PopupRoot, OverlayPopupHost">
     <Setter Property="FlowDirection" Value="{DynamicResource Studio.Interface.Direction}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-muted">
+  <Style Selector="TextBlock.studio-muted">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
     <Setter Property="FontSize" Value="11" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-strong">
+  <Style Selector="TextBlock.studio-strong">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
-  <Style Selector="Window.studio Border.studio-surface">
+  <Style Selector="Border.studio-surface">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-source">
+  <Style Selector="Border.studio-source">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-logo">
+  <Style Selector="Border.studio-logo">
     <Setter Property="Background" Value="{DynamicResource Studio.Brand.Background}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-brand-mark">
+  <Style Selector="Path.studio-brand-mark">
     <Setter Property="Fill" Value="{DynamicResource Studio.Brand.Ink}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-scan">
+  <Style Selector="Border.studio-scan">
     <Setter Property="Background" Value="{DynamicResource Studio.Document.ScanPaper}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-icon">
+  <Style Selector="Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Foreground}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-muted">
+  <Style Selector="Path.studio-icon.studio-icon-muted">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Muted}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-selected">
+  <Style Selector="Path.studio-icon.studio-icon-selected">
     <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-success">
+  <Style Selector="Path.studio-icon.studio-icon-success">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Success}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-danger">
+  <Style Selector="Path.studio-icon.studio-icon-danger">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-warning">
+  <Style Selector="Path.studio-icon.studio-icon-warning">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Warning}" />
   </Style>
-  <Style Selector="Window.studio Path.studio-icon.studio-icon-disabled">
+  <Style Selector="Path.studio-icon.studio-icon-disabled">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-command, Window.studio ToggleButton.studio-command">
+  <Style Selector="Button.studio-command, ToggleButton.studio-command">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
-  <Style Selector="Grid.studio-ribbon-content Button.studio-command:disabled /template/ ContentPresenter, Window.studio Button.studio-icon-command:disabled /template/ ContentPresenter, Window.studio ToggleButton.studio-command:disabled /template/ ContentPresenter">
+  <Style Selector="Grid.studio-ribbon-content Button.studio-command:disabled /template/ ContentPresenter, Button.studio-icon-command:disabled /template/ ContentPresenter, ToggleButton.studio-command:disabled /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
   </Style>
-  <Style Selector="Window.studio ToggleButton.studio-command /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="ToggleButton.studio-command /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-primary">
+  <Style Selector="Button.studio-primary">
     <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-primary TextBlock">
+  <Style Selector="Button.studio-primary TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-primary Path">
+  <Style Selector="Button.studio-primary Path">
     <Setter Property="Stroke" Value="{DynamicResource Studio.OnPrimary}" />
   </Style>
   <Style Selector="Window.studio TextBox">
@@ -426,7 +426,7 @@
     <Setter Property="Padding" Value="9,4" />
     <Setter Property="FontSize" Value="12" />
   </Style>
-  <Style Selector="Window.studio Button.studio-editor-active, Window.studio Button.studio-panel-shown">
+  <Style Selector="Button.studio-editor-active, Button.studio-panel-shown">
     <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="FontWeight" Value="SemiBold" />
@@ -435,15 +435,15 @@
     <Setter Property="CornerRadius" Value="4" />
     <Setter Property="Cursor" Value="Hand" />
   </Style>
-  <Style Selector="Window.studio Button.studio-command:pointerover /template/ ContentPresenter, Window.studio ToggleButton.studio-command:pointerover /template/ ContentPresenter">
+  <Style Selector="Button.studio-command:pointerover /template/ ContentPresenter, ToggleButton.studio-command:pointerover /template/ ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
-  <Style Selector="Window.studio ToggleButton.studio-command:checked /template/ ContentPresenter#PART_ContentPresenter, Window.studio ToggleButton.studio-command:indeterminate /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="ToggleButton.studio-command:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.studio-command:indeterminate /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="BorderThickness" Value="0,0,0,1" />
   </Style>
-  <Style Selector="Window.studio ToggleButton.studio-command:indeterminate /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="ToggleButton.studio-command:indeterminate /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
   <Style Selector="FlyoutPresenter.studio-anchored-view">
@@ -451,53 +451,53 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="FontSize" Value="13" />
   </Style>
-  <Style Selector="Window.studio Button.studio-outline">
+  <Style Selector="Button.studio-outline">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
-  <Style Selector="Window.studio Button.studio-style-card">
+  <Style Selector="Button.studio-style-card">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Padding" Value="8,3" />
   </Style>
-  <Style Selector="Window.studio Border.studio-property-row">
+  <Style Selector="Border.studio-property-row">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-property-section">
+  <Style Selector="TextBlock.studio-property-section">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
   </Style>
   <Style Selector="Button.studio-layout-choice.selected">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
-  <Style Selector="Window.studio Button.studio-style-card.selected">
+  <Style Selector="Button.studio-style-card.selected">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="BorderThickness" Value="2" />
   </Style>
-  <Style Selector="Window.studio Button.studio-primary">
+  <Style Selector="Button.studio-primary">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
-  <Style Selector="Window.studio Button.studio-file-error">
+  <Style Selector="Button.studio-file-error">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Danger}" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
-  <Style Selector="Window.studio Button.studio-file-error TextBlock">
+  <Style Selector="Button.studio-file-error TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-file-error Path">
+  <Style Selector="Button.studio-file-error Path">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-file-error">
+  <Style Selector="TextBlock.studio-file-error">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts, Window.studio TextBlock.studio-status-issues, Window.studio TextBlock.studio-status-reviewed, Window.studio TextBlock.studio-status-language">
+  <Style Selector="TextBlock.studio-status-save, TextBlock.studio-status-drafts, TextBlock.studio-status-issues, TextBlock.studio-status-reviewed, TextBlock.studio-status-language">
     <Setter Property="FontSize" Value="11" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-validation-stale">
+  <Style Selector="TextBlock.studio-validation-stale">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
   <Style Selector="Window.studio TextBox">

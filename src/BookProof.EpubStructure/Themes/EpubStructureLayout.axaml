@@ -36,7 +36,7 @@
       <x:Double x:Key="Studio.Layout.MetadataDialog.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio Button.studio-breadcrumb-item">
+  <Style Selector="Button.studio-breadcrumb-item">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Inspector.BreadcrumbPadding}" />
     <Setter Property="MinWidth" Value="0" />
   </Style>
@@ -66,7 +66,7 @@
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.FileNameDialog.Height}" />
   </Style>
   <!-- #463: the lists of the Structure pane show many short rows. -->
-  <Style Selector="Window.studio ListBox.studio-structure-list ListBoxItem">
+  <Style Selector="ListBox.studio-structure-list ListBoxItem">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.StructurePane.RowHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.StructurePane.RowPadding}" />
   </Style>

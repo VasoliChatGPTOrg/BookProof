@@ -43,82 +43,82 @@
       <x:Double x:Key="Studio.Layout.PdfAlignment.Markers.MinHeight">40</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio Button.studio-pdf-icon-command.selected">
+  <Style Selector="Button.studio-pdf-icon-command.selected">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
   </Style>
-  <Style Selector="Window.studio WrapPanel.studio-pdf-toolbar">
+  <Style Selector="WrapPanel.studio-pdf-toolbar">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.Toolbar.Inset}" />
   </Style>
-  <Style Selector="Window.studio NumericUpDown.studio-pdf-page-input">
+  <Style Selector="NumericUpDown.studio-pdf-page-input">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Pdf.PageInput.Width}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Pdf.PageInput.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-pdf-icon-command">
+  <Style Selector="Button.studio-pdf-icon-command">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Pdf.IconCommand.Size}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Pdf.IconCommand.Size}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Pdf.IconCommand.Padding}" />
   </Style>
-  <Style Selector="Window.studio :is(Control).studio-pdf-image">
+  <Style Selector=":is(Control).studio-pdf-image">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.Image.Margin}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-pdf-render-status">
+  <Style Selector="StackPanel.studio-pdf-render-status">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.RenderStatus.Inset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Pdf.RenderStatus.Gap}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-pdf-continuous-page">
+  <Style Selector="Border.studio-pdf-continuous-page">
     <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.PdfContinuous.PageBorder}" />
   </Style>
-  <Style Selector="Window.studio WrapPanel.studio-pdf-actions &gt; :is(Control)">
+  <Style Selector="WrapPanel.studio-pdf-actions &gt; :is(Control)">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.Action.Margin}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-pdf-inspector-status">
+  <Style Selector="TextBlock.studio-pdf-inspector-status">
     <Setter Property="MaxLines" Value="{DynamicResource Studio.Layout.Pdf.InspectorStatus.MaxLines}" />
   </Style>
-  <Style Selector="Window.studio Viewbox.studio-pdf-inspector-preview">
+  <Style Selector="Viewbox.studio-pdf-inspector-preview">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Pdf.InspectorPreview.Height}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-pdf-inspector-content">
+  <Style Selector="StackPanel.studio-pdf-inspector-content">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Pdf.InspectorContent.Inset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Pdf.InspectorContent.Gap}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-pdf-alignment">
+  <Style Selector="Grid.studio-pdf-alignment">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PdfAlignment.ColumnGap}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.PdfAlignment.RowGap}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PdfAlignment.Inset}" />
   </Style>
-  <Style Selector="Window.studio NumericUpDown.studio-pdf-alignment-page">
+  <Style Selector="NumericUpDown.studio-pdf-alignment-page">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.PdfAlignment.Page.Width}" />
   </Style>
-  <Style Selector="Window.studio NumericUpDown.studio-pdf-alignment-offset">
+  <Style Selector="NumericUpDown.studio-pdf-alignment-offset">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.PdfAlignment.Offset.Width}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-pdf-alignment-sources">
+  <Style Selector="Grid.studio-pdf-alignment-sources">
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.PdfAlignment.Sources.Gap}" />
   </Style>
-  <Style Selector="Window.studio ComboBox.studio-pdf-alignment-markers">
+  <Style Selector="ComboBox.studio-pdf-alignment-markers">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PdfAlignment.Markers.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-pdf-alignment-anchors">
+  <Style Selector="ListBox.studio-pdf-alignment-anchors">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PdfAlignment.Anchors.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-pdf-anchor-item">
+  <Style Selector="TextBlock.studio-pdf-anchor-item">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.PdfAlignment.AnchorItem.FontSize}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.PdfAlignment.AnchorItem.Margin}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-pdf-alignment-details">
+  <Style Selector="StackPanel.studio-pdf-alignment-details">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PdfAlignment.Details.Gap}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-pdf-mapping">
+  <Style Selector="TextBlock.studio-pdf-mapping">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.PdfAlignment.Mapping.FontSize}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-pdf-continuous-page">
+  <Style Selector="Border.studio-pdf-continuous-page">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
   <Style Selector="Window.studio-pdf-region-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.PdfRegionDialog.Width}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.PdfRegionDialog.Height}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-pdf-region-label">
+  <Style Selector="TextBlock.studio-pdf-region-label">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.PdfRegion.Label.Width}" />
   </Style>
 </Styles>

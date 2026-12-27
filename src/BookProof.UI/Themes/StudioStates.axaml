@@ -8,11 +8,11 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="BorderThickness" Value="2" />
   </Style>
-  <Style Selector="Window.studio Button.studio-editor-active Path.studio-icon, Window.studio Button.studio-panel-shown Path.studio-icon">
+  <Style Selector="Button.studio-editor-active Path.studio-icon, Button.studio-panel-shown Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.SelectedForeground}" />
   </Style>
   <!-- A toggle and a split button are types of their own for a selector, so each states that its icon and text are off (#399). -->
-  <Style Selector="Window.studio Button:disabled Path.studio-icon, Window.studio ToggleButton:disabled Path.studio-icon, Window.studio SplitButton:disabled Path.studio-icon">
+  <Style Selector="Button:disabled Path.studio-icon, ToggleButton:disabled Path.studio-icon, SplitButton:disabled Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
   </Style>
   <Style Selector="Window.studio Button:disabled /template/ ContentPresenter">
@@ -31,12 +31,12 @@
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
-  <Style Selector="Window.studio Button:pressed /template/ ContentPresenter#PART_ContentPresenter, Window.studio ToggleButton.studio-command:pressed /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Window.studio Button:pressed /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.studio-command:pressed /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
   <!-- The primary command keeps its primary surface while hovered or pressed, where its ink is designed to stay readable. -->
-  <Style Selector="Window.studio Button.studio-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Window.studio Button.studio-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Button.studio-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.studio-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
   </Style>

@@ -32,8 +32,19 @@ public sealed partial class StudioPolicyTests
     [ GeneratedRegex( @"\{(?:Dynamic|Static)Resource ([\w.]+)\}" ) ]
     private static partial Regex ReadResources();
 
+    [ GeneratedRegex( @"^Window\.studio (?!/template/)[^/(]*\.[a-z]" ) ]
+    private static partial Regex WindowAndClass();
+
     [ GeneratedRegex( @"(?:^|[ >])(?:Button|ToggleButton|TextBox|ComboBox)(?:\.[a-z0-9-]+)+$" ) ]
     private static partial Regex InputsOfAClass();
+
+    // #518, run 52107945868. Every class of the application stands in one of its windows. A rule that asks for the window as well keeps a second
+    // observer for each control it may apply to. The 399 rules that did held 31 of the 179 MB of objects of the demo.
+    [ Fact ]
+    public void ClassedRulesDoNotAskForTheWindow() => Assert.Empty( Themes.Value.SelectMany( theme => theme.Root.Descendants().Attributes( "Selector" )
+        .SelectMany( attribute => attribute.Value.Split( ',', StringSplitOptions.TrimEntries ) )
+        .Where( selector => WindowAndClass().IsMatch( selector ) )
+        .Select( selector => theme.Project + ": " + selector ) ) );
 
     // A class that only one module applies names a control of that module.
     [ Fact ]
@@ -125,7 +136,7 @@ public sealed partial class StudioPolicyTests
             .Where( size => TouchSize( module.Theme, size.Value ) < target )
             .Where( size => !exceptions.Any( name => size.Selector.Contains( name, StringComparison.Ordinal ) ) )
             .Where( size => !module.Sizes.Exists( touch => touch.Property == size.Property
-                && touch.Selector == size.Selector.Replace( "Window.studio ", "Window.studio.studio-touch ", StringComparison.Ordinal ) ) )
+                && touch.Selector == "Window.studio.studio-touch " + size.Selector ) )
             .Select( size => $"{module.Theme.Project}: {size.Selector} {size.Property} {size.Value}" ) ) );
         return;
 

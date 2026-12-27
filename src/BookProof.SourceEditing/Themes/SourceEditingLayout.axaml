@@ -48,11 +48,11 @@
       <x:Double x:Key="Studio.Layout.SourceCleanupDialog.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio StackPanel.studio-dialog-fields">
+  <Style Selector="StackPanel.studio-dialog-fields">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dialog.FieldsInset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Dialog.FieldsGap}" />
   </Style>
-  <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface">
+  <Style Selector=":is(TemplatedControl).studio-code-surface">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CodeSurface.Padding}" />
   </Style>
   <Style Selector="Window.studio-language-dialog">
@@ -76,13 +76,13 @@
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.LanguageDialog.FieldsInset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Dialog.PanelGap}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-source-cleanup-preview">
+  <Style Selector="Grid.studio-source-cleanup-preview">
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.Dialog.PanelGap}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-source-cleanup-columns">
+  <Style Selector="Grid.studio-source-cleanup-columns">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.SourceCleanup.ColumnGap}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-source-cleanup-edit-list">
+  <Style Selector="ListBox.studio-source-cleanup-edit-list">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceCleanup.EditList.MinHeight}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.SourceCleanup.EditList.MaxHeight}" />
   </Style>
@@ -122,30 +122,30 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.ReplacePreviewDialog.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ReplacePreviewDialog.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio ComboBox.studio-source-tag-tag-choice">
+  <Style Selector="ComboBox.studio-source-tag-tag-choice">
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceTag.TagChoice.MinWidth}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-replace-preview-page">
+  <Style Selector="Grid.studio-replace-preview-page">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.Page.Inset}" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-replace-preview-before">
+  <Style Selector="TextBox.studio-replace-preview-before">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.Before.Margin}" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-replace-preview-after">
+  <Style Selector="TextBox.studio-replace-preview-after">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.After.Margin}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-source-diagnostics">
+  <Style Selector="ListBox.studio-source-diagnostics">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceDiagnostics.MinHeight}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.SourceDiagnostics.MaxHeight}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-source-diagnostic">
+  <Style Selector="TextBlock.studio-source-diagnostic">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Item.Margin}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-source-diagnostics-heading">
+  <Style Selector="TextBlock.studio-source-diagnostics-heading">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Heading.Margin}" />
   </Style>
   <!-- Source code runs from left to right in every interface language (#521). -->
-  <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface, editing|SourceOverview, Window.studio TextBox.studio-paste-preview, Window.studio TextBox.studio-replace-preview-before, Window.studio TextBox.studio-replace-preview-after">
+  <Style Selector=":is(TemplatedControl).studio-code-surface, editing|SourceOverview, TextBox.studio-paste-preview, TextBox.studio-replace-preview-before, TextBox.studio-replace-preview-after">
     <Setter Property="FlowDirection" Value="LeftToRight" />
   </Style>
 </Styles>

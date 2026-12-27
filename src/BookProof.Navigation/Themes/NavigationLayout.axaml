@@ -55,19 +55,19 @@
       <x:Double x:Key="Studio.Layout.CommandPaletteWindow.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio WrapPanel.studio-book-views">
+  <Style Selector="WrapPanel.studio-book-views">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Contents.ViewsMargin}" />
   </Style>
-  <Style Selector="Window.studio ToggleButton.studio-book-view">
+  <Style Selector="ToggleButton.studio-book-view">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.ViewPadding}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-contents-list ListBoxItem">
+  <Style Selector="ListBox.studio-contents-list ListBoxItem">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Contents.RowHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.RowPadding}" />
   </Style>
   <!-- Contents with levels (#414): each row begins with the button that folds the entries below it, or with the empty place of one. -->
-  <Style Selector="Window.studio ListBox.studio-contents-tree ListBoxItem">
+  <Style Selector="ListBox.studio-contents-tree ListBoxItem">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Contents.TreeRowPadding}" />
   </Style>
   <Style Selector="Panel.studio-contents-branch">
@@ -77,11 +77,11 @@
   <Style Selector="Grid.studio-contents-flyout">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Contents.FlyoutWidth}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-contents-picker Border.studio-choice-value TextBlock">
+  <Style Selector="Button.studio-contents-picker Border.studio-choice-value TextBlock">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Contents.PickerWidth}" />
   </Style>
   <!-- The contents of the clean screen stand at its left edge, from the top to the bottom or to the bar under the page. -->
-  <Style Selector="Window.studio Border.studio-contents-drawer">
+  <Style Selector="Border.studio-contents-drawer">
     <Setter Property="Grid.Row" Value="1" />
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Contents.DrawerWidth}" />
     <Setter Property="HorizontalAlignment" Value="Left" />
@@ -91,23 +91,23 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="BoxShadow" Value="5 0 20 0 #50000000" />
   </Style>
-  <Style Selector="Window.studio :is(Grid).studio-find-panel">
+  <Style Selector=":is(Grid).studio-find-panel">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Inset}" />
   </Style>
-  <Style Selector="Window.studio ScrollViewer.studio-find-scroll">
+  <Style Selector="ScrollViewer.studio-find-scroll">
     <Setter Property="VerticalScrollBarVisibility" Value="{DynamicResource Studio.Layout.FindPanel.Scrolling}" />
   </Style>
-  <Style Selector="Window.studio :is(Grid).studio-find-panel &gt; ListBox">
+  <Style Selector=":is(Grid).studio-find-panel &gt; ListBox">
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.FindPanel.Results.MaxHeight}" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-find-field">
+  <Style Selector="TextBox.studio-find-field">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FindPanel.Field.Width}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-find-options">
+  <Style Selector="Button.studio-find-options">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.FindPanel.Options.MinHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.FindPanel.Options.Padding}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-find-result">
+  <Style Selector="StackPanel.studio-find-result">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.FindPanel.Result.Gap}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Result.Margin}" />
   </Style>
@@ -121,36 +121,36 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.CommandPaletteWindow.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.CommandPaletteWindow.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-command-palette-query">
+  <Style Selector="TextBox.studio-command-palette-query">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.CommandPalette.Query.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-command-palette-layout">
+  <Style Selector="Grid.studio-command-palette-layout">
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.CommandPalette.Layout.RowGap}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Layout.Inset}" />
   </Style>
   <!-- The categories have the size of the other tabs of the application, so they stand in one row (#63). -->
-  <Style Selector="Window.studio Grid.studio-command-palette-layout TabStripItem">
+  <Style Selector="Grid.studio-command-palette-layout TabStripItem">
     <Setter Property="FontSize" Value="13" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.CommandPalette.Category.MinHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CommandPalette.Category.Padding}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-command-palette-row">
+  <Style Selector="Grid.studio-command-palette-row">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Row.Margin}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-command-palette-row.studio-command-unavailable">
+  <Style Selector="Grid.studio-command-palette-row.studio-command-unavailable">
     <Setter Property="Opacity" Value="{DynamicResource Studio.Layout.CommandPalette.Unavailable.Opacity}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-command-palette-text">
+  <Style Selector="StackPanel.studio-command-palette-text">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.CommandPalette.Text.Gap}" />
   </Style>
-  <Style Selector="Window.studio Viewbox.studio-command-palette-icon">
+  <Style Selector="Viewbox.studio-command-palette-icon">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.CommandPalette.Icon.Size}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.CommandPalette.Icon.Size}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Icon.Margin}" />
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-command-palette-shortcut">
+  <Style Selector="TextBlock.studio-command-palette-shortcut">
     <Setter Property="FlowDirection" Value="LeftToRight" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.CommandPalette.Shortcut.Margin}" />
   </Style>

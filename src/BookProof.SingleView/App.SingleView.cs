@@ -1,6 +1,7 @@
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using SkiaSharp;
 
 namespace Vipl.BookProof.App;
 
@@ -36,7 +37,24 @@ public partial class App
     {
         if ( change.Kind == ActivationKind.Background && SingleViewHost.Current.Workspace is StudioWindow studio )
         {
-            KeepRunning( studio.KeepWorkAsync() );
+            KeepRunning( LeaveScreenAsync( studio ) );
+        }
+    }
+
+    /// <summary>
+    /// Run 52107945868 (#518): Android 16 and 17 ended the application for its memory while their file picker was open. The memory that the
+    /// workspace no longer uses goes back to the system once its work is safe. A browser tab keeps running, so it does not wait for this.
+    /// </summary>
+    private static async Task LeaveScreenAsync( StudioWindow studio )
+    {
+        await studio.KeepWorkAsync();
+        if ( !OperatingSystem.IsBrowser() )
+        {
+            await Task.Run( static () =>
+            {
+                SKGraphics.PurgeAllCaches();
+                GC.Collect( GC.MaxGeneration, GCCollectionMode.Aggressive, true, true );
+            } );
         }
     }
 

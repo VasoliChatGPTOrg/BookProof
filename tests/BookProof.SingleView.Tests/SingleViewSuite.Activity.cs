@@ -117,8 +117,11 @@ internal sealed partial class SingleViewSuite
         {
             BookProofApp.KeepWork( null, new( ActivationKind.File ) );
             Assert.Empty( kept );
+            // #518, run 52107945868. The system ends the largest application in the background first, so the unused memory goes back to it.
+            var collection = GC.GetGCMemoryInfo( GCKind.FullBlocking ).Index;
             BookProofApp.KeepWork( null, new( ActivationKind.Background ) );
             Await( Assert.Single( kept ) );
+            Assert.True( GC.GetGCMemoryInfo( GCKind.FullBlocking ).Index > collection );
         }
         finally
         {
