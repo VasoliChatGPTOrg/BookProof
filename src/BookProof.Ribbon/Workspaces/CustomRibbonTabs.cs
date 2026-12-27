@@ -102,17 +102,14 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
     };
 
     /// <summary>One of a workspace's own tabs as a ribbon strip of its groups; the header and the editor's preview draw it alike.</summary>
-    public RibbonStrip Draw( CustomRibbonTab ribbon )
-    {
-        var strip = new RibbonStrip();
-        strip.Children.AddRange( ribbon.Groups.Select( ( group, priority ) => RibbonControls.Group( group.Name, priority, [ .. group.Commands.Select( PlacedCommand ) ] ) ) );
-        return strip;
-    }
+    public RibbonStrip Draw( CustomRibbonTab ribbon ) =>
+        new( ribbon.Groups.Select( ( group, priority ) => RibbonControls.Group( group.Name, priority, [ .. group.Commands.Select( PlacedCommand ) ] ) ) );
 
     /// <summary>Takes the command controls under a removed strip out of the command registry, so a command never refreshes a control that is gone.</summary>
     public void Release( Control removed )
     {
-        foreach ( var control in removed.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) )
+        var strip = ( RibbonStrip ) ( removed is TabItem tab ? tab.Content! : removed );
+        foreach ( var control in strip.Groups.SelectMany( group => group.GetLogicalDescendants() ).OfType<Button>().Where( button => button.Tag is string ) )
         {
             release( ( string ) control.Tag!, control );
         }

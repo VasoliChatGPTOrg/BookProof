@@ -373,15 +373,16 @@ public abstract partial class GuiSuite
 
     // Issue #441 (Reading and Annotations ribbons, 199af93d) places panel toggles and display options on the Reading
     // ribbon as well, so a command can own one control per ribbon. Tests written for one ribbon's control name that
-    // ribbon here; without a ribbon every control of the command is returned, as before.
+    // ribbon here; without a ribbon every control of the command is returned, as before. A tab that has not been opened keeps
+    // its groups outside the window (#708), so they are asked for in place of the tab.
     private protected static IEnumerable<T> CommandControls<T>( StudioWindow studio, string id, StudioRibbonTab? ribbon = null )
         where T : Control
     {
         var controls = studio.Commands[ id ].OfType<T>();
         if ( ribbon is not { } kind )
             return controls;
-        var tab = RibbonTab( studio, kind );
-        return controls.Where( control => control.GetLogicalAncestors().Contains( tab ) );
+        var groups = ( ( RibbonStrip ) RibbonTab( studio, kind ).Content! ).Groups;
+        return controls.Where( control => control.GetLogicalAncestors().OfType<RibbonGroup>().Any( groups.Contains ) );
     }
 
     /// <summary>Shows a book source in a Code view, focuses its editor and puts the caret a few characters into a text.</summary>

@@ -82,13 +82,11 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
 
     public TabItem Tab( StudioRibbonTab id, string title )
     {
-        var strip = new RibbonStrip();
-        strip.Children.AddRange( contributions.Sections( id ).Select( CreateGroup ) );
         return new TabItem
         {
             Header = title,
             Tag = id,
-            Content = strip
+            Content = new RibbonStrip( contributions.Sections( id ).Select( CreateGroup ) )
         };
     }
 
