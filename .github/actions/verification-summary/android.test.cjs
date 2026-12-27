@@ -148,6 +148,8 @@ else
   printf 'emulator started\n'
 fi
 `,
+  // The package itself is checked in mobile-package.test.cjs.
+  node: '#!/usr/bin/env bash\n[[ $BOOKPROOF_SMOKE_TEST != refused-package ]] || { echo "The application has no icon" >&2; exit 1; }\n',
   sdkmanager: '#!/usr/bin/env bash\necho "$*"\n',
   sleep: '#!/usr/bin/env bash\nexit 0\n'
 };
@@ -264,6 +266,15 @@ for (const [scenario, message, file, detail] of [
     assert.ok(!has('workspace.png'));
   });
 }
+
+// #518. A package that a store would refuse fails the job, after the workflow has left its evidence.
+test('Android refuses the content of a package after the workflow', t => {
+  const {status, error, has, report} = smoke(t, 'refused-package');
+  assert.notEqual(status, 0);
+  assert.ok(error.includes('The application has no icon'), error);
+  assert.ok(has('workspace.png'));
+  assert.doesNotMatch(report, /^PASS/m);
+});
 
 // #575. Runs 101 and 102 passed both the unsigned package and its signed copy.
 test('Android launches only the signed package', () => {

@@ -20,7 +20,8 @@ demo_checks=30
 workflow_checks=180
 export ANDROID_SERIAL="emulator-$port"
 if [[ -n ${ANDROID_HOME:-} ]]; then
-    export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+    build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -n 1)
+    export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$build_tools:$PATH"
 fi
 
 mkdir -p "$output"
@@ -283,4 +284,6 @@ if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.l
     exit 1
 fi
 mv -- "$screenshot" "$output/workspace.png"
+# #518. Google Play refuses a package for its content too. The check comes last, so its findings hide no evidence of the workflow.
+node "$(dirname "$0")/mobile-package.cjs" "$apk" "$output/package.json"
 printf 'PASS %s startup and document workflow (PID %s)\n' "$system" "$app_pid"

@@ -22,9 +22,6 @@ test('simulator selection is numeric, family-specific and restricted to iOS', ()
   assert.deepEqual(devices(inventory, 'iPhone').map(device => device.identifier), ['ready', 'old']);
   assert.deepEqual(devices(inventory, 'iPad').map(device => device.identifier), ['tablet']);
   assert.throws(() => devices({devices: {}}, 'iPad'), /No available/);
-  // #518, review 8002241713, point 1. The oldest supported system can be asked for, and a missing one is no reason to take another.
-  assert.deepEqual(devices(inventory, 'iPhone', '9').map(device => device.identifier), ['old']);
-  assert.throws(() => devices(inventory, 'iPhone', '17'), /No available iOS 17 simulator for iPhone/);
 });
 
 // #575, run 2387. Air and Pro 13-inch were selected by descending name on a cold runner.

@@ -5,20 +5,20 @@ const {execFileSync, spawn} = require('node:child_process');
 const {copyFileSync, existsSync, globSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
+const runtimes = require('./ios-runtime.cjs');
 
-// #518, review 8002241713, point 1. A major version limits the choice, for example to the oldest supported iOS 17.
-function devices(inventory, family, major) {
+function devices(inventory, family) {
   const candidates = [];
   for (const [runtime, list] of Object.entries(inventory.devices)) {
     const version = /^com\.apple\.CoreSimulator\.SimRuntime\.iOS-(\d+(?:-\d+)*)$/.exec(runtime)?.[1];
-    if (!version || major !== undefined && version.split('-')[0] !== major) continue;
+    if (!version) continue;
     for (const device of list) {
       if (device.isAvailable && device.name.startsWith(family)) candidates.push({
         name: device.name, identifier: device.udid, runtime: version.split('-').map(Number), booted: device.state === 'Booted'
       });
     }
   }
-  if (!candidates.length) throw new Error('No available iOS ' + (major === undefined ? '' : major + ' ') + 'simulator for ' + family);
+  if (!candidates.length) throw new Error('No available iOS simulator for ' + family);
   candidates.sort((a, b) => {
     for (let i = 0; i < Math.max(a.runtime.length, b.runtime.length); i++) {
       const delta = (b.runtime[i] ?? -1) - (a.runtime[i] ?? -1);
@@ -240,10 +240,10 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
   }
 }
 
-async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, answer = answerPickers, major = process.env.BOOKPROOF_IOS_MAJOR) {
+async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, answer = answerPickers) {
   mkdirSync(output, {recursive: true});
   try {
-    const candidates = devices(inventory, family, major);
+    const candidates = devices(inventory, family);
     for (const [index, device] of candidates.entries()) {
       const directory = join(output, 'attempt-' + (index + 1));
       try {
@@ -261,15 +261,16 @@ async function smoke(target, family, inventory, output, run = simctl, now = () =
   }
 }
 
-function setup(output) {
+/** Without a version the newest installed runtimes are used; with one, only that iOS (#518). */
+function setup(output, version, families) {
   const apps = globSync('src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app');
   if (apps.length !== 1) throw new Error('Expected one iOS simulator app');
   const app = apps[0];
   const value = key => execFileSync('plutil', ['-extract', key, 'raw', '-o', '-', join(app, 'Info.plist')], {encoding: 'utf8'}).trim();
   mkdirSync(output, {recursive: true});
-  const json = simctl('list', 'devices', 'available', '-j');
-  writeFileSync(join(output, 'devices.json'), json);
-  return {inventory: JSON.parse(json), target: {app, bundle: value('CFBundleIdentifier'), executable: value('CFBundleExecutable')}};
+  const inventory = version ? runtimes.inventory(version, families, simctl) : JSON.parse(simctl('list', 'devices', 'available', '-j'));
+  writeFileSync(join(output, 'devices.json'), JSON.stringify(inventory, null, 2));
+  return {inventory, target: {app, bundle: value('CFBundleIdentifier'), executable: value('CFBundleExecutable')}};
 }
 
 module.exports = {setup, smoke, devices, running, report};
