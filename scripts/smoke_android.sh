@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the packaged Android app on the minimum supported AOSP image.
+# Run the packaged Android app on the minimum supported AOSP image, or on the image that BOOKPROOF_ANDROID_IMAGE names.
 set -euo pipefail
 
 if [[ $# != 2 ]]; then
@@ -10,7 +10,7 @@ fi
 apk=$1
 output=$2
 package=org.bookproof.app
-image='system-images;android-31;default;x86_64'
+image=${BOOKPROOF_ANDROID_IMAGE:-system-images;android-31;default;x86_64}
 avd=bookproof-smoke
 hardware_profile=pixel
 port=5554
@@ -68,12 +68,20 @@ if ! timeout 10 adb shell cmd package list packages --user 0 com.google.android.
     printf 'Could not verify whether Google Play services are installed. See play-services.txt.\n' >&2
     exit 1
 fi
-if grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-services.txt"; then
+# Only an AOSP image stands for a device without Google services (#399). The images with 16 KB pages exist with Google APIs (#518).
+if [[ $image == *';default;'* ]] && grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-services.txt"; then
     printf 'The emulator has Google Play services. Use the AOSP system image.\n' >&2
     exit 1
 fi
 
 adb shell getprop ro.build.fingerprint >"$output/device.txt"
+# #518, review 8002241713, point 3. An image for 16 KB pages that runs with 4 KB pages proves nothing.
+page_size=$(adb shell getconf PAGE_SIZE | tr -d '\r' || true)
+printf 'Page size: %s\n' "$page_size" >>"$output/device.txt"
+if [[ $image == *ps16k* && $page_size != 16384 ]]; then
+    printf 'The emulator has pages of %s bytes instead of 16384.\n' "$page_size" >&2
+    exit 1
+fi
 if ! timeout 120 adb install "$apk" >"$output/install.log" 2>&1; then
     printf 'The Android APK failed to install. See install.log.\n' >&2
     exit 1
