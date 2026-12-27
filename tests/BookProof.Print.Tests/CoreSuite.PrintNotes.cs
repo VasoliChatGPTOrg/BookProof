@@ -197,6 +197,36 @@ public sealed partial class CoreSuite
             && text[ 1 .. ].All( char.IsAsciiDigit ) ) ];
     }
 
+    // Issue #418. A second call inside emphasis sent prose and notes to the cover. Keeping the entire
+    // paragraph with its notes also left empty pages. Check the actual PDF with synthetic text.
+    [ Fact( DisplayName = "A long paragraph with two footnotes and nested emphasis leaves the cover and subsequent pages intact" ) ]
+    public async Task NestedFootnoteCalls()
+    {
+        var markers = Enumerable.Range( 1, 200 ).Select( index => $"Word{index:D3}" ).ToArray();
+        var chapter = $"""
+                       <p style="break-inside:avoid;break-after:avoid">
+                       Startcall<a href="#one" epub:type="noteref">1</a>
+                       {string.Join( " ", markers[ .. 70 ] )}
+                       <i id="phrase">Middle <strong>Nextcall<a href="#two" epub:type="noteref">2</a> Aftercall</strong> Tail</i>
+                       {string.Join( " ", markers[ 70 .. ] )}</p>
+                       <aside id="one" epub:type="footnote"><p>Firstnote.</p></aside>
+                       <aside id="two" epub:type="footnote"><p>Secondnote.</p></aside>
+                       <p>Lastword.</p>
+                       """;
+        var book = await PrintMatterBook( PrintMatterMetadata, "<p>Cover</p>", chapter );
+        var output = await PrintOnA6( book, PrintProfileStating( ( "footer", "none" ), ( "header", "none" ) ) );
+        var pages = PdfPageTexts( output ).ToArray();
+        Assert.Contains( "Cover", pages[ 0 ], StringComparison.Ordinal );
+        Assert.DoesNotMatch( "call|note|Word", pages[ 0 ] );
+        Assert.All( pages, page => Assert.False( string.IsNullOrWhiteSpace( page ) ) );
+        var text = string.Join( " ", pages.Skip( 1 ) );
+        Assert.Equal( markers, Regex.Matches( text, @"Word\d{3}" ).Select( match => match.Value ) );
+        foreach ( var word in new[] { "Startcall", "Firstnote", "Middle", "Nextcall", "Secondnote", "Aftercall", "Tail", "Lastword" } )
+        {
+            Assert.Single( Regex.Matches( text, word ) );
+        }
+    }
+
     // Issue #702. Reflowing a long chapter for footnotes must preserve each translated inline
     // exactly once, including the text after the last call. Use synthetic prose, not the reported EPUB.
     [ Fact( DisplayName = "Footnote reflow preserves translated inline text across a long chapter" ) ]

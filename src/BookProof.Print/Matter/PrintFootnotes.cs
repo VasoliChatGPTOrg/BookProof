@@ -23,6 +23,8 @@ internal sealed record PrintPlacedFootnote( string Path, string CallId, string T
 /// </summary>
 internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings )
 {
+    private const string CallParagraph = "data-bookproof-call-paragraph";
+
     /// <summary>The attribute that marks a note the flow places at the foot of a page.</summary>
     private const string FootnoteAttribute = "data-bookproof-footnote";
 
@@ -31,7 +33,8 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     /// sets a note on the page of its call's box, so the call keeps a box of no size, which shows nothing (#594): an empty
     /// call has no place, and the engine then sets every note on the first page.
     /// </summary>
-    internal const string Style = "[" + FootnoteAttribute + "] { float: footnote !important } [" + FootnoteAttribute
+    internal const string Style = "[" + CallParagraph + "] { break-inside: auto !important; page-break-inside: auto !important } "
+        + "[" + FootnoteAttribute + "] { float: footnote !important } [" + FootnoteAttribute
         + "]::footnote-call { content: counter(footnote) !important; font-size: 0 !important } [" + FootnoteAttribute + "]::footnote-marker { content: \"\" !important }";
 
     private const string CollectionClass = "bookproof-notes", ChapterClass = "bookproof-notes-chapter", BacklinkClass = "bookproof-note-backlink";
@@ -80,11 +83,44 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
         foreach ( var ( reference, note ) in called )
         {
             note.SetAttribute( FootnoteAttribute, "" );
-            reference.After( note );
+            PlaceAfterCall( reference, note );
             var text = Normalized( note.TextContent );
             var targetFragment = reference.GetAttribute( MarkupAttributes.Href )![ 1 .. ];
             _placed.Add( new( path, reference.Id!, targetFragment, text.Length <= ExcerptLength ? text : text[ .. ExcerptLength ] + "…", LettersAndDigits( text ) ) );
         }
+    }
+
+    /// <summary>
+    /// Move the block note outside inline formatting before the engine separates its body from its call.
+    /// Keep the call styled and reopen any trailing formatting without duplicating source anchors. The paragraph
+    /// can span pages because the engine reserves the note alongside the call line itself (#418).
+    /// </summary>
+    private static void PlaceAfterCall( IElement reference, IElement note )
+    {
+        var insertion = reference;
+        while ( insertion.ParentElement is { } parent && HtmlGrammar.EditableInline.Contains( parent.LocalName ) )
+        {
+            if ( insertion.NextSibling is not null )
+            {
+                var continuation = ( IElement ) parent.Clone( false );
+                continuation.RemoveAttribute( MarkupAttributes.Id );
+                while ( insertion.NextSibling is { } next )
+                {
+                    continuation.Append( next );
+                }
+
+                parent.After( continuation );
+            }
+
+            insertion = parent;
+        }
+
+        if ( insertion.ParentElement is { LocalName: HtmlTags.Paragraph } paragraph )
+        {
+            paragraph.SetAttribute( CallParagraph, "" );
+        }
+
+        insertion.After( note );
     }
 
     /// <summary>The footnotes set at the foot of a page, in the order of the flow.</summary>
