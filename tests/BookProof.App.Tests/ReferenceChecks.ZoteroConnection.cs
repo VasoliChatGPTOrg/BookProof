@@ -108,7 +108,8 @@ public sealed partial class ReferenceChecks
                 "The first page is not shown with the library's size: " + status.Text );
             Find<Button>( dialog, "ZoteroLibraryMore" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => ViewOf<ZoteroLibraryDialog>( dialog ).Loading.IsCompleted );
-            Assert.True( records.ItemCount == 2 * ReferenceQuery.MaximumPage && Captions().Distinct().Count() == records.ItemCount, "Load more did not append the next page" );
+            Assert.True( records.ItemCount == 2 * ReferenceQuery.MaximumPage && Captions().Distinct().Count() == records.ItemCount,
+                $"Load more did not append the next page: {records.ItemCount} records, {status.Text}, search \"{search.Text}\"" );
 
             // #387 and #659: Load more must pass a page of skipped records and stop at the provider's end.
             Search( "paged" );
