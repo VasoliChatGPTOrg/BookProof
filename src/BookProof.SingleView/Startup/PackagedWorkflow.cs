@@ -131,6 +131,9 @@ internal sealed class PackagedWorkflow( StudioWindow workspace, string directory
 
         Require( scan.RenderError is null, "The page was not rendered: " + scan.RenderError );
         Require( scan is { Raster: not null, RenderedPage: > 0 } && scan.SourcePath == path, "The opened scan shows no page." );
+        // #691, #2725. Exercise the text reader's native imports as well as the renderer's on the packaged host.
+        Require( Workspace.PdfPages.TextLayer.Text?.Pages is [ _, _, var last ] && last.Contains( "Numbers matter", StringComparison.Ordinal ),
+            "The bundled scan has no readable text on its last page." );
         var ink = Ink( scan.Raster! );
         Require( ink > 0, "The rendered page is blank." );
         Pass( $"page {scan.RenderedPage} of {scan.PageCount}, {scan.Raster!.PixelSize.Width} x {scan.Raster.PixelSize.Height} pixels, {ink} dark" );

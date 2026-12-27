@@ -1,7 +1,10 @@
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.iOS;
 using Foundation;
+using PDFtoImage;
 using UIKit;
+using Vipl.BookProof.PdfEvidence;
 using BookProofApp = Vipl.BookProof.App.App;
 
 namespace Vipl.BookProof.iOS;
@@ -17,6 +20,12 @@ internal static class Program
 {
     private static void Main( string[] args )
     {
+        // #691. Both assemblies import "pdfium". The signed iOS bundle ships a framework instead of a loose dylib.
+        Lazy<nint> pdfium = new( () => NativeLibrary.Load( Path.Combine( NSBundle.MainBundle.BundlePath, "Frameworks/pdfium.framework/pdfium" ) ) );
+        DllImportResolver resolve = ( name, _, _ ) => name == "pdfium" ? pdfium.Value : 0;
+        NativeLibrary.SetDllImportResolver( typeof( Conversion ).Assembly, resolve );
+        NativeLibrary.SetDllImportResolver( typeof( PdfiumDocument ).Assembly, resolve );
+
         // Each check of the smoke script has its own argument, and the first two work on the demo (#575).
         BookProofApp.StartupArguments = args.Contains( "--smoke-restart" ) ? [ "--smoke-restart" ]
             : args.FirstOrDefault( argument => argument is "--smoke" or "--smoke-files" ) is { } check ? [ "--demo", check ]
