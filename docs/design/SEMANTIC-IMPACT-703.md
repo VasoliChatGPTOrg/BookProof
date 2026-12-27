@@ -50,6 +50,9 @@ cleanup, compilation, CodeQL, integration and package verification keep their ex
 After module jobs finish, the composition step randomly samples up to three decisions including both reused
 and fresh checks when possible. On public main pushes GitHub Models receives a bounded public diff, the
 owner and dependency paths. It predicts which inspections to run without seeing the recorded decisions.
+For fresh checks without an index base, use the last earlier main composition when available. A push can supersede
+a pending check without building it. Restored packages keep their own producer base. If the listing is unavailable,
+the push comparison may cover only the latest commit.
 Review mismatches in the job summary and the impactReview field of module-evidence.json. Compare the complete
 diff and the compiler input evidence before changing an invalidation rule. A model disagreement cannot promote
 a package or change a gate. Missing model access leaves the sample for manual review.

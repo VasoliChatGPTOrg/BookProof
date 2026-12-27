@@ -120,6 +120,22 @@ function reviewDiff(modules, owner, files) {
     files: files.slice(0, 14).map(file => file.filename), patches, truncated}};
 }
 
+// #703, run 2753. A fresh worker can cover more than the latest push when a pending run was superseded.
+async function previousComposition(github, context) {
+  try {
+    const {data} = await github.rest.actions.listArtifactsForRepo({...context.repo,
+      name: 'bookproof-module-composition', per_page: 30, request: {timeout: 5000}});
+    const previous = data.artifacts.map(artifact => artifact.workflow_run).filter(run =>
+      run?.head_branch === 'main' && run.repository_id === context.payload.repository.id &&
+      run.head_repository_id === run.repository_id && run.id < context.runId &&
+      run.head_sha !== context.sha && /^[a-f0-9]{40}$/.test(run.head_sha));
+    return previous.sort((a, b) => b.id - a.id)[0]?.head_sha;
+  } catch {
+    // A missing artifact listing must not block comparisons against actual package receipts.
+    return undefined;
+  }
+}
+
 async function review({context, core, github, token}, infer = fetch, root = process.cwd()) {
   const {before, repository} = context.payload;
   const manual = context.eventName === 'workflow_dispatch';
@@ -160,15 +176,19 @@ async function review({context, core, github, token}, infer = fetch, root = proc
     writeFileSync(join(root, 'module-evidence.json'), JSON.stringify(evidence));
     return core.summary.write();
   }
-  const comparisonBase = base => /^[a-f0-9]{40}$/.test(base) ? base : before;
+  const previous = selected.some(row => !row.base && row.build !== 'skip') ?
+    await previousComposition(github, context) : undefined;
+  const comparisonBase = row => /^[a-f0-9]{40}$/.test(row.base) ? row.base :
+    row.build === 'skip' ? before : previous ?? before;
   let answers;
   let unavailable;
   const scopes = new Map();
   const comparisons = new Map();
   let stage = 'GitHub compare';
   try {
-    const data = await Promise.all(selected.map(async ({owner, base}) => {
-      const from = comparisonBase(base);
+    const data = await Promise.all(selected.map(async row => {
+      const {owner} = row;
+      const from = comparisonBase(row);
       if (!comparisons.has(from)) comparisons.set(from, github.rest.repos.compareCommitsWithBasehead({
         ...context.repo, basehead: from + '...' + context.sha, per_page: 1, request: {timeout: 9000}
       }));
@@ -192,6 +212,8 @@ async function review({context, core, github, token}, infer = fetch, root = proc
       if (!response.ok) throw Object.assign(new Error(), {status: response.status});
       stage = 'Invalid response JSON';
       const body = (await response.text()).trim();
+      if (body.startsWith('data:')) stage = 'Unexpected model event stream';
+      else if (body.startsWith('<')) stage = 'Unexpected model markup';
       const envelope = body ? JSON.parse(body) : {choices: []};
       stage = 'Model service error';
       if (envelope?.error) throw new Error();
@@ -224,11 +246,11 @@ async function review({context, core, github, token}, infer = fetch, root = proc
   for (const row of checks) {
     row.scope = scopes.get(row.owner);
     if (row.scope?.local && row.reason === 'verified package') row.alert = 'Investigate local changes in restored package';
-    const from = comparisonBase(row.base);
+    const from = comparisonBase(row);
     if (/^[a-f0-9]{40}$/.test(from))
       row.compareUrl = 'https://github.com/' + context.repo.owner + '/' + context.repo.repo + '/compare/' + from + '...' + context.sha;
   }
-  evidence.impactReview = {before, head: context.sha, checks, unavailable};
+  evidence.impactReview = {before, previous, head: context.sha, checks, unavailable};
   writeFileSync(join(root, 'module-evidence.json'), JSON.stringify(evidence));
   const summary = core.summary.addHeading('Impact sample · advisory', 3);
   if (unavailable) summary.addRaw('Manual review required · ' + unavailable, true);

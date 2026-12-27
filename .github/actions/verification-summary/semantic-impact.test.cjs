@@ -558,3 +558,45 @@ test('the worker prefers local input matches but still verifies legacy and resto
   assert.ok(read().restore(output));
   assert.ok(!read({...index, context: digest('other references')}).restore(output));
 });
+
+// #703, run 2753. The single Android commit hid the UI changes of the superseded push.
+test('fresh samples use the latest earlier main composition without overriding producer evidence', async t => {
+  const {review} = require('../../../scripts/impact-review.cjs');
+  const root = mkdtempSync(join(tmpdir(), 'impact-superseded-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const folder = join(root, '.bookproof/module-cache');
+  mkdirSync(folder, {recursive: true});
+  mkdirSync(join(root, 'build'));
+  writeFileSync(join(root, 'build/modules.json'), JSON.stringify({modules: [consumer, producer]}));
+  const file = join(root, 'module-evidence.json');
+  writeFileSync(file, JSON.stringify({prepared: [producer.id]}));
+  const sha = 'a'.repeat(40), before = 'b'.repeat(40), earlier = 'c'.repeat(40), source = 'd'.repeat(40);
+  const context = {ref: 'refs/heads/main', eventName: 'push', runId: 8, sha,
+    repo: {owner: 'test', repo: 'app'}, payload: {repository: {id: 1, private: false}, before}};
+  writeFileSync(join(folder, consumer.id + '.impact.json'), JSON.stringify({
+    owner: consumer.id, head: sha, inspect: 'run', qodana: 'run'}));
+  writeFileSync(join(folder, producer.id + '.1.0.0-ci.h' + '1'.repeat(32) + '.nupkg.json'), JSON.stringify({source_commit: source}));
+  const run = {id: 4, head_sha: earlier, repository_id: 1, head_repository_id: 1, head_branch: 'main'};
+  const actions = {listArtifactsForRepo({name}) {
+    assert.equal(name, 'bookproof-module-composition');
+    const other = {...run, head_sha: before};
+    const runs = [null, {...other, id: 3}, {...other, id: 9}, {...other, id: 8}, {...other, id: 7, head_branch: 'feature'},
+      {...other, id: 6, head_repository_id: 2}, run];
+    return {data: {artifacts: runs.map(workflow_run => ({workflow_run}))}};
+  }};
+  const summary = {addHeading: () => summary, addRaw() {}, write() {}};
+  const repos = {compareCommitsWithBasehead: () => ({data: {files: []}})};
+  const api = {context, core: {summary, notice() {}}, github: {rest: {actions, repos}}};
+  const result = () => JSON.parse(readFileSync(file)).impactReview;
+  await review(api, async () => new Response('data: private body'), root);
+  assert.equal(result().unavailable, 'Unexpected model event stream');
+  assert.equal(result().previous, earlier);
+  for (const row of result().checks) {
+    assert.ok(row.compareUrl.endsWith((row.owner === producer.id ? source : earlier) + '...' + sha));
+  }
+  actions.listArtifactsForRepo = () => { throw Error('offline'); };
+  await review(api, async () => new Response('<html>private body</html>'), root);
+  assert.equal(result().unavailable, 'Unexpected model markup');
+  assert.ok(result().checks.find(row => row.owner === consumer.id).compareUrl.endsWith(before + '...' + sha));
+  assert.doesNotMatch(readFileSync(file, 'utf8'), /private body/);
+});
