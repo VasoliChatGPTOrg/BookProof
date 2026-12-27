@@ -230,19 +230,19 @@ run_check() { # <intent extra> <evidence name> <step>…
     fi
 }
 
-run_check smokefiles files save 'save again' export open leave
-# Ending the process as the system does it leaves the unsaved edit to the recovery of the next start.
-run_check smokerestart restart preference recovery save reopen
-app_pid=$(adb shell pidof -s "$package" | tr -d '\r' || true)
+verify_foreground() {
+    adb shell dumpsys activity activities >"$output/$1"
+    if ! awk -v activity="$activity" '
+        /mResumedActivity|topResumedActivity/ && (index($0, " " activity " ") || index($0, " " activity "}")) { found = 1 }
+        END { exit !found }
+    ' "$output/$1"; then
+        printf 'BookProof did not remain in the foreground. See %s.\n' "$1" >&2
+        exit 1
+    fi
+}
 
-adb shell dumpsys activity activities >"$output/activities.txt"
-if ! awk -v activity="$activity" '
-    /mResumedActivity|topResumedActivity/ && (index($0, " " activity " ") || index($0, " " activity "}")) { found = 1 }
-    END { exit !found }
-' "$output/activities.txt"; then
-    printf 'BookProof did not remain in the foreground. See activities.txt.\n' >&2
-    exit 1
-fi
+# #691. A later restart can draw a window even if the original cold launch never did.
+verify_foreground activities.txt
 if [[ $cold_launch == true ]]; then
     timeout 10 adb shell dumpsys window windows >"$output/windows.txt"
     if ! awk -v activity="$activity" '
@@ -254,6 +254,17 @@ if [[ $cold_launch == true ]]; then
         exit 1
     fi
 fi
+if [[ $(adb shell pidof -s "$package" | tr -d '\r') != "$app_pid" ]]; then
+    printf 'The original Android process exited before startup verification finished.\n' >&2
+    exit 1
+fi
+
+run_check smokefiles files save 'save again' export open leave
+# Ending the process as the system does it leaves the unsaved edit to the recovery of the next start.
+run_check smokerestart restart preference recovery save reopen
+app_pid=$(adb shell pidof -s "$package" | tr -d '\r' || true)
+
+verify_foreground restart-activities.txt
 screenshot="$output/workspace.png.partial"
 if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.log" ||
     ! cmp -s -n 8 "$screenshot" <(printf '\211PNG\r\n\032\n'); then

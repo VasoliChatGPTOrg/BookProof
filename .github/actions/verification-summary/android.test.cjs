@@ -57,7 +57,7 @@ case "$*" in
       exit 0
     fi
     printf 'Status: ok\n' ;;
-  'shell am force-stop org.bookproof.app') ;;
+  'shell am force-stop org.bookproof.app') touch "$TMPDIR/stopped" ;;
   'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.smokefiles true')
     printf files >"$TMPDIR/check"
     printf 'Status: ok\n' ;;
@@ -75,14 +75,15 @@ case "$*" in
     fi
     printf '42\n' ;;
   'shell dumpsys activity activities')
-    if [[ $BOOKPROOF_SMOKE_TEST == cold-background ]]; then
+    if [[ $BOOKPROOF_SMOKE_TEST == cold-background && ! -e $TMPDIR/stopped ]] ||
+       [[ $BOOKPROOF_SMOKE_TEST == restart-background && -e $TMPDIR/stopped ]]; then
       printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.OtherActivity}\n'
       exit 0
     fi
     printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.MainActivity}\n' ;;
   'shell dumpsys window windows')
     printf '  Window #0 Window{aa u0 org.bookproof.app/.MainActivity}:\n'
-    if [[ $BOOKPROOF_SMOKE_TEST == cold-undrawn ]]; then
+    if [[ $BOOKPROOF_SMOKE_TEST == cold-undrawn && ! -e $TMPDIR/stopped ]]; then
       printf '    mDrawState=DRAW_PENDING\n  Window #1 Window{bb u0 other/.Activity}:\n'
     fi
     printf '    mDrawState=HAS_DRAWN\n' ;;
@@ -222,6 +223,8 @@ for (const [scenario, message, file, detail] of [
   // #575, run 2390. The SIM dialog took focus before the demo could start.
   ['busy', 'broadcasts did not settle', 'broadcasts.log', 'boot broadcast pending'],
   ['launch-timeout', 'activity failed to start', 'launch.log', 'Status: timeout'],
+  // #691, #675. After 1fcf69dd5, the second process could conceal a bad initial window (2727).
+  ['restart-background', 'did not remain in the foreground', 'restart-activities.txt', 'OtherActivity'],
   ['cold-undrawn', 'did not draw its window', 'windows.txt', 'DRAW_PENDING'],
   ['cold-background', 'did not remain in the foreground', 'activities.txt', 'OtherActivity'],
   ['demo-not-ready', 'demo did not finish opening', 'launch.log', 'Status: ok'],
