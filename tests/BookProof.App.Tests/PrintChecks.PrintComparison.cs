@@ -207,6 +207,19 @@ public sealed partial class PrintChecks
             && !before.Pages.Same && before.Artifacts.PageCount < preview.Artifacts!.PageCount && preview.ShownBeforeUnits.Single().Image is not null,
             $"The print was not compared with the profile before the change: {before.Basis}, {before.Artifacts.PageCount} pages" );
 
+        // Issue #418. Print opens on the whole book. Showing the editor restores its independent divider.
+        Assert.True( studio.DocumentTabs is { ItemCount: 1, SelectedItem: TabItem { Tag: BookSide.Revision } } );
+        var host = ( Grid ) studio.EditorHost.Content!;
+        Assert.Single( host.Children, child => child.IsVisible );
+        var editor = host.GetVisualDescendants().OfType<CheckBox>().Single( box => Equals( box.Content, UiText.EpubEditor ) );
+        editor.IsChecked = true;
+        studio.UpdateLayout();
+        Assert.True( host.Children.Count( child => child.IsVisible ) > 1 );
+        editor.IsChecked = false;
+        Assert.Single( host.Children, child => child.IsVisible );
+        editor.IsChecked = true;
+        studio.UpdateLayout();
+
         // The preview pane's width is its own: moving its divider changes neither the Compare widths nor the book.
         var twoWay = studio.State.TwoWayPaneWeights.ToArray();
         Execute( studio, "focus-source-divider" );

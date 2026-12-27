@@ -8,9 +8,11 @@ public sealed partial class StudioWindow
 
     private DocumentSurfacesSession? TabSession => SessionParticipants?.Find<DocumentSurfacesSession>();
 
+    private bool UsesBookTabs => State.Mode == WorkMode.Compare || ActiveWorkspace.Kind is not ( WorkspaceKind.Edit or WorkspaceKind.Structure or WorkspaceKind.Styles );
+
     private void RegisterDocumentTabCommands()
     {
-        DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused, UiText.Lookup );
+        DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused || UsesBookTabs, UiText.Lookup );
         commands.Register( _commandRouter, TabActions.SelectAdjacentDocumentTabAsync, MoveDocumentTabAsync, CloseDocumentTabAsync, TabActions.ToggleDocumentTabPinAsync );
     }
 
@@ -27,6 +29,8 @@ public sealed partial class StudioWindow
 
     private sealed class DocumentTabHost( StudioWindow window ) : FeatureHost( window ), IDocumentTabHost
     {
+        public bool UsesBookTabs => Window.UsesBookTabs;
+
         public TabControl Tabs => Window.DocumentTabs;
 
         public DocumentSurfacesSession? TabSession => Window.TabSession;

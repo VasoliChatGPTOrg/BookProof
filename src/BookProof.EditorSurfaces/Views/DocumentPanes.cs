@@ -136,7 +136,7 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
     private static SourcePaneKind BookSourceKind( BookSide side ) =>
         side == BookSide.Original ? SourcePaneKind.Original : SourcePaneKind.Revision;
 
-    public Border Frame( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
+    public Border Frame( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null, Control? accessory = null )
     {
         var icon = Glyph( kind switch
         {
@@ -167,6 +167,11 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
         var labels = new TrimmingRow( file, identity, bookName, file, badge );
         Grid.SetColumnSpan( labels, 2 );
         header.Children.Add( labels );
+        if ( accessory is not null )
+        {
+            Place( header, accessory, 0, 2 );
+        }
+
         var heading = new Border
         {
             Classes = { StudioClasses.Source },

@@ -28,7 +28,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public void UpdateActiveDocumentTabs()
     {
-        if ( State.Mode == WorkMode.Compare )
+        if ( host.UsesBookTabs )
         {
             host.UpdateBookTabs();
             return;
@@ -491,7 +491,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public void UpdateDocumentTabStates()
     {
-        if ( State.Mode == WorkMode.Compare )
+        if ( host.UsesBookTabs )
         {
             host.UpdateBookTabStates();
             return;

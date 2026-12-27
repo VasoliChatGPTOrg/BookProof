@@ -4,7 +4,7 @@ public sealed partial class StudioWindow
 {
     private void UpdateBookTabs()
     {
-        var sides = Enum.GetValues<BookSide>().Where( side => Session.BookFor( side ) is not null ).ToArray();
+        var sides = Enum.GetValues<BookSide>().Where( side => ( State.Mode == WorkMode.Compare || side == State.ActiveSide ) && Session.BookFor( side ) is not null ).ToArray();
         var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();
         using ( _rendering.Enter() )
         {
