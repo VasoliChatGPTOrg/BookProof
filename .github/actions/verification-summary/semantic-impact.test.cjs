@@ -284,6 +284,8 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
     ({data: {files: [{filename: 'src/Shared/S.cs', patch: 'public void Overload()'}]}})}}}};
   let prompt;
   await review(api, async (_, options) => {
+    assert.equal(options.headers.Accept, 'application/vnd.github+json');
+    assert.equal(options.headers['X-GitHub-Api-Version'], '2022-11-28');
     prompt = JSON.parse(options.body).messages[1].content;
     return Response.json({choices: [{message: {content: '{"predictions":{"BookProof.Module.Consumer":{"inspect":"run","qodana":"unknown"}}}'}}]});
   }, root);
@@ -327,7 +329,13 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   ]}), root);
   assert.equal(requests, 2);
   assert.equal(result().impactReview.checks[0].verdict, 'Agrees');
+  // #703, run 2770. A failed transfer and a malformed envelope need different diagnostics.
+  await review(api, async () => ({ok: true, async text() { throw Error('private response'); }}), root);
+  assert.equal(result().impactReview.unavailable, 'Model response read failed');
+  assert.doesNotMatch(readFileSync(evidence, 'utf8'), /private response/);
   for (const [payload, reason] of [['private response', 'Invalid response JSON'],
+    ['{"private response":', 'Malformed model object'], ['\uFFFDprivate response', 'Invalid model response encoding'],
+    [': private response', 'Unexpected model event stream'],
     ['{"error":{"message":"private response"}}', 'Model service error'], ['{}', 'Missing model choices']]) {
     requests = 0;
     await review(api, async () => { requests++; return new Response(payload); }, root);
