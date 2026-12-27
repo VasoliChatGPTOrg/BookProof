@@ -15,9 +15,6 @@
     <!-- Only the platform's own assemblies are trimmed. The shared code publishes fully trimmed in the browser (#576), but
          this head stays partial until a fully trimmed APK has been built and run with the Android SDK. -->
     <TrimMode>partial</TrimMode>
-    <!-- #708. A compressed assembly is decompressed into memory that the process keeps until it ends. An uncompressed one is read
-         from the package itself, and Android may drop its pages at any time. The package grows in exchange. -->
-    <AndroidEnableAssemblyCompression>false</AndroidEnableAssemblyCompression>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
