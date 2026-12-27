@@ -2,7 +2,7 @@
 
 // #575. Keep each attempt's diagnostics. Retry only CoreSimulator setup timeouts.
 const {execFileSync, spawn} = require('node:child_process');
-const {copyFileSync, existsSync, globSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
+const {closeSync, copyFileSync, existsSync, globSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
 const runtimes = require('./ios-runtime.cjs');
@@ -57,9 +57,12 @@ const STEPS_OF = {workflow: STEPS, files: FILE_STEPS, restart: RESTART_STEPS};
 
 /** #575, acceptance 3. simctl has no taps, so a small test of Xcode answers the pickers of the system. */
 function answerPickers(identifier, output) {
+  // #675, 2733. DerivedData is discarded, so keep XCTest assertions and attachments outside it.
   const log = openSync(join(output, 'pickers.log'), 'w');
   const child = spawn('xcodebuild', ['test', '-project', 'tests/ios-pickers/Pickers.xcodeproj', '-scheme', 'Pickers',
-    '-destination', 'id=' + identifier, '-derivedDataPath', join(output, 'pickers-build'), '-quiet'], {stdio: ['ignore', log, log]});
+    '-destination', 'id=' + identifier, '-derivedDataPath', join(output, 'pickers-build'),
+    '-resultBundlePath', join(output, 'pickers.xcresult')], {stdio: ['ignore', log, log]});
+  closeSync(log);
   const state = {code: null, stop() { if (state.code === null) child.kill('SIGKILL'); }};
   child.on('exit', code => { state.code = code ?? 1; });
   child.on('error', () => { state.code = 1; });
@@ -91,7 +94,8 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
   const screenshot = join(output, 'demo.png');
   const candidate = join(output, 'demo-partial.png');
   mkdirSync(output, {recursive: true});
-  for (const file of [screenshot, candidate, join(output, 'startup.json')]) rmSync(file, {force: true});
+  for (const file of [screenshot, candidate, join(output, 'startup.json'), join(output, 'picker-failure.png'), join(output, 'picker-capture-error.txt')]) rmSync(file, {force: true});
+  rmSync(join(output, 'pickers.xcresult'), {recursive: true, force: true});
   const save = (file, value) => writeFileSync(join(output, file), value);
   save('device.json', JSON.stringify(device, null, 2));
   let bootedSuccessfully = false;
@@ -183,7 +187,8 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
         const text = observe();
         save(check + '.txt', text);
         if (report(text, STEPS_OF[check])) return;
-        if (stopped()) throw new Error('No one answered the pickers on ' + name + '. See pickers.log');
+        if (stopped()) throw new Error('Picker test stopped on ' + name + ' at ' +
+          (text.trim().split(/\r?\n/).at(-1) || 'empty report') + '. See pickers.log');
         // A new process can take a moment to appear in the list, as in the first launch above.
         if (!alive() && now() >= registered) throw new Error(bundle + ' exited during the document ' + check + ' on ' + name);
         if (now() >= deadline) throw new Error('The document ' + check + ' did not finish on ' + name + ': ' + (text.trim().split(/\r?\n/).at(-1) || 'empty report'));
@@ -211,6 +216,13 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
       await finish(FILES_MS, () => pickers.code !== null);
       run('terminate', identifier, bundle);
       for (const end = now() + PICKERS_END_MS; pickers.code === null && now() < end;) await sleep(1000);
+    } catch (error) {
+      try {
+        run('io', identifier, 'screenshot', join(output, 'picker-failure.png'));
+      } catch (capture) {
+        save('picker-capture-error.txt', capture.message);
+      }
+      throw error;
     } finally {
       pickers.stop();
       rmSync(join(output, 'pickers-build'), {recursive: true, force: true});

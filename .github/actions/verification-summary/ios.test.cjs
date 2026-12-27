@@ -49,7 +49,7 @@ const RESTART = reportOf(['preference', 'recovery', 'save', 'reopen']);
 const WORKFLOW = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'].map(step => 'BookProof smoke passed: ' + step + ': done\n').join('')
   + 'BookProof smoke completed.\n';
 
-function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () => '') {
+function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () => '', captureFails = false) {
   const output = mkdtempSync(join(tmpdir(), 'ios-smoke-'));
   const data = mkdtempSync(join(tmpdir(), 'ios-data-'));
   mkdirSync(join(data, 'tmp'));
@@ -85,6 +85,7 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () =
       return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
     }
     if (args[2] === 'launchctl') return (failure === 'exit' && now > 0) || failure === 'missing' ? '' : '78 0 UIKitApplication:dev.bookproof[foo]';
+    if (args[0] === 'io' && captureFails) throw new Error('unavailable');
     if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
     return 'logs';
   }
@@ -186,8 +187,9 @@ for (const failure of ['install', 'bootstatus', 'get_app_container']) {
 // #575, acceptance 2. A failed step names its reason, and a silent, partial or earlier report is no success.
 for (const [failure, message] of [
   ['workflow-failed', /failed: edit: no paragraph/], ['workflow-incomplete', /did not report scan/],
+  // #675, 2733. Preserve the last request and a separate failure capture, never a successful demo image.
   // #575, acceptance 3: a picker that nobody answers and an edit that a restart loses.
-  ['pickers', /No one answered the pickers/], ['recovery', /failed: recovery: not offered/],
+  ['pickers', /Picker test stopped .*BookProof smoke asks: save/], ['recovery', /failed: recovery: not offered/],
   ['workflow-silent', /did not finish/], ['workflow-book', /no archive/]
 ]) {
   test('reject the document workflow after ' + failure, async t => {
@@ -196,6 +198,7 @@ for (const [failure, message] of [
     assert.match(readFileSync(join(output, 'failure.txt'), 'utf8'), message);
     assert.ok(existsSync(join(output, 'attempt-1/workflow.txt')));
     assert.ok(!existsSync(join(output, 'attempt-1/demo.png')));
+    assert.equal(existsSync(join(output, 'attempt-1/picker-failure.png')), failure === 'pickers');
     assert.equal(calls.filter(call => call[0] === 'launch').length, {pickers: 2, recovery: 3}[failure] ?? 1);
   });
 }
@@ -213,3 +216,15 @@ for (const failure of ['launch', 'exit', 'missing', 'invalid', 'pid']) {
     assert.ok(existsSync(join(output, 'failure.txt')));
   });
 }
+
+// #675. The failed request from 2733 must survive a second failure in CoreSimulator diagnostics.
+test('report the picker request even when the simulator cannot capture its screen', async t => {
+  const {start, output} = fixture(t, 'pickers', 0, 0, undefined, true);
+  const attempt = join(output, 'attempt-1');
+  mkdirSync(join(attempt, 'pickers.xcresult'), {recursive: true});
+  writeFileSync(join(attempt, 'picker-failure.png'), 'old');
+  await assert.rejects(start(), /Picker test stopped .*BookProof smoke asks: save/);
+  assert.equal(readFileSync(join(attempt, 'picker-capture-error.txt'), 'utf8'), 'unavailable');
+  assert.ok(!existsSync(join(attempt, 'picker-failure.png')));
+  assert.ok(!existsSync(join(attempt, 'pickers.xcresult')));
+});
