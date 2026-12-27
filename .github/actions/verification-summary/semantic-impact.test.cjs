@@ -492,7 +492,7 @@ test('only the fifth consumer binds the added class', () => {
 
 // #703. Exercise the real cache path before loading Roslyn. A changed upstream archive with equal
 // contracts may supply the old DLL, never the old runtime test receipt or an unchecked archive.
-test('binary reuse requires current tool policy, verified bytes and a matching upstream surface', t => {
+function binaryFixture(t) {
   const {env, cache, output} = fixture(t);
   const root = join(cache, '../../..');
   const folder = join(root, '.bookproof');
@@ -538,6 +538,41 @@ test('binary reuse requires current tool policy, verified bytes and a matching u
   upstream(next[0], 'second', digest('api'));
   const calls = [];
   const bind = (policy = 'config') => prepare(next).bind((...args) => calls.push(args), () => ({image, policy}));
+  return {root, env, cache, output, folder, source, image, next, upstream, prepare, sha, calls, bind, generatorReceipt, analyzer};
+}
+
+// #703. A changed unused contract still needs a compiler replay. Its verified replacement must serve the next edit.
+test('refresh the verified binary after a compiler replay restores both inspection reports', t => {
+  const {env, cache, output, folder, source, image, next, upstream, prepare, sha, calls, bind} = binaryFixture(t);
+  const contract = digest('unused declaration changed');
+  upstream(next[0], 'third', contract);
+  env.GITHUB_SHA = 'd'.repeat(40);
+  const step = prepare(next);
+  assert.equal(step.bind(assert.fail, assert.fail), undefined);
+  step.prepare();
+  assert.equal(step.restore(output), true);
+  step.scanQodana(image, source, output, assert.fail);
+  const archive = join(folder, 'module-cache', consumer.id + '.' + next[1].version + '.nupkg');
+  writeFileSync(archive, 'new package');
+  writeFileSync(archive + '.json', JSON.stringify({reference: {assembly: 'Consumer.dll',
+    contract: digest('consumer'), implementation: sha('updated library')}}));
+  const key = () => readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+  step.finish(output, sha('new package'));
+  assert.notEqual(key(), env.IMPACT_MATCH);
+  env.IMPACT_MATCH = key();
+  assert.equal(JSON.parse(readFileSync(cache)).references[producer.id].contract, contract);
+  upstream(next[0], 'fourth', contract);
+  const revision = env.GITHUB_SHA;
+  env.GITHUB_SHA = 'e'.repeat(40);
+  assert.equal(bind(), revision);
+  assert.deepEqual(calls, [['bind', revision, sha('new package')]]);
+  upstream(next[0], 'fifth', digest('different contract'));
+  assert.equal(bind(), undefined);
+});
+
+// #703. A reuse decision must retain the archive, reference proofs and tool policy.
+test('binary reuse requires current tool policy, verified bytes and a matching upstream surface', t => {
+  const {root, env, output, folder, next, upstream, prepare, sha, calls, bind, generatorReceipt, analyzer} = binaryFixture(t);
   assert.equal(bind('other'), undefined);
   generatorReceipt('updated generator');
   assert.equal(bind(), undefined);

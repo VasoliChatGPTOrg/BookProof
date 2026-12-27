@@ -195,7 +195,9 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       'Scoped Qodana: ' + (reusedQodana ? 'restored' : 'executed') + '.',
       'Mandatory cleanup, CodeQL, compilation, package verification and tests retain their exact inputs.', ''];
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, '\n' + message.join('\n'));
-    if (!inputs || (equivalent && reusedQodana) || !hex(archive) || !env.GITHUB_OUTPUT) return;
+    if (!inputs || !hex(archive) || !env.GITHUB_OUTPUT) return;
+    // #703. A replay can reuse both reports while producing a new package against different references.
+    if (equivalent && reusedQodana && previous.archive === archive && previous.keys.package === inputs.package) return;
     const result = readFileSync(output, 'utf8');
     if (!clean(result)) throw new Error('Inspection evidence contains findings');
     mkdirSync(cache, {recursive: true});

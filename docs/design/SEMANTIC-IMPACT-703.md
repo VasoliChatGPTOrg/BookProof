@@ -20,7 +20,10 @@ publishing decisions are unchanged.
    warnings or errors, Roslyn's `GetUsedAssemblyReferences` distinguishes unused verified assemblies. Their identity,
    file name and aliases stay in the inspection key. A change from unused to used (including a better extension
    overload) replaces that marker with the full contract hash. Older receipts have no unused marker, so they cannot
-   provide an unused hit. The indexer pin preserves existing package identities. This optimization applies only
+   provide an unused hit. When replay restores both reports but the worker builds a different package,
+   promotion refreshes the cached binary and the upstream contracts together. A later private edit can then
+   use the new proof without another compiler replay. A further contract change still requires a new decision.
+   The indexer pin preserves existing package identities. This optimization applies only
    after compiler replay and does not authorize binary reuse, skip runtime tests or change any package receipt.
 4. Only the analysis fingerprint normalizes the reference MVID and the SDK informational version's exact Git suffix.
    Files, assembly versions, NuGet provenance and verification receipts retain their original values. Missing compiler
