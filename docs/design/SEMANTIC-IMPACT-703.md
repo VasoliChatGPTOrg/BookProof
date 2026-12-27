@@ -166,10 +166,25 @@ the CycloneDX inventory from the manifests before comparing SDKs, targets, packa
 versions, hashes and provenance across builds. Product versions may differ. Matching
 inputs do not establish identical application binaries or device behavior.
 
-For integrated tests, extract each VSTest artifact under its exact artifact name
-in both directories. List the expected suites explicitly so a missing upload on
-both sides cannot count as parity. For example, compare all six GUI shards and
-the Linux and macOS integration suites in Bash with
+Add `--trx` to compare the integration test reports in the same invocation. Extract
+each TRX artifact into a directory named after the artifact beside its lock. Use
+separate directories for the two runs and the repository's pinned .NET SDK.
+
+```sh
+node scripts/module-timings.cjs --feeds --trx --sarif --applications --baseline full/module-evidence.json incremental/module-evidence.json
+```
+
+The expected set for Checks 2742 has 23 reports. It includes module boundaries,
+build policy, the native release check, the five contracts from the registry,
+document design on macOS, two catalog suites, six GUI shards and SingleView with
+and without each optional module tested by CI. The command rejects missing or
+extra TRX directories and changed contract input keys before running the existing .NET comparison. Keep isolated
+worker reports outside these directories because a reused package may have no
+fresh worker. These checks cover the supplied evidence. Verify the green platform
+jobs and the matching product source separately.
+
+For a focused comparison, specify the individual suites. For example, compare
+all six GUI shards and both catalog suites in Bash with
 
 ```sh
 dotnet run --project tools/BookProof.CodeMetrics -c Release -- compare-trx full incremental \

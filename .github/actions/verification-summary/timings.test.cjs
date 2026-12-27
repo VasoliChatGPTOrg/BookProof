@@ -317,3 +317,49 @@ test('producer replay separates identical plans, changed tests and dependency re
   packages.get(owner(1)).source_commit = 'main';
   assert.throws(() => replay(head, current, packages, load), /Missing producer.*M1/);
 });
+
+// #703. Checks 2742 published six GUI shards, five optional-module runs and five contract reports.
+// Comparing the intersection of two downloads can silently drop a whole suite from both sides.
+test('integrated parity requires all TRX suites even when both downloads omit the same report', t => {
+  const {compareTests} = require('../../../scripts/module-timings.cjs');
+  const registry = require('../../../scripts/module-plan.cjs').snapshot(process.cwd());
+  const root = mkdtempSync(join(tmpdir(), 'integrated parity '));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const before = join(root, 'clean');
+  const after = join(root, 'incremental');
+  const suites = ['module-boundaries', 'build-policy-tests', 'document-design-macos',
+    'BookProof.Build.Tests-linux-checks', 'BookProof.SingleView.Tests-linux-checks',
+    ...['Lexicon', 'Publishing', 'PrintWorkspace', 'Zotero', 'References'].map(id =>
+      'BookProof.SingleView.Tests-linux-checks-without-' + id),
+    ...['linux', 'macos'].flatMap(os => ['BookProof.Tests-' + os + '-checks',
+      ...[1, 2, 3].map(i => 'gui-tests-' + os + '-' + i)]),
+    ...registry.contracts.map(test => 'contract-results-' + test.id)];
+  const add = (dir, suite) => {
+    mkdirSync(join(dir, suite), {recursive: true});
+    writeFileSync(join(dir, suite, 'report.trx'), 'mock');
+  };
+  const compare = (next = registry, run = assert.fail) => compareTests(before, after, registry, next, run);
+  const missing = 'BookProof.SingleView.Tests-linux-checks-without-PrintWorkspace';
+  for (const dir of [before, after]) for (const suite of suites) if (suite !== missing) add(dir, suite);
+  assert.throws(() => compare(), /without-PrintWorkspace/);
+  add(before, missing);
+  assert.throws(() => compare(), /without-PrintWorkspace/);
+  add(after, missing);
+  assert.throws(() => compare({contracts: registry.contracts.slice(1)}), /contract suites/);
+  assert.throws(() => compare({contracts: [{id: '../bad'}]}), /contract/);
+  const changed = structuredClone(registry);
+  changed.contracts[0].key = 'e'.repeat(64);
+  assert.throws(() => compare(changed), /contract suites/);
+  let calls = 0;
+  compare(registry, (program, args) => {
+    calls++;
+    assert.equal(program, 'dotnet');
+    assert.deepEqual(args.slice(0, 9), ['run', '--project', 'tools/BookProof.CodeMetrics', '-c', 'Release',
+      '--', 'compare-trx', before, after]);
+    assert.deepEqual(args.slice(9).sort(), suites.sort());
+  });
+  assert.equal(calls, 1);
+  assert.throws(() => compare(registry, () => { throw new Error('result mismatch'); }), /result mismatch/);
+  add(after, 'gui-tests-linux-4');
+  assert.throws(() => compare(), /gui-tests-linux-4/);
+});

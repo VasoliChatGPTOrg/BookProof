@@ -1,7 +1,7 @@
 // #670. Measure a single Actions attempt from saved jobs pages and optional raw job logs.
 const {execFileSync} = require('node:child_process');
 const {existsSync, readdirSync, readFileSync} = require('node:fs');
-const {dirname, join} = require('node:path');
+const {dirname, join, resolve} = require('node:path');
 const {createHash} = require('node:crypto');
 const {analyze} = require('../.github/actions/verification-summary/sarif.cjs');
 const {snapshot} = require('./module-plan.cjs');
@@ -370,12 +370,40 @@ function compareSarif(before, after) {
   return 'InspectCode, CodeQL and Qodana: zero findings with matching tool versions and reported rules.';
 }
 
+// #703. Require the workflow inventory on each side. The existing .NET reader validates
+// the individual reports and compares test IDs, names, multiplicities and outcomes.
+function compareTests(before, after, baseline, current, run = execFileSync) {
+  const contracts = plan => new Map(plan.contracts.map(({id, key}) => {
+    if (typeof id !== 'string' || !/^[A-Za-z0-9_-]+$/.test(id) || !/^[a-f0-9]{64}$/.test(key))
+      throw new Error('Invalid contract evidence');
+    return ['contract-results-' + id, key];
+  }));
+  const suites = contracts(baseline);
+  if (!isDeepStrictEqual(suites, contracts(current))) throw new Error('Different contract suites or inputs');
+  const expected = [...suites.keys()].sort();
+  const single = 'BookProof.SingleView.Tests-linux-checks';
+  expected.push('module-boundaries', 'build-policy-tests', 'document-design-macos', single,
+    'BookProof.Build.Tests-linux-checks', 'BookProof.Tests-linux-checks', 'BookProof.Tests-macos-checks');
+  for (const omit of ['Lexicon', 'Publishing', 'PrintWorkspace', 'Zotero', 'References'])
+    expected.push(single + '-without-' + omit);
+  for (const os of ['linux', 'macos']) for (const shard of [1, 2, 3]) expected.push('gui-tests-' + os + '-' + shard);
+  for (const root of [before, after]) {
+    const reports = readdirSync(root, {withFileTypes: true}).filter(item => item.isDirectory() &&
+      readdirSync(join(root, item.name)).some(file => file.endsWith('.trx'))).map(item => item.name);
+    for (const name of expected) if (!reports.includes(name)) throw new Error('Missing TRX suite in ' + root + ': ' + name);
+    for (const name of reports) if (!expected.includes(name)) throw new Error('Unexpected TRX suite in ' + root + ': ' + name);
+  }
+  run('dotnet', ['run', '--project', 'tools/BookProof.CodeMetrics', '-c', 'Release', '--',
+    'compare-trx', resolve(before), resolve(after), ...expected], {stdio: 'inherit'});
+}
+
 if (require.main === module) {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
-    applications: {type: 'boolean'},
+    trx: {type: 'boolean'}, applications: {type: 'boolean'},
     replay: {type: 'boolean'}, baseline: {type: 'string'}, feeds: {type: 'boolean'}, sarif: {type: 'boolean'}, logs: {type: 'string'}, owners: {type: 'boolean'}, 'split-scopes': {type: 'boolean'}
   }});
   const pages = positionals.map(path => JSON.parse(read(path)));
+  if (values.trx && !values.feeds) throw new Error('--trx requires --feeds');
   if (values.sarif && !values.feeds) throw new Error('--sarif requires --feeds');
   if (values.applications && !values.feeds) throw new Error('--applications requires --feeds');
   if (values.feeds && !values.baseline) throw new Error('--feeds requires --baseline');
@@ -391,16 +419,18 @@ if (require.main === module) {
       const feed = (path, evidence) => {
         const prepare = evidence.jobs.find(job => job.name === 'prepare');
         const root = dirname(path), head = prepare.head_sha;
-        const packages = composition(root, snapshot(process.cwd(), head));
-        return {packages, applications: values.applications && applicationEvidence(root, head, packages)};
+        const plan = snapshot(process.cwd(), head);
+        const packages = composition(root, plan);
+        return {plan, packages, applications: values.applications && applicationEvidence(root, head, packages)};
       };
       const before = feed(values.baseline, baseline), after = feed(positionals[0], pages[0]);
       console.log(compareFeeds(before.packages, after.packages));
       if (values.applications) console.log(compareApplications(before.applications, after.applications));
+      if (values.trx) compareTests(dirname(values.baseline), dirname(positionals[0]), before.plan, after.plan);
       if (values.sarif) console.log(compareSarif(dirname(values.baseline), dirname(positionals[0])));
     }
   }
   console.log(report(pages, values));
 }
-module.exports = {applicationEvidence, compareApplications, replay, compareSarif, composition, compareFeeds,
+module.exports = {compareTests, applicationEvidence, compareApplications, replay, compareSarif, composition, compareFeeds,
   compareBatches, complete, events, matrix, measure, report};
