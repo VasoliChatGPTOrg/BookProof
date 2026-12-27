@@ -220,7 +220,8 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   reading positions and undo history. A paragraph that was open for editing in Design is closed.
 - **Leaving the screen (#518).** A phone may end an application in the background without a word. The workspace writes
   its recovery version when the application leaves the screen instead of 15 seconds after the last edit, and iOS is
-  asked for the time to finish the file. The next start offers that version.
+  asked for the time to finish the file. The next start offers that version. The memory that is no longer used then goes
+  back to the system, because Android ends the largest application in the background first.
 - **Touch layouts (#573).** The view chooses a form factor from its size and input
   (`Shell/WorkspaceFormFactor.cs`): a touch screen is a tablet, a view narrower than 600 DIP (or a touch
   screen whose shorter side is) is a phone, and the desktop browser without touch keeps the desktop layout.

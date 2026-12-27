@@ -57,24 +57,24 @@
       <x:Double x:Key="Studio.Layout.SourceComparisonDialog.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio TextBlock.studio-status-reviewed">
+  <Style Selector="TextBlock.studio-status-reviewed">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync">
+  <Style Selector="Border.studio-divider-sync">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button">
+  <Style Selector="Border.studio-divider-sync &gt; StackPanel &gt; Button">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-uniform.locked">
+  <Style Selector="Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-uniform.locked">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-sync-lock.locked">
+  <Style Selector="Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-sync-lock.locked">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync">
+  <Style Selector="Border.studio-divider-sync">
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.DividerSync.Margin}" />
@@ -83,22 +83,22 @@
     <Setter Property="CornerRadius" Value="{DynamicResource Studio.Layout.DividerSync.FrameRadius}" />
   </Style>
   <!-- Idle, the control is drawn smaller and fainter around the same hit targets; the pointer or the focus restores it. -->
-  <Style Selector="Window.studio Border.studio-divider-sync">
+  <Style Selector="Border.studio-divider-sync">
     <Setter Property="RenderTransform" Value="scale(0.85)" />
     <Setter Property="Opacity" Value="0.7" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync:pointerover, Window.studio Border.studio-divider-sync:focus-within">
+  <Style Selector="Border.studio-divider-sync:pointerover, Border.studio-divider-sync:focus-within">
     <Setter Property="RenderTransform" Value="scale(1)" />
     <Setter Property="Opacity" Value="1" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync Button.studio-divider-uniform TextBlock">
+  <Style Selector="Border.studio-divider-sync Button.studio-divider-uniform TextBlock">
     <Setter Property="FontSize" Value="9" />
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel">
+  <Style Selector="Border.studio-divider-sync &gt; StackPanel">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.DividerSync.Gap}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button">
+  <Style Selector="Border.studio-divider-sync &gt; StackPanel &gt; Button">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.DividerSync.Size}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.DividerSync.Size}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.DividerSync.Padding}" />
@@ -106,7 +106,7 @@
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-correction">
+  <Style Selector="Grid.studio-correction">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Correction.Gap}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Correction.Inset}" />
   </Style>
@@ -116,33 +116,33 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceComparisonDialog.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceComparisonDialog.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-source-line-number">
+  <Style Selector="TextBlock.studio-source-line-number">
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceComparison.LineNumberWidth}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceComparison.LineNumberInset}" />
     <Setter Property="TextAlignment" Value="Right" />
   </Style>
-  <Style Selector="Window.studio ProgressBar.studio-review-progress">
+  <Style Selector="ProgressBar.studio-review-progress">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.ReviewProgress.Height}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-review-progress-panel">
+  <Style Selector="StackPanel.studio-review-progress-panel">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReviewProgress.Inset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ReviewProgress.Gap}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-change-preview">
+  <Style Selector="StackPanel.studio-change-preview">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ChangePreview.Gap}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-change-preview-excerpt">
+  <Style Selector="TextBlock.studio-change-preview-excerpt">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.ChangePreview.Excerpt.MaxWidth}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-change-row">
+  <Style Selector="StackPanel.studio-change-row">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ChangeRow.Gap}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-change-card">
+  <Style Selector="Border.studio-change-card">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.ChangeCard.Padding}" />
     <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.ChangeCard.BorderThickness}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-change-excerpt">
+  <Style Selector="TextBlock.studio-change-excerpt">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.ChangeExcerpt.MaxWidth}" />
     <Setter Property="MaxLines" Value="{DynamicResource Studio.Layout.ChangeExcerpt.MaxLines}" />
   </Style>
@@ -164,7 +164,7 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.ReviewBatch.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ReviewBatch.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem">
+  <Style Selector="ListBox.studio-changes ListBoxItem">
     <Setter Property="Margin" Value="4,2" />
     <Setter Property="Template">
       <ControlTemplate>
@@ -174,26 +174,26 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:selected /template/ Border#ChangeCard">
+  <Style Selector="ListBox.studio-changes ListBoxItem:selected /template/ Border#ChangeCard">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:pointerover /template/ Border#ChangeCard">
+  <Style Selector="ListBox.studio-changes ListBoxItem:pointerover /template/ Border#ChangeCard">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-source-removed">
+  <Style Selector="Border.studio-source-removed">
     <Setter Property="Background" Value="{DynamicResource Studio.Diff.DeleteBackground}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-source-removed TextBlock">
+  <Style Selector="Border.studio-source-removed TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.DeleteText}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-source-added">
+  <Style Selector="Border.studio-source-added">
     <Setter Property="Background" Value="{DynamicResource Studio.Diff.InsertBackground}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-source-added TextBlock">
+  <Style Selector="Border.studio-source-added TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-source-line-number">
+  <Style Selector="TextBlock.studio-source-line-number">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
   </Style>
   <Style Selector="review|ChangeOverview">

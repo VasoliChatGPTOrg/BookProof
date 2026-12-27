@@ -43,58 +43,58 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.TransformRulesDialog.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.TransformRulesDialog.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-transform-rules-body">
+  <Style Selector="Grid.studio-transform-rules-body">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.TransformRules.BodyMinHeight}" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.SourceCleanup.ColumnGap}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.SourceCleanup.ColumnGap}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-transform-rules-panel">
+  <Style Selector="Grid.studio-transform-rules-panel">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.TransformRules.RulePanelWidth}" />
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.TransformRules.RulePanelMaxWidth}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.Dialog.PanelGap}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-transform-rule-list">
+  <Style Selector="ListBox.studio-transform-rule-list">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.TransformRules.RuleListMinHeight}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.TransformRules.ListMaxHeight}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-transform-documents">
+  <Style Selector="ListBox.studio-transform-documents">
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.TransformRules.DocumentsMaxHeight}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-transform-review">
+  <Style Selector="Grid.studio-transform-review">
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.Dialog.PanelGap}" />
   </Style>
-  <Style Selector="Window.studio DockPanel.studio-transform-dry-run &gt; Button">
+  <Style Selector="DockPanel.studio-transform-dry-run &gt; Button">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.TransformRules.DryRunGap}" />
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-transform-changes">
+  <Style Selector="ListBox.studio-transform-changes">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.TransformRules.ChangesMinHeight}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.TransformRules.ListMaxHeight}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-transform-compare">
+  <Style Selector="Grid.studio-transform-compare">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.SourceCleanup.ColumnGap}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-transform-compare-source">
+  <Style Selector="Border.studio-transform-compare-source">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.TransformRules.CompareHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.TransformRules.CompareInset}" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
-  <Style Selector="Window.studio ScrollViewer.studio-transform-rule-editor &gt; StackPanel">
+  <Style Selector="ScrollViewer.studio-transform-rule-editor &gt; StackPanel">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.TransformRules.EditorScrollInset}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-transform-compare-source">
+  <Style Selector="Border.studio-transform-compare-source">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio Run.studio-transform-removed">
+  <Style Selector="Run.studio-transform-removed">
     <Setter Property="Background" Value="{DynamicResource Studio.Diff.DeleteBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.DeleteText}" />
   </Style>
-  <Style Selector="Window.studio Run.studio-transform-added">
+  <Style Selector="Run.studio-transform-added">
     <Setter Property="Background" Value="{DynamicResource Studio.Diff.InsertBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
   </Style>
-  <Style Selector="Window.studio Run.studio-transform-kept">
+  <Style Selector="Run.studio-transform-kept">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
   </Style>
 </Styles>

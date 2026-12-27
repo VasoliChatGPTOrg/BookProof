@@ -109,11 +109,11 @@
       <x:Double x:Key="Studio.Layout.WorkspaceDesigner.MinWidth">296</x:Double>
     </ResourceDictionary>
   </Styles.Resources>
-  <Style Selector="Window.studio Border.studio-workspace-designer-preview">
+  <Style Selector="Border.studio-workspace-designer-preview">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-inspector-only-dock /template/ ItemsPresenter#PART_ItemsPresenter">
+  <Style Selector="TabControl.studio-inspector-only-dock /template/ ItemsPresenter#PART_ItemsPresenter">
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Border.studio-application-divider">
@@ -135,26 +135,26 @@
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
-  <Style Selector="Window.studio Button.studio-status-action">
+  <Style Selector="Button.studio-status-action">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
-  <Style Selector="Window.studio Border.studio-status-separator">
+  <Style Selector="Border.studio-status-separator">
     <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts">
+  <Style Selector="TextBlock.studio-status-save, TextBlock.studio-status-drafts">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-language">
+  <Style Selector="TextBlock.studio-status-language">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-failure">
+  <Style Selector="TextBlock.studio-status-failure">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-issues">
+  <Style Selector="TextBlock.studio-status-issues">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon">
+  <Style Selector="TabControl.studio-ribbon">
     <Setter Property="Template">
       <ControlTemplate>
         <Grid RowDefinitions="Auto,Auto">
@@ -172,12 +172,12 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon TabItem">
+  <Style Selector="TabControl.studio-ribbon TabItem">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Ribbon.TabPadding}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.TabHeight}" />
   </Style>
   <!-- The strip is one row high: tabs that do not fit scroll instead of wrapping into a row that is not shown (#471). -->
-  <Style Selector="Window.studio TabControl.studio-documents">
+  <Style Selector="TabControl.studio-documents">
     <Setter Property="ItemsPanel">
       <ItemsPanelTemplate>
         <StackPanel Orientation="Horizontal" />
@@ -194,99 +194,99 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="Window.studio TabControl.studio-documents TabItem">
+  <Style Selector="TabControl.studio-documents TabItem">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="Padding" Value="14,2" />
     <Setter Property="MinWidth" Value="140" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-documents TabItem /template/ Border#TabSurface">
+  <Style Selector="TabControl.studio-documents TabItem /template/ Border#TabSurface">
     <Setter Property="CornerRadius" Value="5,5,0,0" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-ribbon TabItem:selected, Window.studio TabControl.studio-documents TabItem:selected">
+  <Style Selector="TabControl.studio-ribbon TabItem:selected, TabControl.studio-documents TabItem:selected">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-accent-command Path.studio-icon">
+  <Style Selector="Button.studio-accent-command Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Accent}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-success-command Path.studio-icon">
+  <Style Selector="Button.studio-success-command Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Success}" />
   </Style>
   <!-- The one confirming action of a ribbon tab is framed in the success colour. -->
-  <Style Selector="Window.studio Button.studio-ribbon-large.studio-success-command /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Button.studio-ribbon-large.studio-success-command /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Success}" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
-  <Style Selector="Window.studio Button.studio-danger-command Path.studio-icon">
+  <Style Selector="Button.studio-danger-command Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-tool-tabs">
+  <Style Selector="TabControl.studio-tool-tabs">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-tool-tabs /template/ ContentPresenter#PART_SelectedContentHost">
+  <Style Selector="TabControl.studio-tool-tabs /template/ ContentPresenter#PART_SelectedContentHost">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="BorderThickness" Value="0,1,0,0" />
   </Style>
-  <Style Selector="Window.studio TabControl.collapsed:not(.peeking) /template/ Border#RibbonBand">
+  <Style Selector="TabControl.collapsed:not(.peeking) /template/ Border#RibbonBand">
     <Setter Property="IsVisible" Value="False" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-status">
+  <Style Selector="Grid.studio-status">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Status.Margin}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Status.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-status-action">
+  <Style Selector="Button.studio-status-action">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.Status.ValidationMaxWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Status.ValidationHeight}" />
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Status.ValidationPadding}" />
   </Style>
-  <Style Selector="Window.studio WrapPanel.studio-status-messages">
+  <Style Selector="WrapPanel.studio-status-messages">
     <Setter Property="ItemSpacing" Value="{DynamicResource Studio.Layout.Status.SegmentGap}" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-status-messages">
+  <Style Selector="Grid.studio-status-messages">
     <!-- Longer translations end at the document status instead of running over it (#521). -->
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Status.SegmentGap}" />
   </Style>
-  <Style Selector="Window.studio DockPanel.studio-status-messages">
+  <Style Selector="DockPanel.studio-status-messages">
     <Setter Property="HorizontalSpacing" Value="{DynamicResource Studio.Layout.Status.SegmentGap}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-status-separator">
+  <Style Selector="Border.studio-status-separator">
     <Setter Property="Width" Value="1" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Status.SeparatorHeight}" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-save">
+  <Style Selector="TextBlock.studio-status-save">
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio Button.studio-status-zoom-step">
+  <Style Selector="Button.studio-status-zoom-step">
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
-  <Style Selector="Window.studio ProgressBar.studio-status-progress">
+  <Style Selector="ProgressBar.studio-status-progress">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Status.ProgressWidth}" />
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Status.ProgressWidth}" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio DockPanel.studio-status-work">
+  <Style Selector="DockPanel.studio-status-work">
     <Setter Property="HorizontalSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
   </Style>
-  <Style Selector="Window.studio Slider.studio-status-zoom">
+  <Style Selector="Slider.studio-status-zoom">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Status.ZoomWidth}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-title-bar">
+  <Style Selector="Grid.studio-title-bar">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Title.ColumnGap}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Title.Margin}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-status-document">
+  <Style Selector="Grid.studio-status-document">
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
   </Style>
-  <Style Selector="Window.studio DockPanel.studio-status-document">
+  <Style Selector="DockPanel.studio-status-document">
     <Setter Property="HorizontalSpacing" Value="{DynamicResource Studio.Layout.Status.MessageGap}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-source-position">
+  <Style Selector="TextBlock.studio-source-position">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Status.Margin}" />
   </Style>
   <Style Selector="Grid.studio-application-menu">
@@ -322,75 +322,75 @@
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Inspector.SectionFontSize}" />
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-dock-header">
+  <Style Selector="Grid.studio-dock-header">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dock.HeaderMargin}" />
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Dock.HeaderGap}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Dock.HeaderHeight}" />
   </Style>
-  <Style Selector="Window.studio ToggleButton.studio-dock-action">
+  <Style Selector="ToggleButton.studio-dock-action">
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
-  <Style Selector="Window.studio Grid.studio-dock-header &gt; ContentControl">
+  <Style Selector="Grid.studio-dock-header &gt; ContentControl">
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-inspector-content">
+  <Style Selector="StackPanel.studio-inspector-content">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Inspector.ContentInset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.ContentGap}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-inspector-text">
+  <Style Selector="StackPanel.studio-inspector-text">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Inspector.TextInset}" />
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.TextGap}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-inspector-css">
+  <Style Selector="StackPanel.studio-inspector-css">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.CssGap}" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-inspector-css-preview">
+  <Style Selector="TextBox.studio-inspector-css-preview">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Inspector.CssPreviewFontSize}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Inspector.CssPreviewMinHeight}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-dom-structure">
+  <Style Selector="StackPanel.studio-dom-structure">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.DomGap}" />
   </Style>
-  <Style Selector="Window.studio TreeView.studio-dom-tree">
+  <Style Selector="TreeView.studio-dom-tree">
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Inspector.DomTreeMaxHeight}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-css-cascade">
+  <Style Selector="StackPanel.studio-css-cascade">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.CssCascadeGap}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-resource-inspection">
+  <Style Selector="StackPanel.studio-resource-inspection">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.ResourceGap}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-resource-inspection &gt; Button">
+  <Style Selector="StackPanel.studio-resource-inspection &gt; Button">
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
-  <Style Selector="Window.studio Image.studio-resource-preview">
+  <Style Selector="Image.studio-resource-preview">
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Inspector.ResourcePreviewMaxHeight}" />
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
   <!-- The announcement live region stays in the automation tree but takes no space and is not drawn. -->
-  <Style Selector="Window.studio TextBlock.studio-live-announcement">
+  <Style Selector="TextBlock.studio-live-announcement">
     <Setter Property="Width" Value="1" />
     <Setter Property="Height" Value="1" />
     <Setter Property="Opacity" Value="0" />
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-dock-title">
+  <Style Selector="TextBlock.studio-dock-title">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Dock.Title.FontSize}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dock.Title.Margin}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-dock-menu">
+  <Style Selector="Button.studio-dock-menu">
     <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Dock.Menu.FontSize}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Dock.Menu.Padding}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Dock.Menu.MinHeight}" />
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="Background" Value="Transparent" />
   </Style>
-  <Style Selector="Window.studio TreeView.studio-book-tree">
+  <Style Selector="TreeView.studio-book-tree">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.BookTree.Margin}" />
   </Style>
-  <Style Selector="Window.studio TextBox.studio-license-text">
+  <Style Selector="TextBox.studio-license-text">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.LicenseText.Margin}" />
   </Style>
   <Style Selector="Window.studio-kept-list-dialog">
@@ -405,7 +405,7 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.InterfaceLanguageDialog.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.InterfaceLanguageDialog.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio StackPanel.studio-interface-language-row">
+  <Style Selector="StackPanel.studio-interface-language-row">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.InterfaceLanguageDialog.RowSpacing}" />
   </Style>
   <Style Selector="Window.studio-workspace-designer-dialog">
@@ -414,17 +414,17 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.MinWidth}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.MinHeight}" />
   </Style>
-  <Style Selector="Window.studio DockPanel.studio-workspace-designer-column &gt; :is(Control)">
+  <Style Selector="DockPanel.studio-workspace-designer-column &gt; :is(Control)">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.RowGap}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-workspace-designer-preview">
+  <Style Selector="Border.studio-workspace-designer-preview">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.Height}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PreviewGap}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PreviewPadding}" />
     <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PreviewBorder}" />
     <Setter Property="ClipToBounds" Value="True" />
   </Style>
-  <Style Selector="Window.studio TabControl.studio-workspace-designer-tabs">
+  <Style Selector="TabControl.studio-workspace-designer-tabs">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PagesMinHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PagePadding}" />
   </Style>
