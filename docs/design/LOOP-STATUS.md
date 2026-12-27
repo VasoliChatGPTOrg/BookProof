@@ -1,5 +1,55 @@
 # Verification and architecture checkpoint
 
+## Acceptance evidence on main — 2026-12-27
+
+At `54b6f714e`, run `node .github/actions/verification-summary/ownership.cjs` from the root.
+It counts nonblank tracked C# lines under `src` once. Tests, tools and AXAML are outside
+this measure. The December 16 figures below used a different scope.
+
+| Production C# | Lines |
+| --- | ---: |
+| Registered packages (61), including Core (137) and Generators (184) | 138,532 |
+| Integration, including Studio (6,079), desktop root, startup and platform heads (2,089), other desktop folders (1,416) and dialogs (172) | 9,756 |
+| Total | 148,288 |
+
+Packages own 93.4% of production C#. The [registry](../../build/modules.json) covers
+all 21 functional areas and gives all 12 workspaces dedicated packages. Some areas
+are partial. Registration cannot establish acceptance. StudioWindow still spans
+6,047 lines in 118 files. Of the 61 packages, 26 have no downstream consumers.
+Core has 57 downstream consumers, so a change to its contract has broad impact.
+
+### What the server actually ran
+
+| Checks | Scope | Fresh workers | Verified in preparation | Worker elapsed | Worker minutes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [2753](https://github.com/VasoliChatGPTOrg/BookProof/issues/703#issuecomment-8124066663) | [15 directly changed packages and seven consumers with unsupported generator or XAML contexts](https://github.com/VasoliChatGPTOrg/BookProof/issues/703#issuecomment-8122622563) | 22 | 39 | 47m07s | 214.47 |
+| [2765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52167919466/job/161318119223) | Print leaf, 262 passing tests | 1 | 60 | 22m30s | 22.50 |
+| [2774](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52177188641/job/161346399741) | Same module inputs, 53s preparation | 0 | 61 | 0s | 0 |
+
+These measurements cover module workers only. The mixed change in 2753 is not an
+isolated contract benchmark. For that earlier experiment see the [Composition change
+in 1288](MODULE-INVENTORY-644.md#cost-of-changing-a-shared-command-contract-13-december-2026) with 14 of 22 workers
+rebuilding. For the current inventory use the [comparison procedure](SEMANTIC-IMPACT-703.md#server-validation)
+before claiming equivalent cold and incremental outcomes.
+
+### From checks to applications
+
+For `8478932d3`, [Checks 2742](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097)
+reused all 61 packages. Its 33 successful jobs consumed 277.17 runner minutes.
+[Applications 2742](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52107061844)
+added 16.45 runner minutes across 12 jobs. From the first job start to the final job
+completion, including the workflow transition, elapsed time was 106m22s.
+The [package handoff](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8120222967)
+records verification of the ten packages. No release was published.
+
+The longest stages were [browser](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097/job/161106298634)
+at 40m07s and [macOS GUI part 1](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52095650097/job/161093622035)
+at 34m11s. The [MOD-01 baseline](MODULE-INVENTORY-644.md#ci-per-job-build-desktop-apps)
+recorded 59.1 elapsed and 165.1 runner minutes for 855. That run failed at Windows
+packaging and omitted much of the current platform matrix. The two totals do not
+demonstrate an overall speedup. Whole-product tests still verify host wiring,
+platform behavior and the exact assembled applications.
+
 ## Functional redistribution on main — 2026-12-16
 
 Through [5a3fd74c](https://github.com/VasoliChatGPTOrg/BookProof/commit/5a3fd74c),
