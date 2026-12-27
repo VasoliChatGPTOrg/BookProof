@@ -96,3 +96,12 @@ test('An iOS runtime retry leaves both verified Android packages alone', () => {
   assert.ok(mobile.includes('Xcode_16.4.app/Contents/Developer'));
   assert.ok(mobile.includes("matrix.system == 'ios-17' && 'ios-simulator-app' || 'android-apk'"));
 });
+
+// #708, run 52107945868. Reproduce the picker failure with the original memory limit and the same signed package.
+test('The constrained mobile check runs only Android 16 without changing the regular emulator size', () => {
+  const [inputs, mobile] = readFileSync('.github/workflows/code-quality-review.yml', 'utf8').split('\n  mobile-runtime:');
+  assert.match(inputs, /android_low_memory:\n +description: [^\n]+\n +type: boolean\n +default: false/);
+  assert.ok(mobile.includes(`fromJSON(inputs.android_low_memory && '["android-36"]' || inputs.ios_only`));
+  assert.ok(mobile.includes("BOOKPROOF_ANDROID_MEMORY: ${{ inputs.android_low_memory && '2560' || '' }}"));
+  assert.ok(!readFileSync('.github/workflows/build.yml', 'utf8').includes('BOOKPROOF_ANDROID_MEMORY'));
+});

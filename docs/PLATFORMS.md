@@ -550,6 +550,11 @@ sideloaded APK of the workflow is debug-signed and registered to nobody. Registr
 | Android 16 and 17 emulators with pages of 16 KB and Google APIs, and an iPhone SE on iOS 17.5 (run 52108656948, started by hand) | The packages of run 2742 pass the same workflow, the file pickers and the restart | Android with little memory: the emulators had 6144 MB (#708); iOS 17.0 itself |
 | Chromium, Firefox and WebKit of Playwright on Linux | Open, edit, export, scan and PDF print in the three engines | Safari on macOS or iOS |
 
+For #708, run `code-quality-review.yml` on main with `mobile_run` set to a successful main push Checks run ID
+and `android_low_memory=true`. This selects only Android 16 with 2560 MB and 16 KB pages. The workflow uses the
+existing signed APK and records memory on screen and in the background alongside the file picker and restart results.
+The regular Android 16 and 17 checks retain 6144 MB.
+
 ### App Store
 
 | Requirement | Source | BookProof | State |

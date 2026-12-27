@@ -8,6 +8,10 @@ on:
         description: 'Only check extra mobile runtimes using this successful main Checks run ID'
         type: string
         required: false
+      android_low_memory:
+        description: 'With mobile_run, test only Android 16 with 2560 MB'
+        type: boolean
+        default: false
       ios_only:
         description: 'With mobile_run, recheck only iOS 17'
         type: boolean
@@ -226,7 +230,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        system: ${{ fromJSON(inputs.ios_only && '["ios-17"]' || '["android-36","android-37.0","ios-17"]') }}
+        system: ${{ fromJSON(inputs.android_low_memory && '["android-36"]' || inputs.ios_only && '["ios-17"]' || '["android-36","android-37.0","ios-17"]') }}
     # #518. Xcode 27.3 did not offer the iOS 17.5 runtime in 161124010145.
     runs-on: ${{ matrix.system == 'ios-17' && 'macos-15' || 'ubuntu-latest' }}
     timeout-minutes: 100
@@ -272,6 +276,7 @@ jobs:
       - name: Verify 16 KB pages and launch the signed APK
         if: runner.os == 'Linux'
         env:
+          BOOKPROOF_ANDROID_MEMORY: ${{ inputs.android_low_memory && '2560' || '' }}
           BOOKPROOF_ANDROID_IMAGE: system-images;${{ matrix.system }};google_apis_ps16k;x86_64
         run: bash scripts/smoke_android.sh download/*-Signed.apk artifacts/android-emulator-smoke
       - name: Restore the simulator app
