@@ -90,23 +90,39 @@ function prediction(predictions, owner) {
 // #703. Inspect both sides of renames and follow indirect producers even if the model is offline.
 function reviewDiff(modules, owner, files) {
   const projects = new Map(modules.map(item => [item.id, item]));
-  const roots = new Map();
+  const {selector} = require('./module-plan.cjs');
+  const paths = files.flatMap(file => file.previous_filename ? [file.filename, file.previous_filename] : [file.filename]);
+  const select = selector(Object.fromEntries(paths.map(path => [path, ['100644']])));
+  const owners = new Map();
+  const roots = [];
   const queue = new Set([owner]);
   for (const id of queue) {
     const item = projects.get(id);
     const root = item.project.slice(0, item.project.lastIndexOf('/') + 1);
-    roots.set(root, id);
+    const inputs = (item.inputs ?? []).filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
+    const matched = Object.keys(select([root, ...inputs]));
+    if (id === owner || matched.length) roots.push(root);
+    for (const path of matched) {
+      if (!owners.has(path)) owners.set(path, new Set());
+      owners.get(path).add(id);
+    }
     for (const dependency of item.dependencies ?? []) queue.add(dependency);
   }
-  const paths = [...roots.keys()];
+  const entry = projects.get(owner);
+  const testInputs = select([...(entry.tests ?? []).map(test => test.project.slice(0, test.project.lastIndexOf('/') + 1)),
+    ...(entry.inputs ?? []).filter(path => path === 'build/test-host' || path.startsWith('tests/'))]);
   const changed = new Set();
   const relevant = [];
-  let local = 0;
+  let local = 0, tests = 0;
   for (const file of files) {
-    const matches = paths.filter(path => file.filename.startsWith(path) || file.previous_filename?.startsWith(path));
-    if (!matches.length) continue;
-    for (const path of matches) changed.add(roots.get(path));
-    const owned = matches.includes(paths[0]);
+    const names = [file.filename, file.previous_filename].filter(Boolean);
+    const matches = names.flatMap(name => [...(owners.get(name) ?? [])]);
+    if (!matches.length) {
+      if (names.some(name => Object.hasOwn(testInputs, name))) tests++;
+      continue;
+    }
+    for (const id of matches) changed.add(id);
+    const owned = matches.includes(owner);
     if (owned) local++;
     relevant.push({file, owned});
   }
@@ -115,8 +131,8 @@ function reviewDiff(modules, owner, files) {
     [file.filename, file.patch?.slice(0, 950), file.previous_filename]);
   const truncated = files.length > 14 || relevant.length > patches.length ||
     relevant.some(({file}) => !file.patch || file.patch.length > 950);
-  const scope = {local, upstream: relevant.length - local, modules: [...changed].sort(), limited: files.length >= 300};
-  return {scope, sample: {paths: paths.filter(path => path === paths[0] || changed.has(roots.get(path))).slice(0, 14),
+  const scope = {local, tests, upstream: relevant.length - local, modules: [...changed].sort(), limited: files.length >= 300};
+  return {scope, sample: {paths: roots.slice(0, 14), testOnlyFiles: tests,
     files: files.slice(0, 14).map(file => file.filename), patches, truncated}};
 }
 
@@ -245,7 +261,10 @@ async function review({context, core, github, token}, infer = fetch, root = proc
   const checks = compare(selected, answers);
   for (const row of checks) {
     row.scope = scopes.get(row.owner);
-    if (row.scope?.local && row.reason === 'verified package') row.alert = 'Investigate local changes in restored package';
+    if (row.reason === 'verified package') {
+      if (row.scope?.local) row.alert = 'Investigate local changes in restored package';
+      else if (row.scope?.tests) row.alert = 'Investigate test changes in restored package';
+    }
     const from = comparisonBase(row);
     if (/^[a-f0-9]{40}$/.test(from))
       row.compareUrl = 'https://github.com/' + context.repo.owner + '/' + context.repo.repo + '/compare/' + from + '...' + context.sha;
@@ -257,7 +276,7 @@ async function review({context, core, github, token}, infer = fetch, root = proc
   for (const row of checks) {
     const scope = row.scope;
     const detail = scope ? ' · Project files in diff: ' + scope.local + ' local, ' + scope.upstream +
-      ' upstream' + (scope.limited ? ' (GitHub file limit)' : '') : '';
+      ' upstream, ' + scope.tests + ' test-only' + (scope.limited ? ' (GitHub file limit)' : '') : '';
     const text = row.owner + ' · InspectCode ' + row.inspect + ' · Qodana ' + row.qodana + ' · ' + row.verdict + detail + (row.alert ? ' · ' + row.alert : '');
     summary.addRaw(text + (row.compareUrl ? ' · [Review diff](' + row.compareUrl + ')' : ''), true);
     if (row.alert || row.verdict.startsWith('Investigate')) core.notice(text);

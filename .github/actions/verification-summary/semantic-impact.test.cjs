@@ -498,12 +498,27 @@ test('impact samples follow indirect dependencies, prefer local moves and bound 
   const files = Array.from({length: 299}, (_, i) => ({filename: 'src/Shared/' + i + '.cs', patch: 'x'.repeat(1000)}));
   files.push({filename: 'src/Other/File.cs', previous_filename: 'src/Consumer/File.cs'});
   const {scope, sample} = reviewDiff(graph, consumer.id, files);
-  assert.deepEqual(scope, {local: 1, upstream: 299, modules: [consumer.id, producer.id], limited: true});
+  assert.deepEqual(scope, {local: 1, tests: 0, upstream: 299, modules: [consumer.id, producer.id], limited: true});
   assert.equal(sample.patches[0][2], 'src/Consumer/File.cs');
   assert.equal(sample.patches[1][1].length, 950);
   assert.equal(sample.patches.length, 3);
   assert.equal(sample.files.length, 14);
   assert.equal(sample.truncated, true);
+});
+
+// #703. The Print engine is pinned outside src. Shared fixtures invalidate tests, not source inspections.
+test('impact review recognizes shared inputs, renamed pins and test-only changes', () => {
+  const {reviewDiff} = require('../../../scripts/impact-review.cjs');
+  const graph = [{...producer, inputs: ['samples', 'external/PeachPDF', 'tests/ProducerFixtures']},
+    {...consumer, dependencies: [producer.id], inputs: ['samples/revision.epub', 'tests/Fixtures', 'build/test-host']}];
+  const files = ['samples/revision.epub', 'external/PeachPDF-copy', 'tests/Fixtures/Book.cs',
+    'tests/Consumer/Case.cs', 'tests/ProducerFixtures/Case.cs', 'build/test-host/Props.targets'].map(filename => ({filename}));
+  files.push({filename: 'external/new', previous_filename: 'external/PeachPDF'});
+  const {scope, sample} = reviewDiff(graph, consumer.id, files);
+  assert.deepEqual(scope, {local: 1, tests: 3, upstream: 1, modules: [consumer.id, producer.id], limited: false});
+  assert.equal(sample.testOnlyFiles, 3);
+  assert.deepEqual(sample.patches.map(([name]) => name), ['samples/revision.epub', 'external/new']);
+  assert.equal(reviewDiff(graph, producer.id, files).scope.local, 2);
 });
 
 // #703, run 2742. Preserve the independent evidence when GitHub Models supplies an invalid envelope.
@@ -522,7 +537,7 @@ test('a local edit in a fully restored package still triggers a notice without a
   let requests = 0;
   const repos = {compareCommitsWithBasehead() {
     requests++;
-    return {data: {files: [{filename: 'src/Consumer/New.cs', patch: 'private text'}]}};
+    return {data: {files: [{filename: 'src/Consumer/New.cs', patch: 'private text'}, {filename: 'tests/Shared/Test.csproj'}]}};
   }};
   await review({context, core: {summary, notice: text => notices.push(text)}, github: {rest: {repos}}},
     async () => new Response('not JSON'), root);
@@ -532,6 +547,8 @@ test('a local edit in a fully restored package still triggers a notice without a
   const {impactReview, cacheRates} = JSON.parse(evidence);
   assert.equal(impactReview.checks.find(row => row.owner === consumer.id).scope.local, 1);
   assert.ok(notices.some(text => text.includes('Investigate local changes')));
+  assert.ok(notices.some(text => text.includes('Investigate test changes')));
+  assert.equal(impactReview.checks.find(row => row.owner === producer.id).scope.tests, 1);
   assert.equal(cacheRates.build.reused, 2);
 });
 
