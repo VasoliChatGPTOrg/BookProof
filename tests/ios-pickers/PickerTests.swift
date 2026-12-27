@@ -20,13 +20,22 @@ final class PickerTests: XCTestCase {
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 180), "The check of the files did not finish")
     }
 
-    /// The picker can hide the extension and name only the file, and it can start in a folder other than the one of the export.
+    // #575, #691. In Checks 2739 Save used On My iPhone but Open started inside
+    // its empty BookProof folder and Recents contained no entries. Files can hide .epub.
     private func exportedBook() -> XCUIElement {
-        let book = app.cells.matching(NSPredicate(format: "label CONTAINS[c] 'epub' OR label BEGINSWITH[c] 'revision.edited'")).firstMatch
-        if !book.waitForExistence(timeout: 30) {
-            let recents = app.buttons["Recents"]
-            if recents.exists && recents.isHittable { recents.tap() }
+        let name = NSPredicate(format: "label BEGINSWITH[c] 'revision.edited'")
+        let book = app.descendants(matching: .any).matching(name).firstMatch
+        if book.waitForExistence(timeout: 15) { return book }
+
+        let folder = app.navigationBars.buttons.matching(NSPredicate(format: "label BEGINSWITH 'BookProof,'")).firstMatch
+        let back = app.buttons["DOC.navBarButton.backInHistory"]
+        if folder.exists && back.exists && back.isHittable && back.isEnabled {
+            back.tap()
+            if book.waitForExistence(timeout: 15) { return book }
         }
+
+        let recents = app.buttons["Recents"]
+        if recents.exists && recents.isHittable { recents.tap() }
         return book
     }
 
