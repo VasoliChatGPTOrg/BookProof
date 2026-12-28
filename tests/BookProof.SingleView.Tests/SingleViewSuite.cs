@@ -262,12 +262,12 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
                     "Dictionary Lookup was exposed in " + workspace );
             }
 
-            // #647 and #653. The Reading page must retain its other five groups in order
+            // #647, #653 and #709. The Reading page must retain its other five groups in V18 order
             // without an empty dictionary group taking space when no provider is installed.
             var reading = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Reading ) );
             var strip = ( RibbonStrip ) reading.Content!;
             var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-            Assert.True( captions.SequenceEqual( [ ReadingText.RibbonNavigation, ReadingText.RibbonChapters, ControlsText.Typography, ReadingText.RibbonFlow, ReadingText.RibbonSourcePages ] ),
+            Assert.True( captions.SequenceEqual( [ ReadingText.RibbonNavigation, ReadingText.RibbonChapters, ReadingText.RibbonFlow, ControlsText.Typography, ReadingText.RibbonSourcePages ] ),
                 "The edition without Lexicon did not retain exactly the five Reading groups" );
         }
         finally

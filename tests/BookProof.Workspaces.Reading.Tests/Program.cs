@@ -10,7 +10,7 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
     new( WorkspaceKind.Reading, WorkMode.Edit, StudioRibbonTab.Reading,
         [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ], [], EditingArrangement.Reading ) )
 {
-    // #647 and #441. GuiSuite.ReadingRibbons still exercises the real controls and narrow layouts.
+    // #647, #441 and #709. Flow precedes Typography in V18, with the same scale and leading fields.
     [ Fact ]
     public void ReadingAndAnnotationsKeepTheirOrderedGroups()
     {
@@ -19,7 +19,7 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         { Page: { Tab: StudioRibbonTab.Annotations, Order: 130 } } ] );
         Assert.Equal( "RibbonReading", pages[ 0 ].Page.Title() );
         Assert.Equal( "RibbonAnnotations", pages[ 1 ].Page.Title() );
-        Ordered( pages[ 0 ], "navigation", "chapters", "typography", "flow", "source-pages" );
+        Ordered( pages[ 0 ], "navigation", "chapters", "flow", "typography", "source-pages" );
         Ordered( pages[ 1 ], "text-marks", "draw", "ink", "colors", "margins", "review-marks" );
     }
 
@@ -33,7 +33,7 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         {
             Items: [ RibbonCheckBox { Id: "toggle-page-markers" }, RibbonRow { Items: [ .., RibbonButton { Id: "reading-break-at-pages", Checkable: true } ] } ]
         } ] );
-        Assert.True( reading.Sections[ 2 ].Create().Items is [ RibbonColumn, RibbonColumn
+        Assert.True( reading.Sections[ 3 ].Create().Items is [ RibbonColumn, RibbonColumn
         {
             Items: [ RibbonField { Kind: RibbonFieldKind.ReadingScale }, RibbonField { Kind: RibbonFieldKind.ReadingLeading } ]
         }, RibbonColumn ] );

@@ -23,13 +23,13 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
         Assert.Equal( [ "en-Home", "en-Styles", "en-Design", "en-Insert" ], ribbons.Select( ribbon => ribbon.Page.Title() ) );
     }
 
-    // #239 and #647 (8891740c). Narrow-width priorities do not determine placement.
+    // #239, #647 and #709. V18 puts Library before Optimization without changing narrow-width priorities.
     [ Fact ]
     public void AllNineteenGroupsRetainPlacementAndRefreshCaptions()
     {
         var ribbons = TranslatedPages();
         Groups( ribbons[ 0 ], [ "clipboard", "font", "paragraph", "structure", "active-style", "typography" ], [ 2, 0, 0, 2, 0, 4 ] );
-        Groups( ribbons[ 1 ], [ "gallery", "definitions", "optimization", "library" ], [ 0, 1, 0, 4 ] );
+        Groups( ribbons[ 1 ], [ "gallery", "definitions", "library", "optimization" ], [ 0, 1, 4, 0 ] );
         Groups( ribbons[ 2 ], [ "themes", "colors", "apply", "original", "definitions", "library" ], [ 0, 0, 0, 2, 1, 3 ] );
         Groups( ribbons[ 3 ], [ "content", "structure", "links" ], [ 1, 1, 2 ] );
     }

@@ -2,7 +2,7 @@ using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Reading;
 
-/// <summary>Reading and Annotations keep their V17 group order and narrow-window priorities (#441).</summary>
+/// <summary>V18 puts flow before typography and retains the narrow-window priorities (#441, #709).</summary>
 internal static class ReadingRibbon
 {
     internal static WorkspaceRibbon Create( Func<string, string> text )
@@ -11,8 +11,8 @@ internal static class ReadingRibbon
         return new( new( tab, 120, () => text( "RibbonReading" ) ),
             new RibbonSection( tab, "navigation", 10, Navigation ),
             new RibbonSection( tab, "chapters", 20, Chapters ),
-            new RibbonSection( tab, "typography", 30, Typography ),
-            new RibbonSection( tab, "flow", 40, Flow ),
+            new RibbonSection( tab, "flow", 30, Flow ),
+            new RibbonSection( tab, "typography", 40, Typography ),
             new RibbonSection( tab, "source-pages", 50, SourcePages ) );
 
         RibbonGroupContent Navigation() => WithMainAction( text( "RibbonNavigation" ),

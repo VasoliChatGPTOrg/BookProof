@@ -86,8 +86,8 @@ internal static class EditRibbon
         return new( new( tab, 20, () => text( "Styles" ) ),
             Gallery( tab, "gallery", EditRibbonField.Styles, () => text( "RibbonStyleGallery" ) ),
             new RibbonSection( tab, "definitions", 20, Definitions ),
-            new RibbonSection( tab, "optimization", 30, Optimization ),
-            new RibbonSection( tab, "library", 40, StylesLibrary ) );
+            new RibbonSection( tab, "library", 30, StylesLibrary ),
+            new RibbonSection( tab, "optimization", 40, Optimization ) );
 
         RibbonGroupContent Definitions() => tools.Group( "RibbonDefinitions",
             1,
