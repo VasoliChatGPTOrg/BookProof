@@ -9,6 +9,36 @@ public sealed partial class ShellChecks
 {
     private const int MaximumTabStops = 900;
 
+    // #709. V18 region navigation follows the native Tab order in both directions without visiting hidden panes.
+    [ AvaloniaFact( DisplayName = "F6 cycles through visible shell regions without changing the active book" ) ]
+    public void CycleShellRegions()
+    {
+        var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
+        Execute( studio, "mode-edit", "view-code" );
+        studio.UpdateLayout();
+        var side = studio.State.ActiveSide;
+        var status = studio.ValidationStatus.GetVisualAncestors().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
+        Find<Button>( studio, "StudioApplicationMenu" ).Focus( NavigationMethod.Tab );
+        Move( studio.LeftHost );
+        Move( studio.DocumentHost );
+        Move( studio.InspectorHost );
+        Move( status );
+        Move( studio.Ribbon );
+        Move( status, RawInputModifiers.Shift );
+        studio.InspectorHost.IsVisible = false;
+        Move( studio.DocumentHost, RawInputModifiers.Shift );
+        Move( status );
+        Assert.Equal( side, studio.State.ActiveSide );
+        studio.CloseTestSession();
+        return;
+
+        void Move( Control target, RawInputModifiers modifiers = RawInputModifiers.None )
+        {
+            KeyStroke( studio, Key.F6, modifiers, PhysicalKey.F6, null );
+            Assert.True( target.IsKeyboardFocusWithin, target.Name ?? target.GetType().Name );
+        }
+    }
+
     [ AvaloniaFact( DisplayName = "Tab reaches the ribbon with the window chrome, documents and status in reading order with a visible focus indicator, and Ctrl+Tab leaves Code" ) ]
     public void TabReachesRibbonWithWindowChrome()
     {
