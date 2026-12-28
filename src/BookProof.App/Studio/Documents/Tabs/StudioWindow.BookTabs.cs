@@ -65,29 +65,39 @@ public sealed partial class StudioWindow
             DismissBook( tab );
             return Task.CompletedTask;
         } );
-        var menu = RibbonRenderer.CommandMenu( BookTabActions( side ), () => _closed );
-        menu.Opening += ( _, e ) =>
-        {
-            if ( _closed || !BookTabs.Items.Contains( tab ) || Session.BookFor( side ) is null )
-            {
-                e.Cancel = true;
-                return;
-            }
-
-            BookTabs.SelectedItem = tab;
-            // A closing menu gives the focus back. The editor of the other side would take its book back with it (#709).
-            tab.Focus();
-        };
+        WeakReference<Book>? requested = null;
+        var menu = RibbonRenderer.CommandMenu( BookTabActions( side ), TargetUnavailable, SelectTarget );
         var dismiss = new MenuItem
         {
             Header = DocumentSurfacesText.CloseCurrentDocumentTab,
             Tag = DocumentTabCommands.Close
         };
-        dismiss.Click += ( _, _ ) => DismissBook( tab );
+        dismiss.Click += ( _, _ ) =>
+        {
+            if ( !TargetUnavailable() )
+            {
+                DismissBook( tab );
+            }
+        };
         menu.Opening += ( _, _ ) => dismiss.IsVisible = CanDismissBook;
         menu.Items.Add( dismiss );
         tab.ContextMenu = menu;
         return tab;
+
+        bool SelectTarget()
+        {
+            if ( _closed || !BookTabs.Items.Contains( tab ) || Session.BookFor( side ) is not { } book )
+                return false;
+
+            requested = new( book );
+            BookTabs.SelectedItem = tab;
+            // Closing the menu should return focus to this book instead of reactivating the previous editor.
+            tab.Focus();
+            return true;
+        }
+
+        bool TargetUnavailable() => _closed || !tab.IsSelected || State.ActiveSide != side || requested is null
+            || !requested.TryGetTarget( out var target ) || !ReferenceEquals( target, Session.BookFor( side ) );
     }
 
     private IEnumerable<( string Id, string Header )?> BookTabActions( BookSide side )

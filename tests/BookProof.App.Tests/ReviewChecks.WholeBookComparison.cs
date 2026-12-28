@@ -77,6 +77,12 @@ public sealed partial class ReviewChecks
         Assert.Contains( "workspace-reading", revision );
         Assert.Contains( "workspace-print", revision );
 
+        // #709. A delayed event from the other book must not dismiss its tab or redirect a command.
+        original[ DocumentTabCommands.Close ].RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        Settle( studio );
+        Assert.Equal( 2, studio.BookTabs.ItemCount );
+        Assert.Equal( BookSide.Revision, studio.State.ActiveSide );
+
         // #709. V18 closes the tab, never the source or any of its chapter drafts.
         var history = studio.Session.HistoryCount;
         var source = studio.Session.Project.After;
@@ -117,6 +123,12 @@ public sealed partial class ReviewChecks
             var items = menu.Items.OfType<MenuItem>().ToDictionary( item => ( string ) item.Tag!, StringComparer.Ordinal );
             Assert.Equal( DocumentSurfacesText.CloseCurrentDocumentTab, items[ DocumentTabCommands.Close ].Header as string );
             Assert.DoesNotContain( "close-project", items );
+            foreach ( var ( id, item ) in items )
+            {
+                var reason = studio.CommandUnavailable( id );
+                Assert.Equal( reason is null, item.IsEnabled );
+                Assert.Equal( reason, ToolTip.GetTip( item ) as string );
+            }
             return items;
         }
     }
@@ -155,15 +167,21 @@ public sealed partial class ReviewChecks
     public void BookTabIdentityFollowsReplacement()
     {
         var studio = OpenComparison( NavigationBook(), NavigationBook() );
+        var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
+        var previous = RequestedMenu( tab ).Items.OfType<MenuItem>().Single( item => Equals( item.Tag, DocumentTabCommands.Close ) );
         var original = Sample( "original.html" );
         Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-        var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
         var title = UiText.Format( DocumentSurfacesText.BookTabIdentity, ControlsText.Original, original.Name );
         Assert.Equal( title, AutomationProperties.GetName( tab ) );
         Assert.Equal( title, ToolTip.GetTip( tab ) as string );
 
         studio.ActivateBookSource( BookSide.Original, original.Documents[ 0 ].Path );
         Assert.True( tab.IsSelected );
+        // #709. A replaced book can reuse its tab but must not inherit a pending close request.
+        previous.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        Settle( studio );
+        Assert.True( tab.IsSelected );
+        Assert.Equal( 2, studio.BookTabs.ItemCount );
         Assert.Equal( DocumentSurfacesText.ActiveDocumentHelpPrefix + DocumentSurfacesText.ReadOnlyTabHelp, AutomationProperties.GetHelpText( tab ) );
         studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
         Assert.False( tab.IsSelected );

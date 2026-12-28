@@ -134,7 +134,10 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
     /// A context menu of registered commands for the target a list has selected; an empty entry separates groups. Each item
     /// runs its command and reads the command's availability, with the reason as its tooltip, when the menu is requested.
     /// </summary>
-    public ContextMenu CommandMenu( IEnumerable<( string Id, string Header )?> entries, Func<bool> closed )
+    public ContextMenu CommandMenu( IEnumerable<( string Id, string Header )?> entries, Func<bool> closed ) => CommandMenu( entries, closed, null );
+
+    /// <summary>Resolve the requested target before evaluating its commands. Recheck the target when an item is invoked.</summary>
+    public ContextMenu CommandMenu( IEnumerable<( string Id, string Header )?> entries, Func<bool> closed, Func<bool>? selectTarget )
     {
         var menu = new ContextMenu();
         foreach ( var entry in entries )
@@ -160,8 +163,15 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
             menu.Items.Add( item );
         }
 
-        menu.Opening += ( _, _ ) =>
+        menu.Opening += ( _, e ) =>
         {
+            // #709. Right-clicking an inactive tab changes which book owns these commands.
+            if ( selectTarget?.Invoke() is false || closed() )
+            {
+                e.Cancel = true;
+                return;
+            }
+
             foreach ( var item in menu.Items.OfType<MenuItem>() )
             {
                 ToolTip.SetTip( item, ReadAvailability( item ) );
