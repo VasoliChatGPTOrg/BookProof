@@ -5,6 +5,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.Ribbon.Rendering;
 using IconPath = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
@@ -171,6 +172,16 @@ internal sealed class GuiCaptureReport
                 [ "overlaps" ] = null,
                 [ "empty" ] = ShowsNothing( control )
             };
+            // #709. Captions change across locales and unrelated controls also carry tags. Only report registered placements.
+            if ( control.Tag is string id && control.GetVisualAncestors().OfType<StudioWindow>().FirstOrDefault() is { } studio &&
+                studio.Commands.TryGetValue( id, out var placements ) && placements.Contains( control ) )
+            {
+                node[ "commandId" ] = id;
+                if ( control.GetVisualAncestors().OfType<RibbonGroup>().FirstOrDefault() is { } group )
+                {
+                    node[ "ribbonGroup" ] = group.Label;
+                }
+            }
             if ( Checked( control ) is { } isChecked )
             {
                 node[ "checked" ] = isChecked;

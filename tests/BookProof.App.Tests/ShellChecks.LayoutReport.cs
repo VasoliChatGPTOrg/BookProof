@@ -2,12 +2,33 @@ using System.Text.Json.Nodes;
 using Avalonia.Automation;
 using Avalonia.Layout;
 using SkiaSharp;
+using Vipl.BookProof.Ribbon.Rendering;
 using IconPath = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
+    // #709. Compare the V18 inventory by routed command even if a caption changes or two buttons share a label.
+    [ AvaloniaFact( DisplayName = "Capture trees distinguish live ribbon commands from unrelated tags" ) ]
+    public void ReportRibbonPlacements()
+    {
+        var studio = OpenDemoDesign();
+        ResizeStudio( studio, 1680 );
+        SelectRibbonPage( studio, StudioRibbonTab.Format );
+        var button = studio.Commands[ "bold" ].OfType<Button>().First( item => item.IsEffectivelyVisible && item.GetVisualAncestors().Contains( studio.Ribbon ) );
+        var group = button.GetVisualAncestors().OfType<RibbonGroup>().First();
+        var name = AutomationProperties.GetName( button );
+        studio.Ribbon.Tag = button.Tag;
+        var controls = GuiCaptureReport.Describe( studio );
+        var command = Assert.Single( controls, item => item?[ "commandId" ]?.GetValue<string>() == "bold" && item[ "ribbonGroup" ] is not null );
+        Assert.Equal( group.Label, command![ "ribbonGroup" ]!.GetValue<string>() );
+        Assert.Equal( name, command[ "automationName" ]?.GetValue<string>() );
+        var header = Assert.Single( controls, item => item?[ "name" ]?.GetValue<string>() == "StudioRibbon" );
+        Assert.Null( header![ "commandId" ] );
+        studio.CloseTestSession();
+    }
+
     [ AvaloniaFact( DisplayName = "The layout report flags a clipped command and an unnamed input but accepts scrolled and labeled content" ) ]
     public void LayoutReportFlagsClippedCommand()
     {
