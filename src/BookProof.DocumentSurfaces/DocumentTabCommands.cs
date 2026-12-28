@@ -29,6 +29,8 @@ public sealed class DocumentTabCommands( Func<DocumentSurfacesSession?> current,
         _ => throw new ArgumentOutOfRangeException( nameof( id ) )
     };
 
+    public Func<Action?> BookDismissal { private get; init; } = () => null;
+
     private DocumentLocation? Active => pdfFocused() ? null : current()?.Active;
 
     public void Register<T>( CommandRegistry<T> router, Func<int, Task> adjacent, Func<DocumentLocation, int, Task> move,
@@ -40,10 +42,21 @@ public sealed class DocumentTabCommands( Func<DocumentSurfacesSession?> current,
             router.Register( Next, () => adjacent( 1 ), SwitchUnavailable );
             router.Register( Left, () => OnActive( tab => move( tab, - 1 ) ), () => MoveUnavailable( - 1 ) );
             router.Register( Right, () => OnActive( tab => move( tab, 1 ) ), () => MoveUnavailable( 1 ) );
-            router.Register( Close, () => OnActive( close ), () => Active is null ? text( "SelectAnOpenBookDocumentToClose" ) : null );
+            router.Register( Close, CloseTab, () => Active is null && BookDismissal() is null ? text( "SelectAnOpenBookDocumentToClose" ) : null );
             router.Register( Pin, () => OnActive( pin ), () => Active is null ? text( "SelectAnOpenBookDocumentToReorder" ) : null );
         } );
         return;
+
+        Task CloseTab()
+        {
+            if ( Active is { } tab )
+                return close( tab );
+            if ( BookDismissal() is { } dismiss )
+            {
+                dismiss();
+            }
+            return Task.CompletedTask;
+        }
 
         Task OnActive( Func<DocumentLocation, Task> action ) => Active is { } tab ? action( tab ) : Task.CompletedTask;
     }

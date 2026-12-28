@@ -12,7 +12,10 @@ public sealed partial class StudioWindow
 
     private void RegisterDocumentTabCommands()
     {
-        DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused || BooksOnly, UiText.Lookup );
+        DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused || BooksOnly, UiText.Lookup )
+        {
+            BookDismissal = ActiveBookDismissal
+        };
         commands.Register( _commandRouter, TabActions.SelectAdjacentDocumentTabAsync, MoveDocumentTabAsync, CloseDocumentTabAsync, TabActions.ToggleDocumentTabPinAsync );
     }
 

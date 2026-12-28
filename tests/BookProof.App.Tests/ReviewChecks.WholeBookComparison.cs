@@ -68,6 +68,21 @@ public sealed partial class ReviewChecks
         Assert.Equal( ShellText.SaveProjectAs, revision[ "save-project-as" ].Header as string );
         Assert.Contains( "workspace-reading", revision );
         Assert.Contains( "workspace-print", revision );
+
+        // #709. V18 closes the tab, never the source or any of its chapter drafts.
+        var history = studio.Session.HistoryCount;
+        var source = studio.Session.Project.After;
+        studio.Answers.CloseDocument = _ => throw new InvalidOperationException( "A book tab must not close a chapter" );
+        revision[ DocumentTabCommands.Close ].RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        Settle( studio );
+        Assert.True( studio.BookTabs is { ItemCount: 1, SelectedItem: TabItem { Tag: BookSide.Original } } );
+        Assert.NotNull( studio.CommandUnavailable( DocumentTabCommands.Close ) );
+        Assert.Same( source, studio.Session.Project.After );
+        studio.ActivateBookSource( BookSide.Revision, buffer.Path );
+        Settle( studio );
+        Assert.True( studio.BookTabs is { ItemCount: 2, SelectedItem: TabItem { Tag: BookSide.Revision } } );
+        Assert.Equal( history, studio.Session.HistoryCount );
+        Assert.Same( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) );
         Assert.Equal( draft, buffer.Draft );
         Assert.NotNull( buffer.Error );
         return;
@@ -92,10 +107,38 @@ public sealed partial class ReviewChecks
             Assert.True( opened );
             Assert.Equal( side, studio.State.ActiveSide );
             var items = menu.Items.OfType<MenuItem>().ToDictionary( item => ( string ) item.Tag!, StringComparer.Ordinal );
-            Assert.DoesNotContain( "close-document", items );
+            Assert.Equal( DocumentSurfacesText.CloseCurrentDocumentTab, items[ DocumentTabCommands.Close ].Header as string );
             Assert.DoesNotContain( "close-project", items );
             return items;
         }
+    }
+
+    // #709. Exercise both the pointer affordance and the platform shortcut on the same comparison.
+    [ AvaloniaFact( DisplayName = "Comparison tab buttons and the close shortcut preserve both sources and refuse the last tab" ) ]
+    public void DismissComparisonTabs()
+    {
+        var studio = OpenComparison( NavigationBook(), NavigationBook() );
+        var original = studio.Session.Project.Before;
+        var tab = studio.BookTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
+        var close = CloseButton( tab );
+        Assert.True( close.IsEffectivelyVisible );
+        Assert.False( string.IsNullOrWhiteSpace( AutomationProperties.GetName( close ) ) );
+        close.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Settle( studio );
+        var remaining = Assert.Single( studio.BookTabs.Items.OfType<TabItem>() );
+        Assert.False( CloseButton( remaining ).IsVisible );
+        Assert.Same( original, studio.Session.Project.Before );
+        studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
+        Settle( studio );
+        var restored = Assert.IsType<TabItem>( studio.BookTabs.SelectedItem );
+        Assert.True( restored.Tag is BookSide.Original && restored.Focus() );
+        KeyStroke( studio, Key.W, CommandKey, PhysicalKey.W, "w" );
+        Pump( studio.WhenIdleAsync() );
+        Assert.Same( remaining, Assert.Single( studio.BookTabs.Items.OfType<TabItem>() ) );
+        Assert.Same( original, studio.Session.Project.Before );
+        return;
+
+        static Button CloseButton( TabItem item ) => item.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "CloseDocumentButton" );
     }
 
     // #709. Replacing the original keeps the same side in the strip. Both the tooltip and the

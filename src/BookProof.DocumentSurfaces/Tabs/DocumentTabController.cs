@@ -136,6 +136,15 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         };
         tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = CanChangeTabs;
         AttachDocumentTabOrdering( tab, location );
+        AttachCloseButton( tab, button =>
+        {
+            AutomationProperties.SetName( button, ControlsText.Format( DocumentSurfacesText.CloseDocument2, location.Side, location.Path ) );
+            ToolTip.SetTip( button, ControlsText.Format( DocumentSurfacesText.Close, location.Path ) );
+        }, () => CloseDocumentTabAsync( location ) );
+    }
+
+    public void AttachCloseButton( TabItem tab, Action<Button> configure, Func<Task> close )
+    {
         Button? closeButton = null;
         tab.TemplateApplied += ( _, e ) =>
         {
@@ -147,8 +156,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
             if ( closeButton is not { } button )
                 return;
             button.Content = Glyph( "close" );
-            AutomationProperties.SetName( button, ControlsText.Format( DocumentSurfacesText.CloseDocument2, location.Side, location.Path ) );
-            ToolTip.SetTip( button, ControlsText.Format( DocumentSurfacesText.Close, location.Path ) );
+            configure( button );
             button.Click += CloseButtonClicked;
         };
         return;
@@ -156,7 +164,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         void CloseButtonClicked( object? sender, RoutedEventArgs args )
         {
             args.Handled = true;
-            Events.Start( () => CloseDocumentTabAsync( location ) );
+            Events.Start( close );
         }
     }
 

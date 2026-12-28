@@ -510,7 +510,12 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
         {
             var count = 1;
             var pdf = false;
-            DocumentTabCommands commands = new( () => view, () => count, () => pdf, key => "sr " + key );
+            // #709. Only an explicit book target can dismiss a tab when there is no chapter target.
+            Action? dismiss = null;
+            DocumentTabCommands commands = new( () => view, () => count, () => pdf, key => "sr " + key )
+            {
+                BookDismissal = () => dismiss
+            };
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             List<int> directions = [];
             List<DocumentLocation> closed = [];
@@ -534,10 +539,16 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
             pdf = true;
             Assert.Equal( "sr SelectAnOpenBookDocumentToReorder", await router.ExecuteAsync( "pin-document-tab" ) );
             Assert.Equal( "sr SelectAnOpenBookDocumentToClose", await router.ExecuteAsync( "close-document" ) );
+            var dismissed = 0;
+            dismiss = () => dismissed ++;
+            Assert.Null( await router.ExecuteAsync( "close-document" ) );
+            Assert.Equal( 1, dismissed );
+            Assert.Empty( closed );
             pdf = false;
             Assert.True( await router.ExecuteAsync( "pin-document-tab" ) is null && pinned.Single() == Second );
             state.ActivePath = Third.Path;
             Assert.True( await router.ExecuteAsync( "close-document" ) is null && closed.Single() == Third );
+            Assert.Equal( 1, dismissed );
             view.Dispose();
             Assert.Equal( "sr WorkspaceNotIncluded", router.Unavailable( "next-document-tab" ) );
             Assert.True( view.Reorder( Second, 1, true, () => Assert.Fail() ) is null );
