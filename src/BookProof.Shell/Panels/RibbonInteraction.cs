@@ -42,8 +42,37 @@ public sealed class RibbonInteraction( Control owner, Grid shell, TabControl rib
             ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, id ) && available( item ) );
     }
 
+    // #709. Keep native arrow movement between tabs. Wrap only at the visible ends of the current header.
+    private void NavigateHeader( object? sender, KeyEventArgs e )
+    {
+        if ( e.KeyModifiers != KeyModifiers.None || e.Key is not ( Key.Home or Key.End or Key.Left or Key.Right ) ||
+            e.Source is not TabItem header || !ribbon.Items.Contains( header ) )
+            return;
+
+        var tabs = ribbon.Items.OfType<TabItem>().Where( tab => tab.IsEffectivelyVisible && tab.IsEffectivelyEnabled ).ToArray();
+        if ( tabs.Length == 0 )
+            return;
+
+        var forward = ( e.Key == Key.Right ) != ( ribbon.FlowDirection == FlowDirection.RightToLeft );
+        var target = e.Key switch
+        {
+            Key.Home => tabs[ 0 ],
+            Key.End => tabs[ ^ 1 ],
+            _ when forward && header == tabs[ ^ 1 ] => tabs[ 0 ],
+            _ when !forward && header == tabs[ 0 ] => tabs[ ^ 1 ],
+            _ => null
+        };
+        if ( target is null )
+            return;
+
+        e.Handled = true;
+        ribbon.SelectedItem = target;
+        target.Focus( NavigationMethod.Directional );
+    }
+
     public void Attach( Action selected )
     {
+        ribbon.AddHandler( InputElement.KeyDownEvent, NavigateHeader, RoutingStrategies.Tunnel );
         ribbon.SelectionChanged += ( _, e ) =>
         {
             if ( !ReferenceEquals( e.Source, ribbon ) )

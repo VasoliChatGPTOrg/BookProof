@@ -171,6 +171,37 @@ public sealed partial class ShellChecks
         static string Name( Control control ) => $"{control.GetType().Name} {control.Name ?? AutomationProperties.GetName( control )}".Trim();
     }
 
+    // #709. V18 includes contextual tabs in the current header and leaves overflow choices under More tabs.
+    [ AvaloniaFact( DisplayName = "Ribbon keyboard boundaries follow the visible tabs after a resize" ) ]
+    public void RibbonKeyboardBoundaries()
+    {
+        var studio = OpenContextRibbonBook();
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Cell", 1 );
+        var caret = code.CaretOffset;
+        var source = SelectRibbonPage( studio, StudioRibbonTab.Source );
+        Assert.True( source.Focus( NavigationMethod.Tab ) );
+        Move( Key.Right, PhysicalKey.ArrowRight, true );
+        Move( Key.Left, PhysicalKey.ArrowLeft, false );
+        studio.Width = 980;
+        studio.UpdateLayout();
+        Move( Key.Home, PhysicalKey.Home, true );
+        Move( Key.End, PhysicalKey.End, false );
+        Assert.Equal( caret, code.CaretOffset );
+        studio.CloseTestSession();
+        return;
+
+        void Move( Key key, PhysicalKey physical, bool first )
+        {
+            var visible = studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsEffectivelyVisible && tab.IsEffectivelyEnabled ).ToArray();
+            Assert.True( visible.Length > 1 );
+            var target = first ? visible[ 0 ] : visible[ ^ 1 ];
+            KeyStroke( studio, key, RawInputModifiers.None, physical, null );
+            studio.UpdateLayout();
+            Assert.Same( target, studio.Ribbon.SelectedItem );
+            Assert.Same( target, Focused() );
+        }
+    }
+
     [ AvaloniaFact( DisplayName = "Document tabs switch with the command key and Page Up or Page Down, ribbon tabs with arrow keys, and ribbon menus open and close from the keyboard" ) ]
     public void DocumentTabsSwitchWithCommandKey()
     {
