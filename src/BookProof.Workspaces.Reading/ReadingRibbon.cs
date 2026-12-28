@@ -15,18 +15,17 @@ internal static class ReadingRibbon
             new RibbonSection( tab, "typography", 40, Typography ),
             new RibbonSection( tab, "source-pages", 50, SourcePages ) );
 
-        RibbonGroupContent Navigation() => WithMainAction( text( "RibbonNavigation" ),
-            "reading-clean",
-            text( "RibbonCleanScreen" ),
-            "fit-width",
-            new RibbonRow( Icon( "toggle-panel:book", text( "Contents" ), "tree" ),
-                Icon( "focus-find", text( "FindInEPUB" ), "search" ),
-                Icon( "read-first", text( "ReadFirst" ), "first" ),
-                Icon( "read-last", text( "ReadLast" ), "last" ) ),
-            new RibbonRow( Icon( "read-previous-screen", text( "ReadPreviousScreen" ), "chevron-up" ),
-                Icon( "read-next-screen", text( "ReadNextScreen" ), "chevron-down" ),
-                Icon( "read-previous-chapter", text( "ReadPreviousChapter" ), "previous" ),
-                Icon( "read-next-chapter", text( "ReadNextChapter" ), "next" ) ) );
+        RibbonGroupContent Navigation() => new( text( "RibbonNavigation" ),
+            0,
+            new RibbonButton( "reading-clean", text( "RibbonCleanScreen" ), "fit-width", RibbonCommandSize.Large ),
+            new RibbonColumn( new RibbonRow( Icon( "toggle-panel:book", text( "Contents" ), "tree" ),
+                    Icon( "focus-find", text( "FindInEPUB" ), "search" ),
+                    Icon( "read-first", text( "ReadFirst" ), "first" ),
+                    Icon( "read-last", text( "ReadLast" ), "last" ) ),
+                new RibbonRow( Icon( "read-previous-screen", text( "ReadPreviousScreen" ), "chevron-up" ),
+                    Icon( "read-next-screen", text( "ReadNextScreen" ), "chevron-down" ),
+                    Icon( "read-previous-chapter", text( "ReadPreviousChapter" ), "previous" ),
+                    Icon( "read-next-chapter", text( "ReadNextChapter" ), "next" ) ) ) );
 
         RibbonGroupContent Chapters() => new( text( "RibbonChapters" ),
             2,
@@ -67,20 +66,19 @@ internal static class ReadingRibbon
         return new( new( tab, 130, () => text( "RibbonAnnotations" ) ),
             new RibbonSection( tab, "text-marks", 10, Marks ),
             new RibbonSection( tab, "draw", 20, Draw ),
-            new RibbonSection( tab, "ink", 25, Ink ),
-            new RibbonSection( tab, "colors", 30, Colors ),
+            new RibbonSection( tab, "ink", 30, Ink ),
             new RibbonSection( tab, "margins", 40, Margins ),
             new RibbonSection( tab, "review-marks", 50, Review ) );
 
-        RibbonGroupContent Marks() => WithMainAction( text( "RibbonTextMarks" ),
-            "annotate-note",
-            text( "RibbonAnnotationNote" ),
-            "comment",
-            new RibbonRow( Icon( "annotate-highlight", text( "RibbonHighlightText" ), "highlight" ),
-                Icon( "annotate-underline", text( "RibbonUnderlineText" ), "underline" ) ),
-            new RibbonRow( Icon( "panel-annotations", text( "RibbonAnnotations" ), "list" ),
-                Icon( "annotation-edit", text( "RibbonEditAnnotation" ), "edit" ),
-                Icon( "annotation-remove", text( "RibbonRemoveAnnotation" ), "trash" ) ) );
+        RibbonGroupContent Marks() => new( text( "RibbonTextMarks" ),
+            0,
+            new RibbonButton( "annotate-note", text( "RibbonAnnotationNote" ), "comment", RibbonCommandSize.Large ),
+            new RibbonColumn( new RibbonRow( Icon( "annotate-highlight", text( "RibbonHighlightText" ), "highlight" ),
+                    Icon( "annotate-underline", text( "RibbonUnderlineText" ), "underline" ) ),
+                new RibbonRow( Icon( "panel-annotations", text( "RibbonAnnotations" ), "list" ),
+                    Icon( "annotation-edit", text( "RibbonEditAnnotation" ), "edit" ),
+                    Icon( "annotation-remove", text( "RibbonRemoveAnnotation" ), "trash" ) ) ),
+            new RibbonField( RibbonFieldKind.AnnotationColors ) );
 
         RibbonGroupContent Draw() => ToolGrid( text( "RibbonDraw" ),
             1,
@@ -94,8 +92,6 @@ internal static class ReadingRibbon
             new RibbonColumn( new RibbonField( RibbonFieldKind.InkColors ),
                 new RibbonRow( new RibbonField( RibbonFieldKind.InkWidth ), Icon( "ink-settings", text( "InkSettings" ), "palette" ) ) ) );
 
-        RibbonGroupContent Colors() => new( text( "AnnotationColor" ), 2, new RibbonField( RibbonFieldKind.AnnotationColors ) );
-
         RibbonGroupContent Margins() => new( text( "RibbonMargins" ),
             1,
             new RibbonColumn( new RibbonField( RibbonFieldKind.AnnotationMarginSide ), new RibbonField( RibbonFieldKind.AnnotationMarginWidth ) ) );
@@ -106,9 +102,6 @@ internal static class ReadingRibbon
                 Icon( "undo", text( "Undo" ), "undo" ) ),
             Bookmarks( text ) );
     }
-
-    private static RibbonGroupContent WithMainAction( string caption, string id, string label, string icon, RibbonRow first, RibbonRow second ) =>
-        new( caption, 0, new RibbonButton( id, label, icon, RibbonCommandSize.Large ), new RibbonColumn( first, second ) );
 
     private static RibbonGroupContent ToolGrid( string caption, int priority, RibbonRow first, RibbonRow second ) =>
         new( caption, priority, new RibbonColumn( first, second ) );

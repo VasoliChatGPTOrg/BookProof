@@ -20,7 +20,7 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         Assert.Equal( "RibbonReading", pages[ 0 ].Page.Title() );
         Assert.Equal( "RibbonAnnotations", pages[ 1 ].Page.Title() );
         Ordered( pages[ 0 ], "navigation", "chapters", "flow", "typography", "source-pages" );
-        Ordered( pages[ 1 ], "text-marks", "draw", "ink", "colors", "margins", "review-marks" );
+        Ordered( pages[ 1 ], "text-marks", "draw", "ink", "margins", "review-marks" );
     }
 
     // #671 and #441. Standalone Reading omits the dictionary group and retains its fields. #434: the V17 mock-up has the toggle that breaks the columns at source
@@ -58,6 +58,8 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
     public void AnnotationToolsKeepToggleAndMarginPairs()
     {
         var marks = Pages()[ 1 ];
+        // #709. Text swatches belong to text marks, separate from the drawing palette.
+        Assert.True( marks.Sections[ 0 ].Create().Items is [ RibbonButton { Id: "annotate-note" }, RibbonColumn, RibbonField { Kind: RibbonFieldKind.AnnotationColors } ] );
         Assert.True( marks.Sections[ 1 ].Create().Items is [ RibbonColumn
         {
             Items: [
@@ -68,7 +70,7 @@ public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(
         {
             Items: [ RibbonField { Kind: RibbonFieldKind.InkColors }, RibbonRow { Items: [ RibbonField { Kind: RibbonFieldKind.InkWidth }, RibbonButton { Id: "ink-settings" } ] } ]
         } ] );
-        Assert.True( marks.Sections[ 4 ].Create().Items is [ RibbonColumn
+        Assert.True( marks.Sections[ 3 ].Create().Items is [ RibbonColumn
         {
             Items: [ RibbonField { Kind: RibbonFieldKind.AnnotationMarginSide }, RibbonField { Kind: RibbonFieldKind.AnnotationMarginWidth } ]
         } ] );
