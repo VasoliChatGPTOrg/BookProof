@@ -12,6 +12,15 @@ public sealed class SemanticImpactTests
     // #703. Only an independent type declaration is eligible for name-based filtering.
     [ Theory ]
     [ InlineData( "namespace A; public class Extra {}", "Extra" ) ]
+    [ InlineData( "namespace A; public sealed record Extra(int Id);", "Extra" ) ]
+    [ InlineData( "namespace A; public sealed record class Extra(int Id);", "Extra" ) ]
+    [ InlineData( "namespace A; public record Extra(int Id);", null ) ]
+    [ InlineData( "namespace A; public readonly record struct Extra(int Id);", null ) ]
+    [ InlineData( "namespace A; public sealed partial record Extra(int Id);", null ) ]
+    [ InlineData( "namespace A; public sealed record Extra(int Id) : Parent;", null ) ]
+    [ InlineData( "namespace A; public sealed record Extra([property: Flag] int Id);", null ) ]
+    [ InlineData( "namespace A; public sealed record Extra(int Id) { public int Read() => Id; }", null ) ]
+    [ InlineData( "namespace A; public sealed record Extra(int Id)", null ) ]
     [ InlineData( "namespace A; public static class Extra {}", null ) ]
     [ InlineData( "namespace A; public partial class Extra {}", null ) ]
     [ InlineData( "namespace A; public class Extra : Base {}", null ) ]
@@ -215,13 +224,15 @@ public sealed class SemanticImpactTests
     }
 
     // #703. Compare reuse with a clean consumer build, including a default embedded in the caller's IL.
-    [ Fact ]
-    public void ReusableConsumerMatchesCleanBuildUntilAnImportedDefaultChanges()
+    [ Theory ]
+    [ InlineData( "namespace Api; public class Extra {}" ) ]
+    [ InlineData( "namespace Api; public sealed record Extra(int Id);" ) ]
+    public void ReusableConsumerMatchesCleanBuildUntilAnImportedDefaultChanges( string declaration )
     {
         var cancellation = TestContext.Current.CancellationToken;
         var core = MetadataReference.CreateFromFile( CoreLibraryPath );
         var options = new CSharpCompilationOptions( OutputKind.DynamicallyLinkedLibrary, deterministic: true );
-        var addition = CSharpSyntaxTree.ParseText( "namespace Api; public class Extra {}", cancellationToken: cancellation );
+        var addition = CSharpSyntaxTree.ParseText( declaration, cancellationToken: cancellation );
         Assert.Equal( "Extra", BindingSurface.StandaloneClass( addition ) );
 
         var reused = BuildConsumer( 1, 1 );

@@ -67,6 +67,18 @@ an immutable digest for the scanner image. Missing registry evidence forces a sc
 Every twentieth run forces fresh analysis on selected workers. Clean rebuilds bypass the cache. Runtime tests,
 cleanup, compilation, CodeQL, integration and package verification keep their existing scope.
 
+### Additions to an existing namespace
+
+The worker can rebind an unchanged consumer when the only upstream contract changes are
+new files declaring standalone classes in namespaces already present in the producer.
+This includes a sealed positional record class such as `public sealed record PageId(int Value);`.
+Its declaration must have a parameter list and end with a semicolon. Record structs,
+partial declarations, base lists, attributes and record bodies require fresh analysis.
+The producer still builds. A consumer that mentions the new name anywhere in its compiler
+inputs cannot use this shortcut, even through an unchanged intermediate package.
+Existing files, configuration, tool checks, archive verification and package tests
+keep their usual requirements.
+
 ## Advisory review
 
 After module jobs finish, the composition step randomly samples up to three decisions including both reused

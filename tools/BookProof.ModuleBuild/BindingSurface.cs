@@ -13,13 +13,20 @@ internal sealed record BindingSurface( string Configuration, Dictionary<string, 
     {
         var root = tree.GetCompilationUnitRoot();
         if ( root.ContainsDirectives || root.AttributeLists.Count != 0 || root.Usings.Any( item => item.GlobalKeyword.IsKind( SyntaxKind.GlobalKeyword ) )
-            || root.Members is not [ BaseNamespaceDeclarationSyntax { Members: [ ClassDeclarationSyntax type ] } ]
+            || root.Members is not [ BaseNamespaceDeclarationSyntax { Members: [ TypeDeclarationSyntax type ] } ]
             || type.Modifiers.Any( SyntaxKind.StaticKeyword ) || type.Modifiers.Any( SyntaxKind.PartialKeyword )
             || type.AttributeLists.Count != 0 || type.BaseList is not null || type.Identifier.ValueText.EndsWith( "Attribute", StringComparison.Ordinal ) )
             return null;
 
-        return type.Identifier.ValueText;
+        return type is ClassDeclarationSyntax || IsDataRecord( type ) ? type.Identifier.ValueText : null;
     }
+
+    // #703. The synthesized members of a sealed positional record belong to that type alone.
+    private static bool IsDataRecord( TypeDeclarationSyntax type ) =>
+        type is RecordDeclarationSyntax { ParameterList: not null } record && record.IsKind( SyntaxKind.RecordDeclaration )
+        && record.Modifiers.Any( SyntaxKind.SealedKeyword ) && record.SemicolonToken.IsKind( SyntaxKind.SemicolonToken )
+        && record.OpenBraceToken.IsKind( SyntaxKind.None ) && !record.ContainsDiagnostics
+        && !record.DescendantNodes().OfType<AttributeListSyntax>().Any();
 
     internal static BindingSurface? Capture( string directory, Module module )
     {
