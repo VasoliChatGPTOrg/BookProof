@@ -25,22 +25,30 @@ public static class FingerGestures
         Settle( window );
     }
 
-    /// <summary>Taps until the platform takes two taps for one gesture.</summary>
+    /// <summary>
+    /// Taps until the platform takes two taps for one gesture. A failure names each press, because run 2863 failed here once (#675) and neither
+    /// repeated nor crowded runs did it again.
+    /// </summary>
     public static void DoubleTap( Window window, Point point )
     {
         var taken = false;
+        List<string> presses = [];
+        window.AddHandler( InputElement.PointerPressedEvent, Press, RoutingStrategies.Tunnel, true );
         window.AddHandler( InputElement.DoubleTappedEvent, Notice, RoutingStrategies.Bubble, true );
         for ( var tap = 0; tap < MostTaps && !taken; tap ++ )
         {
             window.TouchEnd( window.TouchBegin( point ), point );
         }
+        window.RemoveHandler( InputElement.PointerPressedEvent, Press );
         window.RemoveHandler( InputElement.DoubleTappedEvent, Notice );
         if ( !taken )
         {
-            throw new TimeoutException( "The platform took no two taps for a double tap." );
+            throw new TimeoutException( $"The platform took no two taps for a double tap at {point}: {string.Join( "; ", presses )}" );
         }
         Settle( window );
         return;
+
+        void Press( object? sender, PointerPressedEventArgs e ) => presses.Add( $"{e.Source?.GetType().Name} count {e.ClickCount} at {e.Timestamp} ms" );
 
         void Notice( object? sender, TappedEventArgs e ) => taken = true;
     }
