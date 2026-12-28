@@ -77,6 +77,25 @@ public sealed partial class ReferenceChecks
         Assert.True( ReferenceEquals( loading, ViewOf<ZoteroLibraryDialog>( dialog ).Loading ) && studio.Session.Project.Citations.Items.IsEmpty );
     } );
 
+    // #387. A text box reports its unchanged text once more after the picker opens. That used to start the library again: it could cancel the
+    // collections, or show the first page over the one that Load more had just added.
+    [ AvaloniaFact( DisplayName = "An unchanged Zotero search does not replace the page or the collections being read" ) ]
+    public void UnchangedZoteroSearch() => ZoteroPickerTest( ( _, _, dialog ) =>
+    {
+        var view = ViewOf<ZoteroLibraryDialog>( dialog );
+        var search = Find<TextBox>( dialog, "ZoteroLibrarySearch" );
+        Assert.True( Find<ComboBox>( dialog, "ZoteroLibraryCollection" ).ItemCount > 1 );
+        Find<Button>( dialog, "ZoteroLibraryMore" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        var loading = view.Loading;
+        search.RaiseEvent( new TextChangedEventArgs( TextBox.TextChangedEvent ) );
+        Assert.Same( loading, view.Loading );
+        WaitForUi( () => view.Loading.IsCompleted );
+        Assert.Equal( 2 * ReferenceQuery.MaximumPage, Find<ListBox>( dialog, "ZoteroLibraryRecords" ).ItemCount );
+        search.Text = "Kritik";
+        Dispatcher.UIThread.RunJobs();
+        Assert.NotSame( loading, view.Loading );
+    } );
+
     // Issue #387: the citation picker searches and browses the connected Zotero library; this protects paging, telling
     // editions apart, kept choices across searches, offline reuse of what was read and a single Undo step.
     [ AvaloniaFact( DisplayName = "Zotero library searches and pages real records, tells editions apart, keeps chosen records across searches, works offline from what it read and adds them in one Undo step" ) ]

@@ -24,6 +24,7 @@ public sealed class ZoteroLibraryDialog : DialogView
     private readonly ZoteroLibraryResults _results = new();
     // Session: kept, the dialog is modal and cancels it when it closes.
     private readonly LatestOperation _requests = new();
+    private string _searched = "";
     private bool _showing;
     private bool _pending;
     private bool _disposed;
@@ -59,7 +60,7 @@ public sealed class ZoteroLibraryDialog : DialogView
 
         _library.SelectionChanged += ( _, _ ) => Loading = ChangeLibraryAsync();
         _collection.SelectionChanged += ( _, _ ) => Load( false, false );
-        _search.TextChanged += ( _, _ ) => Load( true, false );
+        _search.TextChanged += ( _, _ ) => SearchChanged();
         _records.SelectionChanged += ( _, _ ) => Choose();
         Opened += ( _, _ ) => Loading = ChangeLibraryAsync();
         Update();
@@ -107,6 +108,16 @@ public sealed class ZoteroLibraryDialog : DialogView
         _collection.SelectedIndex = 0;
         _showing = false;
         await LoadAsync( false, 0, token );
+    }
+
+    /// <summary>A text box also reports its first, unchanged text after it opens. That report must not replace the read in progress.</summary>
+    private void SearchChanged()
+    {
+        var text = _search.Text ?? "";
+        if ( text == _searched )
+            return;
+        _searched = text;
+        Load( true, false );
     }
 
     private void Load( bool typed, bool append )
