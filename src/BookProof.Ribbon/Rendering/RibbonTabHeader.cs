@@ -25,6 +25,7 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
     private TabItem[] _contextTabs = [];
     private readonly Button _tabOverflow = new();
     private readonly Dictionary<TabItem, double> _tabWidths = [];
+    private Thickness _tabPadding;
     private readonly SuppressionScope _fittingHeader = new();
 
     public IReadOnlyList<TabItem> ContextTabs => _contextTabs;
@@ -151,7 +152,7 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
         var fallback = Math.Max( identity, 120 ) + Math.Max( actions, OperatingSystem.IsMacOS() ? 82 : 180 )
             + ( title ? StudioLayout.Number( "Ribbon.HeaderMinimumTitle" ) : 0 );
         var titleMargin = StudioLayout.Metric<Thickness>( "Title.Margin" );
-        var headerMargin = StudioLayout.Metric<Thickness>( "Ribbon.HeaderMargin" );
+        var headerMargin = StudioLayout.Metric<Thickness>( "Ribbon.HeaderMargin", ribbon );
         var measured = identity + actions + save.DesiredSize.Width +
             titleMargin.Left + titleMargin.Right + headerMargin.Left + headerMargin.Right + StudioLayout.Number( "Title.ColumnGap" )
             + ( title ? StudioLayout.Number( "Ribbon.HeaderMinimumTitleText" ) : 0 );
@@ -185,6 +186,16 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
             return;
         using ( _fittingHeader.Enter() )
         {
+            // #709. A per-window density change can shrink a tab. SizeChanged only records growth.
+            var padding = StudioLayout.Metric<Thickness>( "Ribbon.TabPadding", ribbon );
+            if ( padding != _tabPadding )
+            {
+                foreach ( var tab in _tabWidths.Keys.ToArray() )
+                {
+                    ForgetWidth( tab );
+                }
+                _tabPadding = padding;
+            }
             var available = availableWidth();
             var budget = Math.Max( 0, available - RibbonChromeWidth() );
             foreach ( var hidden in ribbon.Items.OfType<TabItem>().Where( tab => !Available( tab ) ) )
@@ -199,7 +210,7 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
                 text.FlowDirection = ribbon.FlowDirection;
                 text.Measure( Size.Infinity );
                 tab.SizeChanged += TabSizeChanged;
-                _tabWidths[ tab ] = Math.Ceiling( text.DesiredSize.Width + StudioLayout.Metric<Thickness>( "Ribbon.TabPadding" ).Left * 2 + 5 );
+                _tabWidths[ tab ] = Math.Ceiling( text.DesiredSize.Width + padding.Left + padding.Right + 5 );
             }
             bool Shown( TabItem tab ) => Placed( tab ) || ReferenceEquals( ribbon.SelectedItem, tab );
             var total = tabs.Where( Shown ).Sum( tab => _tabWidths[ tab ] );

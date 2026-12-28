@@ -83,7 +83,7 @@
     <Thickness x:Key="Studio.Layout.Dock.Title.Margin">0,0,6,0</Thickness>
     <x:Double x:Key="Studio.Layout.Dock.Menu.FontSize">14</x:Double>
     <Thickness x:Key="Studio.Layout.Dock.Menu.Padding">5,0</Thickness>
-    <x:String x:Key="Studio.Layout.Document.Rows">34,*,5,150</x:String>
+    <x:String x:Key="Studio.Layout.Document.Rows">32,*,5,150</x:String>
     <x:Double x:Key="Studio.Layout.Dock.Menu.MinHeight">24</x:Double>
     <Thickness x:Key="Studio.Layout.BookTree.Margin">5</Thickness>
     <Thickness x:Key="Studio.Layout.LicenseText.Margin">12</Thickness>

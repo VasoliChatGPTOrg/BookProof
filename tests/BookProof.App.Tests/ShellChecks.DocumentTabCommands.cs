@@ -19,6 +19,10 @@ public sealed partial class ShellChecks
             Assert.Same( book, studio.BookTabs.SelectedItem );
             Assert.Contains( StudioClasses.Draft, book.Classes );
             Assert.True( studio.BookTabs.IsEffectivelyVisible && studio.DocumentTabs.IsEffectivelyVisible );
+            // #709. The 2811 desktop control tree had 32 DIP tabs inside a 34 DIP row.
+            Assert.Equal( 32d, studio.BookTabs.Bounds.Height );
+            Assert.Equal( studio.BookTabs.Bounds.Height, studio.DocumentTabs.Bounds.Height );
+            Assert.True( book.Bounds.Height <= studio.BookTabs.Bounds.Height );
             Assert.Equal( studio.BookTabs.Bounds.Y, studio.DocumentTabs.Bounds.Y );
             Assert.True( studio.BookTabs.Bounds.Right <= studio.DocumentTabs.Bounds.Left );
             Assert.Equal( 2, studio.DocumentTabs.ItemCount );

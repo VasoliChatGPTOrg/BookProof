@@ -207,10 +207,14 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         {
             // #709, run 52205337800. Shell owns the document rows and enlarges the tab strip on touch screens.
             var rows = StudioLayout.Rows( "Document.Rows" );
-            Assert.True( rows.Count == 4 && rows[ 0 ].Height == new GridLength( 34 ) );
+            Assert.True( rows.Count == 4 && rows[ 0 ].Height == new GridLength( 32 ) );
+            Assert.Equal( new Thickness( 8, 4 ), StudioLayout.Metric<Thickness>( "Ribbon.TabPadding" ) );
+            Assert.Equal( new Thickness( 4, 0 ), StudioLayout.Metric<Thickness>( "Ribbon.HeaderMargin" ) );
             ResourceDictionary view = [];
             WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Tablet );
             Assert.Equal( "44,*,5,150", Value( "Document.Rows" ) );
+            Assert.Equal( new Thickness( 12, 6 ), Value( "Ribbon.TabPadding" ) );
+            Assert.Equal( new Thickness( 8, 0 ), Value( "Ribbon.HeaderMargin" ) );
             Assert.True( Value( "Command.MinHeight" ) is 40d && Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Shell.SingleToolPanel" ) is null );
             WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Phone );
             Assert.True( Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Workspace.PhoneMinimumWidth" ) is 320d && Value( "Shell.SingleToolPanel" ) is true );
