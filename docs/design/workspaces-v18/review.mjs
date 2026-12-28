@@ -128,6 +128,38 @@ try {
           assert(await lastChapter.evaluate(c=>c.getBoundingClientRect().bottom<=c.closest('.bp15-tree').getBoundingClientRect().bottom+1));
           await page.locator('.dock-body .bp15-tree').evaluate(t=>t.scrollTop=0);
         }
+        // #709. At 900 px the ribbon showed Source Serif 4 while the same paragraph inherited Georgia.
+        if(name==='Edit'){
+          const field=key=>page.locator('.ribbon-panel.current select[aria-label="Font '+key+'"]');
+          const inspector=page.locator('#inspect-content');
+          const checkFont=async(family,size)=>{
+            assert.equal(await field('family').inputValue(),family);
+            assert.equal(await field('size').inputValue(),size);
+            const values=await inspector.locator('.property-row span:last-child').allTextContents();
+            assert.deepEqual(values.slice(1,3),[family,size]);
+          };
+          const paragraphs=page.locator('#editor-page > p');
+          await checkFont('Georgia','17 px');
+          await field('family').selectOption('Arial');
+          await field('size').selectOption('14 pt');
+          await checkFont('Arial','14 pt');
+          await click('.inspector-tabs [data-name="CSS"]');
+          assert.match(await inspector.innerText(),/font-family: Arial;/);
+          await click('.inspector-tabs [data-name="Text"]');
+          await paragraphs.nth(1).click();
+          await checkFont('Georgia','17 px');
+          await field('size').selectOption('10 pt');
+          await paragraphs.first().click();
+          await click('.tabs [data-tab="Home"]');
+          await click('.tabs [data-tab="Format"]');
+          await checkFont('Arial','14 pt');
+          await click('.ribbon-panel.current [data-action=clear-format]');
+          await checkFont('Georgia','17 px');
+          await paragraphs.nth(1).click();
+          await checkFont('Georgia','10 pt');
+          await click('.ribbon-panel.current [data-action=clear-format]');
+          await paragraphs.first().click();
+        }
         await snap(name);
         for(const tab of ['Home',...tabs,'View']){
           const selector='.tabs [data-tab="'+tab+'"]';
