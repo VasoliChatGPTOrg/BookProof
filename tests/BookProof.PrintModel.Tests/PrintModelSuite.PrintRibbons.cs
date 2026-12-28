@@ -12,6 +12,11 @@ public sealed partial class PrintModelSuite
         Assert.Equal( [ PrintRibbonSection.Preflight, PrintRibbonSection.Range, PrintRibbonSection.Sheet, PrintRibbonSection.Preview, PrintRibbonSection.Output ],
             output.Sections.Select( group => group.Section ) );
         Assert.Equal( [ 3, 1, 1, 2, 0 ], output.Sections.Select( group => group.Priority ) );
+        var preview = output.Sections.Single( section => section.Section == PrintRibbonSection.Preview );
+        Assert.Empty( preview.Large );
+        Assert.All( preview.Placements, item => Assert.Equal( PrintRibbonSize.Icon, item.Size ) );
+        Assert.Equal( [ "print-view-logical", "print-view-sheet", "print-fit-page" ], preview.Rows[ 0 ].Select( item => item.Command ) );
+        Assert.Equal( [ "print-previous-page", "print-next-page", "print-inspector" ], preview.Rows[ 1 ].Select( item => item.Command ) );
     }
 
     // Issue #442 (five print ribbons built from the canonical typed registry, fixed compact grids, direct access to common

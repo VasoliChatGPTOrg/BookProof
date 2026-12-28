@@ -242,8 +242,8 @@ public static class PrintRibbons
                     [ Small( "print-sections" ) ] ),
                 Section( PrintRibbonSection.Binding, 1, [], [ Field( "print-binding-edge" ) ], [ Field( "print-gutter" ) ] ),
                 Section( PrintRibbonSection.Columns, 1, [], [ Field( "print-columns" ) ], [ Field( "print-column-gap" ) ] ),
-                Section( PrintRibbonSection.Preview, 2, [], Icons( "print-view-single", "print-view-facing", "print-view-multiple", "print-fit-page" ),
-                    Icons( "print-previous-page", "print-next-page", "print-actual-size", "print-margin-guides" ) ),
+                Preview( 2, [ "print-view-single", "print-view-facing", "print-view-multiple", "print-fit-page" ],
+                    [ "print-previous-page", "print-next-page", "print-actual-size", "print-margin-guides" ] ),
                 Section( PrintRibbonSection.Settings, 3, [], [ Small( "print-page-offsets" ) ], [ Small( "print-inspector" ) ] )
         ] ),
         new( PrintSettingGroup.Typography,
@@ -256,7 +256,7 @@ public static class PrintRibbons
                 Section( PrintRibbonSection.TextFlow, 1, [], [ Small( "print-hyphenation" ), Small( "print-keep-with-next" ) ],
                     [ Small( "print-keep-together" ), Icon( "print-break-long-words" ), Icon( "print-widows-orphans" ) ] ),
                 Section( PrintRibbonSection.Css, 2, [ Large( "print-css" ) ], [ Small( "print-source-styles" ) ], Icons( "print-filter-styles", "print-css-rules" ) ),
-                Section( PrintRibbonSection.Preview, 3, [], Icons( "print-compare", "print-inspector" ), Icons( "print-fit-page", "print-margin-guides" ) )
+                Preview( 3, [ "print-compare", "print-inspector" ], [ "print-fit-page", "print-margin-guides" ] )
         ] ),
         new( PrintSettingGroup.Preparation,
             [
@@ -280,7 +280,7 @@ public static class PrintRibbons
                 Section( PrintRibbonSection.Contents, 0, [ Large( "print-contents" ) ], [ Field( "print-toc-placement" ) ], [ Small( "print-toc-detection" ), Icon( "print-index" ) ] ),
                 Section( PrintRibbonSection.Running, 1, [], [ Field( "print-header" ), Small( "print-running-templates" ) ],
                     [ Field( "print-footer" ), Icon( "print-page-numbering" ), Icon( "print-footnotes" ) ] ),
-                Section( PrintRibbonSection.Preview, 2, [], Icons( "print-previous-page", "print-next-page", "print-fit-page" ), Icons( "print-inspector", "print-compare" ) )
+                Preview( 2, [ "print-previous-page", "print-next-page", "print-fit-page" ], [ "print-inspector", "print-compare" ] )
         ] ),
         new( PrintSettingGroup.Output,
             [
@@ -292,8 +292,8 @@ public static class PrintRibbons
                     [ Large( "print-sheet-size" ) ],
                     [ Field( "print-imposition" ), Field( "print-duplex" ) ],
                     [ Field( "print-sheet-orientation" ), Icon( "print-sheet-settings" ), Icon( "print-printer-offsets" ) ] ),
-                Section( PrintRibbonSection.Preview, 2, [], Icons( "print-view-logical", "print-view-sheet", "print-fit-page" ),
-                    Icons( "print-previous-page", "print-next-page", "print-inspector" ) ),
+                Preview( 2, [ "print-view-logical", "print-view-sheet", "print-fit-page" ],
+                    [ "print-previous-page", "print-next-page", "print-inspector" ] ),
                 Section( PrintRibbonSection.Output, 0, [ Large( "print-document" ), Large( "print-export-pdf" ) ], [ Field( "print-pdf-format" ) ],
                     [ Small( "print-pdf-options" ), Icon( "print-profile-export" ) ] )
         ] )
@@ -326,6 +326,9 @@ public static class PrintRibbons
     private static PrintRibbonBinding Shows( string id, PrintPreviewCommand preview ) => new( id, PreviewIssue, PrintRibbonAction.Preview, Preview: preview );
 
     private static PrintRibbonBinding Writes( string id, int issue, PrintOutputCommand output ) => new( id, issue, PrintRibbonAction.Output, Output: output );
+
+    private static PrintRibbonGroupLayout Preview( int priority, string[] first, string[] second ) =>
+        Section( PrintRibbonSection.Preview, priority, [], Icons( first ), Icons( second ) );
 
     private static PrintRibbonGroupLayout Section( PrintRibbonSection section, int priority, PrintRibbonPlacement[] large, params PrintRibbonPlacement[][] rows ) =>
         new( section, priority, [ .. large ], [ .. rows.Select( row => row.ToImmutableArray() ) ] );
