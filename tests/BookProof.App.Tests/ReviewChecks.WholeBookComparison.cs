@@ -60,10 +60,9 @@ public sealed partial class ReviewChecks
         Assert.DoesNotContain( "workspace-print", original );
         Assert.DoesNotContain( "workspace-reading", original );
         Assert.Equal( ShellText.ProjectProperties, original[ "project-properties" ].Header as string );
-        Execute( studio, "next-document-tab" );
-        Assert.Equal( BookSide.Revision, studio.State.ActiveSide );
-        Execute( studio, "previous-document-tab" );
-        Assert.Equal( BookSide.Original, studio.State.ActiveSide );
+        // #709. Exercise the platform shortcut while the tab has focus after the menu closes.
+        SwitchBook( Key.PageDown, PhysicalKey.PageDown, BookSide.Revision );
+        SwitchBook( Key.PageUp, PhysicalKey.PageUp, BookSide.Original );
         var revision = OpenMenu( BookSide.Revision );
         Assert.Equal( ShellText.SaveProject, revision[ "save" ].Header as string );
         Assert.Equal( ShellText.SaveProjectAs, revision[ "save-project-as" ].Header as string );
@@ -72,6 +71,16 @@ public sealed partial class ReviewChecks
         Assert.Equal( draft, buffer.Draft );
         Assert.NotNull( buffer.Error );
         return;
+
+        void SwitchBook( Key key, PhysicalKey physical, BookSide expected )
+        {
+            KeyStroke( studio, key, CommandKey, physical, null );
+            Pump( studio.WhenIdleAsync() );
+            Assert.Equal( expected, studio.State.ActiveSide );
+            var tab = Assert.IsType<TabItem>( studio.BookTabs.SelectedItem );
+            Assert.Equal( expected, Assert.IsType<BookSide>( tab.Tag ) );
+            Assert.True( tab.IsKeyboardFocusWithin );
+        }
 
         Dictionary<string, MenuItem> OpenMenu( BookSide side )
         {

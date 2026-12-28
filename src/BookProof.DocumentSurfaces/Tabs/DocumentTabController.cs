@@ -69,7 +69,13 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         var target = tabs[ index ];
         if ( target.Tag is not DocumentLocation location )
         {
+            // #709. A keyboard menu must reopen on the new book. Leave focus in the editor when switching from there.
+            var follow = strip.IsKeyboardFocusWithin;
             strip.SelectedItem = target;
+            if ( follow )
+            {
+                target.Focus( NavigationMethod.Directional );
+            }
             return;
         }
 
