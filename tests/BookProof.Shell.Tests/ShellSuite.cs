@@ -244,7 +244,8 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         Assert.Null( router.Shortcut( help, true ) );
         Assert.Null( router.Shortcut( new KeyEventArgs
         {
-            Key = Key.F1, KeyModifiers = KeyModifiers.Shift
+            Key = Key.F1,
+            KeyModifiers = KeyModifiers.Shift
         } ) );
         catalog = [ new( "workspace-help", "Help", "Workspace", new( Key.F1 ) ) ];
         Assert.Equal( "workspace-help", router.Shortcut( help ) );

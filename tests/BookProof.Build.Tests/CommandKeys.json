@@ -907,6 +907,7 @@
         "BookProof.Ribbon/ContextRibbons.cs",
         "BookProof.Ribbon/Pages/ProofingRibbon.cs",
         "BookProof.Ribbon/Pages/ViewRibbon.cs",
+        "BookProof.Ribbon/Pages/WorkspaceTaskRibbons.cs",
         "BookProof.Ribbon/ReferencesRibbon.cs",
         "BookProof.Ribbon/RibbonContext.cs",
         "BookProof.Ribbon/RibbonContributions.cs",
