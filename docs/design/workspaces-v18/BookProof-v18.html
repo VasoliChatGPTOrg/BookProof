@@ -1606,6 +1606,7 @@ body .prototype-tools{overflow-x:auto;white-space:nowrap;gap:10px;scrollbar-widt
 #levels18 .level-default18{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0 8px}
 .rule18{display:grid;grid-template-columns:1fr auto;padding:5px 6px 5px 20px;gap:8px;align-items:start}
 .filter18{flex-wrap:wrap}
+#changed18:focus{outline:2px solid var(--focus18);outline-offset:2px}
 #tip18{z-index:2147483600;max-width:min(314px,90vw);padding:9px 12px;font-size:12px;overflow-wrap:anywhere}
 #tip18 div{margin-top:4px}
 #tip18 kbd,.switcher18 kbd,.object18 kbd{font:12px system-ui;color:var(--muted)}
@@ -3331,7 +3332,8 @@ function editPermissions18(program){
   const root=$('#levels18');
   const options=val=>['Allow','Ask','Never'].map(n=>`<option ${n===val?'selected':''}>${n}</option>`).join('');
   function render(){
-    const expanded=new Set($$('details[open]',root).map(x=>x.dataset.level));
+    const expanded=new Set($$('details[data-level][open]',root).map(x=>x.dataset.level));
+    const descriptions=new Set($$('.rule18 details[open]',root).map(x=>x.nextElementSibling.dataset.rule18));
     const q=$('#filter18').value.toLowerCase(),seen=$('#seen18').value,changed=$('#changed18').checked;
     root.replaceChildren();
     for(const level of Object.keys(access18)){
@@ -3344,7 +3346,7 @@ function editPermissions18(program){
       wrap.open=!!q||changed||expanded.has(level);
       wrap.innerHTML=`<summary>${esc(level)} <small>${rows.length} ${rows.length===1?"command":"commands"} · ${list.filter(modified).length} changed</small></summary>
         <label class="level-default18">${esc(level)} default<select data-rule18="" aria-label="${esc(level)} default">${options(draft.levels[level])}</select></label>`+
-        rows.map(c=>`<div class="rule18"><details><summary>${esc(c.label)} ${c.seen==='ai'?'<small>AI only</small>':''}</summary>
+        rows.map(c=>`<div class="rule18"><details ${descriptions.has(c.id)?"open":""}><summary>${esc(c.label)} ${c.seen==='ai'?'<small>AI only</small>':''}</summary>
         <small>${esc(c.id)} · ${esc(c.params||'Current book')} · ${c.undo?'Undo available':'No undo'}<br>${esc(c.tip)}</small></details>
         <select aria-label="${esc(c.label)} permission" data-rule18="${esc(c.id)}"><option value="">Inherit (${draft.levels[level]})</option>${options(draft.commands[c.id])}</select></div>`).join('');
       root.append(wrap);
@@ -3355,7 +3357,8 @@ function editPermissions18(program){
         else if(e.target.value)draft.commands[id]=e.target.value;
         else delete draft.commands[id];
         render();
-        [...root.querySelectorAll('select')].find(x=>x.getAttribute('aria-label')===e.target.getAttribute('aria-label'))?.focus();
+        const replacement=$$('select',root).find(x=>x.dataset.rule18===id&&x.closest('[data-level]').dataset.level===level);
+        (replacement||$('#changed18')).focus();
       };
     }
     if(!root.childElementCount)root.textContent='No matching commands.';

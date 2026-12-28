@@ -222,7 +222,18 @@ try {
       await page.selectOption(level,'Never');
       assert.equal(await page.locator(level).inputValue(),'Never');
       await page.selectOption(level,'Ask');
-      await page.selectOption('[data-rule18="bookmark.start"]','Never');await click('#accept18');
+      // #709. Keep the command description expanded and recover focus when the last override disappears.
+      const bookmarkRule='[data-rule18="bookmark.start"]';
+      await click('.rule18 details summary');
+      await page.selectOption(bookmarkRule,'Never');
+      assert(await page.locator('.rule18 details').evaluate(el=>el.open));
+      await click('#changed18');
+      await page.focus(bookmarkRule);
+      await page.selectOption(bookmarkRule,'');
+      assert.equal(await focusedId(),'changed18');
+      assert.equal(await page.locator('.rule18').count(),0);
+      await key('Space');
+      await page.selectOption(bookmarkRule,'Never');await click('#accept18');
       await click('#run18');assert.match(await page.locator('#activity18').innerText(),/Denied by policy/);
       const activeBook=()=>page.locator('.book-strip [aria-selected=true]').innerText();
       const original=await activeBook();
