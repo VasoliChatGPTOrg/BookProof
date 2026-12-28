@@ -1,5 +1,4 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
-using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Accessibility.Tests;
 
@@ -17,7 +16,4 @@ public sealed class AccessibilityTests() : WorkspaceTests( new AccessibilityWork
         Panes = [ "module-structure", "validation" ]
     } )
 {
-    // #647. The saved module selection uses the stable ID even when the workspace label changes.
-    [ Fact ]
-    public void KeepsSelectionId() => AssertModuleId( "workspace.accessibility" );
 }

@@ -19,9 +19,9 @@ internal static class ReadingRibbon
             0,
             new RibbonButton( "reading-clean", text( "RibbonCleanScreen" ), "fit-width", RibbonCommandSize.Large ),
             new RibbonColumn( new RibbonRow( Icon( "toggle-panel:book", text( "Contents" ), "tree" ),
-                    Icon( "focus-find", text( "FindInEPUB" ), "search" ),
-                    Icon( "read-first", text( "ReadFirst" ), "first" ),
-                    Icon( "read-last", text( "ReadLast" ), "last" ) ),
+                Icon( "focus-find", text( "FindInEPUB" ), "search" ),
+                Icon( "read-first", text( "ReadFirst" ), "first" ),
+                Icon( "read-last", text( "ReadLast" ), "last" ) ),
                 new RibbonRow( Icon( "read-previous-screen", text( "ReadPreviousScreen" ), "chevron-up" ),
                     Icon( "read-next-screen", text( "ReadNextScreen" ), "chevron-down" ),
                     Icon( "read-previous-chapter", text( "ReadPreviousChapter" ), "previous" ),
@@ -63,6 +63,7 @@ internal static class ReadingRibbon
     internal static WorkspaceRibbon Annotations( Func<string, string> text )
     {
         const StudioRibbonTab tab = StudioRibbonTab.Annotations;
+        var tools = new RibbonTools( text );
         return new( new( tab, 130, () => text( "RibbonAnnotations" ) ),
             new RibbonSection( tab, "text-marks", 10, Marks ),
             new RibbonSection( tab, "draw", 20, Draw ),
@@ -70,15 +71,18 @@ internal static class ReadingRibbon
             new RibbonSection( tab, "margins", 40, Margins ),
             new RibbonSection( tab, "review-marks", 50, Review ) );
 
-        RibbonGroupContent Marks() => new( text( "RibbonTextMarks" ),
-            0,
-            new RibbonButton( "annotate-note", text( "RibbonAnnotationNote" ), "comment", RibbonCommandSize.Large ),
-            new RibbonColumn( new RibbonRow( Icon( "annotate-highlight", text( "RibbonHighlightText" ), "highlight" ),
-                    Icon( "annotate-underline", text( "RibbonUnderlineText" ), "underline" ) ),
-                new RibbonRow( Icon( "panel-annotations", text( "RibbonAnnotations" ), "list" ),
-                    Icon( "annotation-edit", text( "RibbonEditAnnotation" ), "edit" ),
-                    Icon( "annotation-remove", text( "RibbonRemoveAnnotation" ), "trash" ) ) ),
-            new RibbonField( RibbonFieldKind.AnnotationColors ) );
+        RibbonGroupContent Marks()
+        {
+            var markup = new RibbonRow( tools.Icon( "annotate-highlight", "RibbonHighlightText", "highlight" ),
+                tools.Icon( "annotate-underline", "RibbonUnderlineText", "underline" ) );
+            var actions = new RibbonRow( tools.Icon( "panel-annotations", "RibbonAnnotations", "list" ),
+                tools.Icon( "annotation-edit", "RibbonEditAnnotation", "edit" ),
+                tools.Icon( "annotation-remove", "RibbonRemoveAnnotation", "trash" ) );
+            return tools.Group( "RibbonTextMarks", 0,
+                tools.Large( "annotate-note", "RibbonAnnotationNote", "comment" ),
+                new RibbonColumn( markup, actions ),
+                new RibbonField( RibbonFieldKind.AnnotationColors ) );
+        }
 
         RibbonGroupContent Draw() => ToolGrid( text( "RibbonDraw" ),
             1,

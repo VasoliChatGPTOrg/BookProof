@@ -1,5 +1,4 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
-using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Styles.Tests;
 
@@ -11,7 +10,4 @@ public sealed class StylesTests() : WorkspaceTests( new StylesWorkspaceModule(),
         Panes = [ "styles", "module-style-inventory", "inspector" ]
     } )
 {
-    // #647. The saved module selection uses the stable ID even when the workspace label changes.
-    [ Fact ]
-    public void KeepsSelectionId() => AssertModuleId( "workspace.styles" );
 }

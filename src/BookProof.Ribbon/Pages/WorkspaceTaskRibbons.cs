@@ -8,15 +8,15 @@ internal static class WorkspaceTaskRibbons
         const StudioRibbonTab tab = StudioRibbonTab.Structure;
         var tools = new RibbonTools( text );
         return new( new( tab, 65, () => text( "Structure" ) ),
-            new RibbonSection( tab, "navigation", 10, Navigation ),
-            new RibbonSection( tab, "chapters", 20, Chapters ),
+            new RibbonSection( tab, "navigation", 10, TableOfContents ),
+            new RibbonSection( tab, "chapters", 20, OrganizeChapters ),
             new RibbonSection( tab, "semantics", 30, Semantics ) );
 
-        RibbonGroupContent Navigation() => tools.Group( "RibbonNavigation", 0,
+        RibbonGroupContent TableOfContents() => tools.Group( "RibbonNavigation", 0,
             tools.Large( "focus-book", "Contents", "tree" ),
             tools.Pair( ( "toc", "RibbonEditToc", "outline" ), ( "generate-toc", "RibbonGenerateToc", "refresh" ) ) );
 
-        RibbonGroupContent Chapters() => tools.Group( "RibbonChapters", 1,
+        RibbonGroupContent OrganizeChapters() => tools.Group( "RibbonChapters", 1,
             tools.Large( "file-add-document", "AddDocument", "plus" ),
             new RibbonColumn( tools.Icon( "file-move-up", "MoveTheSelectedDocumentEarlier", "previous" ),
                 tools.Icon( "file-move-down", "MoveTheSelectedDocumentLater", "next" ) ),

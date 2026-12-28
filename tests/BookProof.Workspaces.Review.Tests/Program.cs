@@ -1,5 +1,4 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
-using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Review.Tests;
 
@@ -16,7 +15,4 @@ public sealed class ReviewTests() : WorkspaceTests( new ReviewWorkspaceModule(),
         Panes = [ "book", "annotations", "issues" ]
     } )
 {
-    // #647. The saved module selection uses the stable ID even when the workspace label changes.
-    [ Fact ]
-    public void KeepsSelectionId() => AssertModuleId( "workspace.review" );
 }
