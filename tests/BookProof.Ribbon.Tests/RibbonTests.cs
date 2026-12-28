@@ -219,28 +219,23 @@ public sealed class RibbonTests
         locale = "sr";
         Assert.True( sharedTools.Pages.Select( page => ( page.Order, page.Title() ) ).SequenceEqual( [ ( 60, "sr/EPUB" ), ( 70, "sr/Review" ), ( 90, "sr/Validation" ), ( 110, "sr/View" ) ] ),
             "Shared checking and review pages resolve their headings in the current language and retain their header positions" );
-        var sourceGroups = sharedTools.Sections( StudioRibbonTab.Epub ).Select( section => section.Create() ).ToArray();
-        var checkingGroups = sharedTools.Sections( StudioRibbonTab.Validation ).Select( section => section.Create() ).ToArray();
-        Assert.True( sourceGroups.Select( group => group.Priority ).SequenceEqual( [ 1, 0, 1, 1, 0 ] )
-            && checkingGroups.Select( group => group.Priority ).SequenceEqual( [ 0, 0, 1 ] ),
-            "The EPUB and Validation pages retain their independent overflow priorities" );
-        Assert.True( sourceGroups[ 1 ].Items[ 0 ] is RibbonSplitButton { Id: "apply-drafts", Label: "sr/ApplyDrafts", Choices: [ ( _, "apply-selected-drafts" ), ( _, "apply-drafts" ) ] }, "Applying drafts keeps the primary action and both ordered scope choices" );
-        Assert.True( sourceGroups[ 4 ].Items[ 2 ] is RibbonColumn { Items: [ RibbonRow { Items: [ _, RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Icon, Label: "sr/CancelRunningValidation" } ] }, _ ] }
-            && checkingGroups[ 0 ].Items[ 1 ] is RibbonColumn { Items: [ RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Small, Label: "sr/Cancel" }, _ ] },
+        // #709. V18 moves Drafts, Issues and Panels. Check the overflow priority of each named group in display order.
+        var sourceGroups = Groups( StudioRibbonTab.Epub, ( "package", 1 ), ( "structure", 1 ), ( "source", 1 ), ( "drafts", 0 ), ( "validation", 0 ) );
+        var checkingGroups = Groups( StudioRibbonTab.Validation, ( "checks", 0 ), ( "findings", 0 ), ( "profiles", 1 ) );
+        Assert.True( sourceGroups[ "drafts" ].Items[ 0 ] is RibbonSplitButton { Id: "apply-drafts", Label: "sr/ApplyDrafts", Choices: [ ( _, "apply-selected-drafts" ), ( _, "apply-drafts" ) ] }, "Applying drafts keeps the primary action and both ordered scope choices" );
+        Assert.True( sourceGroups[ "validation" ].Items[ 2 ] is RibbonColumn { Items: [ RibbonRow { Items: [ _, RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Icon, Label: "sr/CancelRunningValidation" } ] }, _ ] }
+            && checkingGroups[ "checks" ].Items[ 1 ] is RibbonColumn { Items: [ RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Small, Label: "sr/Cancel" }, _ ] },
             "Both Cancel controls address one validation job with distinct accessible names" );
         // #647 and #649: the shared check page describes preflight using the same portable button contract as other commands.
-        Assert.True( checkingGroups[ 0 ].Items.Last() is RibbonColumn { Items: [ RibbonButton { Id: "print-preflight", Label: "sr/PrintCommandPreflight", Icon: "print-preflight", Size: RibbonCommandSize.Small } ] }, "Validation presents print preflight as a localized small command" );
-        var reviewTools = sharedTools.Sections( StudioRibbonTab.Proofing ).Select( section => section.Create() ).ToArray();
-        var viewTools = sharedTools.Sections( StudioRibbonTab.View ).Select( section => section.Create() ).ToArray();
-        Assert.True( reviewTools.Select( group => group.Priority ).SequenceEqual( [ 0, 1, 1, 0, 2, 0 ] )
-            && viewTools.Select( group => group.Priority ).SequenceEqual( [ 0, 1, 1, 0 ] ),
-            "Proofing keeps text cleanup lower priority than the dictionary and issue groups" );
+        Assert.True( checkingGroups[ "checks" ].Items.Last() is RibbonColumn { Items: [ RibbonButton { Id: "print-preflight", Label: "sr/PrintCommandPreflight", Icon: "print-preflight", Size: RibbonCommandSize.Small } ] }, "Validation presents print preflight as a localized small command" );
+        var reviewTools = Groups( StudioRibbonTab.Proofing, ( "proofing", 0 ), ( "issues", 0 ), ( "language", 1 ), ( "dictionaries", 0 ), ( "checks", 1 ), ( "cleanup", 2 ) );
+        var viewTools = Groups( StudioRibbonTab.View, ( "document", 0 ), ( "panels", 0 ), ( "display", 1 ), ( "appearance", 1 ) );
         // #653 (763ea6c1). The host projects installed dictionaries each time the group is built.
-        Assert.True( reviewTools[ 3 ].Items.Single() is RibbonColumn { Items: [ _, RibbonRow { Items: [ RibbonControl<ProofingRibbonField> { Placement: ProofingRibbonField.Dictionaries }, _ ] } ] },
+        Assert.True( reviewTools[ "dictionaries" ].Items.Single() is RibbonColumn { Items: [ _, RibbonRow { Items: [ RibbonControl<ProofingRibbonField> { Placement: ProofingRibbonField.Dictionaries }, _ ] } ] },
             "The proofing dictionary menu still accepts installed lookup commands" );
         // #647 (3e8a4855) and #239. The two panel rows and the More menu toggle the same
         // eight targets. Only the Search and Source captions differ in the menu.
-        var panelItems = viewTools.Last().Items;
+        var panelItems = viewTools[ "panels" ].Items;
         var rows = ( ( RibbonColumn ) panelItems[ 0 ] ).Items.Cast<RibbonRow>().ToArray();
         var icons = rows.SelectMany( row => row.Items ).Cast<RibbonButton>().ToArray();
         var panelChoices = ( ( RibbonChoiceMenu ) panelItems[ 1 ] ).Choices;
@@ -255,6 +250,13 @@ public sealed class RibbonTests
             && icons[ 5 ].Label == "sr/RibbonSourceEditor"
             && panelChoices[ 5 ].Label == "sr/Source", "Short menu captions preserve the longer accessible names of the Search and Source buttons" );
         return;
+
+        Dictionary<string, RibbonGroupContent> Groups( StudioRibbonTab tab, params ( string Id, int Priority )[] expected )
+        {
+            var groups = sharedTools.Sections( tab ).Select( section => ( section.Id, Content: section.Create() ) ).ToArray();
+            Assert.Equal( expected, groups.Select( group => ( group.Id, group.Content.Priority ) ) );
+            return groups.ToDictionary( group => group.Id, group => group.Content, StringComparer.Ordinal );
+        }
 
         string Translate( string key ) => $"{locale}/{key}";
     }
