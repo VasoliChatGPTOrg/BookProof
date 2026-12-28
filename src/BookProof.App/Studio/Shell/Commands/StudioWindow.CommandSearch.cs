@@ -2,7 +2,12 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SearchEverywhereWorkflow PlaceSearch => field ??= new( new FindHost( this ), _runtime.PlaceSearch.HasPlaces ? _runtime.PlaceSearch.FindAsync : null, _runtime.PlaceSearch.Categories );
+    private SearchEverywhereWorkflow PlaceSearch => field ??= new( new FindHost( this ),
+        _runtime.PlaceSearch.HasPlaces ? _runtime.PlaceSearch.FindAsync : null,
+        _runtime.PlaceSearch.Categories )
+    {
+        CategoryKeyPrefix = ShortcutConvention.Current.MacOS ? ShellText.ShortcutMacOption : ShellText.ShortcutAltPrefix
+    };
 
     internal SearchPalette? ActiveCommandPalette => PlaceSearch.Palette;
 

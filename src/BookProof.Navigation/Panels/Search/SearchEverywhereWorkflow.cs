@@ -28,6 +28,8 @@ public interface ISearchEverywhereHost : IPlaceNavigationHost
 /// </summary>
 public sealed class SearchEverywhereWorkflow( ISearchEverywhereHost host, SearchGroups? places, ImmutableArray<SearchCategory> categories )
 {
+    public string? CategoryKeyPrefix { get; init; }
+
     /// <summary>The palette while it is open.</summary>
     public SearchPalette? Palette { get; private set; }
 
@@ -46,6 +48,10 @@ public sealed class SearchEverywhereWorkflow( ISearchEverywhereHost host, Search
         try
         {
             Palette = new( host.SearchCommands, navigation is null ? null : navigation.SearchAsync, category, categories );
+            if ( CategoryKeyPrefix is not null )
+            {
+                Palette.DescribeCategoryKeys( CategoryKeyPrefix );
+            }
             choice = await host.ShowAsync<object?>( Palette );
         }
         finally

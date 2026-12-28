@@ -100,6 +100,20 @@ public sealed class SearchPalette : DialogView
         return strip;
     }
 
+    internal void DescribeCategoryKeys( string prefix )
+    {
+        if ( Categories is null )
+            return;
+
+        for ( var index = 0; index < Math.Min( 9, Categories.ItemCount ); index ++ )
+        {
+            if ( Categories.Items[ index ] is TabStripItem { Content: string label } tab )
+            {
+                Describe( tab, label, ControlsText.Format( ControlsText.TwoPartDetail, label, prefix + ( index + 1 ) ) );
+            }
+        }
+    }
+
     private void HandlePaletteKey( KeyEventArgs e )
     {
         switch ( e )
@@ -112,7 +126,13 @@ public sealed class SearchPalette : DialogView
                 e.Handled = true;
                 Choose();
                 break;
-            case { Key: Key.Tab } when Categories is not null && e.KeyModifiers.HasFlag( KeyModifiers.Control ):
+            // #709. Number the visible tabs, since an edition can omit individual search providers.
+            case { KeyModifiers: KeyModifiers.Alt } when Categories is not null && e.Key - Key.D1 is var index and >= 0 and < 9 && index < Categories.ItemCount:
+                e.Handled = true;
+                Categories.SelectedIndex = index;
+                Query.Focus();
+                break;
+            case { Key: Key.Tab } when Categories is { ItemCount: > 0 } && e.KeyModifiers.HasFlag( KeyModifiers.Control ):
                 // Ctrl+Tab moves between categories without leaving the query, as the category strip's arrows do.
                 e.Handled = true;
                 var count = Categories.ItemCount;

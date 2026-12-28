@@ -189,6 +189,20 @@ public sealed partial class NavigationChecks
         Assert.True( fileQueries.SequenceEqual( [ "current" ] ) );
         Assert.Equal( "current", palette.Results.Items.OfType<PlaceMatch>().Single().Title );
         SaveCapture( ( Window ) TopLevel.GetTopLevel( palette )!, "search-provider-subset.png" );
+        // #709. Files is fourth here, even though it is fifth in the full edition.
+        var files = Assert.IsType<TabStripItem>( palette.Categories.Items[ 3 ] );
+        var prefix = ShortcutConvention.Current.MacOS ? ShellText.ShortcutMacOption : ShellText.ShortcutAltPrefix;
+        Assert.Contains( prefix + "4", Assert.IsType<string>( ToolTip.GetTip( files ) ), StringComparison.Ordinal );
+        SendKey( palette, Key.D4, KeyModifiers.Alt );
+        Pump( () => palette.SearchTask );
+        Assert.Equal( SearchCategory.Files, palette.Category );
+        Assert.Equal( "current", palette.Query.Text );
+        Assert.True( palette.Query.IsKeyboardFocusWithin );
+        SendKey( palette, Key.D5, KeyModifiers.Alt );
+        SendKey( palette, Key.D1, KeyModifiers.Control | KeyModifiers.Alt );
+        Assert.Equal( SearchCategory.Files, palette.Category );
+        SendKey( palette, Key.D1, KeyModifiers.Alt );
+        Assert.Equal( SearchCategory.All, palette.Category );
         palette.Close();
         Pump( search );
     }
