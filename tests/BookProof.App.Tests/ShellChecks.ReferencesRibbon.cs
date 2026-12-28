@@ -494,10 +494,10 @@ public sealed partial class ShellChecks
         }
     }
 
-    // Issue #354/#355 (References ribbon, commit 941f04da): the V8.2 groups and the tracked notice of each missing command. Issue #392
+    // Issue #354/#355 (References ribbon, commit 941f04da): the groups reordered for V18 (#709) and the tracked notice of each missing command. Issue #392
     // (citation style selector, then the same settings command in the inherited References ribbon) moved citation-style and then
     // Bibliography settings out of the gaps, so the References ribbon has no tracked notice left and Settings opens its own dialog.
-    [ AvaloniaFact( DisplayName = "References groups notes, citations, bibliography, navigation, captions and Zotero and Bibliography settings opens its dialog" ) ]
+    [ AvaloniaFact( DisplayName = "References groups notes, citations, bibliography, Zotero, navigation and captions and opens bibliography settings" ) ]
     public void ReferencesRibbon()
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
@@ -508,8 +508,8 @@ public sealed partial class ShellChecks
         var version = studio.Session.ChangeVersion;
 
         var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
-        string[] groups = [ NavigationText.RibbonNotes, RibbonText.RibbonCitations, RibbonText.RibbonBibliography, ReadingText.RibbonNavigation, RibbonText.RibbonCaptionsAndIndex, RibbonText.RibbonZotero ];
-        Assert.True( references.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( groups ), "References groups differ from V8.2" );
+        string[] groups = [ NavigationText.RibbonNotes, RibbonText.RibbonCitations, RibbonText.RibbonBibliography, RibbonText.RibbonZotero, ReadingText.RibbonNavigation, RibbonText.RibbonCaptionsAndIndex ];
+        Assert.True( references.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( groups ), "References groups differ from V18" );
         // #675, #687. Build 2456 hid every Zotero action behind a menu at the approved 1440 DIP width.
         var zotero = references.Children.OfType<RibbonGroup>().Single( group => AutomationProperties.GetName( group ) == RibbonText.RibbonZotero );
         Assert.True( zotero.Size != RibbonGroupSize.Collapsed, "The Zotero group collapsed at 1440 DIP" );

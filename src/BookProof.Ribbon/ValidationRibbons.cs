@@ -15,10 +15,10 @@ public static class ValidationRibbons
         const string metadata = "metadata";
         var tools = new RibbonTools( text );
         return new( new( tab, 60, () => text( "EPUB" ) ),
-            new RibbonSection( tab, "source", 10, Source ),
-            new RibbonSection( tab, "drafts", 20, Drafts ),
-            new RibbonSection( tab, "structure", 30, Structure ),
-            new RibbonSection( tab, "package", 40, Package ),
+            new RibbonSection( tab, "package", 10, Package ),
+            new RibbonSection( tab, "structure", 20, Structure ),
+            new RibbonSection( tab, "source", 30, Source ),
+            new RibbonSection( tab, "drafts", 40, Drafts ),
             new RibbonSection( tab, "validation", 50, Validate ) );
 
         RibbonGroupContent Source() => tools.Group( "Source",

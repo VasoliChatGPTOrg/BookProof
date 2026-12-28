@@ -260,19 +260,19 @@ public sealed partial class ShellChecks
         Assert.Equal( PrintSettingCategory.Fonts, studio.PrintSettings.ShownCategory );
     }
 
-    // #647 and #470 (e271000b, 9ee6e251). Structure offers both pages. The same extension
+    // #647, #470 and #709. Structure offers both V18 pages. The same extension
     // must fit between their built-in groups without replacing either validation command.
     [ AvaloniaFact( DisplayName = "Structure accepts one ordered contribution on EPUB and Validation" ) ]
     public void StructureAcceptsOneOrderedContributionOnEpub() => CheckOrderedGroups( "workspace-structure",
-        ( StudioRibbonTab.Epub, [ ShellText.Source, NavigationText.RibbonNotes, SourceEditingText.RibbonDrafts, RibbonText.Structure, RibbonText.RibbonPackage, ControlsText.Validation ] ),
+        ( StudioRibbonTab.Epub, [ RibbonText.RibbonPackage, NavigationText.RibbonNotes, RibbonText.Structure, ShellText.Source, SourceEditingText.RibbonDrafts, ControlsText.Validation ] ),
         ( StudioRibbonTab.Validation, [ RibbonText.RibbonChecks, NavigationText.RibbonNotes, RibbonText.RibbonFindings, RibbonText.RibbonValidationProfiles ] ) );
 
     // #647 and #239 (8891740c, 7aa8e154). Review must accept the same placement
-    // on Proofing and View while keeping the dictionaries and panels in their original order.
+    // on Proofing and View while preserving the V18 order of the installed groups (#709).
     [ AvaloniaFact( DisplayName = "Review accepts one ordered contribution on Proofing and View" ) ]
     public void ReviewAcceptsOneOrderedContributionOnProofing() => CheckOrderedGroups( "workspace-review",
-        ( StudioRibbonTab.Proofing, [ RibbonText.Proofing, NavigationText.RibbonNotes, RibbonText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, RibbonText.RibbonTextCleanup, ProofingText.RibbonIssues ] ),
-        ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Appearance, ShellText.RibbonDisplay, ShellText.Panels ] ) );
+        ( StudioRibbonTab.Proofing, [ RibbonText.Proofing, NavigationText.RibbonNotes, ProofingText.RibbonIssues, ControlsText.Language, ProofingText.RibbonDictionaries, RibbonText.RibbonChecks, RibbonText.RibbonTextCleanup ] ),
+        ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Panels, ShellText.RibbonDisplay, ShellText.Appearance ] ) );
 
     // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
     // used to be appended after every Home group, regardless of its order.

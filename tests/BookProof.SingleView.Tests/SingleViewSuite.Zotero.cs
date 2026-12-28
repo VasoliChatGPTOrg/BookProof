@@ -24,12 +24,12 @@ internal sealed partial class SingleViewSuite
     {
         Assert.False( File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.References.dll" ) ), "The edition ships the References module" );
         Assert.False( HasCatalog( "ReferenceUiText", "BookProof.References" ), "The edition ships the omitted reference dialogs' resources" );
-        // #647, #659 (020c6c0d, b5d99d11). Keep the shared tools visible even with both providers omitted.
+        // #647, #659 and #709. Keep the shared V18 tools visible even with both providers omitted.
         var page = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.References ) );
         var strip = ( RibbonStrip ) page.Content!;
         var groups = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-        Assert.True( groups.SequenceEqual( [ NavigationText.RibbonNotes, RibbonText.RibbonCitations, RibbonText.RibbonBibliography, ReadingText.RibbonNavigation,
-            RibbonText.RibbonCaptionsAndIndex, RibbonText.RibbonZotero ] ), "Removing reference tools changed the shared ribbon" );
+        Assert.True( groups.SequenceEqual( [ NavigationText.RibbonNotes, RibbonText.RibbonCitations, RibbonText.RibbonBibliography, RibbonText.RibbonZotero,
+            ReadingText.RibbonNavigation, RibbonText.RibbonCaptionsAndIndex ] ), "Removing reference tools changed the shared ribbon" );
         Assert.True( studio.Commands.ContainsKey( "insert-footnote" ) && studio.Commands.ContainsKey( "add-citation" ) &&
             studio.Commands.ContainsKey( "zotero-web-connect" ), "The reduced edition lost shared command placements" );
         var project = studio.Session.Project;

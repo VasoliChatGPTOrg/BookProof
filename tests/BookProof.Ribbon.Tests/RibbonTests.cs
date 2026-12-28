@@ -161,7 +161,7 @@ public sealed class RibbonTests
         Assert.False( layout.Sections( table.Tab ).Any(), "Missing contributions return no controls" );
     }
 
-    // #647 (#239, #354, #355). The shared groups from bf8cd0d6 and 020c6c0d also serve
+    // #647 and #709. The shared groups from bf8cd0d6 and 020c6c0d also serve
     // workspaces without a provider. The language may change after module registration.
     [ Fact ]
     public void SharedPageTracksLanguage()
@@ -180,9 +180,9 @@ public sealed class RibbonTests
             ( "extra", 1 ),
             ( "citations", 1 ),
             ( "bibliography", 2 ),
+            ( "zotero", 4 ),
             ( "navigation", 1 ),
-            ( "captions-and-index", 3 ),
-            ( "zotero", 4 ) ] ),
+            ( "captions-and-index", 3 ) ] ),
             "An extension fits between Notes and Citations without changing overflow priorities" );
         Assert.True( shared.ContextTabs.Select( tab => ( tab.Title(), shared.Sections( tab.Tab ).Count() ) ).SequenceEqual( [ ( "sr/Table", 3 ), ( "sr/Image", 2 ), ( "sr/Footnote", 1 ), ( "sr/Link", 1 ), ( "sr/Source", 3 ) ] ),
             "All five contextual tabs retain their order and tools independent of registration order" );

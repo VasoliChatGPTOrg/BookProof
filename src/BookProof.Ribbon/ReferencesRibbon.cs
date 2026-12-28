@@ -11,9 +11,9 @@ public static class ReferencesRibbon
             new RibbonSection( tab, "notes", 10, Notes ),
             new RibbonSection( tab, "citations", 20, Citations ),
             new RibbonSection( tab, "bibliography", 30, Bibliography ),
-            new RibbonSection( tab, "navigation", 40, Navigation ),
-            new RibbonSection( tab, "captions-and-index", 50, CaptionsAndIndex ),
-            new RibbonSection( tab, "zotero", 60, Zotero ) );
+            new RibbonSection( tab, "zotero", 40, Zotero ),
+            new RibbonSection( tab, "navigation", 50, Navigation ),
+            new RibbonSection( tab, "captions-and-index", 60, CaptionsAndIndex ) );
 
         RibbonGroupContent Notes() => tools.Group( "RibbonNotes",
             0,

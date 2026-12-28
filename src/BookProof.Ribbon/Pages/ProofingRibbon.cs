@@ -15,11 +15,11 @@ public static class ProofingRibbon
         var tools = new RibbonTools( text );
         return new( new( tab, 70, () => text( "Review" ) ),
             new RibbonSection( tab, "proofing", 10, Proofing ),
-            new RibbonSection( tab, "checks", 20, Checks ),
+            new RibbonSection( tab, "issues", 20, Issues ),
             new RibbonSection( tab, "language", 30, Language ),
             new RibbonSection( tab, "dictionaries", 40, Dictionaries ),
-            new RibbonSection( tab, "cleanup", 50, Cleanup ),
-            new RibbonSection( tab, "issues", 60, Issues ) );
+            new RibbonSection( tab, "checks", 50, Checks ),
+            new RibbonSection( tab, "cleanup", 60, Cleanup ) );
 
         RibbonGroupContent Proofing() => tools.Group( "Proofing",
             0,

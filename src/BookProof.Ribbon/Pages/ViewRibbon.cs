@@ -30,9 +30,9 @@ public static class ViewRibbon
         const StudioRibbonTab tab = StudioRibbonTab.View;
         return new( new( tab, 110, () => text( "View" ) ),
             new RibbonSection( tab, "document", 10, document ),
-            new RibbonSection( tab, "appearance", 20, Appearance ),
+            new RibbonSection( tab, "panels", 20, panels ),
             new RibbonSection( tab, "display", 30, display ),
-            new RibbonSection( tab, "panels", 40, panels ) );
+            new RibbonSection( tab, "appearance", 40, Appearance ) );
 
         RibbonGroupContent Appearance() => tools.Group( "Appearance", 1,
             new RibbonColumn( new RibbonControl<ViewRibbonField>( ViewRibbonField.Appearance ), new RibbonField( RibbonFieldKind.ReadingGallery ) ) );

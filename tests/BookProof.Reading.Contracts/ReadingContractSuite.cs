@@ -55,8 +55,8 @@ internal abstract class ReadingContractSuite : BookFixtureSuite
                 Check( !group.Items.IsEmpty && !string.IsNullOrWhiteSpace( group.Caption ), section.Id );
             }
         }
-        // #647 and #671. The standalone View tab shares Full's section order while supplying its own controls.
-        Check( ribbon.Sections( StudioRibbonTab.View ).Select( section => section.Id ).SequenceEqual( [ "document", "appearance", "display", "panels" ] ) );
+        // #647, #671 and #709. The standalone View tab shares Full's section order while supplying its own controls.
+        Check( ribbon.Sections( StudioRibbonTab.View ).Select( section => section.Id ).SequenceEqual( [ "document", "panels", "display", "appearance" ] ) );
         Check( ribbon.Sections( StudioRibbonTab.Reading ).All( section => section.Id != "dictionaries" ) );
         var settings = services.GetRequiredService<ApplicationMenuLayout>().Commands( ApplicationMenuLayout.Settings );
         Check( settings.Single().Command == "document-view-preferences" );
