@@ -53,7 +53,7 @@ public sealed class RibbonInteraction( Control owner, Grid shell, TabControl rib
         if ( tabs.Length == 0 )
             return;
 
-        var forward = ( e.Key == Key.Right ) != ( ribbon.FlowDirection == FlowDirection.RightToLeft );
+        var forward = e.Key == Key.Right != ( ribbon.FlowDirection == FlowDirection.RightToLeft );
         var target = e.Key switch
         {
             Key.Home => tabs[ 0 ],
