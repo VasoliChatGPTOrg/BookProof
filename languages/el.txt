@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Επεξεργασία
 RibbonText.RibbonSourceEditing	Επεξεργασία πηγής
 RibbonText.RibbonProofreading	Διόρθωση κειμένου
 RibbonText.RibbonFullComparison	Πλήρης σύγκριση
-RibbonText.RibbonLayoutPreset	Έτοιμη διάταξη
 RibbonText.RibbonInsertRow	Εισαγωγή γραμμής
 RibbonText.RibbonDeleteRow	Διαγραφή γραμμής
 RibbonText.RibbonInsertColumn	Εισαγωγή στήλης

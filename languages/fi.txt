@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Muokkaus
 RibbonText.RibbonSourceEditing	Lähdekoodin muokkaus
 RibbonText.RibbonProofreading	Oikoluku
 RibbonText.RibbonFullComparison	Koko vertailu
-RibbonText.RibbonLayoutPreset	Valmis asettelu
 RibbonText.RibbonInsertRow	Lisää rivi
 RibbonText.RibbonDeleteRow	Poista rivi
 RibbonText.RibbonInsertColumn	Lisää sarake

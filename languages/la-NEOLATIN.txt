@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Redactio textus
 RibbonText.RibbonSourceEditing	Redactio fontis
 RibbonText.RibbonProofreading	Correctura
 RibbonText.RibbonFullComparison	Collatio plena
-RibbonText.RibbonLayoutPreset	Dispositio parata
 RibbonText.RibbonInsertRow	Insere seriem
 RibbonText.RibbonDeleteRow	Dele seriem
 RibbonText.RibbonInsertColumn	Insere columnam

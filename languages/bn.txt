@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	সম্পাদনা
 RibbonText.RibbonSourceEditing	উৎস সম্পাদনা
 RibbonText.RibbonProofreading	প্রুফ সংশোধন
 RibbonText.RibbonFullComparison	পূর্ণ তুলনা
-RibbonText.RibbonLayoutPreset	লেআউট প্রিসেট
 RibbonText.RibbonInsertRow	সারি সন্নিবেশ করুন
 RibbonText.RibbonDeleteRow	সারি মুছুন
 RibbonText.RibbonInsertColumn	কলাম সন্নিবেশ করুন

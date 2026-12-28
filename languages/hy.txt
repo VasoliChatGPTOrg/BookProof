@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Խմբագրում
 RibbonText.RibbonSourceEditing	Կոդի խմբագրում
 RibbonText.RibbonProofreading	Սրբագրություն
 RibbonText.RibbonFullComparison	Լրիվ համեմատություն
-RibbonText.RibbonLayoutPreset	Դասավորության նախադրվածք
 RibbonText.RibbonInsertRow	Զետեղել տող
 RibbonText.RibbonDeleteRow	Ջնջել տողը
 RibbonText.RibbonInsertColumn	Զետեղել սյունակ

@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	choHmeH mIw
 RibbonText.RibbonSourceEditing	Hal choHmeH mIw
 RibbonText.RibbonProofreading	Hol nuDmeH mIw
 RibbonText.RibbonFullComparison	Hoch nuDmeH mIw
-RibbonText.RibbonLayoutPreset	nab chenmoHlu'pu'bogh
 RibbonText.RibbonInsertRow	wev yIlan
 RibbonText.RibbonDeleteRow	wev yIQaw'
 RibbonText.RibbonInsertColumn	war yIlan

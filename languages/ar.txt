@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	التحرير
 RibbonText.RibbonSourceEditing	تحرير المصدر
 RibbonText.RibbonProofreading	التدقيق
 RibbonText.RibbonFullComparison	مقارنة كاملة
-RibbonText.RibbonLayoutPreset	تخطيط جاهز
 RibbonText.RibbonInsertRow	إدراج صف
 RibbonText.RibbonDeleteRow	حذف صف
 RibbonText.RibbonInsertColumn	إدراج عمود

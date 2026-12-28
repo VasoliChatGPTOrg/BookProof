@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Sampādanaṃ
 RibbonText.RibbonSourceEditing	Pabhavasampādanaṃ
 RibbonText.RibbonProofreading	Pāṭhasodhanaṃ
 RibbonText.RibbonFullComparison	Sakalasaṃsandanaṃ
-RibbonText.RibbonLayoutPreset	Siddhasanniveso
 RibbonText.RibbonInsertRow	Rājiṃ pakkhipa
 RibbonText.RibbonDeleteRow	Rājiṃ lopehi
 RibbonText.RibbonInsertColumn	Thambhaṃ pakkhipa

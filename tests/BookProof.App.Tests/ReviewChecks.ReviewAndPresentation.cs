@@ -318,7 +318,8 @@ public sealed partial class ReviewChecks
         Pump( studio.OpenBookFromPathAsync( BookSide.Original, Path.Combine( RepositoryRoot, "samples", "original.html" ) ) );
         Assert.True( studio.Session.Project.Before is not null && ReferenceEquals( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) ) );
         Execute( studio, "three-way", "mode-edit" );
-        Assert.True( studio.State is { Mode: WorkMode.Edit, RibbonTab: StudioRibbonTab.Home } && buffer is { Draft: "<invalid", Modified: true } );
+        // The first entry of Edit opens Format since #709; the empty startup above keeps Home.
+        Assert.True( studio.State is { Mode: WorkMode.Edit, RibbonTab: StudioRibbonTab.Format } && buffer is { Draft: "<invalid", Modified: true } );
     }
 
     [ AvaloniaFact( DisplayName = "Demo opens its editable EPUB with the OCR sources available on Compare" ) ]
@@ -326,7 +327,7 @@ public sealed partial class ReviewChecks
     {
         var demo = StartupDemo();
         Assert.True( demo is { Mockup: false, Session.Project: { Before: not null, After: not null } } );
-        Assert.True( demo.State is { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision, RibbonTab: StudioRibbonTab.Home } );
+        Assert.True( demo.State is { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision, RibbonTab: StudioRibbonTab.Format } );
         Assert.False( demo.Session.Project.PdfContent.IsDefaultOrEmpty );
         Execute( demo, "three-way" );
         Assert.True( Find<ListBox>( demo, "StudioChanges" ).ItemCount > 0 );

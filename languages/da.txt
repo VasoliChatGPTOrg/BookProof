@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Redigering
 RibbonText.RibbonSourceEditing	Kilderedigering
 RibbonText.RibbonProofreading	Korrekturlæsning
 RibbonText.RibbonFullComparison	Fuld sammenligning
-RibbonText.RibbonLayoutPreset	Forvalgt layout
 RibbonText.RibbonInsertRow	Indsæt række
 RibbonText.RibbonDeleteRow	Slet række
 RibbonText.RibbonInsertColumn	Indsæt kolonne

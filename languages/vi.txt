@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Soạn thảo
 RibbonText.RibbonSourceEditing	Soạn mã nguồn
 RibbonText.RibbonProofreading	Đọc soát
 RibbonText.RibbonFullComparison	So sánh đầy đủ
-RibbonText.RibbonLayoutPreset	Bố cục sẵn
 RibbonText.RibbonInsertRow	Chèn hàng
 RibbonText.RibbonDeleteRow	Xóa hàng
 RibbonText.RibbonInsertColumn	Chèn cột

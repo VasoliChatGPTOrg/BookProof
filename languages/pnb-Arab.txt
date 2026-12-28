@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	سودھنا
 RibbonText.RibbonSourceEditing	سورس سودھنا
 RibbonText.RibbonProofreading	پروف پڑھنا
 RibbonText.RibbonFullComparison	پورا مقابلہ
-RibbonText.RibbonLayoutPreset	تیار لے آؤٹ
 RibbonText.RibbonInsertRow	قطار پاؤ
 RibbonText.RibbonDeleteRow	قطار مٹاؤ
 RibbonText.RibbonInsertColumn	کالم پاؤ

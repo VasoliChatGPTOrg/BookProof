@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	修
 RibbonText.RibbonSourceEditing	修底文
 RibbonText.RibbonProofreading	校讀
 RibbonText.RibbonFullComparison	全對校
-RibbonText.RibbonLayoutPreset	布置成式
 RibbonText.RibbonInsertRow	插入列
 RibbonText.RibbonDeleteRow	刪列
 RibbonText.RibbonInsertColumn	插入欄

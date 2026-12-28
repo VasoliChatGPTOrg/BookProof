@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	ante
 RibbonText.RibbonSourceEditing	ante pi toki ilo
 RibbonText.RibbonProofreading	lukin pona toki
 RibbonText.RibbonFullComparison	lukin poka ale
-RibbonText.RibbonLayoutPreset	nasin leko open
 RibbonText.RibbonInsertRow	pana e linja
 RibbonText.RibbonDeleteRow	weka ale e linja
 RibbonText.RibbonInsertColumn	pana e palisa

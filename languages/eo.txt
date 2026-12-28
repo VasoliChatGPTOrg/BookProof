@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Redaktado
 RibbonText.RibbonSourceEditing	Fontredaktado
 RibbonText.RibbonProofreading	Provlegado
 RibbonText.RibbonFullComparison	Plena komparo
-RibbonText.RibbonLayoutPreset	Preta aranĝo
 RibbonText.RibbonInsertRow	Enmeti vicon
 RibbonText.RibbonDeleteRow	Forigi vicon
 RibbonText.RibbonInsertColumn	Enmeti kolumnon

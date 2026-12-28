@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Úpravy
 RibbonText.RibbonSourceEditing	Úpravy zdroje
 RibbonText.RibbonProofreading	Čtení korektur
 RibbonText.RibbonFullComparison	Úplné porovnání
-RibbonText.RibbonLayoutPreset	Předvolené rozložení
 RibbonText.RibbonInsertRow	Vložit řádek
 RibbonText.RibbonDeleteRow	Odstranit řádek
 RibbonText.RibbonInsertColumn	Vložit sloupec

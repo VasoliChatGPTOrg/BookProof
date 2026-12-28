@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Gyarawa
 RibbonText.RibbonSourceEditing	Gyaran tushe
 RibbonText.RibbonProofreading	Karatun gyara
 RibbonText.RibbonFullComparison	Cikakkiyar kwatantawa
-RibbonText.RibbonLayoutPreset	Shirin shimfiɗa
 RibbonText.RibbonInsertRow	Saka jere
 RibbonText.RibbonDeleteRow	Goge jere
 RibbonText.RibbonInsertColumn	Saka ginshiƙi

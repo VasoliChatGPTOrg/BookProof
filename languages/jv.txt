@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Panyuntingan
 RibbonText.RibbonSourceEditing	Panyuntingan sumber
 RibbonText.RibbonProofreading	Koreksi cetakan
 RibbonText.RibbonFullComparison	Bandhingan lengkap
-RibbonText.RibbonLayoutPreset	Prasetel tata letak
 RibbonText.RibbonInsertRow	Sisipake larik
 RibbonText.RibbonDeleteRow	Busak larik
 RibbonText.RibbonInsertColumn	Sisipake kolom

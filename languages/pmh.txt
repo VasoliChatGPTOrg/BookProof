@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	संपाअणं
 RibbonText.RibbonSourceEditing	उग्गमसंपाअणं
 RibbonText.RibbonProofreading	पाढसोहणं
 RibbonText.RibbonFullComparison	संपुण्णा तुलणा
-RibbonText.RibbonLayoutPreset	सिद्धा रअणा
 RibbonText.RibbonInsertRow	ओलिं णिवेसेह
 RibbonText.RibbonDeleteRow	ओलिं फुसेह
 RibbonText.RibbonInsertColumn	खंभं णिवेसेह

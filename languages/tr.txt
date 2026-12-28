@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Düzenleme
 RibbonText.RibbonSourceEditing	Kaynak düzenleme
 RibbonText.RibbonProofreading	Dil denetimi
 RibbonText.RibbonFullComparison	Tam karşılaştırma
-RibbonText.RibbonLayoutPreset	Hazır düzen
 RibbonText.RibbonInsertRow	Satır ekle
 RibbonText.RibbonDeleteRow	Satırı sil
 RibbonText.RibbonInsertColumn	Sütun ekle

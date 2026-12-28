@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	ಸಂಪಾದನೆ
 RibbonText.RibbonSourceEditing	ಸೋರ್ಸ್ ಸಂಪಾದನೆ
 RibbonText.RibbonProofreading	ಪ್ರೂಫ್‌ರೀಡಿಂಗ್
 RibbonText.RibbonFullComparison	ಪೂರ್ಣ ಹೋಲಿಕೆ
-RibbonText.RibbonLayoutPreset	ಲೇಔಟ್ ಪ್ರಿಸೆಟ್
 RibbonText.RibbonInsertRow	ಅಡ್ಡಸಾಲು ಸೇರಿಸಿ
 RibbonText.RibbonDeleteRow	ಅಡ್ಡಸಾಲು ಅಳಿಸಿ
 RibbonText.RibbonInsertColumn	ಕಾಲಮ್ ಸೇರಿಸಿ

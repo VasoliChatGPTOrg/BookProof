@@ -532,7 +532,8 @@ public sealed partial class ShellChecks
         var original = studio.Session.Project.Before!.GetDocumentSource( "original.html" );
         Execute( studio, "mode-edit" );
         studio.UpdateLayout();
-        Assert.True( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Home } && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
+        // Edit opens on Format since #709; it opened on Home before.
+        Assert.True( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Format } && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
         Assert.True( !Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex != 0 );
         Assert.True( studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( t => t.Inlines ?? [] ).OfType<Run>().All( r => r.Background is null ),
             "Compare decoration leaked into Edit mode" );

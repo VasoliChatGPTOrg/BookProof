@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Правленіѥ
 RibbonText.RibbonSourceEditing	Правленіѥ источьника
 RibbonText.RibbonProofreading	Исправьноѥ чьтеніѥ
 RibbonText.RibbonFullComparison	Плъноѥ съравьненіѥ
-RibbonText.RibbonLayoutPreset	Готово расположеніѥ
 RibbonText.RibbonInsertRow	Въложити рѧдъ
 RibbonText.RibbonDeleteRow	Изгладити рѧдъ
 RibbonText.RibbonInsertColumn	Въложити стлъпъ

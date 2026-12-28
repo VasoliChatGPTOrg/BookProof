@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	עריכה
 RibbonText.RibbonSourceEditing	עריכת קוד
 RibbonText.RibbonProofreading	הגהה
 RibbonText.RibbonFullComparison	השוואה מלאה
-RibbonText.RibbonLayoutPreset	פריסה מוכנה
 RibbonText.RibbonInsertRow	הוספת שורה
 RibbonText.RibbonDeleteRow	מחיקת שורה
 RibbonText.RibbonInsertColumn	הוספת עמודה

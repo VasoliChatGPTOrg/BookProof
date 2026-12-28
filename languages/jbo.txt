@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	nu gafygau
 RibbonText.RibbonSourceEditing	nu gafygau lo krasi
 RibbonText.RibbonProofreading	nu bangu cipra
 RibbonText.RibbonFullComparison	mulno nu karbi
-RibbonText.RibbonLayoutPreset	bredi stuzi morna
 RibbonText.RibbonInsertRow	setca lo pinta linji
 RibbonText.RibbonDeleteRow	vimcu lo pinta linji
 RibbonText.RibbonInsertColumn	setca lo kamju

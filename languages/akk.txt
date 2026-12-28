@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Nukkuru
 RibbonText.RibbonSourceEditing	Nukkur išdi
 RibbonText.RibbonProofreading	Piqittu
 RibbonText.RibbonFullComparison	Šutamḫuru gamru
-RibbonText.RibbonLayoutPreset	Šikittu šakintu
 RibbonText.RibbonInsertRow	Šūrub sidri
 RibbonText.RibbonDeleteRow	Pašāṭ sidri
 RibbonText.RibbonInsertColumn	Šūrub šiddi

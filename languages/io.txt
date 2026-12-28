@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Redakto
 RibbonText.RibbonSourceEditing	Fonto-redakto
 RibbonText.RibbonProofreading	Kontrolo-lekto
 RibbonText.RibbonFullComparison	Kompleta komparo
-RibbonText.RibbonLayoutPreset	Aranjo-modelo
 RibbonText.RibbonInsertRow	Insertar rango
 RibbonText.RibbonDeleteRow	Efacar rango
 RibbonText.RibbonInsertColumn	Insertar kolumno

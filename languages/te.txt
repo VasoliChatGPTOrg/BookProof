@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	సవరణ
 RibbonText.RibbonSourceEditing	మూలం సవరణ
 RibbonText.RibbonProofreading	ప్రూఫ్‌రీడింగ్
 RibbonText.RibbonFullComparison	పూర్తి పోలిక
-RibbonText.RibbonLayoutPreset	సిద్ధ లేఅవుట్
 RibbonText.RibbonInsertRow	అడ్డు వరుస చొప్పించు
 RibbonText.RibbonDeleteRow	అడ్డు వరుస తొలగించు
 RibbonText.RibbonInsertColumn	నిలువు వరుస చొప్పించు

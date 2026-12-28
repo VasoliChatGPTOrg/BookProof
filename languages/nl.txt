@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Bewerken
 RibbonText.RibbonSourceEditing	Bron bewerken
 RibbonText.RibbonProofreading	Proeflezen
 RibbonText.RibbonFullComparison	Volledig vergelijken
-RibbonText.RibbonLayoutPreset	Vaste indeling
 RibbonText.RibbonInsertRow	Rij invoegen
 RibbonText.RibbonDeleteRow	Rij verwijderen
 RibbonText.RibbonInsertColumn	Kolom invoegen

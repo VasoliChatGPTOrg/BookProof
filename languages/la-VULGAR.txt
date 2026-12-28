@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Emendare
 RibbonText.RibbonSourceEditing	Emendare fonte
 RibbonText.RibbonProofreading	Lectura de probas
 RibbonText.RibbonFullComparison	Comparatione plena
-RibbonText.RibbonLayoutPreset	Dispositione parata
 RibbonText.RibbonInsertRow	Insertare fila
 RibbonText.RibbonDeleteRow	Cancellare fila
 RibbonText.RibbonInsertColumn	Insertare colomna

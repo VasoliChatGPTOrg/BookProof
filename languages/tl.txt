@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Pag-edit
 RibbonText.RibbonSourceEditing	Pag-edit ng source
 RibbonText.RibbonProofreading	Pag-proofread
 RibbonText.RibbonFullComparison	Buong paghahambing
-RibbonText.RibbonLayoutPreset	Preset ng layout
 RibbonText.RibbonInsertRow	Ipasok ang row
 RibbonText.RibbonDeleteRow	I-delete ang row
 RibbonText.RibbonInsertColumn	Ipasok ang column

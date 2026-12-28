@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	שנויה
 RibbonText.RibbonSourceEditing	שנוי מבועא
 RibbonText.RibbonProofreading	בחינת כתבא
 RibbonText.RibbonFullComparison	שויה שלמה
-RibbonText.RibbonLayoutPreset	סדר קים
 RibbonText.RibbonInsertRow	שים נדבך
 RibbonText.RibbonDeleteRow	מחק נדבך
 RibbonText.RibbonInsertColumn	שים עמוד

@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Opus scribendi
 RibbonText.RibbonSourceEditing	Mutatio fontis
 RibbonText.RibbonProofreading	Emendatio
 RibbonText.RibbonFullComparison	Comparatio plena
-RibbonText.RibbonLayoutPreset	Dispositio parata
 RibbonText.RibbonInsertRow	Insere ordinem
 RibbonText.RibbonDeleteRow	Dele ordinem
 RibbonText.RibbonInsertColumn	Insere columnam

@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	திருத்துதல்
 RibbonText.RibbonSourceEditing	மூலம் திருத்துதல்
 RibbonText.RibbonProofreading	மெய்ப்புப் பார்த்தல்
 RibbonText.RibbonFullComparison	முழு ஒப்பீடு
-RibbonText.RibbonLayoutPreset	தளவமைப்பு முன்னமைவு
 RibbonText.RibbonInsertRow	வரிசையைச் செருகு
 RibbonText.RibbonDeleteRow	வரிசையை நீக்கு
 RibbonText.RibbonInsertColumn	நெடுவரிசையைச் செருகு

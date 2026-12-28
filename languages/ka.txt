@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	რედაქტირება
 RibbonText.RibbonSourceEditing	კოდის რედაქტირება
 RibbonText.RibbonProofreading	კორექტურა
 RibbonText.RibbonFullComparison	სრული შედარება
-RibbonText.RibbonLayoutPreset	მზა განლაგება
 RibbonText.RibbonInsertRow	მწკრივის ჩამატება
 RibbonText.RibbonDeleteRow	მწკრივის წაშლა
 RibbonText.RibbonInsertColumn	სვეტის ჩამატება

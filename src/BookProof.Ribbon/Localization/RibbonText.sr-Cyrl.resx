@@ -214,9 +214,6 @@
   <data name="RibbonFullComparison" xml:space="preserve">
     <value>Потпуно поређење</value>
   </data>
-  <data name="RibbonLayoutPreset" xml:space="preserve">
-    <value>Избор распореда</value>
-  </data>
   <data name="RibbonInsertRow" xml:space="preserve">
     <value>Уметни ред</value>
   </data>

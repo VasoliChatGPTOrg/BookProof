@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Edycja
 RibbonText.RibbonSourceEditing	Edycja źródła
 RibbonText.RibbonProofreading	Korekta tekstu
 RibbonText.RibbonFullComparison	Pełne porównanie
-RibbonText.RibbonLayoutPreset	Gotowy układ
 RibbonText.RibbonInsertRow	Wstaw wiersz
 RibbonText.RibbonDeleteRow	Usuń wiersz
 RibbonText.RibbonInsertColumn	Wstaw kolumnę

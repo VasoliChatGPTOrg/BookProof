@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Editare
 RibbonText.RibbonSourceEditing	Editare sursă
 RibbonText.RibbonProofreading	Corectură
 RibbonText.RibbonFullComparison	Comparație completă
-RibbonText.RibbonLayoutPreset	Aspect predefinit
 RibbonText.RibbonInsertRow	Inserare rând
 RibbonText.RibbonDeleteRow	Ștergere rând
 RibbonText.RibbonInsertColumn	Inserare coloană

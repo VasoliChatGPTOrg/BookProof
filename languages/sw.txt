@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Uhariri
 RibbonText.RibbonSourceEditing	Uhariri wa chanzo
 RibbonText.RibbonProofreading	Usomaji wa prufu
 RibbonText.RibbonFullComparison	Ulinganisho kamili
-RibbonText.RibbonLayoutPreset	Mpangilio tayari
 RibbonText.RibbonInsertRow	Ingiza safu mlalo
 RibbonText.RibbonDeleteRow	Futa safu mlalo
 RibbonText.RibbonInsertColumn	Ingiza safu wima

@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Правка
 RibbonText.RibbonSourceEditing	Правка исходного кода
 RibbonText.RibbonProofreading	Вычитка
 RibbonText.RibbonFullComparison	Полное сравнение
-RibbonText.RibbonLayoutPreset	Готовая компоновка
 RibbonText.RibbonInsertRow	Вставить строку
 RibbonText.RibbonDeleteRow	Удалить строку
 RibbonText.RibbonInsertColumn	Вставить столбец

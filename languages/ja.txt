@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	編集
 RibbonText.RibbonSourceEditing	ソース編集
 RibbonText.RibbonProofreading	校正
 RibbonText.RibbonFullComparison	全体の比較
-RibbonText.RibbonLayoutPreset	レイアウトのプリセット
 RibbonText.RibbonInsertRow	行を挿入
 RibbonText.RibbonDeleteRow	行を削除
 RibbonText.RibbonInsertColumn	列を挿入

@@ -213,9 +213,6 @@
   <data name="RibbonFullComparison" xml:space="preserve">
     <value>Full comparison</value>
   </data>
-  <data name="RibbonLayoutPreset" xml:space="preserve">
-    <value>Layout preset</value>
-  </data>
   <data name="RibbonInsertRow" xml:space="preserve">
     <value>Insert row</value>
   </data>

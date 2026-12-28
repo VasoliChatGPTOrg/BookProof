@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Vīrāstiš
 RibbonText.RibbonSourceEditing	Ciθrahe vīrāstiš
 RibbonText.RibbonProofreading	Hizuuō.parštiš
 RibbonText.RibbonFullComparison	Hauruua haṇdarəštiš
-RibbonText.RibbonLayoutPreset	Haṇdāitōiš nidātəm
 RibbonText.RibbonInsertRow	Rasmanəm aṇtarə.bara
 RibbonText.RibbonDeleteRow	Rasmanəm vīnāsaiia
 RibbonText.RibbonInsertColumn	Stūnąm aṇtarə.bara

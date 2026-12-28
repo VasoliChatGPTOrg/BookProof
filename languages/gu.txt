@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	સંપાદન
 RibbonText.RibbonSourceEditing	સ્રોત સંપાદન
 RibbonText.RibbonProofreading	પ્રૂફરીડિંગ
 RibbonText.RibbonFullComparison	પૂર્ણ સરખામણી
-RibbonText.RibbonLayoutPreset	તૈયાર લેઆઉટ
 RibbonText.RibbonInsertRow	પંક્તિ દાખલ કરો
 RibbonText.RibbonDeleteRow	પંક્તિ કાઢી નાખો
 RibbonText.RibbonInsertColumn	કૉલમ દાખલ કરો

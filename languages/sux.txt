@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	šu-tag
 RibbonText.RibbonSourceEditing	šu-tag ama-sar-ra
 RibbonText.RibbonProofreading	kab₂-du₁₁-ga inim-ma
 RibbonText.RibbonFullComparison	gaba-sa₂ til-la
-RibbonText.RibbonLayoutPreset	ki-ĝar saĝ-ĝar-ra
 RibbonText.RibbonInsertRow	dal-sar ĝar-ra-ab
 RibbonText.RibbonDeleteRow	dal-sar šu ur₃-ra-ab
 RibbonText.RibbonInsertColumn	us₂-sar ĝar-ra-ab

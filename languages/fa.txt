@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	ویرایش
 RibbonText.RibbonSourceEditing	ویرایش کد منبع
 RibbonText.RibbonProofreading	نمونه‌خوانی
 RibbonText.RibbonFullComparison	مقایسهٔ کامل
-RibbonText.RibbonLayoutPreset	چیدمان آماده
 RibbonText.RibbonInsertRow	درج ردیف
 RibbonText.RibbonDeleteRow	حذف ردیف
 RibbonText.RibbonInsertColumn	درج ستون

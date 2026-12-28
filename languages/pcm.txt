@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Edit am
 RibbonText.RibbonSourceEditing	Edit source
 RibbonText.RibbonProofreading	Check text
 RibbonText.RibbonFullComparison	Compare evritin
-RibbonText.RibbonLayoutPreset	Ready layout
 RibbonText.RibbonInsertRow	Put row
 RibbonText.RibbonDeleteRow	Delete row
 RibbonText.RibbonInsertColumn	Put column

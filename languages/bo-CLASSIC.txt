@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	བཅོས་པ
 RibbonText.RibbonSourceEditing	གཞི་ཡིག་བཅོས་པ
 RibbonText.RibbonProofreading	ཞུ་དག་བྱེད་པ
 RibbonText.RibbonFullComparison	དཔེ་བསྡུར་ཆ་ཚང
-RibbonText.RibbonLayoutPreset	འགོད་ལུགས་སྔོན་སྒྲིག
 RibbonText.RibbonInsertRow	འཕྲེད་གྲལ་གཞུག
 RibbonText.RibbonDeleteRow	འཕྲེད་གྲལ་བསུབ
 RibbonText.RibbonInsertColumn	ཀེར་གྲལ་གཞུག

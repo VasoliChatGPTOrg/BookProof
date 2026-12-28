@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	संपादन
 RibbonText.RibbonSourceEditing	स्रोत संपादन
 RibbonText.RibbonProofreading	प्रूफ़रीडिंग
 RibbonText.RibbonFullComparison	पूरी तुलना
-RibbonText.RibbonLayoutPreset	लेआउट प्रीसेट
 RibbonText.RibbonInsertRow	पंक्ति डालें
 RibbonText.RibbonDeleteRow	पंक्ति मिटाएँ
 RibbonText.RibbonInsertColumn	कॉलम डालें

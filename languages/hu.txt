@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Szerkesztés
 RibbonText.RibbonSourceEditing	Forrásszerkesztés
 RibbonText.RibbonProofreading	Korrektúra
 RibbonText.RibbonFullComparison	Teljes összehasonlítás
-RibbonText.RibbonLayoutPreset	Elrendezésminta
 RibbonText.RibbonInsertRow	Sor beszúrása
 RibbonText.RibbonDeleteRow	Sor törlése
 RibbonText.RibbonInsertColumn	Oszlop beszúrása

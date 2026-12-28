@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	አርትዖት
 RibbonText.RibbonSourceEditing	የምንጭ አርትዖት
 RibbonText.RibbonProofreading	የጽሑፍ እርማት
 RibbonText.RibbonFullComparison	ሙሉ ንጽጽር
-RibbonText.RibbonLayoutPreset	ቅድመ-ቅንብር አቀማመጥ
 RibbonText.RibbonInsertRow	ረድፍ አስገባ
 RibbonText.RibbonDeleteRow	ረድፍ ሰርዝ
 RibbonText.RibbonInsertColumn	ዓምድ አስገባ

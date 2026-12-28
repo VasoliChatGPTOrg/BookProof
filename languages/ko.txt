@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	편집
 RibbonText.RibbonSourceEditing	소스 편집
 RibbonText.RibbonProofreading	교정
 RibbonText.RibbonFullComparison	전체 비교
-RibbonText.RibbonLayoutPreset	레이아웃 사전 설정
 RibbonText.RibbonInsertRow	행 삽입
 RibbonText.RibbonDeleteRow	행 삭제
 RibbonText.RibbonInsertColumn	열 삽입

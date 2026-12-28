@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	सम्पादनम्
 RibbonText.RibbonSourceEditing	आकरसम्पादनम्
 RibbonText.RibbonProofreading	पाठशोधनम्
 RibbonText.RibbonFullComparison	पूर्णतुलना
-RibbonText.RibbonLayoutPreset	संस्थानविकल्पः
 RibbonText.RibbonInsertRow	श्रेणिः निवेश्यताम्
 RibbonText.RibbonDeleteRow	श्रेणिः लोप्यताम्
 RibbonText.RibbonInsertColumn	स्तम्भः निवेश्यताम्

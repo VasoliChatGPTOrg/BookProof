@@ -18,7 +18,10 @@ public sealed partial class ReviewChecks
         studio.UpdateLayout();
         var tabs = studio.DocumentTabs.Items.OfType<TabItem>().ToArray();
         Assert.True( tabs.Length == 2 && tabs.All( tab => tab.Tag is BookSide ), "Compare showed per-XHTML tabs" );
-        Assert.True( tabs.SelectMany( tab => tab.GetVisualDescendants().OfType<Button>() ).All( button => !button.IsEffectivelyVisible ), "A book tab exposed a resource-close button" );
+        // #709 lets Compare dismiss the tab of a whole book. A button that closes one resource still has no place there.
+        Assert.All( tabs,
+            tab => Assert.All( tab.GetVisualDescendants().OfType<Button>().Where( button => button.IsEffectivelyVisible ),
+                button => Assert.Equal( UiText.Format( DocumentSurfacesText.Close, UiText.Caption( ( BookSide ) tab.Tag! ) ), AutomationProperties.GetName( button ) ) ) );
         var paths = studio.Views[ BookSide.Revision ].DesignBlocks.Select( entry => entry.Key.Path ).Distinct().ToArray();
         Assert.True( paths.SequenceEqual( revision.Documents.Select( document => document.Path ) ), "Compare omitted or reordered a spine resource" );
         Assert.True( studio.Views[ BookSide.Original ].DesignBlocks.Select( entry => entry.Key.Path ).Distinct().Count() == 1, "Different source splits were forced to match files" );

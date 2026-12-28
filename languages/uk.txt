@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Редагування
 RibbonText.RibbonSourceEditing	Редагування коду
 RibbonText.RibbonProofreading	Вичитування
 RibbonText.RibbonFullComparison	Повне порівняння
-RibbonText.RibbonLayoutPreset	Готовий макет
 RibbonText.RibbonInsertRow	Вставити рядок
 RibbonText.RibbonDeleteRow	Видалити рядок
 RibbonText.RibbonInsertColumn	Вставити стовпець

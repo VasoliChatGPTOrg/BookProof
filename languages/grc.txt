@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	Μεταγραφή
 RibbonText.RibbonSourceEditing	Μεταγραφὴ πηγῆς
 RibbonText.RibbonProofreading	Διόρθωσις λόγου
 RibbonText.RibbonFullComparison	Πλήρης παραβολή
-RibbonText.RibbonLayoutPreset	Ἕτοιμον σχῆμα
 RibbonText.RibbonInsertRow	Ἐνθεῖναι στοῖχον
 RibbonText.RibbonDeleteRow	Διαγράψαι στοῖχον
 RibbonText.RibbonInsertColumn	Ἐνθεῖναι στήλην

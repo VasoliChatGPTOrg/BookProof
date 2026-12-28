@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	การแก้ไข
 RibbonText.RibbonSourceEditing	การแก้ไขซอร์ส
 RibbonText.RibbonProofreading	การพิสูจน์อักษร
 RibbonText.RibbonFullComparison	การเปรียบเทียบแบบเต็ม
-RibbonText.RibbonLayoutPreset	เค้าโครงสำเร็จรูป
 RibbonText.RibbonInsertRow	แทรกแถว
 RibbonText.RibbonDeleteRow	ลบแถว
 RibbonText.RibbonInsertColumn	แทรกคอลัมน์

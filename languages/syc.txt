@@ -4073,7 +4073,6 @@ RibbonText.RibbonEditing	ܬܘܩܢܐ
 RibbonText.RibbonSourceEditing	ܬܘܩܢܐ ܕܡܒܘܥܐ
 RibbonText.RibbonProofreading	ܩܪܝܢܐ ܕܬܘܪܨܐ
 RibbonText.RibbonFullComparison	ܦܘܚܡܐ ܫܠܡܐ
-RibbonText.RibbonLayoutPreset	ܛܘܟܣܐ ܥܬܝܕܐ
 RibbonText.RibbonInsertRow	ܣܝܡ ܣܕܪܐ
 RibbonText.RibbonDeleteRow	ܥܛܝ ܣܕܪܐ
 RibbonText.RibbonInsertColumn	ܣܝܡ ܥܡܘܕܐ
