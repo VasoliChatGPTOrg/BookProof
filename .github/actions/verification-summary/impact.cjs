@@ -30,6 +30,7 @@ function snapshot(plan, commit, index) {
     ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
   return {schema: 1, commit, versions: byId(plan.modules, 'version'),
     fingerprints: byId(plan.modules, 'fingerprint'),
+    local: byId(plan.modules.filter(m => m.local), 'local'),
     contracts: Object.fromEntries(plan.contracts.map(c => [c.id, c.key])),
     integration: createHash('sha256').update(json).digest('hex')};
 }
@@ -40,7 +41,11 @@ function changes(plan, current, previous) {
   const roots = [], downstream = [];
   for (const entry of plan.modules) {
     if (!changed.has(entry.id)) continue;
-    const propagated = Object.hasOwn(before, entry.id) &&
+    // #703. Earlier compositions know only the version graph. Keep that fallback for their first comparison.
+    const oldLocal = previous.local?.[entry.id];
+    const newLocal = current.local?.[entry.id];
+    const localEdit = oldLocal && newLocal && oldLocal !== newLocal;
+    const propagated = !localEdit && Object.hasOwn(before, entry.id) &&
       Object.keys(entry.resolved_dependencies).some(id => changed.has(id));
     (propagated ? downstream : roots).push(entry.id);
   }
@@ -88,7 +93,7 @@ async function compare(core, plan) {
     .addRaw(previous.commit ? 'Compared with ' + previous.commit + '.' : 'No previous composition available. All versions are candidates.', true)
     .addRaw('The cache and tested dependency hashes determine actual reuse. This comparison never skips verification.', true);
   const rows = [];
-  for (const [field, label] of [['roots', 'Changed roots'], ['downstream', 'Changed with upstream dependencies'],
+  for (const [field, label] of [['roots', 'New packages or changed local inputs'], ['downstream', 'Changed with upstream dependencies, no known local edit'],
     ['retests', 'Changed tests with unchanged package versions'], ['removed', 'Removed'], ['contracts', 'Changed contract inputs']]) {
     const ids = result[field];
     if (ids.length) rows.push([label, String(ids.length), ids.join(', ')]);

@@ -106,3 +106,15 @@ test('host changes, removals, generators and unknown packages retain full impact
     assert.deepEqual(affectedProducts({...unchanged, roots: [id]}, false, registry), all);
   }
 });
+
+// #703. An upstream edit must not hide local changes in the same batch.
+test('mixed edits separate local changes from consumers with unchanged local inputs', () => {
+  const base = {...plan, modules: plan.modules.map(m => ({...m, local: 'a'.repeat(64)}))};
+  const next = {...base, modules: base.modules.map(m => ({...m, version: '2',
+    local: ['Domain', 'A'].includes(m.id) ? 'b'.repeat(64) : m.local}))};
+  const current = snapshot(next, sha, '');
+  const result = changes(next, current, snapshot(base, sha, ''));
+  assert.deepEqual(result.roots, ['A', 'Domain']);
+  assert.deepEqual(result.downstream, ['B', 'Final']);
+  assert.deepEqual(changes(next, current, previous).downstream, ['A', 'B', 'Final']);
+});
