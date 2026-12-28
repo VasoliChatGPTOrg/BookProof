@@ -831,8 +831,6 @@ EditWorkspaceText.RibbonPasteSpecial	ವಿಶೇಷವಾಗಿ ಅಂಟಿಸ
 EditWorkspaceText.RibbonFormatPainter	ಫಾರ್ಮ್ಯಾಟ್ ಪೇಂಟರ್
 EditWorkspaceText.RibbonDecreaseIndent	ಇಂಡೆಂಟ್ ಕಡಿಮೆ ಮಾಡಿ
 EditWorkspaceText.RibbonIncreaseIndent	ಇಂಡೆಂಟ್ ಹೆಚ್ಚಿಸಿ
-EditWorkspaceText.RibbonBefore	ಮೊದಲು…
-EditWorkspaceText.RibbonAfter	ನಂತರ…
 EditWorkspaceText.RibbonParagraphSpacing	ಪ್ಯಾರಾಗ್ರಾಫ್ ಅಂತರ
 EditWorkspaceText.RibbonBlockProperties	ಬ್ಲಾಕ್ ಗುಣಲಕ್ಷಣಗಳು
 EditWorkspaceText.RibbonRestoreDesign	ಮರುಸ್ಥಾಪಿಸಿ

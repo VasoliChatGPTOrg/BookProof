@@ -33,12 +33,6 @@
   <data name="RibbonIncreaseIndent" xml:space="preserve">
     <value>Povećaj uvlačenje</value>
   </data>
-  <data name="RibbonBefore" xml:space="preserve">
-    <value>Pre…</value>
-  </data>
-  <data name="RibbonAfter" xml:space="preserve">
-    <value>Posle…</value>
-  </data>
   <data name="RibbonParagraphSpacing" xml:space="preserve">
     <value>Razmak pasusa</value>
   </data>

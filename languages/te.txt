@@ -831,8 +831,6 @@ EditWorkspaceText.RibbonPasteSpecial	ప్రత్యేకంగా అతి
 EditWorkspaceText.RibbonFormatPainter	ఫార్మాట్ పెయింటర్
 EditWorkspaceText.RibbonDecreaseIndent	ఇండెంట్ తగ్గించు
 EditWorkspaceText.RibbonIncreaseIndent	ఇండెంట్ పెంచు
-EditWorkspaceText.RibbonBefore	ముందు…
-EditWorkspaceText.RibbonAfter	తర్వాత…
 EditWorkspaceText.RibbonParagraphSpacing	పేరాల అంతరం
 EditWorkspaceText.RibbonBlockProperties	బ్లాక్ లక్షణాలు
 EditWorkspaceText.RibbonRestoreDesign	పునరుద్ధరించు

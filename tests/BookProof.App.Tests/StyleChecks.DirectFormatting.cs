@@ -32,14 +32,18 @@ public sealed partial class StyleChecks
         studio.DialogAnswers.ParagraphFormatting = request =>
         {
             inspected = true;
-            Assert.True( request.Paragraphs == 1 && request.Fields.Any( field => field.Property == CssProperties.MarginTop ), "The dialog lost the selected paragraph or its editable properties" );
+            Assert.Equal( 1, request.Paragraphs );
+            Assert.Contains( request.Fields, field => field.Property == CssProperties.MarginTop );
+            Assert.Contains( request.Fields, field => field.Property == CssProperties.MarginBottom );
             return Task.FromResult<ImmutableDictionary<string, string>?>( new Dictionary<string, string>
             {
                 [ CssProperties.MarginTop ] = "12px",
                 [ CssProperties.TextAlign ] = "justify"
             }.ToImmutableDictionary() );
         };
-        Execute( studio, "paragraph-properties" );
+        // #709. Opening the shared spacing dialog from Format must keep the paragraph selection.
+        ClickCommandButton( studio, "paragraph-properties", StudioRibbonTab.Format );
+        Pump( studio.WhenIdleAsync() );
         Assert.True( inspected && studio.GlobalStatus.Text == FormattingText.DirectParagraphFormattingApplied, "The paragraph command did not apply its approved values" );
         Assert.True( studio.Session.Project.After!.Resources[ named ].SequenceEqual( namedBytes ), "The local command changed the shared style" );
         Assert.True( ParagraphValue( studio, "SpaceBefore" ) == "12px" && ParagraphValue( studio, "Alignment" ) == "justify", "The Inspector did not reflect the local paragraph values" );

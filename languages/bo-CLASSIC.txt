@@ -831,8 +831,6 @@ EditWorkspaceText.RibbonPasteSpecial	དམིགས་བསལ་དུ་ས�
 EditWorkspaceText.RibbonFormatPainter	ཡིག་བཀོད་བཤུ་བའི་པིར
 EditWorkspaceText.RibbonDecreaseIndent	ནང་འཐེན་བསྐྱུང
 EditWorkspaceText.RibbonIncreaseIndent	ནང་འཐེན་བསྐྱེད
-EditWorkspaceText.RibbonBefore	སྔོན་དུ…
-EditWorkspaceText.RibbonAfter	རྗེས་སུ…
 EditWorkspaceText.RibbonParagraphSpacing	དོན་ཚན་གྱི་བར་སྟོང
 EditWorkspaceText.RibbonBlockProperties	དུམ་བུའི་གཤིས
 EditWorkspaceText.RibbonRestoreDesign	སླར་གསོ

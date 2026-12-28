@@ -831,8 +831,6 @@ EditWorkspaceText.RibbonPasteSpecial	Спеціальне вставлення�
 EditWorkspaceText.RibbonFormatPainter	Формат за зразком
 EditWorkspaceText.RibbonDecreaseIndent	Зменшити відступ
 EditWorkspaceText.RibbonIncreaseIndent	Збільшити відступ
-EditWorkspaceText.RibbonBefore	Перед…
-EditWorkspaceText.RibbonAfter	Після…
 EditWorkspaceText.RibbonParagraphSpacing	Інтервал між абзацами
 EditWorkspaceText.RibbonBlockProperties	Властивості блока
 EditWorkspaceText.RibbonRestoreDesign	Відновити

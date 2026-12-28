@@ -831,8 +831,6 @@ EditWorkspaceText.RibbonPasteSpecial	სპეციალური ჩასმ
 EditWorkspaceText.RibbonFormatPainter	ფორმატის კოპირება
 EditWorkspaceText.RibbonDecreaseIndent	შეწევის შემცირება
 EditWorkspaceText.RibbonIncreaseIndent	შეწევის გაზრდა
-EditWorkspaceText.RibbonBefore	წინ…
-EditWorkspaceText.RibbonAfter	შემდეგ…
 EditWorkspaceText.RibbonParagraphSpacing	აბზაცების დაშორება
 EditWorkspaceText.RibbonBlockProperties	ბლოკის თვისებები
 EditWorkspaceText.RibbonRestoreDesign	აღდგენა

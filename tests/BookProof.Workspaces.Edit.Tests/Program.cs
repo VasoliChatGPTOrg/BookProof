@@ -57,7 +57,9 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
             controls.OfType<RibbonControl<EditRibbonField>>().Select( control => control.Placement ) );
         Assert.Equal( [ "small-caps", "list", "ordered-list" ], buttons.Where( button => button.Checkable ).Select( button => button.Id ) );
         Assert.All( buttons, button => Assert.StartsWith( "sr-", button.Label, StringComparison.Ordinal ) );
-        Assert.Equal( 7, menus.Length );
+        // #709. One dialog edits both paragraph margins without an intermediate menu.
+        Assert.True( Assert.Single( buttons, button => button.Id == "paragraph-properties" ) is { Label: "sr-RibbonParagraphSpacing", Size: RibbonCommandSize.Icon } );
+        Assert.Equal( 6, menus.Length );
         Assert.All( menus, menu => Assert.False( menu.ShowLabel ) );
         var actions = Assert.Single( menus, menu => menu.Label == "sr-RibbonStyleActions" );
         Assert.Equal( [ "update-style-from-selection", "style-from-selection", "style-inventory" ], actions.Choices.Select( choice => choice.Id ) );

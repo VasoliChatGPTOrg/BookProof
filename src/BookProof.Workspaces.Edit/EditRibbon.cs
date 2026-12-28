@@ -85,8 +85,7 @@ internal static class EditRibbon
                     tools.Icon( "ordered-list", "NumberedList", "ordered-list", checkable: true ),
                     tools.Icon( "outdent-list", "RibbonDecreaseIndent", "outdent" ),
                     tools.Icon( "indent-list", "RibbonIncreaseIndent", "indent" ),
-                    Menu( text( "RibbonParagraphSpacing" ), "paragraph",
-                        ( text( "RibbonBefore" ), "paragraph-properties" ), ( text( "RibbonAfter" ), "paragraph-properties" ) ) ) ) );
+                    tools.Icon( "paragraph-properties", "RibbonParagraphSpacing", "paragraph" ) ) ) );
 
         RibbonGroupContent Structure() => tools.Group( "Structure", 2,
             new RibbonColumn( Field( EditRibbonField.Block ), tools.Small( "element-attributes", "RibbonBlockProperties", "paragraph" ) ) );

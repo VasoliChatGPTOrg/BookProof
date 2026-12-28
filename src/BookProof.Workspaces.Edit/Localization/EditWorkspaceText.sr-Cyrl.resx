@@ -34,12 +34,6 @@
   <data name="RibbonIncreaseIndent" xml:space="preserve">
     <value>Повећај увлачење</value>
   </data>
-  <data name="RibbonBefore" xml:space="preserve">
-    <value>Пре…</value>
-  </data>
-  <data name="RibbonAfter" xml:space="preserve">
-    <value>После…</value>
-  </data>
   <data name="RibbonParagraphSpacing" xml:space="preserve">
     <value>Размак пасуса</value>
   </data>

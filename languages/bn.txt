@@ -831,8 +831,6 @@ EditWorkspaceText.RibbonPasteSpecial	বিশেষ পেস্ট করু�
 EditWorkspaceText.RibbonFormatPainter	ফরম্যাট পেইন্টার
 EditWorkspaceText.RibbonDecreaseIndent	ইন্ডেন্ট কমান
 EditWorkspaceText.RibbonIncreaseIndent	ইন্ডেন্ট বাড়ান
-EditWorkspaceText.RibbonBefore	আগে…
-EditWorkspaceText.RibbonAfter	পরে…
 EditWorkspaceText.RibbonParagraphSpacing	অনুচ্ছেদের ব্যবধান
 EditWorkspaceText.RibbonBlockProperties	ব্লকের বৈশিষ্ট্য
 EditWorkspaceText.RibbonRestoreDesign	পুনরুদ্ধার
