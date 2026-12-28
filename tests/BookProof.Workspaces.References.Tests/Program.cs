@@ -10,6 +10,4 @@ public sealed class ReferencesTests() : WorkspaceTests( new ReferencesWorkspaceM
         [] )
     {
         Panes = [ "notes", "module-index", "module-sources" ]
-    } )
-{
-}
+    } );

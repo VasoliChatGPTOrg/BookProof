@@ -13,6 +13,4 @@ public sealed class StructureTests() : WorkspaceTests( new StructureWorkspaceMod
         EditingArrangement.Validation )
     {
         Panes = [ "module-structure" ]
-    } )
-{
-}
+    } );

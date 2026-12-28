@@ -8,6 +8,4 @@ public sealed class StylesTests() : WorkspaceTests( new StylesWorkspaceModule(),
     new( WorkspaceKind.Styles, WorkMode.Edit, StudioRibbonTab.Styles, [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Format, StudioRibbonTab.View ], [] )
     {
         Panes = [ "styles", "module-style-inventory", "inspector" ]
-    } )
-{
-}
+    } );

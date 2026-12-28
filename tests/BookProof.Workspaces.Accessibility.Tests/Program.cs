@@ -14,6 +14,4 @@ public sealed class AccessibilityTests() : WorkspaceTests( new AccessibilityWork
         EditingArrangement.Validation )
     {
         Panes = [ "module-structure", "validation" ]
-    } )
-{
-}
+    } );

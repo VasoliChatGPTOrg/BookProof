@@ -13,6 +13,4 @@ public sealed class ReviewTests() : WorkspaceTests( new ReviewWorkspaceModule(),
         EditingArrangement.Proofreading )
     {
         Panes = [ "book", "annotations", "issues" ]
-    } )
-{
-}
+    } );
