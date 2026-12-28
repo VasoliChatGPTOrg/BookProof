@@ -1627,6 +1627,9 @@ body .prototype-tools{overflow-x:auto;white-space:nowrap;gap:10px;scrollbar-widt
 #results18 .object18 span{white-space:normal}
 
 .bp15-nav{container-type:inline-size}
+.dock-body>.bp15-nav{max-height:100%}
+.dock-body>.bp15-nav>.bp15-tree{overflow:auto}
+@media(pointer:fine) and (max-height:720px){.bp15-tree-row{min-height:27px}.bp15-tree-row .bp15-jump{padding-block:4px}}
 @container(max-width:224px){.bp15-nav-tabs{display:grid;grid-template-columns:1fr 1fr}.bp15-nav-tabs button{min-height:26px}}
 body:has(#consent18:not([hidden])) #activity18{visibility:hidden}
 @media(max-width:1080px){
@@ -2586,7 +2589,10 @@ const library=new Map(), opened=[];
 let currentBook;
 const documentFields=['selection','blockStyles','compareStyles','theme','selectedTheme','bookPalette','lang','style','dirty','drafts','validation','change','issue','manual','local','toggles','selects','checks','segs'];
 function captureBook(){
+  const code=$('#source-text');
   return {
+    selection:[code.selectionStart,code.selectionEnd,code.selectionDirection],
+    codeScroll:[code.scrollLeft,code.scrollTop],
     text:originalEditor, source:v8.source, fields:Object.fromEntries(documentFields.map(k=>[k,state[k]])),
     meta11, bookmarks11, annotation11, anno13, annoHistory13, annoCounter13,
     readerAnchor13, readerSourceCursor13, v10reader, v10print, refState, selectedStructure,
@@ -2626,6 +2632,9 @@ function openBook(name){
   renderWorkspace();
   $('#editor-scroll').scrollTop=book.scroll;
   layout();
+  const code=$('#source-text');
+  code.setSelectionRange(...book.selection);
+  code.scrollTo(...book.codeScroll);
 }
 function drawBooks(){
   if(!currentBook)return;
@@ -3149,6 +3158,9 @@ function showObject18(target,x,y){
   }else if(tab){
     const name=opened[+tab.querySelector('[role=tab]').dataset.openBook];
     openBook(name);
+    // Switching books rebuilds the strip. Return to the live tab even for clicks on its icon.
+    target=bookStrip.querySelector('[role=tab][aria-selected=true]');
+    menuTarget18=target;
     ids=['save','saveAs','properties','go.Reading','go.Print','privacy','close'];
     label=name+'.epub';
   }else if(closest('.header,.ribbon-panel,.prototype-tools,.status')){
@@ -3254,7 +3266,8 @@ const consent18=document.createElement('aside');
 consent18.id='consent18';
 consent18.hidden=true;
 consent18.setAttribute('role','region');
-consent18.setAttribute('aria-label','Assistant request');
+consent18.setAttribute('aria-label','Simulated assistant request');
+consent18.setAttribute('aria-describedby','request-info18');
 body.append(consent18);
 function aiCommands18(){return [...commands18.values()].filter(c=>c.seen!=='user'&&c.level)}
 function permission18(c,p=policy18){return p.commands[c.id]??p.levels[c.level]??'Ask'}
@@ -3344,14 +3357,15 @@ function permissions18(){
   $('#accept18').onclick=()=>{if(pending18)reject18();policy18=draft;dialog.close();syncAI18()};
   render();
 }
-function log18(c,result,undo){
-  activityLog18.unshift({label:c.label,agent:agent18,book:currentBook,result,undo});
+function log18(c,result,undo,book=currentBook){
+  activityLog18.unshift({label:c.label,agent:agent18,book,result,undo});
   paintLog18();
+  if(book===currentBook&&!activityPanel18.hidden&&!dialog.open)focus18($('#run18'));
 }
 function reject18(){
   const request=pending18;
   pending18=null;consent18.hidden=true;
-  if(request)log18(request.c,'Denied');
+  if(request)log18(request.c,'Denied',undefined,request.book);
 }
 function request18(c){
   if(!agent18||pending18||!c||c.seen==='user')return;
@@ -3363,11 +3377,11 @@ function request18(c){
     consent18.hidden=true;pending18=null;
     if(!agent18||currentBook!==book||mode!==v10mode||hiddenBooks18.has(book)||permission18(c)==='Never'||c.why?.())return;
     const result=c.run();
-    log18(c,result?.message||'Allowed in demo',result?.undo);
+    log18(c,result?.message||'Allowed in demo',result?.undo,book);
   };
   if(permission18(c)==='Allow')return apply();
   pending18={c,book,mode};
-  consent18.innerHTML=`<b>${esc(agent18)} requests permission</b><p>${esc(c.label)} · ${esc(book)}.epub · ${esc(mode)}</p>
+  consent18.innerHTML=`<b>Simulation · ${esc(agent18)} requests permission</b><p id="request-info18">${esc(c.label)} · ${esc(book)}.epub · ${esc(mode)}</p>
     <p>${esc(c.tip)} ${c.level.startsWith('Read')?'A real connection would share this content with the provider.':''}</p>
     <div class="dialog-actions"><button id="deny18">Don’t allow</button><button id="once18">Only this time</button></div>
     <div class="dialog-actions"><button id="never18">Never this command</button><button id="always18">Always this command</button></div>`;
@@ -3376,6 +3390,7 @@ function request18(c){
   $('#never18').onclick=()=>{policy18.commands[c.id]='Never';reject18()};
   $('#always18').onclick=()=>{policy18.commands[c.id]='Allow';apply()};
   paintLog18();
+  focus18($('#deny18'));
 }
 function paintLog18(){
   const available=aiCommands18().filter(c=>(!c.scope||c.scope===v10mode)&&!c.why?.());
@@ -3613,8 +3628,10 @@ function installAccess18(){
   body.append(tip18);
   tip18.onpointerenter=()=>clearTimeout(leave18);
   tip18.onpointerleave=hideTip18;
-  document.addEventListener('pointerover',hint18);
-  document.addEventListener('focusin',hint18);
+  // A ribbon switch can put a different control under a stationary pointer.
+  document.addEventListener('pointermove',hint18);
+  document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hint18(e)});
+  document.addEventListener('click',hideTip18,true);
   document.addEventListener('pointerout',e=>{
     if(hovering18?.contains(e.target)&&!hovering18.contains(e.relatedTarget))leave18=setTimeout(hideTip18,140);
   });
@@ -3685,7 +3702,7 @@ function installAccess18(){
     }
     if(k==='f6'){
       stop();const areas=['.tabs .tab.active,.context-tab.active','.ribbon-panel.current button','.book-item [aria-selected=true]','.dock button','#document-host .bp13-reader-viewport,#document-host .v10-surface,#editor-scroll,#comparison-workspace','#activity18 button,#consent18 button','.status button'].map(s=>$$(s).find(visible18)).filter(Boolean);
-      const n=areas.findIndex(b=>b===e.target||b.contains(e.target)||b.closest('.ribbon-panel,.dock,.status,.tabs')?.contains(e.target));
+      const n=areas.findIndex(b=>b===e.target||b.contains(e.target)||b.closest('.ribbon-panel,.dock,.status,.tabs,.book-strip')?.contains(e.target));
       focus18(areas[(n+(e.shiftKey?-1:1)+areas.length)%areas.length]);return;
     }
 

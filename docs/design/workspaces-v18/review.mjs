@@ -89,6 +89,23 @@ try {
       assert.equal(await page.locator('.book-list [aria-selected=true]').getAttribute('id'),tabIds[1]);
       await key('ArrowLeft');
       assert.equal(await page.locator('.book-list [aria-selected=true]').getAttribute('id'),tabIds[0]);
+      // #709. A right click can switch books and replace the original menu anchor.
+      const focusedId=()=>page.evaluate(()=>document.activeElement.id);
+      await page.locator('#'+tabIds[1]+' span').click({button:'right'});
+      assert.equal(await page.locator('#popup [role=menu]').getAttribute('aria-label'),'Emitor 002.epub');
+      await key('Escape');
+      assert.equal(await focusedId(),tabIds[1]);
+      await key('Shift+F10');
+      assert(await page.locator('#popup [data-bp=close]').isVisible());
+      await key('Escape');
+      assert.equal(await focusedId(),tabIds[1]);
+      await page.locator('[data-close-book="1"]').focus();
+      await key('Shift+F6');
+      assert(await page.evaluate(()=>!!document.activeElement.closest('.ribbon-panel.current')));
+      await key('F6');
+      assert.equal(await focusedId(),tabIds[1]);
+      await key('ArrowLeft');
+      assert.equal(await focusedId(),tabIds[0]);
       await key('Alt+w');await snap('chooser');await key('Escape');
       for(const [name,tabs] of Object.entries(workspaces)){
         await switchTo(name);
@@ -101,6 +118,15 @@ try {
           assert(heightNow>=height-195,name+' viewport '+heightNow);
           assert(await page.locator('.book-list').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
           if(name==='Print')assert(await area.evaluate(e=>e.scrollHeight<=e.clientHeight+1),'Fit spread must show the footer');
+        }
+        // #709. At 900 × 690 the chapter list previously pushed both footer actions under the status bar.
+        if(name==='Reading'){
+          const footer=page.locator('.dock-body .bp15-nav-footer');
+          assert(await footer.evaluate(f=>f.getBoundingClientRect().bottom<=f.closest('.dock-body').getBoundingClientRect().bottom));
+          const lastChapter=page.locator('.dock-body .bp15-tree .bp15-jump').last();
+          await lastChapter.focus();
+          assert(await lastChapter.evaluate(c=>c.getBoundingClientRect().bottom<=c.closest('.bp15-tree').getBoundingClientRect().bottom+1));
+          await page.locator('.dock-body .bp15-tree').evaluate(t=>t.scrollTop=0);
         }
         await snap(name);
         for(const tab of ['Home',...tabs,'View']){
@@ -120,6 +146,7 @@ try {
         }
         if(name==='Print'){
           const editor='.book-strip button[aria-pressed]';
+          assert(await page.locator('#tip18').isHidden(),'Changing ribbons must not trigger hover help under a stationary pointer');
           assert.equal(await page.locator(editor).getAttribute('aria-pressed'),'false');
           await click(editor);await snap('print-editor');await click(editor);
         }
@@ -172,7 +199,18 @@ try {
       assert(await page.isDisabled('#choose18'));await audit18('connect');
       await click('#agree18');await click('#choose18');await audit18('choose');await click('#enable18');await audit18('log');
       await page.selectOption('#try18','bookmark.start');await click('#run18');
-      await snap('consent');await key('Escape');
+      // #709. Switching books dismisses an outstanding request in the originating book only.
+      await snap('consent');
+      assert.equal(await focusedId(),'deny18');
+      assert.match(await page.locator('#consent18').innerText(),/Simulation/);
+      await key('Control+PageDown');
+      assert(await page.locator('#consent18').isHidden());
+      assert.equal(await page.locator('#activity18 li').count(),0);
+      await key('Control+PageUp');
+      assert.match(await page.locator('#activity18 li').innerText(),/Denied/);
+      await click('#run18');await key('Escape');
+      assert.equal(await focusedId(),'run18');
+      assert.equal(await page.locator('#activity18 li').count(),2);
       assert.match(await page.locator('#activity18').innerText(),/Denied/);
       await click('#run18');await click('#once18');await click('[data-revert18]');
       await click('#activity18 [data-bp="privacy"]');await click('#run18');
@@ -193,7 +231,31 @@ try {
       await key('Control+PageUp');assert.equal(await activeBook(),original);
       assert.match(await page.locator('#activity18').innerText(),/Denied by policy/);
       await click('#stop18');await click('#close-log18');
+      // #709. Close an inactive book through its menu and reopen it from the sample library.
+      await page.locator('#'+tabIds[2]).click({button:'right'});
+      await click('#popup [data-bp=close]');
+      assert.equal(await page.locator('.book-list [role=tab]').count(),tabIds.length-1);
+      assert.equal(await focusedId(),tabIds[1]);
+      await click('#open-book');
+      await click('#popup [data-name="Emitor 003"]');
+      assert.equal(await activeBook(),'Emitor 003.epub');
+      assert.equal(await page.locator('.book-list [role=tab]').count(),tabIds.length);
       await click('#prototype18');await click('#contrast18');await click('#prototype18');await key('F6');await snap('contrast');
+      // #709. A source draft, backwards selection and scroll belong to one book.
+      await switchTo('Edit');
+      await click('[data-side=editor][data-mode=Code]');
+      const code=page.locator('#source-text');
+      const draft='Unapplied source draft\n'.repeat(100);
+      await code.fill(draft);
+      await code.evaluate(t=>{t.setSelectionRange(12,19,'backward');t.scrollTop=100});
+      const position=()=>code.evaluate(t=>[t.selectionStart,t.selectionEnd,t.selectionDirection,t.scrollTop]);
+      const saved=await position();
+      assert(saved[3]>0);
+      await key('Control+PageDown');
+      assert.doesNotMatch(await code.inputValue(),/Unapplied source draft/);
+      await key('Control+PageUp');
+      assert.equal(await code.inputValue(),draft);
+      assert.deepEqual(await position(),saved);
     } finally {
       await page.screenshot({path:join(dir,'last.png')}).catch(()=>{});
       await page.close();

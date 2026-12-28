@@ -42,6 +42,27 @@ Interactive prototype for owner review. The standalone file contains the sample 
 - [x] Preserved the sample book's missing alternative text and low-contrast finding. The diagram has a fallback title and the audit excerpt identifies its contrast enhancement. The original text color remains available for correction.
 - [x] Exercised bookmark creation, rename and removal through pointer and keyboard menus, tooltip dismissal, a custom shortcut, search results, high contrast, F6, simulated connection, denial, one-time consent, undo, per-command policy and hidden-book refusal.
 
+### Cross-book checks (#709)
+
+- Open the menu on an inactive book. Escape should focus the newly selected tab.
+  Repeat with Shift+F10. Shift+F6 from the close control should reach the ribbon
+  and F6 should return to the active tab. Close the third book from its menu and
+  reopen it from the sample list.
+- While a simulated bookmark request awaits consent, switch books. The request
+  should disappear. Only the original book should record the denial. The prompt
+  identifies the simulation, initially focuses the refusal button and returns
+  focus to Request after Escape.
+- In Code, enter an unapplied draft, select backwards and scroll. Switch books
+  and return. Check both selection endpoints, direction, scroll offset and text.
+- At 900 × 690 the Reading navigator previously extended 7 CSS pixels below
+  its visible panel. Keep Current and Add above the status bar. Scroll the chapter
+  list separately when needed. The shorter rows only apply to fine pointers in
+  windows up to 720 CSS pixels tall.
+- In Print, switch to View from the overflow menu at 900 × 690. Leave the
+  pointer still while the ribbon changes. No tooltip should appear over Show
+  editor. Move to the workspace chooser, hover its tooltip and dismiss it
+  with Escape.
+
 ### Reproduction and limits
 
 Set `AXE_CORE_PATH` to the absolute path of a local `axe-core/axe.min.js` to include the accessibility scans in the review. Without this path the script runs the interaction and screenshot checks alone. The HTML itself has no dependency on axe-core.
