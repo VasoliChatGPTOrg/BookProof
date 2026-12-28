@@ -104,8 +104,7 @@ these controls only. It does not establish full touch accessibility.
 
 ### Native compact layout measurements
 
-[Linux captures from build 2811](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52226949572/artifacts/18024867439)
-include 91319130d and 365d6e9d9. The desktop status strip uses 26 DIP and the touch
+The historical Linux captures from build 2811 are no longer downloadable. They included 91319130d and 365d6e9d9. The desktop status strip uses 26 DIP and the touch
 strip uses 40 DIP. The four comparisons retained the full zoom slider thumb at the
 same slider setting. Print fits a single page and scales its contents to fit the
 available area. The HTML comparison above uses a spread.
@@ -115,35 +114,81 @@ available area. The HTML comparison above uses a spread.
 | 900 × 690 | 197 → 221 | 262 × 372 → 279 × 396 | 13.36% |
 | 1280 × 800 | 331 → 355 | 346 × 490 → 362 × 514 | 9.75% |
 
-### Native migration inventory at 10095c584
+### Native migration inventory at acf591d44
 
-This is a source review of [registered layouts](../../../src/BookProof.WorkspaceModel/Surfaces/WorkspaceCatalog.cs)
-and the twelve BookProof.Workspaces.* modules. The table compares task tabs.
-Expose shared Home and View consistently, while keeping optional commands available
-through customization. Verify actual rendered order, focus and availability in the
-native application before marking a workspace complete.
+[Issue 709](https://github.com/VasoliChatGPTOrg/BookProof/issues/709) tracks native acceptance.
+This inventory records registrations and test locations. A linked scenario covers part of
+the review question. It does not certify a passing run or a visual match.
 
-| Workspace | Existing native task tabs | Work toward V18 |
+All twelve built-in descriptors place Home first and View last. The first task tab
+below is the default on a fresh layout. A saved available tab takes precedence.
+Preserve [numeric tab IDs](../../../src/BookProof.WorkspaceModel/WorkspaceTabs.cs).
+Review in the UI means Proofing. The legacy Review ID still restores Compare.
+
+| Built-in definition | Task tabs between Home and View | Native review |
 | --- | --- | --- |
-| Reading | Reading, Annotations | Check shared Home, navigation and selection commands. |
-| Edit | Home, Styles, Design, Insert, References, EPUB, Proofing | Split Format from Home, open Format first and move Insert ahead of Styles. Surface proofing as Review. |
-| Compare | Home, Proofing, Compare | Lead with Compare, then Review and Format. Preserve access to optional editing tabs. |
-| Structure | EPUB, Validation | Lead with Structure, retaining EPUB and Validation. |
-| Styles | Styles, Design | Add Format for applying styles to the selection. |
-| References | References | Promote optional Insert to a default tab. |
-| Review | Proofing, Validation | Use the Review label for proofing and offer Format. Preserve optional tools. |
-| Accessibility | Validation, Proofing, EPUB | Add Structure after Validation. Keep access to Proofing and EPUB. |
-| Automation | Automation, Validation | Check preview and apply states. Keep optional EPUB. |
-| Print | Five layout and output tabs | Verify order and page controls. Keep the existing optional editor and optional Validation. |
-| Publishing | Publishing, EPUB, Validation | Check export availability and optional Proofing. |
-| Workspace Designer | View | Give layout editing a dedicated Workspace tab. |
+| [Reading](../../../src/BookProof.Workspaces.Reading/ReadingWorkspaceModule.cs) | Reading → Annotations | Restore position and marks without changing Print. |
+| [Edit](../../../src/BookProof.Workspaces.Edit/EditWorkspaceModule.cs) | Format → Insert → Styles → Design → References → EPUB → Review | Keep the chapter strip local and preserve draft selections. |
+| [Compare](../../../src/BookProof.Workspaces.Compare/CompareWorkspaceModule.cs) | Compare → Review → Format | Show both book identities. Only Revision accepts edits. |
+| [Structure](../../../src/BookProof.Workspaces.Structure/StructureWorkspaceModule.cs) | Structure → EPUB → Validation | Keep Insert, References and Review optional. |
+| [Styles](../../../src/BookProof.Workspaces.Styles/StylesWorkspaceModule.cs) | Styles → Design → Format | Distinguish the style definition from local formatting. |
+| [References](../../../src/BookProof.Workspaces.References/ReferencesWorkspaceModule.cs) | References → Insert | Open Notes, Index and Sources beside the book. |
+| [Review](../../../src/BookProof.Workspaces.Review/ReviewWorkspaceModule.cs) | Review → Validation → Format | Keep Styles, References and EPUB optional. |
+| [Accessibility](../../../src/BookProof.Workspaces.Accessibility/AccessibilityWorkspaceModule.cs) | Validation → Structure → Review → EPUB | The last two pages extend the prototype. Preserve access in overflow. |
+| [Automation](../../../src/BookProof.Workspaces.Automation/AutomationWorkspaceModule.cs) | Automation → Validation | Keep EPUB optional. Preview must leave the book untouched. |
+| [Print](../../../src/BookProof.Workspaces.Print/PrintWorkspaceModule.cs) | Page Layout → Typesetting → Preparation → Book Matter → Print Output | Start with preview alone. Restore the editor on request. Validation is optional. |
+| [Publishing](../../../src/BookProof.Workspaces.Publishing/PublishingWorkspaceModule.cs) | Publishing → EPUB → Validation | Keep Review optional. Use Print for the PDF layout. |
+| [Workspace Designer](../../../src/BookProof.Workspaces.Designer/DesignerWorkspaceModule.cs) | Workspace | Distinguish the active workspace from a saved layout. |
 
-[Persisted tab IDs](../../../src/BookProof.WorkspaceModel/WorkspaceTabs.cs) require care.
-The legacy Review value maps to Compare. Keep that migration for old presets and
-map the new Review label to proofing commands. Preserve existing numeric values.
-Table, Image, Footnote, Link and Source identities already exist. Check selection
-lifetime and the object menu for each. [Print preview](../../../src/BookProof.App/Studio/Print/StudioWindow.PrintPreview.cs)
-already defaults to preview alone and keeps the editor alive. Verify it before
-changing it. The native shell already specifies a 26 DIP status bar and 28 DIP dock
-header. Its 34 DIP ribbon tab and 74 DIP ribbon are candidates for comparison with
-the prototype's 30 and 70 pixels. Preserve touch overrides.
+#### Ribbon review for the next native capture
+
+Compare [registered pages](../../../tests/BookProof.App.Tests/ShellChecks.Captures.cs)
+with the prototype groups below. Include the five contextual pages at the end.
+Use the Light narrow and normal captures at 1040 and 1440 DIP. For Reading,
+Automation and Publishing use the workspace entry captures at those widths.
+At 1920 DIP check the expanded regular pages. Exercise collapsed groups and
+More tabs directly. A missing command ID in the tree alone cannot distinguish
+a hidden action from an untagged gallery, custom field or menu item.
+
+| Page and related test | V18 groups in order | Check in the running app |
+| --- | --- | --- |
+| [Home](../../../tests/BookProof.App.Tests/ShellChecks.FileCommands.cs) | Clipboard → Book → Workspace → Output → Assistant → Help | Check Paste choices and the F1 command list. No native AI provider or permission flow is installed. |
+| [Format](../../../tests/BookProof.App.Tests/EditingChecks.ParagraphFormatting.cs) | Font → Paragraph → Active style → Structure → Typography | One spacing action should reach both fields without losing the range. |
+| [Insert](../../../tests/BookProof.App.Tests/EditingChecks.LinkEditing.cs) | Content → Structure → Links | Open the dialog on the selection and cancel without a draft change. |
+| [Styles](../../../tests/BookProof.App.Tests/StyleChecks.StyleInventory.cs) | Style gallery → Definitions → Library → Optimization | Distinguish browsing the library from applying a style. |
+| [Design](../../../tests/BookProof.App.Tests/StyleChecks.BookThemes.cs) | Book theme gallery → Colors → Restore → Theme definitions → Library | Restore the original without discarding the saved theme. |
+| [References](../../../tests/BookProof.App.Tests/ReferenceChecks.CitationInsertion.cs) | Notes → Citations → Bibliography → Zotero → Navigation → Captions & index | Check source selection and citation insertion separately. |
+| [EPUB](../../../tests/BookProof.App.Tests/EditingChecks.DraftCommits.cs) | Package → Structure → Source → Drafts → Validation | Keep invalid drafts recoverable and prevent publishing them. |
+| [Review](../../../tests/BookProof.App.Tests/ProofingChecks.ProofingIssuesPanel.cs) | Proofing → Issues → Language → Dictionaries → Checks → Text cleanup | Select a finding before offering corrections. Capture ID is proofing. |
+| [Compare](../../../tests/BookProof.App.Tests/ReviewChecks.WholeBookComparison.cs) | Comparison → Changes → Review → Batch | Open Types directly. Reject clicks belonging to another book. |
+| [View](../../../tests/BookProof.App.Tests/ShellChecks.WorkspaceMatrix.cs) | Document → Panels → Display → Appearance → Window | Verify Contents and Resources lead to different panels. |
+| [Reading](../../../tests/BookProof.App.Tests/ReadingChecks.ReadingRibbons.cs) | Navigation → Chapters → Flow → Typography → Source pages → Dictionary | Find Resources under More without losing Contents. |
+| [Annotations](../../../tests/BookProof.App.Tests/ReadingChecks.ReadingInk.cs) | Text marks → Draw → Ink → Margins → Review marks | Check ink controls at narrow width and restore marks after switching. |
+| [Structure](../../../tests/BookProof.App.Tests/ShellChecks.WorkspaceMatrix.cs) | Navigation → Chapters → Semantic structure | Separate chapter navigation from reading order and semantic changes. |
+| [Validation](../../../tests/BookProof.App.Tests/ProofingChecks.ValidationProfile.cs) | Checks → Findings → Profiles | Change profiles and check findings and cancellation. |
+| [Automation](../../../tests/BookProof.App.Tests/PreparationChecks.AutomationWorkspace.cs) | Rules → Execution → History | Distinguish inspection of history from report export. |
+| [Publishing](../../../tests/BookProof.App.Tests/PrintChecks.PublishingRibbon.cs) | Publication → Preflight → Export | Verify preflight availability before export. |
+| [Workspace](../../../tests/BookProof.App.Tests/ShellChecks.CustomWorkspaces.cs) | Workspace → Configuration → Library | Reopen a custom layout without replacing its stored order. |
+| [Page Layout](../../../tests/BookProof.App.Tests/PrintChecks.PrintMargins.cs) | Profile → Page setup → Binding → Columns → Preview → Settings | Verify page setup changes in preview without opening the editor. |
+| [Typesetting](../../../tests/BookProof.App.Tests/PrintChecks.PrintFonts.cs) | Fonts → Alignment → Spacing → Text flow → CSS & styles → Preview | Check font controls and overflow at the narrow width. |
+| [Preparation](../../../tests/BookProof.App.Tests/PrintChecks.PrintPreparationChanges.cs) | Text → Heuristics → Structure → Transform → Review | Require explicit acceptance before editing the revision. |
+| [Book Matter](../../../tests/BookProof.App.Tests/PrintChecks.GeneratedLists.cs) | Cover → Contents & index → Running matter → Preview | Preview generated matter without changing the source. |
+| [Print Output](../../../tests/BookProof.App.Tests/PrintChecks.PrintOutputRange.cs) | Preflight → Output range → Sheet & binding → Preview → Output | Check range selection and unavailable output actions. |
+| [Table](../../../tests/BookProof.App.Tests/EditingChecks.TableSpans.cs) | Rows & columns → Cells → Table | Verify merged cells and keep selection through a menu action. |
+| [Image](../../../tests/BookProof.App.Tests/EditingChecks.ImageEditing.cs) | Image → Layout | Use a picture selection and verify replacement and size controls. |
+| [Footnote](../../../tests/BookProof.App.Tests/NavigationChecks.ContextMenus.cs) | Footnote | A note reference must not offer plain unlink. |
+| [Link](../../../tests/BookProof.App.Tests/EditingChecks.LinkEditing.cs) | Hyperlink | Preserve formatted text and named destinations on unlink. |
+| [Source](../../../tests/BookProof.App.Tests/EditingChecks.MixedSourceSyntax.cs) | Editing → Navigation | Check Code focus and retain local source navigation. |
+
+#### Remaining evidence
+
+- [ ] Compare all twelve workspace strips and 27 pages at the same revision.
+  Check enabled state and focus with keyboard, pointer and a translated interface.
+- [ ] Compare the 900 × 690 and 1280 × 800 Edit and Print views again after the
+  ribbon spacing changes. Record actual content area, clipping, focus rings and
+  touch target sizes. The earlier 24 DIP improvement applies to the status row.
+- [ ] Verify switching, dismissing and replacing books with a pending draft,
+  including stale menu events. Check hidden books and consent separately if an
+  assistant provider becomes available. The prototype cannot supply that evidence.
+- [ ] Link the passing GitHub jobs, visual review and downloadable applications
+  on the ticket. Keep any unverified platforms and actions explicit.
