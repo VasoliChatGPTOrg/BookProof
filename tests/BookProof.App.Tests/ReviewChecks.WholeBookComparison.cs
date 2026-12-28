@@ -64,8 +64,13 @@ public sealed partial class ReviewChecks
         Assert.DoesNotContain( "workspace-reading", original );
         Assert.Equal( ShellText.ProjectProperties, original[ "project-properties" ].Header as string );
         // #709. Exercise the platform shortcut while the tab has focus after the menu closes.
-        SwitchBook( Key.PageDown, PhysicalKey.PageDown, BookSide.Revision );
-        SwitchBook( Key.PageUp, PhysicalKey.PageUp, BookSide.Original );
+        SwitchBook( Key.PageDown, PhysicalKey.PageDown, BookSide.Revision, CommandKey );
+        SwitchBook( Key.PageUp, PhysicalKey.PageUp, BookSide.Original, CommandKey );
+        // #709. V18 wraps at either end and leaves the selected book ready for the next keyboard action.
+        SwitchBook( Key.Left, PhysicalKey.ArrowLeft, BookSide.Revision );
+        SwitchBook( Key.Right, PhysicalKey.ArrowRight, BookSide.Original );
+        SwitchBook( Key.End, PhysicalKey.End, BookSide.Revision );
+        SwitchBook( Key.Home, PhysicalKey.Home, BookSide.Original );
         var revision = OpenMenu( BookSide.Revision );
         Assert.Equal( ShellText.SaveProject, revision[ "save" ].Header as string );
         Assert.Equal( ShellText.SaveProjectAs, revision[ "save-project-as" ].Header as string );
@@ -90,9 +95,9 @@ public sealed partial class ReviewChecks
         Assert.NotNull( buffer.Error );
         return;
 
-        void SwitchBook( Key key, PhysicalKey physical, BookSide expected )
+        void SwitchBook( Key key, PhysicalKey physical, BookSide expected, RawInputModifiers modifiers = RawInputModifiers.None )
         {
-            KeyStroke( studio, key, CommandKey, physical, null );
+            KeyStroke( studio, key, modifiers, physical, null );
             Pump( studio.WhenIdleAsync() );
             Assert.Equal( expected, studio.State.ActiveSide );
             var tab = Assert.IsType<TabItem>( studio.BookTabs.SelectedItem );

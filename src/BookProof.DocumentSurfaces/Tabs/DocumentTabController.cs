@@ -69,13 +69,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         var target = tabs[ index ];
         if ( target.Tag is not DocumentLocation location )
         {
-            // #709. A keyboard menu must reopen on the new book. Leave focus in the editor when switching from there.
-            var follow = strip.IsKeyboardFocusWithin;
-            strip.SelectedItem = target;
-            if ( follow )
-            {
-                target.Focus( NavigationMethod.Directional );
-            }
+            SelectBook( target );
             return;
         }
 
@@ -83,8 +77,47 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         await host.RefreshAfterStructureChangeAsync();
     }
 
+    // #709. A keyboard menu must reopen on the new book. Leave focus in the editor when switching from there.
+    private void SelectBook( TabItem target )
+    {
+        var follow = host.Books.IsKeyboardFocusWithin;
+        host.Books.SelectedItem = target;
+        if ( follow )
+        {
+            target.Focus( NavigationMethod.Directional );
+        }
+    }
+
+    private void NavigateBookTabs( object? sender, KeyEventArgs e )
+    {
+        var books = host.Books;
+        if ( host.Closed || !CanChangeTabs || host.Rendering.Suppressed || e.KeyModifiers != KeyModifiers.None ||
+            e.Source is not TabItem { Tag: BookSide } tab || books.ItemCount < 2 )
+            return;
+
+        var index = books.Items.IndexOf( tab );
+        if ( index < 0 )
+            return;
+
+        var step = books.FlowDirection == FlowDirection.RightToLeft ? - 1 : 1;
+        var next = e.Key switch
+        {
+            Key.Home => 0,
+            Key.End => books.ItemCount - 1,
+            Key.Left => ( index - step + books.ItemCount ) % books.ItemCount,
+            Key.Right => ( index + step + books.ItemCount ) % books.ItemCount,
+            _ => - 1
+        };
+        if ( next < 0 || books.Items[ next ] is not TabItem target )
+            return;
+
+        e.Handled = true;
+        SelectBook( target );
+    }
+
     public void Attach( Control root, Func<KeyEventArgs, string?> shortcut )
     {
+        host.Books.AddHandler( InputElement.KeyDownEvent, NavigateBookTabs, RoutingStrategies.Tunnel );
         host.Books.SelectionChanged += ( _, _ ) =>
         {
             if ( host.Closed || host.Rendering.Suppressed || host.Books.SelectedItem is not TabItem { Tag: BookSide side } )
