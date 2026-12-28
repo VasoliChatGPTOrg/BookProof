@@ -219,10 +219,16 @@ async function review({context, core, github, token}, infer = fetch, root = proc
   let answers;
   let unavailable;
   const scopes = new Map();
+  const failures = new Map();
+  function failure(stage, error) {
+    // Do not log raw HTTP errors, headers, model output or source fragments.
+    const status = Number.isInteger(error?.status) ? ' HTTP ' + error.status : error?.name === 'TimeoutError' ? ' timeout' : '';
+    return stage + status;
+  }
   const comparisons = new Map();
   let stage = 'GitHub compare';
   try {
-    const data = await Promise.all(selected.map(async row => {
+    const results = await Promise.allSettled(selected.map(async row => {
       const {owner} = row;
       const from = comparisonBase(row);
       if (!comparisons.has(from)) comparisons.set(from, github.rest.repos.compareCommitsWithBasehead({
@@ -233,6 +239,13 @@ async function review({context, core, github, token}, infer = fetch, root = proc
       scopes.set(owner, scope);
       return {owner, from, ...sample};
     }));
+    // #703. A missing producer diff must not suppress other comparisons or receive a prediction.
+    const data = [];
+    for (const [i, result] of results.entries()) {
+      if (result.status === 'fulfilled') data.push(result.value);
+      else failures.set(selected[i].owner, failure(stage, result.reason));
+    }
+    if (!data.length) throw results[0].reason;
     const request = {
       method: 'POST', signal: AbortSignal.timeout(20000),
       headers: {Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
@@ -273,18 +286,17 @@ async function review({context, core, github, token}, infer = fetch, root = proc
     }
     stage = choice.finish_reason === 'length' ? 'Truncated model response' : 'Invalid prediction JSON';
     const {predictions} = JSON.parse(choice.message?.content);
-    answers = selected.map(row => prediction(predictions, row.owner));
+    answers = selected.map(row => scopes.has(row.owner) ? prediction(predictions, row.owner) : undefined);
     const valid = answers.filter(Boolean).length;
-    if (valid !== selected.length) unavailable = 'Incomplete predictions (' + valid + '/' + selected.length + ' valid)';
+    if (valid !== data.length) unavailable = 'Incomplete predictions (' + valid + '/' + data.length + ' valid)';
   } catch (error) {
-    // Do not log raw HTTP errors, headers, model output or source fragments.
-    const status = Number.isInteger(error?.status) ? ' HTTP ' + error.status : error?.name === 'TimeoutError' ? ' timeout' : '';
-    unavailable = stage + status;
+    unavailable = failure(stage, error);
     core.notice('Impact sample available for manual review. Unavailable: ' + unavailable);
   }
   const checks = compare(selected, answers);
   for (const row of checks) {
     row.scope = scopes.get(row.owner);
+    if (failures.has(row.owner)) row.alert = failures.get(row.owner);
     if (row.reason === 'verified package') {
       if (row.scope?.local) row.alert = 'Investigate local changes in restored package';
       else if (row.scope?.tests) row.alert = 'Investigate test changes in restored package';

@@ -689,6 +689,50 @@ test('a local edit in a fully restored package still triggers a notice without a
   assert.equal(cacheRates.build.reused, 2);
 });
 
+// #703. A deleted producer commit must not discard a slower, successful comparison for another package.
+test('the advisory reviewer isolates failed comparisons and ignores unsolicited predictions for them', async t => {
+  const {review} = require('../../../scripts/impact-review.cjs');
+  const root = mkdtempSync(join(tmpdir(), 'impact-partial-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const cache = join(root, '.bookproof/module-cache');
+  mkdirSync(cache, {recursive: true});
+  mkdirSync(join(root, 'build'));
+  writeFileSync(join(root, 'build/modules.json'), JSON.stringify({modules: [consumer, producer]}));
+  const file = join(root, 'module-evidence.json');
+  writeFileSync(file, JSON.stringify({prepared: [producer.id, consumer.id]}));
+  const origin = 'c'.repeat(40);
+  writeFileSync(join(cache, producer.id + '.1.0.0-ci.h' + '1'.repeat(32) + '.nupkg.json'), JSON.stringify({source_commit: origin}));
+  const context = {repo: {owner: 'test', repo: 'app'}, eventName: 'push', ref: 'refs/heads/main',
+    sha: 'b'.repeat(40), payload: {repository: {private: false}, before: 'a'.repeat(40)}};
+  const repos = {async compareCommitsWithBasehead({basehead}) {
+    if (basehead.startsWith(origin)) throw Object.assign(Error('private error'), {status: 404});
+    await new Promise(resolve => setImmediate(resolve));
+    return {data: {files: [{filename: 'src/Consumer/Changed.cs'}]}};
+  }};
+  const summary = {addHeading: () => summary, addRaw() {}, write() {}};
+  const notices = [];
+  let sent;
+  await review({context, core: {summary, notice: text => notices.push(text)}, github: {rest: {repos}}},
+    async (_, options) => {
+      sent = JSON.parse(JSON.parse(options.body).messages[1].content).map(row => row.owner);
+      const skip = {inspect: 'skip', qodana: 'skip'};
+      const content = JSON.stringify({predictions: {[consumer.id]: skip, [producer.id]: skip}});
+      return Response.json({choices: [{message: {content}}]});
+    }, root);
+  assert.deepEqual(sent, [consumer.id]);
+  const evidence = readFileSync(file, 'utf8');
+  const {checks} = JSON.parse(evidence).impactReview;
+  const missing = checks.find(row => row.owner === producer.id);
+  assert.equal(missing.verdict, 'Uncertain');
+  assert.equal(missing.alert, 'GitHub compare HTTP 404');
+  assert.ok(notices.some(text => text.includes(producer.id) && text.includes(missing.alert)));
+  const verified = checks.find(row => row.owner === consumer.id);
+  assert.equal(verified.scope.local, 1);
+  assert.equal(verified.verdict, 'Agrees');
+  assert.match(verified.alert, /local changes/);
+  assert.doesNotMatch(evidence + notices.join(), /private error/);
+});
+
 // #703. A newer edit must not hide an older matching inspection after a revert.
 test('the worker prefers local input matches but still verifies legacy and restored records', t => {
   const {worker} = require('../../../scripts/module-worker.cjs');
