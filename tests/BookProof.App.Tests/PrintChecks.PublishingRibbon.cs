@@ -16,7 +16,7 @@ public sealed partial class PrintChecks
         CheckWorkspaceRibbon( studio,
             "workspace-publishing",
             StudioRibbonTab.Publishing,
-            [ StudioRibbonTab.Epub, StudioRibbonTab.View, StudioRibbonTab.Validation ],
+            [ StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
             [ "metadata", "book-cover", "manage-languages", "validation-epubcheck", "optimize-styles", "accessibility-audit", "export", "workspace-print", "publication-readiness" ] );
 
         // Each command keeps its own availability: EPUBCheck says why it waits, Export follows the export rules and is primary.

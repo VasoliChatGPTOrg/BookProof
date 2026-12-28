@@ -16,6 +16,30 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
     /// <summary>The installed pages in the header's own order, kept while a workspace shows them in its order.</summary>
     private ImmutableArray<TabItem> _pages = [];
 
+    private ImmutableArray<TabItem> _installed = [];
+    private WorkspaceDescriptor? _builtIn;
+
+    /// <summary>Place installed pages in task order without moving a contextual or user-defined tab.</summary>
+    public void ArrangeBuiltIn( TabControl ribbon, WorkspaceDescriptor workspace )
+    {
+        if ( Workspace is not null || ReferenceEquals( workspace, _builtIn ) )
+            return;
+
+        _builtIn = workspace;
+        if ( _installed.IsEmpty )
+        {
+            _installed = InstalledPages( ribbon );
+        }
+
+        // Replace only the offered slots. Optional tabs retain their positions when a command reveals them.
+        var installed = _installed.ToDictionary( page => ( StudioRibbonTab ) page.Tag! );
+        var visible = new Queue<TabItem>( workspace.Tabs.Where( installed.ContainsKey ).Select( id => installed[ id ] ) );
+        Arrange( ribbon, [ .. _installed.Select( page => workspace.Tabs.Contains( ( StudioRibbonTab ) page.Tag! ) ? visible.Dequeue() : page ) ] );
+    }
+
+    private static ImmutableArray<TabItem> InstalledPages( TabControl ribbon ) =>
+        [ .. ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab page && !RibbonContext.Supports( page ) ) ];
+
     public CustomWorkspace? Workspace { get; private set; }
 
     public WorkspaceDescriptor? Descriptor { get; private set; }
@@ -46,7 +70,7 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
         Descriptor = layout.Descriptor;
         if ( _pages.IsEmpty )
         {
-            _pages = [ .. ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab page && !RibbonContext.Supports( page ) ) ];
+            _pages = InstalledPages( ribbon );
         }
 
         Arrange( ribbon, layout.Arranged( _pages, page => ( StudioRibbonTab ) page.Tag! ) );

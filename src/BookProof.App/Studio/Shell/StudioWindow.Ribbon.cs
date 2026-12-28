@@ -61,7 +61,12 @@ public sealed partial class StudioWindow
     private RibbonInteraction RibbonInput => field ??= new( this, Shell, Ribbon, () => State,
         () => ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [] ).OfType<Button>() );
 
-    private void SelectRibbonTab( StudioRibbonTab tab ) => RibbonInput.Select( tab, ActiveWorkspace.First, TabHeader.Available );
+    private void SelectRibbonTab( StudioRibbonTab tab )
+    {
+        var workspace = ActiveWorkspace;
+        CustomTabs.ArrangeBuiltIn( Ribbon, workspace );
+        RibbonInput.Select( tab, workspace.First, TabHeader.Available );
+    }
 
     private void AttachRibbonActions()
     {

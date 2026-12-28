@@ -1,4 +1,5 @@
 using Avalonia.Layout;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -9,6 +10,23 @@ public sealed partial class ShellChecks
 {
     private static readonly double[] WorkspaceWidths = [ 480, 800, 1040, 1440, 1920 ];
     private static readonly double[] WorkspaceScales = [ 1, 1.5, 2 ];
+
+    // #709. Accessibility reverses the registered order of EPUB and Validation. Returning to Edit must restore the original pages.
+    [ AvaloniaFact( DisplayName = "Accessibility puts validation first and returns the same ribbon pages to Edit in their original order" ) ]
+    public void WorkspaceOrderRoundTrip()
+    {
+        var studio = OpenDemoDesign();
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "workspace-edit" );
+        var original = Installed().ToArray();
+        Execute( studio, "workspace-accessibility" );
+        Assert.True( ShownRibbonTabs( studio ).SequenceEqual( [ StudioRibbonTab.Validation, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ] ) );
+        Execute( studio, "workspace-edit" );
+        Assert.True( Installed().SequenceEqual( original ) );
+        return;
+
+        IEnumerable<TabItem> Installed() => studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab page && !RibbonContext.Supports( page ) );
+    }
 
     [ AvaloniaTheory( DisplayName = "Every ribbon of all twelve workspaces shows its controls whole, named and apart at every width, and the walk keeps the books and both drafts" ) ]
     [ InlineData( null ) ]
