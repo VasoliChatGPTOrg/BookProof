@@ -348,4 +348,13 @@
   <data name="RibbonZoteroLibrary" xml:space="preserve">
     <value>Zotero library</value>
   </data>
+  <data name="RibbonWindow" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="RibbonAllPanels" xml:space="preserve">
+    <value>All panels</value>
+  </data>
+  <data name="RibbonPanelLayouts" xml:space="preserve">
+    <value>Panel layouts</value>
+  </data>
 </root>

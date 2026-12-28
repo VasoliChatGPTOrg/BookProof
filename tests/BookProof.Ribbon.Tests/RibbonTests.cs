@@ -229,7 +229,15 @@ public sealed class RibbonTests
         // #647 and #649: the shared check page describes preflight using the same portable button contract as other commands.
         Assert.True( checkingGroups[ "checks" ].Items.Last() is RibbonColumn { Items: [ RibbonButton { Id: "print-preflight", Label: "sr/PrintCommandPreflight", Icon: "print-preflight", Size: RibbonCommandSize.Small } ] }, "Validation presents print preflight as a localized small command" );
         var reviewTools = Groups( StudioRibbonTab.Proofing, ( "proofing", 0 ), ( "issues", 0 ), ( "language", 1 ), ( "dictionaries", 0 ), ( "checks", 1 ), ( "cleanup", 2 ) );
-        var viewTools = Groups( StudioRibbonTab.View, ( "document", 0 ), ( "panels", 0 ), ( "display", 1 ), ( "appearance", 1 ) );
+        var viewTools = Groups( StudioRibbonTab.View, ( "document", 0 ), ( "panels", 0 ), ( "display", 1 ), ( "appearance", 1 ), ( "window", 2 ) );
+        // #709. Window reuses the studio's existing panel, layout and workspace commands.
+        Assert.True( viewTools[ "window" ] is
+        {
+            Caption: "sr/RibbonWindow",
+            Items: [
+                RibbonColumn { Items: [ RibbonButton { Id: "tool-docking" }, RibbonButton { Id: "layout-manage" } ] },
+                RibbonButton { Id: "workspace-customize" } ]
+        } );
         // #653 (763ea6c1). The host projects installed dictionaries each time the group is built.
         Assert.True( reviewTools[ "dictionaries" ].Items.Single() is RibbonColumn { Items: [ _, RibbonRow { Items: [ RibbonControl<ProofingRibbonField> { Placement: ProofingRibbonField.Dictionaries }, _ ] } ] },
             "The proofing dictionary menu still accepts installed lookup commands" );

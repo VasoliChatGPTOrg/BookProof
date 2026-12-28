@@ -272,7 +272,7 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Review accepts one ordered contribution on Proofing and View" ) ]
     public void ReviewAcceptsOneOrderedContributionOnProofing() => CheckOrderedGroups( "workspace-review",
         ( StudioRibbonTab.Proofing, [ RibbonText.Proofing, NavigationText.RibbonNotes, ProofingText.RibbonIssues, ControlsText.Language, ProofingText.RibbonDictionaries, RibbonText.RibbonChecks, RibbonText.RibbonTextCleanup ] ),
-        ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Panels, ShellText.RibbonDisplay, ShellText.Appearance ] ) );
+        ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Panels, ShellText.RibbonDisplay, ShellText.Appearance, RibbonText.RibbonWindow ] ) );
 
     // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
     // used to be appended after every Home group, regardless of its order.

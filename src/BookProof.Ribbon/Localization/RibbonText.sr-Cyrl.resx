@@ -349,4 +349,13 @@
   <data name="RibbonZoteroLibrary" xml:space="preserve">
     <value>Zotero библиотека</value>
   </data>
+  <data name="RibbonWindow" xml:space="preserve">
+    <value>Прозор</value>
+  </data>
+  <data name="RibbonAllPanels" xml:space="preserve">
+    <value>Сви панели</value>
+  </data>
+  <data name="RibbonPanelLayouts" xml:space="preserve">
+    <value>Распореди панела</value>
+  </data>
 </root>

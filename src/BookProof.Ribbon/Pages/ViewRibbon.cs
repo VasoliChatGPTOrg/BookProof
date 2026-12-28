@@ -41,7 +41,15 @@ public static class ViewRibbon
     public static WorkspaceRibbon Create( Func<string, string> text )
     {
         var tools = new RibbonTools( text );
-        return Compose( text, tools, Document, Display, Panels );
+        var view = Compose( text, tools, Document, Display, Panels );
+        return view with
+        {
+            Sections = view.Sections.Add( new( StudioRibbonTab.View, "window", 50, WindowTools ) )
+        };
+
+        RibbonGroupContent WindowTools() => tools.Group( "RibbonWindow", 2,
+            tools.Pair( ( "tool-docking", "RibbonAllPanels", "dock" ), ( "layout-manage", "RibbonPanelLayouts", "settings" ) ),
+            tools.Large( "workspace-customize", "WorkspaceDesignerTitle", "panels" ) );
 
         RibbonGroupContent Document() => tools.Group( "Document",
             0,
