@@ -645,8 +645,10 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Find shares a short document area and respects a taller bottom panel" ) ]
     public void FindInShortWorkspace()
     {
-        var studio = OpenStudio( "edit" );
+        // The layout needs a book. Without one it is refused, and Find is already open at its full height.
+        var studio = OpenRevision( NavigationBook() );
         Execute( studio, "layout-edit" );
+        Assert.False( studio.BottomHost.IsVisible );
         studio.DocumentHost.Height = 440;
         studio.UpdateLayout();
         var document = ( Grid ) studio.DocumentHost.Content!;

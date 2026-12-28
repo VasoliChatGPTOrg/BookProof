@@ -198,7 +198,7 @@ public sealed partial class ShellChecks
             KeyStroke( studio, key, RawInputModifiers.None, physical, null );
             studio.UpdateLayout();
             Assert.Same( target, studio.Ribbon.SelectedItem );
-            Assert.Same( target, Focused() );
+            Assert.Same( target, studio.FocusManager.GetFocusedElement() );
         }
     }
 
