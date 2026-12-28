@@ -4,22 +4,21 @@ public sealed partial class StudioWindow
 {
     private void UpdateBookTabs()
     {
+        _document.Documents.IsVisible = !BooksOnly;
         var sides = Enum.GetValues<BookSide>().Where( side => ( State.Mode == WorkMode.Compare || side == State.ActiveSide ) && Session.BookFor( side ) is not null ).ToArray();
-        var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();
+        var existing = BookTabs.Items.OfType<TabItem>().ToArray();
         using ( _rendering.Enter() )
         {
             if ( !existing.Select( tab => tab.Tag as BookSide? ).SequenceEqual( sides.Select( side => ( BookSide? ) side ) ) )
             {
                 var bySide = existing.Where( tab => tab.Tag is BookSide ).ToDictionary( tab => ( BookSide ) tab.Tag! );
-                DocumentTabs.Items.Clear();
+                BookTabs.Items.Clear();
                 foreach ( var side in sides )
                 {
-                    DocumentTabs.Items.Add( bySide.GetValueOrDefault( side ) ?? BookTab( side ) );
+                    BookTabs.Items.Add( bySide.GetValueOrDefault( side ) ?? BookTab( side ) );
                 }
             }
         }
-
-        UpdateBookTabStates();
     }
 
     private TabItem BookTab( BookSide side )
@@ -33,13 +32,13 @@ public sealed partial class StudioWindow
         var menu = RibbonRenderer.CommandMenu( BookTabActions( side ), () => _closed );
         menu.Opening += ( _, e ) =>
         {
-            if ( _closed || !DocumentTabs.Items.Contains( tab ) || Session.BookFor( side ) is null )
+            if ( _closed || !BookTabs.Items.Contains( tab ) || Session.BookFor( side ) is null )
             {
                 e.Cancel = true;
                 return;
             }
 
-            DocumentTabs.SelectedItem = tab;
+            BookTabs.SelectedItem = tab;
         };
         tab.ContextMenu = menu;
         return tab;
@@ -67,8 +66,8 @@ public sealed partial class StudioWindow
     {
         using ( _rendering.Enter() )
         {
-            var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
-            DocumentTabs.SelectedItem = PdfFocused ? null : tabs.FirstOrDefault( tab => tab.Tag is BookSide side && side == State.ActiveSide );
+            var tabs = BookTabs.Items.OfType<TabItem>().ToArray();
+            BookTabs.SelectedItem = PdfFocused ? null : tabs.FirstOrDefault( tab => tab.Tag is BookSide side && side == State.ActiveSide );
             foreach ( var tab in tabs )
             {
                 if ( tab.Tag is not BookSide side || Session.BookFor( side ) is not { } book )

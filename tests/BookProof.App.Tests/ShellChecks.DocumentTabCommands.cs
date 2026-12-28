@@ -4,6 +4,36 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
+    // #709. File navigation belongs to one book. Switching tools or closing a chapter must preserve that book and its other drafts.
+    [ AvaloniaFact( DisplayName = "Edit, Structure and Styles keep a book beside its local files and close only the selected chapter" ) ]
+    public void BookOwnsLocalFiles()
+    {
+        var studio = OpenTwoDocumentTabs();
+        var book = Assert.IsType<TabItem>( studio.BookTabs.SelectedItem );
+        Assert.Equal( BookSide.Revision, Assert.IsType<BookSide>( book.Tag ) );
+        var draft = AppendToDraft( studio, "book.xhtml", "<!-- inactive draft -->" );
+        foreach ( var workspace in new[] { "workspace-structure", "workspace-styles", "workspace-edit" } )
+        {
+            Execute( studio, workspace );
+            Settle( studio );
+            Assert.Same( book, studio.BookTabs.SelectedItem );
+            Assert.True( book.Classes.Contains( StudioClasses.Draft ) );
+            Assert.True( studio.BookTabs.IsEffectivelyVisible && studio.DocumentTabs.IsEffectivelyVisible );
+            Assert.Equal( studio.BookTabs.Bounds.Y, studio.DocumentTabs.Bounds.Y );
+            Assert.True( studio.BookTabs.Bounds.Right <= studio.DocumentTabs.Bounds.Left );
+            Assert.Equal( 2, studio.DocumentTabs.ItemCount );
+            Assert.True( studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Path: "second.xhtml" } } );
+        }
+
+        studio.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
+        studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
+        Pump( studio.WhenIdleAsync() );
+        Assert.Same( book, studio.BookTabs.SelectedItem );
+        Assert.Equal( "book.xhtml", studio.State.ActivePath );
+        Assert.Single( studio.DocumentTabs.Items.OfType<TabItem>() );
+        Assert.True( draft.Modified );
+    }
+
     // #577, #584 and #646. Pinned tabs lead in pin order. A refused move must never report a new position.
     [ AvaloniaFact( DisplayName = "Pinned tabs keep their order and never report a move across the pin boundary" ) ]
     public void PinnedTabMovement()

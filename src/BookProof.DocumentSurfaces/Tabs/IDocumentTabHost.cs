@@ -3,7 +3,8 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Services used when a tab action crosses the project, editor or command boundary.</summary>
 public interface IDocumentTabHost
 {
-    TabControl Tabs { get; }
+    TabControl Books { get; }
+    TabControl Files { get; }
     EditingSession Session { get; }
     DocumentSurfacesSession? TabSession { get; }
     EventWork Events { get; }
@@ -11,7 +12,7 @@ public interface IDocumentTabHost
     SuppressionScope Rendering { get; }
     bool Closed { get; }
     bool Writing { get; }
-    bool UsesBookTabs { get; }
+    bool BooksOnly { get; }
 
     void UpdateBookTabs();
 

@@ -8,15 +8,20 @@ public sealed partial class StudioWindow
 
     private DocumentSurfacesSession? TabSession => SessionParticipants?.Find<DocumentSurfacesSession>();
 
-    private bool UsesBookTabs => State.Mode == WorkMode.Compare || ActiveWorkspace.Kind is not ( WorkspaceKind.Edit or WorkspaceKind.Structure or WorkspaceKind.Styles );
+    private bool BooksOnly => State.Mode == WorkMode.Compare || ActiveWorkspace.Kind is not ( WorkspaceKind.Edit or WorkspaceKind.Structure or WorkspaceKind.Styles );
 
     private void RegisterDocumentTabCommands()
     {
-        DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused || UsesBookTabs, UiText.Lookup );
+        DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused || BooksOnly, UiText.Lookup );
         commands.Register( _commandRouter, TabActions.SelectAdjacentDocumentTabAsync, MoveDocumentTabAsync, CloseDocumentTabAsync, TabActions.ToggleDocumentTabPinAsync );
     }
 
-    private void AttachDocumentTabActions() => TabActions.Attach( this, e => _commandRouter.Shortcut( e ) );
+    private void AttachDocumentTabActions()
+    {
+        Describe( BookTabs, UiText.Book );
+        Describe( _document.Documents, UiText.Documents );
+        TabActions.Attach( this, e => _commandRouter.Shortcut( e ) );
+    }
 
     internal Task CloseDocumentTabAsync( DocumentLocation location ) => TabActions.CloseDocumentTabAsync( location );
 
@@ -29,9 +34,11 @@ public sealed partial class StudioWindow
 
     private sealed class DocumentTabHost( StudioWindow window ) : FeatureHost( window ), IDocumentTabHost
     {
-        public bool UsesBookTabs => Window.UsesBookTabs;
+        public bool BooksOnly => Window.BooksOnly;
 
-        public TabControl Tabs => Window.DocumentTabs;
+        public TabControl Books => Window.BookTabs;
+
+        public TabControl Files => Window._document.Documents;
 
         public DocumentSurfacesSession? TabSession => Window.TabSession;
 

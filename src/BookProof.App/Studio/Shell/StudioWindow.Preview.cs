@@ -19,9 +19,10 @@ public sealed partial class StudioWindow
         DocumentStatus.Text = ControlsText.Format( ControlsText.TwoPartDetail, ControlsText.Revision, WorkspacePreview.Resource );
         _navigation.Tree.Items.Add( WorkspacePreview.Resources() );
         _navigation.Changes.ShowSample( book.Excerpts );
+        _document.Documents.IsVisible = true;
         foreach ( var tab in WorkspacePreview.Tabs( IconCommand( "close-tab", DocumentSurfacesText.CloseDocument, "close" ) ) )
         {
-            DocumentTabs.Items.Add( tab );
+            _document.Documents.Items.Add( tab );
         }
         EditorHost.Content = new WorkspacePreview( Panes, ( id, label, icon ) => Cmd( id, label, icon ) ).Document( screen );
         ReviewActions.Correction.ShowSample( book.OriginalSnippet, book.RevisionSnippet );

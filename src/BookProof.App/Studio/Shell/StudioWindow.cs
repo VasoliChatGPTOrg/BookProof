@@ -21,7 +21,9 @@ public sealed partial class StudioWindow : Window
 
     internal ContentControl EditorHost => _document.Editor;
 
-    internal TabControl DocumentTabs => _document.Documents;
+    internal TabControl BookTabs => _document.Books;
+
+    internal TabControl DocumentTabs => BooksOnly ? BookTabs : _document.Documents;
 
     internal TabControl Ribbon => _ribbon.Tabs;
 

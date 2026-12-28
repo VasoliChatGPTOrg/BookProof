@@ -6,6 +6,7 @@ public sealed class DocumentSurface
     public const int DocumentToolDividerRow = 2, DocumentToolRow = 3;
 
     public Grid Root { get; }
+    public TabControl Books { get; }
     public TabControl Documents { get; }
     public TabControl Tools { get; }
     public ContentControl Editor { get; }
@@ -13,12 +14,9 @@ public sealed class DocumentSurface
 
     public DocumentSurface( INameScope names, StyledElement layoutHost )
     {
-        Documents = RegisterControl( names, "StudioDocumentTabs", new TabControl
-        {
-            SelectedIndex = 0,
-            Classes = { StudioClasses.Documents }
-        } );
-        _ = new DocumentTabScrolling( Documents );
+        Books = Strip( names, "StudioBookTabs" );
+        Documents = Strip( names, "StudioDocumentTabs" );
+        Documents.IsVisible = false;
         Tools = RegisterControl( names, "StudioToolTabs", new TabControl
         {
             Classes = { StudioClasses.ToolTabs }
@@ -29,9 +27,24 @@ public sealed class DocumentSurface
         {
             RowDefinitions = StudioLayout.Rows( "Document.Rows", layoutHost )
         };
-        Root.Children.Add( Documents );
+        DockPanel.SetDock( Books, Dock.Left );
+        Root.Children.Add( new DockPanel
+        {
+            Children = { Books, Documents }
+        } );
         Place( Root, Editor, 1 );
         Place( Root, Splitter( true ), DocumentToolDividerRow );
         Place( Root, Bottom, DocumentToolRow );
+    }
+
+    private static TabControl Strip( INameScope names, string name )
+    {
+        var tabs = RegisterControl( names, name, new TabControl
+        {
+            SelectedIndex = 0,
+            Classes = { StudioClasses.Documents }
+        } );
+        _ = new DocumentTabScrolling( tabs );
+        return tabs;
     }
 }

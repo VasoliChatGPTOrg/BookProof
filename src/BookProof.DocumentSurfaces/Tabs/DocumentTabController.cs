@@ -16,7 +16,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     private bool CanChangeTabs => host is { Writing: false, Closing.Suppressed: false };
 
-    private TabControl DocumentTabs => host.Tabs;
+    private TabControl DocumentTabs => host.Files;
 
     private EditingSession Session => host.Session;
 
@@ -28,9 +28,10 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public void UpdateActiveDocumentTabs()
     {
-        if ( host.UsesBookTabs )
+        host.UpdateBookTabs();
+        if ( host.BooksOnly )
         {
-            host.UpdateBookTabs();
+            host.UpdateBookTabStates();
             return;
         }
 
@@ -59,15 +60,16 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public async Task SelectAdjacentDocumentTabAsync( int direction )
     {
-        var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
+        var strip = host.BooksOnly ? host.Books : DocumentTabs;
+        var tabs = strip.Items.OfType<TabItem>().ToArray();
         var locations = tabs.Select( tab => tab.Tag as DocumentLocation ).ToArray();
-        var selected = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
+        var selected = Array.IndexOf( tabs, strip.SelectedItem as TabItem );
         if ( TabSession?.Adjacent( locations, selected, direction ) is not { } index )
             return;
         var target = tabs[ index ];
         if ( target.Tag is not DocumentLocation location )
         {
-            DocumentTabs.SelectedItem = target;
+            strip.SelectedItem = target;
             return;
         }
 
@@ -77,20 +79,19 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public void Attach( Control root, Func<KeyEventArgs, string?> shortcut )
     {
+        host.Books.SelectionChanged += ( _, _ ) =>
+        {
+            if ( host.Closed || host.Rendering.Suppressed || host.Books.SelectedItem is not TabItem { Tag: BookSide side } )
+                return;
+            if ( Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path )
+            {
+                host.ActivateBookSource( side, path );
+            }
+        };
         DocumentTabs.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
-            if ( host.Closed || host.Rendering.Suppressed )
+            if ( host.Closed || host.Rendering.Suppressed || host.BooksOnly )
                 return;
-            if ( DocumentTabs.SelectedItem is TabItem { Tag: BookSide side } && Session.BookFor( side ) is { } book )
-            {
-                if ( State.ResourceFor( side, book ) is { } path )
-                {
-                    host.ActivateBookSource( side, path );
-                }
-
-                return;
-            }
-
             if ( DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
                 return;
             if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
@@ -491,11 +492,9 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public void UpdateDocumentTabStates()
     {
-        if ( host.UsesBookTabs )
-        {
-            host.UpdateBookTabStates();
+        host.UpdateBookTabStates();
+        if ( host.BooksOnly )
             return;
-        }
 
         var buffers = Session.Buffers.ToDictionary( buffer => ( buffer.Side, buffer.Path ) );
         var editable = Session.Project.After?.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal ) ?? [];
