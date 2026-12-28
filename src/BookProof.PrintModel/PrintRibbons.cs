@@ -284,18 +284,18 @@ public static class PrintRibbons
         ] ),
         new( PrintSettingGroup.Output,
             [
-                Section( PrintRibbonSection.Output, 0, [ Large( "print-document" ), Large( "print-export-pdf" ) ], [ Field( "print-pdf-format" ) ],
-                    [ Small( "print-pdf-options" ), Icon( "print-profile-export" ) ] ),
+                Section( PrintRibbonSection.Preflight, 3, [ Large( "print-preflight" ) ], Icons( "print-diagnostics", "print-conversion-report" ),
+                    Icons( "print-mark-links", "print-advanced-pdf" ) ),
+                Section( PrintRibbonSection.Range, 1, [], [ Field( "print-page-range" ), Field( "print-copies" ) ], [ Small( "print-crop-marks" ), Icon( "print-bleed" ) ] ),
                 Section( PrintRibbonSection.Sheet,
                     1,
                     [ Large( "print-sheet-size" ) ],
                     [ Field( "print-imposition" ), Field( "print-duplex" ) ],
                     [ Field( "print-sheet-orientation" ), Icon( "print-sheet-settings" ), Icon( "print-printer-offsets" ) ] ),
-                Section( PrintRibbonSection.Range, 1, [], [ Field( "print-page-range" ), Field( "print-copies" ) ], [ Small( "print-crop-marks" ), Icon( "print-bleed" ) ] ),
                 Section( PrintRibbonSection.Preview, 2, [], Icons( "print-view-logical", "print-view-sheet", "print-fit-page" ),
                     Icons( "print-previous-page", "print-next-page", "print-inspector" ) ),
-                Section( PrintRibbonSection.Preflight, 3, [ Large( "print-preflight" ) ], Icons( "print-diagnostics", "print-conversion-report" ),
-                    Icons( "print-mark-links", "print-advanced-pdf" ) )
+                Section( PrintRibbonSection.Output, 0, [ Large( "print-document" ), Large( "print-export-pdf" ) ], [ Field( "print-pdf-format" ) ],
+                    [ Small( "print-pdf-options" ), Icon( "print-profile-export" ) ] )
         ] )
     ];
 

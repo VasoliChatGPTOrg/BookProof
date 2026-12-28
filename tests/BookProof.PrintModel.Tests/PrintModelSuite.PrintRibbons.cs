@@ -4,6 +4,16 @@ namespace Vipl.BookProof.PrintModel.Tests;
 
 public sealed partial class PrintModelSuite
 {
+    // #709. The V18 Print Output ribbon starts with Preflight, but printing and PDF export still take precedence in narrow windows.
+    [ Fact ]
+    public void PreflightLeadsWithoutDisplacingOutput()
+    {
+        var output = PrintRibbons.Of( PrintSettingGroup.Output );
+        Assert.Equal( [ PrintRibbonSection.Preflight, PrintRibbonSection.Range, PrintRibbonSection.Sheet, PrintRibbonSection.Preview, PrintRibbonSection.Output ],
+            output.Sections.Select( group => group.Section ) );
+        Assert.Equal( [ 3, 1, 1, 2, 0 ], output.Sections.Select( group => group.Priority ) );
+    }
+
     // Issue #442 (five print ribbons built from the canonical typed registry, fixed compact grids, direct access to common
     // settings, advanced settings via the inspector): one ribbon for each PrintSettingGroup, every command placed, every
     // binding a real registry setting of the right kind, and every category of a group reachable from its own ribbon, so
