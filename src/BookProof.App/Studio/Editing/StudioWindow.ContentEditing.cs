@@ -41,6 +41,7 @@ public sealed partial class StudioWindow
             return;
         ContentRefreshing?.Invoke();
         UpdateCommandAvailability( ContentChangeCommands );
+        UpdateCommandAvailability( TaskPageCommands );
         ContentControlsChanged?.Invoke();
     }
 

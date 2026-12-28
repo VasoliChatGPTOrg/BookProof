@@ -136,11 +136,13 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         };
         tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = CanChangeTabs;
         AttachDocumentTabOrdering( tab, location );
-        AttachCloseButton( tab, button =>
+        AttachCloseButton( tab,
+            button =>
         {
             AutomationProperties.SetName( button, ControlsText.Format( DocumentSurfacesText.CloseDocument2, location.Side, location.Path ) );
             ToolTip.SetTip( button, ControlsText.Format( DocumentSurfacesText.Close, location.Path ) );
-        }, () => CloseDocumentTabAsync( location ) );
+        },
+            () => CloseDocumentTabAsync( location ) );
     }
 
     public void AttachCloseButton( TabItem tab, Action<Button> configure, Func<Task> close )

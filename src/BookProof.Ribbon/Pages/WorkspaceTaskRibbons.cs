@@ -26,7 +26,8 @@ internal static class WorkspaceTaskRibbons
             new RibbonColumn( tools.Icon( "file-rename", "RenameTheSelectedFile", "edit" ),
                 tools.Icon( "file-remove", "RemoveTheSelectedFile", "reject" ) ) );
 
-        RibbonGroupContent Semantics() => tools.Group( "RibbonSemanticStructure", 0,
+        RibbonGroupContent Semantics() => tools.Group( "RibbonSemanticStructure",
+            0,
             tools.Large( "structure-overview", "StructureOverviewCommandTitle", "layers" ),
             tools.Pair( ( "page-list", "RibbonPageList", "bookmark" ), ( "refresh-outline", "RefreshBookOutline", "refresh" ) ),
             tools.Icon( "file-references", "FindReferencesToTheSelectedFile", "search" ) );

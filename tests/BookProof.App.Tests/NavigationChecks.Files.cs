@@ -35,6 +35,28 @@ public sealed partial class NavigationChecks
         Assert.True( studio.Session is { CanUndo: false, HasDrafts: false } );
     }
 
+    // #646 and #709. The Structure page of V18 shows the file actions as buttons. They need a file of the revision that is selected in Book.
+    [ AvaloniaFact( DisplayName = "The chapter buttons of Structure follow the file selected in Book" ) ]
+    public void ChapterButtonsFollowSelectedFile()
+    {
+        var ( studio, _, tree ) = OpenNavigationBookTree();
+        tree.SelectedItem = null;
+        Dispatcher.UIThread.RunJobs();
+        AssertOffered( false );
+        SelectRevisionFile( tree, "second.xhtml" );
+        AssertOffered( true );
+        return;
+
+        void AssertOffered( bool offered )
+        {
+            foreach ( var id in ( string[] ) [ "file-move-up", "file-move-down", "file-rename", "file-remove", "file-references" ] )
+            {
+                Assert.Equal( offered, studio.CommandUnavailable( id ) is null );
+                Assert.All( studio.Commands[ id ], control => Assert.Equal( offered, control.IsEnabled ) );
+            }
+        }
+    }
+
     // Issue #39 (EPUB-03): adding, renaming, removing and reordering files are explicit undoable operations that update the
     // manifest, spine and internal references atomically. Issue #501 (TD-54): the answer for the added document does not
     // inspect the request, so it is a discard.

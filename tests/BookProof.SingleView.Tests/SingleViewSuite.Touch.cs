@@ -111,7 +111,11 @@ internal sealed partial class SingleViewSuite
             true,
             ( view, _, studio ) =>
     {
-        var strip = ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content!;
+        // The groups of Format, which Edit opens since #709, fit a phone. References has more of them.
+        var page = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.References ) );
+        studio.Ribbon.SelectedItem = page;
+        Settle( view );
+        var strip = ( RibbonStrip ) page.Content!;
         var groups = strip.Children.OfType<RibbonGroup>().ToArray();
         Assert.True( strip.OverflowGroups.Count > 0 && strip.OverflowButton is { IsEffectivelyVisible: true }, "The phone ribbon shows no More groups" );
         Assert.True( groups.All( group => group.IsVisible != strip.OverflowGroups.Contains( group ) ), "A group is both on the strip and in More groups" );

@@ -4,10 +4,25 @@ public sealed partial class StudioWindow
 {
     private EpubStructureSession? StructureSession => SessionParticipants?.Find<EpubStructureSession>();
 
+    private static ImmutableArray<string> SelectedFileCommands { get; } = [ .. EpubFileCommands.Files.Concat( EpubFileCommands.Insert ).Select( command => command.Id ) ];
+
+    /// <summary>The commands of the Structure and Workspace pages, whose buttons follow the open project (#709).</summary>
+    private static ImmutableArray<string> TaskPageCommands { get; } =
+    [
+        .. SelectedFileCommands,
+        .. new[]
+        {
+            ContentsCommands.Editing, ContentsCommands.Generation, ContentsCommands.Pages, ContentsCommands.Structure
+        }.SelectMany( group => group ).Select( command => command.Id ),
+        .. WorkspaceManagementMenu.Layouts.Select( command => command.Id )
+    ];
+
     private void RegisterFileStructureCommands()
     {
         EpubFileCommands commands = new( () => StructureSession, SelectedRevisionFile, UiText.Lookup );
         commands.Register( _commandRouter, StructureEditor.ChangeFileAsync, FindSelectedFileReferencesAsync, StructureEditor.InsertSectionBreakAsync, StructureEditor.MoveSelectedBlocksAsync, ContentEditingUnavailable );
+        // The buttons of the Structure page act on the file that is selected in Book.
+        _navigation.Tree.SelectionChanged += ( _, _ ) => UpdateCommandAvailability( SelectedFileCommands );
     }
 
     /// <summary>The revision file selected in Book, or the document of a selected heading.</summary>

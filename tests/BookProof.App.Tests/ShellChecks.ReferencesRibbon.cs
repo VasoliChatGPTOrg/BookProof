@@ -479,7 +479,8 @@ public sealed partial class ShellChecks
     public void RibbonReservesSameMoreGroupsSpace()
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
-        var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Format ).Content!;
+        // The five groups of Format fit 360 DIP since #709. References has six.
+        var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
         var narrow = new Size( 360, double.PositiveInfinity );
         strip.Measure( narrow );
         var button = strip.OverflowButton;

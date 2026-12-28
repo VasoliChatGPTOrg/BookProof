@@ -13,7 +13,9 @@ public sealed partial class ShellChecks
 
     // #709. Chapter operations in the compact Structure ribbon must remain reachable without opening the file menu.
     [ AvaloniaFact( DisplayName = "Structure groups chapter changes beside navigation and file references" ) ]
-    public void StructureChapterTools() => CheckWorkspaceRibbon( OpenRevision( NavigationBook() ), "workspace-structure", StudioRibbonTab.Structure,
+    public void StructureChapterTools() => CheckWorkspaceRibbon( OpenRevision( NavigationBook() ),
+        "workspace-structure",
+        StudioRibbonTab.Structure,
         [ StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
         [ "toc", "file-add-document", "insert-section-break", "file-merge-next", "file-rename", "file-remove", "file-references" ] );
 

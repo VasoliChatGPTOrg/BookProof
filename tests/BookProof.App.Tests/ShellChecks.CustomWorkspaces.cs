@@ -67,11 +67,13 @@ public sealed partial class ShellChecks
             "The open workspace was not exported as it is: " + studio.GlobalStatus.Text );
 
         // A definition with its own tab over a hidden source tab and a command unknown here is imported whole.
+        // Review shows Home since the shared header of #709, so the definition itself leaves it out.
         exported.Preset!.InspectorHidden = true;
         var desk = exported with
         {
             Id = "desk-1",
             Name = "Proofing desk",
+            Tabs = exported.Tabs.Remove( StudioRibbonTab.Home ),
             InitialTab = "my-tools",
             Ribbons = [ new( "my-tools", "My tools", [ new( "clipboard", "Clipboard", [ new( "paste", RibbonCommandSize.Large ), new( "future-command", RibbonCommandSize.Icon ) ] ) ] ) ]
         };
