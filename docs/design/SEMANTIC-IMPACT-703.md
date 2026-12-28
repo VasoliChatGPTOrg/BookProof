@@ -96,6 +96,14 @@ Review mismatches in the job summary and the impactReview field of module-eviden
 diff and the compiler input evidence before changing an invalidation rule. A model disagreement cannot promote
 a package or change a gate. Missing model access leaves the sample for manual review.
 
+For a second opinion after an outage, extract the public push's module evidence and run
+`node scripts/impact-review.cjs batch/module-evidence.json`. Give the reviewer only the resulting
+owner names and comparison ranges. The command keeps the original sample and sorts it by name
+because the sampler normally picks a reuse first. Check out both revisions and review each
+`git diff <range>` with the owner's registered inputs and dependencies. Record separate InspectCode
+and Qodana predictions before reading the actual decisions. A missing comparison range or a
+manual run without a sample cannot support this review. The command does not contact a provider.
+
 ## Reproducible planner experiment
 
 Run `node --test .github/actions/verification-summary/semantic-impact.test.cjs` from the root. The test applies

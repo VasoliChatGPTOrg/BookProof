@@ -914,3 +914,22 @@ test('only the advisory report and evidence upload survive a failed module gate'
   assert.ok(lock);
   assert.doesNotMatch(lock, /always\(|!cancelled\(|failure\(/);
 });
+
+// #703. The sampler prefers a hit then a miss. Neither that order nor response fields should prime a second reviewer.
+test('blind impact review retains only the sampled owners and their own comparison ranges', () => {
+  const {blindReview} = require('../../../scripts/impact-review.cjs');
+  const head = 'a'.repeat(40), base = 'b'.repeat(40), previous = 'c'.repeat(40);
+  const prefix = 'https://github.com/VasoliChatGPTOrg/BookProof/compare/';
+  const first = {owner: producer.id, compareUrl: prefix + base + '...' + head, inspect: 'skip', reason: 'verified package'};
+  const second = {owner: consumer.id, compareUrl: prefix + previous + '...' + head, verdict: 'Agrees', expected: {qodana: 'run'}};
+  const review = (...checks) => blindReview({impactReview: {head, checks, unavailable: 'private response'}});
+  const expected = [{owner: consumer.id, range: previous + '...' + head}, {owner: producer.id, range: base + '...' + head}];
+  assert.deepEqual(review(first, second), expected);
+  assert.deepEqual(review(second, first), expected);
+  assert.throws(() => review(), /sample/);
+  assert.throws(() => review(first, first), /sample/);
+  for (const change of [{owner: 'invalid'}, {owner: [producer.id]}, {compareUrl: [first.compareUrl]},
+    {compareUrl: undefined}, {compareUrl: first.compareUrl + '/extra'},
+    {compareUrl: prefix + base + '...' + previous}, {compareUrl: 'https://example.com/' + base + '...' + head}])
+    assert.throws(() => review({...first, ...change}), /sample/);
+});

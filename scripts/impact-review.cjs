@@ -319,4 +319,20 @@ async function review({context, core, github, token}, infer = fetch, root = proc
   }
   await summary.write();
 }
-module.exports = {reviewDiff, review, sample, compare, cacheRates};
+
+// #703. Offline second opinion on an existing public sample. Sampling order itself can reveal a decision.
+function blindReview({impactReview}) {
+  const {head, checks} = impactReview ?? {};
+  if (!Array.isArray(checks) || !checks.length || checks.length > 3 ||
+      new Set(checks.map(row => row.owner)).size !== checks.length) throw new Error('Expected a distinct public impact sample');
+  return checks.map(({owner, compareUrl}) => {
+    const match = /^https:\/\/github\.com\/VasoliChatGPTOrg\/BookProof\/compare\/([a-f0-9]{40}\.\.\.([a-f0-9]{40}))$/.exec(compareUrl);
+    if (typeof owner !== 'string' || !/^BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(owner) ||
+        typeof compareUrl !== 'string' || !match || match[2] !== head)
+      throw new Error('Invalid impact sample owner or revision');
+    return {owner, range: match[1]};
+  }).sort((a, b) => a.owner.localeCompare(b.owner));
+}
+
+if (require.main === module) console.log(JSON.stringify(blindReview(JSON.parse(readFileSync(process.argv[2], 'utf8'))), null, 2));
+module.exports = {reviewDiff, review, sample, compare, cacheRates, blindReview};
