@@ -16,7 +16,7 @@
     "previous": "7c4c677bbaa5d8b2e104320baf31270ae05dd90e"
   },
   ".github/workflows/qodana.yml": {
-    "blob": "0a464c08b12903c592528e324222100df4f036fe",
+    "blob": "072b9ea7b471849d5e1715a79b4c462decd58c08",
     "previous": "25fbfde49494965e62f57f85dcc14bc85b294ec3"
   },
   "scripts/module-worker.cjs": {

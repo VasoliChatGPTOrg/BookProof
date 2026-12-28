@@ -210,6 +210,12 @@ public sealed partial class WorkflowTests
         AssertOptIn( input );
         var steps = Steps( workflow[ "jobs" ][ "qodana" ] ).ToList();
         Assert.Equal( "${{ !inputs.has_prebuilt_print }}", Submodules( steps ) );
+        // #675. In run 2863 checkout stalled before the integrated scan. Bound the fetch without accepting a partial checkout.
+        var checkout = steps[ 0 ];
+        Assert.Equal( "actions/checkout@v7", Field( checkout, "uses" ) );
+        Assert.Equal( "5", Field( checkout, "timeout-minutes" ) );
+        Assert.Equal( "0", Field( checkout[ "with" ], "fetch-depth" ) );
+        Assert.Null( Field( checkout, "continue-on-error" ) );
         var restore = Assert.Single( steps, step => Field( step, "uses" ) == RestoreComposition );
         Assert.Equal( "inputs.has_modules", Field( restore, "if" ) );
         Assert.Equal( "${{ needs.prepare.outputs.has_prebuilt_print == 'true' }}", Field( Jobs[ "qodana" ][ "with" ], "has_prebuilt_print" ) );

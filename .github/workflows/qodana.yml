@@ -46,6 +46,7 @@ jobs:
       checks: write
     steps:
       - uses: actions/checkout@v7
+        timeout-minutes: 5
         with:
           fetch-depth: 0
           # Source-mode Print compiles external/PeachPDF. Packaged Print ships its binaries and notices.
