@@ -33,11 +33,12 @@ Interactive prototype for owner review. The standalone file contains the sample 
 
 - [x] Parse the embedded script and the browser test. Check that all 12 workspace definitions target existing ribbons, all 27 tabs have descriptions and the shared action icons exist.
 - [x] Exercise offline, ask, deny, allow, individual overrides and hidden-book refusal in the isolated JavaScript permission model.
+- [x] #709. Edit permissions while disconnected. Verify a denial in Claude Code leaves Codex on its default, a Codex grant does not follow the user to Cursor, and reconnecting Codex restores that grant. Hiding the book blocks requests across programs.
 - [x] Chromium 156 on Linux. Tested the Windows, Linux and macOS window styles at 1680 × 960, 1280 × 800 and 900 × 690 respectively. These are simulated window controls. All three passes finished without a page error or an unexpected network request.
-- [x] Visited every workspace and activated each assigned tab, including overflow as needed. Checked the active tab bounds and all five object previews. Inspected the full workspace contact sheet and selected screenshots. The run generated 132 screenshots excluding duplicate final frames.
+- [x] Visited every workspace and activated each assigned tab, including overflow as needed. Checked the active tab bounds and all five object previews. Inspected the full workspace contact sheet and selected screenshots. The run generated 135 screenshots excluding duplicate final frames.
 - [x] Checked whole-book tab labels and Print without and with its optional editor. Tested book switching and isolation of the assistant activity log.
 - [x] Switched books using Left and Right. Checked that the accessible tab list owns only the book tabs. Each close button remains independently reachable. A right-click on a book leaves the tab semantics intact.
-- [x] Ran axe-core 4.14.1 in Chromium at 92 checkpoints for each theme and viewport combination. All 276 scans returned zero violations for the WCAG 2.0 and 2.1 A and AA tags. The checkpoints include 12 workspace openings, 60 ordinary ribbon activations, five contextual tabs, the workspace chooser, prototype controls, optional Print editor, book menu, bookmark editor, keyboard guide and bindings, search and results, two connection steps, activity, consent, permissions and high contrast. Some checkpoints repeat a view after a different interaction. This is automated coverage only.
+- [x] Ran axe-core 4.14.1 in Chromium at 93 checkpoints for each theme and viewport combination. All 279 scans returned zero violations for the WCAG 2.0 and 2.1 A and AA tags. The checkpoints include 12 workspace openings, 60 ordinary ribbon activations, five contextual tabs, the workspace chooser, prototype controls, optional Print editor, book menu, bookmark editor, keyboard guide and bindings, search and results, two connection steps, activity, consent, program selection, permissions and high contrast. Some checkpoints repeat a view after a different interaction. This is automated coverage only.
 - [x] Verified Home and End navigation from the Table tab, including focus through header relayout. At narrow widths the header hides an unreadable title fragment while the book tab stays visible. Exercised changes to the default AI permission for a level separately from an individual command.
 - [x] Preserved the sample book's missing alternative text and low-contrast finding. The diagram has a fallback title and the audit excerpt identifies its contrast enhancement. The original text color remains available for correction.
 - [x] Exercised bookmark creation, rename and removal through pointer and keyboard menus, tooltip dismissal, a custom shortcut, search results, high contrast, F6, simulated connection, denial, one-time consent, undo, per-command policy and hidden-book refusal.
@@ -99,6 +100,19 @@ and document font remain intact. The Print spread now uses one layer of padding
 and keeps both page footers visible. Emulated touch at both widths uses a 42-pixel
 book strip and status bar with 36-pixel close and review targets. This trial covers
 these controls only. It does not establish full touch accessibility.
+
+### Native compact layout measurements
+
+[Linux captures from build 2811](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52226949572/artifacts/18024867439)
+include 91319130d and 365d6e9d9. The desktop status strip uses 26 DIP and the touch
+strip uses 40 DIP. The four comparisons retained the full zoom slider thumb at the
+same slider setting. Print fits a single page and scales its contents to fit the
+available area. The HTML comparison above uses a spread.
+
+| Window | Edit viewport height (DIP) | Print page dimensions (pixels) | Page area gain |
+| --- | --- | --- | ---: |
+| 900 × 690 | 197 → 221 | 262 × 372 → 279 × 396 | 13.36% |
+| 1280 × 800 | 331 → 355 | 346 × 490 → 362 × 514 | 9.75% |
 
 ### Native migration inventory at 10095c584
 

@@ -3255,7 +3255,9 @@ function installInput18(){
 // Offline permission model. No credentials, network, file operations or operating system automation.
 const access18={Move:'Allow',Read:'Allow','Read marked':'Never','Read hidden':'Never',Change:'Ask','Files and sending':'Ask',Options:'Never'};
 const agents18=['Claude Code','Claude Desktop','Codex','Cursor'];
-let policy18={levels:{...access18},commands:{}},agent18='',pending18=null;
+const defaultPolicy18=()=>({levels:{...access18},commands:{}});
+const policies18=new Map(agents18.map(name=>[name,defaultPolicy18()]));
+let agent18='',pending18=null;
 const activityLog18=[];
 const activityPanel18=document.createElement('aside');
 activityPanel18.id='activity18';
@@ -3270,7 +3272,7 @@ consent18.setAttribute('aria-label','Simulated assistant request');
 consent18.setAttribute('aria-describedby','request-info18');
 body.append(consent18);
 function aiCommands18(){return [...commands18.values()].filter(c=>c.seen!=='user'&&c.level)}
-function permission18(c,p=policy18){return p.commands[c.id]??p.levels[c.level]??'Ask'}
+function permission18(c,p=policies18.get(agent18)){return p.commands[c.id]??p.levels[c.level]??'Ask'}
 function syncAI18(){
   const status=$('#agent18');
   if(!status)return;
@@ -3313,8 +3315,14 @@ function disconnect18(){
   notify('Assistant disconnected.');
 }
 function permissions18(){
-  let draft=structuredClone(policy18);
-  v10dialog('AI permissions',`<p>Permissions apply to this demo session. An individual setting overrides its level. Hidden books always stay private.</p>
+  if(agent18)return editPermissions18(agent18);
+  v10dialog('AI permissions',`<p>Choose a program to edit its permissions without connecting. Hidden books stay private for every program.</p>
+    <div class="dialog-actions">${agents18.map(name=>'<button data-program18="'+esc(name)+'">'+esc(name)+'</button>').join('')}</div>`);
+  for(const option of $$('[data-program18]',dialog))option.onclick=()=>editPermissions18(option.dataset.program18);
+}
+function editPermissions18(program){
+  let draft=structuredClone(policies18.get(program));
+  v10dialog('AI permissions · '+program,`<p>These settings apply only to ${esc(program)} until reload. Command settings override their level. Hidden books stay private for every program.</p>
     <div class="filter18"><input type="search" aria-label="Find AI command" placeholder="Find a command" id="filter18">
     <select id="seen18" aria-label="Command visibility"><option value="">All</option><option value="both">You and AI</option><option value="ai">AI only</option></select>
     <label><input type="checkbox" id="changed18"> Only changed</label></div>
@@ -3353,8 +3361,8 @@ function permissions18(){
     if(!root.childElementCount)root.textContent='No matching commands.';
   }
   $('.filter18').oninput=render;
-  $('#reset18').onclick=()=>{draft={levels:{...access18},commands:{}};render()};
-  $('#accept18').onclick=()=>{if(pending18)reject18();policy18=draft;dialog.close();syncAI18()};
+  $('#reset18').onclick=()=>{draft=defaultPolicy18();render()};
+  $('#accept18').onclick=()=>{if(pending18)reject18();policies18.set(program,draft);dialog.close();syncAI18()};
   render();
 }
 function log18(c,result,undo,book=currentBook){
@@ -3372,10 +3380,10 @@ function request18(c){
   if(hiddenBooks18.has(currentBook))return log18(c,'Blocked · hidden book');
   if(c.why?.()||c.scope&&v10mode!==c.scope)return log18(c,'Unavailable here');
   if(permission18(c)==='Never')return log18(c,'Denied by policy');
-  const book=currentBook,mode=v10mode;
+  const book=currentBook,mode=v10mode,program=agent18;
   const apply=()=>{
     consent18.hidden=true;pending18=null;
-    if(!agent18||currentBook!==book||mode!==v10mode||hiddenBooks18.has(book)||permission18(c)==='Never'||c.why?.())return;
+    if(agent18!==program||currentBook!==book||mode!==v10mode||hiddenBooks18.has(book)||permission18(c)==='Never'||c.why?.())return;
     const result=c.run();
     log18(c,result?.message||'Allowed in demo',result?.undo,book);
   };
@@ -3387,8 +3395,8 @@ function request18(c){
     <div class="dialog-actions"><button id="never18">Never this command</button><button id="always18">Always this command</button></div>`;
   consent18.hidden=false;
   $('#deny18').onclick=reject18;$('#once18').onclick=apply;
-  $('#never18').onclick=()=>{policy18.commands[c.id]='Never';reject18()};
-  $('#always18').onclick=()=>{policy18.commands[c.id]='Allow';apply()};
+  $('#never18').onclick=()=>{policies18.get(program).commands[c.id]='Never';reject18()};
+  $('#always18').onclick=()=>{policies18.get(program).commands[c.id]='Allow';apply()};
   paintLog18();
   focus18($('#deny18'));
 }

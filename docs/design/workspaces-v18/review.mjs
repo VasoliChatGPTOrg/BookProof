@@ -230,6 +230,32 @@ try {
       assert.doesNotMatch(await page.locator('#activity18').innerText(),/Denied by policy/);
       await key('Control+PageUp');assert.equal(await activeBook(),original);
       assert.match(await page.locator('#activity18').innerText(),/Denied by policy/);
+      // #709. A grant must never follow a user from one simulated program to another.
+      await click('#stop18');
+      await click('#activity18 [data-bp=rights]');
+      await snap('permission-program');
+      await click('[data-program18="Codex"]');
+      await page.fill('#filter18','Bookmark book start');
+      assert.equal(await page.inputValue('[data-rule18="bookmark.start"]'),'');
+      await click('#accept18');
+      assert(await page.locator('#agent18').isHidden());
+      const connectProgram=async name=>{
+        await click('#activity18 [data-bp=ai]');
+        await click('#agree18');await click('#choose18');
+        await page.selectOption('#program18',name);await click('#enable18');
+        await page.selectOption('#try18','bookmark.start');
+      };
+      await connectProgram('Codex');
+      await click('#run18');await click('#always18');await click('[data-revert18]');
+      await click('#activity18 [data-bp=privacy]');await click('#stop18');
+      await connectProgram('Cursor');
+      await click('#run18');
+      assert.match(await page.locator('#activity18 li').first().innerText(),/Cursor.*Blocked/s);
+      await click('#activity18 [data-bp=privacy]');await click('#run18');
+      assert.equal(await focusedId(),'deny18');
+      await click('#deny18');await click('#stop18');
+      await connectProgram('Codex');
+      assert.match(await page.locator('#try18 option:checked').innerText(),/Allow/);
       await click('#stop18');await click('#close-log18');
       // #709. Close an inactive book through its menu and reopen it from the sample library.
       await page.locator('#'+tabIds[2]).click({button:'right'});
