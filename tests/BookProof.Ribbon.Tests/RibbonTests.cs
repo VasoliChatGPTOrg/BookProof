@@ -186,7 +186,7 @@ public sealed class RibbonTests
             "An extension fits between Notes and Citations without changing overflow priorities" );
         Assert.True( shared.ContextTabs.Select( tab => ( tab.Title(), shared.Sections( tab.Tab ).Count() ) ).SequenceEqual( [ ( "sr/Table", 3 ), ( "sr/Image", 2 ), ( "sr/Footnote", 1 ), ( "sr/Link", 1 ), ( "sr/Source", 3 ) ] ),
             "All five contextual tabs retain their order and tools independent of registration order" );
-        Assert.True( shared.Sections( StudioRibbonTab.Source ).Last().Create() is { Caption: "sr/View", Items: [ RibbonColumn { Items: [ RibbonButton { Id: "source-word-wrap", Checkable: true, Label: "sr/SourceWordWrapCommand" }, RibbonButton { Id: "source-auto-complete", Checkable: true }, RibbonButton { Id: "source-format-options" } ] } ] },
+        Assert.True( shared.Sections( StudioRibbonTab.Source ).Last().Create() is { Caption: "sr/View", Items: [ RibbonColumn { Items: [ RibbonButton { Id: "source-word-wrap", Checkable: true, Label: "sr/SourceWordWrapCommand" }, RibbonButton { Id: "source-auto-complete", Checkable: true } ] }, RibbonButton { Id: "source-format-options" } ] },
             "Source retains both live toggles and its formatting command" );
         return;
 

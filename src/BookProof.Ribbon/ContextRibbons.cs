@@ -73,7 +73,7 @@ public static class ContextRibbons
         RibbonGroupContent View() => tools.Group( "View",
             2,
             new RibbonColumn( new RibbonButton( SourceViewCommands.SourceWordWrapCommand, text( "SourceWordWrapCommand" ), "align-left", RibbonCommandSize.Small, Checkable: true ),
-                new RibbonButton( SourceViewCommands.AutomaticCompletionCommand, text( "CompleteWhileTypingCommand" ), "code", RibbonCommandSize.Small, Checkable: true ),
-                tools.Small( "source-format-options", "SourceFormattingOptions", "settings" ) ) );
+                new RibbonButton( SourceViewCommands.AutomaticCompletionCommand, text( "CompleteWhileTypingCommand" ), "code", RibbonCommandSize.Small, Checkable: true ) ),
+            tools.Small( "source-format-options", "SourceFormattingOptions", "settings" ) );
     }
 }

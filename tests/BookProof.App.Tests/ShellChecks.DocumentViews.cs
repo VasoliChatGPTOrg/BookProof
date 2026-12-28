@@ -158,8 +158,8 @@ public sealed partial class ShellChecks
         view.Document.Insert( view.CaretOffset, "Newly written. " );
         ScrollTo( studio, view, 61 );
 
-        // The window covers the beginning of the strip.
-        PlaceWindow( window, studio.PointToScreen( new( 20, 10 ) ) );
+        // The window covers the beginning of the strip, which stands after the tab of the book (#709).
+        PlaceWindow( window, new( studio.DocumentTabs.PointToScreen( new( 40 - window.MinWidth, 0 ) ).X, studio.PointToScreen( new( 0, 10 ) ).Y ) );
         SaveCapture( window, "floating-document.png" );
         var last = studio.DocumentTabs.Items.OfType<TabItem>().Last();
         var onLast = last.PointToScreen( new( last.Bounds.Width - 4, last.Bounds.Height / 2 ) );

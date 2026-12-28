@@ -9,14 +9,13 @@ public sealed partial class StudioWindow
         var existing = BookTabs.Items.OfType<TabItem>().ToArray();
         using ( _rendering.Enter() )
         {
-            if ( !existing.Select( tab => tab.Tag as BookSide? ).SequenceEqual( sides.Select( side => ( BookSide? ) side ) ) )
+            if ( existing.Select( tab => tab.Tag as BookSide? ).SequenceEqual( sides.Select( side => ( BookSide? ) side ) ) )
+                return;
+            var bySide = existing.Where( tab => tab.Tag is BookSide ).ToDictionary( tab => ( BookSide ) tab.Tag! );
+            BookTabs.Items.Clear();
+            foreach ( var side in sides )
             {
-                var bySide = existing.Where( tab => tab.Tag is BookSide ).ToDictionary( tab => ( BookSide ) tab.Tag! );
-                BookTabs.Items.Clear();
-                foreach ( var side in sides )
-                {
-                    BookTabs.Items.Add( bySide.GetValueOrDefault( side ) ?? BookTab( side ) );
-                }
+                BookTabs.Items.Add( bySide.GetValueOrDefault( side ) ?? BookTab( side ) );
             }
         }
     }
@@ -39,6 +38,8 @@ public sealed partial class StudioWindow
             }
 
             BookTabs.SelectedItem = tab;
+            // A closing menu gives the focus back. The editor of the other side would take its book back with it (#709).
+            tab.Focus();
         };
         tab.ContextMenu = menu;
         return tab;
@@ -50,14 +51,15 @@ public sealed partial class StudioWindow
         yield return ( "save-project-as", ShellText.SaveProjectAs );
         yield return ( "project-properties", ShellText.ProjectProperties );
         // Reading and Print use the revision. Never silently switch books from the original's menu.
-        if ( side == BookSide.Revision )
+        if ( side != BookSide.Revision )
         {
-            foreach ( var ( kind, command, _ ) in Workspaces.Choices )
+            yield break;
+        }
+        foreach ( var ( kind, command, _ ) in Workspaces.Choices )
+        {
+            if ( kind is WorkspaceKind.Reading or WorkspaceKind.Print )
             {
-                if ( kind is WorkspaceKind.Reading or WorkspaceKind.Print )
-                {
-                    yield return ( command, CommandTitle( command ) );
-                }
+                yield return ( command, CommandTitle( command ) );
             }
         }
     }

@@ -76,12 +76,11 @@ public sealed partial class ReviewChecks
         Dictionary<string, MenuItem> OpenMenu( BookSide side )
         {
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => Equals( item.Tag, side ) );
-            var menu = Assert.IsType<ContextMenu>( tab.ContextMenu );
-            menu.Open( tab );
-            Dispatcher.UIThread.RunJobs();
-            Assert.True( menu.IsOpen );
-            menu.Close();
-            Dispatcher.UIThread.RunJobs();
+            var opened = false;
+            Assert.IsType<ContextMenu>( tab.ContextMenu ).Opened += ( _, _ ) => opened = true;
+            // A right click or the menu key asks for the menu. Only this request raises Opening, which selects the book.
+            var menu = RequestedMenu( tab );
+            Assert.True( opened );
             Assert.Equal( side, studio.State.ActiveSide );
             var items = menu.Items.OfType<MenuItem>().ToDictionary( item => ( string ) item.Tag!, StringComparer.Ordinal );
             Assert.DoesNotContain( "close-document", items );
