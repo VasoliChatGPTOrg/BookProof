@@ -55,8 +55,10 @@ The package verifier rewrites only dependency and version metadata, then verifie
 The test project is inspected, built and run against the new lock before promotion.
 This path supplies no single-assembly proof to any consumer. Old records require a fresh package first.
 
-The planner also supplies a source InspectCode key that excludes only the repository
-`qodana.yaml`. A policy edit can reuse a prior zero-finding InspectCode report only after
+The separate source InspectCode key excludes the repository `qodana.yaml` and the text of the three
+archive documents verified by `PackageVerifier` (the module README, license and third-party notices).
+It retains their presence, file modes and any content explicitly selected as production input.
+An edit to these documents or the scanner policy can reuse a clean InspectCode report only after
 compiler replay proves identical context, declarations, other local inputs and tool bytes.
 Old records without this key still require the original full key. Qodana retains the
 entire source key even if the generated policy happens to be identical. Binary binding,

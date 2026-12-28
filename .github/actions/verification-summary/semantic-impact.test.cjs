@@ -19,11 +19,13 @@ const index = {context: digest('Debug'), symbols: [symbol('Consumer.Run', 'Share
 const tool = digest('jetbrains');
 const sarif = JSON.stringify({version: '2.1.0', runs: [{tool: {driver: {name: 'InspectCode'}}, results: []}]});
 
-function modules(changed) {
-  const registry = {schema: 1, modules: [producer, {...consumer, dependencies: [producer.id]}]};
+const packageDocuments = ['build/module-package/README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md'];
+
+function modules(changed, inputs, mode = '100644') {
+  const registry = {schema: 1, modules: [producer, {...consumer, ...(inputs ? {inputs} : {}), dependencies: [producer.id]}]};
   const files = [producer.project, consumer.project, producer.tests[0].project, consumer.tests[0].project,
-    'src/Consumer/C.cs', 'src/Shared/S.cs', 'qodana.yaml', '.editorconfig', 'scripts/semantic-impact.cjs'];
-  const batch = plan(registry, Object.fromEntries(files.map(path => [path, ['100644', path === changed ? 'b' : 'a']])));
+    ...packageDocuments, 'src/Consumer/README.md', 'src/Consumer/C.cs', 'src/Shared/S.cs', 'qodana.yaml', '.editorconfig', 'scripts/semantic-impact.cjs'];
+  const batch = plan(registry, Object.fromEntries(files.map(path => [path, path === changed ? [mode, 'b'] : ['100644', 'a']])));
   return batch.modules.map(entry => ({...entry, inspectSource: batch.inspectSources?.[entry.id]}));
 }
 
@@ -255,6 +257,17 @@ test('isolated tools invalidate independently while shared compiler inputs inval
   writeFileSync(join(root, 'jb'), 'inspector');
 
   const baseline = modules()[1];
+  // #703. Archive text changes still require new packages and tests, even with an identical compiler model.
+  for (const path of packageDocuments) {
+    const entry = modules(path)[1];
+    assert.notEqual(entry.binary, baseline.binary);
+    assert.notEqual(entry.fingerprint, baseline.fingerprint);
+    verify('skip', 'run', {entry});
+    verify('run', 'run', {entry, model: {...index, context: digest('new generated inputs')}});
+    verify('run', 'run', {entry: modules(path, undefined, '120000')[1]});
+    assert.notEqual(modules(path, [path])[1].inspectSource, modules(undefined, [path])[1].inspectSource);
+  }
+  verify('run', 'run', {entry: modules('src/Consumer/README.md')[1]});
   const retest = modules(consumer.tests[0].project)[1];
   assert.notEqual(retest.fingerprint, baseline.fingerprint);
   assert.equal(retest.binary, baseline.binary);

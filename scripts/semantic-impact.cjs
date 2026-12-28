@@ -184,7 +184,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       else if (audit) reason = 'periodic full comparison';
       else {
         reason = previous.local === entry.local ? 'identical source and compiler reference contracts' :
-          'only Qodana policy changed, identical InspectCode inputs';
+          'identical InspectCode inputs after compiler replay';
         report = previous.report;
       }
     } catch (error) {

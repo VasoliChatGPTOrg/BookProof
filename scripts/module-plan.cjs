@@ -7,12 +7,13 @@ const {readFileSync, writeFileSync} = require('node:fs');
 const {join, posix} = require('node:path');
 
 const registryPath = 'build/modules.json';
+const packageDocuments = ['build/module-package/README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md'];
 const globalInputs = ['global.json', '.editorconfig', 'Directory.Build.*', 'Directory.Packages.props',
   'NuGet.Config', 'nuget.config', 'scripts/module-plan.cjs', 'scripts/semantic-impact.cjs',
   '.github/actions/verification-summary/sarif.cjs', '.github/actions/verification-summary/action.yml',
   'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module-worker.cjs',
   'scripts/cleanup.cjs', 'tools/BookProof.CodeStyle', 'tools/BookProof.ModuleBuild', 'scripts/scoped-quality.cjs',
-  'qodana.yaml', '.github/workflows/qodana.yml', 'build/module-package/README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md'];
+  'qodana.yaml', '.github/workflows/qodana.yml', ...packageDocuments];
 const integration = new Set(['BookProof.Tests', 'BookProof.App.Tests', 'BookProof.SingleView.Tests']
   .map(name => 'tests/' + name + '/' + name + '.csproj'));
 
@@ -134,8 +135,13 @@ function plan(registry, files) {
     // #670. Fixtures and the test host are consumed only by test projects.
     const production = inputs.filter(path => path !== 'build/test-host' && !path.startsWith('tests/'));
     const localInputs = {module: binaryEntry(entry), files: select([...shared, ...production])};
-    // #703. Only source InspectCode can ignore the scanner policy after a successful compiler replay.
+    // #703. Only scoped InspectCode can ignore archive text and scanner policy after compiler replay.
+    // Keep explicit production inputs, missing files and unexpected file modes distinct.
     const inspectFiles = {...localInputs.files};
+    const declared = select(production);
+    for (const path of packageDocuments) {
+      if (inspectFiles[path]?.[0] === '100644' && !Object.hasOwn(declared, path)) inspectFiles[path] = ['100644', 'archive'];
+    }
     delete inspectFiles['qodana.yaml'];
     inspectSources[entry.id] = digest({...localInputs, files: inspectFiles});
     const binary = digest({...localInputs, dependencies: resolved});
