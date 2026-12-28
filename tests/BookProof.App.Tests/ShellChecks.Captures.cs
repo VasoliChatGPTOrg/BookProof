@@ -85,7 +85,17 @@ public sealed partial class ShellChecks
             }
         }
 
-        Execute( studio, "theme-light", "workspace-edit" );
+        // #709. Workspace snapshots already cover the three entry tabs at 1040 and 1440 DIP.
+        // Annotations previously had only an ink sample, so exercise the same page at all three widths.
+        var wide = CaptureWidths.Single( item => item.Name == "wide" );
+        Execute( studio, "theme-light", "workspace-reading" );
+        CaptureTab( StudioRibbonTab.Reading, "light", wide );
+        CaptureLightTab( StudioRibbonTab.Annotations );
+        Execute( studio, "workspace-automation" );
+        CaptureTab( StudioRibbonTab.Automation, "light", wide );
+        Execute( studio, "workspace-publishing" );
+        CaptureTab( StudioRibbonTab.Publishing, "light", wide );
+        Execute( studio, "workspace-edit" );
 
         Assert.True( Preserved( studio.Session.Project.After!, initial ) );
         studio.CloseTestSession();
