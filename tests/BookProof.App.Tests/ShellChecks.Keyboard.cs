@@ -192,7 +192,7 @@ public sealed partial class ShellChecks
 
         void Move( Key key, PhysicalKey physical, bool first )
         {
-            var visible = studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsEffectivelyVisible && tab.IsEffectivelyEnabled ).ToArray();
+            var visible = studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true } ).ToArray();
             Assert.True( visible.Length > 1 );
             var target = first ? visible[ 0 ] : visible[ ^ 1 ];
             KeyStroke( studio, key, RawInputModifiers.None, physical, null );

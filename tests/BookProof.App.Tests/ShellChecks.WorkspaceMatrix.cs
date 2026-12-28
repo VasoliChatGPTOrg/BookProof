@@ -27,7 +27,7 @@ public sealed partial class ShellChecks
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-edit" );
         var original = Installed().ToArray();
-        Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.Home, StudioRibbonTab.Format, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design ], ShownRibbonTabs( studio ).Take( 5 ) );
+        Assert.Equal( [ StudioRibbonTab.Home, StudioRibbonTab.Format, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design ], ShownRibbonTabs( studio ).Take( 5 ) );
         Execute( studio, "workspace-references" );
         Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.Home, StudioRibbonTab.References, StudioRibbonTab.Insert, StudioRibbonTab.View ], ShownRibbonTabs( studio ) );
         Execute( studio, "workspace-accessibility" );

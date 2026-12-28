@@ -49,13 +49,10 @@ internal static class KeyboardEscape
         if ( region is TabControl { SelectedItem: TabItem selected } && selected.Focus( NavigationMethod.Tab ) )
             return true;
 
-        foreach ( var control in region.GetVisualDescendants().OfType<Control>() )
-        {
-            if ( control is { Focusable: true, IsEffectivelyVisible: true, IsEffectivelyEnabled: true } and not TabItem { IsSelected: false }
-                && control.Focus( NavigationMethod.Tab ) )
-                return true;
-        }
-        return false;
+        return region.GetVisualDescendants()
+            .OfType<Control>()
+            .Where( control => control is { Focusable: true, IsEffectivelyVisible: true, IsEffectivelyEnabled: true } and not TabItem { IsSelected: false } )
+            .Any( control => control.Focus( NavigationMethod.Tab ) );
     }
 
     private static void Escape( Control window, KeyEventArgs e )

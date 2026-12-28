@@ -43,7 +43,7 @@ public sealed partial class ShellChecks
     private static MenuFlyout OpenMoreTabs( StudioWindow studio )
     {
         var button = studio.GetVisualDescendants().OfType<Button>().Single( control => AutomationProperties.GetName( control ) == ControlsText.MoreTabs );
-        Assert.True( button.IsEffectivelyVisible && button.IsEnabled );
+        Assert.True( button is { IsEffectivelyVisible: true, IsEnabled: true } );
         var more = Assert.IsType<MenuFlyout>( button.Flyout );
         more.ShowAt( button );
         Dispatcher.UIThread.RunJobs();

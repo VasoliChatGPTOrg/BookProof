@@ -49,7 +49,7 @@ public sealed class RibbonInteraction( Control owner, Grid shell, TabControl rib
             e.Source is not TabItem header || !ribbon.Items.Contains( header ) )
             return;
 
-        var tabs = ribbon.Items.OfType<TabItem>().Where( tab => tab.IsEffectivelyVisible && tab.IsEffectivelyEnabled ).ToArray();
+        var tabs = ribbon.Items.OfType<TabItem>().Where( tab => tab is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true } ).ToArray();
         if ( tabs.Length == 0 )
             return;
 
