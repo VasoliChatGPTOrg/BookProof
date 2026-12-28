@@ -122,13 +122,11 @@ public sealed class UiTests
         var swatches = StudioControls.Column( top, bottom );
         Assert.True( swatches.Classes.Contains( StudioClasses.RibbonStack )
             && swatches.Children.SequenceEqual( [ top, bottom ] ), "Annotation rows retain their order and ribbon spacing" );
-        // #649: loading the packaged UI alone provides palette variants, the rows of a document and touch layout contracts. The source
-        // header left the shared package with its panes, which check it now (EditorSurfaces).
+        // #649, #709. The UI package supplies the palette and shared touch metrics. Shell checks the document rows.
         Assert.True( StudioThemes.IsDark( StudioThemes.Graphite )
             && !StudioThemes.IsDark( StudioThemes.WarmLight )
-            && StudioLayout.Rows( "Document.Rows" ).Count == 4
             && StudioLayout.Replacements( "TouchMetrics" ).Any(),
-            "The shared package supplies Studio themes and document layout without the application" );
+            "The shared package supplies Studio themes and touch metrics without the application" );
         // 7230f37a: geometry comes from the Studio.Layout resources; a missing or negative metric is refused with its full
         // resource name in the interface language instead of a silent default, and a host's own value precedes the application's.
         Application.Current.Resources[ "Studio.Layout.Test.Width" ] = 320d;
