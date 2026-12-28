@@ -18,6 +18,15 @@ public sealed partial class RichContentSuite : BookFixtureSuite
         Assert.EndsWith( source[ end .. ], edited, StringComparison.Ordinal );
     }
 
+    // #675, #709. Before Apply, link and table edits belong to the buffer rather than the book transaction log.
+    private static void AssertDraftHistory( EditingSession session, SourceBuffer buffer, string source, string edited )
+    {
+        Assert.True( session.UndoDraft( buffer ) );
+        Assert.Equal( source, buffer.Draft );
+        Assert.True( session.RedoDraft( buffer ) );
+        Assert.Equal( edited, buffer.Draft );
+    }
+
     // #654, #678. A link or table edit has its own draft history and leaves all other EPUB resources intact.
     private static async Task<Book> RoundTripDraftAsync( EditingSession session, SourceBuffer buffer, string source, string edited,
         IReadOnlyDictionary<string, ImmutableArray<byte>> baseline, string name )
@@ -26,10 +35,7 @@ public sealed partial class RichContentSuite : BookFixtureSuite
         session.UpdateDraft( buffer, edited );
         Assert.Null( buffer.Error );
         Assert.Equal( source, book.GetDocumentSource( buffer.Path ) );
-        Assert.True( session.UndoDraft( buffer ) );
-        Assert.Equal( source, buffer.Draft );
-        Assert.True( session.RedoDraft( buffer ) );
-        Assert.Equal( edited, buffer.Draft );
+        AssertDraftHistory( session, buffer, source, edited );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
         var reloaded = await ReloadExportAsync( name, session.Project.After!, TestContext.Current.CancellationToken );
         foreach ( var ( path, bytes ) in baseline )

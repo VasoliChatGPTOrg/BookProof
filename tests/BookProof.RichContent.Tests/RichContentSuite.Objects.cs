@@ -52,8 +52,10 @@ public sealed partial class RichContentSuite
         }
         workspace.Select( "Label" );
         Assert.Null( await workspace.Router.ExecuteAsync( "remove-link" ) );
-        Assert.Equal( before.Replace( link, text, StringComparison.Ordinal ), workspace.Buffer.Draft );
-        Assert.True( workspace.Session.CanUndo );
+        var edited = before.Replace( link, text, StringComparison.Ordinal );
+        Assert.Equal( edited, workspace.Buffer.Draft );
+        Assert.False( workspace.Session.CanUndo );
+        AssertDraftHistory( workspace.Session, workspace.Buffer, before, edited );
     }
 
     // #646. A command that the user leaves after its dialog has asked and changed nothing.
