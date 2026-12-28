@@ -25,14 +25,14 @@ public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceM
 
     // #647 and #598. GuiSuite.AutomationWorkspace still checks actual editing and Undo.
     [ Fact ]
-    public void PlanPrecedesRun()
+    public void PlanPrecedesRunAndHistory()
     {
         var ribbon = CreateRibbon();
         const StudioRibbonTab tab = StudioRibbonTab.Automation;
         Assert.Equal( tab, ribbon.Page.Tab );
         Assert.Equal( 150, ribbon.Page.Order );
         Assert.Equal( "RibbonAutomation", ribbon.Page.Title() );
-        Assert.True( ribbon.Sections is [ { Tab: tab, Id: "plan", Order: 10 }, { Tab: tab, Id: "run", Order: 20 } ] );
+        Assert.True( ribbon.Sections is [ { Tab: tab, Id: "plan", Order: 10 }, { Tab: tab, Id: "run", Order: 20 }, { Tab: tab, Id: "history", Order: 30 } ] );
     }
 
     [ Fact ]
@@ -43,13 +43,15 @@ public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceM
                 RibbonColumn { Items: [ RibbonButton { Id: "automation-import", Icon: "download" }, RibbonButton { Id: "automation-export", Icon: "upload" } ] } ] );
     }
 
-    // #429: the V17 reference offers "Export report" beside the run, so the report stands under Apply.
+    // #709. Only the dry run is primary. History and the last run report have separate commands.
     [ Fact ]
     public void DryRunIsPrimaryAndApplyIsSeparate()
     {
         Assert.True( SectionItems( 1, "RibbonAutomationRun" ) is [
                 RibbonButton { Id: "automation-dry-run", Size: RibbonCommandSize.Large, Primary: true },
-                RibbonColumn { Items: [ RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Small, Primary: false }, RibbonButton { Id: "automation-report", Size: RibbonCommandSize.Small, Primary: false } ] } ] );
+                RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Large, Primary: false } ] );
+        Assert.True( SectionItems( 2, "History" ) is [
+                RibbonColumn { Items: [ RibbonButton { Id: "history" }, RibbonButton { Id: "automation-report", Primary: false } ] } ] );
     }
 
     private WorkspaceRibbon CreateRibbon()

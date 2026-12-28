@@ -673,10 +673,10 @@
     <value>Automation</value>
   </data>
   <data name="RibbonAutomationPlan" xml:space="preserve">
-    <value>Plan</value>
+    <value>Rules</value>
   </data>
   <data name="RibbonAutomationRun" xml:space="preserve">
-    <value>Run</value>
+    <value>Execution</value>
   </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>The automation plan has no stages yet.</value>

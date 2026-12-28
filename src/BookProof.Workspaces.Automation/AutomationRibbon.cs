@@ -2,30 +2,27 @@ using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Automation;
 
-/// <summary>
-/// The Automation workspace's own ribbon (#598, the V17 reference): Plan (the Automation panel, plan file import and export)
-/// and Run (the dry run of the plan, Apply of its chosen stages and the report of the run). Stages are edited in the panel; every command keeps the
-/// refusals of the session's guarded automation path.
-/// </summary>
+/// <summary>Keep the plan editor, guarded execution and edit history distinct (#598, #709).</summary>
 internal static class AutomationRibbon
 {
     internal static WorkspaceRibbon Create( Func<string, string> text )
     {
         const StudioRibbonTab tab = StudioRibbonTab.Automation;
+        var tools = new RibbonTools( text );
         return new( new( tab, 150, () => text( "RibbonAutomation" ) ),
             new RibbonSection( tab, "plan", 10, Plan ),
-            new RibbonSection( tab, "run", 20, Run ) );
+            new RibbonSection( tab, "run", 20, Run ),
+            new RibbonSection( tab, "history", 30, History ) );
 
-        RibbonGroupContent Plan() => new( text( "RibbonAutomationPlan" ),
-            0,
-            new RibbonButton( "panel-automation", text( "AutomationPanel" ), "panels", RibbonCommandSize.Large ),
-            new RibbonColumn( Small( "automation-import", "AutomationImport", "download" ), Small( "automation-export", "AutomationExport", "upload" ) ) );
+        RibbonGroupContent Plan() => tools.Group( "RibbonAutomationPlan", 0,
+            tools.Large( "panel-automation", "AutomationPanel", "panels" ),
+            tools.Pair( ( "automation-import", "AutomationImport", "download" ), ( "automation-export", "AutomationExport", "upload" ) ) );
 
-        RibbonGroupContent Run() => new( text( "RibbonAutomationRun" ),
-            0,
+        RibbonGroupContent Run() => tools.Group( "RibbonAutomationRun", 0,
             new RibbonButton( "automation-dry-run", text( "AutomationDryRun" ), "skip", RibbonCommandSize.Large, Primary: true ),
-            new RibbonColumn( Small( "automation-apply", "AutomationApply", "apply-next" ), Small( "automation-report", "AutomationReport", "export-epub" ) ) );
+            tools.Large( "automation-apply", "AutomationApply", "apply-next" ) );
 
-        RibbonButton Small( string id, string titleKey, string icon ) => new( id, text( titleKey ), icon, RibbonCommandSize.Small );
+        RibbonGroupContent History() => tools.Group( "History", 0,
+            tools.Pair( ( "history", "History", "history" ), ( "automation-report", "AutomationReport", "export-epub" ) ) );
     }
 }

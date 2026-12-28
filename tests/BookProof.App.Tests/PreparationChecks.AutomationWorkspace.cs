@@ -206,7 +206,7 @@ public sealed partial class PreparationChecks
         var studio = OpenRevisionSource( AutomationSource );
         var revision = Snapshot( studio.Session.Project.After! );
         CheckWorkspaceRibbon( studio, "workspace-automation", StudioRibbonTab.Automation, [ StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ "panel-automation", "automation-import", "automation-export", "automation-dry-run", "automation-apply", "automation-report" ] );
+            [ "panel-automation", "automation-import", "automation-export", "automation-dry-run", "automation-apply", "history", "automation-report" ] );
         Assert.True( studio.CommandUnavailable( "automation-dry-run" ) == AutomationText.AutomationPlanEmpty && studio.CommandUnavailable( "automation-export" ) == AutomationText.AutomationPlanEmpty
             && studio.CommandUnavailable( "automation-apply" ) == AutomationText.AutomationDryRunFirst && studio.CommandUnavailable( "automation-report" ) == AutomationText.AutomationDryRunFirst,
             "An empty plan offers a dry run, an export, Apply or a report" );

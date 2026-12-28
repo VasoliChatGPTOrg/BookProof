@@ -674,10 +674,10 @@
     <value>Аутоматизација</value>
   </data>
   <data name="RibbonAutomationPlan" xml:space="preserve">
-    <value>План</value>
+    <value>Правила</value>
   </data>
   <data name="RibbonAutomationRun" xml:space="preserve">
-    <value>Покретање</value>
+    <value>Извршавање</value>
   </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>План аутоматизације још нема фаза.</value>
