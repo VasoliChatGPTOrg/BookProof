@@ -281,6 +281,8 @@ public sealed partial class ShellChecks
             dragged = Rows();
             dialog.UpdateLayout();
             var preview = Find<Border>( dialog, "WorkspaceDesignerPreview" );
+            // #709. The designer has two borders and previously clipped the last DIP of the live ribbon.
+            Assert.True( preview.Child is { Bounds.Height: 66 } );
             previewControls = [ .. preview.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) ];
             previewed = [ .. previewControls.Select( button => ( string ) button.Tag! ) ];
             previewLive = preview is { IsVisible: true, IsHitTestVisible: false, Bounds.Height: > 0 } && previewControls.All( button => studio.Commands[ ( string ) button.Tag! ].Contains( button ) );

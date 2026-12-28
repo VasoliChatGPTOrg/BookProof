@@ -92,7 +92,9 @@ public sealed partial class ShellChecks
         } )
         {
             ResizeStudio( studio, width );
-            Assert.True( Math.Abs( studio.Ribbon.Bounds.Height - 108 ) < 1, $"Header and ribbon height at {width}: {studio.Ribbon.Bounds.Height}" );
+            // #709. Keep the 2811 command area intact when reducing the desktop band insets.
+            Assert.Equal( 66d, strip.Bounds.Height );
+            Assert.True( Math.Abs( studio.Ribbon.Bounds.Height - 104 ) < 1, $"Header and ribbon height at {width}: {studio.Ribbon.Bounds.Height}" );
             Assert.True( strip.Children.All( group => group.Bounds.X >= 0 && group.Bounds.Right <= strip.Bounds.Width + 1 ), $"A ribbon group exceeds {width} DIP" );
             var clipboard = OpenRibbonGroup( tab, EditWorkspaceText.Clipboard );
             Assert.Contains( clipboard.GetVisualDescendants().OfType<SplitButton>(), button => Equals( button.Tag, "paste" ) );

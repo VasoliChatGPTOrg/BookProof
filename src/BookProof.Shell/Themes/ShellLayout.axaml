@@ -29,7 +29,7 @@
     <Thickness x:Key="Studio.Layout.WorkspaceDesigner.RowGap">0,0,0,8</Thickness>
     <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PagePadding">0,8,0,0</Thickness>
     <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewGap">0,8,0,8</Thickness>
-    <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewPadding">2,3,2,4</Thickness>
+    <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewPadding">2,1</Thickness>
     <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewBorder">1</Thickness>
     <Thickness x:Key="Studio.Layout.ApplicationMenu.Padding">8</Thickness>
     <x:Double x:Key="Studio.Layout.ApplicationMenu.MinHeight">420</x:Double>
@@ -54,7 +54,9 @@
     <x:Double x:Key="Studio.Layout.Inspector.DomGap">8</x:Double>
     <x:Double x:Key="Studio.Layout.Inspector.DomTreeMaxHeight">260</x:Double>
     <x:Double x:Key="Studio.Layout.Inspector.CssCascadeGap">10</x:Double>
-    <x:Double x:Key="Studio.Layout.Ribbon.Height">74</x:Double>
+    <!-- #709. Both hosts reserve 66 DIP for commands. Only the designer has a top border. -->
+    <x:Double x:Key="Studio.Layout.Ribbon.Height">70</x:Double>
+    <Thickness x:Key="Studio.Layout.Ribbon.BandPadding">2,1,2,2</Thickness>
     <x:Double x:Key="Studio.Layout.Shell.InspectorHideBelow">1280</x:Double>
     <x:Double x:Key="Studio.Layout.Shell.InspectorMinimum">180</x:Double>
     <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">502</x:Double>
@@ -90,6 +92,8 @@
     <!-- The touch layouts replace the metrics above with these (#573). -->
     <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
       <x:Double x:Key="Studio.Layout.Ribbon.Height">106</x:Double>
+      <Thickness x:Key="Studio.Layout.Ribbon.BandPadding">2,3,2,4</Thickness>
+      <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewPadding">2,3</Thickness>
       <x:Double x:Key="Studio.Layout.Status.MinHeight">40</x:Double>
       <x:Double x:Key="Studio.Layout.Status.ValidationHeight">40</x:Double>
       <x:Double x:Key="Studio.Layout.Status.StackedBelow">1100</x:Double>
@@ -167,7 +171,7 @@
             <ContentPresenter Grid.Column="3" Name="PART_RibbonDocument" VerticalAlignment="Center" />
             <ContentPresenter Grid.Column="4" Name="PART_RibbonActions" VerticalAlignment="Center" />
           </Grid>
-          <Border Name="RibbonBand" Grid.Row="1" Height="{DynamicResource Studio.Layout.Ribbon.Height}" Background="{DynamicResource Studio.Source}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1" Padding="2,3,2,4">
+          <Border Name="RibbonBand" Grid.Row="1" Height="{DynamicResource Studio.Layout.Ribbon.Height}" Background="{DynamicResource Studio.Source}" BorderBrush="{DynamicResource Studio.Border}" BorderThickness="0,0,0,1" Padding="{DynamicResource Studio.Layout.Ribbon.BandPadding}">
             <ContentPresenter Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
           </Border>
         </Grid>
