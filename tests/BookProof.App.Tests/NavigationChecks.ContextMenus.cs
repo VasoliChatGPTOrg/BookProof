@@ -14,7 +14,10 @@ public sealed partial class NavigationChecks
     [ AvaloniaFact( DisplayName = "The Design text menu offers the ribbon's own commands for the clicked target and hides table actions outside a table" ) ]
     public void DesignTextContextMenu()
     {
-        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><p id='plain'>Plain text</p><table><tr><td><p id='cell'>Cell text</p></td></tr></table></body></html>";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><p id='plain'>Plain text</p>"
+            + "<table><tr><td><p id='cell'>Cell text</p></td></tr></table>"
+            + "<p id='linked'><a href='#plain'>Linked text</a></p><p id='call'><a role='doc-noteref' href='#note'>Note reference</a></p>"
+            + "<aside role='doc-footnote' id='note'><p>Note text</p></aside></body></html>";
         var studio = OpenRevisionSource( source );
         Execute( studio, "view-design" );
         Settle( studio );
@@ -31,7 +34,7 @@ public sealed partial class NavigationChecks
         // Table, image, proofing and review actions have no target in a plain paragraph, so they and their dividers are absent.
         foreach ( var caption in new[]
         {
-            RibbonText.Table, RibbonText.Image, RibbonText.Proofing, ControlsText.Review
+            RibbonText.Table, RibbonText.Image, RibbonText.Footnote, RibbonText.Proofing, ControlsText.Review
         } )
         {
             var group = Group( plain, caption );
@@ -39,7 +42,8 @@ public sealed partial class NavigationChecks
             Assert.True( !group.IsVisible && divider is { IsVisible: false }, caption + " is offered in a plain paragraph" );
         }
 
-        Assert.False( Entry( plain, "footnote-remove" ).IsVisible, "Remove footnote is offered without a note" );
+        Assert.False( Entry( plain, "open-link-target" ).IsVisible );
+        Assert.Contains( Group( plain, RibbonText.Image ).Items.OfType<MenuItem>(), item => Equals( item.Tag, "image-remove" ) );
 
         // The command runs on the clicked paragraph as one undoable edit.
         Entry( plain, "bold" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
@@ -50,11 +54,22 @@ public sealed partial class NavigationChecks
         Execute( studio, "undo" );
         Settle( studio );
 
+        // #709. A note reference is also a link. Plain hyperlinks must not offer destructive note actions.
+        var linked = MenuAt( "linked" );
+        Assert.True( Entry( linked, "open-link-target" ) is { IsVisible: true, IsEnabled: true } );
+        Assert.False( Group( linked, RibbonText.Footnote ).IsVisible );
+        var reference = MenuAt( "call" );
+        var note = Group( reference, RibbonText.Footnote );
+        Assert.True( note.IsVisible && Entry( note, "footnote-go-reference" ).IsEnabled );
+        Assert.True( Entry( reference, "open-link-target" ).IsVisible );
+        Assert.Equal( Title( "footnote-remove" ), Entry( note, "footnote-remove" ).Header as string );
+
         // Inside a table cell the table actions appear and act on that table.
         var cell = MenuAt( "cell" );
         var table = Group( cell, RibbonText.Table );
-        Assert.True( table.IsVisible && table.Items.OfType<MenuItem>().Count() == 9 && Entry( table, "table-row-below" ).IsEnabled && !Group( cell, RibbonText.Image ).IsVisible,
+        Assert.True( table.IsVisible && table.Items.OfType<MenuItem>().Count() == 11 && Entry( table, "table-row-below" ).IsEnabled && !Group( cell, RibbonText.Image ).IsVisible,
             "The table actions are missing inside a table cell" );
+        Assert.True( Entry( table, "table-header-row" ).IsEnabled && Entry( table, "table-delete" ).IsEnabled );
         Entry( table, "table-row-below" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
         PumpCommand( studio );
         Settle( studio );

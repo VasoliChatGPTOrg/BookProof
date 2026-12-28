@@ -13,8 +13,8 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 
 ## Summary
 
-- Commands in the catalog: 385
-- Router registration found for 385 commands
+- Commands in the catalog: 389
+- Router registration found for 389 commands
 - Placed in no ribbon, menu or workspace file: 76
 - Named by no test: 0
 - Described by no coverage document: 0
@@ -37,8 +37,8 @@ Reading registers only the commands of its own three tabs. Works with lists the 
 | `indent-list` | Paragraph | `RichContentCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | more | Full |
 | `outdent-list` | Paragraph | `RichContentCommands.cs` | `EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | more | Full |
 | `insert-link` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.LinkEditing.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Objects.cs`<br>`ShellChecks.CommandMatrix.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | design, code | Full |
-| `insert-image` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `EditingChecks.ImageEditing.cs`<br>`RichContentSuite.Objects.cs`<br>`ShellChecks.CommandMatrix.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | design, code | Full |
-| `insert-caption` | Insert | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `EditingChecks.TableEditing.cs`<br>`ShellChecks.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | more | Full |
+| `insert-image` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.ImageEditing.cs`<br>`RichContentSuite.Objects.cs`<br>`ShellChecks.CommandMatrix.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | design, code | Full |
+| `insert-caption` | Insert | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs`<br>`ShellChecks.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | more | Full |
 | `list-of-figures` | References | `RichContentCommands.cs` | `ReferencesRibbon.cs` | `PrintChecks.GeneratedLists.cs`<br>`ShellChecks.CommandMatrix.cs` | ribbon-v8.2 | BookProof.RichContent | design, code | Full |
 | `insert-index` | References | `RichContentCommands.cs` | `ReferencesRibbon.cs`<br>`RichContentModule.cs` | `PrintChecks.GeneratedLists.cs`<br>`ReferenceChecks.WorkspacePanes.cs`<br>`RichContentSuite.Apparatus.cs`<br>`ShellChecks.CommandMatrix.cs`<br>`ShellChecks.PurposeWorkspaces.cs` | ribbon-v8.2 | BookProof.RichContent | design, code | Full |
 | `import-references` | References | `ReferenceCommandBindings.cs` | `ReferencesModule.cs` | `EditingChecks.TypingCompletion.cs`<br>`ReferenceChecks.Captures.cs`<br>`ReferenceChecks.ReferenceImport.cs`<br>`ReferenceSuite.Commands.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v8.2 | BookProof.References | none, design, code, pdf | Full |
@@ -63,6 +63,10 @@ Reading registers only the commands of its own three tabs. Works with lists the 
 | `accessibility-audit` | Validation | `FindingNavigator.cs` | `PublishingRibbon.cs`<br>`ValidationRibbons.cs` | `PrintChecks.PublishingRibbon.cs`<br>`Program.cs`<br>`ProofingChecks.AccessibilityAudit.cs`<br>`ProofingChecks.FindingsRegistry.cs`<br>`ProofingChecks.ValidationAndFind.cs`<br>`ShellChecks.CommandMatrix.cs`<br>`ShellChecks.PurposeWorkspaces.cs`<br>`ShellChecks.Workspaces.cs`<br>`SingleViewTests.cs` | ribbon-v8.2, workspaces-v17 | BookProof.Findings | design, code, pdf | Full |
 | `apply-selected-drafts` | EPUB | `DraftCommands.cs` | `ContextRibbons.cs`<br>`ValidationRibbons.cs` | `ReadingChecks.RightToLeft.cs`<br>`ReviewChecks.PendingChanges.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.Shell | more | Full; Reading |
 | `image-align` | Image | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
+| `image-remove` | Image | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.ImageEditing.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
+| `table-delete` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
+| `open-link-target` | Link | `BookNavigationCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `NavigationChecks.ContextMenus.cs` | ribbon-v7.1 | BookProof.Navigation | more | Full |
+| `footnote-go-reference` | Footnote | `BookNavigationCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `NavigationChecks.ContextMenus.cs` | ribbon-v7.1 | BookProof.Navigation | more | Full |
 | `insert-footnote` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.FootnoteEditing.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Apparatus.cs`<br>`ShellChecks.CommandMatrix.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | design, code | Full |
 | `insert-page` | Edit | `RichContentCommands.cs` | `EditRibbon.cs` | `EditingChecks.PageMarkerEditing.cs`<br>`Program.cs`<br>`RichContentSuite.Markers.cs`<br>`ShellChecks.CommandMatrix.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | design, code | Full |
 | `insert-thematic-break` | Insert | `RichContentCommands.cs` | `EditRibbon.cs` | `PrintChecks.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | design, code | Full |
@@ -96,7 +100,7 @@ Reading registers only the commands of its own three tabs. Works with lists the 
 | `table-column-before` | Table | `RichContentCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `table-column-after` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `table-delete-column` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
-| `table-header-row` | Table | `RichContentCommands.cs` | `ContextRibbons.cs` | `EditingChecks.TableEditing.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
+| `table-header-row` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs`<br>`NavigationChecks.ContextMenus.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `table-header-column` | Table | `RichContentCommands.cs` | — | `EditingChecks.TableEditing.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `table-caption` | Table | `RichContentCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs`<br>`RichContentSuite.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `table-merge-cells` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableSpans.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
@@ -311,7 +315,7 @@ Reading registers only the commands of its own three tabs. Works with lists the 
 | `batch-selected` | Compare | `ReviewCommands.cs` | `ChangeMenu.cs`<br>`CompareRibbon.cs` | `PreparationChecks.SelectedBatch.cs`<br>`ReviewChecks.SkippedChanges.cs`<br>`ReviewSuite.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.Review | pdf | Full |
 | `review-report` | Compare | `ComparisonTools.cs` | `CompareRibbon.cs` | `ReviewChecks.ReviewReport.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 | BookProof.Review | pdf | Full |
 | `footnote-remove` | Footnote | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.FootnoteRemoval.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Apparatus.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
-| `footnote-renumber` | Footnote | `RichContentCommands.cs` | `ContextRibbons.cs` | `EditingChecks.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1 | BookProof.RichContent | design, code, pdf | Full |
+| `footnote-renumber` | Footnote | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1 | BookProof.RichContent | design, code, pdf | Full |
 | `page-list` | EPUB | `ContentsCommands.cs` | `ValidationRibbons.cs`<br>`WorkspaceTaskRibbons.cs` | `EpubStructureSuite.cs`<br>`NavigationChecks.PageList.cs`<br>`ShellChecks.CommandMatrix.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.EpubStructure | design, code, pdf | Full |
 | `book-cover` | EPUB | `PackageCommands.cs` | `PublishingRibbon.cs`<br>`ValidationRibbons.cs` | `EpubStructureSuite.cs`<br>`NavigationChecks.PageList.cs`<br>`PrintChecks.PublicationReadiness.cs`<br>`PrintChecks.PublishingRibbon.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 | BookProof.EpubStructure | design, code, pdf | Full |
 | `edit-manifest` | EPUB | `PackageCommands.cs` | `ValidationRibbons.cs` | `EpubStructureSuite.cs`<br>`NavigationChecks.PageList.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 | BookProof.EpubStructure | design, code, pdf | Full |
