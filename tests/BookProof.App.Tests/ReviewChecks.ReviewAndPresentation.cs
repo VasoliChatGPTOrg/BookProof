@@ -260,7 +260,10 @@ public sealed partial class ReviewChecks
         var studio = OpenRevision( Sample( "revision.epub" ) );
         ResizeStudio( studio, 980 );
         Assert.True( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible );
+        // #709. The compact View shortcut opens Contents even when the dock starts collapsed.
         ClickCommandButton( studio, "toggle-panel:book", StudioRibbonTab.View );
+        Pump( studio.WhenIdleAsync() );
+        Assert.True( Find<ListBox>( studio, "StudioContentsList" ).IsEffectivelyVisible );
         Assert.True( studio.LeftHost.IsVisible && studio.State.NavigatorPinned && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
         var path = Path.Combine( TempDirectory, "responsive-panels.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );

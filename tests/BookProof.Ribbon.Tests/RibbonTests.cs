@@ -280,8 +280,9 @@ public sealed class RibbonTests
             && icons.Select( button => button.Id ).SequenceEqual( [ "toggle-panel:book", "toggle-panel:styles", "toggle-panel:issues", "toggle-panel:bookmarks", "toggle-panel:find", "toggle-panel:source", "toggle-panel:dictionaries", "toggle-panel:history" ] ),
             "View keeps two rows of four panel shortcuts in their original order" );
         Assert.True( panelChoices.Take( icons.Length ).Select( choice => choice.Id ).SequenceEqual( icons.Select( button => button.Id ) )
-            && panelChoices.Skip( icons.Length ).Select( choice => choice.Id ).SequenceEqual( [ "tool-docking", "auto-panels", "focus-source-divider", "balance-source-columns" ] ),
-            "The More menu follows the shortcuts with the four layout actions" );
+            && panelChoices[ icons.Length ].Label == "sr/RibbonResources"
+            && panelChoices.Skip( icons.Length ).Select( choice => choice.Id ).SequenceEqual( [ "focus-book", "tool-docking", "auto-panels", "focus-source-divider", "balance-source-columns" ] ),
+            "The More menu follows the shortcuts with Resources and the four layout actions" );
         Assert.True( icons[ 4 ].Label == "sr/RibbonSearchPanel"
             && panelChoices[ 4 ].Label == "sr/RibbonSearch"
             && icons[ 5 ].Label == "sr/RibbonSourceEditor"

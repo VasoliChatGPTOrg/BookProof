@@ -47,6 +47,10 @@ public sealed partial class StudioWindow
         {
             await ChangeToolDockAsync( "hide", pane );
         }
+        else if ( pane == WorkspaceDockingState.BookPane )
+        {
+            await ShowBookContentsAsync();
+        }
         else
         {
             await FocusToolAsync( pane );

@@ -88,6 +88,7 @@ public static class ViewRibbon
                 new RibbonChoiceMenu( text( "RibbonMorePanels" ),
                     "panels",
                     [ .. panels.Select( panel => ( MenuLabel( panel ), panel.Id ) ),
+                        ( text( "RibbonResources" ), "focus-book" ),
                         ( text( "DockFloatPinOrHideWorkspaceTools" ), "tool-docking" ),
                         ( text( "AutomaticPanelLayout" ), "auto-panels" ),
                         ( text( "ResizeSourceColumns" ), "focus-source-divider" ),
