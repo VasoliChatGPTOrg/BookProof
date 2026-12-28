@@ -22,7 +22,7 @@ public static class CommandShortcutText
         {
             get
             {
-                var palette = platform.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift );
+                var palette = ControlsText.Format( ShellText.ShortcutAlternatives, platform.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ), Key.F1 );
                 var alternatives = platform.MacOS ? palette : ControlsText.Format( ShellText.ShortcutAlternatives, platform.Describe( Key.Q, ShortcutKeys.Command ), palette );
                 return ControlsText.Format( ShellText.ShortcutAlternatives, platform.Describe( Key.K, ShortcutKeys.Command ), alternatives );
             }

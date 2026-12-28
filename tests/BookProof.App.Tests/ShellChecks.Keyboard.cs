@@ -191,7 +191,7 @@ public sealed partial class ShellChecks
             windows.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) );
         Assert.True( mac.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) == "⇧⌘P" && mac.Describe( Key.F, ShortcutKeys.Command | ShortcutKeys.Alt ) == "⌥⌘F",
             mac.Describe( Key.P, ShortcutKeys.Command | ShortcutKeys.Shift ) );
-        Assert.True( windows.CommandSearchShortcuts == "Ctrl+K or Ctrl+Q or Ctrl+Shift+P" && mac.CommandSearchShortcuts == "⌘K or ⇧⌘P", windows.CommandSearchShortcuts + " / " + mac.CommandSearchShortcuts );
+        Assert.True( windows.CommandSearchShortcuts == "Ctrl+K or Ctrl+Q or Ctrl+Shift+P or F1" && mac.CommandSearchShortcuts == "⌘K or ⇧⌘P or F1", windows.CommandSearchShortcuts + " / " + mac.CommandSearchShortcuts );
         Assert.True( windows.IsCommand( KeyModifiers.Control ) && !windows.IsCommand( KeyModifiers.Meta ) && mac.IsCommand( KeyModifiers.Meta ) && !mac.IsCommand( KeyModifiers.Control ) );
 
         var native = ShortcutConvention.Current;

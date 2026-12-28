@@ -203,11 +203,19 @@ public sealed class SearchPalette : DialogView
         CommandMatch command => ResultRow( command.Icon,
             command.Title,
             command.DisabledReason ?? command.Category,
-            command.Checked is { } enabled ? enabled ? ControlsText.On : ControlsText.Off : command.Shortcut,
+            ShortcutLabel( command ),
             command.DisabledReason is not null ),
         PlaceMatch place => ResultRow( PlaceIcon( place.Category ), place.Title, place.Detail, SearchEverywhere.CategoryName( place.Category ), false ),
         _ => new TextBlock()
     };
+
+    private static string? ShortcutLabel( CommandMatch command )
+    {
+        if ( command.Checked is not { } enabled )
+            return command.Shortcut;
+        var state = enabled ? ControlsText.On : ControlsText.Off;
+        return string.IsNullOrEmpty( command.Shortcut ) ? state : state + Environment.NewLine + command.Shortcut;
+    }
 
     private static string PlaceIcon( SearchCategory category ) => category switch
     {

@@ -42,6 +42,21 @@ public sealed partial class ShellChecks
         palette.Close();
     }
 
+    // #709. A toggle previously replaced the shortcut text with the current state.
+    [ AvaloniaFact( DisplayName = "Command help retains the keyboard shortcut beside a toggle state" ) ]
+    public void CheckedCommandRetainsShortcut()
+    {
+        var studio = OpenStudio();
+        var ( palette, row ) = ShowPaletteRow( studio, new CommandMatch( "collapse-ribbon", "Ribbon", "View", "Ctrl+F1", null )
+        {
+            Checked = true
+        } );
+        var label = row.Children.OfType<TextBlock>().Single( child => Grid.GetColumn( child ) == 2 );
+        Assert.Equal( ControlsText.On + Environment.NewLine + "Ctrl+F1", label.Text );
+        Assert.True( label.Bounds.Height > 0 && label.Bounds.Bottom <= row.Bounds.Height );
+        palette.Close();
+    }
+
     /// <summary>
     /// The names of the host and module dialog types that declare a method named Place. The check finds every
     /// dialog by reflection, so a dialog added later is covered without being listed.

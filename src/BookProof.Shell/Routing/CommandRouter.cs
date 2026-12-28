@@ -123,6 +123,8 @@ public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList
     {
         if ( source )
             return Match( key, ShortcutScope.Source );
+        if ( key is { Key: Key.F1, KeyModifiers: KeyModifiers.None } )
+            return Match( key, ShortcutScope.Workspace ) ?? "command-search";
         if ( !ShortcutConvention.Current.IsCommand( key.KeyModifiers ) || key.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
             return Match( key, ShortcutScope.Workspace );
         return key.Key switch

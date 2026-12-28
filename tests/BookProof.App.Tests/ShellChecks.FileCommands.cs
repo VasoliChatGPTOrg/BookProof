@@ -140,6 +140,24 @@ public sealed partial class ShellChecks
         Assert.Equal( appended, options.DefaultExtension );
     }
 
+    // #709. V18 keyboard help must coexist with the platform command modifier plus F1 for ribbon collapse.
+    [ AvaloniaFact( DisplayName = "F1 opens searchable command help without folding the ribbon" ) ]
+    public void KeyboardHelpShowsShortcuts()
+    {
+        var studio = OpenStudio();
+        var folded = studio.State.RibbonCollapsed;
+        KeyStroke( studio, Key.F1, RawInputModifiers.None, PhysicalKey.F1, null );
+        var palette = studio.ActiveCommandPalette;
+        Assert.NotNull( palette );
+        palette.Query.Text = "save";
+        Dispatcher.UIThread.RunJobs();
+        Assert.Contains( palette.Results.Items.OfType<CommandMatch>(), item => item.Id == "save" && !string.IsNullOrEmpty( item.Shortcut ) );
+        SendKey( palette, Key.Escape );
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null( studio.ActiveCommandPalette );
+        Assert.Equal( folded, studio.State.RibbonCollapsed );
+    }
+
     [ AvaloniaFact( DisplayName = "Command search opens by keyboard and explains unavailable commands" ) ]
     public void CommandSearchOpensByKeyboard()
     {

@@ -230,6 +230,26 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         }
     }
 
+    // #709. V18 help is the default only. A workspace can bind F1 and source shortcuts remain local.
+    [ AvaloniaFact( DisplayName = "Keyboard help respects custom F1 bindings and the ribbon modifier" ) ]
+    public void KeyboardHelpRespectsBindings()
+    {
+        CommandDefinition[] catalog = [];
+        var router = new CommandRouter( () => null, () => catalog );
+        var help = new KeyEventArgs
+        {
+            Key = Key.F1
+        };
+        Assert.Equal( "command-search", router.Shortcut( help ) );
+        Assert.Null( router.Shortcut( help, true ) );
+        Assert.Null( router.Shortcut( new KeyEventArgs
+        {
+            Key = Key.F1, KeyModifiers = KeyModifiers.Shift
+        } ) );
+        catalog = [ new( "workspace-help", "Help", "Workspace", new( Key.F1 ) ) ];
+        Assert.Equal( "workspace-help", router.Shortcut( help ) );
+    }
+
     // #646 and #651: shortcuts and palette results resolve against this window's contributed catalog, including replacements.
     [ AvaloniaFact( DisplayName = "A shell router resolves workspace and source bindings against its current catalog" ) ]
     public void SourceBindings()
