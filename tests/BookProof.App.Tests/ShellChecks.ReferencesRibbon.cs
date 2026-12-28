@@ -31,6 +31,12 @@ public sealed partial class ShellChecks
         SendKey( picker, Key.W, KeyModifiers.Alt );
         Dispatcher.UIThread.RunJobs();
         Assert.True( panel.IsOpen );
+        // #675, #709. Repeating Alt+W must leave the open gallery and its controls intact.
+        var gallery = panel.Content;
+        SendKey( picker, Key.W, KeyModifiers.Alt );
+        Dispatcher.UIThread.RunJobs();
+        Assert.True( panel.IsOpen );
+        Assert.Same( gallery, panel.Content );
         var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => !row.Classes.Contains( "studio-workspace-choice" ) ).ToArray();
         var offered = rows.Select( row => ( string ) row.Tag! ).ToArray();
         // The layouts and their actions come from #354 and #357, the actions of a workspace of one's own from #431 and #432. #412 adds Manage workspaces.

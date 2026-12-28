@@ -82,11 +82,11 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
                 return;
 
             e.Handled = true;
-            if ( !panel.IsOpen )
-            {
-                picker.Focus( NavigationMethod.Tab );
-                panel.ShowAt( picker );
-            }
+            if ( panel.IsOpen )
+                return;
+
+            picker.Focus( NavigationMethod.Tab );
+            panel.ShowAt( picker );
         }
     }
 
