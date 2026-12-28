@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	אושר
 CompareWorkspaceText.RibbonRestored	שוחזר
 CompareWorkspaceText.RibbonSkipped	דולג
 CompareWorkspaceText.RibbonChangeStatus	מצב השינוי
-CompareWorkspaceText.RibbonFormatting	עיצוב טקסט
 CompareWorkspaceText.RibbonTypes	סוגים
 CompareWorkspaceText.RibbonVisibleChanges	שינויים גלויים
 CompareWorkspaceText.RibbonReviewReport	דוח בדיקה

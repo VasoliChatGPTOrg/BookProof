@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	se birti
 CompareWorkspaceText.RibbonRestored	se xruti
 CompareWorkspaceText.RibbonSkipped	na'e se pajni
 CompareWorkspaceText.RibbonChangeStatus	nuncne tcini
-CompareWorkspaceText.RibbonFormatting	se tamgau
 CompareWorkspaceText.RibbonTypes	klesi
 CompareWorkspaceText.RibbonVisibleChanges	se viska nuncne
 CompareWorkspaceText.RibbonReviewReport	pajni ve skicu

@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Don confirm
 CompareWorkspaceText.RibbonRestored	Don bring am back
 CompareWorkspaceText.RibbonSkipped	Don skip am
 CompareWorkspaceText.RibbonChangeStatus	Status of change
-CompareWorkspaceText.RibbonFormatting	Formatting
 CompareWorkspaceText.RibbonTypes	Type dem
 CompareWorkspaceText.RibbonVisibleChanges	Change wey dey show
 CompareWorkspaceText.RibbonReviewReport	Report of review

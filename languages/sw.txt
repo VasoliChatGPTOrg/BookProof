@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Yaliyothibitishwa
 CompareWorkspaceText.RibbonRestored	Yaliyorejeshwa
 CompareWorkspaceText.RibbonSkipped	Yaliyorukwa
 CompareWorkspaceText.RibbonChangeStatus	Hali ya badiliko
-CompareWorkspaceText.RibbonFormatting	Umbizo
 CompareWorkspaceText.RibbonTypes	Aina
 CompareWorkspaceText.RibbonVisibleChanges	Yanayoonekana
 CompareWorkspaceText.RibbonReviewReport	Ripoti ya ukaguzi

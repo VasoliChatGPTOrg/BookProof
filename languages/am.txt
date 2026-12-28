@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	የተረጋገጡ
 CompareWorkspaceText.RibbonRestored	የተመለሱ
 CompareWorkspaceText.RibbonSkipped	የታለፉ
 CompareWorkspaceText.RibbonChangeStatus	የለውጥ ሁኔታ
-CompareWorkspaceText.RibbonFormatting	ቅርጸት
 CompareWorkspaceText.RibbonTypes	ዓይነቶች
 CompareWorkspaceText.RibbonVisibleChanges	የሚታዩ ለውጦች
 CompareWorkspaceText.RibbonReviewReport	የግምገማ ሪፖርት

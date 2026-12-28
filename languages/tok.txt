@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	pona
 CompareWorkspaceText.RibbonRestored	lon sin
 CompareWorkspaceText.RibbonSkipped	lukin ala
 CompareWorkspaceText.RibbonChangeStatus	lon ante
-CompareWorkspaceText.RibbonFormatting	selo toki
 CompareWorkspaceText.RibbonTypes	nasin ante
 CompareWorkspaceText.RibbonVisibleChanges	ante lukin
 CompareWorkspaceText.RibbonReviewReport	lipu toki pi lukin pona

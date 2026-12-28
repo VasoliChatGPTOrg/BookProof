@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Подтверждено
 CompareWorkspaceText.RibbonRestored	Восстановлено
 CompareWorkspaceText.RibbonSkipped	Пропущено
 CompareWorkspaceText.RibbonChangeStatus	Статус изменения
-CompareWorkspaceText.RibbonFormatting	Форматирование
 CompareWorkspaceText.RibbonTypes	Типы
 CompareWorkspaceText.RibbonVisibleChanges	Видимые изменения
 CompareWorkspaceText.RibbonReviewReport	Отчет рецензента

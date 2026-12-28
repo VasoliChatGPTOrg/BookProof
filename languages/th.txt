@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	ยืนยันแล้ว
 CompareWorkspaceText.RibbonRestored	คืนค่าแล้ว
 CompareWorkspaceText.RibbonSkipped	ข้ามแล้ว
 CompareWorkspaceText.RibbonChangeStatus	สถานะการเปลี่ยนแปลง
-CompareWorkspaceText.RibbonFormatting	การจัดรูปแบบ
 CompareWorkspaceText.RibbonTypes	ชนิด
 CompareWorkspaceText.RibbonVisibleChanges	การเปลี่ยนแปลงที่แสดง
 CompareWorkspaceText.RibbonReviewReport	รายงานการตรวจทาน

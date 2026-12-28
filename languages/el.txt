@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Επιβεβαιωμένες
 CompareWorkspaceText.RibbonRestored	Επαναφερμένες
 CompareWorkspaceText.RibbonSkipped	Παραλειφθείσες
 CompareWorkspaceText.RibbonChangeStatus	Κατάσταση αλλαγής
-CompareWorkspaceText.RibbonFormatting	Μορφοποίηση
 CompareWorkspaceText.RibbonTypes	Τύποι
 CompareWorkspaceText.RibbonVisibleChanges	Ορατές αλλαγές
 CompareWorkspaceText.RibbonReviewReport	Έκθεση εξέτασης

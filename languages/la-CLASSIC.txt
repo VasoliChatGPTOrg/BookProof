@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Confirmatae
 CompareWorkspaceText.RibbonRestored	Restitutae
 CompareWorkspaceText.RibbonSkipped	Praetermissae
 CompareWorkspaceText.RibbonChangeStatus	Status mutationis
-CompareWorkspaceText.RibbonFormatting	Conformatio
 CompareWorkspaceText.RibbonTypes	Genera
 CompareWorkspaceText.RibbonVisibleChanges	Mutationes ostensae
 CompareWorkspaceText.RibbonReviewReport	Renuntiatio iudicii

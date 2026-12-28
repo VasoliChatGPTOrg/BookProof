@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Confirmata
 CompareWorkspaceText.RibbonRestored	Restituta
 CompareWorkspaceText.RibbonSkipped	Omissa
 CompareWorkspaceText.RibbonChangeStatus	Status mutationis
-CompareWorkspaceText.RibbonFormatting	Conformatio
 CompareWorkspaceText.RibbonTypes	Genera
 CompareWorkspaceText.RibbonVisibleChanges	Mutationes visibiles
 CompareWorkspaceText.RibbonReviewReport	Relatio examinis

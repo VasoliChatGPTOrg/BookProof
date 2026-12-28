@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	נאמנו
 CompareWorkspaceText.RibbonRestored	הושבו
 CompareWorkspaceText.RibbonSkipped	נפסחו
 CompareWorkspaceText.RibbonChangeStatus	מעמד החליפה
-CompareWorkspaceText.RibbonFormatting	הדר
 CompareWorkspaceText.RibbonTypes	מינים
 CompareWorkspaceText.RibbonVisibleChanges	חליפות נראות
 CompareWorkspaceText.RibbonReviewReport	אגרת הפקודה

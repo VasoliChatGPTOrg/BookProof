@@ -67,13 +67,7 @@ internal static class CompareRibbon
                         ( text( "RibbonConfirmed" ), "review-filter-reviewed" ),
                         ( text( "RibbonRestored" ), "review-filter-restored" ),
                         ( text( "RibbonSkipped" ), "review-filter-skipped" ) ),
-                    new RibbonChoiceMenu( text( "RibbonTypes" ),
-                        "filter",
-                        ( text( "ChangeAspectText" ), "change-types" ),
-                        ( text( "RibbonFormatting" ), "change-types" ),
-                        ( text( "RibbonHtmlStructure" ), "change-types" ),
-                        ( text( "Whitespace" ), "change-types" ),
-                        ( text( "RibbonPageMarkers" ), "change-types" ) ) ) ) );
+                    Small( "change-types", text( "RibbonTypes" ), "filter" ) ) ) );
 
         RibbonGroupContent Review() => new( text( "Review" ),
             0,

@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	உறுதிசெய்தவை
 CompareWorkspaceText.RibbonRestored	மீட்டெடுத்தவை
 CompareWorkspaceText.RibbonSkipped	தவிர்த்தவை
 CompareWorkspaceText.RibbonChangeStatus	மாற்ற நிலை
-CompareWorkspaceText.RibbonFormatting	வடிவூட்டல்
 CompareWorkspaceText.RibbonTypes	வகைகள்
 CompareWorkspaceText.RibbonVisibleChanges	தெரியும் மாற்றங்கள்
 CompareWorkspaceText.RibbonReviewReport	மதிப்பாய்வு அறிக்கை

@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Nakumpirma
 CompareWorkspaceText.RibbonRestored	Na-restore
 CompareWorkspaceText.RibbonSkipped	Nilaktawan
 CompareWorkspaceText.RibbonChangeStatus	Status ng pagbabago
-CompareWorkspaceText.RibbonFormatting	Pag-format
 CompareWorkspaceText.RibbonTypes	Mga uri
 CompareWorkspaceText.RibbonVisibleChanges	Mga nakikitang pagbabago
 CompareWorkspaceText.RibbonReviewReport	Ulat ng pagsusuri

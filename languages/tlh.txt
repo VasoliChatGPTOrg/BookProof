@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	'ollu'pu'
 CompareWorkspaceText.RibbonRestored	cheghmoHlu'pu'
 CompareWorkspaceText.RibbonSkipped	buSbe'lu'pu'
 CompareWorkspaceText.RibbonChangeStatus	Dotlh yIchoH
-CompareWorkspaceText.RibbonFormatting	ngutlh tIgh
 CompareWorkspaceText.RibbonTypes	Seghmey
 CompareWorkspaceText.RibbonVisibleChanges	choHmey lu'anglu'bogh
 CompareWorkspaceText.RibbonReviewReport	nuDmeH QIn

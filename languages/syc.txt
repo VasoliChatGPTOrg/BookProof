@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	ܡܫܪܪ
 CompareWorkspaceText.RibbonRestored	ܐܬܦܢܝ
 CompareWorkspaceText.RibbonSkipped	ܫܒܝܩ
 CompareWorkspaceText.RibbonChangeStatus	ܐܝܟܢܝܘܬ ܫܘܚܠܦܐ
-CompareWorkspaceText.RibbonFormatting	ܨܘܒܬܐ
 CompareWorkspaceText.RibbonTypes	ܐܕ̈ܫܐ
 CompareWorkspaceText.RibbonVisibleChanges	ܫܘܚܠܦ̈ܐ ܓܠܝ̈ܐ
 CompareWorkspaceText.RibbonReviewReport	ܬܘܢܝܐ ܕܒܘܩܝܐ

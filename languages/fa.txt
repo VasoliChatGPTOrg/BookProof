@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	تأییدشده
 CompareWorkspaceText.RibbonRestored	بازیابی‌شده
 CompareWorkspaceText.RibbonSkipped	صرف‌نظرشده
 CompareWorkspaceText.RibbonChangeStatus	وضعیت تغییر
-CompareWorkspaceText.RibbonFormatting	قالب‌بندی
 CompareWorkspaceText.RibbonTypes	انواع
 CompareWorkspaceText.RibbonVisibleChanges	تغییرات نمایان
 CompareWorkspaceText.RibbonReviewReport	گزارش بازبینی

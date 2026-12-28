@@ -73,9 +73,6 @@
   <data name="RibbonChangeStatus" xml:space="preserve">
     <value>Статус промене</value>
   </data>
-  <data name="RibbonFormatting" xml:space="preserve">
-    <value>Форматирање</value>
-  </data>
   <data name="RibbonTypes" xml:space="preserve">
     <value>Типови</value>
   </data>

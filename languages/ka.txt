@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	დადასტურებული
 CompareWorkspaceText.RibbonRestored	აღდგენილი
 CompareWorkspaceText.RibbonSkipped	გამოტოვებული
 CompareWorkspaceText.RibbonChangeStatus	ცვლილების მდგომარეობა
-CompareWorkspaceText.RibbonFormatting	ფორმატირება
 CompareWorkspaceText.RibbonTypes	ტიპები
 CompareWorkspaceText.RibbonVisibleChanges	ხილული ცვლილებები
 CompareWorkspaceText.RibbonReviewReport	განხილვის ანგარიში

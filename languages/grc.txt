@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Κεκυρωμένη
 CompareWorkspaceText.RibbonRestored	Ἀποκατασταθεῖσα
 CompareWorkspaceText.RibbonSkipped	Παρειμένη
 CompareWorkspaceText.RibbonChangeStatus	Κατάστασις μεταβολῆς
-CompareWorkspaceText.RibbonFormatting	Μόρφωσις
 CompareWorkspaceText.RibbonTypes	Εἴδη
 CompareWorkspaceText.RibbonVisibleChanges	Φανεραὶ μεταβολαί
 CompareWorkspaceText.RibbonReviewReport	Ἀπαγγελία ἐξετάσεως

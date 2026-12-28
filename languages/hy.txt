@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Հաստատված
 CompareWorkspaceText.RibbonRestored	Վերականգնված
 CompareWorkspaceText.RibbonSkipped	Բաց թողնված
 CompareWorkspaceText.RibbonChangeStatus	Փոփոխության վիճակ
-CompareWorkspaceText.RibbonFormatting	Ձևաչափում
 CompareWorkspaceText.RibbonTypes	Տեսակներ
 CompareWorkspaceText.RibbonVisibleChanges	Տեսանելի փոփոխություններ
 CompareWorkspaceText.RibbonReviewReport	Վերանայման հաշվետվություն

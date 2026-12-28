@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Āstūtō
 CompareWorkspaceText.RibbonRestored	Paitibərətō
 CompareWorkspaceText.RibbonSkipped	Parairixtō
 CompareWorkspaceText.RibbonChangeStatus	Uruuaēsahe stāitiš
-CompareWorkspaceText.RibbonFormatting	Frapixštiš
 CompareWorkspaceText.RibbonTypes	Sarəδa
 CompareWorkspaceText.RibbonVisibleChanges	Vaēnəmna uruuaēsa
 CompareWorkspaceText.RibbonReviewReport	Aiβidarəštōiš srauuō

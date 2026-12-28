@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	確定済み
 CompareWorkspaceText.RibbonRestored	復元済み
 CompareWorkspaceText.RibbonSkipped	スキップ済み
 CompareWorkspaceText.RibbonChangeStatus	変更の状態
-CompareWorkspaceText.RibbonFormatting	書式
 CompareWorkspaceText.RibbonTypes	種類
 CompareWorkspaceText.RibbonVisibleChanges	表示中の変更
 CompareWorkspaceText.RibbonReviewReport	校閲レポート

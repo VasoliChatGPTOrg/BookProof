@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Dikonfirmasi
 CompareWorkspaceText.RibbonRestored	Dipulihkan
 CompareWorkspaceText.RibbonSkipped	Dilewati
 CompareWorkspaceText.RibbonChangeStatus	Status perubahan
-CompareWorkspaceText.RibbonFormatting	Pemformatan
 CompareWorkspaceText.RibbonTypes	Jenis
 CompareWorkspaceText.RibbonVisibleChanges	Perubahan terlihat
 CompareWorkspaceText.RibbonReviewReport	Laporan tinjauan

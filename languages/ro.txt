@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Confirmate
 CompareWorkspaceText.RibbonRestored	Restaurate
 CompareWorkspaceText.RibbonSkipped	Omise
 CompareWorkspaceText.RibbonChangeStatus	Stare modificări
-CompareWorkspaceText.RibbonFormatting	Formatare
 CompareWorkspaceText.RibbonTypes	Tipuri
 CompareWorkspaceText.RibbonVisibleChanges	Modificări vizibile
 CompareWorkspaceText.RibbonReviewReport	Raport de revizuire

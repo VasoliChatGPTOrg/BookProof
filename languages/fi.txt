@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Vahvistettu
 CompareWorkspaceText.RibbonRestored	Palautettu
 CompareWorkspaceText.RibbonSkipped	Ohitettu
 CompareWorkspaceText.RibbonChangeStatus	Muutoksen tila
-CompareWorkspaceText.RibbonFormatting	Muotoilu
 CompareWorkspaceText.RibbonTypes	Tyypit
 CompareWorkspaceText.RibbonVisibleChanges	Näkyvät muutokset
 CompareWorkspaceText.RibbonReviewReport	Tarkastusraportti

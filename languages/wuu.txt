@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	确认了
 CompareWorkspaceText.RibbonRestored	恢复了
 CompareWorkspaceText.RibbonSkipped	跳过了
 CompareWorkspaceText.RibbonChangeStatus	改动状态
-CompareWorkspaceText.RibbonFormatting	格式
 CompareWorkspaceText.RibbonTypes	类型
 CompareWorkspaceText.RibbonVisibleChanges	看得见个改动
 CompareWorkspaceText.RibbonReviewReport	审阅报告

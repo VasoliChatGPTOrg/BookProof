@@ -72,9 +72,6 @@
   <data name="RibbonChangeStatus" xml:space="preserve">
     <value>Status promene</value>
   </data>
-  <data name="RibbonFormatting" xml:space="preserve">
-    <value>Formatiranje</value>
-  </data>
   <data name="RibbonTypes" xml:space="preserve">
     <value>Tipovi</value>
   </data>

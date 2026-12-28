@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	An tabbatar
 CompareWorkspaceText.RibbonRestored	An maido
 CompareWorkspaceText.RibbonSkipped	An tsallake
 CompareWorkspaceText.RibbonChangeStatus	Halin canji
-CompareWorkspaceText.RibbonFormatting	Tsara rubutu
 CompareWorkspaceText.RibbonTypes	Nauʼoʼi
 CompareWorkspaceText.RibbonVisibleChanges	Canje-canjen da ake gani
 CompareWorkspaceText.RibbonReviewReport	Rahoton bita

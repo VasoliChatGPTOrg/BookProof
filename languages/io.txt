@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Konfirmita
 CompareWorkspaceText.RibbonRestored	Restaurita
 CompareWorkspaceText.RibbonSkipped	Omisita
 CompareWorkspaceText.RibbonChangeStatus	Stando di chanjo
-CompareWorkspaceText.RibbonFormatting	Formatizo
 CompareWorkspaceText.RibbonTypes	Tipi
 CompareWorkspaceText.RibbonVisibleChanges	Videbla chanji
 CompareWorkspaceText.RibbonReviewReport	Examen-raporto

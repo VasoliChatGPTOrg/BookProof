@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Đã xác nhận
 CompareWorkspaceText.RibbonRestored	Đã khôi phục
 CompareWorkspaceText.RibbonSkipped	Đã bỏ qua
 CompareWorkspaceText.RibbonChangeStatus	Trạng thái thay đổi
-CompareWorkspaceText.RibbonFormatting	Định dạng
 CompareWorkspaceText.RibbonTypes	Loại
 CompareWorkspaceText.RibbonVisibleChanges	Thay đổi hiển thị
 CompareWorkspaceText.RibbonReviewReport	Báo cáo duyệt

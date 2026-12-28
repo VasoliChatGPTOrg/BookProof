@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	تصدیق شدہ
 CompareWorkspaceText.RibbonRestored	بحال شدہ
 CompareWorkspaceText.RibbonSkipped	چھوڑی گئی
 CompareWorkspaceText.RibbonChangeStatus	تبدیلی کی حیثیت
-CompareWorkspaceText.RibbonFormatting	فارمیٹنگ
 CompareWorkspaceText.RibbonTypes	اقسام
 CompareWorkspaceText.RibbonVisibleChanges	نظر آنے والی تبدیلیاں
 CompareWorkspaceText.RibbonReviewReport	جائزہ رپورٹ

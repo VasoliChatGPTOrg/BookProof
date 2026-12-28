@@ -23,7 +23,9 @@ public sealed partial class ReviewChecks
             captured = report;
             return Task.FromResult<InspectionSource?>( null );
         };
-        Execute( studio, "change-types" );
+        // #709. Exercise the direct Types button and wait for the comparison report.
+        ClickCommandButton( studio, "change-types", StudioRibbonTab.Compare );
+        Pump( studio.WhenIdleAsync() );
         return captured;
     }
 

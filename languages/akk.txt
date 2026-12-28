@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Kīnat
 CompareWorkspaceText.RibbonRestored	Šullumat
 CompareWorkspaceText.RibbonSkipped	Etqet
 CompareWorkspaceText.RibbonChangeStatus	Manzāz nukkurti
-CompareWorkspaceText.RibbonFormatting	Bunnannû
 CompareWorkspaceText.RibbonTypes	Šiknū
 CompareWorkspaceText.RibbonVisibleChanges	Nukkurātu kullumātu
 CompareWorkspaceText.RibbonReviewReport	Ṭuppi ṭēm barê

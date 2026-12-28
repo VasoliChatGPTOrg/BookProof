@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	ⲁⲩⲃⲉⲃⲁⲓⲟⲩ ⲙⲙⲟϥ
 CompareWorkspaceText.RibbonRestored	ⲁⲩⲕⲧⲟϥ ⲉⲡⲉϥⲙⲁ
 CompareWorkspaceText.RibbonSkipped	ⲁⲩⲥⲁⲁⲧϥ
 CompareWorkspaceText.RibbonChangeStatus	ϭⲓⲛϣⲱⲡⲉ ⲙⲡϣⲓⲃⲉ
-CompareWorkspaceText.RibbonFormatting	ϭⲓⲛϯⲥⲙⲟⲧ
 CompareWorkspaceText.RibbonTypes	ⲙⲓⲛⲉ
 CompareWorkspaceText.RibbonVisibleChanges	ϣⲓⲃⲉ ⲉⲧⲟⲩⲟⲛϩ
 CompareWorkspaceText.RibbonReviewReport	ⲗⲟⲅⲟⲥ ⲙⲡⲙⲟⲩϣⲧ

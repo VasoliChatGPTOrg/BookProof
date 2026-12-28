@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	inim-gen₆-na
 CompareWorkspaceText.RibbonRestored	ki-bi-še₃ gi₄-a
 CompareWorkspaceText.RibbonSkipped	dib-ba
 CompareWorkspaceText.RibbonChangeStatus	ki-gub niĝ₂-kur₂-ra
-CompareWorkspaceText.RibbonFormatting	nam-ulutim₂
 CompareWorkspaceText.RibbonTypes	numun
 CompareWorkspaceText.RibbonVisibleChanges	niĝ₂-kur₂ dalla e₃-a
 CompareWorkspaceText.RibbonReviewReport	inim-gi₄-a en₃-tar-ra

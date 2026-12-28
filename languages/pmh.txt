@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	णिच्छिअं
 CompareWorkspaceText.RibbonRestored	पुणो आणिअं
 CompareWorkspaceText.RibbonSkipped	लंघिअं
 CompareWorkspaceText.RibbonChangeStatus	परिवत्तणावत्था
-CompareWorkspaceText.RibbonFormatting	रूअविहाणं
 CompareWorkspaceText.RibbonTypes	पआरा
 CompareWorkspaceText.RibbonVisibleChanges	दिट्ठाइं परिवत्तणाइं
 CompareWorkspaceText.RibbonReviewReport	समिक्खाविण्णत्ती

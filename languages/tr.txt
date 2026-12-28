@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Onaylandı
 CompareWorkspaceText.RibbonRestored	Geri yüklendi
 CompareWorkspaceText.RibbonSkipped	Atlandı
 CompareWorkspaceText.RibbonChangeStatus	Değişiklik durumu
-CompareWorkspaceText.RibbonFormatting	Biçimlendirme
 CompareWorkspaceText.RibbonTypes	Türler
 CompareWorkspaceText.RibbonVisibleChanges	Görünen değişiklikler
 CompareWorkspaceText.RibbonReviewReport	İnceleme raporu

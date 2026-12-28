@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Potvrzené
 CompareWorkspaceText.RibbonRestored	Obnovené
 CompareWorkspaceText.RibbonSkipped	Přeskočené
 CompareWorkspaceText.RibbonChangeStatus	Stav změny
-CompareWorkspaceText.RibbonFormatting	Formátování
 CompareWorkspaceText.RibbonTypes	Typy
 CompareWorkspaceText.RibbonVisibleChanges	Viditelné změny
 CompareWorkspaceText.RibbonReviewReport	Protokol o kontrole

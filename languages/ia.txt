@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Confirmate
 CompareWorkspaceText.RibbonRestored	Restaurate
 CompareWorkspaceText.RibbonSkipped	Saltate
 CompareWorkspaceText.RibbonChangeStatus	Stato del cambiamento
-CompareWorkspaceText.RibbonFormatting	Formatation
 CompareWorkspaceText.RibbonTypes	Generes
 CompareWorkspaceText.RibbonVisibleChanges	Cambiamentos visibile
 CompareWorkspaceText.RibbonReviewReport	Reporto de examine

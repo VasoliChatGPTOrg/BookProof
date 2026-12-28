@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	ದೃಢೀಕರಿಸಲಾಗಿದೆ
 CompareWorkspaceText.RibbonRestored	ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ
 CompareWorkspaceText.RibbonSkipped	ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ
 CompareWorkspaceText.RibbonChangeStatus	ಬದಲಾವಣೆಯ ಸ್ಥಿತಿ
-CompareWorkspaceText.RibbonFormatting	ಫಾರ್ಮ್ಯಾಟಿಂಗ್
 CompareWorkspaceText.RibbonTypes	ವಿಧಗಳು
 CompareWorkspaceText.RibbonVisibleChanges	ಗೋಚರ ಬದಲಾವಣೆಗಳು
 CompareWorkspaceText.RibbonReviewReport	ಪರಿಶೀಲನೆ ವರದಿ

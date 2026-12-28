@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Confirmatas
 CompareWorkspaceText.RibbonRestored	Restauratas
 CompareWorkspaceText.RibbonSkipped	Saltatas
 CompareWorkspaceText.RibbonChangeStatus	Istatu de mutatione
-CompareWorkspaceText.RibbonFormatting	Formatura
 CompareWorkspaceText.RibbonTypes	Generes
 CompareWorkspaceText.RibbonVisibleChanges	Mutationes visibiles
 CompareWorkspaceText.RibbonReviewReport	Relatione de revisione

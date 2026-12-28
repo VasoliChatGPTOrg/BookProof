@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Dikonfirmasi
 CompareWorkspaceText.RibbonRestored	Dipulihake
 CompareWorkspaceText.RibbonSkipped	Dilewati
 CompareWorkspaceText.RibbonChangeStatus	Status owahan
-CompareWorkspaceText.RibbonFormatting	Format
 CompareWorkspaceText.RibbonTypes	Jinis
 CompareWorkspaceText.RibbonVisibleChanges	Owahan katon
 CompareWorkspaceText.RibbonReviewReport	Laporan tinjauan

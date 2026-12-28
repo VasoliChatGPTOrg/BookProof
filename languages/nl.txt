@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Bevestigd
 CompareWorkspaceText.RibbonRestored	Hersteld
 CompareWorkspaceText.RibbonSkipped	Overgeslagen
 CompareWorkspaceText.RibbonChangeStatus	Status wijzigen
-CompareWorkspaceText.RibbonFormatting	Opmaak
 CompareWorkspaceText.RibbonTypes	Typen
 CompareWorkspaceText.RibbonVisibleChanges	Zichtbare wijzigingen
 CompareWorkspaceText.RibbonReviewReport	Beoordelingsrapport

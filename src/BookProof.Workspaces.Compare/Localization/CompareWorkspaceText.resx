@@ -72,9 +72,6 @@
   <data name="RibbonChangeStatus" xml:space="preserve">
     <value>Change status</value>
   </data>
-  <data name="RibbonFormatting" xml:space="preserve">
-    <value>Formatting</value>
-  </data>
   <data name="RibbonTypes" xml:space="preserve">
     <value>Types</value>
   </data>

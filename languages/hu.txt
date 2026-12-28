@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Megerősítve
 CompareWorkspaceText.RibbonRestored	Visszaállítva
 CompareWorkspaceText.RibbonSkipped	Kihagyva
 CompareWorkspaceText.RibbonChangeStatus	Változás állapota
-CompareWorkspaceText.RibbonFormatting	Formázás
 CompareWorkspaceText.RibbonTypes	Típusok
 CompareWorkspaceText.RibbonVisibleChanges	Látható változások
 CompareWorkspaceText.RibbonReviewReport	Átnézési jelentés

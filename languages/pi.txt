@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Thirīkataṃ
 CompareWorkspaceText.RibbonRestored	Puna ṭhapitaṃ
 CompareWorkspaceText.RibbonSkipped	Laṅghitaṃ
 CompareWorkspaceText.RibbonChangeStatus	Vikārāvatthā
-CompareWorkspaceText.RibbonFormatting	Saṇṭhapanaṃ
 CompareWorkspaceText.RibbonTypes	Pakārā
 CompareWorkspaceText.RibbonVisibleChanges	Dissamānā vikārā
 CompareWorkspaceText.RibbonReviewReport	Upaparikkhārocanaṃ

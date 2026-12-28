@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	קים
 CompareWorkspaceText.RibbonRestored	מהתב
 CompareWorkspaceText.RibbonSkipped	שביק
 CompareWorkspaceText.RibbonChangeStatus	מעמד שנויא
-CompareWorkspaceText.RibbonFormatting	צורת כתבא
 CompareWorkspaceText.RibbonTypes	זניא
 CompareWorkspaceText.RibbonVisibleChanges	שנויא חזיא
 CompareWorkspaceText.RibbonReviewReport	הודעת עיונא

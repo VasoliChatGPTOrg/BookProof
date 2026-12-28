@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	확인됨
 CompareWorkspaceText.RibbonRestored	복원됨
 CompareWorkspaceText.RibbonSkipped	건너뜀
 CompareWorkspaceText.RibbonChangeStatus	변경 상태
-CompareWorkspaceText.RibbonFormatting	서식
 CompareWorkspaceText.RibbonTypes	유형
 CompareWorkspaceText.RibbonVisibleChanges	표시된 변경 사항
 CompareWorkspaceText.RibbonReviewReport	검토 보고서

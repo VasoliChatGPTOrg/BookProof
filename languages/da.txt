@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	Bekræftet
 CompareWorkspaceText.RibbonRestored	Gendannet
 CompareWorkspaceText.RibbonSkipped	Sprunget over
 CompareWorkspaceText.RibbonChangeStatus	Ændringsstatus
-CompareWorkspaceText.RibbonFormatting	Formatering
 CompareWorkspaceText.RibbonTypes	Typer
 CompareWorkspaceText.RibbonVisibleChanges	Synlige ændringer
 CompareWorkspaceText.RibbonReviewReport	Gennemgangsrapport

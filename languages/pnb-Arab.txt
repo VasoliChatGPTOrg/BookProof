@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	پکیاں ہوئیاں
 CompareWorkspaceText.RibbonRestored	بحال ہوئیاں
 CompareWorkspaceText.RibbonSkipped	چھڈیاں ہوئیاں
 CompareWorkspaceText.RibbonChangeStatus	تبدیلی دی حالت
-CompareWorkspaceText.RibbonFormatting	فارمیٹنگ
 CompareWorkspaceText.RibbonTypes	قسماں
 CompareWorkspaceText.RibbonVisibleChanges	دسدیاں تبدیلیاں
 CompareWorkspaceText.RibbonReviewReport	پرکھ دی رپورٹ

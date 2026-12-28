@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	اتأكد
 CompareWorkspaceText.RibbonRestored	اترجّع
 CompareWorkspaceText.RibbonSkipped	اتفوّت
 CompareWorkspaceText.RibbonChangeStatus	حالة التغيير
-CompareWorkspaceText.RibbonFormatting	التنسيق
 CompareWorkspaceText.RibbonTypes	الأنواع
 CompareWorkspaceText.RibbonVisibleChanges	التغييرات الظاهرة
 CompareWorkspaceText.RibbonReviewReport	تقرير المراجعة

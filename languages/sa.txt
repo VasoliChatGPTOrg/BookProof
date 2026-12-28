@@ -400,7 +400,6 @@ CompareWorkspaceText.RibbonConfirmed	प्रमाणीकृतम्
 CompareWorkspaceText.RibbonRestored	पुनः स्थापितम्
 CompareWorkspaceText.RibbonSkipped	लङ्घितम्
 CompareWorkspaceText.RibbonChangeStatus	परिवर्तनस्थितिः
-CompareWorkspaceText.RibbonFormatting	रूपणम्
 CompareWorkspaceText.RibbonTypes	प्रकाराः
 CompareWorkspaceText.RibbonVisibleChanges	दृश्यपरिवर्तनानि
 CompareWorkspaceText.RibbonReviewReport	समीक्षाप्रतिवेदनम्
