@@ -47,13 +47,20 @@ public sealed class PackageStoreTests : IDisposable
 
     public void Dispose() => _root.Delete( true );
     // #703. A changed package lock keeps the DLL bytes and source, but cannot reuse an old test receipt.
-    [ Fact ]
-    public void BindUpdatesOnlyPackageMetadata()
+    // #703, run 2802. A Print payload also contains renderer libraries and notices. All must survive a lock change.
+    [ Theory ]
+    [ InlineData( false ) ]
+    [ InlineData( true ) ]
+    public void BindUpdatesOnlyPackageMetadata( bool bundled )
     {
-        PackagePair();
+        var consumer = bundled ? _consumer with
+        {
+            Assets = [ .. _consumer.Assets, "lib/net11.0/Renderer.dll", "notices/Renderer/LICENSE" ]
+        } : _consumer;
+        PackagePair( consumer: consumer );
         var source = Path.Combine( Directory.CreateDirectory( Path.Combine( _root.FullName, ".bookproof", "semantic-cache" ) ).FullName, "binary.nupkg" );
         File.Copy( Path.Combine( Cache, _consumer.FileName ), source );
-        var current = _consumer with
+        var current = consumer with
         {
             Version = "1.0.0-ci.h5678",
             ResolvedDependencies = new Dictionary<string, string>
@@ -68,9 +75,12 @@ public sealed class PackageStoreTests : IDisposable
         Assert.False( File.Exists( path + ".json" ) );
         new PackageVerifier( _root.FullName ).Verify( path, current, Commit );
         using var archive = ZipFile.OpenRead( path );
-        using var binary = archive.GetEntry( current.Assets.Single() )!.Open();
-        Assert.Equal( 1, binary.ReadByte() );
-        Assert.Equal( - 1, binary.ReadByte() );
+        foreach ( var ( index, asset ) in current.Assets.Index() )
+        {
+            using var binary = archive.GetEntry( asset )!.Open();
+            Assert.Equal( index + 1, binary.ReadByte() );
+            Assert.Equal( - 1, binary.ReadByte() );
+        }
     }
 
 
@@ -407,10 +417,10 @@ public sealed class PackageStoreTests : IDisposable
             dependencies,
             new string( 'a', 64 ) );
 
-    private void PackagePair( string defect = "" )
+    private void PackagePair( string defect = "", Module? consumer = null )
     {
         var hash = Package( _producer, [], "" );
-        Package( _consumer, new Dictionary<string, string>
+        Package( consumer ?? _consumer, new Dictionary<string, string>
         {
             [ _producer.Id ] = defect == "tested" ? "other" : hash
         }, defect );
@@ -437,8 +447,11 @@ public sealed class PackageStoreTests : IDisposable
             }
             if ( defect != "asset" )
             {
-                using var binary = zip.CreateEntry( module.Assets.Single() ).Open();
-                binary.WriteByte( 1 );
+                foreach ( var ( index, asset ) in module.Assets.Index() )
+                {
+                    using var binary = zip.CreateEntry( asset ).Open();
+                    binary.WriteByte( checked( ( byte ) ( index + 1 ) ) );
+                }
             }
             var metadata = new XElement( "metadata",
                 new XElement( "id", module.Id ),

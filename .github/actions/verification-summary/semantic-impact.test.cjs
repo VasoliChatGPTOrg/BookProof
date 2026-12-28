@@ -505,7 +505,7 @@ test('only the fifth consumer binds the added class', () => {
 
 // #703. Exercise the real cache path before loading Roslyn. A changed upstream archive with equal
 // contracts may supply the old DLL, never the old runtime test receipt or an unchecked archive.
-function binaryFixture(t) {
+function binaryFixture(t, bundle = false) {
   const {env, cache, output} = fixture(t);
   const root = join(cache, '../../..');
   const folder = join(root, '.bookproof');
@@ -524,6 +524,7 @@ function binaryFixture(t) {
   const generator = {id: 'BookProof.Module.Generators', version: '1.0.0'};
   for (const entries of [previous, next]) {
     entries[0].dependencies = [generator.id];
+    if (bundle) entries[1].assets = ['lib/net11.0/Consumer.dll', 'lib/net11.0/Renderer.dll', 'notices/Renderer/LICENSE'];
     entries.push(generator);
   }
   const analyzer = join(folder, 'module-upstream', generator.id + '.' + generator.version + '.nupkg');
@@ -538,7 +539,8 @@ function binaryFixture(t) {
   upstream(previous[0], 'first', digest('api'));
   const archive = join(folder, 'module-cache', consumer.id + '.' + previous[1].version + '.nupkg');
   writeFileSync(archive, 'binary');
-  writeFileSync(archive + '.json', JSON.stringify({reference: {assembly: 'Consumer.dll',
+  writeFileSync(archive + '.json', JSON.stringify(bundle ? {reference: null, sha256: sha('binary'), source_commit: env.GITHUB_SHA,
+    fingerprint: previous[1].fingerprint, binary: previous[1].binary} : {reference: {assembly: 'Consumer.dll',
     contract: digest('consumer'), implementation: sha('library')}}));
   writeFileSync(join(folder, 'impact/index.json'), JSON.stringify({...index, identifiers: ['Use']}));
   writeFileSync(source, 'config');
@@ -553,6 +555,32 @@ function binaryFixture(t) {
   const bind = (policy = 'config') => prepare(next).bind((...args) => calls.push(args), () => ({image, policy}));
   return {root, env, cache, output, folder, source, image, next, upstream, prepare, sha, calls, bind, generatorReceipt, analyzer};
 }
+
+// #703. In 2802 Print bundled PeachPDF. No single reference DLL describes the whole package.
+test('reuse a verified multi-assembly leaf only as a unit with identical contracts and fresh tests', t => {
+  const {env, cache, folder, next, upstream, sha, calls, bind} = binaryFixture(t, true);
+  const revision = env.GITHUB_SHA;
+  env.GITHUB_SHA = 'e'.repeat(40);
+  assert.equal(bind(), revision);
+  assert.deepEqual(calls, [['bind', revision, sha('binary')]]);
+  assert.equal(JSON.parse(readFileSync(cache)).reference, null);
+  assert.equal(JSON.parse(readFileSync(join(folder, 'module-cache', consumer.id + '.impact.json'))).head, env.GITHUB_SHA);
+  assert.throws(() => readFileSync(join(folder, 'modules/rebound.json')), {code: 'ENOENT'});
+  assert.equal(bind('changed policy'), undefined);
+  next.push({id: 'App', dependencies: [consumer.id]});
+  assert.equal(bind(), undefined);
+  next.pop();
+  const local = next[1].local;
+  next[1].local = digest('new submodule revision');
+  assert.equal(bind(), undefined);
+  next[1].local = local;
+  upstream(next[0], 'third', digest('changed API'));
+  assert.equal(bind(), undefined);
+  upstream(next[0], 'fourth', digest('api'));
+  writeFileSync(join(folder, 'semantic-cache/binary.nupkg'), 'changed renderer');
+  assert.equal(bind(), undefined);
+  assert.equal(calls.length, 1);
+});
 
 // #703. A changed unused contract still needs a compiler replay. Its verified replacement must serve the next edit.
 test('refresh the verified binary after a compiler replay restores both inspection reports', t => {

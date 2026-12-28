@@ -116,23 +116,32 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
   const audit = !Number.isSafeInteger(run) || run % 20 === 0;
   let previous, qodana, reusedQodana = false;
   const binary = join(cache, 'binary.nupkg');
+  // #703. A leaf such as Print can reuse its complete verified payload. No single assembly
+  // describes it, so never export a reference proof or accept even an additive contract change.
+  function bundledLeaf() {
+    return entry.assets?.filter(path => /^lib\/net11\.0\/[^/]+\.dll$/.test(path)).length > 1 &&
+      entry.assets.every(path => path.startsWith('lib/net11.0/') || path.startsWith('notices/')) &&
+      !modules.some(item => item.dependencies?.includes(owner));
+  }
   function bind(store, policy) {
     if (audit || env.BOOKPROOF_IMPACT !== 'reuse' || !env.IMPACT_MATCH || !entry.dependencies?.length) return;
     try {
       const prior = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
-      if (!hex(prior.reference?.implementation) || !hex(prior.reference.contract) || prior.local !== entry.local || prior.tool !== sha256(readFileSync(tool)) || !clean(prior.qodana)) return;
+      if (prior.local !== entry.local || prior.tool !== sha256(readFileSync(tool)) || !clean(prior.qodana)) return;
+      const bundle = prior.bundle === true && prior.reference === null && bundledLeaf();
+      if (!bundle && (!hex(prior.reference?.implementation) || !hex(prior.reference.contract))) return;
       const upstream = references(root, entry, modules);
       if (prior.references && upstream) {
         const ids = new Set([...Object.keys(prior.references), ...Object.keys(upstream)]);
         changedReferences = [...ids].filter(id => prior.references[id]?.contract !== upstream[id]?.contract ||
           prior.references[id]?.assembly !== upstream[id]?.assembly).sort();
       }
-      if (!compatible(prior.references, upstream, prior.index.identifiers) ||
+      if ((bundle && changedReferences?.length !== 0) || !compatible(prior.references, upstream, prior.index.identifiers) ||
           sha256(readFileSync(binary)) !== prior.archive) return;
       const current = policy();
       if (!current.image || digest({model: prior.keys.compile, image: current.image, policy: sha256(current.policy)}) !== prior.keys.qodana) return;
       store('bind', prior.commit, prior.archive);
-      writeFileSync(join(root, '.bookproof/modules/rebound.json'), JSON.stringify(prior.reference));
+      if (!bundle) writeFileSync(join(root, '.bookproof/modules/rebound.json'), JSON.stringify(prior.reference));
       const decision = {owner, head: env.GITHUB_SHA, base: prior.commit, inspect: 'skip', qodana: 'skip',
         build: 'skip', changedReferences, reason: 'unchanged source and consumed compiler contracts'};
       writeDecision(root, decision);
@@ -225,16 +234,19 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
     const result = readFileSync(output, 'utf8');
     if (!clean(result)) throw new Error('Inspection evidence contains findings');
     mkdirSync(cache, {recursive: true});
-    let upstream, reference;
+    let upstream, reference, bundle;
     if (entry.dependencies?.length && modules.length > 1 && qodana) {
       upstream = references(root, entry, modules);
       if (upstream) {
         const packagePath = join(root, '.bookproof/module-cache', owner + '.' + entry.version + '.nupkg');
-        reference = JSON.parse(readFileSync(packagePath + '.json')).reference;
-        if (reference) copyFileSync(packagePath, binary);
+        const receipt = JSON.parse(readFileSync(packagePath + '.json'));
+        reference = receipt.reference;
+        if (reference === null && bundledLeaf() && receipt.sha256 === archive && receipt.source_commit === env.GITHUB_SHA &&
+            receipt.fingerprint === entry.fingerprint && receipt.binary === entry.binary) bundle = true;
+        if (reference || bundle) copyFileSync(packagePath, binary);
       }
     }
-    const record = JSON.stringify({local: entry.local, tool: sha256(readFileSync(tool)), references: upstream, reference, owner, ref: env.GITHUB_REF, commit: env.GITHUB_SHA, archive,
+    const record = JSON.stringify({local: entry.local, tool: sha256(readFileSync(tool)), references: upstream, reference, bundle, owner, ref: env.GITHUB_REF, commit: env.GITHUB_SHA, archive,
       success: true, index, keys: inputs, report: result, qodana});
     writeFileSync(path, record);
     appendFileSync(env.GITHUB_OUTPUT, 'semantic=' + prefix(owner, entry.local) + sha256(record) + '\n');

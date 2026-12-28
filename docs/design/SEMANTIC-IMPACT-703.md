@@ -43,6 +43,18 @@ publishing decisions are unchanged.
    against changed source. Neither prefix proves compiler context, tool or dependency compatibility.
    A clean rebuild bypasses both read and write paths.
 
+Print in [2802](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52198355555/job/161427123229)
+restored both source scans. Rebuilding its package still took about ten minutes before test checks.
+The package includes six renderer DLLs alongside BookProof.Print.dll. When a module has multiple
+top-level net11.0 DLLs, only library and notice assets and no other module consumes it, the worker can
+retain that verified archive as a unit. A new receipt must match the original commit, package hash,
+binary key and module fingerprint. Reuse requires the same local inputs (including the external
+renderer revision), the entire upstream assembly and contract set unchanged, the same inspection
+tools and policy, and the exact archive bytes. A new downstream module disables this path.
+The package verifier rewrites only dependency and version metadata, then verifies the candidate.
+The test project is inspected, built and run against the new lock before promotion.
+This path supplies no single-assembly proof to any consumer. Old records require a fresh package first.
+
 The planner also supplies a source InspectCode key that excludes only the repository
 `qodana.yaml`. A policy edit can reuse a prior zero-finding InspectCode report only after
 compiler replay proves identical context, declarations, other local inputs and tool bytes.
