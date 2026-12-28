@@ -17,7 +17,7 @@ async function summary(jobs, results, schedule) {
     summary: {
       addHeading() { return this; },
       addRaw(text) { record.text = (record.text ?? '') + text; return this; },
-      addTable(rows) { record.rows = rows.slice(1); return this; },
+      addTable(rows) { record.rows = rows.slice(1); (record.tables ??= []).push(record.rows); return this; },
       write() {}
     }
   };
@@ -114,4 +114,26 @@ test('cache costs exclude unrelated steps and flag incomplete timing data', asyn
   const data = await summary([first, second, {name: 'unrelated', steps: [step]}], ['success', 'failure']);
   assert.match(data.text, /Cache restore 10s .* save 5s .*1 untimed/);
   assert.ok(data.failure);
+});
+
+// #703. Waiting for a runner is not execution. A failed worker can still set the end of a wave.
+test('wave timings distinguish a late finisher from the longest job and preserve the gate', async () => {
+  const first = {...job('A', 'success', 'success'), started_at: '2026-12-28T08:00:00Z', completed_at: '2026-12-28T08:05:00Z'};
+  const last = {...job('B', 'failure', 'failure'), started_at: '2026-12-28T08:06:00Z', completed_at: '2026-12-28T08:07:00Z'};
+  const schedule = {count: 1, waves: [[{module: 'A'}, {module: 'B'}]]};
+  const measure = async jobs => summary(jobs, ['success', 'failure'], schedule);
+  const data = await measure([first, last]);
+  assert.ok(data.failure);
+  assert.match(data.text, /Longest job A/);
+  const [wave] = data.tables[0];
+  assert.deepEqual(wave, ['1', '2/2', '7m 0s', data.rows[1][0], '1m 0s']);
+  const overlap = await measure([first, {...last, started_at: '2026-12-28T08:03:00Z'}]);
+  assert.equal(overlap.tables[0][0][4], '2m 0s');
+  const tie = await measure([first, {...last, started_at: first.started_at, completed_at: first.completed_at}]);
+  assert.equal(tie.tables[0][0][3], tie.rows.map(row => row[0]).join(', '));
+  assert.equal(tie.tables[0][0][4], '0m 0s');
+  const partial = await measure([first]);
+  assert.deepEqual(partial.tables[0][0], ['1', '1/2', '—', '—', '—']);
+  const single = await summary([first], ['success', 'success'], {count: 1, cached: ['B'], waves: [[{module: 'A'}]]});
+  assert.deepEqual(single.tables[0][0], ['1', '1/1', '5m 0s', single.rows[0][0], '5m 0s']);
 });

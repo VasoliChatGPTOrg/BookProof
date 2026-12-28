@@ -55,6 +55,29 @@ function verifiedOwners(registry, jobs, cached = new Set()) {
   };
 }
 
+// #703. A late start can make a shorter job finish last. Only measure the tail while that worker was running.
+function reportWaves(summary, waves, entries) {
+  if (!waves?.length) return;
+  const byId = new Map(entries.map(entry => [entry.id, entry]));
+  const rows = waves.map((wave, index) => {
+    const timed = wave.map(worker => byId.get(worker.module)).filter(entry => entry?.time)
+      .sort((a, b) => b.time.end - a.time.end);
+    const counts = [String(index + 1), timed.length + '/' + wave.length];
+    if (!timed.length || timed.length !== wave.length) return [...counts, '—', '—', '—'];
+    const [last, previous] = timed;
+    const start = Math.min(...timed.map(entry => entry.time.start));
+    const alone = previous ? Math.max(last.time.start, previous.time.end) : last.time.start;
+    const tied = timed.filter(entry => entry.time.end === last.time.end);
+    return [...counts, elapsed((last.time.end - start) / 1000), tied.map(entry => entry.row[0]).join(', '),
+      elapsed((last.time.end - alone) / 1000)];
+  });
+  summary.addHeading('Time by module wave', 3);
+  summary.addRaw('From first start to last finish. Time alone excludes queue gaps and does not predict savings. ' +
+    'Incomplete waves show only the measured count.', true);
+  summary.addTable([['Wave', 'Measured / planned', 'Window', 'Finished last', 'Time alone at end']
+    .map(data => ({data, header: true})), ...rows]);
+}
+
 module.exports = async ({github, context, core}, ids, results, registry, schedule) => {
   // Only empty waves may be skipped. The final composition still checks every receipt.
   const cached = new Set(schedule?.cached);
@@ -77,7 +100,7 @@ module.exports = async ({github, context, core}, ids, results, registry, schedul
     const link = job ? `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}/job/${job.id}` : '';
     const time = timing(job);
     const label = id.replace(/^BookProof\.Module\./, '');
-    return {time, label, row: [link ? `<a href="${link}">${label}</a>` : label, state, time ? elapsed(time.seconds) : '—']};
+    return {id, time, label, row: [link ? `<a href="${link}">${label}</a>` : label, state, time ? elapsed(time.seconds) : '—']};
   });
   entries.sort((a, b) => (b.time?.seconds ?? -1) - (a.time?.seconds ?? -1));
   const rows = entries.map(entry => entry.row);
@@ -97,6 +120,7 @@ module.exports = async ({github, context, core}, ids, results, registry, schedul
     summary.addRaw(`\nMeasured ${times.length}/${ids.length - cached.size} module jobs · Window ${elapsed((last - first) / 1000)} · ` +
       `${minutes.toFixed(1)} runner-minutes · Longest job ${entries[0].label} (${elapsed(times[0].seconds)})`, true);
   }
+  reportWaves(summary, schedule?.waves, entries);
   await summary.addTable([['Module', 'Outcome', 'Elapsed'].map(data => ({data, header: true})), ...rows]).write();
   // #675. Preserve preparation evidence even if a later worker failed. A
   // package verified here has no individual job, duration or analysis log.
