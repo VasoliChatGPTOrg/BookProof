@@ -1,9 +1,21 @@
 using Xunit;
+using YamlDotNet.RepresentationModel;
 
 namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class WorkflowTests
 {
+    // #703. Runs 2839 and 2840 scheduled the same Dependabot update on both push and pull_request.
+    [ Fact ]
+    public void DependabotUpdatesUseOnlyThePullRequestChecks()
+    {
+        var events = Workflow[ "on" ];
+        var branches = Assert.IsType<YamlSequenceNode>( events[ "push" ][ "branches" ] );
+        Assert.Equal( [ "**", "!dependabot/**" ], branches.Select( item => item.ToString() ) );
+        Assert.IsType<YamlScalarNode>( events[ "pull_request" ] );
+        Assert.Equal( "v*", events[ "push" ][ "tags" ][ 0 ].ToString() );
+    }
+
     // #670 and #675. Manual reviews and retries must not enqueue another full verification or publish a release.
     [ Fact ]
     public void MonthlyReviewRequestsOneCleanVerification()

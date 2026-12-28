@@ -3,7 +3,8 @@ run-name: BookProof checks ${{ github.ref_name }} build ${{ github.run_number }}
 
 on:
   push:
-    branches: ['**']
+    # #703. Dependabot updates run the full pull request checks once, including on synchronize.
+    branches: ['**', '!dependabot/**']
     tags: ['v*']
   pull_request:
   workflow_dispatch:
