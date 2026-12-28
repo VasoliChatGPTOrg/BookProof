@@ -76,6 +76,7 @@ public sealed partial class WorkflowTests
         // Module selection, verification and promotion must run independently of that choice.
         Assert.Same( restore[ "with" ][ "restore-keys" ], IntegrationInput( "prepare" ) );
         Assert.Same( save[ "if" ], IntegrationInput( "module-builds" ) );
+        return;
 
         static YamlScalarNode IntegrationInput( string job ) =>
             Assert.Single( Steps( Jobs[ job ] ).SelectMany( step => step.AllNodes ).OfType<YamlScalarNode>(), node => node.Value?.Contains( "inputs.run_integration" ) == true );
