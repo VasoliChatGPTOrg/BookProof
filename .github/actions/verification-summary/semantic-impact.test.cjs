@@ -337,6 +337,9 @@ test('the advisory reviewer cannot see decisions, mutate receipts or require mod
   assert.doesNotMatch(prompt, /verified package|"skip"/);
   const result = () => JSON.parse(readFileSync(evidence));
   assert.equal(result().impactReview.checks[0].verdict, 'Investigate inspect');
+  // #703, run 2819. A missing worker receipt is unknown even when other modules have verified packages.
+  assert.deepEqual(result().cacheRates.tests, {reused: 1, executed: 0, unknown: 1});
+  assert.deepEqual(result().decisions.map(row => row.owner), [consumer.id]);
   // #703, run 2697. A partial response must not shift one prediction to a different package.
   writeFileSync(evidence, JSON.stringify({prepared: [consumer.id, producer.id]}));
   const predict = predictions => review(api, async () => Response.json({choices: [{message: {content: JSON.stringify({predictions})}}]}), root);
@@ -892,4 +895,22 @@ test('fresh samples use the latest earlier main composition without overriding p
   assert.equal(result().unavailable, 'Unexpected model markup');
   assert.ok(result().checks.find(row => row.owner === consumer.id).compareUrl.endsWith(before + '...' + sha));
   assert.doesNotMatch(readFileSync(file, 'utf8'), /private body/);
+});
+
+// #703, run 2819. Failed composition keeps its partial report without allowing promotion.
+test('only the advisory report and evidence upload survive a failed module gate', () => {
+  const workflow = readFileSync(join(__dirname, '../../workflows/build.yml'), 'utf8');
+  const steps = workflow.split('\n      - ');
+  const gate = steps.findIndex(step => step.startsWith('name: Summarize this attempt'));
+  assert.ok(gate >= 0);
+  assert.match(steps[gate], /writeFileSync\('module-evidence.json'.*\n\s+core.setOutput\('written', 'true'\)/);
+  const review = steps[gate + 1];
+  assert.match(review, /github\.ref == 'refs\/heads\/main'/);
+  assert.match(review, /github\.event_name == 'push' && github\.event\.repository\.private == false/);
+  for (const step of [review, steps[gate + 2]]) {
+    assert.match(step, /!cancelled\(\) && steps\.evidence\.outputs\.written == 'true'/);
+  }
+  const lock = steps.find(step => step.startsWith('name: Verify receipts and lock'));
+  assert.ok(lock);
+  assert.doesNotMatch(lock, /always\(|!cancelled\(|failure\(/);
 });
