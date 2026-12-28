@@ -1,3 +1,4 @@
+using Avalonia.Input;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Rendering;
@@ -7,7 +8,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private WorkspaceLayoutPicker LayoutPicker => field ??= new( this, new LayoutPickerHost( this ), UiText.Lookup );
+    private WorkspaceLayoutPicker LayoutPicker => field ??= new( this, new LayoutPickerHost( this ), UiText.Lookup, ShortcutConvention.Current.Describe( Key.W, ShortcutKeys.Alt ) );
 
     private Button ProofingDictionariesMenu() => RibbonIconMenu( ProofingText.RibbonDictionaries,
         "dictionary",

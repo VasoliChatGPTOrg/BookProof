@@ -322,7 +322,7 @@
     <value>{0} · trenutni</value>
   </data>
   <data name="WorkspacePickerHelp" xml:space="preserve">
-    <value>Radni prostor: {0}. Raspored: {1}.</value>
+    <value>Radni prostor: {0}. Raspored: {1}. ({2})</value>
   </data>
   <data name="RibbonAddCitation" xml:space="preserve">
     <value>Dodaj citat</value>

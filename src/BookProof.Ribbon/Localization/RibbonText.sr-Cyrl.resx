@@ -323,7 +323,7 @@
     <value>{0} · тренутни</value>
   </data>
   <data name="WorkspacePickerHelp" xml:space="preserve">
-    <value>Радни простор: {0}. Распоред: {1}.</value>
+    <value>Радни простор: {0}. Распоред: {1}. ({2})</value>
   </data>
   <data name="RibbonAddCitation" xml:space="preserve">
     <value>Додај цитат</value>

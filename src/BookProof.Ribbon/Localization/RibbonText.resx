@@ -322,7 +322,7 @@
     <value>{0} · current</value>
   </data>
   <data name="WorkspacePickerHelp" xml:space="preserve">
-    <value>Workspace: {0}. Layout: {1}.</value>
+    <value>Workspace: {0}. Layout: {1}. ({2})</value>
   </data>
   <data name="RibbonAddCitation" xml:space="preserve">
     <value>Add citation</value>

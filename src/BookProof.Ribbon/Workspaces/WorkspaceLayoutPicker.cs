@@ -1,8 +1,9 @@
 using System.Globalization;
 using Avalonia;
-using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Ribbon.Rendering;
@@ -36,7 +37,7 @@ public interface ILayoutPickerHost
 }
 
 /// <summary>The workspace and layout gallery uses the same ordering and selection model at every header width.</summary>
-public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host, Func<string, string> text )
+public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host, Func<string, string> text, string shortcut )
 {
     public const string TemplatePrefix = "workspace-template:";
     public const string CustomWorkspacePrefix = "workspace-custom:";
@@ -66,8 +67,27 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
             Classes = { StudioClasses.Outline, StudioClasses.LayoutPicker }
         };
         Describe( picker, text( "RibbonLayoutPreset" ) );
+        picker.AttachedToVisualTree += ( _, _ ) =>
+        {
+            Refresh();
+            owner.AddHandler( InputElement.KeyDownEvent, OpenPicker, RoutingStrategies.Tunnel );
+        };
+        picker.DetachedFromVisualTree += ( _, _ ) => owner.RemoveHandler( InputElement.KeyDownEvent, OpenPicker );
         Refresh();
         return picker;
+
+        void OpenPicker( object? sender, KeyEventArgs e )
+        {
+            if ( e is not { Key: Key.W, KeyModifiers: KeyModifiers.Alt } || !picker.IsEffectivelyVisible || !picker.IsEffectivelyEnabled )
+                return;
+
+            e.Handled = true;
+            if ( !panel.IsOpen )
+            {
+                picker.Focus( NavigationMethod.Tab );
+                panel.ShowAt( picker );
+            }
+        }
     }
 
     /// <summary>The picker's workspace section: the built-in workspaces, then installed templates and kept ones, with the open one marked.</summary>
@@ -261,7 +281,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         _layoutName.Text = host.Custom?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : host.WorkspaceTitle );
         if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
-            AutomationProperties.SetHelpText( picker, ControlsText.Format( text( "WorkspacePickerHelp" ), host.WorkspaceTitle, layout ) );
+            Explain( picker, ControlsText.Format( text( "WorkspacePickerHelp" ), host.WorkspaceTitle, layout, shortcut ) );
         }
     }
 }

@@ -21,8 +21,15 @@ public sealed partial class ShellChecks
         Execute( studio, "layout-edit" );
         Assert.True( Shown() == RibbonText.RibbonEditing && AutomationProperties.GetName( picker ) == RibbonText.RibbonLayoutPreset, "The picker does not name the editing layout: " + Shown() );
         var panel = ( Flyout ) picker.Flyout!;
-        panel.ShowAt( picker );
+        // #709. The compact header must expose the active layout and open the same gallery from the keyboard.
+        var help = Assert.IsType<string>( ToolTip.GetTip( picker ) );
+        Assert.Equal( help, AutomationProperties.GetHelpText( picker ) );
+        Assert.Contains( ShortcutConvention.Current.Describe( Key.W, ShortcutKeys.Alt ), help, StringComparison.Ordinal );
+        SendKey( picker, Key.W, KeyModifiers.Alt | KeyModifiers.Shift );
+        Assert.False( panel.IsOpen );
+        SendKey( picker, Key.W, KeyModifiers.Alt );
         Dispatcher.UIThread.RunJobs();
+        Assert.True( panel.IsOpen );
         var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => !row.Classes.Contains( "studio-workspace-choice" ) ).ToArray();
         var offered = rows.Select( row => ( string ) row.Tag! ).ToArray();
         // The layouts and their actions come from #354 and #357, the actions of a workspace of one's own from #431 and #432. #412 adds Manage workspaces.
