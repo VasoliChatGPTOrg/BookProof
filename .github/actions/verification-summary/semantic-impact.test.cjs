@@ -231,12 +231,17 @@ test('isolated tools invalidate independently while shared compiler inputs inval
     step.finish(output, digest('candidate'), 12);
     const decision = JSON.parse(readFileSync(receipt, 'utf8'));
     assert.deepEqual([decision.inspect, decision.qodana], [inspect, qodana]);
+    return decision.qodanaReason;
   }
 
-  verify('skip', 'skip');
-  verify('skip', 'run', {image: 'changed image'});
+  // #703, run 2802. Workspaces.Print reused InspectCode but spent 91 seconds scanning without a separate reason.
+  env.GITHUB_STEP_SUMMARY = join(root, 'summary');
+  assert.equal(verify('skip', 'skip'), 'matching verified scan');
+  assert.equal(verify('skip', 'run', {image: 'changed image'}), 'scanner image changed');
+  assert.equal(verify('skip', 'run', {image: null}), 'scanner digest unavailable');
   writeFileSync(policy, 'updated scope');
-  verify('skip', 'run');
+  assert.equal(verify('skip', 'run'), 'scan policy changed');
+  assert.match(readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8'), /Scoped Qodana: executed — scan policy changed/);
   // #703. Real policy edits change the Git plan as well as the generated scanner configuration.
   const updated = modules('qodana.yaml')[1];
   assert.notEqual(updated.binary, modules()[1].binary);
@@ -257,11 +262,11 @@ test('isolated tools invalidate independently while shared compiler inputs inval
   const dependent = modules('src/Shared/S.cs')[1];
   assert.notEqual(dependent.binary, baseline.binary);
   verify('skip', 'skip', {entry: dependent});
-  verify('run', 'run', {entry: dependent, model: {...index, context: digest('new binding')}});
+  assert.equal(verify('run', 'run', {entry: dependent, model: {...index, context: digest('new binding')}}), 'compiler inputs changed');
   verify('run', 'run', {entry: modules('src/Consumer/C.cs')[1]});
   verify('run', 'run', {entry: modules('.editorconfig')[1]});
   env.GITHUB_RUN_NUMBER = '20';
-  verify('run', 'run');
+  assert.equal(verify('run', 'run'), 'periodic full comparison');
 });
 
 // #703. Review both mistakes without making a model's answer a CI verdict.

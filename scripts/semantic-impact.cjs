@@ -178,7 +178,10 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
 
   function scanQodana(image, policy, file, scan) {
     if (!inputs || !image) return scan();
-    inputs.qodana = digest({model: inputs.compile, image, policy: sha256(readFileSync(policy))});
+    // #703. Record diagnostic components separately. Only the original combined key can authorize reuse.
+    inputs.qodanaImage = sha256(image);
+    inputs.qodanaPolicy = sha256(readFileSync(policy));
+    inputs.qodana = digest({model: inputs.compile, image, policy: inputs.qodanaPolicy});
     if (!audit && env.BOOKPROOF_IMPACT === 'reuse' && previous?.keys.qodana === inputs.qodana) {
       try { reusedQodana = clean(previous.qodana); } catch { reusedQodana = false; }
     }
@@ -187,16 +190,32 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
     } else scan();
     qodana = readFileSync(file, 'utf8');
   }
+  function explainQodana() {
+    if (reusedQodana) return 'matching verified scan';
+    if (!inputs) return reason;
+    if (!inputs.qodana) return 'scanner digest unavailable';
+    if (audit) return 'periodic full comparison';
+    if (env.BOOKPROOF_IMPACT === 'observe') return 'observation mode';
+    if (!previous) return reason;
+    const prior = previous.keys;
+    if (!prior.qodana) return 'no prior pinned scan';
+    if (prior.qodana === inputs.qodana) return 'invalid prior scan report';
+    if (prior.qodanaImage && prior.qodanaImage !== inputs.qodanaImage) return 'scanner image changed';
+    if (prior.qodanaPolicy && prior.qodanaPolicy !== inputs.qodanaPolicy) return 'scan policy changed';
+    if (prior.compile !== inputs.compile) return 'compiler inputs changed';
+    return 'scan key mismatch';
+  }
   function finish(output, archive, elapsed) {
+    const qodanaReason = explainQodana();
     const decisions = {owner, head: env.GITHUB_SHA, base: previous?.commit, inspect: report ? 'skip' : 'run',
-      qodana: reusedQodana ? 'skip' : 'run', reason, changed, changedReferences};
+      qodana: reusedQodana ? 'skip' : 'run', reason, qodanaReason, changed, changedReferences};
     writeDecision(root, decisions);
     const message = ['### Scoped InspectCode', '', (report ? 'Restored' : 'Executed') + ' — ' + reason + '.',
       (index?.symbols?.length ?? 0) + ' declarations. ' + (changed === undefined ? 'No comparable index.' :
         changed + ' declarations changed or depend on changes.'),
       ...(changedReferences?.length ? ['Changed upstream contracts: ' + changedReferences.join(', ') + '.'] : []),
       (equivalent && !report ? 'Matching result verified again in ' + (elapsed / 1000).toFixed(2) + ' s. ' : '') +
-      'Scoped Qodana: ' + (reusedQodana ? 'restored' : 'executed') + '.',
+      'Scoped Qodana: ' + (reusedQodana ? 'restored' : 'executed') + ' — ' + qodanaReason + '.',
       'Mandatory cleanup, CodeQL, compilation, package verification and tests retain their exact inputs.', ''];
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, '\n' + message.join('\n'));
     if (!inputs || !hex(archive) || !env.GITHUB_OUTPUT) return;
