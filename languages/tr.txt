@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Kaynağı kaldır
 CompareWorkspaceText.RibbonOriginalOcr	Orijinal OCR
 CompareWorkspaceText.RibbonCurrentEpub	Mevcut EPUB
 CompareWorkspaceText.RibbonScannedPdf	Taranmış PDF
-CompareWorkspaceText.RibbonStyleComparison	Stil karşılaştırması
-CompareWorkspaceText.RibbonHtmlStructure	HTML yapısı
-CompareWorkspaceText.RibbonDiffOptions	Fark seçenekleri
 CompareWorkspaceText.RibbonFirstChange	İlk değişiklik
 CompareWorkspaceText.RibbonLastChange	Son değişiklik
 CompareWorkspaceText.RibbonAllChanges	Tüm değişiklikler

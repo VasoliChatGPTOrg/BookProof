@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Hapus sumber
 CompareWorkspaceText.RibbonOriginalOcr	OCR asli
 CompareWorkspaceText.RibbonCurrentEpub	EPUB saat ini
 CompareWorkspaceText.RibbonScannedPdf	PDF pindaian
-CompareWorkspaceText.RibbonStyleComparison	Perbandingan gaya
-CompareWorkspaceText.RibbonHtmlStructure	Struktur HTML
-CompareWorkspaceText.RibbonDiffOptions	Opsi perbedaan
 CompareWorkspaceText.RibbonFirstChange	Perubahan pertama
 CompareWorkspaceText.RibbonLastChange	Perubahan terakhir
 CompareWorkspaceText.RibbonAllChanges	Semua perubahan

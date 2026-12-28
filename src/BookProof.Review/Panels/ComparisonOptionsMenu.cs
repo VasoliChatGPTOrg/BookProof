@@ -7,6 +7,8 @@ public sealed class ComparisonOptionsMenu( MenuItem root, IReadOnlyDictionary<st
 {
     private const string MenuIndicator = " ▾";
 
+    private static ImmutableArray<( string Id, string TitleKey )> Toggles { get; } = [ .. ComparisonCommands.Normalization, .. ComparisonCommands.Differences ];
+
     public Menu Build( CompareOptions options )
     {
         var scope = new MenuItem
@@ -47,7 +49,7 @@ public sealed class ComparisonOptionsMenu( MenuItem root, IReadOnlyDictionary<st
             track( id, item );
         }
         root.Items.Add( new Separator() );
-        foreach ( var ( id, _ ) in ComparisonCommands.Normalization )
+        foreach ( var ( id, _ ) in Toggles )
         {
             var ( label, help ) = ComparisonToggleText( id );
             var item = new MenuItem
@@ -80,6 +82,7 @@ public sealed class ComparisonOptionsMenu( MenuItem root, IReadOnlyDictionary<st
     {
         ComparisonCommands.Whitespace => ( ReviewText.IgnoreWhitespace, ReviewText.IgnoreWhitespaceHelp ),
         ComparisonCommands.Hyphens => ( ReviewText.IgnoreSoftHyphens, ReviewText.IgnoreSoftHyphensHelp ),
+        ComparisonCommands.Granularity => ( ControlsText.Format( ControlsText.TwoPartDetail, ReviewText.RibbonTextGranularity, ReviewText.DiffGranularityCharacters ), ReviewText.RibbonTextGranularity ),
         ComparisonCommands.Hidden => ( ReviewText.IncludeHiddenText, ReviewText.IncludeHiddenTextHelp ),
         _ => throw new ArgumentOutOfRangeException( nameof( command ) )
     };
@@ -98,7 +101,7 @@ public sealed class ComparisonOptionsMenu( MenuItem root, IReadOnlyDictionary<st
             }
         }
 
-        foreach ( var ( id, _ ) in ComparisonCommands.Normalization )
+        foreach ( var ( id, _ ) in Toggles )
         {
             foreach ( var item in CommandMenuItems( id ) )
             {

@@ -34,7 +34,8 @@ public sealed class CompareTests() : WorkspaceTests( new CompareWorkspaceModule(
     public void SourceSelectorAndMenusUseCurrentLabels()
     {
         var menus = Items().OfType<RibbonChoiceMenu>().ToArray();
-        Assert.Equal( 7, menus.Length );
+        // #709. The live options field owns comparison settings. Only source, navigation and batch menus remain.
+        Assert.Equal( 6, menus.Length );
         var selector = Assert.Single( menus, menu => !menu.ShowLabel );
         Assert.True( selector is
         {
@@ -53,6 +54,9 @@ public sealed class CompareTests() : WorkspaceTests( new CompareWorkspaceModule(
         Assert.Equal( [ RibbonFieldKind.ComparisonOptions, RibbonFieldKind.ChangePosition ], items.OfType<RibbonField>().Select( field => field.Kind ) );
         // #709. One report owns the aspect filter. A menu of identical commands cannot select an aspect.
         Assert.True( Assert.Single( buttons, button => button.Id == "change-types" ) is { Label: "sr-RibbonTypes", Size: RibbonCommandSize.Small } );
+        var comparison = TranslatedRibbon().Sections.Single( section => section.Id == "comparison" ).Create();
+        Assert.Contains( comparison.Items.SelectMany( Leaves ), item => item is RibbonButton { Id: "mode-edit" } );
+        Assert.DoesNotContain( comparison.Items.SelectMany( Leaves ), item => item is RibbonChoiceMenu );
         Assert.Equal( [ "swap-text-panes", "uniform-typography" ], buttons.Where( button => button.Checkable ).Select( button => button.Id ) );
         Assert.Equal( "accept", Assert.Single( buttons, button => button.Size == RibbonCommandSize.Large ).Id );
     }

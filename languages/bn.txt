@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	উৎস সরান
 CompareWorkspaceText.RibbonOriginalOcr	মূল OCR
 CompareWorkspaceText.RibbonCurrentEpub	বর্তমান EPUB
 CompareWorkspaceText.RibbonScannedPdf	স্ক্যান করা PDF
-CompareWorkspaceText.RibbonStyleComparison	স্টাইলের তুলনা
-CompareWorkspaceText.RibbonHtmlStructure	HTML কাঠামো
-CompareWorkspaceText.RibbonDiffOptions	তুলনার বিকল্প
 CompareWorkspaceText.RibbonFirstChange	প্রথম পরিবর্তন
 CompareWorkspaceText.RibbonLastChange	শেষ পরিবর্তন
 CompareWorkspaceText.RibbonAllChanges	সব পরিবর্তন

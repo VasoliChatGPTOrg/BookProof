@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Copot sumber
 CompareWorkspaceText.RibbonOriginalOcr	OCR asli
 CompareWorkspaceText.RibbonCurrentEpub	EPUB saiki
 CompareWorkspaceText.RibbonScannedPdf	PDF pindaian
-CompareWorkspaceText.RibbonStyleComparison	Bandhingan gaya
-CompareWorkspaceText.RibbonHtmlStructure	Struktur HTML
-CompareWorkspaceText.RibbonDiffOptions	Opsi diff
 CompareWorkspaceText.RibbonFirstChange	Owahan pisanan
 CompareWorkspaceText.RibbonLastChange	Owahan pungkasan
 CompareWorkspaceText.RibbonAllChanges	Kabeh owahan

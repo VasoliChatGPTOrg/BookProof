@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Forrás eltávolítása
 CompareWorkspaceText.RibbonOriginalOcr	Eredeti OCR
 CompareWorkspaceText.RibbonCurrentEpub	Aktuális EPUB
 CompareWorkspaceText.RibbonScannedPdf	Szkennelt PDF
-CompareWorkspaceText.RibbonStyleComparison	Stílusok összehasonlítása
-CompareWorkspaceText.RibbonHtmlStructure	HTML-szerkezet
-CompareWorkspaceText.RibbonDiffOptions	Eltérés beállításai
 CompareWorkspaceText.RibbonFirstChange	Első változás
 CompareWorkspaceText.RibbonLastChange	Utolsó változás
 CompareWorkspaceText.RibbonAllChanges	Összes változás

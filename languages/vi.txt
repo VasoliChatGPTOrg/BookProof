@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Gỡ bỏ nguồn
 CompareWorkspaceText.RibbonOriginalOcr	OCR gốc
 CompareWorkspaceText.RibbonCurrentEpub	EPUB hiện tại
 CompareWorkspaceText.RibbonScannedPdf	PDF quét
-CompareWorkspaceText.RibbonStyleComparison	So sánh kiểu
-CompareWorkspaceText.RibbonHtmlStructure	Cấu trúc HTML
-CompareWorkspaceText.RibbonDiffOptions	Tùy chọn so sánh
 CompareWorkspaceText.RibbonFirstChange	Thay đổi đầu
 CompareWorkspaceText.RibbonLastChange	Thay đổi cuối
 CompareWorkspaceText.RibbonAllChanges	Mọi thay đổi

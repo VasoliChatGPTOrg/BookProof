@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	הסר מקור
 CompareWorkspaceText.RibbonOriginalOcr	OCR הקדמוני
 CompareWorkspaceText.RibbonCurrentEpub	EPUB הזה
 CompareWorkspaceText.RibbonScannedPdf	PDF הצלמים
-CompareWorkspaceText.RibbonStyleComparison	מערכת תבניות
-CompareWorkspaceText.RibbonHtmlStructure	בנין HTML
-CompareWorkspaceText.RibbonDiffOptions	מבחר המערכה
 CompareWorkspaceText.RibbonFirstChange	חליפה ראשונה
 CompareWorkspaceText.RibbonLastChange	חליפה אחרונה
 CompareWorkspaceText.RibbonAllChanges	כל החליפות

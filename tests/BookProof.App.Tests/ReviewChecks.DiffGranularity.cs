@@ -18,7 +18,12 @@ public sealed partial class ReviewChecks
         }
 
         var ( original, revision ) = SnapshotBooks( studio );
-        Execute( studio, "diff-granularity" );
+        // #709. The live comparison menu owns granularity alongside whitespace and content scope.
+        var granularity = Assert.Single( CommandMenuItems( studio, "diff-granularity" ) );
+        Assert.False( granularity.IsChecked );
+        granularity.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        PumpCommand( studio );
+        Assert.True( Assert.Single( CommandMenuItems( studio, "diff-granularity" ) ).IsChecked );
         var characters = list.Items.OfType<TextChange>().ToArray();
         Assert.True( studio.Session.Project.Options.Granularity == DiffGranularity.Character && characters.Length > words.Length
             && characters.Any( change => change.Fingerprint == stable.Fingerprint ) && characters.All( change => change.BeforeText != "error" ),

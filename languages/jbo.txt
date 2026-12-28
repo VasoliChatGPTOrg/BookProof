@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	vimcu lo krasi
 CompareWorkspaceText.RibbonOriginalOcr	se pirtcidu kracku
 CompareWorkspaceText.RibbonCurrentEpub	cabna EPUB
 CompareWorkspaceText.RibbonScannedPdf	papri pixra PDF
-CompareWorkspaceText.RibbonStyleComparison	karbi lo tarmi
-CompareWorkspaceText.RibbonHtmlStructure	stura HTML
-CompareWorkspaceText.RibbonDiffOptions	karbi te cuxna
 CompareWorkspaceText.RibbonFirstChange	pamoi nuncne
 CompareWorkspaceText.RibbonLastChange	romoi nuncne
 CompareWorkspaceText.RibbonAllChanges	ro nuncne

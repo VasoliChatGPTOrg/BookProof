@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Quelle entfernen
 CompareWorkspaceText.RibbonOriginalOcr	Original-OCR
 CompareWorkspaceText.RibbonCurrentEpub	Aktuelles EPUB
 CompareWorkspaceText.RibbonScannedPdf	Gescanntes PDF
-CompareWorkspaceText.RibbonStyleComparison	Formatvergleich
-CompareWorkspaceText.RibbonHtmlStructure	HTML-Struktur
-CompareWorkspaceText.RibbonDiffOptions	Vergleichsoptionen
 CompareWorkspaceText.RibbonFirstChange	Erste Änderung
 CompareWorkspaceText.RibbonLastChange	Letzte Änderung
 CompareWorkspaceText.RibbonAllChanges	Alle Änderungen

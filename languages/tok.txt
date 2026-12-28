@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	weka e lipu lukin
 CompareWorkspaceText.RibbonOriginalOcr	toki “OCR” mama
 CompareWorkspaceText.RibbonCurrentEpub	lipu “EPUB” ni
 CompareWorkspaceText.RibbonScannedPdf	sitelen lipu “PDF”
-CompareWorkspaceText.RibbonStyleComparison	lukin poka pi nasin sitelen
-CompareWorkspaceText.RibbonHtmlStructure	nasin lipu “HTML”
-CompareWorkspaceText.RibbonDiffOptions	ken pi lukin ante
 CompareWorkspaceText.RibbonFirstChange	ante nanpa wan
 CompareWorkspaceText.RibbonLastChange	ante nanpa pini
 CompareWorkspaceText.RibbonAllChanges	ante ale

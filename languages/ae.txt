@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Ciθrəm apabara
 CompareWorkspaceText.RibbonOriginalOcr	Būnahe OCR
 CompareWorkspaceText.RibbonCurrentEpub	Nūrəm EPUB
 CompareWorkspaceText.RibbonScannedPdf	Spaxštōiš PDF
-CompareWorkspaceText.RibbonStyleComparison	Paēsaŋhąm haṇdarəštiš
-CompareWorkspaceText.RibbonHtmlStructure	HTML hąmstāitiš
-CompareWorkspaceText.RibbonDiffOptions	Haṇdarəštōiš varəna
 CompareWorkspaceText.RibbonFirstChange	Paoiriiō uruuaēsō
 CompareWorkspaceText.RibbonLastChange	Ustəmō uruuaēsō
 CompareWorkspaceText.RibbonAllChanges	Vīspe uruuaēsa

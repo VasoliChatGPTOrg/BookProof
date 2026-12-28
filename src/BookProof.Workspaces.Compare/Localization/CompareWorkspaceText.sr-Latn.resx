@@ -42,15 +42,6 @@
   <data name="RibbonScannedPdf" xml:space="preserve">
     <value>Skenirani PDF</value>
   </data>
-  <data name="RibbonStyleComparison" xml:space="preserve">
-    <value>Poređenje stilova</value>
-  </data>
-  <data name="RibbonHtmlStructure" xml:space="preserve">
-    <value>HTML struktura</value>
-  </data>
-  <data name="RibbonDiffOptions" xml:space="preserve">
-    <value>Opcije poređenja</value>
-  </data>
   <data name="RibbonFirstChange" xml:space="preserve">
     <value>Prva promena</value>
   </data>

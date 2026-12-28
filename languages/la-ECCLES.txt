@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Amove fontem
 CompareWorkspaceText.RibbonOriginalOcr	OCR originale
 CompareWorkspaceText.RibbonCurrentEpub	EPUB præsens
 CompareWorkspaceText.RibbonScannedPdf	PDF scansum
-CompareWorkspaceText.RibbonStyleComparison	Collatio stilorum
-CompareWorkspaceText.RibbonHtmlStructure	Structura HTML
-CompareWorkspaceText.RibbonDiffOptions	Optiones collationis
 CompareWorkspaceText.RibbonFirstChange	Prima mutatio
 CompareWorkspaceText.RibbonLastChange	Ultima mutatio
 CompareWorkspaceText.RibbonAllChanges	Omnes mutationes

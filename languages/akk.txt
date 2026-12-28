@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Nasāḫ išdi
 CompareWorkspaceText.RibbonOriginalOcr	OCR labīru
 CompareWorkspaceText.RibbonCurrentEpub	EPUB ša inanna
 CompareWorkspaceText.RibbonScannedPdf	Ṣalmū PDF
-CompareWorkspaceText.RibbonStyleComparison	Šutamḫur nabnâti
-CompareWorkspaceText.RibbonHtmlStructure	Pitiq HTML
-CompareWorkspaceText.RibbonDiffOptions	Nisqū šutamḫuri
 CompareWorkspaceText.RibbonFirstChange	Nukkurtu rēštītu
 CompareWorkspaceText.RibbonLastChange	Nukkurtu aḫrītu
 CompareWorkspaceText.RibbonAllChanges	Kal nukkurāti

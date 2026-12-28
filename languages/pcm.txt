@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Comot source
 CompareWorkspaceText.RibbonOriginalOcr	OCR of Original
 CompareWorkspaceText.RibbonCurrentEpub	EPUB wey dey now
 CompareWorkspaceText.RibbonScannedPdf	PDF wey dem scan
-CompareWorkspaceText.RibbonStyleComparison	Compare style
-CompareWorkspaceText.RibbonHtmlStructure	Structure of HTML
-CompareWorkspaceText.RibbonDiffOptions	Diff option dem
 CompareWorkspaceText.RibbonFirstChange	Di first change
 CompareWorkspaceText.RibbonLastChange	Di last change
 CompareWorkspaceText.RibbonAllChanges	All di change

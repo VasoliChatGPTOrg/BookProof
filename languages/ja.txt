@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	ソースを削除
 CompareWorkspaceText.RibbonOriginalOcr	原本のOCR
 CompareWorkspaceText.RibbonCurrentEpub	現在のEPUB
 CompareWorkspaceText.RibbonScannedPdf	スキャンPDF
-CompareWorkspaceText.RibbonStyleComparison	スタイルの比較
-CompareWorkspaceText.RibbonHtmlStructure	HTML構造
-CompareWorkspaceText.RibbonDiffOptions	差分オプション
 CompareWorkspaceText.RibbonFirstChange	最初の変更
 CompareWorkspaceText.RibbonLastChange	最後の変更
 CompareWorkspaceText.RibbonAllChanges	すべての変更

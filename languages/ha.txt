@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Cire tushe
 CompareWorkspaceText.RibbonOriginalOcr	OCR na Asali
 CompareWorkspaceText.RibbonCurrentEpub	EPUB na yanzu
 CompareWorkspaceText.RibbonScannedPdf	PDF na sikan
-CompareWorkspaceText.RibbonStyleComparison	Kwatanta salo
-CompareWorkspaceText.RibbonHtmlStructure	Tsarin HTML
-CompareWorkspaceText.RibbonDiffOptions	Zaɓin bambanci
 CompareWorkspaceText.RibbonFirstChange	Canji na farko
 CompareWorkspaceText.RibbonLastChange	Canji na ƙarshe
 CompareWorkspaceText.RibbonAllChanges	Duk canje-canje

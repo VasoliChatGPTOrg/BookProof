@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Pabhavaṃ apanehi
 CompareWorkspaceText.RibbonOriginalOcr	Mūla-OCR
 CompareWorkspaceText.RibbonCurrentEpub	Vattamāna-EPUB
 CompareWorkspaceText.RibbonScannedPdf	Chāyā-PDF
-CompareWorkspaceText.RibbonStyleComparison	Rītisaṃsandanaṃ
-CompareWorkspaceText.RibbonHtmlStructure	HTML-saṇṭhānaṃ
-CompareWorkspaceText.RibbonDiffOptions	Bhedavikappā
 CompareWorkspaceText.RibbonFirstChange	Paṭhamo vikāro
 CompareWorkspaceText.RibbonLastChange	Pacchimo vikāro
 CompareWorkspaceText.RibbonAllChanges	Sabbe vikārā

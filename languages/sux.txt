@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	ama-sar zi-ga-ab
 CompareWorkspaceText.RibbonOriginalOcr	OCR libir-ra
 CompareWorkspaceText.RibbonCurrentEpub	EPUB u₄-da
 CompareWorkspaceText.RibbonScannedPdf	PDF alan-dub
-CompareWorkspaceText.RibbonStyleComparison	gaba-sa₂ ulutim₂-ma
-CompareWorkspaceText.RibbonHtmlStructure	ĝeš-keše₂ HTML
-CompareWorkspaceText.RibbonDiffOptions	niĝ₂-suḫ₅-ḫa gaba-sa₂
 CompareWorkspaceText.RibbonFirstChange	niĝ₂-kur₂ saĝ-ĝa₂
 CompareWorkspaceText.RibbonLastChange	niĝ₂-kur₂ til-la
 CompareWorkspaceText.RibbonAllChanges	niĝ₂-kur₂ du₃-a-bi

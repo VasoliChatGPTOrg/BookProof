@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Forigar fonto
 CompareWorkspaceText.RibbonOriginalOcr	Originala OCR
 CompareWorkspaceText.RibbonCurrentEpub	Nuna EPUB
 CompareWorkspaceText.RibbonScannedPdf	Skanita PDF
-CompareWorkspaceText.RibbonStyleComparison	Komparo di stili
-CompareWorkspaceText.RibbonHtmlStructure	HTML-strukturo
-CompareWorkspaceText.RibbonDiffOptions	Opcioni di difero
 CompareWorkspaceText.RibbonFirstChange	Unesma chanjo
 CompareWorkspaceText.RibbonLastChange	Lasta chanjo
 CompareWorkspaceText.RibbonAllChanges	Omna chanji

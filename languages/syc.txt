@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	ܐܪܝܡ ܡܒܘܥܐ
 CompareWorkspaceText.RibbonOriginalOcr	OCR ܩܕܡܝܐ
 CompareWorkspaceText.RibbonCurrentEpub	EPUB ܗܫܝܐ
 CompareWorkspaceText.RibbonScannedPdf	PDF ܕܨܘܪ̈ܬܐ
-CompareWorkspaceText.RibbonStyleComparison	ܦܘܚܡܐ ܕܙܢܝ̈ܐ
-CompareWorkspaceText.RibbonHtmlStructure	ܒܢܝܢܐ HTML
-CompareWorkspaceText.RibbonDiffOptions	ܓܘܒ̈ܝܐ ܕܦܘܪ̈ܫܢܐ
 CompareWorkspaceText.RibbonFirstChange	ܫܘܚܠܦܐ ܩܕܡܝܐ
 CompareWorkspaceText.RibbonLastChange	ܫܘܚܠܦܐ ܐܚܪܝܐ
 CompareWorkspaceText.RibbonAllChanges	ܟܠ ܫܘܚܠܦ̈ܐ

@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	წყაროს ამოღება
 CompareWorkspaceText.RibbonOriginalOcr	ორიგინალის OCR
 CompareWorkspaceText.RibbonCurrentEpub	მიმდინარე EPUB
 CompareWorkspaceText.RibbonScannedPdf	დასკანერებული PDF
-CompareWorkspaceText.RibbonStyleComparison	სტილების შედარება
-CompareWorkspaceText.RibbonHtmlStructure	HTML-სტრუქტურა
-CompareWorkspaceText.RibbonDiffOptions	შედარების პარამეტრები
 CompareWorkspaceText.RibbonFirstChange	პირველი ცვლილება
 CompareWorkspaceText.RibbonLastChange	ბოლო ცვლილება
 CompareWorkspaceText.RibbonAllChanges	ყველა ცვლილება

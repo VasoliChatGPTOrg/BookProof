@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	העדי מבועא
 CompareWorkspaceText.RibbonOriginalOcr	OCR עתיקא
 CompareWorkspaceText.RibbonCurrentEpub	EPUB די כען
 CompareWorkspaceText.RibbonScannedPdf	PDF צלם
-CompareWorkspaceText.RibbonStyleComparison	שוית צורתא
-CompareWorkspaceText.RibbonHtmlStructure	בנין HTML
-CompareWorkspaceText.RibbonDiffOptions	בחירת פרשיא
 CompareWorkspaceText.RibbonFirstChange	שנויא קדמיא
 CompareWorkspaceText.RibbonLastChange	שנויא אחריא
 CompareWorkspaceText.RibbonAllChanges	כל שנויא

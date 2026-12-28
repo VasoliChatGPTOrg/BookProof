@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	उग्गमं अवणेह
 CompareWorkspaceText.RibbonOriginalOcr	मूलं OCR
 CompareWorkspaceText.RibbonCurrentEpub	संपइअं EPUB
 CompareWorkspaceText.RibbonScannedPdf	पडिबिंब-PDF
-CompareWorkspaceText.RibbonStyleComparison	रीइतुलणा
-CompareWorkspaceText.RibbonHtmlStructure	HTML-संठाणं
-CompareWorkspaceText.RibbonDiffOptions	भेअविअप्पा
 CompareWorkspaceText.RibbonFirstChange	पढमं परिवत्तणं
 CompareWorkspaceText.RibbonLastChange	चरिमं परिवत्तणं
 CompareWorkspaceText.RibbonAllChanges	सव्वाइं परिवत्तणाइं

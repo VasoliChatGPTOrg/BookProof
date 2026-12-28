@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	ምንጭ አስወግድ
 CompareWorkspaceText.RibbonOriginalOcr	ኦሪጅናል OCR
 CompareWorkspaceText.RibbonCurrentEpub	የአሁኑ EPUB
 CompareWorkspaceText.RibbonScannedPdf	የተቃኘ PDF
-CompareWorkspaceText.RibbonStyleComparison	የቅጥ ንጽጽር
-CompareWorkspaceText.RibbonHtmlStructure	የHTML መዋቅር
-CompareWorkspaceText.RibbonDiffOptions	የልዩነት አማራጮች
 CompareWorkspaceText.RibbonFirstChange	የመጀመሪያ ለውጥ
 CompareWorkspaceText.RibbonLastChange	የመጨረሻ ለውጥ
 CompareWorkspaceText.RibbonAllChanges	ሁሉም ለውጦች

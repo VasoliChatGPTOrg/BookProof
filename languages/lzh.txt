@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	除此本
 CompareWorkspaceText.RibbonOriginalOcr	原本 OCR
 CompareWorkspaceText.RibbonCurrentEpub	今 EPUB
 CompareWorkspaceText.RibbonScannedPdf	影本 PDF
-CompareWorkspaceText.RibbonStyleComparison	體式對校
-CompareWorkspaceText.RibbonHtmlStructure	HTML 結構
-CompareWorkspaceText.RibbonDiffOptions	對校擇項
 CompareWorkspaceText.RibbonFirstChange	首異文
 CompareWorkspaceText.RibbonLastChange	末異文
 CompareWorkspaceText.RibbonAllChanges	全異文

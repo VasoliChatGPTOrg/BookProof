@@ -390,9 +390,6 @@ CompareWorkspaceText.RibbonRemoveSource	Hal yIteq
 CompareWorkspaceText.RibbonOriginalOcr	mung OCR
 CompareWorkspaceText.RibbonCurrentEpub	EPUBvam
 CompareWorkspaceText.RibbonScannedPdf	tenwal mIllogh PDF
-CompareWorkspaceText.RibbonStyleComparison	tIghmey nuDmeH mIw
-CompareWorkspaceText.RibbonHtmlStructure	HTML nab
-CompareWorkspaceText.RibbonDiffOptions	pImwI' DuHmey
 CompareWorkspaceText.RibbonFirstChange	choH wa'DIch
 CompareWorkspaceText.RibbonLastChange	choH Qav
 CompareWorkspaceText.RibbonAllChanges	Hoch choH

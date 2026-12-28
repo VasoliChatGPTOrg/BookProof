@@ -38,12 +38,7 @@ internal static class CompareRibbon
                 new RibbonRow( Small( "two-way", text( "Label2Way" ), "compare" ),
                     Small( "three-way", text( "Label3Way" ), "three-way" ),
                     new RibbonButton( "swap-text-panes", text( "SwapTextPanes" ), "sync", RibbonCommandSize.Icon, Checkable: true ) ),
-                new RibbonChoiceMenu( text( "RibbonDiffOptions" ),
-                    "settings",
-                    ( text( "RibbonTextGranularity" ), "diff-granularity" ),
-                    ( text( "IgnoreWhitespace" ), "ignore-whitespace" ),
-                    ( text( "RibbonStyleComparison" ), "change-types" ),
-                    ( text( "RibbonHtmlStructure" ), "source-diff" ) ) ),
+                Small( "mode-edit", text( "ReturnToEditor" ), "edit" ) ),
             new RibbonField( RibbonFieldKind.ComparisonOptions ) );
 
         RibbonGroupContent Typography() => new( text( "UniformTypographyGroup" ),
@@ -83,8 +78,7 @@ internal static class CompareRibbon
                 ( text( "RibbonVisibleChanges" ), "accept-visible" ),
                 ( text( "RibbonCurrentSection" ), "accept-file" ),
                 ( text( "RibbonEntireBook" ), "batch-whole-book" ) ),
-                Small( "review-report", text( "RibbonReviewReport" ), "export-epub" ) ),
-            Small( "mode-edit", text( "ReturnToEditor" ), "edit" ) );
+                Small( "review-report", text( "RibbonReviewReport" ), "export-epub" ) ) );
     }
 
     private static RibbonButton Small( string id, string label, string icon ) => new( id, label, icon, RibbonCommandSize.Small );
