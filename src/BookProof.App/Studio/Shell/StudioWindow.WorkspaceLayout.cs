@@ -82,22 +82,26 @@ public sealed partial class StudioWindow
 
     private bool DockedBelowText( string pane ) => ToolDock is not { } dock || !dock.IsFloating( pane ) && dock.RegionFor( pane ) == DockRegion.Bottom;
 
-    private void EnsureBottomToolSpace( string pane, string minimumHeight ) => EnsureBottomToolSpace( pane, StudioLayout.Number( minimumHeight, this ) );
-
-    private void EnsureBottomToolSpace( string pane, double height )
+    /// <summary>Limit automatic growth to half the measured document area. Keep a taller row chosen by the reader.</summary>
+    private void EnsureBottomToolSpace( string pane, string minimumHeight )
     {
+        var height = StudioLayout.Number( minimumHeight, this );
+        if ( DocumentHost.Bounds.Height > 0 )
+        {
+            height = Math.Min( height, DocumentHost.Bounds.Height / 2 );
+        }
+
         if ( DockedBelowText( pane ) && DocumentHost.Content is Grid document && document.RowDefinitions[ DocumentToolRow ].Height.Value < height )
         {
             document.RowDefinitions[ DocumentToolRow ].Height = new( height );
         }
     }
 
-    /// <summary>Gives the pane of a module the height that it asks for, as far as the text keeps half of the room on a small screen.</summary>
     private void EnsureModulePaneSpace( string pane )
     {
         if ( _runtime.Panels.MinimumHeight( pane ) is { } height )
         {
-            EnsureBottomToolSpace( pane, Math.Min( StudioLayout.Number( height, this ), DocumentHost.Bounds.Height / 2 ) );
+            EnsureBottomToolSpace( pane, height );
         }
     }
 

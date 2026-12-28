@@ -641,6 +641,24 @@ public sealed partial class ShellChecks
         Assert.True( reopened.BottomHost.IsVisible && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value >= 240 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolDividerRow ].Height.Value == 5 );
     }
 
+    // #709: opening Find in a short workspace must leave room for the book without undoing a manual resize.
+    [ AvaloniaFact( DisplayName = "Find shares a short document area and respects a taller bottom panel" ) ]
+    public void FindInShortWorkspace()
+    {
+        var studio = OpenStudio( "edit" );
+        Execute( studio, "layout-edit" );
+        studio.DocumentHost.Height = 440;
+        studio.UpdateLayout();
+        var document = ( Grid ) studio.DocumentHost.Content!;
+        var tools = document.RowDefinitions[ StudioWindow.DocumentToolRow ];
+        Execute( studio, "focus-find" );
+        Assert.True( studio.BottomHost.IsVisible );
+        Assert.Equal( 220, tools.Height.Value );
+        tools.Height = new( 260 );
+        Execute( studio, "focus-find" );
+        Assert.Equal( 260, tools.Height.Value );
+    }
+
     [ AvaloniaFact( DisplayName = "Workspace layouts explain unavailable sources and keep empty and revision-only workspaces safe" ) ]
     public void WorkspaceLayoutsExplainUnavailableSources()
     {
