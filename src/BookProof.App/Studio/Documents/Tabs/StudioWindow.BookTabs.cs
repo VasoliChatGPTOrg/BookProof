@@ -22,12 +22,46 @@ public sealed partial class StudioWindow
         UpdateBookTabStates();
     }
 
-    private static TabItem BookTab( BookSide side ) => new()
+    private TabItem BookTab( BookSide side )
     {
-        Classes = { StudioClasses.BookTab },
-        Header = ChromeText( "", StudioClasses.DocumentTabTitle ),
-        Tag = side
-    };
+        var tab = new TabItem
+        {
+            Classes = { StudioClasses.BookTab },
+            Header = ChromeText( "", StudioClasses.DocumentTabTitle ),
+            Tag = side
+        };
+        var menu = RibbonRenderer.CommandMenu( BookTabActions( side ), () => _closed );
+        menu.Opening += ( _, e ) =>
+        {
+            if ( _closed || !DocumentTabs.Items.Contains( tab ) || Session.BookFor( side ) is null )
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            DocumentTabs.SelectedItem = tab;
+        };
+        tab.ContextMenu = menu;
+        return tab;
+    }
+
+    private IEnumerable<( string Id, string Header )?> BookTabActions( BookSide side )
+    {
+        yield return ( "save", ShellText.SaveProject );
+        yield return ( "save-project-as", ShellText.SaveProjectAs );
+        yield return ( "project-properties", ShellText.ProjectProperties );
+        // Reading and Print use the revision. Never silently switch books from the original's menu.
+        if ( side == BookSide.Revision )
+        {
+            foreach ( var ( kind, command, _ ) in Workspaces.Choices )
+            {
+                if ( kind is WorkspaceKind.Reading or WorkspaceKind.Print )
+                {
+                    yield return ( command, CommandTitle( command ) );
+                }
+            }
+        }
+    }
 
     private void UpdateBookTabStates()
     {

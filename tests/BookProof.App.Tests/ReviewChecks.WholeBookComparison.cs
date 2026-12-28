@@ -49,6 +49,47 @@ public sealed partial class ReviewChecks
         Assert.True( studio.SearchCommandsFor( DocumentSurfacesText.CurrentHTMLFile ).Single( match => match.Id == "current-html" ).DisabledReason == DocumentSurfacesText.CompareReadsWholeBooks, "The current-HTML command did not explain Compare's book scope" );
     }
 
+    // #709. The tab menu targets a whole book even when another side owns an invalid resource draft.
+    [ AvaloniaFact( DisplayName = "Book menus select the requested side without closing chapters or exposing the wrong print source" ) ]
+    public void BookMenuTargetsRequestedSide()
+    {
+        var studio = OpenComparison( NavigationBook(), NavigationBook() );
+        var buffer = AppendToDraft( studio, "second.xhtml", "<broken>" );
+        var draft = buffer.Draft;
+        var original = OpenMenu( BookSide.Original );
+        Assert.DoesNotContain( "workspace-print", original );
+        Assert.DoesNotContain( "workspace-reading", original );
+        Assert.Equal( ShellText.ProjectProperties, original[ "project-properties" ].Header as string );
+        Execute( studio, "next-document-tab" );
+        Assert.Equal( BookSide.Revision, studio.State.ActiveSide );
+        Execute( studio, "previous-document-tab" );
+        Assert.Equal( BookSide.Original, studio.State.ActiveSide );
+        var revision = OpenMenu( BookSide.Revision );
+        Assert.Equal( ShellText.SaveProject, revision[ "save" ].Header as string );
+        Assert.Equal( ShellText.SaveProjectAs, revision[ "save-project-as" ].Header as string );
+        Assert.Contains( "workspace-reading", revision );
+        Assert.Contains( "workspace-print", revision );
+        Assert.Equal( draft, buffer.Draft );
+        Assert.NotNull( buffer.Error );
+        return;
+
+        Dictionary<string, MenuItem> OpenMenu( BookSide side )
+        {
+            var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => Equals( item.Tag, side ) );
+            var menu = Assert.IsType<ContextMenu>( tab.ContextMenu );
+            menu.Open( tab );
+            Dispatcher.UIThread.RunJobs();
+            Assert.True( menu.IsOpen );
+            menu.Close();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal( side, studio.State.ActiveSide );
+            var items = menu.Items.OfType<MenuItem>().ToDictionary( item => ( string ) item.Tag!, StringComparer.Ordinal );
+            Assert.DoesNotContain( "close-document", items );
+            Assert.DoesNotContain( "close-project", items );
+            return items;
+        }
+    }
+
     // #709. Replacing the original keeps the same side in the strip. Both the tooltip and the
     // accessible name must follow the new book, and the help text must follow programmatic navigation.
     [ AvaloniaFact( DisplayName = "Whole-book tabs announce the current book and selected side after replacement" ) ]
