@@ -17,6 +17,9 @@ public sealed class CompareWorkspaceModule : IBookProofModule, ILocalizedModule
     {
         services.AddSingleton<MenuPlacementFactory>( text => new MenuPlacement( "workspace", "mode-compare", 10, () => text( "RibbonStartComparison" ) ) );
         services.AddSingleton<WorkspaceRibbonFactory>( CompareRibbon.Create );
-        services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ) );
+        services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ) with
+        {
+            Tabs = [ StudioRibbonTab.Home, StudioRibbonTab.Compare, StudioRibbonTab.Proofing, StudioRibbonTab.View ]
+        } );
     }
 }

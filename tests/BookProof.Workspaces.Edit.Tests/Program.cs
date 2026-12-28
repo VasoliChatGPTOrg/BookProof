@@ -5,12 +5,12 @@ using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Edit.Tests;
 
-// #647, #430 and #470 preserve the default editing ribbon and legacy editing layout.
+// #709 changes the live tab order only. #647, #430 and #470 preserve the default editing ribbon and legacy editing layout.
 public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
     new( WorkspaceKind.Edit,
         WorkMode.Edit,
         StudioRibbonTab.Home,
-        [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
         [] ) )
 {
     // #647. Both authoring galleries work even without the Styles workspace.

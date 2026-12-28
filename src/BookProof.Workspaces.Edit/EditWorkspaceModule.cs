@@ -6,7 +6,7 @@ using Vipl.BookProof.Workspaces.Edit.Localization;
 
 namespace Vipl.BookProof.Workspaces.Edit;
 
-/// <summary>Contributes the default editing ribbon and the legacy editing layout.</summary>
+/// <summary>Contributes the default editing ribbon with Insert before the style tools.</summary>
 public sealed class EditWorkspaceModule : IBookProofModule, ILocalizedModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.edit" ) );
@@ -15,7 +15,10 @@ public sealed class EditWorkspaceModule : IBookProofModule, ILocalizedModule
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Edit ) );
+        services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Edit ) with
+        {
+            Tabs = [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ]
+        } );
         services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Home );
         services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Styles );
         services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Design );

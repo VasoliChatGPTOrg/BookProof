@@ -11,14 +11,17 @@ public sealed partial class ShellChecks
     private static readonly double[] WorkspaceWidths = [ 480, 800, 1040, 1440, 1920 ];
     private static readonly double[] WorkspaceScales = [ 1, 1.5, 2 ];
 
-    // #709. Accessibility reverses the registered order of EPUB and Validation. Returning to Edit must restore the original pages.
-    [ AvaloniaFact( DisplayName = "Accessibility puts validation first and returns the same ribbon pages to Edit in their original order" ) ]
+    // #709. V18 task order must survive round trips without replacing the installed pages.
+    [ AvaloniaFact( DisplayName = "Built-in task tabs follow the workspace order and restore the same Edit pages" ) ]
     public void WorkspaceOrderRoundTrip()
     {
         var studio = OpenDemoDesign();
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-edit" );
         var original = Installed().ToArray();
+        Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design ], ShownRibbonTabs( studio ).Take( 4 ) );
+        Execute( studio, "workspace-references" );
+        Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.References, StudioRibbonTab.Insert, StudioRibbonTab.View ], ShownRibbonTabs( studio ) );
         Execute( studio, "workspace-accessibility" );
         Assert.True( ShownRibbonTabs( studio ).SequenceEqual( [ StudioRibbonTab.Validation, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ] ) );
         Execute( studio, "workspace-edit" );

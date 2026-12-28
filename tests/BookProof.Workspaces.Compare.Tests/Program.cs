@@ -5,12 +5,12 @@ using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Compare.Tests;
 
-// #647, #430 and #470 preserve the comparison layout and its optional validation and editing tabs.
+// #709 changes the live tab order only. #647, #430 and #470 preserve the comparison layout and its optional validation and editing tabs.
 public sealed class CompareTests() : WorkspaceTests( new CompareWorkspaceModule(),
     new( WorkspaceKind.Compare,
         WorkMode.Compare,
         StudioRibbonTab.Compare,
-        [ StudioRibbonTab.Home, StudioRibbonTab.Proofing, StudioRibbonTab.Compare, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.Compare, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
         [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Validation ] ) )
 {
     // #647 and #239 (8891740c). Preserve header placement, group order and the distinct narrow-screen priorities.

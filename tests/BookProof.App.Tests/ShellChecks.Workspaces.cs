@@ -288,6 +288,8 @@ public sealed partial class ShellChecks
         Execute( studio, "workspace-compare" );
         Assert.True( studio.State is { ActiveWorkspace: WorkspaceKind.Compare, Mode: WorkMode.Compare } && Tab( StudioRibbonTab.Compare ).IsVisible && !Tab( StudioRibbonTab.Insert ).IsVisible,
             "Compare did not open with its ribbons" );
+        // #709. The comparison task precedes proofing in the V18 header.
+        Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.Home, StudioRibbonTab.Compare, StudioRibbonTab.Proofing, StudioRibbonTab.View ], ShownRibbonTabs( studio ) );
         Execute( studio, "workspace-structure" );
         Assert.True( studio.State is { ActiveWorkspace: WorkspaceKind.Structure, Mode: WorkMode.Edit } && !Tab( StudioRibbonTab.Compare ).IsVisible
             && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Epub ),
