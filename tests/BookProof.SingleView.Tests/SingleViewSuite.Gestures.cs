@@ -47,13 +47,18 @@ internal sealed partial class SingleViewSuite
         Assert.True( code is { SelectionLength: 0 } && code.CaretOffset == word, "A tap did not place the caret but selected '" + code.SelectedText + "'" );
         Slide( view, Handle( view ), At( some ) - At( word ) );
         Assert.True( code.CaretOffset == some, "The handle of the caret left it at " + code.CaretOffset + " instead of " + some );
+        // #675, run 52213261138. As in DesignByTouch, stop with the finger so the next gesture has a stable target.
+        ScrollViewer.SetIsScrollInertiaEnabled( code.TextArea.FindAncestorOfType<ScrollViewer>()!, false );
         Slide( view, At( word ), new( 0, - 60 ), FastMoves );
         Assert.True( code is { VerticalOffset: > 0, SelectionLength: 0 } && code.CaretOffset == some, "A swipe in Code did not only scroll it" );
         view.KeyTextInput( "x" );
         Settle( view );
         Assert.True( code.Text.IndexOf( "holds somex words", line, StringComparison.Ordinal ) == word && Handles( view ) is [], "Typing kept the handles or lost the caret" );
 
-        DoubleTap( view, At( word + 1 ) );
+        var target = At( word + 1 );
+        var textView = code.TextArea.TextView;
+        Assert.True( new Rect( textView.Bounds.Size ).Contains( view.TranslatePoint( target, textView )!.Value ), "The double tap would miss the text after scrolling" );
+        DoubleTap( view, target );
         Assert.Equal( "holds", code.SelectedText );
         view.KeyTextInput( "has" );
         Settle( view );
