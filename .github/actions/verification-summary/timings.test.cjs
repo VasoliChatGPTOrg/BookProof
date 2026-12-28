@@ -204,6 +204,15 @@ test('compare complete module batches using their own preparation and worker tim
     ...item.name === 'prepare' ? [bypass('Restore previously inspected archives')] :
       [bypass("Restore this module's package and receipt"), bypass('Restore scoped inspection and symbol index')]]}))};
   assert.match(parity(clean), /65s less elapsed/);
+  // #703. A host-only edit preserves the entire module feed but changes integration inputs.
+  const other = {...cached, jobs: [{...prepare, head_sha: 'b'.repeat(40), run_id: 8}]};
+  assert.match(compare(clean, other), /65s less elapsed/);
+  assert.match(parity(clean, other), /verified reuse: 2\/2/);
+  for (const check of ['applications', 'sarif', 'trx']) {
+    const integrated = next => compareBatches(clean, next, load, {feeds: true, [check]: true});
+    assert.throws(() => integrated(other), /same Checks commit/);
+    assert.match(integrated(retry(cached)), /65s less elapsed/);
+  }
   // #703. A second copy of a clean feed provides no evidence about the reuse path.
   assert.throws(() => parity(clean, clean), /distinct run attempts/);
   assert.throws(() => parity(clean, retry(clean)), /No verified reuse/);

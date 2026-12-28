@@ -218,14 +218,16 @@ function batchCost(evidence, load, baseline, feeds = false) {
       [row.inspect, row.qodana].every(value => value === 'skip' || value === 'run') &&
       job.steps.some(step => step.name === 'Restore scoped inspection and symbol index' && step.conclusion === 'success');
   }).length;
-  return {owners, seconds, minutes: measure(intervals).minutes, run: prepare.run_id, attempt: prepare.run_attempt, reused};
+  return {owners, head: prepare.head_sha, seconds, minutes: measure(intervals).minutes, run: prepare.run_id, attempt: prepare.run_attempt, reused};
 }
 
-function compareBatches(baseline, current, load = historical, {feeds} = {}) {
+function compareBatches(baseline, current, load = historical, {feeds, applications, sarif, trx} = {}) {
   const before = batchCost(baseline, load, true, feeds);
   const after = batchCost(current, load, false);
   if (feeds && before.run === after.run && before.attempt === after.attempt)
     throw new Error('Feed comparison requires distinct run attempts');
+  if ((applications || sarif || trx) && before.head !== after.head)
+    throw new Error('Integrated parity requires the same Checks commit');
   if (feeds && !after.reused) throw new Error('No verified reuse in the incremental batch');
   if (before.owners.some((id, i) => id !== after.owners[i]) || before.owners.length !== after.owners.length)
     throw new Error('Module inventories differ');

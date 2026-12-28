@@ -211,7 +211,9 @@ multiple hits counts once. Two fresh builds can still be compared for timing wit
 Each lock must match its recorded Git
 plan, archive bytes and transitive tested dependency hashes. The comparison rejects any package
 difference, including a different producer commit. Use plain `--baseline` for timing across
-different inputs. Matching feeds establish package parity only. Check the separate SARIF, TRX
+different inputs. Matching feeds establish package parity only. Adding any of `--sarif`, `--trx` or
+`--applications` requires the same Checks commit on both sides because host code and
+integration inputs can change independently of the module packages. Check the separate SARIF, TRX
 and application results before concluding that the entire pipeline was equivalent.
 
 Add `--sarif` to the feed comparison to check integrated analyzer results. Beside each
