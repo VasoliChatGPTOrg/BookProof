@@ -83,6 +83,7 @@ internal static class StudioCommandCatalog
         .. Groups.Entries( ImageCommands.Layout, RibbonText.Image ),
         new( ImageCommands.Remove, RichContentText.RibbonRemoveImage, RibbonText.Image, Icon: "trash" ),
         new( TableCommands.Delete, RichContentText.RibbonDeleteTable, RibbonText.Table, Icon: "trash" ),
+        new( LinkCommands.Remove, RichContentText.RemoveLink, RibbonText.Link, Icon: "trash" ),
         new( "open-link-target", RibbonText.RibbonOpenTarget, RibbonText.Link, Icon: "export-epub" ),
         new( "footnote-go-reference", RibbonText.RibbonGoToReference, RibbonText.Footnote, Icon: "link" ),
         .. Groups.Entries( ApparatusCommands.Footnotes, ShellText.Edit ),

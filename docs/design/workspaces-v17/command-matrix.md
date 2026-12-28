@@ -13,8 +13,8 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 
 ## Summary
 
-- Commands in the catalog: 389
-- Router registration found for 389 commands
+- Commands in the catalog: 390
+- Router registration found for 390 commands
 - Placed in no ribbon, menu or workspace file: 76
 - Named by no test: 0
 - Described by no coverage document: 0
@@ -65,6 +65,7 @@ Reading registers only the commands of its own three tabs. Works with lists the 
 | `image-align` | Image | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `image-remove` | Image | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.ImageEditing.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `table-delete` | Table | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.TableEditing.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
+| `remove-link` | Link | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 | BookProof.RichContent | more | Full |
 | `open-link-target` | Link | `BookNavigationCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `NavigationChecks.ContextMenus.cs` | ribbon-v7.1 | BookProof.Navigation | more | Full |
 | `footnote-go-reference` | Footnote | `BookNavigationCommands.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `NavigationChecks.ContextMenus.cs` | ribbon-v7.1 | BookProof.Navigation | more | Full |
 | `insert-footnote` | Edit | `RichContentCommands.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `EditingChecks.FootnoteEditing.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`RichContentSuite.Apparatus.cs`<br>`ShellChecks.CommandMatrix.cs`<br>`ShellChecks.ReferencesRibbon.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v7.1, ribbon-v8.2 | BookProof.RichContent | design, code | Full |

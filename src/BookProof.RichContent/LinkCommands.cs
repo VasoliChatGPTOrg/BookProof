@@ -6,6 +6,7 @@ namespace Vipl.BookProof.RichContent;
 public static class LinkCommands
 {
     public const string Link = "insert-link";
+    public const string Remove = "remove-link";
     public const string CrossReference = "insert-cross-reference";
 
     public static ImmutableArray<LinkEntry> Editing { get; } = [

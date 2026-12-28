@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             "insert-image", "image-align", "insert-caption", "replace-resource", "image-remove" ),
         new( RibbonText.Footnote, () => ContextUnavailable( StudioRibbonTab.Footnote ) is null,
             "footnote-go-reference", "footnote-renumber", "footnote-remove" ),
-        new( null, () => ContextUnavailable( StudioRibbonTab.Link ) is null, "open-link-target" ),
+        new( null, () => ContextUnavailable( StudioRibbonTab.Link ) is null, "open-link-target", "remove-link" ),
         // Adding a word is always possible, so the finding itself decides whether the proofing actions belong here.
         new( RibbonText.Proofing, () => AnyAvailable( "ignore-once" ), "replace-proof-issue", "ignore-once", "ignore-all", "add-project-word" ),
         new( ControlsText.Review, () => AnyAvailable( "accept", "restore", "skip-change", "mark-unresolved" ), "accept", "restore", "skip-change", "mark-unresolved" ),

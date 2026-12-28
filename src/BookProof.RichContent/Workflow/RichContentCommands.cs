@@ -13,6 +13,7 @@ public sealed class RichContentCommands<TOwner>( IRichContentHost<TOwner> host )
     public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
     {
         RegisterEdit( LinkCommands.Link, edit => edit.EditLinkAsync() );
+        RegisterEdit( LinkCommands.Remove, edit => edit.RemoveLinkAsync(), CanRemoveLink );
         RegisterEdit( LinkCommands.CrossReference, edit => edit.InsertCrossReferenceAsync() );
 
         RegisterEdit( ImageCommands.Edit, edit => edit.EditImageAsync() );
@@ -79,6 +80,13 @@ public sealed class RichContentCommands<TOwner>( IRichContentHost<TOwner> host )
         {
             yield return element;
         }
+    }
+
+    // Note references need their paired note operation. Named destinations without a URL have no link to remove.
+    private string? CanRemoveLink()
+    {
+        var link = Enclosing().FirstOrDefault( element => element.LocalName == HtmlTags.Anchor );
+        return Matching( link is not null && link.HasAttribute( MarkupAttributes.Href ) && !IsNote( link ) );
     }
 
     private static bool IsNote( IElement element )

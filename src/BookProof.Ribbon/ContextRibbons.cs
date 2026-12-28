@@ -60,7 +60,7 @@ public static class ContextRibbons
 
         RibbonGroupContent Hyperlink() => tools.Group( "RibbonHyperlink", 1,
             tools.Large( "insert-link", "RibbonEditLink", "link" ),
-            tools.Pair( ( "open-link-target", "RibbonOpenTarget", "export-epub" ), ( "insert-link", "RemoveLink", "trash" ) ) );
+            tools.Pair( ( "open-link-target", "RibbonOpenTarget", "export-epub" ), ( "remove-link", "RemoveLink", "trash" ) ) );
 
         RibbonGroupContent Editing() => tools.Group( "RibbonEditing", 1,
             tools.Large( "format-source", "FormatSource", "align-left" ),

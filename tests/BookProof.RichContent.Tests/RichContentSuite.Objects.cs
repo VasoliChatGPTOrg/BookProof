@@ -17,7 +17,7 @@ public sealed partial class RichContentSuite
         using var workspace = await WorkspaceAsync( Figure );
         var router = workspace.Router;
         workspace.Select( "Plain" );
-        await workspace.AssertReadOnlyAsync( "insert-link", "insert-cross-reference", "insert-image", "image-align", "image-remove" );
+        await workspace.AssertReadOnlyAsync( "insert-link", "remove-link", "insert-cross-reference", "insert-image", "image-align", "image-remove" );
         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
         const string refusal = "Izaberite odgovarajući objekat u dokumentu.";
         Assert.Equal( refusal, router.Unavailable( "image-align" ) );
@@ -35,6 +35,25 @@ public sealed partial class RichContentSuite
         workspace.Select( "<img" );
         await AssertAsksAsync( workspace, "image-align", "image-alignment" );
         await AssertAsksAsync( workspace, "image-remove", RichContentText.RemoveSelectedImageConfirmation );
+    }
+
+    // #709. The contextual trash button removes only the hyperlink and must not detach a note reference.
+    [ Fact( DisplayName = "Remove link preserves formatted text and refuses destinations and note references" ) ]
+    public async Task RemoveHyperlink()
+    {
+        const string text = "<em>Label</em>";
+        const string link = "<a href='#target'>" + text + "</a>";
+        using var workspace = await WorkspaceAsync( "<p><a id='target'>Destination</a>" + link + "<a role='doc-noteref' href='#target'>Call</a></p>" );
+        var before = workspace.Buffer.Draft;
+        foreach ( var marker in new[] { "Destination", "Call" } )
+        {
+            workspace.Select( marker );
+            Assert.Equal( ControlsText.SelectMatchingDocumentObject, await workspace.Router.ExecuteAsync( "remove-link" ) );
+        }
+        workspace.Select( "Label" );
+        Assert.Null( await workspace.Router.ExecuteAsync( "remove-link" ) );
+        Assert.Equal( before.Replace( link, text, StringComparison.Ordinal ), workspace.Buffer.Draft );
+        Assert.True( workspace.Session.CanUndo );
     }
 
     // #646. A command that the user leaves after its dialog has asked and changed nothing.

@@ -529,7 +529,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | --- | --- | --- | --- | --- |
 | Hyperlink / Edit link | `insert-link` | Selected link | `StudioWindow.LinkEditing` | Implemented |
 | Hyperlink / Open target | `open-link-target` | Selected link | `StudioWindow.RibbonCommands` | Implemented |
-| Hyperlink / Remove link | `insert-link` | Selected link | `StudioWindow.LinkEditing` | Implemented |
+| Hyperlink / Remove link | `remove-link` | Editable hyperlink outside note references | `RichContentWorkflow.RemoveLinkAsync` | Implemented |
 
 ## Source
 

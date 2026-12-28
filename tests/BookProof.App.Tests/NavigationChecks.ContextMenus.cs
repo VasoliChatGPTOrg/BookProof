@@ -57,6 +57,7 @@ public sealed partial class NavigationChecks
         // #709. A note reference is also a link. Plain hyperlinks must not offer destructive note actions.
         var linked = MenuAt( "linked" );
         Assert.True( Entry( linked, "open-link-target" ) is { IsVisible: true, IsEnabled: true } );
+        Assert.True( Entry( linked, "remove-link" ) is { IsVisible: true, IsEnabled: true } );
         Assert.False( Group( linked, RibbonText.Footnote ).IsVisible );
         var reference = MenuAt( "call" );
         var note = Group( reference, RibbonText.Footnote );

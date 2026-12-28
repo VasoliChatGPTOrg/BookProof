@@ -6,6 +6,8 @@ namespace Vipl.BookProof.RichContent;
 /// </summary>
 public sealed partial class RichContentWorkflow<TOwner>( IRichContentHost<TOwner> host, IContentEdit edit )
 {
+    public Task RemoveLinkAsync() => ApplyLinkAsync( new( "", Remove: true ), LinkTargets.Capture( edit.Session ), RichContentText.LinkUpdatedDraft );
+
     public async Task EditLinkAsync()
     {
         var targets = LinkTargets.Capture( edit.Session );
