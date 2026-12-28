@@ -270,7 +270,8 @@ public sealed partial class ReadingChecks
         Assert.True( studio is { CleanReading: true, CleanContents.Shown: null } );
 
         // The same button closes them, and so does a press on the page, which still reaches the page. A press on their own edge does not.
-        var button = studio.Commands[ "book-contents" ].Single( control => control.IsEffectivelyVisible );
+        // The Structure page has a Contents button as well (#709). While that page is closed, the button belongs to no window.
+        var button = studio.Commands[ "book-contents" ].Single( control => control.IsEffectivelyVisible && TopLevel.GetTopLevel( control ) is not null );
         var bar = button.TranslatePoint( new( button.Bounds.Width / 2, button.Bounds.Height / 2 ), studio )!.Value;
         ClickAt( studio, bar );
         var shown = studio.CleanContents.Shown!;

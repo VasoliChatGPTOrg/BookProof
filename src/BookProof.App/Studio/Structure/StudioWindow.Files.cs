@@ -1,3 +1,5 @@
+using Vipl.BookProof.Shell;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -6,7 +8,7 @@ public sealed partial class StudioWindow
 
     private static ImmutableArray<string> SelectedFileCommands { get; } = [ .. EpubFileCommands.Files.Concat( EpubFileCommands.Insert ).Select( command => command.Id ) ];
 
-    /// <summary>The commands of the Structure and Workspace pages, whose buttons follow the open project (#709).</summary>
+    /// <summary>The commands of the Structure, Workspace and Compare pages whose buttons follow the open project (#709).</summary>
     private static ImmutableArray<string> TaskPageCommands { get; } =
     [
         .. SelectedFileCommands,
@@ -14,7 +16,8 @@ public sealed partial class StudioWindow
         {
             ContentsCommands.Editing, ContentsCommands.Generation, ContentsCommands.Pages, ContentsCommands.Structure
         }.SelectMany( group => group ).Select( command => command.Id ),
-        .. WorkspaceManagementMenu.Layouts.Select( command => command.Id )
+        .. WorkspaceManagementMenu.Layouts.Select( command => command.Id ),
+        .. LayoutCommands.Editing.Concat( LayoutCommands.Comparison ).Select( command => command.Id )
     ];
 
     private void RegisterFileStructureCommands()

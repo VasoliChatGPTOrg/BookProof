@@ -100,6 +100,7 @@ public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScop
     {
         host.RefreshCommands( _navigation );
         host.RefreshCommands( _decisions );
+        host.RefreshCommands( ComparisonTools.ResultCommands );
     }
 
     private Task SelectAsync( int index )

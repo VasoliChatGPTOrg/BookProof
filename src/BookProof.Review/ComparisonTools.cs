@@ -40,6 +40,9 @@ public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, str
     public const string Uniform = "uniform-typography";
     public const string Settings = "uniform-typography-settings";
 
+    /// <summary>The commands that need the result of the current comparison, so their buttons follow the review queue.</summary>
+    internal static ImmutableArray<string> ResultCommands { get; } = [ Types, Report ];
+
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Analysis { get; } = [
         ( Sources, "CompareXhtmlAndCssSources", "code" ),
         ( Types, "ChangeTypes", "validation" )
