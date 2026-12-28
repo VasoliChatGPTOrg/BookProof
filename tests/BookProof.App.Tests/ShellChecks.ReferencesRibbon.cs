@@ -462,7 +462,7 @@ public sealed partial class ShellChecks
     public void RibbonReservesSameMoreGroupsSpace()
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
-        var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Home ).Content!;
+        var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Format ).Content!;
         var narrow = new Size( 360, double.PositiveInfinity );
         strip.Measure( narrow );
         var button = strip.OverflowButton;
@@ -483,9 +483,9 @@ public sealed partial class ShellChecks
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
         ResizeStudio( studio, 480 );
-        var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Home ).Content!;
+        var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Format ).Content!;
         var collapsed = strip.Children.OfType<RibbonGroup>().Where( group => group.Size == RibbonGroupSize.Collapsed ).ToArray();
-        Assert.True( collapsed.Length > 0, "No Home group collapses at 480 DIP" );
+        Assert.True( collapsed.Length > 0, "No Format group collapses at 480 DIP" );
         foreach ( var group in collapsed )
         {
             var caption = group.GetVisualDescendants().OfType<TextBlock>().Single();

@@ -9,7 +9,7 @@ public sealed class ReviewTests() : WorkspaceTests( new ReviewWorkspaceModule(),
     new( WorkspaceKind.Review,
         WorkMode.Edit,
         StudioRibbonTab.Proofing,
-        [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.Format, StudioRibbonTab.View ],
         [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.References, StudioRibbonTab.Epub ],
         EditingArrangement.Proofreading )
     {

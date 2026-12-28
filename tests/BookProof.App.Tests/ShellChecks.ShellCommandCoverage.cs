@@ -44,6 +44,7 @@ public sealed partial class ShellChecks
 
         Execute( studio, "workspace-designer" );
         Assert.True( studio.State.ActiveWorkspace == WorkspaceKind.Designer, "The Workspace Designer did not open" );
+        Assert.Same( RibbonTab( studio, StudioRibbonTab.Workspace ), studio.Ribbon.SelectedItem );
         Execute( studio, "workspace-edit" );
         Assert.True( studio.State.ActiveWorkspace == WorkspaceKind.Edit && BookUntouched( studio, revision ), "Leaving the designer did not return to editing, or the book changed" );
     }

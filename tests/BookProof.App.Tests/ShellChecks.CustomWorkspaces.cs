@@ -62,7 +62,7 @@ public sealed partial class ShellChecks
         var suggested = ExportTo( studio, "workspace-export", file );
         var exported = CustomWorkspaceFile.Parse( File.ReadAllText( file ), _ => true ).Workspace;
         Assert.True( suggested == FilePatterns.WorkspaceFileName( UiText.WorkspaceReviewTitle ) + "|" + FilePatterns.WorkspacePattern && exported is { Base: WorkspaceKind.Review, Layout: WorkspaceLayoutKind.Edit, Preset: not null } && exported.Preset.InspectorHidden == studio.State.InspectorHidden
-            && exported.Name == UiText.WorkspaceReviewTitle && exported.Tabs.SequenceEqual( [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ] )
+            && exported.Name == UiText.WorkspaceReviewTitle && exported.Tabs.SequenceEqual( [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.Format, StudioRibbonTab.View ] )
             && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceExported, exported.Name, "review-desk.bpworkspace" ) && Kept().Length == 0 && Untouched(),
             "The open workspace was not exported as it is: " + studio.GlobalStatus.Text );
 

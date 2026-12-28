@@ -133,4 +133,10 @@
   <data name="RibbonRestoreDesign" xml:space="preserve">
     <value>Врати</value>
   </data>
+  <data name="RibbonFormat" xml:space="preserve">
+    <value>Обликовање</value>
+  </data>
+  <data name="RibbonOutput" xml:space="preserve">
+    <value>Излаз</value>
+  </data>
 </root>

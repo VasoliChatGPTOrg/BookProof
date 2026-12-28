@@ -358,4 +358,10 @@
   <data name="RibbonPanelLayouts" xml:space="preserve">
     <value>Распореди панела</value>
   </data>
+  <data name="RibbonConfiguration" xml:space="preserve">
+    <value>Подешавања</value>
+  </data>
+  <data name="RibbonSemanticStructure" xml:space="preserve">
+    <value>Семантичка структура</value>
+  </data>
 </root>

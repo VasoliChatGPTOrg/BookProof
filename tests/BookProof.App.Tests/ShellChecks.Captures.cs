@@ -65,7 +65,10 @@ public sealed partial class ShellChecks
         Execute( studio, "mode-edit" );
         // Issue #470 (shared contextual validation ribbon): the checking workspaces show the Validation ribbon that Edit does not.
         Execute( studio, "workspace-structure" );
+        CaptureLightTab( StudioRibbonTab.Structure );
         CaptureLightTab( StudioRibbonTab.Validation );
+        Execute( studio, "workspace-designer" );
+        CaptureLightTab( StudioRibbonTab.Workspace );
         // Issue #442 (test width 480-1440 DIP, all themes, actual native screenshots): the Print workspace's five ribbons with
         // their compact fields and disabled engine commands, at each width in the light theme and in every theme at the normal width.
         Execute( studio, "workspace-print" );

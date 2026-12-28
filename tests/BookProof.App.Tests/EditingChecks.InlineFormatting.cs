@@ -60,7 +60,7 @@ public sealed partial class EditingChecks
         Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
         Execute( studio, split ? "view-split" : mode );
         ResizeStudio( studio, 1440 );
-        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        SelectRibbonPage( studio, StudioRibbonTab.Format );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         var logicalStart = "Zero ".Length;
         var logicalEnd = "Zero bold and italic".Length;

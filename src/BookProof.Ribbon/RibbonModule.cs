@@ -27,6 +27,8 @@ public sealed record RibbonCatalog( Func<string, string> Text, Func<IReadOnlySet
         {
             services.AddSingleton( group );
         }
+        services.AddSingleton<WorkspaceRibbonFactory>( WorkspaceTaskRibbons.Structure );
+        services.AddSingleton<WorkspaceRibbonFactory>( WorkspaceTaskRibbons.Workspace );
         services.AddSingleton<WorkspaceRibbonFactory>( ReferencesRibbon.Create );
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Epub );
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Validation );

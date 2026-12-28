@@ -357,4 +357,10 @@
   <data name="RibbonPanelLayouts" xml:space="preserve">
     <value>Panel layouts</value>
   </data>
+  <data name="RibbonConfiguration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="RibbonSemanticStructure" xml:space="preserve">
+    <value>Semantic structure</value>
+  </data>
 </root>

@@ -520,7 +520,7 @@ public sealed partial class NavigationChecks
         }
         Assert.True( repeated.Count == 0, "Neighbouring icon-only commands share a glyph: " + string.Join( "; ", repeated ) );
 
-        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        SelectRibbonPage( studio, StudioRibbonTab.Format );
         var bold = studio.Commands[ "bold" ].OfType<Button>().First( button => button.IsVisible );
         var shortcut = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.ToString();
         Assert.True( AutomationProperties.GetName( bold ) == FormattingText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( ShellText.CommandWithShortcut, FormattingText.Bold, shortcut ),

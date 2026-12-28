@@ -5,6 +5,15 @@ namespace Vipl.BookProof.WorkspaceModel.Tests;
 
 public sealed class WorkspaceSuite
 {
+    // #709. Existing layouts persist numeric page identities independently of visible ribbon order.
+    [ Fact ]
+    public void TaskPagesFollowThePersistedAutomationTab()
+    {
+        Assert.Equal( 25, ( int ) StudioRibbonTab.Automation );
+        Assert.Equal( [ StudioRibbonTab.Format, StudioRibbonTab.Structure, StudioRibbonTab.Workspace ],
+            new[] { 26, 27, 28 }.Select( value => WorkspaceTabs.NormalizeRibbon( ( StudioRibbonTab ) value ) ) );
+    }
+
     // #675, #421 and #467. Identical workspace registrations agree across hosts, including which pane opens in front.
     [ Fact ]
     public void ComparesWorkspaceRegistrationsByContent()

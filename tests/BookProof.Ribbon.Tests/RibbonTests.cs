@@ -9,6 +9,24 @@ namespace Vipl.BookProof.Ribbon.Tests;
 
 public sealed class RibbonTests
 {
+    // #709. Studio must expose both task pages even when the starting workspace hides them.
+    [ Fact ]
+    public async Task StudioRegistersStructureAndWorkspaceTools()
+    {
+        var services = new ServiceCollection();
+        new RibbonCatalog( key => key, () => new HashSet<string>(), InvalidRegistration, id => id, id => id ).RegisterStudioPages( services );
+        await using var provider = services.BuildServiceProvider();
+        var pages = provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( key => key ) ).ToDictionary( ribbon => ribbon.Page.Tab );
+        var structure = pages[ StudioRibbonTab.Structure ];
+        var workspace = pages[ StudioRibbonTab.Workspace ];
+        Assert.Equal( 65, structure.Page.Order );
+        Assert.Equal( 105, workspace.Page.Order );
+        Assert.Equal( [ "navigation", "chapters", "semantics" ], structure.Sections.Select( section => section.Id ) );
+        Assert.Equal( [ "workspace", "configuration", "library" ], workspace.Sections.Select( section => section.Id ) );
+        Assert.True( structure.Sections.Last().Create().Items[ 0 ] is RibbonButton { Id: "structure-overview" } );
+        Assert.True( workspace.Sections.First().Create().Items[ 0 ] is RibbonButton { Id: "workspace-customize" } );
+    }
+
     // #647 and #617. At compact widths the active caption must fit beside the real actions and the overflow button.
     [ Fact ]
     public void CompactCaptionFitsAlongsideActions()

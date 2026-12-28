@@ -454,7 +454,7 @@ public sealed partial class ShellChecks
         var studio = OpenRevision( NavigationBook() );
         studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
         var application = Find<Button>( studio, "StudioApplicationMenu" );
-        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        SelectRibbonPage( studio, StudioRibbonTab.Format );
         var button = studio.Commands[ "line-spacing" ].OfType<Button>().First( candidate => candidate.IsEffectivelyVisible );
         Open( button );
 
@@ -462,7 +462,7 @@ public sealed partial class ShellChecks
         Open( application );
         Assert.Null( application.ContextMenu );
 
-        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        SelectRibbonPage( studio, StudioRibbonTab.Format );
         Open( button );
         return;
 

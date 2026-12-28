@@ -7,7 +7,8 @@ namespace Vipl.BookProof.WorkspaceModel;
 public enum StudioRibbonTab
 {
     File, Home, Insert, Compare, Review, Epub, View, Styles, Design, Proofing, Table, Image, Footnote, Link, Source, References,
-    PageLayout, Typesetting, Preparation, BookMatter, PrintOutput, Validation, Reading, Annotations, Publishing, Automation
+    PageLayout, Typesetting, Preparation, BookMatter, PrintOutput, Validation, Reading, Annotations, Publishing, Automation,
+    Format, Structure, Workspace
 }
 
 /// <summary>Left dock tools in display order; workspaces persist their numeric values.</summary>

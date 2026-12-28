@@ -132,4 +132,10 @@
   <data name="RibbonRestoreDesign" xml:space="preserve">
     <value>Vrati</value>
   </data>
+  <data name="RibbonFormat" xml:space="preserve">
+    <value>Oblikovanje</value>
+  </data>
+  <data name="RibbonOutput" xml:space="preserve">
+    <value>Izlaz</value>
+  </data>
 </root>

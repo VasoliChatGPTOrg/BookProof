@@ -275,20 +275,20 @@ public sealed partial class ShellChecks
         ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Panels, ShellText.RibbonDisplay, ShellText.Appearance, RibbonText.RibbonWindow ] ) );
 
     // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
-    // used to be appended after every Home group, regardless of its order.
-    [ AvaloniaFact( DisplayName = "Edit accepts a contributed Home group between Font and Paragraph" ) ]
-    public void EditAcceptsContributedHomeGroup()
+    // retains its insertion point on the V18 Format page (#709).
+    [ AvaloniaFact( DisplayName = "Edit accepts a contributed Format group between Font and Paragraph" ) ]
+    public void EditAcceptsContributedFormatGroup()
     {
         var studio = OpenComposedStudio( services =>
         {
-            services.AddRibbonGroup( StudioRibbonTab.Home, "proof", 25,
+            services.AddRibbonGroup( StudioRibbonTab.Format, "proof", 15,
                 () => new( ControlsText.Preview, 2, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
         } );
-        var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
-        var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
+        var format = SelectRibbonPage( studio, StudioRibbonTab.Format );
+        var groups = ( ( RibbonStrip ) format.Content! ).Children.OfType<RibbonGroup>();
         Assert.True( groups.Select( AutomationProperties.GetName ).SequenceEqual(
-            [ EditWorkspaceText.Clipboard, DocumentSurfacesText.Font, ControlsText.Preview, ControlsText.Paragraph, RibbonText.Structure, EditWorkspaceText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
-        var preview = OpenRibbonGroup( home, ControlsText.Preview );
+            [ DocumentSurfacesText.Font, ControlsText.Preview, ControlsText.Paragraph, EditWorkspaceText.RibbonActiveStyle, RibbonText.Structure, ProofingText.TypographyGroup ] ) );
+        var preview = OpenRibbonGroup( format, ControlsText.Preview );
         var button = preview.GetVisualDescendants().OfType<Button>().Single( control => Equals( control.Tag, "maximize-editor" ) );
         Assert.Contains( button, studio.Commands[ "maximize-editor" ] );
     }

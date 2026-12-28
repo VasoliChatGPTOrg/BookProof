@@ -132,4 +132,10 @@
   <data name="RibbonRestoreDesign" xml:space="preserve">
     <value>Restore</value>
   </data>
+  <data name="RibbonFormat" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="RibbonOutput" xml:space="preserve">
+    <value>Output</value>
+  </data>
 </root>

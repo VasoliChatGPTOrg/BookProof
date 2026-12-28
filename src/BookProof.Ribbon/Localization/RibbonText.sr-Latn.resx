@@ -357,4 +357,10 @@
   <data name="RibbonPanelLayouts" xml:space="preserve">
     <value>Rasporedi panela</value>
   </data>
+  <data name="RibbonConfiguration" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="RibbonSemanticStructure" xml:space="preserve">
+    <value>Semantička struktura</value>
+  </data>
 </root>

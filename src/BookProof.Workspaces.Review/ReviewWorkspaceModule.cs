@@ -14,7 +14,7 @@ public sealed class ReviewWorkspaceModule : IBookProofModule
     public void Register( IServiceCollection services ) => services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Review,
         WorkMode.Edit,
         StudioRibbonTab.Proofing,
-        [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.Format, StudioRibbonTab.View ],
         [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.References, StudioRibbonTab.Epub ],
         EditingArrangement.Proofreading )
     {

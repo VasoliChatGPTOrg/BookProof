@@ -17,9 +17,10 @@ public sealed class EditWorkspaceModule : IBookProofModule, ILocalizedModule
     {
         services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Edit ) with
         {
-            Tabs = [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ]
+            Tabs = [ StudioRibbonTab.Home, StudioRibbonTab.Format, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ]
         } );
         services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Home );
+        services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Format );
         services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Styles );
         services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Design );
         services.AddSingleton<WorkspaceRibbonFactory>( EditRibbon.Insert );

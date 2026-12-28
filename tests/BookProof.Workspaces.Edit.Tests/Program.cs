@@ -5,22 +5,22 @@ using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Edit.Tests;
 
-// #709 changes the live tab order only. #647, #430 and #470 preserve the default editing ribbon and legacy editing layout.
+// #709 moves formatting to a dedicated page. #647, #430 and #470 preserve the default editing ribbon and legacy editing layout.
 public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
     new( WorkspaceKind.Edit,
         WorkMode.Edit,
         StudioRibbonTab.Home,
-        [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.Format, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
         [] ) )
 {
     // #647. Both authoring galleries work even without the Styles workspace.
     [ Fact ]
-    public void SuppliesFourAuthoringPages()
+    public void SuppliesFiveAuthoringPages()
     {
         var ribbons = Pages( key => "en-" + key );
-        Assert.Equal( [ ( 10, StudioRibbonTab.Home ), ( 20, StudioRibbonTab.Styles ), ( 30, StudioRibbonTab.Design ), ( 40, StudioRibbonTab.Insert ) ],
+        Assert.Equal( [ ( 10, StudioRibbonTab.Home ), ( 15, StudioRibbonTab.Format ), ( 20, StudioRibbonTab.Styles ), ( 30, StudioRibbonTab.Design ), ( 40, StudioRibbonTab.Insert ) ],
             ribbons.Select( ribbon => ( ribbon.Page.Order, ribbon.Page.Tab ) ) );
-        Assert.Equal( [ "en-Home", "en-Styles", "en-Design", "en-Insert" ], ribbons.Select( ribbon => ribbon.Page.Title() ) );
+        Assert.Equal( [ "en-Home", "en-RibbonFormat", "en-Styles", "en-Design", "en-Insert" ], ribbons.Select( ribbon => ribbon.Page.Title() ) );
     }
 
     // #239, #647 and #709. V18 puts Library before Optimization without changing narrow-width priorities.
@@ -28,17 +28,18 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
     public void AuthoringGroupsRetainPlacementAndRefreshCaptions()
     {
         var ribbons = TranslatedPages();
-        Groups( ribbons[ 0 ], [ "clipboard", "font", "paragraph", "structure", "active-style", "typography" ], [ 2, 0, 0, 2, 0, 4 ] );
-        Groups( ribbons[ 1 ], [ "gallery", "definitions", "library", "optimization" ], [ 0, 1, 4, 0 ] );
-        Groups( ribbons[ 2 ], [ "themes", "colors", "original", "definitions", "library" ], [ 0, 0, 2, 1, 3 ] );
-        Groups( ribbons[ 3 ], [ "content", "structure", "links" ], [ 1, 1, 2 ] );
+        Groups( ribbons[ 0 ], [ "clipboard", "book", "workspace", "output", "help" ], [ 2, 0, 1, 3, 4 ] );
+        Groups( ribbons[ 1 ], [ "font", "paragraph", "active-style", "structure", "typography" ], [ 0, 0, 0, 2, 4 ] );
+        Groups( ribbons[ 2 ], [ "gallery", "definitions", "library", "optimization" ], [ 0, 1, 4, 0 ] );
+        Groups( ribbons[ 3 ], [ "themes", "colors", "original", "definitions", "library" ], [ 0, 0, 2, 1, 3 ] );
+        Groups( ribbons[ 4 ], [ "content", "structure", "links" ], [ 1, 1, 2 ] );
     }
 
     // #709. Preview and Apply share the theme picker. Restore remains a distinct action.
     [ Fact ]
     public void DesignActionsStayWithTheirTargets()
     {
-        var sections = TranslatedPages()[ 2 ].Sections;
+        var sections = TranslatedPages()[ 3 ].Sections;
         Assert.True( sections[ 0 ].Create().Items is [
             RibbonControl<EditRibbonField> { Placement: EditRibbonField.Design },
             RibbonColumn { Items: [ RibbonButton { Id: "preview-book-design" }, RibbonButton { Id: "apply-book-design" } ] } ] );
@@ -52,7 +53,7 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
         var controls = Items();
         var buttons = controls.OfType<RibbonButton>().ToArray();
         var menus = controls.OfType<RibbonChoiceMenu>().ToArray();
-        Assert.Equal( Enum.GetValues<EditRibbonField>(), controls.OfType<RibbonControl<EditRibbonField>>().Select( control => control.Placement ) );
+        Assert.Equal( [ EditRibbonField.FontFamily, EditRibbonField.FontSize, EditRibbonField.TextColor, EditRibbonField.Highlight, EditRibbonField.LineSpacing, EditRibbonField.QuickStyles, EditRibbonField.Block, EditRibbonField.Styles, EditRibbonField.Design, EditRibbonField.BookColors ], controls.OfType<RibbonControl<EditRibbonField>>().Select( control => control.Placement ) );
         Assert.Equal( [ "small-caps", "list", "ordered-list" ], buttons.Where( button => button.Checkable ).Select( button => button.Id ) );
         Assert.All( buttons, button => Assert.StartsWith( "sr-", button.Label, StringComparison.Ordinal ) );
         Assert.Equal( 7, menus.Length );

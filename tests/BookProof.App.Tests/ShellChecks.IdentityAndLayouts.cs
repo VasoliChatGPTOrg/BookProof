@@ -552,31 +552,35 @@ public sealed partial class ShellChecks
         Assert.True( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
     }
 
-    // #709. Compare and Proofing trade header slots in the comparison workspace. The print pages (#442)
+    // #709. The task pages take the installed header slots in the comparison workspace. The print pages (#442)
     // and Validation (#470) keep their installed slots. A saved layout must still select by tag (d0a1a0f6).
     [ AvaloniaFact( DisplayName = "Workspace tabs carry typed identities so saved layouts restore the same inspector ribbon and tool tabs after reordering" ) ]
     public void WorkspaceTabsCarryTypedIdentities()
     {
         var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        Execute( studio, "workspace-compare" );
         var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
         var tools = Find<TabControl>( studio, "StudioToolTabs" );
         Assert.True( inspector.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<InspectorTab>().Cast<object>() ) );
-        Assert.True( studio.Ribbon.Items.OfType<TabItem>().Take( 15 ).Select( tab => tab.Tag ).SequenceEqual( new object[]
+        Assert.True( studio.Ribbon.Items.OfType<TabItem>().Take( 18 ).Select( tab => tab.Tag ).SequenceEqual( new object[]
         {
             StudioRibbonTab.Home,
+            StudioRibbonTab.Compare,
             StudioRibbonTab.Styles,
             StudioRibbonTab.Design,
             StudioRibbonTab.Insert,
             StudioRibbonTab.References,
             StudioRibbonTab.Epub,
-            StudioRibbonTab.Compare,
+            StudioRibbonTab.Structure,
+            StudioRibbonTab.Proofing,
             StudioRibbonTab.PageLayout,
             StudioRibbonTab.Typesetting,
             StudioRibbonTab.Preparation,
             StudioRibbonTab.BookMatter,
             StudioRibbonTab.PrintOutput,
             StudioRibbonTab.Validation,
-            StudioRibbonTab.Proofing,
+            StudioRibbonTab.Format,
+            StudioRibbonTab.Workspace,
             StudioRibbonTab.View
         } ) );
         Assert.True( tools.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ) ) );

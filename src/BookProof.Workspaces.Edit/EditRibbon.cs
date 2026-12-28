@@ -18,11 +18,10 @@ internal static class EditRibbon
         var tools = new RibbonTools( text );
         return new( new( tab, 10, () => text( "Home" ) ),
             new RibbonSection( tab, "clipboard", 10, Clipboard ),
-            new RibbonSection( tab, "font", 20, Font ),
-            new RibbonSection( tab, "paragraph", 30, Paragraph ),
-            new RibbonSection( tab, "structure", 40, Structure ),
-            new RibbonSection( tab, "active-style", 50, ActiveStyle ),
-            new RibbonSection( tab, "typography", 60, Typography ) );
+            new RibbonSection( tab, "book", 20, BookTools ),
+            new RibbonSection( tab, "workspace", 30, WorkspaceTools ),
+            new RibbonSection( tab, "output", 40, Output ),
+            new RibbonSection( tab, "help", 50, Help ) );
 
         RibbonGroupContent Clipboard() => tools.Group( "Clipboard",
             2,
@@ -31,6 +30,31 @@ internal static class EditRibbon
             new RibbonColumn( new RibbonRow( tools.Icon( "cut", "Cut", "cut" ), tools.Icon( "copy", "Copy", "copy" ) ),
                 Menu( text( "RibbonFormatPainter" ), "format-painter",
                     ( text( "CopyInlineFormatting" ), "copy-formatting" ), ( text( "ApplyCopiedInlineFormatting" ), "apply-formatting" ) ) ) );
+
+        RibbonGroupContent BookTools() => tools.Group( "Book", 0,
+            tools.Large( "open-revision", "OpenEpub", "open" ),
+            tools.Pair( ( "project-properties", "ProjectProperties", "settings" ), ( "focus-find", "FindInEPUB", "search" ) ) );
+
+        RibbonGroupContent WorkspaceTools() => tools.Group( "Workspace", 1,
+            tools.Pair( ( "workspace-reading", "WorkspaceReadingTitle", "book" ), ( "workspace-edit", "WorkspaceEditTitle", "edit" ) ),
+            tools.Pair( ( "workspace-compare", "WorkspaceCompareTitle", "compare" ), ( "workspace-review", "WorkspaceReviewTitle", "spelling" ) ) );
+
+        RibbonGroupContent Output() => tools.Group( "RibbonOutput", 3,
+            tools.Pair( ( "workspace-print", "WorkspacePrintTitle", "document" ), ( "workspace-publishing", "WorkspacePublishingTitle", "export-epub" ) ) );
+
+        RibbonGroupContent Help() => tools.Group( "Help", 4, tools.Large( "command-search", "SearchCommands", "search" ) );
+    }
+
+    internal static WorkspaceRibbon Format( Func<string, string> text )
+    {
+        const StudioRibbonTab tab = StudioRibbonTab.Format;
+        var tools = new RibbonTools( text );
+        return new( new( tab, 15, () => text( "RibbonFormat" ) ),
+            new RibbonSection( tab, "font", 10, Font ),
+            new RibbonSection( tab, "paragraph", 20, Paragraph ),
+            new RibbonSection( tab, "active-style", 30, ActiveStyle ),
+            new RibbonSection( tab, "structure", 40, Structure ),
+            new RibbonSection( tab, "typography", 50, Typography ) );
 
         RibbonGroupContent Font() => tools.Group( "Font",
             0,

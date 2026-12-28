@@ -10,7 +10,7 @@ public sealed class CompareTests() : WorkspaceTests( new CompareWorkspaceModule(
     new( WorkspaceKind.Compare,
         WorkMode.Compare,
         StudioRibbonTab.Compare,
-        [ StudioRibbonTab.Home, StudioRibbonTab.Compare, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.Compare, StudioRibbonTab.Proofing, StudioRibbonTab.Format, StudioRibbonTab.View ],
         [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Validation ] ) )
 {
     // #647 and #239 (8891740c). Preserve header placement, group order and the distinct narrow-screen priorities.

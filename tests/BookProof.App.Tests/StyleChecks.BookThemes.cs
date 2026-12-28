@@ -34,7 +34,7 @@ public sealed partial class StyleChecks
         Assert.True( ( ( string? ) element.Attribute( "class" ) )?.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Contains( applied.ClassName ), "The replacement selector did not dispatch the real named-style command" );
     }
 
-    [ AvaloniaFact( DisplayName = "Home uses compact clipboard and themed font choices while Styles owns previews management and separate book themes" ) ]
+    [ AvaloniaFact( DisplayName = "Home keeps the clipboard and Format owns the font choices while Styles owns previews management and separate book themes" ) ]
     public void HomeLeavesPreviewsAndThemesToStyles()
     {
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ribbon</title><style>.prose { font-family: serif; }</style></head><body><p class='prose'>Alpha</p></body></html>" );
@@ -43,7 +43,7 @@ public sealed partial class StyleChecks
         var clipboard = OpenRibbonGroup( homeTab, EditWorkspaceText.Clipboard );
         var homeControls = clipboard.GetLogicalDescendants().OfType<Control>().ToArray();
         Assert.True( homeControls.All( control => control.Name != "StudioStyleGallery"
-            && !Equals( control.Tag, "find" ) && !Equals( control.Tag, "focus-find" ) ), "Home retained the full gallery or duplicate document Find action" );
+            && !Equals( control.Tag, "find" ) && !Equals( control.Tag, "focus-find" ) ), "Clipboard retained the full gallery or duplicate document Find action" );
         var paste = homeControls.OfType<SplitButton>().Single( button => Equals( button.Tag, "paste" ) );
         Assert.True( paste.Flyout is MenuFlyout { Items.Count: 3 }, "Paste lost its independently accessible options" );
         foreach ( var id in new[] { "cut", "copy" } )
@@ -53,7 +53,7 @@ public sealed partial class StyleChecks
                 && action.Bounds.Height >= StudioLayout.Number( "Target.Minimum", studio ), "A compact clipboard action lost its name or hit target" );
         }
         ResizeStudio( studio, 1440 );
-        OpenRibbonGroup( homeTab, DocumentSurfacesText.Font );
+        OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Format ), DocumentSurfacesText.Font );
         var family = Find<ComboBox>( studio, "StudioFontFamily" );
         var size = Find<ComboBox>( studio, "StudioFontSize" );
         Assert.True( family.Width == StudioLayout.Number( "FontFamilyChoice.Width", studio ) && family.Bounds.Width is >= 190 and <= 220
@@ -84,8 +84,8 @@ public sealed partial class StyleChecks
         Assert.True( footer.SequenceEqual( [ "new-style", "style-from-selection", "update-style-from-selection", "modify-style", "clear-formatting" ] ), "The gallery footer does not offer the style actions: " + string.Join( ", ", footer ) );
         expanded.Hide();
         Assert.True( activeStyle.GetLogicalDescendants().OfType<Button>().All( button => button.Flyout is not MenuFlyout ), "Active style still has a separate style actions menu" );
-        SelectRibbonPage( studio, StudioRibbonTab.Home );
-        Assert.True( family.Focus(), "The Home font choice could not receive focus" );
+        SelectRibbonPage( studio, StudioRibbonTab.Format );
+        Assert.True( family.Focus(), "The Format font choice could not receive focus" );
         KeyStroke( studio, Key.F, CommandKey, PhysicalKey.F, "f" );
         PumpCommand( studio );
         Assert.True( Find<TextBox>( studio, "StudioFind" ).IsKeyboardFocusWithin && studio.ActiveCommandPalette is null,

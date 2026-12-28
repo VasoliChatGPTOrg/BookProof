@@ -19,7 +19,7 @@ public sealed class CompareWorkspaceModule : IBookProofModule, ILocalizedModule
         services.AddSingleton<WorkspaceRibbonFactory>( CompareRibbon.Create );
         services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ) with
         {
-            Tabs = [ StudioRibbonTab.Home, StudioRibbonTab.Compare, StudioRibbonTab.Proofing, StudioRibbonTab.View ]
+            Tabs = [ StudioRibbonTab.Home, StudioRibbonTab.Compare, StudioRibbonTab.Proofing, StudioRibbonTab.Format, StudioRibbonTab.View ]
         } );
     }
 }
