@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Uzbərəta paδa: {0}, auui {1}.
 AutomationText.AutomationImported	Ābərəta paδa: {0}, haca {1}.
 AutomationText.AutomationNotImported	{0} nōiṱ ābərətəm: {1}
 AutomationText.RibbonAutomation	Xᵛatō.varəzō
-AutomationText.RibbonAutomationPlan	Framaitiš
+AutomationText.RibbonAutomationPlan	Tkaēša
 AutomationText.RibbonAutomationRun	Tacaiia
 AutomationText.AutomationPlanEmpty	Xᵛatō.varəzahe framaitiš nūrəm naēciṱ paδəm dāraiieiti.
 AutomationText.AutomationDryRunRunning	Framatōiš auuarəšta taxtiš tacaiti.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Haṇtaštō.gātuš
 EditWorkspaceText.Content	Mąθrō
 EditWorkspaceText.Home	Nmānəm
 EditWorkspaceText.PageMarker	Varəkahe daxštəm
+EditWorkspaceText.RibbonFormat	Frapixštiš
+EditWorkspaceText.RibbonOutput	Uzbārō
 EditWorkspaceText.RibbonPasteAsPlainText	Huškəm mąθrəm nibara
 EditWorkspaceText.RibbonPasteSpecial	Vīcitəm nibara…
 EditWorkspaceText.RibbonFormatPainter	Frapixštīm haṇtaša
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Parō…
 EditWorkspaceText.RibbonAfter	Pasca…
 EditWorkspaceText.RibbonParagraphSpacing	Vacastaštōiš rauuō
 EditWorkspaceText.RibbonBlockProperties	Haṇdātahe xᵛaēpaiθiia
+EditWorkspaceText.RibbonRestoreDesign	Paitinaiia
 EditWorkspaceText.RibbonUpdateFromSelection	Haca gərəptāṱ nauuaiia
 EditWorkspaceText.RibbonActiveStyle	Yuxtəm paēsō
 EditWorkspaceText.RibbonStyleGallery	Paēsaŋhąm darəsō.stānəm
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Aiβiraocō
 ReadingText.RibbonMargins	Karana
 ReadingText.RibbonNavigation	Vīcārō
 ReadingText.RibbonReading	Framərətiš
-ReadingText.RibbonReviewMarks	Aiβiuuaēna
+ReadingText.RibbonReviewMarks	Aiβiuuaēnahe daxšta
 ReadingText.RibbonSourcePages	Ciθrahe varəka
 ReadingText.RibbonTextMarks	Mąθrahe daxšta
 ReadingText.RibbonUnderlineText	Aδarō.karšō
@@ -4009,6 +4012,11 @@ RibbonText.Link	Baṇdō
 RibbonText.Presentation	Daēsō
 RibbonText.Proofing	Hizuuō.parštiš
 RibbonText.ResizeSourceColumns	Ciθrahe stūnā̊ masaiia…
+RibbonText.RibbonAllPanels	Vīspa fraskəmba
+RibbonText.RibbonConfiguration	Nidāta
+RibbonText.RibbonPanelLayouts	Fraskəmbanąm haṇdāitaiiō
+RibbonText.RibbonSemanticStructure	Arəθahe hąmstāitiš
+RibbonText.RibbonWindow	Raocanəm
 RibbonText.Ruler	Vīmānəm
 RibbonText.Size	Masō
 RibbonText.Structure	Hąmstāitiš

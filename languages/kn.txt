@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{1} ಗೆ ರಫ್ತು ಮಾಡಿದ ಘ
 AutomationText.AutomationImported	{1} ನಿಂದ ಆಮದು ಮಾಡಿದ ಘಟ್ಟಗಳು: {0}.
 AutomationText.AutomationNotImported	{0} ಅನ್ನು ಆಮದು ಮಾಡಲಾಗಿಲ್ಲ: {1}
 AutomationText.RibbonAutomation	ಸ್ವಯಂಚಾಲನೆ
-AutomationText.RibbonAutomationPlan	ಯೋಜನೆ
+AutomationText.RibbonAutomationPlan	ನಿಯಮಗಳು
 AutomationText.RibbonAutomationRun	ರನ್ ಮಾಡಿ
 AutomationText.AutomationPlanEmpty	ಸ್ವಯಂಚಾಲನೆ ಯೋಜನೆಯಲ್ಲಿ ಇನ್ನೂ ಘಟ್ಟಗಳಿಲ್ಲ.
 AutomationText.AutomationDryRunRunning	ಯೋಜನೆಯ ಪ್ರಾಯೋಗಿಕ ರನ್ ನಡೆಯುತ್ತಿದೆ.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	ಕ್ಲಿಪ್‌ಬೋರ್ಡ್
 EditWorkspaceText.Content	ವಿಷಯ
 EditWorkspaceText.Home	ಮುಖ್ಯ
 EditWorkspaceText.PageMarker	ಪುಟ ಗುರುತು
+EditWorkspaceText.RibbonFormat	ಫಾರ್ಮ್ಯಾಟಿಂಗ್
+EditWorkspaceText.RibbonOutput	ಔಟ್‌ಪುಟ್
 EditWorkspaceText.RibbonPasteAsPlainText	ಸರಳ ಪಠ್ಯವಾಗಿ ಅಂಟಿಸಿ
 EditWorkspaceText.RibbonPasteSpecial	ವಿಶೇಷವಾಗಿ ಅಂಟಿಸಿ…
 EditWorkspaceText.RibbonFormatPainter	ಫಾರ್ಮ್ಯಾಟ್ ಪೇಂಟರ್
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	ಮೊದಲು…
 EditWorkspaceText.RibbonAfter	ನಂತರ…
 EditWorkspaceText.RibbonParagraphSpacing	ಪ್ಯಾರಾಗ್ರಾಫ್ ಅಂತರ
 EditWorkspaceText.RibbonBlockProperties	ಬ್ಲಾಕ್ ಗುಣಲಕ್ಷಣಗಳು
+EditWorkspaceText.RibbonRestoreDesign	ಮರುಸ್ಥಾಪಿಸಿ
 EditWorkspaceText.RibbonUpdateFromSelection	ಆಯ್ದ ಭಾಗದಿಂದ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ
 EditWorkspaceText.RibbonActiveStyle	ಸಕ್ರಿಯ ಶೈಲಿ
 EditWorkspaceText.RibbonStyleGallery	ಶೈಲಿ ಗ್ಯಾಲರಿ
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ಹೈಲೈಟ್
 ReadingText.RibbonMargins	ಅಂಚುಗಳು
 ReadingText.RibbonNavigation	ನ್ಯಾವಿಗೇಶನ್
 ReadingText.RibbonReading	ಓದುವಿಕೆ
-ReadingText.RibbonReviewMarks	ಪರಿಶೀಲನೆ
+ReadingText.RibbonReviewMarks	ಪರಿಶೀಲನೆ ಗುರುತುಗಳು
 ReadingText.RibbonSourcePages	ಆಕರ ಪುಟಗಳು
 ReadingText.RibbonTextMarks	ಪಠ್ಯ ಗುರುತುಗಳು
 ReadingText.RibbonUnderlineText	ಅಂಡರ್‌ಲೈನ್
@@ -4009,6 +4012,11 @@ RibbonText.Link	ಲಿಂಕ್
 RibbonText.Presentation	ಪ್ರಸ್ತುತಿ
 RibbonText.Proofing	ಪ್ರೂಫಿಂಗ್
 RibbonText.ResizeSourceColumns	ಸೋರ್ಸ್ ಕಾಲಮ್‌ಗಳ ಗಾತ್ರ ಬದಲಾಯಿಸಿ…
+RibbonText.RibbonAllPanels	ಎಲ್ಲಾ ಪ್ಯಾನೆಲ್‌ಗಳು
+RibbonText.RibbonConfiguration	ಸೆಟ್ಟಿಂಗ್‌ಗಳು
+RibbonText.RibbonPanelLayouts	ಪ್ಯಾನೆಲ್ ಲೇಔಟ್‌ಗಳು
+RibbonText.RibbonSemanticStructure	ಅರ್ಥಸೂಚಕ ರಚನೆ
+RibbonText.RibbonWindow	ವಿಂಡೋ
 RibbonText.Ruler	ರೂಲರ್
 RibbonText.Size	ಗಾತ್ರ
 RibbonText.Structure	ರಚನೆ

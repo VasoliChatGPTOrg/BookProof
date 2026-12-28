@@ -220,7 +220,7 @@ AutomationText.AutomationExported	匯出咗 {0} 個階段去 {1}。
 AutomationText.AutomationImported	由 {1} 匯入咗 {0} 個階段。
 AutomationText.AutomationNotImported	{0} 匯入唔到：{1}
 AutomationText.RibbonAutomation	自動化
-AutomationText.RibbonAutomationPlan	計劃
+AutomationText.RibbonAutomationPlan	規則
 AutomationText.RibbonAutomationRun	執行
 AutomationText.AutomationPlanEmpty	自動化計劃仲未有階段。
 AutomationText.AutomationDryRunRunning	計劃試行緊。
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	剪貼簿
 EditWorkspaceText.Content	內容
 EditWorkspaceText.Home	常用
 EditWorkspaceText.PageMarker	頁碼標記
+EditWorkspaceText.RibbonFormat	格式
+EditWorkspaceText.RibbonOutput	輸出
 EditWorkspaceText.RibbonPasteAsPlainText	貼上純文字
 EditWorkspaceText.RibbonPasteSpecial	選擇性貼上…
 EditWorkspaceText.RibbonFormatPainter	複製格式
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	前面…
 EditWorkspaceText.RibbonAfter	後面…
 EditWorkspaceText.RibbonParagraphSpacing	段落間距
 EditWorkspaceText.RibbonBlockProperties	區塊特性
+EditWorkspaceText.RibbonRestoreDesign	還原
 EditWorkspaceText.RibbonUpdateFromSelection	跟選取範圍更新
 EditWorkspaceText.RibbonActiveStyle	使用緊嘅樣式
 EditWorkspaceText.RibbonStyleGallery	樣式庫
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	螢光標示
 ReadingText.RibbonMargins	邊界
 ReadingText.RibbonNavigation	導覽
 ReadingText.RibbonReading	閱讀
-ReadingText.RibbonReviewMarks	審閱
+ReadingText.RibbonReviewMarks	審閱標記
 ReadingText.RibbonSourcePages	來源頁
 ReadingText.RibbonTextMarks	文字標記
 ReadingText.RibbonUnderlineText	底線
@@ -4009,6 +4012,11 @@ RibbonText.Link	連結
 RibbonText.Presentation	顯示方式
 RibbonText.Proofing	校對
 RibbonText.ResizeSourceColumns	調整來源欄闊度…
+RibbonText.RibbonAllPanels	所有面板
+RibbonText.RibbonConfiguration	設定
+RibbonText.RibbonPanelLayouts	面板版面配置
+RibbonText.RibbonSemanticStructure	語意結構
+RibbonText.RibbonWindow	視窗
 RibbonText.Ruler	尺規
 RibbonText.Size	大小
 RibbonText.Structure	結構

@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Etape exportate în {1}: {0}.
 AutomationText.AutomationImported	Etape importate din {1}: {0}.
 AutomationText.AutomationNotImported	{0} nu a fost importat: {1}
 AutomationText.RibbonAutomation	Automatizare
-AutomationText.RibbonAutomationPlan	Plan
+AutomationText.RibbonAutomationPlan	Reguli
 AutomationText.RibbonAutomationRun	Rulare
 AutomationText.AutomationPlanEmpty	Planul de automatizare nu are încă nicio etapă.
 AutomationText.AutomationDryRunRunning	Rularea de probă a planului este în curs.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Clipboard
 EditWorkspaceText.Content	Conținut
 EditWorkspaceText.Home	Pornire
 EditWorkspaceText.PageMarker	Marcator de pagină
+EditWorkspaceText.RibbonFormat	Formatare
+EditWorkspaceText.RibbonOutput	Ieșire
 EditWorkspaceText.RibbonPasteAsPlainText	Lipire ca text simplu
 EditWorkspaceText.RibbonPasteSpecial	Lipire specială…
 EditWorkspaceText.RibbonFormatPainter	Descriptor de formate
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Înainte…
 EditWorkspaceText.RibbonAfter	După…
 EditWorkspaceText.RibbonParagraphSpacing	Spațiere paragrafe
 EditWorkspaceText.RibbonBlockProperties	Proprietăți bloc
+EditWorkspaceText.RibbonRestoreDesign	Restaurare
 EditWorkspaceText.RibbonUpdateFromSelection	Actualizare din selecție
 EditWorkspaceText.RibbonActiveStyle	Stil activ
 EditWorkspaceText.RibbonStyleGallery	Galerie de stiluri
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Evidențiere
 ReadingText.RibbonMargins	Margini
 ReadingText.RibbonNavigation	Navigare
 ReadingText.RibbonReading	Citire
-ReadingText.RibbonReviewMarks	Revizuire
+ReadingText.RibbonReviewMarks	Marcaje de revizuire
 ReadingText.RibbonSourcePages	Pagini-sursă
 ReadingText.RibbonTextMarks	Marcaje în text
 ReadingText.RibbonUnderlineText	Subliniere
@@ -4009,6 +4012,11 @@ RibbonText.Link	Link
 RibbonText.Presentation	Prezentare
 RibbonText.Proofing	Corectură
 RibbonText.ResizeSourceColumns	Redimensionare coloane sursă…
+RibbonText.RibbonAllPanels	Toate panourile
+RibbonText.RibbonConfiguration	Setări
+RibbonText.RibbonPanelLayouts	Aspecte panouri
+RibbonText.RibbonSemanticStructure	Structură semantică
+RibbonText.RibbonWindow	Fereastră
 RibbonText.Ruler	Riglă
 RibbonText.Size	Dimensiune
 RibbonText.Structure	Structură

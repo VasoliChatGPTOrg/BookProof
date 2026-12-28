@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Exportierte Stufen: {0}; Ziel: {1}.
 AutomationText.AutomationImported	Importierte Stufen: {0}; Quelle: {1}.
 AutomationText.AutomationNotImported	{0} wurde nicht importiert: {1}
 AutomationText.RibbonAutomation	Automatisierung
-AutomationText.RibbonAutomationPlan	Plan
+AutomationText.RibbonAutomationPlan	Regeln
 AutomationText.RibbonAutomationRun	Ausführen
 AutomationText.AutomationPlanEmpty	Der Automatisierungsplan enthält noch keine Stufen.
 AutomationText.AutomationDryRunRunning	Der Probelauf des Plans wird ausgeführt.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Zwischenablage
 EditWorkspaceText.Content	Inhalt
 EditWorkspaceText.Home	Start
 EditWorkspaceText.PageMarker	Seitenmarke
+EditWorkspaceText.RibbonFormat	Formatierung
+EditWorkspaceText.RibbonOutput	Ausgabe
 EditWorkspaceText.RibbonPasteAsPlainText	Nur Text einfügen
 EditWorkspaceText.RibbonPasteSpecial	Inhalte einfügen…
 EditWorkspaceText.RibbonFormatPainter	Format übertragen
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Davor…
 EditWorkspaceText.RibbonAfter	Danach…
 EditWorkspaceText.RibbonParagraphSpacing	Absatzabstand
 EditWorkspaceText.RibbonBlockProperties	Blockeigenschaften
+EditWorkspaceText.RibbonRestoreDesign	Wiederherstellen
 EditWorkspaceText.RibbonUpdateFromSelection	Aus Auswahl aktualisieren
 EditWorkspaceText.RibbonActiveStyle	Aktives Format
 EditWorkspaceText.RibbonStyleGallery	Formatkatalog
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Markierung
 ReadingText.RibbonMargins	Ränder
 ReadingText.RibbonNavigation	Navigation
 ReadingText.RibbonReading	Lesen
-ReadingText.RibbonReviewMarks	Prüfen
+ReadingText.RibbonReviewMarks	Prüfmarkierungen
 ReadingText.RibbonSourcePages	Quellseiten
 ReadingText.RibbonTextMarks	Textmarkierungen
 ReadingText.RibbonUnderlineText	Unterstrichen
@@ -4009,6 +4012,11 @@ RibbonText.Link	Link
 RibbonText.Presentation	Darstellung
 RibbonText.Proofing	Textprüfung
 RibbonText.ResizeSourceColumns	Breite der Quellspalten ändern…
+RibbonText.RibbonAllPanels	Alle Bedienfelder
+RibbonText.RibbonConfiguration	Einstellungen
+RibbonText.RibbonPanelLayouts	Bedienfeldlayouts
+RibbonText.RibbonSemanticStructure	Semantische Struktur
+RibbonText.RibbonWindow	Fenster
 RibbonText.Ruler	Lineal
 RibbonText.Size	Größe
 RibbonText.Structure	Struktur

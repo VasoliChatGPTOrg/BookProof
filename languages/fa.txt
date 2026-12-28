@@ -220,7 +220,7 @@ AutomationText.AutomationExported	⁨{0}⁩ مرحله به ⁨{1}⁩ صادر �
 AutomationText.AutomationImported	⁨{0}⁩ مرحله از ⁨{1}⁩ وارد شد.
 AutomationText.AutomationNotImported	⁨{0}⁩ وارد نشد: ⁨{1}⁩
 AutomationText.RibbonAutomation	خودکارسازی
-AutomationText.RibbonAutomationPlan	برنامه
+AutomationText.RibbonAutomationPlan	قاعده‌ها
 AutomationText.RibbonAutomationRun	اجرا
 AutomationText.AutomationPlanEmpty	برنامهٔ خودکارسازی هنوز مرحله‌ای ندارد.
 AutomationText.AutomationDryRunRunning	اجرای آزمایشی برنامه در جریان است.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	کلیپ‌بورد
 EditWorkspaceText.Content	محتوا
 EditWorkspaceText.Home	خانه
 EditWorkspaceText.PageMarker	نشانگر صفحه
+EditWorkspaceText.RibbonFormat	قالب‌بندی
+EditWorkspaceText.RibbonOutput	خروجی
 EditWorkspaceText.RibbonPasteAsPlainText	چسباندن به صورت متن ساده
 EditWorkspaceText.RibbonPasteSpecial	چسباندن ویژه…
 EditWorkspaceText.RibbonFormatPainter	قلم‌موی قالب‌بندی
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	قبل…
 EditWorkspaceText.RibbonAfter	بعد…
 EditWorkspaceText.RibbonParagraphSpacing	فاصلهٔ پاراگراف‌ها
 EditWorkspaceText.RibbonBlockProperties	ویژگی‌های بلوک
+EditWorkspaceText.RibbonRestoreDesign	بازیابی
 EditWorkspaceText.RibbonUpdateFromSelection	به‌روزرسانی از انتخاب
 EditWorkspaceText.RibbonActiveStyle	سبک فعال
 EditWorkspaceText.RibbonStyleGallery	گالری سبک‌ها
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	برجسته‌سازی
 ReadingText.RibbonMargins	حاشیه‌ها
 ReadingText.RibbonNavigation	پیمایش
 ReadingText.RibbonReading	خواندن
-ReadingText.RibbonReviewMarks	بازبینی
+ReadingText.RibbonReviewMarks	نشانه‌های بازبینی
 ReadingText.RibbonSourcePages	صفحه‌های مأخذ
 ReadingText.RibbonTextMarks	نشانه‌های متن
 ReadingText.RibbonUnderlineText	زیرخط
@@ -4009,6 +4012,11 @@ RibbonText.Link	پیوند
 RibbonText.Presentation	ظاهر
 RibbonText.Proofing	نمونه‌خوانی
 RibbonText.ResizeSourceColumns	تغییر اندازهٔ ستون‌های متن…
+RibbonText.RibbonAllPanels	همهٔ پنل‌ها
+RibbonText.RibbonConfiguration	تنظیمات
+RibbonText.RibbonPanelLayouts	چیدمان‌های پنل
+RibbonText.RibbonSemanticStructure	ساختار معنایی
+RibbonText.RibbonWindow	پنجره
 RibbonText.Ruler	خط‌کش
 RibbonText.Size	اندازه
 RibbonText.Structure	ساختار

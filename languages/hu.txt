@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{0} fázis exportálva ide: {1}.
 AutomationText.AutomationImported	{0} fázis importálva innen: {1}.
 AutomationText.AutomationNotImported	{0} importálása nem sikerült: {1}
 AutomationText.RibbonAutomation	Automatizálás
-AutomationText.RibbonAutomationPlan	Terv
+AutomationText.RibbonAutomationPlan	Szabályok
 AutomationText.RibbonAutomationRun	Futtatás
 AutomationText.AutomationPlanEmpty	Az automatizálási tervnek még nincsenek fázisai.
 AutomationText.AutomationDryRunRunning	A terv próbafuttatása folyamatban van.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Vágólap
 EditWorkspaceText.Content	Tartalom
 EditWorkspaceText.Home	Kezdőlap
 EditWorkspaceText.PageMarker	Oldaljelölő
+EditWorkspaceText.RibbonFormat	Formázás
+EditWorkspaceText.RibbonOutput	Kimenet
 EditWorkspaceText.RibbonPasteAsPlainText	Egyszerű szöveg beillesztése
 EditWorkspaceText.RibbonPasteSpecial	Irányított beillesztés…
 EditWorkspaceText.RibbonFormatPainter	Formátummásoló
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Előtte…
 EditWorkspaceText.RibbonAfter	Utána…
 EditWorkspaceText.RibbonParagraphSpacing	Bekezdésköz
 EditWorkspaceText.RibbonBlockProperties	Blokk tulajdonságai
+EditWorkspaceText.RibbonRestoreDesign	Visszaállítás
 EditWorkspaceText.RibbonUpdateFromSelection	Frissítés a kijelölésből
 EditWorkspaceText.RibbonActiveStyle	Aktív stílus
 EditWorkspaceText.RibbonStyleGallery	Stílusgyűjtemény
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Kiemelés
 ReadingText.RibbonMargins	Margók
 ReadingText.RibbonNavigation	Navigáció
 ReadingText.RibbonReading	Olvasás
-ReadingText.RibbonReviewMarks	Átnézés
+ReadingText.RibbonReviewMarks	Korrektúrajelek
 ReadingText.RibbonSourcePages	Forrásoldalak
 ReadingText.RibbonTextMarks	Szövegjelölések
 ReadingText.RibbonUnderlineText	Aláhúzás
@@ -4009,6 +4012,11 @@ RibbonText.Link	Link
 RibbonText.Presentation	Megjelenítés
 RibbonText.Proofing	Nyelvi ellenőrzés
 RibbonText.ResizeSourceColumns	Forrásoszlopok átméretezése…
+RibbonText.RibbonAllPanels	Összes panel
+RibbonText.RibbonConfiguration	Beállítások
+RibbonText.RibbonPanelLayouts	Panelelrendezések
+RibbonText.RibbonSemanticStructure	Szemantikai szerkezet
+RibbonText.RibbonWindow	Ablak
 RibbonText.Ruler	Vonalzó
 RibbonText.Size	Méret
 RibbonText.Structure	Szerkezet

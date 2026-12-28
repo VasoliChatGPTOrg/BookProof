@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Exporterade etapper: {0}, till {1}.
 AutomationText.AutomationImported	Importerade etapper: {0}, från {1}.
 AutomationText.AutomationNotImported	{0} importerades inte: {1}
 AutomationText.RibbonAutomation	Automatisering
-AutomationText.RibbonAutomationPlan	Plan
+AutomationText.RibbonAutomationPlan	Regler
 AutomationText.RibbonAutomationRun	Kör
 AutomationText.AutomationPlanEmpty	Automatiseringsplanen har inga etapper ännu.
 AutomationText.AutomationDryRunRunning	Testkörningen av planen pågår.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Urklipp
 EditWorkspaceText.Content	Innehåll
 EditWorkspaceText.Home	Start
 EditWorkspaceText.PageMarker	Sidmärke
+EditWorkspaceText.RibbonFormat	Formatering
+EditWorkspaceText.RibbonOutput	Utdata
 EditWorkspaceText.RibbonPasteAsPlainText	Klistra in som oformaterad text
 EditWorkspaceText.RibbonPasteSpecial	Klistra in special…
 EditWorkspaceText.RibbonFormatPainter	Hämta format
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Före…
 EditWorkspaceText.RibbonAfter	Efter…
 EditWorkspaceText.RibbonParagraphSpacing	Styckeavstånd
 EditWorkspaceText.RibbonBlockProperties	Blockegenskaper
+EditWorkspaceText.RibbonRestoreDesign	Återställ
 EditWorkspaceText.RibbonUpdateFromSelection	Uppdatera från markering
 EditWorkspaceText.RibbonActiveStyle	Aktiv stil
 EditWorkspaceText.RibbonStyleGallery	Stilgalleri
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Överstrykning
 ReadingText.RibbonMargins	Marginaler
 ReadingText.RibbonNavigation	Navigering
 ReadingText.RibbonReading	Läsning
-ReadingText.RibbonReviewMarks	Granskning
+ReadingText.RibbonReviewMarks	Granskningsmarkeringar
 ReadingText.RibbonSourcePages	Källsidor
 ReadingText.RibbonTextMarks	Textmarkeringar
 ReadingText.RibbonUnderlineText	Understruken
@@ -4009,6 +4012,11 @@ RibbonText.Link	Länk
 RibbonText.Presentation	Presentation
 RibbonText.Proofing	Korrektur
 RibbonText.ResizeSourceColumns	Ändra källkolumnernas bredd…
+RibbonText.RibbonAllPanels	Alla paneler
+RibbonText.RibbonConfiguration	Inställningar
+RibbonText.RibbonPanelLayouts	Panellayouter
+RibbonText.RibbonSemanticStructure	Semantisk struktur
+RibbonText.RibbonWindow	Fönster
 RibbonText.Ruler	Linjal
 RibbonText.Size	Storlek
 RibbonText.Structure	Struktur

@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Nīhaṭāni pabbāni: {0}; lakkhaṃ: {1}.
 AutomationText.AutomationImported	Ānītāni pabbāni: {0}; pabhavo: {1}.
 AutomationText.AutomationNotImported	{0} na ānītaṃ: {1}
 AutomationText.RibbonAutomation	Sayaṃpavatti
-AutomationText.RibbonAutomationPlan	Kammakkamo
+AutomationText.RibbonAutomationPlan	Vidhī
 AutomationText.RibbonAutomationRun	Pavattehi
 AutomationText.AutomationPlanEmpty	Sayaṃpavattiyā kammakkame pabbāni na tāva santi.
 AutomationText.AutomationDryRunRunning	Kammakkamassa vīmaṃsā pavattati.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Paṭilipiphalakaṃ
 EditWorkspaceText.Content	Antogataṃ
 EditWorkspaceText.Home	Ādi
 EditWorkspaceText.PageMarker	Piṭṭhasaññāṇaṃ
+EditWorkspaceText.RibbonFormat	Saṇṭhapanaṃ
+EditWorkspaceText.RibbonOutput	Nipphatti
 EditWorkspaceText.RibbonPasteAsPlainText	Suddhapāṭhaṃ allīyāpehi
 EditWorkspaceText.RibbonPasteSpecial	Visesena allīyāpehi…
 EditWorkspaceText.RibbonFormatPainter	Rītilepanī
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Purato…
 EditWorkspaceText.RibbonAfter	Pacchato…
 EditWorkspaceText.RibbonParagraphSpacing	Khaṇḍikantaraṃ
 EditWorkspaceText.RibbonBlockProperties	Piṇḍaguṇā
+EditWorkspaceText.RibbonRestoreDesign	Puna ṭhapehi
 EditWorkspaceText.RibbonUpdateFromSelection	Uccinitato navīkarohi
 EditWorkspaceText.RibbonActiveStyle	Vattamānā rīti
 EditWorkspaceText.RibbonStyleGallery	Rītisālā
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Vaṇṇalepo
 ReadingText.RibbonMargins	Pariyantā
 ReadingText.RibbonNavigation	Gamanaṃ
 ReadingText.RibbonReading	Paṭhanaṃ
-ReadingText.RibbonReviewMarks	Upaparikkhā
+ReadingText.RibbonReviewMarks	Upaparikkhāsaññāṇāni
 ReadingText.RibbonSourcePages	Pabhavapiṭṭhāni
 ReadingText.RibbonTextMarks	Pāṭhasaññāṇāni
 ReadingText.RibbonUnderlineText	Heṭṭhārekhā
@@ -4009,6 +4012,11 @@ RibbonText.Link	Sambandho
 RibbonText.Presentation	Dassanākāro
 RibbonText.Proofing	Bhāsāsodhanaṃ
 RibbonText.ResizeSourceColumns	Pabhavathambhaparimāṇaṃ parivattehi…
+RibbonText.RibbonAllPanels	Sabbāni phalakāni
+RibbonText.RibbonConfiguration	Vavatthā
+RibbonText.RibbonPanelLayouts	Phalakasannivesā
+RibbonText.RibbonSemanticStructure	Atthasaṇṭhānaṃ
+RibbonText.RibbonWindow	Vātapānaṃ
 RibbonText.Ruler	Mānadaṇḍo
 RibbonText.Size	Parimāṇaṃ
 RibbonText.Structure	Saṇṭhānaṃ

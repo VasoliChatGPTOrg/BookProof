@@ -220,7 +220,7 @@ AutomationText.AutomationExported	ส่งออก {0} ขั้นตอน�
 AutomationText.AutomationImported	นำเข้า {0} ขั้นตอนจาก {1} แล้ว
 AutomationText.AutomationNotImported	ไม่ได้นำเข้า {0}: {1}
 AutomationText.RibbonAutomation	การทำงานอัตโนมัติ
-AutomationText.RibbonAutomationPlan	แผน
+AutomationText.RibbonAutomationPlan	กฎ
 AutomationText.RibbonAutomationRun	เรียกใช้
 AutomationText.AutomationPlanEmpty	แผนการทำงานอัตโนมัติยังไม่มีขั้นตอน
 AutomationText.AutomationDryRunRunning	กำลังทดลองเรียกใช้แผน
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	คลิปบอร์ด
 EditWorkspaceText.Content	เนื้อหา
 EditWorkspaceText.Home	หน้าแรก
 EditWorkspaceText.PageMarker	เครื่องหมายหน้า
+EditWorkspaceText.RibbonFormat	การจัดรูปแบบ
+EditWorkspaceText.RibbonOutput	เอาต์พุต
 EditWorkspaceText.RibbonPasteAsPlainText	วางเป็นข้อความธรรมดา
 EditWorkspaceText.RibbonPasteSpecial	วางแบบพิเศษ…
 EditWorkspaceText.RibbonFormatPainter	ตัวคัดวางรูปแบบ
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	ก่อน…
 EditWorkspaceText.RibbonAfter	หลัง…
 EditWorkspaceText.RibbonParagraphSpacing	ระยะห่างย่อหน้า
 EditWorkspaceText.RibbonBlockProperties	คุณสมบัติบล็อก
+EditWorkspaceText.RibbonRestoreDesign	คืนค่า
 EditWorkspaceText.RibbonUpdateFromSelection	อัปเดตจากส่วนที่เลือก
 EditWorkspaceText.RibbonActiveStyle	สไตล์ที่ใช้งานอยู่
 EditWorkspaceText.RibbonStyleGallery	แกลเลอรีสไตล์
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ไฮไลต์
 ReadingText.RibbonMargins	ระยะขอบ
 ReadingText.RibbonNavigation	การนำทาง
 ReadingText.RibbonReading	การอ่าน
-ReadingText.RibbonReviewMarks	ตรวจทาน
+ReadingText.RibbonReviewMarks	เครื่องหมายตรวจทาน
 ReadingText.RibbonSourcePages	หน้าฉบับพิมพ์
 ReadingText.RibbonTextMarks	เครื่องหมายข้อความ
 ReadingText.RibbonUnderlineText	ขีดเส้นใต้
@@ -4009,6 +4012,11 @@ RibbonText.Link	ลิงก์
 RibbonText.Presentation	การแสดงผล
 RibbonText.Proofing	การพิสูจน์อักษร
 RibbonText.ResizeSourceColumns	ปรับขนาดคอลัมน์แหล่งข้อมูล…
+RibbonText.RibbonAllPanels	แผงทั้งหมด
+RibbonText.RibbonConfiguration	การตั้งค่า
+RibbonText.RibbonPanelLayouts	เค้าโครงแผง
+RibbonText.RibbonSemanticStructure	โครงสร้างเชิงความหมาย
+RibbonText.RibbonWindow	หน้าต่าง
 RibbonText.Ruler	ไม้บรรทัด
 RibbonText.Size	ขนาด
 RibbonText.Structure	โครงสร้าง

@@ -220,7 +220,7 @@ AutomationText.AutomationExported	We don export {0} stage go {1}.
 AutomationText.AutomationImported	We don import {0} stage from {1}.
 AutomationText.AutomationNotImported	We no import {0}: {1}
 AutomationText.RibbonAutomation	Automatic work
-AutomationText.RibbonAutomationPlan	Plan
+AutomationText.RibbonAutomationPlan	Rule dem
 AutomationText.RibbonAutomationRun	Run am
 AutomationText.AutomationPlanEmpty	Di plan for automatic work neva get any stage.
 AutomationText.AutomationDryRunRunning	Di test run of di plan dey go on.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Clipboard
 EditWorkspaceText.Content	Content
 EditWorkspaceText.Home	Home
 EditWorkspaceText.PageMarker	Page marker
+EditWorkspaceText.RibbonFormat	Formatting
+EditWorkspaceText.RibbonOutput	Output
 EditWorkspaceText.RibbonPasteAsPlainText	Paste only di text
 EditWorkspaceText.RibbonPasteSpecial	Special paste…
 EditWorkspaceText.RibbonFormatPainter	Copy formatting
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Bifor…
 EditWorkspaceText.RibbonAfter	Afta…
 EditWorkspaceText.RibbonParagraphSpacing	Space for paragraph
 EditWorkspaceText.RibbonBlockProperties	Block property dem
+EditWorkspaceText.RibbonRestoreDesign	Bring am back
 EditWorkspaceText.RibbonUpdateFromSelection	Update from wetin you select
 EditWorkspaceText.RibbonActiveStyle	Style wey dey active
 EditWorkspaceText.RibbonStyleGallery	Gallery of style
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Highlight
 ReadingText.RibbonMargins	Margin dem
 ReadingText.RibbonNavigation	Waka for book
 ReadingText.RibbonReading	Read book
-ReadingText.RibbonReviewMarks	Review am
+ReadingText.RibbonReviewMarks	Mark for review
 ReadingText.RibbonSourcePages	Source page dem
 ReadingText.RibbonTextMarks	Mark for text
 ReadingText.RibbonUnderlineText	Underline
@@ -4009,6 +4012,11 @@ RibbonText.Link	Link
 RibbonText.Presentation	How e dey show
 RibbonText.Proofing	Text check
 RibbonText.ResizeSourceColumns	Change size of source column dem…
+RibbonText.RibbonAllPanels	All di panel dem
+RibbonText.RibbonConfiguration	Setting dem
+RibbonText.RibbonPanelLayouts	Panel layout dem
+RibbonText.RibbonSemanticStructure	Structure by meaning
+RibbonText.RibbonWindow	Window
 RibbonText.Ruler	Ruler
 RibbonText.Size	Size
 RibbonText.Structure	Structure

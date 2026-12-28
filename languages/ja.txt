@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{0}個のステージを「{1}」にエクス�
 AutomationText.AutomationImported	「{1}」から{0}個のステージをインポートしました。
 AutomationText.AutomationNotImported	「{0}」をインポートできませんでした：{1}
 AutomationText.RibbonAutomation	自動化
-AutomationText.RibbonAutomationPlan	プラン
+AutomationText.RibbonAutomationPlan	ルール
 AutomationText.RibbonAutomationRun	実行
 AutomationText.AutomationPlanEmpty	自動化プランにはまだステージがありません。
 AutomationText.AutomationDryRunRunning	プランを試行しています。
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	クリップボード
 EditWorkspaceText.Content	内容
 EditWorkspaceText.Home	ホーム
 EditWorkspaceText.PageMarker	ページマーカー
+EditWorkspaceText.RibbonFormat	書式
+EditWorkspaceText.RibbonOutput	出力
 EditWorkspaceText.RibbonPasteAsPlainText	プレーンテキストとして貼り付け
 EditWorkspaceText.RibbonPasteSpecial	形式を選択して貼り付け…
 EditWorkspaceText.RibbonFormatPainter	書式のコピー／貼り付け
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	前…
 EditWorkspaceText.RibbonAfter	後…
 EditWorkspaceText.RibbonParagraphSpacing	段落の間隔
 EditWorkspaceText.RibbonBlockProperties	ブロックのプロパティ
+EditWorkspaceText.RibbonRestoreDesign	復元
 EditWorkspaceText.RibbonUpdateFromSelection	選択範囲から更新
 EditWorkspaceText.RibbonActiveStyle	現在のスタイル
 EditWorkspaceText.RibbonStyleGallery	スタイルギャラリー
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ハイライト
 ReadingText.RibbonMargins	余白
 ReadingText.RibbonNavigation	ナビゲーション
 ReadingText.RibbonReading	閲覧
-ReadingText.RibbonReviewMarks	校閲
+ReadingText.RibbonReviewMarks	校閲マーク
 ReadingText.RibbonSourcePages	原典ページ
 ReadingText.RibbonTextMarks	テキストのマーク
 ReadingText.RibbonUnderlineText	下線
@@ -4009,6 +4012,11 @@ RibbonText.Link	リンク
 RibbonText.Presentation	表示形式
 RibbonText.Proofing	校正
 RibbonText.ResizeSourceColumns	ソースの列幅を変更…
+RibbonText.RibbonAllPanels	すべてのパネル
+RibbonText.RibbonConfiguration	設定
+RibbonText.RibbonPanelLayouts	パネルのレイアウト
+RibbonText.RibbonSemanticStructure	意味構造
+RibbonText.RibbonWindow	ウィンドウ
 RibbonText.Ruler	ルーラー
 RibbonText.Size	サイズ
 RibbonText.Structure	構造

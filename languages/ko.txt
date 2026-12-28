@@ -220,7 +220,7 @@ AutomationText.AutomationExported	단계 {0}개를 {1}(으)로 내보냈습니�
 AutomationText.AutomationImported	{1}에서 단계 {0}개를 가져왔습니다.
 AutomationText.AutomationNotImported	{0}을(를) 가져오지 못했습니다: {1}
 AutomationText.RibbonAutomation	자동화
-AutomationText.RibbonAutomationPlan	계획
+AutomationText.RibbonAutomationPlan	규칙
 AutomationText.RibbonAutomationRun	실행
 AutomationText.AutomationPlanEmpty	자동화 계획에 아직 단계가 없습니다.
 AutomationText.AutomationDryRunRunning	계획의 모의 실행이 진행 중입니다.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	클립보드
 EditWorkspaceText.Content	내용
 EditWorkspaceText.Home	홈
 EditWorkspaceText.PageMarker	페이지 표식
+EditWorkspaceText.RibbonFormat	서식
+EditWorkspaceText.RibbonOutput	출력
 EditWorkspaceText.RibbonPasteAsPlainText	일반 텍스트로 붙여넣기
 EditWorkspaceText.RibbonPasteSpecial	선택하여 붙여넣기…
 EditWorkspaceText.RibbonFormatPainter	서식 복사
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	앞…
 EditWorkspaceText.RibbonAfter	뒤…
 EditWorkspaceText.RibbonParagraphSpacing	단락 간격
 EditWorkspaceText.RibbonBlockProperties	블록 속성
+EditWorkspaceText.RibbonRestoreDesign	복원
 EditWorkspaceText.RibbonUpdateFromSelection	선택 영역으로 업데이트
 EditWorkspaceText.RibbonActiveStyle	활성 스타일
 EditWorkspaceText.RibbonStyleGallery	스타일 갤러리
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	강조 표시
 ReadingText.RibbonMargins	여백
 ReadingText.RibbonNavigation	탐색
 ReadingText.RibbonReading	읽기
-ReadingText.RibbonReviewMarks	검토
+ReadingText.RibbonReviewMarks	검토 표시
 ReadingText.RibbonSourcePages	원전 페이지
 ReadingText.RibbonTextMarks	텍스트 표시
 ReadingText.RibbonUnderlineText	밑줄
@@ -4009,6 +4012,11 @@ RibbonText.Link	링크
 RibbonText.Presentation	표시 방식
 RibbonText.Proofing	언어 교정
 RibbonText.ResizeSourceColumns	소스 열 크기 조정…
+RibbonText.RibbonAllPanels	모든 패널
+RibbonText.RibbonConfiguration	설정
+RibbonText.RibbonPanelLayouts	패널 레이아웃
+RibbonText.RibbonSemanticStructure	의미 구조
+RibbonText.RibbonWindow	창
 RibbonText.Ruler	눈금자
 RibbonText.Size	크기
 RibbonText.Structure	구조

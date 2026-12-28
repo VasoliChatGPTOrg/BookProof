@@ -220,7 +220,7 @@ AutomationText.AutomationExported	ექსპორტირებულია 
 AutomationText.AutomationImported	იმპორტირებულია {0} ეტაპი, წყარო: {1}.
 AutomationText.AutomationNotImported	{0} — იმპორტი ვერ მოხერხდა: {1}
 AutomationText.RibbonAutomation	ავტომატიზაცია
-AutomationText.RibbonAutomationPlan	გეგმა
+AutomationText.RibbonAutomationPlan	წესები
 AutomationText.RibbonAutomationRun	გაშვება
 AutomationText.AutomationPlanEmpty	ავტომატიზაციის გეგმას ეტაპები ჯერ არ აქვს.
 AutomationText.AutomationDryRunRunning	მიმდინარეობს გეგმის საცდელი გაშვება.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	გაცვლის ბუფერი
 EditWorkspaceText.Content	შიგთავსი
 EditWorkspaceText.Home	მთავარი
 EditWorkspaceText.PageMarker	გვერდის ნიშნული
+EditWorkspaceText.RibbonFormat	ფორმატირება
+EditWorkspaceText.RibbonOutput	გამოტანა
 EditWorkspaceText.RibbonPasteAsPlainText	უბრალო ტექსტად ჩასმა
 EditWorkspaceText.RibbonPasteSpecial	სპეციალური ჩასმა…
 EditWorkspaceText.RibbonFormatPainter	ფორმატის კოპირება
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	წინ…
 EditWorkspaceText.RibbonAfter	შემდეგ…
 EditWorkspaceText.RibbonParagraphSpacing	აბზაცების დაშორება
 EditWorkspaceText.RibbonBlockProperties	ბლოკის თვისებები
+EditWorkspaceText.RibbonRestoreDesign	აღდგენა
 EditWorkspaceText.RibbonUpdateFromSelection	მონიშნულით განახლება
 EditWorkspaceText.RibbonActiveStyle	აქტიური სტილი
 EditWorkspaceText.RibbonStyleGallery	სტილების გალერეა
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	გამოკვეთა
 ReadingText.RibbonMargins	არშიები
 ReadingText.RibbonNavigation	ნავიგაცია
 ReadingText.RibbonReading	კითხვა
-ReadingText.RibbonReviewMarks	განხილვა
+ReadingText.RibbonReviewMarks	განხილვის ნიშნები
 ReadingText.RibbonSourcePages	წყაროს გვერდები
 ReadingText.RibbonTextMarks	ტექსტის ნიშნები
 ReadingText.RibbonUnderlineText	ხაზგასმა
@@ -4009,6 +4012,11 @@ RibbonText.Link	ბმული
 RibbonText.Presentation	წარმოდგენა
 RibbonText.Proofing	კორექტურა
 RibbonText.ResizeSourceColumns	წყაროს სვეტების ზომის შეცვლა…
+RibbonText.RibbonAllPanels	ყველა პანელი
+RibbonText.RibbonConfiguration	პარამეტრები
+RibbonText.RibbonPanelLayouts	პანელების განლაგებები
+RibbonText.RibbonSemanticStructure	სემანტიკური სტრუქტურა
+RibbonText.RibbonWindow	ფანჯარა
 RibbonText.Ruler	სახაზავი
 RibbonText.Size	ზომა
 RibbonText.Structure	სტრუქტურა

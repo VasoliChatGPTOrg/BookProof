@@ -220,7 +220,7 @@ AutomationText.AutomationExported	المراحل اللي اتصدّرت: ⁨{0}
 AutomationText.AutomationImported	المراحل اللي استوردناها: ⁨{0}⁩، من ⁨{1}⁩.
 AutomationText.AutomationNotImported	⁨{0}⁩ ما اتستوردش: ⁨{1}⁩
 AutomationText.RibbonAutomation	الأتمتة
-AutomationText.RibbonAutomationPlan	الخطة
+AutomationText.RibbonAutomationPlan	القواعد
 AutomationText.RibbonAutomationRun	شغّل
 AutomationText.AutomationPlanEmpty	خطة الأتمتة لسه مافيهاش مراحل.
 AutomationText.AutomationDryRunRunning	تجربة الخطة شغالة دلوقتي.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	الحافظة
 EditWorkspaceText.Content	المحتوى
 EditWorkspaceText.Home	الرئيسية
 EditWorkspaceText.PageMarker	علامة صفحة
+EditWorkspaceText.RibbonFormat	التنسيق
+EditWorkspaceText.RibbonOutput	الناتج
 EditWorkspaceText.RibbonPasteAsPlainText	الزق كنص عادي
 EditWorkspaceText.RibbonPasteSpecial	الزق مخصوص…
 EditWorkspaceText.RibbonFormatPainter	ناسخ التنسيق
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	قبل…
 EditWorkspaceText.RibbonAfter	بعد…
 EditWorkspaceText.RibbonParagraphSpacing	مسافات الفقرات
 EditWorkspaceText.RibbonBlockProperties	خصائص البلوك
+EditWorkspaceText.RibbonRestoreDesign	رجّع
 EditWorkspaceText.RibbonUpdateFromSelection	حدّث من التحديد
 EditWorkspaceText.RibbonActiveStyle	الستايل الشغال
 EditWorkspaceText.RibbonStyleGallery	معرض الستايلات
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ظلّل
 ReadingText.RibbonMargins	الهوامش
 ReadingText.RibbonNavigation	التنقل
 ReadingText.RibbonReading	القراية
-ReadingText.RibbonReviewMarks	المراجعة
+ReadingText.RibbonReviewMarks	علامات المراجعة
 ReadingText.RibbonSourcePages	صفحات المصدر
 ReadingText.RibbonTextMarks	علامات النص
 ReadingText.RibbonUnderlineText	تحته خط
@@ -4009,6 +4012,11 @@ RibbonText.Link	لينك
 RibbonText.Presentation	طريقة العرض
 RibbonText.Proofing	التدقيق
 RibbonText.ResizeSourceColumns	غيّر حجم أعمدة المصدر…
+RibbonText.RibbonAllPanels	كل اللوحات
+RibbonText.RibbonConfiguration	الإعدادات
+RibbonText.RibbonPanelLayouts	توضيبات اللوحات
+RibbonText.RibbonSemanticStructure	البنية الدلالية
+RibbonText.RibbonWindow	الشباك
 RibbonText.Ruler	المسطرة
 RibbonText.Size	الحجم
 RibbonText.Structure	البنية

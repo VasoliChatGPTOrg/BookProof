@@ -220,7 +220,7 @@ AutomationText.AutomationExported	ܕܪ̈ܓܐ ܕܐܬܬܦܩܘ: ⁨{0}⁩، ܠܘܬ 
 AutomationText.AutomationImported	ܕܪ̈ܓܐ ܕܐܬܬܥܠܘ: ⁨{0}⁩، ܡܢ ⁨{1}⁩.
 AutomationText.AutomationNotImported	⁨{0}⁩ ܠܐ ܐܬܬܥܠ: ⁨{1}⁩
 AutomationText.RibbonAutomation	ܐܘܛܘܡܛܝܘܬܐ
-AutomationText.RibbonAutomationPlan	ܡܚܫܒܬܐ
+AutomationText.RibbonAutomationPlan	ܩܢܘ̈ܢܐ
 AutomationText.RibbonAutomationRun	ܐܪܗܛ
 AutomationText.AutomationPlanEmpty	ܠܝܬ ܥܕܟܝܠ ܕܪ̈ܓܐ ܒܡܚܫܒܬܐ ܕܐܘܛܘܡܛܝܘܬܐ.
 AutomationText.AutomationDryRunRunning	ܢܣܝܢܐ ܕܡܚܫܒܬܐ ܪܗܛ.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	ܐܘܨܪܐ ܙܒܢܝܐ
 EditWorkspaceText.Content	ܡܠܘܐܐ
 EditWorkspaceText.Home	ܫܘܪܝܐ
 EditWorkspaceText.PageMarker	ܢܝܫܐ ܕܕܦܐ
+EditWorkspaceText.RibbonFormat	ܨܘܒܬܐ
+EditWorkspaceText.RibbonOutput	ܡܦܩܐ
 EditWorkspaceText.RibbonPasteAsPlainText	ܐܕܒܩ ܟܬܝܒܬܐ ܦܫܝܛܬܐ
 EditWorkspaceText.RibbonPasteSpecial	ܐܕܒܩ ܕܝܠܢܐܝܬ…
 EditWorkspaceText.RibbonFormatPainter	ܡܥܬܩܢܐ ܕܨܘܒܬܐ
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	ܩܕܡ…
 EditWorkspaceText.RibbonAfter	ܒܬܪ…
 EditWorkspaceText.RibbonParagraphSpacing	ܪܘܚܬܐ ܕܦܪܓܪ̈ܦܐ
 EditWorkspaceText.RibbonBlockProperties	ܕܝܠܝ̈ܬܐ ܕܓܘܫܡܐ
+EditWorkspaceText.RibbonRestoreDesign	ܐܦܢܐ
 EditWorkspaceText.RibbonUpdateFromSelection	ܚܕܬ ܡܢ ܓܒܝܬܐ
 EditWorkspaceText.RibbonActiveStyle	ܙܢܐ ܗܫܝܐ
 EditWorkspaceText.RibbonStyleGallery	ܒܝܬ ܬܚܘܝܬܐ ܕܙܢܝ̈ܐ
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ܨܒܘܥ
 ReadingText.RibbonMargins	ܟܢܦ̈ܐ
 ReadingText.RibbonNavigation	ܕܘܒܪܐ
 ReadingText.RibbonReading	ܩܪܝܢܐ
-ReadingText.RibbonReviewMarks	ܒܘܩܝܐ
+ReadingText.RibbonReviewMarks	ܢܝܫ̈ܐ ܕܒܘܩܝܐ
 ReadingText.RibbonSourcePages	ܕ̈ܦܐ ܕܡܒܘܥܐ
 ReadingText.RibbonTextMarks	ܢܝܫ̈ܐ ܕܟܬܝܒܬܐ
 ReadingText.RibbonUnderlineText	ܣܪܛܐ ܬܚܬܝܐ
@@ -4009,6 +4012,11 @@ RibbonText.Link	ܐܣܘܪܐ
 RibbonText.Presentation	ܚܘܘܝܐ
 RibbonText.Proofing	ܒܘܚܢܐ ܕܠܫܢܐ
 RibbonText.ResizeSourceColumns	ܫܚܠܦ ܦܬܝܐ ܕܥܡܘܕ̈ܐ ܕܡܒܘ̈ܥܐ…
+RibbonText.RibbonAllPanels	ܟܠ ܠܘ̈ܚܐ
+RibbonText.RibbonConfiguration	ܩܘܝ̈ܡܐ
+RibbonText.RibbonPanelLayouts	ܛܘܟܣ̈ܐ ܕܠܘ̈ܚܐ
+RibbonText.RibbonSemanticStructure	ܒܢܝܢܐ ܕܣܘܟܠܐ
+RibbonText.RibbonWindow	ܟܘܬܐ
 RibbonText.Ruler	ܣܪܓܕܐ
 RibbonText.Size	ܡܫܘܚܬܐ
 RibbonText.Structure	ܒܢܝܢܐ

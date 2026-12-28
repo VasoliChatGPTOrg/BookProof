@@ -220,7 +220,7 @@ AutomationText.AutomationExported	ĝiri₃-gub ba-e₃: {0}, {1}-še₃.
 AutomationText.AutomationImported	ĝiri₃-gub ba-ku₄: {0}, {1}-ta.
 AutomationText.AutomationNotImported	{0} la-ba-ku₄: {1}
 AutomationText.RibbonAutomation	kiĝ₂-ni₂-ba
-AutomationText.RibbonAutomationPlan	ĝeš-ḫur
+AutomationText.RibbonAutomationPlan	ĝarza
 AutomationText.RibbonAutomationRun	kiĝ₂ ak-ab
 AutomationText.AutomationPlanEmpty	ĝeš-ḫur kiĝ₂-ni₂-ba-ka ĝiri₃-gub en-na-bi-še₃ nu-ĝal₂.
 AutomationText.AutomationDryRunRunning	kiĝ₂ nu-gen₆-na ĝeš-ḫur-ra ib₂-ak-e.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	dub-dal-ba-na
 EditWorkspaceText.Content	šag₄
 EditWorkspaceText.Home	saĝ
 EditWorkspaceText.PageMarker	ĝiskim im-gid₂-da
+EditWorkspaceText.RibbonFormat	nam-ulutim₂
+EditWorkspaceText.RibbonOutput	niĝ₂-e₃-a
 EditWorkspaceText.RibbonPasteAsPlainText	sar-ra dili-bi se₃-ga-ab
 EditWorkspaceText.RibbonPasteSpecial	a-ra₂ kur₂ se₃-ga-ab…
 EditWorkspaceText.RibbonFormatPainter	nam-ulutim₂ bala-ab
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	igi-bi-ta…
 EditWorkspaceText.RibbonAfter	eĝer-bi-ta…
 EditWorkspaceText.RibbonParagraphSpacing	dal-ba-na sa-ĝar-ra
 EditWorkspaceText.RibbonBlockProperties	me lagab-ba
+EditWorkspaceText.RibbonRestoreDesign	ki-bi-še₃ gi₄-ab
 EditWorkspaceText.RibbonUpdateFromSelection	niĝ₂-dab₅-ta šu gibil-ab
 EditWorkspaceText.RibbonActiveStyle	ulutim₂ kiĝ₂-ĝa₂
 EditWorkspaceText.RibbonStyleGallery	mu-šid ulutim₂-ma
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	dadag-ga
 ReadingText.RibbonMargins	zag
 ReadingText.RibbonNavigation	ĝiri₃-ĝen-na
 ReadingText.RibbonReading	šid-da
-ReadingText.RibbonReviewMarks	en₃-tar
+ReadingText.RibbonReviewMarks	ĝiskim en₃-tar
 ReadingText.RibbonSourcePages	im-gid₂-da ama-sar-ra
 ReadingText.RibbonTextMarks	ĝiskim sar-ra
 ReadingText.RibbonUnderlineText	ḫur ki-ta
@@ -4009,6 +4012,11 @@ RibbonText.Link	dur
 RibbonText.Presentation	igi-bi
 RibbonText.Proofing	kab₂-du₁₁-ga inim-ma
 RibbonText.ResizeSourceColumns	gal-bi us₂-sar ama-sar-ra…
+RibbonText.RibbonAllPanels	iz-zi du₃-a-bi
+RibbonText.RibbonConfiguration	niĝ₂-ĝar-ra
+RibbonText.RibbonPanelLayouts	ki-ĝar iz-zi
+RibbonText.RibbonSemanticStructure	ĝeš-keše₂ šag₄-inim-ma
+RibbonText.RibbonWindow	ab-lal₃
 RibbonText.Ruler	gi-diš-ninda
 RibbonText.Size	gal-bi
 RibbonText.Structure	ĝeš-keše₂

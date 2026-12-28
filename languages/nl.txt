@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Geëxporteerde fasen: {0}; bestand: {1}.
 AutomationText.AutomationImported	Geïmporteerde fasen: {0}; bestand: {1}.
 AutomationText.AutomationNotImported	{0} is niet geïmporteerd: {1}
 AutomationText.RibbonAutomation	Automatisering
-AutomationText.RibbonAutomationPlan	Plan
+AutomationText.RibbonAutomationPlan	Regels
 AutomationText.RibbonAutomationRun	Uitvoeren
 AutomationText.AutomationPlanEmpty	Het automatiseringsplan heeft nog geen fasen.
 AutomationText.AutomationDryRunRunning	De proefrun van het plan wordt uitgevoerd.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Klembord
 EditWorkspaceText.Content	Inhoud
 EditWorkspaceText.Home	Start
 EditWorkspaceText.PageMarker	Paginamarkering
+EditWorkspaceText.RibbonFormat	Opmaak
+EditWorkspaceText.RibbonOutput	Uitvoer
 EditWorkspaceText.RibbonPasteAsPlainText	Plakken zonder opmaak
 EditWorkspaceText.RibbonPasteSpecial	Plakken speciaal…
 EditWorkspaceText.RibbonFormatPainter	Opmaak kopiëren
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Voor…
 EditWorkspaceText.RibbonAfter	Na…
 EditWorkspaceText.RibbonParagraphSpacing	Alinea-afstand
 EditWorkspaceText.RibbonBlockProperties	Blokeigenschappen
+EditWorkspaceText.RibbonRestoreDesign	Herstellen
 EditWorkspaceText.RibbonUpdateFromSelection	Bijwerken vanuit selectie
 EditWorkspaceText.RibbonActiveStyle	Actieve stijl
 EditWorkspaceText.RibbonStyleGallery	Stijlgalerie
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Markering
 ReadingText.RibbonMargins	Marges
 ReadingText.RibbonNavigation	Navigatie
 ReadingText.RibbonReading	Lezen
-ReadingText.RibbonReviewMarks	Beoordelen
+ReadingText.RibbonReviewMarks	Beoordelingsmarkeringen
 ReadingText.RibbonSourcePages	Bronpagina’s
 ReadingText.RibbonTextMarks	Tekstmarkeringen
 ReadingText.RibbonUnderlineText	Onderstrepen
@@ -4009,6 +4012,11 @@ RibbonText.Link	Koppeling
 RibbonText.Presentation	Presentatie
 RibbonText.Proofing	Taalcontrole
 RibbonText.ResizeSourceColumns	Bronkolommen aanpassen…
+RibbonText.RibbonAllPanels	Alle panelen
+RibbonText.RibbonConfiguration	Instellingen
+RibbonText.RibbonPanelLayouts	Paneelindelingen
+RibbonText.RibbonSemanticStructure	Semantische structuur
+RibbonText.RibbonWindow	Venster
 RibbonText.Ruler	Liniaal
 RibbonText.Size	Grootte
 RibbonText.Structure	Structuur

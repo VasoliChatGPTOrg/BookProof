@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Изнесении степене: {0}. Съв
 AutomationText.AutomationImported	Вънесении степене: {0}. Съвитъкъ: {1}.
 AutomationText.AutomationNotImported	{0} не бꙑстъ вънесено: {1}
 AutomationText.RibbonAutomation	Самодѣиствіѥ
-AutomationText.RibbonAutomationPlan	Чинъ
+AutomationText.RibbonAutomationPlan	Правила
 AutomationText.RibbonAutomationRun	Поустити
 AutomationText.AutomationPlanEmpty	Чинъ самодѣиствіꙗ ѥще не иматъ степенъ.
 AutomationText.AutomationDryRunRunning	Искоусъ чина идетъ.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Мошьна
 EditWorkspaceText.Content	Съдрьжаніѥ
 EditWorkspaceText.Home	Начѧло
 EditWorkspaceText.PageMarker	Знамѧ страницѧ
+EditWorkspaceText.RibbonFormat	Оукрашеніѥ
+EditWorkspaceText.RibbonOutput	Исходъ
 EditWorkspaceText.RibbonPasteAsPlainText	Просто писаніѥ
 EditWorkspaceText.RibbonPasteSpecial	Прилѣпити инако…
 EditWorkspaceText.RibbonFormatPainter	Прѣнести оукрашеніѥ
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Прѣдъ…
 EditWorkspaceText.RibbonAfter	По…
 EditWorkspaceText.RibbonParagraphSpacing	Отъстоꙗніѥ отъдѣлъ
 EditWorkspaceText.RibbonBlockProperties	Своистьва състава
+EditWorkspaceText.RibbonRestoreDesign	Въставити
 EditWorkspaceText.RibbonUpdateFromSelection	Обновити по избьраноуѥмоу
 EditWorkspaceText.RibbonActiveStyle	Дѣиствоуѭщіꙗ оутварь
 EditWorkspaceText.RibbonStyleGallery	Събьраніѥ оутваріи
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Освѣщеніѥ
 ReadingText.RibbonMargins	Краи
 ReadingText.RibbonNavigation	Пѫтевожденіѥ
 ReadingText.RibbonReading	Чьтеніѥ
-ReadingText.RibbonReviewMarks	Расмотреніѥ
+ReadingText.RibbonReviewMarks	Знамена расмотреніꙗ
 ReadingText.RibbonSourcePages	Страницѧ источьника
 ReadingText.RibbonTextMarks	Знамена писаніꙗ
 ReadingText.RibbonUnderlineText	Подъчрьтати
@@ -4009,6 +4012,11 @@ RibbonText.Link	Съвѫзъ
 RibbonText.Presentation	Показаніѥ
 RibbonText.Proofing	Испꙑтаніѥ ѩзꙑка
 RibbonText.ResizeSourceColumns	Измѣнити широтѫ стлъпъ источьникъ…
+RibbonText.RibbonAllPanels	Вьсѧ дъскꙑ
+RibbonText.RibbonConfiguration	Оустроѥніѥ
+RibbonText.RibbonPanelLayouts	Расположеніꙗ дъскъ
+RibbonText.RibbonSemanticStructure	Строѥніѥ съмꙑсла
+RibbonText.RibbonWindow	Окъно
 RibbonText.Ruler	Мѣрило
 RibbonText.Size	Мѣра
 RibbonText.Structure	Строѥніѥ

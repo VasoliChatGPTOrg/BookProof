@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Etapoj eksportitaj al {1}: {0}.
 AutomationText.AutomationImported	Etapoj importitaj el {1}: {0}.
 AutomationText.AutomationNotImported	{0} ne estis importita: {1}
 AutomationText.RibbonAutomation	Aŭtomatigo
-AutomationText.RibbonAutomationPlan	Plano
+AutomationText.RibbonAutomationPlan	Reguloj
 AutomationText.RibbonAutomationRun	Ruli
 AutomationText.AutomationPlanEmpty	La plano de aŭtomatigo ankoraŭ havas neniujn etapojn.
 AutomationText.AutomationDryRunRunning	La provrulo de la plano daŭras.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Tondujo
 EditWorkspaceText.Content	Enhavo
 EditWorkspaceText.Home	Hejmo
 EditWorkspaceText.PageMarker	Paĝomarkilo
+EditWorkspaceText.RibbonFormat	Formatigo
+EditWorkspaceText.RibbonOutput	Eligo
 EditWorkspaceText.RibbonPasteAsPlainText	Alglui kiel simplan tekston
 EditWorkspaceText.RibbonPasteSpecial	Alglui speciale…
 EditWorkspaceText.RibbonFormatPainter	Formatkopiilo
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Antaŭe…
 EditWorkspaceText.RibbonAfter	Poste…
 EditWorkspaceText.RibbonParagraphSpacing	Interspaco de alineoj
 EditWorkspaceText.RibbonBlockProperties	Ecoj de bloko
+EditWorkspaceText.RibbonRestoreDesign	Restaŭri
 EditWorkspaceText.RibbonUpdateFromSelection	Ĝisdatigi laŭ elektaĵo
 EditWorkspaceText.RibbonActiveStyle	Aktiva stilo
 EditWorkspaceText.RibbonStyleGallery	Galerio de stiloj
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Kolormarko
 ReadingText.RibbonMargins	Marĝenoj
 ReadingText.RibbonNavigation	Navigado
 ReadingText.RibbonReading	Legado
-ReadingText.RibbonReviewMarks	Trarigardo
+ReadingText.RibbonReviewMarks	Trarigardaj markoj
 ReadingText.RibbonSourcePages	Fontaj paĝoj
 ReadingText.RibbonTextMarks	Tekstomarkoj
 ReadingText.RibbonUnderlineText	Substrekita
@@ -4009,6 +4012,11 @@ RibbonText.Link	Ligilo
 RibbonText.Presentation	Prezento
 RibbonText.Proofing	Lingvokontrolo
 RibbonText.ResizeSourceColumns	Regrandigi fontkolumnojn…
+RibbonText.RibbonAllPanels	Ĉiuj paneloj
+RibbonText.RibbonConfiguration	Agordoj
+RibbonText.RibbonPanelLayouts	Panelaj aranĝoj
+RibbonText.RibbonSemanticStructure	Semantika strukturo
+RibbonText.RibbonWindow	Fenestro
 RibbonText.Ruler	Liniilo
 RibbonText.Size	Grando
 RibbonText.Structure	Strukturo

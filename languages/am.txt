@@ -220,7 +220,7 @@ AutomationText.AutomationExported	ወደ {1} የተላኩ እርከኖች፦ {0}
 AutomationText.AutomationImported	ከ{1} የመጡ እርከኖች፦ {0}።
 AutomationText.AutomationNotImported	{0} አልመጣም፦ {1}
 AutomationText.RibbonAutomation	ራስ-ሰር ሥራ
-AutomationText.RibbonAutomationPlan	ዕቅድ
+AutomationText.RibbonAutomationPlan	ደንቦች
 AutomationText.RibbonAutomationRun	አሂድ
 AutomationText.AutomationPlanEmpty	የራስ-ሰር ሥራ ዕቅዱ እስካሁን ምንም እርከን የለውም።
 AutomationText.AutomationDryRunRunning	የዕቅዱ የሙከራ ሂደት በመሄድ ላይ ነው።
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	ቅንጥብ ሰሌዳ
 EditWorkspaceText.Content	ይዘት
 EditWorkspaceText.Home	መነሻ
 EditWorkspaceText.PageMarker	የገጽ ምልክት
+EditWorkspaceText.RibbonFormat	ቅርጸት
+EditWorkspaceText.RibbonOutput	ውጤት
 EditWorkspaceText.RibbonPasteAsPlainText	እንደ ግልጽ ጽሑፍ ለጥፍ
 EditWorkspaceText.RibbonPasteSpecial	ልዩ ለጥፍ…
 EditWorkspaceText.RibbonFormatPainter	ቅርጸት ቀቢ
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	በፊት…
 EditWorkspaceText.RibbonAfter	በኋላ…
 EditWorkspaceText.RibbonParagraphSpacing	የአንቀጽ ክፍተት
 EditWorkspaceText.RibbonBlockProperties	የብሎክ ንብረቶች
+EditWorkspaceText.RibbonRestoreDesign	መልስ
 EditWorkspaceText.RibbonUpdateFromSelection	ከተመረጠው አዘምን
 EditWorkspaceText.RibbonActiveStyle	በሥራ ላይ ያለ ቅጥ
 EditWorkspaceText.RibbonStyleGallery	የቅጥ ጋለሪ
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ማድመቂያ
 ReadingText.RibbonMargins	ህዳጎች
 ReadingText.RibbonNavigation	አሰሳ
 ReadingText.RibbonReading	ንባብ
-ReadingText.RibbonReviewMarks	ግምገማ
+ReadingText.RibbonReviewMarks	የግምገማ ምልክቶች
 ReadingText.RibbonSourcePages	የምንጭ ገጾች
 ReadingText.RibbonTextMarks	የጽሑፍ ምልክቶች
 ReadingText.RibbonUnderlineText	ከስር አስምር
@@ -4009,6 +4012,11 @@ RibbonText.Link	አገናኝ
 RibbonText.Presentation	አቀራረብ
 RibbonText.Proofing	የቋንቋ ፍተሻ
 RibbonText.ResizeSourceColumns	የምንጭ ዓምዶችን መጠን ቀይር…
+RibbonText.RibbonAllPanels	ሁሉም ፓነሎች
+RibbonText.RibbonConfiguration	ቅንብሮች
+RibbonText.RibbonPanelLayouts	የፓነል አቀማመጦች
+RibbonText.RibbonSemanticStructure	የትርጉም መዋቅር
+RibbonText.RibbonWindow	መስኮት
 RibbonText.Ruler	ማስመሪያ
 RibbonText.Size	መጠን
 RibbonText.Structure	መዋቅር

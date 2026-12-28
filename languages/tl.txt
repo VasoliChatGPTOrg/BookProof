@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Mga na-export na yugto sa {1}: {0}.
 AutomationText.AutomationImported	Mga na-import na yugto mula sa {1}: {0}.
 AutomationText.AutomationNotImported	Hindi na-import ang {0}: {1}
 AutomationText.RibbonAutomation	Automation
-AutomationText.RibbonAutomationPlan	Plano
+AutomationText.RibbonAutomationPlan	Mga panuntunan
 AutomationText.RibbonAutomationRun	Patakbuhin
 AutomationText.AutomationPlanEmpty	Wala pang yugto ang plano ng automation.
 AutomationText.AutomationDryRunRunning	Tumatakbo ang dry run ng plano.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Clipboard
 EditWorkspaceText.Content	Nilalaman
 EditWorkspaceText.Home	Home
 EditWorkspaceText.PageMarker	Marker ng pahina
+EditWorkspaceText.RibbonFormat	Pag-format
+EditWorkspaceText.RibbonOutput	Output
 EditWorkspaceText.RibbonPasteAsPlainText	I-paste bilang simpleng teksto
 EditWorkspaceText.RibbonPasteSpecial	Espesyal na pag-paste…
 EditWorkspaceText.RibbonFormatPainter	Format painter
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Bago…
 EditWorkspaceText.RibbonAfter	Pagkatapos…
 EditWorkspaceText.RibbonParagraphSpacing	Pagitan ng talata
 EditWorkspaceText.RibbonBlockProperties	Mga property ng block
+EditWorkspaceText.RibbonRestoreDesign	I-restore
 EditWorkspaceText.RibbonUpdateFromSelection	I-update mula sa napili
 EditWorkspaceText.RibbonActiveStyle	Aktibong istilo
 EditWorkspaceText.RibbonStyleGallery	Gallery ng istilo
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Highlight
 ReadingText.RibbonMargins	Mga margin
 ReadingText.RibbonNavigation	Navigation
 ReadingText.RibbonReading	Pagbasa
-ReadingText.RibbonReviewMarks	Pagsusuri
+ReadingText.RibbonReviewMarks	Marka ng pagsusuri
 ReadingText.RibbonSourcePages	Mga pahina ng source
 ReadingText.RibbonTextMarks	Marka sa teksto
 ReadingText.RibbonUnderlineText	Underline
@@ -4009,6 +4012,11 @@ RibbonText.Link	Link
 RibbonText.Presentation	Presentasyon
 RibbonText.Proofing	Pag-proofread
 RibbonText.ResizeSourceColumns	Baguhin ang laki ng mga column ng source…
+RibbonText.RibbonAllPanels	Lahat ng panel
+RibbonText.RibbonConfiguration	Mga setting
+RibbonText.RibbonPanelLayouts	Mga layout ng panel
+RibbonText.RibbonSemanticStructure	Semantikong istruktura
+RibbonText.RibbonWindow	Window
 RibbonText.Ruler	Ruler
 RibbonText.Size	Laki
 RibbonText.Structure	Istruktura

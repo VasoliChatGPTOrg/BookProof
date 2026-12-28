@@ -220,7 +220,7 @@ AutomationText.AutomationExported	leko pali {0} li tawa lipu ilo {1}.
 AutomationText.AutomationImported	leko pali {0} li kama tan lipu ilo {1}.
 AutomationText.AutomationNotImported	lipu ilo {0} li kama ala: {1}
 AutomationText.RibbonAutomation	pali ilo
-AutomationText.RibbonAutomationPlan	nasin pali
+AutomationText.RibbonAutomationPlan	lawa
 AutomationText.RibbonAutomationRun	pali
 AutomationText.AutomationPlanEmpty	nasin pali li jo ala e leko pali.
 AutomationText.AutomationDryRunRunning	pali lukin pi nasin pali li lon.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	poki jo
 EditWorkspaceText.Content	insa lipu
 EditWorkspaceText.Home	open
 EditWorkspaceText.PageMarker	open pi lipu lili
+EditWorkspaceText.RibbonFormat	selo toki
+EditWorkspaceText.RibbonOutput	pana
 EditWorkspaceText.RibbonPasteAsPlainText	pana jo e toki taso
 EditWorkspaceText.RibbonPasteSpecial	pana jo pi nasin ante…
 EditWorkspaceText.RibbonFormatPainter	jo sama e selo
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	sinpin…
 EditWorkspaceText.RibbonAfter	monsi…
 EditWorkspaceText.RibbonParagraphSpacing	ma pi leko toki
 EditWorkspaceText.RibbonBlockProperties	sona ijo leko
+EditWorkspaceText.RibbonRestoreDesign	lon sin
 EditWorkspaceText.RibbonUpdateFromSelection	sin tan ijo wile
 EditWorkspaceText.RibbonActiveStyle	nasin sitelen ni
 EditWorkspaceText.RibbonStyleGallery	kulupu lukin nasin
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	kule suno
 ReadingText.RibbonMargins	ma selo
 ReadingText.RibbonNavigation	tawa
 ReadingText.RibbonReading	lukin sitelen
-ReadingText.RibbonReviewMarks	lukin pona
+ReadingText.RibbonReviewMarks	sitelen lukin
 ReadingText.RibbonSourcePages	lipu lili mama
 ReadingText.RibbonTextMarks	sitelen lon toki
 ReadingText.RibbonUnderlineText	linja anpa
@@ -4009,6 +4012,11 @@ RibbonText.Link	linja tawa
 RibbonText.Presentation	lukin
 RibbonText.Proofing	pona toki
 RibbonText.ResizeSourceColumns	ante e suli palisa…
+RibbonText.RibbonAllPanels	supa ilo ale
+RibbonText.RibbonConfiguration	nasin ilo
+RibbonText.RibbonPanelLayouts	nasin leko pi supa ilo
+RibbonText.RibbonSemanticStructure	nasin sona
+RibbonText.RibbonWindow	lupa
 RibbonText.Ruler	palisa nanpa
 RibbonText.Size	suli
 RibbonText.Structure	nasin lipu

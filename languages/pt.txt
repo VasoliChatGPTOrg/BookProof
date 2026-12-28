@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Etapas exportadas para {1}: {0}.
 AutomationText.AutomationImported	Etapas importadas de {1}: {0}.
 AutomationText.AutomationNotImported	{0} não foi importado: {1}
 AutomationText.RibbonAutomation	Automação
-AutomationText.RibbonAutomationPlan	Plano
+AutomationText.RibbonAutomationPlan	Regras
 AutomationText.RibbonAutomationRun	Executar
 AutomationText.AutomationPlanEmpty	O plano de automação ainda não tem etapas.
 AutomationText.AutomationDryRunRunning	A simulação do plano está em execução.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Área de transferência
 EditWorkspaceText.Content	Conteúdo
 EditWorkspaceText.Home	Início
 EditWorkspaceText.PageMarker	Marca de página
+EditWorkspaceText.RibbonFormat	Formatação
+EditWorkspaceText.RibbonOutput	Saída
 EditWorkspaceText.RibbonPasteAsPlainText	Colar como texto simples
 EditWorkspaceText.RibbonPasteSpecial	Colar especial…
 EditWorkspaceText.RibbonFormatPainter	Pincel de formatação
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Antes…
 EditWorkspaceText.RibbonAfter	Depois…
 EditWorkspaceText.RibbonParagraphSpacing	Espaço entre parágrafos
 EditWorkspaceText.RibbonBlockProperties	Propriedades do bloco
+EditWorkspaceText.RibbonRestoreDesign	Restaurar
 EditWorkspaceText.RibbonUpdateFromSelection	Atualizar da seleção
 EditWorkspaceText.RibbonActiveStyle	Estilo ativo
 EditWorkspaceText.RibbonStyleGallery	Galeria de estilos
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Realçar
 ReadingText.RibbonMargins	Margens
 ReadingText.RibbonNavigation	Navegação
 ReadingText.RibbonReading	Leitura
-ReadingText.RibbonReviewMarks	Conferência
+ReadingText.RibbonReviewMarks	Marcas de conferência
 ReadingText.RibbonSourcePages	Páginas da edição
 ReadingText.RibbonTextMarks	Marcas no texto
 ReadingText.RibbonUnderlineText	Sublinhar
@@ -4009,6 +4012,11 @@ RibbonText.Link	Link
 RibbonText.Presentation	Apresentação
 RibbonText.Proofing	Revisão de texto
 RibbonText.ResizeSourceColumns	Redimensionar colunas das origens…
+RibbonText.RibbonAllPanels	Todos os painéis
+RibbonText.RibbonConfiguration	Configurações
+RibbonText.RibbonPanelLayouts	Layouts de painéis
+RibbonText.RibbonSemanticStructure	Estrutura semântica
+RibbonText.RibbonWindow	Janela
 RibbonText.Ruler	Régua
 RibbonText.Size	Tamanho
 RibbonText.Structure	Estrutura

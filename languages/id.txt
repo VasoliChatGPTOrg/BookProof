@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{0} tahap diekspor ke {1}.
 AutomationText.AutomationImported	{0} tahap diimpor dari {1}.
 AutomationText.AutomationNotImported	{0} tidak diimpor: {1}
 AutomationText.RibbonAutomation	Otomatisasi
-AutomationText.RibbonAutomationPlan	Rencana
+AutomationText.RibbonAutomationPlan	Aturan
 AutomationText.RibbonAutomationRun	Jalankan
 AutomationText.AutomationPlanEmpty	Rencana otomatisasi belum memiliki tahap.
 AutomationText.AutomationDryRunRunning	Simulasi rencana sedang berjalan.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Papan klip
 EditWorkspaceText.Content	Isi
 EditWorkspaceText.Home	Beranda
 EditWorkspaceText.PageMarker	Penanda halaman
+EditWorkspaceText.RibbonFormat	Pemformatan
+EditWorkspaceText.RibbonOutput	Keluaran
 EditWorkspaceText.RibbonPasteAsPlainText	Tempel sebagai teks biasa
 EditWorkspaceText.RibbonPasteSpecial	Tempel khusus…
 EditWorkspaceText.RibbonFormatPainter	Kuas format
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Sebelum…
 EditWorkspaceText.RibbonAfter	Sesudah…
 EditWorkspaceText.RibbonParagraphSpacing	Spasi paragraf
 EditWorkspaceText.RibbonBlockProperties	Properti blok
+EditWorkspaceText.RibbonRestoreDesign	Pulihkan
 EditWorkspaceText.RibbonUpdateFromSelection	Perbarui dari pilihan
 EditWorkspaceText.RibbonActiveStyle	Gaya aktif
 EditWorkspaceText.RibbonStyleGallery	Galeri gaya
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Sorotan
 ReadingText.RibbonMargins	Margin
 ReadingText.RibbonNavigation	Navigasi
 ReadingText.RibbonReading	Membaca
-ReadingText.RibbonReviewMarks	Tinjauan
+ReadingText.RibbonReviewMarks	Tanda tinjauan
 ReadingText.RibbonSourcePages	Halaman sumber
 ReadingText.RibbonTextMarks	Tanda teks
 ReadingText.RibbonUnderlineText	Garis bawah
@@ -4009,6 +4012,11 @@ RibbonText.Link	Tautan
 RibbonText.Presentation	Penyajian
 RibbonText.Proofing	Pemeriksaan bahasa
 RibbonText.ResizeSourceColumns	Ubah ukuran kolom sumber…
+RibbonText.RibbonAllPanels	Semua panel
+RibbonText.RibbonConfiguration	Pengaturan
+RibbonText.RibbonPanelLayouts	Tata letak panel
+RibbonText.RibbonSemanticStructure	Struktur semantik
+RibbonText.RibbonWindow	Jendela
 RibbonText.Ruler	Penggaris
 RibbonText.Size	Ukuran
 RibbonText.Structure	Struktur

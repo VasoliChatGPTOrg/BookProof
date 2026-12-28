@@ -220,7 +220,7 @@ AutomationText.AutomationExported	מעלות אשר הוצאו: ⁨{0}⁩, אל 
 AutomationText.AutomationImported	מעלות אשר הובאו: ⁨{0}⁩, מן ⁨{1}⁩.
 AutomationText.AutomationNotImported	⁨{0}⁩ לא הובא: ⁨{1}⁩
 AutomationText.RibbonAutomation	מלאכה לא ביד
-AutomationText.RibbonAutomationPlan	מזמה
+AutomationText.RibbonAutomationPlan	חקים
 AutomationText.RibbonAutomationRun	עשה
 AutomationText.AutomationPlanEmpty	אין מעלות במזמה עד הנה.
 AutomationText.AutomationDryRunRunning	מסת המזמה נעשית עתה.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	אמתחת
 EditWorkspaceText.Content	תוך הספר
 EditWorkspaceText.Home	בית
 EditWorkspaceText.PageMarker	תו הדלת
+EditWorkspaceText.RibbonFormat	הדר
+EditWorkspaceText.RibbonOutput	מוצא
 EditWorkspaceText.RibbonPasteAsPlainText	הדבק דברים פשוטים
 EditWorkspaceText.RibbonPasteSpecial	הדבק בדרך אחרת…
 EditWorkspaceText.RibbonFormatPainter	מעתיק ההדר
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	לפניו…
 EditWorkspaceText.RibbonAfter	אחריו…
 EditWorkspaceText.RibbonParagraphSpacing	רוח הפסקות
 EditWorkspaceText.RibbonBlockProperties	מדות הגוש
+EditWorkspaceText.RibbonRestoreDesign	השב
 EditWorkspaceText.RibbonUpdateFromSelection	חדש מן הנבחר
 EditWorkspaceText.RibbonActiveStyle	התבנית אשר בידך
 EditWorkspaceText.RibbonStyleGallery	אתיק התבניות
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	זהר
 ReadingText.RibbonMargins	שולים
 ReadingText.RibbonNavigation	נתיבות
 ReadingText.RibbonReading	קריאה
-ReadingText.RibbonReviewMarks	פקודה
+ReadingText.RibbonReviewMarks	תוי הפקודה
 ReadingText.RibbonSourcePages	דלתות המקור
 ReadingText.RibbonTextMarks	תוים בדברים
 ReadingText.RibbonUnderlineText	קו מתחת
@@ -4009,6 +4012,11 @@ RibbonText.Link	נתיב
 RibbonText.Presentation	מראה
 RibbonText.Proofing	בחן הלשון
 RibbonText.ResizeSourceColumns	הרחב או הצר עמודי מקור…
+RibbonText.RibbonAllPanels	כל הצלעות
+RibbonText.RibbonConfiguration	סדרים
+RibbonText.RibbonPanelLayouts	תכונות הצלעות
+RibbonText.RibbonSemanticStructure	בנין השכל
+RibbonText.RibbonWindow	חלון
 RibbonText.Ruler	קנה המדה
 RibbonText.Size	גדל
 RibbonText.Structure	בנין
