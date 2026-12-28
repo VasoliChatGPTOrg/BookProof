@@ -62,21 +62,25 @@ public sealed partial class ShellChecks
         var faults = new List<string>();
         var themes = StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ).Select( choice => choice.Command ).ToArray();
 
+        // #709. Snapshot the original height before testing the three V18 windows so the next workspace keeps the same five legacy sizes.
+        ( double Width, double Height )[] sizes = [ .. WorkspaceWidths.Select( width => ( width, studio.Height ) ), ( 900, 690 ), ( 1280, 800 ), ( 1680, 960 ) ];
         foreach ( var ( index, kind ) in Enum.GetValues<WorkspaceKind>().Index() )
         {
             // The themes take turns, and so do the scales of the screen, which round every width differently.
             studio.SetRenderScaling( WorkspaceScales[ index % WorkspaceScales.Length ] );
             Execute( studio, themes[ index % themes.Length ], WorkspaceCommand( kind ) );
             Assert.True( studio.State.ActiveWorkspace == kind, $"{kind} did not open: {studio.GlobalStatus.Text}" );
-            foreach ( var width in WorkspaceWidths )
+            foreach ( var ( width, height ) in sizes )
             {
-                ResizeStudio( studio, width );
-                Dispatcher.UIThread.RunJobs();
+                studio.Height = height;
+                var visited = false;
                 foreach ( var tab in ShowEachRibbonTab( studio, width ) )
                 {
+                    visited = true;
                     faults.AddRange( GuiCaptureReport.Faults( studio )
-                        .Select( fault => $"{kind}, {tab} at {width}: {fault}" ) );
+                        .Select( fault => $"{kind}, {tab} at {width} × {height}: {fault}" ) );
                 }
+                Assert.True( visited, $"{kind} has no visible ribbon tabs at {width} × {height}" );
             }
 
             Assert.True( Preserved( session.Project.Before!, original ) && Preserved( session.Project.After!, revision ) && valid.Draft == kept && invalid.Draft == broken && session.HistoryCount == history,

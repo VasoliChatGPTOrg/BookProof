@@ -151,6 +151,12 @@ At 1920 DIP check the expanded regular pages. Exercise collapsed groups and
 More tabs directly. A missing command ID in the tree alone cannot distinguish
 a hidden action from an untagged gallery, custom field or menu item.
 
+The [native layout test](../../../tests/BookProof.App.Tests/ShellChecks.WorkspaceMatrix.cs)
+also requests 900 × 690, 1280 × 800 and 1680 × 960 DIP for each workspace in English,
+Serbian Latin, Serbian Cyrillic and Hebrew. It checks visible pages for layout faults
+and preserves both drafts. Themes and monitor scales rotate by workspace. This test
+does not open overflow menus or trigger contextual pages that need an object selection.
+
 | Page and related test | V18 groups in order | Check in the running app |
 | --- | --- | --- |
 | [Home](../../../tests/BookProof.App.Tests/ShellChecks.FileCommands.cs) | Clipboard → Book → Workspace → Output → Assistant → Help | Check Paste choices and the F1 command list. No native AI provider or permission flow is installed. |
