@@ -44,10 +44,10 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
     public const string NamedLayoutPrefix = "layout-named:";
     private const int WorkspaceChoiceColumns = 2;
 
-    private readonly TextBlock _layoutName = ChromeText( "" );
+    private readonly TextBlock _workspaceName = ChromeText( "" );
 
     /// <summary>
-    /// The header's workspace layout picker: the active layout's name beside its icon. Its panel lists every layout with
+    /// The header shows the active workspace beside its icon. Its panel lists every layout with
     /// a schematic and marks the current one, followed by Save, Manage, Reset and Maximize editor. A narrow header keeps
     /// the icon and the chevron.
     /// </summary>
@@ -62,11 +62,11 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         panel.Closed += ( _, _ ) => panel.Content = null;
         var picker = new Button
         {
-            Content = Row( Glyph( "layout" ), _layoutName, Glyph( "chevron-down" ) ),
+            Content = Row( Glyph( "layout" ), _workspaceName, Glyph( "chevron-down" ) ),
             Flyout = panel,
             Classes = { StudioClasses.Outline, StudioClasses.LayoutPicker }
         };
-        Describe( picker, text( "RibbonLayoutPreset" ) );
+        Describe( picker, text( "Workspaces" ) );
         picker.AttachedToVisualTree += ( _, _ ) =>
         {
             Refresh();
@@ -203,7 +203,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
                     Children =
                     {
                         Text( text( "Workspaces" ), StudioClasses.Strong ),
-                        Text( ControlsText.Format( text( "CurrentWorkspaceFormat" ), host.WorkspaceTitle ), StudioClasses.Muted )
+                        Text( ControlsText.Format( text( "CurrentWorkspaceFormat" ), WorkspaceName ), StudioClasses.Muted )
                     }
                 },
                 WorkspaceChoices( flyout ),
@@ -273,15 +273,16 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         }
     }
 
+    private string WorkspaceName => host.Custom?.Name ?? host.WorkspaceTitle;
+
     public void Refresh()
     {
-        var layout = text( host.Active.TitleKey );
-        var workspace = host.Workspace;
-        // Edit and Compare are told apart by their layouts; every other workspace is named itself.
-        _layoutName.Text = host.Custom?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : host.WorkspaceTitle );
-        if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
+        var name = WorkspaceName;
+        _workspaceName.Text = name;
+        if ( _workspaceName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
-            Explain( picker, ControlsText.Format( text( "WorkspacePickerHelp" ), host.WorkspaceTitle, layout, shortcut ) );
+            Describe( picker, ControlsText.Format( ControlsText.TwoPartDetail, text( "Workspaces" ), name ),
+                ControlsText.Format( text( "WorkspacePickerHelp" ), name, text( host.Active.TitleKey ), shortcut ) );
         }
     }
 }

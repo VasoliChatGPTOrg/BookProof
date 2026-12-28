@@ -11,7 +11,7 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
-    [ AvaloniaFact( DisplayName = "The header layout picker names the active layout, offers every preset and replaces the View workspace group" ) ]
+    [ AvaloniaFact( DisplayName = "The header picker distinguishes the active workspace from its layout, offers every preset and replaces the View workspace group" ) ]
     public void HeaderLayoutPicker()
     {
         var studio = OpenBooks( NavigationBook(), NavigationBook() );
@@ -19,7 +19,8 @@ public sealed partial class ShellChecks
         var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
 
         Execute( studio, "layout-edit" );
-        Assert.True( Shown() == RibbonText.RibbonEditing && AutomationProperties.GetName( picker ) == RibbonText.RibbonLayoutPreset, "The picker does not name the editing layout: " + Shown() );
+        Assert.Equal( UiText.WorkspaceEditTitle, Shown() );
+        Assert.Equal( ControlsText.Format( ControlsText.TwoPartDetail, RibbonText.Workspaces, Shown() ), AutomationProperties.GetName( picker ) );
         var panel = ( Flyout ) picker.Flyout!;
         // #709. The compact header must expose the active layout and open the same gallery from the keyboard.
         var help = Assert.IsType<string>( ToolTip.GetTip( picker ) );
@@ -44,17 +45,20 @@ public sealed partial class ShellChecks
         panel.Hide();
 
         Execute( studio, "layout-compare" );
-        Assert.True( Shown() == RibbonText.RibbonFullComparison, "The picker kept the previous layout name: " + Shown() );
+        CheckPicker( UiText.WorkspaceCompareTitle, RibbonText.RibbonFullComparison );
         Execute( studio, "layout-edit" );
-        Assert.True( Shown() == RibbonText.RibbonEditing );
+        CheckPicker( UiText.WorkspaceEditTitle, RibbonText.RibbonEditing );
 
-        // The arrangement in use is the project's: a reopened project names it again.
+        // #709. A Reading arrangement inside Edit must not masquerade as the Reading workspace.
         Execute( studio, "layout-reading" );
-        Assert.True( Shown() == ReadingText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "The picker does not name the reading arrangement: " + Shown() );
+        CheckPicker( StudioWorkspaces.Title( studio.State.ActiveWorkspace ), ReadingText.RibbonReading );
+        Assert.Equal( EditingArrangement.Reading, studio.State.EditingArrangement );
         ReopenProject( studio, "layout-name.bookproof" );
-        Assert.True( Shown() == ReadingText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "Reopening the project lost the arrangement in use: " + Shown() );
+        CheckPicker( StudioWorkspaces.Title( studio.State.ActiveWorkspace ), ReadingText.RibbonReading );
+        Assert.Equal( EditingArrangement.Reading, studio.State.EditingArrangement );
         Execute( studio, "layout-edit" );
-        Assert.True( Shown() == RibbonText.RibbonEditing && studio.State.EditingArrangement == EditingArrangement.Editing );
+        CheckPicker( UiText.WorkspaceEditTitle, RibbonText.RibbonEditing );
+        Assert.Equal( EditingArrangement.Editing, studio.State.EditingArrangement );
 
         var view = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.View ).Content!;
         Assert.True( view.Children.OfType<RibbonGroup>().All( group => AutomationProperties.GetName( group ) != ShellText.Workspace ), "View still duplicates the workspace layouts" );
@@ -63,6 +67,12 @@ public sealed partial class ShellChecks
         Assert.True( picker.IsEffectivelyVisible && !picker.GetVisualDescendants().OfType<TextBlock>().Single().IsVisible, "A narrow header does not reduce the picker to its icon" );
         studio.CloseTestSession();
         return;
+
+        void CheckPicker( string workspace, string layout )
+        {
+            Assert.Equal( workspace, Shown() );
+            Assert.Contains( layout, Assert.IsType<string>( ToolTip.GetTip( picker ) ), StringComparison.Ordinal );
+        }
 
         string Shown() => picker.GetVisualDescendants().OfType<TextBlock>().Single().Text!;
     }
