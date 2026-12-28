@@ -20,11 +20,15 @@ internal static class WorkspaceTaskRibbons
             tools.Large( "file-add-document", "AddDocument", "plus" ),
             new RibbonColumn( tools.Icon( "file-move-up", "MoveTheSelectedDocumentEarlier", "previous" ),
                 tools.Icon( "file-move-down", "MoveTheSelectedDocumentLater", "next" ) ),
-            tools.Icon( "file-merge-next", "MergeTheSelectedDocumentWithTheNext", "merge" ) );
+            new RibbonColumn( tools.Icon( "insert-section-break", "RibbonSectionBreak", "section-break" ),
+                tools.Icon( "file-merge-next", "MergeTheSelectedDocumentWithTheNext", "merge" ) ),
+            new RibbonColumn( tools.Icon( "file-rename", "RenameTheSelectedFile", "edit" ),
+                tools.Icon( "file-remove", "RemoveTheSelectedFile", "reject" ) ) );
 
         RibbonGroupContent Semantics() => tools.Group( "RibbonSemanticStructure", 0,
             tools.Large( "structure-overview", "StructureOverviewCommandTitle", "layers" ),
-            tools.Pair( ( "page-list", "RibbonPageList", "bookmark" ), ( "refresh-outline", "RefreshBookOutline", "refresh" ) ) );
+            tools.Pair( ( "page-list", "RibbonPageList", "bookmark" ), ( "refresh-outline", "RefreshBookOutline", "refresh" ) ),
+            tools.Icon( "file-references", "FindReferencesToTheSelectedFile", "search" ) );
     }
 
     internal static WorkspaceRibbon Workspace( Func<string, string> text )

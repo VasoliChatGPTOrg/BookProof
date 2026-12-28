@@ -11,6 +11,12 @@ public sealed partial class ShellChecks
     private static readonly double[] WorkspaceWidths = [ 480, 800, 1040, 1440, 1920 ];
     private static readonly double[] WorkspaceScales = [ 1, 1.5, 2 ];
 
+    // #709. Chapter operations in the compact Structure ribbon must remain reachable without opening the file menu.
+    [ AvaloniaFact( DisplayName = "Structure groups chapter changes beside navigation and file references" ) ]
+    public void StructureChapterTools() => CheckWorkspaceRibbon( OpenRevision( NavigationBook() ), "workspace-structure", StudioRibbonTab.Structure,
+        [ StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+        [ "toc", "file-add-document", "insert-section-break", "file-merge-next", "file-rename", "file-remove", "file-references" ] );
+
     // #709. V18 task order must survive round trips without replacing the installed pages.
     [ AvaloniaFact( DisplayName = "Built-in task tabs follow the workspace order and restore the same Edit pages" ) ]
     public void WorkspaceOrderRoundTrip()

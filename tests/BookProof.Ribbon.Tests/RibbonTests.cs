@@ -23,6 +23,12 @@ public sealed class RibbonTests
         Assert.Equal( 105, workspace.Page.Order );
         Assert.Equal( [ "navigation", "chapters", "semantics" ], structure.Sections.Select( section => section.Id ) );
         Assert.Equal( [ "workspace", "configuration", "library" ], workspace.Sections.Select( section => section.Id ) );
+        Assert.True( structure.Sections[ 1 ].Create().Items is [
+            RibbonButton { Id: "file-add-document" },
+            RibbonColumn { Items: [ RibbonButton { Id: "file-move-up" }, RibbonButton { Id: "file-move-down" } ] },
+            RibbonColumn { Items: [ RibbonButton { Id: "insert-section-break" }, RibbonButton { Id: "file-merge-next" } ] },
+            RibbonColumn { Items: [ RibbonButton { Id: "file-rename" }, RibbonButton { Id: "file-remove" } ] }
+        ] );
         Assert.True( structure.Sections.Last().Create().Items[ 0 ] is RibbonButton { Id: "structure-overview" } );
         Assert.True( workspace.Sections.First().Create().Items[ 0 ] is RibbonButton { Id: "workspace-customize" } );
     }
