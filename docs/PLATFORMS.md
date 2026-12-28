@@ -244,7 +244,7 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
   its scale, so the text does not change its size under the typing. The Android activity
   (`SoftInput.AdjustNothing`) and the page of the browser build (`virtualKeyboard.overlaysContent`) turn off the
   resizing of the system, which would take the same height again. While less than 720 DIP are left
-  (`Studio.Layout.Workspace.FoldBelow`), the ribbon shows its tabs alone, and the bottom tools and the status bar
+  (`Studio.Layout.Workspace.FoldBelow`), the ribbon shows its tabs alone, and the book tabs, the bottom tools and the status bar
   fold. A ribbon or a tool that has the focus stays, a command that asks for a tool unfolds it, nothing of this is
   saved, and everything returns with the height. The text scrolls until its caret stands above the keyboard.
   A dialog stays above it too and gives the focus back to the text when it closes. A keyboard that floats takes

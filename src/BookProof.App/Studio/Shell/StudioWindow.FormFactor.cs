@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
         MinWidth = phone ? Math.Min( Options.Window.MinimumWidth, StudioLayout.Number( "Workspace.PhoneMinimumWidth", this ) ) : Options.Window.MinimumWidth;
         MinHeight = phone ? Math.Min( Options.Window.MinimumHeight, StudioLayout.Number( "Workspace.PhoneMinimumHeight", this ) ) : Options.Window.MinimumHeight;
         RibbonInput.ApplyRibbonHeight();
-        _document.Root.RowDefinitions[ 0 ].Height = StudioLayout.Rows( "Document.Rows", this )[ 0 ].Height;
+        _document.FitTabs( this );
         RefreshRibbonMetrics();
         ApplyResponsiveWorkspace();
         if ( changed && StartupTask.IsCompleted && !Mockup )

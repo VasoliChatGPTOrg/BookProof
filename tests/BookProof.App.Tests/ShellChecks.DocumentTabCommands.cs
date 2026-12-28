@@ -17,7 +17,7 @@ public sealed partial class ShellChecks
             Execute( studio, workspace );
             Settle( studio );
             Assert.Same( book, studio.BookTabs.SelectedItem );
-            Assert.True( book.Classes.Contains( StudioClasses.Draft ) );
+            Assert.Contains( StudioClasses.Draft, book.Classes );
             Assert.True( studio.BookTabs.IsEffectivelyVisible && studio.DocumentTabs.IsEffectivelyVisible );
             Assert.Equal( studio.BookTabs.Bounds.Y, studio.DocumentTabs.Bounds.Y );
             Assert.True( studio.BookTabs.Bounds.Right <= studio.DocumentTabs.Bounds.Left );
@@ -25,13 +25,18 @@ public sealed partial class ShellChecks
             Assert.True( studio.DocumentTabs.SelectedItem is TabItem { Tag: DocumentLocation { Path: "second.xhtml" } } );
         }
 
-        studio.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
-        studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
-        Pump( studio.WhenIdleAsync() );
+        PressCloseTab( studio );
         Assert.Same( book, studio.BookTabs.SelectedItem );
         Assert.Equal( "book.xhtml", studio.State.ActivePath );
         Assert.Single( studio.DocumentTabs.Items.OfType<TabItem>() );
         Assert.True( draft.Modified );
+    }
+
+    private static void PressCloseTab( StudioWindow studio )
+    {
+        studio.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
+        studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
+        Pump( studio.WhenIdleAsync() );
     }
 
     // #577, #584 and #646. Pinned tabs lead in pin order. A refused move must never report a new position.

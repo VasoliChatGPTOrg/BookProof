@@ -853,9 +853,7 @@ public sealed partial class ShellChecks
         Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
         var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         editor.TextArea.Focus();
-        studio.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
-        studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
-        Pump( studio.WhenIdleAsync() );
+        PressCloseTab( studio );
         Assert.True( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
         ReopenProject( studio, "closed-document-view.bookproof" );
         Assert.True( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null );

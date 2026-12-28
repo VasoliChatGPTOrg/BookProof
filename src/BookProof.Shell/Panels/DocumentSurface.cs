@@ -5,6 +5,8 @@ public sealed class DocumentSurface
 {
     public const int DocumentToolDividerRow = 2, DocumentToolRow = 3;
 
+    private readonly DockPanel _tabs;
+
     public Grid Root { get; }
     public TabControl Books { get; }
     public TabControl Documents { get; }
@@ -28,13 +30,24 @@ public sealed class DocumentSurface
             RowDefinitions = StudioLayout.Rows( "Document.Rows", layoutHost )
         };
         DockPanel.SetDock( Books, Dock.Left );
-        Root.Children.Add( new DockPanel
+        _tabs = new DockPanel
         {
             Children = { Books, Documents }
-        } );
+        };
+        Root.Children.Add( _tabs );
         Place( Root, Editor, 1 );
         Place( Root, Splitter( true ), DocumentToolDividerRow );
         Place( Root, Bottom, DocumentToolRow );
+    }
+
+    /// <summary>Whether the text needs the room of the tabs, while the on-screen keyboard is open (#573).</summary>
+    public bool TabsFolded { get; set; }
+
+    /// <summary>Gives the row of the tabs the height of the current layout, or none while they are folded.</summary>
+    public void FitTabs( StyledElement layoutHost )
+    {
+        _tabs.IsVisible = !TabsFolded;
+        Root.RowDefinitions[ 0 ].Height = TabsFolded ? new( 0 ) : StudioLayout.Rows( "Document.Rows", layoutHost )[ 0 ].Height;
     }
 
     private static TabControl Strip( INameScope names, string name )

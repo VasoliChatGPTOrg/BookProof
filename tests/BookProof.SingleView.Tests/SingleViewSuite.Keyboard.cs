@@ -166,9 +166,10 @@ internal sealed partial class SingleViewSuite
     }
 
     /// <summary>The heights that the workspace gives its parts, its scale, and the choices of the person that a project keeps.</summary>
-    private sealed record WorkspaceParts( double Ribbon, double Bottom, bool Status, double Document, double Scale, bool? BottomTools, bool RibbonCollapsed );
+    private sealed record WorkspaceParts( double Ribbon, bool Books, double Bottom, bool Status, double Document, double Scale, bool? BottomTools, bool RibbonCollapsed );
 
     private static WorkspaceParts Parts( StudioWindow studio, Control document ) => new( studio.Ribbon.Bounds.Height,
+        studio.BookTabs.IsEffectivelyVisible,
         studio.BottomHost.Bounds.Height,
         studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( StudioClasses.Status ) ).IsEffectivelyVisible,
         document.Bounds.Height,
@@ -182,6 +183,7 @@ internal sealed partial class SingleViewSuite
         var expected = before with
         {
             Ribbon = StudioLayout.Number( "Ribbon.TabHeight", studio ),
+            Books = false,
             Bottom = 0,
             Status = false,
             Document = typing.Document
