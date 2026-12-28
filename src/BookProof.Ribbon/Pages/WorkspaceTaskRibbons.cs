@@ -16,7 +16,8 @@ internal static class WorkspaceTaskRibbons
             tools.Large( "focus-book", "Contents", "tree" ),
             tools.Pair( ( "toc", "RibbonEditToc", "outline" ), ( "generate-toc", "RibbonGenerateToc", "refresh" ) ) );
 
-        RibbonGroupContent OrganizeChapters() => tools.Group( "RibbonChapters", 1,
+        RibbonGroupContent OrganizeChapters() => tools.Group( "RibbonChapters",
+            1,
             tools.Large( "file-add-document", "AddDocument", "plus" ),
             new RibbonColumn( tools.Icon( "file-move-up", "MoveTheSelectedDocumentEarlier", "previous" ),
                 tools.Icon( "file-move-down", "MoveTheSelectedDocumentLater", "next" ) ),

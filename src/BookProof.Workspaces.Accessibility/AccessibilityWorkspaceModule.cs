@@ -11,7 +11,9 @@ public sealed class AccessibilityWorkspaceModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.accessibility" ) );
 
-    public void Register( IServiceCollection services ) => services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Accessibility, WorkMode.Edit, StudioRibbonTab.Validation,
+    public void Register( IServiceCollection services ) => services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Accessibility,
+        WorkMode.Edit,
+        StudioRibbonTab.Validation,
         [ StudioRibbonTab.Home, StudioRibbonTab.Validation, StudioRibbonTab.Structure, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ],
         [],
         EditingArrangement.Validation )

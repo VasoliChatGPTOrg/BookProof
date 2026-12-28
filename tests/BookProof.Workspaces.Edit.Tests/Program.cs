@@ -53,7 +53,8 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
         var controls = Items();
         var buttons = controls.OfType<RibbonButton>().ToArray();
         var menus = controls.OfType<RibbonChoiceMenu>().ToArray();
-        Assert.Equal( [ EditRibbonField.FontFamily, EditRibbonField.FontSize, EditRibbonField.TextColor, EditRibbonField.Highlight, EditRibbonField.LineSpacing, EditRibbonField.QuickStyles, EditRibbonField.Block, EditRibbonField.Styles, EditRibbonField.Design, EditRibbonField.BookColors ], controls.OfType<RibbonControl<EditRibbonField>>().Select( control => control.Placement ) );
+        Assert.Equal( [ EditRibbonField.FontFamily, EditRibbonField.FontSize, EditRibbonField.TextColor, EditRibbonField.Highlight, EditRibbonField.LineSpacing, EditRibbonField.QuickStyles, EditRibbonField.Block, EditRibbonField.Styles, EditRibbonField.Design, EditRibbonField.BookColors ],
+            controls.OfType<RibbonControl<EditRibbonField>>().Select( control => control.Placement ) );
         Assert.Equal( [ "small-caps", "list", "ordered-list" ], buttons.Where( button => button.Checkable ).Select( button => button.Id ) );
         Assert.All( buttons, button => Assert.StartsWith( "sr-", button.Label, StringComparison.Ordinal ) );
         Assert.Equal( 7, menus.Length );

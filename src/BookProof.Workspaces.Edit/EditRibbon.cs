@@ -35,7 +35,8 @@ internal static class EditRibbon
             tools.Large( "open-revision", "OpenEpub", "open" ),
             tools.Pair( ( "project-properties", "ProjectProperties", "settings" ), ( "focus-find", "FindInEPUB", "search" ) ) );
 
-        RibbonGroupContent WorkspaceTools() => tools.Group( "Workspace", 1,
+        RibbonGroupContent WorkspaceTools() => tools.Group( "Workspace",
+            1,
             tools.Pair( ( "workspace-reading", "WorkspaceReadingTitle", "book" ), ( "workspace-edit", "WorkspaceEditTitle", "edit" ) ),
             tools.Pair( ( "workspace-compare", "WorkspaceCompareTitle", "compare" ), ( "workspace-review", "WorkspaceReviewTitle", "spelling" ) ) );
 
