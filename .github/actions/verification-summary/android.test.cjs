@@ -71,7 +71,10 @@ case "$*" in
     printf restart >"$TMPDIR/check"
     printf 'Status: ok\n' ;;
   'exec-out uiautomator dump /dev/tty')
-    [[ $BOOKPROOF_SMOKE_TEST != 'picker-missing' ]] || exit 1
+    if [[ $BOOKPROOF_SMOKE_TEST == 'picker-missing' ]]; then
+      echo missing >>"$TMPDIR/evidence/polls"
+      exit 1
+    fi
     printf '<node text="" content-desc="Preview the file copy.epub" bounds="[403,610][529,736]"/><node text="copy.epub" bounds="[196,1096][497,1147]"/><node content-desc="SAVE" bounds="[100,200][300,400]"/>' ;;
   'shell input tap '*) printf '%s\n' "$*" >>"$TMPDIR/taps" ;;
   'shell am start'*) printf 'Error: demo launch was not requested\n' ;;
@@ -187,6 +190,16 @@ function smoke(t, scenario, settings = {}) {
   };
 }
 
+// #675. Reject invalid bounds before shell arithmetic or device startup.
+test('Android refuses invalid workflow poll limits before launching an emulator', t => {
+  for (const value of ['0', '08', '181', '1+1']) {
+    const result = smoke(t, 'picker-missing', {BOOKPROOF_ANDROID_WORKFLOW_CHECKS: value});
+    assert.equal(result.status, 2);
+    assert.match(result.error, /BOOKPROOF_ANDROID_WORKFLOW_CHECKS/);
+    assert.ok(!result.has('launch.log'));
+  }
+});
+
 // #675, #575. In 2464 the device stopped waiting before the host deadline.
 test('Android verifies the original cold launch after the device wait expires', t => {
   const {status, error, read, has} = smoke(t, 'cold-start');
@@ -275,7 +288,10 @@ for (const [scenario, message, file, detail] of [
   ['emulator-exited', 'did not boot']
 ]) {
   test('Android rejects ' + scenario, t => {
-    const {status, error, has, read} = smoke(t, scenario);
+    // #675. Exhaust the real loop without 180 costly subprocess polls on the simulated device.
+    const exhausted = ['picker-missing', 'workflow-silent'].includes(scenario);
+    const {status, error, has, read} = smoke(t, scenario, exhausted ? {BOOKPROOF_ANDROID_WORKFLOW_CHECKS: '4'} : {});
+    if (scenario === 'picker-missing') assert.equal(read('polls'), 'missing\n'.repeat(4));
     assert.notEqual(status, 0);
     assert.ok(error.includes(message), error);
     if (file) assert.ok(read(file).includes(detail));

@@ -17,7 +17,12 @@ port=5554
 boot_timeout=180
 startup_checks=10
 demo_checks=30
-workflow_checks=180
+# The simulated device can exhaust a short retry budget without waiting for emulator timeouts.
+workflow_checks=${BOOKPROOF_ANDROID_WORKFLOW_CHECKS:-180}
+if [[ ! $workflow_checks =~ ^[1-9][0-9]{0,2}$ ]] || (( workflow_checks > 180 )); then
+    echo 'BOOKPROOF_ANDROID_WORKFLOW_CHECKS must be a number from 1 to 180.' >&2
+    exit 2
+fi
 export ANDROID_SERIAL="emulator-$port"
 if [[ -n ${ANDROID_HOME:-} ]]; then
     build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -n 1)
