@@ -220,7 +220,7 @@ AutomationText.AutomationExported	שלבים שיוצאו אל ⁨{1}⁩: ⁨{0}
 AutomationText.AutomationImported	שלבים שיובאו מתוך ⁨{1}⁩: ⁨{0}⁩.
 AutomationText.AutomationNotImported	⁨{0}⁩ לא יובא: ⁨{1}⁩
 AutomationText.RibbonAutomation	אוטומציה
-AutomationText.RibbonAutomationPlan	תוכנית
+AutomationText.RibbonAutomationPlan	כללים
 AutomationText.RibbonAutomationRun	הרצה
 AutomationText.AutomationPlanEmpty	אין עדיין שלבים בתוכנית האוטומציה.
 AutomationText.AutomationDryRunRunning	הרצת הניסיון של התוכנית מתבצעת.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	לוח
 EditWorkspaceText.Content	תוכן
 EditWorkspaceText.Home	בית
 EditWorkspaceText.PageMarker	סמן עמוד
+EditWorkspaceText.RibbonFormat	עיצוב טקסט
+EditWorkspaceText.RibbonOutput	פלט
 EditWorkspaceText.RibbonPasteAsPlainText	הדבקה כטקסט רגיל
 EditWorkspaceText.RibbonPasteSpecial	הדבקה מיוחדת…
 EditWorkspaceText.RibbonFormatPainter	מברשת עיצוב
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	לפני…
 EditWorkspaceText.RibbonAfter	אחרי…
 EditWorkspaceText.RibbonParagraphSpacing	ריווח פסקאות
 EditWorkspaceText.RibbonBlockProperties	מאפייני בלוק
+EditWorkspaceText.RibbonRestoreDesign	שחזור
 EditWorkspaceText.RibbonUpdateFromSelection	עדכון לפי הבחירה
 EditWorkspaceText.RibbonActiveStyle	סגנון פעיל
 EditWorkspaceText.RibbonStyleGallery	גלריית סגנונות
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	הדגשה
 ReadingText.RibbonMargins	שוליים
 ReadingText.RibbonNavigation	ניווט
 ReadingText.RibbonReading	קריאה
-ReadingText.RibbonReviewMarks	סקירה
+ReadingText.RibbonReviewMarks	סימוני סקירה
 ReadingText.RibbonSourcePages	עמודי המקור
 ReadingText.RibbonTextMarks	סימון טקסט
 ReadingText.RibbonUnderlineText	קו תחתון
@@ -4009,6 +4012,11 @@ RibbonText.Link	קישור
 RibbonText.Presentation	הצגה
 RibbonText.Proofing	הגהה
 RibbonText.ResizeSourceColumns	שינוי רוחב עמודות המקור…
+RibbonText.RibbonAllPanels	כל החלוניות
+RibbonText.RibbonConfiguration	הגדרות
+RibbonText.RibbonPanelLayouts	פריסות החלוניות
+RibbonText.RibbonSemanticStructure	מבנה סמנטי
+RibbonText.RibbonWindow	חלון
 RibbonText.Ruler	סרגל
 RibbonText.Size	גודל
 RibbonText.Structure	מבנה

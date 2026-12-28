@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{1} கோப்பிற்கு ஏற்�
 AutomationText.AutomationImported	{1} கோப்பிலிருந்து இறக்குமதி செய்யப்பட்ட கட்டங்கள்: {0}.
 AutomationText.AutomationNotImported	{0} இறக்குமதி செய்யப்படவில்லை: {1}
 AutomationText.RibbonAutomation	தானியக்கம்
-AutomationText.RibbonAutomationPlan	திட்டம்
+AutomationText.RibbonAutomationPlan	விதிகள்
 AutomationText.RibbonAutomationRun	இயக்கு
 AutomationText.AutomationPlanEmpty	தானியக்கத் திட்டத்தில் இன்னும் கட்டங்கள் இல்லை.
 AutomationText.AutomationDryRunRunning	திட்டத்தின் சோதனை ஓட்டம் நடைபெறுகிறது.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	கிளிப்போர்டு
 EditWorkspaceText.Content	உள்ளடக்கம்
 EditWorkspaceText.Home	முகப்பு
 EditWorkspaceText.PageMarker	பக்கக் குறி
+EditWorkspaceText.RibbonFormat	வடிவூட்டல்
+EditWorkspaceText.RibbonOutput	வெளியீடு
 EditWorkspaceText.RibbonPasteAsPlainText	எளிய உரையாக ஒட்டு
 EditWorkspaceText.RibbonPasteSpecial	சிறப்பு ஒட்டு…
 EditWorkspaceText.RibbonFormatPainter	வடிவூட்டல் நகலி
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	முன்…
 EditWorkspaceText.RibbonAfter	பின்…
 EditWorkspaceText.RibbonParagraphSpacing	பத்தி இடைவெளி
 EditWorkspaceText.RibbonBlockProperties	தொகுதிப் பண்புகள்
+EditWorkspaceText.RibbonRestoreDesign	மீட்டெடு
 EditWorkspaceText.RibbonUpdateFromSelection	தேர்விலிருந்து புதுப்பி
 EditWorkspaceText.RibbonActiveStyle	செயலில் உள்ள பாணி
 EditWorkspaceText.RibbonStyleGallery	பாணிக் காட்சியகம்
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	தனிப்படுத்து
 ReadingText.RibbonMargins	ஓரங்கள்
 ReadingText.RibbonNavigation	வழிசெலுத்தல்
 ReadingText.RibbonReading	வாசிப்பு
-ReadingText.RibbonReviewMarks	மதிப்பாய்வு
+ReadingText.RibbonReviewMarks	மதிப்பாய்வுக் குறிகள்
 ReadingText.RibbonSourcePages	மூலப் பக்கங்கள்
 ReadingText.RibbonTextMarks	உரைக் குறிகள்
 ReadingText.RibbonUnderlineText	அடிக்கோடிடு
@@ -4009,6 +4012,11 @@ RibbonText.Link	இணைப்பு
 RibbonText.Presentation	தோற்றம்
 RibbonText.Proofing	மெய்ப்பு
 RibbonText.ResizeSourceColumns	மூல நெடுவரிசைகளின் அளவை மாற்று…
+RibbonText.RibbonAllPanels	அனைத்துப் பலகங்களும்
+RibbonText.RibbonConfiguration	அமைப்புகள்
+RibbonText.RibbonPanelLayouts	பலகத் தளவமைப்புகள்
+RibbonText.RibbonSemanticStructure	சொற்பொருள் கட்டமைப்பு
+RibbonText.RibbonWindow	சாளரம்
 RibbonText.Ruler	அளவுகோல்
 RibbonText.Size	அளவு
 RibbonText.Structure	கட்டமைப்பு

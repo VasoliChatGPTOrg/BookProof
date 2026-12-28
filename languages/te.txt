@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{1}కు ఎగుమతి చేసిన �
 AutomationText.AutomationImported	{1} నుండి దిగుమతి చేసిన దశలు: {0}.
 AutomationText.AutomationNotImported	{0} దిగుమతి కాలేదు: {1}
 AutomationText.RibbonAutomation	ఆటోమేషన్
-AutomationText.RibbonAutomationPlan	ప్లాన్
+AutomationText.RibbonAutomationPlan	నియమాలు
 AutomationText.RibbonAutomationRun	అమలు చేయి
 AutomationText.AutomationPlanEmpty	ఆటోమేషన్ ప్లాన్‌లో ఇంకా దశలు లేవు.
 AutomationText.AutomationDryRunRunning	ప్లాన్ ట్రయల్ రన్ అమలవుతోంది.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	క్లిప్‌బోర్డ్
 EditWorkspaceText.Content	కంటెంట్
 EditWorkspaceText.Home	హోమ్
 EditWorkspaceText.PageMarker	పేజీ మార్కర్
+EditWorkspaceText.RibbonFormat	ఫార్మాటింగ్
+EditWorkspaceText.RibbonOutput	అవుట్‌పుట్
 EditWorkspaceText.RibbonPasteAsPlainText	సాదా టెక్స్ట్‌గా అతికించు
 EditWorkspaceText.RibbonPasteSpecial	ప్రత్యేకంగా అతికించు…
 EditWorkspaceText.RibbonFormatPainter	ఫార్మాట్ పెయింటర్
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	ముందు…
 EditWorkspaceText.RibbonAfter	తర్వాత…
 EditWorkspaceText.RibbonParagraphSpacing	పేరాల అంతరం
 EditWorkspaceText.RibbonBlockProperties	బ్లాక్ లక్షణాలు
+EditWorkspaceText.RibbonRestoreDesign	పునరుద్ధరించు
 EditWorkspaceText.RibbonUpdateFromSelection	ఎంపిక నుండి అప్‌డేట్ చేయి
 EditWorkspaceText.RibbonActiveStyle	సక్రియ శైలి
 EditWorkspaceText.RibbonStyleGallery	శైలుల గ్యాలరీ
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	హైలైట్
 ReadingText.RibbonMargins	మార్జిన్‌లు
 ReadingText.RibbonNavigation	నావిగేషన్
 ReadingText.RibbonReading	పఠనం
-ReadingText.RibbonReviewMarks	సమీక్ష
+ReadingText.RibbonReviewMarks	సమీక్ష గుర్తులు
 ReadingText.RibbonSourcePages	మూల పేజీలు
 ReadingText.RibbonTextMarks	టెక్స్ట్ గుర్తులు
 ReadingText.RibbonUnderlineText	అండర్‌లైన్
@@ -4009,6 +4012,11 @@ RibbonText.Link	లింక్
 RibbonText.Presentation	ప్రదర్శన
 RibbonText.Proofing	ప్రూఫింగ్
 RibbonText.ResizeSourceColumns	మూలాల నిలువు వరుసల పరిమాణం మార్చు…
+RibbonText.RibbonAllPanels	అన్ని ప్యానెల్‌లు
+RibbonText.RibbonConfiguration	సెట్టింగ్‌లు
+RibbonText.RibbonPanelLayouts	ప్యానెల్ లేఅవుట్‌లు
+RibbonText.RibbonSemanticStructure	అర్థ నిర్మాణం
+RibbonText.RibbonWindow	విండో
 RibbonText.Ruler	రూలర్
 RibbonText.Size	పరిమాణం
 RibbonText.Structure	నిర్మాణం

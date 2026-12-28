@@ -220,7 +220,7 @@ AutomationText.AutomationExported	རིམ་པ {0} ནི {1} ལ་ཕྱི
 AutomationText.AutomationImported	{1} ནས་རིམ་པ {0} ནང་དུ་དྲངས་སོ།
 AutomationText.AutomationNotImported	{0} ནི་ནང་དུ་མ་དྲངས་སོ: {1}
 AutomationText.RibbonAutomation	རང་འགྲུབ
-AutomationText.RibbonAutomationPlan	འཆར་གཞི
+AutomationText.RibbonAutomationPlan	བཅའ་ཚིག
 AutomationText.RibbonAutomationRun	བསྐུལ
 AutomationText.AutomationPlanEmpty	རང་འགྲུབ་ཀྱི་འཆར་གཞི་ལ་ད་དུང་རིམ་པ་མེད་དོ།
 AutomationText.AutomationDryRunRunning	འཆར་གཞིའི་ཚོད་ལྟ་སྐུལ་བཞིན་ནོ།
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	སྐབས་སྣོད
 EditWorkspaceText.Content	ནང་དོན
 EditWorkspaceText.Home	ཁྱིམ
 EditWorkspaceText.PageMarker	ཤོག་རྟགས
+EditWorkspaceText.RibbonFormat	ཡིག་བཀོད
+EditWorkspaceText.RibbonOutput	ཐོན་པ
 EditWorkspaceText.RibbonPasteAsPlainText	ཡི་གེ་རྐྱང་པར་སྦྱར
 EditWorkspaceText.RibbonPasteSpecial	དམིགས་བསལ་དུ་སྦྱར…
 EditWorkspaceText.RibbonFormatPainter	ཡིག་བཀོད་བཤུ་བའི་པིར
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	སྔོན་དུ…
 EditWorkspaceText.RibbonAfter	རྗེས་སུ…
 EditWorkspaceText.RibbonParagraphSpacing	དོན་ཚན་གྱི་བར་སྟོང
 EditWorkspaceText.RibbonBlockProperties	དུམ་བུའི་གཤིས
+EditWorkspaceText.RibbonRestoreDesign	སླར་གསོ
 EditWorkspaceText.RibbonUpdateFromSelection	བདམས་པ་ལྟར་གསར་བཅོས
 EditWorkspaceText.RibbonActiveStyle	འཇུག་བཞིན་པའི་བྲིས་ལུགས
 EditWorkspaceText.RibbonStyleGallery	བྲིས་ལུགས་བཀྲམས་ཐོ
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ཚོན་རྟགས
 ReadingText.RibbonMargins	མཐའ་སྟོང
 ReadingText.RibbonNavigation	ལམ་སྟོན
 ReadingText.RibbonReading	ཀློག་པ
-ReadingText.RibbonReviewMarks	བརྟག
+ReadingText.RibbonReviewMarks	བརྟག་པའི་རྟགས
 ReadingText.RibbonSourcePages	ཁུངས་དཔེའི་ཤོག་ངོས
 ReadingText.RibbonTextMarks	ཡི་གེའི་རྟགས
 ReadingText.RibbonUnderlineText	འོག་ཐིག
@@ -4009,6 +4012,11 @@ RibbonText.Link	འབྲེལ་ཐག
 RibbonText.Presentation	སྟོན་ཚུལ
 RibbonText.Proofing	ཞུ་དག
 RibbonText.ResizeSourceColumns	གཞི་ཡིག་གི་ཀེར་གྲལ་ཆེ་ཆུང་བརྗེ…
+RibbonText.RibbonAllPanels	པང་ལེབ་ཐམས་ཅད
+RibbonText.RibbonConfiguration	བཀོད་པ
+RibbonText.RibbonPanelLayouts	པང་ལེབ་ཀྱི་འགོད་ལུགས
+RibbonText.RibbonSemanticStructure	དོན་གྱི་གྲུབ་ཚུལ
+RibbonText.RibbonWindow	སྒེའུ་ཁུང
 RibbonText.Ruler	ཐིག་ཤིང
 RibbonText.Size	ཆེ་ཆུང
 RibbonText.Structure	གྲུབ་ཚུལ

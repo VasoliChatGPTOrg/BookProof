@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{0} փուլ արտահանվեց {1} ֆայլ
 AutomationText.AutomationImported	{1} ֆայլից ներմուծվեց {0} փուլ։
 AutomationText.AutomationNotImported	{0} ֆայլը չներմուծվեց՝ {1}
 AutomationText.RibbonAutomation	Ավտոմատացում
-AutomationText.RibbonAutomationPlan	Պլան
+AutomationText.RibbonAutomationPlan	Կանոններ
 AutomationText.RibbonAutomationRun	Գործարկել
 AutomationText.AutomationPlanEmpty	Ավտոմատացման պլանը դեռ փուլեր չունի։
 AutomationText.AutomationDryRunRunning	Պլանի փորձարկումն ընթացքի մեջ է։
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Սեղմատախտակ
 EditWorkspaceText.Content	Պարունակություն
 EditWorkspaceText.Home	Հիմնական
 EditWorkspaceText.PageMarker	Էջի նշիչ
+EditWorkspaceText.RibbonFormat	Ձևաչափում
+EditWorkspaceText.RibbonOutput	Արտածում
 EditWorkspaceText.RibbonPasteAsPlainText	Տեղադրել որպես պարզ տեքստ
 EditWorkspaceText.RibbonPasteSpecial	Հատուկ տեղադրում…
 EditWorkspaceText.RibbonFormatPainter	Ձևաչափի վրձին
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Առաջ…
 EditWorkspaceText.RibbonAfter	Հետո…
 EditWorkspaceText.RibbonParagraphSpacing	Պարբերությունների միջակայք
 EditWorkspaceText.RibbonBlockProperties	Բլոկի հատկություններ
+EditWorkspaceText.RibbonRestoreDesign	Վերականգնել
 EditWorkspaceText.RibbonUpdateFromSelection	Թարմացնել ըստ ընտրվածի
 EditWorkspaceText.RibbonActiveStyle	Ակտիվ ոճ
 EditWorkspaceText.RibbonStyleGallery	Ոճերի պատկերասրահ
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Գունանշում
 ReadingText.RibbonMargins	Լուսանցքներ
 ReadingText.RibbonNavigation	Նավարկում
 ReadingText.RibbonReading	Ընթերցում
-ReadingText.RibbonReviewMarks	Վերանայում
+ReadingText.RibbonReviewMarks	Վերանայման նշագրում
 ReadingText.RibbonSourcePages	Աղբյուրի էջեր
 ReadingText.RibbonTextMarks	Տեքստի նշագրում
 ReadingText.RibbonUnderlineText	Ընդգծել
@@ -4009,6 +4012,11 @@ RibbonText.Link	Հղում
 RibbonText.Presentation	Ներկայացում
 RibbonText.Proofing	Սրբագրում
 RibbonText.ResizeSourceColumns	Փոխել կոդի սյունակների չափը…
+RibbonText.RibbonAllPanels	Բոլոր վահանակները
+RibbonText.RibbonConfiguration	Կարգավորումներ
+RibbonText.RibbonPanelLayouts	Վահանակների դասավորություններ
+RibbonText.RibbonSemanticStructure	Իմաստային կառուցվածք
+RibbonText.RibbonWindow	Պատուհան
 RibbonText.Ruler	Քանոն
 RibbonText.Size	Չափ
 RibbonText.Structure	Կառուցվածք

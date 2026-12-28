@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Gradus exportati: {0}. Locus: {1}.
 AutomationText.AutomationImported	Gradus importati: {0}. Origo: {1}.
 AutomationText.AutomationNotImported	{0} importari non potuit: {1}
 AutomationText.RibbonAutomation	Machinatio
-AutomationText.RibbonAutomationPlan	Ratio
+AutomationText.RibbonAutomationPlan	Regulae
 AutomationText.RibbonAutomationRun	Perage
 AutomationText.AutomationPlanEmpty	Ratio machinationis nullum adhuc gradum habet.
 AutomationText.AutomationDryRunRunning	Prolusio rationis fit.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Pugillares
 EditWorkspaceText.Content	Quae insunt
 EditWorkspaceText.Home	Initium
 EditWorkspaceText.PageMarker	Signum paginae
+EditWorkspaceText.RibbonFormat	Conformatio
+EditWorkspaceText.RibbonOutput	Exitus
 EditWorkspaceText.RibbonPasteAsPlainText	Appone scriptum simplex
 EditWorkspaceText.RibbonPasteSpecial	Appone aliter…
 EditWorkspaceText.RibbonFormatPainter	Conformationis penicillus
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Ante…
 EditWorkspaceText.RibbonAfter	Post…
 EditWorkspaceText.RibbonParagraphSpacing	Intervallum particularum
 EditWorkspaceText.RibbonBlockProperties	Proprietates membri
+EditWorkspaceText.RibbonRestoreDesign	Restitue
 EditWorkspaceText.RibbonUpdateFromSelection	Renova ex electis
 EditWorkspaceText.RibbonActiveStyle	Figura in usu
 EditWorkspaceText.RibbonStyleGallery	Pinacotheca figurarum
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Cerula
 ReadingText.RibbonMargins	Margines
 ReadingText.RibbonNavigation	Itinera
 ReadingText.RibbonReading	Lectio
-ReadingText.RibbonReviewMarks	Iudicium
+ReadingText.RibbonReviewMarks	Notae iudicii
 ReadingText.RibbonSourcePages	Paginae fontis
 ReadingText.RibbonTextMarks	Notae scripti
 ReadingText.RibbonUnderlineText	Linea subducta
@@ -4009,6 +4012,11 @@ RibbonText.Link	Vinculum
 RibbonText.Presentation	Aspectus rei
 RibbonText.Proofing	Emendatio
 RibbonText.ResizeSourceColumns	Muta latitudinem columnarum…
+RibbonText.RibbonAllPanels	Omnes abaci
+RibbonText.RibbonConfiguration	Constituta
+RibbonText.RibbonPanelLayouts	Dispositiones abacorum
+RibbonText.RibbonSemanticStructure	Structura significandi
+RibbonText.RibbonWindow	Fenestra
 RibbonText.Ruler	Amussis
 RibbonText.Size	Magnitudo
 RibbonText.Structure	Structura

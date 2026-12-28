@@ -220,7 +220,7 @@ AutomationText.AutomationExported	An fitar da matakai {0} zuwa {1}.
 AutomationText.AutomationImported	An shigo da matakai {0} daga {1}.
 AutomationText.AutomationNotImported	Ba a shigo da {0} ba: {1}
 AutomationText.RibbonAutomation	Aiki da kai
-AutomationText.RibbonAutomationPlan	Shiri
+AutomationText.RibbonAutomationPlan	Ƙaʼidodi
 AutomationText.RibbonAutomationRun	Gudanar
 AutomationText.AutomationPlanEmpty	Shirin aiki da kai ba shi da matakai tukuna.
 AutomationText.AutomationDryRunRunning	Ana gudanar da gwajin shirin.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Allon kwafi
 EditWorkspaceText.Content	Abun ciki
 EditWorkspaceText.Home	Gida
 EditWorkspaceText.PageMarker	Alamar shafi
+EditWorkspaceText.RibbonFormat	Tsara rubutu
+EditWorkspaceText.RibbonOutput	Fitarwa
 EditWorkspaceText.RibbonPasteAsPlainText	Manna rubutu kawai
 EditWorkspaceText.RibbonPasteSpecial	Manna na musamman…
 EditWorkspaceText.RibbonFormatPainter	Buroshin tsarawa
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Kafin…
 EditWorkspaceText.RibbonAfter	Bayan…
 EditWorkspaceText.RibbonParagraphSpacing	Tazarar sakin layi
 EditWorkspaceText.RibbonBlockProperties	Halayen yanki
+EditWorkspaceText.RibbonRestoreDesign	Maido
 EditWorkspaceText.RibbonUpdateFromSelection	Sabunta daga zaɓi
 EditWorkspaceText.RibbonActiveStyle	Salo mai aiki
 EditWorkspaceText.RibbonStyleGallery	Tarin salailai
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Haskakawa
 ReadingText.RibbonMargins	Gefuna
 ReadingText.RibbonNavigation	Kewayawa
 ReadingText.RibbonReading	Karatu
-ReadingText.RibbonReviewMarks	Bita
+ReadingText.RibbonReviewMarks	Alamomin bita
 ReadingText.RibbonSourcePages	Shafukan tushe
 ReadingText.RibbonTextMarks	Alamomin rubutu
 ReadingText.RibbonUnderlineText	Jan layi
@@ -4009,6 +4012,11 @@ RibbonText.Link	Mahaɗi
 RibbonText.Presentation	Gabatarwa
 RibbonText.Proofing	Duba rubutu
 RibbonText.ResizeSourceColumns	Sauya girman ginshiƙan tushe…
+RibbonText.RibbonAllPanels	Duk faneloli
+RibbonText.RibbonConfiguration	Saituna
+RibbonText.RibbonPanelLayouts	Shimfiɗun faneloli
+RibbonText.RibbonSemanticStructure	Tsarin maʼana
+RibbonText.RibbonWindow	Taga
 RibbonText.Ruler	Rula
 RibbonText.Size	Girma
 RibbonText.Structure	Tsari

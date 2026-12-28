@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Βαθμίδες ἐξηγμέναι: {0}, ε�
 AutomationText.AutomationImported	Βαθμίδες εἰσηγμέναι: {0}, ἐκ: {1}.
 AutomationText.AutomationNotImported	Ἡ δέλτος {0} οὐκ εἰσήχθη: {1}
 AutomationText.RibbonAutomation	Αὐτοματισμός
-AutomationText.RibbonAutomationPlan	Βούλευμα
+AutomationText.RibbonAutomationPlan	Κανόνες
 AutomationText.RibbonAutomationRun	Ἐκτελέσαι
 AutomationText.AutomationPlanEmpty	Τὸ βούλευμα τοῦ αὐτοματισμοῦ οὔπω ἔχει βαθμίδας.
 AutomationText.AutomationDryRunRunning	Ἡ πεῖρα τοῦ βουλεύματος ἐκτελεῖται.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Πινακίς
 EditWorkspaceText.Content	Περιεχόμενον
 EditWorkspaceText.Home	Ἀρχή
 EditWorkspaceText.PageMarker	Σημεῖον σελίδος
+EditWorkspaceText.RibbonFormat	Μόρφωσις
+EditWorkspaceText.RibbonOutput	Ἐξαγωγή
 EditWorkspaceText.RibbonPasteAsPlainText	Κολλῆσαι ὡς ψιλὸν κείμενον
 EditWorkspaceText.RibbonPasteSpecial	Κολλῆσαι ἰδίως…
 EditWorkspaceText.RibbonFormatPainter	Μετενεγκεῖν μόρφωσιν
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Πρὸ αὐτῆς…
 EditWorkspaceText.RibbonAfter	Μετ’ αὐτήν…
 EditWorkspaceText.RibbonParagraphSpacing	Ἀπόστασις παραγράφων
 EditWorkspaceText.RibbonBlockProperties	Ἰδιότητες πλίνθου
+EditWorkspaceText.RibbonRestoreDesign	Ἀποκαταστῆσαι
 EditWorkspaceText.RibbonUpdateFromSelection	Ἀνακαινίσαι ἐκ τῆς ἐκλογῆς
 EditWorkspaceText.RibbonActiveStyle	Παρὼν τρόπος
 EditWorkspaceText.RibbonStyleGallery	Στοὰ τρόπων
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Ἐπίχρωσις
 ReadingText.RibbonMargins	Κράσπεδα
 ReadingText.RibbonNavigation	Πλοήγησις
 ReadingText.RibbonReading	Ἀνάγνωσις
-ReadingText.RibbonReviewMarks	Ἐξέτασις
+ReadingText.RibbonReviewMarks	Σημεῖα ἐξετάσεως
 ReadingText.RibbonSourcePages	Σελίδες πηγῆς
 ReadingText.RibbonTextMarks	Σημεῖα κειμένου
 ReadingText.RibbonUnderlineText	Γραμμὴ κάτωθεν
@@ -4009,6 +4012,11 @@ RibbonText.Link	Σύνδεσμος
 RibbonText.Presentation	Ἐπίδειξις
 RibbonText.Proofing	Ἔλεγχος λόγου
 RibbonText.ResizeSourceColumns	Μεταβαλεῖν πλάτος στηλῶν πηγῆς…
+RibbonText.RibbonAllPanels	Πάντα τὰ πλαίσια
+RibbonText.RibbonConfiguration	Διατάξεις
+RibbonText.RibbonPanelLayouts	Σχήματα πλαισίων
+RibbonText.RibbonSemanticStructure	Σημαντικὴ κατασκευή
+RibbonText.RibbonWindow	Θυρίς
 RibbonText.Ruler	Στάθμη
 RibbonText.Size	Μέγεθος
 RibbonText.Structure	Κατασκευή

@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{0} aşama şuraya dışa aktarıldı: {1}.
 AutomationText.AutomationImported	{0} aşama şuradan içe aktarıldı: {1}.
 AutomationText.AutomationNotImported	{0} içe aktarılamadı: {1}
 AutomationText.RibbonAutomation	Otomasyon
-AutomationText.RibbonAutomationPlan	Plan
+AutomationText.RibbonAutomationPlan	Kurallar
 AutomationText.RibbonAutomationRun	Çalıştır
 AutomationText.AutomationPlanEmpty	Otomasyon planında henüz aşama yok.
 AutomationText.AutomationDryRunRunning	Planın deneme çalıştırması sürüyor.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Pano
 EditWorkspaceText.Content	İçerik
 EditWorkspaceText.Home	Giriş
 EditWorkspaceText.PageMarker	Sayfa işareti
+EditWorkspaceText.RibbonFormat	Biçimlendirme
+EditWorkspaceText.RibbonOutput	Çıktı
 EditWorkspaceText.RibbonPasteAsPlainText	Düz metin yapıştır
 EditWorkspaceText.RibbonPasteSpecial	Özel yapıştır…
 EditWorkspaceText.RibbonFormatPainter	Biçim boyacısı
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Önce…
 EditWorkspaceText.RibbonAfter	Sonra…
 EditWorkspaceText.RibbonParagraphSpacing	Paragraf aralığı
 EditWorkspaceText.RibbonBlockProperties	Blok özellikleri
+EditWorkspaceText.RibbonRestoreDesign	Geri yükle
 EditWorkspaceText.RibbonUpdateFromSelection	Seçimden güncelle
 EditWorkspaceText.RibbonActiveStyle	Etkin stil
 EditWorkspaceText.RibbonStyleGallery	Stil galerisi
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Vurgu
 ReadingText.RibbonMargins	Kenar boşlukları
 ReadingText.RibbonNavigation	Gezinti
 ReadingText.RibbonReading	Okuma
-ReadingText.RibbonReviewMarks	İnceleme
+ReadingText.RibbonReviewMarks	İnceleme işaretleri
 ReadingText.RibbonSourcePages	Kaynak sayfalar
 ReadingText.RibbonTextMarks	Metin işaretleri
 ReadingText.RibbonUnderlineText	Altı çizili
@@ -4009,6 +4012,11 @@ RibbonText.Link	Bağlantı
 RibbonText.Presentation	Sunum
 RibbonText.Proofing	Dil denetimi
 RibbonText.ResizeSourceColumns	Kaynak sütunlarını boyutlandır…
+RibbonText.RibbonAllPanels	Tüm paneller
+RibbonText.RibbonConfiguration	Ayarlar
+RibbonText.RibbonPanelLayouts	Panel düzenleri
+RibbonText.RibbonSemanticStructure	Anlamsal yapı
+RibbonText.RibbonWindow	Pencere
 RibbonText.Ruler	Cetvel
 RibbonText.Size	Boyut
 RibbonText.Structure	Yapı

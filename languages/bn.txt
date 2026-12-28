@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{0}টি পর্যায় {1}-এ রপ
 AutomationText.AutomationImported	{1} থেকে {0}টি পর্যায় আমদানি করা হয়েছে।
 AutomationText.AutomationNotImported	{0} আমদানি করা হয়নি: {1}
 AutomationText.RibbonAutomation	স্বয়ংক্রিয়করণ
-AutomationText.RibbonAutomationPlan	পরিকল্পনা
+AutomationText.RibbonAutomationPlan	নিয়ম
 AutomationText.RibbonAutomationRun	চালান
 AutomationText.AutomationPlanEmpty	স্বয়ংক্রিয়করণ পরিকল্পনায় এখনো কোনো পর্যায় নেই।
 AutomationText.AutomationDryRunRunning	পরিকল্পনার পরীক্ষামূলক চালনা চলছে।
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	ক্লিপবোর্ড
 EditWorkspaceText.Content	বিষয়বস্তু
 EditWorkspaceText.Home	হোম
 EditWorkspaceText.PageMarker	পৃষ্ঠা চিহ্ন
+EditWorkspaceText.RibbonFormat	ফরম্যাটিং
+EditWorkspaceText.RibbonOutput	আউটপুট
 EditWorkspaceText.RibbonPasteAsPlainText	সাধারণ টেক্সট হিসেবে পেস্ট করুন
 EditWorkspaceText.RibbonPasteSpecial	বিশেষ পেস্ট করুন…
 EditWorkspaceText.RibbonFormatPainter	ফরম্যাট পেইন্টার
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	আগে…
 EditWorkspaceText.RibbonAfter	পরে…
 EditWorkspaceText.RibbonParagraphSpacing	অনুচ্ছেদের ব্যবধান
 EditWorkspaceText.RibbonBlockProperties	ব্লকের বৈশিষ্ট্য
+EditWorkspaceText.RibbonRestoreDesign	পুনরুদ্ধার
 EditWorkspaceText.RibbonUpdateFromSelection	নির্বাচন থেকে আপডেট করুন
 EditWorkspaceText.RibbonActiveStyle	সক্রিয় স্টাইল
 EditWorkspaceText.RibbonStyleGallery	স্টাইল গ্যালারি
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	হাইলাইট
 ReadingText.RibbonMargins	মার্জিন
 ReadingText.RibbonNavigation	নেভিগেশন
 ReadingText.RibbonReading	পঠন
-ReadingText.RibbonReviewMarks	পর্যালোচনা
+ReadingText.RibbonReviewMarks	পর্যালোচনার চিহ্ন
 ReadingText.RibbonSourcePages	উৎস পৃষ্ঠা
 ReadingText.RibbonTextMarks	টেক্সটের চিহ্ন
 ReadingText.RibbonUnderlineText	আন্ডারলাইন
@@ -4009,6 +4012,11 @@ RibbonText.Link	লিঙ্ক
 RibbonText.Presentation	উপস্থাপনা
 RibbonText.Proofing	প্রুফিং
 RibbonText.ResizeSourceColumns	উৎসের কলামের আকার বদলান…
+RibbonText.RibbonAllPanels	সব প্যানেল
+RibbonText.RibbonConfiguration	সেটিংস
+RibbonText.RibbonPanelLayouts	প্যানেলের লেআউট
+RibbonText.RibbonSemanticStructure	অর্থগত কাঠামো
+RibbonText.RibbonWindow	উইন্ডো
 RibbonText.Ruler	রুলার
 RibbonText.Size	আকার
 RibbonText.Structure	কাঠামো

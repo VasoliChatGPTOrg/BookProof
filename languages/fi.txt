@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Vietyjä vaiheita: {0}, tiedosto: {1}.
 AutomationText.AutomationImported	Tuotuja vaiheita: {0}, tiedosto: {1}.
 AutomationText.AutomationNotImported	Tiedostoa {0} ei tuotu: {1}
 AutomationText.RibbonAutomation	Automaatio
-AutomationText.RibbonAutomationPlan	Suunnitelma
+AutomationText.RibbonAutomationPlan	Säännöt
 AutomationText.RibbonAutomationRun	Suorita
 AutomationText.AutomationPlanEmpty	Automaatiosuunnitelmassa ei ole vielä vaiheita.
 AutomationText.AutomationDryRunRunning	Suunnitelman koeajo on käynnissä.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Leikepöytä
 EditWorkspaceText.Content	Sisältö
 EditWorkspaceText.Home	Aloitus
 EditWorkspaceText.PageMarker	Sivumerkki
+EditWorkspaceText.RibbonFormat	Muotoilu
+EditWorkspaceText.RibbonOutput	Tuloste
 EditWorkspaceText.RibbonPasteAsPlainText	Liitä pelkkänä tekstinä
 EditWorkspaceText.RibbonPasteSpecial	Liitä määräten…
 EditWorkspaceText.RibbonFormatPainter	Muotoilusivellin
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Ennen…
 EditWorkspaceText.RibbonAfter	Jälkeen…
 EditWorkspaceText.RibbonParagraphSpacing	Kappaleväli
 EditWorkspaceText.RibbonBlockProperties	Lohkon ominaisuudet
+EditWorkspaceText.RibbonRestoreDesign	Palauta
 EditWorkspaceText.RibbonUpdateFromSelection	Päivitä valinnasta
 EditWorkspaceText.RibbonActiveStyle	Aktiivinen tyyli
 EditWorkspaceText.RibbonStyleGallery	Tyylivalikoima
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Korostus
 ReadingText.RibbonMargins	Marginaalit
 ReadingText.RibbonNavigation	Navigointi
 ReadingText.RibbonReading	Lukeminen
-ReadingText.RibbonReviewMarks	Tarkastus
+ReadingText.RibbonReviewMarks	Tarkastusmerkinnät
 ReadingText.RibbonSourcePages	Lähdesivut
 ReadingText.RibbonTextMarks	Tekstimerkinnät
 ReadingText.RibbonUnderlineText	Alleviivaus
@@ -4009,6 +4012,11 @@ RibbonText.Link	Linkki
 RibbonText.Presentation	Esitystapa
 RibbonText.Proofing	Oikoluku
 RibbonText.ResizeSourceColumns	Muuta lähdepalstojen kokoa…
+RibbonText.RibbonAllPanels	Kaikki paneelit
+RibbonText.RibbonConfiguration	Asetukset
+RibbonText.RibbonPanelLayouts	Paneeliasettelut
+RibbonText.RibbonSemanticStructure	Semanttinen rakenne
+RibbonText.RibbonWindow	Ikkuna
 RibbonText.Ruler	Viivain
 RibbonText.Size	Koko
 RibbonText.Structure	Rakenne

@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Trinn eksportert til {1}: {0}.
 AutomationText.AutomationImported	Trinn importert fra {1}: {0}.
 AutomationText.AutomationNotImported	{0} ble ikke importert: {1}
 AutomationText.RibbonAutomation	Automatisering
-AutomationText.RibbonAutomationPlan	Plan
+AutomationText.RibbonAutomationPlan	Regler
 AutomationText.RibbonAutomationRun	Kjør
 AutomationText.AutomationPlanEmpty	Automatiseringsplanen har ingen trinn ennå.
 AutomationText.AutomationDryRunRunning	Prøvekjøringen av planen pågår.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Utklippstavle
 EditWorkspaceText.Content	Innhold
 EditWorkspaceText.Home	Hjem
 EditWorkspaceText.PageMarker	Sidemarkør
+EditWorkspaceText.RibbonFormat	Formatering
+EditWorkspaceText.RibbonOutput	Utdata
 EditWorkspaceText.RibbonPasteAsPlainText	Lim inn som ren tekst
 EditWorkspaceText.RibbonPasteSpecial	Lim inn utvalg…
 EditWorkspaceText.RibbonFormatPainter	Kopier format
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Før…
 EditWorkspaceText.RibbonAfter	Etter…
 EditWorkspaceText.RibbonParagraphSpacing	Avsnittsavstand
 EditWorkspaceText.RibbonBlockProperties	Blokkegenskaper
+EditWorkspaceText.RibbonRestoreDesign	Gjenopprett
 EditWorkspaceText.RibbonUpdateFromSelection	Oppdater fra utvalg
 EditWorkspaceText.RibbonActiveStyle	Aktiv stil
 EditWorkspaceText.RibbonStyleGallery	Stilgalleri
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Utheving
 ReadingText.RibbonMargins	Marger
 ReadingText.RibbonNavigation	Navigasjon
 ReadingText.RibbonReading	Lesing
-ReadingText.RibbonReviewMarks	Gjennomgang
+ReadingText.RibbonReviewMarks	Korrekturmerker
 ReadingText.RibbonSourcePages	Kildesider
 ReadingText.RibbonTextMarks	Tekstmarkeringer
 ReadingText.RibbonUnderlineText	Understreking
@@ -4009,6 +4012,11 @@ RibbonText.Link	Lenke
 RibbonText.Presentation	Presentasjon
 RibbonText.Proofing	Korrektur
 RibbonText.ResizeSourceColumns	Endre størrelse på kildekolonner…
+RibbonText.RibbonAllPanels	Alle paneler
+RibbonText.RibbonConfiguration	Innstillinger
+RibbonText.RibbonPanelLayouts	Paneloppsett
+RibbonText.RibbonSemanticStructure	Semantisk struktur
+RibbonText.RibbonWindow	Vindu
 RibbonText.Ruler	Linjal
 RibbonText.Size	Størrelse
 RibbonText.Structure	Struktur

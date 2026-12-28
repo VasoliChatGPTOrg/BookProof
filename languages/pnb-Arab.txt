@@ -220,7 +220,7 @@ AutomationText.AutomationExported	ایکسپورٹ ہوئے مرحلے: ⁨{0}�
 AutomationText.AutomationImported	⁨{1}⁩ توں امپورٹ ہوئے مرحلے: ⁨{0}⁩۔
 AutomationText.AutomationNotImported	⁨{0}⁩ امپورٹ نہیں ہویا: ⁨{1}⁩
 AutomationText.RibbonAutomation	آٹومیشن
-AutomationText.RibbonAutomationPlan	منصوبہ
+AutomationText.RibbonAutomationPlan	قاعدے
 AutomationText.RibbonAutomationRun	چلاؤ
 AutomationText.AutomationPlanEmpty	آٹومیشن پلان وچ اجے کوئی مرحلہ نہیں۔
 AutomationText.AutomationDryRunRunning	منصوبے دی آزمائش چل رہی اے۔
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	کلپ بورڈ
 EditWorkspaceText.Content	مواد
 EditWorkspaceText.Home	ہوم
 EditWorkspaceText.PageMarker	صفحے دا نشان
+EditWorkspaceText.RibbonFormat	فارمیٹنگ
+EditWorkspaceText.RibbonOutput	آؤٹ پُٹ
 EditWorkspaceText.RibbonPasteAsPlainText	سادہ متن پیسٹ کرو
 EditWorkspaceText.RibbonPasteSpecial	خاص پیسٹ…
 EditWorkspaceText.RibbonFormatPainter	فارمیٹ پینٹر
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	پہلاں…
 EditWorkspaceText.RibbonAfter	بعد وچ…
 EditWorkspaceText.RibbonParagraphSpacing	پیریاں دی وِتھ
 EditWorkspaceText.RibbonBlockProperties	بلاک دیاں خاصیتاں
+EditWorkspaceText.RibbonRestoreDesign	بحال کرو
 EditWorkspaceText.RibbonUpdateFromSelection	چون توں اپ ڈیٹ کرو
 EditWorkspaceText.RibbonActiveStyle	چالو سٹائل
 EditWorkspaceText.RibbonStyleGallery	سٹائل گیلری
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ہائی لائٹ
 ReadingText.RibbonMargins	حاشیے
 ReadingText.RibbonNavigation	نیویگیشن
 ReadingText.RibbonReading	پڑھائی
-ReadingText.RibbonReviewMarks	پرکھ
+ReadingText.RibbonReviewMarks	پرکھ دے نشان
 ReadingText.RibbonSourcePages	سورس صفحے
 ReadingText.RibbonTextMarks	متن دے نشان
 ReadingText.RibbonUnderlineText	تھلے لیک
@@ -4009,6 +4012,11 @@ RibbonText.Link	لنک
 RibbonText.Presentation	دِکھ
 RibbonText.Proofing	پروف ریڈنگ
 RibbonText.ResizeSourceColumns	سورس کالماں دا سائز بدلو…
+RibbonText.RibbonAllPanels	سارے پینل
+RibbonText.RibbonConfiguration	سیٹنگاں
+RibbonText.RibbonPanelLayouts	پینلاں دے لے آؤٹ
+RibbonText.RibbonSemanticStructure	معنوی بنتر
+RibbonText.RibbonWindow	ونڈو
 RibbonText.Ruler	پیمانہ
 RibbonText.Size	سائز
 RibbonText.Structure	بنتر

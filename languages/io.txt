@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Exportacita stadii: {0}; arkivo: {1}.
 AutomationText.AutomationImported	Importacita stadii: {0}; arkivo: {1}.
 AutomationText.AutomationNotImported	{0} ne importacesis: {1}
 AutomationText.RibbonAutomation	Automatigo
-AutomationText.RibbonAutomationPlan	Plano
+AutomationText.RibbonAutomationPlan	Reguli
 AutomationText.RibbonAutomationRun	Exekutar
 AutomationText.AutomationPlanEmpty	La automatigo-plano ankore ne havas stadii.
 AutomationText.AutomationDryRunRunning	La proba exekuto di la plano duras.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Klemtabulo
 EditWorkspaceText.Content	Kontenajo
 EditWorkspaceText.Home	Hemo
 EditWorkspaceText.PageMarker	Pagino-markilo
+EditWorkspaceText.RibbonFormat	Formatizo
+EditWorkspaceText.RibbonOutput	Produkto
 EditWorkspaceText.RibbonPasteAsPlainText	Glutinar kom simpla texto
 EditWorkspaceText.RibbonPasteSpecial	Glutinar speciale…
 EditWorkspaceText.RibbonFormatPainter	Formatizo-pinselo
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Avan…
 EditWorkspaceText.RibbonAfter	Dop…
 EditWorkspaceText.RibbonParagraphSpacing	Paragrafo-interspaco
 EditWorkspaceText.RibbonBlockProperties	Bloko-propraji
+EditWorkspaceText.RibbonRestoreDesign	Restaurar
 EditWorkspaceText.RibbonUpdateFromSelection	Aktualigar del selekto
 EditWorkspaceText.RibbonActiveStyle	Aktiva stilo
 EditWorkspaceText.RibbonStyleGallery	Stilo-galerio
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Kolormarko
 ReadingText.RibbonMargins	Marjini
 ReadingText.RibbonNavigation	Navigo
 ReadingText.RibbonReading	Lektado
-ReadingText.RibbonReviewMarks	Exameno
+ReadingText.RibbonReviewMarks	Exameno-marki
 ReadingText.RibbonSourcePages	Fonto-pagini
 ReadingText.RibbonTextMarks	Texto-marki
 ReadingText.RibbonUnderlineText	Sublineizar
@@ -4009,6 +4012,11 @@ RibbonText.Link	Ligilo
 RibbonText.Presentation	Prizento
 RibbonText.Proofing	Linguo-kontrolo
 RibbonText.ResizeSourceColumns	Chanjar larjeso di fonto-kolumni…
+RibbonText.RibbonAllPanels	Omna paneli
+RibbonText.RibbonConfiguration	Ajusti
+RibbonText.RibbonPanelLayouts	Panelo-aranji
+RibbonText.RibbonSemanticStructure	Semantikala strukturo
+RibbonText.RibbonWindow	Fenestro
 RibbonText.Ruler	Linealo
 RibbonText.Size	Grandeso
 RibbonText.Structure	Strukturo

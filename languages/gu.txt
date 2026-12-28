@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{1}માં નિકાસ કરેલ ત�
 AutomationText.AutomationImported	{1}માંથી આયાત કરેલ તબક્કા: {0}.
 AutomationText.AutomationNotImported	{0} આયાત થયું નથી: {1}
 AutomationText.RibbonAutomation	ઑટોમેશન
-AutomationText.RibbonAutomationPlan	યોજના
+AutomationText.RibbonAutomationPlan	નિયમો
 AutomationText.RibbonAutomationRun	ચલાવો
 AutomationText.AutomationPlanEmpty	ઑટોમેશન યોજનામાં હજી કોઈ તબક્કો નથી.
 AutomationText.AutomationDryRunRunning	યોજનાનું અજમાયશી રન ચાલી રહ્યું છે.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	ક્લિપબોર્ડ
 EditWorkspaceText.Content	કન્ટેન્ટ
 EditWorkspaceText.Home	હોમ
 EditWorkspaceText.PageMarker	પૃષ્ઠ ચિહ્ન
+EditWorkspaceText.RibbonFormat	ફૉર્મેટિંગ
+EditWorkspaceText.RibbonOutput	આઉટપુટ
 EditWorkspaceText.RibbonPasteAsPlainText	સાદી ટેક્સ્ટ તરીકે પેસ્ટ કરો
 EditWorkspaceText.RibbonPasteSpecial	વિશેષ પેસ્ટ…
 EditWorkspaceText.RibbonFormatPainter	ફૉર્મેટ પેઇન્ટર
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	પહેલાં…
 EditWorkspaceText.RibbonAfter	પછી…
 EditWorkspaceText.RibbonParagraphSpacing	ફકરાનું અંતર
 EditWorkspaceText.RibbonBlockProperties	બ્લૉકના ગુણધર્મો
+EditWorkspaceText.RibbonRestoreDesign	પુનઃસ્થાપિત કરો
 EditWorkspaceText.RibbonUpdateFromSelection	પસંદગીથી અપડેટ કરો
 EditWorkspaceText.RibbonActiveStyle	સક્રિય શૈલી
 EditWorkspaceText.RibbonStyleGallery	શૈલી ગૅલેરી
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	હાઇલાઇટ
 ReadingText.RibbonMargins	હાંસિયા
 ReadingText.RibbonNavigation	નેવિગેશન
 ReadingText.RibbonReading	વાંચન
-ReadingText.RibbonReviewMarks	સમીક્ષા
+ReadingText.RibbonReviewMarks	સમીક્ષા ચિહ્નો
 ReadingText.RibbonSourcePages	સ્રોત પૃષ્ઠો
 ReadingText.RibbonTextMarks	ટેક્સ્ટ ચિહ્નો
 ReadingText.RibbonUnderlineText	અન્ડરલાઇન
@@ -4009,6 +4012,11 @@ RibbonText.Link	લિંક
 RibbonText.Presentation	પ્રસ્તુતિ
 RibbonText.Proofing	પ્રૂફિંગ
 RibbonText.ResizeSourceColumns	સ્રોત કૉલમનું કદ બદલો…
+RibbonText.RibbonAllPanels	બધી પૅનલો
+RibbonText.RibbonConfiguration	સેટિંગ
+RibbonText.RibbonPanelLayouts	પૅનલનાં લેઆઉટ
+RibbonText.RibbonSemanticStructure	સિમેન્ટિક માળખું
+RibbonText.RibbonWindow	વિન્ડો
 RibbonText.Ruler	માપપટ્ટી
 RibbonText.Size	કદ
 RibbonText.Structure	માળખું

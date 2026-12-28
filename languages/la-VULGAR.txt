@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Grados esportatos ad {1}: {0}.
 AutomationText.AutomationImported	Grados importatos de {1}: {0}.
 AutomationText.AutomationNotImported	{0} non fuit importatu: {1}
 AutomationText.RibbonAutomation	Automatione
-AutomationText.RibbonAutomationPlan	Planu
+AutomationText.RibbonAutomationPlan	Reglas
 AutomationText.RibbonAutomationRun	Currere
 AutomationText.AutomationPlanEmpty	Illu planu de automatione aduc non abet grados.
 AutomationText.AutomationDryRunRunning	Illu cursu de proba de illu planu curret.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Memoria de copias
 EditWorkspaceText.Content	Contentu
 EditWorkspaceText.Home	Initiu
 EditWorkspaceText.PageMarker	Segnu de pagina
+EditWorkspaceText.RibbonFormat	Formatura
+EditWorkspaceText.RibbonOutput	Exitu
 EditWorkspaceText.RibbonPasteAsPlainText	Incollare como testu simplice
 EditWorkspaceText.RibbonPasteSpecial	Incollare ispeciale…
 EditWorkspaceText.RibbonFormatPainter	Copiare formatura
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Ante…
 EditWorkspaceText.RibbonAfter	Depost…
 EditWorkspaceText.RibbonParagraphSpacing	Ispatiu de paragrafu
 EditWorkspaceText.RibbonBlockProperties	Proprietates de massa
+EditWorkspaceText.RibbonRestoreDesign	Restaurare
 EditWorkspaceText.RibbonUpdateFromSelection	Renovare de selectione
 EditWorkspaceText.RibbonActiveStyle	Istilu activu
 EditWorkspaceText.RibbonStyleGallery	Mostra de istilos
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Lumine
 ReadingText.RibbonMargins	Margines
 ReadingText.RibbonNavigation	Navigatione
 ReadingText.RibbonReading	Lectura
-ReadingText.RibbonReviewMarks	Revidere
+ReadingText.RibbonReviewMarks	Segnos de revisione
 ReadingText.RibbonSourcePages	Paginas de fonte
 ReadingText.RibbonTextMarks	Segnos in testu
 ReadingText.RibbonUnderlineText	Sublineare
@@ -4009,6 +4012,11 @@ RibbonText.Link	Ligame
 RibbonText.Presentation	Presentatione
 RibbonText.Proofing	Proba de lingua
 RibbonText.ResizeSourceColumns	Mutare mesura de colomnas…
+RibbonText.RibbonAllPanels	Totos panellos
+RibbonText.RibbonConfiguration	Ordinationes
+RibbonText.RibbonPanelLayouts	Dispositiones de panellos
+RibbonText.RibbonSemanticStructure	Istructura de sensu
+RibbonText.RibbonWindow	Fenestra
 RibbonText.Ruler	Regla mesurata
 RibbonText.Size	Mesura
 RibbonText.Structure	Istructura

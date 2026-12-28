@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Kibsū ({0}) ana {1} šūṣû.
 AutomationText.AutomationImported	Kibsū ({0}) ultu {1} bablū.
 AutomationText.AutomationNotImported	{0} ul īrub: {1}
 AutomationText.RibbonAutomation	Alāk ramāni
-AutomationText.RibbonAutomationPlan	Gišḫurru
+AutomationText.RibbonAutomationPlan	Parṣū
 AutomationText.RibbonAutomationRun	Šūluku
 AutomationText.AutomationPlanEmpty	Ina gišḫur alāk ramāni kibsū adīni jānu.
 AutomationText.AutomationDryRunRunning	Šūluk tāmarti ša gišḫurri illak.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Lēʾu
 EditWorkspaceText.Content	Qerbu
 EditWorkspaceText.Home	Rēštû
 EditWorkspaceText.PageMarker	Šimat pāni
+EditWorkspaceText.RibbonFormat	Bunnannû
+EditWorkspaceText.RibbonOutput	Tēlītu
 EditWorkspaceText.RibbonPasteAsPlainText	Ṭepû kīma šiṭri ēdi
 EditWorkspaceText.RibbonPasteSpecial	Ṭepû aḫû…
 EditWorkspaceText.RibbonFormatPainter	Leqê bunnannê
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Maḫar…
 EditWorkspaceText.RibbonAfter	Arki…
 EditWorkspaceText.RibbonParagraphSpacing	Birīt sadīrī
 EditWorkspaceText.RibbonBlockProperties	Šiknū libitti
+EditWorkspaceText.RibbonRestoreDesign	Turrum
 EditWorkspaceText.RibbonUpdateFromSelection	Uddušu ina ṣibti
 EditWorkspaceText.RibbonActiveStyle	Nabnītu ša illaku
 EditWorkspaceText.RibbonStyleGallery	Puḫur nabnâti
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Namirtu
 ReadingText.RibbonMargins	Kibrū
 ReadingText.RibbonNavigation	Alāku
 ReadingText.RibbonReading	Šasû
-ReadingText.RibbonReviewMarks	Barû
+ReadingText.RibbonReviewMarks	Šimāt barê
 ReadingText.RibbonSourcePages	Pānū išdi
 ReadingText.RibbonTextMarks	Šimāt šiṭri
 ReadingText.RibbonUnderlineText	Pirku šaplû
@@ -4009,6 +4012,11 @@ RibbonText.Link	Riksu
 RibbonText.Presentation	Tāmartu
 RibbonText.Proofing	Piqittu
 RibbonText.ResizeSourceColumns	Nukkur minīt šiddī išdi…
+RibbonText.RibbonAllPanels	Kal dappī
+RibbonText.RibbonConfiguration	Têrētu
+RibbonText.RibbonPanelLayouts	Šiknāt dappī
+RibbonText.RibbonSemanticStructure	Pitiq ṭēmi
+RibbonText.RibbonWindow	Aptu
 RibbonText.Ruler	Qan middati
 RibbonText.Size	Minītu
 RibbonText.Structure	Pitqu

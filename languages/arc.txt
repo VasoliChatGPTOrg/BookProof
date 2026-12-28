@@ -220,7 +220,7 @@ AutomationText.AutomationExported	הנפקו דרגיא ל־⁨{1}⁩: ⁨{0}⁩
 AutomationText.AutomationImported	הנעלו דרגיא מן ⁨{1}⁩: ⁨{0}⁩.
 AutomationText.AutomationNotImported	⁨{0}⁩ לא הנעל: ⁨{1}⁩
 AutomationText.RibbonAutomation	עבידה מן נפשה
-AutomationText.RibbonAutomationPlan	סדרא
+AutomationText.RibbonAutomationPlan	דתיא
 AutomationText.RibbonAutomationRun	עבד
 AutomationText.AutomationPlanEmpty	בסדר עבידתא עוד לא איתי דרגין.
 AutomationText.AutomationDryRunRunning	נסיון סדרא מתעבד.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	כיסא
 EditWorkspaceText.Content	כתבא
 EditWorkspaceText.Home	ביתא
 EditWorkspaceText.PageMarker	רשם דפא
+EditWorkspaceText.RibbonFormat	צורת כתבא
+EditWorkspaceText.RibbonOutput	הנפקתא
 EditWorkspaceText.RibbonPasteAsPlainText	הדבק כתב פשיט
 EditWorkspaceText.RibbonPasteSpecial	הדבק כבחירתך…
 EditWorkspaceText.RibbonFormatPainter	היבל צורת כתבא
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	מן קדם…
 EditWorkspaceText.RibbonAfter	בתר…
 EditWorkspaceText.RibbonParagraphSpacing	רוחא בין פסקתא
 EditWorkspaceText.RibbonBlockProperties	קניני אבנא
+EditWorkspaceText.RibbonRestoreDesign	התב
 EditWorkspaceText.RibbonUpdateFromSelection	חדת מן בחירא
 EditWorkspaceText.RibbonActiveStyle	צורתא די כען
 EditWorkspaceText.RibbonStyleGallery	בית חזו צורתא
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	צבע
 ReadingText.RibbonMargins	שפתא
 ReadingText.RibbonNavigation	מהכא
 ReadingText.RibbonReading	מקרא
-ReadingText.RibbonReviewMarks	עיונא
+ReadingText.RibbonReviewMarks	רשמי עיונא
 ReadingText.RibbonSourcePages	דפי מבועא
 ReadingText.RibbonTextMarks	רשמי כתבא
 ReadingText.RibbonUnderlineText	קו תחתי
@@ -4009,6 +4012,11 @@ RibbonText.Link	קטרא
 RibbonText.Presentation	חזותא
 RibbonText.Proofing	בחינת לשנא
 RibbonText.ResizeSourceColumns	השני פתי עמודי מבועא…
+RibbonText.RibbonAllPanels	כל כתליא
+RibbonText.RibbonConfiguration	תקנתא
+RibbonText.RibbonPanelLayouts	סדרי כתליא
+RibbonText.RibbonSemanticStructure	אשרן משמעא
+RibbonText.RibbonWindow	כותא
 RibbonText.Ruler	קנה משחתא
 RibbonText.Size	משחתא
 RibbonText.Structure	אשרנא

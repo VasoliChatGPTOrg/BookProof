@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{1} में निर्यात किए 
 AutomationText.AutomationImported	{1} से आयात किए गए चरण: {0}।
 AutomationText.AutomationNotImported	{0} आयात नहीं हुआ: {1}
 AutomationText.RibbonAutomation	स्वचालन
-AutomationText.RibbonAutomationPlan	योजना
+AutomationText.RibbonAutomationPlan	नियम
 AutomationText.RibbonAutomationRun	चलाएँ
 AutomationText.AutomationPlanEmpty	स्वचालन योजना में अभी कोई चरण नहीं है।
 AutomationText.AutomationDryRunRunning	योजना का परीक्षण रन चल रहा है।
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	क्लिपबोर्ड
 EditWorkspaceText.Content	सामग्री
 EditWorkspaceText.Home	होम
 EditWorkspaceText.PageMarker	पृष्ठ चिह्न
+EditWorkspaceText.RibbonFormat	फ़ॉर्मेटिंग
+EditWorkspaceText.RibbonOutput	आउटपुट
 EditWorkspaceText.RibbonPasteAsPlainText	सादे पाठ के रूप में चिपकाएँ
 EditWorkspaceText.RibbonPasteSpecial	विशेष चिपकाएँ…
 EditWorkspaceText.RibbonFormatPainter	फ़ॉर्मेट पेंटर
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	पहले…
 EditWorkspaceText.RibbonAfter	बाद…
 EditWorkspaceText.RibbonParagraphSpacing	अनुच्छेद अंतराल
 EditWorkspaceText.RibbonBlockProperties	ब्लॉक के गुण
+EditWorkspaceText.RibbonRestoreDesign	पुनर्स्थापित करें
 EditWorkspaceText.RibbonUpdateFromSelection	चयन से अपडेट करें
 EditWorkspaceText.RibbonActiveStyle	सक्रिय शैली
 EditWorkspaceText.RibbonStyleGallery	शैली गैलरी
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	हाइलाइट
 ReadingText.RibbonMargins	हाशिए
 ReadingText.RibbonNavigation	नेविगेशन
 ReadingText.RibbonReading	पठन
-ReadingText.RibbonReviewMarks	समीक्षा
+ReadingText.RibbonReviewMarks	समीक्षा के निशान
 ReadingText.RibbonSourcePages	स्रोत पृष्ठ
 ReadingText.RibbonTextMarks	पाठ के निशान
 ReadingText.RibbonUnderlineText	अंडरलाइन
@@ -4009,6 +4012,11 @@ RibbonText.Link	लिंक
 RibbonText.Presentation	प्रस्तुति
 RibbonText.Proofing	प्रूफ़िंग
 RibbonText.ResizeSourceColumns	स्रोत कॉलम का आकार बदलें…
+RibbonText.RibbonAllPanels	सभी पैनल
+RibbonText.RibbonConfiguration	सेटिंग
+RibbonText.RibbonPanelLayouts	पैनल लेआउट
+RibbonText.RibbonSemanticStructure	सिमेंटिक संरचना
+RibbonText.RibbonWindow	विंडो
 RibbonText.Ruler	रूलर
 RibbonText.Size	आकार
 RibbonText.Structure	संरचना

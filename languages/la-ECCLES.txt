@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Gradus exportati: {0}; destinatio: {1}.
 AutomationText.AutomationImported	Gradus importati: {0}; origo: {1}.
 AutomationText.AutomationNotImported	{0}: importatio non est facta: {1}
 AutomationText.RibbonAutomation	Automatio
-AutomationText.RibbonAutomationPlan	Propositum
+AutomationText.RibbonAutomationPlan	Regulæ
 AutomationText.RibbonAutomationRun	Exsequere
 AutomationText.AutomationPlanEmpty	Propositum automationis nondum gradus habet.
 AutomationText.AutomationDryRunRunning	Experimentum propositi agitur.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Receptaculum
 EditWorkspaceText.Content	Contentum
 EditWorkspaceText.Home	Initium
 EditWorkspaceText.PageMarker	Signum paginæ
+EditWorkspaceText.RibbonFormat	Conformatio
+EditWorkspaceText.RibbonOutput	Productum
 EditWorkspaceText.RibbonPasteAsPlainText	Agglutina ut textum simplicem
 EditWorkspaceText.RibbonPasteSpecial	Agglutina aliter…
 EditWorkspaceText.RibbonFormatPainter	Penicillus
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Ante…
 EditWorkspaceText.RibbonAfter	Post…
 EditWorkspaceText.RibbonParagraphSpacing	Spatia paragraphorum
 EditWorkspaceText.RibbonBlockProperties	Proprietates segmenti
+EditWorkspaceText.RibbonRestoreDesign	Restitue
 EditWorkspaceText.RibbonUpdateFromSelection	Renova ex selectione
 EditWorkspaceText.RibbonActiveStyle	Stilus activus
 EditWorkspaceText.RibbonStyleGallery	Pinacotheca stilorum
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Signum coloris
 ReadingText.RibbonMargins	Margines
 ReadingText.RibbonNavigation	Navigatio
 ReadingText.RibbonReading	Lectio
-ReadingText.RibbonReviewMarks	Examen
+ReadingText.RibbonReviewMarks	Signa examinis
 ReadingText.RibbonSourcePages	Paginæ fontis
 ReadingText.RibbonTextMarks	Signa textus
 ReadingText.RibbonUnderlineText	Sublineatum
@@ -4009,6 +4012,11 @@ RibbonText.Link	Nexus
 RibbonText.Presentation	Præsentatio
 RibbonText.Proofing	Examen textus
 RibbonText.ResizeSourceColumns	Muta latitudinem columnarum fontium…
+RibbonText.RibbonAllPanels	Omnia quadra
+RibbonText.RibbonConfiguration	Statuta
+RibbonText.RibbonPanelLayouts	Dispositiones quadrorum
+RibbonText.RibbonSemanticStructure	Structura semantica
+RibbonText.RibbonWindow	Fenestra
 RibbonText.Ruler	Calamus mensuræ
 RibbonText.Size	Magnitudo
 RibbonText.Structure	Structura

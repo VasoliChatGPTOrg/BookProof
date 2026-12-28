@@ -220,7 +220,7 @@ AutomationText.AutomationExported	ⲁⲩⲉⲓⲛⲉ ⲉⲃⲟⲗ ⲛⲛⲃⲁ�
 AutomationText.AutomationImported	ⲁⲩⲉⲓⲛⲉ ⲉϩⲟⲩⲛ ⲛⲛⲃⲁⲑⲙⲟⲥ ({0}) ⲉⲃⲟⲗ ϩⲛ {1}.
 AutomationText.AutomationNotImported	ⲙⲡⲟⲩⲉⲓⲛⲉ ⲉϩⲟⲩⲛ ⲙⲡⲧⲟⲙⲟⲥ {0}: {1}
 AutomationText.RibbonAutomation	ⲙⲛⲧⲁⲩⲧⲟⲙⲁⲧⲟⲛ
-AutomationText.RibbonAutomationPlan	ⲥⲕⲟⲡⲟⲥ
+AutomationText.RibbonAutomationPlan	ⲕⲁⲛⲱⲛ
 AutomationText.RibbonAutomationRun	ⲣϩⲱⲃ
 AutomationText.AutomationPlanEmpty	ⲙⲡⲁⲧⲉ ⲃⲁⲑⲙⲟⲥ ϣⲱⲡⲉ ϩⲙ ⲡⲉⲥⲕⲟⲡⲟⲥ ⲛⲁⲩⲧⲟⲙⲁⲧⲟⲛ.
 AutomationText.AutomationDryRunRunning	ⲡϫⲱⲛⲧ ⲙⲡⲉⲥⲕⲟⲡⲟⲥ ⲣϩⲱⲃ.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	ⲁⲡⲟⲑⲏⲕⲏ
 EditWorkspaceText.Content	ⲡⲉⲧⲛϩⲏⲧϥ
 EditWorkspaceText.Home	ⲏⲓ
 EditWorkspaceText.PageMarker	ⲙⲁⲉⲓⲛ ⲛⲥⲉⲗⲓⲥ
+EditWorkspaceText.RibbonFormat	ϭⲓⲛϯⲥⲙⲟⲧ
+EditWorkspaceText.RibbonOutput	ⲡⲉⲧⲛⲏⲩ ⲉⲃⲟⲗ
 EditWorkspaceText.RibbonPasteAsPlainText	ⲧⲱⲱϭⲉ ϩⲱⲥ ⲥϩⲁⲓ ⲛϩⲁⲡⲗⲟⲩⲥ
 EditWorkspaceText.RibbonPasteSpecial	ⲕⲉϭⲓⲛⲧⲱⲱϭⲉ…
 EditWorkspaceText.RibbonFormatPainter	ϫⲓⲉⲓⲛⲉ ⲙⲡⲉⲥⲙⲟⲧ
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	ϩⲁⲑⲏ…
 EditWorkspaceText.RibbonAfter	ⲙⲛⲛⲥⲱϥ…
 EditWorkspaceText.RibbonParagraphSpacing	ⲟⲩⲱϣ ⲛⲙⲡⲁⲣⲁⲅⲣⲁⲫⲟⲥ
 EditWorkspaceText.RibbonBlockProperties	ⲓⲇⲓⲱⲙⲁ ⲛⲧⲗⲁⲕⲙ
+EditWorkspaceText.RibbonRestoreDesign	ⲕⲧⲟ
 EditWorkspaceText.RibbonUpdateFromSelection	ⲣⲃⲣⲣⲉ ⲉⲃⲟⲗ ϩⲙ ⲡⲉⲧⲥⲟⲧⲡ
 EditWorkspaceText.RibbonActiveStyle	ⲥⲙⲟⲧ ⲉⲧⲣϩⲱⲃ
 EditWorkspaceText.RibbonStyleGallery	ⲥⲟⲟⲩϩⲥ ⲛⲥⲙⲟⲧ
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	ϫⲱϭⲉ
 ReadingText.RibbonMargins	ⲧⲟⲡ
 ReadingText.RibbonNavigation	ϭⲓⲛⲙⲟⲟϣⲉ
 ReadingText.RibbonReading	ⲱϣ
-ReadingText.RibbonReviewMarks	ⲙⲟⲩϣⲧ
+ReadingText.RibbonReviewMarks	ⲙⲁⲉⲓⲛ ⲙⲡⲙⲟⲩϣⲧ
 ReadingText.RibbonSourcePages	ⲥⲉⲗⲓⲥ ⲛⲧⲡⲏⲅⲏ
 ReadingText.RibbonTextMarks	ⲙⲁⲉⲓⲛ ⲛⲥϩⲁⲓ
 ReadingText.RibbonUnderlineText	ϣⲱⲗϩ ϩⲁⲣⲟϥ
@@ -4009,6 +4012,11 @@ RibbonText.Link	ⲙⲣⲣⲉ
 RibbonText.Presentation	ϭⲓⲛⲟⲩⲱⲛϩ
 RibbonText.Proofing	ϩⲟⲧϩⲧ
 RibbonText.ResizeSourceColumns	ϣⲓⲃⲉ ⲙⲡϣⲓ ⲛⲛⲉⲥⲧⲩⲗⲗⲟⲥ ⲛⲧⲡⲏⲅⲏ…
+RibbonText.RibbonAllPanels	ⲙⲡⲗⲁⲝ ⲧⲏⲣⲟⲩ
+RibbonText.RibbonConfiguration	ⲧⲱϣ
+RibbonText.RibbonPanelLayouts	ⲧⲁⲝⲓⲥ ⲛⲙⲡⲗⲁⲝ
+RibbonText.RibbonSemanticStructure	ⲕⲱⲧ ⲛⲛⲟⲏⲙⲁ
+RibbonText.RibbonWindow	ϣⲟⲩϣⲧ
 RibbonText.Ruler	ⲕⲁϣ ⲛϣⲓ
 RibbonText.Size	ϣⲓ
 RibbonText.Structure	ⲕⲱⲧ

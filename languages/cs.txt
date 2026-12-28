@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Počet fází exportovaných do souboru {1}: {
 AutomationText.AutomationImported	Počet fází importovaných ze souboru {1}: {0}.
 AutomationText.AutomationNotImported	Soubor {0} nebyl importován: {1}
 AutomationText.RibbonAutomation	Automatizace
-AutomationText.RibbonAutomationPlan	Plán
+AutomationText.RibbonAutomationPlan	Pravidla
 AutomationText.RibbonAutomationRun	Spustit
 AutomationText.AutomationPlanEmpty	Plán automatizace zatím neobsahuje žádné fáze.
 AutomationText.AutomationDryRunRunning	Probíhá zkušební běh plánu.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Schránka
 EditWorkspaceText.Content	Obsah
 EditWorkspaceText.Home	Domů
 EditWorkspaceText.PageMarker	Značka stránky
+EditWorkspaceText.RibbonFormat	Formátování
+EditWorkspaceText.RibbonOutput	Výstup
 EditWorkspaceText.RibbonPasteAsPlainText	Vložit jako prostý text
 EditWorkspaceText.RibbonPasteSpecial	Vložit jinak…
 EditWorkspaceText.RibbonFormatPainter	Kopírovat formát
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Před…
 EditWorkspaceText.RibbonAfter	Za…
 EditWorkspaceText.RibbonParagraphSpacing	Mezery odstavce
 EditWorkspaceText.RibbonBlockProperties	Vlastnosti bloku
+EditWorkspaceText.RibbonRestoreDesign	Obnovit
 EditWorkspaceText.RibbonUpdateFromSelection	Aktualizovat podle výběru
 EditWorkspaceText.RibbonActiveStyle	Aktivní styl
 EditWorkspaceText.RibbonStyleGallery	Galerie stylů
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Zvýraznění
 ReadingText.RibbonMargins	Okraje
 ReadingText.RibbonNavigation	Navigace
 ReadingText.RibbonReading	Čtení
-ReadingText.RibbonReviewMarks	Kontrola
+ReadingText.RibbonReviewMarks	Korekturní značky
 ReadingText.RibbonSourcePages	Zdrojové stránky
 ReadingText.RibbonTextMarks	Značky v textu
 ReadingText.RibbonUnderlineText	Podtržení
@@ -4009,6 +4012,11 @@ RibbonText.Link	Odkaz
 RibbonText.Presentation	Prezentace
 RibbonText.Proofing	Korektura
 RibbonText.ResizeSourceColumns	Změnit šířku sloupců zdrojů…
+RibbonText.RibbonAllPanels	Všechny panely
+RibbonText.RibbonConfiguration	Nastavení
+RibbonText.RibbonPanelLayouts	Rozložení panelů
+RibbonText.RibbonSemanticStructure	Sémantická struktura
+RibbonText.RibbonWindow	Okno
 RibbonText.Ruler	Pravítko
 RibbonText.Size	Velikost
 RibbonText.Structure	Struktura

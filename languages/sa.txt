@@ -220,7 +220,7 @@ AutomationText.AutomationExported	“{1}” इत्यत्र सोपा�
 AutomationText.AutomationImported	“{1}” इत्यतः सोपानानि आनीतानि (सङ्ख्या: {0})।
 AutomationText.AutomationNotImported	“{0}” इति न आनीतम्: {1}
 AutomationText.RibbonAutomation	स्वयञ्चालनम्
-AutomationText.RibbonAutomationPlan	योजना
+AutomationText.RibbonAutomationPlan	नियमाः
 AutomationText.RibbonAutomationRun	चाल्यताम्
 AutomationText.AutomationPlanEmpty	स्वयञ्चालनयोजनायाम् अद्यापि सोपानानि न सन्ति।
 AutomationText.AutomationDryRunRunning	योजनायाः परीक्षणचालनं प्रवर्तते।
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	प्रतिलिपिफलकम्
 EditWorkspaceText.Content	अन्तर्वस्तु
 EditWorkspaceText.Home	मुख्यम्
 EditWorkspaceText.PageMarker	पृष्ठचिह्नम्
+EditWorkspaceText.RibbonFormat	रूपणम्
+EditWorkspaceText.RibbonOutput	निर्गमः
 EditWorkspaceText.RibbonPasteAsPlainText	सरलपाठरूपेण श्लेष्यताम्
 EditWorkspaceText.RibbonPasteSpecial	विशेषश्लेषणम्…
 EditWorkspaceText.RibbonFormatPainter	रूपणतूलिका
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	पूर्वम्…
 EditWorkspaceText.RibbonAfter	परम्…
 EditWorkspaceText.RibbonParagraphSpacing	अनुच्छेदान्तरम्
 EditWorkspaceText.RibbonBlockProperties	खण्डगुणाः
+EditWorkspaceText.RibbonRestoreDesign	पुनः स्थाप्यताम्
 EditWorkspaceText.RibbonUpdateFromSelection	चयनात् अद्यतनीक्रियताम्
 EditWorkspaceText.RibbonActiveStyle	सक्रिया शैली
 EditWorkspaceText.RibbonStyleGallery	शैलीवीथी
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	वर्णाङ्कनम्
 ReadingText.RibbonMargins	उपान्ताः
 ReadingText.RibbonNavigation	सञ्चारः
 ReadingText.RibbonReading	पठनम्
-ReadingText.RibbonReviewMarks	समीक्षा
+ReadingText.RibbonReviewMarks	समीक्षाचिह्नानि
 ReadingText.RibbonSourcePages	आकरपृष्ठानि
 ReadingText.RibbonTextMarks	पाठचिह्नानि
 ReadingText.RibbonUnderlineText	अधोरेखा
@@ -4009,6 +4012,11 @@ RibbonText.Link	परिसन्धिः
 RibbonText.Presentation	प्रस्तुतिः
 RibbonText.Proofing	भाषापरीक्षा
 RibbonText.ResizeSourceColumns	आकरस्तम्भानां परिमाणं परिवर्त्यताम्…
+RibbonText.RibbonAllPanels	सर्वाणि फलकानि
+RibbonText.RibbonConfiguration	व्यवस्थाः
+RibbonText.RibbonPanelLayouts	फलकसंस्थानानि
+RibbonText.RibbonSemanticStructure	अर्थसंरचना
+RibbonText.RibbonWindow	गवाक्षः
 RibbonText.Ruler	मानदण्डः
 RibbonText.Size	परिमाणम्
 RibbonText.Structure	संरचना

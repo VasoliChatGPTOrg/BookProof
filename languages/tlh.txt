@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{1} taDaq {0} mIw lablu'pu'.
 AutomationText.AutomationImported	{1} tavo' {0} mIw lI'lu'pu'.
 AutomationText.AutomationNotImported	{0} lI'laHbe' BookProof: {1}
 AutomationText.RibbonAutomation	De'wI' Qu'
-AutomationText.RibbonAutomationPlan	nab
+AutomationText.RibbonAutomationPlan	chutmey
 AutomationText.RibbonAutomationRun	yIchu'
 AutomationText.AutomationPlanEmpty	DaH mIw Hutlh De'wI' Qu' nab.
 AutomationText.AutomationDryRunRunning	nab waHlI' BookProof.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	velqa' buq
 EditWorkspaceText.Content	mu'mey
 EditWorkspaceText.Home	juH
 EditWorkspaceText.PageMarker	tenwal Degh
+EditWorkspaceText.RibbonFormat	ngutlh tIgh
+EditWorkspaceText.RibbonOutput	ghoch
 EditWorkspaceText.RibbonPasteAsPlainText	mu'mey nap yIlan
 EditWorkspaceText.RibbonPasteSpecial	tIgh yIwIv, yIlan…
 EditWorkspaceText.RibbonFormatPainter	ngutlh tIgh tlhapwI'
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	tlhopDaq…
 EditWorkspaceText.RibbonAfter	'emDaq…
 EditWorkspaceText.RibbonParagraphSpacing	mu'tlhegh meS Daq chIm
 EditWorkspaceText.RibbonBlockProperties	ngogh Dotlhmey
+EditWorkspaceText.RibbonRestoreDesign	yIcheghmoH
 EditWorkspaceText.RibbonUpdateFromSelection	wIvvo' yIchu'choHmoH
 EditWorkspaceText.RibbonActiveStyle	tIgh chu'lu'pu'bogh
 EditWorkspaceText.RibbonStyleGallery	tIgh tetlh
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	yIwewmoH
 ReadingText.RibbonMargins	HeHmey
 ReadingText.RibbonNavigation	chIjmeH mIw
 ReadingText.RibbonReading	laDmeH mIw
-ReadingText.RibbonReviewMarks	nuDmeH mIw
+ReadingText.RibbonReviewMarks	nuDmeH Deghmey
 ReadingText.RibbonSourcePages	Hal tenwalmey
 ReadingText.RibbonTextMarks	mu'mey Deghmey
 ReadingText.RibbonUnderlineText	bIng tlhegh
@@ -4009,6 +4012,11 @@ RibbonText.Link	rarwI'
 RibbonText.Presentation	'angmeH mIw
 RibbonText.Proofing	Hol nuDmeH mIw
 RibbonText.ResizeSourceColumns	Hal tutmey juvmeH mI' yIchoH…
+RibbonText.RibbonAllPanels	Hoch SeHlawmey
+RibbonText.RibbonConfiguration	DuHmey
+RibbonText.RibbonPanelLayouts	SeHlaw nabmey
+RibbonText.RibbonSemanticStructure	Doch qech nab
+RibbonText.RibbonWindow	Qorwagh
 RibbonText.Ruler	juvwI'
 RibbonText.Size	juvmeH mI'
 RibbonText.Structure	paq nab

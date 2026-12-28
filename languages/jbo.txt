@@ -220,7 +220,7 @@ AutomationText.AutomationExported	pu barbei {0} ve pruce la'o gy. {1} .gy.
 AutomationText.AutomationImported	pu nerbei {0} ve pruce zo'e la'o gy. {1} .gy.
 AutomationText.AutomationNotImported	na nerbei la'o gy. {0} .gy. .i {1}
 AutomationText.RibbonAutomation	zmiku gasnu
-AutomationText.RibbonAutomationPlan	pruce liste
+AutomationText.RibbonAutomationPlan	javni
 AutomationText.RibbonAutomationRun	gasnu
 AutomationText.AutomationPlanEmpty	lo pruce liste ca vasru no ve pruce
 AutomationText.AutomationDryRunRunning	ca'o cipra pilno lo pruce liste
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	fukpi vasru
 EditWorkspaceText.Content	se vasru
 EditWorkspaceText.Home	ralju
 EditWorkspaceText.PageMarker	papri sinxa
+EditWorkspaceText.RibbonFormat	se tamgau
+EditWorkspaceText.RibbonOutput	jalge
 EditWorkspaceText.RibbonPasteAsPlainText	fukse'a lo sampu lerpoi
 EditWorkspaceText.RibbonPasteSpecial	steci fukse'a…
 EditWorkspaceText.RibbonFormatPainter	fukygau lo tarmi
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	lidne…
 EditWorkspaceText.RibbonAfter	se lidne…
 EditWorkspaceText.RibbonParagraphSpacing	jufpoi ni sepli
 EditWorkspaceText.RibbonBlockProperties	bliku selkai
+EditWorkspaceText.RibbonRestoreDesign	xruti
 EditWorkspaceText.RibbonUpdateFromSelection	ningau fi'o krasi lo se cuxna
 EditWorkspaceText.RibbonActiveStyle	cabna tarmi
 EditWorkspaceText.RibbonStyleGallery	tarmi jarco liste
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	skari barna
 ReadingText.RibbonMargins	korcanlu
 ReadingText.RibbonNavigation	nu klama
 ReadingText.RibbonReading	nu tcidu
-ReadingText.RibbonReviewMarks	pajni
+ReadingText.RibbonReviewMarks	pajni barna
 ReadingText.RibbonSourcePages	krasi papri
 ReadingText.RibbonTextMarks	lerpoi barna
 ReadingText.RibbonUnderlineText	cnita linji
@@ -4009,6 +4012,11 @@ RibbonText.Link	samjo'e
 RibbonText.Presentation	nu jarco
 RibbonText.Proofing	bangu cipra
 RibbonText.ResizeSourceColumns	stika lo krasi kamju…
+RibbonText.RibbonAllPanels	ro tanbo
+RibbonText.RibbonConfiguration	se stika
+RibbonText.RibbonPanelLayouts	lo stuzi morna pe lo tanbo
+RibbonText.RibbonSemanticStructure	smuni stura
+RibbonText.RibbonWindow	canko
 RibbonText.Ruler	merli grana
 RibbonText.Size	nilbra
 RibbonText.Structure	stura

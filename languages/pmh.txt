@@ -220,7 +220,7 @@ AutomationText.AutomationExported	सोवाणाइं णीणिआइं
 AutomationText.AutomationImported	सोवाणाइं आणिआइं: {0}; संचिआ: {1}.
 AutomationText.AutomationNotImported	{0} ण आणिअं: {1}
 AutomationText.RibbonAutomation	सअंकज्जं
-AutomationText.RibbonAutomationPlan	जोअणा
+AutomationText.RibbonAutomationPlan	णिअमा
 AutomationText.RibbonAutomationRun	पवत्तेह
 AutomationText.AutomationPlanEmpty	सअंकज्जजोअणाए अज्ज वि सोवाणाइं ण संति.
 AutomationText.AutomationDryRunRunning	जोअणाए परिक्खापओओ पवत्तइ.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	पडिलेहफलअं
 EditWorkspaceText.Content	विसओ
 EditWorkspaceText.Home	घरं
 EditWorkspaceText.PageMarker	पिट्ठचिंधं
+EditWorkspaceText.RibbonFormat	रूअविहाणं
+EditWorkspaceText.RibbonOutput	णिग्गमो
 EditWorkspaceText.RibbonPasteAsPlainText	सरलं पाढं लाएह
 EditWorkspaceText.RibbonPasteSpecial	विसेसेण लाएह…
 EditWorkspaceText.RibbonFormatPainter	रूअलेवओ
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	पुव्वं…
 EditWorkspaceText.RibbonAfter	पच्छा…
 EditWorkspaceText.RibbonParagraphSpacing	अणुच्छेअंतरं
 EditWorkspaceText.RibbonBlockProperties	पिंडस्स धम्मा
+EditWorkspaceText.RibbonRestoreDesign	पुणो आणेह
 EditWorkspaceText.RibbonUpdateFromSelection	चिणिआओ णवीकरेह
 EditWorkspaceText.RibbonActiveStyle	पवत्तमाणी रीई
 EditWorkspaceText.RibbonStyleGallery	रीइसाला
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	उज्जोओ
 ReadingText.RibbonMargins	उवंता
 ReadingText.RibbonNavigation	मग्गदंसणं
 ReadingText.RibbonReading	पढणं
-ReadingText.RibbonReviewMarks	समिक्खा
+ReadingText.RibbonReviewMarks	समिक्खाचिंधाइं
 ReadingText.RibbonSourcePages	उग्गमपिट्ठाइं
 ReadingText.RibbonTextMarks	पाढचिंधाइं
 ReadingText.RibbonUnderlineText	हेट्ठरेहा
@@ -4009,6 +4012,11 @@ RibbonText.Link	संबंधो
 RibbonText.Presentation	रूअदंसणं
 RibbonText.Proofing	पाढसोहणं
 RibbonText.ResizeSourceColumns	उग्गमखंभाणं परिमाणं परिवत्तेह…
+RibbonText.RibbonAllPanels	सव्वाइं फलआइं
+RibbonText.RibbonConfiguration	ववत्थाओ
+RibbonText.RibbonPanelLayouts	फलअरअणाओ
+RibbonText.RibbonSemanticStructure	अत्थसंठाणं
+RibbonText.RibbonWindow	गवक्खं
 RibbonText.Ruler	माणदंडो
 RibbonText.Size	परिमाणं
 RibbonText.Structure	संठाणं

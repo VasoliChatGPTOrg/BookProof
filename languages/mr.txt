@@ -220,7 +220,7 @@ AutomationText.AutomationExported	{1} मध्ये निर्यात क�
 AutomationText.AutomationImported	{1} मधून आयात केलेले टप्पे: {0}.
 AutomationText.AutomationNotImported	{0} आयात झाली नाही: {1}
 AutomationText.RibbonAutomation	स्वयंचलन
-AutomationText.RibbonAutomationPlan	योजना
+AutomationText.RibbonAutomationPlan	नियम
 AutomationText.RibbonAutomationRun	चालवा
 AutomationText.AutomationPlanEmpty	स्वयंचलन योजनेत अद्याप कोणतेही टप्पे नाहीत.
 AutomationText.AutomationDryRunRunning	योजनेचा चाचणी रन चालू आहे.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	क्लिपबोर्ड
 EditWorkspaceText.Content	आशय
 EditWorkspaceText.Home	होम
 EditWorkspaceText.PageMarker	पृष्ठ चिन्हक
+EditWorkspaceText.RibbonFormat	फॉरमॅटिंग
+EditWorkspaceText.RibbonOutput	आउटपुट
 EditWorkspaceText.RibbonPasteAsPlainText	साधा मजकूर म्हणून पेस्ट करा
 EditWorkspaceText.RibbonPasteSpecial	विशेष पेस्ट…
 EditWorkspaceText.RibbonFormatPainter	फॉरमॅट पेंटर
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	आधी…
 EditWorkspaceText.RibbonAfter	नंतर…
 EditWorkspaceText.RibbonParagraphSpacing	परिच्छेदांमधील अंतर
 EditWorkspaceText.RibbonBlockProperties	ब्लॉक गुणधर्म
+EditWorkspaceText.RibbonRestoreDesign	पुनर्संचयित करा
 EditWorkspaceText.RibbonUpdateFromSelection	निवडीवरून अपडेट करा
 EditWorkspaceText.RibbonActiveStyle	सक्रिय शैली
 EditWorkspaceText.RibbonStyleGallery	शैली गॅलरी
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	हायलाइट
 ReadingText.RibbonMargins	समास
 ReadingText.RibbonNavigation	नेव्हिगेशन
 ReadingText.RibbonReading	वाचन
-ReadingText.RibbonReviewMarks	पुनरावलोकन
+ReadingText.RibbonReviewMarks	पुनरावलोकन खुणा
 ReadingText.RibbonSourcePages	स्रोत पृष्ठे
 ReadingText.RibbonTextMarks	मजकूर खुणा
 ReadingText.RibbonUnderlineText	अधोरेखित
@@ -4009,6 +4012,11 @@ RibbonText.Link	लिंक
 RibbonText.Presentation	सादरीकरण
 RibbonText.Proofing	मुद्रितशोधन
 RibbonText.ResizeSourceColumns	स्रोत स्तंभांचा आकार बदला…
+RibbonText.RibbonAllPanels	सर्व पॅनेल
+RibbonText.RibbonConfiguration	सेटिंग्ज
+RibbonText.RibbonPanelLayouts	पॅनेल मांडण्या
+RibbonText.RibbonSemanticStructure	अर्थसूचक रचना
+RibbonText.RibbonWindow	विंडो
 RibbonText.Ruler	मोजपट्टी
 RibbonText.Size	आकार
 RibbonText.Structure	रचना

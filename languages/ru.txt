@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Экспортировано этапов: {0}
 AutomationText.AutomationImported	Импортировано этапов: {0}, файл: {1}.
 AutomationText.AutomationNotImported	Файл {0} не импортирован: {1}
 AutomationText.RibbonAutomation	Автоматизация
-AutomationText.RibbonAutomationPlan	План
+AutomationText.RibbonAutomationPlan	Правила
 AutomationText.RibbonAutomationRun	Запустить
 AutomationText.AutomationPlanEmpty	В плане автоматизации пока нет этапов.
 AutomationText.AutomationDryRunRunning	Выполняется пробный запуск плана.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Буфер обмена
 EditWorkspaceText.Content	Содержимое
 EditWorkspaceText.Home	Главная
 EditWorkspaceText.PageMarker	Метка страницы
+EditWorkspaceText.RibbonFormat	Форматирование
+EditWorkspaceText.RibbonOutput	Вывод
 EditWorkspaceText.RibbonPasteAsPlainText	Вставить как простой текст
 EditWorkspaceText.RibbonPasteSpecial	Специальная вставка…
 EditWorkspaceText.RibbonFormatPainter	Формат по образцу
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	До…
 EditWorkspaceText.RibbonAfter	После…
 EditWorkspaceText.RibbonParagraphSpacing	Интервал между абзацами
 EditWorkspaceText.RibbonBlockProperties	Свойства блока
+EditWorkspaceText.RibbonRestoreDesign	Восстановить
 EditWorkspaceText.RibbonUpdateFromSelection	Обновить по выделению
 EditWorkspaceText.RibbonActiveStyle	Активный стиль
 EditWorkspaceText.RibbonStyleGallery	Галерея стилей
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Подсветка
 ReadingText.RibbonMargins	Поля
 ReadingText.RibbonNavigation	Навигация
 ReadingText.RibbonReading	Чтение
-ReadingText.RibbonReviewMarks	Просмотр
+ReadingText.RibbonReviewMarks	Пометки просмотра
 ReadingText.RibbonSourcePages	Страницы источника
 ReadingText.RibbonTextMarks	Пометки в тексте
 ReadingText.RibbonUnderlineText	Подчеркивание
@@ -4009,6 +4012,11 @@ RibbonText.Link	Ссылка
 RibbonText.Presentation	Представление
 RibbonText.Proofing	Корректура
 RibbonText.ResizeSourceColumns	Изменить ширину столбцов источников…
+RibbonText.RibbonAllPanels	Все панели
+RibbonText.RibbonConfiguration	Настройки
+RibbonText.RibbonPanelLayouts	Компоновки панелей
+RibbonText.RibbonSemanticStructure	Семантическая структура
+RibbonText.RibbonWindow	Окно
 RibbonText.Ruler	Линейка
 RibbonText.Size	Размер
 RibbonText.Structure	Структура

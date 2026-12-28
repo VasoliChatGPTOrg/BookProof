@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Експортовано етапів: {0}, ф
 AutomationText.AutomationImported	Імпортовано етапів: {0}, файл: {1}.
 AutomationText.AutomationNotImported	{0} не імпортовано: {1}
 AutomationText.RibbonAutomation	Автоматизація
-AutomationText.RibbonAutomationPlan	План
+AutomationText.RibbonAutomationPlan	Правила
 AutomationText.RibbonAutomationRun	Запуск
 AutomationText.AutomationPlanEmpty	У плані автоматизації ще немає етапів.
 AutomationText.AutomationDryRunRunning	Виконується пробний запуск плану.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Буфер обміну
 EditWorkspaceText.Content	Вміст
 EditWorkspaceText.Home	Основне
 EditWorkspaceText.PageMarker	Маркер сторінки
+EditWorkspaceText.RibbonFormat	Форматування
+EditWorkspaceText.RibbonOutput	Виведення
 EditWorkspaceText.RibbonPasteAsPlainText	Вставити як звичайний текст
 EditWorkspaceText.RibbonPasteSpecial	Спеціальне вставлення…
 EditWorkspaceText.RibbonFormatPainter	Формат за зразком
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Перед…
 EditWorkspaceText.RibbonAfter	Після…
 EditWorkspaceText.RibbonParagraphSpacing	Інтервал між абзацами
 EditWorkspaceText.RibbonBlockProperties	Властивості блока
+EditWorkspaceText.RibbonRestoreDesign	Відновити
 EditWorkspaceText.RibbonUpdateFromSelection	Оновити за виділенням
 EditWorkspaceText.RibbonActiveStyle	Активний стиль
 EditWorkspaceText.RibbonStyleGallery	Колекція стилів
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Підсвітити
 ReadingText.RibbonMargins	Поля
 ReadingText.RibbonNavigation	Навігація
 ReadingText.RibbonReading	Читання
-ReadingText.RibbonReviewMarks	Рецензування
+ReadingText.RibbonReviewMarks	Позначки рецензування
 ReadingText.RibbonSourcePages	Сторінки джерела
 ReadingText.RibbonTextMarks	Позначки в тексті
 ReadingText.RibbonUnderlineText	Підкреслити
@@ -4009,6 +4012,11 @@ RibbonText.Link	Посилання
 RibbonText.Presentation	Подання
 RibbonText.Proofing	Коректура
 RibbonText.ResizeSourceColumns	Змінити ширину стовпців джерел…
+RibbonText.RibbonAllPanels	Усі панелі
+RibbonText.RibbonConfiguration	Налаштування
+RibbonText.RibbonPanelLayouts	Макети панелей
+RibbonText.RibbonSemanticStructure	Семантична структура
+RibbonText.RibbonWindow	Вікно
 RibbonText.Ruler	Лінійка
 RibbonText.Size	Розмір
 RibbonText.Structure	Структура

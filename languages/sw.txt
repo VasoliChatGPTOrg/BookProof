@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Awamu zilizosafirishwa kwenda {1}: {0}.
 AutomationText.AutomationImported	Awamu zilizoletwa kutoka {1}: {0}.
 AutomationText.AutomationNotImported	{0} haikuletwa: {1}
 AutomationText.RibbonAutomation	Otomatiki
-AutomationText.RibbonAutomationPlan	Mpango
+AutomationText.RibbonAutomationPlan	Kanuni
 AutomationText.RibbonAutomationRun	Endesha
 AutomationText.AutomationPlanEmpty	Mpango wa otomatiki bado hauna awamu.
 AutomationText.AutomationDryRunRunning	Jaribio la mpango linaendeshwa.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Ubao wa kunakili
 EditWorkspaceText.Content	Maudhui
 EditWorkspaceText.Home	Mwanzo
 EditWorkspaceText.PageMarker	Alama ya ukurasa
+EditWorkspaceText.RibbonFormat	Umbizo
+EditWorkspaceText.RibbonOutput	Matokeo
 EditWorkspaceText.RibbonPasteAsPlainText	Bandika kama maandishi matupu
 EditWorkspaceText.RibbonPasteSpecial	Bandika maalum…
 EditWorkspaceText.RibbonFormatPainter	Kinakili umbizo
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Kabla…
 EditWorkspaceText.RibbonAfter	Baada…
 EditWorkspaceText.RibbonParagraphSpacing	Nafasi kati ya aya
 EditWorkspaceText.RibbonBlockProperties	Sifa za bloku
+EditWorkspaceText.RibbonRestoreDesign	Rejesha
 EditWorkspaceText.RibbonUpdateFromSelection	Sasisha kutoka uteuzi
 EditWorkspaceText.RibbonActiveStyle	Mtindo unaotumika
 EditWorkspaceText.RibbonStyleGallery	Matunzio ya mitindo
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Angazia
 ReadingText.RibbonMargins	Pambizo
 ReadingText.RibbonNavigation	Urambazaji
 ReadingText.RibbonReading	Usomaji
-ReadingText.RibbonReviewMarks	Kagua
+ReadingText.RibbonReviewMarks	Alama za ukaguzi
 ReadingText.RibbonSourcePages	Kurasa za chanzo
 ReadingText.RibbonTextMarks	Alama za maandishi
 ReadingText.RibbonUnderlineText	Pigia mstari
@@ -4009,6 +4012,11 @@ RibbonText.Link	Kiungo
 RibbonText.Presentation	Uwasilishaji
 RibbonText.Proofing	Usahihishaji
 RibbonText.ResizeSourceColumns	Badilisha ukubwa wa safu za vyanzo…
+RibbonText.RibbonAllPanels	Paneli zote
+RibbonText.RibbonConfiguration	Mipangilio
+RibbonText.RibbonPanelLayouts	Mipangilio ya paneli
+RibbonText.RibbonSemanticStructure	Muundo wa kisemantiki
+RibbonText.RibbonWindow	Dirisha
 RibbonText.Ruler	Rula
 RibbonText.Size	Ukubwa
 RibbonText.Structure	Muundo

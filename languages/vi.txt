@@ -220,7 +220,7 @@ AutomationText.AutomationExported	Đã xuất {0} giai đoạn sang {1}.
 AutomationText.AutomationImported	Đã nhập {0} giai đoạn từ {1}.
 AutomationText.AutomationNotImported	Chưa nhập được {0}: {1}
 AutomationText.RibbonAutomation	Tự động hóa
-AutomationText.RibbonAutomationPlan	Kế hoạch
+AutomationText.RibbonAutomationPlan	Quy tắc
 AutomationText.RibbonAutomationRun	Chạy
 AutomationText.AutomationPlanEmpty	Kế hoạch tự động hóa chưa có giai đoạn nào.
 AutomationText.AutomationDryRunRunning	Đang chạy thử kế hoạch.
@@ -825,6 +825,8 @@ EditWorkspaceText.Clipboard	Bảng tạm
 EditWorkspaceText.Content	Nội dung
 EditWorkspaceText.Home	Trang đầu
 EditWorkspaceText.PageMarker	Mốc trang
+EditWorkspaceText.RibbonFormat	Định dạng
+EditWorkspaceText.RibbonOutput	Đầu ra
 EditWorkspaceText.RibbonPasteAsPlainText	Dán văn bản thuần
 EditWorkspaceText.RibbonPasteSpecial	Dán đặc biệt…
 EditWorkspaceText.RibbonFormatPainter	Chổi định dạng
@@ -834,6 +836,7 @@ EditWorkspaceText.RibbonBefore	Trước…
 EditWorkspaceText.RibbonAfter	Sau…
 EditWorkspaceText.RibbonParagraphSpacing	Khoảng cách đoạn
 EditWorkspaceText.RibbonBlockProperties	Thuộc tính khối
+EditWorkspaceText.RibbonRestoreDesign	Khôi phục
 EditWorkspaceText.RibbonUpdateFromSelection	Cập nhật từ vùng chọn
 EditWorkspaceText.RibbonActiveStyle	Kiểu đang dùng
 EditWorkspaceText.RibbonStyleGallery	Bộ sưu tập kiểu
@@ -3318,7 +3321,7 @@ ReadingText.RibbonHighlightText	Tô sáng
 ReadingText.RibbonMargins	Lề
 ReadingText.RibbonNavigation	Điều hướng
 ReadingText.RibbonReading	Đọc
-ReadingText.RibbonReviewMarks	Duyệt
+ReadingText.RibbonReviewMarks	Dấu duyệt
 ReadingText.RibbonSourcePages	Trang nguồn
 ReadingText.RibbonTextMarks	Đánh dấu văn bản
 ReadingText.RibbonUnderlineText	Gạch chân
@@ -4009,6 +4012,11 @@ RibbonText.Link	Liên kết
 RibbonText.Presentation	Trình bày
 RibbonText.Proofing	Soát lỗi
 RibbonText.ResizeSourceColumns	Đổi cỡ các cột nguồn…
+RibbonText.RibbonAllPanels	Mọi ngăn
+RibbonText.RibbonConfiguration	Cài đặt
+RibbonText.RibbonPanelLayouts	Bố cục ngăn
+RibbonText.RibbonSemanticStructure	Cấu trúc ngữ nghĩa
+RibbonText.RibbonWindow	Cửa sổ
 RibbonText.Ruler	Thước
 RibbonText.Size	Cỡ
 RibbonText.Structure	Cấu trúc
