@@ -63,13 +63,13 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
         Assert.Equal( [ "update-style-from-selection", "style-from-selection", "style-inventory" ], actions.Choices.Select( choice => choice.Id ) );
     }
 
-    // #471, #647 and #355 (941f04da). Paste Special shares the main command. Keep the PDF page option.
+    // #471, #647 and #355 (941f04da). #709 keeps one menu entry per paste action and preserves the PDF page option.
     [ Fact ]
     public void SplitButtonsKeepPrimaryActionsAndOrderedChoices()
     {
         var split = Items().OfType<RibbonSplitButton>().ToArray();
         Assert.Equal( [ "paste", "insert-table", "insert-page" ], split.Select( button => button.Id ) );
-        Assert.True( split[ 0 ].Choices is [ ( "sr-Paste", "paste" ), ( "sr-RibbonPasteAsPlainText", "paste-plain" ), ( "sr-RibbonPasteSpecial", "paste" ) ] );
+        Assert.True( split[ 0 ] is { Label: "sr-Paste", Choices: [ ( "sr-RibbonPasteSpecial", "paste" ), ( "sr-RibbonPasteAsPlainText", "paste-plain" ) ] } );
         Assert.True( split[ 1 ].Choices is [ ( "sr-RibbonInsertTable", "insert-table" ), ( "sr-RibbonFromClipboard", "table-from-clipboard" ) ] );
         Assert.True( split[ 2 ].Choices is [ ( "sr-RibbonInsertMarker", "insert-page" ), ( "sr-RibbonAutoIncrement", "page-auto-increment" ), ( "sr-RibbonUsePdfPage", "page-from-pdf" ) ] );
     }

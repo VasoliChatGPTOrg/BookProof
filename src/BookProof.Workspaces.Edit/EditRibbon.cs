@@ -26,7 +26,7 @@ internal static class EditRibbon
         RibbonGroupContent Clipboard() => tools.Group( "Clipboard",
             2,
             new RibbonSplitButton( "paste", text( "Paste" ), "paste",
-                ( text( "Paste" ), "paste" ), ( text( "RibbonPasteAsPlainText" ), "paste-plain" ), ( text( "RibbonPasteSpecial" ), "paste" ) ),
+                ( text( "RibbonPasteSpecial" ), "paste" ), ( text( "RibbonPasteAsPlainText" ), "paste-plain" ) ),
             new RibbonColumn( new RibbonRow( tools.Icon( "cut", "Cut", "cut" ), tools.Icon( "copy", "Copy", "copy" ) ),
                 Menu( text( "RibbonFormatPainter" ), "format-painter",
                     ( text( "CopyInlineFormatting" ), "copy-formatting" ), ( text( "ApplyCopiedInlineFormatting" ), "apply-formatting" ) ) ) );
