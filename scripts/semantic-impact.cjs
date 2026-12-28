@@ -67,6 +67,14 @@ function affected(before, after) {
   return changes;
 }
 
+// #703. These labels only explain an existing miss. They never authorize reuse.
+function contextReason(before, after) {
+  const fields = ['options', 'analyzers', 'references', 'sources'];
+  const complete = fields.every(key => hex(before?.[key]) && hex(after?.[key]));
+  const changed = complete && fields.filter(key => before[key] !== after[key]);
+  return changed?.length ? 'compiler context (' + changed.join(', ') + ')' : 'compiler context';
+}
+
 function keys(entry, index, tool) {
   const signatures = index.symbols.map(({id, accessibility, contract}) => [id, accessibility, contract]);
   const model = digest({source: entry.local, context: index.context, symbols: index.symbols});
@@ -160,8 +168,11 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
   }
   function prepare() {
     try {
-      compile();
+      const detail = compile();
       index = JSON.parse(readFileSync(join(directory, 'index.json'), 'utf8'));
+      if (detail) {
+        try { index.parts = JSON.parse(detail); } catch { /* Older workers provide no breakdown. */ }
+      }
       if (!hex(index.context) || !index.symbols.length || index.fallback.length) {
         reason = index.fallback.join(', ') || 'incomplete compiler context';
         return;
@@ -177,7 +188,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
         const differences = [];
         if (previous.local !== entry.local) differences.push('local inputs');
         if (previous.tool !== toolHash) differences.push('InspectCode tool');
-        if (previous.index.context !== index.context) differences.push('compiler context');
+        if (previous.index.context !== index.context) differences.push(contextReason(previous.index.parts, index.parts));
         if (changed) differences.push('declarations');
         reason = differences.length ? 'Changed: ' + differences.join(', ') : 'inspection key mismatch';
       } else if (env.BOOKPROOF_IMPACT === 'observe') reason = 'matching cached evidence, fresh comparison required';

@@ -125,6 +125,18 @@ dependency graph. An empty list means no contract changed. An absent list means 
 available. A contract can change without invalidating a consumer, for example when a producer adds
 an unrelated class. The list explains the inputs and never authorizes a cache hit.
 
+When both replays supply diagnostic hashes, a compiler context miss also names the changed parts.
+
+- `options` covers the Roslyn assembly identity and non-reference command line.
+- `analyzers` covers analyzer configuration, analyzer binaries and additional files.
+- `references` covers resolved metadata, aliases and the verified contract or unused marker.
+- `sources` covers the source paths and contents, including generated files.
+
+The hashes describe consecutive segments of the existing compiler context. The complete key still
+decides reuse. An older record without all four hashes leaves the reason at `compiler context`.
+For example, six workers in run 2829 reported zero changed declarations and a changed WorkspaceModel
+contract. Those records cannot identify which part caused the miss.
+
 ## Server validation
 
 * Compare cold and warm successful runs on main. Record the run and job URLs, revisions, number of affected packages,

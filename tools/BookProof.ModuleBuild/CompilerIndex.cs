@@ -16,7 +16,9 @@ internal sealed partial class PackageStore
         var references = plan.Modules.Where( item => verified.ContainsKey( item.Id ) )
             .Select( item => Receipt( Path.Combine( root, ".bookproof", "module-upstream", item.FileName ) ).Reference )
             .OfType<ReferenceProof>().ToDictionary( proof => proof.Assembly, StringComparer.Ordinal );
-        var index = CompilerIndex.Read( project, directory, references, revision, verified.ContainsKey( "BookProof.Module.Generators" ) );
+        var parts = new Dictionary<string, string>( StringComparer.Ordinal );
+        var index = CompilerIndex.Read( project, directory, references, revision, verified.ContainsKey( "BookProof.Module.Generators" ), parts );
+        Console.WriteLine( JsonSerializer.Serialize( parts, BuildJson.Default.PackageHashes ) );
         File.WriteAllBytes( Path.Combine( directory, "index.json" ), JsonSerializer.SerializeToUtf8Bytes( index, BuildJson.Default.SymbolIndex ) );
     }
 }
@@ -61,7 +63,7 @@ internal static class CompilerIndex
     }
 
     internal static SymbolIndex Read( string project, string directory, IReadOnlyDictionary<string, ReferenceProof> references, string revision,
-        bool hasCatalogGenerator = false )
+        bool hasCatalogGenerator = false, Dictionary<string, string>? parts = null )
     {
         var lines = File.ReadAllLines( Path.Combine( directory, "compiler.rsp" ) );
         var arguments = CSharpCommandLineParser.Default.Parse( lines, project, null );
@@ -72,6 +74,7 @@ internal static class CompilerIndex
         }
 
         var context = new StringBuilder().Append( typeof( CSharpCompilation ).Assembly.ManifestModule.ModuleVersionId );
+        var start = 0;
         var fallback = new List<string>();
         foreach ( var line in lines )
         {
@@ -81,12 +84,14 @@ internal static class CompilerIndex
                 context.Append( '\0' ).Append( line );
             }
         }
+        FinishPart( "options" );
         foreach ( var file in arguments.AnalyzerConfigPaths.Concat( arguments.AnalyzerReferences.Select( analyzer => analyzer.FilePath ) )
             .Concat( arguments.AdditionalFiles.Select( additional => additional.Path ) ) )
         {
             var path = Path.GetFullPath( file, project );
             context.Append( '\0' ).Append( path ).Append( '\0' ).Append( PackageVerifier.Hash( path ) );
         }
+        FinishPart( "analyzers" );
         var generated = Path.Combine( directory, "generated" );
         var files = Directory.Exists( generated ) ? Directory.GetFiles( generated, "*.cs", SearchOption.AllDirectories ) : [];
         var catalogs = hasCatalogGenerator && CatalogOutputs( project, generated, arguments.AdditionalFiles.Select( file => file.Path ), files,
@@ -148,6 +153,19 @@ internal static class CompilerIndex
                 context.Append( "ref:" ).Append( proof.Contract );
             }
         }
-        return SymbolIndex.Create( compilation, SymbolIndex.Hash( context.Append( sourceContext ).ToString() ), fallback );
+        FinishPart( "references" );
+        context.Append( sourceContext );
+        FinishPart( "sources" );
+        return SymbolIndex.Create( compilation, SymbolIndex.Hash( context.ToString() ), fallback );
+
+        // #703. Explain a miss without changing the bytes or the order of the compiler context.
+        void FinishPart( string name )
+        {
+            if ( parts is null )
+                return;
+
+            parts[ name ] = SymbolIndex.Hash( context.ToString( start, context.Length - start ) );
+            start = context.Length;
+        }
     }
 }

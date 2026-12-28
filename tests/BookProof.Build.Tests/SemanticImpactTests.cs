@@ -286,12 +286,18 @@ public sealed class SemanticImpactTests
             const string used = "public class Consumer { public int Read() => Api.Value; }";
             const string overload = "public static class Local { public static int Read(this object item) => 0; public static int Call() => (1).Read(); }";
             Assert.Equal( Read( unused, 1 ), Read( unused, 2 ) );
-            Assert.NotEqual( Read( used, 1 ), Read( used, 2 ) );
+            // #703, run 2829. The diagnostic segments must leave the key intact and isolate metadata changes.
+            var before = new Dictionary<string, string>( StringComparer.Ordinal );
+            var after = new Dictionary<string, string>( StringComparer.Ordinal );
+            Assert.Equal( Read( used, 1 ), Read( used, 1, parts: before ) );
+            Assert.NotEqual( Read( used, 1 ), Read( used, 2, parts: after ) );
+            Assert.Equal( [ "options", "analyzers", "references", "sources" ], before.Keys );
+            Assert.Equal( [ "references" ], before.Keys.Where( key => before[ key ] != after[ key ] ) );
             Assert.NotEqual( Read( overload, 1 ), Read( overload, 1, extra: "public static int Read(this int item) => item;" ) );
             Assert.NotEqual( Read( unused, 1, false ), Read( unused, 2, false ) );
             Assert.Throws<InvalidDataException>( () => Read( "public class Consumer : Missing {}", 1 ) );
 
-            string Read( string consumer, int value, bool verified = true, string extra = "" )
+            string Read( string consumer, int value, bool verified = true, string extra = "", Dictionary<string, string>? parts = null )
             {
                 var source = CSharpSyntaxTree.ParseText( $"public static class Api {{ public const int Value = {value}; {extra} }}",
                     cancellationToken: TestContext.Current.CancellationToken );
@@ -304,7 +310,7 @@ public sealed class SemanticImpactTests
                 {
                     proofs.Add( "Producer.dll", new( "Producer.dll", PackageVerifier.Hash( file ), InspectionMetadata.Reference( file, string.Empty ) ) );
                 }
-                return CompilerIndex.Read( path, path, proofs, string.Empty ).Context;
+                return CompilerIndex.Read( path, path, proofs, string.Empty, parts: parts ).Context;
             }
         }
         finally

@@ -56,7 +56,7 @@ test('reverse closure covers both old and new symbols', () => {
   assert.equal(affected([after, index], [after, index]).size, 0);
 });
 
-function fixture(t) {
+function fixture(t, initialParts) {
   const root = mkdtempSync(join(tmpdir(), 'semantic-'));
   t.after(() => rmSync(root, {recursive: true, force: true}));
   const output = join(root, 'source.sarif');
@@ -66,10 +66,11 @@ function fixture(t) {
     GITHUB_EVENT_NAME: 'push', GITHUB_RUN_NUMBER: '11', GITHUB_OUTPUT: join(root, 'output')};
   const directory = join(root, '.bookproof/impact');
   mkdirSync(directory, {recursive: true});
-  function read(model = index, entry = modules()[1]) {
+  function read(model = index, entry = modules()[1], parts = initialParts) {
     const step = impact(root, entry, env, jb, () => {
       if (!model) throw new Error('no compiler trace');
       writeFileSync(join(directory, 'index.json'), JSON.stringify(model));
+      return JSON.stringify(parts);
     });
     step?.prepare();
     return step;
@@ -102,6 +103,23 @@ test('inspection misses distinguish compiler context, local inputs, tool and dec
   assert.equal(reason(read({...index, symbols: [symbol('Consumer.New')]})), 'Changed: declarations');
   writeFileSync(join(root, 'jb'), 'updated inspector');
   assert.equal(reason(read()), 'Changed: InspectCode tool');
+});
+
+// #703. Six consumers in 2829 missed despite unchanged declarations. Labels must never decide a hit.
+test('compiler context details identify the changed inputs without changing reuse', t => {
+  const parts = {options: digest('sdk'), analyzers: digest('tools'), references: digest('api'), sources: digest('source')};
+  const {read, env, output} = fixture(t, parts);
+  const updated = {...parts, references: digest('new api'), sources: digest('generated')};
+  assert.ok(read(index, undefined, updated).restore(output));
+  delete env.GITHUB_OUTPUT;
+  const changed = {...index, context: digest('other context')};
+  for (const [details, label] of [[updated, ' (references, sources)'], [parts, ''], [{references: updated.references}, '']]) {
+    const step = read(changed, undefined, details);
+    assert.equal(step.restore(output), false);
+    step.finish(output, digest('archive'));
+    const receipt = join(output, '../.bookproof/module-cache', consumer.id + '.impact.json');
+    assert.equal(JSON.parse(readFileSync(receipt)).reason, 'Changed: compiler context' + label);
+  }
 });
 
 // #703. A hit can travel to another runner and another revision. Unknown models and release runs fail closed.
