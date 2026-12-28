@@ -137,3 +137,12 @@ test('wave timings distinguish a late finisher from the longest job and preserve
   const single = await summary([first], ['success', 'success'], {count: 1, cached: ['B'], waves: [[{module: 'A'}]]});
   assert.deepEqual(single.tables[0][0], ['1', '1/1', '5m 0s', single.rows[0][0], '5m 0s']);
 });
+
+// #703. The terminal lane can finish late or fail without blocking other work. It must still block promotion.
+test('the final gate requires each planned terminal matrix', async () => {
+  const plan = {count: 2, lanes: [{workers: [{module: 'A'}], leaves: [{module: 'Print'}]}, {workers: [{module: 'B'}], leaves: []}]};
+  const passed = ['success', 'success', 'success'];
+  assert.ok((await summary([], [...passed, 'skipped'], plan)).failure);
+  assert.ok((await summary([], [...passed, 'failure'], plan)).failure);
+  assert.ok(!(await summary([], [...passed, 'success'], plan)).failure);
+});

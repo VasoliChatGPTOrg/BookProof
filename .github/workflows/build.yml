@@ -154,10 +154,10 @@ jobs:
             const selection = JSON.parse(execFileSync('dotnet',
               ['tools/BookProof.ModuleBuild/bin/Release/net11.0/BookProof.ModuleBuild.dll', 'select'],
               {input: JSON.stringify(plan), encoding: 'utf8'}));
-            const schedule = require('./scripts/module-matrix.cjs').schedule(plan.modules, selection);
+            const {waves, ...schedule} = require('./scripts/module-matrix.cjs').schedule(plan.modules, selection);
             core.setOutput('schedule', schedule);
             await core.summary.addHeading('Module jobs', 3)
-              .addRaw(schedule.waves.flat().length + ' scheduled, ' + schedule.cached.length + ' verified in preparation.', true).write();
+              .addRaw(waves.flat().length + ' scheduled, ' + schedule.cached.length + ' verified in preparation.', true).write();
       - name: Share verified packages and isolated retest candidates
         if: fromJSON(steps.schedule.outputs.schedule).base
         uses: actions/upload-artifact@v7
@@ -202,7 +202,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.prepare.outputs.schedule).waves[0] }}
+        include: ${{ fromJSON(needs.prepare.outputs.schedule).lanes[0].workers }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-1:
+    name: ${{ matrix.module }}
+    needs: [prepare]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 0 && fromJSON(needs.prepare.outputs.schedule).lanes[0].leaves[0].module != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.schedule).lanes[0].leaves }}
     permissions:
       contents: read
       security-events: read
@@ -228,6 +251,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -235,7 +259,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[1]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[1]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -246,7 +270,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-2.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[1])) }}
+        include: ${{ fromJSON(needs.independent-2.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[1].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-2:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-1, independent-2]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 1 && fromJSON(needs.prepare.outputs.schedule).lanes[1].leaves[0].module != '' && ((needs.independent-2.result == 'skipped' && needs.module-wave-1.result == 'success') || (needs.independent-2.result == 'success' && needs.independent-2.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-2.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[1].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -272,6 +319,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -279,7 +327,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[2]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[2]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -290,7 +338,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-3.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[2])) }}
+        include: ${{ fromJSON(needs.independent-3.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[2].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-3:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-2, independent-3]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 2 && fromJSON(needs.prepare.outputs.schedule).lanes[2].leaves[0].module != '' && ((needs.independent-3.result == 'skipped' && needs.module-wave-2.result == 'success') || (needs.independent-3.result == 'success' && needs.independent-3.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-3.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[2].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -316,6 +387,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -323,7 +395,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[3]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[3]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -334,7 +406,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-4.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[3])) }}
+        include: ${{ fromJSON(needs.independent-4.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[3].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-4:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-3, independent-4]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 3 && fromJSON(needs.prepare.outputs.schedule).lanes[3].leaves[0].module != '' && ((needs.independent-4.result == 'skipped' && needs.module-wave-3.result == 'success') || (needs.independent-4.result == 'success' && needs.independent-4.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-4.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[3].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -360,6 +455,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -367,7 +463,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[4]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[4]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -378,7 +474,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-5.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[4])) }}
+        include: ${{ fromJSON(needs.independent-5.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[4].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-5:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-4, independent-5]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 4 && fromJSON(needs.prepare.outputs.schedule).lanes[4].leaves[0].module != '' && ((needs.independent-5.result == 'skipped' && needs.module-wave-4.result == 'success') || (needs.independent-5.result == 'success' && needs.independent-5.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-5.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[4].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -404,6 +523,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -411,7 +531,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[5]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[5]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -422,7 +542,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-6.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[5])) }}
+        include: ${{ fromJSON(needs.independent-6.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[5].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-6:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-5, independent-6]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 5 && fromJSON(needs.prepare.outputs.schedule).lanes[5].leaves[0].module != '' && ((needs.independent-6.result == 'skipped' && needs.module-wave-5.result == 'success') || (needs.independent-6.result == 'success' && needs.independent-6.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-6.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[5].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -448,6 +591,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -455,7 +599,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[6]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[6]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -466,7 +610,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-7.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[6])) }}
+        include: ${{ fromJSON(needs.independent-7.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[6].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-7:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-6, independent-7]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 6 && fromJSON(needs.prepare.outputs.schedule).lanes[6].leaves[0].module != '' && ((needs.independent-7.result == 'skipped' && needs.module-wave-6.result == 'success') || (needs.independent-7.result == 'success' && needs.independent-7.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-7.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[6].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -492,6 +659,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -499,7 +667,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[7]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[7]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -510,7 +678,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-8.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[7])) }}
+        include: ${{ fromJSON(needs.independent-8.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[7].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-8:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-7, independent-8]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 7 && fromJSON(needs.prepare.outputs.schedule).lanes[7].leaves[0].module != '' && ((needs.independent-8.result == 'skipped' && needs.module-wave-7.result == 'success') || (needs.independent-8.result == 'success' && needs.independent-8.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-8.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[7].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -536,6 +727,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -543,7 +735,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[8]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[8]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -554,7 +746,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-9.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[8])) }}
+        include: ${{ fromJSON(needs.independent-9.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[8].workers)) }}
+    permissions:
+      contents: read
+      security-events: read
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      rebuild_modules: ${{ inputs.rebuild_modules || false }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  module-leaves-9:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-8, independent-9]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 8 && fromJSON(needs.prepare.outputs.schedule).lanes[8].leaves[0].module != '' && ((needs.independent-9.result == 'skipped' && needs.module-wave-8.result == 'success') || (needs.independent-9.result == 'success' && needs.independent-9.outputs.leaves != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-9.outputs.leaves || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[8].leaves)) }}
     permissions:
       contents: read
       security-events: read
@@ -580,6 +795,7 @@ jobs:
       actions: read
     outputs:
       workers: ${{ steps.select.outputs.workers }}
+      leaves: ${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -587,7 +803,7 @@ jobs:
       - id: select
         uses: actions/github-script@v9
         env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[9]) }}
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[9]) }}
         with:
           script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
 
@@ -598,7 +814,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.independent-10.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[9])) }}
+        include: ${{ fromJSON(needs.independent-10.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).lanes[9].workers)) }}
     permissions:
       contents: read
       security-events: read
@@ -616,7 +832,7 @@ jobs:
 
   module-builds:
     name: Verified module composition
-    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9, module-wave-10]
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9, module-wave-10, module-leaves-1, module-leaves-2, module-leaves-3, module-leaves-4, module-leaves-5, module-leaves-6, module-leaves-7, module-leaves-8, module-leaves-9]
   # End generated module jobs.
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.has_modules == 'true' }}
     runs-on: ubuntu-latest

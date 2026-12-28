@@ -109,10 +109,14 @@ test('Actions recovery reports blocked workers without producing an empty matrix
   core: {notice: text => notices.push(text), setOutput: (...args) => outputs.push(args)}};
   const blocked = {module: 'D', pattern: 'module-package-B'};
   const ready = {module: 'C', pattern: 'module-package-A'};
-  await recover(api, [blocked]);
+  await recover(api, {workers: [blocked], leaves: []});
   assert.deepEqual(outputs, []);
-  await recover(api, [blocked, ready]);
+  await recover(api, {workers: [blocked, ready], leaves: []});
   assert.deepEqual(outputs, [['workers', [ready]]]);
+  // #703. A blocked producer must not suppress another ready terminal job.
+  outputs.length = 0;
+  await recover(api, {workers: [blocked], leaves: [ready]});
+  assert.deepEqual(outputs, [['leaves', [ready]]]);
   assert.ok(notices.every(message => message.endsWith('block: D')));
 });
 
@@ -138,5 +142,44 @@ test('module queues follow the verified input fingerprint through normal and rec
   assert.ok(queues.length > 0);
   for (const queue of queues) {
     assert.ok(queue.endsWith("    concurrency:\n      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}\n      cancel-in-progress: false\n"));
+  }
+});
+
+// #703. Print ran alone for 19 minutes in wave 5 of 2829. Formatting did not consume its output.
+test('terminal packages run beside producers and do not delay the next wave', () => {
+  const graph = [
+    {id: 'Base'}, {id: 'Print', dependencies: ['Base']}, {id: 'Editor', dependencies: ['Base']},
+    {id: 'Formatting', dependencies: ['Editor']}
+  ];
+  const qualified = graph.map(({id, dependencies = []}) => ({
+    id: 'BookProof.Module.' + id, dependencies: dependencies.map(name => 'BookProof.Module.' + name)
+  }));
+  const plan = schedule(qualified);
+  const ids = workers => workers.map(worker => worker.module.split('.').at(-1));
+  assert.deepEqual(plan.lanes.map(lane => ids(lane.workers)), [['Base'], ['Editor'], ['Formatting']]);
+  assert.deepEqual(ids(plan.lanes[1].leaves), ['Print']);
+  const workflow = update('  # Generated module jobs (old).\n  # End generated module jobs.', qualified);
+  assert.match(workflow, /module-wave-3:\n    name: .*\n    needs: \[prepare, module-wave-2, independent-3\]/);
+  assert.match(workflow, /module-builds:\n    name: .*\n    needs: .*module-leaves-2/);
+  const warm = schedule(qualified, {'BookProof.Module.Base': 'verified', 'BookProof.Module.Editor': 'verified'});
+  assert.equal(warm.lanes.length, 1);
+  assert.equal(warm.lanes[0].workers.length, 2);
+  assert.deepEqual(warm.lanes[0].leaves, []);
+});
+
+// #703. Every pending upstream package must be on a producer path even when the intermediate is cached.
+test('each pending job appears once and no later job requires a terminal artifact', () => {
+  for (const cached of [null, ...modules.map(m => m.id)]) {
+    const plan = schedule(modules, cached ? {[cached]: 'verified'} : {});
+    const leaves = new Set();
+    for (const [i, {workers, leaves: terminal}] of plan.lanes.entries()) {
+      assert.ok(workers.length);
+      assert.deepEqual([...workers, ...terminal].sort((a, b) => a.module.localeCompare(b.module)),
+        [...plan.waves[i]].sort((a, b) => a.module.localeCompare(b.module)));
+      for (const worker of plan.waves[i]) {
+        for (const id of leaves) assert.ok(!worker.pattern.replace(/^\{|\}$/g, '').split(',').includes('module-package-' + id));
+      }
+      for (const item of terminal) leaves.add(item.module);
+    }
   }
 });

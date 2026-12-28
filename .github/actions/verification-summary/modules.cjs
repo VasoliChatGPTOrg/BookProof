@@ -72,7 +72,7 @@ function reportWaves(summary, waves, entries) {
       elapsed((last.time.end - alone) / 1000)];
   });
   summary.addHeading('Time by module wave', 3);
-  summary.addRaw('From first start to last finish. Time alone excludes queue gaps and does not predict savings. ' +
+  summary.addRaw('From first start to last finish within each wave. Waves can overlap. Time alone excludes queue gaps and does not predict savings. ' +
     'Incomplete waves show only the measured count.', true);
   summary.addTable([['Wave', 'Measured / planned', 'Window', 'Finished last', 'Time alone at end']
     .map(data => ({data, header: true})), ...rows]);
@@ -81,8 +81,9 @@ function reportWaves(summary, waves, entries) {
 module.exports = async ({github, context, core}, ids, results, registry, schedule) => {
   // Only empty waves may be skipped. The final composition still checks every receipt.
   const cached = new Set(schedule?.cached);
+  const terminalJobs = schedule?.lanes?.filter(lane => lane.leaves.length).length ?? 0;
   const complete = schedule
-    ? results.filter(result => result === 'success').length === schedule.count + 1 &&
+    ? results.filter(result => result === 'success').length === schedule.count + terminalJobs + 1 &&
       results.every(result => result === 'success' || result === 'skipped')
     : results.length >= 2 && results.every(result => result === 'success');
   if (!complete) {
@@ -120,7 +121,7 @@ module.exports = async ({github, context, core}, ids, results, registry, schedul
     summary.addRaw(`\nMeasured ${times.length}/${ids.length - cached.size} module jobs · Window ${elapsed((last - first) / 1000)} · ` +
       `${minutes.toFixed(1)} runner-minutes · Longest job ${entries[0].label} (${elapsed(times[0].seconds)})`, true);
   }
-  reportWaves(summary, schedule?.waves, entries);
+  reportWaves(summary, schedule?.lanes?.map(({workers, leaves}) => [...workers, ...leaves]) ?? schedule?.waves, entries);
   await summary.addTable([['Module', 'Outcome', 'Elapsed'].map(data => ({data, header: true})), ...rows]).write();
   // #675. Preserve preparation evidence even if a later worker failed. A
   // package verified here has no individual job, duration or analysis log.

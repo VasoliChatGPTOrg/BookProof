@@ -88,7 +88,13 @@ function schedule(modules, selection = {}) {
     return index;
   }
   for (const id of workers.keys()) assign(id);
-  return {waves, cached, count: waves.length, base: Object.keys(selection).length > 0};
+  // #703. Only producers hold the next wave. Keep the final wave in one matrix.
+  const producers = new Set([...workers.values()].flatMap(worker => worker.parents));
+  const lanes = waves.map((wave, index) => index === waves.length - 1 ? {workers: wave, leaves: []} : {
+    workers: wave.filter(item => producers.has(item.module)),
+    leaves: wave.filter(item => !producers.has(item.module))
+  });
+  return {waves, lanes, cached, count: waves.length, base: Object.keys(selection).length > 0};
 }
 
 // #666. A failed matrix member must only block consumers of its missing package.
@@ -103,20 +109,24 @@ function availableWorkers(wave, artifacts) {
 async function recover({github, context, core}, wave) {
   const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts,
     {...context.repo, run_id: context.runId, per_page: 100});
-  const ready = availableWorkers(wave, artifacts);
-  const blocked = wave.filter(item => !ready.includes(item)).map(item => item.module);
-  if (blocked.length) core.notice('Missing upstream packages block: ' + blocked.join(', '));
-  if (ready.length) core.setOutput('workers', ready);
+  for (const [key, items] of Object.entries(wave)) {
+    const ready = availableWorkers(items, artifacts);
+    const blocked = items.filter(item => !ready.includes(item)).map(item => item.module);
+    if (blocked.length) core.notice('Missing upstream packages block: ' + blocked.join(', '));
+    if (ready.length) core.setOutput(key, ready);
+  }
 }
 
 function render(modules) {
   const needs = ['prepare'];
+  const leaves = [];
+  const depth = schedule(modules).count;
   let text = `${start}${command}).\n`;
-  for (let index = 0; index < schedule(modules).count; ++index) {
+  for (let index = 0; index < depth; ++index) {
     const name = 'module-wave-' + (index + 1);
     const previous = needs.at(-1);
     const recovery = 'independent-' + (index + 1);
-    const planned = 'fromJSON(needs.prepare.outputs.schedule).waves[' + index + ']';
+    const planned = 'fromJSON(needs.prepare.outputs.schedule).lanes[' + index + ']';
     const active = "!cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > " + index;
     if (index) {
       text += `  ${recovery}:
@@ -129,6 +139,7 @@ function render(modules) {
       actions: read
     outputs:
       workers: \${{ steps.select.outputs.workers }}
+      leaves: \${{ steps.select.outputs.leaves }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -142,13 +153,16 @@ function render(modules) {
 
 `;
     }
-    const workers = 'needs.' + recovery + '.outputs.workers';
-    const condition = index
-      ? `${active} && ((needs.${recovery}.result == 'skipped' && needs.${previous}.result == 'success') ||` +
-        ` (needs.${recovery}.result == 'success' && ${workers} != ''))`
-      : active;
-    const include = index ? 'fromJSON(' + workers + ' || toJSON(' + planned + '))' : planned;
-    text += `  ${name}:
+    function matrix(id, key) {
+      const ready = 'needs.' + recovery + '.outputs.' + key;
+      const group = planned + '.' + key;
+      const enabled = key === 'workers' ? active : active + " && " + group + "[0].module != ''";
+      const condition = index
+        ? `${enabled} && ((needs.${recovery}.result == 'skipped' && needs.${previous}.result == 'success') ||` +
+          ` (needs.${recovery}.result == 'success' && ${ready} != ''))`
+        : enabled;
+      const include = index ? 'fromJSON(' + ready + ' || toJSON(' + group + '))' : group;
+      text += `  ${id}:
     name: \${{ matrix.module }}
     needs: [${index ? 'prepare, ' + previous + ', ' + recovery : previous}]
     if: \${{ ${condition} }}
@@ -172,11 +186,18 @@ function render(modules) {
       AUTOFIX_TOKEN: \${{ secrets.AUTOFIX_TOKEN }}
 
 `;
+    }
+    matrix(name, 'workers');
+    if (index < depth - 1) {
+      const terminal = 'module-leaves-' + (index + 1);
+      matrix(terminal, 'leaves');
+      leaves.push(terminal);
+    }
     needs.push(name);
   }
   return text + `  module-builds:
     name: Verified module composition
-    needs: [${needs.join(', ')}]
+    needs: [${[...needs, ...leaves].join(', ')}]
 ${end}`;
 }
 
