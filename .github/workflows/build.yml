@@ -1589,11 +1589,13 @@ jobs:
             exit 1
           fi
           echo "prefix=inspectcode-2026.3.0.2-v3-$INPUT_HASH-$PACKAGE_HASH-" >> "$GITHUB_OUTPUT"
+      # #703. Share one immutable index per graph and package set. The prefix also finds older run-specific keys.
       - name: Restore the inspection caches
+        id: restore-index
         uses: actions/cache/restore@v5
         with:
           path: ${{ runner.temp }}/inspectcode-caches
-          key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ steps.inspect-cache.outputs.prefix }}index
           restore-keys: ${{ steps.inspect-cache.outputs.prefix }}
       # #670, run 2372. Module tests consume the shared fixture projects and the integrated solution holds only the
       # fixtures, so the solution-wide usage rules cannot be judged for them here. The whole-solution review
@@ -1608,11 +1610,11 @@ jobs:
           mkdir -p artifacts/inspectcode "$RUNNER_TEMP/inspectcode-caches"
           "$RUNNER_TEMP/resharper/jb" inspectcode "${{ needs.prepare.outputs.solution }}" --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --caches-home="$RUNNER_TEMP/inspectcode-caches" --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
       - name: Save the inspection caches
-        if: ${{ always() && steps.inspect.outcome != 'skipped' }}
+        if: ${{ steps.inspect.outcome == 'success' && steps.restore-index.outputs.cache-matched-key == '' }}
         uses: actions/cache/save@v5
         with:
           path: ${{ runner.temp }}/inspectcode-caches
-          key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ steps.inspect-cache.outputs.prefix }}index
       - name: Retain InspectCode report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

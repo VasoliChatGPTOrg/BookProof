@@ -135,7 +135,11 @@ public sealed partial class WorkflowTests
         var restore = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/restore@", StringComparison.Ordinal ) == true );
         Assert.Equal( "${{ steps.inspect-cache.outputs.prefix }}", Field( restore[ "with" ], "restore-keys" ) );
         var save = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/cache/save@", StringComparison.Ordinal ) == true );
-        Assert.Equal( "${{ always() && steps.inspect.outcome != 'skipped' }}", Field( save, "if" ) );
+        // #703. A restored working index never replaces the actual scan or triggers another upload.
+        Assert.Equal( "restore-index", Field( restore, "id" ) );
+        Assert.Equal( "${{ steps.inspect-cache.outputs.prefix }}index", Field( restore[ "with" ], "key" ) );
+        Assert.Equal( Field( restore[ "with" ], "key" ), Field( save[ "with" ], "key" ) );
+        Assert.Equal( "${{ steps.inspect.outcome == 'success' && steps.restore-index.outputs.cache-matched-key == '' }}", Field( save, "if" ) );
     }
 
     // #670, run 2372: 88 of the 101 findings of the first integrated inspection after the module split were usage rules
