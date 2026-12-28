@@ -552,9 +552,8 @@ public sealed partial class ShellChecks
         Assert.True( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
     }
 
-    // Issue #470 (shared contextual validation ribbon): the Validation ribbon joins the header after the print ribbons
-    // (#442, c9c6ed9a) and before Compare and View. The check came with typed workspace tab identities (d0a1a0f6), which
-    // saved layouts select by tag, so the header order is part of that contract.
+    // #709. Compare and Proofing trade header slots in the comparison workspace. The print pages (#442)
+    // and Validation (#470) keep their installed slots. A saved layout must still select by tag (d0a1a0f6).
     [ AvaloniaFact( DisplayName = "Workspace tabs carry typed identities so saved layouts restore the same inspector ribbon and tool tabs after reordering" ) ]
     public void WorkspaceTabsCarryTypedIdentities()
     {
@@ -570,14 +569,14 @@ public sealed partial class ShellChecks
             StudioRibbonTab.Insert,
             StudioRibbonTab.References,
             StudioRibbonTab.Epub,
-            StudioRibbonTab.Proofing,
+            StudioRibbonTab.Compare,
             StudioRibbonTab.PageLayout,
             StudioRibbonTab.Typesetting,
             StudioRibbonTab.Preparation,
             StudioRibbonTab.BookMatter,
             StudioRibbonTab.PrintOutput,
             StudioRibbonTab.Validation,
-            StudioRibbonTab.Compare,
+            StudioRibbonTab.Proofing,
             StudioRibbonTab.View
         } ) );
         Assert.True( tools.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ) ) );
