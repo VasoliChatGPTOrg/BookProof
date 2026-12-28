@@ -123,21 +123,29 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       entry.assets.every(path => path.startsWith('lib/net11.0/') || path.startsWith('notices/')) &&
       !modules.some(item => item.dependencies?.includes(owner));
   }
+  function cachedBinaryMatches(record) {
+    if (!record.references || !(record.reference || record.bundle)) return false;
+    try {
+      return sha256(readFileSync(binary)) === record.archive;
+    } catch {
+      return false;
+    }
+  }
   function bind(store, policy) {
     if (audit || env.BOOKPROOF_IMPACT !== 'reuse' || !env.IMPACT_MATCH || !entry.dependencies?.length) return;
     try {
       const prior = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
       if (prior.local !== entry.local || prior.tool !== sha256(readFileSync(tool)) || !clean(prior.qodana)) return;
       const bundle = prior.bundle === true && prior.reference === null && bundledLeaf();
-      if (!bundle && (!hex(prior.reference?.implementation) || !hex(prior.reference.contract))) return;
       const upstream = references(root, entry, modules);
       if (prior.references && upstream) {
         const ids = new Set([...Object.keys(prior.references), ...Object.keys(upstream)]);
         changedReferences = [...ids].filter(id => prior.references[id]?.contract !== upstream[id]?.contract ||
           prior.references[id]?.assembly !== upstream[id]?.assembly).sort();
       }
+      if (!bundle && (!hex(prior.reference?.implementation) || !hex(prior.reference.contract))) return;
       if ((bundle && changedReferences?.length !== 0) || !compatible(prior.references, upstream, prior.index.identifiers) ||
-          sha256(readFileSync(binary)) !== prior.archive) return;
+          !cachedBinaryMatches(prior)) return;
       const current = policy();
       if (!current.image || digest({model: prior.keys.compile, image: current.image, policy: sha256(current.policy)}) !== prior.keys.qodana) return;
       store('bind', prior.commit, prior.archive);
@@ -228,14 +236,15 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       'Mandatory cleanup, CodeQL, compilation, package verification and tests retain their exact inputs.', ''];
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, '\n' + message.join('\n'));
     if (!inputs || !hex(archive) || !env.GITHUB_OUTPUT) return;
-    // #703. A replay can reuse both reports while producing a new package against different references.
+    // #703. Matching reports do not repair a missing archive or upgrade an old bundle receipt.
+    const cacheBinary = entry.dependencies?.length && modules.length > 1 && qodana;
     if (equivalent && reusedQodana && previous.archive === archive && previous.keys.package === inputs.package &&
-        previous.keys.inspectScope === inputs.inspectScope) return;
+        previous.keys.inspectScope === inputs.inspectScope && (!cacheBinary || cachedBinaryMatches(previous))) return;
     const result = readFileSync(output, 'utf8');
     if (!clean(result)) throw new Error('Inspection evidence contains findings');
     mkdirSync(cache, {recursive: true});
     let upstream, reference, bundle;
-    if (entry.dependencies?.length && modules.length > 1 && qodana) {
+    if (cacheBinary) {
       upstream = references(root, entry, modules);
       if (upstream) {
         const packagePath = join(root, '.bookproof/module-cache', owner + '.' + entry.version + '.nupkg');

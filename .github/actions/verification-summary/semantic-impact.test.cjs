@@ -553,8 +553,39 @@ function binaryFixture(t, bundle = false) {
   upstream(next[0], 'second', digest('api'));
   const calls = [];
   const bind = (policy = 'config') => prepare(next).bind((...args) => calls.push(args), () => ({image, policy}));
-  return {root, env, cache, output, folder, source, image, next, upstream, prepare, sha, calls, bind, generatorReceipt, analyzer};
+  return {root, env, cache, output, folder, source, image, previous, next, upstream, prepare, sha, calls, bind, generatorReceipt, analyzer};
 }
+
+// #703. A replay can reproduce the exact same package while restoring evidence that was missing from the cache.
+test('repair incomplete binary evidence even when both source reports still match', t => {
+  for (const damage of ['missing', 'corrupt', 'legacy']) {
+    const bundle = damage === 'legacy';
+    const {previous, env, cache, folder, source, image, output, prepare, sha, calls, bind} = binaryFixture(t, bundle);
+    const binary = join(folder, 'semantic-cache/binary.nupkg');
+    if (bundle) {
+      const record = JSON.parse(readFileSync(cache));
+      delete record.bundle;
+      writeFileSync(cache, JSON.stringify(record));
+      env.IMPACT_MATCH = prefix(consumer.id, record.local) + sha(readFileSync(cache));
+    } else if (damage === 'missing') rmSync(binary);
+    else writeFileSync(binary, 'corrupt archive');
+    env.GITHUB_SHA = 'd'.repeat(40);
+    const step = prepare(previous);
+    assert.equal(bind(), undefined);
+    assert.deepEqual(calls, []);
+    step.prepare();
+    assert.equal(step.restore(output), true);
+    step.scanQodana(image, source, output, assert.fail);
+    const receipt = join(folder, 'module-cache', consumer.id + '.' + previous[1].version + '.nupkg.json');
+    writeFileSync(receipt, JSON.stringify({...JSON.parse(readFileSync(receipt)), source_commit: env.GITHUB_SHA}));
+    step.finish(output, sha('binary'), 0);
+    assert.equal(readFileSync(binary, 'utf8'), 'binary');
+    env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+    const restored = env.GITHUB_SHA;
+    env.GITHUB_SHA = 'e'.repeat(40);
+    assert.equal(bind(), restored);
+  }
+});
 
 // #703. In 2802 Print bundled PeachPDF. No single reference DLL describes the whole package.
 test('reuse a verified multi-assembly leaf only as a unit with identical contracts and fresh tests', t => {
