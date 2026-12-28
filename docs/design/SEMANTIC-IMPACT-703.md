@@ -70,10 +70,13 @@ cleanup, compilation, CodeQL, integration and package verification keep their ex
 ### Additions to an existing namespace
 
 The worker can rebind an unchanged consumer when the only upstream contract changes are
-new files declaring standalone classes in namespaces already present in the producer.
-This includes a sealed positional record class such as `public sealed record PageId(int Value);`.
-Its declaration must have a parameter list and end with a semicolon. Record structs,
-partial declarations, base lists, attributes and record bodies require fresh analysis.
+new files declaring standalone types in namespaces already present in the producer.
+Eligible types include classes, enums, interfaces, sealed positional record classes and
+readonly positional record structs. Records need a parameter list and a terminating
+semicolon. Base lists, partial declarations, parse errors, record bodies and attributes
+on an enum, interface, record or their members require fresh analysis. The persisted
+Classes map retains its original name. Older producers simply omit the new shapes
+and consumers then run the full checks.
 The producer still builds. A consumer that mentions the new name anywhere in its compiler
 inputs cannot use this shortcut, even through an unchanged intermediate package.
 Existing files, configuration, tool checks, archive verification and package tests

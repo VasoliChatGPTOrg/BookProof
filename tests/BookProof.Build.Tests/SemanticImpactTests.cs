@@ -15,7 +15,16 @@ public sealed class SemanticImpactTests
     [ InlineData( "namespace A; public sealed record Extra(int Id);", "Extra" ) ]
     [ InlineData( "namespace A; public sealed record class Extra(int Id);", "Extra" ) ]
     [ InlineData( "namespace A; public record Extra(int Id);", null ) ]
-    [ InlineData( "namespace A; public readonly record struct Extra(int Id);", null ) ]
+    [ InlineData( "namespace A; public readonly record struct Extra(int Id);", "Extra" ) ]
+    [ InlineData( "namespace A; public record struct Extra(int Id);", null ) ]
+    [ InlineData( "namespace A; public readonly record struct Extra(int Id) : IExtra;", null ) ]
+    [ InlineData( "namespace A; public enum Extra { One, Two }", "Extra" ) ]
+    [ InlineData( "namespace A; public enum Extra { [Flag] One }", null ) ]
+    [ InlineData( "namespace A; public enum Extra {", null ) ]
+    [ InlineData( "namespace A; public interface Extra { int Read(); }", "Extra" ) ]
+    [ InlineData( "namespace A; public interface Extra : IParent {}", null ) ]
+    [ InlineData( "namespace A; public partial interface Extra {}", null ) ]
+    [ InlineData( "namespace A; public interface Extra { [Flag] int Read(); }", null ) ]
     [ InlineData( "namespace A; public sealed partial record Extra(int Id);", null ) ]
     [ InlineData( "namespace A; public sealed record Extra(int Id) : Parent;", null ) ]
     [ InlineData( "namespace A; public sealed record Extra([property: Flag] int Id);", null ) ]
@@ -26,8 +35,8 @@ public sealed class SemanticImpactTests
     [ InlineData( "namespace A; public class Extra : Base {}", null ) ]
     [ InlineData( "global using System; namespace A; public class Extra {}", null ) ]
     [ InlineData( "namespace A; class Extra {} class Other {}", null ) ]
-    public void OnlyIndependentClassFilesCanBypassRecompilation( string source, string? expected ) =>
-        Assert.Equal( expected, BindingSurface.StandaloneClass( CSharpSyntaxTree.ParseText( source, cancellationToken: TestContext.Current.CancellationToken ) ) );
+    public void OnlyIndependentTypeFilesCanBypassRecompilation( string source, string? expected ) =>
+        Assert.Equal( expected, BindingSurface.StandaloneType( CSharpSyntaxTree.ParseText( source, cancellationToken: TestContext.Current.CancellationToken ) ) );
 
     // #703. A Debug index cannot prove that a type is unused in a Release-only branch.
     [ Fact ]
@@ -226,6 +235,9 @@ public sealed class SemanticImpactTests
     // #703. Compare reuse with a clean consumer build, including a default embedded in the caller's IL.
     [ Theory ]
     [ InlineData( "namespace Api; public class Extra {}" ) ]
+    [ InlineData( "namespace Api; public enum Extra { One, Two }" ) ]
+    [ InlineData( "namespace Api; public interface Extra { int Read(); }" ) ]
+    [ InlineData( "namespace Api; public readonly record struct Extra(int Id);" ) ]
     [ InlineData( "namespace Api; public sealed record Extra(int Id);" ) ]
     public void ReusableConsumerMatchesCleanBuildUntilAnImportedDefaultChanges( string declaration )
     {
@@ -233,7 +245,7 @@ public sealed class SemanticImpactTests
         var core = MetadataReference.CreateFromFile( CoreLibraryPath );
         var options = new CSharpCompilationOptions( OutputKind.DynamicallyLinkedLibrary, deterministic: true );
         var addition = CSharpSyntaxTree.ParseText( declaration, cancellationToken: cancellation );
-        Assert.Equal( "Extra", BindingSurface.StandaloneClass( addition ) );
+        Assert.Equal( "Extra", BindingSurface.StandaloneType( addition ) );
 
         var reused = BuildConsumer( 1, 1 );
         Assert.Equal( reused, BuildConsumer( 1, 2 ) );
