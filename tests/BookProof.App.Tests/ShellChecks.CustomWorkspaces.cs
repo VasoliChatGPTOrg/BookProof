@@ -7,6 +7,49 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
+    // #709. At compact widths Edit and Print place regular task tabs under More tabs.
+    // Invoke the actual menu item, then widen the window and check that the same page stays selected.
+    [ AvaloniaTheory( DisplayName = "More tabs reveals a compact task page and keeps it selected after resizing" ) ]
+    [ InlineData( "workspace-edit", StudioRibbonTab.Proofing ) ]
+    [ InlineData( "workspace-print", StudioRibbonTab.PrintOutput ) ]
+    public void CompactTaskTabs( string workspace, StudioRibbonTab page )
+    {
+        var studio = OpenDemoDesign();
+        Execute( studio, workspace );
+        ResizeStudio( studio, 480 );
+        Settle( studio );
+        var target = RibbonTab( studio, page );
+        Assert.False( target.IsVisible );
+        var more = OpenMoreTabs( studio );
+        var item = Assert.Single( more.Items.OfType<MenuItem>(), row => Equals( row.Header, target.Header ) );
+        Assert.True( item.IsEnabled );
+        item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        more.Hide();
+        CheckSelection();
+        ResizeStudio( studio, 1440 );
+        CheckSelection();
+        Execute( studio, "workspace-reading" );
+        Assert.False( target.IsVisible );
+        return;
+
+        void CheckSelection()
+        {
+            Settle( studio );
+            Assert.Same( target, studio.Ribbon.SelectedItem );
+            Assert.True( target.IsEffectivelyVisible );
+        }
+    }
+
+    private static MenuFlyout OpenMoreTabs( StudioWindow studio )
+    {
+        var button = studio.GetVisualDescendants().OfType<Button>().Single( control => AutomationProperties.GetName( control ) == ControlsText.MoreTabs );
+        Assert.True( button.IsEffectivelyVisible && button.IsEnabled );
+        var more = Assert.IsType<MenuFlyout>( button.Flyout );
+        more.ShowAt( button );
+        Dispatcher.UIThread.RunJobs();
+        return more;
+    }
+
     // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     [ AvaloniaFact( DisplayName = "A workspace is exported and imported as a whole, kept with the preferences, opened from the picker without touching drafts, and a collision, a cancelled choice or a bad file changes nothing it should not" ) ]
     public void CustomWorkspaceWorkflow()
@@ -350,9 +393,7 @@ public sealed partial class ShellChecks
             "The header does not show the workspace's tabs in its order: " + string.Join( ", ", Shown() ) );
 
         // A tab on request opens from More tabs and takes its place behind the others.
-        var more = ( MenuFlyout ) studio.GetVisualDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == ControlsText.MoreTabs ).Flyout!;
-        more.ShowAt( studio );
-        Dispatcher.UIThread.RunJobs();
+        var more = OpenMoreTabs( studio );
         var insert = Assert.IsType<MenuItem>( Assert.Single( more.Items ) );
         insert.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
         more.Hide();
