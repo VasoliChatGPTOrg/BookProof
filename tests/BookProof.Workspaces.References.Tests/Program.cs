@@ -1,4 +1,5 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Workspaces.References.Tests;
 
@@ -10,4 +11,9 @@ public sealed class ReferencesTests() : WorkspaceTests( new ReferencesWorkspaceM
         [] )
     {
         Panes = [ "notes", "module-index", "module-sources" ]
-    } );
+    } )
+{
+    // #647, #675. Reopening a saved References session must not reset it to Edit.
+    [ Fact ]
+    public void RestoresReferencesFromSavedMode() => AssertSavedWorkspace();
+}

@@ -1,4 +1,5 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Styles.Tests;
 
@@ -8,4 +9,9 @@ public sealed class StylesTests() : WorkspaceTests( new StylesWorkspaceModule(),
     new( WorkspaceKind.Styles, WorkMode.Edit, StudioRibbonTab.Styles, [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Format, StudioRibbonTab.View ], [] )
     {
         Panes = [ "styles", "module-style-inventory", "inspector" ]
-    } );
+    } )
+{
+    // #647, #675. Reopening a saved Styles session must not reset it to Edit.
+    [ Fact ]
+    public void RestoresStylesFromSavedMode() => AssertSavedWorkspace();
+}

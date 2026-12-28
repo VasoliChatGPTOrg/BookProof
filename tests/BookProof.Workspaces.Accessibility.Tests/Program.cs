@@ -1,4 +1,5 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Accessibility.Tests;
 
@@ -14,4 +15,9 @@ public sealed class AccessibilityTests() : WorkspaceTests( new AccessibilityWork
         EditingArrangement.Validation )
     {
         Panes = [ "module-structure", "validation" ]
-    } );
+    } )
+{
+    // #647, #675. Reopening a saved Accessibility session must not reset it to Edit.
+    [ Fact ]
+    public void RestoresAccessibilityFromSavedMode() => AssertSavedWorkspace();
+}

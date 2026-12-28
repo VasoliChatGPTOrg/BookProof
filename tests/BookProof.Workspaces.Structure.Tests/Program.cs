@@ -1,4 +1,5 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Workspaces.BookStructure.Tests;
 
@@ -13,4 +14,9 @@ public sealed class StructureTests() : WorkspaceTests( new StructureWorkspaceMod
         EditingArrangement.Validation )
     {
         Panes = [ "module-structure" ]
-    } );
+    } )
+{
+    // #647, #675. Reopening a saved Structure session must not reset it to Edit.
+    [ Fact ]
+    public void RestoresStructureFromSavedMode() => AssertSavedWorkspace();
+}

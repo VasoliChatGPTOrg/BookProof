@@ -1,4 +1,5 @@
 using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Review.Tests;
 
@@ -13,4 +14,9 @@ public sealed class ReviewTests() : WorkspaceTests( new ReviewWorkspaceModule(),
         EditingArrangement.Proofreading )
     {
         Panes = [ "book", "annotations", "issues" ]
-    } );
+    } )
+{
+    // #647, #675. Reopening a saved Review session must not reset it to Edit.
+    [ Fact ]
+    public void RestoresReviewFromSavedMode() => AssertSavedWorkspace();
+}

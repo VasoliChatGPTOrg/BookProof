@@ -13,6 +13,14 @@ public abstract class WorkspaceTests( IBookProofModule module, WorkspaceDescript
 
     protected ServiceProvider Compose() => ModuleComposition.Build( new ServiceCollection(), [ module ] );
 
+    // #647, #675. Concrete facts exercise restoration through each installed workspace's registered mode.
+    protected void AssertSavedWorkspace()
+    {
+        using var host = Compose();
+        var layout = host.GetRequiredService<WorkspaceDescriptor>();
+        Assert.Equal( expected.Kind, WorkspaceCatalog.Active( layout.Kind, layout.Mode ) );
+    }
+
     // #647 and #412. Check every field and the default selection against the original package fixture.
     [ Fact ]
     public void PreservesLayoutAndTabOrder()
