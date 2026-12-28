@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · ప్రస్తుతం
 RibbonText.RibbonThreeWayComparison	మూడు వైపుల పోలిక
 RibbonText.Workspaces	వర్క్‌స్పేస్‌లు
 RibbonText.CurrentWorkspaceFormat	{0} · ప్రస్తుతం
-RibbonText.WorkspacePickerHelp	వర్క్‌స్పేస్: {0}. లేఅవుట్: {1}.
+RibbonText.WorkspacePickerHelp	వర్క్‌స్పేస్: {0}. లేఅవుట్: {1}. ({2})
 RibbonText.RibbonAddCitation	అనులేఖనం జోడించు
 RibbonText.RibbonBibliography	గ్రంథసూచి
 RibbonText.RibbonBibliographySettings	గ్రంథసూచి సెట్టింగ్‌లు

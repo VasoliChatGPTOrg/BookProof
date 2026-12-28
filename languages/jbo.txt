@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · cabna
 RibbonText.RibbonThreeWayComparison	cibmei nu karbi
 RibbonText.Workspaces	gunka stuzi
 RibbonText.CurrentWorkspaceFormat	{0} · cabna
-RibbonText.WorkspacePickerHelp	gunka stuzi: {0} · stuzi morna: {1}
+RibbonText.WorkspacePickerHelp	gunka stuzi: {0} · stuzi morna: {1} ({2})
 RibbonText.RibbonAddCitation	jmina lo nu sitna
 RibbonText.RibbonBibliography	krasi liste
 RibbonText.RibbonBibliographySettings	lo se stika pe lo krasi liste

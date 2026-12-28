@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · વર્તમાન
 RibbonText.RibbonThreeWayComparison	ત્રિમાર્ગી સરખામણી
 RibbonText.Workspaces	કાર્યસ્થાનો
 RibbonText.CurrentWorkspaceFormat	{0} · વર્તમાન
-RibbonText.WorkspacePickerHelp	કાર્યસ્થાન: {0}. લેઆઉટ: {1}.
+RibbonText.WorkspacePickerHelp	કાર્યસ્થાન: {0}. લેઆઉટ: {1}. ({2})
 RibbonText.RibbonAddCitation	ઉદ્ધરણ ઉમેરો
 RibbonText.RibbonBibliography	ગ્રંથસૂચિ
 RibbonText.RibbonBibliographySettings	ગ્રંથસૂચિ સેટિંગ

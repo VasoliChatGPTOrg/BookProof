@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	⁨{0}⁩ · موجودہ
 RibbonText.RibbonThreeWayComparison	سہ طرفہ موازنہ
 RibbonText.Workspaces	ورک اسپیسز
 RibbonText.CurrentWorkspaceFormat	⁨{0}⁩ · موجودہ
-RibbonText.WorkspacePickerHelp	ورک اسپیس: ⁨{0}⁩۔ لے آؤٹ: ⁨{1}⁩۔
+RibbonText.WorkspacePickerHelp	ورک اسپیس: ⁨{0}⁩۔ لے آؤٹ: ⁨{1}⁩۔ (⁨{2}⁩)
 RibbonText.RibbonAddCitation	حوالہ شامل کریں
 RibbonText.RibbonBibliography	کتابیات
 RibbonText.RibbonBibliographySettings	کتابیات کی ترتیبات

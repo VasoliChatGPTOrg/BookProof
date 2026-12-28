@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · actual
 RibbonText.RibbonThreeWayComparison	Comparación a tres bandas
 RibbonText.Workspaces	Espacios de trabajo
 RibbonText.CurrentWorkspaceFormat	{0} · actual
-RibbonText.WorkspacePickerHelp	Espacio de trabajo: {0}. Disposición: {1}.
+RibbonText.WorkspacePickerHelp	Espacio de trabajo: {0}. Disposición: {1}. ({2})
 RibbonText.RibbonAddCitation	Añadir cita
 RibbonText.RibbonBibliography	Bibliografía
 RibbonText.RibbonBibliographySettings	Configuración de la bibliografía

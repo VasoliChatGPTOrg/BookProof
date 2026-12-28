@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	⁨{0}⁩ · فعلی
 RibbonText.RibbonThreeWayComparison	مقایسهٔ سه‌طرفه
 RibbonText.Workspaces	فضاهای کار
 RibbonText.CurrentWorkspaceFormat	⁨{0}⁩ · فعلی
-RibbonText.WorkspacePickerHelp	فضای کار: ⁨{0}⁩. چیدمان: ⁨{1}⁩.
+RibbonText.WorkspacePickerHelp	فضای کار: ⁨{0}⁩. چیدمان: ⁨{1}⁩. (⁨{2}⁩)
 RibbonText.RibbonAddCitation	افزودن استناد
 RibbonText.RibbonBibliography	کتاب‌نامه
 RibbonText.RibbonBibliographySettings	تنظیمات کتاب‌نامه

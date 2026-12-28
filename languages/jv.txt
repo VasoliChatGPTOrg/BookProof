@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · saiki
 RibbonText.RibbonThreeWayComparison	Bandhingan telung arah
 RibbonText.Workspaces	Ruang kerja
 RibbonText.CurrentWorkspaceFormat	{0} · saiki
-RibbonText.WorkspacePickerHelp	Ruang kerja: {0}. Tata letak: {1}.
+RibbonText.WorkspacePickerHelp	Ruang kerja: {0}. Tata letak: {1}. ({2})
 RibbonText.RibbonAddCitation	Tambah sitasi
 RibbonText.RibbonBibliography	Dhaptar pustaka
 RibbonText.RibbonBibliographySettings	Setelan dhaptar pustaka

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · वर्तमानम्
 RibbonText.RibbonThreeWayComparison	त्रिपक्षतुलना
 RibbonText.Workspaces	कार्यक्षेत्राणि
 RibbonText.CurrentWorkspaceFormat	{0} · वर्तमानम्
-RibbonText.WorkspacePickerHelp	कार्यक्षेत्रम्: {0}। संस्थानम्: {1}।
+RibbonText.WorkspacePickerHelp	कार्यक्षेत्रम्: {0}। संस्थानम्: {1}। ({2})
 RibbonText.RibbonAddCitation	उल्लेखः योज्यताम्
 RibbonText.RibbonBibliography	ग्रन्थसूची
 RibbonText.RibbonBibliographySettings	ग्रन्थसूचीव्यवस्थाः

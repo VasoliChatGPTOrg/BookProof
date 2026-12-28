@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · saat ini
 RibbonText.RibbonThreeWayComparison	Perbandingan tiga arah
 RibbonText.Workspaces	Ruang kerja
 RibbonText.CurrentWorkspaceFormat	{0} · saat ini
-RibbonText.WorkspacePickerHelp	Ruang kerja: {0}. Tata letak: {1}.
+RibbonText.WorkspacePickerHelp	Ruang kerja: {0}. Tata letak: {1}. ({2})
 RibbonText.RibbonAddCitation	Tambah sitasi
 RibbonText.RibbonBibliography	Daftar pustaka
 RibbonText.RibbonBibliographySettings	Pengaturan daftar pustaka

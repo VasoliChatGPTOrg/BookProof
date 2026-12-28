@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · aktuell
 RibbonText.RibbonThreeWayComparison	Trevägsjämförelse
 RibbonText.Workspaces	Arbetsytor
 RibbonText.CurrentWorkspaceFormat	{0} · aktuell
-RibbonText.WorkspacePickerHelp	Arbetsyta: {0}. Layout: {1}.
+RibbonText.WorkspacePickerHelp	Arbetsyta: {0}. Layout: {1}. ({2})
 RibbonText.RibbonAddCitation	Lägg till källhänvisning
 RibbonText.RibbonBibliography	Litteraturförteckning
 RibbonText.RibbonBibliographySettings	Inställningar för litteraturförteckning

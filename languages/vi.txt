@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · hiện tại
 RibbonText.RibbonThreeWayComparison	So sánh ba bên
 RibbonText.Workspaces	Không gian làm việc
 RibbonText.CurrentWorkspaceFormat	{0} · hiện tại
-RibbonText.WorkspacePickerHelp	Không gian làm việc: {0}. Bố cục: {1}.
+RibbonText.WorkspacePickerHelp	Không gian làm việc: {0}. Bố cục: {1}. ({2})
 RibbonText.RibbonAddCitation	Thêm trích dẫn
 RibbonText.RibbonBibliography	Danh mục tham khảo
 RibbonText.RibbonBibliographySettings	Cài đặt danh mục tham khảo

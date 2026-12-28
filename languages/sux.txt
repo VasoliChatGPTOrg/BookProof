@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · u₄-da
 RibbonText.RibbonThreeWayComparison	gaba-sa₂ eš₅-a
 RibbonText.Workspaces	ki-kiĝ₂
 RibbonText.CurrentWorkspaceFormat	{0} · u₄-da
-RibbonText.WorkspacePickerHelp	ki-kiĝ₂: {0}. ki-ĝar: {1}.
+RibbonText.WorkspacePickerHelp	ki-kiĝ₂: {0}. ki-ĝar: {1}. ({2})
 RibbonText.RibbonAddCitation	mu-pad₃-da daḫ-ḫa-ab
 RibbonText.RibbonBibliography	mu-šid ama-inim-ma
 RibbonText.RibbonBibliographySettings	niĝ₂-ĝar-ra mu-šid ama-inim-ma

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · ya sasa
 RibbonText.RibbonThreeWayComparison	Ulinganisho wa pande tatu
 RibbonText.Workspaces	Nafasi za kazi
 RibbonText.CurrentWorkspaceFormat	{0} · ya sasa
-RibbonText.WorkspacePickerHelp	Nafasi ya kazi: {0}. Mpangilio: {1}.
+RibbonText.WorkspacePickerHelp	Nafasi ya kazi: {0}. Mpangilio: {1}. ({2})
 RibbonText.RibbonAddCitation	Ongeza nukuu
 RibbonText.RibbonBibliography	Bibliografia
 RibbonText.RibbonBibliographySettings	Mipangilio ya bibliografia

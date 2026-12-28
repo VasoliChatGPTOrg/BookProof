@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · mevcut
 RibbonText.RibbonThreeWayComparison	Üç yönlü karşılaştırma
 RibbonText.Workspaces	Çalışma alanları
 RibbonText.CurrentWorkspaceFormat	{0} · mevcut
-RibbonText.WorkspacePickerHelp	Çalışma alanı: {0}. Düzen: {1}.
+RibbonText.WorkspacePickerHelp	Çalışma alanı: {0}. Düzen: {1}. ({2})
 RibbonText.RibbonAddCitation	Atıf ekle
 RibbonText.RibbonBibliography	Kaynakça
 RibbonText.RibbonBibliographySettings	Kaynakça ayarları

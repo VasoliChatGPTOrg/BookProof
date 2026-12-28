@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · DaH
 RibbonText.RibbonThreeWayComparison	wej paq nuDmeH mIw
 RibbonText.Workspaces	vummeH pa'mey
 RibbonText.CurrentWorkspaceFormat	{0} · DaH
-RibbonText.WorkspacePickerHelp	vummeH pa': {0}. nab: {1}.
+RibbonText.WorkspacePickerHelp	vummeH pa': {0}. nab: {1}. ({2})
 RibbonText.RibbonAddCitation	Hal per yIchel
 RibbonText.RibbonBibliography	Hal tetlh
 RibbonText.RibbonBibliographySettings	Hal tetlh DuHmey

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · нꙑнѣшьнеѥ
 RibbonText.RibbonThreeWayComparison	Троѥ съравьненіѥ
 RibbonText.Workspaces	Дѣлалища
 RibbonText.CurrentWorkspaceFormat	{0} · нꙑнѣшьнеѥ
-RibbonText.WorkspacePickerHelp	Дѣлалище: {0}. Расположеніѥ: {1}.
+RibbonText.WorkspacePickerHelp	Дѣлалище: {0}. Расположеніѥ: {1}. ({2})
 RibbonText.RibbonAddCitation	Приложити съвѣдѣтельство
 RibbonText.RibbonBibliography	Съписъ кънигъ
 RibbonText.RibbonBibliographySettings	Оустроѥніѥ съписа кънигъ

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · বর্তমান
 RibbonText.RibbonThreeWayComparison	ত্রিমুখী তুলনা
 RibbonText.Workspaces	ওয়ার্কস্পেস
 RibbonText.CurrentWorkspaceFormat	{0} · বর্তমান
-RibbonText.WorkspacePickerHelp	ওয়ার্কস্পেস: {0}। লেআউট: {1}।
+RibbonText.WorkspacePickerHelp	ওয়ার্কস্পেস: {0}। লেআউট: {1}। ({2})
 RibbonText.RibbonAddCitation	উদ্ধৃতি যোগ করুন
 RibbonText.RibbonBibliography	গ্রন্থপঞ্জি
 RibbonText.RibbonBibliographySettings	গ্রন্থপঞ্জির সেটিংস

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · ⲛⲧⲉⲛⲟⲩ
 RibbonText.RibbonThreeWayComparison	ϭⲓⲛⲧⲟⲛⲧⲛ ⲛϣⲟⲙⲛⲧ ⲛⲥⲁ
 RibbonText.Workspaces	ⲙⲁ ⲛⲣϩⲱⲃ
 RibbonText.CurrentWorkspaceFormat	{0} · ⲛⲧⲉⲛⲟⲩ
-RibbonText.WorkspacePickerHelp	ⲙⲁ ⲛⲣϩⲱⲃ: {0}. ⲧⲁⲝⲓⲥ: {1}.
+RibbonText.WorkspacePickerHelp	ⲙⲁ ⲛⲣϩⲱⲃ: {0}. ⲧⲁⲝⲓⲥ: {1}. ({2})
 RibbonText.RibbonAddCitation	ⲟⲩⲱϩ ⲛⲟⲩⲙⲛⲧⲙⲛⲧⲣⲉ
 RibbonText.RibbonBibliography	ⲕⲁⲧⲁⲗⲟⲅⲟⲥ ⲛϫⲱⲱⲙⲉ
 RibbonText.RibbonBibliographySettings	ⲧⲱϣ ⲙⲡⲕⲁⲧⲁⲗⲟⲅⲟⲥ ⲛϫⲱⲱⲙⲉ

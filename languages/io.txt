@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · nuna
 RibbonText.RibbonThreeWayComparison	Tripla komparo
 RibbonText.Workspaces	Laboreyi
 RibbonText.CurrentWorkspaceFormat	{0} · nuna
-RibbonText.WorkspacePickerHelp	Laboreyo: {0}. Aranjo: {1}.
+RibbonText.WorkspacePickerHelp	Laboreyo: {0}. Aranjo: {1}. ({2})
 RibbonText.RibbonAddCitation	Adjuntar citajo
 RibbonText.RibbonBibliography	Bibliografio
 RibbonText.RibbonBibliographySettings	Ajusti di bibliografio

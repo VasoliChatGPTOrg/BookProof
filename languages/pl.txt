@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · bieżący
 RibbonText.RibbonThreeWayComparison	Porównanie trójstronne
 RibbonText.Workspaces	Obszary robocze
 RibbonText.CurrentWorkspaceFormat	{0} · bieżący
-RibbonText.WorkspacePickerHelp	Obszar roboczy: {0}. Układ: {1}.
+RibbonText.WorkspacePickerHelp	Obszar roboczy: {0}. Układ: {1}. ({2})
 RibbonText.RibbonAddCitation	Dodaj cytowanie
 RibbonText.RibbonBibliography	Bibliografia
 RibbonText.RibbonBibliographySettings	Ustawienia bibliografii

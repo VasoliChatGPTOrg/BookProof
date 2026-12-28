@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	⁨{0}⁩ · עתה
 RibbonText.RibbonThreeWayComparison	מערכת שלשה
 RibbonText.Workspaces	מקומות מלאכה
 RibbonText.CurrentWorkspaceFormat	⁨{0}⁩ · עתה
-RibbonText.WorkspacePickerHelp	מקום המלאכה: ⁨{0}⁩. התכונה: ⁨{1}⁩.
+RibbonText.WorkspacePickerHelp	מקום המלאכה: ⁨{0}⁩. התכונה: ⁨{1}⁩. (⁨{2}⁩)
 RibbonText.RibbonAddCitation	הוסף עדות
 RibbonText.RibbonBibliography	ספר העדים
 RibbonText.RibbonBibliographySettings	סדרי ספר העדים

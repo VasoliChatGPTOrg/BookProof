@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · τρέχουσα
 RibbonText.RibbonThreeWayComparison	Τριπλή σύγκριση
 RibbonText.Workspaces	Χώροι εργασίας
 RibbonText.CurrentWorkspaceFormat	{0} · τρέχων
-RibbonText.WorkspacePickerHelp	Χώρος εργασίας: {0}. Διάταξη: {1}.
+RibbonText.WorkspacePickerHelp	Χώρος εργασίας: {0}. Διάταξη: {1}. ({2})
 RibbonText.RibbonAddCitation	Προσθήκη παραπομπής
 RibbonText.RibbonBibliography	Βιβλιογραφία
 RibbonText.RibbonBibliographySettings	Ρυθμίσεις βιβλιογραφίας

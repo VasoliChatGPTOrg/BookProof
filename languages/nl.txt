@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · huidig
 RibbonText.RibbonThreeWayComparison	Drievoudige vergelijking
 RibbonText.Workspaces	Werkruimten
 RibbonText.CurrentWorkspaceFormat	{0} · huidig
-RibbonText.WorkspacePickerHelp	Werkruimte: {0}. Indeling: {1}.
+RibbonText.WorkspacePickerHelp	Werkruimte: {0}. Indeling: {1}. ({2})
 RibbonText.RibbonAddCitation	Citatie toevoegen
 RibbonText.RibbonBibliography	Bibliografie
 RibbonText.RibbonBibliographySettings	Bibliografie-instellingen

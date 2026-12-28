@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	⁨{0}⁩ · الحالي
 RibbonText.RibbonThreeWayComparison	مقارنة تلاتية
 RibbonText.Workspaces	مساحات الشغل
 RibbonText.CurrentWorkspaceFormat	⁨{0}⁩ · الحالية
-RibbonText.WorkspacePickerHelp	مساحة الشغل: ⁨{0}⁩. التوضيب: ⁨{1}⁩.
+RibbonText.WorkspacePickerHelp	مساحة الشغل: ⁨{0}⁩. التوضيب: ⁨{1}⁩. (⁨{2}⁩)
 RibbonText.RibbonAddCitation	ضيف استشهاد
 RibbonText.RibbonBibliography	قايمة المراجع
 RibbonText.RibbonBibliographySettings	إعدادات قايمة المراجع

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · ಪ್ರಸ್ತುತ
 RibbonText.RibbonThreeWayComparison	ತ್ರಿಮುಖ ಹೋಲಿಕೆ
 RibbonText.Workspaces	ಕಾರ್ಯಸ್ಥಳಗಳು
 RibbonText.CurrentWorkspaceFormat	{0} · ಪ್ರಸ್ತುತ
-RibbonText.WorkspacePickerHelp	ಕಾರ್ಯಸ್ಥಳ: {0}. ಲೇಔಟ್: {1}.
+RibbonText.WorkspacePickerHelp	ಕಾರ್ಯಸ್ಥಳ: {0}. ಲೇಔಟ್: {1}. ({2})
 RibbonText.RibbonAddCitation	ಉಲ್ಲೇಖ ಸೇರಿಸಿ
 RibbonText.RibbonBibliography	ಗ್ರಂಥಸೂಚಿ
 RibbonText.RibbonBibliographySettings	ಗ್ರಂಥಸೂಚಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು

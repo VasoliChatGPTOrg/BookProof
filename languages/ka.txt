@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · მიმდინარე
 RibbonText.RibbonThreeWayComparison	სამმხრივი შედარება
 RibbonText.Workspaces	სამუშაო სივრცეები
 RibbonText.CurrentWorkspaceFormat	{0} · მიმდინარე
-RibbonText.WorkspacePickerHelp	სამუშაო სივრცე: {0}. განლაგება: {1}.
+RibbonText.WorkspacePickerHelp	სამუშაო სივრცე: {0}. განლაგება: {1}. ({2})
 RibbonText.RibbonAddCitation	ციტირების დამატება
 RibbonText.RibbonBibliography	ბიბლიოგრაფია
 RibbonText.RibbonBibliographySettings	ბიბლიოგრაფიის პარამეტრები

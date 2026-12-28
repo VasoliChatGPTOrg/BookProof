@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · संपइअं
 RibbonText.RibbonThreeWayComparison	तिण्हं तुलणा
 RibbonText.Workspaces	कम्मट्ठाणाइं
 RibbonText.CurrentWorkspaceFormat	{0} · संपइअं
-RibbonText.WorkspacePickerHelp	कम्मट्ठाणं: {0}. रअणा: {1}.
+RibbonText.WorkspacePickerHelp	कम्मट्ठाणं: {0}. रअणा: {1}. ({2})
 RibbonText.RibbonAddCitation	उद्धरणं जोडेह
 RibbonText.RibbonBibliography	गंथावली
 RibbonText.RibbonBibliographySettings	गंथावलिववत्थाओ

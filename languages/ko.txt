@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · 현재
 RibbonText.RibbonThreeWayComparison	3방향 비교
 RibbonText.Workspaces	작업 영역
 RibbonText.CurrentWorkspaceFormat	{0} · 현재
-RibbonText.WorkspacePickerHelp	작업 영역: {0}. 레이아웃: {1}.
+RibbonText.WorkspacePickerHelp	작업 영역: {0}. 레이아웃: {1}. ({2})
 RibbonText.RibbonAddCitation	인용 추가
 RibbonText.RibbonBibliography	참고 문헌
 RibbonText.RibbonBibliographySettings	참고 문헌 설정

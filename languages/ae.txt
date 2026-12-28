@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · nūrəm
 RibbonText.RibbonThreeWayComparison	Θri.arəδa haṇdarəštiš
 RibbonText.Workspaces	Varəzō.gātauuō
 RibbonText.CurrentWorkspaceFormat	{0} · nūrəm
-RibbonText.WorkspacePickerHelp	Varəzō.gātuš: {0}. Haṇdāitiš: {1}.
+RibbonText.WorkspacePickerHelp	Varəzō.gātuš: {0}. Haṇdāitiš: {1}. ({2})
 RibbonText.RibbonAddCitation	Upaoxtīm upabara
 RibbonText.RibbonBibliography	Naskō.hąmārō
 RibbonText.RibbonBibliographySettings	Naskō.hąmārahe nidāta

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · தற்போதையது
 RibbonText.RibbonThreeWayComparison	மும்முனை ஒப்பீடு
 RibbonText.Workspaces	பணியிடங்கள்
 RibbonText.CurrentWorkspaceFormat	{0} · தற்போதையது
-RibbonText.WorkspacePickerHelp	பணியிடம்: {0}. தளவமைப்பு: {1}.
+RibbonText.WorkspacePickerHelp	பணியிடம்: {0}. தளவமைப்பு: {1}. ({2})
 RibbonText.RibbonAddCitation	மேற்கோளைச் சேர்
 RibbonText.RibbonBibliography	நூற்பட்டியல்
 RibbonText.RibbonBibliographySettings	நூற்பட்டியல் அமைப்புகள்

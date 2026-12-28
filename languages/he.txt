@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	⁨{0}⁩ · נוכחית
 RibbonText.RibbonThreeWayComparison	השוואה משולשת
 RibbonText.Workspaces	סביבות עבודה
 RibbonText.CurrentWorkspaceFormat	⁨{0}⁩ · נוכחית
-RibbonText.WorkspacePickerHelp	סביבת עבודה: ⁨{0}⁩. פריסה: ⁨{1}⁩.
+RibbonText.WorkspacePickerHelp	סביבת עבודה: ⁨{0}⁩. פריסה: ⁨{1}⁩. (⁨{2}⁩)
 RibbonText.RibbonAddCitation	הוספת ציטוט
 RibbonText.RibbonBibliography	ביבליוגרפיה
 RibbonText.RibbonBibliographySettings	הגדרות ביבליוגרפיה

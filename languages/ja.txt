@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · 現在
 RibbonText.RibbonThreeWayComparison	3者比較
 RibbonText.Workspaces	ワークスペース
 RibbonText.CurrentWorkspaceFormat	{0} · 現在
-RibbonText.WorkspacePickerHelp	ワークスペース：{0}。レイアウト：{1}。
+RibbonText.WorkspacePickerHelp	ワークスペース：{0}。レイアウト：{1}。（{2}）
 RibbonText.RibbonAddCitation	引用を追加
 RibbonText.RibbonBibliography	参考文献一覧
 RibbonText.RibbonBibliographySettings	参考文献一覧の設定

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · የአሁኑ
 RibbonText.RibbonThreeWayComparison	የሦስትዮሽ ንጽጽር
 RibbonText.Workspaces	የሥራ ቦታዎች
 RibbonText.CurrentWorkspaceFormat	{0} · የአሁኑ
-RibbonText.WorkspacePickerHelp	የሥራ ቦታ፦ {0}። አቀማመጥ፦ {1}።
+RibbonText.WorkspacePickerHelp	የሥራ ቦታ፦ {0}። አቀማመጥ፦ {1}። ({2})
 RibbonText.RibbonAddCitation	ማጣቀሻ አክል
 RibbonText.RibbonBibliography	ዋቢ መጻሕፍት
 RibbonText.RibbonBibliographySettings	የዋቢ መጻሕፍት ቅንብሮች

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · वर्तमान
 RibbonText.RibbonThreeWayComparison	तीन-तरफ़ा तुलना
 RibbonText.Workspaces	कार्यस्थान
 RibbonText.CurrentWorkspaceFormat	{0} · वर्तमान
-RibbonText.WorkspacePickerHelp	कार्यस्थान: {0}। लेआउट: {1}।
+RibbonText.WorkspacePickerHelp	कार्यस्थान: {0}। लेआउट: {1}। ({2})
 RibbonText.RibbonAddCitation	उद्धरण जोड़ें
 RibbonText.RibbonBibliography	ग्रंथसूची
 RibbonText.RibbonBibliographySettings	ग्रंथसूची सेटिंग

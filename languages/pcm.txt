@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · di one for now
 RibbonText.RibbonThreeWayComparison	Compare three
 RibbonText.Workspaces	Workspace dem
 RibbonText.CurrentWorkspaceFormat	{0} · di one for now
-RibbonText.WorkspacePickerHelp	Workspace: {0}. Layout: {1}.
+RibbonText.WorkspacePickerHelp	Workspace: {0}. Layout: {1}. ({2})
 RibbonText.RibbonAddCitation	Add citation
 RibbonText.RibbonBibliography	Bibliography
 RibbonText.RibbonBibliographySettings	Bibliography setting dem

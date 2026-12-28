@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · curent
 RibbonText.RibbonThreeWayComparison	Comparație în trei
 RibbonText.Workspaces	Spații de lucru
 RibbonText.CurrentWorkspaceFormat	{0} · curent
-RibbonText.WorkspacePickerHelp	Spațiu de lucru: {0}. Aspect: {1}.
+RibbonText.WorkspacePickerHelp	Spațiu de lucru: {0}. Aspect: {1}. ({2})
 RibbonText.RibbonAddCitation	Adăugare citare
 RibbonText.RibbonBibliography	Bibliografie
 RibbonText.RibbonBibliographySettings	Setări bibliografie

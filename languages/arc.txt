@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	⁨{0}⁩ · די כען
 RibbonText.RibbonThreeWayComparison	שוית תלתא
 RibbonText.Workspaces	אתרי עבידתא
 RibbonText.CurrentWorkspaceFormat	⁨{0}⁩ · די כען
-RibbonText.WorkspacePickerHelp	אתר עבידתא: ⁨{0}⁩. סדרא: ⁨{1}⁩.
+RibbonText.WorkspacePickerHelp	אתר עבידתא: ⁨{0}⁩. סדרא: ⁨{1}⁩. (⁨{2}⁩)
 RibbonText.RibbonAddCitation	הוסף שהדו
 RibbonText.RibbonBibliography	רשימת ספריא
 RibbonText.RibbonBibliographySettings	תקנת רשימת ספריא

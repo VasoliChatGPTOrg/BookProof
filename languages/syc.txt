@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	⁨{0}⁩ · ܕܗܫܐ
 RibbonText.RibbonThreeWayComparison	ܦܘܚܡܐ ܕܬܠܬܐ
 RibbonText.Workspaces	ܒܬ̈ܝ ܥܒܕܐ
 RibbonText.CurrentWorkspaceFormat	⁨{0}⁩ · ܕܗܫܐ
-RibbonText.WorkspacePickerHelp	ܒܝܬ ܥܒܕܐ: ⁨{0}⁩. ܛܘܟܣܐ: ⁨{1}⁩.
+RibbonText.WorkspacePickerHelp	ܒܝܬ ܥܒܕܐ: ⁨{0}⁩. ܛܘܟܣܐ: ⁨{1}⁩. (⁨{2}⁩)
 RibbonText.RibbonAddCitation	ܐܘܣܦ ܣܗܕܘܬܐ
 RibbonText.RibbonBibliography	ܩܛܠܘܓܐ ܕܟܬ̈ܒܐ
 RibbonText.RibbonBibliographySettings	ܩܘܝ̈ܡܐ ܕܩܛܠܘܓܐ ܕܟܬ̈ܒܐ

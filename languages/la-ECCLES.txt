@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · præsens
 RibbonText.RibbonThreeWayComparison	Collatio trium fontium
 RibbonText.Workspaces	Spatia operis
 RibbonText.CurrentWorkspaceFormat	{0} · præsens
-RibbonText.WorkspacePickerHelp	Spatium operis: {0}. Dispositio: {1}.
+RibbonText.WorkspacePickerHelp	Spatium operis: {0}. Dispositio: {1}. ({2})
 RibbonText.RibbonAddCitation	Adde citationem
 RibbonText.RibbonBibliography	Bibliographia
 RibbonText.RibbonBibliographySettings	Statuta bibliographiæ

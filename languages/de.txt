@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · aktuell
 RibbonText.RibbonThreeWayComparison	Drei-Wege-Vergleich
 RibbonText.Workspaces	Arbeitsbereiche
 RibbonText.CurrentWorkspaceFormat	{0} · aktuell
-RibbonText.WorkspacePickerHelp	Arbeitsbereich: {0}. Layout: {1}.
+RibbonText.WorkspacePickerHelp	Arbeitsbereich: {0}. Layout: {1}. ({2})
 RibbonText.RibbonAddCitation	Zitation hinzufügen
 RibbonText.RibbonBibliography	Literaturverzeichnis
 RibbonText.RibbonBibliographySettings	Einstellungen des Literaturverzeichnisses

@@ -678,6 +678,7 @@
     "Register -> RegisterEdit(ImageCommands.Remove)",
     "Register -> RegisterEdit(LinkCommands.CrossReference)",
     "Register -> RegisterEdit(LinkCommands.Link)",
+    "Register -> RegisterEdit(LinkCommands.Remove)",
     "Register -> RegisterEdit(ListCommands.Bulleted)",
     "Register -> RegisterEdit(ListCommands.Indent)",
     "Register -> RegisterEdit(ListCommands.Numbered)",

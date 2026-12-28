@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · aktuala
 RibbonText.RibbonThreeWayComparison	Triopa komparo
 RibbonText.Workspaces	Laborspacoj
 RibbonText.CurrentWorkspaceFormat	{0} · aktuala
-RibbonText.WorkspacePickerHelp	Laborspaco: {0}. Aranĝo: {1}.
+RibbonText.WorkspacePickerHelp	Laborspaco: {0}. Aranĝo: {1}. ({2})
 RibbonText.RibbonAddCitation	Aldoni citon
 RibbonText.RibbonBibliography	Bibliografio
 RibbonText.RibbonBibliographySettings	Agordoj de bibliografio

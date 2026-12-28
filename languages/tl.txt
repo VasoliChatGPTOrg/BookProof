@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · kasalukuyan
 RibbonText.RibbonThreeWayComparison	Tatluhang paghahambing
 RibbonText.Workspaces	Mga workspace
 RibbonText.CurrentWorkspaceFormat	{0} · kasalukuyan
-RibbonText.WorkspacePickerHelp	Workspace: {0}. Layout: {1}.
+RibbonText.WorkspacePickerHelp	Workspace: {0}. Layout: {1}. ({2})
 RibbonText.RibbonAddCitation	Idagdag ang sitasyon
 RibbonText.RibbonBibliography	Bibliograpiya
 RibbonText.RibbonBibliographySettings	Mga setting ng bibliograpiya

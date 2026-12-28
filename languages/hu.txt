@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · aktuális
 RibbonText.RibbonThreeWayComparison	Háromutas összehasonlítás
 RibbonText.Workspaces	Munkaterületek
 RibbonText.CurrentWorkspaceFormat	{0} · aktuális
-RibbonText.WorkspacePickerHelp	Munkaterület: {0}. Elrendezés: {1}.
+RibbonText.WorkspacePickerHelp	Munkaterület: {0}. Elrendezés: {1}. ({2})
 RibbonText.RibbonAddCitation	Hivatkozás hozzáadása
 RibbonText.RibbonBibliography	Irodalomjegyzék
 RibbonText.RibbonBibliographySettings	Irodalomjegyzék beállításai

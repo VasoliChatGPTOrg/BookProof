@@ -28,7 +28,7 @@ internal static class KeyboardEscape
             if ( current < 0 )
                 return;
 
-            var step = e.KeyModifiers == KeyModifiers.Shift ? -1 : 1;
+            var step = e.KeyModifiers == KeyModifiers.Shift ? - 1 : 1;
             for ( var distance = 1; distance < regions.Length; distance ++ )
             {
                 var index = ( current + distance * step + regions.Length ) % regions.Length;

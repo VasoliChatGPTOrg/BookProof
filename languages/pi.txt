@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · vattamāno
 RibbonText.RibbonThreeWayComparison	Tividhasaṃsandanaṃ
 RibbonText.Workspaces	Kammaṭṭhānāni
 RibbonText.CurrentWorkspaceFormat	{0} · vattamānaṃ
-RibbonText.WorkspacePickerHelp	Kammaṭṭhānaṃ: {0}. Sanniveso: {1}.
+RibbonText.WorkspacePickerHelp	Kammaṭṭhānaṃ: {0}. Sanniveso: {1}. ({2})
 RibbonText.RibbonAddCitation	Uddharaṇaṃ āropehi
 RibbonText.RibbonBibliography	Ganthāvali
 RibbonText.RibbonBibliographySettings	Ganthāvaliyā vavatthā

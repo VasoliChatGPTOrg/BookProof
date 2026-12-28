@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · текущая
 RibbonText.RibbonThreeWayComparison	Трехстороннее сравнение
 RibbonText.Workspaces	Рабочие области
 RibbonText.CurrentWorkspaceFormat	{0} · текущая
-RibbonText.WorkspacePickerHelp	Рабочая область: {0}. Компоновка: {1}.
+RibbonText.WorkspacePickerHelp	Рабочая область: {0}. Компоновка: {1}. ({2})
 RibbonText.RibbonAddCitation	Добавить ссылку на источник
 RibbonText.RibbonBibliography	Библиография
 RibbonText.RibbonBibliographySettings	Настройки библиографии

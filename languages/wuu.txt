@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · 当前
 RibbonText.RibbonThreeWayComparison	三方对照
 RibbonText.Workspaces	工作区
 RibbonText.CurrentWorkspaceFormat	{0} · 当前
-RibbonText.WorkspacePickerHelp	工作区：{0}。布局：{1}。
+RibbonText.WorkspacePickerHelp	工作区：{0}。布局：{1}。（{2}）
 RibbonText.RibbonAddCitation	添加引文
 RibbonText.RibbonBibliography	参考书目
 RibbonText.RibbonBibliographySettings	参考书目设置

@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · ša inanna
 RibbonText.RibbonThreeWayComparison	Šutamḫur šalāšti
 RibbonText.Workspaces	Ašrū šipri
 RibbonText.CurrentWorkspaceFormat	{0} · ša inanna
-RibbonText.WorkspacePickerHelp	Ašar šipri: {0}. Šikittu: {1}.
+RibbonText.WorkspacePickerHelp	Ašar šipri: {0}. Šikittu: {1}. ({2})
 RibbonText.RibbonAddCitation	Ruddê nisḫi
 RibbonText.RibbonBibliography	Minût išdī
 RibbonText.RibbonBibliographySettings	Têrēt minût išdī

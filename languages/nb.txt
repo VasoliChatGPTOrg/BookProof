@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · gjeldende
 RibbonText.RibbonThreeWayComparison	Treveis sammenligning
 RibbonText.Workspaces	Arbeidsområder
 RibbonText.CurrentWorkspaceFormat	{0} · gjeldende
-RibbonText.WorkspacePickerHelp	Arbeidsområde: {0}. Oppsett: {1}.
+RibbonText.WorkspacePickerHelp	Arbeidsområde: {0}. Oppsett: {1}. ({2})
 RibbonText.RibbonAddCitation	Legg til henvisning
 RibbonText.RibbonBibliography	Litteraturliste
 RibbonText.RibbonBibliographySettings	Innstillinger for litteraturliste

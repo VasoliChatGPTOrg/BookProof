@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · ընթացիկ
 RibbonText.RibbonThreeWayComparison	Եռակողմ համեմատություն
 RibbonText.Workspaces	Աշխատատարածքներ
 RibbonText.CurrentWorkspaceFormat	{0} · ընթացիկ
-RibbonText.WorkspacePickerHelp	Աշխատատարածք՝ {0}։ Դասավորություն՝ {1}։
+RibbonText.WorkspacePickerHelp	Աշխատատարածք՝ {0}։ Դասավորություն՝ {1}։ ({2})
 RibbonText.RibbonAddCitation	Ավելացնել մեջբերում
 RibbonText.RibbonBibliography	Մատենագիտություն
 RibbonText.RibbonBibliographySettings	Մատենագիտության կարգավորումներ

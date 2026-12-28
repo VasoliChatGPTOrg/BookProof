@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · ปัจจุบัน
 RibbonText.RibbonThreeWayComparison	การเปรียบเทียบสามทาง
 RibbonText.Workspaces	พื้นที่ทำงาน
 RibbonText.CurrentWorkspaceFormat	{0} · ปัจจุบัน
-RibbonText.WorkspacePickerHelp	พื้นที่ทำงาน: {0} เค้าโครง: {1}
+RibbonText.WorkspacePickerHelp	พื้นที่ทำงาน: {0} เค้าโครง: {1} ({2})
 RibbonText.RibbonAddCitation	เพิ่มการอ้างอิง
 RibbonText.RibbonBibliography	บรรณานุกรม
 RibbonText.RibbonBibliographySettings	การตั้งค่าบรรณานุกรม

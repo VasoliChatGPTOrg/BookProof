@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · nykyinen
 RibbonText.RibbonThreeWayComparison	Kolmisuuntainen vertailu
 RibbonText.Workspaces	Työtilat
 RibbonText.CurrentWorkspaceFormat	{0} · nykyinen
-RibbonText.WorkspacePickerHelp	Työtila: {0}. Asettelu: {1}.
+RibbonText.WorkspacePickerHelp	Työtila: {0}. Asettelu: {1}. ({2})
 RibbonText.RibbonAddCitation	Lisää lähdeviittaus
 RibbonText.RibbonBibliography	Lähdeluettelo
 RibbonText.RibbonBibliographySettings	Lähdeluettelon asetukset

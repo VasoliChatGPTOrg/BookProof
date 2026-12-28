@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · praesens
 RibbonText.RibbonThreeWayComparison	Comparatio trium
 RibbonText.Workspaces	Officinae
 RibbonText.CurrentWorkspaceFormat	{0} · praesens
-RibbonText.WorkspacePickerHelp	Officina: {0}. Dispositio: {1}.
+RibbonText.WorkspacePickerHelp	Officina: {0}. Dispositio: {1}. ({2})
 RibbonText.RibbonAddCitation	Adde testimonium
 RibbonText.RibbonBibliography	Index operum
 RibbonText.RibbonBibliographySettings	Constituta indicis operum

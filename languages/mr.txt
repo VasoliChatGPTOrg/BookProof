@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · सध्याची
 RibbonText.RibbonThreeWayComparison	त्रिमार्गी तुलना
 RibbonText.Workspaces	कार्यक्षेत्रे
 RibbonText.CurrentWorkspaceFormat	{0} · सध्याचे
-RibbonText.WorkspacePickerHelp	कार्यक्षेत्र: {0}. मांडणी: {1}.
+RibbonText.WorkspacePickerHelp	कार्यक्षेत्र: {0}. मांडणी: {1}. ({2})
 RibbonText.RibbonAddCitation	उद्धरण जोडा
 RibbonText.RibbonBibliography	ग्रंथसूची
 RibbonText.RibbonBibliographySettings	ग्रंथसूची सेटिंग्ज

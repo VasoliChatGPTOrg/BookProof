@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · presente
 RibbonText.RibbonThreeWayComparison	Comparatione ad tres
 RibbonText.Workspaces	Officinas
 RibbonText.CurrentWorkspaceFormat	{0} · presente
-RibbonText.WorkspacePickerHelp	Officina: {0}. Dispositione: {1}.
+RibbonText.WorkspacePickerHelp	Officina: {0}. Dispositione: {1}. ({2})
 RibbonText.RibbonAddCitation	Adiungere citatione
 RibbonText.RibbonBibliography	Bibliografia
 RibbonText.RibbonBibliographySettings	Ordinationes de bibliografia

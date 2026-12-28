@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · παρόν
 RibbonText.RibbonThreeWayComparison	Τριπλῆ παραβολή
 RibbonText.Workspaces	Ἐργαστήρια
 RibbonText.CurrentWorkspaceFormat	{0} · παρόν
-RibbonText.WorkspacePickerHelp	Ἐργαστήριον: {0}. Σχῆμα: {1}.
+RibbonText.WorkspacePickerHelp	Ἐργαστήριον: {0}. Σχῆμα: {1}. ({2})
 RibbonText.RibbonAddCitation	Προσθεῖναι μαρτυρίαν
 RibbonText.RibbonBibliography	Κατάλογος βιβλίων
 RibbonText.RibbonBibliographySettings	Διατάξεις καταλόγου βιβλίων

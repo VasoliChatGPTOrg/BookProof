@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · tenpo ni
 RibbonText.RibbonThreeWayComparison	lukin poka pi lipu tu wan
 RibbonText.Workspaces	tomo pali
 RibbonText.CurrentWorkspaceFormat	{0} · tenpo ni
-RibbonText.WorkspacePickerHelp	tomo pali: {0}. nasin leko: {1}.
+RibbonText.WorkspacePickerHelp	tomo pali: {0}. nasin leko: {1}. ({2})
 RibbonText.RibbonAddCitation	pana sin e nimi pi lipu sona
 RibbonText.RibbonBibliography	linja pi lipu sona
 RibbonText.RibbonBibliographySettings	nasin pi linja pi lipu sona

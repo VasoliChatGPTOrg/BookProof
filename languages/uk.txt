@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · поточний
 RibbonText.RibbonThreeWayComparison	Тристороннє порівняння
 RibbonText.Workspaces	Робочі простори
 RibbonText.CurrentWorkspaceFormat	{0} · поточний
-RibbonText.WorkspacePickerHelp	Робочий простір: {0}. Макет: {1}.
+RibbonText.WorkspacePickerHelp	Робочий простір: {0}. Макет: {1}. ({2})
 RibbonText.RibbonAddCitation	Додати цитування
 RibbonText.RibbonBibliography	Бібліографія
 RibbonText.RibbonBibliographySettings	Налаштування бібліографії

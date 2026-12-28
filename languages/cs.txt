@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · aktuální
 RibbonText.RibbonThreeWayComparison	Třícestné porovnání
 RibbonText.Workspaces	Pracovní prostory
 RibbonText.CurrentWorkspaceFormat	{0} · aktuální
-RibbonText.WorkspacePickerHelp	Pracovní prostor: {0}. Rozložení: {1}.
+RibbonText.WorkspacePickerHelp	Pracovní prostor: {0}. Rozložení: {1}. ({2})
 RibbonText.RibbonAddCitation	Přidat citaci
 RibbonText.RibbonBibliography	Bibliografie
 RibbonText.RibbonBibliographySettings	Nastavení bibliografie

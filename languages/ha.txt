@@ -4109,7 +4109,7 @@ RibbonText.CurrentLayoutFormat	{0} · na yanzu
 RibbonText.RibbonThreeWayComparison	Kwatanta uku
 RibbonText.Workspaces	Filayen aiki
 RibbonText.CurrentWorkspaceFormat	{0} · na yanzu
-RibbonText.WorkspacePickerHelp	Filin aiki: {0}. Shimfiɗa: {1}.
+RibbonText.WorkspacePickerHelp	Filin aiki: {0}. Shimfiɗa: {1}. ({2})
 RibbonText.RibbonAddCitation	Ƙara ambato
 RibbonText.RibbonBibliography	Manazarta
 RibbonText.RibbonBibliographySettings	Saitunan manazarta
