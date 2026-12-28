@@ -130,4 +130,7 @@
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Попис класа</value>
   </data>
+  <data name="RibbonRestoreDesign" xml:space="preserve">
+    <value>Врати</value>
+  </data>
 </root>

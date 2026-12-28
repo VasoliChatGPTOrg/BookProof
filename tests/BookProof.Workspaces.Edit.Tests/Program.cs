@@ -25,13 +25,24 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
 
     // #239, #647 and #709. V18 puts Library before Optimization without changing narrow-width priorities.
     [ Fact ]
-    public void AllNineteenGroupsRetainPlacementAndRefreshCaptions()
+    public void AuthoringGroupsRetainPlacementAndRefreshCaptions()
     {
         var ribbons = TranslatedPages();
         Groups( ribbons[ 0 ], [ "clipboard", "font", "paragraph", "structure", "active-style", "typography" ], [ 2, 0, 0, 2, 0, 4 ] );
         Groups( ribbons[ 1 ], [ "gallery", "definitions", "library", "optimization" ], [ 0, 1, 4, 0 ] );
-        Groups( ribbons[ 2 ], [ "themes", "colors", "apply", "original", "definitions", "library" ], [ 0, 0, 0, 2, 1, 3 ] );
+        Groups( ribbons[ 2 ], [ "themes", "colors", "original", "definitions", "library" ], [ 0, 0, 2, 1, 3 ] );
         Groups( ribbons[ 3 ], [ "content", "structure", "links" ], [ 1, 1, 2 ] );
+    }
+
+    // #709. Preview and Apply share the theme picker. Restore remains a distinct action.
+    [ Fact ]
+    public void DesignActionsStayWithTheirTargets()
+    {
+        var sections = TranslatedPages()[ 2 ].Sections;
+        Assert.True( sections[ 0 ].Create().Items is [
+            RibbonControl<EditRibbonField> { Placement: EditRibbonField.Design },
+            RibbonColumn { Items: [ RibbonButton { Id: "preview-book-design" }, RibbonButton { Id: "apply-book-design" } ] } ] );
+        Assert.True( sections[ 2 ].Create() is { Caption: "sr-RibbonRestoreDesign", Items: [ RibbonButton { Id: "restore-book-design" } ] } );
     }
 
     // #349, #355 and #647. Preserve the fields, gallery, toggles and icon-only menus.

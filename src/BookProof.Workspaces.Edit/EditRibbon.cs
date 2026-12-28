@@ -84,7 +84,7 @@ internal static class EditRibbon
         const StudioRibbonTab tab = StudioRibbonTab.Styles;
         var tools = new RibbonTools( text );
         return new( new( tab, 20, () => text( "Styles" ) ),
-            Gallery( tab, "gallery", EditRibbonField.Styles, () => text( "RibbonStyleGallery" ) ),
+            new RibbonSection( tab, "gallery", 10, () => tools.Group( "RibbonStyleGallery", 0, Field( EditRibbonField.Styles ) ) ),
             new RibbonSection( tab, "definitions", 20, Definitions ),
             new RibbonSection( tab, "library", 30, StylesLibrary ),
             new RibbonSection( tab, "optimization", 40, Optimization ) );
@@ -115,22 +115,21 @@ internal static class EditRibbon
         const StudioRibbonTab tab = StudioRibbonTab.Design;
         var tools = new RibbonTools( text );
         return new( new( tab, 30, () => text( "Design" ) ),
-            Gallery( tab, "themes", EditRibbonField.Design, () => text( "RibbonBookThemeGallery" ) ),
+            new RibbonSection( tab, "themes", 10, Themes ),
             new RibbonSection( tab, "colors", 20, Colors ),
-            new RibbonSection( tab, "apply", 30, Apply ),
-            new RibbonSection( tab, "original", 40, Original ),
-            new RibbonSection( tab, "definitions", 50, Definitions ),
-            new RibbonSection( tab, "library", 60, DesignLibrary ) );
+            new RibbonSection( tab, "original", 30, Original ),
+            new RibbonSection( tab, "definitions", 40, Definitions ),
+            new RibbonSection( tab, "library", 50, DesignLibrary ) );
+
+        RibbonGroupContent Themes() => tools.Group( "RibbonBookThemeGallery", 0,
+            Field( EditRibbonField.Design ),
+            tools.Pair( ( "preview-book-design", "Preview", "eye" ), ( "apply-book-design", "RibbonApplyTheme", "accept" ) ) );
 
         RibbonGroupContent Colors() => tools.Group( "RibbonColors", 0,
             Field( EditRibbonField.BookColors ),
             new RibbonColumn( tools.Icon( "edit-book-palette", "RibbonCustomizeColors", "edit" ), tools.Icon( "use-design-colors", "RibbonUseDesignColors", "refresh" ) ) );
 
-        RibbonGroupContent Apply() => tools.Group( "ApplyFileName", 0,
-            tools.Large( "apply-book-design", "RibbonApplyTheme", "accept" ),
-            new RibbonColumn( tools.Icon( "preview-book-design", "Preview", "eye" ) ) );
-
-        RibbonGroupContent Original() => tools.Group( "Original", 2, tools.Large( "restore-book-design", "RestoreOriginal", "restore" ) );
+        RibbonGroupContent Original() => tools.Group( "RibbonRestoreDesign", 2, tools.Large( "restore-book-design", "RestoreOriginal", "restore" ) );
 
         RibbonGroupContent Definitions() => tools.Group( "RibbonThemeDefinitions", 1, new RibbonColumn( ThemeActions(), ThemeProperties() ) );
 
@@ -171,9 +170,6 @@ internal static class EditRibbon
         RibbonGroupContent Links() => tools.Group( "RibbonLinks", 2,
             new RibbonColumn( tools.Icon( "insert-link", "RibbonHyperlink", "link" ), tools.Icon( "insert-anchor", "RibbonAnchor", "anchor" ) ) );
     }
-
-    private static RibbonSection Gallery( StudioRibbonTab tab, string id, EditRibbonField field, Func<string> caption ) =>
-        new( tab, id, 10, () => new( caption(), 0, Field( field ) ) );
 
     private static RibbonGroupContent Library( string caption, int priority, ( string Id, string Label ) import, ( string Id, string Label ) export ) =>
         new( caption,
