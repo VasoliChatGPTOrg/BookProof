@@ -117,8 +117,10 @@ public sealed partial class ShellChecks
         var accessibility = all.Single( item => item.Kind == WorkspaceKind.Accessibility );
         Assert.True( accessibility.First == StudioRibbonTab.Validation && WorkspaceCatalog.Ribbon( accessibility, null ) == StudioRibbonTab.Validation,
             "Accessibility does not open with the Validation ribbon" );
-        Assert.True( WorkspaceCatalog.Ribbon( all.Single( item => item.Kind == WorkspaceKind.Edit ), StudioRibbonTab.Validation ) == StudioRibbonTab.Home,
-            "Edit keeps its EPUB validation group and must not open a Validation ribbon it does not offer" );
+        // #709. Edit opens Format when the previous tab is unavailable, while an explicit Home remains valid.
+        var edit = all.Single( item => item.Kind == WorkspaceKind.Edit );
+        Assert.Equal( StudioRibbonTab.Format, WorkspaceCatalog.Ribbon( edit, StudioRibbonTab.Validation ) );
+        Assert.Equal( StudioRibbonTab.Home, WorkspaceCatalog.Ribbon( edit, StudioRibbonTab.Home ) );
     }
 
     // #647, #646 and #471: palette, picker, execution and availability use the same stable workspace IDs.

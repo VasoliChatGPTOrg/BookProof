@@ -9,7 +9,7 @@ namespace Vipl.BookProof.Workspaces.Edit.Tests;
 public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
     new( WorkspaceKind.Edit,
         WorkMode.Edit,
-        StudioRibbonTab.Home,
+        StudioRibbonTab.Format,
         [ StudioRibbonTab.Home, StudioRibbonTab.Format, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
         [] ) )
 {
