@@ -16,7 +16,7 @@ public sealed class ReadingWorkspaceModule : IBookProofModule
         services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Reading,
             WorkMode.Edit,
             StudioRibbonTab.Reading,
-            [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Home, StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ],
             [],
             EditingArrangement.Reading ) );
     }

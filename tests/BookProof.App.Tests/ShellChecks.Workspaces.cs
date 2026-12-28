@@ -240,20 +240,20 @@ public sealed partial class ShellChecks
             && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Proofing ),
             "Review did not open with its own arrangement and ribbon: " + studio.GlobalStatus.Text );
         Assert.True( studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceOpened, UiText.WorkspaceReviewTitle ), "Review did not announce itself: " + studio.GlobalStatus.Text );
-        Assert.True( Tab( StudioRibbonTab.View ).IsVisible && !Tab( StudioRibbonTab.Home ).IsVisible && !Tab( StudioRibbonTab.Design ).IsVisible && !Tab( StudioRibbonTab.Compare ).IsVisible,
+        Assert.True( Tab( StudioRibbonTab.View ).IsVisible && Tab( StudioRibbonTab.Home ).IsVisible && !Tab( StudioRibbonTab.Design ).IsVisible && !Tab( StudioRibbonTab.Compare ).IsVisible,
             "Review shows ribbons that are not its own" );
         Assert.True( Kept(), "Opening Review changed the draft or the book" );
 
-        // Home is one of Review's optional ribbons: it opens on request and Review remembers it.
-        studio.Ribbon.SelectedItem = Tab( StudioRibbonTab.Home );
+        // #709. References is one of Review's optional ribbons: it opens on request and Review remembers it.
+        studio.Ribbon.SelectedItem = Tab( StudioRibbonTab.References );
         Dispatcher.UIThread.RunJobs();
-        Assert.True( Tab( StudioRibbonTab.Home ).IsVisible, "An optional ribbon did not open on request" );
+        Assert.True( Tab( StudioRibbonTab.References ).IsVisible, "An optional ribbon did not open on request" );
         Execute( studio, "workspace-styles" );
         Assert.True( studio.State is { ActiveWorkspace: WorkspaceKind.Styles, EditingArrangement: EditingArrangement.Editing }
             && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Styles ) && !Tab( StudioRibbonTab.Proofing ).IsVisible,
             "Styles did not open with its own ribbon" );
         Execute( studio, "workspace-review" );
-        Assert.True( studio.State.EditingArrangement == EditingArrangement.Proofreading && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Home ),
+        Assert.True( studio.State.EditingArrangement == EditingArrangement.Proofreading && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.References ),
             "Review did not get its own ribbon tab and arrangement back" );
         Assert.True( Kept(), "Switching between workspaces changed the draft or the book" );
 

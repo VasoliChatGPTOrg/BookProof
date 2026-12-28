@@ -9,8 +9,8 @@ public sealed class StructureTests() : WorkspaceTests( new StructureWorkspaceMod
     new( WorkspaceKind.Structure,
         WorkMode.Edit,
         StudioRibbonTab.Structure,
-        [ StudioRibbonTab.Structure, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-        [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Proofing ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.Structure, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Proofing ],
         EditingArrangement.Validation )
     {
         Panes = [ "module-structure" ]

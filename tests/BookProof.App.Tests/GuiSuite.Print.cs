@@ -45,7 +45,7 @@ public abstract partial class GuiSuite
         Execute( studio, workspace );
         ResizeStudio( studio, 1440 );
         // #709. Sorting both sides hid the misplaced Automation and Publishing tabs in capture 2783.
-        Assert.True( ShownRibbonTabs( studio ).SequenceEqual( beside.Prepend( own ) ) && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, own ),
+        Assert.True( ShownRibbonTabs( studio ).SequenceEqual( beside.Prepend( own ).Prepend( StudioRibbonTab.Home ) ) && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, own ),
             $"{workspace} does not open on the {own} ribbon with {string.Join( ", ", beside )}: " + string.Join( ", ", ShownRibbonTabs( studio ) ) );
         var faults = new List<string>();
         var controls = new List<Control>();

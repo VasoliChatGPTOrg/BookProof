@@ -10,7 +10,7 @@ public sealed class AccessibilityTests() : WorkspaceTests( new AccessibilityWork
     new( WorkspaceKind.Accessibility,
         WorkMode.Edit,
         StudioRibbonTab.Validation,
-        [ StudioRibbonTab.Validation, StudioRibbonTab.Structure, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.Validation, StudioRibbonTab.Structure, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ],
         [],
         EditingArrangement.Validation )
     {

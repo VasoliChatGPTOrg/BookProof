@@ -7,8 +7,8 @@ namespace Vipl.BookProof.Workspaces.References.Tests;
 // index and the sources of the book, as the approved mock-up shows.
 public sealed class ReferencesTests() : WorkspaceTests( new ReferencesWorkspaceModule(),
     new( WorkspaceKind.References, WorkMode.Edit, StudioRibbonTab.References,
-        [ StudioRibbonTab.References, StudioRibbonTab.Insert, StudioRibbonTab.View ],
-        [ StudioRibbonTab.Home ] )
+        [ StudioRibbonTab.Home, StudioRibbonTab.References, StudioRibbonTab.Insert, StudioRibbonTab.View ],
+        [] )
     {
         Panes = [ "notes", "module-index", "module-sources" ]
     } )

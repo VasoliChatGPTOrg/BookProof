@@ -12,7 +12,7 @@ public sealed class PrintTests() : WorkspaceTests( new PrintWorkspaceModule(),
     new( WorkspaceKind.Print,
         WorkMode.Edit,
         StudioRibbonTab.PageLayout,
-        [ StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput, StudioRibbonTab.View ],
         [ StudioRibbonTab.Validation ] ) )
 {
     // #647 and #442. Extend 44dd63a6 to the five pages delivered without a StudioWindow.
@@ -22,7 +22,7 @@ public sealed class PrintTests() : WorkspaceTests( new PrintWorkspaceModule(),
         using var provider = Compose();
         var pages = Pages( provider, key => "en-" + key );
         Assert.Equal( 5, pages.Length );
-        Assert.Equal( provider.GetRequiredService<WorkspaceDescriptor>().Tabs, pages.Select( page => page.Page.Tab ).Append( StudioRibbonTab.View ) );
+        Assert.Equal( provider.GetRequiredService<WorkspaceDescriptor>().Tabs, pages.Select( page => page.Page.Tab ).Prepend( StudioRibbonTab.Home ).Append( StudioRibbonTab.View ) );
         Assert.All( pages, page =>
         {
             Assert.Equal( 80, page.Page.Order );

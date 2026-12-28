@@ -15,7 +15,7 @@ public sealed class PublishingWorkspaceModule : IBookProofModule
         services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Publishing,
             WorkMode.Edit,
             StudioRibbonTab.Publishing,
-            [ StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Home, StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
             [ StudioRibbonTab.Proofing ] )
         {
             Panes = [ "publication" ]

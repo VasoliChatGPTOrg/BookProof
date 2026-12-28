@@ -19,7 +19,7 @@ public sealed class PrintWorkspaceModule : IBookProofModule
         services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Print,
             WorkMode.Edit,
             StudioRibbonTab.PageLayout,
-            [ .. PrintRibbons.Layouts.Select( layout => PrintRibbon.Tab( layout.Group ) ), StudioRibbonTab.View ],
+            [ StudioRibbonTab.Home, .. PrintRibbons.Layouts.Select( layout => PrintRibbon.Tab( layout.Group ) ), StudioRibbonTab.View ],
             [ StudioRibbonTab.Validation ] ) );
     }
 }

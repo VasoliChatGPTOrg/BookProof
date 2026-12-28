@@ -30,7 +30,7 @@ public sealed partial class ReadingChecks
         ResizeStudio( studio, 1440 );
         var revision = Snapshot( studio.Session.Project.After! );
         // #709. Capture 2783 showed View first because the header followed global registration order.
-        Assert.True( Shown().SequenceEqual( [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ] )
+        Assert.True( Shown().SequenceEqual( [ StudioRibbonTab.Home, StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ] )
             && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Reading ),
             "Reading does not open on its Reading ribbon with Annotations and View: " + string.Join( ", ", Shown() ) );
         // #646: Reading retains its own placement after the dictionary module takes ownership of the command.

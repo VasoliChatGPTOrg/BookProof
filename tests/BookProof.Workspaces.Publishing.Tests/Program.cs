@@ -9,7 +9,7 @@ namespace Vipl.BookProof.Workspaces.Publishing.Tests;
 // #647, #430 and #470 preserve the publishing entry tab and shared validation (#600). #420 opens the workspace with its publication pane.
 public sealed class PublishingTests() : WorkspaceTests( new PublishingWorkspaceModule(),
     new( WorkspaceKind.Publishing, WorkMode.Edit, StudioRibbonTab.Publishing,
-        [ StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+        [ StudioRibbonTab.Home, StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
         [ StudioRibbonTab.Proofing ] )
     {
         Panes = [ "publication" ]

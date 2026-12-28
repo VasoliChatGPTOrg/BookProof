@@ -22,7 +22,7 @@ public sealed partial class PrintChecks
 
         Execute( studio, "workspace-print" );
         studio.UpdateLayout();
-        Assert.True( studio.State.ActiveWorkspace == WorkspaceKind.Print && Shown().SequenceEqual( [ .. PrintRibbonTabs, StudioRibbonTab.View ] )
+        Assert.True( studio.State.ActiveWorkspace == WorkspaceKind.Print && Shown().SequenceEqual( [ StudioRibbonTab.Home, .. PrintRibbonTabs, StudioRibbonTab.View ] )
             && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.PageLayout ),
             "Print does not open on Page Layout with its five ribbons and View: " + string.Join( ", ", Shown() ) );
         Assert.True( studio.Ribbon.Items.OfType<TabItem>().Where( tab => PrintRibbonTabs.Contains( ( StudioRibbonTab ) tab.Tag! ) ).Select( tab => tab.Header )

@@ -15,7 +15,7 @@ public sealed class AutomationWorkspaceModule : IBookProofModule
         services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Automation,
             WorkMode.Edit,
             StudioRibbonTab.Automation,
-            [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Home, StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
             [ StudioRibbonTab.Epub ] )
         {
             Panes = [ "automation" ]

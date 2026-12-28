@@ -8,7 +8,7 @@ namespace Vipl.BookProof.Workspaces.Reading.Tests;
 // #647, #430 and #470 preserve the Reading arrangement and annotation tools (#441).
 public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(),
     new( WorkspaceKind.Reading, WorkMode.Edit, StudioRibbonTab.Reading,
-        [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ], [], EditingArrangement.Reading ) )
+        [ StudioRibbonTab.Home, StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ], [], EditingArrangement.Reading ) )
 {
     // #647, #441 and #709. Flow precedes Typography in V18, with the same scale and leading fields.
     [ Fact ]

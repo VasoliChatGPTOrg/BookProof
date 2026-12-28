@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Workspaces.Automation.Tests;
 // #421 ("batch operations", "Automation must preview changes") and the approved mock-up open it with the plan and its dry run.
 public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceModule(),
     new( WorkspaceKind.Automation, WorkMode.Edit, StudioRibbonTab.Automation,
-        [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] )
+        [ StudioRibbonTab.Home, StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] )
     {
         Panes = [ "automation" ]
     } )

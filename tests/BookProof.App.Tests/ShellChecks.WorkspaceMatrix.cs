@@ -21,9 +21,9 @@ public sealed partial class ShellChecks
         var original = Installed().ToArray();
         Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.Home, StudioRibbonTab.Format, StudioRibbonTab.Insert, StudioRibbonTab.Styles, StudioRibbonTab.Design ], ShownRibbonTabs( studio ).Take( 5 ) );
         Execute( studio, "workspace-references" );
-        Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.References, StudioRibbonTab.Insert, StudioRibbonTab.View ], ShownRibbonTabs( studio ) );
+        Assert.Equal<StudioRibbonTab>( [ StudioRibbonTab.Home, StudioRibbonTab.References, StudioRibbonTab.Insert, StudioRibbonTab.View ], ShownRibbonTabs( studio ) );
         Execute( studio, "workspace-accessibility" );
-        Assert.True( ShownRibbonTabs( studio ).SequenceEqual( [ StudioRibbonTab.Validation, StudioRibbonTab.Structure, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ] ) );
+        Assert.True( ShownRibbonTabs( studio ).SequenceEqual( [ StudioRibbonTab.Home, StudioRibbonTab.Validation, StudioRibbonTab.Structure, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ] ) );
         Execute( studio, "workspace-edit" );
         Assert.True( Installed().SequenceEqual( original ) );
         return;

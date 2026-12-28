@@ -36,6 +36,8 @@ public abstract class WorkspaceTests( IBookProofModule module, WorkspaceDescript
         var kind = expected.Kind;
         var validates = kind is WorkspaceKind.Structure or WorkspaceKind.Review or WorkspaceKind.Publishing or WorkspaceKind.Accessibility or WorkspaceKind.Automation;
         var offersValidation = kind is WorkspaceKind.Print or WorkspaceKind.Compare;
+        // #709. Home leads each built-in header while the task page remains selected.
+        Assert.Equal( StudioRibbonTab.Home, layout.Tabs[ 0 ] );
         Assert.Contains( layout.First, layout.Tabs );
         Assert.Contains( StudioRibbonTab.View, layout.Tabs );
         Assert.Distinct( layout.Tabs.Concat( layout.Optional ) );
