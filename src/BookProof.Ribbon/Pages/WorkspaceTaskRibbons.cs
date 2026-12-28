@@ -13,7 +13,7 @@ internal static class WorkspaceTaskRibbons
             new RibbonSection( tab, "semantics", 30, Semantics ) );
 
         RibbonGroupContent TableOfContents() => tools.Group( "RibbonNavigation", 0,
-            tools.Large( "focus-book", "Contents", "tree" ),
+            tools.Pair( ( "book-contents", "Contents", "tree" ), ( "focus-book", "RibbonResources", "folder" ) ),
             tools.Pair( ( "toc", "RibbonEditToc", "outline" ), ( "generate-toc", "RibbonGenerateToc", "refresh" ) ) );
 
         RibbonGroupContent OrganizeChapters() => tools.Group( "RibbonChapters",

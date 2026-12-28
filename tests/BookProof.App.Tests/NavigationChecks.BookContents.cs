@@ -10,6 +10,24 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class NavigationChecks
 {
+    // #709. The V18 Structure page separates table-of-contents navigation from package resources.
+    [ AvaloniaFact( DisplayName = "Structure opens the book contents and resources through distinct ribbon buttons" ) ]
+    public void StructureBookViews()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "workspace-structure" );
+        SelectRibbonPage( studio, StudioRibbonTab.Structure );
+        var list = Find<ListBox>( studio, "StudioContentsList" );
+        var tree = Find<TreeView>( studio, "StudioBookTree" );
+        ClickCommandButton( studio, "focus-book", StudioRibbonTab.Structure );
+        Pump( studio.WhenIdleAsync() );
+        Assert.True( tree.IsEffectivelyVisible && !list.IsEffectivelyVisible );
+        ClickCommandButton( studio, "book-contents", StudioRibbonTab.Structure );
+        Pump( studio.WhenIdleAsync() );
+        Assert.True( list.IsEffectivelyVisible && !tree.IsEffectivelyVisible );
+        studio.CloseTestSession();
+    }
+
     // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     [ AvaloniaFact( DisplayName = "The book panel separates reading contents from resources, marks only the active document and navigates without touching drafts" ) ]
     public void BookContentsPanel()

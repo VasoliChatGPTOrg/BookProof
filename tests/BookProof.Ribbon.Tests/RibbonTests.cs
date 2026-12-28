@@ -23,6 +23,11 @@ public sealed class RibbonTests
         Assert.Equal( 105, workspace.Page.Order );
         Assert.Equal( [ "navigation", "chapters", "semantics" ], structure.Sections.Select( section => section.Id ) );
         Assert.Equal( [ "workspace", "configuration", "library" ], workspace.Sections.Select( section => section.Id ) );
+        // #709. The two destinations share a pane, but the Contents label must never activate Resources.
+        Assert.True( structure.Sections[ 0 ].Create().Items[ 0 ] is RibbonColumn
+        {
+            Items: [ RibbonButton { Id: "book-contents", Label: "Contents" }, RibbonButton { Id: "focus-book", Label: "RibbonResources" } ]
+        } );
         Assert.True( structure.Sections[ 1 ].Create().Items is [
             RibbonButton { Id: "file-add-document" },
             RibbonColumn { Items: [ RibbonButton { Id: "file-move-up" }, RibbonButton { Id: "file-move-down" } ] },
