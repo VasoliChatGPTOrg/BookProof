@@ -90,6 +90,14 @@ public sealed class StatusPanel
                 Minimum = DocumentViewState.MinimumZoom * DocumentViewState.PercentScale,
                 Maximum = DocumentViewState.MaximumZoom * DocumentViewState.PercentScale,
                 Value = DocumentViewState.PercentScale,
+                // #709. Fluent puts fixed rows above and below the thumb. Share the available height instead,
+                // leaving the minimum target to the status theme and other sliders to their own templates.
+                Resources =
+                {
+                    [ "SliderPreContentMargin" ] = GridLength.Star,
+                    [ "SliderPostContentMargin" ] = GridLength.Star,
+                    [ "SliderHorizontalHeight" ] = 0d
+                },
                 Classes = { StudioClasses.StatusZoom }
             } );
         AutomationProperties.SetName( ZoomSlider, ShellText.ActiveSourceZoom );

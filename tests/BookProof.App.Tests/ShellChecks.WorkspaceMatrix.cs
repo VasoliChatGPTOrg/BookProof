@@ -1,4 +1,4 @@
-using Avalonia.Layout;
+using Avalonia.Controls.Primitives;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -204,7 +204,7 @@ public sealed partial class ShellChecks
     }
 
     // #709. In Checks 2783 the default slider occupies 50 DIP in a status row with a 26 DIP minimum.
-    // Compare the desktop target in the same live window before changing the shipped theme or touch sizes.
+    // Run 2796 gained 24 DIP but clipped the thumb. Compare the Fluent defaults to the live status theme in the same window.
     internal void CaptureDesktopDensity( GuiCaptureReport report )
     {
         var studio = OpenDemoDesign();
@@ -219,17 +219,22 @@ public sealed partial class ShellChecks
                 studio.Height = height;
                 ResizeStudio( studio, width );
                 var name = $"density-{kind.ToString().ToLowerInvariant()}-{width}x{height}-";
+                var resources = zoom.Resources.ToArray();
+                zoom.Resources.Clear();
                 var before = Capture( name + "default" );
                 var value = zoom.Value;
-                var target = StudioLayout.Number( "Status.MinHeight", studio );
-                zoom.MinHeight = target;
-                zoom.Height = target;
+                foreach ( var ( key, resource ) in resources )
+                {
+                    zoom.Resources.Add( key, resource );
+                }
+
                 var compact = Capture( name + "compact" );
-                Assert.True( compact >= before );
+                Assert.True( compact > before );
                 Assert.Equal( value, zoom.Value );
                 Assert.True( zoom.Bounds.Height >= StudioLayout.Number( "Target.Minimum", studio ) );
-                zoom.ClearValue( Layoutable.HeightProperty );
-                zoom.ClearValue( Layoutable.MinHeightProperty );
+                var thumb = zoom.GetVisualDescendants().OfType<Thumb>().Single();
+                var top = thumb.TranslatePoint( default, zoom )!.Value.Y;
+                Assert.InRange( top, 0d, zoom.Bounds.Height - thumb.Bounds.Height );
             }
         }
 

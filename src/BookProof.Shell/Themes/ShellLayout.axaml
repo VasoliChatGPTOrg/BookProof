@@ -274,6 +274,7 @@
   </Style>
   <Style Selector="Slider.studio-status-zoom">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Status.ZoomWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Status.MinHeight}" />
   </Style>
   <Style Selector="Grid.studio-title-bar">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Title.ColumnGap}" />

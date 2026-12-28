@@ -35,6 +35,8 @@ internal sealed partial class SingleViewSuite
         Assert.True( host.FormFactor == expected, "The view chose the " + host.FormFactor + " layout instead of " + expected );
         Assert.True( studio.Classes.Contains( StudioClasses.Touch ) == ( expected != WorkspaceFormFactor.Desktop ), "The workspace's touch class does not follow its form factor" );
         CheckReport( view );
+        // #709. The compact slider must track the desktop and touch metrics as the same view changes form factor.
+        Assert.Equal( StudioLayout.Number( "Status.MinHeight", studio ), studio.ZoomSlider.MinHeight );
         var smallCommand = StudioLayout.Number( "Ribbon.SmallCommandSize", studio );
         if ( expected == WorkspaceFormFactor.Desktop )
         {
