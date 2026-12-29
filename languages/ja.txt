@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	区切り線
 RichContentText.RibbonAutoIncrementPrintedPage	印刷版のページ番号を自動で進める
 RichContentText.RibbonUsePdfPageForMarker	PDFのページをマーカーに使用
 ShellText.ActiveSourceZoom	アクティブなソースのズーム
+ShellText.Assistant	アシスタント
+ShellText.AssistantActivity	AI のアクティビティ
+ShellText.AssistantConnect	AI を接続
+ShellText.AssistantNotAvailable	このバージョンに AI アシスタントはありません。書籍の内容は一切送信されません。
+ShellText.AssistantPermissions	AI の権限
 ShellText.BookContentIsProcessedLocally	書籍の内容はローカルで処理されます
 ShellText.ComputedPreview	計算後のプレビュー
 ShellText.CssCascade	カスケード

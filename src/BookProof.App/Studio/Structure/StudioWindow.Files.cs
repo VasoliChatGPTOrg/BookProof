@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
 
     private static ImmutableArray<string> SelectedFileCommands { get; } = [ .. EpubFileCommands.Files.Concat( EpubFileCommands.Insert ).Select( command => command.Id ) ];
 
-    /// <summary>The commands of the Structure, Workspace and Compare pages whose buttons follow the open project (#709).</summary>
+    /// <summary>The commands of the Home, Structure, Workspace and Compare pages whose buttons follow the open project or never run (#709).</summary>
     private static ImmutableArray<string> TaskPageCommands { get; } =
     [
         .. SelectedFileCommands,
@@ -17,7 +17,9 @@ public sealed partial class StudioWindow
             ContentsCommands.Editing, ContentsCommands.Generation, ContentsCommands.Pages, ContentsCommands.Structure
         }.SelectMany( group => group ).Select( command => command.Id ),
         .. WorkspaceManagementMenu.Layouts.Select( command => command.Id ),
-        .. LayoutCommands.Editing.Concat( LayoutCommands.Comparison ).Select( command => command.Id )
+        .. LayoutCommands.Editing.Concat( LayoutCommands.Comparison ).Select( command => command.Id ),
+        .. KeptSearchCommands.Definitions.Select( command => command.Id ),
+        .. AssistantCommands.Definitions.Select( command => command.Id )
     ];
 
     private void RegisterFileStructureCommands()

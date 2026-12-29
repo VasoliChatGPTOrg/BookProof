@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	主題分隔
 RichContentText.RibbonAutoIncrementPrintedPage	印刷頁碼自動遞增
 RichContentText.RibbonUsePdfPageForMarker	用 PDF 頁面做標記
 ShellText.ActiveSourceZoom	使用緊嘅來源縮放
+ShellText.Assistant	助理
+ShellText.AssistantActivity	AI 活動
+ShellText.AssistantConnect	連接 AI
+ShellText.AssistantNotAvailable	呢個版本冇 AI 助理。你啲書入面乜都唔會傳出去。
+ShellText.AssistantPermissions	AI 權限
 ShellText.BookContentIsProcessedLocally	本書內容喺本機處理
 ShellText.ComputedPreview	計算後預覽
 ShellText.CssCascade	層疊

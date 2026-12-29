@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Interruptio thematica
 RichContentText.RibbonAutoIncrementPrintedPage	Auge automatice numerum paginæ impressæ
 RichContentText.RibbonUsePdfPageForMarker	Adhibe paginam PDF pro signo
 ShellText.ActiveSourceZoom	Amplificatio fontis activi
+ShellText.Assistant	Adiutor
+ShellText.AssistantActivity	Acta intellegentiæ artificialis
+ShellText.AssistantConnect	Connecte intellegentiam artificialem
+ShellText.AssistantNotAvailable	In hac editione programmatis intellegentia artificialis non includitur. E libris tuis nihil mittitur.
+ShellText.AssistantPermissions	Licentiæ intellegentiæ artificialis
 ShellText.BookContentIsProcessedLocally	Contentum libri in hoc instrumento tractatur
 ShellText.ComputedPreview	Prævisio computata
 ShellText.CssCascade	Cataracta

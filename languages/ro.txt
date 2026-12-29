@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Separator tematic
 RichContentText.RibbonAutoIncrementPrintedPage	Incrementare automată pagină tipărită
 RichContentText.RibbonUsePdfPageForMarker	Utilizare pagină PDF pentru marcator
 ShellText.ActiveSourceZoom	Zoom sursă activă
+ShellText.Assistant	Asistent
+ShellText.AssistantActivity	Activitate IA
+ShellText.AssistantConnect	Conectare IA
+ShellText.AssistantNotAvailable	Această versiune nu are un asistent IA. Nimic din cărțile dvs. nu este trimis.
+ShellText.AssistantPermissions	Permisiuni IA
 ShellText.BookContentIsProcessedLocally	Conținutul cărții se procesează local
 ShellText.ComputedPreview	Previzualizare calculată
 ShellText.CssCascade	Cascadă

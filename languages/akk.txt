@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Ḫīp alakti
 RichContentText.RibbonAutoIncrementPrintedPage	Pānu kanku ina ramānišu irabbi
 RichContentText.RibbonUsePdfPageForMarker	Pān PDF ana šimti
 ShellText.ActiveSourceZoom	Rubbê išdi ša inanna
+ShellText.Assistant	Rēṣu
+ShellText.AssistantActivity	Epšētu libbi epši
+ShellText.AssistantConnect	Libba epša rukus
+ShellText.AssistantNotAvailable	Libbu epšu ina BookProof annî ul ibašši. Mimma ša ṭuppīka ul illik.
+ShellText.AssistantPermissions	Purussê libbi epši
 ShellText.BookContentIsProcessedLocally	Qereb iškāri ina nēpeši annî inneppuš
 ShellText.ComputedPreview	Amār tēlīti
 ShellText.CssCascade	Tibkū
