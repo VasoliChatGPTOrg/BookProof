@@ -17,11 +17,21 @@
   </Style>
   <Style Selector="Window.studio Button:disabled /template/ ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
   </Style>
   <!-- A flat command stays flat while it cannot run (#709): only its ink fades, as in V18. -->
   <Style Selector="Button.studio-command:disabled /template/ ContentPresenter, Button.studio-icon-command:disabled /template/ ContentPresenter, ToggleButton.studio-command:disabled /template/ ContentPresenter, SplitButton.studio-ribbon-large:disabled /template/ Button /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <!-- A field that cannot be used keeps the surface of the fields beside it (#709): its frame and its text fade, without the gray box of Fluent. -->
+  <Style Selector="ComboBox:disabled /template/ Border#Background">
+    <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
   <Style Selector="Window.studio Button:disabled TextBlock, Window.studio ToggleButton:disabled TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
@@ -42,6 +52,7 @@
   <!-- The primary command keeps its primary surface while hovered or pressed, where its ink is designed to stay readable. -->
   <Style Selector="Button.studio-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.studio-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.PrimaryBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
   </Style>
 </Styles>

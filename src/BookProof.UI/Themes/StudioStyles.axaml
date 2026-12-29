@@ -403,6 +403,7 @@
   </Style>
   <Style Selector="Button.studio-primary">
     <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.PrimaryBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />
   </Style>
   <Style Selector="Button.studio-primary TextBlock">
@@ -513,7 +514,7 @@
             <Grid RowDefinitions="*,3">
               <Grid ColumnDefinitions="*,Auto">
                 <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Background="Transparent" Width="24" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False" />
+                <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Background="Transparent" BorderThickness="0" Width="24" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False" />
               </Grid>
               <Border Name="SelectionLine" Grid.Row="1" Background="{DynamicResource Studio.Accent}" IsVisible="False" />
             </Grid>
