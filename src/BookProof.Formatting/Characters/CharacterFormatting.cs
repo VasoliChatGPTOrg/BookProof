@@ -158,7 +158,10 @@ public sealed class CharacterFormatting( ICharacterFormattingHost host )
             foreach ( var button in ( host.Commands.GetValueOrDefault( id ) ?? [] ).OfType<Button>() )
             {
                 button.Classes.Set( StudioClasses.EditorActive, selected );
-                Describe( button, label, mixed ? FormattingText.MixedFormattingValues : null );
+                var help = mixed ? FormattingText.MixedFormattingValues : null;
+                Describe( button, label, help );
+                // The help alone would leave the icon without a name for everyone who sees it.
+                ToolTip.SetTip( button, help is null ? label : ControlsText.Format( ControlsText.TwoPartDetail, label, help ) );
             }
         }
     }

@@ -236,7 +236,7 @@ public sealed partial class StudioWindow : Window
     }
 
     private CommandControls Buttons => field ??= new( Commands, StudioCommandCatalog.Find, _panelToggles.Absent, UiText.PanelNotInstalled,
-        () => _actionsAttached, StartCommand, Views.Register );
+        () => _actionsAttached, ( id, control ) => PlacedCommands.Attach( id, control, StartCommand ), Views.Register );
 
     internal Button Cmd( string id, string label, string? icon = null, bool primary = false, bool checkable = false ) =>
         Buttons.Create( id, label, icon, primary, checkable );

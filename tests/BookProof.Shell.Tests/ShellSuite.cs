@@ -148,7 +148,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         };
         CommandPlacements placements = new( new( () => null, () => [] ), controls, ( _, _, _ ) => throw new InvalidOperationException() );
         placements.Attach( dispatched.Add );
-        CommandPlacements.Attach( "bookmark", later, dispatched.Add );
+        placements.Attach( "bookmark", later, dispatched.Add );
         ribbon.RaiseEvent( new( Button.ClickEvent ) );
         menu.RaiseEvent( new( MenuItem.ClickEvent ) );
         later.RaiseEvent( new( Button.ClickEvent ) );
@@ -185,6 +185,51 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         reason = null;
         placements.Refresh( [ "placed" ], _ => "help" );
         Assert.True( reads == 2 && !removed.IsEnabled && controls[ "placed" ].All( c => c.IsEnabled && Equals( ToolTip.GetTip( c ), "help" ) ) );
+    }
+
+    // #709. V18 keeps a command visible when it cannot run and says why. The tip gives the reason that command search gives, only while
+    // it is open, so the caption with its shortcut and a toggle's own text stay as they were.
+    [ AvaloniaFact( DisplayName = "The tip of a command that cannot run gives the reason under its caption" ) ]
+    public void ExplainsUnavailableCommand()
+    {
+        var reason = "Open a book first";
+        CommandRouter router = new( () => null, () => [] );
+        router.Register( "read", () =>
+        {
+        }, () => reason );
+        Button button = new();
+        ToolTip.SetTip( button, "Read (F5)" );
+        CommandPlacements placements = new( router, new Dictionary<string, List<Control>>
+        {
+            [ "read" ] = [ button ]
+        }, ( _, name, _ ) => name );
+        placements.Attach( _ =>
+        {
+        } );
+        // This host has no layer for popups: the tip is read and refused at the last moment before it would open.
+        object? shown = null;
+        ToolTip.AddToolTipOpeningHandler( button, ( _, opening ) =>
+        {
+            shown = ToolTip.GetTip( button );
+            opening.Cancel = true;
+        } );
+        placements.Refresh( [ "read" ] );
+        Assert.Equal( "Read (F5)", ToolTip.GetTip( button ) );
+        Assert.True( ToolTip.GetShowOnDisabled( button ) );
+        Assert.Equal( "Read (F5)" + Environment.NewLine + reason, OpenTip() );
+        Assert.Equal( "Read (F5)", ToolTip.GetTip( button ) );
+
+        reason = null;
+        placements.Refresh( [ "read" ] );
+        Assert.Equal( "Read (F5)", OpenTip() );
+        return;
+
+        object? OpenTip()
+        {
+            ToolTip.SetIsOpen( button, true );
+            Assert.False( ToolTip.GetIsOpen( button ) );
+            return shown;
+        }
     }
 
     // #573 and #651: both single-view orientations use the smaller dimension for touch at the 600 dp boundary.

@@ -18,12 +18,13 @@ public sealed partial class ShellSuite
         List<Action> cleanup = [];
         List<string> executed = [];
         var attached = false;
+        CommandPlacements routing = new( new( () => null, () => [] ), placements, ( _, name, _ ) => name );
         CommandControls commands = new( placements,
             id => new( id, id, "Edit", Tone: CommandTone.Danger ),
             new HashSet<string> { "absent" },
             "missing",
             () => attached,
-            executed.Add,
+            ( id, control ) => routing.Attach( id, control, executed.Add ),
             cleanup.Add );
         var permanent = commands.Create( "delete", "Delete" );
         Assert.Contains( StudioClasses.DangerCommand, permanent.Classes );

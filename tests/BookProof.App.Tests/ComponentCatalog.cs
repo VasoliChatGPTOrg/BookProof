@@ -163,7 +163,7 @@ internal sealed class ComponentCatalog
     /// <summary>Builds commands as the application does, without a book, a command router or a saved state.</summary>
     private sealed class SampleHost : IRibbonControlHost
     {
-        private readonly CommandControls _commands = new( [], _ => null, ImmutableHashSet<string>.Empty, "", () => false, _ =>
+        private readonly CommandControls _commands = new( [], _ => null, ImmutableHashSet<string>.Empty, "", () => false, ( _, _ ) =>
         {
         }, _ =>
         {

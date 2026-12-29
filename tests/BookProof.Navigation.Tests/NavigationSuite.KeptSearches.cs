@@ -2,7 +2,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.SourceModel;
 using Xunit;
 
 namespace Vipl.BookProof.Navigation.Tests;

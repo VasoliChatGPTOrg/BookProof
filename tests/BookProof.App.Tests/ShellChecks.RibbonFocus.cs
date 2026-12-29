@@ -1,0 +1,122 @@
+using System.Globalization;
+using Avalonia.Automation;
+using Vipl.BookProof.Ribbon.Rendering;
+
+namespace Vipl.BookProof.App.Tests;
+
+public sealed partial class ShellChecks
+{
+    private const int MaximumPageStops = 200;
+
+    // #709, "Localize user-visible text, tooltips and accessible names. Verify focus order, keyboard-only operation", "usable pointer
+    // targets" and "Check all 27 ribbon tabs". The matrix of the workspaces checks the layout of each page; this walk uses the keyboard alone, in an interface that
+    // reads from the left and in one that reads from the right.
+    [ AvaloniaTheory( DisplayName = "Tab reaches every available control of all 27 ribbon pages, each is large enough to press, and an unavailable command says why" ) ]
+    [ InlineData( "Srpski (latinica)" ) ]
+    [ InlineData( "Modern Hebrew" ) ]
+    public void EveryRibbonPageServesTheKeyboard( string language ) => WithInterfaceLanguageRestored( () =>
+    {
+        var studio = OpenContextRibbonBook();
+        Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+        studio = language == "Modern Hebrew" ? ChooseLanguage( studio, language ) : HandOver( studio, "interface-language-serbian" );
+        // Everything after the start of the application reads the language that applies to the whole process.
+        CultureInfo.CurrentUICulture = CultureInfo.DefaultThreadCurrentUICulture!;
+        var history = studio.Session.HistoryCount;
+        var faults = new List<string>();
+        var visited = new HashSet<StudioRibbonTab>();
+        foreach ( var kind in Enum.GetValues<WorkspaceKind>() )
+        {
+            Execute( studio, WorkspaceCommand( kind ) );
+            foreach ( var tab in ShowEachRibbonTab( studio, 1680 ).Where( visited.Add ) )
+            {
+                WalkPage( tab );
+            }
+        }
+
+        Execute( studio, "workspace-edit" );
+        foreach ( var ( marker, tab ) in new[]
+        {
+            ( "Cell", StudioRibbonTab.Table ), ( "Picture", StudioRibbonTab.Image ), ( "Local link", StudioRibbonTab.Link ),
+            ( "Note content", StudioRibbonTab.Footnote ), ( "Plain paragraph", StudioRibbonTab.Source )
+        } )
+        {
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 1 );
+            SelectRibbonPage( studio, tab );
+            visited.Add( tab );
+            WalkPage( tab );
+        }
+
+        // File and the first Review page are retired names that open Home and Compare.
+        Assert.Equal( Enum.GetValues<StudioRibbonTab>().Select( WorkspaceTabs.NormalizeRibbon ).Distinct().Order(), visited.Order() );
+        Assert.Equal( 27, visited.Count );
+        Assert.True( faults.Count == 0, $"{faults.Count} faults: " + string.Join( "; ", faults ) );
+        Assert.Equal( history, studio.Session.HistoryCount );
+        Assert.False( studio.Session.HasDrafts );
+        studio.CloseTestSession();
+        return;
+
+        void WalkPage( StudioRibbonTab tab )
+        {
+            var page = ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content!;
+            var reached = Reached( page );
+            foreach ( var control in Commands( page ) )
+            {
+                var stops = reached.Count( stop => stop.GetSelfAndVisualAncestors().Contains( control ) );
+                var name = AutomationProperties.GetName( control ) ?? control.Name ?? control.GetType().Name;
+                if ( control.IsEffectivelyEnabled ? stops == 0 : stops > 0 )
+                {
+                    faults.Add( $"{tab}: {name} is {( control.IsEffectivelyEnabled ? "available and never reached" : "unavailable and reached" )}" );
+                }
+
+                if ( string.IsNullOrWhiteSpace( AutomationProperties.GetName( control ) ) )
+                {
+                    faults.Add( $"{tab}: {name} has no accessible name" );
+                }
+
+                if ( control is not { IsEffectivelyEnabled: false, Tag: string id } || !studio.HandlesCommand( id ) )
+                    continue;
+                ToolTip.SetIsOpen( control, true );
+                if ( studio.CommandUnavailable( id ) is not { } reason || ( ToolTip.GetTip( control ) as string )?.Contains( reason, StringComparison.Ordinal ) != true )
+                {
+                    faults.Add( $"{tab}: {name} ({id}) does not say why it is unavailable" );
+                }
+                ToolTip.SetIsOpen( control, false );
+                Assert.DoesNotContain( Environment.NewLine, ToolTip.GetTip( control ) as string, StringComparison.Ordinal );
+            }
+
+            // The parts of a field and the halves of a split button are targets of their own. The paging arrows of a gallery are smaller,
+            // because the button beside them opens all of its choices (WCAG 2.5.8, equivalent control).
+            var target = StudioLayout.Number( "Target.Minimum", studio );
+            faults.AddRange( page.GetVisualDescendants()
+                .OfType<Control>()
+                .Where( control => control is Button or ComboBox or TextBox && !control.Classes.Contains( StudioClasses.GalleryArrow ) )
+                .Where( control => control.IsEffectivelyVisible && ( control.Bounds.Width < target || control.Bounds.Height < target ) )
+                .Select( control => $"{tab}: {AutomationProperties.GetName( control ) ?? control.Name} is a target of {control.Bounds.Size}" ) );
+            faults.AddRange( reached.Where( stop => stop is not TextBox && stop.FocusAdorner is null ).Select( stop => $"{tab}: {stop.Name ?? stop.GetType().Name} hides its focus" ) );
+        }
+
+        List<Control> Reached( RibbonStrip page )
+        {
+            var stops = new List<Control>();
+            Assert.True( ( ( TabItem ) studio.Ribbon.SelectedItem! ).Focus( NavigationMethod.Tab ) );
+            for ( var stop = 0; stop < MaximumPageStops; stop ++ )
+            {
+                KeyStroke( studio, Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null );
+                if ( studio.FocusManager.GetFocusedElement() is not Control focused || !focused.GetVisualAncestors().Contains( studio.Ribbon ) )
+                    break;
+                if ( focused.GetVisualAncestors().Contains( page ) )
+                {
+                    stops.Add( focused );
+                }
+            }
+            return stops;
+        }
+
+        // The parts of a field, such as the arrows of a number, belong to the field that holds them.
+        static IEnumerable<Control> Commands( RibbonStrip page ) => page.GetVisualDescendants()
+            .OfType<Control>()
+            .Where( control => IsCommand( control ) && control.IsEffectivelyVisible && !control.GetVisualAncestors().TakeWhile( ancestor => ancestor != page ).Any( IsCommand ) );
+
+        static bool IsCommand( Visual control ) => control is Button or SplitButton or ComboBox or NumericUpDown or TextBox or Slider or ListBox;
+    } );
+}

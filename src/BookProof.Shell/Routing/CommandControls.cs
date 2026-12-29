@@ -10,7 +10,7 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
     IReadOnlySet<string> absent,
     string notInstalled,
     Func<bool> attached,
-    Action<string> execute,
+    Action<string, Control> attach,
     Action<Action> onRetire )
 {
     private readonly SuppressionScope _keeping = new();
@@ -71,7 +71,7 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
         Track( id, control );
         if ( !attached() )
             return;
-        CommandPlacements.Attach( id, control, execute );
+        attach( id, control );
         if ( !_keeping.Suppressed )
         {
             onRetire( () => placements[ id ].Remove( control ) );

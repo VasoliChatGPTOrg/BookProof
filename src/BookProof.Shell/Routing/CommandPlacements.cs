@@ -6,6 +6,9 @@ namespace Vipl.BookProof.Shell.Routing;
 /// <summary>Applies the current command state to the live placements of one workspace.</summary>
 public sealed class CommandPlacements( CommandRouter router, IReadOnlyDictionary<string, List<Control>> placements, Func<string, string, bool, string> describeToggle )
 {
+    /// <summary>The control whose open tip gives a reason. Only one tip is open at a time.</summary>
+    private ( Control Control, string Caption, string Shown )? _explained;
+
     public void Attach( Action<string> execute )
     {
         foreach ( var ( id, controls ) in placements )
@@ -17,8 +20,19 @@ public sealed class CommandPlacements( CommandRouter router, IReadOnlyDictionary
         }
     }
 
-    public static void Attach( string id, Control control, Action<string> execute )
+    public void Attach( string id, Control control, Action<string> execute )
     {
+        ToolTip.SetShowOnDisabled( control, true );
+        ToolTip.AddToolTipOpeningHandler( control, ( _, _ ) => ShowReason( id, control ) );
+        // The framework raises the closing event of a tip while it opens it, so the property tells when it has closed.
+        control.PropertyChanged += ( _, change ) =>
+        {
+            if ( change.Property == ToolTip.IsOpenProperty && !change.GetNewValue<bool>() )
+            {
+                RestoreCaption();
+            }
+        };
+
         switch ( control )
         {
             case Button button:
@@ -27,6 +41,30 @@ public sealed class CommandPlacements( CommandRouter router, IReadOnlyDictionary
             case MenuItem menu:
                 menu.Click += ( _, _ ) => execute( id );
                 break;
+        }
+    }
+
+    /// <summary>A command that cannot run now says why under its caption while its tip is open (#709).</summary>
+    private void ShowReason( string id, Control control )
+    {
+        RestoreCaption();
+        if ( control.IsEffectivelyEnabled || ToolTip.GetTip( control ) is not string caption )
+            return;
+        if ( router.Unavailable( id ) is not { } reason || caption.Contains( reason, StringComparison.Ordinal ) )
+            return;
+        _explained = ( control, caption, caption + Environment.NewLine + reason );
+        ToolTip.SetTip( control, _explained.Value.Shown );
+    }
+
+    /// <summary>The caption returns unless a toggle has written a new one in the meantime.</summary>
+    private void RestoreCaption()
+    {
+        if ( _explained is not var ( control, caption, shown ) )
+            return;
+        _explained = null;
+        if ( Equals( ToolTip.GetTip( control ), shown ) )
+        {
+            ToolTip.SetTip( control, caption );
         }
     }
 

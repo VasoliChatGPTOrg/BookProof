@@ -96,9 +96,7 @@ public sealed partial class ReviewChecks
         Settle( studio );
         Assert.True( studio.BookTabs is { ItemCount: 2, SelectedItem: TabItem { Tag: BookSide.Revision } } );
         Assert.Equal( history, studio.Session.HistoryCount );
-        Assert.Same( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) );
-        Assert.Equal( draft, buffer.Draft );
-        Assert.NotNull( buffer.Error );
+        CheckInvalidDraft( studio, buffer, draft );
         return;
 
         void SwitchBook( Key key, PhysicalKey physical, BookSide expected, RawInputModifiers modifiers = RawInputModifiers.None )
@@ -113,7 +111,7 @@ public sealed partial class ReviewChecks
 
         Dictionary<string, MenuItem> OpenMenu( BookSide side )
         {
-            var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => Equals( item.Tag, side ) );
+            var tab = BookTab( studio, side );
             var opened = false;
             Assert.IsType<ContextMenu>( tab.ContextMenu ).Opened += ( _, _ ) => opened = true;
             // A right click or the menu key asks for the menu. Only this request raises Opening, which selects the book.
@@ -131,6 +129,15 @@ public sealed partial class ReviewChecks
             }
             return items;
         }
+    }
+
+    private static TabItem BookTab( StudioWindow studio, BookSide side ) => studio.BookTabs.Items.OfType<TabItem>().Single( item => Equals( item.Tag, side ) );
+
+    private static void CheckInvalidDraft( StudioWindow studio, SourceBuffer buffer, string draft )
+    {
+        Assert.Same( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) );
+        Assert.Equal( draft, buffer.Draft );
+        Assert.NotNull( buffer.Error );
     }
 
     // #709. Exercise both the pointer affordance and the platform shortcut on the same comparison.
@@ -186,6 +193,66 @@ public sealed partial class ReviewChecks
         studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
         Assert.False( tab.IsSelected );
         Assert.Equal( DocumentSurfacesText.ReadOnlyTabHelp, AutomationProperties.GetHelpText( tab ) );
+    }
+
+    // #709 asks for replacing whole books while a draft is pending, including stale menu events. 1e027128 asks before any input is
+    // replaced. A canceled replacement keeps both books with the draft, and the menu of a replaced book does nothing.
+    [ AvaloniaFact( DisplayName = "Canceling the replacement of a compared book keeps the invalid draft, and the menu of a replaced book does nothing" ) ]
+    public void ReplacingComparedBooks()
+    {
+        var studio = OpenComparison( NavigationBook(), NavigationBook() );
+        var buffer = AppendToDraft( studio, "second.xhtml", "<broken>" );
+        var draft = buffer.Draft;
+        var ( original, revision ) = ( studio.Session.Project.Before, studio.Session.Project.After );
+        var prompts = 0;
+        Settle( studio );
+        Replace( BookSide.Original, "samples/original.html", ConfirmationChoice.Cancel );
+        Replace( BookSide.Revision, "samples/revision.epub", ConfirmationChoice.Cancel );
+        Assert.Equal( 2, prompts );
+        Assert.Same( original, studio.Session.Project.Before );
+        Assert.Same( revision, studio.Session.Project.After );
+        CheckInvalidDraft( studio, buffer, draft );
+        var help = AutomationProperties.GetHelpText( BookTab( studio, BookSide.Revision ) );
+        Assert.EndsWith( DocumentSurfacesText.InvalidDraftTabHelp, help, StringComparison.Ordinal );
+
+        ReplaceBehindMenu( BookSide.Revision, "samples/revision.epub" );
+        Assert.NotSame( revision, studio.Session.Project.After );
+        Assert.False( studio.Session.HasDrafts );
+        Assert.DoesNotContain( StudioClasses.Draft, BookTab( studio, BookSide.Revision ).Classes );
+        ReplaceBehindMenu( BookSide.Original, "samples/original.html" );
+        Assert.NotSame( original, studio.Session.Project.Before );
+
+        // The strip still answers the keyboard after both replacements.
+        Assert.True( BookTab( studio, studio.State.ActiveSide ).Focus() );
+        var other = studio.State.ActiveSide == BookSide.Original ? BookSide.Revision : BookSide.Original;
+        KeyStroke( studio, Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null );
+        Pump( studio.WhenIdleAsync() );
+        Assert.Equal( other, studio.State.ActiveSide );
+        Assert.True( BookTab( studio, other ).IsKeyboardFocusWithin );
+        return;
+
+        void ReplaceBehindMenu( BookSide side, string sample )
+        {
+            var close = RequestedMenu( BookTab( studio, side ) ).Items.OfType<MenuItem>().Single( item => Equals( item.Tag, DocumentTabCommands.Close ) );
+            Replace( side, sample, ConfirmationChoice.Discard );
+            studio.ActivateBookSource( side, studio.Session.BookFor( side )!.Documents[ 0 ].Path );
+            Settle( studio );
+            close.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Settle( studio );
+            Assert.Equal( 2, studio.BookTabs.ItemCount );
+            Assert.Equal( side, studio.State.ActiveSide );
+        }
+
+        void Replace( BookSide side, string sample, ConfirmationChoice answer )
+        {
+            studio.Answers.Unsaved = () =>
+            {
+                prompts ++;
+                return Task.FromResult( answer );
+            };
+            Pump( studio.OpenBookFromPathAsync( side, Path.Combine( RepositoryRoot, sample ) ) );
+            Settle( studio );
+        }
     }
 
     [ AvaloniaFact( DisplayName = "Book tabs switch active sources and explicit stylesheet navigation stays available in Compare" ) ]

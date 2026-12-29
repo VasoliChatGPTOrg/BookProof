@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Modules;
@@ -39,7 +40,8 @@ public sealed partial class FormattingSuite
     }
 
     // #240 and #581. A profile that leaves out sup or sub refuses the format before the source changes, and the buttons show a
-    // format that covers all of the selection or only a part of it.
+    // format that covers all of the selection or only a part of it. #709 asks for a tooltip on every icon, so the tip names the
+    // button as well and the help text alone says that the values are mixed.
     [ AvaloniaFact( DisplayName = "Script formats follow the profile and mark their buttons for the selected text" ) ]
     public async Task FormatsScripts()
     {
@@ -71,7 +73,8 @@ public sealed partial class FormattingSuite
         ( bool Marked, string? Help ) Superscript()
         {
             var button = host.Commands[ InlineFormattingCommands.Superscript ].OfType<Button>().Single();
-            return ( button.Classes.Contains( StudioClasses.EditorActive ), ToolTip.GetTip( button ) as string );
+            Assert.StartsWith( FormattingText.RibbonSuperscript, ToolTip.GetTip( button ) as string, StringComparison.Ordinal );
+            return ( button.Classes.Contains( StudioClasses.EditorActive ), AutomationProperties.GetHelpText( button ) );
         }
     }
 

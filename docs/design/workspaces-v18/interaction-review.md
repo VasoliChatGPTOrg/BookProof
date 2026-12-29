@@ -115,6 +115,18 @@ available area. The HTML comparison above uses a spread.
 | 900 × 690 | 197 → 221 | 262 × 372 → 279 × 396 | 13.36% |
 | 1280 × 800 | 331 → 355 | 346 × 490 → 362 × 514 | 9.75% |
 
+The same windows on 29 December 2026, after the ribbon and pane spacing followed V18 (`--capture-gui "Edit and Print compare"`). The gain
+is measured from the first value of the table above.
+
+| Window | Edit viewport height (DIP) | Print page dimensions (pixels) | Page area gain |
+| --- | --- | --- | ---: |
+| 900 × 690 | 259 (+62) | 285 × 402 | 17.55% |
+| 1280 × 800 | 393 (+62) | 367 × 521 | 12.78% |
+
+No control of the four windows is clipped or without a name. The ribbon takes 104 DIP and the status row 50 DIP. Pointer targets in the
+ribbon are at least 24 × 24 DIP and touch targets at least 40 × 40 DIP, except the paging arrows of a gallery, beside which a full
+button opens all choices.
+
 ### Native migration inventory at acf591d44
 
 [Issue 709](https://github.com/VasoliChatGPTOrg/BookProof/issues/709) tracks native acceptance.
@@ -190,12 +202,18 @@ does not open overflow menus or trigger contextual pages that need an object sel
 #### Remaining evidence
 
 - [ ] Compare all twelve workspace strips and 27 pages at the same revision.
-  Check enabled state and focus with keyboard, pointer and a translated interface.
-- [ ] Compare the 900 × 690 and 1280 × 800 Edit and Print views again after the
-  ribbon spacing changes. Record actual content area, clipping, focus rings and
-  touch target sizes. The earlier 24 DIP improvement applies to the status row.
-- [ ] Verify switching, dismissing and replacing books with a pending draft,
-  including stale menu events. Check hidden books and consent separately if an
-  assistant provider becomes available. The prototype cannot supply that evidence.
+- [x] Check enabled state and focus with keyboard, pointer and a translated interface.
+  [One walk](../../../tests/BookProof.App.Tests/ShellChecks.RibbonFocus.cs) uses Tab alone on all 27 pages, in Serbian and
+  in Hebrew, which reads from the right. Tab reaches every available control and no unavailable one, focus is visible, each control
+  has a name and is at least 24 × 24 DIP, and each unavailable command gives its reason in its tip. Only the paging arrows of a
+  gallery are smaller (24 × 14): the button beside them opens all choices.
+- [x] Compare the 900 × 690 and 1280 × 800 Edit and Print views again after the
+  ribbon spacing changes: [measurements](#native-compact-layout-measurements). The walk above
+  checks the focus rings.
+- [x] Verify switching, dismissing and replacing books with a pending draft,
+  including stale menu events:
+  [whole-book comparison](../../../tests/BookProof.App.Tests/ReviewChecks.WholeBookComparison.cs).
+- [ ] Check hidden books and consent if an assistant provider becomes available.
+  The prototype cannot supply that evidence.
 - [ ] Link the passing GitHub jobs, visual review and downloadable applications
   on the ticket. Keep any unverified platforms and actions explicit.
