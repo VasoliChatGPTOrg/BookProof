@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Divisio thematica
 RichContentText.RibbonAutoIncrementPrintedPage	Auge paginam impressam automatice
 RichContentText.RibbonUsePdfPageForMarker	Utere pagina PDF pro signo
 ShellText.ActiveSourceZoom	Amplificatio fontis activi
+ShellText.Assistant	Adjutor
+ShellText.AssistantActivity	Acta intelligentiae artificialis
+ShellText.AssistantConnect	Connecte intelligentiam artificialem
+ShellText.AssistantNotAvailable	In hac forma programmatis intelligentia artificialis non inest. E libris tuis nihil mittitur.
+ShellText.AssistantPermissions	Permissiones intelligentiae artificialis
 ShellText.BookContentIsProcessedLocally	Contentum libri in hoc instrumento tractatur
 ShellText.ComputedPreview	Specimen computatum
 ShellText.CssCascade	Cascata

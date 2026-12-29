@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	প্রসঙ্গ বিরতি
 RichContentText.RibbonAutoIncrementPrintedPage	মুদ্রিত পৃষ্ঠা নম্বর স্বয়ংক্রিয়ভাবে বাড়ান
 RichContentText.RibbonUsePdfPageForMarker	চিহ্নের জন্য PDF পৃষ্ঠা ব্যবহার করুন
 ShellText.ActiveSourceZoom	সক্রিয় উৎসের জুম
+ShellText.Assistant	সহকারী
+ShellText.AssistantActivity	AI কার্যকলাপ
+ShellText.AssistantConnect	AI সংযুক্ত করুন
+ShellText.AssistantNotAvailable	এই সংস্করণে কোনো AI সহকারী নেই। আপনার বই থেকে কিছুই পাঠানো হয় না।
+ShellText.AssistantPermissions	AI অনুমতি
 ShellText.BookContentIsProcessedLocally	বইয়ের বিষয়বস্তু স্থানীয়ভাবে প্রক্রিয়া করা হয়
 ShellText.ComputedPreview	গণনাকৃত প্রিভিউ
 ShellText.CssCascade	ক্যাসকেড

@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	分隔線
 RichContentText.RibbonAutoIncrementPrintedPage	印本葉數自增
 RichContentText.RibbonUsePdfPageForMarker	以 PDF 葉為葉記
 ShellText.ActiveSourceZoom	今本之縮放
+ShellText.Assistant	佐
+ShellText.AssistantActivity	人造之智所為
+ShellText.AssistantConnect	連人造之智
+ShellText.AssistantNotAvailable	此本無人造之智。君書之文，一無所送。
+ShellText.AssistantPermissions	人造之智所許
 ShellText.BookContentIsProcessedLocally	書之所載，就機而行
 ShellText.ComputedPreview	所算之預覽
 ShellText.CssCascade	層疊

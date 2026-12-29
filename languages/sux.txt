@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	kud inim-ma
 RichContentText.RibbonAutoIncrementPrintedPage	šid im-gid₂-da ni₂-bi-a daḫ-ḫa-ab
 RichContentText.RibbonUsePdfPageForMarker	im-gid₂-da PDF ĝiskim-še₃ ĝar-ra-ab
 ShellText.ActiveSourceZoom	gur₄-gur₄ ama-sar kiĝ₂-ĝa₂
+ShellText.Assistant	šag₄ dim₂-ma
+ShellText.AssistantActivity	ak-ak šag₄ dim₂-ma
+ShellText.AssistantConnect	šag₄ dim₂-ma keše₂-da-ab
+ShellText.AssistantNotAvailable	šag₄ dim₂-ma šag₄ BookProof-ba-ka nu-ĝal₂. dub-zu-ta niĝ₂-na-me la-ba-du.
+ShellText.AssistantPermissions	di-kud šag₄ dim₂-ma
 ShellText.BookContentIsProcessedLocally	šag₄ eš₂-gar₃-ra kiĝ₂-bi ki-bi-a ib₂-ak-e
 ShellText.ComputedPreview	igi-bar-ra šid-da
 ShellText.CssCascade	us₂-sa ulutim₂

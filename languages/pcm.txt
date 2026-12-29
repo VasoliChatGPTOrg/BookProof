@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Thematic break
 RichContentText.RibbonAutoIncrementPrintedPage	Count printed page by imsef
 RichContentText.RibbonUsePdfPageForMarker	Use PDF page for marker
 ShellText.ActiveSourceZoom	Zoom of active source
+ShellText.Assistant	Helper
+ShellText.AssistantActivity	Wetin AI do
+ShellText.AssistantConnect	Connect AI
+ShellText.AssistantNotAvailable	Dis version no get AI helper. We no dey send anytin from your book dem.
+ShellText.AssistantPermissions	AI permission dem
 ShellText.BookContentIsProcessedLocally	Na dis device dey process di book content
 ShellText.ComputedPreview	Preview of final look
 ShellText.CssCascade	Cascade

@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	విషయ విరామం
 RichContentText.RibbonAutoIncrementPrintedPage	ముద్రిత పేజీని ఆటోమేటిక్‌గా పెంచు
 RichContentText.RibbonUsePdfPageForMarker	మార్కర్ కోసం PDF పేజీని వాడు
 ShellText.ActiveSourceZoom	సక్రియ మూలం జూమ్
+ShellText.Assistant	సహాయకం
+ShellText.AssistantActivity	AI కార్యకలాపం
+ShellText.AssistantConnect	AIని కనెక్ట్ చేయి
+ShellText.AssistantNotAvailable	ఈ వెర్షన్‌లో AI సహాయకం లేదు. మీ పుస్తకాల నుండి ఏదీ పంపబడదు.
+ShellText.AssistantPermissions	AI అనుమతులు
 ShellText.BookContentIsProcessedLocally	పుస్తకం కంటెంట్ మీ పరికరంలోనే ప్రాసెస్ అవుతుంది
 ShellText.ComputedPreview	లెక్కించిన ప్రివ్యూ
 ShellText.CssCascade	కాస్కేడ్
