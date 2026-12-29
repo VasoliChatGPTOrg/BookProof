@@ -19,17 +19,18 @@ const MIB = 1024 * 1024;
 const MINIMUM_PAGE_CAPTURE_BYTES = 8_000;
 const LARGE_SCAN_PAGES = 120;
 const LARGE_SCAN_DPI = 200;
-// Positions on the canvas at the fixed desktop viewport, in the three-way Compare layout.
+// Positions on the canvas at the fixed desktop viewport, in the three-way Compare layout. #709 (V18) made the ribbon and the
+// document tabs lower and the reading toolbar narrower.
 const PALETTE_SEARCH = { x: 728, y: 243 };
 const PALETTE = { x: 420, y: 215, width: 620, height: 120 };
-const ORIGINAL_SOURCE_MENU = { x: 75, y: 57 };
-const SCAN_SOURCE_MENU = { x: 200, y: 57 };
+const ORIGINAL_SOURCE_MENU = { x: 75, y: 47 };
+const SCAN_SOURCE_MENU = { x: 200, y: 47 };
 const CHOOSE_FILE_OFFSET_Y = 30;
-const PDF_PREVIOUS = { x: 293, y: 202 };
-const PDF_NEXT = { x: 411, y: 202 };
-const PDF_PAGE = { x: 285, y: 230, width: 365, height: 360 };
-const PDF_PAGE_COUNT = { x: 376, y: 190, width: 22, height: 24 };
-const ORIGINAL_PANE = { x: 680, y: 185, width: 360, height: 410 };
+const PDF_PREVIOUS = { x: 285, y: 188 };
+const PDF_NEXT = { x: 403, y: 188 };
+const PDF_PAGE = { x: 285, y: 216, width: 365, height: 360 };
+const PDF_PAGE_COUNT = { x: 368, y: 176, width: 22, height: 24 };
+const ORIGINAL_PANE = { x: 680, y: 171, width: 355, height: 410 };
 const REPLACE_CONFIRMATION = { x: 470, y: 395, width: 520, height: 130 };
 const REPLACE_WITHOUT_SAVING = { x: 722, y: 500 };
 
