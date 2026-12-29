@@ -224,8 +224,8 @@ public sealed partial class CoreSuite
             && text.Split( "Strana " ).Length == 5,
             "The grid does not hold the four pages once each in their cells: " + PrintSides( grid.Plan ) );
         var mirrored = ( await PrintImposed( print, [ .. portrait, ( "binding", "right" ) ] ) ).Sheets;
-        Assert.True( Math.Abs( Moved( mirrored, 0, 1 ).Left - Moved( sheet, 0, 2 ).Left ) < 0.05
-            && Math.Abs( Moved( mirrored, 0, 2 ).Left - Moved( sheet, 0, 1 ).Left ) < 0.05,
+        Assert.True( Math.Abs( FooterOffset( mirrored, 0, 1 ).Left - FooterOffset( sheet, 0, 2 ).Left ) < 0.05
+            && Math.Abs( FooterOffset( mirrored, 0, 2 ).Left - FooterOffset( sheet, 0, 1 ).Left ) < 0.05,
             "A right-bound grid does not read from the right" );
         var bled = ( await PrintImposed( print, ( "imposition", "2-up" ), ( "duplex", "off" ), ( "bleed", 3m ) ) ).Sheets;
         Assert.True( Apart( bled, 1, 2, ( 105 + 6 ) * millimetre, 0 )
@@ -249,15 +249,15 @@ public sealed partial class CoreSuite
             && partSheets.Plan.Problems.SequenceEqual( [ PrintImpositionProblem.SignatureIsNotWholeSheets ] ), "A signature of part sheets still gave a PDF" );
         return;
         // How far the footer of a page moved from where it stands on the page itself to where it stands on a sheet side.
-        ( double Left, double Top ) Moved( PdfPageSource sides, int side, int page )
+        ( double Left, double Top ) FooterOffset( PdfPageSource sides, int side, int page )
         {
             var ( onSide, onPage ) = ( PrintTextBounds( sides, side, $"Strana {page}" ), PrintTextBounds( logical, page - 1, $"Strana {page}" ) );
             return ( onSide.Left - onPage.Left, onSide.Top - onPage.Top );
         }
 
         // Whether the second page of the first side stands that far right of and below the first, to half a point.
-        bool Apart( PdfPageSource sides, int first, int second, double across, double down ) => Math.Abs( Moved( sides, 0, second ).Left - Moved( sides, 0, first ).Left - across ) < 0.5
-            && Math.Abs( Moved( sides, 0, second ).Top - Moved( sides, 0, first ).Top - down ) < 0.5;
+        bool Apart( PdfPageSource sides, int first, int second, double across, double down ) => Math.Abs( FooterOffset( sides, 0, second ).Left - FooterOffset( sides, 0, first ).Left - across ) < 0.5
+            && Math.Abs( FooterOffset( sides, 0, second ).Top - FooterOffset( sides, 0, first ).Top - down ) < 0.5;
     }
 
     // Issue #688 (transferred #597/#596 acceptance "imposed sheet conformance where supported"; #461 "validate PDF/A
