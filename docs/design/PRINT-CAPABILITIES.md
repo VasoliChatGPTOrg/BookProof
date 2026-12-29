@@ -47,7 +47,7 @@ The Print command sends the PDF that Export PDF writes ([#418](https://github.co
   The finding follows from the source. An element that the book hides with `display: none` is therefore reported too: the
   layout gives lost media and a hidden element the same empty bounds, so it cannot tell them apart.
 - **A formula that runs past the edge of its page** is cut off, with a finding (`PrintUnsupported.WideFormula`).
-- **No line in the page model** for formulas, drawings and vertical text (`PrintCapabilities.PageModelLimits`). They have
+- **No line in the page model** for formulas and drawings (`PrintCapabilities.PageModelLimits`). They have
   no source anchor, and a page with nothing else counts as a page without text, so it carries no header or footer. The
   page model has no geometry of pictures either; the PDF holds them.
 - **Offsets.** The engine reports the element of a line, not a character offset. The offset follows from the text of the

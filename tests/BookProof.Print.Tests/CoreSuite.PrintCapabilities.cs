@@ -58,13 +58,14 @@ public sealed partial class CoreSuite
     }
 
     // Issue #417 ("Expose immutable page layout with source anchors, glyph/text ... data"; "Document limitations"): two limits
-    // of the page model that a reader of it must know. A formula, a drawing and vertical text are in the PDF but have no
-    // line in the model, so a page with nothing else counts as one without text. Text that the book's own CSS hides behind
+    // of the page model that a reader of it must know. A formula and a drawing are in the PDF but have no line in the
+    // model, so a page with nothing else counts as one without text. Vertical text was such a limit until the engine said
+    // where it stands (#459, running headers on the pages of a vertical book); it has its lines like any other text. Text that the book's own CSS hides behind
     // a box has its lines in the model but is not in the PDF, and is no finding, because the author asked for it.
     [ Theory( DisplayName = "The page model leaves out the text of formulas and drawings, and keeps the text the book's own CSS hides" ) ]
     [ InlineData( MathStart + "<mn>71</mn>" + MathEnd, "71", false, true ) ]
     [ InlineData( PrintDrawnText, "Crtež", false, true ) ]
-    [ InlineData( PrintVerticalText, "Uspravno", false, true ) ]
+    [ InlineData( PrintVerticalText, "Uspravno", true, true ) ]
     [ InlineData( "<div style='overflow: hidden; height: 0'><p>sakriveno</p></div>", "sakriveno", true, false ) ]
     public async Task PageModelLimits( string body, string text, bool inModel, bool inPdf )
     {
