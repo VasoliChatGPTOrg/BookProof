@@ -14,12 +14,14 @@ internal sealed partial class SingleViewSuite
             ( view, _, studio ) =>
     {
         Wait( () => studio.ExecuteAsync( workspace ) );
-        Settle( view );
-        var captions = studio.GetVisualDescendants().OfType<Button>()
-            .Where( button => button.IsEffectivelyVisible && button.Classes.Contains( StudioClasses.Command ) && button.GetVisualAncestors().OfType<Panel>().Any( panel => panel.Classes.Contains( StudioClasses.DialogForm ) || panel.Classes.Contains( StudioClasses.WrapRow ) ) )
-            .SelectMany( button => button.GetVisualDescendants().OfType<TextBlock>().Where( text => text is { IsVisible: true, Text.Length: > 1 } ) )
-            .ToArray();
-        Assert.NotEmpty( captions );
+        TextBlock[] captions = [];
+        // The Structure pane reads the book in the background before it shows its commands.
+        WaitForState( () =>
+        {
+            Settle( view );
+            captions = PaneCaptions();
+            return captions.Length > 0;
+        }, () => workspace + " shows no command in a pane" );
         foreach ( var caption in captions )
         {
             caption.Text = LongCaption;
@@ -34,6 +36,15 @@ internal sealed partial class SingleViewSuite
                 "The caption of " + button.Tag + " is cut: " + caption.Bounds + " in " + button.Bounds );
             Assert.True( button.FindAncestorOfType<Panel>()!.Bounds.Width + 1 >= button.Bounds.Width, button.Tag + " is wider than its pane" );
         } );
+        return;
+
+        TextBlock[] PaneCaptions() =>
+        [
+            .. studio.GetVisualDescendants()
+                .OfType<Button>()
+                .Where( button => button.IsEffectivelyVisible && button.Classes.Contains( StudioClasses.Command ) && button.GetVisualAncestors().OfType<Panel>().Any( panel => panel.Classes.Contains( StudioClasses.DialogForm ) || panel.Classes.Contains( StudioClasses.WrapRow ) ) )
+                .SelectMany( button => button.GetVisualDescendants().OfType<TextBlock>().Where( text => text is { IsVisible: true, Text.Length: > 1 } ) )
+        ];
     } );
     }
 
