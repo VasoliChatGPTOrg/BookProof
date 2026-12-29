@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	વિષય વિરામ
 RichContentText.RibbonAutoIncrementPrintedPage	મુદ્રિત પૃષ્ઠ ક્રમાંક આપમેળે વધારો
 RichContentText.RibbonUsePdfPageForMarker	ચિહ્ન માટે PDF પૃષ્ઠ વાપરો
 ShellText.ActiveSourceZoom	સક્રિય સ્રોતનું ઝૂમ
+ShellText.Assistant	સહાયક
+ShellText.AssistantActivity	AI પ્રવૃત્તિ
+ShellText.AssistantConnect	AI જોડો
+ShellText.AssistantNotAvailable	આ સંસ્કરણમાં AI સહાયક નથી. તમારાં પુસ્તકોમાંથી કંઈ મોકલવામાં આવતું નથી.
+ShellText.AssistantPermissions	AI પરવાનગીઓ
 ShellText.BookContentIsProcessedLocally	પુસ્તકના કન્ટેન્ટ પર સ્થાનિક રીતે પ્રક્રિયા થાય છે
 ShellText.ComputedPreview	ગણતરી કરેલ પૂર્વાવલોકન
 ShellText.CssCascade	કાસ્કેડ

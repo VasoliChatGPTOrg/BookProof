@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Тематический разрыв
 RichContentText.RibbonAutoIncrementPrintedPage	Автонумерация печатных страниц
 RichContentText.RibbonUsePdfPageForMarker	Взять страницу PDF для метки
 ShellText.ActiveSourceZoom	Масштаб активного источника
+ShellText.Assistant	Помощник
+ShellText.AssistantActivity	Действия ИИ
+ShellText.AssistantConnect	Подключить ИИ
+ShellText.AssistantNotAvailable	В этой версии нет помощника на основе ИИ. Из ваших книг ничего не отправляется.
+ShellText.AssistantPermissions	Разрешения ИИ
 ShellText.BookContentIsProcessedLocally	Содержимое книги обрабатывается локально
 ShellText.ComputedPreview	Вычисленный вид
 ShellText.CssCascade	Каскад

@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Thematischer Bruch
 RichContentText.RibbonAutoIncrementPrintedPage	Gedruckte Seite automatisch hochzählen
 RichContentText.RibbonUsePdfPageForMarker	PDF-Seite für Marke verwenden
 ShellText.ActiveSourceZoom	Zoom der aktiven Quelle
+ShellText.Assistant	Assistent
+ShellText.AssistantActivity	KI-Aktivität
+ShellText.AssistantConnect	KI verbinden
+ShellText.AssistantNotAvailable	Diese Version enthält keinen KI-Assistenten. Aus Ihren Büchern wird nichts gesendet.
+ShellText.AssistantPermissions	KI-Berechtigungen
 ShellText.BookContentIsProcessedLocally	Buchinhalte werden lokal verarbeitet
 ShellText.ComputedPreview	Berechnete Vorschau
 ShellText.CssCascade	Kaskade

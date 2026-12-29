@@ -110,10 +110,24 @@ public sealed partial class ShellChecks
 
     // #646 and #471: the empty workspace used to offer unavailable actions on several pages.
     // Walk every installed tab, including those reachable from the overflow menu.
+    // #709: the walk is repeated with a book, because the Home page kept offering the saved searches of a book that has none.
     [ AvaloniaFact( DisplayName = "An empty project never offers a refused command on any installed ribbon page" ) ]
     public void EmptyProjectCommandAvailability()
     {
         var studio = OpenStudio( "edit" );
+        CheckOfferedCommands( studio );
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        CheckOfferedCommands( studio );
+        string[] available = [ "metadata", "project-properties", "workspace-print", "read-first", "source-page-next", "accessibility-audit" ];
+        foreach ( var id in available )
+        {
+            Assert.True( studio.CommandUnavailable( id ) is null && studio.Commands[ id ].All( control => control.IsEnabled ),
+                $"Opening a revision did not enable {id}" );
+        }
+    }
+
+    private static void CheckOfferedCommands( StudioWindow studio )
+    {
         var checkedIds = new HashSet<string>( StringComparer.Ordinal );
         foreach ( var kind in studio.Ribbon.Items.OfType<TabItem>().Select( tab => tab.Tag ).OfType<StudioRibbonTab>().ToArray() )
         {
@@ -132,13 +146,6 @@ public sealed partial class ShellChecks
             }
         }
         Assert.True( checkedIds.Count > 0 );
-        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
-        string[] available = [ "metadata", "project-properties", "workspace-print", "read-first", "source-page-next", "accessibility-audit" ];
-        foreach ( var id in available )
-        {
-            Assert.True( studio.CommandUnavailable( id ) is null && studio.Commands[ id ].All( control => control.IsEnabled ),
-                $"Opening a revision did not enable {id}" );
-        }
     }
 
     // #646. Preserve the Full editor refresh set from 3908edf9 independently of module registration order.
