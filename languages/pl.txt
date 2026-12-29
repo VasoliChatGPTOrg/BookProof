@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Anuluj przebieg próbny
+AutomationText.AutomationChooseStage	Najpierw wybierz etap planu.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Niepokazane zmienione wiersze: {0}.
+AutomationText.AutomationNewStage	Nowy etap
+AutomationText.AutomationNotRunning	Nie trwa żaden przebieg próbny.
+AutomationText.AutomationStageCannotMove	Etapu nie można przesunąć dalej.
 AutomationText.AutomationStageKeepRules	Użyj w etapie
 AutomationText.CssChangeAccepted	Zaakceptowana · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Odrzucona · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Znajdź…
 NavigationText.FindCurrentDocument	Bieżący dokument
 NavigationText.FindMatchBlockSuffix	 · blok {0}, tekst {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Nie ma jeszcze zapisanych wyszukiwań.
 NavigationText.FindOptions	Opcje wyszukiwania
 NavigationText.FindOptionsHelp	Dopasowanie dosłowne zachowuje dokładne znaki Unicode. Opcja „Cały wyraz” uznaje za znaki wyrazu litery, znaki łączące i cyfry Unicode oraz podkreślenie. Wyrażenia regularne używają niezależnego od ustawień regionalnych dopasowania .NET UTF-16 z wielowierszowymi kotwicami; kropka domyślnie nie obejmuje końca wiersza, a limit czasu wynosi {0} ms. Akcenty nie są usuwane i nie jest wykonywana normalizacja. Zmiany mają własny filtr fragmentów, który nie rozróżnia wielkości liter.
 NavigationText.FindRawResultMode	surowy kod źródłowy ze szkicami · otwiera widok kodu
 NavigationText.FindRawSource	Surowy kod źródłowy
+NavigationText.FindRemoveSavedSearch	Usuń zapisane wyszukiwanie
 NavigationText.FindRenderedResultMode	wyświetlany tekst do korekty z prawidłowych źródeł i szkiców · otwiera aktywny edytor (zakres kodu może obejmować znaczniki)
 NavigationText.FindRenderedText	Wyświetlany tekst
 NavigationText.FindResults	Wyniki wyszukiwania
 NavigationText.FindResultsStatus	{0} · wyniki: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB wersji poprawionej
+NavigationText.FindSaveSearch	Zapisz to wyszukiwanie
+NavigationText.FindSavedSearches	Zapisane wyszukiwania
+NavigationText.FindSearchAlreadySaved	To wyszukiwanie jest już zapisane.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, bez normalizacji
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · pominięte zasoby: {0}

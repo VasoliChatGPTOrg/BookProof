@@ -25,6 +25,8 @@ public interface IFindPanelHost : ISearchResultHost
     object? ChangeFilter { get; }
 
     ( string Title, string Detail ) Describe( TextChange change );
+
+    void UpdateCommands( IEnumerable<string> ids );
 }
 
 /// <summary>Coordinates query changes, cancellation and navigation for one Find panel.</summary>
@@ -52,7 +54,47 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
     {
         FindCommands commands = new( () => ActiveFind, text );
         commands.Register( router, focus, RunAsync, MoveAsync, NavigateAsync, editing );
+        KeptSearchCommands kept = new( () => ActiveFind, () => panel.Search );
+        kept.Register( router, Keep, () => ChooseKeptAsync( focus ) );
     }
+
+    private void Keep()
+    {
+        if ( ActiveFind is not { } find || panel.Search is not { } search )
+            return;
+        find.Keep( search );
+        UpdateKept();
+    }
+
+    private async Task ChooseKeptAsync( Func<Task> focus )
+    {
+        if ( ActiveFind is not { } find )
+            return;
+        await focus();
+        if ( host.Closed || !ReferenceEquals( ActiveFind, find ) )
+            return;
+        panel.OpenKept( find.Kept, Show, search =>
+        {
+            find.Forget( search );
+            UpdateKept();
+        } );
+        return;
+
+        void Show( KeptSearch search )
+        {
+            // The menu stays open over a change of project, whose searches are its own.
+            if ( host.Closed || !ReferenceEquals( ActiveFind, find ) )
+                return;
+            using ( _navigatingFind.Enter() )
+            {
+                panel.Show( search );
+            }
+            Queue( true );
+            UpdateKept();
+        }
+    }
+
+    private void UpdateKept() => host.UpdateCommands( KeptSearchCommands.Definitions.Select( command => command.Id ) );
 
     private Task RunAsync()
     {
@@ -87,7 +129,11 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
     /// <summary>Follows the panel and the queue of changes.</summary>
     public void Attach( ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
     {
-        panel.Attach( () => Queue( true ), execute );
+        panel.Attach( () =>
+        {
+            Queue( true );
+            UpdateKept();
+        }, execute );
         changeFilter.SelectionChanged += ( _, _ ) =>
         {
             if ( panel.Scope == FindScope.Changes )
@@ -125,6 +171,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         _changeQuery.Reset();
         _findContext = null;
         panel.ShowResults( [], NavigationText.SelectASearchTargetAndEnterText );
+        UpdateKept();
     }
 
     public void Queue( bool force = false )

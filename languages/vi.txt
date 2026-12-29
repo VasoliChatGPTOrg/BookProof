@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Hủy chạy thử
+AutomationText.AutomationChooseStage	Trước tiên hãy chọn một giai đoạn của kế hoạch.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Còn {0} dòng thay đổi không được hiển thị.
+AutomationText.AutomationNewStage	Giai đoạn mới
+AutomationText.AutomationNotRunning	Không có lần chạy thử nào đang diễn ra.
+AutomationText.AutomationStageCannotMove	Không thể chuyển giai đoạn này đi xa hơn.
 AutomationText.AutomationStageKeepRules	Dùng trong giai đoạn
 AutomationText.CssChangeAccepted	Đã chấp nhận · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Đã từ chối · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Tìm…
 NavigationText.FindCurrentDocument	Tài liệu hiện tại
 NavigationText.FindMatchBlockSuffix	 · khối {0}, văn bản {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Chưa có lượt tìm nào được lưu.
 NavigationText.FindOptions	Tùy chọn tìm
 NavigationText.FindOptionsHelp	Khớp nguyên văn giữ chính xác các ký tự Unicode. Khớp cả từ coi chữ cái, dấu, chữ số Unicode và dấu gạch dưới là ký tự từ. Regex dùng cách khớp UTF-16 của .NET không phụ thuộc văn hóa, với neo nhiều dòng, dấu chấm không ngầm khớp ký tự xuống dòng và thời gian chờ {0} ms. Không bỏ dấu và không chuẩn hóa. Thay đổi dùng bộ lọc trích đoạn riêng, không phân biệt hoa thường.
 NavigationText.FindRawResultMode	nguồn thô gồm cả bản nháp · mở trong Mã
 NavigationText.FindRawSource	Nguồn thô
+NavigationText.FindRemoveSavedSearch	Gỡ bỏ lượt tìm đã lưu
 NavigationText.FindRenderedResultMode	văn bản hiển thị để soát lỗi từ nguồn/bản nháp hợp lệ · mở trong trình soạn thảo đang hoạt động (khoảng Mã có thể gồm mã đánh dấu)
 NavigationText.FindRenderedText	Văn bản hiển thị
 NavigationText.FindResults	Kết quả tìm
 NavigationText.FindResultsStatus	{0} · {1}{2} kết quả · {3}
 NavigationText.FindRevisionEpub	EPUB hiệu đính
+NavigationText.FindSaveSearch	Lưu lượt tìm này
+NavigationText.FindSavedSearches	Các lượt tìm đã lưu
+NavigationText.FindSearchAlreadySaved	Lượt tìm này đã được lưu.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, không chuẩn hóa
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} tài nguyên bị bỏ qua

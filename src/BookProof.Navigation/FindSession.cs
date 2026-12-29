@@ -37,6 +37,9 @@ public sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary
 /// <summary>Owns read-only Find results for one view of the document.</summary>
 public sealed class FindSession : ISessionParticipant<EditingSession>
 {
+    /// <summary>The oldest saved search gives way to the next one past this limit.</summary>
+    public const int MaximumKept = 20;
+
     private readonly LatestOperation _work = new();
     private EditingSession? _session;
     private Book? _original, _revision;
@@ -48,6 +51,13 @@ public sealed class FindSession : ISessionParticipant<EditingSession>
         get => _session is { } session && SameBooks( session ) && field?.BelongsTo( session ) == true ? field : null;
         private set;
     }
+
+    /// <summary>The searches the reader can return to, the last saved one last.</summary>
+    public ImmutableArray<KeptSearch> Kept { get; private set; } = [];
+
+    public void Keep( KeptSearch search ) => Kept = [ .. Kept.Remove( search ).TakeLast( MaximumKept - 1 ), search ];
+
+    public void Forget( KeptSearch search ) => Kept = Kept.Remove( search );
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session )
     {

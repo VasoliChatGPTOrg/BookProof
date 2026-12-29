@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	kiĝ₂ nu-gen₆-na taka₄-ab
+AutomationText.AutomationChooseStage	igi-še₃ ĝiri₃-gub ĝeš-ḫur-ra suḫ₅-ḫa-ab.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	mu-sar kur₂-ra diri dalla nu-e₃-a: {0}.
+AutomationText.AutomationNewStage	ĝiri₃-gub gibil
+AutomationText.AutomationNotRunning	kiĝ₂ nu-gen₆-na nu-ĝal₂.
+AutomationText.AutomationStageCannotMove	ĝiri₃-gub diri nu-de₆.
 AutomationText.AutomationStageKeepRules	ĝiri₃-gub-ba ĝar-ra-ab
 AutomationText.CssChangeAccepted	šu-ti-a · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	gur-ra · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	pad₃-da-ab…
 NavigationText.FindCurrentDocument	dub u₄-da
 NavigationText.FindMatchBlockSuffix	 · lagab {0}, sar-ra {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	kiĝ₂-kiĝ₂ uru₃-a en-na i₃-ne-eš₂ nu-ĝal₂.
 NavigationText.FindOptions	niĝ₂-suḫ₅-ḫa pad₃-da
 NavigationText.FindOptionsHelp	niĝ₂-sa₂ ni₂-ba-e gu₂-sum Unicode zid-bi ib₂-uru₃-e. “inim til-la”-e gu₂-sum, ĝiskim, šid Unicode u₃ “_” gu₂-sum inim-ma-gin₇ ib₂-šid-e. Regex-e niĝ₂-sa₂ .NET UTF-16 eme na-me-ta nu-kur₂-ra ib₂-tuku, ᵍᵉˢ̌dim-gal mu-sar šar₂-ra-da, “.” mu-sar-ta nu-ub-bala-e, u₄ zag-bi {0} ms. ĝiskim gu₂-sum-ma nu-ub-zi-zi, nam-dili nu-ub-ak-e. “niĝ₂-kur₂”-e sim-ma ni₂-ba gal-tur nu-sa₂-a ib₂-tuku.
 NavigationText.FindRawResultMode	ama-sar igi-bi-gin₇ im-šu-bi-da · šag₄-dub ĝal₂ ib₂-taka₄-taka₄
 NavigationText.FindRawSource	ama-sar igi-bi-gin₇
+NavigationText.FindRemoveSavedSearch	kiĝ₂-kiĝ₂ uru₃-a zi-ga-ab
 NavigationText.FindRenderedResultMode	sar-ra dalla e₃-a kab₂-du₁₁-ga-še₃ ama-sar zid-ta, im-šu zid-ta · ki-šu-tag kiĝ₂-ĝa₂ ĝal₂ ib₂-taka₄-taka₄ (saĝ-til šag₄-dub-ba zag-šu₄ ḫe₂-tuku)
 NavigationText.FindRenderedText	sar-ra dalla e₃-a
 NavigationText.FindResults	niĝ₂-e₃-a pad₃-da
 NavigationText.FindResultsStatus	{0} · niĝ₂-e₃-a {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB igi-kar₂-ra
+NavigationText.FindSaveSearch	kiĝ₂-kiĝ₂-bi uru₃-ab
+NavigationText.FindSavedSearches	kiĝ₂-kiĝ₂ uru₃-a
+NavigationText.FindSearchAlreadySaved	kiĝ₂-kiĝ₂-bi al-uru₃.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, nam-dili nu-ĝal₂
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · niĝ₂-ĝal₂-la dib-ba: {0}

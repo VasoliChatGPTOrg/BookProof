@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	परीक्षण रन रद्द करें
+AutomationText.AutomationChooseStage	पहले योजना का एक चरण चुनें।
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	बदली गई जो लाइनें नहीं दिखाई गईं: {0}।
+AutomationText.AutomationNewStage	नया चरण
+AutomationText.AutomationNotRunning	कोई परीक्षण रन नहीं चल रहा है।
+AutomationText.AutomationStageCannotMove	चरण को और आगे नहीं ले जाया जा सकता।
 AutomationText.AutomationStageKeepRules	चरण में उपयोग करें
 AutomationText.CssChangeAccepted	स्वीकृत · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	अस्वीकृत · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	ढूँढें…
 NavigationText.FindCurrentDocument	वर्तमान दस्तावेज़
 NavigationText.FindMatchBlockSuffix	 · ब्लॉक {0}, पाठ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	अभी कोई सहेजी गई खोज नहीं है।
 NavigationText.FindOptions	ढूँढने के विकल्प
 NavigationText.FindOptionsHelp	अक्षरशः मिलान में Unicode वर्ण ठीक वैसे ही मिलाए जाते हैं। “पूरा शब्द” Unicode अक्षरों, चिह्नों, अंकों और अंडरस्कोर को शब्द के वर्ण मानता है। रेगुलर एक्सप्रेशन में .NET का संस्कृति-निरपेक्ष UTF-16 मिलान होता है, जिसमें एंकर हर लाइन पर काम करते हैं, डॉट अपने आप नई लाइन से मेल नहीं खाता और समय-सीमा {0} ms है। डायक्रिटिक चिह्न हटाए नहीं जाते और सामान्यीकरण नहीं होता। “परिवर्तन” अंशों के लिए अपना फ़िल्टर लगाता है, जो केस पर ध्यान नहीं देता।
 NavigationText.FindRawResultMode	ड्राफ़्ट सहित कच्चा स्रोत · कोड में खुलता है
 NavigationText.FindRawSource	कच्चा स्रोत
+NavigationText.FindRemoveSavedSearch	सहेजी गई खोज हटाएँ
 NavigationText.FindRenderedResultMode	मान्य स्रोतों/ड्राफ़्ट का रेंडर किया गया प्रूफ़रीडिंग पाठ · सक्रिय संपादक में खुलता है (कोड की रेंज में मार्कअप हो सकता है)
 NavigationText.FindRenderedText	रेंडर किया गया पाठ
 NavigationText.FindResults	खोज परिणाम
 NavigationText.FindResultsStatus	{0} · परिणाम: {1}{2} · {3}
 NavigationText.FindRevisionEpub	संशोधित EPUB
+NavigationText.FindSaveSearch	यह खोज सहेजें
+NavigationText.FindSavedSearches	सहेजी गई खोजें
+NavigationText.FindSearchAlreadySaved	यह खोज पहले से सहेजी हुई है।
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, सामान्यीकरण नहीं
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · छोड़े गए संसाधन: {0}

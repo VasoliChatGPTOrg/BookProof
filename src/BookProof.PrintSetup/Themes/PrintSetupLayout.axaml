@@ -93,11 +93,6 @@
   <Style Selector="Grid.studio-paper-picker-line">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>
-  <!-- Issues #415 and #416: the platform fills an enabled split button; the paper and margin menus stand among the flat commands of their ribbon group. -->
-  <Style Selector="SplitButton.studio-print-menu">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="Transparent" />
-  </Style>
   <!-- Issue #415: a paper size has its dimensions at the right edge of its line. -->
   <Style Selector="StackPanel.studio-gallery-panel StackPanel#PrintPaperSizes &gt; Button">
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />

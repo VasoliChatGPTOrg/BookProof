@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	試行をキャンセル
+AutomationText.AutomationChooseStage	先にプランのステージを選択してください。
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	ほかに{0}行の変更がありますが、表示されていません。
+AutomationText.AutomationNewStage	新しいステージ
+AutomationText.AutomationNotRunning	実行中の試行はありません。
+AutomationText.AutomationStageCannotMove	このステージはこれ以上移動できません。
 AutomationText.AutomationStageKeepRules	ステージで使用
 AutomationText.CssChangeAccepted	承諾済み · {0}. {1} · {2} · {3} · {4}：{5} → {6}
 AutomationText.CssChangeRejected	却下済み · {0}. {1} · {2} · {3} · {4}：{5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	検索…
 NavigationText.FindCurrentDocument	現在の文書
 NavigationText.FindMatchBlockSuffix	 · ブロック{0}、テキスト{1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	保存済みの検索はまだありません。
 NavigationText.FindOptions	検索オプション
 NavigationText.FindOptionsHelp	リテラル検索では、Unicode文字が正確に照合されます。「単語単位」では、Unicodeの文字、結合記号、数字、アンダースコアを単語文字として扱います。正規表現では、カルチャに依存しない.NETのUTF-16照合を使用します。アンカーは複数行モードで、ドットは改行に一致せず、タイムアウトは{0}ミリ秒です。アクセント記号の除去や正規化は行われません。「変更」では、大文字と小文字を区別しない独自の抜粋フィルターを使用します。
 NavigationText.FindRawResultMode	下書きを含む生のソース · コードで開きます
 NavigationText.FindRawSource	生のソース
+NavigationText.FindRemoveSavedSearch	保存済みの検索を削除
 NavigationText.FindRenderedResultMode	有効なソース／下書きの校正用表示テキスト · 現在のエディターで開きます（コードの範囲にマークアップが含まれる場合があります）
 NavigationText.FindRenderedText	表示テキスト
 NavigationText.FindResults	検索結果
 NavigationText.FindResultsStatus	{0} · {1}{2}件の結果 · {3}
 NavigationText.FindRevisionEpub	改訂版のEPUB
+NavigationText.FindSaveSearch	この検索を保存
+NavigationText.FindSavedSearches	保存済みの検索
+NavigationText.FindSearchAlreadySaved	この検索はすでに保存されています。
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode、正規化なし
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · スキップしたリソース：{0}個

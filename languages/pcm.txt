@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Cancel di test run
+AutomationText.AutomationChooseStage	First choose one stage for di plan.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	{0} more line wey change no show here.
+AutomationText.AutomationNewStage	New stage
+AutomationText.AutomationNotRunning	No test run dey go on.
+AutomationText.AutomationStageCannotMove	Di stage no fit move pass dis place.
 AutomationText.AutomationStageKeepRules	Use am for stage
 AutomationText.CssChangeAccepted	Don accept · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Don reject · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Find am…
 NavigationText.FindCurrentDocument	Dis document
 NavigationText.FindMatchBlockSuffix	 · block {0}, text {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	You neva save any search.
 NavigationText.FindOptions	Find option dem
 NavigationText.FindOptionsHelp	Exact match dey keep di exact Unicode character dem. Complete word dey count Unicode letter, mark, number and underscore as word character. Regex dey use culture-invariant .NET UTF-16 matching wit multiline anchor, di dot no dey match new line, and time limit na {0} ms. E no dey comot accent or do normalization. Change dem get im own excerpt filter wey no mind letter case.
 NavigationText.FindRawResultMode	raw source wit draft dem inside · e dey open Code
 NavigationText.FindRawSource	Raw source
+NavigationText.FindRemoveSavedSearch	Comot di search wey you save
 NavigationText.FindRenderedResultMode	rendered text for proofreading from correct source/draft · e dey open di editor wey dey active (Code range fit get markup inside)
 NavigationText.FindRenderedText	Rendered text
 NavigationText.FindResults	Wetin Find see
 NavigationText.FindResultsStatus	{0} · {1}{2} result · {3}
 NavigationText.FindRevisionEpub	EPUB of Revision
+NavigationText.FindSaveSearch	Save dis search
+NavigationText.FindSavedSearches	Search wey you save
+NavigationText.FindSearchAlreadySaved	You don already save dis search.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, e no dey normalize
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} resource wey we skip

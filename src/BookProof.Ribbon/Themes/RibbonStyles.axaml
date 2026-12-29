@@ -191,6 +191,11 @@
   <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content ToggleButton, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
     <Setter Property="FontSize" Value="12" />
   </Style>
+  <!-- Issues #415, #416 and #709: the platform fills an enabled split button; in the ribbon it stands among flat commands. -->
+  <Style Selector="SplitButton.studio-ribbon-large">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
   <!-- The expand button keeps a full target; the two paging arrows share the rest of the strip height and are
        equivalent to scrolling the expanded gallery. -->
   <Style Selector="Button.studio-gallery-arrow">

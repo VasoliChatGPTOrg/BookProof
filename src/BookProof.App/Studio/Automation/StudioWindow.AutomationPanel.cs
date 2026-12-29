@@ -59,7 +59,8 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void UpdateAutomationCommands() => UpdateCommandAvailability( AutomationCommands.Definitions.Select( command => command.Id ) );
+    private void UpdateAutomationCommands() =>
+        UpdateCommandAvailability( AutomationCommands.Definitions.Concat( AutomationStageCommands.Definitions ).Select( command => command.Id ) );
 
     private void RegisterAutomationCommands()
     {
@@ -67,5 +68,7 @@ public sealed partial class StudioWindow
         ContentRefreshing += RefreshAutomation;
         AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => Automation?.ChosenStages( PlanPanel.SelectedResultRows ).Length > 0, UiText.Lookup );
         commands.Register( _commandRouter, PlanPanel.DryRunAsync, () => _sourceEdits.RunAsync( PlanPanel.ApplyAsync ), PlanPanel.ImportPlanAsync, PlanPanel.ExportPlanAsync, PlanPanel.ExportReportAsync );
+        AutomationStageCommands stages = new( () => Automation, () => PlanPanel.SelectedAutomationStage, RevisionUnavailable, UiText.Lookup );
+        stages.Register( _commandRouter, PlanPanel.RunStageCommandAsync );
     }
 }

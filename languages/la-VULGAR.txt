@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Annullare illa proba
+AutomationText.AutomationChooseStage	Primu elige unu gradu de illu planu.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Altras lineas mutatas, non mostratas: {0}.
+AutomationText.AutomationNewStage	Novu gradu
+AutomationText.AutomationNotRunning	Nulla proba curret.
+AutomationText.AutomationStageCannotMove	Illu gradu non se potet plus movere.
 AutomationText.AutomationStageKeepRules	Usare in gradu
 AutomationText.CssChangeAccepted	Acceptatu · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Refutatu · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Tropare…
 NavigationText.FindCurrentDocument	Documentu presente
 NavigationText.FindMatchBlockSuffix	 · massa {0}, testu {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Aduc non abet circaturas salvatas.
 NavigationText.FindOptions	Optiones de tropare
 NavigationText.FindOptionsHelp	Testu exactu conservat illos caracteres Unicode como sunt. Parabola integra contat como caracteres de parabola letteras, segnos et numeros Unicode et illa linea bassa. Regex usat illas concordantias .NET UTF-16 independentes de cultura, con ancoras pro cata linea, sine puntu qui passat illa fine de linea, et con unu limite de {0} ms. Accentos non se tollunt et testu non se normalizat. Mutationes usat suu cribru de citatos, qui non distinguet grande et pittinnu.
 NavigationText.FindRawResultMode	fonte cruda con minutas · aperit Codice
 NavigationText.FindRawSource	Fonte cruda
+NavigationText.FindRemoveSavedSearch	Tollere circatura salvata
 NavigationText.FindRenderedResultMode	testu mostratu de proba de fontes et minutas validas · aperit illu emendatore activu (illu tractu de Codice potet includere tesseras)
 NavigationText.FindRenderedText	Testu mostratu
 NavigationText.FindResults	Resultatos de tropare
 NavigationText.FindResultsStatus	{0} · resultatos: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB de revisione
+NavigationText.FindSaveSearch	Salvare ista circatura
+NavigationText.FindSavedSearches	Circaturas salvatas
+NavigationText.FindSearchAlreadySaved	Ista circatura iam est salvata.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, sine normalizatione
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · materias saltatas: {0}

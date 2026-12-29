@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	चाचणी रन रद्द करा
+AutomationText.AutomationChooseStage	आधी योजनेतील एक टप्पा निवडा.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	न दाखवलेल्या आणखी बदललेल्या ओळी: {0}.
+AutomationText.AutomationNewStage	नवा टप्पा
+AutomationText.AutomationNotRunning	कोणताही चाचणी रन चालू नाही.
+AutomationText.AutomationStageCannotMove	टप्पा यापुढे हलवता येत नाही.
 AutomationText.AutomationStageKeepRules	टप्प्यात वापरा
 AutomationText.CssChangeAccepted	स्वीकारला · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	नाकारला · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	शोधा…
 NavigationText.FindCurrentDocument	सध्याचा दस्तऐवज
 NavigationText.FindMatchBlockSuffix	 · ब्लॉक {0}, मजकूर {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	अजून जतन केलेले शोध नाहीत.
 NavigationText.FindOptions	शोधाचे पर्याय
 NavigationText.FindOptionsHelp	शब्दशः जुळणीत Unicode वर्ण तंतोतंत जुळवले जातात. “संपूर्ण शब्द” मध्ये Unicode अक्षरे, चिन्हे, अंक आणि अंडरस्कोर हे शब्दातील वर्ण मानले जातात. Regex मध्ये संस्कृती-निरपेक्ष .NET UTF-16 जुळणी, बहु-ओळ अँकर आणि {0} ms ची कालमर्यादा वापरली जाते; बिंदू नवीन ओळीशी आपोआप जुळत नाही. स्वरचिन्हे काढली जात नाहीत आणि सामान्यीकरण होत नाही. “बदल” स्वतःचा केस-निरपेक्ष उतारा फिल्टर वापरते.
 NavigationText.FindRawResultMode	मसुद्यांसह कच्चा स्रोत · कोड उघडतो
 NavigationText.FindRawSource	कच्चा स्रोत
+NavigationText.FindRemoveSavedSearch	जतन केलेला शोध काढून टाका
 NavigationText.FindRenderedResultMode	वैध स्रोत/मसुद्यांतील मुद्रितशोधनाचा रेंडर केलेला मजकूर · सक्रिय संपादक उघडतो (कोडमधील श्रेणीत मार्कअप असू शकतो)
 NavigationText.FindRenderedText	रेंडर केलेला मजकूर
 NavigationText.FindResults	शोधाचे परिणाम
 NavigationText.FindResultsStatus	{0} · परिणाम: {1}{2} · {3}
 NavigationText.FindRevisionEpub	सुधारित EPUB
+NavigationText.FindSaveSearch	हा शोध जतन करा
+NavigationText.FindSavedSearches	जतन केलेले शोध
+NavigationText.FindSearchAlreadySaved	हा शोध आधीच जतन केला आहे.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, सामान्यीकरण नाही
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · वगळलेली संसाधने: {0}

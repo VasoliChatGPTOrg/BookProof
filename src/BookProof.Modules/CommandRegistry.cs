@@ -16,7 +16,7 @@ public interface ICommandDeclaration
     bool RefreshOnContentChange => false;
 }
 
-/// <summary>Only a cancellation may run alongside an active command. A picker delegates to the chosen command.</summary>
+/// <summary>Only a cancellation may run alongside an active command. A picker waits for a choice, so another command may start meanwhile.</summary>
 public enum CommandExecutionMode
 {
     Exclusive, Picker, Cancellation

@@ -45,7 +45,7 @@ internal static class WorkspaceTaskRibbons
 
         RibbonGroupContent WorkspaceTools() => tools.Group( "Workspace", 0,
             tools.Large( "workspace-customize", "CustomizeRibbonCommand", "panels" ),
-            tools.Small( "layout-save-as", "SaveCurrentLayoutCommand", "save" ) );
+            tools.Pair( ( "layout-save-as", "SaveCurrentLayoutCommand", "save" ), ( "layout-reset", "RibbonResetLayout", "reset-layout" ) ) );
 
         RibbonGroupContent Configuration() => tools.Group( "RibbonConfiguration", 1,
             tools.Pair( ( "tool-docking", "RibbonAllPanels", "dock" ), ( "layout-manage", "RibbonPanelLayouts", "settings" ) ) );

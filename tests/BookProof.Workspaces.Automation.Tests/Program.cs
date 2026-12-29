@@ -35,21 +35,36 @@ public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceM
         Assert.True( ribbon.Sections is [ { Tab: tab, Id: "plan", Order: 10 }, { Tab: tab, Id: "run", Order: 20 }, { Tab: tab, Id: "history", Order: 30 } ] );
     }
 
+    // #709. The approved V18 page starts Rules with a new rule and keeps editing, order and removal beside it. #598 keeps the
+    // panel and the plan files, which V18 shows as its rule library. Each kind of stage opens its own rule editor.
     [ Fact ]
-    public void PlanOffersImportAndExportBesideThePanel()
+    public void PlanLeadsWithANewStageAndKeepsItsPanelAndFiles()
     {
         Assert.True( SectionItems( 0, "RibbonAutomationPlan" ) is [
+                RibbonSplitButton
+        {
+            Id: "automation-add-text", Label: "AutomationNewStage", Choices: [
+                    ( "AutomationAddTextStage", "automation-add-text" ), ( "AutomationAddCssStage", "automation-add-css" ),
+                    ( "AutomationAddHtmlStage", "automation-add-html" ), ( "AutomationAddMoveStage", "automation-add-move" ) ]
+        },
+                RibbonColumn
+        {
+            Items: [
+                    RibbonRow { Items: [ RibbonButton { Id: "automation-edit" }, RibbonButton { Id: "automation-move-up" }, RibbonButton { Id: "automation-move-down" } ] },
+                    RibbonRow { Items: [ RibbonButton { Id: "automation-toggle" }, RibbonButton { Id: "automation-remove" } ] } ]
+        },
                 RibbonButton { Id: "panel-automation", Size: RibbonCommandSize.Large },
                 RibbonColumn { Items: [ RibbonButton { Id: "automation-import", Icon: "download" }, RibbonButton { Id: "automation-export", Icon: "upload" } ] } ] );
     }
 
-    // #709. Only the dry run is primary. History and the last run report have separate commands.
+    // #709. Only the dry run is primary. V18 puts Cancel after Apply. History and the last run report have separate commands.
     [ Fact ]
     public void DryRunIsPrimaryAndApplyIsSeparate()
     {
         Assert.True( SectionItems( 1, "RibbonAutomationRun" ) is [
                 RibbonButton { Id: "automation-dry-run", Size: RibbonCommandSize.Large, Primary: true },
-                RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Large, Primary: false } ] );
+                RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Large, Primary: false },
+                RibbonButton { Id: "automation-cancel", Size: RibbonCommandSize.Icon } ] );
         Assert.True( SectionItems( 2, "History" ) is [
                 RibbonColumn { Items: [ RibbonButton { Id: "history" }, RibbonButton { Id: "automation-report", Primary: false } ] } ] );
     }

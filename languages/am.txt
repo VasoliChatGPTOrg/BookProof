@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	የሙከራ ሂደቱን አቋርጥ
+AutomationText.AutomationChooseStage	መጀመሪያ ከዕቅዱ አንድ እርከን ይምረጡ።
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	ያልታዩ ተጨማሪ የተለወጡ መስመሮች፦ {0}።
+AutomationText.AutomationNewStage	አዲስ እርከን
+AutomationText.AutomationNotRunning	ምንም የሙከራ ሂደት እየሄደ አይደለም።
+AutomationText.AutomationStageCannotMove	እርከኑ ከዚህ በላይ ሊንቀሳቀስ አይችልም።
 AutomationText.AutomationStageKeepRules	በእርከን ተጠቀም
 AutomationText.CssChangeAccepted	ተቀባይነት ያገኘ · {0}. {1} · {2} · {3} · {4}፦ {5} → {6}
 AutomationText.CssChangeRejected	ውድቅ የተደረገ · {0}. {1} · {2} · {3} · {4}፦ {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	አግኝ…
 NavigationText.FindCurrentDocument	የአሁኑ ሰነድ
 NavigationText.FindMatchBlockSuffix	 · ብሎክ {0}፣ ጽሑፍ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	እስካሁን የተቀመጡ ፍለጋዎች የሉም።
 NavigationText.FindOptions	የማግኛ አማራጮች
 NavigationText.FindOptionsHelp	ቃል በቃል ማዛመድ ትክክለኛዎቹን የUnicode ቁምፊዎች ይጠብቃል። «ሙሉ ቃል» የUnicode ፊደላትን፣ ምልክቶችን፣ ቁጥሮችንና የስር ሰረዝን እንደ ቃል ቁምፊዎች ይጠቀማል። መደበኛ አገላለጽ ከባህል ነፃ የሆነ የ.NET UTF-16 ማዛመድን ከባለ ብዙ መስመር መልህቆች ጋር ይጠቀማል፤ ነጥቡ በራሱ የመስመር መጨረሻን አያካትትም፣ የጊዜ ገደቡም {0} ሚሴ ነው። የድምፅ ምልክቶች አይወገዱም፣ ጽሑፉም ወጥ አይደረግም። «ለውጦች» ትልቅና ትንሽ ፊደልን የማይለይ የራሱን የቅንጭብ ማጣሪያ ይጠቀማል።
 NavigationText.FindRawResultMode	ረቂቆችን ጨምሮ ጥሬ ምንጭ · «ኮድ»ን ይከፍታል
 NavigationText.FindRawSource	ጥሬ ምንጭ
+NavigationText.FindRemoveSavedSearch	የተቀመጠውን ፍለጋ አስወግድ
 NavigationText.FindRenderedResultMode	ከትክክለኛ ምንጮች/ረቂቆች የሚታይ የማረሚያ ጽሑፍ · በሥራ ላይ ያለውን አርታዒ ይከፍታል (የ«ኮድ» ክልል ማርክአፕ ሊያካትት ይችላል)
 NavigationText.FindRenderedText	የሚታይ ጽሑፍ
 NavigationText.FindResults	የተገኙ ውጤቶች
 NavigationText.FindResultsStatus	{0} · ውጤቶች፦ {1}{2} · {3}
 NavigationText.FindRevisionEpub	የክለሳ EPUB
+NavigationText.FindSaveSearch	ይህን ፍለጋ አስቀምጥ
+NavigationText.FindSavedSearches	የተቀመጡ ፍለጋዎች
+NavigationText.FindSearchAlreadySaved	ይህ ፍለጋ አስቀድሞ ተቀምጧል።
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode፣ ወጥ ሳይደረግ
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · የተዘለሉ መርጃዎች፦ {0}

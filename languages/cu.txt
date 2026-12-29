@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Остави искоусъ
+AutomationText.AutomationChooseStage	Избери пръвѣѥ степень чина.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Инꙑѩ измѣненꙑѩ строкꙑ, не показанꙑѩ: {0}.
+AutomationText.AutomationNewStage	Нова степень
+AutomationText.AutomationNotRunning	Никꙑиже искоусъ не идетъ.
+AutomationText.AutomationStageCannotMove	Степень не можетъ далѥ прѣставити сѧ.
 AutomationText.AutomationStageKeepRules	Въ степень
 AutomationText.CssChangeAccepted	Пріѩто · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Отъриновено · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Обрѣсти…
 NavigationText.FindCurrentDocument	Нꙑнѣшьнꙗꙗ грамота
 NavigationText.FindMatchBlockSuffix	 · съставъ {0}, писаніѥ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Ѥще нѣстъ съхраненꙑихъ исканіи.
 NavigationText.FindOptions	Избори исканіꙗ
 NavigationText.FindOptionsHelp	Дословьноѥ исканіѥ хранитъ писмена Unicode, ꙗкоже сѫтъ. Цѣло слово съставлꙗѭтъ боукъви, знамена, числа и подъчрьтаніѥ Unicode. Правильноѥ изреченіѥ ищетъ по .NET UTF-16 безъ обꙑчаꙗ странꙑ, съ котъвами на коѥижьдо строцѣ, точька не съвъпадаѥтъ съ коньцемь строкꙑ, а прѣдѣлъ врѣмене ѥстъ {0} ms. Оудареніꙗ не отъѥмлѫтъ сѧ и писмена не съгласоуѭтъ сѧ. «Измѣненіꙗ» имѫтъ своѥ процѣжденіѥ, ѥже не различаѥтъ великꙑихъ писменъ.
 NavigationText.FindRawResultMode	соуровꙑи источьникъ съ прѣдъписꙑ · отврьзаѥтъ Знаменіꙗ
 NavigationText.FindRawSource	Соуровꙑи источьникъ
+NavigationText.FindRemoveSavedSearch	Отъѩти съхраненоѥ исканиѥ
 NavigationText.FindRenderedResultMode	видимоѥ писаніѥ отъ правꙑихъ источьникъ и прѣдъписъ · отврьзаѥтъ дѣиствоуѭщии видъ (прѣдѣлъ въ Знаменіихъ можетъ имѣти знаменіꙗ)
 NavigationText.FindRenderedText	Видимоѥ писаніѥ
 NavigationText.FindResults	Плоди исканіꙗ
 NavigationText.FindResultsStatus	{0} · плоди: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Исправленꙑи EPUB
+NavigationText.FindSaveSearch	Съхранити се исканиѥ
+NavigationText.FindSavedSearches	Съхраненаꙗ исканиꙗ
+NavigationText.FindSearchAlreadySaved	Се исканиѥ юже ѥстъ съхранено.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, безъ съгласованіꙗ
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · миновенꙑ вещи: {0}

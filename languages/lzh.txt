@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	罷試行
+AutomationText.AutomationChooseStage	先擇計中一階。
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	所改之行，未示者尚有：{0}。
+AutomationText.AutomationNewStage	新階
+AutomationText.AutomationNotRunning	無試行者。
+AutomationText.AutomationStageCannotMove	此階不可復移。
 AutomationText.AutomationStageKeepRules	用於此階
 AutomationText.CssChangeAccepted	已采 · {0}. {1} · {2} · {3} · {4}：{5} → {6}
 AutomationText.CssChangeRejected	已駁 · {0}. {1} · {2} · {3} · {4}：{5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	尋…
 NavigationText.FindCurrentDocument	今篇
 NavigationText.FindMatchBlockSuffix	 · 第{0}塊，文{1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	未有已存之搜。
 NavigationText.FindOptions	尋之擇項
 NavigationText.FindOptionsHelp	字面相合者，Unicode 之字必盡同。全詞者，以 Unicode 之字母、附標、數字與底線為詞中之字。範式用 .NET UTF-16 之法，不隨地域而異，首尾之錨逐行而用，點號不含換行，限時 {0} ms。不去附標，亦不歸正。異文自有其摘文之篩，不辨大小寫。
 NavigationText.FindRawResultMode	底文，含草稿 · 開於底文
 NavigationText.FindRawSource	底文原字
+NavigationText.FindRemoveSavedSearch	除已存之搜
 NavigationText.FindRenderedResultMode	合式之底文與草稿之校讎顯文 · 開於今用編窗（底文起訖或含標記）
 NavigationText.FindRenderedText	顯文
 NavigationText.FindResults	尋之所得
 NavigationText.FindResultsStatus	{0} · 所得：{1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB 校本
+NavigationText.FindSaveSearch	存此搜
+NavigationText.FindSavedSearches	已存之搜
+NavigationText.FindSearchAlreadySaved	此搜已存。
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode，不歸正
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · 所略書件：{0}

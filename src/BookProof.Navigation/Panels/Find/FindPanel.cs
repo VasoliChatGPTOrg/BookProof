@@ -22,7 +22,7 @@ public sealed class FindPanel : ToolPanel
     private readonly TextBox? _replacement;
     private readonly ComboBox _scope, _representation;
     private readonly MenuItem[] _options;
-    private readonly Button _optionsButton, _previous, _next;
+    private readonly Button _optionsButton, _previous, _next, _kept;
     private readonly TextBlock _status;
     private readonly Expander? _replacementTools;
     private readonly SuppressionScope _settingResults = new();
@@ -107,7 +107,9 @@ public sealed class FindPanel : ToolPanel
         Describe( _optionsButton, NavigationText.FindOptions, ControlsText.Format( NavigationText.FindOptionsHelp, SourceSearch.RegexTimeout.TotalMilliseconds ) );
         _previous = icon( FindCommands.Previous, NavigationText.PreviousResult, "previous" );
         _next = icon( FindCommands.Next, NavigationText.NextResult, "next" );
-        Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( FindCommands.Run, NavigationText.Find, "search" ), _previous, _next ) );
+        _kept = command( KeptSearchCommands.Kept, NavigationText.FindSavedSearches, null );
+        Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( FindCommands.Run, NavigationText.Find, "search" ), _previous, _next,
+            icon( KeptSearchCommands.Keep, NavigationText.FindSaveSearch, "pin" ), _kept ) );
         _status = Named( "StudioFindStatus", new TextBlock
         {
             Text = NavigationText.SelectASearchTargetAndEnterText,
@@ -185,6 +187,53 @@ public sealed class FindPanel : ToolPanel
         UpdateLayout();
         _query.Focus();
     }
+
+    /// <summary>The search as it is entered, or null while there is nothing to search for.</summary>
+    public KeptSearch? Search => Query.Length == 0 ? null : new( Scope, Rendered, Settings, Query );
+
+    public void Show( KeptSearch search )
+    {
+        _scope.SelectedItem = _scope.Items.OfType<ViewChoice<FindScope>>().Single( choice => choice.Value == search.Scope );
+        var representation = search.Rendered ? FindRepresentation.Rendered : FindRepresentation.Raw;
+        _representation.SelectedItem = _representation.Items.OfType<ViewChoice<FindRepresentation>>().Single( choice => choice.Value == representation );
+        _options[ 0 ].IsChecked = search.Settings.MatchCase;
+        _options[ 1 ].IsChecked = search.Settings.WholeWord;
+        _options[ 2 ].IsChecked = search.Settings.UseRegex;
+        Query = search.Query;
+    }
+
+    /// <summary>Lists the saved searches, the last one first, each to run again or to remove.</summary>
+    public void OpenKept( IReadOnlyList<KeptSearch> searches, Action<KeptSearch> show, Action<KeptSearch> forget )
+    {
+        UpdateLayout();
+        MenuItem remove = new()
+        {
+            Header = NavigationText.FindRemoveSavedSearch,
+            ItemsSource = Items( forget )
+        };
+        OpenMenu( new()
+        {
+            ItemsSource = ( Control[] ) [ .. Items( show ), new Separator(), remove ]
+        }, _kept );
+        return;
+
+        MenuItem[] Items( Action<KeptSearch> choose ) => [ .. searches.Reverse().Select( search =>
+        {
+            // The query is text, so an underscore in it is not an access key.
+            MenuItem item = new()
+            {
+                Header = Text( DescribeKept( search ), StudioClasses.FindKept )
+            };
+            Describe( item, DescribeKept( search ), DescribeSettings( search.Settings ) );
+            item.Click += ( _, _ ) => choose( search );
+            return item;
+        } ) ];
+    }
+
+    private string DescribeKept( KeptSearch search ) => string.Join( " · ",
+        search.Query,
+        _scope.Items.OfType<ViewChoice<FindScope>>().Single( choice => choice.Value == search.Scope ).Caption,
+        search.Rendered ? NavigationText.FindRenderedText : NavigationText.FindRawSource );
 
     public void FocusSource( bool replace )
     {

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	הפר את המסה
+AutomationText.AutomationChooseStage	בחר ראשונה מעלה מן המזמה.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	עוד שורות אשר שנו ואינן נראות: ⁨{0}⁩
+AutomationText.AutomationNewStage	מעלה חדשה
+AutomationText.AutomationNotRunning	אין מסה נעשית עתה.
+AutomationText.AutomationStageCannotMove	לא תוכל המעלה לסור עוד.
 AutomationText.AutomationStageKeepRules	שים במעלה
 AutomationText.CssChangeAccepted	קבלה · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	נמאסה · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	מצא…
 NavigationText.FindCurrentDocument	המגלה הזאת
 NavigationText.FindMatchBlockSuffix	 · גוש ⁨{0}⁩, דברים ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	אין בקשות שמורות עד הנה.
 NavigationText.FindOptions	מבחר הבקשה
 NavigationText.FindOptionsHelp	בקשה ככתבה תשמור כל אות Unicode כאשר היא. במלה שלמה אותות המלה הן אותות Unicode, תויהן, מספרים וקו תחתון. Regex הוא כמשפט .NET על UTF-16, בלא משפט ארץ, עם יתדות לכל שורה, והנקדה לא תעבור שורה אם לא תאמר; מועדו ⁨{0}⁩ ms. לא יוסרו תוי אותות ולא יעשה ישור. לחליפות מצרף אשר להן, ולא יבדיל בין גדלות לקטנות.
 NavigationText.FindRawResultMode	המקור כאשר הוא עם הגלמים · יפתח את השרש
 NavigationText.FindRawSource	המקור כאשר הוא
+NavigationText.FindRemoveSavedSearch	הסר את הבקשה השמורה
 NavigationText.FindRenderedResultMode	הדברים הנראים לבחן מן המקורות והגלמים הנכונים · יפתח את הסופר אשר בידך (בגבול השרש אולי תבאנה חותמות)
 NavigationText.FindRenderedText	הדברים הנראים
 NavigationText.FindResults	פרי הבקשה
 NavigationText.FindResultsStatus	⁨{0}⁩ · נמצאו: ⁨{1}⁩⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	EPUB המשנה
+NavigationText.FindSaveSearch	שמור את הבקשה הזאת
+NavigationText.FindSavedSearches	הבקשות השמורות
+NavigationText.FindSearchAlreadySaved	הבקשה הזאת כבר שמורה.
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · Unicode, בלא ישור
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · אוצרות אשר נפסחו: ⁨{0}⁩

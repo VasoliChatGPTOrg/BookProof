@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Omitte prolusionem
+AutomationText.AutomationChooseStage	Primum delige gradum rationis.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Versus mutati, qui non ostenduntur: {0}.
+AutomationText.AutomationNewStage	Novus gradus
+AutomationText.AutomationNotRunning	Nulla prolusio fit.
+AutomationText.AutomationStageCannotMove	Gradus ultra moveri non potest.
 AutomationText.AutomationStageKeepRules	Adhibe in gradu
 AutomationText.CssChangeAccepted	Accepta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Reiecta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Reperi…
 NavigationText.FindCurrentDocument	Documentum praesens
 NavigationText.FindMatchBlockSuffix	 · membrum {0}, scriptum {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Nondum ulla quaestio servata est.
 NavigationText.FindOptions	Optiones quaerendi
 NavigationText.FindOptionsHelp	Ad litteram quaerendo ipsae litterae Unicode servantur. Verbum integrum litteras, signa, numeros Unicode et lineam imam pro litteris verbi habet. Formula quaerendi rationem .NET UTF-16 sequitur nullius gentis more: ancorae ad singulos versus pertinent, punctum finem versus non transit, tempus finitum est ({0} ms). Signa litterarum nec tolluntur nec exaequantur. Mutationes suum habent delectum excerptorum, qui capitales non discernit.
 NavigationText.FindRawResultMode	ipse fons cum adversariis · fontem aperit
 NavigationText.FindRawSource	Ipse fons
+NavigationText.FindRemoveSavedSearch	Tolle quaestionem servatam
 NavigationText.FindRenderedResultMode	scriptum ostensum ad emendandum, e fontibus et adversariis rectis · aream in usu aperit (tractus fontis tesseras continere potest)
 NavigationText.FindRenderedText	Scriptum ostensum
 NavigationText.FindResults	Reperta
 NavigationText.FindResultsStatus	{0} · {1}{2} reperta · {3}
 NavigationText.FindRevisionEpub	Recognitio EPUB
+NavigationText.FindSaveSearch	Serva hanc quaestionem
+NavigationText.FindSavedSearches	Quaestiones servatae
+NavigationText.FindSearchAlreadySaved	Haec quaestio iam servata est.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, sine aequatione
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · res praetermissae: {0}

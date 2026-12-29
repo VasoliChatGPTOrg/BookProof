@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	சோதனை ஓட்டத்தை ரத்துசெய்
+AutomationText.AutomationChooseStage	முதலில் திட்டத்தின் ஒரு கட்டத்தைத் தேர்வுசெய்யவும்.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	காட்டப்படாத பிற மாறிய வரிகள்: {0}.
+AutomationText.AutomationNewStage	புதிய கட்டம்
+AutomationText.AutomationNotRunning	சோதனை ஓட்டம் எதுவும் நடைபெறவில்லை.
+AutomationText.AutomationStageCannotMove	கட்டத்தை இதற்கு மேல் நகர்த்த முடியாது.
 AutomationText.AutomationStageKeepRules	கட்டத்தில் பயன்படுத்து
 AutomationText.CssChangeAccepted	ஏற்கப்பட்டது · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	நிராகரிக்கப்பட்டது · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	கண்டுபிடி…
 NavigationText.FindCurrentDocument	தற்போதைய ஆவணம்
 NavigationText.FindMatchBlockSuffix	 · தொகுதி {0}, உரை {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	சேமித்த தேடல்கள் இன்னும் இல்லை.
 NavigationText.FindOptions	தேடல் விருப்பங்கள்
 NavigationText.FindOptionsHelp	உள்ளபடியான பொருத்தம் யூனிகோட் எழுத்துக்குறிகளை அப்படியே வைத்திருக்கும். “முழுச் சொல்” யூனிகோட் எழுத்துகள், குறிகள், எண்கள், அடிக்கோடு ஆகியவற்றைச் சொல்லின் எழுத்துக்குறிகளாகக் கொள்ளும். ரெகுலர் எக்ஸ்பிரஷன் எந்த மொழியையும் சாராத .NET UTF-16 பொருத்தத்தைப் பயன்படுத்தும்: பல வரி நங்கூரங்கள் உண்டு, புள்ளி தானாக வரி முடிவைப் பொருத்தாது, நேர வரம்பு {0} ms. உச்சரிப்புக் குறிகள் அகற்றப்படாது, இயல்பாக்கமும் செய்யப்படாது. “மாற்றங்கள்” பேரெழுத்து/சிற்றெழுத்தைப் பொருட்படுத்தாத தனக்கான உரைப்பகுதி வடிகட்டியைப் பயன்படுத்தும்.
 NavigationText.FindRawResultMode	வரைவுகள் உட்பட மூலக் குறியீடு · குறியீட்டுக் காட்சியில் திறக்கும்
 NavigationText.FindRawSource	மூலக் குறியீடு
+NavigationText.FindRemoveSavedSearch	சேமித்த தேடலை அகற்று
 NavigationText.FindRenderedResultMode	செல்லத்தக்க மூலங்கள்/வரைவுகளின் காட்சி உரை · செயலில் உள்ள திருத்தியில் திறக்கும் (குறியீட்டு வரம்பில் மார்க்அப் இருக்கலாம்)
 NavigationText.FindRenderedText	காட்சி உரை
 NavigationText.FindResults	தேடல் முடிவுகள்
 NavigationText.FindResultsStatus	{0} · முடிவுகள்: {1}{2} · {3}
 NavigationText.FindRevisionEpub	திருத்திய பதிப்பின் EPUB
+NavigationText.FindSaveSearch	இந்தத் தேடலைச் சேமி
+NavigationText.FindSavedSearches	சேமித்த தேடல்கள்
+NavigationText.FindSearchAlreadySaved	இந்தத் தேடல் ஏற்கெனவே சேமிக்கப்பட்டுள்ளது.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · யூனிகோட், இயல்பாக்கம் இல்லை
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · தவிர்த்த வளங்கள்: {0}

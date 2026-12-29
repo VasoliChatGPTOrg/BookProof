@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	ยกเลิกการทดลองเรียกใช้
+AutomationText.AutomationChooseStage	เลือกขั้นตอนของแผนก่อน
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	มีบรรทัดที่เปลี่ยนอีก {0} บรรทัดที่ไม่ได้แสดง
+AutomationText.AutomationNewStage	ขั้นตอนใหม่
+AutomationText.AutomationNotRunning	ไม่มีการทดลองเรียกใช้ที่กำลังทำงาน
+AutomationText.AutomationStageCannotMove	ย้ายขั้นตอนไปไกลกว่านี้ไม่ได้
 AutomationText.AutomationStageKeepRules	ใช้ในขั้นตอน
 AutomationText.CssChangeAccepted	ยอมรับแล้ว · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	ปฏิเสธแล้ว · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	ค้นหา…
 NavigationText.FindCurrentDocument	เอกสารปัจจุบัน
 NavigationText.FindMatchBlockSuffix	 · บล็อก {0} ข้อความ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	ยังไม่มีการค้นหาที่บันทึกไว้
 NavigationText.FindOptions	ตัวเลือกการค้นหา
 NavigationText.FindOptionsHelp	การจับคู่ตามตัวอักษรจะคงอักขระ Unicode ทุกตัวตามจริง “ทั้งคำ” ถือว่าตัวอักษร เครื่องหมาย ตัวเลข Unicode และขีดล่างเป็นอักขระของคำ regex ใช้การจับคู่ UTF-16 ของ .NET ที่ไม่ขึ้นกับวัฒนธรรม โดยมีจุดยึดแบบหลายบรรทัด จุดไม่จับคู่การขึ้นบรรทัดใหม่โดยปริยาย และหมดเวลาใน {0} มิลลิวินาที ไม่มีการตัดเครื่องหมายกำกับอักษรหรือการปรับให้เป็นมาตรฐาน “การเปลี่ยนแปลง” ใช้ตัวกรองข้อความตัดตอนของตัวเองซึ่งไม่คำนึงถึงตัวพิมพ์ใหญ่-เล็ก
 NavigationText.FindRawResultMode	ซอร์สดิบรวมฉบับร่าง · เปิดมุมมองโค้ด
 NavigationText.FindRawSource	ซอร์สดิบ
+NavigationText.FindRemoveSavedSearch	เอาการค้นหาที่บันทึกไว้ออก
 NavigationText.FindRenderedResultMode	ข้อความที่แสดงผลสำหรับพิสูจน์อักษรจากซอร์ส/ฉบับร่างที่ถูกต้อง · เปิดตัวแก้ไขที่ใช้งานอยู่ (ช่วงในโค้ดอาจมีมาร์กอัป)
 NavigationText.FindRenderedText	ข้อความที่แสดงผล
 NavigationText.FindResults	ผลการค้นหา
 NavigationText.FindResultsStatus	{0} · ผลลัพธ์ {1}{2} รายการ · {3}
 NavigationText.FindRevisionEpub	EPUB ฉบับแก้ไข
+NavigationText.FindSaveSearch	บันทึกการค้นหานี้
+NavigationText.FindSavedSearches	การค้นหาที่บันทึกไว้
+NavigationText.FindSearchAlreadySaved	บันทึกการค้นหานี้ไว้แล้ว
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode ไม่ปรับให้เป็นมาตรฐาน
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ข้ามทรัพยากร {0} รายการ

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Próbafuttatás megszakítása
+AutomationText.AutomationChooseStage	Először válasszon ki egy fázist a tervből.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	További {0} módosult sor nem látható.
+AutomationText.AutomationNewStage	Új fázis
+AutomationText.AutomationNotRunning	Nincs folyamatban próbafuttatás.
+AutomationText.AutomationStageCannotMove	A fázis nem mozgatható tovább.
 AutomationText.AutomationStageKeepRules	Használat a fázisban
 AutomationText.CssChangeAccepted	Elfogadva · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Elutasítva · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Keresés…
 NavigationText.FindCurrentDocument	Aktuális dokumentum
 NavigationText.FindMatchBlockSuffix	 · {0}. blokk, {1}. szöveg
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Még nincs mentett keresés.
 NavigationText.FindOptions	Keresési beállítások
 NavigationText.FindOptionsHelp	A szó szerinti keresés pontosan megőrzi a Unicode-karaktereket. Az Egész szó a Unicode-betűket, jeleket, számokat és az aláhúzásjelet tekinti szókarakternek. A regex kultúrafüggetlen, UTF-16 alapú .NET-illesztést használ többsoros horgonyokkal, a pont alapesetben nem illeszkedik sortörésre, az időkorlát {0} ms. Az ékezetek nem törlődnek, és nincs normalizálás. A Változások saját, a kis- és nagybetűket nem megkülönböztető kivonatszűrőt használ.
 NavigationText.FindRawResultMode	nyers forrás a piszkozatokkal együtt · a Kód nézetet nyitja meg
 NavigationText.FindRawSource	Nyers forrás
+NavigationText.FindRemoveSavedSearch	Mentett keresés eltávolítása
 NavigationText.FindRenderedResultMode	megjelenített korrektúraszöveg az érvényes forrásokból/piszkozatokból · az aktív szerkesztőt nyitja meg (a kód tartománya jelöléseket is tartalmazhat)
 NavigationText.FindRenderedText	Megjelenített szöveg
 NavigationText.FindResults	Keresési találatok
 NavigationText.FindResultsStatus	{0} · {1}{2} találat · {3}
 NavigationText.FindRevisionEpub	EPUB-revízió
+NavigationText.FindSaveSearch	Keresés elmentése
+NavigationText.FindSavedSearches	Mentett keresések
+NavigationText.FindSearchAlreadySaved	Ez a keresés már el van mentve.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, normalizálás nélkül
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} kihagyott erőforrás

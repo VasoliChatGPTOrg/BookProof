@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	ཚོད་ལྟ་བཤོལ
+AutomationText.AutomationChooseStage	ཐོག་མར་འཆར་གཞིའི་རིམ་པ་གཅིག་འདོམས་ཤིག།
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	བསྒྱུར་བའི་ཕྲེང་གཞན {0} མ་བསྟན་ཏོ།
+AutomationText.AutomationNewStage	རིམ་པ་གསར་པ
+AutomationText.AutomationNotRunning	ཚོད་ལྟ་སྐུལ་བཞིན་པ་མེད་དོ།
+AutomationText.AutomationStageCannotMove	རིམ་པ་དེ་ལས་སྤོ་མི་ནུས་སོ།
 AutomationText.AutomationStageKeepRules	རིམ་པར་སྤྱད
 AutomationText.CssChangeAccepted	བླངས་པ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	སྤངས་པ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	བཙལ…
 NavigationText.FindCurrentDocument	ད་ལྟའི་ཡིག་ཚགས
 NavigationText.FindMatchBlockSuffix	 · དུམ་བུ {0}, ཡི་གེ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	བཞག་པའི་འཚོལ་བ་ད་དུང་མེད་དོ།
 NavigationText.FindOptions	འཚོལ་བའི་གདམ་ཁ
 NavigationText.FindOptionsHelp	ཇི་བཞིན་བསྟུན་པས Unicode ཡིག་འབྲུ་ཇི་ལྟ་བ་བཞིན་འཛིན་ནོ། ཚིག་ཧྲིལ་པོས Unicode ཡི་གེ་དང་རྟགས་དང་གྲངས་དང་འོག་ཐིག་ཚིག་གི་ཡིག་འབྲུར་རྩིའོ། རིས་དཔེའི་བརྗོད་ཚིག་གིས་སྐད་ལ་མི་བརྟེན་པའི .NET UTF-16 བསྟུན་ཚུལ་བཀོལ་ཏེ་ཕྲེང་མང་གི་མཚམས་རྟགས་ཡོད་ཅིང་ཚེག་གིས་ཕྲེང་མཚམས་རང་འགྲུབ་ཏུ་མི་བརྒལ་ལོ། དུས་ཀྱི་ཚད་མཐའ་ནི {0} ms ཡིན་ནོ། ཡིག་རྟགས་མི་འབྱིན་ཞིང་ཚད་གཅིག་ཏུ་མི་སྒྲིག་གོ། འགྱུར་བས་རང་གི་དུམ་ཚིག་འཚག་བྱེད་བཀོལ་ཏེ་ཡིག་ཆེན་ཡིག་ཆུང་མི་འབྱེད་དོ།
 NavigationText.FindRawResultMode	རྗེན་པའི་གཞི་ཡིག་ཟིན་བྲིས་དང་བཅས་པ · བརྡ་ཡིག་འབྱེད
 NavigationText.FindRawSource	རྗེན་པའི་གཞི་ཡིག
+NavigationText.FindRemoveSavedSearch	བཞག་པའི་འཚོལ་བ་དབྱུང
 NavigationText.FindRenderedResultMode	རུང་བའི་གཞི་ཡིག་དང་ཟིན་བྲིས་ལས་བྱུང་བའི་མངོན་པའི་ཞུ་དག་ཡི་གེ · འཇུག་བཞིན་པའི་བཅོས་ངོས་འབྱེད (བརྡ་ཡིག་གི་ཁྱོན་ལ་བྱང་བུའི་བཀོད་པ་འདུ་སྲིད)
 NavigationText.FindRenderedText	མངོན་པའི་ཡི་གེ
 NavigationText.FindResults	འཚོལ་བའི་འབྲས་བུ
 NavigationText.FindResultsStatus	{0} · འབྲས་བུ {1}{2} · {3}
 NavigationText.FindRevisionEpub	ཞུས་དཔེའི EPUB
+NavigationText.FindSaveSearch	འཚོལ་བ་འདི་གཞག
+NavigationText.FindSavedSearches	བཞག་པའི་འཚོལ་བ
+NavigationText.FindSearchAlreadySaved	འཚོལ་བ་འདི་བཞག་ཟིན་ཏོ།
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ཚད་གཅིག་ཏུ་མ་བསྒྲིགས
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · བརྒལ་བའི་རྒྱུ་ཆ {0}

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	परिक्खापओअं णिवारेह
+AutomationText.AutomationChooseStage	पढमं जोअणाए सोवाणं वरेह.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	अण्णाओ परिवत्तिआओ पंतीओ ण दंसिज्जंति: {0}.
+AutomationText.AutomationNewStage	णवं सोवाणं
+AutomationText.AutomationNotRunning	को वि परिक्खापओओ ण पवत्तइ.
+AutomationText.AutomationStageCannotMove	सोवाणं तओ परं णेउं ण सक्कं.
 AutomationText.AutomationStageKeepRules	सोवाणे पउंजेह
 AutomationText.CssChangeAccepted	पडिच्छिअं · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	पडिसिद्धं · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	ढंढोलेह…
 NavigationText.FindCurrentDocument	संपइओ लेहो
 NavigationText.FindMatchBlockSuffix	 · पिंडो {0}, पाढो {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	रक्खिआइं गवेसणाइं अज्ज वि णत्थि.
 NavigationText.FindOptions	ढंढोलणस्स विअप्पा
 NavigationText.FindOptionsHelp	जहक्खरं संवाओ Unicode-अक्खराइं सम्मं रक्खइ. सअलो सद्दो Unicode-अक्खराइं, चिंधाइं, अंके हेट्ठरेहं च सद्दक्खराइं गणेइ. णिअमिअसुत्तं संकिइणिरवेक्खं .NET UTF-16-संवाअं पउंजइ: बहुपंतीसु आइअंतचिंधाइं, बिंदू पंतिभंगं ण गेण्हइ, कालमेरा {0} ms. मत्ताचिंधाइं ण अवणिज्जंति, समीकरणं च ण होइ. “परिवत्तणाइं” णिअअं गालणं पउंजइ, जं गुरुलहुभेअं ण गणेइ.
 NavigationText.FindRawResultMode	उग्गमपाढो पंडुलेहेहिं सह · संकेअं उग्घाडेइ
 NavigationText.FindRawSource	उग्गमपाढो
+NavigationText.FindRemoveSavedSearch	रक्खिअं गवेसणं अवणेह
 NavigationText.FindRenderedResultMode	पमाणिआणं उग्गमाणं पंडुलेहाणं च दंसिओ सोहणपाढो · संपइअं संपाअअं उग्घाडेइ (संकेअस्स पसरे लंछणाइं होउं तीरंति)
 NavigationText.FindRenderedText	दंसिअपाढो
 NavigationText.FindResults	ढंढोलणस्स फलाइं
 NavigationText.FindResultsStatus	{0} · फलाइं: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB-संसोहणं
+NavigationText.FindSaveSearch	इमं गवेसणं रक्खेह
+NavigationText.FindSavedSearches	रक्खिआइं गवेसणाइं
+NavigationText.FindSearchAlreadySaved	इमं गवेसणं पुव्वं चिअ रक्खिअं.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, समीकरणेण विणा
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · लंघिआइं साहणाइं: {0}

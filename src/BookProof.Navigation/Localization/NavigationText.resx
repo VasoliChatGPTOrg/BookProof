@@ -527,4 +527,19 @@
   <data name="SearchLoadedBooks" xml:space="preserve">
     <value>loaded books</value>
   </data>
+  <data name="FindSaveSearch" xml:space="preserve">
+    <value>Save this search</value>
+  </data>
+  <data name="FindSavedSearches" xml:space="preserve">
+    <value>Saved searches</value>
+  </data>
+  <data name="FindSearchAlreadySaved" xml:space="preserve">
+    <value>This search is already saved.</value>
+  </data>
+  <data name="FindNoSavedSearches" xml:space="preserve">
+    <value>There are no saved searches yet.</value>
+  </data>
+  <data name="FindRemoveSavedSearch" xml:space="preserve">
+    <value>Remove saved search</value>
+  </data>
 </root>

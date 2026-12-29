@@ -691,4 +691,19 @@
   <data name="AutomationNoStageChosen" xml:space="preserve">
     <value>Изаберите бар једну фазу која је покренута.</value>
   </data>
+  <data name="AutomationNewStage" xml:space="preserve">
+    <value>Нова фаза</value>
+  </data>
+  <data name="AutomationCancelRun" xml:space="preserve">
+    <value>Откажи пробно покретање</value>
+  </data>
+  <data name="AutomationNotRunning" xml:space="preserve">
+    <value>Пробно покретање није у току.</value>
+  </data>
+  <data name="AutomationChooseStage" xml:space="preserve">
+    <value>Прво изаберите фазу плана.</value>
+  </data>
+  <data name="AutomationStageCannotMove" xml:space="preserve">
+    <value>Фаза не може даље да се помери.</value>
+  </data>
 </root>

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Revocare rulare de probă
+AutomationText.AutomationChooseStage	Alegeți mai întâi o etapă a planului.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Alte linii modificate care nu sunt afișate: {0}.
+AutomationText.AutomationNewStage	Etapă nouă
+AutomationText.AutomationNotRunning	Nu este în curs nicio rulare de probă.
+AutomationText.AutomationStageCannotMove	Etapa nu mai poate fi mutată mai departe.
 AutomationText.AutomationStageKeepRules	Folosire în etapă
 AutomationText.CssChangeAccepted	Acceptată · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Respinsă · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Găsire…
 NavigationText.FindCurrentDocument	Documentul curent
 NavigationText.FindMatchBlockSuffix	 · blocul {0}, textul {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Nu există încă nicio căutare salvată.
 NavigationText.FindOptions	Opțiuni de găsire
 NavigationText.FindOptionsHelp	Potrivirea literală păstrează caracterele Unicode exacte. „Cuvânt întreg” consideră drept caractere de cuvânt literele, semnele și cifrele Unicode și liniuța de subliniere. Regex folosește potrivirea .NET UTF-16 independentă de cultură, cu ancore pe mai multe linii, fără modul implicit în care punctul include sfârșitul de linie, și cu o limită de timp de {0} ms. Nu se elimină accente și nu se face normalizare. „Modificări” folosește propriul filtru de fragmente, care ignoră diferența dintre literele mari și mici.
 NavigationText.FindRawResultMode	sursă brută, inclusiv ciornele · deschide „Cod”
 NavigationText.FindRawSource	Sursă brută
+NavigationText.FindRemoveSavedSearch	Eliminare căutare salvată
 NavigationText.FindRenderedResultMode	text redat pentru corectură din surse/ciorne valide · deschide editorul activ (intervalul din „Cod” poate include marcaj)
 NavigationText.FindRenderedText	Text redat
 NavigationText.FindResults	Rezultatele căutării
 NavigationText.FindResultsStatus	{0} · {1}rezultate: {2} · {3}
 NavigationText.FindRevisionEpub	EPUB-ul reviziei
+NavigationText.FindSaveSearch	Salvare căutare curentă
+NavigationText.FindSavedSearches	Căutări salvate
+NavigationText.FindSearchAlreadySaved	Această căutare este deja salvată.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, fără normalizare
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · resurse omise: {0}

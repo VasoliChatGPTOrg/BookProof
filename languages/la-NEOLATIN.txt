@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Cancella experimentum
+AutomationText.AutomationChooseStage	Primum elige gradum propositi.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Lineae mutatae praeterea non ostensae: {0}.
+AutomationText.AutomationNewStage	Novus gradus
+AutomationText.AutomationNotRunning	Nullum experimentum peragitur.
+AutomationText.AutomationStageCannotMove	Gradus ultra moveri non potest.
 AutomationText.AutomationStageKeepRules	In gradu adhibe
 AutomationText.CssChangeAccepted	Recepta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Rejecta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Inveni…
 NavigationText.FindCurrentDocument	Documentum praesens
 NavigationText.FindMatchBlockSuffix	 · segmentum {0}, textus {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Nondum sunt investigationes servatae.
 NavigationText.FindOptions	Optiones inveniendi
 NavigationText.FindOptionsHelp	Congruentia ad literam ipsos characteres Unicode servat. Pro charactere vocis habentur literae, signa, numeri Unicode et lineola infima. Expressio regularis congruentia .NET UTF-16 ab omni consuetudine regionali libera utitur, cum ancoris singularum linearum; punctum finem lineae non transit, et tempus {0} ms non exceditur. Accentus non tolluntur neque normalisatio fit. “Variantes” proprio filtro excerptorum utuntur, quod majusculas non distinguit.
 NavigationText.FindRawResultMode	fons crudus cum schedis · Formulas aperit
 NavigationText.FindRawSource	Fons crudus
+NavigationText.FindRemoveSavedSearch	Tolle investigationem servatam
 NavigationText.FindRenderedResultMode	textus ostensus ad correcturam ex fontibus et schedis validis · editorem activum aperit (intervallum in Formulis notationem continere potest)
 NavigationText.FindRenderedText	Textus ostensus
 NavigationText.FindResults	Inventa
 NavigationText.FindResultsStatus	{0} · inventa: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB Recensionis
+NavigationText.FindSaveSearch	Serva hanc investigationem
+NavigationText.FindSavedSearches	Investigationes servatae
+NavigationText.FindSearchAlreadySaved	Haec investigatio iam servata est.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, sine normalisatione
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · subsidia praeterita: {0}

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	إلغاء التشغيل التجريبي
+AutomationText.AutomationChooseStage	اختر أولًا مرحلة من الخطة.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	أسطر متغيرة أخرى غير معروضة: ⁨{0}⁩.
+AutomationText.AutomationNewStage	مرحلة جديدة
+AutomationText.AutomationNotRunning	لا يوجد تشغيل تجريبي قيد التنفيذ.
+AutomationText.AutomationStageCannotMove	لا يمكن نقل المرحلة أبعد من ذلك.
 AutomationText.AutomationStageKeepRules	استخدام في المرحلة
 AutomationText.CssChangeAccepted	مقبول · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	مرفوض · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	بحث…
 NavigationText.FindCurrentDocument	المستند الحالي
 NavigationText.FindMatchBlockSuffix	 · الكتلة ⁨{0}⁩، النص ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	لا توجد عمليات بحث محفوظة بعد.
 NavigationText.FindOptions	خيارات البحث
 NavigationText.FindOptionsHelp	تحافظ المطابقة الحرفية على أحرف Unicode كما هي. تعد «كلمة كاملة» أحرف Unicode وعلاماته وأرقامه والشرطة السفلية أحرف كلمات. يستخدم التعبير النمطي مطابقة .NET UTF-16 المستقلة عن الثقافة مع مراسٍ متعددة الأسطر، ودون أن تطابق النقطة نهاية السطر ضمنًا، وبمهلة قدرها ⁨{0}⁩ ms. لا تُزال علامات التشكيل ولا يُجرى أي توحيد. يستخدم «التغييرات» عامل تصفية خاصًا به للمقتطفات يتجاهل حالة الأحرف.
 NavigationText.FindRawResultMode	المصدر الخام مع المسودات · يفتح الشيفرة
 NavigationText.FindRawSource	المصدر الخام
+NavigationText.FindRemoveSavedSearch	إزالة البحث المحفوظ
 NavigationText.FindRenderedResultMode	النص المعروض للتدقيق من المصادر والمسودات الصالحة · يفتح المحرر النشط (قد يتضمن نطاق الشيفرة ترميزًا)
 NavigationText.FindRenderedText	النص المعروض
 NavigationText.FindResults	نتائج البحث
 NavigationText.FindResultsStatus	⁨{0}⁩ · النتائج: ⁨{1}⁩⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	ملف EPUB المنقح
+NavigationText.FindSaveSearch	حفظ هذا البحث
+NavigationText.FindSavedSearches	عمليات البحث المحفوظة
+NavigationText.FindSearchAlreadySaved	هذا البحث محفوظ بالفعل.
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · Unicode، بلا توحيد
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · الموارد المتخطاة: ⁨{0}⁩

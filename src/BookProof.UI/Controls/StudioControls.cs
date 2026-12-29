@@ -265,6 +265,8 @@ public static class StudioControls
     {
         if ( menu.IsOpen )
             return;
+        // Another menu still open here gives its place back first, or it would take the place of this one as it closes.
+        anchor.ContextMenu?.Close();
         var own = anchor.ContextMenu;
         anchor.ContextMenu = menu;
         menu.Closed += GiveBack;

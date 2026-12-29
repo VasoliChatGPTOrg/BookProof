@@ -527,4 +527,19 @@
   <data name="SearchLoadedBooks" xml:space="preserve">
     <value>učitane knjige</value>
   </data>
+  <data name="FindSaveSearch" xml:space="preserve">
+    <value>Sačuvaj ovu pretragu</value>
+  </data>
+  <data name="FindSavedSearches" xml:space="preserve">
+    <value>Sačuvane pretrage</value>
+  </data>
+  <data name="FindSearchAlreadySaved" xml:space="preserve">
+    <value>Ova pretraga je već sačuvana.</value>
+  </data>
+  <data name="FindNoSavedSearches" xml:space="preserve">
+    <value>Još nema sačuvanih pretraga.</value>
+  </data>
+  <data name="FindRemoveSavedSearch" xml:space="preserve">
+    <value>Ukloni sačuvanu pretragu</value>
+  </data>
 </root>

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Kanselahin ang dry run
+AutomationText.AutomationChooseStage	Pumili muna ng yugto ng plano.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Mga nabagong linyang hindi ipinapakita: {0}.
+AutomationText.AutomationNewStage	Bagong yugto
+AutomationText.AutomationNotRunning	Walang tumatakbong dry run.
+AutomationText.AutomationStageCannotMove	Hindi na maililipat pa ang yugto.
 AutomationText.AutomationStageKeepRules	Gamitin sa yugto
 AutomationText.CssChangeAccepted	Tinanggap · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Tinanggihan · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Hanapin…
 NavigationText.FindCurrentDocument	Kasalukuyang dokumento
 NavigationText.FindMatchBlockSuffix	 · block {0}, teksto {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Wala pang na-save na paghahanap.
 NavigationText.FindOptions	Mga opsyon sa paghahanap
 NavigationText.FindOptionsHelp	Pinapanatili ng literal na pagtutugma ang mga eksaktong karakter ng Unicode. Ginagamit ng Buong salita ang mga titik, marka, numero at underscore ng Unicode bilang mga karakter ng salita. Gumagamit ang Regex ng culture-invariant na .NET UTF-16 na pagtutugma na may mga multiline anchor, walang implicit na single-line dot, at may timeout na {0} ms. Walang pag-aalis ng tuldik o normalisasyong isinasagawa. Gumagamit ang Mga pagbabago ng sarili nitong filter ng excerpt na hindi tumitingin sa laki ng titik.
 NavigationText.FindRawResultMode	raw source kasama ang mga draft · nagbubukas ng Code
 NavigationText.FindRawSource	Raw source
+NavigationText.FindRemoveSavedSearch	Alisin ang na-save na paghahanap
 NavigationText.FindRenderedResultMode	na-render na teksto para sa pag-proofread mula sa mga valid na source/draft · nagbubukas ng aktibong editor (maaaring may kasamang markup ang range ng Code)
 NavigationText.FindRenderedText	Na-render na teksto
 NavigationText.FindResults	Mga resulta ng paghahanap
 NavigationText.FindResultsStatus	{0} · mga resulta: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Rebisyong EPUB
+NavigationText.FindSaveSearch	I-save ang paghahanap na ito
+NavigationText.FindSavedSearches	Mga na-save na paghahanap
+NavigationText.FindSearchAlreadySaved	Na-save na ang paghahanap na ito.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, walang normalisasyon
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · mga nilaktawang resource: {0}

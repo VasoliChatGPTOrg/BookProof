@@ -63,7 +63,7 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
             Tag = command.Id,
             Content = Column( Glyph( command.Icon ), Text( command.Label ) ),
             Flyout = menu,
-            Classes = { StudioClasses.RibbonLarge, StudioClasses.PrintMenu }
+            Classes = { StudioClasses.RibbonLarge }
         };
         button.Click += ( _, _ ) => menu.ShowAt( button );
         track( command.Id, button );

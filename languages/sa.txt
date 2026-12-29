@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	परीक्षणचालनं निवर्त्यताम्
+AutomationText.AutomationChooseStage	प्रथमं योजनायाः सोपानं चीयताम्।
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	अदर्शितानाम् अन्यासां परिवर्तितपङ्क्तीनां सङ्ख्या: {0}।
+AutomationText.AutomationNewStage	नवं सोपानम्
+AutomationText.AutomationNotRunning	किमपि परीक्षणचालनं न प्रवर्तते।
+AutomationText.AutomationStageCannotMove	सोपानम् इतः परं नेतुं न शक्यते।
 AutomationText.AutomationStageKeepRules	सोपाने उपयुज्यताम्
 AutomationText.CssChangeAccepted	स्वीकृतम् · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	निराकृतम् · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	अन्विष्यताम्…
 NavigationText.FindCurrentDocument	वर्तमानः प्रलेखः
 NavigationText.FindMatchBlockSuffix	 · खण्डः {0}, पाठः {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	रक्षितानि गवेषणानि अद्यापि न सन्ति।
 NavigationText.FindOptions	अन्वेषणविकल्पाः
 NavigationText.FindOptionsHelp	यथाक्षरसङ्गतिः Unicode-अक्षराणि यथावत् रक्षति। पूर्णशब्दाय Unicode-वर्णाः, उपचिह्नानि, अङ्काः अधोरेखाचिह्नं च शब्दाक्षराणि गण्यन्ते। नियमितव्यञ्जकेषु संस्कृतिनिरपेक्षा .NET UTF-16-सङ्गतिः प्रयुज्यते; स्थिरबिन्दवः बहुपङ्क्तिकाः, बिन्दुः पङ्क्तिभङ्गं न गृह्णाति, कालसीमा च {0} ms। उपचिह्नानि नापनीयन्ते, समरूपीकरणं च न क्रियते। “परिवर्तनानि” इत्यस्य स्वकीयम् उद्धृतांशगालकं बृहल्लघ्वक्षरभेदं न गणयति।
 NavigationText.FindRawResultMode	पाण्डुलेखसहितः अपरिष्कृताकरः · सङ्केतदृश्यम् उद्घाटयति
 NavigationText.FindRawSource	अपरिष्कृताकरः
+NavigationText.FindRemoveSavedSearch	रक्षितं गवेषणम् अपनीयताम्
 NavigationText.FindRenderedResultMode	मान्येभ्यः आकरेभ्यः पाण्डुलेखेभ्यश्च प्रदर्शितः शोधनीयपाठः · सक्रियं सम्पादित्रम् उद्घाटयति (सङ्केतव्याप्तौ अङ्कनमपि भवेत्)
 NavigationText.FindRenderedText	प्रदर्शितपाठः
 NavigationText.FindResults	अन्वेषणफलानि
 NavigationText.FindResultsStatus	{0} · फलसङ्ख्या: {1}{2} · {3}
 NavigationText.FindRevisionEpub	शोधित-EPUB
+NavigationText.FindSaveSearch	इदं गवेषणं रक्ष्यताम्
+NavigationText.FindSavedSearches	रक्षितानि गवेषणानि
+NavigationText.FindSearchAlreadySaved	इदं गवेषणं पूर्वमेव रक्षितम्।
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, समरूपीकरणं विना
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · लङ्घितग्रन्थाङ्गसङ्ख्या: {0}

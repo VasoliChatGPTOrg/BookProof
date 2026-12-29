@@ -1,6 +1,7 @@
 {
   "src/BookProof.App/Studio/Automation/StudioWindow.AutomationPanel.cs": [
-    "RegisterAutomationCommands -> commands.Register(_commandRouter)"
+    "RegisterAutomationCommands -> commands.Register(_commandRouter)",
+    "RegisterAutomationCommands -> stages.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs": [
     "RegisterDocumentTabCommands -> commands.Register(_commandRouter)"
@@ -235,6 +236,10 @@
     "Register -> router.Register(Export)",
     "Register -> router.Register(Import)",
     "Register -> router.Register(Report)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Automation/AutomationStageCommands.cs": [
+    "Register -> foreach command in Definitions router.Register(command.Id)",
     "Register -> router.RegisterGroup(lambda)"
   ],
   "src/BookProof.Automation/Preparation/PreparationReviews.cs": [
@@ -479,8 +484,14 @@
     "Register -> router.RegisterContentGroup(lambda)",
     "Register -> router.RegisterGroup(lambda)"
   ],
+  "src/BookProof.Navigation/KeptSearchCommands.cs": [
+    "Register -> router.Register(Keep)",
+    "Register -> router.Register(Kept)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
   "src/BookProof.Navigation/Panels/Find/FindPanelController.cs": [
-    "Register -> commands.Register(router)"
+    "Register -> commands.Register(router)",
+    "Register -> kept.Register(router)"
   ],
   "src/BookProof.Navigation/Panels/Search/SearchEverywhereWorkflow.cs": [
     "Register -> router.Register(SearchShortcuts.Commands)",

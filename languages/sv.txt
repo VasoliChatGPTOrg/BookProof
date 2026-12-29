@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Avbryt testkörningen
+AutomationText.AutomationChooseStage	Välj först en etapp i planen.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Ändrade rader som inte visas: {0}.
+AutomationText.AutomationNewStage	Ny etapp
+AutomationText.AutomationNotRunning	Ingen testkörning pågår.
+AutomationText.AutomationStageCannotMove	Etappen kan inte flyttas längre.
 AutomationText.AutomationStageKeepRules	Använd i etappen
 AutomationText.CssChangeAccepted	Accepterad · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Avvisad · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Sök…
 NavigationText.FindCurrentDocument	Aktuellt dokument
 NavigationText.FindMatchBlockSuffix	 · block {0}, text {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Det finns inga sparade sökningar än.
 NavigationText.FindOptions	Sökalternativ
 NavigationText.FindOptionsHelp	Exakt matchning bevarar exakta Unicode-tecken. Hela ord räknar Unicode-bokstäver, diakritiska tecken, siffror och understreck som ordtecken. Regex använder kulturoberoende UTF-16-matchning i .NET med flerradiga ankare, utan implicit enradig punkt och med en tidsgräns på {0} ms. Accenter tas inte bort och ingen normalisering görs. Ändringar använder ett eget utdragsfilter som inte skiljer mellan gemener och versaler.
 NavigationText.FindRawResultMode	rå källkod med utkast · öppnar Kod
 NavigationText.FindRawSource	Rå källkod
+NavigationText.FindRemoveSavedSearch	Ta bort sparad sökning
 NavigationText.FindRenderedResultMode	återgiven korrekturtext från giltiga källor/utkast · öppnar aktiv redigerare (området i Kod kan innehålla märkning)
 NavigationText.FindRenderedText	Återgiven text
 NavigationText.FindResults	Sökresultat
 NavigationText.FindResultsStatus	{0} · träffar: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Revisionens EPUB
+NavigationText.FindSaveSearch	Spara den här sökningen
+NavigationText.FindSavedSearches	Sparade sökningar
+NavigationText.FindSearchAlreadySaved	Den här sökningen är redan sparad.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ingen normalisering
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · överhoppade resurser: {0}

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Batalkan simulasi
+AutomationText.AutomationChooseStage	Pilih dahulu satu tahap dari rencana.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	{0} baris berubah lainnya tidak ditampilkan.
+AutomationText.AutomationNewStage	Tahap baru
+AutomationText.AutomationNotRunning	Tidak ada simulasi yang sedang berjalan.
+AutomationText.AutomationStageCannotMove	Tahap ini tidak dapat dipindahkan lebih jauh.
 AutomationText.AutomationStageKeepRules	Gunakan di tahap
 AutomationText.CssChangeAccepted	Diterima · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Ditolak · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Temukan…
 NavigationText.FindCurrentDocument	Dokumen saat ini
 NavigationText.FindMatchBlockSuffix	 · blok {0}, teks {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Belum ada pencarian tersimpan.
 NavigationText.FindOptions	Opsi pencarian
 NavigationText.FindOptionsHelp	Pencocokan literal mempertahankan karakter Unicode secara persis. Kata utuh menganggap huruf, tanda, angka, dan garis bawah Unicode sebagai karakter kata. Regex memakai pencocokan UTF-16 .NET yang tidak bergantung pada budaya dengan jangkar multibaris, titik yang tidak otomatis mencocokkan ganti baris, dan batas waktu {0} ms. Aksen tidak dihapus dan normalisasi tidak dilakukan. Perubahan memakai filter cuplikannya sendiri yang mengabaikan kapitalisasi.
 NavigationText.FindRawResultMode	sumber mentah termasuk draf · membuka Kode
 NavigationText.FindRawSource	Sumber mentah
+NavigationText.FindRemoveSavedSearch	Hapus pencarian tersimpan
 NavigationText.FindRenderedResultMode	teks koreksi hasil render dari sumber/draf yang valid · membuka editor aktif (rentang Kode dapat memuat markup)
 NavigationText.FindRenderedText	Teks hasil render
 NavigationText.FindResults	Hasil pencarian
 NavigationText.FindResultsStatus	{0} · {1}{2} hasil · {3}
 NavigationText.FindRevisionEpub	EPUB revisi
+NavigationText.FindSaveSearch	Simpan pencarian ini
+NavigationText.FindSavedSearches	Pencarian tersimpan
+NavigationText.FindSearchAlreadySaved	Pencarian ini sudah disimpan.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, tanpa normalisasi
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} sumber daya dilewati

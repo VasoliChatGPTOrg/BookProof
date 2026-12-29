@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Отменить пробный запуск
+AutomationText.AutomationChooseStage	Сначала выберите этап плана.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Не показано измененных строк: {0}.
+AutomationText.AutomationNewStage	Новый этап
+AutomationText.AutomationNotRunning	Пробный запуск не выполняется.
+AutomationText.AutomationStageCannotMove	Этап нельзя переместить дальше.
 AutomationText.AutomationStageKeepRules	Использовать в этапе
 AutomationText.CssChangeAccepted	Принято · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Отклонено · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Найти…
 NavigationText.FindCurrentDocument	Текущий документ
 NavigationText.FindMatchBlockSuffix	 · блок {0}, текст {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Сохраненных поисков пока нет.
 NavigationText.FindOptions	Параметры поиска
 NavigationText.FindOptionsHelp	Буквальный поиск точно учитывает символы Юникода. При поиске целых слов символами слова считаются буквы, диакритические знаки, цифры Юникода и знак подчеркивания. Регулярные выражения .NET работают с UTF-16 без учета языковых правил, с многострочными якорями, без неявного однострочного режима для точки и с временем ожидания {0} мс. Диакритические знаки не удаляются, нормализация не выполняется. Для изменений действует собственный фильтр фрагментов без учета регистра.
 NavigationText.FindRawResultMode	исходный код с черновиками · открывается в виде «Код»
 NavigationText.FindRawSource	Исходный код
+NavigationText.FindRemoveSavedSearch	Удалить сохраненный поиск
 NavigationText.FindRenderedResultMode	отображаемый текст для корректуры из правильных источников и черновиков · открывается в активном редакторе (диапазон кода может включать разметку)
 NavigationText.FindRenderedText	Отображаемый текст
 NavigationText.FindResults	Результаты поиска
 NavigationText.FindResultsStatus	{0} · результатов: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB редакции
+NavigationText.FindSaveSearch	Сохранить этот поиск
+NavigationText.FindSavedSearches	Сохраненные поиски
+NavigationText.FindSearchAlreadySaved	Этот поиск уже сохранен.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Юникод, без нормализации
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · пропущено ресурсов: {0}

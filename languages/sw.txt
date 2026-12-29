@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Ghairi jaribio
+AutomationText.AutomationChooseStage	Kwanza chagua awamu ya mpango.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Mistari mingine iliyobadilika ambayo haionyeshwi: {0}.
+AutomationText.AutomationNewStage	Awamu mpya
+AutomationText.AutomationNotRunning	Hakuna jaribio linaloendeshwa.
+AutomationText.AutomationStageCannotMove	Awamu haiwezi kusogezwa zaidi.
 AutomationText.AutomationStageKeepRules	Tumia katika awamu
 AutomationText.CssChangeAccepted	Limekubaliwa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Limekataliwa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Tafuta…
 NavigationText.FindCurrentDocument	Hati ya sasa
 NavigationText.FindMatchBlockSuffix	 · bloku {0}, maandishi {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Bado hakuna utafutaji uliohifadhiwa.
 NavigationText.FindOptions	Chaguo za utafutaji
 NavigationText.FindOptionsHelp	Ulinganifu halisi huzingatia herufi kamili za Unicode. Neno zima huchukulia herufi, alama, nambari na mstari chini za Unicode kuwa herufi za neno. Regex hutumia ulinganifu wa .NET wa UTF-16 usiotegemea utamaduni, wenye nanga za mistari mingi, ambamo nukta hailingani na mstari mpya, na wenye kikomo cha muda cha ms {0}. Hakuna uondoaji wa alama za herufi wala usanifishaji unaofanywa. Mabadiliko hutumia kichujio chake cha dondoo kisichozingatia herufi kubwa/ndogo.
 NavigationText.FindRawResultMode	chanzo ghafi pamoja na rasimu · hufungua Msimbo
 NavigationText.FindRawSource	Chanzo ghafi
+NavigationText.FindRemoveSavedSearch	Ondoa utafutaji uliohifadhiwa
 NavigationText.FindRenderedResultMode	maandishi ya usahihishaji yaliyoonyeshwa kutoka vyanzo/rasimu halali · hufungua kihariri kinachotumika (masafa ya Msimbo yanaweza kujumuisha msimbo wa tagi)
 NavigationText.FindRenderedText	Maandishi yaliyoonyeshwa
 NavigationText.FindResults	Matokeo ya utafutaji
 NavigationText.FindResultsStatus	{0} · matokeo: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB ya Marekebisho
+NavigationText.FindSaveSearch	Hifadhi utafutaji huu
+NavigationText.FindSavedSearches	Utafutaji uliohifadhiwa
+NavigationText.FindSearchAlreadySaved	Utafutaji huu umeshahifadhiwa.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, bila usanifishaji
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · rasilimali zilizorukwa: {0}
