@@ -1071,4 +1071,19 @@
   <data name="AssistantActivitySummary" xml:space="preserve">
     <value>Nedavni zahtevi za ovu knjigu — odobreno {0}, odbijeno {1}</value>
   </data>
+  <data name="Assistant" xml:space="preserve">
+    <value>Asistent</value>
+  </data>
+  <data name="AssistantConnect" xml:space="preserve">
+    <value>Poveži asistenta</value>
+  </data>
+  <data name="AssistantPermissions" xml:space="preserve">
+    <value>Dozvole asistenta</value>
+  </data>
+  <data name="AssistantActivity" xml:space="preserve">
+    <value>Aktivnost asistenta</value>
+  </data>
+  <data name="AssistantNotAvailable" xml:space="preserve">
+    <value>Ova verzija nema asistenta veštačke inteligencije. Ništa iz vaših knjiga se ne šalje.</value>
+  </data>
 </root>

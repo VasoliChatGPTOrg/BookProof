@@ -1071,4 +1071,19 @@
   <data name="AssistantActivitySummary" xml:space="preserve">
     <value>Recent requests for this book — granted {0}, denied {1}</value>
   </data>
+  <data name="Assistant" xml:space="preserve">
+    <value>Assistant</value>
+  </data>
+  <data name="AssistantConnect" xml:space="preserve">
+    <value>Connect AI</value>
+  </data>
+  <data name="AssistantPermissions" xml:space="preserve">
+    <value>AI permissions</value>
+  </data>
+  <data name="AssistantActivity" xml:space="preserve">
+    <value>AI activity</value>
+  </data>
+  <data name="AssistantNotAvailable" xml:space="preserve">
+    <value>This version has no AI assistant. Nothing from your books is sent.</value>
+  </data>
 </root>

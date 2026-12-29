@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Localization;
@@ -42,9 +43,15 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
     public const string TemplatePrefix = "workspace-template:";
     public const string CustomWorkspacePrefix = "workspace-custom:";
     public const string NamedLayoutPrefix = "layout-named:";
+    public const string ChooseCommand = "workspace-choose";
     private const int WorkspaceChoiceColumns = 2;
 
     private readonly TextBlock _workspaceName = ChromeText( "" );
+    private Action? _open;
+
+    /// <summary>The ribbon and command search open the same gallery as the header and Alt+W (#709).</summary>
+    public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration =>
+        router.Register( ChooseCommand, () => _open?.Invoke(), CommandExecutionMode.Picker );
 
     /// <summary>
     /// The header shows the active workspace beside its icon. Its panel lists every layout with
@@ -73,6 +80,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
             owner.AddHandler( InputElement.KeyDownEvent, OpenPicker, RoutingStrategies.Tunnel );
         };
         picker.DetachedFromVisualTree += ( _, _ ) => owner.RemoveHandler( InputElement.KeyDownEvent, OpenPicker );
+        _open = Open;
         Refresh();
         return picker;
 
@@ -82,11 +90,17 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
                 return;
 
             e.Handled = true;
+            Open();
+        }
+
+        void Open()
+        {
             if ( panel.IsOpen )
                 return;
 
+            // The clean screen hides the header, and the gallery still opens in the window.
             picker.Focus( NavigationMethod.Tab );
-            panel.ShowAt( picker );
+            panel.ShowAt( picker.IsEffectivelyVisible ? picker : owner );
         }
     }
 
