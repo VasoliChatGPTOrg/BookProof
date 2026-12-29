@@ -60,6 +60,13 @@ another name is listed with the control that does its work.
 | Workspace | Save workspace → Save current layout; New workspace, Duplicate and Delete → Customize and Manage workspaces; Reset draft → Reset layout; Export and Import preset → Export and Import workspace |
 | Table, Image, Footnote, Link, Source | None; they open for the selected object. Source also has a View group with word wrap, completion and formatting settings |
 
+## Buttons and fields
+
+- Buttons and toggles of dialogs and panels are outlined on the surface; a pressed, open or chosen one takes the selection. Unavailable
+  ones only fade. `ShellChecks.ButtonFrames` holds this in all six palettes and `ShellChecks.RibbonFocus` on the 27 pages.
+- The frame of a field stays darker than in the prototype, where it has a contrast of 2.0:1 with the surface. A field without a caption
+  inside is recognized by its frame, which therefore needs 3:1 (WCAG 2.2, 1.4.11).
+
 ## Not covered here
 
 - The assistant of the prototype is a simulation. No provider, consent or permission flow exists in the program.
