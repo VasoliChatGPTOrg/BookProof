@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ نص Unicode أصلًا؛ ترمي�
 PrintText.PrintEncodingNotDecodable	⁨{0}⁩ ماينفعش يتقري كـ ⁨{1}⁩؛ هيتطبع بالترميز اللي مكتوب فيه.
 PrintText.PrintFontEmbeddingNotAdjustable	البروفايل قافل تضمين الخطوط أو تضمين الحروف المستخدمة بس. الـ PDF برضه بيضمّن أجزاء من الخطوط اللي بيستخدمها.
 PrintText.PrintFontSizeScaleNotValid	سلم أحجام الخط لازم يكون فيه أحجام بالنقطة عددها ⁨{0}⁩، من الأصغر للأكبر. السلم الافتراضي هو اللي مستخدم.
-PrintText.PrintFootnoteNotPrinted	الحاشية “⁨{0}⁩” بتاعة ⁨{1}⁩ أطول من المساحة اللي تحت في الصفحة، والطباعة ماتقدرش تقسمها، علشان كده ناقصة من الطباعة. حط الحواشي ورا الفصل أو ورا الكتاب أو عند مصدرها.
+PrintText.PrintFootnoteNotPrinted	الحاشية “⁨{0}⁩” بتاعة ⁨{1}⁩ مش كاملة في الطباعة. حط الحواشي ورا الفصل أو ورا الكتاب أو عند مصدرها.
 PrintText.PrintFootnoteOnDifferentPage	الحاشية “⁨{0}⁩” في ⁨{1}⁩ اتطبعت في صفحة PDF رقم ⁨{2}⁩. أول إشارة ليها في صفحة PDF رقم ⁨{3}⁩.
 PrintText.PrintHyphenationNeedsTheBookLanguage	تقسيم الكلمات شغال، بس فيه نص لغته مش محددة. الكلمات دي بتتقسم بس في الأماكن اللي النص فيها شرط مخفية.
 PrintText.PrintHyphenationPatternsMissing	تقسيم الكلمات الأوتوماتيك ما لقاش أماكن للتقسيم في عينة كلمات اللغة ⁨{0}⁩.

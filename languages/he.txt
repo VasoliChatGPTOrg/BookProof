@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ הוא כבר טקסט Unicode; ק�
 PrintText.PrintEncodingNotDecodable	לא ניתן לקרוא את ⁨{0}⁩ בקידוד ⁨{1}⁩; הוא מודפס לפי הקידוד שהוא מצהיר עליו.
 PrintText.PrintFontEmbeddingNotAdjustable	הפרופיל מכבה את הטמעת הגופנים או את הצמצום לתת-קבוצות. ה-PDF עדיין מטמיע תת-קבוצות של הגופנים שבשימוש.
 PrintText.PrintFontSizeScaleNotValid	סולם גודלי הגופן חייב לכלול גדלים בנקודות, מהקטן לגדול, ומספרם ⁨{0}⁩. נעשה שימוש בסולם ברירת המחדל.
-PrintText.PrintFootnoteNotPrinted	הערת השוליים "⁨{0}⁩" של ⁨{1}⁩ גבוהה מהמקום שבתחתית העמוד, וההדפסה אינה יכולה לפצל אותה, ולכן היא חסרה בהדפסה. יש למקם את הערות השוליים אחרי הפרק, אחרי הספר או במקום ההפניה.
+PrintText.PrintFootnoteNotPrinted	הערת השוליים "⁨{0}⁩" של ⁨{1}⁩ אינה שלמה בהדפסה. יש למקם את הערות השוליים אחרי הפרק, אחרי הספר או במקום ההפניה.
 PrintText.PrintFootnoteOnDifferentPage	הערת השוליים "⁨{0}⁩" ב-⁨{1}⁩ הודפסה בעמוד PDF ⁨{2}⁩. ההפניה הראשונה אליה היא בעמוד PDF ⁨{3}⁩.
 PrintText.PrintHyphenationNeedsTheBookLanguage	המיקוף פועל, אך לחלק מהטקסט אין שפה מוצהרת. המילים האלה ממוקפות רק במקומות שבהם יש בטקסט מקפים רכים.
 PrintText.PrintHyphenationPatternsMissing	המיקוף האוטומטי לא מצא נקודות שבירה במילים שנדגמו עבור השפה ⁨{0}⁩.

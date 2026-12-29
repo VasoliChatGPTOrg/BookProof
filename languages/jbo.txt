@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	la'o gy. {0} .gy. ca'o me lo lerpoi pe la'o g
 PrintText.PrintEncodingNotDecodable	na ka'e tcidu la'o gy. {0} .gy. tai la'o gy. {1} .gy. .i lo datnyvei cu se prigau tai lo se cusku be ri
 PrintText.PrintFontEmbeddingNotAdjustable	lo javni selcmi cu tolcurmi lo nu setca lo lertai .a lo lertai pagbu .i ku'i la'o gy. PDF .gy. za'o vasru lo pagbu be lo se pilno lertai
 PrintText.PrintFontSizeScaleNotValid	.ei lo lertai nilbra porsi cu liste {0} nilbra .i lo gradu cu du la'o gy. pt .gy. .i lo traji cmalu cu pamoi .i lo fadni porsi cu se pilno
-PrintText.PrintFootnoteNotPrinted	lo cnita notci po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. cu clani zmadu lo cnita stuzi be lo papri .i lo prina na ka'e fendi lo notci .i ja'e bo ri na se prigau .i ko punji lo cnita notci lo trixe be lo ckupau .a lo trixe be lo cukta .a lo krasi be lo cnita notci
+PrintText.PrintFootnoteNotPrinted	lo cnita notci po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. na mulno lo ka se prina .i ko punji lo cnita notci lo trixe be lo ckupau .a lo trixe be lo cukta .a lo krasi be lo cnita notci
 PrintText.PrintFootnoteOnDifferentPage	lo cnita notci po'u la'o gy. {0} .gy. ne'i la'o gy. {1} .gy. pu se prigau fi lo {2} moi papri be la'o gy. PDF .gy. .i lo pamoi sitna be lo notci cu zvati lo {3} moi papri be la'o gy. PDF .gy.
 PrintText.PrintHyphenationNeedsTheBookLanguage	lo nu valsi fendi cu se curmi .i ku'i su'o lerpoi cu cusku no bangu .i lo valsi be lo lerpoi cu se fendi bu'u lo mipri vlajo'e po'o
 PrintText.PrintHyphenationPatternsMissing	lo zmiku nu valsi fendi pu facki fi no fendi stuzi ne'i lo se cipra valsi be fi la'o gy. {0} .gy.

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} es jam texto Unicode; le codification de 
 PrintText.PrintEncodingNotDecodable	{0} non pote esser legite como {1}; illo es imprimite secundo su proprie declaration.
 PrintText.PrintFontEmbeddingNotAdjustable	Le profilo disactiva le incorporation de typos o lor subinsimules. Le PDF incorpora totevia subinsimules del typos que illo usa.
 PrintText.PrintFontSizeScaleNotValid	Le scala de dimensiones de typo debe listar dimensiones in punctos, le minime primo; numero requirite: {0}. Le scala predefinite es usate.
-PrintText.PrintFootnoteNotPrinted	Le nota al pede “{0}” de {1} es plus alte que le pede de un pagina, que le impression non pote divider, dunque illo manca in le impression. Placia le notas al pede post le capitulo, post le libro o a lor loco original.
+PrintText.PrintFootnoteNotPrinted	Le nota al pede “{0}” de {1} non es complete in le impression. Placia le notas al pede post le capitulo, post le libro o a lor loco original.
 PrintText.PrintFootnoteOnDifferentPage	Le nota al pede “{0}” in {1} ha essite imprimite in le pagina PDF {2}. Su prime referentia es in le pagina PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Le division de parolas es active, ma un parte del texto non ha un lingua declarate. Ille parolas es dividite solmente ubi le texto contine tractos de union conditional.
 PrintText.PrintHyphenationPatternsMissing	Le division automatic ha trovate nulle punctos de division in le parolas examinate pro le lingua {0}.

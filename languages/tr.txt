@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} zaten Unicode metin; {1} girdi kodlaması
 PrintText.PrintEncodingNotDecodable	{0}, {1} olarak okunamıyor; kendi bildirdiği kodlamayla yazdırılır.
 PrintText.PrintFontEmbeddingNotAdjustable	Profil, yazı tipi gömmeyi veya alt kümelemeyi kapatıyor. PDF yine de kullandığı yazı tiplerinin alt kümelerini gömer.
 PrintText.PrintFontSizeScaleNotValid	Yazı tipi boyutu ölçeğinde, küçükten büyüğe punto olarak {0} boyut bulunmalıdır. Varsayılan ölçek kullanılıyor.
-PrintText.PrintFootnoteNotPrinted	{1} içindeki “{0}” dipnotu, sayfanın dipnot alanından uzun; yazdırmada bölünemediği için çıktıda yer almıyor. Dipnotları bölümün sonuna, kitabın sonuna veya geçtikleri yere koyun.
+PrintText.PrintFootnoteNotPrinted	{1} içindeki “{0}” dipnotu çıktıda eksiksiz yer almıyor. Dipnotları bölümün sonuna, kitabın sonuna veya geçtikleri yere koyun.
 PrintText.PrintFootnoteOnDifferentPage	{1} içindeki “{0}” dipnotu PDF sayfası {2} üzerinde yazdırıldı. İlk başvurusu PDF sayfası {3} üzerinde.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Heceleme açık, ancak metnin bir bölümünün dili bildirilmemiş. Bu sözcükler yalnızca metinde yumuşak tire bulunan yerlerden bölünür.
 PrintText.PrintHyphenationPatternsMissing	Otomatik heceleme, {0} dili için örneklenen sözcüklerde bölme noktası bulamadı.

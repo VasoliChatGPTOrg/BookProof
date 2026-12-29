@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} ist bereits Unicode-Text; die Eingabecodi
 PrintText.PrintEncodingNotDecodable	{0} kann nicht als {1} gelesen werden; der Druck verwendet die im Dokument deklarierte Codierung.
 PrintText.PrintFontEmbeddingNotAdjustable	Das Profil schaltet die Einbettung von Schriften oder die Bildung von Untergruppen aus. Das PDF bettet weiterhin Untergruppen der verwendeten Schriften ein.
 PrintText.PrintFontSizeScaleNotValid	Die Skala der Schriftgrößen muss {0} Größen in Punkt aufführen, die kleinste zuerst. Die Standardskala wird verwendet.
-PrintText.PrintFootnoteNotPrinted	Die Fußnote „{0}“ in {1} ist höher als der Fußbereich einer Seite, und der Druck kann sie nicht teilen; sie fehlt daher im Druck. Platzieren Sie die Fußnoten hinter dem Kapitel, hinter dem Buch oder an ihrer Quellstelle.
+PrintText.PrintFootnoteNotPrinted	Die Fußnote „{0}“ in {1} ist im Druck nicht vollständig. Platzieren Sie die Fußnoten hinter dem Kapitel, hinter dem Buch oder an ihrer Quellstelle.
 PrintText.PrintFootnoteOnDifferentPage	Die Fußnote „{0}“ in {1} wurde auf PDF-Seite {2} gedruckt. Der erste Verweis darauf steht auf PDF-Seite {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Die Silbentrennung ist eingeschaltet, aber für einen Teil des Textes ist keine Sprache deklariert. Diese Wörter werden nur dort getrennt, wo der Text bedingte Trennzeichen enthält.
 PrintText.PrintHyphenationPatternsMissing	Die automatische Silbentrennung hat in den Stichprobenwörtern für die Sprache {0} keine Trennstellen gefunden.

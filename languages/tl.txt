@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	Unicode na teksto na ang {0}; hindi inilapat 
 PrintText.PrintEncodingNotDecodable	Hindi mabasa ang {0} bilang {1}; ipini-print ito ayon sa sarili nitong deklarasyon.
 PrintText.PrintFontEmbeddingNotAdjustable	Ino-off ng profile ang pag-embed o pag-subset ng font. Nag-e-embed pa rin ang PDF ng mga subset ng mga font na ginagamit nito.
 PrintText.PrintFontSizeScaleNotValid	Dapat maglista ang scale ng laki ng font ng {0} laki sa point, mula sa pinakamaliit. Ginagamit ang default na scale.
-PrintText.PrintFootnoteNotPrinted	Mas mataas kaysa sa espasyo sa ibaba ng pahina ang talababang “{0}” ng {1}, at hindi ito mahahati ng print, kaya nawawala ito sa print. Ilagay ang mga talababa sa dulo ng kabanata, sa dulo ng aklat o sa source ng mga ito.
+PrintText.PrintFootnoteNotPrinted	Hindi kumpleto sa print ang talababang “{0}” ng {1}. Ilagay ang mga talababa sa dulo ng kabanata, sa dulo ng aklat o sa source ng mga ito.
 PrintText.PrintFootnoteOnDifferentPage	Na-print sa pahina ng PDF {2} ang talababang “{0}” sa {1}. Nasa pahina ng PDF {3} ang unang sanggunian nito.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Naka-on ang paggigitling, pero may tekstong walang idineklarang wika. Ginigitlingan lang ang mga salitang iyon kung saan may soft hyphen ang teksto.
 PrintText.PrintHyphenationPatternsMissing	Walang nahanap na lugar ng paghahati ang awtomatikong paggigitling sa mga sinubukang salita para sa wikang {0}.

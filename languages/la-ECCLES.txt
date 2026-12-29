@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} jam est textus Unicode; codificatio fonti
 PrintText.PrintEncodingNotDecodable	{0} ut {1} legi non potest; imprimitur sicut se ipsum declarat.
 PrintText.PrintFontEmbeddingNotAdjustable	Norma incorporationem typorum vel reductionem ad partes exstinguit. PDF tamen partes typorum incorporat, quibus utitur.
 PrintText.PrintFontSizeScaleNotValid	Scala magnitudinum typi magnitudines in punctis (pt), a minima incipiens, enumerare debet; numerus earum: {0}. Scala prædefinita adhibetur.
-PrintText.PrintFootnoteNotPrinted	Nota in calce «{0}» documenti {1} altior est quam calx paginæ, et impressio eam dividere non potest; ideo in impressione deest. Pone notas in calce post caput, post librum vel apud fontem earum.
+PrintText.PrintFootnoteNotPrinted	Nota in calce «{0}» documenti {1} in impressione integra non est. Pone notas in calce post caput, post librum vel apud fontem earum.
 PrintText.PrintFootnoteOnDifferentPage	Nota in calce «{0}» in {1} impressa est in pagina PDF {2}. Prima remissio ejus est in pagina PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Divisio verborum accensa est, sed aliquis textus linguam declaratam non habet. Hæc verba solum ibi dividuntur ubi textus hyphen molle continet.
 PrintText.PrintHyphenationPatternsMissing	Divisio verborum automatica in verbis probatis nullos locos dividendi invenit pro lingua {0}.

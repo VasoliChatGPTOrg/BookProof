@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} sudah berupa teks Unicode; pengodean masu
 PrintText.PrintEncodingNotDecodable	{0} tidak dapat dibaca sebagai {1}; dicetak menurut pengodean yang dinyatakannya sendiri.
 PrintText.PrintFontEmbeddingNotAdjustable	Profil menonaktifkan penyematan atau subset font. PDF tetap menyematkan subset dari font yang digunakannya.
 PrintText.PrintFontSizeScaleNotValid	Skala ukuran font harus mencantumkan {0} ukuran dalam poin, dari yang terkecil. Skala default digunakan.
-PrintText.PrintFootnoteNotPrinted	Catatan kaki “{0}” di {1} lebih tinggi dari bagian kaki halaman dan tidak dapat dipisah, sehingga tidak ada dalam cetakan. Tempatkan catatan kaki di akhir bab, di akhir buku, atau di tempat rujukannya.
+PrintText.PrintFootnoteNotPrinted	Catatan kaki “{0}” di {1} tidak lengkap dalam cetakan. Tempatkan catatan kaki di akhir bab, di akhir buku, atau di tempat rujukannya.
 PrintText.PrintFootnoteOnDifferentPage	Catatan kaki “{0}” di {1} dicetak pada halaman PDF {2}. Rujukan pertamanya ada di halaman PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Pemenggalan kata aktif, tetapi sebagian teks tidak menyatakan bahasanya. Kata-kata itu hanya dipenggal di tempat teks memuat tanda hubung lunak.
 PrintText.PrintHyphenationPatternsMissing	Pemenggalan kata otomatis tidak menemukan titik penggalan pada kata sampel untuk bahasa {0}.

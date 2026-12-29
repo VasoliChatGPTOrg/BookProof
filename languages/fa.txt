@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ از پیش متن Unicode است؛
 PrintText.PrintEncodingNotDecodable	⁨{0}⁩ را نمی‌توان با ⁨{1}⁩ خواند؛ با رمزگذاری اعلام‌شدهٔ خود چاپ می‌شود.
 PrintText.PrintFontEmbeddingNotAdjustable	پروفایل تعبیه یا زیرمجموعه‌سازی قلم‌ها را خاموش می‌کند. PDF همچنان زیرمجموعهٔ قلم‌های به‌کاررفته را تعبیه می‌کند.
 PrintText.PrintFontSizeScaleNotValid	مقیاس اندازهٔ قلم باید ⁨{0}⁩ اندازه به پوینت داشته باشد، از کوچک به بزرگ. مقیاس پیش‌فرض به کار می‌رود.
-PrintText.PrintFootnoteNotPrinted	پانویس «⁨{0}⁩» در ⁨{1}⁩ از فضای پای صفحه بلندتر است و چاپ نمی‌تواند آن را تقسیم کند؛ بنابراین در چاپ نیامده است. پانویس‌ها را در پایان فصل، پایان کتاب یا محل ارجاع بگذارید.
+PrintText.PrintFootnoteNotPrinted	پانویس «⁨{0}⁩» در ⁨{1}⁩ در چاپ کامل نیست. پانویس‌ها را در پایان فصل، پایان کتاب یا محل ارجاع بگذارید.
 PrintText.PrintFootnoteOnDifferentPage	پانویس «⁨{0}⁩» در ⁨{1}⁩ در صفحهٔ PDF ⁨{2}⁩ چاپ شد. نخستین ارجاع آن در صفحهٔ PDF ⁨{3}⁩ است.
 PrintText.PrintHyphenationNeedsTheBookLanguage	واژه‌شکنی روشن است، اما زبان بخشی از متن اعلام نشده است. این واژه‌ها فقط جایی شکسته می‌شوند که متن خط پیوند نرم داشته باشد.
 PrintText.PrintHyphenationPatternsMissing	واژه‌شکنی خودکار در واژه‌های نمونه برای زبان ⁨{0}⁩ نقطهٔ شکستی نیافت.

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} on jo Unicode-tekstiä; syötteen merkist
 PrintText.PrintEncodingNotDecodable	Tiedostoa {0} ei voi lukea koodauksella {1}; se tulostetaan ilmoittamansa koodauksen mukaan.
 PrintText.PrintFontEmbeddingNotAdjustable	Profiili poistaa fonttien upotuksen tai osajoukot käytöstä. PDF:ään upotetaan silti osajoukot sen käyttämistä fonteista.
 PrintText.PrintFontSizeScaleNotValid	Fonttikokojen asteikossa on lueteltava {0} kokoa pisteinä pienimmästä alkaen. Käytetään oletusasteikkoa.
-PrintText.PrintFootnoteNotPrinted	Tiedoston {1} alaviite ”{0}” on korkeampi kuin sivun alaosa, eikä tulostus voi jakaa sitä, joten se puuttuu tulosteesta. Sijoita alaviitteet luvun loppuun, kirjan loppuun tai alkuperäiselle paikalleen.
+PrintText.PrintFootnoteNotPrinted	Tiedoston {1} alaviite ”{0}” ei ole tulosteessa kokonaan. Sijoita alaviitteet luvun loppuun, kirjan loppuun tai alkuperäiselle paikalleen.
 PrintText.PrintFootnoteOnDifferentPage	Tiedoston {1} alaviite ”{0}” tulostui PDF-sivulle {2}. Ensimmäinen viittaus siihen on PDF-sivulla {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Tavutus on käytössä, mutta osalla tekstistä ei ole ilmoitettua kieltä. Nämä sanat tavutetaan vain, jos tekstissä on tavutusvihjeitä.
 PrintText.PrintHyphenationPatternsMissing	Automaattinen tavutus ei löytänyt tavurajoja kielen {0} näytesanoista.

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} 已经是 Unicode 文本；输入编码 {
 PrintText.PrintEncodingNotDecodable	{0} 照 {1} 读勿出；照伊自家声明个编码打印。
 PrintText.PrintFontEmbeddingNotAdjustable	配置关脱了字体嵌入或者取子集。PDF 还是会嵌入用到个字体个子集。
 PrintText.PrintFontSizeScaleNotValid	字号比例要列出 {0} 个大小，用磅做单位，从小到大。改用默认比例。
-PrintText.PrintFootnoteNotPrinted	{1} 个脚注“{0}”比页脚区域还高，打印勿好拆开伊，所以打印里向缺脱。拿脚注放到章后头、书后头或者引用个地方。
+PrintText.PrintFootnoteNotPrinted	{1} 个脚注“{0}”辣打印里向勿完整。拿脚注放到章后头、书后头或者引用个地方。
 PrintText.PrintFootnoteOnDifferentPage	{1} 里向个脚注“{0}”印辣 PDF 第 {2} 页。伊第一趟引用辣 PDF 第 {3} 页。
 PrintText.PrintHyphenationNeedsTheBookLanguage	断字开辣海，不过有眼文本呒没声明语言。搿眼词只辣有软连字符个地方断开。
 PrintText.PrintHyphenationPatternsMissing	自动断字辣语言 {0} 个样本词里向寻勿着断点。

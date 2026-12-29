@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} tayari ni maandishi ya Unicode; usimbaji 
 PrintText.PrintEncodingNotDecodable	{0} haiwezi kusomwa kama {1}; inachapwa kama inavyojieleza.
 PrintText.PrintFontEmbeddingNotAdjustable	Wasifu unazima upachikaji wa fonti au wa sehemu zake ndogo. PDF bado inapachika sehemu ndogo za fonti inazotumia.
 PrintText.PrintFontSizeScaleNotValid	Kipimo cha ukubwa wa fonti lazima kiorodheshe ukubwa kwa pointi, ndogo kwanza; idadi: {0}. Kipimo cha chaguomsingi kinatumika.
-PrintText.PrintFootnoteNotPrinted	Tanbihi “{0}” ya {1} ni ndefu kuliko nafasi ya chini ya ukurasa, ambayo uchapaji hauwezi kuigawanya, kwa hiyo haimo katika uchapaji. Weka tanbihi baada ya sura, baada ya kitabu au mahali pa chanzo chake.
+PrintText.PrintFootnoteNotPrinted	Tanbihi “{0}” ya {1} haijakamilika katika uchapaji. Weka tanbihi baada ya sura, baada ya kitabu au mahali pa chanzo chake.
 PrintText.PrintFootnoteOnDifferentPage	Tanbihi “{0}” katika {1} imechapwa kwenye ukurasa wa PDF {2}. Rejeleo lake la kwanza liko kwenye ukurasa wa PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Ugawaji wa maneno umewashwa, lakini baadhi ya maandishi hayana lugha iliyotajwa. Maneno hayo yanagawanywa tu pale maandishi yalipo na vistariungio laini.
 PrintText.PrintHyphenationPatternsMissing	Ugawaji otomatiki wa maneno haukupata mahali pa kugawanya katika maneno ya sampuli ya lugha {0}.

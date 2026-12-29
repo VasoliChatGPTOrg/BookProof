@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} rubutun Unicode ne tuni; ba a aiwatar da 
 PrintText.PrintEncodingNotDecodable	Ba a iya karanta {0} a matsayin {1} ba; ana buga shi yadda ya ayyana kansa.
 PrintText.PrintFontEmbeddingNotAdjustable	Furofayil ɗin ya kashe sakawar font ko saka ɓangarensa. Duk da haka PDF yana saka ɓangarorin fontocin da yake amfani da su.
 PrintText.PrintFontSizeScaleNotValid	Dole maʼaunin girman font ya jera girma {0} a pt, daga mafi ƙanƙanta. Ana amfani da maʼauni na tsoho.
-PrintText.PrintFootnoteNotPrinted	Bayanin ƙasan shafi “{0}” na {1} ya fi ƙasan shafi tsayi, kuma bugawa ba za ta iya raba shi ba, don haka ba ya cikin bugawar. Sanya bayanan ƙasan shafi a bayan babi, a bayan littafi ko a wurin tushensu.
+PrintText.PrintFootnoteNotPrinted	Bayanin ƙasan shafi “{0}” na {1} bai cika ba a cikin bugawar. Sanya bayanan ƙasan shafi a bayan babi, a bayan littafi ko a wurin tushensu.
 PrintText.PrintFootnoteOnDifferentPage	An buga bayanin ƙasan shafi “{0}” na {1} a shafin PDF {2}. Ishararsa ta farko tana shafin PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Raba kalmomi a kunne yake, amma wani rubutu ba shi da harshen da aka ayyana. Ana raba waɗannan kalmomi ne kawai inda rubutun yake da ɓoyayyen karan ɗori.
 PrintText.PrintHyphenationPatternsMissing	Raba kalmomi na atomatik bai samu wuraren rabawa ba a kalmomin da aka gwada na harshen {0}.

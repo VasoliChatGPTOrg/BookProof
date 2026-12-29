@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} አስቀድሞ የUnicode ጽሑፍ ነ�
 PrintText.PrintEncodingNotDecodable	{0} እንደ {1} ሊነበብ አይችልም፤ ራሱ እንደሚገልጸው ይታተማል።
 PrintText.PrintFontEmbeddingNotAdjustable	መገለጫው ቅርጸ-ቁምፊዎችን መክተትን ወይም ወደ ንዑስ ስብስብ መቀነስን ያጠፋል። PDFው አሁንም የሚጠቀምባቸውን ቅርጸ-ቁምፊዎች ንዑስ ስብስቦች ይከትታል።
 PrintText.PrintFontSizeScaleNotValid	የቅርጸ-ቁምፊ መጠን እርከኖች ከትንሹ ጀምሮ በነጥብ የተገለጹ መጠኖችን መዘርዘር አለባቸው፤ የሚፈለገው ብዛት፦ {0}። ነባሪዎቹ እርከኖች ጥቅም ላይ ይውላሉ።
-PrintText.PrintFootnoteNotPrinted	በ{1} ያለው የግርጌ ማስታወሻ «{0}» ከገጹ ግርጌ ይረዝማል፣ ህትመቱም ሊከፍለው ስለማይችል ከህትመቱ ጎድሏል። የግርጌ ማስታወሻዎቹን ከምዕራፉ በኋላ፣ ከመጽሐፉ በኋላ ወይም በምንጫቸው ቦታ ያስቀምጡ።
+PrintText.PrintFootnoteNotPrinted	በ{1} ያለው የግርጌ ማስታወሻ «{0}» በህትመቱ ውስጥ ሙሉ አይደለም። የግርጌ ማስታወሻዎቹን ከምዕራፉ በኋላ፣ ከመጽሐፉ በኋላ ወይም በምንጫቸው ቦታ ያስቀምጡ።
 PrintText.PrintFootnoteOnDifferentPage	በ{1} ያለው የግርጌ ማስታወሻ «{0}» በPDF ገጽ {2} ታትሟል። የመጀመሪያው ማመሳከሪያው በPDF ገጽ {3} ላይ ነው።
 PrintText.PrintHyphenationNeedsTheBookLanguage	በጭረት መክፈል በርቷል፣ ነገር ግን የአንዳንድ ጽሑፍ ቋንቋ አልተገለጸም። እነዚያ ቃላት የሚከፈሉት ጽሑፉ ስውር ጭረት ባለበት ቦታ ብቻ ነው።
 PrintText.PrintHyphenationPatternsMissing	በራስ-ሰር በጭረት መክፈል ለቋንቋ {0} በናሙና ቃላቱ ውስጥ ምንም የመክፈያ ቦታ አላገኘም።

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} ya es texto Unicode; no se le aplica la c
 PrintText.PrintEncodingNotDecodable	{0} no se puede leer como {1}; se imprime con la codificación que declara.
 PrintText.PrintFontEmbeddingNotAdjustable	El perfil desactiva la incrustación de fuentes o su reducción a subconjuntos. El PDF incrusta igualmente subconjuntos de las fuentes que usa.
 PrintText.PrintFontSizeScaleNotValid	La escala de tamaños de fuente debe enumerar tamaños en puntos, del menor al mayor; cantidad necesaria: {0}. Se usa la escala predeterminada.
-PrintText.PrintFootnoteNotPrinted	La nota al pie «{0}» de {1} es más alta que el pie de una página, y la impresión no puede dividirla, por lo que falta en la impresión. Coloque las notas al pie al final del capítulo, al final del libro o en el origen.
+PrintText.PrintFootnoteNotPrinted	La nota al pie «{0}» de {1} no está completa en la impresión. Coloque las notas al pie al final del capítulo, al final del libro o en el origen.
 PrintText.PrintFootnoteOnDifferentPage	La nota al pie «{0}» de {1} se imprimió en la página {2} del PDF. Su primera referencia está en la página {3} del PDF.
 PrintText.PrintHyphenationNeedsTheBookLanguage	La división de palabras está activada, pero parte del texto no tiene idioma declarado. Esas palabras se dividen solo donde el texto contiene guiones opcionales.
 PrintText.PrintHyphenationPatternsMissing	La división automática de palabras no encontró puntos de corte en las palabras de muestra del idioma {0}.

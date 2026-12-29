@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} हा आधीच Unicode मजकू�
 PrintText.PrintEncodingNotDecodable	{0} हे {1} म्हणून वाचता येत नाही; ते स्वतः घोषित केलेल्या एन्कोडिंगनुसार मुद्रित होते.
 PrintText.PrintFontEmbeddingNotAdjustable	प्रोफाइलमध्ये फॉन्ट एम्बेड करणे किंवा उपसंच करणे बंद केले आहे. तरीही PDF मध्ये वापरलेल्या फॉन्टचे उपसंच एम्बेड केले जातात.
 PrintText.PrintFontSizeScaleNotValid	फॉन्ट आकार श्रेणीत पॉइंटमधील {0} आकार, सर्वांत लहान आधी, दिलेले असले पाहिजेत. डीफॉल्ट श्रेणी वापरली जाते.
-PrintText.PrintFootnoteNotPrinted	{1} मधील तळटीप “{0}” पृष्ठाच्या तळाच्या जागेपेक्षा उंच आहे आणि मुद्रणात ती विभागता येत नाही, त्यामुळे ती मुद्रणात नाही. तळटिपा प्रकरणानंतर, पुस्तकानंतर किंवा त्यांच्या स्रोताजवळ ठेवा.
+PrintText.PrintFootnoteNotPrinted	{1} मधील तळटीप “{0}” मुद्रणात पूर्ण नाही. तळटिपा प्रकरणानंतर, पुस्तकानंतर किंवा त्यांच्या स्रोताजवळ ठेवा.
 PrintText.PrintFootnoteOnDifferentPage	{1} मधील तळटीप “{0}” PDF पृष्ठ {2} वर मुद्रित झाली. तिचा पहिला संदर्भ PDF पृष्ठ {3} वर आहे.
 PrintText.PrintHyphenationNeedsTheBookLanguage	हायफनेशन चालू आहे, पण काही मजकुराची भाषा घोषित केलेली नाही. त्या शब्दांत मजकुरात सॉफ्ट हायफन असेल तेथेच हायफनेशन होते.
 PrintText.PrintHyphenationPatternsMissing	स्वयंचलित हायफनेशनला भाषा {0} साठी तपासलेल्या शब्दांत एकही विभाजन जागा सापडली नाही.

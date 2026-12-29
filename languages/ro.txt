@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} este deja text Unicode; codificarea de in
 PrintText.PrintEncodingNotDecodable	{0} nu poate fi citit ca {1}; se imprimă cu codificarea pe care o declară.
 PrintText.PrintFontEmbeddingNotAdjustable	Profilul dezactivează încorporarea fonturilor sau crearea de subseturi. PDF-ul încorporează totuși subseturi ale fonturilor folosite.
 PrintText.PrintFontSizeScaleNotValid	Scara de dimensiuni ale fontului trebuie să enumere dimensiunile în puncte, începând cu cea mai mică; numărul necesar: {0}. Se folosește scara implicită.
-PrintText.PrintFootnoteNotPrinted	Nota de subsol „{0}” din {1} este mai înaltă decât spațiul din josul unei pagini și nu poate fi împărțită la imprimare, așa că lipsește din imprimare. Amplasați notele de subsol după capitol, după carte sau la sursa lor.
+PrintText.PrintFootnoteNotPrinted	Nota de subsol „{0}” din {1} nu este completă în imprimare. Amplasați notele de subsol după capitol, după carte sau la sursa lor.
 PrintText.PrintFootnoteOnDifferentPage	Nota de subsol „{0}” din {1} s-a imprimat pe pagina PDF {2}. Prima trimitere la ea este pe pagina PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Despărțirea în silabe este activă, dar o parte din text nu are limba declarată. Acele cuvinte se despart numai unde textul conține cratime opționale.
 PrintText.PrintHyphenationPatternsMissing	Despărțirea automată în silabe nu a găsit puncte de despărțire în cuvintele de probă pentru limba {0}.

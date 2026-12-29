@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ מן קדמת דנה כתב Unicode
 PrintText.PrintEncodingNotDecodable	⁨{0}⁩ לא יכל למתקרא ב־⁨{1}⁩; הוא מתחתם כדי אמר על נפשה.
 PrintText.PrintFontEmbeddingNotAdjustable	צרורא סגר משמא בגו או פלגת אתיא. PDF עוד שאם בגו קצת מן אתיא די עבד בהן.
 PrintText.PrintFontSizeScaleNotValid	בדרגי משחת אתיא יתכתבון ⁨{0}⁩ משחן ב־pt, זעירתא לקדמין. חתמא עבד בדרגיא קימיא.
-PrintText.PrintFootnoteNotPrinted	פשר רגלא ״⁨{0}⁩״ די ⁨{1}⁩ רב מן רגל דפא, וחתמא לא יכל למפלגה, כל קבל דנה חסיר מן חתמא. שים פשרי רגלא בתר פרקא, בתר ספרא או באתר מבועהון.
+PrintText.PrintFootnoteNotPrinted	פשר רגלא ״⁨{0}⁩״ די ⁨{1}⁩ לא שלם בחתמא. שים פשרי רגלא בתר פרקא, בתר ספרא או באתר מבועהון.
 PrintText.PrintFootnoteOnDifferentPage	פשר רגלא ״⁨{0}⁩״ ב־⁨{1}⁩ חתים בדף PDF ⁨{2}⁩. רשמה קדמיא איתי בדף PDF ⁨{3}⁩.
 PrintText.PrintHyphenationNeedsTheBookLanguage	פלוג מליא פתיח, ולקצת כתבא לא איתי לשן כתיב. מליא אלך פליגן בלחוד אן די איתי קו מסתר.
 PrintText.PrintHyphenationPatternsMissing	פלוג מליא מן נפשה לא השכח אתרי פלוג במליא בחינתא ללשנא ⁨{0}⁩.

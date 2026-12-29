@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} est déjà du texte Unicode ; l’encod
 PrintText.PrintEncodingNotDecodable	Impossible de lire {0} en {1} ; l’impression suit l’encodage que le fichier déclare.
 PrintText.PrintFontEmbeddingNotAdjustable	Le profil désactive l’incorporation des polices ou leur réduction en sous-ensembles. Le PDF incorpore quand même des sous-ensembles des polices qu’il utilise.
 PrintText.PrintFontSizeScaleNotValid	L’échelle des tailles de police doit énumérer {0} tailles en points, de la plus petite à la plus grande. L’échelle par défaut est utilisée.
-PrintText.PrintFootnoteNotPrinted	La note de bas de page « {0} » de {1} est plus haute que le bas de page, que l’impression ne peut pas diviser ; elle manque donc à l’impression. Placez les notes à la fin du chapitre, à la fin du livre ou à leur place d’origine.
+PrintText.PrintFootnoteNotPrinted	La note de bas de page « {0} » de {1} n’est pas complète à l’impression. Placez les notes à la fin du chapitre, à la fin du livre ou à leur place d’origine.
 PrintText.PrintFootnoteOnDifferentPage	La note de bas de page « {0} » de {1} est imprimée à la page PDF {2}. Son premier appel est à la page PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	La césure est activée, mais une partie du texte n’a pas de langue déclarée. Ces mots ne sont coupés que là où le texte contient des traits d’union conditionnels.
 PrintText.PrintHyphenationPatternsMissing	La césure automatique n’a trouvé aucun point de coupure dans les mots testés pour la langue {0}.

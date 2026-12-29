@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ כבר דברי Unicode הוא; כ�
 PrintText.PrintEncodingNotDecodable	⁨{0}⁩ לא יוכל להקרא כ־⁨{1}⁩; יחקק כאשר יאמר על נפשו.
 PrintText.PrintFontEmbeddingNotAdjustable	סדר החקיקה השבית את נטיעת צורות האות או את לקיחת המקצת. ה־PDF עוד יטע מקצת מצורות האות אשר בו.
 PrintText.PrintFontSizeScaleNotValid	במפקד גדלי האותות יהיו גדלים במספר ⁨{0}⁩, בנקדות, הקטן בראשונה. נלקח המפקד כמשפט.
-PrintText.PrintFootnoteNotPrinted	הזכרון התחתון "⁨{0}⁩" אשר ל־⁨{1}⁩ גבוה מרגל הדלת, והחקיקה לא תוכל לחצותו, על כן הוא חסר בה. שים את הזכרנות אחרי הפרשה, אחרי הספר או במקום מקורם.
+PrintText.PrintFootnoteNotPrinted	הזכרון התחתון "⁨{0}⁩" אשר ל־⁨{1}⁩ איננו שלם בחקיקה. שים את הזכרנות אחרי הפרשה, אחרי הספר או במקום מקורם.
 PrintText.PrintFootnoteOnDifferentPage	הזכרון התחתון "⁨{0}⁩" ב־⁨{1}⁩ נחקק בדלת PDF ⁨{2}⁩. אזכרתו הראשונה בדלת PDF ⁨{3}⁩.
 PrintText.PrintHyphenationNeedsTheBookLanguage	בתר המלים פועל, ויש דברים אשר לא נאמרה לשונם. המלים ההן תבותרנה רק במקום אשר בו קו נסתר.
 PrintText.PrintHyphenationPatternsMissing	בתר המלים לא מצא מקום לבתר במלים אשר נבחנו ללשון ⁨{0}⁩.

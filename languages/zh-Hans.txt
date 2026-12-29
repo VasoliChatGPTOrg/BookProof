@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} 已是 Unicode 文本；未对其应用�
 PrintText.PrintEncodingNotDecodable	无法将 {0} 作为 {1} 读取；按其自身声明的编码打印。
 PrintText.PrintFontEmbeddingNotAdjustable	配置关闭了字体嵌入或子集化。PDF 仍会嵌入所用字体的子集。
 PrintText.PrintFontSizeScaleNotValid	字号级别必须列出 {0} 个以磅为单位的大小，从小到大排列。使用默认级别。
-PrintText.PrintFootnoteNotPrinted	{1} 的脚注“{0}”高于页面底部的可用空间，而打印无法拆分它，因此打印内容中缺少该脚注。将脚注放在章末、书末或引用处。
+PrintText.PrintFootnoteNotPrinted	{1} 的脚注“{0}”在打印内容中不完整。将脚注放在章末、书末或引用处。
 PrintText.PrintFootnoteOnDifferentPage	{1} 中的脚注“{0}”打印在 PDF 第 {2} 页。其首个引用在 PDF 第 {3} 页。
 PrintText.PrintHyphenationNeedsTheBookLanguage	断字已开启，但部分文本未声明语言。这些文本中的单词仅在文本包含软连字符处断字。
 PrintText.PrintHyphenationPatternsMissing	自动断字在语言 {0} 的抽样单词中未找到断点。

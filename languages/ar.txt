@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ نص Unicode بالفعل؛ لا ي
 PrintText.PrintEncodingNotDecodable	تعذّرت قراءة ⁨{0}⁩ بالترميز ⁨{1}⁩؛ يُطبع بالترميز الذي يصرّح به.
 PrintText.PrintFontEmbeddingNotAdjustable	يوقف ملف التعريف تضمين الخطوط أو تجزئتها. ما زال ملف PDF يضمّن مجموعات جزئية من الخطوط التي يستخدمها.
 PrintText.PrintFontSizeScaleNotValid	يجب أن يدرج مقياس أحجام الخط الأحجام بالنقاط بدءًا من الأصغر. العدد المطلوب: ⁨{0}⁩. يُستخدم المقياس الافتراضي.
-PrintText.PrintFootnoteNotPrinted	الحاشية السفلية «⁨{0}⁩» في ⁨{1}⁩ أطول من المساحة المتاحة أسفل الصفحة، ولا تستطيع الطباعة تقسيمها، لذلك هي مفقودة من المطبوع. ضع الحواشي السفلية بعد الفصل أو بعد الكتاب أو عند مصدرها.
+PrintText.PrintFootnoteNotPrinted	الحاشية السفلية «⁨{0}⁩» في ⁨{1}⁩ ليست كاملة في المطبوع. ضع الحواشي السفلية بعد الفصل أو بعد الكتاب أو عند مصدرها.
 PrintText.PrintFootnoteOnDifferentPage	طُبعت الحاشية السفلية «⁨{0}⁩» في ⁨{1}⁩ على صفحة PDF ⁨{2}⁩. تقع أول إحالة إليها على صفحة PDF ⁨{3}⁩.
 PrintText.PrintHyphenationNeedsTheBookLanguage	تقسيم الكلمات قيد التشغيل، لكن بعض النص بلا لغة مصرَّح بها. لا تُقسَّم تلك الكلمات إلا حيث يحتوي النص على واصلات اختيارية.
 PrintText.PrintHyphenationPatternsMissing	لم يجد التقسيم التلقائي مواضع لتقسيم الكلمات في عينة اللغة ⁨{0}⁩.

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} 本身已經係 Unicode 文字；唔會�
 PrintText.PrintEncodingNotDecodable	{0} 用 {1} 讀唔到；會跟佢自己聲明嘅編碼列印。
 PrintText.PrintFontEmbeddingNotAdjustable	設定檔熄咗字型嵌入或者子集化。PDF 仲係會嵌入用到嘅字型嘅子集。
 PrintText.PrintFontSizeScaleNotValid	字型大小級別要列出 {0} 個以點計嘅大小，由細到大。會用預設級別。
-PrintText.PrintFootnoteNotPrinted	{1} 嘅註腳「{0}」高過頁底嘅位，列印又拆唔開佢，所以列印輸出冇咗佢。請將註腳擺喺章尾、書尾或者參照位置。
+PrintText.PrintFootnoteNotPrinted	{1} 嘅註腳「{0}」喺列印輸出入面唔完整。請將註腳擺喺章尾、書尾或者參照位置。
 PrintText.PrintFootnoteOnDifferentPage	{1} 入面嘅註腳「{0}」印咗喺 PDF 第 {2} 頁。佢第一個參照喺 PDF 第 {3} 頁。
 PrintText.PrintHyphenationNeedsTheBookLanguage	斷字開咗，但有啲文字冇聲明語言。嗰啲字詞淨係喺有軟連字號嘅地方先會斷字。
 PrintText.PrintHyphenationPatternsMissing	自動斷字喺語言 {0} 嘅抽樣字詞入面搵唔到斷字位。

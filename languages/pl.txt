@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} zawiera już tekst Unicode; nie zastosowa
 PrintText.PrintEncodingNotDecodable	Nie można odczytać {0} jako {1}; do wydruku użyto kodowania zadeklarowanego w pliku.
 PrintText.PrintFontEmbeddingNotAdjustable	Profil wyłącza osadzanie czcionek lub ich podzbiorów. Plik PDF mimo to zawiera podzbiory używanych czcionek.
 PrintText.PrintFontSizeScaleNotValid	Skala rozmiarów czcionek musi zawierać rozmiary w punktach, od najmniejszego (wymagana liczba: {0}). Użyto skali domyślnej.
-PrintText.PrintFootnoteNotPrinted	Przypis dolny „{0}” z {1} jest wyższy niż dolna część strony, a wydruk nie może go podzielić, więc brakuje go w wydruku. Umieść przypisy dolne za rozdziałem, za książką lub tak jak w źródle.
+PrintText.PrintFootnoteNotPrinted	Przypis dolny „{0}” z {1} nie jest pełny w wydruku. Umieść przypisy dolne za rozdziałem, za książką lub tak jak w źródle.
 PrintText.PrintFootnoteOnDifferentPage	Przypis dolny „{0}” w {1} wydrukowano na stronie PDF {2}. Pierwsze odwołanie do niego jest na stronie PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Dzielenie wyrazów jest włączone, ale część tekstu nie ma zadeklarowanego języka. Takie wyrazy są dzielone tylko w miejscach miękkich łączników.
 PrintText.PrintHyphenationPatternsMissing	Automatyczne dzielenie wyrazów nie znalazło miejsc podziału w sprawdzonych wyrazach dla języka {0}.

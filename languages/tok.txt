@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} li toki “Unicode” lon tenpo pini. ilo
 PrintText.PrintEncodingNotDecodable	ilo li ken ala lukin e {0} kepeken nasin sitelen lili {1}. ona li kama lon lipu walo kepeken nasin pi toki ona.
 PrintText.PrintFontEmbeddingNotAdjustable	poki nasin li pini e pana insa anu e kipisi pi kulupu sitelen. taso lipu “PDF” li awen pana insa e kipisi pi kulupu sitelen ona.
 PrintText.PrintFontSizeScaleNotValid	linja suli pi kulupu sitelen o jo e suli {0} kepeken pt. lili nanpa wan o lon open. ilo li kepeken linja suli open.
-PrintText.PrintFootnoteNotPrinted	toki anpa “{0}” pi {1} li suli tawa anpa pi lipu lili. lipu walo li ken ala kipisi e ona. tan ni la ona li weka tan lipu walo. o pana e toki anpa lon monsi pi kipisi suli, anu lon monsi pi lipu suli, anu lon ma ona.
+PrintText.PrintFootnoteNotPrinted	toki anpa “{0}” pi {1} li lon ala ale lipu walo. o pana e toki anpa lon monsi pi kipisi suli, anu lon monsi pi lipu suli, anu lon ma ona.
 PrintText.PrintFootnoteOnDifferentPage	toki anpa “{0}” lon {1} li lon lipu lili “PDF” {2}. nimi tawa nanpa wan ona li lon lipu lili “PDF” {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	kipisi nimi li open. taso toki li lon, nasin toki ona li sona ala. nimi ona li kipisi lon kipisi len taso.
 PrintText.PrintHyphenationPatternsMissing	ma kipisi li lon ala nimi lukin pi nasin toki {0}. kipisi nimi tan ilo li ken ala.

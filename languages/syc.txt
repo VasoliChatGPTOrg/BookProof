@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ ܡܢ ܟܕܘ ܐܝܬܘܗܝ ܟܬܝܒܬ
 PrintText.PrintEncodingNotDecodable	ܠܐ ܡܨܝܐ ܕܢܬܩܪܐ ⁨{0}⁩ ܐܝܟ ⁨{1}⁩؛ ܡܬܛܒܥ ܐܝܟ ܕܐܡܪ ܥܠ ܢܦܫܗ.
 PrintText.PrintFontEmbeddingNotAdjustable	ܛܘܦܣܐ ܡܕܥܟ ܚܒܫܐ ܕܟܪܩܛܝܪ̈ܐ ܐܘ ܚܒܫܐ ܕܡܢܬܗܘܢ. PDF ܥܕܟܝܠ ܚܒܫ ܡܢ̈ܘܬܐ ܕܟܪܩܛܝܪ̈ܐ ܕܡܬܚܫܚ ܒܗܘܢ.
 PrintText.PrintFontSizeScaleNotValid	ܒܣܒܠܬܐ ܕܡܫ̈ܘܚܬܐ ܕܟܪܩܛܝܪ̈ܐ ܙܕܩ ܕܢܗܘܝܢ ܡܫ̈ܘܚܬܐ ܒ-pt، ܙܥܘܪܬܐ ܠܘܩܕܡ. ܡܢܝܢܗܝܢ: ⁨{0}⁩. ܣܒܠܬܐ ܥܝܕܝܬܐ ܡܬܚܫܚܐ.
-PrintText.PrintFootnoteNotPrinted	ܥܘܗܕܢܐ ܬܚܬܝܐ “⁨{0}⁩” ܕ-⁨{1}⁩ ܪܡ ܡܢ ܣܘܦ ܕܦܐ، ܘܛܒܥܐ ܠܐ ܡܨܐ ܕܢܦܠܓܝܘܗܝ، ܘܡܛܠ ܗܢܐ ܚܣܝܪ ܡܢ ܛܒܥܐ. ܣܝܡ ܥܘܗܕܢ̈ܐ ܬܚܬܝ̈ܐ ܒܬܪ ܩܦܠܐܘܢ، ܒܬܪ ܟܬܒܐ ܐܘ ܒܕܘܟܬܐ ܕܡܒܘܥܗܘܢ.
+PrintText.PrintFootnoteNotPrinted	ܥܘܗܕܢܐ ܬܚܬܝܐ “⁨{0}⁩” ܕ-⁨{1}⁩ ܠܐ ܡܫܡܠܝ ܒܛܒܥܐ. ܣܝܡ ܥܘܗܕܢ̈ܐ ܬܚܬܝ̈ܐ ܒܬܪ ܩܦܠܐܘܢ، ܒܬܪ ܟܬܒܐ ܐܘ ܒܕܘܟܬܐ ܕܡܒܘܥܗܘܢ.
 PrintText.PrintFootnoteOnDifferentPage	ܥܘܗܕܢܐ ܬܚܬܝܐ “⁨{0}⁩” ܒܓܘ ⁨{1}⁩ ܐܬܛܒܥ ܒܕܦܐ ⁨{2}⁩ ܕ-PDF. ܕܘܟܪܢܗ ܩܕܡܝܐ ܐܝܬܘܗܝ ܒܕܦܐ ⁨{3}⁩ ܕ-PDF.
 PrintText.PrintHyphenationNeedsTheBookLanguage	ܦܘܠܓܐ ܕܡ̈ܠܐ ܕܠܝܩ، ܐܠܐ ܠܡܢܬܐ ܡܢ ܟܬܝܒܬܐ ܠܝܬ ܠܫܢܐ ܕܐܬܐܡܪ. ܗܠܝܢ ܡ̈ܠܐ ܡܬܦܠ̈ܓܢ ܒܠܚܘܕ ܐܝܟܐ ܕܐܝܬ ܒܟܬܝܒܬܐ ܡܚܝܕܢ̈ܐ ܟܣܝ̈ܐ.
 PrintText.PrintHyphenationPatternsMissing	ܦܘܠܓܐ ܐܘܛܘܡܛܝܐ ܕܡ̈ܠܐ ܠܐ ܐܫܟܚ ܕܘܟ̈ܝܬܐ ܕܦܘܠܓܐ ܒܡ̈ܠܐ ܕܐܬܒܚܢ̈ܝ ܠܠܫܢܐ ⁨{0}⁩.

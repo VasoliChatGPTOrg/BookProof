@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} पुव्वं च्चेअ Unicod
 PrintText.PrintEncodingNotDecodable	{0} इमं {1} इइ संकेएण पढिउं ण तीरइ; तं णिअघोसणाए अणुसारेण मुद्दिज्जइ.
 PrintText.PrintFontEmbeddingNotAdjustable	रूअरेहा अक्खररूआणं अंतोणिवेसणं अंसकरणं वा थंभेइ. PDF-लेहो उण पउत्ताणं अक्खररूआणं अंसे अंतो णिवेसेइ च्चेअ.
 PrintText.PrintFontSizeScaleNotValid	अक्खरपरिमाणाणं सेढीए परिमाणाइं होंतु: {0}, बिंदुमाणेण, लहुअमं पढमं. सहावसिद्धा सेढी पउत्ता.
-PrintText.PrintFootnoteNotPrinted	{1} इमस्स “{0}” इइ पाअटिप्पणं पिट्ठस्स पाआओ उच्चअरं, मुद्दणं च तं विहाइउं ण तीरइ, तेण तं मुद्दणे णत्थि. पाअटिप्पणाइं अज्झाआओ पच्छा, पोत्थआओ पच्छा, उग्गमट्ठाणे वा ठवेह.
+PrintText.PrintFootnoteNotPrinted	{1} इमस्स “{0}” इइ पाअटिप्पणं मुद्दणे संपुण्णं णत्थि. पाअटिप्पणाइं अज्झाआओ पच्छा, पोत्थआओ पच्छा, उग्गमट्ठाणे वा ठवेह.
 PrintText.PrintFootnoteOnDifferentPage	{1} इमस्स “{0}” इइ पाअटिप्पणं PDF-पिट्ठे {2} मुद्दिअं. तस्स पढमो संदब्भो PDF-पिट्ठे {3} अत्थि.
 PrintText.PrintHyphenationNeedsTheBookLanguage	सद्दच्छेओ पवत्तो, किंतु कस्स वि पाढस्स भासा ण घोसिआ. ते सद्दा केवलं तत्थ छिज्जंति, जत्थ पाढे गूढसंधिरेहाओ अत्थि.
 PrintText.PrintHyphenationPatternsMissing	सअंचलो सद्दच्छेओ {0} इइ भासाए परिक्खिएसु सद्देसु ण किं पि छेअट्ठाणं पावइ.

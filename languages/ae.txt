@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} Unicode mąθrō asti; ābārahe nipaēs�
 PrintText.PrintEncodingNotDecodable	{0} nōiṱ tauuaiti yaθa {1} framərətə̄e; yaθa xᵛatō mraoti frakarəšiieite.
 PrintText.PrintFontEmbeddingNotAdjustable	Nidāitiš θβarštanąm aṇtarə.dāitīm baγā̊ vā vīyujiieiti. PDF nūrəm yuxtanąm θβarštanąm baγā̊ aṇtarə.daθaiti.
 PrintText.PrintFontSizeScaleNotValid	Θβarštahe masaŋhąm māna masā̊ ({0}) pt mruiiāṱ, kasištəm paoirīm. Dāitiia māna yuxta.
-PrintText.PrintFootnoteNotPrinted	Pāδō.vacō "{0}" {1} barəziiō haca varəkahe pāδāṱ, yaṱ frakarštiš nōiṱ tauuaiti vībaxtə̄e, aṱ haca frakarštōiṱ naštəm. Pāδō.vacā̊ pasca hāitīm, pasca naskəm ciθre vā nidaθa.
+PrintText.PrintFootnoteNotPrinted	Pāδō.vacō "{0}" {1} nōiṱ vīspō frakarštōi asti. Pāδō.vacā̊ pasca hāitīm, pasca naskəm ciθre vā nidaθa.
 PrintText.PrintFootnoteOnDifferentPage	Pāδō.vacō "{0}" {1} PDF varəke {2} frakarštəm. Hē paoiriiō paitidaēsō PDF varəke {3} asti.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Vacō.skəṇdō yuxtō, aṱ mąθrahe baγa naēcīm fraoxtąm hizuuąm dāraiieiti. Aēšąm vacā̊ aēuua skəṇdiieiṇte yaθra mąθrō guzrō kasu.karšą dāraiieiti.
 PrintText.PrintHyphenationPatternsMissing	Xᵛatō vacō.skəṇdō naēcīm skəṇdō.gātūm viṇdaṱ parštaēšu vacahu, hizuua {0}.

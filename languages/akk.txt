@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} šiṭir Unicode šūma; paraṣ miḫṣ
 PrintText.PrintEncodingNotDecodable	{0} kīma {1} ul iššassi; kīma ramānšu iqabbû ikkannak.
 PrintText.PrintFontEmbeddingNotAdjustable	Ṣimdatu uḫḫuz zīmī ū zittašunu ikalla. PDF adīni zitti zīmī ša ileqqû uḫḫaz.
 PrintText.PrintFontSizeScaleNotValid	Simmilat minīt zīmi {0} minâti ina pt, ṣeḫertu ina rēši, likīl. Simmiltu kajjāntu illeqqe.
-PrintText.PrintFootnoteNotPrinted	Taḫsisti šapli "{0}" ša {1} eli šapal pāni šaqât, kanīku ul izâssi, ina kanīki ḫalqat. Taḫsisāt šapli arki pirsi, arki iškāri ū ina išdīšina šukun.
+PrintText.PrintFootnoteNotPrinted	Taḫsisti šapli "{0}" ša {1} ina kanīki ul gamrat. Taḫsisāt šapli arki pirsi, arki iškāri ū ina išdīšina šukun.
 PrintText.PrintFootnoteOnDifferentPage	Taḫsisti šapli "{0}" ina {1} ina pān PDF {2} kankat. Ḫissassa rēštītu ina pān PDF {3} ibašši.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Zâz amāti illak, u lišān šiṭri aḫî ul qabi. Amātu šina ašar šiṭru rikis amati katma ukallamūma izzâzzā.
 PrintText.PrintHyphenationPatternsMissing	Zâz amāti ina ramānišu ina amāti sanqāti ša lišāni {0} ašar parāsi ul īmur.

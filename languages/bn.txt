@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} ইতিমধ্যেই Unicode ট�
 PrintText.PrintEncodingNotDecodable	{0} {1} হিসেবে পড়া যায় না; এটি নিজের ঘোষণা অনুযায়ী প্রিন্ট হয়।
 PrintText.PrintFontEmbeddingNotAdjustable	প্রোফাইলে ফন্ট এমবেড করা বা সাবসেট করা বন্ধ আছে। তবু PDF-এ ব্যবহৃত ফন্টের সাবসেট এমবেড করা হয়।
 PrintText.PrintFontSizeScaleNotValid	ফন্টের আকারের স্কেলে পয়েন্টে {0}টি আকার থাকতে হবে, সবচেয়ে ছোটটি প্রথমে। ডিফল্ট স্কেল ব্যবহৃত হচ্ছে।
-PrintText.PrintFootnoteNotPrinted	{1}-এর পাদটীকা “{0}” পৃষ্ঠার নিচের জায়গার চেয়ে লম্বা এবং প্রিন্টে তা ভাগ করা যায় না, তাই এটি প্রিন্টে নেই। পাদটীকাগুলো অধ্যায়ের শেষে, বইয়ের শেষে বা উৎসের স্থানে রাখুন।
+PrintText.PrintFootnoteNotPrinted	{1}-এর পাদটীকা “{0}” প্রিন্টে সম্পূর্ণ নেই। পাদটীকাগুলো অধ্যায়ের শেষে, বইয়ের শেষে বা উৎসের স্থানে রাখুন।
 PrintText.PrintFootnoteOnDifferentPage	{1}-এর পাদটীকা “{0}” PDF পৃষ্ঠা {2}-এ প্রিন্ট হয়েছে। এর প্রথম রেফারেন্স PDF পৃষ্ঠা {3}-এ।
 PrintText.PrintHyphenationNeedsTheBookLanguage	হাইফেনেশন চালু আছে, কিন্তু কিছু টেক্সটের ভাষা ঘোষণা করা নেই। সেখানকার শব্দ কেবল টেক্সটে থাকা সফট হাইফেনের স্থানে ভাঙা হয়।
 PrintText.PrintHyphenationPatternsMissing	{0} ভাষার নমুনা শব্দে স্বয়ংক্রিয় হাইফেনেশন কোনো ভাঙার স্থান পায়নি।

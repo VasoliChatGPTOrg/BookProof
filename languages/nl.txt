@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} is al Unicode-tekst; de invoercodering {1
 PrintText.PrintEncodingNotDecodable	{0} kan niet als {1} worden gelezen; het wordt afgedrukt volgens de eigen declaratie.
 PrintText.PrintFontEmbeddingNotAdjustable	Het profiel schakelt het insluiten of het maken van subsets van lettertypen uit. De PDF sluit toch subsets van de gebruikte lettertypen in.
 PrintText.PrintFontSizeScaleNotValid	De schaal van tekengrootten moet {0} grootten in punten bevatten, met de kleinste eerst. De standaardschaal wordt gebruikt.
-PrintText.PrintFootnoteNotPrinted	De voetnoot “{0}” van {1} is hoger dan de voet van een pagina en kan bij het afdrukken niet worden gesplitst; daarom ontbreekt die in de afdruk. Plaats de voetnoten na het hoofdstuk, na het boek of op hun eigen plaats.
+PrintText.PrintFootnoteNotPrinted	De voetnoot “{0}” van {1} staat niet volledig in de afdruk. Plaats de voetnoten na het hoofdstuk, na het boek of op hun eigen plaats.
 PrintText.PrintFootnoteOnDifferentPage	De voetnoot “{0}” in {1} is afgedrukt op PDF-pagina {2}. De eerste verwijzing ernaar staat op PDF-pagina {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Woordafbreking is ingeschakeld, maar van een deel van de tekst is geen taal opgegeven. Die woorden worden alleen afgebroken waar de tekst zachte afbreekstreepjes bevat.
 PrintText.PrintHyphenationPatternsMissing	Automatische woordafbreking heeft in de onderzochte woorden geen afbreekpunten gevonden voor de taal {0}.

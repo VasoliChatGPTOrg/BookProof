@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} 已為 Unicode 之文；納入之字碼 {
 PrintText.PrintEncodingNotDecodable	{0} 不可依 {1} 讀之；故依其自所申明而印。
 PrintText.PrintFontEmbeddingNotAdjustable	規式止字體之嵌入或節選。PDF 仍嵌其所用字體之節選。
 PrintText.PrintFontSizeScaleNotValid	字之大小諸級，必列其值，凡{0}，以點計，自小而大。今用常設諸級。
-PrintText.PrintFootnoteNotPrinted	{1} 之葉下注「{0}」，其高逾葉下所能容，而印件不能分之，故闕於印件。宜置葉下注於章末、書末，或隨其引處。
+PrintText.PrintFootnoteNotPrinted	{1} 之葉下注「{0}」，於印件中不全。宜置葉下注於章末、書末，或隨其引處。
 PrintText.PrintFootnoteOnDifferentPage	{1} 之葉下注「{0}」印於 PDF 第{2}葉。其首引在 PDF 第{3}葉。
 PrintText.PrintHyphenationNeedsTheBookLanguage	斷字已啟，而有文未著其語言。其詞唯有隱連號處乃斷。
 PrintText.PrintHyphenationPatternsMissing	語言 {0}：所試諸詞，自行斷字未得可斷之處。

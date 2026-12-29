@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} पहले से Unicode पाठ ह
 PrintText.PrintEncodingNotDecodable	{0} को {1} के रूप में नहीं पढ़ा जा सकता; वह अपनी घोषित एन्कोडिंग के अनुसार छपता है।
 PrintText.PrintFontEmbeddingNotAdjustable	प्रोफ़ाइल फ़ॉन्ट एम्बेड करना या सबसेट बनाना बंद करती है। PDF फिर भी अपने फ़ॉन्ट के सबसेट एम्बेड करता है।
 PrintText.PrintFontSizeScaleNotValid	फ़ॉन्ट आकार स्केल में पॉइंट में {0} आकार होने चाहिए, सबसे छोटा पहले। डिफ़ॉल्ट स्केल का उपयोग होता है।
-PrintText.PrintFootnoteNotPrinted	{1} का फ़ुटनोट “{0}” पृष्ठ के निचले भाग से ऊँचा है, जिसे प्रिंट बाँट नहीं सकता, इसलिए वह प्रिंट में नहीं है। फ़ुटनोट को अध्याय के बाद, पुस्तक के बाद या उनके स्रोत के स्थान पर रखें।
+PrintText.PrintFootnoteNotPrinted	{1} का फ़ुटनोट “{0}” प्रिंट में पूरा नहीं है। फ़ुटनोट को अध्याय के बाद, पुस्तक के बाद या उनके स्रोत के स्थान पर रखें।
 PrintText.PrintFootnoteOnDifferentPage	{1} का फ़ुटनोट “{0}” PDF पृष्ठ {2} पर छपा। उसका पहला संदर्भ PDF पृष्ठ {3} पर है।
 PrintText.PrintHyphenationNeedsTheBookLanguage	हाइफ़नेशन चालू है, पर कुछ पाठ की भाषा घोषित नहीं है। वे शब्द केवल वहीं टूटते हैं जहाँ पाठ में सॉफ़्ट हाइफ़न हैं।
 PrintText.PrintHyphenationPatternsMissing	स्वचालित हाइफ़नेशन को भाषा {0} के नमूना शब्दों में टूटने का कोई स्थान नहीं मिला।

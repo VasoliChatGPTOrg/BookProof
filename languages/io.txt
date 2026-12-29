@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} ja esas Unicode-texto; la enira signo-kod
 PrintText.PrintEncodingNotDecodable	{0} ne povas lektesar kom {1}; ol imprimesas segun sua propra deklaro.
 PrintText.PrintFontEmbeddingNotAdjustable	La profilo desaktivigas la inkluzo di tipari o di subensembli. La PDF tamen inkluzas subensembli dil tipari quin ol uzas.
 PrintText.PrintFontSizeScaleNotValid	La skalo di tipo-grandesi devas listigar {0} grandesi en punti, la maxim mikra unesme. La normala skalo uzesas.
-PrintText.PrintFootnoteNotPrinted	La pednoto “{0}” di {1} esas plu alta kam la pedo di pagino, e la imprimuro ne povas dividar ol, do ol mankas en la imprimuro. Pozez la pednoti dop la chapitro, dop la libro od ye lia fonto.
+PrintText.PrintFootnoteNotPrinted	La pednoto “{0}” di {1} ne esas kompleta en la imprimuro. Pozez la pednoti dop la chapitro, dop la libro od ye lia fonto.
 PrintText.PrintFootnoteOnDifferentPage	La pednoto “{0}” en {1} imprimesis sur la PDF-pagino {2}. Lua unesma refero esas sur la PDF-pagino {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Vorto-divido esas aktiva, ma ula texto havas nula deklarita linguo. Ta vorti dividesas nur ube la texto kontenas mola streketi.
 PrintText.PrintHyphenationPatternsMissing	Automatala vorto-divido trovis nula divido-punti en la probita vorti por la linguo {0}.

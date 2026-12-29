@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} u₄-bi-ta sar-ra Unicode-am₃; sar gu�
 PrintText.PrintEncodingNotDecodable	{0} {1}-gin₇ nu-ub-da-šid-e; ni₂-bi-a ib₂-be₂-a-gin₇ kišib₃ ib₂-ra-ra.
 PrintText.PrintFontEmbeddingNotAdjustable	dub-ĝar-ra-e šag₄-ĝar, ḫa-la šu-gu₂-sum ḫe₂-a ib₂-gub-be₂. PDF-e en-na u₄-da ḫa-la šu-gu₂-sum kiĝ₂-ĝa₂-bi šag₄-ga ib₂-ĝa₂-ĝa₂.
 PrintText.PrintFontSizeScaleNotValid	kun₅ gal-bi šu-gu₂-sum gal-bi {0} pt-ta šid-e-dam, tur-bi saĝ-ĝa₂. kun₅ saĝ-ĝar-ra kiĝ₂ ib₂-ak-e.
-PrintText.PrintFootnoteNotPrinted	inim-daḫ ki-ta “{0}” {1}-ka ki-ta im-gid₂-da-ta ib₂-sukud, kišib₃-ra-e nu-ub-da-dar-re, kišib₃-ra-a la₂-i₃-am₃. inim-daḫ ki-ta eĝer ki-ru-gu₂, eĝer eš₂-gar₃-ra, ki ama-sar-ra-ka ḫe₂-a ĝar-ra-ab.
+PrintText.PrintFootnoteNotPrinted	inim-daḫ ki-ta “{0}” {1}-ka kišib₃-ra-a nu-til. inim-daḫ ki-ta eĝer ki-ru-gu₂, eĝer eš₂-gar₃-ra, ki ama-sar-ra-ka ḫe₂-a ĝar-ra-ab.
 PrintText.PrintFootnoteOnDifferentPage	inim-daḫ ki-ta “{0}” {1}-a im-gid₂-da PDF {2}-a kišib₃ ba-ra. mu-pad₃-da saĝ-ĝa₂-bi im-gid₂-da PDF {3}-a i₃-ĝal₂.
 PrintText.PrintHyphenationNeedsTheBookLanguage	inim-dar kiĝ₂-ĝa₂-am₃, sar-ra na-me eme nu-be₂-a i₃-ĝal₂. inim-bi ki dal-tur dul-la sar-ra-a i₃-ĝal₂ dili-bi-a ib₂-dar-re.
 PrintText.PrintHyphenationPatternsMissing	inim-dar ni₂-bi-a inim kab₂-du₁₁-ga eme {0}-a ki dar-re-dam la-ba-pad₃.

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} už je text Unicode; vstupní kódování
 PrintText.PrintEncodingNotDecodable	{0} nelze přečíst jako {1}; tiskne se podle vlastní deklarace.
 PrintText.PrintFontEmbeddingNotAdjustable	Profil vypíná vkládání písem nebo jejich podmnožin. Do PDF se přesto vkládají podmnožiny použitých písem.
 PrintText.PrintFontSizeScaleNotValid	Stupnice velikostí písma musí uvádět velikosti v bodech od nejmenší; jejich počet: {0}. Použije se výchozí stupnice.
-PrintText.PrintFootnoteNotPrinted	Poznámka pod čarou „{0}“ v dokumentu {1} je vyšší než místo u paty stránky a tisk ji nedokáže rozdělit, proto v tisku chybí. Umístěte poznámky pod čarou za kapitolu, za knihu nebo do místa odkazu.
+PrintText.PrintFootnoteNotPrinted	Poznámka pod čarou „{0}“ v dokumentu {1} není v tisku úplná. Umístěte poznámky pod čarou za kapitolu, za knihu nebo do místa odkazu.
 PrintText.PrintFootnoteOnDifferentPage	Poznámka pod čarou „{0}“ v dokumentu {1} je vytištěna na stránce PDF {2}. První odkaz na ni je na stránce PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Dělení slov je zapnuto, ale část textu nemá deklarovaný jazyk. Tato slova se dělí jen tam, kde text obsahuje měkké spojovníky.
 PrintText.PrintHyphenationPatternsMissing	Automatické dělení slov nenašlo ve zkoušených slovech pro jazyk {0} žádná místa dělení.

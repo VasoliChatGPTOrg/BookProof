@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} પહેલેથી યુનિકો�
 PrintText.PrintEncodingNotDecodable	{0}ને {1} તરીકે વાંચી શકાતું નથી; તે પોતે જાહેર કરેલ એન્કોડિંગ પ્રમાણે છપાય છે.
 PrintText.PrintFontEmbeddingNotAdjustable	પ્રોફાઇલ ફૉન્ટ એમ્બેડ કરવાનું અથવા સબસેટ બનાવવાનું બંધ કરે છે. છતાં PDF પોતે વાપરેલ ફૉન્ટના સબસેટ એમ્બેડ કરે છે.
 PrintText.PrintFontSizeScaleNotValid	ફૉન્ટ કદના સ્કેલમાં પૉઇન્ટમાં આટલાં કદ હોવાં જોઈએ: {0}, સૌથી નાનું પહેલાં. ડિફૉલ્ટ સ્કેલ વપરાય છે.
-PrintText.PrintFootnoteNotPrinted	{1}ની ફૂટનોટ “{0}” પૃષ્ઠના નીચેના ભાગ કરતાં ઊંચી છે અને પ્રિન્ટ તેને વિભાજિત કરી શકતી નથી, તેથી તે પ્રિન્ટમાં નથી. ફૂટનોટને પ્રકરણ પછી, પુસ્તક પછી અથવા તેમના સ્રોતના સ્થાને મૂકો.
+PrintText.PrintFootnoteNotPrinted	{1}ની ફૂટનોટ “{0}” પ્રિન્ટમાં પૂરી નથી. ફૂટનોટને પ્રકરણ પછી, પુસ્તક પછી અથવા તેમના સ્રોતના સ્થાને મૂકો.
 PrintText.PrintFootnoteOnDifferentPage	{1}માંની ફૂટનોટ “{0}” PDF પૃષ્ઠ {2} પર છપાઈ. તેનો પ્રથમ સંદર્ભ PDF પૃષ્ઠ {3} પર છે.
 PrintText.PrintHyphenationNeedsTheBookLanguage	હાઇફનેશન ચાલુ છે, પણ કેટલીક ટેક્સ્ટની ભાષા જાહેર કરેલી નથી. તે શબ્દો ફક્ત ટેક્સ્ટમાં સૉફ્ટ હાઇફન હોય ત્યાં જ તૂટે છે.
 PrintText.PrintHyphenationPatternsMissing	ભાષા {0} માટે ઑટોમૅટિક હાઇફનેશનને નમૂનાના શબ્દોમાં કોઈ વિભાજન સ્થાન મળ્યું નહીં.

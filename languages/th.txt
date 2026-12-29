@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} เป็นข้อความ Unicode
 PrintText.PrintEncodingNotDecodable	ไม่สามารถอ่าน {0} เป็น {1} ได้ จึงพิมพ์ตามการเข้ารหัสที่ไฟล์ประกาศไว้
 PrintText.PrintFontEmbeddingNotAdjustable	โปรไฟล์ปิดการฝังฟอนต์หรือการฝังเฉพาะอักขระที่ใช้ แต่ PDF ยังคงฝังชุดอักขระย่อยของฟอนต์ที่ใช้
 PrintText.PrintFontSizeScaleNotValid	ลำดับขนาดฟอนต์ต้องระบุ {0} ขนาดเป็นพอยต์ เรียงจากเล็กที่สุด จึงใช้ลำดับเริ่มต้นแทน
-PrintText.PrintFootnoteNotPrinted	เชิงอรรถ “{0}” ของ {1} สูงกว่าพื้นที่ท้ายหน้า ซึ่งงานพิมพ์แบ่งไม่ได้ เชิงอรรถนี้จึงขาดหายไปจากงานพิมพ์ ให้วางเชิงอรรถไว้ท้ายบท ท้ายเล่ม หรือที่ตำแหน่งเดิม
+PrintText.PrintFootnoteNotPrinted	เชิงอรรถ “{0}” ของ {1} ไม่ครบถ้วนในงานพิมพ์ ให้วางเชิงอรรถไว้ท้ายบท ท้ายเล่ม หรือที่ตำแหน่งเดิม
 PrintText.PrintFootnoteOnDifferentPage	เชิงอรรถ “{0}” ใน {1} พิมพ์อยู่ที่หน้า PDF {2} แต่จุดอ้างถึงแรกอยู่ที่หน้า PDF {3}
 PrintText.PrintHyphenationNeedsTheBookLanguage	เปิดการใส่ยัติภังค์อยู่ แต่ข้อความบางส่วนไม่ได้ประกาศภาษา คำเหล่านั้นจะแบ่งเฉพาะตรงที่ข้อความมียัติภังค์เผื่อเลือก
 PrintText.PrintHyphenationPatternsMissing	การใส่ยัติภังค์อัตโนมัติไม่พบจุดแบ่งในคำตัวอย่างของภาษา {0}

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} jam textus Unicode est; codificatio fonti
 PrintText.PrintEncodingNotDecodable	{0} ut {1} legi non potest; imprimitur, ut ipse se declarat.
 PrintText.PrintFontEmbeddingNotAdjustable	Norma inclusionem typorum vel inclusionem ex parte suspendit. PDF tamen typos adhibitos ex parte includit.
 PrintText.PrintFontSizeScaleNotValid	Scala magnitudinum typorum magnitudines in punctis enumerare debet (numero {0}), a minima incipiens. Scala usitata adhibetur.
-PrintText.PrintFootnoteNotPrinted	Nota subjecta “{0}” in {1} altior est quam calx paginae, neque in impressione dividi potest; ideo in ea desideratur. Pone notas post caput, post librum vel suo loco in fonte.
+PrintText.PrintFootnoteNotPrinted	Nota subjecta “{0}” in {1} in impressione integra non est. Pone notas post caput, post librum vel suo loco in fonte.
 PrintText.PrintFootnoteOnDifferentPage	Nota subjecta “{0}” in {1} in pagina PDF {2} impressa est. Prima ejus remissio in pagina PDF {3} est.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Syllabicatio valet, sed lingua alicujus textus non declaratur. Voces ejus ibi tantum dividuntur, ubi textus hyphen latens continet.
 PrintText.PrintHyphenationPatternsMissing	Syllabicatio automatica in vocibus tentatis linguae {0} nullum locum dividendi invenit.

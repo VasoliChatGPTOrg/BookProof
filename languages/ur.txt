@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ پہلے ہی Unicode متن ہے؛
 PrintText.PrintEncodingNotDecodable	⁨{0}⁩ کو ⁨{1}⁩ کے طور پر پڑھا نہیں جا سکتا؛ یہ اپنی درج کردہ انکوڈنگ کے مطابق پرنٹ ہوتا ہے۔
 PrintText.PrintFontEmbeddingNotAdjustable	پروفائل فونٹ ایمبیڈ کرنا یا سب سیٹ بنانا بند کرتا ہے۔ PDF پھر بھی استعمال شدہ فونٹوں کے سب سیٹ ایمبیڈ کرتی ہے۔
 PrintText.PrintFontSizeScaleNotValid	فونٹ سائز کے پیمانے میں ⁨{0}⁩ سائز پوائنٹوں میں، سب سے چھوٹے سے شروع کر کے، درج ہونے چاہییں۔ ڈیفالٹ پیمانہ استعمال ہوتا ہے۔
-PrintText.PrintFootnoteNotPrinted	⁨{1}⁩ کا فٹ نوٹ “⁨{0}⁩” صفحے کے نچلے حصے سے اونچا ہے اور پرنٹ اسے تقسیم نہیں کر سکتا، اس لیے یہ پرنٹ میں غائب ہے۔ فٹ نوٹ باب کے آخر میں، کتاب کے آخر میں یا سورس کی جگہ پر رکھیں۔
+PrintText.PrintFootnoteNotPrinted	⁨{1}⁩ کا فٹ نوٹ “⁨{0}⁩” پرنٹ میں مکمل نہیں ہے۔ فٹ نوٹ باب کے آخر میں، کتاب کے آخر میں یا سورس کی جگہ پر رکھیں۔
 PrintText.PrintFootnoteOnDifferentPage	⁨{1}⁩ کا فٹ نوٹ “⁨{0}⁩” PDF صفحہ ⁨{2}⁩ پر پرنٹ ہوا۔ اس کا پہلا حوالہ PDF صفحہ ⁨{3}⁩ پر ہے۔
 PrintText.PrintHyphenationNeedsTheBookLanguage	ہائفن بندی آن ہے، مگر کچھ متن کی زبان درج نہیں۔ ان الفاظ کی ہائفن بندی صرف وہاں ہوتی ہے جہاں متن میں نرم ہائفن ہوں۔
 PrintText.PrintHyphenationPatternsMissing	خودکار ہائفن بندی کو زبان ⁨{0}⁩ کے نمونے کے الفاظ میں توڑنے کی کوئی جگہ نہیں ملی۔

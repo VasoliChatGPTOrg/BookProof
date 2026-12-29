@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0}: már Unicode-szöveg; a(z) {1} bemeneti 
 PrintText.PrintEncodingNotDecodable	{0}: nem olvasható {1} kódolással; a saját megadott kódolásával nyomtatódik.
 PrintText.PrintFontEmbeddingNotAdjustable	A profil kikapcsolja a betűtípusok beágyazását vagy részhalmazra csökkentését. A PDF ennek ellenére beágyazza a használt betűtípusok részhalmazait.
 PrintText.PrintFontSizeScaleNotValid	A betűméretskálának {0} méretet kell felsorolnia pontban, a legkisebbel kezdve. Az alapértelmezett skála lép érvénybe.
-PrintText.PrintFootnoteNotPrinted	A(z) „{0}” lábjegyzet ({1}) magasabb az oldal lábrészénél, amelyet a nyomat nem tud megosztani, ezért hiányzik a nyomatból. Helyezze a lábjegyzeteket a fejezet végére, a könyv végére vagy a forrásukhoz.
+PrintText.PrintFootnoteNotPrinted	A(z) „{0}” lábjegyzet ({1}) nem teljes a nyomatban. Helyezze a lábjegyzeteket a fejezet végére, a könyv végére vagy a forrásukhoz.
 PrintText.PrintFootnoteOnDifferentPage	A(z) „{0}” lábjegyzet ({1}) a PDF {2}. oldalán nyomtatódott ki. Az első hivatkozása a PDF {3}. oldalán áll.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Az elválasztás be van kapcsolva, de a szöveg egy részének nincs megadva a nyelve. Ezek a szavak csak ott választódnak el, ahol a szöveg feltételes elválasztójelet tartalmaz.
 PrintText.PrintHyphenationPatternsMissing	Az automatikus elválasztás nem talált elválasztási helyet a mintaszavakban ezen a nyelven: {0}.

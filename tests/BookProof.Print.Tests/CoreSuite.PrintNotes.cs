@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
@@ -119,8 +120,10 @@ public sealed partial class CoreSuite
     // across pages with every line printed once, behind its chapter and behind the book; at the foot of the page the
     // text of the chapter is still complete and the layout ends. Issue #594 ("long-note/overflow text-layer
     // verification"): the PDF's text layer holds every line of the long note once wherever the note may break across
-    // pages. At the foot of the page the engine sets a note whole and leaves out one taller than the foot of a page;
-    // the layout model records no text there, so the PDF's text shows the loss, which is reported, never silent.
+    // pages. Issue #418 (comment 8129101561, "oversize notes need real continuation across pages, with the first lines on
+    // the call page") supersedes what was expected at the foot of the page, where such a note was left out and reported:
+    // it begins on the page of its call and goes on at the foot of the next pages, every line once, in order and apart
+    // from the text of the page.
     // Issue #688 (transferred #596 acceptance "verify tagged output/PDF-UA claims"; #461 "Do not claim ... PDF/UA without
     // tags"): veraPDF reported the footnote divider as the one untagged content of a PDF/UA-1 print (ISO 14289-1 7.1).
     // PeachPDF 3b3c0713 paints it as an artifact; every page of a PDF/UA-1 print with footnotes now paints nothing
@@ -164,7 +167,7 @@ public sealed partial class CoreSuite
         }
     }
 
-    [ Fact( DisplayName = "A footnote longer than a page is printed whole across pages wherever it can break, and at the foot of the page its loss is reported while the text around it stays complete" ) ]
+    [ Fact( DisplayName = "A footnote longer than a page is printed whole across pages wherever it can break, and at the foot of the page it begins beside its call and the text around it stays complete" ) ]
     public async Task LongFootnote()
     {
         var lines = string.Join( "<br/>", Enumerable.Range( 1, 70 ).Select( number => "n" + number ) );
@@ -184,17 +187,103 @@ public sealed partial class CoreSuite
         }
 
         var foot = await PrintNoteBook( longNote, "bottom-of-page" );
-        Assert.True( PrintFlowText( foot.Layout ).Replace( " | ", " ", StringComparison.Ordinal ).Contains( "Poziv 1 tekst. Posle napomene.", StringComparison.Ordinal )
-            && PrintFlowText( foot.Layout ).EndsWith( "Druga Kraj.", StringComparison.Ordinal )
+        var text = Regex.Replace( PrintFlowText( foot.Layout ).Replace( " | ", " ", StringComparison.Ordinal ), @"n\d+ ", "" );
+        Assert.True( text.Contains( "Poziv 1 tekst. Posle napomene.", StringComparison.Ordinal )
+            && text.EndsWith( "Druga Kraj.", StringComparison.Ordinal )
             && foot.Layout.PageCount >= 2,
             "A long footnote at the foot of the page broke the text of its chapter: " + PrintFlowText( foot.Layout ) );
-        Assert.True( foot.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.FootnoteNotPrinted ).ToArray() is [ { DocumentPath: "OEBPS/prva.xhtml" } missing ]
-            && missing.Message == ErrorText.Format( PrintText.PrintFootnoteNotPrinted, string.Concat( expected )[ .. 60 ] + "…", "OEBPS/prva.xhtml" ),
-            "The footnote the foot of the page cannot hold was not reported: " + string.Join( "; ", foot.Layout.Findings.Select( finding => finding.Message ) ) );
+
+        // The layout names the lines of the note on the page they are on, those that go on as well, each with its place in the book (comment 8129101561).
+        var noteRuns = foot.Layout.Pages.SelectMany( page => page.TextRuns ).Where( run => NoteLines( [ run.Text ] ).Length > 0 ).ToArray();
+        Assert.Equal( expected, NoteLines( noteRuns.Select( run => run.Text ) ) );
+        Assert.All( noteRuns, run => Assert.NotNull( run.Source ) );
+        var pages = PdfPageTexts( foot ).ToArray();
+        Assert.Equal( expected, NoteLines( pages ) );
+        Assert.True( pages.Single( page => page.Contains( "Poziv", StringComparison.Ordinal ) ) is var callPage && NoteLines( [ callPage ] ) is [ "n1", "n2", .. ],
+            "The footnote does not begin on the page of its call: " + string.Join( " | ", pages ) );
+        Assert.DoesNotContain( foot.Layout.Findings, finding => finding.Kind is PrintFindingKind.FootnoteNotPrinted or PrintFindingKind.FootnoteOnDifferentPage );
+        AssertLinesApart( foot );
         return;
         static string[] NoteLines( IEnumerable<string> texts ) => [ .. texts.SelectMany( text => text.Split( ( char[]? )null, StringSplitOptions.RemoveEmptyEntries ) ).Where( text => text.Length > 1
             && text[ 0 ] == 'n'
             && text[ 1 .. ].All( char.IsAsciiDigit ) ) ];
+    }
+
+    // Issue #418 (comment 8129101561: "every line exactly once, in order, without body overlap"): a book whose notes are of every length, from one line to
+    // several pages, some of them two on a line, called at every height of a page and at the end of chapters that begin on a page of their own.
+    [ Theory( DisplayName = "Footnotes of every length are printed line by line at the foot of the pages, apart from the text, and no page is empty" ) ]
+    [ InlineData( 1 ) ]
+    [ InlineData( 2 ) ]
+    [ InlineData( 3 ) ]
+    public async Task FootnotesOfEveryLength( int seed )
+    {
+        var random = ( uint ) seed;
+        List<string> words = [], notes = [];
+        var chapters = Enumerable.Range( 1, 6 ).Select( Chapter ).ToArray();
+        var output = await PrintOnA6( await PrintMatterBook( PrintMatterMetadata, string.Concat( chapters[ .. 3 ] ), string.Concat( chapters[ 3 .. ] ) ),
+            PrintProfileStating( ( "footer", "none" ), ( "header", "none" ), ( "sourceCss", true ) ) );
+
+        var pages = PdfPageTexts( output ).ToArray();
+        Assert.Equal( words, Printed( @"w\d{4}" ) );
+        Assert.Equal( notes, Printed( @"n\d{5}" ) );
+        Assert.All( pages, page => Assert.Matches( @"[wn]\d{4}|Glava", page ) );
+        Assert.Equal( 6, pages.Count( page => page.TrimStart().StartsWith( "Glava", StringComparison.Ordinal ) ) );
+        Assert.DoesNotContain( output.Layout.Findings, finding => finding.Kind is PrintFindingKind.FootnoteNotPrinted or PrintFindingKind.FootnoteOnDifferentPage );
+        AssertLinesApart( output );
+        return;
+
+        IEnumerable<string> Printed( string pattern ) => pages.SelectMany( page => Regex.Matches( page, pattern ) ).Select( match => match.Value );
+
+        string Chapter( int number )
+        {
+            var asides = new StringBuilder();
+            var text = string.Concat( Enumerable.Range( 0, 12 ).Select( _ => "<p>" + string.Join( ' ', Enumerable.Range( 0, 8 + Next( 60 ) ).Select( _ => Word( asides ) ) ) + "</p>" ) );
+            return $"<h1 style='break-before:page'>Glava {number}</h1>{text}{asides}";
+        }
+
+        string Word( StringBuilder asides )
+        {
+            words.Add( $"w{words.Count:D4}" );
+            if ( Next( 45 ) != 0 )
+                return words[ ^ 1 ];
+
+            var length = Next( 4 ) switch
+            {
+                0 => 150 + Next( 250 ),
+                1 => 40 + Next( 60 ),
+                _ => 2 + Next( 12 )
+            };
+            string[] note = [ .. Enumerable.Range( notes.Count, length ).Select( index => $"n{index:D5}" ) ];
+            notes.AddRange( note );
+            asides.Append( CultureInfo.InvariantCulture, $"<aside id='{note[ 0 ]}' epub:type='footnote'><p>{string.Join( ' ', note )}</p></aside>" );
+            return $"{words[ ^ 1 ]}<a href='#{note[ 0 ]}' epub:type='noteref'>*</a>";
+        }
+
+        int Next( int below )
+        {
+            random = random * 1664525u + 1013904223u;
+            return ( int ) ( random >> 16 ) % below;
+        }
+    }
+
+    // Issue #418 ("continuation-aware placement findings"): the parts of a footnote on pages one after the other are the whole footnote; a missing, repeated or
+    // misplaced part is not. The end of a part may read like the page number behind it.
+    [ Fact( DisplayName = "A footnote that goes on over pages counts as printed only when the pages hold all of it in order" ) ]
+    public void ContinuedFootnote()
+    {
+        const string letters = "prvired1drugired2trecired3";
+        var note = new PrintPlacedFootnote( "OEBPS/prva.xhtml", "call", "note", "Prvi red", letters );
+        string[] continued = [ "tekst", "poziv" + letters[ .. 8 ] + "2", "jos" + letters[ 8 .. 17 ] + "3", "kraj" + letters[ 17 .. ] + "4" ];
+        Assert.Equal( 1, PrintFootnotes.FirstPageOfContinued( letters, continued ) );
+        Assert.Null( Finding( continued, 1, 1 ) );
+        Assert.Equal( PrintFindingKind.FootnoteOnDifferentPage, Finding( continued, 0, 1 )?.Kind );
+
+        string[] missing = [ "tekst", continued[ 1 ], continued[ 3 ] ];
+        string[] swapped = [ "tekst", continued[ 2 ], continued[ 1 ], continued[ 3 ] ];
+        string[] interrupted = [ continued[ 1 ], "tekst", continued[ 2 ], continued[ 3 ] ];
+        Assert.All( [ missing, swapped, interrupted ], pages => Assert.Equal( PrintFindingKind.FootnoteNotPrinted, Finding( pages, 1, 1 )?.Kind ) );
+        return;
+        PrintFinding? Finding( string[] pages, int call, int target ) => PrintFootnotes.Finding( note, string.Concat( pages ), pages, ( call, target ) );
     }
 
     // Issue #418. A second call inside emphasis sent prose and notes to the cover. Keeping the entire
@@ -369,6 +458,23 @@ public sealed partial class CoreSuite
         string[] inconsistent = [ "firstcall", "othercontent", letters ];
         Assert.True( PrintFootnotes.Finding( note, string.Concat( inconsistent ), inconsistent, ( 0, 1 ) ) is null, "PDF text on a page different from the link's destination was treated as proof of a note's location" );
         Assert.True( PrintFootnotes.Finding( note, "firstcall", [ "firstcall", "" ], ( 0, 1 ) ) is { Kind: PrintFindingKind.FootnoteNotPrinted }, "A missing footnote did not retain the missing-footnote finding" );
+    }
+
+    /// <summary>Checks in the PDF that no line of a page stands over another, neither of the text nor of the notes.</summary>
+    private static void AssertLinesApart( PrintOutput output )
+    {
+        var pdf = PdfPageSource.Open( [ .. output.Pdf ] );
+        for ( var index = 0; index < pdf.PageCount; index ++ )
+        {
+            var page = pdf.GetText( index );
+            var words = Regex.Matches( page.Text, @"[wn]\d+" )
+                .Select( word => page.GetBounds( word.Index, 1 )[ 0 ] )
+                .OrderBy( word => word.Y )
+                .ToArray();
+            Assert.All( words.Zip( words.Skip( 1 ) ),
+                pair => Assert.True( pair.Second.Y - pair.First.Y < 0.5 || pair.Second.Y + 1.5 >= pair.First.Y + pair.First.Height,
+                    $"Page {index + 1}: a line ends at {pair.First.Y + pair.First.Height:0.#}, the next one begins at {pair.Second.Y:0.#}" ) );
+        }
     }
 
     private static Task<PrintOutput> PrintNoteBook( Book source, string? placement ) => PrintOnA6( source, placement is null ? PrintProfileStating() : PrintProfileStating( ( "footnotePlacement", placement ) ) );

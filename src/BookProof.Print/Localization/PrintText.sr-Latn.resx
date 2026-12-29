@@ -43,7 +43,7 @@
     <value>Skala veličina fonta mora da navede {0} veličina u tačkama, od najmanje. Koristi se podrazumevana skala.</value>
   </data>
   <data name="PrintFootnoteNotPrinted" xml:space="preserve">
-    <value>Fusnota „{0}“ iz {1} viša je od podnožja strane, a štampa ne može da je podeli, pa je nema u štampi. Postavite fusnote iza poglavlja, iza knjige ili na njihovo mesto u tekstu.</value>
+    <value>Fusnota „{0}“ iz {1} nije cela u štampi. Postavite fusnote iza poglavlja, iza knjige ili na njihovo mesto u tekstu.</value>
   </data>
   <data name="PrintFootnoteOnDifferentPage" xml:space="preserve">
     <value>Fusnota „{0}“ iz {1} odštampana je na strani {2} PDF-a. Njen prvi poziv je na strani {3} PDF-a.</value>

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} jam estas Unikoda teksto; la eniga signok
 PrintText.PrintEncodingNotDecodable	Ne eblas legi {0} kiel {1}; ĝi presiĝas laŭ sia propra deklaro.
 PrintText.PrintFontEmbeddingNotAdjustable	La profilo malŝaltas la enkorpigon aŭ la subarigon de tiparoj. La PDF tamen enkorpigas subarojn de la uzataj tiparoj.
 PrintText.PrintFontSizeScaleNotValid	La skalo de tipargrandoj devas listigi grandojn en punktoj, la plej malgrandan unue; ilia nombro devas esti {0}. La defaŭlta skalo estas uzata.
-PrintText.PrintFootnoteNotPrinted	La piednoto “{0}” de {1} estas pli alta ol la piedo de paĝo, kaj la presaĵo ne povas dividi ĝin, do ĝi mankas en la presaĵo. Metu la piednotojn post la ĉapitron, post la libron aŭ ĉe ilian fonton.
+PrintText.PrintFootnoteNotPrinted	La piednoto “{0}” de {1} ne estas kompleta en la presaĵo. Metu la piednotojn post la ĉapitron, post la libron aŭ ĉe ilian fonton.
 PrintText.PrintFootnoteOnDifferentPage	La piednoto “{0}” en {1} presiĝis sur la PDF-paĝo {2}. Ĝia unua referenco estas sur la PDF-paĝo {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	La vortdivido estas ŝaltita, sed iu teksto havas neniun deklaritan lingvon. Tiuj vortoj estas dividataj nur tie, kie la teksto enhavas nedevigajn dividstrekojn.
 PrintText.PrintHyphenationPatternsMissing	La aŭtomata vortdivido trovis neniujn dividlokojn en la provitaj vortoj por la lingvo {0}.

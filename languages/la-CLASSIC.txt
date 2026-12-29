@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} iam Unicode scriptum est; ratio litteraru
 PrintText.PrintEncodingNotDecodable	{0} ut {1} legi non potest; imprimitur, ut ipsum se declarat.
 PrintText.PrintFontEmbeddingNotAdjustable	Norma formas litterarum includi aut ex parte includi vetat. PDF tamen partes formarum includit, quibus utitur.
 PrintText.PrintFontSizeScaleNotValid	Gradus magnitudinis litterarum enumerare debent magnitudines in pt, a minima incipientes (numerus: {0}). Gradus usitati adhibentur.
-PrintText.PrintFootnoteNotPrinted	Nota ima “{0}” in {1} altior est quam pars ima paginae neque in impressione dividi potest; itaque deest. Pone notas imas post caput aut post librum aut apud fontem.
+PrintText.PrintFootnoteNotPrinted	Nota ima “{0}” in {1} non integra impressa est. Pone notas imas post caput aut post librum aut apud fontem.
 PrintText.PrintFootnoteOnDifferentPage	Nota ima “{0}” in {1} in pagina PDF {2} impressa est. Prima mentio eius in pagina PDF {3} est.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Divisio verborum valet, sed quaedam scripta linguam declaratam non habent. Ea verba ibi tantum dividuntur, ubi virgulas latentes continent.
 PrintText.PrintHyphenationPatternsMissing	In verbis exempli causa sumptis linguae {0} nullus locus dividendi sua sponte repertus est.

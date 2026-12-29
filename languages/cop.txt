@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} ⲟⲩⲥϩⲁⲓ ⲛ-Unicode ⲡⲉ ϫ�
 PrintText.PrintEncodingNotDecodable	ⲙⲛ ϣϭⲟⲙ ⲉⲱϣ ⲙⲡⲧⲟⲙⲟⲥ {0} ϩⲱⲥ {1}. ϣⲁⲩⲧⲱⲱⲃⲉ ⲙⲙⲟϥ ⲕⲁⲧⲁ ⲑⲉ ⲉⲧϥϫⲱ ⲙⲙⲟⲥ ϩⲁⲣⲟϥ.
 PrintText.PrintFontEmbeddingNotAdjustable	ⲡⲉⲭⲁⲣⲁⲕⲧⲏⲣ ⲟⲩⲱⲥϥ ⲛⲧϭⲓⲛⲕⲱ ⲉϩⲟⲩⲛ ⲛⲛⲧⲩⲡⲟⲥ ⲛⲥϩⲁⲓ ⲏ ⲙⲡⲉⲩⲙⲉⲣⲟⲥ. ⲡ-PDF ⲕⲱ ⲉϩⲟⲩⲛ ⲉⲧⲓ ⲛⲙⲙⲉⲣⲟⲥ ⲛⲛⲧⲩⲡⲟⲥ ⲉⲧϥⲭⲣⲱ ⲙⲙⲟⲟⲩ.
 PrintText.PrintFontSizeScaleNotValid	ϣϣⲉ ⲉⲧⲣⲉ ⲧⲉⲕⲗⲓⲙⲁⲝ ⲛⲛϣⲓ ⲛⲥϩⲁⲓ ϯ ⲛϣⲓ {0} ϩⲛ pt, ⲡⲕⲟⲩⲓ ⲛϣⲟⲣⲡ. ⲥⲉⲭⲣⲱ ⲛⲧⲉⲕⲗⲓⲙⲁⲝ ⲉⲧⲧⲏϣ.
-PrintText.PrintFootnoteNotPrinted	ⲡⲉⲥⲭⲟⲗⲓⲟⲛ ⲙⲡⲉⲥⲏⲧ “{0}” ⲛⲧⲉ {1} ϫⲟⲥⲉ ⲉⲡⲙⲁ ⲙⲡⲉⲥⲏⲧ ⲛⲟⲩⲥⲉⲗⲓⲥ, ⲁⲩⲱ ⲙⲛ ϣϭⲟⲙ ⲙⲡⲧⲱⲱⲃⲉ ⲉⲡⲟϣϥ, ⲉⲧⲃⲉ ⲡⲁⲓ ϥϣⲁⲁⲧ ϩⲙ ⲡⲧⲱⲱⲃⲉ. ⲕⲱ ⲛⲛⲉⲥⲭⲟⲗⲓⲟⲛ ⲙⲡⲉⲥⲏⲧ ⲙⲛⲛⲥⲁ ⲡⲕⲉⲫⲁⲗⲁⲓⲟⲛ, ⲙⲛⲛⲥⲁ ⲡϫⲱⲱⲙⲉ ⲏ ϩⲙ ⲡⲉⲩⲙⲁ.
+PrintText.PrintFootnoteNotPrinted	ⲡⲉⲥⲭⲟⲗⲓⲟⲛ ⲙⲡⲉⲥⲏⲧ “{0}” ⲛⲧⲉ {1} ϫⲏⲕ ⲁⲛ ⲉⲃⲟⲗ ϩⲙ ⲡⲧⲱⲱⲃⲉ. ⲕⲱ ⲛⲛⲉⲥⲭⲟⲗⲓⲟⲛ ⲙⲡⲉⲥⲏⲧ ⲙⲛⲛⲥⲁ ⲡⲕⲉⲫⲁⲗⲁⲓⲟⲛ, ⲙⲛⲛⲥⲁ ⲡϫⲱⲱⲙⲉ ⲏ ϩⲙ ⲡⲉⲩⲙⲁ.
 PrintText.PrintFootnoteOnDifferentPage	ⲁⲩⲧⲱⲱⲃⲉ ⲙⲡⲉⲥⲭⲟⲗⲓⲟⲛ ⲙⲡⲉⲥⲏⲧ “{0}” ϩⲛ {1} ϩⲛ ⲧⲥⲉⲗⲓⲥ {2} ⲙⲡ-PDF. ⲧⲉϥϣⲟⲣⲡⲉ ⲛⲁⲛⲁⲫⲟⲣⲁ ϩⲛ ⲧⲥⲉⲗⲓⲥ {3} ⲙⲡ-PDF.
 PrintText.PrintHyphenationNeedsTheBookLanguage	ⲡⲡⲱⲣϫ ⲛϣⲁϫⲉ ⲣϩⲱⲃ, ⲁⲗⲗⲁ ⲙⲡⲟⲩⲧⲱϣ ⲛⲧⲁⲥⲡⲉ ⲛϩⲟⲓⲛⲉ ⲛⲛⲉⲥϩⲁⲓ. ⲛϣⲁϫⲉ ⲉⲧⲙⲙⲁⲩ ϣⲁⲩⲡⲟⲣϫⲟⲩ ⲙⲙⲁⲧⲉ ϩⲙ ⲡⲙⲁ ⲉⲧⲉⲣⲉ ⲟⲩⲩⲫⲉⲛ ⲉϥϩⲏⲡ ⲛϩⲏⲧϥ.
 PrintText.PrintHyphenationPatternsMissing	ⲡⲡⲱⲣϫ ⲛϣⲁϫⲉ ⲛⲁⲩⲧⲟⲙⲁⲧⲟⲛ ⲙⲡϥϭⲓⲛⲉ ⲙⲙⲁ ⲙⲡⲱⲣϫ ϩⲛ ⲛϣⲁϫⲉ ⲉⲛⲧⲁⲩϫⲱⲛⲧ ⲙⲙⲟⲟⲩ, ⲧⲁⲥⲡⲉ: {0}.

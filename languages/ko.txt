@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0}은(는) 이미 유니코드 텍스트이�
 PrintText.PrintEncodingNotDecodable	{0}을(를) {1}(으)로 읽을 수 없습니다. 파일에 선언된 대로 인쇄합니다.
 PrintText.PrintFontEmbeddingNotAdjustable	프로필에서 글꼴 포함 또는 하위 집합 만들기를 껐습니다. PDF에는 여전히 사용하는 글꼴의 하위 집합이 포함됩니다.
 PrintText.PrintFontSizeScaleNotValid	글꼴 크기 단계에는 크기 {0}개를 포인트 단위로 작은 것부터 나열해야 합니다. 기본 단계를 사용합니다.
-PrintText.PrintFootnoteNotPrinted	{1}의 각주 “{0}”이(가) 페이지 아래쪽 공간보다 높고 나누어 인쇄할 수 없어 인쇄물에서 빠졌습니다. 각주를 장 뒤, 책 뒤 또는 참조 위치에 배치하세요.
+PrintText.PrintFootnoteNotPrinted	{1}의 각주 “{0}”이(가) 인쇄물에 온전히 들어 있지 않습니다. 각주를 장 뒤, 책 뒤 또는 참조 위치에 배치하세요.
 PrintText.PrintFootnoteOnDifferentPage	{1}의 각주 “{0}”이(가) PDF {2}페이지에 인쇄되었습니다. 첫 참조는 PDF {3}페이지에 있습니다.
 PrintText.PrintHyphenationNeedsTheBookLanguage	하이픈 넣기가 켜져 있지만 일부 텍스트에 언어가 선언되어 있지 않습니다. 이러한 단어에는 텍스트에 소프트 하이픈이 있는 곳에만 하이픈이 들어갑니다.
 PrintText.PrintHyphenationPatternsMissing	자동 하이픈 넣기가 언어 {0}의 표본 단어에서 나눌 위치를 찾지 못했습니다.

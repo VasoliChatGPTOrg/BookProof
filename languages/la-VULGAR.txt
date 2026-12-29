@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} ia est testu Unicode; illa codificatione 
 PrintText.PrintEncodingNotDecodable	{0} non se potet legere como {1}; se impremet como se declarat.
 PrintText.PrintFontEmbeddingNotAdjustable	Illu profilu disactivat illa incorporatione de tipos aut illa sua restrictione ad una parte. Illu PDF aduc incorporat in parte illos tipos que usat.
 PrintText.PrintFontSizeScaleNotValid	Illa iscala de mesuras de tipu debet abere {0} mesuras in puntos, primu illa plus pittinna. Se usat illa iscala solita.
-PrintText.PrintFootnoteNotPrinted	Illa nota de pede «{0}» de {1} est plus alta de illu pede de una pagina, que illa impressione non potet dividere; per istu mancat in illa impressione. Pone illas notas de pede depost illu capitlu, depost illu libru aut ad sua fonte.
+PrintText.PrintFootnoteNotPrinted	Illa nota de pede «{0}» de {1} non est tota in illa impressione. Pone illas notas de pede depost illu capitlu, depost illu libru aut ad sua fonte.
 PrintText.PrintFootnoteOnDifferentPage	Illa nota de pede «{0}» in {1} fuit impressa in illa pagina PDF {2}. Sua prima referentia est in illa pagina PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Illa divisione de parabolas est activa, magis alicunu testu non abet lingua declarata. Istas parabolas se dividunt solu ubi illu testu continet lineolas asconsas.
 PrintText.PrintHyphenationPatternsMissing	Illa divisione automatica non abet tropatos puntos de divisione in illas parabolas de proba pro illa lingua {0}.

@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} đã là văn bản Unicode; bảng mã �
 PrintText.PrintEncodingNotDecodable	Không đọc được {0} theo bảng mã {1}; tài liệu được in theo khai báo của chính nó.
 PrintText.PrintFontEmbeddingNotAdjustable	Cấu hình tắt việc nhúng hoặc tạo tập con phông chữ. PDF vẫn nhúng tập con của các phông chữ được dùng.
 PrintText.PrintFontSizeScaleNotValid	Thang cỡ chữ phải liệt kê {0} cỡ tính bằng point, từ nhỏ nhất. Thang mặc định được dùng.
-PrintText.PrintFootnoteNotPrinted	Cước chú “{0}” của {1} cao hơn phần chân của một trang, và bản in không tách được nó, nên nó bị thiếu trong bản in. Đặt cước chú sau chương, sau sách hoặc tại nguồn của chúng.
+PrintText.PrintFootnoteNotPrinted	Cước chú “{0}” của {1} không đầy đủ trong bản in. Đặt cước chú sau chương, sau sách hoặc tại nguồn của chúng.
 PrintText.PrintFootnoteOnDifferentPage	Cước chú “{0}” trong {1} được in ở trang PDF {2}. Tham chiếu đầu tiên của nó nằm ở trang PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Gạch nối từ đang bật, nhưng một số văn bản chưa khai báo ngôn ngữ. Các từ đó chỉ được gạch nối ở nơi văn bản có gạch nối mềm.
 PrintText.PrintHyphenationPatternsMissing	Gạch nối từ tự động không tìm thấy điểm ngắt nào trong các từ mẫu của ngôn ngữ {0}.

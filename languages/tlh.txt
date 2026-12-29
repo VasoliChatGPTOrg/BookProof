@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	Unicode mu'mey 'oH {0}'e'; Hal ngutlh ngoq {1
 PrintText.PrintEncodingNotDecodable	{1} lo'taHvIS {0} laDlaHbe' BookProof; ngutlh ngoq maqbogh lo'lu'.
 PrintText.PrintFontEmbeddingNotAdjustable	ngutlh tu'qom lanmeH mIw, 'ay' lanmeH mIw ghap mev DuH ghom. ngutlh tu'qom 'ay'mey lo'bogh lantaH PDF.
 PrintText.PrintFontSizeScaleNotValid	{0} juvmeH mI' (pt) ngaSnIS ngutlh juvmeH mI' tetlh; wa'DIch 'oHnIS mI' machqu''e'. tetlh motlh lo'lu'.
-PrintText.PrintFootnoteNotPrinted	{1} bIng QInHom “{0}” tIq law' tenwal pIrmuS tIq puS; wavlaHbe' nav paq, vaj Dach. paq 'ay' bertlhamDaq, paq bertlhamDaq, HalDaq ghap bIng QInHommey tIlan.
+PrintText.PrintFootnoteNotPrinted	{1} bIng QInHom “{0}” naQbe' nav paqDaq. paq 'ay' bertlhamDaq, paq bertlhamDaq, HalDaq ghap bIng QInHommey tIlan.
 PrintText.PrintFootnoteOnDifferentPage	PDF tenwal {2}: {1} bIng QInHom “{0}” ghItlhlu'pu'. rarwI'Daj wa'DIch tenwal: PDF tenwal {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Qap mu' wavmeH mIw, 'ach Hol Hutlh 'op mu'mey. tlheghHom So'lu'bogh ngaSchugh neH, mu'meyvam luwavlu'.
 PrintText.PrintHyphenationPatternsMissing	Hol {0}: chovnatlh mu'meyDaq wavmeH Daq tu'be'pu' mu' wavmeH mIw.

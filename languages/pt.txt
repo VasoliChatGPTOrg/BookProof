@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} já é texto Unicode; a codificação de 
 PrintText.PrintEncodingNotDecodable	Não é possível ler {0} como {1}; é impresso com a codificação que declara.
 PrintText.PrintFontEmbeddingNotAdjustable	O perfil desativa a incorporação ou os subconjuntos de fontes. Mesmo assim, o PDF incorpora subconjuntos das fontes que usa.
 PrintText.PrintFontSizeScaleNotValid	A escala de tamanhos de fonte deve listar tamanhos em pontos, do menor para o maior. Quantidade necessária: {0}. A escala padrão é usada.
-PrintText.PrintFootnoteNotPrinted	A nota de rodapé “{0}” de {1} é mais alta que o pé de uma página, que a impressão não consegue dividir; por isso, ela falta na impressão. Coloque as notas de rodapé depois do capítulo, depois do livro ou no local de origem.
+PrintText.PrintFootnoteNotPrinted	A nota de rodapé “{0}” de {1} não está completa na impressão. Coloque as notas de rodapé depois do capítulo, depois do livro ou no local de origem.
 PrintText.PrintFootnoteOnDifferentPage	A nota de rodapé “{0}” em {1} foi impressa na página {2} do PDF. A primeira referência está na página {3} do PDF.
 PrintText.PrintHyphenationNeedsTheBookLanguage	A hifenização está ativada, mas parte do texto não tem idioma declarado. Essas palavras são hifenizadas somente onde o texto contém hifens opcionais.
 PrintText.PrintHyphenationPatternsMissing	A hifenização automática não encontrou pontos de quebra nas palavras de amostra para o idioma {0}.

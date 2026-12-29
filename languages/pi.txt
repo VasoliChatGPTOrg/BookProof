@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} pageva Unicode-pāṭho; {1} iti pavesasa
 PrintText.PrintEncodingNotDecodable	{0} {1} iti saṅketena paṭhituṃ na sakkā; taṃ attano paññattiyā muddīyati.
 PrintText.PrintFontEmbeddingNotAdjustable	Vidhānaṃ muddakkharānaṃ antoṭhapanaṃ vā ekadesagahaṇaṃ vā nivāreti. Tathāpi PDF-paṇṇe yojitamuddakkharānaṃ ekadesā antoṭhapīyanti.
 PrintText.PrintFontSizeScaleNotValid	Akkharaparimāṇānaṃ māno point-mānena khuddakatamato paṭṭhāya parimāṇāni vadetu, saṅkhyā: {0}. Pākatiko māno yojīyati.
-PrintText.PrintFootnoteNotPrinted	{1} iti ettha “{0}” iti adhoṭippanī piṭṭhapādato uccatarā, muddanañca taṃ vibhajituṃ na sakkoti, tasmā sā muddane natthi. Adhoṭippaniyo paricchedassa ante, potthakassa ante, pabhavaṭṭhāne vā ṭhapehi.
+PrintText.PrintFootnoteNotPrinted	{1} iti ettha “{0}” iti adhoṭippanī muddane paripuṇṇā natthi. Adhoṭippaniyo paricchedassa ante, potthakassa ante, pabhavaṭṭhāne vā ṭhapehi.
 PrintText.PrintFootnoteOnDifferentPage	{1} iti ettha “{0}” iti adhoṭippanī PDF-piṭṭhe {2} mudditā. Tassā paṭhamo niddeso PDF-piṭṭhe {3} atthi.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Padacchedo pavattati, ekaccassa pana pāṭhassa bhāsā na paññattā. Tāni padāni tattheva chijjanti, yattha pāṭhe gūḷhasandhirekhā santi.
 PrintText.PrintHyphenationPatternsMissing	Sayaṃpavatto padacchedo parikkhitapadesu chedaṭṭhānaṃ na labhi, bhāsā: {0}.

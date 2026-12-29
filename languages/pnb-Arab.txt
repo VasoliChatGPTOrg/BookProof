@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	⁨{0}⁩ پہلاں ای یونیکوڈ مت
 PrintText.PrintEncodingNotDecodable	⁨{0}⁩ نوں ⁨{1}⁩ وانگ نہیں پڑھیا جا سکدا؛ ایہ اپنی دسی انکوڈنگ نال چھپدا اے۔
 PrintText.PrintFontEmbeddingNotAdjustable	پروفائل فونٹ ایمبیڈ کرنا یا اوہناں دے ٹوٹے بناؤنا بند کردی اے۔ PDF فیر وی اپنے ورتے فونٹاں دے ٹوٹے ایمبیڈ کردی اے۔
 PrintText.PrintFontSizeScaleNotValid	فونٹ سائزاں دے سکیل وچ پوائنٹاں وچ ⁨{0}⁩ سائز ہونے لازم نیں، سب توں نِکا پہلاں۔ ڈیفالٹ سکیل ورتیا گیا اے۔
-PrintText.PrintFootnoteNotPrinted	⁨{1}⁩ دا فٹ نوٹ “⁨{0}⁩” صفحے دے تھلے والی تھاں توں اُچا اے، تے چھپائی اوہنوں ونڈ نہیں سکدی، ایس لئی اوہ چھپائی وچ نہیں۔ فٹ نوٹ باب توں بعد، کتاب توں بعد یا اپنے حوالے دی تھاں اُتے رکھو۔
+PrintText.PrintFootnoteNotPrinted	⁨{1}⁩ دا فٹ نوٹ “⁨{0}⁩” چھپائی وچ پورا نہیں۔ فٹ نوٹ باب توں بعد، کتاب توں بعد یا اپنے حوالے دی تھاں اُتے رکھو۔
 PrintText.PrintFootnoteOnDifferentPage	⁨{1}⁩ دا فٹ نوٹ “⁨{0}⁩” PDF صفحہ ⁨{2}⁩ اُتے چھپیا۔ ایہدا پہلا حوالہ PDF صفحہ ⁨{3}⁩ اُتے اے۔
 PrintText.PrintHyphenationNeedsTheBookLanguage	لفظ توڑنا چالو اے، پر کجھ متن دی زبان نہیں دسی گئی۔ اوہ لفظ صرف اوتھے ٹُٹدے نیں جتھے متن وچ نرم ہائفن ہون۔
 PrintText.PrintHyphenationPatternsMissing	خودکار لفظ توڑن نوں زبان ⁨{0}⁩ دے پرکھے لفظاں وچ توڑن دی کوئی تھاں نہیں لبھی۔

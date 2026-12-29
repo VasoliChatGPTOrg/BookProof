@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} wis teks Unicode; enkoding input {1} ora 
 PrintText.PrintEncodingNotDecodable	{0} ora bisa diwaca minangka {1}; dicetak miturut deklarasine dhewe.
 PrintText.PrintFontEmbeddingNotAdjustable	Profil mateni panempelan utawa subset font. PDF tetep nempelake subset font sing digunakake.
 PrintText.PrintFontSizeScaleNotValid	Skala ukuran font kudu ndhaptar {0} ukuran ing point, saka sing paling cilik. Skala default digunakake.
-PrintText.PrintFootnoteNotPrinted	Cathetan sikil “{0}” saka {1} luwih dhuwur tinimbang sikil kaca, sing ora bisa dipisah cetakan, mula ora ana ing cetakan. Selehake cathetan sikil ing mburi bab, ing mburi buku utawa ing sumbere.
+PrintText.PrintFootnoteNotPrinted	Cathetan sikil “{0}” saka {1} ora jangkep ing cetakan. Selehake cathetan sikil ing mburi bab, ing mburi buku utawa ing sumbere.
 PrintText.PrintFootnoteOnDifferentPage	Cathetan sikil “{0}” ing {1} dicetak ing kaca PDF {2}. Referensi pisanane ana ing kaca PDF {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Pamedhotan tembung urip, nanging ana teks sing ora nyebut basane. Tembung iku mung dipedhot ing panggonan sing ngemot tandha hubung alus.
 PrintText.PrintHyphenationPatternsMissing	Pamedhotan tembung otomatis ora nemokake titik pedhot ing tembung conto kanggo basa {0}.

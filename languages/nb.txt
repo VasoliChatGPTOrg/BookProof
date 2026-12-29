@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} er allerede Unicode-tekst; tegnkodingen {
 PrintText.PrintEncodingNotDecodable	{0} kan ikke leses som {1}; det skrives ut med tegnkodingen det selv oppgir.
 PrintText.PrintFontEmbeddingNotAdjustable	Profilen slår av innebygging av skrifter eller bruk av delsett. PDF-en bygger likevel inn delsett av skriftene den bruker.
 PrintText.PrintFontSizeScaleNotValid	Skalaen for skriftstørrelser må angi {0} størrelser i punkt, den minste først. Standardskalaen brukes.
-PrintText.PrintFootnoteNotPrinted	Fotnoten «{0}» i {1} er høyere enn det er plass til nederst på en side, og utskriften kan ikke dele den, så den mangler i utskriften. Plasser fotnotene etter kapitlet, etter boken eller ved kilden.
+PrintText.PrintFootnoteNotPrinted	Fotnoten «{0}» i {1} er ikke fullstendig i utskriften. Plasser fotnotene etter kapitlet, etter boken eller ved kilden.
 PrintText.PrintFootnoteOnDifferentPage	Fotnoten «{0}» i {1} ble skrevet ut på PDF-side {2}. Den første henvisningen til den står på PDF-side {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Orddeling er på, men en del tekst har ikke angitt språk. Disse ordene deles bare der teksten inneholder myke bindestreker.
 PrintText.PrintHyphenationPatternsMissing	Automatisk orddeling fant ingen delingssteder i de prøvde ordene for språket {0}.

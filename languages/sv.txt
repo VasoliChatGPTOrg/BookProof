@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} är redan Unicode-text; indatakodningen {
 PrintText.PrintEncodingNotDecodable	{0} går inte att läsa som {1}; dokumentet skrivs ut med den kodning det själv anger.
 PrintText.PrintFontEmbeddingNotAdjustable	Profilen stänger av inbäddning eller delmängder av teckensnitt. PDF:en bäddar ändå in delmängder av de teckensnitt den använder.
 PrintText.PrintFontSizeScaleNotValid	Skalan för teckenstorlekar måste ange {0} storlekar i punkter, den minsta först. Standardskalan används.
-PrintText.PrintFootnoteNotPrinted	Fotnoten ”{0}” i {1} är högre än utrymmet längst ned på en sida och utskriften kan inte dela den, så den saknas i utskriften. Placera fotnoterna efter kapitlet, efter boken eller vid hänvisningen.
+PrintText.PrintFootnoteNotPrinted	Fotnoten ”{0}” i {1} är inte fullständig i utskriften. Placera fotnoterna efter kapitlet, efter boken eller vid hänvisningen.
 PrintText.PrintFootnoteOnDifferentPage	Fotnoten ”{0}” i {1} skrevs ut på PDF-sida {2}. Dess första hänvisning finns på PDF-sida {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Avstavning är på, men en del text har inget angivet språk. De orden avstavas bara där texten innehåller mjuka bindestreck.
 PrintText.PrintHyphenationPatternsMissing	Den automatiska avstavningen hittade inga brytpunkter i de undersökta orden för språket {0}.

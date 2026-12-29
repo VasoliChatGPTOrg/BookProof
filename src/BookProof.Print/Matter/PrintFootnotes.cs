@@ -14,7 +14,7 @@ internal sealed record PrintPlacedFootnote( string Path, string CallId, string T
 /// flow's copies of the documents; the book itself is never changed. A footnote is a note a document marks as one that a
 /// note reference of the same document calls. At the foot of the page a note moves to just after its first call and
 /// becomes a <c>float: footnote</c>, which the engine sets at the foot of the page that call lands on, without numbers of
-/// its own. Collected behind its chapter or behind the book, it leaves the text in the order of its first call and stands
+/// its own; what that page has no room for goes on at the foot of the next pages (#418). Collected behind its chapter or behind the book, it leaves the text in the order of its first call and stands
 /// in a collection of endnotes under the notes heading and, behind the book, under the title of its chapter, with a
 /// backlink to its call where it has none. Numbering changes the first run of digits of each call and of the backlinks
 /// that return to it. Every note keeps its IDs and source anchors; endnotes, uncalled notes and notes in other documents
@@ -53,6 +53,12 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
 
     /// <summary>How much of the text of a footnote a finding quotes.</summary>
     private const int ExcerptLength = 60;
+
+    /// <summary>The fewest letters of a footnote on a page after which it goes on: fewer are no evidence that it stands there.</summary>
+    private const int FewestContinuedLetters = 4;
+
+    /// <summary>How many letters at the end of a part may belong to what follows it on the page, such as a page number that reads like the note goes on.</summary>
+    private const int CoincidentLetters = 4;
 
     private readonly List<( string? Chapter, INode[] Notes )> _endOfBook = [];
 
@@ -128,7 +134,7 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
 
     /// <summary>
     /// Reports footnotes missing from the PDF (#594) or printed on another page than their first call (#588).
-    /// Layout text runs omit footnote bodies, so the PDF's text layer establishes where the note was printed.
+    /// The PDF's text layer establishes where the note was printed: it is what a reader finds, and holds nothing but what is on the page.
     /// </summary>
     internal static IEnumerable<PrintFinding> PlacementFindings( ImmutableArray<PrintPlacedFootnote> placed, HtmlDocument document, ImmutableArray<byte> pdf )
     {
@@ -157,16 +163,21 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
         }
     }
 
-    /// <summary>A displaced footnote needs both a known first call and one unambiguous occurrence of its text on a PDF page.</summary>
+    /// <summary>
+    /// A displaced footnote needs both a known first call and one unambiguous occurrence of its text on a PDF page. A footnote that goes on at the foot of the
+    /// next pages (#418) stands on the page where it begins.
+    /// </summary>
     internal static PrintFinding? Finding( PrintPlacedFootnote note, string printed, IReadOnlyList<string> pages, ( int Call, int Note )? linkedPages )
     {
-        if ( !printed.Contains( note.Letters, StringComparison.Ordinal ) )
+        var isWhole = printed.Contains( note.Letters, StringComparison.Ordinal );
+        var continued = isWhole ? null : FirstPageOfContinued( note.Letters, pages );
+        if ( !isWhole && continued is null )
             return new( PrintFindingKind.FootnoteNotPrinted, ErrorText.Format( PrintText.PrintFootnoteNotPrinted, note.Excerpt, note.Path ), note.Path );
 
         if ( linkedPages is not { } linked || linked.Call == linked.Note || note.Letters.Length == 0 )
             return null;
 
-        int? printedPage = null;
+        var printedPage = continued;
         for ( var page = 0; page < pages.Count; page ++ )
         {
             var offset = pages[ page ].IndexOf( note.Letters, StringComparison.Ordinal );
@@ -181,6 +192,52 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
         return printedPage == linked.Note
             ? new( PrintFindingKind.FootnoteOnDifferentPage, ErrorText.Format( PrintText.PrintFootnoteOnDifferentPage, note.Excerpt, note.Path, linked.Note + 1, linked.Call + 1 ), note.Path, linked.Note )
             : null;
+    }
+
+    /// <summary>
+    /// The page on which a footnote begins that goes on over the pages after it, or null where the pages do not hold all of its letters. Every page holds the
+    /// part that follows the one of the page before, so a line that is missing, repeated or out of order leaves the footnote incomplete (#418).
+    /// </summary>
+    internal static int? FirstPageOfContinued( string letters, IReadOnlyList<string> pages )
+    {
+        for ( var first = 0; first < pages.Count - 1; first ++ )
+        {
+            HashSet<int> reached = [ 0 ];
+            foreach ( var page in pages.Skip( first ) )
+            {
+                if ( reached.Any( start => page.Contains( letters[ start .. ], StringComparison.Ordinal ) ) )
+                    return first;
+
+                reached = [ .. reached.SelectMany( start => EndsOfPart( letters, start, page ) ) ];
+                if ( reached.Count == 0 )
+                    break;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Where the part of a footnote that begins at an offset can end on a page: with the longest text found there, or a few letters before.</summary>
+    private static IEnumerable<int> EndsOfPart( string letters, int start, string page )
+    {
+        var ( found, missing ) = ( 0, letters.Length - start );
+        while ( missing - found > 1 )
+        {
+            var length = ( found + missing ) / 2;
+            if ( page.Contains( letters.Substring( start, length ), StringComparison.Ordinal ) )
+            {
+                found = length;
+            }
+            else
+            {
+                missing = length;
+            }
+        }
+
+        return Enumerable.Range( 0, CoincidentLetters + 1 )
+            .Select( fewer => found - fewer )
+            .Where( length => length >= FewestContinuedLetters )
+            .Select( length => start + length );
     }
 
     /// <summary>

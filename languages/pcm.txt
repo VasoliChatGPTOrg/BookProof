@@ -2928,7 +2928,7 @@ PrintText.PrintEncodingKeptUnicode	{0} na Unicode text already; we no apply di i
 PrintText.PrintEncodingNotDecodable	We no fit read {0} as {1}; e go print di way e declare imsef.
 PrintText.PrintFontEmbeddingNotAdjustable	Di profile off font embedding or subsetting. Di PDF still dey embed subset of di font dem wey e dey use.
 PrintText.PrintFontSizeScaleNotValid	Di scale for font size must list {0} size for point, di smallest one first. We dey use di default scale.
-PrintText.PrintFootnoteNotPrinted	Di footnote “{0}” of {1} tall pass di foot of one page, and di print no fit divide am, so e no dey di print. Put di footnote dem afta di chapter, afta di book or for dia source place.
+PrintText.PrintFootnoteNotPrinted	Di footnote “{0}” of {1} no complete for di print. Put di footnote dem afta di chapter, afta di book or for dia source place.
 PrintText.PrintFootnoteOnDifferentPage	Di footnote “{0}” inside {1} print for PDF page {2}. Im first reference dey PDF page {3}.
 PrintText.PrintHyphenationNeedsTheBookLanguage	Divide word dey on, but some text no declare language. Dat word dem go divide only wia di text get soft hyphen.
 PrintText.PrintHyphenationPatternsMissing	Automatic divide word no find any place to break for di word dem wey we test for language {0}.
