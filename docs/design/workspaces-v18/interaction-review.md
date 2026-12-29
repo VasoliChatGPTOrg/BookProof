@@ -171,7 +171,7 @@ does not open overflow menus or trigger contextual pages that need an object sel
 
 | Page and related test | V18 groups in order | Check in the running app |
 | --- | --- | --- |
-| [Home](../../../tests/BookProof.App.Tests/ShellChecks.FileCommands.cs) | Clipboard → Book → Workspace → Output → Assistant → Help | Check Paste choices and the F1 command list. No native AI provider or permission flow is installed. |
+| [Home](../../../tests/BookProof.App.Tests/ShellChecks.FileCommands.cs) | Clipboard → Book → Workspace → Output → Assistant → Help | Check Paste choices and the F1 command list. The Assistant commands stay visibly unavailable: no provider or permission flow is installed. |
 | [Format](../../../tests/BookProof.App.Tests/EditingChecks.ParagraphFormatting.cs) | Font → Paragraph → Active style → Structure → Typography | One spacing action should reach both fields without losing the range. |
 | [Insert](../../../tests/BookProof.App.Tests/EditingChecks.LinkEditing.cs) | Content → Structure → Links | Open the dialog on the selection and cancel without a draft change. |
 | [Styles](../../../tests/BookProof.App.Tests/StyleChecks.StyleInventory.cs) | Style gallery → Definitions → Library → Optimization | Distinguish browsing the library from applying a style. |
@@ -201,7 +201,8 @@ does not open overflow menus or trigger contextual pages that need an object sel
 
 #### Remaining evidence
 
-- [ ] Compare all twelve workspace strips and 27 pages at the same revision.
+- [x] Compare all twelve workspace strips and 27 pages at the same revision:
+  [native comparison](native-comparison.md).
 - [x] Check enabled state and focus with keyboard, pointer and a translated interface.
   [One walk](../../../tests/BookProof.App.Tests/ShellChecks.RibbonFocus.cs) uses Tab alone on all 27 pages, in Serbian and
   in Hebrew, which reads from the right. Tab reaches every available control and no unavailable one, focus is visible, each control

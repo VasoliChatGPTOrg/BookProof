@@ -1060,4 +1060,19 @@
   <data name="InterfaceLanguageScope" xml:space="preserve">
     <value>Промена важи одмах. Књига, њен језик и ваши нацрти остају какви јесу.</value>
   </data>
+  <data name="Assistant" xml:space="preserve">
+    <value>Асистент</value>
+  </data>
+  <data name="AssistantConnect" xml:space="preserve">
+    <value>Повежи асистента</value>
+  </data>
+  <data name="AssistantPermissions" xml:space="preserve">
+    <value>Дозволе асистента</value>
+  </data>
+  <data name="AssistantActivity" xml:space="preserve">
+    <value>Активност асистента</value>
+  </data>
+  <data name="AssistantNotAvailable" xml:space="preserve">
+    <value>Ова верзија нема асистента вештачке интелигенције. Ништа из ваших књига се не шаље.</value>
+  </data>
 </root>

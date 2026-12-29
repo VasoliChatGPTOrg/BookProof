@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	თემატური წყვეტა
 RichContentText.RibbonAutoIncrementPrintedPage	ნაბეჭდი გვერდის ავტომატური ზრდა
 RichContentText.RibbonUsePdfPageForMarker	PDF-ის გვერდის გამოყენება ნიშნულისთვის
 ShellText.ActiveSourceZoom	აქტიური წყაროს მასშტაბი
+ShellText.Assistant	ასისტენტი
+ShellText.AssistantActivity	AI-ის აქტივობა
+ShellText.AssistantConnect	AI-ის დაკავშირება
+ShellText.AssistantNotAvailable	ამ ვერსიას AI ასისტენტი არ აქვს. თქვენი წიგნებიდან არაფერი იგზავნება.
+ShellText.AssistantPermissions	AI-ის ნებართვები
 ShellText.BookContentIsProcessedLocally	წიგნის შიგთავსი ლოკალურად მუშავდება
 ShellText.ComputedPreview	გამოთვლილი გადახედვა
 ShellText.CssCascade	კასკადი

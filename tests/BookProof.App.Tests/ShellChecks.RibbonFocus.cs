@@ -1,5 +1,7 @@
 using System.Globalization;
 using Avalonia.Automation;
+using Avalonia.Controls.Presenters;
+using Avalonia.Media;
 using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
@@ -9,7 +11,7 @@ public sealed partial class ShellChecks
     private const int MaximumPageStops = 200;
 
     // #709, "Localize user-visible text, tooltips and accessible names. Verify focus order, keyboard-only operation", "usable pointer
-    // targets" and "Check all 27 ribbon tabs". The matrix of the workspaces checks the layout of each page; this walk uses the keyboard alone, in an interface that
+    // targets" and "Check all 27 ribbon tabs"; #709 also asks to keep actions that cannot run visibly unavailable. The matrix of the workspaces checks the layout of each page; this walk uses the keyboard alone, in an interface that
     // reads from the left and in one that reads from the right.
     [ AvaloniaTheory( DisplayName = "Tab reaches every available control of all 27 ribbon pages, each is large enough to press, and an unavailable command says why" ) ]
     [ InlineData( "Srpski (latinica)" ) ]
@@ -52,8 +54,22 @@ public sealed partial class ShellChecks
                     faults.Add( $"{tab}: {name} has no accessible name" );
                 }
 
-                if ( control is not { IsEffectivelyEnabled: false, Tag: string id } || !studio.HandlesCommand( id ) )
+                if ( control.Tag is not string id || !studio.HandlesCommand( id ) )
                     continue;
+                if ( control.IsEffectivelyEnabled )
+                {
+                    if ( studio.CommandUnavailable( id ) is { } hidden )
+                    {
+                        faults.Add( $"{tab}: {name} ({id}) looks available: {hidden}" );
+                    }
+                    continue;
+                }
+
+                // Only its ink fades: a box of its own would make it stand out among the flat commands. The choices of a gallery are boxes.
+                if ( ( control is SplitButton || control.Classes.Contains( StudioClasses.Command ) ) && control.GetVisualDescendants().OfType<ContentPresenter>().Any( part => part.Background is ISolidColorBrush { Color.A: > 0 } ) )
+                {
+                    faults.Add( $"{tab}: {name} ({id}) is unavailable and has a surface of its own" );
+                }
                 ToolTip.SetIsOpen( control, true );
                 if ( studio.CommandUnavailable( id ) is not { } reason || ( ToolTip.GetTip( control ) as string )?.Contains( reason, StringComparison.Ordinal ) != true )
                 {

@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	موضوع دا بریک
 RichContentText.RibbonAutoIncrementPrintedPage	چھپیا صفحہ نمبر آپے ودھاؤ
 RichContentText.RibbonUsePdfPageForMarker	نشان لئی PDF صفحہ ورتو
 ShellText.ActiveSourceZoom	چالو سورس دا زوم
+ShellText.Assistant	مددگار
+ShellText.AssistantActivity	اے آئی دی سرگرمی
+ShellText.AssistantConnect	اے آئی جوڑو
+ShellText.AssistantNotAvailable	ایس ورژن وچ اے آئی مددگار نہیں۔ تہاڈیاں کتاباں وچوں کجھ نہیں گھلیا جاندا۔
+ShellText.AssistantPermissions	اے آئی دیاں اجازتاں
 ShellText.BookContentIsProcessedLocally	کتاب دے مواد اُتے ایسے کمپیوٹر وچ کم ہوندا اے
 ShellText.ComputedPreview	حساب کیتی جھلک
 ShellText.CssCascade	کیسکیڈ
