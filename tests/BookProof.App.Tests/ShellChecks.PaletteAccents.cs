@@ -36,7 +36,6 @@ public sealed partial class ShellChecks
     [ AvaloniaFact( DisplayName = "Every palette paints default sliders, selections and check marks with its own accent, keeps active apart from success and follows a theme change at once" ) ]
     public void PaletteAccents()
     {
-        var requested = Application.Current!.RequestedThemeVariant;
         var studio = OpenRevision( Sample( "revision.epub" ) );
         var dialog = Track( new Window
         {
@@ -44,12 +43,8 @@ public sealed partial class ShellChecks
         } );
         dialog.Show( studio );
         var seen = new HashSet<Color>();
-        ThemeVariant[] variants = [ ThemeVariant.Light, ThemeVariant.Dark, StudioThemes.Graphite, StudioThemes.WarmLight, StudioThemes.HighContrastDark, StudioThemes.HighContrastLight ];
-        foreach ( var variant in variants )
+        foreach ( var variant in ShowPalettes( studio, dialog ) )
         {
-            Application.Current.RequestedThemeVariant = variant;
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
             var accent = Palette( "Studio.Accent" );
             Assert.True( studio.ActualThemeVariant == variant && seen.Add( accent ), $"{variant}: the palette has no accent of its own" );
 
@@ -91,6 +86,30 @@ public sealed partial class ShellChecks
 
         dialog.Close();
         studio.CloseTestSession();
-        Application.Current.RequestedThemeVariant = requested;
+    }
+
+    /// <summary>Shows the windows in every palette in turn, high contrast included, and restores the requested one afterwards.</summary>
+    private static IEnumerable<ThemeVariant> ShowPalettes( params Window[] windows )
+    {
+        var requested = Application.Current!.RequestedThemeVariant;
+        try
+        {
+            ThemeVariant[] variants = [ ThemeVariant.Light, ThemeVariant.Dark, StudioThemes.Graphite, StudioThemes.WarmLight, StudioThemes.HighContrastDark, StudioThemes.HighContrastLight ];
+            foreach ( var variant in variants )
+            {
+                Application.Current.RequestedThemeVariant = variant;
+                Dispatcher.UIThread.RunJobs();
+                foreach ( var window in windows )
+                {
+                    window.UpdateLayout();
+                }
+
+                yield return variant;
+            }
+        }
+        finally
+        {
+            Application.Current.RequestedThemeVariant = requested;
+        }
     }
 }
