@@ -40,6 +40,16 @@ public sealed partial class ReferenceChecks
         return ( command, dialog );
     }
 
+    /// <summary>Opens the library and searches it for the two scripted editions of the Kritik der reinen Vernunft.</summary>
+    private static ( Task Command, Window Dialog, ListBox Editions ) OpenKantEditions( StudioWindow studio )
+    {
+        var ( command, dialog ) = OpenZoteroLibrary( studio );
+        Find<TextBox>( dialog, "ZoteroLibrarySearch" ).Text = "Kritik";
+        Dispatcher.UIThread.RunJobs();
+        WaitForUi( () => ViewOf<ZoteroLibraryDialog>( dialog ).Loading.IsCompleted );
+        return ( command, dialog, Find<ListBox>( dialog, "ZoteroLibraryRecords" ) );
+    }
+
     // #387 and #687. The library and Update records checks start from the same disconnected revision and compare its bytes at the end.
     private ( StudioWindow Studio, Dictionary<string, byte[]> Initial ) OpenDisconnectedZoteroRevision()
     {
