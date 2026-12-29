@@ -153,11 +153,8 @@ public sealed partial class ReferenceChecks
                 "The web records were not added with their Zotero identity" );
 
             // The desktop client's record of the same library and key is the record just added; its other edition is not.
-            ( browse, library ) = OpenZoteroLibrary( studio );
-            Find<TextBox>( library, "ZoteroLibrarySearch" ).Text = "Kritik";
-            Dispatcher.UIThread.RunJobs();
-            WaitForUi( () => ViewOf<ZoteroLibraryDialog>( library ).Loading.IsCompleted );
-            var marked = Find<ListBox>( library, "ZoteroLibraryRecords" ).Items.OfType<ViewChoice<BibliographicItem>>().ToDictionary( row => row.Value.Key.Item, row => row.Caption.EndsWith( UiText.Format( ZoteroUiText.ZoteroRecordInProject, "" ), StringComparison.Ordinal ) );
+            ( browse, library, var editions ) = OpenKantEditions( studio );
+            var marked = editions.Items.OfType<ViewChoice<BibliographicItem>>().ToDictionary( row => row.Value.Key.Item, row => row.Caption.EndsWith( UiText.Format( ZoteroUiText.ZoteroRecordInProject, "" ), StringComparison.Ordinal ) );
             Assert.True( marked is { Count: 2 } && marked[ "KANT1781" ] && !marked[ "KANT1787" ], "The same Zotero item read from the desktop is not recognized as the web record, or another edition is" );
             library.Close();
             Pump( browse );
