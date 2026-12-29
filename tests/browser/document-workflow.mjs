@@ -237,8 +237,11 @@ export async function exerciseDocuments(browser, engine, url, shots) {
     try {
         await waitForCanvas(page, url);
         const original = fixture();
+        // #675, run 2874. Firefox missed the second export after the fixed delay.
+        // Capture the title in Design before Code changes the ribbon and shifts the title.
+        const emptyTitle = await page.screenshot({ clip: BOOK_TITLE });
         await openEpub(page, 'proof.epub', original.buffer);
-        await page.waitForTimeout(1_500);
+        const openedTitle = await waitForBookTitle(page, title => !title.equals(emptyTitle), 'The EPUB title did not appear');
         await editChapter(page, engine, shots);
         const first = await exportEpub(page);
         assert.ok(first.chapter.includes(TEXT + EDIT), 'The exported paragraph is missing the committed browser edit');
@@ -246,7 +249,7 @@ export async function exerciseDocuments(browser, engine, url, shots) {
 
         await waitForCanvas(page, url);
         await openEpub(page, 'proof.edited.epub', first.bytes);
-        await page.waitForTimeout(1_500);
+        await waitForBookTitle(page, title => title.equals(openedTitle), 'The edited EPUB title did not reappear');
         const reopened = await exportEpub(page);
         assert.equal(reopened.chapter, first.chapter, 'The reopened EPUB changed the chapter');
         const themeRepaintMs = await checkSystemTheme(page, engine, shots);
@@ -269,12 +272,11 @@ export async function exerciseDocuments(browser, engine, url, shots) {
     }
 }
 
-async function waitForBookTitle(page, title, message) {
+async function waitForBookTitle(page, matches, message) {
     const deadline = Date.now() + OPEN_TIMEOUT_MS;
-    let currentTitle;
     do {
-        currentTitle = await page.screenshot({ clip: BOOK_TITLE });
-        if (currentTitle.equals(title)) return;
+        const currentTitle = await page.screenshot({ clip: BOOK_TITLE });
+        if (matches(currentTitle)) return currentTitle;
         await page.waitForTimeout(CONTROL_PAINT_MS);
     } while (Date.now() < deadline);
     assert.fail(message);
@@ -301,7 +303,7 @@ async function exerciseLargeBook(context, page, engine, url, shots) {
         };
         const before = cdp ? await memoryMiB() : null;
         await openEpub(page, 'large-proof.epub', large.buffer);
-        await waitForBookTitle(page, openedTitle, 'The large EPUB title did not appear');
+        await waitForBookTitle(page, title => title.equals(openedTitle), 'The large EPUB title did not appear');
 
         if (cdp) {
             memory = {
@@ -329,7 +331,7 @@ async function exerciseLargeBook(context, page, engine, url, shots) {
     // The downloaded copy is a valid EPUB for the browser head itself: it opens again in a fresh workspace.
     await waitForCanvas(page, url);
     await openEpub(page, 'large-proof.edited.epub', exported.bytes);
-    await waitForBookTitle(page, openedTitle, 'The exported large EPUB did not reopen');
+    await waitForBookTitle(page, title => title.equals(openedTitle), 'The exported large EPUB did not reopen');
     await page.screenshot({ path: join(shots, `${engine}-large-reopened.png`) });
     return { largeExportedBytes: exported.bytes.length, largeExportMs, memory };
 }
