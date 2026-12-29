@@ -152,6 +152,7 @@ public sealed partial class StudioWindow
 
     private void RegisterCustomWorkspaces()
     {
+        LayoutPicker.Register( _commandRouter );
         WorkspaceManagementMenu.RegisterWorkspaces( _commandRouter, CustomizeWorkspaceAsync, ManageWorkspacesAsync, ExportWorkspaceAsync, ImportWorkspaceAsync );
         foreach ( var template in _runtime.WorkspaceTemplates )
         {

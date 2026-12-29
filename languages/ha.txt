@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Layin raba jigo
 RichContentText.RibbonAutoIncrementPrintedPage	Ƙara lambar shafin bugu kai-tsaye
 RichContentText.RibbonUsePdfPageForMarker	Yi amfani da shafin PDF don alama
 ShellText.ActiveSourceZoom	Zuƙowar tushe mai aiki
+ShellText.Assistant	Mataimaki
+ShellText.AssistantActivity	Ayyukan AI
+ShellText.AssistantConnect	Haɗa AI
+ShellText.AssistantNotAvailable	Wannan sigar ba ta da mataimakin AI. Ba a aika komai daga littattafanka.
+ShellText.AssistantPermissions	Izinin AI
 ShellText.BookContentIsProcessedLocally	Ana sarrafa abun cikin littafi a wannan naʼura
 ShellText.ComputedPreview	Samfotin ƙimar ƙarshe
 ShellText.CssCascade	Jerin fifiko
