@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	ܦܣܩܐ ܕܥܢܝܢܐ
 RichContentText.RibbonAutoIncrementPrintedPage	ܡܢܝ ܕܦܐ ܛܒܝܥܐ ܐܘܛܘܡܛܝܐܝܬ
 RichContentText.RibbonUsePdfPageForMarker	ܐܬܚܫܚ ܒܕܦܐ ܕ-PDF ܠܢܝܫܐ
 ShellText.ActiveSourceZoom	ܝܘܪܒܐ ܕܡܒܘܥܐ ܕܗܫܐ
+ShellText.Assistant	ܡܥܕܪܢܐ
+ShellText.AssistantActivity	ܥܒ̈ܕܐ ܕܗܘܢܐ ܥܒܝܕܐ
+ShellText.AssistantConnect	ܐܩܦ ܗܘܢܐ ܥܒܝܕܐ
+ShellText.AssistantNotAvailable	ܗܘܢܐ ܥܒܝܕܐ ܠܝܬܘܗܝ ܒܨܚܚܐ ܗܢܐ. ܡܢ ܟܬܒ̈ܝܟ ܠܐ ܡܫܬܕܪ ܡܕܡ.
+ShellText.AssistantPermissions	ܫܘܠܛܢ̈ܐ ܕܗܘܢܐ ܥܒܝܕܐ
 ShellText.BookContentIsProcessedLocally	ܟܬܒܐ ܡܬܦܠܚ ܒܡܐܢܐ ܗܢܐ
 ShellText.ComputedPreview	ܚܙܬܐ ܕܡܬܚܫܒܐ
 ShellText.CssCascade	ܫܘܫܠܬܐ ܕ-CSS

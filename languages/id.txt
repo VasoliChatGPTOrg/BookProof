@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Pemisah tematik
 RichContentText.RibbonAutoIncrementPrintedPage	Naikkan halaman cetak otomatis
 RichContentText.RibbonUsePdfPageForMarker	Gunakan halaman PDF untuk penanda
 ShellText.ActiveSourceZoom	Zoom sumber aktif
+ShellText.Assistant	Asisten
+ShellText.AssistantActivity	Aktivitas AI
+ShellText.AssistantConnect	Hubungkan AI
+ShellText.AssistantNotAvailable	Versi ini tidak memiliki asisten AI. Tidak ada isi buku Anda yang dikirim.
+ShellText.AssistantPermissions	Izin AI
 ShellText.BookContentIsProcessedLocally	Isi buku diproses secara lokal
 ShellText.ComputedPreview	Pratinjau hasil hitungan
 ShellText.CssCascade	Kaskade

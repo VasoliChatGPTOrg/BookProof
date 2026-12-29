@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	བརྗོད་མཚམས
 RichContentText.RibbonAutoIncrementPrintedPage	དཔར་མའི་ཤོག་གྲངས་རང་འཕེལ
 RichContentText.RibbonUsePdfPageForMarker	PDF ཤོག་ངོས་རྟགས་སུ་སྤྱད
 ShellText.ActiveSourceZoom	འཇུག་བཞིན་པའི་ཁུངས་དཔེའི་ཆེར་བསྐྱེད
+ShellText.Assistant	གྲོགས་བྱེད
+ShellText.AssistantActivity	བཟོས་པའི་བློའི་བྱ་བ
+ShellText.AssistantConnect	བཟོས་པའི་བློ་སྦྲེལ
+ShellText.AssistantNotAvailable	དཔེ་རིམ་འདི་ལ་བཟོས་པའི་བློ་མེད་དོ། ཁྱོད་ཀྱི་དཔེ་ལས་ཅི་ཡང་མི་གཏོང་ངོ་།
+ShellText.AssistantPermissions	བཟོས་པའི་བློའི་གནང་བ
 ShellText.BookContentIsProcessedLocally	གླེགས་བམ་གྱི་ནང་དོན་རང་གནས་སུ་སྒྲུབ་པ
 ShellText.ComputedPreview	བརྩིས་པའི་སྔོན་བལྟ
 ShellText.CssCascade	རིམ་འབབ

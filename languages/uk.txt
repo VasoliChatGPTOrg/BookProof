@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Тематичний розрив
 RichContentText.RibbonAutoIncrementPrintedPage	Автоматично збільшувати номер друкованої сторінки
 RichContentText.RibbonUsePdfPageForMarker	Узяти сторінку PDF для маркера
 ShellText.ActiveSourceZoom	Масштаб активного джерела
+ShellText.Assistant	Помічник
+ShellText.AssistantActivity	Дії ШІ
+ShellText.AssistantConnect	Під’єднати ШІ
+ShellText.AssistantNotAvailable	У цій версії немає помічника на основі ШІ. З ваших книжок нічого не надсилається.
+ShellText.AssistantPermissions	Дозволи ШІ
 ShellText.BookContentIsProcessedLocally	Вміст книги обробляється локально
 ShellText.ComputedPreview	Обчислений перегляд
 ShellText.CssCascade	Каскад
