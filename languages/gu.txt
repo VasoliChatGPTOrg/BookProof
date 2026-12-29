@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1}માં લખ્યા પ્રમ�
 PrintText.PrintLineHeightsNotCompared	{1}માં ન્યૂનતમ લાઇન ઊંચાઈ સાથે સરખાવી ન શકાયેલ લાઇન ઊંચાઈ: {0}. તે લખ્યા પ્રમાણે જ રાખેલ છે.
 PrintText.PrintColorShorthandsNotFiltered	{1}માં રંગ જાળવી રાખતી શૉર્ટહૅન્ડ ઘોષણાઓ: {0}, કારણ કે રંગ ફિલ્ટર પોતે વિસ્તૃત ન કરે તેવા શૉર્ટહૅન્ડમાંથી રંગ કાઢતું નથી.
 PrintText.PrintStyleSourceLines	{0}, લાઇન {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} પ્રથમ દસ્તાવેજ જેવી જ સ્ટાઇલશીટ સાથે લિંક કરેલ નથી; પ્રિન્ટ લેઆઉટમાં દરેક સ્ટાઇલશીટ આખા પુસ્તક પર લાગુ થાય છે.
 PrintText.ThePrintLayoutCannotDrawAnImage	પ્રિન્ટ લેઆઉટ છબી {0} દોરી શકતું નથી.
 PrintText.ThePrintLayoutCannotLoadAResource	પ્રિન્ટ લેઆઉટ {0} લોડ કરી શકતું નથી; તેનો સંદર્ભ આપતી વસ્તુઓ તેના વિના છપાય છે.
 PrintText.ThePrintLayoutCannotReadADocument	{0}ને તેણે જાહેર કરેલ એન્કોડિંગથી ડીકોડ કરી શકાતું નથી; તે છપાતું નથી.

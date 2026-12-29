@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	ܦܘ̈ܩܕܐ ܟܪ̈ܝܐ ܒܓܘ ⁨{1}⁩ ܕ
 PrintText.PrintLineHeightsNotCompared	ܪ̈ܘܡܐ ܕܣܪ̈ܛܐ ܒܓܘ ⁨{1}⁩ ܕܠܐ ܐܬܡܨܝܘ ܠܡܬܦܚܡܘ ܥܡ ܒܨܝܪܘܬ ܪܘܡܐ ܕܣܪܛܐ ܘܐܬܢܛܪܘ ܐܝܟ ܕܟܬܝܒܝܢ: ⁨{0}⁩.
 PrintText.PrintColorShorthandsNotFiltered	ܦܘ̈ܩܕܐ ܟܪ̈ܝܐ ܒܓܘ ⁨{1}⁩ ܕܢܛܪܝܢ ܓܘܢܗܘܢ: ⁨{0}⁩. ܡܨܠܠܢܐ ܕܓܘܢ̈ܐ ܠܐ ܡܪܝܡ ܓܘܢ̈ܐ ܡܢ ܦܘ̈ܩܕܐ ܟܪ̈ܝܐ ܕܠܐ ܦܫܛ.
 PrintText.PrintStyleSourceLines	⁨{0}⁩، ܣܪ̈ܛܐ ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	⁨{0}⁩ ܠܐ ܐܣܝܪ ܠܗܢܘܢ ܛܪ̈ܦܐ ܕܙܢܝ̈ܐ ܕܐܣܝܪ ܠܗܘܢ ܫܛܪܐ ܩܕܡܝܐ؛ ܒܛܘܟܣܐ ܕܛܒܥܐ ܟܠ ܛܪܦܐ ܕܙܢܝ̈ܐ ܡܫܬܡܠܐ ܒܟܠܗ ܟܬܒܐ.
 PrintText.ThePrintLayoutCannotDrawAnImage	ܛܘܟܣܐ ܕܛܒܥܐ ܠܐ ܡܨܐ ܕܢܨܘܪ ܨܘܪܬܐ ⁨{0}⁩.
 PrintText.ThePrintLayoutCannotLoadAResource	ܛܘܟܣܐ ܕܛܒܥܐ ܠܐ ܡܨܐ ܕܢܥܠ ⁨{0}⁩؛ ܡܕܡ ܕܡܬܕܟܪ ܠܗ ܡܬܛܒܥ ܕܠܐ ܗܘ.
 PrintText.ThePrintLayoutCannotReadADocument	ܠܐ ܡܨܝܐ ܕܢܬܩܪܐ ⁨{0}⁩ ܒܩܘܕܐ ܕܐܬܘ̈ܬܐ ܕܐܡܪ؛ ܠܐ ܡܬܛܒܥ.

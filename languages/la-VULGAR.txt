@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Declarationes curtas in {1} conservatas com
 PrintText.PrintLineHeightsNotCompared	Alturas de linea in {1} qui non se potent comparare con illa altura minima et fuerunt conservatas como iscriptas: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Declarationes curtas in {1} qui conservant suu colore, per que illu cribru de colores non tollet colores de declarationes que non estendet: {0}.
 PrintText.PrintStyleSourceLines	{0}, lineas {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} non ligat illas ipsas folias de istilos como illu primu documentu; in illa dispositione de impressione cata folia de istilos valet pro totu illu libru.
 PrintText.ThePrintLayoutCannotDrawAnImage	Illa dispositione de impressione non potet depingere illa imagine {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Illa dispositione de impressione non potet carricare {0}; illu qui illu nominat est impressu sine illu.
 PrintText.ThePrintLayoutCannotReadADocument	{0} non se potet decodificare con illa codificatione que declarat; non est impressu.

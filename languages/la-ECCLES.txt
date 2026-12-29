@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Declarationes breviatæ in {1} servatæ ut 
 PrintText.PrintLineHeightsNotCompared	Altitudines linearum in {1}, quæ cum minima altitudine lineæ conferri non potuerunt et ut scriptæ sunt manent: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Declarationes breviatæ in {1}, quæ colorem suum retinent: {0}; filtrum colorum colores non tollit ex declarationibus breviatis quas non expandit.
 PrintText.PrintStyleSourceLines	{0}, lineæ {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} cum aliis foliis stilorum conjungitur quam primum documentum; in dispositione impressionis omne folium stilorum ad totum librum pertinet.
 PrintText.ThePrintLayoutCannotDrawAnImage	Dispositio impressionis imaginem {0} depingere non potest.
 PrintText.ThePrintLayoutCannotLoadAResource	Dispositio impressionis {0} aperire non potest; quod ad illud remittit, sine eo imprimitur.
 PrintText.ThePrintLayoutCannotReadADocument	{0} per codificationem, quam declarat, legi non potest; non imprimitur.

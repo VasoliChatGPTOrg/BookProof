@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	ⲛⲧⲱϣ ⲉⲧϣⲁⲁⲧ ⲉⲃⲟⲗ 
 PrintText.PrintLineHeightsNotCompared	ⲛϫⲓⲥⲉ ⲛⲥⲧⲓⲭⲟⲥ ϩⲛ {1} ⲉⲛⲧⲁⲩϭⲱ ⲛⲑⲉ ⲉⲧⲟⲩⲥⲏϩ ⲙⲙⲟⲥ: {0}. ⲙⲡⲟⲩϣⲧⲟⲛⲧⲛⲟⲩ ⲉⲡⲉⲗⲁⲭⲓⲥⲧⲟⲛ ⲛϫⲓⲥⲉ ⲛⲥⲧⲓⲭⲟⲥ.
 PrintText.PrintColorShorthandsNotFiltered	ⲛⲧⲱϣ ⲉⲧϣⲁⲁⲧ ⲉⲃⲟⲗ ϩⲛ {1} ⲉⲧϩⲁⲣⲉϩ ⲉⲡⲉⲩⲁⲩⲁⲛ: {0}. ⲡⲥⲱⲧϥ ⲛⲛⲁⲩⲁⲛ ϥⲓ ⲁⲛ ⲛⲛⲁⲩⲁⲛ ⲉⲃⲟⲗ ϩⲛ ⲛⲧⲱϣ ⲉⲧⲉ ⲛϥⲡⲱϣ ⲙⲙⲟⲟⲩ ⲁⲛ.
 PrintText.PrintStyleSourceLines	{0}, ⲛⲉⲥⲧⲓⲭⲟⲥ {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ⲙⲏⲣ ⲁⲛ ⲉⲛϭⲱⲱⲃⲉ ⲛⲥⲙⲟⲧ ⲛⲟⲩⲱⲧ ⲙⲛ ⲡϣⲟⲣⲡ ⲛⲉⲅⲅⲣⲁⲫⲟⲛ. ϩⲛ ⲧⲧⲁⲝⲓⲥ ⲙⲡⲧⲱⲱⲃⲉ ϭⲱⲱⲃⲉ ⲛⲥⲙⲟⲧ ⲛⲓⲙ ⲉⲛⲉⲣⲅⲉⲓ ϩⲙ ⲡϫⲱⲱⲙⲉ ⲧⲏⲣϥ.
 PrintText.ThePrintLayoutCannotDrawAnImage	ⲙⲛ ϣϭⲟⲙ ⲛⲧⲧⲁⲝⲓⲥ ⲙⲡⲧⲱⲱⲃⲉ ⲉⲥϩⲁⲓ ⲛⲑⲓⲕⲱⲛ {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	ⲙⲛ ϣϭⲟⲙ ⲛⲧⲧⲁⲝⲓⲥ ⲙⲡⲧⲱⲱⲃⲉ ⲉⲉⲓⲛⲉ ⲛⲑⲩⲗⲏ {0}. ⲡⲉⲧⲣⲭⲣⲉⲓⲁ ⲙⲙⲟⲥ ϣⲁⲩⲧⲱⲱⲃⲉ ⲙⲙⲟϥ ⲁϫⲛⲧⲥ.
 PrintText.ThePrintLayoutCannotReadADocument	ⲙⲛ ϣϭⲟⲙ ⲉⲱϣ ⲙⲡⲧⲟⲙⲟⲥ {0} ϩⲛ ⲧϭⲓⲛⲥϩⲁⲓ ⲛⲛⲉⲅⲣⲁⲙⲙⲁ ⲉⲧϥϫⲱ ⲙⲙⲟⲥ. ⲛⲥⲉⲧⲱⲱⲃⲉ ⲙⲙⲟϥ ⲁⲛ.

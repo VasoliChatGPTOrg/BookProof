@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} 入面有 {0} 個簡寫宣告照原樣�
 PrintText.PrintLineHeightsNotCompared	{1} 入面有 {0} 個行高冇辦法同最小行高比較，所以照原樣保留。
 PrintText.PrintColorShorthandsNotFiltered	{1} 入面有 {0} 個簡寫宣告會保留顏色，因為顏色篩選唔會由冇展開嘅簡寫移除顏色。
 PrintText.PrintStyleSourceLines	{0}，行 {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} 連結嘅樣式表同第一份文件唔同；喺列印版面，每個樣式表都會套用去成本書。
 PrintText.ThePrintLayoutCannotDrawAnImage	列印版面畫唔到圖片 {0}。
 PrintText.ThePrintLayoutCannotLoadAResource	列印版面載入唔到 {0}；參照佢嘅內容列印嗰陣會冇咗佢。
 PrintText.ThePrintLayoutCannotReadADocument	{0} 用佢聲明嘅編碼解碼唔到；唔會列印。

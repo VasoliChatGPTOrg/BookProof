@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Сокращенных объявлений
 PrintText.PrintLineHeightsNotCompared	Высот строк в {1}, которые не удалось сравнить с минимальной и которые оставлены как есть: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Сокращенных объявлений в {1}, сохранивших цвет, потому что фильтр цвета не убирает его из неразвернутых сокращений: {0}.
 PrintText.PrintStyleSourceLines	{0}, строки {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	В {0} подключены не те же таблицы стилей, что в первом документе; при компоновке печати каждая таблица стилей применяется ко всей книге.
 PrintText.ThePrintLayoutCannotDrawAnImage	Не удается отобразить изображение {0} в компоновке печати.
 PrintText.ThePrintLayoutCannotLoadAResource	Не удается загрузить {0} для компоновки печати; то, что на него ссылается, печатается без него.
 PrintText.ThePrintLayoutCannotReadADocument	Не удается декодировать {0} в объявленной кодировке; документ не печатается.

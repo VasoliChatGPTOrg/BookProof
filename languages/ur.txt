@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	⁨{1}⁩ میں جوں کی توں رکھ�
 PrintText.PrintLineHeightsNotCompared	⁨{1}⁩ میں سطر کی وہ اونچائیاں جن کا کم از کم اونچائی سے موازنہ نہیں ہو سکا اور جو جوں کی توں رکھی گئیں: ⁨{0}⁩۔
 PrintText.PrintColorShorthandsNotFiltered	⁨{1}⁩ میں اپنا رنگ برقرار رکھنے والی مختصر CSS ڈیکلیئریشنز: ⁨{0}⁩، کیونکہ رنگ کا فلٹر ان مختصر ڈیکلیئریشنوں سے رنگ نہیں نکالتا جنہیں وہ پھیلاتا نہیں۔
 PrintText.PrintStyleSourceLines	⁨{0}⁩، سطریں ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	⁨{0}⁩ میں پہلی دستاویز والی اسٹائل شیٹس لنک نہیں؛ پرنٹ کے لے آؤٹ میں ہر اسٹائل شیٹ پوری کتاب پر لاگو ہوتی ہے۔
 PrintText.ThePrintLayoutCannotDrawAnImage	پرنٹ کا لے آؤٹ تصویر ⁨{0}⁩ نہیں دکھا سکتا۔
 PrintText.ThePrintLayoutCannotLoadAResource	پرنٹ کا لے آؤٹ ⁨{0}⁩ لوڈ نہیں کر سکتا؛ جو کچھ اس کا حوالہ دیتا ہے وہ اس کے بغیر پرنٹ ہوتا ہے۔
 PrintText.ThePrintLayoutCannotReadADocument	⁨{0}⁩ اپنی درج کردہ انکوڈنگ سے ڈی کوڈ نہیں ہو سکتا؛ یہ پرنٹ نہیں ہوتا۔

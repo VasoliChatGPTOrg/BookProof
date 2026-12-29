@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} ನಲ್ಲಿ ಬರೆದಂತೆ�
 PrintText.PrintLineHeightsNotCompared	{1} ನಲ್ಲಿ ಬರೆದಂತೆಯೇ ಇರಿಸಿದ ಸಾಲಿನ ಎತ್ತರಗಳು: {0}. ಅವುಗಳನ್ನು ಸಾಲಿನ ಕನಿಷ್ಠ ಎತ್ತರದೊಂದಿಗೆ ಹೋಲಿಸಲಾಗಲಿಲ್ಲ.
 PrintText.PrintColorShorthandsNotFiltered	{1} ನಲ್ಲಿ ಬಣ್ಣವನ್ನು ಉಳಿಸಿಕೊಂಡ ಶಾರ್ಟ್‌ಹ್ಯಾಂಡ್ ಘೋಷಣೆಗಳು: {0}. ಬಣ್ಣದ ಫಿಲ್ಟರ್ ತಾನು ವಿಸ್ತರಿಸದ ಶಾರ್ಟ್‌ಹ್ಯಾಂಡ್‌ಗಳಿಂದ ಬಣ್ಣಗಳನ್ನು ತೆಗೆಯುವುದಿಲ್ಲ.
 PrintText.PrintStyleSourceLines	{0}, ಸಾಲುಗಳು {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ಮೊದಲ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಸ್ಟೈಲ್‌ಶೀಟ್‌ಗಳಿಗೇ ಲಿಂಕ್ ಆಗಿಲ್ಲ; ಮುದ್ರಣ ಲೇಔಟ್‌ನಲ್ಲಿ ಪ್ರತಿ ಸ್ಟೈಲ್‌ಶೀಟ್ ಇಡೀ ಪುಸ್ತಕಕ್ಕೆ ಅನ್ವಯವಾಗುತ್ತದೆ.
 PrintText.ThePrintLayoutCannotDrawAnImage	ಮುದ್ರಣ ಲೇಔಟ್‌ಗೆ ಚಿತ್ರ {0} ಅನ್ನು ತೋರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.
 PrintText.ThePrintLayoutCannotLoadAResource	ಮುದ್ರಣ ಲೇಔಟ್‌ಗೆ {0} ಅನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ; ಅದನ್ನು ಬಳಸುವ ಭಾಗಗಳು ಅದಿಲ್ಲದೆ ಮುದ್ರಣವಾಗುತ್ತವೆ.
 PrintText.ThePrintLayoutCannotReadADocument	{0} ಅನ್ನು ಅದು ಘೋಷಿಸುವ ಎನ್‌ಕೋಡಿಂಗ್‌ನಿಂದ ಡಿಕೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ; ಅದು ಮುದ್ರಣವಾಗುವುದಿಲ್ಲ.

@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Pinanatili kung paano isinulat ang {0} shor
 PrintText.PrintLineHeightsNotCompared	Hindi maihambing sa minimum na taas ng linya ang {0} taas ng linya sa {1} at pinanatili kung paano isinulat.
 PrintText.PrintColorShorthandsNotFiltered	Pinanatili ng {0} shorthand declaration sa {1} ang kulay ng mga ito, dahil hindi nag-aalis ng kulay ang filter ng kulay sa mga shorthand na hindi nito pinapalawak.
 PrintText.PrintStyleSourceLines	{0}, mga linya {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	Hindi nagli-link ang {0} sa parehong mga stylesheet gaya ng unang dokumento; sa layout ng print, nalalapat ang bawat stylesheet sa buong aklat.
 PrintText.ThePrintLayoutCannotDrawAnImage	Hindi maiguhit ng layout ng print ang larawang {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Hindi ma-load ng layout ng print ang {0}; ipini-print nang wala ito ang anumang tumutukoy rito.
 PrintText.ThePrintLayoutCannotReadADocument	Hindi ma-decode ang {0} sa encoding na idinedeklara nito; hindi ito ipini-print.

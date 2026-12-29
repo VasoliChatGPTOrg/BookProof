@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	הצהרות מקוצרות ב-⁨{1}⁩ ש
 PrintText.PrintLineHeightsNotCompared	גובהי שורה ב-⁨{1}⁩ שלא ניתן להשוות לגובה השורה המזערי ונשארו כפי שנכתבו: ⁨{0}⁩.
 PrintText.PrintColorShorthandsNotFiltered	הצהרות מקוצרות ב-⁨{1}⁩ ששומרות על הצבע שלהן, כי מסנן הצבעים אינו מסיר צבעים מהצהרות מקוצרות שהוא אינו מרחיב: ⁨{0}⁩.
 PrintText.PrintStyleSourceLines	⁨{0}⁩, שורות ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	⁨{0}⁩ אינו מקשר לאותם גיליונות סגנונות כמו המסמך הראשון; בפריסת ההדפסה כל גיליון סגנונות חל על הספר כולו.
 PrintText.ThePrintLayoutCannotDrawAnImage	פריסת ההדפסה אינה יכולה לצייר את התמונה ⁨{0}⁩.
 PrintText.ThePrintLayoutCannotLoadAResource	פריסת ההדפסה אינה יכולה לטעון את ⁨{0}⁩; מה שמפנה אליו מודפס בלעדיו.
 PrintText.ThePrintLayoutCannotReadADocument	לא ניתן לפענח את ⁨{0}⁩ בקידוד שהוא מצהיר עליו; הוא אינו מודפס.

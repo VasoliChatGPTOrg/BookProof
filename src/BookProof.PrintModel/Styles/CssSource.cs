@@ -17,6 +17,9 @@ internal readonly record struct CssSourceDeclaration( int Start, int End, string
 /// <param name="Parent">The index of the at-rule this one stands in, or -1.</param>
 internal readonly record struct CssSourceAtRule( string Name, int Start, int End, int Parent );
 
+/// <summary>The selector list of a style rule as CSS text holds it, without the white space around it.</summary>
+internal readonly record struct CssSourceSelectors( int Start, int End );
+
 /// <summary>
 /// Where the declarations and at-rules of a CSS text stand, found without a CSS object model so that the text around
 /// them can be kept as written. Comments, strings, escapes and parentheses are honoured; nothing is interpreted, loaded or
@@ -29,9 +32,13 @@ internal sealed class CssSource
     private static readonly FrozenSet<string> GroupRules = FrozenSet.Create( StringComparer.Ordinal, "media", "supports", "document", "layer", "container", "scope", "keyframes",
         "-webkit-keyframes", "-moz-keyframes" );
 
+    /// <summary>What the names of the at-rules end in whose rules are steps of an animation rather than style rules.</summary>
+    private const string Keyframes = "keyframes";
+
     private readonly string _text;
     private readonly ImmutableArray<CssSourceDeclaration>.Builder _declarations = ImmutableArray.CreateBuilder<CssSourceDeclaration>();
     private readonly ImmutableArray<CssSourceAtRule>.Builder _atRules = ImmutableArray.CreateBuilder<CssSourceAtRule>();
+    private readonly ImmutableArray<CssSourceSelectors>.Builder _selectors = ImmutableArray.CreateBuilder<CssSourceSelectors>();
     private int _index;
 
     private CssSource( string text ) => _text = text;
@@ -41,6 +48,9 @@ internal sealed class CssSource
 
     /// <summary>The at-rules in the order they start.</summary>
     internal ImmutableArray<CssSourceAtRule> AtRules => _atRules.ToImmutable();
+
+    /// <summary>The selector lists of the style rules in the order written, those of rules nested in another style rule left out.</summary>
+    internal ImmutableArray<CssSourceSelectors> Selectors => _selectors.ToImmutable();
 
     /// <summary>Whether every block, string, comment and parenthesis closes and no block is closed that was not open.</summary>
     internal bool Balanced { get; private set; } = true;
@@ -52,6 +62,12 @@ internal sealed class CssSource
         source.Rules( - 1, false );
         return source;
     }
+
+    /// <summary>A stylesheet without its at-rules of one name.</summary>
+    internal static string WithoutRules( string css, string name ) => Stylesheet( css ).AtRules
+        .Where( rule => rule.Name == name )
+        .OrderByDescending( rule => rule.Start )
+        .Aggregate( css, static ( text, rule ) => text.Remove( rule.Start, rule.End - rule.Start ) );
 
     /// <summary>Reads the declarations of a style attribute.</summary>
     internal static CssSource DeclarationList( string declarations )
@@ -90,6 +106,9 @@ internal sealed class CssSource
 
     /// <summary>The longest hexadecimal escape, in digits.</summary>
     private const int MaximumEscapeDigits = 6;
+
+    /// <summary>The offset after the escape whose backslash stands at an offset.</summary>
+    internal static int EscapeEnd( string text, int start ) => start + 1 < text.Length ? Unescape( text, start + 1, new() ) : text.Length;
 
     /// <summary>Appends the character of the escape whose text starts at <paramref name="start"/>, after the backslash, and returns the offset after it.</summary>
     private static int Unescape( string text, int start, StringBuilder into )
@@ -167,6 +186,11 @@ internal sealed class CssSource
             }
             else
             {
+                if ( name is null && ( parent < 0 || !_atRules[ parent ].Name.EndsWith( Keyframes, StringComparison.Ordinal ) ) )
+                {
+                    _selectors.Add( new( start, start + _text[ start .. stop ].TrimEnd().Length ) );
+                }
+
                 Block( rule < 0 ? parent : rule, name is not null, true );
             }
 

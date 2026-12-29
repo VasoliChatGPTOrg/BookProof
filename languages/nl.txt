@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Verkorte declaraties in {1} die ongewijzigd
 PrintText.PrintLineHeightsNotCompared	Regelhoogten in {1} die niet met de minimale regelhoogte konden worden vergeleken en ongewijzigd zijn gebleven: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Verkorte declaraties in {1} die hun kleur behouden: {0}. Het kleurfilter haalt geen kleuren uit verkorte declaraties die het niet uitschrijft.
 PrintText.PrintStyleSourceLines	{0}, regels {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} is niet aan dezelfde stijlbladen gekoppeld als het eerste document; in de afdrukindeling geldt elk stijlblad voor het hele boek.
 PrintText.ThePrintLayoutCannotDrawAnImage	De afdrukindeling kan de afbeelding {0} niet tekenen.
 PrintText.ThePrintLayoutCannotLoadAResource	De afdrukindeling kan {0} niet laden; wat ernaar verwijst, wordt zonder dit bestand afgedrukt.
 PrintText.ThePrintLayoutCannotReadADocument	{0} kan niet worden gedecodeerd met de codering die het opgeeft; het wordt niet afgedrukt.

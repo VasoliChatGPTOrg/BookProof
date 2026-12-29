@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} ནང་གི་བསྡུས་བ
 PrintText.PrintLineHeightsNotCompared	{1} ནང་གི་ཕྲེང་གི་མཐོ་ཚད {0} མཐོ་ཚད་ཉུང་མཐའ་དང་སྡུར་མ་ནུས་པས་བྲིས་པ་བཞིན་བཞག་གོ།
 PrintText.PrintColorShorthandsNotFiltered	{1} ནང་གི་བསྡུས་བརྗོད {0} ལ་རང་གི་ཁ་དོག་གནས་སོ། ཁ་དོག་བཙག་པས་མ་བཀྲོལ་བའི་བསྡུས་བརྗོད་ལས་ཁ་དོག་མི་འབྱིན་པའི་ཕྱིར་རོ།
 PrintText.PrintStyleSourceLines	{0} ཕྲེང {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ཞེས་པས་ཡིག་ཚགས་དང་པོ་དང་ལུགས་ཤོག་གཅིག་པ་མི་སྦྲེལ་ལོ། དཔར་འགོད་པ་ན་ལུགས་ཤོག་ཐམས་ཅད་གླེགས་བམ་ཡོངས་ལ་འཇུག་གོ།
 PrintText.ThePrintLayoutCannotDrawAnImage	དཔར་འགོད་བྱེད་ཀྱིས་རི་མོ {0} འབྲི་མི་ནུས་སོ།
 PrintText.ThePrintLayoutCannotLoadAResource	དཔར་འགོད་བྱེད་ཀྱིས {0} ལེན་མི་ནུས་སོ། དེ་ལ་བརྟེན་པ་རྣམས་དེ་མེད་པར་དཔར་དུ་འདེབས་སོ།
 PrintText.ThePrintLayoutCannotReadADocument	{0} ནི་རང་གིས་བསྟན་པའི་ཡིག་བརྡས་ཀློག་མི་ནུས་པས་དཔར་དུ་མི་འདེབས་སོ།

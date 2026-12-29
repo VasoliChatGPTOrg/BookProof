@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} 之約寫申明仍其舊者：{0}，以
 PrintText.PrintLineHeightsNotCompared	{1} 之行高不能與至少者相較，故仍其舊者：{0}。
 PrintText.PrintColorShorthandsNotFiltered	{1} 之約寫申明仍存其色者：{0}，以篩色不及未展之約寫故也。
 PrintText.PrintStyleSourceLines	{0}，行 {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} 所連式表，與首篇不同；印件排布中，諸式表皆施於全書。
 PrintText.ThePrintLayoutCannotDrawAnImage	印件排布不能繪圖 {0}。
 PrintText.ThePrintLayoutCannotLoadAResource	印件排布不能取 {0}；凡引之者，無之而印。
 PrintText.ThePrintLayoutCannotReadADocument	{0} 不可依其所申明之字碼而解；故不印。

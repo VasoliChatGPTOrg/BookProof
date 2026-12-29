@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Declarationes compendiariae in {1} ut scrip
 PrintText.PrintLineHeightsNotCompared	Altitudines linearum in {1} cum altitudine minima conferri non potuerunt et ut scriptae sunt retentae: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Declarationes compendiariae in {1} quae colorem retinent: {0}, quia filtrum colorum colores ex compendiis non explicatis non tollit.
 PrintText.PrintStyleSourceLines	{0}, lineae {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} non eadem folia stylorum adhibet quae primum documentum; in dispositione impressionis unumquodque folium stylorum ad totum librum pertinet.
 PrintText.ThePrintLayoutCannotDrawAnImage	Dispositio impressionis imaginem {0} pingere non potest.
 PrintText.ThePrintLayoutCannotLoadAResource	Dispositio impressionis {0} arcessere non potest; quae ad id referuntur, sine eo imprimuntur.
 PrintText.ThePrintLayoutCannotReadADocument	{0} secundum codificationem quam declarat legi non potest; non imprimitur.

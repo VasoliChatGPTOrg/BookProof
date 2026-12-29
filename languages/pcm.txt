@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	We keep {0} shorthand declaration for {1} a
 PrintText.PrintLineHeightsNotCompared	We no fit compare {0} line height for {1} wit di smallest line height, so we keep am as dem write am.
 PrintText.PrintColorShorthandsNotFiltered	{0} shorthand declaration for {1} keep dia color, becos di color filter no dey comot color from shorthand wey e no open.
 PrintText.PrintStyleSourceLines	{0}, line {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} no link di same stylesheet dem as di first document; for di print layout, evri stylesheet dey work for di whole book.
 PrintText.ThePrintLayoutCannotDrawAnImage	Di print layout no fit draw di image {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Di print layout no fit load {0}; wetin dey use am go print without am.
 PrintText.ThePrintLayoutCannotReadADocument	We no fit decode {0} wit di encoding wey e declare; e no go print.

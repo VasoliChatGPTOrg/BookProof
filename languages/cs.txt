@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Zkrácené deklarace v {1} ponechané, jak 
 PrintText.PrintLineHeightsNotCompared	Výšky řádku v {1}, které nebylo možné porovnat s nejmenší výškou řádku a zůstaly, jak jsou zapsány: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Zkrácené deklarace v {1}, které si ponechaly barvu, protože filtr barev neodebírá barvy ze zkrácených zápisů, které nerozepisuje: {0}.
 PrintText.PrintStyleSourceLines	{0}, řádky {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	Dokument {0} neodkazuje na stejné šablony stylů jako první dokument; v rozvržení tisku platí každá šablona stylů pro celou knihu.
 PrintText.ThePrintLayoutCannotDrawAnImage	Rozvržení tisku nedokáže vykreslit obrázek {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Rozvržení tisku nedokáže načíst {0}; co na to odkazuje, vytiskne se bez toho.
 PrintText.ThePrintLayoutCannotReadADocument	Dokument {0} nelze dekódovat podle kódování, které deklaruje; nevytiskne se.

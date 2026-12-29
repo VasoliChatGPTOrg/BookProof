@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1}-এ {0}টি সংক্ষিপ্�
 PrintText.PrintLineHeightsNotCompared	{1}-এ {0}টি লাইনের উচ্চতা ন্যূনতম লাইনের উচ্চতার সঙ্গে তুলনা করা যায়নি এবং যেমন ছিল তেমনই রাখা হয়েছে।
 PrintText.PrintColorShorthandsNotFiltered	{1}-এ {0}টি সংক্ষিপ্ত ঘোষণায় রং থেকে যায়, কারণ রঙের ফিল্টার যেসব সংক্ষিপ্ত ঘোষণা প্রসারিত করে না সেগুলো থেকে রং সরায় না।
 PrintText.PrintStyleSourceLines	{0}, লাইন {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} প্রথম ডকুমেন্টের মতো একই স্টাইল শিট লিঙ্ক করে না; প্রিন্ট লেআউটে প্রতিটি স্টাইল শিট পুরো বইয়ে প্রয়োগ হয়।
 PrintText.ThePrintLayoutCannotDrawAnImage	প্রিন্ট লেআউটে {0} ছবিটি আঁকা যায় না।
 PrintText.ThePrintLayoutCannotLoadAResource	প্রিন্ট লেআউটে {0} লোড করা যায় না; যা এটিকে নির্দেশ করে তা এটি ছাড়াই প্রিন্ট হয়।
 PrintText.ThePrintLayoutCannotReadADocument	{0} নিজের ঘোষিত এনকোডিং দিয়ে ডিকোড করা যায় না; এটি প্রিন্ট হয় না।

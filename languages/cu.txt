@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Съкращена изꙗвленіꙗ в�
 PrintText.PrintLineHeightsNotCompared	Вꙑсотꙑ строкъ въ {1}, ѩже не могошѧ съравьнити сѧ съ наимьньшеѭ вꙑсотоѭ и съхраненꙑ сѫтъ ꙗкоже сѫтъ писанꙑ: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Съкращена изꙗвленіꙗ въ {1}, ꙗже съхранꙗѭтъ свои шаръ, зане процѣжденіѥ шаръ не изимаѥтъ ихъ отъ неразвитꙑихъ съкращеніи: {0}.
 PrintText.PrintStyleSourceLines	{0}, строкꙑ {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0}: не съвѧзаѥтъ тѣхъжде листъ оутвари, ихъже прьваꙗ грамота; въ печатьлѣніи вьсь листъ оутвари дѣиствоуѥтъ въ вьсѣхъ кънигахъ.
 PrintText.ThePrintLayoutCannotDrawAnImage	Расположеніѥ печатьлѣніꙗ не можетъ начрьтати образа {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Расположеніѥ печатьлѣніꙗ не можетъ отврѣсти {0}; ѥже на то оуказаѥтъ, печатьлѣѥтъ сѧ безъ того.
 PrintText.ThePrintLayoutCannotReadADocument	{0}: не можетъ чисти сѧ чиномь писменъ, ѥгоже изꙗвлꙗѥтъ; не печатьлѣѥтъ сѧ.

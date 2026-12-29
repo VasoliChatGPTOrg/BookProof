@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Συντομευμένες δηλώσεις
 PrintText.PrintLineHeightsNotCompared	Ύψη γραμμής στο {1} που δεν ήταν δυνατό να συγκριθούν με το ελάχιστο ύψος γραμμής και διατηρήθηκαν όπως γράφτηκαν: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Συντομευμένες δηλώσεις στο {1} που διατηρούν το χρώμα τους, επειδή το φίλτρο χρωμάτων δεν αφαιρεί χρώματα από δηλώσεις που δεν αναπτύσσει: {0}.
 PrintText.PrintStyleSourceLines	{0}, γραμμές {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	Το {0} δεν συνδέεται με τα ίδια φύλλα στυλ όπως το πρώτο έγγραφο· στη διάταξη εκτύπωσης κάθε φύλλο στυλ ισχύει για ολόκληρο το βιβλίο.
 PrintText.ThePrintLayoutCannotDrawAnImage	Η διάταξη εκτύπωσης δεν μπορεί να σχεδιάσει την εικόνα {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Η διάταξη εκτύπωσης δεν μπορεί να φορτώσει το {0}· ό,τι παραπέμπει σε αυτό τυπώνεται χωρίς αυτό.
 PrintText.ThePrintLayoutCannotReadADocument	Το {0} δεν μπορεί να αποκωδικοποιηθεί με την κωδικοποίηση που δηλώνει· δεν τυπώνεται.

@@ -128,12 +128,12 @@ public static class BookPrintService
             MediumFontSizePoints = ( double ) fonts.MediumSizePoints,
             UserStyleSheet = string.Join( " ",
                 page.Css,
-                fonts.Css,
+                flow.StyleUses.ProfileRules( fonts.Css ),
                 fonts.LegacySizeCss,
                 fonts.InlineMonospaceCss,
-                paragraphs.Css,
-                breaks.Css,
-                columns.Css,
+                flow.StyleUses.ProfileRules( paragraphs.Css ),
+                flow.StyleUses.ProfileRules( breaks.Css ),
+                flow.StyleUses.ProfileRules( columns.Css ),
                 PrintFlow.Style,
                 PrintOutputStructure.Css,
                 PrintOutputFakeMargins.Css,
@@ -144,11 +144,11 @@ public static class BookPrintService
                 PrintContentsPages.Style,
                 PrintIndexPages.Style,
                 pdfSettings.Style,
-                styles.PrintOnlyRules )
+                flow.StyleUses.Stylesheet( styles.PrintOnlyRules, null ) )
         };
         page.Apply( options );
 
-        var context = await BookRenderContext.CreateAsync( book, flow.BaseUri, styles, fonts.GenericFonts, bundledFonts );
+        var context = await BookRenderContext.CreateAsync( book, flow, styles, fonts.GenericFonts, bundledFonts );
         var laidOut = await LabelGeneratedPagesAsync( new( book, styles, additions, running, context, options ), flow, findings, cancellationToken );
         flow = laidOut.Flow;
         using var document = laidOut.Document;

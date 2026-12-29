@@ -38,7 +38,14 @@ public abstract partial class BookFixtureSuite
     /// properties, such as <c>nav</c> for the navigation document.
     /// </summary>
     protected static Task<Book> SpineBook( string name, IReadOnlyList<( string Path, string Source )> spine,
-        params ( string Path, string Source, string? Properties )[] outside )
+        params ( string Path, string Source, string? Properties )[] outside ) =>
+        SpineBook( name, spine, outside, [] );
+
+    /// <summary>The same book with <paramref name="resources"/>, such as stylesheets, beside its documents.</summary>
+    protected static Task<Book> SpineBook( string name,
+        IReadOnlyList<( string Path, string Source )> spine,
+        IReadOnlyList<( string Path, string Source, string? Properties )> outside,
+        IEnumerable<( string Path, string Source )> resources )
     {
         var items = spine.Select( ( document, index ) => $"<item id='c{index}' href='{document.Path}' media-type='application/xhtml+xml'/>" )
             .Concat( outside.Select( ( document, index ) => $"<item id='o{index}' href='{document.Path}' media-type='application/xhtml+xml'{Properties( document.Properties )}/>" ) );
@@ -47,7 +54,7 @@ public abstract partial class BookFixtureSuite
         {
             [ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest>{string.Concat( items )}</manifest><spine>{string.Concat( order )}</spine></package>"
         };
-        foreach ( var ( path, source ) in spine.Concat( outside.Select( document => ( document.Path, document.Source ) ) ) )
+        foreach ( var ( path, source ) in spine.Concat( outside.Select( document => ( document.Path, document.Source ) ) ).Concat( resources ) )
         {
             files[ path ] = source;
         }

@@ -38,14 +38,24 @@ internal sealed class PrintRepeatedIds
 
     private readonly Dictionary<string, int> _carriers = new( StringComparer.Ordinal );
 
-    /// <param name="documents">The book path and body of each document in the order of the flow.</param>
+    private readonly HashSet<string> _replaced = new( StringComparer.Ordinal );
+
+    /// <param name="documents">The book path and the document of each document in the order of the flow, with the flow ID of the element that stands for its root and body.</param>
     /// <param name="ids">The IDs of the flow, which give the new ones.</param>
-    internal PrintRepeatedIds( IEnumerable<( string Path, IElement? Body )> documents, PrintIds ids )
+    internal PrintRepeatedIds( IEnumerable<( string Path, IDocument Document, string FlowId )> documents, PrintIds ids )
     {
         var used = new HashSet<string>( StringComparer.Ordinal );
-        foreach ( var ( path, body ) in documents )
+        foreach ( var ( path, document, documentFlowId ) in documents )
         {
             var own = new Dictionary<string, int>( StringComparer.Ordinal );
+            var body = document.Body;
+            foreach ( var id in OfRootAndBody( document ) )
+            {
+                own.Add( id, 1 );
+                _replaced.Add( id );
+                _targets.Add( ( path, id ), documentFlowId );
+            }
+
             foreach ( var element in body?.Descendants<IElement>() ?? [] )
             {
                 if ( element.Id is not { Length: > 0 } id )
@@ -58,6 +68,7 @@ internal sealed class PrintRepeatedIds
 
                 var flowId = ids.Next( Prefix );
                 _elements.Add( element, flowId );
+                _replaced.Add( id );
                 if ( first )
                 {
                     _targets.Add( ( path, id ), flowId );
@@ -72,6 +83,16 @@ internal sealed class PrintRepeatedIds
             used.UnionWith( own.Keys );
         }
     }
+
+    /// <summary>The author's IDs that an element of the flow has in the book and not in the flow, which lists them on it for the book's stylesheets (#450).</summary>
+    internal IEnumerable<string> Replaced => _replaced;
+
+    /// <summary>The IDs a document states on its root and its body, for which one element of the flow stands.</summary>
+    internal static IEnumerable<string> OfRootAndBody( IDocument document ) =>
+        new[] { document.DocumentElement, document.Body }
+            .Select( element => element?.Id )
+            .Where( id => id is { Length: > 0 } )
+            .Distinct( StringComparer.Ordinal )!;
 
     /// <summary>The flow ID an element gets in place of the ID it repeats, or null where it keeps its own.</summary>
     internal string? Of( IElement element ) => _elements.GetValueOrDefault( element );

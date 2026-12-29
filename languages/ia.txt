@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Declarationes abbreviate in {1} conservate 
 PrintText.PrintLineHeightsNotCompared	Altores de linea in {1} que non poteva esser comparate con le altor de linea minime e ha essite conservate como scribite: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Declarationes abbreviate in {1} que conserva lor color, perque le filtro de colores non remove colores de formas abbreviate que illo non expande: {0}.
 PrintText.PrintStyleSourceLines	{0}, lineas {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} non liga le mesme folios de stilo como le prime documento; in le disposition del impression omne folio de stilo se applica a tote le libro.
 PrintText.ThePrintLayoutCannotDrawAnImage	Le disposition del impression non pote designar le imagine {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Le disposition del impression non pote cargar {0}; lo que refere a illo es imprimite sin illo.
 PrintText.ThePrintLayoutCannotReadADocument	{0} non pote esser decodificate con le codification que illo declara; illo non es imprimite.

@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	⁨{1}⁩ وچ جیویں لکھیاں سن
 PrintText.PrintLineHeightsNotCompared	⁨{1}⁩ وچ سطراں دیاں اُچائیاں جیہناں دا گھٹ توں گھٹ اُچائی نال مقابلہ نہیں ہو سکیا تے اونویں ای رکھیاں گئیاں: ⁨{0}⁩۔
 PrintText.PrintColorShorthandsNotFiltered	⁨{1}⁩ وچ شارٹ ہینڈ ڈیکلریشناں جیہناں دا رنگ رہندا اے: ⁨{0}⁩، کیوں جے رنگ دا فلٹر اوہناں شارٹ ہینڈاں وچوں رنگ نہیں کڈھدا جیہناں نوں اوہ نہیں کھولدا۔
 PrintText.PrintStyleSourceLines	⁨{0}⁩، سطراں ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	⁨{0}⁩ پہلی دستاویز والیاں سٹائل شیٹاں نال نہیں جُڑی ہوئی؛ چھپائی دے لے آؤٹ وچ ہر سٹائل شیٹ پوری کتاب اُتے لاگو ہوندی اے۔
 PrintText.ThePrintLayoutCannotDrawAnImage	چھپائی دا لے آؤٹ تصویر ⁨{0}⁩ نہیں بنا سکدا۔
 PrintText.ThePrintLayoutCannotLoadAResource	چھپائی دا لے آؤٹ ⁨{0}⁩ لوڈ نہیں کر سکدا؛ جیہڑا ایہدا حوالہ دیندا اے اوہ ایہدے بغیر چھپدا اے۔
 PrintText.ThePrintLayoutCannotReadADocument	⁨{0}⁩ اپنی دسی انکوڈنگ نال نہیں پڑھی جا سکدی؛ ایہ نہیں چھپدی۔

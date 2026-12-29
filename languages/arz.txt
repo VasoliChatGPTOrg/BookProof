@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	التعريفات المختصرة في �
 PrintText.PrintLineHeightsNotCompared	ارتفاعات السطور في ⁨{1}⁩ اللي ماقدرناش نقارنها بأقل ارتفاع للسطر وفضلت زي ما هي: ⁨{0}⁩.
 PrintText.PrintColorShorthandsNotFiltered	التعريفات المختصرة في ⁨{1}⁩ اللي هتحتفظ بلونها علشان فلتر الألوان مش بيشيل ألوان من اختصارات مش بيفكها: ⁨{0}⁩.
 PrintText.PrintStyleSourceLines	⁨{0}⁩، السطور ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	⁨{0}⁩ مش مربوط بنفس ملفات الستايلات بتاعة أول مستند؛ في توضيب الطباعة كل ملف ستايلات بيتطبق على الكتاب كله.
 PrintText.ThePrintLayoutCannotDrawAnImage	توضيب الطباعة مش قادر يرسم الصورة ⁨{0}⁩.
 PrintText.ThePrintLayoutCannotLoadAResource	توضيب الطباعة مش قادر يحمّل ⁨{0}⁩؛ اللي بيشاور عليه هيتطبع من غيره.
 PrintText.ThePrintLayoutCannotReadADocument	⁨{0}⁩ ماينفعش يتفك بالترميز المكتوب فيه؛ مش هيتطبع.

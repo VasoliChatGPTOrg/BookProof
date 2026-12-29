@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Sellaisinaan säilytettyjä lyhennemäärit
 PrintText.PrintLineHeightsNotCompared	Rivikorkeuksia, joita ei voitu verrata vähimmäisarvoon ja jotka säilytettiin sellaisinaan tiedostossa {1}: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Lyhennemäärityksiä, joiden väri säilyy tiedostossa {1}: {0}; värisuodatin ei poista värejä lyhenteistä, joita se ei pura.
 PrintText.PrintStyleSourceLines	{0}, rivit {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	Tiedosto {0} ei linkitä samoja tyylitiedostoja kuin ensimmäinen asiakirja; tulosteen asettelussa jokainen tyylitiedosto koskee koko kirjaa.
 PrintText.ThePrintLayoutCannotDrawAnImage	Tulosteen asetteluun ei voi piirtää kuvaa {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Tulosteen asetteluun ei voi ladata resurssia {0}; siihen viittaava sisältö tulostetaan ilman sitä.
 PrintText.ThePrintLayoutCannotReadADocument	Tiedostoa {0} ei voi purkaa sen ilmoittamalla merkistökoodauksella; sitä ei tulosteta.

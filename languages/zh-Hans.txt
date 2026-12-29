@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} 中的 {0} 条简写声明保持原样�
 PrintText.PrintLineHeightsNotCompared	{1} 中的 {0} 个行高无法与最小行高比较，保持原样。
 PrintText.PrintColorShorthandsNotFiltered	{1} 中的 {0} 条简写声明保留颜色，因为颜色筛选不会从未展开的简写中移除颜色。
 PrintText.PrintStyleSourceLines	{0}，第 {1} 行
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} 链接的样式表与第一个文档不同；在打印布局中，每个样式表都应用于整本书。
 PrintText.ThePrintLayoutCannotDrawAnImage	打印布局无法绘制图片 {0}。
 PrintText.ThePrintLayoutCannotLoadAResource	打印布局无法加载 {0}；引用它的内容将在缺少它的情况下打印。
 PrintText.ThePrintLayoutCannotReadADocument	无法用 {0} 声明的编码对其解码；不打印该文档。

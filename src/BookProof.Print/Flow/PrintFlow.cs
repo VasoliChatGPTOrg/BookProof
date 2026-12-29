@@ -28,12 +28,18 @@ internal sealed class PrintFlow
     /// </summary>
     internal const string BookDocuments = DocumentElement + "[" + DocumentPathAttribute + "]";
 
+    /// <summary>The attribute that lists the stylesheets a document uses and not every document does (#450).</summary>
+    private const string StylesAttribute = "data-bookproof-styles";
+
+    /// <summary>The attribute that lists the author's IDs of an element that has another ID in the flow, for the book's stylesheets (#450).</summary>
+    private const string IdsAttribute = "data-bookproof-ids";
+
     /// <summary>
     /// The style of the flow: every document is a block, and every document after the first starts a new page. What the print
     /// writes of its own structure is important, here and in the styles of its notes and generated pages, so that neither the
     /// book nor what the profile states of paragraphs changes it.
     /// </summary>
-    internal const string Style = DocumentElement + " { display: block !important } " + DocumentElement + " + " + DocumentElement + " { break-before: page !important }";
+    internal const string Style = DocumentElement + " { display: block !important; overflow: visible !important } " + DocumentElement + " + " + DocumentElement + " { break-before: page !important }";
 
     private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author", TitlePageLabelClass = "bookproof-title-label";
     private const string CoverFilledClass = "bookproof-cover-filled", LabelSeparator = ": ", BackgroundImage = "background-image: url(\"", BackgroundImageEnd = "\")";
@@ -60,8 +66,16 @@ internal sealed class PrintFlow
 
     // Attributes of the root and body that mean nothing to the layout of a page or that the flow carries over.
     private static readonly FrozenSet<string> CarriedRootAttributes = FrozenSet.Create( StringComparer.Ordinal,
-        MarkupAttributes.Lang, MarkupAttributes.XmlLang, MarkupAttributes.Direction, MarkupAttributes.Class, MarkupAttributes.Style,
-        MarkupAttributes.Xmlns, MarkupAttributes.EpubType, MarkupAttributes.Prefix, "epub:prefix" );
+        MarkupAttributes.Lang,
+        MarkupAttributes.XmlLang,
+        MarkupAttributes.Direction,
+        MarkupAttributes.Class,
+        MarkupAttributes.Style,
+        MarkupAttributes.Id,
+        MarkupAttributes.Xmlns,
+        MarkupAttributes.EpubType,
+        MarkupAttributes.Prefix,
+        "epub:prefix" );
 
     private static readonly XhtmlMarkupFormatter Formatter = new( false );
 
@@ -86,6 +100,9 @@ internal sealed class PrintFlow
 
     /// <summary>The address of the first document, which relative references the flow leaves alone resolve against.</summary>
     internal Uri BaseUri { get; }
+
+    /// <summary>What the flow makes of the book's stylesheets for the documents that use them.</summary>
+    internal required PrintStyleUses StyleUses { get; init; }
 
     /// <summary>The text of the book's stylesheets in the order they apply, for the print settings the book's CSS states.</summary>
     internal ImmutableArray<string> Stylesheets { get; }
@@ -238,8 +255,10 @@ internal sealed class PrintFlow
 
         var ids = new PrintIds( documents.SelectMany( document => document.Dom.All ).Select( element => element.Id ).OfType<string>().Where( id => id.Length > 0 ) );
         var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
-        var repeated = new PrintRepeatedIds( documents.Select( document => ( document.Path, ( IElement? ) document.Dom.Body ) ), ids );
-        var head = new PrintFlowHead( flow, book, styles );
+        var repeated = new PrintRepeatedIds( documents.Select( document => ( document.Path, document.Dom, sectionIds[ document.Path ] ) ), ids );
+        var head = new PrintFlowHead( book, documents, findings );
+        var uses = new PrintStyleUses( new( new( DocumentElement, DocumentPathAttribute, StylesAttribute, IdsAttribute ), repeated.Replaced ), head.UsedByMost );
+        var stylesheets = head.Write( flow, styles, uses, findings );
         var anchors = new PrintAnchors();
         var indexHolder = additions.Index.Entries.IsEmpty ? null : ids.Next( IndexIdPrefix );
         var indexPlaced = false;
@@ -251,9 +270,9 @@ internal sealed class PrintFlow
             styles.ApplyToStyleAttributes( document.Dom, document.Path );
             styles.ApplyToText( document.Dom );
             PrintHyphenationLanguages.PreserveExplicitResets( document.Dom, cancellationToken );
-            head.Add( document, findings );
             findings.AddRange( PrintUnsupportedContent.Findings( document.Dom, document.Path ) );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
+            StateUses( section, head.Uses( document.Path ) );
             AnchorElements( document, section.Id!, ids, repeated, anchors );
             RewriteReferences( document, sectionIds, repeated );
             notes.Prepare( document.Dom, document.Path, document.Source, book.Resources );
@@ -299,8 +318,11 @@ internal sealed class PrintFlow
             .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( PrintText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
         AddGeneratedPages( flow, titlePage, additions, targets, ids );
         DirectGeneratedPages( flow );
+        foreach ( var page in GeneratedPages( flow ) )
+        {
+            StateUses( page, head.UsualUses() );
+        }
 
-        head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
         var start = MarkReadingStart( flow, ids );
         var order = flow.Body!.QuerySelectorAll( "[id]" ).Select( ( element, index ) => ( element.Id!, index ) ).ToDictionary( item => item.Item1, item => item.index, StringComparer.Ordinal );
@@ -310,13 +332,14 @@ internal sealed class PrintFlow
         var formulas = PrintUnsupportedContent.Formulas( flow, ids );
         return new( root.ToHtml( Formatter ),
             baseUri,
-            head.Stylesheets,
+            stylesheets,
             anchors,
             findings.ToImmutable(),
             new( targets, printedIndex, order, notes.Placed, pageBreaks, start,
                 titlePage.AfterFirstDocument || titlePage.Cover is not null ) )
         {
-            Formulas = formulas
+            Formulas = formulas,
+            StyleUses = uses
         };
     }
 
@@ -408,9 +431,20 @@ internal sealed class PrintFlow
     /// </summary>
     private static void DirectGeneratedPages( IDocument flow )
     {
-        foreach ( var page in flow.Body!.Children.Where( page => !page.HasAttribute( DocumentPathAttribute ) && TextDirection.IsRightToLeft( page ) ) )
+        foreach ( var page in GeneratedPages( flow ).Where( TextDirection.IsRightToLeft ) )
         {
             page.SetAttribute( MarkupAttributes.Direction, TextDirection.RightToLeft );
+        }
+    }
+
+    private static IEnumerable<IElement> GeneratedPages( IDocument flow ) => flow.Body!.Children.Where( page => !page.HasAttribute( DocumentPathAttribute ) );
+
+    /// <summary>Lists on an element of the flow the stylesheets it uses among those not every document uses.</summary>
+    private static void StateUses( IElement page, string uses )
+    {
+        if ( uses.Length > 0 )
+        {
+            page.SetAttribute( StylesAttribute, uses );
         }
     }
 
@@ -489,13 +523,12 @@ internal sealed class PrintFlow
             section.SetAttribute( MarkupAttributes.Lang, language );
             section.SetAttribute( MarkupAttributes.XmlLang, language );
         }
-        foreach ( var name in ( ReadOnlySpan<string> ) [ MarkupAttributes.Direction, MarkupAttributes.Class, MarkupAttributes.Style ] )
-        {
-            if ( ( body?.GetAttribute( name ) ?? ( name == MarkupAttributes.Direction ? root?.GetAttribute( name ) : null ) ) is { } value )
-            {
-                section.SetAttribute( name, value );
-            }
-        }
+
+        // The element stands for the root and the body: it has the classes, the IDs and the declarations of both, those of the body last.
+        State( MarkupAttributes.Direction, body?.GetAttribute( MarkupAttributes.Direction ) ?? root.GetAttribute( MarkupAttributes.Direction ) );
+        State( MarkupAttributes.Class, Joined( " ", MarkupAttributes.Class ) );
+        State( MarkupAttributes.Style, Joined( "; ", MarkupAttributes.Style ) );
+        State( IdsAttribute, string.Join( " ", PrintRepeatedIds.OfRootAndBody( document.Dom ) ) );
 
         var dropped = new[] { root, body }
             .SelectMany( element => element?.Attributes ?? Enumerable.Empty<IAttr>() )
@@ -509,6 +542,17 @@ internal sealed class PrintFlow
                 document.Path ) );
         }
         return section;
+
+        string Joined( string separator, string name ) =>
+            string.Join( separator, new[] { root, body }.Select( element => element?.GetAttribute( name ) ).Where( value => !string.IsNullOrWhiteSpace( value ) ) );
+
+        void State( string name, string? value )
+        {
+            if ( !string.IsNullOrEmpty( value ) )
+            {
+                section.SetAttribute( name, value );
+            }
+        }
 
         static string? StatedLanguage( IElement? element ) =>
             ( element?.GetAttribute( MarkupAttributes.Lang ) ?? element?.GetAttribute( MarkupAttributes.XmlLang ) )
@@ -543,6 +587,7 @@ internal sealed class PrintFlow
             }
             else if ( repeated.Of( element ) is { } flowId )
             {
+                element.SetAttribute( IdsAttribute, element.Id );
                 element.Id = flowId;
             }
 

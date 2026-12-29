@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Deklaracje skrócone w {1} zachowane bez zm
 PrintText.PrintLineHeightsNotCompared	Wysokości wierszy w {1}, których nie udało się porównać z minimalną wysokością wiersza i zachowano bez zmian: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Deklaracje skrócone w {1}, które zachowują kolor, bo filtr kolorów nie usuwa kolorów ze skrótów, których nie rozwija: {0}.
 PrintText.PrintStyleSourceLines	{0}, wiersze {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} nie używa tych samych arkuszy stylów co pierwszy dokument; w układzie wydruku każdy arkusz stylów dotyczy całej książki.
 PrintText.ThePrintLayoutCannotDrawAnImage	Układ wydruku nie może narysować obrazu {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Układ wydruku nie może wczytać {0}; elementy, które się do tego odwołują, są drukowane bez tego zasobu.
 PrintText.ThePrintLayoutCannotReadADocument	Nie można zdekodować {0} zgodnie z zadeklarowanym kodowaniem; dokument nie jest drukowany.

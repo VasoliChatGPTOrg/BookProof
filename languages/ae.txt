@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Kasu.fraoxtaiiō {1} yaθa nipixšta dərə
 PrintText.PrintLineHeightsNotCompared	Karšō.barəzā̊ {1} nōiṱ tauuaiti haδa kambišta haṇdarəštə̄e, yaθa nipixšta dərəta: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Kasu.fraoxtaiiō {1} hē gaonəm dāraiieiṇti: {0}, yaṱ gaonahe vīzaṇtiš gaona haca kasu.fraoxtibiiō nōiṱ apabaraiti yā̊ nōiṱ vīstāraiieiti.
 PrintText.PrintStyleSourceLines	{0}, karša {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} nōiṱ hama paēsō.naska haṇbaṇdaiieiti yaθa paoirīm nipixštəm; frakarštōiš haṇdāta vīspō paēsō.naskō vīspahmāi naskāi vərəziieiti.
 PrintText.ThePrintLayoutCannotDrawAnImage	Frakarštōiš haṇdāitiš kəhrpəm {0} nōiṱ tauuaiti karštə̄e.
 PrintText.ThePrintLayoutCannotLoadAResource	Frakarštōiš haṇdāitiš {0} nōiṱ tauuaiti ānītə̄e; yaṱ auui diṱ paitidaēsaiieiti nōiṱ haδa diṱ frakaršta.
 PrintText.ThePrintLayoutCannotReadADocument	{0} nōiṱ tauuaiti framərətə̄e haδa nipaēsō.ratu yim mraoti; nōiṱ frakarštəm.

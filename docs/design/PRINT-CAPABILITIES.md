@@ -29,6 +29,7 @@ The Print command sends the PDF that Export PDF writes ([#418](https://github.co
 | Presentation MathML: fractions, roots, scripts, matrices, accents | Text and lines of the PDF. A font with a `MATH` table gives the best shapes; without one the engine derives the measures | `PrintCapabilities.SupportedContent`, `PrintMathText.StretchedSigns` |
 | SVG, inline or as an image, with text and `foreignObject` | Vector drawing with text | `PrintCapabilities.SupportedContent` |
 | Vertical writing, ruby | Set as text | `PrintCapabilities.SupportedContent` |
+| Stylesheets of the book | Each applies to the documents that link or hold it, in the order each states them. Rules for a document's root (`html.vrtl`), body (`body.cover`, `body > p`) and IDs apply to that document. Pages the print adds take the styles most documents share | `PrintDocumentStyles`, `PrintModelSuite.DocumentSelectors` |
 | Text or a table cell wider than the page | Cut off, with a finding that names the lost words | `PrintCapabilities.OverflowingContent` |
 | A row, box or float taller than a page | Everything behind it still prints | `PrintCapabilities.TallContent` |
 | A missing, remote or damaged picture | Its alternate text and a finding; nothing is loaded from a network | `PrintCapabilities.PictureNotDrawn` |
@@ -46,6 +47,8 @@ The Print command sends the PDF that Export PDF writes ([#418](https://github.co
 
   The finding follows from the source. An element that the book hides with `display: none` is therefore reported too: the
   layout gives lost media and a hidden element the same empty bounds, so it cannot tell them apart.
+- **`@page` rules** name no document, so those of a stylesheet apply to the whole print when most documents use it, and not at all
+  otherwise. Selectors nested in a style rule, and `html` or `body` inside a pseudo-class, are not adapted to the joined documents.
 - **A formula that runs past the edge of its page** is cut off, with a finding (`PrintUnsupported.WideFormula`).
 - **No line in the page model** for formulas and drawings (`PrintCapabilities.PageModelLimits`). They have
   no source anchor, and a page with nothing else counts as a page without text, so it carries no header or footer. The

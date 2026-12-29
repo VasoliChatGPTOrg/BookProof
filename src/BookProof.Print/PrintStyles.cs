@@ -51,9 +51,6 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     /// <summary>The style rules of the print-only CSS, which stand behind the settings of the profile too.</summary>
     internal string PrintOnlyRules => printOnly.StyleRules;
 
-    /// <summary>Whether a stylesheet of the book is read differently from how the book holds it.</summary>
-    private bool ChangesStylesheets => policy.ChangesDeclarations;
-
     /// <summary>Drops or filters the style attributes of a document the flow is built from.</summary>
     internal void ApplyToStyleAttributes( IDocument document, string path )
     {
@@ -89,14 +86,17 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
         return filtered.Text;
     }
 
-    /// <summary>The bytes of a stylesheet resource as the print uses it; bytes that do not decode are served as they are.</summary>
-    internal ImmutableArray<byte> Stylesheet( ImmutableArray<byte> bytes, string path )
+    /// <summary>The bytes of a stylesheet resource as the print uses it; bytes that do not decode and a stylesheet nothing changes are served as they are.</summary>
+    /// <param name="bytes">The stylesheet as the book holds it.</param>
+    /// <param name="path">Its book path.</param>
+    /// <param name="use">What the flow makes of its text for the documents that use it.</param>
+    internal ImmutableArray<byte> Stylesheet( ImmutableArray<byte> bytes, string path, Func<string, string> use )
     {
-        if ( !ChangesStylesheets )
-            return bytes;
         try
         {
-            return [ .. Encoding.UTF8.GetBytes( Stylesheet( Book.Decode( bytes ), path, true ) ) ];
+            var css = Book.Decode( bytes );
+            var used = use( Stylesheet( css, path, true ) );
+            return used == css ? bytes : [ .. Encoding.UTF8.GetBytes( used ) ];
         }
         catch ( DecoderFallbackException )
         {

@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{0} tordu te minde ne'i la'o gy. {1} .gy. p
 PrintText.PrintLineHeightsNotCompared	na ka'e karbi {0} ni linji sraji ne'i la'o gy. {1} .gy. lo traji cmalu .i lo ni sraji kei pu se ralte tai lo se ciska
 PrintText.PrintColorShorthandsNotFiltered	{0} tordu te minde ne'i la'o gy. {1} .gy. cu ralte lo skari .i ki'u bo lo skari julne na vimcu lo skari lo tordu te minde poi na se fendi
 PrintText.PrintStyleSourceLines	{0} · linji {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	lo tarmi liste poi se samjo'e la'o gy. {0} .gy. cu drata lo tarmi liste pe lo pamoi selci'a .i ne'i lo prina morna ro tarmi liste cu srana lo mulno cukta
 PrintText.ThePrintLayoutCannotDrawAnImage	lo prina morna na ka'e jarco lo pixra po'u la'o gy. {0} .gy.
 PrintText.ThePrintLayoutCannotLoadAResource	lo prina morna na ka'e kargau la'o gy. {0} .gy. .i lo sitna be ri cu se prigau secau ri
 PrintText.ThePrintLayoutCannotReadADocument	na ka'e tcidu la'o gy. {0} .gy. sepi'o lo lerfu mifra poi lo datnyvei cu cusku .i lo datnyvei na se prigau

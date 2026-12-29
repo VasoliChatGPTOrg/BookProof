@@ -36,6 +36,7 @@ internal sealed class BookRenderContext : PdfRenderContext
 
     private readonly BookSnapshot _book;
     private readonly PrintStyles _styles;
+    private readonly PrintStyleUses _uses;
     private readonly ObfuscatedFonts _obfuscatedFonts;
     private readonly ConcurrentDictionary<int, byte> _missingCodePoints = new();
     private readonly ConcurrentDictionary<string, byte> _unavailableResources = new( StringComparer.Ordinal );
@@ -46,22 +47,23 @@ internal sealed class BookRenderContext : PdfRenderContext
     private readonly Dictionary<string, FontEmbeddingRights?> _bundledFonts = new( StringComparer.OrdinalIgnoreCase );
     private ImmutableArray<PrintGenericFont> _pendingGenericFonts = [];
 
-    private BookRenderContext( BookSnapshot book, Uri documentBase, PrintStyles styles )
+    private BookRenderContext( BookSnapshot book, PrintFlow flow, PrintStyles styles )
     {
         _book = book;
         _styles = styles;
+        _uses = flow.StyleUses;
         _obfuscatedFonts = ObfuscatedFonts.Of( book.Resources, book.Metadata );
-        BaseUri = documentBase;
+        BaseUri = flow.BaseUri;
     }
 
     /// <summary>
     /// The context of one print layout. The host's bundled fonts are added first (#567), so that a generic family the
     /// platform cannot resolve, and the engine's default family where it is not installed, fall back to the first of them.
     /// </summary>
-    internal static async Task<BookRenderContext> CreateAsync( BookSnapshot book, Uri documentBase, PrintStyles styles, ImmutableArray<PrintGenericFont> genericFonts,
+    internal static async Task<BookRenderContext> CreateAsync( BookSnapshot book, PrintFlow flow, PrintStyles styles, ImmutableArray<PrintGenericFont> genericFonts,
         ImmutableArray<PrintBundledFont> bundledFonts )
     {
-        var context = new BookRenderContext( book, documentBase, styles );
+        var context = new BookRenderContext( book, flow, styles );
         foreach ( var font in bundledFonts )
         {
             context._bundledFonts.TryAdd( font.Family, FontEmbeddingRights.Read( font.Data.AsSpan() ) );
@@ -166,8 +168,8 @@ internal sealed class BookRenderContext : PdfRenderContext
         var mediaType = EpubFormat.MediaTypeFor( Path.GetExtension( path ).ToLowerInvariant() );
         if ( mediaType == StylesheetMediaType )
         {
-            // The engine reads a linked stylesheet here, so the profile's style filters apply to what it is served.
-            bytes = _styles.Stylesheet( bytes, path );
+            // The engine reads a linked stylesheet here, so the profile's style filters apply to what it is served, for the documents its address names.
+            bytes = _styles.Stylesheet( bytes, path, css => _uses.Stylesheet( css, PrintStyleUses.UseOf( uri ) ) );
         }
 
         var headers = new Dictionary<string, string[]>( StringComparer.OrdinalIgnoreCase )

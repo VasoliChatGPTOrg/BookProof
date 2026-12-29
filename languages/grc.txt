@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Σύντομοι ὁρισμοὶ ἐν τ�
 PrintText.PrintLineHeightsNotCompared	Ὕψη στίχων ἐν τῷ {1} ἃ τῷ ἐλαχίστῳ ὕψει παραβληθῆναι οὐκ ἐδυνήθη καὶ ὡς γέγραπται ἐφυλάχθη: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Σύντομοι ὁρισμοὶ ἐν τῷ {1} τὸ χρῶμα φυλάττοντες: {0}. Ὁ ἠθμὸς τῶν χρωμάτων οὐκ ἐξαιρεῖ χρώματα ἐκ συντόμων ὁρισμῶν οὓς οὐκ ἀναπτύττει.
 PrintText.PrintStyleSourceLines	{0}, στίχοι {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0}: οὐ τοῖς αὐτοῖς φύλλοις τρόπων συνάπτεται οἷς τὸ πρῶτον σύγγραμμα· ἐν τῷ σχήματι τῆς τυπώσεως πᾶν φύλλον τρόπων ὅλῳ τῷ βιβλίῳ ἐφαρμόζεται.
 PrintText.ThePrintLayoutCannotDrawAnImage	Τὸ σχῆμα τῆς τυπώσεως τὴν εἰκόνα γράψαι οὐ δύναται: {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Τὸ σχῆμα τῆς τυπώσεως λαβεῖν οὐ δύναται: {0}· ὅ τι πρὸς τοῦτο ἀναφέρεται ἄνευ αὐτοῦ τυποῦται.
 PrintText.ThePrintLayoutCannotReadADocument	{0}: ἀναγνωσθῆναι οὐ δύναται τῷ τρόπῳ γραφῆς ὃν δηλοῖ· οὐ τυποῦται.

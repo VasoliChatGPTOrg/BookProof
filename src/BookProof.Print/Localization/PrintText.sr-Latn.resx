@@ -138,9 +138,6 @@
   <data name="PrintStyleSourceLines" xml:space="preserve">
     <value>{0}, redovi {1}</value>
   </data>
-  <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
-    <value>{0} ne povezuje iste stilove kao prvi dokument; u prelomu za štampu svaki stil važi za celu knjigu.</value>
-  </data>
   <data name="ThePrintLayoutCannotDrawAnImage" xml:space="preserve">
     <value>Prelom za štampu ne može da iscrta sliku {0}.</value>
   </data>

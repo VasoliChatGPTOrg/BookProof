@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	⁨{0}⁩ اعلان کوتاه‌نویس�
 PrintText.PrintLineHeightsNotCompared	⁨{0}⁩ ارتفاع سطر در ⁨{1}⁩ با حداقل ارتفاع سطر قابل مقایسه نبود و همان‌گونه که نوشته شده ماند.
 PrintText.PrintColorShorthandsNotFiltered	⁨{0}⁩ اعلان کوتاه‌نویسی در ⁨{1}⁩ رنگ خود را نگه می‌دارد، زیرا فیلتر رنگ از کوتاه‌نویسی‌های گسترش‌نیافته رنگ برنمی‌دارد.
 PrintText.PrintStyleSourceLines	⁨{0}⁩، سطرهای ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	شیوه‌نامه‌های پیوندشده در ⁨{0}⁩ با سند نخست یکی نیستند؛ در چیدمان چاپ هر شیوه‌نامه بر کل کتاب اعمال می‌شود.
 PrintText.ThePrintLayoutCannotDrawAnImage	چیدمان چاپ نمی‌تواند تصویر ⁨{0}⁩ را رسم کند.
 PrintText.ThePrintLayoutCannotLoadAResource	چیدمان چاپ نمی‌تواند ⁨{0}⁩ را بارگذاری کند؛ آنچه به آن ارجاع می‌دهد بدون آن چاپ می‌شود.
 PrintText.ThePrintLayoutCannotReadADocument	⁨{0}⁩ با رمزگذاری اعلام‌شدهٔ خود رمزگشایی نمی‌شود؛ چاپ نمی‌شود.

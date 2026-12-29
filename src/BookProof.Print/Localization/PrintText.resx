@@ -138,9 +138,6 @@
   <data name="PrintStyleSourceLines" xml:space="preserve">
     <value>{0}, lines {1}</value>
   </data>
-  <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
-    <value>{0} does not link the same stylesheets as the first document; in the print layout every stylesheet applies to the whole book.</value>
-  </data>
   <data name="ThePrintLayoutCannotDrawAnImage" xml:space="preserve">
     <value>The print layout cannot draw the image {0}.</value>
   </data>

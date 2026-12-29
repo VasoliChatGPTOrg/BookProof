@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{0} համառոտ հայտարարությ
 PrintText.PrintLineHeightsNotCompared	Տողի {0} բարձրություն {1} ֆայլում հնարավոր չեղավ համեմատել տողի նվազագույն բարձրության հետ և պահպանվել է այնպես, ինչպես գրված է։
 PrintText.PrintColorShorthandsNotFiltered	{0} համառոտ հայտարարություն {1} ֆայլում պահպանում է իր գույնը, քանի որ գույնի զտիչը չի հեռացնում գույները այն համառոտ հայտարարություններից, որոնք չի բացում։
 PrintText.PrintStyleSourceLines	{0}, տողեր՝ {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} փաստաթղթում կապված չեն նույն ոճաթերթերը, ինչ առաջին փաստաթղթում։ Տպման դասավորության մեջ յուրաքանչյուր ոճաթերթ կիրառվում է ամբողջ գրքի վրա։
 PrintText.ThePrintLayoutCannotDrawAnImage	Տպման դասավորության մեջ հնարավոր չէ պատկերել {0} ֆայլը։
 PrintText.ThePrintLayoutCannotLoadAResource	Տպման դասավորության մեջ հնարավոր չէ բեռնել {0} ռեսուրսը։ Այն, ինչ հղվում է դրան, տպվում է առանց դրա։
 PrintText.ThePrintLayoutCannotReadADocument	{0} փաստաթուղթը հնարավոր չէ ապակոդավորել իր հայտարարած կոդավորմամբ, այն չի տպվում։

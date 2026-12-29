@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	inim lugud₂-da CSS {1}-a sar-ra-gin₇ ur
 PrintText.PrintLineHeightsNotCompared	sukud mu-sar {1}-a sukud mu-sar tur-bi-da gaba nu-ub-da-sa₂-e, sar-ra-gin₇ ba-uru₃: {0}.
 PrintText.PrintColorShorthandsNotFiltered	inim lugud₂-da CSS {1}-a gun₃-bi ib₂-uru₃-e: {0}, mu sim gun₃-na-ke₄ inim lugud₂-da nu-daĝal-la-ta gun₃ nu-ub-zi-zi-a-še₃.
 PrintText.PrintStyleSourceLines	{0}, mu-sar {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} dub-ulutim₂ dub saĝ-ĝa₂-gin₇ nu-ub-keše₂-de₃; ki-ĝar kišib₃-ra-a dub-ulutim₂ du₃-a-bi eš₂-gar₃ til-la-še₃ kiĝ₂ ib₂-ak-e.
 PrintText.ThePrintLayoutCannotDrawAnImage	ki-ĝar kišib₃-ra-ke₄ alan {0} nu-ub-da-ḫur-re.
 PrintText.ThePrintLayoutCannotLoadAResource	ki-ĝar kišib₃-ra-ke₄ {0} nu-ub-da-ku₄-ku₄; niĝ₂ ib₂-pad₃-de₃-a im-sar-bi nu-me-a kišib₃ ib₂-ra-ra.
 PrintText.ThePrintLayoutCannotReadADocument	{0} sar gu₂-sum ib₂-be₂-a-ta nu-ub-da-šid-e; kišib₃ nu-ub-ra-ra.

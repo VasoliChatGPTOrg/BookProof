@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1}の一括指定宣言{0}件は、値を�
 PrintText.PrintLineHeightsNotCompared	{1}の行の高さ{0}件は、行の高さの最小値と比較できなかったため、元のまま残しました。
 PrintText.PrintColorShorthandsNotFiltered	{1}の一括指定宣言{0}件では、色が残ります。色の除去では、展開しない一括指定から色を取り除きません。
 PrintText.PrintStyleSourceLines	{0}、{1}行目
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0}は最初の文書と異なるスタイルシートをリンクしています。印刷レイアウトでは、すべてのスタイルシートが書籍全体に適用されます。
 PrintText.ThePrintLayoutCannotDrawAnImage	印刷レイアウトで画像{0}を描画できません。
 PrintText.ThePrintLayoutCannotLoadAResource	印刷レイアウトで{0}を読み込めません。これを参照する部分は、これを使わずに印刷します。
 PrintText.ThePrintLayoutCannotReadADocument	{0}は宣言されたエンコードでデコードできないため、印刷しません。

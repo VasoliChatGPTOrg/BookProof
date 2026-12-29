@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Gajerun ayyanawar da aka riƙe yadda aka ru
 PrintText.PrintLineHeightsNotCompared	Tsayin layukan da ba a iya kwatantawa da mafi ƙarancin tsayin layi a {1} ba: {0}; an riƙe su yadda aka rubuta su.
 PrintText.PrintColorShorthandsNotFiltered	Gajerun ayyanawar da suka riƙe launinsu a {1}: {0}, domin matatar launi ba ta cire launuka daga gajerun ayyanawar da ba ta faɗaɗa ba.
 PrintText.PrintStyleSourceLines	{0}, layuka {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ba ta haɗa takardun salo iri ɗaya da na takardar farko ba; a shimfiɗar bugawa kowace takardar salo ta shafi littafin duka.
 PrintText.ThePrintLayoutCannotDrawAnImage	Shimfiɗar bugawa ba za ta iya zana hoton {0} ba.
 PrintText.ThePrintLayoutCannotLoadAResource	Shimfiɗar bugawa ba za ta iya loda {0} ba; ana buga abin da yake nuna shi ba tare da shi ba.
 PrintText.ThePrintLayoutCannotReadADocument	Ba a iya fassara {0} da lambar haruffan da ta ayyana ba; ba a buga ta ba.

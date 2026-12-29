@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} iti ettha yathālikhitā rakkhitā sa�
 PrintText.PrintLineHeightsNotCompared	{1} iti ettha yathālikhitā rakkhitā pantiubbedhā: {0}, yasmā te appatamena pantiubbedhena saṃsandituṃ na sakkā.
 PrintText.PrintColorShorthandsNotFiltered	{1} iti ettha attano vaṇṇaṃ rakkhantiyo saṅkhittapaññattiyo: {0}, yasmā vaṇṇaparissāvanaṃ avitthāritapaññattīhi vaṇṇe na apaneti.
 PrintText.PrintStyleSourceLines	{0}, pantiyo {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} paṭhamalekhassa rītipattehi na sambandhati; muddanasannivese pana ekekaṃ rītipattaṃ sakale potthake yojīyati.
 PrintText.ThePrintLayoutCannotDrawAnImage	Muddanasanniveso {0} iti rūpaṃ dassetuṃ na sakkoti.
 PrintText.ThePrintLayoutCannotLoadAResource	Muddanasanniveso {0} ānetuṃ na sakkoti; yaṃ taṃ niddisati, taṃ tena vinā muddīyati.
 PrintText.ThePrintLayoutCannotReadADocument	{0} attanā paññattena akkharasaṅketena paṭhituṃ na sakkā; taṃ na muddīyati.

@@ -64,9 +64,6 @@ public enum PrintFindingKind
     /// <summary>A document's root or body element has attributes that do not apply once the documents form one flow.</summary>
     DocumentAttributesNotCarried,
 
-    /// <summary>A document links stylesheets the earlier documents do not; every stylesheet applies to the whole flow.</summary>
-    StylesheetsApplyToWholeFlow,
-
     /// <summary>The profile's list of CSS properties to remove holds a name that is no property name; it is ignored.</summary>
     StyleFilterNameIgnored,
 

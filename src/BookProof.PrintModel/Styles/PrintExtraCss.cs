@@ -61,10 +61,7 @@ public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem
     public static PrintExtraCss None { get; } = new( "", [] );
 
     /// <summary>The CSS without its page rules, which do not change the sheet and the margins the print works with.</summary>
-    public string StyleRules => CssSource.Stylesheet( Css ).AtRules
-        .Where( rule => rule.Name == PageRule )
-        .OrderByDescending( rule => rule.Start )
-        .Aggregate( Css, static ( css, rule ) => css.Remove( rule.Start, rule.End - rule.Start ) );
+    public string StyleRules => CssSource.WithoutRules( Css, PageRule );
 
     /// <summary>The print-only CSS a profile states.</summary>
     public static PrintExtraCss Read( PrintProfile profile )

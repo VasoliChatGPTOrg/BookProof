@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} taDaq {0} tIgh mu'tlhegh ngaj choHbe'lu
 PrintText.PrintLineHeightsNotCompared	{1} taDaq {0} tlhegh chuq choHbe'lu'pu': tlhegh chuq rav lo'taHvIS nuDlaHbe' BookProof.
 PrintText.PrintColorShorthandsNotFiltered	{1} taDaq rItlhDaj pol {0} tIgh mu'tlhegh ngaj: wavbe'chugh BookProof, rItlh teqbe' rItlh teqmeH mIw.
 PrintText.PrintStyleSourceLines	{0}, tlheghmey {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	tIgh tetlhmey rarbogh ghItlh wa'DIch rarbe' {0}; nav paq nabDaq paq naQvaD Hoch tIgh tetlhmey lulo'lu'.
 PrintText.ThePrintLayoutCannotDrawAnImage	mIllogh {0} cha'laHbe' nav paq nab.
 PrintText.ThePrintLayoutCannotLoadAResource	{0} poSmoHlaHbe' nav paq nab; jovam Hutlhbogh rarwI'mey lughItlhlu'.
 PrintText.ThePrintLayoutCannotReadADocument	ngutlh ngoq maqbogh lo'taHvIS {0} laDlaHbe' BookProof; ghItlhbe'lu'.

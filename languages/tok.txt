@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	toki lili “CSS” {0} lon {1} li awen sam
 PrintText.PrintLineHeightsNotCompared	suli linja {0} lon {1} li ken ala lon lukin poka tawa suli linja lili nanpa wan, li awen sama.
 PrintText.PrintColorShorthandsNotFiltered	toki lili “CSS” {0} lon {1} li awen e kule ona, tan ni: weka kule li weka ala e kule tan toki lili pi suli ala.
 PrintText.PrintStyleSourceLines	{0}, linja {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} li open ala e lipu nasin sama lipu nanpa wan. lipu walo la lipu nasin ale li tawa lipu suli ale.
 PrintText.ThePrintLayoutCannotDrawAnImage	lipu walo li ken ala sitelen e sitelen {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	lipu walo li ken ala open e {0}. ijo pi kepeken ona li kama lon lipu walo, taso ona li weka.
 PrintText.ThePrintLayoutCannotReadADocument	ilo li ken ala lukin e {0} kepeken nasin sitelen lili pi toki ona. ona li kama ala lon lipu walo.

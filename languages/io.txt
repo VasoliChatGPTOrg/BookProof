@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Abreviita deklari en {1} retenita quale skr
 PrintText.PrintLineHeightsNotCompared	Lineo-altesi en {1} qui ne povis komparesar kun la minima lineo-alteso e retenesis quale skribita: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Abreviita deklari en {1} qui retenas sua koloro: {0}, pro ke la kolor-filtrilo ne forigas kolori de abreviuri quin ol ne expansas.
 PrintText.PrintStyleSourceLines	{0}, linei {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ne ligas a la sama stilfolii kam la unesma dokumento; en la imprimo-aranjo singla stilfolio aplikesas al tota libro.
 PrintText.ThePrintLayoutCannotDrawAnImage	La imprimo-aranjo ne povas desegnar la imajo {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	La imprimo-aranjo ne povas charjar {0}; to quo referas ol imprimesas sen ol.
 PrintText.ThePrintLayoutCannotReadADocument	{0} ne povas dekodigesar per la signo-kodo quan ol deklaras; ol ne imprimesas.

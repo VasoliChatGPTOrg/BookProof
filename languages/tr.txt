@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} içindeki {0} kısa yazım bildirimi, d
 PrintText.PrintLineHeightsNotCompared	{1} içindeki {0} satır yüksekliği, en az satır yüksekliğiyle karşılaştırılamadığı için olduğu gibi bırakıldı.
 PrintText.PrintColorShorthandsNotFiltered	{1} içindeki {0} kısa yazım bildirimi rengini koruyor, çünkü renk filtresi genişletmediği kısa yazımlardan renkleri çıkarmaz.
 PrintText.PrintStyleSourceLines	{0}, satırlar {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} belgesi, ilk belgeyle aynı stil sayfalarına bağlı değil; yazdırma düzeninde her stil sayfası kitabın tamamına uygulanır.
 PrintText.ThePrintLayoutCannotDrawAnImage	Yazdırma düzeni {0} resmini çizemiyor.
 PrintText.ThePrintLayoutCannotLoadAResource	Yazdırma düzeni {0} dosyasını yükleyemiyor; ona başvuran içerik o olmadan yazdırılır.
 PrintText.ThePrintLayoutCannotReadADocument	{0}, bildirdiği kodlamayla çözülemiyor; yazdırılmaz.

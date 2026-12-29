@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Mallongigaj deklaroj en {1} konservitaj kie
 PrintText.PrintLineHeightsNotCompared	Linialtoj en {1}, kiuj ne kompareblis kun la minimuma linialto kaj estis konservitaj kiel skribitaj: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Mallongigaj deklaroj en {1}, kiuj konservas sian koloron, ĉar la kolorfiltrilo ne forigas kolorojn el mallongigoj, kiujn ĝi ne disvolvas: {0}.
 PrintText.PrintStyleSourceLines	{0}, linioj {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ne ligas la samajn stilfoliojn kiel la unua dokumento; en la presa enpaĝigo ĉiu stilfolio validas por la tuta libro.
 PrintText.ThePrintLayoutCannotDrawAnImage	La presa enpaĝigo ne povas desegni la bildon {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	La presa enpaĝigo ne povas ŝargi {0}; tio, kio referencas al ĝi, estas presata sen ĝi.
 PrintText.ThePrintLayoutCannotReadADocument	Ne eblas malkodi {0} per la signokodo, kiun ĝi deklaras; ĝi ne estas presata.

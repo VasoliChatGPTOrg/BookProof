@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Matamko ya mkato {0} katika {1} yameachwa k
 PrintText.PrintLineHeightsNotCompared	Vimo vya mistari {0} katika {1} havikuweza kulinganishwa na kimo cha chini cha mstari na vimeachwa kama vilivyoandikwa.
 PrintText.PrintColorShorthandsNotFiltered	Matamko ya mkato {0} katika {1} yanabaki na rangi yake, kwa sababu kichujio cha rangi hakiondoi rangi katika mikato kisiyoipanua.
 PrintText.PrintStyleSourceLines	{0}, mistari {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} haiunganishi laha zilezile za mitindo zinazounganishwa na hati ya kwanza; katika mpangilio wa uchapaji kila laha ya mitindo hutumika kwa kitabu kizima.
 PrintText.ThePrintLayoutCannotDrawAnImage	Mpangilio wa uchapaji hauwezi kuchora picha {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Mpangilio wa uchapaji hauwezi kupakia {0}; kinachoirejelea kinachapwa bila hiyo.
 PrintText.ThePrintLayoutCannotReadADocument	{0} haiwezi kusimbuliwa kwa usimbaji inaoutaja; haichapwi.

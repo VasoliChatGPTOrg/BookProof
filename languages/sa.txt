@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} इत्यत्र यथालि�
 PrintText.PrintLineHeightsNotCompared	{1} इत्यत्र न्यूनतमपङ्क्त्युच्छ्रयेण सह तुलयितुम् अशक्याः पङ्क्त्युच्छ्रयाः यथालिखितं रक्षिताः, तेषां सङ्ख्या: {0}।
 PrintText.PrintColorShorthandsNotFiltered	{1} इत्यत्र स्ववर्णं रक्षन्त्यः सङ्क्षिप्तघोषणाः, यतः वर्णगालनं याः न विस्तारयति ताभ्यः वर्णान् नापनयति; घोषणासङ्ख्या: {0}।
 PrintText.PrintStyleSourceLines	{0}, पङ्क्तयः {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} इति प्रथमप्रलेखस्य शैलीपत्त्राणि एव न योजयति; मुद्रणसंस्थाने तु प्रत्येकं शैलीपत्त्रं समग्रे ग्रन्थे प्रयुज्यते।
 PrintText.ThePrintLayoutCannotDrawAnImage	मुद्रणसंस्थाने {0} इति चित्रं लेखितुं न शक्यते।
 PrintText.ThePrintLayoutCannotLoadAResource	मुद्रणसंस्थाने {0} इति ग्रहीतुं न शक्यते; यत् तत् निर्दिशति, तत् तेन विना मुद्र्यते।
 PrintText.ThePrintLayoutCannotReadADocument	{0} इति स्वघोषितेन अक्षरसङ्केतनेन पठितुं न शक्यते; तत् न मुद्र्यते।

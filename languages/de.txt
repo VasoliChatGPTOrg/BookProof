@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Kurzschreibweisen in {1}, die unverändert 
 PrintText.PrintLineHeightsNotCompared	Zeilenhöhen in {1}, die nicht mit der Mindestzeilenhöhe verglichen werden konnten und unverändert beibehalten wurden: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Kurzschreibweisen in {1}, die ihre Farbe behalten, weil der Farbfilter keine Farben aus nicht aufgelösten Kurzschreibweisen entfernt: {0}.
 PrintText.PrintStyleSourceLines	{0}, Zeilen {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} verknüpft nicht dieselben Stylesheets wie das erste Dokument; im Drucklayout gilt jedes Stylesheet für das gesamte Buch.
 PrintText.ThePrintLayoutCannotDrawAnImage	Das Drucklayout kann das Bild {0} nicht darstellen.
 PrintText.ThePrintLayoutCannotLoadAResource	Das Drucklayout kann {0} nicht laden; was darauf verweist, wird ohne diese Ressource gedruckt.
 PrintText.ThePrintLayoutCannotReadADocument	{0} kann mit der deklarierten Codierung nicht decodiert werden; es wird nicht gedruckt.

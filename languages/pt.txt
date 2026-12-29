@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Declarações abreviadas mantidas como est�
 PrintText.PrintLineHeightsNotCompared	Alturas de linha mantidas como estão em {1}, porque não foi possível compará-las com a altura mínima da linha: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Declarações abreviadas que mantêm a cor em {1}, porque o filtro de cores não retira cores de abreviações que não expande: {0}.
 PrintText.PrintStyleSourceLines	{0}, linhas {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} não vincula as mesmas folhas de estilo que o primeiro documento; no layout de impressão, cada folha de estilo se aplica ao livro inteiro.
 PrintText.ThePrintLayoutCannotDrawAnImage	O layout de impressão não consegue desenhar a imagem {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	O layout de impressão não consegue carregar {0}; o que se refere a esse recurso é impresso sem ele.
 PrintText.ThePrintLayoutCannotReadADocument	Não é possível decodificar {0} com a codificação que declara; o documento não é impresso.

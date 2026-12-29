@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	በ{1} ውስጥ እሴታቸው በእር�
 PrintText.PrintLineHeightsNotCompared	በ{1} ውስጥ ከዝቅተኛው የመስመር ቁመት ጋር ሊነጻጸሩ ስላልቻሉ እንደተጻፉ የተጠበቁ የመስመር ቁመቶች፦ {0}።
 PrintText.PrintColorShorthandsNotFiltered	በ{1} ውስጥ ቀለማቸውን የጠበቁ የአጭር ቅርጽ መግለጫዎች፦ {0}፤ ምክንያቱም የቀለም ማጣሪያው ከማይዘረዝራቸው አጭር ቅርጾች ቀለምን አያወጣም።
 PrintText.PrintStyleSourceLines	{0}፣ መስመሮች {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ከመጀመሪያው ሰነድ ጋር ተመሳሳይ የቅጥ ሉሆችን አያገናኝም፤ በህትመት አቀማመጥ እያንዳንዱ የቅጥ ሉህ በሙሉው መጽሐፍ ላይ ይተገበራል።
 PrintText.ThePrintLayoutCannotDrawAnImage	የህትመት አቀማመጡ ምስሉን {0} ሊስል አይችልም።
 PrintText.ThePrintLayoutCannotLoadAResource	የህትመት አቀማመጡ {0}ን ሊጭን አይችልም፤ እሱን የሚጠቅሰው ያለ እሱ ይታተማል።
 PrintText.ThePrintLayoutCannotReadADocument	{0} በሚገልጸው ኢንኮዲንግ ሊፈታ አይችልም፤ አይታተምም።

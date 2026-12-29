@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Declarationes contractae in {1}, quae manse
 PrintText.PrintLineHeightsNotCompared	Altitudines versuum in {1}, quae cum minimo comparari non potuerunt et manserunt, ut scriptae sunt: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Declarationes contractae in {1}, quae colorem servant, quia colores e contractis non explicatis non tolluntur: {0}.
 PrintText.PrintStyleSourceLines	{0}, versus {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} non easdem tabulas figurarum habet atque primum documentum; in dispositione impressionis quaeque tabula figurarum ad totum librum pertinet.
 PrintText.ThePrintLayoutCannotDrawAnImage	In dispositione impressionis imago {0} pingi non potest.
 PrintText.ThePrintLayoutCannotLoadAResource	In dispositione impressionis {0} aperiri non potest; quod ad id spectat, sine eo imprimitur.
 PrintText.ThePrintLayoutCannotReadADocument	{0} ratione litterarum, quam declarat, legi non potest; non imprimitur.

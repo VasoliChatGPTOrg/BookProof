@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{0} khai báo viết gọn trong {1} đư�
 PrintText.PrintLineHeightsNotCompared	{0} chiều cao dòng trong {1} không so sánh được với chiều cao dòng tối thiểu nên được giữ như đã viết.
 PrintText.PrintColorShorthandsNotFiltered	{0} khai báo viết gọn trong {1} vẫn giữ màu vì bộ lọc màu không bỏ màu khỏi khai báo viết gọn mà nó không mở rộng.
 PrintText.PrintStyleSourceLines	{0}, dòng {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} không liên kết cùng các biểu định kiểu như tài liệu đầu tiên; trong bố cục in, mọi biểu định kiểu áp dụng cho toàn bộ sách.
 PrintText.ThePrintLayoutCannotDrawAnImage	Bố cục in không vẽ được hình ảnh {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Bố cục in không tải được {0}; phần tham chiếu đến nó được in mà không có nó.
 PrintText.ThePrintLayoutCannotReadADocument	Không giải mã được {0} bằng bảng mã mà nó khai báo; tài liệu này không được in.

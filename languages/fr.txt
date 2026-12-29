@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Déclarations raccourcies conservées telle
 PrintText.PrintLineHeightsNotCompared	Hauteurs de ligne de {1} impossibles à comparer à la hauteur minimale et conservées telles quelles : {0}.
 PrintText.PrintColorShorthandsNotFiltered	Déclarations raccourcies de {1} qui gardent leur couleur, car le filtre des couleurs ne retire pas les couleurs des raccourcis qu’il ne développe pas : {0}.
 PrintText.PrintStyleSourceLines	{0}, lignes {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} n’est pas lié aux mêmes feuilles de style que le premier document ; dans la mise en page imprimée, chaque feuille de style s’applique à tout le livre.
 PrintText.ThePrintLayoutCannotDrawAnImage	La mise en page imprimée ne peut pas dessiner l’image {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	La mise en page imprimée ne peut pas charger {0} ; ce qui y fait référence est imprimé sans cette ressource.
 PrintText.ThePrintLayoutCannotReadADocument	Impossible de décoder {0} avec l’encodage déclaré ; ce document n’est pas imprimé.

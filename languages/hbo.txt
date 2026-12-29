@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	מאמרי CSS קצרים ב־⁨{1}⁩ א�
 PrintText.PrintLineHeightsNotCompared	קומות שורה ב־⁨{1}⁩ אשר לא יכלו להערך מול קומת השורה למעט ונשמרו ככתבן: ⁨{0}⁩.
 PrintText.PrintColorShorthandsNotFiltered	מאמרי CSS קצרים ב־⁨{1}⁩ אשר ישמרו את צבעם, כי מצרף הצבעים לא יוציא צבע ממאמר אשר לא יפרשנו: ⁨{0}⁩.
 PrintText.PrintStyleSourceLines	⁨{0}⁩, שורות ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	ב־⁨{0}⁩ אין הנתיבות אל גליונות התבניות אשר במגלה הראשונה; בתכונת החקיקה יוקם כל גליון תבניות בכל הספר.
 PrintText.ThePrintLayoutCannotDrawAnImage	תכונת החקיקה לא תוכל להראות את הצלם ⁨{0}⁩.
 PrintText.ThePrintLayoutCannotLoadAResource	תכונת החקיקה לא תוכל להביא את ⁨{0}⁩; אשר יזכירנו יחקק בלעדיו.
 PrintText.ThePrintLayoutCannotReadADocument	⁨{0}⁩ לא יוכל להקרא בכתב אשר יאמר על נפשו; לא יחקק.

@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	מאמרין קצירין ב־⁨{1}⁩ ד�
 PrintText.PrintLineHeightsNotCompared	רום שטין ב־⁨{1}⁩ די לא יכלין לשויה עם רומא זעירא ושביקין כדי כתיבין: ⁨{0}⁩.
 PrintText.PrintColorShorthandsNotFiltered	מאמרין קצירין ב־⁨{1}⁩ די גונהון קאם, כל קבל די מסננת גוניא לא מהעדיה גונין מן מאמרין די לא מפרשה: ⁨{0}⁩.
 PrintText.PrintStyleSourceLines	⁨{0}⁩, שטיא ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	⁨{0}⁩ לא קטיר לספרי צורתא די נשתונא קדמיא; בסדר חתמא כל ספר צורה קים לכל ספרא.
 PrintText.ThePrintLayoutCannotDrawAnImage	סדר חתמא לא יכל למעבד צלמא ⁨{0}⁩.
 PrintText.ThePrintLayoutCannotLoadAResource	סדר חתמא לא יכל למטען ⁨{0}⁩; מה די קטיר לה מתחתם בלעדוהי.
 PrintText.ThePrintLayoutCannotReadADocument	⁨{0}⁩ לא יכל למתקרא בסדר אתיא די הוא אמר; הוא לא מתחתם.

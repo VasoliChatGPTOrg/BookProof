@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Samleerklæringer i {1}, der blev bevaret, 
 PrintText.PrintLineHeightsNotCompared	Linjehøjder i {1}, der ikke kunne sammenlignes med den mindste linjehøjde og blev bevaret, som de er skrevet: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Samleerklæringer i {1}, der beholder deres farve, fordi farvefilteret ikke fjerner farver fra samleerklæringer, som det ikke udvider: {0}.
 PrintText.PrintStyleSourceLines	{0}, linjer {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} linker ikke til de samme stilark som det første dokument; i udskriftslayoutet gælder hvert stilark for hele bogen.
 PrintText.ThePrintLayoutCannotDrawAnImage	Udskriftslayoutet kan ikke gengive billedet {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Udskriftslayoutet kan ikke indlæse {0}; det, der henviser til ressourcen, udskrives uden den.
 PrintText.ThePrintLayoutCannotReadADocument	{0} kan ikke afkodes med den kodning, som dokumentet erklærer; det udskrives ikke.

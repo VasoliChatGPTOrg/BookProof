@@ -1,99 +1,156 @@
+using System.Globalization;
 using AngleSharp.Dom;
 using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
 /// <summary>
-/// The head of the flow: each stylesheet the documents link, by its absolute address, and each style element, once and in
-/// the order the documents first state them, with the text of each in that order for the book's print settings. In one
-/// flow every stylesheet applies to every document, so a document whose stylesheets differ from the first document's is
-/// a finding.
+/// The head of the flow: each stylesheet the documents link, by its absolute address, and each style element, in an order
+/// that keeps the order every document states them in, with the text of each for the book's print settings. A stylesheet that
+/// only some documents use is written for those: it has a name, which each of them lists, and applies to them alone (#450).
+/// A pair of stylesheets that two documents state in opposite order is written once more for the second.
 /// </summary>
-internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintStyles styles )
+internal sealed class PrintFlowHead
 {
-    private readonly HashSet<string> _linked = new( StringComparer.Ordinal );
-    private readonly HashSet<string> _styles = new( StringComparer.Ordinal );
-    private readonly ImmutableArray<string>.Builder _stylesheets = ImmutableArray.CreateBuilder<string>();
-    private ImmutableHashSet<string>? _firstDocumentLinks;
+    private readonly BookSnapshot _book;
+    private readonly IReadOnlyList<PrintFlow.SourceDocument> _documents;
+    private readonly List<Sheet> _sheets = [];
 
-    internal ImmutableArray<string> Stylesheets => _stylesheets.ToImmutable();
-
-    internal void Add( PrintFlow.SourceDocument document, ImmutableArray<PrintFinding>.Builder findings )
+    /// <param name="book">The book whose stylesheets the documents link.</param>
+    /// <param name="documents">The documents of the flow in their order.</param>
+    /// <param name="findings">Where a stylesheet that cannot be read is reported.</param>
+    internal PrintFlowHead( BookSnapshot book, IReadOnlyList<PrintFlow.SourceDocument> documents, ImmutableArray<PrintFinding>.Builder findings )
     {
-        var links = ImmutableHashSet.CreateBuilder<string>( StringComparer.Ordinal );
-        foreach ( var element in document.Dom.Head?.Children ?? Enumerable.Empty<IElement>() )
+        _book = book;
+        _documents = documents;
+        foreach ( var document in documents )
         {
-            if ( element.Matches( HtmlGrammar.StylesheetLinks ) )
+            var last = - 1;
+            foreach ( var element in document.Dom.Head?.Children ?? Enumerable.Empty<IElement>() )
             {
-                AddLink( document.Path, element, links, findings );
+                if ( SheetOf( document, element, findings ) is { } sheet )
+                {
+                    last = Add( sheet, document.Path, last );
+                }
             }
-            else if ( element.LocalName == HtmlTags.Style && _styles.Add( element.TextContent ) )
-            {
-                var style = flow.Import( element );
-                style.TextContent = styles.Stylesheet( element.TextContent, document.Path );
-                _stylesheets.Add( style.TextContent );
-                flow.Head!.AppendChild( style );
-            }
-        }
-
-        _firstDocumentLinks ??= links.ToImmutable();
-        if ( !_firstDocumentLinks.SetEquals( links ) )
-        {
-            findings.Add( new( PrintFindingKind.StylesheetsApplyToWholeFlow, ErrorText.Format( PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook, document.Path ),
-                document.Path ) );
         }
     }
 
-    /// <summary>Adds the profile's print-only CSS after every stylesheet of the book, so that it wins where the cascade compares order.</summary>
-    internal void AddPrintOnly( string css )
+    /// <summary>The names of the stylesheets most documents use, among those that not every document uses.</summary>
+    internal ImmutableHashSet<string> UsedByMost =>
+        [ .. _sheets.Where( sheet => sheet.Users.Count * 2 > _documents.Count ).Select( Use ).OfType<string>() ];
+
+    /// <summary>The names of the stylesheets a document uses that not every document does, as its element lists them.</summary>
+    internal string Uses( string documentPath ) => string.Join( " ", _sheets.Where( sheet => sheet.Users.Contains( documentPath ) ).Select( Use ).OfType<string>() );
+
+    /// <summary>The list of names most documents share: what a page the print adds takes its style from.</summary>
+    internal string UsualUses() => _documents.GroupBy( document => Uses( document.Path ), StringComparer.Ordinal ).MaxBy( group => group.Count() )?.Key ?? "";
+
+    /// <summary>
+    /// Writes the stylesheets into the head of the flow, then the profile's print-only CSS, which wins where the cascade compares
+    /// order, and returns the text of each stylesheet of the book once, as written for a document, and of the print-only CSS.
+    /// </summary>
+    internal ImmutableArray<string> Write( IDocument flow, PrintStyles styles, PrintStyleUses uses, ImmutableArray<PrintFinding>.Builder findings )
     {
-        if ( css.Trim().Length == 0 )
-            return;
-        var style = flow.CreateElement( HtmlTags.Style );
-        style.TextContent = css;
-        flow.Head!.AppendChild( style );
-        _stylesheets.Add( css );
+        var texts = ImmutableArray.CreateBuilder<string>();
+        var read = new HashSet<string>( StringComparer.Ordinal );
+        foreach ( var sheet in _sheets )
+        {
+            var element = ( IElement ) flow.Import( sheet.Element );
+            flow.Head!.AppendChild( element );
+            var text = sheet.Path is null ? styles.Stylesheet( sheet.Element.TextContent, sheet.Origin ) : null;
+            if ( text is not null )
+            {
+                element.TextContent = uses.Stylesheet( text, Use( sheet ) );
+            }
+            else if ( !sheet.IsRemote )
+            {
+                element.SetAttribute( MarkupAttributes.Href, PrintStyleUses.Address( sheet.Path!, Use( sheet ) ) );
+            }
+
+            if ( read.Add( sheet.Key ) && ( text ?? LinkedText( sheet, styles, findings ) ) is { } known )
+            {
+                texts.Add( known );
+            }
+        }
+
+        if ( styles.PrintOnlyCss.Trim().Length == 0 )
+            return texts.ToImmutable();
+        var printOnly = flow.CreateElement( HtmlTags.Style );
+        printOnly.TextContent = uses.Stylesheet( styles.PrintOnlyCss, null );
+        flow.Head!.AppendChild( printOnly );
+        texts.Add( styles.PrintOnlyCss );
+        return texts.ToImmutable();
     }
 
     /// <summary>
-    /// Adds a linked stylesheet. A remote one keeps its address, which the render context reports as unavailable when the
-    /// engine asks for it; one that leaves the book is reported here.
+    /// Notes that a document uses a stylesheet behind the one at <paramref name="last"/>, and returns its place: the first that
+    /// keeps the document's order, or a new one at the end.
     /// </summary>
-    private void AddLink( string documentPath, IElement element, ImmutableHashSet<string>.Builder links, ImmutableArray<PrintFinding>.Builder findings )
+    private int Add( Sheet sheet, string documentPath, int last )
     {
+        // Within a document a stylesheet stated twice counts where it is stated last, but its first place already applies it.
+        if ( _sheets.FindIndex( known => known.Key == sheet.Key && known.Users.Contains( documentPath ) ) >= 0 )
+            return last;
+        var place = _sheets.FindIndex( last + 1, known => known.Key == sheet.Key );
+        if ( place < 0 )
+        {
+            place = _sheets.Count;
+            _sheets.Add( sheet );
+        }
+
+        _sheets[ place ].Users.Add( documentPath );
+        return place;
+    }
+
+    /// <summary>The name the documents that use a stylesheet list, or null for one that every document uses or that is never loaded.</summary>
+    private string? Use( Sheet sheet ) =>
+        sheet.IsRemote || sheet.Users.Count == _documents.Count ? null : string.Create( CultureInfo.InvariantCulture, $"{_sheets.IndexOf( sheet ) + 1}" );
+
+    /// <summary>
+    /// The stylesheet an element of a head states, or null where it states none. A remote one keeps its address, which the
+    /// render context reports as unavailable when the engine asks for it; one that leaves the book is reported here.
+    /// </summary>
+    private static Sheet? SheetOf( PrintFlow.SourceDocument document, IElement element, ImmutableArray<PrintFinding>.Builder findings )
+    {
+        var media = "\n" + element.GetAttribute( MarkupAttributes.Media );
+        if ( element.LocalName == HtmlTags.Style )
+            return new( element.TextContent + media, element, null, document.Path, false );
+        if ( !element.Matches( HtmlGrammar.StylesheetLinks ) )
+            return null;
         var href = element.GetAttribute( MarkupAttributes.Href )!;
         if ( Book.IsRemote( href ) )
-        {
-            links.Add( href );
-            if ( _linked.Add( href ) )
-            {
-                flow.Head!.AppendChild( flow.Import( element ) );
-            }
-            return;
-        }
+            return new( href + media, element, href, href, true );
+        if ( PrintFlow.ResolvePath( document.Path, href ) is { } path )
+            return new( path + media, element, path, document.Path, false );
+        findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( PrintText.ThePrintLayoutCannotLoadAResource, href ), document.Path ) );
+        return null;
+    }
 
-        if ( PrintFlow.ResolvePath( documentPath, href ) is not { } path )
-        {
-            findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( PrintText.ThePrintLayoutCannotLoadAResource, href ), documentPath ) );
-            return;
-        }
-
-        links.Add( path );
-        if ( !_linked.Add( path ) )
-            return;
-
-        var link = ( IElement ) flow.Import( element );
-        link.SetAttribute( MarkupAttributes.Href, BookRenderContext.ResourceUri( path ).AbsoluteUri );
-        flow.Head!.AppendChild( link );
-        if ( !book.TryGetResource( path, out var bytes ) )
-            return;
+    /// <summary>The text of a linked stylesheet as the print uses it, or null where the book does not hold it or it does not decode.</summary>
+    private string? LinkedText( Sheet sheet, PrintStyles styles, ImmutableArray<PrintFinding>.Builder findings )
+    {
+        if ( sheet.IsRemote || !_book.TryGetResource( sheet.Path!, out var bytes ) )
+            return null;
         try
         {
-            _stylesheets.Add( styles.Stylesheet( Book.Decode( bytes ), path ) );
+            return styles.Stylesheet( Book.Decode( bytes ), sheet.Path! );
         }
         catch ( DecoderFallbackException )
         {
-            findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( PrintText.ThePrintLayoutCannotLoadAResource, path ), documentPath ) );
+            findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( PrintText.ThePrintLayoutCannotLoadAResource, sheet.Path ), sheet.Origin ) );
+            return null;
         }
+    }
+
+    /// <summary>A stylesheet at one place of the flow's order, and the documents that use it there.</summary>
+    /// <param name="Key">What makes two elements state the same stylesheet: its address or its text, and its media.</param>
+    /// <param name="Element">The first element that states it.</param>
+    /// <param name="Path">The book path or the remote address of a linked stylesheet; null for a style element.</param>
+    /// <param name="Origin">The document that states it first.</param>
+    /// <param name="IsRemote">Whether it lies outside the book and is never loaded.</param>
+    private sealed record Sheet( string Key, IElement Element, string? Path, string Origin, bool IsRemote )
+    {
+        public HashSet<string> Users { get; } = new( StringComparer.Ordinal );
     }
 }

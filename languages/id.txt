@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{0} deklarasi ringkas di {1} dipertahankan 
 PrintText.PrintLineHeightsNotCompared	{0} tinggi baris di {1} tidak dapat dibandingkan dengan tinggi baris minimum dan dipertahankan seperti tertulis.
 PrintText.PrintColorShorthandsNotFiltered	{0} deklarasi ringkas di {1} mempertahankan warnanya, karena filter warna tidak menghapus warna dari penulisan ringkas yang tidak diuraikannya.
 PrintText.PrintStyleSourceLines	{0}, baris {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} tidak menautkan lembar gaya yang sama dengan dokumen pertama; dalam tata letak cetak setiap lembar gaya berlaku untuk seluruh buku.
 PrintText.ThePrintLayoutCannotDrawAnImage	Tata letak cetak tidak dapat menampilkan gambar {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Tata letak cetak tidak dapat memuat {0}; bagian yang merujuknya dicetak tanpa sumber daya itu.
 PrintText.ThePrintLayoutCannotReadADocument	{0} tidak dapat didekode dengan pengodean yang dinyatakannya; dokumen ini tidak dicetak.

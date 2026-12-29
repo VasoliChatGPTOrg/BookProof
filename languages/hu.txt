@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{0} rövidített deklaráció változatlan 
 PrintText.PrintLineHeightsNotCompared	{0} sormagasság nem volt összevethető a minimális sormagassággal itt: {1}, ezért változatlan maradt.
 PrintText.PrintColorShorthandsNotFiltered	{0} rövidített deklaráció megtartja a színét itt: {1}, mert a színszűrő nem veszi ki a színeket a ki nem bontott rövidített deklarációkból.
 PrintText.PrintStyleSourceLines	{0}, sorok: {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0}: nem ugyanazokra a stíluslapokra hivatkozik, mint az első dokumentum; a nyomtatási elrendezésben minden stíluslap a teljes könyvre érvényes.
 PrintText.ThePrintLayoutCannotDrawAnImage	A nyomtatási elrendezés nem tudja kirajzolni ezt a képet: {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	A nyomtatási elrendezés nem tudja betölteni: {0}; ami hivatkozik rá, nélküle nyomtatódik ki.
 PrintText.ThePrintLayoutCannotReadADocument	{0}: nem dekódolható a megadott kódolásával; nem nyomtatódik ki.

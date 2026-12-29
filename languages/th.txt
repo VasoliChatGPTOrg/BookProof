@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	คงการประกาศแบบ�
 PrintText.PrintLineHeightsNotCompared	ไม่สามารถเทียบความสูงบรรทัด {0} รายการใน {1} กับความสูงบรรทัดขั้นต่ำได้ จึงคงไว้ตามที่เขียน
 PrintText.PrintColorShorthandsNotFiltered	การประกาศแบบย่อ {0} รายการใน {1} ยังมีสีอยู่ เพราะตัวกรองสีไม่เอาสีออกจากการประกาศแบบย่อที่ตัวกรองไม่ได้ขยาย
 PrintText.PrintStyleSourceLines	{0} บรรทัด {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ไม่ได้ลิงก์สไตล์ชีตชุดเดียวกับเอกสารแรก ในเค้าโครงการพิมพ์ สไตล์ชีตทุกไฟล์มีผลกับหนังสือทั้งเล่ม
 PrintText.ThePrintLayoutCannotDrawAnImage	เค้าโครงการพิมพ์ไม่สามารถวาดรูปภาพ {0} ได้
 PrintText.ThePrintLayoutCannotLoadAResource	เค้าโครงการพิมพ์ไม่สามารถโหลด {0} ได้ สิ่งที่อ้างถึงไฟล์นี้จะพิมพ์โดยไม่มีไฟล์
 PrintText.ThePrintLayoutCannotReadADocument	ไม่สามารถถอดรหัส {0} ด้วยการเข้ารหัสที่ไฟล์ประกาศไว้ได้ จึงไม่ได้พิมพ์

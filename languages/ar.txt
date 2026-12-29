@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	التصريحات المختصرة الت�
 PrintText.PrintLineHeightsNotCompared	ارتفاعات الأسطر في ⁨{1}⁩ التي تعذّرت مقارنتها بأدنى ارتفاع للسطر وأُبقيت كما كُتبت: ⁨{0}⁩.
 PrintText.PrintColorShorthandsNotFiltered	التصريحات المختصرة في ⁨{1}⁩ التي تحتفظ بلونها: ⁨{0}⁩؛ لا يزيل عامل تصفية الألوان الألوان من التصريحات المختصرة التي لا يوسّعها.
 PrintText.PrintStyleSourceLines	⁨{0}⁩، الأسطر ⁨{1}⁩
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	لا يرتبط ⁨{0}⁩ بأوراق الأنماط نفسها التي يرتبط بها المستند الأول؛ تنطبق كل ورقة أنماط في تخطيط الطباعة على الكتاب كله.
 PrintText.ThePrintLayoutCannotDrawAnImage	لا يستطيع تخطيط الطباعة رسم الصورة ⁨{0}⁩.
 PrintText.ThePrintLayoutCannotLoadAResource	لا يستطيع تخطيط الطباعة تحميل ⁨{0}⁩؛ يُطبع ما يشير إليه من دونه.
 PrintText.ThePrintLayoutCannotReadADocument	تعذّر فك ترميز ⁨{0}⁩ بالترميز الذي يصرّح به؛ لا يُطبع.

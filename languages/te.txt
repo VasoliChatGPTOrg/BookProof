@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1}లో రాసినట్లే ఉ�
 PrintText.PrintLineHeightsNotCompared	{1}లో కనీస పంక్తి ఎత్తుతో పోల్చలేక, రాసినట్లే ఉంచిన పంక్తి ఎత్తులు: {0}.
 PrintText.PrintColorShorthandsNotFiltered	{1}లో రంగును అలాగే ఉంచుకునే షార్ట్‌హ్యాండ్ డిక్లరేషన్‌లు: {0}, ఎందుకంటే రంగు ఫిల్టర్ తాను విస్తరించని షార్ట్‌హ్యాండ్ రూపాల నుండి రంగులను తీసివేయదు.
 PrintText.PrintStyleSourceLines	{0}, పంక్తులు {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} మొదటి పత్రం లింక్ చేసే స్టైల్‌షీట్‌లనే లింక్ చేయదు; ప్రింట్ లేఅవుట్‌లో ప్రతి స్టైల్‌షీట్ మొత్తం పుస్తకానికి వర్తిస్తుంది.
 PrintText.ThePrintLayoutCannotDrawAnImage	చిత్రం {0}ను గీయడం ప్రింట్ లేఅవుట్‌కు సాధ్యం కాదు.
 PrintText.ThePrintLayoutCannotLoadAResource	{0}ను లోడ్ చేయడం ప్రింట్ లేఅవుట్‌కు సాధ్యం కాదు; దాన్ని సూచించేవి అది లేకుండానే ప్రింట్ అవుతాయి.
 PrintText.ThePrintLayoutCannotReadADocument	{0}ను అది ప్రకటించే ఎన్‌కోడింగ్‌తో డీకోడ్ చేయడం సాధ్యం కాదు; అది ప్రింట్ కాదు.

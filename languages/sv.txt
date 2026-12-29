@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Kortformsdeklarationer i {1} som behållits
 PrintText.PrintLineHeightsNotCompared	Radhöjder i {1} som inte gick att jämföra med den minsta radhöjden och behållits som de är: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Kortformsdeklarationer i {1} som behåller sin färg, eftersom färgfiltret inte tar bort färger ur kortformer som det inte delar upp: {0}.
 PrintText.PrintStyleSourceLines	{0}, rader {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} länkar inte till samma stilmallar som det första dokumentet; i utskriftens layout gäller varje stilmall hela boken.
 PrintText.ThePrintLayoutCannotDrawAnImage	Utskriftens layout kan inte rita bilden {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Utskriftens layout kan inte läsa in {0}; det som hänvisar dit skrivs ut utan den.
 PrintText.ThePrintLayoutCannotReadADocument	{0} går inte att avkoda med den kodning som anges; dokumentet skrivs inte ut.

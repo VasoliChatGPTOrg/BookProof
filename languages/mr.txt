@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} मधील जशाच्या त�
 PrintText.PrintLineHeightsNotCompared	{1} मधील जशाच्या तशा ठेवलेल्या ओळींच्या उंची: {0}, कारण त्यांची ओळीच्या किमान उंचीशी तुलना करता आली नाही.
 PrintText.PrintColorShorthandsNotFiltered	{1} मधील रंग कायम राहिलेल्या संक्षिप्त CSS घोषणा: {0}, कारण रंग फिल्टर विस्तार न केलेल्या संक्षिप्त रूपांतून रंग काढत नाही.
 PrintText.PrintStyleSourceLines	{0}, ओळी {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} मध्ये पहिल्या दस्तऐवजाच्या स्टाइलशीटपेक्षा वेगळ्या स्टाइलशीट जोडल्या आहेत; मुद्रण मांडणीत प्रत्येक स्टाइलशीट संपूर्ण पुस्तकाला लागू होते.
 PrintText.ThePrintLayoutCannotDrawAnImage	मुद्रण मांडणीत प्रतिमा {0} काढता येत नाही.
 PrintText.ThePrintLayoutCannotLoadAResource	मुद्रण मांडणीत {0} लोड करता येत नाही; त्याचा संदर्भ देणारा भाग त्याच्याशिवाय मुद्रित होतो.
 PrintText.ThePrintLayoutCannotReadADocument	{0} त्यात घोषित केलेल्या एन्कोडिंगने डीकोड करता येत नाही; ते मुद्रित होत नाही.

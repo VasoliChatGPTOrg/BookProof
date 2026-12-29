@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Declarații prescurtate din {1} păstrate a
 PrintText.PrintLineHeightsNotCompared	Înălțimi de rând din {1} care nu au putut fi comparate cu înălțimea minimă și au fost păstrate așa cum sunt scrise: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Declarații prescurtate din {1} care își păstrează culoarea, deoarece filtrul de culori nu scoate culorile din declarațiile pe care nu le extinde: {0}.
 PrintText.PrintStyleSourceLines	{0}, liniile {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} nu are linkuri către aceleași foi de stil ca primul document; la imprimare, fiecare foaie de stil se aplică întregii cărți.
 PrintText.ThePrintLayoutCannotDrawAnImage	Imaginea {0} nu poate fi desenată la imprimare.
 PrintText.ThePrintLayoutCannotLoadAResource	{0} nu poate fi încărcat la imprimare; ce face referire la el se imprimă fără el.
 PrintText.ThePrintLayoutCannotReadADocument	{0} nu poate fi decodat cu codificarea pe care o declară; nu se imprimă.

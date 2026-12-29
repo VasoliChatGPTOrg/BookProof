@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Deklarasi singkatan ing {1} sing dijaga kay
 PrintText.PrintLineHeightsNotCompared	Dhuwur baris ing {1} sing ora bisa dibandhingake karo dhuwur baris minimal lan dijaga kaya sing ditulis: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Deklarasi singkatan ing {1} sing tetep duwe werna, amarga saringan werna ora njupuk werna saka singkatan sing ora dijabarake: {0}.
 PrintText.PrintStyleSourceLines	{0}, baris {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} ora nyambung menyang lembar gaya sing padha karo dokumen pisanan; ing tata letak cetak saben lembar gaya ditrapake ing buku wutuh.
 PrintText.ThePrintLayoutCannotDrawAnImage	Tata letak cetak ora bisa nggambar gambar {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	{0} ora bisa dimuat ing tata letak cetak; sing ngrujuk mrana dicetak tanpa sumber daya iku.
 PrintText.ThePrintLayoutCannotReadADocument	{0} ora bisa didekode nganggo enkoding sing dideklarasikake; ora dicetak.

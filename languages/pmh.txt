@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1} इमस्स संखित्त�
 PrintText.PrintLineHeightsNotCompared	{1} इमस्स पंतिउच्चत्तणाइं जहण्णेण पंतिउच्चत्तणेण तुलिउं ण तीरिअं, ताइं जहा लिहिआइं तहा रक्खिआइं (संखा: {0}).
 PrintText.PrintColorShorthandsNotFiltered	{1} इमस्स संखित्ताओ घोसणाओ णिअवण्णं धरेंति (संखा: {0}), जओ वण्णगालणं अवित्थारिआहिंतो संखित्तघोसणाहिंतो वण्णे ण अवणेइ.
 PrintText.PrintStyleSourceLines	{0}, पंतीओ {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} पढमलेहस्स रीइपत्तेहिं समं ण संबद्धं; मुद्दणरअणाए सव्वं रीइपत्तं सव्वम्मि पोत्थए पउंजिज्जइ.
 PrintText.ThePrintLayoutCannotDrawAnImage	मुद्दणरअणा {0} इइ चित्तं लिहिउं ण तीरइ.
 PrintText.ThePrintLayoutCannotLoadAResource	मुद्दणरअणा {0} आणिउं ण तीरइ; जं तस्स संदब्भं धरेइ, तं तेण विणा मुद्दिज्जइ.
 PrintText.ThePrintLayoutCannotReadADocument	{0} इमं णिअघोसिएण अक्खरसंकेएण पढिउं ण तीरइ; तं ण मुद्दिज्जइ.

@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Kortformdeklarasjoner i {1} som er beholdt 
 PrintText.PrintLineHeightsNotCompared	Linjehøyder i {1} som ikke kunne sammenlignes med minste linjehøyde, og som er beholdt som skrevet: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Kortformdeklarasjoner i {1} som beholder fargen, fordi fargefilteret ikke fjerner farger fra kortformer det ikke utvider: {0}.
 PrintText.PrintStyleSourceLines	{0}, linjene {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} har ikke lenker til de samme stilarkene som det første dokumentet; i utskriftsoppsettet gjelder hvert stilark hele boken.
 PrintText.ThePrintLayoutCannotDrawAnImage	Utskriftsoppsettet kan ikke tegne bildet {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Utskriftsoppsettet kan ikke laste inn {0}; det som viser til det, skrives ut uten det.
 PrintText.ThePrintLayoutCannotReadADocument	{0} kan ikke dekodes med tegnkodingen det oppgir; det skrives ikke ut.

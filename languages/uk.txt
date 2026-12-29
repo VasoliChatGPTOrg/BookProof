@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Скорочених оголошень у 
 PrintText.PrintLineHeightsNotCompared	Висот рядка в {1}, які не вдалося порівняти з мінімальною і залишено без змін: {0}.
 PrintText.PrintColorShorthandsNotFiltered	Скорочених оголошень у {1}, що зберігають колір: {0}, бо фільтр кольорів не вилучає кольори зі скорочень, яких не розгортає.
 PrintText.PrintStyleSourceLines	{0}, рядки {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} посилається не на ті самі таблиці стилів, що й перший документ; у макеті друку кожна таблиця стилів діє для всієї книги.
 PrintText.ThePrintLayoutCannotDrawAnImage	У макеті друку неможливо відобразити зображення {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	Для макета друку неможливо завантажити {0}; те, що на нього посилається, друкується без нього.
 PrintText.ThePrintLayoutCannotReadADocument	{0} неможливо декодувати в оголошеному кодуванні; документ не друкується.

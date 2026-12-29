@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1}의 축약 선언 {0}개는 값을 확�
 PrintText.PrintLineHeightsNotCompared	{1}의 줄 높이 {0}개는 최소 줄 높이와 비교할 수 없어 적힌 대로 유지했습니다.
 PrintText.PrintColorShorthandsNotFiltered	색 필터는 펼치지 않은 축약 선언에서 색을 제거하지 않으므로 {1}의 축약 선언 {0}개는 색을 유지합니다.
 PrintText.PrintStyleSourceLines	{0}, {1}줄
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0}에 연결된 스타일시트가 첫 번째 문서와 다릅니다. 인쇄 레이아웃에서는 모든 스타일시트가 책 전체에 적용됩니다.
 PrintText.ThePrintLayoutCannotDrawAnImage	인쇄 레이아웃에 이미지 {0}을(를) 그릴 수 없습니다.
 PrintText.ThePrintLayoutCannotLoadAResource	인쇄 레이아웃에 {0}을(를) 로드할 수 없습니다. 이를 참조하는 내용은 해당 리소스 없이 인쇄합니다.
 PrintText.ThePrintLayoutCannotReadADocument	{0}을(를) 선언된 인코딩으로 디코딩할 수 없어 인쇄하지 않습니다.

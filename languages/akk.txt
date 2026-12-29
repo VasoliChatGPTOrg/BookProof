@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	Qībū kurûtu ina {1} kīma šaṭrū kull
 PrintText.PrintLineHeightsNotCompared	Mēlê šumī ina {1} ša itti miṣri šaplî lā uštamḫarū: {0}; kīma šaṭrū kullū.
 PrintText.PrintColorShorthandsNotFiltered	Qībū kurûtu ina {1} ša šinīssunu ukallū: {0}, aššum nappīt šināti šināti ultu qībī kurûti lā petûti lā inassaḫu.
 PrintText.PrintStyleSourceLines	{0}, šumū {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} itti ṭuppi rēštî ṭuppī nabnīti mitḫārūti ul irakkas; ina šikitti kanīki ṭuppi nabnīti kalāma ana iškāri gamri illak.
 PrintText.ThePrintLayoutCannotDrawAnImage	Šikitti kanīki ṣalma {0} ul iṣṣir.
 PrintText.ThePrintLayoutCannotLoadAResource	Šikitti kanīki {0} ul ubbal; ša ana šâšu ikaššadu balūšu ikkannak.
 PrintText.ThePrintLayoutCannotReadADocument	{0} ina paraṣ miḫṣāti ša iqabbû ul iššassi; ul ikkannak.

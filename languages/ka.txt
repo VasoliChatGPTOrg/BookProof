@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{0} შემოკლებული დ�
 PrintText.PrintLineHeightsNotCompared	სტრიქონის {0} სიმაღლე ფაილში {1} ვერ შედარდა სტრიქონის მინიმალურ სიმაღლეს და ისე დარჩა, როგორც წერია.
 PrintText.PrintColorShorthandsNotFiltered	{0} შემოკლებული დეკლარაცია ფაილში {1} ფერს ინარჩუნებს, რადგან ფერების ფილტრი ფერს არ იღებს შემოკლებული დეკლარაციებიდან, რომლებსაც ვერ შლის.
 PrintText.PrintStyleSourceLines	{0}, სტრიქონები {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} სხვა სტილების ფურცლებს უკავშირდება, ვიდრე პირველი დოკუმენტი; ბეჭდვის განლაგებაში ყოველი სტილების ფურცელი მთელ წიგნზე მოქმედებს.
 PrintText.ThePrintLayoutCannotDrawAnImage	ბეჭდვის განლაგება ვერ ხატავს სურათს {0}.
 PrintText.ThePrintLayoutCannotLoadAResource	ბეჭდვის განლაგება ვერ ტვირთავს რესურსს {0}; რაც მას მიუთითებს, მის გარეშე იბეჭდება.
 PrintText.ThePrintLayoutCannotReadADocument	{0} ვერ იშიფრება მითითებული კოდირებით; ის არ იბეჭდება.

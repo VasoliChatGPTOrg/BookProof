@@ -2970,7 +2970,6 @@ PrintText.PrintShorthandsNotExpanded	{1}-இல் எழுதியபடி�
 PrintText.PrintLineHeightsNotCompared	{1}-இல் எழுதியபடியே விடப்பட்ட வரி உயரங்கள்: {0}. அவற்றைக் குறைந்தபட்ச வரி உயரத்துடன் ஒப்பிட முடியவில்லை.
 PrintText.PrintColorShorthandsNotFiltered	{1}-இல் நிறத்தைத் தக்கவைக்கும் சுருக்க அறிவிப்புகள்: {0}. நிற வடிகட்டி தான் விரிக்காத சுருக்க அறிவிப்புகளிலிருந்து நிறங்களை அகற்றாது.
 PrintText.PrintStyleSourceLines	{0}, வரிகள் {1}
-PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook	{0} முதல் ஆவணம் இணைக்கும் அதே பாணித்தாள்களை இணைக்கவில்லை; அச்சுத் தளவமைப்பில் ஒவ்வொரு பாணித்தாளும் முழு நூலுக்கும் பொருந்தும்.
 PrintText.ThePrintLayoutCannotDrawAnImage	அச்சுத் தளவமைப்பால் {0} படத்தை வரைய முடியவில்லை.
 PrintText.ThePrintLayoutCannotLoadAResource	அச்சுத் தளவமைப்பால் {0}-ஐ ஏற்ற முடியவில்லை; அதைச் சுட்டுபவை அது இல்லாமல் அச்சிடப்படும்.
 PrintText.ThePrintLayoutCannotReadADocument	{0} கோப்பை அது அறிவிக்கும் குறியாக்கத்தில் படிக்க முடியாது; அது அச்சிடப்படாது.
