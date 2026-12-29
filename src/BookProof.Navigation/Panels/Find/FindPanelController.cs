@@ -60,9 +60,9 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
 
     private void Keep()
     {
-        if ( ActiveFind is not { } find || panel.Search is not { } search )
+        if ( ActiveFind is not { } find || panel.Search is not { } currentSearch )
             return;
-        find.Keep( search );
+        find.Keep( currentSearch );
         UpdateKept();
     }
 
@@ -73,21 +73,21 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         await focus();
         if ( host.Closed || !ReferenceEquals( ActiveFind, find ) )
             return;
-        panel.OpenKept( find.Kept, Show, search =>
+        panel.OpenKept( find.Kept, Show, keptSearch =>
         {
-            find.Forget( search );
+            find.Forget( keptSearch );
             UpdateKept();
         } );
         return;
 
-        void Show( KeptSearch search )
+        void Show( KeptSearch keptSearch )
         {
             // The menu stays open over a change of project, whose searches are its own.
             if ( host.Closed || !ReferenceEquals( ActiveFind, find ) )
                 return;
             using ( _navigatingFind.Enter() )
             {
-                panel.Show( search );
+                panel.Show( keptSearch );
             }
             Queue( true );
             UpdateKept();
