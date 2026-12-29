@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Divisio scaenae
 RichContentText.RibbonAutoIncrementPrintedPage	Auge numerum paginae sua sponte
 RichContentText.RibbonUsePdfPageForMarker	Utere pagina PDF ad signum
 ShellText.ActiveSourceZoom	Amplitudo fontis in usu
+ShellText.Assistant	Adiutor
+ShellText.AssistantActivity	Acta mentis arte factae
+ShellText.AssistantConnect	Coniunge mentem arte factam
+ShellText.AssistantNotAvailable	Mens arte facta in hac forma non inest. E libris tuis nihil mittitur.
+ShellText.AssistantPermissions	Quae menti arte factae liceant
 ShellText.BookContentIsProcessedLocally	Contenta libri in hac machina tractantur
 ShellText.ComputedPreview	Prospectus computatus
 ShellText.CssCascade	Ordo figurarum

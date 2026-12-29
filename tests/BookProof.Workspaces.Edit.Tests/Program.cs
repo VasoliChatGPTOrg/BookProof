@@ -28,11 +28,25 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
     public void AuthoringGroupsRetainPlacementAndRefreshCaptions()
     {
         var ribbons = TranslatedPages();
-        Groups( ribbons[ 0 ], [ "clipboard", "book", "workspace", "output", "help" ], [ 2, 0, 1, 3, 4 ] );
+        Groups( ribbons[ 0 ], [ "clipboard", "book", "workspace", "output", "assistant", "help" ], [ 2, 0, 1, 3, 5, 4 ] );
         Groups( ribbons[ 1 ], [ "font", "paragraph", "active-style", "structure", "typography" ], [ 0, 0, 0, 2, 4 ] );
         Groups( ribbons[ 2 ], [ "gallery", "definitions", "library", "optimization" ], [ 0, 1, 4, 0 ] );
         Groups( ribbons[ 3 ], [ "themes", "colors", "original", "definitions", "library" ], [ 0, 0, 2, 1, 3 ] );
         Groups( ribbons[ 4 ], [ "content", "structure", "links" ], [ 1, 1, 2 ] );
+    }
+
+    // #709. The V18 Home page also offers the saved searches, the workspace chooser and the assistant's three commands.
+    [ Fact ]
+    public void HomeReachesSearchesWorkspacesAndTheAssistant()
+    {
+        var sections = TranslatedPages()[ 0 ].Sections;
+        Assert.True( sections[ 1 ].Create().Items is [ RibbonButton { Id: "open-revision" }, RibbonColumn, RibbonButton { Id: "find-kept", Label: "sr-FindSavedSearches" } ] );
+        Assert.True( sections[ 2 ].Create().Items is [ RibbonColumn, RibbonColumn, RibbonButton { Id: "workspace-choose", Label: "sr-Workspaces" } ] );
+        Assert.True( sections[ 4 ].Create() is
+        {
+            Caption: "sr-Assistant", Items: [ RibbonButton { Id: "assistant-connect" },
+            RibbonColumn { Items: [ RibbonButton { Id: "assistant-permissions" }, RibbonButton { Id: "assistant-activity" } ] } ]
+        } );
     }
 
     // #709. Preview and Apply share the theme picker. Restore remains a distinct action.

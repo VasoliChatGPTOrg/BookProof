@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	विषय विभाजक
 RichContentText.RibbonAutoIncrementPrintedPage	छापील पृष्ठ क्रमांक आपोआप वाढवा
 RichContentText.RibbonUsePdfPageForMarker	चिन्हकासाठी PDF पृष्ठ वापरा
 ShellText.ActiveSourceZoom	सक्रिय स्रोताचे झूम
+ShellText.Assistant	सहायक
+ShellText.AssistantActivity	AI क्रियाकलाप
+ShellText.AssistantConnect	AI जोडा
+ShellText.AssistantNotAvailable	या आवृत्तीत AI सहायक नाही. तुमच्या पुस्तकांमधून काहीही पाठवले जात नाही.
+ShellText.AssistantPermissions	AI परवानग्या
 ShellText.BookContentIsProcessedLocally	पुस्तकाच्या आशयावर स्थानिक पातळीवर प्रक्रिया होते
 ShellText.ComputedPreview	गणन केलेले पूर्वावलोकन
 ShellText.CssCascade	कॅस्केड

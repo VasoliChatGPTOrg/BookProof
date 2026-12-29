@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Թեմատիկ ընդհատում
 RichContentText.RibbonAutoIncrementPrintedPage	Ավտոմատ ավելացնել տպագիր էջի համարը
 RichContentText.RibbonUsePdfPageForMarker	Նշիչի համար օգտագործել PDF-ի էջը
 ShellText.ActiveSourceZoom	Ակտիվ աղբյուրի մասշտաբ
+ShellText.Assistant	Օգնական
+ShellText.AssistantActivity	ԱԲ գործունեություն
+ShellText.AssistantConnect	Կապակցել ԱԲ
+ShellText.AssistantNotAvailable	Այս տարբերակն ԱԲ օգնական չունի։ Ձեր գրքերից ոչինչ չի ուղարկվում։
+ShellText.AssistantPermissions	ԱԲ թույլտվություններ
 ShellText.BookContentIsProcessedLocally	Գրքի պարունակությունը մշակվում է տեղում՝ ձեր սարքում
 ShellText.ComputedPreview	Հաշվարկված նախադիտում
 ShellText.CssCascade	Կասկադ

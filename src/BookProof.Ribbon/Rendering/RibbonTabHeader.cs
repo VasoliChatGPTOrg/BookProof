@@ -11,6 +11,7 @@ using Avalonia.Media;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Localization;
+using Vipl.BookProof.UI.Themes;
 using static Vipl.BookProof.UI.Controls.StudioControls;
 
 namespace Vipl.BookProof.Ribbon.Rendering;
@@ -91,6 +92,7 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
     private Button RibbonOverflow()
     {
         _tabOverflow.Content = Glyph( "chevron-down" );
+        _tabOverflow.Classes.Add( StudioClasses.Command );
         Describe( _tabOverflow, ControlsText.MoreTabs );
         var menu = new MenuFlyout();
         menu.Opening += ( _, _ ) =>

@@ -19,6 +19,10 @@
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
   </Style>
+  <!-- A flat command stays flat while it cannot run (#709): only its ink fades, as in V18. -->
+  <Style Selector="Button.studio-command:disabled /template/ ContentPresenter, Button.studio-icon-command:disabled /template/ ContentPresenter, ToggleButton.studio-command:disabled /template/ ContentPresenter, SplitButton.studio-ribbon-large:disabled /template/ Button /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
   <Style Selector="Window.studio Button:disabled TextBlock, Window.studio ToggleButton:disabled TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Disabled}" />
   </Style>

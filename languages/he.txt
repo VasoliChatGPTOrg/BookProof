@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	מפריד נושאי
 RichContentText.RibbonAutoIncrementPrintedPage	קידום אוטומטי של העמוד המודפס
 RichContentText.RibbonUsePdfPageForMarker	שימוש בעמוד PDF לסמן
 ShellText.ActiveSourceZoom	זום של המקור הפעיל
+ShellText.Assistant	עוזר
+ShellText.AssistantActivity	פעילות AI
+ShellText.AssistantConnect	חיבור AI
+ShellText.AssistantNotAvailable	בגרסה הזאת אין עוזר AI. שום דבר מהספרים שלך לא נשלח.
+ShellText.AssistantPermissions	הרשאות AI
 ShellText.BookContentIsProcessedLocally	תוכן הספר מעובד באופן מקומי
 ShellText.ComputedPreview	תצוגה מחושבת
 ShellText.CssCascade	מדרג CSS
