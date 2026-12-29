@@ -13,12 +13,17 @@ public sealed partial class CoreSuite
     // printed contents, the bookmarks and the links between chapters all lead to the page that holds what they name. The other checks print a few
     // pages; what only fails when a book goes on for long, such as numbers that settle too early or a page lost far behind, shows here. How long the
     // print takes is not checked, since that depends on the computer.
-    [ Fact( DisplayName = "A print of several hundred pages holds every paragraph once, and its contents, bookmarks, links and notes lead to the right pages" ) ]
-    public async Task PrintsLongBook()
+    // The second line height is one at which a paragraph with a note ends near the foot of a page: laid out again with the numbers of the contents, the
+    // book came out with other pages than those numbers were taken from. The macOS job of run 2867 found that with the fonts there.
+    [ Theory( DisplayName = "A print of several hundred pages holds every paragraph once, and its contents, bookmarks, links and notes lead to the right pages" ) ]
+    [ InlineData( null ) ]
+    [ InlineData( 1.37 ) ]
+    public async Task PrintsLongBook( double? leading )
     {
         var book = await PrintContentsBook( LongBookNavigation(), [ .. Enumerable.Range( 1, LongBookParts ).Select( LongBookPart ) ] );
         var before = ResourceBytes( book );
-        var ( layout, bytes ) = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ), ( "footer", "none" ), ( "header", "none" ) ) );
+        ( string, object )[] lines = leading is { } stated ? [ ( "leading", stated ) ] : [];
+        var ( layout, bytes ) = await PrintOnA6( book, PrintProfileStating( [ ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ), ( "footer", "none" ), ( "header", "none" ), .. lines ] ) );
         var pdf = PdfPageSource.Open( [ .. bytes ] );
         Assert.InRange( pdf.PageCount, 300, 700 );
         Assert.Equal( layout.Pages.Length, pdf.PageCount );
