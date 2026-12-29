@@ -49,6 +49,10 @@ public sealed partial class ShellChecks
         Assert.True( rows.Where( row => row.Classes.Contains( "selected" ) ).Select( row => row.Tag ).SequenceEqual( [ "layout-edit" ] ), "The picker panel does not mark exactly the current layout" );
         Assert.True( rows.Take( 7 ).All( row => row.GetLogicalDescendants().OfType<Border>().Any( part => part.Classes.Contains( "studio-layout-schematic" ) ) ), "A layout row has no schematic" );
         panel.Hide();
+        // #709. Home and command search open the same gallery as the header.
+        Execute( studio, "workspace-choose" );
+        Assert.True( panel.IsOpen && panel.Target == picker, "The Workspaces command did not open the gallery at the header" );
+        panel.Hide();
 
         Execute( studio, "layout-compare" );
         CheckPicker( UiText.WorkspaceCompareTitle, RibbonText.RibbonFullComparison );

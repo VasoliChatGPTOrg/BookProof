@@ -4296,6 +4296,11 @@ RichContentText.RibbonThematicBreak	เส้นคั่นเนื้อห�
 RichContentText.RibbonAutoIncrementPrintedPage	เพิ่มเลขหน้าฉบับพิมพ์อัตโนมัติ
 RichContentText.RibbonUsePdfPageForMarker	ใช้หน้า PDF สำหรับเครื่องหมาย
 ShellText.ActiveSourceZoom	การซูมของแหล่งข้อมูลที่ใช้งานอยู่
+ShellText.Assistant	ผู้ช่วย
+ShellText.AssistantActivity	กิจกรรมของ AI
+ShellText.AssistantConnect	เชื่อมต่อ AI
+ShellText.AssistantNotAvailable	เวอร์ชันนี้ไม่มีผู้ช่วย AI และไม่มีการส่งสิ่งใดจากหนังสือของคุณ
+ShellText.AssistantPermissions	สิทธิ์ของ AI
 ShellText.BookContentIsProcessedLocally	เนื้อหาหนังสือประมวลผลในเครื่อง
 ShellText.ComputedPreview	ตัวอย่างที่คำนวณแล้ว
 ShellText.CssCascade	ลำดับชั้น CSS

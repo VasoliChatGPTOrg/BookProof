@@ -21,7 +21,8 @@ internal static class EditRibbon
             new RibbonSection( tab, "book", 20, BookTools ),
             new RibbonSection( tab, "workspace", 30, WorkspaceTools ),
             new RibbonSection( tab, "output", 40, Output ),
-            new RibbonSection( tab, "help", 50, Help ) );
+            new RibbonSection( tab, "assistant", 50, Assistant ),
+            new RibbonSection( tab, "help", 60, Help ) );
 
         RibbonGroupContent Clipboard() => tools.Group( "Clipboard",
             2,
@@ -31,17 +32,24 @@ internal static class EditRibbon
                 Menu( text( "RibbonFormatPainter" ), "format-painter",
                     ( text( "CopyInlineFormatting" ), "copy-formatting" ), ( text( "ApplyCopiedInlineFormatting" ), "apply-formatting" ) ) ) );
 
-        RibbonGroupContent BookTools() => tools.Group( "Book", 0,
+        RibbonGroupContent BookTools() => tools.Group( "Book",
+            0,
             tools.Large( "open-revision", "OpenEpub", "open" ),
-            tools.Pair( ( "project-properties", "ProjectProperties", "settings" ), ( "focus-find", "FindInEPUB", "search" ) ) );
+            tools.Pair( ( "project-properties", "ProjectProperties", "settings" ), ( "focus-find", "FindInEPUB", "search" ) ),
+            tools.Large( "find-kept", "FindSavedSearches", "search" ) );
 
         RibbonGroupContent WorkspaceTools() => tools.Group( "Workspace",
             1,
             tools.Pair( ( "workspace-reading", "WorkspaceReadingTitle", "book" ), ( "workspace-edit", "WorkspaceEditTitle", "edit" ) ),
-            tools.Pair( ( "workspace-compare", "WorkspaceCompareTitle", "compare" ), ( "workspace-review", "WorkspaceReviewTitle", "spelling" ) ) );
+            tools.Pair( ( "workspace-compare", "WorkspaceCompareTitle", "compare" ), ( "workspace-review", "WorkspaceReviewTitle", "spelling" ) ),
+            tools.Large( "workspace-choose", "Workspaces", "layout" ) );
 
         RibbonGroupContent Output() => tools.Group( "RibbonOutput", 3,
             tools.Pair( ( "workspace-print", "WorkspacePrintTitle", "document" ), ( "workspace-publishing", "WorkspacePublishingTitle", "export-epub" ) ) );
+
+        RibbonGroupContent Assistant() => tools.Group( "Assistant", 5,
+            tools.Large( "assistant-connect", "AssistantConnect", "sparkle" ),
+            tools.Pair( ( "assistant-permissions", "AssistantPermissions", "lock" ), ( "assistant-activity", "AssistantActivity", "history" ) ) );
 
         RibbonGroupContent Help() => tools.Group( "Help", 4, tools.Large( "command-search", "SearchCommands", "search" ) );
     }
