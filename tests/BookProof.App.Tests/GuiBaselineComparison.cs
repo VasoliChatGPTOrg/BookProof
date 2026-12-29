@@ -129,6 +129,7 @@ internal static class GuiBaselineComparison
 
         var marked = new SKBitmap( expected.Width, expected.Height );
         var differing = 0;
+        var ( left, top, right, bottom ) = ( expected.Width, expected.Height, 0, 0 );
         var cellColumns = ( expected.Width + RegionStride - 1 ) / RegionStride;
         var cellRows = ( expected.Height + RegionStride - 1 ) / RegionStride;
         // The extra row and column represent the empty pixels beyond the bottom and right edges.
@@ -144,6 +145,7 @@ internal static class GuiBaselineComparison
                 if ( changed )
                 {
                     differing ++;
+                    ( left, top, right, bottom ) = ( Math.Min( left, x ), Math.Min( top, y ), Math.Max( right, x ), Math.Max( bottom, y ) );
                     cells[ y / RegionStride, x / RegionStride ] ++;
                 }
                 marked.SetPixel( x, y, changed ? DifferenceMark : Faded( before ) );
@@ -158,13 +160,19 @@ internal static class GuiBaselineComparison
             return new( name, "match", differing, share, null );
         }
         difference = marked;
-        if ( share > DifferingPixelLimit )
-        {
-            return new( name, "pixels", differing, share, $"{differing} pixels ({share:P2}) differ beyond the tolerance of {ChannelTolerance} per channel." );
-        }
-
         var width = Math.Min( RegionSize, expected.Width - region.X );
         var height = Math.Min( RegionSize, expected.Height - region.Y );
+        if ( share > DifferingPixelLimit )
+        {
+            // #675, run 2866: the log of a failure that a second run does not repeat has to tell where the pictures differ.
+            return new( name,
+                "pixels",
+                differing,
+                share,
+                $"{differing} pixels ({share:P2}) differ beyond the tolerance of {ChannelTolerance} per channel. They lie between ({left}, {top}) and ({right}, {bottom}), " +
+                $"{region.Count} of them in the {width}x{height} region at ({region.X}, {region.Y})." );
+        }
+
         return new( name,
             "region",
             differing,
