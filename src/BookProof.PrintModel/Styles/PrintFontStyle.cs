@@ -37,6 +37,19 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
     /// </summary>
     public string LegacySizeCss { get; private init; } = "";
 
+    /// <summary>
+    /// Issue #447 ("test mixed scripts, inline emphasis, relative sizes"): where the profile states no monospace size, code within a line follows the text around it,
+    /// in the proportion of the default monospace size to the default base size, so it is large in a heading and small in a note, and monospace text within
+    /// monospace text keeps its size: a rule of the book for <c>pre</c> holds for the <c>code</c> in it. Empty where the profile states the size.
+    /// </summary>
+    public string InlineMonospaceCss { get; private init; } = "";
+
+    /// <summary>
+    /// Issue #447 (the book is preserved unless the profile overrides it): the size in points of the keyword <c>medium</c>, around which the engine sets the other size
+    /// keywords as reading systems do. It is the base size, or the CSS initial size where the book states its own, as its keywords do not follow that one.
+    /// </summary>
+    public decimal MediumSizePoints { get; private init; } = PrintFontScale.InitialSizePoints;
+
     private const string FontKey = "font", SizeKey = "size", PreserveSizeKey = "preserveSize", SizeScaleKey = "sizeMap", FallbackKey = "fallback", MonoSizeKey = "monoSize";
     private const string EmbedFamilyKey = "embedFamily", EmbedAllKey = "embedAll", SubsetKey = "subsetFonts", UnicodeLigaturesKey = "keepLigatures", ShapingLigaturesKey = "fontLigatures";
 
@@ -53,6 +66,11 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
 
     /// <summary>The elements whose text is set in the monospace size.</summary>
     private const string MonospaceElements = "pre, code, kbd, samp, tt";
+
+    /// <summary>The monospace elements within a line, and those within monospace text.</summary>
+    private const string InlineMonospaceElements = "code, kbd, samp, tt", NestedMonospaceElements = $":is({MonospaceElements}) :is({InlineMonospaceElements})";
+
+    private const string Inherited = "inherit";
 
     /// <summary>The generic family keywords the profile maps, each with the setting that names its family.</summary>
     private static readonly ImmutableArray<( string Key, string Keyword )> GenericKeys = [ ( "serif", "serif" ), ( "sans", "sans-serif" ), ( "mono", "monospace" ) ];
@@ -139,7 +157,9 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
             scaleSizes is null,
             !PrintProfiles.Value( profile, EmbedAllKey ).Flag || !PrintProfiles.Value( profile, SubsetKey ).Flag )
         {
-            LegacySizeCss = LegacySizes( scale )
+            LegacySizeCss = LegacySizes( scale ),
+            InlineMonospaceCss = PrintProfiles.States( profile, MonoSizeKey ) ? "" : InlineMonospace(),
+            MediumSizePoints = scale is null && author.Value( SizeKey ) is not null ? PrintFontScale.InitialSizePoints : size.Value.Number
         };
     }
 
@@ -160,6 +180,14 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
         if ( kept.Length == stated.Length )
             return null;
         return kept.Length > 0 ? string.Join( ", ", kept ) : NoFeatures;
+    }
+
+    /// <summary>The rules that size monospace text by the text around it, without specificity so the book's rules win.</summary>
+    private static string InlineMonospace()
+    {
+        var proportion = PrintSettingRegistry.Find( MonoSizeKey )!.Default.Number / PrintSettingRegistry.Find( SizeKey )!.Default.Number;
+        return PrintUserCss.Rule( InlineMonospaceElements, CssProperties.FontSize, proportion.ToString( "0.####", CultureInfo.InvariantCulture ) + "em", false )
+            + " " + PrintUserCss.Rule( NestedMonospaceElements, CssProperties.FontSize, Inherited, false );
     }
 
     /// <summary>The rules that size the legacy <c>font</c> element by its <c>size</c> attribute, one rule for each size it can stand for.</summary>

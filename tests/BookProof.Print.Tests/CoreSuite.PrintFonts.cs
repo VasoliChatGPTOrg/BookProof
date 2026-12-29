@@ -164,6 +164,43 @@ public sealed partial class CoreSuite
         Assert.True( SameResources( sized, before ) && sized.Documents.All( document => !document.Dirty ), "Rescaling font sizes changed the book" );
     }
 
+    // Issue #447 ("relative-size mapping vs source preservation"): the book's sizes stand unless the profile states one, and a keyword is such a size. Around an
+    // unstated base size, and where the book states its own, the keywords have the proportions reading systems give them; they were two to four points
+    // from eleven, so a title of xx-large was printed at fifteen points. The legacy size 7 is the keyword xxx-large (HTML Standard, 15.3.4), which was not read.
+    [ Theory( DisplayName = "Font size keywords of the book keep the proportions a reading system gives them where the profile states no size" ) ]
+    [ InlineData( "", 11 ) ]
+    [ InlineData( "body { font-size: 10pt }", 12 ) ]
+    [ InlineData( "html { font-size: 9pt }", 12 ) ]
+    public async Task KeywordSizes( string css, double medium )
+    {
+        const string sizes = "p.b { font-size: xx-large } p.c { font-size: small } p.d { font-size: 20pt } p.d span { font-size: larger } p.e { font: x-large serif } font { display: block }";
+        var book = await PrintBodyBook( css + sizes, "",
+            TwoLines( "b", " class='b'" ) + TwoLines( "c", " class='c'" ) + "<p class='d'><span>d1<br/>d2</span></p>" + TwoLines( "e", " class='e'" ) + "<p><font size='7'>f1<br/>f2</font></p>" );
+        var layout = ( await PrintFontBook( book ) ).Layout;
+
+        Assert.Equal( medium * 2, SizeOf( layout, "b" ), PrintMeasureTolerance );
+        Assert.Equal( medium * 0.8125, SizeOf( layout, "c" ), PrintMeasureTolerance );
+        Assert.Equal( 24, SizeOf( layout, "d" ), PrintMeasureTolerance );
+        Assert.Equal( medium * 1.5, SizeOf( layout, "e" ), PrintMeasureTolerance );
+        Assert.Equal( medium * 3, SizeOf( layout, "f" ), PrintMeasureTolerance );
+    }
+
+    // Issue #447 ("test ... inline emphasis, relative sizes"; the default monospace size is a default the book wins over): code in a heading was printed smaller than body text,
+    // and a size the book gives pre did not reach the code in it, the usual way of writing a listing. A stated size still applies to all of them.
+    [ Theory( DisplayName = "Code within a line follows the size of the text around it, and a listing the size the book gives it, until the profile states the monospace size" ) ]
+    [ InlineData( false, 20, 8, 10 ) ]
+    [ InlineData( true, 7, 7, 7 ) ]
+    public async Task InlineMonospaceSize( bool stated, double heading, double listing, double text )
+    {
+        var book = await PrintBodyBook( "h1 { font-size: 22pt } pre { font-size: 8pt; margin: 0; line-height: 2 } code, kbd { display: block; line-height: 2 }", "",
+            "<h1><code>h1<br/>h2</code></h1><pre><code>l1\nl2</code></pre><p><code><kbd>t1<br/>t2</kbd></code></p>" );
+        var layout = ( await PrintFontBook( book, stated ? [ ( "monoSize", 7 ) ] : [] ) ).Layout;
+
+        Assert.Equal( heading, SizeOf( layout, "h" ), PrintMeasureTolerance );
+        Assert.Equal( listing, SizeOf( layout, "l" ), PrintMeasureTolerance );
+        Assert.Equal( text, SizeOf( layout, "t" ), PrintMeasureTolerance );
+    }
+
     // Issue #447 ("generic families/fallback"; "missing font warning"; "test mixed scripts, inline emphasis ... fallback
     // ... profile reset"; "separate Unicode ligature codepoints"): a stated body font overrides the book's, also for
     // mixed scripts and emphasis; a family that is not installed is a finding and the print still holds every letter;
