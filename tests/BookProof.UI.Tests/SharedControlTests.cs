@@ -79,7 +79,11 @@ public sealed class SharedControlTests
         StudioControls.OpenMenu( menu, anchor );
         StudioControls.OpenMenu( menu, anchor );
         Assert.True( menu.IsOpen && read == 1, $"The menu is open: {menu.IsOpen}, and read its state {read} times" );
-        menu.Close();
+        // #709: the saved searches list themselves in a new menu each time, also while an earlier one is open.
+        ContextMenu next = new();
+        StudioControls.OpenMenu( next, anchor );
+        Assert.True( next.IsOpen && !menu.IsOpen, $"The next menu is open: {next.IsOpen}, and the earlier one: {menu.IsOpen}" );
+        next.Close();
         Dispatcher.UIThread.RunJobs();
         Assert.Same( own, anchor.ContextMenu );
         Assert.Same( menu, owner.ContextMenu );

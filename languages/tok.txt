@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	o pini e pali lukin
+AutomationText.AutomationChooseStage	o wile e leko wan pi nasin pali. ni li nanpa wan.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	linja ante {0} li lon kin, taso lipu ni li len e ona.
+AutomationText.AutomationNewStage	leko pali sin
+AutomationText.AutomationNotRunning	pali lukin ala li lon.
+AutomationText.AutomationStageCannotMove	leko pali li ken ala tawa sin.
 AutomationText.AutomationStageKeepRules	kepeken lon leko pali
 AutomationText.CssChangeAccepted	ken · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	weka · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	alasa…
 NavigationText.FindCurrentDocument	lipu ni
 NavigationText.FindMatchBlockSuffix	 · leko nanpa {0}, toki nanpa {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	alasa awen li lon ala.
 NavigationText.FindOptions	ken alasa
 NavigationText.FindOptionsHelp	alasa pi toki sama li wile e sitelen “Unicode” sama ale. “nimi ale” li nanpa e ni tawa sitelen nimi: sitelen lili “Unicode”, sitelen namako, nanpa, sitelen “_”. “regex” li kepeken “UTF-16” pi .NET, li kepeken ala nasin toki. open linja en pini linja li lon linja ale. sitelen “.” li sama ala linja sin. tenpo alasa li ken {0} “ms” taso. ilo li weka ala e sitelen namako, li ante ala e sitelen lili. “ante” li jo e alasa lili ona. ona li lukin ala e suli sitelen.
 NavigationText.FindRawResultMode	toki ilo en toki pali · open lon “toki ilo”
 NavigationText.FindRawSource	toki ilo
+NavigationText.FindRemoveSavedSearch	weka e alasa awen
 NavigationText.FindRenderedResultMode	toki lukin tan toki ilo pona tan toki pali pona · open lon ilo sitelen ni (kipisi lon “toki ilo” li ken jo e nimi ilo)
 NavigationText.FindRenderedText	toki lukin
 NavigationText.FindResults	kama alasa
 NavigationText.FindResultsStatus	{0} · kama {1}{2} · {3}
 NavigationText.FindRevisionEpub	lipu pona “EPUB”
+NavigationText.FindSaveSearch	awen e alasa ni
+NavigationText.FindSavedSearches	alasa awen
+NavigationText.FindSearchAlreadySaved	alasa ni li awen.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · “Unicode”, nasin wan ala
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ijo lipu pi lukin ala: {0}

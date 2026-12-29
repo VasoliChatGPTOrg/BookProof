@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	الغي التجربة
+AutomationText.AutomationChooseStage	اختار الأول مرحلة من الخطة.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	سطور تانية اتغيرت ومش معروضة: ⁨{0}⁩.
+AutomationText.AutomationNewStage	مرحلة جديدة
+AutomationText.AutomationNotRunning	مفيش تجربة شغالة دلوقتي.
+AutomationText.AutomationStageCannotMove	المرحلة مش ممكن تتنقل أكتر من كده.
 AutomationText.AutomationStageKeepRules	استخدمها في المرحلة
 AutomationText.CssChangeAccepted	مقبول · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	مرفوض · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	دوّر…
 NavigationText.FindCurrentDocument	المستند الحالي
 NavigationText.FindMatchBlockSuffix	 · بلوك ⁨{0}⁩، نص ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	لسه مفيش عمليات بحث محفوظة.
 NavigationText.FindOptions	اختيارات البحث
 NavigationText.FindOptionsHelp	المطابقة الحرفية بتراعي حروف يونيكود بالظبط. “كلمة كاملة” بتحسب حروف يونيكود وعلاماتها والأرقام والشرطة التحتية من الكلمة. الـ Regex بيستخدم مطابقة .NET بـ UTF-16 من غير تأثير لغة الجهاز، وعلامات أول وآخر السطر شغالة على كل سطر، والنقطة مش بتعدّي السطر من نفسها، وأقصى وقت ⁨{0}⁩ ms. مفيش شيل لعلامات الحروف ولا توحيد. “التغييرات” ليها فلتر مقتطفات لوحدها مش بيفرّق بين الحروف الكبيرة والصغيرة.
 NavigationText.FindRawResultMode	المصدر الخام ومعاه المسودات · بيفتح “الكود”
 NavigationText.FindRawSource	المصدر الخام
+NavigationText.FindRemoveSavedSearch	شيل البحث المحفوظ
 NavigationText.FindRenderedResultMode	نص التدقيق المعروض من المصادر والمسودات السليمة · بيفتح المحرر الشغال (المدى في “الكود” ممكن يكون فيه تاجات)
 NavigationText.FindRenderedText	النص المعروض
 NavigationText.FindResults	نتايج البحث
 NavigationText.FindResultsStatus	⁨{0}⁩ · النتايج: ⁨{1}⁩⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	الـ EPUB بتاع النسخة المتعدلة
+NavigationText.FindSaveSearch	احفظ البحث ده
+NavigationText.FindSavedSearches	عمليات البحث المحفوظة
+NavigationText.FindSearchAlreadySaved	البحث ده محفوظ قبل كده.
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · يونيكود، من غير توحيد
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · الموارد اللي اتسابت: ⁨{0}⁩

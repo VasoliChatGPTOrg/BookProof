@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	waHmeH mIw yIqIl
+AutomationText.AutomationChooseStage	wa'DIch nab mIw yIwIv.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	latlh {0} tlhegh choHlu'pu'bogh 'angbe'lu'.
+AutomationText.AutomationNewStage	mIw chu'
+AutomationText.AutomationNotRunning	DaH nab waHbe' BookProof.
+AutomationText.AutomationStageCannotMove	mIw vIHmoHlaHbe'.
 AutomationText.AutomationStageKeepRules	mIwDaq yIlo'
 AutomationText.CssChangeAccepted	lajlu'pu' · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	lajbe'lu' · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	yInej…
 NavigationText.FindCurrentDocument	ghItlhvam
 NavigationText.FindMatchBlockSuffix	 · ngogh {0}, mu'mey {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	DaH nejmeH mIwmey choqlu'pu'bogh tu'lu'be'.
 NavigationText.FindOptions	nejmeH DuHmey
 NavigationText.FindOptionsHelp	mu'mey nap lunejlu'DI', Unicode ngutlhmey nIbchu' nejlu'. mu' naQ nejlu'DI', mu' ngutlhmey bIH Unicode ngutlhmey'e', ngutlh Deghmey'e', mI'mey'e', _'e' je. nejmeH nab lo'lu'DI', .NET UTF-16 lo'lu': Hol tIgh buSbe', tlheghmeyDaq vang ^ $ je, tlhegh chu' rurbe' “.”, 'ej poH 'aqroS 'oH {0} ms'e'. ngutlh Degh teqbe'lu', 'ej motlhmoHbe'lu'. QIbwI'Daj ghaj choHmey tetlh; ngutlh tIn qImHa'.
 NavigationText.FindRawResultMode	Hal, ghItlhHommey je · ngoq poSmoH
 NavigationText.FindRawSource	Hal
+NavigationText.FindRemoveSavedSearch	nejmeH mIw choqlu'pu'bogh yIteq
 NavigationText.FindRenderedResultMode	Hol nuDmeH mu'mey lu'anglu'bogh; Hal lugh, ghItlhHommey lugh je lo' · choHwI' chu'lu'pu'bogh poSmoH (ngoqDaq chaq HTML permey ngaS)
 NavigationText.FindRenderedText	mu'mey lu'anglu'bogh
 NavigationText.FindResults	Dochmey tu'lu'bogh
 NavigationText.FindResultsStatus	{0} · {1}{2} tu'lu'pu' · {3}
 NavigationText.FindRevisionEpub	EPUB paq chu'
+NavigationText.FindSaveSearch	nejmeH mIwvam yIchoq
+NavigationText.FindSavedSearches	nejmeH mIwmey choqlu'pu'bogh
+NavigationText.FindSearchAlreadySaved	choqlu'pu' nejmeH mIwvam.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, motlhmoHbe'lu'
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} jo buSbe'lu'pu'

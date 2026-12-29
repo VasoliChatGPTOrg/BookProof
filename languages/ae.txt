@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Framaitīm irinaxti
+AutomationText.AutomationChooseStage	Paoirīm paδəm framaitōiš vīcina.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Aniie uruuaēšta karša nōiṱ disiieiṇte: {0}.
+AutomationText.AutomationNewStage	Nauua paδəm
+AutomationText.AutomationNotRunning	Naēciš framaitiš tacaiti.
+AutomationText.AutomationStageCannotMove	Paδəm nōiṱ frātarəm š́āuuaiieiti.
 AutomationText.AutomationStageKeepRules	Aṇtarə paδəm yujiia
 AutomationText.CssChangeAccepted	Paitizaṇtō · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Apaspātō · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Viṇda…
 NavigationText.FindCurrentDocument	Nūrəm nipixštəm
 NavigationText.FindMatchBlockSuffix	 · haṇdātəm {0}, mąθrō {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Naēciš nipāta isa nūrəm.
 NavigationText.FindOptions	Isahe varəna
 NavigationText.FindOptionsHelp	Arš.vacō isō ərəzūš Unicode nipaēsą dāraiieiti. Hauruuəm vacō Unicode nipaēsą, daxšta, mara uta “_” yaθa vacō.nipaēsą hąmāraiieiti. Regex .NET UTF-16 yujiieiti nōiṱ haδa hizuuō.tkaēša, haδa karšanąm aγrāiš karanāišca; “.” karšō.skəṇdəm nōiṱ gəuruuaiieiti, uta zruuā {0} ms asti. Naēciṱ nipaēsō.daxštəm apabairiieite uta naēciš hamō.kərətiš asti. “Uruuaēsa” xᵛaēpaiθiiąm vīzaṇtīm yujiieiti yā nipaēsō.masō raēcaiieiti.
 NavigationText.FindRawResultMode	huškəm ciθrəm haδa upakarštāiš · Dātəm vīšāiieiti
 NavigationText.FindRawSource	Huškəm ciθrəm
+NavigationText.FindRemoveSavedSearch	Nipātəm isahe apabara
 NavigationText.FindRenderedResultMode	vaēnəmnō mąθrō haca raθβiiaēibiiō ciθraēibiiō upakarštaēibiiasca · yuxtəm vīrāstārəm vīšāiieiti (Dātahe aṇtarə.gātuš upadaxšta tauuaiti dərətə̄e)
 NavigationText.FindRenderedText	Vaēnəmnō mąθrō
 NavigationText.FindResults	Isahe vista
 NavigationText.FindResultsStatus	{0} · vista: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Vīrāstahe EPUB
+NavigationText.FindSaveSearch	Imaṱ isahe nipāiia
+NavigationText.FindSavedSearches	Nipātā isā̊
+NavigationText.FindSearchAlreadySaved	Imaṱ isahe nūrəm nipātəm.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, nōiṱ hamō.kərətiš
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · parairixtā̊ gaēθā̊: {0}

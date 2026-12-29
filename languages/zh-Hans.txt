@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	取消试运行
+AutomationText.AutomationChooseStage	请先选择计划的一个阶段。
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	另有 {0} 行更改未显示。
+AutomationText.AutomationNewStage	新阶段
+AutomationText.AutomationNotRunning	没有正在进行的试运行。
+AutomationText.AutomationStageCannotMove	此阶段无法再移动。
 AutomationText.AutomationStageKeepRules	用于阶段
 AutomationText.CssChangeAccepted	已接受 · {0}. {1} · {2} · {3} · {4}：{5} → {6}
 AutomationText.CssChangeRejected	已拒绝 · {0}. {1} · {2} · {3} · {4}：{5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	查找…
 NavigationText.FindCurrentDocument	当前文档
 NavigationText.FindMatchBlockSuffix	 · 块 {0}，文本 {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	还没有已保存的搜索。
 NavigationText.FindOptions	查找选项
 NavigationText.FindOptionsHelp	字面匹配保留精确的 Unicode 字符。全字匹配将 Unicode 字母、附加符号、数字和下划线视为单词字符。正则表达式使用与区域性无关的 .NET UTF-16 匹配，采用多行锚点，点号默认不匹配换行符，超时为 {0} 毫秒。不会去除重音符号，也不进行规范化。“更改”使用自己的摘录筛选，不区分大小写。
 NavigationText.FindRawResultMode	包括草稿的原始源代码 · 在“代码”中打开
 NavigationText.FindRawSource	原始源代码
+NavigationText.FindRemoveSavedSearch	移除已保存的搜索
 NavigationText.FindRenderedResultMode	有效源代码/草稿中呈现的校对文本 · 在活动编辑器中打开（代码范围可能包含标记）
 NavigationText.FindRenderedText	呈现的文本
 NavigationText.FindResults	查找结果
 NavigationText.FindResultsStatus	{0} · {1}{2} 个结果 · {3}
 NavigationText.FindRevisionEpub	修订版 EPUB
+NavigationText.FindSaveSearch	保存此搜索
+NavigationText.FindSavedSearches	已保存的搜索
+NavigationText.FindSearchAlreadySaved	此搜索已保存。
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode，不规范化
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · 跳过 {0} 个资源

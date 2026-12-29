@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Cancellar le simulation
+AutomationText.AutomationChooseStage	Elige primo un etape del plano.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Altere lineas cambiate, non monstrate: {0}.
+AutomationText.AutomationNewStage	Nove etape
+AutomationText.AutomationNotRunning	Nulle simulation es in curso.
+AutomationText.AutomationStageCannotMove	Le etape non pote esser movite plus.
 AutomationText.AutomationStageKeepRules	Usar in etape
 AutomationText.CssChangeAccepted	Acceptate · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Rejectate · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Trovar…
 NavigationText.FindCurrentDocument	Documento actual
 NavigationText.FindMatchBlockSuffix	 · bloco {0}, texto {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Il non ha adhuc cercas salvate.
 NavigationText.FindOptions	Optiones de cerca
 NavigationText.FindOptionsHelp	Le cerca litteral preserva le characteres Unicode exacte. Parola integre usa litteras, signos e numeros Unicode e le tracto basse como characteres de parola. Regex usa correspondentia .NET UTF-16 independente del cultura, con ancoras multilinear, sin modo implicite ubi le puncto include saltos de linea, e con un limite de {0} ms. Nulle accento es removite e nihil es normalisate. Cambiamentos usa su proprie filtro de extractos sin distinction de majusculas.
 NavigationText.FindRawResultMode	fonte brute con schizzos · aperi Codice
 NavigationText.FindRawSource	Fonte brute
+NavigationText.FindRemoveSavedSearch	Remover cerca salvate
 NavigationText.FindRenderedResultMode	texto de verification rendite ab fontes/schizzos valide · aperi le editor active (le intervallo in Codice pote includer marcation)
 NavigationText.FindRenderedText	Texto rendite
 NavigationText.FindResults	Resultatos de cerca
 NavigationText.FindResultsStatus	{0} · resultatos: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB del Revision
+NavigationText.FindSaveSearch	Salvar iste cerca
+NavigationText.FindSavedSearches	Cercas salvate
+NavigationText.FindSearchAlreadySaved	Iste cerca es jam salvate.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, sin normalisation
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ressources saltate: {0}

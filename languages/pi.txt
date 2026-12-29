@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Vīmaṃsaṃ nisedhehi
+AutomationText.AutomationChooseStage	Paṭhamaṃ kammakkamassa pabbaṃ uccina.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Adassitā aññā parivattitā pantiyo: {0}.
+AutomationText.AutomationNewStage	Navapabbaṃ
+AutomationText.AutomationNotRunning	Na kāci vīmaṃsā pavattati.
+AutomationText.AutomationStageCannotMove	Pabbaṃ tato paraṃ netuṃ na sakkā.
 AutomationText.AutomationStageKeepRules	Pabbe yojehi
 AutomationText.CssChangeAccepted	Sampaṭicchito · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Paṭikkhitto · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Gavesa…
 NavigationText.FindCurrentDocument	Vattamāno lekho
 NavigationText.FindMatchBlockSuffix	 · piṇḍo {0}, pāṭho {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Rakkhitā gavesanā na tāva santi.
 NavigationText.FindOptions	Gavesanavikappā
 NavigationText.FindOptionsHelp	Yathālikhitaṃ gavesanaṃ Unicode-akkharāni yathātathaṃ rakkhati. Sakalapadagavesanaṃ Unicode-akkharāni, saññāṇāni, aṅke, heṭṭhārekhañca padakkharānīti gaṇhāti. Niyatākāro bhāsācārittaṃ anapekkhitvā .NET-UTF-16-gavesanaṃ yojeti: khīlā ekekāya pantiyā pavattanti, bindu pantichedaṃ na gaṇhāti, kālamariyādā ca {0} ms. Akkharasaññāṇāni na apanīyanti, na ca samānīkaraṇaṃ karīyati. Vikāresu attano parissāvanaṃ atthi, yaṃ akkharākāraṃ na gaṇeti.
 NavigationText.FindRawResultMode	pubbalekhehi saha suddhapabhavo · saṅketaṃ vivarati
 NavigationText.FindRawSource	Suddhapabhavo
+NavigationText.FindRemoveSavedSearch	Rakkhitaṃ gavesanaṃ apanehi
 NavigationText.FindRenderedResultMode	yuttehi pabhavehi pubbalekhehi vā dassito sodhanapāṭho · vattamānaṃ sampādakaṃ vivarati (saṅketapadese lañchanāni bhavituṃ sakkonti)
 NavigationText.FindRenderedText	Dassitapāṭho
 NavigationText.FindResults	Gavesanaphalāni
 NavigationText.FindResultsStatus	{0} · {1}{2} phalāni · {3}
 NavigationText.FindRevisionEpub	Sodhita-EPUB
+NavigationText.FindSaveSearch	Imaṃ gavesanaṃ rakkha
+NavigationText.FindSavedSearches	Rakkhitā gavesanā
+NavigationText.FindSearchAlreadySaved	Ayaṃ gavesanā pubbe rakkhitā.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, samānīkaraṇaṃ natthi
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · laṅghitāni upakaraṇāni: {0}

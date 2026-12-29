@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Omitte experimentum
+AutomationText.AutomationChooseStage	Primum elige gradum propositi.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Aliæ lineæ mutatæ, quæ non ostenduntur: {0}.
+AutomationText.AutomationNewStage	Novus gradus
+AutomationText.AutomationNotRunning	Nullum experimentum agitur.
+AutomationText.AutomationStageCannotMove	Gradus ultra moveri non potest.
 AutomationText.AutomationStageKeepRules	Adhibe in gradu
 AutomationText.CssChangeAccepted	Accepta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Rejecta · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Inveni…
 NavigationText.FindCurrentDocument	Documentum præsens
 NavigationText.FindMatchBlockSuffix	 · segmentum {0}, textus {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Nondum sunt quæsitiones servatæ.
 NavigationText.FindOptions	Optiones quæsitionis
 NavigationText.FindOptionsHelp	Concordantia ad litteram exactos characteres Unicode servat. Verbum integrum litteras, signa, numeros Unicode et lineolam subscriptam pro characteribus verbi habet. Regex adhibet rationem .NET UTF-16 a cultura independentem, cum ancoris plurium linearum, sine puncto implicite ad unam lineam extenso, et cum limite temporis {0} ms. Accentus non tolluntur nec normalizatio fit. «Mutationes» proprium filtrum excerptorum adhibent, quod majusculas non discernit.
 NavigationText.FindRawResultMode	fons crudus cum schematibus · Codicem aperit
 NavigationText.FindRawSource	Fons crudus
+NavigationText.FindRemoveSavedSearch	Amove quæsitionem servatam
 NavigationText.FindRenderedResultMode	textus redditus ad examen ex fontibus vel schematibus validis · scriptorium activum aperit (intervallum Codicis notationem includere potest)
 NavigationText.FindRenderedText	Textus redditus
 NavigationText.FindResults	Exitus quæsitionis
 NavigationText.FindResultsStatus	{0} · exitus: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Recognitio EPUB
+NavigationText.FindSaveSearch	Serva hanc quæsitionem
+NavigationText.FindSavedSearches	Quæsitiones servatæ
+NavigationText.FindSearchAlreadySaved	Hæc quæsitio iam servata est.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, sine normalizatione
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · subsidia omissa: {0}

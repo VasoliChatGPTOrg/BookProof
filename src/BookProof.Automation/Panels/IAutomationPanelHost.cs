@@ -9,7 +9,7 @@ public interface IAutomationPanelHost
 
     bool Closed { get; }
 
-    Button Command( string id, string label, string icon );
+    Button Command( string id, string label, string? icon = null );
 
     void UpdateCommands();
 

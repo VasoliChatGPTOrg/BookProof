@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	בטל נסיונא
+AutomationText.AutomationChooseStage	בחר לקדמין דרג מן סדרא.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	שטין אחרנין די השתניו ולא מהחוין: ⁨{0}⁩
+AutomationText.AutomationNewStage	דרג חדת
+AutomationText.AutomationNotRunning	לא איתי נסיון דמתעבד.
+AutomationText.AutomationStageCannotMove	דרגא לא יכל למהך יתיר.
 AutomationText.AutomationStageKeepRules	עבד בה בדרגא
 AutomationText.CssChangeAccepted	קביל · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	דחי · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	השכח…
 NavigationText.FindCurrentDocument	נשתונא די כען
 NavigationText.FindMatchBlockSuffix	 · אבן ⁨{0}⁩, כתב ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	עוד לא איתי בעון נטירן.
 NavigationText.FindOptions	בחירת השכחתא
 NavigationText.FindOptionsHelp	״כתב כדי הוא״ ינטר אתי Unicode כדי המו. ״מלה שלמה״ תמנא אתי Unicode, רשמיהון, מנינין וקו תחתי כאתי מלה. Regex יעבד כ־.NET UTF-16 בלא דת אתר, ^ ו־$ לכל שטה, נקדא לא יעבר שטה, ועדנה ⁨{0}⁩ ms. רשמי אתיא לא יתהעדון ואתיא לא יתתקנון. לשנויא איתי מסנן לנפשהון, די לא יפרש אתין רברבן מן זעירן.
 NavigationText.FindRawResultMode	מבועא כדי הוא ואף גלמיא · יתפתח בעקרא
 NavigationText.FindRawSource	מבועא כדי הוא
+NavigationText.FindRemoveSavedSearch	העדי בעותא נטירתא
 NavigationText.FindRenderedResultMode	כתבא חזיא לבחינה מן מבועין וגלמין כשירין · יתפתח במתקנא די כען (ותוין יכלון למהוא בתחום עקרא)
 NavigationText.FindRenderedText	כתבא חזיא
 NavigationText.FindResults	משכחיא
 NavigationText.FindResultsStatus	⁨{0}⁩ · משכחין: ⁨{1}⁩⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	EPUB די תקינא
+NavigationText.FindSaveSearch	נטר בעותא דא
+NavigationText.FindSavedSearches	בעון נטירן
+NavigationText.FindSearchAlreadySaved	בעותא דא נטירא.
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · Unicode, בלא תקון אתין
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · נכסין די שביקו: ⁨{0}⁩

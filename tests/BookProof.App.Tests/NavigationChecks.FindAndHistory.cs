@@ -194,6 +194,64 @@ public sealed partial class NavigationChecks
         Assert.False( representation.IsEnabled );
     }
 
+    // #709, V18 "Saved searches". A saved search brings back its text, target and options and runs on the book as it is now, so a
+    // draft changed since then gives current results. Each saved search can be removed.
+    [ AvaloniaFact( DisplayName = "Saved searches return with their options and find the current text" ) ]
+    public void FindReturnsToASavedSearch()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var results = Find<ListBox>( studio, "StudioFindResults" );
+        var matchCase = Find<MenuItem>( studio, "StudioFindMatchCase" );
+        Assert.Equal( NavigationText.SelectASearchTargetAndEnterText, studio.CommandUnavailable( "find-keep" ) );
+        Assert.Equal( NavigationText.FindNoSavedSearches, studio.CommandUnavailable( "find-kept" ) );
+        Execute( studio, "find" );
+        Settle( studio );
+        matchCase.IsChecked = true;
+        RunFind( studio, "Judge_ment", 0 );
+        Execute( studio, "find-keep" );
+        Assert.Equal( NavigationText.FindSearchAlreadySaved, studio.CommandUnavailable( "find-keep" ) );
+        matchCase.IsChecked = false;
+        RunFind( studio, "judgement", 0 );
+        Execute( studio, "find-keep" );
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "judgement", "Judge_ment", StringComparison.Ordinal ) );
+
+        var menu = OpenSavedSearches();
+        var items = menu.Items.OfType<MenuItem>().ToArray();
+        Assert.Equal( 3, items.Length );
+        Assert.StartsWith( "Judge_ment · ", ( ( TextBlock ) items[ 1 ].Header! ).Text, StringComparison.Ordinal );
+        Choose( items[ 1 ] );
+        Assert.Equal( "Judge_ment", Find<TextBox>( studio, "StudioFind" ).Text );
+        Assert.True( matchCase.IsChecked, "The saved search lost its options" );
+        Assert.True( results.ItemCount > 0, "The saved search showed its earlier results instead of the current text" );
+
+        menu = OpenSavedSearches();
+        foreach ( var item in ( ( MenuItem ) menu.Items[ ^ 1 ]! ).Items.OfType<MenuItem>().ToArray() )
+        {
+            Choose( item );
+        }
+        Assert.Equal( NavigationText.FindNoSavedSearches, studio.CommandUnavailable( "find-kept" ) );
+        Assert.Null( studio.CommandUnavailable( "find-keep" ) );
+        studio.CloseTestSession();
+        return;
+
+        ContextMenu OpenSavedSearches()
+        {
+            Execute( studio, "find-kept" );
+            Settle( studio );
+            var button = studio.Commands[ "find-kept" ].OfType<Button>().Single( button => button.ContextMenu is not null );
+            Assert.True( button.ContextMenu!.IsOpen );
+            return button.ContextMenu;
+        }
+
+        void Choose( MenuItem item )
+        {
+            item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Settle( studio );
+            Pump( studio.WhenIdleAsync() );
+        }
+    }
+
     [ AvaloniaFact( DisplayName = "Find options expose case word and regex modes without normalizing text or claiming invalid regex success" ) ]
     public void FindOptionsRefuseInvalidRegex()
     {

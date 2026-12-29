@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Ἀκυρῶσαι τὴν πεῖραν
+AutomationText.AutomationChooseStage	Πρῶτον ἑλοῦ βαθμίδα τοῦ βουλεύματος.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Στίχοι μεταβεβλημένοι οἳ οὐ δείκνυνται: {0}.
+AutomationText.AutomationNewStage	Νέα βαθμίς
+AutomationText.AutomationNotRunning	Οὐδεμία πεῖρα ἐκτελεῖται.
+AutomationText.AutomationStageCannotMove	Ἡ βαθμὶς οὐ δύναται περαιτέρω κινηθῆναι.
 AutomationText.AutomationStageKeepRules	Χρήσασθαι ἐν βαθμίδι
 AutomationText.CssChangeAccepted	Ἐγκεκριμένη · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Ἀποδεδοκιμασμένη · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Εὑρεῖν…
 NavigationText.FindCurrentDocument	Παρὸν σύγγραμμα
 NavigationText.FindMatchBlockSuffix	 · πλίνθος {0}, κείμενον {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Οὔπω εἰσὶ σεσωσμέναι ζητήσεις.
 NavigationText.FindOptions	Αἱρέσεις τοῦ εὑρεῖν
 NavigationText.FindOptionsHelp	Ἡ κατὰ γράμμα ζήτησις τοὺς χαρακτῆρας Unicode ἀκριβῶς φυλάττει. Ἡ ὅλη λέξις γράμματα καὶ σημεῖα καὶ ἀριθμοὺς Unicode καὶ τὴν κάτω παῦλαν χαρακτῆρας λέξεως νομίζει. Ἡ κανονικὴ ῥῆσις χρῆται τῇ συμπτώσει .NET UTF-16 ἐν πάσῃ γλώττῃ τῇ αὐτῇ, ἀγκύραις καθ’ ἕκαστον στίχον, στιγμῇ ἣ τὸ τέλος στίχου οὐ περιλαμβάνει, καὶ χρόνῳ μὴ πλείονι ἢ {0} ms. Οὔτε τόνοι ἀφαιροῦνται οὔτε κανονισμὸς γίγνεται. Αἱ Μεταβολαὶ ἴδιον ἠθμὸν ἀποσπασμάτων ἔχουσιν, ὃς μικρὰ ἀπὸ μεγάλων γραμμάτων οὐ διακρίνει.
 NavigationText.FindRawResultMode	ψιλὴ πηγὴ μετὰ τῶν σχεδιασμάτων · ἀνοίγει τὴν Σήμανσιν
 NavigationText.FindRawSource	Ψιλὴ πηγή
+NavigationText.FindRemoveSavedSearch	Ἀφελεῖν τὴν σεσωσμένην ζήτησιν
 NavigationText.FindRenderedResultMode	φαινόμενον κείμενον ἐκ δοκίμων πηγῶν καὶ σχεδιασμάτων · ἀνοίγει τὸ παρὸν πλαίσιον (τὸ ἐν τῇ Σημάνσει διάστημα ἴσως σήμανσιν περιέχει)
 NavigationText.FindRenderedText	Φαινόμενον κείμενον
 NavigationText.FindResults	Ἀποτελέσματα
 NavigationText.FindResultsStatus	{0} · ἀποτελέσματα: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB τῆς Διορθώσεως
+NavigationText.FindSaveSearch	Σῶσαι τήνδε τὴν ζήτησιν
+NavigationText.FindSavedSearches	Σεσωσμέναι ζητήσεις
+NavigationText.FindSearchAlreadySaved	Ἥδε ἡ ζήτησις ἤδη σέσωσται.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ἄνευ κανονισμοῦ
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ἐφόδια παρειμένα: {0}

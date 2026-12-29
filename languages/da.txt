@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Annuller prøvekørsel
+AutomationText.AutomationChooseStage	Vælg først en fase i planen.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Ændrede linjer, der ikke vises: {0}.
+AutomationText.AutomationNewStage	Ny fase
+AutomationText.AutomationNotRunning	Ingen prøvekørsel er i gang.
+AutomationText.AutomationStageCannotMove	Fasen kan ikke flyttes længere.
 AutomationText.AutomationStageKeepRules	Brug i fase
 AutomationText.CssChangeAccepted	Accepteret · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Afvist · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Find…
 NavigationText.FindCurrentDocument	Aktuelt dokument
 NavigationText.FindMatchBlockSuffix	 · blok {0}, tekst {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Der er endnu ingen gemte søgninger.
 NavigationText.FindOptions	Søgemuligheder
 NavigationText.FindOptionsHelp	Bogstavelig søgning kræver nøjagtig de samme Unicode-tegn. Hele ord regner Unicode-bogstaver, -mærker og -tal samt understregning for ordtegn. Regulære udtryk bruger kulturuafhængig .NET-søgning i UTF-16 med ankre for hver linje, uden at punktum omfatter linjeskift, og med en tidsgrænse på {0} ms. Accenter fjernes ikke, og der normaliseres ikke. Ændringer bruger sit eget uddragsfilter, der ikke skelner mellem store og små bogstaver.
 NavigationText.FindRawResultMode	rå kildetekst med kladder · åbner Kode
 NavigationText.FindRawSource	Rå kildetekst
+NavigationText.FindRemoveSavedSearch	Fjern gemt søgning
 NavigationText.FindRenderedResultMode	gengivet korrekturtekst fra gyldige kilder/kladder · åbner den aktive editor (området i Kode kan omfatte opmærkning)
 NavigationText.FindRenderedText	Gengivet tekst
 NavigationText.FindResults	Søgeresultater
 NavigationText.FindResultsStatus	{0} · resultater: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Revision (EPUB)
+NavigationText.FindSaveSearch	Gem denne søgning
+NavigationText.FindSavedSearches	Gemte søgninger
+NavigationText.FindSearchAlreadySaved	Denne søgning er allerede gemt.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ingen normalisering
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ressourcer sprunget over: {0}

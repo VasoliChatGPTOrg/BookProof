@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	fanta lo nu cipra pilno
+AutomationText.AutomationChooseStage	ko pamoi cuxna lo ve pruce
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	{0} linji poi drata gi'e pu cenba cu na se jarco
+AutomationText.AutomationNewStage	cnino ve pruce
+AutomationText.AutomationNotRunning	no da ca cipra pilno
+AutomationText.AutomationStageCannotMove	lo ve pruce na ka'e za'u re'u muvdu
 AutomationText.AutomationStageKeepRules	pilno vi lo ve pruce
 AutomationText.CssChangeAccepted	se zanru · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	se tolzanru · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	sisku…
 NavigationText.FindCurrentDocument	cabna selci'a
 NavigationText.FindMatchBlockSuffix	 · {0} moi bliku · {1} moi lerpoi
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	no nu sisku pu se rejgau
 NavigationText.FindOptions	sisku te cuxna
 NavigationText.FindOptionsHelp	lo satci mapti cu ralte lo satci lerfu pe la'o gy. Unicode .gy. .i lo mulno valsi cu pilno lo lerfu .e lo lerfu barna .e lo namcu lerfu .e lo cnita linji pe la'o gy. Unicode .gy. .i lo javni morna cu mapti tai la'o gy. .NET UTF-16 .gy. gi'e na se jitro lo kulnu .i lo linji krasi .e lo linji fanmo cu mapti ro linji .i lo mokca na mapti lo linji sepli .i lo temci jimte cu milsnidu li {0} .i na vimcu lo lerfu barna gi'e na fadgau .i lo nuncne cu pilno lo steci julne poi na mapti lo lerfu nilbra
 NavigationText.FindRawResultMode	krasi mifra ji'a lo zaslerpoi · kargau lo mifra
 NavigationText.FindRawSource	krasi mifra
+NavigationText.FindRemoveSavedSearch	vimcu lo se rejgau nu sisku
 NavigationText.FindRenderedResultMode	se jarco lerpoi be lo drani krasi ja zaslerpoi · kargau lo cabna gafygau tanbo to lo mifra kuspe ka'e vasru lo tcita toi
 NavigationText.FindRenderedText	se jarco lerpoi
 NavigationText.FindResults	se sisku jalge
 NavigationText.FindResultsStatus	{0} · {1}{2} jalge · {3}
 NavigationText.FindRevisionEpub	gafcku EPUB
+NavigationText.FindSaveSearch	rejgau le nu sisku
+NavigationText.FindSavedSearches	se rejgau nu sisku
+NavigationText.FindSearchAlreadySaved	le nu sisku ba'o se rejgau
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode · na fadgau
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} cukta datnyvei na se pilno

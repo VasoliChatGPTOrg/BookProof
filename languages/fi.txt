@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Peruuta koeajo
+AutomationText.AutomationChooseStage	Valitse ensin suunnitelman vaihe.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Näyttämättä jääviä muuttuneita rivejä: {0}.
+AutomationText.AutomationNewStage	Uusi vaihe
+AutomationText.AutomationNotRunning	Koeajoa ei ole käynnissä.
+AutomationText.AutomationStageCannotMove	Vaihetta ei voi siirtää pidemmälle.
 AutomationText.AutomationStageKeepRules	Käytä vaiheessa
 AutomationText.CssChangeAccepted	Hyväksytty · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Hylätty · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Etsi…
 NavigationText.FindCurrentDocument	Nykyinen asiakirja
 NavigationText.FindMatchBlockSuffix	 · lohko {0}, teksti {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Tallennettuja hakuja ei vielä ole.
 NavigationText.FindOptions	Etsinnän valinnat
 NavigationText.FindOptionsHelp	Sananmukainen haku säilyttää täsmälliset Unicode-merkit. Kokonaisen sanan haku pitää sanamerkkeinä Unicode-kirjaimia, tarkkeita, numeroita ja alaviivaa. Säännöllinen lauseke käyttää kulttuurista riippumatonta .NET:n UTF-16-hakua, jossa ankkurit ovat monirivisiä, piste ei osu rivinvaihtoon ja aikaraja on {0} ms. Tarkkeita ei poisteta eikä tekstiä normalisoida. Muutokset käyttää omaa otesuodatintaan, joka ei erota kirjainkokoa.
 NavigationText.FindRawResultMode	raaka lähdekoodi luonnoksineen · avautuu Koodissa
 NavigationText.FindRawSource	Raaka lähdekoodi
+NavigationText.FindRemoveSavedSearch	Poista tallennettu haku
 NavigationText.FindRenderedResultMode	näkyvä oikolukuteksti kelvollisista lähteistä ja luonnoksista · avautuu aktiivisessa editorissa (Koodin alueessa voi olla merkintäkoodia)
 NavigationText.FindRenderedText	Näkyvä teksti
 NavigationText.FindResults	Etsinnän tulokset
 NavigationText.FindResultsStatus	{0} · tuloksia: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB-revisio
+NavigationText.FindSaveSearch	Tallenna tämä haku
+NavigationText.FindSavedSearches	Tallennetut haut
+NavigationText.FindSearchAlreadySaved	Tämä haku on jo tallennettu.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ei normalisointia
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ohitettuja resursseja {0}

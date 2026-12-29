@@ -31,7 +31,8 @@ public sealed class AutomationCommands( Func<AutomationSession?> current, Func<s
     {
         router.Register( DryRun, dryRun, () => Unavailable( DryRun ) );
         router.Register( Apply, apply, () => Unavailable( Apply ) );
-        router.Register( Import, import, () => Unavailable( Import ) );
+        // Changing a stage takes the place of a plan still being read (#648), so the read does not hold the router.
+        router.Register( Import, import, CommandExecutionMode.Picker, () => Unavailable( Import ) );
         router.Register( Export, export, () => Unavailable( Export ) );
         router.Register( Report, report, () => Unavailable( Report ) );
     } );

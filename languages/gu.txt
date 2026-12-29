@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	અજમાયશી રન રદ કરો
+AutomationText.AutomationChooseStage	પહેલાં યોજનાનો એક તબક્કો પસંદ કરો.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	ન બતાવેલ બદલાયેલી લાઇનો: {0}.
+AutomationText.AutomationNewStage	નવો તબક્કો
+AutomationText.AutomationNotRunning	કોઈ અજમાયશી રન ચાલી રહ્યું નથી.
+AutomationText.AutomationStageCannotMove	તબક્કો આથી આગળ ખસેડી શકાતો નથી.
 AutomationText.AutomationStageKeepRules	તબક્કામાં વાપરો
 AutomationText.CssChangeAccepted	સ્વીકારેલ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	નકારેલ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	શોધો…
 NavigationText.FindCurrentDocument	વર્તમાન દસ્તાવેજ
 NavigationText.FindMatchBlockSuffix	 · બ્લૉક {0}, ટેક્સ્ટ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	હજી કોઈ સાચવેલી શોધ નથી.
 NavigationText.FindOptions	શોધ વિકલ્પો
 NavigationText.FindOptionsHelp	અક્ષરશઃ મેળમાં યુનિકોડ અક્ષરો બરાબર એમ જ મેળવાય છે. “આખો શબ્દ” યુનિકોડ અક્ષરો, ચિહ્નો, અંકો અને અન્ડરસ્કોરને શબ્દના અક્ષરો ગણે છે. Regexમાં સંસ્કૃતિ-નિરપેક્ષ .NET UTF-16 મેળ વપરાય છે, જેમાં ઍન્કર દરેક લાઇન પર લાગુ પડે છે, ડૉટ નવી લાઇન સાથે મેળ ખાતું નથી અને સમયમર્યાદા {0} ms છે. ઉચ્ચાર ચિહ્નો દૂર કરાતાં નથી કે સામાન્યીકરણ થતું નથી. “ફેરફારો”માં અંશો માટે પોતાનું ફિલ્ટર છે, જે નાના-મોટા અક્ષરોનો ભેદ કરતું નથી.
 NavigationText.FindRawResultMode	ડ્રાફ્ટ સહિતનો કાચો સ્રોત · કોડમાં ખૂલે છે
 NavigationText.FindRawSource	કાચો સ્રોત
+NavigationText.FindRemoveSavedSearch	સાચવેલી શોધ દૂર કરો
 NavigationText.FindRenderedResultMode	માન્ય સ્રોત/ડ્રાફ્ટમાંથી રેન્ડર કરેલ પ્રૂફરીડિંગ ટેક્સ્ટ · સક્રિય સંપાદકમાં ખૂલે છે (કોડની રેન્જમાં માર્કઅપ હોઈ શકે)
 NavigationText.FindRenderedText	રેન્ડર કરેલ ટેક્સ્ટ
 NavigationText.FindResults	શોધ પરિણામો
 NavigationText.FindResultsStatus	{0} · પરિણામો: {1}{2} · {3}
 NavigationText.FindRevisionEpub	સંશોધિત EPUB
+NavigationText.FindSaveSearch	આ શોધ સાચવો
+NavigationText.FindSavedSearches	સાચવેલી શોધ
+NavigationText.FindSearchAlreadySaved	આ શોધ પહેલેથી સાચવેલી છે.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · યુનિકોડ, સામાન્યીકરણ વિના
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · છોડેલાં સંસાધનો: {0}

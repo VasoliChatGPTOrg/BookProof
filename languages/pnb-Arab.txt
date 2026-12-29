@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	آزمائش منسوخ کرو
+AutomationText.AutomationChooseStage	پہلاں منصوبے دا اک مرحلہ چُنو۔
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	تبدیل ہوئیاں ہور سطراں جیہڑیاں نہیں وکھائیاں گئیاں: ⁨{0}⁩۔
+AutomationText.AutomationNewStage	نواں مرحلہ
+AutomationText.AutomationNotRunning	کوئی آزمائش نہیں چل رہی۔
+AutomationText.AutomationStageCannotMove	مرحلہ ایس توں اگے نہیں لے جایا جا سکدا۔
 AutomationText.AutomationStageKeepRules	مرحلے وچ ورتو
 AutomationText.CssChangeAccepted	منظور · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	رد · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	لبھو…
 NavigationText.FindCurrentDocument	موجودہ دستاویز
 NavigationText.FindMatchBlockSuffix	 · بلاک ⁨{0}⁩، متن ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	ہالے کوئی محفوظ کھوج نہیں۔
 NavigationText.FindOptions	لبھن دیاں آپشناں
 NavigationText.FindOptionsHelp	ہو بہو میل یونیکوڈ دے اکھر اوہو رکھدا اے۔ پورا لفظ یونیکوڈ دے حرف، نشان، نمبر تے انڈر سکور نوں لفظ دے اکھر مندا اے۔ Regex .NET دا UTF-16 میل ورتدا اے، جیہڑا کسے علاقے اُتے منحصر نہیں، کئی سطراں والے اینکر رکھدا اے، نقطہ سطر دے اخیر نال نہیں ملاندا تے جیہدی ویلے دی حد ⁨{0}⁩ ms اے۔ نہ اعراب لاہے جاندے نیں تے نہ متن اکسار کیتا جاندا اے۔ “تبدیلیاں” ٹوٹیاں دا اپنا فلٹر ورتدا اے، جیہڑا وڈے چھوٹے حرف نہیں ویکھدا۔
 NavigationText.FindRawResultMode	کچا سورس کھرڑیاں سمیت · کوڈ کھولدا اے
 NavigationText.FindRawSource	کچا سورس
+NavigationText.FindRemoveSavedSearch	محفوظ کھوج ہٹاؤ
 NavigationText.FindRenderedResultMode	درست سورس/کھرڑیاں توں پروف ریڈنگ دا دسدا متن · چالو ایڈیٹر کھولدا اے (کوڈ دی رینج وچ مارک اپ آ سکدا اے)
 NavigationText.FindRenderedText	دسدا متن
 NavigationText.FindResults	لبھن دے نتیجے
 NavigationText.FindResultsStatus	⁨{0}⁩ · نتیجے: ⁨{1}⁩⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	سودھ دا EPUB
+NavigationText.FindSaveSearch	ایہہ کھوج محفوظ کرو
+NavigationText.FindSavedSearches	محفوظ کھوجاں
+NavigationText.FindSearchAlreadySaved	ایہہ کھوج پہلاں ای محفوظ اے۔
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · یونیکوڈ، اکسار کیتے بغیر
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · چھڈے وسیلے: ⁨{0}⁩

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Batalake uji coba
+AutomationText.AutomationChooseStage	Pilih dhisik siji tahap saka rencana.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Baris owahan liyane sing ora ditampilake: {0}.
+AutomationText.AutomationNewStage	Tahap anyar
+AutomationText.AutomationNotRunning	Ora ana uji coba sing lagi dilakokake.
+AutomationText.AutomationStageCannotMove	Tahap iki ora bisa dipindhah maneh.
 AutomationText.AutomationStageKeepRules	Gunakake ing tahap
 AutomationText.CssChangeAccepted	Ditampa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Ditolak · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Golek…
 NavigationText.FindCurrentDocument	Dokumen saiki
 NavigationText.FindMatchBlockSuffix	 · blok {0}, teks {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Durung ana panelusuran sing disimpen.
 NavigationText.FindOptions	Opsi golek
 NavigationText.FindOptionsHelp	Pancocogan harfiah njaga karakter Unicode kanthi pas. Tembung wutuh nganggep aksara, tandha, angka Unicode lan garis ngisor minangka karakter tembung. Regex nggunakake pancocogan .NET UTF-16 sing ora gumantung budaya, nganggo jangkar multibaris, tanpa titik siji baris implisit, lan wates wektu {0} ms. Ora ana aksen sing dicopot lan ora ana normalisasi. Owahan nggunakake saringan cuplikan dhewe sing ora mbedakake gedhe-cilik aksara.
 NavigationText.FindRawResultMode	sumber mentah kalebu draf · mbukak Kode
 NavigationText.FindRawSource	Sumber mentah
+NavigationText.FindRemoveSavedSearch	Copot panelusuran sing disimpen
 NavigationText.FindRenderedResultMode	teks pamriksan sing dirender saka sumber/draf valid · mbukak editor aktif (rentang Kode bisa ngemot markup)
 NavigationText.FindRenderedText	Teks sing dirender
 NavigationText.FindResults	Asil golek
 NavigationText.FindResultsStatus	{0} · asil: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB revisi
+NavigationText.FindSaveSearch	Simpen panelusuran iki
+NavigationText.FindSavedSearches	Panelusuran sing disimpen
+NavigationText.FindSearchAlreadySaved	Panelusuran iki wis disimpen.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, tanpa normalisasi
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · sumber daya sing dilewati: {0}

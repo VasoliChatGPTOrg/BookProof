@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	ⲟⲩⲱⲥϥ ⲙⲡϫⲱⲛⲧ
+AutomationText.AutomationChooseStage	ⲥⲱⲧⲡ ⲛϣⲟⲣⲡ ⲛⲟⲩⲃⲁⲑⲙⲟⲥ ⲙⲡⲉⲥⲕⲟⲡⲟⲥ.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	ⲛⲉⲥⲧⲓⲭⲟⲥ ⲉⲛⲧⲁⲩϣⲓⲃⲉ ⲉⲧⲉ ⲛⲥⲉⲟⲩⲟⲛϩ ⲁⲛ: {0}
+AutomationText.AutomationNewStage	ⲃⲁⲑⲙⲟⲥ ⲛⲃⲣⲣⲉ
+AutomationText.AutomationNotRunning	ⲙⲛ ϫⲱⲛⲧ ⲣϩⲱⲃ.
+AutomationText.AutomationStageCannotMove	ⲙⲛ ϭⲟⲙ ⲉⲡⲱⲱⲛⲉ ⲙⲡⲃⲁⲑⲙⲟⲥ ⲛϩⲟⲩⲟ.
 AutomationText.AutomationStageKeepRules	ⲭⲣⲱ ϩⲙ ⲡⲃⲁⲑⲙⲟⲥ
 AutomationText.CssChangeAccepted	ⲁⲩϣⲟⲡϥ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	ⲁⲩⲧⲥⲧⲟϥ ⲉⲃⲟⲗ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	ϭⲓⲛⲉ…
 NavigationText.FindCurrentDocument	ⲉⲅⲅⲣⲁⲫⲟⲛ ⲛⲧⲉⲛⲟⲩ
 NavigationText.FindMatchBlockSuffix	 · ⲗⲁⲕⲙ {0}, ⲥϩⲁⲓ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	ⲙⲛ ϣⲓⲛⲉ ⲉⲁⲩϩⲁⲣⲉϩ ⲉⲣⲟϥ.
 NavigationText.FindOptions	ϭⲓⲛⲥⲱⲧⲡ ⲛϭⲓⲛⲉ
 NavigationText.FindOptionsHelp	ⲡⲧⲱⲙⲛⲧ ⲕⲁⲧⲁ ⲡⲉⲥϩⲁⲓ ϩⲁⲣⲉϩ ⲉⲛⲉⲅⲣⲁⲙⲙⲁ ⲛ-Unicode ϩⲛ ⲟⲩⲱⲣϫ. “ϣⲁϫⲉ ⲧⲏⲣϥ” ⲱⲡ ⲛⲛⲉⲥϩⲁⲓ, ⲙⲙⲁⲉⲓⲛ ⲙⲛ ⲛⲏⲡⲉ ⲛ-Unicode ⲙⲛ ⲡϣⲱⲗϩ ⲙⲡⲉⲥⲏⲧ ⲛⲅⲣⲁⲙⲙⲁ ⲛϣⲁϫⲉ. ⲡⲧⲩⲡⲟⲥ ⲕⲁⲧⲁ ⲕⲁⲛⲱⲛ ⲭⲣⲱ ⲙⲡⲧⲱⲙⲛⲧ ⲛ-.NET UTF-16 ⲁϫⲛ ⲁⲥⲡⲉ, ⲙⲛ ϩⲉⲛϩⲁⲩϭⲁⲗ ⲛⲥⲧⲓⲭⲟⲥ ⲛⲓⲙ, ⲧⲉⲥⲧⲓⲅⲙⲏ ⲇⲉ ⲙⲉⲥⲟⲩⲱⲧⲃ ⲙⲡⲉⲥⲧⲓⲭⲟⲥ, ⲁⲩⲱ ⲡⲧⲟϣ ⲙⲡⲉⲩⲟⲉⲓϣ ⲡⲉ {0} ms. ⲛⲥⲉϥⲓ ⲁⲛ ⲛⲛⲉⲡⲣⲟⲥⲱⲇⲓⲁ ⲟⲩⲇⲉ ⲛⲥⲉϯⲕⲁⲛⲱⲛ ⲁⲛ ⲛⲛⲉⲅⲣⲁⲙⲙⲁ. “ϣⲓⲃⲉ” ⲟⲩⲛⲧϥ ⲡⲉϥⲥⲱⲧϥ ⲙⲙⲓⲛ ⲙⲙⲟϥ, ⲉϥⲡⲱⲣϫ ⲁⲛ ⲛⲛⲟϭ ⲛⲥϩⲁⲓ.
 NavigationText.FindRawResultMode	ⲧⲡⲏⲅⲏ ⲉⲧⲟⲩⲱⲧ ⲙⲛ ⲛⲉⲥⲭⲉⲇⲓⲟⲛ · ϥⲟⲩⲱⲛ ⲙⲡⲕⲱⲇⲓⲝ
 NavigationText.FindRawSource	ⲡⲏⲅⲏ ⲉⲥⲟⲩⲱⲧ
+NavigationText.FindRemoveSavedSearch	ϥⲓ ⲙⲡϣⲓⲛⲉ ⲉⲧϩⲁⲣⲉϩ
 NavigationText.FindRenderedResultMode	ⲥϩⲁⲓ ⲉⲧⲟⲩⲟⲛϩ ⲛϩⲟⲧϩⲧ ⲉⲃⲟⲗ ϩⲛ ⲙⲡⲏⲅⲏ ⲙⲛ ⲛⲉⲥⲭⲉⲇⲓⲟⲛ ⲛⲇⲟⲕⲓⲙⲟⲥ · ϥⲟⲩⲱⲛ ⲙⲡⲣⲉϥⲥⲙⲓⲛⲉ ⲉⲧⲣϩⲱⲃ (ⲙⲉϣⲁⲕ ⲟⲩⲛ ⲥⲫⲣⲁⲅⲓⲥ ϩⲛ ⲧⲧⲟⲓ ⲙⲡⲕⲱⲇⲓⲝ)
 NavigationText.FindRenderedText	ⲥϩⲁⲓ ⲉⲧⲟⲩⲟⲛϩ
 NavigationText.FindResults	ⲛⲉⲛⲧⲁⲩϭⲛⲧⲟⲩ
 NavigationText.FindResultsStatus	{0} · ⲛⲉⲛⲧⲁⲩϭⲛⲧⲟⲩ: {1}{2} · {3}
 NavigationText.FindRevisionEpub	ⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲛ-EPUB
+NavigationText.FindSaveSearch	ϩⲁⲣⲉϩ ⲉⲡⲉⲓϣⲓⲛⲉ
+NavigationText.FindSavedSearches	ⲛϣⲓⲛⲉ ⲉⲧϩⲁⲣⲉϩ
+NavigationText.FindSearchAlreadySaved	ⲁⲩϩⲁⲣⲉϩ ⲉⲡⲉⲓϣⲓⲛⲉ ⲏⲇⲏ.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ⲁϫⲛ ϭⲓⲛϯⲕⲁⲛⲱⲛ
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ⲛϩⲩⲗⲏ ⲉⲛⲧⲁⲩⲥⲁⲁⲧⲟⲩ: {0}

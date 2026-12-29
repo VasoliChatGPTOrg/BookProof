@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	পরীক্ষামূলক চালনা বাতিল করুন
+AutomationText.AutomationChooseStage	আগে পরিকল্পনার একটি পর্যায় বেছে নিন।
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	আরও {0}টি পরিবর্তিত লাইন দেখানো হয়নি।
+AutomationText.AutomationNewStage	নতুন পর্যায়
+AutomationText.AutomationNotRunning	কোনো পরীক্ষামূলক চালনা চলছে না।
+AutomationText.AutomationStageCannotMove	পর্যায়টি আর সরানো যাবে না।
 AutomationText.AutomationStageKeepRules	পর্যায়ে ব্যবহার করুন
 AutomationText.CssChangeAccepted	গৃহীত · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	প্রত্যাখ্যাত · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	খুঁজুন…
 NavigationText.FindCurrentDocument	বর্তমান ডকুমেন্ট
 NavigationText.FindMatchBlockSuffix	 · ব্লক {0}, টেক্সট {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	এখনো কোনো সংরক্ষিত অনুসন্ধান নেই।
 NavigationText.FindOptions	খোঁজার বিকল্প
 NavigationText.FindOptionsHelp	আক্ষরিক মিলে Unicode অক্ষর হুবহু মেলানো হয়। সম্পূর্ণ শব্দের ক্ষেত্রে Unicode বর্ণ, চিহ্ন, সংখ্যা ও আন্ডারস্কোরকে শব্দের অক্ষর ধরা হয়। রেগুলার এক্সপ্রেশনে সংস্কৃতি-নিরপেক্ষ .NET UTF-16 মিল ব্যবহৃত হয়: অ্যাঙ্কর বহু-লাইনের, ডট নিজে থেকে নতুন লাইন মেলায় না, আর সময়সীমা {0} ms। অ্যাকসেন্ট চিহ্ন বাদ দেওয়া বা স্বাভাবিকীকরণ করা হয় না। “পরিবর্তন”-এ উদ্ধৃতাংশের নিজস্ব ফিল্টার আছে, যা বড়-ছোট হাতের অক্ষর উপেক্ষা করে।
 NavigationText.FindRawResultMode	খসড়াসহ কাঁচা উৎস · কোড খোলে
 NavigationText.FindRawSource	কাঁচা উৎস
+NavigationText.FindRemoveSavedSearch	সংরক্ষিত অনুসন্ধান সরান
 NavigationText.FindRenderedResultMode	বৈধ উৎস/খসড়া থেকে প্রদর্শিত প্রুফিং টেক্সট · সক্রিয় এডিটর খোলে (কোডের পরিসরে মার্কআপ থাকতে পারে)
 NavigationText.FindRenderedText	প্রদর্শিত টেক্সট
 NavigationText.FindResults	খোঁজার ফলাফল
 NavigationText.FindResultsStatus	{0} · ফলাফল: {1}{2} · {3}
 NavigationText.FindRevisionEpub	সংশোধিত EPUB
+NavigationText.FindSaveSearch	এই অনুসন্ধান সংরক্ষণ করুন
+NavigationText.FindSavedSearches	সংরক্ষিত অনুসন্ধান
+NavigationText.FindSearchAlreadySaved	এই অনুসন্ধান আগেই সংরক্ষিত হয়েছে।
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, স্বাভাবিকীকরণ ছাড়া
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · বাদ দেওয়া রিসোর্স: {0}

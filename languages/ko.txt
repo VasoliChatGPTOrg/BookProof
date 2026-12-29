@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	모의 실행 취소
+AutomationText.AutomationChooseStage	먼저 계획의 단계를 선택하세요.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	변경된 줄 {0}개가 더 있지만 표시되지 않습니다.
+AutomationText.AutomationNewStage	새 단계
+AutomationText.AutomationNotRunning	진행 중인 모의 실행이 없습니다.
+AutomationText.AutomationStageCannotMove	단계를 더 이상 이동할 수 없습니다.
 AutomationText.AutomationStageKeepRules	단계에 사용
 AutomationText.CssChangeAccepted	수락됨 · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	거부됨 · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	찾기…
 NavigationText.FindCurrentDocument	현재 문서
 NavigationText.FindMatchBlockSuffix	 · 블록 {0}, 텍스트 {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	저장된 검색이 아직 없습니다.
 NavigationText.FindOptions	찾기 옵션
 NavigationText.FindOptionsHelp	‘문자 그대로’는 유니코드 문자를 정확히 그대로 비교합니다. ‘단어 단위’는 유니코드 글자, 결합 부호, 숫자, 밑줄을 단어 문자로 사용합니다. 정규식은 문화권에 종속되지 않는 .NET UTF-16 비교를 사용하며 여러 줄 앵커를 지원하고 점은 줄 바꿈과 일치하지 않으며 제한 시간은 {0}ms입니다. 악센트 제거나 정규화는 하지 않습니다. ‘변경 사항’은 대/소문자를 구분하지 않는 자체 발췌문 필터를 사용합니다.
 NavigationText.FindRawResultMode	초안을 포함한 원시 소스 · 코드에서 열기
 NavigationText.FindRawSource	원시 소스
+NavigationText.FindRemoveSavedSearch	저장된 검색 제거
 NavigationText.FindRenderedResultMode	유효한 소스/초안의 렌더링된 교정 텍스트 · 활성 편집기에서 열기(코드 범위에 마크업이 포함될 수 있음)
 NavigationText.FindRenderedText	렌더링된 텍스트
 NavigationText.FindResults	찾기 결과
 NavigationText.FindResultsStatus	{0} · 결과 {1}{2}개 · {3}
 NavigationText.FindRevisionEpub	수정본 EPUB
+NavigationText.FindSaveSearch	이 검색 저장
+NavigationText.FindSavedSearches	저장된 검색
+NavigationText.FindSearchAlreadySaved	이 검색은 이미 저장되어 있습니다.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · 유니코드, 정규화 안 함
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · 건너뛴 리소스 {0}개

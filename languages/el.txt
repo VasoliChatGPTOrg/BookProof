@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Ακύρωση δοκιμαστικής εκτέλεσης
+AutomationText.AutomationChooseStage	Επιλέξτε πρώτα ένα στάδιο του πλάνου.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Αλλαγμένες γραμμές που δεν εμφανίζονται: {0}.
+AutomationText.AutomationNewStage	Νέο στάδιο
+AutomationText.AutomationNotRunning	Δεν βρίσκεται σε εξέλιξη δοκιμαστική εκτέλεση.
+AutomationText.AutomationStageCannotMove	Το στάδιο δεν μπορεί να μετακινηθεί περισσότερο.
 AutomationText.AutomationStageKeepRules	Χρήση στο στάδιο
 AutomationText.CssChangeAccepted	Αποδεκτή · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Απορρίφθηκε · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Εύρεση…
 NavigationText.FindCurrentDocument	Τρέχον έγγραφο
 NavigationText.FindMatchBlockSuffix	 · μπλοκ {0}, κείμενο {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Δεν υπάρχουν ακόμη αποθηκευμένες αναζητήσεις.
 NavigationText.FindOptions	Επιλογές εύρεσης
 NavigationText.FindOptionsHelp	Η κυριολεκτική αντιστοίχιση διατηρεί τους ακριβείς χαρακτήρες Unicode. Η ολόκληρη λέξη θεωρεί χαρακτήρες λέξης τα γράμματα, τα διακριτικά, τους αριθμούς του Unicode και την κάτω παύλα. Η κανονική έκφραση χρησιμοποιεί αντιστοίχιση .NET UTF-16 ανεξάρτητη από τοπικές ρυθμίσεις, με άγκυρες πολλών γραμμών, χωρίς η τελεία να περιλαμβάνει αλλαγές γραμμής, και με χρονικό όριο {0} ms. Δεν αφαιρούνται τόνοι και δεν γίνεται κανονικοποίηση. Οι Αλλαγές χρησιμοποιούν δικό τους φίλτρο αποσπασμάτων χωρίς διάκριση πεζών-κεφαλαίων.
 NavigationText.FindRawResultMode	ακατέργαστη πηγή μαζί με τα προσχέδια · ανοίγει στον Κώδικα
 NavigationText.FindRawSource	Ακατέργαστη πηγή
+NavigationText.FindRemoveSavedSearch	Αφαίρεση αποθηκευμένης αναζήτησης
 NavigationText.FindRenderedResultMode	εμφανιζόμενο κείμενο ελέγχου από έγκυρες πηγές/προσχέδια · ανοίγει στον ενεργό επεξεργαστή (η περιοχή στον Κώδικα μπορεί να περιλαμβάνει σήμανση)
 NavigationText.FindRenderedText	Εμφανιζόμενο κείμενο
 NavigationText.FindResults	Αποτελέσματα εύρεσης
 NavigationText.FindResultsStatus	{0} · αποτελέσματα: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB Αναθεώρησης
+NavigationText.FindSaveSearch	Αποθήκευση αυτής της αναζήτησης
+NavigationText.FindSavedSearches	Αποθηκευμένες αναζητήσεις
+NavigationText.FindSearchAlreadySaved	Αυτή η αναζήτηση είναι ήδη αποθηκευμένη.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, χωρίς κανονικοποίηση
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · πόροι που παραλείφθηκαν: {0}

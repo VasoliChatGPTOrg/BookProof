@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	საცდელი გაშვების გაუქმება
+AutomationText.AutomationChooseStage	ჯერ აირჩიეთ გეგმის ეტაპი.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	კიდევ {0} შეცვლილი სტრიქონი ნაჩვენები არ არის.
+AutomationText.AutomationNewStage	ახალი ეტაპი
+AutomationText.AutomationNotRunning	საცდელი გაშვება არ მიმდინარეობს.
+AutomationText.AutomationStageCannotMove	ეტაპის უფრო შორს გადატანა შეუძლებელია.
 AutomationText.AutomationStageKeepRules	ეტაპში გამოყენება
 AutomationText.CssChangeAccepted	მიღებული · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	უარყოფილი · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	პოვნა…
 NavigationText.FindCurrentDocument	მიმდინარე დოკუმენტი
 NavigationText.FindMatchBlockSuffix	 · ბლოკი {0}, ტექსტი {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	შენახული ძიებები ჯერ არ არის.
 NavigationText.FindOptions	ძიების პარამეტრები
 NavigationText.FindOptionsHelp	პირდაპირი ძიება Unicode-ის სიმბოლოებს ზუსტად ადარებს. „მთლიანი სიტყვა“ სიტყვის სიმბოლოებად მიიჩნევს Unicode-ის ასოებს, ნიშნებს, ციფრებსა და ქვედა ტირეს. Regex იყენებს კულტურისგან დამოუკიდებელ .NET UTF-16 ძიებას მრავალსტრიქონიანი ღუზებით; წერტილი სტრიქონის ბოლოს თავისთავად არ მოიცავს, დროის ზღვარია {0} მწმ. მახვილები არ იშლება და ნორმალიზაცია არ სრულდება. „ცვლილებები“ ამონარიდების საკუთარ ფილტრს იყენებს, რომელიც რეგისტრს არ ითვალისწინებს.
 NavigationText.FindRawResultMode	საწყისი კოდი მონახაზებთან ერთად · იხსნება ხედში „კოდი“
 NavigationText.FindRawSource	საწყისი კოდი
+NavigationText.FindRemoveSavedSearch	შენახული ძიების ამოღება
 NavigationText.FindRenderedResultMode	ასახული საკორექტურო ტექსტი მართებული საწყისი კოდიდან/მონახაზებიდან · იხსნება აქტიურ რედაქტორში (დიაპაზონი ხედში „კოდი“ შეიძლება მარკირებას შეიცავდეს)
 NavigationText.FindRenderedText	ასახული ტექსტი
 NavigationText.FindResults	ძიების შედეგები
 NavigationText.FindResultsStatus	{0} · {1}{2} შედეგი · {3}
 NavigationText.FindRevisionEpub	EPUB-რედაქცია
+NavigationText.FindSaveSearch	ამ ძიების შენახვა
+NavigationText.FindSavedSearches	შენახული ძიებები
+NavigationText.FindSearchAlreadySaved	ეს ძიება უკვე შენახულია.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ნორმალიზაციის გარეშე
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} გამოტოვებული რესურსი

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	ܒܛܠ ܢܣܝܢܐ
+AutomationText.AutomationChooseStage	ܓܒܝ ܠܘܩܕܡ ܕܪܓܐ ܕܡܚܫܒܬܐ.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	ܣܪ̈ܛܐ ܐܚܪ̈ܢܐ ܕܐܫܬܚܠܦܘ ܘܠܐ ܡܬܚܘܝܢ: ⁨{0}⁩.
+AutomationText.AutomationNewStage	ܕܪܓܐ ܚܕܬܐ
+AutomationText.AutomationNotRunning	ܠܝܬ ܢܣܝܢܐ ܕܪܗܛ.
+AutomationText.AutomationStageCannotMove	ܠܐ ܡܨܐ ܕܪܓܐ ܕܢܫܬܢܐ ܝܬܝܪ.
 AutomationText.AutomationStageKeepRules	ܐܬܚܫܚ ܒܕܪܓܐ
 AutomationText.CssChangeAccepted	ܡܩܒܠ · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	ܡܣܠܝ · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	ܐܫܟܚ…
 NavigationText.FindCurrentDocument	ܫܛܪܐ ܗܫܝܐ
 NavigationText.FindMatchBlockSuffix	 · ܓܘܫܡܐ ⁨{0}⁩، ܟܬܝܒܬܐ ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	ܥܕܟܝܠ ܠܝܬ ܒܥܬ̈ܐ ܢܛܝܪ̈ܬܐ.
 NavigationText.FindOptions	ܓܘܒ̈ܝܐ ܕܒܥܬܐ
 NavigationText.FindOptionsHelp	“ܐܝܟ ܕܟܬܝܒ” ܢܛܪ ܐܬܘ̈ܬܐ Unicode ܐܝܟ ܕܐܝܬܝܗܝܢ. “ܡܠܬܐ ܫܠܡܬܐ” ܚܫܒܐ ܐܬܘ̈ܬܐ، ܢܝܫ̈ܐ ܘܡܢܝ̈ܢܐ ܕ-Unicode ܘܣܪܛܐ ܬܚܬܝܐ ܐܝܟ ܐܬܘ̈ܬܐ ܕܡܠܬܐ. ܕܡܘܬܐ ܩܢܘܢܝܬܐ ܡܬܚܫܚܐ ܒܒܥܬܐ UTF-16 ܕ-.NET ܕܠܐ ܬܠܝܐ ܒܠܫܢܐ، ܥܡ ܬܚܘܡ̈ܐ ܕܟܠ ܣܪܛܐ، ܕܠܐ ܢܘܩܙܐ ܕܥܒܪ ܥܠ ܣܪܛܐ، ܘܒܙܒܢܐ ܕܠܐ ܥܒܪ ܥܠ ⁨{0}⁩ ms. ܢܝܫ̈ܐ ܕܐܬܘ̈ܬܐ ܠܐ ܡܬܬܪܝܡܝܢ ܘܠܝܬ ܫܘܘܝܐ. “ܫܘܚܠܦ̈ܐ” ܡܬܚܫܚܝܢ ܒܡܨܠܠܢܐ ܕܝܠܗܘܢ ܕܠܐ ܦܪܫ ܪܒܘܬ ܐܬܘ̈ܬܐ.
 NavigationText.FindRawResultMode	ܡܒܘܥܐ ܫܚܝܡܐ ܥܡ ܪ̈ܘܫܡܐ · ܦܬܚ “ܩܘܕܐ”
 NavigationText.FindRawSource	ܡܒܘܥܐ ܫܚܝܡܐ
+NavigationText.FindRemoveSavedSearch	ܐܪܝܡ ܒܥܬܐ ܢܛܝܪܬܐ
 NavigationText.FindRenderedResultMode	ܟܬܝܒܬܐ ܡܬܚܙܝܢܝܬܐ ܠܒܘܚܢܐ، ܡܢ ܡܒܘ̈ܥܐ ܘܪ̈ܘܫܡܐ ܫܪܝܪ̈ܐ · ܦܬܚ ܡܬܩܢܢܐ ܗܫܝܐ (ܬܚܘܡܐ ܒ“ܩܘܕܐ” ܡܨܐ ܕܢܗܘܘܢ ܒܗ ܬܓ̈ܐ)
 NavigationText.FindRenderedText	ܟܬܝܒܬܐ ܡܬܚܙܝܢܝܬܐ
 NavigationText.FindResults	ܦܐܪ̈ܐ ܕܒܥܬܐ
 NavigationText.FindResultsStatus	⁨{0}⁩ · ܦܐܪ̈ܐ: ⁨{1}⁩⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	ܨܚܚܐ ܡܬܪܨܐ EPUB
+NavigationText.FindSaveSearch	ܢܛܪ ܒܥܬܐ ܗܕܐ
+NavigationText.FindSavedSearches	ܒܥܬ̈ܐ ܢܛܝܪ̈ܬܐ
+NavigationText.FindSearchAlreadySaved	ܒܥܬܐ ܗܕܐ ܢܛܝܪܐ ܡܢ ܟܕܘ.
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · Unicode، ܕܠܐ ܫܘܘܝܐ
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · ܦܘܪ̈ܣܐ ܕܐܫܬܒܩܘ: ⁨{0}⁩

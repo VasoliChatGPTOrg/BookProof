@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Cancelar la simulación
+AutomationText.AutomationChooseStage	Elija primero una etapa del plan.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Otras líneas modificadas que no se muestran: {0}.
+AutomationText.AutomationNewStage	Etapa nueva
+AutomationText.AutomationNotRunning	No hay ninguna simulación en ejecución.
+AutomationText.AutomationStageCannotMove	La etapa no se puede mover más.
 AutomationText.AutomationStageKeepRules	Usar en la etapa
 AutomationText.CssChangeAccepted	Aceptado · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Rechazado · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Buscar…
 NavigationText.FindCurrentDocument	Documento actual
 NavigationText.FindMatchBlockSuffix	 · bloque {0}, texto {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Aún no hay búsquedas guardadas.
 NavigationText.FindOptions	Opciones de búsqueda
 NavigationText.FindOptionsHelp	La búsqueda literal respeta los caracteres Unicode exactos. Palabra completa considera caracteres de palabra las letras, las marcas y los números Unicode y el guion bajo. Las expresiones regulares usan la búsqueda UTF-16 de .NET, independiente de la referencia cultural, con anclas multilínea, sin que el punto abarque los saltos de línea y con un tiempo de espera de {0} ms. No se quitan acentos ni se normaliza el texto. Cambios usa su propio filtro de extractos, que no distingue mayúsculas de minúsculas.
 NavigationText.FindRawResultMode	código fuente sin procesar, con borradores · abre Código
 NavigationText.FindRawSource	Código fuente sin procesar
+NavigationText.FindRemoveSavedSearch	Quitar la búsqueda guardada
 NavigationText.FindRenderedResultMode	texto de corrección representado a partir de código fuente y borradores válidos · abre el editor activo (el intervalo en Código puede incluir marcado)
 NavigationText.FindRenderedText	Texto representado
 NavigationText.FindResults	Resultados de la búsqueda
 NavigationText.FindResultsStatus	{0} · resultados: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB de revisión
+NavigationText.FindSaveSearch	Guardar esta búsqueda
+NavigationText.FindSavedSearches	Búsquedas guardadas
+NavigationText.FindSearchAlreadySaved	Esta búsqueda ya está guardada.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, sin normalización
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · recursos omitidos: {0}

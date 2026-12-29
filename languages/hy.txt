@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Չեղարկել փորձարկումը
+AutomationText.AutomationChooseStage	Նախ ընտրեք պլանի փուլ։
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Եվս {0} փոփոխված տող չի ցուցադրվում։
+AutomationText.AutomationNewStage	Նոր փուլ
+AutomationText.AutomationNotRunning	Ընթացքի մեջ փորձարկում չկա։
+AutomationText.AutomationStageCannotMove	Փուլն այլևս հնարավոր չէ տեղափոխել։
 AutomationText.AutomationStageKeepRules	Օգտագործել փուլում
 AutomationText.CssChangeAccepted	Ընդունված · {0}. {1} · {2} · {3} · {4}՝ {5} → {6}
 AutomationText.CssChangeRejected	Մերժված · {0}. {1} · {2} · {3} · {4}՝ {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Գտնել…
 NavigationText.FindCurrentDocument	Ընթացիկ փաստաթուղթ
 NavigationText.FindMatchBlockSuffix	 · բլոկ {0}, տեքստ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Պահված որոնումներ դեռ չկան։
 NavigationText.FindOptions	Որոնման ընտրանքներ
 NavigationText.FindOptionsHelp	Բառացի համընկնումը պահպանում է ճշգրիտ Unicode նիշերը։ «Ամբողջական բառ» ընտրանքը բառի նիշ է համարում Unicode տառերը, նշանները, թվերը և ընդգծման նշանը։ Regex-ն օգտագործում է մշակույթից անկախ .NET UTF-16 համընկնում՝ բազմատող խարիսխներով, առանց լռելյայն singleline կետի և {0} մվ ժամանակի սահմանաչափով։ Շեշտերը չեն հեռացվում, և նորմալացում չի կատարվում։ «Փոփոխություններ» թիրախն օգտագործում է հատվածների իր զտիչը, որն անտեսում է մեծատառերը։
 NavigationText.FindRawResultMode	հում սկզբնական կոդ՝ ներառյալ սևագրերը · բացվում է «Կոդ» տեսքում
 NavigationText.FindRawSource	Հում սկզբնական կոդ
+NavigationText.FindRemoveSavedSearch	Հեռացնել պահված որոնումը
 NavigationText.FindRenderedResultMode	արտապատկերված սրբագրական տեքստ վավեր կոդից/սևագրերից · բացվում է ակտիվ խմբագրիչում (կոդի տիրույթը կարող է ներառել նշարկում)
 NavigationText.FindRenderedText	Արտապատկերված տեքստ
 NavigationText.FindResults	Որոնման արդյունքներ
 NavigationText.FindResultsStatus	{0} · {1}{2} արդյունք · {3}
 NavigationText.FindRevisionEpub	Խմբագրության EPUB
+NavigationText.FindSaveSearch	Պահել այս որոնումը
+NavigationText.FindSavedSearches	Պահված որոնումներ
+NavigationText.FindSearchAlreadySaved	Այս որոնումն արդեն պահված է։
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, առանց նորմալացման
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} բաց թողնված ռեսուրս

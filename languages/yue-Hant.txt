@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	取消試行
+AutomationText.AutomationChooseStage	先揀計劃入面嘅一個階段。
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	仲有 {0} 行改動冇顯示。
+AutomationText.AutomationNewStage	新階段
+AutomationText.AutomationNotRunning	而家冇試行緊嘅計劃。
+AutomationText.AutomationStageCannotMove	呢個階段唔可以再移喇。
 AutomationText.AutomationStageKeepRules	用喺階段
 AutomationText.CssChangeAccepted	已接受 · {0}. {1} · {2} · {3} · {4}：{5} → {6}
 AutomationText.CssChangeRejected	已拒絕 · {0}. {1} · {2} · {3} · {4}：{5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	搵…
 NavigationText.FindCurrentDocument	目前嘅文件
 NavigationText.FindMatchBlockSuffix	 · 區塊 {0}，文字 {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	仲未有儲存咗嘅搜尋。
 NavigationText.FindOptions	搜尋選項
 NavigationText.FindOptionsHelp	純文字比對會跟足 Unicode 字元。「成個字詞」將 Unicode 字母、附加符號、數字同底線當做文字字元。正規表達式用唔受地區設定影響嘅 .NET UTF-16 比對，有多行錨點，點號唔會自動包括換行，逾時上限係 {0} 毫秒。唔會移除重音，亦唔會正規化。「改動」用自己嘅節錄篩選，唔區分大細楷。
 NavigationText.FindRawResultMode	原始碼（包括草稿） · 喺「程式碼」開啟
 NavigationText.FindRawSource	原始碼
+NavigationText.FindRemoveSavedSearch	移除儲存咗嘅搜尋
 NavigationText.FindRenderedResultMode	有效原始碼／草稿嘅呈現校對文字 · 喺使用緊嘅編輯器開啟（程式碼範圍可能包括標記）
 NavigationText.FindRenderedText	呈現文字
 NavigationText.FindResults	搜尋結果
 NavigationText.FindResultsStatus	{0} · {1}{2} 個結果 · {3}
 NavigationText.FindRevisionEpub	修訂版 EPUB
+NavigationText.FindSaveSearch	儲存呢次搜尋
+NavigationText.FindSavedSearches	儲存咗嘅搜尋
+NavigationText.FindSearchAlreadySaved	呢次搜尋已經儲存咗。
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode，冇正規化
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · 略過咗 {0} 個資源

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	آزمائشی اجرا منسوخ کریں
+AutomationText.AutomationChooseStage	پہلے منصوبے کا ایک مرحلہ چنیں۔
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	مزید تبدیل شدہ سطریں جو نہیں دکھائی گئیں: ⁨{0}⁩۔
+AutomationText.AutomationNewStage	نیا مرحلہ
+AutomationText.AutomationNotRunning	کوئی آزمائشی اجرا جاری نہیں۔
+AutomationText.AutomationStageCannotMove	مرحلے کو مزید آگے نہیں لے جایا جا سکتا۔
 AutomationText.AutomationStageKeepRules	مرحلے میں استعمال کریں
 AutomationText.CssChangeAccepted	قبول شدہ · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	مسترد شدہ · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	ڈھونڈیں…
 NavigationText.FindCurrentDocument	موجودہ دستاویز
 NavigationText.FindMatchBlockSuffix	 · بلاک ⁨{0}⁩، متن ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	ابھی کوئی محفوظ شدہ تلاش نہیں۔
 NavigationText.FindOptions	ڈھونڈنے کے اختیارات
 NavigationText.FindOptionsHelp	لفظ بہ لفظ مماثلت Unicode حروف کو جوں کا توں رکھتی ہے۔ پورے لفظ کی تلاش Unicode حروف، علامات، اعداد اور انڈر اسکور کو لفظ کا حصہ مانتی ہے۔ Regex زبان سے آزاد .NET UTF-16 مماثلت استعمال کرتا ہے، جس میں اینکر ہر سطر پر کام کرتے ہیں، نقطہ خود سے سطر بریک سے مماثل نہیں ہوتا، اور وقت کی حد ⁨{0}⁩ ms ہے۔ اعراب نہیں ہٹائے جاتے اور معیار بندی نہیں ہوتی۔ تبدیلیوں میں ان کے اقتباسات کا اپنا فلٹر ہے جو حروف کا کیس نظرانداز کرتا ہے۔
 NavigationText.FindRawResultMode	خام سورس، مسودوں سمیت · کوڈ کھولتا ہے
 NavigationText.FindRawSource	خام سورس
+NavigationText.FindRemoveSavedSearch	محفوظ شدہ تلاش ہٹائیں
 NavigationText.FindRenderedResultMode	درست سورس/مسودوں کا رینڈر شدہ پروف ریڈنگ متن · فعال ایڈیٹر کھولتا ہے (کوڈ کی رینج میں مارک اپ شامل ہو سکتا ہے)
 NavigationText.FindRenderedText	رینڈر شدہ متن
 NavigationText.FindResults	تلاش کے نتائج
 NavigationText.FindResultsStatus	⁨{0}⁩ · نتائج: ⁨{1}⁩⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	نظرثانی شدہ EPUB
+NavigationText.FindSaveSearch	یہ تلاش محفوظ کریں
+NavigationText.FindSavedSearches	محفوظ شدہ تلاشیں
+NavigationText.FindSearchAlreadySaved	یہ تلاش پہلے ہی محفوظ ہے۔
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · Unicode، معیار بندی کے بغیر
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · چھوڑے گئے وسائل: ⁨{0}⁩

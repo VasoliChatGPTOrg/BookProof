@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Nuligi la provrulon
+AutomationText.AutomationChooseStage	Unue elektu etapon de la plano.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Pliaj ŝanĝitaj linioj, kiuj ne estas montrataj: {0}.
+AutomationText.AutomationNewStage	Nova etapo
+AutomationText.AutomationNotRunning	Neniu provrulo daŭras.
+AutomationText.AutomationStageCannotMove	La etapo ne povas moviĝi pli.
 AutomationText.AutomationStageKeepRules	Uzi en etapo
 AutomationText.CssChangeAccepted	Akceptita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Malakceptita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Trovi…
 NavigationText.FindCurrentDocument	Aktuala dokumento
 NavigationText.FindMatchBlockSuffix	 · bloko {0}, teksto {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Ankoraŭ estas neniuj konservitaj serĉoj.
 NavigationText.FindOptions	Opcioj de serĉo
 NavigationText.FindOptionsHelp	Laŭlitera serĉo konservas la precizajn Unikodajn signojn. Tuta vorto traktas Unikodajn literojn, kromsignojn, ciferojn kaj substrekon kiel vortajn signojn. Regula esprimo uzas kulture sendependan kongruigon de .NET laŭ UTF-16 kun plurliniaj ankroj, sen implicita unulinia punkto kaj kun limtempo de {0} ms. Kromsignoj ne estas forigataj, kaj nenio estas normaligata. Ŝanĝoj uzas sian propran filtrilon de eltiraĵoj, kiu ne distingas usklecon.
 NavigationText.FindRawResultMode	kruda fonto kun malnetoj · malfermas Kodon
 NavigationText.FindRawSource	Kruda fonto
+NavigationText.FindRemoveSavedSearch	Forigi konservitan serĉon
 NavigationText.FindRenderedResultMode	bildigita teksto por provlegado el validaj fontoj/malnetoj · malfermas la aktivan redaktilon (intervalo en Kodo povas enhavi markojn)
 NavigationText.FindRenderedText	Bildigita teksto
 NavigationText.FindResults	Serĉrezultoj
 NavigationText.FindResultsStatus	{0} · rezultoj: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Reviziita EPUB
+NavigationText.FindSaveSearch	Konservi ĉi tiun serĉon
+NavigationText.FindSavedSearches	Konservitaj serĉoj
+NavigationText.FindSearchAlreadySaved	Ĉi tiu serĉo jam estas konservita.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unikodo, sen normaligo
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · preterpasitaj rimedoj: {0}

@@ -4,6 +4,7 @@
   <Styles.Resources>
     <x:Double x:Key="Studio.Layout.FindPanel.Field.Width">170</x:Double>
     <Thickness x:Key="Studio.Layout.FindPanel.Inset">8</Thickness>
+    <x:Double x:Key="Studio.Layout.FindPanel.Kept.MaxWidth">300</x:Double>
     <x:Double x:Key="Studio.Layout.FindPanel.Options.MinHeight">27</x:Double>
     <Thickness x:Key="Studio.Layout.FindPanel.Options.Padding">6,3</Thickness>
     <x:Double x:Key="Studio.Layout.FindPanel.Results.MaxHeight">Infinity</x:Double>
@@ -46,11 +47,12 @@
       <x:Double x:Key="Studio.Layout.CommandPalette.Query.MinHeight">40</x:Double>
       <x:Double x:Key="Studio.Layout.CommandPalette.Category.MinHeight">40</x:Double>
       <x:Double x:Key="Studio.Layout.FindPanel.Options.MinHeight">40</x:Double>
+      <!-- A tablet gives this pane little height as well, and its fields take more rows in a longer language. -->
+      <x:Double x:Key="Studio.Layout.FindPanel.Results.MaxHeight">240</x:Double>
+      <ScrollBarVisibility x:Key="Studio.Layout.FindPanel.Scrolling">Auto</ScrollBarVisibility>
     </ResourceDictionary>
     <!-- A phone shows these dialogs at full size (#573). -->
     <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
-      <x:Double x:Key="Studio.Layout.FindPanel.Results.MaxHeight">240</x:Double>
-      <ScrollBarVisibility x:Key="Studio.Layout.FindPanel.Scrolling">Auto</ScrollBarVisibility>
       <x:Double x:Key="Studio.Layout.CommandPaletteWindow.MinHeight">240</x:Double>
       <x:Double x:Key="Studio.Layout.CommandPaletteWindow.MinWidth">296</x:Double>
     </ResourceDictionary>
@@ -102,6 +104,10 @@
   </Style>
   <Style Selector="TextBox.studio-find-field">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FindPanel.Field.Width}" />
+  </Style>
+  <Style Selector="TextBlock.studio-find-kept">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.FindPanel.Kept.MaxWidth}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
   </Style>
   <Style Selector="Button.studio-find-options">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.FindPanel.Options.MinHeight}" />

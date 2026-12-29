@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Nuligar la proba exekuto
+AutomationText.AutomationChooseStage	Unesme selektez stadio dil plano.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Altra chanjita linei, ne montrata: {0}.
+AutomationText.AutomationNewStage	Nova stadio
+AutomationText.AutomationNotRunning	Nula proba exekuto duras.
+AutomationText.AutomationStageCannotMove	La stadio ne povas movesar plue.
 AutomationText.AutomationStageKeepRules	Uzar en stadio
 AutomationText.CssChangeAccepted	Aceptita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Rejektita · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Trovar…
 NavigationText.FindCurrentDocument	Nuna dokumento
 NavigationText.FindMatchBlockSuffix	 · bloko {0}, texto {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Ankore ne esas konservita serchi.
 NavigationText.FindOptions	Sercho-opcioni
 NavigationText.FindOptionsHelp	Segunlitera serchado retenas exakta Unicode-signi. Tota vorto konsideras Unicode-literi, marki, nombri e sublineo kom vorto-signi. Regex uzas kulturo-nedependanta .NET UTF-16-serchado kun plurlinea ankri, sen automatala unlinea punto, e kun tempo-limito di {0} ms. Nula acenti forigesas e nula normaligo facesas. Chanji uzas sua propra extraktajo-filtrilo, qua ne distingas mayuskuli.
 NavigationText.FindRawResultMode	kruda fonto inkluzite kladi · apertas Kodo
 NavigationText.FindRawSource	Kruda fonto
+NavigationText.FindRemoveSavedSearch	Forigar konservita sercho
 NavigationText.FindRenderedResultMode	montrita texto por kontrolo ek valida fonti/kladi · apertas la aktiva redaktilo (la intervalo en Kodo povas inkluzar markizuro)
 NavigationText.FindRenderedText	Montrita texto
 NavigationText.FindResults	Sercho-rezulti
 NavigationText.FindResultsStatus	{0} · rezulti: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB-revizuro
+NavigationText.FindSaveSearch	Konservar ca sercho
+NavigationText.FindSavedSearches	Konservita serchi
+NavigationText.FindSearchAlreadySaved	Ca sercho ja esas konservita.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, sen normaligo
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · omisita rezursi: {0}

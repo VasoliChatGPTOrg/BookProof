@@ -134,6 +134,7 @@ public static class StudioClasses
     public const string FileError = "studio-file-error";
     public const string FileNameDialog = "studio-file-name-dialog";
     public const string FindField = "studio-find-field";
+    public const string FindKept = "studio-find-kept";
     public const string FindOptions = "studio-find-options";
     public const string FindPanel = "studio-find-panel";
     public const string FindResult = "studio-find-result";
@@ -253,7 +254,6 @@ public static class StudioClasses
     public const string PrintChangesDialog = "studio-print-changes-dialog";
     public const string PrintFieldChoice = "studio-print-field-choice";
     public const string PrintFieldNumber = "studio-print-field-number";
-    public const string PrintMenu = "studio-print-menu";
     public const string PrintJobDialog = "studio-print-job-dialog";
     public const string PrintPreflightDialog = "studio-print-preflight-dialog";
     public const string PrintPreview = "studio-print-preview";

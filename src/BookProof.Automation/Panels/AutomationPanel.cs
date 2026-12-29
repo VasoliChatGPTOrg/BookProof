@@ -25,8 +25,6 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
     private SelectableTextBlock? _automationComparison;
     private AutomationPreview? _listedPreview;
     private readonly SuppressionScope _showingPreview = new();
-    private Control[] _automationStageButtons = [];
-    private Button? _automationCancel;
 
     private AutomationSession? Automation => host.Current;
 
@@ -46,18 +44,6 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         _automationStages = RegisterControl( names, "StudioAutomationStages", RowList() );
         Describe( _automationStages, AutomationText.AutomationStages );
         _automationStages.SelectionChanged += ( _, _ ) => Refresh();
-        _automationStageButtons =
-        [
-            PanelAction( names, "StudioAutomationAddText", AutomationText.AutomationAddTextStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Text ) ),
-            PanelAction( names, "StudioAutomationAddCss", AutomationText.AutomationAddCssStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Css ) ),
-            PanelAction( names, "StudioAutomationAddHtml", AutomationText.AutomationAddHtmlStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Html ) ),
-            PanelAction( names, "StudioAutomationAddMove", AutomationText.AutomationAddMoveStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Move ) ),
-            PanelAction( names, "StudioAutomationEdit", AutomationText.AutomationEditStage, () => _ = EditChosenAutomationStageAsync() ),
-            PanelAction( names, "StudioAutomationUp", AutomationText.TransformRuleMoveUp, () => MoveChosenAutomationStage( - 1 ) ),
-            PanelAction( names, "StudioAutomationDown", AutomationText.TransformRuleMoveDown, () => MoveChosenAutomationStage( 1 ) ),
-            PanelAction( names, "StudioAutomationToggle", AutomationText.AutomationToggleStage, ToggleChosenAutomationStage ),
-            PanelAction( names, "StudioAutomationRemove", AutomationText.AutomationRemoveStage, RemoveChosenAutomationStage )
-        ];
         _automationScope = RegisterControl( names, "StudioAutomationScope", new ListBox
         {
             SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle
@@ -70,7 +56,6 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );
-        _automationCancel = PanelAction( names, "StudioAutomationCancel", ControlsText.Cancel, CancelAutomationRun );
         _automationResults = RegisterControl( names, "StudioAutomationResults", RowList() );
         _automationResults.SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle;
         Describe( _automationResults, AutomationText.AutomationStageResults );
@@ -99,10 +84,20 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
                 // The buttons wrap in the narrow panel rather than being cut off.
                 Heading( AutomationText.AutomationStages ),
                 _automationStages,
-                Wrap( _automationStageButtons ),
+                Wrap( StageButton( "StudioAutomationAddText", AutomationStageCommands.AddText, AutomationText.AutomationAddTextStage ),
+                    StageButton( "StudioAutomationAddCss", AutomationStageCommands.AddCss, AutomationText.AutomationAddCssStage ),
+                    StageButton( "StudioAutomationAddHtml", AutomationStageCommands.AddHtml, AutomationText.AutomationAddHtmlStage ),
+                    StageButton( "StudioAutomationAddMove", AutomationStageCommands.AddMove, AutomationText.AutomationAddMoveStage ),
+                    StageButton( "StudioAutomationEdit", AutomationStageCommands.Edit, AutomationText.AutomationEditStage ),
+                    StageButton( "StudioAutomationUp", AutomationStageCommands.MoveUp, AutomationText.TransformRuleMoveUp ),
+                    StageButton( "StudioAutomationDown", AutomationStageCommands.MoveDown, AutomationText.TransformRuleMoveDown ),
+                    StageButton( "StudioAutomationToggle", AutomationStageCommands.Toggle, AutomationText.AutomationToggleStage ),
+                    StageButton( "StudioAutomationRemove", AutomationStageCommands.Remove, AutomationText.AutomationRemoveStage ) ),
                 _automationScopeHeading,
                 _automationScope,
-                Wrap( host.Command( AutomationCommands.DryRun, AutomationText.AutomationDryRun, "skip" ), _automationCancel, host.Command( AutomationCommands.Apply, AutomationText.AutomationApply, "apply-next" ) ),
+                Wrap( host.Command( AutomationCommands.DryRun, AutomationText.AutomationDryRun, "skip" ),
+                    StageButton( "StudioAutomationCancel", AutomationStageCommands.Cancel, ControlsText.Cancel ),
+                    host.Command( AutomationCommands.Apply, AutomationText.AutomationApply, "apply-next" ) ),
                 _automationState,
                 Heading( AutomationText.AutomationResultsHeading ),
                 _automationResults,
@@ -125,6 +120,9 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         panel.AttachedToVisualTree += ( _, _ ) => Refresh();
         return panel;
 
+        // The command decides when each button is available, so the panel and the ribbon agree.
+        Button StageButton( string name, string command, string label ) => RegisterControl( names, name, host.Command( command, label ) );
+
         static ListBox RowList() => new()
         {
             ItemTemplate = new FuncDataTemplate<ViewChoice<int>?>( ( option, _ ) => new TextBlock
@@ -135,7 +133,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         };
     }
 
-    /// <summary>Shows the plan, the last dry run and which stage buttons apply to the chosen stage.</summary>
+    /// <summary>Shows the plan and the last dry run, and lets the commands follow the chosen stage.</summary>
     public void Refresh()
     {
         if ( _automationStages is null || _automationResults is null || _automationFiles is null || _automationState is null )
@@ -149,15 +147,6 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         }
 
         var selected = _automationStages.SelectedIndex;
-        var running = Automation?.Running == true;
-        var room = Automation?.CanAddStage == true;
-        bool[] enabled = [ room, room, room, room, selected >= 0, selected > 0, selected >= 0 && selected < stages.Length - 1, selected >= 0, selected >= 0 ];
-        foreach ( var ( button, on ) in _automationStageButtons.Zip( enabled ) )
-        {
-            button.IsEnabled = on && !running;
-        }
-
-        _automationCancel!.IsEnabled = running;
         ShowAutomationScope( selected >= 0 ? stages[ selected ] : null );
         ShowPreview( ShownAutomationPreview );
         host.UpdateCommands();
@@ -215,7 +204,43 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
 
     public IReadOnlyList<int> SelectedResultRows => _automationResults?.Selection.SelectedIndexes ?? [];
 
-    private int SelectedAutomationStage => _automationStages?.SelectedIndex ?? - 1;
+    /// <summary>The stage the commands act on, or -1 while none is chosen or the panel was never shown.</summary>
+    public int SelectedAutomationStage => _automationStages?.SelectedIndex ?? - 1;
+
+    /// <summary>Runs one edit of the plan. The command router has checked its availability.</summary>
+    public Task RunStageCommandAsync( string command )
+    {
+        switch ( command )
+        {
+            case AutomationStageCommands.AddText:
+                return EditAutomationStageAsync( null, AutomationStageKind.Text );
+            case AutomationStageCommands.AddCss:
+                return EditAutomationStageAsync( null, AutomationStageKind.Css );
+            case AutomationStageCommands.AddHtml:
+                return EditAutomationStageAsync( null, AutomationStageKind.Html );
+            case AutomationStageCommands.AddMove:
+                return EditAutomationStageAsync( null, AutomationStageKind.Move );
+            case AutomationStageCommands.Edit:
+                return EditChosenAutomationStageAsync();
+            case AutomationStageCommands.MoveUp:
+                MoveChosenAutomationStage( - 1 );
+                break;
+            case AutomationStageCommands.MoveDown:
+                MoveChosenAutomationStage( 1 );
+                break;
+            case AutomationStageCommands.Toggle:
+                ToggleChosenAutomationStage();
+                break;
+            case AutomationStageCommands.Remove:
+                RemoveChosenAutomationStage();
+                break;
+            case AutomationStageCommands.Cancel:
+                CancelAutomationRun();
+                break;
+        }
+
+        return Task.CompletedTask;
+    }
 
     private void ShowAutomationChange( AutomationPlan plan, int selected, string status )
     {

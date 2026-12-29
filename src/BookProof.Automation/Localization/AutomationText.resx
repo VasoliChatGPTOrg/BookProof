@@ -690,4 +690,19 @@
   <data name="AutomationNoStageChosen" xml:space="preserve">
     <value>Choose at least one stage that ran.</value>
   </data>
+  <data name="AutomationNewStage" xml:space="preserve">
+    <value>New stage</value>
+  </data>
+  <data name="AutomationCancelRun" xml:space="preserve">
+    <value>Cancel dry run</value>
+  </data>
+  <data name="AutomationNotRunning" xml:space="preserve">
+    <value>No dry run is running.</value>
+  </data>
+  <data name="AutomationChooseStage" xml:space="preserve">
+    <value>Choose a stage of the plan first.</value>
+  </data>
+  <data name="AutomationStageCannotMove" xml:space="preserve">
+    <value>The stage cannot move any further.</value>
+  </data>
 </root>

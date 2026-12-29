@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	ಪ್ರಾಯೋಗಿಕ ರನ್ ರದ್ದುಮಾಡಿ
+AutomationText.AutomationChooseStage	ಮೊದಲು ಯೋಜನೆಯ ಒಂದು ಘಟ್ಟವನ್ನು ಆರಿಸಿ.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	ತೋರಿಸದ ಇತರ ಬದಲಾದ ಸಾಲುಗಳು: {0}.
+AutomationText.AutomationNewStage	ಹೊಸ ಘಟ್ಟ
+AutomationText.AutomationNotRunning	ಯಾವುದೇ ಪ್ರಾಯೋಗಿಕ ರನ್ ನಡೆಯುತ್ತಿಲ್ಲ.
+AutomationText.AutomationStageCannotMove	ಘಟ್ಟವನ್ನು ಇನ್ನೂ ಮುಂದೆ ಸರಿಸಲಾಗುವುದಿಲ್ಲ.
 AutomationText.AutomationStageKeepRules	ಘಟ್ಟದಲ್ಲಿ ಬಳಸಿ
 AutomationText.CssChangeAccepted	ಸ್ವೀಕರಿಸಲಾಗಿದೆ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	ತಿರಸ್ಕರಿಸಲಾಗಿದೆ · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	ಹುಡುಕಿ…
 NavigationText.FindCurrentDocument	ಪ್ರಸ್ತುತ ಡಾಕ್ಯುಮೆಂಟ್
 NavigationText.FindMatchBlockSuffix	 · ಬ್ಲಾಕ್ {0}, ಪಠ್ಯ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	ಉಳಿಸಿದ ಹುಡುಕಾಟಗಳು ಇನ್ನೂ ಇಲ್ಲ.
 NavigationText.FindOptions	ಹುಡುಕಾಟದ ಆಯ್ಕೆಗಳು
 NavigationText.FindOptionsHelp	ಅಕ್ಷರಶಃ ಹೊಂದಿಕೆಯು Unicode ಅಕ್ಷರಗಳನ್ನು ನಿಖರವಾಗಿ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಪೂರ್ಣ ಪದದ ಹುಡುಕಾಟವು Unicode ಅಕ್ಷರಗಳು, ಚಿಹ್ನೆಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಅಂಡರ್‌ಸ್ಕೋರ್ ಅನ್ನು ಪದದ ಅಕ್ಷರಗಳೆಂದು ಪರಿಗಣಿಸುತ್ತದೆ. Regex ಸಂಸ್ಕೃತಿ-ನಿರಪೇಕ್ಷ .NET UTF-16 ಹೊಂದಿಕೆಯನ್ನು ಬಳಸುತ್ತದೆ: ಬಹುಸಾಲಿನ ಆ್ಯಂಕರ್‌ಗಳಿವೆ, ಚುಕ್ಕೆಯು ತಾನಾಗಿ ಹೊಸ ಸಾಲಿಗೆ ಹೊಂದುವುದಿಲ್ಲ, ಸಮಯ ಮಿತಿ {0} ms. ಉಚ್ಚಾರಣಾ ಚಿಹ್ನೆಗಳನ್ನು ತೆಗೆಯುವುದಿಲ್ಲ, ಸಾಮಾನ್ಯೀಕರಣವನ್ನೂ ಮಾಡುವುದಿಲ್ಲ. ಬದಲಾವಣೆಗಳು ದೊಡ್ಡ/ಸಣ್ಣ ಅಕ್ಷರಗಳನ್ನು ಪರಿಗಣಿಸದ ತಮ್ಮದೇ ಉದ್ಧೃತ ಭಾಗದ ಫಿಲ್ಟರ್ ಅನ್ನು ಬಳಸುತ್ತವೆ.
 NavigationText.FindRawResultMode	ಕರಡುಗಳೂ ಸೇರಿದ ಕಚ್ಚಾ ಸೋರ್ಸ್ · ಕೋಡ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ
 NavigationText.FindRawSource	ಕಚ್ಚಾ ಸೋರ್ಸ್
+NavigationText.FindRemoveSavedSearch	ಉಳಿಸಿದ ಹುಡುಕಾಟ ತೆಗೆದುಹಾಕಿ
 NavigationText.FindRenderedResultMode	ಮಾನ್ಯ ಸೋರ್ಸ್‌ಗಳು/ಕರಡುಗಳಿಂದ ರೆಂಡರ್ ಮಾಡಿದ ಪ್ರೂಫಿಂಗ್ ಪಠ್ಯ · ಸಕ್ರಿಯ ಎಡಿಟರ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ (ಕೋಡ್ ಶ್ರೇಣಿಯಲ್ಲಿ ಮಾರ್ಕಪ್ ಇರಬಹುದು)
 NavigationText.FindRenderedText	ರೆಂಡರ್ ಮಾಡಿದ ಪಠ್ಯ
 NavigationText.FindResults	ಹುಡುಕಾಟದ ಫಲಿತಾಂಶಗಳು
 NavigationText.FindResultsStatus	{0} · ಫಲಿತಾಂಶಗಳು: {1}{2} · {3}
 NavigationText.FindRevisionEpub	ಪರಿಷ್ಕರಣೆ EPUB
+NavigationText.FindSaveSearch	ಈ ಹುಡುಕಾಟ ಉಳಿಸಿ
+NavigationText.FindSavedSearches	ಉಳಿಸಿದ ಹುಡುಕಾಟಗಳು
+NavigationText.FindSearchAlreadySaved	ಈ ಹುಡುಕಾಟವನ್ನು ಈಗಾಗಲೇ ಉಳಿಸಲಾಗಿದೆ.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ಸಾಮಾನ್ಯೀಕರಣವಿಲ್ಲ
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · ಬಿಟ್ಟುಬಿಟ್ಟ ಸಂಪನ್ಮೂಲಗಳು: {0}

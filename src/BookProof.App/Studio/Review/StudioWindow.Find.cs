@@ -74,6 +74,8 @@ public sealed partial class StudioWindow
 
         public ( string Title, string Detail ) Describe( TextChange change ) => ChangeDescriptions.SearchLabel( change, Window.Session.Project.Options.Scope );
 
+        public void UpdateCommands( IEnumerable<string> ids ) => Window.UpdateCommandAvailability( ids );
+
         public Task FocusChangesAsync() => Window.FocusToolAsync( WorkspaceDockingState.ChangesPane );
 
         public void SelectChange( TextChange change ) => Window._navigation.Changes.Results.SelectedItem = change;

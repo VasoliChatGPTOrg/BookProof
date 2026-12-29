@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Zrušit zkušební běh
+AutomationText.AutomationChooseStage	Nejprve zvolte fázi plánu.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Nezobrazené další změněné řádky: {0}.
+AutomationText.AutomationNewStage	Nová fáze
+AutomationText.AutomationNotRunning	Neprobíhá žádný zkušební běh.
+AutomationText.AutomationStageCannotMove	Fázi už nelze posunout dál.
 AutomationText.AutomationStageKeepRules	Použít ve fázi
 AutomationText.CssChangeAccepted	Přijato · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Odmítnuto · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Najít…
 NavigationText.FindCurrentDocument	Aktuální dokument
 NavigationText.FindMatchBlockSuffix	 · blok {0}, text {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Zatím nejsou uložena žádná hledání.
 NavigationText.FindOptions	Možnosti hledání
 NavigationText.FindOptionsHelp	Doslovné hledání zachovává přesné znaky Unicode. Volba Celé slovo považuje za znaky slova písmena, diakritická znaménka, číslice Unicode a podtržítko. Regulární výraz používá porovnávání .NET v UTF-16 nezávislé na jazykovém prostředí s víceřádkovými kotvami, bez implicitního jednořádkového režimu tečky a s časovým limitem {0} ms. Diakritika se neodstraňuje a nic se nenormalizuje. Změny používají vlastní filtr úryvků, který nerozlišuje velikost písmen.
 NavigationText.FindRawResultMode	surový zdroj včetně konceptů · otevře Kód
 NavigationText.FindRawSource	Surový zdroj
+NavigationText.FindRemoveSavedSearch	Odebrat uložené hledání
 NavigationText.FindRenderedResultMode	vykreslený text ke korektuře z platných zdrojů a konceptů · otevře aktivní editor (rozsah v Kódu může zahrnovat značkování)
 NavigationText.FindRenderedText	Vykreslený text
 NavigationText.FindResults	Výsledky hledání
 NavigationText.FindResultsStatus	{0} · Výsledky: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Revize EPUB
+NavigationText.FindSaveSearch	Uložit toto hledání
+NavigationText.FindSavedSearches	Uložená hledání
+NavigationText.FindSearchAlreadySaved	Toto hledání už je uloženo.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, bez normalizace
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · přeskočené prostředky: {0}

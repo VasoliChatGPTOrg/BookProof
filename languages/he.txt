@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	ביטול הרצת הניסיון
+AutomationText.AutomationChooseStage	יש לבחור תחילה שלב בתוכנית.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLineRemoved	− ⁨{0}⁩  ⁨{1}⁩
 AutomationText.AutomationLinesNotShown	שורות נוספות שהשתנו ואינן מוצגות: ⁨{0}⁩.
+AutomationText.AutomationNewStage	שלב חדש
+AutomationText.AutomationNotRunning	לא מתבצעת הרצת ניסיון.
+AutomationText.AutomationStageCannotMove	אי אפשר להעביר את השלב רחוק יותר.
 AutomationText.AutomationStageKeepRules	שימוש בשלב
 AutomationText.CssChangeAccepted	התקבל · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
 AutomationText.CssChangeRejected	נדחה · ⁨{0}⁩. ⁨{1}⁩ · ⁨{2}⁩ · ⁨{3}⁩ · ⁨{4}⁩: ⁨{5}⁩ ← ⁨{6}⁩
@@ -1695,15 +1700,20 @@ NavigationText.Find2	חיפוש…
 NavigationText.FindCurrentDocument	המסמך הנוכחי
 NavigationText.FindMatchBlockSuffix	 · בלוק ⁨{0}⁩, טקסט ⁨{1}⁩
 NavigationText.FindMatchLocation	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩:⁨{3}⁩ · ⁨{4}⁩
+NavigationText.FindNoSavedSearches	עדיין אין חיפושים שמורים.
 NavigationText.FindOptions	אפשרויות חיפוש
 NavigationText.FindOptionsHelp	התאמה מילולית שומרת על תווי Unicode מדויקים. "מילה שלמה" מחשיבה כתווי מילה אותיות, סימנים ומספרים של Unicode וקו תחתון. ביטוי רגולרי משתמש בהתאמת UTF-16 של .NET שאינה תלויה בתרבות, עם עוגנים מרובי שורות, ללא נקודה חד-שורתית משתמעת ועם מגבלת זמן של ⁨{0}⁩ אלפיות שנייה. לא מתבצעים הסרת סימנים דיאקריטיים או נרמול. "שינויים" משתמש במסנן קטעים משלו, שאינו תלוי רישיות.
 NavigationText.FindRawResultMode	קוד מקור גולמי כולל טיוטות · נפתח בתצוגת הקוד
 NavigationText.FindRawSource	קוד מקור גולמי
+NavigationText.FindRemoveSavedSearch	הסרת החיפוש השמור
 NavigationText.FindRenderedResultMode	טקסט מעובד להגהה מקוד מקור וטיוטות תקינים · נפתח בעורך הפעיל (הטווח בקוד עשוי לכלול סימון)
 NavigationText.FindRenderedText	טקסט מעובד
 NavigationText.FindResults	תוצאות חיפוש
 NavigationText.FindResultsStatus	⁨{0}⁩ · ⁨{1}⁩תוצאות: ⁨{2}⁩ · ⁨{3}⁩
 NavigationText.FindRevisionEpub	EPUB מתוקן
+NavigationText.FindSaveSearch	שמירת החיפוש הזה
+NavigationText.FindSavedSearches	חיפושים שמורים
+NavigationText.FindSearchAlreadySaved	החיפוש הזה כבר שמור.
 NavigationText.FindSettingsDescription	⁨{0}⁩ · ⁨{1}⁩ · ⁨{2}⁩ · Unicode, ללא נרמול
 NavigationText.FindSettingsSuffix	 · ⁨{0}⁩
 NavigationText.FindSkippedSuffix	 · משאבים שדולגו: ⁨{0}⁩

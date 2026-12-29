@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Proefrun annuleren
+AutomationText.AutomationChooseStage	Kies eerst een fase van het plan.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Niet weergegeven gewijzigde regels: {0}.
+AutomationText.AutomationNewStage	Nieuwe fase
+AutomationText.AutomationNotRunning	Er wordt geen proefrun uitgevoerd.
+AutomationText.AutomationStageCannotMove	De fase kan niet verder worden verplaatst.
 AutomationText.AutomationStageKeepRules	In fase gebruiken
 AutomationText.CssChangeAccepted	Geaccepteerd · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Afgewezen · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Zoeken…
 NavigationText.FindCurrentDocument	Huidig document
 NavigationText.FindMatchBlockSuffix	 · blok {0}, tekst {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Er zijn nog geen opgeslagen zoekopdrachten.
 NavigationText.FindOptions	Zoekopties
 NavigationText.FindOptionsHelp	Letterlijk zoeken houdt exact rekening met Unicode-tekens. Bij Heel woord gelden Unicode-letters, diakritische tekens, cijfers en het onderstrepingsteken als woordtekens. Regex gebruikt cultuuronafhankelijke .NET-vergelijking van UTF-16 met ankers per regel, zonder dat een punt vanzelf regeleinden omvat, en met een time-out van {0} ms. Accenten worden niet verwijderd en er wordt niet genormaliseerd. Wijzigingen gebruikt een eigen fragmentfilter dat niet hoofdlettergevoelig is.
 NavigationText.FindRawResultMode	onbewerkte bron met concepten · opent Code
 NavigationText.FindRawSource	Onbewerkte bron
+NavigationText.FindRemoveSavedSearch	Opgeslagen zoekopdracht verwijderen
 NavigationText.FindRenderedResultMode	weergegeven tekst voor taalcontrole uit geldige bronnen/concepten · opent de actieve editor (het bereik in Code kan opmaakcode bevatten)
 NavigationText.FindRenderedText	Weergegeven tekst
 NavigationText.FindResults	Zoekresultaten
 NavigationText.FindResultsStatus	{0} · {1}resultaten: {2} · {3}
 NavigationText.FindRevisionEpub	Revisie-EPUB
+NavigationText.FindSaveSearch	Deze zoekopdracht opslaan
+NavigationText.FindSavedSearches	Opgeslagen zoekopdrachten
+NavigationText.FindSearchAlreadySaved	Deze zoekopdracht is al opgeslagen.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, geen normalisatie
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · overgeslagen boekbestanden: {0}

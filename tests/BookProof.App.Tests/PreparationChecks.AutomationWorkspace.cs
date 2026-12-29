@@ -296,6 +296,58 @@ public sealed partial class PreparationChecks
         static string[] Rows( ListBox list ) => [ .. list.Items.OfType<ViewChoice<int>>().Select( row => row.Caption ) ];
     }
 
+    // #709. V18 puts a new rule, its order and its removal on the Automation page. The page, the panel and the palette run the same
+    // commands on the stage chosen in the panel, so they are refused for the same reason and never touch the book.
+    [ AvaloniaFact( DisplayName = "The Automation page edits the plan's stages with the commands of the panel" ) ]
+    public void AutomationStageCommandsOnTheRibbon()
+    {
+        var studio = OpenRevisionSource( AutomationSource );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "workspace-automation" );
+        Settle( studio );
+        Assert.Equal( AutomationText.AutomationPlanEmpty, studio.CommandUnavailable( "automation-edit" ) );
+        Assert.Equal( AutomationText.AutomationNotRunning, studio.CommandUnavailable( "automation-cancel" ) );
+        AddAutomationTextStage( studio, "Alpha", "Gamma" );
+        AddAutomationTextStage( studio, "Beta", "Delta" );
+        var stages = Find<ListBox>( studio, "StudioAutomationStages" );
+
+        stages.SelectedIndex = - 1;
+        Assert.Equal( AutomationText.AutomationChooseStage, studio.CommandUnavailable( "automation-remove" ) );
+        stages.SelectedIndex = 1;
+        Assert.Equal( AutomationText.AutomationStageCannotMove, studio.CommandUnavailable( "automation-move-down" ) );
+        CheckPlacements( "automation-move-down", false );
+        CheckPlacements( "automation-move-up", true );
+
+        Execute( studio, "automation-move-up" );
+        Assert.Equal( [ "Beta", "Alpha" ], Patterns() );
+        Assert.Equal( 0, stages.SelectedIndex );
+        CheckPlacements( "automation-move-up", false );
+        CheckPlacements( "automation-move-down", true );
+        Execute( studio, "automation-toggle" );
+        Assert.False( studio.AutomationPlan.Stages[ 0 ].Enabled );
+        Execute( studio, "automation-remove" );
+        Assert.Equal( [ "Alpha" ], Patterns() );
+
+        var editing = studio.ExecuteAsync( "automation-edit" );
+        WaitForUi( () => ViewWindows<TransformRulesDialog>( studio ).Any() );
+        ViewWindows<TransformRulesDialog>( studio ).Single().Close();
+        Pump( editing );
+        Assert.Equal( [ "Alpha" ], Patterns() );
+        Assert.True( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "Editing the plan changed the book" );
+        studio.CloseTestSession();
+        return;
+
+        string[] Patterns() => [ .. studio.AutomationPlan.Stages.Select( stage => stage.TextRules!.Rules.Single().Pattern ) ];
+
+        // One button is on the ribbon and one is in the panel.
+        void CheckPlacements( string command, bool enabled )
+        {
+            var buttons = studio.Commands[ command ].OfType<Button>().ToArray();
+            Assert.Equal( 2, buttons.Length );
+            Assert.All( buttons, button => Assert.Equal( enabled, button.IsEnabled ) );
+        }
+    }
+
     // Issues #598 (structural operations as stages; per-stage editors) and #601 (scoped automation of the move): Add move stage
     // opens the move editor in stage mode, whose Use in stage keeps the move without applying it; the plan's dry run moves the
     // elements and Apply writes them as one undoable step.

@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Deneme çalıştırmasını iptal et
+AutomationText.AutomationChooseStage	Önce planın bir aşamasını seçin.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Değişen {0} satır daha gösterilmiyor.
+AutomationText.AutomationNewStage	Yeni aşama
+AutomationText.AutomationNotRunning	Süren bir deneme çalıştırması yok.
+AutomationText.AutomationStageCannotMove	Aşama daha fazla taşınamaz.
 AutomationText.AutomationStageKeepRules	Aşamada kullan
 AutomationText.CssChangeAccepted	Kabul edildi · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Reddedildi · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Bul…
 NavigationText.FindCurrentDocument	Mevcut belge
 NavigationText.FindMatchBlockSuffix	 · blok {0}, metin {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Henüz kaydedilmiş arama yok.
 NavigationText.FindOptions	Bulma seçenekleri
 NavigationText.FindOptionsHelp	Birebir eşleştirme Unicode karakterlerini tam olarak korur. Tam sözcük; Unicode harflerini, işaretlerini, sayılarını ve alt çizgiyi sözcük karakteri sayar. Düzenli ifade; çok satırlı çapalarla, örtük tek satır noktası olmadan ve {0} ms zaman aşımıyla, kültürden bağımsız .NET UTF-16 eşleştirmesi kullanır. Harf işaretleri atılmaz, normalleştirme yapılmaz. Değişiklikler, büyük/küçük harfe duyarsız kendi alıntı filtresini kullanır.
 NavigationText.FindRawResultMode	taslaklar dahil ham kaynak · Kod’u açar
 NavigationText.FindRawSource	Ham kaynak
+NavigationText.FindRemoveSavedSearch	Kaydedilmiş aramayı kaldır
 NavigationText.FindRenderedResultMode	geçerli kaynaklardan/taslaklardan görüntülenen denetim metni · etkin düzenleyiciyi açar (Kod aralığı işaretleme içerebilir)
 NavigationText.FindRenderedText	Görüntülenen metin
 NavigationText.FindResults	Arama sonuçları
 NavigationText.FindResultsStatus	{0} · {1}{2} sonuç · {3}
 NavigationText.FindRevisionEpub	Revizyon EPUB’u
+NavigationText.FindSaveSearch	Bu aramayı kaydet
+NavigationText.FindSavedSearches	Kaydedilmiş aramalar
+NavigationText.FindSearchAlreadySaved	Bu arama zaten kaydedilmiş.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, normalleştirme yok
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · {0} dosya atlandı

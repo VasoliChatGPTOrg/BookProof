@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Скасувати пробний запуск
+AutomationText.AutomationChooseStage	Спершу виберіть етап плану.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Не показано змінених рядків: {0}.
+AutomationText.AutomationNewStage	Новий етап
+AutomationText.AutomationNotRunning	Пробний запуск не виконується.
+AutomationText.AutomationStageCannotMove	Етап не можна перемістити далі.
 AutomationText.AutomationStageKeepRules	Використати в етапі
 AutomationText.CssChangeAccepted	Прийнято · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Відхилено · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Знайти…
 NavigationText.FindCurrentDocument	Поточний документ
 NavigationText.FindMatchBlockSuffix	 · блок {0}, текст {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Збережених пошуків ще немає.
 NavigationText.FindOptions	Параметри пошуку
 NavigationText.FindOptionsHelp	Буквальний пошук зважає на точні символи Unicode. Для цілих слів символами слова вважаються літери, діакритичні знаки, цифри та підкреслення Unicode. Регулярні вирази використовують незалежне від мови зіставлення .NET у UTF-16 з багаторядковими прив’язками; крапка не охоплює розриву рядка, а час очікування становить {0} мс. Діакритика не вилучається, нормалізація не виконується. «Зміни» мають власний фільтр уривків без урахування регістру.
 NavigationText.FindRawResultMode	вихідний код із чернетками · відкриває Код
 NavigationText.FindRawSource	Вихідний код
+NavigationText.FindRemoveSavedSearch	Вилучити збережений пошук
 NavigationText.FindRenderedResultMode	відтворений текст із коректних джерел і чернеток · відкриває активний редактор (діапазон у Коді може містити розмітку)
 NavigationText.FindRenderedText	Відтворений текст
 NavigationText.FindResults	Результати пошуку
 NavigationText.FindResultsStatus	{0} · результатів: {1}{2} · {3}
 NavigationText.FindRevisionEpub	EPUB редакції
+NavigationText.FindSaveSearch	Зберегти цей пошук
+NavigationText.FindSavedSearches	Збережені пошуки
+NavigationText.FindSearchAlreadySaved	Цей пошук уже збережено.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, без нормалізації
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · пропущено ресурсів: {0}

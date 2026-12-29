@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	ట్రయల్ రన్ రద్దుచేయి
+AutomationText.AutomationChooseStage	ముందుగా ప్లాన్‌లో ఒక దశను ఎంచుకోండి.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	ఇక్కడ చూపని మారిన పంక్తులు: {0}.
+AutomationText.AutomationNewStage	కొత్త దశ
+AutomationText.AutomationNotRunning	ట్రయల్ రన్ ఏదీ అమలవడం లేదు.
+AutomationText.AutomationStageCannotMove	దశను ఇంకా ముందుకు జరపడం సాధ్యం కాదు.
 AutomationText.AutomationStageKeepRules	దశలో ఉపయోగించు
 AutomationText.CssChangeAccepted	ఆమోదించినది · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	తిరస్కరించినది · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	కనుగొను…
 NavigationText.FindCurrentDocument	ప్రస్తుత పత్రం
 NavigationText.FindMatchBlockSuffix	 · బ్లాక్ {0}, టెక్స్ట్ {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	సేవ్ చేసిన శోధనలు ఇంకా లేవు.
 NavigationText.FindOptions	కనుగొనే ఐచ్ఛికాలు
 NavigationText.FindOptionsHelp	యథాతథ సరిపోలికలో Unicode అక్షరాలు ఖచ్చితంగా ఉన్నవి ఉన్నట్లే సరిపోలాలి. పూర్తి పదం Unicode అక్షరాలు, గుర్తులు, సంఖ్యలు, అండర్‌స్కోర్‌ను పద అక్షరాలుగా పరిగణిస్తుంది. రెగెక్స్ భాషా సెట్టింగ్‌లతో సంబంధం లేని .NET UTF-16 సరిపోలికను ఉపయోగిస్తుంది; యాంకర్‌లు ప్రతి పంక్తికీ వర్తిస్తాయి, చుక్క పంక్తి ముగింపుతో సరిపోలదు, సమయ పరిమితి {0} ms. యాక్సెంట్‌ల తొలగింపు గానీ సాధారణీకరణ గానీ జరగదు. మార్పులలో వెతకడానికి వేరే ఫిల్టర్ ఉంది, అది మార్పుల టెక్స్ట్ భాగాలలో పెద్ద, చిన్న అక్షరాల తేడాను పట్టించుకోదు.
 NavigationText.FindRawResultMode	డ్రాఫ్ట్‌లతో సహా ముడి మూలం · కోడ్‌లో తెరుచుకుంటుంది
 NavigationText.FindRawSource	ముడి మూలం
+NavigationText.FindRemoveSavedSearch	సేవ్ చేసిన శోధనను తీసివేయి
 NavigationText.FindRenderedResultMode	చెల్లుబాటయ్యే మూలాలు/డ్రాఫ్ట్‌ల నుండి రెండర్ చేసిన ప్రూఫ్‌రీడింగ్ టెక్స్ట్ · సక్రియ ఎడిటర్‌లో తెరుచుకుంటుంది (కోడ్ పరిధిలో మార్కప్ ఉండవచ్చు)
 NavigationText.FindRenderedText	రెండర్ చేసిన టెక్స్ట్
 NavigationText.FindResults	కనుగొన్న ఫలితాలు
 NavigationText.FindResultsStatus	{0} · ఫలితాలు: {1}{2} · {3}
 NavigationText.FindRevisionEpub	సవరణ ప్రతి EPUB
+NavigationText.FindSaveSearch	ఈ శోధనను సేవ్ చేయి
+NavigationText.FindSavedSearches	సేవ్ చేసిన శోధనలు
+NavigationText.FindSearchAlreadySaved	ఈ శోధన ఇప్పటికే సేవ్ అయింది.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, సాధారణీకరణ లేదు
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · దాటవేసిన వనరులు: {0}

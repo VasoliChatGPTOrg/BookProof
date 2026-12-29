@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Soke gwajin
+AutomationText.AutomationChooseStage	Da farko zaɓi matakin shirin.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Ba a nuna ƙarin layukan da suka canza ba: {0}.
+AutomationText.AutomationNewStage	Sabon mataki
+AutomationText.AutomationNotRunning	Babu gwajin da ake gudanarwa.
+AutomationText.AutomationStageCannotMove	Ba za a iya ƙara matsar da matakin ba.
 AutomationText.AutomationStageKeepRules	Yi amfani a mataki
 AutomationText.CssChangeAccepted	An karɓa · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	An ƙi · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Nemo…
 NavigationText.FindCurrentDocument	Takarda ta yanzu
 NavigationText.FindMatchBlockSuffix	 · yanki {0}, rubutu {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Babu binciken da aka ajiye tukuna.
 NavigationText.FindOptions	Zaɓuɓɓukan nema
 NavigationText.FindOptionsHelp	Dacewa ta zahiri tana kiyaye ainihin haruffan Unicode. Cikakkiyar kalma tana ɗaukar haruffa, alamomi, lambobi na Unicode da alamar _ a matsayin haruffan kalma. Regex yana amfani da dacewar .NET UTF-16 da ba ta dogara da alʼada ba, tare da angar layuka da yawa, ba tare da ɗigon da ke ketare layi ba, da iyakar lokaci ta ms {0}. Ba a cire alamomin haruffa ko daidaita su. Canje-canje yana amfani da matatarsa ta tsakure wadda ba ta bambanta manya da ƙananan haruffa.
 NavigationText.FindRawResultMode	ɗanyen tushe har da daftarori · yana buɗe Kod
 NavigationText.FindRawSource	Ɗanyen tushe
+NavigationText.FindRemoveSavedSearch	Cire binciken da aka ajiye
 NavigationText.FindRenderedResultMode	rubutun da aka nuna don duba rubutu daga ingantattun tushe/daftarori · yana buɗe edita mai aiki (kewayon Kod na iya haɗawa da tambura)
 NavigationText.FindRenderedText	Rubutun da aka nuna
 NavigationText.FindResults	Sakamakon nema
 NavigationText.FindResultsStatus	{0} · {1}{2} (sakamako) · {3}
 NavigationText.FindRevisionEpub	EPUB na Gyararre
+NavigationText.FindSaveSearch	Ajiye wannan binciken
+NavigationText.FindSavedSearches	Binciken da aka ajiye
+NavigationText.FindSearchAlreadySaved	An riga an ajiye wannan binciken.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, ba tare da daidaitawa ba
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · fayilolin da aka tsallake: {0}

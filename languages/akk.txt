@@ -1,7 +1,12 @@
+AutomationText.AutomationCancelRun	Šūluk tāmarti ezib
+AutomationText.AutomationChooseStage	Maḫrû kibsa ša gišḫurri usuq.
 AutomationText.AutomationKindHtml	HTML
 AutomationText.AutomationLineAdded	+ {0}  {1}
 AutomationText.AutomationLineRemoved	− {0}  {1}
 AutomationText.AutomationLinesNotShown	Šumū nukkurūtu ša lā kullumū: {0}.
+AutomationText.AutomationNewStage	Kibsu eššu
+AutomationText.AutomationNotRunning	Šūluk tāmarti ul illak.
+AutomationText.AutomationStageCannotMove	Kibsu eli annî ul illak.
 AutomationText.AutomationStageKeepRules	Ina kibsi šūluku
 AutomationText.CssChangeAccepted	Magrat · {0}. {1} · {2} · {3} · {4}: {5} → {6}
 AutomationText.CssChangeRejected	Sakpat · {0}. {1} · {2} · {3} · {4}: {5} → {6}
@@ -1695,15 +1700,20 @@ NavigationText.Find2	Atû…
 NavigationText.FindCurrentDocument	Ṭuppu ša inanna
 NavigationText.FindMatchBlockSuffix	 · libittu {0}, šiṭru {1}
 NavigationText.FindMatchLocation	{0} · {1} · {2}:{3} · {4}
+NavigationText.FindNoSavedSearches	Atû naṣru adīni ul ibašši.
 NavigationText.FindOptions	Nisqū ša atê
 NavigationText.FindOptionsHelp	Šiṭru kīma šaṭru miḫṣāti Unicode kīma ibaššâ isanniq. Amatu šalimtu miḫṣāti, šimāti, mīnī u pirkī šaplûti ša Unicode kīma miḫṣāt amati imannu. Regex ina paraṣ .NET UTF-16 balu lišāni isanniq: rēš u qīt kal šumī uttû, tikpu šuma ul ettiq, adānšu {0} ms. Šimāt miḫṣāti ul innassaḫā, mitḫurtu ul iššakkan. Nukkurātu nappīt nisḫī ša ramānišina īšâ, ša miḫṣāti rabbâti ul isanniqu.
 NavigationText.FindRawResultMode	išdu kīma šaṭru itti liginnī · Santakka ipette
 NavigationText.FindRawSource	Išdu kīma šaṭru
+NavigationText.FindRemoveSavedSearch	Nasāḫ atê naṣri
 NavigationText.FindRenderedResultMode	šiṭru kullumu ana piqitti ištu išdī/liginnī šalmūti · mutaqqina ša illaku ipette (mišiḫti Santakki minde kunukkī ukâl)
 NavigationText.FindRenderedText	Šiṭru kullumu
 NavigationText.FindResults	Tēlīt atê
 NavigationText.FindResultsStatus	{0} · atâtu: {1}{2} · {3}
 NavigationText.FindRevisionEpub	Gabarû EPUB
+NavigationText.FindSaveSearch	Naṣār atê annî
+NavigationText.FindSavedSearches	Tēʾâtu naṣrātu
+NavigationText.FindSearchAlreadySaved	Atû annû naṣir.
 NavigationText.FindSettingsDescription	{0} · {1} · {2} · Unicode, balu mitḫurti
 NavigationText.FindSettingsSuffix	 · {0}
 NavigationText.FindSkippedSuffix	 · būšū ezbūtu: {0}
