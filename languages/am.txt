@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	የርዕሰ ጉዳይ መግቻ
 RichContentText.RibbonAutoIncrementPrintedPage	የታተመ ገጽ ቁጥርን በራስ-ሰር ጨምር
 RichContentText.RibbonUsePdfPageForMarker	የPDF ገጽን ለምልክት ተጠቀም
 ShellText.ActiveSourceZoom	በሥራ ላይ ያለውን ምንጭ ማጉላት
+ShellText.Assistant	ረዳት
+ShellText.AssistantActivity	የAI እንቅስቃሴ
+ShellText.AssistantConnect	AI አገናኝ
+ShellText.AssistantNotAvailable	ይህ ስሪት የAI ረዳት የለውም። ከመጻሕፍትዎ ምንም አይላክም።
+ShellText.AssistantPermissions	የAI ፈቃዶች
 ShellText.BookContentIsProcessedLocally	የመጽሐፉ ይዘት የሚሠራበት በዚህ መሣሪያ ላይ ነው
 ShellText.ComputedPreview	የተሰላ ቅድመ እይታ
 ShellText.CssCascade	የቅጥ ቅደም ተከተል

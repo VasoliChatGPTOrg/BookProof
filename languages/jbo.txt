@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	pagbu sepli
 RichContentText.RibbonAutoIncrementPrintedPage	zmiku zengau lo papri namcu
 RichContentText.RibbonUsePdfPageForMarker	pilno lo papri pe la'o gy. PDF .gy. lo sinxa
 ShellText.ActiveSourceZoom	jvinu nilbra be lo cabna krasi
+ShellText.Assistant	rutni menli
+ShellText.AssistantActivity	se zukte be le rutni menli
+ShellText.AssistantConnect	jongau le rutni menli
+ShellText.AssistantNotAvailable	no rutni menli cu nenri lo vi samselpla .i no da pe lo do cukta cu se benji
+ShellText.AssistantPermissions	se curmi be le rutni menli
 ShellText.BookContentIsProcessedLocally	lo se vasru be lo cukta cu se gunka ne'i lo vi skami
 ShellText.ComputedPreview	se kanji purja'o
 ShellText.CssCascade	javni porsi

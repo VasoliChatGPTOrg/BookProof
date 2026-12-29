@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Tematikus törés
 RichContentText.RibbonAutoIncrementPrintedPage	Nyomtatott oldalszám automatikus növelése
 RichContentText.RibbonUsePdfPageForMarker	PDF-oldal használata jelölőhöz
 ShellText.ActiveSourceZoom	Aktív forrás nagyítása
+ShellText.Assistant	Asszisztens
+ShellText.AssistantActivity	MI-tevékenység
+ShellText.AssistantConnect	MI csatlakoztatása
+ShellText.AssistantNotAvailable	Ebben a verzióban nincs MI-asszisztens. A könyveiből semmi sem kerül elküldésre.
+ShellText.AssistantPermissions	MI-engedélyek
 ShellText.BookContentIsProcessedLocally	A könyv tartalmának feldolgozása helyben történik
 ShellText.ComputedPreview	Számított előnézet
 ShellText.CssCascade	Kaszkád

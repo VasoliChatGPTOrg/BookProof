@@ -4295,6 +4295,11 @@ RichContentText.RibbonThematicBreak	Corte temático
 RichContentText.RibbonAutoIncrementPrintedPage	Autoincrementar página impresa
 RichContentText.RibbonUsePdfPageForMarker	Usar página del PDF para la marca
 ShellText.ActiveSourceZoom	Zoom del origen activo
+ShellText.Assistant	Asistente
+ShellText.AssistantActivity	Actividad de IA
+ShellText.AssistantConnect	Conectar IA
+ShellText.AssistantNotAvailable	Esta versión no incluye un asistente de IA. No se envía nada de sus libros.
+ShellText.AssistantPermissions	Permisos de IA
 ShellText.BookContentIsProcessedLocally	El contenido del libro se procesa localmente
 ShellText.ComputedPreview	Vista previa calculada
 ShellText.CssCascade	Cascada
