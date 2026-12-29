@@ -4296,6 +4296,11 @@ RichContentText.RibbonThematicBreak	Tema disigo
 RichContentText.RibbonAutoIncrementPrintedPage	Aŭtomate altigi presitan paĝon
 RichContentText.RibbonUsePdfPageForMarker	Uzi PDF-paĝon por markilo
 ShellText.ActiveSourceZoom	Zomo de aktiva fonto
+ShellText.Assistant	Asistanto
+ShellText.AssistantActivity	Agado de AI
+ShellText.AssistantConnect	Konekti AI
+ShellText.AssistantNotAvailable	Ĉi tiu versio ne havas AI-asistanton. Nenio el viaj libroj estas sendata.
+ShellText.AssistantPermissions	Permesoj de AI
 ShellText.BookContentIsProcessedLocally	La enhavo de la libro estas traktata loke
 ShellText.ComputedPreview	Kalkulita antaŭrigardo
 ShellText.CssCascade	Kaskado

@@ -4296,6 +4296,11 @@ RichContentText.RibbonThematicBreak	Tematisk brytning
 RichContentText.RibbonAutoIncrementPrintedPage	Räkna upp tryckt sida automatiskt
 RichContentText.RibbonUsePdfPageForMarker	Använd PDF-sida för märke
 ShellText.ActiveSourceZoom	Den aktiva källans zoom
+ShellText.Assistant	Assistent
+ShellText.AssistantActivity	AI-aktivitet
+ShellText.AssistantConnect	Anslut AI
+ShellText.AssistantNotAvailable	Den här versionen har ingen AI-assistent. Inget från dina böcker skickas.
+ShellText.AssistantPermissions	AI-behörigheter
 ShellText.BookContentIsProcessedLocally	Bokens innehåll bearbetas lokalt
 ShellText.ComputedPreview	Beräknad förhandsgranskning
 ShellText.CssCascade	Kaskad
