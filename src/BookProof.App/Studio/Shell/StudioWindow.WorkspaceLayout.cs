@@ -183,6 +183,7 @@ public sealed partial class StudioWindow
         RegisterAppearanceCommands();
         RegisterLayoutCommands();
         RegisterCustomWorkspaces();
+        AssistantCommands.Register( _commandRouter );
         RegisterReferenceSources();
         RegisterDocumentTabCommands();
         RegisterPanelCommands();

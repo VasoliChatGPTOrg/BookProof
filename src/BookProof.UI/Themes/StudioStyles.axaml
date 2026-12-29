@@ -405,9 +405,6 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
-  <Style Selector="Grid.studio-ribbon-content Button.studio-command:disabled /template/ ContentPresenter, Button.studio-icon-command:disabled /template/ ContentPresenter, ToggleButton.studio-command:disabled /template/ ContentPresenter">
-    <Setter Property="Background" Value="Transparent" />
-  </Style>
   <Style Selector="ToggleButton.studio-command /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
@@ -523,7 +520,7 @@
             <Grid RowDefinitions="*,3">
               <Grid ColumnDefinitions="*,Auto">
                 <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Width="24" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False" />
+                <Button Name="CloseDocumentButton" Grid.Column="1" Content="×" Background="Transparent" Width="24" Height="26" MinHeight="26" Padding="2" Margin="0,0,4,0" VerticalAlignment="Center" IsVisible="False" />
               </Grid>
               <Border Name="SelectionLine" Grid.Row="1" Background="{DynamicResource Studio.Accent}" IsVisible="False" />
             </Grid>

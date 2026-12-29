@@ -4296,6 +4296,11 @@ RichContentText.RibbonThematicBreak	Θεματικός διαχωρισμός
 RichContentText.RibbonAutoIncrementPrintedPage	Αυτόματη αύξηση έντυπης σελίδας
 RichContentText.RibbonUsePdfPageForMarker	Χρήση σελίδας PDF για σήμανση
 ShellText.ActiveSourceZoom	Ζουμ ενεργής πηγής
+ShellText.Assistant	Βοηθός
+ShellText.AssistantActivity	Δραστηριότητα ΤΝ
+ShellText.AssistantConnect	Σύνδεση ΤΝ
+ShellText.AssistantNotAvailable	Αυτή η έκδοση δεν έχει βοηθό ΤΝ. Τίποτα από τα βιβλία σας δεν αποστέλλεται.
+ShellText.AssistantPermissions	Δικαιώματα ΤΝ
 ShellText.BookContentIsProcessedLocally	Η επεξεργασία του περιεχομένου του βιβλίου γίνεται τοπικά
 ShellText.ComputedPreview	Προεπισκόπηση υπολογισμένου στυλ
 ShellText.CssCascade	Διαδοχή
