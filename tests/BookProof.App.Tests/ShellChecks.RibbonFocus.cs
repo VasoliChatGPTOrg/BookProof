@@ -54,6 +54,10 @@ public sealed partial class ShellChecks
                     faults.Add( $"{tab}: {name} has no accessible name" );
                 }
 
+                if ( !control.IsEffectivelyEnabled && control is ComboBox or TextBox or NumericUpDown )
+                {
+                    faults.AddRange( OwnSurfaces( control ).Select( color => $"{tab}: {name} is unavailable and filled with {color}" ) );
+                }
                 if ( control.Tag is not string id || !studio.HandlesCommand( id ) )
                     continue;
                 if ( control.IsEffectivelyEnabled )
@@ -106,6 +110,13 @@ public sealed partial class ShellChecks
             }
             return stops;
         }
+
+        // A field that cannot be used looks like the fields beside it, as in V18; the gray box of the base theme read as a pressed button.
+        IEnumerable<Color> OwnSurfaces( Control field ) => field.GetVisualDescendants()
+            .OfType<Border>()
+            .Where( part => part is { IsEffectivelyVisible: true, Background: ISolidColorBrush { Color.A: > 0 } } )
+            .Select( part => ( ( ISolidColorBrush ) part.Background! ).Color )
+            .Except( new[] { "ComboBoxBackground", "TextControlBackground" }.Select( key => ( ( ISolidColorBrush ) studio.FindResource( studio.ActualThemeVariant, key )! ).Color ) );
 
         // The parts of a field, such as the arrows of a number, belong to the field that holds them.
         static IEnumerable<Control> Commands( RibbonStrip page ) => page.GetVisualDescendants()
