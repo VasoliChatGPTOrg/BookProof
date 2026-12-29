@@ -4296,6 +4296,11 @@ RichContentText.RibbonThematicBreak	linja lape
 RichContentText.RibbonAutoIncrementPrintedPage	nanpa lipu li kama suli tan ilo
 RichContentText.RibbonUsePdfPageForMarker	kepeken lipu lili “PDF” tawa open ni
 ShellText.ActiveSourceZoom	suli lukin pi toki ilo ni
+ShellText.Assistant	jan pona
+ShellText.AssistantActivity	pali pi ilo sona
+ShellText.AssistantConnect	o kama wan e ilo sona
+ShellText.AssistantNotAvailable	ilo sona li lon ala ilo ni. ala li tawa tan lipu sina.
+ShellText.AssistantPermissions	ken pi ilo sona
 ShellText.BookContentIsProcessedLocally	pali pi lipu suli li lon ilo sina
 ShellText.ComputedPreview	lukin lili pi nasin pini
 ShellText.CssCascade	nasin anpa

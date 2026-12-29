@@ -4296,6 +4296,11 @@ RichContentText.RibbonThematicBreak	கருப்பொருள் முற�
 RichContentText.RibbonAutoIncrementPrintedPage	அச்சுப் பக்க எண்ணைத் தானாக உயர்த்து
 RichContentText.RibbonUsePdfPageForMarker	குறிக்கு PDF பக்கத்தைப் பயன்படுத்து
 ShellText.ActiveSourceZoom	செயலில் உள்ள மூலத்தின் ஜூம்
+ShellText.Assistant	உதவியாளர்
+ShellText.AssistantActivity	AI செயல்பாடு
+ShellText.AssistantConnect	AI-ஐ இணை
+ShellText.AssistantNotAvailable	இந்தப் பதிப்பில் AI உதவியாளர் இல்லை. உங்கள் புத்தகங்களிலிருந்து எதுவும் அனுப்பப்படாது.
+ShellText.AssistantPermissions	AI அனுமதிகள்
 ShellText.BookContentIsProcessedLocally	நூலின் உள்ளடக்கம் சாதனத்திலேயே செயலாக்கப்படுகிறது
 ShellText.ComputedPreview	கணக்கிட்ட முன்னோட்டம்
 ShellText.CssCascade	அடுக்குமுறை

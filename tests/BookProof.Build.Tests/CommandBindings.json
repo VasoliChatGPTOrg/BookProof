@@ -203,6 +203,7 @@
     "RegisterPanelCommands -> PanelToggles.Register(_commandRouter)",
     "RegisterPanelCommands -> layout.Register(_commandRouter)",
     "RegisterWorkspaceActivation -> StudioWorkspaces.Register(_commandRouter)",
+    "RegisterWorkspaceCommands -> AssistantCommands.Register(_commandRouter)",
     "RegisterWorkspaceCommands -> RegisterAppearanceCommands()",
     "RegisterWorkspaceCommands -> RegisterCustomWorkspaces()",
     "RegisterWorkspaceCommands -> RegisterDocumentTabCommands()",
@@ -211,6 +212,7 @@
     "RegisterWorkspaceCommands -> RegisterReferenceSources()"
   ],
   "src/BookProof.App/Studio/Shell/Workspaces/StudioWindow.CustomWorkspaces.cs": [
+    "RegisterCustomWorkspaces -> LayoutPicker.Register(_commandRouter)",
     "RegisterCustomWorkspaces -> WorkspaceManagementMenu.RegisterWorkspaces(_commandRouter)",
     "RegisterCustomWorkspaces -> _commandRouter.RegisterPrefix(CustomWorkspacePrefix)",
     "RegisterCustomWorkspaces -> foreach template in _runtime.WorkspaceTemplates _commandRouter.Register(TemplatePrefix + template.Id)"
@@ -708,6 +710,9 @@
     "Register -> router.Register(MarkerCommands.ScanPage)",
     "Register -> router.Register(id)"
   ],
+  "src/BookProof.Ribbon/Workspaces/WorkspaceLayoutPicker.cs": [
+    "Register -> router.Register(ChooseCommand)"
+  ],
   "src/BookProof.Shell/Dialogs/History/HistoryCommand.cs": [
     "Register -> router.Register(Command)"
   ],
@@ -832,6 +837,10 @@
     "Register -> foreach theme in StudioThemes.Choices router.Register(theme.Command)",
     "Register -> router.Register(InterfaceLanguages)",
     "Register -> router.Register(Paper)"
+  ],
+  "src/BookProof.Shell/Routing/AssistantCommands.cs": [
+    "Register -> foreach command in Definitions router.Register(command.Id)",
+    "Register -> router.RegisterGroup(lambda)"
   ],
   "src/BookProof.Shell/Routing/WorkspaceManagementMenu.cs": [
     "RegisterLayouts -> router.Register(ManageLayoutsCommand)",

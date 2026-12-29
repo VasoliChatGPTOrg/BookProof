@@ -6,6 +6,7 @@ using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Workspaces;
 using Vipl.BookProof.Shell;
 using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.Synchronization.Localization;
@@ -223,7 +224,9 @@ internal static class StudioCommandCatalog
         .. Groups.Entries( BookNavigationCommands.BookPanel, ShellText.Panels ),
         .. Groups.Entries( BookNavigationCommands.NotesPanel, RibbonText.RibbonReferences ),
         .. Groups.Entries( DocumentTabCommands.Pinning, ShellText.Workspace ),
+        new( WorkspaceLayoutPicker.ChooseCommand, RibbonText.Workspaces, ShellText.Workspace, Icon: "layout" ),
         .. WorkspaceManagementMenu.Definitions( ShellText.Workspace ),
+        .. Groups.Entries( AssistantCommands.Definitions, ShellText.Assistant ),
         .. Groups.PanelActions,
         .. Groups.Entries( PdfCommands.Pages, UiText.PDF ),
         .. Groups.Entries( SyncCommands.Scrolling, ReviewText.Sync ),
