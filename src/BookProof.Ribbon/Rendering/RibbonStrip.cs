@@ -81,10 +81,8 @@ public sealed class RibbonStrip : Panel
     {
         if ( OverflowButton is { } existing )
             return existing;
-        var menu = new MenuFlyout
-        {
-            Placement = PlacementMode.BottomEdgeAlignedRight
-        };
+        var menu = ListedMenu( () => OverflowGroups.Select( HiddenGroup ) );
+        menu.Placement = PlacementMode.BottomEdgeAlignedRight;
         var button = OverflowButton = new Button
         {
             Content = new StackPanel
@@ -96,27 +94,24 @@ public sealed class RibbonStrip : Panel
         };
         AutomationProperties.SetName( button, ControlsText.MoreRibbonGroups );
         ToolTip.SetTip( button, ControlsText.MoreRibbonGroups );
-        menu.Opening += ( _, _ ) =>
-        {
-            menu.Items.Clear();
-            foreach ( var group in OverflowGroups )
-            {
-                var item = new MenuItem
-                {
-                    Header = group.Label
-                };
-                item.Click += ( _, _ ) =>
-                {
-                    if ( !group.CommandsOpen )
-                    {
-                        group.OpenAt( button );
-                    }
-                };
-                menu.Items.Add( item );
-            }
-        };
         Children.Add( button );
         return button;
+    }
+
+    private MenuItem HiddenGroup( RibbonGroup group )
+    {
+        var item = new MenuItem
+        {
+            Header = group.Label
+        };
+        item.Click += ( _, _ ) =>
+        {
+            if ( !group.CommandsOpen )
+            {
+                group.OpenAt( OverflowButton! );
+            }
+        };
+        return item;
     }
 
     /// <summary>Measures every group anew with the view's current layout metrics (#573).</summary>

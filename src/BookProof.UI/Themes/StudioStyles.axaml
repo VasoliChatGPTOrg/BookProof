@@ -342,6 +342,13 @@
     <Setter Property="FontSize" Value="13" />
     <Setter Property="FlowDirection" Value="{DynamicResource Studio.Interface.Direction}" />
   </Style>
+  <!-- A caption that is too long for its menu continues on the next line, and its shortcut stays in the menu (#521). -->
+  <Style Selector="MenuFlyoutPresenter">
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+  </Style>
+  <Style Selector="MenuItem /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
   <!-- A shortcut such as Ctrl++ reads from left to right in every interface language (#521). -->
   <Style Selector="MenuItem /template/ TextBlock#PART_InputGestureText">
     <Setter Property="FlowDirection" Value="LeftToRight" />

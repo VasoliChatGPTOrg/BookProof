@@ -23,10 +23,10 @@ internal static class HistoryPanel
         AutomationProperties.SetName( drafts, ShellText.DraftHistory );
         var panel = RegisterControl( host.Names, "StudioHistoryPanel", new StackPanel() );
         panel.Children.AddRange( [ summary,
-            Row( Text( ShellText.Undo ), undo ),
-            Row( Text( ShellText.Redo ), redo ),
+            WrappingRow( Text( ShellText.Undo ), undo ),
+            WrappingRow( Text( ShellText.Redo ), redo ),
             drafts,
-            Row( host.Command( "undo", ShellText.Undo, "undo" ), host.Command( "redo", ShellText.Redo, "redo" ), host.Command( "history", ShellText.History, "history" ) ) ] );
+            WrappingRow( host.Command( "undo", ShellText.Undo, "undo" ), host.Command( "redo", ShellText.Redo, "redo" ), host.Command( "history", ShellText.History, "history" ) ) ] );
         return new( panel, _ => Refresh() );
 
         void Refresh()

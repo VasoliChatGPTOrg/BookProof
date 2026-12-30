@@ -9,6 +9,7 @@ public sealed partial class ShellChecks
 {
     // #709. At compact widths Edit and Print place regular task tabs under More tabs.
     // Invoke the actual menu item, then widen the window and check that the same page stays selected.
+    // The menu must also show the item: it stayed empty on the screen while its list of items was correct.
     [ AvaloniaTheory( DisplayName = "More tabs reveals a compact task page and keeps it selected after resizing" ) ]
     [ InlineData( "workspace-edit", StudioRibbonTab.Proofing ) ]
     [ InlineData( "workspace-print", StudioRibbonTab.PrintOutput ) ]
@@ -22,7 +23,7 @@ public sealed partial class ShellChecks
         Assert.False( target.IsVisible );
         var more = OpenMoreTabs( studio );
         var item = Assert.Single( more.Items.OfType<MenuItem>(), row => Equals( row.Header, target.Header ) );
-        Assert.True( item.IsEnabled );
+        Assert.True( item is { IsEnabled: true, IsEffectivelyVisible: true, Bounds.Height: > 0 } );
         item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
         more.Hide();
         CheckSelection();

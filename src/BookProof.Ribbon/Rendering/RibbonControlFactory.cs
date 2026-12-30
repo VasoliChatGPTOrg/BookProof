@@ -200,23 +200,20 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
     /// <summary>A menu whose choices are listed anew each time it opens. The items belong to that opening only.</summary>
     private MenuFlyout ListedChoices( Func<IEnumerable<( string Label, string Id )>> read )
     {
-        var menu = new MenuFlyout();
-        menu.Opening += ( _, _ ) =>
-        {
-            menu.Items.Clear();
-            foreach ( var ( label, id ) in read() )
-            {
-                var item = new MenuItem
-                {
-                    Header = label,
-                    Tag = id
-                };
-                item.Click += ( _, _ ) => host.Start( id );
-                menu.Items.Add( item );
-            }
-            ShowChoices( menu );
-        };
+        var menu = ListedMenu( () => read().Select( choice => Choice( choice.Label, choice.Id ) ) );
+        menu.Opening += ( _, _ ) => ShowChoices( menu );
         return menu;
+
+        MenuItem Choice( string label, string id )
+        {
+            var item = new MenuItem
+            {
+                Header = label,
+                Tag = id
+            };
+            item.Click += ( _, _ ) => host.Start( id );
+            return item;
+        }
     }
 
     private void ShowChoices( MenuFlyout menu )

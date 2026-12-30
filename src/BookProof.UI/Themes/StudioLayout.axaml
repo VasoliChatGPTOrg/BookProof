@@ -488,6 +488,16 @@
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
+  <Style Selector="Window.studio.studio-touch ListBoxItem, Window.studio.studio-touch Menu">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
+  <!-- A menu and the choices of a field stand outside the window that opens them and take the target of its form factor from there. -->
+  <Style Selector="MenuItem, ComboBoxItem">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
+  <Style Selector="ComboBoxItem">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
   <!-- A control that is higher than its text would otherwise show it at the top. -->
   <Style Selector="Window.studio.studio-touch TextBox[AcceptsReturn=False]">
     <Setter Property="VerticalContentAlignment" Value="Center" />

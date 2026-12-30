@@ -16,7 +16,7 @@ public sealed partial class ShellChecks
     {
         var children = studio.HistoryPanel.Children;
         return ( ( ( TextBlock ) children[ 0 ] ).Text, Target( 1 ), Target( 2 ), [ .. children.OfType<ListBox>().Single().Items.OfType<string>() ] );
-        string? Target( int row ) => ( ( StackPanel ) children[ row ] ).Children.OfType<TextBlock>().Last().Text;
+        string? Target( int row ) => ( ( Panel ) children[ row ] ).Children.OfType<TextBlock>().Last().Text;
     }
 
     // #651. Open the real editor menu before looking up the localized undo action on either book side.

@@ -183,6 +183,12 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ InlineData( 1280, 800, false ) ]
     public void PaneReach( int width, int height, bool touch ) => InLanguage( "de", () => _suite.PaneReach( width, height, touch ) );
 
+    // Issue #573, criteria 1 (targets of a finger) and 2 (nothing is cut off), and #521 (every interface language): a menu cut its long German captions at the
+    // edge and gave a finger rows of 28 pixels, and so did the choices of every field. #709: the menu of the hidden tabs opened without an item, because it had none before it opened.
+    [ AvaloniaTheory( DisplayName = "Every menu and field shows its items whole and large enough for a finger" ) ]
+    [ MemberData( nameof( SmallScreens ) ) ]
+    public void MenuReach( int width, int height ) => InLanguage( "de", () => _suite.MenuReach( width, height ) );
+
     // #421 and #463: a workspace opens with its own pane on a small screen too. #573, criterion 2: the pane takes no more than half of the room from the text.
     [ AvaloniaTheory( DisplayName = "A workspace that opens with a pane leaves half of a small screen to the text" ) ]
     [ MemberData( nameof( SmallScreens ) ) ]

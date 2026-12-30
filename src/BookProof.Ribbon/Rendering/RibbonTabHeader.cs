@@ -92,38 +92,34 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
     {
         _tabOverflow.Content = Glyph( "chevron-down" );
         Describe( _tabOverflow, ControlsText.MoreTabs );
-        var menu = new MenuFlyout();
-        menu.Opening += ( _, _ ) =>
-        {
-            menu.Items.Clear();
-            foreach ( var tab in ribbon.Items.OfType<TabItem>().Where( tab => !tab.IsVisible && Available( tab ) ) )
-            {
-                var item = new MenuItem
-                {
-                    Header = tab.Header
-                };
-                item.Click += ( _, _ ) =>
-                {
-                    if ( tab.Tag is StudioRibbonTab builtIn )
-                    {
-                        select( builtIn );
-                    }
-                    else
-                    {
-                        // A workspace's own tab has no built-in identity; it is selected as the item it is.
-                        tab.IsVisible = true;
-                        ribbon.SelectedItem = tab;
-                    }
-
-                    reveal();
-                    tab.Focus();
-                };
-                menu.Items.Add( item );
-            }
-        };
         _tabOverflow.SizeChanged += RibbonChromeSizeChanged;
-        _tabOverflow.Flyout = menu;
+        _tabOverflow.Flyout = ListedMenu( () => ribbon.Items.OfType<TabItem>().Where( tab => !tab.IsVisible && Available( tab ) ).Select( HiddenTab ) );
         return _tabOverflow;
+    }
+
+    private MenuItem HiddenTab( TabItem tab )
+    {
+        var item = new MenuItem
+        {
+            Header = tab.Header
+        };
+        item.Click += ( _, _ ) =>
+        {
+            if ( tab.Tag is StudioRibbonTab builtIn )
+            {
+                select( builtIn );
+            }
+            else
+            {
+                // A workspace's own tab has no built-in identity; it is selected as the item it is.
+                tab.IsVisible = true;
+                ribbon.SelectedItem = tab;
+            }
+
+            reveal();
+            tab.Focus();
+        };
+        return item;
     }
 
     /// <summary>

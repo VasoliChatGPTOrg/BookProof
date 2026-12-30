@@ -79,7 +79,7 @@ internal sealed partial class SingleViewSuite
     /// </summary>
     private static IEnumerable<Control> TouchTargets( Control owner ) => owner.GetVisualDescendants()
         .OfType<Control>()
-        .Where( control => control is Button or ComboBox or TabItem or TextBox or SplitButton && control.TemplatedParent is not ComboBox )
+        .Where( control => control is Button or ComboBox or TabItem or TextBox or SplitButton or ListBoxItem && control.TemplatedParent is not ComboBox )
         .Where( control => control is { IsEffectivelyVisible: true, Bounds: { Width: > 0, Height: > 0 } } && !control.Classes.Contains( StudioClasses.GalleryPage ) )
         .Where( control => control.TemplatedParent is not ( SplitButton or NumericUpDown ) && control.FindAncestorOfType<ScrollBar>() is null && control.FindAncestorOfType<Slider>() is null )
         .Where( control => control.FindAncestorOfType<ScrollViewer>() is not { } scroll || scroll.Bounds.Intersects( new Rect( control.TranslatePoint( default, scroll ) ?? default, control.Bounds.Size ) ) );
@@ -349,14 +349,7 @@ internal sealed partial class SingleViewSuite
         Complete( view, studio, "layout-reset" );
         foreach ( var pane in studio.ToolDock!.PaneIds.ToArray() )
         {
-            var content = studio.ToolDock.ContentFor( pane );
-            // The first command can only select the tab of a pane whose region is closed.
-            for ( var attempt = 0; attempt < 2 && !Shown(); attempt ++ )
-            {
-                Complete( view, studio, "toggle-panel:" + pane );
-            }
-
-            Assert.True( Shown(), pane + " is not shown: " + studio.GlobalStatus.Text );
+            var content = ShowPane( view, studio, pane );
             var region = content.FindAncestorOfType<TabControl>()!;
             foreach ( var control in Fields( content ).Where( control => control.FindAncestorOfType<ListBox>() is null && !control.Classes.Contains( StudioClasses.GalleryPage ) ).ToArray() )
             {
@@ -369,12 +362,23 @@ internal sealed partial class SingleViewSuite
 
                 CheckShown( control, region, pane );
             }
-
-            continue;
-
-            bool Shown() => content.IsAttachedToVisualTree() && content is { IsEffectivelyVisible: true, Bounds.Height: > 0 };
         }
     } );
+    }
+
+    private static Control ShowPane( Avalonia.Controls.Window view, StudioWindow studio, string pane )
+    {
+        var content = studio.ToolDock!.ContentFor( pane );
+        // The first command can only select the tab of a pane whose region is closed.
+        for ( var attempt = 0; attempt < 2 && !Shown(); attempt ++ )
+        {
+            Complete( view, studio, "toggle-panel:" + pane );
+        }
+
+        Assert.True( Shown(), pane + " is not shown: " + studio.GlobalStatus.Text );
+        return content;
+
+        bool Shown() => content.IsAttachedToVisualTree() && content is { IsEffectivelyVisible: true, Bounds.Height: > 0 };
     }
 
     /// <summary>Opens a workspace and then each of its panes that does not stand in front yet, by the command that shows it.</summary>

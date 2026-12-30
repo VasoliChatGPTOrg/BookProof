@@ -290,6 +290,25 @@ public static class StudioControls
     }
 
     /// <summary>
+    /// A menu that lists its items anew each time it opens. Avalonia ties a menu to the list that it has when it opens for the first time, and a menu
+    /// that never had an item has none. Such a menu stays empty for good, so this one gets its list here (#709).
+    /// </summary>
+    public static MenuFlyout ListedMenu( Func<IEnumerable<MenuItem>> list )
+    {
+        var menu = new MenuFlyout();
+        menu.Items.Clear();
+        menu.Opening += ( _, _ ) =>
+        {
+            menu.Items.Clear();
+            foreach ( var item in list() )
+            {
+                menu.Items.Add( item );
+            }
+        };
+        return menu;
+    }
+
+    /// <summary>
     /// Opens a menu below a control that stands for it, such as the button of a command. Avalonia opens a context menu only at a control it
     /// belongs to, so the menu of another control belongs to <paramref name="anchor"/> until it closes (#63).
     /// </summary>
