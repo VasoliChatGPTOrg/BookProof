@@ -525,6 +525,15 @@ public sealed partial class ShellChecks
             var caption = group.GetVisualDescendants().OfType<TextBlock>().Single();
             Assert.True( caption.Text == AutomationProperties.GetName( group ) && caption.TextTrimming == TextTrimming.None && caption.TextLayout.TextLines.All( line => !line.HasCollapsed ),
                 "A collapsed group truncates its caption: " + caption.Text );
+
+            // V18 (#709): the icon of the group, its caption and an arrow, whole and without a box, like the commands beside it.
+            var trigger = ( Button ) group.Child!;
+            var icons = trigger.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().ToArray();
+            Assert.True( icons.Length == 2 && icons[ 0 ].Data != icons[ 1 ].Data && icons[ 1 ].Data == StudioControls.IconGeometry( "chevron-down" ),
+                $"{caption.Text} has no icon of its own" );
+            var arrow = icons[ 1 ].FindAncestorOfType<Viewbox>()!;
+            Assert.True( arrow.TranslatePoint( new( 0, arrow.Bounds.Height ), trigger )!.Value.Y <= trigger.Bounds.Height, $"The arrow of {caption.Text} does not fit its group" );
+            Assert.True( SolidColor( trigger.Background ).A == 0 && SolidColor( trigger.BorderBrush ).A == 0, $"{caption.Text} has a box" );
         }
     }
 
