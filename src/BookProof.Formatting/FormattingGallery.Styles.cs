@@ -46,11 +46,11 @@ public sealed partial class FormattingGallery
         {
             var name = BookStyles.DisplayName( style );
             var button = CreateStyleButton( style, name, commands );
-            button.Content = Row( StyleSpecimenText( style ), Text( name ) );
+            button.Content = IconLabel( StyleSpecimenText( style ), Text( name ) );
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
             var count = Text( ControlsText.Format( FormattingText.StyleParagraphCount, uses ), StudioClasses.Muted );
             AutomationProperties.SetName( count, ControlsText.Format( FormattingText.StyleUsageDescription, name, uses ) );
-            StylesPanelList.Children.Add( Row( button, count ) );
+            StylesPanelList.Children.Add( WrappingRow( button, count ) );
         }
 
         _stylesPanelCommands = commands;

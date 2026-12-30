@@ -13,7 +13,7 @@ public sealed partial class StyleChecks
 
     /// <summary>The paragraph count the Styles panel shows beside the style with <paramref name="styleId"/>.</summary>
     private static string? StylesPanelCount( StudioWindow studio, string styleId ) => studio.StylesPanelList.Children
-        .OfType<StackPanel>()
+        .OfType<Panel>()
         .Where( row => row.Children.OfType<Button>().Any( button => button.Tag as string == "select-style:" + styleId ) )
         .Select( row => row.Children.OfType<TextBlock>().Single().Text )
         .SingleOrDefault();
@@ -42,7 +42,7 @@ public sealed partial class StyleChecks
         var bodyUses = StyleUsage.Counts( book, BookStyles.Catalog( book ) )[ BookStyles.BodyId ];
         Assert.True( StylesPanelCount( studio, "class:prose" ) == UiText.Format( FormattingText.StyleParagraphCount, 2 ) && bodyUses >= 1 && StylesPanelCount( studio, BookStyles.BodyId ) == UiText.Format( FormattingText.StyleParagraphCount, bodyUses ),
             $"The Styles panel did not count the paragraphs of each style: prose {StylesPanelCount( studio, "class:prose" )}, body {StylesPanelCount( studio, BookStyles.BodyId )}" );
-        var count = studio.StylesPanelList.Children.OfType<StackPanel>().SelectMany( row => row.Children.OfType<TextBlock>() ).First();
+        var count = studio.StylesPanelList.Children.OfType<Panel>().SelectMany( row => row.Children.OfType<TextBlock>() ).First();
         Assert.True( AutomationProperties.GetName( count )?.Length > 0, "The style usage was not named for assistive technology" );
         Assert.True( Preserved( book, baseline ) && !studio.Session.HasDrafts, "Showing the Styles panel changed the book" );
 
@@ -55,7 +55,7 @@ public sealed partial class StyleChecks
 
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         studio.SelectParagraph( buffer, 2 );
-        var apply = studio.StylesPanelList.Children.OfType<StackPanel>().SelectMany( row => row.Children.OfType<Button>() ).Single( button => button.Tag as string == "select-style:class:prose" );
+        var apply = studio.StylesPanelList.Children.OfType<Panel>().SelectMany( row => row.Children.OfType<Button>() ).Single( button => button.Tag as string == "select-style:class:prose" );
         Assert.True( apply is { IsEnabled: true, ContextMenu: not null }, "The panel's style row was not an enabled gallery command with style actions" );
         Execute( studio, "select-style:class:prose" );
         studio.UpdateLayout();

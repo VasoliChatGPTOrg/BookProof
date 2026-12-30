@@ -107,7 +107,7 @@ internal sealed partial class SingleViewSuite
             }
             foreach ( var text in item.GetVisualDescendants().OfType<TextBlock>().Where( text => text is { IsEffectivelyVisible: true, Bounds.Width: > 0 } ) )
             {
-                if ( text.TextLayout.WidthIncludingTrailingWhitespace > text.Bounds.Width + TargetTolerance || text.TextLayout.TextLines.Any( line => line.HasCollapsed ) )
+                if ( text.TextLayout.TextLines.Any( line => line.HasCollapsed || line.Width > text.Bounds.Width + TargetTolerance ) )
                 {
                     yield return $"cuts {text.Text}";
                 }

@@ -176,18 +176,23 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     // Issue #573, criterion 2 (nothing is cut off), and #521 (every interface language): the checks above stop at what a scrolling pane shows. The list of changes
     // had no height on a phone and the anchors of a PDF stood below their pane, the Inspector had half of its character commands beyond its edge on a tablet and a
     // desktop too, and German captions pushed commands of the notes and of the publication out of theirs.
+    // The Klingon name of a style was wider than the Styles pane.
     [ AvaloniaTheory( DisplayName = "Every command and field of every pane can be scrolled into view" ) ]
-    [ InlineData( 390, 844, true ) ]
-    [ InlineData( 844, 390, true ) ]
-    [ InlineData( 1280, 800, true ) ]
-    [ InlineData( 1280, 800, false ) ]
-    public void PaneReach( int width, int height, bool touch ) => InLanguage( "de", () => _suite.PaneReach( width, height, touch ) );
+    [ InlineData( 390, 844, true, "de" ) ]
+    [ InlineData( 844, 390, true, "de" ) ]
+    [ InlineData( 1280, 800, true, "de" ) ]
+    [ InlineData( 1280, 800, false, "de" ) ]
+    [ InlineData( 1280, 800, true, "tlh" ) ]
+    public void PaneReach( int width, int height, bool touch, string language ) => InLanguage( language, () => _suite.PaneReach( width, height, touch ) );
 
     // Issue #573, criteria 1 (targets of a finger) and 2 (nothing is cut off), and #521 (every interface language): a menu cut its long German captions at the
-    // edge and gave a finger rows of 28 pixels, and so did the choices of every field. #709: the menu of the hidden tabs opened without an item, because it had none before it opened.
+    // edge and gave a finger rows of 28 pixels, and so did the choices of every field. The longest marker of a PDF was cut in Armenian, Greek and Tamil. #709: the menu of the hidden tabs opened without an item, because it had none before it opened.
     [ AvaloniaTheory( DisplayName = "Every menu and field shows its items whole and large enough for a finger" ) ]
-    [ MemberData( nameof( SmallScreens ) ) ]
-    public void MenuReach( int width, int height ) => InLanguage( "de", () => _suite.MenuReach( width, height ) );
+    [ InlineData( 390, 844, "de" ) ]
+    [ InlineData( 844, 390, "de" ) ]
+    [ InlineData( 1280, 800, "de" ) ]
+    [ InlineData( 390, 844, "hy" ) ]
+    public void MenuReach( int width, int height, string language ) => InLanguage( language, () => _suite.MenuReach( width, height ) );
 
     // #421 and #463: a workspace opens with its own pane on a small screen too. #573, criterion 2: the pane takes no more than half of the room from the text.
     [ AvaloniaTheory( DisplayName = "A workspace that opens with a pane leaves half of a small screen to the text" ) ]

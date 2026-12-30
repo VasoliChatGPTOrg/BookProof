@@ -495,8 +495,10 @@
   <Style Selector="MenuItem, ComboBoxItem">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
+  <!-- The field shortens a value that it has no room for. Its choices take more lines instead, so that a person can tell them apart (#521). -->
   <Style Selector="ComboBoxItem">
     <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
   </Style>
   <!-- A control that is higher than its text would otherwise show it at the top. -->
   <Style Selector="Window.studio.studio-touch TextBox[AcceptsReturn=False]">
