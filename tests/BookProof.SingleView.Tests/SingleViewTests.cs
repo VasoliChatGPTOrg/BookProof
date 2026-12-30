@@ -135,6 +135,13 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaFact( DisplayName = "A phone ribbon moves the groups that do not fit into More groups" ) ]
     public void RibbonOverflow() => _suite.RibbonOverflow();
 
+    // #709, "Verify ... overflow", "Preserve comfortable touch sizes" and "No clipped controls or unreachable commands": the check above opens one group of one page.
+    // A phone folds most groups, so what a finger can use there is what their popups show.
+    [ AvaloniaTheory( DisplayName = "Every folded ribbon group shows all its commands to a finger" ) ]
+    [ InlineData( 390, 844 ) ]
+    [ InlineData( 800, 1280 ) ]
+    public void FoldedGroups( int width, int height ) => _suite.FoldedGroups( width, height );
+
     // #647 and #573: the phone picker must fit its view and list only installed
     // workspaces, in catalog order, even when the edition omits layout modules.
     [ AvaloniaFact( DisplayName = "The phone workspace picker fits the view and follows the installed layouts" ) ]

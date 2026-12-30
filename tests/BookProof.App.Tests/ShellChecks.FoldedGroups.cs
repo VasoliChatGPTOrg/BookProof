@@ -118,11 +118,9 @@ public sealed partial class ShellChecks
         PressKey( studio, Key.Enter, PhysicalKey.Enter );
         if ( !group.CommandsOpen )
             return null;
-        var popup = studio.GetVisualDescendants()
-            .OfType<FlyoutPresenter>()
-            .Single( presenter => presenter.GetVisualDescendants().OfType<Control>().Any( content => content.Classes.Contains( StudioClasses.RibbonContent ) && AutomationProperties.GetName( content ) == group.Label ) );
+        var popup = FoldedGroupPopup.Of( studio, group )!;
         Assert.True( popup.IsKeyboardFocusWithin, $"Opening {group.Label} sends the focus to {studio.FocusManager.GetFocusedElement()}" );
-        return [ .. popup.GetVisualDescendants().OfType<Control>().Where( control => control is Button or SplitButton or ComboBox or NumericUpDown or TextBox or Slider && control.TemplatedParent is null ) ];
+        return FoldedGroupPopup.Commands( popup );
     }
 
     private static void PressKey( StudioWindow studio, Key key, PhysicalKey physical ) => KeyStroke( studio, key, RawInputModifiers.None, physical, null );

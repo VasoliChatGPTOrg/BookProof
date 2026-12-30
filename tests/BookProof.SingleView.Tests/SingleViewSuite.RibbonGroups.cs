@@ -1,0 +1,90 @@
+using Avalonia.Automation;
+using Avalonia.Input;
+using Vipl.BookProof.App;
+using Vipl.BookProof.App.Tests;
+using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
+using Vipl.BookProof.UI.Controls;
+
+namespace Vipl.BookProof.SingleView.Tests;
+
+internal sealed partial class SingleViewSuite
+{
+    /// <summary>Opens every folded group of the ribbon pages that the workspaces offer without a second book, and looks for what a finger cannot use there.</summary>
+    internal void FoldedGroups( int width, int height )
+    {
+        TouchTest( width,
+            height,
+            true,
+            ( view, _, studio ) =>
+    {
+        var faults = new List<string>();
+        var opened = 0;
+        var pages = new HashSet<StudioRibbonTab>();
+        foreach ( var page in WorkspacePages( view, studio ).Select( shown => shown.Page ).Where( page => pages.Add( ( StudioRibbonTab ) page.Tag! ) ) )
+        {
+            var strip = ( RibbonStrip ) page.Content!;
+            foreach ( var group in strip.Groups.Where( group => group.Size == RibbonGroupSize.Collapsed || strip.OverflowGroups.Contains( group ) ) )
+            {
+                group.OpenAt( strip.OverflowGroups.Contains( group ) ? strip.OverflowButton! : group );
+                Settle( view );
+                opened ++;
+                faults.AddRange( GroupFaults( view, studio, group ).Select( fault => $"{page.Tag}: {group.Label} {fault}" ) );
+                view.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+                Settle( view );
+            }
+        }
+
+        Assert.True( faults.Count == 0, $"{faults.Count} faults: " + string.Join( "; ", faults ) );
+        Assert.True( opened > pages.Count && pages.Count > 18, $"Only {opened} groups of {pages.Count} pages were opened" );
+    } );
+    }
+
+    /// <summary>Shows, one after the other, the ribbon pages that each workspace offers without a second book.</summary>
+    private static IEnumerable<( WorkspaceKind Workspace, TabItem Page )> WorkspacePages( Avalonia.Controls.Window view, StudioWindow studio )
+    {
+        foreach ( var workspace in Enum.GetValues<WorkspaceKind>().Where( kind => kind != WorkspaceKind.Compare ) )
+        {
+            Wait( () => studio.ExecuteAsync( "workspace-" + workspace.ToString().ToLowerInvariant() ) );
+            foreach ( var page in studio.Ribbon.Items.OfType<TabItem>().Where( page => page.Tag is StudioRibbonTab ).ToArray() )
+            {
+                studio.Ribbon.SelectedItem = page;
+                Settle( view );
+                // The header hides a tab that the workspace does not offer.
+                if ( page.IsVisible )
+                {
+                    yield return ( workspace, page );
+                }
+            }
+        }
+    }
+
+    private static IEnumerable<string> GroupFaults( Avalonia.Controls.Window view, StudioWindow studio, RibbonGroup group )
+    {
+        if ( FoldedGroupPopup.Of( view, group ) is not { } popup )
+        {
+            yield return "does not open";
+            yield break;
+        }
+
+        var target = StudioLayout.Number( "Target.Minimum", studio );
+        foreach ( var control in FoldedGroupPopup.Commands( popup ) )
+        {
+            control.BringIntoView();
+            Settle( view );
+            var name = control.Tag ?? AutomationProperties.GetName( control );
+            if ( control.TransformToVisual( view ) is not { } place || !new Rect( view.ClientSize ).Inflate( TargetTolerance ).Contains( new Rect( control.Bounds.Size ).TransformToAABB( place ) ) )
+            {
+                yield return $"cannot bring {name} into view";
+            }
+            if ( control is not Slider && !control.Classes.Contains( StudioClasses.GalleryPage ) && ( control.Bounds.Width < target - TargetTolerance || control.Bounds.Height < target - TargetTolerance ) )
+            {
+                yield return $"shows {name} in {control.Bounds.Size}";
+            }
+            foreach ( var text in control.GetVisualDescendants().OfType<TextBlock>().Where( text => text.IsEffectivelyVisible && text.TextLayout.TextLines.Any( line => line.HasCollapsed ) ) )
+            {
+                yield return $"cuts {text.Text}";
+            }
+        }
+    }
+}

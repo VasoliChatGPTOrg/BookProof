@@ -357,21 +357,12 @@ internal sealed partial class SingleViewSuite
             ( view, _, studio ) =>
     {
         HashSet<string> captions = [];
-        foreach ( var workspace in Enum.GetValues<WorkspaceKind>().Where( kind => kind != WorkspaceKind.Compare ) )
+        foreach ( var ( workspace, tab ) in WorkspacePages( view, studio ) )
         {
-            Wait( () => studio.ExecuteAsync( "workspace-" + workspace.ToString().ToLowerInvariant() ) );
-            foreach ( var tab in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.Tag is StudioRibbonTab ).ToArray() )
-            {
-                studio.Ribbon.SelectedItem = tab;
-                Settle( view );
-                // The header hides a tab that the workspace does not offer.
-                if ( !tab.IsVisible )
-                    continue;
-                captions.Add( ( string ) tab.Header! );
-                var collapse = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => Avalonia.Automation.AutomationProperties.GetName( button ) == ShellText.CollapseRibbon );
-                var right = collapse.TranslatePoint( new( collapse.Bounds.Width, 0 ), view )!.Value.X;
-                Assert.True( tab.Bounds.Width > 0 && right <= width + TargetTolerance, $"{workspace}: the tab {tab.Header} pushes the last command to {right} of {width} DIP" );
-            }
+            captions.Add( ( string ) tab.Header! );
+            var collapse = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => Avalonia.Automation.AutomationProperties.GetName( button ) == ShellText.CollapseRibbon );
+            var right = collapse.TranslatePoint( new( collapse.Bounds.Width, 0 ), view )!.Value.X;
+            Assert.True( tab.Bounds.Width > 0 && right <= width + TargetTolerance, $"{workspace}: the tab {tab.Header} pushes the last command to {right} of {width} DIP" );
         }
 
         Assert.True( captions.Count >= 12, "Only these tabs were tried: " + string.Join( ", ", captions ) );
