@@ -59,8 +59,12 @@ public sealed partial class ReferenceSuite
             var reopened = await ReopenAtAsync( project, path );
             Assert.Equal( corrected, Compared( reopened ) );
             LeadsToPassages( reopened );
-            Assert.True( reopened.Before!.OriginalContent.SequenceEqual( bytes ), "Comparing changed the read-only edition" );
+            // docs/PROJECT-FORMAT.md, "Writes and byte boundaries": a saved project keeps the bytes of each file of an edition. Its ZIP container is written
+            // anew, with the time of saving, so the containers are the same only when both are written within two seconds.
+            Assert.Equal( greek.Resources.Count, reopened.Before!.Resources.Count );
+            Assert.All( greek.Resources, file => Assert.True( reopened.Before.Resources[ file.Key ].AsSpan().SequenceEqual( file.Value.AsSpan() ), file.Key ) );
         } );
+        Assert.True( project.Before!.OriginalContent.AsSpan().SequenceEqual( bytes ), "Comparing changed the read-only edition" );
         return;
 
         // The edition as its publisher gives it out: the text and the labels printed in it, without the project that placed them.
