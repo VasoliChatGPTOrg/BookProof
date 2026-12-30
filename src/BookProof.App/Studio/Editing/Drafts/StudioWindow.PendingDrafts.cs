@@ -16,12 +16,17 @@ public sealed partial class StudioWindow
     {
         public Task<PendingDraftChoice?> PendingDraftsAsync( PendingChanges changes, string? activePath ) => Window.Dialogs.PendingDraftsAsync( Window, changes, activePath );
 
-        public Task OpenDraftAsync( SourceBuffer draft )
+        public async Task OpenDraftAsync( SourceBuffer draft )
         {
             if ( draft.Diagnostic is { } diagnostic )
-                return Window.Navigator.OpenAsync( new SourceDiagnosticRow( draft, draft.Draft, diagnostic, draft.Modified ) );
+            {
+                await Window.Navigator.OpenAsync( new SourceDiagnosticRow( draft, draft.Draft, diagnostic, draft.Modified ) );
+                return;
+            }
+
             ActivateBookSource( BookSide.Revision, draft.Path );
-            return Window.SetActiveEditorAsync( EditorView.Code );
+            await Window.SetActiveEditorAsync( EditorView.Code );
+            await Window.OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, draft.Path ) );
         }
     }
 }

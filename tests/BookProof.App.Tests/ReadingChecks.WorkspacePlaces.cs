@@ -238,6 +238,22 @@ public sealed partial class ReadingChecks
         CloseFollowingBook( studio );
     }
 
+    // #709, as above, for the list of drafts: Open made the chapter of a valid draft the active one, and the whole book stayed where it was.
+    [ AvaloniaFact( DisplayName = "Open in the list of drafts brings the chapter of the draft to the screen in the whole book" ) ]
+    public void OpenedDraftIsShown()
+    {
+        var studio = OpenLongChapters();
+        Execute( studio, "entire-epub", "view-design" );
+        var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+        studio.Session.UpdateDraft( second, second.Draft.Replace( "Paragraph 1 ", "Paragraph one ", StringComparison.Ordinal ) );
+        studio.DialogAnswers.PendingDrafts = ( _, _ ) => Task.FromResult<PendingDraftChoice?>( new( PendingDraftAction.Open, "second.xhtml" ) );
+        Execute( studio, "drafts" );
+        Settle( studio );
+        Assert.True( studio.State is { ActivePath: "second.xhtml", Editor: EditorView.Code } );
+        Assert.Equal( 0, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].TranslatePoint( default, WholeBookScroll( studio, "view-code" ) )!.Value.Y, 40d );
+        CloseFollowingBook( studio );
+    }
+
     // Found by DictionaryReturns (#440) after the check above (#709). A short last chapter leaves the end of the one before it at the top of the screen, and that end was taken for the place
     // where the reader had left the chapter.
     [ AvaloniaTheory( DisplayName = "A last chapter that is too short to come to the top leaves the chapter above it at its place, until the reader scrolls" ),
