@@ -20,8 +20,6 @@ public interface IDocumentTabHost
 
     void ActivateBookSource( BookSide side, string path );
 
-    Task RefreshAfterStructureChangeAsync();
-
     Task RefreshAfterDraftEditAsync();
 
     Task SaveLiveAsync();

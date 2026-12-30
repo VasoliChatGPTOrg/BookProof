@@ -191,6 +191,12 @@ public sealed partial class ReadingChecks
         Assert.Equal( second, Offset(), 1d );
         SelectTab( "book.xhtml" );
         Assert.Equal( first, Offset(), 1d );
+        Execute( studio, "next-document-tab" );
+        Settle( studio );
+        Assert.Equal( second, Offset(), 1d );
+        Execute( studio, "close-document" );
+        Settle( studio );
+        Assert.Equal( first, Offset(), 1d );
         CloseFollowingBook( studio );
         return;
 
@@ -216,6 +222,20 @@ public sealed partial class ReadingChecks
         string? Shown() => view == "view-code"
             ? pane.Editors.Last( editor => editor.Value.TranslatePoint( default, Scroll() )?.Y < Scroll().Viewport.Height / 2 ).Key
             : pane.DesignFlow!.ReadPosition( Offset(), pane.DesignBlocks )?.Location.Path;
+    }
+
+    // #709, as above. The chapter that follows a closed one may not have been read yet, and then the page went to the beginning of the book.
+    [ AvaloniaFact( DisplayName = "The chapter that becomes active when a tab is closed comes to the screen in the whole book" ) ]
+    public void ClosedTabShowsTheNextChapter()
+    {
+        var studio = OpenLongChapters();
+        Execute( studio, "entire-epub", "view-design" );
+        Execute( studio, "close-document" );
+        Settle( studio );
+        var pane = studio.Views[ BookSide.Revision ];
+        Assert.Equal( "second.xhtml", studio.State.ActivePath );
+        Assert.Equal( "second.xhtml", pane.DesignFlow!.ReadPosition( pane.DesignScroll!.Offset.Y, pane.DesignBlocks )?.Location.Path );
+        CloseFollowingBook( studio );
     }
 
     // Found by DictionaryReturns (#440) after the check above (#709). A short last chapter leaves the end of the one before it at the top of the screen, and that end was taken for the place

@@ -73,8 +73,10 @@ public sealed class DocumentTabController( IDocumentTabHost host )
             return;
         }
 
-        host.ActivateBookSource( location.Side, location.Path );
-        await host.RefreshAfterStructureChangeAsync();
+        if ( Session.BookFor( location.Side ) is not { } book )
+            return;
+        Show( book, location );
+        await host.RefreshAfterDraftEditAsync();
     }
 
     // #709. A keyboard menu must reopen on the new book. Leave focus in the editor when switching from there.
@@ -249,8 +251,13 @@ public sealed class DocumentTabController( IDocumentTabHost host )
                         throw new UnreachableException();
                 }
             }
+            var active = State.ActiveSide == location.Side && State.ActivePath == location.Path;
             if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )
                 return;
+            if ( active && State.ActivePath is { } next )
+            {
+                DocumentViewport.Choose( State, location.Side, current, next );
+            }
 
             if ( location.Side == BookSide.Revision )
             {
@@ -404,7 +411,11 @@ public sealed class DocumentTabController( IDocumentTabHost host )
             if ( host.Closed || Session.BookFor( keep.Side ) is not { } current || State.OpenDocumentPathsFor( keep.Side, current ).Contains( path ) )
                 return;
         }
-        host.ActivateBookSource( keep.Side, keep.Path );
+        if ( State.ActiveSide != keep.Side || State.ActivePath != keep.Path )
+        {
+            Show( book, keep );
+        }
+
         await host.RefreshAfterDraftEditAsync();
     }
 
