@@ -26,7 +26,10 @@ internal sealed partial class SingleViewSuite
         {
             var strip = ( RibbonStrip ) page.Content!;
             var triggers = strip.GetVisualDescendants().OfType<Button>().Where( button => button.IsEffectivelyVisible && button.Classes.Contains( StudioClasses.RibbonGroupTrigger ) );
-            faults.AddRange( triggers.SelectMany( trigger => trigger.GetVisualDescendants().OfType<TextBlock>() ).Where( BreaksWord ).Select( caption => $"{page.Tag}: breaks a word of {caption.Text}" ) );
+            faults.AddRange( triggers
+                .SelectMany( trigger => trigger.GetVisualDescendants().OfType<TextBlock>() )
+                .Where( BreaksWord )
+                .Select( caption => $"{page.Tag}: breaks a word of {caption.Text}" ) );
             foreach ( var group in strip.Groups.Where( group => group.Size == RibbonGroupSize.Collapsed || strip.OverflowGroups.Contains( group ) ) )
             {
                 group.OpenAt( strip.OverflowGroups.Contains( group ) ? strip.OverflowButton! : group );
