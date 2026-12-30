@@ -47,7 +47,8 @@ public sealed partial class CoreSuite
     }
 
     // Issue #522 (hyphenation): Serbian text marked hyphens: auto breaks words by the patterns of its own language and
-    // script on a narrow page, and every broken word is a word of the source.
+    // script on a narrow page, and every broken word is a word of the source. A word longer than a line takes as many
+    // lines as it needs (CSS Text 3 section 6), so all its parts are joined: "ne-", "ravnopravno-", "sti".
     [ Fact( DisplayName = "A narrow print page hyphenates sr-Latn and sr-Cyrl text by its language, and every hyphenated word is a word of the book" ) ]
     public async Task NarrowPage()
     {
@@ -56,10 +57,16 @@ public sealed partial class CoreSuite
         var layout = ( await BookPrintService.RenderAsync( snapshot, narrow, cancellationToken: TestContext.Current.CancellationToken ) ).Layout;
         var runs = layout.Pages.SelectMany( page => page.TextRuns ).ToArray();
         var cyrillic = Array.FindIndex( runs, run => run.Source?.Path == "OEBPS/cirilica.xhtml" );
-        var broken = runs.Zip( runs.Skip( 1 ), ( line, next ) => ( Line: line, Next: next ) )
-            .Select( ( pair, index ) => ( Cyrillic: index >= cyrillic, pair.Line, pair.Next ) )
-            .Where( pair => pair.Line.Text.EndsWith( '-' ) )
-            .Select( pair => ( pair.Cyrillic, Word: pair.Line.Text.Split( ' ' )[ ^ 1 ].TrimEnd( '-' ) + pair.Next.Text.Split( ' ' )[ 0 ].TrimEnd( ',', '.' ) ) )
+        const char lineBreak = '\u00AD';
+        var broken = runs
+            .Select( ( run, index ) => ( Cyrillic: index >= cyrillic, run.Text ) )
+            .GroupBy( line => line.Cyrillic, line => line.Text.EndsWith( '-' ) ? line.Text[ .. ^ 1 ] + lineBreak : line.Text + " " )
+            .SelectMany( lines => string.Concat( lines ).Split( ' ' ), ( lines, word ) => ( Cyrillic: lines.Key, Word: word ) )
+            .Where( word => word.Word.Contains( lineBreak ) )
+            .Select( word => word with
+            {
+                Word = word.Word.Replace( lineBreak.ToString(), "" ).TrimEnd( ',', '.' )
+            } )
             .ToArray();
         // #675, macOS run 2479. A different font can also break words in the missing-glyph paragraph or footnote.
         var chapters = snapshot.ReadingOrder.Select( path => Book.ReadXml( snapshot.Resources[ path ] )
