@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Avalonia.Controls;
 using Vipl.BookProof.UI.Themes;
 using static Vipl.BookProof.Ribbon.Rendering.RibbonControls;
@@ -37,8 +38,21 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
     private RibbonGroup CreateGroup( RibbonSection section )
     {
         var content = section.Create();
-        return Group( content.Caption, content.Priority, [ .. content.Items.Select( CreateRibbonControl ) ] );
+        return Group( content.Caption, content.Priority, FirstIcon( content.Items ) ?? RibbonGroup.UnnamedIcon, [ .. content.Items.Select( CreateRibbonControl ) ] );
     }
+
+    /// <summary>The first command whose icon shows a thing stands for its group; an arrow would say nothing about it.</summary>
+    private static string? FirstIcon( ImmutableArray<RibbonItem> items ) => items
+        .Select( item => item switch
+        {
+            RibbonColumn column => FirstIcon( column.Items ),
+            RibbonRow row => FirstIcon( row.Items ),
+            RibbonButton button when !PointsAlongReading( button.Icon ) => button.Icon,
+            RibbonChoiceMenu menu => menu.Icon,
+            RibbonSplitButton split => split.Icon,
+            _ => null
+        } )
+        .FirstOrDefault( icon => icon is not null );
 
     public Control CreateRibbonControl( RibbonItem item ) => item switch
     {
