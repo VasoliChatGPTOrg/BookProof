@@ -43,6 +43,8 @@ internal static class PrintUnsupportedContent
         "none",
         "mtable",
         "mtr",
+        PrintFormulaMarkup.Fenced,
+        PrintFormulaMarkup.LabeledRow,
         "mtd",
         "maligngroup",
         "malignmark" );

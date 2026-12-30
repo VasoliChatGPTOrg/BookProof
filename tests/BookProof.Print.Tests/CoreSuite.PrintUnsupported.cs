@@ -7,7 +7,8 @@ public sealed partial class CoreSuite
 {
     // Issue #417 ("never drop unsupported content silently"; "SVG and MathML according to documented capabilities"): each
     // of these leaves something of the book out of the print or prints something else than the book says. The print
-    // cannot do better yet, so the finding that names the document is what the reader of the print has.
+    // cannot do better yet, so the finding that names the document is what the reader of the print has. mfenced and mlabeledtr
+    // were two of them until the print wrote out what they stand for; PrintMathText.Fences and RowLabels hold what they print now.
     [ Theory( DisplayName = "Content the engine leaves out or sets as something else is a finding of the print that names its document" ) ]
     [ InlineData( "iframe", "<iframe src='druga.xhtml'>rezerva</iframe>" ) ]
     [ InlineData( "canvas", "<canvas>rezerva</canvas>" ) ]
@@ -18,8 +19,6 @@ public sealed partial class CoreSuite
     [ InlineData( "input", "<input type='image' src='nema.png' alt='opis'/>" ) ]
     [ InlineData( "select", "<select multiple='multiple'><option>prvi</option><option>drugi</option></select>" ) ]
     [ InlineData( "select", "<select><optgroup label='grupa'><option>prvi</option></optgroup></select>" ) ]
-    [ InlineData( "mfenced", MathStart + "<mfenced><mi>a</mi><mi>b</mi></mfenced>" + MathEnd ) ]
-    [ InlineData( "mlabeledtr", MathStart + "<mtable><mlabeledtr><mtd><mtext>oznaka</mtext></mtd><mtd><mn>19</mn></mtd></mlabeledtr></mtable>" + MathEnd ) ]
     [ InlineData( "apply", MathStart + "<apply><plus/><ci>x</ci><cn>41</cn></apply>" + MathEnd ) ]
     [ InlineData( "mstack", MathStart + "<mstack><mn>424</mn><msrow><mo>+</mo><mn>33</mn></msrow><msline/></mstack>" + MathEnd ) ]
     [ InlineData( "mlongdiv", MathStart + "<mlongdiv><mn>5</mn><mn>25</mn></mlongdiv>" + MathEnd ) ]

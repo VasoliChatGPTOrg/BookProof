@@ -49,7 +49,7 @@ internal static partial class PrintContentsSources
         foreach ( var source in sources )
         {
             ct.ThrowIfCancellationRequested();
-            using var document = SourceDom.Parse( source.Source );
+            using var document = PrintSourceElements.Parse( source.Source );
             foreach ( var link in document.QuerySelectorAll( "a[href]" ) )
             {
                 var types = link.GetAttribute( MarkupAttributes.EpubType );

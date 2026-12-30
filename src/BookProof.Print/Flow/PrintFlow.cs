@@ -274,6 +274,7 @@ internal sealed class PrintFlow
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             StateUses( section, head.Uses( document.Path ) );
             AnchorElements( document, section.Id!, ids, repeated, anchors );
+            PrintFormulaMarkup.Expand( document.Dom );
             RewriteReferences( document, sectionIds, repeated );
             notes.Prepare( document.Dom, document.Path, document.Source, book.Resources );
             if ( indexHolder is not null && document.Path == additions.Index.SectionPath && !indexPlaced )

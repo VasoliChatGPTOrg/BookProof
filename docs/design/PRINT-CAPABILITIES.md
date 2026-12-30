@@ -27,6 +27,7 @@ The Print command sends the PDF that Export PDF writes ([#418](https://github.co
 | Right-to-left and mixed text | Reading order, joined letters, marks, binding on the right edge | `PrintTextPlacement`, `PrintPageDirection` |
 | Characters no font has | An empty box and a finding with the code point and the page | `PrintLayout.UncoveredCharacter` |
 | Presentation MathML: fractions, roots, scripts, matrices, accents | Text and lines of the PDF. A font with a `MATH` table gives the best shapes; without one the engine derives the measures | `PrintCapabilities.SupportedContent`, `PrintMathText.StretchedSigns` |
+| `mfenced` and `mlabeledtr`, which browsers set without their signs and number | Fences, separators and the number of the equation in a column beside it | `PrintMathText.FencesAndLabels` |
 | SVG, inline or as an image, with text and `foreignObject` | Vector drawing with text | `PrintCapabilities.SupportedContent` |
 | Vertical writing, ruby | Set as text | `PrintCapabilities.SupportedContent` |
 | Stylesheets of the book | Each applies to the documents that link or hold it, in the order each states them. Rules for a document's root (`html.vrtl`), body (`body.cover`, `body > p`) and IDs apply to that document. Pages the print adds take the styles most documents share | `PrintDocumentStyles`, `PrintModelSuite.DocumentSelectors` |
@@ -41,8 +42,7 @@ The Print command sends the PDF that Export PDF writes ([#418](https://github.co
   - `iframe`, `canvas`, and `video` or `audio` without fallback text or a poster print nothing;
   - `object` and `embed` print nothing where they hold neither a picture nor fallback text, and so does an `input` picture;
   - a `select` that shows several choices, groups or labels them prints one choice or none;
-  - `mfenced` loses its fences and separators, `mlabeledtr` its label and `menclose` its enclosure; content MathML
-    prints nothing; `mstack` and `mlongdiv` run together on one line;
+  - `menclose` loses its enclosure; content MathML prints nothing; `mstack` and `mlongdiv` run together on one line;
   - `epub:switch` prints its case and its default.
 
   The finding follows from the source. An element that the book hides with `display: none` is therefore reported too: the
