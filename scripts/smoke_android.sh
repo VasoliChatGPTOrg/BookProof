@@ -18,6 +18,7 @@ hardware_profile=pixel
 port=5554
 boot_timeout=180
 startup_checks=10
+stop_checks=30
 demo_checks=30
 # The simulated device can exhaust a short retry budget without waiting for emulator timeouts.
 workflow_checks=${BOOKPROOF_ANDROID_WORKFLOW_CHECKS:-180}
@@ -68,6 +69,12 @@ start_emulator() {
         timeout 20 adb logcat -d -t 600 >"$output/logcat.txt" 2>&1 || true
         timeout 20 adb emu kill >>"$output/emulator.log" 2>&1 || true
         kill -TERM "$emulator_pid" 2>/dev/null || true
+        # #675. An emulator can ignore both requests. Waiting for it cancelled a job whose check had passed (2890).
+        for (( check = 0; check < stop_checks; check++ )); do
+            kill -0 "$emulator_pid" 2>/dev/null || break
+            sleep 1
+        done
+        kill -KILL "$emulator_pid" 2>/dev/null || true
         wait "$emulator_pid" 2>/dev/null || true
         rm -rf -- "$ANDROID_AVD_HOME"
     }

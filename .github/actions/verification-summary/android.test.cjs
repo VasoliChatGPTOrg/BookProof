@@ -175,6 +175,10 @@ if [[ $1 == '-list-avds' ]]; then
   fi
 else
   echo "emulator started $*"
+  if [[ $BOOKPROOF_SMOKE_TEST == 'emulator-stuck' ]]; then
+    trap '' TERM
+    for _ in {1..300}; do /bin/sleep 0.1; done
+  fi
 fi
 `,
   // The package itself is checked in mobile-package.test.cjs.
@@ -297,6 +301,14 @@ test('Android runs the workflow on a connected phone whose owner answers the pic
   assert.equal(read('uninstalled').trim(), 'uninstalled');
   assert.match(read('device.txt'), /Build: FP5\.TT4S\nSystem: Android 14 on Fairphone FP5, API 34/);
   assert.match(report, /^PASS Android 14 on Fairphone FP5 startup and document workflow/m);
+});
+
+// #575, #675. In run 2890 the check had passed and the emulator then ignored every request to end. The script waited for it until the job was cancelled.
+test('Android ends an emulator that ignores the request to stop', t => {
+  const {status, error, report, has} = smoke(t, 'emulator-stuck');
+  assert.equal(status, 0, error);
+  assert.match(report, /^PASS Android 12 AOSP startup and document workflow/m);
+  assert.ok(has('logcat.txt'));
 });
 
 // #707. An installation holds the work of the owner, so the check neither replaces nor removes it.
