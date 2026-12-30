@@ -201,7 +201,8 @@ does not open overflow menus or trigger contextual pages that need an object sel
 
 #### Remaining evidence
 
-- [ ] Compare all twelve workspace strips and 27 pages at the same revision.
+- [x] Compare all twelve workspace strips and 27 pages at the same revision.
+  [Checks 2881](native-verification.md) records group order, extra and missing groups and the limits of the control trees.
 - [x] Check enabled state and focus with keyboard, pointer and a translated interface.
   [One walk](../../../tests/BookProof.App.Tests/ShellChecks.RibbonFocus.cs) uses Tab alone on all 27 pages, in Serbian and
   in Hebrew, which reads from the right. Tab reaches every available control and no unavailable one, focus is visible, each control
