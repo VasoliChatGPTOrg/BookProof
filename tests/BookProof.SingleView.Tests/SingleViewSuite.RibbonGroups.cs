@@ -37,7 +37,10 @@ internal sealed partial class SingleViewSuite
         }
 
         Assert.True( faults.Count == 0, $"{faults.Count} faults: " + string.Join( "; ", faults ) );
-        Assert.True( opened > pages.Count && pages.Count > 18, $"Only {opened} groups of {pages.Count} pages were opened" );
+        // An edition can leave out workspaces and their pages (#646). Of those that it has, only Compare needs a second book.
+        var missed = studio.Ribbon.Items.OfType<TabItem>().Select( page => page.Tag ).OfType<StudioRibbonTab>().Where( tab => tab != StudioRibbonTab.Compare && !pages.Contains( tab ) );
+        Assert.Empty( missed );
+        Assert.True( opened > pages.Count, $"Only {opened} groups of {pages.Count} pages were opened" );
     } );
     }
 
