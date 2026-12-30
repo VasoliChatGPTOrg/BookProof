@@ -138,7 +138,8 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     // #709, "Verify ... overflow", "Preserve comfortable touch sizes" and "No clipped controls or unreachable commands": the check above opens one group of one page.
     // A phone folds most groups, so what a finger can use there is what their popups show.
     // #709, "unclipped localized labels", and #573, criterion 2: the cards of the style and theme galleries cut their names in half of the languages, and the
-    // expanded gallery was wider than a phone. Armenian has the longest names that are read from left to right in one script.
+    // expanded gallery was wider than a phone. The captions of folded groups were drawn larger than they were measured, which put the last letter of a long word
+    // on a line of its own. Armenian has the longest names that are read from left to right in one script.
     [ AvaloniaTheory( DisplayName = "Every folded ribbon group shows all its commands to a finger" ) ]
     [ InlineData( 390, 844, "en" ) ]
     [ InlineData( 390, 844, "hy" ) ]
