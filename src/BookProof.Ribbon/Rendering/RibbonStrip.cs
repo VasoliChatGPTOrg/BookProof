@@ -269,18 +269,9 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         if ( _collapsedCaptionWidth > 0 )
             return _collapsedCaptionWidth;
         var caption = _shortLabel.Text ?? "";
-        var probe = Text( caption );
-
-        var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( Measured ).DefaultIfEmpty( 0 ).Max();
-        var whole = Measured( caption );
+        var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( word => TextWidth( word ) ).DefaultIfEmpty( 0 ).Max();
+        var whole = TextWidth( caption );
         return _collapsedCaptionWidth = Math.Ceiling( Math.Max( longestWord, whole / CollapsedCaptionLines ) + CollapsedCaptionInset );
-
-        double Measured( string text )
-        {
-            probe.Text = text;
-            probe.Measure( Avalonia.Size.Infinity );
-            return probe.DesiredSize.Width;
-        }
     }
 
     /// <summary>

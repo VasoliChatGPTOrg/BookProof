@@ -116,7 +116,8 @@ public sealed partial class StudioWindow
 
         public Button ListAction( string id, string title, string icon, Flyout flyout ) => Window.GalleryRows.Create( id, title, icon, flyout );
 
-        public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false ) => RibbonGallery.Create( cards, title, expand, cancel, quick );
+        public Control Strip( Control cards, double cardWidth, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false ) =>
+            RibbonGallery.Create( cards, title, expand, cancel, quick, cardWidth );
 
         public string SelectedStyleId
         {

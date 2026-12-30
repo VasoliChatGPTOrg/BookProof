@@ -11,13 +11,10 @@ public static class InterfacePresentation
     /// <summary>The direction that the themes give every window and pop-up.</summary>
     private const string DirectionResource = "Studio.Interface.Direction";
 
-    /// <summary>The interface font of the control themes.</summary>
-    private const string FontResource = "ContentControlThemeFontFamily";
-
     public static void Apply( Application application, InterfaceLocale locale )
     {
         application.Resources[ DirectionResource ] = locale.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         InterfaceFonts.Prepare( locale );
-        application.Resources[ FontResource ] = InterfaceFonts.Family( locale.Script );
+        application.Resources[ InterfaceFontResource ] = InterfaceFonts.Family( locale.Script );
     }
 }

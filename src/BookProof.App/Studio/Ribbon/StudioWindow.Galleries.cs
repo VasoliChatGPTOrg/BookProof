@@ -37,7 +37,16 @@ public sealed partial class StudioWindow
                 _homeBlock.AfterDropDownCloses( () => StartCommand( ParagraphPropertyWorkflows.TagPrefix + tag ) );
             }
         };
+        _homeBlock.AttachedToVisualTree += FitBlockChoice;
         return _homeBlock;
+    }
+
+    /// <summary>Widens the block choice once it has its font, when a language names an element with more letters than the design leaves room for (#709).</summary>
+    private void FitBlockChoice( object? sender, VisualTreeAttachmentEventArgs e )
+    {
+        const string width = "Ribbon.BlockChoiceWidth";
+        _homeBlock.AttachedToVisualTree -= FitBlockChoice;
+        StudioLayout.Replace( _homeBlock, width, Math.Max( StudioLayout.Number( width ), ChoiceWidth( _homeBlock, tag => BlockCaption( tag as string ) ) ) );
     }
 
     private GalleryActions GalleryRows => field ??= new( Events, CommandUnavailable, () => Galleries.ClearPreview(), ExecuteAsync );

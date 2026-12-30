@@ -137,10 +137,13 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
 
     // #709, "Verify ... overflow", "Preserve comfortable touch sizes" and "No clipped controls or unreachable commands": the check above opens one group of one page.
     // A phone folds most groups, so what a finger can use there is what their popups show.
+    // #709, "unclipped localized labels", and #573, criterion 2: the cards of the style and theme galleries cut their names in half of the languages, and the
+    // expanded gallery was wider than a phone. Armenian has the longest names that are read from left to right in one script.
     [ AvaloniaTheory( DisplayName = "Every folded ribbon group shows all its commands to a finger" ) ]
-    [ InlineData( 390, 844 ) ]
-    [ InlineData( 800, 1280 ) ]
-    public void FoldedGroups( int width, int height ) => _suite.FoldedGroups( width, height );
+    [ InlineData( 390, 844, "en" ) ]
+    [ InlineData( 390, 844, "hy" ) ]
+    [ InlineData( 800, 1280, "en" ) ]
+    public void FoldedGroups( int width, int height, string language ) => InLanguage( language, () => _suite.FoldedGroups( width, height ) );
 
     // #647 and #573: the phone picker must fit its view and list only installed
     // workspaces, in catalog order, even when the edition omits layout modules.

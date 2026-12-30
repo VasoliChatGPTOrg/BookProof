@@ -34,6 +34,14 @@ public static class StudioLayout
         return values.Count > 0 ? values : throw InvalidMetric( name );
     }
 
+    /// <summary>Gives a metric another value for what stands inside a control.</summary>
+    public static void Replace( StyledElement host, string name, object value ) => host.Resources[ Prefix + name ] = value;
+
+    /// <summary>The width of a gallery that opens at a control, or what a narrow window leaves of it between two insets.</summary>
+    public static double GalleryWidth( double width, double inset, Control? anchor ) => anchor is not null && TopLevel.GetTopLevel( anchor ) is { } window
+        ? Math.Min( width, Math.Max( window.ClientSize.Width - 2 * inset, 0 ) )
+        : width;
+
     public static RowDefinitions Rows( string name, StyledElement? host = null ) => new( Metric<string>( name, host ) );
 
     public static ColumnDefinitions Columns( string name, StyledElement? host = null ) => new( Metric<string>( name, host ) );

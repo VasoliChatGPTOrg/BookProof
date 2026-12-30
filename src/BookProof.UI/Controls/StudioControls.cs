@@ -24,7 +24,12 @@ public static class StudioControls
     /// Makes a choice field as wide as its longest choice in its current font, in the interface language, so
     /// that no choice is cut off and choosing another one does not move nearby controls.
     /// </summary>
-    public static void FitChoice( ComboBox choice )
+    public static void FitChoice( ComboBox choice ) => choice.MinWidth = ChoiceWidth( choice, option => option?.ToString() ?? "" );
+
+    /// <summary>The width that shows every choice of a field whole, in its current font and with its button.</summary>
+    /// <param name="choice">The field, which has its styles.</param>
+    /// <param name="caption">What the field shows for one of its items.</param>
+    public static double ChoiceWidth( ComboBox choice, Func<object?, string> caption )
     {
         const double choiceButtonWidth = 32;
         var probe = new TextBlock
@@ -33,13 +38,39 @@ public static class StudioControls
             FontFamily = choice.FontFamily,
             FontWeight = choice.FontWeight
         };
-        var widest = choice.Items.Select( option => option?.ToString() ?? "" ).Max( caption =>
+        var widest = choice.Items.Max( option =>
         {
-            probe.Text = caption;
+            probe.Text = caption( option );
             probe.Measure( Size.Infinity );
             return probe.DesiredSize.Width;
         } );
-        choice.MinWidth = Math.Ceiling( widest + choice.Padding.Left + choice.Padding.Right + choice.BorderThickness.Left + choice.BorderThickness.Right + choiceButtonWidth );
+        return Math.Ceiling( widest + choice.Padding.Left + choice.Padding.Right + choice.BorderThickness.Left + choice.BorderThickness.Right + choiceButtonWidth );
+    }
+
+    /// <summary>The theme's resource for the font of the interface, which depends on the script of its language.</summary>
+    public const string InterfaceFontResource = "ContentControlThemeFontFamily";
+
+    /// <summary>The width of a line of text in the font of the interface, for a control that needs it before it stands in the window.</summary>
+    /// <param name="text">The line.</param>
+    /// <param name="fontSize">Its size, when it is not the size of ordinary text.</param>
+    public static double TextWidth( string text, double? fontSize = null )
+    {
+        var probe = new TextBlock
+        {
+            Text = text
+        };
+        // A text outside the window has the font of the platform, whose substitutes for other scripts have other widths.
+        if ( Application.Current?.FindResource( InterfaceFontResource ) is FontFamily family )
+        {
+            probe.FontFamily = family;
+        }
+        if ( fontSize is { } size )
+        {
+            probe.FontSize = size;
+        }
+
+        probe.Measure( Size.Infinity );
+        return probe.DesiredSize.Width;
     }
 
     public static T RegisterControl<T>( INameScope names, string name, T control ) where T : Control

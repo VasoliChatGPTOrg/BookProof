@@ -46,15 +46,7 @@ internal sealed class PrintGallery
     public bool LinesUp { get; init; }
 
     /// <summary>Makes the gallery this wide, or as wide as a narrow window leaves room for, and returns the width it has.</summary>
-    public double Fit( double width )
-    {
-        if ( Flyout.Target is { } target && TopLevel.GetTopLevel( target ) is { } window )
-        {
-            width = Math.Min( width, Math.Max( window.ClientSize.Width - 2 * StudioLayout.Number( "PrintGallery.WindowInset" ), 0 ) );
-        }
-
-        return _panel.Width = width;
-    }
+    public double Fit( double width ) => _panel.Width = StudioLayout.GalleryWidth( width, StudioLayout.Number( "PrintGallery.WindowInset" ), Flyout.Target );
 
     /// <summary>One choice: it closes the gallery and is stated. The current one is outlined and has a mark in a last column of its own.</summary>
     /// <param name="id">What identifies the choice.</param>

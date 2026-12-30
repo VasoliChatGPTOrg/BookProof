@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Vipl.BookProof.App;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.Ribbon;
@@ -67,6 +68,26 @@ internal sealed partial class SingleViewSuite
             yield break;
         }
 
+        foreach ( var fault in CommandFaults( view, studio, popup ) )
+        {
+            yield return fault;
+        }
+        foreach ( var expand in FoldedGroupPopup.Commands( popup ).Where( command => command is { Tag: Flyout, IsEffectivelyEnabled: true } ).ToArray() )
+        {
+            var gallery = ( Flyout ) expand.Tag!;
+            expand.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Settle( view );
+            foreach ( var fault in CommandFaults( view, studio, ( ( Control ) gallery.Content! ).FindAncestorOfType<FlyoutPresenter>()! ) )
+            {
+                yield return "expanded " + fault;
+            }
+            gallery.Hide();
+            Settle( view );
+        }
+    }
+
+    private static IEnumerable<string> CommandFaults( Avalonia.Controls.Window view, StudioWindow studio, FlyoutPresenter popup )
+    {
         var target = StudioLayout.Number( "Target.Minimum", studio );
         foreach ( var control in FoldedGroupPopup.Commands( popup ) )
         {

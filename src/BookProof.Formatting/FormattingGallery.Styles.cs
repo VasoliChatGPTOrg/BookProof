@@ -81,7 +81,7 @@ public sealed partial class FormattingGallery
         var content = Strip( false );
         var quick = Strip( true );
         return new( content, quick, [ .. commands ] );
-        Control Strip( bool forQuickAccess ) => host.Strip( StyleCards( styles, commands ), FormattingText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearPreview, forQuickAccess );
+        Control Strip( bool forQuickAccess ) => host.Strip( StyleCards( styles, commands ), _styleCardWidth.Value, FormattingText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearPreview, forQuickAccess );
     }
 
     /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>
@@ -101,6 +101,7 @@ public sealed partial class FormattingGallery
             AttachStylePreview( button, style );
             cards.Children.Add( button );
         }
+        GalleryCards.Resize( cards, _styleCardWidth.Value );
         return cards;
     }
 

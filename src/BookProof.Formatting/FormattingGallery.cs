@@ -2,6 +2,7 @@ using Avalonia.Controls.Documents;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Vipl.BookProof.UI.Diagnostics;
 
 namespace Vipl.BookProof.Formatting;
@@ -33,7 +34,7 @@ public interface IFormattingGalleryHost
 
     Button ListAction( string id, string title, string icon, Flyout flyout );
 
-    Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false );
+    Control Strip( Control cards, double cardWidth, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false );
 }
 
 /// <summary>Shows styles, themes and palettes and reverts transient formatting on focus or pointer departure.</summary>
@@ -48,6 +49,9 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
     private readonly List<IDisposable> _galleryPreview = [];
     private Button? _previewOwner;
     private readonly ContentControl _designGallery = new();
+    // The window is built anew for another interface language, and this gallery with it.
+    private readonly Lazy<double> _styleCardWidth = new( () => GalleryCards.Width( BookStyles.Defaults.Select( BookStyles.DisplayName ), StudioLayout.Number( "StyleGallery.Card.NameFontSize" ) ) );
+    private readonly Lazy<double> _designCardWidth = new( () => GalleryCards.Width( BookThemes.Presets.Select( BookThemes.DisplayName ) ) );
 
     public string? CandidateDesign { get; set; }
 
@@ -147,7 +151,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
         return button;
     }
 
-    /// <summary>Columns of whole cards in an expanded gallery; character styles are few and take wider cards.</summary>
+    /// <summary>The most columns of whole cards in an expanded gallery; character styles are few and take wider cards.</summary>
     private const int GalleryColumns = 5, CharacterStyleColumns = 3;
 
     /// <summary>
@@ -163,29 +167,35 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
         };
         Describe( collapse, FormattingText.CollapseGallery );
         collapse.Click += ( _, _ ) => flyout.Hide();
+        // In a narrow window the hint takes more lines instead of pushing the button out of the panel.
+        var hint = WrappedText( FormattingText.GalleryHoverHint );
+        hint.Classes.Add( StudioClasses.Muted );
+        hint.HorizontalAlignment = HorizontalAlignment.Right;
+        hint.VerticalAlignment = VerticalAlignment.Center;
         return new StackPanel
         {
+            Width = StudioLayout.GalleryWidth( StudioLayout.Number( "StyleGallery.Expanded.Width" ), StudioLayout.Number( "StyleGallery.Expanded.WindowInset" ), flyout.Target ),
             Classes = { StudioClasses.GalleryPanel },
             Children =
             {
                 new Grid
                 {
-                    ColumnDefinitions = new( "*,Auto,Auto" ),
+                    ColumnDefinitions = new( "Auto,*,Auto" ),
                     Classes = { StudioClasses.GalleryHeader },
                     Children =
                     {
-                        Text( title, StudioClasses.Strong ), At( Text( FormattingText.GalleryHoverHint, StudioClasses.Muted ), 0, 1 ), At( collapse, 0, 2 )
+                        Text( title, StudioClasses.Strong ), At( hint, 0, 1 ), At( collapse, 0, 2 )
                     }
                 }
             }
         };
     }
 
-    private static void GallerySection( StackPanel panel, string caption, int columns, IEnumerable<Control> cards )
+    private static void GallerySection( StackPanel panel, string caption, int columns, double cardWidth, IEnumerable<Control> cards )
     {
         var grid = new UniformGrid
         {
-            Columns = columns,
+            Columns = GalleryCards.Columns( columns, panel.Width, cardWidth ),
             Classes = { StudioClasses.GalleryGrid }
         };
         grid.Children.AddRange( cards );
@@ -221,6 +231,7 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
             GallerySection( panel,
                 group.Key ? FormattingText.ParagraphStyles : FormattingText.CharacterStyles,
                 group.Key ? GalleryColumns : CharacterStyleColumns,
+                _styleCardWidth.Value,
                 group.Select( style => ExpandedStyleCard( style, flyout ) ) );
         }
 
@@ -277,12 +288,14 @@ public sealed partial class FormattingGallery( IFormattingGalleryHost host, Book
         host.RefreshDesignCommands();
         var cards = Row( [ .. themes.Select( Control ( theme ) => DesignCard( theme ) ) ] );
         cards.Classes.Add( StudioClasses.DesignGallery );
+        GalleryCards.Resize( cards, _designCardWidth.Value );
         _designGallery.Content = host.Strip( cards,
+            _designCardWidth.Value,
             FormattingText.RibbonMoreThemes,
             flyout =>
         {
             var panel = GalleryPanel( FormattingText.RibbonBookDesign, flyout );
-            GallerySection( panel, FormattingText.RibbonBookDesigns, GalleryColumns, themes.Select( theme => DesignCard( theme, flyout ) ) );
+            GallerySection( panel, FormattingText.RibbonBookDesigns, GalleryColumns, _designCardWidth.Value, themes.Select( theme => DesignCard( theme, flyout ) ) );
             return GalleryWithActions( panel,
                 flyout,
                 ( BookDesignCommands.New, FormattingText.CreateBookDesign, "plus" ),
