@@ -1,5 +1,50 @@
 # Verification and architecture checkpoint
 
+## Architecture acceptance for #675 — 2026-12-29
+
+[Checks 2881](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52613293847)
+passed on attempt 4 and [Applications](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52640788713)
+passed on the same main commit, `3490db8941b9dc4dc826ddcaf4be4ead745b8b77`.
+The [artifact handoff](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8204066379)
+covers version 0.3.0.2881. No release was published.
+
+| Gate | Evidence and limits |
+| --- | --- |
+| Package boundaries and ownership | [Preparation](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52613293847/job/162810618726) checked the registry and contract boundaries. [Print](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52613293847/job/162811282193) was the sole module worker. It took 29m50s including 28m03s for the combined cleanup, inspection, build and test step. All 294 tests passed before package promotion. |
+| Platform coverage | Eight [macOS package jobs](../CI-ARTIFACTS.md#test-and-analysis-results) spent 37.55 runner minutes on 32 successful suite steps. A step can reuse a verified result. Count actual executions from native test reports. The one-worker result establishes scoped package production only. |
+| Editions | Five contract jobs passed. [Reading](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52613293847/job/162829597300) ran the contract tests, published and launched the trimmed Linux x64 executable and verified its packages. [Full verification](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52640788713/job/162903493180) covered seven desktop and three portable downloads under the [edition matrix](EDITION-MATRIX-671.md). Reading remains a contract target and iOS a simulator target. |
+
+### Cost including retries
+
+For the Actions jobs API use `filter=all` and paginate both runs. Count each
+(job name, start time, completion time) once within a run because later attempts
+carry earlier results forward. Sum durations before rounding. Exclude skipped
+jobs and four capacity cancellations with no runner assigned. These are raw
+runner minutes without billing multipliers.
+
+| Work | Seconds | Runner minutes |
+| --- | ---: | ---: |
+| Successful Checks jobs retained in the final result | 17,207 | 286.78 |
+| Three earlier Windows x64 fallback builds and eight failed gate jobs | 613 | 10.22 |
+| Applications, including composition verification | 840 | 14.00 |
+| Total | 18,660 | 311.00 |
+
+Elapsed time from the first job start to the final download check was 171m06s
+(21:06:33 to 23:57:39 UTC), including queue gaps and retries. The last iPhone
+smoke check finished at 23:53:32 UTC. This sample measures delivery through
+Applications. The [earlier comparisons](#what-the-server-actually-ran) cover
+leaf and shared changes separately. A comparable isolated shared-contract
+measurement on the current graph is still needed to quantify the change from MOD-01.
+
+### Remaining acceptance evidence
+
+Keep #675 open pending the immutable feed review (#663), distribution and
+rollback review (#673) and incremental verification evidence (#703). The
+[tool inventory](../TOOLCHAIN.md), [semantic tooling measurements](../AGENT-TOOLING.md#look-up-a-symbol-across-modules-675)
+and [module authoring and release guide](../CI-ARTIFACTS.md#adding-a-capability)
+describe the supporting checks. Apply this checkpoint only to the tested
+revision. Subsequent changes to References tests and PeachPDF need their own evidence.
+
 ## Acceptance evidence on main — 2026-12-27
 
 At `54b6f714e`, run `node .github/actions/verification-summary/ownership.cjs` from the root.
