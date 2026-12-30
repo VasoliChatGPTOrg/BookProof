@@ -58,13 +58,7 @@ public sealed class PrintRibbonView( Func<PrintProfileEditor> editor,
     /// </summary>
     private SplitButton MenuButton( PrintRibbonCommand command, Flyout menu )
     {
-        var button = new SplitButton
-        {
-            Tag = command.Id,
-            Content = Column( Glyph( command.Icon ), Text( command.Label ) ),
-            Flyout = menu,
-            Classes = { StudioClasses.RibbonLarge }
-        };
+        var button = SplitCommand( command.Id, Column( Glyph( command.Icon ), Text( command.Label ) ), menu );
         button.Click += ( _, _ ) => menu.ShowAt( button );
         track( command.Id, button );
         DescribeControl( command, button );

@@ -248,13 +248,7 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
 
     private SplitButton RibbonSplit( string id, string label, string icon, params ( string Label, string Id )[] options )
     {
-        var split = new SplitButton
-        {
-            Tag = id,
-            Content = Column( Glyph( icon ), Text( label ) ),
-            Flyout = RibbonChoices( options ),
-            Classes = { StudioClasses.RibbonLarge }
-        };
+        var split = SplitCommand( id, Column( Glyph( icon ), Text( label ) ), RibbonChoices( options ) );
         Describe( split, label );
         host.Track( id, split );
         split.Click += ( _, _ ) => host.Start( id );

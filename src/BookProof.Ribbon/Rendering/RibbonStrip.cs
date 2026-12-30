@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
@@ -183,6 +184,7 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
             RowDefinitions = new( _rows )
         };
         _full.Children.Add( commands );
+        AutomationProperties.SetName( _full, label );
         var caption = Text( label, StudioClasses.RibbonGroupLabel );
         caption.Classes.Add( StudioClasses.Muted );
         caption.HorizontalAlignment = HorizontalAlignment.Center;
@@ -209,10 +211,13 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         _flyout.Opening += ( _, _ ) =>
         {
             _full.Classes.Remove( StudioClasses.RibbonCompact );
+            // Without a command to focus, the popup would send the focus to the next control of the window, where Escape does not close it.
+            _full.Focusable = !_full.GetLogicalDescendants().OfType<InputElement>().Any( command => command is { Focusable: true, IsEffectivelyEnabled: true } );
             _flyout.Content = _full;
         };
         _flyout.Closed += ( _, _ ) =>
         {
+            _full.Focusable = false;
             _flyout.Content = null;
             if ( Size == RibbonGroupSize.Collapsed )
                 return;

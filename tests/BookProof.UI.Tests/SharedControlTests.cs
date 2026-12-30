@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
@@ -125,5 +127,48 @@ public sealed class SharedControlTests
         Dispatcher.UIThread.RunJobs();
         Assert.Equal( styled, inner.Opacity );
         window.Close();
+    }
+
+    // #709, "keyboard-only operation": Avalonia runs a split button when Enter or Space is released. Enter that opens a folded ribbon group, or closes a dialog above
+    // the button, is pressed elsewhere and released on it, which ran the command: opening the automation rules by keyboard also opened their dialog.
+    [ AvaloniaTheory( DisplayName = "A split button runs its command for a key pressed on it and not for one that was pressed elsewhere" ) ]
+    [ InlineData( Key.Enter ) ]
+    [ InlineData( Key.Space ) ]
+    public void SplitCommandNeedsItsOwnKey( Key key )
+    {
+        // Only a templated button takes the focus.
+        Application.Current!.Styles.Insert( 0, new FluentTheme() );
+        var button = StudioControls.SplitCommand( "paste", "Paste", new MenuFlyout() );
+        TextBox other = new();
+        Window window = new()
+        {
+            Content = new StackPanel
+            {
+                Children = { button, other }
+            }
+        };
+        var runs = 0;
+        button.Click += ( _, _ ) => runs ++;
+        window.Show();
+        Assert.True( button.Focus() );
+        Send( InputElement.KeyUpEvent );
+        Assert.Equal( 0, runs );
+
+        Send( InputElement.KeyDownEvent );
+        Send( InputElement.KeyUpEvent );
+        Assert.Equal( 1, runs );
+
+        Send( InputElement.KeyDownEvent );
+        Assert.True( other.Focus() && button.Focus() );
+        Send( InputElement.KeyUpEvent );
+        Assert.Equal( 1, runs );
+        window.Close();
+        return;
+
+        void Send( RoutedEvent phase ) => button.RaiseEvent( new KeyEventArgs
+        {
+            RoutedEvent = phase,
+            Key = key
+        } );
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Frozen;
 using System.Globalization;
 using System.Text.Json;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
@@ -442,6 +443,34 @@ public static class StudioControls
         var geometries = root.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,
             i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
         return new( geometries, root.GetProperty( "grid" ).GetDouble(), root.GetProperty( "strokeWidth" ).GetDouble() );
+    }
+
+    /// <summary>
+    /// A command with a menu of choices beside it. Avalonia runs the command of a split button when Enter or Space is released. The key that opened the
+    /// folded group of the button, or closed a dialog above it, was pressed elsewhere, and its release must not run the command.
+    /// </summary>
+    public static SplitButton SplitCommand( string id, object face, FlyoutBase choices )
+    {
+        var pressed = false;
+        var button = new SplitButton
+        {
+            Tag = id,
+            Content = face,
+            Flyout = choices,
+            Classes = { StudioClasses.RibbonLarge }
+        };
+        button.AddHandler( InputElement.KeyDownEvent, ( _, e ) => pressed |= e.Key is Key.Enter or Key.Space, RoutingStrategies.Tunnel );
+        button.AddHandler( InputElement.KeyUpEvent, Release, RoutingStrategies.Tunnel );
+        button.LostFocus += ( _, _ ) => pressed = false;
+        return button;
+
+        void Release( object? sender, KeyEventArgs e )
+        {
+            if ( e.Key is not ( Key.Enter or Key.Space ) )
+                return;
+            e.Handled |= !pressed;
+            pressed = false;
+        }
     }
 
     /// <summary>A named, described command button of a docked panel that runs a panel action rather than a routed command.</summary>

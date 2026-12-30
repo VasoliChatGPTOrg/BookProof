@@ -23,32 +23,11 @@ public sealed partial class ShellChecks
         CultureInfo.CurrentUICulture = CultureInfo.DefaultThreadCurrentUICulture!;
         var history = studio.Session.HistoryCount;
         var faults = new List<string>();
-        var visited = new HashSet<StudioRibbonTab>();
-        foreach ( var kind in Enum.GetValues<WorkspaceKind>() )
+        foreach ( var tab in ShowEveryRibbonPage( studio, 1680 ) )
         {
-            Execute( studio, WorkspaceCommand( kind ) );
-            foreach ( var tab in ShowEachRibbonTab( studio, 1680 ).Where( visited.Add ) )
-            {
-                WalkPage( tab );
-            }
-        }
-
-        Execute( studio, "workspace-edit" );
-        foreach ( var ( marker, tab ) in new[]
-        {
-            ( "Cell", StudioRibbonTab.Table ), ( "Picture", StudioRibbonTab.Image ), ( "Local link", StudioRibbonTab.Link ),
-            ( "Note content", StudioRibbonTab.Footnote ), ( "Plain paragraph", StudioRibbonTab.Source )
-        } )
-        {
-            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 1 );
-            SelectRibbonPage( studio, tab );
-            visited.Add( tab );
             WalkPage( tab );
         }
 
-        // File and the first Review page are retired names that open Home and Compare.
-        Assert.Equal( Enum.GetValues<StudioRibbonTab>().Select( WorkspaceTabs.NormalizeRibbon ).Distinct().Order(), visited.Order() );
-        Assert.Equal( 27, visited.Count );
         Assert.True( faults.Count == 0, $"{faults.Count} faults: " + string.Join( "; ", faults ) );
         Assert.Equal( history, studio.Session.HistoryCount );
         Assert.False( studio.Session.HasDrafts );
