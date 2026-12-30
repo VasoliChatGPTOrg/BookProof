@@ -11,10 +11,5 @@ public sealed partial class StudioWindow
 
     private Button LineSpacingMenu() => WithCommandMenu( IconCommand( "line-spacing", ControlsText.LineSpacing, "line-spacing" ), LineSpacings );
 
-    private StackPanel CharacterColorControls() => Row( TextColorMenu(), HighlightMenu() );
-
-    private StackPanel ParagraphLayoutControls() => Row(
-        IconCommand( "align-right", ControlsText.AlignRight, "align-right" ), LineSpacingMenu(), HeadingMenu() );
-
     private Button HeadingMenu() => WithCommandMenu( IconCommand( "heading", FormattingText.Heading, "heading" ), Headings );
 }

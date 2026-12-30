@@ -54,10 +54,17 @@ public sealed class ChangesPanel : ToolPanel
         };
     }
 
+    /// <summary>The panel as a pane shows it: a pane that is too short for its parts scrolls to them (#573).</summary>
+    public OverflowScroll Root { get; }
+
     public ChangesPanel( NameScope names, Func<string, Control> glyph ) : base( names )
     {
         _glyph = glyph;
         RowDefinitions = StudioLayout.Rows( "Changes.Rows" );
+        Root = new()
+        {
+            Content = this
+        };
         Children.Add( _count = Named( "StudioChangeCount", Heading( ControlsText.Changes ) ) );
         Place( this, Query = Named( "StudioChangeSearch", Field( ReviewText.SearchChanges ) ), 1 );
         Place( this,
@@ -96,7 +103,7 @@ public sealed class ChangesPanel : ToolPanel
         } );
         Place( this, _overview, 3 );
         Results.SelectionChanged += ( _, _ ) => UpdateOverviewSelection();
-        Place( this, Results, 4 );
+        Place( this, new ListFrame( "Changes.ListHeight", Results ), 4 );
         _progressText = Named( "StudioReviewProgressLabel", Text( "", StudioClasses.Muted ) );
         _progress = Named( "StudioReviewProgress", new ProgressBar
         {

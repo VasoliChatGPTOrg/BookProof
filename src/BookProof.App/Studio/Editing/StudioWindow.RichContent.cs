@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
 
     private void ResetBookIndex() => BookIndex.Reset();
 
-    private StackPanel ListEditingControls() => Row( ListCommands.Definitions
+    private WrapPanel ListEditingControls() => WrappingRow( ListCommands.Definitions
         .Select( command => IconCommand( command.Id, UiText.Lookup( command.TitleKey ), command.Icon,
             checkable: command.Id is ListCommands.Bulleted or ListCommands.Numbered ) ).ToArray() );
 

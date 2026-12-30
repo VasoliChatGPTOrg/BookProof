@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 
@@ -19,7 +18,9 @@ public sealed class PdfAlignmentPanel
     public ComboBox Markers { get; }
     public ListBox Anchors { get; }
     public TextBlock Mapping { get; }
-    public Grid Root { get; }
+
+    /// <summary>The panel as a pane shows it: a pane that is too short for its parts scrolls to them (#573).</summary>
+    public OverflowScroll Root { get; }
 
     public PdfAlignmentPanel( INameScope names, Control setAnchor, Control removeAnchor, Control resetAnchors, Control verify )
     {
@@ -71,7 +72,7 @@ public sealed class PdfAlignmentPanel
             Content = PdfEvidenceText.IncludePDFInSyncGroup,
             IsChecked = true
         } );
-        Root = new Grid
+        var parts = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
             ColumnDefinitions = StudioLayout.Columns( "PdfAlignment.Columns" ),
@@ -79,26 +80,26 @@ public sealed class PdfAlignmentPanel
         };
         var actions = Wrap( Text( PdfEvidenceText.PhysicalPDFPage ), Page, Text( PdfEvidenceText.FallbackOffset ), Offset, setAnchor, removeAnchor, resetAnchors );
         Grid.SetColumnSpan( actions, 2 );
-        Root.Children.Add( actions );
+        parts.Children.Add( actions );
         var sources = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
             Classes = { StudioClasses.PdfAlignmentSources }
         };
         sources.Children.Add( Markers );
-        Place( sources, Anchors, 1 );
-        Place( Root, sources, 1 );
-        Place( Root,
-            new ScrollViewer
+        Place( sources, new ListFrame( "PdfAlignment.Anchors.MinHeight", Anchors ), 1 );
+        Place( parts, sources, 1 );
+        Place( parts,
+            new StackPanel
             {
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = new StackPanel
-                {
-                    Classes = { StudioClasses.PdfAlignmentDetails },
-                    Children = { Mapping, Wrap( Follow, verify ) }
-                }
+                Classes = { StudioClasses.PdfAlignmentDetails },
+                Children = { Mapping, Wrap( Follow, verify ) }
             },
             1,
             1 );
+        Root = new()
+        {
+            Content = parts
+        };
     }
 }

@@ -68,7 +68,7 @@ public sealed class PublicationPanel( INameScope names,
         {
             Children =
             {
-                _publicationTitle, _publicationState, _publicationCover, _publicationChecks, Row( _publicationSettle, _publicationExport )
+                _publicationTitle, _publicationState, _publicationCover, _publicationChecks, WrappingRow( _publicationSettle, _publicationExport )
             }
         };
         // The panel is built with the window; it reads the readiness again whenever it is shown.

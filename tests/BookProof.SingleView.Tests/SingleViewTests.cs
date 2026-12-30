@@ -173,6 +173,16 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
 
     public static TheoryData<int, int> SmallScreens => [ .. ScreenSizes ];
 
+    // Issue #573, criterion 2 (nothing is cut off), and #521 (every interface language): the checks above stop at what a scrolling pane shows. The list of changes
+    // had no height on a phone and the anchors of a PDF stood below their pane, the Inspector had half of its character commands beyond its edge on a tablet and a
+    // desktop too, and German captions pushed commands of the notes and of the publication out of theirs.
+    [ AvaloniaTheory( DisplayName = "Every command and field of every pane can be scrolled into view" ) ]
+    [ InlineData( 390, 844, true ) ]
+    [ InlineData( 844, 390, true ) ]
+    [ InlineData( 1280, 800, true ) ]
+    [ InlineData( 1280, 800, false ) ]
+    public void PaneReach( int width, int height, bool touch ) => InLanguage( "de", () => _suite.PaneReach( width, height, touch ) );
+
     // #421 and #463: a workspace opens with its own pane on a small screen too. #573, criterion 2: the pane takes no more than half of the room from the text.
     [ AvaloniaTheory( DisplayName = "A workspace that opens with a pane leaves half of a small screen to the text" ) ]
     [ MemberData( nameof( SmallScreens ) ) ]
@@ -221,6 +231,19 @@ public sealed class SingleViewTests( SingleViewFixture fixture ) : IClassFixture
     [ AvaloniaTheory( DisplayName = "A finger can press the check boxes, the fields and the buttons of a dialog on a small screen, at full size" ) ]
     [ MemberData( nameof( DialogScreens ) ) ]
     public void DialogTargets( string dialogs, int width, int height ) => _suite.DialogTargets( DialogGroups[ dialogs ], width, height );
+
+    // Issue #521 (every interface language) and #573, criterion 2 (nothing is cut off): in nearly every language but English the button that starts a blank
+    // workspace could not be reached on a phone, and the privacy note of the Zotero key ran under the buttons on a phone on its side. On the second page of
+    // the designer the list of a workspace's own tabs had no height, and its buttons covered their labels in English too. In Armenian the second proposed
+    // language of a document stood beyond the edge of the phone.
+    [ AvaloniaTheory( DisplayName = "A dialog with long texts scrolls on a phone instead of covering its buttons" ) ]
+    [ InlineData( 390, 844, "de" ) ]
+    [ InlineData( 844, 390, "de" ) ]
+    [ InlineData( 390, 844, "ta" ) ]
+    [ InlineData( 844, 390, "ta" ) ]
+    [ InlineData( 390, 844, "hy" ) ]
+    public void LongDialogs( int width, int height, string language ) =>
+        InLanguage( language, () => _suite.DialogTargets( [ "workspace-customize", "zotero-web-connect", "document-language" ], width, height ) );
 
     private static readonly Dictionary<string, string[]> DialogGroups = new()
     {

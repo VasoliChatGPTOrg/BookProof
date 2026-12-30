@@ -173,7 +173,7 @@ public sealed partial class StudioWindow : Window
         AttachChangeMenu();
         var tree = _navigation.Tree;
         tree.ContextMenu = ContextMenuCommands.Explorer( StudioCommandCatalog.Definitions, EpubFileCommands.ExplorerMenu(), Track );
-        WorkspaceToolTabs.Navigator( tabs, State.Mode, _navigation.Changes, BookNavigation( tree ) );
+        WorkspaceToolTabs.Navigator( tabs, State.Mode, _navigation.Changes.Root, BookNavigation( tree ) );
         return Surface( ToolsDocking.Frame( DockRegion.Left, tabs ) );
     }
 
@@ -206,11 +206,15 @@ public sealed partial class StudioWindow : Window
             } ),
             Cmd( StyleCommands.Modify, FormattingText.ModifyStyle, "stylesheet" ),
             Cmd( ParagraphPropertyWorkflows.PropertiesCommand, FormattingText.DirectParagraphFormatting, "settings" ),
-            Row( InlineFormattingControls(), CharacterColorControls() ),
+            WrappingRow( [ .. InlineFormattingControls(), TextColorMenu(), HighlightMenu() ] ),
             ListEditingControls(),
             TableEditingControls(),
-            Row( IconCommand( "align-left", ControlsText.AlignLeft, "align-left" ), IconCommand( "align-center", ControlsText.AlignCenter, "align-center" ),
-                IconCommand( "justify", DocumentSurfacesText.Justify, "justify" ), ParagraphLayoutControls() )
+            WrappingRow( IconCommand( "align-left", ControlsText.AlignLeft, "align-left" ),
+                IconCommand( "align-center", ControlsText.AlignCenter, "align-center" ),
+                IconCommand( "justify", DocumentSurfacesText.Justify, "justify" ),
+                IconCommand( "align-right", ControlsText.AlignRight, "align-right" ),
+                LineSpacingMenu(),
+                HeadingMenu() )
         ],
         Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" ),
         Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" ),

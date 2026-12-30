@@ -129,6 +129,22 @@ public sealed class SharedControlTests
         window.Close();
     }
 
+    // #573, criterion 2 (nothing is cut off): the list of a workspace's own tabs had no height on a phone. It asks for its own height where the dialog
+    // scrolls, also while it is empty, and takes whatever height a larger one has.
+    [ AvaloniaFact( DisplayName = "A list among other fields asks for a height of its own and fills a larger one" ) ]
+    public void FramedListKeepsItsHeight()
+    {
+        ListFrame list = new( "", new ListBox() )
+        {
+            AskedHeight = 90
+        };
+        list.Measure( Size.Infinity );
+        Assert.Equal( 90, list.DesiredSize.Height );
+        list.Measure( new( 200, 300 ) );
+        list.Arrange( new( 0, 0, 200, 300 ) );
+        Assert.Equal( 300, list.Child!.Bounds.Height );
+    }
+
     // #521, "Avoid clipping, overlapping or inaccessible controls in long translations", and #709, "unclipped localized labels": beside a label of one long word a value of
     // the Inspector lost its end, "Inherited" in Russian among them, although the panel had a line to spare. A list of fonts is longer than any row, so it is still cut.
     [ AvaloniaFact( DisplayName = "The row of a property wraps its label and then moves a text under it before it cuts the text" ) ]

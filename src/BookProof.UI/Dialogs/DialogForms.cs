@@ -130,9 +130,17 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
             Classes = { StudioClasses.DialogPanel }
         };
         shell.Children.Add( Docked( actions, Dock.Bottom ) );
-        // A dialog whose fields name themselves has no heading section and no gap for one. Without a body the heading is the content and fills the
-        // space above the actions.
-        shell.Children.Add( body is null ? top : top.Children.Count == 0 ? body : new DialogSections( top, body ) );
+        // A dialog whose fields name themselves has no heading section and no gap for one. Without a body the heading is the content, fills the
+        // space above the actions and scrolls where a small screen leaves it too little (#573).
+        shell.Children.Add( body switch
+        {
+            null => new OverflowScroll
+            {
+                Content = top
+            },
+            _ when top.Children.Count == 0 => body,
+            _ => new DialogSections( top, body )
+        } );
         return shell;
     }
 
@@ -167,7 +175,7 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
         grid.Classes.Add( style );
         return grid;
 
-        static Control Scrolled( Control pane ) => pane is not StackPanel fields ? pane : new DialogScroll
+        static Control Scrolled( Control pane ) => pane is not StackPanel fields ? pane : new OverflowScroll
         {
             Content = fields
         };

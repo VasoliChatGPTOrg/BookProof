@@ -9,13 +9,11 @@ public sealed partial class StudioWindow
 
     private event Action? ContentControlsChanged;
 
-    private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
-        .Select( id =>
+    private Control[] ContentCommandControls( IEnumerable<string> ids ) => [ .. ids.Select( id =>
     {
         var definition = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id );
         return IconCommand( id, definition.Title, definition.Icon! );
-    } )
-        .ToArray() );
+    } ) ];
 
     private string? ContentEditingUnavailable() => ContentEdits.Unavailable( true, UiText.Lookup );
 

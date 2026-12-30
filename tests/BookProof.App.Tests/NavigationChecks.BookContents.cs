@@ -609,7 +609,7 @@ public sealed partial class NavigationChecks
             "A=A did not switch uniform typography and show its state: " + studio.GlobalStatus.Text );
         Assert.True( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Uniform typography touched the book or made a draft" );
 
-        var options = ( ( StackPanel ) Dividers()[ 0 ].Child! ).Children.OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );
+        var options = ( ( Panel ) Dividers()[ 0 ].Child! ).Children.OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );
         Assert.True( ( ( MenuFlyout ) options.Flyout! ).Items.OfType<MenuItem>().Any( item => Equals( item.Header, DocumentSurfacesText.UniformTypographySettings ) ), "The divider's options lack the uniform typography settings" );
         var widths = Dividers().Select( divider => ( ( Grid ) divider.Parent! ).ColumnDefinitions[ Grid.GetColumn( divider ) ].ActualWidth ).ToArray();
         Assert.True( widths.All( width => width <= StudioLayout.Number( "Shell.Divider", studio ) + .5 ), "The control widened the splitter" );
@@ -624,6 +624,6 @@ public sealed partial class NavigationChecks
 
         Border[] Dividers() => [ .. studio.EditorHost.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-divider-sync" ) ).OrderBy( border => border.TranslatePoint( default, studio )!.Value.X ) ];
 
-        Button? Uniform( Border divider ) => ( ( StackPanel ) divider.Child! ).Children.OfType<Button>().SingleOrDefault( button => button.Classes.Contains( "studio-divider-uniform" ) );
+        Button? Uniform( Border divider ) => ( ( Panel ) divider.Child! ).Children.OfType<Button>().SingleOrDefault( button => button.Classes.Contains( "studio-divider-uniform" ) );
     }
 }

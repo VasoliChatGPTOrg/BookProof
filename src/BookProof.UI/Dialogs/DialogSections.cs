@@ -1,10 +1,12 @@
+using Avalonia.Controls.Primitives;
+
 namespace Vipl.BookProof.UI.Dialogs;
 
 /// <summary>
 /// The heading and the body of a dialog above its actions (#573). The body takes the room that the heading leaves, and a list or a preview in it
 /// scrolls by itself. On a small screen the heading can leave too little. Heading and body then scroll together, and the body keeps a usable height.
 /// </summary>
-public sealed partial class DialogSections : DialogScroll
+public sealed partial class DialogSections : OverflowScroll
 {
     private readonly Sections _sections;
 
@@ -15,6 +17,14 @@ public sealed partial class DialogSections : DialogScroll
     public DialogSections( Control heading, Control body )
     {
         Content = _sections = new( heading, body );
+        // Another page of a body with tabs can need another height.
+        body.AddHandler( SelectingItemsControl.SelectionChangedEvent, ( _, changed ) =>
+        {
+            if ( changed.Source is TabControl )
+            {
+                _sections.InvalidateMeasure();
+            }
+        } );
         Bind( BodyMinHeightProperty, this.GetResourceObservable( "Studio.Layout.Dialog.BodyMinHeight" ) );
     }
 
@@ -59,7 +69,8 @@ public sealed partial class DialogSections : DialogScroll
             // Panes that know their height are short as soon as it does not fit. A list takes any height, so a metric or the content of the body says
             // when it is too short.
             var content = ( _body as Decorator )?.Child;
-            var own = ( content as DialogPanes ?? ( content as Panel )?.Children.OfType<DialogPanes>().FirstOrDefault() )?.HasOwnHeight( availableSize.Width ) == true;
+            var shown = content is TabControl { SelectedContent: Control page } ? page : content;
+            var own = ( shown as DialogPanes ?? ( shown as Panel )?.Children.OfType<DialogPanes>().FirstOrDefault() )?.HasOwnHeight( availableSize.Width ) == true;
             var usable = Math.Max( BodyMinHeight, content?.MinHeight ?? 0 );
             if ( !own && rest >= usable )
                 return Total();

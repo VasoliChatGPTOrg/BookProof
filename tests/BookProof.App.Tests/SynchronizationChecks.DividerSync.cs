@@ -31,7 +31,7 @@ public sealed partial class SynchronizationChecks
         Assert.True( columns.Classes.Contains( "studio-source-columns" ) && Grid.GetColumn( control ) == columns.ColumnDefinitions.Count - 2
             && Math.Abs( middle.Y - columns.Bounds.Height / 2 ) < 2 && Math.Abs( middle.X - columns.ColumnDefinitions.Take( Grid.GetColumn( control ) ).Sum( column => column.ActualWidth ) - columns.ColumnDefinitions[ Grid.GetColumn( control ) ].ActualWidth / 2 ) < 2,
             $"The sync control was not centered on the divider before the Revision pane: {middle} in {columns.Bounds}" );
-        var buttons = ( ( StackPanel ) control.Child! ).Children.OfType<Button>().ToArray();
+        var buttons = ( ( Panel ) control.Child! ).Children.OfType<Button>().ToArray();
         var sync = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-now" ) );
         var locked = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-lock" ) );
         var options = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );

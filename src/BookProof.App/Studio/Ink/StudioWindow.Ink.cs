@@ -20,9 +20,9 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The ink tools as a row of icon buttons for the Annotations panel; the active tool is shown pressed.</summary>
-    private StackPanel InkToolControls()
+    private WrapPanel InkToolControls()
     {
-        var tools = ContentCommandControls( InkCommands.Definitions.Select( entry => entry.Id ) );
+        var tools = WrappingRow( ContentCommandControls( InkCommands.Definitions.Select( entry => entry.Id ) ) );
         ShowActiveInkTool();
         return tools;
     }

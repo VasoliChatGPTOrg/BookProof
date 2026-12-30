@@ -197,10 +197,7 @@ internal sealed partial class SingleViewSuite
             true,
             ( view, host, studio ) =>
     {
-        Wait( () => studio.ExecuteAsync( "toggle-panel:" + pane ) );
-        var idle = studio.WhenIdleAsync();
-        Wait( () => idle );
-        Settle( view );
+        Complete( view, studio, "toggle-panel:" + pane );
         Control region = studio.ToolDock!.RegionFor( pane ) == DockRegion.Bottom ? studio.BottomHost : studio.InspectorHost;
         var scroll = region.GetVisualDescendants().OfType<ScrollViewer>().First( candidate => candidate is { IsEffectivelyVisible: true, Content: StackPanel } );
         Assert.True( studio.ToolDock.IsSelected( pane ) && scroll.Viewport.Height > 0, "The " + pane + " panel is not the one shown" );
@@ -229,10 +226,7 @@ internal sealed partial class SingleViewSuite
         Wait( () => studio.ExecuteAsync( "layout-reset" ) );
         Settle( view );
         Assert.False( studio.BottomHost.IsVisible, "The default layout opens the tools below the text" );
-        Wait( () => studio.ExecuteAsync( "workspace-structure" ) );
-        var idle = studio.WhenIdleAsync();
-        Wait( () => idle );
-        Settle( view );
+        Complete( view, studio, "workspace-structure" );
         var ( pane, room ) = ( studio.BottomHost.Bounds.Height, studio.DocumentHost.Bounds.Height );
         Assert.True( studio.ToolDock!.IsSelected( "module-structure" ) && pane >= WorkspaceToolLayout.DefaultBottomHeight && pane <= room / 2, $"The pane takes {pane} of {room} DIP" );
         CheckTouchLayout( view, host, studio, width, height, true );
@@ -273,17 +267,32 @@ internal sealed partial class SingleViewSuite
             Assert.True( new Rect( 0, 0, width, height ).Contains( OnScreen( dialog ) ), command + " leaves the view: " + OnScreen( dialog ) );
             var scale = OnScreen( dialog ).Width / dialog.Bounds.Width;
             Assert.True( studio.MinHeight > height || scale > 0.99, $"{command} is shown at {scale:P0} of its size" );
-            CheckTargets( dialog );
-            var faults = GuiCaptureReport.Faults( view ).Except( known ).ToArray();
-            Assert.True( faults.Length == 0, command + ": " + string.Join( "; ", faults ) );
-            CheckReach( dialog, command );
-            report?.Add( view, $"single-view-dialog-{command}-{width}", "single-view", "light" );
+            CheckPage( dialog, command, "" );
+            if ( dialog.GetVisualDescendants().OfType<TabControl>().FirstOrDefault() is { } pages )
+            {
+                for ( var page = 1; page < pages.ItemCount; page ++ )
+                {
+                    pages.SelectedIndex = page;
+                    Settle( view );
+                    CheckPage( dialog, command, "-page-" + ( page + 1 ) );
+                }
+            }
+
             dialog.Close();
             Wait( () => running );
             Settle( view );
         }
 
         return;
+
+        void CheckPage( Vipl.BookProof.App.Window dialog, string command, string page )
+        {
+            report?.Add( view, $"single-view-dialog-{command}-{width}-{CultureInfo.CurrentUICulture.Name}{page}", "single-view", "light" );
+            CheckTargets( dialog );
+            var faults = GuiCaptureReport.Faults( view ).Except( known ).ToArray();
+            Assert.True( faults.Length == 0, command + page + ": " + string.Join( "; ", faults ) );
+            CheckReach( dialog, command + page );
+        }
 
         Vipl.BookProof.App.Window? Asked() => view.GetVisualDescendants().OfType<Vipl.BookProof.App.Window>().SingleOrDefault( window => window.IsModal );
     } );
@@ -292,21 +301,80 @@ internal sealed partial class SingleViewSuite
     /// <summary>Checks that each field and button of a dialog comes into view when it takes the focus.</summary>
     private static void CheckReach( Vipl.BookProof.App.Window dialog, string command )
     {
-        foreach ( var control in dialog.GetVisualDescendants().OfType<Control>().Where( control => control is Button or TextBox or ComboBox && control is { Focusable: true, IsEffectivelyVisible: true, IsEffectivelyEnabled: true, TemplatedParent: null } ).ToArray() )
+        foreach ( var control in Fields( dialog ).Where( control => control is { Focusable: true, IsEffectivelyEnabled: true } ).ToArray() )
         {
             control.Focus();
             Dispatcher.UIThread.RunJobs();
             dialog.UpdateLayout();
-            var ( place, shown ) = ( OnScreen( control ), OnScreen( dialog ) );
-            foreach ( var scroll in control.GetVisualAncestors().OfType<ScrollViewer>() )
+            CheckShown( control, dialog, command );
+        }
+    }
+
+    /// <summary>The buttons and fields of a part of the window, without the parts of their own templates.</summary>
+    private static IEnumerable<Control> Fields( Control part ) => part.GetVisualDescendants()
+        .OfType<Control>()
+        .Where( control => control is Button or TextBox or ComboBox or NumericUpDown && control is { IsEffectivelyVisible: true, TemplatedParent: null } );
+
+    /// <summary>Checks that a control stands inside a part of the window and inside each area that scrolls it.</summary>
+    private static void CheckShown( Control control, Control part, string name )
+    {
+        var ( place, shown ) = ( OnScreen( control ), OnScreen( part ) );
+        foreach ( var scroll in control.GetVisualAncestors().OfType<ScrollViewer>() )
+        {
+            shown = shown.Intersect( OnScreen( scroll ) );
+        }
+
+        // A text field that is higher than its scrolling area only has to begin or end in it.
+        Assert.True( shown.Inflate( TargetTolerance ).Contains( place ) || place.Height > shown.Height && shown.Intersects( place ),
+            $"{name}: {control.Name ?? Avalonia.Automation.AutomationProperties.GetName( control ) ?? control.GetType().Name} at {place} does not come into {shown}" );
+    }
+
+    /// <summary>Runs a command and waits for the work that it starts.</summary>
+    private static void Complete( Avalonia.Controls.Window view, StudioWindow studio, string command )
+    {
+        Wait( () => studio.ExecuteAsync( command ) );
+        var idle = studio.WhenIdleAsync();
+        Wait( () => idle );
+        Settle( view );
+    }
+
+    /// <summary>Opens each pane and checks that each of its buttons and fields can be scrolled into view.</summary>
+    internal void PaneReach( int width, int height, bool touch )
+    {
+        TouchTest( width,
+            height,
+            touch,
+            ( view, _, studio ) =>
+    {
+        Complete( view, studio, "layout-reset" );
+        foreach ( var pane in studio.ToolDock!.PaneIds.ToArray() )
+        {
+            var content = studio.ToolDock.ContentFor( pane );
+            // The first command can only select the tab of a pane whose region is closed.
+            for ( var attempt = 0; attempt < 2 && !Shown(); attempt ++ )
             {
-                shown = shown.Intersect( OnScreen( scroll ) );
+                Complete( view, studio, "toggle-panel:" + pane );
             }
 
-            // A text field that is higher than its scrolling area only has to begin or end in it.
-            Assert.True( shown.Inflate( TargetTolerance ).Contains( place ) || place.Height > shown.Height && shown.Intersects( place ),
-                $"{command}: {control.Name} at {place} does not come into {shown}" );
+            Assert.True( Shown(), pane + " is not shown: " + studio.GlobalStatus.Text );
+            var region = content.FindAncestorOfType<TabControl>()!;
+            foreach ( var control in Fields( content ).Where( control => control.FindAncestorOfType<ListBox>() is null && !control.Classes.Contains( StudioClasses.GalleryPage ) ).ToArray() )
+            {
+                // A list above the control can find its height only while it is in view, which moves the control once more.
+                for ( var step = 0; step < 2; step ++ )
+                {
+                    control.BringIntoView();
+                    Settle( view );
+                }
+
+                CheckShown( control, region, pane );
+            }
+
+            continue;
+
+            bool Shown() => content.IsAttachedToVisualTree() && content is { IsEffectivelyVisible: true, Bounds.Height: > 0 };
         }
+    } );
     }
 
     /// <summary>Opens a workspace and then each of its panes that does not stand in front yet, by the command that shows it.</summary>
@@ -317,15 +385,15 @@ internal sealed partial class SingleViewSuite
             true,
             ( view, host, studio ) =>
     {
-        Open( "layout-reset" );
-        Open( "workspace-" + workspace );
+        Complete( view, studio, "layout-reset" );
+        Complete( view, studio, "workspace-" + workspace );
         CheckTouchLayout( view, host, studio, width, height, true );
         report?.Add( view, $"single-view-{workspace}-{width}", "single-view", "light" );
         foreach ( var pane in panes )
         {
             if ( !Shown( pane ) )
             {
-                Open( "toggle-panel:" + pane );
+                Complete( view, studio, "toggle-panel:" + pane );
             }
 
             Assert.True( Shown( pane ), pane + " is not shown: " + studio.GlobalStatus.Text );
@@ -334,14 +402,6 @@ internal sealed partial class SingleViewSuite
         }
 
         return;
-
-        void Open( string command )
-        {
-            Wait( () => studio.ExecuteAsync( command ) );
-            var idle = studio.WhenIdleAsync();
-            Wait( () => idle );
-            Settle( view );
-        }
 
         bool Shown( string pane ) => studio.ToolDock!.IsSelected( pane ) &&
             ( studio.ToolDock.RegionFor( pane ) == DockRegion.Bottom ? studio.BottomHost.IsVisible : studio.InspectorHost.IsVisible );

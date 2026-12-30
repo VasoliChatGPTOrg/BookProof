@@ -10,6 +10,9 @@ namespace Vipl.BookProof.Shell.Dialogs;
 /// </summary>
 internal sealed class BuiltInTabsPage
 {
+    /// <summary>The layout metric of the height that a list of the designer asks for.</summary>
+    internal const string ListHeight = "WorkspaceDesigner.ListHeight";
+
     private readonly WorkspaceDesignRequest _request;
     private readonly ListBox _tabs;
     private readonly ComboBox _place;
@@ -53,19 +56,13 @@ internal sealed class BuiltInTabsPage
                 WrappedText( ShellText.WorkspaceTabPlace ), _place, WrappingRow( _earlier, _later ), WrappedText( ShellText.WorkspaceTabsHelp ), WrappingRow( blank, reset )
             }
         };
-        View = new()
-        {
-            ColumnDefinitions = new( "*,*" ),
-            Classes = { StudioClasses.DialogPair },
-            Children = { _tabs }
-        };
-        Place( View, actions, 0, 1 );
+        View = Columns( new ListFrame( ListHeight, _tabs ), actions );
         return;
 
         void Move( int direction ) => change( Selected is { } tab ? CustomRibbonEditing.MoveBuiltIn( _workspace, tab, direction ) : null );
     }
 
-    public Grid View { get; }
+    public DialogPanes View { get; }
 
     private StudioRibbonTab? Selected => ( _tabs.SelectedItem as DialogOption<StudioRibbonTab> )?.Value;
 
@@ -86,6 +83,12 @@ internal sealed class BuiltInTabsPage
 
         ShowSelected();
     }
+
+    /// <summary>The two columns of a page, one under the other on a phone.</summary>
+    internal static DialogPanes Columns( Control first, Control second ) => new( "WorkspaceDesigner.Columns", StackedPanes.OwnHeights, ( null, first ), ( null, second ) )
+    {
+        Classes = { StudioClasses.WorkspaceDesignerColumns }
+    };
 
     private void ShowSelected()
     {

@@ -35,6 +35,7 @@ public sealed partial class ShellSuite
             Optional = [ StudioRibbonTab.Proofing ]
         };
         ( StudioRibbonTab, string )[] builtIn = [ ( StudioRibbonTab.Home, "Home" ), ( StudioRibbonTab.Insert, "Insert" ), ( StudioRibbonTab.Proofing, "Proofing" ), ( StudioRibbonTab.View, "View" ) ];
+        using ShellThemes themes = new();
         using WorkspaceDesignerDialog designer = new( new( Desk( "desk", "Desk" ), basis, [], builtIn, [] ) );
         var tabs = Named<ListBox>( "WorkspaceDesignerBuiltInTabs" );
         var place = Named<ComboBox>( "WorkspaceDesignerTabPlace" );

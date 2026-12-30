@@ -76,7 +76,7 @@ public sealed class NotesPanel( IBookNavigationHost host, ReadingHistory history
             Classes = { StudioClasses.DialogForm },
             Children =
             {
-                _notesSearch, _notesFilter, _notesSummary, _notesList, Row( _goToNoteReference, _goToNoteBody )
+                _notesSearch, _notesFilter, _notesSummary, _notesList, WrappingRow( _goToNoteReference, _goToNoteBody )
             }
         };
     }
@@ -85,7 +85,7 @@ public sealed class NotesPanel( IBookNavigationHost host, ReadingHistory history
     {
         var button = new Button
         {
-            Content = Row( Glyph( icon ), Text( title ) ),
+            Content = IconLabel( Glyph( icon ), Text( title ) ),
             Classes = { StudioClasses.Command }
         };
         Describe( button, title );

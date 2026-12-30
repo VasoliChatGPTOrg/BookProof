@@ -423,6 +423,7 @@ public static class StudioClasses
     public const string ValidationStale = "studio-validation-stale";
     public const string WorkspaceBody = "studio-workspace-body";
     public const string WorkspaceDesignerColumn = "studio-workspace-designer-column";
+    public const string WorkspaceDesignerColumns = "studio-workspace-designer-columns";
     public const string WorkspaceDesignerDialog = "studio-workspace-designer-dialog";
     public const string WorkspaceDesignerPreview = "studio-workspace-designer-preview";
     public const string WorkspaceDesignerTabs = "studio-workspace-designer-tabs";

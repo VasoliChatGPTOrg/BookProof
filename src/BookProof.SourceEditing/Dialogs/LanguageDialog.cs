@@ -118,9 +118,9 @@ public sealed class LanguageDialog : DialogView
     }
 
     /// <summary>Common Serbian scripts fill the tag field and switch to an explicit tag.</summary>
-    private StackPanel Shortcuts()
+    private WrapPanel Shortcuts()
     {
-        var shortcuts = Row();
+        var shortcuts = WrappingRow();
         foreach ( var ( label, value ) in new[]
         {
             ( SourceEditingText.SerbianLatin, SerbianLatinTag ), ( SourceEditingText.SerbianCyrillic, SerbianCyrillicTag )

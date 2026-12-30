@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Synchronization;
 
@@ -132,8 +133,10 @@ public sealed class SyncControls( ISyncControlsHost host, Func<string, string> l
         _dividerSyncControls.Add( ( sync, locked ) );
         ShowDividerSync( sync, locked );
         Refresh();
-        var controls = new StackPanel
+        // A pane that is too low for one column of buttons, as on a phone on its side, shows them in two (#573).
+        var controls = new WrapPanel
         {
+            Orientation = Orientation.Vertical,
             Children = { sync, locked }
         };
         if ( textPair )

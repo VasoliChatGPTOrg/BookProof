@@ -246,33 +246,25 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
     [ AvaloniaFact( DisplayName = "A form factor gives a view the touch values of the shared layout and of the modules" ) ]
     public void FormFactorCollectsModules()
     {
-        IStyle[] themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
-        Application.Current!.Styles.AddRange( themes );
-        try
-        {
-            // #709, run 52205337800. Shell owns the document rows and enlarges the tab strip on touch screens.
-            var rows = StudioLayout.Rows( "Document.Rows" );
-            Assert.True( rows.Count == 4 && rows[ 0 ].Height == new GridLength( 32 ) );
-            Assert.Equal( new Thickness( 8, 4 ), StudioLayout.Metric<Thickness>( "Ribbon.TabPadding" ) );
-            Assert.Equal( new Thickness( 4, 0 ), StudioLayout.Metric<Thickness>( "Ribbon.HeaderMargin" ) );
-            ResourceDictionary view = [];
-            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Tablet );
-            Assert.Equal( "44,*,5,150", Value( "Document.Rows" ) );
-            Assert.Equal( new Thickness( 12, 6 ), Value( "Ribbon.TabPadding" ) );
-            Assert.Equal( new Thickness( 8, 0 ), Value( "Ribbon.HeaderMargin" ) );
-            Assert.True( Value( "Command.MinHeight" ) is 40d && Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Shell.SingleToolPanel" ) is null );
-            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Phone );
-            Assert.True( Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Workspace.PhoneMinimumWidth" ) is 320d && Value( "Shell.SingleToolPanel" ) is true );
-            WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Desktop );
-            Assert.Empty( view.MergedDictionaries );
-            return;
+        using ShellThemes themes = new();
+        // #709, run 52205337800. Shell owns the document rows and enlarges the tab strip on touch screens.
+        var rows = StudioLayout.Rows( "Document.Rows" );
+        Assert.True( rows.Count == 4 && rows[ 0 ].Height == new GridLength( 32 ) );
+        Assert.Equal( new Thickness( 8, 4 ), StudioLayout.Metric<Thickness>( "Ribbon.TabPadding" ) );
+        Assert.Equal( new Thickness( 4, 0 ), StudioLayout.Metric<Thickness>( "Ribbon.HeaderMargin" ) );
+        ResourceDictionary view = [];
+        WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Tablet );
+        Assert.Equal( "44,*,5,150", Value( "Document.Rows" ) );
+        Assert.Equal( new Thickness( 12, 6 ), Value( "Ribbon.TabPadding" ) );
+        Assert.Equal( new Thickness( 8, 0 ), Value( "Ribbon.HeaderMargin" ) );
+        Assert.True( Value( "Command.MinHeight" ) is 40d && Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Shell.SingleToolPanel" ) is null );
+        WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Phone );
+        Assert.True( Value( "Dock.Menu.MinHeight" ) is 40d && Value( "Workspace.PhoneMinimumWidth" ) is 320d && Value( "Shell.SingleToolPanel" ) is true );
+        WorkspaceFormFactors.Apply( view, WorkspaceFormFactor.Desktop );
+        Assert.Empty( view.MergedDictionaries );
+        return;
 
-            object? Value( string name ) => view.TryGetResource( "Studio.Layout." + name, null, out var value ) ? value : null;
-        }
-        finally
-        {
-            Application.Current.Styles.RemoveAll( themes );
-        }
+        object? Value( string name ) => view.TryGetResource( "Studio.Layout." + name, null, out var value ) ? value : null;
     }
 
     // #709. V18 help is the default only. A workspace can bind F1 and source shortcuts remain local.
@@ -496,29 +488,31 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         } );
     }
 
+    /// <summary>The shared metrics and those of the shell, for the time of one test.</summary>
+    private sealed class ShellThemes : IDisposable
+    {
+        private readonly IStyle[] _themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
+
+        internal ShellThemes() => Application.Current!.Styles.AddRange( _themes );
+
+        public void Dispose() => Application.Current!.Styles.RemoveAll( _themes );
+    }
+
     /// <summary>Runs a check on the panels around a document, with the metrics of the workspace.</summary>
     private static void ArrangePanels( Action<WorkspacePanelLayout, DocumentSurface, Border, Border> check )
     {
-        IStyle[] themes = [ new StudioMetrics(), new ShellModule().CreateStyles() ];
-        Application.Current!.Styles.AddRange( themes );
-        try
+        using ShellThemes themes = new();
+        Grid body = new()
         {
-            Grid body = new()
-            {
-                ColumnDefinitions = new( "200,5,*,5,220" )
-            };
-            DocumentSurface document = new( new NameScope(), body );
-            Border navigator = new();
-            Border inspector = new();
-            StudioControls.Place( body, navigator, 0 );
-            StudioControls.Place( body, document.Root, 0, 2 );
-            StudioControls.Place( body, inspector, 0, 4 );
-            check( new( body, document, navigator, inspector, body ), document, navigator, inspector );
-        }
-        finally
-        {
-            Application.Current.Styles.RemoveAll( themes );
-        }
+            ColumnDefinitions = new( "200,5,*,5,220" )
+        };
+        DocumentSurface document = new( new NameScope(), body );
+        Border navigator = new();
+        Border inspector = new();
+        StudioControls.Place( body, navigator, 0 );
+        StudioControls.Place( body, document.Root, 0, 2 );
+        StudioControls.Place( body, inspector, 0, 4 );
+        check( new( body, document, navigator, inspector, body ), document, navigator, inspector );
     }
 
     // #651 moves the tab-strip, hidden-region and insertion checks from GuiSuite.Docking (850b1229)

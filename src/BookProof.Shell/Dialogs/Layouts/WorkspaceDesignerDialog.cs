@@ -140,11 +140,11 @@ public sealed class WorkspaceDesignerDialog : DialogView
             Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( Text( ShellText.WorkspaceOwnTabs, StudioClasses.Strong ), Dock.Top ),
+                Docked( Heading( ShellText.WorkspaceOwnTabs ), Dock.Top ),
                 Docked( WrappingRow( _moveUp, _moveDown, _remove ), Dock.Bottom ),
                 Docked( Pair( ShellText.WorkspaceEntryName, _entryName, ShellText.CommandSize, _size ), Dock.Bottom ),
                 Docked( WrappingRow( addTab, _addGroup ), Dock.Bottom ),
-                _structure
+                new ListFrame( BuiltInTabsPage.ListHeight, _structure )
             }
         };
         var commands = new DockPanel
@@ -152,22 +152,18 @@ public sealed class WorkspaceDesignerDialog : DialogView
             Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( Text( ShellText.CommandCatalog, StudioClasses.Strong ), Dock.Top ),
+                Docked( Heading( ShellText.CommandCatalog ), Dock.Top ),
                 Docked( _search, Dock.Top ),
-                Docked( Row( _addCommand ), Dock.Bottom ),
-                _catalog
+                Docked( WrappingRow( _addCommand ), Dock.Bottom ),
+                new ListFrame( BuiltInTabsPage.ListHeight, _catalog )
             }
         };
-        var columns = new Grid
-        {
-            ColumnDefinitions = new( "*,*" ),
-            Classes = { StudioClasses.DialogPair },
-            Children = { own }
-        };
-        Place( columns, commands, 0, 1 );
         var ownTabs = new DockPanel
         {
-            Children = { Docked( _preview, Dock.Top ), columns }
+            Children =
+            {
+                Docked( _preview, Dock.Top ), BuiltInTabsPage.Columns( own, commands )
+            }
         };
         var pages = Forms.Register( "WorkspaceDesignerPages", new TabControl
         {

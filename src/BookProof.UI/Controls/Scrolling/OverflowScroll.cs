@@ -1,7 +1,7 @@
-namespace Vipl.BookProof.UI.Dialogs;
+namespace Vipl.BookProof.UI.Controls;
 
-/// <summary>A part of a dialog that scrolls when it does not fit. A part that fits may draw past its edges, such as the outline of the focus.</summary>
-public class DialogScroll : ScrollViewer
+/// <summary>A part of a dialog or a pane that scrolls when it does not fit. A part that fits may draw past its edges, such as the outline of the focus.</summary>
+public class OverflowScroll : ScrollViewer
 {
     protected override Type StyleKeyOverride => typeof( ScrollViewer );
 
