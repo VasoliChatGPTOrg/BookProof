@@ -64,6 +64,8 @@ another name is listed with the control that does its work.
 
 - Buttons and toggles of dialogs and panels are outlined on the surface; a pressed, open or chosen one takes the selection. Unavailable
   ones only fade. `ShellChecks.ButtonFrames` holds this in all six palettes and `ShellChecks.RibbonFocus` on the 27 pages.
+- A folded ribbon group is flat and shows an icon, its caption and an arrow. The icon is the one of its first command, or three dots where
+  that group has none; the prototype chooses some of them by hand.
 - The frame of a field stays darker than in the prototype, where it has a contrast of 2.0:1 with the surface. A field without a caption
   inside is recognized by its frame, which therefore needs 3:1 (WCAG 2.2, 1.4.11).
 
