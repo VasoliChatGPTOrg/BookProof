@@ -21,6 +21,21 @@ public sealed partial class PreparationChecks
         return ( studio, before );
     }
 
+    // #709 acceptance ("Verify focus order, keyboard-only operation"): the comparison was a stop of the keyboard, with a name and no text, before a document had been chosen.
+    [ AvaloniaFact( DisplayName = "The keyboard stops at the comparison of the automation panel only while it shows a document" ) ]
+    public void EmptyAutomationComparisonIsNoStop()
+    {
+        var studio = OpenRevisionSource( AutomationSource );
+        Execute( studio, "workspace-automation" );
+        Settle( studio );
+        Assert.False( Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ).Focusable );
+        studio.CloseTestSession();
+
+        ( studio, _ ) = DryRunAutomationPlan( LiteralStage( "First", ( "Gamma", "Alpha", "Gamma" ) ) );
+        Assert.True( Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ) is { Focusable: true, Text.Length: > 0 } );
+        studio.CloseTestSession();
+    }
+
     // #598 (per-change staged selection), owner decision of 2026-12-10: the panel lists the dry run's changes checked; unchecking
     // one runs the plan again so a later stage that read its text is no longer proposed and is listed as such, and Apply writes the
     // remaining changes only, as one undoable step.

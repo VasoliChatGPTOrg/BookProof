@@ -73,7 +73,8 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         {
             FontFamily = Mono,
             FlowDirection = FlowDirection.LeftToRight,
-            TextWrapping = TextWrapping.NoWrap
+            TextWrapping = TextWrapping.NoWrap,
+            Focusable = false
         } );
         Describe( _automationComparison, AutomationText.AutomationComparison );
         var ( changesHeading, changes, noLongerProposed ) = AutomationChangeControls();
@@ -193,13 +194,11 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
     {
         if ( _automationComparison is null )
             return;
-        if ( ShownAutomationPreview is not { } preview || _automationFiles?.SelectedItem is not ViewChoice<int> row || row.Value >= preview.Files.Length )
-        {
-            _automationComparison.Text = "";
-            return;
-        }
+        var chosen = _automationFiles?.SelectedItem is ViewChoice<int> row ? ShownAutomationPreview?.Files.ElementAtOrDefault( row.Value ) : null;
+        _automationComparison.Text = chosen is null ? "" : ChangedLines.Of( chosen );
 
-        _automationComparison.Text = ChangedLines.Of( preview.Files[ row.Value ] );
+        // Without a document there is nothing to read, so the keyboard does not stop here.
+        _automationComparison.Focusable = chosen is not null;
     }
 
     public IReadOnlyList<int> SelectedResultRows => _automationResults?.Selection.SelectedIndexes ?? [];
