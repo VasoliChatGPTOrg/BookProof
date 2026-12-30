@@ -16,7 +16,7 @@ public sealed partial class SourceEditingSuite
         var field = ControlAutomationPeer.CreatePeerForElement( editor.TextArea );
         Assert.True( field.IsControlElement() && field.GetAutomationControlType() == AutomationControlType.Edit, "Code is not an edit field." );
         Assert.Equal( "Code", field.GetName() );
-        var line = Assert.IsAssignableFrom<IValueProvider>( field );
+        var line = Assert.IsType<IValueProvider>( field, exactMatch: false );
         List<object?> spoken = [];
         field.PropertyChanged += ( _, change ) => spoken.Add( change.Property == ValuePatternIdentifiers.ValueProperty ? change.NewValue : change.Property );
 

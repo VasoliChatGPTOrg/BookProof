@@ -80,6 +80,8 @@ public sealed class DesignTextRenderer( Control theme,
             block.FontFeatures = SmallCapsFeatures;
         }
 
+        // A screen reader goes from heading to heading of the book (#709). A block that is no heading gets level 0, which means none.
+        AutomationProperties.SetHeadingLevel( block, HtmlGrammar.Headings.IndexOf( tag ) + 1 );
         ApplyUniformTypography( block );
         return block;
         string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
