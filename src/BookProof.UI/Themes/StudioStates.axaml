@@ -29,11 +29,11 @@
   </Style>
   <!-- A field that cannot be used keeps the surface of the fields beside it (#709): its frame and its text fade, without the gray box of Fluent. -->
   <Style Selector="ComboBox:disabled /template/ Border#Background">
-    <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}" />
+    <Setter Property="Background" Value="{TemplateBinding ComboBox.Background}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
   <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement">
-    <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
+    <Setter Property="Background" Value="{TemplateBinding TextBox.Background}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
   <Style Selector="Window.studio Button:disabled TextBlock, Window.studio ToggleButton:disabled TextBlock">
