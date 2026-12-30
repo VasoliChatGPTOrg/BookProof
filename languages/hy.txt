@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Դասավորության ռեսուրսը պ�
 ControlsText.CloseDialog	Փակել
 ControlsText.Inherited	Ժառանգված
 ControlsText.Preview	Նախադիտում
+ControlsText.DecreaseValue	Փոքրացնել՝ {0}
+ControlsText.IncreaseValue	Մեծացնել՝ {0}
+ControlsText.ResizePanels	Փոխել վահանակների չափը
 ControlsText.Save	Պահել
 ControlsText.StyleUsageGoTo	Անցնել
 ControlsText.StyleUsageLocations	Ընտրված ոճի կիրառությունները
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Մինուսի նշան
 FormattingText.DashNonbreakingHyphen	Չընդհատվող գծիկ
 FormattingText.DashSoftHyphen	Փափուկ գծիկ
 FormattingText.Decoration	Ձևավորում
-FormattingText.DecreaseValue	Փոքրացնել՝ {0}
 FormattingText.DeleteNamedStyleAction	Ջնջել «{0}» ոճը
 FormattingText.DirectParagraphFormattingApplied	Ուղղակի ձևաչափումը կիրառվեց ընտրված պարբերություններին։
 FormattingText.DirectParagraphFormattingHelp	Ընտրված է {0} պարբերություն։ Փոխվում են միայն նշված հատկությունները։ Չնշված հատկությունները և ընդհանուր անվանված ոճերը պահպանում են իրենց արժեքները։ CSS երկարությունները մուտքագրեք միավորներով, որտեղ դա պահանջվում է։
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Առանց գունանշման
 FormattingText.HighlightPink	Վարդագույն
 FormattingText.HighlightYellow	Դեղին
 FormattingText.IDClass	{0}\n\nID՝ {1}\nԴաս՝ {2}
-FormattingText.IncreaseValue	Մեծացնել՝ {0}
 FormattingText.InlineFormattingCleared	Ակտիվ սևագրում ուղղակի ներտողային ձևաչափումը մաքրվեց։
 FormattingText.InlineFormattingCopied	Ներտողային ձևաչափումը պատճենվեց։ Ընտրեք թիրախային տեքստը, ապա՝ «Կիրառել պատճենված ներտողային ձևաչափումը» հրամանը։
 FormattingText.InlineFormattingUpdatedDraft	Ընդհանուր սևագրում ներտողային ձևաչափումը թարմացվեց։ Հնարավոր է հետարկել։ Կիրառեք սևագիրը՝ փոփոխությունը խմբագրության մեջ ներառելու համար։

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	தளவமைப்பு வளம் வர
 ControlsText.CloseDialog	மூடு
 ControlsText.Inherited	மரபாகப் பெற்றது
 ControlsText.Preview	முன்னோட்டம்
+ControlsText.DecreaseValue	{0} மதிப்பைக் குறை
+ControlsText.IncreaseValue	{0} மதிப்பைக் கூட்டு
+ControlsText.ResizePanels	பலகங்களின் அளவை மாற்று
 ControlsText.Save	சேமி
 ControlsText.StyleUsageGoTo	செல்
 ControlsText.StyleUsageLocations	தேர்ந்தெடுத்த பாணியின் பயன்பாடுகள்
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	கழித்தல் குறி
 FormattingText.DashNonbreakingHyphen	பிரியா இணைப்புக்குறி
 FormattingText.DashSoftHyphen	மென் இணைப்புக்குறி
 FormattingText.Decoration	அலங்காரம்
-FormattingText.DecreaseValue	{0} மதிப்பைக் குறை
 FormattingText.DeleteNamedStyleAction	{0} பாணியை நீக்கு
 FormattingText.DirectParagraphFormattingApplied	தேர்ந்தெடுத்த பத்திகளில் நேரடி வடிவூட்டல் செயல்படுத்தப்பட்டது.
 FormattingText.DirectParagraphFormattingHelp	தேர்ந்தெடுத்த பத்திகள்: {0}. குறியிட்ட பண்புகள் மட்டுமே மாறும். குறியிடாத பண்புகளும் பகிர்ந்த பெயரிட்ட பாணிகளும் தற்போதைய மதிப்புகளிலேயே இருக்கும். தேவையான இடங்களில் CSS நீளங்களை அலகுகளுடன் உள்ளிடவும்.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	தனிப்படுத்தல் இல்�
 FormattingText.HighlightPink	இளஞ்சிவப்பு
 FormattingText.HighlightYellow	மஞ்சள்
 FormattingText.IDClass	{0}\n\nID: {1}\nவகுப்பு: {2}
-FormattingText.IncreaseValue	{0} மதிப்பைக் கூட்டு
 FormattingText.InlineFormattingCleared	செயலில் உள்ள வரைவில் நேரடி வரியுள் வடிவூட்டல் அழிக்கப்பட்டது.
 FormattingText.InlineFormattingCopied	வரியுள் வடிவூட்டல் நகலெடுக்கப்பட்டது. இலக்கு உரையைத் தேர்ந்தெடுத்து “நகலெடுத்த வரியுள் வடிவூட்டலைச் செயல்படுத்து” என்பதைத் தேர்வுசெய்யவும்.
 FormattingText.InlineFormattingUpdatedDraft	பகிர்ந்த வரைவில் வரியுள் வடிவூட்டல் புதுப்பிக்கப்பட்டது. “செயல்தவிர்” கிடைக்கிறது; உறுதிசெய்ய வரைவைச் செயல்படுத்தவும்.

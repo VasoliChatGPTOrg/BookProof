@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	版面配置資源一定要係有限嘅正數�
 ControlsText.CloseDialog	關閉
 ControlsText.Inherited	繼承
 ControlsText.Preview	預覽
+ControlsText.DecreaseValue	減少{0}
+ControlsText.IncreaseValue	增加{0}
+ControlsText.ResizePanels	調整面板嘅大小
 ControlsText.Save	儲存
 ControlsText.StyleUsageGoTo	前往
 ControlsText.StyleUsageLocations	揀選咗嘅樣式用喺邊
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	減號
 FormattingText.DashNonbreakingHyphen	不斷行連字號
 FormattingText.DashSoftHyphen	軟連字號
 FormattingText.Decoration	裝飾線
-FormattingText.DecreaseValue	減少{0}
 FormattingText.DeleteNamedStyleAction	刪除 {0}
 FormattingText.DirectParagraphFormattingApplied	將直接格式套用咗去揀選咗嘅段落。
 FormattingText.DirectParagraphFormattingHelp	揀選咗 {0} 個段落。淨係會改剔選咗嘅特性。冇剔選嘅特性同共用嘅具名樣式會保留現有嘅值。有需要嘅地方，輸入 CSS 長度要連埋單位。
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	冇螢光標示
 FormattingText.HighlightPink	粉紅色
 FormattingText.HighlightYellow	黃色
 FormattingText.IDClass	{0}\n\nID：{1}\n類別：{2}
-FormattingText.IncreaseValue	增加{0}
 FormattingText.InlineFormattingCleared	清除咗使用緊嘅草稿入面嘅直接行內格式。
 FormattingText.InlineFormattingCopied	複製咗行內格式。揀選目標文字，再揀「套用複製咗嘅行內格式」。
 FormattingText.InlineFormattingUpdatedDraft	喺共用草稿更新咗行內格式。可以復原；套用之後先會提交。

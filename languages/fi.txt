@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Asetteluresurssin on oltava äärellinen positi
 ControlsText.CloseDialog	Sulje
 ControlsText.Inherited	Peritty
 ControlsText.Preview	Esikatselu
+ControlsText.DecreaseValue	Pienennä: {0}
+ControlsText.IncreaseValue	Suurenna: {0}
+ControlsText.ResizePanels	Muuta paneelien kokoa
 ControlsText.Save	Tallenna
 ControlsText.StyleUsageGoTo	Siirry
 ControlsText.StyleUsageLocations	Valitun tyylin käyttökohdat
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Miinusmerkki
 FormattingText.DashNonbreakingHyphen	Sitova yhdysmerkki
 FormattingText.DashSoftHyphen	Tavutusvihje
 FormattingText.Decoration	Koristelu
-FormattingText.DecreaseValue	Pienennä: {0}
 FormattingText.DeleteNamedStyleAction	Poista {0}
 FormattingText.DirectParagraphFormattingApplied	Suora muotoilu otettiin käyttöön valituissa kappaleissa.
 FormattingText.DirectParagraphFormattingHelp	Valittuja kappaleita: {0}. Vain valitut ominaisuudet muuttuvat. Valitsemattomat ominaisuudet ja jaetut nimetyt tyylit säilyttävät arvonsa. Anna CSS-mitat tarvittaessa yksiköineen.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Ei korostusta
 FormattingText.HighlightPink	Vaaleanpunainen
 FormattingText.HighlightYellow	Keltainen
 FormattingText.IDClass	{0}\n\nTunnus: {1}\nLuokka: {2}
-FormattingText.IncreaseValue	Suurenna: {0}
 FormattingText.InlineFormattingCleared	Suora tekstimuotoilu poistettiin aktiivisesta luonnoksesta.
 FormattingText.InlineFormattingCopied	Tekstimuotoilu kopioitiin. Valitse kohdeteksti ja sitten Käytä kopioitua tekstimuotoilua.
 FormattingText.InlineFormattingUpdatedDraft	Tekstimuotoilu päivitettiin yhteiseen luonnokseen. Muutoksen voi kumota; ota luonnos käyttöön valitsemalla Käytä.

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Illa materia de dispositione debet essere unu n
 ControlsText.CloseDialog	Cludere
 ControlsText.Inherited	Ereditatu
 ControlsText.Preview	Previsione
+ControlsText.DecreaseValue	Minuere {0}
+ControlsText.IncreaseValue	Crescere {0}
+ControlsText.ResizePanels	Mutare mesura de illos panellos
 ControlsText.Save	Salvare
 ControlsText.StyleUsageGoTo	Vadere ad
 ControlsText.StyleUsageLocations	Usos de illu istilu selectu
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Segnu menus
 FormattingText.DashNonbreakingHyphen	Lineola non rumpente
 FormattingText.DashSoftHyphen	Lineola asconsa
 FormattingText.Decoration	Decoratione
-FormattingText.DecreaseValue	Minuere {0}
 FormattingText.DeleteNamedStyleAction	Cancellare {0}
 FormattingText.DirectParagraphFormattingApplied	Formatura directa applicata ad illos paragrafos selectos.
 FormattingText.DirectParagraphFormattingHelp	Paragrafos selectos: {0}. Se mutant solu illas proprietates segnatas. Illas non segnatas et illos istilos comunes con nome conservant suos valores. Iscribe longuras CSS con unitates ubi abet opus.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sine lumine
 FormattingText.HighlightPink	Rosa
 FormattingText.HighlightYellow	Galbinu
 FormattingText.IDClass	{0}\n\nID: {1}\nClasse: {2}
-FormattingText.IncreaseValue	Crescere {0}
 FormattingText.InlineFormattingCleared	Formatura directa in linea tollita in illa minuta activa.
 FormattingText.InlineFormattingCopied	Formatura in linea copiata. Selige illu testu de meta et elige Applicare formatura in linea copiata.
 FormattingText.InlineFormattingUpdatedDraft	Formatura in linea renovata in illa minuta comune. Disfacere est paratu; applica per confirmare.

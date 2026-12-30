@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	O recurso de layout deve ser um número positiv
 ControlsText.CloseDialog	Fechar
 ControlsText.Inherited	Herdado
 ControlsText.Preview	Prévia
+ControlsText.DecreaseValue	Diminuir {0}
+ControlsText.IncreaseValue	Aumentar {0}
+ControlsText.ResizePanels	Redimensionar os painéis
 ControlsText.Save	Salvar
 ControlsText.StyleUsageGoTo	Ir para
 ControlsText.StyleUsageLocations	Usos do estilo selecionado
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Sinal de menos
 FormattingText.DashNonbreakingHyphen	Hífen não separável
 FormattingText.DashSoftHyphen	Hífen opcional
 FormattingText.Decoration	Decoração
-FormattingText.DecreaseValue	Diminuir {0}
 FormattingText.DeleteNamedStyleAction	Excluir {0}
 FormattingText.DirectParagraphFormattingApplied	Formatação direta aplicada aos parágrafos selecionados.
 FormattingText.DirectParagraphFormattingHelp	Parágrafos selecionados: {0}. Somente as propriedades marcadas mudam. As propriedades não marcadas e os estilos nomeados compartilhados mantêm seus valores. Insira comprimentos CSS com unidades onde for necessário.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sem realce
 FormattingText.HighlightPink	Rosa
 FormattingText.HighlightYellow	Amarelo
 FormattingText.IDClass	{0}\n\nID: {1}\nClasse: {2}
-FormattingText.IncreaseValue	Aumentar {0}
 FormattingText.InlineFormattingCleared	Formatação inline direta removida do rascunho ativo.
 FormattingText.InlineFormattingCopied	Formatação inline copiada. Selecione o texto de destino e escolha Aplicar formatação inline copiada.
 FormattingText.InlineFormattingUpdatedDraft	Formatação inline atualizada no rascunho compartilhado. Desfazer está disponível; aplique para gravar na Revisão.

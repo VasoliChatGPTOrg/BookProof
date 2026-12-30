@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	De indelingswaarde moet een eindig positief get
 ControlsText.CloseDialog	Sluiten
 ControlsText.Inherited	Overgenomen
 ControlsText.Preview	Voorbeeld
+ControlsText.DecreaseValue	{0} verlagen
+ControlsText.IncreaseValue	{0} verhogen
+ControlsText.ResizePanels	Grootte van de panelen wijzigen
 ControlsText.Save	Opslaan
 ControlsText.StyleUsageGoTo	Ga naar
 ControlsText.StyleUsageLocations	Gebruik van de geselecteerde stijl
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minteken
 FormattingText.DashNonbreakingHyphen	Vast koppelteken
 FormattingText.DashSoftHyphen	Zacht afbreekstreepje
 FormattingText.Decoration	Decoratie
-FormattingText.DecreaseValue	{0} verlagen
 FormattingText.DeleteNamedStyleAction	{0} verwijderen
 FormattingText.DirectParagraphFormattingApplied	Directe opmaak toegepast op de geselecteerde alinea’s.
 FormattingText.DirectParagraphFormattingHelp	Geselecteerde alinea’s: {0}. Alleen aangevinkte eigenschappen worden gewijzigd. Niet-aangevinkte eigenschappen en gedeelde benoemde stijlen behouden hun bestaande waarden. Voer CSS-lengten zo nodig met eenheden in.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Geen markering
 FormattingText.HighlightPink	Roze
 FormattingText.HighlightYellow	Geel
 FormattingText.IDClass	{0}\n\nID: {1}\nKlasse: {2}
-FormattingText.IncreaseValue	{0} verhogen
 FormattingText.InlineFormattingCleared	Directe inline opmaak in het actieve concept gewist.
 FormattingText.InlineFormattingCopied	Inline opmaak gekopieerd. Selecteer de doeltekst en kies Gekopieerde inline opmaak toepassen.
 FormattingText.InlineFormattingUpdatedDraft	Inline opmaak bijgewerkt in het gedeelde concept. U kunt dit ongedaan maken; pas het concept toe om de opmaak vast te leggen.

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Zasób układu musi być skończoną liczbą do
 ControlsText.CloseDialog	Zamknij
 ControlsText.Inherited	Dziedziczone
 ControlsText.Preview	Podgląd
+ControlsText.DecreaseValue	Zmniejsz: {0}
+ControlsText.IncreaseValue	Zwiększ: {0}
+ControlsText.ResizePanels	Zmień rozmiar paneli
 ControlsText.Save	Zapisz
 ControlsText.StyleUsageGoTo	Przejdź do
 ControlsText.StyleUsageLocations	Użycia wybranego stylu
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Znak minus
 FormattingText.DashNonbreakingHyphen	Łącznik nierozdzielający
 FormattingText.DashSoftHyphen	Miękki łącznik
 FormattingText.Decoration	Dekoracja
-FormattingText.DecreaseValue	Zmniejsz: {0}
 FormattingText.DeleteNamedStyleAction	Usuń {0}
 FormattingText.DirectParagraphFormattingApplied	Zastosowano formatowanie bezpośrednie do zaznaczonych akapitów.
 FormattingText.DirectParagraphFormattingHelp	Zaznaczone akapity: {0}. Zmieniają się tylko włączone właściwości. Niewłączone właściwości i wspólne style nazwane zachowują swoje wartości. Długości CSS wpisuj z jednostkami, jeśli są wymagane.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Bez wyróżnienia
 FormattingText.HighlightPink	Różowy
 FormattingText.HighlightYellow	Żółty
 FormattingText.IDClass	{0}\n\nID: {1}\nKlasa: {2}
-FormattingText.IncreaseValue	Zwiększ: {0}
 FormattingText.InlineFormattingCleared	Wyczyszczono bezpośrednie formatowanie znaków w aktywnym szkicu.
 FormattingText.InlineFormattingCopied	Skopiowano formatowanie znaków. Zaznacz tekst docelowy i wybierz „Zastosuj skopiowane formatowanie znaków”.
 FormattingText.InlineFormattingUpdatedDraft	Zaktualizowano formatowanie znaków we wspólnym szkicu. Można to cofnąć; zastosuj szkic, aby zatwierdzić zmianę.

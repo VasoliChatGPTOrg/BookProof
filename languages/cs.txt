@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Prostředek rozložení musí být konečné kl
 ControlsText.CloseDialog	Zavřít
 ControlsText.Inherited	Zděděno
 ControlsText.Preview	Náhled
+ControlsText.DecreaseValue	Zmenšit: {0}
+ControlsText.IncreaseValue	Zvětšit: {0}
+ControlsText.ResizePanels	Změnit velikost panelů
 ControlsText.Save	Uložit
 ControlsText.StyleUsageGoTo	Přejít
 ControlsText.StyleUsageLocations	Použití vybraného stylu
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Znaménko minus
 FormattingText.DashNonbreakingHyphen	Pevný spojovník
 FormattingText.DashSoftHyphen	Měkký spojovník
 FormattingText.Decoration	Dekorace
-FormattingText.DecreaseValue	Zmenšit: {0}
 FormattingText.DeleteNamedStyleAction	Odstranit {0}
 FormattingText.DirectParagraphFormattingApplied	Na vybrané odstavce bylo použito přímé formátování.
 FormattingText.DirectParagraphFormattingHelp	Vybrané odstavce: {0}. Změní se jen zaškrtnuté vlastnosti. Nezaškrtnuté vlastnosti a sdílené pojmenované styly si ponechají stávající hodnoty. Kde je to nutné, zadejte délky CSS s jednotkami.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Bez zvýraznění
 FormattingText.HighlightPink	Růžová
 FormattingText.HighlightYellow	Žlutá
 FormattingText.IDClass	{0}\n\nID: {1}\nTřída: {2}
-FormattingText.IncreaseValue	Zvětšit: {0}
 FormattingText.InlineFormattingCleared	Přímé formátování znaků bylo v aktivním konceptu vymazáno.
 FormattingText.InlineFormattingCopied	Formátování znaků zkopírováno. Vyberte cílový text a zvolte Použít zkopírované formátování znaků.
 FormattingText.InlineFormattingUpdatedDraft	Formátování znaků ve sdíleném konceptu aktualizováno. Lze je vrátit příkazem Zpět; do knihy se zapíše příkazem Použít.

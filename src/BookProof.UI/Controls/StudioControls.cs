@@ -440,11 +440,16 @@ public static class StudioControls
         return grid;
     }
 
-    public static GridSplitter Splitter( bool horizontal = false ) => new()
+    public static GridSplitter Splitter( bool horizontal = false )
     {
-        Background = Brushes.Transparent,
-        ResizeDirection = horizontal ? GridResizeDirection.Rows : GridResizeDirection.Columns
-    };
+        var divider = new GridSplitter
+        {
+            Background = Brushes.Transparent,
+            ResizeDirection = horizontal ? GridResizeDirection.Rows : GridResizeDirection.Columns
+        };
+        AutomationProperties.SetName( divider, ControlsText.ResizePanels );
+        return divider;
+    }
 
     public static T At<T>( T c, int row, int column = 0 ) where T : Control
     {

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Valor dispositionis numerus finitus et positivu
 ControlsText.CloseDialog	Claude
 ControlsText.Inherited	Hereditarium
 ControlsText.Preview	Specimen
+ControlsText.DecreaseValue	Minue {0}
+ControlsText.IncreaseValue	Auge {0}
+ControlsText.ResizePanels	Muta magnitudinem pluteorum
 ControlsText.Save	Serva
 ControlsText.StyleUsageGoTo	Adi
 ControlsText.StyleUsageLocations	Usus styli selecti
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Signum minus
 FormattingText.DashNonbreakingHyphen	Hyphen indivisibile
 FormattingText.DashSoftHyphen	Hyphen latens
 FormattingText.Decoration	Decoratio
-FormattingText.DecreaseValue	Minue {0}
 FormattingText.DeleteNamedStyleAction	Dele {0}
 FormattingText.DirectParagraphFormattingApplied	Conformatio immediata paragraphis selectis applicata est.
 FormattingText.DirectParagraphFormattingHelp	Paragraphi selectae: {0}. Solae proprietates notatae mutantur. Proprietates non notatae et styli nominati communes valores suos servant. Longitudines CSS, ubi opus est, cum unitatibus inscribe.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sine illuminatione
 FormattingText.HighlightPink	Roseus
 FormattingText.HighlightYellow	Flavus
 FormattingText.IDClass	{0}\n\nID: {1}\nClassis: {2}
-FormattingText.IncreaseValue	Auge {0}
 FormattingText.InlineFormattingCleared	Conformatio immediata in linea ex scheda activa sublata est.
 FormattingText.InlineFormattingCopied	Conformatio in linea exscripta est. Selige textum destinatum et elige “Applica conformationem in linea exscriptam”.
 FormattingText.InlineFormattingUpdatedDraft	Conformatio in linea in scheda communi renovata est. “Revoca” praesto est; applica, ut confirmetur.

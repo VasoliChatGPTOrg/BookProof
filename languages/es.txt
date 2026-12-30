@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	El recurso de disposición debe ser un número 
 ControlsText.CloseDialog	Cerrar
 ControlsText.Inherited	Heredado
 ControlsText.Preview	Vista previa
+ControlsText.DecreaseValue	Reducir {0}
+ControlsText.IncreaseValue	Aumentar {0}
+ControlsText.ResizePanels	Cambiar el tamaño de los paneles
 ControlsText.Save	Guardar
 ControlsText.StyleUsageGoTo	Ir a
 ControlsText.StyleUsageLocations	Usos del estilo seleccionado
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Signo menos
 FormattingText.DashNonbreakingHyphen	Guion de no separación
 FormattingText.DashSoftHyphen	Guion opcional
 FormattingText.Decoration	Decoración
-FormattingText.DecreaseValue	Reducir {0}
 FormattingText.DeleteNamedStyleAction	Eliminar {0}
 FormattingText.DirectParagraphFormattingApplied	El formato directo se aplicó a los párrafos seleccionados.
 FormattingText.DirectParagraphFormattingHelp	Párrafos seleccionados: {0}. Solo cambian las propiedades marcadas. Las propiedades sin marcar y los estilos con nombre compartidos conservan sus valores. Escriba las longitudes CSS con unidades cuando sea necesario.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sin resaltado
 FormattingText.HighlightPink	Rosa
 FormattingText.HighlightYellow	Amarillo
 FormattingText.IDClass	{0}\n\nID: {1}\nClase: {2}
-FormattingText.IncreaseValue	Aumentar {0}
 FormattingText.InlineFormattingCleared	El formato directo en línea se borró en el borrador activo.
 FormattingText.InlineFormattingCopied	Formato en línea copiado. Seleccione el texto de destino y elija Aplicar el formato en línea copiado.
 FormattingText.InlineFormattingUpdatedDraft	Formato en línea actualizado en el borrador compartido. Puede usar Deshacer; aplique para confirmar.

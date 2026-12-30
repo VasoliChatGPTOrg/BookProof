@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Tài nguyên bố cục phải là một số d
 ControlsText.CloseDialog	Đóng
 ControlsText.Inherited	Kế thừa
 ControlsText.Preview	Xem trước
+ControlsText.DecreaseValue	Giảm {0}
+ControlsText.IncreaseValue	Tăng {0}
+ControlsText.ResizePanels	Đổi cỡ các ngăn
 ControlsText.Save	Lưu
 ControlsText.StyleUsageGoTo	Đi đến
 ControlsText.StyleUsageLocations	Nơi dùng kiểu đã chọn
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Dấu trừ
 FormattingText.DashNonbreakingHyphen	Gạch nối không ngắt
 FormattingText.DashSoftHyphen	Gạch nối mềm
 FormattingText.Decoration	Trang trí
-FormattingText.DecreaseValue	Giảm {0}
 FormattingText.DeleteNamedStyleAction	Xóa {0}
 FormattingText.DirectParagraphFormattingApplied	Đã áp dụng định dạng trực tiếp cho các đoạn đã chọn.
 FormattingText.DirectParagraphFormattingHelp	Đã chọn {0} đoạn văn. Chỉ các thuộc tính được đánh dấu thay đổi. Thuộc tính không đánh dấu và các kiểu có tên dùng chung giữ giá trị hiện có. Nhập độ dài CSS kèm đơn vị khi cần.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Không tô sáng
 FormattingText.HighlightPink	Hồng
 FormattingText.HighlightYellow	Vàng
 FormattingText.IDClass	{0}\n\nID: {1}\nLớp: {2}
-FormattingText.IncreaseValue	Tăng {0}
 FormattingText.InlineFormattingCleared	Đã xóa định dạng nội tuyến trực tiếp trong bản nháp đang hoạt động.
 FormattingText.InlineFormattingCopied	Đã sao chép định dạng nội tuyến. Chọn văn bản đích rồi chọn Áp dụng định dạng nội tuyến đã sao chép.
 FormattingText.InlineFormattingUpdatedDraft	Đã cập nhật định dạng nội tuyến trong bản nháp dùng chung. Có thể hoàn tác; hãy áp dụng để đưa vào sách.

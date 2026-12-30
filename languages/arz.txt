@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	مورد التوضيب لازم يكون رق�
 ControlsText.CloseDialog	اقفل
 ControlsText.Inherited	موروث
 ControlsText.Preview	معاينة
+ControlsText.DecreaseValue	قلل ⁨{0}⁩
+ControlsText.IncreaseValue	زوّد ⁨{0}⁩
+ControlsText.ResizePanels	غيّر حجم اللوحات
 ControlsText.Save	احفظ
 ControlsText.StyleUsageGoTo	روح لـ
 ControlsText.StyleUsageLocations	أماكن استخدام الستايل المحدد
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	علامة ناقص
 FormattingText.DashNonbreakingHyphen	شرطة وصل ما بتتقسمش
 FormattingText.DashSoftHyphen	شرطة مخفية
 FormattingText.Decoration	الزخرفة
-FormattingText.DecreaseValue	قلل ⁨{0}⁩
 FormattingText.DeleteNamedStyleAction	امسح ⁨{0}⁩
 FormattingText.DirectParagraphFormattingApplied	التنسيق المباشر اتطبق على الفقرات المحددة.
 FormattingText.DirectParagraphFormattingHelp	الفقرات المحددة: ⁨{0}⁩. الخصائص المتعلّم عليها بس هي اللي بتتغير. اللي مش متعلّم عليها والستايلات المشتركة اللي بأسامي بيفضلوا بقيمهم. اكتب أطوال CSS بوحداتها لما تكون مطلوبة.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	من غير تظليل
 FormattingText.HighlightPink	بمبي
 FormattingText.HighlightYellow	أصفر
 FormattingText.IDClass	⁨{0}⁩\n\nID: ⁨{1}⁩\nالكلاس: ⁨{2}⁩
-FormattingText.IncreaseValue	زوّد ⁨{0}⁩
 FormattingText.InlineFormattingCleared	التنسيق المباشر اللي جوه السطر اتشال من المسودة الشغالة.
 FormattingText.InlineFormattingCopied	التنسيق اللي جوه السطر اتنسخ. حدد النص اللي عايزه واختار “طبّق التنسيق المنسوخ اللي جوه السطر”.
 FormattingText.InlineFormattingUpdatedDraft	التنسيق اللي جوه السطر اتحدّث في المسودة المشتركة. تقدر تتراجع؛ وطبّق علشان تعتمده.

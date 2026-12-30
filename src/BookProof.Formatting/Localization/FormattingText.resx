@@ -237,9 +237,6 @@
   <data name="Decoration" xml:space="preserve">
     <value>Decoration</value>
   </data>
-  <data name="DecreaseValue" xml:space="preserve">
-    <value>Decrease {0}</value>
-  </data>
   <data name="DeleteNamedStyleAction" xml:space="preserve">
     <value>Delete {0}</value>
   </data>
@@ -305,9 +302,6 @@
 
 ID: {1}
 Class: {2}</value>
-  </data>
-  <data name="IncreaseValue" xml:space="preserve">
-    <value>Increase {0}</value>
   </data>
   <data name="InlineFormattingCleared" xml:space="preserve">
     <value>Direct inline formatting cleared in the active draft.</value>

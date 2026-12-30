@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Oppsettsressursen må være et endelig, positiv
 ControlsText.CloseDialog	Lukk
 ControlsText.Inherited	Arvet
 ControlsText.Preview	Forhåndsvis
+ControlsText.DecreaseValue	Reduser {0}
+ControlsText.IncreaseValue	Øk {0}
+ControlsText.ResizePanels	Endre størrelsen på panelene
 ControlsText.Save	Lagre
 ControlsText.StyleUsageGoTo	Gå til
 ControlsText.StyleUsageLocations	Steder der den valgte stilen er brukt
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minustegn
 FormattingText.DashNonbreakingHyphen	Hard bindestrek
 FormattingText.DashSoftHyphen	Myk bindestrek
 FormattingText.Decoration	Dekorasjon
-FormattingText.DecreaseValue	Reduser {0}
 FormattingText.DeleteNamedStyleAction	Slett {0}
 FormattingText.DirectParagraphFormattingApplied	Direkte formatering er brukt på de valgte avsnittene.
 FormattingText.DirectParagraphFormattingHelp	Valgte avsnitt: {0}. Bare avmerkede egenskaper endres. Andre egenskaper og delte navngitte stiler beholder verdiene sine. Skriv CSS-lengder med enhet der det kreves.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Ingen utheving
 FormattingText.HighlightPink	Rosa
 FormattingText.HighlightYellow	Gul
 FormattingText.IDClass	{0}\n\nID: {1}\nKlasse: {2}
-FormattingText.IncreaseValue	Øk {0}
 FormattingText.InlineFormattingCleared	Den direkte tegnformateringen er fjernet i det aktive utkastet.
 FormattingText.InlineFormattingCopied	Tegnformateringen er kopiert. Merk målteksten, og velg Bruk kopiert tegnformatering.
 FormattingText.InlineFormattingUpdatedDraft	Tegnformateringen er oppdatert i det delte utkastet. Du kan angre. Velg Bruk for å føre den inn i boken.

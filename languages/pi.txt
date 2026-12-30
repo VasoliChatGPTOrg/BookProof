@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Sannivesassa upakaraṇena pariyantavatiyā dha
 ControlsText.CloseDialog	Pidaha
 ControlsText.Inherited	Dāyāgataṃ
 ControlsText.Preview	Pubbadassanaṃ
+ControlsText.DecreaseValue	{0} hāpehi
+ControlsText.IncreaseValue	{0} vaḍḍhehi
+ControlsText.ResizePanels	Phalakānaṃ parimāṇaṃ parivattehi
 ControlsText.Save	Rakkha
 ControlsText.StyleUsageGoTo	Tattha gaccha
 ControlsText.StyleUsageLocations	Uccinitāya rītiyā yojanāni
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Ūnasaññā
 FormattingText.DashNonbreakingHyphen	Abhejjasandhirekhā
 FormattingText.DashSoftHyphen	Gūḷhasandhirekhā
 FormattingText.Decoration	Alaṅkāro
-FormattingText.DecreaseValue	{0} hāpehi
 FormattingText.DeleteNamedStyleAction	{0} lopehi
 FormattingText.DirectParagraphFormattingApplied	Uccinitāsu khaṇḍikāsu ujukaṃ saṇṭhapanaṃ yojitaṃ.
 FormattingText.DirectParagraphFormattingHelp	Uccinitā khaṇḍikā: {0}. Saññitā guṇā eva parivattanti. Asaññitā guṇā sādhāraṇā sanāmā rītiyo ca attano agghe rakkhanti. CSS-dīghatāyo mānehi saha likha, yattha tāni icchitabbāni.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Vaṇṇalepo natthi
 FormattingText.HighlightPink	Setarattaṃ
 FormattingText.HighlightYellow	Pītaṃ
 FormattingText.IDClass	{0}\n\nID: {1}\nGaṇo: {2}
-FormattingText.IncreaseValue	{0} vaḍḍhehi
 FormattingText.InlineFormattingCleared	Vattamāne pubbalekhe ujukaṃ pantigataṃ saṇṭhapanaṃ apanītaṃ.
 FormattingText.InlineFormattingCopied	Pantigataṃ saṇṭhapanaṃ paṭilikhitaṃ. Lakkhapāṭhaṃ uccinitvā “Paṭilikhitaṃ pantigataṃ saṇṭhapanaṃ yojehi” uccina.
 FormattingText.InlineFormattingUpdatedDraft	Sādhāraṇe pubbalekhe pantigataṃ saṇṭhapanaṃ navīkataṃ. “Nivattehi” labbhaṃ; patiṭṭhāpetuṃ yojehi.

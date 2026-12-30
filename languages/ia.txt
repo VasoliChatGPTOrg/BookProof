@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Le ressource de disposition debe esser un numer
 ControlsText.CloseDialog	Clauder
 ControlsText.Inherited	Hereditate
 ControlsText.Preview	Previsualisar
+ControlsText.DecreaseValue	Diminuer {0}
+ControlsText.IncreaseValue	Augmentar {0}
+ControlsText.ResizePanels	Redimensionar le pannellos
 ControlsText.Save	Salvar
 ControlsText.StyleUsageGoTo	Ir a
 ControlsText.StyleUsageLocations	Usos del stilo seligite
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Signo minus
 FormattingText.DashNonbreakingHyphen	Tracto de union insecabile
 FormattingText.DashSoftHyphen	Tracto de union conditional
 FormattingText.Decoration	Decoration
-FormattingText.DecreaseValue	Diminuer {0}
 FormattingText.DeleteNamedStyleAction	Deler {0}
 FormattingText.DirectParagraphFormattingApplied	Formatation directe applicate al paragraphos seligite.
 FormattingText.DirectParagraphFormattingHelp	Paragraphos seligite: {0}. Solmente le proprietates marcate cambia. Le proprietates non marcate e le stilos nominate commun retene lor valores. Scribe longitudes CSS con unitates ubi necessari.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sin evidentiation
 FormattingText.HighlightPink	Rosate
 FormattingText.HighlightYellow	Jalne
 FormattingText.IDClass	{0}\n\nID: {1}\nClasse: {2}
-FormattingText.IncreaseValue	Augmentar {0}
 FormattingText.InlineFormattingCleared	Formatation directe in linea radite in le schizzo active.
 FormattingText.InlineFormattingCopied	Formatation in linea copiate. Selige le texto de destination e elige Applicar formatation in linea copiate.
 FormattingText.InlineFormattingUpdatedDraft	Formatation in linea actualisate in le schizzo commun. Disfacer es disponibile; applica pro render lo parte del Revision.

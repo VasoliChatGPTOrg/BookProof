@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	.ei lo morna namcu cu zmadu li no gi'e na cimni
 ControlsText.CloseDialog	ga'orgau
 ControlsText.Inherited	se cerda
 ControlsText.Preview	purja'o
+ControlsText.DecreaseValue	jdikygau lo ni {0}
+ControlsText.IncreaseValue	zengau lo ni {0}
+ControlsText.ResizePanels	stika lo nilbra be lo tanbo
 ControlsText.Save	rejgau
 ControlsText.StyleUsageGoTo	klama
 ControlsText.StyleUsageLocations	se pilno be lo se cuxna tarmi
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	vujnu sinxa
 FormattingText.DashNonbreakingHyphen	na'e porpi vlajo'e
 FormattingText.DashSoftHyphen	mipri vlajo'e
 FormattingText.Decoration	jadni
-FormattingText.DecreaseValue	jdikygau lo ni {0}
 FormattingText.DeleteNamedStyleAction	vimcu la'o gy. {0} .gy.
 FormattingText.DirectParagraphFormattingApplied	pu pilno lo sirji se tamgau lo se cuxna jufpoi
 FormattingText.DirectParagraphFormattingHelp	{0} jufpoi pu se cuxna .i lo se barna selkai po'o ba cenba .i lo na'e se barna selkai .e lo kampu se cmene tarmi cu ralte lo ca zasti vamji .i ko ciska lo ni clani pe la'o gy. CSS .gy. fi'o kansa lo merli va'o lo nu sarcu
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	no skari barna
 FormattingText.HighlightPink	labyxu'e
 FormattingText.HighlightYellow	pelxu
 FormattingText.IDClass	{0}\n\nsteci cmene: {1}\nklesi: {2}
-FormattingText.IncreaseValue	zengau lo ni {0}
 FormattingText.InlineFormattingCleared	pu vimcu lo sirji nenri se tamgau lo cabna zaslerpoi
 FormattingText.InlineFormattingCopied	pu fukygau fi lo nenri se tamgau .i ko cuxna lo te pilno lerpoi .ibabo ko pilno lo fukpi be lo nenri se tamgau
 FormattingText.InlineFormattingUpdatedDraft	pu ningau lo nenri se tamgau lo kampu zaslerpoi .i ka'e tolgau la'e di'u .i ko pilno tezu'e lo nu ningau lo cukta

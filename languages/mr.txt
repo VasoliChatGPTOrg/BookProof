@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	मांडणी संसाधन ही �
 ControlsText.CloseDialog	बंद करा
 ControlsText.Inherited	वारशाने मिळालेले
 ControlsText.Preview	पूर्वावलोकन
+ControlsText.DecreaseValue	{0} कमी करा
+ControlsText.IncreaseValue	{0} वाढवा
+ControlsText.ResizePanels	पॅनेलांचा आकार बदला
 ControlsText.Save	जतन करा
 ControlsText.StyleUsageGoTo	येथे जा
 ControlsText.StyleUsageLocations	निवडलेल्या शैलीचे वापर
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	वजा चिन्ह
 FormattingText.DashNonbreakingHyphen	नॉन-ब्रेकिंग हायफन
 FormattingText.DashSoftHyphen	सॉफ्ट हायफन
 FormattingText.Decoration	सजावट
-FormattingText.DecreaseValue	{0} कमी करा
 FormattingText.DeleteNamedStyleAction	{0} हटवा
 FormattingText.DirectParagraphFormattingApplied	निवडलेल्या परिच्छेदांना थेट फॉरमॅटिंग लागू केले.
 FormattingText.DirectParagraphFormattingHelp	निवडलेले परिच्छेद: {0}. फक्त टिक केलेले गुणधर्म बदलतात. टिक नसलेले गुणधर्म आणि सामायिक नामित शैली यांची विद्यमान मूल्ये कायम राहतात. आवश्यक तेथे CSS लांबी एककासह भरा.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	हायलाइट नाही
 FormattingText.HighlightPink	गुलाबी
 FormattingText.HighlightYellow	पिवळा
 FormattingText.IDClass	{0}\n\nID: {1}\nक्लास: {2}
-FormattingText.IncreaseValue	{0} वाढवा
 FormattingText.InlineFormattingCleared	सक्रिय मसुद्यातील थेट इनलाइन फॉरमॅटिंग साफ केले.
 FormattingText.InlineFormattingCopied	इनलाइन फॉरमॅटिंग कॉपी केले. लक्ष्य मजकूर निवडा आणि “कॉपी केलेले इनलाइन फॉरमॅटिंग लागू करा” निवडा.
 FormattingText.InlineFormattingUpdatedDraft	सामायिक मसुद्यातील इनलाइन फॉरमॅटिंग अपडेट केले. “पूर्ववत करा” उपलब्ध आहे; पक्के करण्यासाठी मसुदा लागू करा.

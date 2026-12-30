@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls.Primitives;
 using SourceTextArea = AvaloniaEdit.Editing.TextArea;
 
@@ -60,6 +61,7 @@ public sealed partial class ShellChecks
         var first = Focused();
         var visited = new List<( int Region, Control Control )>();
         var hidden = new List<string>();
+        var silent = new List<string>();
         for ( var stop = 0; stop < MaximumTabStops; stop ++ )
         {
             if ( Focused() is Control control )
@@ -68,6 +70,11 @@ public sealed partial class ShellChecks
                 if ( control is not ( TextBox or TabItem or SourceTextArea ) && control.FocusAdorner is null )
                 {
                     hidden.Add( control.Name ?? control.GetType().Name );
+                }
+                var speaker = ControlAutomationPeer.CreatePeerForElement( control );
+                if ( !speaker.IsControlElement() || string.IsNullOrWhiteSpace( speaker.GetName() ) )
+                {
+                    silent.Add( StopName( visited[ ^ 1 ] ) );
                 }
             }
 
@@ -94,6 +101,8 @@ public sealed partial class ShellChecks
         Assert.True( order.Zip( order.Skip( 1 ) ).All( pair => pair.First <= pair.Second ),
             "Tab order jumps between regions: " + string.Join( " → ", order.Select( index => regions[ index ].Name ).Distinct() ) );
         Assert.True( hidden.Count == 0, "Focused controls without a visible focus indicator: " + string.Join( ", ", hidden.Distinct().Take( 20 ) ) );
+        // #709, "native screen readers, focus announcements" (WCAG 2.2, 4.1.2): the Code editor, the dividers and the number fields took the focus and said nothing.
+        Assert.True( silent.Count == 0, "Focused controls that a screen reader has nothing to say about: " + string.Join( ", ", silent.Distinct().Take( 20 ) ) );
         Assert.True( visited.Any( entry => entry.Control.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() ), "Tab never reached the Code editor" );
 
         var editor = studio.Views[ studio.State.ActiveSide ].Editors.Values.First();

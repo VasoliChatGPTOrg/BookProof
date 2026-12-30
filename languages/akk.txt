@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Mīnu ša šikitti lū gamir u eli 0 lū rabi: 
 ControlsText.CloseDialog	Edēlu
 ControlsText.Inherited	Ša abi
 ControlsText.Preview	Amāru
+ControlsText.DecreaseValue	Ṣuḫḫur {0}
+ControlsText.IncreaseValue	Rubbê {0}
+ControlsText.ResizePanels	Nukkur minīt dappī
 ControlsText.Save	Naṣāru
 ControlsText.StyleUsageGoTo	Alāku ana
 ControlsText.StyleUsageLocations	Ašrāt nabnīti ṣabitti
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Šimat maṭî
 FormattingText.DashNonbreakingHyphen	Rikis amati dannu
 FormattingText.DashSoftHyphen	Rikis amati katmu
 FormattingText.Decoration	Zuʾʾunu
-FormattingText.DecreaseValue	Ṣuḫḫur {0}
 FormattingText.DeleteNamedStyleAction	Pašāṭ {0}
 FormattingText.DirectParagraphFormattingApplied	Bunnannû ina sadīrī ṣabtūti šaknū.
 FormattingText.DirectParagraphFormattingHelp	Sadīrū ṣabtūtu: {0}. Šiknū ša šimta našûma uttakkarū. Šiknū balu šimti u nabnâtu nabâtu ša mitḫāri šīmīšunu ukallū. Minât CSS itti middātīšina šuṭur, ašar iḫḫaššeḫā.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Namirtu jānu
 FormattingText.HighlightPink	Sāmu peṣû
 FormattingText.HighlightYellow	Ḫurāṣu
 FormattingText.IDClass	{0}\n\nID: {1}\nKimtu: {2}
-FormattingText.IncreaseValue	Rubbê {0}
 FormattingText.InlineFormattingCleared	Bunnannû ina šumi ištu liginni ša illaku nasḫū.
 FormattingText.InlineFormattingCopied	Bunnannû ina šumi muššulū. Šiṭir kišitti ṣabat u Šakān bunnannê muššulūti ina šumi usuq.
 FormattingText.InlineFormattingUpdatedDraft	Bunnannû ina šumi ina liginni uddušū. Turru ibašši; ana kunni šukun.

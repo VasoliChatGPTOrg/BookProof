@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Sumber daya tata letak kudu angka positif sing 
 ControlsText.CloseDialog	Tutup
 ControlsText.Inherited	Warisan
 ControlsText.Preview	Pratinjau
+ControlsText.DecreaseValue	Kurangi {0}
+ControlsText.IncreaseValue	Tambah {0}
+ControlsText.ResizePanels	Owahi ukuran panel
 ControlsText.Save	Simpen
 ControlsText.StyleUsageGoTo	Menyang
 ControlsText.StyleUsageLocations	Panggunaan gaya sing dipilih
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Tandha kurang
 FormattingText.DashNonbreakingHyphen	Tandha hubung tanpa pedhot
 FormattingText.DashSoftHyphen	Tandha hubung alus
 FormattingText.Decoration	Hiasan
-FormattingText.DecreaseValue	Kurangi {0}
 FormattingText.DeleteNamedStyleAction	Busak {0}
 FormattingText.DirectParagraphFormattingApplied	Format langsung ditrapake ing paragraf sing dipilih.
 FormattingText.DirectParagraphFormattingHelp	Paragraf sing dipilih: {0}. Mung properti sing dicenthang sing owah. Properti sing ora dicenthang lan gaya kanthi jeneng sing dienggo bareng njaga nilaine. Ketik dawa CSS bareng satuane yen dibutuhake.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Tanpa sorotan
 FormattingText.HighlightPink	Jambon
 FormattingText.HighlightYellow	Kuning
 FormattingText.IDClass	{0}\n\nID: {1}\nKelas: {2}
-FormattingText.IncreaseValue	Tambah {0}
 FormattingText.InlineFormattingCleared	Format inline langsung diresiki ing draf aktif.
 FormattingText.InlineFormattingCopied	Format inline disalin. Pilih teks target lan pilih Trapake format inline sing disalin.
 FormattingText.InlineFormattingUpdatedDraft	Format inline dianyari ing draf sing dienggo bareng. Bisa diwurungake; trapake kanggo netepake.

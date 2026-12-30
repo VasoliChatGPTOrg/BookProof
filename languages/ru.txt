@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Ресурс компоновки должен 
 ControlsText.CloseDialog	Закрыть
 ControlsText.Inherited	Унаследовано
 ControlsText.Preview	Предпросмотр
+ControlsText.DecreaseValue	Уменьшить: {0}
+ControlsText.IncreaseValue	Увеличить: {0}
+ControlsText.ResizePanels	Изменить размер панелей
 ControlsText.Save	Сохранить
 ControlsText.StyleUsageGoTo	Перейти
 ControlsText.StyleUsageLocations	Использование выбранного стиля
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Знак минуса
 FormattingText.DashNonbreakingHyphen	Неразрывный дефис
 FormattingText.DashSoftHyphen	Мягкий перенос
 FormattingText.Decoration	Оформление текста
-FormattingText.DecreaseValue	Уменьшить: {0}
 FormattingText.DeleteNamedStyleAction	Удалить {0}
 FormattingText.DirectParagraphFormattingApplied	Прямое форматирование применено к выбранным абзацам.
 FormattingText.DirectParagraphFormattingHelp	Выбрано абзацев: {0}. Изменяются только отмеченные свойства. Неотмеченные свойства и общие именованные стили сохраняют свои значения. Где нужно, вводите размеры CSS с единицами.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Без подсветки
 FormattingText.HighlightPink	Розовый
 FormattingText.HighlightYellow	Желтый
 FormattingText.IDClass	{0}\n\nID: {1}\nКласс: {2}
-FormattingText.IncreaseValue	Увеличить: {0}
 FormattingText.InlineFormattingCleared	Прямое строчное форматирование в активном черновике очищено.
 FormattingText.InlineFormattingCopied	Строчное форматирование скопировано. Выделите нужный текст и выберите «Применить скопированное строчное форматирование».
 FormattingText.InlineFormattingUpdatedDraft	Строчное форматирование обновлено в общем черновике. Действие можно отменить; чтобы зафиксировать его, примените черновик.

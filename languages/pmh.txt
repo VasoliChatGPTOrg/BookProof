@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	रअणासाहणं परिमिआ 
 ControlsText.CloseDialog	पिहेह
 ControlsText.Inherited	परंपराअअं
 ControlsText.Preview	पुव्वदंसणं
+ControlsText.DecreaseValue	ऊणं करेह: {0}
+ControlsText.IncreaseValue	अहिअं करेह: {0}
+ControlsText.ResizePanels	फलआणं परिमाणं परिवत्तेह
 ControlsText.Save	रक्खेह
 ControlsText.StyleUsageGoTo	वच्चेह
 ControlsText.StyleUsageLocations	चिणिआए रीईए पओआ
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	हाणिचिंधं
 FormattingText.DashNonbreakingHyphen	अभंगसंधिरेहा
 FormattingText.DashSoftHyphen	गूढसंधिरेहा
 FormattingText.Decoration	मंडणं
-FormattingText.DecreaseValue	ऊणं करेह: {0}
 FormattingText.DeleteNamedStyleAction	फुसेह: {0}
 FormattingText.DirectParagraphFormattingApplied	चिणिएसु अणुच्छेएसु उज्जुअं रूअविहाणं पउत्तं.
 FormattingText.DirectParagraphFormattingHelp	चिणिआ अणुच्छेआ: {0}. केवलं चिंधिआ धम्मा परिवत्तिज्जंति. अचिंधिआ धम्मा साहारणीओ सणामाओ रीईओ अ पुव्वमुल्लाइं रक्खंति. जत्थ आवस्सअं, तत्थ CSS-दीहत्तणाइं माणेण सह लिहेह.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	उज्जोएण विणा
 FormattingText.HighlightPink	पाडलं
 FormattingText.HighlightYellow	पीअं
 FormattingText.IDClass	{0}\n\nID: {1}\nवग्गो: {2}
-FormattingText.IncreaseValue	अहिअं करेह: {0}
 FormattingText.InlineFormattingCleared	पवत्तमाणे पंडुलेहे उज्जुअं अक्खररूअविहाणं फुसिअं.
 FormattingText.InlineFormattingCopied	अक्खररूअविहाणं पडिलिहिअं. लक्खपाढं चिणेह, “पडिलिहिअं अक्खररूअविहाणं पउंजेह” इइ अ वरेह.
 FormattingText.InlineFormattingUpdatedDraft	साहारणे पंडुलेहे अक्खररूअविहाणं णवीकअं. “णिअत्तेह” लब्भं; ठाविउं “पउंजेह” पेल्लेह.

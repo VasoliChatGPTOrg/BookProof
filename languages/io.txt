@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	La aranjo-rezurso devas esar finita pozitiva no
 ControlsText.CloseDialog	Klozar
 ControlsText.Inherited	Heredita
 ControlsText.Preview	Previdar
+ControlsText.DecreaseValue	Diminutar {0}
+ControlsText.IncreaseValue	Augmentar {0}
+ControlsText.ResizePanels	Chanjar la grandeso dil paneli
 ControlsText.Save	Konservar
 ControlsText.StyleUsageGoTo	Irar a
 ControlsText.StyleUsageLocations	Uzi dil selektita stilo
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minus-signo
 FormattingText.DashNonbreakingHyphen	Neruptebla streketo
 FormattingText.DashSoftHyphen	Mola streketo
 FormattingText.Decoration	Dekoro
-FormattingText.DecreaseValue	Diminutar {0}
 FormattingText.DeleteNamedStyleAction	Efacar {0}
 FormattingText.DirectParagraphFormattingApplied	Direta formatizo aplikita al selektita paragrafi.
 FormattingText.DirectParagraphFormattingHelp	Selektita paragrafi: {0}. Nur markizita propraji chanjesas. Nemarkizita propraji e komuna nomizita stili retenas sua existanta valori. Enskribez CSS-longesi kun unaji ube to bezonesas.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sen kolormarko
 FormattingText.HighlightPink	Rozea
 FormattingText.HighlightYellow	Flava
 FormattingText.IDClass	{0}\n\nID: {1}\nKlaso: {2}
-FormattingText.IncreaseValue	Augmentar {0}
 FormattingText.InlineFormattingCleared	Direta interna formatizo efacita en la aktiva klado.
 FormattingText.InlineFormattingCopied	Interna formatizo kopiita. Selektez la skopo-texto ed elektez Aplikar kopiita interna formatizo.
 FormattingText.InlineFormattingUpdatedDraft	Interna formatizo aktualigita en la komuna klado. Desfacar esas disponebla; aplikez por fixigar.

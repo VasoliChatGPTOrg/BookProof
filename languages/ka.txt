@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	განლაგების რესურ�
 ControlsText.CloseDialog	დახურვა
 ControlsText.Inherited	მემკვიდრეობითი
 ControlsText.Preview	გადახედვა
+ControlsText.DecreaseValue	შემცირება: {0}
+ControlsText.IncreaseValue	გაზრდა: {0}
+ControlsText.ResizePanels	პანელების ზომის შეცვლა
 ControlsText.Save	შენახვა
 ControlsText.StyleUsageGoTo	გადასვლა
 ControlsText.StyleUsageLocations	არჩეული სტილის გამოყენების ადგილები
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	მინუსის ნიშანი
 FormattingText.DashNonbreakingHyphen	უწყვეტი დეფისი
 FormattingText.DashSoftHyphen	რბილი დეფისი
 FormattingText.Decoration	გაფორმება
-FormattingText.DecreaseValue	შემცირება: {0}
 FormattingText.DeleteNamedStyleAction	წაშლა: {0}
 FormattingText.DirectParagraphFormattingApplied	პირდაპირი ფორმატირება გამოყენებულია მონიშნულ აბზაცებზე.
 FormattingText.DirectParagraphFormattingHelp	{0} მონიშნული აბზაცი. იცვლება მხოლოდ ჩართული თვისებები. ჩაურთველი თვისებები და საერთო სახელდებული სტილები არსებულ მნიშვნელობებს ინარჩუნებს. CSS-სიგრძეები, სადაც საჭიროა, ერთეულებით შეიყვანეთ.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	გამოკვეთის გარეშე
 FormattingText.HighlightPink	ვარდისფერი
 FormattingText.HighlightYellow	ყვითელი
 FormattingText.IDClass	{0}\n\nID: {1}\nკლასი: {2}
-FormattingText.IncreaseValue	გაზრდა: {0}
 FormattingText.InlineFormattingCleared	აქტიურ მონახაზში პირდაპირი ხაზისშიდა ფორმატირება გასუფთავებულია.
 FormattingText.InlineFormattingCopied	ხაზისშიდა ფორმატირება კოპირებულია. მონიშნეთ სამიზნე ტექსტი და აირჩიეთ „კოპირებული ხაზისშიდა ფორმატირების გამოყენება“.
 FormattingText.InlineFormattingUpdatedDraft	საერთო მონახაზში ხაზისშიდა ფორმატირება განახლებულია. შესაძლებელია „დაბრუნება“; დასაფიქსირებლად გამოიყენეთ მონახაზი.

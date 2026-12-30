@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Цѣнѣ расположеніꙗ подоба
 ControlsText.CloseDialog	Затворити
 ControlsText.Inherited	Наслѣдовано
 ControlsText.Preview	Прѣдъзьрѣніѥ
+ControlsText.DecreaseValue	Оумалити {0}
+ControlsText.IncreaseValue	Оумъножити {0}
+ControlsText.ResizePanels	Измѣнити мѣрѫ дъскъ
 ControlsText.Save	Съхранити
 ControlsText.StyleUsageGoTo	Прѣити
 ControlsText.StyleUsageLocations	Слоужьбꙑ избьранꙑѩ оутвари
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Знамѧ отъѩтіꙗ
 FormattingText.DashNonbreakingHyphen	Неразлѫчьнаꙗ чрьтица
 FormattingText.DashSoftHyphen	Мѧкъкаꙗ чрьтица
 FormattingText.Decoration	Оукраса
-FormattingText.DecreaseValue	Оумалити {0}
 FormattingText.DeleteNamedStyleAction	Изгладити {0}
 FormattingText.DirectParagraphFormattingApplied	Особьноѥ оукрашеніѥ възложено бꙑстъ на избьранꙑѩ отъдѣлꙑ.
 FormattingText.DirectParagraphFormattingHelp	Избьрани отъдѣли: {0}. Измѣнꙗѭтъ сѧ тъкъмо назнаменанаꙗ своистьва. Неназнаменанаꙗ своистьва и обьщѧѩ именованꙑѩ оутвари хранѧтъ цѣнꙑ своѩ. Мѣрꙑ CSS пиши съ ѥдиницеѭ, идеже ѥстъ трѣбѣ.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Безъ освѣщеніꙗ
 FormattingText.HighlightPink	Роумѣнъ
 FormattingText.HighlightYellow	Жлътъ
 FormattingText.IDClass	{0}\n\nID: {1}\nРазрѧдъ: {2}
-FormattingText.IncreaseValue	Оумъножити {0}
 FormattingText.InlineFormattingCleared	Особьноѥ строчьноѥ оукрашеніѥ отъѩто бꙑстъ въ дѣиствоуѭщиимь прѣдъписѣ.
 FormattingText.InlineFormattingCopied	Строчьноѥ оукрашеніѥ прѣписано. Избери ино писаніѥ и поусти «Възложити прѣписаноѥ строчьноѥ оукрашеніѥ».
 FormattingText.InlineFormattingUpdatedDraft	Строчьноѥ оукрашеніѥ обновлено въ обьщиимь прѣдъписѣ. Можеши възвратити ѥ; съврьши, да пріѩто бѫдетъ.

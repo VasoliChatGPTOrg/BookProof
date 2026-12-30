@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	ܙܕܩ ܕܢܗܘܐ ܦܘܪܣܐ ܕܛܘܟܣܐ ܡܢ�
 ControlsText.CloseDialog	ܐܚܘܕ
 ControlsText.Inherited	ܝܪܝܬܐ
 ControlsText.Preview	ܚܙܬܐ ܩܕܡܝܬܐ
+ControlsText.DecreaseValue	ܒܨܪ ⁨{0}⁩
+ControlsText.IncreaseValue	ܐܘܣܦ ܥܠ ⁨{0}⁩
+ControlsText.ResizePanels	ܫܚܠܦ ܡܫܘܚܬܐ ܕܠܘ̈ܚܐ
 ControlsText.Save	ܢܛܪ
 ControlsText.StyleUsageGoTo	ܙܠ ܠܘܬܗ
 ControlsText.StyleUsageLocations	ܕܘܟ̈ܝܬܐ ܕܙܢܐ ܕܐܬܓܒܝ̈
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	ܢܝܫܐ ܕܒܘܨܪܐ
 FormattingText.DashNonbreakingHyphen	ܡܚܝܕܢܐ ܕܠܐ ܡܬܦܣܩ
 FormattingText.DashSoftHyphen	ܡܚܝܕܢܐ ܟܣܝܐ
 FormattingText.Decoration	ܨܒܬܐ
-FormattingText.DecreaseValue	ܒܨܪ ⁨{0}⁩
 FormattingText.DeleteNamedStyleAction	ܥܛܝ ⁨{0}⁩
 FormattingText.DirectParagraphFormattingApplied	ܨܘܒܬܐ ܕܠܐ ܙܢܐ ܐܫܬܡܠܝ ܒܦܪܓܪ̈ܦܐ ܕܐܬܓܒܝܘ.
 FormattingText.DirectParagraphFormattingHelp	ܦܪܓܪ̈ܦܐ ܕܐܬܓܒܝܘ: ⁨{0}⁩. ܒܠܚܘܕ ܕܝܠܝ̈ܬܐ ܕܪ̈ܫܝܡܢ ܡܫܬܚ̈ܠܦܢ. ܕܝܠܝ̈ܬܐ ܕܠܐ ܪ̈ܫܝܡܢ ܘܙܢܝ̈ܐ ܡܫܡ̈ܗܐ ܕܓܘܐ ܢܛܪܝܢ ܛܝ̈ܡܝܗܘܢ. ܟܬܘܒ ܡܫ̈ܘܚܬܐ CSS ܥܡ ܟܝ̈ܠܐ ܐܝܟܐ ܕܡܬܒܥܝܢ.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ܕܠܐ ܨܘܒܥܐ
 FormattingText.HighlightPink	ܘܪܕܢܝܐ
 FormattingText.HighlightYellow	ܫܥܘܬܢܝܐ
 FormattingText.IDClass	⁨{0}⁩\n\nID: ⁨{1}⁩\nܓܢܣܐ: ⁨{2}⁩
-FormattingText.IncreaseValue	ܐܘܣܦ ܥܠ ⁨{0}⁩
 FormattingText.InlineFormattingCleared	ܨܘܒܬܐ ܕܠܐ ܙܢܐ ܕܒܓܘ ܣܪܛܐ ܐܬܥܛܝ ܒܪܘܫܡܐ ܗܫܝܐ.
 FormattingText.InlineFormattingCopied	ܨܘܒܬܐ ܕܒܓܘ ܣܪܛܐ ܐܬܬܥܬܩ. ܓܒܝ ܟܬܝܒܬܐ ܕܣܟܐ ܘܓܒܝ “ܫܡܠܐ ܨܘܒܬܐ ܕܒܓܘ ܣܪܛܐ ܕܐܬܬܥܬܩ”.
 FormattingText.InlineFormattingUpdatedDraft	ܨܘܒܬܐ ܕܒܓܘ ܣܪܛܐ ܐܬܚܕܬ ܒܪܘܫܡܐ ܕܓܘܐ. “ܐܗܦܟ” ܥܬܝܕ؛ “ܫܡܠܐ” ܡܫܡܠܐ ܠܗ ܒܨܚܚܐ ܡܬܪܨܐ.

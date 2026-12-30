@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Layoutressourcen skal være et endeligt positiv
 ControlsText.CloseDialog	Luk
 ControlsText.Inherited	Nedarvet
 ControlsText.Preview	Forhåndsvisning
+ControlsText.DecreaseValue	Formindsk {0}
+ControlsText.IncreaseValue	Forøg {0}
+ControlsText.ResizePanels	Tilpas størrelsen på panelerne
 ControlsText.Save	Gem
 ControlsText.StyleUsageGoTo	Gå til
 ControlsText.StyleUsageLocations	Brug af den valgte stil
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minustegn
 FormattingText.DashNonbreakingHyphen	Hård bindestreg
 FormattingText.DashSoftHyphen	Blød bindestreg
 FormattingText.Decoration	Dekoration
-FormattingText.DecreaseValue	Formindsk {0}
 FormattingText.DeleteNamedStyleAction	Slet {0}
 FormattingText.DirectParagraphFormattingApplied	Direkte formatering er anvendt på de valgte afsnit.
 FormattingText.DirectParagraphFormattingHelp	Valgte afsnit: {0}. Kun afkrydsede egenskaber ændres. Ikke-afkrydsede egenskaber og fælles navngivne stile beholder deres værdier. Skriv CSS-længder med enhed, hvor det kræves.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Ingen fremhævning
 FormattingText.HighlightPink	Lyserød
 FormattingText.HighlightYellow	Gul
 FormattingText.IDClass	{0}\n\nID: {1}\nKlasse: {2}
-FormattingText.IncreaseValue	Forøg {0}
 FormattingText.InlineFormattingCleared	Direkte tegnformatering er ryddet i den aktive kladde.
 FormattingText.InlineFormattingCopied	Tegnformateringen er kopieret. Markér måltekst, og vælg Anvend kopieret tegnformatering.
 FormattingText.InlineFormattingUpdatedDraft	Tegnformateringen er opdateret i den fælles kladde og kan fortrydes; vælg Anvend for at overføre den til revisionen.

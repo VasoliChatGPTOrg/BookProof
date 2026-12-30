@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	ϣϣⲉ ⲉⲧⲣⲉ ⲑⲩⲗⲏ ⲛⲧⲧⲁ�
 ControlsText.CloseDialog	ϣⲧⲁⲙ
 ControlsText.Inherited	ⲁⲩⲕⲗⲏⲣⲟⲛⲟⲙⲉⲓ
 ControlsText.Preview	ϣⲣⲡⲛⲁⲩ
+ControlsText.DecreaseValue	ⲧⲥⲃⲕⲟ: {0}
+ControlsText.IncreaseValue	ⲧⲁϣⲟ: {0}
+ControlsText.ResizePanels	ϣⲓⲃⲉ ⲙⲡϣⲓ ⲛⲛⲉⲡⲗⲁⲝ
 ControlsText.Save	ϩⲁⲣⲉϩ
 ControlsText.StyleUsageGoTo	ⲃⲱⲕ ϣⲁ
 ControlsText.StyleUsageLocations	ⲙⲁ ⲉⲧⲟⲩⲭⲣⲱ ⲛϩⲏⲧⲟⲩ ⲙⲡⲉⲥⲙⲟⲧ ⲉⲧⲥⲟⲧⲡ
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	ⲙⲁⲉⲓⲛ ⲛϭⲱϫⲃ
 FormattingText.DashNonbreakingHyphen	ⲩⲫⲉⲛ ⲛⲁⲧⲡⲱⲣϫ
 FormattingText.DashSoftHyphen	ⲩⲫⲉⲛ ⲉϥϩⲏⲡ
 FormattingText.Decoration	ⲕⲟⲥⲙⲟⲥ
-FormattingText.DecreaseValue	ⲧⲥⲃⲕⲟ: {0}
 FormattingText.DeleteNamedStyleAction	ϥⲱⲧⲉ ⲉⲃⲟⲗ: {0}
 FormattingText.DirectParagraphFormattingApplied	ⲁⲩⲧⲁϫⲣⲟ ⲛⲧϭⲓⲛϯⲥⲙⲟⲧ ⲉⲧⲥⲟⲩⲧⲱⲛ ϩⲛ ⲙⲡⲁⲣⲁⲅⲣⲁⲫⲟⲥ ⲉⲧⲥⲟⲧⲡ.
 FormattingText.DirectParagraphFormattingHelp	ⲙⲡⲁⲣⲁⲅⲣⲁⲫⲟⲥ ⲉⲧⲥⲟⲧⲡ: {0}. ⲛⲓⲇⲓⲱⲙⲁ ⲉⲧⲥⲟⲧⲡ ⲙⲙⲁⲧⲉ ⲛⲉⲧⲛⲁϣⲓⲃⲉ. ⲛⲓⲇⲓⲱⲙⲁ ⲉⲧⲉ ⲛⲥⲉⲥⲟⲧⲡ ⲁⲛ ⲙⲛ ⲛⲉⲥⲙⲟⲧ ⲛⲣⲁⲛ ⲛⲕⲟⲓⲛⲟⲛ ϩⲁⲣⲉϩ ⲉⲛⲉⲩⲧⲓⲙⲏ. ⲥϩⲁⲓ ⲛⲛϣⲓⲏ ⲛ-CSS ⲙⲛ ⲛⲉⲩϣⲓ ϩⲙ ⲡⲙⲁ ⲉⲧⲟⲩⲣⲭⲣⲉⲓⲁ ⲙⲙⲟⲟⲩ.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ⲁϫⲛ ϫⲱϭⲉ
 FormattingText.HighlightPink	ⲟⲩⲣⲧ
 FormattingText.HighlightYellow	ⲕⲣⲟⲕⲟⲥ
 FormattingText.IDClass	{0}\n\nID: {1}\nⲅⲉⲛⲟⲥ: {2}
-FormattingText.IncreaseValue	ⲧⲁϣⲟ: {0}
 FormattingText.InlineFormattingCleared	ⲁⲩϥⲓ ⲛⲧϭⲓⲛϯⲥⲙⲟⲧ ⲛⲥⲧⲓⲭⲟⲥ ⲉⲧⲥⲟⲩⲧⲱⲛ ϩⲙ ⲡⲉⲥⲭⲉⲇⲓⲟⲛ ⲉⲧⲣϩⲱⲃ.
 FormattingText.InlineFormattingCopied	ⲁⲩϫⲓⲉⲓⲛⲉ ⲛⲧϭⲓⲛϯⲥⲙⲟⲧ ⲛⲥⲧⲓⲭⲟⲥ. ⲥⲱⲧⲡ ⲛⲕⲉⲥϩⲁⲓ ⲁⲩⲱ ⲥⲱⲧⲡ ⲛ“ⲧⲁϫⲣⲟ ⲛⲧϭⲓⲛϯⲥⲙⲟⲧ ⲛⲥⲧⲓⲭⲟⲥ ⲉⲛⲧⲁⲩϫⲓ ⲙⲡⲉⲥⲉⲓⲛⲉ”.
 FormattingText.InlineFormattingUpdatedDraft	ⲁ ⲧϭⲓⲛϯⲥⲙⲟⲧ ⲛⲥⲧⲓⲭⲟⲥ ⲣⲃⲣⲣⲉ ϩⲙ ⲡⲉⲥⲭⲉⲇⲓⲟⲛ ⲛⲕⲟⲓⲛⲟⲛ. “ⲃⲱⲗ ⲉⲃⲟⲗ” ϣⲟⲟⲡ. ⲧⲱϩⲙ ⲉ“ⲧⲁϫⲣⲟ” ⲉⲧⲁϫⲣⲟϥ.

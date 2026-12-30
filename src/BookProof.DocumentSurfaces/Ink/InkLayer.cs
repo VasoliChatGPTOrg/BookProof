@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Input;
 
 namespace Vipl.BookProof.DocumentSurfaces;
@@ -61,6 +62,8 @@ public sealed class InkLayer : Control
             InvalidateVisual();
         }
     }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new ControlAutomationPeer( this );
 
     /// <summary>How many strokes the last drawing of the page has shown.</summary>
     public int StrokesDrawn { get; private set; }

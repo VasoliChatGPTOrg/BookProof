@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	布置之值必為有限之正數：{0}
 ControlsText.CloseDialog	閉
 ControlsText.Inherited	所承
 ControlsText.Preview	預覽
+ControlsText.DecreaseValue	減 {0}
+ControlsText.IncreaseValue	增 {0}
+ControlsText.ResizePanels	改諸屏之大小
 ControlsText.Save	存
 ControlsText.StyleUsageGoTo	往
 ControlsText.StyleUsageLocations	所選體式之用處
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	減號
 FormattingText.DashNonbreakingHyphen	不斷連號
 FormattingText.DashSoftHyphen	隱連號
 FormattingText.Decoration	飾線
-FormattingText.DecreaseValue	減 {0}
 FormattingText.DeleteNamedStyleAction	刪 {0}
 FormattingText.DirectParagraphFormattingApplied	直施格式已施於所選諸段。
 FormattingText.DirectParagraphFormattingHelp	所選之段：{0}。唯所勾之性乃改。未勾者與共用之具名體式，其值皆仍舊。CSS 之長，當有度量者宜並書之。
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	無抹色
 FormattingText.HighlightPink	粉紅
 FormattingText.HighlightYellow	黃
 FormattingText.IDClass	{0}\n\n識號：{1}\n類：{2}
-FormattingText.IncreaseValue	增 {0}
 FormattingText.InlineFormattingCleared	今用草稿之行內直施格式已除。
 FormattingText.InlineFormattingCopied	行內格式已鈔。選所歸之文，而擇「施所鈔行內格式」。
 FormattingText.InlineFormattingUpdatedDraft	共用草稿之行內格式已更新。可撤；施行則定。

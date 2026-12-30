@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Resursa de aspect trebuie să fie un număr poz
 ControlsText.CloseDialog	Închidere
 ControlsText.Inherited	Moștenit
 ControlsText.Preview	Previzualizare
+ControlsText.DecreaseValue	Micșorare {0}
+ControlsText.IncreaseValue	Mărire {0}
+ControlsText.ResizePanels	Redimensionare panouri
 ControlsText.Save	Salvare
 ControlsText.StyleUsageGoTo	Salt la
 ControlsText.StyleUsageLocations	Utilizările stilului selectat
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Semnul minus
 FormattingText.DashNonbreakingHyphen	Cratimă neseparatoare
 FormattingText.DashSoftHyphen	Cratimă opțională
 FormattingText.Decoration	Decorare
-FormattingText.DecreaseValue	Micșorare {0}
 FormattingText.DeleteNamedStyleAction	Ștergere {0}
 FormattingText.DirectParagraphFormattingApplied	Formatarea directă a fost aplicată paragrafelor selectate.
 FormattingText.DirectParagraphFormattingHelp	Paragrafe selectate: {0}. Se modifică numai proprietățile bifate. Proprietățile nebifate și stilurile denumite comune își păstrează valorile existente. Introduceți lungimile CSS cu unități acolo unde sunt necesare.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Fără evidențiere
 FormattingText.HighlightPink	Roz
 FormattingText.HighlightYellow	Galben
 FormattingText.IDClass	{0}\n\nID: {1}\nClasă: {2}
-FormattingText.IncreaseValue	Mărire {0}
 FormattingText.InlineFormattingCleared	Formatarea inline directă a fost golită în ciorna activă.
 FormattingText.InlineFormattingCopied	Formatarea inline a fost copiată. Selectați textul de destinație și alegeți „Aplicare formatare inline copiată”.
 FormattingText.InlineFormattingUpdatedDraft	Formatarea inline a fost actualizată în ciorna comună. Se poate anula; aplicați ciorna pentru a o trece în revizie.

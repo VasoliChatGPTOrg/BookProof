@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Layoutresursen måste vara ett ändligt positiv
 ControlsText.CloseDialog	Stäng
 ControlsText.Inherited	Ärvd
 ControlsText.Preview	Förhandsgranska
+ControlsText.DecreaseValue	Minska {0}
+ControlsText.IncreaseValue	Öka {0}
+ControlsText.ResizePanels	Ändra storlek på panelerna
 ControlsText.Save	Spara
 ControlsText.StyleUsageGoTo	Gå till
 ControlsText.StyleUsageLocations	Användningar av den valda stilen
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minustecken
 FormattingText.DashNonbreakingHyphen	Hårt bindestreck
 FormattingText.DashSoftHyphen	Mjukt bindestreck
 FormattingText.Decoration	Dekoration
-FormattingText.DecreaseValue	Minska {0}
 FormattingText.DeleteNamedStyleAction	Ta bort {0}
 FormattingText.DirectParagraphFormattingApplied	Direktformateringen tillämpades på de markerade styckena.
 FormattingText.DirectParagraphFormattingHelp	Markerade stycken: {0}. Bara ikryssade egenskaper ändras. Egenskaper som inte är ikryssade och delade namngivna stilar behåller sina värden. Ange CSS-längder med enhet där det krävs.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Ingen överstrykning
 FormattingText.HighlightPink	Rosa
 FormattingText.HighlightYellow	Gul
 FormattingText.IDClass	{0}\n\nID: {1}\nKlass: {2}
-FormattingText.IncreaseValue	Öka {0}
 FormattingText.InlineFormattingCleared	Den direkta teckenformateringen rensades i det aktiva utkastet.
 FormattingText.InlineFormattingCopied	Teckenformateringen kopierades. Markera måltexten och välj Tillämpa kopierad teckenformatering.
 FormattingText.InlineFormattingUpdatedDraft	Teckenformateringen uppdaterades i det delade utkastet. Du kan ångra. Välj Tillämpa för att föra in den i revisionen.

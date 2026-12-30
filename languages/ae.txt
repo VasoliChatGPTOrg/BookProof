@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Haṇdāitōiš arəjō raθβiiō marō x́ii�
 ControlsText.CloseDialog	Baṇdaiia
 ControlsText.Inherited	Haxtəm
 ControlsText.Preview	Parō.darəštiš
+ControlsText.DecreaseValue	{0} kasuiiaiia
+ControlsText.IncreaseValue	{0} vaxšaiia
+ControlsText.ResizePanels	Masō fraskəmbanąm uruuaēsaiia
 ControlsText.Save	Nipāiia
 ControlsText.StyleUsageGoTo	Fracara auui
 ControlsText.StyleUsageLocations	Yaθra vīcitəm paēsō yujiieite
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minus daxštəm
 FormattingText.DashNonbreakingHyphen	Askəṇdō kasu.karšō
 FormattingText.DashSoftHyphen	Guzrō kasu.karšō
 FormattingText.Decoration	Paēsana
-FormattingText.DecreaseValue	{0} kasuiiaiia
 FormattingText.DeleteNamedStyleAction	{0} vīnāsaiia
 FormattingText.DirectParagraphFormattingApplied	Ərəzuuī frapixštiš auui gərəptā̊ vacastaštīš varəšta.
 FormattingText.DirectParagraphFormattingHelp	Gərəptā̊ vacastaštaiiō: {0}. Daxštō.bərəta xᵛaēpaiθiia aēuua uruuaēsiieiṇte. Ainiia xᵛaēpaiθiia uta hama paēsā̊ haδa nāmana arəjā̊ dāraiieiṇti. CSS drājā̊ haδa vīmānāiš nipaēsa yaθra x́iiāṱ.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Naēciṱ aiβiraocō
 FormattingText.HighlightPink	Varəδō.gaonəm
 FormattingText.HighlightYellow	Zairitəm
 FormattingText.IDClass	{0}\n\nID: {1}\nZaṇtuš: {2}
-FormattingText.IncreaseValue	{0} vaxšaiia
 FormattingText.InlineFormattingCleared	Ərəzuuī aṇtarə.karša frapixštiš aṇtarə yuxtəm upakarštəm apabərəta.
 FormattingText.InlineFormattingCopied	Aṇtarə.karša frapixštiš haṇtašta. Mąθrəm gəuruuaiia uta “Haṇtaštąm aṇtarə.karšąm frapixštīm vərəziia” vīcina.
 FormattingText.InlineFormattingUpdatedDraft	Aṇtarə.karša frapixštiš aṇtarə haməm upakarštəm nauuō.kərəta. “Apauuərəziia” upastātəm; “Vərəziia” diṱ aṇtarə naskəm nipaēsaiti.

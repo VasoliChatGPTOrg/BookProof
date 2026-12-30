@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Valor dispositionis debet esse numerus finitus 
 ControlsText.CloseDialog	Claude
 ControlsText.Inherited	Hereditarium
 ControlsText.Preview	Prævide
+ControlsText.DecreaseValue	Minue: {0}
+ControlsText.IncreaseValue	Auge: {0}
+ControlsText.ResizePanels	Muta magnitudinem quadrorum
 ControlsText.Save	Serva
 ControlsText.StyleUsageGoTo	Vade ad
 ControlsText.StyleUsageLocations	Usus stili selecti
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Signum minus
 FormattingText.DashNonbreakingHyphen	Hyphen indivisibile
 FormattingText.DashSoftHyphen	Hyphen molle
 FormattingText.Decoration	Decoratio
-FormattingText.DecreaseValue	Minue: {0}
 FormattingText.DeleteNamedStyleAction	Dele {0}
 FormattingText.DirectParagraphFormattingApplied	Conformatio directa paragraphis selectis applicata est.
 FormattingText.DirectParagraphFormattingHelp	Paragraphi selectæ: {0}. Solæ proprietates signatæ mutantur. Proprietates non signatæ et stili nominati communes valores suos servant. Scribe longitudines CSS cum unitatibus ubi requiruntur.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sine signo coloris
 FormattingText.HighlightPink	Roseus
 FormattingText.HighlightYellow	Flavus
 FormattingText.IDClass	{0}\n\nID: {1}\nClassis: {2}
-FormattingText.IncreaseValue	Auge: {0}
 FormattingText.InlineFormattingCleared	Conformatio interna directa in schemate activo deleta est.
 FormattingText.InlineFormattingCopied	Conformatio interna exscripta est. Selige textum destinationis et elige «Applica conformationem internam exscriptam».
 FormattingText.InlineFormattingUpdatedDraft	Conformatio interna in schemate communi renovata est. «Revoca» præsto est; applica, ut rata fiat.

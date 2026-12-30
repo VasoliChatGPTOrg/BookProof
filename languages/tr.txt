@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Düzen değeri sonlu bir pozitif sayı olmalıd
 ControlsText.CloseDialog	Kapat
 ControlsText.Inherited	Devralındı
 ControlsText.Preview	Önizleme
+ControlsText.DecreaseValue	Azalt: {0}
+ControlsText.IncreaseValue	Artır: {0}
+ControlsText.ResizePanels	Panelleri yeniden boyutlandır
 ControlsText.Save	Kaydet
 ControlsText.StyleUsageGoTo	Git
 ControlsText.StyleUsageLocations	Seçili stilin kullanımları
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Eksi işareti
 FormattingText.DashNonbreakingHyphen	Bölünmez tire
 FormattingText.DashSoftHyphen	Yumuşak tire
 FormattingText.Decoration	Süsleme
-FormattingText.DecreaseValue	Azalt: {0}
 FormattingText.DeleteNamedStyleAction	Sil: {0}
 FormattingText.DirectParagraphFormattingApplied	Doğrudan biçimlendirme seçili paragraflara uygulandı.
 FormattingText.DirectParagraphFormattingHelp	{0} paragraf seçili. Yalnızca işaretli özellikler değişir. İşaretsiz özellikler ve paylaşılan adlandırılmış stiller var olan değerlerini korur. Gereken yerlerde CSS uzunluklarını birimleriyle girin.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Vurgu yok
 FormattingText.HighlightPink	Pembe
 FormattingText.HighlightYellow	Sarı
 FormattingText.IDClass	{0}\n\nKimlik: {1}\nSınıf: {2}
-FormattingText.IncreaseValue	Artır: {0}
 FormattingText.InlineFormattingCleared	Etkin taslakta doğrudan satır içi biçimlendirme temizlendi.
 FormattingText.InlineFormattingCopied	Satır içi biçimlendirme kopyalandı. Hedef metni seçin ve Kopyalanan satır içi biçimlendirmeyi uygula komutunu verin.
 FormattingText.InlineFormattingUpdatedDraft	Paylaşılan taslakta satır içi biçimlendirme güncellendi. Geri al kullanılabilir; kitaba geçirmek için uygulayın.

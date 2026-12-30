@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Τὸ μέτρον τοῦ σχήματος δ�
 ControlsText.CloseDialog	Κλεῖσαι
 ControlsText.Inherited	Παρειλημμένον
 ControlsText.Preview	Πρόοψις
+ControlsText.DecreaseValue	Μειῶσαι: {0}
+ControlsText.IncreaseValue	Αὐξῆσαι: {0}
+ControlsText.ResizePanels	Μεταβαλεῖν τὸ μέγεθος τῶν πλαισίων
 ControlsText.Save	Σῶσαι
 ControlsText.StyleUsageGoTo	Μεταβῆναι
 ControlsText.StyleUsageLocations	Χρήσεις τοῦ ἐξειλεγμένου τρόπου
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Σημεῖον λείψεως
 FormattingText.DashNonbreakingHyphen	Ἄτμητος ὑφέν
 FormattingText.DashSoftHyphen	Λανθάνουσα ὑφέν
 FormattingText.Decoration	Κόσμημα
-FormattingText.DecreaseValue	Μειῶσαι: {0}
 FormattingText.DeleteNamedStyleAction	Διαγράψαι τὸν {0}
 FormattingText.DirectParagraphFormattingApplied	Ἡ ἄμεσος μόρφωσις ἐφηρμόσθη ταῖς ἐξειλεγμέναις παραγράφοις.
 FormattingText.DirectParagraphFormattingHelp	Παράγραφοι ἐξειλεγμέναι: {0}. Μόναι αἱ σεσημασμέναι ἰδιότητες μεταβάλλονται. Αἱ μὴ σεσημασμέναι καὶ οἱ κοινοὶ ὠνομασμένοι τρόποι τὰς οὔσας ἀξίας φυλάττουσιν. Γράψον τὰ μήκη CSS μετὰ τῶν μέτρων, ὅπου δεῖ.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Ἄνευ ἐπιχρώσεως
 FormattingText.HighlightPink	Ῥόδινον
 FormattingText.HighlightYellow	Ξανθόν
 FormattingText.IDClass	{0}\n\nID: {1}\nΓένος: {2}
-FormattingText.IncreaseValue	Αὐξῆσαι: {0}
 FormattingText.InlineFormattingCleared	Ἡ ἄμεσος ἐν στίχῳ μόρφωσις ἀφῃρέθη ἐν τῷ παρόντι σχεδιάσματι.
 FormattingText.InlineFormattingCopied	Ἡ ἐν στίχῳ μόρφωσις ἀντεγράφη. Ἔκλεξαι τὸ κείμενον τοῦ σκοποῦ καὶ ἑλοῦ τὸ «Ἐφαρμόσαι τὴν ἀντιγραφεῖσαν ἐν στίχῳ μόρφωσιν».
 FormattingText.InlineFormattingUpdatedDraft	Ἡ ἐν στίχῳ μόρφωσις ἀνεκαινίσθη ἐν τῷ κοινῷ σχεδιάσματι. Τὸ «Ἀναλῦσαι» ἕτοιμόν ἐστιν· ἐφάρμοσον, ἵνα κυρώσῃς.

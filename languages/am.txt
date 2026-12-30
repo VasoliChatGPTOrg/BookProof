@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	የአቀማመጥ መርጃው ውሱን አ�
 ControlsText.CloseDialog	ዝጋ
 ControlsText.Inherited	የተወረሰ
 ControlsText.Preview	ቅድመ እይታ
+ControlsText.DecreaseValue	{0} ቀንስ
+ControlsText.IncreaseValue	{0} ጨምር
+ControlsText.ResizePanels	የንጣፎችን መጠን ቀይር
 ControlsText.Save	አስቀምጥ
 ControlsText.StyleUsageGoTo	ወደዚያ ሂድ
 ControlsText.StyleUsageLocations	የተመረጠው ቅጥ ጥቅም ላይ የዋለባቸው ቦታዎች
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	የመቀነስ ምልክት
 FormattingText.DashNonbreakingHyphen	የማይሰበር ጭረት
 FormattingText.DashSoftHyphen	ስውር ጭረት
 FormattingText.Decoration	ማስጌጫ
-FormattingText.DecreaseValue	{0} ቀንስ
 FormattingText.DeleteNamedStyleAction	{0}ን ሰርዝ
 FormattingText.DirectParagraphFormattingApplied	ቀጥተኛ ቅርጸት በተመረጡት አንቀጾች ላይ ተተግብሯል።
 FormattingText.DirectParagraphFormattingHelp	የተመረጡ አንቀጾች፦ {0}። የሚለወጡት ምልክት የተደረገባቸው ንብረቶች ብቻ ናቸው። ምልክት ያልተደረገባቸው ንብረቶችና የጋራ የተሰየሙ ቅጦች ነባር እሴቶቻቸውን ይዘው ይቆያሉ። አስፈላጊ በሆነበት ቦታ የCSS ርዝመቶችን ከመለኪያ አሃድ ጋር ያስገቡ።
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ያለ ማድመቂያ
 FormattingText.HighlightPink	ሮዝ
 FormattingText.HighlightYellow	ቢጫ
 FormattingText.IDClass	{0}\n\nመታወቂያ፦ {1}\nክላስ፦ {2}
-FormattingText.IncreaseValue	{0} ጨምር
 FormattingText.InlineFormattingCleared	በሥራ ላይ ባለው ረቂቅ ውስጥ ያለው ቀጥተኛ የመስመር ውስጥ ቅርጸት ጸድቷል።
 FormattingText.InlineFormattingCopied	የመስመር ውስጥ ቅርጸት ተቀድቷል። ዒላማውን ጽሑፍ ይምረጡና «የተቀዳ የመስመር ውስጥ ቅርጸት ተግብር»ን ይምረጡ።
 FormattingText.InlineFormattingUpdatedDraft	የመስመር ውስጥ ቅርጸት በጋራ ረቂቁ ውስጥ ተዘምኗል። «ቀልብስ» ይገኛል፤ ለማጽናት ይተግብሩት።

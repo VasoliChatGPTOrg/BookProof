@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	布局资源必须是有限的正数：{0}
 ControlsText.CloseDialog	关闭
 ControlsText.Inherited	继承
 ControlsText.Preview	预览
+ControlsText.DecreaseValue	减小{0}
+ControlsText.IncreaseValue	增大{0}
+ControlsText.ResizePanels	调整面板的大小
 ControlsText.Save	保存
 ControlsText.StyleUsageGoTo	转到
 ControlsText.StyleUsageLocations	所选样式的使用位置
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	减号
 FormattingText.DashNonbreakingHyphen	不间断连字符
 FormattingText.DashSoftHyphen	软连字符
 FormattingText.Decoration	装饰线
-FormattingText.DecreaseValue	减小{0}
 FormattingText.DeleteNamedStyleAction	删除 {0}
 FormattingText.DirectParagraphFormattingApplied	已将直接格式应用到所选段落。
 FormattingText.DirectParagraphFormattingHelp	已选择 {0} 个段落。仅更改勾选的属性。未勾选的属性和共享的命名样式保留现有值。输入 CSS 长度时，必要处须带单位。
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	无高亮
 FormattingText.HighlightPink	粉色
 FormattingText.HighlightYellow	黄色
 FormattingText.IDClass	{0}\n\nID：{1}\n类：{2}
-FormattingText.IncreaseValue	增大{0}
 FormattingText.InlineFormattingCleared	已清除活动草稿中的直接内联格式。
 FormattingText.InlineFormattingCopied	已复制内联格式。选择目标文本，然后选择“应用复制的内联格式”。
 FormattingText.InlineFormattingUpdatedDraft	已在共享草稿中更新内联格式。可以撤销；应用后才会提交。

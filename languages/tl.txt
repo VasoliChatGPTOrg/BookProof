@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Dapat na may hangganan at positibong numero ang
 ControlsText.CloseDialog	Isara
 ControlsText.Inherited	Minana
 ControlsText.Preview	I-preview
+ControlsText.DecreaseValue	Bawasan ang {0}
+ControlsText.IncreaseValue	Dagdagan ang {0}
+ControlsText.ResizePanels	Baguhin ang laki ng mga panel
 ControlsText.Save	I-save
 ControlsText.StyleUsageGoTo	Pumunta sa
 ControlsText.StyleUsageLocations	Mga gamit ng napiling istilo
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minus sign
 FormattingText.DashNonbreakingHyphen	Nonbreaking na gitling
 FormattingText.DashSoftHyphen	Soft hyphen
 FormattingText.Decoration	Dekorasyon
-FormattingText.DecreaseValue	Bawasan ang {0}
 FormattingText.DeleteNamedStyleAction	I-delete ang {0}
 FormattingText.DirectParagraphFormattingApplied	Inilapat ang direktang pag-format sa mga napiling talata.
 FormattingText.DirectParagraphFormattingHelp	Mga napiling talata: {0}. Mga property lang na may check ang magbabago. Pinapanatili ng mga property na walang check at ng mga ibinahaging pinangalanang istilo ang mga umiiral na value ng mga ito. Ilagay ang mga haba sa CSS nang may unit kung kailangan.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Walang highlight
 FormattingText.HighlightPink	Pink
 FormattingText.HighlightYellow	Dilaw
 FormattingText.IDClass	{0}\n\nID: {1}\nClass: {2}
-FormattingText.IncreaseValue	Dagdagan ang {0}
 FormattingText.InlineFormattingCleared	Na-clear ang direktang inline na pag-format sa aktibong draft.
 FormattingText.InlineFormattingCopied	Nakopya ang inline na pag-format. Piliin ang target na teksto at piliin ang Ilapat ang kinopyang inline na pag-format.
 FormattingText.InlineFormattingUpdatedDraft	Na-update ang inline na pag-format sa ibinahaging draft. Available ang I-undo; ilapat para i-commit.

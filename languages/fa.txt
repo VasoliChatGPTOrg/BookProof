@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	منبع چیدمان باید عددی متن�
 ControlsText.CloseDialog	بستن
 ControlsText.Inherited	به‌ارث‌رسیده
 ControlsText.Preview	پیش‌نمایش
+ControlsText.DecreaseValue	کاهش ⁨{0}⁩
+ControlsText.IncreaseValue	افزایش ⁨{0}⁩
+ControlsText.ResizePanels	تغییر اندازهٔ پنل‌ها
 ControlsText.Save	ذخیره
 ControlsText.StyleUsageGoTo	رفتن به
 ControlsText.StyleUsageLocations	کاربردهای سبک انتخاب‌شده
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	علامت منها
 FormattingText.DashNonbreakingHyphen	خط پیوند نشکن
 FormattingText.DashSoftHyphen	خط پیوند نرم
 FormattingText.Decoration	تزئین
-FormattingText.DecreaseValue	کاهش ⁨{0}⁩
 FormattingText.DeleteNamedStyleAction	حذف ⁨{0}⁩
 FormattingText.DirectParagraphFormattingApplied	قالب‌بندی مستقیم بر پاراگراف‌های انتخاب‌شده اعمال شد.
 FormattingText.DirectParagraphFormattingHelp	پاراگراف‌های انتخاب‌شده: ⁨{0}⁩. فقط ویژگی‌های علامت‌خورده تغییر می‌کنند. ویژگی‌های بی‌علامت و سبک‌های نام‌دار مشترک مقدارهای خود را حفظ می‌کنند. طول‌های CSS را در صورت نیاز با واحد وارد کنید.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	بدون برجسته‌سازی
 FormattingText.HighlightPink	صورتی
 FormattingText.HighlightYellow	زرد
 FormattingText.IDClass	⁨{0}⁩\n\nشناسه: ⁨{1}⁩\nکلاس: ⁨{2}⁩
-FormattingText.IncreaseValue	افزایش ⁨{0}⁩
 FormattingText.InlineFormattingCleared	قالب‌بندی درون‌خطی مستقیم در پیش‌نویس فعال پاک شد.
 FormattingText.InlineFormattingCopied	قالب‌بندی درون‌خطی کپی شد. متن مقصد را انتخاب کنید و سپس «اعمال قالب‌بندی درون‌خطی کپی‌شده» را بزنید.
 FormattingText.InlineFormattingUpdatedDraft	قالب‌بندی درون‌خطی در پیش‌نویس مشترک به‌روز شد. «واگرد» در دسترس است؛ برای ثبت، اعمال کنید.

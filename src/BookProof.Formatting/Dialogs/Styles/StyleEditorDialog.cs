@@ -272,7 +272,7 @@ public sealed class StyleEditorDialog : DialogView
 
         Button Step( bool larger )
         {
-            var caption = ControlsText.Format( larger ? FormattingText.IncreaseValue : FormattingText.DecreaseValue, label );
+            var caption = ControlsText.Format( larger ? ControlsText.IncreaseValue : ControlsText.DecreaseValue, label );
             var button = Helper( $"Style-{property}-{( larger ? "up" : "down" )}", caption, larger ? Glyph( "chevron-up" ) : Glyph( "chevron-down" ) );
             button.Click += ( _, _ ) => field.Text = step( field.Text, larger );
             return button;

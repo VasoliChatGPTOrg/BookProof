@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	niĝ₂-ĝal₂-la ki-ĝar šid til-la 0-ta dir
 ControlsText.CloseDialog	šu₂-ab
 ControlsText.Inherited	ama-ta šu-ti-a
 ControlsText.Preview	igi-bar-ra
+ControlsText.DecreaseValue	{0} tur-ra-ab
+ControlsText.IncreaseValue	{0} gu-ul-la-ab
+ControlsText.ResizePanels	daĝal iz-zi kur₂-ra-ab
 ControlsText.Save	uru₃-ab
 ControlsText.StyleUsageGoTo	ĝen-na
 ControlsText.StyleUsageLocations	ki kiĝ₂ ulutim₂ dab₅-ba
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	ĝiskim lal
 FormattingText.DashNonbreakingHyphen	dal-tur nu-ku₅-da
 FormattingText.DashSoftHyphen	dal-tur dul-la
 FormattingText.Decoration	me-te-bi
-FormattingText.DecreaseValue	{0} tur-ra-ab
 FormattingText.DeleteNamedStyleAction	{0} šu ur₃-ra-ab
 FormattingText.DirectParagraphFormattingApplied	nam-ulutim₂ šu-ta sa-ĝar-ra dab₅-ba-a ba-gen₆.
 FormattingText.DirectParagraphFormattingHelp	sa-ĝar-ra dab₅-ba: {0}. me ĝiskim tuku-a dili-bi ib₂-kur₂-re. me ĝiskim nu-tuku u₃ ulutim₂ mu tuku-a sa₁₀-bi nu-ub-kur₂-re. ki al-kiĝ₂-ĝa₂ gid₂-da CSS niĝ₂-gid₂-da-bi-da sar-ra-ab.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	dadag-ga nu-ĝal₂
 FormattingText.HighlightPink	sa₅-babbar
 FormattingText.HighlightYellow	sig₁₇
 FormattingText.IDClass	{0}\n\nID: {1}\nim-ri-a: {2}
-FormattingText.IncreaseValue	{0} gu-ul-la-ab
 FormattingText.InlineFormattingCleared	nam-ulutim₂ mu-sar-ra šu-ta im-šu kiĝ₂-ĝa₂-ta ba-zi.
 FormattingText.InlineFormattingCopied	gaba-ri nam-ulutim₂ mu-sar-ra ba-ak. sar-ra ki-du dab₅-ba-ab, “nam-ulutim₂ mu-sar-ra gaba-ri ak-a gen₆-na-ab” suḫ₅-ḫa-ab.
 FormattingText.InlineFormattingUpdatedDraft	nam-ulutim₂ mu-sar-ra im-šu teš₂-ba-ka ba-gibil. “gi₄-ab” i₃-ĝal₂; til-bi-še₃ “gen₆-na-ab”.

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Rasilimali ya mpangilio lazima iwe nambari chan
 ControlsText.CloseDialog	Funga
 ControlsText.Inherited	Imerithiwa
 ControlsText.Preview	Hakikisho
+ControlsText.DecreaseValue	Punguza {0}
+ControlsText.IncreaseValue	Ongeza {0}
+ControlsText.ResizePanels	Badilisha ukubwa wa paneli
 ControlsText.Save	Hifadhi
 ControlsText.StyleUsageGoTo	Nenda
 ControlsText.StyleUsageLocations	Matumizi ya mtindo uliochaguliwa
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Alama ya kutoa
 FormattingText.DashNonbreakingHyphen	Kistariungio kisichogawanyika
 FormattingText.DashSoftHyphen	Kistariungio laini
 FormattingText.Decoration	Pambo
-FormattingText.DecreaseValue	Punguza {0}
 FormattingText.DeleteNamedStyleAction	Futa {0}
 FormattingText.DirectParagraphFormattingApplied	Umbizo la moja kwa moja limetekelezwa kwenye aya zilizochaguliwa.
 FormattingText.DirectParagraphFormattingHelp	Aya zilizochaguliwa: {0}. Sifa zilizotiwa alama pekee ndizo zinazobadilika. Sifa zisizotiwa alama na mitindo ya pamoja yenye majina hubaki na thamani zake. Weka urefu wa CSS pamoja na vipimo pale vinapohitajika.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Bila mwangazo
 FormattingText.HighlightPink	Waridi
 FormattingText.HighlightYellow	Manjano
 FormattingText.IDClass	{0}\n\nID: {1}\nKlasi: {2}
-FormattingText.IncreaseValue	Ongeza {0}
 FormattingText.InlineFormattingCleared	Umbizo la moja kwa moja la ndani ya mstari limeondolewa katika rasimu inayotumika.
 FormattingText.InlineFormattingCopied	Umbizo la ndani ya mstari limenakiliwa. Chagua maandishi lengwa kisha uchague Tekeleza umbizo la ndani ya mstari lililonakiliwa.
 FormattingText.InlineFormattingUpdatedDraft	Umbizo la ndani ya mstari limesasishwa katika rasimu ya pamoja. Linaweza kutenduliwa; tekeleza ili liingie katika Marekebisho.

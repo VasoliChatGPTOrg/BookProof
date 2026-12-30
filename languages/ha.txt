@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Dole ƙimar shimfiɗa ta zama tabbatacciyar lam
 ControlsText.CloseDialog	Rufe
 ControlsText.Inherited	An gada
 ControlsText.Preview	Samfoti
+ControlsText.DecreaseValue	Rage {0}
+ControlsText.IncreaseValue	Ƙara {0}
+ControlsText.ResizePanels	Canza girman fanelolin
 ControlsText.Save	Ajiye
 ControlsText.StyleUsageGoTo	Je zuwa
 ControlsText.StyleUsageLocations	Wuraren amfani da salon da aka zaɓa
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Alamar ragi
 FormattingText.DashNonbreakingHyphen	Karan ɗori marar yankewa
 FormattingText.DashSoftHyphen	Ɓoyayyen karan ɗori
 FormattingText.Decoration	Ado
-FormattingText.DecreaseValue	Rage {0}
 FormattingText.DeleteNamedStyleAction	Goge {0}
 FormattingText.DirectParagraphFormattingApplied	An aiwatar da tsarawa kai-tsaye a sakin layukan da aka zaɓa.
 FormattingText.DirectParagraphFormattingHelp	Sakin layukan da aka zaɓa: {0}. Halayen da aka yi wa alama kaɗai ke canzawa. Sauran halaye da salailai masu suna da ake tarayya da su suna riƙe da ƙimominsu. Shigar da tsawon CSS tare da maʼaunai inda ake buƙata.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Babu haskakawa
 FormattingText.HighlightPink	Ruwan hoda
 FormattingText.HighlightYellow	Rawaya
 FormattingText.IDClass	{0}\n\nID: {1}\nAji: {2}
-FormattingText.IncreaseValue	Ƙara {0}
 FormattingText.InlineFormattingCleared	An share tsarin cikin layi na kai-tsaye a daftari mai aiki.
 FormattingText.InlineFormattingCopied	An kwafa tsarin cikin layi. Zaɓi rubutun makoma sannan ku zaɓi Aiwatar da tsarin cikin layi da aka kwafa.
 FormattingText.InlineFormattingUpdatedDraft	An sabunta tsarin cikin layi a daftarin da ake tarayya da shi. Ana iya Warwarewa; aiwatar don tabbatarwa.

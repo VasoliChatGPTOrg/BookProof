@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	La aranĝa rimedo devas esti finia pozitiva nom
 ControlsText.CloseDialog	Fermi
 ControlsText.Inherited	Heredita
 ControlsText.Preview	Antaŭrigardi
+ControlsText.DecreaseValue	Malpliigi: {0}
+ControlsText.IncreaseValue	Pliigi: {0}
+ControlsText.ResizePanels	Regrandigi la panelojn
 ControlsText.Save	Konservi
 ControlsText.StyleUsageGoTo	Iri al
 ControlsText.StyleUsageLocations	Uzoj de la elektita stilo
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minussigno
 FormattingText.DashNonbreakingHyphen	Nerompebla streketo
 FormattingText.DashSoftHyphen	Nedeviga dividstreko
 FormattingText.Decoration	Ornamo
-FormattingText.DecreaseValue	Malpliigi: {0}
 FormattingText.DeleteNamedStyleAction	Forigi {0}
 FormattingText.DirectParagraphFormattingApplied	Rekta formatigo aplikita al la elektitaj alineoj.
 FormattingText.DirectParagraphFormattingHelp	Elektitaj alineoj: {0}. Nur markitaj ecoj ŝanĝiĝas. Nemarkitaj ecoj kaj komunaj nomitaj stiloj retenas siajn valorojn. Enigu CSS-longojn kun unuoj, kie tio necesas.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sen kolormarko
 FormattingText.HighlightPink	Rozkolora
 FormattingText.HighlightYellow	Flava
 FormattingText.IDClass	{0}\n\nIdentigilo: {1}\nKlaso: {2}
-FormattingText.IncreaseValue	Pliigi: {0}
 FormattingText.InlineFormattingCleared	Rekta enlinia formatigo forigita en la aktiva malneto.
 FormattingText.InlineFormattingCopied	Enlinia formatigo kopiita. Elektu la celan tekston kaj uzu Apliki kopiitan enlinian formatigon.
 FormattingText.InlineFormattingUpdatedDraft	Enlinia formatigo ĝisdatigita en la komuna malneto. Malfari disponeblas; apliku por enskribi en la revizion.

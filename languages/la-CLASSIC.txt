@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Mensura dispositionis numerus finitus et maior 
 ControlsText.CloseDialog	Claude
 ControlsText.Inherited	Hereditarium
 ControlsText.Preview	Prospectus
+ControlsText.DecreaseValue	Minue: {0}
+ControlsText.IncreaseValue	Auge: {0}
+ControlsText.ResizePanels	Muta magnitudinem abacorum
 ControlsText.Save	Serva
 ControlsText.StyleUsageGoTo	Adi
 ControlsText.StyleUsageLocations	Usus figurae electae
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Signum deminuendi
 FormattingText.DashNonbreakingHyphen	Virgula individua
 FormattingText.DashSoftHyphen	Virgula latens
 FormattingText.Decoration	Ornamentum
-FormattingText.DecreaseValue	Minue: {0}
 FormattingText.DeleteNamedStyleAction	Dele {0}
 FormattingText.DirectParagraphFormattingApplied	Conformatio in particulis electis separatim adhibita est.
 FormattingText.DirectParagraphFormattingHelp	Particulae electae: {0}. Solae proprietates notatae mutantur. Ceterae proprietates et figurae communes, quod habent, servant. Mensuras CSS, ubi opus est, cum unitatibus scribe.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Sine cerula
 FormattingText.HighlightPink	Roseus
 FormattingText.HighlightYellow	Flavus
 FormattingText.IDClass	{0}\n\nID: {1}\nClassis: {2}
-FormattingText.IncreaseValue	Auge: {0}
 FormattingText.InlineFormattingCleared	Conformatio intra versum ex adversariis in usu sublata est.
 FormattingText.InlineFormattingCopied	Conformatio intra versum exscripta est. Elige scriptum et iusso “Adhibe conformationem exscriptam” utere.
 FormattingText.InlineFormattingUpdatedDraft	Conformatio intra versum in adversariis communibus renovata est. Rescindi potest; adhibe adversaria, ut recipiatur.

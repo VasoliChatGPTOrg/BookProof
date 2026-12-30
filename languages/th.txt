@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	ทรัพยากรเค้าโคร�
 ControlsText.CloseDialog	ปิด
 ControlsText.Inherited	สืบทอด
 ControlsText.Preview	แสดงตัวอย่าง
+ControlsText.DecreaseValue	ลด {0}
+ControlsText.IncreaseValue	เพิ่ม {0}
+ControlsText.ResizePanels	ปรับขนาดแผง
 ControlsText.Save	บันทึก
 ControlsText.StyleUsageGoTo	ไปที่
 ControlsText.StyleUsageLocations	ตำแหน่งที่ใช้สไตล์ที่เลือก
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	เครื่องหมายลบ
 FormattingText.DashNonbreakingHyphen	ยัติภังค์ไม่ตัดบรรทัด
 FormattingText.DashSoftHyphen	ยัติภังค์เผื่อเลือก
 FormattingText.Decoration	การตกแต่ง
-FormattingText.DecreaseValue	ลด {0}
 FormattingText.DeleteNamedStyleAction	ลบ {0}
 FormattingText.DirectParagraphFormattingApplied	นำการจัดรูปแบบโดยตรงไปใช้กับย่อหน้าที่เลือกแล้ว
 FormattingText.DirectParagraphFormattingHelp	ย่อหน้าที่เลือก: {0} เปลี่ยนเฉพาะคุณสมบัติที่ทำเครื่องหมายไว้ คุณสมบัติที่ไม่ได้ทำเครื่องหมายและสไตล์ที่ตั้งชื่อซึ่งใช้ร่วมกันจะคงค่าเดิม ป้อนความยาว CSS พร้อมหน่วยเมื่อจำเป็น
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ไม่มีไฮไลต์
 FormattingText.HighlightPink	ชมพู
 FormattingText.HighlightYellow	เหลือง
 FormattingText.IDClass	{0}\n\nID: {1}\nคลาส: {2}
-FormattingText.IncreaseValue	เพิ่ม {0}
 FormattingText.InlineFormattingCleared	ล้างการจัดรูปแบบอินไลน์โดยตรงในฉบับร่างที่ใช้งานอยู่แล้ว
 FormattingText.InlineFormattingCopied	คัดลอกการจัดรูปแบบอินไลน์แล้ว เลือกข้อความเป้าหมายแล้วเลือก “นำการจัดรูปแบบอินไลน์ที่คัดลอกไปใช้”
 FormattingText.InlineFormattingUpdatedDraft	อัปเดตการจัดรูปแบบอินไลน์ในฉบับร่างที่ใช้ร่วมกันแล้ว เลิกทำได้ และต้องนำไปใช้เพื่อให้มีผลในฉบับแก้ไข

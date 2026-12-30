@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	נכס סדרא חשח למהוא מנין רב
 ControlsText.CloseDialog	סגר
 ControlsText.Inherited	ירית
 ControlsText.Preview	חזוא קדמיא
+ControlsText.DecreaseValue	הזער ⁨{0}⁩
+ControlsText.IncreaseValue	רבי ⁨{0}⁩
+ControlsText.ResizePanels	השני משחת כתליא
 ControlsText.Save	נטר
 ControlsText.StyleUsageGoTo	אזל ל
 ControlsText.StyleUsageLocations	אתרי צורתא בחירתא
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	רשם חסירא
 FormattingText.DashNonbreakingHyphen	קו זעיר אסיר
 FormattingText.DashSoftHyphen	קו מסתר
 FormattingText.Decoration	תצביתא
-FormattingText.DecreaseValue	הזער ⁨{0}⁩
 FormattingText.DeleteNamedStyleAction	מחק ⁨{0}⁩
 FormattingText.DirectParagraphFormattingApplied	צורה ישירה הקימת בפסקתא בחירתא.
 FormattingText.DirectParagraphFormattingHelp	פסקן בחירן: ⁨{0}⁩. בלחוד קנינין רשימין ישתנון. קנינין לא רשימין וצורן בשם ינטרון דמיהון. כתב ארכין די CSS עם משחתהון באתר די חשחה.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	בלא צבע
 FormattingText.HighlightPink	ורד
 FormattingText.HighlightYellow	כרכם
 FormattingText.IDClass	⁨{0}⁩\n\nID: ⁨{1}⁩\nזנא: ⁨{2}⁩
-FormattingText.IncreaseValue	רבי ⁨{0}⁩
 FormattingText.InlineFormattingCleared	צורת שטתא ישירתא העדית בגלמא די כען.
 FormattingText.InlineFormattingCopied	פרשגן צורת שטתא נסיב. בחר כתב אתר מטא ובחר ״הקים צורת שטתא מפרשגנתא״.
 FormattingText.InlineFormattingUpdatedDraft	צורת שטתא חדתת בגלמא. ״הפך״ איתוהי; ״הקים״ ישלמנה.

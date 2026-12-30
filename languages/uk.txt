@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Ресурс макета має бути ск�
 ControlsText.CloseDialog	Закрити
 ControlsText.Inherited	Успадковано
 ControlsText.Preview	Попередній перегляд
+ControlsText.DecreaseValue	Зменшити {0}
+ControlsText.IncreaseValue	Збільшити {0}
+ControlsText.ResizePanels	Змінити розмір панелей
 ControlsText.Save	Зберегти
 ControlsText.StyleUsageGoTo	Перейти
 ControlsText.StyleUsageLocations	Використання вибраного стилю
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Знак мінус
 FormattingText.DashNonbreakingHyphen	Нерозривний дефіс
 FormattingText.DashSoftHyphen	М’який перенос
 FormattingText.Decoration	Оздоблення
-FormattingText.DecreaseValue	Зменшити {0}
 FormattingText.DeleteNamedStyleAction	Видалити {0}
 FormattingText.DirectParagraphFormattingApplied	Пряме форматування застосовано до вибраних абзаців.
 FormattingText.DirectParagraphFormattingHelp	Вибрано абзаців: {0}. Змінюються лише позначені властивості. Непозначені властивості та спільні іменовані стилі зберігають наявні значення. Вказуйте довжини CSS з одиницями, де вони потрібні.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Без підсвічення
 FormattingText.HighlightPink	Рожевий
 FormattingText.HighlightYellow	Жовтий
 FormattingText.IDClass	{0}\n\nID: {1}\nКлас: {2}
-FormattingText.IncreaseValue	Збільшити {0}
 FormattingText.InlineFormattingCleared	Пряме рядкове форматування в активній чернетці очищено.
 FormattingText.InlineFormattingCopied	Рядкове форматування скопійовано. Виділіть потрібний текст і виберіть «Застосувати скопійоване рядкове форматування».
 FormattingText.InlineFormattingUpdatedDraft	Рядкове форматування в спільній чернетці оновлено. Можна відмінити; застосуйте, щоб записати зміни.

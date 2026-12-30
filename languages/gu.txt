@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	લેઆઉટ સંસાધન મર્ય
 ControlsText.CloseDialog	બંધ કરો
 ControlsText.Inherited	વારસાગત
 ControlsText.Preview	પૂર્વાવલોકન
+ControlsText.DecreaseValue	{0} ઘટાડો
+ControlsText.IncreaseValue	{0} વધારો
+ControlsText.ResizePanels	પૅનલોનું કદ બદલો
 ControlsText.Save	સાચવો
 ControlsText.StyleUsageGoTo	ત્યાં જાઓ
 ControlsText.StyleUsageLocations	પસંદ કરેલ શૈલીના ઉપયોગો
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	માઇનસ ચિહ્ન
 FormattingText.DashNonbreakingHyphen	નૉન-બ્રેકિંગ હાઇફન
 FormattingText.DashSoftHyphen	સૉફ્ટ હાઇફન
 FormattingText.Decoration	સજાવટ
-FormattingText.DecreaseValue	{0} ઘટાડો
 FormattingText.DeleteNamedStyleAction	{0} કાઢી નાખો
 FormattingText.DirectParagraphFormattingApplied	પસંદ કરેલ ફકરાઓ પર સીધું ફૉર્મેટિંગ લાગુ કર્યું.
 FormattingText.DirectParagraphFormattingHelp	પસંદ કરેલ ફકરા: {0}. ફક્ત ચેક કરેલ ગુણધર્મો બદલાય છે. ચેક ન કરેલ ગુણધર્મો અને સહિયારી નામવાળી શૈલીઓનાં હાલનાં મૂલ્યો જળવાય છે. જરૂર હોય ત્યાં CSS લંબાઈ એકમ સાથે દાખલ કરો.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	હાઇલાઇટ નહીં
 FormattingText.HighlightPink	ગુલાબી
 FormattingText.HighlightYellow	પીળો
 FormattingText.IDClass	{0}\n\nID: {1}\nક્લાસ: {2}
-FormattingText.IncreaseValue	{0} વધારો
 FormattingText.InlineFormattingCleared	સક્રિય ડ્રાફ્ટમાં સીધું ઇનલાઇન ફૉર્મેટિંગ દૂર કર્યું.
 FormattingText.InlineFormattingCopied	ઇનલાઇન ફૉર્મેટિંગ કૉપિ કર્યું. લક્ષ્ય ટેક્સ્ટ પસંદ કરો અને “કૉપિ કરેલ ઇનલાઇન ફૉર્મેટિંગ લાગુ કરો” પસંદ કરો.
 FormattingText.InlineFormattingUpdatedDraft	સહિયારા ડ્રાફ્ટમાં ઇનલાઇન ફૉર્મેટિંગ અપડેટ કર્યું. “પૂર્વવત્ કરો” ઉપલબ્ધ છે; સંશોધિત પાઠમાં ઉમેરવા “લાગુ કરો” દબાવો.

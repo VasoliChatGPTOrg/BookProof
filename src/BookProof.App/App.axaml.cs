@@ -33,6 +33,7 @@ public partial class App : Application
         FluentAccent.Follow( this );
         RowMenus.FollowHeldRows();
         CutChoices.ShowWhole();
+        NumberFields.NameParts();
         RemovedViewboxes.ReleaseStyles();
     }
 

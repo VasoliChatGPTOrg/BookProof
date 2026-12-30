@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	يجب أن يكون مورد التخطيط ع
 ControlsText.CloseDialog	إغلاق
 ControlsText.Inherited	موروث
 ControlsText.Preview	معاينة
+ControlsText.DecreaseValue	إنقاص ⁨{0}⁩
+ControlsText.IncreaseValue	زيادة ⁨{0}⁩
+ControlsText.ResizePanels	تغيير حجم اللوحات
 ControlsText.Save	حفظ
 ControlsText.StyleUsageGoTo	الانتقال إلى
 ControlsText.StyleUsageLocations	استخدامات النمط المحدد
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	علامة الطرح
 FormattingText.DashNonbreakingHyphen	واصلة غير منقسمة
 FormattingText.DashSoftHyphen	واصلة اختيارية
 FormattingText.Decoration	الزخرفة
-FormattingText.DecreaseValue	إنقاص ⁨{0}⁩
 FormattingText.DeleteNamedStyleAction	حذف ⁨{0}⁩
 FormattingText.DirectParagraphFormattingApplied	تم تطبيق التنسيق المباشر على الفقرات المحددة.
 FormattingText.DirectParagraphFormattingHelp	الفقرات المحددة: ⁨{0}⁩. لا تتغير سوى الخصائص المؤشَّر عليها. تحتفظ الخصائص الأخرى والأنماط المسماة المشتركة بقيمها الحالية. أدخل أطوال CSS مع وحداتها حيث يلزم.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	بلا تمييز
 FormattingText.HighlightPink	وردي
 FormattingText.HighlightYellow	أصفر
 FormattingText.IDClass	⁨{0}⁩\n\nالمعرّف: ⁨{1}⁩\nالصنف: ⁨{2}⁩
-FormattingText.IncreaseValue	زيادة ⁨{0}⁩
 FormattingText.InlineFormattingCleared	تم مسح التنسيق السطري المباشر في المسودة النشطة.
 FormattingText.InlineFormattingCopied	تم نسخ التنسيق السطري. حدد النص الهدف واختر «تطبيق التنسيق السطري المنسوخ».
 FormattingText.InlineFormattingUpdatedDraft	تم تحديث التنسيق السطري في المسودة المشتركة. «تراجع» متاح؛ طبّق المسودة لاعتماده.

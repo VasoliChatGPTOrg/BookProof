@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	nanpa leko li wile suli tawa ala, li wile jo e 
 ControlsText.CloseDialog	pini
 ControlsText.Inherited	tan mama
 ControlsText.Preview	lukin lili
+ControlsText.DecreaseValue	lili e {0}
+ControlsText.IncreaseValue	suli e {0}
+ControlsText.ResizePanels	suli pi supa ilo
 ControlsText.Save	awen
 ControlsText.StyleUsageGoTo	tawa
 ControlsText.StyleUsageLocations	ma pi nasin sitelen wile
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	sitelen pi weka nanpa
 FormattingText.DashNonbreakingHyphen	linja awen pi kipisi nimi
 FormattingText.DashSoftHyphen	kipisi len
 FormattingText.Decoration	linja namako
-FormattingText.DecreaseValue	lili e {0}
 FormattingText.DeleteNamedStyleAction	weka ale e {0}
 FormattingText.DirectParagraphFormattingApplied	selo pi nasin ala li lon leko toki wile.
 FormattingText.DirectParagraphFormattingHelp	leko toki wile: {0}. sona ijo pi sitelen wile taso li ante. sona ijo ante en nasin sitelen li awen. o pana e suli “CSS” kepeken nimi suli ona (em, px).
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	kule suno ala
 FormattingText.HighlightPink	loje walo
 FormattingText.HighlightYellow	jelo
 FormattingText.IDClass	{0}\n\nnimi “ID”: {1}\nnimi kulupu: {2}
-FormattingText.IncreaseValue	suli e {0}
 FormattingText.InlineFormattingCleared	selo nimi pi nasin ala li weka tan toki pali ni.
 FormattingText.InlineFormattingCopied	selo nimi li lon poki jo. o wile e toki. ni li pini la o wile e “kepeken selo nimi jo”.
 FormattingText.InlineFormattingUpdatedDraft	selo nimi li sin lon toki pali. “pali monsi” li ken. sina wile pana e ona tawa lipu pona la o luka e “kepeken”.

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	La ressource de disposition doit être un nombr
 ControlsText.CloseDialog	Fermer
 ControlsText.Inherited	Hérité
 ControlsText.Preview	Aperçu
+ControlsText.DecreaseValue	Diminuer {0}
+ControlsText.IncreaseValue	Augmenter {0}
+ControlsText.ResizePanels	Redimensionner les panneaux
 ControlsText.Save	Enregistrer
 ControlsText.StyleUsageGoTo	Atteindre
 ControlsText.StyleUsageLocations	Utilisations du style sélectionné
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Signe moins
 FormattingText.DashNonbreakingHyphen	Trait d’union insécable
 FormattingText.DashSoftHyphen	Trait d’union conditionnel
 FormattingText.Decoration	Décoration
-FormattingText.DecreaseValue	Diminuer {0}
 FormattingText.DeleteNamedStyleAction	Supprimer {0}
 FormattingText.DirectParagraphFormattingApplied	Mise en forme directe appliquée aux paragraphes sélectionnés.
 FormattingText.DirectParagraphFormattingHelp	Paragraphes sélectionnés : {0}. Seules les propriétés cochées changent. Les propriétés non cochées et les styles nommés partagés gardent leurs valeurs. Saisissez les longueurs CSS avec leur unité si nécessaire.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Aucun surlignage
 FormattingText.HighlightPink	Rose
 FormattingText.HighlightYellow	Jaune
 FormattingText.IDClass	{0}\n\nID : {1}\nClasse : {2}
-FormattingText.IncreaseValue	Augmenter {0}
 FormattingText.InlineFormattingCleared	Mise en forme en ligne directe effacée dans le brouillon actif.
 FormattingText.InlineFormattingCopied	Mise en forme en ligne copiée. Sélectionnez le texte cible et choisissez Appliquer la mise en forme en ligne copiée.
 FormattingText.InlineFormattingUpdatedDraft	Mise en forme en ligne mise à jour dans le brouillon partagé. Annuler est disponible ; appliquez le brouillon pour l’intégrer à la Révision.

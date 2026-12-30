@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Az elrendezési erőforrásnak véges pozitív 
 ControlsText.CloseDialog	Bezárás
 ControlsText.Inherited	Örökölt
 ControlsText.Preview	Előnézet
+ControlsText.DecreaseValue	{0} csökkentése
+ControlsText.IncreaseValue	{0} növelése
+ControlsText.ResizePanels	A panelek átméretezése
 ControlsText.Save	Mentés
 ControlsText.StyleUsageGoTo	Ugrás
 ControlsText.StyleUsageLocations	A kijelölt stílus használatai
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Mínuszjel
 FormattingText.DashNonbreakingHyphen	Nem törhető kötőjel
 FormattingText.DashSoftHyphen	Feltételes elválasztójel
 FormattingText.Decoration	Díszítés
-FormattingText.DecreaseValue	{0} csökkentése
 FormattingText.DeleteNamedStyleAction	{0} törlése
 FormattingText.DirectParagraphFormattingApplied	A közvetlen formázás alkalmazva a kijelölt bekezdésekre.
 FormattingText.DirectParagraphFormattingHelp	{0} kijelölt bekezdés. Csak a bejelölt tulajdonságok módosulnak. A be nem jelölt tulajdonságok és a közös elnevezett stílusok megőrzik az értékeiket. A CSS-hosszúságokat szükség esetén mértékegységgel adja meg.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Nincs kiemelés
 FormattingText.HighlightPink	Rózsaszín
 FormattingText.HighlightYellow	Sárga
 FormattingText.IDClass	{0}\n\nAzonosító: {1}\nOsztály: {2}
-FormattingText.IncreaseValue	{0} növelése
 FormattingText.InlineFormattingCleared	A közvetlen soron belüli formázás törölve az aktív piszkozatban.
 FormattingText.InlineFormattingCopied	A soron belüli formázás másolva. Jelölje ki a célszöveget, és válassza a Másolt soron belüli formázás alkalmazása parancsot.
 FormattingText.InlineFormattingUpdatedDraft	A soron belüli formázás frissítve a közös piszkozatban. Visszavonható; véglegesítéséhez alkalmazza.

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	ಲೇಔಟ್ ಸಂಪನ್ಮೂಲವು 
 ControlsText.CloseDialog	ಮುಚ್ಚಿ
 ControlsText.Inherited	ಆನುವಂಶಿಕ
 ControlsText.Preview	ಪೂರ್ವವೀಕ್ಷಣೆ
+ControlsText.DecreaseValue	{0} ಕಡಿಮೆ ಮಾಡಿ
+ControlsText.IncreaseValue	{0} ಹೆಚ್ಚಿಸಿ
+ControlsText.ResizePanels	ಪ್ಯಾನೆಲ್‌ಗಳ ಗಾತ್ರ ಬದಲಾಯಿಸಿ
 ControlsText.Save	ಉಳಿಸಿ
 ControlsText.StyleUsageGoTo	ಇಲ್ಲಿಗೆ ಹೋಗಿ
 ControlsText.StyleUsageLocations	ಆಯ್ದ ಶೈಲಿಯ ಬಳಕೆಗಳು
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	ಮೈನಸ್ ಚಿಹ್ನೆ
 FormattingText.DashNonbreakingHyphen	ಮುರಿಯದ ಹೈಫನ್
 FormattingText.DashSoftHyphen	ಸಾಫ್ಟ್ ಹೈಫನ್
 FormattingText.Decoration	ಅಲಂಕರಣ
-FormattingText.DecreaseValue	{0} ಕಡಿಮೆ ಮಾಡಿ
 FormattingText.DeleteNamedStyleAction	{0} ಅಳಿಸಿ
 FormattingText.DirectParagraphFormattingApplied	ಆಯ್ದ ಪ್ಯಾರಾಗ್ರಾಫ್‌ಗಳಿಗೆ ನೇರ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಅನ್ವಯಿಸಲಾಗಿದೆ.
 FormattingText.DirectParagraphFormattingHelp	ಆಯ್ದ ಪ್ಯಾರಾಗ್ರಾಫ್‌ಗಳು: {0}. ಗುರುತು ಹಾಕಿದ ಗುಣಲಕ್ಷಣಗಳು ಮಾತ್ರ ಬದಲಾಗುತ್ತವೆ. ಗುರುತು ಹಾಕದ ಗುಣಲಕ್ಷಣಗಳು ಮತ್ತು ಹಂಚಿಕೊಂಡ ಹೆಸರಿಸಿದ ಶೈಲಿಗಳು ತಮ್ಮ ಮೌಲ್ಯಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ. ಅಗತ್ಯವಿರುವಲ್ಲಿ CSS ಉದ್ದಗಳನ್ನು ಅವುಗಳ ಅಳತೆ ಘಟಕದೊಂದಿಗೆ ನಮೂದಿಸಿ.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ಹೈಲೈಟ್ ಇಲ್ಲ
 FormattingText.HighlightPink	ಗುಲಾಬಿ
 FormattingText.HighlightYellow	ಹಳದಿ
 FormattingText.IDClass	{0}\n\nID: {1}\nಕ್ಲಾಸ್: {2}
-FormattingText.IncreaseValue	{0} ಹೆಚ್ಚಿಸಿ
 FormattingText.InlineFormattingCleared	ಸಕ್ರಿಯ ಕರಡಿನಲ್ಲಿ ನೇರ ಇನ್‌ಲೈನ್ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.
 FormattingText.InlineFormattingCopied	ಇನ್‌ಲೈನ್ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ನಕಲಿಸಲಾಗಿದೆ. ಗುರಿ ಪಠ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ನಕಲಿಸಿದ ಇನ್‌ಲೈನ್ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಅನ್ವಯಿಸಿ ಕಮಾಂಡ್ ಆರಿಸಿ.
 FormattingText.InlineFormattingUpdatedDraft	ಹಂಚಿಕೊಂಡ ಕರಡಿನಲ್ಲಿ ಇನ್‌ಲೈನ್ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಿದೆ. ಅನ್‌ಡು ಲಭ್ಯವಿದೆ; ಪರಿಷ್ಕರಣೆಗೆ ಸೇರಿಸಲು ಅನ್ವಯಿಸಿ.

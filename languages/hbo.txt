@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	אוצר התכונה יהיה מספר גדו�
 ControlsText.CloseDialog	סגור
 ControlsText.Inherited	נחלה מאביו
 ControlsText.Preview	מחזה
+ControlsText.DecreaseValue	הקטן ⁨{0}⁩
+ControlsText.IncreaseValue	הגדל ⁨{0}⁩
+ControlsText.ResizePanels	הרחב או הצר את הצלעות
 ControlsText.Save	שמור
 ControlsText.StyleUsageGoTo	לך אל
 ControlsText.StyleUsageLocations	מקומות התבנית הנבחרת
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	תו מגרעת
 FormattingText.DashNonbreakingHyphen	קו מחבר לא נפרד
 FormattingText.DashSoftHyphen	קו נסתר
 FormattingText.Decoration	קוי הדר
-FormattingText.DecreaseValue	הקטן ⁨{0}⁩
 FormattingText.DeleteNamedStyleAction	מחה ⁨{0}⁩
 FormattingText.DirectParagraphFormattingApplied	הדר ישר הוקם בפסקות הנבחרות.
 FormattingText.DirectParagraphFormattingHelp	פסקות נבחרות: ⁨{0}⁩. רק המדות אשר תו עליהן תומרנה. המדות אשר אין תו עליהן והתבניות אשר לכל תשמרנה את ערכיהן. כתוב ארך CSS עם מדתו במקום אשר תבקש.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	אין זהר
 FormattingText.HighlightPink	אדמדם
 FormattingText.HighlightYellow	צהב
 FormattingText.IDClass	⁨{0}⁩\n\nID: ⁨{1}⁩\nמחלקת: ⁨{2}⁩
-FormattingText.IncreaseValue	הגדל ⁨{0}⁩
 FormattingText.InlineFormattingCleared	ההדר הישר אשר בתוך השורה הוסר מן הגלם אשר בידך.
 FormattingText.InlineFormattingCopied	ההדר הועתק. בחר את דברי המטרה, ובחר "הקם הדר מועתק בתוך השורה".
 FormattingText.InlineFormattingUpdatedDraft	ההדר חודש בגלם. תוכל להשיב אחור; עשה "הקם" להקים אותו במשנה.

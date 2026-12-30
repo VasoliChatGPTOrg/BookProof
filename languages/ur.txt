@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	لے آؤٹ کا وسیلہ ایک محدود �
 ControlsText.CloseDialog	بند کریں
 ControlsText.Inherited	موروثی
 ControlsText.Preview	پیش منظر
+ControlsText.DecreaseValue	⁨{0}⁩ گھٹائیں
+ControlsText.IncreaseValue	⁨{0}⁩ بڑھائیں
+ControlsText.ResizePanels	پینلوں کا سائز بدلیں
 ControlsText.Save	محفوظ کریں
 ControlsText.StyleUsageGoTo	یہاں جائیں
 ControlsText.StyleUsageLocations	منتخب اسٹائل کے استعمال
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	منفی کا نشان
 FormattingText.DashNonbreakingHyphen	نان بریکنگ ہائفن
 FormattingText.DashSoftHyphen	نرم ہائفن
 FormattingText.Decoration	آرائش
-FormattingText.DecreaseValue	⁨{0}⁩ گھٹائیں
 FormattingText.DeleteNamedStyleAction	⁨{0}⁩ حذف کریں
 FormattingText.DirectParagraphFormattingApplied	منتخب پیراگرافوں پر براہِ راست فارمیٹنگ لاگو کر دی گئی۔
 FormattingText.DirectParagraphFormattingHelp	منتخب پیراگراف: ⁨{0}⁩۔ صرف نشان زدہ خاصیات بدلتی ہیں۔ بے نشان خاصیات اور مشترکہ نامزد اسٹائل اپنی موجودہ قدریں برقرار رکھتے ہیں۔ جہاں ضروری ہو CSS لمبائیاں اکائی کے ساتھ درج کریں۔
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ہائی لائٹ نہیں
 FormattingText.HighlightPink	گلابی
 FormattingText.HighlightYellow	پیلا
 FormattingText.IDClass	⁨{0}⁩\n\nID: ⁨{1}⁩\nکلاس: ⁨{2}⁩
-FormattingText.IncreaseValue	⁨{0}⁩ بڑھائیں
 FormattingText.InlineFormattingCleared	فعال مسودے میں براہِ راست ان لائن فارمیٹنگ صاف کر دی گئی۔
 FormattingText.InlineFormattingCopied	ان لائن فارمیٹنگ کاپی ہو گئی۔ ہدف کا متن منتخب کریں اور “کاپی کی گئی ان لائن فارمیٹنگ لاگو کریں” چنیں۔
 FormattingText.InlineFormattingUpdatedDraft	مشترکہ مسودے میں ان لائن فارمیٹنگ اپ ڈیٹ ہو گئی۔ “کالعدم کریں” دستیاب ہے؛ کتاب میں شامل کرنے کے لیے لاگو کریں۔

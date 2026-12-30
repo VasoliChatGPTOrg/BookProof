@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Sumber daya tata letak harus berupa bilangan po
 ControlsText.CloseDialog	Tutup
 ControlsText.Inherited	Diwarisi
 ControlsText.Preview	Pratinjau
+ControlsText.DecreaseValue	Kurangi {0}
+ControlsText.IncreaseValue	Tambah {0}
+ControlsText.ResizePanels	Ubah ukuran panel
 ControlsText.Save	Simpan
 ControlsText.StyleUsageGoTo	Buka lokasi
 ControlsText.StyleUsageLocations	Penggunaan gaya yang dipilih
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Tanda minus
 FormattingText.DashNonbreakingHyphen	Tanda hubung tanpa putus
 FormattingText.DashSoftHyphen	Tanda hubung lunak
 FormattingText.Decoration	Dekorasi
-FormattingText.DecreaseValue	Kurangi {0}
 FormattingText.DeleteNamedStyleAction	Hapus {0}
 FormattingText.DirectParagraphFormattingApplied	Pemformatan langsung diterapkan pada paragraf yang dipilih.
 FormattingText.DirectParagraphFormattingHelp	{0} paragraf dipilih. Hanya properti yang dicentang yang berubah. Properti yang tidak dicentang dan gaya bernama bersama mempertahankan nilainya. Masukkan panjang CSS dengan satuan bila diperlukan.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Tanpa sorotan
 FormattingText.HighlightPink	Merah muda
 FormattingText.HighlightYellow	Kuning
 FormattingText.IDClass	{0}\n\nID: {1}\nKelas: {2}
-FormattingText.IncreaseValue	Tambah {0}
 FormattingText.InlineFormattingCleared	Pemformatan sebaris langsung dihapus di draf aktif.
 FormattingText.InlineFormattingCopied	Pemformatan sebaris disalin. Pilih teks tujuan, lalu pilih Terapkan pemformatan sebaris yang disalin.
 FormattingText.InlineFormattingUpdatedDraft	Pemformatan sebaris diperbarui di draf bersama. Urungkan tersedia; terapkan draf untuk memasukkannya ke revisi.

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	布局资源一定要是有限个正数：{0}
 ControlsText.CloseDialog	关脱
 ControlsText.Inherited	继承
 ControlsText.Preview	预览
+ControlsText.DecreaseValue	减小{0}
+ControlsText.IncreaseValue	增大{0}
+ControlsText.ResizePanels	调整面板个大小
 ControlsText.Save	保存
 ControlsText.StyleUsageGoTo	跳到
 ControlsText.StyleUsageLocations	选中样式个使用位置
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	减号
 FormattingText.DashNonbreakingHyphen	勿断行连字符
 FormattingText.DashSoftHyphen	软连字符
 FormattingText.Decoration	装饰线
-FormattingText.DecreaseValue	减小{0}
 FormattingText.DeleteNamedStyleAction	删脱 {0}
 FormattingText.DirectParagraphFormattingApplied	直接格式应用到选中个段落了。
 FormattingText.DirectParagraphFormattingHelp	选中了 {0} 个段落。只有打勾个属性会改。呒没打勾个属性搭共用个命名样式保持原来个值。要单位个地方，CSS 长度要带单位。
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	呒没高亮
 FormattingText.HighlightPink	粉红
 FormattingText.HighlightYellow	黄色
 FormattingText.IDClass	{0}\n\nID：{1}\n类：{2}
-FormattingText.IncreaseValue	增大{0}
 FormattingText.InlineFormattingCleared	当前草稿里个直接行内格式清除好了。
 FormattingText.InlineFormattingCopied	行内格式复制好了。选中目标文本，再拣“应用复制个行内格式”。
 FormattingText.InlineFormattingUpdatedDraft	共用草稿里个行内格式更新好了。可以撤销；应用就是提交。

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	संस्थानमानं सीमि�
 ControlsText.CloseDialog	पिधीयताम्
 ControlsText.Inherited	अनुवृत्तम्
 ControlsText.Preview	पूर्वदर्शनम्
+ControlsText.DecreaseValue	“{0}” ह्रास्यताम्
+ControlsText.IncreaseValue	“{0}” वर्ध्यताम्
+ControlsText.ResizePanels	फलकानां परिमाणं परिवर्त्यताम्
 ControlsText.Save	रक्ष्यताम्
 ControlsText.StyleUsageGoTo	गम्यताम्
 ControlsText.StyleUsageLocations	चितशैल्याः प्रयोगस्थानानि
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	ऋणचिह्नम्
 FormattingText.DashNonbreakingHyphen	अभङ्गयोजकचिह्नम्
 FormattingText.DashSoftHyphen	गूढयोजकचिह्नम्
 FormattingText.Decoration	अलङ्करणम्
-FormattingText.DecreaseValue	“{0}” ह्रास्यताम्
 FormattingText.DeleteNamedStyleAction	“{0}” लोप्यताम्
 FormattingText.DirectParagraphFormattingApplied	चितेषु अनुच्छेदेषु साक्षाद्रूपणं प्रयुक्तम्।
 FormattingText.DirectParagraphFormattingHelp	चितानुच्छेदसङ्ख्या: {0}। केवलं चिह्निताः गुणाः परिवर्त्यन्ते। अचिह्निताः गुणाः साधारण्यः सनामशैल्यश्च स्वमानानि रक्षन्ति। यत्र आवश्यकम्, तत्र CSS-दैर्घ्याणि मात्रकैः सह लिख्यन्ताम्।
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	वर्णाङ्कनं विना
 FormattingText.HighlightPink	पाटलः
 FormattingText.HighlightYellow	पीतः
 FormattingText.IDClass	{0}\n\nID: {1}\nवर्गः {2}
-FormattingText.IncreaseValue	“{0}” वर्ध्यताम्
 FormattingText.InlineFormattingCleared	सक्रिये पाण्डुलेखे साक्षात् पङ्क्त्यन्तर्गतरूपणं मार्जितम्।
 FormattingText.InlineFormattingCopied	पङ्क्त्यन्तर्गतरूपणं प्रतिलिखितम्। लक्ष्यपाठं चित्वा “प्रतिलिखितं पङ्क्त्यन्तर्गतरूपणं प्रयुज्यताम्” इति चीयताम्।
 FormattingText.InlineFormattingUpdatedDraft	साधारणे पाण्डुलेखे पङ्क्त्यन्तर्गतरूपणम् अद्यतनीकृतम्। प्रत्यावर्तनं शक्यम्; स्थिरीकरणाय प्रयुज्यताम्।

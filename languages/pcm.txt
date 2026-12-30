@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Di layout resource must be positive number wey 
 ControlsText.CloseDialog	Close am
 ControlsText.Inherited	E inherit am
 ControlsText.Preview	See am first
+ControlsText.DecreaseValue	Reduce {0}
+ControlsText.IncreaseValue	Add to {0}
+ControlsText.ResizePanels	Change size of di panel dem
 ControlsText.Save	Save am
 ControlsText.StyleUsageGoTo	Go there
 ControlsText.StyleUsageLocations	Wia dem use di style wey you select
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minus sign
 FormattingText.DashNonbreakingHyphen	Hyphen wey no dey break
 FormattingText.DashSoftHyphen	Soft hyphen
 FormattingText.Decoration	Decoration
-FormattingText.DecreaseValue	Reduce {0}
 FormattingText.DeleteNamedStyleAction	Delete {0}
 FormattingText.DirectParagraphFormattingApplied	Direct formatting don apply to di paragraph dem wey you select.
 FormattingText.DirectParagraphFormattingHelp	{0} paragraph wey you select. Na only property wey you tick go change. Property wey you no tick and named style wey dem share go keep di value wey dem get. Enta CSS length wit unit wia e need am.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Without highlight
 FormattingText.HighlightPink	Pink
 FormattingText.HighlightYellow	Yellow
 FormattingText.IDClass	{0}\n\nID: {1}\nClass: {2}
-FormattingText.IncreaseValue	Add to {0}
 FormattingText.InlineFormattingCleared	Direct inline formatting don clear for di draft wey dey active.
 FormattingText.InlineFormattingCopied	Inline formatting don copy. Select di oda text and choose Apply inline formatting wey you copy.
 FormattingText.InlineFormattingUpdatedDraft	Inline formatting don update for di draft wey di view dem share. You fit Undo am; apply am make e enta di book.

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Die Layoutressource muss eine endliche positive
 ControlsText.CloseDialog	Schließen
 ControlsText.Inherited	Geerbt
 ControlsText.Preview	Vorschau
+ControlsText.DecreaseValue	{0} verringern
+ControlsText.IncreaseValue	{0} erhöhen
+ControlsText.ResizePanels	Größe der Bedienfelder ändern
 ControlsText.Save	Speichern
 ControlsText.StyleUsageGoTo	Gehe zu
 ControlsText.StyleUsageLocations	Verwendungen des ausgewählten Formats
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Minuszeichen
 FormattingText.DashNonbreakingHyphen	Geschützter Bindestrich
 FormattingText.DashSoftHyphen	Bedingtes Trennzeichen
 FormattingText.Decoration	Auszeichnung
-FormattingText.DecreaseValue	{0} verringern
 FormattingText.DeleteNamedStyleAction	{0} löschen
 FormattingText.DirectParagraphFormattingApplied	Direkte Formatierung auf die ausgewählten Absätze angewendet.
 FormattingText.DirectParagraphFormattingHelp	Ausgewählte Absätze: {0}. Nur aktivierte Eigenschaften werden geändert. Nicht aktivierte Eigenschaften und gemeinsam genutzte benannte Formate behalten ihre Werte. Geben Sie CSS-Längen, wo nötig, mit Einheit ein.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Keine Markierung
 FormattingText.HighlightPink	Rosa
 FormattingText.HighlightYellow	Gelb
 FormattingText.IDClass	{0}\n\nID: {1}\nKlasse: {2}
-FormattingText.IncreaseValue	{0} erhöhen
 FormattingText.InlineFormattingCleared	Direkte Zeichenformatierung im aktiven Entwurf gelöscht.
 FormattingText.InlineFormattingCopied	Zeichenformatierung kopiert. Wählen Sie den Zieltext aus und dann „Kopierte Zeichenformatierung anwenden“.
 FormattingText.InlineFormattingUpdatedDraft	Zeichenformatierung im gemeinsamen Entwurf aktualisiert. „Rückgängig“ ist möglich; mit „Anwenden“ wird sie übernommen.

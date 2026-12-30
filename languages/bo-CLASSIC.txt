@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	འགོད་ལུགས་ཀྱི་ར�
 ControlsText.CloseDialog	བསྡམ
 ControlsText.Inherited	བརྒྱུད་པ
 ControlsText.Preview	སྔོན་བལྟ
+ControlsText.DecreaseValue	{0} ཆུང་དུ་གཏང
+ControlsText.IncreaseValue	{0} ཆེར་གཏང
+ControlsText.ResizePanels	པང་ལེབ་རྣམས་ཀྱི་ཆེ་ཆུང་བསྒྱུར
 ControlsText.Save	གཞག
 ControlsText.StyleUsageGoTo	བགྲོད
 ControlsText.StyleUsageLocations	བདམས་པའི་བྲིས་ལུགས་ཀྱི་སྤྱོད་གནས
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	འཕྲི་རྟགས
 FormattingText.DashNonbreakingHyphen	མི་འབྱེད་པའི་སྦྲེལ་ཐིག
 FormattingText.DashSoftHyphen	སྦས་པའི་འབྱེད་རྟགས
 FormattingText.Decoration	རྒྱན་ཐིག
-FormattingText.DecreaseValue	{0} ཆུང་དུ་གཏང
 FormattingText.DeleteNamedStyleAction	{0} བསུབ
 FormattingText.DirectParagraphFormattingApplied	བདམས་པའི་དོན་ཚན་ལ་ཐད་ཀར་གྱི་ཡིག་བཀོད་བསྒྲུབས་སོ།
 FormattingText.DirectParagraphFormattingHelp	བདམས་པའི་དོན་ཚན: {0}། རྟགས་བཀོད་པའི་གཤིས་ཁོ་ན་འགྱུར་རོ། རྟགས་མ་བཀོད་པའི་གཤིས་དང་ཐུན་མོང་གི་མིང་ཅན་གྱི་བྲིས་ལུགས་ཀྱི་རིན་ཐང་སྔར་བཞིན་གནས་སོ། དགོས་པའི་སར CSS རིང་ཚད་འཇལ་ཚད་དང་བཅས་ཏེ་བྲིས་ཤིག།
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ཚོན་རྟགས་མེད
 FormattingText.HighlightPink	ཟིང་སྐྱ
 FormattingText.HighlightYellow	སེར་པོ
 FormattingText.IDClass	{0}\n\nID: {1}\nརིགས: {2}
-FormattingText.IncreaseValue	{0} ཆེར་གཏང
 FormattingText.InlineFormattingCleared	འཇུག་བཞིན་པའི་ཟིན་བྲིས་ལས་ཐད་ཀར་གྱི་ཕྲེང་ནང་ཡིག་བཀོད་བསུབས་སོ།
 FormattingText.InlineFormattingCopied	ཕྲེང་ནང་གི་ཡིག་བཀོད་བཤུས་སོ། སྒྲུབ་ཡུལ་གྱི་ཡི་གེ་བདམས་ནས “བཤུས་པའི་ཕྲེང་ནང་གི་ཡིག་བཀོད་བསྒྲུབ” འདོམས་ཤིག།
 FormattingText.InlineFormattingUpdatedDraft	ཐུན་མོང་གི་ཟིན་བྲིས་ལ་ཕྲེང་ནང་གི་ཡིག་བཀོད་གསར་དུ་བཅོས་སོ། “བཟློག” གིས་ཟློག་ནུས་སོ། གླེགས་བམ་དུ་འཇུག་པར “བསྒྲུབ” ནོན་ཞིག།

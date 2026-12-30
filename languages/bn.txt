@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	লেআউট রিসোর্সটি এ
 ControlsText.CloseDialog	বন্ধ করুন
 ControlsText.Inherited	উত্তরাধিকারসূত্রে প্রাপ্ত
 ControlsText.Preview	প্রিভিউ
+ControlsText.DecreaseValue	{0} কমান
+ControlsText.IncreaseValue	{0} বাড়ান
+ControlsText.ResizePanels	প্যানেলগুলোর আকার বদলান
 ControlsText.Save	সংরক্ষণ করুন
 ControlsText.StyleUsageGoTo	এখানে যান
 ControlsText.StyleUsageLocations	নির্বাচিত স্টাইলের ব্যবহার
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	বিয়োগ চিহ্ন
 FormattingText.DashNonbreakingHyphen	নন-ব্রেকিং হাইফেন
 FormattingText.DashSoftHyphen	সফট হাইফেন
 FormattingText.Decoration	অলংকরণ
-FormattingText.DecreaseValue	{0} কমান
 FormattingText.DeleteNamedStyleAction	{0} মুছুন
 FormattingText.DirectParagraphFormattingApplied	নির্বাচিত অনুচ্ছেদে সরাসরি ফরম্যাটিং প্রয়োগ করা হয়েছে।
 FormattingText.DirectParagraphFormattingHelp	নির্বাচিত অনুচ্ছেদ: {0}। শুধু টিক দেওয়া বৈশিষ্ট্য বদলাবে। টিক ছাড়া বৈশিষ্ট্য ও শেয়ার করা নামযুক্ত স্টাইলের বিদ্যমান মান একই থাকবে। প্রয়োজন হলে CSS দৈর্ঘ্য এককসহ লিখুন।
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	হাইলাইট নেই
 FormattingText.HighlightPink	গোলাপি
 FormattingText.HighlightYellow	হলুদ
 FormattingText.IDClass	{0}\n\nID: {1}\nক্লাস: {2}
-FormattingText.IncreaseValue	{0} বাড়ান
 FormattingText.InlineFormattingCleared	সক্রিয় খসড়া থেকে সরাসরি ইনলাইন ফরম্যাটিং মুছে ফেলা হয়েছে।
 FormattingText.InlineFormattingCopied	ইনলাইন ফরম্যাটিং কপি করা হয়েছে। গন্তব্য টেক্সট নির্বাচন করে “কপি করা ইনলাইন ফরম্যাটিং প্রয়োগ করুন” বেছে নিন।
 FormattingText.InlineFormattingUpdatedDraft	অভিন্ন খসড়ায় ইনলাইন ফরম্যাটিং আপডেট হয়েছে। পূর্বাবস্থায় ফেরানো যাবে; চূড়ান্ত করতে প্রয়োগ করুন।

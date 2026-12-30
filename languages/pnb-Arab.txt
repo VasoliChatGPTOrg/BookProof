@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	لے آؤٹ وسیلہ صفر توں وڈا م�
 ControlsText.CloseDialog	بند کرو
 ControlsText.Inherited	وراثتی
 ControlsText.Preview	جھلک
+ControlsText.DecreaseValue	⁨{0}⁩ گھٹاؤ
+ControlsText.IncreaseValue	⁨{0}⁩ ودھاؤ
+ControlsText.ResizePanels	پینلاں دا سائز بدلو
 ControlsText.Save	محفوظ کرو
 ControlsText.StyleUsageGoTo	اوتھے جاؤ
 ControlsText.StyleUsageLocations	چُنے سٹائل دیاں تھاواں
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	منفی دا نشان
 FormattingText.DashNonbreakingHyphen	نہ ٹُٹن والا ہائفن
 FormattingText.DashSoftHyphen	نرم ہائفن
 FormattingText.Decoration	سجاوٹ
-FormattingText.DecreaseValue	⁨{0}⁩ گھٹاؤ
 FormattingText.DeleteNamedStyleAction	⁨{0}⁩ مٹاؤ
 FormattingText.DirectParagraphFormattingApplied	چُنے پیریاں اُتے سدھی فارمیٹنگ لاگو ہوئی۔
 FormattingText.DirectParagraphFormattingHelp	چُنے پیرے: ⁨{0}⁩۔ صرف نشان لگیاں خاصیتاں تبدیل ہوندیاں نیں۔ بے نشان خاصیتاں تے سانجھے ناں والے سٹائل اپنیاں قدراں رکھدے نیں۔ جتھے لوڑ ہووے CSS لمبائیاں اکائی سمیت لکھو۔
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ہائی لائٹ نہیں
 FormattingText.HighlightPink	گلابی
 FormattingText.HighlightYellow	پیلا
 FormattingText.IDClass	⁨{0}⁩\n\nID: ⁨{1}⁩\nکلاس: ⁨{2}⁩
-FormattingText.IncreaseValue	⁨{0}⁩ ودھاؤ
 FormattingText.InlineFormattingCleared	چالو کھرڑے وچ اکھراں دی سدھی فارمیٹنگ مٹائی گئی۔
 FormattingText.InlineFormattingCopied	اکھراں دی فارمیٹنگ کاپی ہوئی۔ ہُن اوہ متن چُنو جتھے لانی اے تے “اکھراں دی کاپی کیتی فارمیٹنگ لاگو کرو” چُنو۔
 FormattingText.InlineFormattingUpdatedDraft	سانجھے کھرڑے وچ اکھراں دی فارمیٹنگ اپ ڈیٹ ہوئی۔ “واپس کرو” دستیاب اے؛ پکا کرن لئی لاگو کرو۔

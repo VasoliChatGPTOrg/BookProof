@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	nab jo: pagh juSnIS mI', 'ej veH ghajnIS: {0}
 ControlsText.CloseDialog	yISoQmoH
 ControlsText.Inherited	SoSvo' Suqlu'pu'
 ControlsText.Preview	choHpa' yIlegh
+ControlsText.DecreaseValue	{0} yInupmoH
+ControlsText.IncreaseValue	{0} yIghurmoH
+ControlsText.ResizePanels	SeHlawmey juvmeH mI' yIchoH
 ControlsText.Save	yIchoq
 ControlsText.StyleUsageGoTo	yIjaH
 ControlsText.StyleUsageLocations	tIgh wIvlu'pu'bogh lo'mey
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	boqHa' Degh
 FormattingText.DashNonbreakingHyphen	tlheghHom wavbe'lu'bogh
 FormattingText.DashSoftHyphen	tlheghHom So'lu'bogh
 FormattingText.Decoration	mu' tlhegh
-FormattingText.DecreaseValue	{0} yInupmoH
 FormattingText.DeleteNamedStyleAction	{0} yIQaw'
 FormattingText.DirectParagraphFormattingApplied	mu'tlhegh meS wIvDaq ngutlh tIgh mob lo'lu'pu'.
 FormattingText.DirectParagraphFormattingHelp	mu'tlhegh meSmey luwIvlu'pu'bogh: {0}. Dotlhmey luwIvlu'pu'bogh neH luchoHlu'. latlh Dotlhmey, pong ghajbogh tIghmey je luchoHbe'lu'. poQlu'chugh, CSS juvmeH Segh yIghItlh.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	wewbe'
 FormattingText.HighlightPink	Doq 'ej wov
 FormattingText.HighlightYellow	SuD 'ej wov
 FormattingText.IDClass	{0}\n\nID: {1}\nbuv: {2}
-FormattingText.IncreaseValue	{0} yIghurmoH
 FormattingText.InlineFormattingCleared	ghItlhHomvamDaq mu' ngutlh tIgh mob teqlu'pu'.
 FormattingText.InlineFormattingCopied	mu' ngutlh tIgh velqa' tlhaplu'pu'. DoS mu'mey tIwIv; ghIq “mu' ngutlh tIgh tlhaplu'pu'bogh yIlo'” yIwIv.
 FormattingText.InlineFormattingUpdatedDraft	ghItlhHomDaq mu' ngutlh tIgh choHlu'pu'. Data'Ha'laH; paqDaq DachoHmeH, yIlo'.

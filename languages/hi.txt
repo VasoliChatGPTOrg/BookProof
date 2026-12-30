@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	लेआउट संसाधन का म�
 ControlsText.CloseDialog	बंद करें
 ControlsText.Inherited	इनहेरिट किया गया
 ControlsText.Preview	पूर्वावलोकन
+ControlsText.DecreaseValue	{0} घटाएँ
+ControlsText.IncreaseValue	{0} बढ़ाएँ
+ControlsText.ResizePanels	पैनलों का आकार बदलें
 ControlsText.Save	सहेजें
 ControlsText.StyleUsageGoTo	यहाँ जाएँ
 ControlsText.StyleUsageLocations	चुनी गई शैली के उपयोग
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	ऋण चिह्न
 FormattingText.DashNonbreakingHyphen	नॉन-ब्रेकिंग हाइफ़न
 FormattingText.DashSoftHyphen	सॉफ़्ट हाइफ़न
 FormattingText.Decoration	सजावट
-FormattingText.DecreaseValue	{0} घटाएँ
 FormattingText.DeleteNamedStyleAction	{0} को मिटाएँ
 FormattingText.DirectParagraphFormattingApplied	चुने गए अनुच्छेदों पर सीधी फ़ॉर्मेटिंग लागू की गई।
 FormattingText.DirectParagraphFormattingHelp	चुने गए अनुच्छेद: {0}। केवल चेक किए गए गुण बदलते हैं। अनचेक गुण और साझा नामित शैलियाँ अपने मौजूदा मान बनाए रखती हैं। जहाँ ज़रूरी हो, CSS लंबाई इकाई सहित दर्ज करें।
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	कोई हाइलाइट नहीं
 FormattingText.HighlightPink	गुलाबी
 FormattingText.HighlightYellow	पीला
 FormattingText.IDClass	{0}\n\nID: {1}\nक्लास: {2}
-FormattingText.IncreaseValue	{0} बढ़ाएँ
 FormattingText.InlineFormattingCleared	सक्रिय ड्राफ़्ट से सीधी इनलाइन फ़ॉर्मेटिंग हटाई गई।
 FormattingText.InlineFormattingCopied	इनलाइन फ़ॉर्मेटिंग कॉपी की गई। लक्ष्य पाठ चुनें और “कॉपी की गई इनलाइन फ़ॉर्मेटिंग लागू करें” चुनें।
 FormattingText.InlineFormattingUpdatedDraft	साझा ड्राफ़्ट में इनलाइन फ़ॉर्मेटिंग अपडेट की गई। “पूर्ववत करें” उपलब्ध है; पक्का करने के लिए लागू करें।

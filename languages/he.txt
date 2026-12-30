@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	משאב הפריסה חייב להיות מס�
 ControlsText.CloseDialog	סגירה
 ControlsText.Inherited	בירושה
 ControlsText.Preview	תצוגה מקדימה
+ControlsText.DecreaseValue	הקטנת ⁨{0}⁩
+ControlsText.IncreaseValue	הגדלת ⁨{0}⁩
+ControlsText.ResizePanels	שינוי הגודל של החלוניות
 ControlsText.Save	שמירה
 ControlsText.StyleUsageGoTo	מעבר אל
 ControlsText.StyleUsageLocations	שימושים בסגנון הנבחר
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	סימן מינוס
 FormattingText.DashNonbreakingHyphen	מקף קשיח
 FormattingText.DashSoftHyphen	מקף רך
 FormattingText.Decoration	קישוט
-FormattingText.DecreaseValue	הקטנת ⁨{0}⁩
 FormattingText.DeleteNamedStyleAction	מחיקת ⁨{0}⁩
 FormattingText.DirectParagraphFormattingApplied	העיצוב הישיר הוחל על הפסקאות שנבחרו.
 FormattingText.DirectParagraphFormattingHelp	פסקאות שנבחרו: ⁨{0}⁩. רק מאפיינים מסומנים משתנים. מאפיינים שאינם מסומנים וסגנונות משותפים בעלי שם שומרים על ערכיהם. יש להזין אורכי CSS עם יחידות במקום שנדרש.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ללא הדגשה
 FormattingText.HighlightPink	ורוד
 FormattingText.HighlightYellow	צהוב
 FormattingText.IDClass	⁨{0}⁩\n\nמזהה: ⁨{1}⁩\nמחלקה: ⁨{2}⁩
-FormattingText.IncreaseValue	הגדלת ⁨{0}⁩
 FormattingText.InlineFormattingCleared	העיצוב המוטבע הישיר נוקה בטיוטה הפעילה.
 FormattingText.InlineFormattingCopied	העיצוב המוטבע הועתק. יש לבחור טקסט יעד ואז "החלת עיצוב מוטבע שהועתק".
 FormattingText.InlineFormattingUpdatedDraft	העיצוב המוטבע עודכן בטיוטה המשותפת. אפשר להשתמש ב"ביטול פעולה"; "החלה" מעדכנת את הספר.

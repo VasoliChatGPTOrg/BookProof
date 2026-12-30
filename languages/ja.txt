@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	レイアウトリソースは有限の正の�
 ControlsText.CloseDialog	閉じる
 ControlsText.Inherited	継承
 ControlsText.Preview	プレビュー
+ControlsText.DecreaseValue	{0}を減らす
+ControlsText.IncreaseValue	{0}を増やす
+ControlsText.ResizePanels	パネルのサイズを変更
 ControlsText.Save	保存
 ControlsText.StyleUsageGoTo	移動
 ControlsText.StyleUsageLocations	選択したスタイルの使用箇所
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	マイナス記号
 FormattingText.DashNonbreakingHyphen	改行なしハイフン
 FormattingText.DashSoftHyphen	ソフトハイフン
 FormattingText.Decoration	装飾
-FormattingText.DecreaseValue	{0}を減らす
 FormattingText.DeleteNamedStyleAction	{0}を削除
 FormattingText.DirectParagraphFormattingApplied	選択した段落に直接書式を適用しました。
 FormattingText.DirectParagraphFormattingHelp	選択した段落：{0}個。チェックを入れたプロパティだけが変更されます。チェックのないプロパティと共有の名前付きスタイルは、既存の値を維持します。必要な場合は、CSSの長さを単位付きで入力してください。
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	ハイライトなし
 FormattingText.HighlightPink	ピンク
 FormattingText.HighlightYellow	黄
 FormattingText.IDClass	{0}\n\nID：{1}\nクラス：{2}
-FormattingText.IncreaseValue	{0}を増やす
 FormattingText.InlineFormattingCleared	現在の下書きで直接インライン書式をクリアしました。
 FormattingText.InlineFormattingCopied	インライン書式をコピーしました。対象のテキストを選択して、「コピーしたインライン書式を適用」を選択してください。
 FormattingText.InlineFormattingUpdatedDraft	共有の下書きでインライン書式を更新しました。「元に戻す」で取り消せます。確定するには適用してください。

@@ -423,6 +423,9 @@ ControlsText.InvalidLayoutMetric	Ο πόρος διάταξης πρέπει ν�
 ControlsText.CloseDialog	Κλείσιμο
 ControlsText.Inherited	Κληρονομημένο
 ControlsText.Preview	Προεπισκόπηση
+ControlsText.DecreaseValue	Μείωση: {0}
+ControlsText.IncreaseValue	Αύξηση: {0}
+ControlsText.ResizePanels	Αλλαγή μεγέθους των πλαισίων
 ControlsText.Save	Αποθήκευση
 ControlsText.StyleUsageGoTo	Μετάβαση
 ControlsText.StyleUsageLocations	Χρήσεις του επιλεγμένου στυλ
@@ -1301,7 +1304,6 @@ FormattingText.DashMinus	Σύμβολο μείον
 FormattingText.DashNonbreakingHyphen	Αδιάσπαστο ενωτικό
 FormattingText.DashSoftHyphen	Προαιρετικό ενωτικό
 FormattingText.Decoration	Διακόσμηση
-FormattingText.DecreaseValue	Μείωση: {0}
 FormattingText.DeleteNamedStyleAction	Διαγραφή: {0}
 FormattingText.DirectParagraphFormattingApplied	Η άμεση μορφοποίηση εφαρμόστηκε στις επιλεγμένες παραγράφους.
 FormattingText.DirectParagraphFormattingHelp	Επιλεγμένες παράγραφοι: {0}. Αλλάζουν μόνο οι σημειωμένες ιδιότητες. Οι μη σημειωμένες ιδιότητες και τα κοινά επώνυμα στυλ διατηρούν τις τιμές τους. Εισαγάγετε μήκη CSS με μονάδες όπου απαιτείται.
@@ -1323,7 +1325,6 @@ FormattingText.HighlightNone	Χωρίς επισήμανση
 FormattingText.HighlightPink	Ροζ
 FormattingText.HighlightYellow	Κίτρινο
 FormattingText.IDClass	{0}\n\nID: {1}\nΚλάση: {2}
-FormattingText.IncreaseValue	Αύξηση: {0}
 FormattingText.InlineFormattingCleared	Έγινε απαλοιφή της άμεσης μορφοποίησης χαρακτήρων στο ενεργό προσχέδιο.
 FormattingText.InlineFormattingCopied	Η μορφοποίηση χαρακτήρων αντιγράφηκε. Επιλέξτε το κείμενο προορισμού και την «Εφαρμογή αντιγραμμένης μορφοποίησης χαρακτήρων».
 FormattingText.InlineFormattingUpdatedDraft	Η μορφοποίηση χαρακτήρων ενημερώθηκε στο κοινό προσχέδιο. Η Αναίρεση είναι διαθέσιμη· κάντε εφαρμογή για να οριστικοποιηθεί.

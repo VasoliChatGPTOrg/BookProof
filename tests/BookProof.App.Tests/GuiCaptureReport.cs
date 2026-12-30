@@ -145,7 +145,7 @@ internal sealed class GuiCaptureReport
         var reported = surface.GetVisualDescendants()
             .OfType<Control>()
             .Where( control => control is { IsEffectivelyVisible: true, Bounds: { Width: > 0, Height: > 0 } } )
-            .Where( control => !IsScrollPart( control ) && ( IsInteractive( control ) || Identity( control ) is not null || control is TextBlock ) );
+            .Where( control => !IsScrollPart( control ) && ( IsInteractive( control ) || NeedsName( control ) || Identity( control ) is not null || control is TextBlock ) );
 
         foreach ( var control in reported )
         {
@@ -249,9 +249,13 @@ internal sealed class GuiCaptureReport
 
     private static string Label( Control control ) => control.GetType().Name + " " + ( Identity( control ) ?? Text( control ) );
 
-    /// <summary>Commands and inputs need a name of their own; list and tree items speak through their content.</summary>
+    /// <summary>
+    /// Commands and inputs need a name of their own; list and tree items speak through their content. The focus of a number field is in the text inside it,
+    /// and a divider moves with the arrow keys, so both speak for themselves (#709).
+    /// </summary>
     private static bool NeedsName( Control control ) =>
-        control is Button or ToggleButton or MenuItem or ComboBox or TextBox or Slider && control.TemplatedParent is null or SplitButton;
+        control is Button or ToggleButton or MenuItem or ComboBox or TextBox or Slider or GridSplitter
+            && control.TemplatedParent is null or SplitButton or NumericUpDown or ButtonSpinner { TemplatedParent: NumericUpDown };
 
     private static bool IsScrollPart( Control control ) => control.TemplatedParent is ScrollBar or Track or Slider;
 

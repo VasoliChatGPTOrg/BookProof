@@ -238,9 +238,6 @@
   <data name="Decoration" xml:space="preserve">
     <value>Украс</value>
   </data>
-  <data name="DecreaseValue" xml:space="preserve">
-    <value>Смањи: {0}</value>
-  </data>
   <data name="DeleteNamedStyleAction" xml:space="preserve">
     <value>Обриши стил {0}</value>
   </data>
@@ -306,9 +303,6 @@
 
 ID: {1}
 Класа: {2}</value>
-  </data>
-  <data name="IncreaseValue" xml:space="preserve">
-    <value>Повећај: {0}</value>
   </data>
   <data name="InlineFormattingCleared" xml:space="preserve">
     <value>Директно форматирање текста је уклоњено у активном нацрту.</value>
