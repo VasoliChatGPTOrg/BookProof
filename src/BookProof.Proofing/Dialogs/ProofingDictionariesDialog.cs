@@ -19,7 +19,7 @@ public sealed class ProofingDictionariesDialog : DialogView
         }, ProofingText.RibbonDictionaries );
         var language = Forms.TextField( "DictionaryLanguage", "", ControlsText.Language );
         var term = Forms.TextField( "DictionaryTerm", "", ProofingText.ProofingDictionaryTerm );
-        var status = WrappedText( "" );
+        var status = Announced( WrappedText( "" ) );
         var update = Forms.ActionButton( "DictionaryUpdate", ProofingText.ProofingDictionaryUpdate, UpdateEntry );
         _remove = Forms.ActionButton( "DictionaryRemove", ProofingText.ProofingDictionaryRemove, RemoveEntry );
         var add = Forms.ActionButton( "DictionaryNew",

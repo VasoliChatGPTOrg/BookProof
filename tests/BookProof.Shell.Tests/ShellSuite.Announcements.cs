@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Status;
@@ -33,6 +34,58 @@ public sealed partial class ShellSuite
         finally
         {
             SynchronizationContext.SetSynchronizationContext( previous );
+        }
+    }
+
+    // Issue #709, "native screen readers", and WCAG 2.2, 4.1.3: a command that cannot run answers in the status bar while the focus stays where it was. Who asks
+    // again hears the answer again, also when it has not changed. A state (#58) is still spoken only when it changes.
+    [ AvaloniaFact( DisplayName = "The outcome of a command is spoken every time, a state only when it changes, and nothing after the window has closed" ) ]
+    public void SpeaksEveryOutcome()
+    {
+        StatusAnnouncer announcer = new();
+        List<string?> heard = [];
+        announcer.Region.PropertyChanged += ( _, change ) =>
+        {
+            if ( change.Property == TextBlock.TextProperty )
+            {
+                heard.Add( change.NewValue as string );
+            }
+        };
+        var previous = SynchronizationContext.Current;
+        QueuedAnnouncementContext context = new();
+        try
+        {
+            SynchronizationContext.SetSynchronizationContext( context );
+            Speak( AnnouncementTopic.Outcome, ShellText.WaitForTheDocumentChangeToFinish );
+            Speak( AnnouncementTopic.Outcome, ShellText.WaitForTheDocumentChangeToFinish );
+            Assert.Equal( 2, heard.Count( text => text == ShellText.WaitForTheDocumentChangeToFinish ) );
+
+            // Saving is the outcome of its command and a new state, and one sentence tells both.
+            announcer.Announce( AnnouncementTopic.Save, ShellText.ProjectSaved );
+            Speak( AnnouncementTopic.Outcome, ShellText.ProjectSaved );
+            Assert.Equal( ShellText.ProjectSaved, announcer.Region.Text );
+            announcer.Announce( AnnouncementTopic.Save, ShellText.ProjectSaved );
+            Assert.Equal( 3, announcer.SpokenCount );
+
+            announcer.Dispose();
+            announcer.Announce( AnnouncementTopic.Outcome, ShellText.ProjectSaved );
+            Assert.Equal( 3, announcer.SpokenCount );
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext( previous );
+        }
+
+        return;
+
+        void Speak( AnnouncementTopic topic, string message )
+        {
+            announcer.Announce( topic, message );
+            var spoken = announcer.SpokenCount;
+            while ( announcer.SpokenCount == spoken )
+            {
+                context.Take()();
+            }
         }
     }
 

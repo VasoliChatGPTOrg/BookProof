@@ -20,6 +20,7 @@ public sealed partial class StudioWindow
         if ( OperationFailure( error, operation, expectedContext ) is { } message )
         {
             _status.ShowFailure( message );
+            Announcer.Announce( AnnouncementTopic.Outcome, message );
         }
     }
 

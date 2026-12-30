@@ -35,11 +35,7 @@ public sealed class BibliographyDialog : DialogView
         {
             Text = ReferenceUiText.BibliographyHeading
         };
-        var entriesTitle = new TextBlock
-        {
-            Text = ReferenceUiText.BibliographyEntries,
-            Classes = { StudioClasses.DialogTitle }
-        };
+        var entriesTitle = AsHeading( Text( ReferenceUiText.BibliographyEntries, StudioClasses.DialogTitle ), 2 );
         var fields = FormFields( headingLabel,
             heading,
             summaryText,

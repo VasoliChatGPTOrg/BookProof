@@ -20,10 +20,7 @@ public sealed class SourceImageDialog : OperationDialogView<LatestOperation>
     private readonly bool _canSet;
     private readonly ComboBox _resources;
     private readonly TextBox _alt, _width, _height, _description;
-    private readonly TextBlock _file = new(), _status = new()
-    {
-        TextWrapping = TextWrapping.Wrap
-    };
+    private readonly TextBlock _file = new(), _status = Announced( WrappedText( "" ) );
     private readonly Button _apply, _import;
     private ImageAsset? _asset;
     private bool _loading;

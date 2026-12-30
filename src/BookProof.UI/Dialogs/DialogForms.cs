@@ -22,10 +22,16 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
     /// <summary>The names of the dialog's registered controls; the dialog, and the window that shows it, find controls by them.</summary>
     public NameScope Names { get; } = names ?? new();
 
+    /// <summary>Names a control of the dialog. A text has a name because the dialog changes it, so a screen reader speaks the new text (#709).</summary>
     public T Register<T>( string name, T control, string? label = null ) where T : Control
     {
         control.Name = name;
         Names.Register( name, control );
+        if ( control is TextBlock message )
+        {
+            Announced( message );
+        }
+
         if ( label is not null )
         {
             AutomationProperties.SetName( control, label );
@@ -35,12 +41,12 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
     }
 
     /// <summary>The heading at the top of a dialog; large headings introduce forms with several sections.</summary>
-    public static TextBlock DialogTitle( string text, bool large = false ) => new()
+    public static TextBlock DialogTitle( string text, bool large = false ) => AsHeading( new()
     {
         Text = text,
         TextWrapping = TextWrapping.Wrap,
         Classes = { large ? StudioClasses.DialogTitleLarge : StudioClasses.DialogTitle }
-    };
+    }, 1 );
 
     public Button CancelButton()
     {
@@ -171,7 +177,9 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
     /// </summary>
     public static Grid HeadedPanes( string columns, string style, params ( string Heading, Control Pane )[] panes )
     {
-        var grid = new DialogPanes( columns, StackedPanes.ListsThenFields, [ .. panes.Select( pane => ( ( Control? ) Text( pane.Heading, StudioClasses.Strong ), Scrolled( pane.Pane ) ) ) ] );
+        var grid = new DialogPanes( columns,
+            StackedPanes.ListsThenFields,
+            [ .. panes.Select( pane => ( ( Control? ) AsHeading( Text( pane.Heading, StudioClasses.Strong ), 2 ), Scrolled( pane.Pane ) ) ) ] );
         grid.Classes.Add( style );
         return grid;
 

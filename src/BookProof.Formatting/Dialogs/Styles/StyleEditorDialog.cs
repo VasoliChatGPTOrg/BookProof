@@ -40,12 +40,12 @@ public sealed class StyleEditorDialog : DialogView
             Classes = { StudioClasses.StyleEditorHeader },
             Children =
             {
-                new TextBlock
+                AsHeading( new()
                 {
                     Text = Title,
                     Classes = { StudioClasses.DialogTitleLarge },
                     FontWeight = FontWeight.SemiBold
-                },
+                }, 1 ),
                 new TextBlock
                 {
                     Text = FormattingText.UpdateEveryParagraphUsingThisStyleExportUsesA,

@@ -26,6 +26,7 @@ public sealed partial class StudioWindow
         if ( reason is not null )
         {
             GlobalStatus.Text = reason;
+            Announcer.Announce( AnnouncementTopic.Outcome, reason );
         }
 
         return reason is not null;

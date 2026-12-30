@@ -17,7 +17,7 @@ public sealed class AutocorrectListDialog : DialogView
             AcceptsTab = true,
             Classes = { StudioClasses.TypographyRules }
         }, Title );
-        var message = WrappedText( error ?? "" );
+        var message = Announced( WrappedText( error ?? "" ) );
         var save = Forms.PrimaryButton( ControlsText.Apply, () => _draft is null ? null : new AutocorrectListChoice( _draft ) );
         var import = Forms.ActionButton( "AutocorrectImport", ControlsText.RibbonImport, () =>
         {

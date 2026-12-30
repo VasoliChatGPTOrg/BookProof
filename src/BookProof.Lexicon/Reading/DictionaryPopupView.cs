@@ -60,7 +60,6 @@ public sealed class DictionaryPopupView : DialogView
         };
         // The popup can open without the focus, so its answer is announced.
         _status = Forms.Register( "DictionaryPopupStatus", WrappedText( "" ) );
-        AutomationProperties.SetLiveSetting( _status, AutomationLiveSetting.Polite );
         _articles = Forms.Register( "DictionaryPopupArticles", new StackPanel
         {
             Classes = { StudioClasses.DictionaryPopup }

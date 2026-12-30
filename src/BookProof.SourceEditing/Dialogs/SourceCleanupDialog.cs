@@ -10,10 +10,7 @@ public sealed class SourceCleanupDialog : DialogView
         Classes.Add( StudioClasses.SourceCleanupDialog );
         Title = SourceEditingText.PreviewCleanHTML;
         var options = new SourceCleanupOptionsFields();
-        var summary = new TextBlock
-        {
-            TextWrapping = TextWrapping.Wrap
-        };
+        var summary = Announced( WrappedText( "" ) );
         var changes = new ListBox
         {
             Classes = { StudioClasses.SourceCleanupEditList }

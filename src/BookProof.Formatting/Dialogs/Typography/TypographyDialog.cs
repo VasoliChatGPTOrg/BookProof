@@ -14,10 +14,7 @@ public sealed partial class TypographyDialog : OperationDialogView<LatestOperati
     {
         Classes = { StudioClasses.TypographyChanges }
     };
-    private readonly TextBlock _summary = new()
-    {
-        TextWrapping = TextWrapping.Wrap
-    };
+    private readonly TextBlock _summary = Announced( WrappedText( "" ) );
     private readonly TextBlock _error = new()
     {
         TextWrapping = TextWrapping.Wrap,

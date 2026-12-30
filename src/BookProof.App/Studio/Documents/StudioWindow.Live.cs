@@ -14,6 +14,9 @@ public sealed partial class StudioWindow
 
     private TextBox? _activeText;
 
+    /// <summary>What the status bar says after a document has been shown. It answers no command, so it is not announced.</summary>
+    private string? _restingStatus;
+
     private BookSources Sources => field ??= new( () => _closed ? null : Session, _fileWrites,
         CaptureWorkspaceReading, () => _inputGate.Lock( DocumentHost, LeftHost, InspectorHost ), PresentBookAsync );
 
@@ -136,6 +139,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = State.Mode == WorkMode.Edit && !selectionLost
             ? after is null ? ShellText.LocalProcessing : ShellText.EditingEpubLocalProcessing
             : ComparisonSelection.Status( selectionLost, LiveComparison );
+        _restingStatus = selectionLost ? null : GlobalStatus.Text;
         PdfPages.UpdateLivePdfControls();
         UpdateFileCommands();
         Panes.AttachLiveBooks( before, after );

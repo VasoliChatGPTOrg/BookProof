@@ -80,9 +80,5 @@ public sealed class CitationRefreshDialog : DialogView
         _ => ReferenceUiText.Format( ReferenceUiText.RefreshCitationsKeptBibliography, kept.Path, kept.ElementId )
     };
 
-    private static TextBlock SectionTitle( string text ) => new()
-    {
-        Text = text,
-        Classes = { StudioClasses.DialogTitle }
-    };
+    private static TextBlock SectionTitle( string text ) => AsHeading( Text( text, StudioClasses.DialogTitle ), 2 );
 }

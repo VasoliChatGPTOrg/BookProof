@@ -16,7 +16,7 @@ public sealed class UnlinkCitationsDialog : DialogView
         Classes.Add( StudioClasses.PresentationDialog );
         DialogOption<CitationUnlinkScope>[] options = [ .. scopes.Keys.Order().Select( scope => new DialogOption<CitationUnlinkScope>( scope, ScopeLabel( scope ) ) ) ];
         var scope = Forms.ChoiceField( "UnlinkCitationsScope", options, initial, ReferenceUiText.UnlinkCitationsScope );
-        var summary = WrappedText( "" );
+        var summary = Announced( WrappedText( "" ) );
         var listed = WrappedText( "" );
         var unlink = Forms.Register( "UnlinkCitationsApply", Forms.PrimaryButton( ReferenceUiText.UnlinkCitations, () => Selected() ) );
         Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );

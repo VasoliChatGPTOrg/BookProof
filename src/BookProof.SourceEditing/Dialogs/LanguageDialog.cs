@@ -37,11 +37,11 @@ public sealed class LanguageDialog : DialogView
             Text = current ?? "",
             PlaceholderText = SourceEditingText.SrLatnSrCyrlEnGB
         }, SourceEditingText.BCP47LanguageTag );
-        _summary = new TextBlock
+        _summary = Announced( new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
-        };
+        } );
         _error = Forms.Register( "LanguageError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,

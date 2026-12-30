@@ -110,12 +110,12 @@ public sealed class FindPanel : ToolPanel
         _kept = command( KeptSearchCommands.Kept, NavigationText.FindSavedSearches, null );
         Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( FindCommands.Run, NavigationText.Find, "search" ), _previous, _next,
             icon( KeptSearchCommands.Keep, NavigationText.FindSaveSearch, "pin" ), _kept ) );
-        _status = Named( "StudioFindStatus", new TextBlock
+        _status = Named( "StudioFindStatus", Announced( new TextBlock
         {
             Text = NavigationText.SelectASearchTargetAndEnterText,
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
-        } );
+        } ) );
         Place( this, _status, 1 );
         Results = Named( "StudioFindResults", new ListBox
         {

@@ -9,7 +9,7 @@ public sealed class RepeatedTextDialog : DialogView
         var remaining = findings.ToList();
         var list = new ListBox();
         Describe( list, ControlsText.StyleUsageLocations );
-        var summary = Text( "" );
+        var summary = Announced( Text( "" ) );
         var first = Forms.ActionButton( "RepeatedFirst", ProofingText.RepeatedTextGoToFirst, () => Close( Selected()?.First ) );
         var dismiss = Forms.ActionButton( "RepeatedDismiss", ProofingText.RepeatedTextDismiss, () =>
         {

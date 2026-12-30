@@ -294,13 +294,13 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
 
     private StackPanel Header( Pane pane )
     {
-        var label = new TextBlock
+        var label = AsHeading( new()
         {
             Text = pane.Title,
             VerticalAlignment = VerticalAlignment.Center,
             Cursor = new Cursor( StandardCursorType.SizeAll ),
             Classes = { StudioClasses.DockTitle }
-        };
+        }, 1 );
         ToolTip.SetTip( label, ShellText.DragToMoveThisTabDragOutsideTheWorkspace );
         EnableDrag( label, pane );
         var menuButton = new Button

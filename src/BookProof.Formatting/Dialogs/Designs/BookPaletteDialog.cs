@@ -33,7 +33,7 @@ public sealed class BookPaletteDialog : DialogView
         };
         var inputs = roles.Select( ( label, index ) => Forms.TextField( "BookColor" + index, initial[ index ], label ) ).ToArray();
         var name = Forms.TextField( "BookPaletteName", FormattingText.CustomBookPalette, FormattingText.BookPaletteName );
-        var error = WrappedText( FormattingText.BookColorInvalid );
+        var error = Announced( WrappedText( FormattingText.BookColorInvalid ) );
         var apply = Forms.Register( "BookPaletteSave",
             Forms.PrimaryButton( FormattingText.SaveBookPalette, () => new BookDesignPalette( name.Text!.Trim(), [ .. inputs.Select( field => field.Text! ) ] ) ) );
         fields.Children.Add( Row( Text( FormattingText.BookPaletteName ), name ) );

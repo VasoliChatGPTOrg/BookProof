@@ -185,13 +185,27 @@ public static class StudioControls
     };
 
     /// <summary>The heading of a panel's group, which wraps in a narrow panel rather than being cut at its edge.</summary>
-    public static TextBlock Heading( string text ) => new()
+    public static TextBlock Heading( string text ) => AsHeading( new()
     {
         Text = text,
         TextWrapping = TextWrapping.Wrap,
         FontWeight = FontWeight.SemiBold,
         Classes = { StudioClasses.PanelHeading }
-    };
+    }, 2 );
+
+    /// <summary>A text that introduces what follows it. A screen reader says so and moves from one heading to the next (WCAG 2.2, 1.3.1).</summary>
+    public static TextBlock AsHeading( TextBlock text, int level )
+    {
+        AutomationProperties.SetHeadingLevel( text, level );
+        return text;
+    }
+
+    /// <summary>A message that changes while its dialog or panel is open. A screen reader speaks the new text although the focus stays elsewhere (WCAG 2.2, 4.1.3).</summary>
+    public static TextBlock Announced( TextBlock message )
+    {
+        AutomationProperties.SetLiveSetting( message, AutomationLiveSetting.Polite );
+        return message;
+    }
 
     public static TextBox Field( string placeholder )
     {

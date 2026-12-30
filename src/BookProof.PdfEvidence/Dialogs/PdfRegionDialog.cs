@@ -32,10 +32,7 @@ public sealed class PdfRegionDialog : DialogView
                 Classes = { StudioClasses.PdfRegionLabel }
             }, field ) );
         }
-        var error = new TextBlock
-        {
-            TextWrapping = TextWrapping.Wrap
-        };
+        var error = Announced( WrappedText( "" ) );
         form.Children.Add( error );
         var apply = new Button
         {

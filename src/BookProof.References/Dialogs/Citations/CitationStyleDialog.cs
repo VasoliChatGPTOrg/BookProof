@@ -70,11 +70,7 @@ public sealed class CitationStyleDialog : DialogView
         {
             Classes = { StudioClasses.DialogScroll },
             Content = FormFields( DialogTitle( ControlsText.Preview ), _citationsHeading, _citationText,
-                new TextBlock
-                {
-                    Text = ReferenceUiText.BibliographyLabel,
-                    Classes = { StudioClasses.DialogTitle }
-                },
+                AsHeading( Text( ReferenceUiText.BibliographyLabel, StudioClasses.DialogTitle ), 1 ),
                 _bibliographyText,
                 _findings )
         };

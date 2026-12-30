@@ -11,10 +11,7 @@ public sealed class SourceTableDialog : DialogView
         Content = RichContentText.TableFirstRowHeaders,
         IsChecked = true
     };
-    private readonly TextBlock _status = new()
-    {
-        TextWrapping = TextWrapping.Wrap
-    };
+    private readonly TextBlock _status = Announced( WrappedText( "" ) );
 
     public SourceTableDialog( SourceTableTarget target, TableOperation initial )
     {

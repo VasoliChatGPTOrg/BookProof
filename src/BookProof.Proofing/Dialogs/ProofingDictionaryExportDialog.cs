@@ -10,7 +10,7 @@ public sealed class ProofingDictionaryExportDialog : DialogView
         Classes.Add( StudioClasses.PresentationDialog );
         var scope = ProofingDictionaryScopes.Field( Forms, "DictionaryExportScope" );
         var languages = Forms.Register( "DictionaryExportLanguage", new ComboBox(), ControlsText.Language );
-        var summary = WrappedText( "" );
+        var summary = Announced( WrappedText( "" ) );
         var export = Forms.PrimaryButton( ControlsText.RibbonExport, () => languages.SelectedItem is string tag ? new ProofingDictionaryExportChoice( Scope(), tag ) : null );
         scope.SelectionChanged += ( _, _ ) => ShowLanguages();
         languages.SelectionChanged += ( _, _ ) => ShowCount();

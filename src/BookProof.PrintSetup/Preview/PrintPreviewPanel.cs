@@ -67,7 +67,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     private readonly TextBlock _status = Text( "", StudioClasses.Muted );
     private readonly TextBlock _sheets = Text( "", StudioClasses.Muted );
     private readonly TextBlock _problems = Text( "", StudioClasses.PrintPreviewProblems );
-    private readonly TextBlock _message = Text( "", StudioClasses.Muted );
+    private readonly TextBlock _message = Announced( Text( "", StudioClasses.Muted ) );
     private readonly TextBlock _changesHeading = Text( "", StudioClasses.Strong );
     private readonly DockPanel _changesSection;
     private readonly List<Task> _loads = [];

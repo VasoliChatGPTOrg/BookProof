@@ -72,18 +72,43 @@ public sealed partial class ShellChecks
         var saved = announcer.SpokenCount;
         Execute( studio, "view-split", "view-code" );
         SettleAnnouncer();
-        Assert.True( announcer.SpokenCount == saved, "An unchanged save state was announced again" );
-        return;
+        Assert.True( announcer.SpokenCount == saved, "Showing a document again was announced: " + announcer.Region.Text );
+    }
 
-        void SettleAnnouncer()
+    private static void SettleAnnouncer()
+    {
+        var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
+        while ( DateTime.UtcNow < until )
         {
-            var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
-            while ( DateTime.UtcNow < until )
-            {
-                Dispatcher.UIThread.RunJobs();
-                Thread.Sleep( 5 );
-            }
+            Dispatcher.UIThread.RunJobs();
+            Thread.Sleep( 5 );
         }
+    }
+
+    // Issue #709, "native screen readers", and WCAG 2.2, 4.1.3: the status bar is the only place that says why a command did not run, why an operation failed
+    // and what a command did, and the focus does not go there.
+    [ AvaloniaFact( DisplayName = "A refused command, a failure and the result of a command reach the screen reader" ) ]
+    public void OutcomesReachTheScreenReader()
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        SettleAnnouncer();
+        for ( var attempt = 0; attempt < 2; attempt ++ )
+        {
+            var spoken = studio.Announcer.SpokenCount;
+            Execute( studio, "indent-list" );
+            SettleAnnouncer();
+            Assert.Equal( studio.CommandUnavailable( "indent-list" ), studio.Announcer.Region.Text );
+            Assert.Equal( spoken + 1, studio.Announcer.SpokenCount );
+        }
+
+        studio.ReportEventFailure( new InvalidDataException( "The probe has failed." ) );
+        SettleAnnouncer();
+        Assert.True( studio.Announcer.Region.Text == studio.GlobalStatus.Text && studio.GlobalStatus.Text?.Contains( "The probe has failed.", StringComparison.Ordinal ) == true,
+            "A failure stayed silent: " + studio.Announcer.Region.Text );
+
+        Execute( studio, "workspace-reading" );
+        SettleAnnouncer();
+        Assert.Equal( studio.GlobalStatus.Text, studio.Announcer.Region.Text );
     }
 
     [ AvaloniaFact( DisplayName = "Embedded settings work without an external JSON file and create independent workspaces" ) ]

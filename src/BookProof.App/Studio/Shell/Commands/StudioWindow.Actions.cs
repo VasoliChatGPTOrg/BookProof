@@ -112,11 +112,14 @@ public sealed partial class StudioWindow
     private async Task DispatchCommandAsync( string id )
     {
         CultureInfo.CurrentUICulture = _interfaceCulture;
+        var before = GlobalStatus.Text;
         try
         {
-            if ( await _commandRouter.DispatchAsync( id, _fileWrites, _inputGate, BlockingFileIssue, ShowFileBlockAsync ) is { } reason )
+            // The focus stays where it was, so a screen reader would not find what the command answered (#709).
+            if ( !Refused( await _commandRouter.DispatchAsync( id, _fileWrites, _inputGate, BlockingFileIssue, ShowFileBlockAsync ) )
+                && GlobalStatus.Text is { Length: > 0 } outcome && outcome != before && outcome != _restingStatus )
             {
-                GlobalStatus.Text = reason;
+                Announcer.Announce( AnnouncementTopic.Outcome, outcome );
             }
         }
         catch ( Exception error )

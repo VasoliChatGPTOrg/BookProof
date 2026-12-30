@@ -12,7 +12,7 @@ public sealed class ReferenceImportDialog : DialogView
         var choose = new DialogOption<ReferenceImportScope?>( null, ReferenceUiText.ReferenceImportChooseDestination );
         var destination = Forms.ChoiceField<ReferenceImportScope?>( "ReferenceImportDestination", project is null ? [ choose, localOption ] :
             [ choose, new( ReferenceImportScope.Project, ReferenceUiText.ReferenceImportProject ), localOption ], null, ReferenceUiText.ReferenceImportDestination );
-        var summary = WrappedText( "" );
+        var summary = Announced( WrappedText( "" ) );
         var titles = WrappedText( "" );
         var import = Forms.PrimaryButton( ControlsText.RibbonImport, () => Scope() );
         Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( filename ) ], import,

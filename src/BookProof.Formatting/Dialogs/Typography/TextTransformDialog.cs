@@ -17,7 +17,7 @@ public sealed class TextTransformDialog : DialogView
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" ),
             SelectionMode = selectOccurrences ? SelectionMode.Multiple | SelectionMode.Toggle : SelectionMode.Single
         };
-        var summary = Text( string.Empty );
+        var summary = Announced( Text( string.Empty ) );
         var apply = Forms.PrimaryButton( ControlsText.Apply,
             () => selectOccurrences
             ? Selected().SelectChanges( changes.SelectedItems!.OfType<ViewChoice<int>>().Select( row => row.Value ).ToHashSet() )

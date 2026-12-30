@@ -2,10 +2,12 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Reflection;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Diagnostics;
@@ -160,6 +162,11 @@ public sealed class UiTests
             && buttons is [ { IsCancel: true, Content: "Otkaži" }, { IsDefault: true, Content: "Apply" } ]
             && buttons[ 1 ].Classes.Contains( StudioClasses.Primary ),
             "A dialog view registers its fields by name and orders Cancel before the primary action in Serbian" );
+        // #709 and WCAG 2.2, 1.3.1 and 4.1.3: a screen reader finds the title as a heading and speaks a message that changes while the focus stays in a field.
+        var probed = view.Shell.GetLogicalDescendants().OfType<TextBlock>().Single( text => text.Text == "Probe" );
+        var message = new DialogForms( NoClose, view.Names ).Register( "ProbeMessage", StudioControls.WrappedText( "" ) );
+        Assert.True( AutomationProperties.GetHeadingLevel( probed ) == 1 && AutomationProperties.GetHeadingLevel( StudioControls.Heading( "Part" ) ) == 2 && AutomationProperties.GetHeadingLevel( message ) == 0 );
+        Assert.True( AutomationProperties.GetLiveSetting( message ) == AutomationLiveSetting.Polite && AutomationProperties.GetLiveSetting( probed ) == AutomationLiveSetting.Off );
         buttons[ 1 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Assert.True( closed is [ "first" ], "The primary action asks the host to close the dialog with its result" );
         buttons[ 0 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
