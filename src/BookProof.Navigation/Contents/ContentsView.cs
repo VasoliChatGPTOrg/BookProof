@@ -17,6 +17,7 @@ public sealed class ContentsView
     {
         _contents = contents;
         Entries = new( host, contents, close );
+        Source.Classes.Add( StudioClasses.Muted );
         Breadcrumb.TextTrimming = TextTrimming.CharacterEllipsis;
     }
 
@@ -24,7 +25,7 @@ public sealed class ContentsView
 
     public TextBlock Book { get; } = ChromeText( "", StudioClasses.PropertySection );
 
-    public TextBlock Source { get; } = ChromeText( NavigationText.ContentsFromHeadings, StudioClasses.Muted );
+    public TextBlock Source { get; } = WrappedText( NavigationText.ContentsFromHeadings );
 
     public TextBlock Breadcrumb { get; } = ChromeText( "", StudioClasses.Muted );
 

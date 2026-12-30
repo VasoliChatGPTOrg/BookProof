@@ -162,6 +162,9 @@ public sealed partial class NavigationChecks
         var fallback = OpenRevision( unlisted );
         var note = Find<TextBlock>( fallback, "StudioContentsSource" );
         Assert.True( note.IsVisible && note.Text == NavigationText.ContentsFromHeadings, "The heading fallback is not named" );
+        // #521: the German note ended in an ellipsis before it said that the book has no table of contents.
+        note.Measure( new( 120, double.PositiveInfinity ) );
+        Assert.True( note.TextLayout.TextLines is { Count: > 1 } lines && lines.All( line => !line.HasCollapsed ), "A narrow panel cuts the note about the headings" );
         Assert.True( Find<ListBox>( fallback, "StudioContentsList" ).Items.OfType<ListBoxItem>().Any( row => ( ( ContentsTarget ) row.Tag! ).Label == "Deep water" ), "The headings are not listed as contents" );
         fallback.CloseTestSession();
         return;
