@@ -3,11 +3,13 @@ using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Vipl.BookProof.UI.Controls;
+using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Themes;
 using Xunit;
 
@@ -127,6 +129,19 @@ public sealed class SharedControlTests
         Dispatcher.UIThread.RunJobs();
         Assert.Equal( styled, inner.Opacity );
         window.Close();
+    }
+
+    // V18 (#709, docs/design/workspaces-v18/BookProof-v18.html, "Unlink"): a confirmation marks the action it asks about, as every other dialog does. Enter must
+    // not choose it by itself: some confirmations discard a draft or remove a source.
+    [ AvaloniaFact( DisplayName = "A confirmation marks the action it asks about, keeps it last and does not choose it with Enter" ) ]
+    public void ConfirmationMarksItsAction()
+    {
+        ConfirmationDialog dialog = new( "Test", StudioClasses.ConfirmChangesDialog, "Title", "Message", ( "Remove", ConfirmationChoice.Discard ), ( "Keep both", ConfirmationChoice.Save ) );
+        var buttons = dialog.GetLogicalDescendants().OfType<Button>().ToArray();
+        Assert.Equal( "Remove", Assert.Single( buttons, button => button.Classes.Contains( StudioClasses.Primary ) ).Content );
+        Assert.Equal( "Remove", buttons[ ^ 1 ].Content );
+        Assert.DoesNotContain( buttons, button => button.IsDefault );
+        Assert.Single( buttons, button => button.IsCancel );
     }
 
     // #709, "keyboard-only operation": Avalonia runs a split button when Enter or Space is released. Enter that opens a folded ribbon group, or closes a dialog above
