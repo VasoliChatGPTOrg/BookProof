@@ -14,6 +14,12 @@ layout reflow. Entire EPUB retains resource-specific context; auxiliary HTML/CSS
 views remain independent. Docking captures context before the outermost layout
 mutation and restores after nested moves finish. No layout operation commits text.
 
+Each chapter keeps its page, its selection and its view (Design, Code or Split) over a
+visit to another chapter, book or workspace. In Entire EPUB a chosen tab, the commands
+for the previous and the next tab, a closed tab and Open in the list of drafts bring
+the chapter to the screen at the place where it was read last, or at its beginning.
+Undo and Redo show the change they make when the reader has scrolled away from it.
+
 ## Linking sources
 
 Sync supports Original + Revision, PDF + Original, PDF + Revision, or all three.
