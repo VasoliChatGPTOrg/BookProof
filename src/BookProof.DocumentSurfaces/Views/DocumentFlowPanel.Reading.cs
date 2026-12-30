@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.DocumentSurfaces;
@@ -270,9 +271,26 @@ public sealed partial class DocumentFlowPanel
         }
     }
 
+    private TextBox? _returned;
+
+    /// <summary>
+    /// Leaves the page where it is although a paragraph gets the focus back (#709). Its text box asks for its caret once more after the next frame, and that request counts for nothing.
+    /// </summary>
+    public void KeepPlaceFrom( TextBox editor )
+    {
+        _returned = editor;
+        Dispatcher.UIThread.Post( () => _returned = null, DispatcherPriority.Background );
+    }
+
     /// <summary>A place outside the viewport, such as a search result or the caret, is shown with its whole band, so the columns beside it are not cut.</summary>
     private void ShowWholeBand( object? sender, RequestBringIntoViewEventArgs e )
     {
+        if ( _returned?.IsVisualAncestorOf( e.TargetObject ) == true )
+        {
+            e.Handled = true;
+            return;
+        }
+
         if ( _bands.Count == 0 || _readingViewport is not { } scroll || e.TargetObject?.TranslatePoint( e.TargetRect.TopLeft, this ) is not { Y: var top } )
             return;
         if ( top < scroll.Offset.Y || top + e.TargetRect.Height > scroll.Offset.Y + scroll.Viewport.Height )

@@ -54,6 +54,9 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     private int _viewportReadSequence;
     private readonly HashSet<BookSide> _caretViewportReads = [];
 
+    /// <summary>The selection at the last capture. While it is still the same, the focus that returns to it leaves the page where the reader has read on to (#709).</summary>
+    private DocumentSelection? _capturedSelection;
+
     public void ForgetPending() => _pendingViewportReads.Clear();
 
     public void ForgetPending( BookSide side )
@@ -149,7 +152,10 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             }
             host.CaptureCompanion();
         }
+        _capturedSelection = ActiveSelection;
     }
+
+    private DocumentSelection? ActiveSelection => State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Selection : null;
 
     public void StoreReading( ReadingPosition reading )
     {
@@ -443,6 +449,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         }
 
         SelectableTextBlock? read = null;
+        TextBox? typed = null;
         foreach ( var ( key, target ) in Views.Blocks )
         {
             var selection = State.ViewFor( key.Side, key.Path ).Selection;
@@ -460,6 +467,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             if ( typing )
             {
                 cell.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset, selection.Anchor.SourceOffset, selection.Active.SourceOffset );
+                typed = cell.Editor;
             }
             else
             {
@@ -478,6 +486,16 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         }
 
         host.UpdateLayout();
+        if ( _capturedSelection is not null && _capturedSelection == ActiveSelection )
+        {
+            if ( typed is not null )
+            {
+                Views[ State.ActiveSide ].DesignFlow?.KeepPlaceFrom( typed );
+            }
+
+            RestoreViewports( State.ActiveSide );
+        }
+
         host.RestoreCompanion();
         host.UpdateLayout();
     }
