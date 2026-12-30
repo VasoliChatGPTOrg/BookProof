@@ -126,8 +126,12 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
 
         void InvalidateAlignment( object? sender, EventArgs args ) => host.QueueUniformComparisonWidth();
 
-        void ActivateDesign() => host.ActivateRenderedSubview( side,
-            State.DesignReadingResources.GetValueOrDefault( side, firstPath ), EditorView.Design );
+        void ActivateDesign()
+        {
+            // The last reading may have been in a chapter that this view does not show.
+            var read = State.DesignReadingResources.GetValueOrDefault( side );
+            host.ActivateRenderedSubview( side, documents.Any( document => document.Buffer.Path == read ) ? read! : firstPath, EditorView.Design );
+        }
     }
 
     private void PopulateDesignDocument( DocumentFlowPanel flow, DocumentFlowRenderer pages, DesignTextRenderer renderer, RenderedDesignDocument document, bool split, bool virtualize )

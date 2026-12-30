@@ -54,8 +54,8 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     private int _viewportReadSequence;
     private readonly HashSet<BookSide> _caretViewportReads = [];
 
-    /// <summary>The selection at the last capture. While it is still the same, the focus that returns to it leaves the page where the reader has read on to (#709).</summary>
-    private DocumentSelection? _capturedSelection;
+    /// <summary>The selection of each document at its last capture. While it is still the same, the focus that returns to it leaves the page where the reader has read on to (#709).</summary>
+    private readonly Dictionary<( BookSide Side, string Path ), DocumentSelection?> _capturedSelections = [];
 
     public void ForgetPending() => _pendingViewportReads.Clear();
 
@@ -149,13 +149,11 @@ public sealed class ReadingPositions( IReadingPositionHost host )
                     continue;
                 CaptureCodeReading( side );
                 CaptureDesignReading( side );
+                _capturedSelections[ ( side, path ) ] = State.ViewFor( side, path ).Selection;
             }
             host.CaptureCompanion();
         }
-        _capturedSelection = ActiveSelection;
     }
-
-    private DocumentSelection? ActiveSelection => State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Selection : null;
 
     public void StoreReading( ReadingPosition reading )
     {
@@ -511,7 +509,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         }
 
         host.UpdateLayout();
-        if ( _capturedSelection is not null && _capturedSelection == ActiveSelection )
+        if ( State.ActivePath is { } active && State.ViewFor( State.ActiveSide, active ).Selection is { } unchanged && _capturedSelections.GetValueOrDefault( ( State.ActiveSide, active ) ) == unchanged )
         {
             if ( typed is not null )
             {

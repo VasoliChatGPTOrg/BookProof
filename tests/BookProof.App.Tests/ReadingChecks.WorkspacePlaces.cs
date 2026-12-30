@@ -25,9 +25,8 @@ public sealed partial class ReadingChecks
         else
         {
             var code = pane.Editors[ "book.xhtml" ];
-            code.TextArea.Focus();
             code.Document.Insert( code.Text.IndexOf( "Paragraph 30 ", StringComparison.Ordinal ), "draft " );
-            code.Select( code.Text.IndexOf( "Paragraph 30 ", StringComparison.Ordinal ), "Paragraph".Length );
+            SelectInCode( studio, "Paragraph 30 " );
         }
 
         Settle( studio );
@@ -106,6 +105,88 @@ public sealed partial class ReadingChecks
         }
     }
 
+    // #709 acceptance, as above: the chapters of a book, each with its own view. The focus that returned to the click of a chapter took the page back there as well.
+    [ AvaloniaTheory( DisplayName = "A visit to another chapter leaves the page and the view of both chapters as they were" ),
+        InlineData( "view-design" ), InlineData( "view-code" ), InlineData( "view-split" ) ]
+    public void ChapterTabsKeepThePlaces( string view )
+    {
+        var studio = OpenLongChapters();
+        Execute( studio, view );
+        ShowChapter( studio, "second.xhtml" );
+        Execute( studio, view );
+        var second = EditAndReadOn( .5 );
+        ShowChapter( studio, "book.xhtml" );
+        var first = EditAndReadOn( .3 );
+        Assert.NotEqual( first, second );
+        for ( var visit = 0; visit < 2; visit ++ )
+        {
+            ShowChapter( studio, "second.xhtml" );
+            Assert.Equal( second, Place() );
+            ShowChapter( studio, "book.xhtml" );
+            Assert.Equal( first, Place() );
+        }
+
+        CloseFollowingBook( studio );
+        return;
+
+        string EditAndReadOn( double share )
+        {
+            if ( studio.Views[ BookSide.Revision ].DesignScroll is null )
+            {
+                SelectInCode( studio, "Paragraph 3 " );
+            }
+            else
+            {
+                OpenThirdParagraph( studio );
+            }
+
+            Settle( studio );
+            ReadOn( studio, share );
+            return Place();
+        }
+
+        // Code follows Design to a line, and a view that is built again may end a few pixels beside it.
+        string Place() => $"{studio.State.ActivePath} {studio.State.Editor} " + ( studio.Views[ BookSide.Revision ].DesignScroll is null
+            ? $"{studio.Views[ BookSide.Revision ].Editors[ studio.State.ActivePath! ].VerticalOffset:0}" : $"{DesignPlace( studio, BookSide.Revision )}" );
+    }
+
+    // Found with the check above (#709). The wheel and a click activated the chapter of the last reading, which another chapter had taken the place of, so commands went to a chapter that was not on
+    // the screen, and that chapter lost its split view.
+    [ AvaloniaFact( DisplayName = "The first turn of the wheel in a chapter that has just been opened leaves it active and the view of the last chapter alone" ) ]
+    public void WheelStaysInItsChapter()
+    {
+        var studio = OpenLongChapters();
+        Execute( studio, "view-split" );
+        ReadOn( studio, .5 );
+        ShowChapter( studio, "second.xhtml" );
+        var design = studio.Views[ BookSide.Revision ].DesignScroll!;
+        studio.MouseWheel( design.TranslatePoint( new( 60, 60 ), studio )!.Value, new( 0, - 1 ) );
+        Assert.Equal( "second.xhtml", studio.State.ActivePath );
+        Settle( studio );
+        Assert.True( studio.State is { ActivePath: "second.xhtml", Editor: EditorView.Design } );
+        ShowChapter( studio, "book.xhtml" );
+        Assert.Equal( EditorView.Split, studio.State.Editor );
+        CloseFollowingBook( studio );
+    }
+
+    private StudioWindow OpenLongChapters()
+    {
+        var studio = OpenTwoChapterRevision( LongChapter( "first" ), LongChapter( "second" ) );
+        ResizeStudio( studio, 1440 );
+        studio.State.Scope = BookViewScope.CurrentHtml;
+        ShowChapter( studio, "book.xhtml" );
+        return studio;
+    }
+
+    private static string LongChapter( string name ) => Chapter( Paragraphs( name, 1, 60 ) ).Replace( "</p>", "</p>\n", StringComparison.Ordinal );
+
+    private static void ShowChapter( StudioWindow studio, string path )
+    {
+        Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, path ) ) );
+        Settle( studio );
+        Assert.Equal( path, studio.State.ActivePath );
+    }
+
     // #709 acceptance, as above. The page stays with the reader while the selection is the same, so a step of the history has to show its change by itself: the undo of a format in Design and every
     // undo in Code used to change the draft somewhere out of sight.
     [ AvaloniaTheory( DisplayName = "Undo and Redo show the change that the reader has scrolled away from, and leave the page alone when it is in sight" ),
@@ -117,9 +198,7 @@ public sealed partial class ReadingChecks
         Execute( studio, "workspace-edit", view );
         if ( view == "view-code" )
         {
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            code.TextArea.Focus();
-            code.Select( code.Text.IndexOf( "Paragraph 3 ", StringComparison.Ordinal ), "Paragraph".Length );
+            SelectInCode( studio, "Paragraph 3 " );
         }
         else
         {
@@ -174,10 +253,17 @@ public sealed partial class ReadingChecks
         }
     }
 
-    /// <summary>A click opens the third paragraph of Design for typing.</summary>
+    private static void SelectInCode( StudioWindow studio, string text )
+    {
+        var code = studio.Views[ BookSide.Revision ].Editors[ studio.State.ActivePath! ];
+        code.TextArea.Focus();
+        code.Select( code.Text.IndexOf( text, StringComparison.Ordinal ), "Paragraph".Length );
+    }
+
+    /// <summary>A click opens the third paragraph of the active chapter in Design for typing.</summary>
     private static TextBox OpenThirdParagraph( StudioWindow studio )
     {
-        var third = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( block => block.Key == ( "book.xhtml", 2 ) ).Value;
+        var third = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( block => block.Key == ( studio.State.ActivePath!, 2 ) ).Value;
         ClickAt( studio, third.TranslatePoint( new( 60, 14 ), studio )!.Value );
         return third.Editor;
     }
@@ -187,7 +273,7 @@ public sealed partial class ReadingChecks
         Book[] books = [ LinkBook(), LinkBook() ];
         foreach ( var book in books )
         {
-            Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", Chapter( Paragraphs( "first", 1, 60 ) ).Replace( "</p>", "</p>\n", StringComparison.Ordinal ) ) );
+            Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", LongChapter( "first" ) ) );
         }
 
         return OpenBooks( books[ 0 ], books[ 1 ] );
@@ -203,9 +289,9 @@ public sealed partial class ReadingChecks
             Settle( studio );
         }
 
-        if ( !pane.Editors.TryGetValue( "book.xhtml", out var code ) )
+        if ( !pane.Editors.TryGetValue( studio.State.ActivePath!, out var code ) )
             return;
-        code.ScrollToLine( 55 );
+        code.ScrollToLine( ( int ) Math.Round( code.LineCount * ( share + .5 ) ) );
         Settle( studio );
     }
 
