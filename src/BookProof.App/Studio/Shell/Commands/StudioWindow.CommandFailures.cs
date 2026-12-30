@@ -17,11 +17,10 @@ public sealed partial class StudioWindow
 
     private void ShowOperationFailure( Exception error, string operation, string? expectedContext = null )
     {
-        if ( OperationFailure( error, operation, expectedContext ) is { } message )
-        {
-            _status.ShowFailure( message );
-            Announcer.Announce( AnnouncementTopic.Outcome, message );
-        }
+        if ( OperationFailure( error, operation, expectedContext ) is not { } message )
+            return;
+        _status.ShowFailure( message );
+        Announcer.Announce( AnnouncementTopic.Outcome, message );
     }
 
     private string CommandTitle( string id ) => id switch

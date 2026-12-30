@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.App.Tests;
 

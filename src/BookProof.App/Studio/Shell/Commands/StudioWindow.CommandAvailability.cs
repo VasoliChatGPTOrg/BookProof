@@ -23,13 +23,11 @@ public sealed partial class StudioWindow
     /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
     private bool Refused( string? reason )
     {
-        if ( reason is not null )
-        {
-            GlobalStatus.Text = reason;
-            Announcer.Announce( AnnouncementTopic.Outcome, reason );
-        }
-
-        return reason is not null;
+        if ( reason is null )
+            return false;
+        GlobalStatus.Text = reason;
+        Announcer.Announce( AnnouncementTopic.Outcome, reason );
+        return true;
     }
 
     private bool CommandRefused( string id ) => Refused( CommandUnavailable( id ) );

@@ -269,6 +269,29 @@ public sealed partial class ShellChecks
         Assert.True( restored is { Width: <= 610, Height: <= 410, Position: { X: >= 0, Y: >= 0 } } );
     }
 
+    // #709, "keyboard-only operation". The divider stayed a stop of the Tab key, without a height, after the last tool below the document had moved away.
+    [ AvaloniaFact( DisplayName = "The divider above the bottom tools leaves and returns with them" ) ]
+    public void BottomDividerFollowsTheTools()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "focus-find" );
+        var document = ( Grid ) studio.DocumentHost.Content!;
+        var divider = document.Children.OfType<GridSplitter>().Single( splitter => Grid.GetRow( splitter ) == StudioWindow.DocumentToolDividerRow );
+        Assert.True( divider.IsVisible );
+        var dock = studio.ToolDock!;
+        var tools = dock.PaneIds.Where( pane => dock.RegionFor( pane ) == DockRegion.Bottom ).ToArray();
+        foreach ( var tool in tools )
+        {
+            Pump( studio.ChangeToolDockAsync( "right", tool ) );
+        }
+        Assert.False( studio.BottomHost.IsVisible );
+        Assert.False( divider.IsVisible );
+
+        Pump( studio.ChangeToolDockAsync( "bottom", "find" ) );
+        Assert.True( studio.BottomHost.IsVisible );
+        Assert.True( divider.IsVisible );
+    }
+
     [ AvaloniaFact( DisplayName = "Floating tools fit new monitor work areas and retain source data while multiple tool returns preserve logical group order" ) ]
     public void FloatingToolsFitNewMonitorWorkAreas()
     {

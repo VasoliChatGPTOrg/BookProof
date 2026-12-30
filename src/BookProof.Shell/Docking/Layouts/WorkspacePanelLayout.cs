@@ -39,7 +39,7 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
     {
         document.Bottom.IsVisible = visible;
         document.Root.RowDefinitions[ DocumentToolRow ].Height = new( visible ? height : 0 );
-        ShowBottomDivider( document.Root, visible );
+        ShowBottomDivider();
     }
 
     /// <summary>Makes room for a tool that the reader asks for. The region under the document opens with its saved or default height.</summary>
@@ -55,17 +55,19 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
         {
             document.Root.RowDefinitions[ DocumentToolRow ].Height = new( tools?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight );
         }
-        ShowBottomDivider( document.Root, true );
+        ShowBottomDivider();
     }
 
     private const double BottomDividerHeight = 5;
 
-    private static void ShowBottomDivider( Grid editor, bool visible )
+    /// <summary>The divider stands above the bottom tools only while a person sees them. Folded tools must not leave a divider that the keyboard still reaches (#573, #709).</summary>
+    private void ShowBottomDivider()
     {
-        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( visible ? BottomDividerHeight : 0 );
+        var editor = document.Root;
+        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( document.Bottom.IsVisible ? BottomDividerHeight : 0 );
         foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == DocumentToolDividerRow ) )
         {
-            splitter.IsVisible = visible;
+            splitter.IsVisible = BottomShown;
         }
     }
 
@@ -146,6 +148,7 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
         {
             tools.IsVisible = !suppress;
         }
+        ShowBottomDivider();
     }
 
     private void ConstrainPanelWidths( double width, bool hideNavigator, bool hideInspector )
