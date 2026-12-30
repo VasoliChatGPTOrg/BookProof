@@ -25,6 +25,8 @@ internal sealed partial class SingleViewSuite
         foreach ( var page in WorkspacePages( view, studio ).Select( shown => shown.Page ).Where( page => pages.Add( ( StudioRibbonTab ) page.Tag! ) ) )
         {
             var strip = ( RibbonStrip ) page.Content!;
+            var triggers = strip.GetVisualDescendants().OfType<Button>().Where( button => button.IsEffectivelyVisible && button.Classes.Contains( StudioClasses.RibbonGroupTrigger ) );
+            faults.AddRange( triggers.SelectMany( trigger => trigger.GetVisualDescendants().OfType<TextBlock>() ).Where( BreaksWord ).Select( caption => $"{page.Tag}: breaks a word of {caption.Text}" ) );
             foreach ( var group in strip.Groups.Where( group => group.Size == RibbonGroupSize.Collapsed || strip.OverflowGroups.Contains( group ) ) )
             {
                 group.OpenAt( strip.OverflowGroups.Contains( group ) ? strip.OverflowButton! : group );
@@ -43,6 +45,9 @@ internal sealed partial class SingleViewSuite
         Assert.True( opened > pages.Count, $"Only {opened} groups of {pages.Count} pages were opened" );
     } );
     }
+
+    /// <summary>Whether a caption goes on in its next line without a space before it.</summary>
+    private static bool BreaksWord( TextBlock caption ) => caption.TextLayout.TextLines.SkipLast( 1 ).Any( line => caption.Text![ line.FirstTextSourceIndex + line.Length - 1 ] != ' ' );
 
     /// <summary>Shows, one after the other, the ribbon pages that each workspace offers without a second book.</summary>
     private static IEnumerable<( WorkspaceKind Workspace, TabItem Page )> WorkspacePages( Avalonia.Controls.Window view, StudioWindow studio )
