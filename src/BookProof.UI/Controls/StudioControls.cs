@@ -447,6 +447,9 @@ public static class StudioControls
     /// </summary>
     private static readonly FrozenSet<string> ReadingDirectionIcons = FrozenSet.Create( "previous", "next", "undo", "redo", "chevron-left", "chevron-right", "apply-next" );
 
+    /// <summary>Whether an icon only says where to go in the reading direction, and not what is there.</summary>
+    public static bool PointsAlongReading( string id ) => ReadingDirectionIcons.Contains( id );
+
     public static Viewbox Glyph( string id, string? role = null )
     {
         if ( role is not null && role is not ( "muted" or "selected" or "success" or "danger" or "warning" or "disabled" ) )
@@ -475,7 +478,7 @@ public static class StudioControls
             Classes = { StudioClasses.Glyph },
             Child = path
         };
-        if ( !ReadingDirectionIcons.Contains( id ) )
+        if ( !PointsAlongReading( id ) )
         {
             glyph.FlowDirection = FlowDirection.LeftToRight;
         }

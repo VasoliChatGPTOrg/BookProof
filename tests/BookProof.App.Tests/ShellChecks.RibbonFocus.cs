@@ -70,9 +70,9 @@ public sealed partial class ShellChecks
                 }
 
                 // Only its ink fades: a box of its own would make it stand out among the flat commands. The choices of a gallery are boxes.
-                if ( ( control is SplitButton || control.Classes.Contains( StudioClasses.Command ) ) && control.GetVisualDescendants().OfType<ContentPresenter>().Any( part => part.Background is ISolidColorBrush { Color.A: > 0 } ) )
+                if ( ( control is SplitButton || control.Classes.Contains( StudioClasses.Command ) ) && control.GetVisualDescendants().OfType<ContentPresenter>().Any( Boxed ) )
                 {
-                    faults.Add( $"{tab}: {name} ({id}) is unavailable and has a surface of its own" );
+                    faults.Add( $"{tab}: {name} ({id}) is unavailable and has a surface or a frame of its own" );
                 }
                 ToolTip.SetIsOpen( control, true );
                 if ( studio.CommandUnavailable( id ) is not { } reason || ( ToolTip.GetTip( control ) as string )?.Contains( reason, StringComparison.Ordinal ) != true )
@@ -117,6 +117,8 @@ public sealed partial class ShellChecks
             .Where( part => part is { IsEffectivelyVisible: true, Background: ISolidColorBrush { Color.A: > 0 } } )
             .Select( part => ( ( ISolidColorBrush ) part.Background! ).Color )
             .Except( new[] { "ComboBoxBackground", "TextControlBackground" }.Select( key => ( ( ISolidColorBrush ) studio.FindResource( studio.ActualThemeVariant, key )! ).Color ) );
+
+        static bool Boxed( ContentPresenter part ) => part.Background is ISolidColorBrush { Color.A: > 0 } || part.BorderThickness != default && part.BorderBrush is ISolidColorBrush { Color.A: > 0 };
 
         // The parts of a field, such as the arrows of a number, belong to the field that holds them.
         static IEnumerable<Control> Commands( RibbonStrip page ) => page.GetVisualDescendants()
