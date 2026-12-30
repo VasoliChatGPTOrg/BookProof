@@ -235,20 +235,45 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     /// <summary>
     /// Shows a place in every editor that is open for its resource, with the smallest movement. The place stays the reading position, whatever the editors scroll to.
     /// </summary>
-    public void Reveal( DocumentLocation location, SourceBuffer buffer )
-    {
+    public void Reveal( DocumentLocation location, SourceBuffer buffer ) =>
         Show( location, buffer, Linked.SourceLocationModel( buffer ).BlockAtAnchor( location.ElementId, location.SourceOffset ), BringIntoView );
+
+    private bool BringIntoView( DocumentLocation place )
+    {
+        if ( place.BlockIndex is not { } index || !Views[ place.Side ].TryGetDesignBlock( ( place.Path, index ), out var block ) )
+            return false;
+        // A view that is lower than the paragraph would show its beginning only, so there the line of the place counts.
+        var exceeds = block.Bounds.Height > Views[ place.Side ].DesignScroll?.Viewport.Height;
+        block.BringIntoView( exceeds && LineOf( block, place.TextOffset ) is { } line ? line : new( block.Bounds.Size ) );
+        return true;
+    }
+
+    /// <summary>
+    /// Shows the selection of a document that is out of sight, as after a step of the history whose change the reader has scrolled away from (#709). The selection and the focus stay, and the
+    /// place becomes the reading position with the scroll.
+    /// </summary>
+    public void RevealSelection( SourceBuffer buffer )
+    {
+        host.UpdateLayout();
+        if ( State.ViewFor( buffer.Side, buffer.Path ).Selection is not { } selection )
+            return;
+        var anchor = Linked.ResolveSourceOffset( buffer, selection.Anchor, 0 );
+        var active = Linked.ResolveSourceOffset( buffer, selection.Active, 0 );
+        if ( Views.CodeInUse( State, buffer ) is { } code && !InSight( true ) )
+        {
+            Linked.RevealCodeCaret( buffer.Side, code );
+        }
+
+        if ( Views[ buffer.Side ].HasDesign( buffer.Path ) && !InSight( false ) )
+        {
+            BringIntoView( selection.Active with
+            {
+                BlockIndex = Linked.BlockOf( buffer, selection.Active )
+            } );
+        }
         return;
 
-        bool BringIntoView( DocumentLocation place )
-        {
-            if ( !Views[ place.Side ].TryGetDesignBlock( ( place.Path, place.BlockIndex!.Value ), out var block ) )
-                return false;
-            // A view that is lower than the paragraph would show its beginning only, so there the line of the place counts.
-            var exceeds = block.Bounds.Height > Views[ place.Side ].DesignScroll?.Viewport.Height;
-            block.BringIntoView( exceeds && LineOf( block, place.TextOffset ) is { } line ? line : new( block.Bounds.Size ) );
-            return true;
-        }
+        bool InSight( bool inCode ) => Linked.ShowsMark( buffer, Math.Min( anchor, active ), Math.Max( anchor, active ), inCode );
     }
 
     /// <summary>

@@ -14,8 +14,17 @@ public sealed partial class StudioWindow
     private void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer ) =>
         DraftHistory.AttachDesignMenu( edit, buffer, UiText.Lookup, AddDesignContextCommands );
 
-    private Task UndoOrRedoAsync( bool redo ) => DraftHistory.StepAsync( ActiveDraftBuffer, redo, CommandRefused,
-        PrepareDraftStep, CaptureHistorySelection, RefreshHistoryDesignAsync, RefreshHistoryCommands, RefreshAfterStructureChangeAsync );
+    private async Task UndoOrRedoAsync( bool redo )
+    {
+        var buffer = ActiveDraftBuffer;
+        var before = buffer?.Draft;
+        await DraftHistory.StepAsync( buffer, redo, CommandRefused,
+            PrepareDraftStep, CaptureHistorySelection, RefreshHistoryDesignAsync, RefreshHistoryCommands, RefreshAfterStructureChangeAsync );
+        if ( buffer is not null && buffer.Draft != before && Session.Buffers.Contains( buffer ) )
+        {
+            Positions.RevealSelection( buffer );
+        }
+    }
 
     private bool PrepareDraftStep()
     {

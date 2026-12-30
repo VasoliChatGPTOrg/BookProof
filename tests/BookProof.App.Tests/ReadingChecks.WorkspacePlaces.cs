@@ -17,12 +17,10 @@ public sealed partial class ReadingChecks
         var pane = studio.Views[ BookSide.Revision ];
         if ( view == "view-design" )
         {
-            // A click opens the third paragraph for typing.
-            var third = ( EditableDesignParagraph ) pane.DesignBlocks.Single( block => block.Key == ( "book.xhtml", 2 ) ).Value;
-            ClickAt( studio, third.TranslatePoint( new( 60, 14 ), studio )!.Value );
+            var typed = OpenThirdParagraph( studio );
             studio.KeyTextInput( "draft " );
             Settle( studio );
-            Assert.True( third.Editor.IsKeyboardFocusWithin );
+            Assert.True( typed.IsKeyboardFocusWithin );
         }
         else
         {
@@ -106,6 +104,82 @@ public sealed partial class ReadingChecks
             Settle( studio );
             Assert.Equal( side, studio.State.ActiveSide );
         }
+    }
+
+    // #709 acceptance, as above. The page stays with the reader while the selection is the same, so a step of the history has to show its change by itself: the undo of a format in Design and every
+    // undo in Code used to change the draft somewhere out of sight.
+    [ AvaloniaTheory( DisplayName = "Undo and Redo show the change that the reader has scrolled away from, and leave the page alone when it is in sight" ),
+        InlineData( "view-design", false ), InlineData( "view-design", true ), InlineData( "view-code", true ), InlineData( "view-split", true ) ]
+    public void HistoryShowsItsChange( string view, bool format )
+    {
+        var studio = OpenLongBooks();
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "workspace-edit", view );
+        if ( view == "view-code" )
+        {
+            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            code.TextArea.Focus();
+            code.Select( code.Text.IndexOf( "Paragraph 3 ", StringComparison.Ordinal ), "Paragraph".Length );
+        }
+        else
+        {
+            var editor = OpenThirdParagraph( studio );
+            editor.SelectionStart = 0;
+            editor.SelectionEnd = "Paragraph".Length;
+        }
+
+        Settle( studio );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var source = buffer.Draft;
+        if ( format )
+        {
+            Execute( studio, "bold" );
+        }
+        else
+        {
+            studio.KeyTextInput( "Chapter" );
+        }
+
+        Settle( studio );
+        var edited = buffer.Draft;
+        Assert.NotEqual( source, edited );
+        foreach ( var ( step, expected ) in new[] { ( "undo", source ), ( "redo", edited ) } )
+        {
+            ReadOn( studio, .4 );
+            Assert.False( ShowsChange(), "The test did not scroll away from the change" );
+            Execute( studio, step );
+            Settle( studio );
+            Assert.True( buffer.Draft == expected && ShowsChange(), $"{step} left the reader at {Place()}" );
+        }
+
+        // The change stands in sight now, so the next step moves nothing.
+        var place = Place();
+        Execute( studio, "undo" );
+        Settle( studio );
+        Assert.True( buffer.Draft == source && Place() == place, $"Undo moved the page from {place} to {Place()}" );
+        CloseFollowingBook( studio );
+        return;
+
+        bool ShowsChange()
+        {
+            var pane = studio.Views[ BookSide.Revision ];
+            var design = pane.DesignScroll is null || DesignPlace( studio, BookSide.Revision ).Block <= 2;
+            return design && ( !pane.Editors.TryGetValue( "book.xhtml", out var code ) || code.VerticalOffset < code.TextArea.TextView.DefaultLineHeight * 3 );
+        }
+
+        string Place()
+        {
+            var pane = studio.Views[ BookSide.Revision ];
+            return $"{( pane.DesignScroll is null ? "" : DesignPlace( studio, BookSide.Revision ) )} {pane.Editors.GetValueOrDefault( "book.xhtml" )?.VerticalOffset:0}";
+        }
+    }
+
+    /// <summary>A click opens the third paragraph of Design for typing.</summary>
+    private static TextBox OpenThirdParagraph( StudioWindow studio )
+    {
+        var third = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks.Single( block => block.Key == ( "book.xhtml", 2 ) ).Value;
+        ClickAt( studio, third.TranslatePoint( new( 60, 14 ), studio )!.Value );
+        return third.Editor;
     }
 
     private StudioWindow OpenLongBooks()
