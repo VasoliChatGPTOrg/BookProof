@@ -87,10 +87,7 @@ public sealed class RibbonStrip : Panel
         };
         var button = OverflowButton = new Button
         {
-            Content = new StackPanel
-            {
-                Children = { Glyph( "chevron-down" ), Text( ControlsText.MoreRibbonGroups ) }
-            },
+            Content = RibbonGroup.FoldedFace( RibbonGroup.UnnamedIcon, Text( ControlsText.MoreRibbonGroups ) ),
             Classes = { StudioClasses.RibbonGroupTrigger },
             Flyout = menu
         };
@@ -171,7 +168,10 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
     public RibbonGroupSize Size { get; private set; }
     public string Label { get; }
 
-    public RibbonGroup( string label, int priority, Control commands )
+    /// <summary>The icon of a folded group that does not say what it holds.</summary>
+    internal const string UnnamedIcon = "more";
+
+    public RibbonGroup( string label, int priority, Control commands, string icon = UnnamedIcon )
     {
         Priority = priority;
         Label = label;
@@ -199,10 +199,7 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         _shortLabel.MaxLines = CollapsedCaptionLines;
         _button = new Button
         {
-            Content = new StackPanel
-            {
-                Children = { Glyph( "chevron-down" ), _shortLabel }
-            },
+            Content = FoldedFace( icon, _shortLabel ),
             Classes = { StudioClasses.RibbonGroupTrigger },
             Flyout = _flyout
         };
@@ -225,6 +222,12 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
             Child = _full;
         };
     }
+
+    /// <summary>A folded group looks like a large command, as in V18 (#709): the icon, the caption and an arrow for the commands behind it.</summary>
+    internal static StackPanel FoldedFace( string icon, TextBlock caption ) => new()
+    {
+        Children = { Glyph( icon, "selected" ), caption, Glyph( "chevron-down" ) }
+    };
 
     /// <summary>
     /// Issue #573: the touch layouts give the view its own group rows, which a group can read only once it is in the
