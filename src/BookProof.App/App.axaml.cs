@@ -2,6 +2,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.UI.Typesetting;
 
 namespace Vipl.BookProof.App;
 
@@ -16,7 +17,7 @@ public partial class App : Application
 
     // Text presenters can request $Default before inheriting a control's font.
     // Always resolve that request to a bundled font, including on font-minimal desktops.
-    public static AppBuilder ConfigureFonts( AppBuilder builder ) => builder.WithInterFont()
+    public static AppBuilder ConfigureFonts( AppBuilder builder ) => SeparateSpaceFormatter.Use( builder ).WithInterFont()
         .ConfigureFonts( fonts => InterfaceFonts.Register( fonts, file => AssetLoader.Open( new( LargeFonts + file ) ) ) )
         .With( new FontManagerOptions
         {

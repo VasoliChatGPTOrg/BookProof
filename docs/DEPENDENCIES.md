@@ -64,6 +64,13 @@ packages' own license files ship under `licenses/` in every desktop package.
 - **Newer releases since 3 December 2026** in the table above have not been tried. Svg.Skia 6, PDFtoImage 6, PDFium 162 and
   xunit.v3 4 are new major versions.
 
+- **Defects of Avalonia 12.2 that the application avoids.** Try the test that each entry names without its class after an upgrade,
+  and remove the class when the test passes.
+  - `SeparateSpaceFormatter` in `BookProof.UI`: a selection over several spaces at which a line of Arabic, Hebrew or other
+    right-to-left text wraps ended the program ("Covered length must be greater than zero"). 12.2.2 still has the defect.
+    Test: `ShellChecks.MixedDirectionsCanBeSelected` (#521).
+  - `RemovedViewboxes` in `BookProof.UI`: a replaced page stayed in memory through the styles of its icons until the window closed.
+    Test: `SharedControlTests.RemovedViewboxReleasesStyles` (#63).
 - **Matched Skia and HarfBuzz packages.** Avalonia 12.2.1 renders its browser head with SkiaSharp 4.151.2 and
   HarfBuzzSharp 14.2.1.200 while its desktop packages still list SkiaSharp 3.119.4 and HarfBuzzSharp 8.3.1.3 as
   minimum versions. Svg.Skia 5.2.5 requires SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0, and PDFtoImage 5.4.0 requires
