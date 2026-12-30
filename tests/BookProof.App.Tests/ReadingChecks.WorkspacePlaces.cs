@@ -169,16 +169,108 @@ public sealed partial class ReadingChecks
         CloseFollowingBook( studio );
     }
 
-    private StudioWindow OpenLongChapters()
+    // Found with the checks above (#709). The whole book went on showing the chapter that had been read last, so the choice of a tab changed nothing on the screen.
+    [ AvaloniaTheory( DisplayName = "The tab of a chapter brings it to the screen in the whole book, at the place where it was read last" ),
+        InlineData( "view-design" ), InlineData( "view-code" ), InlineData( "view-split" ) ]
+    public void ChapterTabsMoveTheWholeBook( string view )
     {
-        var studio = OpenTwoChapterRevision( LongChapter( "first" ), LongChapter( "second" ) );
+        var studio = OpenLongChapters();
+        Execute( studio, "entire-epub", view );
+        var pane = studio.Views[ BookSide.Revision ];
+        SelectTab( "second.xhtml" );
+
+        // Each chapter has its own view, and the whole book takes that of the active one.
+        Execute( studio, view );
+        Settle( studio );
+        Assert.Equal( "second.xhtml", Shown() );
+        var second = ReadFurther();
+        SelectTab( "book.xhtml" );
+        Assert.Equal( "book.xhtml", Shown() );
+        var first = ReadFurther();
+        SelectTab( "second.xhtml" );
+        Assert.Equal( second, Offset(), 1d );
+        SelectTab( "book.xhtml" );
+        Assert.Equal( first, Offset(), 1d );
+        CloseFollowingBook( studio );
+        return;
+
+        void SelectTab( string path )
+        {
+            studio.DocumentTabs.SelectedItem = studio.DocumentTabs.Items.OfType<TabItem>().Single( tab => tab.Tag is DocumentLocation location && location.Path == path );
+            Settle( studio );
+            Assert.Equal( path, studio.State.ActivePath );
+        }
+
+        double ReadFurther()
+        {
+            var scroll = Scroll();
+            scroll.Offset = scroll.Offset.WithY( Math.Round( scroll.Offset.Y + 300 ) );
+            Settle( studio );
+            return Offset();
+        }
+
+        ScrollViewer Scroll() => WholeBookScroll( studio, view );
+
+        double Offset() => Scroll().Offset.Y;
+
+        string? Shown() => view == "view-code"
+            ? pane.Editors.Last( editor => editor.Value.TranslatePoint( default, Scroll() )?.Y < Scroll().Viewport.Height / 2 ).Key
+            : pane.DesignFlow!.ReadPosition( Offset(), pane.DesignBlocks )?.Location.Path;
+    }
+
+    // Found by DictionaryReturns (#440) after the check above (#709). A short last chapter leaves the end of the one before it at the top of the screen, and that end was taken for the place
+    // where the reader had left the chapter.
+    [ AvaloniaTheory( DisplayName = "A last chapter that is too short to come to the top leaves the chapter above it at its place, until the reader scrolls" ),
+        InlineData( "view-design" ), InlineData( "view-code" ), InlineData( "view-split" ) ]
+    public void ShortChapterKeepsThePlaceAbove( string view )
+    {
+        var studio = OpenLongChapters( 3 );
+        Execute( studio, "entire-epub", view );
+        ShowChapter( studio, "second.xhtml" );
+        Execute( studio, view );
+        ShowChapter( studio, "book.xhtml" );
+        MoveTo( 300 );
+        var place = Scroll().Offset.Y;
+        Assert.True( place > 200 );
+        for ( var visit = 0; visit < 2; visit ++ )
+        {
+            ShowChapter( studio, "second.xhtml" );
+            Assert.Equal( Scroll().ScrollBarMaximum.Y, Scroll().Offset.Y, 1d );
+            ShowChapter( studio, "book.xhtml" );
+            Assert.Equal( place, Scroll().Offset.Y, 1d );
+        }
+
+        ShowChapter( studio, "second.xhtml" );
+        MoveTo( Scroll().Offset.Y - 200 );
+        Assert.Equal( "book.xhtml", studio.State.ReadingResources[ BookSide.Revision ] );
+        CloseFollowingBook( studio );
+        return;
+
+        ScrollViewer Scroll() => WholeBookScroll( studio, view );
+
+        void MoveTo( double offset )
+        {
+            Scroll().Offset = Scroll().Offset.WithY( Math.Round( offset ) );
+            Settle( studio );
+        }
+    }
+
+    private static ScrollViewer WholeBookScroll( StudioWindow studio, string view )
+    {
+        var pane = studio.Views[ BookSide.Revision ];
+        return ( view == "view-code" ? pane.CodeScroll : pane.DesignScroll )!;
+    }
+
+    private StudioWindow OpenLongChapters( int last = 60 )
+    {
+        var studio = OpenTwoChapterRevision( LongChapter( "first" ), LongChapter( "second", last ) );
         ResizeStudio( studio, 1440 );
         studio.State.Scope = BookViewScope.CurrentHtml;
         ShowChapter( studio, "book.xhtml" );
         return studio;
     }
 
-    private static string LongChapter( string name ) => Chapter( Paragraphs( name, 1, 60 ) ).Replace( "</p>", "</p>\n", StringComparison.Ordinal );
+    private static string LongChapter( string name, int paragraphs = 60 ) => Chapter( Paragraphs( name, 1, paragraphs ) ).Replace( "</p>", "</p>\n", StringComparison.Ordinal );
 
     private static void ShowChapter( StudioWindow studio, string path )
     {

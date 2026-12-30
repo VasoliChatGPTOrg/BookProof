@@ -163,11 +163,21 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     private void CaptureDesignReading( BookSide side )
     {
-        if ( host is { Rendering: false, Restoring.Suppressed: false } && ReadDesignViewport( side ) is { } reading )
+        if ( host is not { Rendering: false, Restoring.Suppressed: false } || ReadDesignViewport( side ) is not { } reading )
+            return;
+        var last = State.DesignReadingResources.GetValueOrDefault( side );
+        if ( last is null || !Views[ side ].TryGetDesignBlock( ( last, 0 ), out var opening ) || !StandsAboveLastChapter( reading, last, Views[ side ].DesignScroll!, opening ) )
         {
             PublishReading( reading, EditorView.Design );
         }
     }
+
+    /// <summary>
+    /// Whether the whole book stands at its end because the chapter that is read is too short to come to the top. The chapter above it is on the screen as well, but the reader has not gone
+    /// there, so it keeps its own place (#709).
+    /// </summary>
+    private static bool StandsAboveLastChapter( ReadingPosition reading, string last, ScrollViewer scroll, Control opening ) =>
+        reading.Location.Path != last && scroll.Offset.Y >= scroll.ScrollBarMaximum.Y - 1 && opening.TranslatePoint( default, scroll ) is { Y: > 0 };
 
     public ReadingPosition? ReadDesignViewport( BookSide side )
     {
@@ -178,7 +188,10 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     private void CaptureCodeReading( BookSide side )
     {
-        if ( host is { Rendering: false, Restoring.Suppressed: false } && ReadCodeViewport( side ) is { } reading )
+        if ( host is not { Rendering: false, Restoring.Suppressed: false } || ReadCodeViewport( side ) is not { } reading )
+            return;
+        var last = State.CodeReadingResources.GetValueOrDefault( side );
+        if ( last is null || Views[ side ].CodeScroll is not { } scroll || !Views[ side ].Editors.TryGetValue( last, out var opening ) || !StandsAboveLastChapter( reading, last, scroll, opening ) )
         {
             PublishReading( reading, EditorView.Code );
         }

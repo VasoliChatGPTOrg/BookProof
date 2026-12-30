@@ -38,6 +38,25 @@ public static class DocumentViewport
         return true;
     }
 
+    /// <summary>
+    /// Brings a document that the reader has chosen to the screen, at the place where it was read last or at its beginning (#709). The whole book shows the chapter that was read last, which
+    /// may be another one; a single chapter is the active one already.
+    /// </summary>
+    public static void Choose( WorkspaceState state, BookSide side, Book book, string path )
+    {
+        if ( state.ScopeFor( side, book ) != BookViewScope.EntireEpub )
+            return;
+        var view = state.ViewFor( side, path );
+        view.Reading ??= new( view.Position ?? new DocumentLocation( side, path )
+        {
+            BlockIndex = 0
+        } );
+        foreach ( var resources in new[] { state.ReadingResources, state.CodeReadingResources, state.DesignReadingResources } )
+        {
+            resources[ side ] = path;
+        }
+    }
+
     /// <summary>Returns whether the active renderer moved enough to navigate a linked pane.</summary>
     public static bool Store( WorkspaceState state, ReadingPosition reading, EditorView renderer, bool active )
     {

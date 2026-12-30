@@ -133,10 +133,10 @@ public sealed class DocumentTabController( IDocumentTabHost host )
                 return;
             if ( DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
                 return;
-            if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
+            if ( location.Side == State.ActiveSide && location.Path == State.ActivePath || Session.BookFor( location.Side ) is not { } book )
                 return;
-            host.ActivateBookSource( location.Side, location.Path );
-            await host.RefreshAfterStructureChangeAsync();
+            Show( book, location );
+            await host.RefreshAfterDraftEditAsync();
         } );
         root.AddHandler( InputElement.KeyDownEvent,
             ( _, e ) => Events.Start( async () =>
@@ -292,11 +292,18 @@ public sealed class DocumentTabController( IDocumentTabHost host )
     {
         if ( !CanChangeTabs || Session.BookFor( location.Side ) is not { } book || !WorkspaceState.IsTextResource( book, location.Path ) )
             return;
-        host.PrepareMove();
-        host.ActivateBookSource( location.Side, location.Path );
+        Show( book, location );
         State.OpenDocumentPathsFor( location.Side, book );
         host.RestoreDocumentFocus();
         await host.RefreshAfterDraftEditAsync();
+    }
+
+    /// <summary>Makes the document of a tab the active one. Its place is chosen after the place that the reader leaves has been captured.</summary>
+    private void Show( Book book, DocumentLocation location )
+    {
+        host.PrepareMove();
+        host.ActivateBookSource( location.Side, location.Path );
+        DocumentViewport.Choose( State, location.Side, book, location.Path );
     }
 
     private void AttachDocumentTabOrdering( TabItem tab, DocumentLocation location )
