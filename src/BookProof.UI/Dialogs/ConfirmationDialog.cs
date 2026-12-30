@@ -21,8 +21,11 @@ public sealed class ConfirmationDialog : DialogView
         Classes.Add( style );
         var cancel = ChoiceButton( ( ControlsText.Cancel, ConfirmationChoice.Cancel ) );
         cancel.IsCancel = true;
+        // V18 (#709) marks the action the prompt is about. Enter does not choose it by itself, because some of these actions remove something.
+        var asked = ChoiceButton( primary );
+        asked.Classes.Add( StudioClasses.Primary );
         // The shell's order: an alternative first, then Cancel, then the action the prompt is about.
-        Button[] choices = secondary is { } alternative ? [ ChoiceButton( alternative ), cancel, ChoiceButton( primary ) ] : [ cancel, ChoiceButton( primary ) ];
+        Button[] choices = secondary is { } alternative ? [ ChoiceButton( alternative ), cancel, asked ] : [ cancel, asked ];
         Content = ChoiceForm( [ WrappedText( message ) ], null, choices );
     }
 
