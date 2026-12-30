@@ -75,6 +75,8 @@ public sealed partial class ShellChecks
     // paragraph ran under its choice in Tamil, Ancient Greek, Pali, Avestan and Old Church Slavonic, and long labels left the value
     // beside them no room at all in Modern Greek, Armenian and Old Church Slavonic. The caption of the button for paragraph
     // formatting was cut in Portuguese, Turkish and Ecclesiastical Latin, and long single words broke before their last letter in Pali.
+    // #709, "unclipped localized labels": a text beside a label is whole too, where a quarter of the row was enough before, and so is a
+    // computed font size with decimals. An editor, which offers the rest itself, still has at least that quarter.
     [ AvaloniaTheory( DisplayName = "The Inspector shows a long label and the value or editor beside it without one covering the other" ) ]
     [ InlineData( "Tamil", "ta" ) ]
     [ InlineData( "Avestan", "ae" ) ]
@@ -106,8 +108,13 @@ public sealed partial class ShellChecks
             row => Assert.All( row.Children,
                 part => Assert.True( part.Bounds.Width > 0 && part.Bounds is { X: >= 0 } bounds && bounds.Right <= row.Bounds.Width + 1 ) ) );
         Assert.All( rows,
-            row => Assert.True( row.Children[ 1 ].Bounds.Width >= Math.Min( WholeWidth( row.Children[ 1 ] ), row.Bounds.Width / 4 ),
+            row => Assert.True( row.Children[ 1 ].Bounds.Width >= Math.Min( WholeWidth( row.Children[ 1 ] ), row.Children[ 1 ] is TextBlock ? row.Bounds.Width : row.Bounds.Width / 4 ),
                 AutomationProperties.GetName( row.Children[ 1 ] ) ) );
+        var size = Find<ComboBox>( translated, "StudioInspectorFontSize" );
+        size.ItemsSource = new[] { "10.6667px" };
+        size.SelectedIndex = 0;
+        translated.UpdateLayout();
+        Assert.All( size.GetVisualDescendants().OfType<TextBlock>(), text => Assert.DoesNotContain( text.TextLayout.TextLines, line => line.HasCollapsed ) );
         Assert.All( rows.Select( row => row.Children[ 0 ] ).OfType<TextBlock>().Where( label => !label.Text!.Contains( ' ' ) ),
             label => Assert.True( label.TextLayout.TextLines.Count is 1, label.Text ) );
         var captions = fields.Children
@@ -129,6 +136,36 @@ public sealed partial class ShellChecks
             return control.DesiredSize.Width;
         }
     } );
+
+    // #709, "unclipped localized labels", and #521: the field for the style of a paragraph is narrow and cut "Основной текст", and the settings of the printer cut their value
+    // in English too. The list of the choice shows it whole, and the pointer over the field should do as well.
+    [ AvaloniaFact( DisplayName = "The pointer over a choice that cuts its value shows the whole value" ) ]
+    public void CutChoiceShowsItsValue()
+    {
+        var ( studio, _ ) = StudioWithRevisionDraft();
+        var choice = Find<ComboBox>( studio, "StudioInspectorFontFamily" );
+        choice.BringIntoView();
+        Assert.Null( TipFor( "short" ) );
+        const string family = "A family of fonts whose name is much longer than the field";
+        Assert.Equal( family, TipFor( family ) );
+        Assert.Null( TipFor( "short" ) );
+
+        ToolTip.SetTip( choice, "help" );
+        Assert.Equal( "help", TipFor( family ) );
+        studio.CloseTestSession();
+        return;
+
+        string? TipFor( string value )
+        {
+            choice.ItemsSource = new[] { value };
+            choice.SelectedIndex = 0;
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            studio.MouseMove( default );
+            studio.MouseMove( choice.TranslatePoint( choice.Bounds.WithX( 0 ).WithY( 0 ).Center, studio )!.Value );
+            return ToolTip.GetTip( choice )?.ToString();
+        }
+    }
 
     // #521, "Treat translation quality as functional correctness", and "inaccessible controls in long translations": a group of the
     // ribbon has only its caption as a name, and a collapsed one is a button with it. Two groups of one tab that share a caption

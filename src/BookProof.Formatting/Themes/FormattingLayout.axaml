@@ -156,14 +156,17 @@
   <Style Selector="ComboBox.studio-font-family-choice">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FontFamilyChoice.Width}" />
   </Style>
-  <!-- In the Inspector the family choice takes the width the size choice leaves. -->
-  <Style Selector="Grid.studio-inspector-font ComboBox.studio-font-family-choice">
-    <Setter Property="Width" Value="NaN" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-  </Style>
   <Style Selector="ComboBox.studio-font-size-choice">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.FontSizeChoice.Width}" />
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.FontSizeChoice.Width}" />
+  </Style>
+  <!-- In the Inspector the size choice is as wide as its size, such as 10.6667px, and the family choice takes the rest. -->
+  <Style Selector="Grid.studio-inspector-font ComboBox.studio-font-size-choice">
+    <Setter Property="Width" Value="NaN" />
+  </Style>
+  <Style Selector="Grid.studio-inspector-font ComboBox.studio-font-family-choice">
+    <Setter Property="Width" Value="NaN" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
   </Style>
   <Style Selector="Window.studio-paragraph-formatting-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.ParagraphFormattingDialog.Width}" />

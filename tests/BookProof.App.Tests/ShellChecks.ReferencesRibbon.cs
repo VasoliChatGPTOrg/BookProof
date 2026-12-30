@@ -328,7 +328,13 @@ public sealed partial class ShellChecks
 
         Grid Header( string region ) => Find<Grid>( studio, $"Studio{region}DockHeader" );
 
-        string Title( string region ) => Header( region ).GetVisualDescendants().OfType<TextBlock>().First().Text!;
+        // #709, "unclipped localized labels": a narrow panel cuts a long name, which its tip states.
+        string Title( string region )
+        {
+            var title = Header( region ).GetVisualDescendants().OfType<TextBlock>().First();
+            Assert.Equal( title.Text, ToolTip.GetTip( title ) );
+            return title.Text!;
+        }
 
         Control Action( string region, string name ) => Header( region ).GetVisualDescendants().OfType<Control>().Single( action => AutomationProperties.GetName( action ) == name );
 

@@ -39,7 +39,8 @@ public abstract partial class GuiSuite
     /// <summary>Checks that there are labels and that each shows its whole text, wrapped where it is wider than the panel.</summary>
     private protected static void CheckNotCutOff( IReadOnlyCollection<TextBlock> labels, string message )
     {
-        var cut = labels.Where( label => label.TextLayout.WidthIncludingTrailingWhitespace > label.Bounds.Width + 0.5 ).Select( label => label.Text ).ToList();
+        // #689: the drawn text counts. The space at which a label wraps is not drawn and may stand past the edge, as in a German print field.
+        var cut = labels.Where( label => label.TextLayout.Width > label.Bounds.Width + 0.5 ).Select( label => label.Text ).ToList();
         Assert.True( labels.Count > 0 && cut.Count == 0, message + ": " + string.Join( " | ", cut ) );
     }
 

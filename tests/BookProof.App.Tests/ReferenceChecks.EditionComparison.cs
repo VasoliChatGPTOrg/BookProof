@@ -369,6 +369,30 @@ public sealed partial class ReferenceChecks
         } );
     }
 
+    // #709, "No clipped controls or unreachable commands", and #521, "Avoid clipping, overlapping or inaccessible controls in long translations": in German the fields
+    // beside the results were higher than the dialog, which cut the button that shows the chosen place in half and could not scroll to it.
+    [ AvaloniaFact( DisplayName = "The dialog that compares editions shows every command or scrolls to it in a language with long texts" ) ]
+    public void EditionComparisonReachesEveryCommand()
+    {
+        var studio = OpenEditionComparison();
+        var workbench = OfferedComparison( studio );
+        InEachLanguage( [ "en", "de" ],
+            _ =>
+        {
+            var dialog = new DialogViewWindow( new EditionComparisonDialog( UiText.EditionComparisonTitle, workbench ) );
+            ShowSearched( studio, dialog, "EditionComparisonLocator", "A21", "EditionComparisonCompare", () => ViewOf<EditionComparisonDialog>( dialog ).Comparing );
+            dialog.UpdateLayout();
+            Assert.Empty( GuiCaptureReport.Faults( dialog ) );
+            var show = Find<Button>( dialog, "EditionComparisonShow" );
+            show.BringIntoView();
+            dialog.UpdateLayout();
+            var fields = show.FindAncestorOfType<ScrollViewer>()!;
+            Assert.InRange( show.TranslatePoint( new( 0, show.Bounds.Height ), fields )!.Value.Y, 0, fields.Bounds.Height );
+            dialog.Close();
+        } );
+        studio.CloseTestSession();
+    }
+
     // Shared by the source coordinate (#607), reference locator (#608) and edition comparison (#609) dialog captures: one owner for
     // opening a prepared dialog in each application theme, settling its layout and recording it, required by the duplicate-code gate
     // (scripts/check_clones.py).

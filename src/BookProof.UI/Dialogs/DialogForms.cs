@@ -158,13 +158,19 @@ public sealed class DialogForms( Action<object?> close, NameScope? names = null 
 
     /// <summary>
     /// Panes side by side, each under its heading; <paramref name="columns"/> names the layout metric of the column widths
-    /// and <paramref name="style"/> the class that spaces them.
+    /// and <paramref name="style"/> the class that spaces them. A list scrolls by itself, and a pane of fields does here: in a language with
+    /// long texts it can be higher than the dialog leaves it beside the list (#521).
     /// </summary>
     public static Grid HeadedPanes( string columns, string style, params ( string Heading, Control Pane )[] panes )
     {
-        var grid = new DialogPanes( columns, StackedPanes.ListsThenFields, [ .. panes.Select( pane => ( ( Control? ) Text( pane.Heading, StudioClasses.Strong ), pane.Pane ) ) ] );
+        var grid = new DialogPanes( columns, StackedPanes.ListsThenFields, [ .. panes.Select( pane => ( ( Control? ) Text( pane.Heading, StudioClasses.Strong ), Scrolled( pane.Pane ) ) ) ] );
         grid.Classes.Add( style );
         return grid;
+
+        static Control Scrolled( Control pane ) => pane is not StackPanel fields ? pane : new DialogScroll
+        {
+            Content = fields
+        };
     }
 
     /// <summary>A named button that runs <paramref name="action"/> inside the dialog.</summary>

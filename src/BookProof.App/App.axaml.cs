@@ -32,6 +32,7 @@ public partial class App : Application
         Styles.Add( new StudioStates() );
         FluentAccent.Follow( this );
         RowMenus.FollowHeldRows();
+        CutChoices.ShowWhole();
         RemovedViewboxes.ReleaseStyles();
     }
 

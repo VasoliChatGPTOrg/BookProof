@@ -109,7 +109,9 @@ public sealed partial class DockTools<TWindow> where TWindow : ContentControl, I
             if ( id is null )
                 return;
             icon.Content = Glyph( ToolIcon( id ) );
+            // A narrow panel cuts its name.
             title.Text = host.ToolTitle( id );
+            ToolTip.SetTip( title, title.Text );
             pin.IsChecked = Layout!.IsPinned( id );
         }
     }

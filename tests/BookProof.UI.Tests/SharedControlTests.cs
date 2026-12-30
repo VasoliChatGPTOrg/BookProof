@@ -129,6 +129,46 @@ public sealed class SharedControlTests
         window.Close();
     }
 
+    // #521, "Avoid clipping, overlapping or inaccessible controls in long translations", and #709, "unclipped localized labels": beside a label of one long word a value of
+    // the Inspector lost its end, "Inherited" in Russian among them, although the panel had a line to spare. A list of fonts is longer than any row, so it is still cut.
+    [ AvaloniaFact( DisplayName = "The row of a property wraps its label and then moves a text under it before it cuts the text" ) ]
+    public void PropertyRowKeepsItsTextWhole()
+    {
+        const string label = "Space before the paragraph";
+        const string word = "paragraph";
+        const string value = "Inherited";
+        var text = StudioControls.TextWidth( value );
+        Assert.Equal( ( false, 1 ), Placed( StudioControls.TextWidth( label ) + text ) );
+        Assert.False( Placed( StudioControls.TextWidth( word ) + text ).Under );
+        Assert.True( Placed( StudioControls.TextWidth( word ) + text - 1 ).Under );
+        Assert.True( Placed( text ).Under );
+        Assert.False( Placed( text - 1, whole: false ).Under );
+        return;
+
+        ( bool Under, int Lines ) Placed( double width, bool whole = true )
+        {
+            TextBlock shown = new()
+            {
+                Text = value
+            };
+            var field = ( Border ) StudioControls.InspectorField( label, shown );
+            field.Width = width;
+            Window window = new()
+            {
+                Content = field
+            };
+            window.Show();
+            var caption = field.GetVisualDescendants().OfType<TextBlock>().First();
+            var under = shown.Bounds.Y >= caption.Bounds.Bottom;
+            Assert.Equal( whole, shown.Bounds.Width >= text );
+            // The layout rounds places to whole pixels.
+            Assert.InRange( shown.Bounds.Right, width - 1, width + 1 );
+            Assert.True( caption.Bounds.Width > 0 && ( under || caption.Bounds.Right <= shown.Bounds.X ) );
+            window.Close();
+            return ( under, caption.TextLayout.TextLines.Count );
+        }
+    }
+
     // #709, "keyboard-only operation": Avalonia runs a split button when Enter or Space is released. Enter that opens a folded ribbon group, or closes a dialog above
     // the button, is pressed elsewhere and released on it, which ran the command: opening the automation rules by keyboard also opened their dialog.
     [ AvaloniaTheory( DisplayName = "A split button runs its command for a key pressed on it and not for one that was pressed elsewhere" ) ]

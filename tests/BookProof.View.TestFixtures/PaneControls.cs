@@ -17,7 +17,8 @@ public class PaneControls( Func<string, Control?> find, string name, Func<Task> 
 
     public bool Enabled( string button ) => Find<Button>( button ).IsEnabled;
 
-    public string[] Rows( string list ) => [ .. Find<ListBox>( list ).Items.Select( item => item!.ToString()! ) ];
+    /// <summary>The rows as a reader sees them, without the marks that keep a text apart from an interface of the other direction (#521).</summary>
+    public string[] Rows( string list ) => [ .. Find<ListBox>( list ).Items.Select( item => item!.ToString()!.Replace( "\u2068", "" ).Replace( "\u2069", "" ) ) ];
 
     public string? Chosen( string list ) => Find<ListBox>( list ).SelectedItem?.ToString();
 

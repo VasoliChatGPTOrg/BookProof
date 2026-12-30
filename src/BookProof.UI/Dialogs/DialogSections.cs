@@ -4,11 +4,9 @@ namespace Vipl.BookProof.UI.Dialogs;
 /// The heading and the body of a dialog above its actions (#573). The body takes the room that the heading leaves, and a list or a preview in it
 /// scrolls by itself. On a small screen the heading can leave too little. Heading and body then scroll together, and the body keeps a usable height.
 /// </summary>
-public sealed partial class DialogSections : ScrollViewer
+public sealed partial class DialogSections : DialogScroll
 {
     private readonly Sections _sections;
-
-    protected override Type StyleKeyOverride => typeof( ScrollViewer );
 
     /// <summary>The least height of a body that fills whatever height it gets, from the layout metrics.</summary>
     [ StyledProperty ]
@@ -23,14 +21,7 @@ public sealed partial class DialogSections : ScrollViewer
     protected override Size MeasureOverride( Size availableSize )
     {
         ( _sections.Room, _sections.BodyMinHeight ) = ( availableSize.Height, BodyMinHeight );
-        var size = base.MeasureOverride( availableSize );
-        // Sections that fit may draw up to the actions, as they do without a scrolling area.
-        if ( Presenter is { } presenter )
-        {
-            presenter.ClipToBounds = _sections.DesiredSize.Height > availableSize.Height;
-        }
-
-        return size;
+        return base.MeasureOverride( availableSize );
     }
 
     private sealed class Sections : Panel

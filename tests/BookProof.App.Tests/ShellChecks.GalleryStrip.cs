@@ -1,4 +1,3 @@
-using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
