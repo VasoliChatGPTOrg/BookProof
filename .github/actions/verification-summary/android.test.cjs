@@ -12,6 +12,22 @@ const commands = {
   adb: String.raw`#!/usr/bin/env bash
 case "$*" in
   'devices') printf 'List of devices attached\n' ;;
+  'get-state')
+    if [[ $BOOKPROOF_SMOKE_TEST == 'device-unauthorized' ]]; then
+      printf 'error: device unauthorized.\n' >&2
+      exit 1
+    fi
+    printf '%s\n' "$ANDROID_SERIAL" >"$TMPDIR/evidence/serial"
+    printf 'device\r\n' ;;
+  'shell cmd package list packages --user 0 org.bookproof.app')
+    [[ $BOOKPROOF_SMOKE_TEST != 'device-offline' ]] || { printf 'adb: device offline\n' >&2; exit 1; }
+    printf 'package:org.bookproof.app.other\r\n'
+    [[ $BOOKPROOF_SMOKE_TEST != 'device-in-use' ]] || printf 'package:org.bookproof.app\r\n' ;;
+  'shell input keyevent KEYCODE_WAKEUP') touch "$TMPDIR/sim-dialog" ;;
+  'shell getprop ro.product.manufacturer') printf 'Fairphone\r\n' ;;
+  'shell getprop ro.product.model') printf 'FP5\r\n' ;;
+  'shell getprop ro.build.display.id') printf 'FP5.TT4S\r\n' ;;
+  'uninstall org.bookproof.app') printf 'Success\n'; echo uninstalled >>"$TMPDIR/evidence/uninstalled" ;;
   'shell getprop sys.boot_completed')
     if [[ $BOOKPROOF_SMOKE_TEST != 'emulator-exited' ]]; then
       printf '1\r\n'
@@ -103,7 +119,7 @@ case "$*" in
     printf '    mDrawState=HAS_DRAWN\n' ;;
   'logcat -d --pid=42')
     report() { printf 'I mono-stdout: BookProof smoke %s\n' "$@"; }
-    taps=$(cat "$TMPDIR/taps" 2>/dev/null | wc -l)
+    taps=$(cat "$TMPDIR/taps" "$TMPDIR/person" 2>/dev/null | wc -l)
     case $(cat "$TMPDIR/check" 2>/dev/null) in
       files)
         report 'asks: save'
@@ -142,6 +158,7 @@ case "$*" in
       printf '\211PNG\r\n\032\nscreenshot fixture';
     fi ;;
   'logcat -d -t 600') printf 'application logs\n' ;;
+  'logcat -d -t 2000') printf 'I another.application: private\nI org.bookproof.app: started\n' ;;
 esac
 `,
   avdmanager: String.raw`#!/usr/bin/env bash
@@ -163,7 +180,10 @@ fi
   // The package itself is checked in mobile-package.test.cjs.
   node: '#!/usr/bin/env bash\n[[ $BOOKPROOF_SMOKE_TEST != refused-package ]] || { echo "The application has no icon" >&2; exit 1; }\n',
   sdkmanager: '#!/usr/bin/env bash\necho "$*"\n',
-  sleep: '#!/usr/bin/env bash\nexit 0\n'
+  // While the check waits, the owner of a real device answers its question.
+  sleep: String.raw`#!/usr/bin/env bash
+if [[ $BOOKPROOF_SMOKE_TEST == device && -f $TMPDIR/check ]]; then echo answer >>"$TMPDIR/person"; fi
+`
 };
 
 function smoke(t, scenario, settings = {}) {
@@ -185,6 +205,7 @@ function smoke(t, scenario, settings = {}) {
   return {
     status: result.status, error: result.stderr, report: result.stdout,
     taps: () => readFileSync(join(root, 'taps'), 'utf8').trim().split('\n'),
+    tapped: () => existsSync(join(root, 'taps')),
     has: name => existsSync(join(output, name)),
     read: name => readFileSync(join(output, name), 'latin1')
   };
@@ -261,6 +282,36 @@ test('Android runs on a named image with 16 KB pages', t => {
     assert.ok(!other.has('install.log'));
   }
 });
+
+// #707, "The workflow of #575 runs on a real arm64 Android phone or tablet: open, edit, export, the file pickers of the system, restart". The phone belongs to a person:
+// the check starts no emulator, taps on nothing, keeps no picture of the files that a picker lists and no log of other applications, and removes what it installed.
+test('Android runs the workflow on a connected phone whose owner answers the pickers', t => {
+  const {status, error, report, has, read, tapped} = smoke(t, 'device', {BOOKPROOF_ANDROID_DEVICE: 'R5CT1234', BOOKPROOF_TEST_API: '34', BOOKPROOF_TEST_RELEASE: '14'});
+  assert.equal(status, 0, error);
+  assert.equal(read('serial').trim(), 'R5CT1234');
+  for (const file of ['sdk.log', 'avd.log', 'emulator.log', 'broadcasts.log']) assert.ok(!has(file), file);
+  assert.equal(report.match(/^>>> On the device: /gm).length, 3);
+  assert.ok(!tapped());
+  for (const picture of [1, 2, 3]) assert.ok(!has(`files-picker-${picture}.png`));
+  assert.equal(read('logcat.txt'), 'I org.bookproof.app: started\n');
+  assert.equal(read('uninstalled').trim(), 'uninstalled');
+  assert.match(read('device.txt'), /Build: FP5\.TT4S\nSystem: Android 14 on Fairphone FP5, API 34/);
+  assert.match(report, /^PASS Android 14 on Fairphone FP5 startup and document workflow/m);
+});
+
+// #707. An installation holds the work of the owner, so the check neither replaces nor removes it.
+for (const [scenario, message] of [
+  ['device-unauthorized', 'No phone or tablet R5CT1234 is ready'],
+  ['device-offline', 'Could not verify whether BookProof is installed'],
+  ['device-in-use', 'BookProof is already installed']
+]) {
+  test('Android leaves a phone alone: ' + scenario, t => {
+    const {status, error, has} = smoke(t, scenario, {BOOKPROOF_ANDROID_DEVICE: 'R5CT1234'});
+    assert.notEqual(status, 0);
+    assert.ok(error.includes(message), error);
+    for (const file of ['install.log', 'uninstalled', 'emulator.log']) assert.ok(!has(file), file);
+  });
+}
 
 // #575. Preserve diagnostics and reject incomplete evidence at each startup stage.
 for (const [scenario, message, file, detail] of [

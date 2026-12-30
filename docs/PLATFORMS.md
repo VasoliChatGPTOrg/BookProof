@@ -324,7 +324,27 @@ Android 12+ device; there is no build of its own for a manufacturer.
 | Huawei EMUI and HarmonyOS releases that still run an APK | Untested, no device |
 | HarmonyOS NEXT and OpenHarmony | The APK does not run there. A native port is blocked (#571); the browser build is untested there |
 
-A result for a device belongs in #575 with its model, system version and build number.
+A result for a device belongs in #707 with its model, system version and build number.
+
+#### The same check on a connected phone or tablet (#707)
+
+`BOOKPROOF_ANDROID_DEVICE` names a connected device, and `smoke_android.sh` runs the workflow of the emulator there: start, edit, export,
+file pickers and restart. It needs Bash and the platform tools of the Android SDK, and on macOS also GNU coreutils.
+
+1. On the device, turn on **Developer options** and **USB debugging**, connect it and allow the computer. Xiaomi, Oppo and Vivo also ask
+   for **Install via USB**.
+2. `adb devices` prints the name of the device.
+3. Run the check with that name and the signed APK of a build:
+
+   ```bash
+   BOOKPROOF_ANDROID_DEVICE=<name> scripts/smoke_android.sh BookProof.apk device-report
+   ```
+
+4. Keep the device unlocked. Three times the check asks for a tap in a file picker: save the project, save the EPUB, open that EPUB.
+
+The check refuses a device on which BookProof is already installed, because it would change the work there, and removes the application at
+the end. The two saved files stay in the folder that was chosen. The report names the manufacturer, model, system and build. It has no
+picture of the pickers and no log of other applications. No device has run it yet; its steps are tested with simulated commands.
 
 ### The published browser site on 23 December 2026 (#399)
 

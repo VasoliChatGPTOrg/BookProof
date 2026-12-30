@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run the packaged Android app on the minimum supported AOSP image, or on the image that BOOKPROOF_ANDROID_IMAGE names.
+# #707. BOOKPROOF_ANDROID_DEVICE runs it on a connected phone or tablet instead, whose owner answers the file pickers.
 set -euo pipefail
 
 if [[ $# != 2 ]]; then
@@ -11,6 +12,7 @@ apk=$1
 output=$2
 package=org.bookproof.app
 image=${BOOKPROOF_ANDROID_IMAGE:-system-images;android-31;default;x86_64}
+device=${BOOKPROOF_ANDROID_DEVICE:-}
 avd=bookproof-smoke
 hardware_profile=pixel
 port=5554
@@ -23,60 +25,94 @@ if [[ ! $workflow_checks =~ ^[1-9][0-9]{0,2}$ ]] || (( workflow_checks > 180 ));
     echo 'BOOKPROOF_ANDROID_WORKFLOW_CHECKS must be a number from 1 to 180.' >&2
     exit 2
 fi
-export ANDROID_SERIAL="emulator-$port"
+export ANDROID_SERIAL=${device:-emulator-$port}
 if [[ -n ${ANDROID_HOME:-} ]]; then
     build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -n 1)
     export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$build_tools:$PATH"
 fi
 
 mkdir -p "$output"
-sdkmanager 'platform-tools' 'emulator' "$image" >"$output/sdk.log" 2>&1
-if adb devices | grep -E "^$ANDROID_SERIAL[[:space:]]" >/dev/null; then
-    printf 'A device is already using %s.\n' "$ANDROID_SERIAL" >&2
-    exit 1
-fi
 
-ANDROID_AVD_HOME=$(mktemp -d)
-export ANDROID_AVD_HOME
-trap 'rm -rf -- "$ANDROID_AVD_HOME"' EXIT
-
-# Select a hardware profile explicitly so provisioning needs no interactive input.
-avdmanager create avd --name "$avd" --package "$image" --device "$hardware_profile" \
-    --path "$ANDROID_AVD_HOME/$avd.avd" </dev/null >"$output/avd.log" 2>&1
-emulator -list-avds >"$output/avd-list.log" 2>&1
-if ! grep -Fxq "$avd" "$output/avd-list.log"; then
-    printf 'The emulator cannot find %s. See avd.log and avd-list.log.\n' "$avd" >&2
-    exit 1
-fi
-# #518. The Google images killed BookProof behind DocumentsUI with 2560 and 4096 MB (52107945868).
-# #708. BOOKPROOF_ANDROID_MEMORY names a smaller size, to see whether the application stays behind the file picker.
-memory=()
-if [[ -n ${BOOKPROOF_ANDROID_MEMORY:-} ]]; then
-    memory=(-memory "$BOOKPROOF_ANDROID_MEMORY")
-elif [[ $image == *ps16k* ]]; then
-    memory=(-memory 6144)
-fi
-emulator -avd "$avd" "${memory[@]}" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$output/emulator.log" 2>&1 &
-emulator_pid=$!
-
-cleanup() {
-    timeout 5 adb shell cat /proc/meminfo >"$output/meminfo.txt" 2>/dev/null || true
-    timeout 20 adb logcat -d -t 600 >"$output/logcat.txt" 2>&1 || true
-    timeout 20 adb emu kill >>"$output/emulator.log" 2>&1 || true
-    kill -TERM "$emulator_pid" 2>/dev/null || true
-    wait "$emulator_pid" 2>/dev/null || true
-    rm -rf -- "$ANDROID_AVD_HOME"
-}
-trap cleanup EXIT
-
-deadline=$((SECONDS + boot_timeout))
-until [[ $(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r') == 1 ]]; do
-    if (( SECONDS >= deadline )) || ! kill -0 "$emulator_pid" 2>/dev/null; then
-        printf 'The Android emulator did not boot. See emulator.log.\n' >&2
+start_emulator() {
+    sdkmanager 'platform-tools' 'emulator' "$image" >"$output/sdk.log" 2>&1
+    if adb devices | grep -E "^$ANDROID_SERIAL[[:space:]]" >/dev/null; then
+        printf 'A device is already using %s.\n' "$ANDROID_SERIAL" >&2
         exit 1
     fi
-    sleep 1
-done
+
+    ANDROID_AVD_HOME=$(mktemp -d)
+    export ANDROID_AVD_HOME
+    trap 'rm -rf -- "$ANDROID_AVD_HOME"' EXIT
+
+    # Select a hardware profile explicitly so provisioning needs no interactive input.
+    avdmanager create avd --name "$avd" --package "$image" --device "$hardware_profile" \
+        --path "$ANDROID_AVD_HOME/$avd.avd" </dev/null >"$output/avd.log" 2>&1
+    emulator -list-avds >"$output/avd-list.log" 2>&1
+    if ! grep -Fxq "$avd" "$output/avd-list.log"; then
+        printf 'The emulator cannot find %s. See avd.log and avd-list.log.\n' "$avd" >&2
+        exit 1
+    fi
+    # #518. The Google images killed BookProof behind DocumentsUI with 2560 and 4096 MB (52107945868).
+    # #708. BOOKPROOF_ANDROID_MEMORY names a smaller size, to see whether the application stays behind the file picker.
+    memory=()
+    if [[ -n ${BOOKPROOF_ANDROID_MEMORY:-} ]]; then
+        memory=(-memory "$BOOKPROOF_ANDROID_MEMORY")
+    elif [[ $image == *ps16k* ]]; then
+        memory=(-memory 6144)
+    fi
+    emulator -avd "$avd" "${memory[@]}" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$output/emulator.log" 2>&1 &
+    emulator_pid=$!
+
+    cleanup() {
+        timeout 5 adb shell cat /proc/meminfo >"$output/meminfo.txt" 2>/dev/null || true
+        timeout 20 adb logcat -d -t 600 >"$output/logcat.txt" 2>&1 || true
+        timeout 20 adb emu kill >>"$output/emulator.log" 2>&1 || true
+        kill -TERM "$emulator_pid" 2>/dev/null || true
+        wait "$emulator_pid" 2>/dev/null || true
+        rm -rf -- "$ANDROID_AVD_HOME"
+    }
+    trap cleanup EXIT
+
+    deadline=$((SECONDS + boot_timeout))
+    until [[ $(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r') == 1 ]]; do
+        if (( SECONDS >= deadline )) || ! kill -0 "$emulator_pid" 2>/dev/null; then
+            printf 'The Android emulator did not boot. See emulator.log.\n' >&2
+            exit 1
+        fi
+        sleep 1
+    done
+}
+
+# A phone holds the books and the work of a person. The check adds the application, removes it again and never replaces one that is there.
+use_device() {
+    if [[ $(timeout 20 adb get-state 2>"$output/device.log" | tr -d '\r') != device ]]; then
+        printf 'No phone or tablet %s is ready. Turn on USB debugging, connect it and allow this computer on its screen.\n' "$device" >&2
+        exit 1
+    fi
+    if ! timeout 20 adb shell cmd package list packages --user 0 "$package" >"$output/installed.txt" 2>&1; then
+        printf 'Could not verify whether BookProof is installed on %s. See installed.txt.\n' "$device" >&2
+        exit 1
+    fi
+    if grep -Eq "^package:$package[[:space:]]*$" "$output/installed.txt"; then
+        printf 'BookProof is already installed on %s. The check would change its work, so it does not run.\n' "$device" >&2
+        exit 1
+    fi
+
+    cleanup() {
+        # The rest of the log is about the other applications of the owner.
+        timeout 20 adb logcat -d -t 2000 2>&1 | grep -iF bookproof >"$output/logcat.txt" || true
+        timeout 60 adb uninstall "$package" >"$output/uninstall.log" 2>&1 || true
+    }
+    trap cleanup EXIT
+    adb shell input keyevent KEYCODE_WAKEUP
+    printf 'Unlock %s and leave it unlocked. The check says when you have to choose something on it.\n' "$device"
+}
+
+if [[ -n $device ]]; then
+    use_device
+else
+    start_emulator
+fi
 
 # Listing succeeds with an empty result when Play services are absent.
 if ! timeout 10 adb shell cmd package list packages --user 0 com.google.android.gms >"$output/play-services.txt" 2>&1; then
@@ -84,7 +120,7 @@ if ! timeout 10 adb shell cmd package list packages --user 0 com.google.android.
     exit 1
 fi
 # Only an AOSP image stands for a device without Google services (#399). The images with 16 KB pages exist with Google APIs (#518).
-if [[ $image == *';default;'* ]] && grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-services.txt"; then
+if [[ -z $device && $image == *';default;'* ]] && grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-services.txt"; then
     printf 'The emulator has Google Play services. Use the AOSP system image.\n' >&2
     exit 1
 fi
@@ -94,17 +130,21 @@ adb shell getprop ro.build.fingerprint >"$output/device.txt"
 IFS=';' read -r _ platform tag _ <<<"$image"
 expected_api=${platform#android-}
 api=$(adb shell getprop ro.build.version.sdk | tr -d '\r' || true)
-if [[ $api != "${expected_api%%.*}" ]]; then
+if [[ -z $device && $api != "${expected_api%%.*}" ]]; then
     printf 'The emulator runs API %s instead of %s.\n' "$api" "${expected_api%%.*}" >&2
     exit 1
 fi
 [[ $tag == default ]] && tag=AOSP
+if [[ -n $device ]]; then
+    tag="on $(adb shell getprop ro.product.manufacturer | tr -d '\r') $(adb shell getprop ro.product.model | tr -d '\r')"
+    printf 'Build: %s\n' "$(adb shell getprop ro.build.display.id | tr -d '\r')" >>"$output/device.txt"
+fi
 system="Android $(adb shell getprop ro.build.version.release | tr -d '\r') $tag"
 printf 'System: %s, API %s\n' "$system" "$api" >>"$output/device.txt"
 # #518, review 8002241713, point 3. An image for 16 KB pages that runs with 4 KB pages proves nothing.
 page_size=$(adb shell getconf PAGE_SIZE | tr -d '\r' || true)
 printf 'Page size: %s\n' "$page_size" >>"$output/device.txt"
-if [[ $image == *ps16k* && $page_size != 16384 ]]; then
+if [[ -z $device && $image == *ps16k* && $page_size != 16384 ]]; then
     printf 'The emulator has pages of %s bytes instead of 16384.\n' "$page_size" >&2
     exit 1
 fi
@@ -115,7 +155,8 @@ fi
 adb shell wm dismiss-keyguard
 # #575, run 2390. BOOT_COMPLETED and package broadcasts can still open the SIM dialog
 # after sys.boot_completed. Settle those broadcasts before starting the demo once.
-if ! timeout 90 adb shell am wait-for-broadcast-idle >"$output/broadcasts.log" 2>&1; then
+# A phone in use finished its start long ago and always has broadcasts.
+if [[ -z $device ]] && ! timeout 90 adb shell am wait-for-broadcast-idle >"$output/broadcasts.log" 2>&1; then
     printf 'Android startup broadcasts did not settle. See broadcasts.log.\n' >&2
     exit 1
 fi
@@ -231,6 +272,16 @@ run_check() { # <intent extra> <evidence name> <step>…
         asked=$(grep -c '^BookProof smoke asks: ' "$output/$name.txt" || true)
         if (( asked > answered )); then
             ask=$(grep '^BookProof smoke asks: ' "$output/$name.txt" | tail -n 1)
+            if [[ -n $device ]]; then
+                # The picker of a phone lists the files of its owner. Nothing taps on them and no picture of them is kept.
+                if [[ $ask == *'asks: save' ]]; then
+                    printf '>>> On the device: keep the suggested name and tap Save.\n'
+                else
+                    printf '>>> On the device: choose the EPUB that was saved a moment ago.\n'
+                fi
+                answered=$asked
+                continue
+            fi
             if [[ $ask == *'asks: save' ]]; then
                 tap_text 'text|content-desc' 'SAVE|Save' && answered=$asked
             else
@@ -307,10 +358,16 @@ verify_foreground restart-activities.txt
 screenshot="$output/workspace.png.partial"
 if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.log" ||
     ! cmp -s -n 8 "$screenshot" <(printf '\211PNG\r\n\032\n'); then
-    printf 'The emulator did not produce a PNG screenshot. See screenshot.log.\n' >&2
+    printf 'The device did not produce a PNG screenshot. See screenshot.log.\n' >&2
     exit 1
 fi
 mv -- "$screenshot" "$output/workspace.png"
 # #518. Google Play refuses a package for its content too. The check comes last, so its findings hide no evidence of the workflow.
-node "$(dirname "$0")/mobile-package.cjs" "$apk" "$output/package.json"
+# It says nothing about a device, and needs the build tools of the SDK.
+if [[ -z $device ]]; then
+    node "$(dirname "$0")/mobile-package.cjs" "$apk" "$output/package.json"
+fi
 printf 'PASS %s startup and document workflow (PID %s)\n' "$system" "$app_pid"
+if [[ -n $device ]]; then
+    printf 'BookProof is removed from the device. The project and the EPUB that you saved stay in the folder that you chose.\n'
+fi
