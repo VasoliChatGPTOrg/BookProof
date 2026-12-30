@@ -12,13 +12,18 @@ function timing(job) {
 
 // #703. These are runner seconds for cache actions, including misses and failed transfers.
 // The composition job is still running when it reports the completed batch save.
-function cacheCosts(jobs) {
-  const restore = new Set(['Restore previously inspected archives', "Restore this module's package and receipt",
-    'Restore scoped inspection and symbol index']);
-  const save = new Set(['Cache the tested package for later runs', 'Cache verified scoped analysis',
-    'Retain independently verified archives even after a partial run']);
+const caches = {
+  packages: {
+    restore: ['Restore previously inspected archives', "Restore this module's package and receipt"],
+    save: ['Cache the tested package for later runs', 'Retain independently verified archives even after a partial run']
+  },
+  semantic: {restore: ['Restore scoped inspection and symbol index'], save: ['Cache verified scoped analysis']}
+};
+
+function cacheCosts(jobs, groups = Object.values(caches)) {
   let untimed = 0;
-  function duration(names) {
+  function duration(action) {
+    const names = new Set(groups.flatMap(group => group[action]));
     let seconds;
     for (const job of jobs) {
       for (const step of job.steps ?? []) {
@@ -30,7 +35,7 @@ function cacheCosts(jobs) {
     }
     return seconds === undefined ? '—' : seconds + 's';
   }
-  return 'Cache restore ' + duration(restore) + ' · save ' + duration(save) +
+  return 'Cache restore ' + duration('restore') + ' · save ' + duration('save') +
     ' · runner time' + (untimed ? ' · ' + untimed + ' untimed' : '');
 }
 
@@ -130,4 +135,4 @@ module.exports = async ({github, context, core}, ids, results, registry, schedul
 
 };
 
-Object.assign(module.exports, {outcome, suffix, timing, verifiedOwners});
+Object.assign(module.exports, {cacheCosts, caches, outcome, suffix, timing, verifiedOwners});

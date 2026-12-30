@@ -300,6 +300,13 @@ This self-contained file includes preparation and worker jobs from one attempt.
 The report credits preparation only when verification and archive upload passed.
 A raw jobs page alone cannot identify the packages verified in preparation.
 
+The two worker cache rows measure runner time for package and semantic restore and save
+actions, including misses and failed transfers. Preparation and composition are outside these
+rows. An em dash means no timed step. A zero is a measured duration at Actions precision.
+The independent scan ratios count only successful source builds with a successful semantic
+restore step and one matching decision record for both tools. They exclude whole package and
+binary reuse. Raw jobs pages lack those decisions, so the report omits the ratios.
+
 To compare two retained batches, use the module evidence from an attempt that ran all
 workers as the baseline. Fetch both commits so the report can verify their module lists.
 

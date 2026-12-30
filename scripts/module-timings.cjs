@@ -6,7 +6,7 @@ const {createHash} = require('node:crypto');
 const {analyze} = require('../.github/actions/verification-summary/sarif.cjs');
 const {snapshot} = require('./module-plan.cjs');
 const {isDeepStrictEqual, parseArgs} = require('node:util');
-const {suffix, timing, outcome, verifiedOwners} = require('../.github/actions/verification-summary/modules.cjs');
+const {cacheCosts, caches, suffix, timing, outcome, verifiedOwners} = require('../.github/actions/verification-summary/modules.cjs');
 
 const quality = ['Cleanup and Debug build', 'InspectCode', 'Qodana', 'CodeQL traced build', 'CodeQL analysis'];
 const indexPhase = 'Semantic index and evidence';
@@ -113,6 +113,13 @@ function retestReceipt(pages, owner, job) {
     ['verified binary with fresh tests', 'unchanged source and consumed compiler contracts'].includes(row.reason);
 }
 
+// #703. Count only independent tool decisions on fresh source builds. A restore action can miss.
+function inspectionDecision(pages, owner, job) {
+  const row = decisionFor(pages, owner, job);
+  if (row && row.build === undefined && [row.inspect, row.qodana].every(value => value === 'skip' || value === 'run') &&
+      job.steps.some(step => caches.semantic.restore.includes(step.name) && step.conclusion === 'success')) return row;
+}
+
 function report(pages, options = {}, load = historical) {
   const cached = preparation(pages);
   const jobs = matrix(pages, cached);
@@ -153,6 +160,14 @@ function report(pages, options = {}, load = historical) {
   }
   const lines = [`### Module matrix for run ${first.run_id} attempt ${first.run_attempt} at ${first.head_sha.slice(0, 8)}`, '',
     [...counts].sort().map(([state, count]) => count + ' ' + state).join(', ') + '.'];
+  const workers = [...jobs.values()];
+  const inspections = [...jobs].filter(([, job]) => outcome(job) === 'Passed')
+    .map(([owner, job]) => inspectionDecision(pages, owner, job)).filter(Boolean);
+  const hits = tool => inspections.filter(row => row[tool] === 'skip').length;
+  lines.push('Worker packages · ' + cacheCosts(workers, [caches.packages]),
+    'Worker semantic evidence · ' + cacheCosts(workers, [caches.semantic]));
+  if (inspections.length) lines.push('Independent source scan reuse among verified decisions · InspectCode ' +
+    hits('inspect') + '/' + inspections.length + ' · Qodana ' + hits('qodana') + '/' + inspections.length + '.');
   if (modules.length) {
     const span = Math.max(...modules.map(m => m.end)) - Math.min(...modules.map(m => m.start));
     lines.push(`Completed jobs spanned ${(span / 1000).toFixed(1)} seconds and used ${measure(modules).minutes.toFixed(2)} runner minutes.`);
@@ -213,10 +228,8 @@ function batchCost(evidence, load, baseline, feeds = false) {
   // #703. Cold versus cold cannot exercise the incremental path, even with identical output bytes.
   const reused = cached.size + [...workers].filter(([owner, job]) => {
     if (outcome(job) === 'Verified cache' || retestReceipt([evidence], owner, job)) return true;
-    const row = decisionFor([evidence], owner, job);
-    return row && row.build === undefined && [row.inspect, row.qodana].includes('skip') &&
-      [row.inspect, row.qodana].every(value => value === 'skip' || value === 'run') &&
-      job.steps.some(step => step.name === 'Restore scoped inspection and symbol index' && step.conclusion === 'success');
+    const row = inspectionDecision([evidence], owner, job);
+    return row && [row.inspect, row.qodana].includes('skip');
   }).length;
   return {owners, head: prepare.head_sha, seconds, minutes: measure(intervals).minutes, run: prepare.run_id, attempt: prepare.run_attempt, reused};
 }

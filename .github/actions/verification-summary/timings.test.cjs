@@ -425,3 +425,28 @@ test('collect only the matching successful manual Checks and Applications report
   assert.equal(readFileSync(join(root, 'complete', 'qodana.sarif.json'), 'utf8'), 'report');
   assert.throws(() => gather('complete'), {code: 'EEXIST'});
 });
+
+// #703. Checks 2881 spent 2s restoring Print analysis and 1s saving it.
+// Neither transfer proves reuse. Only fresh builds with matching decisions can measure independent hits.
+test('worker cache costs separate package and semantic actions from verified scan reuse', () => {
+  const pages = page(job(1), job(2), job(3), job(4), {...job(5), conclusion: 'failure'}, reused(6));
+  const step = (name, duration) => ({name, conclusion: 'success', started_at: time(0), completed_at: time(duration)});
+  const restore = step('Restore scoped inspection and symbol index', 2);
+  pages[0].jobs[0].steps.push(restore, step('Cache verified scoped analysis', 1),
+    step("Restore this module's package and receipt", 0), step('Cache the tested package for later runs', 1));
+  const summary = report(pages);
+  assert.match(summary, /Worker packages · Cache restore 0s · save 1s/);
+  assert.match(summary, /Worker semantic evidence · Cache restore 2s · save 1s/);
+  assert.doesNotMatch(summary, /Independent source scan reuse/);
+
+  for (const worker of pages[0].jobs.slice(1)) worker.steps.push(restore);
+  const hit = {head: 'a'.repeat(40), inspect: 'skip', qodana: 'run'};
+  pages[0].decisions = [1, 2, 3, 4, 5, 6].map(id => ({...hit, owner: owner(id)}));
+  pages[0].decisions[1].inspect = 'run';
+  pages[0].decisions[2].head = 'b'.repeat(40);
+  pages[0].decisions[3].build = 'skip';
+  assert.match(report(pages), /InspectCode 1\/2 · Qodana 0\/2/);
+  pages[0].decisions.push({...hit, owner: owner(1)});
+  pages[0].decisions[1].qodana = 'skip';
+  assert.match(report(pages), /InspectCode 0\/1 · Qodana 1\/1/);
+});
