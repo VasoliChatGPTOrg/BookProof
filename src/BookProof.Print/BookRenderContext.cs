@@ -89,12 +89,16 @@ internal sealed class BookRenderContext : PdfRenderContext
 
         // The profile's family for a generic keyword replaces the engine's choice only where that family is installed (#447)
         // or bundled (#567) or, once the book's font of that family is added, where the book brings it (#592).
-        foreach ( var font in genericFonts.Where( font => IsFontExists( font.Family ) ) )
+        foreach ( var font in genericFonts.Where( font => IsRegisteredFontFamily( font.Family ) ) )
         {
             AddFontFamilyMapping( font.Keyword, font.Family );
         }
 
-        _pendingGenericFonts = [ .. genericFonts.Where( font => !IsFontExists( font.Family ) ) ];
+        _pendingGenericFonts = [ .. genericFonts.Where( font => !IsRegisteredFontFamily( font.Family ) ) ];
+
+        // A book that names Times New Roman or Courier New is set in the installed or bundled family of the same widths where the named one is missing
+        // (#447). This comes last, because the engine follows one mapping only: a generic family must not lead to a name that is itself replaced.
+        FontDefaults.ReplaceMissingFamilies( this );
     }
 
     public override Uri? BaseUri { get; }

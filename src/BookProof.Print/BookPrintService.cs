@@ -358,7 +358,7 @@ public static class BookPrintService
     /// <summary>What the font settings ask for that this print could not do: families that are not installed, an unreadable size scale, embedding switched off.</summary>
     private static IEnumerable<PrintFinding> FontFindings( PrintFontStyle fonts, BookRenderContext context )
     {
-        foreach ( var family in fonts.StatedFamilies.Where( family => !context.IsFontExists( family ) ) )
+        foreach ( var family in fonts.StatedFamilies.Where( family => !context.IsRegisteredFontFamily( family ) ) )
         {
             yield return new( PrintFindingKind.FontNotAvailable, ErrorText.Format( PrintModelText.PrintFontFamilyNotAvailable, family ) );
         }

@@ -43,6 +43,22 @@ public sealed partial class CoreSuite
         Assert.True( SameResources( styled, before ), "Printing with a bundled font changed the book" );
     }
 
+    // Issue #447 ("generic families/fallback"; "missing font warning"): a book that names a well-known
+    // family the machine does not have is set in the available family of the same widths, as browsers do; before, its code
+    // and its body text were set in the default sans serif. The profile's own family is still reported as not installed.
+    [ Fact( DisplayName = "A well-known family that is missing is replaced by an available one of the same widths, and a profile that names it still reports it" ) ]
+    public async Task MissingFamilyOfTheSameWidths()
+    {
+        const string missing = "ITC Avant Garde Gothic";
+        var replacement = new PrintBundledFont( "URW Gothic", [ .. PrintTestFont( "SourceSans3-Regular.ttf" ) ] );
+        const string paragraph = "<p>" + PrintLatinParagraph + "</p>";
+        var named = await PrintOnA6( await PrintBodyBook( $"body {{ font-family: '{missing}' }}", "", paragraph ), PrintProfileStating(), replacement );
+        var stated = await PrintOnA6( await PrintBodyBook( "", "", paragraph ), PrintProfileStating( ( "font", missing ) ), replacement );
+        Assert.True( UsesTestFont( named ), "The text was not set in the family of the same widths: " + Faces( named ) );
+        Assert.True( UsesTestFont( stated ), "The profile's font was not replaced by the family of the same widths: " + Faces( stated ) );
+        Assert.Contains( stated.Layout.Findings, finding => finding.Kind == PrintFindingKind.FontNotAvailable && finding.Message.Contains( missing, StringComparison.Ordinal ) );
+    }
+
     // Issue #567 (browser print): the WebAssembly runtime throws for compatibility normalization (FormKC), which footnote
     // placement used to fold a printed text. The browser folding spells out the print's Unicode ligatures and composes the
     // text instead, and gives the same letters for ligatures, decomposed accents, case, spacing and Cyrillic.
