@@ -91,11 +91,11 @@ public sealed class DiagnosticReports( Func<string> version, Func<IEnumerable<st
             return repeated.Path;
         }
 
-        var text = CrashReportText.Create( exception, origin, false, now, version(), new( 1, now, now ) );
+        var text = CrashReportText.Create( signature, origin, false, now, version(), new( 1, now, now ) );
         var path = WriteNewReport( ErrorReportPrefix, now, text, false );
         if ( path is not null )
         {
-            _repeats.Add( signature, new( exception, origin, path, now ) );
+            _repeats.Add( new( signature, origin, path, now ) );
         }
 
         return path;
@@ -131,7 +131,7 @@ public sealed class DiagnosticReports( Func<string> version, Func<IEnumerable<st
         try
         {
             var count = repeated.Count;
-            var text = CrashReportText.Create( repeated.First, repeated.Origin, false, repeated.FirstOccurrence, version(), repeated.Occurrences );
+            var text = CrashReportText.Create( repeated.Signature, repeated.Origin, false, repeated.FirstOccurrence, version(), repeated.Occurrences );
             var pending = repeated.Path + PendingRewriteSuffix;
             WriteReportFile( pending, text, FileMode.Create );
             File.Move( pending, repeated.Path, true );

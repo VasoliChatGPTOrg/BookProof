@@ -3,9 +3,9 @@ using System.Numerics;
 namespace Vipl.BookProof.Shell.Diagnostics;
 
 /// <summary>A recovered error's report and how often the same failure recurred in this process.</summary>
-internal sealed class RepeatedError( Exception first, string origin, string path, DateTimeOffset firstOccurrence )
+internal sealed class RepeatedError( string signature, string origin, string path, DateTimeOffset firstOccurrence )
 {
-    internal Exception First { get; } = first;
+    internal string Signature { get; } = signature;
     internal string Origin { get; } = origin;
     internal string Path { get; } = path;
     internal DateTimeOffset FirstOccurrence { get; } = firstOccurrence;
@@ -41,7 +41,7 @@ internal sealed class RepeatedErrorReports
     internal RepeatedError? Find( string origin, string signature ) =>
         _errors.TryGetValue( ( origin, signature ), out var repeated ) && File.Exists( repeated.Path ) ? repeated : null;
 
-    internal void Add( string signature, RepeatedError error ) => _errors[ ( error.Origin, signature ) ] = error;
+    internal void Add( RepeatedError error ) => _errors[ ( error.Origin, error.Signature ) ] = error;
 
     internal IReadOnlyList<RepeatedError> Unwritten => [ .. _errors.Values.Where( error => error.HasUnwrittenOccurrences ) ];
 }

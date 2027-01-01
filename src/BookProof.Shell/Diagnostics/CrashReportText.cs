@@ -20,7 +20,6 @@ public static class CrashReportText
     private const string Runtime = "Runtime";
     private const string ProcessId = "Process ID";
     private const string ManagedThreadId = "Managed thread ID";
-    private const string ApplicationDirectory = "Application directory";
     private const string ExceptionHeading = "Exception and inner exceptions:";
     private const string Occurrences = "Occurrences";
     private const string FirstOccurrence = "First occurrence UTC";
@@ -30,9 +29,9 @@ public static class CrashReportText
     internal static string Title( bool terminating ) => terminating ? CrashTitle : RecoveredErrorTitle;
 
     public static string Create( Exception exception, string origin, bool terminating, DateTimeOffset now, string version ) =>
-        Create( exception, origin, terminating, now, version, null );
+        Create( exception.ToString(), origin, terminating, now, version, null );
 
-    internal static string Create( Exception exception, string origin, bool terminating, DateTimeOffset now, string version, ReportOccurrences? occurrences ) => $"""
+    internal static string Create( string exception, string origin, bool terminating, DateTimeOffset now, string version, ReportOccurrences? occurrences ) => $"""
         {Title( terminating )}
         {Utc}: {now:O}
         {Version}: {version}
@@ -43,8 +42,7 @@ public static class CrashReportText
         {ProcessArchitecture}: {RuntimeInformation.ProcessArchitecture}
         {Runtime}: {RuntimeInformation.FrameworkDescription}
         {ProcessId}: {Environment.ProcessId}
-        {ManagedThreadId}: {Environment.CurrentManagedThreadId}
-        {ApplicationDirectory}: {AppContext.BaseDirectory}{OccurrenceLines( occurrences )}
+        {ManagedThreadId}: {Environment.CurrentManagedThreadId}{OccurrenceLines( occurrences )}
 
         {ExceptionHeading}
         """.ReplaceLineEndings( Environment.NewLine ) + Environment.NewLine + exception + Environment.NewLine;

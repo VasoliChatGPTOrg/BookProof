@@ -35,6 +35,41 @@ public sealed class DiagnosticReportsTests
         }
     }
 
+    // #716. A counted report must survive the first exception without keeping the objects in its Data alive.
+    [ Fact ]
+    public void RepeatedReportsReleaseExceptionData()
+    {
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            DiagnosticReports reports = new( () => "1", () => [ directory.FullName ] );
+            var ( path, payload ) = RecordFirst( reports );
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            Assert.False( payload.IsAlive );
+            Assert.Equal( path, reports.Record( new InvalidOperationException( "repeat" ), "operation", false ) );
+            var text = File.ReadAllText( path );
+            Assert.Contains( "Occurrences: 2", text, StringComparison.Ordinal );
+            Assert.DoesNotContain( AppContext.BaseDirectory, text, StringComparison.Ordinal );
+        }
+        finally
+        {
+            directory.Delete( true );
+        }
+    }
+
+    [ System.Runtime.CompilerServices.MethodImpl( System.Runtime.CompilerServices.MethodImplOptions.NoInlining ) ]
+    private static ( string Path, WeakReference Payload ) RecordFirst( DiagnosticReports reports )
+    {
+        var error = new InvalidOperationException( "repeat" );
+        var payload = new object();
+        error.Data[ "document" ] = payload;
+        var path = reports.Record( error, "operation", false );
+        Assert.NotNull( path );
+        return ( path, new( payload ) );
+    }
+
     // Issue #95 (docs/CRASH-REPORTS.md): a report is read by people and by tools, so its fields keep their names and order, its time is
     // UTC and the exception text is complete. Moved here from GuiSuite.ConfigurationAndStatus (#667).
     [ Fact( DisplayName = "Interpolated crash reports preserve field names, round-trip UTC and exact exception text" ) ]

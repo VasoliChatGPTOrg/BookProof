@@ -21,14 +21,16 @@ written:
 
 The report contains UTC time, application version/build identity, OS/runtime and
 architecture, process/thread identifiers, failure origin, and the exception's
-complete stack trace including inner exceptions. Reports stay local; the reporter
+complete stack trace including inner exceptions. The header omits the installation path.
+Exception messages and stack traces can still contain paths. Reports stay local and the reporter
 does not upload them, copy books, or enumerate environment variables.
 
 The writer flushes the report before returning. The same exception reaching both
 the dispatcher and main handler does not create duplicate reports.
 
 Recovered errors are grouped per process by origin and complete exception text,
-including the stack and inner exceptions. When scrolling or refreshing repeats
+including the stack and inner exceptions. The reporter keeps that text for grouping
+without retaining the exception object or its attached data. When scrolling or refreshing repeats
 the same failure, its single error report counts the occurrences and records the
 first and latest UTC times. The report is rewritten, beside itself first and then
 replaced, when its count reaches a power of two and again at process exit, so N
