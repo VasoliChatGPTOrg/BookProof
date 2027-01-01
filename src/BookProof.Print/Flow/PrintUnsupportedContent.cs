@@ -11,43 +11,23 @@ internal static class PrintUnsupportedContent
 {
     private const string Canvas = "canvas", Video = "video", Audio = "audio", EpubSwitch = "epub:switch";
     private const string Input = "input", Select = "select", Multiple = "multiple", Size = "size", UnreadOptions = "optgroup, option[label]";
-    private const string Math = "math", Annotation = "annotation", AnnotationXml = "annotation-xml", FormulaIdPrefix = "bookproof-formula-";
+    private const string FormulaIdPrefix = "bookproof-formula-";
 
     /// <summary>The elements of a formula the engine sets as they are, and those that only align or describe others.</summary>
-    private static readonly FrozenSet<string> SupportedMath = FrozenSet.Create( StringComparer.Ordinal,
-        Math,
-        "mrow",
-        "mi",
-        "mn",
-        "mo",
-        "mtext",
-        "ms",
-        "mspace",
-        "mstyle",
-        "merror",
-        "mpadded",
-        "mphantom",
+    private static readonly FrozenSet<string> SupportedMath = MathMlNames.Layout.Concat(
+    [
+        MathMlNames.Root,
+        MathMlNames.Operator,
         "maction",
-        "semantics",
-        "mfrac",
-        "msqrt",
-        "mroot",
-        "msub",
-        "msup",
-        "msubsup",
-        "munder",
-        "mover",
-        "munderover",
-        "mmultiscripts",
-        "mprescripts",
+        MathMlNames.Fraction,
         "none",
-        "mtable",
-        "mtr",
-        PrintFormulaMarkup.Fenced,
-        PrintFormulaMarkup.LabeledRow,
-        "mtd",
+        MathMlNames.Table,
+        MathMlNames.Fenced,
+        MathMlNames.LabeledRow,
+        MathMlNames.Cell,
         "maligngroup",
-        "malignmark" );
+        "malignmark"
+    ] ).ToFrozenSet( StringComparer.Ordinal );
 
     /// <summary>One finding for each kind of element the engine cannot set in the document, with how often the document has it.</summary>
     internal static IEnumerable<PrintFinding> Findings( IDocument document, string path ) => Elements( document )
@@ -65,7 +45,7 @@ internal static class PrintUnsupportedContent
         var formulas = ImmutableArray.CreateBuilder<PrintFormula>();
         foreach ( var document in flow.QuerySelectorAll( PrintFlow.BookDocuments ) )
         {
-            foreach ( var formula in document.Descendants<IElement>().Where( element => element.LocalName == Math ) )
+            foreach ( var formula in document.Descendants<IElement>().Where( element => element.LocalName == MathMlNames.Root ) )
             {
                 if ( string.IsNullOrEmpty( formula.Id ) )
                 {
@@ -87,7 +67,7 @@ internal static class PrintUnsupportedContent
             {
                 yield return element.LocalName;
             }
-            else if ( element is { NamespaceUri: XmlNamespaces.MathMl, LocalName: Math } )
+            else if ( element is { NamespaceUri: XmlNamespaces.MathMl, LocalName: MathMlNames.Root } )
             {
                 foreach ( var name in UnsupportedMath( element ) )
                 {
@@ -123,7 +103,7 @@ internal static class PrintUnsupportedContent
 
     /// <summary>The outermost elements of a formula the engine does not lay out. Annotations describe the formula and are not part of what it shows.</summary>
     private static IEnumerable<string> UnsupportedMath( IElement parent ) => parent.Children
-        .Where( child => child is { NamespaceUri: XmlNamespaces.MathMl, LocalName: not ( Annotation or AnnotationXml ) } )
+        .Where( child => child is { NamespaceUri: XmlNamespaces.MathMl, LocalName: not ( MathMlNames.Annotation or MathMlNames.AnnotationXml ) } )
         .SelectMany( child => SupportedMath.Contains( child.LocalName ) ? UnsupportedMath( child ) : [ child.LocalName ] );
 }
 

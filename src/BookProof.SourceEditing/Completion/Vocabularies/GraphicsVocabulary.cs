@@ -9,39 +9,13 @@ internal static class GraphicsVocabulary
     private static readonly XmlAttributeRule AspectRatio = Attribute( "preserveAspectRatio", "none", "xMidYMid meet", "xMidYMid slice", "xMinYMin meet", "xMaxYMax meet" );
     private static readonly XmlAttributeRule[] Reference = [ From( "href", XmlValueSource.ResourceTargets ), From( "xlink:href", XmlValueSource.ResourceTargets ) ];
     private static readonly XmlAttributeRule[] Gradient = [ Attribute( "gradientUnits", "userSpaceOnUse", "objectBoundingBox" ), Attribute( "gradientTransform" ), Attribute( "spreadMethod", "pad", "reflect", "repeat" ) ];
-    private static readonly XmlAttributeRule[] Truth = [ Attribute( "stretchy", "true", "false" ), Attribute( "fence", "true", "false" ), Attribute( "separator", "true", "false" ), Attribute( "largeop", "true", "false" ) ];
+    private static readonly XmlAttributeRule[] Truth = [ Attribute( "stretchy", "true", "false" ), Attribute( MathMlNames.Fence, "true", "false" ), Attribute( MathMlNames.Separator, "true", "false" ), Attribute( "largeop", "true", "false" ) ];
     private static readonly XmlAttributeRule[] Alignment = [ Attribute( "columnalign", "left", "center", "right" ), Attribute( "rowalign", "top", "bottom", "center", "baseline", "axis" ) ];
 
     private static readonly string[] SvgContainers =
         [ "g", "defs", "symbol", "a", "switch", "clipPath", "mask", "marker", "pattern", "filter", "title", "desc", "metadata", "style", "tspan", "textPath", "feMerge" ];
 
-    private static readonly string[] MathLayout =
-    [
-        "mrow",
-        "mi",
-        "mn",
-        "mtext",
-        "mspace",
-        "ms",
-        "msqrt",
-        "mroot",
-        "mstyle",
-        "merror",
-        "mpadded",
-        "mphantom",
-        "msub",
-        "msup",
-        "msubsup",
-        "munder",
-        "mover",
-        "munderover",
-        "mmultiscripts",
-        "mprescripts",
-        "mtr",
-        "semantics",
-        "annotation",
-        "annotation-xml"
-    ];
+    private static readonly string[] MathLayout = [ .. MathMlNames.Layout, MathMlNames.Annotation, MathMlNames.AnnotationXml ];
 
     internal static readonly XmlVocabulary Svg = new( XmlNamespaces.Svg,
         "svg",
@@ -78,14 +52,14 @@ internal static class GraphicsVocabulary
         true );
 
     internal static readonly XmlVocabulary MathMl = new( XmlNamespaces.MathMl,
-        "math",
+        MathMlNames.Root,
         new Dictionary<string, XmlElementRule>( MathLayout.Select( name => KeyValuePair.Create( name, Leaf ) ), StringComparer.Ordinal )
         {
-            [ "math" ] = new( [], [ Attribute( "display", "block", "inline" ), Attribute( "alttext" ) ] ),
-            [ "mo" ] = new( [], [ Attribute( "form", "prefix", "infix", "postfix" ), .. Truth, .. Attributes( "lspace", "rspace", "minsize", "maxsize" ) ] ),
-            [ "mfrac" ] = new( [], Attributes( "linethickness" ) ),
-            [ "mtable" ] = new( [], Alignment ),
-            [ "mtd" ] = new( [], [ .. Alignment, .. Attributes( "columnspan", "rowspan" ) ] )
+            [ MathMlNames.Root ] = new( [], [ Attribute( "display", "block", "inline" ), Attribute( "alttext" ) ] ),
+            [ MathMlNames.Operator ] = new( [], [ Attribute( MathMlNames.Form, MathMlNames.Prefix, MathMlNames.Infix, MathMlNames.Postfix ), .. Truth, .. Attributes( "lspace", "rspace", "minsize", "maxsize" ) ] ),
+            [ MathMlNames.Fraction ] = new( [], Attributes( "linethickness" ) ),
+            [ MathMlNames.Table ] = new( [], Alignment ),
+            [ MathMlNames.Cell ] = new( [], [ .. Alignment, .. Attributes( MathMlNames.ColumnSpan, "rowspan" ) ] )
         },
         [
             .. Attributes( "id", "class", "style", "mathcolor", "mathbackground", "mathsize", "href" ),

@@ -8,18 +8,15 @@ namespace Vipl.BookProof.Print;
 /// </summary>
 internal static class PrintFormulaMarkup
 {
-    internal const string Fenced = "mfenced", LabeledRow = "mlabeledtr";
-    private const string Row = "mrow", Operator = "mo", Table = "mtable", TableRow = "mtr", Cell = "mtd", ColumnSpan = "columnspan", Side = "side", Left = "left";
-
     internal static void Expand( IDocument document )
     {
         // The inner ones first, so an outer one takes over what they have become.
-        foreach ( var fenced in Named( document, Fenced ).Reverse().ToList() )
+        foreach ( var fenced in Named( document, MathMlNames.Fenced ).Reverse().ToList() )
         {
             ExpandFences( fenced );
         }
 
-        foreach ( var table in Named( document, Table ).Where( table => table.Children.Any( IsLabeled ) ).ToList() )
+        foreach ( var table in Named( document, MathMlNames.Table ).Where( table => table.Children.Any( IsLabeled ) ).ToList() )
         {
             PlaceLabels( table );
         }
@@ -31,23 +28,23 @@ internal static class PrintFormulaMarkup
     /// <summary>MathML 3, section 3.3.8: a row with an operator before, after and between the parts. The last separator goes on, none is written when the attribute is empty.</summary>
     private static void ExpandFences( IElement fenced )
     {
-        var separators = ( fenced.GetAttribute( "separators" ) ?? "," ).EnumerateRunes().Where( rune => !Rune.IsWhiteSpace( rune ) ).ToList();
+        var separators = ( fenced.GetAttribute( MathMlNames.Separators ) ?? "," ).EnumerateRunes().Where( rune => !Rune.IsWhiteSpace( rune ) ).ToList();
         var parts = fenced.Children.ToList();
-        var inner = New( fenced, Row );
+        var inner = New( fenced, MathMlNames.Row );
         for ( var index = 0; index < parts.Count; index ++ )
         {
             if ( index > 0 && separators.Count > 0 )
             {
-                inner.AppendChild( OperatorOf( fenced, separators[ Math.Min( index, separators.Count ) - 1 ].ToString(), "separator", "infix" ) );
+                inner.AppendChild( OperatorOf( fenced, separators[ Math.Min( index, separators.Count ) - 1 ].ToString(), MathMlNames.Separator, MathMlNames.Infix ) );
             }
 
             inner.AppendChild( parts[ index ] );
         }
 
-        var row = Renamed( fenced, Row );
-        AddFence( "open", "(", "prefix" );
+        var row = Renamed( fenced, MathMlNames.Row );
+        AddFence( MathMlNames.Open, "(", MathMlNames.Prefix );
         row.AppendChild( inner );
-        AddFence( "close", ")", "postfix" );
+        AddFence( MathMlNames.Close, ")", MathMlNames.Postfix );
         fenced.Replace( row );
         return;
 
@@ -55,7 +52,7 @@ internal static class PrintFormulaMarkup
         {
             if ( ( fenced.GetAttribute( attribute ) ?? usual ).Trim() is { Length: > 0 } sign )
             {
-                row.AppendChild( OperatorOf( fenced, sign, "fence", form ) );
+                row.AppendChild( OperatorOf( fenced, sign, MathMlNames.Fence, form ) );
             }
         }
     }
@@ -63,14 +60,14 @@ internal static class PrintFormulaMarkup
     /// <summary>MathML 3, section 3.5.3: the first cell of a labeled row is its label, set at the side of the table. It becomes a column of its own there.</summary>
     private static void PlaceLabels( IElement table )
     {
-        var before = ( table.GetAttribute( Side ) ?? "" ).StartsWith( Left, StringComparison.Ordinal );
-        var rows = table.Children.Where( child => child.LocalName == TableRow || IsLabeled( child ) ).ToList();
+        var before = ( table.GetAttribute( MathMlNames.Side ) ?? "" ).StartsWith( MathMlNames.Left, StringComparison.Ordinal );
+        var rows = table.Children.Where( child => child.LocalName == MathMlNames.TableRow || IsLabeled( child ) ).ToList();
         var columns = rows.Max( row => Columns( IsLabeled( row ) ? row.Children.Skip( 1 ) : row.Children ) );
         foreach ( var row in rows )
         {
             var label = IsLabeled( row ) ? row.FirstElementChild : null;
             label?.Remove();
-            var placed = label is null ? row : Renamed( row, TableRow );
+            var placed = label is null ? row : Renamed( row, MathMlNames.TableRow );
             if ( label is not null )
             {
                 placed.Append( [ .. row.Children ] );
@@ -83,21 +80,21 @@ internal static class PrintFormulaMarkup
             }
             else if ( label is not null )
             {
-                placed.Append( [ .. Enumerable.Range( Columns( placed.Children ), columns - Columns( placed.Children ) ).Select( _ => New( table, Cell ) ), AsCell( table, label ) ] );
+                placed.Append( [ .. Enumerable.Range( Columns( placed.Children ), columns - Columns( placed.Children ) ).Select( _ => New( table, MathMlNames.Cell ) ), AsCell( table, label ) ] );
             }
         }
     }
 
-    private static bool IsLabeled( IElement row ) => row.LocalName == LabeledRow;
+    private static bool IsLabeled( IElement row ) => row.LocalName == MathMlNames.LabeledRow;
 
-    private static int Columns( IEnumerable<IElement> cells ) => cells.Sum( cell => int.TryParse( cell.GetAttribute( ColumnSpan ), out var span ) && span > 0 ? span : 1 );
+    private static int Columns( IEnumerable<IElement> cells ) => cells.Sum( cell => int.TryParse( cell.GetAttribute( MathMlNames.ColumnSpan ), out var span ) && span > 0 ? span : 1 );
 
     private static IElement AsCell( IElement table, IElement? label )
     {
-        if ( label is { LocalName: Cell } )
+        if ( label is { LocalName: MathMlNames.Cell } )
             return label;
 
-        var cell = New( table, Cell );
+        var cell = New( table, MathMlNames.Cell );
         if ( label is not null )
         {
             cell.AppendChild( label );
@@ -108,9 +105,9 @@ internal static class PrintFormulaMarkup
 
     private static IElement OperatorOf( IElement fenced, string sign, string role, string form )
     {
-        var element = New( fenced, Operator );
+        var element = New( fenced, MathMlNames.Operator );
         element.SetAttribute( role, "true" );
-        element.SetAttribute( "form", form );
+        element.SetAttribute( MathMlNames.Form, form );
         element.TextContent = sign;
         return element;
     }

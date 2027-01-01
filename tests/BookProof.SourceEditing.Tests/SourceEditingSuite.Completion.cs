@@ -283,6 +283,9 @@ public sealed partial class SourceEditingSuite
         Assert.True( Offered( svg + "<rect fill-rule=\"|", chapter )!.SequenceEqual( [ "evenodd", "nonzero" ] ), "SVG attribute values are not offered" );
         Assert.True( Offered( svg + "<image href=\"../Im|", chapter )!.SequenceEqual( [ "../Images/cover.png" ] ), "An SVG image does not offer local resources" );
         Assert.True( Offered( math + "><m:mf|", chapter )!.SequenceEqual( [ "m:mfrac" ] ), "MathML elements are not offered under their prefix" );
+        // #722: annotations stay available to authors while legacy print fallbacks stay out of completion.
+        Assert.Contains( "m:annotation-xml", Offered( math + "><m:ann|", chapter )! );
+        Assert.Contains( "m:mrow", Offered( math + "><m:mr|", chapter )! );
         Assert.True( Offered( math + " dis|", chapter )!.SequenceEqual( [ "display", "displaystyle" ] ), "MathML attributes are not offered" );
         Assert.True( Offered( page + "<p><s|", chapter ) is { } inline && inline.Contains( "span" ) && !inline.Contains( "stop" ), "XHTML completion changed" );
         Assert.True( Offered( page + "<section epub:type=\"chapter foot|", chapter )!.SequenceEqual( [ "footnote", "footnotes" ] ), "epub:type terms are not offered as a token list" );
