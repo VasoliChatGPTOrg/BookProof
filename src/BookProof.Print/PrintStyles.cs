@@ -51,10 +51,10 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     /// <summary>The style rules of the print-only CSS, which stand behind the settings of the profile too.</summary>
     internal string PrintOnlyRules => printOnly.StyleRules;
 
-    /// <summary>Drops or filters the style attributes of a document the flow is built from.</summary>
+    /// <summary>Drops or filters the style attributes of the text of a document the flow is built from.</summary>
     internal void ApplyToStyleAttributes( IDocument document, string path )
     {
-        foreach ( var element in document.QuerySelectorAll( "[" + MarkupAttributes.Style + "]" ) )
+        foreach ( var element in PrintAuthorStyle.StyledText( document ).ToArray() )
         {
             var style = element.GetAttribute( MarkupAttributes.Style )!;
             if ( policy.InlineStyle( style ) is not { } kept )

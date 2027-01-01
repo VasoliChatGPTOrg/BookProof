@@ -543,7 +543,7 @@ after. A stated minimum line height also raises the book's own lower line height
 unit and with their importance (`PrintLineHeightFloor`, applied to the print's copies of the stylesheets and kept style
 attributes); its field counts the line heights it raises and those it cannot compare (absolute lengths, `normal`,
 functions, the `font` shorthand). The colour filter counts the shorthands that keep their colour, the inline styles toggle
-the style attributes its default leaves out, and filters match escaped property names as the engine reads them; the book is
+the style attributes of the text its default leaves out (a drawing keeps its own), and filters match escaped property names as the engine reads them; the book is
 never edited ([#587](https://github.com/VasoliChatGPTOrg/BookProof/issues/587)).
 
 Ribbon commands bound to a setting in `PrintRibbons` edit it in a compact field, reveal and focus it, open its

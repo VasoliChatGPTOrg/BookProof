@@ -256,7 +256,7 @@ internal sealed class PrintFlow
         var ids = new PrintIds( documents.SelectMany( document => document.Dom.All ).Select( element => element.Id ).OfType<string>().Where( id => id.Length > 0 ) );
         var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
         var repeated = new PrintRepeatedIds( documents.Select( document => ( document.Path, document.Dom, sectionIds[ document.Path ] ) ), ids );
-        var head = new PrintFlowHead( book, documents, findings );
+        var head = new PrintFlowHead( book, documents, repeated, findings );
         var uses = new PrintStyleUses( new( new( DocumentElement, DocumentPathAttribute, StylesAttribute, IdsAttribute ), repeated.Replaced ), head.UsedByMost );
         var stylesheets = head.Write( flow, styles, uses, findings );
         var anchors = new PrintAnchors();
@@ -598,20 +598,29 @@ internal sealed class PrintFlow
 
     /// <summary>
     /// Points links between the documents into the flow and makes every other reference to a resource of the book an
-    /// absolute address. A fragment names the flow ID of a repeated ID (#594); other fragments, data, remote and
-    /// unresolvable references stay as they are.
+    /// absolute address. A fragment names the flow ID of a repeated ID (#594), and so does an ID in a style, in a presentation
+    /// attribute of a drawing and in a list of labels; other fragments, data, remote and unresolvable references stay as they are.
     /// </summary>
     private static void RewriteReferences( SourceDocument document, Dictionary<string, string> sectionIds, PrintRepeatedIds repeated )
     {
         foreach ( var element in document.Dom.Body?.Descendants<IElement>() ?? [] )
         {
-            foreach ( var attribute in element.Attributes.Where( attribute => HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.LocalName ) ).ToArray() )
+            foreach ( var attribute in element.Attributes.ToArray() )
             {
-                if ( Reference( document.Path, attribute.Value, element.LocalName == HtmlTags.Anchor, sectionIds, repeated ) is { } rewritten )
+                if ( Rewritten( element, attribute ) is { } value && value != attribute.Value )
                 {
-                    attribute.Value = rewritten;
+                    attribute.Value = value;
                 }
             }
+        }
+
+        return;
+
+        string? Rewritten( IElement element, IAttr attribute )
+        {
+            if ( HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.LocalName ) )
+                return Reference( document.Path, attribute.Value, element.LocalName == HtmlTags.Anchor, sectionIds, repeated );
+            return HtmlGrammar.IdListAttributes.Contains( attribute.LocalName ) ? repeated.InList( document.Path, attribute.Value ) : repeated.InStyle( document.Path, attribute.Value );
         }
     }
 

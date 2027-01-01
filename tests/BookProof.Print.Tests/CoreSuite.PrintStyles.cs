@@ -75,6 +75,29 @@ public sealed partial class CoreSuite
         Assert.True( new PrintStylePolicy( true, PrintStyleFilters.Colors, "", false ).InlineStyle( " color : red ; " ) is null, "A style attribute with nothing left was kept" );
     }
 
+    // Issue #417 ("SVG and MathML according to documented capabilities"; "never drop unsupported content silently") with #450 (mockup field sourceCss
+    // "Preserve source inline styles"): drawing programs write every colour and line into style attributes, which the default leaves out, so their drawings
+    // printed black; a size of the text is no size in the coordinates of a drawing.
+    [ Theory( DisplayName = "A drawing keeps the styles it states itself whatever the profile makes of the styles of the text" ) ]
+    [ InlineData( "<rect width='90' height='40' style='fill: #c00; stroke: #00c; stroke-width: 4'/><text x='5' y='30' style='font-size: 12px; fill: #fff'>Crtež</text>" ) ]
+    [ InlineData( "<style>.st0 { fill: #c00; stroke: #00c; stroke-width: 4 } .st1 { font-size: 12px; fill: #fff }</style><rect class='st0' width='90' height='40'/><text class='st1' x='5' y='30'>Crtež</text>" ) ]
+    public async Task StylesOfDrawings( string drawing )
+    {
+        var profile = PrintProfileStating( ( "size", 16 ), ( "filterColors", true ), ( "filterFonts", true ) );
+        var ( attributes, _ ) = await Print( "stroke-linejoin='round'", "<rect width='90' height='40' fill='#c00' stroke='#00c' stroke-width='4'/><text x='5' y='30' font-size='12px' fill='#fff'>Crtež</text>" );
+        var ( styles, drawn ) = await Print( "style='stroke-linejoin: round'", drawing );
+
+        Assert.Equal( attributes.Pdf.AsSpan(), styles.Pdf.AsSpan() );
+        Assert.Equal( [ "color: red" ], PrintAuthorStyle.Read( drawn, cancellationToken: TestContext.Current.CancellationToken ).StyleAttributes );
+        return;
+
+        async Task<( PrintOutput Output, Book Book )> Print( string root, string content )
+        {
+            var book = await PrintBodyBook( "", "", $"<p style='color: red'>Tekst</p><svg xmlns='http://www.w3.org/2000/svg' width='100' height='50' viewBox='0 0 100 50' {root}>{content}</svg>" );
+            return ( await PrintOnA6( book, profile ), book );
+        }
+    }
+
     // Issue #450 (mockup field expandCss; "shorthand expansion without unrelated semantic changes ... exact errors and
     // unsupported rules"): with expansion a box shorthand is written as its longhands, with the initial value for a part
     // it leaves out and its importance on each, so a filter can take out one side or part. A value that cannot be split

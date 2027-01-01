@@ -3,6 +3,7 @@ using System.Text;
 using AngleSharp.Css;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
+using AngleSharp.Dom;
 
 namespace Vipl.BookProof.PrintModel;
 
@@ -129,8 +130,8 @@ public sealed class PrintAuthorStyle
     public ImmutableArray<string> Stylesheets { get; }
 
     /// <summary>
-    /// Issue #587 (review of the <c>sourceCss</c> default): the style attributes of the book's documents in reading order,
-    /// as written; empty where only stylesheets were read.
+    /// Issue #587 (review of the <c>sourceCss</c> default): the style attributes of the text of the book's documents in reading
+    /// order, as written; empty where only stylesheets were read.
     /// </summary>
     public ImmutableArray<string> StyleAttributes { get; }
 
@@ -203,12 +204,26 @@ public sealed class PrintAuthorStyle
         return new( values, read.TooLargeStylesheets, read.Stylesheets, [ .. StyleAttributesOf( book, cancellationToken ) ] );
     }
 
-    /// <summary>The style attributes of the book's documents in reading order, as written.</summary>
+    /// <summary>The elements of the text that have a style attribute. A drawing and what it holds are not text: it has its colours and the sizes of its own coordinates from there.</summary>
+    public static IEnumerable<IElement> StyledText( IDocument document )
+    {
+        ArgumentNullException.ThrowIfNull( document );
+        return document.QuerySelectorAll( "[" + MarkupAttributes.Style + "]" ).Where( element => !IsInDrawing( element ) );
+    }
+
+    /// <summary>Whether an element is a drawing in the text or a part of one.</summary>
+    public static bool IsInDrawing( IElement element )
+    {
+        ArgumentNullException.ThrowIfNull( element );
+        return element.Ancestors<IElement>().Prepend( element ).Any( part => part.LocalName == HtmlTags.Svg );
+    }
+
+    /// <summary>The style attributes of the text of the book's documents in reading order, as written.</summary>
     private static IEnumerable<string> StyleAttributesOf( Book book, CancellationToken cancellationToken )
     {
         foreach ( var document in book.Documents )
         {
-            foreach ( var element in document.Dom.QuerySelectorAll( "[" + MarkupAttributes.Style + "]" ) )
+            foreach ( var element in StyledText( document.Dom ) )
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 yield return element.GetAttribute( MarkupAttributes.Style )!;

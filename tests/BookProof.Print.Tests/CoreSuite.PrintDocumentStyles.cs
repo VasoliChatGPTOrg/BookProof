@@ -69,6 +69,34 @@ public sealed partial class CoreSuite
             PrintProfileStating() );
     }
 
+    // Issue #594 gave an ID that several documents use another name in the flow, and only the links followed it. A drawing names its gradient, pattern,
+    // clip, mask, filter or marker by ID in an attribute, a style or a style element of its own, and programs write the same few IDs and classes into
+    // every drawing, so the drawing of a later chapter lost its colours or took those of an earlier one (#450: "preserve/override source CSS precisely").
+    [ Theory( DisplayName = "A drawing keeps its own colours, clips and classes where another document uses the same names" ) ]
+    [ InlineData( "<rect width='100' height='50' fill='url(#~)'/>" ) ]
+    [ InlineData( "<rect width='100' height='50' style='stroke: url( \"#~\" ) green; fill: none; stroke-width: 9'/>" ) ]
+    [ InlineData( "<style>.st0 { fill: url(#~) }</style><rect class='st0' width='100' height='50'/>" ) ]
+    [ InlineData( "<style>.st~ { fill: COLOUR }</style><rect class='st~' width='100' height='50'/>" ) ]
+    [ InlineData( "<clipPath id='k~'><rect width='WIDTH' height='50'/></clipPath><rect width='100' height='50' clip-path='url(#k~)'/>" ) ]
+    [ InlineData( "<linearGradient id='d~' xlink:href='#~' x2='0.5'/><rect width='100' height='50' fill='url(#d~)'/>" ) ]
+    public async Task NamesOfDrawings( string drawing )
+    {
+        var apart = await Print( "boja", "druga" );
+        var alike = await Print( "boja", "boja" );
+        var another = await Print( "boja", "boja", "red" );
+        Assert.Equal( apart.Pdf.AsSpan(), alike.Pdf.AsSpan() );
+        Assert.False( another.Pdf.SequenceEqual( alike.Pdf ), "The colour of the second drawing is not in the print" );
+        return;
+
+        async Task<PrintOutput> Print( string first, string second, string secondColour = "blue" ) => await PrintOnA6(
+            await StyledBook( [ ( "osnova.css", StyledBase ) ], ( LinkedBase, "", "", Drawn( first, "red" ) ), ( LinkedBase, "", "", Drawn( second, secondColour ) ) ),
+            PrintProfileStating() );
+
+        string Drawn( string id, string colour ) =>
+            $"<p>Crtež</p><svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='100' height='50'><linearGradient id='{id}'><stop stop-color='{colour}'/>"
+            + $"<stop offset='1' stop-color='white'/></linearGradient>{drawing.Replace( "~", id, StringComparison.Ordinal ).Replace( "COLOUR", colour, StringComparison.Ordinal ).Replace( "WIDTH", colour == "red" ? "20" : "70", StringComparison.Ordinal )}</svg>";
+    }
+
     // The cascade of a document compares the order in which that document states its stylesheets, whichever order another one has.
     [ Fact( DisplayName = "Two documents that state the same stylesheets in opposite order each keep their own" ) ]
     public async Task OrderOfStylesheets()

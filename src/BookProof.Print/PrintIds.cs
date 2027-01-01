@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Print;
@@ -28,7 +29,7 @@ internal sealed class PrintIds( IEnumerable<string> authorIds )
 /// of its own; a link to an ID of a document leads to the first element of that document that carries it, as it does in
 /// the document, and the source anchors keep the author's IDs.
 /// </summary>
-internal sealed class PrintRepeatedIds
+internal sealed partial class PrintRepeatedIds
 {
     private const string Prefix = "bookproof-print-repeated-";
 
@@ -99,6 +100,20 @@ internal sealed class PrintRepeatedIds
 
     /// <summary>The flow ID of the element a link to an ID of a document leads to.</summary>
     internal string Target( string path, string id ) => _targets.GetValueOrDefault( ( path, id ), id );
+
+    /// <summary>
+    /// A CSS text of a document, or a presentation attribute of a drawing, with the flow ID of each element it takes a gradient, a pattern, a clip, a mask, a filter
+    /// or a marker from. Programs give these the same few IDs in every drawing they write.
+    /// </summary>
+    internal string InStyle( string path, string css ) =>
+        LocalAddress().Replace( css, address => Target( path, Uri.UnescapeDataString( address.Value ) ) );
+
+    /// <summary>A list of IDs of a document, parted by spaces, with their flow IDs.</summary>
+    internal string InList( string path, string list ) => string.Join( ' ', list.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Select( id => Target( path, id ) ) );
+
+    /// <summary>The ID in a CSS address that names an element of its own document.</summary>
+    [ GeneratedRegex( """(?<=url\(\s*["']?#)[^"'()\s]+(?=["']?\s*\))""", RegexOptions.IgnoreCase ) ]
+    private static partial Regex LocalAddress();
 
     /// <summary>How many elements of its document carry the ID of the element with this flow ID: more than one where the document repeats it.</summary>
     internal int Carriers( string flowId ) => _carriers.GetValueOrDefault( flowId, 1 );
