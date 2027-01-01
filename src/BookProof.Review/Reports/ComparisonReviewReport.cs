@@ -99,7 +99,7 @@ public static class ComparisonReviewReports
             change.BeforeText, change.AfterText, text[ start .. end ], pdf );
     }
 
-    private static string? FileName( string? name ) => name is null ? null : Path.GetFileName( name );
+    private static string? FileName( string? name ) => Path.GetFileName( name?.Replace( '\\', '/' ) );
 }
 
 /// <summary>The comparison review report's JSON, generated at build time: indented, with camel-case member names and enum values.</summary>

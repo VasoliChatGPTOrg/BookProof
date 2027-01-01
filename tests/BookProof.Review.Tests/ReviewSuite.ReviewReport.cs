@@ -8,6 +8,25 @@ namespace Vipl.BookProof.Review.Tests;
 // #650 and #667. Preserve the original CoreSuite.ReviewReportChecks cases and assertions with their owner.
 public sealed partial class ReviewSuite
 {
+    // #713 and #325. A project can travel between operating systems before its review is exported.
+    [ Theory ]
+    [ InlineData( @"C:\Users\private\scan.pdf" ) ]
+    [ InlineData( @"\\server\private\scan.pdf" ) ]
+    [ InlineData( "/home/private/scan.pdf" ) ]
+    [ InlineData( @"archive/private\scan.pdf" ) ]
+    [ InlineData( "scan.pdf" ) ]
+    public async Task ExportsOnlyThePdfFileName( string path )
+    {
+        var ( _, _, comparison ) = await ComparedChapters( "<p>one</p>", "<p>two</p>" );
+        ReviewProject project = new()
+        {
+            PdfName = path
+        };
+        var report = ComparisonReviewReports.Create( comparison, project, [], [] );
+        Assert.Equal( "scan.pdf", report.Pdf );
+        Assert.Equal( path, project.PdfName );
+    }
+
     // Issue #325 (review-report): the comparison review report lists stable IDs, each review status, excerpts, PDF
     // evidence and file names only.
     [ Fact( DisplayName = "Comparison review report lists stable IDs with unresolved, reviewed, skipped and restored status, excerpts, PDF evidence and file names only" ) ]
