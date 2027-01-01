@@ -22,6 +22,8 @@ public sealed record AssistantActivity( AssistantRead Command, bool Granted );
 /// </summary>
 public sealed class AssistantAccess
 {
+    private const int ActivityLimit = 100;
+
     private sealed class Privacy
     {
         public bool Hidden { get; set; }
@@ -139,7 +141,7 @@ public sealed class AssistantAccess
                 AssistantRead.BookTitle => Current!.Metadata.FirstOrDefault( item => item.Name == "title" )?.Value,
                 _ => null
             } : null;
-            if ( privacy.Activity.Count >= 100 )
+            if ( privacy.Activity.Count >= ActivityLimit )
             {
                 privacy.Activity.Dequeue();
             }

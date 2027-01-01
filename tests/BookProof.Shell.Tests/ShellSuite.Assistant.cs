@@ -41,6 +41,27 @@ public sealed partial class ShellSuite
         Assert.False( access.Hidden );
     }
 
+    // #723. One book retains only the last hundred decisions, including refusals, in request order.
+    [ AvaloniaFact( DisplayName = "Assistant activity evicts the oldest decision when the book reaches its limit" ) ]
+    public async Task AssistantActivityLimit()
+    {
+        using var scope = AssistantView( await BookAsync(), out _, out var access );
+        var read = access.Connect( AssistantPermission.Never, _ => throw new InvalidOperationException() )!;
+        await read( AssistantRead.BookTitle );
+        for ( var i = 0; i < 99; i ++ )
+        {
+            await read( AssistantRead.DocumentCount );
+        }
+
+        var full = access.Activity;
+        Assert.Equal( 100, full.Count );
+        Assert.Equal( AssistantRead.BookTitle, full[ 0 ].Command );
+        access.SetOverride( AssistantRead.DocumentCount, AssistantPermission.Allow );
+        Assert.Equal( "1", await read( AssistantRead.DocumentCount ) );
+        var retained = access.Activity;
+        Assert.Equal( full.Skip( 1 ).Append( new AssistantActivity( AssistantRead.DocumentCount, true ) ), retained );
+    }
+
     // #709. A temporary answer belongs to one request. Command overrides must not grant other reads.
     [ AvaloniaFact( DisplayName = "Assistant reads require consent and command overrides end with the connection" ) ]
     public async Task AssistantReadPermissions()
