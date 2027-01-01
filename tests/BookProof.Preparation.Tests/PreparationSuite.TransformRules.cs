@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
@@ -92,7 +93,7 @@ public sealed partial class PreparationSuite
     public void LiteralMatchDeadline()
     {
         var rule = LiteralRule( "taste.+", "$1" );
-        Assert.Equal( System.Text.RegularExpressions.Regex.InfiniteMatchTimeout, TextRuleMatcher.Pattern( rule ).MatchTimeout );
+        Assert.Equal( Regex.InfiniteMatchTimeout, TextRuleMatcher.Pattern( rule ).MatchTimeout );
         Assert.Equal( "<p>$1 taste!</p>", DerivedBody( PreviewBody( "<p>Taste.+ taste!</p>", rule ) ) );
     }
 
