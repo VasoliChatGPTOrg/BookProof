@@ -282,7 +282,7 @@ public sealed partial class ShellChecks
         Assert.True( buffer.Draft == formatted );
         Execute( studio, "apply-drafts" );
         Assert.False( studio.Session.HasDrafts );
-        var applied = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+        var applied = Snapshot( studio.Session.Project.After! );
         foreach ( var command in new[]
         {
             "view-design",

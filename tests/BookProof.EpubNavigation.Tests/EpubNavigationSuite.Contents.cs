@@ -9,6 +9,10 @@ namespace Vipl.BookProof.EpubNavigation.Tests;
 // #650 and #667. Preserve the original CoreSuite.TableOfContentsEditing cases and assertions with their owner.
 public sealed partial class EpubNavigationSuite
 {
+    // #715. Compare the visible hierarchy independently of the original source indices.
+    private static IEnumerable<( string Label, string Href, int Depth )> Hierarchy( TocForm form ) =>
+        form.Entries.Select( entry => ( entry.Label, entry.Href, entry.Depth ) );
+
     private static ( EditingSession Session, TocForm Form, ImmutableArray<TocRow> Rows ) OpenContents( Book book )
     {
         var session = RevisionSession( book );
@@ -41,7 +45,7 @@ public sealed partial class EpubNavigationSuite
     {
         var book = await ContentsBook( ContentsNavigation );
         var ( session, form, rows ) = OpenContents( book );
-        Assert.True( form.NavigationPath == "nav.xhtml" && form.Entries.Select( entry => ( entry.Label, entry.Href, entry.Depth ) ).SequenceEqual( new[]
+        Assert.True( form.NavigationPath == "nav.xhtml" && Hierarchy( form ).SequenceEqual( new[]
         {
             ( "First chapter", "a.xhtml", 0 ), ( "Detail", "a.xhtml#detail", 1 ), ( "Second chapter", "b.xhtml", 0 )
         } ) && rows.Select( row => row.SpineIndex ).SequenceEqual( new int?[] { 1, 1, 2 } ) && rows.All( row => row.Problem is null && !row.BeforePreviousInSpine ),
@@ -88,7 +92,7 @@ public sealed partial class EpubNavigationSuite
             ct: TestContext.Current.CancellationToken );
         var written = session.Project.After!.GetDocumentSource( "nav.xhtml" );
         var reread = TableOfContents.Read( session.Project.After! );
-        Assert.True( reread.Entries.Select( entry => ( entry.Label, entry.Href, entry.Depth ) ).SequenceEqual( new[]
+        Assert.True( Hierarchy( reread ).SequenceEqual( new[]
         {
             ( "First chapter", "a.xhtml", 0 ), ( "Detail", "a.xhtml#detail", 1 ), ( "Chapter two", "b.xhtml", 0 ), ( "Section", "b.xhtml#section", 1 )
         } ) && written.Contains( "<li class=\"part\"><a class=\"chapter-link\" href=\"a.xhtml\">First <em>chapter</em></a>", StringComparison.Ordinal ) && written.Contains( "<nav epub:type=\"toc\" id=\"toc\"><h1>Contents</h1>", StringComparison.Ordinal ) && written.Contains( "<ol class=\"toc-list\">", StringComparison.Ordinal ) && written.Contains( "<nav epub:type=\"landmarks\"><ol><li><a epub:type=\"bodymatter\" href=\"a.xhtml\">Start</a></li></ol></nav>", StringComparison.Ordinal ) && session.Dirty,

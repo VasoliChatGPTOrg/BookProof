@@ -244,7 +244,7 @@ public sealed partial class ShellChecks
         var studio = OpenBooks( NavigationBook(), NavigationBook() );
         Execute( studio, "current-html", "view-code" );
         var find = Find<TextBox>( studio, "StudioFind" );
-        var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+        var original = Snapshot( studio.Session.Project.Before! );
         Pump( studio.ChangeToolDockAsync( "left", "validation" ) );
         Pump( studio.ChangeToolDockAsync( "pin", "validation" ) );
         Pump( studio.ChangeToolDockAsync( "hide", "inspector" ) );

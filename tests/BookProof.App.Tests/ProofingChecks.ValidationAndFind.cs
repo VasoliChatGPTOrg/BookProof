@@ -785,8 +785,7 @@ public sealed partial class ProofingChecks
     {
         var studio = StartupDemo();
         studio.State.FollowPdf = false;
-        var originalBytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-        var revisionBytes = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+        var ( originalBytes, revisionBytes ) = SnapshotBooks( studio );
         var pdfBytes = studio.Session.Project.PdfContent;
         Execute( studio, "three-way" );
         studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );

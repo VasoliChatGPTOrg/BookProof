@@ -616,7 +616,7 @@ public sealed partial class ReviewChecks
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         studio.SelectParagraph( buffer, 1 );
         Execute( studio, "select-style:body" );
-        var resources = studio.Session.Project.After!.Resources.ToDictionary( p => p.Key, p => p.Value.ToArray() );
+        var resources = Snapshot( studio.Session.Project.After! );
         var original = studio.Session.Project.Before!.OriginalContent.ToArray();
         var pdf = studio.Session.Project.PdfContent;
         var source = buffer.Draft;

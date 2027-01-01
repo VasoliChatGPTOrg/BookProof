@@ -624,7 +624,7 @@ public sealed partial class ShellChecks
             Settle( studio );
             var initial = Path.Combine( inputs, "session.bookproof" );
             Pump( studio.SaveProjectToAsync( initial ) );
-            var resources = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+            var resources = Snapshot( studio.Session.Project.After! );
             studio.CloseTestSession();
             var moved = Path.Combine( TempDirectory, "portable-edit-" + withPdf + ".bookproof" );
             File.Move( initial, moved );

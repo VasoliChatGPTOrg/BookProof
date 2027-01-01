@@ -398,7 +398,7 @@ public sealed partial class SynchronizationChecks
     {
         var studio = OpenBooks( ExternalNote( "Original" ), ExternalNote( "Revised" ) );
         Execute( studio, "compare-notes" );
-        var bytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+        var bytes = Snapshot( studio.Session.Project.Before! );
         foreach ( var editor in Enum.GetValues<EditorView>() )
         {
             foreach ( var flow in new[] { "pages", "continuous" } )
@@ -572,7 +572,7 @@ public sealed partial class SynchronizationChecks
     {
         var studio = OpenBooks( NavigationBook(), NavigationBook() );
         Execute( studio, "sync-manual" );
-        var before = studio.Session.Project.Before!.Resources.ToDictionary( p => p.Key, p => p.Value.ToArray() );
+        var before = Snapshot( studio.Session.Project.Before! );
         var code = PlaceCodeCaret( studio, BookSide.Original, "second.xhtml", "inline anchor</span>", 3, "view-split" );
         var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Original, ElementId: "target-paragraph" } );
         Assert.True( code.IsReadOnly && display.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock == display );

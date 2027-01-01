@@ -132,9 +132,8 @@ public sealed partial class BlockEditingSuite
         var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var source = XhtmlSource( "<p id='a'>Alpha</p><p id='b'>Beta</p>" );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
-        var original = book.Resources.ToDictionary( item => item.Key, item => item.Value );
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
+        var original = SnapshotResources( book );
+        var session = RevisionSession( book );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var result = SourceLists.Apply( source, source.IndexOf( "Alpha", StringComparison.Ordinal ), source.IndexOf( "Beta", StringComparison.Ordinal ) + 4, ListEdit.Ordered, ct: TestContext.Current.CancellationToken );
         session.UpdateDraft( buffer, result.Text );

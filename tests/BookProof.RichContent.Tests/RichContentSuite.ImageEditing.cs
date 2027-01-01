@@ -24,13 +24,7 @@ public sealed partial class RichContentSuite
         book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
         var baseline = SnapshotResources( book );
         var metadata = book.Metadata;
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        var source = buffer.Draft;
-        session.UpdateDraft( buffer, source + "<!-- preceding draft -->" );
-        var pending = buffer.Draft;
-        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
-        session.UpdateDraft( other, other.Draft + "<!-- other draft -->" );
-        var otherDraft = other.Draft;
+        var ( buffer, source, pending, other, otherDraft ) = DraftsBeforeInsertion( session, "<!-- other draft -->" );
         var asset = ImageAsset.Create( "../../photo.png", Convert.FromBase64String( ImagePng ) );
         var caret = pending.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
         var result = await session.ImportImageAsync( buffer, caret, caret, new( "", "A diagram", 20, 30, "Scene & detail" ), asset, ct: TestContext.Current.CancellationToken );

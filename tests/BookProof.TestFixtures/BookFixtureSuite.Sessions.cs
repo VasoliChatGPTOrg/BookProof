@@ -89,6 +89,19 @@ public abstract partial class BookFixtureSuite
         return ( session, book, SnapshotResources( book ) );
     }
 
+    // #715. Insertion and undo must preserve the exact drafts of both the edited and unrelated chapters.
+    protected static ( SourceBuffer Main, string Source, string Pending, SourceBuffer Other, string OtherDraft ) DraftsBeforeInsertion(
+        EditingSession session, string otherSuffix )
+    {
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var source = buffer.Draft;
+        session.UpdateDraft( buffer, source + "<!-- preceding draft -->" );
+        var pending = buffer.Draft;
+        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
+        session.UpdateDraft( other, other.Draft + otherSuffix );
+        return ( buffer, source, pending, other, other.Draft );
+    }
+
     // #678. The same pair of open drafts exercises refusal before a multi-resource edit.
     protected static ( SourceBuffer Main, SourceBuffer Other ) OpenSourceBuffers( EditingSession session ) =>
         ( session.Open( BookSide.Revision, "book.xhtml" ), session.Open( BookSide.Revision, "chapters/next.xhtml" ) );

@@ -27,13 +27,7 @@ public sealed partial class NotesSuite
         var originalBytes = SnapshotResources( original );
         var book = session.Project.After!;
         var baseline = SnapshotResources( book );
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        var source = buffer.Draft;
-        session.UpdateDraft( buffer, source + "<!-- preceding draft -->" );
-        var pending = buffer.Draft;
-        var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
-        session.UpdateDraft( other, other.Draft + "<!-- unrelated draft -->" );
-        var otherDraft = other.Draft;
+        var ( buffer, source, pending, other, otherDraft ) = DraftsBeforeInsertion( session, "<!-- unrelated draft -->" );
         var caret = pending.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
         var result = await session.EditFootnoteAsync( buffer, caret, caret, new( "[1]", "Č & 😀" ), ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( result.Text );

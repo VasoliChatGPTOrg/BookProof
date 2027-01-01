@@ -88,7 +88,7 @@ public sealed partial class EditingChecks
     {
         var ( studio, buffer, _ ) = StartupThreeWayRevision( "view-split" );
         var draft = ReplaceDemoError( studio, buffer, "Geometry draft" );
-        var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+        var original = Snapshot( studio.Session.Project.Before! );
         var pdf = studio.Session.Project.PdfContent;
         var page = studio.Session.Project.PdfPage;
         AnswerPresentation( studio, new()
@@ -295,7 +295,7 @@ public sealed partial class EditingChecks
         var studio = StartupDemo();
         Execute( studio, "three-way", "sync-manual", "view-code", "verify-pdf" );
         var proof = studio.PdfPages.CurrentPdfVerification()!;
-        var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+        var original = Snapshot( studio.Session.Project.Before! );
         RewriteDraft( studio, "book.xhtml", "The judgement", "Additional opening words. The judgement" );
         Execute( studio, "apply-drafts" );
         Assert.True( PdfVerificationIsStale( studio ) );

@@ -117,9 +117,8 @@ public sealed partial class ReviewEngineSuite
     public async Task AppliesMixedDrafts()
     {
         var book = await ResourceBook();
-        var original = book.Resources.ToDictionary( item => item.Key, item => item.Value );
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
+        var original = SnapshotResources( book );
+        var session = RevisionSession( book );
         var css = session.Open( BookSide.Revision, "theme.css" );
         var package = session.Open( BookSide.Revision, "book.opf" );
         var content = session.Open( BookSide.Revision, "book.xhtml" );
