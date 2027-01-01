@@ -84,6 +84,21 @@ public sealed partial class PrintChecks
         Assert.True( preview.ShownUnits.All( unit => !unit.GuidesShown ) && !PrintCommandChecked( studio, "print-margin-guides" ), "Margin guides did not hide the guides" );
         Execute( studio, "print-margin-guides" );
 
+        // #712. Retiring an in-flight stage must not clear the shared thumbnail or publish a late bitmap to the old page.
+        preview.Change( ( view, _ ) => view with
+        {
+            Page = print.PageCount - 1
+        } );
+        var retired = Assert.Single( preview.ShownUnits );
+        preview.Change( ( view, _ ) => view with
+        {
+            Page = 0
+        } );
+        Pump( preview.ImagesTask );
+        Assert.Null( retired.Image );
+        Assert.NotNull( Assert.Single( preview.ShownUnits ).Image );
+        Assert.Equal( 0, preview.SelectedThumbnail );
+
         // Stepping moves by group and the status, the thumbnails and the commands follow.
         Execute( studio, "print-next-page" );
         Assert.True( preview.View.Page == 1 && preview is { ShownUnits: [ { Unit: 1 } ], SelectedThumbnail: 1 } && studio.GlobalStatus.Text == preview.StatusText

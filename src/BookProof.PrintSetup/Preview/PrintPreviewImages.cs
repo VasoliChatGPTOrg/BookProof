@@ -37,20 +37,20 @@ internal sealed class PrintPreviewImages( PrintPreviewOptions options ) : IDispo
     }
 
     /// <summary>The image of a one-based unit at a resolution: the ordinary one, or the sharper one, which replaces any other sharper resolution.</summary>
-    internal Task<byte[]> GetAsync( int unit, int dpi )
+    internal Task<byte[]> GetAsync( int unit, int dpi, CancellationToken ct )
     {
         ObjectDisposedException.ThrowIf( _disposed, this );
         if ( dpi <= PreviewDpi )
-            return _ordinary.GetAsync( unit );
+            return _ordinary.GetAsync( unit, ct );
 
         if ( _sharp is not null && _sharpDpi == dpi )
-            return _sharp.GetAsync( unit );
+            return _sharp.GetAsync( unit, ct );
 
         RetireSharp();
         _sharp = new( options.CacheAt( dpi ) );
         _sharp.Bind( Bound );
         _sharpDpi = dpi;
-        return _sharp.GetAsync( unit );
+        return _sharp.GetAsync( unit, ct );
     }
 
     public void Dispose()

@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.PrintSetup;
 
@@ -28,7 +29,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     /// The units of one print in the group the stage shows, with the print they come from and the resolution of their
     /// images. A newer generation asks for the images again; an image asked for by an older one is dropped.
     /// </summary>
-    private sealed class StageHalf( PrintArtifacts artifacts, PrintProfile profile, PrintPreviewImages images, Grid units, TextBlock? caption, bool before )
+    private sealed class StageHalf( PrintArtifacts artifacts, PrintProfile profile, PrintPreviewImages images, Grid units, TextBlock? caption, bool before ) : IDisposable
     {
         internal PrintArtifacts Artifacts => artifacts;
 
@@ -44,7 +45,16 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
         internal int Dpi { get; set; }
 
-        internal int Generation { get; set; }
+        internal LatestOperation Loading { get; } = new();
+
+        public void Dispose()
+        {
+            Loading.Dispose();
+            foreach ( var unit in Shown )
+            {
+                unit.Image = null;
+            }
+        }
 
         internal IEnumerable<PrintPreviewUnit> Shown => units.Children.OfType<PrintPreviewUnit>();
     }
@@ -455,9 +465,9 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
     private void ClearStage()
     {
-        foreach ( var unit in _halves.SelectMany( half => half.Shown ) )
+        foreach ( var half in _halves )
         {
-            unit.Image = null;
+            half.Dispose();
         }
 
         _halves.Clear();
@@ -620,12 +630,10 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     /// <summary>Asks for the images of a print's units at the resolution of the scale; each keeps its image until the new one arrives.</summary>
     private void LoadHalf( StageHalf half )
     {
-        var generation = ++ half.Generation;
         var count = UnitCount( half.Artifacts );
-        foreach ( var shown in half.Shown.Where( unit => unit.Unit < count ) )
-        {
-            _loads.Add( LoadAsync( half.Images, shown.Unit, half.Dpi, () => half.Generation == generation && _halves.Contains( half ), bitmap => shown.Image = bitmap ) );
-        }
+        _loads.Add( half.Loading.RunAsync( work => Task.WhenAll( half.Shown
+            .Where( unit => unit.Unit < count )
+            .Select( shown => LoadAsync( half.Images, shown.Unit, half.Dpi, work.Token, bitmap => shown.Image = bitmap ) ) ) ) );
     }
 
     /// <summary>Zooms by the stated steps from the scale shown now, while Control is held.</summary>
@@ -814,17 +822,17 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             row.Bind( BorderBrushProperty, row.GetResourceObservable( PrintPreviewUnit.ChangeColors( false ).Ink ) );
         }
 
-        bool attached;
+        LatestOperation loading = new();
+        var generation = _generation;
 
         row.AttachedToVisualTree += ( _, _ ) =>
         {
-            attached = true;
-            var generation = _generation;
-            _loads.Add( LoadAsync( _images, thumbnail.Unit, _options.PreviewDpi, () => generation == _generation, ShowThumbnail ) );
+            _loads.RemoveAll( load => load.IsCompleted );
+            _loads.Add( loading.RunAsync( work => LoadAsync( _images, thumbnail.Unit, _options.PreviewDpi, work.Token, ShowThumbnail ) ) );
         };
         row.DetachedFromVisualTree += ( _, _ ) =>
         {
-            attached = false;
+            loading.Cancel();
             ( image.Source as IDisposable )?.Dispose();
             image.Source = null;
         };
@@ -832,7 +840,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
         void ShowThumbnail( Bitmap bitmap )
         {
-            if ( !attached )
+            if ( generation != _generation )
             {
                 bitmap.Dispose();
                 return;
@@ -845,13 +853,13 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     }
 
     /// <summary>Renders one unit of a bound PDF at a resolution on a worker and hands its image over, unless it is no longer wanted by then.</summary>
-    private async Task LoadAsync( PrintPreviewImages images, int unit, int dpi, Func<bool> wanted, Action<Bitmap> show )
+    private async Task LoadAsync( PrintPreviewImages images, int unit, int dpi, CancellationToken ct, Action<Bitmap> show )
     {
         try
         {
-            var png = await images.GetAsync( unit + 1, dpi );
-            var bitmap = await Task.Run( () => PdfDisplayBitmap.Create( png, false ) );
-            if ( !wanted() || _disposed )
+            var png = await images.GetAsync( unit + 1, dpi, ct );
+            var bitmap = await Task.Run( () => PdfDisplayBitmap.Create( png, false ), ct );
+            if ( ct.IsCancellationRequested || _disposed )
             {
                 bitmap.Dispose();
                 return;
