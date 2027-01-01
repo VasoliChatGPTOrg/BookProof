@@ -66,13 +66,14 @@ public sealed partial class WorkflowTests
     {
         var steps = Steps( Load( "module.yml" )[ "jobs" ][ "verify" ] ).ToList();
         var restore = Assert.Single( steps, step => Field( step, "id" ) == "semantic" );
-        Assert.Contains( "!inputs.rebuild_modules", Field( restore, "if" ) );
+        Assert.Equal( "${{ !inputs.rebuild_modules && steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name == 'push' }}", Field( restore, "if" ) );
         var worker = Assert.Single( steps, step => Field( step, "id" ) == "worker" );
-        Assert.Equal( "${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' || 'off' }}", Field( worker[ "env" ], "BOOKPROOF_IMPACT" ) );
+        const string mode = "${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' || " +
+            "inputs.rebuild_modules && github.event_name == 'workflow_dispatch' && 'observe' || 'off' }}";
+        Assert.Equal( mode, Field( worker[ "env" ], "BOOKPROOF_IMPACT" )?.ReplaceLineEndings( " " ), ignoreWhiteSpaceDifferences: true );
         Assert.Equal( "${{ steps.semantic.outputs.cache-matched-key }}", Field( worker[ "env" ], "IMPACT_MATCH" ) );
         var save = Assert.Single( steps, step => Field( step, "name" ) == "Cache verified scoped analysis" );
-        Assert.Contains( "github.ref == 'refs/heads/main'", Field( save, "if" ) );
-        Assert.Contains( "steps.worker.outputs.semantic != ''", Field( save, "if" ) );
+        Assert.Equal( "steps.worker.outputs.semantic != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'", Field( save, "if" ) );
         Assert.True( steps.IndexOf( restore ) < steps.IndexOf( worker ) && steps.IndexOf( worker ) < steps.IndexOf( save ) );
     }
 
