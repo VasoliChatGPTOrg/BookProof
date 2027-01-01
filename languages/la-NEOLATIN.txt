@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · programma lingua {1} ostendit, non p
 ShellText.InterfaceLanguageFontNote	{0} · hoc instrumentum typos hujus scripturae non habet
 ShellText.InterfaceLanguageNoMatch	Nulla lingua, quae praesto sit, hoc nomen habet.
 ShellText.InterfaceLanguageScope	Mutatio statim valet. Liber, lingua ejus et schedae tuae, ut sunt, manent.
+ShellText.AssistantPrivacy	Secretum adiutoris
+ShellText.AssistantOffline	Nullus adiutor conexus est. Data libri nulli adiutori traduntur.
+ShellText.AssistantHideBook	Librum apertum omnibus adiutoribus cela
+ShellText.AssistantActivitySummary	Recentes huius libri petitiones — probatae {0}, reiectae {1}
 SourceEditingErrors.BrokenLinkMessage	Nexus “{0}” subsidium vel partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Nexus ruptus
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tessera fontis ipsa inveniri non potest; purgatio cancellata est.

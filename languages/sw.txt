@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · huonyesha kiolesura kwa {1}, si kwa 
 ShellText.InterfaceLanguageFontNote	{0} · kifaa hiki hakina fonti ya herufi hizi
 ShellText.InterfaceLanguageNoMatch	Hakuna lugha inayopatikana yenye jina hili.
 ShellText.InterfaceLanguageScope	Badiliko hutumika mara moja. Kitabu, lugha yake na rasimu zako hubaki kama zilivyo.
+ShellText.AssistantPrivacy	Faragha ya msaidizi
+ShellText.AssistantOffline	Hakuna msaidizi aliyeunganishwa. Hakuna data ya kitabu inayoshirikiwa na wasaidizi.
+ShellText.AssistantHideBook	Ficha kitabu hiki kwa wasaidizi wote kikiwa wazi
+ShellText.AssistantActivitySummary	Maombi ya hivi karibuni ya kitabu hiki — yameruhusiwa {0}, yamekataliwa {1}
 SourceEditingErrors.BrokenLinkMessage	Kiungo “{0}” kinataja rasilimali au kijisehemu kisichomo katika kitabu.
 SourceEditingErrors.BrokenLinkRule	Kiungo kilichovunjika
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tagi halisi ya chanzo haikupatikana; usafishaji umeghairiwa.

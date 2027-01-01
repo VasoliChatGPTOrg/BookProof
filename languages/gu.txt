@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · ઇન્ટરફેસ {1}મા�
 ShellText.InterfaceLanguageFontNote	{0} · આ ઉપકરણ પર આ લિપિનો ફૉન્ટ નથી
 ShellText.InterfaceLanguageNoMatch	આ નામની કોઈ ભાષા ઉપલબ્ધ નથી.
 ShellText.InterfaceLanguageScope	ફેરફાર તરત લાગુ થાય છે. પુસ્તક, તેની ભાષા અને તમારા ડ્રાફ્ટ જેમ છે તેમ રહે છે.
+ShellText.AssistantPrivacy	સહાયકની ગોપનીયતા
+ShellText.AssistantOffline	કોઈ સહાયક જોડાયેલ નથી. પુસ્તકની માહિતી કોઈ સહાયક સાથે શેર થતી નથી.
+ShellText.AssistantHideBook	આ પુસ્તક ખુલ્લું હોય ત્યાં સુધી બધા સહાયકોથી છુપાવો
+ShellText.AssistantActivitySummary	આ પુસ્તક માટેની તાજેતરની વિનંતીઓ — મંજૂર {0}, નામંજૂર {1}
 SourceEditingErrors.BrokenLinkMessage	લિંક “{0}” એવા સંસાધન કે ફ્રૅગમેન્ટનું નામ આપે છે જે પુસ્તકમાં નથી.
 SourceEditingErrors.BrokenLinkRule	તૂટેલી લિંક
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ચોક્કસ સ્રોત ટૅગ મળતું નથી; સફાઈ રદ થઈ.

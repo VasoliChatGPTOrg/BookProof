@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · a felület {1} nyelven jelenik meg, 
 ShellText.InterfaceLanguageFontNote	{0} · ezen az eszközön nincs betűtípus ehhez az íráshoz
 ShellText.InterfaceLanguageNoMatch	Egyetlen elérhető nyelvnek sincs ilyen neve.
 ShellText.InterfaceLanguageScope	A módosítás azonnal érvénybe lép. A könyv, annak nyelve és a piszkozatok nem változnak.
+ShellText.AssistantPrivacy	Asszisztens adatvédelme
+ShellText.AssistantOffline	Nincs csatlakoztatott asszisztens. A könyv adatait egyetlen asszisztens sem kapja meg.
+ShellText.AssistantHideBook	A könyv elrejtése minden asszisztens elől, amíg nyitva van
+ShellText.AssistantActivitySummary	A könyvre vonatkozó legutóbbi kérések – engedélyezve {0}, elutasítva {1}
 SourceEditingErrors.BrokenLinkMessage	A(z) „{0}” link olyan erőforrást vagy töredéket nevez meg, amely nincs a könyvben.
 SourceEditingErrors.BrokenLinkRule	Hibás link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	A pontos forrástag nem található; a tisztítás megszakítva.

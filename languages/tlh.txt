@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · jIHvaD {1} lo'lu'; mughlu'be'pu'
 ShellText.InterfaceLanguageFontNote	{0} · ngutlhmeyvamvaD ngutlh tu'qom ghajbe' De'wI'vam
 ShellText.InterfaceLanguageNoMatch	pongvam ghajbogh Hol tu'lu'be'.
 ShellText.InterfaceLanguageScope	DaH jIH Hol choHlu'. paq, HolDaj, ghItlhHommeylIj je luchoHlu'be'.
+ShellText.AssistantPrivacy	boQ pegh
+ShellText.AssistantOffline	rar pagh boQ. pagh boQvaD paq De' nob De'wI'.
+ShellText.AssistantHideBook	poStaHvIS paqvam, Hoch boQpu'vo' yISo'
+ShellText.AssistantActivitySummary	paqvamvaD qawHaqDaq tlhoblu'pu' — chaw'lu'pu' {0}, lajbe'lu'pu' {1}
 SourceEditingErrors.BrokenLinkMessage	jo 'ay' ghap ngu' rarwI' “{0}”, 'ach paqDaq tu'lu'be'.
 SourceEditingErrors.BrokenLinkRule	rarwI' ghorlu'pu'bogh
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Hal Doch per SamlaHbe' BookProof; Say'moHghach qIllu'pu'.

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · पटलपाठः “{1}” इ�
 ShellText.InterfaceLanguageFontNote	{0} · अस्मिन् उपकरणे अस्याः लिपेः अक्षररूपं नास्ति
 ShellText.InterfaceLanguageNoMatch	एतन्नाम्ना उपलब्धा भाषा नास्ति।
 ShellText.InterfaceLanguageScope	परिवर्तनं सद्यः प्रवर्तते। ग्रन्थः तस्य भाषा पाण्डुलेखाश्च यथावत् तिष्ठन्ति।
+ShellText.AssistantPrivacy	सहायकस्य गोपनीयता
+ShellText.AssistantOffline	न कोऽपि सहायकः सम्बद्धः। ग्रन्थस्य विवरणं कस्मैचिदपि सहायकाय न दीयते।
+ShellText.AssistantHideBook	यावदयं ग्रन्थ उद्घाटितस्तावत्सर्वेभ्यः सहायकेभ्यो गोपय
+ShellText.AssistantActivitySummary	अस्य ग्रन्थस्य नूतनयाचनाः — स्वीकृताः {0}, निरस्ताः {1}
 SourceEditingErrors.BrokenLinkMessage	“{0}” इति परिसन्धिः यत् ग्रन्थाङ्गम् अंशं वा निर्दिशति तत् ग्रन्थे नास्ति।
 SourceEditingErrors.BrokenLinkRule	भग्नः परिसन्धिः
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	आकरे यथार्थं सूचकं न लभ्यते; परिमार्जनं निवर्तितम्।

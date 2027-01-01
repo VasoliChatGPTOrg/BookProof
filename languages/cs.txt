@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · zobrazí rozhraní v jazyce {1}, vla
 ShellText.InterfaceLanguageFontNote	{0} · toto zařízení nemá pro toto písmo žádný font
 ShellText.InterfaceLanguageNoMatch	Žádný dostupný jazyk nemá tento název.
 ShellText.InterfaceLanguageScope	Změna se projeví okamžitě. Kniha, její jazyk a vaše koncepty zůstanou beze změny.
+ShellText.AssistantPrivacy	Soukromí asistenta
+ShellText.AssistantOffline	Není připojen žádný asistent. Údaje o knize se s asistenty nesdílejí.
+ShellText.AssistantHideBook	Skrýt tuto knihu před všemi asistenty, dokud je otevřená
+ShellText.AssistantActivitySummary	Nedávné žádosti o tuto knihu — povoleno {0}, zamítnuto {1}
 SourceEditingErrors.BrokenLinkMessage	Odkaz „{0}“ uvádí prostředek nebo fragment, který v knize není.
 SourceEditingErrors.BrokenLinkRule	Nefunkční odkaz
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Přesný tag ve zdroji nelze najít; čištění bylo zrušeno.

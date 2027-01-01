@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · 界面以 {1} 显示，没有单独�
 ShellText.InterfaceLanguageFontNote	{0} · 此设备没有该文字的字体
 ShellText.InterfaceLanguageNoMatch	没有此名称的可用语言。
 ShellText.InterfaceLanguageScope	更改立即生效。书籍、书籍语言和您的草稿保持不变。
+ShellText.AssistantPrivacy	助手隐私
+ShellText.AssistantOffline	未连接任何助手。不会与助手共享书籍数据。
+ShellText.AssistantHideBook	打开此书期间对所有助手隐藏此书
+ShellText.AssistantActivitySummary	此书的近期请求 — 已允许 {0}，已拒绝 {1}
 SourceEditingErrors.BrokenLinkMessage	链接“{0}”指向书籍中不存在的资源或片段。
 SourceEditingErrors.BrokenLinkRule	失效链接
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	无法定位确切的源代码标签；清理已取消。

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · ipinapakita ang interface sa {1}, hi
 ShellText.InterfaceLanguageFontNote	{0} · walang font para sa script na ito ang device na ito
 ShellText.InterfaceLanguageNoMatch	Walang available na wikang may ganitong pangalan.
 ShellText.InterfaceLanguageScope	Agad na magkakabisa ang pagbabago. Hindi magbabago ang aklat, ang wika nito at ang iyong mga draft.
+ShellText.AssistantPrivacy	Pagkapribado ng katulong
+ShellText.AssistantOffline	Walang nakakonektang katulong. Walang datos ng aklat na ibinabahagi sa katulong.
+ShellText.AssistantHideBook	Itago ang aklat na ito sa lahat ng katulong habang bukas
+ShellText.AssistantActivitySummary	Mga huling kahilingan para sa aklat — pinayagan {0}, tinanggihan {1}
 SourceEditingErrors.BrokenLinkMessage	Tumutukoy ang link na “{0}” sa resource o fragment na wala sa aklat.
 SourceEditingErrors.BrokenLinkRule	Sirang link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Hindi matukoy ang eksaktong tag sa source; kinansela ang paglilinis.

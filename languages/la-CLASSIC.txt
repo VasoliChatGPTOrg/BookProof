@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · instrumentum lingua {1} ostendit, no
 ShellText.InterfaceLanguageFontNote	{0} · haec machina nullam formam his litteris aptam habet
 ShellText.InterfaceLanguageNoMatch	Nulla lingua hoc nomen habet.
 ShellText.InterfaceLanguageScope	Mutatio statim valet. Liber, lingua eius, adversaria tua manent, ut sunt.
+ShellText.AssistantPrivacy	Secreta adiutoris
+ShellText.AssistantOffline	Nullus adiutor coniunctus est. Nihil ex libro cum adiutoribus communicatur.
+ShellText.AssistantHideBook	Hunc librum, dum patet, ab omnibus adiutoribus cela
+ShellText.AssistantActivitySummary	Postremae de hoc libro petitiones — admissae {0}, reiectae {1}
 SourceEditingErrors.BrokenLinkMessage	Vinculum “{0}” rem aut partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Vinculum ruptum
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ipsa tessera fontis reperiri non potest; purgatio omissa est.

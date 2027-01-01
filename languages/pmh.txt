@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · पओअं {1} इइ भासा
 ShellText.InterfaceLanguageFontNote	{0} · एअम्मि जंते एआए लिवीए अक्खररूअं णत्थि
 ShellText.InterfaceLanguageNoMatch	एएण णामेण लब्भा भासा का वि णत्थि.
 ShellText.InterfaceLanguageScope	परिवत्तणं झत्ति पउज्जइ. पोत्थअं, तस्स भासा, तुम्हाणं पंडुलेहा अ तह च्चेअ चिट्ठंति.
+ShellText.AssistantPrivacy	सहाअस्स गोवणिज्जदा
+ShellText.AssistantOffline	को वि सहाओ ण जोडिओ। पोत्थअस्स विसओ कस्स वि सहाअस्स ण दिज्जइ।
+ShellText.AssistantHideBook	जाव इमं पोत्थअं उग्घाडिअं ताव सव्वेहिं सहाएहिं गोवेहि
+ShellText.AssistantActivitySummary	इमस्स पोत्थअस्स णवजाअणाओ — अणुण्णाआओ {0}, पडिसिद्धाओ {1}
 SourceEditingErrors.BrokenLinkMessage	संबंधो “{0}” तं साहणं खंडं वा णिद्दिसइ जं पोत्थए णत्थि.
 SourceEditingErrors.BrokenLinkRule	भग्गो संबंधो
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	उग्गमे णिच्छिअं लंछणं लहिउं ण तीरइ; पमज्जणं णिवारिअं.

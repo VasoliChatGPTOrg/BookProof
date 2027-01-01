@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	⁨{0}⁩ · انٹرفیس ⁨{1}⁩ می�
 ShellText.InterfaceLanguageFontNote	⁨{0}⁩ · اس آلے میں اس رسم الخط کا کوئی فونٹ نہیں
 ShellText.InterfaceLanguageNoMatch	کسی دستیاب زبان کا یہ نام نہیں۔
 ShellText.InterfaceLanguageScope	تبدیلی فوراً لاگو ہوتی ہے۔ کتاب، اس کی زبان اور آپ کے مسودے جوں کے توں رہتے ہیں۔
+ShellText.AssistantPrivacy	معاون کی رازداری
+ShellText.AssistantOffline	کوئی معاون منسلک نہیں ہے۔ کتاب کا مواد کسی معاون سے شیئر نہیں کیا جا رہا۔
+ShellText.AssistantHideBook	جب تک یہ کتاب کھلی ہے اسے تمام معاونین سے چھپائیں
+ShellText.AssistantActivitySummary	اس کتاب کی حالیہ درخواستیں — منظور ⁨{0}⁩، مسترد ⁨{1}⁩
 SourceEditingErrors.BrokenLinkMessage	لنک “⁨{0}⁩” ایسے وسیلے یا فریگمنٹ کا نام لیتا ہے جو کتاب میں نہیں۔
 SourceEditingErrors.BrokenLinkRule	ٹوٹا ہوا لنک
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	سورس کا عین ٹیگ نہیں ملا؛ صفائی منسوخ کر دی گئی۔

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · toki ilo li kepeken {1}. nasin toki 
 ShellText.InterfaceLanguageFontNote	{0} · ilo ni li jo ala e kulupu sitelen tawa sitelen ni
 ShellText.InterfaceLanguageNoMatch	nasin toki ala li jo e nimi ni.
 ShellText.InterfaceLanguageScope	ante li kama lon tenpo ni. lipu suli en nasin toki ona en toki pali sina li ante ala.
+ShellText.AssistantPrivacy	len tan ilo pona
+ShellText.AssistantOffline	ilo pona ala li wan. sona pi lipu suli li tawa ilo pona ala.
+ShellText.AssistantHideBook	lipu suli ni li open la o len e ona tan ilo pona ale
+ShellText.AssistantActivitySummary	wile sin pi lipu suli ni — mi ken {0}, mi ken ala {1}
 SourceEditingErrors.BrokenLinkMessage	linja tawa “{0}” li tawa ijo lipu anu kipisi. taso ona li lon ala lipu suli.
 SourceEditingErrors.BrokenLinkRule	linja tawa pakala
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ilo li ken ala alasa e nimi ilo ni. pali pona li pini.

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · menampilkan antarmuka dalam {1}, buk
 ShellText.InterfaceLanguageFontNote	{0} · perangkat ini tidak memiliki font untuk aksara ini
 ShellText.InterfaceLanguageNoMatch	Tidak ada bahasa yang tersedia dengan nama ini.
 ShellText.InterfaceLanguageScope	Perubahan langsung berlaku. Buku, bahasanya, dan draf Anda tetap apa adanya.
+ShellText.AssistantPrivacy	Privasi asisten
+ShellText.AssistantOffline	Tidak ada asisten yang terhubung. Data buku tidak dibagikan kepada asisten mana pun.
+ShellText.AssistantHideBook	Sembunyikan buku ini dari semua asisten selama terbuka
+ShellText.AssistantActivitySummary	Permintaan terbaru untuk buku ini — diizinkan {0}, ditolak {1}
 SourceEditingErrors.BrokenLinkMessage	Tautan “{0}” menyebut sumber daya atau fragmen yang tidak ada dalam buku.
 SourceEditingErrors.BrokenLinkRule	Tautan rusak
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tidak dapat menemukan tag sumber yang tepat; pembersihan dibatalkan.

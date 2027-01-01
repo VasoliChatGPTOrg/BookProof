@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · 界面用{1}显示，呒没自家个
 ShellText.InterfaceLanguageFontNote	{0} · 搿台设备呒没搿种文字个字体
 ShellText.InterfaceLanguageNoMatch	可以用个语言里向，呒没叫搿个名称个。
 ShellText.InterfaceLanguageScope	改动马上生效。书、书个语言搭侬个草稿侪勿变。
+ShellText.AssistantPrivacy	助手隐私
+ShellText.AssistantOffline	呒没接通助手。书里向个资料呒没分拨助手。
+ShellText.AssistantHideBook	搿本书开牢个辰光勿拨所有助手看见
+ShellText.AssistantActivitySummary	搿本书最近个请求 — 同意 {0}，拒绝 {1}
 SourceEditingErrors.BrokenLinkMessage	链接“{0}”指个资源或者片段勿辣书里向。
 SourceEditingErrors.BrokenLinkRule	断脱个链接
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	寻勿着准确个源码标签；清理取消了。

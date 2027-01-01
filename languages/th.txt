@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · แสดงอินเทอร์
 ShellText.InterfaceLanguageFontNote	{0} · อุปกรณ์นี้ไม่มีฟอนต์สำหรับตัวเขียนนี้
 ShellText.InterfaceLanguageNoMatch	ไม่มีภาษาที่พร้อมใช้งานซึ่งมีชื่อนี้
 ShellText.InterfaceLanguageScope	การเปลี่ยนแปลงมีผลทันที หนังสือ ภาษาของหนังสือ และฉบับร่างของคุณยังคงเดิม
+ShellText.AssistantPrivacy	ความเป็นส่วนตัวของผู้ช่วย
+ShellText.AssistantOffline	ไม่มีผู้ช่วยเชื่อมต่ออยู่ ไม่มีการแชร์ข้อมูลหนังสือกับผู้ช่วย
+ShellText.AssistantHideBook	ซ่อนหนังสือเล่มนี้จากผู้ช่วยทุกคนขณะเปิดอยู่
+ShellText.AssistantActivitySummary	คำขอล่าสุดสำหรับหนังสือเล่มนี้ — อนุญาต {0} ปฏิเสธ {1}
 SourceEditingErrors.BrokenLinkMessage	ลิงก์ “{0}” ระบุทรัพยากรหรือแฟรกเมนต์ที่ไม่มีในหนังสือ
 SourceEditingErrors.BrokenLinkRule	ลิงก์เสีย
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ไม่พบตำแหน่งที่แน่นอนของแท็กในซอร์ส ยกเลิกการล้างส่วนเกินแล้ว

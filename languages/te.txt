@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · దీనికి సొంత అ�
 ShellText.InterfaceLanguageFontNote	{0} · ఈ లిపికి ఈ పరికరంలో ఫాంట్ లేదు
 ShellText.InterfaceLanguageNoMatch	అందుబాటులో ఉన్న ఏ భాషకూ ఈ పేరు లేదు.
 ShellText.InterfaceLanguageScope	మార్పు వెంటనే వర్తిస్తుంది. పుస్తకం, దాని భాష, మీ డ్రాఫ్ట్‌లు అలాగే ఉంటాయి.
+ShellText.AssistantPrivacy	సహాయకుడి గోప్యత
+ShellText.AssistantOffline	ఏ సహాయకుడూ కనెక్ట్ కాలేదు. పుస్తక డేటాను ఏ సహాయకుడితోనూ పంచుకోవడం లేదు.
+ShellText.AssistantHideBook	ఈ పుస్తకం తెరిచి ఉన్నంత వరకు సహాయకులందరికీ కనిపించకుండా ఉంచండి
+ShellText.AssistantActivitySummary	ఈ పుస్తకం కోసం ఇటీవలి అభ్యర్థనలు — ఆమోదించినవి {0}, తిరస్కరించినవి {1}
 SourceEditingErrors.BrokenLinkMessage	“{0}” లింక్ సూచించే వనరు లేదా ఫ్రాగ్మెంట్ పుస్తకంలో లేదు.
 SourceEditingErrors.BrokenLinkRule	విరిగిన లింక్
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ఖచ్చితమైన మూల ట్యాగ్ కనపడలేదు; శుభ్రపరచడం రద్దయింది.

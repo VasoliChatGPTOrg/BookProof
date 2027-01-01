@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · BookProof ina {1} ukallam, ul ina š
 ShellText.InterfaceLanguageFontNote	{0} · unūtu annītu zīma ana ṭupšarrūti annīti ul īšu
 ShellText.InterfaceLanguageNoMatch	Lišānu ša zikra annâ īšû ul ibašši.
 ShellText.InterfaceLanguageScope	Nukkurtu zamar iššakkan. Iškāru, lišānšu u liginnūka kīma ibaššû izzazzū.
+ShellText.AssistantPrivacy	Pirišti rēṣi
+ShellText.AssistantOffline	Rēṣu ul rakis. Qereb iškāri ana rēṣi ul innaddin.
+ShellText.AssistantHideBook	Adi iškāru annû petû eli kal rēṣī kutum
+ShellText.AssistantActivitySummary	Eršētu arkâtu ša iškāri annî — maḫrātu {0}, nasḫātu {1}
 SourceEditingErrors.BrokenLinkMessage	Riksu “{0}” būša ū ašra ša ina iškāri lā ibaššû inambi.
 SourceEditingErrors.BrokenLinkRule	Riksu ḫepû
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kunuk išdi kīnu ul innammar; ullulu ezib.

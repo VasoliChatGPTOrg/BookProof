@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · 器面以 {1} 示之，非其自有�
 ShellText.InterfaceLanguageFontNote	{0} · 此機無此文字之字體
 ShellText.InterfaceLanguageNoMatch	可用之語言，無有此名者。
 ShellText.InterfaceLanguageScope	所改立行。書、書之語言與草稿皆如故。
+ShellText.AssistantPrivacy	輔者之密
+ShellText.AssistantOffline	未連輔者，書中之事亦未傳焉。
+ShellText.AssistantHideBook	書開之時，勿使諸輔者見之
+ShellText.AssistantActivitySummary	此書近請，許 {0}，拒 {1}
 SourceEditingErrors.BrokenLinkMessage	鉤連「{0}」所指之書件或篇內之處，書中無之。
 SourceEditingErrors.BrokenLinkRule	斷連
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	底文標記之確處不可得；清理已罷。

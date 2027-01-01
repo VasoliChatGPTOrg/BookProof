@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · མདུན་ངོས {1} ལ་�
 ShellText.InterfaceLanguageFontNote	{0} · ཡོ་བྱད་འདིར་ཡིག་རིགས་འདིའི་ཡིག་གཟུགས་མེད་པ
 ShellText.InterfaceLanguageNoMatch	རྙེད་རུང་གི་སྐད་ལ་མིང་འདི་ཅན་མེད་དོ།
 ShellText.InterfaceLanguageScope	འགྱུར་བ་འཕྲལ་དུ་འཇུག་གོ། གླེགས་བམ་དང་དེའི་སྐད་དང་ཟིན་བྲིས་རང་སོར་གནས་སོ།
+ShellText.AssistantPrivacy	གྲོགས་བྱེད་ཀྱི་གསང་བ།
+ShellText.AssistantOffline	གྲོགས་བྱེད་གང་དང་ཡང་མ་སྦྲེལ། གླེགས་བམ་གྱི་ནང་དོན་གྲོགས་བྱེད་ལ་མི་སྤྲོད།
+ShellText.AssistantHideBook	གླེགས་བམ་འདི་ཁ་ཕྱེ་བའི་རིང་གྲོགས་བྱེད་ཀུན་ལས་སྦོས།
+ShellText.AssistantActivitySummary	གླེགས་བམ་འདིའི་ཞུ་བ་གསར་པ། གནང་བ་ {0} བཀག་པ་ {1}
 SourceEditingErrors.BrokenLinkMessage	འབྲེལ་ཐག “{0}” ཞེས་པས་གླེགས་བམ་ན་མེད་པའི་རྒྱུ་ཆའམ་ཟུར་ཞིག་སྟོན་ནོ།
 SourceEditingErrors.BrokenLinkRule	ཆད་པའི་འབྲེལ་ཐག
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	གཞི་ཡིག་གི་བྱང་བུ་ངེས་པར་རྙེད་མ་ནུས་སོ། བྱི་དོར་བཤོལ་ལོ།

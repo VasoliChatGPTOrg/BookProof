@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	⁨{0}⁩ · יראה את הפנים ב־�
 ShellText.InterfaceLanguageFontNote	⁨{0}⁩ · אין בכלי הזה צורת אות לכתב הזה
 ShellText.InterfaceLanguageNoMatch	אין לשון נמצאת אשר לה השם הזה.
 ShellText.InterfaceLanguageScope	החליפה תוקם מיד. הספר, לשונו וגלמיך יעמדו כאשר הם.
+ShellText.AssistantPrivacy	סוד העוזר
+ShellText.AssistantOffline	אין עוזר חָבֵר ולא יינתנו דברי הספר לעוזר.
+ShellText.AssistantHideBook	הסתר את הספר הזה מכל עוזר בעודו פתוח
+ShellText.AssistantActivitySummary	השאלות האחרונות על הספר הזה — נענו ⁨{0}⁩, נדחו ⁨{1}⁩
 SourceEditingErrors.BrokenLinkMessage	הנתיב "⁨{0}⁩" יקרא בשם אוצר או פלח אשר איננו בספר.
 SourceEditingErrors.BrokenLinkRule	נתיב שבור
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	לא יכל חותם המקור להמצא במקומו; הטהרה הופרה.

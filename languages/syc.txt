@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	⁨{0}⁩ · ܡܚܘܐ ܦܪܨܘܦܐ ܒܠܫܢ
 ShellText.InterfaceLanguageFontNote	⁨{0}⁩ · ܠܝܬ ܒܡܐܢܐ ܗܢܐ ܟܪܩܛܝܪܐ ܠܐܬܘ̈ܬܐ ܗܠܝܢ
 ShellText.InterfaceLanguageNoMatch	ܠܝܬ ܠܫܢܐ ܥܬܝܕܐ ܒܫܡܐ ܗܢܐ.
 ShellText.InterfaceLanguageScope	ܫܘܚܠܦܐ ܡܫܬܡܠܐ ܡܚܕܐ. ܟܬܒܐ ܘܠܫܢܗ ܘܪ̈ܘܫܡܐ ܕܝܠܟ ܡܩܘܝܢ ܐܝܟ ܕܐܝܬܝܗܘܢ.
+ShellText.AssistantPrivacy	ܐܪܙܐ ܕܡܥܕܪܢܐ
+ShellText.AssistantOffline	ܠܝܬ ܡܥܕܪܢܐ ܕܡܚܒܪ. ܡ̈ܠܐ ܕܟܬܒܐ ܠܐ ܡܬܝܗ̈ܒܢ ܠܐܢܫ ܡܢ ܡܥܕܪ̈ܢܐ.
+ShellText.AssistantHideBook	ܛܫܝ ܠܟܬܒܐ ܗܢܐ ܡܢ ܟܠܗܘܢ ܡܥܕܪ̈ܢܐ ܟܡܐ ܕܦܬܝܚ
+ShellText.AssistantActivitySummary	ܒܥ̈ܘܬܐ ܚܕ̈ܬܬܐ ܕܟܬܒܐ ܗܢܐ — ܐܬܩܒܠ ⁨{0}⁩، ܐܬܕܚܝ ⁨{1}⁩
 SourceEditingErrors.BrokenLinkMessage	ܐܣܘܪܐ “⁨{0}⁩” ܡܫܡܗ ܦܘܪܣܐ ܐܘ ܩܨܝܐ ܕܠܝܬܘܗܝ ܒܟܬܒܐ.
 SourceEditingErrors.BrokenLinkRule	ܐܣܘܪܐ ܬܒܝܪܐ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ܠܐ ܡܨܝܐ ܕܢܫܬܟܚ ܬܓܐ ܕܡܒܘܥܐ ܒܚܬܝܬܘܬܐ؛ ܕܘܟܝܐ ܐܬܒܛܠ.

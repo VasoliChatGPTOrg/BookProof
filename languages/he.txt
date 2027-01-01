@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	⁨{0}⁩ · הממשק מוצג ב-⁨{1}�
 ShellText.InterfaceLanguageFontNote	⁨{0}⁩ · במכשיר הזה אין גופן לכתב הזה
 ShellText.InterfaceLanguageNoMatch	אין שפה זמינה בשם הזה.
 ShellText.InterfaceLanguageScope	השינוי חל מיד. הספר, השפה שלו והטיוטות נשארים כפי שהם.
+ShellText.AssistantPrivacy	פרטיות העוזר
+ShellText.AssistantOffline	אין עוזר מחובר. נתוני הספר אינם משותפים עם עוזרים.
+ShellText.AssistantHideBook	הסתרת הספר מכל העוזרים כל עוד הוא פתוח
+ShellText.AssistantActivitySummary	בקשות אחרונות לספר זה — אושרו ⁨{0}⁩, נדחו ⁨{1}⁩
 SourceEditingErrors.BrokenLinkMessage	הקישור "⁨{0}⁩" מפנה אל משאב או מקטע שאינו בספר.
 SourceEditingErrors.BrokenLinkRule	קישור שבור
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	לא ניתן לאתר את התגית המדויקת בקוד; הניקוי בוטל.

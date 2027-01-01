@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · arayüzü kendi çevirisiyle değil,
 ShellText.InterfaceLanguageFontNote	{0} · bu cihazda bu yazı sistemi için yazı tipi yok
 ShellText.InterfaceLanguageNoMatch	Bu adda kullanılabilir bir dil yok.
 ShellText.InterfaceLanguageScope	Değişiklik hemen uygulanır. Kitap, kitabın dili ve taslaklarınız olduğu gibi kalır.
+ShellText.AssistantPrivacy	Asistan gizliliği
+ShellText.AssistantOffline	Bağlı asistan yok. Kitap verileri hiçbir asistanla paylaşılmıyor.
+ShellText.AssistantHideBook	Bu kitabı açık olduğu sürece tüm asistanlardan gizle
+ShellText.AssistantActivitySummary	Bu kitapla ilgili son istekler — kabul edilen {0}, reddedilen {1}
 SourceEditingErrors.BrokenLinkMessage	“{0}” bağlantısı, kitapta olmayan bir dosyayı veya parçayı gösteriyor.
 SourceEditingErrors.BrokenLinkRule	Kırık bağlantı
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kaynak etiketinin tam yeri bulunamıyor; temizleme iptal edildi.

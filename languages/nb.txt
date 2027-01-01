@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · viser grensesnittet på {1}, ikke i 
 ShellText.InterfaceLanguageFontNote	{0} · denne enheten har ingen skrift for dette skriftsystemet
 ShellText.InterfaceLanguageNoMatch	Ingen tilgjengelige språk har dette navnet.
 ShellText.InterfaceLanguageScope	Endringen gjelder med en gang. Boken, bokens språk og utkastene dine er uendret.
+ShellText.AssistantPrivacy	Personvern for assistenter
+ShellText.AssistantOffline	Ingen assistent er tilkoblet. Ingen bokdata deles med assistenter.
+ShellText.AssistantHideBook	Skjul denne boken for alle assistenter mens den er åpen
+ShellText.AssistantActivitySummary	Siste forespørsler om boken – godkjent {0}, avslått {1}
 SourceEditingErrors.BrokenLinkMessage	Lenken «{0}» viser til en ressurs eller et fragment som ikke finnes i boken.
 SourceEditingErrors.BrokenLinkRule	Ødelagt lenke
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Fant ikke den nøyaktige taggen i kildekoden. Oppryddingen ble avbrutt.

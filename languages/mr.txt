@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · इंटरफेस स्वत�
 ShellText.InterfaceLanguageFontNote	{0} · या डिव्हाइसवर या लिपीचा फॉन्ट नाही
 ShellText.InterfaceLanguageNoMatch	या नावाची कोणतीही भाषा उपलब्ध नाही.
 ShellText.InterfaceLanguageScope	बदल लगेच लागू होतो. पुस्तक, त्याची भाषा आणि तुमचे मसुदे आहेत तसेच राहतात.
+ShellText.AssistantPrivacy	सहाय्यकाची गोपनीयता
+ShellText.AssistantOffline	कोणताही सहाय्यक जोडलेला नाही. पुस्तकाची माहिती कोणत्याही सहाय्यकाला दिली जात नाही.
+ShellText.AssistantHideBook	हे पुस्तक उघडे असेपर्यंत सर्व सहाय्यकांपासून लपवा
+ShellText.AssistantActivitySummary	या पुस्तकासाठी अलीकडील विनंत्या — मंजूर {0}, नाकारलेल्या {1}
 SourceEditingErrors.BrokenLinkMessage	लिंक “{0}” पुस्तकात नसलेल्या संसाधनाकडे किंवा फ्रॅगमेंटकडे निर्देश करते.
 SourceEditingErrors.BrokenLinkRule	तुटलेली लिंक
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	स्रोतातील नेमका टॅग सापडत नाही; साफसफाई रद्द केली.

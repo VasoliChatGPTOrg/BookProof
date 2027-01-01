@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · ⲥⲟⲩⲱⲛϩ ⲙⲡⲉⲡⲣⲟ
 ShellText.InterfaceLanguageFontNote	{0} · ⲙⲛ ⲧⲩⲡⲟⲥ ⲛⲥϩⲁⲓ ϩⲛ ⲧⲉⲓⲙⲏⲭⲁⲛⲏ ⲉⲧⲃⲉ ⲛⲉⲓⲥϩⲁⲓ
 ShellText.InterfaceLanguageNoMatch	ⲙⲛ ⲁⲥⲡⲉ ⲉⲥϣⲟⲟⲡ ⲙⲡⲉⲓⲣⲁⲛ.
 ShellText.InterfaceLanguageScope	ⲡϣⲓⲃⲉ ϣⲱⲡⲉ ⲛⲧⲉⲩⲛⲟⲩ. ⲡϫⲱⲱⲙⲉ, ⲧⲉϥⲁⲥⲡⲉ ⲙⲛ ⲛⲉⲕⲥⲭⲉⲇⲓⲟⲛ ⲛⲁϣⲓⲃⲉ ⲁⲛ.
+ShellText.AssistantPrivacy	ⲡϩⲱⲡ ⲙ̄ⲡⲃⲟⲏⲑⲟⲥ
+ShellText.AssistantOffline	ⲙⲛ̄ ⲃⲟⲏⲑⲟⲥ ⲥⲏϩ ⲉⲣⲟϥ. ⲛ̄ⲥⲉϯ ⲁⲛ ⲛ̄ⲛⲉⲧϩⲙ̄ ⲡϫⲱⲱⲙⲉ ⲛ̄ⲗⲁⲁⲩ ⲙ̄ⲃⲟⲏⲑⲟⲥ.
+ShellText.AssistantHideBook	ϩⲱⲡ ⲙ̄ⲡⲉⲓϫⲱⲱⲙⲉ ⲉⲛⲉⲃⲟⲏⲑⲟⲥ ⲧⲏⲣⲟⲩ ϩⲟⲥⲟⲛ ⲉϥⲟⲩⲏⲛ
+ShellText.AssistantActivitySummary	ⲛⲁⲓⲧⲏⲙⲁ ⲛ̄ⲃⲣ̄ⲣⲉ ⲙ̄ⲡⲉⲓϫⲱⲱⲙⲉ — ⲛⲉⲛⲧⲁⲩϣⲟⲡⲟⲩ {0}, ⲛⲉⲛⲧⲁⲩⲁⲣⲛⲁ ⲙ̄ⲙⲟⲟⲩ {1}
 SourceEditingErrors.BrokenLinkMessage	ⲧⲙⲣⲣⲉ “{0}” ⲧⲁⲩⲟ ⲛⲟⲩϩⲩⲗⲏ ⲏ ⲟⲩⲕⲗⲁⲥⲙⲁ ⲉⲛϥϩⲙ ⲡϫⲱⲱⲙⲉ ⲁⲛ.
 SourceEditingErrors.BrokenLinkRule	ⲙⲣⲣⲉ ⲉⲥϭⲟϫⲡ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ⲙⲡⲟⲩϣϭⲙϭⲟⲙ ⲉϭⲓⲛⲉ ⲛⲧⲉⲥⲫⲣⲁⲅⲓⲥ ⲉⲧⲟⲣϫ ϩⲛ ⲧⲡⲏⲅⲏ; ⲁⲩⲟⲩⲱⲥϥ ⲙⲡⲧⲃⲃⲟ.

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · nampilake antarmuka ing basa {1}, du
 ShellText.InterfaceLanguageFontNote	{0} · piranti iki ora nduweni font kanggo aksara iki
 ShellText.InterfaceLanguageNoMatch	Ora ana basa kasedhiya sing jenenge kaya ngono.
 ShellText.InterfaceLanguageScope	Owahan langsung ditrapake. Buku, basane lan draf tetep kaya saiki.
+ShellText.AssistantPrivacy	Privasi asisten
+ShellText.AssistantOffline	Ora ana asisten sing kasambung. Data buku ora diwènèhaké marang asisten.
+ShellText.AssistantHideBook	Singidaké buku iki saka kabèh asisten nalika isih dibukak
+ShellText.AssistantActivitySummary	Panjaluk pungkasan kanggo buku iki — ditampa {0}, ditolak {1}
 SourceEditingErrors.BrokenLinkMessage	Link “{0}” nyebut sumber daya utawa fragmen sing ora ana ing buku.
 SourceEditingErrors.BrokenLinkRule	Link pedhot
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tag sumber sing persis ora bisa ditemokake; reresik dibatalake.

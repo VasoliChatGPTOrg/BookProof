@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · monstra le interfacie in {1}, non in
 ShellText.InterfaceLanguageFontNote	{0} · iste apparato non ha un typo de character pro iste scriptura
 ShellText.InterfaceLanguageNoMatch	Nulle lingua disponibile ha iste nomine.
 ShellText.InterfaceLanguageScope	Le cambiamento es applicate immediatemente. Le libro, su lingua e vostre schizzos resta como illos es.
+ShellText.AssistantPrivacy	Confidentialitate del assistente
+ShellText.AssistantOffline	Nulle assistente es connectite. Nulle dato del libro es compartite con assistentes.
+ShellText.AssistantHideBook	Celar iste libro a tote le assistentes durante que illo es aperte
+ShellText.AssistantActivitySummary	Demandas recente pro iste libro — acceptate {0}, refusate {1}
 SourceEditingErrors.BrokenLinkMessage	Le ligamine “{0}” nomina un ressource o fragmento que non es in le libro.
 SourceEditingErrors.BrokenLinkRule	Ligamine rupte
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Le tag exacte del fonte non pote esser localisate; le nettation ha essite cancellate.

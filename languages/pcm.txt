@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · e dey show di interface for {1}, e n
 ShellText.InterfaceLanguageFontNote	{0} · dis device no get font for dis script
 ShellText.InterfaceLanguageNoMatch	No language dey wey get dis name.
 ShellText.InterfaceLanguageScope	Di change go apply at once. Di book, im language and your draft dem go stay as dem dey.
+ShellText.AssistantPrivacy	Assistant privacy
+ShellText.AssistantOffline	No assistant connect. We no dey share book data with any assistant.
+ShellText.AssistantHideBook	Hide dis book from all assistant as long as e dey open
+ShellText.AssistantActivitySummary	Recent request for dis book — dem allow {0}, dem reject {1}
 SourceEditingErrors.BrokenLinkMessage	Di link “{0}” dey call resource or fragment wey no dey inside di book.
 SourceEditingErrors.BrokenLinkRule	Link wey don break
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	We no fit find di exact source tag; we don cancel di cleaning.

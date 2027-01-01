@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · montras la interfaco en {1}, ne en p
 ShellText.InterfaceLanguageFontNote	{0} · ca aparato havas nula tiparo por ca skribo-sistemo
 ShellText.InterfaceLanguageNoMatch	Nula disponebla linguo havas ca nomo.
 ShellText.InterfaceLanguageScope	La chanjo aplikesas quik. La libro, lua linguo e vua kladi restas quale oli esas.
+ShellText.AssistantPrivacy	Privateso dil asistanto
+ShellText.AssistantOffline	Nula asistanto esas konektita. Nula informo pri la libro esas sendata ad asistanti.
+ShellText.AssistantHideBook	Celar ica libro de omna asistanti dum ol esas apertita
+ShellText.AssistantActivitySummary	Lasta demandi pri la libro — permisita {0}, refuzita {1}
 SourceEditingErrors.BrokenLinkMessage	La ligilo “{0}” indikas rezurso o fragmento qua ne esas en la libro.
 SourceEditingErrors.BrokenLinkRule	Ruptita ligilo
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	La exakta fonto-balizo ne povas trovesar; la netigo nuligesis.

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · ಇಂಟರ್‌ಫೇಸ್ ಅ�
 ShellText.InterfaceLanguageFontNote	{0} · ಈ ಸಾಧನದಲ್ಲಿ ಈ ಲಿಪಿಗೆ ಫಾಂಟ್ ಇಲ್ಲ
 ShellText.InterfaceLanguageNoMatch	ಲಭ್ಯವಿರುವ ಯಾವ ಭಾಷೆಗೂ ಈ ಹೆಸರಿಲ್ಲ.
 ShellText.InterfaceLanguageScope	ಬದಲಾವಣೆ ತಕ್ಷಣ ಅನ್ವಯವಾಗುತ್ತದೆ. ಪುಸ್ತಕ, ಅದರ ಭಾಷೆ ಮತ್ತು ನಿಮ್ಮ ಕರಡುಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.
+ShellText.AssistantPrivacy	ಸಹಾಯಕನ ಗೌಪ್ಯತೆ
+ShellText.AssistantOffline	ಯಾವುದೇ ಸಹಾಯಕ ಸಂಪರ್ಕದಲ್ಲಿಲ್ಲ. ಪುಸ್ತಕದ ಮಾಹಿತಿಯನ್ನು ಯಾವುದೇ ಸಹಾಯಕನೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುತ್ತಿಲ್ಲ.
+ShellText.AssistantHideBook	ಈ ಪುಸ್ತಕ ತೆರೆದಿರುವವರೆಗೆ ಎಲ್ಲ ಸಹಾಯಕರಿಂದ ಮರೆಮಾಡಿ
+ShellText.AssistantActivitySummary	ಈ ಪುಸ್ತಕದ ಇತ್ತೀಚಿನ ವಿನಂತಿಗಳು — ಅನುಮತಿಸಿದವು {0}, ನಿರಾಕರಿಸಿದವು {1}
 SourceEditingErrors.BrokenLinkMessage	“{0}” ಲಿಂಕ್ ಹೆಸರಿಸುವ ಸಂಪನ್ಮೂಲ ಅಥವಾ ಫ್ರಾಗ್ಮೆಂಟ್ ಪುಸ್ತಕದಲ್ಲಿ ಇಲ್ಲ.
 SourceEditingErrors.BrokenLinkRule	ಮುರಿದ ಲಿಂಕ್
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ಸೋರ್ಸ್‌ನಲ್ಲಿ ನಿಖರವಾದ ಟ್ಯಾಗ್ ಸಿಗಲಿಲ್ಲ; ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆಯನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ.

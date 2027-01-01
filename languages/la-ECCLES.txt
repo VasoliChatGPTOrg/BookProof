@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · programma lingua {1} ostendit, non t
 ShellText.InterfaceLanguageFontNote	{0} · hoc instrumentum nullum typum pro hac scriptura habet
 ShellText.InterfaceLanguageNoMatch	Nulla lingua præsto hoc nomen habet.
 ShellText.InterfaceLanguageScope	Mutatio statim valet. Liber, lingua ejus et schemata tua manent sicut sunt.
+ShellText.AssistantPrivacy	Secretum adjutoris
+ShellText.AssistantOffline	Nullus adjutor conjunctus est. Nihil de libro adjutoribus communicatur.
+ShellText.AssistantHideBook	Hunc librum, quamdiu apertus est, ab omnibus adjutoribus absconde
+ShellText.AssistantActivitySummary	Novissimae petitiones libri — concessae {0}, recusatae {1}
 SourceEditingErrors.BrokenLinkMessage	Nexus «{0}» subsidium vel fragmentum nominat, quod in libro non est.
 SourceEditingErrors.BrokenLinkRule	Nexus ruptus
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Exactum indicium fontis inveniri non potest; purgatio omissa est.

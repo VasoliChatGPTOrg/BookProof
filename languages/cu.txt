@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · BookProof глаголетъ ѩзꙑ
 ShellText.InterfaceLanguageFontNote	{0} · на семь съсѫдѣ нѣстъ начрьтаніꙗ сихъ писменъ
 ShellText.InterfaceLanguageNoMatch	Ни ѥдинъ ѩзꙑкъ не иматъ сего имене.
 ShellText.InterfaceLanguageScope	Измѣненіѥ дѣѥтъ абіѥ. Кънигꙑ, ѩзꙑкъ ихъ и прѣдъписи твои прѣбꙑваѭтъ ꙗкоже сѫтъ.
+ShellText.AssistantPrivacy	Таина помощьника
+ShellText.AssistantOffline	Никътоже отъ помощьникъ не съвѧзанъ ѥстъ. Съдрьжаніѥ кънигъ имъ не даѥтъ сѧ.
+ShellText.AssistantHideBook	Съкрои сиѩ кънигы отъ вьсѣхъ помощьникъ дондеже отврьсты сѫтъ
+ShellText.AssistantActivitySummary	Послѣдьнꙗ прошениꙗ о кънигахъ — приѩта {0}, отъриновена {1}
 SourceEditingErrors.BrokenLinkMessage	Съвѫзъ «{0}» именоуѥтъ вещь или оукроухъ, ихъже нѣстъ въ кънигахъ.
 SourceEditingErrors.BrokenLinkRule	Прѣтръженъ съвѫзъ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Не обрѣте сѧ истоѥ знаменіѥ въ источьницѣ; очищеніѥ оставлено.

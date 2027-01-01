@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · ინტერფეისს ა�
 ShellText.InterfaceLanguageFontNote	{0} · ამ მოწყობილობას ამ დამწერლობის შრიფტი არ აქვს
 ShellText.InterfaceLanguageNoMatch	ასეთი სახელის ხელმისაწვდომი ენა არ არის.
 ShellText.InterfaceLanguageScope	ცვლილება მაშინვე ამოქმედდება. წიგნი, მისი ენა და თქვენი მონახაზები უცვლელი რჩება.
+ShellText.AssistantPrivacy	ასისტენტის კონფიდენციალურობა
+ShellText.AssistantOffline	ასისტენტი არ არის დაკავშირებული. წიგნის მონაცემები ასისტენტებს არ გადაეცემა.
+ShellText.AssistantHideBook	დამალე ეს წიგნი ყველა ასისტენტისგან, სანამ ღიაა
+ShellText.AssistantActivitySummary	ამ წიგნის ბოლო მოთხოვნები — დაშვებული {0}, უარყოფილი {1}
 SourceEditingErrors.BrokenLinkMessage	ბმული „{0}“ მიუთითებს რესურსზე ან ფრაგმენტზე, რომელიც წიგნში არ არის.
 SourceEditingErrors.BrokenLinkRule	გაწყვეტილი ბმული
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	საწყის კოდში ზუსტი ტეგი ვერ მოიძებნა; გასუფთავება გაუქმდა.

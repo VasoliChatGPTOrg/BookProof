@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · 자체 번역 없이 {1}(으)로 인
 ShellText.InterfaceLanguageFontNote	{0} · 이 기기에 이 문자의 글꼴이 없습니다
 ShellText.InterfaceLanguageNoMatch	사용 가능한 언어 중에 이 이름과 일치하는 언어가 없습니다.
 ShellText.InterfaceLanguageScope	변경 사항은 즉시 적용됩니다. 책과 책의 언어, 초안은 그대로 유지됩니다.
+ShellText.AssistantPrivacy	도우미 개인정보 보호
+ShellText.AssistantOffline	연결된 도우미가 없습니다. 책 데이터를 도우미와 공유하지 않습니다.
+ShellText.AssistantHideBook	이 책이 열려 있는 동안 모든 도우미에게 숨기기
+ShellText.AssistantActivitySummary	이 책에 대한 최근 요청 — 허용 {0}, 거부 {1}
 SourceEditingErrors.BrokenLinkMessage	링크 “{0}”이(가) 책에 없는 리소스나 프래그먼트를 가리킵니다.
 SourceEditingErrors.BrokenLinkRule	끊어진 링크
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	정확한 소스 태그를 찾을 수 없어 정리를 취소했습니다.

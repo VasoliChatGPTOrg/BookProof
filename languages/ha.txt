@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · yana nuna shirin da {1}, ba da fassa
 ShellText.InterfaceLanguageFontNote	{0} · wannan naʼura ba ta da font na wannan rubutu
 ShellText.InterfaceLanguageNoMatch	Babu harshe mai wannan suna.
 ShellText.InterfaceLanguageScope	Canjin yana aiki nan take. Littafin, harshensa da daftarorinku suna nan yadda suke.
+ShellText.AssistantPrivacy	Sirrin mataimaki
+ShellText.AssistantOffline	Babu mataimakin da aka haɗa. Ba a raba bayanan littafin da wani mataimaki.
+ShellText.AssistantHideBook	Ɓoye wannan littafin daga duk mataimaka muddin yana buɗe
+ShellText.AssistantActivitySummary	Buƙatun kwanan nan na littafin — an amince {0}, an ƙi {1}
 SourceEditingErrors.BrokenLinkMessage	Mahaɗi “{0}” yana nufin fayil ko wuri da ba ya cikin littafin.
 SourceEditingErrors.BrokenLinkRule	Karyayyen mahaɗi
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ba a iya gano ainihin tambarin tushe ba; an soke tsaftacewa.

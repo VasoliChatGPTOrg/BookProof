@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · payogaṃ {1} iti bhāsāya dasseti,
 ShellText.InterfaceLanguageFontNote	{0} · imasmiṃ yante imissā lipiyā muddakkharaṃ natthi
 ShellText.InterfaceLanguageNoMatch	Imaṃ nāmaṃ dhārentī labbhā bhāsā natthi.
 ShellText.InterfaceLanguageScope	Vikāro sahasā yujjati. Potthako, tassa bhāsā, tava pubbalekhā ca yathāṭhitāyeva.
+ShellText.AssistantPrivacy	Upakārakassa guyhabhāvo
+ShellText.AssistantOffline	Na koci upakārako saṃyutto. Potthakassa vivaraṇaṃ na kassaci upakārakassa dīyati.
+ShellText.AssistantHideBook	Yāva ayaṃ potthako vivaṭo tāva sabbehi upakārakehi chādehi
+ShellText.AssistantActivitySummary	Imassa potthakassa navā yācanā — anuññātā {0}, paṭikkhittā {1}
 SourceEditingErrors.BrokenLinkMessage	Sambandho “{0}” potthake avijjamānaṃ upakaraṇaṃ vā khaṇḍaṃ vā niddisati.
 SourceEditingErrors.BrokenLinkRule	Bhinno sambandho
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Pabhave taṃ lañchanaṃ ekaṃsena na diṭṭhaṃ; visodhanaṃ nisedhitaṃ.

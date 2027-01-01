@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · hiện giao diện bằng {1}, khôn
 ShellText.InterfaceLanguageFontNote	{0} · thiết bị này không có phông chữ cho hệ chữ này
 ShellText.InterfaceLanguageNoMatch	Không có ngôn ngữ nào mang tên này.
 ShellText.InterfaceLanguageScope	Thay đổi có hiệu lực ngay. Sách, ngôn ngữ của sách và các bản nháp của bạn được giữ nguyên.
+ShellText.AssistantPrivacy	Quyền riêng tư của trợ lý
+ShellText.AssistantOffline	Chưa kết nối với trợ lý nào. Không chia sẻ dữ liệu sách với trợ lý.
+ShellText.AssistantHideBook	Ẩn sách này khỏi mọi trợ lý khi sách đang mở
+ShellText.AssistantActivitySummary	Yêu cầu gần đây về sách này — cho phép {0}, từ chối {1}
 SourceEditingErrors.BrokenLinkMessage	Liên kết “{0}” trỏ đến tài nguyên hoặc phân đoạn không có trong sách.
 SourceEditingErrors.BrokenLinkRule	Liên kết hỏng
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Không thể định vị chính xác thẻ nguồn; đã hủy việc dọn dẹp.

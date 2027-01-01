@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · montras la interfacon en {1}, ne en 
 ShellText.InterfaceLanguageFontNote	{0} · ĉi tiu aparato havas neniun tiparon por ĉi tiu skribo
 ShellText.InterfaceLanguageNoMatch	Neniu disponebla lingvo havas ĉi tiun nomon.
 ShellText.InterfaceLanguageScope	La ŝanĝo validas tuj. La libro, ĝia lingvo kaj viaj malnetoj restas tiaj, kiaj ili estas.
+ShellText.AssistantPrivacy	Privateco de asistanto
+ShellText.AssistantOffline	Neniu asistanto estas konektita. Neniu datumero de la libro estas dividata kun asistanto.
+ShellText.AssistantHideBook	Kaŝi ĉi tiun libron de ĉiuj asistantoj dum ĝi estas malfermita
+ShellText.AssistantActivitySummary	Lastaj petoj pri la libro — permesitaj {0}, rifuzitaj {1}
 SourceEditingErrors.BrokenLinkMessage	La ligilo “{0}” nomas rimedon aŭ fragmenton, kiu ne estas en la libro.
 SourceEditingErrors.BrokenLinkRule	Rompita ligilo
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ne eblas trovi la precizan markon en la fonto; la purigo estis nuligita.

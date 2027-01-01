@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · mostra a interface em {1}, sem tradu
 ShellText.InterfaceLanguageFontNote	{0} · este dispositivo não tem fonte para esta escrita
 ShellText.InterfaceLanguageNoMatch	Nenhum idioma disponível tem este nome.
 ShellText.InterfaceLanguageScope	A alteração vale de imediato. O livro, o idioma dele e seus rascunhos ficam como estão.
+ShellText.AssistantPrivacy	Privacidade do assistente
+ShellText.AssistantOffline	Nenhum assistente está conectado. Nenhum dado do livro é compartilhado com assistentes.
+ShellText.AssistantHideBook	Ocultar este livro de todos os assistentes enquanto estiver aberto
+ShellText.AssistantActivitySummary	Pedidos recentes para este livro — permitidos {0}, recusados {1}
 SourceEditingErrors.BrokenLinkMessage	O link “{0}” indica um recurso ou fragmento que não está no livro.
 SourceEditingErrors.BrokenLinkRule	Link quebrado
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Não é possível localizar a tag exata no código-fonte; a limpeza foi cancelada.

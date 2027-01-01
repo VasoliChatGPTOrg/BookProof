@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · ինտերֆեյսը ցուցադր�
 ShellText.InterfaceLanguageFontNote	{0} · այս սարքում այս գրի համար տառատեսակ չկա
 ShellText.InterfaceLanguageNoMatch	Այս անունով հասանելի լեզու չկա։
 ShellText.InterfaceLanguageScope	Փոփոխությունը կիրառվում է անմիջապես։ Գիրքը, դրա լեզուն և ձեր սևագրերը մնում են անփոփոխ։
+ShellText.AssistantPrivacy	Օգնականի գաղտնիություն
+ShellText.AssistantOffline	Ոչ մի օգնական միացված չէ։ Գրքի տվյալները չեն փոխանցվում օգնականներին։
+ShellText.AssistantHideBook	Թաքցնել այս գիրքը բոլոր օգնականներից, քանի դեռ այն բաց է
+ShellText.AssistantActivitySummary	Այս գրքի վերջին հարցումները — ընդունված {0}, մերժված {1}
 SourceEditingErrors.BrokenLinkMessage	«{0}» հղումը մատնանշում է ռեսուրս կամ հատված, որը գրքում չկա։
 SourceEditingErrors.BrokenLinkRule	Խզված հղում
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Հնարավոր չէ գտնել ճշգրիտ թեգը սկզբնական կոդում։ Մաքրումը չեղարկվեց։

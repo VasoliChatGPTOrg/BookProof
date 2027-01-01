@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · इंटरफ़ेस इस भ�
 ShellText.InterfaceLanguageFontNote	{0} · इस डिवाइस पर इस लिपि का कोई फ़ॉन्ट नहीं है
 ShellText.InterfaceLanguageNoMatch	इस नाम की कोई भाषा उपलब्ध नहीं है।
 ShellText.InterfaceLanguageScope	परिवर्तन तुरंत लागू होता है। पुस्तक, उसकी भाषा और आपके ड्राफ़्ट जैसे हैं वैसे ही रहते हैं।
+ShellText.AssistantPrivacy	सहायक की निजता
+ShellText.AssistantOffline	कोई सहायक जुड़ा नहीं है। किताब का डेटा किसी सहायक से साझा नहीं किया जा रहा है।
+ShellText.AssistantHideBook	जब तक यह किताब खुली है, इसे सभी सहायकों से छिपाएँ
+ShellText.AssistantActivitySummary	इस किताब के हाल के अनुरोध — स्वीकृत {0}, अस्वीकृत {1}
 SourceEditingErrors.BrokenLinkMessage	लिंक “{0}” ऐसे संसाधन या फ़्रैगमेंट की ओर जाता है जो पुस्तक में नहीं है।
 SourceEditingErrors.BrokenLinkRule	टूटा हुआ लिंक
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	स्रोत में सटीक टैग नहीं मिला; सफ़ाई रद्द की गई।

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · toont de interface in {1}, niet in e
 ShellText.InterfaceLanguageFontNote	{0} · dit apparaat heeft geen lettertype voor dit schrift
 ShellText.InterfaceLanguageNoMatch	Geen beschikbare taal heeft deze naam.
 ShellText.InterfaceLanguageScope	De wijziging geldt direct. Het boek, de taal ervan en uw concepten blijven zoals ze zijn.
+ShellText.AssistantPrivacy	Privacy van assistenten
+ShellText.AssistantOffline	Er is geen assistent verbonden. Er worden geen boekgegevens gedeeld met assistenten.
+ShellText.AssistantHideBook	Dit boek voor alle assistenten verbergen zolang het open is
+ShellText.AssistantActivitySummary	Recente verzoeken voor dit boek – toegestaan {0}, geweigerd {1}
 SourceEditingErrors.BrokenLinkMessage	De koppeling “{0}” noemt een boekbestand of fragment dat niet in het boek voorkomt.
 SourceEditingErrors.BrokenLinkRule	Verbroken koppeling
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kan de exacte brontag niet vinden; het opschonen is geannuleerd.

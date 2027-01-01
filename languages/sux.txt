@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · igi-kiĝ₂ {1}-a dalla ib₂-e₃-d
 ShellText.InterfaceLanguageFontNote	{0} · ĝeš-kiĝ₂-bi-e šu-gu₂-sum sar-bi-še₃ nu-tuku
 ShellText.InterfaceLanguageNoMatch	eme ĝal₂-la mu-bi nu-tuku.
 ShellText.InterfaceLanguageScope	niĝ₂-kur₂-bi i₃-ne-eš₂ kiĝ₂ ib₂-ak-e. eš₂-gar₃, eme-bi u₃ im-šu-zu nu-ub-kur₂-re.
+ShellText.AssistantPrivacy	ad-ḫal a₂-tuku
+ShellText.AssistantOffline	a₂-tuku nu-da-la₂. šag₄ eš₂-gar₃-ra a₂-tuku-ra nu-na-šum₂.
+ShellText.AssistantHideBook	eš₂-gar₃ ne-en dur₂-bi bad-ra a₂-tuku šar₂-ra šu ba-ni-in-ti
+ShellText.AssistantActivitySummary	eš₂-gar₃ ne-en inim-ĝar gibil — šu ba-ti {0}, nu-ši-ti {1}
 SourceEditingErrors.BrokenLinkMessage	dur “{0}”-e niĝ₂-ĝal₂-la ḫe₂-a ki-tur ḫe₂-a ib₂-pad₃-de₃, eš₂-gar₃-ra nu-ĝal₂.
 SourceEditingErrors.BrokenLinkRule	dur ku₅-da
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	zag-šu₄ ama-sar-ra zid nu-ub-da-pad₃-de₃; nam-sikil ba-taka₄.

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	⁨{0}⁩ · رابط کاربری را ب�
 ShellText.InterfaceLanguageFontNote	⁨{0}⁩ · این دستگاه قلمی برای این خط ندارد
 ShellText.InterfaceLanguageNoMatch	زبانی با این نام در دسترس نیست.
 ShellText.InterfaceLanguageScope	تغییر بی‌درنگ اعمال می‌شود. کتاب، زبان آن و پیش‌نویس‌ها همان‌طور که هستند می‌مانند.
+ShellText.AssistantPrivacy	حریم خصوصی دستیار
+ShellText.AssistantOffline	هیچ دستیاری متصل نیست. داده‌های کتاب با هیچ دستیاری به اشتراک گذاشته نمی‌شود.
+ShellText.AssistantHideBook	تا وقتی این کتاب باز است آن را از همهٔ دستیارها پنهان کن
+ShellText.AssistantActivitySummary	درخواست‌های اخیر این کتاب — پذیرفته ⁨{0}⁩، رد شده ⁨{1}⁩
 SourceEditingErrors.BrokenLinkMessage	پیوند «⁨{0}⁩» به منبع یا بخشی اشاره دارد که در کتاب نیست.
 SourceEditingErrors.BrokenLinkRule	پیوند شکسته
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	محل دقیق تگ در کد منبع پیدا نشد؛ پاک‌سازی لغو شد.

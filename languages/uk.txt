@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · показує інтерфейс м
 ShellText.InterfaceLanguageFontNote	{0} · на цьому пристрої немає шрифту для цієї писемності
 ShellText.InterfaceLanguageNoMatch	Немає доступної мови з такою назвою.
 ShellText.InterfaceLanguageScope	Зміна діє одразу. Книга, її мова та ваші чернетки залишаються без змін.
+ShellText.AssistantPrivacy	Приватність помічника
+ShellText.AssistantOffline	Помічників не підключено. Дані книги їм не передаються.
+ShellText.AssistantHideBook	Приховувати цю книгу від усіх помічників, поки вона відкрита
+ShellText.AssistantActivitySummary	Останні запити щодо книги — дозволено {0}, відхилено {1}
 SourceEditingErrors.BrokenLinkMessage	Посилання «{0}» вказує на ресурс або фрагмент, якого немає в книзі.
 SourceEditingErrors.BrokenLinkRule	Недійсне посилання
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Неможливо знайти точний тег у коді; очищення скасовано.

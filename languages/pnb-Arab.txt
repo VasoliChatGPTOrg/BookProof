@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	⁨{0}⁩ · پروگرام ⁨{1}⁩ وچ 
 ShellText.InterfaceLanguageFontNote	⁨{0}⁩ · ایس ڈیوائس اُتے ایس لپی دا فونٹ نہیں
 ShellText.InterfaceLanguageNoMatch	کسے دستیاب زبان دا ایہ ناں نہیں۔
 ShellText.InterfaceLanguageScope	تبدیلی فوراً لاگو ہوندی اے۔ کتاب، اوہدی زبان تے تہاڈے کھرڑے جیویں نیں اوویں رہندے نیں۔
+ShellText.AssistantPrivacy	مددگار دی رازداری
+ShellText.AssistantOffline	کوئی مددگار نئیں جڑیا۔ کتاب دی معلومات کسے مددگار نال سانجھی نئیں کیتی جا رہی۔
+ShellText.AssistantHideBook	جدوں تک ایہہ کتاب کھلی اے، سارے مددگاراں توں لُکاؤ
+ShellText.AssistantActivitySummary	ایس کتاب لئی حالیہ درخواستاں — منظور ⁨{0}⁩، رد ⁨{1}⁩
 SourceEditingErrors.BrokenLinkMessage	لنک “⁨{0}⁩” اجیہے وسیلے یا ٹوٹے دا ناں لیندا اے جیہڑا کتاب وچ نہیں۔
 SourceEditingErrors.BrokenLinkRule	ٹُٹیا لنک
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	سورس دا صحیح ٹیگ نہیں لبھیا؛ صفائی منسوخ ہوئی۔

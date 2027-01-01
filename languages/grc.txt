@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · δείκνυσι τὸ πρόγρα�
 ShellText.InterfaceLanguageFontNote	{0} · τοῦτο τὸ ὄργανον οὐκ ἔχει τύπον γραμμάτων ταύτῃ τῇ γραφῇ
 ShellText.InterfaceLanguageNoMatch	Οὐδεμία ἑτοίμη γλῶττα τοῦτο τὸ ὄνομα ἔχει.
 ShellText.InterfaceLanguageScope	Ἡ μεταβολὴ εὐθὺς ἐφαρμόζεται. Τὸ βιβλίον καὶ ἡ γλῶττα αὐτοῦ καὶ τὰ σχεδιάσματά σου μένει ὥσπερ ἐστίν.
+ShellText.AssistantPrivacy	Τὸ ἀπόρρητον τοῦ βοηθοῦ
+ShellText.AssistantOffline	Οὐδεὶς βοηθὸς συνδέδεται. Οὐδενὶ βοηθῷ μεταδίδοται τὰ τοῦ βιβλίου.
+ShellText.AssistantHideBook	Κρύπτε τόδε τὸ βιβλίον πᾶσι τοῖς βοηθοῖς ἕως ἂν ἀνεῳγμένον ᾖ
+ShellText.AssistantActivitySummary	Τὰ νεώτατα αἰτήματα περὶ τοῦ βιβλίου — δεκτὰ {0}, ἀποδεδοκιμασμένα {1}
 SourceEditingErrors.BrokenLinkMessage	Ὁ σύνδεσμος «{0}» δηλοῖ ἐφόδιον ἢ τμῆμα ὃ οὐκ ἔστιν ἐν τῷ βιβλίῳ.
 SourceEditingErrors.BrokenLinkRule	Λελυμένος σύνδεσμος
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Τὸ ἀκριβὲς σήμαντρον τῆς πηγῆς οὐχ ηὑρέθη· ἡ κάθαρσις ἠκυρώθη.

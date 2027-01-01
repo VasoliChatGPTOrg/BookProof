@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · இதற்குத் தனி �
 ShellText.InterfaceLanguageFontNote	{0} · இந்த எழுத்து முறைக்கான எழுத்துரு இந்தச் சாதனத்தில் இல்லை
 ShellText.InterfaceLanguageNoMatch	கிடைக்கும் மொழிகளில் எதற்கும் இந்தப் பெயர் இல்லை.
 ShellText.InterfaceLanguageScope	மாற்றம் உடனே செயல்படும். நூலும் அதன் மொழியும் வரைவுகளும் அப்படியே இருக்கும்.
+ShellText.AssistantPrivacy	உதவியாளர் தனியுரிமை
+ShellText.AssistantOffline	எந்த உதவியாளரும் இணைக்கப்படவில்லை. நூலின் தரவு எந்த உதவியாளருடனும் பகிரப்படவில்லை.
+ShellText.AssistantHideBook	இந்த நூல் திறந்திருக்கும் வரை எல்லா உதவியாளர்களிடமிருந்தும் மறை
+ShellText.AssistantActivitySummary	இந்த நூலுக்கான அண்மைக் கோரிக்கைகள் — ஏற்றவை {0}, மறுத்தவை {1}
 SourceEditingErrors.BrokenLinkMessage	“{0}” இணைப்பு, நூலில் இல்லாத வளத்தை அல்லது துண்டைக் குறிப்பிடுகிறது.
 SourceEditingErrors.BrokenLinkRule	உடைந்த இணைப்பு
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	மூலத்தில் சரியான குறிச்சொல்லைக் கண்டறிய முடியவில்லை; தூய்மையாக்கம் ரத்துசெய்யப்பட்டது.

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · በይነገጹን በራሱ ትር�
 ShellText.InterfaceLanguageFontNote	{0} · ይህ መሣሪያ ለዚህ ጽሕፈት ቅርጸ-ቁምፊ የለውም
 ShellText.InterfaceLanguageNoMatch	ይህ ስም ያለው የሚገኝ ቋንቋ የለም።
 ShellText.InterfaceLanguageScope	ለውጡ ወዲያውኑ ይተገበራል። መጽሐፉ፣ ቋንቋው እና ረቂቆችዎ እንዳሉ ይቆያሉ።
+ShellText.AssistantPrivacy	የረዳት ግላዊነት
+ShellText.AssistantOffline	የተገናኘ ረዳት የለም። የመጽሐፉ ውሂብ ለማንኛውም ረዳት አይጋራም።
+ShellText.AssistantHideBook	ይህ መጽሐፍ ክፍት እስከሆነ ድረስ ከሁሉም ረዳቶች ደብቅ
+ShellText.AssistantActivitySummary	የዚህ መጽሐፍ የቅርብ ጊዜ ጥያቄዎች — የተፈቀዱ {0}፣ ውድቅ የተደረጉ {1}
 SourceEditingErrors.BrokenLinkMessage	አገናኙ «{0}» በመጽሐፉ ውስጥ የሌለ መርጃ ወይም ቁራጭ ይጠቅሳል።
 SourceEditingErrors.BrokenLinkRule	የተሰበረ አገናኝ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ትክክለኛውን የምንጭ ታግ ማግኘት አልተቻለም፤ ማጽዳቱ ተሰርዟል።

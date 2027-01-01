@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · 専用の翻訳はなく、{1}で表
 ShellText.InterfaceLanguageFontNote	{0} · このデバイスにはこの文字のフォントがありません
 ShellText.InterfaceLanguageNoMatch	この名前の言語はありません。
 ShellText.InterfaceLanguageScope	変更はすぐに適用されます。書籍、書籍の言語、下書きは変わりません。
+ShellText.AssistantPrivacy	アシスタントのプライバシー
+ShellText.AssistantOffline	アシスタントは接続されていません。書籍のデータはアシスタントと共有されていません。
+ShellText.AssistantHideBook	この本を開いている間はすべてのアシスタントから隠す
+ShellText.AssistantActivitySummary	この本への最近のリクエスト — 許可 {0}、拒否 {1}
 SourceEditingErrors.BrokenLinkMessage	リンク「{0}」が、書籍にないリソースまたはフラグメントを指しています。
 SourceEditingErrors.BrokenLinkRule	リンク切れ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	正確なソースのタグを特定できないため、整理をキャンセルしました。

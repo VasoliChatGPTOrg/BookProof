@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · εμφανίζει τη διεπαφ
 ShellText.InterfaceLanguageFontNote	{0} · αυτή η συσκευή δεν έχει γραμματοσειρά για αυτή τη γραφή
 ShellText.InterfaceLanguageNoMatch	Καμία διαθέσιμη γλώσσα δεν έχει αυτό το όνομα.
 ShellText.InterfaceLanguageScope	Η αλλαγή εφαρμόζεται αμέσως. Το βιβλίο, η γλώσσα του και τα προσχέδιά σας μένουν ως έχουν.
+ShellText.AssistantPrivacy	Απόρρητο βοηθού
+ShellText.AssistantOffline	Δεν έχει συνδεθεί βοηθός. Δεν κοινοποιούνται δεδομένα του βιβλίου σε βοηθούς.
+ShellText.AssistantHideBook	Απόκρυψη του βιβλίου από όλους τους βοηθούς όσο είναι ανοιχτό
+ShellText.AssistantActivitySummary	Πρόσφατα αιτήματα για το βιβλίο — εγκρίθηκαν {0}, απορρίφθηκαν {1}
 SourceEditingErrors.BrokenLinkMessage	Ο σύνδεσμος «{0}» δηλώνει πόρο ή τμήμα που δεν υπάρχει στο βιβλίο.
 SourceEditingErrors.BrokenLinkRule	Κατεστραμμένος σύνδεσμος
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Δεν είναι δυνατός ο ακριβής εντοπισμός της ετικέτας στην πηγή· ο καθαρισμός ακυρώθηκε.

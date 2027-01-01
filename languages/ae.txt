@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · BookProof {1} daēsaiieiti, nōiṱ 
 ShellText.InterfaceLanguageFontNote	{0} · imaṱ zaiiəm naēciṱ θβarštəm aiŋ́he nipixštə̄e dāraiieiti
 ShellText.InterfaceLanguageNoMatch	Naēciš upastāta hizuua imaṱ nąma dāraiieiti.
 ShellText.InterfaceLanguageScope	Uruuaēsō hakərəṱ vərəziieite. Naskō, hē hizuua tauua upakarštaca yaθa həṇti aθa mānaiieiṇti.
+ShellText.AssistantPrivacy	Upastārahe razah
+ShellText.AssistantOffline	Naēcīt̰ upastā zasta. Naskahe mąθrō naēcim upastārəm daδāiti.
+ShellText.AssistantHideBook	Yāvat̰ naskō vīuuāitē, vīspaēibiiō upastārəbiiō nihāδa
+ShellText.AssistantActivitySummary	Ahe naskahe nava yāna — fradāta {0}, paitišūta {1}
 SourceEditingErrors.BrokenLinkMessage	Baṇdō “{0}” gaēθąm baγąm vā daēsaiieiti yā nōiṱ naske asti.
 SourceEditingErrors.BrokenLinkRule	Skastō baṇdō
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ərəš ciθrahe upadaxštəm nōiṱ tauuaiti vistə̄e; yaoždāitiš irixta.

@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	⁨{0}⁩ · מהחוא BookProof ב־⁨{1
 ShellText.InterfaceLanguageFontNote	⁨{0}⁩ · לא איתי בחשובא דנה זן אתין לכתבא דנה
 ShellText.InterfaceLanguageNoMatch	לא איתי לשן בשמא דנה.
 ShellText.InterfaceLanguageScope	שנויא מתעבד בשעתה. ספרא, לשנה וגלמיך קאמין כדי הוו.
+ShellText.AssistantPrivacy	רזא דמסייענא
+ShellText.AssistantOffline	לית מסייענא דאתחבר. מלי ספרא לא מתיהבן לשום מסייענא.
+ShellText.AssistantHideBook	טמר ספרא דנה מן כל מסייעניא עד די פתיח הוא
+ShellText.AssistantActivitySummary	בעותא אחרנייתא על ספרא דנה — אתקבלו ⁨{0}⁩, אתרחקו ⁨{1}⁩
 SourceEditingErrors.BrokenLinkMessage	קטרא ״⁨{0}⁩״ דכר נכס או סכה די לא איתי בספרא.
 SourceEditingErrors.BrokenLinkRule	קטר תביר
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	תו מבועא נפשה לא השתכח; דכותא התבטלת.

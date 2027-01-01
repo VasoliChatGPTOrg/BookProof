@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · näyttää käyttöliittymän kielel
 ShellText.InterfaceLanguageFontNote	{0} · tässä laitteessa ei ole fonttia tälle kirjoitusjärjestelmälle
 ShellText.InterfaceLanguageNoMatch	Käytettävissä ei ole tämännimistä kieltä.
 ShellText.InterfaceLanguageScope	Muutos tulee voimaan heti. Kirja, sen kieli ja luonnokset pysyvät ennallaan.
+ShellText.AssistantPrivacy	Avustajan tietosuoja
+ShellText.AssistantOffline	Avustajia ei ole yhdistetty. Kirjan tietoja ei jaeta avustajille.
+ShellText.AssistantHideBook	Piilota tämä kirja kaikilta avustajilta, kun se on auki
+ShellText.AssistantActivitySummary	Kirjan viimeisimmät pyynnöt – hyväksytty {0}, hylätty {1}
 SourceEditingErrors.BrokenLinkMessage	Linkki ”{0}” viittaa resurssiin tai tunnusosaan, jota kirjassa ei ole.
 SourceEditingErrors.BrokenLinkRule	Rikkinäinen linkki
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tarkkaa lähdekoodin tagia ei löydy; siivous peruutettiin.

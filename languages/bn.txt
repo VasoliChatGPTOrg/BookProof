@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · ইন্টারফেস নি�
 ShellText.InterfaceLanguageFontNote	{0} · এই ডিভাইসে এই লিপির কোনো ফন্ট নেই
 ShellText.InterfaceLanguageNoMatch	এই নামে কোনো ভাষা উপলভ্য নেই।
 ShellText.InterfaceLanguageScope	পরিবর্তনটি সঙ্গে সঙ্গে প্রয়োগ হয়। বই, বইয়ের ভাষা ও আপনার খসড়া যেমন আছে তেমনই থাকে।
+ShellText.AssistantPrivacy	সহকারীর গোপনীয়তা
+ShellText.AssistantOffline	কোনো সহকারী সংযুক্ত নেই। বইয়ের তথ্য কোনো সহকারীর সঙ্গে ভাগ করা হচ্ছে না।
+ShellText.AssistantHideBook	বইটি খোলা থাকলে সব সহকারীর কাছ থেকে লুকিয়ে রাখুন
+ShellText.AssistantActivitySummary	এই বইয়ের সাম্প্রতিক অনুরোধ — গৃহীত {0}, প্রত্যাখ্যাত {1}
 SourceEditingErrors.BrokenLinkMessage	“{0}” লিঙ্কটি এমন রিসোর্স বা ফ্র্যাগমেন্টের নাম দেয়, যা বইয়ে নেই।
 SourceEditingErrors.BrokenLinkRule	ভাঙা লিঙ্ক
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	উৎসের সঠিক ট্যাগটি খুঁজে পাওয়া যায়নি; পরিষ্কার করা বাতিল হয়েছে।

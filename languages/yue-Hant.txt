@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · 介面會用 {1} 顯示，冇自己�
 ShellText.InterfaceLanguageFontNote	{0} · 呢部裝置冇呢種文字嘅字型
 ShellText.InterfaceLanguageNoMatch	冇可用嘅語言叫呢個名。
 ShellText.InterfaceLanguageScope	改動會即刻生效。本書、佢嘅語言同你嘅草稿都會照舊。
+ShellText.AssistantPrivacy	助手私隱
+ShellText.AssistantOffline	未連接任何助手。冇同助手分享書籍資料。
+ShellText.AssistantHideBook	本書開啟期間唔畀任何助手睇到
+ShellText.AssistantActivitySummary	呢本書最近嘅請求 — 已批准 {0}，已拒絕 {1}
 SourceEditingErrors.BrokenLinkMessage	連結「{0}」指住書入面冇嘅資源或者片段。
 SourceEditingErrors.BrokenLinkRule	連結斷咗
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	搵唔到準確嘅原始碼標籤；清理取消咗。

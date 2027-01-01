@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · lo samselpla cu pilno la'o gy. {1} .
 ShellText.InterfaceLanguageFontNote	{0} · lo vi skami cu claxu lo lertai be lo vi lerfu
 ShellText.InterfaceLanguageNoMatch	no bredi bangu cu se cmene lo vi cmene
 ShellText.InterfaceLanguageScope	lo nuncne cu zi se pilno .i lo cukta .e lo bangu be ri .e lo do zaslerpoi na cenba
+ShellText.AssistantPrivacy	lo ka sivni lo sidju
+ShellText.AssistantOffline	no sidju cu se jorne .i no sidju cu te benji lo datni be lo cukta
+ShellText.AssistantHideBook	ko mipri ti poi cukta ro sidju ca lo nu ri kalri
+ShellText.AssistantActivitySummary	lo cnino se cpedu be fi lo cukta zo'u {0} te curmi gi'e {1} se tolcru
 SourceEditingErrors.BrokenLinkMessage	lo samjo'e po'u la'o gy. {0} .gy. cu sinxa lo datnyvei ja pagbu poi na zvati lo cukta
 SourceEditingErrors.BrokenLinkRule	spofu samjo'e
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	na ka'e facki fi lo stuzi be lo satci krasi tcita .i pu rivbi lo nu jisygau

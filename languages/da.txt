@@ -4646,6 +4646,10 @@ ShellText.InterfaceLanguageAliasNote	{0} · viser grænsefladen på {1}, ikke i 
 ShellText.InterfaceLanguageFontNote	{0} · denne enhed har ingen skrifttype til dette skriftsystem
 ShellText.InterfaceLanguageNoMatch	Intet tilgængeligt sprog har dette navn.
 ShellText.InterfaceLanguageScope	Ændringen gælder med det samme. Bogen, dens sprog og dine kladder forbliver, som de er.
+ShellText.AssistantPrivacy	Assistentens privatliv
+ShellText.AssistantOffline	Ingen assistent er tilsluttet. Ingen bogdata deles med assistenter.
+ShellText.AssistantHideBook	Skjul bogen for alle assistenter, mens den er åben
+ShellText.AssistantActivitySummary	Seneste anmodninger om bogen – tilladt {0}, afvist {1}
 SourceEditingErrors.BrokenLinkMessage	Linket ”{0}” henviser til en ressource eller et fragment, der ikke findes i bogen.
 SourceEditingErrors.BrokenLinkRule	Brudt link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Det nøjagtige kildetag kan ikke findes; oprydningen blev annulleret.
