@@ -240,7 +240,17 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
     start('restart', '--smoke-restart');
     if (pid === filesPid) throw new Error('The Files process did not restart on ' + name);
     await finish();
-    run('io', identifier, 'screenshot', candidate);
+    const capture = () => run('io', identifier, 'screenshot', candidate);
+    try {
+      capture();
+    } catch (error) {
+      // #675, iPhone 2922. Retry only the final read after a timeout, never the edit or recovery.
+      if (error.code !== 'ETIMEDOUT') throw error;
+      save('screenshot-timeout.txt', error.message);
+      rmSync(candidate, {force: true});
+      if (!alive()) throw error;
+      capture();
+    }
     if (!readFileSync(candidate).subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {
       throw new Error('Invalid PNG screenshot on ' + name);
     }
