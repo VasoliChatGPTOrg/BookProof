@@ -424,6 +424,14 @@ test('collect only the matching successful manual Checks and Applications report
   const file = {name: 'gui-tests-macos-3', created_at: '2027-01-01T08:00:09Z', expired: false};
   const repeated = {source: {run_attempt: 2}, origin: {run_attempt: 2}, jobs: [original, retry], artifacts: [file]};
   gather('recovered', repeated);
+  // #703, 2915. A successful second simulator launch must use the unchanged application.
+  const ios = {...original, name: 'ios', conclusion: 'success'};
+  const launch = 'Launch the demo on iPad';
+  const failed = {...original, name: 'ios-smoke (iPad)', steps: [step(launch, 'failure')]};
+  const simulator = {...retry, name: failed.name, steps: [step('Restore the verified simulator build', 'success'), step(launch, 'success')]};
+  gather('simulator', {...repeated, jobs: [ios, failed, simulator]});
+  assert.throws(() => gather('recompiled', {...repeated, jobs: [ios, failed, simulator, {...ios, run_attempt: 2}]}), /original iOS/);
+  assert.throws(() => gather('missing-restore', {...repeated, jobs: [ios, failed, {...simulator, steps: []}]}), /simulator retry/);
   assert.throws(() => gather('stale', {...repeated, artifacts: [{...file, created_at: '2026-12-31T23:59:59Z'}]}), /unique fresh/);
   assert.throws(() => gather('two', {...repeated, artifacts: [file, file]}), /unique fresh/);
   assert.throws(() => gather('rebuilt', {...repeated, jobs: [original, retry, {...retry, name: 'prepare'}]}), /retried producer/);

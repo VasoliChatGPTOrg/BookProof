@@ -12,7 +12,7 @@ const composition = 'BookProof-Full-release-composition';
 
 // #703, Checks 2914. A failed GUI upload can be retried after all modules were verified.
 // The only replacement comparison inputs allowed are newly uploaded TRX files for those shards.
-function verifyUploadRetry(checks, run) {
+function verifyChecksRetry(checks, run) {
   const base = 'repos/' + repo + '/actions/runs/' + checks.id;
   const list = (path, key) => JSON.parse(run('gh', ['api', base + path, '--paginate', '--slurp'],
     {maxBuffer: 32 * 1024 * 1024})).flatMap(page => page[key]);
@@ -22,16 +22,29 @@ function verifyUploadRetry(checks, run) {
     'ios-smoke (iPad)', 'ios-smoke (iPhone)', 'Required pre-packaging checks', 'Quality Gate',
     'prepare-release', 'desktop (win-x64, windows-latest)', 'publish-pages', 'release']);
   const shards = new Set();
+  const simulators = new Set();
+  const step = (item, name) => item.steps.find(entry => entry.name === name);
   for (const job of jobs) {
     if (job.run_id !== checks.id || job.head_sha !== checks.head_sha || ![1, 2].includes(job.run_attempt))
       throw new Error('Unexpected job provenance');
     if (job.run_attempt === 1 || job.conclusion === 'skipped') continue;
     if (job.conclusion !== 'success') throw new Error('Unsuccessful retry');
+    // #2915. A simulator retry reads the original app and does not write any comparison input.
+    // A first launch after a blocked GUI gate belongs to the ordinary downstream path.
+    const family = /^ios-smoke \((iPad|iPhone)\)$/.exec(job.name)?.[1];
+    const original = jobs.filter(item => item.run_attempt === 1 && item.name === job.name);
+    if (family && original.some(item => item.conclusion !== 'skipped')) {
+      const launch = 'Launch the demo on ' + family;
+      if (original.length !== 1 || original[0].conclusion !== 'failure' || step(original[0], launch)?.conclusion !== 'failure' ||
+          simulators.has(family) || step(job, 'Restore the verified simulator build')?.conclusion !== 'success' ||
+          step(job, launch)?.conclusion !== 'success')
+        throw new Error('Invalid simulator retry');
+      simulators.add(family);
+      continue;
+    }
     if (downstream.has(job.name)) continue;
     const match = /^GUI tests \((Linux|macOS) ([123])\)$/.exec(job.name);
     if (!match || shards.has(job.name)) throw new Error('Unexpected retried producer: ' + job.name);
-    const original = jobs.filter(item => item.run_attempt === 1 && item.name === job.name);
-    const step = (item, name) => item.steps.find(entry => entry.name === name);
     const upload = 'Retain the GUI test results';
     const passed = item => step(item, 'Run GUI tests')?.conclusion === 'success';
     if (original.length !== 1 || original[0].conclusion !== 'failure' || !passed(original[0]) ||
@@ -44,7 +57,12 @@ function verifyUploadRetry(checks, run) {
       throw new Error('Missing unique fresh GUI report');
     shards.add(job.name);
   }
-  if (!shards.size) throw new Error('No verified GUI upload retry');
+  if (simulators.size) {
+    const builds = jobs.filter(item => item.name === 'ios' && item.conclusion !== 'skipped');
+    if (builds.length !== 1 || builds[0].run_attempt !== 1 || builds[0].conclusion !== 'success')
+      throw new Error('Expected the original iOS build');
+  }
+  if (!shards.size && !simulators.size) throw new Error('No verified GUI or simulator retry');
 }
 
 function collect(checksId, appsId, output, run = execFileSync) {
@@ -62,7 +80,7 @@ function collect(checksId, appsId, output, run = execFileSync) {
   if (checks.display_title !== 'BookProof checks main build ' + checks.run_number + ' [verify-only] [keep]' ||
       apps.display_title !== 'BookProof applications · main ' + checks.run_number + ' [keep]')
     throw new Error('Expected linked verification-only runs with retained artifacts');
-  if (checks.run_attempt === 2) verifyUploadRetry(checks, run);
+  if (checks.run_attempt === 2) verifyChecksRetry(checks, run);
   const root = resolve(output);
   const plan = snapshot(process.cwd(), checks.head_sha);
   const reports = testArtifacts(plan.contracts.map(({id}) => 'contract-results-' + id));

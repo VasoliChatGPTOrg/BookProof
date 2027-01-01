@@ -200,7 +200,7 @@ requires investigation even if all four source runs were green.
 To collect both sets of reports with GitHub CLI and unzip, use the numeric IDs from
 the four Actions URLs. Run from a checkout containing both commits. Each output
 directory must be new. Both workflows must pass on main with verification and retention enabled.
-Applications must pass on its first attempt. Checks may have a second attempt only for a GUI report
+Applications must pass on its first attempt. Checks may have a second attempt only for a simulator launch failure against the original iOS app or a GUI report
 upload failure after passing tests. The collector checks the original and repeated test steps, requires
 a unique artifact created during the successful upload, and rejects retries of other comparison
 producers. Module evidence must still come from attempt one. It checks the Applications origin against
