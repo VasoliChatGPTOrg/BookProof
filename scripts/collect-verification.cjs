@@ -24,19 +24,31 @@ function verifyChecksRetry(checks, run) {
     'prepare-release', 'desktop (win-x64, windows-latest)', 'publish-pages', 'release']);
   // GitHub assigns new IDs to carried jobs. Compare the execution before the retry began.
   function carried(job) {
-    return job.run_attempt === 2 && job.conclusion === 'success' &&
+    return job.run_attempt > 1 && job.conclusion === 'success' &&
       Date.parse(job.started_at) <= Date.parse(job.completed_at) &&
       Date.parse(job.completed_at) < Date.parse(checks.run_started_at) && job.steps?.length > 0 &&
-      jobs.some(first => first.run_attempt === 1 && first.name === job.name && first.conclusion === 'success' &&
+      jobs.some(first => first.run_attempt < job.run_attempt && first.name === job.name && first.conclusion === 'success' &&
         first.started_at === job.started_at && first.completed_at === job.completed_at && isDeepStrictEqual(first.steps, job.steps));
+  }
+  // An unallocated hosted runner has no build output. Only its first actual execution can supply the app.
+  const unassigned = jobs.filter(job => job.name === 'ios' && job.conclusion === 'cancelled' &&
+    job.runner_id === 0 && job.runner_name === '' && job.steps?.length === 0);
+  if (checks.run_attempt === 3) {
+    const executed = jobs.filter(job => job.name === 'ios' && job.conclusion !== 'skipped' && !unassigned.includes(job));
+    if (unassigned.length !== 1 || unassigned[0].run_attempt !== 2 || executed.length !== 1 ||
+        executed[0].run_attempt !== 3 || executed[0].conclusion !== 'success' || !executed[0].steps?.length)
+      throw new Error('Expected one iOS execution after runner allocation failed');
   }
   const shards = new Set();
   const simulators = new Set();
   const step = (item, name) => item.steps.find(entry => entry.name === name);
   for (const job of jobs) {
-    if (job.run_id !== checks.id || job.head_sha !== checks.head_sha || ![1, 2].includes(job.run_attempt))
+    if (job.run_id !== checks.id || job.head_sha !== checks.head_sha || !Number.isInteger(job.run_attempt) || job.run_attempt < 1 || job.run_attempt > checks.run_attempt)
       throw new Error('Unexpected job provenance');
     if (job.run_attempt === 1 || job.conclusion === 'skipped' || carried(job)) continue;
+    if (checks.run_attempt === 3 && job.run_attempt === 2 && (unassigned.includes(job) ||
+        (job.conclusion === 'failure' && ['Required pre-packaging checks', 'Quality Gate'].includes(job.name) &&
+          jobs.some(next => next.name === job.name && next.run_attempt === 3 && next.conclusion === 'success')))) continue;
     if (job.conclusion !== 'success') throw new Error('Unsuccessful retry');
     // #2915. A simulator retry reads the original app and does not write any comparison input.
     // A first launch after a blocked GUI gate belongs to the ordinary downstream path.
@@ -80,7 +92,7 @@ function collect(checksId, appsId, output, run = execFileSync) {
     const info = JSON.parse(run('gh', ['api', 'repos/' + repo + '/actions/runs/' + id]));
     if (info.id !== Number(id) || info.path !== '.github/workflows/' + workflow + '.yml' ||
         info.event !== event || info.head_repository?.full_name !== repo || info.head_branch !== 'main' ||
-        (info.run_attempt !== 1 && !(workflow === 'build' && info.run_attempt === 2)) || info.conclusion !== 'success' || !/^[a-f0-9]{40}$/.test(info.head_sha))
+        (info.run_attempt !== 1 && !(workflow === 'build' && [2, 3].includes(info.run_attempt))) || info.conclusion !== 'success' || !/^[a-f0-9]{40}$/.test(info.head_sha))
       throw new Error('Expected a successful supported main attempt of ' + workflow + ' for ' + id);
     return info;
   }
@@ -89,7 +101,7 @@ function collect(checksId, appsId, output, run = execFileSync) {
   if (checks.display_title !== 'BookProof checks main build ' + checks.run_number + ' [verify-only] [keep]' ||
       apps.display_title !== 'BookProof applications · main ' + checks.run_number + ' [keep]')
     throw new Error('Expected linked verification-only runs with retained artifacts');
-  if (checks.run_attempt === 2) verifyChecksRetry(checks, run);
+  if (checks.run_attempt > 1) verifyChecksRetry(checks, run);
   const root = resolve(output);
   const plan = snapshot(process.cwd(), checks.head_sha);
   const reports = testArtifacts(plan.contracts.map(({id}) => 'contract-results-' + id));

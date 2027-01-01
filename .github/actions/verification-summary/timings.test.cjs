@@ -439,6 +439,14 @@ test('collect only the matching successful manual Checks and Applications report
       jobs: [producer, {...carry, ...change}, original, retry]});
   }
   copied('carried', {});
+  // #2914. The hosted runner never acquired iOS in the second attempt.
+  const queued = {...ios, run_attempt: 2, runner_id: 0, runner_name: '', steps: [], conclusion: 'cancelled'};
+  const launched = {...ios, run_attempt: 3, steps: [step('Build', 'success')]};
+  const afterQueue = {source: {run_attempt: 3, run_started_at: '2027-01-01T10:00:00Z'}, origin: {run_attempt: 3},
+    artifacts: [file], jobs: [original, retry, queued, launched]};
+  gather('allocated', afterQueue);
+  assert.throws(() => gather('already-ran', {...afterQueue, jobs: [original, retry, {...queued, runner_id: 42}, launched]}), /one iOS execution/);
+  assert.throws(() => gather('partial', {...afterQueue, jobs: [original, retry, {...queued, steps: launched.steps}, launched]}), /one iOS execution/);
   assert.throws(() => copied('new-time', {completed_at: '2027-01-01T09:01:00Z'}), /retried producer/);
   assert.throws(() => copied('new-step', {steps: []}), /retried producer/);
   assert.throws(() => gather('recompiled', {...repeated, jobs: [ios, failed, simulator, {...ios, run_attempt: 2}]}), /original iOS/);
