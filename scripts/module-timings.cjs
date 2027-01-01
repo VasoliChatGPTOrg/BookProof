@@ -354,9 +354,16 @@ function applicationEvidence(root, prepare, packages, repository = 'https://gith
   if (!bom || read(join(folder, 'SHA256SUMS')).trimEnd() !== sums.join('\n'))
     throw new Error('Missing inventory or inconsistent application checksums');
   // #703. Identical module feeds and commits can belong to different Checks attempts.
-  if (!origin || origin.head_sha !== commit || origin.id !== prepare.run_id || origin.run_attempt !== prepare.run_attempt ||
+  if (!origin || origin.head_sha !== commit || origin.id !== prepare.run_id ||
       ![origin.id, origin.run_number, origin.run_attempt].every(value => Number.isSafeInteger(value) && value > 0))
     throw new Error('Wrong or missing application Checks attempt');
+  if (origin.run_attempt !== prepare.run_attempt) {
+    const path = join(root, 'checks-retry.json');
+    if (prepare.run_attempt !== 1 || origin.run_attempt <= 1 || !existsSync(path))
+      throw new Error('Wrong or missing application Checks attempt');
+    const proof = JSON.parse(read(path));
+    require('./verification-retry.cjs').verifyChecksRetry({...origin, run_started_at: proof.run_started_at}, proof);
+  }
   const entries = components(manifests, version, commit);
   require('../.github/actions/verification-summary/downloads.cjs').version(origin, manifests.get('Browser'));
   if (entries.length !== packages.size || entries.some(entry => {

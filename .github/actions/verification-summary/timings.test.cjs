@@ -424,6 +424,9 @@ test('collect only the matching successful manual Checks and Applications report
   const file = {name: 'gui-tests-macos-3', created_at: '2027-01-01T08:00:09Z', expired: false};
   const repeated = {source: {run_attempt: 2}, origin: {run_attempt: 2}, jobs: [original, retry], artifacts: [file]};
   gather('recovered', repeated);
+  const proof = JSON.parse(readFileSync(join(root, 'recovered', 'checks-retry.json')));
+  assert.deepEqual(proof.jobs, repeated.jobs);
+  assert.deepEqual(proof.artifacts, repeated.artifacts);
   // #703, 2915. A successful second simulator launch must use the unchanged application.
   const ios = {...original, name: 'ios', conclusion: 'success'};
   const launch = 'Launch the demo on iPad';

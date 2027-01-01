@@ -145,6 +145,15 @@ test('application comparison binds each product to its own revision, lock, targe
   assert.throws(read, /checksums/);
   await build(version);
   const first = read();
+  // #703, 2914 and 2915 built applications on a later attempt. A matching SHA alone cannot authorize that.
+  await recordOrigin({...origin, run_attempt: 2}, folder);
+  await build(version);
+  assert.throws(read, /Checks attempt/);
+  const proof = join(root, 'checks-retry.json');
+  await writeFile(proof, JSON.stringify({jobs: [], artifacts: []}));
+  assert.throws(read, /No verified GUI/);
+  await recordOrigin(origin, folder);
+  await build(version);
   prepare.run_attempt++;
   assert.throws(read, /Checks attempt/);
   prepare.run_attempt--;
