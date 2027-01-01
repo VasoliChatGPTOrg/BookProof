@@ -498,6 +498,26 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         public void Dispose() => Application.Current!.Styles.RemoveAll( _themes );
     }
 
+    // #573. The mobile keyboard takes the space of the book tabs only while typing.
+    [ AvaloniaFact( DisplayName = "Folding book tabs releases the row and unfolding restores the workspace height" ) ]
+    public void FoldBookTabs()
+    {
+        ArrangePanels( ( _, document, _, _ ) =>
+        {
+            var strip = Assert.IsType<DockPanel>( document.Books.Parent );
+            var row = document.Root.RowDefinitions[ 0 ];
+            var expanded = row.Height;
+            document.TabsFolded = true;
+            document.FitTabs( document.Root );
+            Assert.False( strip.IsVisible );
+            Assert.Equal( new GridLength( 0 ), row.Height );
+            document.TabsFolded = false;
+            document.FitTabs( document.Root );
+            Assert.True( strip.IsVisible );
+            Assert.Equal( expanded, row.Height );
+        } );
+    }
+
     /// <summary>Runs a check on the panels around a document, with the metrics of the workspace.</summary>
     private static void ArrangePanels( Action<WorkspacePanelLayout, DocumentSurface, Border, Border> check )
     {

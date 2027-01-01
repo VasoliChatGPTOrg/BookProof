@@ -62,6 +62,11 @@ public sealed partial class ShellSuite
         var next = access.Connect( AssistantPermission.Never, _ => throw new InvalidOperationException() )!;
         Assert.Null( await read( AssistantRead.BookTitle ) );
         Assert.Null( await next( AssistantRead.BookTitle ) );
+        // #709. The activity log identifies each requested operation, including refusals, without recording the answer.
+        Assert.Equal( [
+            AssistantRead.DocumentCount, AssistantRead.DocumentCount, AssistantRead.BookTitle,
+            AssistantRead.DocumentCount, AssistantRead.DocumentCount, AssistantRead.BookTitle
+        ], access.Activity.Select( entry => entry.Command ) );
         Assert.Equal( [ true, false, true, false, false, false ], access.Activity.Select( entry => entry.Granted ) );
     }
 

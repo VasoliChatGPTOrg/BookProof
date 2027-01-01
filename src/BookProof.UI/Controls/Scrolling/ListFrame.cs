@@ -10,6 +10,11 @@ public sealed partial class ListFrame : Decorator
     [ StyledProperty ]
     public partial double AskedHeight { get; set; }
 
+    static ListFrame()
+    {
+        AffectsMeasure<ListFrame>( AskedHeightProperty );
+    }
+
     /// <param name="height">The layout metric of <see cref="AskedHeight"/>.</param>
     /// <param name="list">The list, which scrolls by itself.</param>
     public ListFrame( string height, ListBox list )

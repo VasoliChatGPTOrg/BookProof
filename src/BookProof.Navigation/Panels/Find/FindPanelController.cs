@@ -38,6 +38,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
     private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
 
     private SearchContext? _findContext;
+    private ImmutableArray<string> _keptCommands = [];
 
     private EditingSession Session => host.Session;
 
@@ -55,7 +56,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         FindCommands commands = new( () => ActiveFind, text );
         commands.Register( router, focus, RunAsync, MoveAsync, NavigateAsync, editing );
         KeptSearchCommands kept = new( () => ActiveFind, () => panel.Search );
-        kept.Register( router, Keep, () => ChooseKeptAsync( focus ) );
+        _keptCommands = kept.Register( router, Keep, () => ChooseKeptAsync( focus ) );
     }
 
     private void Keep()
@@ -94,7 +95,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         }
     }
 
-    private void UpdateKept() => host.UpdateCommands( KeptSearchCommands.Definitions.Select( command => command.Id ) );
+    private void UpdateKept() => host.UpdateCommands( _keptCommands );
 
     private Task RunAsync()
     {

@@ -134,10 +134,14 @@ public sealed class SharedControlTests
     [ AvaloniaFact( DisplayName = "A list among other fields asks for a height of its own and fills a larger one" ) ]
     public void FramedListKeepsItsHeight()
     {
+        // #675. A new layout metric must invalidate the previous measurement even in the same scrolling area.
         ListFrame list = new( "", new ListBox() )
         {
-            AskedHeight = 90
+            AskedHeight = 60
         };
+        list.Measure( Size.Infinity );
+        Assert.Equal( 60, list.DesiredSize.Height );
+        list.AskedHeight = 90;
         list.Measure( Size.Infinity );
         Assert.Equal( 90, list.DesiredSize.Height );
         list.Measure( new( 200, 300 ) );
