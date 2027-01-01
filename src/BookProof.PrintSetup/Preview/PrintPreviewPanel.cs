@@ -633,7 +633,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         var count = UnitCount( half.Artifacts );
         _loads.Add( half.Loading.RunAsync( work => Task.WhenAll( half.Shown
             .Where( unit => unit.Unit < count )
-            .Select( shown => LoadAsync( half.Images, shown.Unit, half.Dpi, work.Token, bitmap => shown.Image = bitmap ) ) ) ) );
+            .Select( shown => LoadAsync( half.Images, shown.Unit, half.Dpi, bitmap => shown.Image = bitmap, work.Token ) ) ) ) );
     }
 
     /// <summary>Zooms by the stated steps from the scale shown now, while Control is held.</summary>
@@ -828,7 +828,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         row.AttachedToVisualTree += ( _, _ ) =>
         {
             _loads.RemoveAll( load => load.IsCompleted );
-            _loads.Add( loading.RunAsync( work => LoadAsync( _images, thumbnail.Unit, _options.PreviewDpi, work.Token, ShowThumbnail ) ) );
+            _loads.Add( loading.RunAsync( work => LoadAsync( _images, thumbnail.Unit, _options.PreviewDpi, ShowThumbnail, work.Token ) ) );
         };
         row.DetachedFromVisualTree += ( _, _ ) =>
         {
@@ -853,7 +853,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
     }
 
     /// <summary>Renders one unit of a bound PDF at a resolution on a worker and hands its image over, unless it is no longer wanted by then.</summary>
-    private async Task LoadAsync( PrintPreviewImages images, int unit, int dpi, CancellationToken ct, Action<Bitmap> show )
+    private async Task LoadAsync( PrintPreviewImages images, int unit, int dpi, Action<Bitmap> show, CancellationToken ct )
     {
         try
         {

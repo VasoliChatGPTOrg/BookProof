@@ -636,7 +636,7 @@ public sealed partial class ReviewChecks
         Execute( studio, "paper-theme" );
         Assert.False( studio.State.DarkPaper );
         Assert.True( source == buffer.Draft && studio.Session.Dirty == dirty && studio.Session.CanUndo == canUndo );
-        Assert.True( resources.All( p => studio.Session.Project.After.Resources[ p.Key ].SequenceEqual( p.Value ) ) && resources.Count == studio.Session.Project.After.Resources.Count );
+        Assert.True( resources.All( p => studio.Session.Project.After!.Resources[ p.Key ].SequenceEqual( p.Value ) ) && resources.Count == studio.Session.Project.After!.Resources.Count );
         Assert.True( studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
         return;
 

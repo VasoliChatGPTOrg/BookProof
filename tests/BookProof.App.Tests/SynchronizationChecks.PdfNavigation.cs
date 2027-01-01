@@ -311,7 +311,8 @@ public sealed partial class SynchronizationChecks
         pages.Renderer.Bind( studio.Session.Project.PdfContent );
         try
         {
-            studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single().Value = 2;
+            // The demo opens at page 2; only another page asks the decoder for anything.
+            studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single().Value = 3;
             Pump( entered.Task );
             Assert.True( studio.Work.Cancel( WorkKind.RenderingPdf ) );
             Pump( pages.PdfRenderTask );
@@ -328,7 +329,7 @@ public sealed partial class SynchronizationChecks
 
         Execute( studio, "pdf-retry" );
         Assert.True( studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( item => item.Source is not null ).IsVisible );
-        Assert.Equal( 2, pages.Scan.RenderedPage );
+        Assert.Equal( 3, pages.Scan.RenderedPage );
         Assert.False( pages.Scan.CanRetry );
     }
 

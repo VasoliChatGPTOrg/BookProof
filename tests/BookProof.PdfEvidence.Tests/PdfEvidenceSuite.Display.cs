@@ -150,7 +150,7 @@ public sealed partial class PdfEvidenceSuite
             Pump( cache.GetAsync( 4 ) );
             Pump( cache.GetAsync( 4 ) );
             Assert.True( calls[ 4 ] == 2 && cache.CachedBytes <= 18 );
-            Assert.Throws<InvalidDataException>( () => Pump( cache.GetAsync( 5 ) ) );
+            Assert.Throws<InvalidDataException>( () => Pump( cache.GetAsync( 5, token ) ) );
 
             Pump( cache.GetAsync( 5 ) );
             Assert.True( calls[ 5 ] == 2 && cache.PendingPages == 0 );

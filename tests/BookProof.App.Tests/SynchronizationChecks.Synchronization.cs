@@ -442,7 +442,7 @@ public sealed partial class SynchronizationChecks
         Dispatcher.UIThread.RunJobs();
         Pump( studio.WhenIdleAsync() );
         Assert.True( invalid.Draft == "<html" && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position == before && studio.GlobalStatus.Text!.Contains( "Revision drafts retained" ) );
-        Assert.True( bytes.All( r => studio.Session.Project.Before.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+        Assert.True( bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
         return;
 
         Book ExternalNote( string text ) => Task.Run( async () =>
@@ -581,7 +581,7 @@ public sealed partial class SynchronizationChecks
         display.SelectionEnd = 20;
         Dispatcher.UIThread.RunJobs();
         Assert.True( code is { SelectedText: "inline anchor", IsReadOnly: true } );
-        Assert.True( !studio.Session.HasDrafts && before.All( p => studio.Session.Project.Before.Resources[ p.Key ].SequenceEqual( p.Value ) ) );
+        Assert.True( !studio.Session.HasDrafts && before.All( p => studio.Session.Project.Before!.Resources[ p.Key ].SequenceEqual( p.Value ) ) );
     }
 
     [ AvaloniaFact( DisplayName = "Split scrolling follows semantic positions in both directions without moving selection or focus" ) ]
