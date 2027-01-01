@@ -202,9 +202,9 @@ the four Actions URLs. Run from a checkout containing both commits. Each output
 directory must be new. Both workflows must pass on main with verification and retention enabled.
 Applications must pass on its first attempt. Checks may repeat a failed simulator launch with the
 original iOS build or a GUI upload after passing tests. The collector verifies the repeated launch
-or both GUI test results and a unique artifact created during the successful upload. A third attempt
-is eligible only if the second never received an iOS runner and the third provides the sole iOS
-execution. The failed dependent gates must then pass. Other comparison producers cannot repeat.
+nor both GUI test results and a unique artifact created during the successful upload. Each additional
+attempt must account for an unallocated iOS build or simulator job with no runner and no steps,
+followed by a single successful execution. Failed dependent gates must then pass. Other comparison producers cannot repeat.
 The collector verifies the Applications origin against Checks and requires first-attempt module evidence.
 
 ```sh

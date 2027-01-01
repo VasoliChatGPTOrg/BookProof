@@ -30,14 +30,16 @@ function verifyChecksRetry(checks, run) {
       jobs.some(first => first.run_attempt < job.run_attempt && first.name === job.name && first.conclusion === 'success' &&
         first.started_at === job.started_at && first.completed_at === job.completed_at && isDeepStrictEqual(first.steps, job.steps));
   }
-  // An unallocated hosted runner has no build output. Only its first actual execution can supply the app.
-  const unassigned = jobs.filter(job => job.name === 'ios' && job.conclusion === 'cancelled' &&
-    job.runner_id === 0 && job.runner_name === '' && job.steps?.length === 0);
-  if (checks.run_attempt === 3) {
-    const executed = jobs.filter(job => job.name === 'ios' && job.conclusion !== 'skipped' && !unassigned.includes(job));
-    if (unassigned.length !== 1 || unassigned[0].run_attempt !== 2 || executed.length !== 1 ||
-        executed[0].run_attempt !== 3 || executed[0].conclusion !== 'success' || !executed[0].steps?.length)
-      throw new Error('Expected one iOS execution after runner allocation failed');
+  // Hosted capacity failures have no output. Each extra attempt must account for a missed allocation.
+  const unassigned = jobs.filter(job => ['ios', 'ios-smoke (iPad)', 'ios-smoke (iPhone)'].includes(job.name) &&
+    job.conclusion === 'cancelled' && job.runner_id === 0 && job.runner_name === '' && job.steps?.length === 0);
+  const missed = new Set(unassigned.map(job => job.run_attempt));
+  if (missed.size !== checks.run_attempt - 2 || missed.has(1) || missed.has(checks.run_attempt))
+    throw new Error('Expected one iOS execution after runner allocation failed');
+  for (const job of unassigned) {
+    const executed = jobs.filter(next => next.name === job.name && next.conclusion === 'success' && !carried(next));
+    if (executed.length !== 1 || executed[0].run_attempt <= job.run_attempt || !executed[0].steps?.length)
+      throw new Error('Missing unique execution after runner allocation failed');
   }
   const shards = new Set();
   const simulators = new Set();
@@ -46,9 +48,9 @@ function verifyChecksRetry(checks, run) {
     if (job.run_id !== checks.id || job.head_sha !== checks.head_sha || !Number.isInteger(job.run_attempt) || job.run_attempt < 1 || job.run_attempt > checks.run_attempt)
       throw new Error('Unexpected job provenance');
     if (job.run_attempt === 1 || job.conclusion === 'skipped' || carried(job)) continue;
-    if (checks.run_attempt === 3 && job.run_attempt === 2 && (unassigned.includes(job) ||
+    if (missed.has(job.run_attempt) && (unassigned.includes(job) ||
         (job.conclusion === 'failure' && ['Required pre-packaging checks', 'Quality Gate'].includes(job.name) &&
-          jobs.some(next => next.name === job.name && next.run_attempt === 3 && next.conclusion === 'success')))) continue;
+          jobs.some(next => next.name === job.name && next.run_attempt === checks.run_attempt && next.conclusion === 'success')))) continue;
     if (job.conclusion !== 'success') throw new Error('Unsuccessful retry');
     // #2915. A simulator retry reads the original app and does not write any comparison input.
     // A first launch after a blocked GUI gate belongs to the ordinary downstream path.
@@ -92,7 +94,7 @@ function collect(checksId, appsId, output, run = execFileSync) {
     const info = JSON.parse(run('gh', ['api', 'repos/' + repo + '/actions/runs/' + id]));
     if (info.id !== Number(id) || info.path !== '.github/workflows/' + workflow + '.yml' ||
         info.event !== event || info.head_repository?.full_name !== repo || info.head_branch !== 'main' ||
-        (info.run_attempt !== 1 && !(workflow === 'build' && [2, 3].includes(info.run_attempt))) || info.conclusion !== 'success' || !/^[a-f0-9]{40}$/.test(info.head_sha))
+        (info.run_attempt !== 1 && !(workflow === 'build' && Number.isSafeInteger(info.run_attempt) && info.run_attempt > 1)) || info.conclusion !== 'success' || !/^[a-f0-9]{40}$/.test(info.head_sha))
       throw new Error('Expected a successful supported main attempt of ' + workflow + ' for ' + id);
     return info;
   }

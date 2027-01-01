@@ -445,6 +445,12 @@ test('collect only the matching successful manual Checks and Applications report
   const afterQueue = {source: {run_attempt: 3, run_started_at: '2027-01-01T10:00:00Z'}, origin: {run_attempt: 3},
     artifacts: [file], jobs: [original, retry, queued, launched]};
   gather('allocated', afterQueue);
+  // #2915. No runner acquired the retry of a simulator using the unchanged app.
+  const missed = {...queued, name: failed.name};
+  const later = {...simulator, run_attempt: 3};
+  gather('delayed', {...afterQueue, jobs: [ios, failed, missed, later]});
+  assert.throws(() => gather('never-ran', {...afterQueue, jobs: [ios, failed, missed]}), /Missing unique execution/);
+  assert.throws(() => gather('duplicate', {...afterQueue, jobs: [ios, failed, missed, later, later]}), /Missing unique execution/);
   assert.throws(() => gather('already-ran', {...afterQueue, jobs: [original, retry, {...queued, runner_id: 42}, launched]}), /one iOS execution/);
   assert.throws(() => gather('partial', {...afterQueue, jobs: [original, retry, {...queued, steps: launched.steps}, launched]}), /one iOS execution/);
   assert.throws(() => copied('new-time', {completed_at: '2027-01-01T09:01:00Z'}), /retried producer/);
