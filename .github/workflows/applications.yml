@@ -52,7 +52,7 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || fromJSON(steps.recover.outputs.result).head_sha }}
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id || fromJSON(steps.recover.outputs.result).id }}
@@ -117,7 +117,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Retrieve the exact application exercised by the upstream tests
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id || fromJSON(needs.prepare.outputs.recovered).id }}
@@ -140,14 +140,14 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || fromJSON(needs.prepare.outputs.recovered).head_sha }}
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id || fromJSON(needs.prepare.outputs.recovered).id }}
           pattern: BookProof-Full-composition-*
           path: artifacts/release-composition
           merge-multiple: true
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: 'BookProof-@(win|linux|osx)-*'
           # The three portable packages have their own upstream manifests.
