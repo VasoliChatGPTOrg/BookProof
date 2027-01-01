@@ -207,11 +207,17 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
 
   function scanQodana(image, policy, file, scan) {
     if (!inputs || !image) return scan();
-    // #703. Record diagnostic components separately. Only the original combined key can authorize reuse.
+    // #703. Keep the exact key for binary reuse. Only replayed source can take the archive-only path.
     inputs.qodanaImage = sha256(image);
     inputs.qodanaPolicy = sha256(readFileSync(policy));
     inputs.qodana = digest({model: inputs.compile, image, policy: inputs.qodanaPolicy});
-    if (!audit && env.BOOKPROOF_IMPACT === 'reuse' && previous?.keys.qodana === inputs.qodana) {
+    if (hex(entry.qodanaSource)) {
+      inputs.qodanaScope = digest({source: entry.qodanaSource, context: index.context, symbols: index.symbols,
+        image, policy: inputs.qodanaPolicy});
+    }
+    const sameScan = previous && (previous.keys.qodana === inputs.qodana ||
+      (hex(inputs.qodanaScope) && previous.keys.qodanaScope === inputs.qodanaScope));
+    if (!audit && env.BOOKPROOF_IMPACT === 'reuse' && sameScan) {
       try { reusedQodana = clean(previous.qodana); } catch { reusedQodana = false; }
     }
     if (reusedQodana) {

@@ -26,7 +26,7 @@ function modules(changed, inputs, mode = '100644') {
   const files = [producer.project, consumer.project, producer.tests[0].project, consumer.tests[0].project,
     ...packageDocuments, 'src/Consumer/README.md', 'src/Consumer/C.cs', 'src/Shared/S.cs', 'qodana.yaml', '.editorconfig', 'scripts/semantic-impact.cjs'];
   const batch = plan(registry, Object.fromEntries(files.map(path => [path, path === changed ? [mode, 'b'] : ['100644', 'a']])));
-  return batch.modules.map(entry => ({...entry, inspectSource: batch.inspectSources?.[entry.id]}));
+  return batch.modules.map(entry => ({...entry, inspectSource: batch.inspectSources?.[entry.id], qodanaSource: batch.qodanaSources?.[entry.id]}));
 }
 
 // #703. Private changes still invalidate local analysis, package versions and all runtime consumers.
@@ -280,7 +280,10 @@ test('isolated tools invalidate independently while shared compiler inputs inval
     const entry = modules(path)[1];
     assert.notEqual(entry.binary, baseline.binary);
     assert.notEqual(entry.fingerprint, baseline.fingerprint);
-    verify('skip', 'run', {entry});
+    verify('skip', 'skip', {entry});
+    verify('skip', 'run', {entry: {...entry, qodanaSource: undefined}});
+    verify('skip', 'run', {entry, image: 'changed image'});
+    verify('run', 'run', {entry: modules(path, [path])[1]});
     verify('run', 'run', {entry, model: {...index, context: digest('new generated inputs')}});
     verify('run', 'run', {entry: modules(path, undefined, '120000')[1]});
     assert.notEqual(modules(path, [path])[1].inspectSource, modules(undefined, [path])[1].inspectSource);

@@ -1,10 +1,10 @@
 {
   "scripts/module-plan.cjs": {
-    "blob": "cd18fec19c3803a194edfa21ae6c44e5ac5f477d",
+    "blob": "f3f5c26e5920102f70d846a91b725cc2939378c2",
     "previous": "c9b751f5995daaa8064c9bc9adc701b329608d5d"
   },
   "scripts/semantic-impact.cjs": {
-    "blob": "67203c2dd782ca22a542000830af5ada6b6652d2",
+    "blob": "875f0f3428e1f5213912b781c8b390f890d4e609",
     "previous": "a302dda4b1e2d3ed52140bdbb3bf5db817f705bc"
   },
   "tools/BookProof.ModuleBuild/CompilerIndex.cs": {
@@ -20,7 +20,7 @@
     "previous": "25fbfde49494965e62f57f85dcc14bc85b294ec3"
   },
   "scripts/module-worker.cjs": {
-    "blob": "89a4014c2c7bffdbcd328e8e40ac6c23b3a96660",
+    "blob": "e9635f63d5cf0fe49b632faef7ffa445df36af9d",
     "previous": "e3c4cd3ccc22349d3b3c58575cb7677dae0f8abb"
   },
   "tools/BookProof.ModuleBuild/PackageStore.Worker.cs": {

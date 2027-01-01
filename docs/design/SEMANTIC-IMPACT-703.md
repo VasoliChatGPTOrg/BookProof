@@ -60,8 +60,8 @@ archive documents verified by `PackageVerifier` (the module README, license and 
 It retains their presence, file modes and any content explicitly selected as production input.
 An edit to these documents or the scanner policy can reuse a clean InspectCode report only after
 compiler replay proves identical context, declarations, other local inputs and tool bytes.
-Old records without this key still require the original full key. Qodana retains the
-entire source key even if the generated policy happens to be identical. Binary binding,
+Old records without this key still require the original full key. Qodana can also reuse a clean source scan after archive-only text edits if the pinned image,
+repository policy, generated scope and replayed compiler model still match. Binary binding,
 test receipts, package fingerprints and the batch key keep all their original inputs.
 
 An internal edit changes the local inspection key. Scoped Qodana also requires an identical generated policy and
