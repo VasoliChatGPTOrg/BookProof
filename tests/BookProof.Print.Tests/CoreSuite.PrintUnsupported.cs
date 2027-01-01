@@ -32,16 +32,18 @@ public sealed partial class CoreSuite
 
     // Issue #417 ("never drop unsupported content silently"): every element of HTML, today's and the old ones a book may still
     // have, is printed with a text in it. The text is on the page or the element is a finding. The exceptions are the elements
-    // whose text a browser does not show either: what they hold is a fallback, a source for something else or closed.
+    // whose text a browser does not show either: what they hold is a fallback, a source for something else or closed. A dialog
+    // without its open attribute is one of the closed ones (HTML, section 15.3.3: dialog:not([open]) has display: none); the print showed it
+    // until the engine got that rule, so it stood among the shown ones. An open dialog is printed.
     [ Fact( DisplayName = "The text of every HTML element is printed or its element is a finding, except where a browser hides it too" ) ]
     public async Task EveryElement()
     {
         const string text = "rezerva";
         const string shown = "a abbr acronym address applet area article aside audio b bdi bdo big blink blockquote br button canvas center cite code col colgroup data dd del "
-            + "dfn dialog dir div dl dt em embed fieldset figcaption figure font footer form h1 h2 h3 h4 h5 h6 header hgroup hr i iframe img input ins kbd label legend li listing main map "
+            + "dfn dir div dl dt em embed fieldset figcaption figure font footer form h1 h2 h3 h4 h5 h6 header hgroup hr i iframe img input ins kbd label legend li listing main map "
             + "mark marquee menu nav nobr noscript object ol optgroup option output p param picture pre q rb rt rtc ruby s samp search section slot small source span strike strong sub summary "
             + "sup table tbody td textarea tfoot th thead time tr track tt u ul var video wbr xmp";
-        const string hidden = "datalist details meter noembed noframes progress rp script select style template title";
+        const string hidden = "datalist details dialog meter noembed noframes progress rp script select style template title";
         List<string> lost = [];
         foreach ( var name in $"{shown} {hidden}".Split( ' ' ) )
         {
@@ -53,6 +55,7 @@ public sealed partial class CoreSuite
         }
 
         Assert.Equal( hidden.Split( ' ' ), lost );
+        Assert.Contains( text, PdfText( await PrintCapability( $"<dialog open='open'>{text}</dialog>" ) ), StringComparison.Ordinal );
     }
 
     // Issue #417 ("overflow"; "never drop unsupported content silently"): the engine reports words the page cuts off, but
