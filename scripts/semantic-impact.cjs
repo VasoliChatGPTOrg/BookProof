@@ -108,8 +108,9 @@ function writeDecision(root, decision) {
 }
 
 function impact(root, entry, env, tool, compile, modules = [entry]) {
+  const seed = env.GITHUB_EVENT_NAME === 'workflow_dispatch' && env.BOOKPROOF_IMPACT === 'observe';
   if (!['observe', 'reuse'].includes(env.BOOKPROOF_IMPACT) || env.GITHUB_REF !== 'refs/heads/main' ||
-      env.GITHUB_EVENT_NAME !== 'push' || !hex(entry.local)) return null;
+      (!seed && env.GITHUB_EVENT_NAME !== 'push') || !hex(entry.local)) return null;
 
   const owner = entry.id;
   const directory = join(root, '.bookproof/impact');
@@ -179,7 +180,7 @@ function impact(root, entry, env, tool, compile, modules = [entry]) {
       }
       const toolHash = sha256(readFileSync(tool));
       inputs = keys(entry, index, toolHash);
-      if (!env.IMPACT_MATCH) return;
+      if (seed || !env.IMPACT_MATCH) return;
       previous = trusted(readFileSync(path), env.IMPACT_MATCH, owner);
       changed = affected([previous.index], [index]).size;
       equivalent = previous.keys.inspect === inputs.inspect ||

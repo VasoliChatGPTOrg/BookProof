@@ -4,7 +4,7 @@
     "previous": "c9b751f5995daaa8064c9bc9adc701b329608d5d"
   },
   "scripts/semantic-impact.cjs": {
-    "blob": "d76810f8232c87a8362b11e0371d19b0918c00f3",
+    "blob": "67203c2dd782ca22a542000830af5ada6b6652d2",
     "previous": "a302dda4b1e2d3ed52140bdbb3bf5db817f705bc"
   },
   "tools/BookProof.ModuleBuild/CompilerIndex.cs": {
@@ -29,6 +29,6 @@
   },
   ".github/workflows/module.yml": {
     "previous": "fd84ad8dfd9bd42eb154756b4c176103ef25bc5b",
-    "blob": "7e3a2956beeff1ebc9d46ec799ed42380cf3f154"
+    "blob": "05b2ef4c866a8d92f555c684e393a8e9348f1082"
   }
 }

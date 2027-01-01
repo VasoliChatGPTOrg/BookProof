@@ -102,8 +102,10 @@ jobs:
         id: worker
         if: steps.receipt.outputs.verified == 'false'
         env:
-          # #703. Reuse verified scoped results on main pushes. Rebuilds bypass the index.
-          BOOKPROOF_IMPACT: ${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' || 'off' }}
+          # #703. Reuse verified scoped results on main pushes. Manual clean builds only seed future pushes.
+          BOOKPROOF_IMPACT: >-
+            ${{ !inputs.rebuild_modules && github.event_name == 'push' && 'reuse' ||
+                inputs.rebuild_modules && github.event_name == 'workflow_dispatch' && 'observe' || 'off' }}
           IMPACT_MATCH: ${{ steps.semantic.outputs.cache-matched-key }}
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
           CODEQL: ${{ steps.codeql.outputs.codeql-path }}

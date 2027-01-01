@@ -933,3 +933,30 @@ test('blind impact review retains only the sampled owners and their own comparis
     {compareUrl: prefix + base + '...' + previous}, {compareUrl: 'https://example.com/' + base + '...' + head}])
     assert.throws(() => review({...first, ...change}), /sample/);
 });
+
+// #703, clean 2914. Prepare a future hit without trusting even a supplied cache key on a manual rebuild.
+test('manual clean verification only writes evidence for later main pushes', t => {
+  const {env, read, output, cache} = fixture(t);
+  env.GITHUB_EVENT_NAME = 'workflow_dispatch';
+  env.BOOKPROOF_IMPACT = 'observe';
+  env.GITHUB_SHA = 'b'.repeat(40);
+  const fresh = read();
+  assert.equal(fresh.restore(output), false);
+  const policy = output + '.yaml';
+  writeFileSync(policy, 'policy');
+  fresh.scanQodana('pinned', policy, output, () => writeFileSync(output, sarif));
+  fresh.finish(output, digest('manual'));
+  assert.equal(JSON.parse(readFileSync(cache)).commit, env.GITHUB_SHA);
+  env.IMPACT_MATCH = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n').at(-1).split('=')[1];
+  env.BOOKPROOF_IMPACT = 'reuse';
+  assert.equal(read(), null);
+  env.GITHUB_EVENT_NAME = 'push';
+  env.GITHUB_SHA = 'c'.repeat(40);
+  const next = read();
+  assert.equal(next.restore(output), true);
+  next.scanQodana('pinned', policy, output, () => assert.fail('Repeated the verified scan'));
+  env.GITHUB_EVENT_NAME = 'workflow_dispatch';
+  env.BOOKPROOF_IMPACT = 'observe';
+  env.GITHUB_REF = 'refs/heads/other';
+  assert.equal(read(), null);
+});

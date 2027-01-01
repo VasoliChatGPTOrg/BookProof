@@ -65,8 +65,8 @@ entire source key even if the generated policy happens to be identical. Binary b
 test receipts, package fingerprints and the batch key keep all their original inputs.
 
 An internal edit changes the local inspection key. Scoped Qodana also requires an identical generated policy and
-an immutable digest for the scanner image. Missing registry evidence forces a scan. Only main pushes qualify.
-Every twentieth run forces fresh analysis on selected workers. Clean rebuilds bypass the cache. Runtime tests,
+an immutable digest for the scanner image. Missing registry evidence forces a scan. Only main pushes may restore results.
+Every twentieth run forces fresh analysis on selected workers. Manual clean rebuilds on main bypass all restores and save fresh verified indexes for later pushes. Runtime tests,
 cleanup, compilation, CodeQL, integration and package verification keep their existing scope.
 
 ### Additions to an existing namespace
