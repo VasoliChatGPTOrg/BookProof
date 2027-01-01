@@ -54,6 +54,13 @@ public sealed partial class ShellChecks
             {
                 foreach ( var kind in ShowEachRibbonTab( studio, width ) )
                 {
+                    // #675, run 2931. A theme change cleared the position until the navigation map arrived.
+                    if ( kind == StudioRibbonTab.Home )
+                    {
+                        Settle( studio );
+                        studio.UpdateLayout();
+                        Assert.NotEmpty( studio.PositionStatus.Text! );
+                    }
                     report.Add( studio, "ribbon-" + kind.ToString().ToLowerInvariant() + "-" + theme + "-" + size, "ribbon-tab", theme );
                 }
             }
