@@ -712,7 +712,7 @@ test('binary reuse requires current tool policy, verified bytes and a matching u
 
 // #703. A binary hit reuses source checks but must not receive credit for fresh tests.
 // A missing worker or a partial decision must not silently improve the reported rate.
-test('module cache rates distinguish whole packages, retests, analysis hits and missing evidence', () => {
+test('module cache rates distinguish whole packages, retests, analysis hits and missing evidence', t => {
   const {cacheRates} = require('../../../scripts/impact-review.cjs');
   const rows = [
     {inspect: 'skip', qodana: 'skip', build: 'skip', reason: 'verified package'},
@@ -724,7 +724,22 @@ test('module cache rates distinguish whole packages, retests, analysis hits and 
   assert.deepEqual(rates.inspect, {reused: 3, executed: 1, unknown: 1});
   assert.deepEqual(rates.qodana, {reused: 2, executed: 2, unknown: 1});
   assert.deepEqual(rates.build, rates.qodana);
+  assert.deepEqual(rates.cleanup, rates.build);
+  assert.deepEqual(rates.codeql, rates.build);
+  assert.deepEqual(rates.packaging, rates.build);
   assert.deepEqual(rates.tests, {reused: 1, executed: 3, unknown: 1});
+  // #703. A dependency-only rebind saves compilation, but still creates a new archive and tests it.
+  const {folder, bind, env} = binaryFixture(t);
+  assert.equal(bind(), env.GITHUB_SHA);
+  const decision = JSON.parse(readFileSync(join(folder, 'module-cache', consumer.id + '.impact.json')));
+  const rebound = cacheRates([decision], 1);
+  assert.equal(rebound.packaging.executed, 1);
+  assert.equal(rebound.tests.executed, 1);
+  assert.equal(rebound.build.reused, 1);
+  assert.equal(rebound.codeql.reused, 1);
+  const incomplete = cacheRates([{build: 'skip'}], 1);
+  assert.equal(incomplete.packaging.unknown, 1);
+  assert.equal(incomplete.tests.unknown, 1);
   assert.deepEqual(cacheRates([], 0).tests, {reused: 0, executed: 0, unknown: 0});
 });
 

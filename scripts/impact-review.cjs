@@ -22,20 +22,32 @@ function cacheRates(rows, total) {
     if (row.build !== undefined) return row.build;
     if (['run', 'skip'].includes(row.inspect) && ['run', 'skip'].includes(row.qodana)) return 'run';
   }
+  function packaging(row) {
+    if (build(row) === 'run') return 'run';
+    if (row.build !== 'skip') return;
+    // Bind rewrites NuGet metadata for the new dependency lock. Retest copies the archive unchanged.
+    if (row.reason === 'unchanged source and consumed compiler contracts') return 'run';
+    if (row.reason === 'verified package' || row.reason === 'verified binary with fresh tests') return 'skip';
+  }
   return {
     inspect: count(row => row.inspect),
     qodana: count(row => row.qodana),
+    // #703. Cleanup and traced security analysis are mandatory on every fresh source build.
+    cleanup: count(build),
+    codeql: count(build),
     build: count(build),
+    packaging: count(packaging),
     tests: count(row => {
-      if (build(row) === 'run') return 'run';
-      if (row.build === 'skip') return row.reason === 'verified package' ? 'skip' : 'run';
+      if (packaging(row) === 'run') return 'run';
+      if (packaging(row) === 'skip') return row.reason === 'verified package' ? 'skip' : 'run';
     })
   };
 }
 
 function reportRates(summary, rates, total) {
   const labels = {inspect: 'Source InspectCode', qodana: 'Source Qodana',
-    build: 'Source cleanup, CodeQL and build', tests: 'Test checks and execution'};
+    cleanup: 'Source cleanup and Debug build', codeql: 'Source CodeQL', build: 'Source Release build',
+    packaging: 'Package creation or dependency rewrite', tests: 'Test checks and execution'};
   summary.addHeading('Module cache use', 3);
   for (const [key, label] of Object.entries(labels)) {
     const {reused, executed, unknown} = rates[key];

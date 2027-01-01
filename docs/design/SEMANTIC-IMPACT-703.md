@@ -85,6 +85,26 @@ inputs cannot use this shortcut, even through an unchanged intermediate package.
 Existing files, configuration, tool checks, archive verification and package tests
 keep their usual requirements.
 
+## Which checks run
+
+The composition summary and the module evidence JSON count source checks separately.
+Each row describes a successful worker or a verified archive. Missing decisions remain unknown.
+
+| Evidence | Cleanup and Debug build | InspectCode and Qodana | Source CodeQL and Release build | NuGet archive | Test checks and execution |
+| --- | --- | --- | --- | --- | --- |
+| Verified package and exact tested dependencies | Reuse | Reuse both | Reuse | Copy | Reuse |
+| Same verified binary, different test inputs | Reuse | Reuse both | Reuse | Copy | Run |
+| Unchanged consumed contracts with a new dependency lock | Reuse | Reuse both | Reuse | Rewrite dependencies | Run |
+| Fresh source build with supported compiler replay | Run | Decide separately for each scanner | Run | Create | Run |
+| Forced rebuild or unsupported compiler model | Run | Run both | Run | Create | Run |
+
+The API check for binding uses the SDK reference contract and the complete upstream set.
+A source scanner hit cannot authorize a binary. CodeQL traces a fresh build whenever
+source work is required, including when both scoped scanners restore reports.
+The test suite verifies the resulting lock even if the only packaging work rewrote metadata.
+Package verification itself is mandatory in every row. Integration has its own checks
+after composition, including the whole-program inspections and platform tests.
+
 ## Advisory review
 
 After module jobs finish, the composition step randomly samples up to three decisions including both reused
