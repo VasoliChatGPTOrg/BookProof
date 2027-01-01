@@ -210,15 +210,8 @@ public sealed partial class TextProjection
                 return false;
             if ( _hidden.TryGetValue( element, out var result ) )
                 return result;
-            result = element.HasAttribute( MarkupAttributes.Hidden );
-            try
-            {
-                result |= CssRules.HidesContent( _styles.ComputedStyle( element ) );
-            }
-            catch
-            {
-                // Unrecognized CSS must retain book text.
-            }
+            // StylePass returns null for unresolvable CSS. Other failures must reach the comparison owner.
+            result = element.HasAttribute( MarkupAttributes.Hidden ) || CssRules.HidesContent( _styles.ComputedStyle( element ) );
             _hidden[ element ] = result;
             return result;
         }

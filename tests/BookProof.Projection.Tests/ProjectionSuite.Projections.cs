@@ -77,6 +77,16 @@ public sealed partial class ProjectionSuite
         }
     }
 
+    // #724. Unsupported lengths must not lose readable text or negate the explicit hidden attribute.
+    [ Fact( DisplayName = "Projection retains text with invalid CSS and respects explicit hiding" ) ]
+    public async Task InvalidStyleVisibility()
+    {
+        var book = await Html( "<p>Keep</p><p hidden='hidden'>Omit</p>", "<style>p { margin: 1zz }</style>" );
+        var text = DefaultProjection( book ).Text;
+        Assert.Contains( "Keep", text );
+        Assert.DoesNotContain( "Omit", text );
+    }
+
     [ Fact( DisplayName = "CSS-hidden content can be explicitly included" ) ]
     public async Task HiddenContent()
     {
