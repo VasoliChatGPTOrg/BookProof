@@ -4,6 +4,10 @@ on:
     - cron: '41 9 1 * *'
   workflow_dispatch:
     inputs:
+      parity_runs:
+        description: 'Compare retained main runs only. Enter four IDs separated by spaces (full Checks, full Apps, warm Checks, warm Apps)'
+        type: string
+        required: false
       mobile_run:
         description: 'Only check extra mobile runtimes using this successful main Checks run ID'
         type: string
@@ -22,7 +26,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: code-quality-review
+  group: ${{ inputs.parity_runs && github.run_id || 'code-quality-review' }}
   cancel-in-progress: false
 
 jobs:
@@ -42,7 +46,7 @@ jobs:
           -f rebuild_modules=true -f run_integration=true -f verify_only=true -f keep=true
 
   review:
-    if: github.ref == 'refs/heads/main' && !inputs.mobile_run
+    if: github.ref == 'refs/heads/main' && !inputs.mobile_run && !inputs.parity_runs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -59,7 +63,7 @@ jobs:
   # The monthly freshness and security report of every restored package, pin, action and browser check package.
   # It fails for a vulnerable or deprecated package; newer releases are listed for the review to decide on.
   dependencies:
-    if: github.ref == 'refs/heads/main' && !inputs.mobile_run
+    if: github.ref == 'refs/heads/main' && !inputs.mobile_run && !inputs.parity_runs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -85,7 +89,7 @@ jobs:
 
   # Full source coverage is a periodic check, not repeated in every modular integration.
   global-qodana:
-    if: github.ref == 'refs/heads/main' && !inputs.mobile_run
+    if: github.ref == 'refs/heads/main' && !inputs.mobile_run && !inputs.parity_runs
     uses: ./.github/workflows/qodana.yml
     with:
       periodic: true
@@ -105,7 +109,7 @@ jobs:
       - run: echo "Full-source checks passed for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
 
   global-inspectcode:
-    if: github.ref == 'refs/heads/main' && !inputs.mobile_run
+    if: github.ref == 'refs/heads/main' && !inputs.mobile_run && !inputs.parity_runs
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -139,7 +143,7 @@ jobs:
           if-no-files-found: error
 
   global-codeql:
-    if: github.ref == 'refs/heads/main' && !inputs.mobile_run
+    if: github.ref == 'refs/heads/main' && !inputs.mobile_run && !inputs.parity_runs
     # #670. Trace each head from source. Separate databases keep platform-specific
     # builds of the same application sources from replacing each other's results.
     strategy:
@@ -221,9 +225,45 @@ jobs:
           analyzer: CodeQL
           report: artifacts/codeql-global/*.sarif
 
+  # #703. Read existing evidence only. Never issue tokens with write access to a comparison.
+  parity:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.parity_runs != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Collect retained verification runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.parity_runs }}
+        run: |
+          [[ "$RUN_IDS" =~ ^[1-9][0-9]*(\ [1-9][0-9]*){3}$ ]] || {
+            echo "::error::Supply four space-separated run IDs (full Checks and Apps, warm Checks and Apps)"
+            exit 1
+          }
+          read -r full apps warm reused <<< "$RUN_IDS"
+          node scripts/collect-verification.cjs "$full" "$apps" "$RUNNER_TEMP/full"
+          node scripts/collect-verification.cjs "$warm" "$reused" "$RUNNER_TEMP/warm"
+      - name: Compare verified packages, tests, findings and application inputs
+        shell: bash
+        run: |
+          node scripts/module-timings.cjs --feeds --trx --sarif --applications \
+            --baseline "$RUNNER_TEMP/full/module-evidence.json" "$RUNNER_TEMP/warm/module-evidence.json" | tee "$GITHUB_STEP_SUMMARY"
+
   # #518, #675. Use the current main test driver on unmodified packages from one trusted run.
   mobile-runtime:
-    if: github.ref == 'refs/heads/main' && inputs.mobile_run != ''
+    if: github.ref == 'refs/heads/main' && inputs.mobile_run != '' && !inputs.parity_runs
     permissions:
       actions: read
       contents: read

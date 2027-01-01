@@ -105,3 +105,26 @@ test('The constrained mobile check runs only Android 16 without changing the reg
   assert.ok(mobile.includes("BOOKPROOF_ANDROID_MEMORY: ${{ inputs.android_low_memory && '2560' || '' }}"));
   assert.ok(!readFileSync('.github/workflows/build.yml', 'utf8').includes('BOOKPROOF_ANDROID_MEMORY'));
 });
+
+// #703. Comparing two retained runs must not open a review, dispatch a build or authorize a release.
+test('Parity review reads four numeric run IDs and checks all evidence with read-only permissions', () => {
+  const {spawnSync} = require('node:child_process');
+  const review = readFileSync('.github/workflows/code-quality-review.yml', 'utf8');
+  const [regular, rest] = review.split('\n  parity:');
+  const [job, mobile] = rest.split('\n  mobile-runtime:');
+  assert.equal(regular.match(/!inputs.mobile_run && !inputs.parity_runs/g).length, 5);
+  assert.match(mobile, /!inputs.parity_runs/);
+  assert.match(job, /actions: read\n +contents: read/);
+  assert.doesNotMatch(job, /: write|gh workflow|gh release|secrets:/);
+  assert.match(job, /module-timings.cjs --feeds --trx --sarif --applications/);
+  assert.match(job, /fetch-depth: 0/);
+  const collect = job.split('run: |\n')[1].split('      - name:')[0];
+  const run = RUN_IDS => spawnSync('bash', ['-ec', 'node() { echo "$@"; }\n' + collect],
+    {encoding: 'utf8', env: {RUN_IDS, RUNNER_TEMP: '/test data'}});
+  for (const ids of ['1 2 3', '1 2 3 0', '1 2 3 4 5', '1 2 3 4\n5', '1 2 3 $VAR'])
+    assert.equal(run(ids).status, 1, ids);
+  const result = run('12 13 14 15');
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout, 'scripts/collect-verification.cjs 12 13 /test data/full\n' +
+    'scripts/collect-verification.cjs 14 15 /test data/warm\n');
+});

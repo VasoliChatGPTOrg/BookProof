@@ -189,6 +189,14 @@ Neither rehearsal replaces the main batch or plan. Pushes ignore the rehearsal k
 This measures reuse on identical inputs. It cannot demonstrate correct invalidation
 after edits, which requires the separate scenarios above.
 
+To compare on GitHub, run **Open code quality review** on main with only
+`parity_runs` set to four space-separated numeric Actions run IDs in this order:
+full Checks, full Applications, warm Checks, warm Applications. Use IDs from the
+URLs, not the shorter workflow numbers. The read-only job uses the pinned SDK
+and the combined comparison below. It neither schedules builds nor grants
+release approval. Results appear in the job summary. A failed comparison
+requires investigation even if all four source runs were green.
+
 To collect both sets of reports with GitHub CLI and unzip, use the numeric IDs from
 the four Actions URLs. Run from a checkout containing both commits. Each output
 directory must be new. The collector accepts only successful first attempts on main
