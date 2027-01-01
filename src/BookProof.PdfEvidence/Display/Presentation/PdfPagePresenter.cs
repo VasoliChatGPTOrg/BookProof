@@ -249,6 +249,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
         }
 
         using var display = _pdfDisplayOperation.Begin();
+        var token = display.Token;
         using var report = host.BeginRender( CancelPage );
         var night = State.PdfView.NightColors;
         MoveLivePdfToPage( page );
@@ -256,10 +257,10 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
         UpdatePdfRenderStatus();
         try
         {
-            var png = await Renderer.GetAsync( page, display.Token );
+            var png = await Renderer.GetAsync( page, token );
             if ( !Current() )
                 return;
-            var image = await CreatePdfDisplayBitmapAsync( png, night, Current, display.Token );
+            var image = await CreatePdfDisplayBitmapAsync( png, night, Current, token );
             if ( image is null )
                 return;
             if ( !Current() )
@@ -269,7 +270,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
             }
             ShowLivePdfPage( page, image );
         }
-        catch ( OperationCanceledException ) when ( !Current() || display.Token.IsCancellationRequested || host.Closed )
+        catch ( OperationCanceledException ) when ( !Current() || host.Closed )
         {
         }
         catch ( Exception ex ) when ( ex is not OperationCanceledException )
@@ -292,7 +293,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
             UpdatePdfRenderStatus();
         }
 
-        bool Current() => display.IsCurrent && !_retired && bytes == Session.Project.PdfContent;
+        bool Current() => !token.IsCancellationRequested && !_retired && bytes == Session.Project.PdfContent;
     }
 
     /// <summary>A different page starts at its top-left corner.</summary>

@@ -93,7 +93,7 @@ public sealed class PdfPageCache : IDisposable
             if ( request.Readers == 0 && _pending.GetValueOrDefault( page ) == request )
             {
                 _pending.Remove( page );
-                request.Lifetime.Cancel();
+                await request.Lifetime.CancelAsync();
             }
         }
     }
