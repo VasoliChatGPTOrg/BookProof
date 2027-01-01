@@ -141,6 +141,29 @@ public sealed partial class CoreSuite
             && PrintLetters( stated ) == PrintLetters( one ), "Moving the columns from the body to the documents changed the text" );
     }
 
+    // Issue #588 ("generated title page, contents, collected notes and an index without its own section stay in one column",
+    // the contract recorded on the issue): columns the book states on its root or body divide its text and not the pages the
+    // print writes before it. Their lines stand where they stand in a print without columns; they used to fill the first column.
+    [ Theory( DisplayName = "The generated title page and contents stand across the columns the book states on its root or body" ) ]
+    [ InlineData( "html" ) ]
+    [ InlineData( "body" ) ]
+    public async Task GeneratedPagesAcrossAuthorColumns( string element )
+    {
+        var headings = string.Concat( Enumerable.Range( 1, 6 ).Select( index => $"<h2>Odeljak {index}</h2>" ) );
+        var book = await MeasuredBook( $" {element} {{ columns: 2; column-gap: 2mm }}", $"<h1>Naslov</h1>{headings}" );
+        ( string Key, object Value )[] generated = [ ( "coverMode", "generated-title-page" ), ( "tocPlacement", "beginning" ), ( "tocMode", "generate-from-headings" ) ];
+        var own = ( await PrintColumnBook( book, generated ) ).Layout;
+        var one = ( await PrintColumnBook( book, [ .. generated, ( "columns", 1 ) ] ) ).Layout;
+        Assert.Equal( GeneratedLines( one ), GeneratedLines( own ) );
+        Assert.True( own.Pages[ 2 ].TextRuns.Any( run => run.Text.Contains( "Naslov", StringComparison.Ordinal ) ), "The book does not begin after its two generated pages" );
+        return;
+
+        static string[] GeneratedLines( PrintLayout layout ) => [ .. layout.Pages
+            .Take( 2 )
+            .SelectMany( page => page.TextRuns )
+            .Select( run => $"{run.Text} {run.Bounds.Left:F1} {run.Bounds.Top:F1}" ) ];
+    }
+
     // Issue #588: a count set on the document root must not wrap the profile's columns in another column layout.
     [ Fact( DisplayName = "Explicit print columns replace author columns on the XHTML root" ) ]
     public async Task PrintColumnOverride()

@@ -37,9 +37,11 @@ internal sealed class PrintFlow
     /// <summary>
     /// The style of the flow: every document is a block, and every document after the first starts a new page. What the print
     /// writes of its own structure is important, here and in the styles of its notes and generated pages, so that neither the
-    /// book nor what the profile states of paragraphs changes it.
+    /// book nor what the profile states of paragraphs changes it. The pages the print generates go across the columns the book
+    /// states on its root or body (#588).
     /// </summary>
-    internal const string Style = DocumentElement + " { display: block !important; overflow: visible !important } " + DocumentElement + " + " + DocumentElement + " { break-before: page !important }";
+    internal const string Style = DocumentElement + " { display: block !important; overflow: visible !important } " + DocumentElement + " + " + DocumentElement + " { break-before: page !important } "
+        + DocumentElement + ":not([" + DocumentPathAttribute + "]) { column-span: all !important }";
 
     private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author", TitlePageLabelClass = "bookproof-title-label";
     private const string CoverFilledClass = "bookproof-cover-filled", LabelSeparator = ": ", BackgroundImage = "background-image: url(\"", BackgroundImageEnd = "\")";

@@ -151,10 +151,13 @@ public sealed partial class ShellChecks
         bool Shown( TabItem tab ) => tab.Bounds.Width > 0 && LayoutValue.Unchanged( ShownBounds( studio, tab ).Width, tab.Bounds.Width );
     }
 
+    // Issue #471 ("Reading/Print independent state and output-only invariants"). The print setting has to show in the output: a heading keeps
+    // with the paragraph after it in columns too, so a chapter of those two alone prints the same in one and in two columns. The second
+    // paragraph is what the second column holds.
     [ AvaloniaFact( DisplayName = "Reading settings and print settings do not reach each other, and neither reaches the exported book" ) ]
     public void ReadingAndPrintStateAreIndependent()
     {
-        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Knjiga</title></head><body><h1>Glava</h1><p>Prvi pasus.</p></body></html>" );
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Knjiga</title></head><body><h1>Glava</h1><p>Prvi pasus.</p><p>Drugi pasus.</p></body></html>" );
         var committed = Snapshot( studio.Session.Project.After! );
         var ( exported, printed ) = ( Exported( "before.epub" ), Printed( "before.pdf" ) );
 
