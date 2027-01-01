@@ -132,8 +132,9 @@ public sealed partial class PdfEvidenceSuite
                 return [ .. Enumerable.Repeat( bytes[ 0 ], page == 4 ? 24 : 8 ) ];
             } );
             cache.Bind( [ 1 ] );
-            var first = cache.GetAsync( 1 );
-            Assert.True( ReferenceEquals( first, cache.GetAsync( 1 ) ) );
+            // #712. Readers without an individual lifetime share the same task. Cancellable readers have independent waits.
+            var first = cache.GetAsync( 1, CancellationToken.None );
+            Assert.True( ReferenceEquals( first, cache.GetAsync( 1, CancellationToken.None ) ) );
             Pump( entered.Task );
             var dispatched = false;
             Dispatcher.UIThread.Post( () => dispatched = true );
@@ -141,35 +142,35 @@ public sealed partial class PdfEvidenceSuite
             Assert.True( dispatched && !first.IsCompleted && cache.PendingPages == 1 );
             gate.Set();
             Pump( first );
-            Pump( cache.GetAsync( 2 ) );
-            Pump( cache.GetAsync( 1 ) );
-            Pump( cache.GetAsync( 3 ) );
+            Pump( cache.GetAsync( 2, token ) );
+            Pump( cache.GetAsync( 1, token ) );
+            Pump( cache.GetAsync( 3, token ) );
             Assert.True( calls[ 1 ] == 1 && cache is { CachedPages: 2, CachedBytes: 16 } && ranOnUi == 0 );
-            Pump( cache.GetAsync( 2 ) );
+            Pump( cache.GetAsync( 2, token ) );
             Assert.Equal( 2, calls[ 2 ] );
-            Pump( cache.GetAsync( 4 ) );
-            Pump( cache.GetAsync( 4 ) );
+            Pump( cache.GetAsync( 4, token ) );
+            Pump( cache.GetAsync( 4, token ) );
             Assert.True( calls[ 4 ] == 2 && cache.CachedBytes <= 18 );
             Assert.Throws<InvalidDataException>( () => Pump( cache.GetAsync( 5, token ) ) );
 
-            Pump( cache.GetAsync( 5 ) );
+            Pump( cache.GetAsync( 5, token ) );
             Assert.True( calls[ 5 ] == 2 && cache.PendingPages == 0 );
             entered = new( TaskCreationOptions.RunContinuationsAsynchronously );
             blockedPage = 6;
             gate.Reset();
-            var old = cache.GetAsync( 6 );
+            var old = cache.GetAsync( 6, token );
             Pump( entered.Task );
             cache.Bind( [ 2 ] );
             WaitForUi( () => old.IsCompleted );
             Assert.True( old.IsCanceled && !gate.IsSet && cache.PendingPages == 0 );
-            Pump( cache.GetAsync( 1 ) );
+            Pump( cache.GetAsync( 1, token ) );
             gate.Set();
             WaitForUi( () => returned.ContainsKey( 6 ) );
-            Assert.True( cache is { CachedPages: 1, CachedBytes: 8 } && cache.GetAsync( 1 ).Result[ 0 ] == 2 );
+            Assert.True( cache is { CachedPages: 1, CachedBytes: 8 } && cache.GetAsync( 1, token ).Result[ 0 ] == 2 );
             entered = new( TaskCreationOptions.RunContinuationsAsynchronously );
             blockedPage = 7;
             gate.Reset();
-            var retired = cache.GetAsync( 7 );
+            var retired = cache.GetAsync( 7, token );
             Pump( entered.Task );
             cache.Dispose();
             WaitForUi( () => retired.IsCompleted );
@@ -205,14 +206,14 @@ public sealed partial class PdfEvidenceSuite
                 return [ 1 ];
             } );
             cache.Bind( [ 1 ] );
-            var busy = cache.GetAsync( 1 );
+            var busy = cache.GetAsync( 1, token );
             Task<byte[]> shared;
             try
             {
                 WaitForUi( () => !rendered.IsEmpty );
                 var obsolete = cache.GetAsync( 2, viewport.Token );
                 var leaving = cache.GetAsync( 3, viewport.Token );
-                shared = cache.GetAsync( 3 );
+                shared = cache.GetAsync( 3, token );
                 viewport.Cancel();
                 WaitForUi( () => obsolete.IsCanceled && leaving.IsCanceled );
                 Assert.Equal( 2, cache.PendingPages );
@@ -226,7 +227,7 @@ public sealed partial class PdfEvidenceSuite
             Pump( busy );
             Pump( shared );
             Assert.Equal( [ 1, 3 ], rendered.ToArray() );
-            Pump( cache.GetAsync( 2 ) );
+            Pump( cache.GetAsync( 2, token ) );
             Assert.Equal( [ 1, 3, 2 ], rendered.ToArray() );
         },
             token );
