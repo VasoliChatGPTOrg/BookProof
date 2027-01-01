@@ -387,13 +387,14 @@ test('collect only the matching successful manual Checks and Applications report
     path: '.github/workflows/build.yml', display_title: 'BookProof checks main build 20 [verify-only] [keep]'};
   const apps = {...checks, id: 46, event: 'workflow_run', path: '.github/workflows/applications.yml',
     display_title: 'BookProof applications · main 20 [keep]'};
-  function gather(dir, {source, downstream, origin, job, fail} = {}) {
+  function gather(dir, {source, downstream, origin, job, fail, jobs = [], artifacts = []} = {}) {
     collect('45', '46', join(root, dir), (tool, args) => {
       if (tool === 'unzip') {
         assert.equal(args.at(-1), 'qodana.sarif.json');
         return 'report';
       }
       assert.equal(tool, 'gh');
+      if (args.includes('--slurp')) return JSON.stringify(args[1].includes('/jobs?') ? [{jobs}] : [{artifacts}]);
       if (args[0] === 'api') return JSON.stringify(args[1].endsWith('/45') ? {...checks, ...source} : {...apps, ...downstream});
       if (fail) throw new Error('private signed URL');
       const target = args[args.indexOf('--dir') + 1];
@@ -413,8 +414,24 @@ test('collect only the matching successful manual Checks and Applications report
         run_attempt: 1, head_sha: checks.head_sha, ...job}]});
     });
   }
-  assert.throws(() => gather('retry', {source: {run_attempt: 2}}), /first main attempt/);
-  assert.throws(() => gather('failed', {downstream: {conclusion: 'failure'}}), /first main attempt/);
+  // #703, 2914. A lost GUI upload may be replaced, but no earlier TRX or rebuilt producer is eligible.
+  const step = (name, conclusion) => ({name, conclusion, started_at: '2027-01-01T08:00:00Z', completed_at: '2027-01-01T08:00:15Z'});
+  const shard = {name: 'GUI tests (macOS 3)', run_id: checks.id, head_sha: checks.head_sha};
+  const testStep = step('Run GUI tests', 'success');
+  const upload = 'Retain the GUI test results';
+  const original = {...shard, run_attempt: 1, conclusion: 'failure', steps: [testStep, step(upload, 'failure')]};
+  const retry = {...shard, run_attempt: 2, conclusion: 'success', steps: [testStep, step(upload, 'success')]};
+  const file = {name: 'gui-tests-macos-3', created_at: '2027-01-01T08:00:09Z', expired: false};
+  const repeated = {source: {run_attempt: 2}, origin: {run_attempt: 2}, jobs: [original, retry], artifacts: [file]};
+  gather('recovered', repeated);
+  assert.throws(() => gather('stale', {...repeated, artifacts: [{...file, created_at: '2026-12-31T23:59:59Z'}]}), /unique fresh/);
+  assert.throws(() => gather('two', {...repeated, artifacts: [file, file]}), /unique fresh/);
+  assert.throws(() => gather('rebuilt', {...repeated, jobs: [original, retry, {...retry, name: 'prepare'}]}), /retried producer/);
+  assert.throws(() => gather('failed-test', {...repeated, jobs: [{...original, steps: []}, retry]}), /failed GUI upload/);
+  assert.throws(() => gather('other-attempt', {...repeated, origin: {run_attempt: 1}}), /origin differs/);
+  assert.throws(() => gather('retry', {source: {run_attempt: 2}}), /No verified GUI/);
+  assert.throws(() => gather('apps-retry', {downstream: {run_attempt: 2}}), /supported main attempt/);
+  assert.throws(() => gather('failed', {downstream: {conclusion: 'failure'}}), /supported main attempt/);
   assert.throws(() => gather('wrong', {source: {display_title: 'BookProof checks main build 20'}}), /verification-only/);
   assert.throws(() => gather('other', {origin: {id: 47}}), /origin differs/);
   assert.throws(() => gather('mixed', {job: {run_attempt: 2}}), /evidence differs/);

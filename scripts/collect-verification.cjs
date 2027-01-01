@@ -1,7 +1,7 @@
 'use strict';
 
 // #703. Collect one side of the module-timings comparison from successful manual checks.
-// Artifact names other than module-evidence are shared by retries. Require fresh runs.
+// Shared artifact names require proof of origin on retries.
 const {execFileSync} = require('node:child_process');
 const {mkdirSync, readFileSync, renameSync, writeFileSync} = require('node:fs');
 const {join, resolve} = require('node:path');
@@ -10,14 +10,51 @@ const {testArtifacts} = require('./module-timings.cjs');
 const repo = 'VasoliChatGPTOrg/BookProof';
 const composition = 'BookProof-Full-release-composition';
 
+// #703, Checks 2914. A failed GUI upload can be retried after all modules were verified.
+// The only replacement comparison inputs allowed are newly uploaded TRX files for those shards.
+function verifyUploadRetry(checks, run) {
+  const base = 'repos/' + repo + '/actions/runs/' + checks.id;
+  const list = (path, key) => JSON.parse(run('gh', ['api', base + path, '--paginate', '--slurp'],
+    {maxBuffer: 32 * 1024 * 1024})).flatMap(page => page[key]);
+  const jobs = list('/jobs?filter=all&per_page=100', 'jobs');
+  const artifacts = list('/artifacts?per_page=100', 'artifacts');
+  const downstream = new Set(['test', 'test-macos', 'Integrated tests gate', 'browser', 'android', 'ios',
+    'ios-smoke (iPad)', 'ios-smoke (iPhone)', 'Required pre-packaging checks', 'Quality Gate',
+    'prepare-release', 'desktop (win-x64, windows-latest)', 'publish-pages', 'release']);
+  const shards = new Set();
+  for (const job of jobs) {
+    if (job.run_id !== checks.id || job.head_sha !== checks.head_sha || ![1, 2].includes(job.run_attempt))
+      throw new Error('Unexpected job provenance');
+    if (job.run_attempt === 1 || job.conclusion === 'skipped') continue;
+    if (job.conclusion !== 'success') throw new Error('Unsuccessful retry');
+    if (downstream.has(job.name)) continue;
+    const match = /^GUI tests \((Linux|macOS) ([123])\)$/.exec(job.name);
+    if (!match || shards.has(job.name)) throw new Error('Unexpected retried producer: ' + job.name);
+    const original = jobs.filter(item => item.run_attempt === 1 && item.name === job.name);
+    const step = (item, name) => item.steps.find(entry => entry.name === name);
+    const upload = 'Retain the GUI test results';
+    const passed = item => step(item, 'Run GUI tests')?.conclusion === 'success';
+    if (original.length !== 1 || original[0].conclusion !== 'failure' || !passed(original[0]) ||
+        step(original[0], upload)?.conclusion !== 'failure' || !passed(job) || step(job, upload)?.conclusion !== 'success')
+      throw new Error('Expected only a failed GUI upload');
+    const files = artifacts.filter(file => file.name === 'gui-tests-' + match[1].toLowerCase() + '-' + match[2]);
+    const fresh = step(job, upload);
+    if (files.length !== 1 || files[0].expired || !(Date.parse(files[0].created_at) >= Date.parse(fresh.started_at) &&
+        Date.parse(files[0].created_at) <= Date.parse(fresh.completed_at)))
+      throw new Error('Missing unique fresh GUI report');
+    shards.add(job.name);
+  }
+  if (!shards.size) throw new Error('No verified GUI upload retry');
+}
+
 function collect(checksId, appsId, output, run = execFileSync) {
   function metadata(id, workflow, event) {
     if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) throw new Error('Invalid run ID');
     const info = JSON.parse(run('gh', ['api', 'repos/' + repo + '/actions/runs/' + id]));
     if (info.id !== Number(id) || info.path !== '.github/workflows/' + workflow + '.yml' ||
         info.event !== event || info.head_repository?.full_name !== repo || info.head_branch !== 'main' ||
-        info.run_attempt !== 1 || info.conclusion !== 'success' || !/^[a-f0-9]{40}$/.test(info.head_sha))
-      throw new Error('Expected a successful first main attempt of ' + workflow + ' for ' + id);
+        (info.run_attempt !== 1 && !(workflow === 'build' && info.run_attempt === 2)) || info.conclusion !== 'success' || !/^[a-f0-9]{40}$/.test(info.head_sha))
+      throw new Error('Expected a successful supported main attempt of ' + workflow + ' for ' + id);
     return info;
   }
   const checks = metadata(checksId, 'build', 'workflow_dispatch');
@@ -25,6 +62,7 @@ function collect(checksId, appsId, output, run = execFileSync) {
   if (checks.display_title !== 'BookProof checks main build ' + checks.run_number + ' [verify-only] [keep]' ||
       apps.display_title !== 'BookProof applications · main ' + checks.run_number + ' [keep]')
     throw new Error('Expected linked verification-only runs with retained artifacts');
+  if (checks.run_attempt === 2) verifyUploadRetry(checks, run);
   const root = resolve(output);
   const plan = snapshot(process.cwd(), checks.head_sha);
   const reports = testArtifacts(plan.contracts.map(({id}) => 'contract-results-' + id));
@@ -43,11 +81,11 @@ function collect(checksId, appsId, output, run = execFileSync) {
   const origin = read(composition, 'checks-origin.json');
   if (['id', 'run_number', 'run_attempt', 'head_sha'].some(key => origin[key] !== checks[key]))
     throw new Error('Application origin differs from Checks');
-  const evidence = 'module-evidence-' + checks.run_attempt;
+  const evidence = 'module-evidence-1';
   const feed = 'bookproof-module-composition';
   download(checksId, [evidence, feed, 'inspectcode-sarif', 'codeql-sarif', 'qodana-report', ...reports], root);
   const prepare = read(evidence, 'module-evidence.json').jobs.find(job => job.name === 'prepare');
-  if (prepare?.run_id !== checks.id || prepare.run_attempt !== checks.run_attempt || prepare.head_sha !== checks.head_sha)
+  if (prepare?.run_id !== checks.id || prepare.run_attempt !== 1 || prepare.head_sha !== checks.head_sha)
     throw new Error('Module evidence differs from Checks');
   for (const [folder, file] of [[feed, 'feed'], [feed, 'composition.lock.json'],
     ['inspectcode-sarif', 'inspectcode.sarif'], ['codeql-sarif', 'csharp.sarif']])
@@ -56,7 +94,8 @@ function collect(checksId, appsId, output, run = execFileSync) {
     {maxBuffer: 128 * 1024 * 1024});
   writeFileSync(join(root, 'qodana.sarif.json'), sarif);
   // A rerun may have replaced unversioned artifacts during download.
-  metadata(checksId, 'build', 'workflow_dispatch');
+  if (metadata(checksId, 'build', 'workflow_dispatch').run_attempt !== checks.run_attempt)
+    throw new Error('Checks attempt changed during collection');
   metadata(appsId, 'applications', 'workflow_run');
   // Expose the comparison entry point only after the complete download.
   renameSync(join(root, evidence, 'module-evidence.json'), join(root, 'module-evidence.json'));
