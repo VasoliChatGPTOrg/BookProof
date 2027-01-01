@@ -1,6 +1,6 @@
 # Coding style skills
 
-The six folders in `.agents/skills/` are the shared source for ChatGPT, Codex, Claude, and Claude Code. Each contains one `SKILL.md` with the same instructions for both platforms.
+The folders in `.agents/skills/` are the shared source for ChatGPT, Codex, Claude, and Claude Code. Each contains one `SKILL.md` with the same instructions for both platforms.
 
 | Skill | Use for | Download |
 | --- | --- | --- |
@@ -10,8 +10,9 @@ The six folders in `.agents/skills/` are the shared source for ChatGPT, Codex, C
 | `bookproof-coding-style` | Work in the BookProof repository | [ZIP](downloads/coding-skills/bookproof-coding-style.zip?raw=true) |
 | `bookproof-gui-workflow` | The build–render–inspect–correct loop for BookProof GUI changes | [ZIP](downloads/coding-skills/bookproof-gui-workflow.zip?raw=true) |
 | `repetition-measurement` | Reading syntax-token counts as a signal for repetition, and reporting structural change | [ZIP](downloads/coding-skills/repetition-measurement.zip?raw=true) |
+| `semantic-tooling-first` | Looking up symbols, inspecting dependencies and refactoring with language-aware tools | [ZIP](downloads/coding-skills/semantic-tooling-first.zip?raw=true) |
 
-Apply the general skill first and add the relevant specialist skills. For BookProof, use all six and read the repository's `AGENTS.md`. If needed, name the skills in the first message of a new session.
+Apply the general skill first and add the relevant specialist skills. For BookProof, use all the listed skills and read the repository's `AGENTS.md`. If needed, name the skills in the first message of a new session.
 
 ## ChatGPT and Claude
 

@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Xml.Linq;
 using Xunit;
 
@@ -5,6 +6,25 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed class SolutionLayoutTests
 {
+    // #710. Downloaded instructions must match the repository even when the checkout uses CRLF.
+    [ Fact ]
+    public void CodingSkillDownloadsMatchTheirSources()
+    {
+        var guide = File.ReadAllText( Path.Combine( Repository.Root, "docs", "CODING-SKILLS.md" ) );
+        var skills = new DirectoryInfo( Path.Combine( Repository.Root, ".agents", "skills" ) ).GetDirectories();
+        Assert.NotEmpty( skills );
+        foreach ( var skill in skills )
+        {
+            var archive = $"downloads/coding-skills/{skill.Name}.zip";
+            Assert.Contains( $"({archive}?raw=true)", guide );
+            using var package = ZipFile.OpenRead( Path.Combine( Repository.Root, "docs", archive ) );
+            var entry = Assert.Single( package.Entries, item => item.Name.Length > 0 );
+            Assert.Equal( $"{skill.Name}/SKILL.md", entry.FullName );
+            using var reader = new StreamReader( entry.Open() );
+            Assert.Equal( File.ReadAllText( Path.Combine( skill.FullName, "SKILL.md" ) ), reader.ReadToEnd(), ignoreLineEndingDifferences: true );
+        }
+    }
+
     // #491 and #519. Inspect each source once and restore the linked SingleView hosts separately for dependency review.
     [ Fact ]
     public void OnlyStandaloneSingleViewProjectsLinkDesktopSources()
