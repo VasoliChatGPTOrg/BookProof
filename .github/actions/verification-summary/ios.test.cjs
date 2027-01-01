@@ -65,6 +65,10 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () =
       now += 45000;
       throw Object.assign(new Error('launchctl timed out'), {code: 'ETIMEDOUT'});
     }
+    if (failure === 'lost-reply' && args[0] === 'terminate') {
+      throw Object.assign(new Error('lost reply'), {code: 'ETIMEDOUT'});
+    }
+    if (failure === 'lost-reply' && args[2] === 'launchctl' && calls.at(-2)?.[0] === 'terminate') return '10 0 unrelated';
     if (args[0] === failure && args.includes('ready')) {
       throw Object.assign(new Error('timed out'), {code: 'ETIMEDOUT', spawnargs: ['simctl', ...args], stdout: 'setup progress'});
     }
@@ -75,7 +79,7 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () =
       const text = !restart ? (failure === 'pickers' ? 'BookProof smoke asks: save\n' : FILES)
         : failure === 'recovery' ? 'BookProof smoke failed: recovery: not offered\n' : RESTART;
       writeFileSync(join(data, 'tmp/bookproof-smoke.log'), text);
-      return 'dev.bookproof: 78\n';
+      return restart && failure !== 'same-process' ? 'dev.bookproof: 79\n' : 'dev.bookproof: 78\n';
     }
     if (args[0] === 'launch') {
       const log = failure === 'workflow-failed' ? 'BookProof smoke passed: demo: 3 documents\nBookProof smoke failed: edit: no paragraph\n'
@@ -84,7 +88,7 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () =
       if (log) writeFileSync(join(data, 'tmp/bookproof-smoke.epub'), failure === 'workflow-book' ? 'text' : 'PK fixture');
       return failure === 'pid' ? 'different: 78' : 'dev.bookproof: 78\n';
     }
-    if (args[2] === 'launchctl') return (failure === 'exit' && now > 0) || failure === 'missing' ? '' : '78 0 UIKitApplication:dev.bookproof[foo]';
+    if (args[2] === 'launchctl') return (failure === 'exit' && now > 0) || failure === 'missing' ? '' : '78 0 UIKitApplication:dev.bookproof[foo]\n79 0 UIKitApplication:dev.bookproof[foo]';
     if (args[0] === 'io' && captureFails) throw new Error('unavailable');
     if (args[0] === 'io') writeFileSync(args.at(-1), failure === 'invalid' ? 'garbage' : Buffer.from('89504e470d0a1a0a', 'hex'));
     return 'logs';
@@ -227,4 +231,13 @@ test('report the picker request even when the simulator cannot capture its scree
   assert.equal(readFileSync(join(attempt, 'picker-capture-error.txt'), 'utf8'), 'unavailable');
   assert.ok(!existsSync(join(attempt, 'picker-failure.png')));
   assert.ok(!existsSync(join(attempt, 'pickers.xcresult')));
+});
+
+// #675, iPad 2922. A missed simctl reply is recoverable only with proof of exit and a new launch.
+test('recover a lost terminate reply only after the Files process disappears', async t => {
+  const {start, output} = fixture(t, 'lost-reply');
+  assert.equal((await start()).identifier, 'ready');
+  assert.equal(readFileSync(join(output, 'attempt-1/terminate-timeout.txt'), 'utf8'), 'lost reply');
+  await assert.rejects(fixture(t, 'terminate').start(), /timed out/);
+  await assert.rejects(fixture(t, 'same-process').start(), /did not restart/);
 });

@@ -113,3 +113,13 @@ test('browser smoke runs once and preserves failures on the host and in the pinn
     if (image) assert.match(result.stdout, /--network none .* -e BOOKPROOF_BROWSER_ENGINES /);
   }
 });
+
+// #675, WebKit run 2922 showed the edited EPUB while the captured reference never matched.
+test('a transient title or a return to the demo cannot become the opened book reference', async () => {
+  const {stableBookTitle} = await import('../../../tests/browser/book-title.mjs');
+  const ready = stableBookTitle(Buffer.from('demo'));
+  for (const frame of ['demo', 'demo', 'transition', 'book', 'demo', 'book']) {
+    assert.equal(ready(Buffer.from(frame)), false);
+  }
+  assert.equal(ready(Buffer.from('book')), true);
+});

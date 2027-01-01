@@ -214,7 +214,16 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
     const pickers = answer(identifier, output);
     try {
       await finish(FILES_MS, () => pickers.code !== null);
-      run('terminate', identifier, bundle);
+      try {
+        run('terminate', identifier, bundle);
+      } catch (error) {
+        // #675, iPad 2922. simctl can lose the reply after terminating the Files process.
+        // Require an independent exit observation before proceeding to recovery.
+        if (error.code !== 'ETIMEDOUT') throw error;
+        save('terminate-timeout.txt', error.message);
+        const services = run('spawn', identifier, 'launchctl', 'list');
+        if (!services.trim() || running(services, bundle, pid)) throw error;
+      }
       for (const end = now() + PICKERS_END_MS; pickers.code === null && now() < end;) await sleep(1000);
     } catch (error) {
       try {
@@ -227,7 +236,9 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
       pickers.stop();
       rmSync(join(output, 'pickers-build'), {recursive: true, force: true});
     }
+    const filesPid = pid;
     start('restart', '--smoke-restart');
+    if (pid === filesPid) throw new Error('The Files process did not restart on ' + name);
     await finish();
     run('io', identifier, 'screenshot', candidate);
     if (!readFileSync(candidate).subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {

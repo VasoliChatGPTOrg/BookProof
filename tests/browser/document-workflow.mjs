@@ -1,3 +1,4 @@
+import { stableBookTitle } from './book-title.mjs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -158,6 +159,21 @@ async function waitForDarkerHeader(page, lightLuma, message) {
 
 // The mean Rec. 709 luma (0 to 255) of a Playwright screenshot: an 8-bit, non-interlaced RGB or RGBA PNG.
 function meanLuma(png) {
+    let luma = 0;
+    const { width, height } = readPixels(png, (row, channels) => {
+        for (let x = 0; x < row.length; x += channels) luma += 0.2126 * row[x] + 0.7152 * row[x + 1] + 0.0722 * row[x + 2];
+    });
+    return Math.round(luma / (width * height));
+}
+
+// Compare all rendered title pixels, independent of PNG filters, compression and metadata.
+async function titlePixels(page) {
+    const rows = [];
+    readPixels(await page.screenshot({ clip: BOOK_TITLE }), row => rows.push(row));
+    return Buffer.concat(rows);
+}
+
+function readPixels(png, visit) {
     const compressed = [];
     let width = 0;
     let height = 0;
@@ -179,7 +195,6 @@ function meanLuma(png) {
     const pixels = unzlibSync(Buffer.concat(compressed));
     const stride = width * channels;
     let previous = new Uint8Array(stride);
-    let luma = 0;
     for (let y = 0; y < height; y++) {
         const start = y * (stride + 1);
         const filter = pixels[start];
@@ -190,10 +205,10 @@ function meanLuma(png) {
             const upLeft = x >= channels ? previous[x - channels] : 0;
             row[x] = (row[x] + unfilter(filter, left, up, upLeft)) & 0xff;
         }
-        for (let x = 0; x < stride; x += channels) luma += 0.2126 * row[x] + 0.7152 * row[x + 1] + 0.0722 * row[x + 2];
+        visit(row, channels);
         previous = row;
     }
-    return Math.round(luma / (width * height));
+    return { width, height };
 }
 
 function unfilter(filter, left, up, upLeft) {
@@ -239,9 +254,9 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         const original = fixture();
         // #675, run 2874. Firefox missed the second export after the fixed delay.
         // Capture the title in Design before Code changes the ribbon and shifts the title.
-        const emptyTitle = await page.screenshot({ clip: BOOK_TITLE });
+        const emptyTitle = await titlePixels(page);
         await openEpub(page, 'proof.epub', original.buffer);
-        const openedTitle = await waitForBookTitle(page, title => !title.equals(emptyTitle), 'The EPUB title did not appear');
+        const openedTitle = await waitForBookTitle(page, stableBookTitle(emptyTitle), 'The EPUB title did not appear');
         await editChapter(page, engine, shots);
         const first = await exportEpub(page);
         assert.ok(first.chapter.includes(TEXT + EDIT), 'The exported paragraph is missing the committed browser edit');
@@ -275,7 +290,7 @@ export async function exerciseDocuments(browser, engine, url, shots) {
 async function waitForBookTitle(page, matches, message) {
     const deadline = Date.now() + OPEN_TIMEOUT_MS;
     do {
-        const currentTitle = await page.screenshot({ clip: BOOK_TITLE });
+        const currentTitle = await titlePixels(page);
         if (matches(currentTitle)) return currentTitle;
         await page.waitForTimeout(CONTROL_PAINT_MS);
     } while (Date.now() < deadline);
@@ -287,9 +302,9 @@ async function waitForBookTitle(page, matches, message) {
 // must download intact entries and the copy must open again, so the check also reopens it and records its duration.
 async function exerciseLargeBook(context, page, engine, url, shots) {
     // Both EPUB fixtures use the same title. Match the painted title of the already opened fixture.
-    const openedTitle = await page.screenshot({ clip: BOOK_TITLE });
+    const openedTitle = await titlePixels(page);
     await waitForCanvas(page, url);
-    const emptyTitle = await page.screenshot({ clip: BOOK_TITLE });
+    const emptyTitle = await titlePixels(page);
     assert.ok(!emptyTitle.equals(openedTitle), 'The workspace title did not reset');
 
     const cdp = engine === 'chromium' ? await context.newCDPSession(page) : null;
