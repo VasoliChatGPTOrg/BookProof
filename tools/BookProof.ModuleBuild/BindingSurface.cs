@@ -14,16 +14,24 @@ internal sealed record BindingSurface( string Configuration, Dictionary<string, 
         var root = tree.GetCompilationUnitRoot();
         if ( root.ContainsDiagnostics || root.ContainsDirectives || root.AttributeLists.Count != 0 || root.Usings.Any( item => item.GlobalKeyword.IsKind( SyntaxKind.GlobalKeyword ) )
             || root.Members is not [ BaseNamespaceDeclarationSyntax { Members: [ BaseTypeDeclarationSyntax type ] } ]
-            || type.Modifiers.Any( SyntaxKind.StaticKeyword ) || type.Modifiers.Any( SyntaxKind.PartialKeyword )
+            || type.Modifiers.Any( SyntaxKind.PartialKeyword )
             || type.AttributeLists.Count != 0 || type.BaseList is not null || type.Identifier.ValueText.EndsWith( "Attribute", StringComparison.Ordinal ) )
             return null;
 
+        if ( type is ClassDeclarationSyntax helper && helper.Modifiers.Any( SyntaxKind.StaticKeyword ) )
+            return IsIndependentHelper( helper ) ? helper.Identifier.ValueText : null;
         if ( type is ClassDeclarationSyntax )
             return type.Identifier.ValueText;
         if ( type.DescendantNodes().OfType<AttributeListSyntax>().Any() )
             return null;
         return type is EnumDeclarationSyntax or InterfaceDeclarationSyntax || IsDataRecord( type ) ? type.Identifier.ValueText : null;
     }
+
+    // #703. Both extension blocks and classic receiver parameters can change unnamed consumers.
+    private static bool IsIndependentHelper( ClassDeclarationSyntax helper ) =>
+        helper.Members.All( member => member is FieldDeclarationSyntax or PropertyDeclarationSyntax or MethodDeclarationSyntax )
+        && !helper.DescendantNodes().OfType<AttributeListSyntax>().Any()
+        && !helper.DescendantNodes().OfType<ParameterSyntax>().Any( parameter => parameter.Modifiers.Any( SyntaxKind.ThisKeyword ) );
 
     // #703. Synthesized members of positional value records and sealed records belong to the declared type.
     private static bool IsDataRecord( BaseTypeDeclarationSyntax type ) =>

@@ -74,7 +74,8 @@ cleanup, compilation, CodeQL, integration and package verification keep their ex
 The worker can rebind an unchanged consumer when the only upstream contract changes are
 new files declaring standalone types in namespaces already present in the producer.
 Eligible types include classes, enums, interfaces, sealed positional record classes and
-readonly positional record structs. Records need a parameter list and a terminating
+readonly positional record structs. Static helpers may contain only fields, properties and ordinary methods.
+Extension blocks, receiver parameters and attributes exclude a static helper from reuse. Records need a parameter list and a terminating
 semicolon. Base lists, partial declarations, parse errors, record bodies and attributes
 on an enum, interface, record or their members require fresh analysis. The persisted
 Classes map retains its original name. Older producers simply omit the new shapes

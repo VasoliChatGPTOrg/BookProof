@@ -12,7 +12,7 @@
     "previous": "b68252f0e1ff89b64c09e9d1e348a8c36541f413"
   },
   "tools/BookProof.ModuleBuild/BindingSurface.cs": {
-    "blob": "5a538e56fb0d8fb58d7cf9b8c977ea6779c53983",
+    "blob": "f8e48424981e0c7499eaf0557fb7e5d956c8fbda",
     "previous": "7c4c677bbaa5d8b2e104320baf31270ae05dd90e"
   },
   ".github/workflows/qodana.yml": {
