@@ -14,11 +14,13 @@ internal sealed class MemoryDocument( string name, byte[]? bytes = null ) : IPic
     /// <summary>The provider of the document refuses to read it.</summary>
     internal bool Unreadable { get; set; }
 
+    internal bool ReadOnly { get; set; }
+
     internal void Replace( byte[] changed ) => Bytes = changed;
 
     public Task<Stream> OpenReadAsync() => Unreadable ? throw new InvalidOperationException( "The provider is gone" ) : Task.FromResult<Stream>( new MemoryStream( Bytes, false ) );
 
-    public Task<Stream> OpenWriteAsync() => Task.FromResult<Stream>( new WrittenStream( this ) );
+    public Task<Stream> OpenWriteAsync() => ReadOnly ? throw new IOException( "The provider refused the write" ) : Task.FromResult<Stream>( new WrittenStream( this ) );
 
     public Task<string?> KeepAccessAsync() => Task.FromResult<string?>( Address );
 

@@ -79,6 +79,38 @@ public sealed partial class ShellChecks
         }
     }
 
+    // #721: a failed provider write left the only new bytes in an evictable copy which the next read overwrote.
+    [ AvaloniaFact( DisplayName = "A refused phone save survives eviction, restart and picking again until a successful retry" ) ]
+    public async Task RejectedSaveKeepsWorkingCopyAsync()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var root = Path.Combine( TempDirectory, "pending" );
+        var document = new MemoryDocument( "book.bookproof", [ 1 ] ) { ReadOnly = true };
+        var first = new PickedDocuments( root );
+        var path = await first.OpenAsync( document );
+        byte[] edited = [ 2, 3 ];
+        await Assert.ThrowsAsync<IOException>( () => first.WriteAsync( path, File.WriteAllBytesAsync( path, edited, ct ) ) );
+        Assert.Equal( [ 1 ], document.Bytes );
+
+        var restarted = new PickedDocuments( root ) { Reopen = _ => Task.FromResult<IPickedDocument?>( document ) };
+        Directory.SetLastWriteTimeUtc( Path.GetDirectoryName( path )!, DateTime.UnixEpoch );
+        for ( var choice = 0; choice < 33; choice ++ )
+        {
+            await restarted.PlaceAsync( new MemoryDocument( $"other-{choice}.txt" ) );
+        }
+
+        await restarted.RefreshAsync( path );
+        Assert.Equal( edited, await File.ReadAllBytesAsync( path, ct ) );
+        Assert.Equal( path, await restarted.OpenAsync( document ) );
+        document.ReadOnly = false;
+        await restarted.WriteAsync( path, Task.CompletedTask );
+        Assert.Equal( edited, document.Bytes );
+
+        document.Replace( [ 4 ] );
+        await restarted.OpenAsync( document );
+        Assert.Equal( [ 4 ], await File.ReadAllBytesAsync( path, ct ) );
+    }
+
     [ AvaloniaFact( DisplayName = "A working copy follows its document, keeps its last whole content and takes no name out of its folder" ) ]
     public async Task WorkingCopyFollowsDocumentAsync()
     {

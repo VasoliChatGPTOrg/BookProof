@@ -82,11 +82,23 @@ internal sealed class PickedDocuments( string root )
         await write;
         if ( !Owns( path ) )
             return;
+        // The provider can fail even while closing the stream. Until then this is the only complete copy.
+        var pending = PendingWrite( Path.GetDirectoryName( path ) );
+        File.Create( pending ).Dispose();
         if ( !_open.TryGetValue( path, out var document ) )
         {
             throw new BookOperationRefusedException( UiText.Format( UiText.DocumentAccessLost, Path.GetFileName( path ) ) );
         }
 
+        await CopyToDocumentAsync( path, document );
+        File.Delete( pending );
+    }
+
+    // Keep the marker outside the folder so a provider cannot choose its name for the document.
+    private static string PendingWrite( string? folder ) => folder + ".pending";
+
+    private static async Task CopyToDocumentAsync( string path, IPickedDocument document )
+    {
         await using var written = File.OpenRead( path );
         await using var target = await document.OpenWriteAsync();
         await written.CopyToAsync( target );
@@ -97,6 +109,9 @@ internal sealed class PickedDocuments( string root )
     /// <summary>Replaces the copy only when the whole document was read.</summary>
     private static async Task ReadAsync( IPickedDocument document, string path )
     {
+        if ( File.Exists( PendingWrite( Path.GetDirectoryName( path ) ) ) && File.Exists( path ) )
+            return;
+
         var partial = path + ".part";
         await using ( var copy = File.Create( partial ) )
         {
@@ -120,7 +135,7 @@ internal sealed class PickedDocuments( string root )
         var old = new DirectoryInfo( root ).EnumerateDirectories()
             .OrderByDescending( folder => folder.LastWriteTimeUtc )
             .Skip( KeptCopies )
-            .Where( folder => !used.Contains( folder.FullName ) );
+            .Where( folder => !used.Contains( folder.FullName ) && !File.Exists( PendingWrite( folder.FullName ) ) );
         foreach ( var folder in old )
         {
             folder.Delete( true );
