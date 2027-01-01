@@ -430,6 +430,17 @@ test('collect only the matching successful manual Checks and Applications report
   const failed = {...original, name: 'ios-smoke (iPad)', steps: [step(launch, 'failure')]};
   const simulator = {...retry, name: failed.name, steps: [step('Restore the verified simulator build', 'success'), step(launch, 'success')]};
   gather('simulator', {...repeated, jobs: [ios, failed, simulator]});
+  // #2914. Carried jobs get a new ID but keep their original times and step evidence.
+  const producer = {...ios, id: 1, name: 'prepare', started_at: '2027-01-01T06:00:00Z',
+    completed_at: '2027-01-01T06:00:15Z', steps: [step('Prepare', 'success')]};
+  const carry = {...producer, id: 2, run_attempt: 2};
+  function copied(name, change) {
+    gather(name, {...repeated, source: {run_attempt: 2, run_started_at: '2027-01-01T09:00:00Z'},
+      jobs: [producer, {...carry, ...change}, original, retry]});
+  }
+  copied('carried', {});
+  assert.throws(() => copied('new-time', {completed_at: '2027-01-01T09:01:00Z'}), /retried producer/);
+  assert.throws(() => copied('new-step', {steps: []}), /retried producer/);
   assert.throws(() => gather('recompiled', {...repeated, jobs: [ios, failed, simulator, {...ios, run_attempt: 2}]}), /original iOS/);
   assert.throws(() => gather('missing-restore', {...repeated, jobs: [ios, failed, {...simulator, steps: []}]}), /simulator retry/);
   assert.throws(() => gather('stale', {...repeated, artifacts: [{...file, created_at: '2026-12-31T23:59:59Z'}]}), /unique fresh/);

@@ -2,6 +2,7 @@
 
 // #703. Collect one side of the module-timings comparison from successful manual checks.
 // Shared artifact names require proof of origin on retries.
+const {isDeepStrictEqual} = require('node:util');
 const {execFileSync} = require('node:child_process');
 const {mkdirSync, readFileSync, renameSync, writeFileSync} = require('node:fs');
 const {join, resolve} = require('node:path');
@@ -21,13 +22,21 @@ function verifyChecksRetry(checks, run) {
   const downstream = new Set(['test', 'test-macos', 'Integrated tests gate', 'browser', 'android', 'ios',
     'ios-smoke (iPad)', 'ios-smoke (iPhone)', 'Required pre-packaging checks', 'Quality Gate',
     'prepare-release', 'desktop (win-x64, windows-latest)', 'publish-pages', 'release']);
+  // GitHub assigns new IDs to carried jobs. Compare the execution before the retry began.
+  function carried(job) {
+    return job.run_attempt === 2 && job.conclusion === 'success' &&
+      Date.parse(job.started_at) <= Date.parse(job.completed_at) &&
+      Date.parse(job.completed_at) < Date.parse(checks.run_started_at) && job.steps?.length > 0 &&
+      jobs.some(first => first.run_attempt === 1 && first.name === job.name && first.conclusion === 'success' &&
+        first.started_at === job.started_at && first.completed_at === job.completed_at && isDeepStrictEqual(first.steps, job.steps));
+  }
   const shards = new Set();
   const simulators = new Set();
   const step = (item, name) => item.steps.find(entry => entry.name === name);
   for (const job of jobs) {
     if (job.run_id !== checks.id || job.head_sha !== checks.head_sha || ![1, 2].includes(job.run_attempt))
       throw new Error('Unexpected job provenance');
-    if (job.run_attempt === 1 || job.conclusion === 'skipped') continue;
+    if (job.run_attempt === 1 || job.conclusion === 'skipped' || carried(job)) continue;
     if (job.conclusion !== 'success') throw new Error('Unsuccessful retry');
     // #2915. A simulator retry reads the original app and does not write any comparison input.
     // A first launch after a blocked GUI gate belongs to the ordinary downstream path.
@@ -58,7 +67,7 @@ function verifyChecksRetry(checks, run) {
     shards.add(job.name);
   }
   if (simulators.size) {
-    const builds = jobs.filter(item => item.name === 'ios' && item.conclusion !== 'skipped');
+    const builds = jobs.filter(item => item.name === 'ios' && item.conclusion !== 'skipped' && !carried(item));
     if (builds.length !== 1 || builds[0].run_attempt !== 1 || builds[0].conclusion !== 'success')
       throw new Error('Expected the original iOS build');
   }
