@@ -32,8 +32,8 @@ test('Applications accept only verified same-repository main inputs and have no 
     assert.ok(workflow.includes(rule), rule);
   }
   assert.doesNotMatch(workflow, /: write|secrets\.|github\.sha/);
-  assert.equal(workflow.split('run-id: ${{ github.event.workflow_run.id }}').length - 1, 3);
-  assert.equal(workflow.split('ref: ${{ github.event.workflow_run.head_sha }}').length - 1, 2);
+  assert.equal(workflow.split('run-id: ${{ github.event.workflow_run.id || fromJSON(').length - 1, 3);
+  assert.equal(workflow.split('ref: ${{ github.event.workflow_run.head_sha || fromJSON(').length - 1, 3);
 });
 
 // #675. A module's CodeQL CLI needs only read access to the feature flags endpoint.
@@ -127,4 +127,38 @@ test('Parity review reads four numeric run IDs and checks all evidence with read
   assert.equal(result.status, 0);
   assert.equal(result.stdout, 'scripts/collect-verification.cjs 12 13 /test data/full\n' +
     'scripts/collect-verification.cjs 14 15 /test data/warm\n');
+});
+// #675. Checks 2946 had a complete composition but no downstream workflow_run event.
+// Recovery has the same trust boundary as automatic packaging and cannot replace newer downloads.
+test('Recover only the last verified main composition with no active or successful delivery', async () => {
+  const {recover} = require('./application-source.cjs');
+  const source = {id: 12, head_sha: 'a'.repeat(40), run_number: 2946, run_attempt: 2, html_url: 'checks',
+    head_branch: 'main', path: '.github/workflows/build.yml', event: 'workflow_dispatch',
+    created_at: '2027-01-01T17:41:25Z', display_title: 'BookProof checks main build 2946 [verify-only] [keep]',
+    status: 'completed', conclusion: 'success', head_repository: {id: 3}};
+  const context = {repo: {owner: 'org', repo: 'book'}, payload: {repository: {id: 3}}, runId: 21};
+  const child = {id: 20, display_title: 'BookProof applications · main 2946 [keep]', status: 'completed', conclusion: 'success'};
+  function attempt(change, children = []) {
+    const listWorkflowRuns = async query => {
+      assert.equal(query.branch, 'main');
+      assert.equal(query.workflow_id, 'build.yml');
+      assert.equal(query.status, 'success');
+      assert.equal(query.per_page, 1);
+      return {data: {workflow_runs: [{...source, ...change}]}};
+    };
+    return recover({rest: {actions: {listWorkflowRuns}}, paginate: async (_, query) => {
+      assert.equal(query.workflow_id, 'applications.yml');
+      return children;
+    }}, context, 2946);
+  }
+  const expected = {id: 12, head_sha: source.head_sha, run_number: 2946, run_attempt: 2, html_url: 'checks'};
+  assert.deepEqual(await attempt({}, [{...child, id: 21}, {...child, conclusion: 'failure'}]), expected);
+  assert.deepEqual(await attempt({event: 'push', display_title: 'BookProof checks main build 2946'}), expected);
+  for (const change of [{run_number: 2947}, {head_branch: 'draft'}, {head_repository: {id: 7}}, {path: 'other'},
+    {event: 'pull_request'}, {status: 'in_progress'}, {conclusion: 'failure'}, {display_title: 'BookProof checks main build 2946'}]) {
+    await assert.rejects(attempt(change), /latest successful/);
+  }
+  for (const run of [child, {...child, display_title: 'BookProof applications · main 2946', status: 'queued', conclusion: null}]) {
+    await assert.rejects(attempt({}, [run]), /already running or delivered/);
+  }
 });

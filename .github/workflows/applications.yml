@@ -1,7 +1,13 @@
 name: BookProof applications
-run-name: BookProof applications · main ${{ github.event.workflow_run.run_number }}${{ github.event.workflow_run.conclusion != 'success' && ' · checks did not pass' || contains(github.event.workflow_run.display_title, '[keep]') && ' [keep]' || '' }}
+run-name: BookProof applications · main ${{ github.event.workflow_run.run_number || inputs.checks_number }}${{ github.event_name == 'workflow_dispatch' && ' [keep]' || github.event.workflow_run.conclusion != 'success' && ' · checks did not pass' || contains(github.event.workflow_run.display_title, '[keep]') && ' [keep]' || '' }}
 
 on:
+  workflow_dispatch:
+    inputs:
+      checks_number:
+        description: 'Recover the latest successful main Checks build if its Applications event is missing'
+        type: number
+        required: true
   workflow_run:
     workflows: ['BookProof checks']
     branches: [main]
@@ -15,33 +21,50 @@ permissions:
 jobs:
   prepare:
     if: >-
-      github.event.workflow_run.conclusion == 'success' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' &&
       startsWith(github.event.workflow_run.display_title, 'BookProof checks main build ') &&
       (github.event.workflow_run.event == 'push' ||
        (github.event.workflow_run.event == 'workflow_dispatch' && contains(github.event.workflow_run.display_title, '[verify-only]'))) &&
       github.event.workflow_run.head_repository.id == github.event.repository.id &&
       github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.path == '.github/workflows/build.yml'
+      github.event.workflow_run.path == '.github/workflows/build.yml')
     runs-on: ubuntu-latest
     outputs:
+      recovered: ${{ steps.recover.outputs.result }}
       version: ${{ steps.inputs.outputs.version }}
       runtimes: ${{ steps.inputs.outputs.runtimes }}
     steps:
       - uses: actions/checkout@v7
-        with: &source
-          ref: ${{ github.event.workflow_run.head_sha }}
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          sparse-checkout: .github/actions/verification-summary
+          persist-credentials: false
+          path: recovery
+      - id: recover
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {recover} = require('./recovery/.github/actions/verification-summary/application-source.cjs');
+            return recover(github, context, Number(context.payload.inputs.checks_number));
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || fromJSON(steps.recover.outputs.result).head_sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id || fromJSON(steps.recover.outputs.result).id }}
           name: BookProof-Full-composition-Browser
           path: inputs
       - id: inputs
+        env:
+          RECOVERED: ${{ steps.recover.outputs.result }}
         uses: actions/github-script@v9
         with:
           script: |
-            const source = context.payload.workflow_run;
+            const source = context.payload.workflow_run ?? JSON.parse(process.env.RECOVERED);
             const {version} = require('./.github/actions/verification-summary/downloads.cjs');
             core.setOutput('version', version(source, require('./inputs/BookProof-Full-Browser.json')));
             // Checks started before #675 still use their original cross-publishing action.
@@ -60,7 +83,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha || fromJSON(needs.prepare.outputs.recovered).head_sha }}
           submodules: true
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
@@ -68,7 +91,7 @@ jobs:
           global-json-file: global.json
       - uses: ./.github/actions/restore-module-composition
         with:
-          run: ${{ github.event.workflow_run.id }}
+          run: ${{ github.event.workflow_run.id || fromJSON(needs.prepare.outputs.recovered).id }}
       - uses: ./.github/actions/desktop-package
         with:
           rid: ${{ matrix.rid }}
@@ -97,7 +120,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id || fromJSON(needs.prepare.outputs.recovered).id }}
           name: BookProof-${{ matrix.target == 'browser' && format('{0}-browser', needs.prepare.outputs.version) || matrix.target }}
           path: download
       - uses: actions/upload-artifact@v7
@@ -114,11 +137,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with: *source
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || fromJSON(needs.prepare.outputs.recovered).head_sha }}
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id || fromJSON(needs.prepare.outputs.recovered).id }}
           pattern: BookProof-Full-composition-*
           path: artifacts/release-composition
           merge-multiple: true
@@ -130,9 +155,11 @@ jobs:
       - name: Require every runtime and one immutable composition
         uses: actions/github-script@v9
         env:
+          RECOVERED: ${{ needs.prepare.outputs.recovered }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         with:
           script: |
+            context.payload.workflow_run ??= JSON.parse(process.env.RECOVERED);
             await require('./.github/actions/verification-summary/downloads.cjs').summarize(
               {github, context, core}, process.env.BUILD_VERSION);
       - uses: actions/upload-artifact@v7

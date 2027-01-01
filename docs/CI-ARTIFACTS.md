@@ -12,6 +12,16 @@ results. All seven desktop targets run `--verify-distribution` on compatible
 [hosts](../.github/actions/verification-summary/distribution.cjs). Windows
 x64, x86 and ARM64 run the isolated EXE. Linux and macOS on x64 and ARM64
 verify the archive checksum, extract it and run the packaged launcher.
+
+If a bot-triggered Checks run passed but its Applications event never arrived
+(#675, build 2946), first check for an active or successful Applications run
+with the same build number. Only when missing, run **BookProof applications**
+on main with the latest successful Checks number, for example
+`gh workflow run applications.yml --ref main -f checks_number=2946`.
+The workflow checks GitHub's run identity and repository before downloading
+anything from that run. Recovery uses the same checked commit and manifests,
+retains the downloads, and cannot publish. A newer successful Checks run
+invalidates the old number.
 The report must identify the expected executable and version.
 
 ## Download a build
