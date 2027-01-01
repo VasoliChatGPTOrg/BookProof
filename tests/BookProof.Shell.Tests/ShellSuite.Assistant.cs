@@ -7,14 +7,26 @@ namespace Vipl.BookProof.Shell.Tests;
 
 public sealed partial class ShellSuite
 {
+    private SessionScope<EditingSession> AssistantView( Book book, out EditingSession session, out AssistantAccess access )
+    {
+        session = new();
+        session.SetBook( BookSide.Revision, book );
+        var scope = new SessionScope<EditingSession>( Factory, session );
+        access = scope.Find<ShellSession>()!.Assistant;
+        return scope;
+    }
+
+    private static ( Func<AssistantRead, Task<string?>> Read, TaskCompletionSource<bool> Answer ) AskAssistant( AssistantAccess access )
+    {
+        TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        return ( access.Connect( AssistantPermission.Ask, _ => answer.Task )!, answer );
+    }
+
     // #709. A privacy dialog must not overwrite another window's protection or change a replacement book.
     [ AvaloniaFact( DisplayName = "A stale privacy dialog cannot unhide a book or hide its replacement" ) ]
     public async Task AssistantPrivacyConflict()
     {
-        EditingSession session = new();
-        session.SetBook( BookSide.Revision, await BookAsync() );
-        using var scope = new SessionScope<EditingSession>( Factory, session );
-        var access = scope.Find<ShellSession>()!.Assistant;
+        using var scope = AssistantView( await BookAsync(), out var session, out var access );
         TaskCompletionSource<bool?> choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
         var pending = access.EditPrivacyAsync( () => choice.Task );
         access.Hidden = true;
@@ -33,12 +45,9 @@ public sealed partial class ShellSuite
     [ AvaloniaFact( DisplayName = "Assistant reads require consent and command overrides end with the connection" ) ]
     public async Task AssistantReadPermissions()
     {
-        EditingSession session = new();
         var book = await BookAsync();
         book.ReplaceMetadata( [ new( "title", "Granted title", "" ) ] );
-        session.SetBook( BookSide.Revision, book );
-        using var scope = new SessionScope<EditingSession>( Factory, session );
-        var access = scope.Find<ShellSession>()!.Assistant;
+        using var scope = AssistantView( book, out _, out var access );
         var prompts = 0;
         var read = access.Connect( AssistantPermission.Ask, _ => Task.FromResult( ++ prompts == 1 ) )!;
         Assert.Equal( "1", await read( AssistantRead.DocumentCount ) );
@@ -60,14 +69,10 @@ public sealed partial class ShellSuite
     [ AvaloniaFact( DisplayName = "Hidden books reject every assistant and stale or overlapping requests" ) ]
     public async Task AssistantBookPrivacy()
     {
-        EditingSession session = new();
-        session.SetBook( BookSide.Revision, await BookAsync() );
-        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var first = AssistantView( await BookAsync(), out var session, out var access );
         using var second = new SessionScope<EditingSession>( Factory, session );
-        var access = first.Find<ShellSession>()!.Assistant;
         var other = second.Find<ShellSession>()!.Assistant;
-        TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
-        var read = access.Connect( AssistantPermission.Ask, _ => answer.Task )!;
+        var ( read, answer ) = AskAssistant( access );
         var automatic = other.Connect( AssistantPermission.Allow, _ => throw new InvalidOperationException() )!;
         var pending = read( AssistantRead.DocumentCount );
         Assert.False( pending.IsCompleted );
@@ -91,17 +96,13 @@ public sealed partial class ShellSuite
     [ AvaloniaFact( DisplayName = "A superseded assistant prompt cannot authorize a later request" ) ]
     public async Task AssistantStaleConsent()
     {
-        EditingSession session = new();
-        session.SetBook( BookSide.Revision, await BookAsync() );
-        using var scope = new SessionScope<EditingSession>( Factory, session );
-        var access = scope.Find<ShellSession>()!.Assistant;
-        TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
-        var read = access.Connect( AssistantPermission.Ask, _ => answer.Task )!;
+        using var scope = AssistantView( await BookAsync(), out _, out var access );
+        var ( read, answer ) = AskAssistant( access );
         var pending = read( AssistantRead.DocumentCount );
         scope.OnChanged();
         answer.SetResult( true );
         Assert.Null( await pending );
-        answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        ( read, answer ) = AskAssistant( access );
         pending = read( AssistantRead.DocumentCount );
         access.SetOverride( AssistantRead.DocumentCount, AssistantPermission.Never );
         answer.SetResult( true );
@@ -113,12 +114,8 @@ public sealed partial class ShellSuite
     [ AvaloniaFact( DisplayName = "Changing books isolates assistant activity and revokes access to the replacement" ) ]
     public async Task AssistantBookReplacement()
     {
-        EditingSession session = new();
-        session.SetBook( BookSide.Revision, await BookAsync() );
-        using var scope = new SessionScope<EditingSession>( Factory, session );
-        var access = scope.Find<ShellSession>()!.Assistant;
-        TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
-        var read = access.Connect( AssistantPermission.Ask, _ => answer.Task )!;
+        using var scope = AssistantView( await BookAsync(), out var session, out var access );
+        var ( read, answer ) = AskAssistant( access );
         access.SetOverride( AssistantRead.DocumentCount, AssistantPermission.Allow );
         Assert.Equal( "1", await read( AssistantRead.DocumentCount ) );
         Assert.Single( access.Activity );
