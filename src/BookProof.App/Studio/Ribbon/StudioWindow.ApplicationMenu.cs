@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
 
     private void RegisterProjectCommands()
     {
-        _commandRouter.Register( AssistantPrivacyDialog.Command,
+        _commandRouter.Register( ShellModule.AssistantPrivacy,
             () => WorkspaceSession?.Assistant is { } access
                 ? access.EditPrivacyAsync( () => DialogViewWindow.ShowAsync<bool?>( this, new AssistantPrivacyDialog( access ) ) )
                 : Task.CompletedTask,

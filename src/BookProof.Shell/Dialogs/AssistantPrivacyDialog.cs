@@ -3,8 +3,6 @@ namespace Vipl.BookProof.Shell.Dialogs;
 /// <summary>Book visibility stays editable offline. Activity never displays book content.</summary>
 public sealed class AssistantPrivacyDialog : DialogView
 {
-    public const string Command = "assistant-privacy";
-
     public AssistantPrivacyDialog( AssistantAccess access )
     {
         ArgumentNullException.ThrowIfNull( access );

@@ -15,10 +15,12 @@ namespace Vipl.BookProof.Shell;
 /// <summary>Each document view owns the lifetime of its workspace transitions.</summary>
 public sealed class ShellModule : IBookProofModule, ILocalizedModule, IStyledModule, IStudioCommandModule
 {
+    public const string AssistantPrivacy = "assistant-privacy";
+
     public ModuleDescriptor Descriptor { get; } = new( new( "shell" ) );
 
     public IEnumerable<CommandDefinition> Definitions => AppearanceCommands.Definitions()
-        .Append( new CommandDefinition( AssistantPrivacyDialog.Command, ShellText.AssistantPrivacy, ShellText.Settings, RefreshOnContentChange: true ) );
+        .Append( new CommandDefinition( AssistantPrivacy, ShellText.AssistantPrivacy, ShellText.Settings, RefreshOnContentChange: true ) );
 
     public IEnumerable<( StudioCommandSurface Surface, string Id )> Placements => [];
 

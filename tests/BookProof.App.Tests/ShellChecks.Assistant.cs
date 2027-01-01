@@ -7,21 +7,21 @@ public sealed partial class ShellChecks
     public void AssistantPrivacy()
     {
         var studio = StartupDemo();
-        var ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, AssistantPrivacyDialog.Command );
+        var ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
         var hidden = Find<CheckBox>( dialog, "AssistantHideBook" );
         Assert.False( hidden.IsChecked );
         hidden.IsChecked = true;
         ClickNamed( dialog, "AssistantPrivacyApply" );
         Pump( command );
 
-        ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, AssistantPrivacyDialog.Command );
+        ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
         hidden = Find<CheckBox>( dialog, "AssistantHideBook" );
         Assert.True( hidden.IsChecked );
         hidden.IsChecked = false;
         dialog.Close();
         Pump( command );
 
-        ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, AssistantPrivacyDialog.Command );
+        ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
         Assert.True( Find<CheckBox>( dialog, "AssistantHideBook" ).IsChecked );
         dialog.Close();
         Pump( command );

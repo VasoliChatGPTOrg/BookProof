@@ -13,8 +13,8 @@ dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix ar
 
 ## Summary
 
-- Commands in the catalog: 402
-- Router registration found for 402 commands
+- Commands in the catalog: 403
+- Router registration found for 403 commands
 - Placed in no ribbon, menu or workspace file: 73
 - Named by no test: 0
 - Described by no coverage document: 0
@@ -140,6 +140,7 @@ Reading registers only the commands of its own three tabs. Works with lists the 
 | `interface-language-english` | Interface language | `AppearanceCommands.cs` | — | `AppearanceCommandTests.cs`<br>`ShellChecks.InterfaceLanguage.cs`<br>`SynchronizationChecks.KantWorkflows.cs` | ribbon-v7.1 | BookProof.Shell | none, design, code, pdf | Full; Reading |
 | `interface-language-serbian` | Interface language | `AppearanceCommands.cs` | — | `AppearanceCommandTests.cs`<br>`ShellChecks.InterfaceLanguage.cs`<br>`ShellChecks.ScaleAndContrast.cs`<br>`ShellChecks.WorkspaceMatrix.cs`<br>`SynchronizationChecks.KantWorkflows.cs` | ribbon-v7.1 | BookProof.Shell | none, design, code, pdf | Full; Reading |
 | `interface-language-serbian-cyrillic` | Interface language | `AppearanceCommands.cs` | — | `AppearanceCommandTests.cs`<br>`ShellChecks.InterfaceLanguage.cs`<br>`ShellChecks.WorkspaceMatrix.cs` | ribbon-v7.1 | BookProof.Shell | none, design, code, pdf | Full; Reading |
+| `assistant-privacy` | Settings | `StudioWindow.ApplicationMenu.cs` | `ShellMenu.cs` | `ShellChecks.Assistant.cs` | workspaces-v18 | BookProof.App | design, code | Full |
 | `dictionary-lookup` | Review | `DictionaryLookupCommand.cs` | `DictionaryModule.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `CommandContractSuite.cs`<br>`LexiconChecks.Reading.cs`<br>`LexiconChecks.cs`<br>`ModuleChecks.cs`<br>`NavigationChecks.ContextMenus.cs`<br>`ProofingChecks.DictionaryLookup.cs`<br>`ReadingChecks.ReadingRibbons.cs`<br>`SingleViewSuite.cs`<br>`SingleViewTests.cs` | workspaces-v17 | BookProof.Lexicon | design, code | Full |
 | `dictionary-popup` | Review | `DictionaryPopupCommand.cs` | `DictionaryModule.cs` | `CommandContractSuite.cs`<br>`LexiconChecks.Reading.cs` | workspaces-v17 | BookProof.Lexicon | design, code | Full |
 | `dictionary-on-click` | Review | `DictionaryChoices.cs` | `DictionaryModule.cs` | `LexiconChecks.Reading.cs` | workspaces-v17 | BookProof.Lexicon | none, design, code, pdf | Full |

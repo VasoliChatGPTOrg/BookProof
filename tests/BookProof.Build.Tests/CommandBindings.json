@@ -134,6 +134,7 @@
   ],
   "src/BookProof.App/Studio/Ribbon/StudioWindow.ApplicationMenu.cs": [
     "RegisterApplicationMenu -> QuickAccess.Register(_commandRouter)",
+    "RegisterProjectCommands -> _commandRouter.Register(ShellModule.AssistantPrivacy)",
     "RegisterProjectCommands -> commands.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonAppearance.cs": [
