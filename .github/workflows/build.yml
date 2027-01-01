@@ -39,9 +39,9 @@ env:
   BOOKPROOF_XCODE: '27.3'
 
 # Keep one active run and the newest pending request per ref in each group.
-# A push must not replace a pending integration rehearsal (#666, #673).
+# A push or a monthly verification must not displace a queued manual comparison (#666, #673, #703).
 concurrency:
-  group: ${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && 'verification-' || '' }}${{ github.workflow }}-${{ github.ref }}
+  group: ${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && (github.actor == 'github-actions[bot]' && 'scheduled-verification-' || 'verification-') || '' }}${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:

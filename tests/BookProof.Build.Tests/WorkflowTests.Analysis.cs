@@ -45,12 +45,13 @@ public sealed partial class WorkflowTests
     }
 
     // #666 and #673. Pushes displaced pending rehearsals 2107, 2109, 2113, 2115 and 2117.
+    // #703. The monthly dispatch can arrive while the second half of a comparison is pending (2914 and 2915).
     [ Fact ]
-    public void VerificationQueueSurvivesPushesWithoutReplacingTheBranchBaseline()
+    public void VerificationQueueSurvivesPushesAndMonthlyRunsWithoutReplacingTheBranchBaseline()
     {
         Assert.Contains( "inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && ' [verify-only]'", Field( Workflow, "run-name" ) );
         var concurrency = Workflow[ "concurrency" ];
-        Assert.Equal( "${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && 'verification-' || '' }}${{ github.workflow }}-${{ github.ref }}", Field( concurrency, "group" ) );
+        Assert.Equal( "${{ inputs.run_integration && inputs.verify_only && !inputs.full_cleanup_review && (github.actor == 'github-actions[bot]' && 'scheduled-verification-' || 'verification-') || '' }}${{ github.workflow }}-${{ github.ref }}", Field( concurrency, "group" ) );
         Assert.Equal( "false", Field( concurrency, "cancel-in-progress" ) );
         var saves = Steps( Jobs[ "module-builds" ] ).Where( step => Field( step, "uses" ) == "actions/cache/save@v5"
             && Field( step, "id" ) != "parity-batch" ).ToArray();
