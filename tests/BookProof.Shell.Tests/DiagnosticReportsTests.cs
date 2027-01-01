@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Vipl.BookProof.Shell.Diagnostics;
 using Xunit;
 
@@ -59,7 +60,7 @@ public sealed class DiagnosticReportsTests
         }
     }
 
-    [ System.Runtime.CompilerServices.MethodImpl( System.Runtime.CompilerServices.MethodImplOptions.NoInlining ) ]
+    [ MethodImpl( MethodImplOptions.NoInlining ) ]
     private static ( string Path, WeakReference Payload ) RecordFirst( DiagnosticReports reports )
     {
         var error = new InvalidOperationException( "repeat" );
