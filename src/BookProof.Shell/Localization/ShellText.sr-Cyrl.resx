@@ -1060,4 +1060,16 @@
   <data name="InterfaceLanguageScope" xml:space="preserve">
     <value>Промена важи одмах. Књига, њен језик и ваши нацрти остају какви јесу.</value>
   </data>
+  <data name="AssistantPrivacy" xml:space="preserve">
+    <value>Приватност асистента</value>
+  </data>
+  <data name="AssistantOffline" xml:space="preserve">
+    <value>Асистент није повезан. Подаци из књиге се не деле са асистентом.</value>
+  </data>
+  <data name="AssistantHideBook" xml:space="preserve">
+    <value>Сакриј ову књигу од свих асистената док је отворена</value>
+  </data>
+  <data name="AssistantActivitySummary" xml:space="preserve">
+    <value>Недавни захтеви за ову књигу — одобрено {0}, одбијено {1}</value>
+  </data>
 </root>

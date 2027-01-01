@@ -17,7 +17,8 @@ public sealed class ShellModule : IBookProofModule, ILocalizedModule, IStyledMod
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "shell" ) );
 
-    public IEnumerable<CommandDefinition> Definitions => AppearanceCommands.Definitions();
+    public IEnumerable<CommandDefinition> Definitions => AppearanceCommands.Definitions()
+        .Append( new CommandDefinition( AssistantPrivacyDialog.Command, ShellText.AssistantPrivacy, ShellText.Settings, RefreshOnContentChange: true ) );
 
     public IEnumerable<( StudioCommandSurface Surface, string Id )> Placements => [];
 

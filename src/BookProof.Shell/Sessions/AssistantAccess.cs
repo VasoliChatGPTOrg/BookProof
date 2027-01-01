@@ -42,6 +42,20 @@ public sealed class AssistantAccess
 
     private Privacy? Active => Current is { } book ? Books.GetOrCreateValue( book ) : null;
 
+    public bool Available => Current is not null;
+
+    public async Task EditPrivacyAsync( Func<Task<bool?>> edit )
+    {
+        ArgumentNullException.ThrowIfNull( edit );
+        if ( Active is not { } privacy )
+            return;
+        var revision = privacy.Revision;
+        if ( await edit() is { } hidden && Active == privacy && privacy.Revision == revision )
+        {
+            Hidden = hidden;
+        }
+    }
+
     public bool Hidden
     {
         get => Active?.Hidden == true;

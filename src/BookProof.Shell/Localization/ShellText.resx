@@ -1059,4 +1059,16 @@
   <data name="InterfaceLanguageScope" xml:space="preserve">
     <value>The change applies at once. The book, its language and your drafts stay as they are.</value>
   </data>
+  <data name="AssistantPrivacy" xml:space="preserve">
+    <value>Assistant privacy</value>
+  </data>
+  <data name="AssistantOffline" xml:space="preserve">
+    <value>No assistant is connected. No book data is being shared with an assistant.</value>
+  </data>
+  <data name="AssistantHideBook" xml:space="preserve">
+    <value>Hide this book from all assistants while it is open</value>
+  </data>
+  <data name="AssistantActivitySummary" xml:space="preserve">
+    <value>Recent requests for this book — granted {0}, denied {1}</value>
+  </data>
 </root>

@@ -7,6 +7,28 @@ namespace Vipl.BookProof.Shell.Tests;
 
 public sealed partial class ShellSuite
 {
+    // #709. A privacy dialog must not overwrite another window's protection or change a replacement book.
+    [ AvaloniaFact( DisplayName = "A stale privacy dialog cannot unhide a book or hide its replacement" ) ]
+    public async Task AssistantPrivacyConflict()
+    {
+        EditingSession session = new();
+        session.SetBook( BookSide.Revision, await BookAsync() );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
+        var access = scope.Find<ShellSession>()!.Assistant;
+        TaskCompletionSource<bool?> choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        var pending = access.EditPrivacyAsync( () => choice.Task );
+        access.Hidden = true;
+        choice.SetResult( false );
+        await pending;
+        Assert.True( access.Hidden );
+        choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        pending = access.EditPrivacyAsync( () => choice.Task );
+        session.SetBook( BookSide.Revision, await BookAsync() );
+        choice.SetResult( true );
+        await pending;
+        Assert.False( access.Hidden );
+    }
+
     // #709. A temporary answer belongs to one request. Command overrides must not grant other reads.
     [ AvaloniaFact( DisplayName = "Assistant reads require consent and command overrides end with the connection" ) ]
     public async Task AssistantReadPermissions()

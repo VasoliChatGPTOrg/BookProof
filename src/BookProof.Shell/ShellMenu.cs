@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell.Dialogs;
 using Vipl.BookProof.Shell.Routing;
 
 namespace Vipl.BookProof.Shell;
@@ -54,6 +55,7 @@ internal static class ShellMenu
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "theme-dark", 20, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.Theme, ControlsText.Dark ) ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "theme-system", 30, () => ControlsText.Format( ShellText.SettingsChoice, ShellText.Theme, ShellText.System ) ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, AppearanceCommands.InterfaceLanguages, 40, () => ShellText.ChooseInterfaceLanguage ) );
+        services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, AssistantPrivacyDialog.Command, 70, () => ShellText.AssistantPrivacy ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "document-view-preferences", 80, () => ShellText.DocumentViewPreferences ) );
     }
 }
