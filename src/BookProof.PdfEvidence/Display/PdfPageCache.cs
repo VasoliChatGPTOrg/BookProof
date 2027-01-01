@@ -13,6 +13,7 @@ public sealed class PdfPageCache : IDisposable
     private readonly long _maxBytes;
     private readonly Dictionary<int, ( byte[] Bytes, LinkedListNode<int> Node )> _cache = [];
     private readonly LinkedList<int> _recent = [];
+
     private sealed class PageRequest( CancellationToken source ) : IDisposable
     {
         internal CancellationTokenSource Lifetime { get; } = CancellationTokenSource.CreateLinkedTokenSource( source );
