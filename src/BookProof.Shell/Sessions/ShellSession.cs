@@ -6,11 +6,13 @@ namespace Vipl.BookProof.Shell;
 public sealed class ShellSession : ISessionParticipant<EditingSession>
 {
     private WorkspaceSwitch? _pending;
+    public AssistantAccess Assistant => field ??= new( this );
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => Editing = session;
 
     void ISessionParticipant<EditingSession>.OnChanged()
     {
+        Assistant.InvalidateConsent();
         // Returning to the same layout later must not revive a superseded picker.
         if ( _pending is { IsCurrent: false } )
         {
@@ -21,6 +23,7 @@ public sealed class ShellSession : ISessionParticipant<EditingSession>
     public void Dispose()
     {
         _pending = null;
+        Assistant.Disconnect();
         Editing = null;
     }
 
