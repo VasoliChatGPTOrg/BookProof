@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Threading;
 
@@ -75,7 +76,7 @@ public sealed class AssistantAccess
         InvalidateConsent();
         if ( permission is { } rule )
         {
-            _overrides[command] = rule;
+            _overrides[ command ] = rule;
         }
         else
         {
@@ -133,7 +134,7 @@ public sealed class AssistantAccess
 
             var result = granted ? command switch
             {
-                AssistantRead.DocumentCount => Current!.Documents.Count.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+                AssistantRead.DocumentCount => Current!.Documents.Count.ToString( CultureInfo.InvariantCulture ),
                 // Book.Title falls back to a filename, which is outside the metadata grant.
                 AssistantRead.BookTitle => Current!.Metadata.FirstOrDefault( item => item.Name == "title" )?.Value,
                 _ => null

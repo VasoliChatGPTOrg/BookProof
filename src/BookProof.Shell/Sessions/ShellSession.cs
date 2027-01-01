@@ -6,6 +6,7 @@ namespace Vipl.BookProof.Shell;
 public sealed class ShellSession : ISessionParticipant<EditingSession>
 {
     private WorkspaceSwitch? _pending;
+
     public AssistantAccess Assistant => field ??= new( this );
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => Editing = session;
