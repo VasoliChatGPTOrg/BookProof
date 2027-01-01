@@ -21,6 +21,9 @@ public sealed class LivePdfScan : IDisposable
 
     public string? RenderError { get; private set; }
 
+    /// <summary>A stopped render offers retry without presenting cancellation as a decoding error.</summary>
+    public bool CanRetry { get; private set; }
+
     public int RenderedPage { get; private set; }
 
     public Bitmap? Raster { get; private set; }
@@ -38,6 +41,7 @@ public sealed class LivePdfScan : IDisposable
     {
         Rendering = true;
         RenderError = null;
+        CanRetry = false;
     }
 
     /// <summary>Records the displayed page and returns the previous raster for disposal once the view no longer shows it.</summary>
@@ -51,8 +55,9 @@ public sealed class LivePdfScan : IDisposable
 
     public void CompleteRender() => Rendering = false;
 
-    public void FailRender( string message )
+    public void StopRender( string? message = null )
     {
+        CanRetry = true;
         Rendering = false;
         RenderError = message;
     }
@@ -64,6 +69,7 @@ public sealed class LivePdfScan : IDisposable
         RenderedPage = 0;
         Rendering = false;
         RenderError = null;
+        CanRetry = false;
     }
 
     public void ReleaseRaster()

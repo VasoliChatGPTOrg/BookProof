@@ -1,4 +1,5 @@
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.PdfEvidence;
 
@@ -27,8 +28,22 @@ public sealed partial class PdfPagePresenter
     private async Task<Bitmap?> RenderContinuousPdfPageAsync( int page, CancellationToken ct )
     {
         var pdf = Session.Project.PdfContent;
-        var png = await Renderer.GetAsync( page, ct );
-        return await CreatePdfDisplayBitmapAsync( png, State.PdfView.NightColors, () => !ct.IsCancellationRequested && pdf == Session.Project.PdfContent, ct );
+        try
+        {
+            var png = await Renderer.GetAsync( page, ct );
+            return await CreatePdfDisplayBitmapAsync( png, State.PdfView.NightColors, Current, ct );
+        }
+        catch ( Exception error ) when ( error is not OperationCanceledException )
+        {
+            if ( Current() )
+            {
+                ReportFailure( error, ControlsText.Format( PdfEvidenceText.PdfPageRenderFailed, page, FailureReason.Of( error ) ) );
+            }
+
+            return null;
+        }
+
+        bool Current() => !ct.IsCancellationRequested && !host.Closed && !_retired && pdf == Session.Project.PdfContent;
     }
 
     /// <summary>The reader scrolled another page under the reading line: it becomes the shown page and leads locked synchronization.</summary>

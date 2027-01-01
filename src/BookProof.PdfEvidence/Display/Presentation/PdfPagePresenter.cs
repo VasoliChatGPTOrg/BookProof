@@ -156,7 +156,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
             VerticalAlignment = VerticalAlignment.Top,
             HorizontalAlignment = HorizontalAlignment.Center,
             Classes = { StudioClasses.PdfImage },
-            IsVisible = Scan is { Rendering: false, RenderError: null }
+            IsVisible = Scan is { Rendering: false, CanRetry: false }
         };
         image.Bind( PdfReferenceImage.RegionBrushProperty, image.GetResourceObservable( "Studio.Accent" ) );
         var regionMenu = new ContextMenu();
@@ -249,14 +249,14 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
         }
 
         using var display = _pdfDisplayOperation.Begin();
-        using var report = host.BeginRender( _pdfDisplayOperation.Cancel );
+        using var report = host.BeginRender( CancelPage );
         var night = State.PdfView.NightColors;
         MoveLivePdfToPage( page );
         Scan.BeginRender();
         UpdatePdfRenderStatus();
         try
         {
-            var png = await Renderer.GetAsync( page );
+            var png = await Renderer.GetAsync( page, display.Token );
             if ( !Current() )
                 return;
             var image = await CreatePdfDisplayBitmapAsync( png, night, Current, display.Token );
@@ -276,12 +276,21 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
         {
             if ( !Current() )
                 return;
-            Scan.FailRender( ControlsText.Format( PdfEvidenceText.PdfPageRenderFailed, page, FailureReason.Of( ex ) ) );
+            Scan.StopRender( ControlsText.Format( PdfEvidenceText.PdfPageRenderFailed, page, FailureReason.Of( ex ) ) );
             UpdatePdfRenderStatus();
             throw;
         }
 
         return;
+
+        void CancelPage()
+        {
+            if ( !Current() || !Scan.Rendering )
+                return;
+            Scan.StopRender();
+            _pdfDisplayOperation.Cancel();
+            UpdatePdfRenderStatus();
+        }
 
         bool Current() => display.IsCurrent && !_retired && bytes == Session.Project.PdfContent;
     }
@@ -337,9 +346,9 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
     private void UpdatePdfRenderStatus()
     {
         UpdatePdfInspector();
-        DisplayedImage?.IsVisible = Scan is { Rendering: false, RenderError: null };
+        DisplayedImage?.IsVisible = Scan is { Rendering: false, CanRetry: false };
 
-        _livePdfRetry?.IsVisible = Scan.RenderError is not null;
+        _livePdfRetry?.IsVisible = Scan.CanRetry;
 
         if ( _livePdfRenderStatus is null )
             return;
@@ -425,7 +434,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
             return;
         }
 
-        if ( host.Rendering || host.Restoring.Suppressed || _restoring.Suppressed || Scan.Rendering || Scan.RenderError is not null || _livePdfViewport is null || DisplayedImage is null || !double.IsFinite( DisplayedImage.Width ) || !double.IsFinite( DisplayedImage.Height ) || DisplayedImage.Width <= 0 || DisplayedImage.Height <= 0 )
+        if ( host.Rendering || host.Restoring.Suppressed || _restoring.Suppressed || Scan.Rendering || Scan.CanRetry || _livePdfViewport is null || DisplayedImage is null || !double.IsFinite( DisplayedImage.Width ) || !double.IsFinite( DisplayedImage.Height ) || DisplayedImage.Width <= 0 || DisplayedImage.Height <= 0 )
             return;
         var view = State.PdfView;
         view.Page = Session.Project.PdfPage;

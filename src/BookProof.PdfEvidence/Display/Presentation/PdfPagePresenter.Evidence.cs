@@ -28,7 +28,7 @@ public sealed partial class PdfPagePresenter
         return inspector;
     }
 
-    private bool PdfPageReady() => Scan is { Rendering: false, RenderError: null, Raster: not null, Identity: not null }
+    private bool PdfPageReady() => Scan is { Rendering: false, CanRetry: false, Raster: not null, Identity: not null }
         && Scan.RenderedPage == Session.Project.PdfPage;
 
     private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
@@ -185,7 +185,7 @@ public sealed partial class PdfPagePresenter
     private void UpdatePdfInspector()
     {
         var loaded = !_retired && !Session.Project.PdfContent.IsDefault && Scan.PageCount > 0;
-        var ready = loaded && Scan is { Rendering: false, RenderError: null, Raster: not null } && Scan.RenderedPage == Session.Project.PdfPage;
+        var ready = loaded && Scan is { Rendering: false, CanRetry: false, Raster: not null } && Scan.RenderedPage == Session.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
         var visible = ready && Inspector.Root.IsExpanded;
         Inspector.Image.Source = visible ? Scan.Raster : null;
@@ -206,7 +206,7 @@ public sealed partial class PdfPagePresenter
         Describe( Inspector.Image, help, help );
         Inspector.Previous.IsEnabled = loaded && Session.Project.PdfPage > 1;
         Inspector.Next.IsEnabled = loaded && Session.Project.PdfPage < Scan.PageCount;
-        Inspector.Retry.IsVisible = loaded && Scan.RenderError is not null;
+        Inspector.Retry.IsVisible = loaded && Scan.CanRetry;
     }
 
     private async Task TogglePdfNightColorsAsync()

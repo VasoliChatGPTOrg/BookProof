@@ -293,6 +293,45 @@ public sealed partial class SynchronizationChecks
         Assert.True( buffer.Draft == draft && buffer.Modified && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == 90 && project.Preserved( studio, ProjectPart.Original | ProjectPart.Revision ) );
     }
 
+    // #714. Cancel must stop the current page without a navigation event or a return from the native decoder.
+    [ AvaloniaFact( DisplayName = "Stopping a blocked PDF page offers retry without showing the previous page" ) ]
+    public void CancelBlockedPdfPage()
+    {
+        var ( studio, _, _ ) = StartupThreeWayRevision( "view-code" );
+        using var gate = new ManualResetEventSlim();
+        var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        var pages = studio.PdfPages;
+        pages.Renderer.Dispose();
+        pages.Renderer = new( studio.Options.Pdf, ( _, page ) =>
+        {
+            entered.TrySetResult();
+            gate.Wait();
+            return PdfPng( 20 + page );
+        } );
+        pages.Renderer.Bind( studio.Session.Project.PdfContent );
+        try
+        {
+            studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single().Value = 2;
+            Pump( entered.Task );
+            Assert.True( studio.Work.Cancel( WorkKind.RenderingPdf ) );
+            Pump( pages.PdfRenderTask );
+            var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( item => item.Source is not null );
+            Assert.False( pages.Scan.Rendering );
+            Assert.Null( pages.Scan.RenderError );
+            Assert.False( image.IsVisible );
+            Assert.True( pages.Scan.CanRetry );
+        }
+        finally
+        {
+            gate.Set();
+        }
+
+        Execute( studio, "pdf-retry" );
+        Assert.True( studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( item => item.Source is not null ).IsVisible );
+        Assert.Equal( 2, pages.Scan.RenderedPage );
+        Assert.False( pages.Scan.CanRetry );
+    }
+
     [ AvaloniaFact( DisplayName = "Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry" ) ]
     public void SlowPdfRenderingKeepsCodeEditable()
     {
