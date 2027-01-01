@@ -13,7 +13,16 @@ public sealed class PdfPageCache : IDisposable
     private readonly long _maxBytes;
     private readonly Dictionary<int, ( byte[] Bytes, LinkedListNode<int> Node )> _cache = [];
     private readonly LinkedList<int> _recent = [];
-    private readonly Dictionary<int, Task<byte[]>> _pending = [];
+    private sealed class PageRequest( CancellationToken source ) : IDisposable
+    {
+        internal CancellationTokenSource Lifetime { get; } = CancellationTokenSource.CreateLinkedTokenSource( source );
+        internal TaskCompletionSource<byte[]> Completion { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        internal int Readers { get; set; }
+
+        public void Dispose() => Lifetime.Dispose();
+    }
+
+    private readonly Dictionary<int, PageRequest> _pending = [];
     private readonly WorkerSlots _workers;
     private ImmutableArray<byte> _source;
     private CancellationTokenSource _queuedRenders = new();
@@ -44,11 +53,13 @@ public sealed class PdfPageCache : IDisposable
         _source = source;
     }
 
-    public Task<byte[]> GetAsync( int page )
+    public Task<byte[]> GetAsync( int page, CancellationToken cancellationToken = default )
     {
         ObjectDisposedException.ThrowIf( _disposed, this );
         ArgumentOutOfRangeException.ThrowIfLessThan( page, 1 );
 
+        if ( cancellationToken.IsCancellationRequested )
+            return Task.FromCanceled<byte[]>( cancellationToken );
         var source = _source.IsDefault
             ? throw new InvalidOperationException( PdfEvidenceText.NoPDFIsBoundToTheRenderer ) : _source;
         if ( _cache.TryGetValue( page, out var cached ) )
@@ -57,21 +68,45 @@ public sealed class PdfPageCache : IDisposable
             _recent.AddFirst( cached.Node );
             return Task.FromResult( cached.Bytes );
         }
-        if ( _pending.TryGetValue( page, out var pending ) )
-            return pending;
-        var completion = new TaskCompletionSource<byte[]>( TaskCreationOptions.RunContinuationsAsynchronously );
-        _pending[ page ] = completion.Task;
-        _ = RenderAsync( source, page, _epoch, completion, _queuedRenders.Token );
-        return completion.Task;
+        if ( !_pending.TryGetValue( page, out var request ) )
+        {
+            request = new( _queuedRenders.Token );
+            _pending.Add( page, request );
+            _ = RenderAsync( source, page, _epoch, request );
+        }
+
+        request.Readers ++;
+        return cancellationToken.CanBeCanceled ? WaitForPageAsync( page, request, cancellationToken ) : request.Completion.Task;
     }
 
-    private async Task RenderAsync( ImmutableArray<byte> source, int page, int epoch, TaskCompletionSource<byte[]> completion, CancellationToken cancellationToken )
+    /// <summary>Leaving one viewport must not cancel another reader of the same page.</summary>
+    private async Task<byte[]> WaitForPageAsync( int page, PageRequest request, CancellationToken cancellationToken )
     {
+        try
+        {
+            return await request.Completion.Task.WaitAsync( cancellationToken );
+        }
+        finally
+        {
+            request.Readers --;
+            if ( request.Readers == 0 && _pending.GetValueOrDefault( page ) == request )
+            {
+                _pending.Remove( page );
+                request.Lifetime.Cancel();
+            }
+        }
+    }
+
+    private async Task RenderAsync( ImmutableArray<byte> source, int page, int epoch, PageRequest request )
+    {
+        var cancellationToken = request.Lifetime.Token;
+        var completion = request.Completion;
         try
         {
             var rendering = RenderInSlotAsync( source, page, cancellationToken );
             _ = rendering.ContinueWith( ObserveAbandonedFailure, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default );
             var png = await rendering.WaitAsync( cancellationToken );
+            cancellationToken.ThrowIfCancellationRequested();
             if ( !_disposed && epoch == _epoch && source == _source && png.LongLength <= _maxBytes )
             {
                 while ( _cache.Count >= _maxPages || CachedBytes + png.LongLength > _maxBytes )
@@ -96,7 +131,8 @@ public sealed class PdfPageCache : IDisposable
         }
         finally
         {
-            if ( epoch == _epoch )
+            request.Dispose();
+            if ( _pending.GetValueOrDefault( page ) == request )
             {
                 _pending.Remove( page );
             }

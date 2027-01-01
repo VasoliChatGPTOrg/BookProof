@@ -29,6 +29,8 @@ public sealed class PdfContinuousView : IDisposable
     private double _zoom;
     private readonly SuppressionScope _moving = new();
     private bool _disposed;
+    private int _firstRetained = 1;
+    private int _lastRetained;
 
     public ScrollViewer Viewport { get; }
 
@@ -137,10 +139,7 @@ public sealed class PdfContinuousView : IDisposable
     /// <summary>Renders the pages around the viewport again, for example after the display colors change.</summary>
     public void RenderAgain()
     {
-        for ( var page = 1; page <= _images.Length; page ++ )
-        {
-            Release( page );
-        }
+        ReleaseOutside( 1, 0 );
 
         Update( false );
     }
@@ -154,17 +153,10 @@ public sealed class PdfContinuousView : IDisposable
         var current = PageAt( top + height * ReadingLine );
         var first = PageAt( top );
         var last = PageAt( top + height );
+        ReleaseOutside( Math.Max( 1, first - RetainedPages ), Math.Min( _images.Length, last + RetainedPages ) );
         for ( var page = Math.Max( 1, first - OverscanPages ); page <= Math.Min( _images.Length, last + OverscanPages ); page ++ )
         {
             Request( page );
-        }
-
-        for ( var page = 1; page <= _images.Length; page ++ )
-        {
-            if ( page < first - RetainedPages || page > last + RetainedPages )
-            {
-                Release( page );
-            }
         }
 
         // A move by the window keeps the page it asked for, even where the end of the column stops the scroll short of it.
@@ -235,6 +227,21 @@ public sealed class PdfContinuousView : IDisposable
         _images[ page - 1 ].Source = raster;
     }
 
+    /// <summary>Only the previous viewport and its neighbors can own a raster or a request, even after a long jump.</summary>
+    private void ReleaseOutside( int first, int last )
+    {
+        for ( var page = _firstRetained; page <= _lastRetained; page ++ )
+        {
+            if ( page < first || page > last )
+            {
+                Release( page );
+            }
+        }
+
+        _firstRetained = first;
+        _lastRetained = last;
+    }
+
     private void Release( int page )
     {
         // RenderAsync owns each token source and disposes it when the render ends; releasing a page only cancels it.
@@ -252,9 +259,6 @@ public sealed class PdfContinuousView : IDisposable
         if ( _disposed )
             return;
         _disposed = true;
-        for ( var page = 1; page <= _images.Length; page ++ )
-        {
-            Release( page );
-        }
+        ReleaseOutside( 1, 0 );
     }
 }

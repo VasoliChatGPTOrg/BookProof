@@ -181,6 +181,57 @@ public sealed partial class PdfEvidenceSuite
             token );
     }
 
+    // #712. Scrolling past a queued page releases its worker demand, unless another reader still needs it.
+    [ Fact( DisplayName = "Only pages with a remaining reader reach the busy PDF renderer" ) ]
+    public async Task RetiresScrolledPages()
+    {
+        var ui = HeadlessUnitTestSession.GetOrStartForAssembly( typeof( PdfEvidenceSuite ).Assembly );
+        var token = TestContext.Current.CancellationToken;
+        await ui.Dispatch( () =>
+        {
+            ConcurrentQueue<int> rendered = new();
+            using var gate = new ManualResetEventSlim();
+            using var viewport = new CancellationTokenSource();
+            PdfCacheOptions limits = new()
+            {
+                CachedPages = 2,
+                CacheBytes = 32,
+                ConcurrentRenders = 1
+            };
+            using var cache = new PdfPageCache( limits, ( _, page ) =>
+            {
+                rendered.Enqueue( page );
+                gate.Wait( token );
+                return [ 1 ];
+            } );
+            cache.Bind( [ 1 ] );
+            var busy = cache.GetAsync( 1 );
+            Task<byte[]> shared;
+            try
+            {
+                WaitForUi( () => !rendered.IsEmpty );
+                var obsolete = cache.GetAsync( 2, viewport.Token );
+                var leaving = cache.GetAsync( 3, viewport.Token );
+                shared = cache.GetAsync( 3 );
+                viewport.Cancel();
+                WaitForUi( () => obsolete.IsCanceled && leaving.IsCanceled );
+                Assert.Equal( 2, cache.PendingPages );
+                Assert.False( shared.IsCompleted );
+            }
+            finally
+            {
+                gate.Set();
+            }
+
+            Pump( busy );
+            Pump( shared );
+            Assert.Equal( [ 1, 3 ], rendered.ToArray() );
+            Pump( cache.GetAsync( 2 ) );
+            Assert.Equal( [ 1, 3, 2 ], rendered.ToArray() );
+        },
+            token );
+    }
+
     private static void Pump( Task task )
     {
         WaitForUi( () => task.IsCompleted );

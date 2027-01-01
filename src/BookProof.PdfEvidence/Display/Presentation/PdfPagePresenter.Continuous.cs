@@ -27,7 +27,7 @@ public sealed partial class PdfPagePresenter
     private async Task<Bitmap?> RenderContinuousPdfPageAsync( int page, CancellationToken ct )
     {
         var pdf = Session.Project.PdfContent;
-        var png = await Renderer.GetAsync( page ).WaitAsync( ct );
+        var png = await Renderer.GetAsync( page, ct );
         return await CreatePdfDisplayBitmapAsync( png, State.PdfView.NightColors, () => !ct.IsCancellationRequested && pdf == Session.Project.PdfContent, ct );
     }
 
