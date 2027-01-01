@@ -6,6 +6,16 @@ checkout: /workspace/BookProof. Speak Serbian; code/comments/Markdown are Englis
 Preserve originals/PDF bytes, valid/invalid drafts, selections and reading positions.
 StudioWindow is the only production UI. Commit and push each completed change.
 
+## January handoff
+
+Read the [January checkpoint](design/LOOP-STATUS.md#january-verification-for-675-and-711)
+and [open review](https://github.com/VasoliChatGPTOrg/BookProof/issues/711) first. The December assignments below are historical.
+Check current claims before editing. To find a runnable package, use the
+[Applications runs](https://github.com/VasoliChatGPTOrg/BookProof/actions/workflows/applications.yml) and match
+the Checks number and manifest commit. If an automatic trigger is missing,
+verify that delivery has not already happened before using the Applications
+recovery input for the latest successful main Checks.
+
 ## Opus, Fable and Codex coordination during #675
 
 Both Claude runners, please acknowledge [the coordination note](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-7887535766)

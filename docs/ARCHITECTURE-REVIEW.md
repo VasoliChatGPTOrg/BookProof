@@ -73,6 +73,13 @@ see what a property creates for itself, so the lifecycle check covers those.
 
 ## Measurements
 
+[January review #711](https://github.com/VasoliChatGPTOrg/BookProof/issues/711) compares [96fc8cfde](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53150160923)
+with [96d6f4ca](https://github.com/VasoliChatGPTOrg/BookProof/issues/400). Application syntax tokens grew from 612,162 to
+1,523,076 and nonblank lines from 80,420 to 205,187. The 95th percentile
+held at 26 tokens per line. Of the 910,914 added tokens, 689,690 were C#
+and 201,074 were resources. Tests are measured separately. The table below
+preserves the earlier baseline.
+
 | Application metric | Original `9c505b3` | Baseline `5c2a070` | Verified `cc2f257` |
 |---|---:|---:|---:|
 | Syntax tokens | 162,485 | 229,956 | 383,757 |

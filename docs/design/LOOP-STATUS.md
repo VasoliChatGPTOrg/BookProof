@@ -1,5 +1,20 @@
 # Verification and architecture checkpoint
 
+## January verification for #675 and #711
+
+| Main snapshot | Evidence | Scope |
+| --- | --- | --- |
+| 96fc8cfde | [Checks 2943](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53150160923) and [ten applications](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8284737078) | All 61 packages restored. The platform tests and download checks ran separately. |
+| 266d0e6e9 | [Checks 2946](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53174915633) and [ten applications](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8291200062) | All 61 packages rebuilt. Applications recovered the verified input after the automatic trigger did not arrive. No release published. |
+| 447d11271 | [Worker sample](https://github.com/VasoliChatGPTOrg/BookProof/issues/675#issuecomment-8289017736) and [global review](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53180952997) | 22 workers, 39 packages restored. Multiple UI and test changes contributed to the 47m31s package phase. |
+| f66578b5f | [PdfEvidence](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53206152428/job/164764575722), [PrintSetup](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53206152428/job/164769093669) and [composition](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53206152428/job/164772685719) | Only these two modules rebuilt, with 21 and 83 passing tests respectively. The other 59 packages were reused. This row covers only the module phase. |
+
+[Distribution and rollback](https://github.com/VasoliChatGPTOrg/BookProof/issues/673) and [incremental verification](https://github.com/VasoliChatGPTOrg/BookProof/issues/703#issuecomment-8284916450)
+have passed their acceptance checks. The [immutable feed pilot](https://github.com/VasoliChatGPTOrg/BookProof/issues/663)
+and an isolated shared-contract timing comparison with MOD-01 remain outstanding.
+Compare the [same-commit replay](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53138252707/job/164549937145)
+before attributing cost differences across unrelated revisions to the impact analyzer.
+
 ## Architecture acceptance for #675 — 2026-12-29
 
 [Checks 2881](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/52613293847)
