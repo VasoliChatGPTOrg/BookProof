@@ -164,20 +164,22 @@ internal sealed class TextRuleMatcher
         return ( new TextRuleMatcher( rule, pattern, parts.ToImmutable() ), null );
     }
 
-    /// <summary>The bounded expression: linear-time when the engine supports the pattern, otherwise backtracking under the match timeout.</summary>
-    private static Regex Pattern( TextTransformRule rule )
+    /// <summary>Only a user expression needs a match deadline. Escaped text cannot introduce operators.</summary>
+    internal static Regex Pattern( TextTransformRule rule )
     {
-        var expression = rule.Kind == TextMatchKind.Literal ? Regex.Escape( rule.Pattern ) : rule.Pattern;
         var options = RegexOptions.CultureInvariant | ( rule.MatchCase ? RegexOptions.None : RegexOptions.IgnoreCase );
+        if ( rule.Kind == TextMatchKind.Literal )
+            return new( Regex.Escape( rule.Pattern ), options, Regex.InfiniteMatchTimeout );
+
         var timeout = TimeSpan.FromMilliseconds( TransformPipeline.MatchTimeoutMilliseconds );
         try
         {
-            return new( expression, options | RegexOptions.NonBacktracking, timeout );
+            return new( rule.Pattern, options | RegexOptions.NonBacktracking, timeout );
         }
         catch ( NotSupportedException )
         {
             // Back-references, lookarounds, atomic groups, conditionals and very large repetitions need backtracking.
-            return new( expression, options, timeout );
+            return new( rule.Pattern, options, timeout );
         }
     }
 

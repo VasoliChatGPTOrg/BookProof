@@ -87,6 +87,15 @@ public sealed partial class PreparationSuite
             "A disabled invalid rule stopped the preview, or an enabled one ran" );
     }
 
+    // Issue #675, macOS run 2935: the matcher exhausted the regex deadline on a plain word.
+    [ Fact( DisplayName = "Literal replacements have no regex deadline and treat metacharacters as text" ) ]
+    public void LiteralMatchDeadline()
+    {
+        var rule = LiteralRule( "taste.+", "$1" );
+        Assert.Equal( System.Text.RegularExpressions.Regex.InfiniteMatchTimeout, TextRuleMatcher.Pattern( rule ).MatchTimeout );
+        Assert.Equal( "<p>$1 taste!</p>", DerivedBody( PreviewBody( "<p>Taste.+ taste!</p>", rule ) ) );
+    }
+
     // Issue #454 (bounded execution, catastrophic patterns): a user pattern cannot stall a preview: a nested repetition runs
     // in linear time, a back-reference that has to backtrack is stopped by the match timeout and refused, and a rule that
     // matches more often than a preview lists is refused rather than listed in part.
