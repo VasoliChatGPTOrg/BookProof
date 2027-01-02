@@ -17,14 +17,16 @@ final class PickerTests: XCTestCase {
             let destination = app.cells.matching(NSPredicate(format: "label BEGINSWITH 'BookProof'")).firstMatch
             if destination.waitForExistence(timeout: 10) && destination.isHittable {
                 destination.tap()
-                wait("exists == false", destination)
+                XCTAssertTrue(wait("exists == false", destination), "The BookProof folder did not open")
             }
         }
         tap(confirm, "save the exported EPUB")
-        tap(exportedBook(), "open the exported EPUB")
+        let book = exportedBook()
+        tap(book, "open the exported EPUB", dismisses: false)
         // A picker that only selects a file on the first tap has a button to open it.
         let open = app.buttons["Open"]
-        if open.waitForExistence(timeout: 5) && open.isEnabled { open.tap() }
+        if open.waitForExistence(timeout: 5) && open.isEnabled && open.isHittable { open.tap() }
+        XCTAssertTrue(wait("exists == false", book), "The exported EPUB remained in the picker")
         // The script ends the application when its report is complete. Until then this test keeps it in the foreground.
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 180), "The check of the files did not finish")
     }
@@ -34,13 +36,13 @@ final class PickerTests: XCTestCase {
     private func exportedBook() -> XCUIElement {
         let name = NSPredicate(format: "label BEGINSWITH[c] 'revision.edited'")
         let book = app.descendants(matching: .any).matching(name).firstMatch
-        if book.waitForExistence(timeout: 15) { return book }
+        if ready(book) { return book }
 
         let folder = app.navigationBars.buttons.matching(NSPredicate(format: "label BEGINSWITH 'BookProof,'")).firstMatch
         let back = app.buttons["DOC.navBarButton.backInHistory"]
         if folder.exists && back.exists && back.isHittable && back.isEnabled {
             back.tap()
-            if book.waitForExistence(timeout: 15) { return book }
+            if ready(book) { return book }
         }
 
         // #691, 2739 iPad. Back can land in Recents. On a phone Browse exposes the same locations.
@@ -54,7 +56,7 @@ final class PickerTests: XCTestCase {
         }
         if local.waitForExistence(timeout: 5) && local.isHittable {
             local.tap()
-            if book.waitForExistence(timeout: 15) { return book }
+            if ready(book) { return book }
         }
 
         let recents = app.buttons["Recents"]
@@ -62,18 +64,29 @@ final class PickerTests: XCTestCase {
         return book
     }
 
-    private func tap(_ element: XCUIElement, _ purpose: String) {
+    // #675, Checks 2971. The outgoing Save sheet can briefly expose a zero-byte
+    // revision.edited before Open settles in an empty folder. Keep looking in
+    // other locations unless Files actually offers the item for interaction.
+    private func ready(_ element: XCUIElement) -> Bool {
+        wait("exists == true AND isHittable == true", element, timeout: 15)
+    }
+
+    private func tap(_ element: XCUIElement, _ purpose: String, dismisses: Bool = true) {
         guard element.waitForExistence(timeout: 90) else {
             return XCTFail("The picker offered nothing to " + purpose + "\n" + app.debugDescription)
         }
-        wait("isHittable == true", element)
+        guard wait("exists == true AND isHittable == true", element) else {
+            return XCTFail("The picker would not let us " + purpose + "\n" + app.debugDescription)
+        }
         element.tap()
         // The next question must not find the button of this one.
-        wait("exists == false", element)
+        if dismisses {
+            XCTAssertTrue(wait("exists == false", element), "The picker did not dismiss after asking to " + purpose)
+        }
     }
 
-    private func wait(_ condition: String, _ element: XCUIElement) {
+    private func wait(_ condition: String, _ element: XCUIElement, timeout: TimeInterval = 20) -> Bool {
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: condition), object: element)
-        _ = XCTWaiter.wait(for: [expectation], timeout: 20)
+        return XCTWaiter.wait(for: [expectation], timeout: timeout) == .completed
     }
 }
