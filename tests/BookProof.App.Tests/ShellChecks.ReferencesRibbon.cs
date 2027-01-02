@@ -47,6 +47,7 @@ public sealed partial class ShellChecks
             Assert.False( string.IsNullOrWhiteSpace( AutomationProperties.GetHelpText( task ) ) );
             Assert.Equal( kind == WorkspaceKind.Edit, task.Classes.Contains( "selected" ) );
         }
+        SaveCapture( studio, "win19-726-workspace-picker.png" );
         ShowPickerLayouts( ( Control ) panel.Content! );
         var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => row.Tag is string ).ToArray();
         Assert.False( Assert.Single( rows, row => Equals( row.Tag, "layout-compare" ) ).IsEnabled );
@@ -62,6 +63,7 @@ public sealed partial class ShellChecks
         Assert.True( rows.Where( row => row.Classes.Contains( "selected" ) ).Select( row => row.Tag ).SequenceEqual( [ "layout-edit" ] ), "The picker panel does not mark exactly the current layout" );
         Assert.True( rows.Take( 7 ).All( row => row.GetLogicalDescendants().OfType<Border>().Any( part => part.Classes.Contains( "studio-layout-schematic" ) ) ), "A layout row has no schematic" );
         var back = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Single( button => button.Name == "StudioShowWorkspaces" );
+        SaveCapture( studio, "win19-726-layout-picker.png" );
         back.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
         Assert.Contains( ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>(), button => button.Name == "StudioWorkspaceEdit" );
@@ -86,6 +88,7 @@ public sealed partial class ShellChecks
         Assert.Equal( WorkspaceKind.Edit, studio.State.ActiveWorkspace );
         CheckPicker( StudioWorkspaces.Title( studio.State.ActiveWorkspace ), ReadingText.RibbonReading );
         Assert.Equal( EditingArrangement.Reading, studio.State.EditingArrangement );
+        SaveCapture( studio, "win19-726-reading-layout-in-edit.png" );
         ReopenProject( studio, "layout-name.bookproof" );
         CheckPicker( StudioWorkspaces.Title( studio.State.ActiveWorkspace ), ReadingText.RibbonReading );
         Assert.Equal( EditingArrangement.Reading, studio.State.EditingArrangement );
@@ -131,6 +134,7 @@ public sealed partial class ShellChecks
         Assert.True( booksPreserved(), "Switching workspaces changed a book" );
     }
 
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Start comparison asks for the missing original, keeps the editing workspace and its draft on cancel and compares once a source is chosen" ) ]
     public void StartComparisonChoosesOriginal()
     {
@@ -154,6 +158,7 @@ public sealed partial class ShellChecks
         var ( preview, opening ) = OpenViewDialog<DialogView>( studio, "mode-compare" );
         Assert.Equal( ControlsText.Preview, preview.Title );
         Assert.Null( studio.Session.Project.Before );
+        SaveCapture( preview, "win19-743-original-preview.png" );
         InvokeTextDialogButton( preview, ShellText.OpenOriginalBook, opening );
         Pump( studio.RefreshLiveAsync() );
         Assert.True( studio.Session.Project.Before is not null && studio.State.Mode == WorkMode.Compare && compare.IsVisible, "Choosing the original did not start the comparison: " + studio.GlobalStatus.Text );
@@ -407,6 +412,7 @@ public sealed partial class ShellChecks
             _ => project.PdfName
         } );
         Assert.Equal( history, studio.RecentFiles.Read() );
+        SaveCapture( studio, $"win19-742-opened-{Path.GetFileNameWithoutExtension( name )}.png" );
     }
 
     // #742. Exercise the actual menu events and reconstruct the shell from persisted preferences.
@@ -424,10 +430,12 @@ public sealed partial class ShellChecks
         Choose( second, ShellText.Pin );
         Choose( second, ShellText.MoveRecentDown );
         studio.Close();
-        var restored = OpenBookMenu( Start() ).Recent;
+        var reopened = Start();
+        var restored = OpenBookMenu( reopened ).Recent;
         Assert.Equal( new[] { first, second }, restored.Children.OfType<Button>().Select( AutomationProperties.GetName ) );
         Assert.All( restored.Children.OfType<Button>(),
             row => Assert.Contains( row.ContextMenu!.Items.OfType<MenuItem>(), item => Equals( item.Header, ShellText.Unpin ) ) );
+        SaveCapture( reopened, "win19-742-restored-pins.png" );
 
         StudioWindow Start()
         {
@@ -472,6 +480,7 @@ public sealed partial class ShellChecks
 
         Assert.True( recent.Children.OfType<TextBlock>().Select( title => title.Text ).Intersect( [ ShellText.RecentProjects, ShellText.RecentFiles ] ).Count() == 2, "The recent column lacks its two lists" );
         Assert.True( recent.TranslatePoint( default, studio )!.Value.X > commands.TranslatePoint( default, studio )!.Value.X, "Recent items are not beside the commands" );
+        SaveCapture( studio, "win19-742-book-menu.png" );
 
         // A long path is trimmed inside its row; the row still names the whole path.
         KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );

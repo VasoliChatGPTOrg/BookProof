@@ -616,24 +616,21 @@ public abstract partial class GuiSuite
     /// Saves the workspace as it is rendered now, without a layout pass of its own, when a capture directory is
     /// configured; otherwise does nothing. The checks that follow see the window exactly as without the capture.
     /// </summary>
-    private protected static void SaveCapture( StudioWindow studio, string file )
+    private protected static void SaveCapture( StudioWindow studio, string file ) => SaveFrame( studio, file, false );
+
+    private protected static void SaveLaidOutCapture( StudioWindow studio, string file ) => SaveFrame( studio, file, true );
+
+    private protected static void SaveCapture( Window window, string file ) => SaveFrame( window, file, true );
+
+    private static void SaveFrame( Window window, string file, bool updateLayout )
     {
         if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
             return;
         Directory.CreateDirectory( captures );
-        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, file ), PngBitmapEncoderOptions.Default );
-    }
-
-    /// <summary>Saves the workspace after a layout pass when a capture directory is configured; otherwise does nothing.</summary>
-    private protected static void SaveLaidOutCapture( StudioWindow studio, string file ) => SaveCapture( ( Window ) studio, file );
-
-    /// <summary>Saves the window after a layout pass when a capture directory is configured; otherwise does nothing.</summary>
-    private protected static void SaveCapture( Window window, string file )
-    {
-        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
-            return;
-        Directory.CreateDirectory( captures );
-        window.UpdateLayout();
+        if ( updateLayout )
+        {
+            window.UpdateLayout();
+        }
         using var frame = window.CaptureRenderedFrame();
         frame?.Save( Path.Combine( captures, file ), PngBitmapEncoderOptions.Default );
     }

@@ -35,6 +35,7 @@ public sealed partial class EditingChecks
         Assert.Equal( "730", marker.Attribute( "aria-label" )?.Value );
         Assert.Equal( "reč", marker.ElementsBeforeSelf().Single().Value );
         Assert.Equal( "Prva српска ", elements.Single( element => element.Attribute( "id" )?.Value == "phrase" ).Value );
+        SaveCapture( studio, "win19-730-split-after-undo.png" );
         Execute( studio, "undo" );
         Assert.Equal( typed, buffer.Draft );
         Assert.Equal( untouched, neighbor.Draft );
@@ -54,6 +55,7 @@ public sealed partial class EditingChecks
         var reason = UiText.Format( DocumentSurfacesText.LastValidDesignPreview, buffer.Path );
         Assert.Equal( reason, AutomationProperties.GetHelpText( preview ) );
         Assert.Equal( reason, ToolTip.GetTip( preview ) as string );
+        SaveCapture( studio, "win19-730-last-valid-preview.png" );
         Assert.Equal( "<html", buffer.Draft );
     }
 

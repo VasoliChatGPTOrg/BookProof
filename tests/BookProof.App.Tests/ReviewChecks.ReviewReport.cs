@@ -71,6 +71,7 @@ public sealed partial class ReviewChecks
             if ( visibleOnly )
             {
                 filter.IsChecked = true;
+                SaveCapture( dialog, "win19-741-filtered-report-preview.png" );
             }
             ClickNamed( dialog, "ReviewReportContinue" );
             Pump( exporting );

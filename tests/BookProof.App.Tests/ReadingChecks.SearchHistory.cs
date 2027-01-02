@@ -26,6 +26,7 @@ public sealed partial class ReadingChecks
         Settle( studio );
         Assert.Equal( "second.xhtml", studio.State.ActivePath );
         Assert.True( Preserved( studio.Session.Project.After!, original ) );
+        SaveCapture( studio, "win19-750-reading-search-result.png" );
         studio.CloseTestSession();
     }
 }

@@ -91,6 +91,7 @@ public sealed partial class NavigationChecks
             .Descendants( emphasis )
             .SingleOrDefault( element => ( string? ) element.Attribute( MarkupAttributes.Id ) == wordId );
         Assert.True( editedWord?.Value == replacement, "The edited word lost its emphasis in XHTML" );
+        SaveCapture( studio, "win19-731-split-emphasis.png" );
 
         Execute( studio, "view-code" );
         var code = studio.Views[ BookSide.Revision ].Editors[ path ];
@@ -108,6 +109,7 @@ public sealed partial class NavigationChecks
         Assert.InRange( returned.Editor.CaretIndex, start, start + correction.Length );
         var displayedWord = returned.Display.Inlines!.OfType<Run>().SingleOrDefault( run => run.Text == correction );
         Assert.True( displayedWord is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic }, "Design lost the edited word's typography" );
+        SaveCapture( studio, "win19-731-design-correction.png" );
 
         var destination = Path.Combine( TempDirectory, "rich-design.epub" );
         Pump( studio.ExportRevisionToAsync( destination ) );

@@ -104,6 +104,7 @@ public sealed partial class EditingChecks
             Assert.Contains( UiText.Format( FormattingText.PropertySourceLocal, local ), help, StringComparison.Ordinal );
             Assert.Equal( help, AutomationProperties.GetHelpText( alignment ) );
         }
+        SaveCapture( studio, $"win19-752-paragraph-sources-{local}.png" );
         new SourceSelection( start, start + 2 ).Restore( code, true );
         Assert.Contains( "studio-property-inherited", alignment.Classes );
         Assert.DoesNotContain( "studio-property-mixed", alignment.Classes );

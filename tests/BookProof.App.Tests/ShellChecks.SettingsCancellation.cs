@@ -22,6 +22,7 @@ public sealed partial class ShellChecks
         Find<NumericUpDown>( dialog, "PresentationZoom" ).Value = 150;
         Dispatcher.UIThread.RunJobs();
         Assert.True( Find<Button>( dialog, "PresentationApply" ).IsEnabled );
+        SaveCapture( dialog, "win19-745-before-cancel.png" );
         InvokeTextDialogButton( dialog, ControlsText.Cancel, operation );
 
         Assert.Equal( left, studio.State.PresentationFor( BookSide.Revision ).Left );

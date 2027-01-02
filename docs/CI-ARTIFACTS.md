@@ -32,6 +32,9 @@ For #764, match the source commit and version across both workflows.
    This headless run uses the locked packages and the xUnit category
    `WindowsAcceptance`. An empty selection or a skipped case fails the run.
    Linux and macOS each run the complete suite in three shards.
+   For screenshots taken during the Windows tests, download
+   `windows-workspace-evidence` within seven days. Filenames begin with
+   `win19-` and the issue number. These frames use synthetic fixtures.
 2. In Applications, download `native-desktop-win-x64` within seven days.
    A Windows fallback after an integration failure keeps this evidence in Checks.
    Open `evidence.json` for the executable path, arguments, version, commit,

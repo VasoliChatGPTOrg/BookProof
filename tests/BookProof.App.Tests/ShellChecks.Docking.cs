@@ -34,6 +34,7 @@ public sealed partial class ShellChecks
         Assert.Contains( "Keep this chapter", valid.Draft, StringComparison.Ordinal );
         Assert.Equal( "<html", invalid.Draft );
         Assert.NotNull( invalid.Error );
+        SaveCapture( keeping, "win19-744-close-canceled-drafts.png" );
         keeping.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
         keeping.Close();
         WaitForUi( () => !keeping.IsVisible );

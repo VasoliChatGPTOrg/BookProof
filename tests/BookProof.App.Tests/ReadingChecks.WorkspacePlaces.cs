@@ -170,6 +170,7 @@ public sealed partial class ReadingChecks
             Assert.Equal( second, state.ActivePath );
             ShowChapter( studio, first );
         }
+        SaveCapture( studio, "win19-727-restored-split-views.png" );
         CloseFollowingBook( studio );
     }
 
@@ -204,6 +205,7 @@ public sealed partial class ReadingChecks
         SelectBookTab( studio, BookSide.Revision );
         Assert.Equal( broken, studio.Views[ BookSide.Revision ].Editors[ path ].Text );
         Assert.Equal( valid, buffer.ValidPreview );
+        SaveCapture( studio, "win19-732-invalid-draft-preview.png" );
         Execute( studio, "undo" );
         Settle( studio );
         Assert.Equal( valid, buffer.Draft );

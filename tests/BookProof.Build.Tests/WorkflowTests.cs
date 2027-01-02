@@ -283,6 +283,11 @@ public sealed partial class WorkflowTests
                 Assert.Equal( "windows", Field( part, "os" ) );
                 Assert.Equal( "1", Field( part, "shard" ) );
                 Assert.Equal( "Category=WindowsAcceptance", Field( part, "checks" ) );
+                Assert.Equal( "${{ github.workspace }}/artifacts/windows-captures", Field( job[ "env" ], "BOOKPROOF_CAPTURE_DIR" ) );
+                var pictures = Assert.Single( Steps( job ), step => Field( step, "name" ) == "Retain Windows interaction evidence" );
+                Assert.Equal( "${{ !cancelled() && matrix.os == 'windows' }}", Field( pictures, "if" ) );
+                Assert.Equal( "artifacts/windows-captures/win19-*.png", Field( pictures[ "with" ], "path" ) );
+                Assert.Equal( "error", Field( pictures[ "with" ], "if-no-files-found" ) );
                 continue;
             }
             var numbers = Enumerable.Range( 1, parts.Count ).Select( i => i.ToString( CultureInfo.InvariantCulture ) );

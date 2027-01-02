@@ -33,6 +33,7 @@ public sealed partial class NavigationChecks
             Assert.Contains( path, Assert.IsType<string>( row.Header ), StringComparison.Ordinal );
             Assert.True( studio.BookTabs.IsVisible );
             Assert.Equal( BookSide.Revision, Assert.IsType<TabItem>( studio.BookTabs.SelectedItem ).Tag );
+            SaveCapture( studio, $"win19-728-file-{Path.GetFileNameWithoutExtension( path )}.png" );
         }
         Assert.True( Preserved( studio.Session.Project.After!, original ) );
     }
@@ -110,6 +111,7 @@ public sealed partial class NavigationChecks
         Assert.True( studio.Session.ChangeVersion == version && studio.Session.Project.After!.Resources.ContainsKey( "chapter-two.xhtml" )
             && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.FileOperationFailed, ErrorText.Format( EpubNavigationErrors.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
             "A linked file was removed: " + studio.GlobalStatus.Text );
+        SaveCapture( studio, "win19-755-linked-file-refusal.png" );
 
         // #755. The spine move changes reading order independently of the navigation label and its anchored backlink.
         Select( "chapter-two.xhtml" );
@@ -137,6 +139,7 @@ public sealed partial class NavigationChecks
         var backlink = Assert.Single( BookReferences.Read( reopened ).All, link => link.Target == "chapter-two.xhtml" );
         Assert.Equal( "target-heading", backlink.ElementId );
         Assert.Null( backlink.Broken );
+        SaveCapture( studio, "win19-755-moved-chapter.png" );
 
         Select( "chapter-two.xhtml" );
         studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
@@ -201,6 +204,7 @@ public sealed partial class NavigationChecks
         var draft = studio.Session.Open( BookSide.Revision, "appendix.xhtml" );
         WaitForUi( () => draft.Draft.Contains( "<p>Први пасус</p>", StringComparison.Ordinal ) );
         Assert.Contains( "<h1>Appendix</h1>", draft.Draft, StringComparison.Ordinal );
+        SaveCapture( studio, "win19-734-new-chapter.png" );
         Execute( studio, "mode-edit" );
         Assert.True( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "appendix.xhtml" } && studio.State.ResourceFor( BookSide.Revision, revision ) == "appendix.xhtml",
             "Returning to the Revision in Edit mode lost the added document: " + studio.State.ActivePath );

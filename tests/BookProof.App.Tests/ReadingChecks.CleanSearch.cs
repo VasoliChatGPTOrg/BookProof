@@ -44,6 +44,10 @@ public sealed partial class ReadingChecks
         Assert.Equal( 0, scope.SelectedIndex );
         Assert.True( matchCase.IsChecked );
         Assert.Equal( matches, results.ItemCount );
+        if ( !restorePanelsEarly )
+        {
+            SaveCapture( studio, "win19-750-restored-find.png" );
+        }
         CloseFollowingBook( studio );
     }
 

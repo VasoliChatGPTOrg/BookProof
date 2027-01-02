@@ -34,11 +34,13 @@ public sealed partial class ShellChecks
         Execute( studio, "bold" );
         var expected = before.Replace( paragraph, "<p><b>Manual</b> changes stay local.</p>", StringComparison.Ordinal );
         Assert.Equal( expected, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft );
+        SaveCapture( studio, "win19-761-manual-formatting.png" );
 
         var ( activity, closing ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
         Assert.True( Find<CheckBox>( activity, "AssistantHideBook" ).IsChecked );
         var empty = ControlsText.Format( ShellText.AssistantActivitySummary, 0, 0 );
         Assert.Contains( activity.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == empty );
+        SaveCapture( activity, "win19-761-hidden-book-activity.png" );
         activity.Close();
         Pump( closing );
         Assert.Equal( pending, studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft );

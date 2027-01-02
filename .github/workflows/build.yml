@@ -1615,11 +1615,21 @@ jobs:
           name: gui-tests-${{ matrix.os }}-${{ matrix.shard }}
           path: artifacts/gui-tests/*.trx
           if-no-files-found: error
+      - name: Retain Windows interaction evidence
+        if: ${{ !cancelled() && matrix.os == 'windows' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-workspace-evidence
+          path: artifacts/windows-captures/win19-*.png
+          if-no-files-found: error
+          retention-days: 7
 
   # #764. Exercise the Windows workflows alongside both complete suites.
   # The packaged executable is checked separately by the native desktop driver.
   gui-windows:
     name: GUI tests (Windows ${{ matrix.shard }})
+    env:
+      BOOKPROOF_CAPTURE_DIR: ${{ github.workspace }}/artifacts/windows-captures
     needs: [prepare, prebuild-quality]
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
     runs-on: windows-latest

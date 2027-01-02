@@ -29,6 +29,7 @@ public sealed partial class ReadingChecks
         Execute( studio, "pages" );
         Assert.Equal( DocumentFlow.Pages, studio.State.Flow );
         CheckPassage();
+        SaveCapture( studio, "win19-750-two-column-reflow.png" );
         Execute( studio, "continuous" );
         Assert.Equal( DocumentFlow.Continuous, studio.State.Flow );
         CheckPassage();

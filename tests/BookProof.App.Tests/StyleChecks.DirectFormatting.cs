@@ -61,6 +61,7 @@ public sealed partial class StyleChecks
         Assert.Equal( "12px", local[ CssProperties.MarginTop ] );
         Assert.Equal( "right", layer.PropertiesFor( Classes( "b" ) )[ CssProperties.TextAlign ] );
         Assert.Equal( "justify", ParagraphValue( studio, "Alignment" ) );
+        SaveCapture( studio, "win19-752-inherited-alignment.png" );
         Assert.True( shared.SequenceEqual( revision.Resources[ named ] ) );
         Assert.True( Preserved( studio.Session.Project.Before!, preserved ) );
         UndoSingleStyleChange( studio, chapter.Path, source );

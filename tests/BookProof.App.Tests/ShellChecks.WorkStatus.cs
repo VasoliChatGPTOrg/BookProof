@@ -47,6 +47,7 @@ public sealed partial class ShellChecks
             Assert.Contains( UiText.ValidationCanceled, studio.GlobalStatus.Text!, StringComparison.Ordinal );
         } );
         Assert.Equal( BookSide.Original, studio.State.ActiveSide );
+        SaveCapture( studio, stop ? "win19-749-validation-canceled.png" : "win19-749-validation-complete.png" );
 
         if ( !stop )
         {

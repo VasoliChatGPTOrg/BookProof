@@ -46,6 +46,7 @@ public sealed partial class EditingChecks
         var reopened = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "[2]", 1, "view-split" );
         Assert.Contains( "[2]", reopened.Text, StringComparison.Ordinal );
         Assert.DoesNotContain( "[1]", reopened.Text, StringComparison.Ordinal );
+        SaveCapture( studio, "win19-753-reopened-shared-note.png" );
         Execute( studio, "undo" );
         Assert.True( Preserved( studio.Session.Project.After!, edited ) );
         Assert.Contains( "[1]", studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text, StringComparison.Ordinal );

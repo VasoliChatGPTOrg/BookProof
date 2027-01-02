@@ -277,6 +277,7 @@ public sealed partial class ShellChecks
             SettlePrintPreview( studio );
             if ( report is null )
             {
+                SaveCapture( studio, $"win19-745-{name}.png" );
                 CheckDensityControls( studio, zoom );
             }
             else

@@ -213,6 +213,7 @@ public sealed partial class ProofingChecks
         SelectDesignText( studio, "a", prefix.Length, prefix.Length + word.Length );
         Execute( studio, DictionaryPopupCommand.CommandId );
         Assert.Equal( word, ShownWord( studio ) );
+        SaveCapture( studio, "win19-751-selected-word-dictionary.png" );
         Pump( ShownDictionary( studio )!.PressAsync( "Note" ) );
         ReadingChecks.InkProbe ink = new( studio );
         Execute( studio, "ink-pen" );
@@ -236,6 +237,7 @@ public sealed partial class ProofingChecks
         Execute( studio, "view-design", "workspace-reading" );
         CheckMarks();
         CheckTwoChapterSources( studio, source, pending );
+        SaveCapture( studio, "win19-751-reopened-note-and-ink.png" );
         studio.CloseTestSession();
         return;
 

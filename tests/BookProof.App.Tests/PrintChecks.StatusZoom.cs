@@ -27,6 +27,7 @@ public sealed partial class PrintChecks
         SettlePrintPreview( studio );
         Assert.Equal( PrintPreviewZoom.Custom, preview.View.Zoom );
         Assert.Equal( 175m, preview.ShownPercent );
+        SaveCapture( studio, "win19-745-print-zoom.png" );
         Assert.Equal( 1.25, studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom );
         Assert.Equal( pdfZoom, studio.State.PdfView.Zoom );
 

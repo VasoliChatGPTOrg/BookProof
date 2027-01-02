@@ -12,16 +12,19 @@ public sealed partial class ShellChecks
         Execute( studio, "workspace-edit", "layout-source", "maximize-editor" );
         Assert.True( studio.EditorMaximized );
         Assert.Equal( EditingArrangement.SourceEditing, studio.State.EditingArrangement );
+        SaveCapture( studio, "win19-762-maximized-source.png" );
 
         Execute( studio, "layout-reset" );
         Assert.False( studio.EditorMaximized );
         Assert.Equal( EditingArrangement.Editing, studio.State.EditingArrangement );
         Assert.False( studio.State.InspectorHidden );
         Assert.True( studio.Body.ColumnDefinitions[ 4 ].Width.Value > 0 );
+        SaveCapture( studio, "win19-762-restored-edit-panels.png" );
 
         Execute( studio, "workspace-reading", "layout-reset" );
         Assert.Equal( WorkspaceKind.Reading, studio.State.ActiveWorkspace );
         Assert.Equal( EditingArrangement.Reading, studio.State.EditingArrangement );
+        SaveCapture( studio, "win19-762-restored-reading.png" );
         Assert.True( booksPreserved() );
         studio.CloseTestSession();
     }

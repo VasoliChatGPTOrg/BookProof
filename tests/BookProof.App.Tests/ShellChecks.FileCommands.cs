@@ -132,6 +132,7 @@ public sealed partial class ShellChecks
         var copied = File.ReadAllBytes( destination );
         Assert.Equal( copy, session.Dirty );
         Assert.Equal( copy, buffer.Modified );
+        SaveCapture( studio, copy ? "win19-744-save-copy.png" : "win19-744-save-as.png" );
         if ( copy )
         {
             Assert.Equal( recent, studio.RecentFiles.Read() );
@@ -313,6 +314,7 @@ public sealed partial class ShellChecks
             Assert.Equal( draft, buffer.Draft );
             Assert.Equal( recent, studio.RecentFiles.Read() );
         }
+        SaveCapture( studio, command == "save-project-copy" ? "win19-744-protected-destination.png" : "win19-733-protected-destination.png" );
         studio.CloseTestSession();
     }
 
@@ -339,6 +341,7 @@ public sealed partial class ShellChecks
         Assert.Equal( "Izmena & ispravka", emphasis.Value );
         Assert.DoesNotContain( "First chapter correction", root.Value, StringComparison.Ordinal );
         Assert.True( first.Modified && second.Modified && Preserved( revision, committed ) );
+        SaveCapture( studio, "win19-733-selected-chapter-export.png" );
 
         var project = Path.Combine( TempDirectory, "both.bookproof" );
         studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( project );
@@ -359,6 +362,7 @@ public sealed partial class ShellChecks
         Assert.Contains( "First chapter correction", book.GetDocumentSource( first.Path ), StringComparison.Ordinal );
         Assert.Equal( emphasis.Value, XDocument.Parse( book.GetDocumentSource( second.Path ) ).Descendants( xhtml + HtmlTags.Emphasis ).Single().Value );
         Assert.True( Preserved( reopened.Session.Project.Before!, original ) );
+        SaveCapture( reopened, "win19-733-reopened-project.png" );
         reopened.CloseTestSession();
     }
 
@@ -378,6 +382,7 @@ public sealed partial class ShellChecks
         Execute( studio, "export-xhtml" );
         Assert.Contains( "Later edit", studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft, StringComparison.Ordinal );
         Assert.False( File.Exists( destination ) );
+        SaveCapture( studio, "win19-733-stale-destination.png" );
         studio.CloseTestSession();
     }
 
@@ -401,6 +406,7 @@ public sealed partial class ShellChecks
         Assert.NotEqual( before, studio.GlobalStatus.Text );
         Assert.True( Directory.Exists( denied ) );
         Assert.Empty( Directory.EnumerateFileSystemEntries( denied ) );
+        SaveCapture( studio, "win19-733-export-denied.png" );
         Assert.True( buffer.Modified && buffer.CanUndo );
         Assert.Equal( draft, buffer.Draft );
         Execute( studio, "export-xhtml" );

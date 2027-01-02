@@ -521,6 +521,7 @@ public sealed partial class PreparationChecks
         var diff = Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ).Text;
         Assert.Contains( "Gamma two", diff, StringComparison.Ordinal );
         Assert.DoesNotContain( "Gamma one", diff, StringComparison.Ordinal );
+        SaveCapture( studio, "win19-760-scoped-automation-preview.png" );
         Execute( studio, "automation-apply" );
         Settle( studio );
         var result = studio.Session.Project.After!;
