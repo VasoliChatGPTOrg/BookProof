@@ -137,7 +137,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             var group = state.EffectiveSyncGroup & host.Visible;
             var resource = leader == SyncPanes.Pdf ? null : state.ResourceFor( side, session.BookFor( side )! );
             var reading = leader != SyncPanes.Pdf && _reading.GetValueOrDefault( side );
-            var ( path, location, fraction ) = DocumentPosition.Resolve( state, side, resource, reading );
+            var ( path, location, _ ) = DocumentPosition.Resolve( state, side, resource, reading );
             if ( leader != SyncPanes.Pdf && location is null )
             {
                 host.Report( SynchronizationText.NoSemanticLocationInTheActiveDocumentSelectText, manual );
@@ -152,8 +152,9 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || !ReferenceEquals( session, host.Session ) || host.ActiveSyncPane != leader || group != ( state.EffectiveSyncGroup & host.Visible ) )
                 return;
-            var plan = SyncPlanner.Plan( map, leader, group, location, session.Project.PdfPage, session.Project.PageMapping, host.PageCount );
-            var outcome = await plan.ApplyAsync( host.Followers, fraction, reading, ct );
+            var viewport = reading && path is not null ? state.ViewFor( side, path ).Reading : null;
+            var plan = SyncPlanner.Plan( map, leader, group, location, viewport, session.Project.PdfPage, session.Project.PageMapping, host.PageCount );
+            var outcome = await plan.ApplyAsync( host.Followers, viewport, ct );
             if ( outcome is not null && operation.IsCurrent && ReferenceEquals( session, host.Session ) )
             {
                 host.Report( outcome, manual );

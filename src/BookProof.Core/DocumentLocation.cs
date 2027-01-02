@@ -44,4 +44,11 @@ public sealed record ReadingPosition( DocumentLocation Location, double Fraction
     /// </summary>
     [ JsonIgnore( Condition = JsonIgnoreCondition.WhenWritingDefault ) ]
     public bool OffBand { get; init; }
+
+    /// <summary>
+    /// The share of the empty space before the block that a viewport still shows above it, when it begins there (#738). A linked pane keeps it. The place of a saved
+    /// project begins with its text.
+    /// </summary>
+    [ JsonIgnore ]
+    public double SpaceLeft { get; init; }
 }

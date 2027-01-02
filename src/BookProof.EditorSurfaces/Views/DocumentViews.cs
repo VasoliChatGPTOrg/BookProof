@@ -21,6 +21,9 @@ public sealed class DocumentViews
 
     public IEnumerable<DocumentFlowPanel> DesignFlows => _panes.Values.Select( pane => pane.DesignFlow ).OfType<DocumentFlowPanel>();
 
+    /// <summary>Whether uniform typography has given the two texts the same rows, so equal heights show the same place of both.</summary>
+    public bool SameRows => _panes.Values.All( pane => pane.DesignFlow is { ComparisonAlignment.Level: true } );
+
     public IEnumerable<TextEditor> Editors => _panes.Values.SelectMany( pane => pane.Editors.Values );
 
     public IEnumerable<( ( BookSide Side, string Path, int Index ) Key, Control Value )> Blocks =>
@@ -231,8 +234,8 @@ public sealed class BookPaneViews
     public Control? ScrollDesignBlock( string path, int index, double fraction, bool offBand = true ) =>
         _currentDesign.GetValueOrDefault( path )?.ScrollDesignBlock( DesignScroll, index, fraction, offBand );
 
-    public double? DesignBlockOffset( string path, int index, double fraction ) =>
-        _currentDesign.GetValueOrDefault( path )?.DesignBlockOffset( DesignScroll, index, fraction );
+    public double? DesignBlockOffset( string path, int index, double fraction, double spaceLeft = 0 ) =>
+        _currentDesign.GetValueOrDefault( path )?.DesignBlockOffset( DesignScroll, index, fraction, spaceLeft, DesignBlocks.Select( block => block.Value ) );
 
     public void ReleaseDesign( RenderedDesignDocument document )
     {

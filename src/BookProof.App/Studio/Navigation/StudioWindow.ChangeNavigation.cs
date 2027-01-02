@@ -48,8 +48,15 @@ public sealed partial class StudioWindow
 
         public string? Unavailable( DocumentLocation location ) => Window.SyncAdapter.Books.Unavailable( location );
 
-        public void Position( DocumentLocation location, CancellationToken glides ) =>
-            _ = Window.SyncAdapter.Books.PositionSynchronizedBook( Session.Open( location.Side, location.Path ), location, 0, true, glides );
+        public void Position( DocumentLocation location, DocumentLocation? row, CancellationToken glides ) =>
+            _ = Window.SyncAdapter.Books.PositionSynchronizedBook( Session.Open( location.Side, location.Path ),
+                location,
+                new()
+                {
+                    Row = row is { BlockIndex: { } block } ? () => Window.Views[ row.Side ].DesignBlockOffset( row.Path, block, 0 ) : null
+                },
+                true,
+                glides );
 
         public void SelectionChanged( DocumentLocation location )
         {

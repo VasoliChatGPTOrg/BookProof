@@ -17,8 +17,12 @@ public static class SyncPlanner
 {
     public static SyncPanes PaneFor( BookSide side ) => side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
 
-    /// <summary>Plans a synchronization from a book <paramref name="location"/>, or from the shown PDF page when the PDF leads.</summary>
-    public static SyncPlan Plan( NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location, int shownPdfPage, PageMapping mapping, int pdfPageCount )
+    /// <summary>
+    /// Plans a synchronization from a book <paramref name="location"/>, or from the shown PDF page when the PDF leads. A reader who scrolls
+    /// gives the <paramref name="reading"/> place of the viewport; a caret has none.
+    /// </summary>
+    public static SyncPlan Plan( NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location, ReadingPosition? reading, int shownPdfPage, PageMapping mapping,
+        int pdfPageCount )
     {
         var targets = new List<NavigationTarget>();
         var messages = new List<SyncNotice>();
@@ -30,7 +34,7 @@ public static class SyncPlanner
                 continue;
             var target = leader == SyncPanes.Pdf
                 ? ( pdfMarker is null ? null : map.FromPrintedPage( pdfMarker, side ) ) ?? map.FromPdfPage( shownPdfPage, side )
-                : map.Map( location!, side );
+                : reading is not null ? map.MapReading( reading, side ) : map.Map( location!, side );
             if ( target is null )
             {
                 messages.Add( side == BookSide.Original ? SyncNotice.NoOriginalAnchor : SyncNotice.NoRevisionAnchor );

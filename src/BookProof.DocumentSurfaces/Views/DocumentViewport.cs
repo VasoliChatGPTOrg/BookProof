@@ -80,7 +80,9 @@ public static class DocumentViewport
             return false;
         view.Reading = reading;
         state.ReadingResources[ side ] = path;
-        return !sameResource || previous is null || previous.Location != reading.Location || Math.Abs( previous.Fraction - reading.Fraction ) >= UnmovedFraction;
+        return !sameResource || previous is null || previous.Location != reading.Location || Moved( previous.Fraction, reading.Fraction ) || Moved( previous.SpaceLeft, reading.SpaceLeft );
+
+        static bool Moved( double from, double to ) => Math.Abs( from - to ) >= UnmovedFraction;
     }
 
     /// <summary>Remember another chapter only in continuous reading, and only while that chapter still belongs to the book.</summary>

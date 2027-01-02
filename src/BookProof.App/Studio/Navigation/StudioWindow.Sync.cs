@@ -116,8 +116,8 @@ public sealed partial class StudioWindow
 
         public ISyncFollowers Followers => this;
 
-        public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct ) =>
-            Books.Apply( targets, fraction, reading, messages, ct );
+        public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, ReadingPosition? reading, List<string> messages, CancellationToken ct ) =>
+            Books.Apply( targets, reading, messages, ct );
 
         public Task MovePdfAsync( int page, bool smooth, CancellationToken ct ) => smooth && Window.PdfPages.Continuous is { } continuous
             ? Window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct )

@@ -2,7 +2,14 @@ using AngleSharp.Dom;
 
 namespace Vipl.BookProof.DocumentNavigation;
 
-public sealed record NavigationTarget( DocumentLocation Location, bool Approximate );
+public sealed record NavigationTarget( DocumentLocation Location, bool Approximate )
+{
+    /// <summary>The share of the block above the viewport when it is not the leader's. The location then names the first text in the viewport.</summary>
+    public double? Share { get; init; }
+
+    /// <summary>What a viewport that begins in the empty space before the block still shows of it.</summary>
+    public double SpaceLeft { get; init; }
+}
 
 public sealed record NavigationRange( DocumentLocation Start, DocumentLocation End, bool Truncated );
 
@@ -321,60 +328,30 @@ public sealed partial class NavigationMap : IDisposable
         return target == BookSide.Original || original is null ? original : Map( original.Location, target );
     }
 
+    /// <summary>
+    /// The place of a text offset in the other text. Between matched words it is the nearer one of them, but a place inside a replaced passage
+    /// falls into its replacement (#737).
+    /// </summary>
     public static ( int Offset, bool Approximate )? MapOffset( Comparison comparison, BookSide from, int offset )
     {
-        var source = from == BookSide.Original ? comparison.Before : comparison.After;
-        var target = from == BookSide.Original ? comparison.After : comparison.Before;
-        var tokens = source.Tokens;
-        if ( tokens.Count == 0 || target.Tokens.Count == 0 || comparison.Matches.Count == 0 )
+        ComparedSide side = new( comparison, from );
+        var ( words, others ) = ( side.Own.Tokens, side.Other.Tokens );
+        if ( words.Count == 0 || others.Count == 0 || comparison.Matches.Count == 0 )
             return null;
-        var lo = 0;
-        var hi = tokens.Count;
-        while ( lo < hi )
+        var word = Math.Max( 0, side.WordAt( offset ) );
+        var ( before, after ) = side.Around( word );
+        if ( before is { } match && match.Own == word )
         {
-            var mid = ( lo + hi ) / 2;
-            if ( tokens[ mid ].Start <= offset )
-            {
-                lo = mid + 1;
-            }
-            else
-            {
-                hi = mid;
-            }
+            var ( token, mapped ) = ( words[ word ], others[ match.Other ] );
+            return ( mapped.Start + Math.Clamp( offset - token.Start, 0, mapped.Length ), token.Value != mapped.Value || offset > token.End );
         }
-        var tokenIndex = Math.Max( 0, lo - 1 );
-        var runs = comparison.Matches;
-        lo = 0;
-        hi = runs.Count;
-        while ( lo < hi )
-        {
-            var mid = ( lo + hi ) / 2;
-            if ( Start( runs[ mid ] ) <= tokenIndex )
-            {
-                lo = mid + 1;
-            }
-            else
-            {
-                hi = mid;
-            }
-        }
-        var previous = lo - 1;
-        if ( previous >= 0 && tokenIndex < Start( runs[ previous ] ) + runs[ previous ].Count )
-        {
-            var token = tokens[ tokenIndex ];
-            var mapped = target.Tokens[ TargetStart( runs[ previous ] ) + tokenIndex - Start( runs[ previous ] ) ];
-            var same = token.Value == mapped.Value;
-            return ( mapped.Start + Math.Clamp( offset - token.Start, 0, mapped.Length ), !same || offset > token.End );
-        }
-        var before = previous >= 0 ? runs[ previous ] : null;
-        var after = lo < runs.Count ? runs[ lo ] : null;
-        var beforeToken = before is null ? null : tokens[ Start( before ) + before.Count - 1 ];
-        var afterToken = after is null ? null : tokens[ Start( after ) ];
-        if ( beforeToken is not null && ( afterToken is null || offset - beforeToken.End <= afterToken.Start - offset ) )
-            return ( target.Tokens[ TargetStart( before! ) + before!.Count - 1 ].End, true );
-        return after is null ? null : ( target.Tokens[ TargetStart( after ) ].Start, true );
-        int Start( TokenMatchRun run ) => from == BookSide.Original ? run.BeforeIndex : run.AfterIndex;
-        int TargetStart( TokenMatchRun run ) => from == BookSide.Original ? run.AfterIndex : run.BeforeIndex;
+
+        var replaced = ( after?.Other ?? others.Count ) - ( before?.Other ?? - 1 ) > 1;
+        if ( replaced )
+            return ( ( int ) side.Spread( offset ), true );
+        if ( before is { } earlier && ( after is null || offset - words[ earlier.Own ].End <= words[ after.Value.Own ].Start - offset ) )
+            return ( others[ earlier.Other ].End, true );
+        return after is { } later ? ( others[ later.Other ].Start, true ) : null;
     }
 
     public void Dispose()

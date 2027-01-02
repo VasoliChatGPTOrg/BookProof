@@ -1,3 +1,4 @@
+using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Synchronization.Localization;
 
@@ -8,7 +9,7 @@ public interface ISyncFollowers
 {
     EditingSession Session { get; }
 
-    List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct );
+    List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, ReadingPosition? reading, List<string> messages, CancellationToken ct );
 
     Task MovePdfAsync( int page, bool smooth, CancellationToken ct );
 }
@@ -16,13 +17,16 @@ public interface ISyncFollowers
 /// <summary>The positions a synchronization moves other sources to, the PDF page it shows and why any member stays put.</summary>
 public sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? PdfPage, IReadOnlyList<SyncNotice> Messages )
 {
-    /// <summary>Start the followers together. Rebuilding a book pane can retire the session before the scan moves.</summary>
-    public async Task<string?> ApplyAsync( ISyncFollowers followers, double fraction, bool reading, CancellationToken ct )
+    /// <summary>
+    /// Start the followers together, from the leader's <paramref name="reading"/> place unless a caret leads. Rebuilding a book pane can retire the session before
+    /// the scan moves.
+    /// </summary>
+    public async Task<string?> ApplyAsync( ISyncFollowers followers, ReadingPosition? reading, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
         var session = followers.Session;
         var messages = Messages.Select( Describe ).ToList();
-        var motions = followers.MoveBooks( Targets, fraction, reading, messages, ct );
+        var motions = followers.MoveBooks( Targets, reading, messages, ct );
         ct.ThrowIfCancellationRequested();
         if ( ReferenceEquals( followers.Session, session ) && PdfPage is { } page && page != session.Project.PdfPage )
         {

@@ -14,6 +14,9 @@ public sealed class DesignAlignment( Action geometryChanged )
     private int[] _paired = [];
     private bool _enabled;
 
+    /// <summary>Whether the pane has the same rows as its counterpart, with empty ones beside text that only one of them has.</summary>
+    public bool Level => _enabled;
+
     private sealed record Anchor( int Index, SourceBuffer Buffer, int Revision );
 
     public void Register( int index, SourceBuffer buffer, int start, int length, string kind ) =>
@@ -102,6 +105,9 @@ public sealed class DesignAlignment( Action geometryChanged )
         flow.InvalidateMeasure();
         return true;
     }
+
+    /// <summary>The height of the empty rows before a flow item, which stand beside text that only the other pane has.</summary>
+    public double SpaceBefore( int index ) => _enabled ? _spaces.GetValueOrDefault( index ) : 0;
 
     public bool IsPaired( int index ) => Array.BinarySearch( _paired, index ) >= 0;
 

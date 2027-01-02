@@ -88,7 +88,8 @@ public sealed class SynchronizationSuite : BookFixtureSuite
     {
         FollowerView view = new();
         SyncPlan plan = new( [ new( new( BookSide.Original, "one.xhtml" ), false ) ], 3, [] );
-        var result = plan.ApplyAsync( view, 0.25, true, CancellationToken.None );
+        ReadingPosition reading = new( new( BookSide.Revision, "two.xhtml" ), 0.25 );
+        var result = plan.ApplyAsync( view, reading, CancellationToken.None );
         Assert.True( view.Session.Project.PdfPage == 3 && view.Moves is [ ( 3, true ) ] );
         Assert.True( view.BookPosition == ( "one.xhtml", 0.25, true ) );
         view.Scan.SetResult();
@@ -96,11 +97,11 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         view.Book.SetResult();
         // #649. The module owns what it reports; the view only shows it.
         Assert.Equal( SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors, await result );
-        Assert.Equal( SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors, await plan.ApplyAsync( view, 0.25, true, CancellationToken.None ) );
+        Assert.Equal( SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors, await plan.ApplyAsync( view, reading, CancellationToken.None ) );
         Assert.Single( view.Moves );
         view.Session.Workspace.SmoothSync = false;
         SyncPlan next = new( [], 4, [ SyncNotice.NoOriginalAnchor, SyncNotice.NoRevisionAnchor ] );
-        Assert.Equal( $"{SynchronizationText.SyncNoOriginalAnchor} · {SynchronizationText.SyncNoRevisionAnchor}", await next.ApplyAsync( view, 0, false, CancellationToken.None ) );
+        Assert.Equal( $"{SynchronizationText.SyncNoOriginalAnchor} · {SynchronizationText.SyncNoRevisionAnchor}", await next.ApplyAsync( view, null, CancellationToken.None ) );
         Assert.True( view.Moves is [ ( 3, true ), ( 4, false ) ] );
     }
 
@@ -114,11 +115,11 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         var original = rebuilt.Session;
         rebuilt.Book.SetResult();
         rebuilt.Scan.SetResult();
-        Assert.True( await plan.ApplyAsync( rebuilt, 0, false, CancellationToken.None ) is null );
+        Assert.True( await plan.ApplyAsync( rebuilt, null, CancellationToken.None ) is null );
         Assert.True( !ReferenceEquals( original, rebuilt.Session ) && original.Project.PdfPage == 1 );
         Assert.True( rebuilt.Session.Project.PdfPage == 1 && rebuilt.Moves.Count == 0 );
         FollowerView moving = new();
-        var result = plan.ApplyAsync( moving, 0, false, CancellationToken.None );
+        var result = plan.ApplyAsync( moving, null, CancellationToken.None );
         moving.Session = new();
         moving.Scan.SetResult();
         moving.Book.SetResult();
@@ -144,7 +145,7 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         return;
 
         SyncPlan Plan( SyncPanes leader, SyncPanes group, DocumentLocation? from, int shownPage = 1, int pages = 0 ) =>
-            SyncPlanner.Plan( map, leader, group, from, shownPage, new(), pages );
+            SyncPlanner.Plan( map, leader, group, from, null, shownPage, new(), pages );
     }
 
     // #656 and #523. A second consumer shares the build, while changed PDF text or an explicit retirement replaces it.
@@ -269,10 +270,10 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         var input = NavigationInput.Capture( book, [] );
         using var map = new NavigationMap( input, input );
         DocumentLocation leader = new( BookSide.Revision, "source.xhtml", "anchor" );
-        var all = SyncPlanner.Plan( map, SyncPanes.Revision, SyncPanes.All, leader, 1, new(), 2 );
+        var all = SyncPlanner.Plan( map, SyncPanes.Revision, SyncPanes.All, leader, null, 1, new(), 2 );
         Assert.True( all.Targets is [ { Location: { Side: BookSide.Original, Path: "source.xhtml" } } ] );
         Assert.True( all.PdfPage is null && all.Messages is [ SyncNotice.NoPdfMarker ] );
-        var pair = SyncPlanner.Plan( map, SyncPanes.Pdf, SyncPanes.Pdf | SyncPanes.Revision, null, 1, new(), 2 );
+        var pair = SyncPlanner.Plan( map, SyncPanes.Pdf, SyncPanes.Pdf | SyncPanes.Revision, null, null, 1, new(), 2 );
         Assert.True( pair.Targets.Count == 0 && pair.Messages is [ SyncNotice.NoRevisionAnchor ] );
     }
 
@@ -285,11 +286,11 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         internal List<( int Page, bool Smooth )> Moves { get; } = [];
         internal ( string Path, double Fraction, bool Reading )? BookPosition { get; private set; }
 
-        public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct )
+        public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, ReadingPosition? reading, List<string> messages, CancellationToken ct )
         {
             if ( targets is [ var target ] )
             {
-                BookPosition = ( target.Location.Path, fraction, reading );
+                BookPosition = ( target.Location.Path, reading?.Fraction ?? 0, reading is not null );
             }
 
             if ( replaceOnMove )

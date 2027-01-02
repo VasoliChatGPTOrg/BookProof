@@ -70,9 +70,11 @@ public sealed partial class DocumentFlowPanel
     {
         var place = _bands.Count > 0 ? ViewedPlace() : null;
         var ( holder, top ) = place is { } viewed ? ( Children[ viewed.Item + DecoratorCount ], TopOf( viewed ) ) : ( this, offset );
-        var target = blocks
+        var held = blocks
             .Where( entry => entry.Value.GetSelfAndVisualAncestors().Contains( holder ) )
-            .Select( entry => ( entry.Key, Control: entry.Value, Top: entry.Value.TranslatePoint( default, this )?.Y ?? 0 ) )
+            .Select( entry => ( entry.Key, Control: entry.Value, Top: TopOf( entry.Value ) ) )
+            .ToArray();
+        var target = held
             .Where( entry => entry.Top + entry.Control.Bounds.Height >= top )
             .OrderBy( entry => entry.Top ).FirstOrDefault();
         if ( target.Control is null )
@@ -85,9 +87,16 @@ public sealed partial class DocumentFlowPanel
         },
             Math.Clamp( ( top - target.Top ) / Math.Max( 1, target.Control.Bounds.Height ), 0, 1 ) )
         {
-            OffBand = place?.Below is not null
+            OffBand = place?.Below is not null,
+            SpaceLeft = place is null && target.Top > top ? Math.Clamp( ( target.Top - top ) / SpaceBefore( target.Top, held.Select( entry => entry.Control ) ), 0, 1 ) : 0
         };
     }
+
+    /// <summary>The height between a place and the end of the text before it, such as the rest of a sheet.</summary>
+    public double SpaceBefore( double top, IEnumerable<Control> blocks ) =>
+        top - blocks.Select( block => TopOf( block ) + block.Bounds.Height ).Where( end => end <= top ).DefaultIfEmpty().Max();
+
+    private double TopOf( Control block ) => block.TranslatePoint( default, this )?.Y ?? 0;
 
     /// <summary>
     /// The first flow item in reading order that the viewport shows, and how far into it the viewport starts.

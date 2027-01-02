@@ -62,7 +62,7 @@ public sealed partial class DocumentFlowPanel
                 {
                     DashStyle = new DashStyle( GapDashes, 0 )
                 }, position );
-                DrawGapSign( context, new( ink, normal ), position, gap.Gap.Side == BookSide.Original );
+                DrawGapSign( context, new( ink, normal ), position, gap.Gap.Side == BookSide.Original, EmptyRowsBefore( gap ) );
             }
         }
     }
@@ -72,12 +72,14 @@ public sealed partial class DocumentFlowPanel
     {
         if ( gap.Block.TranslatePoint( default, this ) is not { } origin )
             return null;
-        // Close to the passage it precedes, so a printed page break in the middle of the same space stays readable.
+        // Close to the passage it precedes, so a printed page break in the middle of the same space stays readable. Empty rows begin with it: beside a whole
+        // inserted page they can fill the screen (#738).
+        var rows = EmptyRowsBefore( gap );
         PrintedBreakPosition position = gap.Gap switch
         {
             { Passages: 0 } => WordGap(),
             { Follows: true } => new( origin.Y + gap.Block.Bounds.Height + _paragraphGap / 4, null, 0 ),
-            _ => new( origin.Y - _paragraphGap / 4, null, 0 )
+            _ => new( origin.Y + Math.Min( - _paragraphGap / 4, _paragraphGap / 2 - rows ), null, 0 )
         };
         return FlowItemOf( gap.Block ) is { } item ? InColumn( item, position ) : position;
 
@@ -92,6 +94,10 @@ public sealed partial class DocumentFlowPanel
             } : place;
         }
     }
+
+    /// <summary>The height of the empty rows that uniform typography puts before the passage after a gap.</summary>
+    private double EmptyRowsBefore( FlowComparisonGap gap ) =>
+        gap.Gap is { Passages: > 0, Follows: false } && ComparisonAlignment is { } alignment && FlowItemOf( gap.Block ) is { } item ? alignment.SpaceBefore( Children.IndexOf( item ) - DecoratorCount ) : 0;
 
     /// <summary>A wedge under the line that points between the two words, as a proofreader marks an omission.</summary>
     private void DrawWedge( DrawingContext context, Pen pen, PrintedBreakPosition position )
@@ -110,9 +116,9 @@ public sealed partial class DocumentFlowPanel
 
     /// <summary>
     /// Says whether the other text adds passages here or has those that this one lost. The sign stands in the margin, where a dash of the line
-    /// cannot be taken for a minus.
+    /// cannot be taken for a minus. A line goes down from it along the empty rows.
     /// </summary>
-    private void DrawGapSign( DrawingContext context, Pen pen, PrintedBreakPosition position, bool added )
+    private void DrawGapSign( DrawingContext context, Pen pen, PrintedBreakPosition position, bool added, double rows )
     {
         var radius = StudioLayout.Number( "ComparisonGap.SignSize", this ) / 2;
         var arm = radius / 2;
@@ -122,6 +128,15 @@ public sealed partial class DocumentFlowPanel
         if ( added )
         {
             context.DrawLine( pen, center - new Point( 0, arm ), center + new Point( 0, arm ) );
+        }
+
+        var end = position.Top + rows - _paragraphGap;
+        if ( end > center.Y + 2 * radius )
+        {
+            context.DrawLine( new Pen( pen.Brush, pen.Thickness )
+            {
+                DashStyle = new DashStyle( GapDashes, 0 )
+            }, center + new Point( 0, radius ), center.WithY( end ) );
         }
     }
 }

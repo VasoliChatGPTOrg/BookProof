@@ -25,7 +25,8 @@ public interface IChangeNavigationHost
 
     string? Unavailable( DocumentLocation location );
 
-    void Position( DocumentLocation location, CancellationToken glides );
+    /// <summary>Shows a location at the top of its pane, or the row of another one when both texts have the same rows.</summary>
+    void Position( DocumentLocation location, DocumentLocation? row, CancellationToken glides );
 
     void SelectionChanged( DocumentLocation location );
 
@@ -159,7 +160,9 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
             return ControlsText.Format( DocumentSurfacesText.ChangeNavigationNoAnchor, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision );
         if ( host.Unavailable( range.Start ) is { } unavailable )
             return unavailable;
-        host.Position( range.Start, glides );
+        // Beside a passage that only the other text has, this one has an empty row, and its next passage stands below it.
+        var beside = views.SameRows && comparison.GapOf( change )?.Side == side ? RangeOf( comparison, change, map, side == BookSide.Original ? BookSide.Revision : BookSide.Original ) : null;
+        host.Position( range.Start, beside?.Start, glides );
         SelectChangeRange( range, focusCode, focusDesign );
         return range.Truncated ? ControlsText.Format( DocumentSurfacesText.ChangeNavigationTruncated, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision ) : null;
     }

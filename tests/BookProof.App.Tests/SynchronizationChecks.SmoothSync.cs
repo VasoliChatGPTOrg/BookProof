@@ -15,11 +15,14 @@ public sealed partial class SynchronizationChecks
         return ( studio, studio.Views[ BookSide.Revision ].DesignScroll!, studio.Views[ BookSide.Original ].DesignScroll! );
     }
 
-    /// <summary>The follower offset that shows the block and share the follower's reading names.</summary>
+    /// <summary>
+    /// The follower offset that shows the block and share the follower's reading names. Since #738 ("Corresponding passages stay in view") a place also says how much of
+    /// the empty space before the block is shown, so a follower of a leader in the rest of a sheet no longer skips to the next passage.
+    /// </summary>
     private static double FollowerTarget( StudioWindow studio )
     {
         var reading = studio.State.ViewFor( BookSide.Original, studio.State.ReadingResources[ BookSide.Original ] ).Reading!;
-        return studio.Views[ BookSide.Original ].DesignBlockOffset( reading.Location.Path, reading.Location.BlockIndex!.Value, reading.Fraction )!.Value;
+        return studio.Views[ BookSide.Original ].DesignBlockOffset( reading.Location.Path, reading.Location.BlockIndex!.Value, reading.Fraction, reading.SpaceLeft )!.Value;
     }
 
     /// <summary>Whether the follower shows the position its reading names, within a pixel.</summary>
@@ -48,6 +51,9 @@ public sealed partial class SynchronizationChecks
             && steps.All( step => step <= follower.Viewport.Height * SyncScrollAnimator.MaximumStepViewportShare + 1 )
             && offsets.Zip( offsets.Skip( 1 ), ( from, to ) => Math.Sign( to - from ) ).Distinct().Count( sign => sign != 0 ) <= 1,
             $"The follower did not glide onto its target: {string.Join( ", ", offsets.Select( offset => offset.ToString( "0", CultureInfo.InvariantCulture ) ) )} → target {target:0}" );
+
+        // #738. Both panes show the same book at the same size, so the leader's anchor stands at the leader's own offset.
+        Assert.Equal( leader.Offset.Y, follower.Offset.Y, 1.0 );
 
         Execute( studio, "sync-smooth" );
         offsets.Clear();

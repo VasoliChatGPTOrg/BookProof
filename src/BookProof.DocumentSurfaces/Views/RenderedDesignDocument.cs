@@ -68,13 +68,16 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
         scroll is { Content: DocumentFlowPanel flow } && RealizeBlock( index ) is { } target && target.GetVisualAncestors().Contains( flow ) ? target : null;
 
     /// <summary>
-    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable range.
+    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable range. With space left the viewport
+    /// begins before the block, in the empty space after the <paramref name="blocks"/> of the pane that stand above it.
     /// </summary>
-    public double? DesignBlockOffset( ScrollViewer? scroll, int index, double fraction )
+    public double? DesignBlockOffset( ScrollViewer? scroll, int index, double fraction, double spaceLeft, IEnumerable<Control> blocks )
     {
         if ( ShownBlock( scroll, index ) is not { } target )
             return null;
-        var offset = ( target.TranslatePoint( default, ( Visual ) scroll!.Content! )?.Y ?? 0 ) + fraction * target.Bounds.Height;
+        var flow = ( DocumentFlowPanel ) scroll!.Content!;
+        var top = target.TranslatePoint( default, flow )?.Y ?? 0;
+        var offset = top + fraction * target.Bounds.Height - ( spaceLeft > 0 ? spaceLeft * flow.SpaceBefore( top, blocks ) : 0 );
         return Math.Clamp( offset, 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
     }
 

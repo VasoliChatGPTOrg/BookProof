@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
             {
                 using ( Window._restoringLocations.Enter() )
                 {
-                    _ = Window.SyncAdapter.Books.PositionSynchronizedBook( buffer, start, 0, true, CancellationToken.None );
+                    _ = Window.SyncAdapter.Books.PositionSynchronizedBook( buffer, start, default, true, CancellationToken.None );
                     var view = State.ViewFor( side, buffer.Path );
                     view.Selection = new( start, start with
                     {
