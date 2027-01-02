@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <LangVersion>15.0</LangVersion>
-    <AvaloniaVersion>12.2.1</AvaloniaVersion>
+    <AvaloniaVersion>12.2.2</AvaloniaVersion>
     <AvaloniaEditVersion>12.0.0</AvaloniaEditVersion>
     <!-- Use matching managed and native Skia and HarfBuzz packages for the renderer, SVG images and PDF pages.
          Avalonia's browser head, Svg.Skia 5 and PDFtoImage 5.4 depend on the SkiaSharp 4 stack; HarfBuzzSharp
@@ -27,7 +27,7 @@
     <PdfToImageVersion>5.4.0</PdfToImageVersion>
     <!-- The native PDFium builds behind PDFtoImage; every platform package must carry the same release. -->
     <PdfiumVersion>160.0.8193</PdfiumVersion>
-    <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
+    <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
     <!-- The compiler of the pinned SDK (11.0.101 carries Roslyn 5.12): the generators load into it and the generator
          tests compile with the same version, so neither may reference a newer one. -->
     <RoslynVersion>5.12.0</RoslynVersion>
