@@ -94,6 +94,7 @@ public sealed partial class ReviewProject
         reader.ValidateEntries();
         var json = await reader.ReadAsync( ManifestEntry ).ConfigureAwait( false ) ?? throw new InvalidDataException( ProjectsErrors.NotABookProofProject );
         var manifest = ParseManifest( json );
+        var missingOriginal = manifest.AfterName is not null && manifest.BeforeName is not null && archive.GetEntry( OriginalEntries.Content ) is null;
         var project = new ReviewProject
         {
             Options = manifest.Options,
@@ -105,14 +106,31 @@ public sealed partial class ReviewProject
             PdfName = manifest.PdfName,
             PdfPage = manifest.PdfPage,
             _additionalSettings = manifest.AdditionalSettings,
-            Before = await reader.ReadBookAsync( manifest.BeforeName, OriginalEntries, manifest.Version ).ConfigureAwait( false ),
+            Before = missingOriginal ? null : await reader.ReadBookAsync( manifest.BeforeName, OriginalEntries, manifest.Version ).ConfigureAwait( false ),
             After = await reader.ReadBookAsync( manifest.AfterName, RevisionEntries, manifest.Version ).ConfigureAwait( false ),
             PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( scan is null
                 ? await reader.ReadAsync( PdfEntry ).ConfigureAwait( false )
                 : await File.ReadAllBytesAsync( scan, cancellationToken ).ConfigureAwait( false ) )
         };
+        // #743. Only recover missing references alongside a readable revision. Warnings force Save As.
+        // Never use a name supplied by the archive as a local path or silently substitute a different source.
+        if ( missingOriginal )
+        {
+            project.LoadWarnings.Add( ErrorText.Format( ProjectsErrors.MissingBook, manifest.BeforeName! ) );
+        }
+        if ( project.PdfContent.IsDefault && manifest.PdfName is { } missingScan )
+        {
+            var warning = ErrorText.Format( ProjectsErrors.MissingBook, missingScan );
+            if ( project.After is null )
+            {
+                throw new InvalidDataException( warning );
+            }
+            project.LoadWarnings.Add( warning );
+            project.ReplacePdf( default, null, 1 );
+            project.ResetPdfAlignment();
+        }
         RestoreWorkspace( project, path, manifest.Workspace );
-        await reader.ReadAttachmentsAsync( project._additionalEntries ).ConfigureAwait( false );
+        await reader.ReadAttachmentsAsync( project._additionalEntries, missingOriginal ).ConfigureAwait( false );
         cancellationToken.ThrowIfCancellationRequested();
         return project;
     }
@@ -214,10 +232,13 @@ public sealed partial class ReviewProject
             return await DeclaredContent.ReadAsync( stream, entry.Length, name, cancellationToken ).ConfigureAwait( false );
         }
 
-        internal async Task ReadAttachmentsAsync( Dictionary<string, ImmutableArray<byte>> attachments )
+        internal async Task ReadAttachmentsAsync( Dictionary<string, ImmutableArray<byte>> attachments, bool missingOriginal )
         {
             foreach ( var entry in archive.Entries.Where( entry => !entry.FullName.EndsWith( '/' ) && !_consumed.Contains( entry.FullName ) ) )
             {
+                // An orphan resource must never be injected into a newly attached original.
+                if ( missingOriginal && entry.FullName.StartsWith( OriginalEntries.Assets, StringComparison.Ordinal ) )
+                    continue;
                 attachments.Add( entry.FullName, ImmutableCollectionsMarshal.AsImmutableArray( await ReadAsync( entry.FullName ).ConfigureAwait( false ) ) );
             }
         }

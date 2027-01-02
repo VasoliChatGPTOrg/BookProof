@@ -7,6 +7,65 @@ namespace Vipl.BookProof.Projects.Tests;
 
 public sealed partial class ProjectSuite
 {
+    // #743. A missing reference is recoverable only with an intact revision. Save a copy before the damaged input can be replaced.
+    [ Theory( DisplayName = "A missing original or scan can be reattached without overwriting the damaged project" ) ]
+    [ InlineData( "before.bin" ) ]
+    [ InlineData( "source.pdf" ) ]
+    [ InlineData( "after.bin" ) ]
+    public async Task MissingReference( string entry )
+    {
+        var token = TestContext.Current.CancellationToken;
+        var project = new ReviewProject
+        {
+            Before = await ChapterBook( ( "before.xhtml", "<p>Original</p>" ) ),
+            After = await ChapterBook( ( "after.xhtml", "<p>Revision</p>" ) ),
+            PdfName = "reference.pdf",
+            PdfContent = [ 1, 2, 3 ]
+        };
+        await WithTemporaryProjectAsync( async path =>
+        {
+            await project.SaveAsync( path, token );
+            var damaged = await RewriteProjectJson( path, _ =>
+            {
+            }, changeEntries: archive =>
+            {
+                archive.GetEntry( entry )!.Delete();
+                return Task.CompletedTask;
+            }, token: token );
+            if ( entry == "after.bin" )
+            {
+                await RejectedArchiveAsync( path );
+                return;
+            }
+
+            var restored = await ReviewProject.LoadAsync( path, token );
+            Assert.True( restored.RequiresCompatibilityCopy );
+            Assert.Contains( restored.LoadWarnings, warning => warning.Contains( entry == "before.bin" ? project.Before!.Name : project.PdfName!, StringComparison.Ordinal ) );
+            Assert.Equal( entry == "before.bin", restored.Before is null );
+            Assert.Equal( entry == "source.pdf", restored.PdfContent.IsDefault );
+            var session = new EditingSession( restored );
+            if ( restored.Before is null )
+            {
+                session.SetBook( BookSide.Original, project.Before! );
+            }
+            else
+            {
+                session.ReplacePdf( project.PdfContent, project.PdfName, 1, preserveAlignment: false );
+            }
+            await Assert.ThrowsAnyAsync<InvalidOperationException>( () => restored.SaveAsync( path, token ) );
+            await WithTemporaryProjectAsync( async copy =>
+            {
+                await restored.SaveAsync( copy, token );
+                var reopened = await LoadCompatibleProjectAsync( copy );
+                Assert.Equal( "after.xhtml", reopened.After!.Documents[ 0 ].Path );
+                Assert.Equal( "before.xhtml", reopened.Before!.Documents[ 0 ].Path );
+                Assert.Equal( project.PdfContent.ToArray(), reopened.PdfContent.ToArray() );
+                Assert.Equal( project.PdfName, reopened.PdfName );
+            } );
+            Assert.Equal( damaged, await File.ReadAllBytesAsync( path, token ) );
+        } );
+    }
+
     // Introduced by 2c3d0677 "Make project archive and PDF input operations cancellable" (no issue cited): a project
     // archive owns its source bytes and saves the captured version despite later replacement, and a cancelled save or
     // load leaves the file unchanged. Issue #512 (TD-65): the pre-cancelled token source is scoped to the calls that
