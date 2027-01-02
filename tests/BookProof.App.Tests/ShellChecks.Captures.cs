@@ -114,6 +114,12 @@ public sealed partial class ShellChecks
             SelectRibbonPage( studio, tab );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
+            // #675, run 3059. Resizing Compare publishes a reading that can still move the original pane by a pixel.
+            if ( tab == StudioRibbonTab.Compare )
+            {
+                SettleSynchronization( studio );
+                studio.UpdateLayout();
+            }
             SettlePrintPreview( studio );
             report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-" + theme + "-" + size.Name, "ribbon-tab", theme );
         }
