@@ -298,6 +298,11 @@ async function picture(name) {
   }
 }
 
+async function captureFrame(name) {
+  await picture(name);
+  return readFileSync(join(files, name + '.png'));
+}
+
 // #726 and #742. Capture the actual Windows package, including the flyout outside the main visual tree.
 // The GUI tests inspect the controls. Here Escape must leave the application in front without reactivating it.
 async function captureMenus(id, menus) {
@@ -400,6 +405,11 @@ async function main() {
   await closed(page);
   await hasKeyboard(main, 'The document returns to the workspace, which has the keyboard again');
 
+  if (system === windowsDesktop && args.includes('--demo')) {
+    await require('./native-book-switch.cjs')({search, ready, capture: captureFrame});
+    await hasKeyboard(main, 'Two book round trips return focus to the editor');
+  }
+
   const second = await openedBy(system.open, 'second open dialog');
   await wait(500);
   await system.answer(resolve(epub));
@@ -459,10 +469,7 @@ async function main() {
     await ready();
     await require('./native-workspaces.cjs')({
       search, ready, active: async () => (await settled(demo, window => window.active))?.active,
-      async capture(name) {
-        await picture(name);
-        return readFileSync(join(files, name + '.png'));
-      }
+      capture: captureFrame
     });
     await quit();
   }

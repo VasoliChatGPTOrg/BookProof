@@ -28,3 +28,21 @@ test('an unchanged workspace or an unexpected dialog fails the Windows evidence 
   await assert.rejects(captureWorkspaces(desktop), /repeats the capture/);
   await assert.rejects(captureWorkspaces({...desktop, active: () => false}), /focus/);
 });
+
+// #764. Compare exposes book tabs. The subsequent native replacement must still prompt about the unsaved project.
+test('the Windows draft crosses both book tabs twice before returning to Edit', async () => {
+  const switchBooks = require('../../../scripts/native-book-switch.cjs');
+  const events = [];
+  const desktop = {
+    search: command => events.push(command),
+    ready: () => events.push('ready'),
+    capture: name => {
+      assert.equal(events.at(-1), 'ready');
+      return Buffer.from(name);
+    }
+  };
+  await switchBooks(desktop);
+  const pair = ['previous-document-tab', 'ready', 'next-document-tab', 'ready'];
+  assert.deepEqual(events, ['workspace-compare', 'ready', ...pair, ...pair, 'workspace-edit', 'ready']);
+  await assert.rejects(switchBooks({...desktop, capture: () => Buffer.from('stuck')}), /did not change/);
+});
