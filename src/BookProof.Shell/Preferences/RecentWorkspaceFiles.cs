@@ -8,7 +8,7 @@ public enum RecentFileKind
     Project, Revision, Original, Pdf
 }
 
-public sealed record RecentWorkspaceFile( RecentFileKind Kind, string Path );
+public sealed record RecentWorkspaceFile( RecentFileKind Kind, string Path, bool Pinned = false );
 
 /// <summary>Local history of successful file operations. Display names never replace the paths or source roles used to reopen them.</summary>
 public sealed class RecentWorkspaceFiles( string settingsPath )
@@ -21,23 +21,58 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
 
     public void Remember( RecentFileKind kind, string path )
     {
-        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         try
         {
             var entry = new RecentWorkspaceFile( kind, Path.GetFullPath( path ) );
-            _store.Update( entries =>
-            [
-                .. entries.Where( item => item.Kind != kind || !item.Path.Equals( entry.Path, comparison ) )
-                    .Prepend( entry )
-                    .GroupBy( item => item.Kind == RecentFileKind.Project )
-                    .SelectMany( group => group.Take( MaximumPerList ) )
-            ] );
+            _store.TryUpdate( entries =>
+            {
+                var index = IndexOf( entries, entry );
+                if ( index >= 0 && entries[index].Pinned )
+                    return null;
+                return Ordered( entries.Where( ( _, position ) => position != index ).Prepend( entry ) );
+            } );
         }
         catch ( Exception error ) when ( PreferenceStore.IsUnavailable( error ) )
         {
-            // A read-only preferences directory does not change the outcome of a successful book open or save.
+            // A path that cannot be remembered does not change the outcome of a successful open or save.
         }
     }
+
+    private static int IndexOf( RecentWorkspaceFile[] entries, RecentWorkspaceFile entry )
+    {
+        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        return Array.FindIndex( entries, item => item.Kind == entry.Kind && item.Path.Equals( entry.Path, comparison ) );
+    }
+
+    // Pinned items keep their relative order and do not compete with the eight most recent opens.
+    private static RecentWorkspaceFile[] Ordered( IEnumerable<RecentWorkspaceFile> entries ) =>
+    [
+        .. entries.GroupBy( item => item.Kind == RecentFileKind.Project )
+            .SelectMany( group => group.Where( item => item.Pinned ).Concat( group.Where( item => !item.Pinned ).Take( MaximumPerList ) ) )
+    ];
+
+    public bool TogglePin( RecentWorkspaceFile entry ) => _store.TryUpdate( entries =>
+    {
+        var index = IndexOf( entries, entry );
+        if ( index < 0 || entries[index].Pinned != entry.Pinned )
+            return null;
+        var updated = entries[index] with { Pinned = !entry.Pinned };
+        return Ordered( entries.Where( ( _, position ) => position != index ).Prepend( updated ) );
+    } );
+
+    public bool Move( RecentWorkspaceFile entry, RecentWorkspaceFile neighbor ) => _store.TryUpdate( entries =>
+    {
+        var index = IndexOf( entries, entry );
+        var target = IndexOf( entries, neighbor );
+        if ( index < 0 || target < 0 || Math.Abs( index - target ) != 1 )
+            return null;
+        if ( entries[index].Pinned != entry.Pinned || entries[target].Pinned != entry.Pinned
+            || ( neighbor.Kind == RecentFileKind.Project ) != ( entry.Kind == RecentFileKind.Project ) )
+            return null;
+        var reordered = entries.ToArray();
+        ( reordered[index], reordered[target] ) = ( reordered[target], reordered[index] );
+        return reordered;
+    } );
 
     /// <summary>The stored entries that name a known role and a fully qualified path.</summary>
     private static RecentWorkspaceFile[] Reopenable( RecentWorkspaceFile[] entries ) =>

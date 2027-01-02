@@ -1086,4 +1086,13 @@
   <data name="AssistantNotAvailable" xml:space="preserve">
     <value>This version has no AI assistant. Nothing from your books is sent.</value>
   </data>
+  <data name="SearchRecentItems" xml:space="preserve">
+    <value>Search recent projects and files</value>
+  </data>
+  <data name="MoveRecentUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="MoveRecentDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
 </root>

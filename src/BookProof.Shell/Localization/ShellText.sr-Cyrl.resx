@@ -1087,4 +1087,13 @@
   <data name="AssistantNotAvailable" xml:space="preserve">
     <value>Ова верзија нема асистента вештачке интелигенције. Ништа из ваших књига се не шаље.</value>
   </data>
+  <data name="SearchRecentItems" xml:space="preserve">
+    <value>Претражи недавне пројекте и фајлове</value>
+  </data>
+  <data name="MoveRecentUp" xml:space="preserve">
+    <value>Помери нагоре</value>
+  </data>
+  <data name="MoveRecentDown" xml:space="preserve">
+    <value>Помери надоле</value>
+  </data>
 </root>

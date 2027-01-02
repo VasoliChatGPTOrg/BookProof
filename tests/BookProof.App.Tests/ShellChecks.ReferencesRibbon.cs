@@ -381,6 +381,17 @@ public sealed partial class ShellChecks
         Assert.True( rows.Select( AutomationProperties.GetName ).Intersect( [ Path.GetFullPath( project ), Path.GetFullPath( epub ) ] ).Count() == 2, "Recent rows do not name their whole paths" );
         Assert.True( rows.All( row => row.Bounds.Width <= recent.Bounds.Width + 1 && row.GetVisualDescendants().OfType<TextBlock>().All( label => label.Bounds.Right <= row.Bounds.Width + 1 ) ),
             "A long recent entry overflows its row" );
+
+        // #742. Search the stored path, including the extension omitted from the primary label, without changing history.
+        var search = Assert.Single( recent.Children.OfType<TextBox>() );
+        search.Text = Path.GetFileName( epub ).ToUpperInvariant();
+        Dispatcher.UIThread.RunJobs();
+        var match = Assert.Single( recent.Children.OfType<Button>() );
+        Assert.Equal( Path.GetFullPath( epub ), AutomationProperties.GetName( match ) );
+        Assert.NotNull( match.ContextMenu );
+        search.Text = "";
+        Dispatcher.UIThread.RunJobs();
+        Assert.Contains( recent.Children.OfType<Button>(), row => AutomationProperties.GetName( row ) == Path.GetFullPath( project ) );
     }
 
     [ AvaloniaFact( DisplayName = "View display options are check boxes that show and change the real document display state" ) ]

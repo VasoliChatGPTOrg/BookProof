@@ -64,6 +64,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         {
             Classes = { StudioClasses.ApplicationRecent }
         };
+        var showRecent = PrepareRecentList( recent );
         _applicationMenu.Opening += ( _, _ ) =>
         {
             foreach ( var action in actions.Children.OfType<Button>() )
@@ -73,10 +74,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                     action.IsEnabled = host.Enabled( id );
                 }
             }
-            recent.Children.Clear();
-            var entries = recentFiles.Read();
-            AddRecentSection( recent, ShellText.RecentProjects, entries.Where( item => item.Kind == RecentFileKind.Project ) );
-            AddRecentSection( recent, ShellText.RecentFiles, entries.Where( item => item.Kind != RecentFileKind.Project ) );
+            showRecent();
         };
         var columns = new Grid
         {
@@ -99,6 +97,42 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         owner.AddHandler( InputElement.KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel );
         Secondary = [ host.Icon( "redo", ShellText.Redo, "redo" ), host.Icon( "save", ShellText.SaveProject, "save" ) ];
         return Row( [ trigger, host.Icon( "undo", ShellText.Undo, "undo" ), .. Secondary ] );
+    }
+
+    private Action PrepareRecentList( StackPanel recent )
+    {
+        var search = new TextBox
+        {
+            PlaceholderText = ShellText.SearchRecentItems
+        };
+        Describe( search, ShellText.SearchRecentItems );
+        recent.Children.Add( search );
+        RecentWorkspaceFile[] entries = [];
+        search.TextChanged += ( _, _ ) => Refresh();
+        return () =>
+        {
+            search.Text = "";
+            Reload();
+        };
+
+        void Refresh()
+        {
+            while ( recent.Children.Count > 1 )
+            {
+                recent.Children.RemoveAt( recent.Children.Count - 1 );
+            }
+            var query = search.Text?.Trim() ?? "";
+            var filtered = query.Length > 0;
+            var matches = entries.Where( item => !filtered || item.Path.Contains( query, StringComparison.OrdinalIgnoreCase ) );
+            AddRecentSection( recent, ShellText.RecentProjects, matches.Where( item => item.Kind == RecentFileKind.Project ), !filtered, Reload );
+            AddRecentSection( recent, ShellText.RecentFiles, matches.Where( item => item.Kind != RecentFileKind.Project ), !filtered, Reload );
+        }
+
+        void Reload()
+        {
+            entries = recentFiles.Read();
+            Refresh();
+        }
     }
 
     private void OnKeyDown( object? sender, KeyEventArgs e )
@@ -135,7 +169,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         return button;
     }
 
-    private void AddRecentSection( Panel panel, string label, IEnumerable<RecentWorkspaceFile> entries )
+    private void AddRecentSection( Panel panel, string label, IEnumerable<RecentWorkspaceFile> entries, bool reorder, Action reload )
     {
         panel.Children.Add( Text( label, StudioClasses.ApplicationRecentTitle ) );
         var items = entries.ToArray();
@@ -143,8 +177,9 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         {
             panel.Children.Add( Text( ShellText.NoRecentFiles, StudioClasses.Muted ) );
         }
-        foreach ( var entry in items )
+        for ( var index = 0; index < items.Length; index++ )
         {
+            var entry = items[index];
             var project = entry.Kind == RecentFileKind.Project;
             var name = new StackPanel
             {
@@ -161,11 +196,12 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                     ColumnDefinitions = new( "Auto,*,Auto" ),
                     Children =
                     {
-                        Glyph( project ? "document" : "book" ), At( name, 0, 1 ), At( Glyph( "chevron-right" ), 0, 2 )
+                        Glyph( entry.Pinned ? "pin" : project ? "document" : "book" ), At( name, 0, 1 ), At( Glyph( "chevron-right" ), 0, 2 )
                     }
                 },
                 Classes = { StudioClasses.Command, StudioClasses.ApplicationRecentItem }
             };
+            button.ContextMenu = RecentOptions( items, index, reorder, reload );
             Describe( button, entry.Path );
             button.Click += ( _, _ ) =>
             {
@@ -173,6 +209,40 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                 host.Start( RecentCommand( entry ) );
             };
             panel.Children.Add( button );
+        }
+    }
+
+    private ContextMenu RecentOptions( RecentWorkspaceFile[] items, int index, bool reorder, Action reload )
+    {
+        var entry = items[index];
+        var menu = new ContextMenu();
+        var pin = new MenuItem
+        {
+            Header = entry.Pinned ? ShellText.Unpin : ShellText.Pin
+        };
+        pin.Click += ( _, _ ) =>
+        {
+            recentFiles.TogglePin( entry );
+            reload();
+        };
+        menu.Items.Add( pin );
+        AddMove( ShellText.MoveRecentUp, index - 1 );
+        AddMove( ShellText.MoveRecentDown, index + 1 );
+        return menu;
+
+        void AddMove( string title, int target )
+        {
+            var move = new MenuItem
+            {
+                Header = title,
+                IsEnabled = reorder && target >= 0 && target < items.Length && items[target].Pinned == entry.Pinned
+            };
+            move.Click += ( _, _ ) =>
+            {
+                recentFiles.Move( entry, items[target] );
+                reload();
+            };
+            menu.Items.Add( move );
         }
     }
 

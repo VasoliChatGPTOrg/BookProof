@@ -79,4 +79,49 @@ public sealed partial class ShellSuite
             folder.Delete( true );
         }
     }
+
+    // #742 (BP19-002, BP19-003). Old histories have no pin flag. Equal names and distinct source roles must survive a restart.
+    [ Fact( DisplayName = "Pinned books retain manual order across restarts and recent file eviction" ) ]
+    public void PreservesPinnedHistory()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            var settings = Path.Combine( folder.FullName, "recent-files.json" );
+            var first = new RecentWorkspaceFile( RecentFileKind.Revision, Path.Combine( folder.FullName, "one", "book.epub" ) );
+            var second = new RecentWorkspaceFile( RecentFileKind.Revision, Path.Combine( folder.FullName, "two", "book.epub" ) );
+            var original = first with { Kind = RecentFileKind.Original };
+            File.WriteAllText( settings, System.Text.Json.JsonSerializer.Serialize( new[] { new { first.Kind, first.Path } } ) );
+            var history = new RecentWorkspaceFiles( settings );
+            Assert.Equal( first, Assert.Single( history.Read() ) );
+            history.Remember( second.Kind, second.Path );
+            history.Remember( original.Kind, original.Path );
+            Assert.True( history.TogglePin( first ) );
+            Assert.False( history.TogglePin( first ) );
+            Assert.True( history.TogglePin( second ) );
+            var pinnedFirst = first with { Pinned = true };
+            var pinnedSecond = second with { Pinned = true };
+            Assert.Equal( [ pinnedSecond, pinnedFirst, original ], history.Read() );
+            Assert.False( history.Move( pinnedFirst, original ) );
+            Assert.True( history.Move( pinnedFirst, pinnedSecond ) );
+            history.Remember( second.Kind, second.Path );
+            for ( var index = 0; index < 10; index++ )
+            {
+                history.Remember( RecentFileKind.Pdf, Path.Combine( folder.FullName, $"scan-{index}.pdf" ) );
+            }
+
+            var reopened = new RecentWorkspaceFiles( settings );
+            var entries = reopened.Read();
+            Assert.Equal( [ pinnedFirst, pinnedSecond ], entries.Where( entry => entry.Pinned ) );
+            Assert.DoesNotContain( original, entries );
+            Assert.False( reopened.TogglePin( original ) );
+            Assert.True( reopened.TogglePin( pinnedFirst ) );
+            Assert.Equal( pinnedSecond, Assert.Single( reopened.Read(), entry => entry.Pinned ) );
+            Assert.Equal( first, reopened.Read()[1] );
+        }
+        finally
+        {
+            folder.Delete( true );
+        }
+    }
 }
