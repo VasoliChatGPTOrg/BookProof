@@ -1095,4 +1095,7 @@
   <data name="MoveRecentDown" xml:space="preserve">
     <value>Move down</value>
   </data>
+  <data name="LocateMissingFile" xml:space="preserve">
+    <value>Locate missing file {0}</value>
+  </data>
 </root>

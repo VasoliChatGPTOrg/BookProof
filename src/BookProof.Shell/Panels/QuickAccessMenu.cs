@@ -1,6 +1,5 @@
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Routing;
@@ -247,7 +246,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
     }
 
     /// <summary>Opens the menu at its button, and a recent file by the kind it was opened as.</summary>
-    public void Register( CommandRouter router, Func<string, Task> project, Func<string, Task> pdf, Func<BookSide, string, Task> book )
+    public void Register( CommandRouter router, Func<RecentWorkspaceFile, Task> open )
     {
         router.Register( Command, () => _applicationMenu.ShowAt( _trigger! ) );
         router.RegisterPrefix( "recent:",
@@ -256,14 +255,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             var entry = recentFiles.Read().FirstOrDefault( item => RecentCommand( item ) == id );
             if ( entry is null )
                 return;
-            await ( entry.Kind switch
-            {
-                RecentFileKind.Project => project( entry.Path ),
-                RecentFileKind.Pdf => pdf( entry.Path ),
-                RecentFileKind.Original => book( BookSide.Original, entry.Path ),
-                RecentFileKind.Revision => book( BookSide.Revision, entry.Path ),
-                _ => throw new ArgumentOutOfRangeException( nameof( id ) )
-            } );
+            await open( entry );
         } );
     }
 

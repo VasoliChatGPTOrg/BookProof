@@ -205,7 +205,7 @@ public sealed partial class StudioWindow
 
     private ProjectInputs<PdfSourceInfo> ProjectReader => field ??= new( new ProjectInputHost( this ), _fileWrites );
 
-    private sealed class ProjectInputHost( StudioWindow window ) : FeatureHost( window ), IProjectInputHost<PdfSourceInfo>
+    private sealed class ProjectInputHost( StudioWindow window, RecentWorkspaceFile? relocated = null ) : FeatureHost( window ), IProjectInputHost<PdfSourceInfo>
     {
         public void ScheduleClose( Func<bool> stillCurrent ) => Dispatcher.UIThread.Post( () =>
         {
@@ -236,13 +236,13 @@ public sealed partial class StudioWindow
 
         public void UpdateFileCommands() => Window.UpdateFileCommands();
 
-        public void Remember( RecentFileKind kind, string path ) => Window._runtime.RecentFiles.Remember( kind, path );
+        public void Remember( RecentFileKind kind, string path ) => Window._runtime.RecentFiles.Remember( kind, path, relocated );
 
         public void Status( string message ) => Window.GlobalStatus.Text = message;
     }
 
     internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
-        => ReplaceInputAsync( request => ReopenAsync( path, () => ProjectReader.LoadProjectAsync( path, confirmReplacement, request ) ) );
+        => OpenPathAsync( new( RecentFileKind.Project, path ), confirmReplacement );
 
     /// <summary>
     /// Retires the current views, makes another workspace current and shows it with its saved mode, docking, ribbon, PDF focus,
@@ -294,18 +294,57 @@ public sealed partial class StudioWindow
         editor.TextArea.Focus();
     }
 
-    /// <summary>On a phone a path of an earlier session stands for a document, which may have changed since (#575).</summary>
-    private async Task ReopenAsync( string path, Func<Task> open )
-    {
-        await Storage.RefreshAsync( StorageProvider, path );
-        await open();
-    }
-
     internal Task OpenBookFromPathAsync( BookSide side, string path )
-        => ReplaceInputAsync( request => ReopenAsync( path, () => ProjectReader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) ) );
+        => OpenPathAsync( new( side == BookSide.Original ? RecentFileKind.Original : RecentFileKind.Revision, path ), true );
 
-    internal Task OpenPdfFromPathAsync( string path )
-        => ReplaceInputAsync( request => ReopenAsync( path, () => ProjectReader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) ) );
+    internal Task OpenPdfFromPathAsync( string path ) => OpenPathAsync( new( RecentFileKind.Pdf, path ), true );
+
+    private Task OpenRecentAsync( RecentWorkspaceFile entry ) => OpenPathAsync( entry, true, offerRelocation: true );
+
+    private Task OpenPathAsync( RecentWorkspaceFile entry, bool confirmReplacement, bool offerRelocation = false ) => ReplaceInputAsync( async request =>
+    {
+        var path = entry.Path;
+        var reader = ProjectReader;
+        // Phone paths can stand for security-scoped documents. Refresh them before trying to read the file (#575).
+        await Storage.RefreshAsync( StorageProvider, path );
+        if ( offerRelocation && OperatingSystem.IsWindows() && !await Task.Run( () => File.Exists( entry.Path ), request.Token ) )
+        {
+            if ( !request.IsCurrent || await LocateRecentAsync( entry ) is not { } replacement )
+                return;
+            path = replacement;
+            // Only the successful input callback may change the history. A rejected draft replacement keeps the old path.
+            reader = new( new ProjectInputHost( this, entry ), _fileWrites );
+        }
+
+        if ( !request.IsCurrent )
+            return;
+        switch ( entry.Kind )
+        {
+            case RecentFileKind.Project:
+                await reader.LoadProjectAsync( path, confirmReplacement, request );
+                break;
+            case RecentFileKind.Pdf:
+                await reader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request );
+                break;
+            case RecentFileKind.Original:
+            case RecentFileKind.Revision:
+                var side = entry.Kind == RecentFileKind.Original ? BookSide.Original : BookSide.Revision;
+                await reader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request );
+                break;
+            default:
+                throw new ArgumentOutOfRangeException( nameof( entry ) );
+        }
+    } );
+
+    private Task<string?> LocateRecentAsync( RecentWorkspaceFile entry ) =>
+        PickLiveAsync( UiText.Format( ShellText.LocateMissingFile, Path.GetFileName( entry.Path ) ), entry.Kind switch
+        {
+            RecentFileKind.Project => [ FilePatterns.Project ],
+            RecentFileKind.Pdf => [ FilePatterns.Pdf ],
+            RecentFileKind.Original => FilePatterns.OriginalBook,
+            RecentFileKind.Revision => [ FilePatterns.Epub ],
+            _ => throw new ArgumentOutOfRangeException( nameof( entry ) )
+        } );
 
     private FileBlockNavigator FileBlocks => field ??= new( new ProblemNavigationHost( this ) );
 

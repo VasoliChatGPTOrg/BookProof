@@ -124,4 +124,30 @@ public sealed partial class ShellSuite
             folder.Delete( true );
         }
     }
+
+    // #742. A successful relocation can point at a known file. Merge that role only, keeping pins and other book sides.
+    [ Fact( DisplayName = "Relocation merges a known target without discarding pins or unrelated source roles" ) ]
+    public void RelocatesRecentFile()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            var settings = Path.Combine( folder.FullName, "recent-files.json" );
+            RecentWorkspaceFiles history = new( settings );
+            RecentWorkspaceFile missing = new( RecentFileKind.Revision, Path.Combine( folder.FullName, "missing.epub" ) );
+            var original = missing with { Kind = RecentFileKind.Original };
+            var replacement = missing with { Path = Path.Combine( folder.FullName, "moved.epub" ) };
+            history.Remember( original.Kind, original.Path );
+            history.Remember( replacement.Kind, replacement.Path );
+            history.Remember( missing.Kind, missing.Path );
+            Assert.True( history.TogglePin( missing ) );
+
+            history.Remember( replacement.Kind, replacement.Path, missing );
+            Assert.Equal( [ replacement with { Pinned = true }, original ], new RecentWorkspaceFiles( settings ).Read() );
+        }
+        finally
+        {
+            folder.Delete( true );
+        }
+    }
 }

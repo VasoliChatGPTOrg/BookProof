@@ -45,5 +45,5 @@ public sealed partial class StudioWindow
     }
 
     private void RegisterApplicationMenu() =>
-        QuickAccess.Register( _commandRouter, path => LoadProjectLiveAsync( path, true ), OpenPdfFromPathAsync, OpenBookFromPathAsync );
+        QuickAccess.Register( _commandRouter, OpenRecentAsync );
 }

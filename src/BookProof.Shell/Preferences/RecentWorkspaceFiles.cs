@@ -19,7 +19,7 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
 
     public RecentWorkspaceFile[] Read() => _store.Read();
 
-    public void Remember( RecentFileKind kind, string path )
+    public void Remember( RecentFileKind kind, string path, RecentWorkspaceFile? relocated = null )
     {
         try
         {
@@ -27,6 +27,13 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
             _store.TryUpdate( entries =>
             {
                 var index = IndexOf( entries, entry );
+                var previous = relocated?.Kind == kind ? IndexOf( entries, relocated ) : -1;
+                if ( previous >= 0 && previous != index )
+                {
+                    var updated = entry with { Pinned = entries[previous].Pinned || index >= 0 && entries[index].Pinned };
+                    return Ordered( entries.Select( ( item, position ) => position == previous ? updated : item )
+                        .Where( ( _, position ) => position != index ) );
+                }
                 if ( index >= 0 && entries[index].Pinned )
                     return null;
                 return Ordered( entries.Where( ( _, position ) => position != index ).Prepend( entry ) );

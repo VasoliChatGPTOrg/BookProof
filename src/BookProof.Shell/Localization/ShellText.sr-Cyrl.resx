@@ -1096,4 +1096,7 @@
   <data name="MoveRecentDown" xml:space="preserve">
     <value>Помери надоле</value>
   </data>
+  <data name="LocateMissingFile" xml:space="preserve">
+    <value>Пронађи фајл који недостаје {0}</value>
+  </data>
 </root>
