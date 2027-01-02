@@ -126,7 +126,7 @@ public static class WorkingText
                 new XElement( package + EpubElements.Meta, new XAttribute( MarkupAttributes.Property, ModifiedProperty ), created.UtcDateTime.ToString( TimeFormat, CultureInfo.InvariantCulture ) ) ),
             new XElement( package + EpubElements.Manifest,
                 Item( TextId, files.Text, EpubFormat.Xhtml, stated ),
-                Item( NavigationId, files.Navigation, EpubFormat.Xhtml, NavigationId ),
+                Item( NavigationId, files.Contents, EpubFormat.Xhtml, NavigationId ),
                 files.Assets.Select( ( path, index ) => Item( "asset" + ( index + 1 ).ToString( CultureInfo.InvariantCulture ), path, EpubFormat.MediaTypeFor( Path.GetExtension( path ).ToLowerInvariant() ), "" ) ) ),
             new XElement( package + EpubElements.Spine, new XElement( package + EpubElements.Itemref, new XAttribute( MarkupAttributes.Idref, TextId ) ) ) );
 
@@ -168,5 +168,5 @@ public static class WorkingText
 
     private static ImmutableArray<byte> Utf8( string source ) => [ .. Encoding.UTF8.GetBytes( source ) ];
 
-    private readonly record struct WorkingTextFiles( string Text, string Navigation, ImmutableArray<string> Assets );
+    private readonly record struct WorkingTextFiles( string Text, string Contents, ImmutableArray<string> Assets );
 }

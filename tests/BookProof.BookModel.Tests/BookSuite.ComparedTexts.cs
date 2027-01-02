@@ -14,7 +14,7 @@ public sealed partial class BookSuite
     [ InlineData( "First line\r\nsecond line\r\n\r\n \r\nNext & <last>\r\n", "First line\nsecond line|Next & <last>" ) ]
     [ InlineData( "One\nTwo\n\fThree", "One|Two|Three" ) ]
     [ InlineData( "One\ntwo\n\nThree\f\nFour\nfive\f", "One\ntwo|Three|Four\nfive" ) ]
-    [ InlineData( "\uFEFFШта је 📖\u0000\u000B?", "Шта је 📖?" ) ]
+    [ InlineData( "\uFEFFШта је 📖\0\v?", "Шта је 📖?" ) ]
     [ InlineData( " \n\f\n", "" ) ]
     public async Task PlainTextParagraphs( string text, string expected )
     {

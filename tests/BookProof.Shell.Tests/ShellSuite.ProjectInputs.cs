@@ -222,20 +222,19 @@ public sealed partial class ShellSuite
         foreach ( var accept in new[] { false, true } )
         {
             using var request = operation.Begin();
-            var inspected = false;
+            Book? inspected = null;
             await reader.OpenBookAsync( BookSide.Original,
                 _ => Task.FromResult( original ),
                 "original.html",
                 request,
                 candidate =>
             {
-                Assert.Same( original, candidate );
                 Assert.Null( host.Session.Project.Before );
                 Assert.Null( host.Recent );
-                inspected = true;
+                inspected = candidate;
                 return Task.FromResult( accept );
             } );
-            Assert.True( inspected );
+            Assert.Same( original, inspected );
             Assert.Same( revision, host.Session.Project.After );
             Assert.Same( accept ? original : null, host.Session.Project.Before );
             Assert.Equal( accept ? "original.html" : null, host.Recent?.Path );
@@ -251,12 +250,13 @@ public sealed partial class ShellSuite
         using var operation = new LatestOperation();
         using var request = operation.Begin();
         ImmutableArray<byte> bytes = [ 1, 2, 3 ];
-        Task<( ImmutableArray<byte>, string )> Read( CancellationToken token ) => Task.FromResult( ( bytes, "prepared" ) );
+        ImmutableArray<byte> inspected = [];
         await reader.OpenPdfAsync( Read, "scan.pdf", "scan.pdf", request, candidate =>
         {
-            Assert.Equal( bytes, candidate );
+            inspected = candidate;
             return Task.FromResult( false );
         } );
+        Assert.Equal( bytes, inspected );
         Assert.Null( host.Recent );
         Assert.True( host.Session.Project.PdfContent.IsDefault );
         var revision = await BookAsync();
@@ -268,6 +268,9 @@ public sealed partial class ShellSuite
         Assert.Same( revision, host.Session.Project.After );
         Assert.Null( host.Recent );
         Assert.True( host.Session.Project.PdfContent.IsDefault );
+        return;
+
+        Task<( ImmutableArray<byte>, string )> Read( CancellationToken token ) => Task.FromResult( ( bytes, "prepared" ) );
     }
 
     // #742. A relocated project may be the current save destination. Never re-open the snapshot from before Save.

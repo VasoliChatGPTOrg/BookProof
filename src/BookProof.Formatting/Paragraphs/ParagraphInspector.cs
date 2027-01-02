@@ -271,17 +271,20 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         var characters = formatting.Count == 1 ? WithAuthoredFontSize( inspected, cascade ) : null;
         host.ShowCharacters( characters, Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );
         var sources = host.Fields.Formatting.Keys.ToDictionary( property => property, _ => new HashSet<ValueSource>(), StringComparer.Ordinal );
-        if ( formatting.Count > 1 )
+        switch ( formatting.Count )
         {
-            foreach ( var row in CssInspection.InspectSelection( model, indices.Select( index => model.Blocks[ index ] ), selection.Path ) )
-            {
-                Collect( row );
-            }
+            case > 1:
+                foreach ( var row in CssInspection.InspectSelection( model, indices.Select( index => model.Blocks[ index ] ), selection.Path ) )
+                {
+                    Collect( row );
+                }
+
+                break;
+            case 1:
+                Collect( cascade );
+                break;
         }
-        else if ( formatting.Count == 1 )
-        {
-            Collect( cascade );
-        }
+
         foreach ( var ( property, control ) in host.Fields.Formatting )
         {
             var value = formatting.Values[ property ];

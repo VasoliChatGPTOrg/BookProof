@@ -1,8 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 

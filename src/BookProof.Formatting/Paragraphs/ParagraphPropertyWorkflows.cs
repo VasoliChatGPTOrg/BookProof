@@ -143,7 +143,7 @@ public sealed class ParagraphPropertyWorkflows( IParagraphPropertyHost host, IPa
         var classes = indices.Select( index => model.Blocks[ index ].ClassList.ToArray() ).ToArray();
         var layer = classes.Any( tokens => tokens.Any( DirectFormatting.OwnsClass ) )
             ? DirectFormattingLayer.Read( host.Session.Project.After!, work.Token ) : null;
-        HashSet<string> local = layer is null ? [] : classes.SelectMany( tokens => layer.PropertiesFor( tokens ).Keys ).ToHashSet( StringComparer.Ordinal );
+        var local = classes.SelectMany( tokens => layer?.PropertiesFor( tokens ).Keys ?? [] ).ToHashSet( StringComparer.Ordinal );
         var fields = host.ParagraphProperties
             .Select( field => new ParagraphFormatField( field.Property, field.Label, formatting.Values[ field.Property ].Value,
                 formatting.Values[ field.Property ].Mixed, local.Contains( field.Property ) ) )

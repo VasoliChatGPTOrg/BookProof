@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Edit;

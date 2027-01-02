@@ -94,11 +94,10 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
         {
             control.Classes.Add( StudioClasses.Primary );
         }
-        if ( button.Name is { } name )
-        {
-            Describe( control, name );
-            ToolTip.SetTip( control, host.Tip( button.Id, name ) );
-        }
+        if ( button.Name is not { } name )
+            return host.Decorate( button.Id, control );
+        Describe( control, name );
+        ToolTip.SetTip( control, host.Tip( button.Id, name ) );
         return host.Decorate( button.Id, control );
     }
 

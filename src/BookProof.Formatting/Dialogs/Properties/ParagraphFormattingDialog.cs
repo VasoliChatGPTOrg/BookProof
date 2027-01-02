@@ -105,10 +105,7 @@ public class CssPropertyDialog : DialogView
         _error.Text = "";
         var selected = _fields.Where( pair => pair.Value.Enabled.IsChecked == true )
             .ToDictionary( pair => pair.Key, pair => pair.Value.Value.Text ?? "", StringComparer.Ordinal );
-        if ( _inherit is not null )
-        {
-            _inherit.IsEnabled = _local.Overlaps( selected.Keys );
-        }
+        _inherit?.IsEnabled = _local.Overlaps( selected.Keys );
         if ( selected.Count > 0 )
         {
             try

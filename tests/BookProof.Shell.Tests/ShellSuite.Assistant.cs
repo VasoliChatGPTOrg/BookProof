@@ -51,10 +51,11 @@ public sealed partial class ShellSuite
         book.ReplaceMetadata( [ new( "title", "Private title", "" ) ] );
         using var scope = AssistantView( book, out var session, out var access );
         var request = new AssistantReadRequest( Reader, BookSide.Revision, AssistantRead.BookTitle );
+        List<AssistantReadRequest> prompts = [];
         TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
         var read = access.Connect( Reader, AssistantPermission.Ask, prompt =>
         {
-            Assert.Equal( request, prompt );
+            prompts.Add( prompt );
             return answer.Task;
         } )!;
         var pending = read( AssistantRead.BookTitle );
@@ -76,6 +77,7 @@ public sealed partial class ShellSuite
         Assert.False( access.Hidden );
         Assert.Null( await pending );
         Assert.Single( access.Activity );
+        Assert.Equal( [ request, request ], prompts );
     }
 
     // #761. A host must not persist credentials or an ambiguous destination in activity.

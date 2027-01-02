@@ -45,5 +45,5 @@ internal static partial class PlainText
 
     /// <summary>The text without the control characters that XML cannot hold.</summary>
     private static string Readable( string text ) =>
-        text.All( character => XmlConvert.IsXmlChar( character ) ) ? text : string.Concat( text.Where( character => char.IsSurrogate( character ) || XmlConvert.IsXmlChar( character ) ) );
+        text.All( XmlConvert.IsXmlChar ) ? text : string.Concat( text.Where( character => char.IsSurrogate( character ) || XmlConvert.IsXmlChar( character ) ) );
 }
