@@ -30,7 +30,8 @@ public sealed partial class DocumentPanes
                 icon,
                 view,
                 path is not null && view == current,
-                () => host.Events.Start( ChooseAsync ) );
+                () => host.Events.Start( ChooseAsync ),
+                State.Mode == WorkMode.Edit );
             choice.IsEnabled = path is not null && ( designable || view == EditorView.Code );
             row.Children.Add( choice );
             continue;
@@ -59,19 +60,42 @@ public sealed partial class DocumentPanes
     private void FitModes( StackPanel modes, double width )
     {
         var wide = width >= StudioLayout.Number( "SourcePane.AllModesFrom", host.Theme );
-        foreach ( var command in modes.Children.Where( item => item is not ToggleButton ) )
+        var labeled = width >= StudioLayout.Number( "SourcePane.LabelModesFrom", host.Theme );
+        foreach ( var command in modes.Children )
         {
-            command.IsVisible = wide;
+            if ( command is ToggleButton choice )
+            {
+                if ( choice.Content is StackPanel row )
+                {
+                    row.Children[ 1 ].IsVisible = labeled;
+                    choice.Classes.Set( StudioClasses.IconCommand, !labeled );
+                    choice.Classes.Set( StudioClasses.EditorMode, labeled );
+                }
+            }
+            else
+            {
+                command.IsVisible = wide;
+            }
         }
     }
 
     /// <summary>One of the choices between Code, Split and Design in the header of a view. It shows the state of the view, which is built again with the choice.</summary>
-    internal static ToggleButton EditorChoice( string name, string title, string icon, EditorView view, bool shown, Action choose )
+    internal static ToggleButton EditorChoice( string name, string title, string icon, EditorView view, bool shown, Action choose, bool showCaption = false )
     {
+        var glyph = Glyph( icon );
         var choice = new ToggleButton
         {
             Name = name,
-            Content = Glyph( icon ),
+            Content = showCaption ? Row( glyph, new TextBlock
+            {
+                Text = view switch
+                {
+                    EditorView.Code => DocumentSurfacesText.Code,
+                    EditorView.Split => DocumentSurfacesText.Split,
+                    _ => ControlsText.Text
+                },
+                IsVisible = false
+            } ) : glyph,
             IsChecked = shown,
             Classes =
             {

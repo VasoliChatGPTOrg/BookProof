@@ -185,9 +185,15 @@ public sealed partial class ShellChecks
         Choose( BookSide.Revision, EditorView.Split );
         Assert.True( Shown( BookSide.Revision ) == EditorView.Split && Shown( BookSide.Original ) == EditorView.Code, "The panes do not keep independent modes" );
         Assert.True( Enum.GetValues<EditorView>().All( view => AutomationProperties.GetName( Mode( BookSide.Revision, view ) ) is { Length: > 0 } ), "A pane mode has no accessible name" );
-        // The editing workspace keeps the same three icons in its single pane header, exactly one of them checked.
+        // #731. Wide editing panes show localized labels alongside the accessible mode choices.
         Execute( studio, "mode-edit" );
+        ResizeStudio( studio, 1600 );
         Settle( studio );
+        Assert.Equal( ControlsText.Text, Caption( EditorView.Design ) );
+        Assert.Equal( DocumentSurfacesText.Split, Caption( EditorView.Split ) );
+        Assert.Equal( DocumentSurfacesText.Code, Caption( EditorView.Code ) );
+
+        string? Caption( EditorView view ) => Mode( BookSide.Revision, view ).GetVisualDescendants().OfType<TextBlock>().Single( label => label.IsVisible ).Text;
         Choose( BookSide.Revision, EditorView.Code );
         Assert.True( Shown( BookSide.Revision ) == EditorView.Code && studio.State.Editor == EditorView.Code, "The editing pane did not switch from its own header" );
         Choose( BookSide.Revision, EditorView.Design );

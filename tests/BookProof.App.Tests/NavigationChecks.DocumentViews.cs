@@ -49,13 +49,15 @@ public sealed partial class NavigationChecks
         Assert.True( buffer is { Draft: "<html", Error: not null } && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
     }
 
-    [ AvaloniaFact( DisplayName = "Rich Design editing keeps inline typography while typing and preserves XHTML through Code and EPUB export" ) ]
+    // #731. Follow one emphasized word through Text, Split and Code without applying the draft between views.
+    [ AvaloniaFact( DisplayName = "Text, Split and Code share edits without moving the caret or rewriting unrelated XHTML" ) ]
     public void RichDesignEditingKeepsInlineTypography()
     {
         const string path = "book.xhtml";
         const string word = "error";
         const string wordId = "word";
         const string replacement = "грешка";
+        const string correction = "исправка";
         const string markup = """<strong id="issue">OCR <em id="word">error</em></strong>""";
         var original = NavigationBook();
         var originalBytes = Snapshot( original );
@@ -66,6 +68,8 @@ public sealed partial class NavigationChecks
         studio.ActivateBookSource( BookSide.Revision, path );
         Execute( studio, "current-html", "view-design" );
 
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        var initial = buffer.Draft;
         var paragraph = Paragraph( word );
         var start = paragraph.Editor.Text!.IndexOf( word, StringComparison.Ordinal );
         paragraph.OpenEditor( start, start + word.Length );
@@ -77,18 +81,31 @@ public sealed partial class NavigationChecks
         studio.UpdateLayout();
         Assert.True( HasEmphasis( replacement ), "Typing lost inline emphasis" );
 
-        var buffer = studio.Session.Open( BookSide.Revision, path );
-        Execute( studio, "view-code" );
-        var code = studio.Views[ BookSide.Revision ].Editors[ path ];
-        Assert.True( code.Text == buffer.Draft, "Code did not show the current draft" );
+        Execute( studio, "view-split" );
+        var split = studio.Views[ BookSide.Revision ].Editors[ path ];
+        Assert.Equal( initial.Replace( word, replacement, StringComparison.Ordinal ), split.Text );
+        Assert.Equal( buffer.Draft, split.Text );
         var emphasis = XName.Get( HtmlTags.Emphasis, XmlNamespaces.Xhtml );
-        var editedWord = XDocument.Parse( code.Text )
+        var editedWord = XDocument.Parse( split.Text )
             .Descendants( emphasis )
             .SingleOrDefault( element => ( string? ) element.Attribute( MarkupAttributes.Id ) == wordId );
         Assert.True( editedWord?.Value == replacement, "The edited word lost its emphasis in XHTML" );
 
+        Execute( studio, "view-code" );
+        var code = studio.Views[ BookSide.Revision ].Editors[ path ];
+        code.TextArea.Focus();
+        code.Select( code.Text.IndexOf( replacement, StringComparison.Ordinal ), replacement.Length );
+        studio.KeyTextInput( correction );
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal( initial.Replace( word, correction, StringComparison.Ordinal ), code.Text );
+        Assert.Equal( code.Text, buffer.Draft );
+
         Execute( studio, "view-design" );
-        var displayedWord = Paragraph( replacement ).Display.Inlines!.OfType<Run>().SingleOrDefault( run => run.Text == replacement );
+        studio.UpdateLayout();
+        var returned = Paragraph( correction );
+        Assert.True( returned.Editor.IsKeyboardFocusWithin );
+        Assert.InRange( returned.Editor.CaretIndex, start, start + correction.Length );
+        var displayedWord = returned.Display.Inlines!.OfType<Run>().SingleOrDefault( run => run.Text == correction );
         Assert.True( displayedWord is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic }, "Design lost the edited word's typography" );
 
         var destination = Path.Combine( TempDirectory, "rich-design.epub" );
@@ -96,7 +113,7 @@ public sealed partial class NavigationChecks
         var reading = Book.LoadAsync( destination );
         Pump( reading );
         var content = reading.GetAwaiter().GetResult().FindDocument( path )!.Dom;
-        Assert.True( content.GetElementById( wordId ) is { LocalName: HtmlTags.Emphasis, TextContent: replacement, ParentElement.Id: "issue" } );
+        Assert.True( content.GetElementById( wordId ) is { LocalName: HtmlTags.Emphasis, TextContent: correction, ParentElement.Id: "issue" } );
         Assert.True( content.GetElementById( "ref1" )?.GetAttribute( MarkupAttributes.Href ) == "#note1", "Export lost the footnote reference" );
         Assert.True( content.GetElementById( "page2" ) is not null, "Export lost the page marker" );
         Assert.True( Preserved( original, originalBytes ), "Revision editing changed the Original" );
