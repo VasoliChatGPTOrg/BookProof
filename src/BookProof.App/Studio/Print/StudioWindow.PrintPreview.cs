@@ -48,6 +48,7 @@ public sealed partial class StudioWindow
 
             Grid.SetColumn( pane, _showPrintEditor ? count - 1 : 0 );
             Grid.SetColumnSpan( pane, _showPrintEditor ? 1 : count );
+            UpdateZoomStatus();
         }
     }
 

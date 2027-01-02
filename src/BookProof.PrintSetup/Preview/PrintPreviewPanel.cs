@@ -119,7 +119,15 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             Content = _stage
         };
-        _viewport.SizeChanged += ( _, _ ) => ScaleStage();
+        _viewport.SizeChanged += ( _, _ ) =>
+        {
+            var previous = ShownPercent;
+            ScaleStage();
+            if ( ShownPercent != previous )
+            {
+                ViewChanged?.Invoke();
+            }
+        };
         // The wheel with Control zooms by the stated steps; without it, the viewport scrolls.
         _viewport.AddHandler( PointerWheelChangedEvent, ZoomByWheel, RoutingStrategies.Tunnel );
         _message.TextWrapping = _problems.TextWrapping = _sheets.TextWrapping = TextWrapping.Wrap;

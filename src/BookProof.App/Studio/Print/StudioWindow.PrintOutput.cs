@@ -25,7 +25,14 @@ public sealed partial class StudioWindow
 
         public string? RevisionUnavailable() => Window.RevisionUnavailable();
 
-        public void ViewChanged() => Window.ShowPrintPreviewState();
+        public void ViewChanged()
+        {
+            Window.ShowPrintPreviewState();
+            if ( Window.PreviewOnly )
+            {
+                Window.UpdateZoomStatus();
+            }
+        }
 
         public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) =>
             PrintEngine.RenderAsync( snapshot, profile, cancellationToken );

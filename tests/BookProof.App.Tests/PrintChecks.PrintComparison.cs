@@ -211,7 +211,7 @@ public sealed partial class PrintChecks
         Assert.True( studio.DocumentTabs is { ItemCount: 1, SelectedItem: TabItem { Tag: BookSide.Revision } } );
         var host = ( Grid ) studio.EditorHost.Content!;
         Assert.Single( host.Children, child => child.IsVisible );
-        var editor = host.GetVisualDescendants().OfType<CheckBox>().Single( box => Equals( box.Content, UiText.EpubEditor ) );
+        var editor = EditorToggle( host );
         editor.IsChecked = true;
         studio.UpdateLayout();
         Assert.True( host.Children.Count( child => child.IsVisible ) > 1 );

@@ -6,12 +6,24 @@ public sealed partial class StudioWindow
 {
     private sealed record ZoomTarget( ModuleCapability Capability, EditingSession Session, BookSide Side, string? Path );
 
+    private static readonly ModuleCapability PreviewZoom = new( "print-preview-zoom" );
+
+    private bool PreviewOnly => !_closed && !_showPrintEditor && PrintPreviewOffered;
+
     private DocumentCommand<ZoomTarget, double> ZoomCommand => field ??= CreateZoomCommand();
 
     private void AttachZoomActions() => _status.OnZoomChanged( () => Events.Start( () => ExecuteAsync( "zoom-active" ) ) );
 
     private void UpdateZoomStatus()
     {
+        if ( PreviewOnly )
+        {
+            _status.ShowZoom( ( double ) PrintPreview.ShownPercent / DocumentViewState.PercentScale,
+                ( double ) PrintPreviewScale.MaximumPercent / DocumentViewState.PercentScale,
+                UiText.PrintPreviewCaption,
+                ZoomCommand.Unavailable() is null && !FileWriteInProgress );
+            return;
+        }
         var zoom = State.PdfFocused ? State.PdfView.Zoom :
             State.ActivePath is { } path ? UniformZoomFor( State.ActiveSide, path ) ?? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
         _status.ShowZoom( zoom,
@@ -24,6 +36,8 @@ public sealed partial class StudioWindow
     {
         if ( _closed )
             return null;
+        if ( PreviewOnly )
+            return PrintPreview.Plan is null ? null : new( PreviewZoom, Session, BookSide.Revision, null );
         if ( State.PdfFocused )
             return Session.Project.PdfContent.IsDefault ? null : new( PdfZoom.Capability, Session, State.ActiveSide, null );
         return State.ActivePath is { } path && Session.BookFor( State.ActiveSide ) is not null
@@ -34,6 +48,17 @@ public sealed partial class StudioWindow
     private DocumentCommand<ZoomTarget, double> CreateZoomCommand()
     {
         var command = new DocumentCommand<ZoomTarget, double>( FocusedZoomTarget, target => target.Capability, () => ShellText.SelectSourceToZoom );
+        command.Register( PreviewZoom,
+            new( ( _, scale, _ ) =>
+        {
+            var percent = PrintPreviewScale.Clamp( ( decimal ) scale * DocumentViewState.PercentScale );
+            PrintPreview.Change( ( view, _ ) => view with
+            {
+                Zoom = percent == PrintPreviewScale.ActualSizePercent ? PrintPreviewZoom.ActualSize : PrintPreviewZoom.Custom,
+                ZoomPercent = percent
+            } );
+            return Task.CompletedTask;
+        } ) );
         command.Register( PdfZoom.Capability, new( ( _, scale, _ ) =>
         {
             PdfPages.ZoomAtReadingPosition( scale );
@@ -51,7 +76,10 @@ public sealed partial class StudioWindow
 
     private async Task SetActiveZoomAsync( double zoom )
     {
-        CaptureWorkspaceReading();
+        if ( !PreviewOnly )
+        {
+            CaptureWorkspaceReading();
+        }
         await ZoomCommand.ExecuteAsync( zoom );
         UpdateZoomStatus();
     }

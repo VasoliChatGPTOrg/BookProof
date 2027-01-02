@@ -221,17 +221,25 @@ public sealed partial class ShellChecks
         studio.CloseTestSession();
     }
 
+    // #745. The Book popup and the status actions must remain usable at both desktop densities, including Reading.
+    [ AvaloniaFact( DisplayName = "Book, Edit, Reading and Print keep reachable status controls at both desktop densities and window sizes" ) ]
+    public void WorkspaceDesktopDensity() => CheckDesktopDensity( null, WorkspaceKind.Edit, WorkspaceKind.Reading, WorkspaceKind.Print );
+
     // #709. In Checks 2783 the default slider occupies 50 DIP in a status row with a 26 DIP minimum.
     // Run 2796 gained 24 DIP but clipped the thumb. Compare the Fluent defaults to the live status theme in the same window.
-    internal void CaptureDesktopDensity( GuiCaptureReport report )
+    internal void CaptureDesktopDensity( GuiCaptureReport report ) => CheckDesktopDensity( report, WorkspaceKind.Edit, WorkspaceKind.Print );
+
+    private void CheckDesktopDensity( GuiCaptureReport? report, params WorkspaceKind[] kinds )
     {
         var studio = OpenDemoDesign();
         Execute( studio, "theme-light" );
         var zoom = Find<Slider>( studio, "StudioZoom" );
         var editor = Find<ContentControl>( studio, "StudioEditorContent" );
-        foreach ( var kind in new[] { WorkspaceKind.Edit, WorkspaceKind.Print } )
+        var revision = Snapshot( studio.Session.Project.After! );
+        foreach ( var kind in kinds )
         {
             Execute( studio, WorkspaceCommand( kind ) );
+            Assert.Equal( kind, studio.State.ActiveWorkspace );
             foreach ( var ( width, height ) in new[] { ( 1280, 800 ), ( 900, 690 ) } )
             {
                 studio.Height = height;
@@ -248,7 +256,8 @@ public sealed partial class ShellChecks
 
                 var compact = Capture( name + "compact" );
                 Assert.True( compact > before );
-                Assert.Equal( value, zoom.Value );
+                var expected = kind == WorkspaceKind.Print ? ( double ) studio.PrintPreview.ShownPercent : value;
+                Assert.Equal( expected, zoom.Value, 5 );
                 Assert.True( zoom.Bounds.Height >= StudioLayout.Number( "Target.Minimum", studio ) );
                 var thumb = zoom.GetVisualDescendants().OfType<Thumb>().Single();
                 var top = thumb.TranslatePoint( default, zoom )!.Value.Y;
@@ -256,6 +265,7 @@ public sealed partial class ShellChecks
             }
         }
 
+        Assert.True( Preserved( studio.Session.Project.After!, revision ) );
         studio.CloseTestSession();
         return;
 
@@ -264,8 +274,46 @@ public sealed partial class ShellChecks
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             SettlePrintPreview( studio );
-            report.Add( studio, name, "workspace", "light" );
+            if ( report is null )
+            {
+                CheckDensityControls( studio, zoom );
+            }
+            else
+            {
+                report.Add( studio, name, "workspace", "light" );
+            }
             return editor.Bounds.Height;
+        }
+    }
+
+    private static void CheckDensityControls( StudioWindow studio, Slider zoom )
+    {
+        var ( save, recent ) = OpenBookMenu( studio );
+        Assert.True( save.IsEffectivelyVisible && save.Bounds.Height >= StudioLayout.Number( "Target.Minimum", studio ) );
+        Assert.True( recent.IsEffectivelyVisible && recent.Bounds.Width > 0 );
+        KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+        Settle( studio );
+        Assert.True( zoom.IsEffectivelyEnabled && zoom.IsEffectivelyVisible );
+        Assert.True( ShownBounds( studio, zoom ).Height >= StudioLayout.Number( "Target.Minimum", studio ) );
+
+        if ( studio.State.ActiveWorkspace != WorkspaceKind.Edit )
+            return;
+
+        var issues = Find<Button>( studio, "StudioStatusIssues" );
+        var dock = studio.ToolDock!;
+        Assert.True( issues.IsEffectivelyEnabled && ShownBounds( studio, issues ).Width > 0 );
+        var hidden = dock.IsHidden( "issues" );
+        ToggleIssues();
+        Assert.NotEqual( hidden, dock.IsHidden( "issues" ) );
+        ToggleIssues();
+        Assert.Equal( hidden, dock.IsHidden( "issues" ) );
+        return;
+
+        void ToggleIssues()
+        {
+            issues.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            PumpCommand( studio );
+            Settle( studio );
         }
     }
 
