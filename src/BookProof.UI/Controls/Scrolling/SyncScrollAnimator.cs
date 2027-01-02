@@ -66,7 +66,18 @@ public sealed class SyncScrollAnimator
 
         var motion = new Motion( current, apply, target, viewport, operation );
         _motions[ follower ] = motion;
-        if ( _running )
+        // #675. A newer reading can cancel this operation before the dispatcher delivers a timer frame.
+        // Advance this follower only. Layout may still need a frame to supply a target after a rebuild.
+        try
+        {
+            Step( motion, FrameShare( FrameInterval.TotalMilliseconds ) );
+        }
+        catch
+        {
+            Stop( follower );
+            throw;
+        }
+        if ( _running || _motions.Count == 0 )
             return motion.Arrived.Task;
         _running = true;
         _ = RunFramesAsync();
@@ -126,11 +137,13 @@ public sealed class SyncScrollAnimator
         return _running;
     }
 
+    private static double FrameShare( double milliseconds ) => 1 - Math.Exp( - milliseconds / TimeConstantMilliseconds );
+
     private void Frame()
     {
         var elapsed = Math.Max( FrameInterval.TotalMilliseconds, _clock.Elapsed.TotalMilliseconds );
         _clock.Restart();
-        var share = 1 - Math.Exp( - elapsed / TimeConstantMilliseconds );
+        var share = FrameShare( elapsed );
         foreach ( var ( follower, motion ) in _motions.ToArray() )
         {
             if ( Step( motion, share ) && ReferenceEquals( _motions.GetValueOrDefault( follower ), motion ) )
