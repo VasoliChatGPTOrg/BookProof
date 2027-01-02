@@ -176,6 +176,8 @@ public sealed partial class EditingChecks
         studio.CloseTestSession();
     }
 
+    // #753. Exercise both editor surfaces on Windows and capture the changed object.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "An image is imported with manifest registration and its accessible attributes are edited through shared draft history" ) ]
     [ InlineData( "view-code" ), InlineData( "view-design" ) ]
     public void CheckImageWorkflow( string mode )
@@ -216,6 +218,7 @@ public sealed partial class EditingChecks
         Execute( studio, "apply-drafts", "view-design" );
         var native = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( control => AutomationProperties.GetName( control ) == "Changed diagram" );
         WaitForUi( () => native.Source is Bitmap );
+        SaveLaidOutCapture( studio, $"win19-753-image-{mode}.png" );
         Assert.True( native.MaxWidth == 12 * studio.State.ViewFor( BookSide.Revision, buffer.Path ).Zoom );
         Assert.True( AutomationProperties.GetHelpText( native ) == "Detailed diagram" && Preserved( original, baseline ) );
     }

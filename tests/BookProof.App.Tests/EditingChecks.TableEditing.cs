@@ -160,6 +160,8 @@ public sealed partial class EditingChecks
         }
     }
 
+    // #753. Exercise both editor surfaces on Windows and capture the changed object.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Semantic tables with rows columns headers and captions are created and edited and shared Undo and Original bytes are retained" ) ]
     [ InlineData( "view-code" ), InlineData( "view-design" ) ]
     public void CheckTableWorkflow( string mode )
@@ -192,6 +194,7 @@ public sealed partial class EditingChecks
         Execute( studio, "apply-drafts", "view-design" );
         var grid = studio.Views[ BookSide.Revision ].DesignFlow!.GetVisualDescendants().OfType<Grid>().Single( control => control.Classes.Contains( "studio-design-table" ) );
         Assert.True( grid.RowDefinitions.Count == 2 && grid.ColumnDefinitions.Count == 2 && grid.Children.Count == 4 );
+        SaveLaidOutCapture( studio, $"win19-753-table-{mode}.png" );
         Assert.True( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == updated && !buffer.Modified );
     }
 }

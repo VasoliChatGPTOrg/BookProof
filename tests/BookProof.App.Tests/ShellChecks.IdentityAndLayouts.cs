@@ -509,6 +509,8 @@ public sealed partial class ShellChecks
         }
     }
 
+    // #745. Verify the resized side and bottom panels after returning from Edit on Windows.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Workspace layouts preserve valid and invalid drafts selections source views and custom panel slots" ) ]
     public void WorkspaceLayoutsKeepDraftsAndViews()
     {
@@ -548,6 +550,7 @@ public sealed partial class ShellChecks
         source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Assert.True( source is { SelectionStart: 15, SelectionLength: 5 }, "Code selection changed across layout presets" );
         Assert.True( buffer.Draft == draft && buffer.Modified && sibling is { Draft: "<invalid", Modified: true } && Preserved( original, bytes ) && studio.Session.ChangeVersion == version + 1, "Layout applied or changed book drafts" );
+        SaveLaidOutCapture( studio, "win19-745-restored-panels.png" );
         ResizeStudio( studio, 980 );
         Assert.True( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
     }

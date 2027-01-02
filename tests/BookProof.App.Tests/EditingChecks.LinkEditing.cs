@@ -93,6 +93,8 @@ public sealed partial class EditingChecks
         dialog.Close();
     }
 
+    // #753. Exercise both editor surfaces on Windows and capture the changed object.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Links are inserted edited and removed through the shared draft with Undo Redo and export" ) ]
     [ InlineData( "view-code" ), InlineData( "view-design" ) ]
     public void CheckLinkWorkflow( string mode )
@@ -127,6 +129,7 @@ public sealed partial class EditingChecks
         var edited = buffer.Draft;
         xml = XDocument.Parse( edited );
         Assert.Equal( "https://example.com/", GuiListElement( xml, "a" ).Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value );
+        SaveLaidOutCapture( studio, $"win19-753-link-{mode}.png" );
         studio.DialogAnswers.Link = _ => Task.FromResult<LinkEdit?>( new( "javascript:run" ) );
         Execute( studio, "insert-link" );
         Assert.True( buffer.Draft == edited );

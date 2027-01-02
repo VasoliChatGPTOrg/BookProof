@@ -604,6 +604,8 @@ public sealed partial class ReviewChecks
         Assert.True( ReferenceEquals( after, studio.Session.Project.After ) );
     }
 
+    // #745. The authored text color must survive switching the application to its dark theme on Windows.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Document paper and ink switch independently of the app theme without changing EPUB or PDF" ) ]
     public void DocumentPaperAndInkSwitchIndependentlyOfAppTheme()
     {
@@ -627,6 +629,7 @@ public sealed partial class ReviewChecks
         studio.UpdateLayout();
         Assert.True( StudioThemes.IsDark( studio.ActualThemeVariant ) && studio.FindControl<TextBlock>( "StudioAppearanceStatus" ) is null );
         PaperShows( Colors.White, "#334455", "dark-light-paper.png" );
+        SaveCapture( studio, "win19-745-authored-colors.png" );
         Execute( studio, "paper-theme" );
         studio.UpdateLayout();
         Assert.True( studio.State.DarkPaper );
