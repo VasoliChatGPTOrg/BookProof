@@ -4,8 +4,8 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ReferenceChecks
 {
-    // #736 ("Allow two UTF-8 texts or linked sources", "Name every pane by role, file and permission", "Preview comparison direction and scope",
-    // "Reject editing of references and preserve their bytes"). Both files are chosen in the window, as a person chooses them.
+    // #736 ("Identify working text, OCR and scan by name and role. Allow two UTF-8 texts or linked sources. Preview direction and scope. Reject editing of
+    // references and preserve their bytes"). Both files are chosen in the window, as a person chooses them.
     [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Two texts are chosen for comparison: the preview states direction and scope, the panes state role, file and permission, and no file changes" ) ]
     public void ComparedTextFiles()
