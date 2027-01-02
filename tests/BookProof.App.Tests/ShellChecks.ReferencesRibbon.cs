@@ -60,6 +60,10 @@ public sealed partial class ShellChecks
         Assert.True( presets.SequenceEqual( offered ), "The picker panel does not list the layouts and their actions in the designed order: " + string.Join( ", ", offered ) );
         Assert.True( rows.Where( row => row.Classes.Contains( "selected" ) ).Select( row => row.Tag ).SequenceEqual( [ "layout-edit" ] ), "The picker panel does not mark exactly the current layout" );
         Assert.True( rows.Take( 7 ).All( row => row.GetLogicalDescendants().OfType<Border>().Any( part => part.Classes.Contains( "studio-layout-schematic" ) ) ), "A layout row has no schematic" );
+        var back = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Single( button => button.Name == "StudioShowWorkspaces" );
+        back.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Dispatcher.UIThread.RunJobs();
+        Assert.Contains( ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>(), button => button.Name == "StudioWorkspaceEdit" );
         panel.Hide();
         // #709. Home and command search open the same gallery as the header.
         Execute( studio, "workspace-choose" );
@@ -72,7 +76,12 @@ public sealed partial class ShellChecks
         CheckPicker( UiText.WorkspaceEditTitle, RibbonText.RibbonEditing );
 
         // #709. A Reading arrangement inside Edit must not masquerade as the Reading workspace.
-        Execute( studio, "layout-reading" );
+        Execute( studio, "workspace-choose" );
+        ShowPickerLayouts( ( Control ) panel.Content! );
+        var reading = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Single( row => Equals( row.Tag, "layout-reading" ) );
+        reading.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( studio.WhenIdleAsync() );
+        Assert.False( panel.IsOpen );
         Assert.Equal( WorkspaceKind.Edit, studio.State.ActiveWorkspace );
         CheckPicker( StudioWorkspaces.Title( studio.State.ActiveWorkspace ), ReadingText.RibbonReading );
         Assert.Equal( EditingArrangement.Reading, studio.State.EditingArrangement );
