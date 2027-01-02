@@ -45,8 +45,9 @@ public sealed partial class StyleChecks
         SelectBookParagraph( studio, 0 );
         studio.DialogAnswers.ParagraphFormatting = request =>
         {
-            Assert.Contains( request.Fields, field => field.Property == CssProperties.TextAlign && field.Local );
-            Assert.Contains( request.Fields, field => field.Property == CssProperties.MarginTop && field.Local );
+            string[] local = [ .. request.Fields.Where( field => field.Local ).Select( field => field.Property ) ];
+            Assert.Contains( CssProperties.TextAlign, local );
+            Assert.Contains( CssProperties.MarginTop, local );
             return Task.FromResult<ImmutableDictionary<string, string>?>( ParagraphFormatRequest.InheritValues( [ CssProperties.TextAlign ] ) );
         };
         Execute( studio, "paragraph-properties" );

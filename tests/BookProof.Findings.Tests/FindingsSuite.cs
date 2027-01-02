@@ -702,7 +702,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         // Further input makes the comparison old, but it stays until the next pause.
         monitor.Delay = Timeout.InfiniteTimeSpan;
         session.UpdateDraft( buffer, source.Replace( "universal", "second", StringComparison.Ordinal ) );
-        Assert.True( ReferenceEquals( first, monitor.Comparison ) && !monitor.ComparesDrafts && monitor.Current is null );
+        Assert.True( ReferenceEquals( first, monitor.Comparison ) && monitor is { ComparesDrafts: false, Current: null } );
         monitor.Delay = TimeSpan.Zero;
         await TypeAsync( "third" );
         Assert.Equal( ( true, "third", 2 ), ( monitor.ComparesDrafts, Assert.Single( monitor.Comparison!.Changes ).AfterText, drafts.Updates ) );

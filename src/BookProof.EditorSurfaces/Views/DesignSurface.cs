@@ -257,7 +257,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var buffer = document.Buffer;
         var refreshingDisplay = new StrongBox<bool>();
         BindDesignDisplay( document, blockIndex, element, display, refreshingDisplay );
-        if ( !buffer.ReadOnly && buffer.Error is null && !DesignTextRenderer.HasUnrenderedText( element ) && document.Model.CanEditBlock( element ) )
+        if ( buffer is { ReadOnly: false, Error: null } && !DesignTextRenderer.HasUnrenderedText( element ) && document.Model.CanEditBlock( element ) )
             return DesignParagraphEditor( document, blockIndex, element, display, renderer, refreshingDisplay );
         var help = buffer switch
         {

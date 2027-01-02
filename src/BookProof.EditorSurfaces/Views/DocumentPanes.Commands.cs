@@ -63,18 +63,15 @@ public sealed partial class DocumentPanes
         var labeled = width >= StudioLayout.Number( "SourcePane.LabelModesFrom", host.Theme );
         foreach ( var command in modes.Children )
         {
-            if ( command is ToggleButton choice )
-            {
-                if ( choice.Content is StackPanel row )
-                {
-                    row.Children[ 1 ].IsVisible = labeled;
-                    choice.Classes.Set( StudioClasses.IconCommand, !labeled );
-                    choice.Classes.Set( StudioClasses.EditorMode, labeled );
-                }
-            }
-            else
+            if ( command is not ToggleButton choice )
             {
                 command.IsVisible = wide;
+            }
+            else if ( choice.Content is StackPanel row )
+            {
+                row.Children[ 1 ].IsVisible = labeled;
+                choice.Classes.Set( StudioClasses.IconCommand, !labeled );
+                choice.Classes.Set( StudioClasses.EditorMode, labeled );
             }
         }
     }

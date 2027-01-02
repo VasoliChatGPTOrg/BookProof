@@ -88,7 +88,10 @@ public sealed class SynchronizationSuite : BookFixtureSuite
     {
         const string first = "first.xhtml", second = "second.xhtml";
         FollowerView follower = new();
-        WaitingView view = new() { Followers = follower };
+        WaitingView view = new()
+        {
+            Followers = follower
+        };
         follower.Session = view.Session;
         follower.Book.SetResult();
         foreach ( var side in new[] { BookSide.Original, BookSide.Revision } )
@@ -419,6 +422,10 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         public string Failure( Exception exception ) => exception.Message;
 
         // A test that lets an alignment reach the panes supplies them.
-        public ISyncFollowers Followers { get => field ?? throw new InvalidOperationException(); init; }
+        public ISyncFollowers Followers
+        {
+            get => field ?? throw new InvalidOperationException();
+            init;
+        }
     }
 }

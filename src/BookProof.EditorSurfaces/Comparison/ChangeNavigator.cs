@@ -190,7 +190,7 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
             if ( !work.IsCurrent || IsRunning || !ReferenceEquals( session, host.Session ) )
                 return;
             ClearMarks();
-            if ( host.Focus is { } change && host.Comparison is { } comparison && comparison.Changes.Contains( change ) )
+            if ( host is { Focus: { } change, Comparison: { } comparison } && comparison.Changes.Contains( change ) )
             {
                 MarkChange( comparison, change, map, host.Visible );
             }

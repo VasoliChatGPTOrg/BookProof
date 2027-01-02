@@ -295,7 +295,7 @@ public sealed partial class ShellChecks
         Assert.True( recent.IsEffectivelyVisible && recent.Bounds.Width > 0 );
         KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
         Settle( studio );
-        Assert.True( zoom.IsEffectivelyEnabled && zoom.IsEffectivelyVisible );
+        Assert.True( zoom is { IsEffectivelyEnabled: true, IsEffectivelyVisible: true } );
         Assert.True( ShownBounds( studio, zoom ).Height >= StudioLayout.Number( "Target.Minimum", studio ) );
 
         if ( studio.State.ActiveWorkspace != WorkspaceKind.Edit )

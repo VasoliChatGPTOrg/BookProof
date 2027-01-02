@@ -311,7 +311,7 @@ public sealed partial class ShellChecks
             Execute( studio, command );
             Assert.True( asked );
             Assert.Equal( previous, File.ReadAllBytes( path ) );
-            Assert.True( buffer.Modified && buffer.CanUndo );
+            Assert.True( buffer is { Modified: true, CanUndo: true } );
             Assert.Equal( draft, buffer.Draft );
             Assert.Equal( recent, studio.RecentFiles.Read() );
         }
@@ -398,7 +398,7 @@ public sealed partial class ShellChecks
         var draft = buffer.Draft;
         var destination = Path.Combine( TempDirectory, "retry.xhtml" );
         var denied = Directory.CreateDirectory( Path.Combine( TempDirectory, "denied.xhtml" ) ).FullName;
-        var choices = new Queue<string?>( new string?[] { null, denied, destination } );
+        var choices = new Queue<string?>( [ null, denied, destination ] );
         studio.Files.SavePath = ( _, _ ) => Task.FromResult( choices.Dequeue() );
         Execute( studio, "export-xhtml" );
         Assert.False( File.Exists( destination ) );
@@ -408,7 +408,7 @@ public sealed partial class ShellChecks
         Assert.True( Directory.Exists( denied ) );
         Assert.Empty( Directory.EnumerateFileSystemEntries( denied ) );
         SaveCapture( studio, "win19-733-export-denied.png" );
-        Assert.True( buffer.Modified && buffer.CanUndo );
+        Assert.True( buffer is { Modified: true, CanUndo: true } );
         Assert.Equal( draft, buffer.Draft );
         Execute( studio, "export-xhtml" );
         Assert.Empty( choices );

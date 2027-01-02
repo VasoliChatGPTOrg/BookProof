@@ -577,7 +577,7 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
             Assert.Equal<ComparisonReviewRow>( expected.Rows, written.Rows );
             Assert.Equal( expected.Unresolved, written.Unresolved );
             Assert.Equal( ControlsText.Format( ReviewText.ReviewReportExported, written.Rows.Length, written.Unresolved, 1, 0, 0 ), Assert.Single( host.Log ) );
-            Assert.True( buffer.Modified && buffer.Draft == "<pending" );
+            Assert.True( buffer is { Modified: true, Draft: "<pending" } );
         } );
     }
 

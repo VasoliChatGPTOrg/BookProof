@@ -39,7 +39,7 @@ public sealed partial class ShellChecks
         Assert.True( panel.IsOpen );
         Assert.Same( gallery, panel.Content );
         // #726. Each task explains its purpose before a layout is requested. A preset must not silently switch Edit to Compare.
-        var tasks = Assert.IsAssignableFrom<Control>( gallery ).GetLogicalDescendants().OfType<Button>().ToArray();
+        var tasks = Assert.IsType<Control>( gallery, exactMatch: false ).GetLogicalDescendants().OfType<Button>().ToArray();
         Assert.DoesNotContain( tasks, row => row.Tag is string id && id.StartsWith( "layout-", StringComparison.Ordinal ) );
         foreach ( var kind in Enum.GetValues<WorkspaceKind>() )
         {
@@ -202,8 +202,6 @@ public sealed partial class ShellChecks
         Assert.Equal( ControlsText.Text, Caption( EditorView.Design ) );
         Assert.Equal( DocumentSurfacesText.Split, Caption( EditorView.Split ) );
         Assert.Equal( DocumentSurfacesText.Code, Caption( EditorView.Code ) );
-
-        string? Caption( EditorView view ) => Mode( BookSide.Revision, view ).GetVisualDescendants().OfType<TextBlock>().Single( label => label.IsVisible ).Text;
         Choose( BookSide.Revision, EditorView.Code );
         Assert.True( Shown( BookSide.Revision ) == EditorView.Code && studio.State.Editor == EditorView.Code, "The editing pane did not switch from its own header" );
         Choose( BookSide.Revision, EditorView.Design );
@@ -218,6 +216,8 @@ public sealed partial class ShellChecks
             .Single( button => button.Name == $"Studio{side}Mode{view}" );
 
         EditorView Shown( BookSide side ) => Enum.GetValues<EditorView>().Single( view => Mode( side, view ).IsChecked == true );
+
+        string? Caption( EditorView view ) => Mode( BookSide.Revision, view ).GetVisualDescendants().OfType<TextBlock>().Single( label => label.IsVisible ).Text;
 
         void Choose( BookSide side, EditorView view )
         {

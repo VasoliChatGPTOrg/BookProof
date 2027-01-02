@@ -5,7 +5,6 @@ using Avalonia.Controls.Documents;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Projection;
-using Vipl.BookProof.TextComparison;
 using Xunit;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
@@ -61,7 +60,7 @@ public sealed partial class DocumentSurfacesSuite
         Assert.Empty( Marked( compared, block, places ) );
 
         var hidden = new ComparedText( comparison, BookSide.Revision, false );
-        Assert.True( !hidden.HasDifferences && hidden.Gaps.IsEmpty );
+        Assert.True( hidden is { HasDifferences: false, Gaps.IsEmpty: true } );
         Assert.Empty( Marked( hidden, model.Blocks[ 2 ], places ) );
     }
 
@@ -76,7 +75,7 @@ public sealed partial class DocumentSurfacesSuite
         using InkPage page = new( $"\n{ComparedBefore.Replace( "First old", "First new", StringComparison.Ordinal )}\n", comparison: first );
         var ( flow, model ) = ( page.Flow, page.Document.Model );
         var displays = Displays();
-        Assert.Equal( [ "new", "", "" ], displays.Select( Marked ) );
+        Assert.Equal( [ "new", "", "" ], displays.Select( MarkedText ) );
         Assert.Empty( flow.ComparisonGaps );
         ( displays[ 1 ].SelectionStart, displays[ 1 ].SelectionEnd, displays[ 2 ].SelectionStart, displays[ 2 ].SelectionEnd ) = ( 1, 4, 2, 7 );
         var untouched = displays[ 1 ].Inlines!.ToImmutableArray();
@@ -85,18 +84,18 @@ public sealed partial class DocumentSurfacesSuite
         model.ReplaceEditingText( model.Blocks[ 0 ], "First old words." );
         model.ReplaceEditingText( model.Blocks[ 2 ], "Third new words." );
         page.Pages.Compare( second );
-        Assert.Equal( [ "", "", "new" ], displays.Select( Marked ) );
+        Assert.Equal( [ "", "", "new" ], displays.Select( MarkedText ) );
         Assert.Equal( displays, Displays() );
         Assert.Equal( 1, Assert.Single( flow.ComparisonGaps ).Gap.Passages );
         Assert.Equal( ( 1, 4, 2, 7 ), ( displays[ 1 ].SelectionStart, displays[ 1 ].SelectionEnd, displays[ 2 ].SelectionStart, displays[ 2 ].SelectionEnd ) );
         Assert.True( untouched.SequenceEqual( displays[ 1 ].Inlines! ), "A paragraph with the same marks was filled again" );
 
         page.Pages.Compare( null );
-        Assert.True( flow.ComparisonGaps.Count == 0 && displays.All( display => Marked( display ).Length == 0 ) );
+        Assert.True( flow.ComparisonGaps.Count == 0 && displays.All( display => MarkedText( display ).Length == 0 ) );
         return;
 
         SelectableTextBlock[] Displays() => [ .. Enumerable.Range( 0, 3 ).Select( page.Block ) ];
 
-        static string Marked( SelectableTextBlock display ) => string.Concat( display.Inlines!.OfType<Run>().Where( run => run.Background is not null ).Select( run => run.Text ) );
+        static string MarkedText( SelectableTextBlock display ) => string.Concat( display.Inlines!.OfType<Run>().Where( run => run.Background is not null ).Select( run => run.Text ) );
     }
 }

@@ -60,9 +60,9 @@ public sealed class ComparedText( Comparison? comparison, BookSide side, bool sh
                 Place( before[ start ], after[ start ] );
                 start ++;
             }
-            for ( var end = 1; end <= common - start && Same( before[ before.Length - end ], after[ after.Length - end ] ); end ++ )
+            for ( var end = 1; end <= common - start && Same( before[ ^ end ], after[ ^ end ] ); end ++ )
             {
-                Place( before[ before.Length - end ], after[ after.Length - end ] );
+                Place( before[ ^ end ], after[ ^ end ] );
             }
         }
     }

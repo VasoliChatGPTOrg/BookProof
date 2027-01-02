@@ -39,7 +39,7 @@ public sealed partial class NavigationChecks
         Assert.Equal( reason, Find<TextBlock>( palette, "CommandHint" ).Text );
         KeyStroke( owner, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
         Assert.Same( palette, studio.ActiveCommandPalette );
-        SaveCapture( Assert.IsAssignableFrom<Window>( owner ), "win19-747-disabled-command.png" );
+        SaveCapture( Assert.IsType<Window>( owner, exactMatch: false ), "win19-747-disabled-command.png" );
         // The press closes the window of the palette, so there is no owner left for the release.
         owner.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
         Pump( search );

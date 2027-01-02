@@ -29,7 +29,7 @@ public sealed partial class EditingChecks
         Assert.Contains( "друга ", buffer.Draft, StringComparison.Ordinal );
         Execute( studio, "undo" );
         Assert.Equal( split, buffer.Draft );
-        var elements = XDocument.Parse( split ).Descendants();
+        XElement[] elements = [ .. XDocument.Parse( split ).Descendants() ];
         var marker = elements.Single( element => element.Attribute( "id" )?.Value == "page-730" );
         Assert.Equal( "doc-pagebreak", marker.Attribute( "role" )?.Value );
         Assert.Equal( "730", marker.Attribute( "aria-label" )?.Value );

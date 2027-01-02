@@ -5,7 +5,6 @@ using Avalonia.Input;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.TextComparison;
 using Vipl.BookProof.UI.Themes;
 using InkMode = Vipl.BookProof.DocumentSurfaces.DesignInkController.InkMode;
 

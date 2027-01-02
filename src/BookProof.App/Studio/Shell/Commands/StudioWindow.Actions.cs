@@ -99,11 +99,10 @@ public sealed partial class StudioWindow
             PdfPages.Retire( _handedOver );
             _printing?.Cancel();
             // A successor window shows the same comparison; it clears it when it closes.
-            if ( !_handedOver )
-            {
-                ProjectReader.CompleteClose();
-                _analysis.Clear();
-            }
+            if ( _handedOver )
+                return;
+            ProjectReader.CompleteClose();
+            _analysis.Clear();
         };
     }
 

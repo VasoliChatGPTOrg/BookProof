@@ -43,11 +43,9 @@ internal static class GuiProbe
         using var process = Process.Start( start ) ?? throw new CheckFailedException( "Could not start the test process." );
         var error = process.StandardError.ReadToEndAsync();
         var output = process.StandardOutput.ReadToEndAsync();
-        if ( !process.WaitForExit( crash ? 15000 : 60000 ) )
-        {
-            process.Kill( true );
-            throw new TimeoutException( "Test process timed out: " + args[ 0 ] );
-        }
-        return ( process.ExitCode, output.GetAwaiter().GetResult(), error.GetAwaiter().GetResult() );
+        if ( process.WaitForExit( crash ? 15000 : 60000 ) )
+            return ( process.ExitCode, output.GetAwaiter().GetResult(), error.GetAwaiter().GetResult() );
+        process.Kill( true );
+        throw new TimeoutException( "Test process timed out: " + args[ 0 ] );
     }
 }

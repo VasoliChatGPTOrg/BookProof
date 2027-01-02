@@ -20,8 +20,9 @@ public sealed partial class ReviewWorkflow
 
     private bool Current => host.Analysis.IsComparisonCurrent( host.Session.Project );
 
-    private DraftCoverage Drafts => !host.Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } ) ? DraftCoverage.None
-        : host.ComparesDrafts ? DraftCoverage.Compared : DraftCoverage.Waiting;
+    private DraftCoverage Drafts => host.Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } )
+        ? host.ComparesDrafts ? DraftCoverage.Compared : DraftCoverage.Waiting
+        : DraftCoverage.None;
 
     /// <summary>Navigates to a change the user chooses. A refresh of the list selects a change without it.</summary>
     public void Attach() => host.Changes.Attach( () => host.Rendering.Suppressed, Select, host.Navigate, () => Refilter() );
