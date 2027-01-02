@@ -448,6 +448,27 @@ async function main() {
   check(true, 'The text that nobody saved is in the project after the recovery and a save');
   await ready();
 
+  await quit();
+
+  // #764. Use a fresh demo pair. The recovered project need not have an Original for Compare.
+  if (system === windowsDesktop && args.includes('--demo')) {
+    known.clear();
+    start(args);
+    const demo = await mainWindow();
+    await keyboard(demo);
+    await ready();
+    await require('./native-workspaces.cjs')({
+      search, ready, active: async () => (await settled(demo, window => window.active))?.active,
+      async capture(name) {
+        await picture(name);
+        return readFileSync(join(files, name + '.png'));
+      }
+    });
+    await quit();
+  }
+}
+
+async function quit() {
   await system.key(system.quit);
   await until('end of the program', () => exit !== undefined, 30);
   check(exit === 0, 'The program ends without an error', {exit});
