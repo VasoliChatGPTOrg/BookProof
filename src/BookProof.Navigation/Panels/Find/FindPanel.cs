@@ -189,7 +189,10 @@ public sealed class FindPanel : ToolPanel
     }
 
     /// <summary>The search as it is entered, or null while there is nothing to search for.</summary>
-    public KeptSearch? Search => Query.Length == 0 ? null : new( Scope, Rendered, Settings, Query );
+    public KeptSearch? Search => Query.Length == 0 ? null : CurrentSearch;
+
+    /// <summary>The complete Find state, including an intentionally empty query.</summary>
+    public KeptSearch CurrentSearch => new( Scope, Rendered, Settings, Query );
 
     public void Show( KeptSearch search )
     {

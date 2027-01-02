@@ -63,9 +63,11 @@ public sealed class CleanReadingView( Control root, Func<ReadingChrome> chrome, 
         if ( clean == Active )
             return;
         Active = clean;
-        if ( clean && !maximized() || !clean && _cleanMaximized )
+        // The reader may already have restored the panels from the revealed ribbon.
+        var toggle = clean ? !maximized() : _cleanMaximized && maximized();
+        _cleanMaximized = clean && toggle;
+        if ( toggle )
         {
-            _cleanMaximized = clean;
             toggleMaximized();
         }
 
