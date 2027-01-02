@@ -5,12 +5,16 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     // #749. Hold a real check open, switch to the original and cancel only the validation from the status bar.
-    [ AvaloniaFact( DisplayName = "A revision check keeps its owner after switching books and can be stopped independently" ) ]
-    public void CancelRevisionFromOriginal()
+    [ AvaloniaTheory( DisplayName = "Revision validation can be stopped independently or report completion without taking focus from the original" ) ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public void RevisionCheckFromOriginal( bool stop )
     {
         using var gate = new ValidationGate();
         var studio = OpenFindingsNavigationStudio( gate.Analysis, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Revision</title></head><body><p>Revision</p></body></html>" );
         Execute( studio, "workspace-compare" );
+        Select( BookSide.Original );
+        Execute( studio, "view-code" );
         Select( BookSide.Revision );
         gate.WhilePaused( gate.StartOutdatedValidation( studio ),
             () =>
@@ -18,6 +22,11 @@ public sealed partial class ShellChecks
             Select( BookSide.Original );
             var owner = studio.Session.Project.After!.Name;
             Assert.Contains( owner, Find<TextBlock>( studio, "StudioWorkLabel" ).Text!, StringComparison.Ordinal );
+            if ( !stop )
+            {
+                studio.Views[ BookSide.Original ].Editors[ "original.html" ].TextArea.Focus();
+                return;
+            }
             var otherCanceled = false;
             using var search = studio.Work.Begin( WorkKind.Searching, UiText.WorkSearching, () => otherCanceled = true );
             var cancel = Find<Button>( studio, "StudioWorkCancel" );
@@ -33,6 +42,13 @@ public sealed partial class ShellChecks
             Assert.Contains( UiText.ValidationCanceled, studio.GlobalStatus.Text!, StringComparison.Ordinal );
         } );
         Assert.Equal( BookSide.Original, studio.State.ActiveSide );
+
+        if ( !stop )
+        {
+            Assert.True( studio.Views[ BookSide.Original ].Editors[ "original.html" ].IsKeyboardFocusWithin );
+            Assert.Contains( studio.Session.Project.After!.Name, studio.GlobalStatus.Text!, StringComparison.Ordinal );
+            Assert.Contains( ShellText.ValidationPanel, studio.GlobalStatus.Text!, StringComparison.Ordinal );
+        }
 
         void Select( BookSide side )
         {
