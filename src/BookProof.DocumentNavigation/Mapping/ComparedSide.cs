@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.DocumentNavigation;
+namespace Vipl.BookProof.DocumentNavigation.Mapping;
 
 /// <summary>A comparison as one of its two texts sees it. Words are named by their index in the tokens of a text.</summary>
 internal readonly record struct ComparedSide( Comparison Comparison, BookSide Side )

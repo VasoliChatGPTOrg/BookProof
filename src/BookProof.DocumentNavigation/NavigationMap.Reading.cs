@@ -1,3 +1,5 @@
+using Vipl.BookProof.DocumentNavigation.Mapping;
+
 namespace Vipl.BookProof.DocumentNavigation;
 
 public sealed partial class NavigationMap
