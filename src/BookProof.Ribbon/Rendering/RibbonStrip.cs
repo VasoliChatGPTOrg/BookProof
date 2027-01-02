@@ -50,6 +50,8 @@ public sealed class RibbonStrip : Panel
     {
         var groups = Children.OfType<RibbonGroup>().ToArray();
         var gap = StudioLayout.Number( "Ribbon.GroupGap", this );
+        var focused = groups.FirstOrDefault( group => group.IsKeyboardFocusWithin );
+        var reached = FocusInside( focused ?? ( Control? ) OverflowButton );
         var layout = RibbonLayout.Fit( groups, availableSize.Width, gap, MeasureOverflow );
         for ( var i = 0; i < groups.Length; i ++ )
         {
@@ -65,6 +67,17 @@ public sealed class RibbonStrip : Panel
             return size;
         shown.IsVisible = OverflowGroups.Count > 0;
         shown.Measure( new( shown.IsVisible ? double.PositiveInfinity : 0, availableSize.Height ) );
+        // The focus follows a group into More groups and back out of it.
+        switch ( focused )
+        {
+            case { IsVisible: false } when reached is { } method:
+                shown.Focus( method );
+                break;
+            case null when reached is { } method && !shown.IsVisible:
+                groups.LastOrDefault( group => group.HasStop )?.TakeFocus( method );
+                break;
+        }
+
         return size;
     }
 
@@ -204,7 +217,7 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         {
             _full.Classes.Remove( StudioClasses.RibbonCompact );
             // Without a command to focus, the popup would send the focus to the next control of the window, where Escape does not close it.
-            _full.Focusable = !_full.GetLogicalDescendants().OfType<InputElement>().Any( command => command is { Focusable: true, IsEffectivelyEnabled: true } );
+            _full.Focusable = FirstCommand() is null;
             _flyout.Content = _full;
         };
         _flyout.Closed += ( _, _ ) =>
@@ -279,6 +292,7 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
     private double MeasureCommands()
     {
         var shown = Child;
+        var reached = FocusInside( shown );
         if ( _full.Parent is null )
         {
             Child = _full;
@@ -287,6 +301,10 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         _full.Measure( Avalonia.Size.Infinity );
         var width = Math.Ceiling( _full.DesiredSize.Width + Padding.Left + Padding.Right + BorderThickness.Right );
         Child = shown;
+        if ( reached is { } method && shown is { IsKeyboardFocusWithin: false } )
+        {
+            shown.Focus( method );
+        }
         return width;
     }
 
@@ -336,11 +354,29 @@ public sealed class RibbonGroup : Border, IRibbonGroupMetrics
         if ( size == Size )
             return;
         Size = size;
+        var reached = FocusInside( this ) ?? FocusInside( _full );
         if ( CommandsOpen )
         {
             _flyout.Hide();
         }
         _full.Classes.Set( StudioClasses.RibbonCompact, size == RibbonGroupSize.Compact );
         Child = size == RibbonGroupSize.Collapsed || CommandsOpen ? _button : _full;
+        if ( reached is { } method && !IsKeyboardFocusWithin )
+        {
+            TakeFocus( method );
+        }
     }
+
+    /// <summary>Whether the keyboard can stop in the group: at the button of a folded group or at a command that is not off.</summary>
+    internal bool HasStop => ReferenceEquals( Child, _button ) || FirstCommand() is not null;
+
+    /// <summary>Gives the focus to the button of a folded group or to its first command, or to the tab of the page while every command is off.</summary>
+    internal void TakeFocus( NavigationMethod method )
+    {
+        var stop = ReferenceEquals( Child, _button ) ? _button : FirstCommand() ?? this.GetLogicalAncestors().OfType<TabItem>().FirstOrDefault();
+        stop?.Focus( method );
+    }
+
+    private InputElement? FirstCommand() =>
+        _full.GetLogicalDescendants().OfType<InputElement>().FirstOrDefault( command => command is { Focusable: true, IsEffectivelyEnabled: true } );
 }

@@ -25,7 +25,8 @@ public sealed partial class EditingChecks
     // #647 and #646: the ribbon pages that modules contribute name their icons through the ribbon tools (Small, Large,
     // Icon), menus and toggles with catalog captions, and the dock actions name theirs as the third record value. #651
     // (1f621c62) moved the dock actions into Shell, so their captions come from any module catalog, not only UiText.
-    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"|\\btools\\.(?:Small|Large|Icon)\\(\\s*\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\b(?:Menu|Toggle)\\(\\s*(?:\"[^\"]*\",\\s*)?text\\(\\s*\"[^\"]*\"\\s*\\),\\s*\"(?<icon>[a-z-]+)\"|\\bnew\\(\\s*\"[^\"]*\",\\s*\\w*Text\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"" ) ]
+    // #746: a page names a caption by its catalog key, in rows of ( command, caption, icon ) and in menus and split buttons of ( caption, icon ).
+    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"|(?:\\btools\\.(?:Small|Large|Icon)|[(,]\\s*)\\(\\s*\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\btools\\.(?:Menu|Split|Toggle)\\(\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\b(?:Menu|Toggle)\\(\\s*(?:\"[^\"]*\",\\s*)?text\\(\\s*\"[^\"]*\"\\s*\\),\\s*\"(?<icon>[a-z-]+)\"|\\bnew\\(\\s*\"[^\"]*\",\\s*\\w*Text\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"" ) ]
     private static partial Regex PlacedIconSource();
 
     [ AvaloniaFact( DisplayName = "Document view dialog validates margins and resets its working copy" ) ]

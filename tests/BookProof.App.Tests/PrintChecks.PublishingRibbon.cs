@@ -17,7 +17,12 @@ public sealed partial class PrintChecks
             "workspace-publishing",
             StudioRibbonTab.Publishing,
             [ StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ "metadata", "book-cover", "manage-languages", "validation-epubcheck", "optimize-styles", "accessibility-audit", "export", "workspace-print", "publication-readiness" ] );
+            [ "metadata", "book-cover", "manage-languages", "validation-epubcheck", "optimize-styles", "accessibility-audit", "export", "publication-readiness" ] );
+        // #746 ("Separate Home from task tabs"): the way to Print stands on Home, which this workspace shows too, and no longer also among the exports.
+        Assert.Empty( CommandControls<Button>( studio, "workspace-print", StudioRibbonTab.Publishing ) );
+        ResizeStudio( studio, 1680 );
+        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        Assert.True( CommandControls<Button>( studio, "workspace-print", StudioRibbonTab.Home ).Single().IsEffectivelyEnabled, "Home does not lead from Publishing to Print" );
 
         // Each command keeps its own availability: EPUBCheck says why it waits, Export follows the export rules and is primary.
         ResizeStudio( studio, 1440 );

@@ -136,6 +136,9 @@ public static class StudioControls
     /// <summary>How the focus goes on from the control of the same window that has it now.</summary>
     public static NavigationMethod FocusMethodIn( Visual view ) => FocusMethod( FocusedIn( view ) );
 
+    /// <summary>How the focus goes on from a control inside the given one, or null while the focus is somewhere else.</summary>
+    public static NavigationMethod? FocusInside( Visual? view ) => view is InputElement { IsKeyboardFocusWithin: true } ? FocusMethodIn( view ) : null;
+
     /// <summary>The control that has the focus in the window of a view.</summary>
     public static IInputElement? FocusedIn( Visual view ) => TopLevel.GetTopLevel( view )?.FocusManager.GetFocusedElement();
 

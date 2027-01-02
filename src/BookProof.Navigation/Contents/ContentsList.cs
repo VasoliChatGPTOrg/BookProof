@@ -90,7 +90,7 @@ public sealed class ContentsList
     {
         using ( _filling.Enter() )
         {
-            NavigationMethod? focused = List.IsKeyboardFocusWithin ? FocusMethodIn( List ) : null;
+            var focused = FocusInside( List );
             // In front of the text the reader looks for a place, so the selection stays with the row that was reached.
             var entry = _close is not null && Selected is { } reached ? reached.Index : _contents.Current;
             var shown = _contents.Shown( Filter.Text );

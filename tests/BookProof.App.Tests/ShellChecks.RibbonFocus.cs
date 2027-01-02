@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Presenters;
 using Avalonia.Media;
+using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
@@ -9,6 +10,55 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     private const int MaximumPageStops = 200;
+    private const double NarrowPage = 300;
+
+    // #746, "at 900 px move overflow to More once" and "verify … keyboard focus". A group changes its content when it folds, and the focus left the
+    // window with the old content, so the next Tab started again at the application menu. A background check that changed the width of one command
+    // was enough for that in the Review workspace at 900 pixels.
+    [ AvaloniaFact( DisplayName = "The keyboard stays in the ribbon while its groups fold, move into More groups and open again" ) ]
+    [ Trait( "Category", "WindowsAcceptance" ) ]
+    public void FocusStaysWhileGroupsFold()
+    {
+        var studio = OpenDemoDesign();
+        var ( folded, moved ) = ( 0, 0 );
+        foreach ( var tab in ShowEachRibbonTab( studio, WideRibbon ) )
+        {
+            var page = ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content!;
+            foreach ( var group in page.Groups )
+            {
+                if ( group.GetVisualDescendants().OfType<Control>().FirstOrDefault( control => control is { Focusable: true, IsEffectivelyVisible: true, IsEffectivelyEnabled: true } ) is not { } command )
+                    continue;
+                Assert.True( command.Focus( NavigationMethod.Tab ), $"{tab}: {group.Label} cannot have the focus" );
+                Resize( CompactRibbon );
+                folded += group.Size == RibbonGroupSize.Collapsed ? 1 : 0;
+                StaysIn( group, $"{tab}: the focus left {group.Label} at {CompactRibbon}" );
+
+                // The window itself does not become this narrow on a desktop.
+                page.Measure( new( NarrowPage, double.PositiveInfinity ) );
+                moved += group.IsVisible ? 0 : 1;
+                StaysIn( group.IsVisible ? group : page.OverflowButton!, $"{tab}: the focus left {group.Label} at {NarrowPage}" );
+
+                Resize( WideRibbon );
+                StaysIn( page, $"{tab}: the focus left the page after {group.Label} at {WideRibbon}" );
+            }
+        }
+        Assert.True( folded > 5 && moved > 5, $"{folded} groups folded and {moved} moved into More groups" );
+        studio.CloseTestSession();
+        return;
+
+        void Resize( double width )
+        {
+            ResizeStudio( studio, width );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        void StaysIn( Control owner, string fault )
+        {
+            var focused = studio.FocusManager.GetFocusedElement() as Control;
+            var stays = focused is not null && focused.GetSelfAndVisualAncestors().Contains( owner ) && focused.Classes.Contains( ":focus-visible" );
+            Assert.True( stays, $"{fault} for {focused?.GetType().Name ?? "nothing"}" );
+        }
+    }
 
     // #709, "Localize user-visible text, tooltips and accessible names. Verify focus order, keyboard-only operation", "usable pointer
     // targets" and "Check all 27 ribbon tabs"; #709 also asks to keep actions that cannot run visibly unavailable. The matrix of the workspaces checks the layout of each page; this walk uses the keyboard alone, in an interface that

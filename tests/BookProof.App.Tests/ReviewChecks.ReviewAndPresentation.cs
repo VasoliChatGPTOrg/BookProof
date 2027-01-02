@@ -293,6 +293,7 @@ public sealed partial class ReviewChecks
         SaveCapture( studio, "narrow-three-way.png" );
     }
 
+    // #736 ("Allow two UTF-8 texts or linked sources"): the picker of the working text offers a text or an HTML file beside an EPUB.
     [ AvaloniaFact( DisplayName = "Normal startup opens a single EPUB from the editor and keeps its draft when entering Compare" ) ]
     public void NormalStartupOpensSingleEpubFromEditor()
     {
@@ -305,7 +306,7 @@ public sealed partial class ReviewChecks
         var picked = false;
         studio.Files.Pick = ( title, patterns ) =>
         {
-            picked = title == ShellText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
+            picked = title == ShellText.OpenEpub && patterns.SequenceEqual( [ "*.epub", "*.html", "*.xhtml", "*.txt" ] );
             return Task.FromResult<string?>( Path.Combine( RepositoryRoot, "samples", "revision.epub" ) );
         };
         open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
