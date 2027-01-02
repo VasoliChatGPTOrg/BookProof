@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Media;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.EpubNavigation;
 using Xunit;
@@ -37,7 +38,7 @@ public sealed partial class NavigationSuite
             var stack = Assert.IsType<StackPanel>( template.Build( caption ) );
             var detail = Assert.IsType<TextBlock>( stack.Children[ 1 ] );
             Assert.Equal( path, detail.Text );
-            Assert.Equal( Avalonia.Media.TextWrapping.Wrap, detail.TextWrapping );
+            Assert.Equal( TextWrapping.Wrap, detail.TextWrapping );
         }
         var selected = FileNode( tree, next );
         session.Open( Revision, first ).Update( "<html" );
