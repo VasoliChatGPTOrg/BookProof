@@ -28,6 +28,11 @@ public sealed partial class PrintChecks
         Pump( preview.ImagesTask );
         SaveCapture( studio, "win19-757-preview-passage.png" );
 
+        // The units are those the measures are shown in. They print nothing, so the laid out pages stay as they are.
+        var laidOut = preview.Artifacts;
+        Relaid( ( "unit", PrintSettingValue.Of( "in" ) ) );
+        Assert.Same( laidOut, preview.Artifacts );
+
         // Another workspace, and a change of the margins that is laid out only after the return.
         Execute( studio, "workspace-publishing" );
         Pump( studio.WhenIdleAsync() );
@@ -35,6 +40,13 @@ public sealed partial class PrintChecks
         Execute( studio, "workspace-print" );
         Pump( studio.WhenIdleAsync() );
         Holds( "the Publishing workspace" );
+
+        // The same passage after a visit to a workspace that arranges the editor views anew.
+        Execute( studio, "workspace-compare" );
+        Pump( studio.WhenIdleAsync() );
+        Execute( studio, "workspace-print" );
+        Pump( studio.WhenIdleAsync() );
+        Holds( "the Compare workspace" );
 
         Execute( studio, "print-view-sheet" );
         Relaid( ( "size", PrintSettingValue.Of( 9m ) ) );

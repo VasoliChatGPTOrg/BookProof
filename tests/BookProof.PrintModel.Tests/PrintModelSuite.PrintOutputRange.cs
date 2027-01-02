@@ -203,4 +203,19 @@ public sealed partial class PrintModelSuite
         history.Record( gutter, range, "range" );
         Assert.Equal( ( "range", "gutter" ), ( history.NextUndo?.Description, history.LastLayoutChange?.Description ) );
     }
+
+    // Issue #757 ("Change margins, font, ruler units and page spread. Preserve the current passage"): the units are those the interface
+    // shows measures in and print nothing, so another unit is no change of the layout.
+    [ Fact( DisplayName = "The display units are no part of the layout" ) ]
+    public void DisplayUnitsLeaveLayout()
+    {
+        var gutter = PrintProfileStating( ( "gutter", 12 ) );
+        var inches = PrintProfileStating( ( "gutter", 12 ), ( "unit", "in" ) );
+        Assert.NotEqual( gutter, inches );
+        Assert.Equal( gutter, PrintOutputRange.Without( inches ) );
+
+        PrintProfileHistory history = new();
+        history.Record( gutter, inches, "unit" );
+        Assert.Null( history.LastLayoutChange );
+    }
 }

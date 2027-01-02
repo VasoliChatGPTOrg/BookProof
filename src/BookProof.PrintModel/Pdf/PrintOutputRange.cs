@@ -37,6 +37,15 @@ public sealed record PrintOutputRange( PrintOutputPages Pages, ImmutableArray<Pr
 
     public static ImmutableArray<string> SettingKeys { get; } = [ PagesKey, SelectionKey ];
 
+    /// <summary>The range and the settings only the interface shows: another value of one of them lays out nothing anew.</summary>
+    private static readonly ImmutableArray<string> KeysNotLaidOut =
+    [
+        .. SettingKeys,
+        .. PrintSettingRegistry.All
+            .Where( definition => definition.InterfaceOnly )
+            .Select( definition => definition.Key )
+    ];
+
     /// <summary>The whole print, which is what a profile that states nothing writes.</summary>
     public static PrintOutputRange Everything { get; } = new( PrintOutputPages.All, [], "" );
 
@@ -73,13 +82,13 @@ public sealed record PrintOutputRange( PrintOutputPages Pages, ImmutableArray<Pr
     }
 
     /// <summary>
-    /// The profile without the range, which is all of it that a print is laid out from: the print stays as it is while a person states
-    /// which of its pages an output writes.
+    /// The profile without the range and without what only the interface shows, such as the display units (#757), which is all of it that a
+    /// print is laid out from: the print stays as it is while a person states which of its pages an output writes, or measures it in inches.
     /// </summary>
     public static PrintProfile Without( PrintProfile profile ) => profile with
     {
-        Values = profile.Values.RemoveRange( SettingKeys ),
-        RefusedSettings = profile.RefusedSettings.RemoveRange( SettingKeys )
+        Values = profile.Values.RemoveRange( KeysNotLaidOut ),
+        RefusedSettings = profile.RefusedSettings.RemoveRange( KeysNotLaidOut )
     };
 
     /// <summary>The part of a print the range names on the surface the preview shows, where the preview stands in it.</summary>
