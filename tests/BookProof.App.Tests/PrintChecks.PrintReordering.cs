@@ -27,6 +27,8 @@ public sealed partial class PrintChecks
         var reordered = Snapshot( studio.Session.Project.After! );
         Execute( studio, "workspace-print" );
         CheckOrder( "Closing", "Opening" );
+        studio.UpdateLayout();
+        Pump( studio.PrintPreview.ImagesTask );
         SaveCapture( studio, "win19-758-reordered-chapters.png" );
 
         var print = studio.PrintPreview.Artifacts!;

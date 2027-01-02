@@ -24,6 +24,8 @@ public sealed partial class PrintChecks
 
         Relaid( ( "size", PrintSettingValue.Of( 15m ) ) );
         Assert.True( preview.Artifacts!.PageCount > pages && preview.View.Page > page, $"A larger font did not take more pages: {pages} and {preview.Artifacts.PageCount}, page {preview.View.Page}" );
+        studio.UpdateLayout();
+        Pump( preview.ImagesTask );
         SaveCapture( studio, "win19-757-preview-passage.png" );
 
         // Another workspace, and a change of the margins that is laid out only after the return.
