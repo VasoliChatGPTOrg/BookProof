@@ -204,7 +204,7 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
     {
         State.ThreeWay = kind == WorkspaceLayoutKind.PdfCompare;
         State.PdfFocused = false;
-        host.SetMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
+        host.SetMode( WorkspaceLayouts.Mode( kind ) );
         State.NavigatorPinned = preset.NavigatorPinned;
         State.InspectorPinned = preset.InspectorPinned;
         State.InspectorHidden = preset.InspectorHidden;

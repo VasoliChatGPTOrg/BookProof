@@ -231,7 +231,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
 
     private void CheckMode( Button row, WorkspaceLayoutKind kind )
     {
-        if ( kind == WorkspaceLayoutKind.Edit == ( host.Active.Kind == WorkspaceLayoutKind.Edit ) )
+        if ( WorkspaceLayouts.Mode( kind ) == WorkspaceLayouts.Mode( host.Active.Kind ) )
             return;
         row.IsEnabled = false;
         ToolTip.SetTip( row, RibbonText.SwitchWorkspaceForLayout );

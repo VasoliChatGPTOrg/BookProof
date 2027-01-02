@@ -78,7 +78,7 @@ public static class WorkspaceCatalog
 
     /// <summary>Whether a stored workspace state can be restored: its layout must belong to the workspace's work mode.</summary>
     public static bool Restorable( WorkspaceDescriptor descriptor, WorkspaceSurfaceState? state ) =>
-        state?.Preset is not null && state.Layout == WorkspaceLayoutKind.Edit == ( descriptor.Mode == WorkMode.Edit );
+        state?.Preset is not null && WorkspaceLayouts.Mode( state.Layout ) == descriptor.Mode;
 
     /// <summary>Reads stored workspace states defensively: unknown workspaces and unusable entries are left out.</summary>
     public static Dictionary<WorkspaceKind, WorkspaceSurfaceState> Normalize( IReadOnlyDictionary<WorkspaceKind, WorkspaceSurfaceState>? saved )

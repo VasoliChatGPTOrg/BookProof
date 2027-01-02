@@ -14,6 +14,13 @@ public sealed class WorkspaceSuite
     {
         Assert.Equal( expected, WorkspaceLayouts.Mode( layout ) );
         Assert.Equal( WorkspaceTabs.DefaultRibbon( expected ), WorkspaceLayouts.Default( layout ).RibbonTab );
+        var saved = new WorkspaceSurfaceState
+        {
+            Layout = layout,
+            Preset = new()
+        };
+        Assert.Equal( expected == WorkMode.Edit, WorkspaceCatalog.Restorable( WorkspaceCatalog.LegacyLayout( WorkMode.Edit ), saved ) );
+        Assert.Equal( expected == WorkMode.Compare, WorkspaceCatalog.Restorable( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ), saved ) );
     }
 
     // #709. Existing layouts persist numeric page identities independently of visible ribbon order.
