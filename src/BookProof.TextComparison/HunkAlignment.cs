@@ -7,7 +7,10 @@ namespace Vipl.BookProof.TextComparison;
 /// </summary>
 internal static class HunkAlignment
 {
-    /// <summary>The cut whose ends are most often those of a paragraph or a line, and the last of them, without touching another hunk.</summary>
+    /// <summary>
+    /// The cut whose ends are most often those of a paragraph or a line. Among those it is the one that begins with a heading, so a new section
+    /// under a repeated heading such as "Notes" is its heading with its text, and else the last. It never touches another hunk.
+    /// </summary>
     internal static TokenHunk Align( TextProjection before, TextProjection after, TokenHunk hunk, TokenHunk? previous, TokenHunk next )
     {
         if ( hunk.BeforeCount == 0 == ( hunk.AfterCount == 0 ) )
@@ -31,7 +34,11 @@ internal static class HunkAlignment
 
         if ( earliest == latest )
             return hunk;
-        var shift = Enumerable.Range( earliest, latest - earliest + 1 ).OrderByDescending( candidate => Breaks( first + candidate ) ).ThenByDescending( candidate => candidate ).First();
+        var shift = Enumerable.Range( earliest, latest - earliest + 1 )
+            .OrderByDescending( candidate => Breaks( first + candidate ) )
+            .ThenByDescending( candidate => BeginsWithHeading( first + candidate ) )
+            .ThenByDescending( candidate => candidate )
+            .First();
         return shift == 0 ? hunk : hunk with
         {
             BeforeIndex = hunk.BeforeIndex + shift,
@@ -40,6 +47,8 @@ internal static class HunkAlignment
 
         // Whether the hunk may move over this token: the text after the hunk goes on as the hunk begins.
         bool Same( int token ) => holder.Tokens[ token ].Key == holder.Tokens[ token + count ].Key;
+
+        bool BeginsWithHeading( int start ) => holder.BeginsHeading( holder.Tokens[ start ].Start );
 
         int Breaks( int start ) => ( int ) TextGap.At( holder, holder.Tokens[ start ].Start ).Break +
             ( int ) TextGap.At( holder, holder.Tokens[ start + count - 1 ].End ).Break;

@@ -28,12 +28,17 @@ public static partial class ReviewEdits
 
     /// <summary>
     /// Only a unique, unchanged baseline/content identity can carry a decision into a new comparison. A decision of an earlier
-    /// version about the same text takes over the identity that the text has now.
+    /// version about the same text takes over the identity that the text has now, also when that version showed it in parts.
     /// </summary>
-    private static ImmutableHashSet<string> MatchReviewed( ImmutableHashSet<string> reviewed, Comparison comparison ) => [ .. comparison.Changes
-        .GroupBy( change => change.Fingerprint, StringComparer.Ordinal )
-        .Where( group => group.Count() == 1 )
-        .Select( group => group.Single() )
-        .Where( change => reviewed.Contains( change.Fingerprint ) || change.FormerFingerprint is { } former && reviewed.Contains( former ) )
-        .Select( change => change.Fingerprint ) ];
+    private static ImmutableHashSet<string> MatchReviewed( ImmutableHashSet<string> reviewed, Comparison comparison )
+    {
+        return [ .. comparison.Changes
+            .GroupBy( change => change.Fingerprint, StringComparer.Ordinal )
+            .Where( group => group.Count() == 1 )
+            .Select( group => group.Single() )
+            .Where( change => Decided( change ) || comparison.FormerParts.GetValueOrDefault( change.Fingerprint ) is { Count: > 0 } parts && parts.All( Decided ) )
+            .Select( change => change.Fingerprint ) ];
+
+        bool Decided( TextChange change ) => reviewed.Contains( change.Fingerprint ) || change.FormerFingerprint is { } former && reviewed.Contains( former );
+    }
 }

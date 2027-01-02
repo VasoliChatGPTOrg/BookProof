@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Security.Cryptography;
 using System.Text;
 using DiffPlex;
@@ -50,6 +51,12 @@ public sealed partial record Comparison( TextProjection Before, TextProjection A
     public IReadOnlyList<TokenHunk> TokenHunks { get; init; } = [];
     public int RecomputedTokens { get; init; }
     public IReadOnlyList<TokenMatchRun> Matches { get; init; } = [];
+
+    /// <summary>
+    /// The differences that earlier versions showed inside a passage that is now one replaced passage, by its fingerprint. A decision about
+    /// all of them is a decision about the passage.
+    /// </summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<TextChange>> FormerParts { get; init; } = ImmutableDictionary<string, IReadOnlyList<TextChange>>.Empty;
 }
 
 public static partial class ComparisonEngine
@@ -121,7 +128,10 @@ public static partial class ComparisonEngine
             }
         }
 
-        foreach ( var block in hunks )
+        var shown = PassagePairing.KeepRelated( left, right, hunks, ct );
+        var formerParts = new Dictionary<string, IReadOnlyList<TextChange>>( StringComparer.Ordinal );
+        var part = 0;
+        foreach ( var block in shown )
         {
             ct.ThrowIfCancellationRequested();
             var matched = block.BeforeIndex - beforeIndex;
@@ -132,22 +142,27 @@ public static partial class ComparisonEngine
 
             beforeIndex = block.BeforeIndex + block.BeforeCount;
             afterIndex = block.AfterIndex + block.AfterCount;
-            var ( ls, ll ) = Range( left, block.BeforeIndex, block.BeforeCount );
-            var ( rs, rl ) = Range( right, block.AfterIndex, block.AfterCount );
-            if ( formers.GetValueOrDefault( block ) is { } former )
+            List<TextChange> parts = [];
+            var first = part;
+            for ( ; part < hunks.Count && hunks[ part ].BeforeIndex + hunks[ part ].BeforeCount <= beforeIndex && hunks[ part ].AfterIndex + hunks[ part ].AfterCount <= afterIndex; part ++ )
             {
-                changes.Add( Change( left.Text, right.Text, changes.Count + 1, ls, ll, rs, rl, options ) with
+                parts.AddRange( ChangesOf( hunks[ part ] ) );
+            }
+
+            if ( part == first + 1 && hunks[ first ] == block )
+            {
+                changes.AddRange( parts.Select( ( change, index ) => change with
                 {
-                    FormerFingerprint = Former( former )
-                } );
+                    Number = changes.Count + index + 1
+                } ) );
                 continue;
             }
 
-            foreach ( var ( start, length, revisionStart, revisionLength ) in Refine( left.Text, ls, ll, right.Text, rs, rl, options.Granularity, ct ) )
-            {
-                changes.Add( Change( left.Text, right.Text, changes.Count + 1, start, length, revisionStart, revisionLength, options ) );
-            }
+            var replaced = ChangeOf( block );
+            changes.Add( replaced );
+            formerParts.TryAdd( replaced.Fingerprint, parts );
         }
+
         if ( beforeIndex < left.Tokens.Count )
         {
             matches.Add( new( beforeIndex, afterIndex, left.Tokens.Count - beforeIndex ) );
@@ -157,15 +172,32 @@ public static partial class ComparisonEngine
         {
             Matches = matches.AsReadOnly(),
             Options = options,
-            TokenHunks = hunks.AsReadOnly(),
+            TokenHunks = shown.AsReadOnly(),
+            FormerParts = formerParts,
             RecomputedTokens = recomputed
         };
 
-        string Former( TokenHunk hunk )
+        IEnumerable<TextChange> ChangesOf( TokenHunk hunk )
+        {
+            if ( formers.GetValueOrDefault( hunk ) is { } former )
+                return
+                [
+                    ChangeOf( hunk ) with
+                    {
+                        FormerFingerprint = ChangeOf( former ).Fingerprint
+                    }
+                ];
+            var ( ls, ll ) = Range( left, hunk.BeforeIndex, hunk.BeforeCount );
+            var ( rs, rl ) = Range( right, hunk.AfterIndex, hunk.AfterCount );
+            return Refine( left.Text, ls, ll, right.Text, rs, rl, options.Granularity, ct )
+                .Select( range => Change( left.Text, right.Text, 0, range.BeforeStart, range.BeforeLength, range.AfterStart, range.AfterLength, options ) );
+        }
+
+        TextChange ChangeOf( TokenHunk hunk )
         {
             var ( ls, ll ) = Range( left, hunk.BeforeIndex, hunk.BeforeCount );
             var ( rs, rl ) = Range( right, hunk.AfterIndex, hunk.AfterCount );
-            return Change( left.Text, right.Text, 0, ls, ll, rs, rl, options ).Fingerprint;
+            return Change( left.Text, right.Text, changes.Count + 1, ls, ll, rs, rl, options );
         }
     }
 

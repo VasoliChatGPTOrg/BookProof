@@ -78,6 +78,10 @@ public sealed partial class TextProjection
     /// <summary>The index of the last block that begins at or before <paramref name="position"/>, or -1.</summary>
     internal int BlockIndexAt( int position ) => LastStartingAt( Blocks, block => block.Start, position );
 
+    /// <summary>Whether the text at the position is the beginning of a heading.</summary>
+    public bool BeginsHeading( int position ) => BlockIndexAt( position ) is >= 0 and var index && HtmlGrammar.Headings.Contains( Blocks[ index ].Kind ) &&
+        string.IsNullOrWhiteSpace( Text[ Blocks[ index ].Start .. position ] );
+
     private int SegmentIndexAt( int position ) => LastStartingAt( Segments, segment => segment.Start, position );
 
     /// <summary>The index of the last item, in projection order, that begins at or before the position, or -1.</summary>
