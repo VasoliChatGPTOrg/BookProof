@@ -81,7 +81,7 @@ public sealed partial class ShellChecks
 
             Color Palette( string key ) => SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, key )! );
 
-            void FieldKeepsItsSurface( Control[] fields, string part )
+            void FieldKeepsItsSurface( IReadOnlyList<Control> fields, string part )
             {
                 var faces = fields.Select( field => field.GetVisualDescendants().OfType<Border>().First( border => border.Name == part ) ).ToArray();
                 Assert.True( SolidColor( faces[ 1 ].Background ) == SolidColor( faces[ 0 ].Background ) && SolidColor( faces[ 1 ].BorderBrush ) == Palette( "Studio.Border" ),
@@ -94,7 +94,7 @@ public sealed partial class ShellChecks
         return;
 
         // The same field twice, the second one unavailable.
-        static T[] Pair<T>() where T : Control, new() => [ new(), new()
+        static IReadOnlyList<T> Pair<T>() where T : Control, new() => [ new(), new()
         {
             IsEnabled = false
         } ];

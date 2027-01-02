@@ -85,14 +85,20 @@ public sealed partial class ShellChecks
     {
         var ct = TestContext.Current.CancellationToken;
         var root = Path.Combine( TempDirectory, "pending" );
-        var document = new MemoryDocument( "book.bookproof", [ 1 ] ) { ReadOnly = true };
+        var document = new MemoryDocument( "book.bookproof", [ 1 ] )
+        {
+            ReadOnly = true
+        };
         var first = new PickedDocuments( root );
         var path = await first.OpenAsync( document );
         byte[] edited = [ 2, 3 ];
         await Assert.ThrowsAsync<IOException>( () => first.WriteAsync( path, File.WriteAllBytesAsync( path, edited, ct ) ) );
         Assert.Equal( [ 1 ], document.Bytes );
 
-        var restarted = new PickedDocuments( root ) { Reopen = _ => Task.FromResult<IPickedDocument?>( document ) };
+        var restarted = new PickedDocuments( root )
+        {
+            Reopen = _ => Task.FromResult<IPickedDocument?>( document )
+        };
         Directory.SetLastWriteTimeUtc( Path.GetDirectoryName( path )!, DateTime.UnixEpoch );
         for ( var choice = 0; choice < 33; choice ++ )
         {

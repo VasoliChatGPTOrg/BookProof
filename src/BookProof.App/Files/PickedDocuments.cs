@@ -84,7 +84,7 @@ internal sealed class PickedDocuments( string root )
             return;
         // The provider can fail even while closing the stream. Until then this is the only complete copy.
         var pending = PendingWrite( Path.GetDirectoryName( path ) );
-        File.Create( pending ).Dispose();
+        await File.Create( pending ).DisposeAsync();
         if ( !_open.TryGetValue( path, out var document ) )
         {
             throw new BookOperationRefusedException( UiText.Format( UiText.DocumentAccessLost, Path.GetFileName( path ) ) );
