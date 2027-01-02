@@ -242,6 +242,26 @@ public sealed partial class ShellSuite
         Assert.Empty( access.Activity );
     }
 
+    // #725 and #761. Returning to a book restores its activity, never the previous reader or its command grants.
+    [ AvaloniaFact( DisplayName = "Reopening a book cannot revive a previously permitted assistant" ) ]
+    public async Task AssistantReturnAfterSwitch()
+    {
+        var book = await BookAsync();
+        using var scope = AssistantView( book, out var session, out var access );
+        var read = access.Connect( Reader, AssistantPermission.Never, _ => throw new InvalidOperationException() )!;
+        access.SetOverride( AssistantRead.DocumentCount, AssistantPermission.Allow );
+        scope.OnChanged();
+        Assert.Equal( "1", await read( AssistantRead.DocumentCount ) );
+
+        session.SetBook( BookSide.Revision, await BookAsync() );
+        scope.OnChanged();
+        Assert.Empty( access.Activity );
+        session.SetBook( BookSide.Revision, book );
+        scope.OnChanged();
+        Assert.Null( await read( AssistantRead.DocumentCount ) );
+        Assert.True( Assert.Single( access.Activity ).Granted );
+    }
+
     // #709. The revision can be replaced by another EPUB with the same path while the confirmation is visible.
     [ AvaloniaFact( DisplayName = "Changing books isolates assistant activity and revokes access to the replacement" ) ]
     public async Task AssistantBookReplacement()

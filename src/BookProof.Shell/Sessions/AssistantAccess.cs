@@ -42,6 +42,7 @@ public sealed class AssistantAccess
     private static readonly ConditionalWeakTable<Book, Privacy> Books = new();
     private readonly ShellSession _view;
     private readonly Dictionary<AssistantRead, AssistantPermission> _overrides = [];
+    private ( Privacy Book, BookSide Side )? _connected;
     private long _connection;
     private long _consent;
     private bool _asking;
@@ -82,7 +83,7 @@ public sealed class AssistantAccess
 
     public void SetOverride( AssistantRead command, AssistantPermission? permission )
     {
-        InvalidateConsent();
+        _consent ++;
         if ( permission is { } rule )
         {
             _overrides[ command ] = rule;
@@ -93,10 +94,18 @@ public sealed class AssistantAccess
         }
     }
 
-    internal void InvalidateConsent() => _consent ++;
+    internal void OnSessionChanged()
+    {
+        _consent ++;
+        if ( _connected is { } target && ( target.Book != Active || target.Side != _view.Editing?.Workspace.ActiveSide ) )
+        {
+            Disconnect();
+        }
+    }
 
     public void Disconnect()
     {
+        _connected = null;
         _connection ++;
         _asking = false;
         _overrides.Clear();
@@ -111,13 +120,15 @@ public sealed class AssistantAccess
             endpoint.Destination is not { IsAbsoluteUri: true, Scheme: "https", UserInfo.Length: 0, AbsolutePath: "/", Query.Length: 0, Fragment.Length: 0 } ||
             Active is not { Hidden: false } privacy )
             return null;
+        var side = _view.Editing!.Workspace.ActiveSide;
+        _connected = ( privacy, side );
         var connection = _connection;
         return RequestAsync;
 
         async Task<string?> RequestAsync( AssistantRead command )
         {
             Dispatcher.UIThread.VerifyAccess();
-            if ( connection != _connection || privacy != Active || privacy.Hidden || _asking || !Enum.IsDefined( command ) )
+            if ( connection != _connection || privacy != Active || side != _view.Editing?.Workspace.ActiveSide || privacy.Hidden || _asking || !Enum.IsDefined( command ) )
                 return null;
 
             var session = _view.Editing!;

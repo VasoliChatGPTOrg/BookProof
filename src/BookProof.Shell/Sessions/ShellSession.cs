@@ -13,7 +13,7 @@ public sealed class ShellSession : ISessionParticipant<EditingSession>
 
     void ISessionParticipant<EditingSession>.OnChanged()
     {
-        Assistant.InvalidateConsent();
+        Assistant.OnSessionChanged();
         // Returning to the same layout later must not revive a superseded picker.
         if ( _pending is { IsCurrent: false } )
         {
