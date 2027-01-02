@@ -3,7 +3,7 @@
   "private": true,
   "description": "Smoke and document-workflow checks of the published WebAssembly site.",
   "devDependencies": {
-    "fflate": "0.8.3",
-    "playwright": "1.65.2"
+    "fflate": "0.8.4",
+    "playwright": "1.66.1"
   }
 }

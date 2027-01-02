@@ -49,8 +49,8 @@ Last checked on 3 December 2026. The SDK and bundled runtime, NuGet and npm were
 | github/codeql-action (CI only) | v4 | v4 | MIT action; CodeQL CLI license applies | github.com/github/codeql-action |
 | Node.js (browser checks) | 26 | 26.14.0 LTS | MIT | nodejs.org |
 | Java (Android build) | 21 (Microsoft OpenJDK) | 25 LTS | GPL-2.0 with Classpath Exception | setup-java |
-| Playwright | 1.65.2 | 1.66.1 | Apache-2.0 | npm |
-| fflate | 0.8.3 | 0.8.4 | MIT | npm |
+| Playwright | 1.66.1 | 1.66.1 | Apache-2.0 | npm |
+| fflate | 0.8.4 | 0.8.4 | MIT | npm |
 
 The licenses of distributed components are listed in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md); the
 packages' own license files ship under `licenses/` in every desktop package.
@@ -66,8 +66,9 @@ packages' own license files ship under `licenses/` in every desktop package.
   - PDFium 162 has no package for the browser. The newest one there is 160.0.8193, and every platform carries the same release.
   - The proposal raises `SkiaSharpApiVersion` to 4.159.0. Modules compiled against it do not load on Windows x86.
   - Svg.Skia 6.0.0 has the same minimums as 5.2.5, SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0. It has not been tried.
-- **Other newer releases** in the table above have not been tried. xunit.v3 4 is a new major version. Playwright moves together with the
-  container image that `build.yml` names.
+- **Browser tests** use Playwright 1.66.1 with the matching Noble image pinned by its OCI index digest in `build.yml` and fflate 0.8.4.
+  Update the lock and image together so all three engines match the client.
+- **Other newer releases** in the table above have not been tried. xunit.v3 4 is a new major version.
 
 - **Defects of Avalonia 12.2 that the application avoids.** Try the test that each entry names without its class after an upgrade,
   and remove the class when the test passes.
