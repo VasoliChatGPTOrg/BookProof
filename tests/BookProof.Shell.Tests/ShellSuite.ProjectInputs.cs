@@ -121,6 +121,23 @@ public sealed partial class ShellSuite
         Assert.True( host.Recent is { Kind: RecentFileKind.Original, Path: "current.html" } );
     }
 
+    // #742. A relocated project may be the current save destination. Never re-open the snapshot from before Save.
+    [ AvaloniaFact( DisplayName = "Opening the project chosen for Save loads the newly saved revision" ) ]
+    public async Task OpensProjectAfterSaving()
+    {
+        var host = new InputHost();
+        var revision = await BookAsync();
+        host.Session.SetBook( BookSide.Revision, revision );
+        host.Answer.SetResult( ConfirmationChoice.Save );
+        ProjectInputs<string> reader = new( host, new FileWriteState() );
+        using var operation = new LatestOperation();
+        using var request = operation.Begin();
+        Assert.True( await reader.LoadProjectAsync( "current.bookproof", true, request ) );
+        Assert.Equal( 1, host.Prompts );
+        Assert.Same( revision, host.Session.Project.After );
+        Assert.False( host.Session.Dirty );
+    }
+
     private sealed class InputHost : IProjectInputHost<string>
     {
         public EditingSession Session { get; set; } = new();
@@ -140,7 +157,10 @@ public sealed partial class ShellSuite
 
         public void Status( string message ) => Assert.False( string.IsNullOrEmpty( message ) );
 
-        public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, string? scan, CancellationToken ct ) => throw new NotSupportedException();
+        private ReviewProject _stored = new();
+
+        public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, string? scan, CancellationToken ct ) =>
+            Task.FromResult<( ReviewProject, string? )>( ( _stored, null ) );
 
         internal List<Func<bool>> Closures { get; } = [];
         internal int Prompts { get; private set; }
@@ -155,14 +175,24 @@ public sealed partial class ShellSuite
 
         public Task<ConfirmationChoice> ConfirmPdfAsync() => throw new NotSupportedException();
 
-        public Task SaveAsync() => throw new NotSupportedException();
+        public Task SaveAsync()
+        {
+            _stored = Session.Project;
+            Session.MarkSaved();
+            return Task.CompletedTask;
+        }
 
-        public Task PresentProjectAsync( ReviewProject project, string path, string? pdf, Action finish ) => throw new NotSupportedException();
+        public Task PresentProjectAsync( ReviewProject project, string path, string? pdf, Action finish )
+        {
+            Session = new( project );
+            finish();
+            return Task.CompletedTask;
+        }
 
         public Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, string prepared ) => throw new NotSupportedException();
 
         public void RestoreProjectPath( string? path ) => throw new NotSupportedException();
 
-        public void UpdateFileCommands() => throw new NotSupportedException();
+        public void UpdateFileCommands() => Assert.False( Session.Dirty );
     }
 }

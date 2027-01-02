@@ -30,11 +30,11 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
                 var previous = relocated?.Kind == kind ? IndexOf( entries, relocated ) : -1;
                 if ( previous >= 0 && previous != index )
                 {
-                    var updated = entry with { Pinned = entries[previous].Pinned || index >= 0 && entries[index].Pinned };
+                    var updated = entry with { Pinned = entries[ previous ].Pinned || index >= 0 && entries[ index ].Pinned };
                     return Ordered( entries.Select( ( item, position ) => position == previous ? updated : item )
                         .Where( ( _, position ) => position != index ) );
                 }
-                if ( index >= 0 && entries[index].Pinned )
+                if ( index >= 0 && entries[ index ].Pinned )
                     return null;
                 return Ordered( entries.Where( ( _, position ) => position != index ).Prepend( entry ) );
             } );
@@ -61,9 +61,9 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
     public bool TogglePin( RecentWorkspaceFile entry ) => _store.TryUpdate( entries =>
     {
         var index = IndexOf( entries, entry );
-        if ( index < 0 || entries[index].Pinned != entry.Pinned )
+        if ( index < 0 || entries[ index ].Pinned != entry.Pinned )
             return null;
-        var updated = entries[index] with { Pinned = !entry.Pinned };
+        var updated = entries[ index ] with { Pinned = !entry.Pinned };
         return Ordered( entries.Where( ( _, position ) => position != index ).Prepend( updated ) );
     } );
 
@@ -73,11 +73,11 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
         var target = IndexOf( entries, neighbor );
         if ( index < 0 || target < 0 || Math.Abs( index - target ) != 1 )
             return null;
-        if ( entries[index].Pinned != entry.Pinned || entries[target].Pinned != entry.Pinned
+        if ( entries[ index ].Pinned != entry.Pinned || entries[ target ].Pinned != entry.Pinned
             || ( neighbor.Kind == RecentFileKind.Project ) != ( entry.Kind == RecentFileKind.Project ) )
             return null;
         var reordered = entries.ToArray();
-        ( reordered[index], reordered[target] ) = ( reordered[target], reordered[index] );
+        ( reordered[ index ], reordered[ target ] ) = ( reordered[ target ], reordered[ index ] );
         return reordered;
     } );
 

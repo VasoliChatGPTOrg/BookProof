@@ -106,36 +106,41 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
     }
 
     /// <summary>A superseded open cannot discard drafts or start saving after its prompt returns.</summary>
-    public async Task<bool> ConfirmReplacementAsync( LatestOperation.Ticket? request = null )
+    public async Task<bool> ConfirmReplacementAsync( LatestOperation.Ticket? request = null ) =>
+        await ReplacementChoiceAsync( request ) != ConfirmationChoice.Cancel;
+
+    private async Task<ConfirmationChoice> ReplacementChoiceAsync( LatestOperation.Ticket? request )
     {
         if ( host.Closed || writes.InProgress || request is { IsCurrent: false } )
-            return false;
+            return ConfirmationChoice.Cancel;
         var session = Session;
         var version = session.ChangeVersion;
         if ( session is { Dirty: false, HasDrafts: false } )
-            return true;
+            return ConfirmationChoice.Replace;
         var result = await host.UnsavedProjectAsync();
         if ( request is { IsCurrent: false } )
-            return false;
+            return ConfirmationChoice.Cancel;
         if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
         {
             host.Status( ShellText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe );
-            return false;
+            return ConfirmationChoice.Cancel;
         }
         if ( result == ConfirmationChoice.Save )
         {
             await host.SaveAsync();
-            return request is not { IsCurrent: false } && ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
+            return request is not { IsCurrent: false } && ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false }
+                ? ConfirmationChoice.Save
+                : ConfirmationChoice.Cancel;
         }
         if ( result != ConfirmationChoice.Discard )
-            return false;
+            return ConfirmationChoice.Cancel;
         foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
         {
             buffer.Discard();
         }
 
         session.MarkSaved();
-        return true;
+        return ConfirmationChoice.Discard;
     }
 
     /// <summary>Opens a project, or a recovery version as unsaved work, and reports whether it became the current workspace.</summary>
@@ -150,8 +155,21 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         var ( project, pdf ) = await host.ReadProjectAsync( path, recovery?.Version.ScanPath, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
-        if ( confirmReplacement && !await ConfirmReplacementAsync( request ) || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
-            return false;
+        if ( confirmReplacement )
+        {
+            var choice = await ReplacementChoiceAsync( request );
+            if ( choice == ConfirmationChoice.Cancel || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
+                return false;
+
+            // #742. Save As can write the very path just selected, including through a link. Never present the pre-save snapshot.
+            if ( choice == ConfirmationChoice.Save )
+            {
+                var version = currentSession.ChangeVersion;
+                ( project, pdf ) = await host.ReadProjectAsync( path, recovery?.Version.ScanPath, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+                if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) || currentSession.ChangeVersion != version )
+                    return false;
+            }
+        }
 
         await host.PresentProjectAsync( project,
             path,

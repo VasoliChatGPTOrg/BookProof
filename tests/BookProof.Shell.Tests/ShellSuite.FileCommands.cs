@@ -91,7 +91,8 @@ public sealed partial class ShellSuite
             var first = new RecentWorkspaceFile( RecentFileKind.Revision, Path.Combine( folder.FullName, "one", "book.epub" ) );
             var second = new RecentWorkspaceFile( RecentFileKind.Revision, Path.Combine( folder.FullName, "two", "book.epub" ) );
             var original = first with { Kind = RecentFileKind.Original };
-            File.WriteAllText( settings, System.Text.Json.JsonSerializer.Serialize( new[] { new { first.Kind, first.Path } } ) );
+            var path = System.Text.Json.JsonEncodedText.Encode( first.Path );
+            File.WriteAllText( settings, $$"""[{"Kind":{{( int ) first.Kind}},"Path":"{{path}}"}]""" );
             var history = new RecentWorkspaceFiles( settings );
             Assert.Equal( first, Assert.Single( history.Read() ) );
             history.Remember( second.Kind, second.Path );
@@ -105,7 +106,7 @@ public sealed partial class ShellSuite
             Assert.False( history.Move( pinnedFirst, original ) );
             Assert.True( history.Move( pinnedFirst, pinnedSecond ) );
             history.Remember( second.Kind, second.Path );
-            for ( var index = 0; index < 10; index++ )
+            for ( var index = 0; index < 10; index ++ )
             {
                 history.Remember( RecentFileKind.Pdf, Path.Combine( folder.FullName, $"scan-{index}.pdf" ) );
             }
@@ -117,7 +118,7 @@ public sealed partial class ShellSuite
             Assert.False( reopened.TogglePin( original ) );
             Assert.True( reopened.TogglePin( pinnedFirst ) );
             Assert.Equal( pinnedSecond, Assert.Single( reopened.Read(), entry => entry.Pinned ) );
-            Assert.Equal( first, reopened.Read()[1] );
+            Assert.Equal( first, reopened.Read()[ 1 ] );
         }
         finally
         {

@@ -226,16 +226,22 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         {
             panel.Children.Add( Text( ShellText.NoRecentFiles, StudioClasses.Muted ) );
         }
-        for ( var index = 0; index < items.Length; index++ )
+        for ( var index = 0; index < items.Length; index ++ )
         {
-            var entry = items[index];
-            var project = entry.Kind == RecentFileKind.Project;
+            var entry = items[ index ];
+            var role = entry.Kind switch
+            {
+                RecentFileKind.Project => ShellText.BookProofProject,
+                RecentFileKind.Original => ControlsText.Original,
+                RecentFileKind.Revision => ControlsText.Revision,
+                _ => ShellText.OpenOriginalPDF
+            };
             var name = new StackPanel
             {
                 Children =
                 {
                     ChromeText( Path.GetFileNameWithoutExtension( entry.Path ), StudioClasses.Strong ),
-                    ChromeText( project ? ShellText.BookProofProject : Path.GetFileName( entry.Path ), StudioClasses.Muted )
+                    ChromeText( ControlsText.Format( ControlsText.TwoPartDetail, role, Path.GetFileName( entry.Path ) ), StudioClasses.Muted )
                 }
             };
             var button = new Button
@@ -245,13 +251,13 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                     ColumnDefinitions = new( "Auto,*,Auto" ),
                     Children =
                     {
-                        Glyph( entry.Pinned ? "pin" : project ? "document" : "book" ), At( name, 0, 1 ), At( Glyph( "chevron-right" ), 0, 2 )
+                        Glyph( entry.Pinned ? "pin" : entry.Kind == RecentFileKind.Project ? "document" : "book" ), At( name, 0, 1 ), At( Glyph( "chevron-right" ), 0, 2 )
                     }
                 },
                 Classes = { StudioClasses.Command, StudioClasses.ApplicationRecentItem }
             };
             button.ContextMenu = RecentOptions( items, index, reorder, reload );
-            Describe( button, entry.Path );
+            Describe( button, entry.Path, ControlsText.Format( ControlsText.TwoPartDetail, role, entry.Path ) );
             button.Click += ( _, _ ) =>
             {
                 _applicationMenu.Hide();
@@ -263,7 +269,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
 
     private ContextMenu RecentOptions( RecentWorkspaceFile[] items, int index, bool reorder, Action reload )
     {
-        var entry = items[index];
+        var entry = items[ index ];
         var menu = new ContextMenu();
         var pin = new MenuItem
         {
@@ -284,11 +290,11 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             var move = new MenuItem
             {
                 Header = title,
-                IsEnabled = reorder && target >= 0 && target < items.Length && items[target].Pinned == entry.Pinned
+                IsEnabled = reorder && target >= 0 && target < items.Length && items[ target ].Pinned == entry.Pinned
             };
             move.Click += ( _, _ ) =>
             {
-                recentFiles.Move( entry, items[target] );
+                recentFiles.Move( entry, items[ target ] );
                 reload();
             };
             menu.Items.Add( move );
