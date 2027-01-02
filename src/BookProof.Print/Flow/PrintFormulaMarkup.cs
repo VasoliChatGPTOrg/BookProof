@@ -80,7 +80,8 @@ internal static class PrintFormulaMarkup
             }
             else if ( label is not null )
             {
-                placed.Append( [ .. Enumerable.Range( Columns( placed.Children ), columns - Columns( placed.Children ) ).Select( _ => New( table, MathMlNames.Cell ) ), AsCell( table, label ) ] );
+                placed.Append( [ .. Enumerable.Range( Columns( placed.Children ), columns - Columns( placed.Children ) ).Select( _ => New( table, MathMlNames.Cell ) ),
+                    AsCell( table, label ) ] );
             }
         }
     }

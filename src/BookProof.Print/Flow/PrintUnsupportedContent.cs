@@ -15,18 +15,18 @@ internal static class PrintUnsupportedContent
 
     /// <summary>The elements of a formula the engine sets as they are, and those that only align or describe others.</summary>
     private static readonly FrozenSet<string> SupportedMath = MathMlNames.Layout.Concat(
-    [
-        MathMlNames.Root,
-        MathMlNames.Operator,
-        "maction",
-        MathMlNames.Fraction,
-        "none",
-        MathMlNames.Table,
-        MathMlNames.Fenced,
-        MathMlNames.LabeledRow,
-        MathMlNames.Cell,
-        "maligngroup",
-        "malignmark"
+        [
+            MathMlNames.Root,
+            MathMlNames.Operator,
+            "maction",
+            MathMlNames.Fraction,
+            "none",
+            MathMlNames.Table,
+            MathMlNames.Fenced,
+            MathMlNames.LabeledRow,
+            MathMlNames.Cell,
+            "maligngroup",
+            "malignmark"
     ] ).ToFrozenSet( StringComparer.Ordinal );
 
     /// <summary>One finding for each kind of element the engine cannot set in the document, with how often the document has it.</summary>
