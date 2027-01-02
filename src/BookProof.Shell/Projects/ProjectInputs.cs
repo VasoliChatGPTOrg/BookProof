@@ -201,7 +201,8 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         Task<( ReviewProject Project, TScan? Pdf )> ReadCandidateAsync() => host.ReadProjectAsync( path, recovery?.Version.ScanPath, request.Token );
     }
 
-    public async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request )
+    public async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request,
+        Func<Book, Task<bool>>? preview = null )
     {
         if ( writes.InProgress )
             return;
@@ -216,6 +217,8 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
 
         if ( !ReplacementSessionCurrent( session ) )
             return;
+        if ( preview is not null && !await AcceptPreviewAsync( session, request, () => preview( candidate ) ) )
+            return;
         if ( !session.CanAttachWithoutReplacement( side ) && !await ConfirmReplacementAsync( request ) )
             return;
         if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
@@ -227,14 +230,25 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         }
     }
 
-    public async Task OpenPdfAsync( Func<CancellationToken, Task<( ImmutableArray<byte> Content, TScan Pdf )>> read, string name, string? path,
-        LatestOperation.Ticket request )
+    private async Task<bool> AcceptPreviewAsync( EditingSession session, LatestOperation.Ticket request, Func<Task<bool>> show )
+    {
+        var version = session.ChangeVersion;
+        return await show() && request.IsCurrent && ReplacementSessionCurrent( session ) && session.ChangeVersion == version;
+    }
+
+    public async Task OpenPdfAsync( Func<CancellationToken, Task<( ImmutableArray<byte> Content, TScan Pdf )>> read,
+        string name,
+        string? path,
+        LatestOperation.Ticket request,
+        Func<ImmutableArray<byte>, Task<bool>>? preview = null )
     {
         if ( writes.InProgress )
             return;
         var session = Session;
         var ( bytes, prepared ) = await read( request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
+            return;
+        if ( preview is not null && !await AcceptPreviewAsync( session, request, () => preview( bytes ) ) )
             return;
         if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )
         {

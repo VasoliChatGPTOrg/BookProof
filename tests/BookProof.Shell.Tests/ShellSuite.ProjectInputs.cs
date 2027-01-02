@@ -121,6 +121,67 @@ public sealed partial class ShellSuite
         Assert.True( host.Recent is { Kind: RecentFileKind.Original, Path: "current.html" } );
     }
 
+    // #743. The confirmed input is the candidate the reader inspected, never a second read from a mutable path.
+    [ AvaloniaFact( DisplayName = "An original is attached and remembered only after accepting its preview" ) ]
+    public async Task PreviewOriginal()
+    {
+        var host = new InputHost();
+        var revision = await BookAsync();
+        host.Session.SetBook( BookSide.Revision, revision );
+        var original = await BookAsync();
+        ProjectInputs<string> reader = new( host, new FileWriteState() );
+        using var operation = new LatestOperation();
+        foreach ( var accept in new[] { false, true } )
+        {
+            using var request = operation.Begin();
+            var inspected = false;
+            await reader.OpenBookAsync( BookSide.Original,
+                _ => Task.FromResult( original ),
+                "original.html",
+                request,
+                candidate =>
+            {
+                Assert.Same( original, candidate );
+                Assert.Null( host.Session.Project.Before );
+                Assert.Null( host.Recent );
+                inspected = true;
+                return Task.FromResult( accept );
+            } );
+            Assert.True( inspected );
+            Assert.Same( revision, host.Session.Project.After );
+            Assert.Same( accept ? original : null, host.Session.Project.Before );
+            Assert.Equal( accept ? "original.html" : null, host.Recent?.Path );
+        }
+    }
+
+    // #743. A late confirmation cannot overwrite another operation or an edit made while the preview was open.
+    [ AvaloniaFact( DisplayName = "A cancelled or stale PDF preview preserves the current scan and recent history" ) ]
+    public async Task PreviewScan()
+    {
+        var host = new InputHost();
+        ProjectInputs<string> reader = new( host, new FileWriteState() );
+        using var operation = new LatestOperation();
+        using var request = operation.Begin();
+        ImmutableArray<byte> bytes = [ 1, 2, 3 ];
+        Task<( ImmutableArray<byte>, string )> Read( CancellationToken token ) => Task.FromResult( ( bytes, "prepared" ) );
+        await reader.OpenPdfAsync( Read, "scan.pdf", "scan.pdf", request, candidate =>
+        {
+            Assert.Equal( bytes, candidate );
+            return Task.FromResult( false );
+        } );
+        Assert.Null( host.Recent );
+        Assert.True( host.Session.Project.PdfContent.IsDefault );
+        var revision = await BookAsync();
+        await reader.OpenPdfAsync( Read, "scan.pdf", "scan.pdf", request, _ =>
+        {
+            host.Session.SetBook( BookSide.Revision, revision );
+            return Task.FromResult( true );
+        } );
+        Assert.Same( revision, host.Session.Project.After );
+        Assert.Null( host.Recent );
+        Assert.True( host.Session.Project.PdfContent.IsDefault );
+    }
+
     // #742. A relocated project may be the current save destination. Never re-open the snapshot from before Save.
     [ AvaloniaFact( DisplayName = "Opening the project chosen for Save loads the newly saved revision" ) ]
     public async Task OpensProjectAfterSaving()

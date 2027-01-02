@@ -45,7 +45,8 @@ public sealed partial class StudioWindow
                 path => LoadProjectLiveAsync( path ),
                 () => FileCommandUnavailable( ProjectFileCommands.Save ),
                 message => DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( ShellText.ProjectProperties, message ) ),
-                UiText.PDF ) );
+                UiText.PDF,
+                () => PdfPages.Scan.SourcePath ) );
     }
 
     private void RegisterApplicationMenu() =>

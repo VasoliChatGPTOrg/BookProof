@@ -320,7 +320,7 @@ public sealed partial class StudioWindow
 
     private Task OpenRecentAsync( RecentWorkspaceFile entry ) => OpenPathAsync( entry, true, offerRelocation: true );
 
-    private Task OpenPathAsync( RecentWorkspaceFile entry, bool confirmReplacement, bool offerRelocation = false ) => ReplaceInputAsync( async request =>
+    private Task OpenPathAsync( RecentWorkspaceFile entry, bool confirmReplacement, bool offerRelocation = false, bool preview = false ) => ReplaceInputAsync( async request =>
     {
         var path = entry.Path;
         var reader = ProjectReader;
@@ -331,6 +331,7 @@ public sealed partial class StudioWindow
             if ( !request.IsCurrent || await LocateRecentAsync( entry ) is not { } replacement )
                 return;
             path = replacement;
+            preview = true;
             // Only the successful input callback may change the history. A rejected draft replacement keeps the old path.
             reader = new( new ProjectInputHost( this, entry ), _fileWrites );
         }
@@ -343,12 +344,14 @@ public sealed partial class StudioWindow
                 await reader.LoadProjectAsync( path, confirmReplacement, request );
                 break;
             case RecentFileKind.Pdf:
-                await reader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request );
+                await reader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request,
+                    preview ? bytes => PreviewScanAsync( path, bytes, request ) : null );
                 break;
             case RecentFileKind.Original:
             case RecentFileKind.Revision:
                 var side = entry.Kind == RecentFileKind.Original ? BookSide.Original : BookSide.Revision;
-                await reader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request );
+                await reader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request,
+                    preview && side == BookSide.Original ? book => PreviewOriginalAsync( path, book ) : null );
                 break;
             default:
                 throw new ArgumentOutOfRangeException( nameof( entry ) );
@@ -405,7 +408,9 @@ public sealed partial class StudioWindow
         var patterns = side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ];
         return OperatingSystem.IsBrowser()
             ? OpenBrowserBookAsync( side, title, patterns )
-            : PickAndOpenAsync( title, patterns, path => OpenBookFromPathAsync( side, path ) );
+            : PickAndOpenAsync( title, patterns, path => side == BookSide.Original
+                ? OpenPathAsync( new( RecentFileKind.Original, path ), true, preview: true )
+                : OpenBookFromPathAsync( side, path ) );
     }
 
     private void RegisterFileCommands()
@@ -418,7 +423,7 @@ public sealed partial class StudioWindow
 
     private Task ChoosePdfAsync() => OperatingSystem.IsBrowser()
         ? OpenBrowserPdfAsync()
-        : PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync );
+        : PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], path => OpenPathAsync( new( RecentFileKind.Pdf, path ), true, preview: true ) );
 
     private Task ChooseProjectAsync() => PickAndOpenAsync( ShellText.OpenProject, [ FilePatterns.Project ], path => LoadProjectLiveAsync( path, confirmReplacement: true ) );
 }
