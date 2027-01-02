@@ -7,6 +7,7 @@ public sealed partial class PrintChecks
     // Issue #758 ("Preview generated headers and contents after reordering chapters. Cancel without mutation. Apply to print output only. Reject invalid ranges and verify page order in the
     // generated file"): the print follows the order of the chapters, and nothing that is done to it reaches the book.
     [ AvaloniaFact( DisplayName = "The print follows reordered chapters in its contents, headers and pages, and a cancelled or refused export leaves the book and the file" ) ]
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     public void PrintFollowsReorderedChapters()
     {
         var studio = OpenRevision( TwoChapterBook( Chapter( "Opening" ), Chapter( "Closing" ) ) );
@@ -26,6 +27,7 @@ public sealed partial class PrintChecks
         var reordered = Snapshot( studio.Session.Project.After! );
         Execute( studio, "workspace-print" );
         CheckOrder( "Closing", "Opening" );
+        SaveCapture( studio, "win19-758-reordered-chapters.png" );
 
         var print = studio.PrintPreview.Artifacts!;
         var pdf = Path.Combine( TempDirectory, "print-reordered.pdf" );

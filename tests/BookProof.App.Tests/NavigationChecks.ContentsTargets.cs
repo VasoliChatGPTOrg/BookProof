@@ -6,6 +6,7 @@ public sealed partial class NavigationChecks
     [ AvaloniaTheory( DisplayName = "The contents lead to two places of one file and a third in another with their row and caret, Back returns to each, and a missing target is reported beside a kept draft" ) ]
     [ InlineData( "view-code" ) ]
     [ InlineData( "view-design" ) ]
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     public void ContentsLeadToEveryTarget( string view )
     {
         const string contents = "<nav epub:type='toc'><ol><li><a href='book.xhtml#ford'>The ford</a></li><li><a href='book.xhtml#bank'>The bank</a></li><li><a href='second.xhtml#camp'>The camp</a></li>"
@@ -34,6 +35,7 @@ public sealed partial class NavigationChecks
         Go( "Lost file" );
         Assert.Equal( ( "second.xhtml", Missing( "Lost file", "lost.xhtml" ) ), ( studio.State.ActivePath, studio.GlobalStatus.Text ) );
         Assert.Equal( "Lost place", Marked() );
+        SaveCapture( studio, $"win19-729-missing-target-{view}.png" );
         foreach ( var place in places.Reverse() )
         {
             Execute( studio, "contents-back" );

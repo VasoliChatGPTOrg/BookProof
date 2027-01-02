@@ -8,6 +8,7 @@ public sealed partial class ProofingChecks
     // #756: "Jump from each profile to its file and range. ... Stop and rerun after an edit. Mark stale findings and confirm the
     // corrected issue disappears." Before, the proofing findings left the table with the first edit, unlike those of the audit.
     [ AvaloniaFact( DisplayName = "Proofing and accessibility findings lead to their ranges, stay listed as stale after an edit and lose the corrected one in the next check" ) ]
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     public void StaleFindingsStayUntilTheNextCheck()
     {
         const string head = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Findings</title></head><body>";
@@ -41,7 +42,7 @@ public sealed partial class ProofingChecks
         Pump( studio.WhenIdleAsync() );
         Assert.Equal( [ "ﬀ True", "ﬃ True" ], Listed() );
         Assert.True( basis.Text == ProofingText.ProofingFindingsStale && counter.Text == UiText.Format( ReviewText.ChangeIndexTotal, 1, 2 ), basis.Text + " " + counter.Text );
-        SaveCapture( studio, "proofing-stale-findings.png" );
+        SaveCapture( studio, "win19-756-stale-findings.png" );
         Assert.Contains( FindingsText.FindingStatusStale, proofing.Items[ 0 ]!.ToString(), StringComparison.Ordinal );
         proofing.SelectedIndex = 1;
         Assert.False( Find<ListBox>( studio, "StudioProofingSuggestions" ).IsVisible );

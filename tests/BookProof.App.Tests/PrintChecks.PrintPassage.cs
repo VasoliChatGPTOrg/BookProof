@@ -8,6 +8,7 @@ public sealed partial class PrintChecks
     // show updated pagination and verify the source EPUB remains unchanged"): the paragraph at the top of the shown page is on the shown
     // page after every step, although it stands on another page then, and returning to Print does not lead back to the editor's place.
     [ AvaloniaFact( DisplayName = "The print preview stays on its passage through margins, font, spreads, sheets and the Publishing workspace" ) ]
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     public void PreviewKeepsThePassage()
     {
         var studio = OpenPrintBook( 60 );
@@ -23,7 +24,7 @@ public sealed partial class PrintChecks
 
         Relaid( ( "size", PrintSettingValue.Of( 15m ) ) );
         Assert.True( preview.Artifacts!.PageCount > pages && preview.View.Page > page, $"A larger font did not take more pages: {pages} and {preview.Artifacts.PageCount}, page {preview.View.Page}" );
-        SaveCapture( studio, "print-preview-passage.png" );
+        SaveCapture( studio, "win19-757-preview-passage.png" );
 
         // Another workspace, and a change of the margins that is laid out only after the return.
         Execute( studio, "workspace-publishing" );

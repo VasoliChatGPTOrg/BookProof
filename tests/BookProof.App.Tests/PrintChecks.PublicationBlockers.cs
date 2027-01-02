@@ -5,6 +5,7 @@ public sealed partial class PrintChecks
     // #759: "Navigate to a broken reference, fix it and return to the same export settings. Recheck, export and open the result. Keep
     // the working book active." The whole way runs inside the Publishing workspace, through the commands that were there.
     [ AvaloniaFact( DisplayName = "A blocked publication leads to the broken reference and exports with the same choices once it is corrected" ) ]
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     public void PublicationResumesAfterABlocker()
     {
         const string head = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Blocked</title></head><body>";
@@ -19,7 +20,7 @@ public sealed partial class PrintChecks
         // The blocking check is chosen, although the missing author stands above it.
         CheckValidation( PublicationFinding.ValidationBlocksExport, canExport: false );
         Assert.Equal( PublicationFinding.Missing, studio.ShownPublicationReadiness![ PublicationCheckKind.Creator ].Finding );
-        SaveCapture( studio, "publication-blocked.png" );
+        SaveCapture( studio, "win19-759-blocked-publication.png" );
 
         Press( "StudioPublicationSettle" );
         var problems = Find<ListBox>( studio, "StudioProblems" );
