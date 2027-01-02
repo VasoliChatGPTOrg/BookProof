@@ -4016,11 +4016,6 @@ RibbonText.Link	Riksu
 RibbonText.Presentation	Tāmartu
 RibbonText.Proofing	Piqittu
 RibbonText.ResizeSourceColumns	Nukkur minīt šiddī išdi…
-RibbonText.RibbonAllPanels	Kal dappī
-RibbonText.RibbonConfiguration	Têrētu
-RibbonText.RibbonPanelLayouts	Šiknāt dappī
-RibbonText.RibbonSemanticStructure	Pitiq ṭēmi
-RibbonText.RibbonWindow	Aptu
 RibbonText.Ruler	Qan middati
 RibbonText.Size	Minītu
 RibbonText.Structure	Pitqu
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Nukkur nisḫi
 RibbonText.RibbonLinkExistingCitation	Rakās ša ibaššû
 RibbonText.RibbonUnlinkCitations	Paṭār nisḫī
 RibbonText.RibbonZoteroLibrary	Girginak Zotero
+RibbonText.RibbonWindow	Aptu
+RibbonText.RibbonAllPanels	Kal dappī
+RibbonText.RibbonPanelLayouts	Šiknāt dappī
+RibbonText.RibbonConfiguration	Têrētu
+RibbonText.RibbonSemanticStructure	Pitiq ṭēmi
+RibbonText.PurposeEdit	Nukkur šiṭri u simāti
+RibbonText.PurposeCompare	Šutēšur u šutamḫur išdī
+RibbonText.PurposeReading	Šasû u šaṭār tāmarti
+RibbonText.PurposePrint	Amār pitqi ša ṭuppi pānūma
+RibbonText.PurposeStructure	Šudūr rēšī
+RibbonText.PurposeReview	Barê takānāti
+RibbonText.PurposePublishing	Barê u šūṣû
+RibbonText.PurposeStyles	Šutēšur iškāri
+RibbonText.PurposeReferences	Paqād nisḫī
+RibbonText.PurposeAccessibility	Buʾʾû mārṣāti ša šasî
+RibbonText.PurposeAutomation	Epēš nukkuri ša illati
+RibbonText.PurposeDesigner	Šutēšur unūtī
+RibbonText.SwitchWorkspaceForLayout	Nasāq ašar šipri ša ištēniš izzazū ina pāni
 RichContentText.AddIndexEntry	Ruddû ana minût amāti
 RichContentText.AddTableColumnAfter	Ruddê šiddi arki annî
 RichContentText.AddTableColumnBefore	Ruddê šiddi maḫar annî
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Ḫīp alakti
 RichContentText.RibbonAutoIncrementPrintedPage	Pānu kanku ina ramānišu irabbi
 RichContentText.RibbonUsePdfPageForMarker	Pān PDF ana šimti
 ShellText.ActiveSourceZoom	Rubbê išdi ša inanna
-ShellText.Assistant	Rēṣu
-ShellText.AssistantActivity	Epšētu libbi epši
-ShellText.AssistantConnect	Libba epša rukus
-ShellText.AssistantNotAvailable	Libbu epšu ina BookProof annî ul ibašši. Mimma ša ṭuppīka ul illik.
-ShellText.AssistantPermissions	Purussê libbi epši
 ShellText.BookContentIsProcessedLocally	Qereb iškāri ina nēpeši annî inneppuš
 ShellText.ComputedPreview	Amār tēlīti
 ShellText.CssCascade	Tibkū
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Pirišti rēṣi
 ShellText.AssistantOffline	Rēṣu ul rakis. Qereb iškāri ana rēṣi ul innaddin.
 ShellText.AssistantHideBook	Adi iškāru annû petû eli kal rēṣī kutum
 ShellText.AssistantActivitySummary	Eršētu arkâtu ša iškāri annî — maḫrātu {0}, nasḫātu {1}
+ShellText.Assistant	Rēṣu
+ShellText.AssistantConnect	Libba epša rukus
+ShellText.AssistantPermissions	Purussê libbi epši
+ShellText.AssistantActivity	Epšētu libbi epši
+ShellText.AssistantNotAvailable	Libbu epšu ina BookProof annî ul ibašši. Mimma ša ṭuppīka ul illik.
+ShellText.SearchRecentItems	Buʾʾû šiprī u giṭṭī qerbūti
+ShellText.MoveRecentUp	Šūlû
+ShellText.MoveRecentDown	Šūrudu
+ShellText.LocateMissingFile	Buʾʾû giṭṭi ḫalqi {0}
+ShellText.BookHelp	Rēṣūtu
+ShellText.BookSamples	Giṭṭū ša tamšīli
 SourceEditingErrors.BrokenLinkMessage	Riksu “{0}” būša ū ašra ša ina iškāri lā ibaššû inambi.
 SourceEditingErrors.BrokenLinkRule	Riksu ḫepû
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kunuk išdi kīnu ul innammar; ullulu ezib.

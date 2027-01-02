@@ -4016,11 +4016,6 @@ RibbonText.Link	Nexus
 RibbonText.Presentation	Praesentatio
 RibbonText.Proofing	Correctura
 RibbonText.ResizeSourceColumns	Muta latitudinem columnarum fontium…
-RibbonText.RibbonAllPanels	Omnes plutei
-RibbonText.RibbonConfiguration	Constituta
-RibbonText.RibbonPanelLayouts	Dispositiones pluteorum
-RibbonText.RibbonSemanticStructure	Structura semantica
-RibbonText.RibbonWindow	Fenestra
 RibbonText.Ruler	Regula mensoria
 RibbonText.Size	Magnitudo
 RibbonText.Structure	Structura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Redige citationem
 RibbonText.RibbonLinkExistingCitation	Necte exstantem
 RibbonText.RibbonUnlinkCitations	Solve citationes
 RibbonText.RibbonZoteroLibrary	Bibliotheca Zotero
+RibbonText.RibbonWindow	Fenestra
+RibbonText.RibbonAllPanels	Omnes plutei
+RibbonText.RibbonPanelLayouts	Dispositiones pluteorum
+RibbonText.RibbonConfiguration	Constituta
+RibbonText.RibbonSemanticStructure	Structura semantica
+RibbonText.PurposeEdit	Redige textum et formulas
+RibbonText.PurposeCompare	Compone et confer fontes
+RibbonText.PurposeReading	Lege et annota
+RibbonText.PurposePrint	Praevide dispositionem paginae
+RibbonText.PurposeStructure	Ordina capita
+RibbonText.PurposeReview	Recense correcturas
+RibbonText.PurposePublishing	Valida et exporta
+RibbonText.PurposeStyles	Forma librum
+RibbonText.PurposeReferences	Administra citationes
+RibbonText.PurposeAccessibility	Reperi impedimenta lectionis
+RibbonText.PurposeAutomation	Exsequere mutationes coniunctim
+RibbonText.PurposeDesigner	Adapta instrumenta ad usum tuum
+RibbonText.SwitchWorkspaceForLayout	Primum elige officinam congruentem
 RichContentText.AddIndexEntry	Adde ad indicem
 RichContentText.AddTableColumnAfter	Adde columnam post
 RichContentText.AddTableColumnBefore	Adde columnam ante
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Divisio thematica
 RichContentText.RibbonAutoIncrementPrintedPage	Auge paginam impressam automatice
 RichContentText.RibbonUsePdfPageForMarker	Utere pagina PDF pro signo
 ShellText.ActiveSourceZoom	Amplificatio fontis activi
-ShellText.Assistant	Adjutor
-ShellText.AssistantActivity	Acta intelligentiae artificialis
-ShellText.AssistantConnect	Connecte intelligentiam artificialem
-ShellText.AssistantNotAvailable	In hac forma programmatis intelligentia artificialis non inest. E libris tuis nihil mittitur.
-ShellText.AssistantPermissions	Permissiones intelligentiae artificialis
 ShellText.BookContentIsProcessedLocally	Contentum libri in hoc instrumento tractatur
 ShellText.ComputedPreview	Specimen computatum
 ShellText.CssCascade	Cascata
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Secretum adiutoris
 ShellText.AssistantOffline	Nullus adiutor conexus est. Data libri nulli adiutori traduntur.
 ShellText.AssistantHideBook	Librum apertum omnibus adiutoribus cela
 ShellText.AssistantActivitySummary	Recentes huius libri petitiones — probatae {0}, reiectae {1}
+ShellText.Assistant	Adjutor
+ShellText.AssistantConnect	Connecte intelligentiam artificialem
+ShellText.AssistantPermissions	Permissiones intelligentiae artificialis
+ShellText.AssistantActivity	Acta intelligentiae artificialis
+ShellText.AssistantNotAvailable	In hac forma programmatis intelligentia artificialis non inest. E libris tuis nihil mittitur.
+ShellText.SearchRecentItems	Quaere opera recentia et fasciculos recentes
+ShellText.MoveRecentUp	Move sursum
+ShellText.MoveRecentDown	Move deorsum
+ShellText.LocateMissingFile	Reperi fasciculum absentem {0}
+ShellText.BookHelp	Auxilium
+ShellText.BookSamples	Fasciculi exemplares
 SourceEditingErrors.BrokenLinkMessage	Nexus “{0}” subsidium vel partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Nexus ruptus
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tessera fontis ipsa inveniri non potest; purgatio cancellata est.

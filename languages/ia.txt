@@ -4016,11 +4016,6 @@ RibbonText.Link	Ligamine
 RibbonText.Presentation	Presentation
 RibbonText.Proofing	Verification
 RibbonText.ResizeSourceColumns	Redimensionar columnas de fonte…
-RibbonText.RibbonAllPanels	Omne pannellos
-RibbonText.RibbonConfiguration	Parametros
-RibbonText.RibbonPanelLayouts	Dispositiones del pannellos
-RibbonText.RibbonSemanticStructure	Structura semantic
-RibbonText.RibbonWindow	Fenestra
 RibbonText.Ruler	Regula graduate
 RibbonText.Size	Dimension
 RibbonText.Structure	Structura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Modificar citation
 RibbonText.RibbonLinkExistingCitation	Ligar existente
 RibbonText.RibbonUnlinkCitations	Disligar citationes
 RibbonText.RibbonZoteroLibrary	Bibliotheca de Zotero
+RibbonText.RibbonWindow	Fenestra
+RibbonText.RibbonAllPanels	Omne pannellos
+RibbonText.RibbonPanelLayouts	Dispositiones del pannellos
+RibbonText.RibbonConfiguration	Parametros
+RibbonText.RibbonSemanticStructure	Structura semantic
+RibbonText.PurposeEdit	Modificar texto e codice
+RibbonText.PurposeCompare	Alinear e comparar fontes
+RibbonText.PurposeReading	Leger e annotar
+RibbonText.PurposePrint	Previsualisar le disposition del pagina
+RibbonText.PurposeStructure	Organisar capitulos
+RibbonText.PurposeReview	Verificar correctiones
+RibbonText.PurposePublishing	Validar e exportar
+RibbonText.PurposeStyles	Formatar le libro
+RibbonText.PurposeReferences	Gerer citationes
+RibbonText.PurposeAccessibility	Trovar obstaculos al lectura
+RibbonText.PurposeAutomation	Applicar modificationes in lotes
+RibbonText.PurposeDesigner	Personalisar utensiles
+RibbonText.SwitchWorkspaceForLayout	Selige primo le spatio de labor correspondente
 RichContentText.AddIndexEntry	Adder al indice
 RichContentText.AddTableColumnAfter	Adder columna post
 RichContentText.AddTableColumnBefore	Adder columna ante
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Separation thematic
 RichContentText.RibbonAutoIncrementPrintedPage	Auto-incrementar pagina imprimite
 RichContentText.RibbonUsePdfPageForMarker	Usar pagina PDF pro marcator
 ShellText.ActiveSourceZoom	Zoom del fonte active
-ShellText.Assistant	Assistente
-ShellText.AssistantActivity	Activitate de IA
-ShellText.AssistantConnect	Connecter IA
-ShellText.AssistantNotAvailable	Iste version non ha un assistente de IA. Nihil de tu libros es inviate.
-ShellText.AssistantPermissions	Permissiones de IA
 ShellText.BookContentIsProcessedLocally	Le contento del libro es processate localmente
 ShellText.ComputedPreview	Previsualisation calculate
 ShellText.CssCascade	Cascada
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Confidentialitate del assistente
 ShellText.AssistantOffline	Nulle assistente es connectite. Nulle dato del libro es compartite con assistentes.
 ShellText.AssistantHideBook	Celar iste libro a tote le assistentes durante que illo es aperte
 ShellText.AssistantActivitySummary	Demandas recente pro iste libro — acceptate {0}, refusate {1}
+ShellText.Assistant	Assistente
+ShellText.AssistantConnect	Connecter IA
+ShellText.AssistantPermissions	Permissiones de IA
+ShellText.AssistantActivity	Activitate de IA
+ShellText.AssistantNotAvailable	Iste version non ha un assistente de IA. Nihil de tu libros es inviate.
+ShellText.SearchRecentItems	Cercar in projectos e files recente
+ShellText.MoveRecentUp	Mover in alto
+ShellText.MoveRecentDown	Mover in basso
+ShellText.LocateMissingFile	Localisar le file mancante {0}
+ShellText.BookHelp	Adjuta
+ShellText.BookSamples	Files de exemplo
 SourceEditingErrors.BrokenLinkMessage	Le ligamine “{0}” nomina un ressource o fragmento que non es in le libro.
 SourceEditingErrors.BrokenLinkRule	Ligamine rupte
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Le tag exacte del fonte non pote esser localisate; le nettation ha essite cancellate.

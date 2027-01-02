@@ -4016,11 +4016,6 @@ RibbonText.Link	Enlace
 RibbonText.Presentation	Presentación
 RibbonText.Proofing	Corrección
 RibbonText.ResizeSourceColumns	Ajustar columnas de orígenes…
-RibbonText.RibbonAllPanels	Todos los paneles
-RibbonText.RibbonConfiguration	Configuración
-RibbonText.RibbonPanelLayouts	Disposiciones de paneles
-RibbonText.RibbonSemanticStructure	Estructura semántica
-RibbonText.RibbonWindow	Ventana
 RibbonText.Ruler	Regla
 RibbonText.Size	Tamaño
 RibbonText.Structure	Estructura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Editar cita
 RibbonText.RibbonLinkExistingCitation	Vincular existente
 RibbonText.RibbonUnlinkCitations	Desvincular citas
 RibbonText.RibbonZoteroLibrary	Biblioteca de Zotero
+RibbonText.RibbonWindow	Ventana
+RibbonText.RibbonAllPanels	Todos los paneles
+RibbonText.RibbonPanelLayouts	Disposiciones de paneles
+RibbonText.RibbonConfiguration	Configuración
+RibbonText.RibbonSemanticStructure	Estructura semántica
+RibbonText.PurposeEdit	Editar texto y código
+RibbonText.PurposeCompare	Alinear y comparar fuentes
+RibbonText.PurposeReading	Leer y añadir notas
+RibbonText.PurposePrint	Ver la vista previa del diseño de página
+RibbonText.PurposeStructure	Organizar capítulos
+RibbonText.PurposeReview	Revisar correcciones
+RibbonText.PurposePublishing	Validar y exportar
+RibbonText.PurposeStyles	Dar formato al libro
+RibbonText.PurposeReferences	Gestionar citas
+RibbonText.PurposeAccessibility	Detectar barreras de lectura
+RibbonText.PurposeAutomation	Aplicar cambios por lotes
+RibbonText.PurposeDesigner	Personalizar herramientas
+RibbonText.SwitchWorkspaceForLayout	Seleccione primero el espacio de trabajo correspondiente
 RichContentText.AddIndexEntry	Añadir al índice
 RichContentText.AddTableColumnAfter	Añadir columna después
 RichContentText.AddTableColumnBefore	Añadir columna antes
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Corte temático
 RichContentText.RibbonAutoIncrementPrintedPage	Autoincrementar página impresa
 RichContentText.RibbonUsePdfPageForMarker	Usar página del PDF para la marca
 ShellText.ActiveSourceZoom	Zoom del origen activo
-ShellText.Assistant	Asistente
-ShellText.AssistantActivity	Actividad de IA
-ShellText.AssistantConnect	Conectar IA
-ShellText.AssistantNotAvailable	Esta versión no incluye un asistente de IA. No se envía nada de sus libros.
-ShellText.AssistantPermissions	Permisos de IA
 ShellText.BookContentIsProcessedLocally	El contenido del libro se procesa localmente
 ShellText.ComputedPreview	Vista previa calculada
 ShellText.CssCascade	Cascada
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Privacidad del asistente
 ShellText.AssistantOffline	No hay ningún asistente conectado. No se comparten datos del libro con ningún asistente.
 ShellText.AssistantHideBook	Ocultar este libro a todos los asistentes mientras esté abierto
 ShellText.AssistantActivitySummary	Solicitudes recientes para este libro — aceptadas {0}, rechazadas {1}
+ShellText.Assistant	Asistente
+ShellText.AssistantConnect	Conectar IA
+ShellText.AssistantPermissions	Permisos de IA
+ShellText.AssistantActivity	Actividad de IA
+ShellText.AssistantNotAvailable	Esta versión no incluye un asistente de IA. No se envía nada de sus libros.
+ShellText.SearchRecentItems	Buscar en proyectos y archivos recientes
+ShellText.MoveRecentUp	Mover arriba
+ShellText.MoveRecentDown	Mover abajo
+ShellText.LocateMissingFile	Localizar el archivo que falta {0}
+ShellText.BookHelp	Ayuda
+ShellText.BookSamples	Archivos de ejemplo
 SourceEditingErrors.BrokenLinkMessage	El enlace «{0}» nombra un recurso o fragmento que no está en el libro.
 SourceEditingErrors.BrokenLinkRule	Enlace roto
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	No se encuentra la etiqueta exacta en el código fuente; la limpieza se canceló.

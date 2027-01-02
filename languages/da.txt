@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	Præsentation
 RibbonText.Proofing	Korrektur
 RibbonText.ResizeSourceColumns	Tilpas kildekolonner…
-RibbonText.RibbonAllPanels	Alle paneler
-RibbonText.RibbonConfiguration	Indstillinger
-RibbonText.RibbonPanelLayouts	Panellayouter
-RibbonText.RibbonSemanticStructure	Semantisk struktur
-RibbonText.RibbonWindow	Vindue
 RibbonText.Ruler	Lineal
 RibbonText.Size	Størrelse
 RibbonText.Structure	Struktur
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Rediger henvisning
 RibbonText.RibbonLinkExistingCitation	Tilknyt eksisterende
 RibbonText.RibbonUnlinkCitations	Fjern tilknytning
 RibbonText.RibbonZoteroLibrary	Zotero-bibliotek
+RibbonText.RibbonWindow	Vindue
+RibbonText.RibbonAllPanels	Alle paneler
+RibbonText.RibbonPanelLayouts	Panellayouter
+RibbonText.RibbonConfiguration	Indstillinger
+RibbonText.RibbonSemanticStructure	Semantisk struktur
+RibbonText.PurposeEdit	Rediger tekst og kode
+RibbonText.PurposeCompare	Juster og sammenlign kilder
+RibbonText.PurposeReading	Læs og tilføj noter
+RibbonText.PurposePrint	Se en forhåndsvisning af sidelayoutet
+RibbonText.PurposeStructure	Arranger kapitler
+RibbonText.PurposeReview	Kontrollér rettelser
+RibbonText.PurposePublishing	Valider og eksportér
+RibbonText.PurposeStyles	Formatér bogen
+RibbonText.PurposeReferences	Administrer kildehenvisninger
+RibbonText.PurposeAccessibility	Find hindringer for læsning
+RibbonText.PurposeAutomation	Udfør ændringer i grupper
+RibbonText.PurposeDesigner	Tilpas værktøjer
+RibbonText.SwitchWorkspaceForLayout	Vælg først det tilsvarende arbejdsområde
 RichContentText.AddIndexEntry	Føj til indeks
 RichContentText.AddTableColumnAfter	Tilføj kolonne efter
 RichContentText.AddTableColumnBefore	Tilføj kolonne før
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Tematisk skift
 RichContentText.RibbonAutoIncrementPrintedPage	Forøg trykt sidetal automatisk
 RichContentText.RibbonUsePdfPageForMarker	Brug PDF-side til mærke
 ShellText.ActiveSourceZoom	Zoom for aktiv kilde
-ShellText.Assistant	Assistent
-ShellText.AssistantActivity	AI-aktivitet
-ShellText.AssistantConnect	Tilslut AI
-ShellText.AssistantNotAvailable	Denne version har ingen AI-assistent. Intet fra dine bøger bliver sendt.
-ShellText.AssistantPermissions	AI-tilladelser
 ShellText.BookContentIsProcessedLocally	Bogens indhold behandles lokalt
 ShellText.ComputedPreview	Beregnet forhåndsvisning
 ShellText.CssCascade	Kaskade
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Assistentens privatliv
 ShellText.AssistantOffline	Ingen assistent er tilsluttet. Ingen bogdata deles med assistenter.
 ShellText.AssistantHideBook	Skjul bogen for alle assistenter, mens den er åben
 ShellText.AssistantActivitySummary	Seneste anmodninger om bogen – tilladt {0}, afvist {1}
+ShellText.Assistant	Assistent
+ShellText.AssistantConnect	Tilslut AI
+ShellText.AssistantPermissions	AI-tilladelser
+ShellText.AssistantActivity	AI-aktivitet
+ShellText.AssistantNotAvailable	Denne version har ingen AI-assistent. Intet fra dine bøger bliver sendt.
+ShellText.SearchRecentItems	Søg i seneste projekter og filer
+ShellText.MoveRecentUp	Flyt op
+ShellText.MoveRecentDown	Flyt ned
+ShellText.LocateMissingFile	Find den manglende fil {0}
+ShellText.BookHelp	Hjælp
+ShellText.BookSamples	Eksempelfiler
 SourceEditingErrors.BrokenLinkMessage	Linket ”{0}” henviser til en ressource eller et fragment, der ikke findes i bogen.
 SourceEditingErrors.BrokenLinkRule	Brudt link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Det nøjagtige kildetag kan ikke findes; oprydningen blev annulleret.

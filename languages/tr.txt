@@ -4016,11 +4016,6 @@ RibbonText.Link	Bağlantı
 RibbonText.Presentation	Sunum
 RibbonText.Proofing	Dil denetimi
 RibbonText.ResizeSourceColumns	Kaynak sütunlarını boyutlandır…
-RibbonText.RibbonAllPanels	Tüm paneller
-RibbonText.RibbonConfiguration	Ayarlar
-RibbonText.RibbonPanelLayouts	Panel düzenleri
-RibbonText.RibbonSemanticStructure	Anlamsal yapı
-RibbonText.RibbonWindow	Pencere
 RibbonText.Ruler	Cetvel
 RibbonText.Size	Boyut
 RibbonText.Structure	Yapı
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Atfı düzenle
 RibbonText.RibbonLinkExistingCitation	Var olanı bağla
 RibbonText.RibbonUnlinkCitations	Atıf bağını kaldır
 RibbonText.RibbonZoteroLibrary	Zotero kitaplığı
+RibbonText.RibbonWindow	Pencere
+RibbonText.RibbonAllPanels	Tüm paneller
+RibbonText.RibbonPanelLayouts	Panel düzenleri
+RibbonText.RibbonConfiguration	Ayarlar
+RibbonText.RibbonSemanticStructure	Anlamsal yapı
+RibbonText.PurposeEdit	Metni ve kodu düzenle
+RibbonText.PurposeCompare	Kaynakları hizala ve karşılaştır
+RibbonText.PurposeReading	Oku ve not ekle
+RibbonText.PurposePrint	Sayfa düzenini önizle
+RibbonText.PurposeStructure	Bölümleri sırala
+RibbonText.PurposeReview	Düzeltmeleri denetle
+RibbonText.PurposePublishing	Doğrula ve dışa aktar
+RibbonText.PurposeStyles	Kitabı biçimlendir
+RibbonText.PurposeReferences	Atıfları yönet
+RibbonText.PurposeAccessibility	Okuma engellerini bul
+RibbonText.PurposeAutomation	Toplu değişiklikleri uygula
+RibbonText.PurposeDesigner	Araçları özelleştir
+RibbonText.SwitchWorkspaceForLayout	Önce uygun çalışma alanını seçin
 RichContentText.AddIndexEntry	Dizine ekle
 RichContentText.AddTableColumnAfter	Sonrasına sütun ekle
 RichContentText.AddTableColumnBefore	Öncesine sütun ekle
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Tematik ayırıcı
 RichContentText.RibbonAutoIncrementPrintedPage	Basılı sayfayı otomatik artır
 RichContentText.RibbonUsePdfPageForMarker	İşaret için PDF sayfasını kullan
 ShellText.ActiveSourceZoom	Etkin kaynağın yakınlaştırması
-ShellText.Assistant	Yardımcı
-ShellText.AssistantActivity	Yapay zekâ etkinliği
-ShellText.AssistantConnect	Yapay zekâyı bağla
-ShellText.AssistantNotAvailable	Bu sürümde yapay zekâ yardımcısı yok. Kitaplarınızdan hiçbir şey gönderilmez.
-ShellText.AssistantPermissions	Yapay zekâ izinleri
 ShellText.BookContentIsProcessedLocally	Kitap içeriği yerel olarak işlenir
 ShellText.ComputedPreview	Hesaplanan önizleme
 ShellText.CssCascade	Basamaklama
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Asistan gizliliği
 ShellText.AssistantOffline	Bağlı asistan yok. Kitap verileri hiçbir asistanla paylaşılmıyor.
 ShellText.AssistantHideBook	Bu kitabı açık olduğu sürece tüm asistanlardan gizle
 ShellText.AssistantActivitySummary	Bu kitapla ilgili son istekler — kabul edilen {0}, reddedilen {1}
+ShellText.Assistant	Yardımcı
+ShellText.AssistantConnect	Yapay zekâyı bağla
+ShellText.AssistantPermissions	Yapay zekâ izinleri
+ShellText.AssistantActivity	Yapay zekâ etkinliği
+ShellText.AssistantNotAvailable	Bu sürümde yapay zekâ yardımcısı yok. Kitaplarınızdan hiçbir şey gönderilmez.
+ShellText.SearchRecentItems	Son projelerde ve dosyalarda ara
+ShellText.MoveRecentUp	Yukarı taşı
+ShellText.MoveRecentDown	Aşağı taşı
+ShellText.LocateMissingFile	Eksik {0} dosyasını bul
+ShellText.BookHelp	Yardım
+ShellText.BookSamples	Örnek dosyalar
 SourceEditingErrors.BrokenLinkMessage	“{0}” bağlantısı, kitapta olmayan bir dosyayı veya parçayı gösteriyor.
 SourceEditingErrors.BrokenLinkRule	Kırık bağlantı
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kaynak etiketinin tam yeri bulunamıyor; temizleme iptal edildi.

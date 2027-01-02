@@ -4016,11 +4016,6 @@ RibbonText.Link	ბმული
 RibbonText.Presentation	წარმოდგენა
 RibbonText.Proofing	კორექტურა
 RibbonText.ResizeSourceColumns	წყაროს სვეტების ზომის შეცვლა…
-RibbonText.RibbonAllPanels	ყველა პანელი
-RibbonText.RibbonConfiguration	პარამეტრები
-RibbonText.RibbonPanelLayouts	პანელების განლაგებები
-RibbonText.RibbonSemanticStructure	სემანტიკური სტრუქტურა
-RibbonText.RibbonWindow	ფანჯარა
 RibbonText.Ruler	სახაზავი
 RibbonText.Size	ზომა
 RibbonText.Structure	სტრუქტურა
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ციტირების რედაქტი�
 RibbonText.RibbonLinkExistingCitation	არსებულის დაკავშირება
 RibbonText.RibbonUnlinkCitations	ციტირებების კავშირის მოხსნა
 RibbonText.RibbonZoteroLibrary	Zotero-ს ბიბლიოთეკა
+RibbonText.RibbonWindow	ფანჯარა
+RibbonText.RibbonAllPanels	ყველა პანელი
+RibbonText.RibbonPanelLayouts	პანელების განლაგებები
+RibbonText.RibbonConfiguration	პარამეტრები
+RibbonText.RibbonSemanticStructure	სემანტიკური სტრუქტურა
+RibbonText.PurposeEdit	ტექსტისა და კოდის რედაქტირება
+RibbonText.PurposeCompare	წყაროების გასწორება და შედარება
+RibbonText.PurposeReading	კითხვა და შენიშვნების დამატება
+RibbonText.PurposePrint	გვერდის განლაგების წინასწარი ნახვა
+RibbonText.PurposeStructure	თავების დალაგება
+RibbonText.PurposeReview	შესწორებების შემოწმება
+RibbonText.PurposePublishing	შემოწმება და ექსპორტი
+RibbonText.PurposeStyles	წიგნის ფორმატირება
+RibbonText.PurposeReferences	ციტატების მართვა
+RibbonText.PurposeAccessibility	კითხვის დაბრკოლებების პოვნა
+RibbonText.PurposeAutomation	ცვლილებების ერთდროულად გამოყენება
+RibbonText.PurposeDesigner	ხელსაწყოების მორგება
+RibbonText.SwitchWorkspaceForLayout	ჯერ აირჩიეთ შესაბამისი სამუშაო სივრცე
 RichContentText.AddIndexEntry	საძიებელში დამატება
 RichContentText.AddTableColumnAfter	სვეტის დამატება შემდეგ
 RichContentText.AddTableColumnBefore	სვეტის დამატება წინ
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	თემატური წყვეტა
 RichContentText.RibbonAutoIncrementPrintedPage	ნაბეჭდი გვერდის ავტომატური ზრდა
 RichContentText.RibbonUsePdfPageForMarker	PDF-ის გვერდის გამოყენება ნიშნულისთვის
 ShellText.ActiveSourceZoom	აქტიური წყაროს მასშტაბი
-ShellText.Assistant	ასისტენტი
-ShellText.AssistantActivity	AI-ის აქტივობა
-ShellText.AssistantConnect	AI-ის დაკავშირება
-ShellText.AssistantNotAvailable	ამ ვერსიას AI ასისტენტი არ აქვს. თქვენი წიგნებიდან არაფერი იგზავნება.
-ShellText.AssistantPermissions	AI-ის ნებართვები
 ShellText.BookContentIsProcessedLocally	წიგნის შიგთავსი ლოკალურად მუშავდება
 ShellText.ComputedPreview	გამოთვლილი გადახედვა
 ShellText.CssCascade	კასკადი
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	ასისტენტის კონფიდე�
 ShellText.AssistantOffline	ასისტენტი არ არის დაკავშირებული. წიგნის მონაცემები ასისტენტებს არ გადაეცემა.
 ShellText.AssistantHideBook	დამალე ეს წიგნი ყველა ასისტენტისგან, სანამ ღიაა
 ShellText.AssistantActivitySummary	ამ წიგნის ბოლო მოთხოვნები — დაშვებული {0}, უარყოფილი {1}
+ShellText.Assistant	ასისტენტი
+ShellText.AssistantConnect	AI-ის დაკავშირება
+ShellText.AssistantPermissions	AI-ის ნებართვები
+ShellText.AssistantActivity	AI-ის აქტივობა
+ShellText.AssistantNotAvailable	ამ ვერსიას AI ასისტენტი არ აქვს. თქვენი წიგნებიდან არაფერი იგზავნება.
+ShellText.SearchRecentItems	ბოლო პროექტებისა და ფაილების ძიება
+ShellText.MoveRecentUp	ზემოთ გადატანა
+ShellText.MoveRecentDown	ქვემოთ გადატანა
+ShellText.LocateMissingFile	დაკარგული ფაილის {0} პოვნა
+ShellText.BookHelp	დახმარება
+ShellText.BookSamples	ფაილების ნიმუშები
 SourceEditingErrors.BrokenLinkMessage	ბმული „{0}“ მიუთითებს რესურსზე ან ფრაგმენტზე, რომელიც წიგნში არ არის.
 SourceEditingErrors.BrokenLinkRule	გაწყვეტილი ბმული
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	საწყის კოდში ზუსტი ტეგი ვერ მოიძებნა; გასუფთავება გაუქმდა.

@@ -4016,11 +4016,6 @@ RibbonText.Link	samjo'e
 RibbonText.Presentation	nu jarco
 RibbonText.Proofing	bangu cipra
 RibbonText.ResizeSourceColumns	stika lo krasi kamju…
-RibbonText.RibbonAllPanels	ro tanbo
-RibbonText.RibbonConfiguration	se stika
-RibbonText.RibbonPanelLayouts	lo stuzi morna pe lo tanbo
-RibbonText.RibbonSemanticStructure	smuni stura
-RibbonText.RibbonWindow	canko
 RibbonText.Ruler	merli grana
 RibbonText.Size	nilbra
 RibbonText.Structure	stura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	gafygau lo nu sitna
 RibbonText.RibbonLinkExistingCitation	jongau lo zasti
 RibbonText.RibbonUnlinkCitations	sepygau lo nu sitna
 RibbonText.RibbonZoteroLibrary	lo ckusro pe la'o gy. Zotero .gy.
+RibbonText.RibbonWindow	canko
+RibbonText.RibbonAllPanels	ro tanbo
+RibbonText.RibbonPanelLayouts	lo stuzi morna pe lo tanbo
+RibbonText.RibbonConfiguration	se stika
+RibbonText.RibbonSemanticStructure	smuni stura
+RibbonText.PurposeEdit	gafygau lo se ciska .e lo datni lerpoi
+RibbonText.PurposeCompare	pormei je karbi lo krasi
+RibbonText.PurposeReading	tcidu gi'e jmina lo pinka
+RibbonText.PurposePrint	purzga lo papri stura
+RibbonText.PurposeStructure	porgau lo ckupau
+RibbonText.PurposeReview	cipra lo te cikre
+RibbonText.PurposePublishing	cipra gi'e barbei
+RibbonText.PurposeStyles	sturgau lo cukta
+RibbonText.PurposeReferences	jitro lo nu sitna
+RibbonText.PurposeAccessibility	sisku lo fanta be lo nu tcidu
+RibbonText.PurposeAutomation	galfi lo so'i da ca lo pa nu zukte
+RibbonText.PurposeDesigner	stika lo tutci
+RibbonText.SwitchWorkspaceForLayout	cuxna lo mapti gunka stuzi ca lo pamoi
 RichContentText.AddIndexEntry	jmina fi lo ckuvlaste
 RichContentText.AddTableColumnAfter	jmina lo balvi kamju
 RichContentText.AddTableColumnBefore	jmina lo purci kamju
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	pagbu sepli
 RichContentText.RibbonAutoIncrementPrintedPage	zmiku zengau lo papri namcu
 RichContentText.RibbonUsePdfPageForMarker	pilno lo papri pe la'o gy. PDF .gy. lo sinxa
 ShellText.ActiveSourceZoom	jvinu nilbra be lo cabna krasi
-ShellText.Assistant	rutni menli
-ShellText.AssistantActivity	se zukte be le rutni menli
-ShellText.AssistantConnect	jongau le rutni menli
-ShellText.AssistantNotAvailable	no rutni menli cu nenri lo vi samselpla .i no da pe lo do cukta cu se benji
-ShellText.AssistantPermissions	se curmi be le rutni menli
 ShellText.BookContentIsProcessedLocally	lo se vasru be lo cukta cu se gunka ne'i lo vi skami
 ShellText.ComputedPreview	se kanji purja'o
 ShellText.CssCascade	javni porsi
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	lo ka sivni lo sidju
 ShellText.AssistantOffline	no sidju cu se jorne .i no sidju cu te benji lo datni be lo cukta
 ShellText.AssistantHideBook	ko mipri ti poi cukta ro sidju ca lo nu ri kalri
 ShellText.AssistantActivitySummary	lo cnino se cpedu be fi lo cukta zo'u {0} te curmi gi'e {1} se tolcru
+ShellText.Assistant	rutni menli
+ShellText.AssistantConnect	jongau le rutni menli
+ShellText.AssistantPermissions	se curmi be le rutni menli
+ShellText.AssistantActivity	se zukte be le rutni menli
+ShellText.AssistantNotAvailable	no rutni menli cu nenri lo vi samselpla .i no da pe lo do cukta cu se benji
+ShellText.SearchRecentItems	sisku lo puzi se pilno selgu'a .e lo puzi se pilno datnyvei
+ShellText.MoveRecentUp	gapru muvgau
+ShellText.MoveRecentDown	cnita muvgau
+ShellText.LocateMissingFile	sisku lo cirko datnyvei po'u {0}
+ShellText.BookHelp	sidju
+ShellText.BookSamples	mupli datnyvei
 SourceEditingErrors.BrokenLinkMessage	lo samjo'e po'u la'o gy. {0} .gy. cu sinxa lo datnyvei ja pagbu poi na zvati lo cukta
 SourceEditingErrors.BrokenLinkRule	spofu samjo'e
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	na ka'e facki fi lo stuzi be lo satci krasi tcita .i pu rivbi lo nu jisygau

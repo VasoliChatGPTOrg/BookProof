@@ -4016,11 +4016,6 @@ RibbonText.Link	dur
 RibbonText.Presentation	igi-bi
 RibbonText.Proofing	kab₂-du₁₁-ga inim-ma
 RibbonText.ResizeSourceColumns	gal-bi us₂-sar ama-sar-ra…
-RibbonText.RibbonAllPanels	iz-zi du₃-a-bi
-RibbonText.RibbonConfiguration	niĝ₂-ĝar-ra
-RibbonText.RibbonPanelLayouts	ki-ĝar iz-zi
-RibbonText.RibbonSemanticStructure	ĝeš-keše₂ šag₄-inim-ma
-RibbonText.RibbonWindow	ab-lal₃
 RibbonText.Ruler	gi-diš-ninda
 RibbonText.Size	gal-bi
 RibbonText.Structure	ĝeš-keše₂
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	mu-pad₃-da šu tag-ga-ab
 RibbonText.RibbonLinkExistingCitation	ĝal₂-la keše₂-da-ab
 RibbonText.RibbonUnlinkCitations	dur mu-pad₃-da du₈-ḫa-ab
 RibbonText.RibbonZoteroLibrary	ĝa₂-dub-ba Zotero
+RibbonText.RibbonWindow	ab-lal₃
+RibbonText.RibbonAllPanels	iz-zi du₃-a-bi
+RibbonText.RibbonPanelLayouts	ki-ĝar iz-zi
+RibbonText.RibbonConfiguration	niĝ₂-ĝar-ra
+RibbonText.RibbonSemanticStructure	ĝeš-keše₂ šag₄-inim-ma
+RibbonText.PurposeEdit	inim sar-ra u₃ ĝeš-ḫur šu tag-ga-ab
+RibbonText.PurposeCompare	ama-sar si sa₂-ab gaba sa₂-ab
+RibbonText.PurposeReading	šid-ab inim da-bi sar-ab
+RibbonText.PurposePrint	ĝeš-ḫur dub-ba igi-še₃ igi bar-ra-ab
+RibbonText.PurposeStructure	saĝ-sar si sa₂-ab
+RibbonText.PurposeReview	si-sa₂ en₃ tar-ra-ab
+RibbonText.PurposePublishing	en₃ tar-ra-ab e₃-ab
+RibbonText.PurposeStyles	eš₂-gar₃ si sa₂-ab
+RibbonText.PurposeReferences	mu-pad₃-da si sa₂-ab
+RibbonText.PurposeAccessibility	šid-da giri₃-keše₂ kiĝ₂-kiĝ₂-ab
+RibbonText.PurposeAutomation	šu tag-ga teš₂-ba ak-ab
+RibbonText.PurposeDesigner	ĝiš-kig₂-ti si sa₂-ab
+RibbonText.SwitchWorkspaceForLayout	ki-kiĝ₂ me-te-a igi-še₃ suḫ₅-ḫa-ab
 RichContentText.AddIndexEntry	mu-šid inim-ma-še₃ daḫ-ḫa-ab
 RichContentText.AddTableColumnAfter	us₂-sar eĝer-bi-a daḫ-ḫa-ab
 RichContentText.AddTableColumnBefore	us₂-sar igi-bi-še₃ daḫ-ḫa-ab
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	kud inim-ma
 RichContentText.RibbonAutoIncrementPrintedPage	šid im-gid₂-da ni₂-bi-a daḫ-ḫa-ab
 RichContentText.RibbonUsePdfPageForMarker	im-gid₂-da PDF ĝiskim-še₃ ĝar-ra-ab
 ShellText.ActiveSourceZoom	gur₄-gur₄ ama-sar kiĝ₂-ĝa₂
-ShellText.Assistant	šag₄ dim₂-ma
-ShellText.AssistantActivity	ak-ak šag₄ dim₂-ma
-ShellText.AssistantConnect	šag₄ dim₂-ma keše₂-da-ab
-ShellText.AssistantNotAvailable	šag₄ dim₂-ma šag₄ BookProof-ba-ka nu-ĝal₂. dub-zu-ta niĝ₂-na-me la-ba-du.
-ShellText.AssistantPermissions	di-kud šag₄ dim₂-ma
 ShellText.BookContentIsProcessedLocally	šag₄ eš₂-gar₃-ra kiĝ₂-bi ki-bi-a ib₂-ak-e
 ShellText.ComputedPreview	igi-bar-ra šid-da
 ShellText.CssCascade	us₂-sa ulutim₂
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	ad-ḫal a₂-tuku
 ShellText.AssistantOffline	a₂-tuku nu-da-la₂. šag₄ eš₂-gar₃-ra a₂-tuku-ra nu-na-šum₂.
 ShellText.AssistantHideBook	eš₂-gar₃ ne-en dur₂-bi bad-ra a₂-tuku šar₂-ra šu ba-ni-in-ti
 ShellText.AssistantActivitySummary	eš₂-gar₃ ne-en inim-ĝar gibil — šu ba-ti {0}, nu-ši-ti {1}
+ShellText.Assistant	šag₄ dim₂-ma
+ShellText.AssistantConnect	šag₄ dim₂-ma keše₂-da-ab
+ShellText.AssistantPermissions	di-kud šag₄ dim₂-ma
+ShellText.AssistantActivity	ak-ak šag₄ dim₂-ma
+ShellText.AssistantNotAvailable	šag₄ dim₂-ma šag₄ BookProof-ba-ka nu-ĝal₂. dub-zu-ta niĝ₂-na-me la-ba-du.
+ShellText.SearchRecentItems	kiĝ₂-ĝeš-ḫur im-sar gibil-gibil kiĝ₂-kiĝ₂-ab
+ShellText.MoveRecentUp	an-še₃ de₆-ab
+ShellText.MoveRecentDown	ki-še₃ de₆-ab
+ShellText.LocateMissingFile	im-sar ba-ug₇-ga {0} kiĝ₂-kiĝ₂-ab
+ShellText.BookHelp	a₂-taḫ
+ShellText.BookSamples	im-sar ĝeš-ḫur
 SourceEditingErrors.BrokenLinkMessage	dur “{0}”-e niĝ₂-ĝal₂-la ḫe₂-a ki-tur ḫe₂-a ib₂-pad₃-de₃, eš₂-gar₃-ra nu-ĝal₂.
 SourceEditingErrors.BrokenLinkRule	dur ku₅-da
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	zag-šu₄ ama-sar-ra zid nu-ub-da-pad₃-de₃; nam-sikil ba-taka₄.

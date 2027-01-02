@@ -4016,11 +4016,6 @@ RibbonText.Link	இணைப்பு
 RibbonText.Presentation	தோற்றம்
 RibbonText.Proofing	மெய்ப்பு
 RibbonText.ResizeSourceColumns	மூல நெடுவரிசைகளின் அளவை மாற்று…
-RibbonText.RibbonAllPanels	அனைத்துப் பலகங்களும்
-RibbonText.RibbonConfiguration	அமைப்புகள்
-RibbonText.RibbonPanelLayouts	பலகத் தளவமைப்புகள்
-RibbonText.RibbonSemanticStructure	சொற்பொருள் கட்டமைப்பு
-RibbonText.RibbonWindow	சாளரம்
 RibbonText.Ruler	அளவுகோல்
 RibbonText.Size	அளவு
 RibbonText.Structure	கட்டமைப்பு
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	மேற்கோளைத் திருத்�
 RibbonText.RibbonLinkExistingCitation	இருப்பதை இணை
 RibbonText.RibbonUnlinkCitations	மேற்கோள் இணைப்புகளை அகற்று
 RibbonText.RibbonZoteroLibrary	Zotero நூலகம்
+RibbonText.RibbonWindow	சாளரம்
+RibbonText.RibbonAllPanels	அனைத்துப் பலகங்களும்
+RibbonText.RibbonPanelLayouts	பலகத் தளவமைப்புகள்
+RibbonText.RibbonConfiguration	அமைப்புகள்
+RibbonText.RibbonSemanticStructure	சொற்பொருள் கட்டமைப்பு
+RibbonText.PurposeEdit	உரையையும் குறியீட்டையும் திருத்து
+RibbonText.PurposeCompare	மூலங்களைச் சீரமைத்து ஒப்பிடு
+RibbonText.PurposeReading	படித்துக் குறிப்புகளைச் சேர்
+RibbonText.PurposePrint	பக்கத் தளவமைப்பை முன்னோட்டமிடு
+RibbonText.PurposeStructure	அத்தியாயங்களை வரிசைப்படுத்து
+RibbonText.PurposeReview	திருத்தங்களைச் சரிபார்
+RibbonText.PurposePublishing	சரிபார்த்து ஏற்றுமதி செய்
+RibbonText.PurposeStyles	புத்தகத்தை வடிவமை
+RibbonText.PurposeReferences	மேற்கோள்களை நிர்வகி
+RibbonText.PurposeAccessibility	வாசிப்புத் தடைகளைக் கண்டறி
+RibbonText.PurposeAutomation	மாற்றங்களை மொத்தமாகப் பயன்படுத்து
+RibbonText.PurposeDesigner	கருவிகளைத் தனிப்பயனாக்கு
+RibbonText.SwitchWorkspaceForLayout	முதலில் பொருத்தமான பணியிடத்தைத் தேர்ந்தெடு
 RichContentText.AddIndexEntry	சொல்லடைவில் சேர்
 RichContentText.AddTableColumnAfter	பின்னால் நெடுவரிசையைச் சேர்
 RichContentText.AddTableColumnBefore	முன்னால் நெடுவரிசையைச் சேர்
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	கருப்பொருள் முற�
 RichContentText.RibbonAutoIncrementPrintedPage	அச்சுப் பக்க எண்ணைத் தானாக உயர்த்து
 RichContentText.RibbonUsePdfPageForMarker	குறிக்கு PDF பக்கத்தைப் பயன்படுத்து
 ShellText.ActiveSourceZoom	செயலில் உள்ள மூலத்தின் ஜூம்
-ShellText.Assistant	உதவியாளர்
-ShellText.AssistantActivity	AI செயல்பாடு
-ShellText.AssistantConnect	AI-ஐ இணை
-ShellText.AssistantNotAvailable	இந்தப் பதிப்பில் AI உதவியாளர் இல்லை. உங்கள் புத்தகங்களிலிருந்து எதுவும் அனுப்பப்படாது.
-ShellText.AssistantPermissions	AI அனுமதிகள்
 ShellText.BookContentIsProcessedLocally	நூலின் உள்ளடக்கம் சாதனத்திலேயே செயலாக்கப்படுகிறது
 ShellText.ComputedPreview	கணக்கிட்ட முன்னோட்டம்
 ShellText.CssCascade	அடுக்குமுறை
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	உதவியாளர் தனியுரிம�
 ShellText.AssistantOffline	எந்த உதவியாளரும் இணைக்கப்படவில்லை. நூலின் தரவு எந்த உதவியாளருடனும் பகிரப்படவில்லை.
 ShellText.AssistantHideBook	இந்த நூல் திறந்திருக்கும் வரை எல்லா உதவியாளர்களிடமிருந்தும் மறை
 ShellText.AssistantActivitySummary	இந்த நூலுக்கான அண்மைக் கோரிக்கைகள் — ஏற்றவை {0}, மறுத்தவை {1}
+ShellText.Assistant	உதவியாளர்
+ShellText.AssistantConnect	AI-ஐ இணை
+ShellText.AssistantPermissions	AI அனுமதிகள்
+ShellText.AssistantActivity	AI செயல்பாடு
+ShellText.AssistantNotAvailable	இந்தப் பதிப்பில் AI உதவியாளர் இல்லை. உங்கள் புத்தகங்களிலிருந்து எதுவும் அனுப்பப்படாது.
+ShellText.SearchRecentItems	சமீபத்திய திட்டப்பணிகளையும் கோப்புகளையும் தேடு
+ShellText.MoveRecentUp	மேலே நகர்த்து
+ShellText.MoveRecentDown	கீழே நகர்த்து
+ShellText.LocateMissingFile	காணாமல் போன {0} கோப்பைக் கண்டறி
+ShellText.BookHelp	உதவி
+ShellText.BookSamples	மாதிரிக் கோப்புகள்
 SourceEditingErrors.BrokenLinkMessage	“{0}” இணைப்பு, நூலில் இல்லாத வளத்தை அல்லது துண்டைக் குறிப்பிடுகிறது.
 SourceEditingErrors.BrokenLinkRule	உடைந்த இணைப்பு
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	மூலத்தில் சரியான குறிச்சொல்லைக் கண்டறிய முடியவில்லை; தூய்மையாக்கம் ரத்துசெய்யப்பட்டது.

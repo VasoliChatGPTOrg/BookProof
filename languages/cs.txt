@@ -4016,11 +4016,6 @@ RibbonText.Link	Odkaz
 RibbonText.Presentation	Prezentace
 RibbonText.Proofing	Korektura
 RibbonText.ResizeSourceColumns	Změnit šířku sloupců zdrojů…
-RibbonText.RibbonAllPanels	Všechny panely
-RibbonText.RibbonConfiguration	Nastavení
-RibbonText.RibbonPanelLayouts	Rozložení panelů
-RibbonText.RibbonSemanticStructure	Sémantická struktura
-RibbonText.RibbonWindow	Okno
 RibbonText.Ruler	Pravítko
 RibbonText.Size	Velikost
 RibbonText.Structure	Struktura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Upravit citaci
 RibbonText.RibbonLinkExistingCitation	Propojit stávající
 RibbonText.RibbonUnlinkCitations	Zrušit propojení citací
 RibbonText.RibbonZoteroLibrary	Knihovna Zotero
+RibbonText.RibbonWindow	Okno
+RibbonText.RibbonAllPanels	Všechny panely
+RibbonText.RibbonPanelLayouts	Rozložení panelů
+RibbonText.RibbonConfiguration	Nastavení
+RibbonText.RibbonSemanticStructure	Sémantická struktura
+RibbonText.PurposeEdit	Upravit text a kód
+RibbonText.PurposeCompare	Zarovnat a porovnat zdroje
+RibbonText.PurposeReading	Číst a přidávat poznámky
+RibbonText.PurposePrint	Zobrazit náhled rozložení stránky
+RibbonText.PurposeStructure	Uspořádat kapitoly
+RibbonText.PurposeReview	Zkontrolovat opravy
+RibbonText.PurposePublishing	Ověřit a exportovat
+RibbonText.PurposeStyles	Formátovat knihu
+RibbonText.PurposeReferences	Spravovat citace
+RibbonText.PurposeAccessibility	Najít překážky při čtení
+RibbonText.PurposeAutomation	Provést hromadné změny
+RibbonText.PurposeDesigner	Přizpůsobit nástroje
+RibbonText.SwitchWorkspaceForLayout	Nejprve vyberte odpovídající pracovní prostor
 RichContentText.AddIndexEntry	Přidat do rejstříku
 RichContentText.AddTableColumnAfter	Přidat sloupec za
 RichContentText.AddTableColumnBefore	Přidat sloupec před
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Tematický předěl
 RichContentText.RibbonAutoIncrementPrintedPage	Automaticky zvyšovat číslo stránky
 RichContentText.RibbonUsePdfPageForMarker	Použít stránku PDF pro značku
 ShellText.ActiveSourceZoom	Měřítko aktivního zdroje
-ShellText.Assistant	Asistent
-ShellText.AssistantActivity	Aktivita AI
-ShellText.AssistantConnect	Připojit AI
-ShellText.AssistantNotAvailable	Tato verze neobsahuje asistenta AI. Z vašich knih se nic neodesílá.
-ShellText.AssistantPermissions	Oprávnění AI
 ShellText.BookContentIsProcessedLocally	Obsah knihy se zpracovává místně
 ShellText.ComputedPreview	Vypočtený náhled
 ShellText.CssCascade	Kaskáda
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Soukromí asistenta
 ShellText.AssistantOffline	Není připojen žádný asistent. Údaje o knize se s asistenty nesdílejí.
 ShellText.AssistantHideBook	Skrýt tuto knihu před všemi asistenty, dokud je otevřená
 ShellText.AssistantActivitySummary	Nedávné žádosti o tuto knihu — povoleno {0}, zamítnuto {1}
+ShellText.Assistant	Asistent
+ShellText.AssistantConnect	Připojit AI
+ShellText.AssistantPermissions	Oprávnění AI
+ShellText.AssistantActivity	Aktivita AI
+ShellText.AssistantNotAvailable	Tato verze neobsahuje asistenta AI. Z vašich knih se nic neodesílá.
+ShellText.SearchRecentItems	Prohledat nedávné projekty a soubory
+ShellText.MoveRecentUp	Přesunout nahoru
+ShellText.MoveRecentDown	Přesunout dolů
+ShellText.LocateMissingFile	Vyhledat chybějící soubor {0}
+ShellText.BookHelp	Nápověda
+ShellText.BookSamples	Ukázkové soubory
 SourceEditingErrors.BrokenLinkMessage	Odkaz „{0}“ uvádí prostředek nebo fragment, který v knize není.
 SourceEditingErrors.BrokenLinkRule	Nefunkční odkaz
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Přesný tag ve zdroji nelze najít; čištění bylo zrušeno.

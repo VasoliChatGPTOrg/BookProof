@@ -4016,11 +4016,6 @@ RibbonText.Link	קטרא
 RibbonText.Presentation	חזותא
 RibbonText.Proofing	בחינת לשנא
 RibbonText.ResizeSourceColumns	השני פתי עמודי מבועא…
-RibbonText.RibbonAllPanels	כל כתליא
-RibbonText.RibbonConfiguration	תקנתא
-RibbonText.RibbonPanelLayouts	סדרי כתליא
-RibbonText.RibbonSemanticStructure	אשרן משמעא
-RibbonText.RibbonWindow	כותא
 RibbonText.Ruler	קנה משחתא
 RibbonText.Size	משחתא
 RibbonText.Structure	אשרנא
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	השני שהדותא
 RibbonText.RibbonLinkExistingCitation	קטר די איתי
 RibbonText.RibbonUnlinkCitations	העדי קטר שהדותא
 RibbonText.RibbonZoteroLibrary	בית ספריא די Zotero
+RibbonText.RibbonWindow	כותא
+RibbonText.RibbonAllPanels	כל כתליא
+RibbonText.RibbonPanelLayouts	סדרי כתליא
+RibbonText.RibbonConfiguration	תקנתא
+RibbonText.RibbonSemanticStructure	אשרן משמעא
+RibbonText.PurposeEdit	השני כתבא ורשמין
+RibbonText.PurposeCompare	סדר ושוי מבועיא
+RibbonText.PurposeReading	קרי ורשם
+RibbonText.PurposePrint	חזי לוקדם סדר דפא
+RibbonText.PurposeStructure	סדר פרקיא
+RibbonText.PurposeReview	בקר תקוניא
+RibbonText.PurposePublishing	בקר והנפק
+RibbonText.PurposeStyles	סדר ספרא
+RibbonText.PurposeReferences	סדר שהדון
+RibbonText.PurposeAccessibility	בקר מכשלי קריא
+RibbonText.PurposeAutomation	השני כחדה
+RibbonText.PurposeDesigner	תקן מאניא
+RibbonText.SwitchWorkspaceForLayout	בחר בקדמיתא אתר עבידתא די יאות
 RichContentText.AddIndexEntry	הוסף לרשימת מליא
 RichContentText.AddTableColumnAfter	הוסף עמוד בתר
 RichContentText.AddTableColumnBefore	הוסף עמוד קדם
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	פסק עניינא
 RichContentText.RibbonAutoIncrementPrintedPage	הסק מנין דפא חתימא מן נפשה
 RichContentText.RibbonUsePdfPageForMarker	עבד רשם מן דף PDF
 ShellText.ActiveSourceZoom	רבות מבועא די כען
-ShellText.Assistant	עדורא
-ShellText.AssistantActivity	עובדי הונא עבידא
-ShellText.AssistantConnect	קטר הונא עבידא
-ShellText.AssistantNotAvailable	בנסחתא דא לא איתי הונא עבידא. מן ספריך לא משתלח מנדעם.
-ShellText.AssistantPermissions	רשותא דהונא עבידא
 ShellText.BookContentIsProcessedLocally	תוכן ספרא מתעבד בחשובא דנה
 ShellText.ComputedPreview	חזוא קדמיא חשיבא
 ShellText.CssCascade	סדר דתיא
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	רזא דמסייענא
 ShellText.AssistantOffline	לית מסייענא דאתחבר. מלי ספרא לא מתיהבן לשום מסייענא.
 ShellText.AssistantHideBook	טמר ספרא דנה מן כל מסייעניא עד די פתיח הוא
 ShellText.AssistantActivitySummary	בעותא אחרנייתא על ספרא דנה — אתקבלו ⁨{0}⁩, אתרחקו ⁨{1}⁩
+ShellText.Assistant	עדורא
+ShellText.AssistantConnect	קטר הונא עבידא
+ShellText.AssistantPermissions	רשותא דהונא עבידא
+ShellText.AssistantActivity	עובדי הונא עבידא
+ShellText.AssistantNotAvailable	בנסחתא דא לא איתי הונא עבידא. מן ספריך לא משתלח מנדעם.
+ShellText.SearchRecentItems	בקר עבידן ומגלן חדתן
+ShellText.MoveRecentUp	הסק
+ShellText.MoveRecentDown	החת
+ShellText.LocateMissingFile	בקר מגלה די אבדת ⁨{0}⁩
+ShellText.BookHelp	עדרא
+ShellText.BookSamples	מגלן למשל
 SourceEditingErrors.BrokenLinkMessage	קטרא ״⁨{0}⁩״ דכר נכס או סכה די לא איתי בספרא.
 SourceEditingErrors.BrokenLinkRule	קטר תביר
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	תו מבועא נפשה לא השתכח; דכותא התבטלת.

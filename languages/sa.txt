@@ -4016,11 +4016,6 @@ RibbonText.Link	परिसन्धिः
 RibbonText.Presentation	प्रस्तुतिः
 RibbonText.Proofing	भाषापरीक्षा
 RibbonText.ResizeSourceColumns	आकरस्तम्भानां परिमाणं परिवर्त्यताम्…
-RibbonText.RibbonAllPanels	सर्वाणि फलकानि
-RibbonText.RibbonConfiguration	व्यवस्थाः
-RibbonText.RibbonPanelLayouts	फलकसंस्थानानि
-RibbonText.RibbonSemanticStructure	अर्थसंरचना
-RibbonText.RibbonWindow	गवाक्षः
 RibbonText.Ruler	मानदण्डः
 RibbonText.Size	परिमाणम्
 RibbonText.Structure	संरचना
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	उल्लेखः सम्पाद्यत�
 RibbonText.RibbonLinkExistingCitation	विद्यमानः सम्बध्यताम्
 RibbonText.RibbonUnlinkCitations	उल्लेखाः वियोज्यन्ताम्
 RibbonText.RibbonZoteroLibrary	Zotero-ग्रन्थालयः
+RibbonText.RibbonWindow	गवाक्षः
+RibbonText.RibbonAllPanels	सर्वाणि फलकानि
+RibbonText.RibbonPanelLayouts	फलकसंस्थानानि
+RibbonText.RibbonConfiguration	व्यवस्थाः
+RibbonText.RibbonSemanticStructure	अर्थसंरचना
+RibbonText.PurposeEdit	पाठः सङ्केतश्च सम्पाद्येताम्
+RibbonText.PurposeCompare	मूलग्रन्थाः समीकृत्य तुल्यन्ताम्
+RibbonText.PurposeReading	पठ्यतां टिप्पण्यश्च लिख्यन्ताम्
+RibbonText.PurposePrint	पृष्ठविन्यासः पूर्वं दृश्यताम्
+RibbonText.PurposeStructure	अध्यायाः क्रमेण स्थाप्यन्ताम्
+RibbonText.PurposeReview	संशोधनानि परीक्ष्यन्ताम्
+RibbonText.PurposePublishing	परीक्ष्य बहिर्नीयताम्
+RibbonText.PurposeStyles	ग्रन्थस्य स्वरूपं विन्यस्यताम्
+RibbonText.PurposeReferences	उद्धरणानि व्यवस्थाप्यन्ताम्
+RibbonText.PurposeAccessibility	पठनविघ्नाः अन्विष्यन्ताम्
+RibbonText.PurposeAutomation	परिवर्तनानि युगपत् क्रियन्ताम्
+RibbonText.PurposeDesigner	उपकरणानि यथेच्छं विन्यस्यन्ताम्
+RibbonText.SwitchWorkspaceForLayout	प्रथमम् अनुरूपं कार्यक्षेत्रं चीयताम्
 RichContentText.AddIndexEntry	अनुक्रमणिकायां योज्यताम्
 RichContentText.AddTableColumnAfter	स्तम्भः परं योज्यताम्
 RichContentText.AddTableColumnBefore	स्तम्भः पूर्वं योज्यताम्
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	विषयभङ्गः
 RichContentText.RibbonAutoIncrementPrintedPage	मुद्रितपृष्ठाङ्कः स्वयं वर्ध्यताम्
 RichContentText.RibbonUsePdfPageForMarker	चिह्नाय PDF-पृष्ठं प्रयुज्यताम्
 ShellText.ActiveSourceZoom	सक्रियाकरस्य आवर्धनम्
-ShellText.Assistant	सहायकः
-ShellText.AssistantActivity	कृतबुद्धेः कर्माणि
-ShellText.AssistantConnect	कृतबुद्धिः सम्बध्यताम्
-ShellText.AssistantNotAvailable	अस्यां कार्यक्रमावृत्तौ कृतबुद्धिः नास्ति। भवतः पुस्तकेभ्यः किमपि न प्रेष्यते।
-ShellText.AssistantPermissions	कृतबुद्धेः अनुज्ञाः
 ShellText.BookContentIsProcessedLocally	ग्रन्थस्य अन्तर्वस्तु स्थानीयतया संसाध्यते
 ShellText.ComputedPreview	गणितं पूर्वदर्शनम्
 ShellText.CssCascade	नियमप्रपातः
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	सहायकस्य गोपनीयता
 ShellText.AssistantOffline	न कोऽपि सहायकः सम्बद्धः। ग्रन्थस्य विवरणं कस्मैचिदपि सहायकाय न दीयते।
 ShellText.AssistantHideBook	यावदयं ग्रन्थ उद्घाटितस्तावत्सर्वेभ्यः सहायकेभ्यो गोपय
 ShellText.AssistantActivitySummary	अस्य ग्रन्थस्य नूतनयाचनाः — स्वीकृताः {0}, निरस्ताः {1}
+ShellText.Assistant	सहायकः
+ShellText.AssistantConnect	कृतबुद्धिः सम्बध्यताम्
+ShellText.AssistantPermissions	कृतबुद्धेः अनुज्ञाः
+ShellText.AssistantActivity	कृतबुद्धेः कर्माणि
+ShellText.AssistantNotAvailable	अस्यां कार्यक्रमावृत्तौ कृतबुद्धिः नास्ति। भवतः पुस्तकेभ्यः किमपि न प्रेष्यते।
+ShellText.SearchRecentItems	सद्यस्काः प्रकल्पाः सञ्चिकाश्च अन्विष्यन्ताम्
+ShellText.MoveRecentUp	उपरि नीयताम्
+ShellText.MoveRecentDown	अधो नीयताम्
+ShellText.LocateMissingFile	लुप्ता सञ्चिका {0} अन्विष्यताम्
+ShellText.BookHelp	साहाय्यम्
+ShellText.BookSamples	निदर्शनसञ्चिकाः
 SourceEditingErrors.BrokenLinkMessage	“{0}” इति परिसन्धिः यत् ग्रन्थाङ्गम् अंशं वा निर्दिशति तत् ग्रन्थे नास्ति।
 SourceEditingErrors.BrokenLinkRule	भग्नः परिसन्धिः
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	आकरे यथार्थं सूचकं न लभ्यते; परिमार्जनं निवर्तितम्।

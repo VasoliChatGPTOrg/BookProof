@@ -4016,11 +4016,6 @@ RibbonText.Link	لنک
 RibbonText.Presentation	پیشکش
 RibbonText.Proofing	پروف ریڈنگ
 RibbonText.ResizeSourceColumns	سورس کالموں کا سائز بدلیں…
-RibbonText.RibbonAllPanels	تمام پینل
-RibbonText.RibbonConfiguration	ترتیبات
-RibbonText.RibbonPanelLayouts	پینلز کے لے آؤٹ
-RibbonText.RibbonSemanticStructure	معنوی ساخت
-RibbonText.RibbonWindow	ونڈو
 RibbonText.Ruler	پیمانہ
 RibbonText.Size	سائز
 RibbonText.Structure	ساخت
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	حوالے میں ترمیم
 RibbonText.RibbonLinkExistingCitation	موجودہ لنک کریں
 RibbonText.RibbonUnlinkCitations	حوالوں کے لنک ہٹائیں
 RibbonText.RibbonZoteroLibrary	Zotero لائبریری
+RibbonText.RibbonWindow	ونڈو
+RibbonText.RibbonAllPanels	تمام پینل
+RibbonText.RibbonPanelLayouts	پینلز کے لے آؤٹ
+RibbonText.RibbonConfiguration	ترتیبات
+RibbonText.RibbonSemanticStructure	معنوی ساخت
+RibbonText.PurposeEdit	متن اور کوڈ میں ترمیم کریں
+RibbonText.PurposeCompare	سورسز کو سیدھ میں لا کر موازنہ کریں
+RibbonText.PurposeReading	پڑھیں اور حاشیے شامل کریں
+RibbonText.PurposePrint	صفحے کی ترتیب کا پیش نظارہ دیکھیں
+RibbonText.PurposeStructure	ابواب ترتیب دیں
+RibbonText.PurposeReview	اصلاحات چیک کریں
+RibbonText.PurposePublishing	تصدیق کریں اور ایکسپورٹ کریں
+RibbonText.PurposeStyles	کتاب کی فارمیٹنگ کریں
+RibbonText.PurposeReferences	حوالوں کا نظم کریں
+RibbonText.PurposeAccessibility	پڑھنے میں رکاوٹیں تلاش کریں
+RibbonText.PurposeAutomation	تبدیلیاں ایک ساتھ لاگو کریں
+RibbonText.PurposeDesigner	ٹولز اپنی ضرورت کے مطابق ڈھالیں
+RibbonText.SwitchWorkspaceForLayout	پہلے مناسب ورک اسپیس منتخب کریں
 RichContentText.AddIndexEntry	اشاریے میں شامل کریں
 RichContentText.AddTableColumnAfter	اس کے بعد کالم شامل کریں
 RichContentText.AddTableColumnBefore	اس سے پہلے کالم شامل کریں
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	موضوعی وقفہ
 RichContentText.RibbonAutoIncrementPrintedPage	مطبوعہ صفحہ خودکار بڑھائیں
 RichContentText.RibbonUsePdfPageForMarker	نشان کے لیے PDF صفحہ استعمال کریں
 ShellText.ActiveSourceZoom	فعال سورس کا زوم
-ShellText.Assistant	معاون
-ShellText.AssistantActivity	اے آئی کی سرگرمی
-ShellText.AssistantConnect	اے آئی جوڑیں
-ShellText.AssistantNotAvailable	اس ورژن میں اے آئی معاون نہیں ہے۔ آپ کی کتابوں سے کچھ نہیں بھیجا جاتا۔
-ShellText.AssistantPermissions	اے آئی کی اجازتیں
 ShellText.BookContentIsProcessedLocally	کتاب کا مواد مقامی طور پر پروسیس ہوتا ہے
 ShellText.ComputedPreview	حتمی پیش منظر
 ShellText.CssCascade	کیسکیڈ
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	معاون کی رازداری
 ShellText.AssistantOffline	کوئی معاون منسلک نہیں ہے۔ کتاب کا مواد کسی معاون سے شیئر نہیں کیا جا رہا۔
 ShellText.AssistantHideBook	جب تک یہ کتاب کھلی ہے اسے تمام معاونین سے چھپائیں
 ShellText.AssistantActivitySummary	اس کتاب کی حالیہ درخواستیں — منظور ⁨{0}⁩، مسترد ⁨{1}⁩
+ShellText.Assistant	معاون
+ShellText.AssistantConnect	اے آئی جوڑیں
+ShellText.AssistantPermissions	اے آئی کی اجازتیں
+ShellText.AssistantActivity	اے آئی کی سرگرمی
+ShellText.AssistantNotAvailable	اس ورژن میں اے آئی معاون نہیں ہے۔ آپ کی کتابوں سے کچھ نہیں بھیجا جاتا۔
+ShellText.SearchRecentItems	حالیہ پروجیکٹس اور فائلیں تلاش کریں
+ShellText.MoveRecentUp	اوپر لے جائیں
+ShellText.MoveRecentDown	نیچے لے جائیں
+ShellText.LocateMissingFile	گم شدہ فائل ⁨{0}⁩ تلاش کریں
+ShellText.BookHelp	مدد
+ShellText.BookSamples	نمونہ فائلیں
 SourceEditingErrors.BrokenLinkMessage	لنک “⁨{0}⁩” ایسے وسیلے یا فریگمنٹ کا نام لیتا ہے جو کتاب میں نہیں۔
 SourceEditingErrors.BrokenLinkRule	ٹوٹا ہوا لنک
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	سورس کا عین ٹیگ نہیں ملا؛ صفائی منسوخ کر دی گئی۔

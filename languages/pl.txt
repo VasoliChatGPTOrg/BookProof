@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	Prezentacja
 RibbonText.Proofing	Korekta
 RibbonText.ResizeSourceColumns	Zmień szerokość kolumn źródeł…
-RibbonText.RibbonAllPanels	Wszystkie panele
-RibbonText.RibbonConfiguration	Ustawienia
-RibbonText.RibbonPanelLayouts	Układy paneli
-RibbonText.RibbonSemanticStructure	Struktura semantyczna
-RibbonText.RibbonWindow	Okno
 RibbonText.Ruler	Linijka
 RibbonText.Size	Rozmiar
 RibbonText.Structure	Struktura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Edytuj cytowanie
 RibbonText.RibbonLinkExistingCitation	Połącz istniejące
 RibbonText.RibbonUnlinkCitations	Odłącz cytowania
 RibbonText.RibbonZoteroLibrary	Biblioteka Zotero
+RibbonText.RibbonWindow	Okno
+RibbonText.RibbonAllPanels	Wszystkie panele
+RibbonText.RibbonPanelLayouts	Układy paneli
+RibbonText.RibbonConfiguration	Ustawienia
+RibbonText.RibbonSemanticStructure	Struktura semantyczna
+RibbonText.PurposeEdit	Edytuj tekst i kod
+RibbonText.PurposeCompare	Wyrównaj i porównaj źródła
+RibbonText.PurposeReading	Czytaj i dodawaj adnotacje
+RibbonText.PurposePrint	Wyświetl podgląd układu strony
+RibbonText.PurposeStructure	Uporządkuj rozdziały
+RibbonText.PurposeReview	Sprawdź poprawki
+RibbonText.PurposePublishing	Sprawdź poprawność i wyeksportuj
+RibbonText.PurposeStyles	Sformatuj książkę
+RibbonText.PurposeReferences	Zarządzaj cytowaniami
+RibbonText.PurposeAccessibility	Znajdź bariery w czytaniu
+RibbonText.PurposeAutomation	Wprowadź zmiany zbiorczo
+RibbonText.PurposeDesigner	Dostosuj narzędzia
+RibbonText.SwitchWorkspaceForLayout	Najpierw wybierz odpowiedni obszar roboczy
 RichContentText.AddIndexEntry	Dodaj do indeksu
 RichContentText.AddTableColumnAfter	Dodaj kolumnę za
 RichContentText.AddTableColumnBefore	Dodaj kolumnę przed
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Przerwa tematyczna
 RichContentText.RibbonAutoIncrementPrintedPage	Automatycznie zwiększaj numer strony
 RichContentText.RibbonUsePdfPageForMarker	Użyj strony PDF jako znacznika
 ShellText.ActiveSourceZoom	Powiększenie aktywnego źródła
-ShellText.Assistant	Asystent
-ShellText.AssistantActivity	Aktywność AI
-ShellText.AssistantConnect	Połącz AI
-ShellText.AssistantNotAvailable	Ta wersja nie ma asystenta AI. Nic z Twoich książek nie jest wysyłane.
-ShellText.AssistantPermissions	Uprawnienia AI
 ShellText.BookContentIsProcessedLocally	Treść książki jest przetwarzana lokalnie
 ShellText.ComputedPreview	Podgląd obliczony
 ShellText.CssCascade	Kaskada
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Prywatność asystenta
 ShellText.AssistantOffline	Żaden asystent nie jest połączony. Dane książki nie są udostępniane asystentom.
 ShellText.AssistantHideBook	Ukryj tę książkę przed wszystkimi asystentami, dopóki jest otwarta
 ShellText.AssistantActivitySummary	Ostatnie prośby dotyczące książki — zaakceptowano {0}, odrzucono {1}
+ShellText.Assistant	Asystent
+ShellText.AssistantConnect	Połącz AI
+ShellText.AssistantPermissions	Uprawnienia AI
+ShellText.AssistantActivity	Aktywność AI
+ShellText.AssistantNotAvailable	Ta wersja nie ma asystenta AI. Nic z Twoich książek nie jest wysyłane.
+ShellText.SearchRecentItems	Przeszukaj ostatnie projekty i pliki
+ShellText.MoveRecentUp	Przenieś w górę
+ShellText.MoveRecentDown	Przenieś w dół
+ShellText.LocateMissingFile	Znajdź brakujący plik {0}
+ShellText.BookHelp	Pomoc
+ShellText.BookSamples	Przykładowe pliki
 SourceEditingErrors.BrokenLinkMessage	Link „{0}” wskazuje zasób lub fragment, którego nie ma w książce.
 SourceEditingErrors.BrokenLinkRule	Uszkodzony link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Nie można odnaleźć dokładnego tagu w kodzie źródłowym; anulowano czyszczenie.

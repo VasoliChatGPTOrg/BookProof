@@ -4016,11 +4016,6 @@ RibbonText.Link	ⲙⲣⲣⲉ
 RibbonText.Presentation	ϭⲓⲛⲟⲩⲱⲛϩ
 RibbonText.Proofing	ϩⲟⲧϩⲧ
 RibbonText.ResizeSourceColumns	ϣⲓⲃⲉ ⲙⲡϣⲓ ⲛⲛⲉⲥⲧⲩⲗⲗⲟⲥ ⲛⲧⲡⲏⲅⲏ…
-RibbonText.RibbonAllPanels	ⲙⲡⲗⲁⲝ ⲧⲏⲣⲟⲩ
-RibbonText.RibbonConfiguration	ⲧⲱϣ
-RibbonText.RibbonPanelLayouts	ⲧⲁⲝⲓⲥ ⲛⲙⲡⲗⲁⲝ
-RibbonText.RibbonSemanticStructure	ⲕⲱⲧ ⲛⲛⲟⲏⲙⲁ
-RibbonText.RibbonWindow	ϣⲟⲩϣⲧ
 RibbonText.Ruler	ⲕⲁϣ ⲛϣⲓ
 RibbonText.Size	ϣⲓ
 RibbonText.Structure	ⲕⲱⲧ
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ⲥⲙⲓⲛⲉ ⲛⲧⲙⲛⲧⲙⲛⲧⲣⲉ
 RibbonText.RibbonLinkExistingCitation	ⲙⲟⲩⲣ ⲛⲧⲉⲧϣⲟⲟⲡ
 RibbonText.RibbonUnlinkCitations	ⲃⲱⲗ ⲛⲙⲙⲛⲧⲙⲛⲧⲣⲉ
 RibbonText.RibbonZoteroLibrary	ⲃⲓⲃⲗⲓⲟⲑⲏⲕⲏ ⲛ-Zotero
+RibbonText.RibbonWindow	ϣⲟⲩϣⲧ
+RibbonText.RibbonAllPanels	ⲙⲡⲗⲁⲝ ⲧⲏⲣⲟⲩ
+RibbonText.RibbonPanelLayouts	ⲧⲁⲝⲓⲥ ⲛⲙⲡⲗⲁⲝ
+RibbonText.RibbonConfiguration	ⲧⲱϣ
+RibbonText.RibbonSemanticStructure	ⲕⲱⲧ ⲛⲛⲟⲏⲙⲁ
+RibbonText.PurposeEdit	ⲥⲙⲓⲛⲉ ⲙⲡⲥϩⲁⲓ ⲙⲛ ⲛⲙⲁⲉⲓⲛ
+RibbonText.PurposeCompare	ⲧⲁⲥⲥⲉ ⲁⲩⲱ ⲧⲟⲛⲧⲛ ⲛⲛⲡⲏⲅⲏ
+RibbonText.PurposeReading	ⲱϣ ⲁⲩⲱ ⲥϩⲁⲓ ⲛⲟⲩⲙⲉⲉⲩⲉ
+RibbonText.PurposePrint	ⲛⲁⲩ ⲛϣⲟⲣⲡ ⲉⲡⲕⲱⲧ ⲙⲡϥⲱ
+RibbonText.PurposeStructure	ⲧⲁⲥⲥⲉ ⲛⲛⲕⲉⲫⲁⲗⲁⲓⲟⲛ
+RibbonText.PurposeReview	ⲙⲟⲩϣⲧ ⲛⲛⲥⲙⲓⲛⲉ
+RibbonText.PurposePublishing	ⲙⲟⲩϣⲧ ⲁⲩⲱ ⲉⲓⲛⲉ ⲉⲃⲟⲗ
+RibbonText.PurposeStyles	ⲥⲙⲓⲛⲉ ⲙⲡϫⲱⲱⲙⲉ
+RibbonText.PurposeReferences	ⲥⲙⲓⲛⲉ ⲛⲛⲙⲛⲧⲙⲛⲧⲣⲉ
+RibbonText.PurposeAccessibility	ϣⲓⲛⲉ ⲛⲥⲁ ⲛⲉⲧⲕⲱⲗⲩⲉ ⲙⲡⲱϣ
+RibbonText.PurposeAutomation	ϣⲓⲃⲉ ⲛϩⲁϩ ϩⲓⲟⲩⲥⲟⲡ
+RibbonText.PurposeDesigner	ⲥⲙⲓⲛⲉ ⲛⲛⲥⲕⲉⲩⲏ
+RibbonText.SwitchWorkspaceForLayout	ⲥⲱⲧⲡ ⲛϣⲟⲣⲡ ⲙⲡⲙⲁ ⲛⲣϩⲱⲃ ⲉⲧⲥϣⲉ
 RichContentText.AddIndexEntry	ⲟⲩⲱϩ ⲉⲡⲣⲉϥϯⲙⲁⲉⲓⲛ
 RichContentText.AddTableColumnAfter	ⲟⲩⲱϩ ⲛⲟⲩⲥⲧⲩⲗⲗⲟⲥ ⲙⲛⲛⲥⲱϥ
 RichContentText.AddTableColumnBefore	ⲟⲩⲱϩ ⲛⲟⲩⲥⲧⲩⲗⲗⲟⲥ ϩⲁⲧⲉϥϩⲏ
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	ⲡⲱⲣϫ ⲛϩⲩⲡⲟⲑⲉⲥⲓⲥ
 RichContentText.RibbonAutoIncrementPrintedPage	ⲧⲥⲉⲗⲓⲥ ⲛⲧⲱⲱⲃⲉ ⲉⲧⲛⲏⲩ ⲁⲩⲧⲟⲙⲁⲧⲟⲛ
 RichContentText.RibbonUsePdfPageForMarker	ⲭⲣⲱ ⲛⲧⲥⲉⲗⲓⲥ ⲙⲡ-PDF ϩⲁ ⲡⲙⲁⲉⲓⲛ
 ShellText.ActiveSourceZoom	ⲁⲓⲁⲓ ⲛⲧⲡⲏⲅⲏ ⲉⲧⲣϩⲱⲃ
-ShellText.Assistant	ⲃⲟⲏⲑⲟⲥ
-ShellText.AssistantActivity	ⲛⲉϩⲃⲏⲩⲉ ⲙⲡⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ
-ShellText.AssistantConnect	ⲧⲱϭⲉ ⲙⲡⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ
-ShellText.AssistantNotAvailable	ⲙⲛ ⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ ϩⲛ ⲧⲉⲓⲉⲕⲇⲟⲥⲓⲥ. ⲙⲉⲩϫⲉⲩ ⲗⲁⲁⲩ ⲉⲃⲟⲗ ϩⲛ ⲛⲉⲕϫⲱⲱⲙⲉ.
-ShellText.AssistantPermissions	ⲛⲉⲝⲟⲩⲥⲓⲁ ⲙⲡⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ
 ShellText.BookContentIsProcessedLocally	ⲡⲉⲧϩⲙ ⲡϫⲱⲱⲙⲉ ⲥⲉⲣϩⲱⲃ ⲉⲣⲟϥ ϩⲙ ⲡⲉⲓⲙⲁ
 ShellText.ComputedPreview	ϣⲣⲡⲛⲁⲩ ⲉⲛⲧⲁⲩⲟⲡϥ
 ShellText.CssCascade	ⲧⲁⲝⲓⲥ ⲛⲥⲙⲟⲧ
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	ⲡϩⲱⲡ ⲙ̄ⲡⲃⲟⲏⲑⲟⲥ
 ShellText.AssistantOffline	ⲙⲛ̄ ⲃⲟⲏⲑⲟⲥ ⲥⲏϩ ⲉⲣⲟϥ. ⲛ̄ⲥⲉϯ ⲁⲛ ⲛ̄ⲛⲉⲧϩⲙ̄ ⲡϫⲱⲱⲙⲉ ⲛ̄ⲗⲁⲁⲩ ⲙ̄ⲃⲟⲏⲑⲟⲥ.
 ShellText.AssistantHideBook	ϩⲱⲡ ⲙ̄ⲡⲉⲓϫⲱⲱⲙⲉ ⲉⲛⲉⲃⲟⲏⲑⲟⲥ ⲧⲏⲣⲟⲩ ϩⲟⲥⲟⲛ ⲉϥⲟⲩⲏⲛ
 ShellText.AssistantActivitySummary	ⲛⲁⲓⲧⲏⲙⲁ ⲛ̄ⲃⲣ̄ⲣⲉ ⲙ̄ⲡⲉⲓϫⲱⲱⲙⲉ — ⲛⲉⲛⲧⲁⲩϣⲟⲡⲟⲩ {0}, ⲛⲉⲛⲧⲁⲩⲁⲣⲛⲁ ⲙ̄ⲙⲟⲟⲩ {1}
+ShellText.Assistant	ⲃⲟⲏⲑⲟⲥ
+ShellText.AssistantConnect	ⲧⲱϭⲉ ⲙⲡⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ
+ShellText.AssistantPermissions	ⲛⲉⲝⲟⲩⲥⲓⲁ ⲙⲡⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ
+ShellText.AssistantActivity	ⲛⲉϩⲃⲏⲩⲉ ⲙⲡⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ
+ShellText.AssistantNotAvailable	ⲙⲛ ⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ ϩⲛ ⲧⲉⲓⲉⲕⲇⲟⲥⲓⲥ. ⲙⲉⲩϫⲉⲩ ⲗⲁⲁⲩ ⲉⲃⲟⲗ ϩⲛ ⲛⲉⲕϫⲱⲱⲙⲉ.
+ShellText.SearchRecentItems	ϣⲓⲛⲉ ⲛⲥⲁ ⲛⲡⲣⲟⲑⲉⲥⲓⲥ ⲙⲛ ⲛⲧⲟⲙⲟⲥ ⲛϩⲁⲉ
+ShellText.MoveRecentUp	ⲡⲱⲱⲛⲉ ⲉⲧⲡⲉ
+ShellText.MoveRecentDown	ⲡⲱⲱⲛⲉ ⲉⲡⲉⲥⲏⲧ
+ShellText.LocateMissingFile	ϣⲓⲛⲉ ⲛⲥⲁ ⲡⲧⲟⲙⲟⲥ ⲉⲛⲧⲁϥⲥⲱⲣⲙ {0}
+ShellText.BookHelp	ⲃⲟⲏⲑⲉⲓⲁ
+ShellText.BookSamples	ⲧⲟⲙⲟⲥ ⲛⲥⲙⲟⲧ
 SourceEditingErrors.BrokenLinkMessage	ⲧⲙⲣⲣⲉ “{0}” ⲧⲁⲩⲟ ⲛⲟⲩϩⲩⲗⲏ ⲏ ⲟⲩⲕⲗⲁⲥⲙⲁ ⲉⲛϥϩⲙ ⲡϫⲱⲱⲙⲉ ⲁⲛ.
 SourceEditingErrors.BrokenLinkRule	ⲙⲣⲣⲉ ⲉⲥϭⲟϫⲡ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ⲙⲡⲟⲩϣϭⲙϭⲟⲙ ⲉϭⲓⲛⲉ ⲛⲧⲉⲥⲫⲣⲁⲅⲓⲥ ⲉⲧⲟⲣϫ ϩⲛ ⲧⲡⲏⲅⲏ; ⲁⲩⲟⲩⲱⲥϥ ⲙⲡⲧⲃⲃⲟ.

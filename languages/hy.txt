@@ -4016,11 +4016,6 @@ RibbonText.Link	Հղում
 RibbonText.Presentation	Ներկայացում
 RibbonText.Proofing	Սրբագրում
 RibbonText.ResizeSourceColumns	Փոխել կոդի սյունակների չափը…
-RibbonText.RibbonAllPanels	Բոլոր վահանակները
-RibbonText.RibbonConfiguration	Կարգավորումներ
-RibbonText.RibbonPanelLayouts	Վահանակների դասավորություններ
-RibbonText.RibbonSemanticStructure	Իմաստային կառուցվածք
-RibbonText.RibbonWindow	Պատուհան
 RibbonText.Ruler	Քանոն
 RibbonText.Size	Չափ
 RibbonText.Structure	Կառուցվածք
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Խմբագրել մեջբերումը
 RibbonText.RibbonLinkExistingCitation	Կապել առկան
 RibbonText.RibbonUnlinkCitations	Ապակապել մեջբերումները
 RibbonText.RibbonZoteroLibrary	Zotero գրադարան
+RibbonText.RibbonWindow	Պատուհան
+RibbonText.RibbonAllPanels	Բոլոր վահանակները
+RibbonText.RibbonPanelLayouts	Վահանակների դասավորություններ
+RibbonText.RibbonConfiguration	Կարգավորումներ
+RibbonText.RibbonSemanticStructure	Իմաստային կառուցվածք
+RibbonText.PurposeEdit	Խմբագրել տեքստն ու կոդը
+RibbonText.PurposeCompare	Հավասարեցնել և համեմատել աղբյուրները
+RibbonText.PurposeReading	Կարդալ և նշումներ ավելացնել
+RibbonText.PurposePrint	Նախադիտել էջի դասավորությունը
+RibbonText.PurposeStructure	Դասավորել գլուխները
+RibbonText.PurposeReview	Ստուգել ուղղումները
+RibbonText.PurposePublishing	Վավերացնել և արտահանել
+RibbonText.PurposeStyles	Ձևաչափել գիրքը
+RibbonText.PurposeReferences	Կառավարել հղումները
+RibbonText.PurposeAccessibility	Գտնել ընթերցման խոչընդոտները
+RibbonText.PurposeAutomation	Կիրառել փոփոխությունները խմբով
+RibbonText.PurposeDesigner	Հարմարեցնել գործիքները
+RibbonText.SwitchWorkspaceForLayout	Նախ ընտրեք համապատասխան աշխատատարածքը
 RichContentText.AddIndexEntry	Ավելացնել ցանկին
 RichContentText.AddTableColumnAfter	Ավելացնել սյունակ հետո
 RichContentText.AddTableColumnBefore	Ավելացնել սյունակ առաջ
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Թեմատիկ ընդհատում
 RichContentText.RibbonAutoIncrementPrintedPage	Ավտոմատ ավելացնել տպագիր էջի համարը
 RichContentText.RibbonUsePdfPageForMarker	Նշիչի համար օգտագործել PDF-ի էջը
 ShellText.ActiveSourceZoom	Ակտիվ աղբյուրի մասշտաբ
-ShellText.Assistant	Օգնական
-ShellText.AssistantActivity	ԱԲ գործունեություն
-ShellText.AssistantConnect	Կապակցել ԱԲ
-ShellText.AssistantNotAvailable	Այս տարբերակն ԱԲ օգնական չունի։ Ձեր գրքերից ոչինչ չի ուղարկվում։
-ShellText.AssistantPermissions	ԱԲ թույլտվություններ
 ShellText.BookContentIsProcessedLocally	Գրքի պարունակությունը մշակվում է տեղում՝ ձեր սարքում
 ShellText.ComputedPreview	Հաշվարկված նախադիտում
 ShellText.CssCascade	Կասկադ
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Օգնականի գաղտնիություն
 ShellText.AssistantOffline	Ոչ մի օգնական միացված չէ։ Գրքի տվյալները չեն փոխանցվում օգնականներին։
 ShellText.AssistantHideBook	Թաքցնել այս գիրքը բոլոր օգնականներից, քանի դեռ այն բաց է
 ShellText.AssistantActivitySummary	Այս գրքի վերջին հարցումները — ընդունված {0}, մերժված {1}
+ShellText.Assistant	Օգնական
+ShellText.AssistantConnect	Կապակցել ԱԲ
+ShellText.AssistantPermissions	ԱԲ թույլտվություններ
+ShellText.AssistantActivity	ԱԲ գործունեություն
+ShellText.AssistantNotAvailable	Այս տարբերակն ԱԲ օգնական չունի։ Ձեր գրքերից ոչինչ չի ուղարկվում։
+ShellText.SearchRecentItems	Որոնել վերջին նախագծերում և ֆայլերում
+ShellText.MoveRecentUp	Տեղափոխել վերև
+ShellText.MoveRecentDown	Տեղափոխել ներքև
+ShellText.LocateMissingFile	Գտնել բացակայող {0} ֆայլը
+ShellText.BookHelp	Օգնություն
+ShellText.BookSamples	Նմուշային ֆայլեր
 SourceEditingErrors.BrokenLinkMessage	«{0}» հղումը մատնանշում է ռեսուրս կամ հատված, որը գրքում չկա։
 SourceEditingErrors.BrokenLinkRule	Խզված հղում
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Հնարավոր չէ գտնել ճշգրիտ թեգը սկզբնական կոդում։ Մաքրումը չեղարկվեց։

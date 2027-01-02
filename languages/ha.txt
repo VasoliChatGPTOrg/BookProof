@@ -4016,11 +4016,6 @@ RibbonText.Link	Mahaɗi
 RibbonText.Presentation	Gabatarwa
 RibbonText.Proofing	Duba rubutu
 RibbonText.ResizeSourceColumns	Sauya girman ginshiƙan tushe…
-RibbonText.RibbonAllPanels	Duk faneloli
-RibbonText.RibbonConfiguration	Saituna
-RibbonText.RibbonPanelLayouts	Shimfiɗun faneloli
-RibbonText.RibbonSemanticStructure	Tsarin maʼana
-RibbonText.RibbonWindow	Taga
 RibbonText.Ruler	Rula
 RibbonText.Size	Girma
 RibbonText.Structure	Tsari
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Gyara ambato
 RibbonText.RibbonLinkExistingCitation	Haɗa mai akwai
 RibbonText.RibbonUnlinkCitations	Cire haɗin ambato
 RibbonText.RibbonZoteroLibrary	Laburaren Zotero
+RibbonText.RibbonWindow	Taga
+RibbonText.RibbonAllPanels	Duk faneloli
+RibbonText.RibbonPanelLayouts	Shimfiɗun faneloli
+RibbonText.RibbonConfiguration	Saituna
+RibbonText.RibbonSemanticStructure	Tsarin maʼana
+RibbonText.PurposeEdit	Gyara rubutu da lamba
+RibbonText.PurposeCompare	Daidaita tushe ka kwatanta su
+RibbonText.PurposeReading	Karanta ka ƙara bayanai
+RibbonText.PurposePrint	Duba yadda shafi zai kasance
+RibbonText.PurposeStructure	Tsara surori
+RibbonText.PurposeReview	Bincika gyare-gyare
+RibbonText.PurposePublishing	Tabbatar ka fitar
+RibbonText.PurposeStyles	Tsara fasalin littafi
+RibbonText.PurposeReferences	Sarrafa manazarta
+RibbonText.PurposeAccessibility	Nemo abubuwan da ke hana karatu
+RibbonText.PurposeAutomation	Aiwatar da sauye-sauye a lokaci guda
+RibbonText.PurposeDesigner	Daidaita kayan aiki
+RibbonText.SwitchWorkspaceForLayout	Zaɓi filin aiki da ya dace da farko
 RichContentText.AddIndexEntry	Ƙara a fihirisa
 RichContentText.AddTableColumnAfter	Ƙara ginshiƙi bayansa
 RichContentText.AddTableColumnBefore	Ƙara ginshiƙi kafinsa
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Layin raba jigo
 RichContentText.RibbonAutoIncrementPrintedPage	Ƙara lambar shafin bugu kai-tsaye
 RichContentText.RibbonUsePdfPageForMarker	Yi amfani da shafin PDF don alama
 ShellText.ActiveSourceZoom	Zuƙowar tushe mai aiki
-ShellText.Assistant	Mataimaki
-ShellText.AssistantActivity	Ayyukan AI
-ShellText.AssistantConnect	Haɗa AI
-ShellText.AssistantNotAvailable	Wannan sigar ba ta da mataimakin AI. Ba a aika komai daga littattafanka.
-ShellText.AssistantPermissions	Izinin AI
 ShellText.BookContentIsProcessedLocally	Ana sarrafa abun cikin littafi a wannan naʼura
 ShellText.ComputedPreview	Samfotin ƙimar ƙarshe
 ShellText.CssCascade	Jerin fifiko
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Sirrin mataimaki
 ShellText.AssistantOffline	Babu mataimakin da aka haɗa. Ba a raba bayanan littafin da wani mataimaki.
 ShellText.AssistantHideBook	Ɓoye wannan littafin daga duk mataimaka muddin yana buɗe
 ShellText.AssistantActivitySummary	Buƙatun kwanan nan na littafin — an amince {0}, an ƙi {1}
+ShellText.Assistant	Mataimaki
+ShellText.AssistantConnect	Haɗa AI
+ShellText.AssistantPermissions	Izinin AI
+ShellText.AssistantActivity	Ayyukan AI
+ShellText.AssistantNotAvailable	Wannan sigar ba ta da mataimakin AI. Ba a aika komai daga littattafanka.
+ShellText.SearchRecentItems	Bincika ayyuka da fayilolin kwanan nan
+ShellText.MoveRecentUp	Matsar sama
+ShellText.MoveRecentDown	Matsar ƙasa
+ShellText.LocateMissingFile	Nemo fayil ɗin da ya ɓace {0}
+ShellText.BookHelp	Taimako
+ShellText.BookSamples	Fayilolin misali
 SourceEditingErrors.BrokenLinkMessage	Mahaɗi “{0}” yana nufin fayil ko wuri da ba ya cikin littafin.
 SourceEditingErrors.BrokenLinkRule	Karyayyen mahaɗi
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ba a iya gano ainihin tambarin tushe ba; an soke tsaftacewa.

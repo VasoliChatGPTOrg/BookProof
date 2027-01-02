@@ -4016,11 +4016,6 @@ RibbonText.Link	ܐܣܘܪܐ
 RibbonText.Presentation	ܚܘܘܝܐ
 RibbonText.Proofing	ܒܘܚܢܐ ܕܠܫܢܐ
 RibbonText.ResizeSourceColumns	ܫܚܠܦ ܦܬܝܐ ܕܥܡܘܕ̈ܐ ܕܡܒܘ̈ܥܐ…
-RibbonText.RibbonAllPanels	ܟܠ ܠܘ̈ܚܐ
-RibbonText.RibbonConfiguration	ܩܘܝ̈ܡܐ
-RibbonText.RibbonPanelLayouts	ܛܘܟܣ̈ܐ ܕܠܘ̈ܚܐ
-RibbonText.RibbonSemanticStructure	ܒܢܝܢܐ ܕܣܘܟܠܐ
-RibbonText.RibbonWindow	ܟܘܬܐ
 RibbonText.Ruler	ܣܪܓܕܐ
 RibbonText.Size	ܡܫܘܚܬܐ
 RibbonText.Structure	ܒܢܝܢܐ
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ܬܩܢ ܣܗܕܘܬܐ
 RibbonText.RibbonLinkExistingCitation	ܐܣܘܪ ܣܗܕܘܬܐ ܕܐܝܬ
 RibbonText.RibbonUnlinkCitations	ܫܪܝ ܣܗܕ̈ܘܬܐ
 RibbonText.RibbonZoteroLibrary	ܒܝܬ ܟܬ̈ܒܐ Zotero
+RibbonText.RibbonWindow	ܟܘܬܐ
+RibbonText.RibbonAllPanels	ܟܠ ܠܘ̈ܚܐ
+RibbonText.RibbonPanelLayouts	ܛܘܟܣ̈ܐ ܕܠܘ̈ܚܐ
+RibbonText.RibbonConfiguration	ܩܘܝ̈ܡܐ
+RibbonText.RibbonSemanticStructure	ܒܢܝܢܐ ܕܣܘܟܠܐ
+RibbonText.PurposeEdit	ܬܩܢ ܟܬܝܒܬܐ ܘܪ̈ܡܙܐ
+RibbonText.PurposeCompare	ܣܕܪ ܘܦܚܡ ܡܒܘ̈ܥܐ
+RibbonText.PurposeReading	ܩܪܝ ܘܪܫܘܡ ܢܘܗܪ̈ܐ
+RibbonText.PurposePrint	ܚܙܝ ܡܢ ܩܕܝܡ ܣܕܪܐ ܕܕܦܐ
+RibbonText.PurposeStructure	ܣܕܪ ܩܦ̈ܠܐܐ
+RibbonText.PurposeReview	ܒܩܝ ܬܘܪ̈ܨܐ
+RibbonText.PurposePublishing	ܒܩܝ ܘܐܦܩ
+RibbonText.PurposeStyles	ܬܩܢ ܟܬܒܐ
+RibbonText.PurposeReferences	ܣܕܪ ܣܗ̈ܕܘܬܐ
+RibbonText.PurposeAccessibility	ܒܥܝ ܬܘܩ̈ܠܬܐ ܕܩܪܝܢܐ
+RibbonText.PurposeAutomation	ܥܒܕ ܫܘ̈ܚܠܦܐ ܐܟܚܕܐ
+RibbonText.PurposeDesigner	ܬܩܢ ܡܐ̈ܢܐ
+RibbonText.SwitchWorkspaceForLayout	ܓܒܝ ܠܘܩܕܡ ܒܝܬ ܥܒܕܐ ܕܠܚܡ
 RichContentText.AddIndexEntry	ܐܘܣܦ ܠܡܚܘܝܢܐ
 RichContentText.AddTableColumnAfter	ܐܘܣܦ ܥܡܘܕܐ ܒܬܪ
 RichContentText.AddTableColumnBefore	ܐܘܣܦ ܥܡܘܕܐ ܩܕܡ
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	ܦܣܩܐ ܕܥܢܝܢܐ
 RichContentText.RibbonAutoIncrementPrintedPage	ܡܢܝ ܕܦܐ ܛܒܝܥܐ ܐܘܛܘܡܛܝܐܝܬ
 RichContentText.RibbonUsePdfPageForMarker	ܐܬܚܫܚ ܒܕܦܐ ܕ-PDF ܠܢܝܫܐ
 ShellText.ActiveSourceZoom	ܝܘܪܒܐ ܕܡܒܘܥܐ ܕܗܫܐ
-ShellText.Assistant	ܡܥܕܪܢܐ
-ShellText.AssistantActivity	ܥܒ̈ܕܐ ܕܗܘܢܐ ܥܒܝܕܐ
-ShellText.AssistantConnect	ܐܩܦ ܗܘܢܐ ܥܒܝܕܐ
-ShellText.AssistantNotAvailable	ܗܘܢܐ ܥܒܝܕܐ ܠܝܬܘܗܝ ܒܨܚܚܐ ܗܢܐ. ܡܢ ܟܬܒ̈ܝܟ ܠܐ ܡܫܬܕܪ ܡܕܡ.
-ShellText.AssistantPermissions	ܫܘܠܛܢ̈ܐ ܕܗܘܢܐ ܥܒܝܕܐ
 ShellText.BookContentIsProcessedLocally	ܟܬܒܐ ܡܬܦܠܚ ܒܡܐܢܐ ܗܢܐ
 ShellText.ComputedPreview	ܚܙܬܐ ܕܡܬܚܫܒܐ
 ShellText.CssCascade	ܫܘܫܠܬܐ ܕ-CSS
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	ܐܪܙܐ ܕܡܥܕܪܢܐ
 ShellText.AssistantOffline	ܠܝܬ ܡܥܕܪܢܐ ܕܡܚܒܪ. ܡ̈ܠܐ ܕܟܬܒܐ ܠܐ ܡܬܝܗ̈ܒܢ ܠܐܢܫ ܡܢ ܡܥܕܪ̈ܢܐ.
 ShellText.AssistantHideBook	ܛܫܝ ܠܟܬܒܐ ܗܢܐ ܡܢ ܟܠܗܘܢ ܡܥܕܪ̈ܢܐ ܟܡܐ ܕܦܬܝܚ
 ShellText.AssistantActivitySummary	ܒܥ̈ܘܬܐ ܚܕ̈ܬܬܐ ܕܟܬܒܐ ܗܢܐ — ܐܬܩܒܠ ⁨{0}⁩، ܐܬܕܚܝ ⁨{1}⁩
+ShellText.Assistant	ܡܥܕܪܢܐ
+ShellText.AssistantConnect	ܐܩܦ ܗܘܢܐ ܥܒܝܕܐ
+ShellText.AssistantPermissions	ܫܘܠܛܢ̈ܐ ܕܗܘܢܐ ܥܒܝܕܐ
+ShellText.AssistantActivity	ܥܒ̈ܕܐ ܕܗܘܢܐ ܥܒܝܕܐ
+ShellText.AssistantNotAvailable	ܗܘܢܐ ܥܒܝܕܐ ܠܝܬܘܗܝ ܒܨܚܚܐ ܗܢܐ. ܡܢ ܟܬܒ̈ܝܟ ܠܐ ܡܫܬܕܪ ܡܕܡ.
+ShellText.SearchRecentItems	ܒܥܝ ܦܘܠܚ̈ܢܐ ܘܛܘܡ̈ܣܐ ܕܡܢ ܩܪܝܒ
+ShellText.MoveRecentUp	ܫܢܐ ܠܥܠ
+ShellText.MoveRecentDown	ܫܢܐ ܠܬܚܬ
+ShellText.LocateMissingFile	ܒܥܝ ܛܘܡܣܐ ܕܐܒܕ ⁨{0}⁩
+ShellText.BookHelp	ܥܘܕܪܢܐ
+ShellText.BookSamples	ܛܘܡ̈ܣܐ ܕܛܘܦܣܐ
 SourceEditingErrors.BrokenLinkMessage	ܐܣܘܪܐ “⁨{0}⁩” ܡܫܡܗ ܦܘܪܣܐ ܐܘ ܩܨܝܐ ܕܠܝܬܘܗܝ ܒܟܬܒܐ.
 SourceEditingErrors.BrokenLinkRule	ܐܣܘܪܐ ܬܒܝܪܐ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ܠܐ ܡܨܝܐ ܕܢܫܬܟܚ ܬܓܐ ܕܡܒܘܥܐ ܒܚܬܝܬܘܬܐ؛ ܕܘܟܝܐ ܐܬܒܛܠ.

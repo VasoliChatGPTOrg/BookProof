@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	Prezentare
 RibbonText.Proofing	Corectură
 RibbonText.ResizeSourceColumns	Redimensionare coloane sursă…
-RibbonText.RibbonAllPanels	Toate panourile
-RibbonText.RibbonConfiguration	Setări
-RibbonText.RibbonPanelLayouts	Aspecte panouri
-RibbonText.RibbonSemanticStructure	Structură semantică
-RibbonText.RibbonWindow	Fereastră
 RibbonText.Ruler	Riglă
 RibbonText.Size	Dimensiune
 RibbonText.Structure	Structură
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Editare citare
 RibbonText.RibbonLinkExistingCitation	Legare text existent
 RibbonText.RibbonUnlinkCitations	Dezlegare citări
 RibbonText.RibbonZoteroLibrary	Bibliotecă Zotero
+RibbonText.RibbonWindow	Fereastră
+RibbonText.RibbonAllPanels	Toate panourile
+RibbonText.RibbonPanelLayouts	Aspecte panouri
+RibbonText.RibbonConfiguration	Setări
+RibbonText.RibbonSemanticStructure	Structură semantică
+RibbonText.PurposeEdit	Editați textul și codul
+RibbonText.PurposeCompare	Aliniați și comparați sursele
+RibbonText.PurposeReading	Citiți și adăugați adnotări
+RibbonText.PurposePrint	Previzualizați aspectul paginii
+RibbonText.PurposeStructure	Organizați capitolele
+RibbonText.PurposeReview	Verificați corecturile
+RibbonText.PurposePublishing	Validați și exportați
+RibbonText.PurposeStyles	Formatați cartea
+RibbonText.PurposeReferences	Gestionați citările
+RibbonText.PurposeAccessibility	Identificați obstacolele în calea lecturii
+RibbonText.PurposeAutomation	Aplicați modificări în loturi
+RibbonText.PurposeDesigner	Personalizați instrumentele
+RibbonText.SwitchWorkspaceForLayout	Alegeți mai întâi spațiul de lucru corespunzător
 RichContentText.AddIndexEntry	Adăugare la index
 RichContentText.AddTableColumnAfter	Adăugare coloană după
 RichContentText.AddTableColumnBefore	Adăugare coloană înainte
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Separator tematic
 RichContentText.RibbonAutoIncrementPrintedPage	Incrementare automată pagină tipărită
 RichContentText.RibbonUsePdfPageForMarker	Utilizare pagină PDF pentru marcator
 ShellText.ActiveSourceZoom	Zoom sursă activă
-ShellText.Assistant	Asistent
-ShellText.AssistantActivity	Activitate IA
-ShellText.AssistantConnect	Conectare IA
-ShellText.AssistantNotAvailable	Această versiune nu are un asistent IA. Nimic din cărțile dvs. nu este trimis.
-ShellText.AssistantPermissions	Permisiuni IA
 ShellText.BookContentIsProcessedLocally	Conținutul cărții se procesează local
 ShellText.ComputedPreview	Previzualizare calculată
 ShellText.CssCascade	Cascadă
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Confidențialitatea asistentului
 ShellText.AssistantOffline	Niciun asistent nu este conectat. Datele cărții nu sunt partajate cu asistenții.
 ShellText.AssistantHideBook	Ascunde cartea de toți asistenții cât timp este deschisă
 ShellText.AssistantActivitySummary	Cereri recente pentru carte — aprobate {0}, respinse {1}
+ShellText.Assistant	Asistent
+ShellText.AssistantConnect	Conectare IA
+ShellText.AssistantPermissions	Permisiuni IA
+ShellText.AssistantActivity	Activitate IA
+ShellText.AssistantNotAvailable	Această versiune nu are un asistent IA. Nimic din cărțile dvs. nu este trimis.
+ShellText.SearchRecentItems	Căutați în proiectele și fișierele recente
+ShellText.MoveRecentUp	Mutați în sus
+ShellText.MoveRecentDown	Mutați în jos
+ShellText.LocateMissingFile	Localizați fișierul lipsă {0}
+ShellText.BookHelp	Ajutor
+ShellText.BookSamples	Fișiere de exemplu
 SourceEditingErrors.BrokenLinkMessage	Linkul „{0}” indică o resursă sau un fragment care nu există în carte.
 SourceEditingErrors.BrokenLinkRule	Link întrerupt
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tagul exact din sursă nu poate fi localizat; curățarea a fost revocată.

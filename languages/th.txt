@@ -4016,11 +4016,6 @@ RibbonText.Link	ลิงก์
 RibbonText.Presentation	การแสดงผล
 RibbonText.Proofing	การพิสูจน์อักษร
 RibbonText.ResizeSourceColumns	ปรับขนาดคอลัมน์แหล่งข้อมูล…
-RibbonText.RibbonAllPanels	แผงทั้งหมด
-RibbonText.RibbonConfiguration	การตั้งค่า
-RibbonText.RibbonPanelLayouts	เค้าโครงแผง
-RibbonText.RibbonSemanticStructure	โครงสร้างเชิงความหมาย
-RibbonText.RibbonWindow	หน้าต่าง
 RibbonText.Ruler	ไม้บรรทัด
 RibbonText.Size	ขนาด
 RibbonText.Structure	โครงสร้าง
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	แก้ไขการอ้างอิง
 RibbonText.RibbonLinkExistingCitation	ลิงก์กับรายการที่มีอยู่
 RibbonText.RibbonUnlinkCitations	เลิกลิงก์การอ้างอิง
 RibbonText.RibbonZoteroLibrary	ไลบรารี Zotero
+RibbonText.RibbonWindow	หน้าต่าง
+RibbonText.RibbonAllPanels	แผงทั้งหมด
+RibbonText.RibbonPanelLayouts	เค้าโครงแผง
+RibbonText.RibbonConfiguration	การตั้งค่า
+RibbonText.RibbonSemanticStructure	โครงสร้างเชิงความหมาย
+RibbonText.PurposeEdit	แก้ไขข้อความและโค้ด
+RibbonText.PurposeCompare	จัดแนวและเปรียบเทียบแหล่งข้อมูล
+RibbonText.PurposeReading	อ่านและเพิ่มคำอธิบายประกอบ
+RibbonText.PurposePrint	ดูตัวอย่างเค้าโครงหน้า
+RibbonText.PurposeStructure	จัดเรียงบท
+RibbonText.PurposeReview	ตรวจสอบการแก้ไข
+RibbonText.PurposePublishing	ตรวจสอบความถูกต้องและส่งออก
+RibbonText.PurposeStyles	จัดรูปแบบหนังสือ
+RibbonText.PurposeReferences	จัดการการอ้างอิง
+RibbonText.PurposeAccessibility	ค้นหาอุปสรรคในการอ่าน
+RibbonText.PurposeAutomation	ใช้การเปลี่ยนแปลงเป็นชุด
+RibbonText.PurposeDesigner	ปรับแต่งเครื่องมือ
+RibbonText.SwitchWorkspaceForLayout	เลือกพื้นที่ทำงานที่ตรงกันก่อน
 RichContentText.AddIndexEntry	เพิ่มลงในดัชนี
 RichContentText.AddTableColumnAfter	เพิ่มคอลัมน์ด้านหลัง
 RichContentText.AddTableColumnBefore	เพิ่มคอลัมน์ด้านหน้า
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	เส้นคั่นเนื้อห�
 RichContentText.RibbonAutoIncrementPrintedPage	เพิ่มเลขหน้าฉบับพิมพ์อัตโนมัติ
 RichContentText.RibbonUsePdfPageForMarker	ใช้หน้า PDF สำหรับเครื่องหมาย
 ShellText.ActiveSourceZoom	การซูมของแหล่งข้อมูลที่ใช้งานอยู่
-ShellText.Assistant	ผู้ช่วย
-ShellText.AssistantActivity	กิจกรรมของ AI
-ShellText.AssistantConnect	เชื่อมต่อ AI
-ShellText.AssistantNotAvailable	เวอร์ชันนี้ไม่มีผู้ช่วย AI และไม่มีการส่งสิ่งใดจากหนังสือของคุณ
-ShellText.AssistantPermissions	สิทธิ์ของ AI
 ShellText.BookContentIsProcessedLocally	เนื้อหาหนังสือประมวลผลในเครื่อง
 ShellText.ComputedPreview	ตัวอย่างที่คำนวณแล้ว
 ShellText.CssCascade	ลำดับชั้น CSS
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	ความเป็นส่วนตัวขอ�
 ShellText.AssistantOffline	ไม่มีผู้ช่วยเชื่อมต่ออยู่ ไม่มีการแชร์ข้อมูลหนังสือกับผู้ช่วย
 ShellText.AssistantHideBook	ซ่อนหนังสือเล่มนี้จากผู้ช่วยทุกคนขณะเปิดอยู่
 ShellText.AssistantActivitySummary	คำขอล่าสุดสำหรับหนังสือเล่มนี้ — อนุญาต {0} ปฏิเสธ {1}
+ShellText.Assistant	ผู้ช่วย
+ShellText.AssistantConnect	เชื่อมต่อ AI
+ShellText.AssistantPermissions	สิทธิ์ของ AI
+ShellText.AssistantActivity	กิจกรรมของ AI
+ShellText.AssistantNotAvailable	เวอร์ชันนี้ไม่มีผู้ช่วย AI และไม่มีการส่งสิ่งใดจากหนังสือของคุณ
+ShellText.SearchRecentItems	ค้นหาโครงการและไฟล์ล่าสุด
+ShellText.MoveRecentUp	เลื่อนขึ้น
+ShellText.MoveRecentDown	เลื่อนลง
+ShellText.LocateMissingFile	ระบุตำแหน่งไฟล์ที่หายไป {0}
+ShellText.BookHelp	วิธีใช้
+ShellText.BookSamples	ไฟล์ตัวอย่าง
 SourceEditingErrors.BrokenLinkMessage	ลิงก์ “{0}” ระบุทรัพยากรหรือแฟรกเมนต์ที่ไม่มีในหนังสือ
 SourceEditingErrors.BrokenLinkRule	ลิงก์เสีย
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ไม่พบตำแหน่งที่แน่นอนของแท็กในซอร์ส ยกเลิกการล้างส่วนเกินแล้ว

@@ -4016,11 +4016,6 @@ RibbonText.Link	链接
 RibbonText.Presentation	显示方式
 RibbonText.Proofing	校对
 RibbonText.ResizeSourceColumns	调整来源栏宽度…
-RibbonText.RibbonAllPanels	全部面板
-RibbonText.RibbonConfiguration	设置
-RibbonText.RibbonPanelLayouts	面板布局
-RibbonText.RibbonSemanticStructure	语义结构
-RibbonText.RibbonWindow	窗口
 RibbonText.Ruler	标尺
 RibbonText.Size	大小
 RibbonText.Structure	结构
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	编辑引文
 RibbonText.RibbonLinkExistingCitation	关联已经有个引文
 RibbonText.RibbonUnlinkCitations	取消引文关联
 RibbonText.RibbonZoteroLibrary	Zotero 文库
+RibbonText.RibbonWindow	窗口
+RibbonText.RibbonAllPanels	全部面板
+RibbonText.RibbonPanelLayouts	面板布局
+RibbonText.RibbonConfiguration	设置
+RibbonText.RibbonSemanticStructure	语义结构
+RibbonText.PurposeEdit	编辑文本搭代码
+RibbonText.PurposeCompare	对齐搭比较来源
+RibbonText.PurposeReading	阅读搭加批注
+RibbonText.PurposePrint	预览页面布局
+RibbonText.PurposeStructure	排列章节
+RibbonText.PurposeReview	检查修改
+RibbonText.PurposePublishing	验证搭导出
+RibbonText.PurposeStyles	设置书籍格式
+RibbonText.PurposeReferences	管理引文
+RibbonText.PurposeAccessibility	寻出阅读障碍
+RibbonText.PurposeAutomation	批量修改
+RibbonText.PurposeDesigner	自定义工具
+RibbonText.SwitchWorkspaceForLayout	先选相配个工作区
 RichContentText.AddIndexEntry	添加到索引
 RichContentText.AddTableColumnAfter	后头加列
 RichContentText.AddTableColumnBefore	前头加列
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	分隔线
 RichContentText.RibbonAutoIncrementPrintedPage	印刷页码自动加一
 RichContentText.RibbonUsePdfPageForMarker	用 PDF 页面做标记
 ShellText.ActiveSourceZoom	当前来源缩放
-ShellText.Assistant	助手
-ShellText.AssistantActivity	AI 活动
-ShellText.AssistantConnect	连接 AI
-ShellText.AssistantNotAvailable	搿个版本里呒没 AI 助手。侬书里个内容啥也勿会发出去。
-ShellText.AssistantPermissions	AI 权限
 ShellText.BookContentIsProcessedLocally	书个内容辣本机处理
 ShellText.ComputedPreview	计算结果预览
 ShellText.CssCascade	层叠
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	助手隐私
 ShellText.AssistantOffline	呒没接通助手。书里向个资料呒没分拨助手。
 ShellText.AssistantHideBook	搿本书开牢个辰光勿拨所有助手看见
 ShellText.AssistantActivitySummary	搿本书最近个请求 — 同意 {0}，拒绝 {1}
+ShellText.Assistant	助手
+ShellText.AssistantConnect	连接 AI
+ShellText.AssistantPermissions	AI 权限
+ShellText.AssistantActivity	AI 活动
+ShellText.AssistantNotAvailable	搿个版本里呒没 AI 助手。侬书里个内容啥也勿会发出去。
+ShellText.SearchRecentItems	搜索最近个项目搭文件
+ShellText.MoveRecentUp	往上移
+ShellText.MoveRecentDown	往下移
+ShellText.LocateMissingFile	寻回遗失个文件 {0}
+ShellText.BookHelp	帮助
+ShellText.BookSamples	样例文件
 SourceEditingErrors.BrokenLinkMessage	链接“{0}”指个资源或者片段勿辣书里向。
 SourceEditingErrors.BrokenLinkRule	断脱个链接
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	寻勿着准确个源码标签；清理取消了。

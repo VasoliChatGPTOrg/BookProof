@@ -4016,11 +4016,6 @@ RibbonText.Link	linja tawa
 RibbonText.Presentation	lukin
 RibbonText.Proofing	pona toki
 RibbonText.ResizeSourceColumns	ante e suli palisa…
-RibbonText.RibbonAllPanels	supa ilo ale
-RibbonText.RibbonConfiguration	nasin ilo
-RibbonText.RibbonPanelLayouts	nasin leko pi supa ilo
-RibbonText.RibbonSemanticStructure	nasin sona
-RibbonText.RibbonWindow	lupa
 RibbonText.Ruler	palisa nanpa
 RibbonText.Size	suli
 RibbonText.Structure	nasin lipu
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ante e nimi pi lipu sona
 RibbonText.RibbonLinkExistingCitation	wan e nimi lon
 RibbonText.RibbonUnlinkCitations	weka e linja pi lipu sona
 RibbonText.RibbonZoteroLibrary	tomo lipu “Zotero”
+RibbonText.RibbonWindow	lupa
+RibbonText.RibbonAllPanels	supa ilo ale
+RibbonText.RibbonPanelLayouts	nasin leko pi supa ilo
+RibbonText.RibbonConfiguration	nasin ilo
+RibbonText.RibbonSemanticStructure	nasin sona
+RibbonText.PurposeEdit	ante e toki e toki ilo
+RibbonText.PurposeCompare	o sama e lipu lukin o lukin poka e ona
+RibbonText.PurposeReading	lukin e lipu o sitelen e toki sin
+RibbonText.PurposePrint	lukin open e nasin lipu
+RibbonText.PurposeStructure	nasin e kipisi lipu
+RibbonText.PurposeReview	lukin pona e pona sin
+RibbonText.PurposePublishing	lukin pona o pana weka
+RibbonText.PurposeStyles	nasin e lipu suli
+RibbonText.PurposeReferences	lawa e nimi pi lipu sona
+RibbonText.PurposeAccessibility	alasa e ijo pi pakala lukin
+RibbonText.PurposeAutomation	ante e ijo mute lon tenpo wan
+RibbonText.PurposeDesigner	ante e ilo tawa wile sina
+RibbonText.SwitchWorkspaceForLayout	o wile e tomo pali pona lon open
 RichContentText.AddIndexEntry	pana lon linja pi nimi ale
 RichContentText.AddTableColumnAfter	pana e palisa lon monsi
 RichContentText.AddTableColumnBefore	pana e palisa lon sinpin
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	linja lape
 RichContentText.RibbonAutoIncrementPrintedPage	nanpa lipu li kama suli tan ilo
 RichContentText.RibbonUsePdfPageForMarker	kepeken lipu lili “PDF” tawa open ni
 ShellText.ActiveSourceZoom	suli lukin pi toki ilo ni
-ShellText.Assistant	jan pona
-ShellText.AssistantActivity	pali pi ilo sona
-ShellText.AssistantConnect	o kama wan e ilo sona
-ShellText.AssistantNotAvailable	ilo sona li lon ala ilo ni. ala li tawa tan lipu sina.
-ShellText.AssistantPermissions	ken pi ilo sona
 ShellText.BookContentIsProcessedLocally	pali pi lipu suli li lon ilo sina
 ShellText.ComputedPreview	lukin lili pi nasin pini
 ShellText.CssCascade	nasin anpa
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	len tan ilo pona
 ShellText.AssistantOffline	ilo pona ala li wan. sona pi lipu suli li tawa ilo pona ala.
 ShellText.AssistantHideBook	lipu suli ni li open la o len e ona tan ilo pona ale
 ShellText.AssistantActivitySummary	wile sin pi lipu suli ni — mi ken {0}, mi ken ala {1}
+ShellText.Assistant	jan pona
+ShellText.AssistantConnect	o kama wan e ilo sona
+ShellText.AssistantPermissions	ken pi ilo sona
+ShellText.AssistantActivity	pali pi ilo sona
+ShellText.AssistantNotAvailable	ilo sona li lon ala ilo ni. ala li tawa tan lipu sina.
+ShellText.SearchRecentItems	alasa e poki pali e lipu pi tenpo poka
+ShellText.MoveRecentUp	tawa sewi
+ShellText.MoveRecentDown	tawa anpa
+ShellText.LocateMissingFile	alasa e lipu weka {0}
+ShellText.BookHelp	sona pona
+ShellText.BookSamples	lipu pi sona lukin
 SourceEditingErrors.BrokenLinkMessage	linja tawa “{0}” li tawa ijo lipu anu kipisi. taso ona li lon ala lipu suli.
 SourceEditingErrors.BrokenLinkRule	linja tawa pakala
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ilo li ken ala alasa e nimi ilo ni. pali pona li pini.

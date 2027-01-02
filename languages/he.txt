@@ -4016,11 +4016,6 @@ RibbonText.Link	קישור
 RibbonText.Presentation	הצגה
 RibbonText.Proofing	הגהה
 RibbonText.ResizeSourceColumns	שינוי רוחב עמודות המקור…
-RibbonText.RibbonAllPanels	כל החלוניות
-RibbonText.RibbonConfiguration	הגדרות
-RibbonText.RibbonPanelLayouts	פריסות החלוניות
-RibbonText.RibbonSemanticStructure	מבנה סמנטי
-RibbonText.RibbonWindow	חלון
 RibbonText.Ruler	סרגל
 RibbonText.Size	גודל
 RibbonText.Structure	מבנה
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	עריכת ציטוט
 RibbonText.RibbonLinkExistingCitation	קישור ציטוט קיים
 RibbonText.RibbonUnlinkCitations	ביטול קישור ציטוטים
 RibbonText.RibbonZoteroLibrary	ספריית Zotero
+RibbonText.RibbonWindow	חלון
+RibbonText.RibbonAllPanels	כל החלוניות
+RibbonText.RibbonPanelLayouts	פריסות החלוניות
+RibbonText.RibbonConfiguration	הגדרות
+RibbonText.RibbonSemanticStructure	מבנה סמנטי
+RibbonText.PurposeEdit	עריכת טקסט וקוד
+RibbonText.PurposeCompare	יישור והשוואה של מקורות
+RibbonText.PurposeReading	קריאה והוספת הערות
+RibbonText.PurposePrint	תצוגה מקדימה של פריסת העמוד
+RibbonText.PurposeStructure	סידור פרקים
+RibbonText.PurposeReview	בדיקת תיקונים
+RibbonText.PurposePublishing	אימות וייצוא
+RibbonText.PurposeStyles	עיצוב הספר
+RibbonText.PurposeReferences	ניהול מובאות
+RibbonText.PurposeAccessibility	איתור חסמי קריאה
+RibbonText.PurposeAutomation	החלת שינויים באצווה
+RibbonText.PurposeDesigner	התאמה אישית של הכלים
+RibbonText.SwitchWorkspaceForLayout	יש לבחור תחילה את סביבת העבודה המתאימה
 RichContentText.AddIndexEntry	הוספה למפתח
 RichContentText.AddTableColumnAfter	הוספת עמודה אחרי
 RichContentText.AddTableColumnBefore	הוספת עמודה לפני
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	מפריד נושאי
 RichContentText.RibbonAutoIncrementPrintedPage	קידום אוטומטי של העמוד המודפס
 RichContentText.RibbonUsePdfPageForMarker	שימוש בעמוד PDF לסמן
 ShellText.ActiveSourceZoom	זום של המקור הפעיל
-ShellText.Assistant	עוזר
-ShellText.AssistantActivity	פעילות AI
-ShellText.AssistantConnect	חיבור AI
-ShellText.AssistantNotAvailable	בגרסה הזאת אין עוזר AI. שום דבר מהספרים שלך לא נשלח.
-ShellText.AssistantPermissions	הרשאות AI
 ShellText.BookContentIsProcessedLocally	תוכן הספר מעובד באופן מקומי
 ShellText.ComputedPreview	תצוגה מחושבת
 ShellText.CssCascade	מדרג CSS
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	פרטיות העוזר
 ShellText.AssistantOffline	אין עוזר מחובר. נתוני הספר אינם משותפים עם עוזרים.
 ShellText.AssistantHideBook	הסתרת הספר מכל העוזרים כל עוד הוא פתוח
 ShellText.AssistantActivitySummary	בקשות אחרונות לספר זה — אושרו ⁨{0}⁩, נדחו ⁨{1}⁩
+ShellText.Assistant	עוזר
+ShellText.AssistantConnect	חיבור AI
+ShellText.AssistantPermissions	הרשאות AI
+ShellText.AssistantActivity	פעילות AI
+ShellText.AssistantNotAvailable	בגרסה הזאת אין עוזר AI. שום דבר מהספרים שלך לא נשלח.
+ShellText.SearchRecentItems	חיפוש בפרויקטים ובקבצים האחרונים
+ShellText.MoveRecentUp	העברה למעלה
+ShellText.MoveRecentDown	העברה למטה
+ShellText.LocateMissingFile	איתור הקובץ החסר ⁨{0}⁩
+ShellText.BookHelp	עזרה
+ShellText.BookSamples	קבצים לדוגמה
 SourceEditingErrors.BrokenLinkMessage	הקישור "⁨{0}⁩" מפנה אל משאב או מקטע שאינו בספר.
 SourceEditingErrors.BrokenLinkRule	קישור שבור
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	לא ניתן לאתר את התגית המדויקת בקוד; הניקוי בוטל.

@@ -4016,11 +4016,6 @@ RibbonText.Link	લિંક
 RibbonText.Presentation	પ્રસ્તુતિ
 RibbonText.Proofing	પ્રૂફિંગ
 RibbonText.ResizeSourceColumns	સ્રોત કૉલમનું કદ બદલો…
-RibbonText.RibbonAllPanels	બધી પૅનલો
-RibbonText.RibbonConfiguration	સેટિંગ
-RibbonText.RibbonPanelLayouts	પૅનલનાં લેઆઉટ
-RibbonText.RibbonSemanticStructure	સિમેન્ટિક માળખું
-RibbonText.RibbonWindow	વિન્ડો
 RibbonText.Ruler	માપપટ્ટી
 RibbonText.Size	કદ
 RibbonText.Structure	માળખું
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ઉદ્ધરણ સંપાદિત કરો
 RibbonText.RibbonLinkExistingCitation	હાલનું લિંક કરો
 RibbonText.RibbonUnlinkCitations	ઉદ્ધરણો અનલિંક કરો
 RibbonText.RibbonZoteroLibrary	Zotero લાઇબ્રેરી
+RibbonText.RibbonWindow	વિન્ડો
+RibbonText.RibbonAllPanels	બધી પૅનલો
+RibbonText.RibbonPanelLayouts	પૅનલનાં લેઆઉટ
+RibbonText.RibbonConfiguration	સેટિંગ
+RibbonText.RibbonSemanticStructure	સિમેન્ટિક માળખું
+RibbonText.PurposeEdit	લખાણ અને કોડ સંપાદિત કરો
+RibbonText.PurposeCompare	સ્રોતોને સંરેખિત કરો અને સરખાવો
+RibbonText.PurposeReading	વાંચો અને નોંધો ઉમેરો
+RibbonText.PurposePrint	પૃષ્ઠના લેઆઉટનું પૂર્વાવલોકન જુઓ
+RibbonText.PurposeStructure	પ્રકરણો ગોઠવો
+RibbonText.PurposeReview	સુધારા તપાસો
+RibbonText.PurposePublishing	ચકાસો અને નિકાસ કરો
+RibbonText.PurposeStyles	પુસ્તકનું ફોર્મેટ નક્કી કરો
+RibbonText.PurposeReferences	સંદર્ભોનું સંચાલન કરો
+RibbonText.PurposeAccessibility	વાંચનમાં અવરોધો શોધો
+RibbonText.PurposeAutomation	ફેરફારો એકસાથે લાગુ કરો
+RibbonText.PurposeDesigner	સાધનોને અનુકૂળ બનાવો
+RibbonText.SwitchWorkspaceForLayout	પહેલાં યોગ્ય કાર્યસ્થાન પસંદ કરો
 RichContentText.AddIndexEntry	શબ્દસૂચિમાં ઉમેરો
 RichContentText.AddTableColumnAfter	પછી કૉલમ ઉમેરો
 RichContentText.AddTableColumnBefore	પહેલાં કૉલમ ઉમેરો
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	વિષય વિરામ
 RichContentText.RibbonAutoIncrementPrintedPage	મુદ્રિત પૃષ્ઠ ક્રમાંક આપમેળે વધારો
 RichContentText.RibbonUsePdfPageForMarker	ચિહ્ન માટે PDF પૃષ્ઠ વાપરો
 ShellText.ActiveSourceZoom	સક્રિય સ્રોતનું ઝૂમ
-ShellText.Assistant	સહાયક
-ShellText.AssistantActivity	AI પ્રવૃત્તિ
-ShellText.AssistantConnect	AI જોડો
-ShellText.AssistantNotAvailable	આ સંસ્કરણમાં AI સહાયક નથી. તમારાં પુસ્તકોમાંથી કંઈ મોકલવામાં આવતું નથી.
-ShellText.AssistantPermissions	AI પરવાનગીઓ
 ShellText.BookContentIsProcessedLocally	પુસ્તકના કન્ટેન્ટ પર સ્થાનિક રીતે પ્રક્રિયા થાય છે
 ShellText.ComputedPreview	ગણતરી કરેલ પૂર્વાવલોકન
 ShellText.CssCascade	કાસ્કેડ
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	સહાયકની ગોપનીયતા
 ShellText.AssistantOffline	કોઈ સહાયક જોડાયેલ નથી. પુસ્તકની માહિતી કોઈ સહાયક સાથે શેર થતી નથી.
 ShellText.AssistantHideBook	આ પુસ્તક ખુલ્લું હોય ત્યાં સુધી બધા સહાયકોથી છુપાવો
 ShellText.AssistantActivitySummary	આ પુસ્તક માટેની તાજેતરની વિનંતીઓ — મંજૂર {0}, નામંજૂર {1}
+ShellText.Assistant	સહાયક
+ShellText.AssistantConnect	AI જોડો
+ShellText.AssistantPermissions	AI પરવાનગીઓ
+ShellText.AssistantActivity	AI પ્રવૃત્તિ
+ShellText.AssistantNotAvailable	આ સંસ્કરણમાં AI સહાયક નથી. તમારાં પુસ્તકોમાંથી કંઈ મોકલવામાં આવતું નથી.
+ShellText.SearchRecentItems	તાજેતરના પ્રોજેક્ટ અને ફાઇલો શોધો
+ShellText.MoveRecentUp	ઉપર ખસેડો
+ShellText.MoveRecentDown	નીચે ખસેડો
+ShellText.LocateMissingFile	ગુમ થયેલી ફાઇલ {0} શોધો
+ShellText.BookHelp	મદદ
+ShellText.BookSamples	નમૂનાની ફાઇલો
 SourceEditingErrors.BrokenLinkMessage	લિંક “{0}” એવા સંસાધન કે ફ્રૅગમેન્ટનું નામ આપે છે જે પુસ્તકમાં નથી.
 SourceEditingErrors.BrokenLinkRule	તૂટેલી લિંક
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ચોક્કસ સ્રોત ટૅગ મળતું નથી; સફાઈ રદ થઈ.

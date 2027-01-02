@@ -4016,11 +4016,6 @@ RibbonText.Link	لينك
 RibbonText.Presentation	طريقة العرض
 RibbonText.Proofing	التدقيق
 RibbonText.ResizeSourceColumns	غيّر حجم أعمدة المصدر…
-RibbonText.RibbonAllPanels	كل اللوحات
-RibbonText.RibbonConfiguration	الإعدادات
-RibbonText.RibbonPanelLayouts	توضيبات اللوحات
-RibbonText.RibbonSemanticStructure	البنية الدلالية
-RibbonText.RibbonWindow	الشباك
 RibbonText.Ruler	المسطرة
 RibbonText.Size	الحجم
 RibbonText.Structure	البنية
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	عدّل الاستشهاد
 RibbonText.RibbonLinkExistingCitation	اربط الموجود
 RibbonText.RibbonUnlinkCitations	فك ربط الاستشهادات
 RibbonText.RibbonZoteroLibrary	مكتبة Zotero
+RibbonText.RibbonWindow	الشباك
+RibbonText.RibbonAllPanels	كل اللوحات
+RibbonText.RibbonPanelLayouts	توضيبات اللوحات
+RibbonText.RibbonConfiguration	الإعدادات
+RibbonText.RibbonSemanticStructure	البنية الدلالية
+RibbonText.PurposeEdit	عدّل النص والكود
+RibbonText.PurposeCompare	حاذي المصادر وقارن بينها
+RibbonText.PurposeReading	اقرا وضيف ملاحظات
+RibbonText.PurposePrint	عاين تخطيط الصفحة
+RibbonText.PurposeStructure	رتّب الفصول
+RibbonText.PurposeReview	راجع التصحيحات
+RibbonText.PurposePublishing	اتحقّق وصدّر
+RibbonText.PurposeStyles	نسّق الكتاب
+RibbonText.PurposeReferences	نظّم الاستشهادات
+RibbonText.PurposeAccessibility	دوّر على عوائق القراية
+RibbonText.PurposeAutomation	طبّق التغييرات دفعة واحدة
+RibbonText.PurposeDesigner	خصّص الأدوات
+RibbonText.SwitchWorkspaceForLayout	اختار مساحة الشغل المناسبة الأول
 RichContentText.AddIndexEntry	ضيف للفهرس
 RichContentText.AddTableColumnAfter	ضيف عمود بعده
 RichContentText.AddTableColumnBefore	ضيف عمود قبله
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	فاصل موضوعي
 RichContentText.RibbonAutoIncrementPrintedPage	زوّد رقم الصفحة المطبوعة أوتوماتيك
 RichContentText.RibbonUsePdfPageForMarker	استخدم صفحة PDF للعلامة
 ShellText.ActiveSourceZoom	زوم المصدر الشغال
-ShellText.Assistant	المساعد
-ShellText.AssistantActivity	نشاط الذكاء الاصطناعي
-ShellText.AssistantConnect	وصّل الذكاء الاصطناعي
-ShellText.AssistantNotAvailable	النسخة دي مفيهاش مساعد ذكاء اصطناعي. مفيش حاجة من كتبك بتتبعت.
-ShellText.AssistantPermissions	أذونات الذكاء الاصطناعي
 ShellText.BookContentIsProcessedLocally	محتوى الكتاب بيتعالج على جهازك
 ShellText.ComputedPreview	معاينة محسوبة
 ShellText.CssCascade	التتالي (Cascade)
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	خصوصية المساعد
 ShellText.AssistantOffline	مفيش مساعد متصل. بيانات الكتاب مش بتتبعت لأي مساعد.
 ShellText.AssistantHideBook	خبّي الكتاب ده عن كل المساعدين طول ما هو مفتوح
 ShellText.AssistantActivitySummary	آخر طلبات للكتاب ده — اتقبل ⁨{0}⁩، اترفض ⁨{1}⁩
+ShellText.Assistant	المساعد
+ShellText.AssistantConnect	وصّل الذكاء الاصطناعي
+ShellText.AssistantPermissions	أذونات الذكاء الاصطناعي
+ShellText.AssistantActivity	نشاط الذكاء الاصطناعي
+ShellText.AssistantNotAvailable	النسخة دي مفيهاش مساعد ذكاء اصطناعي. مفيش حاجة من كتبك بتتبعت.
+ShellText.SearchRecentItems	دوّر في آخر المشاريع والملفات
+ShellText.MoveRecentUp	حرّك لفوق
+ShellText.MoveRecentDown	حرّك لتحت
+ShellText.LocateMissingFile	حدّد مكان الملف المفقود ⁨{0}⁩
+ShellText.BookHelp	مساعدة
+ShellText.BookSamples	ملفات للتجربة
 SourceEditingErrors.BrokenLinkMessage	اللينك “⁨{0}⁩” بيشاور على مورد أو جزء مش موجود في الكتاب.
 SourceEditingErrors.BrokenLinkRule	لينك مكسور
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ماقدرناش نحدد تاج المصدر بالظبط؛ التنضيف اتلغى.

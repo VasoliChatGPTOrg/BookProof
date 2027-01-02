@@ -4016,11 +4016,6 @@ RibbonText.Link	Vinculum
 RibbonText.Presentation	Aspectus rei
 RibbonText.Proofing	Emendatio
 RibbonText.ResizeSourceColumns	Muta latitudinem columnarum…
-RibbonText.RibbonAllPanels	Omnes abaci
-RibbonText.RibbonConfiguration	Constituta
-RibbonText.RibbonPanelLayouts	Dispositiones abacorum
-RibbonText.RibbonSemanticStructure	Structura significandi
-RibbonText.RibbonWindow	Fenestra
 RibbonText.Ruler	Amussis
 RibbonText.Size	Magnitudo
 RibbonText.Structure	Structura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Muta testimonium
 RibbonText.RibbonLinkExistingCitation	Coniunge scriptum
 RibbonText.RibbonUnlinkCitations	Seiunge testimonia
 RibbonText.RibbonZoteroLibrary	Bibliotheca Zotero
+RibbonText.RibbonWindow	Fenestra
+RibbonText.RibbonAllPanels	Omnes abaci
+RibbonText.RibbonPanelLayouts	Dispositiones abacorum
+RibbonText.RibbonConfiguration	Constituta
+RibbonText.RibbonSemanticStructure	Structura significandi
+RibbonText.PurposeEdit	Emenda verba et fontem
+RibbonText.PurposeCompare	Ordina fontes et confer
+RibbonText.PurposeReading	Lege et adnota
+RibbonText.PurposePrint	Prospice ordinem paginae
+RibbonText.PurposeStructure	Ordina capita
+RibbonText.PurposeReview	Examina emendationes
+RibbonText.PurposePublishing	Proba et exporta
+RibbonText.PurposeStyles	Da libro formam
+RibbonText.PurposeReferences	Ordina locos laudatos
+RibbonText.PurposeAccessibility	Quaere quae lectionem impediant
+RibbonText.PurposeAutomation	Fac plures mutationes una
+RibbonText.PurposeDesigner	Accommoda instrumenta ad usum tuum
+RibbonText.SwitchWorkspaceForLayout	Primum delige officinam idoneam
 RichContentText.AddIndexEntry	Adde ad indicem
 RichContentText.AddTableColumnAfter	Adde columnam post
 RichContentText.AddTableColumnBefore	Adde columnam ante
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Divisio scaenae
 RichContentText.RibbonAutoIncrementPrintedPage	Auge numerum paginae sua sponte
 RichContentText.RibbonUsePdfPageForMarker	Utere pagina PDF ad signum
 ShellText.ActiveSourceZoom	Amplitudo fontis in usu
-ShellText.Assistant	Adiutor
-ShellText.AssistantActivity	Acta mentis arte factae
-ShellText.AssistantConnect	Coniunge mentem arte factam
-ShellText.AssistantNotAvailable	Mens arte facta in hac forma non inest. E libris tuis nihil mittitur.
-ShellText.AssistantPermissions	Quae menti arte factae liceant
 ShellText.BookContentIsProcessedLocally	Contenta libri in hac machina tractantur
 ShellText.ComputedPreview	Prospectus computatus
 ShellText.CssCascade	Ordo figurarum
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Secreta adiutoris
 ShellText.AssistantOffline	Nullus adiutor coniunctus est. Nihil ex libro cum adiutoribus communicatur.
 ShellText.AssistantHideBook	Hunc librum, dum patet, ab omnibus adiutoribus cela
 ShellText.AssistantActivitySummary	Postremae de hoc libro petitiones — admissae {0}, reiectae {1}
+ShellText.Assistant	Adiutor
+ShellText.AssistantConnect	Coniunge mentem arte factam
+ShellText.AssistantPermissions	Quae menti arte factae liceant
+ShellText.AssistantActivity	Acta mentis arte factae
+ShellText.AssistantNotAvailable	Mens arte facta in hac forma non inest. E libris tuis nihil mittitur.
+ShellText.SearchRecentItems	Quaere incepta recentia et fasciculos recentes
+ShellText.MoveRecentUp	Move sursum
+ShellText.MoveRecentDown	Move deorsum
+ShellText.LocateMissingFile	Quaere fasciculum amissum {0}
+ShellText.BookHelp	Auxilium
+ShellText.BookSamples	Fasciculi exempli causa
 SourceEditingErrors.BrokenLinkMessage	Vinculum “{0}” rem aut partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Vinculum ruptum
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ipsa tessera fontis reperiri non potest; purgatio omissa est.

@@ -4016,11 +4016,6 @@ RibbonText.Link	Sambandho
 RibbonText.Presentation	Dassanākāro
 RibbonText.Proofing	Bhāsāsodhanaṃ
 RibbonText.ResizeSourceColumns	Pabhavathambhaparimāṇaṃ parivattehi…
-RibbonText.RibbonAllPanels	Sabbāni phalakāni
-RibbonText.RibbonConfiguration	Vavatthā
-RibbonText.RibbonPanelLayouts	Phalakasannivesā
-RibbonText.RibbonSemanticStructure	Atthasaṇṭhānaṃ
-RibbonText.RibbonWindow	Vātapānaṃ
 RibbonText.Ruler	Mānadaṇḍo
 RibbonText.Size	Parimāṇaṃ
 RibbonText.Structure	Saṇṭhānaṃ
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Uddharaṇaṃ sampādehi
 RibbonText.RibbonLinkExistingCitation	Vijjamānaṃ sambandhehi
 RibbonText.RibbonUnlinkCitations	Uddharaṇānaṃ sambandhaṃ chinda
 RibbonText.RibbonZoteroLibrary	Zotero-potthakālayo
+RibbonText.RibbonWindow	Vātapānaṃ
+RibbonText.RibbonAllPanels	Sabbāni phalakāni
+RibbonText.RibbonPanelLayouts	Phalakasannivesā
+RibbonText.RibbonConfiguration	Vavatthā
+RibbonText.RibbonSemanticStructure	Atthasaṇṭhānaṃ
+RibbonText.PurposeEdit	Pāṭhañca saṅketañca sampādehi
+RibbonText.PurposeCompare	Mūlaganthe paṭipāṭiyā ṭhapetvā saṃsandehi
+RibbonText.PurposeReading	Paṭhāhi ceva anuvaṇṇanañca likha
+RibbonText.PurposePrint	Paṇṇassa sannivesaṃ puretaraṃ passa
+RibbonText.PurposeStructure	Paricchede paṭipāṭiyā ṭhapehi
+RibbonText.PurposeReview	Sodhanāni upaparikkha
+RibbonText.PurposePublishing	Parikkhitvā nīhara
+RibbonText.PurposeStyles	Potthakassa rūpaṃ sajjehi
+RibbonText.PurposeReferences	Uddhaṭapāṭhe saṃvidaha
+RibbonText.PurposeAccessibility	Paṭhanassa antarāye gavesa
+RibbonText.PurposeAutomation	Parivattanāni ekato karohi
+RibbonText.PurposeDesigner	Upakaraṇāni yathicchitaṃ sajjehi
+RibbonText.SwitchWorkspaceForLayout	Paṭhamaṃ anucchavikaṃ kammaṭṭhānaṃ uccina
 RichContentText.AddIndexEntry	Anukkamaṇikāyaṃ āropehi
 RichContentText.AddTableColumnAfter	Pacchā thambhaṃ āropehi
 RichContentText.AddTableColumnBefore	Pure thambhaṃ āropehi
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Pakaraṇacchedo
 RichContentText.RibbonAutoIncrementPrintedPage	Mudditapiṭṭhaṃ sayaṃ vaḍḍhehi
 RichContentText.RibbonUsePdfPageForMarker	Saññāṇatthāya PDF-piṭṭhaṃ gaṇha
 ShellText.ActiveSourceZoom	Vattamānapabhavassa vaḍḍhanaṃ
-ShellText.Assistant	Sahāyo
-ShellText.AssistantActivity	Katabuddhiyā kammāni
-ShellText.AssistantConnect	Katabuddhiṃ saṃyojehi
-ShellText.AssistantNotAvailable	Imasmiṃ nimmāne katabuddhi natthi. Tava potthakehi na kiñci pesīyati.
-ShellText.AssistantPermissions	Katabuddhiyā anuññā
 ShellText.BookContentIsProcessedLocally	Potthakapāṭho idheva yante paṭipādīyati
 ShellText.ComputedPreview	Gaṇitaṃ pubbadassanaṃ
 ShellText.CssCascade	Rītikkamo
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Upakārakassa guyhabhāvo
 ShellText.AssistantOffline	Na koci upakārako saṃyutto. Potthakassa vivaraṇaṃ na kassaci upakārakassa dīyati.
 ShellText.AssistantHideBook	Yāva ayaṃ potthako vivaṭo tāva sabbehi upakārakehi chādehi
 ShellText.AssistantActivitySummary	Imassa potthakassa navā yācanā — anuññātā {0}, paṭikkhittā {1}
+ShellText.Assistant	Sahāyo
+ShellText.AssistantConnect	Katabuddhiṃ saṃyojehi
+ShellText.AssistantPermissions	Katabuddhiyā anuññā
+ShellText.AssistantActivity	Katabuddhiyā kammāni
+ShellText.AssistantNotAvailable	Imasmiṃ nimmāne katabuddhi natthi. Tava potthakehi na kiñci pesīyati.
+ShellText.SearchRecentItems	Navavivaṭe kammante navavivaṭāni ca paṇṇāni gavesa
+ShellText.MoveRecentUp	Uddhaṃ nehi
+ShellText.MoveRecentDown	Adho nehi
+ShellText.LocateMissingFile	Naṭṭhaṃ paṇṇaṃ {0} gavesa
+ShellText.BookHelp	Upakāro
+ShellText.BookSamples	Nidassanapaṇṇāni
 SourceEditingErrors.BrokenLinkMessage	Sambandho “{0}” potthake avijjamānaṃ upakaraṇaṃ vā khaṇḍaṃ vā niddisati.
 SourceEditingErrors.BrokenLinkRule	Bhinno sambandho
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Pabhave taṃ lañchanaṃ ekaṃsena na diṭṭhaṃ; visodhanaṃ nisedhitaṃ.

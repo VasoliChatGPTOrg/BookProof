@@ -4016,11 +4016,6 @@ RibbonText.Link	Kiungo
 RibbonText.Presentation	Uwasilishaji
 RibbonText.Proofing	Usahihishaji
 RibbonText.ResizeSourceColumns	Badilisha ukubwa wa safu za vyanzo…
-RibbonText.RibbonAllPanels	Paneli zote
-RibbonText.RibbonConfiguration	Mipangilio
-RibbonText.RibbonPanelLayouts	Mipangilio ya paneli
-RibbonText.RibbonSemanticStructure	Muundo wa kisemantiki
-RibbonText.RibbonWindow	Dirisha
 RibbonText.Ruler	Rula
 RibbonText.Size	Ukubwa
 RibbonText.Structure	Muundo
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Hariri nukuu
 RibbonText.RibbonLinkExistingCitation	Unganisha iliyopo
 RibbonText.RibbonUnlinkCitations	Tenganisha manukuu
 RibbonText.RibbonZoteroLibrary	Maktaba ya Zotero
+RibbonText.RibbonWindow	Dirisha
+RibbonText.RibbonAllPanels	Paneli zote
+RibbonText.RibbonPanelLayouts	Mipangilio ya paneli
+RibbonText.RibbonConfiguration	Mipangilio
+RibbonText.RibbonSemanticStructure	Muundo wa kisemantiki
+RibbonText.PurposeEdit	Hariri matini na msimbo
+RibbonText.PurposeCompare	Pangilia na ulinganishe vyanzo
+RibbonText.PurposeReading	Soma na uongeze maelezo
+RibbonText.PurposePrint	Hakiki mpangilio wa ukurasa
+RibbonText.PurposeStructure	Panga sura
+RibbonText.PurposeReview	Kagua masahihisho
+RibbonText.PurposePublishing	Thibitisha na uhamishe
+RibbonText.PurposeStyles	Umbiza kitabu
+RibbonText.PurposeReferences	Dhibiti marejeleo
+RibbonText.PurposeAccessibility	Tafuta vikwazo vya kusoma
+RibbonText.PurposeAutomation	Tekeleza mabadiliko kwa pamoja
+RibbonText.PurposeDesigner	Geuza zana kukufaa
+RibbonText.SwitchWorkspaceForLayout	Chagua kwanza nafasi ya kazi inayofaa
 RichContentText.AddIndexEntry	Ongeza kwenye faharasa
 RichContentText.AddTableColumnAfter	Ongeza safu wima baada
 RichContentText.AddTableColumnBefore	Ongeza safu wima kabla
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Kigawa mada
 RichContentText.RibbonAutoIncrementPrintedPage	Ongeza kiotomatiki nambari ya ukurasa uliochapwa
 RichContentText.RibbonUsePdfPageForMarker	Tumia ukurasa wa PDF kwa alama
 ShellText.ActiveSourceZoom	Ukuzaji wa chanzo kinachotumika
-ShellText.Assistant	Msaidizi
-ShellText.AssistantActivity	Shughuli za AI
-ShellText.AssistantConnect	Unganisha AI
-ShellText.AssistantNotAvailable	Toleo hili halina msaidizi wa AI. Hakuna chochote kutoka vitabu vyako kinachotumwa.
-ShellText.AssistantPermissions	Ruhusa za AI
 ShellText.BookContentIsProcessedLocally	Maudhui ya kitabu huchakatwa ndani ya kifaa hiki
 ShellText.ComputedPreview	Hakikisho lililokokotolewa
 ShellText.CssCascade	Mteremko
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Faragha ya msaidizi
 ShellText.AssistantOffline	Hakuna msaidizi aliyeunganishwa. Hakuna data ya kitabu inayoshirikiwa na wasaidizi.
 ShellText.AssistantHideBook	Ficha kitabu hiki kwa wasaidizi wote kikiwa wazi
 ShellText.AssistantActivitySummary	Maombi ya hivi karibuni ya kitabu hiki — yameruhusiwa {0}, yamekataliwa {1}
+ShellText.Assistant	Msaidizi
+ShellText.AssistantConnect	Unganisha AI
+ShellText.AssistantPermissions	Ruhusa za AI
+ShellText.AssistantActivity	Shughuli za AI
+ShellText.AssistantNotAvailable	Toleo hili halina msaidizi wa AI. Hakuna chochote kutoka vitabu vyako kinachotumwa.
+ShellText.SearchRecentItems	Tafuta miradi na faili za karibuni
+ShellText.MoveRecentUp	Sogeza juu
+ShellText.MoveRecentDown	Sogeza chini
+ShellText.LocateMissingFile	Tafuta faili inayokosekana {0}
+ShellText.BookHelp	Msaada
+ShellText.BookSamples	Faili za mfano
 SourceEditingErrors.BrokenLinkMessage	Kiungo “{0}” kinataja rasilimali au kijisehemu kisichomo katika kitabu.
 SourceEditingErrors.BrokenLinkRule	Kiungo kilichovunjika
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tagi halisi ya chanzo haikupatikana; usafishaji umeghairiwa.

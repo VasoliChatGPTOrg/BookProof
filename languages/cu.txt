@@ -4016,11 +4016,6 @@ RibbonText.Link	Съвѫзъ
 RibbonText.Presentation	Показаніѥ
 RibbonText.Proofing	Испꙑтаніѥ ѩзꙑка
 RibbonText.ResizeSourceColumns	Измѣнити широтѫ стлъпъ источьникъ…
-RibbonText.RibbonAllPanels	Вьсѧ дъскꙑ
-RibbonText.RibbonConfiguration	Оустроѥніѥ
-RibbonText.RibbonPanelLayouts	Расположеніꙗ дъскъ
-RibbonText.RibbonSemanticStructure	Строѥніѥ съмꙑсла
-RibbonText.RibbonWindow	Окъно
 RibbonText.Ruler	Мѣрило
 RibbonText.Size	Мѣра
 RibbonText.Structure	Строѥніѥ
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Правити съвѣдѣтельство
 RibbonText.RibbonLinkExistingCitation	Съвѧзати сѫщеѥ
 RibbonText.RibbonUnlinkCitations	Развѧзати съвѣдѣтельства
 RibbonText.RibbonZoteroLibrary	Кънижьница Zotero
+RibbonText.RibbonWindow	Окъно
+RibbonText.RibbonAllPanels	Вьсѧ дъскꙑ
+RibbonText.RibbonPanelLayouts	Расположеніꙗ дъскъ
+RibbonText.RibbonConfiguration	Оустроѥніѥ
+RibbonText.RibbonSemanticStructure	Строѥніѥ съмꙑсла
+RibbonText.PurposeEdit	Правити писаніѥ и знаменіꙗ
+RibbonText.PurposeCompare	Съравьнити и съпоставити источьникꙑ
+RibbonText.PurposeReading	Чисти и приписовати
+RibbonText.PurposePrint	Прѣжде видѣти строѥніѥ листа
+RibbonText.PurposeStructure	Оустроити главꙑ
+RibbonText.PurposeReview	Испꙑтати исправленіꙗ
+RibbonText.PurposePublishing	Испꙑтати и изнести
+RibbonText.PurposeStyles	Оукрасити кънигꙑ
+RibbonText.PurposeReferences	Оустроити приведенаꙗ словеса
+RibbonText.PurposeAccessibility	Обрѣсти прѣпонꙑ чьтенію
+RibbonText.PurposeAutomation	Сътворити измѣненіꙗ въкоупѣ
+RibbonText.PurposeDesigner	Оустроити орѫдіꙗ по воли
+RibbonText.SwitchWorkspaceForLayout	Прѣжде избьрати подобьноѥ дѣлалище
 RichContentText.AddIndexEntry	Приложити въ оуказатель
 RichContentText.AddTableColumnAfter	Приложити стлъпъ по семь
 RichContentText.AddTableColumnBefore	Приложити стлъпъ прѣдъ симь
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Прѣломъ съмꙑсла
 RichContentText.RibbonAutoIncrementPrintedPage	Само грѧдѫщеѥ число страницѧ
 RichContentText.RibbonUsePdfPageForMarker	Страница PDF знамени
 ShellText.ActiveSourceZoom	Приближеніѥ дѣиствоуѭщаѥго источьника
-ShellText.Assistant	Помощьникъ
-ShellText.AssistantActivity	Дѣла хꙑтра оума
-ShellText.AssistantConnect	Съѥдинити хꙑтръ оумъ
-ShellText.AssistantNotAvailable	Въ семь изводѣ нѣстъ хꙑтра оума. Отъ кънигъ твоихъ ничьтоже не посꙑлаѥтъ сѧ.
-ShellText.AssistantPermissions	Повелѣниꙗ хꙑтра оума
 ShellText.BookContentIsProcessedLocally	Съдрьжаніѥ кънигъ остаѥтъ на семь съсѫдѣ
 ShellText.ComputedPreview	Съчьтеноѥ прѣдъзьрѣніѥ
 ShellText.CssCascade	Рѧдъ правилъ
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Таина помощьника
 ShellText.AssistantOffline	Никътоже отъ помощьникъ не съвѧзанъ ѥстъ. Съдрьжаніѥ кънигъ имъ не даѥтъ сѧ.
 ShellText.AssistantHideBook	Съкрои сиѩ кънигы отъ вьсѣхъ помощьникъ дондеже отврьсты сѫтъ
 ShellText.AssistantActivitySummary	Послѣдьнꙗ прошениꙗ о кънигахъ — приѩта {0}, отъриновена {1}
+ShellText.Assistant	Помощьникъ
+ShellText.AssistantConnect	Съѥдинити хꙑтръ оумъ
+ShellText.AssistantPermissions	Повелѣниꙗ хꙑтра оума
+ShellText.AssistantActivity	Дѣла хꙑтра оума
+ShellText.AssistantNotAvailable	Въ семь изводѣ нѣстъ хꙑтра оума. Отъ кънигъ твоихъ ничьтоже не посꙑлаѥтъ сѧ.
+ShellText.SearchRecentItems	Искати недавьна дѣла и съвитъкꙑ
+ShellText.MoveRecentUp	Прѣставити горѣ
+ShellText.MoveRecentDown	Прѣставити долоу
+ShellText.LocateMissingFile	Обрѣсти погꙑбъшии съвитъкъ {0}
+ShellText.BookHelp	Помощь
+ShellText.BookSamples	Съвитъци въ образъ
 SourceEditingErrors.BrokenLinkMessage	Съвѫзъ «{0}» именоуѥтъ вещь или оукроухъ, ихъже нѣстъ въ кънигахъ.
 SourceEditingErrors.BrokenLinkRule	Прѣтръженъ съвѫзъ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Не обрѣте сѧ истоѥ знаменіѥ въ источьницѣ; очищеніѥ оставлено.

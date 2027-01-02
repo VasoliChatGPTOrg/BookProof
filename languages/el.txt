@@ -4016,11 +4016,6 @@ RibbonText.Link	Σύνδεσμος
 RibbonText.Presentation	Παρουσίαση
 RibbonText.Proofing	Γλωσσικός έλεγχος
 RibbonText.ResizeSourceColumns	Αλλαγή πλάτους στηλών πηγών…
-RibbonText.RibbonAllPanels	Όλα τα πλαίσια
-RibbonText.RibbonConfiguration	Ρυθμίσεις
-RibbonText.RibbonPanelLayouts	Διατάξεις πλαισίων
-RibbonText.RibbonSemanticStructure	Σημασιολογική δομή
-RibbonText.RibbonWindow	Παράθυρο
 RibbonText.Ruler	Χάρακας
 RibbonText.Size	Μέγεθος
 RibbonText.Structure	Δομή
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Επεξεργασία παραπομπής
 RibbonText.RibbonLinkExistingCitation	Σύνδεση υπάρχουσας
 RibbonText.RibbonUnlinkCitations	Αποσύνδεση παραπομπών
 RibbonText.RibbonZoteroLibrary	Βιβλιοθήκη Zotero
+RibbonText.RibbonWindow	Παράθυρο
+RibbonText.RibbonAllPanels	Όλα τα πλαίσια
+RibbonText.RibbonPanelLayouts	Διατάξεις πλαισίων
+RibbonText.RibbonConfiguration	Ρυθμίσεις
+RibbonText.RibbonSemanticStructure	Σημασιολογική δομή
+RibbonText.PurposeEdit	Επεξεργασία κειμένου και κώδικα
+RibbonText.PurposeCompare	Στοίχιση και σύγκριση πηγών
+RibbonText.PurposeReading	Ανάγνωση και σχολιασμός
+RibbonText.PurposePrint	Προεπισκόπηση διάταξης σελίδας
+RibbonText.PurposeStructure	Οργάνωση κεφαλαίων
+RibbonText.PurposeReview	Έλεγχος διορθώσεων
+RibbonText.PurposePublishing	Επικύρωση και εξαγωγή
+RibbonText.PurposeStyles	Μορφοποίηση βιβλίου
+RibbonText.PurposeReferences	Διαχείριση παραπομπών
+RibbonText.PurposeAccessibility	Εντοπισμός εμποδίων στην ανάγνωση
+RibbonText.PurposeAutomation	Εκτέλεση μαζικών αλλαγών
+RibbonText.PurposeDesigner	Προσαρμογή εργαλείων
+RibbonText.SwitchWorkspaceForLayout	Επιλέξτε πρώτα τον αντίστοιχο χώρο εργασίας
 RichContentText.AddIndexEntry	Προσθήκη στο ευρετήριο
 RichContentText.AddTableColumnAfter	Προσθήκη στήλης μετά
 RichContentText.AddTableColumnBefore	Προσθήκη στήλης πριν
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Θεματικός διαχωρισμός
 RichContentText.RibbonAutoIncrementPrintedPage	Αυτόματη αύξηση έντυπης σελίδας
 RichContentText.RibbonUsePdfPageForMarker	Χρήση σελίδας PDF για σήμανση
 ShellText.ActiveSourceZoom	Ζουμ ενεργής πηγής
-ShellText.Assistant	Βοηθός
-ShellText.AssistantActivity	Δραστηριότητα ΤΝ
-ShellText.AssistantConnect	Σύνδεση ΤΝ
-ShellText.AssistantNotAvailable	Αυτή η έκδοση δεν έχει βοηθό ΤΝ. Τίποτα από τα βιβλία σας δεν αποστέλλεται.
-ShellText.AssistantPermissions	Δικαιώματα ΤΝ
 ShellText.BookContentIsProcessedLocally	Η επεξεργασία του περιεχομένου του βιβλίου γίνεται τοπικά
 ShellText.ComputedPreview	Προεπισκόπηση υπολογισμένου στυλ
 ShellText.CssCascade	Διαδοχή
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Απόρρητο βοηθού
 ShellText.AssistantOffline	Δεν έχει συνδεθεί βοηθός. Δεν κοινοποιούνται δεδομένα του βιβλίου σε βοηθούς.
 ShellText.AssistantHideBook	Απόκρυψη του βιβλίου από όλους τους βοηθούς όσο είναι ανοιχτό
 ShellText.AssistantActivitySummary	Πρόσφατα αιτήματα για το βιβλίο — εγκρίθηκαν {0}, απορρίφθηκαν {1}
+ShellText.Assistant	Βοηθός
+ShellText.AssistantConnect	Σύνδεση ΤΝ
+ShellText.AssistantPermissions	Δικαιώματα ΤΝ
+ShellText.AssistantActivity	Δραστηριότητα ΤΝ
+ShellText.AssistantNotAvailable	Αυτή η έκδοση δεν έχει βοηθό ΤΝ. Τίποτα από τα βιβλία σας δεν αποστέλλεται.
+ShellText.SearchRecentItems	Αναζήτηση σε πρόσφατα έργα και αρχεία
+ShellText.MoveRecentUp	Μετακίνηση πάνω
+ShellText.MoveRecentDown	Μετακίνηση κάτω
+ShellText.LocateMissingFile	Εντοπισμός του αρχείου {0} που λείπει
+ShellText.BookHelp	Βοήθεια
+ShellText.BookSamples	Δείγματα αρχείων
 SourceEditingErrors.BrokenLinkMessage	Ο σύνδεσμος «{0}» δηλώνει πόρο ή τμήμα που δεν υπάρχει στο βιβλίο.
 SourceEditingErrors.BrokenLinkRule	Κατεστραμμένος σύνδεσμος
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Δεν είναι δυνατός ο ακριβής εντοπισμός της ετικέτας στην πηγή· ο καθαρισμός ακυρώθηκε.

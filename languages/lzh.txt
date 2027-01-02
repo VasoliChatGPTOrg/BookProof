@@ -4016,11 +4016,6 @@ RibbonText.Link	鉤連
 RibbonText.Presentation	呈現
 RibbonText.Proofing	校讎
 RibbonText.ResizeSourceColumns	改諸本欄之寬…
-RibbonText.RibbonAllPanels	諸屏皆示
-RibbonText.RibbonConfiguration	設置
-RibbonText.RibbonPanelLayouts	屏之布置
-RibbonText.RibbonSemanticStructure	文義結構
-RibbonText.RibbonWindow	窗
 RibbonText.Ruler	尺
 RibbonText.Size	大小
 RibbonText.Structure	結構
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	修徵引
 RibbonText.RibbonLinkExistingCitation	連已有者
 RibbonText.RibbonUnlinkCitations	解徵引之連
 RibbonText.RibbonZoteroLibrary	Zotero 書庫
+RibbonText.RibbonWindow	窗
+RibbonText.RibbonAllPanels	諸屏皆示
+RibbonText.RibbonPanelLayouts	屏之布置
+RibbonText.RibbonConfiguration	設置
+RibbonText.RibbonSemanticStructure	文義結構
+RibbonText.PurposeEdit	修正文與底文
+RibbonText.PurposeCompare	齊諸本而對校
+RibbonText.PurposeReading	讀而批註
+RibbonText.PurposePrint	預覽頁式
+RibbonText.PurposeStructure	次諸章
+RibbonText.PurposeReview	審所改
+RibbonText.PurposePublishing	驗而輸出
+RibbonText.PurposeStyles	定書之體式
+RibbonText.PurposeReferences	理所引書
+RibbonText.PurposeAccessibility	求礙於讀者
+RibbonText.PurposeAutomation	一併更改
+RibbonText.PurposeDesigner	隨意設器具
+RibbonText.SwitchWorkspaceForLayout	先擇相應之書案
 RichContentText.AddIndexEntry	增入通檢
 RichContentText.AddTableColumnAfter	增欄於後
 RichContentText.AddTableColumnBefore	增欄於前
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	分隔線
 RichContentText.RibbonAutoIncrementPrintedPage	印本葉數自增
 RichContentText.RibbonUsePdfPageForMarker	以 PDF 葉為葉記
 ShellText.ActiveSourceZoom	今本之縮放
-ShellText.Assistant	佐
-ShellText.AssistantActivity	人造之智所為
-ShellText.AssistantConnect	連人造之智
-ShellText.AssistantNotAvailable	此本無人造之智。君書之文，一無所送。
-ShellText.AssistantPermissions	人造之智所許
 ShellText.BookContentIsProcessedLocally	書之所載，就機而行
 ShellText.ComputedPreview	所算之預覽
 ShellText.CssCascade	層疊
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	輔者之密
 ShellText.AssistantOffline	未連輔者，書中之事亦未傳焉。
 ShellText.AssistantHideBook	書開之時，勿使諸輔者見之
 ShellText.AssistantActivitySummary	此書近請，許 {0}，拒 {1}
+ShellText.Assistant	佐
+ShellText.AssistantConnect	連人造之智
+ShellText.AssistantPermissions	人造之智所許
+ShellText.AssistantActivity	人造之智所為
+ShellText.AssistantNotAvailable	此本無人造之智。君書之文，一無所送。
+ShellText.SearchRecentItems	尋近用之校事與檔
+ShellText.MoveRecentUp	上移
+ShellText.MoveRecentDown	下移
+ShellText.LocateMissingFile	尋所失之檔{0}
+ShellText.BookHelp	助
+ShellText.BookSamples	示例之檔
 SourceEditingErrors.BrokenLinkMessage	鉤連「{0}」所指之書件或篇內之處，書中無之。
 SourceEditingErrors.BrokenLinkRule	斷連
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	底文標記之確處不可得；清理已罷。

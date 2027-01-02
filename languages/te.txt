@@ -4016,11 +4016,6 @@ RibbonText.Link	లింక్
 RibbonText.Presentation	ప్రదర్శన
 RibbonText.Proofing	ప్రూఫింగ్
 RibbonText.ResizeSourceColumns	మూలాల నిలువు వరుసల పరిమాణం మార్చు…
-RibbonText.RibbonAllPanels	అన్ని ప్యానెల్‌లు
-RibbonText.RibbonConfiguration	సెట్టింగ్‌లు
-RibbonText.RibbonPanelLayouts	ప్యానెల్ లేఅవుట్‌లు
-RibbonText.RibbonSemanticStructure	అర్థ నిర్మాణం
-RibbonText.RibbonWindow	విండో
 RibbonText.Ruler	రూలర్
 RibbonText.Size	పరిమాణం
 RibbonText.Structure	నిర్మాణం
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	అనులేఖనం సవరించు
 RibbonText.RibbonLinkExistingCitation	ఉన్నదాన్ని లింక్ చేయి
 RibbonText.RibbonUnlinkCitations	అనులేఖనాల లింక్ తీసివేయి
 RibbonText.RibbonZoteroLibrary	Zotero లైబ్రరీ
+RibbonText.RibbonWindow	విండో
+RibbonText.RibbonAllPanels	అన్ని ప్యానెల్‌లు
+RibbonText.RibbonPanelLayouts	ప్యానెల్ లేఅవుట్‌లు
+RibbonText.RibbonConfiguration	సెట్టింగ్‌లు
+RibbonText.RibbonSemanticStructure	అర్థ నిర్మాణం
+RibbonText.PurposeEdit	పాఠ్యాన్ని, కోడ్‌ను సవరించు
+RibbonText.PurposeCompare	మూలాలను సమలేఖనం చేసి పోల్చు
+RibbonText.PurposeReading	చదివి గమనికలు జోడించు
+RibbonText.PurposePrint	పేజీ లేఅవుట్ ప్రివ్యూ చూడు
+RibbonText.PurposeStructure	అధ్యాయాలను క్రమపరచు
+RibbonText.PurposeReview	దిద్దుబాట్లను తనిఖీ చేయి
+RibbonText.PurposePublishing	ధ్రువీకరించి ఎగుమతి చేయి
+RibbonText.PurposeStyles	పుస్తకాన్ని ఫార్మాట్ చేయి
+RibbonText.PurposeReferences	ఉల్లేఖనాలను నిర్వహించు
+RibbonText.PurposeAccessibility	చదవడానికి ఆటంకాలను గుర్తించు
+RibbonText.PurposeAutomation	మార్పులను ఒకేసారి వర్తింపజేయి
+RibbonText.PurposeDesigner	సాధనాలను అనుకూలీకరించు
+RibbonText.SwitchWorkspaceForLayout	ముందుగా తగిన వర్క్‌స్పేస్‌ను ఎంచుకో
 RichContentText.AddIndexEntry	పదసూచికకు జోడించు
 RichContentText.AddTableColumnAfter	తర్వాత నిలువు వరుస జోడించు
 RichContentText.AddTableColumnBefore	ముందు నిలువు వరుస జోడించు
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	విషయ విరామం
 RichContentText.RibbonAutoIncrementPrintedPage	ముద్రిత పేజీని ఆటోమేటిక్‌గా పెంచు
 RichContentText.RibbonUsePdfPageForMarker	మార్కర్ కోసం PDF పేజీని వాడు
 ShellText.ActiveSourceZoom	సక్రియ మూలం జూమ్
-ShellText.Assistant	సహాయకం
-ShellText.AssistantActivity	AI కార్యకలాపం
-ShellText.AssistantConnect	AIని కనెక్ట్ చేయి
-ShellText.AssistantNotAvailable	ఈ వెర్షన్‌లో AI సహాయకం లేదు. మీ పుస్తకాల నుండి ఏదీ పంపబడదు.
-ShellText.AssistantPermissions	AI అనుమతులు
 ShellText.BookContentIsProcessedLocally	పుస్తకం కంటెంట్ మీ పరికరంలోనే ప్రాసెస్ అవుతుంది
 ShellText.ComputedPreview	లెక్కించిన ప్రివ్యూ
 ShellText.CssCascade	కాస్కేడ్
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	సహాయకుడి గోప్యత
 ShellText.AssistantOffline	ఏ సహాయకుడూ కనెక్ట్ కాలేదు. పుస్తక డేటాను ఏ సహాయకుడితోనూ పంచుకోవడం లేదు.
 ShellText.AssistantHideBook	ఈ పుస్తకం తెరిచి ఉన్నంత వరకు సహాయకులందరికీ కనిపించకుండా ఉంచండి
 ShellText.AssistantActivitySummary	ఈ పుస్తకం కోసం ఇటీవలి అభ్యర్థనలు — ఆమోదించినవి {0}, తిరస్కరించినవి {1}
+ShellText.Assistant	సహాయకం
+ShellText.AssistantConnect	AIని కనెక్ట్ చేయి
+ShellText.AssistantPermissions	AI అనుమతులు
+ShellText.AssistantActivity	AI కార్యకలాపం
+ShellText.AssistantNotAvailable	ఈ వెర్షన్‌లో AI సహాయకం లేదు. మీ పుస్తకాల నుండి ఏదీ పంపబడదు.
+ShellText.SearchRecentItems	ఇటీవలి ప్రాజెక్ట్‌లు, ఫైల్‌లను వెతుకు
+ShellText.MoveRecentUp	పైకి జరుపు
+ShellText.MoveRecentDown	కిందికి జరుపు
+ShellText.LocateMissingFile	కనిపించని ఫైల్ {0}ను వెతుకు
+ShellText.BookHelp	సహాయం
+ShellText.BookSamples	నమూనా ఫైల్‌లు
 SourceEditingErrors.BrokenLinkMessage	“{0}” లింక్ సూచించే వనరు లేదా ఫ్రాగ్మెంట్ పుస్తకంలో లేదు.
 SourceEditingErrors.BrokenLinkRule	విరిగిన లింక్
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ఖచ్చితమైన మూల ట్యాగ్ కనపడలేదు; శుభ్రపరచడం రద్దయింది.

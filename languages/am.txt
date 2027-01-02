@@ -4016,11 +4016,6 @@ RibbonText.Link	አገናኝ
 RibbonText.Presentation	አቀራረብ
 RibbonText.Proofing	የቋንቋ ፍተሻ
 RibbonText.ResizeSourceColumns	የምንጭ ዓምዶችን መጠን ቀይር…
-RibbonText.RibbonAllPanels	ሁሉም ፓነሎች
-RibbonText.RibbonConfiguration	ቅንብሮች
-RibbonText.RibbonPanelLayouts	የፓነል አቀማመጦች
-RibbonText.RibbonSemanticStructure	የትርጉም መዋቅር
-RibbonText.RibbonWindow	መስኮት
 RibbonText.Ruler	ማስመሪያ
 RibbonText.Size	መጠን
 RibbonText.Structure	መዋቅር
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ማጣቀሻ አርትዕ
 RibbonText.RibbonLinkExistingCitation	ያለውን አገናኝ
 RibbonText.RibbonUnlinkCitations	የማጣቀሻዎችን ግንኙነት አንሳ
 RibbonText.RibbonZoteroLibrary	የZotero ቤተ መጻሕፍት
+RibbonText.RibbonWindow	መስኮት
+RibbonText.RibbonAllPanels	ሁሉም ፓነሎች
+RibbonText.RibbonPanelLayouts	የፓነል አቀማመጦች
+RibbonText.RibbonConfiguration	ቅንብሮች
+RibbonText.RibbonSemanticStructure	የትርጉም መዋቅር
+RibbonText.PurposeEdit	ጽሑፍና ኮድ አርትዕ
+RibbonText.PurposeCompare	ምንጮችን አሰልፍና አነጻጽር
+RibbonText.PurposeReading	አንብብና ማስታወሻ ጨምር
+RibbonText.PurposePrint	የገጽ አቀማመጥን በቅድሚያ እይ
+RibbonText.PurposeStructure	ምዕራፎችን አደራጅ
+RibbonText.PurposeReview	እርማቶችን አረጋግጥ
+RibbonText.PurposePublishing	አረጋግጥና ላክ
+RibbonText.PurposeStyles	መጽሐፉን ቅረጽ
+RibbonText.PurposeReferences	ጥቅሶችን አስተዳድር
+RibbonText.PurposeAccessibility	የንባብ እንቅፋቶችን ፈልግ
+RibbonText.PurposeAutomation	ለውጦችን በጅምላ ተግብር
+RibbonText.PurposeDesigner	መሣሪያዎችን አብጅ
+RibbonText.SwitchWorkspaceForLayout	መጀመሪያ ተስማሚውን የሥራ ቦታ ምረጥ
 RichContentText.AddIndexEntry	ወደ ቃላት ማውጫ አክል
 RichContentText.AddTableColumnAfter	ዓምድ ከኋላው አክል
 RichContentText.AddTableColumnBefore	ዓምድ ከፊቱ አክል
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	የርዕሰ ጉዳይ መግቻ
 RichContentText.RibbonAutoIncrementPrintedPage	የታተመ ገጽ ቁጥርን በራስ-ሰር ጨምር
 RichContentText.RibbonUsePdfPageForMarker	የPDF ገጽን ለምልክት ተጠቀም
 ShellText.ActiveSourceZoom	በሥራ ላይ ያለውን ምንጭ ማጉላት
-ShellText.Assistant	ረዳት
-ShellText.AssistantActivity	የAI እንቅስቃሴ
-ShellText.AssistantConnect	AI አገናኝ
-ShellText.AssistantNotAvailable	ይህ ስሪት የAI ረዳት የለውም። ከመጻሕፍትዎ ምንም አይላክም።
-ShellText.AssistantPermissions	የAI ፈቃዶች
 ShellText.BookContentIsProcessedLocally	የመጽሐፉ ይዘት የሚሠራበት በዚህ መሣሪያ ላይ ነው
 ShellText.ComputedPreview	የተሰላ ቅድመ እይታ
 ShellText.CssCascade	የቅጥ ቅደም ተከተል
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	የረዳት ግላዊነት
 ShellText.AssistantOffline	የተገናኘ ረዳት የለም። የመጽሐፉ ውሂብ ለማንኛውም ረዳት አይጋራም።
 ShellText.AssistantHideBook	ይህ መጽሐፍ ክፍት እስከሆነ ድረስ ከሁሉም ረዳቶች ደብቅ
 ShellText.AssistantActivitySummary	የዚህ መጽሐፍ የቅርብ ጊዜ ጥያቄዎች — የተፈቀዱ {0}፣ ውድቅ የተደረጉ {1}
+ShellText.Assistant	ረዳት
+ShellText.AssistantConnect	AI አገናኝ
+ShellText.AssistantPermissions	የAI ፈቃዶች
+ShellText.AssistantActivity	የAI እንቅስቃሴ
+ShellText.AssistantNotAvailable	ይህ ስሪት የAI ረዳት የለውም። ከመጻሕፍትዎ ምንም አይላክም።
+ShellText.SearchRecentItems	የቅርብ ጊዜ ፕሮጀክቶችንና ፋይሎችን ፈልግ
+ShellText.MoveRecentUp	ወደ ላይ አንቀሳቅስ
+ShellText.MoveRecentDown	ወደ ታች አንቀሳቅስ
+ShellText.LocateMissingFile	የጠፋውን ፋይል {0} ፈልግ
+ShellText.BookHelp	እገዛ
+ShellText.BookSamples	የናሙና ፋይሎች
 SourceEditingErrors.BrokenLinkMessage	አገናኙ «{0}» በመጽሐፉ ውስጥ የሌለ መርጃ ወይም ቁራጭ ይጠቅሳል።
 SourceEditingErrors.BrokenLinkRule	የተሰበረ አገናኝ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ትክክለኛውን የምንጭ ታግ ማግኘት አልተቻለም፤ ማጽዳቱ ተሰርዟል።

@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	How e dey show
 RibbonText.Proofing	Text check
 RibbonText.ResizeSourceColumns	Change size of source column dem…
-RibbonText.RibbonAllPanels	All di panel dem
-RibbonText.RibbonConfiguration	Setting dem
-RibbonText.RibbonPanelLayouts	Panel layout dem
-RibbonText.RibbonSemanticStructure	Structure by meaning
-RibbonText.RibbonWindow	Window
 RibbonText.Ruler	Ruler
 RibbonText.Size	Size
 RibbonText.Structure	Structure
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Edit citation
 RibbonText.RibbonLinkExistingCitation	Link di one wey dey
 RibbonText.RibbonUnlinkCitations	Unlink citation dem
 RibbonText.RibbonZoteroLibrary	Zotero library
+RibbonText.RibbonWindow	Window
+RibbonText.RibbonAllPanels	All di panel dem
+RibbonText.RibbonPanelLayouts	Panel layout dem
+RibbonText.RibbonConfiguration	Setting dem
+RibbonText.RibbonSemanticStructure	Structure by meaning
+RibbonText.PurposeEdit	Edit text and code
+RibbonText.PurposeCompare	Line source dem up and compare dem
+RibbonText.PurposeReading	Read and add note dem
+RibbonText.PurposePrint	See how page go look
+RibbonText.PurposeStructure	Arrange chapter dem
+RibbonText.PurposeReview	Check correction dem
+RibbonText.PurposePublishing	Check am and export am
+RibbonText.PurposeStyles	Set how di book go look
+RibbonText.PurposeReferences	Manage citation dem
+RibbonText.PurposeAccessibility	Find wetin fit make reading hard
+RibbonText.PurposeAutomation	Change many tins at once
+RibbonText.PurposeDesigner	Set tools as you like
+RibbonText.SwitchWorkspaceForLayout	Choose di workspace wey match first
 RichContentText.AddIndexEntry	Add am to index
 RichContentText.AddTableColumnAfter	Add column afta
 RichContentText.AddTableColumnBefore	Add column bifor
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Thematic break
 RichContentText.RibbonAutoIncrementPrintedPage	Count printed page by imsef
 RichContentText.RibbonUsePdfPageForMarker	Use PDF page for marker
 ShellText.ActiveSourceZoom	Zoom of active source
-ShellText.Assistant	Helper
-ShellText.AssistantActivity	Wetin AI do
-ShellText.AssistantConnect	Connect AI
-ShellText.AssistantNotAvailable	Dis version no get AI helper. We no dey send anytin from your book dem.
-ShellText.AssistantPermissions	AI permission dem
 ShellText.BookContentIsProcessedLocally	Na dis device dey process di book content
 ShellText.ComputedPreview	Preview of final look
 ShellText.CssCascade	Cascade
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Assistant privacy
 ShellText.AssistantOffline	No assistant connect. We no dey share book data with any assistant.
 ShellText.AssistantHideBook	Hide dis book from all assistant as long as e dey open
 ShellText.AssistantActivitySummary	Recent request for dis book — dem allow {0}, dem reject {1}
+ShellText.Assistant	Helper
+ShellText.AssistantConnect	Connect AI
+ShellText.AssistantPermissions	AI permission dem
+ShellText.AssistantActivity	Wetin AI do
+ShellText.AssistantNotAvailable	Dis version no get AI helper. We no dey send anytin from your book dem.
+ShellText.SearchRecentItems	Find project and file dem wey you just use
+ShellText.MoveRecentUp	Carry go up
+ShellText.MoveRecentDown	Carry go down
+ShellText.LocateMissingFile	Find di file wey miss {0}
+ShellText.BookHelp	Help
+ShellText.BookSamples	Sample file dem
 SourceEditingErrors.BrokenLinkMessage	Di link “{0}” dey call resource or fragment wey no dey inside di book.
 SourceEditingErrors.BrokenLinkRule	Link wey don break
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	We no fit find di exact source tag; we don cancel di cleaning.

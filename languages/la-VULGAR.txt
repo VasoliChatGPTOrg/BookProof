@@ -4016,11 +4016,6 @@ RibbonText.Link	Ligame
 RibbonText.Presentation	Presentatione
 RibbonText.Proofing	Proba de lingua
 RibbonText.ResizeSourceColumns	Mutare mesura de colomnas…
-RibbonText.RibbonAllPanels	Totos panellos
-RibbonText.RibbonConfiguration	Ordinationes
-RibbonText.RibbonPanelLayouts	Dispositiones de panellos
-RibbonText.RibbonSemanticStructure	Istructura de sensu
-RibbonText.RibbonWindow	Fenestra
 RibbonText.Ruler	Regla mesurata
 RibbonText.Size	Mesura
 RibbonText.Structure	Istructura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Emendare citatione
 RibbonText.RibbonLinkExistingCitation	Ligare testu iscriptu
 RibbonText.RibbonUnlinkCitations	Disligare citationes
 RibbonText.RibbonZoteroLibrary	Biblioteca Zotero
+RibbonText.RibbonWindow	Fenestra
+RibbonText.RibbonAllPanels	Totos panellos
+RibbonText.RibbonPanelLayouts	Dispositiones de panellos
+RibbonText.RibbonConfiguration	Ordinationes
+RibbonText.RibbonSemanticStructure	Istructura de sensu
+RibbonText.PurposeEdit	Emendare testu et codice
+RibbonText.PurposeCompare	Ordinare et comparare fontes
+RibbonText.PurposeReading	Legere et annotare
+RibbonText.PurposePrint	Videre ante la dispositione de la pagina
+RibbonText.PurposeStructure	Ordinare capitlos
+RibbonText.PurposeReview	Probare correctiones
+RibbonText.PurposePublishing	Probare et esportare
+RibbonText.PurposeStyles	Dare forma a lu libru
+RibbonText.PurposeReferences	Ordinare referentias
+RibbonText.PurposeAccessibility	Cercare impedimentos de lectura
+RibbonText.PurposeAutomation	Facere mutationes insimul
+RibbonText.PurposeDesigner	Accommodare instrumentos a lu usu tuo
+RibbonText.SwitchWorkspaceForLayout	Eligere prima la officina conveniente
 RichContentText.AddIndexEntry	Adiungere ad indice
 RichContentText.AddTableColumnAfter	Adiungere colomna depost
 RichContentText.AddTableColumnBefore	Adiungere colomna ante
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Ruptura de tema
 RichContentText.RibbonAutoIncrementPrintedPage	Pagina impressa sequente automatica
 RichContentText.RibbonUsePdfPageForMarker	Usare pagina PDF pro segnu
 ShellText.ActiveSourceZoom	Grandore de fonte activa
-ShellText.Assistant	Adiutore
-ShellText.AssistantActivity	Factos de mente facta
-ShellText.AssistantConnect	Iungere mente facta
-ShellText.AssistantNotAvailable	In ista versione non est mente facta. Nulla re de tuos libros est missa.
-ShellText.AssistantPermissions	Permissos de mente facta
 ShellText.BookContentIsProcessedLocally	Illu contentu de illu libru remanet in ista machina
 ShellText.ComputedPreview	Previsione computata
 ShellText.CssCascade	Cascata
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Secreto de adiutore
 ShellText.AssistantOffline	Nullo adiutore est ligato. Nihil de isto libro se dat ad adiutores.
 ShellText.AssistantHideBook	Cela isto libro de totos adiutores dum est aperto
 ShellText.AssistantActivitySummary	Ultimas petitiones de isto libro — acceptas {0}, negatas {1}
+ShellText.Assistant	Adiutore
+ShellText.AssistantConnect	Iungere mente facta
+ShellText.AssistantPermissions	Permissos de mente facta
+ShellText.AssistantActivity	Factos de mente facta
+ShellText.AssistantNotAvailable	In ista versione non est mente facta. Nulla re de tuos libros est missa.
+ShellText.SearchRecentItems	Cercare proiectos et cartas recentes
+ShellText.MoveRecentUp	Movere susu
+ShellText.MoveRecentDown	Movere iosu
+ShellText.LocateMissingFile	Cercare la carta perdita {0}
+ShellText.BookHelp	Adiutu
+ShellText.BookSamples	Cartas de exemplu
 SourceEditingErrors.BrokenLinkMessage	Illu ligame «{0}» nominat una materia aut unu fragmentu qui non est in illu libru.
 SourceEditingErrors.BrokenLinkRule	Ligame ruptu
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Illa tessera exacta de illa fonte non se potet tropare; illa mundatura fuit annullata.

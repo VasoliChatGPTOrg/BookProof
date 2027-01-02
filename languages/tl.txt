@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	Presentasyon
 RibbonText.Proofing	Pag-proofread
 RibbonText.ResizeSourceColumns	Baguhin ang laki ng mga column ng source…
-RibbonText.RibbonAllPanels	Lahat ng panel
-RibbonText.RibbonConfiguration	Mga setting
-RibbonText.RibbonPanelLayouts	Mga layout ng panel
-RibbonText.RibbonSemanticStructure	Semantikong istruktura
-RibbonText.RibbonWindow	Window
 RibbonText.Ruler	Ruler
 RibbonText.Size	Laki
 RibbonText.Structure	Istruktura
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	I-edit ang sitasyon
 RibbonText.RibbonLinkExistingCitation	I-link ang umiiral
 RibbonText.RibbonUnlinkCitations	I-unlink ang mga sitasyon
 RibbonText.RibbonZoteroLibrary	Library ng Zotero
+RibbonText.RibbonWindow	Window
+RibbonText.RibbonAllPanels	Lahat ng panel
+RibbonText.RibbonPanelLayouts	Mga layout ng panel
+RibbonText.RibbonConfiguration	Mga setting
+RibbonText.RibbonSemanticStructure	Semantikong istruktura
+RibbonText.PurposeEdit	I-edit ang teksto at code
+RibbonText.PurposeCompare	Ihanay at ihambing ang mga source
+RibbonText.PurposeReading	Magbasa at magdagdag ng tala
+RibbonText.PurposePrint	Silipin ang layout ng pahina
+RibbonText.PurposeStructure	Ayusin ang mga kabanata
+RibbonText.PurposeReview	Suriin ang mga pagwawasto
+RibbonText.PurposePublishing	I-validate at i-export
+RibbonText.PurposeStyles	I-format ang aklat
+RibbonText.PurposeReferences	Pamahalaan ang mga pagsipi
+RibbonText.PurposeAccessibility	Hanapin ang mga hadlang sa pagbabasa
+RibbonText.PurposeAutomation	Ilapat nang sabay-sabay ang mga pagbabago
+RibbonText.PurposeDesigner	I-customize ang mga tool
+RibbonText.SwitchWorkspaceForLayout	Piliin muna ang angkop na workspace
 RichContentText.AddIndexEntry	Idagdag sa indeks
 RichContentText.AddTableColumnAfter	Idagdag ang column pagkatapos
 RichContentText.AddTableColumnBefore	Idagdag ang column bago
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Thematic break
 RichContentText.RibbonAutoIncrementPrintedPage	Auto-increment ng nakalimbag na pahina
 RichContentText.RibbonUsePdfPageForMarker	Gamitin ang pahina ng PDF para sa marker
 ShellText.ActiveSourceZoom	Zoom ng aktibong source
-ShellText.Assistant	Katulong
-ShellText.AssistantActivity	Aktibidad ng AI
-ShellText.AssistantConnect	Ikonekta ang AI
-ShellText.AssistantNotAvailable	Walang AI na katulong sa bersyong ito. Walang ipinapadala mula sa iyong mga aklat.
-ShellText.AssistantPermissions	Mga pahintulot ng AI
 ShellText.BookContentIsProcessedLocally	Lokal na pinoproseso ang nilalaman ng aklat
 ShellText.ComputedPreview	Nakuwentang preview
 ShellText.CssCascade	Cascade
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Pagkapribado ng katulong
 ShellText.AssistantOffline	Walang nakakonektang katulong. Walang datos ng aklat na ibinabahagi sa katulong.
 ShellText.AssistantHideBook	Itago ang aklat na ito sa lahat ng katulong habang bukas
 ShellText.AssistantActivitySummary	Mga huling kahilingan para sa aklat — pinayagan {0}, tinanggihan {1}
+ShellText.Assistant	Katulong
+ShellText.AssistantConnect	Ikonekta ang AI
+ShellText.AssistantPermissions	Mga pahintulot ng AI
+ShellText.AssistantActivity	Aktibidad ng AI
+ShellText.AssistantNotAvailable	Walang AI na katulong sa bersyong ito. Walang ipinapadala mula sa iyong mga aklat.
+ShellText.SearchRecentItems	Maghanap sa mga kamakailang proyekto at file
+ShellText.MoveRecentUp	Ilipat pataas
+ShellText.MoveRecentDown	Ilipat pababa
+ShellText.LocateMissingFile	Hanapin ang nawawalang file na {0}
+ShellText.BookHelp	Tulong
+ShellText.BookSamples	Mga halimbawang file
 SourceEditingErrors.BrokenLinkMessage	Tumutukoy ang link na “{0}” sa resource o fragment na wala sa aklat.
 SourceEditingErrors.BrokenLinkRule	Sirang link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Hindi matukoy ang eksaktong tag sa source; kinansela ang paglilinis.

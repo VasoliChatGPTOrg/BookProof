@@ -4016,11 +4016,6 @@ RibbonText.Link	Liên kết
 RibbonText.Presentation	Trình bày
 RibbonText.Proofing	Soát lỗi
 RibbonText.ResizeSourceColumns	Đổi cỡ các cột nguồn…
-RibbonText.RibbonAllPanels	Mọi ngăn
-RibbonText.RibbonConfiguration	Cài đặt
-RibbonText.RibbonPanelLayouts	Bố cục ngăn
-RibbonText.RibbonSemanticStructure	Cấu trúc ngữ nghĩa
-RibbonText.RibbonWindow	Cửa sổ
 RibbonText.Ruler	Thước
 RibbonText.Size	Cỡ
 RibbonText.Structure	Cấu trúc
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Sửa trích dẫn
 RibbonText.RibbonLinkExistingCitation	Liên kết trích dẫn
 RibbonText.RibbonUnlinkCitations	Hủy liên kết trích dẫn
 RibbonText.RibbonZoteroLibrary	Thư viện Zotero
+RibbonText.RibbonWindow	Cửa sổ
+RibbonText.RibbonAllPanels	Mọi ngăn
+RibbonText.RibbonPanelLayouts	Bố cục ngăn
+RibbonText.RibbonConfiguration	Cài đặt
+RibbonText.RibbonSemanticStructure	Cấu trúc ngữ nghĩa
+RibbonText.PurposeEdit	Chỉnh sửa văn bản và mã
+RibbonText.PurposeCompare	Căn chỉnh và so sánh nguồn
+RibbonText.PurposeReading	Đọc và chú thích
+RibbonText.PurposePrint	Xem trước bố cục trang
+RibbonText.PurposeStructure	Sắp xếp chương
+RibbonText.PurposeReview	Kiểm tra các chỉnh sửa
+RibbonText.PurposePublishing	Xác thực và xuất
+RibbonText.PurposeStyles	Định dạng sách
+RibbonText.PurposeReferences	Quản lý trích dẫn
+RibbonText.PurposeAccessibility	Tìm trở ngại khi đọc
+RibbonText.PurposeAutomation	Áp dụng thay đổi hàng loạt
+RibbonText.PurposeDesigner	Tùy chỉnh công cụ
+RibbonText.SwitchWorkspaceForLayout	Chọn không gian làm việc phù hợp trước
 RichContentText.AddIndexEntry	Thêm vào chỉ mục
 RichContentText.AddTableColumnAfter	Thêm cột phía sau
 RichContentText.AddTableColumnBefore	Thêm cột phía trước
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Ngắt chủ đề
 RichContentText.RibbonAutoIncrementPrintedPage	Tự tăng số trang in
 RichContentText.RibbonUsePdfPageForMarker	Dùng trang PDF làm mốc
 ShellText.ActiveSourceZoom	Thu phóng nguồn hiện hoạt
-ShellText.Assistant	Trợ lý
-ShellText.AssistantActivity	Hoạt động của AI
-ShellText.AssistantConnect	Kết nối AI
-ShellText.AssistantNotAvailable	Phiên bản này không có trợ lý AI. Không có gì trong sách của bạn được gửi đi.
-ShellText.AssistantPermissions	Quyền của AI
 ShellText.BookContentIsProcessedLocally	Nội dung sách được xử lý cục bộ
 ShellText.ComputedPreview	Xem trước kết quả tính
 ShellText.CssCascade	Phân tầng
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Quyền riêng tư của trợ lý
 ShellText.AssistantOffline	Chưa kết nối với trợ lý nào. Không chia sẻ dữ liệu sách với trợ lý.
 ShellText.AssistantHideBook	Ẩn sách này khỏi mọi trợ lý khi sách đang mở
 ShellText.AssistantActivitySummary	Yêu cầu gần đây về sách này — cho phép {0}, từ chối {1}
+ShellText.Assistant	Trợ lý
+ShellText.AssistantConnect	Kết nối AI
+ShellText.AssistantPermissions	Quyền của AI
+ShellText.AssistantActivity	Hoạt động của AI
+ShellText.AssistantNotAvailable	Phiên bản này không có trợ lý AI. Không có gì trong sách của bạn được gửi đi.
+ShellText.SearchRecentItems	Tìm dự án và tệp gần đây
+ShellText.MoveRecentUp	Di chuyển lên
+ShellText.MoveRecentDown	Di chuyển xuống
+ShellText.LocateMissingFile	Tìm tệp bị thiếu {0}
+ShellText.BookHelp	Trợ giúp
+ShellText.BookSamples	Tệp mẫu
 SourceEditingErrors.BrokenLinkMessage	Liên kết “{0}” trỏ đến tài nguyên hoặc phân đoạn không có trong sách.
 SourceEditingErrors.BrokenLinkRule	Liên kết hỏng
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Không thể định vị chính xác thẻ nguồn; đã hủy việc dọn dẹp.

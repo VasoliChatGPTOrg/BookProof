@@ -4016,11 +4016,6 @@ RibbonText.Link	Länk
 RibbonText.Presentation	Presentation
 RibbonText.Proofing	Korrektur
 RibbonText.ResizeSourceColumns	Ändra källkolumnernas bredd…
-RibbonText.RibbonAllPanels	Alla paneler
-RibbonText.RibbonConfiguration	Inställningar
-RibbonText.RibbonPanelLayouts	Panellayouter
-RibbonText.RibbonSemanticStructure	Semantisk struktur
-RibbonText.RibbonWindow	Fönster
 RibbonText.Ruler	Linjal
 RibbonText.Size	Storlek
 RibbonText.Structure	Struktur
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Redigera källhänvisning
 RibbonText.RibbonLinkExistingCitation	Länka befintlig
 RibbonText.RibbonUnlinkCitations	Avlänka källhänvisningar
 RibbonText.RibbonZoteroLibrary	Zotero-bibliotek
+RibbonText.RibbonWindow	Fönster
+RibbonText.RibbonAllPanels	Alla paneler
+RibbonText.RibbonPanelLayouts	Panellayouter
+RibbonText.RibbonConfiguration	Inställningar
+RibbonText.RibbonSemanticStructure	Semantisk struktur
+RibbonText.PurposeEdit	Redigera text och kod
+RibbonText.PurposeCompare	Justera och jämför källor
+RibbonText.PurposeReading	Läs och anteckna
+RibbonText.PurposePrint	Förhandsgranska sidlayouten
+RibbonText.PurposeStructure	Ordna kapitel
+RibbonText.PurposeReview	Kontrollera rättelser
+RibbonText.PurposePublishing	Validera och exportera
+RibbonText.PurposeStyles	Formatera boken
+RibbonText.PurposeReferences	Hantera källhänvisningar
+RibbonText.PurposeAccessibility	Hitta läshinder
+RibbonText.PurposeAutomation	Utför ändringar satsvis
+RibbonText.PurposeDesigner	Anpassa verktyg
+RibbonText.SwitchWorkspaceForLayout	Välj först motsvarande arbetsyta
 RichContentText.AddIndexEntry	Lägg till i registret
 RichContentText.AddTableColumnAfter	Lägg till kolumn efter
 RichContentText.AddTableColumnBefore	Lägg till kolumn före
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Tematisk brytning
 RichContentText.RibbonAutoIncrementPrintedPage	Räkna upp tryckt sida automatiskt
 RichContentText.RibbonUsePdfPageForMarker	Använd PDF-sida för märke
 ShellText.ActiveSourceZoom	Den aktiva källans zoom
-ShellText.Assistant	Assistent
-ShellText.AssistantActivity	AI-aktivitet
-ShellText.AssistantConnect	Anslut AI
-ShellText.AssistantNotAvailable	Den här versionen har ingen AI-assistent. Inget från dina böcker skickas.
-ShellText.AssistantPermissions	AI-behörigheter
 ShellText.BookContentIsProcessedLocally	Bokens innehåll bearbetas lokalt
 ShellText.ComputedPreview	Beräknad förhandsgranskning
 ShellText.CssCascade	Kaskad
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Assistentens integritet
 ShellText.AssistantOffline	Ingen assistent är ansluten. Inga bokdata delas med assistenter.
 ShellText.AssistantHideBook	Dölj boken för alla assistenter medan den är öppen
 ShellText.AssistantActivitySummary	Senaste förfrågningar för boken – tillåtna {0}, nekade {1}
+ShellText.Assistant	Assistent
+ShellText.AssistantConnect	Anslut AI
+ShellText.AssistantPermissions	AI-behörigheter
+ShellText.AssistantActivity	AI-aktivitet
+ShellText.AssistantNotAvailable	Den här versionen har ingen AI-assistent. Inget från dina böcker skickas.
+ShellText.SearchRecentItems	Sök bland de senaste projekten och filerna
+ShellText.MoveRecentUp	Flytta upp
+ShellText.MoveRecentDown	Flytta ned
+ShellText.LocateMissingFile	Leta upp den saknade filen {0}
+ShellText.BookHelp	Hjälp
+ShellText.BookSamples	Exempelfiler
 SourceEditingErrors.BrokenLinkMessage	Länken ”{0}” anger en resurs eller ett fragment som inte finns i boken.
 SourceEditingErrors.BrokenLinkRule	Bruten länk
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Den exakta källtaggen kan inte hittas. Rensningen avbröts.

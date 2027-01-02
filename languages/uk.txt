@@ -4016,11 +4016,6 @@ RibbonText.Link	Посилання
 RibbonText.Presentation	Подання
 RibbonText.Proofing	Коректура
 RibbonText.ResizeSourceColumns	Змінити ширину стовпців джерел…
-RibbonText.RibbonAllPanels	Усі панелі
-RibbonText.RibbonConfiguration	Налаштування
-RibbonText.RibbonPanelLayouts	Макети панелей
-RibbonText.RibbonSemanticStructure	Семантична структура
-RibbonText.RibbonWindow	Вікно
 RibbonText.Ruler	Лінійка
 RibbonText.Size	Розмір
 RibbonText.Structure	Структура
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Редагувати цитування
 RibbonText.RibbonLinkExistingCitation	Зв’язати наявне
 RibbonText.RibbonUnlinkCitations	Скасувати зв’язок
 RibbonText.RibbonZoteroLibrary	Бібліотека Zotero
+RibbonText.RibbonWindow	Вікно
+RibbonText.RibbonAllPanels	Усі панелі
+RibbonText.RibbonPanelLayouts	Макети панелей
+RibbonText.RibbonConfiguration	Налаштування
+RibbonText.RibbonSemanticStructure	Семантична структура
+RibbonText.PurposeEdit	Редагувати текст і код
+RibbonText.PurposeCompare	Вирівняти й порівняти джерела
+RibbonText.PurposeReading	Читати й додавати нотатки
+RibbonText.PurposePrint	Переглянути макет сторінки
+RibbonText.PurposeStructure	Упорядкувати розділи
+RibbonText.PurposeReview	Перевірити виправлення
+RibbonText.PurposePublishing	Перевірити й експортувати
+RibbonText.PurposeStyles	Відформатувати книгу
+RibbonText.PurposeReferences	Керувати цитатами
+RibbonText.PurposeAccessibility	Знайти перешкоди для читання
+RibbonText.PurposeAutomation	Застосувати зміни пакетно
+RibbonText.PurposeDesigner	Налаштувати інструменти
+RibbonText.SwitchWorkspaceForLayout	Спочатку виберіть відповідний робочий простір
 RichContentText.AddIndexEntry	Додати до покажчика
 RichContentText.AddTableColumnAfter	Додати стовпець після
 RichContentText.AddTableColumnBefore	Додати стовпець перед
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Тематичний розрив
 RichContentText.RibbonAutoIncrementPrintedPage	Автоматично збільшувати номер друкованої сторінки
 RichContentText.RibbonUsePdfPageForMarker	Узяти сторінку PDF для маркера
 ShellText.ActiveSourceZoom	Масштаб активного джерела
-ShellText.Assistant	Помічник
-ShellText.AssistantActivity	Дії ШІ
-ShellText.AssistantConnect	Під’єднати ШІ
-ShellText.AssistantNotAvailable	У цій версії немає помічника на основі ШІ. З ваших книжок нічого не надсилається.
-ShellText.AssistantPermissions	Дозволи ШІ
 ShellText.BookContentIsProcessedLocally	Вміст книги обробляється локально
 ShellText.ComputedPreview	Обчислений перегляд
 ShellText.CssCascade	Каскад
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Приватність помічника
 ShellText.AssistantOffline	Помічників не підключено. Дані книги їм не передаються.
 ShellText.AssistantHideBook	Приховувати цю книгу від усіх помічників, поки вона відкрита
 ShellText.AssistantActivitySummary	Останні запити щодо книги — дозволено {0}, відхилено {1}
+ShellText.Assistant	Помічник
+ShellText.AssistantConnect	Під’єднати ШІ
+ShellText.AssistantPermissions	Дозволи ШІ
+ShellText.AssistantActivity	Дії ШІ
+ShellText.AssistantNotAvailable	У цій версії немає помічника на основі ШІ. З ваших книжок нічого не надсилається.
+ShellText.SearchRecentItems	Пошук серед нещодавніх проєктів і файлів
+ShellText.MoveRecentUp	Перемістити вгору
+ShellText.MoveRecentDown	Перемістити вниз
+ShellText.LocateMissingFile	Знайти відсутній файл {0}
+ShellText.BookHelp	Довідка
+ShellText.BookSamples	Приклади файлів
 SourceEditingErrors.BrokenLinkMessage	Посилання «{0}» вказує на ресурс або фрагмент, якого немає в книзі.
 SourceEditingErrors.BrokenLinkRule	Недійсне посилання
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Неможливо знайти точний тег у коді; очищення скасовано.

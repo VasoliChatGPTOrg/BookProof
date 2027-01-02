@@ -4016,11 +4016,6 @@ RibbonText.Link	লিঙ্ক
 RibbonText.Presentation	উপস্থাপনা
 RibbonText.Proofing	প্রুফিং
 RibbonText.ResizeSourceColumns	উৎসের কলামের আকার বদলান…
-RibbonText.RibbonAllPanels	সব প্যানেল
-RibbonText.RibbonConfiguration	সেটিংস
-RibbonText.RibbonPanelLayouts	প্যানেলের লেআউট
-RibbonText.RibbonSemanticStructure	অর্থগত কাঠামো
-RibbonText.RibbonWindow	উইন্ডো
 RibbonText.Ruler	রুলার
 RibbonText.Size	আকার
 RibbonText.Structure	কাঠামো
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	উদ্ধৃতি সম্পাদনা ক
 RibbonText.RibbonLinkExistingCitation	বিদ্যমানটি লিঙ্ক করুন
 RibbonText.RibbonUnlinkCitations	উদ্ধৃতির লিঙ্ক সরান
 RibbonText.RibbonZoteroLibrary	Zotero লাইব্রেরি
+RibbonText.RibbonWindow	উইন্ডো
+RibbonText.RibbonAllPanels	সব প্যানেল
+RibbonText.RibbonPanelLayouts	প্যানেলের লেআউট
+RibbonText.RibbonConfiguration	সেটিংস
+RibbonText.RibbonSemanticStructure	অর্থগত কাঠামো
+RibbonText.PurposeEdit	লেখা ও কোড সম্পাদনা করুন
+RibbonText.PurposeCompare	উৎসগুলো সারিবদ্ধ করে তুলনা করুন
+RibbonText.PurposeReading	পড়ুন ও টীকা যোগ করুন
+RibbonText.PurposePrint	পৃষ্ঠার বিন্যাসের পূর্বরূপ দেখুন
+RibbonText.PurposeStructure	অধ্যায়গুলো সাজান
+RibbonText.PurposeReview	সংশোধনগুলো যাচাই করুন
+RibbonText.PurposePublishing	যাচাই ও রপ্তানি করুন
+RibbonText.PurposeStyles	বইটি ফরম্যাট করুন
+RibbonText.PurposeReferences	তথ্যসূত্র পরিচালনা করুন
+RibbonText.PurposeAccessibility	পড়ার বাধা খুঁজুন
+RibbonText.PurposeAutomation	একসঙ্গে একাধিক পরিবর্তন প্রয়োগ করুন
+RibbonText.PurposeDesigner	সরঞ্জাম নিজের মতো সাজান
+RibbonText.SwitchWorkspaceForLayout	প্রথমে উপযুক্ত ওয়ার্কস্পেস বেছে নিন
 RichContentText.AddIndexEntry	নির্ঘণ্টে যোগ করুন
 RichContentText.AddTableColumnAfter	পরে কলাম যোগ করুন
 RichContentText.AddTableColumnBefore	আগে কলাম যোগ করুন
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	প্রসঙ্গ বিরতি
 RichContentText.RibbonAutoIncrementPrintedPage	মুদ্রিত পৃষ্ঠা নম্বর স্বয়ংক্রিয়ভাবে বাড়ান
 RichContentText.RibbonUsePdfPageForMarker	চিহ্নের জন্য PDF পৃষ্ঠা ব্যবহার করুন
 ShellText.ActiveSourceZoom	সক্রিয় উৎসের জুম
-ShellText.Assistant	সহকারী
-ShellText.AssistantActivity	AI কার্যকলাপ
-ShellText.AssistantConnect	AI সংযুক্ত করুন
-ShellText.AssistantNotAvailable	এই সংস্করণে কোনো AI সহকারী নেই। আপনার বই থেকে কিছুই পাঠানো হয় না।
-ShellText.AssistantPermissions	AI অনুমতি
 ShellText.BookContentIsProcessedLocally	বইয়ের বিষয়বস্তু স্থানীয়ভাবে প্রক্রিয়া করা হয়
 ShellText.ComputedPreview	গণনাকৃত প্রিভিউ
 ShellText.CssCascade	ক্যাসকেড
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	সহকারীর গোপনীয়তা
 ShellText.AssistantOffline	কোনো সহকারী সংযুক্ত নেই। বইয়ের তথ্য কোনো সহকারীর সঙ্গে ভাগ করা হচ্ছে না।
 ShellText.AssistantHideBook	বইটি খোলা থাকলে সব সহকারীর কাছ থেকে লুকিয়ে রাখুন
 ShellText.AssistantActivitySummary	এই বইয়ের সাম্প্রতিক অনুরোধ — গৃহীত {0}, প্রত্যাখ্যাত {1}
+ShellText.Assistant	সহকারী
+ShellText.AssistantConnect	AI সংযুক্ত করুন
+ShellText.AssistantPermissions	AI অনুমতি
+ShellText.AssistantActivity	AI কার্যকলাপ
+ShellText.AssistantNotAvailable	এই সংস্করণে কোনো AI সহকারী নেই। আপনার বই থেকে কিছুই পাঠানো হয় না।
+ShellText.SearchRecentItems	সাম্প্রতিক প্রকল্প ও ফাইল অনুসন্ধান করুন
+ShellText.MoveRecentUp	উপরে সরান
+ShellText.MoveRecentDown	নিচে সরান
+ShellText.LocateMissingFile	হারিয়ে যাওয়া ফাইল {0} খুঁজুন
+ShellText.BookHelp	সহায়তা
+ShellText.BookSamples	নমুনা ফাইল
 SourceEditingErrors.BrokenLinkMessage	“{0}” লিঙ্কটি এমন রিসোর্স বা ফ্র্যাগমেন্টের নাম দেয়, যা বইয়ে নেই।
 SourceEditingErrors.BrokenLinkRule	ভাঙা লিঙ্ক
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	উৎসের সঠিক ট্যাগটি খুঁজে পাওয়া যায়নি; পরিষ্কার করা বাতিল হয়েছে।

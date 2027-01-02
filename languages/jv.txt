@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	Panyajian
 RibbonText.Proofing	Pamriksan basa
 RibbonText.ResizeSourceColumns	Ganti ukuran kolom sumber…
-RibbonText.RibbonAllPanels	Kabeh panel
-RibbonText.RibbonConfiguration	Setelan
-RibbonText.RibbonPanelLayouts	Tata letak panel
-RibbonText.RibbonSemanticStructure	Struktur semantik
-RibbonText.RibbonWindow	Jendhela
 RibbonText.Ruler	Garisan
 RibbonText.Size	Ukuran
 RibbonText.Structure	Struktur
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Edit sitasi
 RibbonText.RibbonLinkExistingCitation	Sambungake sing ana
 RibbonText.RibbonUnlinkCitations	Copot sambungan sitasi
 RibbonText.RibbonZoteroLibrary	Pustaka Zotero
+RibbonText.RibbonWindow	Jendhela
+RibbonText.RibbonAllPanels	Kabeh panel
+RibbonText.RibbonPanelLayouts	Tata letak panel
+RibbonText.RibbonConfiguration	Setelan
+RibbonText.RibbonSemanticStructure	Struktur semantik
+RibbonText.PurposeEdit	Sunting teks lan kode
+RibbonText.PurposeCompare	Jajarake lan bandhingake sumber
+RibbonText.PurposeReading	Waca lan wenehi cathetan
+RibbonText.PurposePrint	Pratinjau tata letak kaca
+RibbonText.PurposeStructure	Tata bab
+RibbonText.PurposeReview	Priksa koreksi
+RibbonText.PurposePublishing	Validasi lan ekspor
+RibbonText.PurposeStyles	Atur format buku
+RibbonText.PurposeReferences	Kelola sitasi
+RibbonText.PurposeAccessibility	Goleki alangan nalika maca
+RibbonText.PurposeAutomation	Trepake owah-owahan bebarengan
+RibbonText.PurposeDesigner	Atur piranti miturut kabutuhan
+RibbonText.SwitchWorkspaceForLayout	Pilih ruang kerja sing cocog dhisik
 RichContentText.AddIndexEntry	Tambah menyang indeks
 RichContentText.AddTableColumnAfter	Tambah kolom sawise
 RichContentText.AddTableColumnBefore	Tambah kolom sadurunge
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Pamedhot tematik
 RichContentText.RibbonAutoIncrementPrintedPage	Tambah nomer kaca cetak kanthi otomatis
 RichContentText.RibbonUsePdfPageForMarker	Gunakake kaca PDF kanggo tetenger
 ShellText.ActiveSourceZoom	Zoom sumber aktif
-ShellText.Assistant	Asisten
-ShellText.AssistantActivity	Kagiyatan AI
-ShellText.AssistantConnect	Sambungake AI
-ShellText.AssistantNotAvailable	Versi iki ora duwe asisten AI. Ora ana isi bukumu sing dikirim.
-ShellText.AssistantPermissions	Idin AI
 ShellText.BookContentIsProcessedLocally	Isi buku diolah kanthi lokal
 ShellText.ComputedPreview	Pratinjau asil etungan
 ShellText.CssCascade	Kaskade
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Privasi asisten
 ShellText.AssistantOffline	Ora ana asisten sing kasambung. Data buku ora diwènèhaké marang asisten.
 ShellText.AssistantHideBook	Singidaké buku iki saka kabèh asisten nalika isih dibukak
 ShellText.AssistantActivitySummary	Panjaluk pungkasan kanggo buku iki — ditampa {0}, ditolak {1}
+ShellText.Assistant	Asisten
+ShellText.AssistantConnect	Sambungake AI
+ShellText.AssistantPermissions	Idin AI
+ShellText.AssistantActivity	Kagiyatan AI
+ShellText.AssistantNotAvailable	Versi iki ora duwe asisten AI. Ora ana isi bukumu sing dikirim.
+ShellText.SearchRecentItems	Telusuri proyek lan file anyaran
+ShellText.MoveRecentUp	Pindhah munggah
+ShellText.MoveRecentDown	Pindhah mudhun
+ShellText.LocateMissingFile	Goleki file {0} sing ilang
+ShellText.BookHelp	Pitulungan
+ShellText.BookSamples	File tuladha
 SourceEditingErrors.BrokenLinkMessage	Link “{0}” nyebut sumber daya utawa fragmen sing ora ana ing buku.
 SourceEditingErrors.BrokenLinkRule	Link pedhot
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tag sumber sing persis ora bisa ditemokake; reresik dibatalake.

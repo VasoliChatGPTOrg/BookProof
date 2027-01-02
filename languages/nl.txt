@@ -4016,11 +4016,6 @@ RibbonText.Link	Koppeling
 RibbonText.Presentation	Presentatie
 RibbonText.Proofing	Taalcontrole
 RibbonText.ResizeSourceColumns	Bronkolommen aanpassen…
-RibbonText.RibbonAllPanels	Alle panelen
-RibbonText.RibbonConfiguration	Instellingen
-RibbonText.RibbonPanelLayouts	Paneelindelingen
-RibbonText.RibbonSemanticStructure	Semantische structuur
-RibbonText.RibbonWindow	Venster
 RibbonText.Ruler	Liniaal
 RibbonText.Size	Grootte
 RibbonText.Structure	Structuur
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Citatie bewerken
 RibbonText.RibbonLinkExistingCitation	Bestaande koppelen
 RibbonText.RibbonUnlinkCitations	Citaties ontkoppelen
 RibbonText.RibbonZoteroLibrary	Zotero-bibliotheek
+RibbonText.RibbonWindow	Venster
+RibbonText.RibbonAllPanels	Alle panelen
+RibbonText.RibbonPanelLayouts	Paneelindelingen
+RibbonText.RibbonConfiguration	Instellingen
+RibbonText.RibbonSemanticStructure	Semantische structuur
+RibbonText.PurposeEdit	Tekst en code bewerken
+RibbonText.PurposeCompare	Bronnen uitlijnen en vergelijken
+RibbonText.PurposeReading	Lezen en aantekeningen maken
+RibbonText.PurposePrint	Voorbeeld van de pagina-indeling bekijken
+RibbonText.PurposeStructure	Hoofdstukken ordenen
+RibbonText.PurposeReview	Correcties controleren
+RibbonText.PurposePublishing	Valideren en exporteren
+RibbonText.PurposeStyles	Het boek opmaken
+RibbonText.PurposeReferences	Bronverwijzingen beheren
+RibbonText.PurposeAccessibility	Leesbarrières opsporen
+RibbonText.PurposeAutomation	Wijzigingen in batches uitvoeren
+RibbonText.PurposeDesigner	Hulpmiddelen aanpassen
+RibbonText.SwitchWorkspaceForLayout	Kies eerst de bijbehorende werkruimte
 RichContentText.AddIndexEntry	Aan index toevoegen
 RichContentText.AddTableColumnAfter	Kolom erna toevoegen
 RichContentText.AddTableColumnBefore	Kolom ervoor toevoegen
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Thematische scheiding
 RichContentText.RibbonAutoIncrementPrintedPage	Gedrukte pagina automatisch ophogen
 RichContentText.RibbonUsePdfPageForMarker	PDF-pagina voor markering gebruiken
 ShellText.ActiveSourceZoom	Zoom van actieve bron
-ShellText.Assistant	Assistent
-ShellText.AssistantActivity	AI-activiteit
-ShellText.AssistantConnect	AI verbinden
-ShellText.AssistantNotAvailable	Deze versie heeft geen AI-assistent. Er wordt niets uit uw boeken verzonden.
-ShellText.AssistantPermissions	AI-machtigingen
 ShellText.BookContentIsProcessedLocally	Boekinhoud wordt lokaal verwerkt
 ShellText.ComputedPreview	Berekend voorbeeld
 ShellText.CssCascade	Cascade
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Privacy van assistenten
 ShellText.AssistantOffline	Er is geen assistent verbonden. Er worden geen boekgegevens gedeeld met assistenten.
 ShellText.AssistantHideBook	Dit boek voor alle assistenten verbergen zolang het open is
 ShellText.AssistantActivitySummary	Recente verzoeken voor dit boek – toegestaan {0}, geweigerd {1}
+ShellText.Assistant	Assistent
+ShellText.AssistantConnect	AI verbinden
+ShellText.AssistantPermissions	AI-machtigingen
+ShellText.AssistantActivity	AI-activiteit
+ShellText.AssistantNotAvailable	Deze versie heeft geen AI-assistent. Er wordt niets uit uw boeken verzonden.
+ShellText.SearchRecentItems	Recente projecten en bestanden doorzoeken
+ShellText.MoveRecentUp	Omhoog verplaatsen
+ShellText.MoveRecentDown	Omlaag verplaatsen
+ShellText.LocateMissingFile	Ontbrekend bestand {0} zoeken
+ShellText.BookHelp	Help
+ShellText.BookSamples	Voorbeeldbestanden
 SourceEditingErrors.BrokenLinkMessage	De koppeling “{0}” noemt een boekbestand of fragment dat niet in het boek voorkomt.
 SourceEditingErrors.BrokenLinkRule	Verbroken koppeling
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kan de exacte brontag niet vinden; het opschonen is geannuleerd.

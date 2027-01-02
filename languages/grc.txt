@@ -4016,11 +4016,6 @@ RibbonText.Link	Σύνδεσμος
 RibbonText.Presentation	Ἐπίδειξις
 RibbonText.Proofing	Ἔλεγχος λόγου
 RibbonText.ResizeSourceColumns	Μεταβαλεῖν πλάτος στηλῶν πηγῆς…
-RibbonText.RibbonAllPanels	Πάντα τὰ πλαίσια
-RibbonText.RibbonConfiguration	Διατάξεις
-RibbonText.RibbonPanelLayouts	Σχήματα πλαισίων
-RibbonText.RibbonSemanticStructure	Σημαντικὴ κατασκευή
-RibbonText.RibbonWindow	Θυρίς
 RibbonText.Ruler	Στάθμη
 RibbonText.Size	Μέγεθος
 RibbonText.Structure	Κατασκευή
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Μεταγράψαι μαρτυρίαν
 RibbonText.RibbonLinkExistingCitation	Συνδῆσαι οὖσαν
 RibbonText.RibbonUnlinkCitations	Λῦσαι μαρτυρίας
 RibbonText.RibbonZoteroLibrary	Βιβλιοθήκη Zotero
+RibbonText.RibbonWindow	Θυρίς
+RibbonText.RibbonAllPanels	Πάντα τὰ πλαίσια
+RibbonText.RibbonPanelLayouts	Σχήματα πλαισίων
+RibbonText.RibbonConfiguration	Διατάξεις
+RibbonText.RibbonSemanticStructure	Σημαντικὴ κατασκευή
+RibbonText.PurposeEdit	Μεταγράψαι τὸ κείμενον καὶ τὴν σήμανσιν
+RibbonText.PurposeCompare	Παρατάξαι καὶ παραβαλεῖν τὰς πηγάς
+RibbonText.PurposeReading	Ἀναγνῶναι καὶ ὑπομνήματα προσθεῖναι
+RibbonText.PurposePrint	Προϊδεῖν τὴν τάξιν τῆς σελίδος
+RibbonText.PurposeStructure	Τάξαι τὰ κεφάλαια
+RibbonText.PurposeReview	Ἐξετάσαι τὰς διορθώσεις
+RibbonText.PurposePublishing	Δοκιμάσαι καὶ ἐξαγαγεῖν
+RibbonText.PurposeStyles	Διακοσμῆσαι τὸ βιβλίον
+RibbonText.PurposeReferences	Διατάξαι τὰς ἀναφοράς
+RibbonText.PurposeAccessibility	Εὑρεῖν τὰ τὴν ἀνάγνωσιν κωλύοντα
+RibbonText.PurposeAutomation	Ἅμα ποιῆσαι τὰς μεταβολάς
+RibbonText.PurposeDesigner	Ἁρμόσαι τὰ ὄργανα πρὸς χρείαν
+RibbonText.SwitchWorkspaceForLayout	Πρῶτον ἑλέσθαι τὸ προσῆκον ἐργαστήριον
 RichContentText.AddIndexEntry	Προσθεῖναι πίνακι λέξεων
 RichContentText.AddTableColumnAfter	Προσθεῖναι στήλην ὄπισθεν
 RichContentText.AddTableColumnBefore	Προσθεῖναι στήλην ἔμπροσθεν
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Τομὴ νοήματος
 RichContentText.RibbonAutoIncrementPrintedPage	Αὐτομάτως αὐξῆσαι ἀριθμὸν σελίδος
 RichContentText.RibbonUsePdfPageForMarker	Χρήσασθαι σελίδι PDF εἰς σημεῖον
 ShellText.ActiveSourceZoom	Μεγέθυνσις παρούσης πηγῆς
-ShellText.Assistant	Βοηθός
-ShellText.AssistantActivity	Ἔργα νοῦ τεχνητοῦ
-ShellText.AssistantConnect	Συνάψαι νοῦν τεχνητόν
-ShellText.AssistantNotAvailable	Νοῦς τεχνητὸς ἐν ταύτῃ τῇ κατασκευῇ οὐκ ἔνεστιν. Ἐκ τῶν σῶν βιβλίων οὐδὲν πέμπεται.
-ShellText.AssistantPermissions	Ἐξουσίαι νοῦ τεχνητοῦ
 ShellText.BookContentIsProcessedLocally	Τὸ τοῦ βιβλίου περιεχόμενον ἐν ταύτῃ τῇ μηχανῇ πράττεται
 ShellText.ComputedPreview	Λελογισμένη πρόοψις
 ShellText.CssCascade	Καταρροή
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Τὸ ἀπόρρητον τοῦ βοηθοῦ
 ShellText.AssistantOffline	Οὐδεὶς βοηθὸς συνδέδεται. Οὐδενὶ βοηθῷ μεταδίδοται τὰ τοῦ βιβλίου.
 ShellText.AssistantHideBook	Κρύπτε τόδε τὸ βιβλίον πᾶσι τοῖς βοηθοῖς ἕως ἂν ἀνεῳγμένον ᾖ
 ShellText.AssistantActivitySummary	Τὰ νεώτατα αἰτήματα περὶ τοῦ βιβλίου — δεκτὰ {0}, ἀποδεδοκιμασμένα {1}
+ShellText.Assistant	Βοηθός
+ShellText.AssistantConnect	Συνάψαι νοῦν τεχνητόν
+ShellText.AssistantPermissions	Ἐξουσίαι νοῦ τεχνητοῦ
+ShellText.AssistantActivity	Ἔργα νοῦ τεχνητοῦ
+ShellText.AssistantNotAvailable	Νοῦς τεχνητὸς ἐν ταύτῃ τῇ κατασκευῇ οὐκ ἔνεστιν. Ἐκ τῶν σῶν βιβλίων οὐδὲν πέμπεται.
+ShellText.SearchRecentItems	Ζητῆσαι τὰ πρόσφατα ἔργα καὶ τὰς προσφάτους δέλτους
+ShellText.MoveRecentUp	Κινῆσαι ἄνω
+ShellText.MoveRecentDown	Κινῆσαι κάτω
+ShellText.LocateMissingFile	Εὑρεῖν τὴν ἀπολωλυῖαν δέλτον {0}
+ShellText.BookHelp	Βοήθεια
+ShellText.BookSamples	Δέλτοι παραδείγματος χάριν
 SourceEditingErrors.BrokenLinkMessage	Ὁ σύνδεσμος «{0}» δηλοῖ ἐφόδιον ἢ τμῆμα ὃ οὐκ ἔστιν ἐν τῷ βιβλίῳ.
 SourceEditingErrors.BrokenLinkRule	Λελυμένος σύνδεσμος
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Τὸ ἀκριβὲς σήμαντρον τῆς πηγῆς οὐχ ηὑρέθη· ἡ κάθαρσις ἠκυρώθη.

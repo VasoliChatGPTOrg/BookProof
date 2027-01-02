@@ -4016,11 +4016,6 @@ RibbonText.Link	Linkki
 RibbonText.Presentation	Esitystapa
 RibbonText.Proofing	Oikoluku
 RibbonText.ResizeSourceColumns	Muuta lähdepalstojen kokoa…
-RibbonText.RibbonAllPanels	Kaikki paneelit
-RibbonText.RibbonConfiguration	Asetukset
-RibbonText.RibbonPanelLayouts	Paneeliasettelut
-RibbonText.RibbonSemanticStructure	Semanttinen rakenne
-RibbonText.RibbonWindow	Ikkuna
 RibbonText.Ruler	Viivain
 RibbonText.Size	Koko
 RibbonText.Structure	Rakenne
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Muokkaa lähdeviittausta
 RibbonText.RibbonLinkExistingCitation	Linkitä olemassa oleva
 RibbonText.RibbonUnlinkCitations	Poista viittauslinkit
 RibbonText.RibbonZoteroLibrary	Zotero-kirjasto
+RibbonText.RibbonWindow	Ikkuna
+RibbonText.RibbonAllPanels	Kaikki paneelit
+RibbonText.RibbonPanelLayouts	Paneeliasettelut
+RibbonText.RibbonConfiguration	Asetukset
+RibbonText.RibbonSemanticStructure	Semanttinen rakenne
+RibbonText.PurposeEdit	Muokkaa tekstiä ja koodia
+RibbonText.PurposeCompare	Kohdista ja vertaa lähteitä
+RibbonText.PurposeReading	Lue ja lisää huomautuksia
+RibbonText.PurposePrint	Esikatsele sivuasettelua
+RibbonText.PurposeStructure	Järjestä luvut
+RibbonText.PurposeReview	Tarkista korjaukset
+RibbonText.PurposePublishing	Validoi ja vie
+RibbonText.PurposeStyles	Muotoile kirja
+RibbonText.PurposeReferences	Hallitse lähdeviitteitä
+RibbonText.PurposeAccessibility	Etsi lukemisen esteitä
+RibbonText.PurposeAutomation	Tee muutoksia eräajona
+RibbonText.PurposeDesigner	Mukauta työkaluja
+RibbonText.SwitchWorkspaceForLayout	Valitse ensin vastaava työtila
 RichContentText.AddIndexEntry	Lisää hakemistoon
 RichContentText.AddTableColumnAfter	Lisää sarake jälkeen
 RichContentText.AddTableColumnBefore	Lisää sarake eteen
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Temaattinen katkos
 RichContentText.RibbonAutoIncrementPrintedPage	Kasvata painettua sivua automaattisesti
 RichContentText.RibbonUsePdfPageForMarker	Käytä PDF-sivua merkissä
 ShellText.ActiveSourceZoom	Aktiivisen lähteen zoomaus
-ShellText.Assistant	Avustaja
-ShellText.AssistantActivity	Tekoälyn toiminta
-ShellText.AssistantConnect	Yhdistä tekoäly
-ShellText.AssistantNotAvailable	Tässä versiossa ei ole tekoälyavustajaa. Kirjoistasi ei lähetetä mitään.
-ShellText.AssistantPermissions	Tekoälyn oikeudet
 ShellText.BookContentIsProcessedLocally	Kirjan sisältö käsitellään paikallisesti
 ShellText.ComputedPreview	Laskettu esikatselu
 ShellText.CssCascade	Kaskadi
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Avustajan tietosuoja
 ShellText.AssistantOffline	Avustajia ei ole yhdistetty. Kirjan tietoja ei jaeta avustajille.
 ShellText.AssistantHideBook	Piilota tämä kirja kaikilta avustajilta, kun se on auki
 ShellText.AssistantActivitySummary	Kirjan viimeisimmät pyynnöt – hyväksytty {0}, hylätty {1}
+ShellText.Assistant	Avustaja
+ShellText.AssistantConnect	Yhdistä tekoäly
+ShellText.AssistantPermissions	Tekoälyn oikeudet
+ShellText.AssistantActivity	Tekoälyn toiminta
+ShellText.AssistantNotAvailable	Tässä versiossa ei ole tekoälyavustajaa. Kirjoistasi ei lähetetä mitään.
+ShellText.SearchRecentItems	Hae viimeisimmistä projekteista ja tiedostoista
+ShellText.MoveRecentUp	Siirrä ylös
+ShellText.MoveRecentDown	Siirrä alas
+ShellText.LocateMissingFile	Etsi puuttuva tiedosto {0}
+ShellText.BookHelp	Ohje
+ShellText.BookSamples	Esimerkkitiedostot
 SourceEditingErrors.BrokenLinkMessage	Linkki ”{0}” viittaa resurssiin tai tunnusosaan, jota kirjassa ei ole.
 SourceEditingErrors.BrokenLinkRule	Rikkinäinen linkki
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tarkkaa lähdekoodin tagia ei löydy; siivous peruutettiin.

@@ -4016,11 +4016,6 @@ RibbonText.Link	Tautan
 RibbonText.Presentation	Penyajian
 RibbonText.Proofing	Pemeriksaan bahasa
 RibbonText.ResizeSourceColumns	Ubah ukuran kolom sumber…
-RibbonText.RibbonAllPanels	Semua panel
-RibbonText.RibbonConfiguration	Pengaturan
-RibbonText.RibbonPanelLayouts	Tata letak panel
-RibbonText.RibbonSemanticStructure	Struktur semantik
-RibbonText.RibbonWindow	Jendela
 RibbonText.Ruler	Penggaris
 RibbonText.Size	Ukuran
 RibbonText.Structure	Struktur
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Edit sitasi
 RibbonText.RibbonLinkExistingCitation	Tautkan yang ada
 RibbonText.RibbonUnlinkCitations	Lepaskan tautan sitasi
 RibbonText.RibbonZoteroLibrary	Pustaka Zotero
+RibbonText.RibbonWindow	Jendela
+RibbonText.RibbonAllPanels	Semua panel
+RibbonText.RibbonPanelLayouts	Tata letak panel
+RibbonText.RibbonConfiguration	Pengaturan
+RibbonText.RibbonSemanticStructure	Struktur semantik
+RibbonText.PurposeEdit	Edit teks dan kode
+RibbonText.PurposeCompare	Sejajarkan dan bandingkan sumber
+RibbonText.PurposeReading	Baca dan tambahkan anotasi
+RibbonText.PurposePrint	Pratinjau tata letak halaman
+RibbonText.PurposeStructure	Atur bab
+RibbonText.PurposeReview	Periksa koreksi
+RibbonText.PurposePublishing	Validasi dan ekspor
+RibbonText.PurposeStyles	Format buku
+RibbonText.PurposeReferences	Kelola sitasi
+RibbonText.PurposeAccessibility	Temukan hambatan membaca
+RibbonText.PurposeAutomation	Terapkan perubahan sekaligus
+RibbonText.PurposeDesigner	Sesuaikan alat
+RibbonText.SwitchWorkspaceForLayout	Pilih ruang kerja yang sesuai terlebih dahulu
 RichContentText.AddIndexEntry	Tambah ke indeks
 RichContentText.AddTableColumnAfter	Tambah kolom sesudah
 RichContentText.AddTableColumnBefore	Tambah kolom sebelum
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Pemisah tematik
 RichContentText.RibbonAutoIncrementPrintedPage	Naikkan halaman cetak otomatis
 RichContentText.RibbonUsePdfPageForMarker	Gunakan halaman PDF untuk penanda
 ShellText.ActiveSourceZoom	Zoom sumber aktif
-ShellText.Assistant	Asisten
-ShellText.AssistantActivity	Aktivitas AI
-ShellText.AssistantConnect	Hubungkan AI
-ShellText.AssistantNotAvailable	Versi ini tidak memiliki asisten AI. Tidak ada isi buku Anda yang dikirim.
-ShellText.AssistantPermissions	Izin AI
 ShellText.BookContentIsProcessedLocally	Isi buku diproses secara lokal
 ShellText.ComputedPreview	Pratinjau hasil hitungan
 ShellText.CssCascade	Kaskade
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Privasi asisten
 ShellText.AssistantOffline	Tidak ada asisten yang terhubung. Data buku tidak dibagikan kepada asisten mana pun.
 ShellText.AssistantHideBook	Sembunyikan buku ini dari semua asisten selama terbuka
 ShellText.AssistantActivitySummary	Permintaan terbaru untuk buku ini — diizinkan {0}, ditolak {1}
+ShellText.Assistant	Asisten
+ShellText.AssistantConnect	Hubungkan AI
+ShellText.AssistantPermissions	Izin AI
+ShellText.AssistantActivity	Aktivitas AI
+ShellText.AssistantNotAvailable	Versi ini tidak memiliki asisten AI. Tidak ada isi buku Anda yang dikirim.
+ShellText.SearchRecentItems	Cari proyek dan file terbaru
+ShellText.MoveRecentUp	Pindahkan ke atas
+ShellText.MoveRecentDown	Pindahkan ke bawah
+ShellText.LocateMissingFile	Cari file yang hilang {0}
+ShellText.BookHelp	Bantuan
+ShellText.BookSamples	File contoh
 SourceEditingErrors.BrokenLinkMessage	Tautan “{0}” menyebut sumber daya atau fragmen yang tidak ada dalam buku.
 SourceEditingErrors.BrokenLinkRule	Tautan rusak
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tidak dapat menemukan tag sumber yang tepat; pembersihan dibatalkan.

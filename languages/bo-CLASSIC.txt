@@ -4016,11 +4016,6 @@ RibbonText.Link	འབྲེལ་ཐག
 RibbonText.Presentation	སྟོན་ཚུལ
 RibbonText.Proofing	ཞུ་དག
 RibbonText.ResizeSourceColumns	གཞི་ཡིག་གི་ཀེར་གྲལ་ཆེ་ཆུང་བརྗེ…
-RibbonText.RibbonAllPanels	པང་ལེབ་ཐམས་ཅད
-RibbonText.RibbonConfiguration	བཀོད་པ
-RibbonText.RibbonPanelLayouts	པང་ལེབ་ཀྱི་འགོད་ལུགས
-RibbonText.RibbonSemanticStructure	དོན་གྱི་གྲུབ་ཚུལ
-RibbonText.RibbonWindow	སྒེའུ་ཁུང
 RibbonText.Ruler	ཐིག་ཤིང
 RibbonText.Size	ཆེ་ཆུང
 RibbonText.Structure	གྲུབ་ཚུལ
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ལུང་འདྲེན་བཅོས
 RibbonText.RibbonLinkExistingCitation	ཡོད་པ་སྦྲེལ
 RibbonText.RibbonUnlinkCitations	ལུང་འདྲེན་གྱི་འབྲེལ་ཐག་དབྲལ
 RibbonText.RibbonZoteroLibrary	Zotero དཔེ་མཛོད
+RibbonText.RibbonWindow	སྒེའུ་ཁུང
+RibbonText.RibbonAllPanels	པང་ལེབ་ཐམས་ཅད
+RibbonText.RibbonPanelLayouts	པང་ལེབ་ཀྱི་འགོད་ལུགས
+RibbonText.RibbonConfiguration	བཀོད་པ
+RibbonText.RibbonSemanticStructure	དོན་གྱི་གྲུབ་ཚུལ
+RibbonText.PurposeEdit	གཞུང་དང་བརྡ་ཡིག་བཅོས
+RibbonText.PurposeCompare	མ་དཔེ་རྣམས་སྒྲིག་ཅིང་བསྡུར
+RibbonText.PurposeReading	ཀློག་ཅིང་མཆན་བུ་ཐོབ
+RibbonText.PurposePrint	ཤོག་ངོས་ཀྱི་སྒྲིག་ཚུལ་སྔོན་དུ་ལྟ
+RibbonText.PurposeStructure	ལེའུ་རྣམས་གོ་རིམ་དུ་སྒྲིག
+RibbonText.PurposeReview	ཞུ་དག་བྱས་པ་ལ་བརྟག
+RibbonText.PurposePublishing	དག་མིན་བརྟག་ཅིང་ཕྱིར་སྐྱེལ
+RibbonText.PurposeStyles	དཔེ་ཆའི་བྲིས་ལུགས་སྒྲིག
+RibbonText.PurposeReferences	ལུང་འདྲེན་རྣམས་སྒྲིག
+RibbonText.PurposeAccessibility	ཀློག་པའི་གེགས་རྣམས་ཚོལ
+RibbonText.PurposeAutomation	བཅོས་འགྱུར་རྣམས་ཅིག་ཅར་བྱ
+RibbonText.PurposeDesigner	ལག་ཆ་རང་འདོད་ལྟར་སྒྲིག
+RibbonText.SwitchWorkspaceForLayout	ཐོག་མར་མཐུན་པའི་ལས་གནས་འདེམས
 RichContentText.AddIndexEntry	ཚིག་ཐོར་བསྣན
 RichContentText.AddTableColumnAfter	རྗེས་སུ་ཀེར་གྲལ་བསྣན
 RichContentText.AddTableColumnBefore	སྔོན་དུ་ཀེར་གྲལ་བསྣན
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	བརྗོད་མཚམས
 RichContentText.RibbonAutoIncrementPrintedPage	དཔར་མའི་ཤོག་གྲངས་རང་འཕེལ
 RichContentText.RibbonUsePdfPageForMarker	PDF ཤོག་ངོས་རྟགས་སུ་སྤྱད
 ShellText.ActiveSourceZoom	འཇུག་བཞིན་པའི་ཁུངས་དཔེའི་ཆེར་བསྐྱེད
-ShellText.Assistant	གྲོགས་བྱེད
-ShellText.AssistantActivity	བཟོས་པའི་བློའི་བྱ་བ
-ShellText.AssistantConnect	བཟོས་པའི་བློ་སྦྲེལ
-ShellText.AssistantNotAvailable	དཔེ་རིམ་འདི་ལ་བཟོས་པའི་བློ་མེད་དོ། ཁྱོད་ཀྱི་དཔེ་ལས་ཅི་ཡང་མི་གཏོང་ངོ་།
-ShellText.AssistantPermissions	བཟོས་པའི་བློའི་གནང་བ
 ShellText.BookContentIsProcessedLocally	གླེགས་བམ་གྱི་ནང་དོན་རང་གནས་སུ་སྒྲུབ་པ
 ShellText.ComputedPreview	བརྩིས་པའི་སྔོན་བལྟ
 ShellText.CssCascade	རིམ་འབབ
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	གྲོགས་བྱེད་ཀྱི་གས�
 ShellText.AssistantOffline	གྲོགས་བྱེད་གང་དང་ཡང་མ་སྦྲེལ། གླེགས་བམ་གྱི་ནང་དོན་གྲོགས་བྱེད་ལ་མི་སྤྲོད།
 ShellText.AssistantHideBook	གླེགས་བམ་འདི་ཁ་ཕྱེ་བའི་རིང་གྲོགས་བྱེད་ཀུན་ལས་སྦོས།
 ShellText.AssistantActivitySummary	གླེགས་བམ་འདིའི་ཞུ་བ་གསར་པ། གནང་བ་ {0} བཀག་པ་ {1}
+ShellText.Assistant	གྲོགས་བྱེད
+ShellText.AssistantConnect	བཟོས་པའི་བློ་སྦྲེལ
+ShellText.AssistantPermissions	བཟོས་པའི་བློའི་གནང་བ
+ShellText.AssistantActivity	བཟོས་པའི་བློའི་བྱ་བ
+ShellText.AssistantNotAvailable	དཔེ་རིམ་འདི་ལ་བཟོས་པའི་བློ་མེད་དོ། ཁྱོད་ཀྱི་དཔེ་ལས་ཅི་ཡང་མི་གཏོང་ངོ་།
+ShellText.SearchRecentItems	ཉེ་བའི་ལས་གཞི་དང་ཡིག་ཆ་ཚོལ
+ShellText.MoveRecentUp	ཡར་སྤོ
+ShellText.MoveRecentDown	མར་སྤོ
+ShellText.LocateMissingFile	བོར་བའི་ཡིག་ཆ་{0} ཚོལ
+ShellText.BookHelp	རོགས་རམ
+ShellText.BookSamples	དཔེ་མཚོན་ཡིག་ཆ
 SourceEditingErrors.BrokenLinkMessage	འབྲེལ་ཐག “{0}” ཞེས་པས་གླེགས་བམ་ན་མེད་པའི་རྒྱུ་ཆའམ་ཟུར་ཞིག་སྟོན་ནོ།
 SourceEditingErrors.BrokenLinkRule	ཆད་པའི་འབྲེལ་ཐག
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	གཞི་ཡིག་གི་བྱང་བུ་ངེས་པར་རྙེད་མ་ནུས་སོ། བྱི་དོར་བཤོལ་ལོ།

@@ -4016,11 +4016,6 @@ RibbonText.Link	ಲಿಂಕ್
 RibbonText.Presentation	ಪ್ರಸ್ತುತಿ
 RibbonText.Proofing	ಪ್ರೂಫಿಂಗ್
 RibbonText.ResizeSourceColumns	ಸೋರ್ಸ್ ಕಾಲಮ್‌ಗಳ ಗಾತ್ರ ಬದಲಾಯಿಸಿ…
-RibbonText.RibbonAllPanels	ಎಲ್ಲಾ ಪ್ಯಾನೆಲ್‌ಗಳು
-RibbonText.RibbonConfiguration	ಸೆಟ್ಟಿಂಗ್‌ಗಳು
-RibbonText.RibbonPanelLayouts	ಪ್ಯಾನೆಲ್ ಲೇಔಟ್‌ಗಳು
-RibbonText.RibbonSemanticStructure	ಅರ್ಥಸೂಚಕ ರಚನೆ
-RibbonText.RibbonWindow	ವಿಂಡೋ
 RibbonText.Ruler	ರೂಲರ್
 RibbonText.Size	ಗಾತ್ರ
 RibbonText.Structure	ರಚನೆ
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	ಉಲ್ಲೇಖ ಸಂಪಾದಿಸಿ
 RibbonText.RibbonLinkExistingCitation	ಇರುವುದನ್ನು ಲಿಂಕ್ ಮಾಡಿ
 RibbonText.RibbonUnlinkCitations	ಉಲ್ಲೇಖಗಳ ಲಿಂಕ್ ತೆಗೆಯಿರಿ
 RibbonText.RibbonZoteroLibrary	Zotero ಲೈಬ್ರರಿ
+RibbonText.RibbonWindow	ವಿಂಡೋ
+RibbonText.RibbonAllPanels	ಎಲ್ಲಾ ಪ್ಯಾನೆಲ್‌ಗಳು
+RibbonText.RibbonPanelLayouts	ಪ್ಯಾನೆಲ್ ಲೇಔಟ್‌ಗಳು
+RibbonText.RibbonConfiguration	ಸೆಟ್ಟಿಂಗ್‌ಗಳು
+RibbonText.RibbonSemanticStructure	ಅರ್ಥಸೂಚಕ ರಚನೆ
+RibbonText.PurposeEdit	ಪಠ್ಯ ಮತ್ತು ಕೋಡ್ ಸಂಪಾದಿಸಿ
+RibbonText.PurposeCompare	ಆಕರಗಳನ್ನು ಜೋಡಿಸಿ ಮತ್ತು ಹೋಲಿಸಿ
+RibbonText.PurposeReading	ಓದಿ ಮತ್ತು ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ
+RibbonText.PurposePrint	ಪುಟ ವಿನ್ಯಾಸದ ಮುನ್ನೋಟ ನೋಡಿ
+RibbonText.PurposeStructure	ಅಧ್ಯಾಯಗಳನ್ನು ಜೋಡಿಸಿ
+RibbonText.PurposeReview	ತಿದ್ದುಪಡಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ
+RibbonText.PurposePublishing	ಮೌಲ್ಯೀಕರಿಸಿ ಮತ್ತು ರಫ್ತು ಮಾಡಿ
+RibbonText.PurposeStyles	ಪುಸ್ತಕದ ಸ್ವರೂಪ ಹೊಂದಿಸಿ
+RibbonText.PurposeReferences	ಉಲ್ಲೇಖಗಳನ್ನು ನಿರ್ವಹಿಸಿ
+RibbonText.PurposeAccessibility	ಓದುವಿಕೆಗೆ ಅಡೆತಡೆಗಳನ್ನು ಹುಡುಕಿ
+RibbonText.PurposeAutomation	ಬದಲಾವಣೆಗಳನ್ನು ಒಟ್ಟಿಗೆ ಅನ್ವಯಿಸಿ
+RibbonText.PurposeDesigner	ಪರಿಕರಗಳನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ
+RibbonText.SwitchWorkspaceForLayout	ಮೊದಲು ಸೂಕ್ತ ಕಾರ್ಯಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ
 RichContentText.AddIndexEntry	ಪದಸೂಚಿಗೆ ಸೇರಿಸಿ
 RichContentText.AddTableColumnAfter	ನಂತರ ಕಾಲಮ್ ಸೇರಿಸಿ
 RichContentText.AddTableColumnBefore	ಮೊದಲು ಕಾಲಮ್ ಸೇರಿಸಿ
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	ವಿಷಯ ವಿರಾಮ
 RichContentText.RibbonAutoIncrementPrintedPage	ಮುದ್ರಿತ ಪುಟ ಸಂಖ್ಯೆ ಸ್ವಯಂ ಹೆಚ್ಚಿಸಿ
 RichContentText.RibbonUsePdfPageForMarker	ಗುರುತಿಗೆ PDF ಪುಟ ಬಳಸಿ
 ShellText.ActiveSourceZoom	ಸಕ್ರಿಯ ಸೋರ್ಸ್‌ನ ಝೂಮ್
-ShellText.Assistant	ಸಹಾಯಕ
-ShellText.AssistantActivity	AI ಚಟುವಟಿಕೆ
-ShellText.AssistantConnect	AI ಸಂಪರ್ಕಿಸಿ
-ShellText.AssistantNotAvailable	ಈ ಆವೃತ್ತಿಯಲ್ಲಿ AI ಸಹಾಯಕ ಇಲ್ಲ. ನಿಮ್ಮ ಪುಸ್ತಕಗಳಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.
-ShellText.AssistantPermissions	AI ಅನುಮತಿಗಳು
 ShellText.BookContentIsProcessedLocally	ಪುಸ್ತಕದ ವಿಷಯವನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಸಂಸ್ಕರಿಸಲಾಗುತ್ತದೆ
 ShellText.ComputedPreview	ಲೆಕ್ಕಹಾಕಿದ ಪೂರ್ವವೀಕ್ಷಣೆ
 ShellText.CssCascade	ಕ್ಯಾಸ್ಕೇಡ್
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	ಸಹಾಯಕನ ಗೌಪ್ಯತೆ
 ShellText.AssistantOffline	ಯಾವುದೇ ಸಹಾಯಕ ಸಂಪರ್ಕದಲ್ಲಿಲ್ಲ. ಪುಸ್ತಕದ ಮಾಹಿತಿಯನ್ನು ಯಾವುದೇ ಸಹಾಯಕನೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುತ್ತಿಲ್ಲ.
 ShellText.AssistantHideBook	ಈ ಪುಸ್ತಕ ತೆರೆದಿರುವವರೆಗೆ ಎಲ್ಲ ಸಹಾಯಕರಿಂದ ಮರೆಮಾಡಿ
 ShellText.AssistantActivitySummary	ಈ ಪುಸ್ತಕದ ಇತ್ತೀಚಿನ ವಿನಂತಿಗಳು — ಅನುಮತಿಸಿದವು {0}, ನಿರಾಕರಿಸಿದವು {1}
+ShellText.Assistant	ಸಹಾಯಕ
+ShellText.AssistantConnect	AI ಸಂಪರ್ಕಿಸಿ
+ShellText.AssistantPermissions	AI ಅನುಮತಿಗಳು
+ShellText.AssistantActivity	AI ಚಟುವಟಿಕೆ
+ShellText.AssistantNotAvailable	ಈ ಆವೃತ್ತಿಯಲ್ಲಿ AI ಸಹಾಯಕ ಇಲ್ಲ. ನಿಮ್ಮ ಪುಸ್ತಕಗಳಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.
+ShellText.SearchRecentItems	ಇತ್ತೀಚಿನ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ
+ShellText.MoveRecentUp	ಮೇಲಕ್ಕೆ ಸರಿಸಿ
+ShellText.MoveRecentDown	ಕೆಳಕ್ಕೆ ಸರಿಸಿ
+ShellText.LocateMissingFile	ಕಾಣೆಯಾದ ಫೈಲ್ {0} ಹುಡುಕಿ
+ShellText.BookHelp	ಸಹಾಯ
+ShellText.BookSamples	ಮಾದರಿ ಫೈಲ್‌ಗಳು
 SourceEditingErrors.BrokenLinkMessage	“{0}” ಲಿಂಕ್ ಹೆಸರಿಸುವ ಸಂಪನ್ಮೂಲ ಅಥವಾ ಫ್ರಾಗ್ಮೆಂಟ್ ಪುಸ್ತಕದಲ್ಲಿ ಇಲ್ಲ.
 SourceEditingErrors.BrokenLinkRule	ಮುರಿದ ಲಿಂಕ್
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ಸೋರ್ಸ್‌ನಲ್ಲಿ ನಿಖರವಾದ ಟ್ಯಾಗ್ ಸಿಗಲಿಲ್ಲ; ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆಯನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ.

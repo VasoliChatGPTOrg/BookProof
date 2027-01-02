@@ -4016,11 +4016,6 @@ RibbonText.Link	נתיב
 RibbonText.Presentation	מראה
 RibbonText.Proofing	בחן הלשון
 RibbonText.ResizeSourceColumns	הרחב או הצר עמודי מקור…
-RibbonText.RibbonAllPanels	כל הצלעות
-RibbonText.RibbonConfiguration	סדרים
-RibbonText.RibbonPanelLayouts	תכונות הצלעות
-RibbonText.RibbonSemanticStructure	בנין השכל
-RibbonText.RibbonWindow	חלון
 RibbonText.Ruler	קנה המדה
 RibbonText.Size	גדל
 RibbonText.Structure	בנין
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	תקן עדות
 RibbonText.RibbonLinkExistingCitation	קשור אשר ישנה
 RibbonText.RibbonUnlinkCitations	הפרד את העדות
 RibbonText.RibbonZoteroLibrary	בית הספרים אשר ל־Zotero
+RibbonText.RibbonWindow	חלון
+RibbonText.RibbonAllPanels	כל הצלעות
+RibbonText.RibbonPanelLayouts	תכונות הצלעות
+RibbonText.RibbonConfiguration	סדרים
+RibbonText.RibbonSemanticStructure	בנין השכל
+RibbonText.PurposeEdit	תקן את הכתב ואת האותות
+RibbonText.PurposeCompare	ערוך והשוה מקורות
+RibbonText.PurposeReading	קרא וכתוב הערות
+RibbonText.PurposePrint	ראה מראש את סדר הדף
+RibbonText.PurposeStructure	ערוך את הפרשות
+RibbonText.PurposeReview	בחן תקונים
+RibbonText.PurposePublishing	בחן והוצא
+RibbonText.PurposeStyles	ערוך את הספר
+RibbonText.PurposeReferences	סדר עדויות
+RibbonText.PurposeAccessibility	בקש מכשולי קריאה
+RibbonText.PurposeAutomation	שנה דברים רבים כאחד
+RibbonText.PurposeDesigner	הכן לך כלים
+RibbonText.SwitchWorkspaceForLayout	בחר בראשונה את מקום המלאכה הראוי
 RichContentText.AddIndexEntry	הוסף אל מפקד המלים
 RichContentText.AddTableColumnAfter	הוסף עמוד אחריו
 RichContentText.AddTableColumnBefore	הוסף עמוד לפניו
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	קו הבדלה
 RichContentText.RibbonAutoIncrementPrintedPage	הוסף אחד לדלת החקוקה, לא ביד
 RichContentText.RibbonUsePdfPageForMarker	קח דלת PDF לתו
 ShellText.ActiveSourceZoom	גדל מראה המקור הפועל
-ShellText.Assistant	עוזר
-ShellText.AssistantActivity	מעשי לב מעשה חושב
-ShellText.AssistantConnect	קשור לב מעשה חושב
-ShellText.AssistantNotAvailable	אין לב מעשה חושב בכלי הזה. לא ישלח דבר מספריך.
-ShellText.AssistantPermissions	משפטי לב מעשה חושב
 ShellText.BookContentIsProcessedLocally	דברי הספר נעשים פה, במכונה הזאת
 ShellText.ComputedPreview	מחזה נחשב
 ShellText.CssCascade	מפל
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	סוד העוזר
 ShellText.AssistantOffline	אין עוזר חָבֵר ולא יינתנו דברי הספר לעוזר.
 ShellText.AssistantHideBook	הסתר את הספר הזה מכל עוזר בעודו פתוח
 ShellText.AssistantActivitySummary	השאלות האחרונות על הספר הזה — נענו ⁨{0}⁩, נדחו ⁨{1}⁩
+ShellText.Assistant	עוזר
+ShellText.AssistantConnect	קשור לב מעשה חושב
+ShellText.AssistantPermissions	משפטי לב מעשה חושב
+ShellText.AssistantActivity	מעשי לב מעשה חושב
+ShellText.AssistantNotAvailable	אין לב מעשה חושב בכלי הזה. לא ישלח דבר מספריך.
+ShellText.SearchRecentItems	בקש מלאכות וכתבים מקרוב
+ShellText.MoveRecentUp	העלה
+ShellText.MoveRecentDown	הורד
+ShellText.LocateMissingFile	בקש את הכתב האבד ⁨{0}⁩
+ShellText.BookHelp	עזרה
+ShellText.BookSamples	כתבים למשל
 SourceEditingErrors.BrokenLinkMessage	הנתיב "⁨{0}⁩" יקרא בשם אוצר או פלח אשר איננו בספר.
 SourceEditingErrors.BrokenLinkRule	נתיב שבור
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	לא יכל חותם המקור להמצא במקומו; הטהרה הופרה.

@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	Darstellung
 RibbonText.Proofing	Textprüfung
 RibbonText.ResizeSourceColumns	Breite der Quellspalten ändern…
-RibbonText.RibbonAllPanels	Alle Bedienfelder
-RibbonText.RibbonConfiguration	Einstellungen
-RibbonText.RibbonPanelLayouts	Bedienfeldlayouts
-RibbonText.RibbonSemanticStructure	Semantische Struktur
-RibbonText.RibbonWindow	Fenster
 RibbonText.Ruler	Lineal
 RibbonText.Size	Größe
 RibbonText.Structure	Struktur
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Zitation bearbeiten
 RibbonText.RibbonLinkExistingCitation	Vorhandene verknüpfen
 RibbonText.RibbonUnlinkCitations	Zitationsverknüpfung aufheben
 RibbonText.RibbonZoteroLibrary	Zotero-Bibliothek
+RibbonText.RibbonWindow	Fenster
+RibbonText.RibbonAllPanels	Alle Bedienfelder
+RibbonText.RibbonPanelLayouts	Bedienfeldlayouts
+RibbonText.RibbonConfiguration	Einstellungen
+RibbonText.RibbonSemanticStructure	Semantische Struktur
+RibbonText.PurposeEdit	Text und Code bearbeiten
+RibbonText.PurposeCompare	Quellen ausrichten und vergleichen
+RibbonText.PurposeReading	Lesen und Anmerkungen hinzufügen
+RibbonText.PurposePrint	Seitenlayout in der Vorschau ansehen
+RibbonText.PurposeStructure	Kapitel anordnen
+RibbonText.PurposeReview	Korrekturen prüfen
+RibbonText.PurposePublishing	Validieren und exportieren
+RibbonText.PurposeStyles	Buch formatieren
+RibbonText.PurposeReferences	Quellenangaben verwalten
+RibbonText.PurposeAccessibility	Lesehindernisse finden
+RibbonText.PurposeAutomation	Änderungen im Stapel ausführen
+RibbonText.PurposeDesigner	Werkzeuge anpassen
+RibbonText.SwitchWorkspaceForLayout	Wählen Sie zuerst den passenden Arbeitsbereich
 RichContentText.AddIndexEntry	Zum Register hinzufügen
 RichContentText.AddTableColumnAfter	Spalte danach hinzufügen
 RichContentText.AddTableColumnBefore	Spalte davor hinzufügen
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Thematischer Bruch
 RichContentText.RibbonAutoIncrementPrintedPage	Gedruckte Seite automatisch hochzählen
 RichContentText.RibbonUsePdfPageForMarker	PDF-Seite für Marke verwenden
 ShellText.ActiveSourceZoom	Zoom der aktiven Quelle
-ShellText.Assistant	Assistent
-ShellText.AssistantActivity	KI-Aktivität
-ShellText.AssistantConnect	KI verbinden
-ShellText.AssistantNotAvailable	Diese Version enthält keinen KI-Assistenten. Aus Ihren Büchern wird nichts gesendet.
-ShellText.AssistantPermissions	KI-Berechtigungen
 ShellText.BookContentIsProcessedLocally	Buchinhalte werden lokal verarbeitet
 ShellText.ComputedPreview	Berechnete Vorschau
 ShellText.CssCascade	Kaskade
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Datenschutz für Assistenten
 ShellText.AssistantOffline	Kein Assistent ist verbunden. Es werden keine Buchdaten an Assistenten weitergegeben.
 ShellText.AssistantHideBook	Dieses Buch vor allen Assistenten verbergen, solange es geöffnet ist
 ShellText.AssistantActivitySummary	Letzte Anfragen zu diesem Buch – erlaubt {0}, abgelehnt {1}
+ShellText.Assistant	Assistent
+ShellText.AssistantConnect	KI verbinden
+ShellText.AssistantPermissions	KI-Berechtigungen
+ShellText.AssistantActivity	KI-Aktivität
+ShellText.AssistantNotAvailable	Diese Version enthält keinen KI-Assistenten. Aus Ihren Büchern wird nichts gesendet.
+ShellText.SearchRecentItems	Zuletzt verwendete Projekte und Dateien durchsuchen
+ShellText.MoveRecentUp	Nach oben verschieben
+ShellText.MoveRecentDown	Nach unten verschieben
+ShellText.LocateMissingFile	Fehlende Datei {0} suchen
+ShellText.BookHelp	Hilfe
+ShellText.BookSamples	Beispieldateien
 SourceEditingErrors.BrokenLinkMessage	Der Link „{0}“ nennt eine Ressource oder ein Fragment, das nicht im Buch vorhanden ist.
 SourceEditingErrors.BrokenLinkRule	Defekter Link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Das genaue Quelltext-Tag ist nicht zu finden; die Bereinigung wurde abgebrochen.

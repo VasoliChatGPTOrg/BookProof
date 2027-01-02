@@ -4016,11 +4016,6 @@ RibbonText.Link	संबंधो
 RibbonText.Presentation	रूअदंसणं
 RibbonText.Proofing	पाढसोहणं
 RibbonText.ResizeSourceColumns	उग्गमखंभाणं परिमाणं परिवत्तेह…
-RibbonText.RibbonAllPanels	सव्वाइं फलआइं
-RibbonText.RibbonConfiguration	ववत्थाओ
-RibbonText.RibbonPanelLayouts	फलअरअणाओ
-RibbonText.RibbonSemanticStructure	अत्थसंठाणं
-RibbonText.RibbonWindow	गवक्खं
 RibbonText.Ruler	माणदंडो
 RibbonText.Size	परिमाणं
 RibbonText.Structure	संठाणं
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	उद्धरणं संपाएह
 RibbonText.RibbonLinkExistingCitation	ठिअं संबंधेह
 RibbonText.RibbonUnlinkCitations	उद्धरणसंबंधे मोएह
 RibbonText.RibbonZoteroLibrary	Zotero-पोत्थआलओ
+RibbonText.RibbonWindow	गवक्खं
+RibbonText.RibbonAllPanels	सव्वाइं फलआइं
+RibbonText.RibbonPanelLayouts	फलअरअणाओ
+RibbonText.RibbonConfiguration	ववत्थाओ
+RibbonText.RibbonSemanticStructure	अत्थसंठाणं
+RibbonText.PurposeEdit	पाढं संकेअं च संपाएह
+RibbonText.PurposeCompare	मूलगंथे कमेण ठवेऊण तुलेह
+RibbonText.PurposeReading	पढह टीआओ अ लिहह
+RibbonText.PurposePrint	पत्तस्स विण्णासं पुव्वं पेच्छह
+RibbonText.PurposeStructure	अज्झाए कमेण ठवेह
+RibbonText.PurposeReview	सोहणाइं समिक्खह
+RibbonText.PurposePublishing	परिक्खिऊण णीणेह
+RibbonText.PurposeStyles	पोत्थअस्स रूवं सजेह
+RibbonText.PurposeReferences	संदब्भे कमेण ठवेह
+RibbonText.PurposeAccessibility	पढणस्स विग्गे अण्णेसह
+RibbonText.PurposeAutomation	परिवत्तणाइं एगट्ठं करेह
+RibbonText.PurposeDesigner	उवअरणाइं जहिच्छं सजेह
+RibbonText.SwitchWorkspaceForLayout	पढमं अणुरूवं कम्मट्ठाणं चुणह
 RichContentText.AddIndexEntry	सद्दसूईए जोडेह
 RichContentText.AddTableColumnAfter	पच्छा खंभं जोडेह
 RichContentText.AddTableColumnBefore	पुव्वं खंभं जोडेह
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	विसअच्छेओ
 RichContentText.RibbonAutoIncrementPrintedPage	मुद्दिअपिट्ठसंखं सअं वड्ढावेह
 RichContentText.RibbonUsePdfPageForMarker	चिंधस्स कए PDF-पिट्ठं पउंजेह
 ShellText.ActiveSourceZoom	पवत्तमाणस्स उग्गमस्स वड्ढणं
-ShellText.Assistant	सहाओ
-ShellText.AssistantActivity	किअबुद्धीए कम्माइं
-ShellText.AssistantConnect	किअबुद्धिं संजोएह
-ShellText.AssistantNotAvailable	इमम्मि रूअंतरे किअबुद्धी णत्थि. तुह पोत्थएहिंतो ण किं पि पेसिज्जइ.
-ShellText.AssistantPermissions	किअबुद्धीए अणुण्णाओ
 ShellText.BookContentIsProcessedLocally	पोत्थअविसअस्स परिअम्मं एत्थ च्चेअ कीरइ
 ShellText.ComputedPreview	गणिअं पुव्वदंसणं
 ShellText.CssCascade	णिज्झरो
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	सहाअस्स गोवणिज्जदा
 ShellText.AssistantOffline	को वि सहाओ ण जोडिओ। पोत्थअस्स विसओ कस्स वि सहाअस्स ण दिज्जइ।
 ShellText.AssistantHideBook	जाव इमं पोत्थअं उग्घाडिअं ताव सव्वेहिं सहाएहिं गोवेहि
 ShellText.AssistantActivitySummary	इमस्स पोत्थअस्स णवजाअणाओ — अणुण्णाआओ {0}, पडिसिद्धाओ {1}
+ShellText.Assistant	सहाओ
+ShellText.AssistantConnect	किअबुद्धिं संजोएह
+ShellText.AssistantPermissions	किअबुद्धीए अणुण्णाओ
+ShellText.AssistantActivity	किअबुद्धीए कम्माइं
+ShellText.AssistantNotAvailable	इमम्मि रूअंतरे किअबुद्धी णत्थि. तुह पोत्थएहिंतो ण किं पि पेसिज्जइ.
+ShellText.SearchRecentItems	णवअरे पकप्पे णवअराओ संचिआओ अ अण्णेसह
+ShellText.MoveRecentUp	उवरिं णेह
+ShellText.MoveRecentDown	हेट्ठं णेह
+ShellText.LocateMissingFile	णट्ठं संचिअं {0} अण्णेसह
+ShellText.BookHelp	साहेज्जं
+ShellText.BookSamples	णिदंसणसंचिआओ
 SourceEditingErrors.BrokenLinkMessage	संबंधो “{0}” तं साहणं खंडं वा णिद्दिसइ जं पोत्थए णत्थि.
 SourceEditingErrors.BrokenLinkRule	भग्गो संबंधो
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	उग्गमे णिच्छिअं लंछणं लहिउं ण तीरइ; पमज्जणं णिवारिअं.

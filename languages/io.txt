@@ -4016,11 +4016,6 @@ RibbonText.Link	Ligilo
 RibbonText.Presentation	Prizento
 RibbonText.Proofing	Linguo-kontrolo
 RibbonText.ResizeSourceColumns	Chanjar larjeso di fonto-kolumni…
-RibbonText.RibbonAllPanels	Omna paneli
-RibbonText.RibbonConfiguration	Ajusti
-RibbonText.RibbonPanelLayouts	Panelo-aranji
-RibbonText.RibbonSemanticStructure	Semantikala strukturo
-RibbonText.RibbonWindow	Fenestro
 RibbonText.Ruler	Linealo
 RibbonText.Size	Grandeso
 RibbonText.Structure	Strukturo
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Redaktar citajo
 RibbonText.RibbonLinkExistingCitation	Ligar existanta
 RibbonText.RibbonUnlinkCitations	Desligar citaji
 RibbonText.RibbonZoteroLibrary	Zotero-biblioteko
+RibbonText.RibbonWindow	Fenestro
+RibbonText.RibbonAllPanels	Omna paneli
+RibbonText.RibbonPanelLayouts	Panelo-aranji
+RibbonText.RibbonConfiguration	Ajusti
+RibbonText.RibbonSemanticStructure	Semantikala strukturo
+RibbonText.PurposeEdit	Redaktar texto e kodo
+RibbonText.PurposeCompare	Alineigar e komparar fonti
+RibbonText.PurposeReading	Lektar e anotar
+RibbonText.PurposePrint	Previdar la aranjo di la pagino
+RibbonText.PurposeStructure	Aranjar kapitri
+RibbonText.PurposeReview	Kontrolar korektigi
+RibbonText.PurposePublishing	Validigar e exportar
+RibbonText.PurposeStyles	Formatar la libro
+RibbonText.PurposeReferences	Administrar citaji
+RibbonText.PurposeAccessibility	Trovar obstakli a la lektado
+RibbonText.PurposeAutomation	Aplikar chanji grupe
+RibbonText.PurposeDesigner	Adaptar utensili
+RibbonText.SwitchWorkspaceForLayout	Elektez unesme la konvenanta laboreyo
 RichContentText.AddIndexEntry	Adjuntar al indexo
 RichContentText.AddTableColumnAfter	Adjuntar kolumno dope
 RichContentText.AddTableColumnBefore	Adjuntar kolumno avane
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Tematala separo
 RichContentText.RibbonAutoIncrementPrintedPage	Automatale augmentar imprimita pagino
 RichContentText.RibbonUsePdfPageForMarker	Uzar PDF-pagino por markilo
 ShellText.ActiveSourceZoom	Zoomo dil aktiva fonto
-ShellText.Assistant	Asistanto
-ShellText.AssistantActivity	Agado di AI
-ShellText.AssistantConnect	Konektar AI
-ShellText.AssistantNotAvailable	Ca versiono ne havas AI-asistanto. Nulo ek vua libri sendesas.
-ShellText.AssistantPermissions	Permisi di AI
 ShellText.BookContentIsProcessedLocally	La libro-kontenajo traktesas lokale
 ShellText.ComputedPreview	Kalkulita prevido
 ShellText.CssCascade	Kaskado
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Privateso dil asistanto
 ShellText.AssistantOffline	Nula asistanto esas konektita. Nula informo pri la libro esas sendata ad asistanti.
 ShellText.AssistantHideBook	Celar ica libro de omna asistanti dum ol esas apertita
 ShellText.AssistantActivitySummary	Lasta demandi pri la libro — permisita {0}, refuzita {1}
+ShellText.Assistant	Asistanto
+ShellText.AssistantConnect	Konektar AI
+ShellText.AssistantPermissions	Permisi di AI
+ShellText.AssistantActivity	Agado di AI
+ShellText.AssistantNotAvailable	Ca versiono ne havas AI-asistanto. Nulo ek vua libri sendesas.
+ShellText.SearchRecentItems	Serchar en recenta projeti e arkivi
+ShellText.MoveRecentUp	Movar adsupre
+ShellText.MoveRecentDown	Movar adinfre
+ShellText.LocateMissingFile	Trovar la mankanta arkivo {0}
+ShellText.BookHelp	Helpo
+ShellText.BookSamples	Exempla arkivi
 SourceEditingErrors.BrokenLinkMessage	La ligilo “{0}” indikas rezurso o fragmento qua ne esas en la libro.
 SourceEditingErrors.BrokenLinkRule	Ruptita ligilo
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	La exakta fonto-balizo ne povas trovesar; la netigo nuligesis.

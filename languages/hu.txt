@@ -4016,11 +4016,6 @@ RibbonText.Link	Link
 RibbonText.Presentation	Megjelenítés
 RibbonText.Proofing	Nyelvi ellenőrzés
 RibbonText.ResizeSourceColumns	Forrásoszlopok átméretezése…
-RibbonText.RibbonAllPanels	Összes panel
-RibbonText.RibbonConfiguration	Beállítások
-RibbonText.RibbonPanelLayouts	Panelelrendezések
-RibbonText.RibbonSemanticStructure	Szemantikai szerkezet
-RibbonText.RibbonWindow	Ablak
 RibbonText.Ruler	Vonalzó
 RibbonText.Size	Méret
 RibbonText.Structure	Szerkezet
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Hivatkozás szerkesztése
 RibbonText.RibbonLinkExistingCitation	Meglévő összekapcsolása
 RibbonText.RibbonUnlinkCitations	Hivatkozások leválasztása
 RibbonText.RibbonZoteroLibrary	Zotero-könyvtár
+RibbonText.RibbonWindow	Ablak
+RibbonText.RibbonAllPanels	Összes panel
+RibbonText.RibbonPanelLayouts	Panelelrendezések
+RibbonText.RibbonConfiguration	Beállítások
+RibbonText.RibbonSemanticStructure	Szemantikai szerkezet
+RibbonText.PurposeEdit	Szöveg és kód szerkesztése
+RibbonText.PurposeCompare	Források összehangolása és összehasonlítása
+RibbonText.PurposeReading	Olvasás és jegyzetelés
+RibbonText.PurposePrint	Oldalelrendezés előnézete
+RibbonText.PurposeStructure	Fejezetek rendezése
+RibbonText.PurposeReview	Javítások ellenőrzése
+RibbonText.PurposePublishing	Érvényesítés és exportálás
+RibbonText.PurposeStyles	A könyv formázása
+RibbonText.PurposeReferences	Hivatkozások kezelése
+RibbonText.PurposeAccessibility	Olvasási akadályok keresése
+RibbonText.PurposeAutomation	Kötegelt módosítások végrehajtása
+RibbonText.PurposeDesigner	Eszközök testreszabása
+RibbonText.SwitchWorkspaceForLayout	Először válassza ki a megfelelő munkaterületet
 RichContentText.AddIndexEntry	Felvétel a mutatóba
 RichContentText.AddTableColumnAfter	Oszlop hozzáadása utána
 RichContentText.AddTableColumnBefore	Oszlop hozzáadása elé
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Tematikus törés
 RichContentText.RibbonAutoIncrementPrintedPage	Nyomtatott oldalszám automatikus növelése
 RichContentText.RibbonUsePdfPageForMarker	PDF-oldal használata jelölőhöz
 ShellText.ActiveSourceZoom	Aktív forrás nagyítása
-ShellText.Assistant	Asszisztens
-ShellText.AssistantActivity	MI-tevékenység
-ShellText.AssistantConnect	MI csatlakoztatása
-ShellText.AssistantNotAvailable	Ebben a verzióban nincs MI-asszisztens. A könyveiből semmi sem kerül elküldésre.
-ShellText.AssistantPermissions	MI-engedélyek
 ShellText.BookContentIsProcessedLocally	A könyv tartalmának feldolgozása helyben történik
 ShellText.ComputedPreview	Számított előnézet
 ShellText.CssCascade	Kaszkád
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Asszisztens adatvédelme
 ShellText.AssistantOffline	Nincs csatlakoztatott asszisztens. A könyv adatait egyetlen asszisztens sem kapja meg.
 ShellText.AssistantHideBook	A könyv elrejtése minden asszisztens elől, amíg nyitva van
 ShellText.AssistantActivitySummary	A könyvre vonatkozó legutóbbi kérések – engedélyezve {0}, elutasítva {1}
+ShellText.Assistant	Asszisztens
+ShellText.AssistantConnect	MI csatlakoztatása
+ShellText.AssistantPermissions	MI-engedélyek
+ShellText.AssistantActivity	MI-tevékenység
+ShellText.AssistantNotAvailable	Ebben a verzióban nincs MI-asszisztens. A könyveiből semmi sem kerül elküldésre.
+ShellText.SearchRecentItems	Keresés a legutóbbi projektek és fájlok között
+ShellText.MoveRecentUp	Mozgatás felfelé
+ShellText.MoveRecentDown	Mozgatás lefelé
+ShellText.LocateMissingFile	A hiányzó fájl megkeresése ({0})
+ShellText.BookHelp	Súgó
+ShellText.BookSamples	Mintafájlok
 SourceEditingErrors.BrokenLinkMessage	A(z) „{0}” link olyan erőforrást vagy töredéket nevez meg, amely nincs a könyvben.
 SourceEditingErrors.BrokenLinkRule	Hibás link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	A pontos forrástag nem található; a tisztítás megszakítva.

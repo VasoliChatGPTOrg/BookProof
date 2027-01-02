@@ -4016,11 +4016,6 @@ RibbonText.Link	リンク
 RibbonText.Presentation	表示形式
 RibbonText.Proofing	校正
 RibbonText.ResizeSourceColumns	ソースの列幅を変更…
-RibbonText.RibbonAllPanels	すべてのパネル
-RibbonText.RibbonConfiguration	設定
-RibbonText.RibbonPanelLayouts	パネルのレイアウト
-RibbonText.RibbonSemanticStructure	意味構造
-RibbonText.RibbonWindow	ウィンドウ
 RibbonText.Ruler	ルーラー
 RibbonText.Size	サイズ
 RibbonText.Structure	構造
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	引用を編集
 RibbonText.RibbonLinkExistingCitation	既存をリンク
 RibbonText.RibbonUnlinkCitations	引用のリンクを解除
 RibbonText.RibbonZoteroLibrary	Zoteroライブラリ
+RibbonText.RibbonWindow	ウィンドウ
+RibbonText.RibbonAllPanels	すべてのパネル
+RibbonText.RibbonPanelLayouts	パネルのレイアウト
+RibbonText.RibbonConfiguration	設定
+RibbonText.RibbonSemanticStructure	意味構造
+RibbonText.PurposeEdit	テキストとコードを編集
+RibbonText.PurposeCompare	ソースを揃えて比較
+RibbonText.PurposeReading	読書と注釈の追加
+RibbonText.PurposePrint	ページレイアウトをプレビュー
+RibbonText.PurposeStructure	章を並べ替え
+RibbonText.PurposeReview	修正内容を確認
+RibbonText.PurposePublishing	検証してエクスポート
+RibbonText.PurposeStyles	書籍の書式を設定
+RibbonText.PurposeReferences	引用を管理
+RibbonText.PurposeAccessibility	読みづらい箇所を検出
+RibbonText.PurposeAutomation	変更を一括適用
+RibbonText.PurposeDesigner	ツールをカスタマイズ
+RibbonText.SwitchWorkspaceForLayout	先に対応するワークスペースを選択してください
 RichContentText.AddIndexEntry	索引に追加
 RichContentText.AddTableColumnAfter	右に列を追加
 RichContentText.AddTableColumnBefore	左に列を追加
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	区切り線
 RichContentText.RibbonAutoIncrementPrintedPage	印刷版のページ番号を自動で進める
 RichContentText.RibbonUsePdfPageForMarker	PDFのページをマーカーに使用
 ShellText.ActiveSourceZoom	アクティブなソースのズーム
-ShellText.Assistant	アシスタント
-ShellText.AssistantActivity	AI のアクティビティ
-ShellText.AssistantConnect	AI を接続
-ShellText.AssistantNotAvailable	このバージョンに AI アシスタントはありません。書籍の内容は一切送信されません。
-ShellText.AssistantPermissions	AI の権限
 ShellText.BookContentIsProcessedLocally	書籍の内容はローカルで処理されます
 ShellText.ComputedPreview	計算後のプレビュー
 ShellText.CssCascade	カスケード
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	アシスタントのプライバシー
 ShellText.AssistantOffline	アシスタントは接続されていません。書籍のデータはアシスタントと共有されていません。
 ShellText.AssistantHideBook	この本を開いている間はすべてのアシスタントから隠す
 ShellText.AssistantActivitySummary	この本への最近のリクエスト — 許可 {0}、拒否 {1}
+ShellText.Assistant	アシスタント
+ShellText.AssistantConnect	AI を接続
+ShellText.AssistantPermissions	AI の権限
+ShellText.AssistantActivity	AI のアクティビティ
+ShellText.AssistantNotAvailable	このバージョンに AI アシスタントはありません。書籍の内容は一切送信されません。
+ShellText.SearchRecentItems	最近使用したプロジェクトとファイルを検索
+ShellText.MoveRecentUp	上へ移動
+ShellText.MoveRecentDown	下へ移動
+ShellText.LocateMissingFile	見つからないファイル {0} を探す
+ShellText.BookHelp	ヘルプ
+ShellText.BookSamples	サンプルファイル
 SourceEditingErrors.BrokenLinkMessage	リンク「{0}」が、書籍にないリソースまたはフラグメントを指しています。
 SourceEditingErrors.BrokenLinkRule	リンク切れ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	正確なソースのタグを特定できないため、整理をキャンセルしました。

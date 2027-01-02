@@ -4016,11 +4016,6 @@ RibbonText.Link	rarwI'
 RibbonText.Presentation	'angmeH mIw
 RibbonText.Proofing	Hol nuDmeH mIw
 RibbonText.ResizeSourceColumns	Hal tutmey juvmeH mI' yIchoH…
-RibbonText.RibbonAllPanels	Hoch SeHlawmey
-RibbonText.RibbonConfiguration	DuHmey
-RibbonText.RibbonPanelLayouts	SeHlaw nabmey
-RibbonText.RibbonSemanticStructure	Doch qech nab
-RibbonText.RibbonWindow	Qorwagh
 RibbonText.Ruler	juvwI'
 RibbonText.Size	juvmeH mI'
 RibbonText.Structure	paq nab
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Hal per yIchoH
 RibbonText.RibbonLinkExistingCitation	Hal per yIrar
 RibbonText.RibbonUnlinkCitations	Hal permey tIchev
 RibbonText.RibbonZoteroLibrary	Zotero ghom
+RibbonText.RibbonWindow	Qorwagh
+RibbonText.RibbonAllPanels	Hoch SeHlawmey
+RibbonText.RibbonPanelLayouts	SeHlaw nabmey
+RibbonText.RibbonConfiguration	DuHmey
+RibbonText.RibbonSemanticStructure	Doch qech nab
+RibbonText.PurposeEdit	ghItlh ngoq je tIchoH
+RibbonText.PurposeCompare	Halmey tIcher 'ej tInuD
+RibbonText.PurposeReading	yIlaD 'ej QInmey tIchel
+RibbonText.PurposePrint	tenwal nab yIbejpa' yI'ol
+RibbonText.PurposeStructure	paq 'ay'mey tIghommoH
+RibbonText.PurposeReview	lughmoHghachmey tI'ol
+RibbonText.PurposePublishing	yI'ol 'ej yIlab
+RibbonText.PurposeStyles	paq nguvmoHmeH mIw yIcher
+RibbonText.PurposeReferences	Hal permey tIvu'
+RibbonText.PurposeAccessibility	laDmeH qay'wI'mey tInej
+RibbonText.PurposeAutomation	wa'logh Doch law' tIchoH
+RibbonText.PurposeDesigner	janmey tIchoH
+RibbonText.SwitchWorkspaceForLayout	wa'DIch vummeH pa' lugh yIwIv
 RichContentText.AddIndexEntry	mu' tetlhDaq yIchel
 RichContentText.AddTableColumnAfter	'emDaq war yIchel
 RichContentText.AddTableColumnBefore	tlhopDaq war yIchel
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	qech wavwI'
 RichContentText.RibbonAutoIncrementPrintedPage	nIteb nav tenwal mI' yIghurmoH
 RichContentText.RibbonUsePdfPageForMarker	DeghvaD PDF tenwal yIlo'
 ShellText.ActiveSourceZoom	DaH Hal tInmoHmeH mI'
-ShellText.Assistant	boQwI'
-ShellText.AssistantActivity	yab chenmoHlu'bogh ta'mey
-ShellText.AssistantConnect	yab chenmoHlu'bogh yIrar
-ShellText.AssistantNotAvailable	BookProofvamDaq yab chenmoHlu'bogh tu'be'lu'. paqmeylIjvo' pagh ngeHlu'.
-ShellText.AssistantPermissions	yab chenmoHlu'bogh chaw'mey
 ShellText.BookContentIsProcessedLocally	naDev neH paq mu'mey lo' De'wI'
 ShellText.ComputedPreview	HaSta SImlu'pu'bogh
 ShellText.CssCascade	tIgh patlhmey
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	boQ pegh
 ShellText.AssistantOffline	rar pagh boQ. pagh boQvaD paq De' nob De'wI'.
 ShellText.AssistantHideBook	poStaHvIS paqvam, Hoch boQpu'vo' yISo'
 ShellText.AssistantActivitySummary	paqvamvaD qawHaqDaq tlhoblu'pu' — chaw'lu'pu' {0}, lajbe'lu'pu' {1}
+ShellText.Assistant	boQwI'
+ShellText.AssistantConnect	yab chenmoHlu'bogh yIrar
+ShellText.AssistantPermissions	yab chenmoHlu'bogh chaw'mey
+ShellText.AssistantActivity	yab chenmoHlu'bogh ta'mey
+ShellText.AssistantNotAvailable	BookProofvamDaq yab chenmoHlu'bogh tu'be'lu'. paqmeylIjvo' pagh ngeHlu'.
+ShellText.SearchRecentItems	jInmolmey tamey je qen Dalo'bogh tInej
+ShellText.MoveRecentUp	yISalmoH
+ShellText.MoveRecentDown	yIghIrmoH
+ShellText.LocateMissingFile	ta {0} Dachbogh yInej
+ShellText.BookHelp	QaH
+ShellText.BookSamples	chovnatlh tamey
 SourceEditingErrors.BrokenLinkMessage	jo 'ay' ghap ngu' rarwI' “{0}”, 'ach paqDaq tu'lu'be'.
 SourceEditingErrors.BrokenLinkRule	rarwI' ghorlu'pu'bogh
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Hal Doch per SamlaHbe' BookProof; Say'moHghach qIllu'pu'.

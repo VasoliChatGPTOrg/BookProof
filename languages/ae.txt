@@ -4016,11 +4016,6 @@ RibbonText.Link	Baṇdō
 RibbonText.Presentation	Daēsō
 RibbonText.Proofing	Hizuuō.parštiš
 RibbonText.ResizeSourceColumns	Ciθrahe stūnā̊ masaiia…
-RibbonText.RibbonAllPanels	Vīspa fraskəmba
-RibbonText.RibbonConfiguration	Nidāta
-RibbonText.RibbonPanelLayouts	Fraskəmbanąm haṇdāitaiiō
-RibbonText.RibbonSemanticStructure	Arəθahe hąmstāitiš
-RibbonText.RibbonWindow	Raocanəm
 RibbonText.Ruler	Vīmānəm
 RibbonText.Size	Masō
 RibbonText.Structure	Hąmstāitiš
@@ -4121,6 +4116,24 @@ RibbonText.RibbonEditCitation	Upaoxtīm vīrāδaiia
 RibbonText.RibbonLinkExistingCitation	Haitīm hąmyujiia
 RibbonText.RibbonUnlinkCitations	Upaoxtīš vībaṇda
 RibbonText.RibbonZoteroLibrary	Zotero naskō.stānəm
+RibbonText.RibbonWindow	Raocanəm
+RibbonText.RibbonAllPanels	Vīspa fraskəmba
+RibbonText.RibbonPanelLayouts	Fraskəmbanąm haṇdāitaiiō
+RibbonText.RibbonConfiguration	Nidāta
+RibbonText.RibbonSemanticStructure	Arəθahe hąmstāitiš
+RibbonText.PurposeEdit	Vacō niβištəmca vīrāδaiia
+RibbonText.PurposeCompare	Ciθra hąmyujiia haṇdarəsaca
+RibbonText.PurposeReading	Paiti.pərəsāhi upaniβīsaca
+RibbonText.PurposePrint	Parənahe hąmstāitīm paoirīm vaēna
+RibbonText.PurposeStructure	Hāitīš hąm.dā
+RibbonText.PurposeReview	Vīrāstīš aiβidarəsa
+RibbonText.PurposePublishing	Paiti.vīcina uzbaraca
+RibbonText.PurposeStyles	Naskəm paēsaiia
+RibbonText.PurposeReferences	Upaoxtīš vīrāδaiia
+RibbonText.PurposeAccessibility	Paiti.pərəsō varəθra viṇda
+RibbonText.PurposeAutomation	Vąθβaiiā̊ uruuaēsa varəza
+RibbonText.PurposeDesigner	Karana xᵛaēpaiθiia karənaoiti
+RibbonText.SwitchWorkspaceForLayout	Paoirīm haməm varəzō.gātūm vīcina
 RichContentText.AddIndexEntry	Vacō.hąmārəm auui upabara
 RichContentText.AddTableColumnAfter	Stūnąm pasca upabara
 RichContentText.AddTableColumnBefore	Stūnąm parō upabara
@@ -4296,11 +4309,6 @@ RichContentText.RibbonThematicBreak	Vīdarətiš
 RichContentText.RibbonAutoIncrementPrintedPage	Frakarštəm varəkəm xᵛatō uxšaiia
 RichContentText.RibbonUsePdfPageForMarker	PDF varəkəm daxštāi yujiia
 ShellText.ActiveSourceZoom	Yuxtahe ciθrahe vaxšaθəm
-ShellText.Assistant	Manō kərətəm
-ShellText.AssistantActivity	Š́iiaoθna manaŋhō kərətahe
-ShellText.AssistantConnect	Manō kərətəm hąmyujiia
-ShellText.AssistantNotAvailable	Nōiṱ asti manō kərətəm aṇtarə imąm frakərətīm. Naēciṱ fraēštəm.
-ShellText.AssistantPermissions	Dātāni manaŋhō kərətahe
 ShellText.BookContentIsProcessedLocally	Naskahe mąθrō iδa vərəziieite
 ShellText.ComputedPreview	Hąmārita parō.darəštiš
 ShellText.CssCascade	Paēsō.taxtiš
@@ -4655,6 +4663,17 @@ ShellText.AssistantPrivacy	Upastārahe razah
 ShellText.AssistantOffline	Naēcīt̰ upastā zasta. Naskahe mąθrō naēcim upastārəm daδāiti.
 ShellText.AssistantHideBook	Yāvat̰ naskō vīuuāitē, vīspaēibiiō upastārəbiiō nihāδa
 ShellText.AssistantActivitySummary	Ahe naskahe nava yāna — fradāta {0}, paitišūta {1}
+ShellText.Assistant	Manō kərətəm
+ShellText.AssistantConnect	Manō kərətəm hąmyujiia
+ShellText.AssistantPermissions	Dātāni manaŋhō kərətahe
+ShellText.AssistantActivity	Š́iiaoθna manaŋhō kərətahe
+ShellText.AssistantNotAvailable	Nōiṱ asti manō kərətəm aṇtarə imąm frakərətīm. Naēciṱ fraēštəm.
+ShellText.SearchRecentItems	Nūraiia kairiia darəzaca isa
+ShellText.MoveRecentUp	Usca š́āuuaiia
+ShellText.MoveRecentDown	Aora š́āuuaiia
+ShellText.LocateMissingFile	Anaštəm darəzəm {0} viṇda
+ShellText.BookHelp	Auuō
+ShellText.BookSamples	Nimūnahe darəza
 SourceEditingErrors.BrokenLinkMessage	Baṇdō “{0}” gaēθąm baγąm vā daēsaiieiti yā nōiṱ naske asti.
 SourceEditingErrors.BrokenLinkRule	Skastō baṇdō
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ərəš ciθrahe upadaxštəm nōiṱ tauuaiti vistə̄e; yaoždāitiš irixta.
