@@ -14,7 +14,13 @@ public enum AssistantPermission
     Never, Ask, Allow
 }
 
-public sealed record AssistantActivity( AssistantRead Command, bool Granted );
+/// <summary>The host supplies a provider name and a credential-free origin. A read never authorizes a book change.</summary>
+public sealed record AssistantEndpoint( string Actor, Uri Destination );
+
+/// <summary>The complete read scope is one metadata field or the document count on one side of the current book.</summary>
+public sealed record AssistantReadRequest( AssistantEndpoint Endpoint, BookSide Side, AssistantRead Command );
+
+public sealed record AssistantActivity( AssistantReadRequest Request, bool Granted );
 
 /// <summary>
 /// Host-side controls. Only the returned read delegate goes to a connected assistant.
@@ -52,8 +58,8 @@ public sealed class AssistantAccess
         ArgumentNullException.ThrowIfNull( edit );
         if ( Active is not { } privacy )
             return;
-        var revision = privacy.Revision;
-        if ( await edit() is { } hidden && Active == privacy && privacy.Revision == revision )
+        var revision = ( privacy.Revision, _consent );
+        if ( await edit() is { } hidden && Active == privacy && ( privacy.Revision, _consent ) == revision )
         {
             Hidden = hidden;
         }
@@ -95,11 +101,14 @@ public sealed class AssistantAccess
         _overrides.Clear();
     }
 
-    public Func<AssistantRead, Task<string?>>? Connect( AssistantPermission read, Func<AssistantRead, Task<bool>> askOnce )
+    public Func<AssistantRead, Task<string?>>? Connect( AssistantEndpoint endpoint, AssistantPermission read, Func<AssistantReadRequest, Task<bool>> askOnce )
     {
+        ArgumentNullException.ThrowIfNull( endpoint );
         ArgumentNullException.ThrowIfNull( askOnce );
         Disconnect();
-        if ( Active is not { Hidden: false } privacy )
+        if ( string.IsNullOrWhiteSpace( endpoint.Actor ) ||
+            endpoint.Destination is not { IsAbsoluteUri: true, Scheme: "https", UserInfo.Length: 0, AbsolutePath: "/", Query.Length: 0, Fragment.Length: 0 } ||
+            Active is not { Hidden: false } privacy )
             return null;
         var connection = _connection;
         return RequestAsync;
@@ -110,17 +119,18 @@ public sealed class AssistantAccess
             if ( connection != _connection || privacy != Active || privacy.Hidden || _asking || !Enum.IsDefined( command ) )
                 return null;
 
+            var session = _view.Editing!;
+            var workspace = session.Workspace;
+            var request = new AssistantReadRequest( endpoint, workspace.ActiveSide, command );
             var rule = _overrides.GetValueOrDefault( command, read );
             var granted = rule == AssistantPermission.Allow;
             if ( rule == AssistantPermission.Ask )
             {
-                var session = _view.Editing!;
-                var workspace = session.Workspace;
-                var stamp = ( _consent, privacy.Revision, session.ChangeVersion, workspace.ActiveWorkspace, workspace.ActivePath );
+                var stamp = ( _consent, privacy.Revision, session.ChangeVersion, workspace.ActiveSide, workspace.ActiveWorkspace, workspace.ActivePath );
                 _asking = true;
                 try
                 {
-                    granted = await askOnce( command );
+                    granted = await askOnce( request );
                 }
                 finally
                 {
@@ -130,7 +140,7 @@ public sealed class AssistantAccess
                     }
                 }
                 if ( connection != _connection || privacy != Active ||
-                    stamp != ( _consent, privacy.Revision, session.ChangeVersion, workspace.ActiveWorkspace, workspace.ActivePath ) )
+                    stamp != ( _consent, privacy.Revision, session.ChangeVersion, workspace.ActiveSide, workspace.ActiveWorkspace, workspace.ActivePath ) )
                     return null;
             }
 
@@ -145,7 +155,7 @@ public sealed class AssistantAccess
             {
                 privacy.Activity.Dequeue();
             }
-            privacy.Activity.Enqueue( new( command, result is not null ) );
+            privacy.Activity.Enqueue( new( request, result is not null ) );
             return result;
         }
     }

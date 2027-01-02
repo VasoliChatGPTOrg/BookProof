@@ -7,6 +7,8 @@ namespace Vipl.BookProof.Shell.Tests;
 
 public sealed partial class ShellSuite
 {
+    private static readonly AssistantEndpoint Reader = new( "Test reader", new( "https://reader.invalid/" ) );
+
     private SessionScope<EditingSession> AssistantView( Book book, out EditingSession session, out AssistantAccess access )
     {
         session = new();
@@ -19,7 +21,7 @@ public sealed partial class ShellSuite
     private static ( Func<AssistantRead, Task<string?>> Read, TaskCompletionSource<bool> Answer ) AskAssistant( AssistantAccess access )
     {
         TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
-        return ( access.Connect( AssistantPermission.Ask, _ => answer.Task )!, answer );
+        return ( access.Connect( Reader, AssistantPermission.Ask, _ => answer.Task )!, answer );
     }
 
     // #709. A privacy dialog must not overwrite another window's protection or change a replacement book.
@@ -41,12 +43,73 @@ public sealed partial class ShellSuite
         Assert.False( access.Hidden );
     }
 
+    // #761. Only the current request can release a value. Neither the prompt nor the activity contains the answer.
+    [ AvaloniaFact( DisplayName = "A single read identifies its actor, destination and exact scope and expires on a book switch" ) ]
+    public async Task AssistantReadScope()
+    {
+        var book = await BookAsync();
+        book.ReplaceMetadata( [ new( "title", "Private title", "" ) ] );
+        using var scope = AssistantView( book, out var session, out var access );
+        var request = new AssistantReadRequest( Reader, BookSide.Revision, AssistantRead.BookTitle );
+        TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        var read = access.Connect( Reader, AssistantPermission.Ask, prompt =>
+        {
+            Assert.Equal( request, prompt );
+            return answer.Task;
+        } )!;
+        var pending = read( AssistantRead.BookTitle );
+        Assert.False( pending.IsCompleted );
+        answer.SetResult( true );
+        Assert.Equal( "Private title", await pending );
+        Assert.Equal( new AssistantActivity( request, true ), Assert.Single( access.Activity ) );
+
+        answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        pending = read( AssistantRead.BookTitle );
+        Assert.False( pending.IsCompleted );
+        var privacy = access.EditPrivacyAsync( async () => await answer.Task );
+        session.SetBook( BookSide.Revision, await BookAsync() );
+        scope.OnChanged();
+        session.SetBook( BookSide.Revision, book );
+        scope.OnChanged();
+        answer.SetResult( true );
+        await privacy;
+        Assert.False( access.Hidden );
+        Assert.Null( await pending );
+        Assert.Single( access.Activity );
+    }
+
+    // #761. A host must not persist credentials or an ambiguous destination in activity.
+    [ AvaloniaFact( DisplayName = "Assistant access rejects incomplete identities and unsafe destinations" ) ]
+    public async Task AssistantEndpointRequired()
+    {
+        using var scope = AssistantView( await BookAsync(), out _, out var access );
+        foreach ( var endpoint in new[]
+        {
+            Reader with
+            {
+                Actor = " "
+            },
+            Reader with
+            {
+                Destination = new( "https://reader.invalid/?key=example" )
+            },
+            Reader with
+            {
+                Destination = new( "http://reader.invalid/" )
+            }
+        } )
+        {
+            Assert.Null( access.Connect( endpoint, AssistantPermission.Allow, _ => throw new InvalidOperationException() ) );
+        }
+        Assert.Empty( access.Activity );
+    }
+
     // #723. One book retains only the last hundred decisions, including refusals, in request order.
     [ AvaloniaFact( DisplayName = "Assistant activity evicts the oldest decision when the book reaches its limit" ) ]
     public async Task AssistantActivityLimit()
     {
         using var scope = AssistantView( await BookAsync(), out _, out var access );
-        var read = access.Connect( AssistantPermission.Never, _ => throw new InvalidOperationException() )!;
+        var read = access.Connect( Reader, AssistantPermission.Never, _ => throw new InvalidOperationException() )!;
         await read( AssistantRead.BookTitle );
         for ( var i = 0; i < 99; i ++ )
         {
@@ -55,11 +118,11 @@ public sealed partial class ShellSuite
 
         var full = access.Activity;
         Assert.Equal( 100, full.Count );
-        Assert.Equal( AssistantRead.BookTitle, full[ 0 ].Command );
+        Assert.Equal( AssistantRead.BookTitle, full[ 0 ].Request.Command );
         access.SetOverride( AssistantRead.DocumentCount, AssistantPermission.Allow );
         Assert.Equal( "1", await read( AssistantRead.DocumentCount ) );
         var retained = access.Activity;
-        Assert.Equal( full.Skip( 1 ).Append( new AssistantActivity( AssistantRead.DocumentCount, true ) ), retained );
+        Assert.Equal( full.Skip( 1 ).Append( new AssistantActivity( new( Reader, BookSide.Revision, AssistantRead.DocumentCount ), true ) ), retained );
     }
 
     // #709. A temporary answer belongs to one request. Command overrides must not grant other reads.
@@ -70,7 +133,7 @@ public sealed partial class ShellSuite
         book.ReplaceMetadata( [ new( "title", "Granted title", "" ) ] );
         using var scope = AssistantView( book, out _, out var access );
         var prompts = 0;
-        var read = access.Connect( AssistantPermission.Ask, _ => Task.FromResult( ++ prompts == 1 ) )!;
+        var read = access.Connect( Reader, AssistantPermission.Ask, _ => Task.FromResult( ++ prompts == 1 ) )!;
         Assert.Equal( "1", await read( AssistantRead.DocumentCount ) );
         Assert.Null( await read( AssistantRead.DocumentCount ) );
         access.SetOverride( AssistantRead.BookTitle, AssistantPermission.Allow );
@@ -80,14 +143,14 @@ public sealed partial class ShellSuite
         access.SetOverride( AssistantRead.DocumentCount, null );
         Assert.Null( await read( AssistantRead.DocumentCount ) );
         Assert.Equal( 3, prompts );
-        var next = access.Connect( AssistantPermission.Never, _ => throw new InvalidOperationException() )!;
+        var next = access.Connect( Reader, AssistantPermission.Never, _ => throw new InvalidOperationException() )!;
         Assert.Null( await read( AssistantRead.BookTitle ) );
         Assert.Null( await next( AssistantRead.BookTitle ) );
         // #709. The activity log identifies each requested operation, including refusals, without recording the answer.
         Assert.Equal( [
             AssistantRead.DocumentCount, AssistantRead.DocumentCount, AssistantRead.BookTitle,
             AssistantRead.DocumentCount, AssistantRead.DocumentCount, AssistantRead.BookTitle
-        ], access.Activity.Select( entry => entry.Command ) );
+        ], access.Activity.Select( entry => entry.Request.Command ) );
         Assert.Equal( [ true, false, true, false, false, false ], access.Activity.Select( entry => entry.Granted ) );
     }
 
@@ -99,7 +162,7 @@ public sealed partial class ShellSuite
         using var second = new SessionScope<EditingSession>( Factory, session );
         var other = second.Find<ShellSession>()!.Assistant;
         var ( read, answer ) = AskAssistant( access );
-        var automatic = other.Connect( AssistantPermission.Allow, _ => throw new InvalidOperationException() )!;
+        var automatic = other.Connect( Reader, AssistantPermission.Allow, _ => throw new InvalidOperationException() )!;
         var pending = read( AssistantRead.DocumentCount );
         Assert.False( pending.IsCompleted );
         Assert.Null( await read( AssistantRead.DocumentCount ) );

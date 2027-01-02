@@ -1,0 +1,48 @@
+namespace Vipl.BookProof.App.Tests;
+
+public sealed partial class ShellChecks
+{
+    // #761. Refusing the assistant access to this book must not refuse a person's command on the same passage.
+    [ AvaloniaFact( DisplayName = "A hidden book keeps manual formatting available while disconnected assistant controls stay disabled" ) ]
+    public void AssistantPrivacyKeepsManualFormatting()
+    {
+        const string paragraph = "<p>Manual changes stay local.</p>";
+        var studio = OpenBooks( Sample( "original.html" ), TwoChapterBook( paragraph, "<p>Another chapter.</p>" ), "edit" );
+        var ( original, revision ) = SnapshotBooks( studio );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+        var pending = other.Draft.Replace( "Another chapter", "Unrelated draft", StringComparison.Ordinal );
+        studio.Session.UpdateDraft( other, pending );
+        var ( privacy, applying ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
+        Find<CheckBox>( privacy, "AssistantHideBook" ).IsChecked = true;
+        ClickNamed( privacy, "AssistantPrivacyApply" );
+        Pump( applying );
+
+        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        foreach ( var command in AssistantCommands.Definitions )
+        {
+            Assert.Equal( ShellText.AssistantNotAvailable, studio.CommandUnavailable( command.Id ) );
+            Assert.NotEmpty( studio.Commands[ command.Id ] );
+            Assert.All( studio.Commands[ command.Id ], control => Assert.False( control.IsEnabled ) );
+        }
+
+        var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
+        var before = editor.Text;
+        Assert.Contains( paragraph, before, StringComparison.Ordinal );
+        SelectRevisionCode( studio, "book.xhtml", before.IndexOf( "Manual", StringComparison.Ordinal ), "Manual".Length );
+        Execute( studio, "bold" );
+        var expected = before.Replace( paragraph, "<p><b>Manual</b> changes stay local.</p>", StringComparison.Ordinal );
+        Assert.Equal( expected, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft );
+
+        var ( activity, closing ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
+        Assert.True( Find<CheckBox>( activity, "AssistantHideBook" ).IsChecked );
+        var empty = ControlsText.Format( ShellText.AssistantActivitySummary, 0, 0 );
+        Assert.Contains( activity.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == empty );
+        activity.Close();
+        Pump( closing );
+        Assert.Equal( pending, studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft );
+        Assert.True( Preserved( studio.Session.Project.Before!, original ) );
+        Assert.True( Preserved( studio.Session.Project.After!, revision ) );
+        studio.CloseTestSession();
+    }
+}
