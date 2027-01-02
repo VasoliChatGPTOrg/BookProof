@@ -76,7 +76,7 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
         IInputElement? previousFocus = null;
         _applicationMenu.Opening += ( _, _ ) =>
         {
-            previousFocus = TopLevel.GetTopLevel( trigger )?.FocusManager?.GetFocusedElement();
+            previousFocus = FocusedIn( trigger );
             foreach ( var action in actions.Children.OfType<Button>() )
             {
                 if ( action.Tag is string id )
@@ -148,9 +148,10 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             }
             var query = search.Text?.Trim() ?? "";
             var filtered = query.Length > 0;
-            var matches = entries.Where( item => item.Path.Contains( query, StringComparison.OrdinalIgnoreCase ) );
-            AddRecentSection( recent, ShellText.RecentProjects, matches.Where( item => item.Kind == RecentFileKind.Project ), !filtered, Reload );
-            AddRecentSection( recent, ShellText.RecentFiles, matches.Where( item => item.Kind != RecentFileKind.Project ), !filtered, Reload );
+            var matches = entries.Where( item => item.Path.Contains( query, StringComparison.OrdinalIgnoreCase ) )
+                .ToLookup( item => item.Kind == RecentFileKind.Project );
+            AddRecentSection( recent, ShellText.RecentProjects, matches[ true ], !filtered, Reload );
+            AddRecentSection( recent, ShellText.RecentFiles, matches[ false ], !filtered, Reload );
             AddSamples( recent, query );
         }
 
@@ -258,9 +259,9 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                         At( Glyph( "chevron-right" ), 0, 2 )
                     }
                 },
-                Classes = { StudioClasses.Command, StudioClasses.ApplicationRecentItem }
+                Classes = { StudioClasses.Command, StudioClasses.ApplicationRecentItem },
+                ContextMenu = RecentOptions( items, index, reorder, reload )
             };
-            button.ContextMenu = RecentOptions( items, index, reorder, reload );
             Describe( button, entry.Path, ControlsText.Format( ControlsText.TwoPartDetail, role, entry.Path ) );
             button.Click += ( _, _ ) =>
             {

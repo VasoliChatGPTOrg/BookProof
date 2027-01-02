@@ -507,6 +507,10 @@ public sealed partial class ShellChecks
         var match = Assert.Single( recent.Children.OfType<Button>() );
         Assert.Equal( Path.GetFullPath( epub ), AutomationProperties.GetName( match ) );
         Assert.NotNull( match.ContextMenu );
+        // #742 and #675. The newer EPUB belongs after the project when the search matches both sections.
+        search.Text = folder;
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal( new[] { Path.GetFullPath( project ), Path.GetFullPath( epub ) }, recent.Children.OfType<Button>().Select( AutomationProperties.GetName ) );
         search.Text = "";
         Dispatcher.UIThread.RunJobs();
         Assert.Contains( recent.Children.OfType<Button>(), row => AutomationProperties.GetName( row ) == Path.GetFullPath( project ) );

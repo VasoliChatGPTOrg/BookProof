@@ -63,12 +63,13 @@ internal static class WorkIndicator
         void Cancel()
         {
             var running = work.Running;
-            if ( running.Count == 0 )
-                return;
-            if ( running.Count == 1 )
+            switch ( running.Count )
             {
-                Stop( running[ 0 ] );
-                return;
+                case 0:
+                    return;
+                case 1:
+                    Stop( running[ 0 ] );
+                    return;
             }
             if ( running.Any( item => item.CancellationMessage is not null ) )
             {
