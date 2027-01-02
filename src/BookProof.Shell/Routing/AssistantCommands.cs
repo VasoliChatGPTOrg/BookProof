@@ -5,6 +5,7 @@ namespace Vipl.BookProof.Shell.Routing;
 
 /// <summary>
 /// The assistant commands of the V18 design. This version has no assistant, so each command says so and starts nothing (#709).
+/// #725 connects them; the permissions of a book are already kept by <see cref="AssistantAccess"/>.
 /// </summary>
 public static class AssistantCommands
 {

@@ -7,7 +7,8 @@ This checklist compares the program with the [V18 prototype](BookProof-v18.html)
 
 The prototype was read in Chromium at 1920 px and the program from its captures at 1920 DIP in the light theme
 (`--capture-gui`, "Every visible ribbon tab" and "Selected objects"). Controls were matched by group and accessible name; what had
-no match by name was compared by hand. The owner approved the sixteen changed baseline pictures of the V18 look on 29 December 2026.
+no match by name was compared by hand. The owner approved the changed baseline pictures of the V18 look
+on 29 December 2026, and the 17 pictures with the new Home and the outlined controls on 2 January 2027.
 
 ## Workspaces
 
@@ -36,7 +37,7 @@ another name is listed with the control that does its work.
 
 | Page | Controls under another name, or placed elsewhere |
 | --- | --- |
-| Home | Open book → Open EPUB; Book properties → Project properties; Find in book → Find in EPUB; Print → Print / Typesetting; Keyboard guide → Search commands (F1), which lists each command with its shortcut. The three Assistant commands are visible and unavailable, because the program has no assistant |
+| Home | Open book → Open EPUB; Book properties → Project properties; Find in book → Find in EPUB; Print → Print / Typesetting; Keyboard guide → Search commands (F1), which lists each command with its shortcut. The three Assistant commands are visible and unavailable, because the program has no assistant ([#725](https://github.com/VasoliChatGPTOrg/BookProof/issues/725)) |
 | Format | Font properties → font family, size and color fields; Style actions → Styles panel; Block element → Block properties beside the style gallery |
 | Insert | The options of Table and Page marker open from the arrow of their buttons |
 | Styles | The gallery shows Heading 4 to 6 and Subtitle as well |
@@ -71,7 +72,9 @@ another name is listed with the control that does its work.
 
 ## Not covered here
 
-- The assistant of the prototype is a simulation. No provider, consent or permission flow exists in the program.
+- The assistant of the prototype is a simulation. The program connects to no assistant. It keeps the permissions of a book and shows
+  them under *Settings*, *Assistant privacy*. The owner moved the connection to
+  [#725](https://github.com/VasoliChatGPTOrg/BookProof/issues/725) on 2 January 2027.
 - Pointer, keyboard and translated operation of each page is covered by `ShellChecks.RibbonFocus` (Tab, names, target sizes, availability
   and reasons on all 27 pages in Serbian and Hebrew), by `ShellChecks.WorkspaceMatrix` (English, Serbian Latin, Serbian Cyrillic and
   Hebrew at 900 × 690, 1280 × 800 and 1680 × 960) and by the tests the command matrix names, not by this comparison.

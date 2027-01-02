@@ -215,7 +215,8 @@ does not open overflow menus or trigger contextual pages that need an object sel
 - [x] Verify switching, dismissing and replacing books with a pending draft,
   including stale menu events:
   [whole-book comparison](../../../tests/BookProof.App.Tests/ReviewChecks.WholeBookComparison.cs).
-- [ ] Check hidden books and consent if an assistant provider becomes available.
+- [ ] Check hidden books and consent if an assistant provider becomes available
+  ([#725](https://github.com/VasoliChatGPTOrg/BookProof/issues/725)).
   The prototype cannot supply that evidence.
 - [ ] Link the passing GitHub jobs, visual review and downloadable applications
   on the ticket. Keep any unverified platforms and actions explicit.
