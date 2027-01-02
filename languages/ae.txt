@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB mąθrō.nipixštə
 BookModelErrors.AnXMLTagIsIncomplete	XML upadaxštəm nōiṱ hauruuəm asti.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Stūnąm aṇtarə gərəptəm ciθrahe karšəm vīcina.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Karšəm aṇtarə nūrəm ciθrəm vīcina.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB, HTML, XHTML vā darəzəm vīcina.
+BookModelErrors.ChooseABookOrTextFile	EPUB, TXT, HTML, XHTML vā darəzəm vīcina.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Aiβidarəštaiiā̊ haṇtaštōiš .epub aiβi.gātūm vīcina.
 BookModelErrors.CssSyntaxRule	CSS rāštiš
 BookModelErrors.DocumentExceedsThe64MiBLimit	Nipixštəm masiiō asti karanāṱ 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} vaxšaθəm · {1}
 ShellText.SelectSourceToZoom	Naskəm PDF vā vaxšaθāi gəuruuaiia.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Vīšātiš irixta, yaṱ nūrəm hadiš uruuaēštəm darəzahe vā nipāitiš fratacaṱ.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Kairīm uruuaēštəm yaδa PDF paitištāitiš haiθiiata. Bitīm vīšāiia.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Vīrāstō EPUB x́iiāṱ. Nūrəm hadiš anuruuaēštəm.
+ShellText.RevisionIsANewEpub	Vīrāstō nauuō EPUB asti, yō haca {0} kərətō. Hāu darəzəm anuruuaēštəm mānaiieiti.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Darəzahe nipāitīm upamanaiia parō ainiiehe kairiiehe vīšātīm.
 ShellText.CloseProject	Kairīm baṇdaiia
 ShellText.DocumentViewPreferences	Nipixštahe darəsahe zaoša…

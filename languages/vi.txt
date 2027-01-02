@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Tài liệu nội dung E
 BookModelErrors.AnXMLTagIsIncomplete	Một thẻ XML chưa hoàn chỉnh.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Chọn một cột nằm trong dòng nguồn đã chọn.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Chọn một dòng nằm trong mã nguồn hiện tại.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Chọn một tệp EPUB, HTML hoặc XHTML.
+BookModelErrors.ChooseABookOrTextFile	Chọn một tệp EPUB, TXT, HTML hoặc XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Chọn đích .epub cho bản sao đã duyệt.
 BookModelErrors.CssSyntaxRule	Cú pháp CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Tài liệu vượt quá giới hạn 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Thu phóng {0} · {1}
 ShellText.SelectSourceToZoom	Chọn một sách hoặc PDF để thu phóng.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Đã hủy việc mở tệp đầu vào vì phiên làm việc hiện tại đã thay đổi hoặc một tệp bắt đầu được ghi.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Dự án đã thay đổi trong khi xác nhận thay thế PDF. Hãy mở lại.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Bản hiệu đính phải là EPUB. Phiên làm việc hiện tại không thay đổi.
+ShellText.RevisionIsANewEpub	Bản hiệu đính là một EPUB mới được tạo từ {0}. Bản thân tệp không thay đổi.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Chờ ghi tệp xong trước khi mở dự án khác.
 ShellText.CloseProject	Đóng dự án
 ShellText.DocumentViewPreferences	Tùy chọn dạng xem tài liệu…

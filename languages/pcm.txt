@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB content document mu
 BookModelErrors.AnXMLTagIsIncomplete	One XML tag no complete.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Choose column wey dey inside di source line wey you select.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Choose line wey dey inside dis source.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Choose EPUB, HTML or XHTML file.
+BookModelErrors.ChooseABookOrTextFile	Choose EPUB, TXT, HTML or XHTML file.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Choose .epub file wia we go save di reviewed copy.
 BookModelErrors.CssSyntaxRule	CSS syntax
 BookModelErrors.DocumentExceedsThe64MiBLimit	Di document big pass di 64 MiB limit.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoom for {0} · {1}
 ShellText.SelectSourceToZoom	Select book or PDF to zoom.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	We don cancel di opening becos di session change or file don start to write.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Di project change wen you dey confirm to replace di PDF. Open am again.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Di Revision must be EPUB. Di session wey dey now no change.
+ShellText.RevisionIsANewEpub	Di Revision na new EPUB wey dem make from {0}. Di file itself no go change.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Wait make di file finish to write bifor you open anoda project.
 ShellText.CloseProject	Close project
 ShellText.DocumentViewPreferences	How you want document view…

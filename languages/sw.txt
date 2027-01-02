@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Hati ya maudhui ya EPUB 
 BookModelErrors.AnXMLTagIsIncomplete	Tagi ya XML haijakamilika.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Chagua safu wima iliyo ndani ya mstari wa chanzo uliochaguliwa.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Chagua mstari ulio ndani ya chanzo cha sasa.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Chagua faili ya EPUB, HTML au XHTML.
+BookModelErrors.ChooseABookOrTextFile	Chagua faili ya EPUB, TXT, HTML au XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Chagua mahali pa kuhifadhi faili ya .epub ya nakala iliyokaguliwa.
 BookModelErrors.CssSyntaxRule	Sintaksia ya CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Hati inazidi kikomo cha MiB 64.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Ukuzaji wa {0} · {1}
 ShellText.SelectSourceToZoom	Chagua kitabu au PDF ya kukuza.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Ufunguaji umeghairiwa kwa sababu kipindi cha sasa kimebadilika au uandishi wa faili umeanza.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Mradi umebadilika wakati wa kuthibitisha ubadilishaji wa PDF. Fungua tena.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Marekebisho lazima yawe EPUB. Kipindi cha sasa hakijabadilishwa.
+ShellText.RevisionIsANewEpub	Marekebisho ni EPUB mpya iliyotengenezwa kutoka {0}. Faili yenyewe haibadiliki.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Subiri uandishi wa faili kabla ya kufungua mradi mwingine.
 ShellText.CloseProject	Funga mradi
 ShellText.DocumentViewPreferences	Mapendeleo ya mwonekano wa hati…

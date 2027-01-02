@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Un document de contenu E
 BookModelErrors.AnXMLTagIsIncomplete	Une balise XML est incomplète.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Choisissez une colonne comprise dans la ligne source sélectionnée.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Choisissez une ligne comprise dans la source actuelle.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Choisissez un fichier EPUB, HTML ou XHTML.
+BookModelErrors.ChooseABookOrTextFile	Choisissez un fichier EPUB, TXT, HTML ou XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Choisissez une destination .epub pour la copie examinée.
 BookModelErrors.CssSyntaxRule	Syntaxe CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Le document dépasse la limite de 64 Mio.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoom {0} · {1}
 ShellText.SelectSourceToZoom	Sélectionnez un livre ou un PDF pour régler le zoom.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Ouverture annulée, car la session a changé ou l’écriture d’un fichier a commencé.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Le projet a changé pendant la confirmation du remplacement du PDF. Ouvrez-le de nouveau.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	La Révision doit être un EPUB. La session actuelle n’a pas été modifiée.
+ShellText.RevisionIsANewEpub	La Révision est un nouvel EPUB créé à partir de {0}. Le fichier lui-même reste inchangé.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Attendez la fin de l’écriture du fichier avant d’ouvrir un autre projet.
 ShellText.CloseProject	Fermer le projet
 ShellText.DocumentViewPreferences	Préférences d’affichage du document…

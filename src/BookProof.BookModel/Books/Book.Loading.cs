@@ -70,11 +70,19 @@ public sealed partial class Book
             await book.ReadArchiveAsync( ct ).ConfigureAwait( false );
             await book.LoadPackageAsync( null, ct ).ConfigureAwait( false );
         }
+        else if ( book.IsPlainText )
+        {
+            var path = Path.ChangeExtension( name, EpubFormat.XhtmlExtension );
+            var source = PlainText.ToXhtml( Path.GetFileNameWithoutExtension( name ), Named( name, () => Decode( bytes ) ) );
+            book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( source ) ];
+            await book.AddDocumentAsync( path, source, ct ).ConfigureAwait( false );
+            book.ReadStandaloneMetadata();
+        }
         else
         {
             if ( !EpubFormat.IsStandaloneDocument( Path.GetExtension( name ).ToLowerInvariant() ) )
             {
-                throw new InvalidDataException( BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile );
+                throw new InvalidDataException( BookModelErrors.ChooseABookOrTextFile );
             }
 
             book.Resources[ name ] = bytes;

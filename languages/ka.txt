@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB-ის შიგთ
 BookModelErrors.AnXMLTagIsIncomplete	XML-ტეგი დაუსრულებელია.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	აირჩიეთ სვეტი საწყისი კოდის არჩეული სტრიქონის ფარგლებში.
 BookModelErrors.ChooseALineWithinTheCurrentSource	აირჩიეთ სტრიქონი მიმდინარე საწყისი კოდის ფარგლებში.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	აირჩიეთ EPUB, HTML ან XHTML ფაილი.
+BookModelErrors.ChooseABookOrTextFile	აირჩიეთ EPUB, TXT, HTML ან XHTML ფაილი.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	განხილული ასლისთვის აირჩიეთ .epub ფაილი.
 BookModelErrors.CssSyntaxRule	CSS-ის სინტაქსი
 BookModelErrors.DocumentExceedsThe64MiBLimit	დოკუმენტი 64 მიბ-ის ზღვარს აჭარბებს.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	მასშტაბი: {0} · {1}
 ShellText.SelectSourceToZoom	მასშტაბის შესაცვლელად აირჩიეთ წიგნი ან PDF.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	გახსნა გაუქმდა, რადგან მიმდინარე სესია შეიცვალა ან ფაილის ჩაწერა დაიწყო.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF-ის ჩანაცვლების დადასტურებისას პროექტი შეიცვალა. გახსენით ხელახლა.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	რედაქცია EPUB უნდა იყოს. მიმდინარე სესია არ შეცვლილა.
+ShellText.RevisionIsANewEpub	რედაქცია არის ახალი EPUB, შექმნილი ფაილიდან {0}. თავად ფაილი უცვლელი რჩება.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	სხვა პროექტის გახსნამდე დაელოდეთ ფაილის ჩაწერის დასრულებას.
 ShellText.CloseProject	პროექტის დახურვა
 ShellText.DocumentViewPreferences	დოკუმენტის ხედის პარამეტრები…

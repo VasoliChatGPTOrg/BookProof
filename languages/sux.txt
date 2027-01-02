@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	dub šag₄-ga EPUB-ke�
 BookModelErrors.AnXMLTagIsIncomplete	zag-šu₄ XML nu-til-la.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	us₂-sar šag₄ mu-sar dab₅-ba ama-sar-ra-ka suḫ₅-ḫa-ab.
 BookModelErrors.ChooseALineWithinTheCurrentSource	mu-sar šag₄ ama-sar u₄-da-ka suḫ₅-ḫa-ab.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	im-sar EPUB, HTML, XHTML suḫ₅-ḫa-ab.
+BookModelErrors.ChooseABookOrTextFile	im-sar EPUB, TXT, HTML, XHTML suḫ₅-ḫa-ab.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	ki-tum₃ .epub gaba-ri en₃-tar-ra-še₃ suḫ₅-ḫa-ab.
 BookModelErrors.CssSyntaxRule	eme-si-sa₂ CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	dub zag 64 MiB-ta ib₂-diri.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	gur₄-gur₄ {0} · {1}
 ShellText.SelectSourceToZoom	gur₄-gur₄-de₃ eš₂-gar₃ ḫe₂-a PDF ḫe₂-a dab₅-ba-ab.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ĝal₂-taka₄-taka₄ ba-taka₄: u₄-kiĝ₂ ba-kur₂ ḫe₂-a, im-sar sar-re saĝ ba-du₃ ḫe₂-a.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	u₄ ki-bi-ĝar-ra PDF ba-gen₆-na-a kiĝ₂-ĝeš-ḫur ba-kur₂. min₃-kam ĝal₂ taka₄-ab.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	igi-kar₂-ra EPUB ḫe₂-am₃. u₄-kiĝ₂ la-ba-kur₂.
+ShellText.RevisionIsANewEpub	igi-kar₂-ra EPUB gibil {0}-ta ba-dim₂. im-sar ni₂-bi nu-ub-kur₂-re.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	igi kiĝ₂-ĝeš-ḫur kur₂ ĝal₂ taka₄-taka₄-še₃ en-na im-sar ba-sar-ra-še₃ gub-ba-ab.
 ShellText.CloseProject	kiĝ₂-ĝeš-ḫur šu₂-ab
 ShellText.DocumentViewPreferences	niĝ₂-šag₄-ga igi-du₈ dub-ba…

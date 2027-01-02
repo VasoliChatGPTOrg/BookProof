@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB-विसअले�
 BookModelErrors.AnXMLTagIsIncomplete	एक्कं XML-लंछणं असमत्तं.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	चिणिआए उग्गमपंतीए अब्भंतरे खंभं वरेह.
 BookModelErrors.ChooseALineWithinTheCurrentSource	संपइअस्स उग्गमस्स अब्भंतरे पंतिं वरेह.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB-, HTML-, XHTML-संचिअं वा वरेह.
+BookModelErrors.ChooseABookOrTextFile	EPUB-, TXT-, HTML-, XHTML-संचिअं वा वरेह.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	समिक्खिअस्स पडिलेहस्स कए .epub-लक्खं वरेह.
 BookModelErrors.CssSyntaxRule	CSS-पअरअणा
 BookModelErrors.DocumentExceedsThe64MiBLimit	लेहो 64 MiB इइ मेरं लंघइ.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	वड्ढणं {0} · {1}
 ShellText.SelectSourceToZoom	वड्ढणस्स कए पोत्थअं PDF वा चिणेह.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	उग्घाडणं णिवारिअं, जओ संपइओ वावारकालो परिवत्तिओ संचिआए लिहणं वा आरद्धं.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF-आएसस्स दढीकरणकाले पकप्पो परिवत्तिओ. पुणो उग्घाडेह.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	संसोहणं EPUB होअव्वं. संपइओ वावारकालो ण परिवत्तिओ.
+ShellText.RevisionIsANewEpub	संसोहणं {0} त्ति संचिआओ किअं णवं EPUB-पोत्थअं. सा संचिआ सअं ण परिवत्तइ.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	जाव संचिआ लिहिज्जइ ताव पडिक्खेह, तओ अण्णं पकप्पं उग्घाडेह.
 ShellText.CloseProject	पकप्पं पिहेह
 ShellText.DocumentViewPreferences	लेहदंसणस्स रुईओ…

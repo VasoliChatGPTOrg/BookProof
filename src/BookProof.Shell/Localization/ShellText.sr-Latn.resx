@@ -486,8 +486,8 @@
   <data name="ProjectChangedWhileConfirmingPDFReplacementOpenAgain" xml:space="preserve">
     <value>Projekat se promenio tokom potvrde zamene PDF-a. Otvorite ga ponovo.</value>
   </data>
-  <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
-    <value>Revizija mora biti EPUB. Trenutna sesija nije promenjena.</value>
+  <data name="RevisionIsANewEpub" xml:space="preserve">
+    <value>Revizija je novi EPUB napravljen od datoteke {0}. Sama datoteka ostaje nepromenjena.</value>
   </data>
   <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
     <value>Sačekajte upis datoteke pre otvaranja drugog projekta.</value>

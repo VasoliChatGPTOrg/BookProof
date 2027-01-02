@@ -77,7 +77,10 @@ A recovery version is a project archive with `drafts.json` and `version.json` be
 
 Unedited EPUB resources retain their bytes; ZIP compression/timestamps/layout may
 change. EPUB mimetype stays first and uncompressed. Unedited standalone HTML retains
-its original encoding/BOM/declaration/line endings. Edited documents use UTF-8 with
+its original encoding/BOM/declaration/line endings. A plain text reference is stored
+as its file holds it, and its paragraphs are derived again at every opening: empty
+lines and form feeds separate them, or line ends when it has no empty line. Edited
+documents use UTF-8 with
 normalized declarations; DOM edits can change quoting/markup whitespace/empty-tag
 spelling. Empty non-void elements have explicit closing tags. Unrelated resources
 remain untouched. Exact lexical commands preserve bytes outside their listed edits.

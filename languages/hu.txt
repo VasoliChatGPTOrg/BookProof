@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Az EPUB tartalomdokument
 BookModelErrors.AnXMLTagIsIncomplete	Egy XML-tag hiányos.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Válasszon egy oszlopot a kijelölt forrássoron belül.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Válasszon egy sort az aktuális forráson belül.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Válasszon EPUB-, HTML- vagy XHTML-fájlt.
+BookModelErrors.ChooseABookOrTextFile	Válasszon EPUB-, TXT-, HTML- vagy XHTML-fájlt.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Válasszon .epub kiterjesztésű célfájlt az átnézett példánynak.
 BookModelErrors.CssSyntaxRule	CSS-szintaxis
 BookModelErrors.DocumentExceedsThe64MiBLimit	A dokumentum meghaladja a 64 MiB-os korlátot.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Nagyítás: {0} · {1}
 ShellText.SelectSourceToZoom	Jelöljön ki egy könyvet vagy PDF-et a nagyításhoz.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	A bemenet megnyitása megszakítva, mert az aktuális munkamenet megváltozott, vagy fájlírás kezdődött.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	A projekt megváltozott a PDF cseréjének megerősítése közben. Nyissa meg újra.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	A revízió csak EPUB lehet. Az aktuális munkamenet nem változott.
+ShellText.RevisionIsANewEpub	A revízió egy új EPUB, amely ebből készült: {0}. Maga a fájl változatlan marad.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Másik projekt megnyitása előtt várja meg a fájlírás végét.
 ShellText.CloseProject	Projekt bezárása
 ShellText.DocumentViewPreferences	Dokumentumnézet beállításai…

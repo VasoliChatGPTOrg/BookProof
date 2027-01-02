@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Unu documentu de content
 BookModelErrors.AnXMLTagIsIncomplete	Una tessera XML non est completa.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Elige una colomna intus in illa linea de fonte selecta.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Elige una linea intus in illa fonte presente.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Elige una carta EPUB, HTML aut XHTML.
+BookModelErrors.ChooseABookOrTextFile	Elige una carta EPUB, TXT, HTML aut XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Elige una meta .epub pro illa copia revisa.
 BookModelErrors.CssSyntaxRule	Sintaxe CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Illu documentu est plus grande de illu limite de 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Grandore de {0} · {1}
 ShellText.SelectSourceToZoom	Selige unu libru aut unu PDF per mutare illa grandore.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Illa apertura fuit annullata, per que illa sessione presente fuit mutata aut illa iscriptura de una carta abet comintiatu.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Illu proiectu fuit mutatu dum tu confirmas illu cambiu de illu PDF. Aperi de novo.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Illa revisione debet essere unu EPUB. Illa sessione presente non fuit mutata.
+ShellText.RevisionIsANewEpub	Illa revisione est unu novu EPUB factu de {0}. Illa carta ipsa non se mutat.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Attende illa fine de illa iscriptura de illa carta ante de aperire unu altru proiectu.
 ShellText.CloseProject	Cludere proiectu
 ShellText.DocumentViewPreferences	Preferentias de vista de documentu…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	מסמך תוכן של E
 BookModelErrors.AnXMLTagIsIncomplete	תגית XML אינה שלמה.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	יש לבחור עמודה בתוך שורת קוד המקור שנבחרה.
 BookModelErrors.ChooseALineWithinTheCurrentSource	יש לבחור שורה בתוך קוד המקור הנוכחי.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	יש לבחור קובץ EPUB, HTML או XHTML.
+BookModelErrors.ChooseABookOrTextFile	יש לבחור קובץ EPUB, TXT, HTML או XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	יש לבחור יעד מסוג .epub לעותק שנבדק.
 BookModelErrors.CssSyntaxRule	תחביר CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	המסמך חורג מהמגבלה של 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	זום ⁨{0}⁩ · ⁨{1}⁩
 ShellText.SelectSourceToZoom	יש לבחור ספר או PDF לשינוי הזום.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	פתיחת הקלט בוטלה כי ההפעלה הנוכחית השתנתה או שהתחילה כתיבת קובץ.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	הפרויקט השתנה בזמן אישור החלפת ה-PDF. יש לפתוח שוב.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	הנוסח המתוקן חייב להיות EPUB. ההפעלה הנוכחית לא השתנתה.
+ShellText.RevisionIsANewEpub	הנוסח המתוקן הוא EPUB חדש שנוצר מתוך ⁨{0}⁩. הקובץ עצמו נשאר ללא שינוי.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	יש להמתין לסיום כתיבת הקובץ לפני פתיחת פרויקט אחר.
 ShellText.CloseProject	סגירת הפרויקט
 ShellText.DocumentViewPreferences	העדפות תצוגת המסמך…

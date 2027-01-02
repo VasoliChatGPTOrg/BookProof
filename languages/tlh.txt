@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	XHTML pong ghomDaq html 
 BookModelErrors.AnXMLTagIsIncomplete	naQbe' XML Doch per.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Hal tlhegh wIvlu'pu'bogh qoDDaq tut yIwIv.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Halvam qoDDaq tlhegh yIwIv.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB, HTML, XHTML ghap ta yIwIv.
+BookModelErrors.ChooseABookOrTextFile	EPUB, TXT, HTML, XHTML ghap ta yIwIv.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	velqa' nuDlu'pu'bogh DachenmoHmeH, .epub ghoch yIwIv.
 BookModelErrors.CssSyntaxRule	CSS pab
 BookModelErrors.DocumentExceedsThe64MiBLimit	64 MiB veH juS ghItlh.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} tInmoHmeH mI' · {1}
 ShellText.SelectSourceToZoom	DatInmoHmeH, paq PDF ghap yIwIv.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Qu'vam choHlu'pu' pagh ta ghItlhchoHlu', vaj poSmoHmeH mIw qIllu'pu'.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF tammeH mIw 'ollu'taHvIS jInmol choHlu'pu'. yIpoSmoHqa'.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	EPUB 'oHnIS paq chu''e'. Qu'vam choHlu'be'pu'.
+ShellText.RevisionIsANewEpub	EPUB chu' 'oH paq chu''e'; {0} lo'lu'taHvIS chenmoHlu'pu'. teywI'vetlh luchoHlu'be'.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	latlh jInmol DapoSmoHpa', rInpa' ta ghItlhmeH mIw yIloS.
 ShellText.CloseProject	jInmol yISoQmoH
 ShellText.DocumentViewPreferences	ghItlh jIH DuHmeylIj…

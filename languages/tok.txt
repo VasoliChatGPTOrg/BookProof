@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	lipu “EPUB” li wile 
 BookModelErrors.AnXMLTagIsIncomplete	nimi ilo “XML” li pini ala.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	o wile e palisa lon insa pi linja wile.
 BookModelErrors.ChooseALineWithinTheCurrentSource	o wile e linja lon insa pi toki ilo ni.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	o wile e lipu ilo “EPUB” anu “HTML” anu “XHTML”.
+BookModelErrors.ChooseABookOrTextFile	o wile e lipu ilo “EPUB” anu “TXT” anu “HTML” anu “XHTML”.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	o wile e ma tawa .epub tawa sama pi lukin pini.
 BookModelErrors.CssSyntaxRule	nasin toki “CSS”
 BookModelErrors.DocumentExceedsThe64MiBLimit	lipu li suli ike. suli ken li 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	suli lukin {0} · {1}
 ShellText.SelectSourceToZoom	o wile e lipu suli anu lipu “PDF”. ni la sina ken ante e suli lukin.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	open li pali ala: tenpo pali li ante, anu ilo li open sitelen e lipu ilo.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	sina toki e wile pi esun “PDF” la poki pali li ante. o open sin.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	lipu pona o lipu “EPUB”. tenpo pali ni li ante ala.
+ShellText.RevisionIsANewEpub	lipu pona li lipu “EPUB” sin. ona li kama tan lipu {0}. lipu ilo ni li ante ala.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ilo li sitelen e lipu ilo. ona o pini. ni li pini la o open e poki pali ante.
 ShellText.CloseProject	pini e poki pali
 ShellText.DocumentViewPreferences	wile sina pi lukin lipu…

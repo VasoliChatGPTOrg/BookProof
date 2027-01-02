@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	נשתון כתב די E
 BookModelErrors.AnXMLTagIsIncomplete	תו XML חד לא שלם.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	בחר עמוד בגו שטת מבועא בחירתא.
 BookModelErrors.ChooseALineWithinTheCurrentSource	בחר שטה בגו מבועא די כען.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	בחר מגלת EPUB, HTML או XHTML.
+BookModelErrors.ChooseABookOrTextFile	בחר מגלת EPUB, TXT, HTML או XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	בחר אתר .epub לפרשגנא מעינא.
 BookModelErrors.CssSyntaxRule	דת כתב CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	נשתונא רב מן 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	רבות ⁨{0}⁩ · ⁨{1}⁩
 ShellText.SelectSourceToZoom	בחר ספר או PDF לרבותא.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	פתחא התבטל, כל קבל די עדנא השתני או כתיבת מגלה שרית.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	עבידתא השתנית כדי יצבת חלוף PDF. פתח תנינות.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	תקינא להוה EPUB. עדנא די כען לא השתני.
+ShellText.RevisionIsANewEpub	תקינא EPUB חדת הוא די עביד מן ⁨{0}⁩. מגלתא גרמה לא משתניא.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	קוי עד די תשלם כתיבת מגלתא, ופתח עבידה אחרה.
 ShellText.CloseProject	סגר עבידתא
 ShellText.DocumentViewPreferences	צבות חזו נשתונא…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB:n sisältöasiakirj
 BookModelErrors.AnXMLTagIsIncomplete	XML-tagi on keskeneräinen.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Valitse sarake valitulta lähdekoodin riviltä.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Valitse rivi nykyisestä lähdekoodista.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Valitse EPUB-, HTML- tai XHTML-tiedosto.
+BookModelErrors.ChooseABookOrTextFile	Valitse EPUB-, TXT-, HTML- tai XHTML-tiedosto.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Valitse tarkastetulle kopiolle .epub-kohdetiedosto.
 BookModelErrors.CssSyntaxRule	CSS-syntaksi
 BookModelErrors.DocumentExceedsThe64MiBLimit	Asiakirja ylittää 64 MiB:n enimmäiskoon.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoomaus: {0} · {1}
 ShellText.SelectSourceToZoom	Valitse zoomattava kirja tai PDF.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Avaaminen peruutettiin, koska nykyinen istunto muuttui tai tiedoston kirjoitus alkoi.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Projekti muuttui PDF:n korvaamista vahvistettaessa. Avaa uudelleen.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Revision on oltava EPUB. Nykyistä istuntoa ei muutettu.
+ShellText.RevisionIsANewEpub	Revisio on uusi EPUB, joka tehtiin tiedostosta {0}. Itse tiedosto säilyy ennallaan.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Odota tiedoston kirjoituksen valmistumista ennen toisen projektin avaamista.
 ShellText.CloseProject	Sulje projekti
 ShellText.DocumentViewPreferences	Asiakirjanäkymän asetukset…

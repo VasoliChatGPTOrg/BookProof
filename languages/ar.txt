@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	يجب أن يكون ل�
 BookModelErrors.AnXMLTagIsIncomplete	أحد وسوم XML غير مكتمل.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	اختر عمودًا ضمن سطر المصدر المحدد.
 BookModelErrors.ChooseALineWithinTheCurrentSource	اختر سطرًا ضمن المصدر الحالي.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	اختر ملف EPUB أو HTML أو XHTML.
+BookModelErrors.ChooseABookOrTextFile	اختر ملف EPUB أو TXT أو HTML أو XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	اختر وجهة بامتداد .epub للنسخة المراجَعة.
 BookModelErrors.CssSyntaxRule	صياغة CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	يتجاوز المستند الحد البالغ 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	تكبير/تصغير ⁨{0}⁩ · ⁨{1}⁩
 ShellText.SelectSourceToZoom	حدد كتابًا أو ملف PDF للتكبير أو التصغير.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	أُلغي فتح الملف لأن الجلسة الحالية تغيّرت أو بدأت كتابة ملف.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	تغيّر المشروع أثناء تأكيد استبدال PDF. افتحه مجددًا.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	يجب أن تكون النسخة المنقحة ملف EPUB. لم تتغير الجلسة الحالية.
+ShellText.RevisionIsANewEpub	النسخة المنقحة ملف EPUB جديد أُنشئ من ⁨{0}⁩. يبقى الملف نفسه دون تغيير.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	انتظر انتهاء كتابة الملف قبل فتح مشروع آخر.
 ShellText.CloseProject	إغلاق المشروع
 ShellText.DocumentViewPreferences	تفضيلات عرض المستند…

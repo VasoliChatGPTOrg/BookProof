@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB ནང་དོན�
 BookModelErrors.AnXMLTagIsIncomplete	XML བྱང་བུ་ཞིག་མ་ཚང་ངོ་།
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	བདམས་པའི་གཞི་ཡིག་གི་ཕྲེང་གི་ནང་ནས་ཀེར་གྲལ་ཞིག་འདོམས་ཤིག།
 BookModelErrors.ChooseALineWithinTheCurrentSource	ད་ལྟའི་གཞི་ཡིག་གི་ནང་ནས་ཕྲེང་ཞིག་འདོམས་ཤིག།
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB འམ HTML འམ XHTML ཡིག་ཆ་ཞིག་འདོམས་ཤིག།
+BookModelErrors.ChooseABookOrTextFile	EPUB འམ TXT འམ HTML འམ XHTML ཡིག་ཆ་ཞིག་འདོམས་ཤིག།
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	བརྟགས་པའི་བུ་དཔེའི་ཕྱིར .epub འཇོག་ས་ཞིག་འདོམས་ཤིག།
 BookModelErrors.CssSyntaxRule	CSS སྦྱོར་ཚུལ
 BookModelErrors.DocumentExceedsThe64MiBLimit	ཡིག་ཚགས 64 MiB ཚད་ལས་བརྒལ་ལོ།
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} ཆེར་བསྐྱེད · {1}
 ShellText.SelectSourceToZoom	ཆེར་བསྐྱེད་པའི་ཕྱིར་གླེགས་བམ་མམ PDF ཞིག་འདོམས་ཤིག།
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ད་ལྟའི་ཐུན་གྱུར་པའམ་ཡིག་ཆ་འབྲི་བ་བརྩམས་པས་དབྱེ་བ་བཤོལ་ལོ།
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF བརྗེ་བ་གཏན་ལ་འབེབས་པའི་སྐབས་སུ་ལས་གཞི་གྱུར་ཏོ། སླར་ཕྱེས་ཤིག།
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	ཞུས་དཔེ་ནི EPUB ཡིན་དགོས་སོ། ད་ལྟའི་ཐུན་མ་གྱུར་ཏོ།
+ShellText.RevisionIsANewEpub	ཞུས་དཔེ་ནི {0} ལས་བྱས་པའི EPUB གསར་པ་ཡིན་ནོ། ཡིག་ཆ་དེ་ཉིད་མི་འགྱུར་རོ།
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ལས་གཞི་གཞན་དབྱེ་བའི་སྔོན་དུ་ཡིག་ཆ་འབྲི་བ་རྫོགས་པར་སྒུགས་ཤིག།
 ShellText.CloseProject	ལས་གཞི་བསྡམ
 ShellText.DocumentViewPreferences	ཡིག་ཚགས་བལྟ་ཚུལ་གྱི་འདོད་མོས…

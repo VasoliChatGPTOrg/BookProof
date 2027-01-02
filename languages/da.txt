@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Et EPUB-indholdsdokument
 BookModelErrors.AnXMLTagIsIncomplete	Et XML-tag er ufuldstændigt.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Vælg en kolonne inden for den valgte kildelinje.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Vælg en linje inden for den aktuelle kildetekst.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Vælg en EPUB-, HTML- eller XHTML-fil.
+BookModelErrors.ChooseABookOrTextFile	Vælg en EPUB-, TXT-, HTML- eller XHTML-fil.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Vælg en .epub-destination til den gennemgåede kopi.
 BookModelErrors.CssSyntaxRule	CSS-syntaks
 BookModelErrors.DocumentExceedsThe64MiBLimit	Dokumentet overskrider grænsen på 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoom for {0} · {1}
 ShellText.SelectSourceToZoom	Vælg en bog eller PDF for at zoome.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Åbningen blev annulleret, fordi den aktuelle session blev ændret, eller en fil begyndte at blive skrevet.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Projektet blev ændret, mens udskiftningen af PDF'en blev bekræftet. Åbn igen.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Revisionen skal være en EPUB. Den aktuelle session er ikke ændret.
+ShellText.RevisionIsANewEpub	Revisionen er en ny EPUB oprettet ud fra {0}. Selve filen forbliver uændret.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Vent, til filen er skrevet, før du åbner et andet projekt.
 ShellText.CloseProject	Luk projekt
 ShellText.DocumentViewPreferences	Indstillinger for dokumentvisning…

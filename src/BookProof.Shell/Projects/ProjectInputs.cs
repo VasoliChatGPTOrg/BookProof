@@ -250,9 +250,14 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         var candidate = await read( request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent )
             return;
-        if ( side == BookSide.Revision && !candidate.IsEpub )
+        // #736. The working text is always an EPUB, so a text or an HTML file becomes a new one. The file itself is only read.
+        var source = side == BookSide.Revision && !candidate.IsEpub ? candidate.Name : null;
+        if ( source is not null )
         {
-            throw new InvalidDataException( ShellText.TheRevisionMustBeAnEPUBTheCurrentSession );
+            var text = candidate;
+            candidate = await Task.Run( () => WorkingText.AsEpubAsync( text, DateTimeOffset.UtcNow, request.Token ), request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+            if ( !request.IsCurrent )
+                return;
         }
 
         if ( !ReplacementSessionCurrent( session ) )
@@ -267,6 +272,10 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         if ( path is not null )
         {
             host.Remember( side == BookSide.Revision ? RecentFileKind.Revision : RecentFileKind.Original, path );
+        }
+        if ( source is not null )
+        {
+            host.Status( ControlsText.Format( ShellText.RevisionIsANewEpub, source ) );
         }
     }
 

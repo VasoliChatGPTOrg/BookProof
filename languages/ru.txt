@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Корневым эле�
 BookModelErrors.AnXMLTagIsIncomplete	Тег XML не завершен.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Выберите столбец в пределах выбранной строки исходного кода.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Выберите строку в пределах текущего исходного кода.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Выберите файл EPUB, HTML или XHTML.
+BookModelErrors.ChooseABookOrTextFile	Выберите файл EPUB, TXT, HTML или XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Укажите файл .epub для сохранения проверенной копии.
 BookModelErrors.CssSyntaxRule	Синтаксис CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Размер документа превышает предел 64 МиБ.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Масштаб: {0} · {1}
 ShellText.SelectSourceToZoom	Чтобы изменить масштаб, выберите книгу или PDF.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Открытие отменено: изменился текущий сеанс или началась запись файла.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Проект изменился, пока вы подтверждали замену PDF. Откройте снова.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Редакция должна быть файлом EPUB. Текущий сеанс не изменен.
+ShellText.RevisionIsANewEpub	Редакция — это новый EPUB, созданный из файла {0}. Сам файл остаётся без изменений.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Прежде чем открывать другой проект, дождитесь конца записи файла.
 ShellText.CloseProject	Закрыть проект
 ShellText.DocumentViewPreferences	Настройки вида документа…

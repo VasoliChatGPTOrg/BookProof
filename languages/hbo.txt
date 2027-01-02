@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	שרש מגלת EPUB י�
 BookModelErrors.AnXMLTagIsIncomplete	חותם XML איננו שלם.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	בחר עמוד בתוך שורת המקור הנבחרת.
 BookModelErrors.ChooseALineWithinTheCurrentSource	בחר שורה בתוך המקור הזה.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	בחר כתב EPUB, HTML או XHTML.
+BookModelErrors.ChooseABookOrTextFile	בחר כתב EPUB, TXT, HTML או XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	בחר מקום .epub להעתק אשר נפקד.
 BookModelErrors.CssSyntaxRule	משפט CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	המגלה גדולה מן הגבול, 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	גדל מראה ⁨{0}⁩ · ⁨{1}⁩
 ShellText.SelectSourceToZoom	בחר ספר או PDF למען תגדיל את מראהו.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	הפתיחה הופרה, כי שנה המושב או החל כתב להכתב.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	המלאכה שנתה בהקימך את תמורת ה־PDF. פתח שנית.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	המשנה תהיה EPUB. המושב הזה לא שנה.
+ShellText.RevisionIsANewEpub	המשנה EPUB חדש היא, אשר נעשה מן ⁨{0}⁩. והכתב עצמו לא ישנה.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	חכה עד אשר יכתב הכתב, ואחרי כן פתח מלאכה אחרת.
 ShellText.CloseProject	סגור מלאכה
 ShellText.DocumentViewPreferences	חפצי מראה המגלה…

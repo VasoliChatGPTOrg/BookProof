@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB 内容文档必须�
 BookModelErrors.AnXMLTagIsIncomplete	XML 标签不完整。
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	选择所选源代码行内的列。
 BookModelErrors.ChooseALineWithinTheCurrentSource	选择当前源代码内的行。
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	选择 EPUB、HTML 或 XHTML 文件。
+BookModelErrors.ChooseABookOrTextFile	选择 EPUB、TXT、HTML 或 XHTML 文件。
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	为已审阅的副本选择 .epub 目标文件。
 BookModelErrors.CssSyntaxRule	CSS 语法
 BookModelErrors.DocumentExceedsThe64MiBLimit	文档超出 64 MiB 的限制。
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0}缩放 · {1}
 ShellText.SelectSourceToZoom	选择要缩放的书籍或 PDF。
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	由于当前会话已更改或文件写入已开始，已取消打开输入文件。
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	确认替换 PDF 期间项目已更改。重新打开。
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	修订版必须是 EPUB。当前会话未更改。
+ShellText.RevisionIsANewEpub	修订版是由 {0} 创建的新 EPUB。文件本身保持不变。
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	打开另一个项目前等待文件写入完成。
 ShellText.CloseProject	关闭项目
 ShellText.DocumentViewPreferences	文档视图首选项…

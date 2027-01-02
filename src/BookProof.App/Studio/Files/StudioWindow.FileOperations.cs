@@ -363,8 +363,7 @@ public sealed partial class StudioWindow
             {
                 RecentFileKind.Project => [ FilePatterns.Project ],
                 RecentFileKind.Pdf => [ FilePatterns.Pdf ],
-                RecentFileKind.Original => FilePatterns.OriginalBook,
-                RecentFileKind.Revision => [ FilePatterns.Epub ],
+                RecentFileKind.Original or RecentFileKind.Revision => FilePatterns.BookOrText,
                 _ => throw new ArgumentOutOfRangeException( nameof( entry ) )
             } );
 
@@ -404,10 +403,9 @@ public sealed partial class StudioWindow
     private Task ChooseBookSourceAsync( BookSide side )
     {
         var title = side == BookSide.Revision ? ShellText.OpenEpub : ShellText.OpenOriginalBook;
-        var patterns = side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ];
         return OperatingSystem.IsBrowser()
-            ? OpenBrowserBookAsync( side, title, patterns )
-            : PickAndOpenAsync( title, patterns, path => side == BookSide.Original
+            ? OpenBrowserBookAsync( side, title )
+            : PickAndOpenAsync( title, FilePatterns.BookOrText, path => side == BookSide.Original
                 ? OpenPathAsync( new( RecentFileKind.Original, path ), true, preview: true )
                 : OpenBookFromPathAsync( side, path ) );
     }

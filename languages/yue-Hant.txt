@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB 內容文件一定�
 BookModelErrors.AnXMLTagIsIncomplete	有個 XML 標籤唔完整。
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	喺揀選咗嘅原始碼行入面揀一欄。
 BookModelErrors.ChooseALineWithinTheCurrentSource	喺目前嘅原始碼入面揀一行。
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	揀一個 EPUB、HTML 或者 XHTML 檔案。
+BookModelErrors.ChooseABookOrTextFile	揀一個 EPUB、TXT、HTML 或者 XHTML 檔案。
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	幫審閱咗嘅複本揀一個 .epub 儲存位置。
 BookModelErrors.CssSyntaxRule	CSS 語法
 BookModelErrors.DocumentExceedsThe64MiBLimit	文件超過 64 MiB 上限。
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} 縮放 · {1}
 ShellText.SelectSourceToZoom	揀選一本書或者 PDF 嚟縮放。
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	取消咗開啟輸入檔案，因為目前嘅工作階段改過，或者開始咗寫入檔案。
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	確認取代 PDF 嗰陣，專案改過。請再開啟一次。
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	修訂版一定要係 EPUB。目前嘅工作階段冇改過。
+ShellText.RevisionIsANewEpub	修訂版係由 {0} 整成嘅新 EPUB。個檔案本身唔會改。
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	請等檔案寫入完成，先再開啟另一個專案。
 ShellText.CloseProject	關閉專案
 ShellText.DocumentViewPreferences	文件檢視偏好設定…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB বিষয়ব�
 BookModelErrors.AnXMLTagIsIncomplete	একটি XML ট্যাগ অসম্পূর্ণ।
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	নির্বাচিত উৎস লাইনের মধ্যে একটি কলাম বেছে নিন।
 BookModelErrors.ChooseALineWithinTheCurrentSource	বর্তমান উৎসের মধ্যে একটি লাইন বেছে নিন।
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	একটি EPUB, HTML বা XHTML ফাইল বেছে নিন।
+BookModelErrors.ChooseABookOrTextFile	একটি EPUB, TXT, HTML বা XHTML ফাইল বেছে নিন।
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	পর্যালোচিত অনুলিপির জন্য একটি .epub গন্তব্য বেছে নিন।
 BookModelErrors.CssSyntaxRule	CSS সিনট্যাক্স
 BookModelErrors.DocumentExceedsThe64MiBLimit	ডকুমেন্টটি 64 MiB সীমা ছাড়িয়ে গেছে।
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} জুম · {1}
 ShellText.SelectSourceToZoom	জুম করতে একটি বই বা PDF নির্বাচন করুন।
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	বর্তমান সেশন পরিবর্তিত হওয়ায় বা ফাইল লেখা শুরু হওয়ায় ইনপুট খোলা বাতিল হয়েছে।
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF প্রতিস্থাপন নিশ্চিত করার সময় প্রকল্প পরিবর্তিত হয়েছে। আবার খুলুন।
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	সংশোধিত পাঠ একটি EPUB হতে হবে। বর্তমান সেশন পরিবর্তন করা হয়নি।
+ShellText.RevisionIsANewEpub	সংশোধিত পাঠটি {0} থেকে তৈরি একটি নতুন EPUB। ফাইলটি নিজে অপরিবর্তিত থাকে।
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	অন্য প্রকল্প খোলার আগে ফাইল লেখা শেষ হওয়া পর্যন্ত অপেক্ষা করুন।
 ShellText.CloseProject	প্রকল্প বন্ধ করুন
 ShellText.DocumentViewPreferences	ডকুমেন্ট ভিউয়ের পছন্দসমূহ…

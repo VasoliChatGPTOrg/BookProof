@@ -9,6 +9,7 @@ public static class EpubFormat
     public const string HtmlExtension = ".html";
     private const string LegacyHtmlExtension = ".htm";
     public const string XhtmlExtension = ".xhtml";
+    public const string TextExtension = ".txt";
     public const string CssExtension = ".css";
     public const string SvgExtension = ".svg";
     public const string PackageExtension = ".opf";
@@ -22,6 +23,7 @@ public static class EpubFormat
     public const string MimeType = "application/epub+zip";
     public const string Html = "text/html";
     public const string Xhtml = "application/xhtml+xml";
+    public const string PlainText = TextMediaPrefix + "plain";
     public const string Css = "text/css";
     public const string Svg = "image/svg+xml";
     private const string Xml = "application/xml";
@@ -62,6 +64,9 @@ public static class EpubFormat
     public static string MediaTypeFor( string extension ) => MediaTypes.GetValueOrDefault( extension, OctetStream );
 
     public static bool IsStandaloneDocument( string extension ) => extension is HtmlExtension or LegacyHtmlExtension or XhtmlExtension;
+
+    /// <summary>Whether a file of its own is a text without markup, such as the result of text recognition (#736).</summary>
+    public static bool IsPlainText( string extension ) => extension == TextExtension;
 
     public static bool IsPackageDocument( string extension ) => extension is PackageExtension or NcxExtension or XmlExtension;
 

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	سند محتوای EPUB
 BookModelErrors.AnXMLTagIsIncomplete	یک تگ XML ناقص است.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	ستونی را در محدودهٔ سطر انتخاب‌شدهٔ کد منبع انتخاب کنید.
 BookModelErrors.ChooseALineWithinTheCurrentSource	سطری را در محدودهٔ کد منبع فعلی انتخاب کنید.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	یک فایل EPUB، HTML یا XHTML انتخاب کنید.
+BookModelErrors.ChooseABookOrTextFile	یک فایل EPUB، TXT، HTML یا XHTML انتخاب کنید.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	برای رونوشت بازبینی‌شده یک مقصد .epub انتخاب کنید.
 BookModelErrors.CssSyntaxRule	نحو CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	سند از حد 64 MiB بزرگ‌تر است.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	بزرگ‌نمایی ⁨{0}⁩ · ⁨{1}⁩
 ShellText.SelectSourceToZoom	برای بزرگ‌نمایی، یک کتاب یا PDF انتخاب کنید.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	باز کردن ورودی لغو شد، زیرا نشست فعلی تغییر کرد یا نوشتن فایل آغاز شد.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	هنگام تأیید جایگزینی PDF، پروژه تغییر کرد. دوباره باز کنید.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	متن ویراسته باید EPUB باشد. نشست فعلی تغییر نکرده است.
+ShellText.RevisionIsANewEpub	متن ویراسته یک EPUB تازه است که از ⁨{0}⁩ ساخته شده است. خود فایل بدون تغییر می‌ماند.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	پیش از باز کردن پروژه‌ای دیگر، منتظر پایان نوشتن فایل بمانید.
 ShellText.CloseProject	بستن پروژه
 ShellText.DocumentViewPreferences	ترجیحات نمای سند…

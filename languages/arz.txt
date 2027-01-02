@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	مستند محتوى EP
 BookModelErrors.AnXMLTagIsIncomplete	فيه تاج XML مش كامل.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	اختار عمود جوه سطر المصدر المحدد.
 BookModelErrors.ChooseALineWithinTheCurrentSource	اختار سطر جوه المصدر الحالي.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	اختار ملف EPUB أو HTML أو XHTML.
+BookModelErrors.ChooseABookOrTextFile	اختار ملف EPUB أو TXT أو HTML أو XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	اختار ملف .epub تتحفظ فيه النسخة اللي اتراجع عليها.
 BookModelErrors.CssSyntaxRule	صياغة CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	المستند أكبر من الحد، وهو 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	زوم ⁨{0}⁩ · ⁨{1}⁩
 ShellText.SelectSourceToZoom	حدد كتاب أو PDF علشان تستخدم الزوم.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	فتح الملف اتلغى علشان الجلسة الحالية اتغيرت أو بدأت كتابة ملف.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	المشروع اتغير وانت بتأكد تبديل الـ PDF. افتح تاني.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	النسخة المتعدلة لازم تبقى EPUB. الجلسة الحالية ما اتغيرتش.
+ShellText.RevisionIsANewEpub	النسخة المتعدلة EPUB جديد معمول من ⁨{0}⁩. الملف نفسه هيفضل زي ما هو.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	استنى كتابة الملف تخلص قبل ما تفتح مشروع تاني.
 ShellText.CloseProject	اقفل المشروع
 ShellText.DocumentViewPreferences	تفضيلات عرض المستند…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Dole takardar abun ciki 
 BookModelErrors.AnXMLTagIsIncomplete	Tambarin XML bai cika ba.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Zaɓi ginshiƙi a cikin layin tushe da aka zaɓa.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Zaɓi layi a cikin tushe na yanzu.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Zaɓi fayil na EPUB, HTML ko XHTML.
+BookModelErrors.ChooseABookOrTextFile	Zaɓi fayil na EPUB, TXT, HTML ko XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Zaɓi makomar .epub don kwafin da aka yi wa bita.
 BookModelErrors.CssSyntaxRule	Nahawun CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Takardar ta wuce iyakar 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zuƙowa {0} · {1}
 ShellText.SelectSourceToZoom	Zaɓi littafi ko PDF don zuƙowa.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	An soke buɗe fayil saboda zaman yanzu ya canza ko an fara rubuta fayil.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Aikin ya canza yayin tabbatar da maye gurbin PDF. Sake buɗewa.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Dole Gyararre ya zama EPUB. Ba a canza zaman yanzu ba.
+ShellText.RevisionIsANewEpub	Gyararre sabon EPUB ne da aka yi daga {0}. Fayil ɗin kansa ba zai canza ba.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Jira rubuta fayil kafin buɗe wani aiki.
 ShellText.CloseProject	Rufe aiki
 ShellText.DocumentViewPreferences	Abubuwan da ake so na nunin takarda…

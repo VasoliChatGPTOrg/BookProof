@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	เอกสารเน
 BookModelErrors.AnXMLTagIsIncomplete	แท็ก XML ไม่สมบูรณ์
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	เลือกคอลัมน์ภายในบรรทัดซอร์สที่เลือก
 BookModelErrors.ChooseALineWithinTheCurrentSource	เลือกบรรทัดภายในซอร์สปัจจุบัน
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	เลือกไฟล์ EPUB, HTML หรือ XHTML
+BookModelErrors.ChooseABookOrTextFile	เลือกไฟล์ EPUB, TXT, HTML หรือ XHTML
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	เลือกปลายทาง .epub สำหรับสำเนาที่ตรวจทานแล้ว
 BookModelErrors.CssSyntaxRule	ไวยากรณ์ CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	เอกสารเกินขีดจำกัด 64 MiB
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	การซูม {0} · {1}
 ShellText.SelectSourceToZoom	เลือกหนังสือหรือ PDF เพื่อซูม
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ยกเลิกการเปิดไฟล์แล้ว เพราะเซสชันปัจจุบันเปลี่ยนไปหรือเริ่มเขียนไฟล์แล้ว
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	โครงการเปลี่ยนไปขณะยืนยันการแทนที่ PDF เปิดอีกครั้ง
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	ฉบับแก้ไขต้องเป็น EPUB เซสชันปัจจุบันไม่เปลี่ยนแปลง
+ShellText.RevisionIsANewEpub	ฉบับแก้ไขเป็น EPUB ใหม่ที่สร้างจาก {0} ตัวไฟล์เดิมไม่เปลี่ยนแปลง
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	รอให้การเขียนไฟล์เสร็จก่อนเปิดโครงการอื่น
 ShellText.CloseProject	ปิดโครงการ
 ShellText.DocumentViewPreferences	การกำหนดลักษณะมุมมองเอกสาร…

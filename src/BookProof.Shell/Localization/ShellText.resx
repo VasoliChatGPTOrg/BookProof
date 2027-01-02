@@ -486,8 +486,8 @@
   <data name="ProjectChangedWhileConfirmingPDFReplacementOpenAgain" xml:space="preserve">
     <value>Project changed while confirming PDF replacement. Open again.</value>
   </data>
-  <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
-    <value>The revision must be an EPUB. The current session has not been changed.</value>
+  <data name="RevisionIsANewEpub" xml:space="preserve">
+    <value>The revision is a new EPUB made from {0}. The file itself stays unchanged.</value>
   </data>
   <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
     <value>Wait for the file write before opening another project.</value>

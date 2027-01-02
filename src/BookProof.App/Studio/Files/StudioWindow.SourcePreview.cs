@@ -4,6 +4,9 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>Stands before the text that the comparison leads to. It points down, so it reads the same in every script.</summary>
+    private const string ComparisonDirection = "↓ ";
+
     private Task<bool> PreviewOriginalAsync( string path, Book book )
     {
         var chapters = new ListBox
@@ -32,7 +35,20 @@ public sealed partial class StudioWindow
             RowDefinitions = new( "*,*" ),
             Children = { chapters, At( reader, 1 ) }
         };
-        return DialogViewWindow.ShowAsync<bool>( this, new SourcePreviewDialog( path, ShellText.OpenOriginalBook, preview ) );
+        return DialogViewWindow.ShowAsync<bool>( this, new SourcePreviewDialog( path, ShellText.OpenOriginalBook, preview, ComparisonPreview( book ) ) );
+    }
+
+    /// <summary>The direction and the scope of the comparison that the book is to take part in: each text by its role, its name and what may be done with it (#736).</summary>
+    private TextBlock[] ComparisonPreview( Book original )
+    {
+        var reference = Source( BookSide.Original, original, ControlsText.ReadOnly );
+        return Session.Project.After is not { } revision ? [ reference ]
+            : [ reference,
+                Source( BookSide.Revision, revision, ControlsText.Editable, ComparisonDirection ),
+                WrappedText( ControlsText.Format( ShellText.SettingsChoice, ReviewText.TextContent, ChangeTypeText.Scope( Session.Project.Options.Scope ) ) ) ];
+
+        static TextBlock Source( BookSide side, Book book, string role, string direction = "" ) =>
+            WrappedText( direction + ControlsText.Format( ControlsText.ThreePartDetail, DocumentPanes.SourceTitle( side, book ), book.Name, role ) );
     }
 
     // A preview must not rebind the live renderer. Keep its bitmap alive until the window closes.
@@ -51,18 +67,19 @@ public sealed partial class StudioWindow
             Stretch = Stretch.Uniform
         };
         Describe( page, UiText.OriginalPDF );
-        using SourcePreviewDialog preview = new( path, ShellText.OpenOriginalPDF, page );
+        using SourcePreviewDialog preview = new( path, ShellText.OpenOriginalPDF, page,
+            WrappedText( ControlsText.Format( ControlsText.ThreePartDetail, UiText.OriginalPDF, Path.GetFileName( path ), ControlsText.ReadOnly ) ) );
         return await DialogViewWindow.ShowAsync<bool>( this, preview );
     }
 
-    private sealed class SourcePreviewDialog : DialogView
+    internal sealed class SourcePreviewDialog : DialogView
     {
-        internal SourcePreviewDialog( string path, string action, Control preview )
+        internal SourcePreviewDialog( string path, string action, Control preview, params TextBlock[] sources )
         {
             Title = ControlsText.Preview;
             CanResize = true;
             Classes.Add( StudioClasses.PresentationDialog );
-            Content = Forms.PreviewForm( [ DialogForms.DialogTitle( action ), WrappedText( path ) ], Forms.PrimaryButton( action, () => true ), preview );
+            Content = Forms.PreviewForm( [ DialogForms.DialogTitle( action ), WrappedText( path ), .. sources ], Forms.PrimaryButton( action, () => true ), preview );
         }
     }
 }

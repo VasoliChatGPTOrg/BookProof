@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Ένα έγγραφο π
 BookModelErrors.AnXMLTagIsIncomplete	Μια ετικέτα XML δεν είναι πλήρης.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Επιλέξτε μια στήλη μέσα στην επιλεγμένη γραμμή του πηγαίου κώδικα.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Επιλέξτε μια γραμμή μέσα στον τρέχοντα πηγαίο κώδικα.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Επιλέξτε ένα αρχείο EPUB, HTML ή XHTML.
+BookModelErrors.ChooseABookOrTextFile	Επιλέξτε ένα αρχείο EPUB, TXT, HTML ή XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Επιλέξτε έναν προορισμό .epub για το εξετασμένο αντίγραφο.
 BookModelErrors.CssSyntaxRule	Σύνταξη CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Το έγγραφο υπερβαίνει το όριο των 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Ζουμ {0} · {1}
 ShellText.SelectSourceToZoom	Επιλέξτε βιβλίο ή PDF για ζουμ.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Το άνοιγμα ακυρώθηκε, επειδή άλλαξε η τρέχουσα περίοδος λειτουργίας ή άρχισε εγγραφή αρχείου.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Το έργο άλλαξε κατά την επιβεβαίωση της αντικατάστασης του PDF. Ανοίξτε το ξανά.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Η Αναθεώρηση πρέπει να είναι EPUB. Η τρέχουσα περίοδος λειτουργίας δεν άλλαξε.
+ShellText.RevisionIsANewEpub	Η Αναθεώρηση είναι ένα νέο EPUB που δημιουργήθηκε από το {0}. Το ίδιο το αρχείο παραμένει αμετάβλητο.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Περιμένετε να ολοκληρωθεί η εγγραφή αρχείου πριν ανοίξετε άλλο έργο.
 ShellText.CloseProject	Κλείσιμο έργου
 ShellText.DocumentViewPreferences	Προτιμήσεις προβολής εγγράφου…

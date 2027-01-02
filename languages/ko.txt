@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB 콘텐츠 문서에
 BookModelErrors.AnXMLTagIsIncomplete	XML 태그가 완전하지 않습니다.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	선택한 소스 줄 안의 열을 선택하세요.
 BookModelErrors.ChooseALineWithinTheCurrentSource	현재 소스 안의 줄을 선택하세요.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB, HTML 또는 XHTML 파일을 선택하세요.
+BookModelErrors.ChooseABookOrTextFile	EPUB, TXT, HTML 또는 XHTML 파일을 선택하세요.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	검토한 사본을 저장할 .epub 파일을 지정하세요.
 BookModelErrors.CssSyntaxRule	CSS 구문
 BookModelErrors.DocumentExceedsThe64MiBLimit	문서가 64 MiB 한도를 초과합니다.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} 확대/축소 · {1}
 ShellText.SelectSourceToZoom	확대/축소할 책이나 PDF를 선택하세요.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	현재 세션이 변경되었거나 파일 쓰기가 시작되어 입력 파일 열기를 취소했습니다.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF 바꾸기를 확인하는 동안 프로젝트가 변경되었습니다. 다시 여세요.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	수정본은 EPUB이어야 합니다. 현재 세션은 변경되지 않았습니다.
+ShellText.RevisionIsANewEpub	수정본은 {0}에서 만든 새 EPUB입니다. 파일 자체는 변경되지 않습니다.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	파일 쓰기가 끝난 후 다른 프로젝트를 여세요.
 ShellText.CloseProject	프로젝트 닫기
 ShellText.DocumentViewPreferences	문서 보기 환경설정…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Obsahový dokument EPUB 
 BookModelErrors.AnXMLTagIsIncomplete	Tag XML je neúplný.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Zvolte sloupec v rozsahu vybraného řádku zdroje.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Zvolte řádek v rozsahu aktuálního zdroje.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Zvolte soubor EPUB, HTML nebo XHTML.
+BookModelErrors.ChooseABookOrTextFile	Zvolte soubor EPUB, TXT, HTML nebo XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Zvolte cílový soubor .epub pro zkontrolovanou kopii.
 BookModelErrors.CssSyntaxRule	Syntaxe CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Dokument překračuje limit 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Měřítko: {0} · {1}
 ShellText.SelectSourceToZoom	Vyberte knihu nebo PDF, u kterých chcete změnit měřítko.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Otevírání vstupu bylo zrušeno, protože se změnila aktuální relace nebo začal zápis souboru.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Projekt se během potvrzování náhrady PDF změnil. Otevřete PDF znovu.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Revize musí být soubor EPUB. Aktuální relace se nezměnila.
+ShellText.RevisionIsANewEpub	Revize je nový EPUB vytvořený ze souboru {0}. Samotný soubor zůstává beze změny.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Před otevřením jiného projektu počkejte na dokončení zápisu souboru.
 ShellText.CloseProject	Zavřít projekt
 ShellText.DocumentViewPreferences	Předvolby zobrazení dokumentu…

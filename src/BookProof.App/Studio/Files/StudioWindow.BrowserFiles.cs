@@ -7,11 +7,10 @@ public sealed partial class StudioWindow
     /// <summary>The media type a browser file input accepts for a scan.</summary>
     private const string PdfMimeType = "application/pdf";
 
-    private Task OpenBrowserBookAsync( BookSide side, string title, string[] patterns )
+    private Task OpenBrowserBookAsync( BookSide side, string title )
         => ReplaceInputAsync( async request =>
         {
-            string[] mimeTypes = side == BookSide.Original ? [ EpubFormat.MimeType, EpubFormat.Html, EpubFormat.Xhtml ] : [ EpubFormat.MimeType ];
-            using var file = await PickBrowserFileAsync( title, patterns, mimeTypes );
+            using var file = await PickBrowserFileAsync( title, FilePatterns.BookOrText, [ EpubFormat.MimeType, EpubFormat.Html, EpubFormat.Xhtml, EpubFormat.PlainText ] );
             if ( file is null || !request.IsCurrent )
                 return;
             await ProjectReader.OpenBookAsync( side, async token =>

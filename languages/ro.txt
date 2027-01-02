@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Un document de conținut
 BookModelErrors.AnXMLTagIsIncomplete	Un tag XML este incomplet.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Alegeți o coloană din linia sursă selectată.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Alegeți o linie din sursa curentă.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Alegeți un fișier EPUB, HTML sau XHTML.
+BookModelErrors.ChooseABookOrTextFile	Alegeți un fișier EPUB, TXT, HTML sau XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Alegeți o destinație .epub pentru copia revizuită.
 BookModelErrors.CssSyntaxRule	Sintaxă CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Documentul depășește limita de 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoom {0} · {1}
 ShellText.SelectSourceToZoom	Selectați o carte sau un PDF pentru zoom.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Deschiderea a fost revocată deoarece sesiunea curentă s-a modificat sau a început scrierea unui fișier.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Proiectul s-a modificat în timpul confirmării înlocuirii PDF-ului. Deschideți din nou.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Revizia trebuie să fie un EPUB. Sesiunea curentă nu a fost modificată.
+ShellText.RevisionIsANewEpub	Revizia este un EPUB nou creat din {0}. Fișierul în sine rămâne neschimbat.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Așteptați să se încheie scrierea fișierului înainte de a deschide alt proiect.
 ShellText.CloseProject	Închidere proiect
 ShellText.DocumentViewPreferences	Preferințe de vizualizare a documentului…

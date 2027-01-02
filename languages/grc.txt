@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Τὸ σύγγραμμα
 BookModelErrors.AnXMLTagIsIncomplete	Σήμαντρόν τι τοῦ XML ἀτελές ἐστιν.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Ἑλοῦ στήλην ἐντὸς τοῦ ἐξειλεγμένου στίχου τῆς πηγῆς.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Ἑλοῦ στίχον ἐντὸς τῆς παρούσης πηγῆς.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Ἑλοῦ δέλτον EPUB, HTML ἢ XHTML.
+BookModelErrors.ChooseABookOrTextFile	Ἑλοῦ δέλτον EPUB, TXT, HTML ἢ XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Ἑλοῦ τόπον .epub τῷ ἐξητασμένῳ ἀντιγράφῳ.
 BookModelErrors.CssSyntaxRule	Σύνταξις CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Τὸ σύγγραμμα ὑπερβαίνει τὸ μέτρον τῶν 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Μεγέθυνσις: {0} · {1}
 ShellText.SelectSourceToZoom	Ἔκλεξαι βιβλίον ἢ PDF, ἵνα μεγεθύνῃς.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Ἡ ἄνοιξις ἠκυρώθη, διότι ἡ παροῦσα συνεδρία μετεβλήθη ἢ δέλτος γράφεσθαι ἤρξατο.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Τὸ ἔργον μετεβλήθη ἐν ᾧ ἡ ἀνταλλαγὴ τοῦ PDF ἐβεβαιοῦτο. Αὖθις ἄνοιξον.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Δεῖ τὴν Διόρθωσιν EPUB εἶναι. Ἡ παροῦσα συνεδρία οὐ μετεβλήθη.
+ShellText.RevisionIsANewEpub	Ἡ Διόρθωσις νέον EPUB ἐστὶν ἐκ τοῦ {0} πεποιημένον. Αὐτὴ δὲ ἡ δέλτος ἀμετάβλητος μένει.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Περίμεινον ἕως ἂν ἡ δέλτος γραφῇ, πρὶν ἄλλο ἔργον ἀνοῖξαι.
 ShellText.CloseProject	Κλεῖσαι ἔργον
 ShellText.DocumentViewPreferences	Προαιρέσεις θέας συγγράμματος…

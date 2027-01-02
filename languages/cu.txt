@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Грамотѣ съдр�
 BookModelErrors.AnXMLTagIsIncomplete	Знаменіѥ XML нѣстъ съврьшено.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Избери стлъпъ въ прѣдѣлѣхъ избьранꙑѩ строкꙑ источьника.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Избери строкѫ въ прѣдѣлѣхъ нꙑнѣшьнꙗѥго источьника.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Избери съвитъкъ EPUB, HTML или XHTML.
+BookModelErrors.ChooseABookOrTextFile	Избери съвитъкъ EPUB, TXT, HTML или XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Избери мѣтѫ .epub расмотреноуѥмоу прѣписоу.
 BookModelErrors.CssSyntaxRule	Съчиненіѥ CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Грамота прѣходитъ мѣрѫ 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Приближеніѥ {0} · {1}
 ShellText.SelectSourceToZoom	Избери кънигꙑ или PDF, да приближиши.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Отврьзеніѥ оставлено: сѣданіѥ измѣни сѧ или начѧ сѧ писаніѥ съвитъка.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Дѣло измѣни сѧ, ѥгда оутврьждааше сѧ прѣмѣна PDF. Отврьзи пакꙑ.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Исправленоуѥмоу подобаѥтъ бꙑти EPUB. Нꙑнѣшьнеѥ сѣданіѥ не измѣни сѧ.
+ShellText.RevisionIsANewEpub	Исправленоѥ новъ EPUB ѥстъ, сътворенъ отъ {0}. Самъ съвитъкъ не измѣнꙗѥтъ сѧ.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Пожьди, доньдеже напишетъ сѧ съвитъкъ, таче отврьзи ино дѣло.
 ShellText.CloseProject	Затворити дѣло
 ShellText.DocumentViewPreferences	Изволеніꙗ вида грамотꙑ…

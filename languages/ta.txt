@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB உள்ளடக�
 BookModelErrors.AnXMLTagIsIncomplete	ஒரு XML குறிச்சொல் முழுமையடையவில்லை.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	தேர்ந்தெடுத்த மூல வரிக்குள் உள்ள நெடுவரிசையைத் தேர்வுசெய்யவும்.
 BookModelErrors.ChooseALineWithinTheCurrentSource	தற்போதைய மூலத்திற்குள் உள்ள வரியைத் தேர்வுசெய்யவும்.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB, HTML அல்லது XHTML கோப்பைத் தேர்வுசெய்யவும்.
+BookModelErrors.ChooseABookOrTextFile	EPUB, TXT, HTML அல்லது XHTML கோப்பைத் தேர்வுசெய்யவும்.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	மதிப்பாய்வு செய்த நகலுக்கு .epub சேருமிடத்தைத் தேர்வுசெய்யவும்.
 BookModelErrors.CssSyntaxRule	CSS தொடரியல்
 BookModelErrors.DocumentExceedsThe64MiBLimit	ஆவணம் 64 MiB வரம்பை மீறுகிறது.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} ஜூம் · {1}
 ShellText.SelectSourceToZoom	ஜூம் செய்ய ஒரு நூலை அல்லது PDF-ஐத் தேர்ந்தெடுக்கவும்.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	தற்போதைய அமர்வு மாறியதால் அல்லது கோப்பு எழுதுவது தொடங்கியதால், கோப்பைத் திறப்பது ரத்துசெய்யப்பட்டது.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF பதிலீட்டை உறுதிசெய்தபோது திட்டப்பணி மாறியது. மீண்டும் திறக்கவும்.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	திருத்திய பதிப்பு EPUB ஆக இருக்க வேண்டும். தற்போதைய அமர்வு மாற்றப்படவில்லை.
+ShellText.RevisionIsANewEpub	திருத்திய பதிப்பு {0} இலிருந்து உருவாக்கப்பட்ட புதிய EPUB ஆகும். கோப்பு மாறாமல் இருக்கும்.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	வேறொரு திட்டப்பணியைத் திறக்கும் முன், கோப்பு எழுதப்படுவது முடியும் வரை காத்திருக்கவும்.
 ShellText.CloseProject	திட்டப்பணியை மூடு
 ShellText.DocumentViewPreferences	ஆவணக் காட்சி விருப்பத்தேர்வுகள்…

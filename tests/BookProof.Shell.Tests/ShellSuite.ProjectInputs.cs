@@ -2,8 +2,10 @@ using System.Collections.Immutable;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.UI.Dialogs;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Shell.Tests;
@@ -163,6 +165,27 @@ public sealed partial class ShellSuite
         Assert.True( host is { Prompts: 0, Recent: null } );
     }
 
+    // #736 ("Allow two UTF-8 texts or linked sources"): the working text may be a text as well. It becomes a new EPUB, and the message says so; the
+    // original stays the text it is.
+    [ AvaloniaFact( DisplayName = "Two UTF-8 texts are compared, and the one that is worked on becomes a new EPUB" ) ]
+    public async Task ComparedTexts()
+    {
+        var host = new InputHost();
+        ProjectInputs<string> reader = new( host, new FileWriteState() );
+        using var operation = new LatestOperation();
+        ( BookSide Side, string Name )[] texts = [ ( BookSide.Revision, "corrected.txt" ), ( BookSide.Original, "scan.txt" ) ];
+        foreach ( var ( side, name ) in texts )
+        {
+            using var request = operation.Begin();
+            await reader.OpenBookAsync( side, token => Book.LoadBytesAsync( name, [ .. "One\n\nTwo"u8 ], ct: token ), name, request );
+            Assert.Equal( name, host.Recent?.Path );
+        }
+
+        Assert.Equal( ( "scan.txt", false ), ( host.Session.Project.Before!.Name, host.Session.Project.Before.IsEpub ) );
+        Assert.Equal( ( "corrected.epub", true ), ( host.Session.Project.After!.Name, host.Session.Project.After.IsEpub ) );
+        Assert.Equal( [ ControlsText.Format( ShellText.RevisionIsANewEpub, "corrected.txt" ) ], host.Messages );
+    }
+
     // #651 and #648: loading a book can finish after a session switch or a more recent file picker request.
     [ AvaloniaFact( DisplayName = "A delayed book read cannot replace a new session or enter its recent files" ) ]
     public async Task DelayedBookRead()
@@ -281,7 +304,13 @@ public sealed partial class ShellSuite
 
         public void Remember( RecentFileKind kind, string path ) => Recent = new( kind, path );
 
-        public void Status( string message ) => Assert.False( string.IsNullOrEmpty( message ) );
+        internal List<string> Messages { get; } = [];
+
+        public void Status( string message )
+        {
+            Assert.False( string.IsNullOrEmpty( message ) );
+            Messages.Add( message );
+        }
 
         private ReviewProject _stored = new();
 

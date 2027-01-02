@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Ṭuppi qerbi EPUB šur�
 BookModelErrors.AnXMLTagIsIncomplete	Kunukki XML ul gamir.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Šidda ina qereb šumi ṣabti ša išdi usuq.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Šuma ina qereb išdi ša inanna usuq.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Giṭṭi EPUB, HTML ū XHTML usuq.
+BookModelErrors.ChooseABookOrTextFile	Giṭṭi EPUB, TXT, HTML ū XHTML usuq.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Ašar šakāni .epub ana tamšīli barî usuq.
 BookModelErrors.CssSyntaxRule	Paraṣ CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Ṭuppu eli miṣri 64 MiB rabi.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Rubbê {0} · {1}
 ShellText.SelectSourceToZoom	Ana rubbê iškāra ū PDF ṣabat.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Petû ezib, aššu mūšabu ittakir ū šaṭār giṭṭi ušarri.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Šipru ittakir inūma šupêl PDF tukannu. Tūrma piti.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Gabarû EPUB lū šū. Mūšabu ul ittakir.
+ShellText.RevisionIsANewEpub	Gabarû EPUB eššu ša ištu {0} epšu. Giṭṭu šū ul uttakkar.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Lāma petê šipri šanî šaṭār giṭṭi quʾʾi.
 ShellText.CloseProject	Edēl šipri
 ShellText.DocumentViewPreferences	Biblāt tāmarti ṭuppi…

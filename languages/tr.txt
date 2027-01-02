@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB içerik belgesinin 
 BookModelErrors.AnXMLTagIsIncomplete	Bir XML etiketi tamamlanmamış.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Seçili kaynak satırı içinde bir sütun seçin.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Mevcut kaynak içinde bir satır seçin.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Bir EPUB, HTML veya XHTML dosyası seçin.
+BookModelErrors.ChooseABookOrTextFile	Bir EPUB, TXT, HTML veya XHTML dosyası seçin.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	İncelenmiş kopya için bir .epub hedefi seçin.
 BookModelErrors.CssSyntaxRule	CSS söz dizimi
 BookModelErrors.DocumentExceedsThe64MiBLimit	Belge 64 MiB sınırını aşıyor.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} yakınlaştırması · {1}
 ShellText.SelectSourceToZoom	Yakınlaştırmak için bir kitap veya PDF seçin.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Mevcut oturum değiştiği veya bir dosya yazma işlemi başladığı için dosyanın açılması iptal edildi.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF değişimi onaylanırken proje değişti. Yeniden açın.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Revizyon bir EPUB olmalı. Mevcut oturum değiştirilmedi.
+ShellText.RevisionIsANewEpub	Revizyon, {0} dosyasından oluşturulan yeni bir EPUB. Dosyanın kendisi değişmez.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Başka bir proje açmadan önce dosya yazma işleminin bitmesini bekleyin.
 ShellText.CloseProject	Projeyi kapat
 ShellText.DocumentViewPreferences	Belge görünümü tercihleri…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB కంటెంట�
 BookModelErrors.AnXMLTagIsIncomplete	ఒక XML ట్యాగ్ అసంపూర్ణంగా ఉంది.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	ఎంచుకున్న మూల పంక్తిలో ఉన్న నిలువు వరుసను ఎంచుకోండి.
 BookModelErrors.ChooseALineWithinTheCurrentSource	ప్రస్తుత మూలంలో ఉన్న పంక్తిని ఎంచుకోండి.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB, HTML లేదా XHTML ఫైల్‌ను ఎంచుకోండి.
+BookModelErrors.ChooseABookOrTextFile	EPUB, TXT, HTML లేదా XHTML ఫైల్‌ను ఎంచుకోండి.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	సమీక్షించిన కాపీ కోసం .epub గమ్యస్థానాన్ని ఎంచుకోండి.
 BookModelErrors.CssSyntaxRule	CSS సింటాక్స్
 BookModelErrors.DocumentExceedsThe64MiBLimit	పత్రం 64 MiB పరిమితిని మించింది.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} జూమ్ · {1}
 ShellText.SelectSourceToZoom	జూమ్ చేయడానికి పుస్తకాన్ని లేదా PDFను ఎంచుకోండి.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ప్రస్తుత సెషన్ మారినందున లేదా ఫైల్ రాయడం మొదలైనందున ఇన్‌పుట్ తెరవడం రద్దయింది.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF భర్తీని నిర్ధారిస్తుండగా ప్రాజెక్ట్ మారింది. మళ్లీ తెరవండి.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	సవరణ ప్రతి EPUB అయి ఉండాలి. ప్రస్తుత సెషన్ మారలేదు.
+ShellText.RevisionIsANewEpub	సవరణ ప్రతి {0} నుండి రూపొందించిన కొత్త EPUB. ఫైల్ మాత్రం మారదు.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	మరో ప్రాజెక్ట్‌ను తెరిచే ముందు ఫైల్ రాయడం పూర్తయ్యే వరకు వేచి ఉండండి.
 ShellText.CloseProject	ప్రాజెక్ట్‌ను మూసివేయి
 ShellText.DocumentViewPreferences	పత్ర వీక్షణ ప్రాధాన్యతలు…

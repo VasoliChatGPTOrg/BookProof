@@ -27,6 +27,9 @@ public sealed partial class Book
     public string? SourcePath { get; private init; }
     public bool IsEpub { get; init; }
 
+    /// <summary>Whether the book is a text without markup. Its one document is derived from it, and the text itself is what a project keeps (#736).</summary>
+    internal bool IsPlainText => !IsEpub && EpubFormat.IsPlainText( Path.GetExtension( Name ).ToLowerInvariant() );
+
     public ImmutableArray<byte> OriginalContent { get; private init; } = [];
     public ResourceMap Resources { get; private init; } = new();
 

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB 正文篇必以 XHT
 BookModelErrors.AnXMLTagIsIncomplete	有 XML 標記未全。
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	所擇字位，宜在所選底文行之內。
 BookModelErrors.ChooseALineWithinTheCurrentSource	所擇之行，宜在今底文之內。
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	擇 EPUB、HTML 或 XHTML 檔。
+BookModelErrors.ChooseABookOrTextFile	擇 EPUB、TXT、HTML 或 XHTML 檔。
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	為已審之副本擇一 .epub 去處。
 BookModelErrors.CssSyntaxRule	CSS 文法
 BookModelErrors.DocumentExceedsThe64MiBLimit	此篇逾 64 MiB 之限。
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	縮放 {0} · {1}
 ShellText.SelectSourceToZoom	選一書或 PDF 以縮放之。
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	開檔已罷，以所開者已改，或有檔方書也。
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	方問易 PDF 與否，校事已改。宜再開。
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	校本必為 EPUB。今所開者未改。
+ShellText.RevisionIsANewEpub	校本者，新造之 EPUB 也，出於 {0}。其檔不改。
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	待檔書畢，而後開他校事。
 ShellText.CloseProject	閉校事
 ShellText.DocumentViewPreferences	篇觀所好…

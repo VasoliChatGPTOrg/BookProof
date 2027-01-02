@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB-ի բովանդակ
 BookModelErrors.AnXMLTagIsIncomplete	XML թեգը թերի է։
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Ընտրեք սյունակ սկզբնական կոդի ընտրված տողի սահմաններում։
 BookModelErrors.ChooseALineWithinTheCurrentSource	Ընտրեք տող ընթացիկ սկզբնական կոդի սահմաններում։
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Ընտրեք EPUB, HTML կամ XHTML ֆայլ։
+BookModelErrors.ChooseABookOrTextFile	Ընտրեք EPUB, TXT, HTML կամ XHTML ֆայլ։
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Վերանայված պատճենի համար ընտրեք .epub ֆայլ։
 BookModelErrors.CssSyntaxRule	CSS շարահյուսություն
 BookModelErrors.DocumentExceedsThe64MiBLimit	Փաստաթուղթը գերազանցում է 64 ՄիԲ սահմանաչափը։
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} · մասշտաբ՝ {1}
 ShellText.SelectSourceToZoom	Մասշտաբը փոխելու համար ընտրեք գիրք կամ PDF։
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Մուտքային ֆայլի բացումը չեղարկվեց, քանի որ ընթացիկ աշխատաշրջանը փոխվել է կամ սկսվել է ֆայլի գրում։
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF-ի փոխարինումը հաստատելիս նախագիծը փոխվել է։ Կրկին բացեք։
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Խմբագրությունը պետք է լինի EPUB։ Ընթացիկ աշխատաշրջանը չի փոփոխվել։
+ShellText.RevisionIsANewEpub	Խմբագրությունը նոր EPUB է՝ ստեղծված {0} ֆայլից։ Ֆայլն ինքը մնում է անփոփոխ։
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Մեկ այլ նախագիծ բացելուց առաջ սպասեք ֆայլի գրման ավարտին։
 ShellText.CloseProject	Փակել նախագիծը
 ShellText.DocumentViewPreferences	Փաստաթղթի տեսքի նախապատվություններ…

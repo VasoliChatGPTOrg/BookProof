@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB کی مواد وا�
 BookModelErrors.AnXMLTagIsIncomplete	ایک XML ٹیگ نامکمل ہے۔
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	منتخب سورس سطر کے اندر کا کالم چنیں۔
 BookModelErrors.ChooseALineWithinTheCurrentSource	موجودہ سورس کے اندر کی سطر چنیں۔
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB، HTML یا XHTML فائل چنیں۔
+BookModelErrors.ChooseABookOrTextFile	EPUB، TXT، HTML یا XHTML فائل چنیں۔
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	جائزہ شدہ کاپی کے لیے .epub منزل چنیں۔
 BookModelErrors.CssSyntaxRule	CSS نحو
 BookModelErrors.DocumentExceedsThe64MiBLimit	دستاویز 64 MiB کی حد سے بڑی ہے۔
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	⁨{0}⁩ زوم · ⁨{1}⁩
 ShellText.SelectSourceToZoom	زوم کرنے کے لیے کتاب یا PDF منتخب کریں۔
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ان پٹ کھولنا منسوخ ہوا کیونکہ موجودہ سیشن بدل گیا یا فائل لکھنا شروع ہو گیا۔
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF تبدیل کرنے کی تصدیق کے دوران پروجیکٹ بدل گیا۔ دوبارہ کھولیں۔
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	نظرثانی شدہ متن EPUB ہونا چاہیے۔ موجودہ سیشن نہیں بدلا گیا۔
+ShellText.RevisionIsANewEpub	نظرثانی شدہ متن ⁨{0}⁩ سے بنایا گیا نیا EPUB ہے۔ فائل خود تبدیل نہیں ہوتی۔
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	دوسرا پروجیکٹ کھولنے سے پہلے فائل لکھے جانے کا عمل مکمل ہونے دیں۔
 ShellText.CloseProject	پروجیکٹ بند کریں
 ShellText.DocumentViewPreferences	دستاویز کے منظر کی ترجیحات…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB-kontenajo-dokumento
 BookModelErrors.AnXMLTagIsIncomplete	XML-balizo esas nekompleta.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Elektez kolumno interne dil selektita fonto-lineo.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Elektez lineo interne dil nuna fonto.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Elektez arkivo EPUB, HTML o XHTML.
+BookModelErrors.ChooseABookOrTextFile	Elektez arkivo EPUB, TXT, HTML o XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Elektez destineyo .epub por la examenita kopio.
 BookModelErrors.CssSyntaxRule	CSS-sintaxo
 BookModelErrors.DocumentExceedsThe64MiBLimit	La dokumento ecedas la limito di 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoomo {0} · {1}
 ShellText.SelectSourceToZoom	Selektez libro o PDF por zoomar.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	La aperto nuligesis, pro ke la nuna seciono di laboro chanjesis od arkivo-skribo komencis.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	La projeto chanjesis dum la konfirmo dil PDF-remplaso. Itere apertez.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	La revizuro devas esar EPUB. La nuna seciono di laboro ne chanjesis.
+ShellText.RevisionIsANewEpub	La revizuro esas nova EPUB facita ek {0}. La arkivo ipsa restas sen chanjo.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Vartez til la fino dil arkivo-skribo ante apertar altra projeto.
 ShellText.CloseProject	Klozar projeto
 ShellText.DocumentViewPreferences	Preferaji di dokumento-vidajo…

@@ -13,6 +13,7 @@ public sealed class BookSnapshot
     private readonly string _main;
     private readonly string? _sourcePath;
     private readonly bool _epub;
+    private readonly bool _plainText;
     private readonly ImmutableArray<byte> _original;
     private readonly ImmutableDictionary<string, ImmutableArray<byte>> _resources;
     private readonly string[] _warnings;
@@ -65,6 +66,7 @@ public sealed class BookSnapshot
         Name = book.Name;
         _sourcePath = book.SourcePath;
         _epub = book.IsEpub;
+        _plainText = book.IsPlainText;
         _original = book.OriginalContent;
         _main = book.IsEpub ? "" : book.Documents[ 0 ].Path;
         ReadingOrder = [ .. book.Documents.Select( document => document.Path ) ];
@@ -82,6 +84,7 @@ public sealed class BookSnapshot
         Name = captured.Name;
         _sourcePath = captured._sourcePath;
         _epub = captured._epub;
+        _plainText = captured._plainText;
         _original = captured._original;
         _main = captured._main;
         ReadingOrder = readingOrder ?? captured.ReadingOrder;
@@ -114,7 +117,7 @@ public sealed class BookSnapshot
     {
         ct.ThrowIfCancellationRequested();
         if ( !_epub )
-            return [ .. _resources[ _main ] ];
+            return [ .. _plainText ? _original : _resources[ _main ] ];
         await using var memory = new MemoryStream();
         await using ( var archive = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
         {

@@ -243,6 +243,7 @@ public static class XmlNamespaces
     public const string Svg = "http://www.w3.org/2000/svg";
     public const string MathMl = "http://www.w3.org/1998/Math/MathML";
     public const string Package = "http://www.idpf.org/2007/opf";
+    public const string Container = "urn:oasis:names:tc:opendocument:xmlns:container";
     public const string Ncx = "http://www.daisy.org/z3986/2005/ncx/";
     public const string Xlink = "http://www.w3.org/1999/xlink";
     public const string ExsltRegularExpressions = "http://exslt.org/regular-expressions";

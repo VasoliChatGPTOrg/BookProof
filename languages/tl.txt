@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Dapat may html root sa X
 BookModelErrors.AnXMLTagIsIncomplete	May XML tag na hindi kumpleto.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Pumili ng column na nasa loob ng napiling linya ng source.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Pumili ng linyang nasa loob ng kasalukuyang source.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Pumili ng EPUB, HTML o XHTML na file.
+BookModelErrors.ChooseABookOrTextFile	Pumili ng EPUB, TXT, HTML o XHTML na file.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Pumili ng .epub na destinasyon para sa nasuring kopya.
 BookModelErrors.CssSyntaxRule	Syntax ng CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Lampas sa limitasyong 64 MiB ang dokumento.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoom ng {0} · {1}
 ShellText.SelectSourceToZoom	Pumili ng aklat o PDF na izu-zoom.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Nakansela ang pagbukas ng input dahil nagbago ang kasalukuyang session o nagsimula ang pagsulat ng file.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Nagbago ang proyekto habang kinukumpirma ang pagpapalit ng PDF. Buksan muli.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Dapat EPUB ang rebisyon. Hindi binago ang kasalukuyang session.
+ShellText.RevisionIsANewEpub	Ang rebisyon ay isang bagong EPUB na ginawa mula sa {0}. Hindi nagbabago ang mismong file.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Hintayin ang pagsulat ng file bago magbukas ng ibang proyekto.
 ShellText.CloseProject	Isara ang proyekto
 ShellText.DocumentViewPreferences	Mga kagustuhan sa view ng dokumento…

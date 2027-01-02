@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	ܙܕܩ ܕܢܗܘܐ ܠܫܛ
 BookModelErrors.AnXMLTagIsIncomplete	ܬܓܐ XML ܚܕ ܠܐ ܫܠܡ.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	ܓܒܝ ܥܡܘܕܐ ܒܓܘ ܣܪܛܐ ܕܡܒܘܥܐ ܕܐܬܓܒܝ.
 BookModelErrors.ChooseALineWithinTheCurrentSource	ܓܒܝ ܣܪܛܐ ܒܓܘ ܡܒܘܥܐ ܗܫܝܐ.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	ܓܒܝ ܛܘܡܣܐ EPUB، HTML ܐܘ XHTML.
+BookModelErrors.ChooseABookOrTextFile	ܓܒܝ ܛܘܡܣܐ EPUB، TXT، HTML ܐܘ XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	ܓܒܝ ܣܟܐ .epub ܠܨܚܚܐ ܕܐܬܒܩܝ.
 BookModelErrors.CssSyntaxRule	ܪܘܟܒܐ CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	ܫܛܪܐ ܥܒܪ ܬܚܘܡܐ ܕ-64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	ܝܘܪܒܐ ⁨{0}⁩ · ⁨{1}⁩
 ShellText.SelectSourceToZoom	ܓܒܝ ܟܬܒܐ ܐܘ PDF ܕܬܫܚܠܦ ܝܘܪܒܗ.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ܦܬܚܐ ܐܬܒܛܠ، ܡܛܠ ܕܡܘܬܒܐ ܕܗܫܐ ܐܫܬܚܠܦ ܐܘ ܫܪܝ ܛܘܡܣܐ ܠܡܬܟܬܒܘ.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	ܦܘܠܚܢܐ ܐܫܬܚܠܦ ܟܕ ܡܫܬܪܪ ܗܘܐ ܚܘܠܦܐ ܕ-PDF. ܦܬܚ ܡܢ ܕܪܝܫ.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	ܙܕܩ ܕܨܚܚܐ ܡܬܪܨܐ ܢܗܘܐ EPUB. ܡܘܬܒܐ ܕܗܫܐ ܠܐ ܐܫܬܚܠܦ.
+ShellText.RevisionIsANewEpub	ܨܚܚܐ ܡܬܪܨܐ ܐܝܬܘܗܝ EPUB ܚܕܬܐ ܕܐܬܥܒܕ ܡܢ ⁨{0}⁩. ܛܘܡܣܐ ܩܢܘܡܗ ܠܐ ܡܫܬܚܠܦ.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ܩܘܐ ܥܕܡܐ ܕܡܬܟܬܒ ܛܘܡܣܐ ܩܕܡ ܕܬܦܬܚ ܦܘܠܚܢܐ ܐܚܪܢܐ.
 ShellText.CloseProject	ܐܚܘܕ ܦܘܠܚܢܐ
 ShellText.DocumentViewPreferences	ܨܒܝ̈ܢܐ ܕܚܙܬܐ ܕܫܛܪܐ…

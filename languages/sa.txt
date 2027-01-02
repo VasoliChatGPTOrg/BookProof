@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB-ग्रन्थ�
 BookModelErrors.AnXMLTagIsIncomplete	कश्चित् XML-सूचकम् अपूर्णम्।
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	चितायाम् आकरपङ्क्तौ विद्यमानः स्तम्भः चीयताम्।
 BookModelErrors.ChooseALineWithinTheCurrentSource	वर्तमाने आकरे विद्यमाना पङ्क्तिः चीयताम्।
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB-सञ्चिका, HTML-सञ्चिका, XHTML-सञ्चिका वा चीयताम्।
+BookModelErrors.ChooseABookOrTextFile	EPUB-सञ्चिका, TXT-सञ्चिका, HTML-सञ्चिका, XHTML-सञ्चिका वा चीयताम्।
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	समीक्षितप्रतिलिपये .epub इति गन्तव्यं चीयताम्।
 BookModelErrors.CssSyntaxRule	CSS-वाक्यरचना
 BookModelErrors.DocumentExceedsThe64MiBLimit	प्रलेखः 64 MiB इति सीमाम् अतिक्रामति।
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	आवर्धनम्: {0} · {1}
 ShellText.SelectSourceToZoom	आवर्धनाय ग्रन्थः PDF-ग्रन्थः वा चीयताम्।
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	वर्तमानसत्रस्य परिवर्तनात् सञ्चिकालेखनस्य आरम्भात् वा उद्घाटनं निवर्तितम्।
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF-प्रतिस्थापनस्य प्रमाणीकरणकाले प्रकल्पः परिवर्तितः। पुनः उद्घाट्यताम्।
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	शोधितपाठेन EPUB-ग्रन्थेन भाव्यम्। वर्तमानं सत्रं न परिवर्तितम्।
+ShellText.RevisionIsANewEpub	शोधितपाठः {0} इत्यतः निर्मितः नूतनः EPUB-ग्रन्थः। सञ्चिका स्वयं न परिवर्तते।
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	अन्यस्य प्रकल्पस्य उद्घाटनात् पूर्वं सञ्चिकालेखनस्य समाप्तिः प्रतीक्ष्यताम्।
 ShellText.CloseProject	प्रकल्पः पिधीयताम्
 ShellText.DocumentViewPreferences	प्रलेखदृश्यस्य अभिरुचयः…

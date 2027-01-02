@@ -19,8 +19,8 @@
   <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
     <value>Изаберите ред унутар тренутног извора.</value>
   </data>
-  <data name="ChooseAnEPUBHTMLOrXHTMLFile" xml:space="preserve">
-    <value>Изаберите EPUB, HTML или XHTML датотеку.</value>
+  <data name="ChooseABookOrTextFile" xml:space="preserve">
+    <value>Изаберите EPUB, TXT, HTML или XHTML датотеку.</value>
   </data>
   <data name="ChooseAnEpubDestinationForTheReviewedCopy" xml:space="preserve">
     <value>Изаберите .epub одредиште за прегледану копију.</value>

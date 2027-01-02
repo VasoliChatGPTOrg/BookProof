@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB-pāṭhalekhassa XH
 BookModelErrors.AnXMLTagIsIncomplete	Ekaṃ XML-lañchanaṃ aparipuṇṇaṃ.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Uccinitāya pabhavapantiyā anto thambhaṃ uccina.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Vattamānassa pabhavassa anto pantiṃ uccina.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB-, HTML- vā XHTML-paṇṇaṃ uccina.
+BookModelErrors.ChooseABookOrTextFile	EPUB-, TXT-, HTML- vā XHTML-paṇṇaṃ uccina.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Upaparikkhitāya paṭilipiyā .epub-lakkhaṃ uccina.
 BookModelErrors.CssSyntaxRule	CSS-likhanavidhi
 BookModelErrors.DocumentExceedsThe64MiBLimit	Lekho 64 MiB iti pamāṇaṃ atikkamati.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Vaḍḍhanaṃ: {0} · {1}
 ShellText.SelectSourceToZoom	Vaḍḍhetuṃ potthakaṃ vā PDF-paṇṇaṃ vā uccina.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Vattamānā nisajjā parivattā, paṇṇalekhanaṃ vā āraddhaṃ, tasmā vivaraṇaṃ nisedhitaṃ.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF-ādese thirīkariyamāne kammanto parivatto. Puna vivara.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Sodhitaṃ EPUB-paṇṇaṃ hotu. Vattamānā nisajjā na parivattitā.
+ShellText.RevisionIsANewEpub	Sodhitaṃ {0} iti paṇṇato kataṃ navaṃ EPUB-paṇṇaṃ. Taṃ paṇṇaṃ sayaṃ na parivattati.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Aññaṃ kammantaṃ vivarituṃ yāva paṇṇalekhanaṃ niṭṭhāti, tāva āgamehi.
 ShellText.CloseProject	Kammantaṃ pidaha
 ShellText.DocumentViewPreferences	Lekhadassanassa ruciyo…

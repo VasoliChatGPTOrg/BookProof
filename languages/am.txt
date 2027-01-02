@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	የEPUB የይዘት ሰ
 BookModelErrors.AnXMLTagIsIncomplete	አንድ የXML ታግ አልተሟላም።
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	በተመረጠው የምንጭ መስመር ውስጥ ያለ ዓምድ ይምረጡ።
 BookModelErrors.ChooseALineWithinTheCurrentSource	በአሁኑ ምንጭ ውስጥ ያለ መስመር ይምረጡ።
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	የEPUB፣ HTML ወይም XHTML ፋይል ይምረጡ።
+BookModelErrors.ChooseABookOrTextFile	የEPUB፣ TXT፣ HTML ወይም XHTML ፋይል ይምረጡ።
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	ለተገመገመው ቅጂ የ.epub መድረሻ ይምረጡ።
 BookModelErrors.CssSyntaxRule	የCSS አገባብ
 BookModelErrors.DocumentExceedsThe64MiBLimit	ሰነዱ ከ64 MiB ገደቡ ይበልጣል።
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	የ{0} ማጉላት · {1}
 ShellText.SelectSourceToZoom	ለማጉላት መጽሐፍ ወይም PDF ይምረጡ።
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	የአሁኑ ክፍለ ጊዜ ስለተለወጠ ወይም የፋይል መጻፍ ስለጀመረ የግብዓት ፋይሉን መክፈት ተሰርዟል።
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	የPDF መተካት በመረጋገጥ ላይ እያለ ፕሮጀክቱ ተለውጧል። እንደገና ይክፈቱ።
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	ክለሳው EPUB መሆን አለበት። የአሁኑ ክፍለ ጊዜ አልተለወጠም።
+ShellText.RevisionIsANewEpub	ክለሳው ከ{0} የተሠራ አዲስ EPUB ነው። ፋይሉ ራሱ ሳይለወጥ ይቆያል።
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ሌላ ፕሮጀክት ከመክፈትዎ በፊት የፋይሉ መጻፍ እስኪያልቅ ይጠብቁ።
 ShellText.CloseProject	ፕሮጀክት ዝጋ
 ShellText.DocumentViewPreferences	የሰነድ እይታ ምርጫዎች…

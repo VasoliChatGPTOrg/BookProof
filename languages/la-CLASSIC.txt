@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Documentum scripti EPUB 
 BookModelErrors.AnXMLTagIsIncomplete	Tessera XML imperfecta est.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Delige columnam intra versum fontis electum.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Delige versum intra fontem praesentem.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Delige fasciculum EPUB, HTML aut XHTML.
+BookModelErrors.ChooseABookOrTextFile	Delige fasciculum EPUB, TXT, HTML aut XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Delige locum .epub, in quo exemplum iudicatum servetur.
 BookModelErrors.CssSyntaxRule	Compositio CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Documentum modum 64 MiB excedit.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Amplitudo {0} · {1}
 ShellText.SelectSourceToZoom	Elige librum aut PDF, cuius amplitudinem mutes.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Res aperiri desita est, quia opus apertum mutatum est aut fasciculus scribi coeptus est.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Dum de PDF substituendo rogaris, inceptum mutatum est. Aperi iterum.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Recognitio EPUB esse debet. Opus apertum mutatum non est.
+ShellText.RevisionIsANewEpub	Recognitio novus EPUB est ex {0} factus. Ipse fasciculus non mutatur.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Exspecta, dum fasciculus scribatur, priusquam aliud inceptum aperias.
 ShellText.CloseProject	Claude inceptum
 ShellText.DocumentViewPreferences	Optata aspectus documenti…

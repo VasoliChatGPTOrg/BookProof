@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Dokumen konten EPUB kudu
 BookModelErrors.AnXMLTagIsIncomplete	Ana tag XML sing ora jangkep.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Pilih kolom ing njero baris sumber sing dipilih.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Pilih baris ing njero sumber saiki.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Pilih file EPUB, HTML utawa XHTML.
+BookModelErrors.ChooseABookOrTextFile	Pilih file EPUB, TXT, HTML utawa XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Pilih tujuan .epub kanggo salinan sing wis ditinjau.
 BookModelErrors.CssSyntaxRule	Sintaksis CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	Dokumen ngluwihi wates 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoom {0} · {1}
 ShellText.SelectSourceToZoom	Pilih buku utawa PDF kanggo zoom.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Mbukak input dibatalake amarga sesi saiki owah utawa panulisan file diwiwiti.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Proyek owah nalika ngonfirmasi pangganti PDF. Bukak maneh.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Revisi kudu EPUB. Sesi saiki ora owah.
+ShellText.RevisionIsANewEpub	Revisi iku EPUB anyar sing digawe saka {0}. File iku dhewe ora owah.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Entenana panulisan file sadurunge mbukak proyek liya.
 ShellText.CloseProject	Tutup proyek
 ShellText.DocumentViewPreferences	Preferensi tampilan dokumen…

@@ -18,8 +18,8 @@
   <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
     <value>Choose a line within the current source.</value>
   </data>
-  <data name="ChooseAnEPUBHTMLOrXHTMLFile" xml:space="preserve">
-    <value>Choose an EPUB, HTML or XHTML file.</value>
+  <data name="ChooseABookOrTextFile" xml:space="preserve">
+    <value>Choose an EPUB, TXT, HTML or XHTML file.</value>
   </data>
   <data name="ChooseAnEpubDestinationForTheReviewedCopy" xml:space="preserve">
     <value>Choose an .epub destination for the reviewed copy.</value>

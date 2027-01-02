@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	ϣϣⲉ ⲉⲧⲣⲉ ⲟ
 BookModelErrors.AnXMLTagIsIncomplete	ⲟⲩⲛ ⲟⲩⲥⲫⲣⲁⲅⲓⲥ ⲛ-XML ⲉⲛⲥϫⲏⲕ ⲁⲛ ⲉⲃⲟⲗ.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	ⲥⲱⲧⲡ ⲛⲟⲩⲥⲧⲩⲗⲗⲟⲥ ϩⲙ ⲡⲉⲥⲧⲓⲭⲟⲥ ⲉⲧⲥⲟⲧⲡ ⲛⲧⲡⲏⲅⲏ.
 BookModelErrors.ChooseALineWithinTheCurrentSource	ⲥⲱⲧⲡ ⲛⲟⲩⲥⲧⲓⲭⲟⲥ ϩⲛ ⲧⲡⲏⲅⲏ ⲛⲧⲉⲛⲟⲩ.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	ⲥⲱⲧⲡ ⲛⲟⲩⲧⲟⲙⲟⲥ ⲛ-EPUB, HTML ⲏ XHTML.
+BookModelErrors.ChooseABookOrTextFile	ⲥⲱⲧⲡ ⲛⲟⲩⲧⲟⲙⲟⲥ ⲛ-EPUB, TXT, HTML ⲏ XHTML.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	ⲥⲱⲧⲡ ⲛⲟⲩⲙⲁ ⲛⲃⲱⲕ ⲛ-.epub ⲙⲡⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ ⲉⲛⲧⲁⲩⲙⲟϣⲧϥ.
 BookModelErrors.CssSyntaxRule	ⲥⲩⲛⲧⲁⲝⲓⲥ ⲛ-CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	ⲡⲉⲅⲅⲣⲁⲫⲟⲛ ⲟⲩⲟⲧⲃ ⲉⲡⲧⲟϣ ⲉⲧⲉ 64 MiB ⲡⲉ.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	ⲁⲓⲁⲓ: {0} · {1}
 ShellText.SelectSourceToZoom	ⲥⲱⲧⲡ ⲛⲟⲩϫⲱⲱⲙⲉ ⲏ ⲟⲩ-PDF ⲉⲧⲣⲉϥⲁⲓⲁⲓ.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	ⲁⲩⲟⲩⲱⲥϥ ⲙⲡⲟⲩⲱⲛ, ϫⲉ ⲁ ⲧϭⲓⲛϩⲙⲟⲟⲥ ⲛⲧⲉⲛⲟⲩ ϣⲓⲃⲉ ⲏ ⲁⲩⲁⲣⲭⲉⲓ ⲛⲥϩⲁⲓ ⲛⲟⲩⲧⲟⲙⲟⲥ.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	ⲁ ⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ ϣⲓⲃⲉ ⲉⲕⲧⲁϫⲣⲟ ⲛⲧϣⲉⲃⲓⲱ ⲙⲡ-PDF. ⲟⲩⲱⲛ ⲛⲕⲉⲥⲟⲡ.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	ϣϣⲉ ⲉⲧⲣⲉ ⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ϣⲱⲡⲉ ⲛⲟⲩ-EPUB. ⲙⲡⲉ ⲧϭⲓⲛϩⲙⲟⲟⲥ ⲛⲧⲉⲛⲟⲩ ϣⲓⲃⲉ.
+ShellText.RevisionIsANewEpub	ⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲟⲩ-EPUB ⲛⲃⲣⲣⲉ ⲧⲉ ⲉⲁⲩⲧⲁⲙⲓⲟⲥ ⲉⲃⲟⲗ ϩⲛ {0}. ⲡⲧⲟⲙⲟⲥ ϩⲱⲱϥ ⲛϥⲛⲁϣⲓⲃⲉ ⲁⲛ.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ϭⲱ ϣⲁⲛⲧⲟⲩⲟⲩⲱ ⲉⲩⲥϩⲁⲓ ⲙⲡⲧⲟⲙⲟⲥ, ϩⲁⲑⲏ ⲙⲡⲁⲧⲕⲟⲩⲱⲛ ⲛⲕⲉⲡⲣⲟⲑⲉⲥⲓⲥ.
 ShellText.CloseProject	ϣⲧⲁⲙ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ
 ShellText.DocumentViewPreferences	ⲛⲉⲧⲉϩⲛⲁⲕ ⲛⲧϭⲓⲛⲛⲁⲩ ⲉⲡⲉⲅⲅⲣⲁⲫⲟⲛ…

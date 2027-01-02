@@ -7,6 +7,34 @@ namespace Vipl.BookProof.Projects.Tests;
 
 public sealed partial class ProjectSuite
 {
+    // #736 ("preserve their bytes"): the project keeps the text of a reference as its file holds it, with its byte order mark and its line ends.
+    [ Fact( DisplayName = "A plain text reference survives two saves of its project byte for byte and stays read-only" ) ]
+    public async Task PlainTextReference()
+    {
+        var token = TestContext.Current.CancellationToken;
+        byte[] text = [ .. "\uFEFFПрви ред\r\nдруги\r\n\r\n<Трећи>\r\n"u8 ];
+        var project = new ReviewProject
+        {
+            Before = await Book.LoadBytesAsync( "scan.txt", text, ct: token ),
+            After = await ChapterBook( ( "after.xhtml", "<p>Први ред</p>" ) )
+        };
+        await WithTemporaryProjectAsync( async path =>
+        {
+            for ( var save = 0; save < 2; save ++ )
+            {
+                await project.SaveAsync( path, token );
+                project = await ReviewProject.LoadAsync( path, token );
+            }
+
+            Assert.Equal( "scan.txt", project.Before!.Name );
+            Assert.Equal( text, await project.Before.ExportBytesAsync( token ) );
+            var session = new EditingSession( project );
+            var reference = session.Open( BookSide.Original, project.Before.Documents[ 0 ].Path );
+            Assert.True( reference.ReadOnly );
+            Assert.Contains( "<p>&lt;Трећи&gt;</p>", reference.Draft, StringComparison.Ordinal );
+        } );
+    }
+
     // #743. A missing reference is recoverable only with an intact revision. Save a copy before the damaged input can be replaced.
     [ Theory( DisplayName = "A missing original or scan can be reattached without overwriting the damaged project" ) ]
     [ InlineData( "before.bin" ) ]
@@ -700,7 +728,8 @@ public sealed partial class ProjectSuite
 
     // Introduced by commit 7000b5e6 ("Keep file format and markup syntax vocabulary in Core/Markup"); no issue is
     // recorded for it. It protects the rule in AGENTS.md that one owner in Core/Markup supplies media types, text
-    // resources and CSS references.
+    // resources and CSS references. Until #736 a .txt file stood for a format that is not read; that ticket asks for two UTF-8 texts as sources
+    // (BookSuite.PlainTextParagraphs), so another format without support stands here now.
     [ Fact( DisplayName = "Format vocabulary infers media types text resources XML markers and CSS references from one owner" ) ]
     public async Task VocabularyRoundTrip()
     {
@@ -719,7 +748,7 @@ public sealed partial class ProjectSuite
         book.Documents[ 0 ].Edit( dom => dom.Body!.SetAttribute( MarkupAttributes.Lang, "sr-Latn" ) );
         Assert.True( book.Documents[ 0 ].Serialize().StartsWith( "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n", StringComparison.Ordinal ), "Edited markup lost its UTF-8 XML declaration" );
         Assert.Single( ( await Html( "<p>Legacy</p>", name: "legacy.htm" ) ).Documents );
-        await Assert.ThrowsAnyAsync<InvalidDataException>( () => Html( "<p>Plain</p>", name: "notes.txt" ) );
+        await Assert.ThrowsAnyAsync<InvalidDataException>( () => Html( "<p>Plain</p>", name: "notes.rtf" ) );
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><!-- <p id='x'> --><![CDATA[<p id='x'>]]><?note <p id='x'> ?><p id='x'>Text</p></body></html>";
         var target = SourceNavigation.FindId( source, "x", ct: TestContext.Current.CancellationToken );
         Assert.True( target == new SourceSpan( source.LastIndexOf( "<p id='x'>", StringComparison.Ordinal ), "<p id='x'>".Length ), "Comment, CDATA or processing instruction markers hid the element: " + target );

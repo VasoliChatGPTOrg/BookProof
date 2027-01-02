@@ -75,8 +75,9 @@ override `Studio.Layout.*` resources without changing constructors. Constraints 
 control metrics update through DynamicResource; actual user/saved window sizes take
 priority. Light/Dark appearance remains independent of those dimensions.
 
-The editor opens EPUB files. Compare accepts a reference EPUB or HTML/XHTML
-and an optional scanned PDF. The bundled demo opens a synthetic EPUB with
+The editor opens EPUB files. Compare accepts a reference EPUB, HTML/XHTML or
+UTF-8 text and an optional scanned PDF. A text or an HTML file that is opened as
+the revision becomes a new EPUB; the file itself stays unchanged. The bundled demo opens a synthetic EPUB with
 references available on Compare. `--mockup compare|edit|split|code|pdf` is a
 visual development fixture using the same shell, without book actions.
 

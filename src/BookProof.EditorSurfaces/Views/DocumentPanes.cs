@@ -74,10 +74,7 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
     public Control LivePane( BookSide side )
     {
         var book = Session.BookFor( side );
-        // A pane is named by its role in the comparison, never by where it stands.
-        var title = State.Mode == WorkMode.Edit ? DocumentSurfacesText.CurrentEpubTitle
-            : side == BookSide.Revision ? DocumentSurfacesText.CurrentEpubSourceHeader
-            : book?.IsEpub != false ? DocumentSurfacesText.OriginalEpubSourceHeader : DocumentSurfacesText.OriginalOcrSourceHeader;
+        var title = State.Mode == WorkMode.Edit ? DocumentSurfacesText.CurrentEpubTitle : SourceTitle( side, book );
         if ( book is not null )
             return Views.Render( side, () => BuildBookPane( side, title ) );
         var original = side == BookSide.Original;
@@ -87,6 +84,12 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
             ControlsText.Format( DocumentSurfacesText.NoLoaded, source ),
             host.Command( original ? "open-original" : "open-revision", ControlsText.Format( DocumentSurfacesText.Open, source ), "document" ) );
     }
+
+    /// <summary>A source is named by its role in the comparison, never by where its pane stands.</summary>
+    public static string SourceTitle( BookSide side, Book? book ) =>
+        side == BookSide.Revision ? DocumentSurfacesText.CurrentEpubSourceHeader
+        : book?.IsEpub != false ? DocumentSurfacesText.OriginalEpubSourceHeader
+        : DocumentSurfacesText.OriginalOcrSourceHeader;
 
     private Control BuildBookPane( BookSide side, string title )
     {

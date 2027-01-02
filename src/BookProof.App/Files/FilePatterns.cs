@@ -74,7 +74,8 @@ internal static class FilePatterns
 
     internal const string ReviewReportFileName = "BookProof-comparison-review" + ComparisonReviewReports.FileExtension;
 
-    internal static string[] OriginalBook { get; } = [ Epub, Pattern( EpubFormat.HtmlExtension ), Pattern( EpubFormat.XhtmlExtension ) ];
+    /// <summary>What either side of a comparison is read from (#736).</summary>
+    internal static string[] BookOrText { get; } = [ Epub, Pattern( EpubFormat.HtmlExtension ), Pattern( EpubFormat.XhtmlExtension ), Pattern( EpubFormat.TextExtension ) ];
 
     internal static string ProjectFileName( ReviewProject project ) =>
         Path.GetFileNameWithoutExtension( project.After?.Name ?? project.Before?.Name ?? DefaultProjectName )

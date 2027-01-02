@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	lo cukta selci'a pe la'o
 BookModelErrors.AnXMLTagIsIncomplete	pa tcita pe la'o gy. XML .gy. na mulno
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	ko cuxna lo kamju poi nenri lo se cuxna krasi linji
 BookModelErrors.ChooseALineWithinTheCurrentSource	ko cuxna lo linji poi nenri lo cabna krasi
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	ko cuxna lo datnyvei pe la'o gy. EPUB .gy. .a la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
+BookModelErrors.ChooseABookOrTextFile	ko cuxna lo datnyvei pe la'o gy. EPUB .gy. .a la'o gy. TXT .gy. .a la'o gy. HTML .gy. .a la'o gy. XHTML .gy.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	ko cuxna lo te barbei pe la'o gy. .epub .gy. tezu'e tu'a lo se pajni fukpi
 BookModelErrors.CssSyntaxRule	gerna CSS
 BookModelErrors.DocumentExceedsThe64MiBLimit	lo selci'a cu zmadu lo jimte no'u la'o gy. 64 MiB .gy.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} jvinu nilbra · {1}
 ShellText.SelectSourceToZoom	ko cuxna lo cukta .a la'o gy. PDF .gy. tezu'e lo nu galfi lo jvinu nilbra
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	pu rivbi lo nu kargau ki'u lo nu lo cabna gunka cu cenba .a lo nu cfari lo nu ciska lo datnyvei
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	lo selgu'a pu cenba ca lo nu birti lo nu basygau fi la'o gy. PDF .gy. .i ko krefu kargau
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	.ei lo gafcku cu me la'o gy. EPUB .gy. .i lo cabna gunka pu na cenba
+ShellText.RevisionIsANewEpub	lo gafcku cu me la'o gy. EPUB .gy. gi'e cnino gi'e se zbasu fi la'o gy. {0} .gy. .i lo datnyvei ku sevzi na cenba
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ko denpa lo nu ciska lo datnyvei pu lo nu kargau lo drata selgu'a
 ShellText.CloseProject	ga'orgau lo selgu'a
 ShellText.DocumentViewPreferences	lo se zmanei pe lo selci'a jvinu…

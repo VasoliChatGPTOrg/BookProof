@@ -30,7 +30,7 @@ public static partial class SerbianCyrillicCatalog
 
     /// <summary>Acronyms and abbreviations in capitals; mixed-case ones such as MiB and XPath need no entry.</summary>
     private const string KeptAcronyms = "AD ANSI API ASCII BCP CGSB CSL CRC CSS DOM DPI DTD EPUB GB GIF GNOME HH HTML ID INF ISBN ISO JIS JPEG JSON MB META MM NCX NET NFC NFD "
-        + "OCR OPF OS PDF PNG RIS RRGGBB SIS SVG TOC UA URI URL UTC UTF WOFF XHTML XML XMP ZIP";
+        + "OCR OPF OS PDF PNG RIS RRGGBB SIS SVG TOC TXT UA URI URL UTC UTF WOFF XHTML XML XMP ZIP";
 
     /// <summary>Paper sizes as their standards write them: ARCH A, CAN P4, DL, RA3 and SRA3.</summary>
     private const string KeptPaperSizes = "ARCH CAN DL RA SRA";

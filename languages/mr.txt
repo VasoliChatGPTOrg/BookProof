@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB आशय दस्
 BookModelErrors.AnXMLTagIsIncomplete	एक XML टॅग अपूर्ण आहे.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	निवडलेल्या स्रोत ओळीतील स्तंभ निवडा.
 BookModelErrors.ChooseALineWithinTheCurrentSource	सध्याच्या स्रोतातील ओळ निवडा.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB, HTML किंवा XHTML फाइल निवडा.
+BookModelErrors.ChooseABookOrTextFile	EPUB, TXT, HTML किंवा XHTML फाइल निवडा.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	पुनरावलोकन केलेल्या नकलेसाठी .epub गंतव्य निवडा.
 BookModelErrors.CssSyntaxRule	CSS सिंटॅक्स
 BookModelErrors.DocumentExceedsThe64MiBLimit	दस्तऐवज 64 MiB मर्यादेपेक्षा मोठा आहे.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	{0} झूम · {1}
 ShellText.SelectSourceToZoom	झूम करण्यासाठी पुस्तक किंवा PDF निवडा.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	सध्याचे सत्र बदलल्यामुळे किंवा फाइल लिहिणे सुरू झाल्यामुळे इनपुट उघडणे रद्द केले.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF बदलण्याची पुष्टी करताना प्रकल्प बदलला. पुन्हा उघडा.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	सुधारित प्रत EPUB असली पाहिजे. सध्याचे सत्र बदललेले नाही.
+ShellText.RevisionIsANewEpub	सुधारित प्रत ही {0} पासून तयार केलेली नवीन EPUB आहे. फाइल स्वतः बदलत नाही.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	दुसरा प्रकल्प उघडण्यापूर्वी फाइल लिहून होईपर्यंत थांबा.
 ShellText.CloseProject	प्रकल्प बंद करा
 ShellText.DocumentViewPreferences	दस्तऐवज दृश्याची प्राधान्ये…

@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	EPUB دی مواد وا�
 BookModelErrors.AnXMLTagIsIncomplete	اک XML ٹیگ ادھورا اے۔
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	چُنی ہوئی سورس سطر دے اندر دا کالم چُنو۔
 BookModelErrors.ChooseALineWithinTheCurrentSource	موجودہ سورس دے اندر دی سطر چُنو۔
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	EPUB، HTML یا XHTML فائل چُنو۔
+BookModelErrors.ChooseABookOrTextFile	EPUB، TXT، HTML یا XHTML فائل چُنو۔
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	پرکھی ہوئی کاپی لئی .epub منزل چُنو۔
 BookModelErrors.CssSyntaxRule	CSS سنٹیکس
 BookModelErrors.DocumentExceedsThe64MiBLimit	دستاویز 64 MiB دی حد توں ودھ اے۔
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	⁨{0}⁩ زوم · ⁨{1}⁩
 ShellText.SelectSourceToZoom	زوم کرن لئی کتاب یا PDF چُنو۔
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	فائل کھولنا منسوخ ہویا کیوں جے موجودہ سیشن تبدیل ہو گیا یا فائل دی لکھائی شروع ہو گئی۔
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	PDF بدلن دی تصدیق کردیاں پراجیکٹ تبدیل ہو گیا۔ مُڑ کھولو۔
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	سودھ EPUB ہونی چاہیدی اے۔ موجودہ سیشن تبدیل نہیں ہویا۔
+ShellText.RevisionIsANewEpub	سودھ ⁨{0}⁩ توں بنایا گیا نواں EPUB اے۔ فائل آپ نہیں بدلدی۔
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	ہور پراجیکٹ کھولن توں پہلاں فائل دی لکھائی مکن دیو۔
 ShellText.CloseProject	پراجیکٹ بند کرو
 ShellText.DocumentViewPreferences	دستاویز دے منظر دیاں ترجیحاں…

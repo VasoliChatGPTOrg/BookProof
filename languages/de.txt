@@ -276,7 +276,7 @@ BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot	Ein EPUB-Inhaltsdokument
 BookModelErrors.AnXMLTagIsIncomplete	Ein XML-Tag ist unvollständig.
 BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine	Wählen Sie eine Spalte innerhalb der ausgewählten Quelltextzeile.
 BookModelErrors.ChooseALineWithinTheCurrentSource	Wählen Sie eine Zeile innerhalb des aktuellen Quelltextes.
-BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile	Wählen Sie eine EPUB-, HTML- oder XHTML-Datei aus.
+BookModelErrors.ChooseABookOrTextFile	Wählen Sie eine EPUB-, TXT-, HTML- oder XHTML-Datei aus.
 BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy	Wählen Sie ein .epub-Ziel für die geprüfte Kopie aus.
 BookModelErrors.CssSyntaxRule	CSS-Syntax
 BookModelErrors.DocumentExceedsThe64MiBLimit	Das Dokument überschreitet die Grenze von 64 MiB.
@@ -4474,7 +4474,7 @@ ShellText.ZoomDescription	Zoom: {0} · {1}
 ShellText.SelectSourceToZoom	Wählen Sie ein Buch oder PDF zum Zoomen aus.
 ShellText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr	Das Öffnen wurde abgebrochen, weil sich die aktuelle Sitzung geändert hat oder das Schreiben einer Datei begonnen hat.
 ShellText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain	Das Projekt wurde geändert, während das Ersetzen des PDF bestätigt wurde. Öffnen Sie es erneut.
-ShellText.TheRevisionMustBeAnEPUBTheCurrentSession	Die Revision muss ein EPUB sein. Die aktuelle Sitzung wurde nicht geändert.
+ShellText.RevisionIsANewEpub	Die Revision ist ein neues EPUB, das aus {0} erstellt wurde. Die Datei selbst bleibt unverändert.
 ShellText.WaitForTheFileWriteBeforeOpeningAnotherProject	Warten Sie, bis die Datei fertig geschrieben ist, bevor Sie ein anderes Projekt öffnen.
 ShellText.CloseProject	Projekt schließen
 ShellText.DocumentViewPreferences	Einstellungen der Dokumentansicht…
