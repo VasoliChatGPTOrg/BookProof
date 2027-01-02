@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Mutatio statim valet. Liber, lingua eius, adver
 ShellText.AssistantPrivacy	Secreta adiutoris
 ShellText.AssistantOffline	Nullus adiutor coniunctus est. Nihil ex libro cum adiutoribus communicatur.
 ShellText.AssistantHideBook	Hunc librum, dum patet, ab omnibus adiutoribus cela
+ShellText.AssistantBookTitle	Titulus libri
+ShellText.AssistantDocumentCount	Numerus documentorum
+ShellText.AssistantGranted	Admissa
+ShellText.AssistantDenied	Reiecta
 ShellText.AssistantActivitySummary	Postremae de hoc libro petitiones — admissae {0}, reiectae {1}
 ShellText.Assistant	Adiutor
 ShellText.AssistantConnect	Coniunge mentem arte factam

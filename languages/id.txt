@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Perubahan langsung berlaku. Buku, bahasanya, da
 ShellText.AssistantPrivacy	Privasi asisten
 ShellText.AssistantOffline	Tidak ada asisten yang terhubung. Data buku tidak dibagikan kepada asisten mana pun.
 ShellText.AssistantHideBook	Sembunyikan buku ini dari semua asisten selama terbuka
+ShellText.AssistantBookTitle	Judul buku
+ShellText.AssistantDocumentCount	Jumlah dokumen
+ShellText.AssistantGranted	Diizinkan
+ShellText.AssistantDenied	Ditolak
 ShellText.AssistantActivitySummary	Permintaan terbaru untuk buku ini — diizinkan {0}, ditolak {1}
 ShellText.Assistant	Asisten
 ShellText.AssistantConnect	Hubungkan AI

@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Ændringen gælder med det samme. Bogen, dens s
 ShellText.AssistantPrivacy	Assistentens privatliv
 ShellText.AssistantOffline	Ingen assistent er tilsluttet. Ingen bogdata deles med assistenter.
 ShellText.AssistantHideBook	Skjul bogen for alle assistenter, mens den er åben
+ShellText.AssistantBookTitle	Bogtitel
+ShellText.AssistantDocumentCount	Antal dokumenter
+ShellText.AssistantGranted	Tilladt
+ShellText.AssistantDenied	Afvist
 ShellText.AssistantActivitySummary	Seneste anmodninger om bogen – tilladt {0}, afvist {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	Tilslut AI

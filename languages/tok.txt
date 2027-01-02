@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	ante li kama lon tenpo ni. lipu suli en nasin t
 ShellText.AssistantPrivacy	len tan ilo pona
 ShellText.AssistantOffline	ilo pona ala li wan. sona pi lipu suli li tawa ilo pona ala.
 ShellText.AssistantHideBook	lipu suli ni li open la o len e ona tan ilo pona ale
+ShellText.AssistantBookTitle	nimi pi lipu suli
+ShellText.AssistantDocumentCount	nanpa lipu
+ShellText.AssistantGranted	ken
+ShellText.AssistantDenied	ken ala
 ShellText.AssistantActivitySummary	wile sin pi lipu suli ni — mi ken {0}, mi ken ala {1}
 ShellText.Assistant	jan pona
 ShellText.AssistantConnect	o kama wan e ilo sona

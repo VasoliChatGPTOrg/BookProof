@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	మార్పు వెంటనే వర్
 ShellText.AssistantPrivacy	సహాయకుడి గోప్యత
 ShellText.AssistantOffline	ఏ సహాయకుడూ కనెక్ట్ కాలేదు. పుస్తక డేటాను ఏ సహాయకుడితోనూ పంచుకోవడం లేదు.
 ShellText.AssistantHideBook	ఈ పుస్తకం తెరిచి ఉన్నంత వరకు సహాయకులందరికీ కనిపించకుండా ఉంచండి
+ShellText.AssistantBookTitle	పుస్తక శీర్షిక
+ShellText.AssistantDocumentCount	పత్రాల సంఖ్య
+ShellText.AssistantGranted	అనుమతి ఇచ్చారు
+ShellText.AssistantDenied	అనుమతి నిరాకరించారు
 ShellText.AssistantActivitySummary	ఈ పుస్తకం కోసం ఇటీవలి అభ్యర్థనలు — ఆమోదించినవి {0}, తిరస్కరించినవి {1}
 ShellText.Assistant	సహాయకం
 ShellText.AssistantConnect	AIని కనెక్ట్ చేయి

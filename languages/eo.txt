@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	La ŝanĝo validas tuj. La libro, ĝia lingvo k
 ShellText.AssistantPrivacy	Privateco de asistanto
 ShellText.AssistantOffline	Neniu asistanto estas konektita. Neniu datumero de la libro estas dividata kun asistanto.
 ShellText.AssistantHideBook	Kaŝi ĉi tiun libron de ĉiuj asistantoj dum ĝi estas malfermita
+ShellText.AssistantBookTitle	Titolo de libro
+ShellText.AssistantDocumentCount	Nombro de dokumentoj
+ShellText.AssistantGranted	Permesita
+ShellText.AssistantDenied	Rifuzita
 ShellText.AssistantActivitySummary	Lastaj petoj pri la libro — permesitaj {0}, rifuzitaj {1}
 ShellText.Assistant	Asistanto
 ShellText.AssistantConnect	Konekti AI

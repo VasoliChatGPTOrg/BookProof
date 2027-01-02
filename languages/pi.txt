@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Vikāro sahasā yujjati. Potthako, tassa bhās�
 ShellText.AssistantPrivacy	Upakārakassa guyhabhāvo
 ShellText.AssistantOffline	Na koci upakārako saṃyutto. Potthakassa vivaraṇaṃ na kassaci upakārakassa dīyati.
 ShellText.AssistantHideBook	Yāva ayaṃ potthako vivaṭo tāva sabbehi upakārakehi chādehi
+ShellText.AssistantBookTitle	Potthakābhidhānaṃ
+ShellText.AssistantDocumentCount	Lekhasaṅkhyā
+ShellText.AssistantGranted	Anuññātā
+ShellText.AssistantDenied	Paṭikkhittā
 ShellText.AssistantActivitySummary	Imassa potthakassa navā yācanā — anuññātā {0}, paṭikkhittā {1}
 ShellText.Assistant	Sahāyo
 ShellText.AssistantConnect	Katabuddhiṃ saṃyojehi

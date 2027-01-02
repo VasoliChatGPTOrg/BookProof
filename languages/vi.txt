@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Thay đổi có hiệu lực ngay. Sách, ngôn
 ShellText.AssistantPrivacy	Quyền riêng tư của trợ lý
 ShellText.AssistantOffline	Chưa kết nối với trợ lý nào. Không chia sẻ dữ liệu sách với trợ lý.
 ShellText.AssistantHideBook	Ẩn sách này khỏi mọi trợ lý khi sách đang mở
+ShellText.AssistantBookTitle	Tên sách
+ShellText.AssistantDocumentCount	Số lượng tài liệu
+ShellText.AssistantGranted	Đã cho phép
+ShellText.AssistantDenied	Đã từ chối
 ShellText.AssistantActivitySummary	Yêu cầu gần đây về sách này — cho phép {0}, từ chối {1}
 ShellText.Assistant	Trợ lý
 ShellText.AssistantConnect	Kết nối AI

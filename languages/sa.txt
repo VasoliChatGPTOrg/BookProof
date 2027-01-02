@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	परिवर्तनं सद्यः प
 ShellText.AssistantPrivacy	सहायकस्य गोपनीयता
 ShellText.AssistantOffline	न कोऽपि सहायकः सम्बद्धः। ग्रन्थस्य विवरणं कस्मैचिदपि सहायकाय न दीयते।
 ShellText.AssistantHideBook	यावदयं ग्रन्थ उद्घाटितस्तावत्सर्वेभ्यः सहायकेभ्यो गोपय
+ShellText.AssistantBookTitle	ग्रन्थनाम
+ShellText.AssistantDocumentCount	प्रलेखसङ्ख्या
+ShellText.AssistantGranted	अनुमतिः दत्ता
+ShellText.AssistantDenied	अनुमतिः न दत्ता
 ShellText.AssistantActivitySummary	अस्य ग्रन्थस्य नूतनयाचनाः — स्वीकृताः {0}, निरस्ताः {1}
 ShellText.Assistant	सहायकः
 ShellText.AssistantConnect	कृतबुद्धिः सम्बध्यताम्

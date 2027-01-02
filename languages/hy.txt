@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Փոփոխությունը կիրառվում �
 ShellText.AssistantPrivacy	Օգնականի գաղտնիություն
 ShellText.AssistantOffline	Ոչ մի օգնական միացված չէ։ Գրքի տվյալները չեն փոխանցվում օգնականներին։
 ShellText.AssistantHideBook	Թաքցնել այս գիրքը բոլոր օգնականներից, քանի դեռ այն բաց է
+ShellText.AssistantBookTitle	Գրքի վերնագիր
+ShellText.AssistantDocumentCount	Փաստաթղթերի քանակը
+ShellText.AssistantGranted	Ընդունված
+ShellText.AssistantDenied	Մերժված
 ShellText.AssistantActivitySummary	Այս գրքի վերջին հարցումները — ընդունված {0}, մերժված {1}
 ShellText.Assistant	Օգնական
 ShellText.AssistantConnect	Կապակցել ԱԲ

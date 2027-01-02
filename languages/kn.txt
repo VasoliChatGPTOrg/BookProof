@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	ಬದಲಾವಣೆ ತಕ್ಷಣ ಅನ್
 ShellText.AssistantPrivacy	ಸಹಾಯಕನ ಗೌಪ್ಯತೆ
 ShellText.AssistantOffline	ಯಾವುದೇ ಸಹಾಯಕ ಸಂಪರ್ಕದಲ್ಲಿಲ್ಲ. ಪುಸ್ತಕದ ಮಾಹಿತಿಯನ್ನು ಯಾವುದೇ ಸಹಾಯಕನೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುತ್ತಿಲ್ಲ.
 ShellText.AssistantHideBook	ಈ ಪುಸ್ತಕ ತೆರೆದಿರುವವರೆಗೆ ಎಲ್ಲ ಸಹಾಯಕರಿಂದ ಮರೆಮಾಡಿ
+ShellText.AssistantBookTitle	ಪುಸ್ತಕದ ಶೀರ್ಷಿಕೆ
+ShellText.AssistantDocumentCount	ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳ ಸಂಖ್ಯೆ
+ShellText.AssistantGranted	ಅನುಮತಿಸಲಾಗಿದೆ
+ShellText.AssistantDenied	ನಿರಾಕರಿಸಲಾಗಿದೆ
 ShellText.AssistantActivitySummary	ಈ ಪುಸ್ತಕದ ಇತ್ತೀಚಿನ ವಿನಂತಿಗಳು — ಅನುಮತಿಸಿದವು {0}, ನಿರಾಕರಿಸಿದವು {1}
 ShellText.Assistant	ಸಹಾಯಕ
 ShellText.AssistantConnect	AI ಸಂಪರ್ಕಿಸಿ

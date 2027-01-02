@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Zmiana działa od razu. Książka, jej język i
 ShellText.AssistantPrivacy	Prywatność asystenta
 ShellText.AssistantOffline	Żaden asystent nie jest połączony. Dane książki nie są udostępniane asystentom.
 ShellText.AssistantHideBook	Ukryj tę książkę przed wszystkimi asystentami, dopóki jest otwarta
+ShellText.AssistantBookTitle	Tytuł książki
+ShellText.AssistantDocumentCount	Liczba dokumentów
+ShellText.AssistantGranted	Zaakceptowano
+ShellText.AssistantDenied	Odrzucono
 ShellText.AssistantActivitySummary	Ostatnie prośby dotyczące książki — zaakceptowano {0}, odrzucono {1}
 ShellText.Assistant	Asystent
 ShellText.AssistantConnect	Połącz AI

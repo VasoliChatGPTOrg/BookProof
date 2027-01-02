@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Změna se projeví okamžitě. Kniha, její jaz
 ShellText.AssistantPrivacy	Soukromí asistenta
 ShellText.AssistantOffline	Není připojen žádný asistent. Údaje o knize se s asistenty nesdílejí.
 ShellText.AssistantHideBook	Skrýt tuto knihu před všemi asistenty, dokud je otevřená
+ShellText.AssistantBookTitle	Název knihy
+ShellText.AssistantDocumentCount	Počet dokumentů
+ShellText.AssistantGranted	Povoleno
+ShellText.AssistantDenied	Zamítnuto
 ShellText.AssistantActivitySummary	Nedávné žádosti o tuto knihu — povoleno {0}, zamítnuto {1}
 ShellText.Assistant	Asistent
 ShellText.AssistantConnect	Připojit AI

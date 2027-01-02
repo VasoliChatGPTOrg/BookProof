@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Ändringen gäller direkt. Boken, dess språk o
 ShellText.AssistantPrivacy	Assistentens integritet
 ShellText.AssistantOffline	Ingen assistent är ansluten. Inga bokdata delas med assistenter.
 ShellText.AssistantHideBook	Dölj boken för alla assistenter medan den är öppen
+ShellText.AssistantBookTitle	Boktitel
+ShellText.AssistantDocumentCount	Antal dokument
+ShellText.AssistantGranted	Åtkomst beviljad
+ShellText.AssistantDenied	Åtkomst nekad
 ShellText.AssistantActivitySummary	Senaste förfrågningar för boken – tillåtna {0}, nekade {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	Anslut AI

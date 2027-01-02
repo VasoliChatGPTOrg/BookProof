@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Измѣненіѥ дѣѥтъ абіѥ. Кън�
 ShellText.AssistantPrivacy	Таина помощьника
 ShellText.AssistantOffline	Никътоже отъ помощьникъ не съвѧзанъ ѥстъ. Съдрьжаніѥ кънигъ имъ не даѥтъ сѧ.
 ShellText.AssistantHideBook	Съкрои сиѩ кънигы отъ вьсѣхъ помощьникъ дондеже отврьсты сѫтъ
+ShellText.AssistantBookTitle	Титьлъ кънигъ
+ShellText.AssistantDocumentCount	Число грамотъ
+ShellText.AssistantGranted	Позволено
+ShellText.AssistantDenied	Възбранено
 ShellText.AssistantActivitySummary	Послѣдьнꙗ прошениꙗ о кънигахъ — приѩта {0}, отъриновена {1}
 ShellText.Assistant	Помощьникъ
 ShellText.AssistantConnect	Съѥдинити хꙑтръ оумъ

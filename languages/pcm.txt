@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Di change go apply at once. Di book, im languag
 ShellText.AssistantPrivacy	Assistant privacy
 ShellText.AssistantOffline	No assistant connect. We no dey share book data with any assistant.
 ShellText.AssistantHideBook	Hide dis book from all assistant as long as e dey open
+ShellText.AssistantBookTitle	Title of book
+ShellText.AssistantDocumentCount	How many document dey
+ShellText.AssistantGranted	Dem allow am
+ShellText.AssistantDenied	Dem reject am
 ShellText.AssistantActivitySummary	Recent request for dis book — dem allow {0}, dem reject {1}
 ShellText.Assistant	Helper
 ShellText.AssistantConnect	Connect AI

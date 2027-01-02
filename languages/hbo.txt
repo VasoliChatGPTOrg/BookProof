@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	החליפה תוקם מיד. הספר, לשו�
 ShellText.AssistantPrivacy	סוד העוזר
 ShellText.AssistantOffline	אין עוזר חָבֵר ולא יינתנו דברי הספר לעוזר.
 ShellText.AssistantHideBook	הסתר את הספר הזה מכל עוזר בעודו פתוח
+ShellText.AssistantBookTitle	שם הספר
+ShellText.AssistantDocumentCount	מספר המגלות
+ShellText.AssistantGranted	נתנה רשות
+ShellText.AssistantDenied	לא נתנה רשות
 ShellText.AssistantActivitySummary	השאלות האחרונות על הספר הזה — נענו ⁨{0}⁩, נדחו ⁨{1}⁩
 ShellText.Assistant	עוזר
 ShellText.AssistantConnect	קשור לב מעשה חושב

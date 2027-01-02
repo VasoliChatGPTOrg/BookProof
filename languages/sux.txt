@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	niĝ₂-kur₂-bi i₃-ne-eš₂ kiĝ₂ ib₂-
 ShellText.AssistantPrivacy	ad-ḫal a₂-tuku
 ShellText.AssistantOffline	a₂-tuku nu-da-la₂. šag₄ eš₂-gar₃-ra a₂-tuku-ra nu-na-šum₂.
 ShellText.AssistantHideBook	eš₂-gar₃ ne-en dur₂-bi bad-ra a₂-tuku šar₂-ra šu ba-ni-in-ti
+ShellText.AssistantBookTitle	mu-dub-ba eš₂-gar₃-ra
+ShellText.AssistantDocumentCount	šid dub-ba
+ShellText.AssistantGranted	šu ba-ti
+ShellText.AssistantDenied	ba-gur
 ShellText.AssistantActivitySummary	eš₂-gar₃ ne-en inim-ĝar gibil — šu ba-ti {0}, nu-ši-ti {1}
 ShellText.Assistant	šag₄ dim₂-ma
 ShellText.AssistantConnect	šag₄ dim₂-ma keše₂-da-ab

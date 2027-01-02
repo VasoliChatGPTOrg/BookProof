@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Agad na magkakabisa ang pagbabago. Hindi magbab
 ShellText.AssistantPrivacy	Pagkapribado ng katulong
 ShellText.AssistantOffline	Walang nakakonektang katulong. Walang datos ng aklat na ibinabahagi sa katulong.
 ShellText.AssistantHideBook	Itago ang aklat na ito sa lahat ng katulong habang bukas
+ShellText.AssistantBookTitle	Pamagat ng aklat
+ShellText.AssistantDocumentCount	Bilang ng mga dokumento
+ShellText.AssistantGranted	Pinahintulutan
+ShellText.AssistantDenied	Tinanggihan
 ShellText.AssistantActivitySummary	Mga huling kahilingan para sa aklat — pinayagan {0}, tinanggihan {1}
 ShellText.Assistant	Katulong
 ShellText.AssistantConnect	Ikonekta ang AI

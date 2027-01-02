@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Le cambiamento es applicate immediatemente. Le 
 ShellText.AssistantPrivacy	Confidentialitate del assistente
 ShellText.AssistantOffline	Nulle assistente es connectite. Nulle dato del libro es compartite con assistentes.
 ShellText.AssistantHideBook	Celar iste libro a tote le assistentes durante que illo es aperte
+ShellText.AssistantBookTitle	Titulo del libro
+ShellText.AssistantDocumentCount	Numero de documentos
+ShellText.AssistantGranted	Acceptate
+ShellText.AssistantDenied	Refusate
 ShellText.AssistantActivitySummary	Demandas recente pro iste libro — acceptate {0}, refusate {1}
 ShellText.Assistant	Assistente
 ShellText.AssistantConnect	Connecter IA

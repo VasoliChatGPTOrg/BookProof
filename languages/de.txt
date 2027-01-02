@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Die Änderung gilt sofort. Das Buch, seine Spra
 ShellText.AssistantPrivacy	Datenschutz für Assistenten
 ShellText.AssistantOffline	Kein Assistent ist verbunden. Es werden keine Buchdaten an Assistenten weitergegeben.
 ShellText.AssistantHideBook	Dieses Buch vor allen Assistenten verbergen, solange es geöffnet ist
+ShellText.AssistantBookTitle	Buchtitel
+ShellText.AssistantDocumentCount	Anzahl der Dokumente
+ShellText.AssistantGranted	Zugriff gewährt
+ShellText.AssistantDenied	Zugriff verweigert
 ShellText.AssistantActivitySummary	Letzte Anfragen zu diesem Buch – erlaubt {0}, abgelehnt {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	KI verbinden

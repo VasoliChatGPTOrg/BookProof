@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Schimbarea se aplică imediat. Cartea, limba ei
 ShellText.AssistantPrivacy	Confidențialitatea asistentului
 ShellText.AssistantOffline	Niciun asistent nu este conectat. Datele cărții nu sunt partajate cu asistenții.
 ShellText.AssistantHideBook	Ascunde cartea de toți asistenții cât timp este deschisă
+ShellText.AssistantBookTitle	Titlul cărții
+ShellText.AssistantDocumentCount	Numărul de documente
+ShellText.AssistantGranted	Acces permis
+ShellText.AssistantDenied	Acces refuzat
 ShellText.AssistantActivitySummary	Cereri recente pentru carte — aprobate {0}, respinse {1}
 ShellText.Assistant	Asistent
 ShellText.AssistantConnect	Conectare IA

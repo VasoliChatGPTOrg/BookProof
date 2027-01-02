@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	改動會即刻生效。本書、佢嘅語言�
 ShellText.AssistantPrivacy	助手私隱
 ShellText.AssistantOffline	未連接任何助手。冇同助手分享書籍資料。
 ShellText.AssistantHideBook	本書開啟期間唔畀任何助手睇到
+ShellText.AssistantBookTitle	書名
+ShellText.AssistantDocumentCount	文件數目
+ShellText.AssistantGranted	已允許
+ShellText.AssistantDenied	已拒絕
 ShellText.AssistantActivitySummary	呢本書最近嘅請求 — 已批准 {0}，已拒絕 {1}
 ShellText.Assistant	助理
 ShellText.AssistantConnect	連接 AI

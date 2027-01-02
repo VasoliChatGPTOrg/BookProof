@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Зміна діє одразу. Книга, ї�
 ShellText.AssistantPrivacy	Приватність помічника
 ShellText.AssistantOffline	Помічників не підключено. Дані книги їм не передаються.
 ShellText.AssistantHideBook	Приховувати цю книгу від усіх помічників, поки вона відкрита
+ShellText.AssistantBookTitle	Назва книги
+ShellText.AssistantDocumentCount	Кількість документів
+ShellText.AssistantGranted	Доступ дозволено
+ShellText.AssistantDenied	Доступ заборонено
 ShellText.AssistantActivitySummary	Останні запити щодо книги — дозволено {0}, відхилено {1}
 ShellText.Assistant	Помічник
 ShellText.AssistantConnect	Під’єднати ШІ

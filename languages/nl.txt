@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	De wijziging geldt direct. Het boek, de taal er
 ShellText.AssistantPrivacy	Privacy van assistenten
 ShellText.AssistantOffline	Er is geen assistent verbonden. Er worden geen boekgegevens gedeeld met assistenten.
 ShellText.AssistantHideBook	Dit boek voor alle assistenten verbergen zolang het open is
+ShellText.AssistantBookTitle	Boektitel
+ShellText.AssistantDocumentCount	Aantal documenten
+ShellText.AssistantGranted	Toegestaan
+ShellText.AssistantDenied	Geweigerd
 ShellText.AssistantActivitySummary	Recente verzoeken voor dit boek – toegestaan {0}, geweigerd {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	AI verbinden

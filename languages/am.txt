@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	ለውጡ ወዲያውኑ ይተገበራል።
 ShellText.AssistantPrivacy	የረዳት ግላዊነት
 ShellText.AssistantOffline	የተገናኘ ረዳት የለም። የመጽሐፉ ውሂብ ለማንኛውም ረዳት አይጋራም።
 ShellText.AssistantHideBook	ይህ መጽሐፍ ክፍት እስከሆነ ድረስ ከሁሉም ረዳቶች ደብቅ
+ShellText.AssistantBookTitle	የመጽሐፍ ርዕስ
+ShellText.AssistantDocumentCount	የሰነዶች ብዛት
+ShellText.AssistantGranted	ተፈቅዷል
+ShellText.AssistantDenied	ተከልክሏል
 ShellText.AssistantActivitySummary	የዚህ መጽሐፍ የቅርብ ጊዜ ጥያቄዎች — የተፈቀዱ {0}፣ ውድቅ የተደረጉ {1}
 ShellText.Assistant	ረዳት
 ShellText.AssistantConnect	AI አገናኝ

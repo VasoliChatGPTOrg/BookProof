@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	மாற்றம் உடனே செயல
 ShellText.AssistantPrivacy	உதவியாளர் தனியுரிமை
 ShellText.AssistantOffline	எந்த உதவியாளரும் இணைக்கப்படவில்லை. நூலின் தரவு எந்த உதவியாளருடனும் பகிரப்படவில்லை.
 ShellText.AssistantHideBook	இந்த நூல் திறந்திருக்கும் வரை எல்லா உதவியாளர்களிடமிருந்தும் மறை
+ShellText.AssistantBookTitle	நூலின் தலைப்பு
+ShellText.AssistantDocumentCount	ஆவணங்களின் எண்ணிக்கை
+ShellText.AssistantGranted	அனுமதி வழங்கப்பட்டது
+ShellText.AssistantDenied	அனுமதி மறுக்கப்பட்டது
 ShellText.AssistantActivitySummary	இந்த நூலுக்கான அண்மைக் கோரிக்கைகள் — ஏற்றவை {0}, மறுத்தவை {1}
 ShellText.Assistant	உதவியாளர்
 ShellText.AssistantConnect	AI-ஐ இணை

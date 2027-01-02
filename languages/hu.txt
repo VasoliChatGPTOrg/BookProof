@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	A módosítás azonnal érvénybe lép. A köny
 ShellText.AssistantPrivacy	Asszisztens adatvédelme
 ShellText.AssistantOffline	Nincs csatlakoztatott asszisztens. A könyv adatait egyetlen asszisztens sem kapja meg.
 ShellText.AssistantHideBook	A könyv elrejtése minden asszisztens elől, amíg nyitva van
+ShellText.AssistantBookTitle	Könyvcím
+ShellText.AssistantDocumentCount	Dokumentumok száma
+ShellText.AssistantGranted	Engedélyezve
+ShellText.AssistantDenied	Elutasítva
 ShellText.AssistantActivitySummary	A könyvre vonatkozó legutóbbi kérések – engedélyezve {0}, elutasítva {1}
 ShellText.Assistant	Asszisztens
 ShellText.AssistantConnect	MI csatlakoztatása

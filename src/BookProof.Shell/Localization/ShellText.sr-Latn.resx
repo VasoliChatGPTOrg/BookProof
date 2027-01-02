@@ -1068,6 +1068,18 @@
   <data name="AssistantHideBook" xml:space="preserve">
     <value>Sakrij ovu knjigu od svih asistenata dok je otvorena</value>
   </data>
+  <data name="AssistantBookTitle" xml:space="preserve">
+    <value>Naslov knjige</value>
+  </data>
+  <data name="AssistantDocumentCount" xml:space="preserve">
+    <value>Broj dokumenata</value>
+  </data>
+  <data name="AssistantGranted" xml:space="preserve">
+    <value>Odobreno</value>
+  </data>
+  <data name="AssistantDenied" xml:space="preserve">
+    <value>Odbijeno</value>
+  </data>
   <data name="AssistantActivitySummary" xml:space="preserve">
     <value>Nedavni zahtevi za ovu knjigu — odobreno {0}, odbijeno {1}</value>
   </data>

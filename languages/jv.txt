@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Owahan langsung ditrapake. Buku, basane lan dra
 ShellText.AssistantPrivacy	Privasi asisten
 ShellText.AssistantOffline	Ora ana asisten sing kasambung. Data buku ora diwènèhaké marang asisten.
 ShellText.AssistantHideBook	Singidaké buku iki saka kabèh asisten nalika isih dibukak
+ShellText.AssistantBookTitle	Judhul buku
+ShellText.AssistantDocumentCount	Cacahé dokumen
+ShellText.AssistantGranted	Ditampa
+ShellText.AssistantDenied	Ditolak
 ShellText.AssistantActivitySummary	Panjaluk pungkasan kanggo buku iki — ditampa {0}, ditolak {1}
 ShellText.Assistant	Asisten
 ShellText.AssistantConnect	Sambungake AI

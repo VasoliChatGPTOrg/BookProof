@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	बदल लगेच लागू होत�
 ShellText.AssistantPrivacy	सहाय्यकाची गोपनीयता
 ShellText.AssistantOffline	कोणताही सहाय्यक जोडलेला नाही. पुस्तकाची माहिती कोणत्याही सहाय्यकाला दिली जात नाही.
 ShellText.AssistantHideBook	हे पुस्तक उघडे असेपर्यंत सर्व सहाय्यकांपासून लपवा
+ShellText.AssistantBookTitle	पुस्तकाचे शीर्षक
+ShellText.AssistantDocumentCount	दस्तऐवजांची संख्या
+ShellText.AssistantGranted	मंजूर
+ShellText.AssistantDenied	नाकारलेली
 ShellText.AssistantActivitySummary	या पुस्तकासाठी अलीकडील विनंत्या — मंजूर {0}, नाकारलेल्या {1}
 ShellText.Assistant	सहायक
 ShellText.AssistantConnect	AI जोडा

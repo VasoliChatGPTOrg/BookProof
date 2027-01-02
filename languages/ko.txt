@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	변경 사항은 즉시 적용됩니다. 책과
 ShellText.AssistantPrivacy	도우미 개인정보 보호
 ShellText.AssistantOffline	연결된 도우미가 없습니다. 책 데이터를 도우미와 공유하지 않습니다.
 ShellText.AssistantHideBook	이 책이 열려 있는 동안 모든 도우미에게 숨기기
+ShellText.AssistantBookTitle	책 제목
+ShellText.AssistantDocumentCount	문서 수
+ShellText.AssistantGranted	허용
+ShellText.AssistantDenied	거부
 ShellText.AssistantActivitySummary	이 책에 대한 최근 요청 — 허용 {0}, 거부 {1}
 ShellText.Assistant	어시스턴트
 ShellText.AssistantConnect	AI 연결

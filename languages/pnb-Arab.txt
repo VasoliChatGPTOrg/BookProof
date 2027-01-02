@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	تبدیلی فوراً لاگو ہوندی ا�
 ShellText.AssistantPrivacy	مددگار دی رازداری
 ShellText.AssistantOffline	کوئی مددگار نئیں جڑیا۔ کتاب دی معلومات کسے مددگار نال سانجھی نئیں کیتی جا رہی۔
 ShellText.AssistantHideBook	جدوں تک ایہہ کتاب کھلی اے، سارے مددگاراں توں لُکاؤ
+ShellText.AssistantBookTitle	کتاب دا عنوان
+ShellText.AssistantDocumentCount	دستاویزاں دی گنتی
+ShellText.AssistantGranted	اجازت دِتی گئی
+ShellText.AssistantDenied	اجازت نہیں دِتی گئی
 ShellText.AssistantActivitySummary	ایس کتاب لئی حالیہ درخواستاں — منظور ⁨{0}⁩، رد ⁨{1}⁩
 ShellText.Assistant	مددگار
 ShellText.AssistantConnect	اے آئی جوڑو

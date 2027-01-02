@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	השינוי חל מיד. הספר, השפה ש
 ShellText.AssistantPrivacy	פרטיות העוזר
 ShellText.AssistantOffline	אין עוזר מחובר. נתוני הספר אינם משותפים עם עוזרים.
 ShellText.AssistantHideBook	הסתרת הספר מכל העוזרים כל עוד הוא פתוח
+ShellText.AssistantBookTitle	כותר הספר
+ShellText.AssistantDocumentCount	מספר המסמכים
+ShellText.AssistantGranted	ניתנה הרשאה
+ShellText.AssistantDenied	ההרשאה נדחתה
 ShellText.AssistantActivitySummary	בקשות אחרונות לספר זה — אושרו ⁨{0}⁩, נדחו ⁨{1}⁩
 ShellText.Assistant	עוזר
 ShellText.AssistantConnect	חיבור AI

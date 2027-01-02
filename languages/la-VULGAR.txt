@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Illa mutatione valet ad subitu. Illu libru, sua
 ShellText.AssistantPrivacy	Secreto de adiutore
 ShellText.AssistantOffline	Nullo adiutore est ligato. Nihil de isto libro se dat ad adiutores.
 ShellText.AssistantHideBook	Cela isto libro de totos adiutores dum est aperto
+ShellText.AssistantBookTitle	Titlu de libru
+ShellText.AssistantDocumentCount	Numeru de documentos
+ShellText.AssistantGranted	Accepta
+ShellText.AssistantDenied	Negata
 ShellText.AssistantActivitySummary	Ultimas petitiones de isto libro — acceptas {0}, negatas {1}
 ShellText.Assistant	Adiutore
 ShellText.AssistantConnect	Iungere mente facta

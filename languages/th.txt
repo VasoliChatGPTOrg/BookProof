@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	การเปลี่ยนแปลงม�
 ShellText.AssistantPrivacy	ความเป็นส่วนตัวของผู้ช่วย
 ShellText.AssistantOffline	ไม่มีผู้ช่วยเชื่อมต่ออยู่ ไม่มีการแชร์ข้อมูลหนังสือกับผู้ช่วย
 ShellText.AssistantHideBook	ซ่อนหนังสือเล่มนี้จากผู้ช่วยทุกคนขณะเปิดอยู่
+ShellText.AssistantBookTitle	ชื่อหนังสือ
+ShellText.AssistantDocumentCount	จำนวนเอกสาร
+ShellText.AssistantGranted	อนุญาตแล้ว
+ShellText.AssistantDenied	ปฏิเสธแล้ว
 ShellText.AssistantActivitySummary	คำขอล่าสุดสำหรับหนังสือเล่มนี้ — อนุญาต {0} ปฏิเสธ {1}
 ShellText.Assistant	ผู้ช่วย
 ShellText.AssistantConnect	เชื่อมต่อ AI

@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	تبدیلی فوراً لاگو ہوتی ہے�
 ShellText.AssistantPrivacy	معاون کی رازداری
 ShellText.AssistantOffline	کوئی معاون منسلک نہیں ہے۔ کتاب کا مواد کسی معاون سے شیئر نہیں کیا جا رہا۔
 ShellText.AssistantHideBook	جب تک یہ کتاب کھلی ہے اسے تمام معاونین سے چھپائیں
+ShellText.AssistantBookTitle	کتاب کا عنوان
+ShellText.AssistantDocumentCount	دستاویزوں کی تعداد
+ShellText.AssistantGranted	اجازت دی گئی
+ShellText.AssistantDenied	اجازت نہیں دی گئی
 ShellText.AssistantActivitySummary	اس کتاب کی حالیہ درخواستیں — منظور ⁨{0}⁩، مسترد ⁨{1}⁩
 ShellText.Assistant	معاون
 ShellText.AssistantConnect	اے آئی جوڑیں

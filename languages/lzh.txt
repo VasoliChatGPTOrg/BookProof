@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	所改立行。書、書之語言與草稿皆�
 ShellText.AssistantPrivacy	輔者之密
 ShellText.AssistantOffline	未連輔者，書中之事亦未傳焉。
 ShellText.AssistantHideBook	書開之時，勿使諸輔者見之
+ShellText.AssistantBookTitle	書名
+ShellText.AssistantDocumentCount	篇數
+ShellText.AssistantGranted	許
+ShellText.AssistantDenied	拒
 ShellText.AssistantActivitySummary	此書近請，許 {0}，拒 {1}
 ShellText.Assistant	佐
 ShellText.AssistantConnect	連人造之智

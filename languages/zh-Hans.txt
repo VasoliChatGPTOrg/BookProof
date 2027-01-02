@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	更改立即生效。书籍、书籍语言和�
 ShellText.AssistantPrivacy	助手隐私
 ShellText.AssistantOffline	未连接任何助手。不会与助手共享书籍数据。
 ShellText.AssistantHideBook	打开此书期间对所有助手隐藏此书
+ShellText.AssistantBookTitle	书名
+ShellText.AssistantDocumentCount	文档数量
+ShellText.AssistantGranted	已允许
+ShellText.AssistantDenied	已拒绝
 ShellText.AssistantActivitySummary	此书的近期请求 — 已允许 {0}，已拒绝 {1}
 ShellText.Assistant	助手
 ShellText.AssistantConnect	连接 AI

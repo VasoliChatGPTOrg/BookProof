@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Muutos tulee voimaan heti. Kirja, sen kieli ja 
 ShellText.AssistantPrivacy	Avustajan tietosuoja
 ShellText.AssistantOffline	Avustajia ei ole yhdistetty. Kirjan tietoja ei jaeta avustajille.
 ShellText.AssistantHideBook	Piilota tämä kirja kaikilta avustajilta, kun se on auki
+ShellText.AssistantBookTitle	Kirjan nimi
+ShellText.AssistantDocumentCount	Asiakirjojen määrä
+ShellText.AssistantGranted	Sallittu
+ShellText.AssistantDenied	Estetty
 ShellText.AssistantActivitySummary	Kirjan viimeisimmät pyynnöt – hyväksytty {0}, hylätty {1}
 ShellText.Assistant	Avustaja
 ShellText.AssistantConnect	Yhdistä tekoäly

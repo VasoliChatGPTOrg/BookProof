@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	ⲡϣⲓⲃⲉ ϣⲱⲡⲉ ⲛⲧⲉⲩⲛⲟ�
 ShellText.AssistantPrivacy	ⲡϩⲱⲡ ⲙ̄ⲡⲃⲟⲏⲑⲟⲥ
 ShellText.AssistantOffline	ⲙⲛ̄ ⲃⲟⲏⲑⲟⲥ ⲥⲏϩ ⲉⲣⲟϥ. ⲛ̄ⲥⲉϯ ⲁⲛ ⲛ̄ⲛⲉⲧϩⲙ̄ ⲡϫⲱⲱⲙⲉ ⲛ̄ⲗⲁⲁⲩ ⲙ̄ⲃⲟⲏⲑⲟⲥ.
 ShellText.AssistantHideBook	ϩⲱⲡ ⲙ̄ⲡⲉⲓϫⲱⲱⲙⲉ ⲉⲛⲉⲃⲟⲏⲑⲟⲥ ⲧⲏⲣⲟⲩ ϩⲟⲥⲟⲛ ⲉϥⲟⲩⲏⲛ
+ShellText.AssistantBookTitle	ⲧⲓⲧⲗⲟⲥ ⲙⲡϫⲱⲱⲙⲉ
+ShellText.AssistantDocumentCount	ⲏⲡⲉ ⲛⲛⲉⲅⲅⲣⲁⲫⲟⲛ
+ShellText.AssistantGranted	ⲁⲩϯ ⲙⲡⲙⲁ
+ShellText.AssistantDenied	ⲁⲩⲕⲱⲗⲩ
 ShellText.AssistantActivitySummary	ⲛⲁⲓⲧⲏⲙⲁ ⲛ̄ⲃⲣ̄ⲣⲉ ⲙ̄ⲡⲉⲓϫⲱⲱⲙⲉ — ⲛⲉⲛⲧⲁⲩϣⲟⲡⲟⲩ {0}, ⲛⲉⲛⲧⲁⲩⲁⲣⲛⲁ ⲙ̄ⲙⲟⲟⲩ {1}
 ShellText.Assistant	ⲃⲟⲏⲑⲟⲥ
 ShellText.AssistantConnect	ⲧⲱϭⲉ ⲙⲡⲛⲟⲩⲥ ⲛⲧⲉⲭⲛⲏ

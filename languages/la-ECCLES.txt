@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Mutatio statim valet. Liber, lingua ejus et sch
 ShellText.AssistantPrivacy	Secretum adjutoris
 ShellText.AssistantOffline	Nullus adjutor conjunctus est. Nihil de libro adjutoribus communicatur.
 ShellText.AssistantHideBook	Hunc librum, quamdiu apertus est, ab omnibus adjutoribus absconde
+ShellText.AssistantBookTitle	Titulus libri
+ShellText.AssistantDocumentCount	Numerus documentorum
+ShellText.AssistantGranted	Concessa
+ShellText.AssistantDenied	Recusata
 ShellText.AssistantActivitySummary	Novissimae petitiones libri — concessae {0}, recusatae {1}
 ShellText.Assistant	Adiutor
 ShellText.AssistantConnect	Connecte intellegentiam artificialem

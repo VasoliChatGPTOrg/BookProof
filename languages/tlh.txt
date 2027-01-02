@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	DaH jIH Hol choHlu'. paq, HolDaj, ghItlhHommeyl
 ShellText.AssistantPrivacy	boQ pegh
 ShellText.AssistantOffline	rar pagh boQ. pagh boQvaD paq De' nob De'wI'.
 ShellText.AssistantHideBook	poStaHvIS paqvam, Hoch boQpu'vo' yISo'
+ShellText.AssistantBookTitle	paq pong
+ShellText.AssistantDocumentCount	ghItlhmey mI'
+ShellText.AssistantGranted	chaw'lu'pu'
+ShellText.AssistantDenied	chaw'lu'be'pu'
 ShellText.AssistantActivitySummary	paqvamvaD qawHaqDaq tlhoblu'pu' — chaw'lu'pu' {0}, lajbe'lu'pu' {1}
 ShellText.Assistant	boQwI'
 ShellText.AssistantConnect	yab chenmoHlu'bogh yIrar

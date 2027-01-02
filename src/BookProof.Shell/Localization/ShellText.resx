@@ -1068,6 +1068,18 @@
   <data name="AssistantHideBook" xml:space="preserve">
     <value>Hide this book from all assistants while it is open</value>
   </data>
+  <data name="AssistantBookTitle" xml:space="preserve">
+    <value>Book title</value>
+  </data>
+  <data name="AssistantDocumentCount" xml:space="preserve">
+    <value>Number of documents</value>
+  </data>
+  <data name="AssistantGranted" xml:space="preserve">
+    <value>Granted</value>
+  </data>
+  <data name="AssistantDenied" xml:space="preserve">
+    <value>Denied</value>
+  </data>
   <data name="AssistantActivitySummary" xml:space="preserve">
     <value>Recent requests for this book — granted {0}, denied {1}</value>
   </data>

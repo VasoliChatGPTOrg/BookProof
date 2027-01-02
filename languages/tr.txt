@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Değişiklik hemen uygulanır. Kitap, kitabın 
 ShellText.AssistantPrivacy	Asistan gizliliği
 ShellText.AssistantOffline	Bağlı asistan yok. Kitap verileri hiçbir asistanla paylaşılmıyor.
 ShellText.AssistantHideBook	Bu kitabı açık olduğu sürece tüm asistanlardan gizle
+ShellText.AssistantBookTitle	Kitap başlığı
+ShellText.AssistantDocumentCount	Belge sayısı
+ShellText.AssistantGranted	İzin verildi
+ShellText.AssistantDenied	İzin reddedildi
 ShellText.AssistantActivitySummary	Bu kitapla ilgili son istekler — kabul edilen {0}, reddedilen {1}
 ShellText.Assistant	Yardımcı
 ShellText.AssistantConnect	Yapay zekâyı bağla

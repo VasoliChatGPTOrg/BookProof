@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Η αλλαγή εφαρμόζεται αμέσ
 ShellText.AssistantPrivacy	Απόρρητο βοηθού
 ShellText.AssistantOffline	Δεν έχει συνδεθεί βοηθός. Δεν κοινοποιούνται δεδομένα του βιβλίου σε βοηθούς.
 ShellText.AssistantHideBook	Απόκρυψη του βιβλίου από όλους τους βοηθούς όσο είναι ανοιχτό
+ShellText.AssistantBookTitle	Τίτλος βιβλίου
+ShellText.AssistantDocumentCount	Αριθμός εγγράφων
+ShellText.AssistantGranted	Επιτράπηκε
+ShellText.AssistantDenied	Απορρίφθηκε
 ShellText.AssistantActivitySummary	Πρόσφατα αιτήματα για το βιβλίο — εγκρίθηκαν {0}, απορρίφθηκαν {1}
 ShellText.Assistant	Βοηθός
 ShellText.AssistantConnect	Σύνδεση ΤΝ

@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	تغییر بی‌درنگ اعمال می‌ش
 ShellText.AssistantPrivacy	حریم خصوصی دستیار
 ShellText.AssistantOffline	هیچ دستیاری متصل نیست. داده‌های کتاب با هیچ دستیاری به اشتراک گذاشته نمی‌شود.
 ShellText.AssistantHideBook	تا وقتی این کتاب باز است آن را از همهٔ دستیارها پنهان کن
+ShellText.AssistantBookTitle	عنوان کتاب
+ShellText.AssistantDocumentCount	تعداد سندها
+ShellText.AssistantGranted	اجازه داده شد
+ShellText.AssistantDenied	درخواست رد شد
 ShellText.AssistantActivitySummary	درخواست‌های اخیر این کتاب — پذیرفته ⁨{0}⁩، رد شده ⁨{1}⁩
 ShellText.Assistant	دستیار
 ShellText.AssistantConnect	اتصال هوش مصنوعی

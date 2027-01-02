@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	التغيير بيتطبق على طول. ال
 ShellText.AssistantPrivacy	خصوصية المساعد
 ShellText.AssistantOffline	مفيش مساعد متصل. بيانات الكتاب مش بتتبعت لأي مساعد.
 ShellText.AssistantHideBook	خبّي الكتاب ده عن كل المساعدين طول ما هو مفتوح
+ShellText.AssistantBookTitle	عنوان الكتاب
+ShellText.AssistantDocumentCount	عدد المستندات
+ShellText.AssistantGranted	اتسمح بالقراية
+ShellText.AssistantDenied	اترفض طلب القراية
 ShellText.AssistantActivitySummary	آخر طلبات للكتاب ده — اتقبل ⁨{0}⁩، اترفض ⁨{1}⁩
 ShellText.Assistant	المساعد
 ShellText.AssistantConnect	وصّل الذكاء الاصطناعي

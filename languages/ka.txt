@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	ცვლილება მაშინვე 
 ShellText.AssistantPrivacy	ასისტენტის კონფიდენციალურობა
 ShellText.AssistantOffline	ასისტენტი არ არის დაკავშირებული. წიგნის მონაცემები ასისტენტებს არ გადაეცემა.
 ShellText.AssistantHideBook	დამალე ეს წიგნი ყველა ასისტენტისგან, სანამ ღიაა
+ShellText.AssistantBookTitle	წიგნის სათაური
+ShellText.AssistantDocumentCount	დოკუმენტების რაოდენობა
+ShellText.AssistantGranted	დაშვებული
+ShellText.AssistantDenied	უარყოფილი
 ShellText.AssistantActivitySummary	ამ წიგნის ბოლო მოთხოვნები — დაშვებული {0}, უარყოფილი {1}
 ShellText.Assistant	ასისტენტი
 ShellText.AssistantConnect	AI-ის დაკავშირება

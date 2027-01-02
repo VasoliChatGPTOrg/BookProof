@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	يُطبَّق التغيير فورًا. وي�
 ShellText.AssistantPrivacy	خصوصية المساعد
 ShellText.AssistantOffline	لا يوجد مساعد متصل. لا تتم مشاركة بيانات الكتاب مع أي مساعد.
 ShellText.AssistantHideBook	إخفاء هذا الكتاب عن جميع المساعدين ما دام مفتوحًا
+ShellText.AssistantBookTitle	عنوان الكتاب
+ShellText.AssistantDocumentCount	عدد المستندات
+ShellText.AssistantGranted	مُنح الإذن
+ShellText.AssistantDenied	رُفض الإذن
 ShellText.AssistantActivitySummary	طلبات هذا الكتاب الأخيرة — المقبولة ⁨{0}⁩، المرفوضة ⁨{1}⁩
 ShellText.Assistant	المساعد
 ShellText.AssistantConnect	توصيل الذكاء الاصطناعي

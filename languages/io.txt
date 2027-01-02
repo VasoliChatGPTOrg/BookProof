@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	La chanjo aplikesas quik. La libro, lua linguo 
 ShellText.AssistantPrivacy	Privateso dil asistanto
 ShellText.AssistantOffline	Nula asistanto esas konektita. Nula informo pri la libro esas sendata ad asistanti.
 ShellText.AssistantHideBook	Celar ica libro de omna asistanti dum ol esas apertita
+ShellText.AssistantBookTitle	Libro-titolo
+ShellText.AssistantDocumentCount	Nombro di dokumenti
+ShellText.AssistantGranted	Permisita
+ShellText.AssistantDenied	Refuzita
 ShellText.AssistantActivitySummary	Lasta demandi pri la libro — permisita {0}, refuzita {1}
 ShellText.Assistant	Asistanto
 ShellText.AssistantConnect	Konektar AI

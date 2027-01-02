@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Ἡ μεταβολὴ εὐθὺς ἐφαρμ�
 ShellText.AssistantPrivacy	Τὸ ἀπόρρητον τοῦ βοηθοῦ
 ShellText.AssistantOffline	Οὐδεὶς βοηθὸς συνδέδεται. Οὐδενὶ βοηθῷ μεταδίδοται τὰ τοῦ βιβλίου.
 ShellText.AssistantHideBook	Κρύπτε τόδε τὸ βιβλίον πᾶσι τοῖς βοηθοῖς ἕως ἂν ἀνεῳγμένον ᾖ
+ShellText.AssistantBookTitle	Ἐπιγραφὴ βιβλίου
+ShellText.AssistantDocumentCount	Ἀριθμὸς συγγραμμάτων
+ShellText.AssistantGranted	Ἐπετράπη
+ShellText.AssistantDenied	Οὐκ ἐπετράπη
 ShellText.AssistantActivitySummary	Τὰ νεώτατα αἰτήματα περὶ τοῦ βιβλίου — δεκτὰ {0}, ἀποδεδοκιμασμένα {1}
 ShellText.Assistant	Βοηθός
 ShellText.AssistantConnect	Συνάψαι νοῦν τεχνητόν

@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Canjin yana aiki nan take. Littafin, harshensa 
 ShellText.AssistantPrivacy	Sirrin mataimaki
 ShellText.AssistantOffline	Babu mataimakin da aka haɗa. Ba a raba bayanan littafin da wani mataimaki.
 ShellText.AssistantHideBook	Ɓoye wannan littafin daga duk mataimaka muddin yana buɗe
+ShellText.AssistantBookTitle	Taken littafi
+ShellText.AssistantDocumentCount	Adadin takardu
+ShellText.AssistantGranted	An ba da izini
+ShellText.AssistantDenied	An ƙi ba da izini
 ShellText.AssistantActivitySummary	Buƙatun kwanan nan na littafin — an amince {0}, an ƙi {1}
 ShellText.Assistant	Mataimaki
 ShellText.AssistantConnect	Haɗa AI

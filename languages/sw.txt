@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Badiliko hutumika mara moja. Kitabu, lugha yake
 ShellText.AssistantPrivacy	Faragha ya msaidizi
 ShellText.AssistantOffline	Hakuna msaidizi aliyeunganishwa. Hakuna data ya kitabu inayoshirikiwa na wasaidizi.
 ShellText.AssistantHideBook	Ficha kitabu hiki kwa wasaidizi wote kikiwa wazi
+ShellText.AssistantBookTitle	Kichwa cha kitabu
+ShellText.AssistantDocumentCount	Idadi ya hati
+ShellText.AssistantGranted	Ruhusa imetolewa
+ShellText.AssistantDenied	Ruhusa imekataliwa
 ShellText.AssistantActivitySummary	Maombi ya hivi karibuni ya kitabu hiki — yameruhusiwa {0}, yamekataliwa {1}
 ShellText.Assistant	Msaidizi
 ShellText.AssistantConnect	Unganisha AI

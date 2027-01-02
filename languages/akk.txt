@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	Nukkurtu zamar iššakkan. Iškāru, lišānšu
 ShellText.AssistantPrivacy	Pirišti rēṣi
 ShellText.AssistantOffline	Rēṣu ul rakis. Qereb iškāri ana rēṣi ul innaddin.
 ShellText.AssistantHideBook	Adi iškāru annû petû eli kal rēṣī kutum
+ShellText.AssistantBookTitle	Nibīt iškāri
+ShellText.AssistantDocumentCount	Mīn ṭuppī
+ShellText.AssistantGranted	Immaggar
+ShellText.AssistantDenied	Ul immaggar
 ShellText.AssistantActivitySummary	Eršētu arkâtu ša iškāri annî — maḫrātu {0}, nasḫātu {1}
 ShellText.Assistant	Rēṣu
 ShellText.AssistantConnect	Libba epša rukus

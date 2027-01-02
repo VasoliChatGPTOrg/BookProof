@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	परिवत्तणं झत्ति प
 ShellText.AssistantPrivacy	सहाअस्स गोवणिज्जदा
 ShellText.AssistantOffline	को वि सहाओ ण जोडिओ। पोत्थअस्स विसओ कस्स वि सहाअस्स ण दिज्जइ।
 ShellText.AssistantHideBook	जाव इमं पोत्थअं उग्घाडिअं ताव सव्वेहिं सहाएहिं गोवेहि
+ShellText.AssistantBookTitle	पोत्थअणामहेअं
+ShellText.AssistantDocumentCount	लेहसंखा
+ShellText.AssistantGranted	अणुण्णाआ
+ShellText.AssistantDenied	पडिसिद्धा
 ShellText.AssistantActivitySummary	इमस्स पोत्थअस्स णवजाअणाओ — अणुण्णाआओ {0}, पडिसिद्धाओ {1}
 ShellText.Assistant	सहाओ
 ShellText.AssistantConnect	किअबुद्धिं संजोएह

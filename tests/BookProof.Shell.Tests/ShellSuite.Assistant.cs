@@ -1,6 +1,11 @@
+using Avalonia.Automation;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell.Dialogs;
+using Vipl.BookProof.Shell.Localization;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Shell.Tests;
@@ -22,6 +27,42 @@ public sealed partial class ShellSuite
     {
         TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
         return ( access.Connect( Reader, AssistantPermission.Ask, _ => answer.Task )!, answer );
+    }
+
+    // #725 and #761. Review individual decisions without replaying any data that a reader obtained.
+    [ AvaloniaFact( DisplayName = "Assistant activity names the last read first and never shows a private answer" ) ]
+    public async Task AssistantActivityDetails()
+    {
+        const string title = "Private title";
+        var book = await BookAsync();
+        book.ReplaceMetadata( [ new( "title", title, "" ) ] );
+        using var scope = AssistantView( book, out _, out var access );
+        var read = access.Connect( Reader, AssistantPermission.Ask, prompt => Task.FromResult( prompt.Command == AssistantRead.BookTitle ) )!;
+        Assert.Equal( title, await read( AssistantRead.BookTitle ) );
+        Assert.Null( await read( AssistantRead.DocumentCount ) );
+
+        using var dialog = new AssistantPrivacyDialog( access );
+        var requests = Assert.IsType<ListBox>( dialog.Names.Find( "AssistantRequests" ) );
+        Assert.True( requests.IsVisible );
+        Assert.Collection( requests.Items,
+            item => CheckRow( item, ShellText.AssistantDocumentCount, ShellText.AssistantDenied ),
+            item => CheckRow( item, ShellText.AssistantBookTitle, ShellText.AssistantGranted ) );
+        return;
+
+        static void CheckRow( object? item, string field, string decision )
+        {
+            var row = Assert.IsType<ListBoxItem>( item );
+            var text = Assert.IsType<TextBlock>( row.Content ).Text;
+            Assert.Equal( text, AutomationProperties.GetName( row ) );
+            foreach ( var label in new[]
+            {
+                Reader.Actor, Reader.Destination.AbsoluteUri, ControlsText.Revision, field, ControlsText.ReadOnly, decision
+            } )
+            {
+                Assert.Contains( label, text, StringComparison.Ordinal );
+            }
+            Assert.DoesNotContain( title, text, StringComparison.Ordinal );
+        }
     }
 
     // #709. A privacy dialog must not overwrite another window's protection or change a replacement book.

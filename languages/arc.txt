@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	שנויא מתעבד בשעתה. ספרא, ל�
 ShellText.AssistantPrivacy	רזא דמסייענא
 ShellText.AssistantOffline	לית מסייענא דאתחבר. מלי ספרא לא מתיהבן לשום מסייענא.
 ShellText.AssistantHideBook	טמר ספרא דנה מן כל מסייעניא עד די פתיח הוא
+ShellText.AssistantBookTitle	שם ספרא
+ShellText.AssistantDocumentCount	מנין נשתוניא
+ShellText.AssistantGranted	שליט
+ShellText.AssistantDenied	לא שליט
 ShellText.AssistantActivitySummary	בעותא אחרנייתא על ספרא דנה — אתקבלו ⁨{0}⁩, אתרחקו ⁨{1}⁩
 ShellText.Assistant	עדורא
 ShellText.AssistantConnect	קטר הונא עבידא

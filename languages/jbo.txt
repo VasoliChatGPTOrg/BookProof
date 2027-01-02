@@ -4663,6 +4663,10 @@ ShellText.InterfaceLanguageScope	lo nuncne cu zi se pilno .i lo cukta .e lo bang
 ShellText.AssistantPrivacy	lo ka sivni lo sidju
 ShellText.AssistantOffline	no sidju cu se jorne .i no sidju cu te benji lo datni be lo cukta
 ShellText.AssistantHideBook	ko mipri ti poi cukta ro sidju ca lo nu ri kalri
+ShellText.AssistantBookTitle	cukta cmene
+ShellText.AssistantDocumentCount	lo namcu pe lo selci'a
+ShellText.AssistantGranted	se curmi
+ShellText.AssistantDenied	se tolcru
 ShellText.AssistantActivitySummary	lo cnino se cpedu be fi lo cukta zo'u {0} te curmi gi'e {1} se tolcru
 ShellText.Assistant	rutni menli
 ShellText.AssistantConnect	jongau le rutni menli
