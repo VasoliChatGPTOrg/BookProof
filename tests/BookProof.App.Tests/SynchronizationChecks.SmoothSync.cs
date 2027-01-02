@@ -67,13 +67,16 @@ public sealed partial class SynchronizationChecks
     [ AvaloniaFact( DisplayName = "Locked synchronization moves the follower while the leader keeps scrolling" ) ]
     public void LockedSynchronizationMovesFollower() => SmoothSyncTest( ( studio, leader, follower ) =>
     {
+        // #675. Finish opening the second chapter before measuring motion caused by the wheel.
+        SettleSynchronization( studio );
         var start = follower.Offset.Y;
         var movedDuringScroll = false;
         WheelOver( studio, leader );
         for ( var step = 1; step <= SmoothSyncScrollSteps; step ++ )
         {
             leader.Offset = new( 0, leader.Viewport.Height * .15 * step );
-            // #675. A slow layout on the first wheel event must not consume every later frame interval.
+            // ScrollChanged publishes a reading at layout. Deliver each step before timing its frames on headless macOS.
+            studio.UpdateLayout();
             PumpFramesFor( SmoothSyncScrollInterval );
 
             movedDuringScroll |= step < SmoothSyncScrollSteps && Math.Abs( follower.Offset.Y - start ) > 1;
