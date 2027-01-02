@@ -493,7 +493,10 @@ public sealed partial class SynchronizationChecks
         Find<TextBox>( studio, "StudioChangeSearch" ).Text = "missing query";
         Dispatcher.UIThread.RunJobs();
         Assert.True( list.ItemCount == 0 && studio.Commands[ "next" ].All( c => !c.IsEnabled ) );
-        Assert.True( CommandIsDisabled( studio, "Next change" ) );
+        // The search also reads the words on the controls (#747), so Apply correction and next follows the command of that name.
+        var found = studio.SearchCommandsFor( "Next change" );
+        Assert.Equal( "next", found[ 0 ].Id );
+        Assert.NotNull( found[ 0 ].DisabledReason );
         Execute( studio, "next" );
         Assert.Contains( "No changes match", studio.GlobalStatus.Text, StringComparison.Ordinal );
     }

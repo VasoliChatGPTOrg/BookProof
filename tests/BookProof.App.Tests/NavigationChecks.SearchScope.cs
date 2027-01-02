@@ -39,7 +39,8 @@ public sealed partial class NavigationChecks
         Assert.Equal( reason, Find<TextBlock>( palette, "CommandHint" ).Text );
         KeyStroke( owner, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
         Assert.Same( palette, studio.ActiveCommandPalette );
-        KeyStroke( owner, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+        // The press closes the window of the palette, so there is no owner left for the release.
+        owner.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
         Pump( search );
 
         AssertBookSearch();

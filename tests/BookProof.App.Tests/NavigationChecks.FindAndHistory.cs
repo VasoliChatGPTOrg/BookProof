@@ -18,9 +18,10 @@ public sealed partial class NavigationChecks
         return ( studio, book, bytes );
     }
 
-    /// <summary>Every text run the Design blocks of the studio show.</summary>
-    private static Run[] DesignTextRuns( StudioWindow studio ) => [ .. studio.EditorHost.GetVisualDescendants()
+    /// <summary>Every text run the Design blocks of the studio show; with a side, only those of that book.</summary>
+    private static Run[] DesignTextRuns( StudioWindow studio, BookSide? side = null ) => [ .. studio.EditorHost.GetVisualDescendants()
         .OfType<SelectableTextBlock>()
+        .Where( block => side is null || ( block.Tag as DocumentLocation )?.Side == side )
         .SelectMany( block => block.Inlines?.OfType<Run>() ?? [] )
         ];
 
@@ -608,7 +609,7 @@ public sealed partial class NavigationChecks
         {
             Assert.Equal( bold ? formatted : baseline, first.Draft );
             Assert.Equal( first.Draft, Code().Text );
-            var run = DesignTextRuns( studio ).Single( item => item.Text?.Contains( phrase, StringComparison.Ordinal ) == true );
+            var run = DesignTextRuns( studio, BookSide.Revision ).Single( item => item.Text?.Contains( phrase, StringComparison.Ordinal ) == true );
             Assert.Equal( bold, run.FontWeight == FontWeight.Bold );
             Assert.Equal( bold, first.Modified );
             Assert.True( second.Modified );
