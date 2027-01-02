@@ -40,9 +40,15 @@ public sealed partial class WorkflowTests
         // #675: on Windows the crash report must be collected before the evidence upload.
         var next = steps.IndexOf( check ) + 1;
         const string pictures = "${{ runner.temp }}/native-desktop/*.png";
+        // #764. Keep the executable identity alongside screenshots and crash reports.
+        const string evidence = "${{ runner.temp }}/native-desktop/evidence.json";
         const string crashes = "${{ runner.temp }}/native-desktop/BookProof-crash-*.txt";
         if ( windows )
         {
+            Assert.Contains( "git rev-parse HEAD", command );
+            Assert.Contains( "Get-FileHash -Algorithm SHA256", command );
+            Assert.Contains( "evidence.json", command );
+            Assert.Contains( "exit $result", command );
             var collect = steps[ next ++ ];
             Assert.Equal( "${{ failure() && steps.native.outcome == 'failure' }}", Field( collect, "if" ) );
             Assert.Contains( "BookProof-crash-*.txt", Field( collect, "run" ) );
@@ -53,7 +59,7 @@ public sealed partial class WorkflowTests
         Assert.Equal( "actions/upload-artifact@v7", Field( upload, "uses" ) );
         Assert.Contains( "steps.native.outcome == 'failure'", Field( upload, "if" ) );
         Assert.Equal( $"native-desktop-{platform}", Field( upload[ "with" ], "name" ) );
-        Assert.Equal( windows ? pictures + "\n" + crashes : pictures, Field( upload[ "with" ], "path" )?.TrimEnd() );
+        Assert.Equal( windows ? string.Join( "\n", pictures, evidence, crashes ) : pictures, Field( upload[ "with" ], "path" )?.TrimEnd() );
     }
 
     // #687 and #675. Linux skipped the native round trip in 2596. A skipped check must not certify either package.
