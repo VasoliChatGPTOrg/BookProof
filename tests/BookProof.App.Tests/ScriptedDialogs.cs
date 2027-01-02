@@ -319,6 +319,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request ) => FileName?.Invoke( request ) ?? _native.FileNameAsync( owner, request );
 
+    public Func<SpineMoveReview, Task<bool>>? SpineMove { get; set; }
+
+    public Task<bool> ReviewSpineMoveAsync( Window owner, SpineMoveReview review ) => SpineMove?.Invoke( review ) ?? Task.FromResult( true );
+
     internal Func<ImmutableArray<SourceFileComparison>, Task>? SourceComparison { get; set; }
 
     internal Func<ComparisonDetails, Task<InspectionSource?>>? ComparisonDetails { get; set; }

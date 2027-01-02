@@ -87,6 +87,41 @@ public sealed partial class EpubStructureSuite
         }
     } );
 
+    // #755. Both paths can move earlier, and a replacement can have identical paths. Approval belongs to the previewed target.
+    [ Theory( DisplayName = "A late spine move approval cannot reorder another selection or a replacement revision" ) ]
+    [ InlineData( false ) ]
+    [ InlineData( true ) ]
+    public Task RejectsStaleSpineMove( bool replaceRevision ) => WithRevision( async ( view, session ) =>
+    {
+        session.SetBook( BookSide.Revision, await Chapters() );
+        TaskCompletionSource<bool> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        FileHost host = new( session, view )
+        {
+            Selected = Last,
+            SpineAnswer = answer.Task
+        };
+        var pending = host.Editor.ChangeFileAsync( EpubFileAction.MoveUp, () => host.Selected );
+        await Task.WhenAny( host.ReviewOpened.Task, pending );
+        Assert.False( pending.IsCompleted );
+        if ( replaceRevision )
+        {
+            session.SetBook( BookSide.Revision, await Chapters() );
+        }
+        else
+        {
+            host.Selected = Extra;
+        }
+        var version = session.ChangeVersion;
+        answer.SetResult( true );
+        await pending;
+        Assert.Equal( version, session.ChangeVersion );
+        Assert.False( session.CanUndo );
+        Assert.Equal( [ First, Extra, Last ], session.Project.After!.Documents.Select( document => document.Path ) );
+        return;
+
+        static Task<Book> Chapters() => ChapterBook( ( First, "<p>A</p>" ), ( Extra, "<p>B</p>" ), ( Last, "<p>C</p>" ) );
+    } );
+
     // #471 and #581. The proposed name is free, the new document opens, and the split is one Undo step. A caret or a source that
     // changed while the name was being chosen leaves the document whole.
     [ Fact( DisplayName = "A section break proposes a free name and is refused once its target changed" ) ]
@@ -178,6 +213,16 @@ public sealed partial class EpubStructureSuite
         public string BookTitle => "book";
 
         public string? Selected { get; set; }
+
+        public Task<bool> SpineAnswer { get; init; } = Task.FromResult( true );
+
+        public TaskCompletionSource ReviewOpened { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+
+        public Task<bool> ReviewSpineMoveAsync( object owner, SpineMoveReview review )
+        {
+            ReviewOpened.TrySetResult();
+            return SpineAnswer;
+        }
 
         /// <summary>Answers the name dialog; no name cancels it.</summary>
         public Func<FileNameRequest, string?> Name { get; set; } = _ => throw new InvalidOperationException();

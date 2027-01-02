@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.EpubNavigation.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -108,9 +109,32 @@ public sealed partial class NavigationChecks
             && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.FileOperationFailed, ErrorText.Format( EpubNavigationErrors.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
             "A linked file was removed: " + studio.GlobalStatus.Text );
 
+        // #755. The spine move changes reading order independently of the navigation label and its anchored backlink.
         Select( "chapter-two.xhtml" );
+        var renamed = Snapshot( studio.Session.Project.After! );
+        var navigation = studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
+        Assert.Contains( ">Second chapter</a>", navigation, StringComparison.Ordinal );
+        List<SpineMoveReview> reviews = [];
+        studio.DialogAnswers.SpineMove = review =>
+        {
+            reviews.Add( review );
+            return Task.FromResult( reviews.Count == 2 );
+        };
         Execute( studio, "file-move-up" );
-        Assert.True( Spine().SequenceEqual( new[] { "chapter-two.xhtml", "book.xhtml" } ), "The document did not move earlier in the spine" );
+        Assert.Single( reviews );
+        Assert.Equal( version, studio.Session.ChangeVersion );
+        Assert.True( Preserved( studio.Session.Project.After!, renamed ) );
+        Assert.Equal( [ "book.xhtml", "chapter-two.xhtml" ], Spine() );
+        Execute( studio, "file-move-up" );
+        Assert.Collection( reviews, CheckMove, CheckMove );
+        Assert.Equal( [ "chapter-two.xhtml", "book.xhtml" ], Spine() );
+        var moved = studio.Session.Project.After!;
+        var reopened = Completed( Book.LoadBytesAsync( moved.Name, Completed( moved.ExportBytesAsync() ) ) );
+        Assert.Equal( Spine(), reopened.Documents.Select( document => document.Path ) );
+        Assert.Equal( navigation, reopened.GetDocumentSource( "nav.xhtml" ) );
+        var backlink = Assert.Single( BookReferences.Read( reopened ).All, link => link.Target == "chapter-two.xhtml" );
+        Assert.Equal( "target-heading", backlink.ElementId );
+        Assert.Null( backlink.Broken );
 
         Select( "chapter-two.xhtml" );
         studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
@@ -119,7 +143,10 @@ public sealed partial class NavigationChecks
             && studio.Session.Project.After!.GetDocumentSource( "appendix.xhtml" ).Contains( "<h1>Appendix</h1>", StringComparison.Ordinal ),
             "The new document was not added after the selection and opened" );
 
-        Execute( studio, "undo", "undo", "undo" );
+        Execute( studio, "undo", "undo" );
+        Assert.Equal( [ "book.xhtml", "chapter-two.xhtml" ], Spine() );
+        Assert.True( Preserved( studio.Session.Project.After!, renamed ) );
+        Execute( studio, "undo" );
         Assert.True( studio.Session.Project.After!.Resources.Count == original.Count && Preserved( studio.Session.Project.After!, original ), "Undo did not restore the files" );
         studio.CloseTestSession();
         return;
@@ -127,6 +154,17 @@ public sealed partial class NavigationChecks
         string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];
 
         void Select( string path ) => SelectRevisionFile( tree, path );
+
+        static void CheckMove( SpineMoveReview review )
+        {
+            Assert.Equal( "chapter-two.xhtml", review.Path );
+            Assert.Equal( "book.xhtml", review.Neighbor );
+            var link = Assert.Single( review.References );
+            Assert.Equal( "nav.xhtml", link.From );
+            Assert.Equal( review.Path, link.Target );
+            Assert.Equal( "target-heading", link.ElementId );
+            Assert.Null( link.Broken );
+        }
     }
 
     // TD-83 (#636, audit #527): a document added to the Revision becomes the side's remembered document as well as the active

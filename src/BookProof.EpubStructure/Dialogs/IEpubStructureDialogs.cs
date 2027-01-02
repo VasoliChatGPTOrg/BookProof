@@ -19,6 +19,9 @@ public interface IEpubStructureDialogs<in TOwner> : IDialogPresenter<TOwner>
     Task<FileNameChoice?> FileNameAsync( TOwner owner, FileNameRequest request ) =>
         ShowAsync<FileNameChoice?>( owner, new FileNameDialog( request ) );
 
+    Task<bool> ReviewSpineMoveAsync( TOwner owner, SpineMoveReview review ) =>
+        ShowAsync<bool>( owner, new SpineMoveDialog( review ) );
+
     Task<int?> TocLevelAsync( TOwner owner ) =>
         ShowAsync<int?>( owner, new TocLevelDialog() );
 

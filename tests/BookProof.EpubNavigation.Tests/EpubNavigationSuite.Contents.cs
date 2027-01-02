@@ -27,6 +27,39 @@ public sealed partial class EpubNavigationSuite
         Assert.Equal( expected, session.Project.After!.GetDocumentSource( "nav.xhtml" ) );
     }
 
+    // #755. Moving a chapter changes the spine, not the author's contents order, labels, nesting or fragment links.
+    [ Fact( DisplayName = "A spine move survives EPUB export with both chapter anchors intact and one Undo restores reading order" ) ]
+    public async Task ReopenMovedSpineChapter()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var book = await ContentsBook( ContentsNavigation.Replace( "b.xhtml", "b.xhtml#section", StringComparison.Ordinal ) );
+        var ( session, original, rows ) = OpenContents( book );
+        await session.MoveInSpineAsync( "b.xhtml", - 1, ct: token );
+        var reopened = await ReloadExportAsync( "moved.epub", session.Project.After!, token );
+        Assert.Equal( [ "b.xhtml", "a.xhtml" ], reopened.Documents.Select( document => document.Path ) );
+        var moved = VerifyContents( reopened );
+        Assert.Equal<int?>( [ 2, 2, 1 ], moved.Select( row => row.SpineIndex ) );
+        Assert.True( moved[ 2 ].BeforePreviousInSpine );
+
+        await session.UndoAsync( ct: token );
+        var restored = session.Project.After!;
+        Assert.Equal( [ "a.xhtml", "b.xhtml" ], restored.Documents.Select( document => document.Path ) );
+        Assert.Equal<TocRow>( rows, VerifyContents( restored ) );
+        Assert.False( session.CanUndo );
+
+        ImmutableArray<TocRow> VerifyContents( Book candidate )
+        {
+            var form = TableOfContents.Read( candidate );
+            Assert.Equal( original.Source, form.Source );
+            Assert.Equal( Hierarchy( original ), Hierarchy( form ) );
+            var links = TableOfContents.Rows( candidate, form, form.Entries );
+            Assert.All( links, row => Assert.Null( row.Problem ) );
+            Assert.Equal( "Detail", candidate.FindDocument( "a.xhtml" )!.Dom.GetElementById( "detail" )!.TextContent );
+            Assert.Equal( "Section", candidate.FindDocument( "b.xhtml" )!.Dom.GetElementById( "section" )!.TextContent );
+            return links;
+        }
+    }
+
     // Issue #414 ("previous/next chapter distinct from previous/next heading"): the headings of one chapter, whether the contents name them or not, for the way from heading to heading.
     [ Fact( DisplayName = "The headings of a chapter have their text, their place, the anchor they have and a level below the highest of the chapter" ) ]
     public void ReadsHeadings()

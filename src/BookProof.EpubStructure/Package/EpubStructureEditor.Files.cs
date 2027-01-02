@@ -12,7 +12,7 @@ public sealed partial class EpubStructureEditor<TOwner>
     {
         if ( host.Files is not { } files )
             return;
-        var changed = await ApplyToFilesAsync( () => files.ChangeAsync( action, file, ChooseFileNameAsync ) );
+        var changed = await ApplyToFilesAsync( ChangeAsync );
         if ( changed is null || !ReferenceEquals( files, host.Files ) )
             return;
         var path = changed.Path;
@@ -32,6 +32,26 @@ public sealed partial class EpubStructureEditor<TOwner>
             EpubFileAction.MergeNext => ControlsText.Format( EpubStructureText.DocumentsMerged, changed.Previous!, path ),
             _ => throw new ArgumentOutOfRangeException( nameof( action ) )
         };
+        return;
+
+        async Task<EpubFileChange?> ChangeAsync()
+        {
+            if ( action is EpubFileAction.MoveUp or EpubFileAction.MoveDown )
+            {
+                if ( file() is not { } pathToMove || files.Revision is not { } revision )
+                    return null;
+                var session = Session;
+                var version = session.ChangeVersion;
+                var snapshot = await session.ReadRevisionAsync();
+                var review = await Task.Run( () => SpineMoveReview.Read( snapshot, pathToMove, action == EpubFileAction.MoveUp ) );
+                if ( !Current() || !await host.Dialogs.ReviewSpineMoveAsync( host.Owner, review ) || !Current() )
+                    return null;
+
+                bool Current() => !host.Closed && ReferenceEquals( session, Session ) && ReferenceEquals( files, host.Files )
+                    && ReferenceEquals( revision, files.Revision ) && version == session.ChangeVersion && file() == pathToMove;
+            }
+            return await files.ChangeAsync( action, file, ChooseFileNameAsync );
+        }
     }
 
     /// <summary>
