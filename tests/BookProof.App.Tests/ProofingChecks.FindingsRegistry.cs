@@ -179,7 +179,8 @@ public sealed partial class ProofingChecks
             Assert.Equal( FindingsRunState.Running, studio.Findings.RunState( studio.Session, FindingSource.Validation ) );
             // The running validation holds the command router, so Cancel is clicked as a person would.
             studio.Commands[ "validation-cancel" ].OfType<Button>().First().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => studio.GlobalStatus.Text == UiText.ValidationCanceled );
+            var canceled = CanceledValidationStatus( book );
+            WaitForUi( () => studio.GlobalStatus.Text == canceled );
         }
         finally
         {

@@ -428,6 +428,10 @@ public sealed partial class ProofingChecks
         InspectionRow[] Listed() => [ .. list.Items.OfType<InspectionRow>() ];
     }
 
+    // #749. The cancellation identifies the revision even if another source has since gained focus.
+    private static string CanceledValidationStatus( Book book ) =>
+        ControlsText.Format( ControlsText.TwoPartDetail, ControlsText.Format( ShellText.SettingsChoice, ControlsText.Revision, book.Name ), UiText.ValidationCanceled );
+
     // Issue #470 (run/cancel, stale results invalidation, no false pass): Cancel stops the running validation from the
     // Validation ribbon although that run holds the command router; the last completed result stays listed with its own
     // stale state, the cancelled run records nothing, and a later run validates normally. Issue #470 (Cancel in the EPUB
@@ -440,6 +444,7 @@ public sealed partial class ProofingChecks
         var analysis = gate.Analysis;
         var studio = ShowValidationStudio( analysis );
         var book = LoadSecondChapterProblems( studio, "<p id='cancel-twice'>One</p><p id='cancel-twice'>Two</p>" );
+        var canceled = CanceledValidationStatus( book );
         Execute( studio, "validation" );
         var bytes = Snapshot( book );
         var completed = analysis.Validation;
@@ -461,9 +466,9 @@ public sealed partial class ProofingChecks
             // #646 and #470 (914ca121). Interrupt the running check without replacing the router's pending command.
             var pending = studio.CommandTask;
             epubCancel.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => studio.GlobalStatus.Text == UiText.ValidationCanceled );
+            WaitForUi( () => studio.GlobalStatus.Text == canceled );
             Assert.True( ReferenceEquals( studio.CommandTask, pending ) );
-            Assert.True( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == FindingsText.NoValidationRunning
+            Assert.True( studio.GlobalStatus.Text == canceled && studio.CommandUnavailable( "validation-cancel" ) == FindingsText.NoValidationRunning
                 && !Find<DockPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
             Assert.True( counter.Text == FindingsText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),
                 "A cancelled validation presented the result of the earlier profile as current: " + counter.Text );
@@ -476,7 +481,7 @@ public sealed partial class ProofingChecks
         Assert.True( analysis.ValidationRuns == runs && ReferenceEquals( analysis.Validation, completed ) && list.Items.OfType<InspectionRow>().All( completed.Issues.Contains )
             && counter.Text == FindingsText.ValidationStale,
             "The cancelled run recorded a result" );
-        Assert.True( studio.GlobalStatus.Text == UiText.ValidationCanceled && Preserved( book, bytes ), "The cancelled run changed the status or the book" );
+        Assert.True( studio.GlobalStatus.Text == canceled && Preserved( book, bytes ), "The cancelled run changed the status or the book" );
 
         gate.Blocked = false;
         Execute( studio, "validation" );

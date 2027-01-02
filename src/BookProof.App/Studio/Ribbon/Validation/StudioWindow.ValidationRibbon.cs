@@ -44,12 +44,7 @@ public sealed partial class StudioWindow
     /// Stops the running validation. Its result is discarded, so the Problems list, the counters and the report keep the
     /// last completed validation with its own state: stale stays stale and nothing unvalidated is reported as passed.
     /// </summary>
-    private void CancelValidation()
-    {
-        if ( !Work.Cancel( WorkKind.Validating ) )
-            return;
-        GlobalStatus.Text = UiText.ValidationCanceled;
-    }
+    private void CancelValidation() => Work.Cancel( WorkKind.Validating );
 
     private void ShowValidationCancelAvailability() => UpdateCommandAvailability( [ ValidationRunCommands.CancelValidation ] );
 

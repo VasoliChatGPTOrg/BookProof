@@ -4,12 +4,13 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
-    // #749. Hold a real check open, switch to the original and cancel only the validation from the status bar.
+    // #749. Both the ribbon and the status bar must cancel only the revision check after switching to the original.
     [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Revision validation can be stopped independently or report completion without taking focus from the original" ) ]
-    [ InlineData( true ) ]
-    [ InlineData( false ) ]
-    public void RevisionCheckFromOriginal( bool stop )
+    [ InlineData( true, false ) ]
+    [ InlineData( true, true ) ]
+    [ InlineData( false, false ) ]
+    public void RevisionCheckFromOriginal( bool stop, bool fromRibbon )
     {
         using var gate = new ValidationGate();
         var studio = OpenFindingsNavigationStudio( gate.Analysis, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Revision</title></head><body><p>Revision</p></body></html>" );
@@ -31,12 +32,22 @@ public sealed partial class ShellChecks
             }
             var otherCanceled = false;
             using var search = studio.Work.Begin( WorkKind.Searching, UiText.WorkSearching, () => otherCanceled = true );
-            var cancel = Find<Button>( studio, "StudioWorkCancel" );
-            cancel.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            var menu = cancel.ContextMenu!;
-            var validation = menu.Items.OfType<MenuItem>().Single( item => item.Header is string title && title.Contains( owner, StringComparison.Ordinal ) );
-            validation.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
-            menu.Close();
+            if ( fromRibbon )
+            {
+                var action = studio.Commands[ "validation-cancel" ].OfType<Button>().First();
+                Assert.True( action.IsEnabled );
+                action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                WaitForUi( () => !studio.Work.IsRunning( WorkKind.Validating ) );
+            }
+            else
+            {
+                var cancel = Find<Button>( studio, "StudioWorkCancel" );
+                cancel.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                var menu = cancel.ContextMenu!;
+                var validation = menu.Items.OfType<MenuItem>().Single( item => item.Header is string title && title.Contains( owner, StringComparison.Ordinal ) );
+                validation.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+                menu.Close();
+            }
             Assert.False( studio.Work.IsRunning( WorkKind.Validating ) );
             Assert.True( studio.Work.IsRunning( WorkKind.Searching ) );
             Assert.False( otherCanceled );
@@ -47,13 +58,16 @@ public sealed partial class ShellChecks
             Assert.Contains( UiText.ValidationCanceled, studio.GlobalStatus.Text!, StringComparison.Ordinal );
         } );
         Assert.Equal( BookSide.Original, studio.State.ActiveSide );
-        SaveCapture( studio, stop ? "win19-749-validation-canceled.png" : "win19-749-validation-complete.png" );
-
-        if ( !stop )
+        if ( stop )
+        {
+            SaveCapture( studio, fromRibbon ? "win19-749-ribbon-canceled.png" : "win19-749-validation-canceled.png" );
+        }
+        else
         {
             Assert.True( studio.Views[ BookSide.Original ].Editors[ "original.html" ].IsKeyboardFocusWithin );
             Assert.Contains( studio.Session.Project.After!.Name, studio.GlobalStatus.Text!, StringComparison.Ordinal );
             Assert.Contains( ShellText.ValidationPanel, studio.GlobalStatus.Text!, StringComparison.Ordinal );
+            SaveCapture( studio, "win19-749-validation-complete.png" );
         }
         return;
 

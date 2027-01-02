@@ -106,6 +106,7 @@ public sealed partial class StudioWindow
             {
                 cancel();
                 UpdateValidationStatus();
+                GlobalStatus.Text = canceled;
             }, canceled ),
             RenderValidationCommands,
             PresentAsync );
