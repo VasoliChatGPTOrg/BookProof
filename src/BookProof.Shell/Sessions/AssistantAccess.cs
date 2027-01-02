@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Threading;
+using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Shell;
 
