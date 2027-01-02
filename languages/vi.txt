@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Di chuyển xuống
 ShellText.LocateMissingFile	Tìm tệp bị thiếu {0}
 ShellText.BookHelp	Trợ giúp
 ShellText.BookSamples	Tệp mẫu
+ShellText.SaveProjectCopy	Lưu bản sao
+ShellText.ProjectCopySaved	Đã lưu bản sao dự án. Nơi lưu hiện tại không thay đổi.
+ShellText.ChooseAnotherDestination	Chọn nơi lưu khác. Dự án đang dùng tệp này.
 SourceEditingErrors.BrokenLinkMessage	Liên kết “{0}” trỏ đến tài nguyên hoặc phân đoạn không có trong sách.
 SourceEditingErrors.BrokenLinkRule	Liên kết hỏng
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Không thể định vị chính xác thẻ nguồn; đã hủy việc dọn dẹp.

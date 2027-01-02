@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Mozgatás lefelé
 ShellText.LocateMissingFile	A hiányzó fájl megkeresése ({0})
 ShellText.BookHelp	Súgó
 ShellText.BookSamples	Mintafájlok
+ShellText.SaveProjectCopy	Másolat mentése
+ShellText.ProjectCopySaved	A projekt másolata elkészült. A jelenlegi mentési hely nem változott.
+ShellText.ChooseAnotherDestination	Válasszon másik mentési helyet. A projekt már használja ezt a fájlt.
 SourceEditingErrors.BrokenLinkMessage	A(z) „{0}” link olyan erőforrást vagy töredéket nevez meg, amely nincs a könyvben.
 SourceEditingErrors.BrokenLinkRule	Hibás link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	A pontos forrástag nem található; a tisztítás megszakítva.

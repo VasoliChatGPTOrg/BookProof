@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	yIghIrmoH
 ShellText.LocateMissingFile	ta {0} Dachbogh yInej
 ShellText.BookHelp	QaH
 ShellText.BookSamples	chovnatlh tamey
+ShellText.SaveProjectCopy	velqa' yIchoq
+ShellText.ProjectCopySaved	jInmol velqa' choqlu'pu'. choHbe'pu' ghoch.
+ShellText.ChooseAnotherDestination	ghoch pIm yIwIv. teywI'vam lo'taH jInmol.
 SourceEditingErrors.BrokenLinkMessage	jo 'ay' ghap ngu' rarwI' “{0}”, 'ach paqDaq tu'lu'be'.
 SourceEditingErrors.BrokenLinkRule	rarwI' ghorlu'pu'bogh
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Hal Doch per SamlaHbe' BookProof; Say'moHghach qIllu'pu'.

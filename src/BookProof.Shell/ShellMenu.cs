@@ -22,6 +22,7 @@ internal static class ShellMenu
             () => ShellText.MenuSaveAndExport,
             ( ProjectFileCommands.Save, 10, () => ShellText.SaveProject ),
             ( ProjectLifecycleCommands.SaveAs, 20, () => ShellText.SaveProjectAs ),
+            ( ProjectLifecycleCommands.SaveCopy, 25, () => ShellText.SaveProjectCopy ),
             ( ProjectFileCommands.Export, 30, () => ControlsText.ExportEPUB ) );
 
         Section( "sources", 30, () => ShellText.MenuSources,

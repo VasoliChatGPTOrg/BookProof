@@ -104,6 +104,7 @@ public sealed partial class StudioWindow
     {
         yield return ( "save", ShellText.SaveProject );
         yield return ( "save-project-as", ShellText.SaveProjectAs );
+        yield return ( "save-project-copy", ShellText.SaveProjectCopy );
         yield return ( "project-properties", ShellText.ProjectProperties );
         // Reading and Print use the revision. Never silently switch books from the original's menu.
         if ( side != BookSide.Revision )

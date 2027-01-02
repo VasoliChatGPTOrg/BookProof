@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	མར་སྤོ
 ShellText.LocateMissingFile	བོར་བའི་ཡིག་ཆ་{0} ཚོལ
 ShellText.BookHelp	རོགས་རམ
 ShellText.BookSamples	དཔེ་མཚོན་ཡིག་ཆ
+ShellText.SaveProjectCopy	བུ་དཔེ་གཞག
+ShellText.ProjectCopySaved	ལས་གཞིའི་བུ་དཔེ་བཞག་ཟིན། ད་ལྟའི་འཇོག་གནས་མ་འགྱུར།
+ShellText.ChooseAnotherDestination	གནས་གཞན་ཞིག་འདེམས། ལས་གཞི་འདིས་ཡིག་ཆ་འདི་སྤྱོད་བཞིན་ཡོད།
 SourceEditingErrors.BrokenLinkMessage	འབྲེལ་ཐག “{0}” ཞེས་པས་གླེགས་བམ་ན་མེད་པའི་རྒྱུ་ཆའམ་ཟུར་ཞིག་སྟོན་ནོ།
 SourceEditingErrors.BrokenLinkRule	ཆད་པའི་འབྲེལ་ཐག
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	གཞི་ཡིག་གི་བྱང་བུ་ངེས་པར་རྙེད་མ་ནུས་སོ། བྱི་དོར་བཤོལ་ལོ།

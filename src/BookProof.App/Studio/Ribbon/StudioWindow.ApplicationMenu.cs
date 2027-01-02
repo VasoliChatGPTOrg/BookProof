@@ -42,6 +42,7 @@ public sealed partial class StudioWindow
                 project => PresentWorkspaceAsync( () => AdoptProject( project, null ), RefreshAfterStructureChangeAsync, UpdateFileCommands ),
                 project => SaveLivePathAsync( FilePatterns.ProjectFileName( project ), FilePatterns.Project ),
                 SaveProjectToAsync,
+                Writes.SaveProjectCopyAsync,
                 path => LoadProjectLiveAsync( path ),
                 () => FileCommandUnavailable( ProjectFileCommands.Save ),
                 message => DialogViewWindow.ShowAsync<object?>( this, new RibbonNoticeDialog( ShellText.ProjectProperties, message ) ),

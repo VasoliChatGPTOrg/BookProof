@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Прѣставити долоу
 ShellText.LocateMissingFile	Обрѣсти погꙑбъшии съвитъкъ {0}
 ShellText.BookHelp	Помощь
 ShellText.BookSamples	Съвитъци въ образъ
+ShellText.SaveProjectCopy	Съхранити прѣписъ
+ShellText.ProjectCopySaved	Прѣписъ дѣла съхраненъ. Нꙑнѣшьнеѥ мѣсто не измѣни сѧ.
+ShellText.ChooseAnotherDestination	Избери ино мѣсто. Дѣло ѹже оупотрѣблѧѥтъ свитъкъ сь.
 SourceEditingErrors.BrokenLinkMessage	Съвѫзъ «{0}» именоуѥтъ вещь или оукроухъ, ихъже нѣстъ въ кънигахъ.
 SourceEditingErrors.BrokenLinkRule	Прѣтръженъ съвѫзъ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Не обрѣте сѧ истоѥ знаменіѥ въ источьницѣ; очищеніѥ оставлено.

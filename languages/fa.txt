@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	انتقال به پایین
 ShellText.LocateMissingFile	یافتن فایل گم‌شدهٔ ⁨{0}⁩
 ShellText.BookHelp	راهنما
 ShellText.BookSamples	فایل‌های نمونه
+ShellText.SaveProjectCopy	ذخیرهٔ یک نسخه
+ShellText.ProjectCopySaved	یک نسخه از پروژه ذخیره شد. مقصد کنونی تغییر نکرد.
+ShellText.ChooseAnotherDestination	مقصد دیگری انتخاب کنید. پروژه از این پرونده استفاده می‌کند.
 SourceEditingErrors.BrokenLinkMessage	پیوند «⁨{0}⁩» به منبع یا بخشی اشاره دارد که در کتاب نیست.
 SourceEditingErrors.BrokenLinkRule	پیوند شکسته
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	محل دقیق تگ در کد منبع پیدا نشد؛ پاک‌سازی لغو شد.

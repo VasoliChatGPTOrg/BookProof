@@ -102,6 +102,61 @@ public sealed partial class ShellChecks
         Assert.True( !studio.IsVisible && File.Exists( path ) );
     }
 
+    // #744. Read the actual project files after a keyboard save to distinguish a copy from a renamed working project.
+    [ AvaloniaTheory( DisplayName = "Save a Copy preserves the working project and draft history while Save As redirects the next keyboard save" ) ]
+    [ InlineData( "save-project-copy", true ) ]
+    [ InlineData( "save-project-as", false ) ]
+    public void ProjectDestinationAfterSavingElsewhere( string command, bool copy )
+    {
+        var studio = Track( new StudioWindow( ScriptedRuntime( configurationDirectory: TempDirectory ), "edit" ) );
+        studio.Show();
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        Execute( studio, "view-code" );
+        var working = Path.Combine( TempDirectory, "working.bookproof" );
+        var destination = Path.Combine( TempDirectory, "elsewhere.bookproof" );
+        Pump( studio.SaveProjectToAsync( working ) );
+        var previous = File.ReadAllBytes( working );
+        var recent = studio.RecentFiles.Read();
+        var session = studio.Session;
+        var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "First correction" );
+        var draft = buffer.Draft;
+        var history = session.HistoryCount;
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( destination );
+        Execute( studio, command );
+
+        Assert.Same( session, studio.Session );
+        Assert.Equal( previous, File.ReadAllBytes( working ) );
+        Assert.Contains( "First correction", ReadChapter( destination ), StringComparison.Ordinal );
+        var copied = File.ReadAllBytes( destination );
+        Assert.Equal( copy, session.Dirty );
+        Assert.Equal( copy, buffer.Modified );
+        if ( copy )
+        {
+            Assert.Equal( recent, studio.RecentFiles.Read() );
+            Assert.Equal( history, session.HistoryCount );
+            Assert.True( buffer.CanUndo );
+            Execute( studio, "undo" );
+            Assert.False( buffer.Modified );
+            Execute( studio, "redo" );
+            Assert.Equal( draft, buffer.Draft );
+        }
+        else
+        {
+            Assert.Contains( studio.RecentFiles.Read(), entry => entry.Kind == RecentFileKind.Project && entry.Path == destination );
+        }
+
+        studio.Files.SavePath = ( _, _ ) => throw new InvalidOperationException( "The active project already has a path" );
+        RewriteDraft( studio, buffer.Path, "First correction", "Second correction" );
+        KeyStroke( studio, Key.S, CommandKey, PhysicalKey.S, "s" );
+        PumpCommand( studio );
+        Assert.False( session.Dirty );
+        Assert.Contains( "Second correction", ReadChapter( copy ? working : destination ), StringComparison.Ordinal );
+        Assert.Equal( copy ? copied : previous, File.ReadAllBytes( copy ? destination : working ) );
+        studio.CloseTestSession();
+
+        string ReadChapter( string path ) => Task.Run( () => ReviewProject.LoadAsync( path ) ).GetAwaiter().GetResult().After!.GetDocumentSource( buffer.Path );
+    }
+
     [ AvaloniaFact( DisplayName = "Save paths keep the format extension that a platform dialog omitted without replacing an unconfirmed file" ) ]
     public void SavePathsKeepFormatExtension()
     {
@@ -209,8 +264,8 @@ public sealed partial class ShellChecks
         Assert.True( studio.InspectorHost.IsVisible && buffer.Draft == draft );
     }
 
-    [ AvaloniaFact( DisplayName = "EPUB export protects every live input before applying pending drafts" ) ]
-    public void EpubExportProtectsEveryLiveInput()
+    // #744. Both project copies and EPUB exports must refuse the same set of live inputs.
+    private ( StudioWindow Studio, string[] Inputs ) OpenProtectedInputs( string projectName )
     {
         var directory = Path.Combine( TempDirectory, "export-inputs" );
         Directory.CreateDirectory( directory );
@@ -223,9 +278,42 @@ public sealed partial class ShellChecks
         var studio = OpenBooks( Task.Run( () => Book.LoadAsync( original ) ).GetAwaiter().GetResult(),
             Task.Run( () => Book.LoadAsync( revision ) ).GetAwaiter().GetResult() );
         Pump( studio.LoadLivePdfAsync( File.ReadAllBytes( pdf ), "scan.pdf", sourcePath: pdf ) );
-        var projectPath = Path.Combine( directory, "project.epub" );
+        var projectPath = Path.Combine( directory, projectName );
         Pump( studio.SaveProjectToAsync( projectPath ) );
-        var paths = new[] { original, revision, pdf, projectPath };
+        return ( studio, [ original, revision, pdf, projectPath ] );
+    }
+
+    // #744. A picker can return an existing input even if its extension differs from the requested format.
+    [ AvaloniaFact( DisplayName = "Save a Copy protects the current project, both book inputs and the source PDF" ) ]
+    public void ProjectCopyProtectsEveryLiveInput()
+    {
+        var ( studio, paths ) = OpenProtectedInputs( "current.bookproof" );
+        var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "Pending correction" );
+        var draft = buffer.Draft;
+        var recent = studio.RecentFiles.Read();
+        foreach ( var path in paths )
+        {
+            var previous = File.ReadAllBytes( path );
+            var asked = false;
+            studio.Files.SavePath = ( _, _ ) =>
+            {
+                asked = true;
+                return Task.FromResult<string?>( path );
+            };
+            Execute( studio, "save-project-copy" );
+            Assert.True( asked );
+            Assert.Equal( previous, File.ReadAllBytes( path ) );
+            Assert.True( buffer.Modified && buffer.CanUndo );
+            Assert.Equal( draft, buffer.Draft );
+            Assert.Equal( recent, studio.RecentFiles.Read() );
+        }
+        studio.CloseTestSession();
+    }
+
+    [ AvaloniaFact( DisplayName = "EPUB export protects every live input before applying pending drafts" ) ]
+    public void EpubExportProtectsEveryLiveInput()
+    {
+        var ( studio, paths ) = OpenProtectedInputs( "project.epub" );
         var before = paths.Select( File.ReadAllBytes ).ToArray();
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         var draft = ReplaceDemoError( studio, buffer, "Protected draft" );

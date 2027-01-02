@@ -25,6 +25,15 @@ public sealed partial class ReviewProject
 
     public bool RequiresCompatibilityCopy => CompatibilitySourcePath is not null;
 
+    // #744. Only the staged revision, review decisions and view positions change for a copy.
+    // Preserve unknown archive entries and feature sections exactly as the regular save does.
+    internal ReviewProject CopyForSave()
+    {
+        var copy = ( ReviewProject ) MemberwiseClone();
+        copy.ReplaceWorkspace( WorkspaceState.Restore( Workspace, Before, After, !PdfContent.IsDefault ) );
+        return copy;
+    }
+
     public string ValidateSaveDestination( string path )
     {
         var full = Path.GetFullPath( path );

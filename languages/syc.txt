@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	ܫܢܐ ܠܬܚܬ
 ShellText.LocateMissingFile	ܒܥܝ ܛܘܡܣܐ ܕܐܒܕ ⁨{0}⁩
 ShellText.BookHelp	ܥܘܕܪܢܐ
 ShellText.BookSamples	ܛܘܡ̈ܣܐ ܕܛܘܦܣܐ
+ShellText.SaveProjectCopy	ܢܛܪ ܨܚܚܐ
+ShellText.ProjectCopySaved	ܨܚܚܐ ܕܦܘܠܚܢܐ ܐܬܢܛܪ܀ ܐܬܪܐ ܕܗܫܐ ܠܐ ܐܫܬܚܠܦ܀
+ShellText.ChooseAnotherDestination	ܓܒܝ ܐܬܪܐ ܐܚܪܢܐ܀ ܦܘܠܚܢܐ ܟܕܘ ܡܫܬܡܫ ܒܟܬܒܐ ܗܢܐ܀
 SourceEditingErrors.BrokenLinkMessage	ܐܣܘܪܐ “⁨{0}⁩” ܡܫܡܗ ܦܘܪܣܐ ܐܘ ܩܨܝܐ ܕܠܝܬܘܗܝ ܒܟܬܒܐ.
 SourceEditingErrors.BrokenLinkRule	ܐܣܘܪܐ ܬܒܝܪܐ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ܠܐ ܡܨܝܐ ܕܢܫܬܟܚ ܬܓܐ ܕܡܒܘܥܐ ܒܚܬܝܬܘܬܐ؛ ܕܘܟܝܐ ܐܬܒܛܠ.

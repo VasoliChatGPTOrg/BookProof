@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	ⲡⲱⲱⲛⲉ ⲉⲡⲉⲥⲏⲧ
 ShellText.LocateMissingFile	ϣⲓⲛⲉ ⲛⲥⲁ ⲡⲧⲟⲙⲟⲥ ⲉⲛⲧⲁϥⲥⲱⲣⲙ {0}
 ShellText.BookHelp	ⲃⲟⲏⲑⲉⲓⲁ
 ShellText.BookSamples	ⲧⲟⲙⲟⲥ ⲛⲥⲙⲟⲧ
+ShellText.SaveProjectCopy	ϩⲁⲣⲉϩ ⲉⲩⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ
+ShellText.ProjectCopySaved	ⲁⲩϩⲁⲣⲉϩ ⲉⲡⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ. ⲙⲡⲉⲡⲙⲁ ϣⲓⲃⲉ.
+ShellText.ChooseAnotherDestination	ⲥⲱⲧⲡ ⲛⲕⲉⲙⲁ. ⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ ⲣⲭⲣⲉⲓⲁ ⲏⲇⲏ ⲙⲡⲉⲓϫⲱⲱⲙⲉ.
 SourceEditingErrors.BrokenLinkMessage	ⲧⲙⲣⲣⲉ “{0}” ⲧⲁⲩⲟ ⲛⲟⲩϩⲩⲗⲏ ⲏ ⲟⲩⲕⲗⲁⲥⲙⲁ ⲉⲛϥϩⲙ ⲡϫⲱⲱⲙⲉ ⲁⲛ.
 SourceEditingErrors.BrokenLinkRule	ⲙⲣⲣⲉ ⲉⲥϭⲟϫⲡ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ⲙⲡⲟⲩϣϭⲙϭⲟⲙ ⲉϭⲓⲛⲉ ⲛⲧⲉⲥⲫⲣⲁⲅⲓⲥ ⲉⲧⲟⲣϫ ϩⲛ ⲧⲡⲏⲅⲏ; ⲁⲩⲟⲩⲱⲥϥ ⲙⲡⲧⲃⲃⲟ.

@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Movar adinfre
 ShellText.LocateMissingFile	Trovar la mankanta arkivo {0}
 ShellText.BookHelp	Helpo
 ShellText.BookSamples	Exempla arkivi
+ShellText.SaveProjectCopy	Konservar kopio
+ShellText.ProjectCopySaved	Kopio dil projeto konservesis. La nuna destino ne chanjesis.
+ShellText.ChooseAnotherDestination	Selektez altra destino. La projeto ja uzas ica arkivo.
 SourceEditingErrors.BrokenLinkMessage	La ligilo “{0}” indikas rezurso o fragmento qua ne esas en la libro.
 SourceEditingErrors.BrokenLinkRule	Ruptita ligilo
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	La exakta fonto-balizo ne povas trovesar; la netigo nuligesis.

@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	हेट्ठं णेह
 ShellText.LocateMissingFile	णट्ठं संचिअं {0} अण्णेसह
 ShellText.BookHelp	साहेज्जं
 ShellText.BookSamples	णिदंसणसंचिआओ
+ShellText.SaveProjectCopy	पडिलेहं रक्खेह
+ShellText.ProjectCopySaved	पकप्पस्स पडिलेहो रक्खिओ। वट्टमाणं ठाणं ण पलिवट्टिअं।
+ShellText.ChooseAnotherDestination	अण्णं ठाणं चुणेह। एसो लेहो पकप्पे पुव्वं चेव पउत्तो।
 SourceEditingErrors.BrokenLinkMessage	संबंधो “{0}” तं साहणं खंडं वा णिद्दिसइ जं पोत्थए णत्थि.
 SourceEditingErrors.BrokenLinkRule	भग्गो संबंधो
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	उग्गमे णिच्छिअं लंछणं लहिउं ण तीरइ; पमज्जणं णिवारिअं.

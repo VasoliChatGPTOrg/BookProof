@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Siirrä alas
 ShellText.LocateMissingFile	Etsi puuttuva tiedosto {0}
 ShellText.BookHelp	Ohje
 ShellText.BookSamples	Esimerkkitiedostot
+ShellText.SaveProjectCopy	Tallenna kopio
+ShellText.ProjectCopySaved	Projektin kopio tallennettiin. Nykyinen tallennuskohde ei muuttunut.
+ShellText.ChooseAnotherDestination	Valitse toinen kohde. Projekti käyttää jo tätä tiedostoa.
 SourceEditingErrors.BrokenLinkMessage	Linkki ”{0}” viittaa resurssiin tai tunnusosaan, jota kirjassa ei ole.
 SourceEditingErrors.BrokenLinkRule	Rikkinäinen linkki
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tarkkaa lähdekoodin tagia ei löydy; siivous peruutettiin.

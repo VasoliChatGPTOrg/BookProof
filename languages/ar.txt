@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	نقل لأسفل
 ShellText.LocateMissingFile	تحديد موقع الملف المفقود ⁨{0}⁩
 ShellText.BookHelp	المساعدة
 ShellText.BookSamples	ملفات نموذجية
+ShellText.SaveProjectCopy	حفظ نسخة
+ShellText.ProjectCopySaved	حُفظت نسخة من المشروع. لم تتغيّر الوجهة الحالية.
+ShellText.ChooseAnotherDestination	اختر وجهة أخرى. يستخدم المشروع هذا الملف بالفعل.
 SourceEditingErrors.BrokenLinkMessage	يشير الرابط «⁨{0}⁩» إلى مورد أو مقطع غير موجود في الكتاب.
 SourceEditingErrors.BrokenLinkRule	رابط معطوب
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	يتعذّر تحديد موضع وسم المصدر بدقة؛ أُلغي التنظيف.

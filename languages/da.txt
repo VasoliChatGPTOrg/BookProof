@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Flyt ned
 ShellText.LocateMissingFile	Find den manglende fil {0}
 ShellText.BookHelp	Hjælp
 ShellText.BookSamples	Eksempelfiler
+ShellText.SaveProjectCopy	Gem en kopi
+ShellText.ProjectCopySaved	En kopi af projektet er gemt. Den aktuelle destination er uændret.
+ShellText.ChooseAnotherDestination	Vælg en anden destination. Projektet bruger allerede denne fil.
 SourceEditingErrors.BrokenLinkMessage	Linket ”{0}” henviser til en ressource eller et fragment, der ikke findes i bogen.
 SourceEditingErrors.BrokenLinkRule	Brudt link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Det nøjagtige kildetag kan ikke findes; oprydningen blev annulleret.

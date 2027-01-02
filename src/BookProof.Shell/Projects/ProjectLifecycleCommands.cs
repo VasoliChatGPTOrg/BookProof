@@ -6,6 +6,7 @@ namespace Vipl.BookProof.Shell;
 public sealed record ProjectLifecycleActions( Func<ReviewProject, Task> Present,
     Func<ReviewProject, Task<string?>> ChoosePath,
     Func<string, Task> Save,
+    Func<string, Task> SaveCopy,
     Func<string, Task> Load,
     Func<string?> SaveUnavailable,
     Func<string, Task> Properties,
@@ -18,6 +19,7 @@ public sealed class ProjectLifecycleCommands( Func<EditingSession> current, Func
     internal const string Create = "new-project";
     internal const string Close = "close-project";
     internal const string SaveAs = "save-project-as";
+    internal const string SaveCopy = "save-project-copy";
     internal const string Revert = "revert-project";
     internal const string Properties = "project-properties";
 
@@ -25,6 +27,7 @@ public sealed class ProjectLifecycleCommands( Func<EditingSession> current, Func
         ( Create, nameof( ShellText.NewProject ), "plus" ),
         ( Close, nameof( ShellText.CloseProject ), "close" ),
         ( SaveAs, nameof( ShellText.SaveProjectAs ), "save" ),
+        ( SaveCopy, nameof( ShellText.SaveProjectCopy ), "save" ),
         ( Revert, nameof( ShellText.RevertProject ), "restore" ),
         ( Properties, nameof( ShellText.ProjectProperties ), "metadata" )
     ];
@@ -33,7 +36,8 @@ public sealed class ProjectLifecycleCommands( Func<EditingSession> current, Func
     {
         router.Register( Create, () => ResetAsync( actions ) );
         router.Register( Close, () => ResetAsync( actions ), NoProject );
-        router.Register( SaveAs, () => SaveAsAsync( actions ), actions.SaveUnavailable );
+        router.Register( SaveAs, () => SaveAsAsync( actions, actions.Save ), actions.SaveUnavailable );
+        router.Register( SaveCopy, () => SaveAsAsync( actions, actions.SaveCopy ), actions.SaveUnavailable );
         router.Register( Revert, () => RevertAsync( actions ), () => path() is null ? ShellText.NoSavedProject : null );
         router.Register( Properties, () => actions.Properties( DescribeProject( actions.PdfCaption, actions.PdfPath() ) ), NoProject );
     }
@@ -44,12 +48,12 @@ public sealed class ProjectLifecycleCommands( Func<EditingSession> current, Func
         return project.After is not null || project.Before is not null || !project.PdfContent.IsDefault ? null : ControlsText.NoBookSelected;
     }
 
-    private async Task SaveAsAsync( ProjectLifecycleActions actions )
+    private async Task SaveAsAsync( ProjectLifecycleActions actions, Func<string, Task> write )
     {
         var session = current();
         if ( await actions.ChoosePath( session.Project ) is { } destination && canReplace( session ) )
         {
-            await actions.Save( destination );
+            await write( destination );
         }
     }
 

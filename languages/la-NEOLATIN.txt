@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Move deorsum
 ShellText.LocateMissingFile	Reperi fasciculum absentem {0}
 ShellText.BookHelp	Auxilium
 ShellText.BookSamples	Fasciculi exemplares
+ShellText.SaveProjectCopy	Exemplar servare
+ShellText.ProjectCopySaved	Exemplar incepti servatum est. Locus destinatus non est mutatus.
+ShellText.ChooseAnotherDestination	Alium locum elige. Inceptum hoc fasciculo iam utitur.
 SourceEditingErrors.BrokenLinkMessage	Nexus “{0}” subsidium vel partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Nexus ruptus
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tessera fontis ipsa inveniri non potest; purgatio cancellata est.

@@ -47,6 +47,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
             ( "project", "close-project", 40 ),
             ( "save", "save", 10 ),
             ( "save", "save-project-as", 20 ),
+            ( "save", "save-project-copy", 25 ),
             ( "save", "export", 30 ),
             ( "sources", "open-original", 10 ),
             ( "sources", "open-pdf", 20 ),
@@ -61,6 +62,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
             ShellText.CloseProject,
             ShellText.SaveProject,
             ShellText.SaveProjectAs,
+            ShellText.SaveProjectCopy,
             ControlsText.ExportEPUB,
             ShellText.OpenOriginalBook,
             ShellText.OpenOriginalPDF,
@@ -1090,6 +1092,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
             writes.Add( name );
             return Task.CompletedTask;
         },
+                _ => Done(),
                 name =>
         {
             reads.Add( name );

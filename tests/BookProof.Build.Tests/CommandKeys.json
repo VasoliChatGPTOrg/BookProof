@@ -132,6 +132,7 @@
         "NewProject",
         "CloseProject",
         "SaveProjectAs",
+        "SaveProjectCopy",
         "RevertProject",
         "ProjectProperties"
       ]

@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	கீழே நகர்த்து
 ShellText.LocateMissingFile	காணாமல் போன {0} கோப்பைக் கண்டறி
 ShellText.BookHelp	உதவி
 ShellText.BookSamples	மாதிரிக் கோப்புகள்
+ShellText.SaveProjectCopy	நகலைச் சேமி
+ShellText.ProjectCopySaved	திட்டத்தின் நகல் சேமிக்கப்பட்டது. தற்போதைய சேமிப்பிடம் மாறவில்லை.
+ShellText.ChooseAnotherDestination	வேறு இடத்தைத் தேர்ந்தெடுக்கவும். திட்டம் ஏற்கெனவே இந்தக் கோப்பைப் பயன்படுத்துகிறது.
 SourceEditingErrors.BrokenLinkMessage	“{0}” இணைப்பு, நூலில் இல்லாத வளத்தை அல்லது துண்டைக் குறிப்பிடுகிறது.
 SourceEditingErrors.BrokenLinkRule	உடைந்த இணைப்பு
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	மூலத்தில் சரியான குறிச்சொல்லைக் கண்டறிய முடியவில்லை; தூய்மையாக்கம் ரத்துசெய்யப்பட்டது.

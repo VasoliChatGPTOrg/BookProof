@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Pindahkan ke bawah
 ShellText.LocateMissingFile	Cari file yang hilang {0}
 ShellText.BookHelp	Bantuan
 ShellText.BookSamples	File contoh
+ShellText.SaveProjectCopy	Simpan salinan
+ShellText.ProjectCopySaved	Salinan proyek disimpan. Tujuan saat ini tidak berubah.
+ShellText.ChooseAnotherDestination	Pilih tujuan lain. Proyek sudah menggunakan berkas ini.
 SourceEditingErrors.BrokenLinkMessage	Tautan “{0}” menyebut sumber daya atau fragmen yang tidak ada dalam buku.
 SourceEditingErrors.BrokenLinkRule	Tautan rusak
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tidak dapat menemukan tag sumber yang tepat; pembersihan dibatalkan.

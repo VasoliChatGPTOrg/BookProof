@@ -781,7 +781,8 @@
     "Register -> router.Register(Create)",
     "Register -> router.Register(Properties)",
     "Register -> router.Register(Revert)",
-    "Register -> router.Register(SaveAs)"
+    "Register -> router.Register(SaveAs)",
+    "Register -> router.Register(SaveCopy)"
   ],
   "src/BookProof.Shell/WorkspaceRegistry.cs": [
     "Register -> router.Register(command)"

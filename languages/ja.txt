@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	下へ移動
 ShellText.LocateMissingFile	見つからないファイル {0} を探す
 ShellText.BookHelp	ヘルプ
 ShellText.BookSamples	サンプルファイル
+ShellText.SaveProjectCopy	コピーを保存
+ShellText.ProjectCopySaved	プロジェクトのコピーを保存しました。現在の保存先は変更されていません。
+ShellText.ChooseAnotherDestination	別の保存先を選択してください。このファイルはすでにプロジェクトで使用されています。
 SourceEditingErrors.BrokenLinkMessage	リンク「{0}」が、書籍にないリソースまたはフラグメントを指しています。
 SourceEditingErrors.BrokenLinkRule	リンク切れ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	正確なソースのタグを特定できないため、整理をキャンセルしました。

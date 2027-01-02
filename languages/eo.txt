@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Movi malsupren
 ShellText.LocateMissingFile	Trovi la mankantan dosieron {0}
 ShellText.BookHelp	Helpo
 ShellText.BookSamples	Ekzemplaj dosieroj
+ShellText.SaveProjectCopy	Konservi kopion
+ShellText.ProjectCopySaved	Kopio de la projekto estas konservita. La nuna celo ne ŝanĝiĝis.
+ShellText.ChooseAnotherDestination	Elektu alian celon. La projekto jam uzas ĉi tiun dosieron.
 SourceEditingErrors.BrokenLinkMessage	La ligilo “{0}” nomas rimedon aŭ fragmenton, kiu ne estas en la libro.
 SourceEditingErrors.BrokenLinkRule	Rompita ligilo
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ne eblas trovi la precizan markon en la fonto; la purigo estis nuligita.

@@ -1104,4 +1104,13 @@
   <data name="BookSamples" xml:space="preserve">
     <value>Sample files</value>
   </data>
+  <data name="SaveProjectCopy" xml:space="preserve">
+    <value>Save a copy</value>
+  </data>
+  <data name="ProjectCopySaved" xml:space="preserve">
+    <value>Project copy saved. The active destination has not changed.</value>
+  </data>
+  <data name="ChooseAnotherDestination" xml:space="preserve">
+    <value>Choose a different destination. This file is already in use by the project.</value>
+  </data>
 </root>

@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Տեղափոխել ներքև
 ShellText.LocateMissingFile	Գտնել բացակայող {0} ֆայլը
 ShellText.BookHelp	Օգնություն
 ShellText.BookSamples	Նմուշային ֆայլեր
+ShellText.SaveProjectCopy	Պահպանել պատճենը
+ShellText.ProjectCopySaved	Նախագծի պատճենը պահպանվել է։ Ընթացիկ պահպանման վայրը չի փոխվել։
+ShellText.ChooseAnotherDestination	Ընտրեք այլ վայր։ Նախագիծն արդեն օգտագործում է այս ֆայլը։
 SourceEditingErrors.BrokenLinkMessage	«{0}» հղումը մատնանշում է ռեսուրս կամ հատված, որը գրքում չկա։
 SourceEditingErrors.BrokenLinkRule	Խզված հղում
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Հնարավոր չէ գտնել ճշգրիտ թեգը սկզբնական կոդում։ Մաքրումը չեղարկվեց։

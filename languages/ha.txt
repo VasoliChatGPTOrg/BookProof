@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Matsar ƙasa
 ShellText.LocateMissingFile	Nemo fayil ɗin da ya ɓace {0}
 ShellText.BookHelp	Taimako
 ShellText.BookSamples	Fayilolin misali
+ShellText.SaveProjectCopy	Ajiye kwafi
+ShellText.ProjectCopySaved	An ajiye kwafin aikin. Wurin ajiyar yanzu bai canza ba.
+ShellText.ChooseAnotherDestination	Zaɓi wani wurin ajiya. Aikin ya riga ya yi amfani da wannan fayil ɗin.
 SourceEditingErrors.BrokenLinkMessage	Mahaɗi “{0}” yana nufin fayil ko wuri da ba ya cikin littafin.
 SourceEditingErrors.BrokenLinkRule	Karyayyen mahaɗi
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ba a iya gano ainihin tambarin tushe ba; an soke tsaftacewa.

@@ -456,7 +456,7 @@ public sealed partial class ShellChecks
         string[] sections = [ ShellText.Project, ShellText.MenuSaveAndExport, ShellText.MenuSources, ShellText.MenuApplication, ShellText.Workspace, ShellText.BookHelp ];
         Assert.True( captions.SequenceEqual( sections.Select( section => section.ToUpper( CultureInfo.CurrentUICulture ) ) ), "Menu sections: " + string.Join( ", ", captions ) );
         var offered = commands.Children.OfType<Button>().Select( row => ( string ) row.Tag! ).ToArray();
-        string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare", "command-search" ];
+        string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "save-project-copy", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare", "command-search" ];
         Assert.True( expected.SequenceEqual( offered ), "Menu commands: " + string.Join( ", ", offered ) );
         Assert.True( commands.Children.OfType<Button>().All( row => row.GetVisualDescendants().OfType<TextBlock>().Any( label => !string.IsNullOrEmpty( label.Text ) ) ),
             "A menu row has no label" );

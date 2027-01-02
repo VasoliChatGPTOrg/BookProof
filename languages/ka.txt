@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	ქვემოთ გადატანა
 ShellText.LocateMissingFile	დაკარგული ფაილის {0} პოვნა
 ShellText.BookHelp	დახმარება
 ShellText.BookSamples	ფაილების ნიმუშები
+ShellText.SaveProjectCopy	ასლის შენახვა
+ShellText.ProjectCopySaved	პროექტის ასლი შენახულია. შენახვის მიმდინარე ადგილი არ შეცვლილა.
+ShellText.ChooseAnotherDestination	აირჩიეთ სხვა ადგილი. პროექტი უკვე იყენებს ამ ფაილს.
 SourceEditingErrors.BrokenLinkMessage	ბმული „{0}“ მიუთითებს რესურსზე ან ფრაგმენტზე, რომელიც წიგნში არ არის.
 SourceEditingErrors.BrokenLinkRule	გაწყვეტილი ბმული
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	საწყის კოდში ზუსტი ტეგი ვერ მოიძებნა; გასუფთავება გაუქმდა.

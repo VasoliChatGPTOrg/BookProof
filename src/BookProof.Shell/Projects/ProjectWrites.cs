@@ -76,6 +76,37 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
             } );
     }
 
+    public Task SaveProjectCopyAsync( string path )
+    {
+        if ( state.InProgress )
+        {
+            throw new BookOperationRefusedException( rules.WriteInProgress( state.Active )! );
+        }
+        var session = host.Session;
+        ProtectDestination();
+        host.CaptureReading();
+        if ( !ReferenceEquals( host.Session, session ) )
+            return Task.CompletedTask;
+        return WriteFileAsync( FileWrite.Project,
+            async () =>
+        {
+            await session.WriteProjectCopyAsync( project =>
+            {
+                if ( host.Closed || !ReferenceEquals( host.Session, session ) )
+                    return Task.CompletedTask;
+                ProtectDestination();
+                return host.SaveAsync( project, path );
+            } );
+            if ( !host.Closed && ReferenceEquals( host.Session, session ) )
+            {
+                host.ReportExport( ShellText.ProjectCopySaved );
+            }
+        } );
+
+        void ProtectDestination() => OutputFile.ProtectInputs( session.Project.ValidateSaveDestination( path ),
+            host.ProtectedFileInputs(), ShellText.ChooseAnotherDestination );
+    }
+
     public async Task SaveProjectToAsync( string path )
     {
         switch ( state.Active )

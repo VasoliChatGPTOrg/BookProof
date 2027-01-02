@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Move deorsum
 ShellText.LocateMissingFile	Quaere fasciculum amissum {0}
 ShellText.BookHelp	Auxilium
 ShellText.BookSamples	Fasciculi exempli causa
+ShellText.SaveProjectCopy	Exemplum servare
+ShellText.ProjectCopySaved	Exemplum operis servatum est. Locus idem manet.
+ShellText.ChooseAnotherDestination	Alium locum elige. Opus his tabulis iam utitur.
 SourceEditingErrors.BrokenLinkMessage	Vinculum “{0}” rem aut partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Vinculum ruptum
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ipsa tessera fontis reperiri non potest; purgatio omissa est.

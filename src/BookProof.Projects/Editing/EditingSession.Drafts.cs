@@ -19,7 +19,15 @@ public sealed partial class EditingSession
 
     public Task ApplySelectedDraftsAsync( IReadOnlySet<string> paths, CancellationToken ct = default ) => ApplyDraftsAsync( paths, ct );
 
-    private async Task ApplyDraftsAsync( IReadOnlySet<string>? selected, CancellationToken ct )
+    /// <summary>Use the normal save policy without committing drafts, accepting baselines or advancing history.</summary>
+    public async Task WriteProjectCopyAsync( Func<ReviewProject, Task> write, CancellationToken ct = default )
+    {
+        var copy = Project.CopyForSave();
+        await ApplyDraftsAsync( null, ct, copy );
+        await write( copy );
+    }
+
+    private async Task ApplyDraftsAsync( IReadOnlySet<string>? selected, CancellationToken ct, ReviewProject? copy = null )
     {
         var modified = Buffers
             .Where( b => b.Modified && ( selected is null || b.Side == BookSide.Revision && selected.Contains( b.Path ) ) )
@@ -95,6 +103,17 @@ public sealed partial class EditingSession
         var current = buffered.Length == Buffers.Count && buffered.All( entry => entry.Buffer.Revision == entry.Revision );
         var committed = current ? staged.Normalized : staged.Raw;
         var transformations = current ? staged.Transformations : [];
+        if ( copy is not null )
+        {
+            copy.ReplaceBook( BookSide.Revision, committed.Book );
+            copy.ReplaceReviewed( committed.Reviewed );
+            foreach ( var change in transformations )
+            {
+                change.MapView( copy.Workspace.ViewFor( BookSide.Revision, change.Path ) );
+            }
+            return;
+        }
+
         CommitRevision( snapshot,
             committed,
             () =>

@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	खाली हलवा
 ShellText.LocateMissingFile	गहाळ फाइल {0} शोधा
 ShellText.BookHelp	मदत
 ShellText.BookSamples	नमुना फाइल
+ShellText.SaveProjectCopy	प्रत जतन करा
+ShellText.ProjectCopySaved	प्रकल्पाची प्रत जतन केली. सध्याचे ठिकाण बदललेले नाही.
+ShellText.ChooseAnotherDestination	दुसरे ठिकाण निवडा. प्रकल्पात ही फाइल आधीच वापरली जात आहे.
 SourceEditingErrors.BrokenLinkMessage	लिंक “{0}” पुस्तकात नसलेल्या संसाधनाकडे किंवा फ्रॅगमेंटकडे निर्देश करते.
 SourceEditingErrors.BrokenLinkRule	तुटलेली लिंक
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	स्रोतातील नेमका टॅग सापडत नाही; साफसफाई रद्द केली.

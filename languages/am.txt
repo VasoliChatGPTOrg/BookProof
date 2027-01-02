@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	ወደ ታች አንቀሳቅስ
 ShellText.LocateMissingFile	የጠፋውን ፋይል {0} ፈልግ
 ShellText.BookHelp	እገዛ
 ShellText.BookSamples	የናሙና ፋይሎች
+ShellText.SaveProjectCopy	ቅጂ አስቀምጥ
+ShellText.ProjectCopySaved	የፕሮጀክቱ ቅጂ ተቀምጧል። የአሁኑ መድረሻ አልተለወጠም።
+ShellText.ChooseAnotherDestination	ሌላ መድረሻ ይምረጡ። ፕሮጀክቱ ይህን ፋይል አስቀድሞ እየተጠቀመ ነው።
 SourceEditingErrors.BrokenLinkMessage	አገናኙ «{0}» በመጽሐፉ ውስጥ የሌለ መርጃ ወይም ቁራጭ ይጠቅሳል።
 SourceEditingErrors.BrokenLinkRule	የተሰበረ አገናኝ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ትክክለኛውን የምንጭ ታግ ማግኘት አልተቻለም፤ ማጽዳቱ ተሰርዟል።

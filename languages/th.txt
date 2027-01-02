@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	เลื่อนลง
 ShellText.LocateMissingFile	ระบุตำแหน่งไฟล์ที่หายไป {0}
 ShellText.BookHelp	วิธีใช้
 ShellText.BookSamples	ไฟล์ตัวอย่าง
+ShellText.SaveProjectCopy	บันทึกสำเนา
+ShellText.ProjectCopySaved	บันทึกสำเนาโครงการแล้ว ตำแหน่งบันทึกปัจจุบันไม่เปลี่ยนแปลง
+ShellText.ChooseAnotherDestination	เลือกตำแหน่งอื่น โครงการใช้ไฟล์นี้อยู่แล้ว
 SourceEditingErrors.BrokenLinkMessage	ลิงก์ “{0}” ระบุทรัพยากรหรือแฟรกเมนต์ที่ไม่มีในหนังสือ
 SourceEditingErrors.BrokenLinkRule	ลิงก์เสีย
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ไม่พบตำแหน่งที่แน่นอนของแท็กในซอร์ส ยกเลิกการล้างส่วนเกินแล้ว

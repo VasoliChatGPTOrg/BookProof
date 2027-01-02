@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Přesunout dolů
 ShellText.LocateMissingFile	Vyhledat chybějící soubor {0}
 ShellText.BookHelp	Nápověda
 ShellText.BookSamples	Ukázkové soubory
+ShellText.SaveProjectCopy	Uložit kopii
+ShellText.ProjectCopySaved	Kopie projektu byla uložena. Aktuální umístění se nezměnilo.
+ShellText.ChooseAnotherDestination	Vyberte jiné umístění. Tento soubor už projekt používá.
 SourceEditingErrors.BrokenLinkMessage	Odkaz „{0}“ uvádí prostředek nebo fragment, který v knize není.
 SourceEditingErrors.BrokenLinkRule	Nefunkční odkaz
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Přesný tag ve zdroji nelze najít; čištění bylo zrušeno.

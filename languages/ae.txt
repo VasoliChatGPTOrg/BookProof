@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Aora š́āuuaiia
 ShellText.LocateMissingFile	Anaštəm darəzəm {0} viṇda
 ShellText.BookHelp	Auuō
 ShellText.BookSamples	Nimūnahe darəza
+ShellText.SaveProjectCopy	Haṇtaštīm nipāiia
+ShellText.ProjectCopySaved	Kairiiahe haṇtaštiš nipātā. Nūraiia aiβi.gātuš nōiṱ vīrāδita.
+ShellText.ChooseAnotherDestination	Aniiam aiβi.gātūm vīcina. Kairīm iməm darəzəm yūiδiieiti.
 SourceEditingErrors.BrokenLinkMessage	Baṇdō “{0}” gaēθąm baγąm vā daēsaiieiti yā nōiṱ naske asti.
 SourceEditingErrors.BrokenLinkRule	Skastō baṇdō
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ərəš ciθrahe upadaxštəm nōiṱ tauuaiti vistə̄e; yaoždāitiš irixta.

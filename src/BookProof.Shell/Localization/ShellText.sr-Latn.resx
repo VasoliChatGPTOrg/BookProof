@@ -1104,4 +1104,13 @@
   <data name="BookSamples" xml:space="preserve">
     <value>Primeri fajlova</value>
   </data>
+  <data name="SaveProjectCopy" xml:space="preserve">
+    <value>Sačuvaj kopiju</value>
+  </data>
+  <data name="ProjectCopySaved" xml:space="preserve">
+    <value>Kopija projekta je sačuvana. Trenutno odredište nije promenjeno.</value>
+  </data>
+  <data name="ChooseAnotherDestination" xml:space="preserve">
+    <value>Izaberite drugo odredište. Projekat već koristi ovu datoteku.</value>
+  </data>
 </root>

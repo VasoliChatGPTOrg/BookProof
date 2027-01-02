@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Movere iosu
 ShellText.LocateMissingFile	Cercare la carta perdita {0}
 ShellText.BookHelp	Adiutu
 ShellText.BookSamples	Cartas de exemplu
+ShellText.SaveProjectCopy	Salvare una copia
+ShellText.ProjectCopySaved	La copia de lo labore es salvata. Lo loco non es mutato.
+ShellText.ChooseAnotherDestination	Elige altro loco. Lo labore ia usa esto documento.
 SourceEditingErrors.BrokenLinkMessage	Illu ligame «{0}» nominat una materia aut unu fragmentu qui non est in illu libru.
 SourceEditingErrors.BrokenLinkRule	Ligame ruptu
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Illa tessera exacta de illa fonte non se potet tropare; illa mundatura fuit annullata.

@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	حرّك لتحت
 ShellText.LocateMissingFile	حدّد مكان الملف المفقود ⁨{0}⁩
 ShellText.BookHelp	مساعدة
 ShellText.BookSamples	ملفات للتجربة
+ShellText.SaveProjectCopy	احفظ نسخة
+ShellText.ProjectCopySaved	اتحفظت نسخة من المشروع. مكان الحفظ الحالي ما اتغيّرش.
+ShellText.ChooseAnotherDestination	اختار مكان تاني. المشروع بيستخدم الملف ده بالفعل.
 SourceEditingErrors.BrokenLinkMessage	اللينك “⁨{0}⁩” بيشاور على مورد أو جزء مش موجود في الكتاب.
 SourceEditingErrors.BrokenLinkRule	لينك مكسور
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ماقدرناش نحدد تاج المصدر بالظبط؛ التنضيف اتلغى.

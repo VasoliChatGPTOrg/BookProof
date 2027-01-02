@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	העברה למטה
 ShellText.LocateMissingFile	איתור הקובץ החסר ⁨{0}⁩
 ShellText.BookHelp	עזרה
 ShellText.BookSamples	קבצים לדוגמה
+ShellText.SaveProjectCopy	שמירת עותק
+ShellText.ProjectCopySaved	נשמר עותק של הפרויקט. היעד הנוכחי לא השתנה.
+ShellText.ChooseAnotherDestination	יש לבחור יעד אחר. הקובץ הזה כבר בשימוש בפרויקט.
 SourceEditingErrors.BrokenLinkMessage	הקישור "⁨{0}⁩" מפנה אל משאב או מקטע שאינו בספר.
 SourceEditingErrors.BrokenLinkRule	קישור שבור
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	לא ניתן לאתר את התגית המדויקת בקוד; הניקוי בוטל.

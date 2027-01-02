@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	tawa anpa
 ShellText.LocateMissingFile	alasa e lipu weka {0}
 ShellText.BookHelp	sona pona
 ShellText.BookSamples	lipu pi sona lukin
+ShellText.SaveProjectCopy	awen e sama
+ShellText.ProjectCopySaved	sama pi poki pali li awen. ma awen li ante ala.
+ShellText.ChooseAnotherDestination	o kepeken ma ante. poki pali li kepeken lipu ni.
 SourceEditingErrors.BrokenLinkMessage	linja tawa “{0}” li tawa ijo lipu anu kipisi. taso ona li lon ala lipu suli.
 SourceEditingErrors.BrokenLinkRule	linja tawa pakala
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ilo li ken ala alasa e nimi ilo ni. pali pona li pini.

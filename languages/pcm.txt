@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Carry go down
 ShellText.LocateMissingFile	Find di file wey miss {0}
 ShellText.BookHelp	Help
 ShellText.BookSamples	Sample file dem
+ShellText.SaveProjectCopy	Save one copy
+ShellText.ProjectCopySaved	Project copy don save. Di place wey you dey save am no change.
+ShellText.ChooseAnotherDestination	Choose anoda place. Di project don dey use dis file.
 SourceEditingErrors.BrokenLinkMessage	Di link “{0}” dey call resource or fragment wey no dey inside di book.
 SourceEditingErrors.BrokenLinkRule	Link wey don break
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	We no fit find di exact source tag; we don cancel di cleaning.

@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	cnita muvgau
 ShellText.LocateMissingFile	sisku lo cirko datnyvei po'u {0}
 ShellText.BookHelp	sidju
 ShellText.BookSamples	mupli datnyvei
+ShellText.SaveProjectCopy	rejgau lo fukpi
+ShellText.ProjectCopySaved	pu rejgau lo fukpi be lo selgu'a .i lo cabna te rejlu'a na se galfi
+ShellText.ChooseAnotherDestination	ko cuxna lo drata te rejlu'a .i lo selgu'a ca pilno le datnyvei
 SourceEditingErrors.BrokenLinkMessage	lo samjo'e po'u la'o gy. {0} .gy. cu sinxa lo datnyvei ja pagbu poi na zvati lo cukta
 SourceEditingErrors.BrokenLinkRule	spofu samjo'e
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	na ka'e facki fi lo stuzi be lo satci krasi tcita .i pu rivbi lo nu jisygau

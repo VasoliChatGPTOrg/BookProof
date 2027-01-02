@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Aşağı taşı
 ShellText.LocateMissingFile	Eksik {0} dosyasını bul
 ShellText.BookHelp	Yardım
 ShellText.BookSamples	Örnek dosyalar
+ShellText.SaveProjectCopy	Bir kopya kaydet
+ShellText.ProjectCopySaved	Projenin bir kopyası kaydedildi. Geçerli hedef değişmedi.
+ShellText.ChooseAnotherDestination	Başka bir hedef seçin. Proje bu dosyayı zaten kullanıyor.
 SourceEditingErrors.BrokenLinkMessage	“{0}” bağlantısı, kitapta olmayan bir dosyayı veya parçayı gösteriyor.
 SourceEditingErrors.BrokenLinkRule	Kırık bağlantı
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kaynak etiketinin tam yeri bulunamıyor; temizleme iptal edildi.

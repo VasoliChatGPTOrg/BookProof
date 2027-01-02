@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Flytta ned
 ShellText.LocateMissingFile	Leta upp den saknade filen {0}
 ShellText.BookHelp	Hjälp
 ShellText.BookSamples	Exempelfiler
+ShellText.SaveProjectCopy	Spara en kopia
+ShellText.ProjectCopySaved	En kopia av projektet har sparats. Den aktuella målplatsen är oförändrad.
+ShellText.ChooseAnotherDestination	Välj en annan målplats. Projektet använder redan den här filen.
 SourceEditingErrors.BrokenLinkMessage	Länken ”{0}” anger en resurs eller ett fragment som inte finns i boken.
 SourceEditingErrors.BrokenLinkRule	Bruten länk
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Den exakta källtaggen kan inte hittas. Rensningen avbröts.

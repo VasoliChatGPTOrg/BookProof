@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Переместить вниз
 ShellText.LocateMissingFile	Найти отсутствующий файл {0}
 ShellText.BookHelp	Справка
 ShellText.BookSamples	Примеры файлов
+ShellText.SaveProjectCopy	Сохранить копию
+ShellText.ProjectCopySaved	Копия проекта сохранена. Текущее место сохранения не изменилось.
+ShellText.ChooseAnotherDestination	Выберите другое место сохранения. Проект уже использует этот файл.
 SourceEditingErrors.BrokenLinkMessage	Ссылка «{0}» указывает на ресурс или фрагмент, которого нет в книге.
 SourceEditingErrors.BrokenLinkRule	Неработающая ссылка
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Не удается найти точный тег в исходном коде; очистка отменена.

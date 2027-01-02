@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Šūrudu
 ShellText.LocateMissingFile	Buʾʾû giṭṭi ḫalqi {0}
 ShellText.BookHelp	Rēṣūtu
 ShellText.BookSamples	Giṭṭū ša tamšīli
+ShellText.SaveProjectCopy	Naṣār tamšīli
+ShellText.ProjectCopySaved	Tamšīl šipri naṣir. Ašar naṣārim ša inanna lā išni.
+ShellText.ChooseAnotherDestination	Ašram šaniam nasāq. Šipru ṭuppam annâm iṣabbat.
 SourceEditingErrors.BrokenLinkMessage	Riksu “{0}” būša ū ašra ša ina iškāri lā ibaššû inambi.
 SourceEditingErrors.BrokenLinkRule	Riksu ḫepû
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kunuk išdi kīnu ul innammar; ullulu ezib.

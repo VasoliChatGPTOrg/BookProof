@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Déplacer vers le bas
 ShellText.LocateMissingFile	Localiser le fichier manquant {0}
 ShellText.BookHelp	Aide
 ShellText.BookSamples	Fichiers d’exemple
+ShellText.SaveProjectCopy	Enregistrer une copie
+ShellText.ProjectCopySaved	Copie du projet enregistrée. La destination actuelle reste inchangée.
+ShellText.ChooseAnotherDestination	Choisissez une autre destination. Le projet utilise déjà ce fichier.
 SourceEditingErrors.BrokenLinkMessage	Le lien « {0} » désigne une ressource ou un fragment absent du livre.
 SourceEditingErrors.BrokenLinkRule	Lien rompu
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Impossible de localiser la balise exacte dans la source ; le nettoyage a été annulé.

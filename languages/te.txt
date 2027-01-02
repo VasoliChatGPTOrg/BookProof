@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	కిందికి జరుపు
 ShellText.LocateMissingFile	కనిపించని ఫైల్ {0}ను వెతుకు
 ShellText.BookHelp	సహాయం
 ShellText.BookSamples	నమూనా ఫైల్‌లు
+ShellText.SaveProjectCopy	నకలును భద్రపరచండి
+ShellText.ProjectCopySaved	ప్రాజెక్టు నకలు భద్రపరచబడింది. ప్రస్తుత గమ్యం మారలేదు.
+ShellText.ChooseAnotherDestination	వేరే గమ్యాన్ని ఎంచుకోండి. ప్రాజెక్టు ఈ ఫైలును ఇప్పటికే ఉపయోగిస్తోంది.
 SourceEditingErrors.BrokenLinkMessage	“{0}” లింక్ సూచించే వనరు లేదా ఫ్రాగ్మెంట్ పుస్తకంలో లేదు.
 SourceEditingErrors.BrokenLinkRule	విరిగిన లింక్
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ఖచ్చితమైన మూల ట్యాగ్ కనపడలేదు; శుభ్రపరచడం రద్దయింది.

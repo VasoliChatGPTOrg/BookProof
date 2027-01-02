@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	نیچے لے جائیں
 ShellText.LocateMissingFile	گم شدہ فائل ⁨{0}⁩ تلاش کریں
 ShellText.BookHelp	مدد
 ShellText.BookSamples	نمونہ فائلیں
+ShellText.SaveProjectCopy	ایک نقل محفوظ کریں
+ShellText.ProjectCopySaved	منصوبے کی نقل محفوظ ہو گئی۔ موجودہ منزل تبدیل نہیں ہوئی۔
+ShellText.ChooseAnotherDestination	دوسری منزل منتخب کریں۔ منصوبہ پہلے ہی یہ فائل استعمال کر رہا ہے۔
 SourceEditingErrors.BrokenLinkMessage	لنک “⁨{0}⁩” ایسے وسیلے یا فریگمنٹ کا نام لیتا ہے جو کتاب میں نہیں۔
 SourceEditingErrors.BrokenLinkRule	ٹوٹا ہوا لنک
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	سورس کا عین ٹیگ نہیں ملا؛ صفائی منسوخ کر دی گئی۔

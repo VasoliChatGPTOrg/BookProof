@@ -74,6 +74,7 @@ public sealed partial class ReviewChecks
         var revision = OpenMenu( BookSide.Revision );
         Assert.Equal( ShellText.SaveProject, revision[ "save" ].Header as string );
         Assert.Equal( ShellText.SaveProjectAs, revision[ "save-project-as" ].Header as string );
+        Assert.Equal( ShellText.SaveProjectCopy, revision[ "save-project-copy" ].Header as string );
         Assert.Contains( "workspace-reading", revision );
         Assert.Contains( "workspace-print", revision );
 

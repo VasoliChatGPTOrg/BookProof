@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	아래로 이동
 ShellText.LocateMissingFile	누락된 파일 {0} 찾기
 ShellText.BookHelp	도움말
 ShellText.BookSamples	샘플 파일
+ShellText.SaveProjectCopy	복사본 저장
+ShellText.ProjectCopySaved	프로젝트 복사본을 저장했습니다. 현재 저장 위치는 변경되지 않았습니다.
+ShellText.ChooseAnotherDestination	다른 저장 위치를 선택하세요. 프로젝트에서 이미 이 파일을 사용하고 있습니다.
 SourceEditingErrors.BrokenLinkMessage	링크 “{0}”이(가) 책에 없는 리소스나 프래그먼트를 가리킵니다.
 SourceEditingErrors.BrokenLinkRule	끊어진 링크
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	정확한 소스 태그를 찾을 수 없어 정리를 취소했습니다.

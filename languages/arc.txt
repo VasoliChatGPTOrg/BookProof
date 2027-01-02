@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	החת
 ShellText.LocateMissingFile	בקר מגלה די אבדת ⁨{0}⁩
 ShellText.BookHelp	עדרא
 ShellText.BookSamples	מגלן למשל
+ShellText.SaveProjectCopy	נטר פרשגן
+ShellText.ProjectCopySaved	פרשגן עבידתא נטיר. אתר נטירותא לא השתני.
+ShellText.ChooseAnotherDestination	בחר אתר אחרן. עבידתא משמשא כבר במגלה דנה.
 SourceEditingErrors.BrokenLinkMessage	קטרא ״⁨{0}⁩״ דכר נכס או סכה די לא איתי בספרא.
 SourceEditingErrors.BrokenLinkRule	קטר תביר
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	תו מבועא נפשה לא השתכח; דכותא התבטלת.

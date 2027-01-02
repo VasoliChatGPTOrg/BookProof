@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	往下移
 ShellText.LocateMissingFile	寻回遗失个文件 {0}
 ShellText.BookHelp	帮助
 ShellText.BookSamples	样例文件
+ShellText.SaveProjectCopy	保存一份副本
+ShellText.ProjectCopySaved	项目副本保存好了。现在个保存位置没变。
+ShellText.ChooseAnotherDestination	请拣别个位置。搿个文件项目已经勒用哉。
 SourceEditingErrors.BrokenLinkMessage	链接“{0}”指个资源或者片段勿辣书里向。
 SourceEditingErrors.BrokenLinkRule	断脱个链接
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	寻勿着准确个源码标签；清理取消了。

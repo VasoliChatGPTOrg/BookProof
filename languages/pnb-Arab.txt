@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	تھلے لے جاؤ
 ShellText.LocateMissingFile	گواچی فائل ⁨{0}⁩ لبھو
 ShellText.BookHelp	مدد
 ShellText.BookSamples	نمونے دیاں فائلاں
+ShellText.SaveProjectCopy	اک نقل سانبھ لو
+ShellText.ProjectCopySaved	منصوبے دی نقل سانبھ لئی اے۔ موجودہ تھاں نہیں بدلی۔
+ShellText.ChooseAnotherDestination	ہور تھاں چنو۔ منصوبہ ایہ فائل پہلاں ای ورت ریا اے۔
 SourceEditingErrors.BrokenLinkMessage	لنک “⁨{0}⁩” اجیہے وسیلے یا ٹوٹے دا ناں لیندا اے جیہڑا کتاب وچ نہیں۔
 SourceEditingErrors.BrokenLinkRule	ٹُٹیا لنک
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	سورس دا صحیح ٹیگ نہیں لبھیا؛ صفائی منسوخ ہوئی۔

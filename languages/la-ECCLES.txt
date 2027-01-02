@@ -4674,6 +4674,9 @@ ShellText.MoveRecentDown	Move deorsum
 ShellText.LocateMissingFile	Quaere fasciculum deperditum {0}
 ShellText.BookHelp	Auxilium
 ShellText.BookSamples	Fasciculi exemplares
+ShellText.SaveProjectCopy	Servare exemplar
+ShellText.ProjectCopySaved	Exemplar operis servatum est. Locus praesens non est mutatus.
+ShellText.ChooseAnotherDestination	Alium locum elige. Opus hoc documento iam utitur.
 SourceEditingErrors.BrokenLinkMessage	Nexus «{0}» subsidium vel fragmentum nominat, quod in libro non est.
 SourceEditingErrors.BrokenLinkRule	Nexus ruptus
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Exactum indicium fontis inveniri non potest; purgatio omissa est.
