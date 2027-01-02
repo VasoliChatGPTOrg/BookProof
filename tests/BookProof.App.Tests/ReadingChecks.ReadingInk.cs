@@ -283,7 +283,7 @@ public sealed partial class ReadingChecks
         $"<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Reading</title></head><body>{body}</body></html>";
 
     /// <summary>The Design page of the Revision with its ink, for the pointer and for what the page shows (#439).</summary>
-    private sealed class InkProbe( StudioWindow studio )
+    internal sealed class InkProbe( StudioWindow studio )
     {
         /// <summary>The layer of the page as it is now; a zoom or another view builds a new one.</summary>
         internal InkLayer Page => studio.Views[ BookSide.Revision ].DesignFlow!.InkLayer;

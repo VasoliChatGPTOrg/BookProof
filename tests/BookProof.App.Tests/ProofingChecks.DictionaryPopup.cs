@@ -196,6 +196,66 @@ public sealed partial class ProofingChecks
         studio.CloseTestSession();
     }
 
+    // #751 ("Look up a selected word, add a note and draw. Reflow, reopen and verify anchors. Undo and redo a mark without altering EPUB text.").
+    [ AvaloniaFact( DisplayName = "A dictionary note and pen stroke stay on the selected word after reflow and reopening the project" ) ]
+    public void DictionaryNoteAndInkFollowWord()
+    {
+        const string word = "bank";
+        const string prefix = "Following a narrow path from the meadow we reached the place where the river bends and walked along the ";
+        var source = ReadersSource.Replace( "The river bank", prefix + word, StringComparison.Ordinal );
+        var studio = OpenReader( source );
+        var bytes = Snapshot( studio.Session.Project.After! );
+        var other = AppendToDraft( studio, "second.xhtml", "<!-- pending -->" );
+        var pending = other.Draft;
+        Execute( studio, "annotation-margin-left" );
+        studio.DialogAnswers.AnnotationNote = ( _, _, _ ) => Task.FromResult<AnnotationNoteChoice?>( new( "Beside the river", "green" ) );
+        SelectDesignText( studio, "a", prefix.Length, prefix.Length + word.Length );
+        Execute( studio, DictionaryPopupCommand.CommandId );
+        Assert.Equal( word, ShownWord( studio ) );
+        Pump( ShownDictionary( studio )!.PressAsync( "Note" ) );
+        ReadingChecks.InkProbe ink = new( studio );
+        Execute( studio, "ink-pen" );
+        ink.Strike( word );
+        Execute( studio, "ink-pen" );
+        CheckMarks();
+        Execute( studio, "undo" );
+        Assert.Empty( studio.State.Ink );
+        Assert.Single( studio.State.Annotations );
+        Assert.True( Preserved( studio.Session.Project.After!, bytes ) );
+        Execute( studio, "redo" );
+        studio.ZoomSlider.Value = 160;
+        Execute( studio, "zoom-active" );
+        ResizeStudio( studio, 900 );
+        CheckMarks();
+        Assert.True( Preserved( studio.Session.Project.After!, bytes ) );
+        Assert.Equal( pending, other.Draft );
+
+        // Saving applies the draft of the other chapter. Neither mark belongs in the EPUB.
+        ReopenProject( studio, "dictionary-ink.bookproof" );
+        Execute( studio, "view-design", "workspace-reading" );
+        CheckMarks();
+        CheckTwoChapterSources( studio, source, pending );
+        studio.CloseTestSession();
+        return;
+
+        void CheckMarks()
+        {
+            RenderFrame( studio );
+            Assert.True( studio.State.Annotations is [ { Kind: AnnotationKind.Note, Path: "book.xhtml", Text: word, Note: "Beside the river" } ] );
+            var block = ink.BlockOf( word );
+            var mark = Assert.Single( block.Annotations );
+            Assert.Equal( prefix.Length, mark.Start );
+            Assert.Equal( word.Length, mark.Length );
+            Assert.Equal( 1, studio.Views[ BookSide.Revision ].DesignFlow!.NotesDrawn );
+            Assert.Equal( 1, ink.Page.StrokesDrawn );
+            var line = Assert.Single( ink.Lines() );
+            var box = ink.BoxOf( word );
+            Assert.InRange( Math.Abs( line[ 0 ].X - box.Left ), 0, 2.5 );
+            Assert.InRange( Math.Abs( line[ ^ 1 ].X - box.Right ), 0, 2.5 );
+            Assert.All( line, point => Assert.InRange( point.Y, box.Top, box.Bottom ) );
+        }
+    }
+
     // #440 ("anchored popup"; "no automatic text transmission"): a word of a text that changed or is no longer shown has no place, and looking words up opens
     // no page.
     [ AvaloniaFact( DisplayName = "The dictionary goes when its text changes or gives way to another document or workspace" ) ]
