@@ -5,7 +5,7 @@ Every version BookProof builds with is named once: NuGet packages and the C# lan
 check packages in `tests/browser/package.json` with its committed lockfile. This page records which version is
 selected, what is available and why a newer release is not taken.
 
-Last checked on 3 December 2026. The SDK and bundled runtime, NuGet and npm were checked again on 23 December 2026.
+Last checked on 3 December 2026. The SDK and bundled runtime, NuGet and npm were checked again on 2 January 2027.
 
 ## Keeping it current
 
@@ -24,20 +24,20 @@ Last checked on 3 December 2026. The SDK and bundled runtime, NuGet and npm were
 | Dependency | Selected | Latest stable | License | Source |
 |---|---|---|---|---|
 | .NET SDK / runtime | 11.0.101 / 11.0.1 | 11.0.101 / 11.0.1 | MIT | [dotnet/core release metadata](https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json) |
-| Avalonia family | 12.2.1 | 12.2.2 | MIT | NuGet `Avalonia` |
+| Avalonia family | 12.2.2 | 12.2.2 | MIT | NuGet `Avalonia` |
 | AvaloniaEdit | 12.0.0 | 12.0.0 | MIT | NuGet `Avalonia.AvaloniaEdit` |
-| AngleSharp | 1.11.0 | 1.11.3 | MIT | NuGet `AngleSharp` |
-| AngleSharp.Css | 1.6.0 | 1.6.1 | MIT | NuGet `AngleSharp.Css` |
+| AngleSharp | 1.11.0 | 1.11.4 | MIT | NuGet `AngleSharp` |
+| AngleSharp.Css | 1.6.0 | 1.6.2 | MIT | NuGet `AngleSharp.Css` |
 | DiffPlex | 1.9.0 | 1.9.0 | Apache-2.0 | NuGet `DiffPlex` |
-| Microsoft.Extensions configuration, DI, options | 11.0.0 | 11.0.1 | MIT | NuGet |
+| Microsoft.Extensions configuration, DI, options | 11.0.1 | 11.0.1 | MIT | NuGet |
 | Microsoft.CodeAnalysis.CSharp (generators, tests) | 5.12.0 | 5.13.0 | MIT | NuGet; the compiler of SDK 11.0.101 |
 | SkiaSharp and its native assets | 4.159.0 | 4.159.0 | MIT | NuGet `SkiaSharp` |
 | HarfBuzzSharp and its native assets | 15.0.0.100 | 15.0.0.100 | MIT | NuGet `HarfBuzzSharp` |
 | Svg.Skia | 5.2.5 | 6.0.0 | MIT | NuGet `Svg.Skia` |
 | PDFtoImage | 5.4.0 | 6.1.0 | MIT | NuGet `PDFtoImage` |
-| PDFium (Linux, Windows, macOS) | 160.0.8193 | 162.0.8230 | Apache-2.0 packaging; PDFium BSD-style | NuGet `bblanchon.PDFium.*` |
+| PDFium (Linux, Windows, macOS) | 160.0.8193 | 162.0.8244 | Apache-2.0 packaging; PDFium BSD-style | NuGet `bblanchon.PDFium.*` |
 | PDFium (browser WebAssembly archive) | 160.0.8193 | 160.0.8193 | Apache-2.0 packaging; PDFium BSD-style | NuGet `Sungaila.PDFium.BlazorWebAssembly` |
-| MimeKit.Core, PeachImage, System.Security.Cryptography.Pkcs (print engine) | 5.0.0, 0.8.1, 11.0.0 | 5.2.0, 0.8.1, 11.0.1 | MIT | NuGet |
+| MimeKit.Core, PeachImage, System.Security.Cryptography.Pkcs (print engine) | 5.0.0, 0.8.1, 11.0.0 | 5.2.1, 0.8.1, 11.0.1 | MIT | NuGet |
 | xunit.v3 family, xunit.runner.visualstudio (tests) | 3.2.2, 4.0.2 | 4.0.4, 4.0.2 | Apache-2.0 | NuGet |
 | Microsoft.NET.Test.Sdk, Microsoft.Testing.Platform (tests) | 18.13.0, 2.5.3 | 18.13.0, 2.5.3 | MIT | NuGet |
 | YamlDotNet (repository tests) | 18.1.2 | 18.1.2 | MIT | NuGet |
@@ -61,8 +61,13 @@ packages' own license files ship under `licenses/` in every desktop package.
   The [release notes of 11.0.1](https://github.com/dotnet/core/blob/main/release-notes/11.0/11.0.1/11.0.1.md) of 8 December 2026
   list security corrections, among them the reading of ZIP archives (CVE-2026-133285), the container of every EPUB and project.
   The dependency report lists NuGet packages and not the runtime, so compare the runtime by hand.
-- **Newer releases since 3 December 2026** in the table above have not been tried. Svg.Skia 6, PDFtoImage 6, PDFium 162 and
-  xunit.v3 4 are new major versions.
+- **The graphics group of January 2027** ([proposal 719](https://github.com/VasoliChatGPTOrg/BookProof/pull/719)) cannot be taken as it is.
+  - PDFtoImage 6.0 and 6.1 require SkiaSharp 4.159.0. The Windows x86 application stays on 4.151.1, as described below.
+  - PDFium 162 has no package for the browser. The newest one there is 160.0.8193, and every platform carries the same release.
+  - The proposal raises `SkiaSharpApiVersion` to 4.159.0. Modules compiled against it do not load on Windows x86.
+  - Svg.Skia 6.0.0 has the same minimums as 5.2.5, SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0. It has not been tried.
+- **Other newer releases** in the table above have not been tried. xunit.v3 4 is a new major version. Playwright moves together with the
+  container image that `build.yml` names.
 
 - **Defects of Avalonia 12.2 that the application avoids.** Try the test that each entry names without its class after an upgrade,
   and remove the class when the test passes.
@@ -71,7 +76,7 @@ packages' own license files ship under `licenses/` in every desktop package.
     Test: `ShellChecks.MixedDirectionsCanBeSelected` (#521).
   - `RemovedViewboxes` in `BookProof.UI`: a replaced page stayed in memory through the styles of its icons until the window closed.
     Test: `SharedControlTests.RemovedViewboxReleasesStyles` (#63).
-- **Matched Skia and HarfBuzz packages.** Avalonia 12.2.1 renders its browser head with SkiaSharp 4.151.2 and
+- **Matched Skia and HarfBuzz packages.** Avalonia 12.2.2 renders its browser head with SkiaSharp 4.151.2 and
   HarfBuzzSharp 14.2.1.200 while its desktop packages still list SkiaSharp 3.119.4 and HarfBuzzSharp 8.3.1.3 as
   minimum versions. Svg.Skia 5.2.5 requires SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0, and PDFtoImage 5.4.0 requires
   SkiaSharp 4.150.1. The default pins are SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100. Windows x86
