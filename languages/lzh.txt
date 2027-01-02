@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	許
 ShellText.AssistantDenied	拒
 ShellText.AssistantAskEveryTime	每次皆問
 ShellText.AssistantConnectionSettings	用連線設置
+ShellText.AssistantLocal	本機MCP客端
+ShellText.AssistantDisconnect	斷
+ShellText.AssistantAllowOnce	許一次
+ShellText.AssistantDeny	拒
+ShellText.AssistantWaiting	候本機MCP客端
+ShellText.AssistantConnectionFailed	連接未成
+ShellText.AssistantClientWarning	客端自陳其名，或以所許之資料傳予他務。
 ShellText.AssistantActivitySummary	此書近請，許 {0}，拒 {1}
 ShellText.Assistant	佐
 ShellText.AssistantConnect	連人造之智

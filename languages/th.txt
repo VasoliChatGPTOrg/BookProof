@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	อนุญาตแล้ว
 ShellText.AssistantDenied	ปฏิเสธแล้ว
 ShellText.AssistantAskEveryTime	ถามทุกครั้ง
 ShellText.AssistantConnectionSettings	ใช้การตั้งค่าการเชื่อมต่อ
+ShellText.AssistantLocal	ไคลเอนต์ MCP ในเครื่อง
+ShellText.AssistantDisconnect	ยกเลิกการเชื่อมต่อ
+ShellText.AssistantAllowOnce	อนุญาตครั้งเดียว
+ShellText.AssistantDeny	ปฏิเสธ
+ShellText.AssistantWaiting	กำลังรอไคลเอนต์ MCP ในเครื่อง
+ShellText.AssistantConnectionFailed	เชื่อมต่อไม่สำเร็จ
+ShellText.AssistantClientWarning	ไคลเอนต์ระบุชื่อของตนเองและอาจส่งข้อมูลที่คุณอนุมัติไปยังบริการอื่น
 ShellText.AssistantActivitySummary	คำขอล่าสุดสำหรับหนังสือเล่มนี้ — อนุญาต {0} ปฏิเสธ {1}
 ShellText.Assistant	ผู้ช่วย
 ShellText.AssistantConnect	เชื่อมต่อ AI

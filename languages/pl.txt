@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Zaakceptowano
 ShellText.AssistantDenied	Odrzucono
 ShellText.AssistantAskEveryTime	Pytaj za każdym razem
 ShellText.AssistantConnectionSettings	Użyj ustawień połączenia
+ShellText.AssistantLocal	Lokalny klient MCP
+ShellText.AssistantDisconnect	Rozłącz
+ShellText.AssistantAllowOnce	Zezwól raz
+ShellText.AssistantDeny	Odmów
+ShellText.AssistantWaiting	Oczekiwanie na lokalnego klienta MCP
+ShellText.AssistantConnectionFailed	Nie udało się połączyć
+ShellText.AssistantClientWarning	Klient sam podaje swoją nazwę i może przesłać zatwierdzone dane do innej usługi.
 ShellText.AssistantActivitySummary	Ostatnie prośby dotyczące książki — zaakceptowano {0}, odrzucono {1}
 ShellText.Assistant	Asystent
 ShellText.AssistantConnect	Połącz AI

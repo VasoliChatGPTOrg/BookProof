@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	ken
 ShellText.AssistantDenied	ken ala
 ShellText.AssistantAskEveryTime	wile sona lon tenpo ale
 ShellText.AssistantConnectionSettings	kepeken nasin pi kama wan
+ShellText.AssistantLocal	ilo “MCP” lon ilo sina
+ShellText.AssistantDisconnect	kama weka
+ShellText.AssistantAllowOnce	o ken e ni lon tenpo wan taso
+ShellText.AssistantDeny	o ken ala e ni
+ShellText.AssistantWaiting	awen tawa ilo “MCP” lon ilo sina
+ShellText.AssistantConnectionFailed	kama wan li pakala
+ShellText.AssistantClientWarning	ilo “MCP” li pana e nimi ona. sina ken e pana sona la ilo ni li ken pana e sona ni tawa ilo ante.
 ShellText.AssistantActivitySummary	wile sin pi lipu suli ni — mi ken {0}, mi ken ala {1}
 ShellText.Assistant	jan pona
 ShellText.AssistantConnect	o kama wan e ilo sona

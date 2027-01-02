@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	اجازت دِتی گئی
 ShellText.AssistantDenied	اجازت نہیں دِتی گئی
 ShellText.AssistantAskEveryTime	ہر واری پچھو
 ShellText.AssistantConnectionSettings	کنکشن دیاں سیٹنگاں ورتو
+ShellText.AssistantLocal	مقامی MCP کلائنٹ
+ShellText.AssistantDisconnect	وکھ ہوو
+ShellText.AssistantAllowOnce	اک واری اجازت دیو
+ShellText.AssistantDeny	انکار کرو
+ShellText.AssistantWaiting	مقامی MCP کلائنٹ دی اُڈیک اے
+ShellText.AssistantConnectionFailed	کنکشن نہیں ہو سکیا
+ShellText.AssistantClientWarning	کلائنٹ اپنا ناں آپ دسدا اے تے تہاڈی منظوری والا ڈیٹا کسے ہور سروس نوں گھل سکدا اے۔
 ShellText.AssistantActivitySummary	ایس کتاب لئی حالیہ درخواستاں — منظور ⁨{0}⁩، رد ⁨{1}⁩
 ShellText.Assistant	مددگار
 ShellText.AssistantConnect	اے آئی جوڑو

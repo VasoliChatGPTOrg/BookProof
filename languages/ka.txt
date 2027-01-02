@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	დაშვებული
 ShellText.AssistantDenied	უარყოფილი
 ShellText.AssistantAskEveryTime	ყოველ ჯერზე კითხვა
 ShellText.AssistantConnectionSettings	კავშირის პარამეტრების გამოყენება
+ShellText.AssistantLocal	ლოკალური MCP კლიენტი
+ShellText.AssistantDisconnect	კავშირის გაწყვეტა
+ShellText.AssistantAllowOnce	ერთჯერადად დაშვება
+ShellText.AssistantDeny	უარყოფა
+ShellText.AssistantWaiting	ლოკალური MCP კლიენტის მოლოდინში
+ShellText.AssistantConnectionFailed	დაკავშირება ვერ მოხერხდა
+ShellText.AssistantClientWarning	კლიენტი თავად უთითებს თავის სახელს და შეიძლება დამტკიცებული მონაცემები სხვა სერვისს გაუგზავნოს.
 ShellText.AssistantActivitySummary	ამ წიგნის ბოლო მოთხოვნები — დაშვებული {0}, უარყოფილი {1}
 ShellText.Assistant	ასისტენტი
 ShellText.AssistantConnect	AI-ის დაკავშირება

@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	šu ba-ti
 ShellText.AssistantDenied	ba-gur
 ShellText.AssistantAskEveryTime	u₄ du₃-a-bi-a en₃ tar-ra-ab
 ShellText.AssistantConnectionSettings	niĝ₂-ĝar-ra keše₂-da šu ti-ba-ab
+ShellText.AssistantLocal	lu₂ a-ra₂-zu MCP ki-bi-a
+ShellText.AssistantDisconnect	du₈-ḫa-ab
+ShellText.AssistantAllowOnce	dili-a šu ti-ba-ab
+ShellText.AssistantDeny	gur-ra-ab
+ShellText.AssistantWaiting	lu₂ a-ra₂-zu MCP ki-bi-a i₃-sug₂-e
+ShellText.AssistantConnectionFailed	keše₂-da nu-ub-du₇
+ShellText.AssistantClientWarning	lu₂ a-ra₂-zu-e mu-ni ni₂-bi-ta ib₂-pad₃-de₃. inim šu-ti-a kiĝ₂ kur₂-ra-še₃ ib₂-da-tum₃-mu.
 ShellText.AssistantActivitySummary	eš₂-gar₃ ne-en inim-ĝar gibil — šu ba-ti {0}, nu-ši-ti {1}
 ShellText.Assistant	šag₄ dim₂-ma
 ShellText.AssistantConnect	šag₄ dim₂-ma keše₂-da-ab

@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	İzin verildi
 ShellText.AssistantDenied	İzin reddedildi
 ShellText.AssistantAskEveryTime	Her seferinde sor
 ShellText.AssistantConnectionSettings	Bağlantı ayarlarını kullan
+ShellText.AssistantLocal	Yerel MCP istemcisi
+ShellText.AssistantDisconnect	Bağlantıyı kes
+ShellText.AssistantAllowOnce	Bir kez izin ver
+ShellText.AssistantDeny	Reddet
+ShellText.AssistantWaiting	Yerel MCP istemcisi bekleniyor
+ShellText.AssistantConnectionFailed	Bağlantı başarısız oldu
+ShellText.AssistantClientWarning	İstemci kendi adını bildirir ve onayladığınız verileri başka bir hizmete gönderebilir.
 ShellText.AssistantActivitySummary	Bu kitapla ilgili son istekler — kabul edilen {0}, reddedilen {1}
 ShellText.Assistant	Yardımcı
 ShellText.AssistantConnect	Yapay zekâyı bağla

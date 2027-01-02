@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Permesita
 ShellText.AssistantDenied	Rifuzita
 ShellText.AssistantAskEveryTime	Demandi ĉiufoje
 ShellText.AssistantConnectionSettings	Uzi la konektajn agordojn
+ShellText.AssistantLocal	Loka MCP-kliento
+ShellText.AssistantDisconnect	Malkonekti
+ShellText.AssistantAllowOnce	Permesi unufoje
+ShellText.AssistantDeny	Rifuzi
+ShellText.AssistantWaiting	Atendante lokan MCP-klienton
+ShellText.AssistantConnectionFailed	Konekto malsukcesis
+ShellText.AssistantClientWarning	La kliento mem donas sian nomon kaj povas sendi aprobitajn datumojn al alia servo.
 ShellText.AssistantActivitySummary	Lastaj petoj pri la libro — permesitaj {0}, rifuzitaj {1}
 ShellText.Assistant	Asistanto
 ShellText.AssistantConnect	Konekti AI

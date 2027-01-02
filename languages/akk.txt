@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Immaggar
 ShellText.AssistantDenied	Ul immaggar
 ShellText.AssistantAskEveryTime	Ina kal tēreštim šâlu
 ShellText.AssistantConnectionSettings	Kīma têrēt rikisim epēšu
+ShellText.AssistantLocal	Šāʾil MCP ina nēpeši annî
+ShellText.AssistantDisconnect	Paṭāru
+ShellText.AssistantAllowOnce	Ištēniš magāru
+ShellText.AssistantDeny	Lā magāru
+ShellText.AssistantWaiting	Šāʾil MCP ina nēpeši annî qâʾum
+ShellText.AssistantConnectionFailed	Riksu ul išlim
+ShellText.AssistantClientWarning	Šāʾilum šumšu iqabbi. Ṭēmam ša tamgurū ana šiprim šanîm šapāram ileʾʾi.
 ShellText.AssistantActivitySummary	Eršētu arkâtu ša iškāri annî — maḫrātu {0}, nasḫātu {1}
 ShellText.Assistant	Rēṣu
 ShellText.AssistantConnect	Libba epša rukus

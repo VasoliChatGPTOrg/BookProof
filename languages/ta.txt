@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	அனுமதி வழங்கப்பட்ட�
 ShellText.AssistantDenied	அனுமதி மறுக்கப்பட்டது
 ShellText.AssistantAskEveryTime	ஒவ்வொரு முறையும் கேள்
 ShellText.AssistantConnectionSettings	இணைப்பு அமைப்புகளைப் பயன்படுத்து
+ShellText.AssistantLocal	உள்ளமை MCP கிளையன்ட்
+ShellText.AssistantDisconnect	இணைப்பைத் துண்டி
+ShellText.AssistantAllowOnce	ஒருமுறை மட்டும் அனுமதி
+ShellText.AssistantDeny	நிராகரி
+ShellText.AssistantWaiting	உள்ளமை MCP கிளையன்டுக்காகக் காத்திருக்கிறது
+ShellText.AssistantConnectionFailed	இணைப்பு தோல்வியடைந்தது
+ShellText.AssistantClientWarning	கிளையன்ட் தனது பெயரைத் தானே வழங்குகிறது. நீங்கள் அனுமதித்த தரவை வேறொரு சேவைக்கு அனுப்பக்கூடும்.
 ShellText.AssistantActivitySummary	இந்த நூலுக்கான அண்மைக் கோரிக்கைகள் — ஏற்றவை {0}, மறுத்தவை {1}
 ShellText.Assistant	உதவியாளர்
 ShellText.AssistantConnect	AI-ஐ இணை

@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	ܫܠܝܛ
 ShellText.AssistantDenied	ܠܐ ܫܠܝܛ
 ShellText.AssistantAskEveryTime	ܫܐܠ ܒܟܠ ܙܒܢ
 ShellText.AssistantConnectionSettings	ܐܬܚܫܚ ܒܩܘܝ̈ܡܐ ܕܢܩܝܦܘܬܐ
+ShellText.AssistantLocal	ܫܐܘܠܐ ܕܡܐܢܐ ܗܢܐ ܕ-MCP
+ShellText.AssistantDisconnect	ܦܣܘܩ ܢܩܝܦܘܬܐ
+ShellText.AssistantAllowOnce	ܐܦܣ ܚܕܐ ܙܒܢ
+ShellText.AssistantDeny	ܟܠܝ
+ShellText.AssistantWaiting	ܡܣܟܐ ܠܫܐܘܠܐ ܕܡܐܢܐ ܗܢܐ ܕ-MCP
+ShellText.AssistantConnectionFailed	ܠܐ ܐܬܢܩܦ
+ShellText.AssistantClientWarning	ܫܐܘܠܐ ܗܘ ܡܚܘܐ ܫܡܗ ܘܡܨܐ ܕܢܫܕܪ ܝܕܥ̈ܬܐ ܕܐܦܣܬ ܠܬܫܡܫܬܐ ܐܚܪܬܐ܀
 ShellText.AssistantActivitySummary	ܒܥ̈ܘܬܐ ܚܕ̈ܬܬܐ ܕܟܬܒܐ ܗܢܐ — ܐܬܩܒܠ ⁨{0}⁩، ܐܬܕܚܝ ⁨{1}⁩
 ShellText.Assistant	ܡܥܕܪܢܐ
 ShellText.AssistantConnect	ܐܩܦ ܗܘܢܐ ܥܒܝܕܐ

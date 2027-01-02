@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	已允许
 ShellText.AssistantDenied	已拒绝
 ShellText.AssistantAskEveryTime	每次都询问
 ShellText.AssistantConnectionSettings	使用连接设置
+ShellText.AssistantLocal	本地 MCP 客户端
+ShellText.AssistantDisconnect	断开连接
+ShellText.AssistantAllowOnce	仅允许一次
+ShellText.AssistantDeny	拒绝
+ShellText.AssistantWaiting	正在等待本地 MCP 客户端
+ShellText.AssistantConnectionFailed	连接失败
+ShellText.AssistantClientWarning	客户端自行提供名称，并可能将你批准的数据发送给其他服务。
 ShellText.AssistantActivitySummary	此书的近期请求 — 已允许 {0}，已拒绝 {1}
 ShellText.Assistant	助手
 ShellText.AssistantConnect	连接 AI

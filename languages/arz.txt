@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	اتسمح بالقراية
 ShellText.AssistantDenied	اترفض طلب القراية
 ShellText.AssistantAskEveryTime	اسأل كل مرة
 ShellText.AssistantConnectionSettings	استخدم إعدادات الاتصال
+ShellText.AssistantLocal	عميل MCP محلي
+ShellText.AssistantDisconnect	اقطع الاتصال
+ShellText.AssistantAllowOnce	اسمح مرة واحدة
+ShellText.AssistantDeny	ارفض
+ShellText.AssistantWaiting	مستني عميل MCP محلي
+ShellText.AssistantConnectionFailed	الاتصال فشل
+ShellText.AssistantClientWarning	العميل بيحدّد اسمه بنفسه، وممكن يبعت البيانات اللي وافقت عليها لخدمة تانية.
 ShellText.AssistantActivitySummary	آخر طلبات للكتاب ده — اتقبل ⁨{0}⁩، اترفض ⁨{1}⁩
 ShellText.Assistant	المساعد
 ShellText.AssistantConnect	وصّل الذكاء الاصطناعي

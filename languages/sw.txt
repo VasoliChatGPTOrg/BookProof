@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Ruhusa imetolewa
 ShellText.AssistantDenied	Ruhusa imekataliwa
 ShellText.AssistantAskEveryTime	Uliza kila mara
 ShellText.AssistantConnectionSettings	Tumia mipangilio ya muunganisho
+ShellText.AssistantLocal	Kiteja cha MCP kwenye kifaa hiki
+ShellText.AssistantDisconnect	Tenganisha
+ShellText.AssistantAllowOnce	Ruhusu mara moja
+ShellText.AssistantDeny	Kataa
+ShellText.AssistantWaiting	Inasubiri kiteja cha MCP kwenye kifaa hiki
+ShellText.AssistantConnectionFailed	Imeshindwa kuunganisha
+ShellText.AssistantClientWarning	Kiteja kinatoa jina lake chenyewe na kinaweza kutuma data uliyoidhinisha kwa huduma nyingine.
 ShellText.AssistantActivitySummary	Maombi ya hivi karibuni ya kitabu hiki — yameruhusiwa {0}, yamekataliwa {1}
 ShellText.Assistant	Msaidizi
 ShellText.AssistantConnect	Unganisha AI

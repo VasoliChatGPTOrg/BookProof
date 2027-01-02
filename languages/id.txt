@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Diizinkan
 ShellText.AssistantDenied	Ditolak
 ShellText.AssistantAskEveryTime	Tanyakan setiap kali
 ShellText.AssistantConnectionSettings	Gunakan pengaturan koneksi
+ShellText.AssistantLocal	Klien MCP lokal
+ShellText.AssistantDisconnect	Putuskan
+ShellText.AssistantAllowOnce	Izinkan sekali
+ShellText.AssistantDeny	Tolak
+ShellText.AssistantWaiting	Menunggu klien MCP lokal
+ShellText.AssistantConnectionFailed	Koneksi gagal
+ShellText.AssistantClientWarning	Klien menentukan namanya sendiri dan dapat mengirim data yang disetujui ke layanan lain.
 ShellText.AssistantActivitySummary	Permintaan terbaru untuk buku ini — diizinkan {0}, ditolak {1}
 ShellText.Assistant	Asisten
 ShellText.AssistantConnect	Hubungkan AI

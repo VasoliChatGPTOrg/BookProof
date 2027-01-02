@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	An ba da izini
 ShellText.AssistantDenied	An ƙi ba da izini
 ShellText.AssistantAskEveryTime	Tambaya a kowane lokaci
 ShellText.AssistantConnectionSettings	Yi amfani da saitunan haɗi
+ShellText.AssistantLocal	Manhajar abokin ciniki ta MCP a nan
+ShellText.AssistantDisconnect	Yanke haɗi
+ShellText.AssistantAllowOnce	Ba da izini sau ɗaya
+ShellText.AssistantDeny	Ƙi
+ShellText.AssistantWaiting	Ana jiran manhajar abokin ciniki ta MCP a nan
+ShellText.AssistantConnectionFailed	An kasa haɗawa
+ShellText.AssistantClientWarning	Manhajar abokin ciniki ce ke bayar da sunanta. Tana iya aika bayanan da ka amince da su zuwa wani sabis.
 ShellText.AssistantActivitySummary	Buƙatun kwanan nan na littafin — an amince {0}, an ƙi {1}
 ShellText.Assistant	Mataimaki
 ShellText.AssistantConnect	Haɗa AI

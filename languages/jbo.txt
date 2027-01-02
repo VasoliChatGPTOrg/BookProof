@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	se curmi
 ShellText.AssistantDenied	se tolcru
 ShellText.AssistantAskEveryTime	ko retsku ca ro nu troci
 ShellText.AssistantConnectionSettings	ko pilno lo se stika be lo nu jorne
+ShellText.AssistantLocal	lo vi kibydza pe la'o gy. MCP .gy.
+ShellText.AssistantDisconnect	sepygau
+ShellText.AssistantAllowOnce	ko curmi pa roi
+ShellText.AssistantDeny	ko tolcru
+ShellText.AssistantWaiting	denpa lo vi kibydza pe la'o gy. MCP .gy.
+ShellText.AssistantConnectionFailed	lo nu jorne cu fliba
+ShellText.AssistantClientWarning	lo kibydza cu dunda lo vo'a cmene .i ri ka'e benji lo se curmi datni lo drata se selfu
 ShellText.AssistantActivitySummary	lo cnino se cpedu be fi lo cukta zo'u {0} te curmi gi'e {1} se tolcru
 ShellText.Assistant	rutni menli
 ShellText.AssistantConnect	jongau le rutni menli

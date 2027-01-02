@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	허용
 ShellText.AssistantDenied	거부
 ShellText.AssistantAskEveryTime	매번 묻기
 ShellText.AssistantConnectionSettings	연결 설정 사용
+ShellText.AssistantLocal	로컬 MCP 클라이언트
+ShellText.AssistantDisconnect	연결 끊기
+ShellText.AssistantAllowOnce	한 번만 허용
+ShellText.AssistantDeny	거부
+ShellText.AssistantWaiting	로컬 MCP 클라이언트 대기 중
+ShellText.AssistantConnectionFailed	연결 실패
+ShellText.AssistantClientWarning	클라이언트는 자체적으로 이름을 제공하며 승인된 데이터를 다른 서비스로 전송할 수 있습니다.
 ShellText.AssistantActivitySummary	이 책에 대한 최근 요청 — 허용 {0}, 거부 {1}
 ShellText.Assistant	어시스턴트
 ShellText.AssistantConnect	AI 연결

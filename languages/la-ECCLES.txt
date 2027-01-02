@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Concessa
 ShellText.AssistantDenied	Recusata
 ShellText.AssistantAskEveryTime	Singulis vicibus interroga
 ShellText.AssistantConnectionSettings	Adhibe statuta connexionis
+ShellText.AssistantLocal	Cliens MCP in hoc instrumento
+ShellText.AssistantDisconnect	Disjunge
+ShellText.AssistantAllowOnce	Semel concede
+ShellText.AssistantDeny	Recusa
+ShellText.AssistantWaiting	Cliens MCP in hoc instrumento exspectatur
+ShellText.AssistantConnectionFailed	Connexio non successit
+ShellText.AssistantClientWarning	Cliens ipse nomen suum indicat et data approbata ad aliud ministerium mittere potest.
 ShellText.AssistantActivitySummary	Novissimae petitiones libri — concessae {0}, recusatae {1}
 ShellText.Assistant	Adiutor
 ShellText.AssistantConnect	Connecte intellegentiam artificialem

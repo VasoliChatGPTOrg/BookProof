@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Admissa
 ShellText.AssistantDenied	Reiecta
 ShellText.AssistantAskEveryTime	Singulis vicibus roga
 ShellText.AssistantConnectionSettings	Coniunctionis constitutis utere
+ShellText.AssistantLocal	Cliens MCP in hac machina
+ShellText.AssistantDisconnect	Seiunge
+ShellText.AssistantAllowOnce	Semel permitte
+ShellText.AssistantDeny	Nega
+ShellText.AssistantWaiting	Cliens MCP in hac machina exspectatur
+ShellText.AssistantConnectionFailed	Coniunctio non successit
+ShellText.AssistantClientWarning	Cliens ipse nomen suum indicat et quae probavisti ad aliud officium mittere potest.
 ShellText.AssistantActivitySummary	Postremae de hoc libro petitiones — admissae {0}, reiectae {1}
 ShellText.Assistant	Adiutor
 ShellText.AssistantConnect	Coniunge mentem arte factam

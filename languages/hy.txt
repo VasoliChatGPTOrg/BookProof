@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Ընդունված
 ShellText.AssistantDenied	Մերժված
 ShellText.AssistantAskEveryTime	Ամեն անգամ հարցնել
 ShellText.AssistantConnectionSettings	Օգտագործել կապի կարգավորումները
+ShellText.AssistantLocal	Տեղային MCP հաճախորդ
+ShellText.AssistantDisconnect	Անջատել
+ShellText.AssistantAllowOnce	Թույլատրել մեկ անգամ
+ShellText.AssistantDeny	Մերժել
+ShellText.AssistantWaiting	Սպասում ենք տեղային MCP հաճախորդին
+ShellText.AssistantConnectionFailed	Կապակցումը ձախողվեց
+ShellText.AssistantClientWarning	Հաճախորդն ինքն է նշում իր անունը և կարող է հաստատված տվյալներն ուղարկել այլ ծառայության։
 ShellText.AssistantActivitySummary	Այս գրքի վերջին հարցումները — ընդունված {0}, մերժված {1}
 ShellText.Assistant	Օգնական
 ShellText.AssistantConnect	Կապակցել ԱԲ

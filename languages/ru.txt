@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Доступ разрешен
 ShellText.AssistantDenied	Доступ запрещен
 ShellText.AssistantAskEveryTime	Спрашивать каждый раз
 ShellText.AssistantConnectionSettings	Использовать настройки подключения
+ShellText.AssistantLocal	Локальный клиент MCP
+ShellText.AssistantDisconnect	Отключить
+ShellText.AssistantAllowOnce	Разрешить один раз
+ShellText.AssistantDeny	Отклонить
+ShellText.AssistantWaiting	Ожидание локального клиента MCP
+ShellText.AssistantConnectionFailed	Не удалось подключиться
+ShellText.AssistantClientWarning	Клиент сам указывает своё имя и может отправить одобренные вами данные другому сервису.
 ShellText.AssistantActivitySummary	Последние запросы по книге — разрешено {0}, отклонено {1}
 ShellText.Assistant	Помощник
 ShellText.AssistantConnect	Подключить ИИ

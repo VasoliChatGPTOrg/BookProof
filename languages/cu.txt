@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Позволено
 ShellText.AssistantDenied	Възбранено
 ShellText.AssistantAskEveryTime	Въ вьсѧкъ разъ въпросити
 ShellText.AssistantConnectionSettings	По оустроѥнию съѥдинениꙗ
+ShellText.AssistantLocal	Проситель MCP на семь съсѫдѣ
+ShellText.AssistantDisconnect	Разлѫчити
+ShellText.AssistantAllowOnce	Единою позволити
+ShellText.AssistantDeny	Възбранити
+ShellText.AssistantWaiting	Чаѥтъ просителꙗ MCP на семь съсѫдѣ
+ShellText.AssistantConnectionFailed	Не бысть съѥдинениꙗ
+ShellText.AssistantClientWarning	Проситель самъ глаголѥтъ имѧ своѥ и можетъ посълати позволенаꙗ свѣдѣниꙗ инѣи слоужьбѣ.
 ShellText.AssistantActivitySummary	Послѣдьнꙗ прошениꙗ о кънигахъ — приѩта {0}, отъриновена {1}
 ShellText.Assistant	Помощьникъ
 ShellText.AssistantConnect	Съѥдинити хꙑтръ оумъ

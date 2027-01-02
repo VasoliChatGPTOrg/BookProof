@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Ditampa
 ShellText.AssistantDenied	Ditolak
 ShellText.AssistantAskEveryTime	Takon saben wektu
 ShellText.AssistantConnectionSettings	Gunakna setelan sambungan
+ShellText.AssistantLocal	Klien MCP lokal
+ShellText.AssistantDisconnect	Pedhot
+ShellText.AssistantAllowOnce	Idini sepisan
+ShellText.AssistantDeny	Tolak
+ShellText.AssistantWaiting	Ngenteni klien MCP lokal
+ShellText.AssistantConnectionFailed	Sambungan gagal
+ShellText.AssistantClientWarning	Klien nyedhiyakake jenenge dhewe lan bisa ngirim data sing wis disetujoni menyang layanan liya.
 ShellText.AssistantActivitySummary	Panjaluk pungkasan kanggo buku iki — ditampa {0}, ditolak {1}
 ShellText.Assistant	Asisten
 ShellText.AssistantConnect	Sambungake AI

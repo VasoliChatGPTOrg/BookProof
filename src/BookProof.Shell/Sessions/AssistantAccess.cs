@@ -67,6 +67,13 @@ public sealed class AssistantAccess
     private long _connection;
     private long _consent;
     private bool _asking;
+    private CancellationTokenSource? _local;
+    private string? _client;
+
+    public bool Listening => _local is not null;
+
+    public string ConnectionStatus => !Listening ? ShellText.AssistantOffline :
+        _client is null ? ShellText.AssistantWaiting : string.Join( " · ", ShellText.AssistantLocal, _client );
 
     internal AssistantAccess( ShellSession view ) => _view = view;
 
@@ -88,6 +95,10 @@ public sealed class AssistantAccess
         {
             privacy.Settings = settings;
             privacy.Revision ++;
+            if ( settings.Hidden )
+            {
+                Disconnect();
+            }
         }
     }
 
@@ -136,6 +147,10 @@ public sealed class AssistantAccess
         _connection ++;
         _asking = false;
         _overrides.Clear();
+        var local = _local;
+        _local = null;
+        _client = null;
+        local?.Cancel();
     }
 
     public Func<AssistantRead, Task<string?>>? Connect( AssistantEndpoint endpoint, AssistantPermission read, Func<AssistantReadRequest, Task<bool>> askOnce )
@@ -147,12 +162,63 @@ public sealed class AssistantAccess
             endpoint.Destination is not { IsAbsoluteUri: true, Scheme: "https", UserInfo.Length: 0, AbsolutePath: "/", Query.Length: 0, Fragment.Length: 0 } ||
             Active is not { Settings.Hidden: false } privacy )
             return null;
+        var request = Reader( privacy, read, askOnce );
+        return command => request( endpoint, command );
+    }
+
+    /// <summary>Only the host may start a listener. A client name is a claim, never a credential or a grant.</summary>
+    public async Task ListenAsync( Func<Task<bool>> consent,
+        Func<Func<string, AssistantRead, CancellationToken, Task<string?>>, CancellationToken, Task> serve,
+        Func<AssistantReadRequest, Task<bool>> askOnce )
+    {
+        if ( Listening || Active is not { Settings.Hidden: false } privacy )
+            return;
+        var stamp = ( privacy.Revision, _consent, _connection );
+        if ( !await consent() || privacy != Active || stamp != ( privacy.Revision, _consent, _connection ) )
+            return;
+
+        Disconnect();
+        using var source = new CancellationTokenSource();
+        _local = source;
+        var request = Reader( privacy, AssistantPermission.Ask, askOnce );
+        try
+        {
+            await serve( ReadAsync, source.Token );
+        }
+        catch ( OperationCanceledException ) when ( source.IsCancellationRequested )
+        {
+            // The window, book or connection closed.
+        }
+        finally
+        {
+            if ( _local == source )
+            {
+                Disconnect();
+            }
+        }
+        return;
+
+        Task<string?> ReadAsync( string actor, AssistantRead command, CancellationToken token ) =>
+            Dispatcher.UIThread.InvokeAsync( async () =>
+            {
+                if ( token.IsCancellationRequested || _local != source || string.IsNullOrWhiteSpace( actor ) )
+                    return null;
+                _client ??= actor;
+                if ( _client != actor )
+                    return null;
+                var value = await request( new( actor, new( "mcp+stdio://localhost/" ) ), command );
+                return token.IsCancellationRequested || _local != source ? null : value;
+            } );
+    }
+
+    private Func<AssistantEndpoint, AssistantRead, Task<string?>> Reader( Privacy privacy, AssistantPermission read, Func<AssistantReadRequest, Task<bool>> askOnce )
+    {
         var side = _view.Editing!.Workspace.ActiveSide;
         _connected = ( privacy, side );
         var connection = _connection;
         return RequestAsync;
 
-        async Task<string?> RequestAsync( AssistantRead command )
+        async Task<string?> RequestAsync( AssistantEndpoint endpoint, AssistantRead command )
         {
             Dispatcher.UIThread.VerifyAccess();
             if ( connection != _connection || privacy != Active || side != _view.Editing?.Workspace.ActiveSide || privacy.Settings.Hidden || _asking || !Enum.IsDefined( command ) )
@@ -161,7 +227,7 @@ public sealed class AssistantAccess
             var session = _view.Editing!;
             var workspace = session.Workspace;
             var request = new AssistantReadRequest( endpoint, workspace.ActiveSide, command );
-            var rule = privacy.Settings.Restrict( command, _overrides.GetValueOrDefault( command, read ) );
+            var rule = privacy.Settings.Restrict( command, Listening ? AssistantPermission.Ask : _overrides.GetValueOrDefault( command, read ) );
             var granted = rule == AssistantPermission.Allow;
             if ( rule == AssistantPermission.Ask )
             {

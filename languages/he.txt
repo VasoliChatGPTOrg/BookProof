@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	ניתנה הרשאה
 ShellText.AssistantDenied	ההרשאה נדחתה
 ShellText.AssistantAskEveryTime	לשאול בכל פעם
 ShellText.AssistantConnectionSettings	להשתמש בהגדרות החיבור
+ShellText.AssistantLocal	לקוח MCP מקומי
+ShellText.AssistantDisconnect	ניתוק
+ShellText.AssistantAllowOnce	לאפשר פעם אחת
+ShellText.AssistantDeny	לדחות
+ShellText.AssistantWaiting	בהמתנה ללקוח MCP מקומי
+ShellText.AssistantConnectionFailed	החיבור נכשל
+ShellText.AssistantClientWarning	הלקוח מציין בעצמו את שמו ועשוי לשלוח את הנתונים שאישרת לשירות אחר.
 ShellText.AssistantActivitySummary	בקשות אחרונות לספר זה — אושרו ⁨{0}⁩, נדחו ⁨{1}⁩
 ShellText.Assistant	עוזר
 ShellText.AssistantConnect	חיבור AI

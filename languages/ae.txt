@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Paitizaṇtəm
 ShellText.AssistantDenied	Apaspātəm
 ShellText.AssistantAskEveryTime	Vīspe gātuuō pərəsa
 ShellText.AssistantConnectionSettings	Hąmyuxtōiš nidāta yujiia
+ShellText.AssistantLocal	MCP yācaka iδa
+ShellText.AssistantDisconnect	Vīyujiia
+ShellText.AssistantAllowOnce	Aēuuō paitizaṇta
+ShellText.AssistantDeny	Apaspā
+ShellText.AssistantWaiting	MCP yācakəm iδa paitimānaiieiti
+ShellText.AssistantConnectionFailed	Hąmyuxtiš nōit frašasta
+ShellText.AssistantClientWarning	Yācakō xᵛa nāma frāmravaiti. Paitizaṇta dātāni anyāi yaštāi frāišaiiaṱ.
 ShellText.AssistantActivitySummary	Ahe naskahe nava yāna — fradāta {0}, paitišūta {1}
 ShellText.Assistant	Manō kərətəm
 ShellText.AssistantConnect	Manō kərətəm hąmyujiia

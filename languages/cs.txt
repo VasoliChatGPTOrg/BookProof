@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Povoleno
 ShellText.AssistantDenied	Zamítnuto
 ShellText.AssistantAskEveryTime	Pokaždé se zeptat
 ShellText.AssistantConnectionSettings	Použít nastavení připojení
+ShellText.AssistantLocal	Místní klient MCP
+ShellText.AssistantDisconnect	Odpojit
+ShellText.AssistantAllowOnce	Povolit jednou
+ShellText.AssistantDeny	Zamítnout
+ShellText.AssistantWaiting	Čeká se na místního klienta MCP
+ShellText.AssistantConnectionFailed	Připojení se nezdařilo
+ShellText.AssistantClientWarning	Klient sám uvádí svůj název a může schválená data odeslat jiné službě.
 ShellText.AssistantActivitySummary	Nedávné žádosti o tuto knihu — povoleno {0}, zamítnuto {1}
 ShellText.Assistant	Asistent
 ShellText.AssistantConnect	Připojit AI

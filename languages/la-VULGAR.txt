@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Accepta
 ShellText.AssistantDenied	Negata
 ShellText.AssistantAskEveryTime	Demanda a cada vice
 ShellText.AssistantConnectionSettings	Usa las ordinationes de la connexione
+ShellText.AssistantLocal	Cliente MCP in ista machina
+ShellText.AssistantDisconnect	Disiungere
+ShellText.AssistantAllowOnce	Permittere una vice
+ShellText.AssistantDeny	Negare
+ShellText.AssistantWaiting	Se aspectat cliente MCP in ista machina
+ShellText.AssistantConnectionFailed	Non se potuit iungere
+ShellText.AssistantClientWarning	Cliente ipse dat lu nome suu e pote mandare los datos acceptos ad altru servitio.
 ShellText.AssistantActivitySummary	Ultimas petitiones de isto libro — acceptas {0}, negatas {1}
 ShellText.Assistant	Adiutore
 ShellText.AssistantConnect	Iungere mente facta

@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	chaw'lu'pu'
 ShellText.AssistantDenied	chaw'lu'be'pu'
 ShellText.AssistantAskEveryTime	reH yIghel
 ShellText.AssistantConnectionSettings	rarmeH DuHmey tIlo'
+ShellText.AssistantLocal	naDev Qapbogh MCP tlhobwI'
+ShellText.AssistantDisconnect	yIchev
+ShellText.AssistantAllowOnce	wa'logh yIchaw'
+ShellText.AssistantDeny	yIlajQo'
+ShellText.AssistantWaiting	naDev Qapbogh MCP tlhobwI' loS
+ShellText.AssistantConnectionFailed	rarlaHbe'pu'
+ShellText.AssistantClientWarning	pongDaj ja' MCP tlhobwI'. latlh toy'wI'vaD De' Dachaw'pu'bogh ngeHlaH.
 ShellText.AssistantActivitySummary	paqvamvaD qawHaqDaq tlhoblu'pu' — chaw'lu'pu' {0}, lajbe'lu'pu' {1}
 ShellText.Assistant	boQwI'
 ShellText.AssistantConnect	yab chenmoHlu'bogh yIrar

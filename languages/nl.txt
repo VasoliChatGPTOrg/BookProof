@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Toegestaan
 ShellText.AssistantDenied	Geweigerd
 ShellText.AssistantAskEveryTime	Elke keer vragen
 ShellText.AssistantConnectionSettings	Verbindingsinstellingen gebruiken
+ShellText.AssistantLocal	Lokale MCP-client
+ShellText.AssistantDisconnect	Verbinding verbreken
+ShellText.AssistantAllowOnce	Eenmalig toestaan
+ShellText.AssistantDeny	Weigeren
+ShellText.AssistantWaiting	Wachten op een lokale MCP-client
+ShellText.AssistantConnectionFailed	Verbinding mislukt
+ShellText.AssistantClientWarning	De client geeft zelf zijn naam op en kan goedgekeurde gegevens naar een andere dienst sturen.
 ShellText.AssistantActivitySummary	Recente verzoeken voor dit boek – toegestaan {0}, geweigerd {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	AI verbinden

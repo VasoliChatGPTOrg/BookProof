@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Engedélyezve
 ShellText.AssistantDenied	Elutasítva
 ShellText.AssistantAskEveryTime	Kérdezzen rá minden alkalommal
 ShellText.AssistantConnectionSettings	Kapcsolati beállítások használata
+ShellText.AssistantLocal	Helyi MCP-kliens
+ShellText.AssistantDisconnect	Leválasztás
+ShellText.AssistantAllowOnce	Engedélyezés egyszer
+ShellText.AssistantDeny	Elutasítás
+ShellText.AssistantWaiting	Várakozás helyi MCP-kliensre
+ShellText.AssistantConnectionFailed	Sikertelen kapcsolódás
+ShellText.AssistantClientWarning	A kliens maga adja meg a nevét, és a jóváhagyott adatokat más szolgáltatásnak is elküldheti.
 ShellText.AssistantActivitySummary	A könyvre vonatkozó legutóbbi kérések – engedélyezve {0}, elutasítva {1}
 ShellText.Assistant	Asszisztens
 ShellText.AssistantConnect	MI csatlakoztatása

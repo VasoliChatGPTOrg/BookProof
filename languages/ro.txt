@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Acces permis
 ShellText.AssistantDenied	Acces refuzat
 ShellText.AssistantAskEveryTime	Întreabă de fiecare dată
 ShellText.AssistantConnectionSettings	Folosește setările conexiunii
+ShellText.AssistantLocal	Client MCP local
+ShellText.AssistantDisconnect	Deconectare
+ShellText.AssistantAllowOnce	Permite o singură dată
+ShellText.AssistantDeny	Refuză
+ShellText.AssistantWaiting	Se așteaptă un client MCP local
+ShellText.AssistantConnectionFailed	Conexiunea a eșuat
+ShellText.AssistantClientWarning	Clientul își declară singur numele și poate trimite datele aprobate către alt serviciu.
 ShellText.AssistantActivitySummary	Cereri recente pentru carte — aprobate {0}, respinse {1}
 ShellText.Assistant	Asistent
 ShellText.AssistantConnect	Conectare IA

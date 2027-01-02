@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Επιτράπηκε
 ShellText.AssistantDenied	Απορρίφθηκε
 ShellText.AssistantAskEveryTime	Ερώτηση κάθε φορά
 ShellText.AssistantConnectionSettings	Χρήση ρυθμίσεων σύνδεσης
+ShellText.AssistantLocal	Τοπικό πρόγραμμα-πελάτης MCP
+ShellText.AssistantDisconnect	Αποσύνδεση
+ShellText.AssistantAllowOnce	Να επιτραπεί μία φορά
+ShellText.AssistantDeny	Απόρριψη
+ShellText.AssistantWaiting	Αναμονή για τοπικό πρόγραμμα-πελάτη MCP
+ShellText.AssistantConnectionFailed	Η σύνδεση απέτυχε
+ShellText.AssistantClientWarning	Το πρόγραμμα-πελάτης δηλώνει το ίδιο το όνομά του και ενδέχεται να στείλει τα δεδομένα που εγκρίνατε σε άλλη υπηρεσία.
 ShellText.AssistantActivitySummary	Πρόσφατα αιτήματα για το βιβλίο — εγκρίθηκαν {0}, απορρίφθηκαν {1}
 ShellText.Assistant	Βοηθός
 ShellText.AssistantConnect	Σύνδεση ΤΝ

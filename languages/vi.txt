@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Đã cho phép
 ShellText.AssistantDenied	Đã từ chối
 ShellText.AssistantAskEveryTime	Hỏi mỗi lần
 ShellText.AssistantConnectionSettings	Dùng cài đặt kết nối
+ShellText.AssistantLocal	Máy khách MCP cục bộ
+ShellText.AssistantDisconnect	Ngắt kết nối
+ShellText.AssistantAllowOnce	Cho phép một lần
+ShellText.AssistantDeny	Từ chối
+ShellText.AssistantWaiting	Đang chờ máy khách MCP cục bộ
+ShellText.AssistantConnectionFailed	Kết nối thất bại
+ShellText.AssistantClientWarning	Máy khách tự cung cấp tên của mình và có thể gửi dữ liệu bạn đã cho phép đến dịch vụ khác.
 ShellText.AssistantActivitySummary	Yêu cầu gần đây về sách này — cho phép {0}, từ chối {1}
 ShellText.Assistant	Trợ lý
 ShellText.AssistantConnect	Kết nối AI

@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	అనుమతి ఇచ్చారు
 ShellText.AssistantDenied	అనుమతి నిరాకరించారు
 ShellText.AssistantAskEveryTime	ప్రతిసారీ అడగండి
 ShellText.AssistantConnectionSettings	కనెక్షన్ సెట్టింగ్‌లను ఉపయోగించండి
+ShellText.AssistantLocal	స్థానిక MCP క్లయింట్
+ShellText.AssistantDisconnect	డిస్‌కనెక్ట్ చేయి
+ShellText.AssistantAllowOnce	ఒక్కసారి అనుమతించు
+ShellText.AssistantDeny	నిరాకరించు
+ShellText.AssistantWaiting	స్థానిక MCP క్లయింట్ కోసం వేచి ఉంది
+ShellText.AssistantConnectionFailed	కనెక్షన్ విఫలమైంది
+ShellText.AssistantClientWarning	క్లయింట్ తన పేరును తానే అందిస్తుంది. మీరు ఆమోదించిన డేటాను మరో సేవకు పంపవచ్చు.
 ShellText.AssistantActivitySummary	ఈ పుస్తకం కోసం ఇటీవలి అభ్యర్థనలు — ఆమోదించినవి {0}, తిరస్కరించినవి {1}
 ShellText.Assistant	సహాయకం
 ShellText.AssistantConnect	AIని కనెక్ట్ చేయి

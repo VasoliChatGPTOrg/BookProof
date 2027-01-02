@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	اجازت دی گئی
 ShellText.AssistantDenied	اجازت نہیں دی گئی
 ShellText.AssistantAskEveryTime	ہر بار پوچھیں
 ShellText.AssistantConnectionSettings	کنکشن کی ترتیبات استعمال کریں
+ShellText.AssistantLocal	مقامی MCP کلائنٹ
+ShellText.AssistantDisconnect	منقطع کریں
+ShellText.AssistantAllowOnce	ایک بار اجازت دیں
+ShellText.AssistantDeny	انکار کریں
+ShellText.AssistantWaiting	مقامی MCP کلائنٹ کا انتظار ہے
+ShellText.AssistantConnectionFailed	کنکشن ناکام ہو گیا
+ShellText.AssistantClientWarning	کلائنٹ اپنا نام خود بتاتا ہے اور آپ کا منظور کردہ ڈیٹا کسی دوسری سروس کو بھیج سکتا ہے۔
 ShellText.AssistantActivitySummary	اس کتاب کی حالیہ درخواستیں — منظور ⁨{0}⁩، مسترد ⁨{1}⁩
 ShellText.Assistant	معاون
 ShellText.AssistantConnect	اے آئی جوڑیں

@@ -3,7 +3,11 @@ namespace Vipl.BookProof.App;
 internal static class Program
 {
     [ STAThread ]
-    public static int Main( string[] args ) => CrashReporting.Run( () =>
+    public static int Main( string[] args ) => args is [ "--mcp" ]
+        ? AssistantMcpTransport.BridgeAsync().GetAwaiter().GetResult()
+        : RunDesktop( args );
+
+    private static int RunDesktop( string[] args ) => CrashReporting.Run( () =>
     {
         if ( args.FirstOrDefault() == DistributionVerification.Flag )
         {

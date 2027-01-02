@@ -1086,6 +1086,27 @@
   <data name="AssistantConnectionSettings" xml:space="preserve">
     <value>Koristi podešavanja veze</value>
   </data>
+  <data name="AssistantLocal" xml:space="preserve">
+    <value>Lokalni MCP klijent</value>
+  </data>
+  <data name="AssistantDisconnect" xml:space="preserve">
+    <value>Prekini vezu</value>
+  </data>
+  <data name="AssistantAllowOnce" xml:space="preserve">
+    <value>Dozvoli jednom</value>
+  </data>
+  <data name="AssistantDeny" xml:space="preserve">
+    <value>Odbij</value>
+  </data>
+  <data name="AssistantWaiting" xml:space="preserve">
+    <value>Čekam lokalnog MCP klijenta</value>
+  </data>
+  <data name="AssistantConnectionFailed" xml:space="preserve">
+    <value>Povezivanje nije uspelo</value>
+  </data>
+  <data name="AssistantClientWarning" xml:space="preserve">
+    <value>Klijent sam navodi svoje ime i može da pošalje odobrene podatke drugom servisu.</value>
+  </data>
   <data name="AssistantActivitySummary" xml:space="preserve">
     <value>Nedavni zahtevi za ovu knjigu — odobreno {0}, odbijeno {1}</value>
   </data>

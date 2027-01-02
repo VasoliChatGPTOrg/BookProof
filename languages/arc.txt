@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	שליט
 ShellText.AssistantDenied	לא שליט
 ShellText.AssistantAskEveryTime	שאל בכל עדן
 ShellText.AssistantConnectionSettings	עבד בתקנת קטרא
+ShellText.AssistantLocal	שאלנא די MCP בחשובא דנה
+ShellText.AssistantDisconnect	שרי קטרא
+ShellText.AssistantAllowOnce	הרשה חדא זמנא
+ShellText.AssistantDeny	מנע
+ShellText.AssistantWaiting	מחכה לשאלנא די MCP בחשובא דנה
+ShellText.AssistantConnectionFailed	לא אתקטר
+ShellText.AssistantClientWarning	שאלנא הוא אמר שמה ויכל לשדרה לידיעתא די ארשית לשריתא אחריתא.
 ShellText.AssistantActivitySummary	בעותא אחרנייתא על ספרא דנה — אתקבלו ⁨{0}⁩, אתרחקו ⁨{1}⁩
 ShellText.Assistant	עדורא
 ShellText.AssistantConnect	קטר הונא עבידא

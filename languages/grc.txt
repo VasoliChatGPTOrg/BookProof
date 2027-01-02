@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Ἐπετράπη
 ShellText.AssistantDenied	Οὐκ ἐπετράπη
 ShellText.AssistantAskEveryTime	Ἑκάστοτε ἐρωτᾶν
 ShellText.AssistantConnectionSettings	Χρήσασθαι ταῖς τῆς συνάψεως διατάξεσιν
+ShellText.AssistantLocal	Αἰτῶν MCP ἐν ταύτῃ τῇ μηχανῇ
+ShellText.AssistantDisconnect	Διαζεῦξαι
+ShellText.AssistantAllowOnce	Ἅπαξ ἐπιτρέψαι
+ShellText.AssistantDeny	Ἀπαγορεῦσαι
+ShellText.AssistantWaiting	Ἀναμένει τὸν αἰτοῦντα MCP ἐν ταύτῃ τῇ μηχανῇ
+ShellText.AssistantConnectionFailed	Ἡ σύναψις οὐκ ἐγένετο
+ShellText.AssistantClientWarning	Ὁ αἰτῶν αὐτὸς τὸ ἑαυτοῦ ὄνομα λέγει καὶ δύναται τὰ ἐπιτραπέντα εἰς ἄλλην ὑπηρεσίαν πέμψαι.
 ShellText.AssistantActivitySummary	Τὰ νεώτατα αἰτήματα περὶ τοῦ βιβλίου — δεκτὰ {0}, ἀποδεδοκιμασμένα {1}
 ShellText.Assistant	Βοηθός
 ShellText.AssistantConnect	Συνάψαι νοῦν τεχνητόν

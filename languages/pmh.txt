@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	अणुण्णाआ
 ShellText.AssistantDenied	पडिसिद्धा
 ShellText.AssistantAskEveryTime	एगमेगवारं पुच्छेह
 ShellText.AssistantConnectionSettings	संबंधस्स ववत्थाओ पउंजेह
+ShellText.AssistantLocal	एत्थ MCP जाइओ
+ShellText.AssistantDisconnect	विजोएह
+ShellText.AssistantAllowOnce	सइं अणुजाणेह
+ShellText.AssistantDeny	पडिसेहेह
+ShellText.AssistantWaiting	एत्थ MCP जाइअं पडिक्खइ
+ShellText.AssistantConnectionFailed	संजोओ ण सिद्धो
+ShellText.AssistantClientWarning	जाइओ सअं अप्पणो णामं देइ। अणुण्णाअं विवरं अण्णाए सेवाए पेसेउं सक्कइ।
 ShellText.AssistantActivitySummary	इमस्स पोत्थअस्स णवजाअणाओ — अणुण्णाआओ {0}, पडिसिद्धाओ {1}
 ShellText.Assistant	सहाओ
 ShellText.AssistantConnect	किअबुद्धिं संजोएह

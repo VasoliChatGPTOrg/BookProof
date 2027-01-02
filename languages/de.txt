@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Zugriff gewährt
 ShellText.AssistantDenied	Zugriff verweigert
 ShellText.AssistantAskEveryTime	Jedes Mal fragen
 ShellText.AssistantConnectionSettings	Verbindungseinstellungen verwenden
+ShellText.AssistantLocal	Lokaler MCP-Client
+ShellText.AssistantDisconnect	Trennen
+ShellText.AssistantAllowOnce	Einmal erlauben
+ShellText.AssistantDeny	Ablehnen
+ShellText.AssistantWaiting	Warten auf einen lokalen MCP-Client
+ShellText.AssistantConnectionFailed	Verbindung fehlgeschlagen
+ShellText.AssistantClientWarning	Der Client gibt seinen Namen selbst an und kann freigegebene Daten an einen anderen Dienst senden.
 ShellText.AssistantActivitySummary	Letzte Anfragen zu diesem Buch – erlaubt {0}, abgelehnt {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	KI verbinden

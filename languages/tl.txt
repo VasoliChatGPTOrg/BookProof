@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Pinahintulutan
 ShellText.AssistantDenied	Tinanggihan
 ShellText.AssistantAskEveryTime	Magtanong sa bawat pagkakataon
 ShellText.AssistantConnectionSettings	Gamitin ang mga setting ng koneksyon
+ShellText.AssistantLocal	Lokal na kliyente ng MCP
+ShellText.AssistantDisconnect	Idiskonekta
+ShellText.AssistantAllowOnce	Payagan nang isang beses
+ShellText.AssistantDeny	Tanggihan
+ShellText.AssistantWaiting	Naghihintay ng lokal na kliyente ng MCP
+ShellText.AssistantConnectionFailed	Hindi makakonekta
+ShellText.AssistantClientWarning	Ang kliyente mismo ang nagbibigay ng pangalan nito at maaari nitong ipadala ang inaprubahang datos sa ibang serbisyo.
 ShellText.AssistantActivitySummary	Mga huling kahilingan para sa aklat — pinayagan {0}, tinanggihan {1}
 ShellText.Assistant	Katulong
 ShellText.AssistantConnect	Ikonekta ang AI

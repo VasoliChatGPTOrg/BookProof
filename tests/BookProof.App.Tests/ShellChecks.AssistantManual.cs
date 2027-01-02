@@ -4,7 +4,7 @@ public sealed partial class ShellChecks
 {
     // #761. Refusing the assistant access to this book must not refuse a person's command on the same passage.
     [ Trait( "Category", "WindowsAcceptance" ) ]
-    [ AvaloniaFact( DisplayName = "A hidden book keeps manual formatting available while disconnected assistant controls stay disabled" ) ]
+    [ AvaloniaFact( DisplayName = "A hidden book keeps manual formatting available and local privacy controls while connection stays disabled" ) ]
     public void AssistantPrivacyKeepsManualFormatting()
     {
         const string paragraph = "<p>Manual changes stay local.</p>";
@@ -14,7 +14,11 @@ public sealed partial class ShellChecks
         var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
         var pending = other.Draft.Replace( "Another chapter", "Unrelated draft", StringComparison.Ordinal );
         studio.Session.UpdateDraft( other, pending );
-        var ( privacy, applying ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
+        var ( consent, connecting ) = OpenViewDialog<AssistantConsentDialog>( studio, AssistantCommands.Connect );
+        Assert.False( Find<Button>( consent, "AssistantAllow" ).IsDefault );
+        ClickNamed( consent, "AssistantDeny" );
+        Pump( connecting );
+        var ( privacy, applying ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-permissions" );
         Find<CheckBox>( privacy, "AssistantHideBook" ).IsChecked = true;
         ClickNamed( privacy, "AssistantPrivacyApply" );
         Pump( applying );
@@ -22,9 +26,10 @@ public sealed partial class ShellChecks
         SelectRibbonPage( studio, StudioRibbonTab.Home );
         foreach ( var command in AssistantCommands.Definitions )
         {
-            Assert.Equal( ShellText.AssistantNotAvailable, studio.CommandUnavailable( command.Id ) );
+            var blocked = command.Id == AssistantCommands.Connect;
+            Assert.Equal( blocked ? ShellText.AssistantHideBook : null, studio.CommandUnavailable( command.Id ) );
             Assert.NotEmpty( studio.Commands[ command.Id ] );
-            Assert.All( studio.Commands[ command.Id ], control => Assert.False( control.IsEnabled ) );
+            Assert.All( studio.Commands[ command.Id ], control => Assert.Equal( !blocked, control.IsEnabled ) );
         }
 
         var editor = OpenInCode( studio, BookSide.Revision, "book.xhtml" );
@@ -36,7 +41,7 @@ public sealed partial class ShellChecks
         Assert.Equal( expected, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft );
         SaveCapture( studio, "win19-761-manual-formatting.png" );
 
-        var ( activity, closing ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
+        var ( activity, closing ) = OpenViewDialog<AssistantPrivacyDialog>( studio, AssistantCommands.Activity );
         Assert.True( Find<CheckBox>( activity, "AssistantHideBook" ).IsChecked );
         var empty = ControlsText.Format( ShellText.AssistantActivitySummary, 0, 0 );
         Assert.Contains( activity.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == empty );

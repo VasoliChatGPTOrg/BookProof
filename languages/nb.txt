@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Godkjent
 ShellText.AssistantDenied	Avslått
 ShellText.AssistantAskEveryTime	Spør hver gang
 ShellText.AssistantConnectionSettings	Bruk tilkoblingsinnstillingene
+ShellText.AssistantLocal	Lokal MCP-klient
+ShellText.AssistantDisconnect	Koble fra
+ShellText.AssistantAllowOnce	Tillat én gang
+ShellText.AssistantDeny	Avslå
+ShellText.AssistantWaiting	Venter på en lokal MCP-klient
+ShellText.AssistantConnectionFailed	Tilkoblingen mislyktes
+ShellText.AssistantClientWarning	Klienten oppgir selv navnet sitt og kan sende godkjente data til en annen tjeneste.
 ShellText.AssistantActivitySummary	Siste forespørsler om boken – godkjent {0}, avslått {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	Koble til KI

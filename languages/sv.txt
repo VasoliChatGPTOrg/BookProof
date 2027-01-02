@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Åtkomst beviljad
 ShellText.AssistantDenied	Åtkomst nekad
 ShellText.AssistantAskEveryTime	Fråga varje gång
 ShellText.AssistantConnectionSettings	Använd anslutningens inställningar
+ShellText.AssistantLocal	Lokal MCP-klient
+ShellText.AssistantDisconnect	Koppla från
+ShellText.AssistantAllowOnce	Tillåt en gång
+ShellText.AssistantDeny	Neka
+ShellText.AssistantWaiting	Väntar på en lokal MCP-klient
+ShellText.AssistantConnectionFailed	Anslutningen misslyckades
+ShellText.AssistantClientWarning	Klienten anger själv sitt namn och kan skicka godkända uppgifter till en annan tjänst.
 ShellText.AssistantActivitySummary	Senaste förfrågningar för boken – tillåtna {0}, nekade {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	Anslut AI

@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Sallittu
 ShellText.AssistantDenied	Estetty
 ShellText.AssistantAskEveryTime	Kysy joka kerta
 ShellText.AssistantConnectionSettings	Käytä yhteysasetuksia
+ShellText.AssistantLocal	Paikallinen MCP-asiakas
+ShellText.AssistantDisconnect	Katkaise yhteys
+ShellText.AssistantAllowOnce	Salli kerran
+ShellText.AssistantDeny	Estä
+ShellText.AssistantWaiting	Odotetaan paikallista MCP-asiakasta
+ShellText.AssistantConnectionFailed	Yhteys epäonnistui
+ShellText.AssistantClientWarning	Asiakas ilmoittaa itse nimensä ja voi lähettää hyväksymäsi tiedot toiseen palveluun.
 ShellText.AssistantActivitySummary	Kirjan viimeisimmät pyynnöt – hyväksytty {0}, hylätty {1}
 ShellText.Assistant	Avustaja
 ShellText.AssistantConnect	Yhdistä tekoäly

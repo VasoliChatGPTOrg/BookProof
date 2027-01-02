@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Доступ дозволено
 ShellText.AssistantDenied	Доступ заборонено
 ShellText.AssistantAskEveryTime	Запитувати щоразу
 ShellText.AssistantConnectionSettings	Використовувати налаштування підключення
+ShellText.AssistantLocal	Локальний клієнт MCP
+ShellText.AssistantDisconnect	Від’єднати
+ShellText.AssistantAllowOnce	Дозволити один раз
+ShellText.AssistantDeny	Відхилити
+ShellText.AssistantWaiting	Очікування локального клієнта MCP
+ShellText.AssistantConnectionFailed	Не вдалося під’єднатися
+ShellText.AssistantClientWarning	Клієнт сам указує своє ім’я та може надіслати схвалені вами дані іншому сервісу.
 ShellText.AssistantActivitySummary	Останні запити щодо книги — дозволено {0}, відхилено {1}
 ShellText.Assistant	Помічник
 ShellText.AssistantConnect	Під’єднати ШІ

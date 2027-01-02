@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	許可
 ShellText.AssistantDenied	拒否
 ShellText.AssistantAskEveryTime	毎回確認する
 ShellText.AssistantConnectionSettings	接続設定を使用する
+ShellText.AssistantLocal	ローカル MCP クライアント
+ShellText.AssistantDisconnect	切断
+ShellText.AssistantAllowOnce	今回のみ許可
+ShellText.AssistantDeny	拒否
+ShellText.AssistantWaiting	ローカル MCP クライアントを待機中
+ShellText.AssistantConnectionFailed	接続に失敗しました
+ShellText.AssistantClientWarning	クライアントは自身の名前を申告します。許可したデータを別のサービスに送信する場合があります。
 ShellText.AssistantActivitySummary	この本への最近のリクエスト — 許可 {0}、拒否 {1}
 ShellText.Assistant	アシスタント
 ShellText.AssistantConnect	AI を接続

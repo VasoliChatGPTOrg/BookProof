@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Acceso concedido
 ShellText.AssistantDenied	Acceso denegado
 ShellText.AssistantAskEveryTime	Preguntar cada vez
 ShellText.AssistantConnectionSettings	Usar la configuración de la conexión
+ShellText.AssistantLocal	Cliente MCP local
+ShellText.AssistantDisconnect	Desconectar
+ShellText.AssistantAllowOnce	Permitir una vez
+ShellText.AssistantDeny	Denegar
+ShellText.AssistantWaiting	Esperando a un cliente MCP local
+ShellText.AssistantConnectionFailed	Error de conexión
+ShellText.AssistantClientWarning	El cliente proporciona su propio nombre y puede enviar los datos autorizados a otro servicio.
 ShellText.AssistantActivitySummary	Solicitudes recientes para este libro — aceptadas {0}, rechazadas {1}
 ShellText.Assistant	Asistente
 ShellText.AssistantConnect	Conectar IA

@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	གནང་བ་བྱིན
 ShellText.AssistantDenied	གནང་བ་མ་བྱིན
 ShellText.AssistantAskEveryTime	རེ་རེ་བཞིན་དྲིས
 ShellText.AssistantConnectionSettings	འབྲེལ་བའི་བཀོད་པ་སྤྱད
+ShellText.AssistantLocal	རང་གནས་ཀྱི་MCP ཞུ་མཁན
+ShellText.AssistantDisconnect	འབྲེལ་བ་གཅད
+ShellText.AssistantAllowOnce	ཐེངས་གཅིག་གནང་བ་བྱིན
+ShellText.AssistantDeny	མི་གནང
+ShellText.AssistantWaiting	རང་གནས་ཀྱི་MCP ཞུ་མཁན་ལ་སྒུག་བཞིན་པ
+ShellText.AssistantConnectionFailed	འབྲེལ་བ་མ་གྲུབ
+ShellText.AssistantClientWarning	ཞུ་མཁན་གྱིས་རང་གི་མིང་རང་ཉིད་ཀྱིས་སྟོན་ཞིང་། གནང་བ་བྱིན་པའི་གཞི་གྲངས་ཞབས་ཏོག་གཞན་ལ་གཏོང་སྲིད།
 ShellText.AssistantActivitySummary	གླེགས་བམ་འདིའི་ཞུ་བ་གསར་པ། གནང་བ་ {0} བཀག་པ་ {1}
 ShellText.Assistant	གྲོགས་བྱེད
 ShellText.AssistantConnect	བཟོས་པའི་བློ་སྦྲེལ

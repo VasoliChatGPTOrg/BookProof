@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Probata
 ShellText.AssistantDenied	Reiecta
 ShellText.AssistantAskEveryTime	Singulis vicibus interroga
 ShellText.AssistantConnectionSettings	Constitutis connexionis utere
+ShellText.AssistantLocal	Cliens MCP localis
+ShellText.AssistantDisconnect	Disjunge
+ShellText.AssistantAllowOnce	Semel permitte
+ShellText.AssistantDeny	Nega
+ShellText.AssistantWaiting	Cliens MCP localis exspectatur
+ShellText.AssistantConnectionFailed	Connexio defecit
+ShellText.AssistantClientWarning	Cliens ipse nomen suum praebet et data probata ad aliud servitium mittere potest.
 ShellText.AssistantActivitySummary	Recentes huius libri petitiones — probatae {0}, reiectae {1}
 ShellText.Assistant	Adjutor
 ShellText.AssistantConnect	Connecte intelligentiam artificialem

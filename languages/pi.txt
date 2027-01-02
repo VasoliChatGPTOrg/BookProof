@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Anuññātā
 ShellText.AssistantDenied	Paṭikkhittā
 ShellText.AssistantAskEveryTime	Ekekasmiṃ vāre puccha
 ShellText.AssistantConnectionSettings	Sambandhassa vavatthaṃ yojehi
+ShellText.AssistantLocal	Idheva MCP yācako
+ShellText.AssistantDisconnect	Visaṃyojehi
+ShellText.AssistantAllowOnce	Sakiṃ anujānāhi
+ShellText.AssistantDeny	Paṭikkhipa
+ShellText.AssistantWaiting	Idheva MCP yācakaṃ paṭimāneti
+ShellText.AssistantConnectionFailed	Saṃyogo na sijjhi
+ShellText.AssistantClientWarning	Yācako sayam eva attano nāmaṃ deti. Anuññātaṃ vivaraṇaṃ aññāya sevāya pesetuṃ sakkoti.
 ShellText.AssistantActivitySummary	Imassa potthakassa navā yācanā — anuññātā {0}, paṭikkhittā {1}
 ShellText.Assistant	Sahāyo
 ShellText.AssistantConnect	Katabuddhiṃ saṃyojehi

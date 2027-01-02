@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	اجازه داده شد
 ShellText.AssistantDenied	درخواست رد شد
 ShellText.AssistantAskEveryTime	هر بار بپرس
 ShellText.AssistantConnectionSettings	از تنظیمات اتصال استفاده کن
+ShellText.AssistantLocal	کارخواه محلی MCP
+ShellText.AssistantDisconnect	قطع اتصال
+ShellText.AssistantAllowOnce	فقط این بار اجازه بده
+ShellText.AssistantDeny	رد کردن
+ShellText.AssistantWaiting	در انتظار کارخواه محلی MCP
+ShellText.AssistantConnectionFailed	اتصال ناموفق بود
+ShellText.AssistantClientWarning	برنامهٔ کارخواه نامش را خودش اعلام می‌کند و ممکن است داده‌های تأییدشده را به سرویس دیگری بفرستد.
 ShellText.AssistantActivitySummary	درخواست‌های اخیر این کتاب — پذیرفته ⁨{0}⁩، رد شده ⁨{1}⁩
 ShellText.Assistant	دستیار
 ShellText.AssistantConnect	اتصال هوش مصنوعی

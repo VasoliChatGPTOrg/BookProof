@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	Acceptate
 ShellText.AssistantDenied	Refusate
 ShellText.AssistantAskEveryTime	Demandar cata vice
 ShellText.AssistantConnectionSettings	Usar le parametros del connexion
+ShellText.AssistantLocal	Cliente MCP local
+ShellText.AssistantDisconnect	Disconnecter
+ShellText.AssistantAllowOnce	Permitter un vice
+ShellText.AssistantDeny	Refusar
+ShellText.AssistantWaiting	In attesa de un cliente MCP local
+ShellText.AssistantConnectionFailed	Connexion fallite
+ShellText.AssistantClientWarning	Le cliente mesme indica su nomine e pote inviar le datos approbate a un altere servicio.
 ShellText.AssistantActivitySummary	Demandas recente pro iste libro — acceptate {0}, refusate {1}
 ShellText.Assistant	Assistente
 ShellText.AssistantConnect	Connecter IA

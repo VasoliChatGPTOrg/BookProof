@@ -4669,6 +4669,13 @@ ShellText.AssistantGranted	נתנה רשות
 ShellText.AssistantDenied	לא נתנה רשות
 ShellText.AssistantAskEveryTime	שאל בכל פעם
 ShellText.AssistantConnectionSettings	עשה כסדרי הקשר
+ShellText.AssistantLocal	מבקש MCP פה
+ShellText.AssistantDisconnect	הפרד
+ShellText.AssistantAllowOnce	תן רשות פעם אחת
+ShellText.AssistantDeny	מאן
+ShellText.AssistantWaiting	מחכה למבקש MCP פה
+ShellText.AssistantConnectionFailed	לא נקשר
+ShellText.AssistantClientWarning	המבקש עצמו יגיד את שמו ויוכל לשלוח את הדברים אשר הרשית אל שירות אחר.
 ShellText.AssistantActivitySummary	השאלות האחרונות על הספר הזה — נענו ⁨{0}⁩, נדחו ⁨{1}⁩
 ShellText.Assistant	עוזר
 ShellText.AssistantConnect	קשור לב מעשה חושב
