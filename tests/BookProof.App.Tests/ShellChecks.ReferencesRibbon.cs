@@ -149,7 +149,11 @@ public sealed partial class ShellChecks
 
         var original = Path.Combine( RepositoryRoot, "samples/original.html" );
         studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( original );
-        Execute( studio, "mode-compare" );
+        // #743. The chosen file is still only a preview. No original is linked until the user accepts it.
+        var ( preview, opening ) = OpenViewDialog<DialogView>( studio, "mode-compare" );
+        Assert.Equal( ControlsText.Preview, preview.Title );
+        Assert.Null( studio.Session.Project.Before );
+        InvokeTextDialogButton( preview, ShellText.OpenOriginalBook, opening );
         Pump( studio.RefreshLiveAsync() );
         Assert.True( studio.Session.Project.Before is not null && studio.State.Mode == WorkMode.Compare && compare.IsVisible, "Choosing the original did not start the comparison: " + studio.GlobalStatus.Text );
         Assert.True( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft, "Starting the comparison lost the draft" );
