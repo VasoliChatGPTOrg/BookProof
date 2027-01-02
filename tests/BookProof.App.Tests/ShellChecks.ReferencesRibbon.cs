@@ -367,27 +367,84 @@ public sealed partial class ShellChecks
         void Click( Control action ) => action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
     }
 
-    // #742. The bundled EPUB must work from an empty session without adding a fictitious file to recent history.
-    [ AvaloniaFact( DisplayName = "Book menu samples open in memory and reject unknown resource names" ) ]
-    public void OpensBundledSampleFromEmptySession()
+    // #742. Choose each embedded example from the empty window without creating a fictitious recent path.
+    [ AvaloniaTheory( DisplayName = "Book menu filters and opens each sample without adding a file to history" ) ]
+    [ InlineData( "revision.epub" ) ]
+    [ InlineData( "original.html" ) ]
+    [ InlineData( "source.pdf" ) ]
+    public void OpensBundledSampleFromEmptySession( string name )
     {
         var studio = Track( new StudioWindow( ScriptedRuntime() ) );
         studio.Show();
         var history = studio.RecentFiles.Read();
         Execute( studio, "sample:missing.epub" );
         Assert.Null( studio.Session.Project.After );
-        Execute( studio, "sample:revision.epub" );
-        Assert.Equal( "revision.epub", studio.Session.Project.After?.Name );
+        var recent = OpenBookMenu( studio ).Recent;
+        Assert.Single( recent.Children.OfType<TextBox>() ).Text = name.ToUpperInvariant();
+        Dispatcher.UIThread.RunJobs();
+        var samples = Assert.Single( recent.Children.OfType<StackPanel>() );
+        var sample = Assert.Single( samples.Children.OfType<Button>() );
+        Assert.Equal( name, AutomationProperties.GetName( sample ) );
+        sample.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( studio.WhenIdleAsync() );
+        var project = studio.Session.Project;
+        Assert.Equal( name, name switch
+        {
+            "revision.epub" => project.After?.Name,
+            "original.html" => project.Before?.Name,
+            _ => project.PdfName
+        } );
         Assert.Equal( history, studio.RecentFiles.Read() );
+    }
+
+    // #742. Exercise the actual menu events and reconstruct the shell from persisted preferences.
+    [ AvaloniaFact( DisplayName = "Pinned and reordered Book menu entries survive a fresh window" ) ]
+    public void RestoresBookMenuOrder()
+    {
+        var studio = Start();
+        var first = Path.Combine( TempDirectory, "first.epub" );
+        var second = Path.Combine( TempDirectory, "second.epub" );
+        studio.RecentFiles.Remember( RecentFileKind.Revision, first );
+        studio.RecentFiles.Remember( RecentFileKind.Revision, second );
+        var recent = OpenRecentColumn( studio );
+        Choose( first, ShellText.Pin );
+        Choose( second, ShellText.Pin );
+        Choose( second, ShellText.MoveRecentDown );
+        studio.Close();
+        var restored = OpenBookMenu( Start() ).Recent;
+        Assert.Equal( new[] { first, second }, restored.Children.OfType<Button>().Select( AutomationProperties.GetName ) );
+        Assert.All( restored.Children.OfType<Button>(),
+            row => Assert.Contains( row.ContextMenu!.Items.OfType<MenuItem>(), item => Equals( item.Header, ShellText.Unpin ) ) );
+
+        StudioWindow Start()
+        {
+            var window = Track( new StudioWindow( ScriptedRuntime( configurationDirectory: TempDirectory ) ) );
+            window.Show();
+            return window;
+        }
+
+        void Choose( string path, string title )
+        {
+            var row = recent.Children.OfType<Button>().Single( button => AutomationProperties.GetName( button ) == path );
+            var action = row.ContextMenu!.Items.OfType<MenuItem>().Single( item => Equals( item.Header, title ) );
+            Assert.True( action.IsEnabled );
+            action.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        }
+    }
+
+    private static ( Button Save, StackPanel Recent ) OpenBookMenu( StudioWindow studio )
+    {
+        Execute( studio, "application-menu" );
+        Dispatcher.UIThread.RunJobs();
+        var save = studio.Commands[ "save" ].OfType<Button>().Single( button => button.Classes.Contains( "studio-application-command" ) );
+        return ( save, ( ( Grid ) save.Parent!.Parent! ).Children.OfType<StackPanel>().Single( column => column.Classes.Contains( "studio-application-recent" ) ) );
     }
 
     [ AvaloniaFact( DisplayName = "The application menu groups its commands in captioned sections beside the recent projects and files" ) ]
     public void ApplicationMenuSections()
     {
         var studio = OpenNavigationRevision();
-        Execute( studio, "application-menu" );
-        Dispatcher.UIThread.RunJobs();
-        var save = studio.Commands[ "save" ].OfType<Button>().Single( button => button.Classes.Contains( "studio-application-command" ) );
+        var ( save, recent ) = OpenBookMenu( studio );
         var commands = ( StackPanel ) save.Parent!;
         var captions = commands.Children.OfType<TextBlock>().Select( caption => caption.Text ).ToArray();
         string[] sections = [ ShellText.Project, ShellText.MenuSaveAndExport, ShellText.MenuSources, ShellText.MenuApplication, ShellText.Workspace, ShellText.BookHelp ];
@@ -399,7 +456,6 @@ public sealed partial class ShellChecks
             "A menu row has no label" );
         Assert.True( save.GetVisualDescendants().OfType<TextBlock>().Count() == 2, "Save does not show its shortcut" );
 
-        var recent = ( ( Grid ) commands.Parent! ).Children.OfType<StackPanel>().Single( column => column.Classes.Contains( "studio-application-recent" ) );
         Assert.True( recent.Children.OfType<TextBlock>().Select( title => title.Text ).Intersect( [ ShellText.RecentProjects, ShellText.RecentFiles ] ).Count() == 2, "The recent column lacks its two lists" );
         Assert.True( recent.TranslatePoint( default, studio )!.Value.X > commands.TranslatePoint( default, studio )!.Value.X, "Recent items are not beside the commands" );
 
