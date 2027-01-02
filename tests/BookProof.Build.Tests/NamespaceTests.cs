@@ -31,13 +31,16 @@ public sealed partial class NamespaceTests
     [ InlineData( "EditorSurfaces" ) ]
     [ InlineData( "Proofing" ) ]
     [ InlineData( "RichContent" ) ]
+    // #675. Checks 3028 found five root declarations under Mapping with no namespace settings.
+    [ InlineData( "DocumentNavigation" ) ]
     public void RootTypesKeepTheirNamespaceInResponsibilityFolders( string module )
     {
         var project = "BookProof." + module;
         var directory = Source( module, "" );
         XNamespace xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
-        var settings = XDocument.Load( Path.Combine( directory, project + ".csproj.DotSettings" ) );
-        var skipped = settings.Root!.Elements()
+        var settings = Path.Combine( directory, project + ".csproj.DotSettings" );
+        var entries = module == "DocumentNavigation" && !File.Exists( settings ) ? [] : XDocument.Load( settings ).Root!.Elements();
+        var skipped = entries
             .Where( entry => entry.Value == "True" )
             .Select( entry => ( string? ) entry.Attribute( xaml + "Key" ) )
             .ToHashSet();
