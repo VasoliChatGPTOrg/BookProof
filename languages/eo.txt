@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Titolo de libro
 ShellText.AssistantDocumentCount	Nombro de dokumentoj
 ShellText.AssistantGranted	Permesita
 ShellText.AssistantDenied	Rifuzita
+ShellText.AssistantAskEveryTime	Demandi ĉiufoje
+ShellText.AssistantConnectionSettings	Uzi la konektajn agordojn
 ShellText.AssistantActivitySummary	Lastaj petoj pri la libro — permesitaj {0}, rifuzitaj {1}
 ShellText.Assistant	Asistanto
 ShellText.AssistantConnect	Konekti AI

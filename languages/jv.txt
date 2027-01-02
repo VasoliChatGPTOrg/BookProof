@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Judhul buku
 ShellText.AssistantDocumentCount	Cacahé dokumen
 ShellText.AssistantGranted	Ditampa
 ShellText.AssistantDenied	Ditolak
+ShellText.AssistantAskEveryTime	Takon saben wektu
+ShellText.AssistantConnectionSettings	Gunakna setelan sambungan
 ShellText.AssistantActivitySummary	Panjaluk pungkasan kanggo buku iki — ditampa {0}, ditolak {1}
 ShellText.Assistant	Asisten
 ShellText.AssistantConnect	Sambungake AI

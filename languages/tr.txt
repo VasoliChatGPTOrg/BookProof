@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Kitap başlığı
 ShellText.AssistantDocumentCount	Belge sayısı
 ShellText.AssistantGranted	İzin verildi
 ShellText.AssistantDenied	İzin reddedildi
+ShellText.AssistantAskEveryTime	Her seferinde sor
+ShellText.AssistantConnectionSettings	Bağlantı ayarlarını kullan
 ShellText.AssistantActivitySummary	Bu kitapla ilgili son istekler — kabul edilen {0}, reddedilen {1}
 ShellText.Assistant	Yardımcı
 ShellText.AssistantConnect	Yapay zekâyı bağla

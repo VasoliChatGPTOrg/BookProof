@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	nimi pi lipu suli
 ShellText.AssistantDocumentCount	nanpa lipu
 ShellText.AssistantGranted	ken
 ShellText.AssistantDenied	ken ala
+ShellText.AssistantAskEveryTime	wile sona lon tenpo ale
+ShellText.AssistantConnectionSettings	kepeken nasin pi kama wan
 ShellText.AssistantActivitySummary	wile sin pi lipu suli ni — mi ken {0}, mi ken ala {1}
 ShellText.Assistant	jan pona
 ShellText.AssistantConnect	o kama wan e ilo sona

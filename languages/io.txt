@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Libro-titolo
 ShellText.AssistantDocumentCount	Nombro di dokumenti
 ShellText.AssistantGranted	Permisita
 ShellText.AssistantDenied	Refuzita
+ShellText.AssistantAskEveryTime	Demandar singlafoye
+ShellText.AssistantConnectionSettings	Uzar la ajusti di la konekto
 ShellText.AssistantActivitySummary	Lasta demandi pri la libro — permisita {0}, refuzita {1}
 ShellText.Assistant	Asistanto
 ShellText.AssistantConnect	Konektar AI

@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	წიგნის სათაური
 ShellText.AssistantDocumentCount	დოკუმენტების რაოდენობა
 ShellText.AssistantGranted	დაშვებული
 ShellText.AssistantDenied	უარყოფილი
+ShellText.AssistantAskEveryTime	ყოველ ჯერზე კითხვა
+ShellText.AssistantConnectionSettings	კავშირის პარამეტრების გამოყენება
 ShellText.AssistantActivitySummary	ამ წიგნის ბოლო მოთხოვნები — დაშვებული {0}, უარყოფილი {1}
 ShellText.Assistant	ასისტენტი
 ShellText.AssistantConnect	AI-ის დაკავშირება

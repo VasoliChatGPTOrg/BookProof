@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Potthakābhidhānaṃ
 ShellText.AssistantDocumentCount	Lekhasaṅkhyā
 ShellText.AssistantGranted	Anuññātā
 ShellText.AssistantDenied	Paṭikkhittā
+ShellText.AssistantAskEveryTime	Ekekasmiṃ vāre puccha
+ShellText.AssistantConnectionSettings	Sambandhassa vavatthaṃ yojehi
 ShellText.AssistantActivitySummary	Imassa potthakassa navā yācanā — anuññātā {0}, paṭikkhittā {1}
 ShellText.Assistant	Sahāyo
 ShellText.AssistantConnect	Katabuddhiṃ saṃyojehi

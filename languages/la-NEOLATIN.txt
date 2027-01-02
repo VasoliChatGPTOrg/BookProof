@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Titulus libri
 ShellText.AssistantDocumentCount	Numerus documentorum
 ShellText.AssistantGranted	Probata
 ShellText.AssistantDenied	Reiecta
+ShellText.AssistantAskEveryTime	Singulis vicibus interroga
+ShellText.AssistantConnectionSettings	Constitutis connexionis utere
 ShellText.AssistantActivitySummary	Recentes huius libri petitiones — probatae {0}, reiectae {1}
 ShellText.Assistant	Adjutor
 ShellText.AssistantConnect	Connecte intelligentiam artificialem

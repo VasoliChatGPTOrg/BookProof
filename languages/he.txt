@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	כותר הספר
 ShellText.AssistantDocumentCount	מספר המסמכים
 ShellText.AssistantGranted	ניתנה הרשאה
 ShellText.AssistantDenied	ההרשאה נדחתה
+ShellText.AssistantAskEveryTime	לשאול בכל פעם
+ShellText.AssistantConnectionSettings	להשתמש בהגדרות החיבור
 ShellText.AssistantActivitySummary	בקשות אחרונות לספר זה — אושרו ⁨{0}⁩, נדחו ⁨{1}⁩
 ShellText.Assistant	עוזר
 ShellText.AssistantConnect	חיבור AI

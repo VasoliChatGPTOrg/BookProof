@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	書名
 ShellText.AssistantDocumentCount	篇數
 ShellText.AssistantGranted	許
 ShellText.AssistantDenied	拒
+ShellText.AssistantAskEveryTime	每次皆問
+ShellText.AssistantConnectionSettings	用連線設置
 ShellText.AssistantActivitySummary	此書近請，許 {0}，拒 {1}
 ShellText.Assistant	佐
 ShellText.AssistantConnect	連人造之智

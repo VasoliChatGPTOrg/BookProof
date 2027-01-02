@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Könyvcím
 ShellText.AssistantDocumentCount	Dokumentumok száma
 ShellText.AssistantGranted	Engedélyezve
 ShellText.AssistantDenied	Elutasítva
+ShellText.AssistantAskEveryTime	Kérdezzen rá minden alkalommal
+ShellText.AssistantConnectionSettings	Kapcsolati beállítások használata
 ShellText.AssistantActivitySummary	A könyvre vonatkozó legutóbbi kérések – engedélyezve {0}, elutasítva {1}
 ShellText.Assistant	Asszisztens
 ShellText.AssistantConnect	MI csatlakoztatása

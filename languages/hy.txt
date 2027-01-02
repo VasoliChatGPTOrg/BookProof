@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Գրքի վերնագիր
 ShellText.AssistantDocumentCount	Փաստաթղթերի քանակը
 ShellText.AssistantGranted	Ընդունված
 ShellText.AssistantDenied	Մերժված
+ShellText.AssistantAskEveryTime	Ամեն անգամ հարցնել
+ShellText.AssistantConnectionSettings	Օգտագործել կապի կարգավորումները
 ShellText.AssistantActivitySummary	Այս գրքի վերջին հարցումները — ընդունված {0}, մերժված {1}
 ShellText.Assistant	Օգնական
 ShellText.AssistantConnect	Կապակցել ԱԲ

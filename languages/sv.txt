@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Boktitel
 ShellText.AssistantDocumentCount	Antal dokument
 ShellText.AssistantGranted	Åtkomst beviljad
 ShellText.AssistantDenied	Åtkomst nekad
+ShellText.AssistantAskEveryTime	Fråga varje gång
+ShellText.AssistantConnectionSettings	Använd anslutningens inställningar
 ShellText.AssistantActivitySummary	Senaste förfrågningar för boken – tillåtna {0}, nekade {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	Anslut AI

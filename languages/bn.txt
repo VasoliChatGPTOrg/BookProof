@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	বইয়ের শিরোনাম
 ShellText.AssistantDocumentCount	ডকুমেন্টের সংখ্যা
 ShellText.AssistantGranted	অনুমতি দেওয়া হয়েছে
 ShellText.AssistantDenied	অনুমতি দেওয়া হয়নি
+ShellText.AssistantAskEveryTime	প্রতিবার জিজ্ঞাসা করুন
+ShellText.AssistantConnectionSettings	সংযোগের সেটিংস ব্যবহার করুন
 ShellText.AssistantActivitySummary	এই বইয়ের সাম্প্রতিক অনুরোধ — গৃহীত {0}, প্রত্যাখ্যাত {1}
 ShellText.Assistant	সহকারী
 ShellText.AssistantConnect	AI সংযুক্ত করুন

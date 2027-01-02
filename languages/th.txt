@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	ชื่อหนังสือ
 ShellText.AssistantDocumentCount	จำนวนเอกสาร
 ShellText.AssistantGranted	อนุญาตแล้ว
 ShellText.AssistantDenied	ปฏิเสธแล้ว
+ShellText.AssistantAskEveryTime	ถามทุกครั้ง
+ShellText.AssistantConnectionSettings	ใช้การตั้งค่าการเชื่อมต่อ
 ShellText.AssistantActivitySummary	คำขอล่าสุดสำหรับหนังสือเล่มนี้ — อนุญาต {0} ปฏิเสธ {1}
 ShellText.Assistant	ผู้ช่วย
 ShellText.AssistantConnect	เชื่อมต่อ AI

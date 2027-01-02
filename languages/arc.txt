@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	שם ספרא
 ShellText.AssistantDocumentCount	מנין נשתוניא
 ShellText.AssistantGranted	שליט
 ShellText.AssistantDenied	לא שליט
+ShellText.AssistantAskEveryTime	שאל בכל עדן
+ShellText.AssistantConnectionSettings	עבד בתקנת קטרא
 ShellText.AssistantActivitySummary	בעותא אחרנייתא על ספרא דנה — אתקבלו ⁨{0}⁩, אתרחקו ⁨{1}⁩
 ShellText.Assistant	עדורא
 ShellText.AssistantConnect	קטר הונא עבידא

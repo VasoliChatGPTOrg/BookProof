@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	書名
 ShellText.AssistantDocumentCount	文件數目
 ShellText.AssistantGranted	已允許
 ShellText.AssistantDenied	已拒絕
+ShellText.AssistantAskEveryTime	每次都問
+ShellText.AssistantConnectionSettings	使用連接設定
 ShellText.AssistantActivitySummary	呢本書最近嘅請求 — 已批准 {0}，已拒絕 {1}
 ShellText.Assistant	助理
 ShellText.AssistantConnect	連接 AI

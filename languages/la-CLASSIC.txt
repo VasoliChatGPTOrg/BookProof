@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Titulus libri
 ShellText.AssistantDocumentCount	Numerus documentorum
 ShellText.AssistantGranted	Admissa
 ShellText.AssistantDenied	Reiecta
+ShellText.AssistantAskEveryTime	Singulis vicibus roga
+ShellText.AssistantConnectionSettings	Coniunctionis constitutis utere
 ShellText.AssistantActivitySummary	Postremae de hoc libro petitiones — admissae {0}, reiectae {1}
 ShellText.Assistant	Adiutor
 ShellText.AssistantConnect	Coniunge mentem arte factam

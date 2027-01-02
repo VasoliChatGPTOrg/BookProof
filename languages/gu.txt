@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	પુસ્તકનું શીર્ષક
 ShellText.AssistantDocumentCount	દસ્તાવેજોની સંખ્યા
 ShellText.AssistantGranted	મંજૂરી આપી
 ShellText.AssistantDenied	મંજૂરી નકારી
+ShellText.AssistantAskEveryTime	દર વખતે પૂછો
+ShellText.AssistantConnectionSettings	કનેક્શનના સેટિંગ વાપરો
 ShellText.AssistantActivitySummary	આ પુસ્તક માટેની તાજેતરની વિનંતીઓ — મંજૂર {0}, નામંજૂર {1}
 ShellText.Assistant	સહાયક
 ShellText.AssistantConnect	AI જોડો

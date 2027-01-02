@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Bogtitel
 ShellText.AssistantDocumentCount	Antal dokumenter
 ShellText.AssistantGranted	Tilladt
 ShellText.AssistantDenied	Afvist
+ShellText.AssistantAskEveryTime	Spørg hver gang
+ShellText.AssistantConnectionSettings	Brug forbindelsesindstillingerne
 ShellText.AssistantActivitySummary	Seneste anmodninger om bogen – tilladt {0}, afvist {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	Tilslut AI

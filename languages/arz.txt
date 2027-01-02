@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	عنوان الكتاب
 ShellText.AssistantDocumentCount	عدد المستندات
 ShellText.AssistantGranted	اتسمح بالقراية
 ShellText.AssistantDenied	اترفض طلب القراية
+ShellText.AssistantAskEveryTime	اسأل كل مرة
+ShellText.AssistantConnectionSettings	استخدم إعدادات الاتصال
 ShellText.AssistantActivitySummary	آخر طلبات للكتاب ده — اتقبل ⁨{0}⁩، اترفض ⁨{1}⁩
 ShellText.Assistant	المساعد
 ShellText.AssistantConnect	وصّل الذكاء الاصطناعي

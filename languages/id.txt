@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Judul buku
 ShellText.AssistantDocumentCount	Jumlah dokumen
 ShellText.AssistantGranted	Diizinkan
 ShellText.AssistantDenied	Ditolak
+ShellText.AssistantAskEveryTime	Tanyakan setiap kali
+ShellText.AssistantConnectionSettings	Gunakan pengaturan koneksi
 ShellText.AssistantActivitySummary	Permintaan terbaru untuk buku ini — diizinkan {0}, ditolak {1}
 ShellText.Assistant	Asisten
 ShellText.AssistantConnect	Hubungkan AI

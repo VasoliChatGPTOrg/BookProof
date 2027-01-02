@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	पुस्तकाचे शीर्षक
 ShellText.AssistantDocumentCount	दस्तऐवजांची संख्या
 ShellText.AssistantGranted	मंजूर
 ShellText.AssistantDenied	नाकारलेली
+ShellText.AssistantAskEveryTime	प्रत्येक वेळी विचारा
+ShellText.AssistantConnectionSettings	जोडणीची सेटिंग्ज वापरा
 ShellText.AssistantActivitySummary	या पुस्तकासाठी अलीकडील विनंत्या — मंजूर {0}, नाकारलेल्या {1}
 ShellText.Assistant	सहायक
 ShellText.AssistantConnect	AI जोडा

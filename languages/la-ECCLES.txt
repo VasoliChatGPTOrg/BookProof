@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Titulus libri
 ShellText.AssistantDocumentCount	Numerus documentorum
 ShellText.AssistantGranted	Concessa
 ShellText.AssistantDenied	Recusata
+ShellText.AssistantAskEveryTime	Singulis vicibus interroga
+ShellText.AssistantConnectionSettings	Adhibe statuta connexionis
 ShellText.AssistantActivitySummary	Novissimae petitiones libri — concessae {0}, recusatae {1}
 ShellText.Assistant	Adiutor
 ShellText.AssistantConnect	Connecte intellegentiam artificialem

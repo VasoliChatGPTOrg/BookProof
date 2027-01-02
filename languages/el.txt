@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Τίτλος βιβλίου
 ShellText.AssistantDocumentCount	Αριθμός εγγράφων
 ShellText.AssistantGranted	Επιτράπηκε
 ShellText.AssistantDenied	Απορρίφθηκε
+ShellText.AssistantAskEveryTime	Ερώτηση κάθε φορά
+ShellText.AssistantConnectionSettings	Χρήση ρυθμίσεων σύνδεσης
 ShellText.AssistantActivitySummary	Πρόσφατα αιτήματα για το βιβλίο — εγκρίθηκαν {0}, απορρίφθηκαν {1}
 ShellText.Assistant	Βοηθός
 ShellText.AssistantConnect	Σύνδεση ΤΝ

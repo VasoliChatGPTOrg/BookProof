@@ -18,6 +18,14 @@ public sealed class AssistantPrivacyDialog : DialogView
             Content = WrappedText( ShellText.AssistantHideBook ),
             IsChecked = access.Hidden
         }, ShellText.AssistantHideBook );
+        DialogOption<AssistantLimit>[] limits = [
+            new( AssistantLimit.Connection, ShellText.AssistantConnectionSettings ),
+            new( AssistantLimit.Ask, ShellText.AssistantAskEveryTime ),
+            new( AssistantLimit.Block, ControlsText.Off )
+        ];
+        var settings = access.Settings;
+        var title = Forms.ChoiceField( "AssistantTitleLimit", limits, settings.BookTitle, ShellText.AssistantBookTitle );
+        var count = Forms.ChoiceField( "AssistantCountLimit", limits, settings.DocumentCount, ShellText.AssistantDocumentCount );
         var activity = access.Activity;
         var granted = activity.Count( request => request.Granted );
         var summary = ControlsText.Format( ShellText.AssistantActivitySummary, granted, activity.Count - granted );
@@ -39,8 +47,11 @@ public sealed class AssistantPrivacyDialog : DialogView
             AutomationProperties.SetName( item, text );
             history.Items.Add( item );
         }
-        var apply = Forms.Register( "AssistantPrivacyApply", Forms.PrimaryButton( ControlsText.Apply, () => hidden.IsChecked ) );
-        Content = Forms.ScrollingForm( [ DialogTitle( Title ) ], apply,
-            FormFields( WrappedText( ShellText.AssistantOffline ), hidden, WrappedText( summary ), history ) );
+        var apply = Forms.Register( "AssistantPrivacyApply", Forms.PrimaryButton( ControlsText.Apply, () => new AssistantPrivacySettings( hidden.IsChecked == true, Selected( title ), Selected( count ) ) ) );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ) ],
+            apply,
+            FormFields( WrappedText( ShellText.AssistantOffline ), hidden, Field( ShellText.AssistantBookTitle, title ), Field( ShellText.AssistantDocumentCount, count ), WrappedText( summary ), history ) );
     }
+
+    private static AssistantLimit Selected( ComboBox field ) => ( field.SelectedItem as DialogOption<AssistantLimit> )?.Value ?? AssistantLimit.Block;
 }

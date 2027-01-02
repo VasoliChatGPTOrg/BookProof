@@ -14,6 +14,13 @@ public sealed partial class ShellSuite
 {
     private static readonly AssistantEndpoint Reader = new( "Test reader", new( "https://reader.invalid/" ) );
 
+    private static async Task<Book> AssistantBookAsync( string title )
+    {
+        var book = await BookAsync();
+        book.ReplaceMetadata( [ new( "title", title, "" ) ] );
+        return book;
+    }
+
     private SessionScope<EditingSession> AssistantView( Book book, out EditingSession session, out AssistantAccess access )
     {
         session = new();
@@ -34,8 +41,7 @@ public sealed partial class ShellSuite
     public async Task AssistantActivityDetails()
     {
         const string title = "Private title";
-        var book = await BookAsync();
-        book.ReplaceMetadata( [ new( "title", title, "" ) ] );
+        var book = await AssistantBookAsync( title );
         using var scope = AssistantView( book, out _, out var access );
         var read = access.Connect( Reader, AssistantPermission.Ask, prompt => Task.FromResult( prompt.Command == AssistantRead.BookTitle ) )!;
         Assert.Equal( title, await read( AssistantRead.BookTitle ) );
@@ -65,21 +71,46 @@ public sealed partial class ShellSuite
         }
     }
 
+    // #725. Making a book more restrictive affects existing readers in every window, including explicit command overrides.
+    [ AvaloniaFact( DisplayName = "Book limits can block a command or require consent without widening a connection" ) ]
+    public async Task AssistantBookLimits()
+    {
+        var book = await AssistantBookAsync( "Restricted" );
+        using var scope = AssistantView( book, out var session, out var access );
+        using var other = new SessionScope<EditingSession>( Factory, session );
+        var reader = other.Find<ShellSession>()!.Assistant;
+        var prompts = 0;
+        var read = reader.Connect( Reader, AssistantPermission.Allow, _ => Task.FromResult( ++ prompts == 1 ) )!;
+        reader.SetOverride( AssistantRead.BookTitle, AssistantPermission.Allow );
+        Assert.Equal( "Restricted", await read( AssistantRead.BookTitle ) );
+        AssistantPrivacySettings limits = new( false, AssistantLimit.Block, AssistantLimit.Ask );
+        await access.EditPrivacyAsync( () => Task.FromResult<AssistantPrivacySettings?>( limits ) );
+        Assert.Equal( limits, reader.Settings );
+        Assert.Null( await read( AssistantRead.BookTitle ) );
+        Assert.Equal( "1", await read( AssistantRead.DocumentCount ) );
+        Assert.Null( await read( AssistantRead.DocumentCount ) );
+        reader.SetOverride( AssistantRead.DocumentCount, AssistantPermission.Never );
+        Assert.Null( await read( AssistantRead.DocumentCount ) );
+        Assert.Equal( 2, prompts );
+        session.SetBook( BookSide.Revision, await BookAsync() );
+        Assert.Equal( new AssistantPrivacySettings( false ), reader.Settings );
+    }
+
     // #709. A privacy dialog must not overwrite another window's protection or change a replacement book.
     [ AvaloniaFact( DisplayName = "A stale privacy dialog cannot unhide a book or hide its replacement" ) ]
     public async Task AssistantPrivacyConflict()
     {
         using var scope = AssistantView( await BookAsync(), out var session, out var access );
-        TaskCompletionSource<bool?> choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        TaskCompletionSource<AssistantPrivacySettings?> choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
         var pending = access.EditPrivacyAsync( () => choice.Task );
         access.Hidden = true;
-        choice.SetResult( false );
+        choice.SetResult( new( false ) );
         await pending;
         Assert.True( access.Hidden );
         choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
         pending = access.EditPrivacyAsync( () => choice.Task );
         session.SetBook( BookSide.Revision, await BookAsync() );
-        choice.SetResult( true );
+        choice.SetResult( new( true ) );
         await pending;
         Assert.False( access.Hidden );
     }
@@ -88,8 +119,7 @@ public sealed partial class ShellSuite
     [ AvaloniaFact( DisplayName = "A single read identifies its actor, destination and exact scope and expires on a book switch" ) ]
     public async Task AssistantReadScope()
     {
-        var book = await BookAsync();
-        book.ReplaceMetadata( [ new( "title", "Private title", "" ) ] );
+        var book = await AssistantBookAsync( "Private title" );
         using var scope = AssistantView( book, out var session, out var access );
         var request = new AssistantReadRequest( Reader, BookSide.Revision, AssistantRead.BookTitle );
         List<AssistantReadRequest> prompts = [];
@@ -108,7 +138,7 @@ public sealed partial class ShellSuite
         answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
         pending = read( AssistantRead.BookTitle );
         Assert.False( pending.IsCompleted );
-        var privacy = access.EditPrivacyAsync( async () => await answer.Task );
+        var privacy = access.EditPrivacyAsync( async () => new AssistantPrivacySettings( await answer.Task ) );
         session.SetBook( BookSide.Revision, await BookAsync() );
         scope.OnChanged();
         session.SetBook( BookSide.Revision, book );
@@ -172,8 +202,7 @@ public sealed partial class ShellSuite
     [ AvaloniaFact( DisplayName = "Assistant reads require consent and command overrides end with the connection" ) ]
     public async Task AssistantReadPermissions()
     {
-        var book = await BookAsync();
-        book.ReplaceMetadata( [ new( "title", "Granted title", "" ) ] );
+        var book = await AssistantBookAsync( "Granted title" );
         using var scope = AssistantView( book, out _, out var access );
         var prompts = 0;
         var read = access.Connect( Reader, AssistantPermission.Ask, _ => Task.FromResult( ++ prompts == 1 ) )!;

@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( ShellModule.AssistantPrivacy,
             () => WorkspaceSession?.Assistant is { } access
-                ? access.EditPrivacyAsync( () => DialogViewWindow.ShowAsync<bool?>( this, new AssistantPrivacyDialog( access ) ) )
+                ? access.EditPrivacyAsync( () => DialogViewWindow.ShowAsync<AssistantPrivacySettings?>( this, new AssistantPrivacyDialog( access ) ) )
                 : Task.CompletedTask,
             () => WorkspaceSession?.Assistant.Available == true ? null : ControlsText.NoBookSelected );
         ProjectLifecycleCommands commands = new( () => Session, () => _liveProjectPath, ProjectReader.ReplacementSessionCurrent,

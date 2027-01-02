@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Pamagat ng aklat
 ShellText.AssistantDocumentCount	Bilang ng mga dokumento
 ShellText.AssistantGranted	Pinahintulutan
 ShellText.AssistantDenied	Tinanggihan
+ShellText.AssistantAskEveryTime	Magtanong sa bawat pagkakataon
+ShellText.AssistantConnectionSettings	Gamitin ang mga setting ng koneksyon
 ShellText.AssistantActivitySummary	Mga huling kahilingan para sa aklat — pinayagan {0}, tinanggihan {1}
 ShellText.Assistant	Katulong
 ShellText.AssistantConnect	Ikonekta ang AI

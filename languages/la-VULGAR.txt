@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Titlu de libru
 ShellText.AssistantDocumentCount	Numeru de documentos
 ShellText.AssistantGranted	Accepta
 ShellText.AssistantDenied	Negata
+ShellText.AssistantAskEveryTime	Demanda a cada vice
+ShellText.AssistantConnectionSettings	Usa las ordinationes de la connexione
 ShellText.AssistantActivitySummary	Ultimas petitiones de isto libro — acceptas {0}, negatas {1}
 ShellText.Assistant	Adiutore
 ShellText.AssistantConnect	Iungere mente facta

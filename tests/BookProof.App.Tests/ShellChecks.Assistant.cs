@@ -10,6 +10,9 @@ public sealed partial class ShellChecks
         var ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
         var hidden = Find<CheckBox>( dialog, "AssistantHideBook" );
         Assert.False( hidden.IsChecked );
+        // #725. Both field limits must survive Apply, and cancelling an edit must keep the saved decisions.
+        Find<ComboBox>( dialog, "AssistantTitleLimit" ).SelectedIndex = 2;
+        Find<ComboBox>( dialog, "AssistantCountLimit" ).SelectedIndex = 1;
         hidden.IsChecked = true;
         ClickNamed( dialog, "AssistantPrivacyApply" );
         Pump( command );
@@ -17,11 +20,14 @@ public sealed partial class ShellChecks
         ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
         hidden = Find<CheckBox>( dialog, "AssistantHideBook" );
         Assert.True( hidden.IsChecked );
+        Find<ComboBox>( dialog, "AssistantTitleLimit" ).SelectedIndex = 0;
         hidden.IsChecked = false;
         dialog.Close();
         Pump( command );
 
         ( dialog, command ) = OpenViewDialog<AssistantPrivacyDialog>( studio, "assistant-privacy" );
+        Assert.Equal( 2, Find<ComboBox>( dialog, "AssistantTitleLimit" ).SelectedIndex );
+        Assert.Equal( 1, Find<ComboBox>( dialog, "AssistantCountLimit" ).SelectedIndex );
         Assert.True( Find<CheckBox>( dialog, "AssistantHideBook" ).IsChecked );
         dialog.Close();
         Pump( command );

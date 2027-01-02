@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Nibīt iškāri
 ShellText.AssistantDocumentCount	Mīn ṭuppī
 ShellText.AssistantGranted	Immaggar
 ShellText.AssistantDenied	Ul immaggar
+ShellText.AssistantAskEveryTime	Ina kal tēreštim šâlu
+ShellText.AssistantConnectionSettings	Kīma têrēt rikisim epēšu
 ShellText.AssistantActivitySummary	Eršētu arkâtu ša iškāri annî — maḫrātu {0}, nasḫātu {1}
 ShellText.Assistant	Rēṣu
 ShellText.AssistantConnect	Libba epša rukus

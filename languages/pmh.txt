@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	पोत्थअणामहेअं
 ShellText.AssistantDocumentCount	लेहसंखा
 ShellText.AssistantGranted	अणुण्णाआ
 ShellText.AssistantDenied	पडिसिद्धा
+ShellText.AssistantAskEveryTime	एगमेगवारं पुच्छेह
+ShellText.AssistantConnectionSettings	संबंधस्स ववत्थाओ पउंजेह
 ShellText.AssistantActivitySummary	इमस्स पोत्थअस्स णवजाअणाओ — अणुण्णाआओ {0}, पडिसिद्धाओ {1}
 ShellText.Assistant	सहाओ
 ShellText.AssistantConnect	किअबुद्धिं संजोएह

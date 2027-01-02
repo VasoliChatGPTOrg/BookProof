@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Título del libro
 ShellText.AssistantDocumentCount	Número de documentos
 ShellText.AssistantGranted	Acceso concedido
 ShellText.AssistantDenied	Acceso denegado
+ShellText.AssistantAskEveryTime	Preguntar cada vez
+ShellText.AssistantConnectionSettings	Usar la configuración de la conexión
 ShellText.AssistantActivitySummary	Solicitudes recientes para este libro — aceptadas {0}, rechazadas {1}
 ShellText.Assistant	Asistente
 ShellText.AssistantConnect	Conectar IA

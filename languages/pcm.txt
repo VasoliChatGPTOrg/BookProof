@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Title of book
 ShellText.AssistantDocumentCount	How many document dey
 ShellText.AssistantGranted	Dem allow am
 ShellText.AssistantDenied	Dem reject am
+ShellText.AssistantAskEveryTime	Make e ask every time
+ShellText.AssistantConnectionSettings	Use di connection setting dem
 ShellText.AssistantActivitySummary	Recent request for dis book — dem allow {0}, dem reject {1}
 ShellText.Assistant	Helper
 ShellText.AssistantConnect	Connect AI

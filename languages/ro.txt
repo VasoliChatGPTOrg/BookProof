@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Titlul cărții
 ShellText.AssistantDocumentCount	Numărul de documente
 ShellText.AssistantGranted	Acces permis
 ShellText.AssistantDenied	Acces refuzat
+ShellText.AssistantAskEveryTime	Întreabă de fiecare dată
+ShellText.AssistantConnectionSettings	Folosește setările conexiunii
 ShellText.AssistantActivitySummary	Cereri recente pentru carte — aprobate {0}, respinse {1}
 ShellText.Assistant	Asistent
 ShellText.AssistantConnect	Conectare IA

@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Boktittel
 ShellText.AssistantDocumentCount	Antall dokumenter
 ShellText.AssistantGranted	Godkjent
 ShellText.AssistantDenied	Avslått
+ShellText.AssistantAskEveryTime	Spør hver gang
+ShellText.AssistantConnectionSettings	Bruk tilkoblingsinnstillingene
 ShellText.AssistantActivitySummary	Siste forespørsler om boken – godkjent {0}, avslått {1}
 ShellText.Assistant	Assistent
 ShellText.AssistantConnect	Koble til KI

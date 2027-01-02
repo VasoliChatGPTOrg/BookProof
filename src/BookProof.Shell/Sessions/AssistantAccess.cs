@@ -15,6 +15,27 @@ public enum AssistantPermission
     Never, Ask, Allow
 }
 
+/// <summary>Book settings can restrict a connected reader, never grant it additional access.</summary>
+public enum AssistantLimit
+{
+    Connection, Ask, Block
+}
+
+public sealed record AssistantPrivacySettings( bool Hidden, AssistantLimit BookTitle = AssistantLimit.Connection, AssistantLimit DocumentCount = AssistantLimit.Connection )
+{
+    internal AssistantPermission Restrict( AssistantRead command, AssistantPermission permission )
+    {
+        var limit = command == AssistantRead.BookTitle ? BookTitle : DocumentCount;
+        return limit switch
+        {
+            AssistantLimit.Connection => permission,
+            AssistantLimit.Ask when permission == AssistantPermission.Allow => AssistantPermission.Ask,
+            AssistantLimit.Ask => permission,
+            _ => AssistantPermission.Never
+        };
+    }
+}
+
 /// <summary>The host supplies a provider name and a credential-free origin. A read never authorizes a book change.</summary>
 public sealed record AssistantEndpoint( string Actor, Uri Destination );
 
@@ -33,7 +54,7 @@ public sealed class AssistantAccess
 
     private sealed class Privacy
     {
-        public bool Hidden { get; set; }
+        public AssistantPrivacySettings Settings { get; set; } = new( false );
         public long Revision { get; set; }
         public Queue<AssistantActivity> Activity { get; } = new();
     }
@@ -55,26 +76,32 @@ public sealed class AssistantAccess
 
     public bool Available => Current is not null;
 
-    public async Task EditPrivacyAsync( Func<Task<bool?>> edit )
+    public AssistantPrivacySettings Settings => Active?.Settings ?? new( true );
+
+    public async Task EditPrivacyAsync( Func<Task<AssistantPrivacySettings?>> edit )
     {
         ArgumentNullException.ThrowIfNull( edit );
         if ( Active is not { } privacy )
             return;
         var revision = ( privacy.Revision, _consent );
-        if ( await edit() is { } hidden && Active == privacy && ( privacy.Revision, _consent ) == revision )
+        if ( await edit() is { } settings && Active == privacy && ( privacy.Revision, _consent ) == revision && privacy.Settings != settings )
         {
-            Hidden = hidden;
+            privacy.Settings = settings;
+            privacy.Revision ++;
         }
     }
 
     public bool Hidden
     {
-        get => Active?.Hidden == true;
+        get => Active?.Settings.Hidden == true;
         set
         {
-            if ( Active is not { } privacy || privacy.Hidden == value )
+            if ( Active is not { } privacy || privacy.Settings.Hidden == value )
                 return;
-            privacy.Hidden = value;
+            privacy.Settings = privacy.Settings with
+            {
+                Hidden = value
+            };
             privacy.Revision ++;
         }
     }
@@ -118,7 +145,7 @@ public sealed class AssistantAccess
         Disconnect();
         if ( string.IsNullOrWhiteSpace( endpoint.Actor ) ||
             endpoint.Destination is not { IsAbsoluteUri: true, Scheme: "https", UserInfo.Length: 0, AbsolutePath: "/", Query.Length: 0, Fragment.Length: 0 } ||
-            Active is not { Hidden: false } privacy )
+            Active is not { Settings.Hidden: false } privacy )
             return null;
         var side = _view.Editing!.Workspace.ActiveSide;
         _connected = ( privacy, side );
@@ -128,13 +155,13 @@ public sealed class AssistantAccess
         async Task<string?> RequestAsync( AssistantRead command )
         {
             Dispatcher.UIThread.VerifyAccess();
-            if ( connection != _connection || privacy != Active || side != _view.Editing?.Workspace.ActiveSide || privacy.Hidden || _asking || !Enum.IsDefined( command ) )
+            if ( connection != _connection || privacy != Active || side != _view.Editing?.Workspace.ActiveSide || privacy.Settings.Hidden || _asking || !Enum.IsDefined( command ) )
                 return null;
 
             var session = _view.Editing!;
             var workspace = session.Workspace;
             var request = new AssistantReadRequest( endpoint, workspace.ActiveSide, command );
-            var rule = _overrides.GetValueOrDefault( command, read );
+            var rule = privacy.Settings.Restrict( command, _overrides.GetValueOrDefault( command, read ) );
             var granted = rule == AssistantPermission.Allow;
             if ( rule == AssistantPermission.Ask )
             {

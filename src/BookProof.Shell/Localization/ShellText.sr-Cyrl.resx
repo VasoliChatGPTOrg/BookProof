@@ -1081,6 +1081,12 @@
   <data name="AssistantDenied" xml:space="preserve">
     <value>Одбијено</value>
   </data>
+  <data name="AssistantAskEveryTime" xml:space="preserve">
+    <value>Питај сваки пут</value>
+  </data>
+  <data name="AssistantConnectionSettings" xml:space="preserve">
+    <value>Користи подешавања везе</value>
+  </data>
   <data name="AssistantActivitySummary" xml:space="preserve">
     <value>Недавни захтеви за ову књигу — одобрено {0}, одбијено {1}</value>
   </data>

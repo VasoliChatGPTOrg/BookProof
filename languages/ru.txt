@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Название книги
 ShellText.AssistantDocumentCount	Количество документов
 ShellText.AssistantGranted	Доступ разрешен
 ShellText.AssistantDenied	Доступ запрещен
+ShellText.AssistantAskEveryTime	Спрашивать каждый раз
+ShellText.AssistantConnectionSettings	Использовать настройки подключения
 ShellText.AssistantActivitySummary	Последние запросы по книге — разрешено {0}, отклонено {1}
 ShellText.Assistant	Помощник
 ShellText.AssistantConnect	Подключить ИИ

@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	mu-dub-ba eš₂-gar₃-ra
 ShellText.AssistantDocumentCount	šid dub-ba
 ShellText.AssistantGranted	šu ba-ti
 ShellText.AssistantDenied	ba-gur
+ShellText.AssistantAskEveryTime	u₄ du₃-a-bi-a en₃ tar-ra-ab
+ShellText.AssistantConnectionSettings	niĝ₂-ĝar-ra keše₂-da šu ti-ba-ab
 ShellText.AssistantActivitySummary	eš₂-gar₃ ne-en inim-ĝar gibil — šu ba-ti {0}, nu-ši-ti {1}
 ShellText.Assistant	šag₄ dim₂-ma
 ShellText.AssistantConnect	šag₄ dim₂-ma keše₂-da-ab

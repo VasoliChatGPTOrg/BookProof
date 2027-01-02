@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Kichwa cha kitabu
 ShellText.AssistantDocumentCount	Idadi ya hati
 ShellText.AssistantGranted	Ruhusa imetolewa
 ShellText.AssistantDenied	Ruhusa imekataliwa
+ShellText.AssistantAskEveryTime	Uliza kila mara
+ShellText.AssistantConnectionSettings	Tumia mipangilio ya muunganisho
 ShellText.AssistantActivitySummary	Maombi ya hivi karibuni ya kitabu hiki — yameruhusiwa {0}, yamekataliwa {1}
 ShellText.Assistant	Msaidizi
 ShellText.AssistantConnect	Unganisha AI

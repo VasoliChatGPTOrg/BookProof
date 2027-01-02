@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Titulo del libro
 ShellText.AssistantDocumentCount	Numero de documentos
 ShellText.AssistantGranted	Acceptate
 ShellText.AssistantDenied	Refusate
+ShellText.AssistantAskEveryTime	Demandar cata vice
+ShellText.AssistantConnectionSettings	Usar le parametros del connexion
 ShellText.AssistantActivitySummary	Demandas recente pro iste libro — acceptate {0}, refusate {1}
 ShellText.Assistant	Assistente
 ShellText.AssistantConnect	Connecter IA

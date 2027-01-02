@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	عنوان کتاب
 ShellText.AssistantDocumentCount	تعداد سندها
 ShellText.AssistantGranted	اجازه داده شد
 ShellText.AssistantDenied	درخواست رد شد
+ShellText.AssistantAskEveryTime	هر بار بپرس
+ShellText.AssistantConnectionSettings	از تنظیمات اتصال استفاده کن
 ShellText.AssistantActivitySummary	درخواست‌های اخیر این کتاب — پذیرفته ⁨{0}⁩، رد شده ⁨{1}⁩
 ShellText.Assistant	دستیار
 ShellText.AssistantConnect	اتصال هوش مصنوعی

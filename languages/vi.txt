@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Tên sách
 ShellText.AssistantDocumentCount	Số lượng tài liệu
 ShellText.AssistantGranted	Đã cho phép
 ShellText.AssistantDenied	Đã từ chối
+ShellText.AssistantAskEveryTime	Hỏi mỗi lần
+ShellText.AssistantConnectionSettings	Dùng cài đặt kết nối
 ShellText.AssistantActivitySummary	Yêu cầu gần đây về sách này — cho phép {0}, từ chối {1}
 ShellText.Assistant	Trợ lý
 ShellText.AssistantConnect	Kết nối AI

@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	cukta cmene
 ShellText.AssistantDocumentCount	lo namcu pe lo selci'a
 ShellText.AssistantGranted	se curmi
 ShellText.AssistantDenied	se tolcru
+ShellText.AssistantAskEveryTime	ko retsku ca ro nu troci
+ShellText.AssistantConnectionSettings	ko pilno lo se stika be lo nu jorne
 ShellText.AssistantActivitySummary	lo cnino se cpedu be fi lo cukta zo'u {0} te curmi gi'e {1} se tolcru
 ShellText.Assistant	rutni menli
 ShellText.AssistantConnect	jongau le rutni menli

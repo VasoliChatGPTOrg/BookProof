@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	ܟܘܢܝܐ ܕܟܬܒܐ
 ShellText.AssistantDocumentCount	ܡܢܝܢܐ ܕܫܛܪ̈ܐ
 ShellText.AssistantGranted	ܫܠܝܛ
 ShellText.AssistantDenied	ܠܐ ܫܠܝܛ
+ShellText.AssistantAskEveryTime	ܫܐܠ ܒܟܠ ܙܒܢ
+ShellText.AssistantConnectionSettings	ܐܬܚܫܚ ܒܩܘܝ̈ܡܐ ܕܢܩܝܦܘܬܐ
 ShellText.AssistantActivitySummary	ܒܥ̈ܘܬܐ ܚܕ̈ܬܬܐ ܕܟܬܒܐ ܗܢܐ — ܐܬܩܒܠ ⁨{0}⁩، ܐܬܕܚܝ ⁨{1}⁩
 ShellText.Assistant	ܡܥܕܪܢܐ
 ShellText.AssistantConnect	ܐܩܦ ܗܘܢܐ ܥܒܝܕܐ

@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Титьлъ кънигъ
 ShellText.AssistantDocumentCount	Число грамотъ
 ShellText.AssistantGranted	Позволено
 ShellText.AssistantDenied	Възбранено
+ShellText.AssistantAskEveryTime	Въ вьсѧкъ разъ въпросити
+ShellText.AssistantConnectionSettings	По оустроѥнию съѥдинениꙗ
 ShellText.AssistantActivitySummary	Послѣдьнꙗ прошениꙗ о кънигахъ — приѩта {0}, отъриновена {1}
 ShellText.Assistant	Помощьникъ
 ShellText.AssistantConnect	Съѥдинити хꙑтръ оумъ

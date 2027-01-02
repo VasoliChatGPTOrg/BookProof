@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Kirjan nimi
 ShellText.AssistantDocumentCount	Asiakirjojen määrä
 ShellText.AssistantGranted	Sallittu
 ShellText.AssistantDenied	Estetty
+ShellText.AssistantAskEveryTime	Kysy joka kerta
+ShellText.AssistantConnectionSettings	Käytä yhteysasetuksia
 ShellText.AssistantActivitySummary	Kirjan viimeisimmät pyynnöt – hyväksytty {0}, hylätty {1}
 ShellText.Assistant	Avustaja
 ShellText.AssistantConnect	Yhdistä tekoäly

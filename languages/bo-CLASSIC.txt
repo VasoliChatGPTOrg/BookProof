@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	གླེགས་བམ་གྱི་མཚན་
 ShellText.AssistantDocumentCount	ཡིག་ཚགས་ཀྱི་གྲངས
 ShellText.AssistantGranted	གནང་བ་བྱིན
 ShellText.AssistantDenied	གནང་བ་མ་བྱིན
+ShellText.AssistantAskEveryTime	རེ་རེ་བཞིན་དྲིས
+ShellText.AssistantConnectionSettings	འབྲེལ་བའི་བཀོད་པ་སྤྱད
 ShellText.AssistantActivitySummary	གླེགས་བམ་འདིའི་ཞུ་བ་གསར་པ། གནང་བ་ {0} བཀག་པ་ {1}
 ShellText.Assistant	གྲོགས་བྱེད
 ShellText.AssistantConnect	བཟོས་པའི་བློ་སྦྲེལ

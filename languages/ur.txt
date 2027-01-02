@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	کتاب کا عنوان
 ShellText.AssistantDocumentCount	دستاویزوں کی تعداد
 ShellText.AssistantGranted	اجازت دی گئی
 ShellText.AssistantDenied	اجازت نہیں دی گئی
+ShellText.AssistantAskEveryTime	ہر بار پوچھیں
+ShellText.AssistantConnectionSettings	کنکشن کی ترتیبات استعمال کریں
 ShellText.AssistantActivitySummary	اس کتاب کی حالیہ درخواستیں — منظور ⁨{0}⁩، مسترد ⁨{1}⁩
 ShellText.Assistant	معاون
 ShellText.AssistantConnect	اے آئی جوڑیں

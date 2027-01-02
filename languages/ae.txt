@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Naskahe nąma
 ShellText.AssistantDocumentCount	Nipixštanąm mārō
 ShellText.AssistantGranted	Paitizaṇtəm
 ShellText.AssistantDenied	Apaspātəm
+ShellText.AssistantAskEveryTime	Vīspe gātuuō pərəsa
+ShellText.AssistantConnectionSettings	Hąmyuxtōiš nidāta yujiia
 ShellText.AssistantActivitySummary	Ahe naskahe nava yāna — fradāta {0}, paitišūta {1}
 ShellText.Assistant	Manō kərətəm
 ShellText.AssistantConnect	Manō kərətəm hąmyujiia

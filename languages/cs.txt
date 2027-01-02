@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	Název knihy
 ShellText.AssistantDocumentCount	Počet dokumentů
 ShellText.AssistantGranted	Povoleno
 ShellText.AssistantDenied	Zamítnuto
+ShellText.AssistantAskEveryTime	Pokaždé se zeptat
+ShellText.AssistantConnectionSettings	Použít nastavení připojení
 ShellText.AssistantActivitySummary	Nedávné žádosti o tuto knihu — povoleno {0}, zamítnuto {1}
 ShellText.Assistant	Asistent
 ShellText.AssistantConnect	Připojit AI

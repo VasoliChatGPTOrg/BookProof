@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	paq pong
 ShellText.AssistantDocumentCount	ghItlhmey mI'
 ShellText.AssistantGranted	chaw'lu'pu'
 ShellText.AssistantDenied	chaw'lu'be'pu'
+ShellText.AssistantAskEveryTime	reH yIghel
+ShellText.AssistantConnectionSettings	rarmeH DuHmey tIlo'
 ShellText.AssistantActivitySummary	paqvamvaD qawHaqDaq tlhoblu'pu' — chaw'lu'pu' {0}, lajbe'lu'pu' {1}
 ShellText.Assistant	boQwI'
 ShellText.AssistantConnect	yab chenmoHlu'bogh yIrar

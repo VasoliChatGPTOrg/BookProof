@@ -4667,6 +4667,8 @@ ShellText.AssistantBookTitle	書名
 ShellText.AssistantDocumentCount	文書数
 ShellText.AssistantGranted	許可
 ShellText.AssistantDenied	拒否
+ShellText.AssistantAskEveryTime	毎回確認する
+ShellText.AssistantConnectionSettings	接続設定を使用する
 ShellText.AssistantActivitySummary	この本への最近のリクエスト — 許可 {0}、拒否 {1}
 ShellText.Assistant	アシスタント
 ShellText.AssistantConnect	AI を接続
