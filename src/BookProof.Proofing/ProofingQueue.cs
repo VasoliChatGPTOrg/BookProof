@@ -58,16 +58,18 @@ public sealed record ProofingQueue( ProofingScope Request, ProofingSettings Sett
     /// <summary>
     /// The findings the table lists: the registry result's open findings and those accepted or ignored since the check, in
     /// source order, narrowed by the kind and text filters. The Unresolved filter leaves out the accepted and ignored ones.
+    /// After the checked text changed, the rows are stale until the next check.
     /// </summary>
     public ImmutableArray<ProofingFindingRow> Listed( ProofingFilters settings, Func<ProofingDiagnostic, bool> knownTerm )
     {
         var search = settings.Search?.Trim() ?? "";
+        var stale = !Request.IsCurrent( Request.Session );
         var sourceOrder = Request.Sources
             .Select( ( source, index ) => ( source.Path, index ) )
             .ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
         return [ .. Findings
             .Where( finding => settings.Includes( Request.Session.Workspace, finding.Diagnostic, finding.Resolution == FindingResolution.Open ) )
-            .Select( finding => new ProofingFindingRow( finding.Diagnostic, finding.Resolution ) )
+            .Select( finding => new ProofingFindingRow( finding.Diagnostic, finding.Resolution, stale ) )
             .Where( row => ProofingIssuesPanel.Matches( row, search ) && !knownTerm( row.Finding ) )
             .OrderBy( row => sourceOrder.GetValueOrDefault( row.Finding.Path ) )
             .ThenBy( row => row.Finding.Range.Offset ) ];

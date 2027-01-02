@@ -103,6 +103,41 @@ public sealed partial class ProofingSuite
         Task Replace() => host.RunAsync( review.Replacements.ReplaceAsync, _ => ConfirmationChoice.Discard );
     }
 
+    // #756: "Stop and rerun after an edit. Mark stale findings and confirm the corrected issue disappears." Closing the progress of a
+    // running check stops it; what was listed stays, still stale, until a check is finished.
+    [ AvaloniaFact( DisplayName = "A stopped check keeps the stale findings and the finished one lists only what is left" ) ]
+    public async Task StopsAndRepeatsAfterAnEdit()
+    {
+        ReviewHost host = new( await RevisionSession( ( Chapter, "<p>One ﬀ, one ﬃ.</p>" ) ), null );
+        var session = host.Current;
+        var source = session.Project.After!.GetDocumentSource( Chapter );
+        await CheckAsync( stop: false );
+        Assert.Equal( [ "ﬀ False", "ﬃ False" ], Listed() );
+
+        var draft = source.Replace( "ﬀ", "ff", StringComparison.Ordinal );
+        session.UpdateDraft( session.Open( BookSide.Revision, Chapter ), draft );
+        Assert.Equal( [ "ﬀ True", "ﬃ True" ], Listed() );
+        Assert.True( host.Review is { Queue: null, Rows.Rows.Length: 0 } );
+
+        await CheckAsync( stop: true );
+        Assert.Equal( [ "ﬀ True", "ﬃ True" ], Listed() );
+        await CheckAsync( stop: false );
+        Assert.Equal( [ "ﬃ False" ], Listed() );
+        Assert.Equal( ( source, draft ), ( session.Project.After!.GetDocumentSource( Chapter ), session.Open( BookSide.Revision, Chapter ).Draft ) );
+        return;
+
+        Task CheckAsync( bool stop ) => host.RunAsync( work => host.Review.CheckAsync( "proof-typography", work ), dialog =>
+        {
+            if ( stop )
+            {
+                dialog.Dispose();
+            }
+            return null;
+        } );
+
+        string[] Listed() => [ .. host.Review.Table.Rows.Select( row => $"{row.Finding.MatchText} {row.Stale}" ) ];
+    }
+
     // #239 (8891740c6), #310 (44668f82a) and #646. The searches for mixed alphabets and repeated passages cover the selected text or the
     // whole chapter. They only open the chosen place, and only while the user stays where the search was started.
     [ AvaloniaFact( DisplayName = "Mixed alphabets and repeated passages are found in the selection or the chapter and open the chosen place" ) ]
@@ -188,7 +223,7 @@ public sealed partial class ProofingSuite
         }
 
         public ( string Path, string Text )[] ReadRevision( Book book, string? path = null ) =>
-            [ .. book.Documents.Where( document => path is null || document.Path == path ).Select( document => ( document.Path, book.GetDocumentSource( document.Path ) ) ) ];
+            [ .. book.Documents.Where( document => path is null || document.Path == path ).Select( document => ( document.Path, Session.FindBuffer( BookSide.Revision, document.Path )?.Draft ?? book.GetDocumentSource( document.Path ) ) ) ];
 
         public Task RevealAsync( DocumentLocation location )
         {

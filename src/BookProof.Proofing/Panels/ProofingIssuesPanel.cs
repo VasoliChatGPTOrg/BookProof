@@ -1,10 +1,11 @@
 using System.Globalization;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.Findings.Localization;
 
 namespace Vipl.BookProof.Proofing;
 
-/// <summary>One row of the findings table: a finding of the registry's proofing result and where it stands.</summary>
-public sealed record ProofingFindingRow( ProofingDiagnostic Finding, FindingResolution Status );
+/// <summary>One row of the findings table: a finding of the registry's proofing result, where it stands and whether its text changed since.</summary>
+public sealed record ProofingFindingRow( ProofingDiagnostic Finding, FindingResolution Status, bool Stale = false );
 
 public sealed class ProofingIssuesPanel
 {
@@ -129,12 +130,15 @@ public sealed class ProofingIssuesPanel
     /// <param name="counter">The text that counts the findings.</param>
     /// <param name="search">The filter text the queue shows.</param>
     /// <param name="scope">The checked scope's name, or null while no current check lists findings.</param>
-    public void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string? chosen, string counter, string search, string? scope )
+    /// <param name="stale">Whether the findings are from before the last edit, so that only a new check makes them usable.</param>
+    public void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string? chosen, string counter, string search, string? scope, bool stale )
     {
         using ( _refreshing.Enter() )
         {
             // Proofing reads the revision alone; it needs no original, PDF or other reference book.
-            _basis.Text = scope is null ? ProofingText.ProofingQueueRequiresCheck : ControlsText.Format( ProofingText.ProofingNoReferenceBasis, scope );
+            _basis.Classes.Set( StudioClasses.ValidationStale, stale );
+            _basis.Text = stale ? ProofingText.ProofingFindingsStale
+                : scope is null ? ProofingText.ProofingQueueRequiresCheck : ControlsText.Format( ProofingText.ProofingNoReferenceBasis, scope );
             if ( _search.Text != search )
             {
                 _search.Text = search;
@@ -147,7 +151,7 @@ public sealed class ProofingIssuesPanel
             Findings.SelectedIndex = selected;
             _count.Text = counter;
             _detail.Text = selected >= 0 ? Detail( rows[ selected ], chosen ) : ProofingText.ProofingSuggestionsEmpty;
-            var offered = selected >= 0 && rows[ selected ].Status == FindingResolution.Open ? rows[ selected ].Finding.Replacements : [];
+            var offered = selected >= 0 && rows[ selected ] is { Status: FindingResolution.Open, Stale: false } ? rows[ selected ].Finding.Replacements : [];
             if ( _suggestions.ItemsSource is not string[] listed || !listed.SequenceEqual( offered ) )
             {
                 _suggestions.ItemsSource = offered.ToArray();
@@ -159,7 +163,7 @@ public sealed class ProofingIssuesPanel
 
     /// <summary>The row names its status first, so a reader and an assistive technology hear whether it still needs a correction.</summary>
     private static ViewChoice<ProofingFindingRow> Row( ProofingFindingRow row ) =>
-        new( row, ControlsText.Format( ProofingText.ProofingFindingRow, Caption( row.Status ), ProofingResultsDialog.Row( row.Finding ).Caption ) );
+        new( row, ControlsText.Format( ProofingText.ProofingFindingRow, Caption( row ), ProofingResultsDialog.Row( row.Finding ).Caption ) );
 
     public static bool Matches( ProofingFindingRow row, string search ) => search.Length == 0 ||
         FindingsTable.Matches( TableRow( row ), search ) ||
@@ -173,14 +177,15 @@ public sealed class ProofingIssuesPanel
     /// </summary>
     private static FindingsTableRow TableRow( ProofingFindingRow row ) => new( FindingLevel.Suggestion,
         ProofingResultsDialog.KindCaption( row.Finding ),
-        Caption( row.Status ),
+        Caption( row ),
         row.Finding.Evidence,
         ControlsText.Format( ProofingText.ProofingFindingLocation, row.Finding.Path, row.Finding.Range.Offset ) );
 
-    private static string Caption( FindingResolution status ) => status switch
+    private static string Caption( ProofingFindingRow row ) => row switch
     {
-        FindingResolution.Accepted => ProofingText.ProofingStatusAccepted,
-        FindingResolution.Ignored => ProofingText.ProofingStatusIgnored,
+        { Status: FindingResolution.Accepted } => ProofingText.ProofingStatusAccepted,
+        { Status: FindingResolution.Ignored } => ProofingText.ProofingStatusIgnored,
+        { Stale: true } => FindingsText.FindingStatusStale,
         _ => ProofingText.RibbonUnresolved
     };
 
@@ -189,7 +194,7 @@ public sealed class ProofingIssuesPanel
         var issue = row.Finding;
         var context = _context( issue );
         var location = context is null ? issue.Range.Offset.ToString( CultureInfo.CurrentCulture ) : ControlsText.Format( ProofingText.ProofingIssueLine, context.Line, context.Column );
-        var details = Caption( row.Status ) + Environment.NewLine + ControlsText.Format( ProofingText.ProofingIssueDetails,
+        var details = Caption( row ) + Environment.NewLine + ControlsText.Format( ProofingText.ProofingIssueDetails,
             issue.Path, location, issue.Language ?? ControlsText.NotSpecified, issue.Evidence, chosen ?? ProofingText.NoProofingReplacement );
         return context is null ? details : ControlsText.Format( ProofingText.ProofingIssueContext, context.Before, context.Match, context.After ) + Environment.NewLine + details;
     }

@@ -261,6 +261,9 @@ Predlog: {4}</value>
   <data name="ProofingNoReferenceBasis" xml:space="preserve">
     <value>{0} · provera jedne knjige prema rečnicima i pravilima; referentna knjiga nije potrebna.</value>
   </data>
+  <data name="ProofingFindingsStale" xml:space="preserve">
+    <value>Tekst je izmenjen posle provere, pa su ovi nalazi zastareli. Pokrenite proveru ponovo.</value>
+  </data>
   <data name="ProofingQueueRequiresCheck" xml:space="preserve">
     <value>Pokrenite proveru da biste dobili nalaze za trenutnu reviziju.</value>
   </data>

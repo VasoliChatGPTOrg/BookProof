@@ -262,6 +262,9 @@
   <data name="ProofingNoReferenceBasis" xml:space="preserve">
     <value>{0} · провера једне књиге према речницима и правилима; референтна књига није потребна.</value>
   </data>
+  <data name="ProofingFindingsStale" xml:space="preserve">
+    <value>Текст је измењен после провере, па су ови налази застарели. Покрените проверу поново.</value>
+  </data>
   <data name="ProofingQueueRequiresCheck" xml:space="preserve">
     <value>Покрените проверу да бисте добили налазе за тренутну ревизију.</value>
   </data>

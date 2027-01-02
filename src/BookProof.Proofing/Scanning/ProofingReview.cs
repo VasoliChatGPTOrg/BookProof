@@ -47,6 +47,11 @@ public sealed partial class ProofingReview( IProofingReviewHost host, ProofingSc
 
     public ProofingList Rows => new( Queue?.Listed( Filters, host.Known ) ?? [], Active );
 
+    /// <summary>What the findings table shows: the findings of the last check, marked as stale once the checked text changed.</summary>
+    public ProofingList Table => new( LastCheck?.Listed( Filters, host.Known ) ?? [], Active );
+
+    private ProofingQueue? LastCheck => host.Current is { } session ? Results.Last( session ) : null;
+
     public bool HasSelection() => Active is not null && Rows.ContainsActive;
 
     /// <summary>
@@ -92,9 +97,9 @@ public sealed partial class ProofingReview( IProofingReviewHost host, ProofingSc
         RefreshFilters();
     }
 
-    /// <summary>The finding's context in the text it was found in, while its queue is current.</summary>
+    /// <summary>The finding's context in the text it was found in.</summary>
     public ProofingFindingContext? Context( ProofingDiagnostic finding ) =>
-        Queue?.Request.Sources.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } source
+        LastCheck?.Request.Sources.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } source
             ? ProofingFindingContext.Of( source.Text, finding.Range ) : null;
 
     public void RefreshFilters()

@@ -16,9 +16,13 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
     public bool Live => _publication?.Live == true;
 
     public ProofingQueue? Current( EditingSession session ) =>
-        _publication is { } publication && publication.Request.IsCurrent( session ) &&
-        registry.Current( session, FindingSource.Proofing ) is { } findings && ReferenceEquals( publication.Run, findings.Run ) &&
-        registry.IsCurrent( session, findings ) ? new( publication.Request, publication.Settings, findings, publication.Live, publication.Providers ) : null;
+        Last( session ) is { } queue && queue.Request.IsCurrent( session ) && registry.IsCurrent( session, queue.Results ) ? queue : null;
+
+    /// <summary>The last published check, which stays after the book or a draft changed. Only <see cref="Current"/> may be acted on.</summary>
+    public ProofingQueue? Last( EditingSession session ) =>
+        _publication is { } publication && ReferenceEquals( publication.Request.Session, session ) &&
+        registry.Current( session, FindingSource.Proofing ) is { } findings && ReferenceEquals( publication.Run, findings.Run )
+            ? new( publication.Request, publication.Settings, findings, publication.Live, publication.Providers ) : null;
 
     public void Clear( EditingSession session )
     {

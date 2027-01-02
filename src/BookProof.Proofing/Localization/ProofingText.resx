@@ -261,6 +261,9 @@ Suggestion: {4}</value>
   <data name="ProofingNoReferenceBasis" xml:space="preserve">
     <value>{0} · single-book proofing against dictionaries and rules; no reference book is needed.</value>
   </data>
+  <data name="ProofingFindingsStale" xml:space="preserve">
+    <value>The text changed after the check, so these findings are stale. Run Check again.</value>
+  </data>
   <data name="ProofingQueueRequiresCheck" xml:space="preserve">
     <value>Run Check to populate the proofing issues for the current revision.</value>
   </data>

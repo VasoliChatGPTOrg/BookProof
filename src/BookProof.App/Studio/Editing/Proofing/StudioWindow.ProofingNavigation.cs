@@ -57,7 +57,15 @@ public sealed partial class StudioWindow
         UpdateLiveProofingStatus( count );
         var active = ReviewIssues.Active;
         var chosen = active is null ? null : ReviewIssues.Replacement( active );
-        _proofingIssuesPanel?.Show( list.Rows, active, chosen, _proofingCounter.Text, ReviewIssues.Filters.Search ?? "", CurrentProofingQueue?.Request.Label );
+        // The panel keeps the findings of the last check in sight after an edit; the counter and the commands use current ones alone.
+        var table = ReviewIssues.Table;
+        _proofingIssuesPanel?.Show( table.Rows,
+            active,
+            chosen,
+            UiText.Format( ReviewText.ChangeIndexTotal, table.Position, table.Unresolved.Length ),
+            ReviewIssues.Filters.Search ?? "",
+            CurrentProofingQueue?.Request.Label,
+            table.Rows.Any( row => row.Stale ) );
         _status.ShowIssues( count );
     }
 
