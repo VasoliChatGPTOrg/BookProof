@@ -123,7 +123,11 @@ public sealed partial class ReadingChecks
         var other = studio.Session.Open( revision, second );
         var otherText = other.Draft;
         ShowChapter( studio, first );
-        Execute( studio, "view-split" );
+        // ReadOn moves the two scrollbars independently. Manual comparison only unlinks the
+        // books, so unlink the revision's two renderers before asking them to remember different places.
+        Execute( studio, "view-split", "split-scroll-link" );
+        Assert.False( state.IsSplitScrollLinked( revision ) );
+        Assert.True( state.IsSplitScrollLinked( original ) );
         var editor = studio.Views[ revision ].Editors[ first ];
         editor.Document.Insert( editor.Text.IndexOf( "Paragraph 30 ", StringComparison.Ordinal ), "revision draft " );
         SelectInCode( studio, "Paragraph 30 " );
@@ -132,6 +136,7 @@ public sealed partial class ReadingChecks
         var edited = studio.Session.Open( revision, first ).Draft;
         var selection = state.ViewFor( revision, first ).Selection;
         var revisionPlace = DesignPlace( studio, revision ).Block;
+        var codePlace = editor.VerticalOffset;
         Assert.NotNull( selection );
         Assert.Contains( "revision draft ", edited, StringComparison.Ordinal );
         Assert.NotEqual( originalPlace, revisionPlace );
@@ -149,7 +154,9 @@ public sealed partial class ReadingChecks
             Assert.Equal( untouched, originalBook.GetDocumentSource( first ) );
             SelectBookTab( studio, revision );
             Assert.Equal( first, state.ActivePath );
+            Assert.False( state.IsSplitScrollLinked( revision ) );
             Assert.Equal( revisionPlace, DesignPlace( studio, revision ).Block );
+            Assert.InRange( Math.Abs( studio.Views[ revision ].Editors[ first ].VerticalOffset - codePlace ), 0, 2 );
             Assert.Equal( .65, state.ViewFor( revision, first ).SplitRatio, 2 );
             Assert.Equal( selection, state.ViewFor( revision, first ).Selection );
             Assert.Equal( edited, studio.Views[ revision ].Editors[ first ].Text );
