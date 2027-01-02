@@ -8,7 +8,7 @@
 // and ImageMagick, macOS the permission to control the computer for the terminal. It ends its own program and nothing else.
 const captureMenu = require('./native-menu.cjs');
 const {spawn, spawnSync} = require('node:child_process');
-const {existsSync, mkdirSync, readFileSync, readdirSync, rmSync} = require('node:fs');
+const {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} = require('node:fs');
 const {basename, dirname, extname, join, resolve} = require('node:path');
 const {createInterface} = require('node:readline');
 const {inflateRawSync} = require('node:zlib');
@@ -189,7 +189,7 @@ async function until(what, condition, seconds = 20) {
 }
 
 function check(condition, text, evidence) {
-  results.push(Boolean(condition));
+  results.push({name: text, passed: Boolean(condition)});
   console.log(condition ? 'ok   ' + text : `FAIL ${text}: ${JSON.stringify(evidence)}`);
 }
 
@@ -388,7 +388,9 @@ async function main() {
 
   // The program asks before it replaces a book with drafts. Its question comes as the dialog of the system goes.
   await ready();
-  await system.type(Typed);
+  const exerciseTabs = system === windowsDesktop && args.includes('--demo');
+  const marker = 'unsaved across both book tabs';
+  await system.type(exerciseTabs ? '<!-- ' + marker + ' -->' : Typed);
   const picker = await openedBy(system.open, 'open dialog');
   await picture('6-open');
   checkFileDialog('open', 'Open EPUB', picker, page);
@@ -405,8 +407,17 @@ async function main() {
   await closed(page);
   await hasKeyboard(main, 'The document returns to the workspace, which has the keyboard again');
 
-  if (system === windowsDesktop && args.includes('--demo')) {
-    await require('./native-book-switch.cjs')({search, ready, capture: captureFrame});
+  if (exerciseTabs) {
+    const switchBooks = require('./native-book-switch.cjs');
+    await switchBooks({
+      search, ready, capture: captureFrame,
+      async verifyDraft() {
+        await until('unsaved tab marker in recovery', () => switchBooks.recoveredRevision(kept(), Typed, marker), 60);
+        const parts = saved();
+        check(parts.some(file => file.includes(Typed)) && !parts.some(file => file.includes(marker)),
+          'After switching books the draft is recoverable and the project still contains only the saved edit');
+      }
+    });
     await hasKeyboard(main, 'Two book round trips return focus to the editor');
   }
 
@@ -415,6 +426,9 @@ async function main() {
   await system.answer(resolve(epub));
   await closed(second);
   const answered = await added('second question about the unsaved project');
+  if (exerciseTabs && (answered.title !== 'Unsaved project' || !answered.active)) {
+    throw new Error('Expected the active Unsaved project question after switching books');
+  }
   await system.key(system.next);
   await system.key(system.enter);
   await closed(answered);
@@ -432,8 +446,10 @@ async function main() {
   // The program is killed with a text that nobody saved (#52, SAVE-09). The next start opens a dialog together with the main window.
   await search('Float document');
   await added('floating document of the opened book');
-  await system.type(Typed);
-  await until('copy of the text that nobody saved', () => kept().some(drafts => drafts.includes(Words)), 60);
+  const recoveryWords = exerciseTabs ? 'typed after discarding the tab draft' : Words;
+  const recoveryEdit = '<!-- ' + recoveryWords + ' -->';
+  await system.type(recoveryEdit);
+  await until('copy of the text that nobody saved', () => kept().some(drafts => drafts.includes(recoveryWords)), 60);
   known.clear();
   child.kill('SIGKILL');
   await until('end of the program', () => exit !== undefined);
@@ -452,7 +468,7 @@ async function main() {
   await closed(recovered);
   await ready();
   await system.key(system.save);
-  await until('recovered text in the project', () => saved().some(file => file.includes(Typed)));
+  await until('recovered text in the project', () => saved().some(file => file.includes(recoveryEdit)));
   await picture('10-recovered');
   if (system === windowsDesktop) await captureMenus(successor, [['%f', '11-book-menu-recent']]);
   check(true, 'The text that nobody saved is in the project after the recovery and a save');
@@ -490,7 +506,8 @@ Promise.race([main(), limit]).catch(async error => {
   child?.kill();
   for (const end = Date.now() + 10000; exit === undefined && Date.now() < end; await wait(100));
   if (userFolder) rmSync(userFolder, {recursive: true, force: true, maxRetries: 5, retryDelay: 200});
-  const passed = results.filter(Boolean).length;
+  if (system === windowsDesktop) writeFileSync(join(files, 'checks.json'), JSON.stringify(results));
+  const passed = results.filter(result => result.passed).length;
   console.log(`${passed} of ${results.length} checks of the desktop passed.`);
   process.exit(passed === results.length ? 0 : 1);
 });

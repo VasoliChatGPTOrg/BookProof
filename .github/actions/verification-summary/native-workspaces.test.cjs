@@ -36,6 +36,7 @@ test('the Windows draft crosses both book tabs twice before returning to Edit', 
   const desktop = {
     search: command => events.push(command),
     ready: () => events.push('ready'),
+    verifyDraft: () => events.push('verified'),
     capture: name => {
       assert.equal(events.at(-1), 'ready');
       return Buffer.from(name);
@@ -43,6 +44,17 @@ test('the Windows draft crosses both book tabs twice before returning to Edit', 
   };
   await switchBooks(desktop);
   const pair = ['previous-document-tab', 'ready', 'next-document-tab', 'ready'];
-  assert.deepEqual(events, ['workspace-compare', 'ready', ...pair, ...pair, 'workspace-edit', 'ready']);
+  assert.deepEqual(events, ['workspace-compare', 'ready', ...pair, ...pair, 'workspace-edit', 'ready', 'verified']);
+  await assert.rejects(switchBooks({...desktop, verifyDraft() { throw new Error('lost draft'); }}), /lost draft/);
   await assert.rejects(switchBooks({...desktop, capture: () => Buffer.from('stuck')}), /did not change/);
+});
+
+// #764. Only the revision draft from the edited chapter can prove both edits survived.
+test('book switching requires both markers in one recovered revision', () => {
+  const {recoveredRevision} = require('../../../scripts/native-book-switch.cjs');
+  const matches = (...drafts) => recoveredRevision([JSON.stringify(drafts)], 'first', 'second');
+  assert.equal(matches({Side: 1, Source: 'first second'}), true);
+  assert.equal(matches({Side: 0, Source: 'first second'}), false);
+  assert.equal(matches({Side: 1, Source: 'first'}, {Side: 1, Source: 'second'}), false);
+  assert.equal(matches(), false);
 });

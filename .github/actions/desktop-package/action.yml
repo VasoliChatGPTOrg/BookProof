@@ -85,6 +85,10 @@ runs:
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
         node scripts/native-desktop.cjs $evidence samples/revision.epub $program --demo
         $result = $LASTEXITCODE
+        $checks = Join-Path $evidence 'checks.json'
+        $pictures = @(Get-ChildItem -LiteralPath $evidence -File -Filter '*.png' | Sort-Object Name | ForEach-Object {
+          @{ file = $_.Name; sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash }
+        })
         @{
           run = $env:GITHUB_RUN_ID
           attempt = $env:GITHUB_RUN_ATTEMPT
@@ -94,7 +98,10 @@ runs:
           sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $program).Hash
           arguments = @('--demo')
           exitCode = $result
-        } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence 'evidence.json')
+          os = [Environment]::OSVersion.VersionString
+          checks = @(if (Test-Path -LiteralPath $checks) { Get-Content -Raw -LiteralPath $checks | ConvertFrom-Json })
+          pictures = $pictures
+        } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $evidence 'evidence.json')
         exit $result
     # #675. A startup crash writes next to the executable, outside the screenshot directory.
     - name: Collect Windows demo crash reports
