@@ -78,7 +78,7 @@ public sealed partial class EpubNavigationSuite
         var reopened = await ReloadExportAsync( "moved.epub", session.Project.After!, token );
         Assert.Equal( [ "b.xhtml", "a.xhtml" ], reopened.Documents.Select( document => document.Path ) );
         var moved = VerifyContents( reopened );
-        Assert.Equal<int?>( [ 2, 2, 1 ], moved.Select( row => row.SpineIndex ) );
+        Assert.Equal( [ 2, 2, 1 ], moved.Select( row => row.SpineIndex ) );
         Assert.True( moved[ 2 ].BeforePreviousInSpine );
 
         await session.UndoAsync( ct: token );
