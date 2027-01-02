@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Badiliko lililochaguliwa limepatikana 
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Rasimu za Marekebisho zimebaki; tekeleza au tupa kabla ya kutafuta mabadiliko yaliyotekelezwa
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: hakuna nanga ya maandishi inayoonekana
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: hakuna nanga ya ukurasa iliyopatikana kwa badiliko hili
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ukurasa pekee wa badiliko hili ndio unaojulikana
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: uteuzi unaendelea zaidi ya masafa haya ya chanzo
 DocumentSurfacesText.CopySelectedText	Nakili maandishi yaliyochaguliwa
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Hati imebadilika katika mwonekano mwingine; fungua aya hii tena kabla ya kuhariri.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Mstatili wa rejeleo uliowekwa kwa mkono; haku
 PdfEvidenceText.PdfInspectorStatus	{0} · ukurasa wa PDF {1} kati ya {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Hakuna hakikisho la PDF linalopatikana.
 PdfEvidenceText.PdfNightColorsHelp	Rangi za usiku (za kuonyesha tu; zizime ili kuona rangi asili za skani)
+PdfEvidenceText.PdfPassageHelp	 Mistari iliyopigiwa mstari chini ina kifungu kilichopatikana kwenye vitabu.
 PdfEvidenceText.PdfOriginalColors	Rangi asili za skani
 PdfEvidenceText.PdfLabelEvidenceHelp	 Mstatili wa vistari unaonyesha mahali lebo ya rejeleo inayoonyeshwa iliposomwa.
 PdfEvidenceText.PdfRegionHelp	Mstatili wa rejeleo uliowekwa kwa mkono. Hauthibitishi badiliko lolote.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: hakuna alama ya ukurasa katika chanzo
 SynchronizationText.SyncNoOriginalAnchor	Asilia: hakuna nanga ya maandishi/ukurasa isiyo na utata
 SynchronizationText.SyncNoRevisionAnchor	Marekebisho: hakuna nanga ya maandishi/ukurasa isiyo na utata
 SynchronizationText.SyncNowFromTheActiveSource	Sawazisha sasa kutoka chanzo kinachotumika
+SynchronizationText.SyncPassageMarked	Vyanzo vilivyochaguliwa vimepangiliwa · kifungu kimewekwa alama kwenye ukurasa wa PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Asilia
 SynchronizationText.SyncPdfRevisionLabel	PDF + Marekebisho
 SynchronizationText.SyncPreparing	Inatayarisha usawazishaji wa vitabu hivi…

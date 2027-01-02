@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	ܫܘܚܠܦܐ ܕܐܬܓܒܝ ܐܫܬܟܚ �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	ܪ̈ܘܫܡܐ ܕܨܚܚܐ ܡܬܪܨܐ ܐܬܢܛܪܘ؛ ܫܡܠܐ ܐܘ ܫܕܝ ܐܢܘܢ ܩܕܡ ܕܬܫܟܚ ܫܘܚܠܦ̈ܐ ܕܐܫܬܡܠܝܘ
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: ܠܝܬ ܐܘܩܝܢܐ ܒܟܬܝܒܬܐ ܕܡܬܚܙܝܐ
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ܠܐ ܐܫܬܟܚ ܐܘܩܝܢܐ ܕܕܦܐ ܠܫܘܚܠܦܐ ܗܢܐ
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ܕܦܐ ܒܠܚܘܕ ܕܫܘܚܠܦܐ ܗܢܐ ܝܕܝܥ
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: ܓܒܝܬܐ ܪܕܝܐ ܠܗܠ ܡܢ ܬܚܘܡܐ ܗܢܐ ܕܡܒܘܥܐ
 DocumentSurfacesText.CopySelectedText	ܐܥܬܩ ܟܬܝܒܬܐ ܕܐܬܓܒܝܬ
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	ܫܛܪܐ ܐܫܬܚܠܦ ܒܚܙܬܐ ܐܚܪܬܐ؛ ܦܬܚ ܦܪܓܪܦܐ ܗܢܐ ܡܢ ܕܪܝܫ ܩܕܡ ܕܬܬܩܢܝܘܗܝ.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	ܡܪܒܥܐ ܕܕܘܟܪܢܐ ܕܐܝܕܐ؛ ܠܐ �
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · ܕܦܐ PDF ⁨{1}⁩ ܡܢ ⁨{2}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	ܚܙܬܐ ܩܕܡܝܬܐ ܕ-PDF ܠܐ ܥܬܝܕܐ.
 PdfEvidenceText.PdfNightColorsHelp	ܓܘܢ̈ܐ ܕܠܠܝܐ (ܠܚܙܬܐ ܒܠܚܘܕ؛ ܕܥܟ ܐܢܘܢ ܕܬܚܙܐ ܓܘܢ̈ܐ ܩܕܡܝ̈ܐ ܕܨܘܪܬ ܕܦܐ)
+PdfEvidenceText.PdfPassageHelp	 ܣܘܪ̈ܓܕܐ ܕܬܚܘܬܝܗܘܢ ܣܪܛܐ ܐܚܝܕܝܢ ܠܕܘܟܬܐ ܕܐܫܬܟܚܬ ܒܟܬܒ̈ܐ.
 PdfEvidenceText.PdfOriginalColors	ܓܘܢ̈ܐ ܩܕܡܝ̈ܐ ܕܨܘܪܬ ܕܦܐ
 PdfEvidenceText.PdfLabelEvidenceHelp	 ܡܪܒܥܐ ܕܣܪ̈ܛܐ ܦܣܝ̈ܩܐ ܡܚܘܐ ܐܝܟܐ ܐܬܩܪܝܬ ܦܬܩܐ ܕܕܘܟܪܢܐ ܕܡܬܚܘܝܐ.
 PdfEvidenceText.PdfRegionHelp	ܡܪܒܥܐ ܕܕܘܟܪܢܐ ܕܐܝܕܐ. ܗܢܐ ܠܐ ܪܫܡ ܫܘܚܠܦܐ ܐܝܟ ܡܫܪܪܐ.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ܠܝܬ ܢܝܫܐ ܕܕܦܐ ܒܡܒܘܥܐ
 SynchronizationText.SyncNoOriginalAnchor	ܨܚܚܐ ܩܕܡܝܐ: ܠܝܬ ܐܘܩܝܢܐ ܕܠܐ ܦܘܫܟܐ ܕܟܬܝܒܬܐ ܐܘ ܕܕܦܐ
 SynchronizationText.SyncNoRevisionAnchor	ܨܚܚܐ ܡܬܪܨܐ: ܠܝܬ ܐܘܩܝܢܐ ܕܠܐ ܦܘܫܟܐ ܕܟܬܝܒܬܐ ܐܘ ܕܕܦܐ
 SynchronizationText.SyncNowFromTheActiveSource	ܐܫܘܐ ܗܫܐ ܡܢ ܡܒܘܥܐ ܗܫܝܐ
+SynchronizationText.SyncPassageMarked	ܡܒܘ̈ܥܐ ܕܐܬܓܒܝܘ ܐܫܬܘܝܘ · ܕܘܟܬܐ ܪܫܝܡܐ ܥܠ ܕܦܐ ܕ-PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + ܨܚܚܐ ܩܕܡܝܐ
 SynchronizationText.SyncPdfRevisionLabel	PDF + ܨܚܚܐ ܡܬܪܨܐ
 SynchronizationText.SyncPreparing	ܡܛܝܒ ܐܘܝܘܬ ܙܘܥܐ ܠܟܬ̈ܒܐ ܗܠܝܢ…

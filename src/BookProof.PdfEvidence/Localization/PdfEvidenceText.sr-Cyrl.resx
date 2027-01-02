@@ -197,6 +197,9 @@
   <data name="PdfNightColorsHelp" xml:space="preserve">
     <value>Ноћне боје (само приказ; искључите их да прегледате оригиналне боје скена)</value>
   </data>
+  <data name="PdfPassageHelp" xml:space="preserve">
+    <value> Подвучени редови садрже одломак пронађен у књигама.</value>
+  </data>
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Оригиналне боје скена</value>
   </data>

@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Gərəptō uruuaēsō vistō · Basta 
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Vīrāstahe upakaršta dərəta; vərəziia hərəza vā parō yaṱ varəštą uruuaēsą isāhi
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: naēciš vaēnəmnō mąθrahe gātuš
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ahmāi uruuaēsāi naēciš varəkahe gātuš vistō
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: aiŋ́hā̊ uruuaēsahe aēuuō varəkō vistō
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: gərəptəm tarō imąm ciθrahe baγąm fratacaiti
 DocumentSurfacesText.CopySelectedText	Gərəptəm mąθrəm haṇtaša
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Nipixštəm aṇtarə ainīm darəsəm uruuaēštəm; imąm vacastaštīm bitīm vīšāiia parō yaṱ dim vīrāδaiiāhi.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Zastō.varštəm paitidaēsahe caθru.karanə
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF varəkō {1} haca {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Naēciš PDF parō.darəštiš upastāta.
 PdfEvidenceText.PdfNightColorsHelp	Xšapō gaona (darəštə̄e aēuua; vīyujiia dīš yaθa spaxštōiš paoiriia gaona vaēnāhi)
+PdfEvidenceText.PdfPassageHelp	 Karšauuaitīš zahiiā̊ mąθrəm dārəiieiṇti yō nasksaēšu vistō.
 PdfEvidenceText.PdfOriginalColors	Spaxštōiš paoiriia gaona
 PdfEvidenceText.PdfLabelEvidenceHelp	 Skəṇdō.karšəm caθru.karanəm gātūm daēsaiieiti yaθra darəšta paitidaēsahe upanąma framərətəm.
 PdfEvidenceText.PdfRegionHelp	Zastō.varštəm paitidaēsahe caθru.karanəm. Imaṱ naēcīm uruuaēsəm haiθiiō.parštəm kərənaoiti.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: naēciṱ ciθrahe varəkō.daxštəm
 SynchronizationText.SyncNoOriginalAnchor	Būnō: naēciš aēuuō.arəθō mąθrahe varəkahe vā gātuš
 SynchronizationText.SyncNoRevisionAnchor	Vīrāstō: naēciš aēuuō.arəθō mąθrahe varəkahe vā gātuš
 SynchronizationText.SyncNowFromTheActiveSource	Nūrəm haca yuxtāṱ ciθrāṱ haθra tacaiia
+SynchronizationText.SyncPassageMarked	Gərəpta ciθra hąmrāšta · mąθrō PDF varəkahe daxštauuā̊
 SynchronizationText.SyncPdfOriginalLabel	PDF + Būnō
 SynchronizationText.SyncPdfRevisionLabel	PDF + Vīrāstō
 SynchronizationText.SyncPreparing	Haθra.taxtiš aēibiiō naskaēibiiō fratašiieite…

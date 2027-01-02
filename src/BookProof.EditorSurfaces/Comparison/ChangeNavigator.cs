@@ -23,6 +23,9 @@ public interface IChangeNavigationHost
 
     Task RenderPdfAsync();
 
+    /// <summary>Marks the lines of a passage on the shown scan page; false when nothing could be marked, so only the page is shown.</summary>
+    Task<bool> MarkPassageAsync( ScanPassage? passage, CancellationToken ct );
+
     string? Unavailable( DocumentLocation location );
 
     /// <summary>Shows a location at the top of its pane, or the row of another one when both texts have the same rows.</summary>
@@ -123,9 +126,9 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
                     host.UpdateLayout();
                 }
             }
-            if ( targets.HasFlag( SyncPanes.Pdf ) && !host.Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ) )
+            if ( targets.HasFlag( SyncPanes.Pdf ) && !host.Session.Project.PdfContent.IsDefault && await FollowChangeInPdfAsync( comparison, change, map, ct ) is { } pdf )
             {
-                messages.Add( DocumentSurfacesText.ChangeNavigationPdfUnmapped );
+                messages.Add( pdf );
             }
             if ( ct.IsCancellationRequested )
                 return;
@@ -190,18 +193,30 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
         }
     }
 
-    /// <summary>Shows the scan page mapped from the change's printed page; false when the page does not map into the scan.</summary>
-    private async Task<bool> FollowChangeInPdfAsync( Comparison comparison, TextChange change )
+    /// <summary>
+    /// Shows the change on the scan: the page comes from the change's printed page, or from the scan's text when no marker leads to one, and
+    /// the words the original has there are marked (#740). Returns what could not be shown.
+    /// </summary>
+    private async Task<string?> FollowChangeInPdfAsync( Comparison comparison, TextChange change, NavigationMap map, CancellationToken ct )
     {
         var marker = comparison.Before.PageAt( change.BeforeStart );
         var page = marker is null ? null : host.Session.Project.PageMapping.Resolve( marker, host.Pages );
+        if ( page is null or < 1 || page > host.PageCount )
+        {
+            page = map.PdfPageAt( BookSide.Original, change.BeforeStart );
+        }
+
         if ( page is not ( >= 1 and var mapped ) || mapped > host.PageCount )
-            return false;
-        if ( mapped == host.Session.Project.PdfPage )
-            return true;
-        host.Session.ShowPdfPage( mapped );
-        await host.RenderPdfAsync();
-        return true;
+            return DocumentSurfacesText.ChangeNavigationPdfUnmapped;
+        if ( mapped != host.Session.Project.PdfPage )
+        {
+            host.Session.ShowPdfPage( mapped );
+            await host.RenderPdfAsync();
+        }
+
+        // Text that only the revision has stands nowhere on the scan.
+        var passage = change.BeforeLength == 0 ? null : map.ScanPassageAt( BookSide.Original, change.BeforeStart, change.BeforeLength, mapped );
+        return await host.MarkPassageAsync( passage, ct ) || change.BeforeLength == 0 ? null : DocumentSurfacesText.ChangeNavigationPdfPageOnly;
     }
 
     private void SelectChangeRange( NavigationRange range, bool focusCode, bool focusDesign )

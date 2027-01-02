@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Cambiamento seligite localisate · gru
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Schizzos del Revision conservate; applica o abandona los ante localisar cambiamentos applicate
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nulle ancora de texto visibile
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: nulle ancora de pagina resolvite pro iste cambiamento
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: solmente le pagina de iste cambiamento es cognoscite
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: le selection continua ultra iste intervallo del fonte
 DocumentSurfacesText.CopySelectedText	Copiar texto seligite
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Le documento ha cambiate in un altere vista; reaperi iste paragrapho ante modificar lo.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Rectangulo de referentia manual; nulle verifi
 PdfEvidenceText.PdfInspectorStatus	{0} · pagina PDF {1} de {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Nulle previsualisation PDF disponibile.
 PdfEvidenceText.PdfNightColorsHelp	Colores nocturne (solmente al schermo; disactiva los pro inspectar le colores original del scannage)
+PdfEvidenceText.PdfPassageHelp	 Le lineas sublineate contine le passage trovate in le libros.
 PdfEvidenceText.PdfOriginalColors	Colores original del scannage
 PdfEvidenceText.PdfLabelEvidenceHelp	 Le rectangulo a tractos marca ubi le etiquetta de referentia monstrate ha essite legite.
 PdfEvidenceText.PdfRegionHelp	Rectangulo de referentia manual. Isto non marca alcun cambiamento como verificate.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: nulle marcator de pagina in le fonte
 SynchronizationText.SyncNoOriginalAnchor	Original: nulle ancora de texto/pagina sin ambiguitate
 SynchronizationText.SyncNoRevisionAnchor	Revision: nulle ancora de texto/pagina sin ambiguitate
 SynchronizationText.SyncNowFromTheActiveSource	Synchronisar ora ab le fonte active
+SynchronizationText.SyncPassageMarked	Fontes seligite alineate · passage marcate sur le pagina del PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Original
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revision
 SynchronizationText.SyncPreparing	Preparation del synchronisation pro iste libros…

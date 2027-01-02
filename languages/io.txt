@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Selektita chanjo trovita · Ligita gru
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Kladi dil revizuro retenita; aplikez od abandonez oli ante serchar aplikita chanji
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nula videbla texto-ankro
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: nula trovita pagino-ankro por ca chanjo
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: nur la pagino di ca chanjo esas konocata
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: la selekto duras ultre ca fonto-intervalo
 DocumentSurfacesText.CopySelectedText	Kopiar selektita texto
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	La dokumento chanjesis en altra vidajo; riapertez ca paragrafo ante redaktar.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Manuala refero-rektangulo; nula verifiko regi
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-pagino {1} de {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Nula PDF-prevido disponebla.
 PdfEvidenceText.PdfNightColorsHelp	Noktala kolori (nur por la skreno; desaktivigez oli por vidar la originala kolori dil skanuro)
+PdfEvidenceText.PdfPassageHelp	 La sublineizita linei kontenas la texto-parto trovita en la libri.
 PdfEvidenceText.PdfOriginalColors	Originala skanuro-kolori
 PdfEvidenceText.PdfLabelEvidenceHelp	 La rektangulo ek streketi markizas ube la montrita refero-etiketo lektesis.
 PdfEvidenceText.PdfRegionHelp	Manuala refero-rektangulo. To ne markizas irga chanjo kom verifikita.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: nula pagino-markilo en la fonto
 SynchronizationText.SyncNoOriginalAnchor	Originalo: nula neambigua texto- o pagino-ankro
 SynchronizationText.SyncNoRevisionAnchor	Revizuro: nula neambigua texto- o pagino-ankro
 SynchronizationText.SyncNowFromTheActiveSource	Sinkronigar nun segun la aktiva fonto
+SynchronizationText.SyncPassageMarked	Selektita fonti alineita · texto-parto markizita sur la pagino di PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Originalo
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revizuro
 SynchronizationText.SyncPreparing	Preparas sinkronigo por ca libri…

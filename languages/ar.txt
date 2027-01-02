@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	تم تحديد موقع التغيي�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	بقيت مسودات النسخة المنقحة؛ طبّقها أو تجاهلها قبل الانتقال إلى التغييرات المطبَّقة
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: لا توجد مرساة نص مرئية
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: لا توجد مرساة صفحة محددة لهذا التغيير
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: لا يُعرف لهذا التغيير إلا صفحته
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: يمتد التحديد إلى ما بعد نطاق المصدر هذا
 DocumentSurfacesText.CopySelectedText	نسخ النص المحدد
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	تغير المستند في عرض آخر؛ أعد فتح هذه الفقرة قبل تحريرها.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	مستطيل مرجعي يدوي؛ لم يُ�
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · صفحة PDF ⁨{1}⁩ من ⁨{2}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	لا تتوفر معاينة PDF.
 PdfEvidenceText.PdfNightColorsHelp	ألوان ليلية (للعرض فقط؛ أوقفها لفحص ألوان المسح الأصلية)
+PdfEvidenceText.PdfPassageHelp	 الأسطر المسطَّرة تضم الموضع الذي عُثر عليه في الكتب.
 PdfEvidenceText.PdfOriginalColors	ألوان المسح الأصلية
 PdfEvidenceText.PdfLabelEvidenceHelp	 يبيّن المستطيل المتقطع موضع قراءة تسمية المرجع المعروضة.
 PdfEvidenceText.PdfRegionHelp	مستطيل مرجعي يدوي. لا يعني هذا أن أي تغيير قد تم التحقق منه.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: لا توجد علامة صفحة في 
 SynchronizationText.SyncNoOriginalAnchor	الأصل: لا توجد مرساة نص أو صفحة لا لبس فيها
 SynchronizationText.SyncNoRevisionAnchor	النسخة المنقحة: لا توجد مرساة نص أو صفحة لا لبس فيها
 SynchronizationText.SyncNowFromTheActiveSource	مزامنة الآن من المصدر النشط
+SynchronizationText.SyncPassageMarked	تمت محاذاة المصادر المحددة · الموضع معلَّم على صفحة PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + الأصل
 SynchronizationText.SyncPdfRevisionLabel	PDF + النسخة المنقحة
 SynchronizationText.SyncPreparing	جارٍ إعداد المزامنة لهذه الكتب…

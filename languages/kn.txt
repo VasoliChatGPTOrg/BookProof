@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	ಆಯ್ದ ಬದಲಾವಣೆ ಕ
 DocumentSurfacesText.ChangeNavigationDraftsRetained	ಪರಿಷ್ಕರಣೆಯ ಕರಡುಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ; ಅನ್ವಯಿಸಿದ ಬದಲಾವಣೆಗಳನ್ನು ಹುಡುಕುವ ಮೊದಲು ಕರಡುಗಳನ್ನು ಅನ್ವಯಿಸಿ ಅಥವಾ ತ್ಯಜಿಸಿ
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ಗೋಚರ ಪಠ್ಯ ಆ್ಯಂಕರ್ ಇಲ್ಲ
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ಈ ಬದಲಾವಣೆಗೆ ನಿಗದಿಯಾದ ಪುಟ ಆ್ಯಂಕರ್ ಇಲ್ಲ
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ಈ ಬದಲಾವಣೆಯ ಪುಟ ಮಾತ್ರ ತಿಳಿದಿದೆ
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ಆಯ್ದ ಭಾಗವು ಈ ಸೋರ್ಸ್ ಶ್ರೇಣಿಯ ಆಚೆಗೂ ಮುಂದುವರಿಯುತ್ತದೆ
 DocumentSurfacesText.CopySelectedText	ಆಯ್ದ ಪಠ್ಯ ನಕಲಿಸಿ
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	ಡಾಕ್ಯುಮೆಂಟ್ ಇನ್ನೊಂದು ವೀಕ್ಷಣೆಯಲ್ಲಿ ಬದಲಾಗಿದೆ; ಸಂಪಾದಿಸುವ ಮೊದಲು ಈ ಪ್ಯಾರಾಗ್ರಾಫ್ ಅನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	ಕೈಯಿಂದ ಹೊಂದಿಸಿದ �
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF ಪುಟ: {2} ರಲ್ಲಿ {1} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF ಪೂರ್ವವೀಕ್ಷಣೆ ಲಭ್ಯವಿಲ್ಲ.
 PdfEvidenceText.PdfNightColorsHelp	ರಾತ್ರಿ ಬಣ್ಣಗಳು (ಪ್ರದರ್ಶನಕ್ಕೆ ಮಾತ್ರ; ಸ್ಕ್ಯಾನ್‌ನ ಮೂಲ ಬಣ್ಣಗಳನ್ನು ನೋಡಲು ಆಫ್ ಮಾಡಿ)
+PdfEvidenceText.PdfPassageHelp	 ಅಡಿಗೆರೆ ಎಳೆದ ಸಾಲುಗಳಲ್ಲಿ ಪುಸ್ತಕಗಳಲ್ಲಿ ಸಿಕ್ಕ ಪಠ್ಯಭಾಗವಿದೆ.
 PdfEvidenceText.PdfOriginalColors	ಸ್ಕ್ಯಾನ್‌ನ ಮೂಲ ಬಣ್ಣಗಳು
 PdfEvidenceText.PdfLabelEvidenceHelp	 ತೋರಿಸಿದ ರೆಫರೆನ್ಸ್ ಲೇಬಲ್ ಅನ್ನು ಎಲ್ಲಿ ಓದಲಾಯಿತು ಎಂಬುದನ್ನು ತುಂಡುಗೆರೆಯ ಆಯತ ಸೂಚಿಸುತ್ತದೆ.
 PdfEvidenceText.PdfRegionHelp	ಕೈಯಿಂದ ಹೊಂದಿಸಿದ ರೆಫರೆನ್ಸ್ ಆಯತ. ಇದು ಯಾವುದೇ ಬದಲಾವಣೆಯನ್ನು ದೃಢೀಕರಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸುವುದಿಲ್ಲ.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ಸೋರ್ಸ್‌ನಲ್ಲಿ �
 SynchronizationText.SyncNoOriginalAnchor	ಮೂಲ: ಸ್ಪಷ್ಟವಾದ ಪಠ್ಯ/ಪುಟ ಆ್ಯಂಕರ್ ಇಲ್ಲ
 SynchronizationText.SyncNoRevisionAnchor	ಪರಿಷ್ಕರಣೆ: ಸ್ಪಷ್ಟವಾದ ಪಠ್ಯ/ಪುಟ ಆ್ಯಂಕರ್ ಇಲ್ಲ
 SynchronizationText.SyncNowFromTheActiveSource	ಸಕ್ರಿಯ ಪೇನ್‌ನಿಂದ ಈಗ ಸಿಂಕ್ ಮಾಡಿ
+SynchronizationText.SyncPassageMarked	ಆಯ್ದ ಸೋರ್ಸ್‌ಗಳನ್ನು ಜೋಡಿಸಲಾಗಿದೆ · PDF ಪುಟದಲ್ಲಿ ಪಠ್ಯಭಾಗವನ್ನು ಗುರುತಿಸಲಾಗಿದೆ
 SynchronizationText.SyncPdfOriginalLabel	PDF + ಮೂಲ
 SynchronizationText.SyncPdfRevisionLabel	PDF + ಪರಿಷ್ಕರಣೆ
 SynchronizationText.SyncPreparing	ಈ ಪುಸ್ತಕಗಳಿಗೆ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…

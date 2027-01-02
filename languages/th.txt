@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	พบตำแหน่งการ�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	เก็บฉบับร่างของฉบับแก้ไขไว้แล้ว นำไปใช้หรือละทิ้งก่อนไปยังการเปลี่ยนแปลงที่นำไปใช้แล้ว
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ไม่มีจุดยึดข้อความที่มองเห็นได้
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ไม่พบจุดยึดหน้าสำหรับการเปลี่ยนแปลงนี้
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ทราบเพียงหน้าของการเปลี่ยนแปลงนี้
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ส่วนที่เลือกยาวเกินช่วงซอร์สนี้
 DocumentSurfacesText.CopySelectedText	คัดลอกข้อความที่เลือก
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	เอกสารเปลี่ยนไปในอีกมุมมองหนึ่ง ให้เปิดย่อหน้านี้ใหม่ก่อนแก้ไข
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	กรอบอ้างอิงที่ก
 PdfEvidenceText.PdfInspectorStatus	{0} · หน้า PDF {1} จาก {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	ไม่มีตัวอย่าง PDF
 PdfEvidenceText.PdfNightColorsHelp	สีกลางคืน (เฉพาะการแสดงผล ปิดเพื่อดูสีเดิมของภาพสแกน)
+PdfEvidenceText.PdfPassageHelp	 บรรทัดที่ขีดเส้นใต้คือข้อความตอนที่พบในหนังสือ
 PdfEvidenceText.PdfOriginalColors	สีเดิมของภาพสแกน
 PdfEvidenceText.PdfLabelEvidenceHelp	 กรอบเส้นประแสดงตำแหน่งที่อ่านป้ายอ้างอิงที่แสดงอยู่
 PdfEvidenceText.PdfRegionHelp	กรอบอ้างอิงที่กำหนดด้วยตนเอง กรอบนี้ไม่ได้ทำเครื่องหมายว่ายืนยันการเปลี่ยนแปลงใดแล้ว
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ไม่มีเครื่องห
 SynchronizationText.SyncNoOriginalAnchor	ต้นฉบับ: ไม่มีจุดยึดข้อความหรือหน้าที่ชัดเจน
 SynchronizationText.SyncNoRevisionAnchor	ฉบับแก้ไข: ไม่มีจุดยึดข้อความหรือหน้าที่ชัดเจน
 SynchronizationText.SyncNowFromTheActiveSource	ซิงค์ทันทีจากแหล่งข้อมูลที่ใช้งานอยู่
+SynchronizationText.SyncPassageMarked	จัดตำแหน่งแหล่งข้อมูลที่เลือกให้ตรงกันแล้ว · ทำเครื่องหมายข้อความตอนนี้บนหน้า PDF แล้ว
 SynchronizationText.SyncPdfOriginalLabel	PDF + ต้นฉบับ
 SynchronizationText.SyncPdfRevisionLabel	PDF + ฉบับแก้ไข
 SynchronizationText.SyncPreparing	กำลังเตรียมการซิงค์สำหรับหนังสือเหล่านี้…

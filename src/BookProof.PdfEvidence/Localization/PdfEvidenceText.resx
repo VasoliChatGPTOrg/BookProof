@@ -196,6 +196,9 @@
   <data name="PdfNightColorsHelp" xml:space="preserve">
     <value>Night colors (display only; turn off to inspect original scan colors)</value>
   </data>
+  <data name="PdfPassageHelp" xml:space="preserve">
+    <value> The underlined lines hold the passage found in the books.</value>
+  </data>
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Original scan colors</value>
   </data>

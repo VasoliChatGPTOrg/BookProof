@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	چُنی تبدیلی لبھ گئی ·
 DocumentSurfacesText.ChangeNavigationDraftsRetained	سودھ دے کھرڑے سانبھے ہوئے نیں؛ لاگو تبدیلیاں لبھن توں پہلاں ایہناں نوں لاگو کرو یا سُٹ دیو
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: متن وچ کوئی دسدا اینکر نہیں
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ایس تبدیلی لئی صفحے دا کوئی اینکر نہیں لبھیا
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ایس تبدیلی دا صرف صفحہ پتا اے
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: چون سورس دی ایس رینج توں اگے وی جاندی اے
 DocumentSurfacesText.CopySelectedText	چُنیا متن کاپی کرو
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	دستاویز کسے ہور منظر وچ تبدیل ہوئی اے؛ سودھن توں پہلاں ایہ پیرا مُڑ کھولو۔
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	حوالے دی دستی مستطیل؛ پر�
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · PDF صفحہ ⁨{2}⁩ وچوں ⁨{1}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	PDF دی کوئی جھلک دستیاب نہیں۔
 PdfEvidenceText.PdfNightColorsHelp	رات دے رنگ (صرف وکھان لئی؛ سکین دے اصلی رنگ ویکھن لئی بند کرو)
+PdfEvidenceText.PdfPassageHelp	 تھلے لیک والیاں سطراں وچ کتاباں چوں لبھیا ٹوٹا اے۔
 PdfEvidenceText.PdfOriginalColors	سکین دے اصلی رنگ
 PdfEvidenceText.PdfLabelEvidenceHelp	 ٹُٹی لیک والی مستطیل اوہ تھاں دسدی اے جتھوں وکھایا گیا حوالے دا لیبل پڑھیا گیا۔
 PdfEvidenceText.PdfRegionHelp	حوالے دی دستی مستطیل۔ ایہ کسے تبدیلی نوں تصدیق شدہ نہیں کردی۔
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: سورس دے صفحے دا کوئی ن
 SynchronizationText.SyncNoOriginalAnchor	اصل: متن/صفحے دا کوئی صاف اینکر نہیں
 SynchronizationText.SyncNoRevisionAnchor	سودھ: متن/صفحے دا کوئی صاف اینکر نہیں
 SynchronizationText.SyncNowFromTheActiveSource	چالو سورس توں ہُنے سِنک کرو
+SynchronizationText.SyncPassageMarked	چُنے سورس سیدھ وچ آ گئے · PDF صفحے تے ٹوٹے تے نشان لگ گیا
 SynchronizationText.SyncPdfOriginalLabel	PDF + اصل
 SynchronizationText.SyncPdfRevisionLabel	PDF + سودھ
 SynchronizationText.SyncPreparing	ایہناں کتاباں لئی سِنک تیار ہو رہیا اے…

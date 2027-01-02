@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	選択した変更を表示しまし�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	改訂版の下書きは保持されています。確定済みの変更を表示する前に、適用または破棄してください
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}：表示可能なテキストのアンカーがありません
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF：この変更に対応するページアンカーが特定されていません
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF：この変更はページのみ判明しています
 DocumentSurfacesText.ChangeNavigationTruncated	{0}：選択範囲がこのソース範囲の先まで続いています
 DocumentSurfacesText.CopySelectedText	選択したテキストをコピー
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	文書が別のビューで変更されました。編集する前に、この段落を開き直してください。
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	手動の参照用の長方形です。校閲
 PdfEvidenceText.PdfInspectorStatus	{0} · PDFページ{1}／{2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDFのプレビューは利用できません。
 PdfEvidenceText.PdfNightColorsHelp	夜間カラー（表示のみ。スキャンの元の色を確認するにはオフにします）
+PdfEvidenceText.PdfPassageHelp	 下線付きの行は、書籍で見つかった箇所を示します。
 PdfEvidenceText.PdfOriginalColors	スキャンの元の色
 PdfEvidenceText.PdfLabelEvidenceHelp	 破線の長方形は、表示中の参照ラベルを読み取った位置を示します。
 PdfEvidenceText.PdfRegionHelp	手動の参照用の長方形です。変更を照合済みにするものではありません。
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF：ソースのページマーカーな�
 SynchronizationText.SyncNoOriginalAnchor	原本：一意のテキスト/ページアンカーなし
 SynchronizationText.SyncNoRevisionAnchor	改訂版：一意のテキスト/ページアンカーなし
 SynchronizationText.SyncNowFromTheActiveSource	アクティブなソースから今すぐ同期
+SynchronizationText.SyncPassageMarked	選択したソースの位置を合わせました · 該当箇所をPDFページに表示
 SynchronizationText.SyncPdfOriginalLabel	PDF + 原本
 SynchronizationText.SyncPdfRevisionLabel	PDF + 改訂版
 SynchronizationText.SyncPreparing	これらの書籍の同期を準備しています…

@@ -46,6 +46,8 @@ public sealed partial class StudioWindow
 
         public Task RenderPdfAsync() => Window.PdfPages.RenderLivePdfAsync();
 
+        public Task<bool> MarkPassageAsync( ScanPassage? passage, CancellationToken ct ) => Window.PdfPages.MarkPassageAsync( passage, ct );
+
         public string? Unavailable( DocumentLocation location ) => Window.SyncAdapter.Books.Unavailable( location );
 
         public void Position( DocumentLocation location, DocumentLocation? row, CancellationToken glides ) =>

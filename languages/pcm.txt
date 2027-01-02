@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	We don find di change wey you select �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	We don keep di Revision draft dem; Apply dem or throw dem away bifor you find change dem wey don apply
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: no text wey dey show fit hold am
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: we neva find page for dis change
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: na only di page we sabi for dis change
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: wetin you select dey go on pass dis source range
 DocumentSurfacesText.CopySelectedText	Copy text wey you select
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Di document don change for anoda view; open dis paragraph again bifor you edit am.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Reference rectangle wey you make by hand; no 
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF page {1} of {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	No PDF preview dey available.
 PdfEvidenceText.PdfNightColorsHelp	Night color (only for screen; off am if you wan check di original color of di scan)
+PdfEvidenceText.PdfPassageHelp	 Di lines wey get line under carry di passage wey dem find for di books.
 PdfEvidenceText.PdfOriginalColors	Original color of di scan
 PdfEvidenceText.PdfLabelEvidenceHelp	 Di rectangle wit broken line dey show wia we read di reference label wey dey show.
 PdfEvidenceText.PdfRegionHelp	Reference rectangle wey you make by hand. E no mark any change as verified.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: source page marker no dey
 SynchronizationText.SyncNoOriginalAnchor	Original: text/page anchor wey clear no dey
 SynchronizationText.SyncNoRevisionAnchor	Revision: text/page anchor wey clear no dey
 SynchronizationText.SyncNowFromTheActiveSource	Waka together now from di active source
+SynchronizationText.SyncPassageMarked	Source dem wey you select don align · passage don get mark for di PDF page
 SynchronizationText.SyncPdfOriginalLabel	PDF + Original
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revision
 SynchronizationText.SyncPreparing	We dey prepare dis book dem to waka together…

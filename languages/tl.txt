@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Nahanap ang napiling pagbabago · Naka
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Pinanatili ang mga draft ng rebisyon; ilapat o i-discard ang mga ito bago hanapin ang mga na-commit na pagbabago
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: walang nakikitang anchor sa teksto
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: walang natukoy na anchor ng pahina para sa pagbabagong ito
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: pahina lang ng pagbabagong ito ang alam
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: nagpapatuloy ang napili lampas sa range ng source na ito
 DocumentSurfacesText.CopySelectedText	Kopyahin ang napiling teksto
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Nagbago ang dokumento sa ibang view; buksan muli ang talatang ito bago mag-edit.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Manu-manong parihabang sanggunian; walang nai
 PdfEvidenceText.PdfInspectorStatus	{0} · pahina ng PDF {1} ng {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Walang available na preview ng PDF.
 PdfEvidenceText.PdfNightColorsHelp	Mga kulay na panggabi (sa display lang; i-off para makita ang orihinal na kulay ng scan)
+PdfEvidenceText.PdfPassageHelp	 Nasa mga linyang may salungguhit ang siping natagpuan sa mga aklat.
 PdfEvidenceText.PdfOriginalColors	Mga orihinal na kulay ng scan
 PdfEvidenceText.PdfLabelEvidenceHelp	 Minamarkahan ng parihabang putol-putol ang guhit kung saan nabasa ang ipinapakitang label ng sanggunian.
 PdfEvidenceText.PdfRegionHelp	Manu-manong parihabang sanggunian. Hindi nito minamarkahang na-verify ang anumang pagbabago.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: walang marker ng pahina ng source
 SynchronizationText.SyncNoOriginalAnchor	Orihinal: walang tiyak na anchor ng teksto/pahina
 SynchronizationText.SyncNoRevisionAnchor	Rebisyon: walang tiyak na anchor ng teksto/pahina
 SynchronizationText.SyncNowFromTheActiveSource	I-sync ngayon mula sa aktibong source
+SynchronizationText.SyncPassageMarked	Naihanay ang mga napiling source · minarkahan ang sipi sa pahina ng PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Orihinal
 SynchronizationText.SyncPdfRevisionLabel	PDF + Rebisyon
 SynchronizationText.SyncPreparing	Inihahanda ang pag-sync para sa mga aklat na ito…

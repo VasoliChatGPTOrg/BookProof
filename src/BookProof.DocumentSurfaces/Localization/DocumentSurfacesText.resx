@@ -384,6 +384,9 @@
   <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
     <value>PDF: no resolved page anchor for this change</value>
   </data>
+  <data name="ChangeNavigationPdfPageOnly" xml:space="preserve">
+    <value>PDF: only the page of this change is known</value>
+  </data>
   <data name="ChangeNavigationTruncated" xml:space="preserve">
     <value>{0}: selection continues beyond this source range</value>
   </data>

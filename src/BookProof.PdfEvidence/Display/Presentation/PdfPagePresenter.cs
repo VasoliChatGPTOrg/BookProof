@@ -223,6 +223,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host, INameScope name
             host.CancelChangeNavigation();
             ActivatePdfSource();
         }, RoutingStrategies.Tunnel, true );
+        pane.AddHandler( InputElement.TappedEvent, ( _, e ) => ChooseWord( e ), RoutingStrategies.Bubble, true );
         pane.GotFocus += ( _, _ ) =>
         {
             if ( host is { Rendering: false, Restoring.Suppressed: false, Synchronizing: false } )

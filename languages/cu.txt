@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Избьраноѥ измѣненіѥ 
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Прѣдъписи исправленаѥго съблюдени сѫтъ; съврьши или отъврьзи ѩ, прѣжде даже не ищеши съврьшенꙑихъ измѣненіи
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: нѣстъ видимꙑѩ котъвꙑ въ писаніи
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: нѣстъ извѣстьнꙑѩ страницѧ семоу измѣненію
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: сего измѣненіꙗ тъкъмо страница знаѥма ѥстъ
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: избьраноѥ идетъ дале сего прѣдѣла источьника
 DocumentSurfacesText.CopySelectedText	Прѣписати избьраноѥ писаніѥ
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Грамота измѣни сѧ въ иномь видѣ; отврьзи сь отъдѣлъ пакꙑ, прѣжде даже не правиши ѥго.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Рѫчьнꙑи четвороѫгъльни�
 PdfEvidenceText.PdfInspectorStatus	{0} · страница PDF {1} отъ {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Прѣдъзьрѣніѥ PDF недостѫпьно.
 PdfEvidenceText.PdfNightColorsHelp	Нощьнии шари (тъкъмо видъ; оустави ѩ, да видиши прьвꙑѩ шарꙑ сънимъка)
+PdfEvidenceText.PdfPassageHelp	 Строкꙑ подъчрьтанꙑѩ съдрьжѧтъ мѣсто обрѣтеное въ кънигахъ.
 PdfEvidenceText.PdfOriginalColors	Прьвии шари сънимъка
 PdfEvidenceText.PdfLabelEvidenceHelp	 Прѣтръжена ограда показаѥтъ, къде чьтено бꙑстъ назнаменаніѥ се.
 PdfEvidenceText.PdfRegionHelp	Рѫчьнꙑи четвороѫгъльникъ оуказаніꙗ. Симь ни ѥдино измѣненіѥ не оутврьждаѥтъ сѧ.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: нѣстъ знамене страни�
 SynchronizationText.SyncNoOriginalAnchor	Прьвообразъ: нѣстъ ѥдиносъмꙑсльнꙑѩ котъвꙑ писаніꙗ или страницѧ
 SynchronizationText.SyncNoRevisionAnchor	Исправленоѥ: нѣстъ ѥдиносъмꙑсльнꙑѩ котъвꙑ писаніꙗ или страницѧ
 SynchronizationText.SyncNowFromTheActiveSource	Оуравьнити нꙑнѣ по дѣиствоуѭщюѥмоу источьникоу
+SynchronizationText.SyncPassageMarked	Избьрании источьници оуравьнени · мѣсто назнаменано на страници PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Прьвообразъ
 SynchronizationText.SyncPdfRevisionLabel	PDF + Исправленоѥ
 SynchronizationText.SyncPreparing	Готовитъ сѧ съвъкоупьнꙑи ходъ сихъ кънигъ…

@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	தேர்ந்தெடுத்�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	திருத்திய பதிப்பின் வரைவுகள் தக்கவைக்கப்பட்டன; உறுதிசெய்த மாற்றங்களின் இடத்தைக் கண்டறியும் முன் செயல்படுத்தவும் அல்லது கைவிடவும்
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: தெரியும் உரை நங்கூரம் இல்லை
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: இந்த மாற்றத்திற்குக் கண்டறியப்பட்ட பக்க நங்கூரம் இல்லை
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: இந்த மாற்றத்தின் பக்கம் மட்டுமே தெரியும்
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: தேர்வு இந்த மூல வரம்புக்கு அப்பாலும் தொடர்கிறது
 DocumentSurfacesText.CopySelectedText	தேர்ந்தெடுத்த உரையை நகலெடு
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	ஆவணம் வேறொரு காட்சியில் மாறியது; திருத்தும் முன் இந்தப் பத்தியை மீண்டும் திறக்கவும்.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	கைமுறைச் சுட்டு�
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF பக்கம் {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF முன்னோட்டம் கிடைக்கவில்லை.
 PdfEvidenceText.PdfNightColorsHelp	இரவு நிறங்கள் (காட்சிக்கு மட்டும்; ஸ்கேனின் அசல் நிறங்களைப் பார்க்க முடக்கவும்)
+PdfEvidenceText.PdfPassageHelp	 அடிக்கோடிட்ட வரிகளில் புத்தகங்களில் கண்டறிந்த உரைப்பகுதி உள்ளது.
 PdfEvidenceText.PdfOriginalColors	ஸ்கேனின் அசல் நிறங்கள்
 PdfEvidenceText.PdfLabelEvidenceHelp	 காட்டப்படும் சுட்டுகை லேபிள் படிக்கப்பட்ட இடத்தைக் கோடிட்ட செவ்வகம் குறிக்கிறது.
 PdfEvidenceText.PdfRegionHelp	கைமுறைச் சுட்டுகைச் செவ்வகம். இது எந்த மாற்றத்தையும் சரிபார்த்ததாகக் குறிக்காது.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: மூலப் பக்கக் க�
 SynchronizationText.SyncNoOriginalAnchor	அசல்: ஐயத்துக்கிடமில்லாத உரை/பக்க நங்கூரம் இல்லை
 SynchronizationText.SyncNoRevisionAnchor	திருத்திய பதிப்பு: ஐயத்துக்கிடமில்லாத உரை/பக்க நங்கூரம் இல்லை
 SynchronizationText.SyncNowFromTheActiveSource	செயலிலுள்ள மூலத்திலிருந்து இப்போது ஒத்திசை
+SynchronizationText.SyncPassageMarked	தேர்ந்தெடுத்த மூலங்கள் சீரமைக்கப்பட்டன · PDF பக்கத்தில் உரைப்பகுதி குறிக்கப்பட்டது
 SynchronizationText.SyncPdfOriginalLabel	PDF + அசல்
 SynchronizationText.SyncPdfRevisionLabel	PDF + திருத்திய பதிப்பு
 SynchronizationText.SyncPreparing	இந்த நூல்களுக்கு ஒத்திசைவு தயாராகிறது…

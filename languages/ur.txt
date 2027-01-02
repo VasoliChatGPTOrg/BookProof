@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	منتخب تبدیلی مل گئی ·
 DocumentSurfacesText.ChangeNavigationDraftsRetained	نظرثانی شدہ متن کے مسودے برقرار ہیں؛ لاگو شدہ تبدیلیاں ڈھونڈنے سے پہلے انہیں لاگو یا ترک کریں
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: نظر آنے والے متن میں کوئی اینکر نہیں
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: اس تبدیلی کے لیے صفحے کا کوئی طے شدہ اینکر نہیں
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: اس تبدیلی کا صرف صفحہ معلوم ہے
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: انتخاب سورس کی اس رینج سے آگے جاری ہے
 DocumentSurfacesText.CopySelectedText	منتخب متن کاپی کریں
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	دستاویز دوسرے منظر میں بدل گئی؛ ترمیم سے پہلے یہ پیراگراف دوبارہ کھولیں۔
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	حوالے کا دستی مستطیل؛ جا�
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · PDF صفحہ ⁨{2}⁩ میں سے ⁨{1}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	PDF کا پیش منظر دستیاب نہیں۔
 PdfEvidenceText.PdfNightColorsHelp	رات کے رنگ (صرف نمائش؛ اسکین کے اصل رنگ دیکھنے کے لیے بند کریں)
+PdfEvidenceText.PdfPassageHelp	 خط کشیدہ سطروں میں کتابوں میں ملنے والی عبارت ہے۔
 PdfEvidenceText.PdfOriginalColors	اسکین کے اصل رنگ
 PdfEvidenceText.PdfLabelEvidenceHelp	 ٹوٹی لکیروں والا مستطیل وہ جگہ دکھاتا ہے جہاں سے یہ حوالہ لیبل پڑھا گیا۔
 PdfEvidenceText.PdfRegionHelp	حوالے کا دستی مستطیل۔ اس سے کوئی تبدیلی تصدیق شدہ نہیں ہوتی۔
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: سورس صفحے کا نشان نہی�
 SynchronizationText.SyncNoOriginalAnchor	اصل: متن/صفحے کا کوئی غیر مبہم اینکر نہیں
 SynchronizationText.SyncNoRevisionAnchor	نظرثانی شدہ: متن/صفحے کا کوئی غیر مبہم اینکر نہیں
 SynchronizationText.SyncNowFromTheActiveSource	فعال سورس سے ابھی ہم آہنگ کریں
+SynchronizationText.SyncPassageMarked	منتخب سورس سیدھ میں آ گئے · PDF صفحے پر عبارت نشان زد ہے
 SynchronizationText.SyncPdfOriginalLabel	PDF + اصل
 SynchronizationText.SyncPdfRevisionLabel	PDF + نظرثانی شدہ
 SynchronizationText.SyncPreparing	ان کتابوں کے لیے ہم آہنگی تیار ہو رہی ہے…

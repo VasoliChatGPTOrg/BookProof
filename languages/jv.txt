@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Owahan sing dipilih ditemokake · grup
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Draf revisi dijaga; Trapake/buwang sadurunge nemokake owahan sing wis ditetepake
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ora ana jangkar teks sing katon
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ora ana jangkar kaca sing ketemu kanggo owahan iki
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: mung kaca saka owahan iki sing dingerteni
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: pilihan terus ngluwihi rentang sumber iki
 DocumentSurfacesText.CopySelectedText	Salin teks sing dipilih
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Dokumen owah ing tampilan liya; bukak maneh paragraf iki sadurunge ngedit.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Kothak referensi manual; ora ana verifikasi t
 PdfEvidenceText.PdfInspectorStatus	{0} · kaca PDF {1} saka {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Pratinjau PDF ora kasedhiya.
 PdfEvidenceText.PdfNightColorsHelp	Werna wengi (mung tampilan; pateni kanggo mriksa werna pindaian asli)
+PdfEvidenceText.PdfPassageHelp	 Baris sing digarisi ngisore ngemot bagean teks sing ditemokake ing buku.
 PdfEvidenceText.PdfOriginalColors	Werna pindaian asli
 PdfEvidenceText.PdfLabelEvidenceHelp	 Kothak garis pedhot nandhani panggonan asale label referensi sing ditampilake.
 PdfEvidenceText.PdfRegionHelp	Kothak referensi manual. Iki ora nandhani owahan apa wae minangka wis diverifikasi.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ora ana tetenger kaca sumber
 SynchronizationText.SyncNoOriginalAnchor	Asli: ora ana jangkar teks/kaca sing cetha
 SynchronizationText.SyncNoRevisionAnchor	Revisi: ora ana jangkar teks/kaca sing cetha
 SynchronizationText.SyncNowFromTheActiveSource	Sinkronake saiki saka sumber aktif
+SynchronizationText.SyncPassageMarked	Sumber sing dipilih wis dilarasake · bagean teks ditandhani ing kaca PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Asli
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revisi
 SynchronizationText.SyncPreparing	Nyiapake sinkronisasi kanggo buku iki…

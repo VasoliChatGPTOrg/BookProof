@@ -38,6 +38,20 @@ public sealed partial class SynchronizationChecks
         Assert.True( studio.SearchCommandsFor( "reference rectangle" ).Single( match => match.Id == "pdf-reference-region" ).DisabledReason == PdfEvidenceText.PdfRegionNeedsSinglePage,
             "Reference rectangles were offered without the single page they are drawn on" );
 
+        // #740: the window's own move is no page change by the reader, and the reader who comes back to the place where it ended is one.
+        var placed = scroll.Offset;
+        foreach ( var ( offset, page ) in new[]
+        {
+            ( new( 0, 0 ), 1 ), ( placed, 2 )
+        } )
+        {
+            WheelOver( studio, scroll );
+            scroll.Offset = offset;
+            Dispatcher.UIThread.RunJobs();
+            Pump( studio.WhenIdleAsync() );
+            Assert.Equal( page, studio.Session.Project.PdfPage );
+        }
+
         Execute( studio, "pdf-continuous" );
         studio.UpdateLayout();
         Assert.True( !studio.State.PdfView.Continuous && studio.Session.Project.PdfPage == 2

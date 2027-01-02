@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Vybraná změna nalezena · Uzamčená
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Koncepty revize zachovány; před vyhledáním použitých změn je použijte nebo zahoďte
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: žádná viditelná textová kotva
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: pro tuto změnu není určena kotva stránky
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: u této změny je známa jen stránka
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: výběr pokračuje za tímto rozsahem zdroje
 DocumentSurfacesText.CopySelectedText	Kopírovat vybraný text
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Dokument byl změněn v jiném zobrazení; před úpravami otevřete tento odstavec znovu.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Ruční referenční obdélník; ověření n
 PdfEvidenceText.PdfInspectorStatus	{0} · stránka PDF {1} z {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Náhled PDF není dostupný.
 PdfEvidenceText.PdfNightColorsHelp	Noční barvy (jen zobrazení; chcete-li vidět původní barvy skenu, vypněte je)
+PdfEvidenceText.PdfPassageHelp	 Podtržené řádky obsahují místo nalezené v knihách.
 PdfEvidenceText.PdfOriginalColors	Původní barvy skenu
 PdfEvidenceText.PdfLabelEvidenceHelp	 Čárkovaný obdélník označuje místo, kde bylo zobrazené označení přečteno.
 PdfEvidenceText.PdfRegionHelp	Ruční referenční obdélník. Žádnou změnu neoznačuje za ověřenou.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ve zdroji není značka stránky
 SynchronizationText.SyncNoOriginalAnchor	Originál: žádná jednoznačná kotva textu/stránky
 SynchronizationText.SyncNoRevisionAnchor	Revize: žádná jednoznačná kotva textu/stránky
 SynchronizationText.SyncNowFromTheActiveSource	Synchronizovat podle aktivního zdroje
+SynchronizationText.SyncPassageMarked	Vybrané zdroje zarovnány · místo označeno na stránce PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Originál
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revize
 SynchronizationText.SyncPreparing	Připravuje se synchronizace těchto knih…

@@ -277,6 +277,39 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         Assert.True( pair.Targets.Count == 0 && pair.Messages is [ SyncNotice.NoRevisionAnchor ] );
     }
 
+    // #740: "Select a matched passage in each direction and check source page and highlighted region. For missing coordinates show page-level
+    // fallback." A word of the scan leads before its page does, a caret marks its passage, and a reader who scrolls leaves the marks alone.
+    [ Fact( DisplayName = "A plan from a word of the scan or from a caret marks the passage there, and says when only the page is known" ) ]
+    public async Task PlansPassageOnScan()
+    {
+        const string first = "The first passage speaks of judgement and of taste alone.", second = "The second passage speaks of knowledge and of reason alone.";
+        var input = NavigationInput.Capture( await ChapterBook( ( "one.xhtml", $"<p>{first}</p><p id='second'>{second}</p>" ) ), [] );
+        using NavigationMap map = new( input, input, new( [ first + "\r\n" + second ] ) );
+        var word = first.Length + 2 + second.IndexOf( "knowledge", StringComparison.Ordinal );
+        var fromScan = SyncPlanner.Plan( map, SyncPanes.Pdf, SyncPanes.All, null, null, 1, new(), 1, word );
+        Assert.Equal( [ BookSide.Original, BookSide.Revision ], fromScan.Targets.Select( target => target.Location.Side ) );
+        Assert.All( fromScan.Targets, target => Assert.Equal( ( "second", word - first.Length - 2 ), ( target.Location.ElementId, target.Location.TextOffset ) ) );
+        DocumentLocation caret = new( BookSide.Revision, "one.xhtml", "second", 4 );
+        var fromCaret = SyncPlanner.Plan( map, SyncPanes.Revision, SyncPanes.All, caret, null, 1, new(), 1 );
+        Assert.All( [ fromScan, fromCaret ], plan => Assert.Equal( [ new( first.Length + 2, second ) ], Assert.IsType<ScanPassage>( plan.Passage ).Lines ) );
+        var fromReading = SyncPlanner.Plan( map, SyncPanes.Revision, SyncPanes.All, caret, new( caret ), 1, new(), 1 );
+        Assert.Null( fromReading.Passage );
+        Assert.Null( SyncPlanner.Plan( map, SyncPanes.Pdf, SyncPanes.All, null, null, 1, new(), 1 ).Passage );
+
+        FollowerView view = new()
+        {
+            KnowsPlace = true
+        };
+        view.Book.SetResult();
+        view.Scan.SetResult();
+        Assert.Equal( SynchronizationText.SyncPassageMarked, await fromScan.ApplyAsync( view, null, CancellationToken.None ) );
+        Assert.Equal( SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors, await fromReading.ApplyAsync( view, new( caret ), CancellationToken.None ) );
+        view.KnowsPlace = false;
+        Assert.Equal( SynchronizationText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors, await fromCaret.ApplyAsync( view, null, CancellationToken.None ) );
+        await new SyncPlan( [], 2, [] ).ApplyAsync( view, null, CancellationToken.None );
+        Assert.Equal( [ fromScan.Passage, fromCaret.Passage, null ], view.Marks );
+    }
+
     private sealed class FollowerView( bool replaceOnMove = false ) : ISyncFollowers
     {
         public EditingSession Session { get; set; } = new();
@@ -306,6 +339,16 @@ public sealed class SynchronizationSuite : BookFixtureSuite
             Moves.Add( ( page, smooth ) );
             return Scan.Task;
         }
+
+        /// <summary>The passages the plan asked to mark, null for the removal of the marks, and whether the scan knows their place.</summary>
+        internal List<ScanPassage?> Marks { get; } = [];
+        internal bool KnowsPlace { get; set; }
+
+        public Task<bool> MarkPassageAsync( ScanPassage? passage, CancellationToken ct )
+        {
+            Marks.Add( passage );
+            return Task.FromResult( KnowsPlace && passage is not null );
+        }
     }
 
     private sealed class WaitingView : ISyncHost
@@ -319,6 +362,8 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         public SyncPanes Visible => SyncPanes.Books;
 
         public int PageCount => 0;
+
+        public int? ShownPdfText => null;
 
         public int Interval => Timeout.Infinite;
 

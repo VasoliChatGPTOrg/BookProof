@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	搵到揀選咗嘅改動 · 鎖定群�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	修訂版草稿留低咗；要先套用／捨棄草稿，先可以搵已提交嘅改動
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}：冇睇得到嘅文字錨點
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF：搵唔到呢項改動對應嘅頁面錨點
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF：呢項改動只知道喺邊頁
 DocumentSurfacesText.ChangeNavigationTruncated	{0}：選取範圍超出咗呢段原始碼
 DocumentSurfacesText.CopySelectedText	複製揀選咗嘅文字
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	文件喺另一個檢視改過；編輯之前請重新開啟呢個段落。
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	人手設定嘅參照矩形；冇記錄審閱
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF 第 {1} 頁，共 {2} 頁 · {3}
 PdfEvidenceText.PdfInspectorUnavailable	冇 PDF 預覽。
 PdfEvidenceText.PdfNightColorsHelp	夜間顏色（淨係影響顯示；熄咗佢先睇到掃描圖原本顏色）
+PdfEvidenceText.PdfPassageHelp	 有底線嘅行就係喺書入面搵到嘅嗰段。
 PdfEvidenceText.PdfOriginalColors	掃描圖原本顏色
 PdfEvidenceText.PdfLabelEvidenceHelp	 虛線矩形標出顯示緊嘅參照標示喺邊度讀到。
 PdfEvidenceText.PdfRegionHelp	人手設定嘅參照矩形。咁做唔會將任何改動標做已核實。
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF：冇來源頁碼標記
 SynchronizationText.SyncNoOriginalAnchor	原版：冇明確嘅文字／頁面錨點
 SynchronizationText.SyncNoRevisionAnchor	修訂版：冇明確嘅文字／頁面錨點
 SynchronizationText.SyncNowFromTheActiveSource	跟使用緊嘅來源即刻同步
+SynchronizationText.SyncPassageMarked	對齊咗揀選咗嘅來源 · 呢段已喺 PDF 頁面標示
 SynchronizationText.SyncPdfOriginalLabel	PDF + 原版
 SynchronizationText.SyncPdfRevisionLabel	PDF + 修訂版
 SynchronizationText.SyncPreparing	準備緊同步呢啲書…

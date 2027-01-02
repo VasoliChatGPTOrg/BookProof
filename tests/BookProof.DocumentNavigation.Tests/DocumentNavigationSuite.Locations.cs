@@ -94,6 +94,47 @@ public sealed partial class DocumentNavigationSuite
         int Offset( int sentence ) => projection.Text.IndexOf( $"Sentence {sentence} ", StringComparison.Ordinal );
     }
 
+    // #740: "check source page and highlighted region ... Test damaged scans, empty results, unavailable sources and equal texts". The scan
+    // repeats a passage, breaks a word between two lines, misreads a word, and lacks the last passage.
+    [ Fact( DisplayName = "A passage has its own lines on the scan among equal ones, a word of the scan its place in the book, and a passage that the scan lacks has none" ) ]
+    public async Task FindsPassagesOnScan()
+    {
+        const string equal = "The same words of judgement stand here twice.";
+        string[] passages = [ equal, "Between them reasons the knowledge of taste.", equal, "The engraver adds the one thing nobody else has printed." ];
+        var book = await Html( string.Concat( passages.Select( ( text, index ) => $"<p id='p{index}'>{text}</p>" ) ), name: "a.html" );
+        const string page = "Running head\r\n" + equal + "\r\nBetween them reasons the know\u00AD\r\nledge of tas7e.\r\n" + equal + "\r\n2";
+        var input = NavigationInput.Capture( book, [] );
+        using NavigationMap map = new( input, input, new( [ "", page ] ) );
+        var last = page.LastIndexOf( equal, StringComparison.Ordinal );
+        Assert.Equal( [ new( 14, equal ) ], Lines( 0 ) );
+        Assert.Equal( [ "Between them reasons the know\u00AD", "ledge of tas7e." ], Lines( 1 )?.Select( line => line.Text ) );
+        // Its full stop is matched to the one that ends the book.
+        Assert.Equal( [ new( last, equal[ .. ^ 1 ] ) ], Lines( 2 ) );
+        Assert.Null( Lines( 3 ) );
+        Assert.True( map.ScanPassageAt( At( 0 ), 1 ) is null && map.FromPdfText( 1, 0, BookSide.Original ) is null );
+
+        // The second half of a broken word is that word, a misread one leads to its neighbour, and the head of the page to its first word.
+        var broken = page.IndexOf( "ledge", StringComparison.Ordinal );
+        ( int Place, string Passage, int Offset, bool Approximate )[] places = [ ( last + 4, "p2", 4, false ),
+            ( broken, "p1", 25, false ),
+            ( broken + 10, "p1", 35, true ),
+            ( 0, "p0", 0, true ) ];
+        foreach ( var ( place, passage, offset, approximate ) in places )
+        {
+            Assert.Equal( ( passage, offset, approximate ),
+                map.FromPdfText( 2, place, BookSide.Revision ) is { } found ? ( found.Location.ElementId, found.Location.TextOffset, found.Approximate ) : default );
+        }
+
+        // The misread word has no place of its own, and its passage has one.
+        var taste = map.ProjectionText( BookSide.Original )!.IndexOf( "taste", StringComparison.Ordinal );
+        Assert.Equal( 2, map.ScanPassageAt( BookSide.Original, taste, 5, 2 )?.Lines.Length );
+        return;
+
+        static DocumentLocation At( int index ) => new( BookSide.Original, "a.html", $"p{index}", 2 );
+
+        ImmutableArray<ScanLine>? Lines( int index ) => map.ScanPassageAt( At( index ), 2 )?.Lines;
+    }
+
     // #684 and #667 transfer the original CoreSuite.NavigationAndValidation scenario to its package.
     [ Fact( DisplayName = "Navigation aligns matched tokens across different wrapping inline markup and resource splits" ) ]
     public async Task AlignsWrappedTokens()

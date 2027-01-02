@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	השינוי הנבחר אותר · ב
 DocumentSurfacesText.ChangeNavigationDraftsRetained	טיוטות הנוסח המתוקן נשמרו; יש להחיל או למחוק אותן לפני איתור שינויים שהוחלו
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: אין עוגן טקסט גלוי
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: לא נמצא עוגן עמוד לשינוי זה
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: רק העמוד של שינוי זה ידוע
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: הבחירה נמשכת מעבר לטווח זה בקוד המקור
 DocumentSurfacesText.CopySelectedText	העתקת הטקסט שנבחר
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	המסמך השתנה בתצוגה אחרת; יש לפתוח שוב פסקה זו לפני עריכתה.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	מלבן הפניה ידני; לא נרשם �
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · עמוד PDF ⁨{1}⁩ מתוך ⁨{2}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	אין תצוגה מקדימה זמינה של PDF.
 PdfEvidenceText.PdfNightColorsHelp	צבעי לילה (בתצוגה בלבד; יש לכבות כדי לבדוק את צבעי הסריקה המקוריים)
+PdfEvidenceText.PdfPassageHelp	 השורות המסומנות בקו תחתון מכילות את הקטע שנמצא בספרים.
 PdfEvidenceText.PdfOriginalColors	צבעי הסריקה המקוריים
 PdfEvidenceText.PdfLabelEvidenceHelp	 המלבן המקווקו מציין היכן נקראה תווית ההפניה המוצגת.
 PdfEvidenceText.PdfRegionHelp	מלבן הפניה ידני. הוא אינו מסמן אף שינוי כמאומת.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: אין סמן עמוד במקור
 SynchronizationText.SyncNoOriginalAnchor	נוסח מקורי: אין עוגן חד-משמעי של טקסט או עמוד
 SynchronizationText.SyncNoRevisionAnchor	נוסח מתוקן: אין עוגן חד-משמעי של טקסט או עמוד
 SynchronizationText.SyncNowFromTheActiveSource	סנכרון עכשיו לפי המקור הפעיל
+SynchronizationText.SyncPassageMarked	המקורות שנבחרו יושרו · הקטע סומן בעמוד ה-PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + נוסח מקורי
 SynchronizationText.SyncPdfRevisionLabel	PDF + נוסח מתוקן
 SynchronizationText.SyncPreparing	הכנת הסנכרון לספרים האלה…

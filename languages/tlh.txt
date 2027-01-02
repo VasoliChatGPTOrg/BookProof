@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	choH wIvlu'pu'bogh Daq tu'lu'pu' · gh
 DocumentSurfacesText.ChangeNavigationDraftsRetained	paq chu' ghItlhHommey lupollu'pu'; choHmey lulo'lu'pu'bogh Danejpa', ghItlhHommey tIlo' pagh tIwoD
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: mu'mey Daq pong 'anglu'bogh tu'be'lu'
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: choHvamvaD tenwal Daq tu'be'lu'pu'
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: choHvam tenwal neH Sovlu'
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: Hal chuqvam HurDaq taH wIv
 DocumentSurfacesText.CopySelectedText	mu'mey luwIvlu'pu'bogh velqa' yItlhap
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	latlh jIHDaq ghItlh choHlu'pu'; DachoHpa', mu'tlhegh meSvam yIpoSmoHqa'.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	lo'wI' chovmeH meyrI'; 'olta'ghach qonbe'lu'p
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF tenwal {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF mIllogh tu'be'lu'.
 PdfEvidenceText.PdfNightColorsHelp	ram rItlhmey (jIHDaq neH; mung rItlhmey DanuDmeH yImev)
+PdfEvidenceText.PdfPassageHelp	 paqmeyDaq 'ay' tu'lu'pu'bogh ngaS bIngDaq tlhegh ghajbogh mu'tlheghmey.
 PdfEvidenceText.PdfOriginalColors	mung mIllogh rItlhmey
 PdfEvidenceText.PdfLabelEvidenceHelp	 Daq 'ang tlheghHommey ghajbogh meyrI'; pa' per 'anglu'bogh laDlu'pu'.
 PdfEvidenceText.PdfRegionHelp	lo'wI' chovmeH meyrI'. choH 'ollu'pu' 'e' maqbe'.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: Hal tenwal Degh tu'lu'be'
 SynchronizationText.SyncNoOriginalAnchor	mung paq: mu'mey tenwal ghap Daq pong mob tu'lu'be'
 SynchronizationText.SyncNoRevisionAnchor	paq chu': mu'mey tenwal ghap Daq pong mob tu'lu'be'
 SynchronizationText.SyncNowFromTheActiveSource	DaH Hal DapabtaHvIS yItay'moH
+SynchronizationText.SyncPassageMarked	Halmey luwIvlu'pu'bogh lutay'moHlu'pu' · PDF tenwalDaq 'ay' ghunlu'pu'
 SynchronizationText.SyncPdfOriginalLabel	PDF + mung paq
 SynchronizationText.SyncPdfRevisionLabel	PDF + paq chu'
 SynchronizationText.SyncPreparing	paqmeyvamvaD tay'taHghach chenmoHtaH BookProof…

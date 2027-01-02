@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	ⲁⲩϭⲓⲛⲉ ⲙⲡϣⲓⲃⲉ �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	ⲛⲉⲥⲭⲉⲇⲓⲟⲛ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ϭⲉⲉⲧ; “ⲧⲁϫⲣⲟ” ⲏ “ⲛⲟⲩϫⲉ ⲉⲃⲟⲗ” ⲉⲙⲡⲁⲧⲕϣⲓⲛⲉ ⲛⲥⲁ ⲛϣⲓⲃⲉ ⲉⲧⲧⲁϫⲣⲏⲩ
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ⲙⲛ ϩⲁⲩϭⲁⲗ ⲛⲥϩⲁⲓ ⲉϥⲟⲩⲟⲛϩ
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ⲙⲡⲟⲩϭⲓⲛⲉ ⲛϩⲁⲩϭⲁⲗ ⲛⲥⲉⲗⲓⲥ ⲙⲡⲉⲓϣⲓⲃⲉ
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ⲧⲥⲉⲗⲓⲥ ⲙⲙⲁⲧⲉ ⲙⲡⲉⲓϣⲓⲃⲉ ⲧⲉⲧⲟⲩⲥⲟⲟⲩⲛ ⲙⲙⲟⲥ
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ⲡⲉⲧⲥⲟⲧⲡ ⲙⲏⲛ ⲉⲃⲟⲗ ⲙⲛⲛⲥⲁ ⲧⲉⲓⲧⲟⲓ ⲛⲧⲡⲏⲅⲏ
 DocumentSurfacesText.CopySelectedText	ϫⲓⲉⲓⲛⲉ ⲙⲡⲉⲥϩⲁⲓ ⲉⲧⲥⲟⲧⲡ
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	ⲁ ⲡⲉⲅⲅⲣⲁⲫⲟⲛ ϣⲓⲃⲉ ϩⲛ ⲕⲉϭⲓⲛⲛⲁⲩ; ⲟⲩⲱⲛ ⲛⲧⲉⲓⲡⲁⲣⲁⲅⲣⲁⲫⲟⲥ ⲛⲕⲉⲥⲟⲡ ⲉⲙⲡⲁⲧⲕⲥⲙⲓⲛⲉ ⲙⲙⲟⲥ.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	ⲧⲉⲧⲣⲁⲅⲱⲛⲟⲛ ⲛⲁⲛⲁ�
 PdfEvidenceText.PdfInspectorStatus	{0} · ⲥⲉⲗⲓⲥ ⲛ-PDF {1} ⲛⲧⲉ {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	ⲙⲛ ϣⲣⲡⲛⲁⲩ ⲙⲡ-PDF.
 PdfEvidenceText.PdfNightColorsHelp	ⲁⲩⲁⲛ ⲛⲧⲉⲩϣⲏ (ⲉⲛⲁⲩ ⲙⲙⲁⲧⲉ; ⲟⲩⲱⲥϥ ⲙⲙⲟⲟⲩ ⲉⲛⲁⲩ ⲉⲛⲁⲩⲁⲛ ⲙⲙⲉ ⲛⲑⲓⲕⲱⲛ)
+PdfEvidenceText.PdfPassageHelp	 ⲛⲥⲧⲓⲭⲟⲥ ⲉⲧⲉⲣⲉ ⲟⲩϣⲱⲗϩ ϩⲁⲣⲟⲟⲩ ⲥⲉⲁⲙⲁϩⲧⲉ ⲙⲡⲙⲁ ⲉⲛⲧⲁⲩϩⲉ ⲉⲣⲟϥ ϩⲛ ⲛϫⲱⲱⲙⲉ.
 PdfEvidenceText.PdfOriginalColors	ⲁⲩⲁⲛ ⲙⲙⲉ ⲛⲑⲓⲕⲱⲛ
 PdfEvidenceText.PdfLabelEvidenceHelp	 ⲡⲧⲉⲧⲣⲁⲅⲱⲛⲟⲛ ⲉⲧϣⲟⲗϩ ⲟⲩⲱⲛϩ ⲙⲡⲙⲁ ⲉⲛⲧⲁⲩⲱϣ ⲙⲡⲡⲓⲧⲧⲁⲕⲓⲟⲛ ⲛⲁⲛⲁⲫⲟⲣⲁ ⲛϩⲏⲧϥ.
 PdfEvidenceText.PdfRegionHelp	ⲧⲉⲧⲣⲁⲅⲱⲛⲟⲛ ⲛⲁⲛⲁⲫⲟⲣⲁ ⲛϭⲓϫ. ⲡⲁⲓ ⲛϥϫⲱ ⲁⲛ ϫⲉ ⲁⲩⲙⲟⲩϣⲧ ⲛⲟⲩϣⲓⲃⲉ.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ⲙⲛ ⲙⲁⲉⲓⲛ ⲛⲥⲉⲗⲓ�
 SynchronizationText.SyncNoOriginalAnchor	ⲡⲣⲱⲧⲟⲧⲩⲡⲟⲛ: ⲙⲛ ϩⲁⲩϭⲁⲗ ⲉϥⲟⲣϫ ⲛⲥϩⲁⲓ ⲏ ⲛⲥⲉⲗⲓⲥ
 SynchronizationText.SyncNoRevisionAnchor	ⲇⲓⲟⲣⲑⲱⲥⲓⲥ: ⲙⲛ ϩⲁⲩϭⲁⲗ ⲉϥⲟⲣϫ ⲛⲥϩⲁⲓ ⲏ ⲛⲥⲉⲗⲓⲥ
 SynchronizationText.SyncNowFromTheActiveSource	ϣⲱϣ ⲧⲉⲛⲟⲩ ⲕⲁⲧⲁ ⲧⲡⲏⲅⲏ ⲉⲧⲣϩⲱⲃ
+SynchronizationText.SyncPassageMarked	ⲙⲡⲏⲅⲏ ⲉⲧⲥⲟⲧⲡ ϣⲏϣ · ⲡⲙⲁ ⲥⲏϩ ϩⲓ ⲧⲥⲉⲗⲓⲥ ⲙⲡ-PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + ⲡⲣⲱⲧⲟⲧⲩⲡⲟⲛ
 SynchronizationText.SyncPdfRevisionLabel	PDF + ⲇⲓⲟⲣⲑⲱⲥⲓⲥ
 SynchronizationText.SyncPreparing	ⲥⲉⲥⲟⲃⲧⲉ ⲛⲧϭⲓⲛⲙⲟⲟϣⲉ ϩⲓⲟⲩⲥⲟⲡ ⲛⲛⲉⲓϫⲱⲱⲙⲉ…

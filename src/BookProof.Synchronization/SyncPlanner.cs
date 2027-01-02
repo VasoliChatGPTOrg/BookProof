@@ -19,11 +19,13 @@ public static class SyncPlanner
 
     /// <summary>
     /// Plans a synchronization from a book <paramref name="location"/>, or from the shown PDF page when the PDF leads. A reader who scrolls
-    /// gives the <paramref name="reading"/> place of the viewport; a caret has none.
+    /// gives the <paramref name="reading"/> place of the viewport; a caret has none. A word that the reader chose on the scan is given by its
+    /// place in the text of the shown page, <paramref name="shownPdfText"/>, and leads the books before the page does (#740).
     /// </summary>
     public static SyncPlan Plan( NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location, ReadingPosition? reading, int shownPdfPage, PageMapping mapping,
-        int pdfPageCount )
+        int pdfPageCount, int? shownPdfText = null )
     {
+        ScanPassage? passage = null;
         var targets = new List<NavigationTarget>();
         var messages = new List<SyncNotice>();
         var pdfMarker = leader == SyncPanes.Pdf && map.PrintedPagesOn( shownPdfPage, mapping ) is [ var markerOnScan ] ? markerOnScan : null;
@@ -32,9 +34,11 @@ public static class SyncPlanner
             var pane = PaneFor( side );
             if ( pane == leader || !group.HasFlag( pane ) )
                 continue;
-            var target = leader == SyncPanes.Pdf
+            var chosen = leader == SyncPanes.Pdf && shownPdfText is { } place ? map.FromPdfText( shownPdfPage, place, side ) : null;
+            passage ??= chosen is null ? null : map.ScanPassageAt( chosen.Location, shownPdfPage );
+            var target = chosen ?? ( leader == SyncPanes.Pdf
                 ? ( pdfMarker is null ? null : map.FromPrintedPage( pdfMarker, side ) ) ?? map.FromPdfPage( shownPdfPage, side )
-                : reading is not null ? map.MapReading( reading, side ) : map.Map( location!, side );
+                : reading is not null ? map.MapReading( reading, side ) : map.Map( location!, side ) );
             if ( target is null )
             {
                 messages.Add( side == BookSide.Original ? SyncNotice.NoOriginalAnchor : SyncNotice.NoRevisionAnchor );
@@ -46,7 +50,10 @@ public static class SyncPlanner
         }
 
         var pdfPage = leader != SyncPanes.Pdf && group.HasFlag( SyncPanes.Pdf ) ? PdfPageFor( map, location!, mapping, pdfPageCount, messages ) : null;
-        return new( targets, pdfPage, messages );
+        return new( targets, pdfPage, messages )
+        {
+            Passage = pdfPage is { } page && reading is null ? map.ScanPassageAt( location!, page ) : passage
+        };
     }
 
     private static int? PdfPageFor( NavigationMap map, DocumentLocation location, PageMapping mapping, int pdfPageCount, List<SyncNotice> messages )

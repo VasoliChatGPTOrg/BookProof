@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	لقينا التغيير المحدد
 DocumentSurfacesText.ChangeNavigationDraftsRetained	مسودات النسخة المتعدلة زي ما هي؛ طبّقها أو ارميها قبل ما تروح للتغييرات المعتمدة
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: مفيش نقطة نص ظاهرة
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: مفيش مكان متحدد للتغيير ده في الصفحة
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: الصفحة بس هي المعروفة للتغيير ده
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: التحديد مكمّل بعد الحتة دي من المصدر
 DocumentSurfacesText.CopySelectedText	انسخ النص المحدد
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	المستند اتغير في عرض تاني؛ افتح الفقرة دي من جديد قبل ما تعدّلها.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	مستطيل مرجع يدوي؛ مفيش ت�
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · صفحة PDF ⁨{1}⁩ من ⁨{2}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	مفيش معاينة PDF متاحة.
 PdfEvidenceText.PdfNightColorsHelp	ألوان الليل (للعرض بس؛ اقفلها علشان تشوف ألوان السكانر الأصلية)
+PdfEvidenceText.PdfPassageHelp	 السطور اللي تحتها خط فيها المقطع اللي اتلقى في الكتب.
 PdfEvidenceText.PdfOriginalColors	ألوان السكانر الأصلية
 PdfEvidenceText.PdfLabelEvidenceHelp	 المستطيل المتقطع بيعلّم المكان اللي اتقرت منه تسمية المرجع المعروضة.
 PdfEvidenceText.PdfRegionHelp	مستطيل مرجع يدوي. ده مش بيعلّم أي تغيير إنه متأكد منه.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: مفيش علامة صفحة في ال�
 SynchronizationText.SyncNoOriginalAnchor	الأصل: مفيش مرساة نص أو صفحة واضحة
 SynchronizationText.SyncNoRevisionAnchor	النسخة المتعدلة: مفيش مرساة نص أو صفحة واضحة
 SynchronizationText.SyncNowFromTheActiveSource	زامن دلوقتي من المصدر الشغال
+SynchronizationText.SyncPassageMarked	المصادر المحددة اتظبطت على بعض · المقطع متعلّم على صفحة الـ PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + الأصل
 SynchronizationText.SyncPdfRevisionLabel	PDF + النسخة المتعدلة
 SynchronizationText.SyncPreparing	بنجهّز المزامنة للكتابين دول…

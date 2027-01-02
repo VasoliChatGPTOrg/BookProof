@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	שנויא בחירא השתכח · כ
 DocumentSurfacesText.ChangeNavigationDraftsRetained	גלמי תקינא נטירין; ״הקים״ או ״רמי״ מן קדמת די תהשכח שנוין מהקמין
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: לא איתי סכה בכתבא חזיא
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: לא איתי סכת דף ידיעה לשנויא דנה
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: דף שנויא דנה בלחודוהי ידיע
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: בחירא אזל להלא מן תחום מבועא דנה
 DocumentSurfacesText.CopySelectedText	פרשגן כתבא בחירא
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	נשתונא השתני בחזוא אחרן; פתח פסקתא דא תנינות מן קדמת שנויה.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	מרבע דכרון ביד; לא כתיב י�
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · דף PDF ⁨{1}⁩ מן ⁨{2}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	לא איתי חזו PDF קדמי.
 PdfEvidenceText.PdfNightColorsHelp	גוני ליליא (בחזוא בלחוד; סגר למחזא גוני צלמא עתיקיא)
+PdfEvidenceText.PdfPassageHelp	 שטיא די סרטא תחותיהון אחדין אתרא די השתכח בספריא.
 PdfEvidenceText.PdfOriginalColors	גוני צלמא עתיקיא
 PdfEvidenceText.PdfLabelEvidenceHelp	 מרבעא די שטוהי פסיקן מהחוא אן התקרי שם דכרונא די מתחזא.
 PdfEvidenceText.PdfRegionHelp	מרבע דכרון ביד. דנה לא מיצב שנוי.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: לא איתי רשם דף במבועא
 SynchronizationText.SyncNoOriginalAnchor	עתיקא: לא איתי סכת כתב או דף ברירה
 SynchronizationText.SyncNoRevisionAnchor	תקינא: לא איתי סכת כתב או דף ברירה
 SynchronizationText.SyncNowFromTheActiveSource	הלך כחדה כען מן מבועא די כען
+SynchronizationText.SyncPassageMarked	מבועיא בחיריא מסדרין · אתרא רשים על דף PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + עתיקא
 SynchronizationText.SyncPdfRevisionLabel	PDF + תקינא
 SynchronizationText.SyncPreparing	מתקן מהך כחדה לספריא אלה…

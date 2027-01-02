@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	არჩეული ცვლილ�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	რედაქციის მონახაზები შენარჩუნებულია; გამოიყენეთ ან მოაცილეთ ისინი დაფიქსირებული ცვლილებების პოვნამდე
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ხილული ტექსტის ღუზა არ არის
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ამ ცვლილებისთვის გვერდის ღუზა დადგენილი არ არის
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ამ ცვლილებისთვის მხოლოდ გვერდია ცნობილი
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: მონიშნული ფრაგმენტი საწყისი კოდის ამ დიაპაზონს სცდება
 DocumentSurfacesText.CopySelectedText	მონიშნული ტექსტის კოპირება
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	დოკუმენტი სხვა ხედში შეიცვალა; რედაქტირებამდე ხელახლა გახსენით ეს აბზაცი.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	ხელით დაყენებულ�
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-გვერდი {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF-ის გადახედვა მიუწვდომელია.
 PdfEvidenceText.PdfNightColorsHelp	ღამის ფერები (მხოლოდ ეკრანზე; სკანის საწყისი ფერების სანახავად გამორთეთ)
+PdfEvidenceText.PdfPassageHelp	 ხაზგასმული სტრიქონები შეიცავს წიგნებში ნაპოვნ ნაწყვეტს.
 PdfEvidenceText.PdfOriginalColors	სკანის საწყისი ფერები
 PdfEvidenceText.PdfLabelEvidenceHelp	 წყვეტილი მართკუთხედი აჩვენებს, საიდან არის ამოკითხული ნაჩვენები საცნობარო ჭდე.
 PdfEvidenceText.PdfRegionHelp	ხელით დაყენებული საცნობარო მართკუთხედი. ის არცერთ ცვლილებას არ აღნიშნავს დადასტურებულად.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: წყაროს გვერდი�
 SynchronizationText.SyncNoOriginalAnchor	ორიგინალი: ტექსტის ან გვერდის ცალსახა ღუზა არ არის
 SynchronizationText.SyncNoRevisionAnchor	რედაქცია: ტექსტის ან გვერდის ცალსახა ღუზა არ არის
 SynchronizationText.SyncNowFromTheActiveSource	აქტიური წყაროდან ახლავე სინქრონიზაცია
+SynchronizationText.SyncPassageMarked	არჩეული წყაროები გასწორებულია · ნაწყვეტი მონიშნულია PDF-ის გვერდზე
 SynchronizationText.SyncPdfOriginalLabel	PDF + ორიგინალი
 SynchronizationText.SyncPdfRevisionLabel	PDF + რედაქცია
 SynchronizationText.SyncPreparing	მზადდება ამ წიგნების სინქრონიზაცია…

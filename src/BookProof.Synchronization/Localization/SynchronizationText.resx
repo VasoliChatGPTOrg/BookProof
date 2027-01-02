@@ -66,6 +66,9 @@
   <data name="SyncNowFromTheActiveSource" xml:space="preserve">
     <value>Sync now from the active source</value>
   </data>
+  <data name="SyncPassageMarked" xml:space="preserve">
+    <value>Selected sources aligned · passage marked on the PDF page</value>
+  </data>
   <data name="SyncPdfOriginalLabel" xml:space="preserve">
     <value>PDF + Original</value>
   </data>

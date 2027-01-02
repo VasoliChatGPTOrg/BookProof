@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Ընտրված փոփոխությու�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Խմբագրության սևագրերը պահպանված են։ Կիրառեք կամ դեն նետեք դրանք՝ նախքան կիրառված փոփոխությունները գտնելը
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}՝ տեսանելի տեքստային խարիսխ չկա
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF՝ այս փոփոխության համար որոշված էջի խարիսխ չկա
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF՝ այս փոփոխության համար հայտնի է միայն էջը
 DocumentSurfacesText.ChangeNavigationTruncated	{0}՝ ընտրված հատվածը շարունակվում է սկզբնական կոդի այս տիրույթից դուրս
 DocumentSurfacesText.CopySelectedText	Պատճենել ընտրված տեքստը
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Փաստաթուղթը փոխվել է մեկ այլ տեսքում։ Խմբագրելուց առաջ վերաբացեք այս պարբերությունը։
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Հղման ուղղանկյունը ձեռք�
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF էջ {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF-ի նախադիտումը հասանելի չէ։
 PdfEvidenceText.PdfNightColorsHelp	Գիշերային գույներ (միայն ցուցադրման համար. անջատեք՝ սկանի սկզբնական գույները դիտելու համար)
+PdfEvidenceText.PdfPassageHelp	 Ընդգծված տողերը պարունակում են գրքերում գտնված հատվածը։
 PdfEvidenceText.PdfOriginalColors	Սկանի սկզբնական գույներ
 PdfEvidenceText.PdfLabelEvidenceHelp	 Կետագծով ուղղանկյունը նշում է, թե որտեղ է կարդացվել ցուցադրված պիտակը։
 PdfEvidenceText.PdfRegionHelp	Ձեռքով սահմանված հղման ուղղանկյուն։ Այն ոչ մի փոփոխություն չի նշում որպես ստուգված։
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF՝ աղբյուրում էջի նշիչ �
 SynchronizationText.SyncNoOriginalAnchor	Բնօրինակ՝ տեքստի կամ էջի միանշանակ խարիսխ չկա
 SynchronizationText.SyncNoRevisionAnchor	Խմբագրություն՝ տեքստի կամ էջի միանշանակ խարիսխ չկա
 SynchronizationText.SyncNowFromTheActiveSource	Համաժամեցնել հիմա՝ ըստ ակտիվ աղբյուրի
+SynchronizationText.SyncPassageMarked	Ընտրված աղբյուրները համապատասխանեցվեցին · հատվածը նշված է PDF-ի էջում
 SynchronizationText.SyncPdfOriginalLabel	PDF + Բնօրինակ
 SynchronizationText.SyncPdfRevisionLabel	PDF + Խմբագրություն
 SynchronizationText.SyncPreparing	Նախապատրաստվում է այս գրքերի համաժամեցումը…

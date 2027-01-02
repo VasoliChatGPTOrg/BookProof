@@ -22,12 +22,15 @@ public sealed class PdfContinuousView : IDisposable
 
     private readonly IReadOnlyList<Size> _pageSizes;
     private readonly Func<int, CancellationToken, Task<Bitmap?>> _render;
-    private readonly Image[] _images;
+    private readonly PdfReferenceImage[] _images;
     private readonly Border[] _slots;
     private readonly Dictionary<int, CancellationTokenSource> _pending = [];
     /// <summary>The zoom the pages are sized for; zero until the constructor first sizes them.</summary>
     private double _zoom;
     private readonly SuppressionScope _moving = new();
+
+    /// <summary>Where the window last moved the column, until the reader moves it from there.</summary>
+    private Vector? _placed;
     private bool _disposed;
     private int _firstRetained = 1;
     private int _lastRetained;
@@ -46,11 +49,16 @@ public sealed class PdfContinuousView : IDisposable
     {
         _pageSizes = pageSizes;
         _render = render;
-        _images = [ .. pageSizes.Select( ( _, index ) => new Image
+        _images = [ .. pageSizes.Select( ( _, index ) => new PdfReferenceImage
         {
             Stretch = Stretch.Uniform,
             Tag = index + 1
         } ) ];
+        foreach ( var image in _images )
+        {
+            image.Bind( PdfReferenceImage.RegionBrushProperty, image.GetResourceObservable( "Studio.Accent" ) );
+        }
+
         var column = new StackPanel
         {
             Spacing = gap,
@@ -71,7 +79,17 @@ public sealed class PdfContinuousView : IDisposable
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
-        Viewport.ScrollChanged += ( _, _ ) => Update( !_moving.Suppressed );
+        Viewport.ScrollChanged += ( _, e ) =>
+        {
+            // The viewport reports a move by the window only with its next layout, when the move is over.
+            var reader = !_moving.Suppressed && e.OffsetDelta != default && Viewport.Offset != _placed;
+            if ( reader )
+            {
+                _placed = null;
+            }
+
+            Update( reader );
+        };
         SetZoom( 1 );
     }
 
@@ -111,6 +129,7 @@ public sealed class PdfContinuousView : IDisposable
         {
             Viewport.UpdateLayout();
             Viewport.Offset = new( Viewport.Offset.X, Slot( CurrentPage ).Y + Math.Clamp( fraction, 0, 1 ) * Slot( CurrentPage ).Height );
+            _placed = Viewport.Offset;
         }
         Update( false );
     }
@@ -132,7 +151,29 @@ public sealed class PdfContinuousView : IDisposable
         using ( _moving.Enter() )
         {
             Viewport.Offset = new( Viewport.Offset.X, offset );
+            _placed = Viewport.Offset;
         }
+        Update( false );
+    }
+
+    /// <summary>Marks the lines of a passage on one page and on no other.</summary>
+    public void MarkPassage( int page, ImmutableArray<Rect> lines )
+    {
+        foreach ( var image in _images )
+        {
+            image.Passage = Equals( image.Tag, page ) ? lines : [];
+        }
+    }
+
+    /// <summary>Brings a part of a page into view for the window, without reporting a page change.</summary>
+    public void Reveal( int page, Rect fractions )
+    {
+        using ( _moving.Enter() )
+        {
+            _images[ page - 1 ].Reveal( fractions );
+            _placed = Viewport.Offset;
+        }
+
         Update( false );
     }
 

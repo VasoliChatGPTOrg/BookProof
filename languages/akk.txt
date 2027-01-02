@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Nukkurtu ṣabittu atât · puḫru ra
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Liginnū gabarê kullū; šukun ū idi, arkānu nukkurāti kunnāti tubaʾʾa
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: tarkulli šiṭri kullumu jānu
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: tarkulli pāni ana nukkurti annīti ul innamir
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ša nukkurti annīti pānu ēdiššīšu edi
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ṣibtu eli mišiḫti išdi annî illak
 DocumentSurfacesText.CopySelectedText	Muššul šiṭri ṣabti
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Ṭuppu ina tāmarti šanīti uttakkir; sadīra annâ lāma nukkuri tūrma piti.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Mitḫarti ḫissati ša qāti; burru ul ša�
 PdfEvidenceText.PdfInspectorStatus	{0} · pān PDF {1} ina {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Tāmarti PDF ul ibašši.
 PdfEvidenceText.PdfNightColorsHelp	Šināt mūši (ana tāmartima; kilāšināti, šināt ṣalam pāni labīrāti amur)
+PdfEvidenceText.PdfPassageHelp	 Šumū ša šaplānu ṣerret šiṭra ša ina ṭuppāti innamru ukallū.
 PdfEvidenceText.PdfOriginalColors	Šināt ṣalam pāni labīrātu
 PdfEvidenceText.PdfLabelEvidenceHelp	 Mitḫartu ša pirkī parsūti ašar nību kullumu iššasû ukallam.
 PdfEvidenceText.PdfRegionHelp	Mitḫarti ḫissati ša qāti. Ana nukkurti mimma burra ul išaṭṭar.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: šimat pāni ina išdi jānu
 SynchronizationText.SyncNoOriginalAnchor	Labīru: tarkulli šiṭri ū pāni ēdu jānu
 SynchronizationText.SyncNoRevisionAnchor	Gabarû: tarkulli šiṭri ū pāni ēdu jānu
 SynchronizationText.SyncNowFromTheActiveSource	Šutēšuru inanna ištu išdi ša inanna
+SynchronizationText.SyncPassageMarked	Išdū ṣabtūtu šutēšurū · šiṭru ina pān PDF uddu
 SynchronizationText.SyncPdfOriginalLabel	PDF + Labīru
 SynchronizationText.SyncPdfRevisionLabel	PDF + Gabarû
 SynchronizationText.SyncPreparing	Mitḫāriš alāku ana iškārī annûti inneppuš…

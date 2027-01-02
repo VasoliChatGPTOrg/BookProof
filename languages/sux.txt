@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	ki niĝ₂-kur₂ dab₅-ba ba-pad₃ 
 DocumentSurfacesText.ChangeNavigationDraftsRetained	im-šu igi-kar₂-ra ba-uru₃; igi niĝ₂-kur₂ gen₆-na pad₃-de₃-še₃ gen₆-na-ab, šub-ba-ab ḫe₂-a
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ᵍᵉˢ̌dim-gal sar-ra dalla e₃-a nu-ĝal₂
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: niĝ₂-kur₂-bi-še₃ ᵍᵉˢ̌dim-gal im-gid₂-da nu-pad₃-da
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: niĝ₂-kur₂-bi im-gid₂-da-bi dili-ni mu-zu
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: niĝ₂-dab₅ saĝ-til ama-sar-ra-bi-ta diri ib₂-du
 DocumentSurfacesText.CopySelectedText	sar-ra dab₅-ba gaba-ri ak-ab
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	dub igi-du₈ kur₂-ra-ka ba-kur₂; igi šu tag-ge-še₃ sa-ĝar-ra-bi min₃-kam ĝal₂ taka₄-ab.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	us₂-saĝ mu-pad₃-da šu-ta; niĝ₂-zid-p
 PdfEvidenceText.PdfInspectorStatus	{0} · im-gid₂-da PDF {1}, du₃-a-bi {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	igi-bar-ra PDF nu-ĝal₂.
 PdfEvidenceText.PdfNightColorsHelp	gun₃ ge₆-a (igi-du₈ dili-bi; gun₃ libir-ra alan-dub-ba igi bar-re-de₃ gub-ba-ab)
+PdfEvidenceText.PdfPassageHelp	 mu-sar ki-ta ĝiš-ḫur tuku-e-ne ki dub-ba-ka pad₃-da ib₂-dab₅-dab₅-be₂-eš.
 PdfEvidenceText.PdfOriginalColors	gun₃ libir-ra alan-dub-ba
 PdfEvidenceText.PdfLabelEvidenceHelp	 us₂-saĝ kud-kud-ra₂ ki mu-ĝar-ra mu-pad₃-da šid-da-bi ib₂-pad₃-de₃.
 PdfEvidenceText.PdfRegionHelp	us₂-saĝ mu-pad₃-da šu-ta. niĝ₂-kur₂ na-me zid-bi pad₃-da nu-ub-be₂.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ĝiskim im-gid₂-da ama-sar-ra nu-ĝal
 SynchronizationText.SyncNoOriginalAnchor	libir-ra: ᵍᵉˢ̌dim-gal zid sar-ra ḫe₂-a im-gid₂-da ḫe₂-a nu-ĝal₂
 SynchronizationText.SyncNoRevisionAnchor	igi-kar₂-ra: ᵍᵉˢ̌dim-gal zid sar-ra ḫe₂-a im-gid₂-da ḫe₂-a nu-ĝal₂
 SynchronizationText.SyncNowFromTheActiveSource	i₃-ne-eš₂ teš₂-bi-du ama-sar kiĝ₂-ĝa₂-ta
+SynchronizationText.SyncPassageMarked	ama-sar dab₅-ba ba-sa₂ · ki-bi im-gid₂-da PDF-ka ĝiškim ba-an-ĝar
 SynchronizationText.SyncPdfOriginalLabel	PDF + libir-ra
 SynchronizationText.SyncPdfRevisionLabel	PDF + igi-kar₂-ra
 SynchronizationText.SyncPreparing	teš₂-bi-du eš₂-gar₃-bi-še₃ ib₂-dim₂-me…

@@ -62,12 +62,15 @@ public sealed partial class PdfPagePresenter
             _labelEvidence = null;
         }
 
+        ForgetWordBeside( Session.Project.PdfPage );
         if ( DisplayedImage is not PdfReferenceImage image )
             return;
         image.Region = DisplayedPdfRegion;
         image.LabelEvidence = _labelEvidence?.Fractions;
+        ShowPassage();
         var help = ControlsText.Format( PdfEvidenceText.ReadOnlyPdfPageHelp, Session.Project.PdfPage ) + ( image.Region is null ? PdfEvidenceText.NoPdfRegionHelp : PdfEvidenceText.PdfRegionHelp );
         help += image.LabelEvidence is null ? "" : PdfEvidenceText.PdfLabelEvidenceHelp;
+        help += image.Passage.IsEmpty ? "" : PdfEvidenceText.PdfPassageHelp;
         help += ControlsText.Format( PdfEvidenceText.PdfAppearanceHelpSuffix, State.PdfView.NightColors ? PdfEvidenceText.PdfNightColorsHelp : PdfEvidenceText.PdfOriginalColors );
         Describe( image, help, help );
     }
@@ -197,6 +200,7 @@ public sealed partial class PdfPagePresenter
             Inspector.Image.Height = Scan.Raster.Size.Height;
         }
         Inspector.Image.Region = visible ? DisplayedPdfRegion : null;
+        Inspector.Image.Passage = visible ? PassageOn( Session.Project.PdfPage ) : [];
         var appearance = State.PdfView.NightColors ? PdfEvidenceText.PdfNightColors : PdfEvidenceText.PdfOriginalColors;
         var status = !loaded ? PdfEvidenceText.PdfInspectorEmpty :
             Scan.Rendering ? ControlsText.Format( PdfEvidenceText.RenderingPDFPage, Session.Project.PdfPage ) : Scan.RenderError ?? ControlsText.Format( PdfEvidenceText.PdfInspectorStatus, Session.Project.PdfName, Session.Project.PdfPage, Scan.PageCount, appearance );

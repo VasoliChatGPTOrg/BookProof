@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	选中个改动寻着了 · 锁定个�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	修订本草稿留辣海；先应用或者掼脱，再去寻提交好个改动
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}：呒没看得见个文本锚点
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF：搿处改动呒没对应个页面锚点
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF：搿处改动只晓得勒哪一页
 DocumentSurfacesText.ChangeNavigationTruncated	{0}：选中内容超出搿段源码范围
 DocumentSurfacesText.CopySelectedText	复制选中个文本
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	文档辣别个视图里改过了；再打开一趟搿个段落，再编辑。
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	手动参考矩形；呒没记录审阅核对
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF 第 {1} 页，共 {2} 页 · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF 预览勿好用。
 PdfEvidenceText.PdfNightColorsHelp	夜间颜色（只影响显示；要看扫描件原来个颜色就关脱）
+PdfEvidenceText.PdfPassageHelp	 划底线个行就是书里寻着个搿段文字。
 PdfEvidenceText.PdfOriginalColors	扫描件原来个颜色
 PdfEvidenceText.PdfLabelEvidenceHelp	 虚线矩形标出显示个引证标签是从阿里搭读出来个。
 PdfEvidenceText.PdfRegionHelp	手动参考矩形。搿个勿会拿改动标成核对过。
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF：呒没来源页码标记
 SynchronizationText.SyncNoOriginalAnchor	原本：呒没明确个文本/页面锚点
 SynchronizationText.SyncNoRevisionAnchor	修订本：呒没明确个文本/页面锚点
 SynchronizationText.SyncNowFromTheActiveSource	现在照当前来源同步
+SynchronizationText.SyncPassageMarked	选中个来源对齐好了 · 搿段文字勒 PDF 页面浪标出来哉
 SynchronizationText.SyncPdfOriginalLabel	PDF + 原本
 SynchronizationText.SyncPdfRevisionLabel	PDF + 修订本
 SynchronizationText.SyncPreparing	辣海拨搿两本书准备同步…

@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Mutatione selecta tropata · gruppu li
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Minutas de illa Revisione conservatas; applica aut iecta illas ante de circare mutationes confirmatas
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nulla ancora de testu visibile
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: nulla ancora de pagina cognita pro ista mutatione
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: sola illa pagina de ista mutatione est cognita
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: illa selectione continuat foras de istu tractu de fonte
 DocumentSurfacesText.CopySelectedText	Copiare testu selectu
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Illu documentu fuit mutatu in altra vista; aperi de novo istu paragrafu ante de emendare illu.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Rectanglu manuale de referentia; nulla verifi
 PdfEvidenceText.PdfInspectorStatus	{0} · pagina PDF {1} de {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Nulla previsione PDF parata.
 PdfEvidenceText.PdfNightColorsHelp	Colores de nocte (solu in tela; disactiva illos per videre illos colores originales de illa imagine)
+PdfEvidenceText.PdfPassageHelp	 Illas lineas subtus signatas tenent illu passu trovatu in illos libros.
 PdfEvidenceText.PdfOriginalColors	Colores originales de imagine
 PdfEvidenceText.PdfLabelEvidenceHelp	 Illu rectanglu con lineas ruptas mostrat ubi fuit lectu illu pittaciu de referentia mostratu.
 PdfEvidenceText.PdfRegionHelp	Rectanglu manuale de referentia. Istu non segnat nulla mutatione como verificata.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: nullu segnu de pagina in illa fonte
 SynchronizationText.SyncNoOriginalAnchor	Originale: nulla ancora clara de testu/pagina
 SynchronizationText.SyncNoRevisionAnchor	Revisione: nulla ancora clara de testu/pagina
 SynchronizationText.SyncNowFromTheActiveSource	Mettere in pare de fonte activa
+SynchronizationText.SyncPassageMarked	Fontes selectas in pare · illu passu est signatu in illa pagina de PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Originale
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revisione
 SynchronizationText.SyncPreparing	Illu motu pare de istos libros se parat…

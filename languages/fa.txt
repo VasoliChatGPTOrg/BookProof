@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	تغییر انتخاب‌شده پی�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	پیش‌نویس‌های متن ویراسته حفظ شدند؛ پیش از رفتن به تغییرات ثبت‌شده، آن‌ها را اعمال کنید یا دور بیندازید
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: لنگر متنی نمایانی وجود ندارد
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: برای این تغییر لنگر صفحه‌ای پیدا نشد
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: از این تغییر فقط صفحه‌اش معلوم است
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: انتخاب فراتر از این محدودهٔ کد منبع ادامه دارد
 DocumentSurfacesText.CopySelectedText	کپی متن انتخاب‌شده
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	سند در نمای دیگری تغییر کرد؛ پیش از ویرایش، این پاراگراف را دوباره باز کنید.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	مستطیل مرجع دستی؛ تأییدی
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · صفحهٔ PDF ⁨{1}⁩ از ⁨{2}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	پیش‌نمایش PDF در دسترس نیست.
 PdfEvidenceText.PdfNightColorsHelp	رنگ‌های شب (فقط نمایش؛ برای بررسی رنگ‌های اصلی اسکن آن را خاموش کنید)
+PdfEvidenceText.PdfPassageHelp	 سطرهای زیرخط‌دار قطعه‌ای را در بر دارند که در کتاب‌ها پیدا شده است.
 PdfEvidenceText.PdfOriginalColors	رنگ‌های اصلی اسکن
 PdfEvidenceText.PdfLabelEvidenceHelp	 مستطیل خط‌چین جایی را نشان می‌دهد که برچسب ارجاع نمایش‌داده‌شده از آن خوانده شده است.
 PdfEvidenceText.PdfRegionHelp	مستطیل مرجع دستی. این مستطیل هیچ تغییری را تأییدشده نشان نمی‌دهد.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: بدون نشانگر صفحهٔ مأخ
 SynchronizationText.SyncNoOriginalAnchor	متن اصلی: بدون لنگر بی‌ابهام متن/صفحه
 SynchronizationText.SyncNoRevisionAnchor	متن ویراسته: بدون لنگر بی‌ابهام متن/صفحه
 SynchronizationText.SyncNowFromTheActiveSource	همگام‌سازی اکنون از متن فعال
+SynchronizationText.SyncPassageMarked	متن‌های انتخاب‌شده هم‌تراز شدند · قطعه روی صفحهٔ PDF مشخص شد
 SynchronizationText.SyncPdfOriginalLabel	PDF + متن اصلی
 SynchronizationText.SyncPdfRevisionLabel	PDF + متن ویراسته
 SynchronizationText.SyncPreparing	در حال آماده‌سازی همگام‌سازی این کتاب‌ها…

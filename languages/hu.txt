@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	A kijelölt változás megkeresve · z
 DocumentSurfacesText.ChangeNavigationDraftsRetained	A revízió piszkozatai megmaradtak; a véglegesített változások megkeresése előtt alkalmazza vagy vesse el őket
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nincs látható szöveghorgony
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ehhez a változáshoz nincs feloldott oldalhorgony
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ennek a változásnak csak az oldala ismert
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: a kijelölés túlnyúlik ezen a forrástartományon
 DocumentSurfacesText.CopySelectedText	Kijelölt szöveg másolása
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	A dokumentum egy másik nézetben módosult; szerkesztés előtt nyissa meg újra ezt a bekezdést.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Kézi referenciatéglalap; nincs rögzített 
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-oldal: {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Nem érhető el PDF-előnézet.
 PdfEvidenceText.PdfNightColorsHelp	Éjszakai színek (csak megjelenítés; az eredeti szkennelt színek vizsgálatához kapcsolja ki)
+PdfEvidenceText.PdfPassageHelp	 Az aláhúzott sorok a könyvekben megtalált szövegrészt tartalmazzák.
 PdfEvidenceText.PdfOriginalColors	Eredeti szkennelt színek
 PdfEvidenceText.PdfLabelEvidenceHelp	 A szaggatott téglalap azt a helyet jelöli, ahonnan a megjelenített hivatkozási címke származik.
 PdfEvidenceText.PdfRegionHelp	Kézi referenciatéglalap. Ettől egyetlen változás sem számít ellenőrzöttnek.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: nincs oldaljelölő a forrásban
 SynchronizationText.SyncNoOriginalAnchor	Eredeti: nincs egyértelmű szöveg- vagy oldalhorgony
 SynchronizationText.SyncNoRevisionAnchor	Revízió: nincs egyértelmű szöveg- vagy oldalhorgony
 SynchronizationText.SyncNowFromTheActiveSource	Szinkronizálás most az aktív forrásból
+SynchronizationText.SyncPassageMarked	A kiválasztott források igazítva · a szövegrész megjelölve a PDF-oldalon
 SynchronizationText.SyncPdfOriginalLabel	PDF + Eredeti
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revízió
 SynchronizationText.SyncPreparing	Szinkronizálás előkészítése ezekhez a könyvekhez…

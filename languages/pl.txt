@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Znaleziono miejsce wybranej zmiany · 
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Zachowano szkice wersji poprawionej; zastosuj je lub porzuć przed przejściem do zatwierdzonych zmian
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: brak widocznego punktu w tekście
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: nie ustalono strony dla tej zmiany
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: dla tej zmiany znana jest tylko strona
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: zaznaczenie wykracza poza ten zakres kodu źródłowego
 DocumentSurfacesText.CopySelectedText	Kopiuj zaznaczony tekst
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Dokument zmieniono w innym widoku; przed edycją otwórz ten akapit ponownie.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Ręczny prostokąt odniesienia; nie zapisano 
 PdfEvidenceText.PdfInspectorStatus	{0} · strona PDF {1} z {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Podgląd PDF jest niedostępny.
 PdfEvidenceText.PdfNightColorsHelp	Kolory nocne (tylko na ekranie; wyłącz, aby sprawdzić oryginalne kolory skanu)
+PdfEvidenceText.PdfPassageHelp	 Podkreślone wiersze zawierają fragment znaleziony w książkach.
 PdfEvidenceText.PdfOriginalColors	Oryginalne kolory skanu
 PdfEvidenceText.PdfLabelEvidenceHelp	 Przerywany prostokąt wskazuje, gdzie odczytano pokazaną etykietę odwołania.
 PdfEvidenceText.PdfRegionHelp	Ręczny prostokąt odniesienia. Nie oznacza on żadnej zmiany jako zweryfikowanej.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: brak znacznika strony w źródle
 SynchronizationText.SyncNoOriginalAnchor	Oryginał: brak jednoznacznej kotwicy tekstu lub strony
 SynchronizationText.SyncNoRevisionAnchor	Wersja poprawiona: brak jednoznacznej kotwicy tekstu lub strony
 SynchronizationText.SyncNowFromTheActiveSource	Synchronizuj teraz z aktywnego źródła
+SynchronizationText.SyncPassageMarked	Wyrównano wybrane źródła · fragment oznaczono na stronie PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + oryginał
 SynchronizationText.SyncPdfRevisionLabel	PDF + wersja poprawiona
 SynchronizationText.SyncPreparing	Przygotowywanie synchronizacji tych książek…

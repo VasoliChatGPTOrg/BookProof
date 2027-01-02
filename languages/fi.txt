@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Valittu muutos löytyi · lukittu ryhm
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Revision luonnokset säilytettiin; ota ne käyttöön tai hylkää ne ennen siirtymistä käyttöön otettuihin muutoksiin
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ei näkyvää tekstiankkuria
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: tälle muutokselle ei löytynyt sivuankkuria
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: tästä muutoksesta tunnetaan vain sivu
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: valinta jatkuu tämän lähdealueen ulkopuolelle
 DocumentSurfacesText.CopySelectedText	Kopioi valittu teksti
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Asiakirja muuttui toisessa näkymässä; avaa kappale uudelleen ennen muokkaamista.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Käsin asetettu vertailualue; tarkastuksen va
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-sivu {1}/{2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF-esikatselua ei ole saatavilla.
 PdfEvidenceText.PdfNightColorsHelp	Yövärit (vain näytöllä; poista käytöstä, kun haluat tarkastella skannauksen alkuperäisiä värejä)
+PdfEvidenceText.PdfPassageHelp	 Alleviivatut rivit sisältävät kirjoista löydetyn tekstikohdan.
 PdfEvidenceText.PdfOriginalColors	Skannauksen alkuperäiset värit
 PdfEvidenceText.PdfLabelEvidenceHelp	 Katkoviivalla piirretty suorakulmio osoittaa, mistä näytetty viittausnimiö luettiin.
 PdfEvidenceText.PdfRegionHelp	Käsin asetettu vertailualue. Se ei merkitse mitään muutosta varmennetuksi.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: lähteessä ei ole sivumerkkiä
 SynchronizationText.SyncNoOriginalAnchor	Alkuperäinen: ei yksiselitteistä teksti- tai sivuankkuria
 SynchronizationText.SyncNoRevisionAnchor	Revisio: ei yksiselitteistä teksti- tai sivuankkuria
 SynchronizationText.SyncNowFromTheActiveSource	Synkronoi nyt aktiivisesta lähteestä
+SynchronizationText.SyncPassageMarked	Valitut lähteet kohdistettu · tekstikohta merkitty PDF-sivulle
 SynchronizationText.SyncPdfOriginalLabel	PDF + alkuperäinen
 SynchronizationText.SyncPdfRevisionLabel	PDF + revisio
 SynchronizationText.SyncPreparing	Valmistellaan näiden kirjojen synkronointia…

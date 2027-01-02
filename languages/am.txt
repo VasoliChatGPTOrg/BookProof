@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	የተመረጠው ለውጥ ተገኝ
 DocumentSurfacesText.ChangeNavigationDraftsRetained	የክለሳው ረቂቆች ተጠብቀዋል፤ የተተገበሩ ለውጦችን ከመፈለግዎ በፊት ይተግብሯቸው ወይም ይጣሏቸው
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}፦ የሚታይ የጽሑፍ መልህቅ የለም
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF፦ ለዚህ ለውጥ የታወቀ የገጽ መልህቅ የለም
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF፦ የዚህ ለውጥ ገጹ ብቻ ይታወቃል
 DocumentSurfacesText.ChangeNavigationTruncated	{0}፦ የተመረጠው ክፍል ከዚህ የምንጭ ክልል በላይ ይቀጥላል
 DocumentSurfacesText.CopySelectedText	የተመረጠ ጽሑፍ ቅዳ
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	ሰነዱ በሌላ እይታ ውስጥ ተለውጧል፤ ከማርትዕዎ በፊት ይህን አንቀጽ እንደገና ይክፈቱ።
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	በእጅ የተደረገ የማመሳከሪ�
 PdfEvidenceText.PdfInspectorStatus	{0} · የPDF ገጽ {1} ከ{2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	የPDF ቅድመ እይታ የለም።
 PdfEvidenceText.PdfNightColorsHelp	የሌሊት ቀለሞች (ለማሳያ ብቻ፤ የቅኝቱን ኦሪጅናል ቀለሞች ለማየት ያጥፉ)
+PdfEvidenceText.PdfPassageHelp	 የተሰመረባቸው መስመሮች በመጻሕፍቱ ውስጥ የተገኘውን ምንባብ ይይዛሉ።
 PdfEvidenceText.PdfOriginalColors	የቅኝቱ ኦሪጅናል ቀለሞች
 PdfEvidenceText.PdfLabelEvidenceHelp	 በተቆራረጠ መስመር የተከበበው አራት ማዕዘን የሚታየው የማመሳከሪያ መሰየሚያ የተነበበበትን ቦታ ያሳያል።
 PdfEvidenceText.PdfRegionHelp	በእጅ የተደረገ የማመሳከሪያ አራት ማዕዘን። ይህ ማንኛውንም ለውጥ እንደተረጋገጠ ምልክት አያደርግም።
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF፦ በምንጩ የገጽ ምልክት �
 SynchronizationText.SyncNoOriginalAnchor	ኦሪጅናል፦ አሻሚ ያልሆነ የጽሑፍ ወይም የገጽ መልህቅ የለም
 SynchronizationText.SyncNoRevisionAnchor	ክለሳ፦ አሻሚ ያልሆነ የጽሑፍ ወይም የገጽ መልህቅ የለም
 SynchronizationText.SyncNowFromTheActiveSource	በሥራ ላይ ካለው ምንጭ አሁን አመሳስል
+SynchronizationText.SyncPassageMarked	የተመረጡ ምንጮች ተሰልፈዋል · ምንባቡ በPDF ገጹ ላይ ምልክት ተደርጎበታል
 SynchronizationText.SyncPdfOriginalLabel	PDF + ኦሪጅናል
 SynchronizationText.SyncPdfRevisionLabel	PDF + ክለሳ
 SynchronizationText.SyncPreparing	ለእነዚህ መጻሕፍት ማመሳሰልን በማዘጋጀት ላይ…

@@ -385,6 +385,9 @@
   <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
     <value>PDF: нема разрешеног сидра стране за ову измену</value>
   </data>
+  <data name="ChangeNavigationPdfPageOnly" xml:space="preserve">
+    <value>PDF: позната је само страна ове измене</value>
+  </data>
   <data name="ChangeNavigationTruncated" xml:space="preserve">
     <value>{0}: избор се наставља изван овог опсега извора</value>
   </data>

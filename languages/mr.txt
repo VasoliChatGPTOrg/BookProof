@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	निवडलेला बदल स
 DocumentSurfacesText.ChangeNavigationDraftsRetained	सुधारित प्रतीचे मसुदे कायम ठेवले; लागू केलेले बदल शोधण्यापूर्वी मसुदे लागू करा किंवा टाकून द्या
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: दिसणारा मजकूर अँकर नाही
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: या बदलासाठी पृष्ठ अँकर निश्चित झालेला नाही
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: या बदलाचे केवळ पृष्ठ माहीत आहे
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: निवड या स्रोत श्रेणीच्या पुढे चालू राहते
 DocumentSurfacesText.CopySelectedText	निवडलेला मजकूर कॉपी करा
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	दस्तऐवज दुसऱ्या दृश्यात बदलला; संपादन करण्यापूर्वी हा परिच्छेद पुन्हा उघडा.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	मॅन्युअल संदर्भ �
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF पृष्ठ: {2} पैकी {1} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF पूर्वावलोकन उपलब्ध नाही.
 PdfEvidenceText.PdfNightColorsHelp	रात्रीचे रंग (केवळ प्रदर्शन; स्कॅनचे मूळ रंग पाहण्यासाठी बंद करा)
+PdfEvidenceText.PdfPassageHelp	 अधोरेखित ओळींमध्ये पुस्तकांत सापडलेला उतारा आहे.
 PdfEvidenceText.PdfOriginalColors	स्कॅनचे मूळ रंग
 PdfEvidenceText.PdfLabelEvidenceHelp	 दाखवलेले संदर्भ लेबल जेथून वाचले ती जागा तुटक रेषेचा आयत दाखवतो.
 PdfEvidenceText.PdfRegionHelp	मॅन्युअल संदर्भ आयत. यामुळे कोणताही बदल पडताळलेला म्हणून चिन्हांकित होत नाही.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: स्रोतात पृष्ठ �
 SynchronizationText.SyncNoOriginalAnchor	मूळ प्रत: निःसंदिग्ध मजकूर/पृष्ठ अँकर नाही
 SynchronizationText.SyncNoRevisionAnchor	सुधारित प्रत: निःसंदिग्ध मजकूर/पृष्ठ अँकर नाही
 SynchronizationText.SyncNowFromTheActiveSource	सक्रिय स्रोतावरून आता समक्रमित करा
+SynchronizationText.SyncPassageMarked	निवडलेले स्रोत संरेखित केले · PDF पृष्ठावर उतारा चिन्हांकित
 SynchronizationText.SyncPdfOriginalLabel	PDF + मूळ प्रत
 SynchronizationText.SyncPdfRevisionLabel	PDF + सुधारित प्रत
 SynchronizationText.SyncPreparing	या पुस्तकांसाठी समक्रमण तयार करत आहे…

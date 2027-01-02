@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	pu facki fi lo stuzi be lo se cuxna nu
 DocumentSurfacesText.ChangeNavigationDraftsRetained	lo zaslerpoi be lo gafcku cu se ralte · ko pilno ja renro lo zaslerpoi pu lo nu sisku lo stuzi be lo se pilno nuncne
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0} · no se viska lerpoi stuzi
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF · no te facki papri stuzi be lo vi nuncne
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF · lo papri po'o be lo vi nuncne cu se djuno
 DocumentSurfacesText.ChangeNavigationTruncated	{0} · lo se cuxna cu ranji lo bancu be lo vi krasi kuspe
 DocumentSurfacesText.CopySelectedText	fukygau fi lo se cuxna lerpoi
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	lo selci'a pu cenba vi lo drata jvinu .i ko krefu kargau lo vi jufpoi pu lo nu gafygau
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	lo xance sitna kurfa .i no pajni jetycipra cu
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF papri {1}/{2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	na ka'e purja'o la'o gy. PDF .gy.
 PdfEvidenceText.PdfNightColorsHelp	nicte skari to jarco po'o .i ko tolcurmi lo nicte skari tezu'e lo nu catlu lo krasi skari be lo papri pixra toi
+PdfEvidenceText.PdfPassageHelp	 .i lo lerpoi linji poi se cnita linji cu vasru lo lerpoi pagbu poi se facki fi lo cukta
 PdfEvidenceText.PdfOriginalColors	krasi skari be lo papri pixra
 PdfEvidenceText.PdfLabelEvidenceHelp	 .i lo linji porpi kurfa cu sinxa lo stuzi poi lo se jarco sitna tcita pu se tcidu ke'a
 PdfEvidenceText.PdfRegionHelp	xance sitna kurfa .i ti na sinxa lo nu lo nuncne cu se jetycipra
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: claxu lo papri sinxa pe lo krasi
 SynchronizationText.SyncNoOriginalAnchor	kracku: claxu lo steci lerpoi ja papri stuzi
 SynchronizationText.SyncNoRevisionAnchor	gafcku: claxu lo steci lerpoi ja papri stuzi
 SynchronizationText.SyncNowFromTheActiveSource	ca sirgau fi'o jicmu lo cabna krasi
+SynchronizationText.SyncPassageMarked	pu sirgau lo se cuxna krasi · lo lerpoi pagbu cu se sinxa lo papri be la'o gy. PDF .gy.
 SynchronizationText.SyncPdfOriginalLabel	PDF + kracku
 SynchronizationText.SyncPdfRevisionLabel	PDF + gafcku
 SynchronizationText.SyncPreparing	ca bregau lo nu kansa muvdu tu'a lo vi cukta…

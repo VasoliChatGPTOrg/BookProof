@@ -55,7 +55,9 @@ public sealed partial class PdfEvidenceSuite
         internal PdfViewState View => Session.Workspace.PdfView;
 
         /// <summary>The page image the scan's pane shows.</summary>
-        internal Bitmap Shown => Assert.IsType<Bitmap>( Assert.Single( _pane.GetLogicalDescendants().OfType<PdfReferenceImage>() ).Source, exactMatch: false );
+        internal Bitmap Shown => Assert.IsType<Bitmap>( Image.Source, exactMatch: false );
+
+        internal PdfReferenceImage Image => Assert.Single( _pane.GetLogicalDescendants().OfType<PdfReferenceImage>() );
 
         internal List<string> Statuses { get; } = [];
 

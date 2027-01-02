@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	བདམས་པའི་འགྱ�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	ཞུས་དཔེའི་ཟིན་བྲིས་སོར་བཞག་གོ། བསྒྲུབས་ཟིན་པའི་འགྱུར་བའི་གནས་མ་བཙལ་བའི་སྔོན་དུ་ཟིན་བྲིས་སྒྲུབས་ཤིག། ཡང་ན་དོར་ཞིག།
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ཡི་གེའི་འབྲེལ་གཟེར་མངོན་པ་མེད
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: འགྱུར་བ་འདིའི་ཤོག་ངོས་ཀྱི་འབྲེལ་གཟེར་མ་རྙེད
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: འགྱུར་བ་འདིའི་ཤོག་ངོས་ཙམ་ཤེས
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: བདམས་པ་གཞི་ཡིག་གི་ཁྱོན་འདི་ལས་བརྒལ་ལོ
 DocumentSurfacesText.CopySelectedText	བདམས་པའི་ཡི་གེ་བཤུ
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	ཡིག་ཚགས་བལྟ་ཚུལ་གཞན་ལས་གྱུར་ཏོ། མ་བཅོས་པའི་སྔོན་དུ་དོན་ཚན་འདི་སླར་ཡང་ཕྱེས་ཤིག།
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	ལག་བྱས་ཀྱི་ཁུངས
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF ཤོག་ངོས: {2} ལས {1} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF སྔོན་བལྟ་མི་རྙེད་དོ།
 PdfEvidenceText.PdfNightColorsHelp	མཚན་མོའི་ཁ་དོག (སྟོན་ཚུལ་ཙམ; ཤོག་བརྙན་རང་གི་ཁ་དོག་བལྟ་བའི་ཕྱིར་ལྡོག)
+PdfEvidenceText.PdfPassageHelp	 འོག་ཐིག་ཅན་གྱི་ཡིག་ཕྲེང་རྣམས་སུ་དཔེ་ཆ་ལས་རྙེད་པའི་ལུང་ཡོད་དོ།
 PdfEvidenceText.PdfOriginalColors	ཤོག་བརྙན་རང་གི་ཁ་དོག
 PdfEvidenceText.PdfLabelEvidenceHelp	 བསྟན་པའི་ཁུངས་སྟོན་གྱི་ཁ་བྱང་གང་ནས་བཀླགས་པའི་གནས་ནི་ཆད་ཐིག་གི་གྲུ་བཞིས་སྟོན་ནོ།
 PdfEvidenceText.PdfRegionHelp	ལག་བྱས་ཀྱི་ཁུངས་སྟོན་གྲུ་བཞིའོ། འདིས་འགྱུར་བ་གང་ཡང་བདེན་པར་བརྟགས་པར་མི་འགོད་དོ།
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ཁུངས་དཔེའི་ཤོ
 SynchronizationText.SyncNoOriginalAnchor	མ་དཔེ: ཡི་གེའམ་ཤོག་ངོས་ཀྱི་འབྲེལ་གཟེར་ངེས་པ་མེད
 SynchronizationText.SyncNoRevisionAnchor	ཞུས་དཔེ: ཡི་གེའམ་ཤོག་ངོས་ཀྱི་འབྲེལ་གཟེར་ངེས་པ་མེད
 SynchronizationText.SyncNowFromTheActiveSource	འཇུག་བཞིན་པའི་ཁུངས་དཔེ་ནས་ད་ལྟ་མཉམ་བསྒྲིག
+SynchronizationText.SyncPassageMarked	བདམས་པའི་ཁུངས་དཔེ་གྲལ་དུ་བསྒྲིགས་པ · PDF ཤོག་ངོས་སུ་ལུང་ལ་རྟགས་བཏབ་པ
 SynchronizationText.SyncPdfOriginalLabel	PDF + མ་དཔེ
 SynchronizationText.SyncPdfRevisionLabel	PDF + ཞུས་དཔེ
 SynchronizationText.SyncPreparing	གླེགས་བམ་འདི་དག་གི་མཉམ་འགྲོས་གྲ་སྒྲིག་བཞིན་པ…

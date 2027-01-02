@@ -96,6 +96,8 @@ public sealed partial class StudioWindow
 
         public int Interval => Window.Options.Timing.SynchronizationMilliseconds;
 
+        public int? ShownPdfText => Window.PdfPages.ChosenText;
+
         internal SynchronizedBooks Books => field ??= new( this, Window.Views, Window._syncScroll, Window._synchronizing, Window._restoringLocations );
 
         public void UpdateTabs() => Window.TabActions.UpdateActiveDocumentTabs();
@@ -122,6 +124,8 @@ public sealed partial class StudioWindow
         public Task MovePdfAsync( int page, bool smooth, CancellationToken ct ) => smooth && Window.PdfPages.Continuous is { } continuous
             ? Window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct )
             : Window.PdfPages.RenderLivePdfAsync();
+
+        public Task<bool> MarkPassageAsync( ScanPassage? passage, CancellationToken ct ) => Window.PdfPages.MarkPassageAsync( passage, ct );
     }
 
     private void RegisterSynchronizationCommands()

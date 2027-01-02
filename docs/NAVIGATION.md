@@ -65,6 +65,13 @@ anchored comparison, so running headers, page numbers, OCR errors and other
 paragraph or file splits do not prevent a match. A page needs eight matched words
 to be located; an unmatched passage is reported instead of guessed.
 
+The matched words also give a passage its place on the page (#740). The lines that
+hold the paragraph of the caret, or the original's words of a selected change, are
+tinted and underlined on the scan and brought into view; a click on a word of the
+scan makes that word the place the books follow. A passage of whose words the scan
+has fewer than half, and a page that is damaged or has no text layer, show the page
+alone, and the status says that only the page is known.
+
 The PDF toolbar switches between one page at a time and a continuous column of
 every page. The column sizes each page from the PDF before rendering, renders only
 pages near the viewport and releases distant ones; the page under the upper

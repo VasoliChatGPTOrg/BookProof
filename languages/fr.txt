@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Modification sélectionnée localisée
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Brouillons de la Révision conservés ; appliquez-les ou abandonnez-les avant de localiser les modifications appliquées
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0} : aucune ancre de texte visible
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF : aucune page associée à cette modification
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF : seule la page de cette modification est connue
 DocumentSurfacesText.ChangeNavigationTruncated	{0} : la sélection continue au-delà de cette plage source
 DocumentSurfacesText.CopySelectedText	Copier le texte sélectionné
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Le document a changé dans une autre vue ; rouvrez ce paragraphe avant de le modifier.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Rectangle de référence manuel ; aucune v�
 PdfEvidenceText.PdfInspectorStatus	{0} · page PDF {1} sur {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Aucun aperçu PDF disponible.
 PdfEvidenceText.PdfNightColorsHelp	Couleurs de nuit (affichage seulement ; désactivez-les pour examiner les couleurs d’origine du scan)
+PdfEvidenceText.PdfPassageHelp	 Les lignes soulignées contiennent le passage trouvé dans les livres.
 PdfEvidenceText.PdfOriginalColors	Couleurs d’origine du scan
 PdfEvidenceText.PdfLabelEvidenceHelp	 Le rectangle en pointillé indique où le libellé de référence affiché a été lu.
 PdfEvidenceText.PdfRegionHelp	Rectangle de référence manuel. Il ne marque aucune modification comme vérifiée.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF : aucun repère de page source
 SynchronizationText.SyncNoOriginalAnchor	Original : aucune ancre de texte/page sans ambiguïté
 SynchronizationText.SyncNoRevisionAnchor	Révision : aucune ancre de texte/page sans ambiguïté
 SynchronizationText.SyncNowFromTheActiveSource	Synchroniser maintenant depuis la source active
+SynchronizationText.SyncPassageMarked	Sources sélectionnées alignées · passage marqué sur la page du PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Original
 SynchronizationText.SyncPdfRevisionLabel	PDF + Révision
 SynchronizationText.SyncPreparing	Préparation de la synchronisation de ces livres…

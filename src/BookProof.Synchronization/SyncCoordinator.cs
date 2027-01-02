@@ -13,6 +13,10 @@ public interface ISyncHost
     SyncPanes ActiveSyncPane { get; }
     SyncPanes Visible { get; }
     int PageCount { get; }
+
+    /// <summary>The place in the text of the shown scan page of the word the reader chose there, if any.</summary>
+    int? ShownPdfText { get; }
+
     int Interval { get; }
 
     void CancelChangeNavigation();
@@ -153,7 +157,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             if ( !operation.IsCurrent || !ReferenceEquals( session, host.Session ) || host.ActiveSyncPane != leader || group != ( state.EffectiveSyncGroup & host.Visible ) )
                 return;
             var viewport = reading && path is not null ? state.ViewFor( side, path ).Reading : null;
-            var plan = SyncPlanner.Plan( map, leader, group, location, viewport, session.Project.PdfPage, session.Project.PageMapping, host.PageCount );
+            var plan = SyncPlanner.Plan( map, leader, group, location, viewport, session.Project.PdfPage, session.Project.PageMapping, host.PageCount, host.ShownPdfText );
             var outcome = await plan.ApplyAsync( host.Followers, viewport, ct );
             if ( outcome is not null && operation.IsCurrent && ReferenceEquals( session, host.Session ) )
             {

@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	चुने गए परिवर्
 DocumentSurfacesText.ChangeNavigationDraftsRetained	संशोधित पाठ के ड्राफ़्ट सुरक्षित रखे गए; लागू हो चुके परिवर्तनों पर जाने से पहले उन्हें लागू करें या त्यागें
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: दिखने वाले पाठ में कोई एंकर नहीं
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: इस परिवर्तन के लिए कोई निर्धारित पृष्ठ एंकर नहीं
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: इस परिवर्तन का केवल पृष्ठ ज्ञात है
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: चयन इस स्रोत रेंज से आगे तक जाता है
 DocumentSurfacesText.CopySelectedText	चुना गया पाठ कॉपी करें
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	दस्तावेज़ दूसरे दृश्य में बदल गया; संपादित करने से पहले यह अनुच्छेद फिर से खोलें।
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	मैन्युअल संदर्भ �
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF पृष्ठ {1}, कुल {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF का पूर्वावलोकन उपलब्ध नहीं है।
 PdfEvidenceText.PdfNightColorsHelp	रात के रंग (केवल प्रदर्शन; स्कैन के मूल रंग देखने के लिए बंद करें)
+PdfEvidenceText.PdfPassageHelp	 रेखांकित पंक्तियों में पुस्तकों में मिला अंश है।
 PdfEvidenceText.PdfOriginalColors	स्कैन के मूल रंग
 PdfEvidenceText.PdfLabelEvidenceHelp	 टूटी रेखा वाला आयत वह जगह दिखाता है जहाँ से दिखाया गया संदर्भ लेबल पढ़ा गया।
 PdfEvidenceText.PdfRegionHelp	मैन्युअल संदर्भ आयत। इससे किसी परिवर्तन की पुष्टि नहीं होती।
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: स्रोत में पृष्�
 SynchronizationText.SyncNoOriginalAnchor	मूल: पाठ/पृष्ठ का कोई स्पष्ट एंकर नहीं
 SynchronizationText.SyncNoRevisionAnchor	संशोधित: पाठ/पृष्ठ का कोई स्पष्ट एंकर नहीं
 SynchronizationText.SyncNowFromTheActiveSource	सक्रिय स्रोत से अभी सिंक करें
+SynchronizationText.SyncPassageMarked	चुने गए स्रोत संरेखित · PDF पृष्ठ पर अंश चिह्नित
 SynchronizationText.SyncPdfOriginalLabel	PDF + मूल
 SynchronizationText.SyncPdfRevisionLabel	PDF + संशोधित
 SynchronizationText.SyncPreparing	इन पुस्तकों का सिंक्रनाइज़ेशन तैयार हो रहा है…

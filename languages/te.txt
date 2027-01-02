@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	ఎంచుకున్న మార�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	సవరణ ప్రతి డ్రాఫ్ట్‌లు అలాగే ఉన్నాయి; వర్తింపజేసిన మార్పులను గుర్తించే ముందు వాటిని వర్తింపజేయండి లేదా విస్మరించండి
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: కనిపించే టెక్స్ట్ యాంకర్ లేదు
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ఈ మార్పుకు నిర్ధారిత పేజీ యాంకర్ లేదు
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ఈ మార్పుకు పేజీ మాత్రమే తెలుసు
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ఎంపిక ఈ మూల పరిధిని దాటి కొనసాగుతోంది
 DocumentSurfacesText.CopySelectedText	ఎంచుకున్న టెక్స్ట్‌ను కాపీ చేయి
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	పత్రం మరో వీక్షణలో మారింది; సవరించే ముందు ఈ పేరాను మళ్లీ తెరవండి.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	మాన్యువల్ రిఫరె�
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF పేజీ {1}/{2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF ప్రివ్యూ అందుబాటులో లేదు.
 PdfEvidenceText.PdfNightColorsHelp	రాత్రి రంగులు (ప్రదర్శనకు మాత్రమే; స్కాన్ అసలు రంగులను పరిశీలించడానికి ఆఫ్ చేయండి)
+PdfEvidenceText.PdfPassageHelp	 క్రీగీత ఉన్న పంక్తుల్లో పుస్తకాల్లో కనుగొన్న భాగం ఉంది.
 PdfEvidenceText.PdfOriginalColors	స్కాన్ అసలు రంగులు
 PdfEvidenceText.PdfLabelEvidenceHelp	 చూపిన రిఫరెన్స్ లేబుల్‌ను ఎక్కడ చదివిందో గీతల దీర్ఘచతురస్రం గుర్తిస్తుంది.
 PdfEvidenceText.PdfRegionHelp	మాన్యువల్ రిఫరెన్స్ దీర్ఘచతురస్రం. ఇది ఏ మార్పునూ నిర్ధారించినట్లు గుర్తించదు.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: మూలంలో పేజీ మా�
 SynchronizationText.SyncNoOriginalAnchor	అసలు ప్రతి: స్పష్టమైన టెక్స్ట్/పేజీ యాంకర్ లేదు
 SynchronizationText.SyncNoRevisionAnchor	సవరణ ప్రతి: స్పష్టమైన టెక్స్ట్/పేజీ యాంకర్ లేదు
 SynchronizationText.SyncNowFromTheActiveSource	సక్రియ మూలం నుండి ఇప్పుడే సమకాలీకరించు
+SynchronizationText.SyncPassageMarked	ఎంచుకున్న మూలాలు సమలేఖనమయ్యాయి · PDF పేజీలో భాగం గుర్తించబడింది
 SynchronizationText.SyncPdfOriginalLabel	PDF + అసలు ప్రతి
 SynchronizationText.SyncPdfRevisionLabel	PDF + సవరణ ప్రతి
 SynchronizationText.SyncPreparing	ఈ పుస్తకాల సమకాలీకరణను సిద్ధం చేస్తోంది…

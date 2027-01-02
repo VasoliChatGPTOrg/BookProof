@@ -50,4 +50,30 @@ public sealed partial class NavigationMap
         }
         return covered == length && ranges.Count > 0 ? Array.AsReadOnly( [ .. ranges ] ) : null;
     }
+
+    // The scan's text layer gives a passage its place on the page, not only its page (#740).
+
+    /// <summary>The physical PDF page whose text matches an offset of a book's text, when the PDF has a text layer aligned to this book.</summary>
+    public int? PdfPageAt( BookSide side, int offset ) => For( side )?.PdfAlignment?.PageAt( offset );
+
+    /// <summary>The lines of a scan page that show the passage at a location, or null when its place on that page is not known.</summary>
+    public ScanPassage? ScanPassageAt( DocumentLocation location, int page )
+    {
+        // A caret in Code can name only its place in the source.
+        var named = location is not { BlockIndex: null, ElementId: null } ? location
+            : ProjectionOffset( location ) is { } offset ? LocationAt( location.Side, offset )?.Location : null;
+        return named is not null && PassageOf( named ) is { } passage ? For( named.Side )?.PdfAlignment?.PassageOn( page, passage.Start, passage.End ) : null;
+    }
+
+    /// <summary>
+    /// The lines of a scan page that show a range of a book's text. A range that the scan reads otherwise, such as one word that OCR
+    /// misread, is shown by the lines of its passage.
+    /// </summary>
+    public ScanPassage? ScanPassageAt( BookSide side, int start, int length, int page ) =>
+        For( side )?.PdfAlignment?.PassageOn( page, start, start + length )
+        ?? ( LocationAt( side, start ) is { } target ? ScanPassageAt( target.Location, page ) : null );
+
+    /// <summary>The book location of the word at a place in the text of a physical PDF page, or of the nearest matched word of that page.</summary>
+    public NavigationTarget? FromPdfText( int page, int place, BookSide side ) =>
+        For( side )?.PdfAlignment?.OffsetAt( page, place ) is var ( offset, exact ) ? LocationAt( side, offset, !exact ) : null;
 }

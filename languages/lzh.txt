@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	所選異文已得其處 · 偕行之�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	校本草稿皆存；先施行或捨之，而後可尋已定之異文
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}：無可見之文以為錨
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF：此異文未得其葉
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF：此異文惟知其葉
 DocumentSurfacesText.ChangeNavigationTruncated	{0}：所選出於此底文起訖之外
 DocumentSurfacesText.CopySelectedText	鈔所選之文
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	此篇已改於他觀；宜再開此段而後修。
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	手設之參照方域；未錄審驗。
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF 第{1}葉，凡{2}葉 · {3}
 PdfEvidenceText.PdfInspectorUnavailable	無 PDF 預覽可用。
 PdfEvidenceText.PdfNightColorsHelp	夜色（唯改所示；止之，以察影本原色）
+PdfEvidenceText.PdfPassageHelp	 下畫線之行，即諸本所得之文。
 PdfEvidenceText.PdfOriginalColors	影本原色
 PdfEvidenceText.PdfLabelEvidenceHelp	 虛線方域，示所列標號讀於何處。
 PdfEvidenceText.PdfRegionHelp	手設之參照方域。此不標異文為已驗。
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF：底文無葉記
 SynchronizationText.SyncNoOriginalAnchor	原本：無文或葉之錨而不兩可者
 SynchronizationText.SyncNoRevisionAnchor	校本：無文或葉之錨而不兩可者
 SynchronizationText.SyncNowFromTheActiveSource	自今本即偕行
+SynchronizationText.SyncPassageMarked	所選諸本已齊 · 其文已識於 PDF 之葉
 SynchronizationText.SyncPdfOriginalLabel	PDF + 原本
 SynchronizationText.SyncPdfRevisionLabel	PDF + 校本
 SynchronizationText.SyncPreparing	方為此諸書備偕行…

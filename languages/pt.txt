@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Alteração selecionada localizada · 
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Rascunhos da Revisão mantidos; aplique-os ou descarte-os antes de localizar alterações aplicadas
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nenhuma âncora de texto visível
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: nenhuma âncora de página determinada para esta alteração
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: só se conhece a página desta alteração
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: a seleção continua além deste intervalo do código-fonte
 DocumentSurfacesText.CopySelectedText	Copiar texto selecionado
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	O documento mudou em outra exibição; reabra este parágrafo antes de editar.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Retângulo de referência manual; nenhuma ver
 PdfEvidenceText.PdfInspectorStatus	{0} · página do PDF {1} de {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Nenhuma prévia do PDF disponível.
 PdfEvidenceText.PdfNightColorsHelp	Cores noturnas (somente na tela; desative para examinar as cores originais da digitalização)
+PdfEvidenceText.PdfPassageHelp	 As linhas sublinhadas contêm a passagem encontrada nos livros.
 PdfEvidenceText.PdfOriginalColors	Cores originais da digitalização
 PdfEvidenceText.PdfLabelEvidenceHelp	 O retângulo tracejado marca onde o rótulo de referência mostrado foi lido.
 PdfEvidenceText.PdfRegionHelp	Retângulo de referência manual. Isso não marca nenhuma alteração como verificada.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: sem marca de página da edição
 SynchronizationText.SyncNoOriginalAnchor	Original: sem âncora inequívoca de texto/página
 SynchronizationText.SyncNoRevisionAnchor	Revisão: sem âncora inequívoca de texto/página
 SynchronizationText.SyncNowFromTheActiveSource	Sincronizar agora a partir da origem ativa
+SynchronizationText.SyncPassageMarked	Origens selecionadas alinhadas · passagem marcada na página do PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Original
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revisão
 SynchronizationText.SyncPreparing	Preparando a sincronização destes livros…

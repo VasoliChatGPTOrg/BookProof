@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Mutatio selecta inventa est · grex co
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Schemata Recognitionis retenta sunt; applica vel abjice ea antequam mutationes ratas quæras
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nulla ancora textus visibilis
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: pro hac mutatione nulla ancora paginæ inventa est
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: hujus mutationis sola pagina cognita est
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: selectio ultra hoc intervallum fontis pergit
 DocumentSurfacesText.CopySelectedText	Exscribe textum selectum
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Documentum in alio conspectu mutatum est; iterum aperi hanc paragraphum antequam eam recenseas.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Rectangulum comparandum manu positum; nulla c
 PdfEvidenceText.PdfInspectorStatus	{0} · pagina PDF {1} ex {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Prævisio PDF non præsto est.
 PdfEvidenceText.PdfNightColorsHelp	Colores nocturni (tantum in conspectu; exstingue eos, ut colores originales imaginis scansæ inspicias)
+PdfEvidenceText.PdfPassageHelp	 Lineæ subductæ locum in libris inventum continent.
 PdfEvidenceText.PdfOriginalColors	Colores originales imaginis scansæ
 PdfEvidenceText.PdfLabelEvidenceHelp	 Rectangulum lineis interruptis signat ubi pittacium remissionis ostensum lectum est.
 PdfEvidenceText.PdfRegionHelp	Rectangulum comparandum manu positum. Nullam mutationem ut comprobatam signat.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: fons signum paginæ non habet
 SynchronizationText.SyncNoOriginalAnchor	Originale: nulla ancora textus vel paginæ non ambigua
 SynchronizationText.SyncNoRevisionAnchor	Recognitio: nulla ancora textus vel paginæ non ambigua
 SynchronizationText.SyncNowFromTheActiveSource	Synchroniza nunc secundum fontem activum
+SynchronizationText.SyncPassageMarked	Fontes selecti collineati sunt · locus in pagina PDF signatus est
 SynchronizationText.SyncPdfOriginalLabel	PDF + Originale
 SynchronizationText.SyncPdfRevisionLabel	PDF + Recognitio
 SynchronizationText.SyncPreparing	Synchronizatio horum librorum paratur…

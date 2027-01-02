@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Varians selecta inventa est · in synt
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Schedae Recensionis servatae sunt; applica vel abjice, antequam variantes confirmatas quaeras
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nulla ancora textus visibilis
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: nulla certa ancora paginae huic varianti respondet
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: huius varietatis sola pagina nota est
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: selectio ultra hoc intervallum fontis pergit
 DocumentSurfacesText.CopySelectedText	Exscribe textum selectum
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Documentum in alio aspectu mutatum est; hanc paragraphum iterum aperi, antequam redigas.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Quadrangulum collationis manu positum; compro
 PdfEvidenceText.PdfInspectorStatus	{0} · pagina PDF {1} ex {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Nullum specimen PDF praesto est.
 PdfEvidenceText.PdfNightColorsHelp	Colores nocturni (tantum in aspectu; suspende eos, ut colores genuinos phototypi inspicias)
+PdfEvidenceText.PdfPassageHelp	 Versus lineis subductis signati locum in libris inventum continent.
 PdfEvidenceText.PdfOriginalColors	Colores phototypi genuini
 PdfEvidenceText.PdfLabelEvidenceHelp	 Quadrangulum lineolis descriptum locum notat, ubi nota paginae ostensa lecta est.
 PdfEvidenceText.PdfRegionHelp	Quadrangulum collationis manu positum. Nullam variantem comprobatam notat.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: nullum signum paginae fontis
 SynchronizationText.SyncNoOriginalAnchor	Archetypum: nulla ancora textus vel paginae certa
 SynchronizationText.SyncNoRevisionAnchor	Recensio: nulla ancora textus vel paginae certa
 SynchronizationText.SyncNowFromTheActiveSource	Synchroniza nunc a fonte activo
+SynchronizationText.SyncPassageMarked	Fontes selecti accommodati sunt · locus in pagina PDF notatus est
 SynchronizationText.SyncPdfOriginalLabel	PDF + Archetypum
 SynchronizationText.SyncPdfRevisionLabel	PDF + Recensio
 SynchronizationText.SyncPreparing	Synchronismus his libris paratur…

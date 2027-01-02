@@ -27,7 +27,7 @@ public sealed partial class PreparationChecks
     private const int LargeScrollSteps = 8;
 
     /// <summary>A scan-like PDF with one line of text on each page, written with exact cross-reference offsets.</summary>
-    private static byte[] LargeScanPdf( int pages )
+    internal static byte[] LargeScanPdf( int pages )
     {
         List<string> objects = [ "<< /Type /Catalog /Pages 2 0 R >>",
             $"<< /Type /Pages /Kids [ {string.Join( " ", Enumerable.Range( 0, pages ).Select( page => $"{4 + page * 2} 0 R" ) )} ] /Count {pages} >>",

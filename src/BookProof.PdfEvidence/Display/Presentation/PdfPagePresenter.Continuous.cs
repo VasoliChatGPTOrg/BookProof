@@ -22,6 +22,7 @@ public sealed partial class PdfPagePresenter
         view.Viewport.ScrollChanged += ( _, _ ) => CapturePdfReading();
         view.PageChanged += ShowContinuousPdfPage;
         view.ScrollToPage( Session.Project.PdfPage, State.PdfView.Page == Session.Project.PdfPage ? State.PdfView.ViewportY : 0 );
+        ShowPassage();
         return view.Viewport;
     }
 
@@ -53,6 +54,7 @@ public sealed partial class PdfPagePresenter
             return;
         Session.ShowPdfPage( page );
         Session.Touch();
+        ForgetWordBeside( page );
         State.PdfView.Page = page;
         _livePdfPageInput?.Value = page;
 
@@ -71,6 +73,7 @@ public sealed partial class PdfPagePresenter
         {
             var fraction = State.PdfView.Page == page ? State.PdfView.ViewportY : 0;
             State.PdfView.Page = page;
+            ForgetWordBeside( page );
             view.ScrollToPage( page, fraction );
             _livePdfPageInput?.Value = page;
         }
@@ -87,6 +90,7 @@ public sealed partial class PdfPagePresenter
     {
         State.PdfView.Page = page;
         State.PdfView.ViewportY = 0;
+        ForgetWordBeside( page );
         view.ShowPage( page );
         _livePdfPageInput?.Value = page;
 

@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Modificarea selectată a fost localiza
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Ciornele reviziei au fost păstrate; aplicați-le sau renunțați la ele înainte de a localiza modificările aplicate
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: nicio ancoră de text vizibilă
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: nicio ancoră de pagină determinată pentru această modificare
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: pentru această modificare se cunoaște doar pagina
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: selecția continuă dincolo de acest interval al sursei
 DocumentSurfacesText.CopySelectedText	Copiere text selectat
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Documentul s-a modificat în altă vizualizare; redeschideți acest paragraf înainte de a-l edita.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Dreptunghi de referință manual; nu s-a înr
 PdfEvidenceText.PdfInspectorStatus	{0} · pagina PDF {1} din {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Nicio previzualizare PDF disponibilă.
 PdfEvidenceText.PdfNightColorsHelp	Culori de noapte (doar la afișare; dezactivați-le pentru a examina culorile originale ale scanării)
+PdfEvidenceText.PdfPassageHelp	 Rândurile subliniate conțin pasajul găsit în cărți.
 PdfEvidenceText.PdfOriginalColors	Culorile originale ale scanării
 PdfEvidenceText.PdfLabelEvidenceHelp	 Dreptunghiul cu linie întreruptă arată unde a fost citită eticheta de referință afișată.
 PdfEvidenceText.PdfRegionHelp	Dreptunghi de referință manual. Nu marchează nicio modificare ca verificată.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: niciun marcator de pagină în sursă
 SynchronizationText.SyncNoOriginalAnchor	Original: nicio ancoră neambiguă de text sau pagină
 SynchronizationText.SyncNoRevisionAnchor	Revizie: nicio ancoră neambiguă de text sau pagină
 SynchronizationText.SyncNowFromTheActiveSource	Sincronizare acum după sursa activă
+SynchronizationText.SyncPassageMarked	Sursele selectate au fost aliniate · pasajul este marcat pe pagina PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Original
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revizie
 SynchronizationText.SyncPreparing	Se pregătește sincronizarea pentru aceste cărți…

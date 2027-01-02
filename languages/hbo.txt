@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	החליפה הנבחרת נמצאה �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	גלמי המשנה נשמרו; הקם או השלך אותם בטרם תבקש את מקומות החליפות אשר הוקמו
 DocumentSurfacesText.ChangeNavigationNoAnchor	⁨{0}⁩: אין יתד בדברים הנראים
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: לא נמצאה יתד דלת לחליפה הזאת
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: רק דלת החליפה הזאת נודעה
 DocumentSurfacesText.ChangeNavigationTruncated	⁨{0}⁩: הנבחר עובר את גבול המקור הזה
 DocumentSurfacesText.CopySelectedText	העתק את הדברים הנבחרים
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	המגלה שנתה במראה אחר; פתח את הפסקה הזאת שנית בטרם תתקן אותה.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	רבוע אזכרה אשר הושם ביד; �
 PdfEvidenceText.PdfInspectorStatus	⁨{0}⁩ · דלת PDF ⁨{1}⁩ מן ⁨{2}⁩ · ⁨{3}⁩
 PdfEvidenceText.PdfInspectorUnavailable	אין מחזה PDF.
 PdfEvidenceText.PdfNightColorsHelp	צבעי לילה (רק למראה; השבת אותם לראות את צבעי הצלם הקדמונים)
+PdfEvidenceText.PdfPassageHelp	 השורות אשר קו תחתיהן תכלנה את המאמר הנמצא בספרים.
 PdfEvidenceText.PdfOriginalColors	צבעי הצלם הקדמונים
 PdfEvidenceText.PdfLabelEvidenceHelp	 הרבוע העשוי קוים קוים יראה את המקום אשר נקרא שם מכתב האזכרה הנראה.
 PdfEvidenceText.PdfRegionHelp	רבוע אזכרה אשר הושם ביד. לא יקים אמנה לשום חליפה.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: אין תו דלת במקור
 SynchronizationText.SyncNoOriginalAnchor	הקדמוני: אין יתד אחת ברורה בדברים או בדלת
 SynchronizationText.SyncNoRevisionAnchor	המשנה: אין יתד אחת ברורה בדברים או בדלת
 SynchronizationText.SyncNowFromTheActiveSource	ישר עתה מן המקור הפועל
+SynchronizationText.SyncPassageMarked	המקורות הנבחרים ישרים · המאמר מסומן על דלת ה־PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + הקדמוני
 SynchronizationText.SyncPdfRevisionLabel	PDF + המשנה
 SynchronizationText.SyncPreparing	מכין את הלכת יחדו לספרים האלה…

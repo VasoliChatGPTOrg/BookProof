@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Geselecteerde wijziging gevonden · Ve
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Concepten van de revisie behouden; gebruik Toepassen of Verwerpen voordat u vastgelegde wijzigingen opzoekt
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: geen zichtbaar tekstanker
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: geen paginaplaats gevonden voor deze wijziging
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: van deze wijziging is alleen de pagina bekend
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: de selectie loopt door voorbij dit bronbereik
 DocumentSurfacesText.CopySelectedText	Geselecteerde tekst kopiëren
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Het document is in een andere weergave gewijzigd; open deze alinea opnieuw voordat u die bewerkt.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Handmatige referentierechthoek; geen verifica
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-pagina {1} van {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Geen PDF-voorbeeld beschikbaar.
 PdfEvidenceText.PdfNightColorsHelp	Nachtkleuren (alleen weergave; schakel uit om de oorspronkelijke scankleuren te bekijken)
+PdfEvidenceText.PdfPassageHelp	 De onderstreepte regels bevatten de passage die in de boeken is gevonden.
 PdfEvidenceText.PdfOriginalColors	Oorspronkelijke scankleuren
 PdfEvidenceText.PdfLabelEvidenceHelp	 De gestreepte rechthoek geeft aan waar het weergegeven verwijzingslabel is gelezen.
 PdfEvidenceText.PdfRegionHelp	Handmatige referentierechthoek. Hiermee wordt geen wijziging als geverifieerd gemarkeerd.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: geen paginamarkering in bron
 SynchronizationText.SyncNoOriginalAnchor	Origineel: geen eenduidig tekst- of pagina-anker
 SynchronizationText.SyncNoRevisionAnchor	Revisie: geen eenduidig tekst- of pagina-anker
 SynchronizationText.SyncNowFromTheActiveSource	Nu synchroniseren vanaf de actieve bron
+SynchronizationText.SyncPassageMarked	Geselecteerde bronnen uitgelijnd · passage gemarkeerd op de PDF-pagina
 SynchronizationText.SyncPdfOriginalLabel	PDF + Origineel
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revisie
 SynchronizationText.SyncPreparing	Synchronisatie voor deze boeken voorbereiden…

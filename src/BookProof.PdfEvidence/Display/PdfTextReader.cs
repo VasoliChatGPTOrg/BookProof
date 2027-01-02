@@ -76,6 +76,36 @@ public static partial class PdfTextReader
     }
 
     /// <summary>
+    /// The index in the text <see cref="Read"/> gave for a page, counted from 1, of the character shown at a point, given in fractions of
+    /// the page's width and height from its top left as it is displayed; null where no character stands, and after one outside the Basic
+    /// Multilingual Plane, as for <see cref="Rectangles"/>.
+    /// </summary>
+    public static int? IndexAt( ImmutableArray<byte> pdf, int page, Point point, CancellationToken ct )
+    {
+        return Opened( pdf, null, Found );
+
+        int? Found( PdfiumDocument document )
+        {
+            ct.ThrowIfCancellationRequested();
+            return page < 1 || page > document.PageCount ? null : Locked( () => OnTextPage<int?>( document,
+                page - 1,
+                null,
+                ( handle, text ) =>
+            {
+                var ( x, y ) = ( ( int ) Math.Round( point.X * FractionScale ), ( int ) Math.Round( point.Y * FractionScale ) );
+                if ( NativeMethods.FPDF_DeviceToPage( handle, 0, 0, FractionScale, FractionScale, 0, x, y, out var pageX, out var pageY ) == 0 )
+                    return null;
+                var character = NativeMethods.FPDFText_GetCharIndexAtPos( text, pageX, pageY, PointTolerance, PointTolerance );
+                var index = character < 0 ? - 1 : NativeMethods.FPDFText_GetTextIndexFromCharIndex( text, character );
+                return index < 0 || index >= RawText( text ).Length || RawText( text ).AsSpan( 0, index + 1 ).IndexOfAnyInRange( FirstSurrogate, LastSurrogate ) >= 0 ? null : index;
+            } ) );
+        }
+    }
+
+    /// <summary>A point this many page units beside a glyph, such as one between two words or two lines, still means that glyph.</summary>
+    private const double PointTolerance = 6;
+
+    /// <summary>
     /// Runs <paramref name="read"/> on the PDF opened from its own bytes, or answers <paramref name="unreadable"/> when PDFium cannot
     /// open it. The reader takes the lock for each call it makes on the document.
     /// </summary>
@@ -244,9 +274,21 @@ public static partial class PdfTextReader
         [ LibraryImport( Library ) ]
         public static partial int FPDFText_GetCharIndexFromTextIndex( nint text, int textIndex );
 
+        /// <summary>The index in <see cref="FPDFText_GetText"/>'s result of a character, or -1.</summary>
+        [ LibraryImport( Library ) ]
+        public static partial int FPDFText_GetTextIndexFromCharIndex( nint text, int index );
+
+        /// <summary>The character at or near a point of the page, or a negative number.</summary>
+        [ LibraryImport( Library ) ]
+        public static partial int FPDFText_GetCharIndexAtPos( nint text, double x, double y, double toleranceX, double toleranceY );
+
         /// <summary>The glyph's box in page units, whose vertical axis points up; zero when the character has none.</summary>
         [ LibraryImport( Library ) ]
         public static partial int FPDFText_GetCharBox( nint text, int index, out double left, out double right, out double bottom, out double top );
+
+        /// <summary>The page's point shown at a point of a display area of the given size; zero on failure.</summary>
+        [ LibraryImport( Library ) ]
+        public static partial int FPDF_DeviceToPage( nint page, int startX, int startY, int sizeX, int sizeY, int rotate, int deviceX, int deviceY, out double pageX, out double pageY );
 
         /// <summary>A point of the page on a display area of the given size, as the page is rendered onto it; zero on failure.</summary>
         [ LibraryImport( Library ) ]

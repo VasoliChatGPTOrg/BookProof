@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Ausgewählte Änderung gefunden · gek
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Revisionsentwürfe bleiben erhalten; wenden Sie sie an oder verwerfen Sie sie, bevor Sie übernommene Änderungen ansteuern
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: kein sichtbarer Textanker
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: kein zugeordneter Seitenanker für diese Änderung
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: Von dieser Änderung ist nur die Seite bekannt
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: Die Auswahl reicht über diesen Quellbereich hinaus
 DocumentSurfacesText.CopySelectedText	Ausgewählten Text kopieren
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Das Dokument wurde in einer anderen Ansicht geändert; öffnen Sie diesen Absatz vor dem Bearbeiten erneut.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Manuelles Referenzrechteck; keine Bestätigun
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-Seite {1} von {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Keine PDF-Vorschau verfügbar.
 PdfEvidenceText.PdfNightColorsHelp	Nachtfarben (nur Anzeige; ausschalten, um die Originalfarben des Scans zu sehen)
+PdfEvidenceText.PdfPassageHelp	 Die unterstrichenen Zeilen enthalten die in den Büchern gefundene Textstelle.
 PdfEvidenceText.PdfOriginalColors	Originalfarben des Scans
 PdfEvidenceText.PdfLabelEvidenceHelp	 Das gestrichelte Rechteck zeigt, wo die angezeigte Referenzbezeichnung gelesen wurde.
 PdfEvidenceText.PdfRegionHelp	Manuelles Referenzrechteck. Es kennzeichnet keine Änderung als bestätigt.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: keine Seitenmarke der Quelle
 SynchronizationText.SyncNoOriginalAnchor	Original: kein eindeutiger Text- oder Seitenanker
 SynchronizationText.SyncNoRevisionAnchor	Revision: kein eindeutiger Text- oder Seitenanker
 SynchronizationText.SyncNowFromTheActiveSource	Jetzt nach der aktiven Quelle synchronisieren
+SynchronizationText.SyncPassageMarked	Ausgewählte Quellen ausgerichtet · Textstelle auf der PDF-Seite markiert
 SynchronizationText.SyncPdfOriginalLabel	PDF + Original
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revision
 SynchronizationText.SyncPreparing	Synchronisierung dieser Bücher wird vorbereitet…

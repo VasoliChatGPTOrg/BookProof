@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Perubahan terpilih ditemukan · Grup t
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Draf revisi dipertahankan; Terapkan/buang sebelum mencari lokasi perubahan yang diterapkan
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: tidak ada jangkar teks yang terlihat
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: tidak ada jangkar halaman yang pasti untuk perubahan ini
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: hanya halaman perubahan ini yang diketahui
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: pilihan berlanjut di luar rentang sumber ini
 DocumentSurfacesText.CopySelectedText	Salin teks yang dipilih
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Dokumen berubah di tampilan lain; buka lagi paragraf ini sebelum mengedit.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Kotak rujukan manual; verifikasi tinjauan tid
 PdfEvidenceText.PdfInspectorStatus	{0} · halaman PDF {1} dari {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Pratinjau PDF tidak tersedia.
 PdfEvidenceText.PdfNightColorsHelp	Warna malam (hanya tampilan; nonaktifkan untuk memeriksa warna pindaian asli)
+PdfEvidenceText.PdfPassageHelp	 Baris bergaris bawah memuat bagian yang ditemukan dalam buku.
 PdfEvidenceText.PdfOriginalColors	Warna pindaian asli
 PdfEvidenceText.PdfLabelEvidenceHelp	 Kotak bergaris putus-putus menandai tempat label rujukan yang ditampilkan terbaca.
 PdfEvidenceText.PdfRegionHelp	Kotak rujukan manual. Kotak ini tidak menandai perubahan apa pun sebagai terverifikasi.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: tidak ada penanda halaman sumber
 SynchronizationText.SyncNoOriginalAnchor	Asli: tidak ada jangkar teks/halaman yang jelas
 SynchronizationText.SyncNoRevisionAnchor	Revisi: tidak ada jangkar teks/halaman yang jelas
 SynchronizationText.SyncNowFromTheActiveSource	Sinkronkan sekarang dari sumber aktif
+SynchronizationText.SyncPassageMarked	Sumber terpilih diselaraskan · bagian ditandai di halaman PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Asli
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revisi
 SynchronizationText.SyncPreparing	Menyiapkan sinkronisasi untuk kedua buku ini…

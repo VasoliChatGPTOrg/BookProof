@@ -37,10 +37,35 @@ public sealed partial class PdfReferenceImage : Image
         }
     }
 
+    /// <summary>
+    /// The lines of the passage that the books show (#740), as fractions of the page; each is tinted and underlined, which tells them apart
+    /// from the outlined rectangles without relying on color.
+    /// </summary>
+    public ImmutableArray<Rect> Passage
+    {
+        get;
+        set
+        {
+            field = value;
+            _overlay.InvalidateVisual();
+        }
+    } = [];
+
     public Rect LabelEvidenceBounds => LabelEvidence is { } fractions ? OnImage( fractions ) : default;
 
     /// <summary>A rectangle given as fractions of the page, in the image's own coordinates.</summary>
     private Rect OnImage( Rect fractions ) => new( fractions.X * Bounds.Width, fractions.Y * Bounds.Height, fractions.Width * Bounds.Width, fractions.Height * Bounds.Height );
+
+    /// <summary>Scrolls the smallest distance that shows a part of the page, given as fractions of it.</summary>
+    public void Reveal( Rect fractions )
+    {
+        UpdateLayout();
+        this.BringIntoView( OnImage( fractions ).Inflate( RevealMargin ) );
+        UpdateLayout();
+    }
+
+    /// <summary>Text around a revealed part of the page that stays in view with it, in device-independent pixels.</summary>
+    private const double RevealMargin = 24;
 
     public PdfReferenceImage()
     {
@@ -72,9 +97,15 @@ public sealed partial class PdfReferenceImage : Image
             if ( owner.RegionBrush is null )
                 return;
 
+            IBrush fill = owner.RegionBrush is ISolidColorBrush brush ? new SolidColorBrush( brush.Color, .15 ) : Brushes.Transparent;
+            foreach ( var line in owner.Passage.Select( owner.OnImage ) )
+            {
+                context.FillRectangle( fill, line );
+                context.FillRectangle( owner.RegionBrush, new( line.X, line.Bottom, line.Width, OutlineThickness ) );
+            }
+
             if ( owner.Region is not null )
             {
-                IBrush fill = owner.RegionBrush is ISolidColorBrush brush ? new SolidColorBrush( brush.Color, .15 ) : Brushes.Transparent;
                 context.DrawRectangle( fill, new Pen( owner.RegionBrush, OutlineThickness ), owner.RegionBounds );
             }
 

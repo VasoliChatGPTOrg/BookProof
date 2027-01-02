@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Đã định vị thay đổi đã ch�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Bản nháp hiệu đính được giữ lại; hãy áp dụng hoặc bỏ chúng trước khi định vị thay đổi đã áp dụng
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: không có điểm neo văn bản hiển thị
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: không xác định được điểm neo trang cho thay đổi này
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: chỉ biết trang của thay đổi này
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: vùng chọn tiếp tục ra ngoài khoảng nguồn này
 DocumentSurfacesText.CopySelectedText	Sao chép văn bản đã chọn
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Tài liệu đã thay đổi trong một dạng xem khác; hãy mở lại đoạn văn này trước khi chỉnh sửa.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Khung đối chiếu thủ công; chưa ghi x
 PdfEvidenceText.PdfInspectorStatus	{0} · trang PDF {1} trên {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Không có bản xem trước PDF.
 PdfEvidenceText.PdfNightColorsHelp	Màu ban đêm (chỉ hiển thị; tắt để xem màu gốc của bản quét)
+PdfEvidenceText.PdfPassageHelp	 Các dòng gạch chân chứa đoạn tìm thấy trong sách.
 PdfEvidenceText.PdfOriginalColors	Màu gốc của bản quét
 PdfEvidenceText.PdfLabelEvidenceHelp	 Khung nét đứt đánh dấu nơi đọc được nhãn tham chiếu đang hiện.
 PdfEvidenceText.PdfRegionHelp	Khung đối chiếu thủ công. Khung này không đánh dấu thay đổi nào là đã xác minh.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: nguồn không có mốc trang
 SynchronizationText.SyncNoOriginalAnchor	Bản gốc: không có điểm neo văn bản/trang rõ ràng
 SynchronizationText.SyncNoRevisionAnchor	Bản hiệu đính: không có điểm neo văn bản/trang rõ ràng
 SynchronizationText.SyncNowFromTheActiveSource	Đồng bộ ngay từ nguồn hiện hoạt
+SynchronizationText.SyncPassageMarked	Đã căn các nguồn đã chọn · đã đánh dấu đoạn trên trang PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Bản gốc
 SynchronizationText.SyncPdfRevisionLabel	PDF + Bản hiệu đính
 SynchronizationText.SyncPreparing	Đang chuẩn bị đồng bộ cho các sách này…

@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	चितपरिवर्तनं �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	शोधितपाठस्य पाण्डुलेखाः रक्षिताः; स्थिरीकृतपरिवर्तनानाम् अन्वेषणात् पूर्वं ते प्रयुज्यन्तां त्यज्यन्तां वा
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: पाठे दृश्यः स्थिरबिन्दुः नास्ति
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: अस्य परिवर्तनस्य पृष्ठे निश्चितः स्थिरबिन्दुः नास्ति
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: अस्य परिवर्तनस्य पृष्ठमेव ज्ञातम्
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: चयनम् अस्याः आकरव्याप्तेः परम् अनुवर्तते
 DocumentSurfacesText.CopySelectedText	चितपाठः प्रतिलिख्यताम्
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	प्रलेखः अन्यस्मिन् दृश्ये परिवर्तितः; सम्पादनात् पूर्वम् अयम् अनुच्छेदः पुनः उद्घाट्यताम्।
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	हस्तकृतं सन्दर्�
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-पृष्ठम् {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF-पूर्वदर्शनम् अनुपलब्धम्।
 PdfEvidenceText.PdfNightColorsHelp	रात्रिवर्णाः (दर्शनमात्रे; पृष्ठबिम्बस्य मूलवर्णान् द्रष्टुं निष्क्रियाः क्रियन्ताम्)
+PdfEvidenceText.PdfPassageHelp	 अधोरेखिताः पङ्क्तयः पुस्तकेषु लब्धं पाठांशं धारयन्ति।
 PdfEvidenceText.PdfOriginalColors	पृष्ठबिम्बस्य मूलवर्णाः
 PdfEvidenceText.PdfLabelEvidenceHelp	 खण्डितरेखम् आयतं तत् स्थानं दर्शयति यत्र दर्शितः सन्दर्भनामाङ्कः पठितः।
 PdfEvidenceText.PdfRegionHelp	हस्तकृतं सन्दर्भायतम्। अनेन किमपि परिवर्तनं प्रमाणीकृतं न भवति।
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: आकरपृष्ठचिह्न
 SynchronizationText.SyncNoOriginalAnchor	मूलम्: असन्दिग्धः पाठस्य पृष्ठस्य वा स्थिरबिन्दुः नास्ति
 SynchronizationText.SyncNoRevisionAnchor	शोधितम्: असन्दिग्धः पाठस्य पृष्ठस्य वा स्थिरबिन्दुः नास्ति
 SynchronizationText.SyncNowFromTheActiveSource	सक्रियाकरात् अधुना सहचलनं क्रियताम्
+SynchronizationText.SyncPassageMarked	चिताः आकराः समरेखिताः · PDF-पृष्ठे पाठांशः अङ्कितः
 SynchronizationText.SyncPdfOriginalLabel	PDF + मूलम्
 SynchronizationText.SyncPdfRevisionLabel	PDF + शोधितम्
 SynchronizationText.SyncPreparing	एतयोः ग्रन्थयोः सहचलनं सज्जीक्रियते…

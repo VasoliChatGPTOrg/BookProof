@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Η επιλεγμένη αλλαγή �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Τα προσχέδια της Αναθεώρησης διατηρήθηκαν· εφαρμόστε τα ή απορρίψτε τα πριν εντοπίσετε εφαρμοσμένες αλλαγές
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: δεν υπάρχει ορατό σημείο κειμένου
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: δεν βρέθηκε σημείο σελίδας για αυτή την αλλαγή
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: για αυτή την αλλαγή είναι γνωστή μόνο η σελίδα
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: η επιλογή συνεχίζεται πέρα από αυτή την περιοχή της πηγής
 DocumentSurfacesText.CopySelectedText	Αντιγραφή επιλεγμένου κειμένου
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Το έγγραφο άλλαξε σε άλλη προβολή· ανοίξτε ξανά αυτή την παράγραφο πριν την επεξεργαστείτε.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Μη αυτόματο ορθογώνιο αν
 PdfEvidenceText.PdfInspectorStatus	{0} · σελίδα PDF {1} από {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Δεν υπάρχει διαθέσιμη προεπισκόπηση PDF.
 PdfEvidenceText.PdfNightColorsHelp	Νυχτερινά χρώματα (μόνο στην οθόνη· απενεργοποιήστε τα για να δείτε τα αρχικά χρώματα της σάρωσης)
+PdfEvidenceText.PdfPassageHelp	 Οι υπογραμμισμένες γραμμές περιέχουν το χωρίο που βρέθηκε στα βιβλία.
 PdfEvidenceText.PdfOriginalColors	Αρχικά χρώματα σάρωσης
 PdfEvidenceText.PdfLabelEvidenceHelp	 Το διακεκομμένο ορθογώνιο δείχνει πού διαβάστηκε η εμφανιζόμενη ετικέτα αναφοράς.
 PdfEvidenceText.PdfRegionHelp	Μη αυτόματο ορθογώνιο αναφοράς. Δεν σημαίνει ότι κάποια αλλαγή έχει επαληθευτεί.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: καμία σήμανση σελίδα�
 SynchronizationText.SyncNoOriginalAnchor	Πρωτότυπο: καμία μονοσήμαντη άγκυρα κειμένου/σελίδας
 SynchronizationText.SyncNoRevisionAnchor	Αναθεώρηση: καμία μονοσήμαντη άγκυρα κειμένου/σελίδας
 SynchronizationText.SyncNowFromTheActiveSource	Συγχρονισμός τώρα από την ενεργή πηγή
+SynchronizationText.SyncPassageMarked	Οι επιλεγμένες πηγές ευθυγραμμίστηκαν · το χωρίο σημειώθηκε στη σελίδα PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Πρωτότυπο
 SynchronizationText.SyncPdfRevisionLabel	PDF + Αναθεώρηση
 SynchronizationText.SyncPreparing	Προετοιμασία συγχρονισμού για αυτά τα βιβλία…

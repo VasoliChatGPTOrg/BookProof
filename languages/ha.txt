@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	An gano wurin canjin da aka zaɓa · r
 DocumentSurfacesText.ChangeNavigationDraftsRetained	An riƙe daftarorin Gyararre; aiwatar ko yi watsi da su kafin gano wurin tabbatattun canje-canje
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: babu angar rubutu da ake gani
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ba a gano angar shafi don wannan canji ba
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: shafin wannan canji kawai aka sani
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: zaɓin ya wuce wannan kewayon tushe
 DocumentSurfacesText.CopySelectedText	Kwafa rubutun da aka zaɓa
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Takardar ta canza a wani nuni; sake buɗe wannan sakin layi kafin gyarawa.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Firam ɗin ishara na hannu; ba a yi rikodin t
 PdfEvidenceText.PdfInspectorStatus	{0} · shafin PDF {1} cikin {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Babu samfotin PDF.
 PdfEvidenceText.PdfNightColorsHelp	Launukan dare (nuni kawai; kashe su don duba launukan sikan na asali)
+PdfEvidenceText.PdfPassageHelp	 Layukan da aka ja wa layi a ƙasa suna ɗauke da wurin da aka samo a littattafan.
 PdfEvidenceText.PdfOriginalColors	Launukan sikan na asali
 PdfEvidenceText.PdfLabelEvidenceHelp	 Firam mai yankakken layi yana nuna inda aka karanta lakabin isharar da ake nunawa.
 PdfEvidenceText.PdfRegionHelp	Firam ɗin ishara na hannu. Wannan ba ya nuna cewa an tabbatar da wani canji.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: babu alamar shafi a tushe
 SynchronizationText.SyncNoOriginalAnchor	Asali: babu angar rubutu/shafi marar ruɗani
 SynchronizationText.SyncNoRevisionAnchor	Gyararre: babu angar rubutu/shafi marar ruɗani
 SynchronizationText.SyncNowFromTheActiveSource	Yi aiki tare yanzu daga tushe mai aiki
+SynchronizationText.SyncPassageMarked	An daidaita tushen da aka zaɓa · an yi alama a wurin a shafin PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Asali
 SynchronizationText.SyncPdfRevisionLabel	PDF + Gyararre
 SynchronizationText.SyncPreparing	Ana shirya aiki tare don waɗannan littattafai…

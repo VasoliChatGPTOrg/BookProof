@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	चिणिअं परिवत्�
 DocumentSurfacesText.ChangeNavigationDraftsRetained	संसोहणस्स पंडुलेहा रक्खिआ; लिहिआइं परिवत्तणाइं ढंढोलिउं पढमं ते पउंजेह उज्झेह वा
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: दिट्ठो पाढणंगरो णत्थि
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: इमस्स परिवत्तणस्स णिच्छिओ पिट्ठणंगरो णत्थि
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: इमस्स परिवत्तणस्स पिट्ठं चेअ णाअं
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: चिणिअं इमाओ उग्गमपसराओ परं वच्चइ
 DocumentSurfacesText.CopySelectedText	चिणिअं पाढं पडिलिहेह
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	लेहो अण्णम्मि दंसणे परिवत्तिओ; संपाअणस्स पुव्वं इमं अणुच्छेअं पुणो उग्घाडेह.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	हत्थकअं संदब्भच�
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-पिट्ठं {1}, सव्वाइं: {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF-पुव्वदंसणं अलब्भं.
 PdfEvidenceText.PdfNightColorsHelp	रत्तिवण्णा (केवलं दंसणे; पडिबिंबस्स मूलवण्णे पेक्खिउं थंभेह)
+PdfEvidenceText.PdfPassageHelp	 हेट्ठरेहाओ पंतीओ पोत्थएसु लद्धं पाढं धरेंति.
 PdfEvidenceText.PdfOriginalColors	पडिबिंबस्स मूलवण्णा
 PdfEvidenceText.PdfLabelEvidenceHelp	 खंडिअरेहं चउक्कोणं दंसेइ, कत्थ दंसिअं संदब्भणामपत्तं पढिअं.
 PdfEvidenceText.PdfRegionHelp	हत्थकअं संदब्भचउक्कोणं. एएण ण किं पि परिवत्तणं सच्चविअं होइ.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: उग्गमे पिट्ठच�
 SynchronizationText.SyncNoOriginalAnchor	मूलं: असंदिद्धो पाढणंगरो पिट्ठणंगरो वा णत्थि
 SynchronizationText.SyncNoRevisionAnchor	संसोहणं: असंदिद्धो पाढणंगरो पिट्ठणंगरो वा णत्थि
 SynchronizationText.SyncNowFromTheActiveSource	पवत्तमाणाओ उग्गमाओ संपइ सहगमणं करेह
+SynchronizationText.SyncPassageMarked	चिणिआ उग्गमा समा कआ · PDF-पिट्ठे पाढो अंकिओ
 SynchronizationText.SyncPdfOriginalLabel	PDF + मूलं
 SynchronizationText.SyncPdfRevisionLabel	PDF + संसोहणं
 SynchronizationText.SyncPreparing	एएसिं पोत्थआणं सहगमणं सज्जिज्जइ…

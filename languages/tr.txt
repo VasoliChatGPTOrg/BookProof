@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Seçili değişiklik bulundu · Kilitl
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Revizyon taslakları korundu; uygulanmış değişiklikleri bulmadan önce taslakları uygulayın veya atın
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: görünür metin çapası yok
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: bu değişiklik için çözümlenmiş sayfa çapası yok
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: bu değişikliğin yalnızca sayfası biliniyor
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: seçim bu kaynak aralığının ötesinde sürüyor
 DocumentSurfacesText.CopySelectedText	Seçili metni kopyala
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Belge başka bir görünümde değişti; düzenlemeden önce bu paragrafı yeniden açın.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	El ile ayarlanan başvuru dikdörtgeni; incel
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF sayfası {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF önizlemesi yok.
 PdfEvidenceText.PdfNightColorsHelp	Gece renkleri (yalnızca görüntü; taramanın orijinal renklerini görmek için kapatın)
+PdfEvidenceText.PdfPassageHelp	 Altı çizili satırlar, kitaplarda bulunan pasajı içerir.
 PdfEvidenceText.PdfOriginalColors	Taramanın orijinal renkleri
 PdfEvidenceText.PdfLabelEvidenceHelp	 Kesikli dikdörtgen, gösterilen başvuru etiketinin okunduğu yeri belirtir.
 PdfEvidenceText.PdfRegionHelp	El ile ayarlanan başvuru dikdörtgeni. Hiçbir değişikliği onaylanmış saymaz.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: kaynakta sayfa işareti yok
 SynchronizationText.SyncNoOriginalAnchor	Orijinal: tek anlamlı metin/sayfa çapası yok
 SynchronizationText.SyncNoRevisionAnchor	Revizyon: tek anlamlı metin/sayfa çapası yok
 SynchronizationText.SyncNowFromTheActiveSource	Etkin kaynağa göre şimdi eşitle
+SynchronizationText.SyncPassageMarked	Seçili kaynaklar hizalandı · pasaj PDF sayfasında işaretlendi
 SynchronizationText.SyncPdfOriginalLabel	PDF + Orijinal
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revizyon
 SynchronizationText.SyncPreparing	Bu kitaplar için eşitleme hazırlanıyor…

@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	선택한 변경 사항을 찾음 · �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	수정본 초안이 유지되었습니다. 확정된 변경 사항을 찾으려면 먼저 초안을 적용하거나 버리세요
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: 표시된 텍스트 앵커 없음
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: 이 변경 사항에 해당하는 페이지 앵커를 찾지 못함
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: 이 변경 사항은 페이지만 확인됨
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: 선택 영역이 이 소스 범위를 넘어 계속됨
 DocumentSurfacesText.CopySelectedText	선택한 텍스트 복사
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	다른 보기에서 문서가 변경되었습니다. 편집하기 전에 이 단락을 다시 여세요.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	수동 참조 사각형이며 검토 검증�
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF 페이지 {1}/{2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF 미리 보기를 사용할 수 없습니다.
 PdfEvidenceText.PdfNightColorsHelp	야간 색상(표시 전용, 원본 스캔 색상을 확인하려면 끄세요)
+PdfEvidenceText.PdfPassageHelp	 밑줄 친 줄에는 책에서 찾은 구절이 있습니다.
 PdfEvidenceText.PdfOriginalColors	원본 스캔 색상
 PdfEvidenceText.PdfLabelEvidenceHelp	 점선 사각형은 표시된 참조 레이블을 읽은 위치를 나타냅니다.
 PdfEvidenceText.PdfRegionHelp	수동 참조 사각형입니다. 변경 사항을 검증됨으로 표시하지 않습니다.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: 소스 페이지 표식 없음
 SynchronizationText.SyncNoOriginalAnchor	원본: 명확한 텍스트/페이지 앵커 없음
 SynchronizationText.SyncNoRevisionAnchor	수정본: 명확한 텍스트/페이지 앵커 없음
 SynchronizationText.SyncNowFromTheActiveSource	활성 소스를 기준으로 지금 동기화
+SynchronizationText.SyncPassageMarked	선택한 소스를 맞춤 · PDF 페이지에 구절 표시됨
 SynchronizationText.SyncPdfOriginalLabel	PDF + 원본
 SynchronizationText.SyncPdfRevisionLabel	PDF + 수정본
 SynchronizationText.SyncPreparing	이 책들의 동기화 준비 중…

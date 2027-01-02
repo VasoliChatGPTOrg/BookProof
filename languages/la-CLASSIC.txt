@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Mutatio electa reperta est · areae co
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Adversaria recognitionis servata sunt; adhibe ea aut abice, priusquam mutationes receptas quaeras
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: in scripto conspicuo nulla ancora est
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: huic mutationi nulla pagina certa respondet
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: huius mutationis sola pagina nota est
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: pars electa ultra hunc tractum fontis pergit
 DocumentSurfacesText.CopySelectedText	Exscribe scriptum electum
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Documentum in alio aspectu mutatum est; hanc particulam iterum aperi, priusquam mutes.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Quadrum conferendi tua manu positum; nulla co
 PdfEvidenceText.PdfInspectorStatus	{0} · pagina PDF {1} ex {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Prospectus PDF non praesto est.
 PdfEvidenceText.PdfNightColorsHelp	Colores nocturni (in aspectu tantum; remove eos, ut colores imaginis veros inspicias)
+PdfEvidenceText.PdfPassageHelp	 Versus lineis subnotati locum in libris repertum continent.
 PdfEvidenceText.PdfOriginalColors	Colores imaginis veri
 PdfEvidenceText.PdfLabelEvidenceHelp	 Quadrum lineolis cinctum locum notat, ubi numerus editionis ostensus lectus est.
 PdfEvidenceText.PdfRegionHelp	Quadrum conferendi tua manu positum. Nulla mutatio eo comprobatur.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: signum paginae in fonte deest
 SynchronizationText.SyncNoOriginalAnchor	Exemplar: nulla certa ancora scripti aut paginae
 SynchronizationText.SyncNoRevisionAnchor	Recognitio: nulla certa ancora scripti aut paginae
 SynchronizationText.SyncNowFromTheActiveSource	Move nunc ex fonte in usu
+SynchronizationText.SyncPassageMarked	Fontes electi directi sunt · locus in pagina PDF notatus est
 SynchronizationText.SyncPdfOriginalLabel	PDF + Exemplar
 SynchronizationText.SyncPdfRevisionLabel	PDF + Recognitio
 SynchronizationText.SyncPreparing	Motus communis horum librorum paratur…

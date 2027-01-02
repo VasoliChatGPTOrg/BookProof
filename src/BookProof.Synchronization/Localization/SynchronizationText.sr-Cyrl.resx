@@ -67,6 +67,9 @@
   <data name="SyncNowFromTheActiveSource" xml:space="preserve">
     <value>Синхронизуј сада из активног извора</value>
   </data>
+  <data name="SyncPassageMarked" xml:space="preserve">
+    <value>Изабрани извори су поравнати · одломак је означен на PDF страни</value>
+  </data>
   <data name="SyncPdfOriginalLabel" xml:space="preserve">
     <value>PDF + Оригинал</value>
   </data>

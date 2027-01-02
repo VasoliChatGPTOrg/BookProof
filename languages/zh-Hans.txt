@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	已定位所选更改 · 锁定组
 DocumentSurfacesText.ChangeNavigationDraftsRetained	修订版草稿已保留；定位已提交的更改前，请先应用或放弃草稿
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}：没有可见的文本锚点
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF：此更改没有已解析的页面锚点
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF：此更改仅知所在页面
 DocumentSurfacesText.ChangeNavigationTruncated	{0}：所选内容超出此来源范围
 DocumentSurfacesText.CopySelectedText	复制所选文本
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	文档已在另一视图中更改；请重新打开此段落后再编辑。
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	手动参考矩形；未记录审阅核对。
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF 第 {1} 页，共 {2} 页 · {3}
 PdfEvidenceText.PdfInspectorUnavailable	没有可用的 PDF 预览。
 PdfEvidenceText.PdfNightColorsHelp	夜间颜色（仅影响显示；关闭后可查看扫描件的原始颜色）
+PdfEvidenceText.PdfPassageHelp	 带下划线的行是在书中找到的文段。
 PdfEvidenceText.PdfOriginalColors	扫描件原始颜色
 PdfEvidenceText.PdfLabelEvidenceHelp	 虚线矩形标出所示引用标签的读取位置。
 PdfEvidenceText.PdfRegionHelp	手动参考矩形。这不会将任何更改标记为已核对。
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF：没有来源页码标记
 SynchronizationText.SyncNoOriginalAnchor	原版：没有无歧义的文本/页面锚点
 SynchronizationText.SyncNoRevisionAnchor	修订版：没有无歧义的文本/页面锚点
 SynchronizationText.SyncNowFromTheActiveSource	立即从活动来源同步
+SynchronizationText.SyncPassageMarked	所选来源已对齐 · 已在 PDF 页面上标出文段
 SynchronizationText.SyncPdfOriginalLabel	PDF + 原版
 SynchronizationText.SyncPdfRevisionLabel	PDF + 修订版
 SynchronizationText.SyncPreparing	正在为这些书籍准备同步…

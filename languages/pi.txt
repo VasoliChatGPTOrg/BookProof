@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Uccinito vikāro diṭṭho · baddho 
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Sodhitassa pubbalekhā rakkhitā; patiṭṭhāpite vikāre dassetuṃ paṭhamaṃ te yojehi vā chaḍḍehi vā
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: dissamāno pāṭhakhīlo natthi
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: imassa vikārassa niyato piṭṭhakhīlo natthi
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: imassa vikārassa piṭṭhameva ñātaṃ
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: uccinitaṃ imaṃ pabhavapadesaṃ atikkamati
 DocumentSurfacesText.CopySelectedText	Uccinitaṃ pāṭhaṃ paṭilikha
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Lekho aññasmiṃ dassane parivattito; sampādanato pubbe imaṃ khaṇḍikaṃ puna vivara.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Sahatthakataṃ niddesacaturassaṃ; upaparik
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-piṭṭhaṃ {1} / {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDF-pubbadassanaṃ alabbhaṃ.
 PdfEvidenceText.PdfNightColorsHelp	Rattivaṇṇā (dassanamatte; piṭṭhacchāyāya mūlavaṇṇe passituṃ nivārehi)
+PdfEvidenceText.PdfPassageHelp	 Heṭṭhārekhāyuttā pantiyo potthakesu laddhaṃ ṭhānaṃ dhārenti.
 PdfEvidenceText.PdfOriginalColors	Piṭṭhacchāyāya mūlavaṇṇā
 PdfEvidenceText.PdfLabelEvidenceHelp	 Khaṇḍarekhācaturassaṃ taṃ ṭhānaṃ dasseti, yattha dassito niddesavohāro paṭhito.
 PdfEvidenceText.PdfRegionHelp	Sahatthakataṃ niddesacaturassaṃ. Tena koci vikāro nicchito na hoti.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: pabhave piṭṭhasaññāṇaṃ natth
 SynchronizationText.SyncNoOriginalAnchor	Mūlaṃ: asandiddho pāṭhakhīlo vā piṭṭhakhīlo vā natthi
 SynchronizationText.SyncNoRevisionAnchor	Sodhitaṃ: asandiddho pāṭhakhīlo vā piṭṭhakhīlo vā natthi
 SynchronizationText.SyncNowFromTheActiveSource	Vattamānapabhavato idāni samīkarohi
+SynchronizationText.SyncPassageMarked	Uccinitā pabhavā samīkatā · PDF-piṭṭhe ṭhānaṃ aṅkitaṃ
 SynchronizationText.SyncPdfOriginalLabel	PDF + Mūlaṃ
 SynchronizationText.SyncPdfRevisionLabel	PDF + Sodhitaṃ
 SynchronizationText.SyncPreparing	Imesaṃ potthakānaṃ sahagamanaṃ paṭiyādīyati…

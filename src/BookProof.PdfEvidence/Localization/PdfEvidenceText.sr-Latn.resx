@@ -196,6 +196,9 @@
   <data name="PdfNightColorsHelp" xml:space="preserve">
     <value>Noćne boje (samo prikaz; isključite ih da pregledate originalne boje skena)</value>
   </data>
+  <data name="PdfPassageHelp" xml:space="preserve">
+    <value> Podvučeni redovi sadrže odlomak pronađen u knjigama.</value>
+  </data>
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Originalne boje skena</value>
   </data>

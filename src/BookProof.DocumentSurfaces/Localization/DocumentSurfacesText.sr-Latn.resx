@@ -384,6 +384,9 @@
   <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
     <value>PDF: nema razrešenog sidra strane za ovu izmenu</value>
   </data>
+  <data name="ChangeNavigationPdfPageOnly" xml:space="preserve">
+    <value>PDF: poznata je samo strana ove izmene</value>
+  </data>
   <data name="ChangeNavigationTruncated" xml:space="preserve">
     <value>{0}: izbor se nastavlja izvan ovog opsega izvora</value>
   </data>

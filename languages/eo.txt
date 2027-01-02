@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	La elektita ŝanĝo estas trovita · �
 DocumentSurfacesText.ChangeNavigationDraftsRetained	La malnetoj de la revizio estas konservitaj; apliku aŭ forĵetu ilin antaŭ ol trovi aplikitajn ŝanĝojn
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: neniu videbla tekstankro
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: neniu trovita paĝankro por ĉi tiu ŝanĝo
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: nur la paĝo de ĉi tiu ŝanĝo estas konata
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: la elektaĵo daŭras preter ĉi tiu fonta intervalo
 DocumentSurfacesText.CopySelectedText	Kopii elektitan tekston
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	La dokumento ŝanĝiĝis en alia vido; remalfermu ĉi tiun alineon antaŭ ol redakti.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Mana referenca ortangulo; neniu kontrolo regi
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-paĝo {1} el {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Neniu PDF-antaŭrigardo disponeblas.
 PdfEvidenceText.PdfNightColorsHelp	Noktaj koloroj (nur por montrado; malŝaltu por vidi la originalajn kolorojn de la skanaĵo)
+PdfEvidenceText.PdfPassageHelp	 La substrekitaj linioj enhavas la tekstolokon trovitan en la libroj.
 PdfEvidenceText.PdfOriginalColors	Originalaj koloroj de skanaĵo
 PdfEvidenceText.PdfLabelEvidenceHelp	 La streklinia ortangulo markas la lokon, kie la montrata referenca etikedo estis legita.
 PdfEvidenceText.PdfRegionHelp	Mana referenca ortangulo. Ĝi markas neniun ŝanĝon kiel kontrolitan.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: neniu paĝomarkilo en la fonto
 SynchronizationText.SyncNoOriginalAnchor	Originalo: neniu unusignifa ankro de teksto/paĝo
 SynchronizationText.SyncNoRevisionAnchor	Revizio: neniu unusignifa ankro de teksto/paĝo
 SynchronizationText.SyncNowFromTheActiveSource	Sinkronigi nun laŭ la aktiva fonto
+SynchronizationText.SyncPassageMarked	Elektitaj fontoj alĝustigitaj · tekstoloko markita sur la PDF-paĝo
 SynchronizationText.SyncPdfOriginalLabel	PDF + Originalo
 SynchronizationText.SyncPdfRevisionLabel	PDF + Revizio
 SynchronizationText.SyncPreparing	Preparado de sinkronigo por ĉi tiuj libroj…

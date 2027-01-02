@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	પસંદ કરેલ ફેરફ
 DocumentSurfacesText.ChangeNavigationDraftsRetained	સંશોધિત પાઠના ડ્રાફ્ટ જાળવ્યા છે; લાગુ થયેલા ફેરફારો શોધતાં પહેલાં તેમને લાગુ કરો કે છોડી દો
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ટેક્સ્ટમાં કોઈ દેખાતું ઍન્કર નથી
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: આ ફેરફાર માટે પૃષ્ઠનું ઍન્કર નક્કી થયું નથી
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: આ ફેરફારનું માત્ર પૃષ્ઠ જાણીતું છે
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: પસંદગી સ્રોતની આ રેન્જથી આગળ ચાલુ રહે છે
 DocumentSurfacesText.CopySelectedText	પસંદ કરેલ ટેક્સ્ટ કૉપિ કરો
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	દસ્તાવેજ બીજા દૃશ્યમાં બદલાયો છે; સંપાદિત કરતાં પહેલાં આ ફકરો ફરી ખોલો.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	મેન્યુઅલ સંદર્ભ �
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF પૃષ્ઠ: {2}માંથી {1} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	PDFનું પૂર્વાવલોકન ઉપલબ્ધ નથી.
 PdfEvidenceText.PdfNightColorsHelp	રાત્રિ રંગો (ફક્ત પ્રદર્શનમાં; સ્કૅનના મૂળ રંગો જોવા માટે બંધ કરો)
+PdfEvidenceText.PdfPassageHelp	 નીચે લીટી દોરેલી પંક્તિઓમાં પુસ્તકોમાં મળેલો અંશ છે.
 PdfEvidenceText.PdfOriginalColors	સ્કૅનના મૂળ રંગો
 PdfEvidenceText.PdfLabelEvidenceHelp	 તૂટક રેખાવાળો લંબચોરસ બતાવે છે કે દર્શાવેલ સંદર્ભ લેબલ ક્યાંથી વંચાયું.
 PdfEvidenceText.PdfRegionHelp	મેન્યુઅલ સંદર્ભ લંબચોરસ. આનાથી કોઈ ફેરફાર ચકાસાયેલ ગણાતો નથી.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: સ્રોતમાં પૃષ્�
 SynchronizationText.SyncNoOriginalAnchor	મૂળ: ટેક્સ્ટ/પૃષ્ઠનું અસંદિગ્ધ ઍન્કર નથી
 SynchronizationText.SyncNoRevisionAnchor	સંશોધિત: ટેક્સ્ટ/પૃષ્ઠનું અસંદિગ્ધ ઍન્કર નથી
 SynchronizationText.SyncNowFromTheActiveSource	સક્રિય સ્રોત પરથી હમણાં સિંક કરો
+SynchronizationText.SyncPassageMarked	પસંદ કરેલ સ્રોતો ગોઠવાયા · PDF પૃષ્ઠ પર અંશ ચિહ્નિત
 SynchronizationText.SyncPdfOriginalLabel	PDF + મૂળ
 SynchronizationText.SyncPdfRevisionLabel	PDF + સંશોધિત
 SynchronizationText.SyncPreparing	આ પુસ્તકો માટે સિંક્રનાઇઝેશન તૈયાર થાય છે…

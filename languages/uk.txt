@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Вибрану зміну знайде
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Чернетки редакції збережено; застосуйте або відкиньте їх, перш ніж шукати застосовані зміни
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: немає видимого місця в тексті
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: для цієї зміни не визначено місце на сторінці
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: для цієї зміни відома лише сторінка
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: виділення виходить за межі цього діапазону вихідного коду
 DocumentSurfacesText.CopySelectedText	Копіювати виділений текст
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Документ змінено в іншому вигляді; відкрийте цей абзац ще раз, перш ніж редагувати.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Прямокутник звіряння за�
 PdfEvidenceText.PdfInspectorStatus	{0} · сторінка PDF {1} з {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Перегляд PDF недоступний.
 PdfEvidenceText.PdfNightColorsHelp	Нічні кольори (лише на екрані; вимкніть, щоб бачити оригінальні кольори скану)
+PdfEvidenceText.PdfPassageHelp	 Підкреслені рядки містять уривок, знайдений у книгах.
 PdfEvidenceText.PdfOriginalColors	Оригінальні кольори скану
 PdfEvidenceText.PdfLabelEvidenceHelp	 Пунктирний прямокутник показує, де прочитано наведену мітку.
 PdfEvidenceText.PdfRegionHelp	Прямокутник звіряння, заданий вручну. Він не позначає жодної зміни як звіреної.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: немає маркера сторін�
 SynchronizationText.SyncNoOriginalAnchor	Оригінал: немає однозначної прив’язки до тексту або сторінки
 SynchronizationText.SyncNoRevisionAnchor	Редакція: немає однозначної прив’язки до тексту або сторінки
 SynchronizationText.SyncNowFromTheActiveSource	Синхронізувати за активним джерелом
+SynchronizationText.SyncPassageMarked	Вибрані джерела вирівняно · уривок позначено на сторінці PDF
 SynchronizationText.SyncPdfOriginalLabel	PDF + Оригінал
 SynchronizationText.SyncPdfRevisionLabel	PDF + Редакція
 SynchronizationText.SyncPreparing	Підготовка синхронізації для цих книг…

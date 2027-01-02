@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Ἡ ἐξειλεγμένη μεταβ
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Τὰ σχεδιάσματα τῆς Διορθώσεως φυλάττεται· ἐφάρμοσον ἢ ἀπόβαλε αὐτά, πρὶν ζητῆσαι τὰς κεκυρωμένας μεταβολάς
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: οὐδεμία φανερὰ ἄγκυρα κειμένου
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: οὐχ ηὑρέθη ἄγκυρα σελίδος ταύτης τῆς μεταβολῆς
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: ταύτης τῆς μεταβολῆς ἡ σελὶς μόνη γιγνώσκεται
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ἡ ἐκλογὴ προβαίνει πέρα τούτου τοῦ διαστήματος τῆς πηγῆς
 DocumentSurfacesText.CopySelectedText	Ἀντιγράψαι ἐξειλεγμένον κείμενον
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Τὸ σύγγραμμα ἐν ἄλλῃ θέᾳ μετεβλήθη· αὖθις ἄνοιξον ταύτην τὴν παράγραφον, πρὶν μεταγράψαι.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Ὀρθογώνιον ἀναφορᾶς δι
 PdfEvidenceText.PdfInspectorStatus	{0} · σελὶς τοῦ PDF {1} ἐκ {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Οὐδεμία πρόοψις PDF ἑτοίμη.
 PdfEvidenceText.PdfNightColorsHelp	Νυκτερινὰ χρώματα (μόνον εἰς θέαν· παῦσον αὐτά, ἵνα ἴδῃς τὰ ἐξ ἀρχῆς χρώματα τοῦ ἀπεικονίσματος)
+PdfEvidenceText.PdfPassageHelp	 Οἱ ὑπογεγραμμένοι στίχοι τὸ ἐν τοῖς βιβλίοις εὑρεθὲν χωρίον ἔχουσιν.
 PdfEvidenceText.PdfOriginalColors	Τὰ ἐξ ἀρχῆς χρώματα τοῦ ἀπεικονίσματος
 PdfEvidenceText.PdfLabelEvidenceHelp	 Τὸ διακεκομμένον ὀρθογώνιον σημαίνει ὅπου τὸ δεικνύμενον ἐπίγραμμα ἀναφορᾶς ἀνεγνώσθη.
 PdfEvidenceText.PdfRegionHelp	Ὀρθογώνιον ἀναφορᾶς διὰ χειρὸς τεθέν. Τοῦτο οὐδεμίαν μεταβολὴν βεβαιοῖ.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: οὐκ ἔστι σημεῖον σε�
 SynchronizationText.SyncNoOriginalAnchor	Ἀρχέτυπον: οὐδεμία σαφὴς ἄγκυρα κειμένου ἢ σελίδος
 SynchronizationText.SyncNoRevisionAnchor	Διόρθωσις: οὐδεμία σαφὴς ἄγκυρα κειμένου ἢ σελίδος
 SynchronizationText.SyncNowFromTheActiveSource	Συνακολουθῆσαι νῦν τῇ παρούσῃ πηγῇ
+SynchronizationText.SyncPassageMarked	Αἱ ἐξειλεγμέναι πηγαὶ παρετάχθησαν · τὸ χωρίον ἐν τῇ τοῦ PDF σελίδι σεσήμανται
 SynchronizationText.SyncPdfOriginalLabel	PDF + Ἀρχέτυπον
 SynchronizationText.SyncPdfRevisionLabel	PDF + Διόρθωσις
 SynchronizationText.SyncPreparing	Παρασκευάζεται ἡ συνακολούθησις τούτων τῶν βιβλίων…

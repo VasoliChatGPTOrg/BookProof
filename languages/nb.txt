@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	Valgt endring funnet · låst gruppe
 DocumentSurfacesText.ChangeNavigationDraftsRetained	Revisjonsutkast er beholdt. Ta dem i bruk eller forkast dem før du finner endringer i revisjonen
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ikke noe synlig tekstanker
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	PDF: ikke noe sideanker funnet for denne endringen
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	PDF: bare siden er kjent for denne endringen
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: utvalget fortsetter utenfor dette kildeområdet
 DocumentSurfacesText.CopySelectedText	Kopier merket tekst
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	Dokumentet er endret i en annen visning. Åpne avsnittet på nytt før du redigerer det.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	Manuelt referanserektangel; ingen verifiserin
 PdfEvidenceText.PdfInspectorStatus	{0} · PDF-side {1} av {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	Ingen PDF-forhåndsvisning er tilgjengelig.
 PdfEvidenceText.PdfNightColorsHelp	Nattfarger (bare på skjermen; slå av for å se skanningens opprinnelige farger)
+PdfEvidenceText.PdfPassageHelp	 De understrekede linjene inneholder tekststedet som er funnet i bøkene.
 PdfEvidenceText.PdfOriginalColors	Skanningens opprinnelige farger
 PdfEvidenceText.PdfLabelEvidenceHelp	 Det stiplede rektangelet markerer hvor den viste referanseetiketten ble lest.
 PdfEvidenceText.PdfRegionHelp	Manuelt referanserektangel. Dette markerer ingen endring som verifisert.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	PDF: ingen sidemarkør i kilden
 SynchronizationText.SyncNoOriginalAnchor	Original: ikke noe entydig tekst- eller sideanker
 SynchronizationText.SyncNoRevisionAnchor	Revisjon: ikke noe entydig tekst- eller sideanker
 SynchronizationText.SyncNowFromTheActiveSource	Synkroniser nå fra den aktive kilden
+SynchronizationText.SyncPassageMarked	De valgte kildene er justert · tekststedet er markert på PDF-siden
 SynchronizationText.SyncPdfOriginalLabel	PDF + original
 SynchronizationText.SyncPdfRevisionLabel	PDF + revisjon
 SynchronizationText.SyncPreparing	Forbereder synkronisering for disse bøkene…

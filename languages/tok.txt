@@ -695,6 +695,7 @@ DocumentSurfacesText.ChangeLocatedInGroup	ante wile li lon lukin · kulupu pi ta
 DocumentSurfacesText.ChangeNavigationDraftsRetained	toki pali pi lipu pona li awen. o kepeken ona, anu o weka e ona. ni li pini la sina ken tawa ante.
 DocumentSurfacesText.ChangeNavigationNoAnchor	{0}: ma toki li lon ala lukin
 DocumentSurfacesText.ChangeNavigationPdfUnmapped	“PDF”: ilo li sona ala e lipu lili pi ante ni
+DocumentSurfacesText.ChangeNavigationPdfPageOnly	“PDF”: ilo li sona e lipu lili taso pi ante ni
 DocumentSurfacesText.ChangeNavigationTruncated	{0}: ijo wile li suli tawa kipisi ni
 DocumentSurfacesText.CopySelectedText	jo sama e toki wile
 DocumentSurfacesText.DocumentChangedInAnotherViewReopenThisParagraphBefore	lipu li ante lon lukin ante. o open sin e leko toki ni. ni li pini la sina ken ante e ona.
@@ -1945,6 +1946,7 @@ PdfEvidenceText.PdfInspectorRegion	leko lukin tan luka sina; lukin lon li awen a
 PdfEvidenceText.PdfInspectorStatus	{0} · lipu lili “PDF” {1} tan {2} · {3}
 PdfEvidenceText.PdfInspectorUnavailable	lukin lili “PDF” li ken ala.
 PdfEvidenceText.PdfNightColorsHelp	kule pimeja (lukin taso; o pini e ni tawa lukin pi kule mama)
+PdfEvidenceText.PdfPassageHelp	 linja toki pi linja anpa li jo e kipisi toki. ilo li lukin e ona lon lipu suli.
 PdfEvidenceText.PdfOriginalColors	kule mama pi sitelen lipu
 PdfEvidenceText.PdfLabelEvidenceHelp	 leko pi palisa lili li lon ma ni: ilo li lukin e nimi lon ona.
 PdfEvidenceText.PdfRegionHelp	leko lukin tan luka sina. ona li pana ala e lukin lon tawa ante.
@@ -5042,6 +5044,7 @@ SynchronizationText.SyncNoPdfMarker	lipu “PDF”: open pi lipu lili li lon ala
 SynchronizationText.SyncNoOriginalAnchor	lipu mama: ma wan pi toki anu lipu lili li lon ala
 SynchronizationText.SyncNoRevisionAnchor	lipu pona: ma wan pi toki anu lipu lili li lon ala
 SynchronizationText.SyncNowFromTheActiveSource	tawa sama tan lipu pi tenpo ni
+SynchronizationText.SyncPassageMarked	lipu wile li lon ma sama · sitelen li lon kipisi toki lon lipu “PDF”
 SynchronizationText.SyncPdfOriginalLabel	lipu “PDF” + lipu mama
 SynchronizationText.SyncPdfRevisionLabel	lipu “PDF” + lipu pona
 SynchronizationText.SyncPreparing	ilo li pali e tawa sama tawa lipu suli ni…
