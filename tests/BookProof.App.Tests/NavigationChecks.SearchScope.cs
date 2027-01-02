@@ -6,6 +6,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class NavigationChecks
 {
     // #747. Both books contain the word. Opening Search Everywhere must leave the revision-only Find session intact.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Global search explains a disabled command on keyboard focus without replacing the book search or editing either book" ) ]
     public void CommandSearchKeepsBookSearch()
     {

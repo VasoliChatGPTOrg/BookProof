@@ -404,6 +404,7 @@ function compareSarif(before, after) {
 
 function testArtifacts(suites) {
   const expected = [...suites].sort();
+  expected.push('gui-tests-windows-1');
   const single = 'BookProof.SingleView.Tests-linux-checks';
   expected.push('module-boundaries', 'build-policy-tests', 'document-design-macos', single,
     'BookProof.Build.Tests-linux-checks', 'BookProof.Tests-linux-checks', 'BookProof.Tests-macos-checks');

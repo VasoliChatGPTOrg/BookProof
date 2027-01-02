@@ -50,6 +50,7 @@ public sealed partial class NavigationChecks
     }
 
     // #731. Follow one emphasized word through Text, Split and Code without applying the draft between views.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Text, Split and Code share edits without moving the caret or rewriting unrelated XHTML" ) ]
     public void RichDesignEditingKeepsInlineTypography()
     {

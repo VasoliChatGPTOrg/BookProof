@@ -98,6 +98,7 @@ public sealed partial class ReadingChecks
     }
 
     // #727. Identical chapter paths on the two sides must never share an editor, a draft or a split position.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Book tabs keep independent files, drafts and split views over two workspace round trips" ) ]
     public void BookTabsKeepIndependentDrafts()
     {
@@ -173,6 +174,7 @@ public sealed partial class ReadingChecks
     }
 
     // #732. The same chapter path on the original must not hide an invalid revision or replace its last valid preview.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "An unclosed paragraph survives a book change and Undo restores the last valid revision" ) ]
     public void RecoverInvalidParagraphAfterSwitchingBooks()
     {

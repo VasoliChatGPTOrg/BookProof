@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class EditingChecks
 {
     // #753. Two calls in one chapter share a body in another. Reopening the chapter must not split their undo history.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Removing one edited note reference preserves navigation to the other and Undo restores both documents after reopening the tab" ) ]
     public void SharedNoteAfterReopening()
     {

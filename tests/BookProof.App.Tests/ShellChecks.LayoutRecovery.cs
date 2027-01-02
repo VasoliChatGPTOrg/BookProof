@@ -3,6 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     // #762. Maximization only hides panels temporarily. It must not survive applying a different layout.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Reset leaves maximization and restores the active workspace's arrangement and panels without changing books" ) ]
     public void ResetMaximizedLayout()
     {

@@ -22,6 +22,7 @@ public sealed partial class StyleChecks
     }
 
     // #752. Both paragraphs share a generated rule and a named style. Returning one field to the named style must isolate the change.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Inheriting alignment keeps local spacing, the other paragraph, the named style and the other book" ) ]
     public void ClearSelectedParagraphOverride()
     {

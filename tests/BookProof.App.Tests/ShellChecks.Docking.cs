@@ -7,6 +7,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     // #744. Each StudioWindow owns one project. A decision for one book must not touch drafts in another.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Closing two dirty projects saves one and leaves the other's valid and invalid drafts until discard" ) ]
     public void CloseIndependentBooks()
     {

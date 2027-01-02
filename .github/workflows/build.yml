@@ -1582,14 +1582,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - shard: 1
+          - os: macos
+            shard: 1
             # #675. Group by macOS test duration in build 2501 (1292s, 1304s, 1305s).
             checks: .ShellChecks.|.NavigationChecks.
-          - shard: 2
+          - os: macos
+            shard: 2
             checks: .EditingChecks.|.PreparationChecks.|.PrintChecks.|.ReferenceChecks.
-          - shard: 3
+          - os: macos
+            shard: 3
             checks: .ProofingChecks.|.SynchronizationChecks.|.ReviewChecks.|.StyleChecks.|.ReadingChecks.
-    steps:
+    steps: &desktopGuiSteps
       - uses: actions/checkout@v7
         with:
           submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
@@ -1609,9 +1612,25 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: gui-tests-macos-${{ matrix.shard }}
+          name: gui-tests-${{ matrix.os }}-${{ matrix.shard }}
           path: artifacts/gui-tests/*.trx
           if-no-files-found: error
+
+  # #764. Exercise the Windows workflows alongside both complete suites.
+  # The packaged executable is checked separately by the native desktop driver.
+  gui-windows:
+    name: GUI tests (Windows ${{ matrix.shard }})
+    needs: [prepare, prebuild-quality]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows
+            shard: 1
+            checks: Category=WindowsAcceptance
+    steps: *desktopGuiSteps
 
   test-macos:
     needs: [macos-checks, gui-macos]
@@ -1629,7 +1648,7 @@ jobs:
   # compile fails here as in the test jobs.
   integration-tests:
     name: Integrated tests gate
-    needs: [test, test-macos]
+    needs: [test, test-macos, gui-windows]
     if: ${{ (inputs.run_integration || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && !inputs.full_cleanup_review && !cancelled() }}
     runs-on: ubuntu-latest
     steps:

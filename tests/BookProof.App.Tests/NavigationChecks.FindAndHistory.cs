@@ -552,6 +552,7 @@ public sealed partial class NavigationChecks
     }
 
     // #735. A newer edit in another chapter must not take the next Undo or Redo away from the active file.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Keyboard Undo and toolbar Redo change only the active chapter in both halves of Split" ) ]
     public void ActiveChapterHistoryAfterEditingAnotherFile()
     {

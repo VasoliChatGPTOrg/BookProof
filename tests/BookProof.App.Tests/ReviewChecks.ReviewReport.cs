@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ReviewChecks
 {
     // #741. A preview is mandatory before picking a destination. Only an explicit choice limits the export to the current filter.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Comparison review report exports reviewed, skipped and unresolved identities, refuses a changed comparison and keeps the books" ) ]
     public void ComparisonReviewReportExportsReviewed()
     {

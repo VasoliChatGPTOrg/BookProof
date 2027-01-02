@@ -197,6 +197,7 @@ public sealed partial class ProofingChecks
     }
 
     // #751 ("Look up a selected word, add a note and draw. Reflow, reopen and verify anchors. Undo and redo a mark without altering EPUB text.").
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "A dictionary note and pen stroke stay on the selected word after reflow and reopening the project" ) ]
     public void DictionaryNoteAndInkFollowWord()
     {

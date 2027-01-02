@@ -3,6 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ReadingChecks
 {
     // #750. One uninterrupted reading session must keep the actual passage through reflow, then return to it from a distant note.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "The source page stays in view across text size, columns and sheets and Back from its footnote restores the same line" ) ]
     public void ReflowAndReturnFromNote()
     {

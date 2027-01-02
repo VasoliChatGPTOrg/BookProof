@@ -3,6 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ReadingChecks
 {
     // #750. The ribbon can reveal Find during clean reading. Its temporary search must not replace the one in the dock.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Escape restores the reading panels and Find settings even after a temporary search" ) ]
     [ InlineData( "Kant", false ) ]
     [ InlineData( "", true ) ]

@@ -11,6 +11,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class EditingChecks
 {
     // #730. A real click, split and paste must share the same draft without moving the next page anchor.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Undo after a Design paste preserves Serbian typing, the split, inline markup and page identity" ) ]
     public void PasteAfterSerbianSplit()
     {
@@ -40,6 +41,7 @@ public sealed partial class EditingChecks
     }
 
     // #730. A keyboard or pointer user inspecting the last valid paragraph needs the same reason.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Split explains read-only Design paragraphs after an invalid edit" ) ]
     public void InvalidDesignParagraphHelp()
     {

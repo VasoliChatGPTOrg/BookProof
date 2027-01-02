@@ -11,6 +11,7 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "The header picker distinguishes the active workspace from its layout, offers every preset and replaces the View workspace group" ) ]
     public void HeaderLayoutPicker()
     {
@@ -378,6 +379,7 @@ public sealed partial class ShellChecks
     }
 
     // #742. Choose each embedded example from the empty window without creating a fictitious recent path.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Book menu filters and opens each sample without adding a file to history" ) ]
     [ InlineData( "revision.epub" ) ]
     [ InlineData( "original.html" ) ]
@@ -408,6 +410,7 @@ public sealed partial class ShellChecks
     }
 
     // #742. Exercise the actual menu events and reconstruct the shell from persisted preferences.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Pinned and reordered Book menu entries survive a fresh window" ) ]
     public void RestoresBookMenuOrder()
     {
@@ -450,6 +453,7 @@ public sealed partial class ShellChecks
         return ( save, ( ( Grid ) save.Parent!.Parent! ).Children.OfType<StackPanel>().Single( column => column.Classes.Contains( "studio-application-recent" ) ) );
     }
 
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "The application menu groups its commands in captioned sections beside the recent projects and files" ) ]
     public void ApplicationMenuSections()
     {

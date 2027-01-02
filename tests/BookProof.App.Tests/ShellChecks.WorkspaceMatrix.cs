@@ -222,6 +222,7 @@ public sealed partial class ShellChecks
     }
 
     // #745. The Book popup and the status actions must remain usable at both desktop densities, including Reading.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Book, Edit, Reading and Print keep reachable status controls at both desktop densities and window sizes" ) ]
     public void WorkspaceDesktopDensity() => CheckDesktopDensity( null, WorkspaceKind.Edit, WorkspaceKind.Reading, WorkspaceKind.Print );
 

@@ -336,7 +336,7 @@ test('integrated parity requires all TRX suites even when both downloads omit th
   t.after(() => rmSync(root, {recursive: true, force: true}));
   const before = join(root, 'clean');
   const after = join(root, 'incremental');
-  const suites = ['module-boundaries', 'build-policy-tests', 'document-design-macos',
+  const suites = ['gui-tests-windows-1', 'module-boundaries', 'build-policy-tests', 'document-design-macos',
     'BookProof.Build.Tests-linux-checks', 'BookProof.SingleView.Tests-linux-checks',
     ...['Lexicon', 'Publishing', 'PrintWorkspace', 'Zotero', 'References'].map(id =>
       'BookProof.SingleView.Tests-linux-checks-without-' + id),
@@ -404,7 +404,7 @@ test('collect only the matching successful manual Checks and Applications report
         return add('checks-origin.json', {...checks, ...origin});
       }
       const names = args.filter((_, i) => args[i - 1] === '--name');
-      assert.ok(names.includes('contract-results-core-print') && names.includes('gui-tests-macos-3'));
+      assert.ok(names.includes('gui-tests-windows-1') && names.includes('contract-results-core-print') && names.includes('gui-tests-macos-3'));
       for (const name of names) mkdirSync(join(target, name));
       mkdirSync(join(target, 'bookproof-module-composition/feed'));
       add('bookproof-module-composition/composition.lock.json');
@@ -424,6 +424,12 @@ test('collect only the matching successful manual Checks and Applications report
   const file = {name: 'gui-tests-macos-3', created_at: '2027-01-01T08:00:09Z', expired: false};
   const repeated = {source: {run_attempt: 2}, origin: {run_attempt: 2}, jobs: [original, retry], artifacts: [file]};
   gather('recovered', repeated);
+  // #764. Only the registered Windows shard can recover a failed report upload.
+  const windows = shard => ({...repeated,
+    jobs: repeated.jobs.map(item => ({...item, name: 'GUI tests (Windows ' + shard + ')'})),
+    artifacts: [{...file, name: 'gui-tests-windows-' + shard}]});
+  gather('windows', windows(1));
+  assert.throws(() => gather('unknown-shard', windows(2)), /Unexpected retried producer/);
   const proof = JSON.parse(readFileSync(join(root, 'recovered', 'checks-retry.json')));
   assert.deepEqual(proof.jobs, repeated.jobs);
   assert.deepEqual(proof.artifacts, repeated.artifacts);

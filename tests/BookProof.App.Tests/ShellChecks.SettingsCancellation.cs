@@ -4,6 +4,7 @@ public sealed partial class ShellChecks
 {
     // #745 ("Cancel settings without changes"). Settings offers Document view preferences.
     // Edit valid fields in the real dialog so validation cannot mask an accidental Apply on Cancel.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Cancelling document settings keeps the presentation, zoom, theme and pending revision unchanged" ) ]
     public void CancelDocumentSettings()
     {

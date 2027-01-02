@@ -476,6 +476,7 @@ public sealed partial class PreparationChecks
     }
 
     // #760. Scope and per-hit decisions must survive recomputation without changing a third chapter.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "A two-chapter batch can be cancelled or applied selectively and undone in one step" ) ]
     public void ScopedAutomationReview()
     {

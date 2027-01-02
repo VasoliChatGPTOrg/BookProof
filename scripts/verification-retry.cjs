@@ -51,8 +51,8 @@ function verifyChecksRetry(checks, {jobs, artifacts}) {
       continue;
     }
     if (downstream.has(job.name)) continue;
-    const match = /^GUI tests \((Linux|macOS) ([123])\)$/.exec(job.name);
-    if (!match || shards.has(job.name)) throw new Error('Unexpected retried producer: ' + job.name);
+    const match = /^GUI tests \((Linux|macOS|Windows) ([123])\)$/.exec(job.name);
+    if (!match || (match[1] === 'Windows' && match[2] !== '1') || shards.has(job.name)) throw new Error('Unexpected retried producer: ' + job.name);
     const upload = 'Retain the GUI test results';
     const passed = item => step(item, 'Run GUI tests')?.conclusion === 'success';
     if (original.length !== 1 || original[0].conclusion !== 'failure' || !passed(original[0]) ||

@@ -153,7 +153,7 @@ public sealed partial class WorkflowTests
                         Assert.True( build < steps.FindIndex( step => Field( step, "id" ) == "module-plan" ) );
                         Assert.Null( Field( steps[ build ], "if" ) );
                         break;
-                    case "gui-linux" or "gui-macos" or "inspectcode" or "codeql":
+                    case "gui-linux" or "gui-macos" or "gui-windows" or "inspectcode" or "codeql":
                         Assert.Equal( "${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}", Submodules( steps ) );
                         Assert.True( restore >= 0 && restore < build );
                         Assert.Equal( "needs.prepare.outputs.has_modules == 'true'", Field( steps[ restore ], "if" ) );

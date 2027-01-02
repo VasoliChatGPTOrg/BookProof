@@ -104,6 +104,7 @@ public sealed partial class ShellChecks
     }
 
     // #744. Read the actual project files after a keyboard save to distinguish a copy from a renamed working project.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Save a Copy preserves the working project and draft history while Save As redirects the next keyboard save" ) ]
     [ InlineData( "save-project-copy", true ) ]
     [ InlineData( "save-project-as", false ) ]
@@ -285,6 +286,7 @@ public sealed partial class ShellChecks
     }
 
     // #744 and #733. A picker can return an existing input even if its extension differs from the requested format.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Project copies and XHTML exports protect the current project, both books and the source PDF" ) ]
     [ InlineData( "save-project-copy" ) ]
     [ InlineData( "export-xhtml" ) ]
@@ -315,6 +317,7 @@ public sealed partial class ShellChecks
     }
 
     // #733. Export the second draft without consuming either edit, then save both together and open the file in a fresh window.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Standalone XHTML contains only the selected chapter while a keyboard save persists both chapters" ) ]
     public void SaveBothChaptersAndExportOnlyTheSelectedOne()
     {
@@ -360,6 +363,7 @@ public sealed partial class ShellChecks
     }
 
     // #733. A late picker result belongs to the version of the document that requested it.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "An XHTML picker cannot export a later draft under an earlier name" ) ]
     public void StandaloneExportRejectsStaleChoice()
     {
@@ -378,6 +382,7 @@ public sealed partial class ShellChecks
     }
 
     // #733. A directory at the requested file path denies the write even when CI runs as a privileged user.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "A cancelled or denied XHTML export keeps the selected draft available for retry" ) ]
     public void StandaloneExportCanRetryWithoutLosingEdits()
     {

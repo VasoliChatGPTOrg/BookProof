@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     // #749. Hold a real check open, switch to the original and cancel only the validation from the status bar.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Revision validation can be stopped independently or report completion without taking focus from the original" ) ]
     [ InlineData( true ) ]
     [ InlineData( false ) ]

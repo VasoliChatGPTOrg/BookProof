@@ -263,7 +263,7 @@ public sealed partial class WorkflowTests
         foreach ( var ( name, job ) in Jobs.Where( pair => Field( pair.Value, "uses" ) is null ) )
         {
             var runs = Steps( job ).Select( step => Field( step, "run" ) ).Where( run => run?.Contains( Gui, StringComparison.Ordinal ) == true ).ToArray();
-            if ( name is not ( "gui-linux" or "gui-macos" ) )
+            if ( name is not ( "gui-linux" or "gui-macos" or "gui-windows" ) )
             {
                 Assert.Empty( runs );
                 continue;
@@ -273,6 +273,16 @@ public sealed partial class WorkflowTests
             var strategy = job[ "strategy" ];
             Assert.Equal( "false", Field( strategy, "fail-fast" ) );
             var parts = ( ( YamlSequenceNode ) strategy[ "matrix" ][ "include" ] ).Children;
+            // #764. A focused Windows run supplements the two complete suites.
+            if ( name == "gui-windows" )
+            {
+                Assert.Equal( "windows-latest", Field( job, "runs-on" ) );
+                var part = Assert.Single( parts );
+                Assert.Equal( "windows", Field( part, "os" ) );
+                Assert.Equal( "1", Field( part, "shard" ) );
+                Assert.Equal( "Category=WindowsAcceptance", Field( part, "checks" ) );
+                continue;
+            }
             var numbers = Enumerable.Range( 1, parts.Count ).Select( i => i.ToString( CultureInfo.InvariantCulture ) );
             Assert.Equal( numbers, parts.Select( part => Field( part, "shard" ) ) );
             // The filter ignores case, so a bare ReviewChecks would also select a method such as PrintPreviewChecks.
@@ -285,6 +295,7 @@ public sealed partial class WorkflowTests
     [ Theory ]
     [ InlineData( "test", "linux-checks", "gui-linux", "source-checks" ) ]
     [ InlineData( "test-macos", "macos-checks", "gui-macos" ) ]
+    [ InlineData( "integration-tests", "test", "test-macos", "gui-windows" ) ]
     public void AggregatesRequireAllJobs( string name, params string[] dependencies )
     {
         var job = Jobs[ name ];

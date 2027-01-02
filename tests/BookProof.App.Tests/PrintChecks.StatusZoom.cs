@@ -6,6 +6,7 @@ public sealed partial class PrintChecks
         host.GetVisualDescendants().OfType<CheckBox>().Single( box => Equals( box.Content, UiText.EpubEditor ) );
 
     // #745. With the EPUB editor hidden the status slider used to zoom that hidden editor, leaving the preview untouched.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "The status zoom follows the fitted print, scales only the visible preview and restores the editor's own zoom" ) ]
     public void ZoomFollowsPrintPreview()
     {

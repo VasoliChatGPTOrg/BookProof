@@ -69,6 +69,7 @@ public sealed partial class WorkflowTests
     [ InlineData( "module-macos", "module-builds", "native-plan" ) ]
     [ InlineData( "linux-checks", "prebuild-quality" ) ]
     [ InlineData( "gui-linux", "prebuild-quality" ) ]
+    [ InlineData( "gui-windows", "prebuild-quality" ) ]
     [ InlineData( "macos-checks", "prebuild-quality" ) ]
     [ InlineData( "gui-macos", "prebuild-quality" ) ]
     [ InlineData( "browser", "prebuild-quality", "integration-tests" ) ]

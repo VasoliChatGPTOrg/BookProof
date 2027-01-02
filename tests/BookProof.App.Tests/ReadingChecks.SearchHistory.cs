@@ -3,6 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ReadingChecks
 {
     // #750. A search result is a jump, just like a heading or a note. Searching does not edit either chapter.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Reading Back returns from a rendered search across chapters and keeps the query" ) ]
     public void ReturnFromSearch()
     {

@@ -14,6 +14,7 @@ public sealed partial class NavigationChecks
     }
 
     // #728. Selecting a Files node navigates by package path and leaves the book strip intact.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Files selects only the requested chapter and keeps its book tab" ) ]
     public void SelectsFileInBook()
     {
@@ -84,6 +85,7 @@ public sealed partial class NavigationChecks
     // Issue #39 (EPUB-03): adding, renaming, removing and reordering files are explicit undoable operations that update the
     // manifest, spine and internal references atomically. Issue #501 (TD-54): the answer for the added document does not
     // inspect the request, so it is a discard.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Book renames, reorders and adds revision documents with their links, refuses removing a linked file, follows the active document and undoes each step" ) ]
     public void BookRenamesReordersAndAddsRevisionDocumentsWithLinks()
     {
@@ -170,6 +172,7 @@ public sealed partial class NavigationChecks
     // TD-83 (#636, audit #527): a document added to the Revision becomes the side's remembered document as well as the active
     // path, so returning to the Revision (Edit mode resumes the remembered document) shows it instead of an earlier one.
     // #734. Cancel must leave the previous book alone. Accept must open a typing position below the new heading.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Adding a chapter updates Contents and lets the user type below its heading immediately" ) ]
     public void AddedDocumentIsRememberedForRevision()
     {

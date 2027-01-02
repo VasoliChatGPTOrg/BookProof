@@ -3,6 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     // #761. Refusing the assistant access to this book must not refuse a person's command on the same passage.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "A hidden book keeps manual formatting available while disconnected assistant controls stay disabled" ) ]
     public void AssistantPrivacyKeepsManualFormatting()
     {

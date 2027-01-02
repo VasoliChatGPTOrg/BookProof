@@ -74,6 +74,7 @@ public sealed partial class EditingChecks
     }
 
     // #752. Equal computed values can come from different places. A reverse selection describes the same sources.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Paragraph Inspector distinguishes local overrides from inherited values across a selection" ) ]
     [ InlineData( "center", true ), InlineData( "right", false ) ]
     public void InspectMixedParagraphSources( string local, bool mixed )
