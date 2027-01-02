@@ -23,7 +23,7 @@ public sealed partial class NavigationSuite
         foreach ( var path in new[] { first, next } )
         {
             var draft = session.Open( Revision, path );
-            draft.Update( draft.Draft.Replace( $"<title>{path}</title>", "<title>Shared</title>", StringComparison.Ordinal ) );
+            draft.Update( draft.Draft.Replace( $"<title>{path}</title>", "<title>Shared long chapter title that occupies the entire first line</title>", StringComparison.Ordinal ) );
         }
         explorer.Refresh( tree, null );
         Assert.Equal( [ first, next ], Paths( tree ) );
@@ -32,6 +32,11 @@ public sealed partial class NavigationSuite
             var caption = Assert.IsType<string>( FileNode( tree, path ).Header );
             Assert.Contains( "Shared", caption, StringComparison.Ordinal );
             Assert.Contains( path, caption, StringComparison.Ordinal );
+            var template = FileNode( tree, path ).HeaderTemplate!;
+            var stack = Assert.IsType<StackPanel>( template.Build( caption ) );
+            var detail = Assert.IsType<TextBlock>( stack.Children[ 1 ] );
+            Assert.Equal( path, detail.Text );
+            Assert.Equal( Avalonia.Media.TextWrapping.Wrap, detail.TextWrapping );
         }
         var selected = FileNode( tree, next );
         session.Open( Revision, first ).Update( "<html" );

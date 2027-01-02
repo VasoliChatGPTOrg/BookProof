@@ -145,6 +145,7 @@ public sealed partial class ReadingChecks
             SelectBookTab( studio, original );
             Assert.Equal( originalPlace, DesignPlace( studio, original ).Block );
             Assert.Equal( .35, state.ViewFor( original, first ).SplitRatio, 2 );
+            Assert.Same( originalBook, studio.Session.Project.Before );
             Assert.Equal( untouched, originalBook.GetDocumentSource( first ) );
             SelectBookTab( studio, revision );
             Assert.Equal( first, state.ActivePath );

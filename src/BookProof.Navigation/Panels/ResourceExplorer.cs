@@ -42,9 +42,16 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         } );
     }
 
-    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new( ( value, _ ) =>
+    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth, string? path ) => new( ( value, _ ) =>
     {
-        var label = ChromeText( value ?? "" );
+        Control label = path is null ? ChromeText( value ?? "" ) : new StackPanel
+        {
+            Children =
+            {
+                ChromeText( value?.Split( '\n', 2 )[ 0 ] ?? "" ),
+                WrappedText( path )
+            }
+        };
         label.Bind( Layoutable.MaxWidthProperty, tree.GetObservable( Visual.BoundsProperty, bounds => Math.Max( 24, bounds.Width - 32 - depth * 18 ) ) );
         return label;
     } );
@@ -140,13 +147,13 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         }
     }
 
-    private TreeViewItem Node( TreeView tree, string text, object tag, int depth, bool expanded = false )
+    private TreeViewItem Node( TreeView tree, string text, object tag, int depth, bool expanded = false, string? path = null )
     {
         CreatedNodes ++;
         return new()
         {
             Header = text,
-            HeaderTemplate = TreeChromeHeader( tree, depth ),
+            HeaderTemplate = TreeChromeHeader( tree, depth, path ),
             Tag = tag,
             IsExpanded = expanded
         };
@@ -198,10 +205,10 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         var role = shown.ReadOnly ? ControlsText.ReadOnly : NavigationText.EditableRevision;
         string? heading = null;
         var outline = shown.Source is { } source ? SourceOutline.Read( source, out heading ) : null;
-        var label = string.IsNullOrWhiteSpace( heading ) || heading == resource.Path
-            ? resource.Path : ControlsText.Format( ControlsText.TwoPartDetail, heading, resource.Path );
+        var separatePath = !string.IsNullOrWhiteSpace( heading ) && heading != resource.Path;
+        var label = separatePath ? $"{heading}\n{resource.Path}" : resource.Path;
         var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? NavigationText.AuxiliaryPrefix : "" ) + label;
-        var file = Node( tree, title, resource.IsText ? location : new ExplorerResource( side, resource.Path ), 3, known && previous.Node.IsExpanded );
+        var file = Node( tree, title, resource.IsText ? location : new ExplorerResource( side, resource.Path ), 3, known && previous.Node.IsExpanded, separatePath ? resource.Path : null );
         Describe( file, ControlsText.Format( NavigationText.ExplorerResourceDescription, side, label, role, resource.MediaType, resource.ByteLength ) );
         if ( outline is not null )
         {
