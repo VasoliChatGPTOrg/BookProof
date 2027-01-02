@@ -4,6 +4,7 @@
     <Description>Linked Code and Design editors, split surfaces and synchronized review navigation.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Svg.Skia" Version="6.0.0" />
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../BookProof.Projection/BookProof.Projection.csproj" />
