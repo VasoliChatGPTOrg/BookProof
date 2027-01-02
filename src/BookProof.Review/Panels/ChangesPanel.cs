@@ -300,6 +300,7 @@ public sealed class ChangesPanel : ToolPanel
             }
         }
         Overview.Show( ChangeOverviewData.Create( comparison, visible, reviewed ) );
+        using ListFocus keyboard = new( Results );
         Results.ItemsSource = visible;
         var selected = visible.FirstOrDefault( change => change.Fingerprint == previous?.Fingerprint )
             ?? ( selectFirst ? visible.FirstOrDefault() : null );

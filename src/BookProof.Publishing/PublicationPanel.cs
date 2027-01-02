@@ -95,6 +95,7 @@ public sealed class PublicationPanel( INameScope names,
 
         var selected = ( _publicationChecks.SelectedItem as ViewChoice<PublicationCheck> )?.Value.Kind;
         var rows = readiness.Checks.Select( entry => new ViewChoice<PublicationCheck>( entry, PublicationReadinessText.Row( entry ) ) ).ToArray();
+        using ListFocus keyboard = new( _publicationChecks );
         _publicationChecks.ItemsSource = rows;
         _publicationChecks.SelectedIndex = selected is { } kind
             ? Array.FindIndex( rows, row => row.Value.Kind == kind )

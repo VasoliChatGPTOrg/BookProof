@@ -342,6 +342,7 @@ public sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
         DisplayedRows = DisplayedFilters.Apply( _results, MatchesSearch );
         using ( _setting.Enter() )
         {
+            using ListFocus keyboard = new( _list );
             _list.SelectedItem = null;
             _list.ItemsSource = DisplayedRows.Items.Select( finding => finding is ValidationFinding validation ? ( object ) validation.Row : finding ).ToArray();
             _list.SelectedIndex = DisplayedRows.SelectionFrom( previous, selected );

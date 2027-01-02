@@ -143,6 +143,8 @@ public sealed class ProofingIssuesPanel
             {
                 _search.Text = search;
             }
+            using ListFocus findings = new( Findings );
+            using ListFocus suggestions = new( _suggestions );
             if ( Findings.ItemsSource is not ViewChoice<ProofingFindingRow>[] previous || !previous.Select( row => row.Value ).SequenceEqual( rows ) )
             {
                 Findings.ItemsSource = rows.Select( Row ).ToArray();

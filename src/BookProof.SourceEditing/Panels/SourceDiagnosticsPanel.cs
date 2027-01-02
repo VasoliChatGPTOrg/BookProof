@@ -89,6 +89,7 @@ public sealed class SourceDiagnosticsPanel
             .ToArray();
         using ( _setting.Enter() )
         {
+            using ListFocus keyboard = new( _diagnostics );
             _diagnostics.ItemsSource = rows;
             _diagnostics.SelectedItem = rows.FirstOrDefault( row => row == old );
         }

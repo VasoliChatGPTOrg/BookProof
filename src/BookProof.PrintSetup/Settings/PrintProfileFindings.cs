@@ -82,6 +82,7 @@ public sealed class PrintProfileFindings
             _heading.Text = ControlsText.Format( PrintSetupText.PrintSettingsFindingsHeading, findings.Length );
             AutomationProperties.SetName( Root, _heading.Text );
             AutomationProperties.SetName( List, _heading.Text );
+            using ListFocus keyboard = new( List );
             List.ItemsSource = findings.Select( finding => new ViewChoice<PrintProfileFinding>( finding, Caption( finding ) ) ).ToArray();
         }
     }

@@ -9,7 +9,8 @@ namespace Vipl.BookProof.App.Tests;
 public sealed partial class ShellChecks
 {
     private static readonly double[] WorkspaceWidths = [ 480, 800, 1040, 1440, 1920 ];
-    private static readonly double[] WorkspaceScales = [ 1, 1.5, 2 ];
+    // #763. Windows offers 125% first on many notebooks. Each language starts with another scale, so every workspace is drawn at all four of them.
+    private static readonly double[] WorkspaceScales = [ 1, 1.25, 1.5, 2 ];
 
     // #709. Chapter operations in the compact Structure ribbon must remain reachable without opening the file menu.
     [ AvaloniaFact( DisplayName = "Structure groups chapter changes beside navigation and file references" ) ]
@@ -40,11 +41,11 @@ public sealed partial class ShellChecks
     }
 
     [ AvaloniaTheory( DisplayName = "Every ribbon of all twelve workspaces shows its controls whole, named and apart at every width, and the walk keeps the books and both drafts" ) ]
-    [ InlineData( null ) ]
-    [ InlineData( "interface-language-serbian" ) ]
-    [ InlineData( "interface-language-serbian-cyrillic" ) ]
-    [ InlineData( "Modern Hebrew" ) ]
-    public void EveryWorkspaceFitsAtEveryWidth( string? language ) => WithInterfaceLanguageRestored( () =>
+    [ InlineData( null, 0 ) ]
+    [ InlineData( "interface-language-serbian", 1 ) ]
+    [ InlineData( "interface-language-serbian-cyrillic", 2 ) ]
+    [ InlineData( "Modern Hebrew", 3 ) ]
+    public void EveryWorkspaceFitsAtEveryWidth( string? language, int firstScale ) => WithInterfaceLanguageRestored( () =>
     {
         const string first = "<h1>Glava</h1><p>Prvi pasus.</p>", second = "<h1 id='target-heading'>Druga</h1><p>Drugi pasus.</p>";
         var studio = OpenBooks( TwoChapterBook( first, second ), TwoChapterBook( first, second ) );
@@ -67,7 +68,7 @@ public sealed partial class ShellChecks
         foreach ( var ( index, kind ) in Enum.GetValues<WorkspaceKind>().Index() )
         {
             // The themes take turns, and so do the scales of the screen, which round every width differently.
-            studio.SetRenderScaling( WorkspaceScales[ index % WorkspaceScales.Length ] );
+            studio.SetRenderScaling( WorkspaceScales[ ( index + firstScale ) % WorkspaceScales.Length ] );
             Execute( studio, themes[ index % themes.Length ], WorkspaceCommand( kind ) );
             Assert.True( studio.State.ActiveWorkspace == kind, $"{kind} did not open: {studio.GlobalStatus.Text}" );
             foreach ( var ( width, height ) in sizes )

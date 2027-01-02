@@ -89,6 +89,7 @@ public sealed class PrintChangesTable : DockPanel
         _print = print;
         using ( _showing.Enter() )
         {
+            using ListFocus keyboard = new( List );
             List.ItemsSource = changes;
             if ( _selectedPlace is not null && changes.FirstOrDefault( change => change.Place == _selectedPlace ) is { } same )
             {

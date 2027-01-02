@@ -161,6 +161,58 @@ public sealed class DockedPaneTests
         window.Dispose();
     }
 
+    // #763 ("Exercise all 12 workspaces with keyboard and Narrator"). A pane reads again in the background. The row that had the focus left the window
+    // with the old rows, so the next Tab started at the beginning of the window.
+    [ AvaloniaFact( DisplayName = "The keyboard stays in a docked list while its rows are replaced, chooses none by itself and goes on beside a list that is empty now" ) ]
+    public async Task KeepsTheKeyboard()
+    {
+        var ( host, pane, window ) = Open();
+        await host.Events.WhenIdle();
+        var lines = window.Find<ListBox>( "Lines" );
+        FocusRow( 2, NavigationMethod.Tab );
+        await ReadAsync( "one", "two", "three", "four" );
+        Assert.Equal( ( 2, true, - 1 ), Focused() );
+
+        // The chosen row comes before the place. A shorter list ends the place at its last row.
+        await window.ChooseAsync( "Lines", "two" );
+        FocusRow( 3, NavigationMethod.Tab );
+        await ReadAsync( "zero", "one", "two", "three" );
+        Assert.Equal( ( 1, true, 1 ), Focused() );
+        lines.SelectedIndex = - 1;
+        FocusRow( 3, NavigationMethod.Unspecified );
+        await ReadAsync( "one" );
+        Assert.Equal( ( 0, false, - 1 ), Focused() );
+
+        // No row is left, so the button under the list takes the focus once it can be used.
+        window.Find<Button>( "Open" ).IsEnabled = true;
+        await ReadAsync();
+        Assert.Same( window.Find<Button>( "Open" ), StudioControls.FocusedIn( lines ) );
+
+        // A list that does not have the focus leaves it where it is.
+        await ReadAsync( "one", "two" );
+        Assert.Same( window.Find<Button>( "Open" ), StudioControls.FocusedIn( lines ) );
+        window.Dispose();
+        Assert.Empty( host.Failures );
+        return;
+
+        void FocusRow( int row, NavigationMethod method )
+        {
+            TopLevel.GetTopLevel( lines )!.UpdateLayout();
+            Assert.True( lines.ContainerFromIndex( row )!.Focus( method ) );
+        }
+
+        async Task ReadAsync( params string[] rows )
+        {
+            pane.Book = rows;
+            pane.Refresh();
+            await host.Events.WhenIdle();
+        }
+
+        ( int Row, bool Ring, int Chosen ) Focused() => StudioControls.FocusedIn( lines ) is ListBoxItem row
+            ? ( lines.IndexFromContainer( row ), row.Classes.Contains( ":focus-visible" ), lines.SelectedIndex )
+            : ( - 2, false, lines.SelectedIndex );
+    }
+
     // #463, #675. Exercise the row and the empty list area with one recognized mouse gesture each.
     [ AvaloniaFact( DisplayName = "A docked pane offers a command only for a chosen row that allows it, and a double click on that row starts it" ) ]
     public async Task OffersChosenRows()

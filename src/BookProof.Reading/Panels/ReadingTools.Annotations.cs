@@ -196,6 +196,7 @@ public sealed partial class ReadingTools
         if ( selected == current && _listed.Annotations == former.Annotations && _listed.Ink == former.Ink &&
              rows.Select( row => row.Row.ToString() ).SequenceEqual( _annotationList.Items.Select( row => row!.ToString() ) ) )
             return;
+        using ListFocus keyboard = new( _annotationList );
         _annotationList.ItemsSource = rows.Select( row => row.Row ).ToArray();
         _annotationList.SelectedItem = rows.FirstOrDefault( row => row.Key == selected ).Row;
     }

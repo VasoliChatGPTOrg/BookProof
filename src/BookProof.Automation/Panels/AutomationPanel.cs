@@ -143,6 +143,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         var stages = AutomationPlan.Stages;
         if ( !stages.Select( AutomationStageRow ).SequenceEqual( _automationStages.Items.OfType<ViewChoice<int>>() ) )
         {
+            using ListFocus keyboard = new( _automationStages );
             _automationStages.ItemsSource = stages.Select( AutomationStageRow ).ToArray();
             _automationStages.SelectedIndex = Math.Min( chosen, stages.Length - 1 );
         }
@@ -159,6 +160,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         var results = preview?.Stages.Select( stage => new ViewChoice<int>( stage.Number, AutomationResultRow( stage ) ) ).ToArray() ?? [];
         if ( results.SequenceEqual( list.Items.OfType<ViewChoice<int>>() ) )
             return;
+        using ListFocus keyboard = new( list );
         list.ItemsSource = results;
         foreach ( var stage in preview?.Stages ?? [] )
         {

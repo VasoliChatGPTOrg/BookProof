@@ -117,6 +117,7 @@ public abstract class DockedPane
         _replacing = true;
         try
         {
+            using ListFocus keyboard = new( list );
             if ( !rows.SequenceEqual( list.Items.OfType<T>() ) )
             {
                 list.ItemsSource = rows;

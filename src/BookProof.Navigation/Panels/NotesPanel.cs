@@ -177,6 +177,7 @@ public sealed class NotesPanel( IBookNavigationHost host, ReadingHistory history
             return;
         var keep = SelectedNote;
         _shown = notes;
+        using ListFocus keyboard = new( _notesList );
         _notesList.Items.Clear();
         foreach ( var note in notes )
         {

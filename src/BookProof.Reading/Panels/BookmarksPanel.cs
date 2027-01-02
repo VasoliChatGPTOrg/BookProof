@@ -72,6 +72,7 @@ public sealed class BookmarksPanel
             return;
         }
 
+        using ListFocus keyboard = new( _list );
         _list.ItemsSource = rows;
         _list.SelectedItem = rows.FirstOrDefault( row => row.Value.Id == selected );
     }
