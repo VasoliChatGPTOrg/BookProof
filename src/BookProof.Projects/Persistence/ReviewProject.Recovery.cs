@@ -7,6 +7,7 @@ public sealed partial class ReviewProject
 {
     private static void RestoreWorkspace( ReviewProject project, string path, JsonElement? workspaceJson )
     {
+        var sourceWarnings = project.LoadWarnings.Count;
         WorkspaceState? saved = null;
         switch ( workspaceJson )
         {
@@ -40,16 +41,13 @@ public sealed partial class ReviewProject
         }
 
         project.ReplaceWorkspace( WorkspaceState.Restore( saved, project.Before, project.After, !project.PdfContent.IsDefault ) );
-        if ( project.LoadWarnings.Count == 0 )
+        // Missing reference bytes require Save As, but do not invalidate the reader's saved entries.
+        if ( saved is not null && project.LoadWarnings.Count == sourceWarnings )
         {
-            // With a warning the original file is protected as a whole.
-            if ( saved is not null )
-            {
-                project.KeepUnreadEntries( workspaceJson!.Value );
-            }
-
-            return;
+            project.KeepUnreadEntries( workspaceJson!.Value );
         }
+        if ( project.LoadWarnings.Count == 0 )
+            return;
 
         project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
         project.LoadWarnings.Add( ProjectsErrors.CompatibilityCopyRequired );

@@ -25,13 +25,15 @@ public sealed partial class ProjectSuite
         await WithTemporaryProjectAsync( async path =>
         {
             await project.SaveAsync( path, token );
-            var damaged = await RewriteProjectJson( path, _ =>
-            {
-            }, changeEntries: archive =>
+            var future = JsonNode.Parse( """{"Id":"future","Side":1,"Path":"after.xhtml","Offset":0,"Length":1,"Label":"L","Excerpt":"R","Folder":"Archive"}""" )!;
+            var damaged = await RewriteProjectJson( path,
+                node => node[ "Workspace" ]![ "Bookmarks" ] = new JsonArray( future.DeepClone() ),
+                changeEntries: archive =>
             {
                 archive.GetEntry( entry )!.Delete();
                 return Task.CompletedTask;
-            }, token: token );
+            },
+                token: token );
             if ( entry == "after.bin" )
             {
                 await RejectedArchiveAsync( path );
@@ -61,6 +63,9 @@ public sealed partial class ProjectSuite
                 Assert.Equal( "before.xhtml", reopened.Before!.Documents[ 0 ].Path );
                 Assert.Equal( project.PdfContent.ToArray(), reopened.PdfContent.ToArray() );
                 Assert.Equal( project.PdfName, reopened.PdfName );
+                await using var archive = await ZipFile.OpenReadAsync( copy, cancellationToken: token );
+                var manifest = JsonNode.Parse( await ReadEntryAsync( archive, "project.json" ) )!;
+                Assert.True( JsonNode.DeepEquals( future, Assert.Single( manifest[ "Workspace" ]![ "Bookmarks" ]!.AsArray() ) ) );
             } );
             Assert.Equal( damaged, await File.ReadAllBytesAsync( path, token ) );
         } );

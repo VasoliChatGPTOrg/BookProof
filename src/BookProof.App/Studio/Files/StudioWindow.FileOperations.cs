@@ -318,7 +318,7 @@ public sealed partial class StudioWindow
         return ProjectReader.OpenBookAsync( side, token => Book.LoadBytesAsync( name, BundledAssets.Sample( name ), ct: token ), null, request );
     } );
 
-    private Task OpenRecentAsync( RecentWorkspaceFile entry ) => OpenPathAsync( entry, true, offerRelocation: true );
+    private Task OpenRecentAsync( RecentWorkspaceFile entry ) => OpenPathAsync( entry, true, offerRelocation: true, preview: true );
 
     private Task OpenPathAsync( RecentWorkspaceFile entry, bool confirmReplacement, bool offerRelocation = false, bool preview = false ) => ReplaceInputAsync( async request =>
     {
@@ -331,7 +331,6 @@ public sealed partial class StudioWindow
             if ( !request.IsCurrent || await LocateRecentAsync( entry ) is not { } replacement )
                 return;
             path = replacement;
-            preview = true;
             // Only the successful input callback may change the history. A rejected draft replacement keeps the old path.
             reader = new( new ProjectInputHost( this, entry ), _fileWrites );
         }
