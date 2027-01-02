@@ -590,6 +590,7 @@ public sealed partial class NavigationChecks
         CheckChapters( false );
         ClickVisibleCommand( "redo" );
         CheckChapters( true );
+        SaveCapture( studio, "win19-735-active-chapter-redo.png" );
         Assert.True( Preserved( book, saved ) );
         studio.CloseTestSession();
         return;

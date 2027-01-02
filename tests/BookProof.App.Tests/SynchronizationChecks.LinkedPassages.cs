@@ -56,6 +56,7 @@ public sealed partial class SynchronizationChecks
     // #738, "Scroll from either side". Before this issue the original went up and down with every passage of the inserted page that the
     // revision scrolled through, and it stood still while the revision passed the empty rest of a sheet and then jumped to the next one.
     // Only the original can skip something: the page that it does not have.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Scrolling either pane keeps the same passage in view in the other one, with larger letters and an inserted page" ) ]
     [ InlineData( BookSide.Original ) ]
     [ InlineData( BookSide.Revision ) ]
@@ -82,7 +83,7 @@ public sealed partial class SynchronizationChecks
         }
 
         Assert.True( compared > 30, $"Only {compared} places had a passage of both texts" );
-        SaveCapture( studio, $"linked-passages-{reader}.png" );
+        SaveCapture( studio, $"win19-738-linked-passages-{reader}.png" );
     }
 
     // #738, "Unlock one pane and verify independent scrolling. Relock without feedback loops or jumping to the start."
@@ -123,6 +124,7 @@ public sealed partial class SynchronizationChecks
 
     // #738 with #352 (uniform typography, "line-by-line reading"): both panes have the same rows, with empty ones beside the inserted page. The
     // other pane went to the passage after the page instead of showing the empty rows, so equal rows stood at different heights.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "With uniform typography the panes show the same rows, also beside an inserted page and a selected difference" ) ]
     [ InlineData( BookSide.Original ) ]
     [ InlineData( BookSide.Revision ) ]
@@ -149,7 +151,7 @@ public sealed partial class SynchronizationChecks
         var ( scroll, flow ) = ( DesignScroll( studio, BookSide.Original ), Flow( studio, BookSide.Original ) );
         Assert.Empty( PassagesInView( studio, BookSide.Original ) );
         Assert.InRange( flow.GapPosition( flow.ComparisonGaps.Single() )!.Value.Top - scroll.Offset.Y, 1, scroll.Viewport.Height / 4 );
-        SaveCapture( studio, $"uniform-rows-{reader}.png" );
+        SaveCapture( studio, $"win19-738-uniform-rows-{reader}.png" );
         return;
 
         double Top( BookSide side ) => PassageBlock( studio, side, "Paragraph 21:" ).TranslatePoint( default, Flow( studio, side ) )!.Value.Y;

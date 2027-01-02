@@ -38,6 +38,7 @@ public sealed partial class SynchronizationChecks
     // #737, "represent gaps": the pane that lacks passages has a line between the two that are there, and the one that lacks words a mark
     // between its neighbours. Before this issue the other pane showed nothing at all. Uniform typography (#352) leaves room for the missing
     // passages so that equal lines stay level; the line stands in that room.
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaTheory( DisplayName = "Each pane shows where it lacks passages and words that the other one has" ) ]
     [ InlineData( false ) ]
     [ InlineData( true ) ]
@@ -64,7 +65,7 @@ public sealed partial class SynchronizationChecks
         AssertBetween( BookSide.Revision, 1, "Paragraph 29:", "Paragraph 31:" );
 
         SelectChange( studio, 2 );
-        SaveCapture( studio, uniform ? "passage-gaps-uniform.png" : "passage-gaps.png" );
+        SaveCapture( studio, uniform ? "win19-737-passage-gaps-uniform.png" : "win19-737-passage-gaps.png" );
 
         // Nothing follows the last passage of the book.
         var last = Position( BookSide.Original, 1 );
@@ -107,6 +108,7 @@ public sealed partial class SynchronizationChecks
 
     // #737, "Highlight both ranges": with independent positions only the pane that leads showed the selected difference. Now both do, and
     // the other pane still keeps its own position ("Manual synchronization: keep independent positions").
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "A selected difference is marked in both panes, also when they keep independent positions" ) ]
     public void SelectedDifferenceIsMarkedInBothPanes()
     {
@@ -118,7 +120,7 @@ public sealed partial class SynchronizationChecks
         SelectChange( studio, 0 );
         Assert.Equal( ( PassageBlock( studio, BookSide.Revision, NewPassage ), PassageBlock( studio, BookSide.Revision, "Whoever reads" ), null ), Marked( BookSide.Revision ) );
         Assert.Equal( ( null, null, Flow( studio, BookSide.Original ).ComparisonGaps[ 0 ] ), Marked( BookSide.Original ) );
-        SaveCapture( studio, "passage-gap-selected.png" );
+        SaveCapture( studio, "win19-737-passage-gap-selected.png" );
 
         SelectChange( studio, 2 );
         Assert.Equal( ( null, null, Flow( studio, BookSide.Revision ).ComparisonGaps[ 1 ] ), Marked( BookSide.Revision ) );

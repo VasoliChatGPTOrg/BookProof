@@ -46,6 +46,7 @@ public sealed partial class SynchronizationChecks
         .Where( run => run.Background is not null )
         .Select( run => run.Text ) );
 
+    [ Trait( "Category", "WindowsAcceptance" ) ]
     [ AvaloniaFact( DisplayName = "Inserting, splitting and deleting paragraphs updates counts, marks and the linked text at every pause and keeps caret and place" ) ]
     public void ComparisonFollowsParagraphEdits()
     {
@@ -97,7 +98,7 @@ public sealed partial class SynchronizationChecks
         WaitForUi( () => studio.EditorHost.GetVisualDescendants().OfType<DesignParagraphTextBox>().Any( other => other != emptied && other.IsKeyboardFocusWithin ) );
         AssertFollowsEdit( studio, 4, NumberedText( 12 ) );
         Assert.Equal( NumberedText( 13 ), MarkedWords( PassageBlock( studio, BookSide.Original, NumberedText( 13 ) ) ) );
-        SaveCapture( studio, "edited-comparison.png" );
+        SaveCapture( studio, "win19-739-edited-comparison.png" );
 
         // Undo takes the same way back, the empty paragraph first, until the books are compared as they were committed.
         foreach ( var changes in new[] { 4, 3, 3 } )
