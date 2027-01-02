@@ -64,3 +64,51 @@ test('a closed parent or dry run never creates an issue', async () => {
   await review(preview, '2026-12', true);
   assert.deepEqual(preview.posts, []);
 });
+
+// #611. The January schedule could not start after December's last finding closed.
+function completedCycle(overrides = {}) {
+  const api = fixture([{number: 711, title: title + '2027-01', state: 'closed'}]);
+  api.context.eventName = 'schedule';
+  const epic = {state: 'closed', state_reason: 'completed', locked: false,
+    labels: [{name: 'epic'}, {name: 'technical-debt'}], sub_issues_summary: {total: 46, completed: 46}, ...overrides};
+  api.github.rest.issues.get = async () => ({data: epic});
+  api.github.rest.issues.update = async request => {
+    api.posts.push(request);
+    return {data: {...epic, state: request.state}};
+  };
+  return api;
+}
+
+test('only the next monthly schedule resumes the completed quality epic before creating a child', async () => {
+  const api = completedCycle();
+  await review(api, '2027-01');
+  assert.deepEqual(api.posts, []);
+  await review(api, '2027-02');
+  const [update, issue, link] = api.posts;
+  assert.deepEqual(update, {...api.context.repo, issue_number: 611, state: 'open'});
+  assert.equal(issue.title, title + '2027-02');
+  assert.ok(issue.body.includes('**Previous review:** #711'));
+  assert.equal(link.issue_number, update.issue_number);
+  assert.equal(link.sub_issue_id, 9000);
+});
+
+test('a preview, manual run, locked, dismissed or unfinished epic never reopens a cycle', async () => {
+  for (const change of [{locked: true}, {state_reason: 'not_planned'}, {labels: [{name: 'epic'}]},
+    {sub_issues_summary: {total: 46, completed: 45}}, {sub_issues_summary: undefined}]) {
+    const api = completedCycle(change);
+    await assert.rejects(review(api, '2027-02'), /No open quality epic/);
+    assert.deepEqual(api.posts, []);
+  }
+  const api = completedCycle();
+  await assert.rejects(review(api, '2027-02', true), /No open quality epic/);
+  api.context.eventName = 'workflow_dispatch';
+  await assert.rejects(review(api, '2027-02'), /No open quality epic/);
+  assert.deepEqual(api.posts, []);
+});
+
+test('a refused reopening prevents a detached monthly review', async () => {
+  const api = completedCycle();
+  api.github.rest.issues.update = api.github.rest.issues.get;
+  await assert.rejects(review(api, '2027-02'), /No open quality epic/);
+  assert.deepEqual(api.posts, []);
+});

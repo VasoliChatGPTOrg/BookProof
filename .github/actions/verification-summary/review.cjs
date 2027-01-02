@@ -23,7 +23,16 @@ module.exports = async ({github, context}, month = new Date().toISOString().slic
   const link = template.body.match(/\[code quality epic\]\(https:\/\/github\.com\/([^/]+)\/([^/]+)\/issues\/(\d+)\)/);
   if (!link || link[1] !== repo.owner || link[2] !== repo.repo) throw new Error('Missing repository epic link');
   const parent = {...repo, issue_number: Number(link[3])};
-  const {data: epic} = await issues.get(parent);
+  let {data: epic} = await issues.get(parent);
+  // #611. Only the next scheduled review can resume the completed cycle.
+  // Never create a child until GitHub confirms the parent is open again.
+  const children = epic.sub_issues_summary;
+  if (!dryRun && context.eventName === 'schedule' && reviews.length && parent.issue_number === 611 &&
+      epic.state === 'closed' && epic.state_reason === 'completed' && epic.locked === false &&
+      children?.total > 0 && children.completed === children.total &&
+      ['epic', 'technical-debt'].every(name => epic.labels.some(item => item.name === name))) {
+    ({data: epic} = await issues.update({...parent, state: 'open'}));
+  }
   if (epic.state !== 'open' || !epic.labels.some(item => item.name === 'epic')) throw new Error('No open quality epic');
 
   const previous = reviews[0];
