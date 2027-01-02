@@ -51,7 +51,8 @@ public sealed partial class StudioWindow
             Stretch = Stretch.Uniform
         };
         Describe( page, UiText.OriginalPDF );
-        return await DialogViewWindow.ShowAsync<bool>( this, new SourcePreviewDialog( path, ShellText.OpenOriginalPDF, page ) );
+        using SourcePreviewDialog preview = new( path, ShellText.OpenOriginalPDF, page );
+        return await DialogViewWindow.ShowAsync<bool>( this, preview );
     }
 
     private sealed class SourcePreviewDialog : DialogView

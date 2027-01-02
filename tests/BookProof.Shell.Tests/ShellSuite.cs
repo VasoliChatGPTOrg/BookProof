@@ -1097,7 +1097,8 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         },
                 () => null,
                 _ => Done(),
-                "PDF" ) );
+                "PDF",
+                () => null ) );
         Assert.True( ProjectLifecycleCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
         var save = router.ExecuteAsync( "save-project-as" );
         active = new();

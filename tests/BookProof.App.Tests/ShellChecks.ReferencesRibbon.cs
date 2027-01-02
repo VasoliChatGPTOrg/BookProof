@@ -406,7 +406,7 @@ public sealed partial class ShellChecks
         var second = Path.Combine( TempDirectory, "second.epub" );
         studio.RecentFiles.Remember( RecentFileKind.Revision, first );
         studio.RecentFiles.Remember( RecentFileKind.Revision, second );
-        var recent = OpenRecentColumn( studio );
+        var recent = OpenBookMenu( studio ).Recent;
         Choose( first, ShellText.Pin );
         Choose( second, ShellText.Pin );
         Choose( second, ShellText.MoveRecentDown );
