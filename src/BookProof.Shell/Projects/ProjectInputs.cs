@@ -50,6 +50,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
 
     private EditingSession? _closeAfterWrite;
     private ( EditingSession Session, long Version )? _discardOnClose;
+    private ( EditingSession Session, long Version )? _approvedDiscard;
     private readonly SuppressionScope _confirmingClose = new();
 
     /// <summary>Cancel the native close before waiting. A second request joins the same prompt or file write.</summary>
@@ -58,6 +59,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         var session = Session;
         var discard = _discardOnClose;
         _discardOnClose = null;
+        _approvedDiscard = null;
         if ( writes.InProgress )
         {
             cancel();
@@ -65,8 +67,13 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
             host.Status( ShellText.FinishingTheFileWriteBeforeClosing );
             return;
         }
-        if ( alreadyApproved || session is { Dirty: false, HasDrafts: false } || discard == ( session, session.ChangeVersion ) )
+        if ( alreadyApproved || session is { Dirty: false, HasDrafts: false } )
             return;
+        if ( discard == ( session, session.ChangeVersion ) )
+        {
+            _approvedDiscard = discard;
+            return;
+        }
         cancel();
         if ( _confirmingClose.Suppressed )
             return;
@@ -151,13 +158,29 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
             return ConfirmationChoice.Cancel;
         if ( closing )
             return ConfirmationChoice.Discard;
+        DiscardChanges( session );
+        return ConfirmationChoice.Discard;
+    }
+
+    /// <summary>Commit a discard only on the native Closed event, after the last opportunity to veto Closing.</summary>
+    public void CompleteClose()
+    {
+        var approval = _approvedDiscard;
+        _approvedDiscard = null;
+        if ( host.Closed && approval == ( Session, Session.ChangeVersion ) )
+        {
+            DiscardChanges( Session );
+        }
+    }
+
+    private static void DiscardChanges( EditingSession session )
+    {
         foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
         {
             buffer.Discard();
         }
 
         session.MarkSaved();
-        return ConfirmationChoice.Discard;
     }
 
     /// <summary>Opens a project, or a recovery version as unsaved work, and reports whether it became the current workspace.</summary>

@@ -36,6 +36,30 @@ public sealed partial class ShellSuite
         void Cancel() => canceled ++;
     }
 
+    // #744. Discard is effective only once the window has closed and only for the version the person approved.
+    [ AvaloniaTheory ]
+    [ InlineData( false ) ]
+    [ InlineData( true ) ]
+    public async Task DiscardAfterNativeClose( bool changed )
+    {
+        var ( host, reader, draft, pending ) = await ReaderWithDraftAsync();
+        host.Answer.SetResult( ConfirmationChoice.Discard );
+        var cancelled = false;
+        await reader.RequestCloseAsync( () => cancelled = true, false );
+        Assert.True( cancelled );
+        Assert.True( Assert.Single( host.Closures )() );
+        await reader.RequestCloseAsync( () => throw new InvalidOperationException(), false );
+        Assert.Equal( pending, draft.Draft );
+        if ( changed )
+        {
+            host.Session.UpdateDraft( draft, "<html" );
+        }
+        host.Closed = true;
+        reader.CompleteClose();
+        Assert.Equal( changed, host.Session.HasDrafts );
+        Assert.Equal( changed ? "<html" : draft.Baseline, draft.Draft );
+    }
+
     // #744. An unsuccessful save must not post a fresh close against an unsaved session.
     [ AvaloniaFact( DisplayName = "A failed write while closing retains the pending book and schedules no close" ) ]
     public async Task SaveFailureDuringClose()
@@ -245,7 +269,7 @@ public sealed partial class ShellSuite
         public EditingSession Session { get; set; } = new();
         internal TaskCompletionSource<ConfirmationChoice> Answer { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
 
-        public bool Closed => false;
+        public bool Closed { get; set; }
 
         internal RecentWorkspaceFile? Recent { get; private set; }
 
