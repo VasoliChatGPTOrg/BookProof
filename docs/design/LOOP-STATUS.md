@@ -53,8 +53,15 @@ measurement on the current graph is still needed to quantify the change from MOD
 
 ### Remaining acceptance evidence
 
-Keep #675 open pending the immutable feed review (#663), distribution and
-rollback review (#673) and incremental verification evidence (#703). The
+[Distribution and rollback](https://github.com/VasoliChatGPTOrg/BookProof/issues/673#issuecomment-8255777658)
+and [incremental verification](https://github.com/VasoliChatGPTOrg/BookProof/issues/703#issuecomment-8285463093)
+are now closed. The immutable feed review (#663) remains open.
+[Checks 3055](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/53323481881/artifacts/18476850470)
+reused all 61 verified packages on d9d608dbe. The sampled EpubNavigation and
+SourceModel inputs were unchanged from a10d19d86. This demonstrates reuse
+after integration test cleanup. It does not measure a shared contract change
+or establish application acceptance. The Linux comparison found 16 differences
+in 17 captures. The
 [tool inventory](../TOOLCHAIN.md), [semantic tooling measurements](../AGENT-TOOLING.md#look-up-a-symbol-across-modules-675)
 and [module authoring and release guide](../CI-ARTIFACTS.md#adding-a-capability)
 describe the supporting checks. Apply this checkpoint only to the tested
