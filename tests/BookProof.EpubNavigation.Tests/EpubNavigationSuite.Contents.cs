@@ -49,6 +49,7 @@ public sealed partial class EpubNavigationSuite
         Assert.Equal( original.Source, TableOfContents.Read( restored ).Source );
         Assert.Equal( [ "a.xhtml", "b.xhtml" ], restored.Documents.Select( document => document.Path ) );
         Assert.False( session.CanUndo );
+        return;
 
         static void VerifyChapter( Book candidate )
         {
@@ -86,6 +87,7 @@ public sealed partial class EpubNavigationSuite
         Assert.Equal( [ "a.xhtml", "b.xhtml" ], restored.Documents.Select( document => document.Path ) );
         Assert.Equal<TocRow>( rows, VerifyContents( restored ) );
         Assert.False( session.CanUndo );
+        return;
 
         ImmutableArray<TocRow> VerifyContents( Book candidate )
         {
