@@ -480,13 +480,15 @@ public sealed partial class PreparationChecks
     [ AvaloniaFact( DisplayName = "A two-chapter batch can be cancelled or applied selectively and undone in one step" ) ]
     public void ScopedAutomationReview()
     {
-        var book = NavigationBook();
+        var draft = NavigationBook();
         string[] chapters = [ "north", "south", "outside" ];
         foreach ( var chapter in chapters )
         {
-            AddSpineDocument( book, chapter, chapter + ".xhtml",
+            AddSpineDocument( draft, chapter, chapter + ".xhtml",
                 $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>{chapter}</title></head><body>\n<p>Alpha one</p>\n<p>Alpha two</p>\n</body></html>" );
         }
+        // The scope lists the documents that the book read, so the book with the added chapters is read again.
+        var book = Task.Run( async () => await Book.LoadBytesAsync( draft.Name, await draft.ExportBytesAsync() ) ).GetAwaiter().GetResult();
         var studio = OpenRevision( book );
         var original = Snapshot( book );
         Execute( studio, "workspace-automation" );
