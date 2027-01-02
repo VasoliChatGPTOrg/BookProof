@@ -26,6 +26,14 @@ public abstract partial class GuiSuite
         return suggested;
     }
 
+    // #726. Layouts are reached from the task picker, not interleaved with the tasks.
+    private protected static void ShowPickerLayouts( Control panel )
+    {
+        var layouts = panel.GetLogicalDescendants().OfType<Button>().Single( button => button.Name == "StudioShowLayouts" );
+        layouts.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Dispatcher.UIThread.RunJobs();
+    }
+
     /// <summary>The rows of one kind that the layout and workspace picker lists when it opens.</summary>
     private protected static Button[] LayoutPickerRows( StudioWindow studio, string kind )
     {
@@ -33,6 +41,10 @@ public abstract partial class GuiSuite
         var panel = ( Flyout ) picker.Flyout!;
         panel.ShowAt( picker );
         Dispatcher.UIThread.RunJobs();
+        if ( kind == "studio-saved-layout" )
+        {
+            ShowPickerLayouts( ( Control ) panel.Content! );
+        }
         Button[] rows = [ .. ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => row.Classes.Contains( kind ) ) ];
         panel.Hide();
         return rows;

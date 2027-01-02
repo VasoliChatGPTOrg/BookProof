@@ -1,4 +1,3 @@
-using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -7,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon.Localization;
 using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Localization;
@@ -53,11 +53,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
     public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration =>
         router.Register( ChooseCommand, () => _open?.Invoke(), CommandExecutionMode.Picker );
 
-    /// <summary>
-    /// The header shows the active workspace beside its icon. Its panel lists every layout with
-    /// a schematic and marks the current one, followed by Save, Manage, Reset and Maximize editor. A narrow header keeps
-    /// the icon and the chevron.
-    /// </summary>
+    /// <summary>Open on tasks each time. Layouts are a separate view inside the same keyboard-accessible flyout.</summary>
     public Button Create()
     {
         var panel = new Flyout
@@ -65,7 +61,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
             Placement = PlacementMode.BottomEdgeAlignedRight,
             FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
         };
-        panel.Opening += ( _, _ ) => panel.Content = LayoutPickerPanel( panel );
+        panel.Opening += ( _, _ ) => panel.Content = PickerPanel( panel );
         panel.Closed += ( _, _ ) => panel.Content = null;
         var picker = new Button
         {
@@ -113,7 +109,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         };
         foreach ( var ( kind, command, icon ) in host.BuiltIn )
         {
-            var row = WorkspaceChoice( command, host.Title( kind ), icon, flyout );
+            var row = WorkspaceChoice( command, host.Title( kind ), icon, flyout, Purpose( kind ) );
             row.Name = "StudioWorkspace" + kind;
             row.Classes.Set( StudioClasses.Selected, host.Custom is null && kind == host.Workspace );
             grid.Children.Add( row );
@@ -143,22 +139,99 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         }
     }
 
-    private Button WorkspaceChoice( string command, string title, string icon, Flyout flyout )
+    private static string Purpose( WorkspaceKind kind ) => kind switch
+    {
+        WorkspaceKind.Edit => RibbonText.PurposeEdit,
+        WorkspaceKind.Compare => RibbonText.PurposeCompare,
+        WorkspaceKind.Reading => RibbonText.PurposeReading,
+        WorkspaceKind.Print => RibbonText.PurposePrint,
+        WorkspaceKind.Structure => RibbonText.PurposeStructure,
+        WorkspaceKind.Review => RibbonText.PurposeReview,
+        WorkspaceKind.Publishing => RibbonText.PurposePublishing,
+        WorkspaceKind.Styles => RibbonText.PurposeStyles,
+        WorkspaceKind.References => RibbonText.PurposeReferences,
+        WorkspaceKind.Accessibility => RibbonText.PurposeAccessibility,
+        WorkspaceKind.Automation => RibbonText.PurposeAutomation,
+        WorkspaceKind.Designer => RibbonText.PurposeDesigner,
+        _ => throw new ArgumentOutOfRangeException( nameof( kind ) )
+    };
+
+    private Button WorkspaceChoice( string command, string title, string icon, Flyout flyout, string? purpose = null )
     {
         var label = Text( title );
         label.TextWrapping = TextWrapping.Wrap;
+        var captions = new StackPanel { Children = { label } };
+        if ( purpose is not null )
+        {
+            var detail = Text( purpose, StudioClasses.Muted );
+            detail.TextWrapping = TextWrapping.Wrap;
+            captions.Children.Add( detail );
+        }
         var content = new Grid
         {
             ColumnDefinitions = new( "Auto,*" ),
             ColumnSpacing = StudioLayout.Number( "Panel.InlineGap", owner ),
-            Children = { Glyph( icon ), At( label, 0, 1 ) }
+            Children = { Glyph( icon ), At( captions, 0, 1 ) }
         };
         var row = host.Rows.Create( command, title, flyout, content );
+        if ( purpose is not null )
+        {
+            Describe( row, title, purpose );
+        }
         row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
         return row;
     }
 
-    private StackPanel LayoutPickerPanel( Flyout flyout )
+    private StackPanel PickerPanel( Flyout flyout )
+    {
+        var inset = StudioLayout.Metric<Thickness>( "StyleGallery.Expanded.Padding", owner );
+        var panel = new StackPanel
+        {
+            MaxWidth = Math.Max( 0, owner.Bounds.Width - 2 * ( inset.Left + inset.Right ) ),
+            Classes = { StudioClasses.LayoutPanel }
+        };
+        Show( false, false );
+        return panel;
+
+        void Show( bool layouts, bool focus )
+        {
+            var title = text( layouts ? "WorkspaceLayouts" : "Workspaces" );
+            var destination = text( layouts ? "Workspaces" : "WorkspaceLayouts" );
+            var current = layouts
+                ? ControlsText.Format( text( "CurrentLayoutFormat" ), text( host.Active.TitleKey ) )
+                : ControlsText.Format( text( "CurrentWorkspaceFormat" ), WorkspaceName );
+            var toggle = new Button
+            {
+                Name = layouts ? "StudioShowWorkspaces" : "StudioShowLayouts",
+                Content = Row( Glyph( layouts ? "panels" : "layout" ), Text( destination ) ),
+                Classes = { StudioClasses.Command, StudioClasses.GalleryListAction }
+            };
+            Describe( toggle, destination );
+            toggle.Click += ( _, _ ) => Show( !layouts, true );
+            panel.Children.Clear();
+            panel.Children.Add( new StackPanel
+            {
+                Classes = { StudioClasses.GalleryHeader },
+                Children = { Text( title, StudioClasses.Strong ), Text( current, StudioClasses.Muted ) }
+            } );
+            panel.Children.Add( toggle );
+            panel.Children.Add( layouts ? LayoutChoices( flyout ) : WorkspaceChoices( flyout ) );
+            if ( focus )
+            {
+                toggle.Focus( NavigationMethod.Tab );
+            }
+        }
+    }
+
+    private void CheckMode( Button row, WorkspaceLayoutKind kind )
+    {
+        if ( ( kind == WorkspaceLayoutKind.Edit ) == ( host.Active.Kind == WorkspaceLayoutKind.Edit ) )
+            return;
+        row.IsEnabled = false;
+        ToolTip.SetTip( row, RibbonText.SwitchWorkspaceForLayout );
+    }
+
+    private StackPanel LayoutChoices( Flyout flyout )
     {
         var active = host.Active;
         var layouts = new StackPanel();
@@ -185,6 +258,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
                 } );
             row.Classes.Add( StudioClasses.LayoutChoice );
             row.Classes.Set( StudioClasses.Selected, current );
+            CheckMode( row, choice.Kind );
             layouts.Children.Add( row );
         }
 
@@ -195,6 +269,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
             row.IsEnabled = host.Available( saved.Kind );
             ToolTip.SetTip( row, ControlsText.Format( ControlsText.TwoPartDetail, saved.Name, host.Title( saved.Kind ) ) );
             row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.SavedLayout ] );
+            CheckMode( row, saved.Kind );
             layouts.Children.Add( row );
         }
 
@@ -203,41 +278,12 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         {
             actions.Children.Add( host.Rows.Create( command, title, icon, flyout ) );
         }
-        // Reserve the gallery inset inside and outside the flyout on narrow screens.
-        var inset = StudioLayout.Metric<Thickness>( "StyleGallery.Expanded.Padding", owner );
-        return new StackPanel
+        layouts.Children.Add( new Border
         {
-            MaxWidth = Math.Max( 0, owner.Bounds.Width - 2 * ( inset.Left + inset.Right ) ),
-            Classes = { StudioClasses.LayoutPanel },
-            Children =
-            {
-                new StackPanel
-                {
-                    Classes = { StudioClasses.GalleryHeader },
-                    Children =
-                    {
-                        Text( text( "Workspaces" ), StudioClasses.Strong ),
-                        Text( ControlsText.Format( text( "CurrentWorkspaceFormat" ), WorkspaceName ), StudioClasses.Muted )
-                    }
-                },
-                WorkspaceChoices( flyout ),
-                new StackPanel
-                {
-                    Classes = { StudioClasses.GalleryHeader },
-                    Children =
-                    {
-                        Text( text( "WorkspaceLayouts" ), StudioClasses.Strong ),
-                        Text( string.Format( CultureInfo.CurrentCulture, text( "CurrentLayoutFormat" ), text( active.TitleKey ) ), StudioClasses.Muted )
-                    }
-                },
-                layouts,
-                new Border
-                {
-                    Classes = { StudioClasses.GalleryFooter },
-                    Child = actions
-                }
-            }
-        };
+            Classes = { StudioClasses.GalleryFooter },
+            Child = actions
+        } );
+        return layouts;
     }
 
     /// <summary>A small drawing of a layout: the header strip, then the navigator, editors and inspector over the tools.</summary>

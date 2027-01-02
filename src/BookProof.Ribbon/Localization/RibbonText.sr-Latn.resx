@@ -360,4 +360,43 @@
   <data name="RibbonSemanticStructure" xml:space="preserve">
     <value>Semantička struktura</value>
   </data>
+  <data name="PurposeEdit" xml:space="preserve">
+    <value>Uredi tekst i kod</value>
+  </data>
+  <data name="PurposeCompare" xml:space="preserve">
+    <value>Uporedi izvore</value>
+  </data>
+  <data name="PurposeReading" xml:space="preserve">
+    <value>Čitaj i beleži</value>
+  </data>
+  <data name="PurposePrint" xml:space="preserve">
+    <value>Pregledaj prelom</value>
+  </data>
+  <data name="PurposeStructure" xml:space="preserve">
+    <value>Rasporedi poglavlja</value>
+  </data>
+  <data name="PurposeReview" xml:space="preserve">
+    <value>Proveri ispravke</value>
+  </data>
+  <data name="PurposePublishing" xml:space="preserve">
+    <value>Proveri i izvezi</value>
+  </data>
+  <data name="PurposeStyles" xml:space="preserve">
+    <value>Oblikuj knjigu</value>
+  </data>
+  <data name="PurposeReferences" xml:space="preserve">
+    <value>Uredi citate</value>
+  </data>
+  <data name="PurposeAccessibility" xml:space="preserve">
+    <value>Proveri pristupačnost</value>
+  </data>
+  <data name="PurposeAutomation" xml:space="preserve">
+    <value>Primeni grupne izmene</value>
+  </data>
+  <data name="PurposeDesigner" xml:space="preserve">
+    <value>Prilagodi alate</value>
+  </data>
+  <data name="SwitchWorkspaceForLayout" xml:space="preserve">
+    <value>Prvo izaberi odgovarajući radni prostor</value>
+  </data>
 </root>

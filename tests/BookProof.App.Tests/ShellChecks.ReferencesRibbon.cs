@@ -37,7 +37,19 @@ public sealed partial class ShellChecks
         Dispatcher.UIThread.RunJobs();
         Assert.True( panel.IsOpen );
         Assert.Same( gallery, panel.Content );
-        var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => !row.Classes.Contains( "studio-workspace-choice" ) ).ToArray();
+        // #726. Each task explains its purpose before a layout is requested. A preset must not silently switch Edit to Compare.
+        var tasks = Assert.IsAssignableFrom<Control>( gallery ).GetLogicalDescendants().OfType<Button>().ToArray();
+        Assert.DoesNotContain( tasks, row => row.Tag is string id && id.StartsWith( "layout-", StringComparison.Ordinal ) );
+        foreach ( var kind in Enum.GetValues<WorkspaceKind>() )
+        {
+            var task = Assert.Single( tasks, row => row.Name == "StudioWorkspace" + kind );
+            Assert.False( string.IsNullOrWhiteSpace( AutomationProperties.GetHelpText( task ) ) );
+            Assert.Equal( kind == WorkspaceKind.Edit, task.Classes.Contains( "selected" ) );
+        }
+        ShowPickerLayouts( ( Control ) panel.Content! );
+        var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => row.Tag is string ).ToArray();
+        Assert.False( Assert.Single( rows, row => Equals( row.Tag, "layout-compare" ) ).IsEnabled );
+        Assert.True( Assert.Single( rows, row => Equals( row.Tag, "layout-reading" ) ).IsEnabled );
         var offered = rows.Select( row => ( string ) row.Tag! ).ToArray();
         // The layouts and their actions come from #354 and #357, the actions of a workspace of one's own from #431 and #432. #412 adds Manage workspaces.
         string[] presets =
@@ -61,6 +73,7 @@ public sealed partial class ShellChecks
 
         // #709. A Reading arrangement inside Edit must not masquerade as the Reading workspace.
         Execute( studio, "layout-reading" );
+        Assert.Equal( WorkspaceKind.Edit, studio.State.ActiveWorkspace );
         CheckPicker( StudioWorkspaces.Title( studio.State.ActiveWorkspace ), ReadingText.RibbonReading );
         Assert.Equal( EditingArrangement.Reading, studio.State.EditingArrangement );
         ReopenProject( studio, "layout-name.bookproof" );

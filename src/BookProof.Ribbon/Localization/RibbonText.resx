@@ -360,4 +360,43 @@
   <data name="RibbonSemanticStructure" xml:space="preserve">
     <value>Semantic structure</value>
   </data>
+  <data name="PurposeEdit" xml:space="preserve">
+    <value>Edit text and code</value>
+  </data>
+  <data name="PurposeCompare" xml:space="preserve">
+    <value>Align and compare sources</value>
+  </data>
+  <data name="PurposeReading" xml:space="preserve">
+    <value>Read and annotate</value>
+  </data>
+  <data name="PurposePrint" xml:space="preserve">
+    <value>Preview page layout</value>
+  </data>
+  <data name="PurposeStructure" xml:space="preserve">
+    <value>Arrange chapters</value>
+  </data>
+  <data name="PurposeReview" xml:space="preserve">
+    <value>Check corrections</value>
+  </data>
+  <data name="PurposePublishing" xml:space="preserve">
+    <value>Validate and export</value>
+  </data>
+  <data name="PurposeStyles" xml:space="preserve">
+    <value>Format the book</value>
+  </data>
+  <data name="PurposeReferences" xml:space="preserve">
+    <value>Manage citations</value>
+  </data>
+  <data name="PurposeAccessibility" xml:space="preserve">
+    <value>Find reading barriers</value>
+  </data>
+  <data name="PurposeAutomation" xml:space="preserve">
+    <value>Run batch changes</value>
+  </data>
+  <data name="PurposeDesigner" xml:space="preserve">
+    <value>Customize tools</value>
+  </data>
+  <data name="SwitchWorkspaceForLayout" xml:space="preserve">
+    <value>Choose the matching workspace first</value>
+  </data>
 </root>
