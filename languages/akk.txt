@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lišānu {2}\n{3}\nMilku: {4}
 ProofingText.ProofingIssueLine	šumu {0}, šiddu {1}
 ProofingText.ProofingNoReferenceBasis	{0} · piqitti iškāri ištēn ina ṣâti u parṣī; iškār ḫissati ul ḫašiḫ.
+ProofingText.ProofingFindingsStale	Šiṭru arki piqitti ittakir; atâtu annâtu baṭlā. Sanāqa tūrma šūlik.
 ProofingText.ProofingQueueRequiresCheck	Sanāqa šūlik, marṣāt piqitti ša gabarê ša inanna uktallamā.
 ProofingText.ProofingStatusAccepted	Magru
 ProofingText.ProofingStatusIgnored	Muššur

@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · 语言 {2}\n{3}\n建议：{4}
 ProofingText.ProofingIssueLine	第 {0} 行，第 {1} 列
 ProofingText.ProofingNoReferenceBasis	{0} · 照词典搭规则校对单本书；勿需要参考书。
+ProofingText.ProofingFindingsStale	检查之后文本改动过了，搿些检查结果过期了。再运行一趟“检查”。
 ProofingText.ProofingQueueRequiresCheck	运行“检查”，列出当前修订本个校对问题。
 ProofingText.ProofingStatusAccepted	接受了
 ProofingText.ProofingStatusIgnored	忽略了

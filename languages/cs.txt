@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Jazyk {2}\n{3}\nDoporučení: {4}
 ProofingText.ProofingIssueLine	řádek {0}, sloupec {1}
 ProofingText.ProofingNoReferenceBasis	{0} · korektura jedné knihy podle slovníků a pravidel; srovnávací kniha není potřeba.
+ProofingText.ProofingFindingsStale	Text se po kontrole změnil, tyto nálezy jsou proto neaktuální. Spusťte příkaz Zkontrolovat znovu.
 ProofingText.ProofingQueueRequiresCheck	Chcete-li vypsat problémy korektury v aktuální revizi, spusťte příkaz Zkontrolovat.
 ProofingText.ProofingStatusAccepted	Přijato
 ProofingText.ProofingStatusIgnored	Ignorováno

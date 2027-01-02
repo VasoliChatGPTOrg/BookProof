@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Harshe {2}\n{3}\nShawara: {4}
 ProofingText.ProofingIssueLine	layi {0}, ginshiƙi {1}
 ProofingText.ProofingNoReferenceBasis	{0} · duba rubutun littafi ɗaya da ƙamusoshi da ƙaʼidodi; ba a buƙatar littafin ishara.
+ProofingText.ProofingFindingsStale	Rubutun ya canza bayan dubawar, don haka waɗannan sakamakon sun tsufa. Sake gudanar da Duba.
 ProofingText.ProofingQueueRequiresCheck	Gudanar da Duba don cike jerin matsalolin rubutu na Gyararre na yanzu.
 ProofingText.ProofingStatusAccepted	An karɓa
 ProofingText.ProofingStatusIgnored	An yi watsi

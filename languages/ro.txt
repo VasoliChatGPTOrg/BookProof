@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Limba {2}\n{3}\nSugestie: {4}
 ProofingText.ProofingIssueLine	linia {0}, coloana {1}
 ProofingText.ProofingNoReferenceBasis	{0} · corectura unei singure cărți după dicționare și reguli; nu este necesară o carte de referință.
+ProofingText.ProofingFindingsStale	Textul s-a modificat după verificare, așa că aceste constatări sunt învechite. Rulați din nou „Verificare”.
 ProofingText.ProofingQueueRequiresCheck	Rulați „Verificare” pentru a afișa problemele de corectură ale reviziei curente.
 ProofingText.ProofingStatusAccepted	Acceptat
 ProofingText.ProofingStatusIgnored	Ignorat

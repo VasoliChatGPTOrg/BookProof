@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · اللغة ⁨{2}⁩\n⁨{3}⁩\nالاقتراح: ⁨{4}⁩
 ProofingText.ProofingIssueLine	السطر ⁨{0}⁩، العمود ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · تدقيق كتاب واحد بالقواميس والقواعد؛ لا حاجة إلى كتاب مرجعي.
+ProofingText.ProofingFindingsStale	تغيّر النص بعد الفحص، ولذلك أصبحت هذه النتائج قديمة. شغّل «فحص» مجددًا.
 ProofingText.ProofingQueueRequiresCheck	شغّل «فحص» لملء قائمة مشكلات التدقيق اللغوي للنسخة المنقحة الحالية.
 ProofingText.ProofingStatusAccepted	مقبول
 ProofingText.ProofingStatusIgnored	متجاهَل

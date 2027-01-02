@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lingua {2}\n{3}\nConsilium: {4}
 ProofingText.ProofingIssueLine	linea {0}, columna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · examen unius libri secundum lexica et regulas; nullus liber comparandus requiritur.
+ProofingText.ProofingFindingsStale	Textus post examen mutatus est; ideo hæc reperta obsoleta sunt. Iterum exsequere «Examina».
 ProofingText.ProofingQueueRequiresCheck	Exsequere «Examina», ut problemata textus pro Recognitione præsenti colligantur.
 ProofingText.ProofingStatusAccepted	Acceptum
 ProofingText.ProofingStatusIgnored	Neglectum

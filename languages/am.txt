@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · ቋንቋ {2}\n{3}\nጥቆማ፦ {4}
 ProofingText.ProofingIssueLine	መስመር {0}፣ ዓምድ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · የአንድ መጽሐፍ የቋንቋ ፍተሻ ከመዝገበ ቃላትና ከደንቦች አንጻር፤ የማመሳከሪያ መጽሐፍ አያስፈልግም።
+ProofingText.ProofingFindingsStale	ጽሑፉ ከፍተሻው በኋላ ተለውጧል፤ ስለዚህ እነዚህ ግኝቶች ጊዜያቸው አልፎባቸዋል። «ፈትሽ»ን እንደገና ያሂዱ።
 ProofingText.ProofingQueueRequiresCheck	ለአሁኑ ክለሳ የቋንቋ ፍተሻ ጉዳዮችን ለማግኘት «ፈትሽ»ን ያሂዱ።
 ProofingText.ProofingStatusAccepted	ተቀባይነት ያገኘ
 ProofingText.ProofingStatusIgnored	ችላ የተባለ

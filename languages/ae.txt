@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Hizuua {2}\n{3}\nUpadištiš: {4}
 ProofingText.ProofingIssueLine	karšō {0}, stūna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · aēuuahe naskahe hizuuō.parštiš paiti vacō.naską tkaēšąsca; naēciš paitidaēsahe naskō isiieite.
+ProofingText.ProofingFindingsStale	Mąθrō pasca hizuuō.parštīm uruuaēšta; āat̰ imā̊ ązā̊ hanəm. Bitīm Paitipərəsa tacaiia.
 ProofingText.ProofingQueueRequiresCheck	Paitipərəsa tacaiia yaθa nūrəm vīrāstahe hizuuō.parštōiš ązā̊ daēsiieiṇte.
 ProofingText.ProofingStatusAccepted	Paitizaṇtəm
 ProofingText.ProofingStatusIgnored	Tarō.matəm

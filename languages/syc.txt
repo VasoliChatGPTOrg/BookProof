@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · ܠܫܢܐ ⁨{2}⁩\n⁨{3}⁩\nܡܠܘܟܘܬܐ: ⁨{4}⁩
 ProofingText.ProofingIssueLine	ܣܪܛܐ ⁨{0}⁩، ܥܡܘܕܐ ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · ܒܘܚܢܐ ܕܟܬܒܐ ܚܕ ܠܦܘܬ ܠܟܣܝܩܘ̈ܢܐ ܘܩܢܘ̈ܢܐ؛ ܠܐ ܣܢܝܩ ܥܠ ܟܬܒܐ ܐܚܪܢܐ.
+ProofingText.ProofingFindingsStale	ܟܬܝܒܬܐ ܐܫܬܚܠܦܬ ܒܬܪ ܒܘܚܢܐ، ܡܛܠ ܗܢܐ ܥܬܩ̈ܝ ܫܟܚ̈ܬܐ ܗܠܝܢ. ܐܪܗܛ ܦܘܩܕܢܐ ܒܚܢ ܡܢ ܕܪܝܫ.
 ProofingText.ProofingQueueRequiresCheck	ܐܪܗܛ ܦܘܩܕܢܐ ܒܚܢ ܕܢܬܡܠܐ ܩܛܠܘܓܐ ܕܥܣܩ̈ܘܬܐ ܕܠܫܢܐ ܕܨܚܚܐ ܡܬܪܨܐ ܗܫܝܐ.
 ProofingText.ProofingStatusAccepted	ܡܩܒܠ
 ProofingText.ProofingStatusIgnored	ܡܗܡܝ

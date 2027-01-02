@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Ngôn ngữ {2}\n{3}\nGợi ý: {4}
 ProofingText.ProofingIssueLine	dòng {0}, cột {1}
 ProofingText.ProofingNoReferenceBasis	{0} · soát lỗi một cuốn sách theo từ điển và quy tắc; không cần sách đối chiếu.
+ProofingText.ProofingFindingsStale	Văn bản đã thay đổi sau khi kiểm tra nên các kết quả này đã cũ. Hãy chạy lại Kiểm tra.
 ProofingText.ProofingQueueRequiresCheck	Chạy Kiểm tra để lập danh sách vấn đề soát lỗi của bản hiệu đính hiện tại.
 ProofingText.ProofingStatusAccepted	Đã chấp nhận
 ProofingText.ProofingStatusIgnored	Đã bỏ qua

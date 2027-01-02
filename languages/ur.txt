@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · زبان ⁨{2}⁩\n⁨{3}⁩\nتجویز: ⁨{4}⁩
 ProofingText.ProofingIssueLine	سطر ⁨{0}⁩، کالم ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · ایک کتاب کی پروف ریڈنگ، لغات اور قواعد کی بنیاد پر؛ حوالے کی کتاب درکار نہیں۔
+ProofingText.ProofingFindingsStale	جانچ کے بعد متن بدل گیا، اس لیے یہ نتائج پرانے ہو چکے ہیں۔ “جانچیں” دوبارہ چلائیں۔
 ProofingText.ProofingQueueRequiresCheck	موجودہ نظرثانی شدہ متن کے پروف ریڈنگ مسائل کی فہرست بنانے کے لیے “جانچیں” چلائیں۔
 ProofingText.ProofingStatusAccepted	قبول شدہ
 ProofingText.ProofingStatusIgnored	نظر انداز شدہ

@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · eme {2}\n{3}\nna-de₅: {4}
 ProofingText.ProofingIssueLine	mu-sar {0}, us₂-sar {1}
 ProofingText.ProofingNoReferenceBasis	{0} · kab₂-du₁₁-ga inim-ma eš₂-gar₃ dili-a dub-inim-ma u₃ ĝarza-ta; eš₂-gar₃ gaba-sa₂-a nu-ub-kiĝ₂-kiĝ₂.
+ProofingText.ProofingFindingsStale	egir igi-kar₂-ra-ta sar-ra ba-kur₂, niĝ₂-pad₃-da-bi sumun-na-am₃. min₃-kam “kab₂ du₁₁-ga-ab” tag-ga-ab.
 ProofingText.ProofingQueueRequiresCheck	niĝ₂-gig-ga inim-ma igi-kar₂-ra u₄-da pad₃-de₃ “kab₂ du₁₁-ga-ab” tag-ga-ab.
 ProofingText.ProofingStatusAccepted	šu-ti-a
 ProofingText.ProofingStatusIgnored	gu₂ šub-ba

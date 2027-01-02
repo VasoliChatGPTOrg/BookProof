@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lingua {2}\n{3}\nConsilium: {4}
 ProofingText.ProofingIssueLine	versus {0}, columna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · unus liber ad thesauros et regulas emendatur; alio libro, quocum comparetur, opus non est.
+ProofingText.ProofingFindingsStale	Scriptum post recognitionem mutatum est; itaque haec reperta iam non valent. Iusso “Cognosce” iterum utere.
 ProofingText.ProofingQueueRequiresCheck	Iusso “Cognosce” utere, ut vitia recognitionis praesentis enumerentur.
 ProofingText.ProofingStatusAccepted	Acceptum
 ProofingText.ProofingStatusIgnored	Neglectum

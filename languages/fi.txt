@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Kieli {2}\n{3}\nEhdotus: {4}
 ProofingText.ProofingIssueLine	rivi {0}, sarake {1}
 ProofingText.ProofingNoReferenceBasis	{0} · yhden kirjan oikoluku sanakirjojen ja sääntöjen avulla; vertailukirjaa ei tarvita.
+ProofingText.ProofingFindingsStale	Teksti muuttui tarkistuksen jälkeen, joten nämä havainnot ovat vanhentuneita. Valitse Tarkista uudelleen.
 ProofingText.ProofingQueueRequiresCheck	Hae nykyisen revision oikolukuhavainnot valitsemalla Tarkista.
 ProofingText.ProofingStatusAccepted	Hyväksytty
 ProofingText.ProofingStatusIgnored	Ohitettu

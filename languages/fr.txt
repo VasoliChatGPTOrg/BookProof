@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Langue {2}\n{3}\nSuggestion : {4}
 ProofingText.ProofingIssueLine	ligne {0}, colonne {1}
 ProofingText.ProofingNoReferenceBasis	{0} · vérification d’un seul livre d’après les dictionnaires et les règles ; aucun livre de référence n’est nécessaire.
+ProofingText.ProofingFindingsStale	Le texte a changé après la vérification : ces résultats sont donc périmés. Lancez de nouveau Vérifier.
 ProofingText.ProofingQueueRequiresCheck	Lancez Vérifier pour afficher les problèmes de vérification de la Révision actuelle.
 ProofingText.ProofingStatusAccepted	Accepté
 ProofingText.ProofingStatusIgnored	Ignoré

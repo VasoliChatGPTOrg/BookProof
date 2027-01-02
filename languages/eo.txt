@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lingvo {2}\n{3}\nSugesto: {4}
 ProofingText.ProofingIssueLine	linio {0}, kolumno {1}
 ProofingText.ProofingNoReferenceBasis	{0} · unulibra lingvokontrolo laŭ vortaroj kaj reguloj; neniu referenca libro necesas.
+ProofingText.ProofingFindingsStale	La teksto ŝanĝiĝis post la kontrolo, do ĉi tiuj trovoj estas malaktualaj. Rulu Kontroli denove.
 ProofingText.ProofingQueueRequiresCheck	Rulu Kontroli por plenigi la liston de lingvaj problemoj de la aktuala revizio.
 ProofingText.ProofingStatusAccepted	Akceptita
 ProofingText.ProofingStatusIgnored	Ignorata

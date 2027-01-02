@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Bahasa {2}\n{3}\nSaran: {4}
 ProofingText.ProofingIssueLine	baris {0}, kolom {1}
 ProofingText.ProofingNoReferenceBasis	{0} · pemeriksaan bahasa satu buku berdasarkan kamus dan aturan; buku rujukan tidak diperlukan.
+ProofingText.ProofingFindingsStale	Teks berubah setelah pemeriksaan sehingga temuan ini usang. Jalankan “Periksa” lagi.
 ProofingText.ProofingQueueRequiresCheck	Jalankan “Periksa” untuk mengisi daftar masalah bahasa pada revisi saat ini.
 ProofingText.ProofingStatusAccepted	Diterima
 ProofingText.ProofingStatusIgnored	Diabaikan

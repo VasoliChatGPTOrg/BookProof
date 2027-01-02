@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lingua {2}\n{3}\nSuggestion: {4}
 ProofingText.ProofingIssueLine	linea {0}, columna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · verification de un sol libro con dictionarios e regulas; nulle libro de referentia es necessari.
+ProofingText.ProofingFindingsStale	Le texto ha cambiate post le controlo, dunque iste resultatos es obsolete. Executa Controlar de novo.
 ProofingText.ProofingQueueRequiresCheck	Executa Controlar pro plenar le lista de problemas de verification del Revision actual.
 ProofingText.ProofingStatusAccepted	Acceptate
 ProofingText.ProofingStatusIgnored	Ignorate

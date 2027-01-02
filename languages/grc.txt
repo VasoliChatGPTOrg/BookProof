@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Γλῶττα {2}\n{3}\nΣυμβουλή: {4}
 ProofingText.ProofingIssueLine	στίχος {0}, στήλη {1}
 ProofingText.ProofingNoReferenceBasis	{0} · ἔλεγχος ἑνὸς βιβλίου πρὸς λεξικὰ καὶ κανόνας· οὐδενὸς βιβλίου ἀναφορᾶς δεῖ.
+ProofingText.ProofingFindingsStale	Τὸ κείμενον μετὰ τὸν ἔλεγχον μετεβλήθη, ὥστε τάδε τὰ εὑρήματα ἕωλά ἐστιν. Αὖθις ἐκτέλεσον τὸ «Ἐλέγξαι».
 ProofingText.ProofingQueueRequiresCheck	Ἐκτέλεσον τὸ «Ἐλέγξαι», ἵνα καταλεχθῶσιν αἱ ἀπορίαι τοῦ λόγου τῆς νῦν Διορθώσεως.
 ProofingText.ProofingStatusAccepted	Ἐγκεκριμένον
 ProofingText.ProofingStatusIgnored	Παρορώμενον

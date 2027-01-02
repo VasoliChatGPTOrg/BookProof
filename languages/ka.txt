@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · ენა {2}\n{3}\nშემოთავაზება: {4}
 ProofingText.ProofingIssueLine	სტრიქონი {0}, სვეტი {1}
 ProofingText.ProofingNoReferenceBasis	{0} · ერთი წიგნის კორექტურა ლექსიკონებითა და წესებით; საცნობარო წიგნი საჭირო არ არის.
+ProofingText.ProofingFindingsStale	ტექსტი შემოწმების შემდეგ შეიცვალა, ამიტომ ეს მიგნებები მოძველებულია. ხელახლა გაუშვით „შემოწმება“.
 ProofingText.ProofingQueueRequiresCheck	გაუშვით „შემოწმება“, რომ მიმდინარე რედაქციის კორექტურის მიგნებები გამოჩნდეს.
 ProofingText.ProofingStatusAccepted	მიღებული
 ProofingText.ProofingStatusIgnored	იგნორირებული

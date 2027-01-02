@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · 언어 {2}\n{3}\n제안: {4}
 ProofingText.ProofingIssueLine	{0}줄, {1}열
 ProofingText.ProofingNoReferenceBasis	{0} · 사전과 규칙으로 책 한 권을 교정합니다. 참조할 책은 필요하지 않습니다.
+ProofingText.ProofingFindingsStale	검사 후 텍스트가 변경되어 이 결과는 오래되었습니다. ‘검사’를 다시 실행하세요.
 ProofingText.ProofingQueueRequiresCheck	현재 수정본의 언어 교정 문제를 표시하려면 ‘검사’를 실행하세요.
 ProofingText.ProofingStatusAccepted	수락됨
 ProofingText.ProofingStatusIgnored	무시됨

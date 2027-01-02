@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Nyelv: {2}\n{3}\nJavaslat: {4}
 ProofingText.ProofingIssueLine	{0}. sor, {1}. oszlop
 ProofingText.ProofingNoReferenceBasis	{0} · egyetlen könyv nyelvi ellenőrzése szótárak és szabályok alapján; nincs szükség összehasonlító könyvre.
+ProofingText.ProofingFindingsStale	A szöveg az ellenőrzés után megváltozott, ezért ezek a találatok elavultak. Futtassa újra az Ellenőrzés parancsot.
 ProofingText.ProofingQueueRequiresCheck	Futtassa az Ellenőrzés parancsot, hogy megjelenjenek az aktuális revízió nyelvi problémái.
 ProofingText.ProofingStatusAccepted	Elfogadva
 ProofingText.ProofingStatusIgnored	Mellőzve

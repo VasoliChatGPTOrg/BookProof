@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · bangu {2}\n{3}\nse stidi · {4}
 ProofingText.ProofingIssueLine	lo {0} moi linji · lo {1} moi kamju
 ProofingText.ProofingNoReferenceBasis	{0} · bangu cipra fi pa cukta sepi'o lo vlaste .e lo javni .i na nitcu lo karbi cukta
+ProofingText.ProofingFindingsStale	lo lerpoi pu cenba ba lo nu cipra .i se ki'u bo lo vi se facki cu to'e cabna .i ko krefu pilno la'o gy. cipra .gy.
 ProofingText.ProofingQueueRequiresCheck	ko pilno la'o gy. cipra .gy. tezu'e lo nu liste lo nabmi be lo cabna gafcku
 ProofingText.ProofingStatusAccepted	se zanru
 ProofingText.ProofingStatusIgnored	se toljundi

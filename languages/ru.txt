@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Язык {2}\n{3}\nРекомендация: {4}
 ProofingText.ProofingIssueLine	строка {0}, столбец {1}
 ProofingText.ProofingNoReferenceBasis	{0} · корректура одной книги по словарям и правилам; книга для сверки не нужна.
+ProofingText.ProofingFindingsStale	Текст изменился после проверки, поэтому эти замечания устарели. Снова выберите «Проверить».
 ProofingText.ProofingQueueRequiresCheck	Выберите «Проверить», чтобы получить замечания корректуры для текущей редакции.
 ProofingText.ProofingStatusAccepted	Принято
 ProofingText.ProofingStatusIgnored	Пропущено

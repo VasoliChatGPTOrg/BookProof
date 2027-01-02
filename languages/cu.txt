@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Ѩзꙑкъ {2}\n{3}\nСъвѣтъ: {4}
 ProofingText.ProofingIssueLine	строка {0}, стлъпъ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · испꙑтаніѥ ѥдинѣхъ кънигъ по словьникомъ и правиломъ; инѣхъ кънигъ съравьненіꙗ ради не трѣбѣ.
+ProofingText.ProofingFindingsStale	Писаніѥ по испꙑтании измѣни сѧ, тѣмьже обрѣтеніꙗ си ветъха сѫтъ. Поусти «Испꙑтъ» пакꙑ.
 ProofingText.ProofingQueueRequiresCheck	Поусти «Испꙑтъ», да ꙗвѧтъ сѧ обрѣтеніꙗ ѩзꙑка въ нꙑнѣшьнѣѥмь исправленѣѥмь.
 ProofingText.ProofingStatusAccepted	Пріѩто
 ProofingText.ProofingStatusIgnored	Прѣзьрѣно

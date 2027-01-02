@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · भाषा {2}\n{3}\nसुझाव: {4}
 ProofingText.ProofingIssueLine	लाइन {0}, कॉलम {1}
 ProofingText.ProofingNoReferenceBasis	{0} · शब्दकोशों और नियमों के आधार पर एक ही पुस्तक की प्रूफ़िंग; तुलना के लिए दूसरी पुस्तक ज़रूरी नहीं है।
+ProofingText.ProofingFindingsStale	जाँच के बाद पाठ बदल गया है, इसलिए ये निष्कर्ष पुराने हो चुके हैं। “जाँचें” फिर से चलाएँ।
 ProofingText.ProofingQueueRequiresCheck	वर्तमान संशोधित पाठ की प्रूफ़िंग समस्याएँ देखने के लिए “जाँचें” चलाएँ।
 ProofingText.ProofingStatusAccepted	स्वीकृत
 ProofingText.ProofingStatusIgnored	अनदेखा किया गया

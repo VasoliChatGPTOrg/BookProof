@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Språk {2}\n{3}\nFörslag: {4}
 ProofingText.ProofingIssueLine	rad {0}, kolumn {1}
 ProofingText.ProofingNoReferenceBasis	{0} · korrektur av en enda bok mot ordböcker och regler; ingen referensbok behövs.
+ProofingText.ProofingFindingsStale	Texten har ändrats efter kontrollen, så de här fynden är inaktuella. Kör Kontrollera igen.
 ProofingText.ProofingQueueRequiresCheck	Kör Kontrollera för att fylla listan med korrekturproblem för den aktuella revisionen.
 ProofingText.ProofingStatusAccepted	Accepterad
 ProofingText.ProofingStatusIgnored	Ignorerad

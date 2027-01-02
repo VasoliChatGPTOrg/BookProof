@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Taal {2}\n{3}\nSuggestie: {4}
 ProofingText.ProofingIssueLine	regel {0}, kolom {1}
 ProofingText.ProofingNoReferenceBasis	{0} · taalcontrole van één boek met woordenboeken en regels; er is geen vergelijkingsboek nodig.
+ProofingText.ProofingFindingsStale	De tekst is na de controle gewijzigd, dus deze bevindingen zijn verouderd. Voer Controleren opnieuw uit.
 ProofingText.ProofingQueueRequiresCheck	Voer Controleren uit om de taalproblemen van de huidige revisie te vermelden.
 ProofingText.ProofingStatusAccepted	Geaccepteerd
 ProofingText.ProofingStatusIgnored	Genegeerd

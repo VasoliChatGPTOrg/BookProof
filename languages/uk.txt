@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Мова {2}\n{3}\nПропозиція: {4}
 ProofingText.ProofingIssueLine	рядок {0}, стовпець {1}
 ProofingText.ProofingNoReferenceBasis	{0} · коректура однієї книги за словниками та правилами; книга для порівняння не потрібна.
+ProofingText.ProofingFindingsStale	Текст змінився після перевірки, тому ці зауваження застаріли. Запустіть перевірку знову.
 ProofingText.ProofingQueueRequiresCheck	Запустіть перевірку, щоб отримати зауваження коректури для поточної редакції.
 ProofingText.ProofingStatusAccepted	Прийнято
 ProofingText.ProofingStatusIgnored	Проігноровано

@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Idioma {2}\n{3}\nSugestão: {4}
 ProofingText.ProofingIssueLine	linha {0}, coluna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · revisão de texto de um único livro com dicionários e regras; nenhum livro de referência é necessário.
+ProofingText.ProofingFindingsStale	O texto mudou depois da verificação, por isso estas ocorrências estão desatualizadas. Execute Verificar novamente.
 ProofingText.ProofingQueueRequiresCheck	Execute Verificar para preencher a lista de ocorrências de texto da Revisão atual.
 ProofingText.ProofingStatusAccepted	Aceita
 ProofingText.ProofingStatusIgnored	Ignorada

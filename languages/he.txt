@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · שפה ⁨{2}⁩\n⁨{3}⁩\nהצעה: ⁨{4}⁩
 ProofingText.ProofingIssueLine	שורה ⁨{0}⁩, עמודה ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · הגהה של ספר יחיד מול מילונים וכללים; אין צורך בספר להשוואה.
+ProofingText.ProofingFindingsStale	הטקסט השתנה אחרי הבדיקה, ולכן הממצאים האלה אינם עדכניים. יש להפעיל שוב "בדיקה".
 ProofingText.ProofingQueueRequiresCheck	יש להפעיל "בדיקה" כדי למלא את ממצאי ההגהה של הנוסח המתוקן הנוכחי.
 ProofingText.ProofingStatusAccepted	התקבל
 ProofingText.ProofingStatusIgnored	סומן להתעלמות

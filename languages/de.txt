@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Sprache {2}\n{3}\nVorschlag: {4}
 ProofingText.ProofingIssueLine	Zeile {0}, Spalte {1}
 ProofingText.ProofingNoReferenceBasis	{0} · Textprüfung eines einzelnen Buches anhand von Wörterbüchern und Regeln; ein Vergleichsbuch ist nicht nötig.
+ProofingText.ProofingFindingsStale	Der Text wurde nach der Prüfung geändert, daher sind diese Befunde veraltet. Führen Sie „Prüfen“ erneut aus.
 ProofingText.ProofingQueueRequiresCheck	Führen Sie „Prüfen“ aus, um die Befunde der Textprüfung für die aktuelle Revision zu erhalten.
 ProofingText.ProofingStatusAccepted	Angenommen
 ProofingText.ProofingStatusIgnored	Ignoriert

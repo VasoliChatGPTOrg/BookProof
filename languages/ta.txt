@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · மொழி {2}\n{3}\nபரிந்துரை: {4}
 ProofingText.ProofingIssueLine	வரி {0}, நெடுவரிசை {1}
 ProofingText.ProofingNoReferenceBasis	{0} · அகராதிகளையும் விதிகளையும் கொண்டு ஒற்றை நூலுக்கான மெய்ப்பு; ஒப்பீட்டு நூல் தேவையில்லை.
+ProofingText.ProofingFindingsStale	சோதனைக்குப் பிறகு உரை மாறியுள்ளது; எனவே இந்தக் கண்டறிதல்கள் காலாவதியானவை. “சோதி” கட்டளையை மீண்டும் இயக்கவும்.
 ProofingText.ProofingQueueRequiresCheck	தற்போதைய திருத்திய பதிப்பின் மெய்ப்புச் சிக்கல்களைப் பட்டியலிட “சோதி” கட்டளையை இயக்கவும்.
 ProofingText.ProofingStatusAccepted	ஏற்கப்பட்டது
 ProofingText.ProofingStatusIgnored	புறக்கணிக்கப்பட்டது

@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Basa {2}\n{3}\nSaran: {4}
 ProofingText.ProofingIssueLine	baris {0}, kolom {1}
 ProofingText.ProofingNoReferenceBasis	{0} · pamriksan basa siji buku nganggo kamus lan aturan; buku referensi ora dibutuhake.
+ProofingText.ProofingFindingsStale	Teks owah sawise pamriksan, mula temuan iki wis kadaluwarsa. Lakokake Priksa maneh.
 ProofingText.ProofingQueueRequiresCheck	Lakokake Priksa kanggo ngisi masalah basa ing revisi saiki.
 ProofingText.ProofingStatusAccepted	Ditampa
 ProofingText.ProofingStatusIgnored	Dilirwakake

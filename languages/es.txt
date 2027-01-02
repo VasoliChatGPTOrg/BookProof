@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Idioma {2}\n{3}\nSugerencia: {4}
 ProofingText.ProofingIssueLine	línea {0}, columna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · corrección de un solo libro con diccionarios y reglas; no se necesita ningún libro de referencia.
+ProofingText.ProofingFindingsStale	El texto cambió después de la comprobación, por lo que estos resultados están desactualizados. Ejecute Comprobar de nuevo.
 ProofingText.ProofingQueueRequiresCheck	Ejecute Comprobar para llenar la lista de problemas de corrección de la Revisión actual.
 ProofingText.ProofingStatusAccepted	Aceptado
 ProofingText.ProofingStatusIgnored	Omitido

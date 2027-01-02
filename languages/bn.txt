@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · ভাষা {2}\n{3}\nপরামর্শ: {4}
 ProofingText.ProofingIssueLine	লাইন {0}, কলাম {1}
 ProofingText.ProofingNoReferenceBasis	{0} · অভিধান ও নিয়মের ভিত্তিতে একটি বইয়ের প্রুফিং; তুলনার জন্য অন্য বই প্রয়োজন নেই।
+ProofingText.ProofingFindingsStale	পরীক্ষার পরে পাঠ্য পরিবর্তিত হয়েছে, তাই এই ফলাফলগুলো পুরোনো। আবার পরীক্ষা চালান।
 ProofingText.ProofingQueueRequiresCheck	বর্তমান সংশোধিত পাঠের প্রুফিং সমস্যা তালিকাভুক্ত করতে পরীক্ষা চালান।
 ProofingText.ProofingStatusAccepted	গৃহীত
 ProofingText.ProofingStatusIgnored	উপেক্ষিত

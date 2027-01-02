@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Wika {2}\n{3}\nMungkahi: {4}
 ProofingText.ProofingIssueLine	linya {0}, column {1}
 ProofingText.ProofingNoReferenceBasis	{0} · pag-proofread ng iisang aklat batay sa mga diksyunaryo at panuntunan; hindi kailangan ng sangguniang aklat.
+ProofingText.ProofingFindingsStale	Nagbago ang teksto pagkatapos ng pagsusuri, kaya luma na ang mga natuklasang ito. Patakbuhin muli ang Suriin.
 ProofingText.ProofingQueueRequiresCheck	Patakbuhin ang Suriin para mapunan ang mga isyu sa pag-proofread ng kasalukuyang rebisyon.
 ProofingText.ProofingStatusAccepted	Tinanggap
 ProofingText.ProofingStatusIgnored	Binalewala

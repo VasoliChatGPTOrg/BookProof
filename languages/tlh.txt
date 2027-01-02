@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Hol {2}\n{3}\nqeS: {4}
 ProofingText.ProofingIssueLine	tlhegh {0}, tut {1}
 ProofingText.ProofingNoReferenceBasis	{0} · wa' paq nuDmeH mu'ghommey chutmey je lo'lu'; cha'DIch paq poQbe'lu'.
+ProofingText.ProofingFindingsStale	yInuDpu'DI' mu'mey choHlu'pu'. vaj ngo' QInmeyvam. “yInuD” yIlo'qa'.
 ProofingText.ProofingQueueRequiresCheck	paqvam chu' Hol Sengmey Da'angmeH “yInuD” yIlo'.
 ProofingText.ProofingStatusAccepted	lajlu'pu'
 ProofingText.ProofingStatusIgnored	buSHa'lu'pu'

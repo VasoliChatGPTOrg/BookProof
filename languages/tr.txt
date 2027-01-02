@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Dil {2}\n{3}\nÖneri: {4}
 ProofingText.ProofingIssueLine	satır {0}, sütun {1}
 ProofingText.ProofingNoReferenceBasis	{0} · sözlüklere ve kurallara göre tek kitap dil denetimi; başvuru kitabı gerekmez.
+ProofingText.ProofingFindingsStale	Metin denetimden sonra değişti, bu yüzden bu bulgular güncel değil. Denetle komutunu yeniden çalıştırın.
 ProofingText.ProofingQueueRequiresCheck	Mevcut revizyonun dil denetimi sorunlarını listelemek için Denetle komutunu çalıştırın.
 ProofingText.ProofingStatusAccepted	Kabul edildi
 ProofingText.ProofingStatusIgnored	Yoksayıldı

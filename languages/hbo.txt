@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · לשון ⁨{2}⁩\n⁨{3}⁩\nעצה: ⁨{4}⁩
 ProofingText.ProofingIssueLine	שורה ⁨{0}⁩, עמוד ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · בחן לשון לספר אחד מול ספרי המלים והחקים; לא יבקש ספר אחר מולו.
+ProofingText.ProofingFindingsStale	הדברים שנו אחרי הבחן, על כן נושנו הנמצאות האלה. עשה "בחן" שנית.
 ProofingText.ProofingQueueRequiresCheck	עשה "בחן" למלא את מכשלי הלשון אשר במשנה הזאת.
 ProofingText.ProofingStatusAccepted	קבלה
 ProofingText.ProofingStatusIgnored	נעלמת

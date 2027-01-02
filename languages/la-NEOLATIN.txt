@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lingua {2}\n{3}\nSuggestio: {4}
 ProofingText.ProofingIssueLine	linea {0}, columna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · correctura unius libri ad lexica et regulas; liber cum quo conferatur necessarius non est.
+ProofingText.ProofingFindingsStale	Textus post probationem mutatus est; itaque hae observationes obsoletae sunt. Exequere “Proba” denuo.
 ProofingText.ProofingQueueRequiresCheck	Exequere “Proba”, ut observationes de Recensione praesenti colligantur.
 ProofingText.ProofingStatusAccepted	Receptum
 ProofingText.ProofingStatusIgnored	Praetermissum

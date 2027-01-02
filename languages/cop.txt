@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · ⲁⲥⲡⲉ {2}\n{3}\nϣⲟϫⲛⲉ: {4}
 ProofingText.ProofingIssueLine	ⲥⲧⲓⲭⲟⲥ {0}, ⲥⲧⲩⲗⲗⲟⲥ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · ϩⲟⲧϩⲧ ⲛⲟⲩϫⲱⲱⲙⲉ ⲛⲟⲩⲱⲧ ⲕⲁⲧⲁ ϩⲉⲛⲗⲉⲝⲓⲕⲟⲛ ⲙⲛ ϩⲉⲛⲕⲁⲛⲱⲛ. ⲙⲛ ⲭⲣⲉⲓⲁ ⲛⲕⲉϫⲱⲱⲙⲉ ⲉⲧⲟⲛⲧⲛ ⲉⲣⲟϥ.
+ProofingText.ProofingFindingsStale	ⲁ ⲡⲥϩⲁⲓ ϣⲓⲃⲉ ⲙⲛⲛⲥⲁ ⲡϩⲟⲧϩⲧ, ⲉⲧⲃⲉ ⲡⲁⲓ ⲁ ⲛⲉⲓϭⲓⲛⲉ ⲣⲁⲥ. ⲧⲣⲉ “ϩⲟⲧϩⲧ” ⲣϩⲱⲃ ⲛⲕⲉⲥⲟⲡ.
 ProofingText.ProofingQueueRequiresCheck	ⲧⲣⲉ “ϩⲟⲧϩⲧ” ⲣϩⲱⲃ ⲉⲧⲣⲉⲕⲛⲁⲩ ⲉⲛⲉⲡⲣⲟⲃⲗⲏⲙⲁ ⲛϩⲟⲧϩⲧ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲛⲧⲉⲛⲟⲩ.
 ProofingText.ProofingStatusAccepted	ⲁⲩϣⲟⲡϥ
 ProofingText.ProofingStatusIgnored	ⲛⲥⲉⲱⲡ ⲙⲙⲟϥ ⲁⲛ

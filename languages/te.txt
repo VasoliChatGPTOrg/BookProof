@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · భాష {2}\n{3}\nసూచన: {4}
 ProofingText.ProofingIssueLine	పంక్తి {0}, నిలువు వరుస {1}
 ProofingText.ProofingNoReferenceBasis	{0} · నిఘంటువులు, నియమాల ఆధారంగా ఒకే పుస్తకం ప్రూఫింగ్; రిఫరెన్స్ పుస్తకం అవసరం లేదు.
+ProofingText.ProofingFindingsStale	తనిఖీ తర్వాత పాఠ్యం మారింది, కాబట్టి ఈ ఫలితాలు పాతబడ్డాయి. తనిఖీ చేయి మళ్లీ నొక్కండి.
 ProofingText.ProofingQueueRequiresCheck	ప్రస్తుత సవరణ ప్రతి ప్రూఫింగ్ సమస్యలను చూడటానికి తనిఖీ చేయి నొక్కండి.
 ProofingText.ProofingStatusAccepted	ఆమోదించినది
 ProofingText.ProofingStatusIgnored	విస్మరించినది

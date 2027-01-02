@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · ભાષા {2}\n{3}\nસૂચન: {4}
 ProofingText.ProofingIssueLine	લાઇન {0}, કૉલમ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · શબ્દકોશ અને નિયમો પ્રમાણે એક જ પુસ્તકનું પ્રૂફિંગ; સંદર્ભ પુસ્તકની જરૂર નથી.
+ProofingText.ProofingFindingsStale	ચકાસણી પછી લખાણ બદલાયું છે, તેથી આ તારણો જૂનાં છે. “તપાસો” ફરી ચલાવો.
 ProofingText.ProofingQueueRequiresCheck	વર્તમાન સંશોધિત પાઠની પ્રૂફિંગ સમસ્યાઓ મેળવવા માટે “તપાસો” ચલાવો.
 ProofingText.ProofingStatusAccepted	સ્વીકારેલ
 ProofingText.ProofingStatusIgnored	અવગણેલ

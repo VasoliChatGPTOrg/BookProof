@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · nasin toki {2}\n{3}\nken pona: {4}
 ProofingText.ProofingIssueLine	linja nanpa {0}, palisa nanpa {1}
 ProofingText.ProofingNoReferenceBasis	{0} · pona toki pi lipu suli wan kepeken lipu nimi kepeken lawa; ona li wile ala e lipu ante.
+ProofingText.ProofingFindingsStale	toki li ante lon pini alasa. tan ni la ijo alasa ni li tan tenpo pini. o pali sin e “alasa”.
 ProofingText.ProofingQueueRequiresCheck	o pali e “alasa” tawa ike toki pi lipu pona ni.
 ProofingText.ProofingStatusAccepted	ken
 ProofingText.ProofingStatusIgnored	lukin ala

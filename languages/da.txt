@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Sprog {2}\n{3}\nForslag: {4}
 ProofingText.ProofingIssueLine	linje {0}, kolonne {1}
 ProofingText.ProofingNoReferenceBasis	{0} · korrektur af én bog mod ordbøger og regler; der kræves ingen referencebog.
+ProofingText.ProofingFindingsStale	Teksten er ændret efter kontrollen, så disse fund er forældede. Kør Kontroller igen.
 ProofingText.ProofingQueueRequiresCheck	Kør Kontroller for at finde korrekturproblemerne i den aktuelle revision.
 ProofingText.ProofingStatusAccepted	Accepteret
 ProofingText.ProofingStatusIgnored	Ignoreret

@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · भासा {2}\n{3}\nसूअणा: {4}
 ProofingText.ProofingIssueLine	पंती {0}, खंभो {1}
 ProofingText.ProofingNoReferenceBasis	{0} · सद्दकोसेहिं णिअमेहिं च एक्कस्स पोत्थअस्स पाढसोहणं; संदब्भपोत्थअं ण अवेक्खिज्जइ.
+ProofingText.ProofingFindingsStale	परिक्खाए पच्छा पाढो परिवत्तिओ, तेण इमाओ उवलद्धीओ जुण्णाओ. “परिक्खेह” पुणो पवत्तेह.
 ProofingText.ProofingQueueRequiresCheck	संपइअस्स संसोहणस्स पाढदोसे दंसिउं “परिक्खेह” पवत्तेह.
 ProofingText.ProofingStatusAccepted	पडिच्छिअं
 ProofingText.ProofingStatusIgnored	उवेक्खिअं

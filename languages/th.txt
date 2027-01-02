@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · ภาษา {2}\n{3}\nคำแนะนำ: {4}
 ProofingText.ProofingIssueLine	บรรทัด {0} คอลัมน์ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · พิสูจน์อักษรหนังสือเล่มเดียวตามพจนานุกรมและกฎ ไม่ต้องมีหนังสืออ้างอิง
+ProofingText.ProofingFindingsStale	ข้อความเปลี่ยนไปหลังการตรวจสอบ ผลการตรวจเหล่านี้จึงล้าสมัย เรียกใช้ “ตรวจสอบ” อีกครั้ง
 ProofingText.ProofingQueueRequiresCheck	เรียกใช้ “ตรวจสอบ” เพื่อเติมรายการปัญหาการพิสูจน์อักษรของฉบับแก้ไขปัจจุบัน
 ProofingText.ProofingStatusAccepted	ยอมรับแล้ว
 ProofingText.ProofingStatusIgnored	ละเว้นแล้ว

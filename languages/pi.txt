@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Bhāsā {2}\n{3}\nUpadeso: {4}
 ProofingText.ProofingIssueLine	panti {0}, thambho {1}
 ProofingText.ProofingNoReferenceBasis	{0} · ekassa potthakassa sodhanaṃ nighaṇḍūhi vidhīhi ca; nissayapotthako na icchitabbo.
+ProofingText.ProofingFindingsStale	Parikkhāya pacchā pāṭho parivatto, tasmā imā upaladdhiyo purāṇā. “Parikkhā” iti puna pavattehi.
 ProofingText.ProofingQueueRequiresCheck	Vattamānassa sodhitassa dose dassetuṃ “Parikkhā” iti pavattehi.
 ProofingText.ProofingStatusAccepted	Sampaṭicchitaṃ
 ProofingText.ProofingStatusIgnored	Upekkhitaṃ

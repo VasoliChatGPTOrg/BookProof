@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · ಭಾಷೆ {2}\n{3}\nಸಲಹೆ: {4}
 ProofingText.ProofingIssueLine	ಸಾಲು {0}, ಕಾಲಮ್ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · ನಿಘಂಟುಗಳು ಮತ್ತು ನಿಯಮಗಳ ಆಧಾರದಲ್ಲಿ ಒಂದೇ ಪುಸ್ತಕದ ಪ್ರೂಫಿಂಗ್; ಹೋಲಿಕೆಗೆ ಬೇರೆ ಪುಸ್ತಕ ಬೇಕಿಲ್ಲ.
+ProofingText.ProofingFindingsStale	ತಪಾಸಣೆಯ ನಂತರ ಪಠ್ಯ ಬದಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಈ ಫಲಿತಾಂಶಗಳು ಹಳೆಯದಾಗಿವೆ. ತಪಾಸಣೆ ಮಾಡಿ ಕಮಾಂಡ್ ಅನ್ನು ಮತ್ತೆ ರನ್ ಮಾಡಿ.
 ProofingText.ProofingQueueRequiresCheck	ಪ್ರಸ್ತುತ ಪರಿಷ್ಕರಣೆಯ ಪ್ರೂಫಿಂಗ್ ಸಮಸ್ಯೆಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಲು ತಪಾಸಣೆ ಮಾಡಿ ಕಮಾಂಡ್ ರನ್ ಮಾಡಿ.
 ProofingText.ProofingStatusAccepted	ಸ್ವೀಕರಿಸಲಾಗಿದೆ
 ProofingText.ProofingStatusIgnored	ನಿರ್ಲಕ್ಷಿಸಲಾಗಿದೆ

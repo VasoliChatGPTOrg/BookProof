@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Language {2}\n{3}\nSuggestion: {4}
 ProofingText.ProofingIssueLine	line {0}, column {1}
 ProofingText.ProofingNoReferenceBasis	{0} · text check for one book wit dictionary and rule dem; e no need reference book.
+ProofingText.ProofingFindingsStale	Di text don change afta di check, so dis tins wey im find don old. Run Check again.
 ProofingText.ProofingQueueRequiresCheck	Run Check to fill di text check issue dem for di Revision wey dey now.
 ProofingText.ProofingStatusAccepted	Don accept
 ProofingText.ProofingStatusIgnored	Don ignore

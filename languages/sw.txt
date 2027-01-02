@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lugha {2}\n{3}\nPendekezo: {4}
 ProofingText.ProofingIssueLine	mstari {0}, safu wima {1}
 ProofingText.ProofingNoReferenceBasis	{0} · usahihishaji wa kitabu kimoja dhidi ya kamusi na kanuni; hakuna kitabu cha marejeleo kinachohitajika.
+ProofingText.ProofingFindingsStale	Maandishi yamebadilika baada ya ukaguzi, kwa hiyo matokeo haya yamepitwa na wakati. Endesha Kagua tena.
 ProofingText.ProofingQueueRequiresCheck	Endesha Kagua ili kujaza masuala ya usahihishaji ya Marekebisho ya sasa.
 ProofingText.ProofingStatusAccepted	Imekubaliwa
 ProofingText.ProofingStatusIgnored	Imepuuzwa

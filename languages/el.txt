@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Γλώσσα {2}\n{3}\nΥπόδειξη: {4}
 ProofingText.ProofingIssueLine	γραμμή {0}, στήλη {1}
 ProofingText.ProofingNoReferenceBasis	{0} · γλωσσικός έλεγχος ενός βιβλίου με λεξικά και κανόνες· δεν χρειάζεται βιβλίο αναφοράς.
+ProofingText.ProofingFindingsStale	Το κείμενο άλλαξε μετά τον έλεγχο, οπότε αυτά τα ευρήματα είναι παρωχημένα. Εκτελέστε ξανά τον Έλεγχο.
 ProofingText.ProofingQueueRequiresCheck	Εκτελέστε τον Έλεγχο για να εμφανιστούν τα γλωσσικά ζητήματα της τρέχουσας Αναθεώρησης.
 ProofingText.ProofingStatusAccepted	Αποδεκτό
 ProofingText.ProofingStatusIgnored	Παραβλέφθηκε

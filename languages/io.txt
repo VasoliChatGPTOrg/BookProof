@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Linguo {2}\n{3}\nSugesto: {4}
 ProofingText.ProofingIssueLine	lineo {0}, kolumno {1}
 ProofingText.ProofingNoReferenceBasis	{0} · linguo-kontrolo di un libro segun dicionarii e reguli; nula refero-libro bezonesas.
+ProofingText.ProofingFindingsStale	La texto chanjesis pos la kontrolo, do ica trovaji esas obsoleta. Itere exekutez Kontrolar.
 ProofingText.ProofingQueueRequiresCheck	Exekutez Kontrolar por plenigar la listo di linguo-trovaji dil nuna revizuro.
 ProofingText.ProofingStatusAccepted	Aceptita
 ProofingText.ProofingStatusIgnored	Ignorita

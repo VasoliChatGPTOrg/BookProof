@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · לשנא ⁨{2}⁩\n⁨{3}⁩\nעטתא: ⁨{4}⁩
 ProofingText.ProofingIssueLine	שטה ⁨{0}⁩, עמוד ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · בחינת ספר חד לקבל ספרי מליא ודתיא; ספר אחרן לא חשיח.
+ProofingText.ProofingFindingsStale	כתבא השתני מן בתר בחנא, ועל דנה עתיקין משכחיא אלין. בחר ״בחן״ תנינות.
 ProofingText.ProofingQueueRequiresCheck	בחר ״בחן״ להשכחת שחיתת לשנא בתקינא די כען.
 ProofingText.ProofingStatusAccepted	מקבל
 ProofingText.ProofingStatusIgnored	שביק

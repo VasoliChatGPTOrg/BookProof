@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Լեզու՝ {2}\n{3}\nԱռաջարկ՝ {4}
 ProofingText.ProofingIssueLine	տող {0}, սյունակ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · մեկ գրքի սրբագրում՝ ըստ բառարանների և կանոնների, համեմատվող գիրք պետք չէ։
+ProofingText.ProofingFindingsStale	Տեքստը փոխվել է ստուգումից հետո, ուստի այս արդյունքները հնացած են։ Կրկին գործարկեք «Ստուգել» հրամանը։
 ProofingText.ProofingQueueRequiresCheck	Գործարկեք «Ստուգել» հրամանը՝ ընթացիկ խմբագրության սրբագրման խնդիրները ցուցադրելու համար։
 ProofingText.ProofingStatusAccepted	Ընդունված
 ProofingText.ProofingStatusIgnored	Անտեսված

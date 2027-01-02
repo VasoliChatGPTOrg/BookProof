@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · زبان ⁨{2}⁩\n⁨{3}⁩\nپیشنهاد: ⁨{4}⁩
 ProofingText.ProofingIssueLine	سطر ⁨{0}⁩، ستون ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · نمونه‌خوانی تک‌کتاب با واژه‌نامه‌ها و قاعده‌ها؛ به کتاب مرجع نیازی نیست.
+ProofingText.ProofingFindingsStale	متن پس از بررسی تغییر کرده است و این یافته‌ها دیگر به‌روز نیستند. «بررسی» را دوباره اجرا کنید.
 ProofingText.ProofingQueueRequiresCheck	برای پر شدن فهرست موارد نمونه‌خوانی متن ویراستهٔ فعلی، «بررسی» را اجرا کنید.
 ProofingText.ProofingStatusAccepted	پذیرفته
 ProofingText.ProofingStatusIgnored	نادیده‌گرفته

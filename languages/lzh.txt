@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · 語言 {2}\n{3}\n建議：{4}
 ProofingText.ProofingIssueLine	第{0}行第{1}字
 ProofingText.ProofingNoReferenceBasis	{0} · 獨校一書，以字書與條例為據；無須參校之本。
+ProofingText.ProofingFindingsStale	檢後文已改，故所見皆舊。宜再行「檢」。
 ProofingText.ProofingQueueRequiresCheck	行「檢」，以列今校本校讎之疵。
 ProofingText.ProofingStatusAccepted	已采
 ProofingText.ProofingStatusIgnored	已略

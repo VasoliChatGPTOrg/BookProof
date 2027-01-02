@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · भाषा {2}\n{3}\nपरामर्शः – {4}
 ProofingText.ProofingIssueLine	पङ्क्तिः {0}, स्तम्भः {1}
 ProofingText.ProofingNoReferenceBasis	{0} · एकस्यैव ग्रन्थस्य शब्दकोशैः नियमैश्च भाषापरीक्षा; तुलनाग्रन्थः नापेक्ष्यते।
+ProofingText.ProofingFindingsStale	परीक्षणात् परं पाठः परिवर्तितः, अतः एतानि परीक्षाफलानि कालातीतानि। “परीक्ष्यताम्” इति पुनः चाल्यताम्।
 ProofingText.ProofingQueueRequiresCheck	वर्तमानशोधितपाठस्य भाषासमस्याः द्रष्टुं “परीक्ष्यताम्” इति चाल्यताम्।
 ProofingText.ProofingStatusAccepted	स्वीकृतम्
 ProofingText.ProofingStatusIgnored	उपेक्षितम्

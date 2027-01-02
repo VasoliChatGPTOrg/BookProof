@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}［{1}］{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · 言語{2}\n{3}\n提案：{4}
 ProofingText.ProofingIssueLine	{0}行{1}列
 ProofingText.ProofingNoReferenceBasis	{0} · 辞書とルールによる単一の書籍の校正です。参照用の書籍は不要です。
+ProofingText.ProofingFindingsStale	チェックの後にテキストが変更されたため、これらの検出結果は古くなっています。「チェック」をもう一度実行してください。
 ProofingText.ProofingQueueRequiresCheck	現在の改訂版の校正の問題を一覧にするには、「チェック」を実行してください。
 ProofingText.ProofingStatusAccepted	承諾済み
 ProofingText.ProofingStatusIgnored	無視

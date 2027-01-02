@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Lingua {2}\n{3}\nConsiliu: {4}
 ProofingText.ProofingIssueLine	linea {0}, colomna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · proba de unu solu libru contra glossarios et reglas; non abet opus de libru de referentia.
+ProofingText.ProofingFindingsStale	Illu testu fuit mutatu post illa proba; ergo istas observationes sunt veclas. Curre Probare de novo.
 ProofingText.ProofingQueueRequiresCheck	Curre Probare per implere illa lista de observationes pro illa revisione presente.
 ProofingText.ProofingStatusAccepted	Acceptatu
 ProofingText.ProofingStatusIgnored	Ignoratu

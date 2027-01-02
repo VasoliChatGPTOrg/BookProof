@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · भाषा {2}\n{3}\nसूचना: {4}
 ProofingText.ProofingIssueLine	ओळ {0}, स्तंभ {1}
 ProofingText.ProofingNoReferenceBasis	{0} · शब्दकोश आणि नियमांनुसार एकाच पुस्तकाचे मुद्रितशोधन; संदर्भ पुस्तकाची गरज नाही.
+ProofingText.ProofingFindingsStale	तपासणीनंतर मजकूर बदलला आहे, त्यामुळे हे निष्कर्ष कालबाह्य आहेत. “तपासा” पुन्हा चालवा.
 ProofingText.ProofingQueueRequiresCheck	सध्याच्या सुधारित प्रतीतील मुद्रितशोधन समस्यांची यादी भरण्यासाठी “तपासा” चालवा.
 ProofingText.ProofingStatusAccepted	स्वीकारले
 ProofingText.ProofingStatusIgnored	दुर्लक्षित

@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…⁨{0}⁩[⁨{1}⁩]⁨{2}⁩…
 ProofingText.ProofingIssueDetails	⁨{0}⁩ · ⁨{1}⁩ · زبان ⁨{2}⁩\n⁨{3}⁩\nصلاح: ⁨{4}⁩
 ProofingText.ProofingIssueLine	سطر ⁨{0}⁩، کالم ⁨{1}⁩
 ProofingText.ProofingNoReferenceBasis	⁨{0}⁩ · اکو کتاب دی پروف ریڈنگ لغتاں تے قاعدیاں نال؛ مقابلے والی کتاب دی لوڑ نہیں۔
+ProofingText.ProofingFindingsStale	پڑتال توں بعد متن بدل گیا اے، ایس لئی ایہ نتیجے پرانے نیں۔ “پڑتال کرو” مُڑ چلاؤ۔
 ProofingText.ProofingQueueRequiresCheck	موجودہ سودھ دے پروف ریڈنگ مسئلے ویکھن لئی “پڑتال کرو” چلاؤ۔
 ProofingText.ProofingStatusAccepted	منظور ہوئی
 ProofingText.ProofingStatusIgnored	نظرانداز ہوئی

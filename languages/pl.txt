@@ -3118,6 +3118,7 @@ ProofingText.ProofingIssueContext	…{0}[{1}]{2}…
 ProofingText.ProofingIssueDetails	{0} · {1} · Język {2}\n{3}\nSugestia: {4}
 ProofingText.ProofingIssueLine	wiersz {0}, kolumna {1}
 ProofingText.ProofingNoReferenceBasis	{0} · korekta jednej książki według słowników i reguł; nie jest potrzebna książka porównawcza.
+ProofingText.ProofingFindingsStale	Tekst zmienił się po sprawdzeniu, dlatego te wyniki są nieaktualne. Ponownie użyj polecenia „Sprawdź”.
 ProofingText.ProofingQueueRequiresCheck	Użyj polecenia „Sprawdź”, aby wypełnić listę problemów korekty bieżącej wersji poprawionej.
 ProofingText.ProofingStatusAccepted	Zaakceptowane
 ProofingText.ProofingStatusIgnored	Pominięte
