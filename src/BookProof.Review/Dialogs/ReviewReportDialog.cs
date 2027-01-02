@@ -32,7 +32,7 @@ public sealed class ReviewReportDialog : DialogView
             var selected = visible.IsChecked == true ? preview.Visible : all;
             var included = selected.Rows.Select( row => row.Number ).ToHashSet();
             save.IsEnabled = selected.Rows.Length > 0;
-            counts.Text = ControlsText.Format( ControlsText.VisibleChangeCount, selected.Rows.Length, all.Rows.Length, string.Empty );
+            counts.Text = ControlsText.Format( ReviewText.VisibleChangeCount, selected.Rows.Length, all.Rows.Length, string.Empty );
             rows.ItemsSource = all.Rows.Select( row =>
             {
                 var status = row.Status switch
