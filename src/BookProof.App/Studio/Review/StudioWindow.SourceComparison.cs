@@ -23,6 +23,8 @@ public sealed partial class StudioWindow
 
         public Task ShowTypesAsync() => Window.ChangeTypes.ShowAsync( Window.GlobalStatus );
 
+        public Task<bool?> PreviewReportAsync( ReviewReportPreview preview ) => ShowAsync<bool?>( new ReviewReportDialog( preview ) );
+
         public Task<string?> PickReportAsync() => Window.SaveLivePathAsync( FilePatterns.ReviewReportFileName, FilePatterns.ReviewReportPattern );
 
         public Task WriteReportAsync( ComparisonReviewReport report, string path, string written ) => Window.Writes.WriteFileAsync( FileWrite.Report,

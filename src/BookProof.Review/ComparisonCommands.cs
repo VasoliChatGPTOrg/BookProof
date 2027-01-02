@@ -46,7 +46,8 @@ public sealed class ComparisonCommands( Func<ReviewSession?> current, Func<strin
         _ => options.Scope == ScopeFor( id )
     };
 
-    public void Register<T>( CommandRegistry<T> router, Func<Task> refresh, Action<string, CompareOptions> applied )
+    public void Register<T>( CommandRegistry<T> router, Func<Task> refresh, Action<string, CompareOptions> applied,
+        ReviewAnalysis? analysis = null, Action? restored = null )
         where T : ICommandDeclaration
     {
         router.RegisterGroup( () =>
@@ -91,15 +92,35 @@ public sealed class ComparisonCommands( Func<ReviewSession?> current, Func<strin
                     Scope = ScopeFor( id )
                 }
             };
-            session.ChangeComparisonOptions( updated );
             var original = session.Project.Before;
             var revision = session.Project.After;
+            var previous = analysis?.CurrentComparison( session );
+            var dirty = session.Dirty;
+            session.ChangeComparisonOptions( updated );
+            var version = session.ChangeVersion;
             await refresh();
-            if ( ReferenceEquals( current()?.ComparisonSession, session ) && session.Project.Options == updated &&
-                ReferenceEquals( original, session.Project.Before ) && ReferenceEquals( revision, session.Project.After ) )
+            if ( !ReferenceEquals( current()?.ComparisonSession, session ) || session.Project.Options != updated ||
+                !ReferenceEquals( original, session.Project.Before ) || !ReferenceEquals( revision, session.Project.After ) )
+                return;
+            if ( analysis is null || analysis.IsComparisonCurrent( session.Project ) )
             {
                 applied( id, updated );
+                return;
             }
+
+            // #741. A stopped refresh leaves its last completed comparison in place. Restore its options
+            // only while the same inputs and result still belong to this request.
+            if ( previous is null || !ReferenceEquals( previous, analysis.Comparison ) ||
+                version != session.ChangeVersion || !analysis.IsContentCurrent( session.Project ) )
+                return;
+            var restoreClean = !dirty && session.Dirty;
+            session.ChangeComparisonOptions( options );
+            if ( restoreClean )
+            {
+                // A synchronous edit from a change observer must not be marked saved by this rollback.
+                session.MarkSaved( version + 1 );
+            }
+            restored?.Invoke();
         }
     }
 }

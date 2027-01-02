@@ -46,7 +46,7 @@ public interface IReviewWorkspaceHost
 }
 
 /// <summary>Runs decisions against the captured book and restores the queue cursor only while that book remains active.</summary>
-public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScope names, Func<string, string> text ) : IDisposable
+public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScope names, Func<string, string> text, Action? refreshOptions = null ) : IDisposable
 {
     // Session: kept, a command run that reads the comparison and the session when it starts.
     private readonly LatestOperation _reviewActions = new();
@@ -87,7 +87,15 @@ public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScop
         ChangeQueueCommands queue = new( () => host.Decisions, CurrentReviewQueue, text );
         _navigation = queue.Register( router, SelectAsync, Status, () => Refilter(), RefreshAsync );
         ComparisonCommands options = new( () => host.Decisions, text );
-        options.Register( router, host.RefreshAfterStructureChangeAsync, ( id, value ) => host.Report( ComparisonOptionsMenu.Applied( id, value ) ) );
+        options.Register( router,
+            host.RefreshAfterStructureChangeAsync,
+            ( id, value ) => host.Report( ComparisonOptionsMenu.Applied( id, value ) ),
+            host.Analysis,
+            () =>
+        {
+            refreshOptions?.Invoke();
+            ShowCurrency();
+        } );
         ReviewCommands decisions = new( () => host.Decisions, CurrentReviewQueue, text );
         _decisions = decisions.Register( router, ApplyAsync, AcceptBatchAsync );
         Correction.After.TextChanged += DecisionChanged;

@@ -62,7 +62,11 @@ public static class ComparisonReviewReports
         var gone = restored
             .Where( listed.Add )
             .Select( fingerprint => new ComparisonReviewRow( fingerprint, null, ChangeReviewStatus.Restored, null, null, null, null, null, null ) );
-        ImmutableArray<ComparisonReviewRow> rows = [ .. current, .. gone ];
+        return Summarize( comparison, project, [ .. current, .. gone ] );
+    }
+
+    internal static ComparisonReviewReport Summarize( Comparison comparison, ReviewProject project, ImmutableArray<ComparisonReviewRow> rows )
+    {
         return new( FormatName,
             CurrentVersion,
             FileName( project.Before?.Name ),
@@ -75,6 +79,7 @@ public static class ComparisonReviewReports
             Count( ChangeReviewStatus.Skipped ),
             Count( ChangeReviewStatus.Restored ),
             rows );
+
         int Count( ChangeReviewStatus status ) => rows.Count( row => row.Status == status );
     }
 

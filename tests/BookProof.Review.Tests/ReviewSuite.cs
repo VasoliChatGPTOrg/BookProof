@@ -535,6 +535,80 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
         } );
     }
 
+    // #741. The preview distinguishes a filtered queue from the whole comparison and makes excluded drafts explicit.
+    [ Theory ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public async Task ExportsChosenReviewScope( bool visibleOnly )
+    {
+        await WithQueue( async ( decisions, session, view ) =>
+        {
+            var change = view.Visible.Last();
+            session.MarkReviewed( change, true );
+            var buffer = session.Open( BookSide.Revision, "a.xhtml" );
+            session.UpdateDraft( buffer, "<pending" );
+            var filtered = view with
+            {
+                Focus = change,
+                Query = change.AfterText,
+                Visible = [ change ],
+                VisibleCount = 1
+            };
+            ReviewReportPreview? shown = null;
+            ToolsHost host = new( decisions, session, filtered )
+            {
+                Preview = preview =>
+                {
+                    shown = preview;
+                    return visibleOnly;
+                },
+                Pick = () => "review.json"
+            };
+            Assert.Null( await Tools( host ).ExecuteAsync( "review-report" ) );
+            Assert.NotNull( shown );
+            Assert.True( shown.HasDrafts );
+            Assert.Equal( view.Visible.Select( item => item.Fingerprint ), shown.All.Rows.Select( row => row.Id ) );
+            Assert.Equal( view.VisibleCount - 1, shown.All.Unresolved );
+            Assert.Equal( change.Fingerprint, Assert.Single( shown.Visible.Rows ).Id );
+            Assert.Equal( 1, shown.Visible.Reviewed );
+            Assert.Equal( 0, shown.Visible.Unresolved );
+            var expected = visibleOnly ? shown.Visible : shown.All;
+            var written = Assert.Single( host.Reports );
+            Assert.Equal<ComparisonReviewRow>( expected.Rows, written.Rows );
+            Assert.Equal( expected.Unresolved, written.Unresolved );
+            Assert.Equal( ControlsText.Format( ReviewText.ReviewReportExported, written.Rows.Length, written.Unresolved, 1, 0, 0 ), Assert.Single( host.Log ) );
+            Assert.True( buffer.Modified && buffer.Draft == "<pending" );
+        } );
+    }
+
+    // #741. A filter can change while the preview is open without changing the book, comparison or visible count.
+    [ Fact ]
+    public async Task CancelledOrStaleReviewPreviewSkipsPicker()
+    {
+        await WithQueue( async ( decisions, session, view ) =>
+        {
+            ToolsHost host = new( decisions, session, view )
+            {
+                Preview = _ => null,
+                Pick = () => throw new InvalidOperationException( "A cancelled or stale preview cannot choose a file" )
+            };
+            var router = Tools( host );
+            Assert.Null( await router.ExecuteAsync( "review-report" ) );
+            Assert.Empty( host.Log );
+            host.Preview = _ =>
+            {
+                host.View = view with
+                {
+                    Filter = 2
+                };
+                return true;
+            };
+            Assert.Null( await router.ExecuteAsync( "review-report" ) );
+            Assert.Equal( ReviewText.ReviewReportComparisonChanged, Assert.Single( host.Log ) );
+            Assert.Empty( host.Reports );
+        } );
+    }
+
     // #646 and #471. Source comparisons need committed books, classification and export need current evidence. A report captured before
     // the comparison changed is not written (#325). #581 moved that refusal and the report's result here from the window.
     [ Fact( DisplayName = "Comparison tools distinguish stale evidence, active writes and source-only comparisons" ) ]
@@ -599,6 +673,10 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
 
         public Func<string?> Pick { get; set; } = () => null;
 
+        public Func<ReviewReportPreview, bool?> Preview { get; set; } = _ => false;
+
+        public List<ComparisonReviewReport> Reports { get; } = [];
+
         public Func<UniformComparison, Task<UniformComparison?>> Edit { get; init; } = _ => throw new InvalidOperationException();
 
         public List<string> Log { get; } = [];
@@ -617,10 +695,13 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
 
         public Task ShowTypesAsync() => throw new InvalidOperationException();
 
+        public Task<bool?> PreviewReportAsync( ReviewReportPreview preview ) => Task.FromResult( Preview( preview ) );
+
         public Task<string?> PickReportAsync() => Task.FromResult( Pick() );
 
         public Task WriteReportAsync( ComparisonReviewReport report, string path, string written )
         {
+            Reports.Add( report );
             Report( written );
             return Task.CompletedTask;
         }

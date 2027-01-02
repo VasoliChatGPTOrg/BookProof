@@ -4,7 +4,7 @@ public sealed partial class StudioWindow
 {
     private ReviewSession? Decisions => SessionParticipants?.Find<ReviewSession>();
 
-    private ReviewWorkflow ReviewActions => field ??= _owned.Add( new ReviewWorkflow( new ReviewHost( this ), _names, UiText.Lookup ) );
+    private ReviewWorkflow ReviewActions => field ??= _owned.Add( new ReviewWorkflow( new ReviewHost( this ), _names, UiText.Lookup, UpdateCompareScopeControls ) );
 
     private sealed class ReviewHost( StudioWindow window ) : FeatureHost( window ), IReviewWorkspaceHost
     {

@@ -16,6 +16,9 @@ public interface IComparisonToolsHost
 
     Task<UniformComparison?> EditAsync( UniformComparison settings );
 
+    /// <summary>True for the visible queue, false for the complete report, null for cancellation.</summary>
+    Task<bool?> PreviewReportAsync( ReviewReportPreview preview );
+
     Task<string?> PickReportAsync();
 
     /// <summary>Writes the report and then shows <paramref name="written"/>.</summary>
@@ -145,22 +148,36 @@ public sealed class ComparisonTools( IComparisonToolsHost host, Func<string, str
     /// </summary>
     private async Task ExportAsync()
     {
-        if ( host.Decisions?.ComparisonSession is not { } session || host.Queue().Comparison is not { } comparison )
+        if ( host.Decisions?.ComparisonSession is not { } session || host.Queue() is not { IsCurrent: true, Comparison: { } comparison } snapshot )
             return;
         var version = session.ChangeVersion;
         var state = session.Workspace;
         var report = ComparisonReviewReports.Create( comparison, session.Project, state.SkippedChanges, state.RestoredChanges );
-        if ( await host.PickReportAsync() is not { } path )
+        var visible = snapshot.Visible.Select( change => change.Number ).ToHashSet();
+        var subset = ComparisonReviewReports.Summarize( comparison, session.Project, [ .. report.Rows.Where( row => row.Number is { } number && visible.Contains( number ) ) ] );
+        if ( await host.PreviewReportAsync( new( report, subset, session.HasDrafts ) ) is not { } visibleOnly || !Current() )
             return;
-        if ( !ReferenceEquals( host.Decisions?.ComparisonSession, session ) || session.ChangeVersion != version ||
-            host.Queue() is not { IsCurrent: true } queue || !ReferenceEquals( queue.Comparison, comparison ) )
+        if ( visibleOnly )
         {
-            host.Report( ReviewText.ReviewReportComparisonChanged );
-            return;
+            report = subset;
         }
+        if ( await host.PickReportAsync() is not { } path || !Current() )
+            return;
 
         await host.WriteReportAsync( report,
             path,
             ControlsText.Format( ReviewText.ReviewReportExported, report.Rows.Length, report.Unresolved, report.Reviewed, report.Skipped, report.Restored ) );
+        return;
+
+        bool Current()
+        {
+            if ( ReferenceEquals( host.Decisions?.ComparisonSession, session ) && session.ChangeVersion == version &&
+                host.Queue() is { IsCurrent: true } queue && ReferenceEquals( queue.Comparison, comparison ) &&
+                queue.Filter == snapshot.Filter && queue.Query == snapshot.Query && visible.SetEquals( queue.Visible.Select( change => change.Number ) ) )
+                return true;
+
+            host.Report( ReviewText.ReviewReportComparisonChanged );
+            return false;
+        }
     }
 }
