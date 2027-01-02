@@ -24,6 +24,23 @@ retains the downloads, and cannot publish. A newer successful Checks run
 invalidates the old number.
 The report must identify the expected executable and version.
 
+## Windows workspace evidence
+
+For #764, match the source commit and version across both workflows.
+
+1. In Checks, open **GUI tests (Windows 1)** and download `gui-tests-windows-1`.
+   This headless run uses the locked packages and the xUnit category
+   `WindowsAcceptance`. An empty selection or a skipped case fails the run.
+   Linux and macOS each run the complete suite in three shards.
+2. In Applications, download `native-desktop-win-x64` within seven days.
+   A Windows fallback after an integration failure keeps this evidence in Checks.
+   Open `evidence.json` for the executable path, arguments, version, commit,
+   SHA-256, OS, check outcomes and screenshot hashes. Match the executable
+   digest against the downloaded EXE before reporting a reproduction.
+3. Record the relevant TRX cases and screenshots on the ticket. The desktop
+   driver checks draft recovery after two book switches in each direction and
+   captures all twelve workspaces. A passing test does not grant visual approval.
+
 ## Download a build
 
 Open [BookProof applications](https://github.com/VasoliChatGPTOrg/BookProof/actions/workflows/applications.yml)
@@ -39,7 +56,8 @@ The version is `major.minor.modification.build`. The first three components come
 from the app project or version tag. The build number is the workflow run number
 and is stable across reruns. The main release tag is `build-<four-part-version>`.
 
-The workflow opens a draft after the tests pass. Each desktop job uploads its
+A manual release run with verification-only mode disabled opens a draft after
+the tests pass. Each desktop job uploads its
 verified package to that draft as soon as packaging passes. The final release
 job checks the seven packages and four checksum files and makes the release
 public; when any package fails it deletes the incomplete draft instead. A failed

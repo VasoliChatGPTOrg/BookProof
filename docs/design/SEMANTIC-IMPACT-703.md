@@ -291,12 +291,14 @@ worker reports outside these directories because a reused package may have no
 fresh worker. These checks cover the supplied evidence. Verify the green platform
 jobs and the matching product source separately.
 
-For a focused comparison, specify the individual suites. For example, compare
-all six GUI shards and both catalog suites in Bash with
+From c7446eefb onward, include the Windows acceptance report as well (#764).
+Use the collector from the corresponding revision for historical evidence.
+Compare runs with the same suite inventory. For a focused comparison of the
+complete Linux and macOS GUI suites, Windows acceptance and both catalogs, use
 
 ```sh
 dotnet run --project tools/BookProof.CodeMetrics -c Release -- compare-trx full incremental \
-  gui-tests-{linux,macos}-{1,2,3} BookProof.Tests-{linux,macos}-checks
+  gui-tests-{linux,macos}-{1,2,3} gui-tests-windows-1 BookProof.Tests-{linux,macos}-checks
 ```
 
 Each named directory must have one completed TRX with at least one passing test.

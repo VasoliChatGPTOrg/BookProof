@@ -268,7 +268,9 @@ public sealed partial class WorkflowTests
                 Assert.Empty( runs );
                 continue;
             }
-            Assert.EndsWith( " --filter \"${{ matrix.checks }}\" -- RunConfiguration.TreatNoTestsAsError=true", Assert.Single( runs ), StringComparison.Ordinal );
+            // #764. The Windows subset has no optional corpus or hardware tests.
+            var skipPolicy = name == "gui-linux" ? "" : "${{ matrix.os == 'windows' && 'xUnit.FailSkips=true' || '' }} ";
+            Assert.EndsWith( " --filter \"${{ matrix.checks }}\" -- " + skipPolicy + "RunConfiguration.TreatNoTestsAsError=true", Assert.Single( runs ), StringComparison.Ordinal );
             Assert.Contains( Steps( job ), step => Field( step, "uses" ) == "actions/upload-artifact@v7" && Field( step[ "with" ], "path" ) == "artifacts/gui-tests/*.trx" );
             var strategy = job[ "strategy" ];
             Assert.Equal( "false", Field( strategy, "fail-fast" ) );

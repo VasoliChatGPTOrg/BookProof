@@ -1607,7 +1607,7 @@ jobs:
       - name: Run GUI tests
         run: >-
           dotnet test tests/BookProof.App.Tests -c Release --no-build --results-directory artifacts/gui-tests
-          --filter "${{ matrix.checks }}" -- RunConfiguration.TreatNoTestsAsError=true
+          --filter "${{ matrix.checks }}" -- ${{ matrix.os == 'windows' && 'xUnit.FailSkips=true' || '' }} RunConfiguration.TreatNoTestsAsError=true
       - name: Retain the GUI test results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
