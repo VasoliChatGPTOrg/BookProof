@@ -308,7 +308,10 @@ public sealed partial class StudioWindow
             {
                 await using var stream = new MemoryStream( BundledAssets.Sample( name ), writable: false );
                 return await _files.Scans.ReadAsync( stream, token );
-            }, name, null, request );
+            },
+                name,
+                null,
+                request );
         }
 
         var side = name == "revision.epub" ? BookSide.Revision : BookSide.Original;
@@ -353,14 +356,15 @@ public sealed partial class StudioWindow
     } );
 
     private Task<string?> LocateRecentAsync( RecentWorkspaceFile entry ) =>
-        PickLiveAsync( UiText.Format( ShellText.LocateMissingFile, Path.GetFileName( entry.Path ) ), entry.Kind switch
-        {
-            RecentFileKind.Project => [ FilePatterns.Project ],
-            RecentFileKind.Pdf => [ FilePatterns.Pdf ],
-            RecentFileKind.Original => FilePatterns.OriginalBook,
-            RecentFileKind.Revision => [ FilePatterns.Epub ],
-            _ => throw new ArgumentOutOfRangeException( nameof( entry ) )
-        } );
+        PickLiveAsync( UiText.Format( ShellText.LocateMissingFile, Path.GetFileName( entry.Path ) ),
+            entry.Kind switch
+            {
+                RecentFileKind.Project => [ FilePatterns.Project ],
+                RecentFileKind.Pdf => [ FilePatterns.Pdf ],
+                RecentFileKind.Original => FilePatterns.OriginalBook,
+                RecentFileKind.Revision => [ FilePatterns.Epub ],
+                _ => throw new ArgumentOutOfRangeException( nameof( entry ) )
+            } );
 
     private FileBlockNavigator FileBlocks => field ??= new( new ProblemNavigationHost( this ) );
 

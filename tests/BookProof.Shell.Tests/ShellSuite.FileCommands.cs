@@ -90,7 +90,10 @@ public sealed partial class ShellSuite
             var settings = Path.Combine( folder.FullName, "recent-files.json" );
             var first = new RecentWorkspaceFile( RecentFileKind.Revision, Path.Combine( folder.FullName, "one", "book.epub" ) );
             var second = new RecentWorkspaceFile( RecentFileKind.Revision, Path.Combine( folder.FullName, "two", "book.epub" ) );
-            var original = first with { Kind = RecentFileKind.Original };
+            var original = first with
+            {
+                Kind = RecentFileKind.Original
+            };
             var path = System.Text.Json.JsonEncodedText.Encode( first.Path );
             File.WriteAllText( settings, $$"""[{"Kind":{{( int ) first.Kind}},"Path":"{{path}}"}]""" );
             var history = new RecentWorkspaceFiles( settings );
@@ -100,8 +103,14 @@ public sealed partial class ShellSuite
             Assert.True( history.TogglePin( first ) );
             Assert.False( history.TogglePin( first ) );
             Assert.True( history.TogglePin( second ) );
-            var pinnedFirst = first with { Pinned = true };
-            var pinnedSecond = second with { Pinned = true };
+            var pinnedFirst = first with
+            {
+                Pinned = true
+            };
+            var pinnedSecond = second with
+            {
+                Pinned = true
+            };
             Assert.Equal( [ pinnedSecond, pinnedFirst, original ], history.Read() );
             Assert.False( history.Move( pinnedFirst, original ) );
             Assert.True( history.Move( pinnedFirst, pinnedSecond ) );
@@ -136,15 +145,24 @@ public sealed partial class ShellSuite
             var settings = Path.Combine( folder.FullName, "recent-files.json" );
             RecentWorkspaceFiles history = new( settings );
             RecentWorkspaceFile missing = new( RecentFileKind.Revision, Path.Combine( folder.FullName, "missing.epub" ) );
-            var original = missing with { Kind = RecentFileKind.Original };
-            var replacement = missing with { Path = Path.Combine( folder.FullName, "moved.epub" ) };
+            var original = missing with
+            {
+                Kind = RecentFileKind.Original
+            };
+            var replacement = missing with
+            {
+                Path = Path.Combine( folder.FullName, "moved.epub" )
+            };
             history.Remember( original.Kind, original.Path );
             history.Remember( replacement.Kind, replacement.Path );
             history.Remember( missing.Kind, missing.Path );
             Assert.True( history.TogglePin( missing ) );
 
             history.Remember( replacement.Kind, replacement.Path, missing );
-            Assert.Equal( [ replacement with { Pinned = true }, original ], new RecentWorkspaceFiles( settings ).Read() );
+            Assert.Equal( [ replacement with
+            {
+                Pinned = true
+            }, original ], new RecentWorkspaceFiles( settings ).Read() );
         }
         finally
         {

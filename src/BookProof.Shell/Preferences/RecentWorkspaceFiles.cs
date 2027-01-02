@@ -27,10 +27,13 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
             _store.TryUpdate( entries =>
             {
                 var index = IndexOf( entries, entry );
-                var previous = relocated?.Kind == kind ? IndexOf( entries, relocated ) : -1;
+                var previous = relocated?.Kind == kind ? IndexOf( entries, relocated ) : - 1;
                 if ( previous >= 0 && previous != index )
                 {
-                    var updated = entry with { Pinned = entries[ previous ].Pinned || index >= 0 && entries[ index ].Pinned };
+                    var updated = entry with
+                    {
+                        Pinned = entries[ previous ].Pinned || index >= 0 && entries[ index ].Pinned
+                    };
                     return Ordered( entries.Select( ( item, position ) => position == previous ? updated : item )
                         .Where( ( _, position ) => position != index ) );
                 }
@@ -63,7 +66,10 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
         var index = IndexOf( entries, entry );
         if ( index < 0 || entries[ index ].Pinned != entry.Pinned )
             return null;
-        var updated = entries[ index ] with { Pinned = !entry.Pinned };
+        var updated = entries[ index ] with
+        {
+            Pinned = !entry.Pinned
+        };
         return Ordered( entries.Where( ( _, position ) => position != index ).Prepend( updated ) );
     } );
 

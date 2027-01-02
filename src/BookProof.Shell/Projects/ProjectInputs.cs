@@ -152,7 +152,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         }
 
         var currentSession = Session;
-        var ( project, pdf ) = await host.ReadProjectAsync( path, recovery?.Version.ScanPath, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+        var ( project, pdf ) = await ReadCandidateAsync().ConfigureAwait( ReadReturnsInLaterTurn );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
         if ( confirmReplacement )
@@ -165,7 +165,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
             if ( choice == ConfirmationChoice.Save )
             {
                 var version = currentSession.ChangeVersion;
-                ( project, pdf ) = await host.ReadProjectAsync( path, recovery?.Version.ScanPath, request.Token ).ConfigureAwait( ReadReturnsInLaterTurn );
+                ( project, pdf ) = await ReadCandidateAsync().ConfigureAwait( ReadReturnsInLaterTurn );
                 if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) || currentSession.ChangeVersion != version )
                     return false;
             }
@@ -197,6 +197,8 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
             host.Remember( RecentFileKind.Project, path );
         }
         return true;
+
+        Task<( ReviewProject Project, TScan? Pdf )> ReadCandidateAsync() => host.ReadProjectAsync( path, recovery?.Version.ScanPath, request.Token );
     }
 
     public async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request )

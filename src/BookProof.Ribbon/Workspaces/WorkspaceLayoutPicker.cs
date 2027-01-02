@@ -160,7 +160,10 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
     {
         var label = Text( title );
         label.TextWrapping = TextWrapping.Wrap;
-        var captions = new StackPanel { Children = { label } };
+        var captions = new StackPanel
+        {
+            Children = { label }
+        };
         if ( purpose is not null )
         {
             var detail = Text( purpose, StudioClasses.Muted );
@@ -195,8 +198,8 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
 
         void Show( bool layouts, bool focus )
         {
-            var title = text( layouts ? "WorkspaceLayouts" : "Workspaces" );
-            var destination = text( layouts ? "Workspaces" : "WorkspaceLayouts" );
+            var title = layouts ? RibbonText.WorkspaceLayouts : RibbonText.Workspaces;
+            var destination = layouts ? RibbonText.Workspaces : RibbonText.WorkspaceLayouts;
             var current = layouts
                 ? ControlsText.Format( text( "CurrentLayoutFormat" ), text( host.Active.TitleKey ) )
                 : ControlsText.Format( text( "CurrentWorkspaceFormat" ), WorkspaceName );
@@ -212,7 +215,10 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
             panel.Children.Add( new StackPanel
             {
                 Classes = { StudioClasses.GalleryHeader },
-                Children = { Text( title, StudioClasses.Strong ), Text( current, StudioClasses.Muted ) }
+                Children =
+                {
+                    Text( title, StudioClasses.Strong ), Text( current, StudioClasses.Muted )
+                }
             } );
             panel.Children.Add( toggle );
             panel.Children.Add( layouts ? LayoutChoices( flyout ) : WorkspaceChoices( flyout ) );

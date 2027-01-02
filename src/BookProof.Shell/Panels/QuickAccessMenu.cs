@@ -100,7 +100,8 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                 At( recent, 0, 2 )
             }
         };
-        columns.AddHandler( InputElement.KeyDownEvent, ( _, e ) =>
+        columns.AddHandler( InputElement.KeyDownEvent,
+            ( _, e ) =>
         {
             if ( e.Key != Key.Escape )
                 return;
@@ -111,7 +112,8 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             {
                 trigger.Focus();
             }
-        }, RoutingStrategies.Tunnel );
+        },
+            RoutingStrategies.Tunnel );
         _applicationMenu.Closed += ( _, _ ) => previousFocus = null;
         _applicationMenu.Content = new ScrollViewer
         {
@@ -251,7 +253,9 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                     ColumnDefinitions = new( "Auto,*,Auto" ),
                     Children =
                     {
-                        Glyph( entry.Pinned ? "pin" : entry.Kind == RecentFileKind.Project ? "document" : "book" ), At( name, 0, 1 ), At( Glyph( "chevron-right" ), 0, 2 )
+                        Glyph( entry.Pinned ? "pin" : entry.Kind == RecentFileKind.Project ? "document" : "book" ),
+                        At( name, 0, 1 ),
+                        At( Glyph( "chevron-right" ), 0, 2 )
                     }
                 },
                 Classes = { StudioClasses.Command, StudioClasses.ApplicationRecentItem }
