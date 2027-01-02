@@ -300,9 +300,9 @@ async function picture(name) {
 
 // #726 and #742. Capture the actual Windows package, including the flyout outside the main visual tree.
 // The GUI tests inspect the controls. Here Escape must leave the application in front without reactivating it.
-async function captureMenus(id) {
+async function captureMenus(id, menus) {
   await ready();
-  for (const [shortcut, name] of [['%w', '1-workspaces'], ['%f', '1-book-menu']]) {
+  for (const [shortcut, name] of menus) {
     await captureMenu({windows, key: keys => system.key(keys), escape: system.escape, until, picture}, shortcut, name);
     const window = await settled(id, candidate => candidate.active);
     check(window?.active, 'Escape leaves the main window in front after ' + name, window);
@@ -332,7 +332,7 @@ async function main() {
   await checkPlace(id, 'The main window stands whole on the screen');
   if (main.owned !== undefined) check(main.inTaskbar && !main.owned, 'The main window is a window of its own in the taskbar', main);
 
-  if (system === windowsDesktop) await captureMenus(id);
+  if (system === windowsDesktop) await captureMenus(id, [['%w', '1-workspaces'], ['%f', '1-book-menu']]);
   await search('Float contents panel');
   const panel = await added('floating panel');
   await picture('2-panel');
@@ -444,6 +444,7 @@ async function main() {
   await system.key(system.save);
   await until('recovered text in the project', () => saved().some(file => file.includes(Typed)));
   await picture('10-recovered');
+  if (system === windowsDesktop) await captureMenus(successor, [['%f', '11-book-menu-recent']]);
   check(true, 'The text that nobody saved is in the project after the recovery and a save');
   await ready();
 

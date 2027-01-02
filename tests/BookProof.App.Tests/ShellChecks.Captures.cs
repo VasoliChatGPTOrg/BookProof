@@ -132,6 +132,19 @@ public sealed partial class ShellChecks
 
     internal void CaptureRibbonSurfaces( GuiCaptureReport? report )
     {
+        // #742. The empty session must expose samples and recent items even with Save disabled.
+        if ( report is not null )
+        {
+            var empty = Track( new StudioWindow( ScriptedRuntime() ) );
+            empty.Show();
+            ResizeStudio( empty, 1440 );
+            var menu = OpenBookMenu( empty ).Recent;
+            var surface = TopLevel.GetTopLevel( menu )!;
+            Frame( surface, "book-menu-empty" );
+            KeyStroke( surface, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            empty.CloseTestSession();
+        }
+
         var studio = OpenDemoDesign();
         ResizeStudio( studio, 1440 );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -144,15 +157,19 @@ public sealed partial class ShellChecks
             SelectRibbonPage( studio, StudioRibbonTab.Home );
             Frame( studio, "home-" + scheme.ToString().ToLowerInvariant() );
         }
-        Execute( studio, "theme-light", "application-menu" );
-        var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
+        Execute( studio, "theme-light" );
+        var save = OpenBookMenu( studio ).Save;
         FlyoutFrame( save, "application-menu" );
         KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
         var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
         var layouts = ( Flyout ) picker.Flyout!;
         layouts.ShowAt( picker );
         Dispatcher.UIThread.RunJobs();
-        FlyoutFrame( ( Control ) layouts.Content!, "workspace-layouts" );
+        // #726. Record both destinations, not two copies of the initial task selection.
+        var panel = ( Control ) layouts.Content!;
+        FlyoutFrame( panel, "workspace-tasks" );
+        ShowPickerLayouts( panel );
+        FlyoutFrame( panel, "workspace-layouts" );
         layouts.Hide();
         OpenGallery( StudioRibbonTab.Styles, EditWorkspaceText.RibbonStyleGallery, FormattingText.RibbonMoreStyles, "styles-expanded" );
         OpenGallery( StudioRibbonTab.Design, EditWorkspaceText.RibbonBookThemeGallery, FormattingText.RibbonMoreThemes, "design-expanded" );
