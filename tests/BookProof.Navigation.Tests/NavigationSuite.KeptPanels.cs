@@ -74,6 +74,13 @@ public sealed partial class NavigationSuite
         Assert.True( changed.IsExpanded );
         Assert.Equal( [ "h1 #two · Two", "h2 #more · More" ], Headings( changed ) );
         Assert.Equal( [ Chapter, Second ], Paths( tree ) );
+
+        // #728 and #730. Reflect the heading in Files without renaming the package entry or rewriting its metadata.
+        buffer.Update( buffer.Draft.Replace( ">Two</h1>", ">Drugo  <em>poglavlje</em></h1>", StringComparison.Ordinal ) );
+        explorer.Refresh( tree, null );
+        var caption = Assert.IsType<string>( FileNode( tree, Second ).Header );
+        Assert.EndsWith( "Drugo poglavlje\n" + Second, caption, StringComparison.Ordinal );
+        Assert.Same( first, FileNode( tree, Chapter ) );
     }
 
     [ AvaloniaFact( DisplayName = "The resource tree follows another book, the original beside it and the folders that the reader closed" ) ]

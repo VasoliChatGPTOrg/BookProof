@@ -28,9 +28,8 @@ public static partial class SourceOutline
     public static IReadOnlyList<SourceLandmark> Read( string source, out string? title )
     {
         using var dom = SourceDom.Parse( source );
-        title = dom.QuerySelector( HtmlGrammar.TitleSelector ) is { } element
-            ? LandmarkWhitespace().Replace( element.TextContent, " " ).Trim() : null;
-        return dom.All
+        string? heading = null;
+        var landmarks = dom.All
             .Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
             .Select( e =>
             {
@@ -47,6 +46,10 @@ public static partial class SourceOutline
                     };
                 }
 
+                if ( heading is null && text.Length > 0 && HtmlGrammar.Headings.Contains( e.LocalName ) )
+                {
+                    heading = text;
+                }
                 return new SourceLandmark( e.LocalName + ( !string.IsNullOrEmpty( e.Id ) ? " #" + e.Id : "" ) + " · " + text[ .. Math.Min( OutlineExcerptLength, text.Length ) ],
                     string.IsNullOrEmpty( e.Id ) ? null : e.Id,
                     e.SourceReference!.Position.Index,
@@ -56,5 +59,8 @@ public static partial class SourceOutline
                 };
             } )
             .ToList();
+        title = heading ?? ( dom.QuerySelector( HtmlTags.Title ) is { } element
+            ? LandmarkWhitespace().Replace( element.TextContent, " " ).Trim() : null );
+        return landmarks;
     }
 }
