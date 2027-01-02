@@ -6,6 +6,7 @@
 //   node scripts/native-desktop.cjs <new folder for files, pictures and the profile> <EPUB to open> <program> [argument]…
 // It types into the window in front, so nobody can use the desktop meanwhile. Linux needs a running window manager, xdotool, wmctrl, xprop
 // and ImageMagick, macOS the permission to control the computer for the terminal. It ends its own program and nothing else.
+const captureMenu = require('./native-menu.cjs');
 const {spawn, spawnSync} = require('node:child_process');
 const {existsSync, mkdirSync, readFileSync, readdirSync, rmSync} = require('node:fs');
 const {basename, dirname, extname, join, resolve} = require('node:path');
@@ -302,12 +303,7 @@ async function picture(name) {
 async function captureMenus(id) {
   await ready();
   for (const [shortcut, name] of [['%w', '1-workspaces'], ['%f', '1-book-menu']]) {
-    await system.key(shortcut);
-    try {
-      await picture(name);
-    } finally {
-      await system.key(system.escape);
-    }
+    await captureMenu({windows, key: keys => system.key(keys), escape: system.escape, until, picture}, shortcut, name);
     const window = await settled(id, candidate => candidate.active);
     check(window?.active, 'Escape leaves the main window in front after ' + name, window);
   }
