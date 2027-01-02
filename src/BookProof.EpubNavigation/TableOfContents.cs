@@ -80,14 +80,28 @@ public static partial class TableOfContents
     /// <summary>Appends a spine document to the EPUB 3 table of contents without rewriting the existing list or other navigation.</summary>
     public static Task AppendDocumentAsync( Book book, string navigationPath, string documentPath, string label, CancellationToken ct )
     {
+        return InsertDocumentAsync( book, navigationPath, documentPath, label, null, ct );
+    }
+
+    /// <summary>Insert a sibling after the preceding chapter and its nested links without rebuilding the navigation list.</summary>
+    internal static Task InsertDocumentAsync( Book book, string navigationPath, string documentPath, string label, string? after, CancellationToken ct )
+    {
         var source = book.GetDocumentSource( navigationPath );
-        var list = NavigationLists.Find( source, TocType ).List ?? throw new BookOperationRefusedException( EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents );
+        var ( elements, _, found ) = NavigationLists.Find( source, TocType, allowSingleUntyped: after is not null );
+        var list = found ?? throw new BookOperationRefusedException( EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents );
+        var offset = list.CloseStart;
+        if ( after is not null )
+        {
+            var previous = Entries( source, elements, list ).Where( row => Book.FindPath( navigationPath, row.Href ) == after )
+                .OrderBy( row => row.Level ).FirstOrDefault();
+            offset = previous?.Item.End ?? offset;
+        }
         var prefix = list.Name[ .. ^ list.Local.Length ];
         var item = prefix + HtmlTags.ListItem;
         var anchor = prefix + HtmlTags.Anchor;
         var href = SecurityElement.Escape( SourceNavigation.Relative( navigationPath, documentPath ) );
         var entry = $"<{item}><{anchor} {MarkupAttributes.Href}=\"{href}\">{SecurityElement.Escape( label )}</{anchor}></{item}>";
-        return book.ReplaceDocumentSourceAsync( navigationPath, source.Insert( list.CloseStart, entry ), ct );
+        return book.ReplaceDocumentSourceAsync( navigationPath, source.Insert( offset, entry ), ct );
     }
 
     /// <summary>Links an entry can use: every spine document, followed by its headings that have an ID, relative to the navigation document.</summary>
@@ -250,10 +264,12 @@ public static partial class TableOfContents
     {
         var ( elements, _, found ) = NavigationLists.Find( source, TocType );
         var list = found ?? throw new InvalidDataException( EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents );
-        return ( list, [ .. elements
-            .Where( element => element.Local == HtmlTags.ListItem && Inside( element, list ) && ( element.Depth - list.Depth - 1 ) % 2 == 0 )
-            .Select( item => Entry( source, elements, list, item ) ) ] );
+        return ( list, [ .. Entries( source, elements, list ) ] );
     }
+
+    private static IEnumerable<SourceEntry> Entries( string source, SourceElement[] elements, SourceElement list ) => elements
+            .Where( element => element.Local == HtmlTags.ListItem && Inside( element, list ) && ( element.Depth - list.Depth - 1 ) % 2 == 0 )
+            .Select( item => Entry( source, elements, list, item ) );
 
     private static SourceEntry Entry( string source, SourceElement[] elements, SourceElement list, SourceElement item )
     {

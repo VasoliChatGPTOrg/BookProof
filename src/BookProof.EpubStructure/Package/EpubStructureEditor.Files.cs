@@ -4,7 +4,6 @@ namespace Vipl.BookProof.EpubStructure;
 
 public sealed partial class EpubStructureEditor<TOwner>
 {
-    private const string NewDocumentName = "new-document.xhtml";
     private const int MaximumSectionNameNumber = 1000;
 
     /// <summary>Changes a file or the reading order as one Undo step; an added document opens.</summary>
@@ -18,7 +17,7 @@ public sealed partial class EpubStructureEditor<TOwner>
         var path = changed.Path;
         if ( action == EpubFileAction.Add )
         {
-            host.SelectDocument( path );
+            host.SelectDocument( path, focus: PrepareChapterCaret( path ) );
         }
         await host.RefreshAfterStructureChangeAsync();
         if ( !ReferenceEquals( files, host.Files ) )
@@ -52,6 +51,24 @@ public sealed partial class EpubStructureEditor<TOwner>
             }
             return await files.ChangeAsync( action, file, ChooseFileNameAsync );
         }
+    }
+
+    /// <summary>Start typing in the first body paragraph, leaving the heading and any remembered selection in the previous chapter alone.</summary>
+    private bool PrepareChapterCaret( string path )
+    {
+        var source = Session.Project.After!.GetDocumentSource( path );
+        using var model = new DesignDocument( source );
+        var paragraph = model.Blocks.FirstOrDefault( block => block.LocalName == HtmlTags.Paragraph );
+        if ( paragraph is null || model.CurrentSourceOffset( paragraph ) is not { } start )
+            return false;
+        var offset = SourceXml.TagEnd( source, start );
+        var caret = model.LocationAtSource( BookSide.Revision, path, offset );
+        Session.Workspace.WorkIn( null );
+        var view = Session.Workspace.ViewFor( BookSide.Revision, path );
+        view.Position = caret;
+        view.Selection = new( caret, caret );
+        view.SelectionStart = view.SelectionEnd = offset;
+        return true;
     }
 
     /// <summary>
@@ -110,7 +127,7 @@ public sealed partial class EpubStructureEditor<TOwner>
     private async Task<( string Name, string? Title )?> ChooseFileNameAsync( string? original )
     {
         FileNameRequest request = original is null
-            ? new( EpubStructureText.AddDocument, NewDocumentName, EpubStructureText.NewDocumentTitle )
+            ? new( EpubStructureText.AddDocument, EpubStructureSession.SuggestChapterName( Session.Project.After! ), EpubStructureText.NewDocumentTitle )
             : new( EpubStructureText.RenameFile, original );
         var choice = await host.Dialogs.FileNameAsync( host.Owner, request );
         return choice is null || host.Closed ? null : ( choice.Name, choice.DocumentTitle );

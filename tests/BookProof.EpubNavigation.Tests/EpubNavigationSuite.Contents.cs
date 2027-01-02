@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Xml.Linq;
 using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubNavigation.Localization;
@@ -25,6 +26,45 @@ public sealed partial class EpubNavigationSuite
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.Equal( expected, session.Project.After!.GetDocumentSource( "nav.xhtml" ) );
+    }
+
+    // #734. A chapter follows the current chapter's whole contents subtree and can be removed with its link in one Undo.
+    [ Fact( DisplayName = "Adding a chapter creates an editable paragraph and a sibling contents link that survive EPUB export" ) ]
+    public async Task AddChapterAfterNestedContents()
+    {
+        const string path = "new-document.xhtml";
+        const string title = "Chapter & more";
+        var token = TestContext.Current.CancellationToken;
+        var ( book, session ) = await ContentsSession();
+        var original = TableOfContents.Read( book );
+        var package = book.GetResourceSource( "package.opf" );
+        Assert.Equal( path, await session.AddDocumentAsync( path, title, "a.xhtml", ct: token ) );
+        VerifyChapter( session.Project.After! );
+        VerifyChapter( await ReloadExportAsync( "added.epub", session.Project.After!, token ) );
+
+        await session.UndoAsync( ct: token );
+        var restored = session.Project.After!;
+        Assert.False( restored.Resources.ContainsKey( path ) );
+        Assert.Equal( package, restored.GetResourceSource( "package.opf" ) );
+        Assert.Equal( original.Source, TableOfContents.Read( restored ).Source );
+        Assert.Equal( [ "a.xhtml", "b.xhtml" ], restored.Documents.Select( document => document.Path ) );
+        Assert.False( session.CanUndo );
+
+        static void VerifyChapter( Book candidate )
+        {
+            Assert.Equal( [ "a.xhtml", path, "b.xhtml" ], candidate.Documents.Select( document => document.Path ) );
+            var chapter = XDocument.Parse( candidate.GetDocumentSource( path ) );
+            XNamespace xhtml = "http://www.w3.org/1999/xhtml";
+            Assert.Equal( title, chapter.Descendants( xhtml + "title" ).Single().Value );
+            var blocks = chapter.Descendants( xhtml + "body" ).Single().Elements().ToArray();
+            Assert.Equal( [ xhtml + "h1", xhtml + "p" ], blocks.Select( block => block.Name ) );
+            Assert.Equal( title, blocks[ 0 ].Value );
+            Assert.Empty( blocks[ 1 ].Nodes() );
+            var contents = TableOfContents.Read( candidate );
+            Assert.Equal( [ ( "First chapter", "a.xhtml", 0 ), ( "Detail", "a.xhtml#detail", 1 ), ( title, path, 0 ), ( "Second chapter", "b.xhtml", 0 ) ],
+                Hierarchy( contents ) );
+            Assert.All( TableOfContents.Rows( candidate, contents, contents.Entries ), row => Assert.Null( row.Problem ) );
+        }
     }
 
     // #755. Moving a chapter changes the spine, not the author's contents order, labels, nesting or fragment links.

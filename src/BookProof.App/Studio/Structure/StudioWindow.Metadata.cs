@@ -39,7 +39,14 @@ public sealed partial class StudioWindow
 
         public string BookTitle => UiText.Book;
 
-        public void SelectDocument( string path ) => Window.ActiveDocument.SelectForRebuild( BookSide.Revision, path );
+        public void SelectDocument( string path, bool focus = false )
+        {
+            Window.ActiveDocument.SelectForRebuild( BookSide.Revision, path );
+            if ( focus )
+            {
+                Window.Positions.FocusDocument = true;
+            }
+        }
 
         public void ShowResource( Book book, DocumentLocation location, BookResource resource, string? replacementUnavailable, bool reveal ) =>
             Window.ShowResource( book, location, resource, replacementUnavailable, reveal );

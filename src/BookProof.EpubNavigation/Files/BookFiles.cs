@@ -25,7 +25,7 @@ public static partial class BookFiles
     public static string Folder( string path ) => path.Contains( '/' ) ? path[ .. ( path.LastIndexOf( '/' ) + 1 ) ] : "";
 
     /// <summary>
-    /// Adds an XHTML document after <paramref name="after"/> in the spine, linked to the same stylesheets, whose body is a title heading
+    /// Adds an XHTML document after <paramref name="after"/> in the spine, linked to the same stylesheets, whose body is a title heading and a paragraph
     /// or, when given, the block markup <paramref name="body"/>.
     /// </summary>
     public static string AddDocument( Book book, string name, string title, string? after, string? body = null )
@@ -43,7 +43,7 @@ public static partial class BookFiles
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } tag ? LanguageAttributes( tag ) : "";
         var heading = SecurityElement.Escape( title );
         book.Resources.Add( path,
-            [ .. Encoding.UTF8.GetBytes( $"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"{XmlNamespaces.Xhtml}\" xmlns:epub=\"{XmlNamespaces.Epub}\"{language}>\n<head>\n<title>{heading}</title>{links}\n</head>\n<body>\n{body ?? $"<h1>{heading}</h1>"}\n</body>\n</html>\n" ) ] );
+            [ .. Encoding.UTF8.GetBytes( $"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"{XmlNamespaces.Xhtml}\" xmlns:epub=\"{XmlNamespaces.Epub}\"{language}>\n<head>\n<title>{heading}</title>{links}\n</head>\n<body>\n{body ?? $"<h1>{heading}</h1>\n<p></p>"}\n</body>\n</html>\n" ) ] );
 
         AddToSpine( book, package, path, after );
         PackageDocument.Write( book, package );

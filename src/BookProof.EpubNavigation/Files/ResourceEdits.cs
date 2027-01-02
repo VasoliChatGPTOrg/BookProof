@@ -11,7 +11,17 @@ public static class ResourceEdits
         public async Task<string> AddDocumentAsync( string name, string title, string? after, CancellationToken ct = default )
         {
             string? path = null;
-            await session.EditRevisionAsync( book => path = BookFiles.AddDocument( book, name, title, after ),
+            await session.ReplaceRevisionAsync( async ( book, token ) =>
+            {
+                path = BookFiles.AddDocument( book, name, title, after );
+                if ( EpubNavigationFiles.NavigationPath( book ) is { } navigation )
+                {
+                    await TableOfContents.InsertDocumentAsync( book, navigation, path, title.Trim(), after, token ).ConfigureAwait( false );
+                }
+                return EpubNavigationFiles.NcxPath( book ) is { } ncx
+                    ? await NcxContents.AppendDocumentAsync( book, ncx, path, title.Trim(), token ).ConfigureAwait( false )
+                    : book;
+            },
                 EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied,
                 ct );
             return path!;

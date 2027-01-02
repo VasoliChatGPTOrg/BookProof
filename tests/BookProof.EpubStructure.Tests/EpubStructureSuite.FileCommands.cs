@@ -87,6 +87,27 @@ public sealed partial class EpubStructureSuite
         }
     } );
 
+    // #734. A second Add must propose an unused name even on a case-insensitive filesystem.
+    [ Fact( DisplayName = "Chapter names avoid existing files and cancellation leaves the package untouched" ) ]
+    public Task SuggestFreeChapterName() => WithRevision( async ( view, session ) =>
+    {
+        session.SetBook( BookSide.Revision, await ChapterBook( ( "NEW-DOCUMENT.xhtml", "<p>A</p>" ), ( "new-document-2.xhtml", "<p>B</p>" ) ) );
+        var book = session.Project.After;
+        string? suggestion = null;
+        FileHost host = new( session, view )
+        {
+            Name = request =>
+            {
+                suggestion = request.Name;
+                return null;
+            }
+        };
+        await host.Editor.ChangeFileAsync( EpubFileAction.Add, () => null );
+        Assert.Equal( "new-document-3.xhtml", suggestion );
+        Assert.Same( book, session.Project.After );
+        Assert.False( session.CanUndo );
+    } );
+
     // #755. Both paths can move earlier, and a replacement can have identical paths. Approval belongs to the previewed target.
     [ Theory( DisplayName = "A late spine move approval cannot reorder another selection or a replacement revision" ) ]
     [ InlineData( false ) ]
@@ -236,7 +257,7 @@ public sealed partial class EpubStructureSuite
 
         public string[] Shown() => TakeShown( Log );
 
-        public void SelectDocument( string path ) => Log.Add( "open " + path );
+        public void SelectDocument( string path, bool focus = false ) => Log.Add( "open " + path );
 
         public Task<FileNameChoice?> FileNameAsync( object owner, FileNameRequest request ) =>
             Task.FromResult( Name( request ) is { } name ? new FileNameChoice( name, request.DocumentTitle ) : null );

@@ -169,16 +169,35 @@ public sealed partial class NavigationChecks
 
     // TD-83 (#636, audit #527): a document added to the Revision becomes the side's remembered document as well as the active
     // path, so returning to the Revision (Edit mode resumes the remembered document) shows it instead of an earlier one.
-    [ AvaloniaFact( DisplayName = "An added document is remembered for the Revision, so returning to the Revision shows it" ) ]
+    // #734. Cancel must leave the previous book alone. Accept must open a typing position below the new heading.
+    [ AvaloniaFact( DisplayName = "Adding a chapter updates Contents and lets the user type below its heading immediately" ) ]
     public void AddedDocumentIsRememberedForRevision()
     {
-        var ( studio, _, tree ) = OpenNavigationBookTree();
+        var ( studio, original, tree ) = OpenNavigationBookTree();
         SelectRevisionFile( tree, "second.xhtml" );
+        Pump( studio.WhenIdleAsync() );
+        Execute( studio, "current-html", "view-design" );
+        var version = studio.Session.ChangeVersion;
+        FileNameRequest? offered = null;
+        studio.DialogAnswers.FileName = Cancelled<FileNameRequest, FileNameChoice?>( request => offered = request );
+        Execute( studio, "file-add-document" );
+        Assert.NotNull( offered );
+        Assert.Equal( version, studio.Session.ChangeVersion );
+        Assert.Equal( "second.xhtml", studio.State.ActivePath );
+        Assert.True( Preserved( studio.Session.Project.After!, original ) );
+
         studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
         Execute( studio, "file-add-document" );
         var revision = studio.Session.Project.After!;
         Assert.True( studio.State.ActivePath == "appendix.xhtml" && studio.State.ActiveResources.GetValueOrDefault( BookSide.Revision ) == "appendix.xhtml",
             "The added document was not remembered for the Revision: " + studio.State.ActiveResources.GetValueOrDefault( BookSide.Revision ) );
+        Assert.Contains( "href=\"appendix.xhtml\">Appendix</a>", revision.GetDocumentSource( "nav.xhtml" ), StringComparison.Ordinal );
+        var focused = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Single( paragraph => paragraph.Editor.IsKeyboardFocusWithin );
+        Assert.True( string.IsNullOrEmpty( focused.Editor.Text ) );
+        studio.KeyTextInput( "Први пасус" );
+        var draft = studio.Session.Open( BookSide.Revision, "appendix.xhtml" );
+        WaitForUi( () => draft.Draft.Contains( "<p>Први пасус</p>", StringComparison.Ordinal ) );
+        Assert.Contains( "<h1>Appendix</h1>", draft.Draft, StringComparison.Ordinal );
         Execute( studio, "mode-edit" );
         Assert.True( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "appendix.xhtml" } && studio.State.ResourceFor( BookSide.Revision, revision ) == "appendix.xhtml",
             "Returning to the Revision in Edit mode lost the added document: " + studio.State.ActivePath );

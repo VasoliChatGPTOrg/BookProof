@@ -15,7 +15,7 @@ public interface IEpubStructureHost<TOwner> : IContentEditHost
     string BookTitle { get; }
 
     /// <summary>Makes a new document the active one. The refresh that follows shows it.</summary>
-    void SelectDocument( string path );
+    void SelectDocument( string path, bool focus = false );
 
     /// <summary>Shows the committed content of the inspected resource; <paramref name="reveal"/> also brings the inspector forward.</summary>
     void ShowResource( Book book, DocumentLocation location, BookResource resource, string? replacementUnavailable, bool reveal );

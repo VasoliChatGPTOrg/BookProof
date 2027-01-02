@@ -21,6 +21,19 @@ public sealed class EpubStructureSession : ISessionParticipant<EditingSession>
 
     public void Dispose() => _session = null;
 
+    /// <summary>Offer a name that is free even if the selected folder changes while opening the dialog.</summary>
+    internal static string SuggestChapterName( Book book )
+    {
+        var names = book.Resources.Keys.Select( path => Path.GetFileName( path ) ).ToHashSet( StringComparer.OrdinalIgnoreCase );
+        const string stem = "new-document";
+        var name = stem + EpubFormat.XhtmlExtension;
+        for ( var suffix = 2; names.Contains( name ); suffix ++ )
+        {
+            name = FormattableString.Invariant( $"{stem}-{suffix}{EpubFormat.XhtmlExtension}" );
+        }
+        return name;
+    }
+
     public async Task<EpubFileChange?> ChangeAsync( EpubFileAction action, Func<string?> selected,
         Func<string?, Task<( string Name, string? Title )?>> ask )
     {
