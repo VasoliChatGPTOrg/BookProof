@@ -10,6 +10,8 @@ public sealed partial class StyleChecks
 
     private static EditingSession DirectStyleSession()
     {
+        // The window installs the policy that allows the generated classes. This session edits before the first window of the process opens (#752).
+        ManagedStyles.Register();
         var book = Sample( "revision.epub" );
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Direct formatting</title></head><body><p id='a' class='bp-body'>Alpha <strong id='importance'>word</strong> <em id='emphasis' lang='sr'>other</em> <a id='link' href='#a'>plain</a>.</p><p id='b' class='bp-body'>Other paragraph.</p></body></html>";
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
