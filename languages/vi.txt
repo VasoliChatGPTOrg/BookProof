@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Tài nguyên không rõ
 ReviewText.ComparisonCurrentHelp	Kết quả so sánh mô tả các nguồn đã áp dụng hiện tại.
 ReviewText.ComparisonDraftsPendingHelp	Kết quả so sánh mô tả các nguồn đã áp dụng; bản nháp của bản hiệu đính đang chờ và chưa được so sánh.
 ReviewText.ComparisonDraftsPendingSuffix	 · đã áp dụng / bản nháp đang chờ
+ReviewText.ComparisonIncludesDraftsHelp	Kết quả so sánh bao gồm cả các bản nháp chưa áp dụng của bản hiệu đính.
 ReviewText.ComparisonStaleHelp	Nguồn đã áp dụng đã thay đổi. Kết quả so sánh sẽ cập nhật khi làm mới.
 ReviewText.ComparisonStaleSuffix	 · đã cũ
 ReviewText.InlineView	Nội tuyến
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Lần đối chiếu PDF trước đã cũ
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	So sánh nội dung đã áp dụng · chưa định vị bản nháp của bản hiệu đính
 ReviewText.CommittedChangeHeader	Thay đổi {0} · {1} · Đã áp dụng
+ReviewText.DraftedChangeHeader	Thay đổi {0} · {1} · Bản nháp
 ReviewText.AcceptKeepsTheRevision	Giữ văn bản của bản hiệu đính và đánh dấu thay đổi là đã duyệt; không sao chép gì theo chiều nào.
 ReviewText.ApplyNext	Áp dụng & tiếp
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Ghi văn bản đã sửa vào bản hiệu đính và chọn thay đổi tiếp theo (nội dung sửa → Bản hiệu đính); Bản gốc không bao giờ thay đổi.

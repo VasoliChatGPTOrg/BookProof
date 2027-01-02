@@ -7,7 +7,9 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Builds the same reflowable pages for reading and editing. Only the editor supplies an editable paragraph wrapper.</summary>
 public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRenderer renderer, EventWork events )
 {
-    public delegate Control DecorateParagraph( int index, SelectableTextBlock display, IReadOnlyDictionary<IText, int>? positions );
+    private readonly List<RenderedDesignDocument> _documents = [];
+
+    public delegate Control DecorateParagraph( int index, SelectableTextBlock display );
 
     public static DocumentFlowPanel CreatePanel( WorkspaceState state, Book? book, DocumentPresentation presentation,
         DesignTextRenderer renderer, DesignAlignment? alignment = null )
@@ -62,7 +64,8 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
         Action<IElement>? openCode = null, Action<IElement>? selectImage = null )
     {
         var buffer = document.Buffer;
-        var positions = renderer.MapPositions( buffer, document.Model );
+        _documents.Add( document );
+        document.Places = renderer.PlacesIn( document );
         var presented = new Dictionary<IElement, Control?>( ReferenceEqualityComparer.Instance );
         StylePass styles = new();
         for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
@@ -98,31 +101,64 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
             document.Blocks.Add( index, block );
             presented.Add( element, block );
             continue;
-            Control Build() => Paragraph( document, blockIndex, positions, zoom, formatting, location, decorate );
+            Control Build() => Paragraph( document, blockIndex, zoom, formatting, location, decorate );
         }
         if ( document.Model.Body is not { } body )
             return false;
         var structure = new DesignStructureRenderer( document, renderer, presented, zoom, events, openCode, selectImage );
         var items = structure.Children( body ).ToList();
-        if ( positions is not null && flow.ComparisonAlignment is { } alignment )
-        {
-            RegisterAlignmentAnchors( alignment, flow.FlowItemCount, document, items, positions );
-        }
+        ( document.FirstItem, document.Items ) = ( flow.FlowItemCount, items );
         flow.Children.AddRange( items );
         document.Opening ??= items.FirstOrDefault();
         AddPrintedPageMarks( flow, document, items );
-        if ( positions is not null )
-        {
-            AddComparisonGaps( document, positions );
-        }
-
+        PlaceComparison( document );
         return true;
     }
 
-    /// <summary>Places the gaps of the comparison that fall in this document at the blocks that show them.</summary>
-    private void AddComparisonGaps( RenderedDesignDocument document, IReadOnlyDictionary<IText, int> positions )
+    /// <summary>
+    /// Shows another comparison of the documents that are already on the pages (#739). Only a paragraph that it marks differently is filled
+    /// again, so the controls, the one being typed in among them, and every height stay.
+    /// </summary>
+    public void Compare( Comparison? comparison )
     {
-        if ( renderer.Gaps.IsEmpty )
+        if ( ReferenceEquals( comparison, renderer.Compared.Comparison ) )
+            return;
+        renderer.Compare( comparison );
+        flow.ComparisonAlignment?.Forget();
+        flow.ComparisonGaps.Clear();
+        foreach ( var document in _documents.Where( document => document.IsOpen ) )
+        {
+            document.Places = renderer.PlacesIn( document );
+            PlaceComparison( document );
+            foreach ( var ( key, block ) in document.DesignBlocks )
+            {
+                if ( EditableDesignParagraph.DisplayOf( block ) is { } display )
+                {
+                    renderer.Refresh( display, document.Model.Blocks[ key.Index ], document.MarkedPlaces );
+                }
+            }
+        }
+        flow.ComparisonGapsChanged();
+    }
+
+    private void PlaceComparison( RenderedDesignDocument document )
+    {
+        if ( document.Places is not { } places )
+            return;
+        if ( flow.ComparisonAlignment is { } alignment )
+        {
+            RegisterAlignmentAnchors( alignment, document, places );
+        }
+        if ( document.MarkedPlaces is not null )
+        {
+            AddComparisonGaps( document, places );
+        }
+    }
+
+    /// <summary>Places the gaps of the comparison that fall in this document at the blocks that show them.</summary>
+    private void AddComparisonGaps( RenderedDesignDocument document, IReadOnlyDictionary<IText, TextSegment> places )
+    {
+        if ( renderer.Compared.Gaps.IsEmpty )
             return;
         // The comparison reads notes after the text, so its order is not always the order of the document.
         SortedList<int, ( int Block, int TextOffset, int End )> texts = [];
@@ -131,7 +167,7 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
             var offset = 0;
             foreach ( var node in DocumentBlocks.TextNodes( document.Model.Blocks[ index ] ) )
             {
-                if ( node.Data.Length > 0 && positions.TryGetValue( node, out var start ) )
+                if ( node.Data.Length > 0 && ComparedText.StartOf( node, places ) is { } start )
                 {
                     texts[ start ] = ( index, offset, start + node.Data.Length );
                 }
@@ -141,7 +177,7 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
         }
 
         int[] starts = [ .. texts.Keys ];
-        foreach ( var gap in renderer.Gaps )
+        foreach ( var gap in renderer.Compared.Gaps )
         {
             var beside = gap.Follows ? gap.Position - 1 : gap.Position;
             var found = Array.BinarySearch( starts, beside );
@@ -152,20 +188,19 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
         }
     }
 
-    private static void RegisterAlignmentAnchors( DesignAlignment alignment, int startIndex, RenderedDesignDocument document, IReadOnlyList<Control> items,
-        IReadOnlyDictionary<IText, int> positions )
+    private static void RegisterAlignmentAnchors( DesignAlignment alignment, RenderedDesignDocument document, IReadOnlyDictionary<IText, TextSegment> places )
     {
-        for ( var index = 0; index < items.Count; index ++ )
+        for ( var index = 0; index < document.Items.Count; index ++ )
         {
-            if ( items[ index ].Tag is not DocumentLocation { BlockIndex: { } block } )
+            if ( document.Items[ index ].Tag is not DocumentLocation { BlockIndex: { } block } )
                 continue;
             var element = document.Model.Blocks[ block ];
             var text = DocumentBlocks.TextNodes( element ).Where( node => node.Data.Length > 0 ).ToArray();
-            if ( text.Length == 0 || !text.All( positions.ContainsKey ) )
+            if ( text.Length == 0 || text.Any( node => ComparedText.StartOf( node, places ) is null ) )
                 continue;
-            var start = positions[ text[ 0 ] ];
-            var last = text[ ^ 1 ];
-            alignment.Register( startIndex + index, document.Buffer, start, positions[ last ] + last.Data.Length - start, element.LocalName );
+            var start = places[ text[ 0 ] ].Start;
+            var last = places[ text[ ^ 1 ] ];
+            alignment.Register( document.FirstItem + index, document.Buffer.Path, start, last.Start + last.Length - start, element.LocalName );
         }
     }
 
@@ -224,14 +259,13 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
         }
     }
 
-    private Control Paragraph( RenderedDesignDocument document, int index,
-        IReadOnlyDictionary<IText, int>? positions, double zoom, IReadOnlyDictionary<string, string> formatting, DocumentLocation location, DecorateParagraph? decorate )
+    private Control Paragraph( RenderedDesignDocument document, int index, double zoom, IReadOnlyDictionary<string, string> formatting, DocumentLocation location, DecorateParagraph? decorate )
     {
         var element = document.Model.Blocks[ index ];
         var display = renderer.CreateBlock( formatting, element.LocalName, zoom );
         renderer.ApplyDirection( display, TextDirection.IsRightToLeft( element ), formatting );
-        renderer.Fill( display, element, positions );
+        renderer.Fill( display, element, document.MarkedPlaces );
         display.Tag = location;
-        return decorate?.Invoke( index, display, positions ) ?? display;
+        return decorate?.Invoke( index, display ) ?? display;
     }
 }

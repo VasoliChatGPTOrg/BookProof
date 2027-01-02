@@ -124,4 +124,30 @@ public sealed partial class DocumentNavigationSuite
         Assert.Equal( .5, target.Share!.Value, .05 );
         Assert.Equal( text.Length / 2, target.Location.TextOffset );
     }
+
+    // #739, "Update matches, counts and linked positions": whoever types stands after the last word. The other text went on to the next passage
+    // then, past the page that it does not have or past the passage that was just deleted.
+    [ Fact( DisplayName = "A caret after the last word of a passage stays in that passage" ) ]
+    public async Task LinkedEndOfPassage()
+    {
+        using var map = await LinkedTexts();
+        ( int Passage, int Original, int Revision )[] places = [ ( 6, 5, 5 ), ( 9, 8, 16 ), ( 12, 11, 20 ), ( 15, 14, 24 ) ];
+        foreach ( var ( passage, original, revision ) in places )
+        {
+            CheckEnd( passage, BookSide.Original, original, revision );
+            CheckEnd( passage, BookSide.Revision, revision, original );
+        }
+
+        return;
+
+        void CheckEnd( int passage, BookSide from, int block, int expected )
+        {
+            var end = NumberedPassage( passage ).Length;
+            var target = map.Map( new( from, "text.html", TextOffset: end )
+            {
+                BlockIndex = block
+            }, from == BookSide.Original ? BookSide.Revision : BookSide.Original );
+            Assert.Equal( ( passage, expected, end, false ), ( passage, target!.Location.BlockIndex!.Value, target.Location.TextOffset, target.Approximate ) );
+        }
+    }
 }

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	niĝ₂-ĝal₂-la nu-zu-a
 ReviewText.ComparisonCurrentHelp	gaba-sa₂-e ama-sar gen₆-na u₄-da ib₂-be₂.
 ReviewText.ComparisonDraftsPendingHelp	gaba-sa₂-e ama-sar gen₆-na ib₂-be₂; im-šu igi-kar₂-ra gub-ba-am₃, gaba la-ba-sa₂.
 ReviewText.ComparisonDraftsPendingSuffix	 · gen₆-na / im-šu gub-ba
+ReviewText.ComparisonIncludesDraftsHelp	gaba-sa₂-e im-šu igi-kar₂-ra nu-gen₆-na ša₃-ba i₃-gal₂.
 ReviewText.ComparisonStaleHelp	ama-sar gen₆-na ba-kur₂. u₄ ba-gibil-la-a gaba-sa₂ šu ib₂-gibil-e.
 ReviewText.ComparisonStaleSuffix	 · sumun-na
 ReviewText.InlineView	šag₄ mu-sar-ra
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	niĝ₂-zid-pad₃ PDF igi-du niĝ₂-kur�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	gaba-sa₂ gen₆-na · im-šu igi-kar₂-ra ki nu-pad₃-da
 ReviewText.CommittedChangeHeader	niĝ₂-kur₂ {0} · {1} · gen₆-na
+ReviewText.DraftedChangeHeader	niĝ₂-kur₂ {0} · {1} · im-šu
 ReviewText.AcceptKeepsTheRevision	sar-ra igi-kar₂-ra ib₂-uru₃-e, niĝ₂-kur₂ en₃-tar-ra-še₃ ib₂-ĝa₂-ĝa₂; da-na-me-še₃ gaba-ri nu-ub-ak-e.
 ReviewText.ApplyNext	gen₆-na-ab, eĝer-ra-še₃
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	sar-ra si-sa₂-a igi-kar₂-ra-a ib₂-sar-re, niĝ₂-kur₂ eĝer-ra ib₂-dab₅-be₂ (si-sa₂-a → igi-kar₂-ra); libir-ra u₄-na-me nu-ub-kur₂-re.

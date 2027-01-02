@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Aviññātaṃ upakaraṇaṃ
 ReviewText.ComparisonCurrentHelp	Saṃsandanaṃ vattamāne patiṭṭhāpite pabhave vaṇṇeti.
 ReviewText.ComparisonDraftsPendingHelp	Saṃsandanaṃ patiṭṭhāpite pabhave vaṇṇeti; sodhitassa pubbalekhā aniṭṭhitā, te na saṃsanditā.
 ReviewText.ComparisonDraftsPendingSuffix	 · patiṭṭhāpitaṃ / pubbalekhā aniṭṭhitā
+ReviewText.ComparisonIncludesDraftsHelp	Saṃsandanaṃ sodhitassa appatiṭṭhāpite pubbalekhepi saṅgaṇhāti.
 ReviewText.ComparisonStaleHelp	Patiṭṭhāpito pabhavo parivatto. Navīkaraṇe saṃsandanaṃ puna karīyati.
 ReviewText.ComparisonStaleSuffix	 · purāṇaṃ
 ReviewText.InlineView	Pantigataṃ
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Purimo PDF-nicchayo imassa vikārassa vā 
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Patiṭṭhāpitaṃ saṃsandanaṃ · sodhitassa pubbalekhānaṃ ṭhānaṃ na diṭṭhaṃ
 ReviewText.CommittedChangeHeader	Vikāro {0} · {1} · Patiṭṭhāpito
+ReviewText.DraftedChangeHeader	Vikāro {0} · {1} · Pubbalekho
 ReviewText.AcceptKeepsTheRevision	Sodhitassa pāṭhaṃ rakkhati, vikārañca upaparikkhitaṃ karoti; kiñci katthaci na paṭilikhīyati.
 ReviewText.ApplyNext	Yojetvā anantaraṃ
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Sodhitapāṭhaṃ sodhite likhati, anantarañca vikāraṃ uccināti (sodhanaṃ → sodhitaṃ); mūlaṃ na kadāci parivattati.

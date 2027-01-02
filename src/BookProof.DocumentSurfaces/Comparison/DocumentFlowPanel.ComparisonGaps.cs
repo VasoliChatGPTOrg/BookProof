@@ -27,6 +27,13 @@ public sealed partial class DocumentFlowPanel
         _backdrop.InvalidateVisual();
     }
 
+    /// <summary>Draws the gaps of another comparison, in which the selected one is found again.</summary>
+    public void ComparisonGapsChanged()
+    {
+        SelectedGap = SelectedGap is { } selected ? ComparisonGaps.FirstOrDefault( gap => gap.Gap.Change.Fingerprint == selected.Gap.Change.Fingerprint ) : null;
+        _backdrop.InvalidateVisual();
+    }
+
     /// <summary>The last block of the selected difference, which is the first one again when the difference is inside one.</summary>
     public Control? SelectedChangeEnd { get; private set; }
 

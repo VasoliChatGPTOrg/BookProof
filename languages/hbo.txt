@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	אוצר לא נודע
 ReviewText.ComparisonCurrentHelp	המערכה תגיד את המקורות אשר הוקמו עתה.
 ReviewText.ComparisonDraftsPendingHelp	המערכה תגיד את המקורות אשר הוקמו; גלמי המשנה מחכים ולא נערכו.
 ReviewText.ComparisonDraftsPendingSuffix	 · הוקם / גלמים מחכים
+ReviewText.ComparisonIncludesDraftsHelp	במערכה גם גלמי המשנה אשר עוד לא הוקמו.
 ReviewText.ComparisonStaleHelp	המקור אשר הוקם שנה. המערכה תחדש כאשר תחדש את המראה.
 ReviewText.ComparisonStaleSuffix	 · נושנת
 ReviewText.InlineView	בתוך השורה
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	הבחן הקודם מול PDF נושן ל
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	מערכת אשר הוקם · גלמי המשנה לא נמצאו מקומם
 ReviewText.CommittedChangeHeader	חליפה ⁨{0}⁩ · ⁨{1}⁩ · הוקמה
+ReviewText.DraftedChangeHeader	חליפה ⁨{0}⁩ · ⁨{1}⁩ · גלם
 ReviewText.AcceptKeepsTheRevision	דברי המשנה יעמדו והחליפה תחשב נפקדת; לא יעתק דבר הנה והנה.
 ReviewText.ApplyNext	הקם ולך הלאה
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	יכתוב את הדברים הישרים במשנה ויבחר את החליפה אשר אחריה (כתב ישר ← המשנה); הקדמוני לא יומר לעולם.

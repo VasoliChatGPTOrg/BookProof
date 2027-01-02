@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Onbekend boekbestand
 ReviewText.ComparisonCurrentHelp	De vergelijking beschrijft de huidige vastgelegde bronnen.
 ReviewText.ComparisonDraftsPendingHelp	De vergelijking beschrijft vastgelegde bronnen; er zijn openstaande revisieconcepten die niet zijn vergeleken.
 ReviewText.ComparisonDraftsPendingSuffix	 · vastgelegd / concepten openstaand
+ReviewText.ComparisonIncludesDraftsHelp	De vergelijking bevat ook de revisieconcepten die nog niet zijn vastgelegd.
 ReviewText.ComparisonStaleHelp	De vastgelegde bron is gewijzigd. De vergelijking wordt bij het vernieuwen bijgewerkt.
 ReviewText.ComparisonStaleSuffix	 · verouderd
 ReviewText.InlineView	Inline
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	De eerdere PDF-controle is verouderd voor 
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Vastgelegde vergelijking · revisieconcepten niet gelokaliseerd
 ReviewText.CommittedChangeHeader	Wijziging {0} · {1} · Vastgelegd
+ReviewText.DraftedChangeHeader	Wijziging {0} · {1} · Concept
 ReviewText.AcceptKeepsTheRevision	Behoudt de revisietekst en markeert de wijziging als beoordeeld; er wordt in geen van beide richtingen iets gekopieerd.
 ReviewText.ApplyNext	Toepassen en volgende
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Schrijft de gecorrigeerde tekst in de revisie en selecteert de volgende wijziging (correctie → Revisie); het Origineel verandert nooit.

@@ -32,6 +32,8 @@ public sealed partial class StudioWindow
 
         public Comparison? Comparison => Window.LiveComparison;
 
+        public bool ComparesDrafts => Window.DraftMonitor?.ComparesDrafts == true;
+
         public int PageCount => Window.PdfPages.Scan.PageCount;
 
         public bool Closed => Window._closed;

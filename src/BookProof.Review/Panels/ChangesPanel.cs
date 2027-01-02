@@ -316,15 +316,21 @@ public sealed class ChangesPanel : ToolPanel
     public static string KindLabel( ChangeKind kind ) => ChangeTypeText.Caption( kind );
 
     /// <summary><paramref name="draftSummary"/> is the host's summary of a live draft review, shown under the count.</summary>
-    public void ShowCurrency( int total, bool drafts, bool stale, string? draftSummary = null )
+    public void ShowCurrency( int total, DraftCoverage drafts, bool stale, string? draftSummary = null )
     {
-        var state = drafts ? ReviewText.ComparisonDraftsPendingSuffix : stale ? ReviewText.ComparisonStaleSuffix : "";
+        var state = drafts == DraftCoverage.Waiting ? ReviewText.ComparisonDraftsPendingSuffix : stale ? ReviewText.ComparisonStaleSuffix : "";
         _count.Text = ControlsText.Format( ReviewText.VisibleChangeCount, Results.ItemCount, total, state );
         if ( draftSummary is not null )
         {
             _count.Text += "\n" + draftSummary;
         }
-        var help = drafts ? ReviewText.ComparisonDraftsPendingHelp : stale ? ReviewText.ComparisonStaleHelp : ReviewText.ComparisonCurrentHelp;
+        var help = ( drafts, stale ) switch
+        {
+            ( DraftCoverage.Waiting, _ ) => ReviewText.ComparisonDraftsPendingHelp,
+            ( _, true ) => ReviewText.ComparisonStaleHelp,
+            ( DraftCoverage.Compared, _ ) => ReviewText.ComparisonIncludesDraftsHelp,
+            _ => ReviewText.ComparisonCurrentHelp
+        };
         Describe( _count, _count.Text, help );
         Overview.IsEnabled = !stale && Overview.Data.Entries.Length > 0;
     }

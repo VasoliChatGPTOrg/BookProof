@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	ያልታወቀ መርጃ
 ReviewText.ComparisonCurrentHelp	ንጽጽሩ የአሁኑን የተተገበሩ ምንጮች ይገልጻል።
 ReviewText.ComparisonDraftsPendingHelp	ንጽጽሩ የተተገበሩ ምንጮችን ይገልጻል፤ የክለሳ ረቂቆች ገና አልተተገበሩም፣ አልተነጻጸሩምም።
 ReviewText.ComparisonDraftsPendingSuffix	 · የተተገበረ / ረቂቆች በመጠባበቅ ላይ
+ReviewText.ComparisonIncludesDraftsHelp	ንጽጽሩ ገና ያልተተገበሩ የክለሳ ረቂቆችን ያካትታል።
 ReviewText.ComparisonStaleHelp	የተተገበረው ምንጭ ተለውጧል። ንጽጽሩ ሲታደስ ይዘምናል።
 ReviewText.ComparisonStaleSuffix	 · ጊዜው ያለፈበት
 ReviewText.InlineView	በመስመር ውስጥ
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	ለዚህ ለውጥ/ዐውድ ቀደም �
 ReviewText.ChangeSourceAnchor	{0}፦ {1}
 ReviewText.CommittedChangeDraftsExcluded	የተተገበረ ንጽጽር · የክለሳ ረቂቆች ቦታ አልተፈለገም
 ReviewText.CommittedChangeHeader	ለውጥ {0} · {1} · የተተገበረ
+ReviewText.DraftedChangeHeader	ለውጥ {0} · {1} · ረቂቅ
 ReviewText.AcceptKeepsTheRevision	የክለሳውን ጽሑፍ ይጠብቃል፤ ለውጡንም እንደተገመገመ ምልክት ያደርግበታል፤ በየትኛውም አቅጣጫ ምንም አይቀዳም።
 ReviewText.ApplyNext	ተግብርና ቀጥል
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	የታረመውን ጽሑፍ ወደ ክለሳው ይጽፋል፤ ቀጣዩንም ለውጥ ይመርጣል (እርማት → ክለሳ)፤ ኦሪጅናሉ በፍጹም አይለወጥም።

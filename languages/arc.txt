@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	נכס לא ידיע
 ReviewText.ComparisonCurrentHelp	שויתא למבועיא מהקמיא די כען.
 ReviewText.ComparisonDraftsPendingHelp	שויתא למבועיא מהקמיא; גלמי תקינא לא גמירין ולא השתויו.
 ReviewText.ComparisonDraftsPendingSuffix	 · מהקם / גלמין לא גמירין
+ReviewText.ComparisonIncludesDraftsHelp	בשויתא אית אף גלמי תקינא דלא אתהקמו.
 ReviewText.ComparisonStaleHelp	מבועא מהקמא השתני. שויתא תתחדת כדי תחדת.
 ReviewText.ComparisonStaleSuffix	 · עתיק מן זמנה
 ReviewText.InlineView	בשטתא
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	יצבת PDF די קדם עתיקת מן �
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	שויה מהקמה · אתרי גלמי תקינא לא ידיעין
 ReviewText.CommittedChangeHeader	שנוי ⁨{0}⁩ · ⁨{1}⁩ · מהקם
+ReviewText.DraftedChangeHeader	שנוי ⁨{0}⁩ · ⁨{1}⁩ · גלמא
 ReviewText.AcceptKeepsTheRevision	נטר כתב תקינא ורשם שנויא כמעין; לא איתי פרשגן לא לתנה ולא לתמה.
 ReviewText.ApplyNext	הקים ואזל להלא
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	כתב כתבא מתקנא בתקינא ובחר שנויא די בתר (תקונא ← תקינא); עתיקא לא ישתנא לעלם.

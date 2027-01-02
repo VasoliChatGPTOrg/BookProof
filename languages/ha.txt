@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Fayil ɗin littafi da ba a sani ba
 ReviewText.ComparisonCurrentHelp	Kwatantawar tana bayyana tabbatattun tushe na yanzu.
 ReviewText.ComparisonDraftsPendingHelp	Kwatantawar tana bayyana tabbatattun tushe; ana jiran daftarorin Gyararre, kuma ba a kwatanta su ba.
 ReviewText.ComparisonDraftsPendingSuffix	 · tabbatacce / ana jiran daftarori
+ReviewText.ComparisonIncludesDraftsHelp	Kwatantawar ta ƙunshi daftarorin Gyararre waɗanda ba a tabbatar da su ba tukuna.
 ReviewText.ComparisonStaleHelp	Tabbataccen tushe ya canza. Kwatantawar za ta sabunta idan aka sake lodawa.
 ReviewText.ComparisonStaleSuffix	 · ya tsufa
 ReviewText.InlineView	A cikin layi
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Tabbatarwar PDF ta baya ta tsufa ga wannan
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Tabbatacciyar kwatantawa · ba a gano wurin daftarorin Gyararre ba
 ReviewText.CommittedChangeHeader	Canji {0} · {1} · Tabbatacce
+ReviewText.DraftedChangeHeader	Canji {0} · {1} · Daftari
 ReviewText.AcceptKeepsTheRevision	Yana riƙe rubutun Gyararre kuma yana sa wa canjin alamar an yi bita; ba a kwafar komai zuwa ko wane gefe.
 ReviewText.ApplyNext	Aiwatar, na gaba
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Yana rubuta gyararren rubutu a Gyararre kuma yana zaɓar canji na gaba (gyaran kuskure → Gyararre); Asali ba ya taɓa canzawa.

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Subsidium ignotum
 ReviewText.ComparisonCurrentHelp	Collatio fontes confirmatos praesentes describit.
 ReviewText.ComparisonDraftsPendingHelp	Collatio fontes confirmatos describit; schedae recensionis pendent nec collatae sunt.
 ReviewText.ComparisonDraftsPendingSuffix	 · confirmata / schedae pendent
+ReviewText.ComparisonIncludesDraftsHelp	Collatio etiam schedas recensionis nondum confirmatas continet.
 ReviewText.ComparisonStaleHelp	Fons confirmatus mutatus est. Collatio, quum relegetur, renovabitur.
 ReviewText.ComparisonStaleSuffix	 · obsoleta
 ReviewText.InlineView	In linea
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Comprobatio prior ex PDF huic varianti vel
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Collatio confirmata · schedae recensionis non inventae
 ReviewText.CommittedChangeHeader	Varians {0} · {1} · Confirmata
+ReviewText.DraftedChangeHeader	Varians {0} · {1} · Scheda
 ReviewText.AcceptKeepsTheRevision	Textum recensionis retinet et variantem recognitam notat; nihil in alterutram partem exscribitur.
 ReviewText.ApplyNext	Applica et perge
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Textum emendatum in recensionem scribit et variantem sequentem seligit (emendatio → Recensio); Archetypum nunquam mutatur.

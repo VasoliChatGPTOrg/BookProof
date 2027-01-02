@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Materia incognita
 ReviewText.ComparisonCurrentHelp	Illa comparatione describet illas fontes confirmatas presentes.
 ReviewText.ComparisonDraftsPendingHelp	Illa comparatione describet illas fontes confirmatas; minutas de illa Revisione sunt pendentes et non fuerunt comparatas.
 ReviewText.ComparisonDraftsPendingSuffix	 · confirmata / minutas pendentes
+ReviewText.ComparisonIncludesDraftsHelp	Illa comparatione continet et illas minutas de illa Revisione qui ancora non sunt confirmatas.
 ReviewText.ComparisonStaleHelp	Illa fonte confirmata fuit mutata. Illa comparatione se renovare abet quando relegis.
 ReviewText.ComparisonStaleSuffix	 · vecla
 ReviewText.InlineView	In linea
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Illa proba precedente con illu PDF est vec
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Comparatione confirmata · minutas de Revisione non tropatas
 ReviewText.CommittedChangeHeader	Mutatione {0} · {1} · Confirmatu
+ReviewText.DraftedChangeHeader	Mutatione {0} · {1} · Minuta
 ReviewText.AcceptKeepsTheRevision	Conservat illu testu de illa Revisione et segnat illa mutatione como revisa; nulla re se copiat in nullu latu.
 ReviewText.ApplyNext	Applicare et sequente
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Iscribet illu testu correctu in illa Revisione et seliget illa mutatione sequente (correctione → Revisione); illu Originale numquam se mutat.

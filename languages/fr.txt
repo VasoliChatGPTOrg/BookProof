@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Ressource inconnue
 ReviewText.ComparisonCurrentHelp	La comparaison décrit les sources appliquées actuelles.
 ReviewText.ComparisonDraftsPendingHelp	La comparaison décrit les sources appliquées ; des brouillons de la Révision sont en attente et n’ont pas été comparés.
 ReviewText.ComparisonDraftsPendingSuffix	 · appliqué / brouillons en attente
+ReviewText.ComparisonIncludesDraftsHelp	La comparaison comprend les brouillons de la Révision qui ne sont pas encore appliqués.
 ReviewText.ComparisonStaleHelp	La source appliquée a changé. La comparaison sera mise à jour à l’actualisation.
 ReviewText.ComparisonStaleSuffix	 · périmé
 ReviewText.InlineView	En ligne
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	La vérification PDF précédente est pér
 ReviewText.ChangeSourceAnchor	{0} : {1}
 ReviewText.CommittedChangeDraftsExcluded	Comparaison du contenu appliqué · brouillons de la Révision non localisés
 ReviewText.CommittedChangeHeader	Modification {0} · {1} · Contenu appliqué
+ReviewText.DraftedChangeHeader	Modification {0} · {1} · Brouillon
 ReviewText.AcceptKeepsTheRevision	Conserve le texte de la Révision et marque la modification comme examinée ; rien n’est copié dans un sens ni dans l’autre.
 ReviewText.ApplyNext	Appliquer et suivant
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Écrit le texte corrigé dans la Révision et sélectionne la modification suivante (correction → Révision) ; l’Original ne change jamais.

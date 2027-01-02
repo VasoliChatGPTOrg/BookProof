@@ -9,6 +9,10 @@ public interface IChangeNavigationHost
     EditingSession Session { get; }
     TextChange? Focus { get; }
     Comparison? Comparison { get; }
+
+    /// <summary>Whether the comparison has every draft of the revision in it.</summary>
+    bool ComparesDrafts { get; }
+
     SyncPanes ActiveSyncPane { get; }
     SyncPanes Visible { get; }
     Control Editor { get; }
@@ -40,12 +44,15 @@ public interface IChangeNavigationHost
     void Fail( Exception exception );
 }
 
-/// <summary>Follows a committed difference in the visible editor panes and keeps the original typing focus.</summary>
+/// <summary>Follows a difference in the visible editor panes and keeps the original typing focus.</summary>
 public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews views, SuppressionScope applying, SuppressionScope restoring ) : IDisposable
 {
     // Session: reset by Cancel.
     private readonly LatestOperation _changeWork = new();
+    // Session: kept, a run marks nothing in another session.
+    private readonly LatestOperation _markWork = new();
     private CancellationTokenSource? _changeGlides;
+    private EditingSession? _marked;
 
     public Task Completion { get; private set; } = Task.CompletedTask;
 
@@ -55,6 +62,7 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
     {
         Cancel();
         _changeWork.Dispose();
+        _markWork.Dispose();
     }
 
     public void Cancel()
@@ -103,11 +111,7 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
             {
                 using ( restoring.Enter() )
                 {
-                    foreach ( var flow in host.Editor.GetVisualDescendants().OfType<DocumentFlowPanel>() )
-                    {
-                        flow.SelectChange( null, null, null );
-                    }
-
+                    ClearMarks();
                     foreach ( var side in Enum.GetValues<BookSide>().Where( side => targets.HasFlag( host.PaneFor( side ) ) ) )
                     {
                         var focusCode = leader == host.PaneFor( side ) && codeFocused?.Side == side;
@@ -119,10 +123,8 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
                     }
 
                     // A pane that keeps its own position still shows which of its words the difference is about (#737).
-                    foreach ( var side in Enum.GetValues<BookSide>().Where( side => visible.HasFlag( host.PaneFor( side ) ) && !DraftsRetained( side ) ) )
-                    {
-                        MarkChange( comparison, change, map, side );
-                    }
+                    MarkChange( comparison, change, map, visible );
+                    _marked = session;
                     host.UpdateLayout();
                 }
             }
@@ -170,11 +172,59 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
         return range.Truncated ? ControlsText.Format( DocumentSurfacesText.ChangeNavigationTruncated, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision ) : null;
     }
 
-    private bool DraftsRetained( BookSide side ) => side == BookSide.Revision && host.Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified );
+    /// <summary>Marks the selected difference again in pages that were built or compared anew (#739). No pane moves.</summary>
+    public void MarkSelected()
+    {
+        if ( ReferenceEquals( _marked, host.Session ) )
+        {
+            _ = MarkSelectedAsync( host.Session );
+        }
+    }
+
+    private Task MarkSelectedAsync( EditingSession session ) => _markWork.RunAsync( async work =>
+    {
+        try
+        {
+            var map = await host.MapAsync( work.Token );
+            // A navigation that runs marks its own difference.
+            if ( !work.IsCurrent || IsRunning || !ReferenceEquals( session, host.Session ) )
+                return;
+            ClearMarks();
+            if ( host.Focus is { } change && host.Comparison is { } comparison && comparison.Changes.Contains( change ) )
+            {
+                MarkChange( comparison, change, map, host.Visible );
+            }
+        }
+        catch ( Exception error ) when ( error is not OperationCanceledException )
+        {
+            if ( work.IsCurrent )
+            {
+                host.Fail( error );
+            }
+        }
+    } );
+
+    private void ClearMarks()
+    {
+        foreach ( var flow in host.Editor.GetVisualDescendants().OfType<DocumentFlowPanel>() )
+        {
+            flow.SelectChange( null, null, null );
+        }
+    }
+
+    private bool DraftsRetained( BookSide side ) => side == BookSide.Revision && !host.ComparesDrafts && host.Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified );
 
     private static NavigationRange? RangeOf( Comparison comparison, TextChange change, NavigationMap map, BookSide side ) => side == BookSide.Original
         ? map.RangeAt( comparison.Before, side, change.BeforeStart, change.BeforeLength )
         : map.RangeAt( comparison.After, side, change.AfterStart, change.AfterLength );
+
+    private void MarkChange( Comparison comparison, TextChange change, NavigationMap map, SyncPanes visible )
+    {
+        foreach ( var side in Enum.GetValues<BookSide>().Where( side => visible.HasFlag( host.PaneFor( side ) ) && !DraftsRetained( side ) ) )
+        {
+            MarkChange( comparison, change, map, side );
+        }
+    }
 
     /// <summary>Marks every passage of the difference in a shown text, or the gap it leaves there. The pane does not move.</summary>
     private void MarkChange( Comparison comparison, TextChange change, NavigationMap map, BookSide side )

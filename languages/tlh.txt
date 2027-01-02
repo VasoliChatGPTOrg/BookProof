@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	jo Sovbe'lu'bogh
 ReviewText.ComparisonCurrentHelp	DaH Hal lo'lu'pu'bogh nuDlu'pu'.
 ReviewText.ComparisonDraftsPendingHelp	Hal lo'lu'pu'bogh nuDlu'pu'; loStaH paq chu' ghItlhHommey 'ej wej nuDlu'.
 ReviewText.ComparisonDraftsPendingSuffix	 · lo'lu'pu' / loStaH ghItlhHommey
+ReviewText.ComparisonIncludesDraftsHelp	paq chu' ghItlhHommey wej lo'lu'pu'bogh nuDlu'pu' je.
 ReviewText.ComparisonStaleHelp	Hal lo'lu'pu'bogh choHlu'pu'. Daleghqa'DI', cha' paq nuDqa' BookProof.
 ReviewText.ComparisonStaleSuffix	 · ngo'
 ReviewText.InlineView	tlheghDaq
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	ngo' choHvam PDF 'olmeH QIn. tenwal mIllog
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Hal lo'lu'pu'bogh nuDlu'pu' · paq chu' ghItlhHommey luSamlu'be'pu'
 ReviewText.CommittedChangeHeader	choH {0} · {1} · lo'lu'pu'
+ReviewText.DraftedChangeHeader	choH {0} · {1} · ghItlhHom
 ReviewText.AcceptKeepsTheRevision	paq chu' mu'mey pol 'ej nuDlu'pu'bogh choH 'oH 'e' qon; velqa' tlhaplu'be'.
 ReviewText.ApplyNext	yIlo' & veb
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	paq chu'Daq mu'mey lulughmoHlu'pu'bogh ghItlh 'ej choH veb wIv (lughmoHghach → paq chu'); not mung paq choHlu'.

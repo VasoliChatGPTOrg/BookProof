@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	مورد مش معروف
 ReviewText.ComparisonCurrentHelp	المقارنة بتوصف المصادر المعتمدة الحالية.
 ReviewText.ComparisonDraftsPendingHelp	المقارنة بتوصف المصادر المعتمدة؛ مسودات النسخة المتعدلة مستنية ولسه ما اتقارنتش.
 ReviewText.ComparisonDraftsPendingSuffix	 · معتمد / مسودات مستنية
+ReviewText.ComparisonIncludesDraftsHelp	المقارنة فيها مسودات النسخة المتعدلة اللي لسه ما اتطبقتش.
 ReviewText.ComparisonStaleHelp	المصدر المعتمد اتغير. المقارنة هتتحدث لما تجدّد.
 ReviewText.ComparisonStaleSuffix	 · قديم
 ReviewText.InlineView	في السطر
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	التأكيد القديم على الـ 
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	مقارنة المعتمد · أماكن مسودات النسخة المتعدلة مش متحددة
 ReviewText.CommittedChangeHeader	تغيير ⁨{0}⁩ · ⁨{1}⁩ · معتمد
+ReviewText.DraftedChangeHeader	تغيير ⁨{0}⁩ · ⁨{1}⁩ · مسودة
 ReviewText.AcceptKeepsTheRevision	بيسيب نص النسخة المتعدلة وبيعلّم على التغيير إنه اتراجع عليه؛ مفيش حاجة بتتنسخ في أي اتجاه.
 ReviewText.ApplyNext	طبّق وروح للي بعده
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	بيكتب النص المتصحح في النسخة المتعدلة وبيحدد التغيير اللي بعده (التصحيح ← النسخة المتعدلة)؛ الأصل عمره ما بيتغير.

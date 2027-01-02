@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	अज्ञात संसाधन
 ReviewText.ComparisonCurrentHelp	तुलना वर्तमान लागू स्रोतों को दिखाती है।
 ReviewText.ComparisonDraftsPendingHelp	तुलना लागू स्रोतों को दिखाती है; संशोधित पाठ के ड्राफ़्ट लंबित हैं और उनकी तुलना नहीं हुई है।
 ReviewText.ComparisonDraftsPendingSuffix	 · लागू / ड्राफ़्ट लंबित
+ReviewText.ComparisonIncludesDraftsHelp	तुलना में संशोधित पाठ के वे ड्राफ़्ट भी शामिल हैं जो अभी लागू नहीं हुए हैं।
 ReviewText.ComparisonStaleHelp	लागू स्रोत बदल गया है। रीफ़्रेश करने पर तुलना अपडेट होगी।
 ReviewText.ComparisonStaleSuffix	 · पुरानी
 ReviewText.InlineView	इनलाइन
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	इस परिवर्तन/संद�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	लागू पाठ की तुलना · संशोधित पाठ के ड्राफ़्ट का स्थान नहीं दिखाया गया
 ReviewText.CommittedChangeHeader	परिवर्तन {0} · {1} · लागू
+ReviewText.DraftedChangeHeader	परिवर्तन {0} · {1} · ड्राफ़्ट
 ReviewText.AcceptKeepsTheRevision	संशोधित पाठ को बनाए रखता है और परिवर्तन को समीक्षित चिह्नित करता है; किसी भी दिशा में कुछ कॉपी नहीं होता।
 ReviewText.ApplyNext	लागू करें और अगला
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	सुधारा गया पाठ संशोधित पाठ में लिखता है और अगला परिवर्तन चुनता है (सुधार → संशोधित); मूल पाठ कभी नहीं बदलता।

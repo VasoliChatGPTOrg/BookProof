@@ -7,7 +7,7 @@ public sealed class DesignAlignment( Action geometryChanged )
 {
     private const double LayoutTolerance = .5;
     private const double MarginMarkInset = 6;
-    private readonly Dictionary<( string Path, int Start, int Length, string Kind ), Anchor> _anchors = [];
+    private readonly Dictionary<( string Path, int Start, int Length, string Kind ), int> _anchors = [];
     private readonly List<double> _tops = [];
     private readonly List<int> _sheets = [];
     private Dictionary<int, double> _spaces = [];
@@ -16,14 +16,14 @@ public sealed class DesignAlignment( Action geometryChanged )
     /// <summary>Whether the pane has the same rows as its counterpart, with empty ones beside text that only one of them has.</summary>
     public bool Level { get; private set; }
 
-    private sealed record Anchor( int Index, SourceBuffer Buffer, int Revision );
+    /// <summary>Takes a flow item as the place of a compared block. It keeps its row while the reader types, until the next comparison (#739).</summary>
+    public void Register( int index, string path, int start, int length, string kind ) => _anchors.TryAdd( ( path, start, length, kind ), index );
 
-    public void Register( int index, SourceBuffer buffer, int start, int length, string kind ) =>
-        _anchors.TryAdd( ( buffer.Path, start, length, kind ), new( index, buffer, buffer.Revision ) );
+    /// <summary>Drops the places of the compared blocks, which another comparison states anew. The rows stay until its matches are known.</summary>
+    public void Forget() => _anchors.Clear();
 
     private int? IndexOf( ReadingBlock block ) =>
-        _anchors.TryGetValue( ( block.Document, block.Start, block.Length, block.Kind ), out var anchor ) &&
-        anchor.Buffer.Revision == anchor.Revision && anchor.Index < _tops.Count ? anchor.Index : null;
+        _anchors.TryGetValue( ( block.Document, block.Start, block.Length, block.Kind ), out var index ) && index < _tops.Count ? index : null;
 
     public void BeginMeasure() => _sheets.Clear();
 

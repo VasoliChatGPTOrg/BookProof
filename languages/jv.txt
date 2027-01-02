@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Sumber daya ora dingerteni
 ReviewText.ComparisonCurrentHelp	Bandhingan iki nggambarake sumber sing wis ditetepake saiki.
 ReviewText.ComparisonDraftsPendingHelp	Bandhingan iki nggambarake sumber sing wis ditetepake; ana draf revisi sing ngenteni lan durung dibandhingake.
 ReviewText.ComparisonDraftsPendingSuffix	 · ditetepake / draf ngenteni
+ReviewText.ComparisonIncludesDraftsHelp	Bandhingan iki kalebu draf revisi sing durung ditetepake.
 ReviewText.ComparisonStaleHelp	Sumber sing ditetepake wis owah. Bandhingan bakal dianyari nalika disegerake.
 ReviewText.ComparisonStaleSuffix	 · kadaluwarsa
 ReviewText.InlineView	Inline
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Verifikasi PDF sadurunge wis kadaluwarsa k
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Bandhingan sing wis ditetepake · draf revisi ora digoleki panggonane
 ReviewText.CommittedChangeHeader	Owahan {0} · {1} · Ditetepake
+ReviewText.DraftedChangeHeader	Owahan {0} · {1} · Draf
 ReviewText.AcceptKeepsTheRevision	Njaga teks revisi lan nandhani owahan wis ditinjau; ora ana sing disalin menyang arah endi wae.
 ReviewText.ApplyNext	Trapake & lanjut
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Nulis teks sing dikoreksi menyang revisi lan milih owahan sabanjure (koreksi → Revisi); Asli ora tau owah.

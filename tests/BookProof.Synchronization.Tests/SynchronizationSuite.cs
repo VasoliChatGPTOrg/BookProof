@@ -81,6 +81,39 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         Assert.Null( maps.Build );
     }
 
+    // #739, "recompute alignment during edits", next to the independent files of #523: a comparison that finishes while the reader types repeats
+    // the alignment of the panes, but it takes no pane from a file that the reader opened after the panes were aligned.
+    [ Fact( DisplayName = "A new comparison aligns the panes again only while they show the files that were aligned" ) ]
+    public async Task ComparisonRepeatsOnlyCurrentAlignment()
+    {
+        const string first = "first.xhtml", second = "second.xhtml";
+        FollowerView follower = new();
+        WaitingView view = new() { Followers = follower };
+        follower.Session = view.Session;
+        follower.Book.SetResult();
+        foreach ( var side in new[] { BookSide.Original, BookSide.Revision } )
+        {
+            view.Session.SetBook( side, await ChapterBook( ( first, "<p id='opening'>The opening passage of the book.</p>" ), ( second, "<p>Another passage.</p>" ) ) );
+            view.Session.Workspace.ActiveResources[ side ] = first;
+        }
+        view.Session.Workspace.ViewFor( BookSide.Revision, first ).Position = new( BookSide.Revision, first, "opening" );
+        using var maps = view.CreateMaps();
+        using var coordinator = new SyncCoordinator( view, maps );
+        coordinator.Renew();
+        Assert.True( coordinator.Completion.IsCompleted, "A comparison aligned panes that no move had aligned" );
+
+        await coordinator.Start( true );
+        Assert.Equal( first, follower.BookPosition?.Path );
+        coordinator.Renew();
+        Assert.False( coordinator.Completion.IsCompleted, "A comparison did not repeat the alignment" );
+        coordinator.Cancel();
+        await coordinator.Completion;
+
+        view.Session.Workspace.ActiveResources[ BookSide.Original ] = second;
+        coordinator.Renew();
+        Assert.True( coordinator.Completion.IsCompleted, "A comparison took a pane from the file that the reader opened" );
+    }
+
     // #656 and #523. The live Studio used to schedule these motions. Keep both in flight and
     // report success only after the slower view settles, even if the PDF finished first.
     [ Fact( DisplayName = "The plan waits for both followers and never renders an unchanged PDF page" ) ]
@@ -385,6 +418,7 @@ public sealed class SynchronizationSuite : BookFixtureSuite
         // #656. The fake host reports every failure using the non-null exception message.
         public string Failure( Exception exception ) => exception.Message;
 
-        public ISyncFollowers Followers => throw new InvalidOperationException();
+        // A test that lets an alignment reach the panes supplies them.
+        public ISyncFollowers Followers { get => field ?? throw new InvalidOperationException(); init; }
     }
 }

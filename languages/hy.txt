@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Անհայտ ռեսուրս
 ReviewText.ComparisonCurrentHelp	Համեմատությունը նկարագրում է կիրառված ընթացիկ սկզբնական կոդերը։
 ReviewText.ComparisonDraftsPendingHelp	Համեմատությունը նկարագրում է կիրառված սկզբնական կոդերը։ Խմբագրության սպասվող սևագրերը չեն համեմատվել։
 ReviewText.ComparisonDraftsPendingSuffix	 · կիրառված / կան սպասվող սևագրեր
+ReviewText.ComparisonIncludesDraftsHelp	Համեմատությունը ներառում է խմբագրության դեռ չկիրառված սևագրերը։
 ReviewText.ComparisonStaleHelp	Կիրառված սկզբնական կոդը փոխվել է։ Համեմատությունը կթարմացվի հաջորդ թարմացման ժամանակ։
 ReviewText.ComparisonStaleSuffix	 · հնացած
 ReviewText.InlineView	Տողի մեջ
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Ըստ PDF-ի նախորդ ստուգու�
 ReviewText.ChangeSourceAnchor	{0}՝ {1}
 ReviewText.CommittedChangeDraftsExcluded	Կիրառված համեմատություն · խմբագրության սևագրերը տեղորոշված չեն
 ReviewText.CommittedChangeHeader	Փոփոխություն {0} · {1} · Կիրառված
+ReviewText.DraftedChangeHeader	Փոփոխություն {0} · {1} · Սևագիր
 ReviewText.AcceptKeepsTheRevision	Պահպանում է խմբագրության տեքստը և փոփոխությունը նշում որպես վերանայված։ Ոչ մի ուղղությամբ ոչինչ չի պատճենվում։
 ReviewText.ApplyNext	Կիրառել և անցնել
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Ուղղված տեքստը գրում է խմբագրության մեջ և ընտրում հաջորդ փոփոխությունը (ուղղում → Խմբագրություն)։ Բնօրինակը երբեք չի փոխվում։

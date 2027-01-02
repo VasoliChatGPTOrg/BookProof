@@ -114,7 +114,7 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
     {
         await WithQueue( ( _, _, queue ) =>
         {
-            var evidence = ChangeEvidenceText.Describe( queue.Focus!, queue.Comparison!, true, null, true, "navigation" );
+            var evidence = ChangeEvidenceText.Describe( queue.Focus!, queue.Comparison!, DraftCoverage.Waiting, null, true, "navigation" );
             Assert.Contains( ReviewText.CommittedChangeDraftsExcluded, evidence, StringComparison.Ordinal );
             Assert.Contains( ReviewText.ChangePdfVerificationStale, evidence, StringComparison.Ordinal );
             Assert.EndsWith( "navigation", evidence, StringComparison.Ordinal );

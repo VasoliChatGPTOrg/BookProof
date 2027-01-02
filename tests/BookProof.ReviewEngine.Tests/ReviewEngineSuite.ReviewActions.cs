@@ -39,6 +39,35 @@ public sealed partial class ReviewEngineSuite
         Assert.False( session.CanUndo, "A review-only decision created a content transaction" );
     }
 
+    // #739: the change list compares the valid text of the drafts after a typing pause. Without the drafts, Accept refused such a change as stale.
+    [ Fact( DisplayName = "Accept records a change that only a valid draft has and keeps it until the draft is gone" ) ]
+    public async Task AcceptDraftedRevision()
+    {
+        var ( session, committed ) = await ReviewFixture();
+        using var analysis = new ReviewAnalysis( _ => [] );
+        await analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: TestContext.Current.CancellationToken );
+        var buffer = session.Open( BookSide.Revision, "chapter.xhtml" );
+        session.UpdateDraft( buffer, buffer.Draft.Replace( "revised", "drafted", StringComparison.Ordinal ) );
+        var drafts = await analysis.PreviewDraftsAsync( session, TestContext.Current.CancellationToken );
+        Assert.Same( analysis.Comparison, drafts!.Committed );
+        var change = Assert.Single( drafts.Comparison!.Changes );
+
+        var result = await session.ReviewChangeAsync( drafts.Comparison, change, ChangeReviewAction.AcceptRevision, ct: TestContext.Current.CancellationToken );
+        Assert.True( result is { ContentChanged: false, DecisionChanged: true } && buffer is { Modified: true } && !session.CanUndo );
+        Assert.False( analysis.ReconcileReviewDecisions( session ), "The decision about the draft was dropped while the draft waits" );
+        Assert.Contains( change.Fingerprint, session.Project.Reviewed );
+
+        // The change of the committed books is no longer there once a draft replaced its words.
+        var stale = await Assert.ThrowsAnyAsync<InvalidOperationException>( () =>
+            session.ReviewChangeAsync( committed, committed.Changes.Single(), ChangeReviewAction.AcceptRevision, ct: TestContext.Current.CancellationToken ) );
+        Assert.Equal( ReviewEngineErrors.ThisChangeIsStaleCompareAgain, stale.Message );
+
+        session.UpdateDraft( buffer, buffer.Draft.Replace( "drafted", "revised", StringComparison.Ordinal ) );
+        Assert.False( buffer.Modified );
+        Assert.True( analysis.ReconcileReviewDecisions( session ) );
+        Assert.DoesNotContain( change.Fingerprint, session.Project.Reviewed );
+    }
+
     [ Fact( DisplayName = "Restore Original takes the validated baseline hunk ignores correction text and undoes atomically" ) ]
     public async Task RestoreOriginal()
     {

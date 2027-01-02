@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Subsidium ignotum
 ReviewText.ComparisonCurrentHelp	Collatio fontes ratos præsentes describit.
 ReviewText.ComparisonDraftsPendingHelp	Collatio fontes ratos describit; schemata Recognitionis pendent et collata non sunt.
 ReviewText.ComparisonDraftsPendingSuffix	 · ratum / schemata pendentia
+ReviewText.ComparisonIncludesDraftsHelp	Collatio etiam schemata Recognitionis nondum rata continet.
 ReviewText.ComparisonStaleHelp	Fons ratus mutatus est. Collatio renovabitur cum refeceris.
 ReviewText.ComparisonStaleSuffix	 · obsoleta
 ReviewText.InlineView	In textu
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Comprobatio PDF prior pro hac mutatione ve
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Collatio rata · schemata Recognitionis non quæsita
 ReviewText.CommittedChangeHeader	Mutatio {0} · {1} · Rata
+ReviewText.DraftedChangeHeader	Mutatio {0} · {1} · Schema
 ReviewText.AcceptKeepsTheRevision	Textum Recognitionis servat et mutationem ut examinatam notat; nihil in alterutram partem exscribitur.
 ReviewText.ApplyNext	Applica et perge
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Textum correctum in Recognitionem scribit et mutationem sequentem seligit (correctio → Recognitio); Originale numquam mutatur.

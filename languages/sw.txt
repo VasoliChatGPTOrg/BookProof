@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Rasilimali isiyojulikana
 ReviewText.ComparisonCurrentHelp	Ulinganisho unaeleza vyanzo vya sasa vilivyotekelezwa.
 ReviewText.ComparisonDraftsPendingHelp	Ulinganisho unaeleza vyanzo vilivyotekelezwa; rasimu za Marekebisho zinasubiri na hazijalinganishwa.
 ReviewText.ComparisonDraftsPendingSuffix	 · uliotekelezwa / rasimu zinasubiri
+ReviewText.ComparisonIncludesDraftsHelp	Ulinganisho unajumuisha rasimu za Marekebisho ambazo bado hazijatekelezwa.
 ReviewText.ComparisonStaleHelp	Chanzo kilichotekelezwa kimebadilika. Ulinganisho utasasishwa utakapoonyeshwa upya.
 ReviewText.ComparisonStaleSuffix	 · umepitwa na wakati
 ReviewText.InlineView	Ndani ya mstari
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Uthibitisho wa awali wa PDF umepitwa na wa
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Ulinganisho uliotekelezwa · rasimu za Marekebisho hazijatafutiwa mahali
 ReviewText.CommittedChangeHeader	Badiliko {0} · {1} · Limetekelezwa
+ReviewText.DraftedChangeHeader	Badiliko {0} · {1} · Rasimu
 ReviewText.AcceptKeepsTheRevision	Hubakisha maandishi ya Marekebisho na kutia badiliko alama kuwa limekaguliwa; hakuna kinachonakiliwa upande wowote.
 ReviewText.ApplyNext	Tekeleza, endelea
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Huandika maandishi yaliyosahihishwa katika Marekebisho na kuchagua badiliko linalofuata (sahihisho → Marekebisho); Asilia haibadiliki kamwe.

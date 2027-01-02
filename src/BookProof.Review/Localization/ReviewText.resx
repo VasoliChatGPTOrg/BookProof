@@ -209,6 +209,9 @@ Revision: {5}</value>
   <data name="ComparisonDraftsPendingSuffix" xml:space="preserve">
     <value> · committed / drafts pending</value>
   </data>
+  <data name="ComparisonIncludesDraftsHelp" xml:space="preserve">
+    <value>Comparison includes the revision drafts that are not applied yet.</value>
+  </data>
   <data name="ComparisonStaleHelp" xml:space="preserve">
     <value>The committed source changed. Comparison will update on refresh.</value>
   </data>
@@ -502,6 +505,9 @@ Revision: {5}</value>
   </data>
   <data name="CommittedChangeHeader" xml:space="preserve">
     <value>Change {0} · {1} · Committed</value>
+  </data>
+  <data name="DraftedChangeHeader" xml:space="preserve">
+    <value>Change {0} · {1} · Draft</value>
   </data>
   <data name="AcceptKeepsTheRevision" xml:space="preserve">
     <value>Keeps the revision text and marks the change reviewed; nothing is copied in either direction.</value>

@@ -3,7 +3,11 @@ using static Vipl.BookProof.Validation.InspectionRow;
 
 namespace Vipl.BookProof.ReviewEngine;
 
-public sealed record DraftReview( long Version, Comparison? Comparison, ValidationCheck Validation );
+public sealed record DraftReview( long Version, Comparison? Comparison, ValidationCheck Validation )
+{
+    /// <summary>The comparison of the committed books that the drafts were added to. Another one there makes this review outdated.</summary>
+    public Comparison? Committed { get; init; }
+}
 
 /// <summary>
 /// Compares and validates the current drafts on one worker at a time. It owns that worker's semaphore and is disposed by
@@ -34,9 +38,13 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     /// <summary>The committed comparison available to read-only consumers of this session.</summary>
     public Comparison? CurrentComparison( EditingSession session ) => IsComparisonCurrent( session.Project ) ? Comparison : null;
 
-    /// <summary>Reconciles imported or externally changed review state only against a current committed comparison.</summary>
+    /// <summary>
+    /// Reconciles imported or externally changed review state only against a current committed comparison. While drafts wait, decisions about
+    /// differences that only the drafts have stay (#739); the change that applies or discards the drafts is followed by another reconciliation.
+    /// </summary>
     public bool ReconcileReviewDecisions( EditingSession session ) => Comparison is not null && session.Project.Options == _options &&
-        _original is not null && _revision is not null && session.RetainReviewed( Comparison, _original, _revision );
+        _original is not null && _revision is not null && !session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } ) &&
+        session.RetainReviewed( Comparison, _original, _revision );
 
     public bool IsContentCurrent( ReviewProject project ) => _original?.MatchesCurrent( project.Before ) == true && _revision?.MatchesCurrent( project.After ) == true;
 
@@ -130,7 +138,10 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             !original.MatchesCurrent( project.Before ) || !revision.MatchesCurrent( project.After ) ||
             project.Options != input.Options || project.Profile.ToJson() != input.Profile )
             return null;
-        return new( version, output.Comparison, output.Validation );
+        return new( version, output.Comparison, output.Validation )
+        {
+            Committed = input.PriorComparison
+        };
     }
 
     public async Task<bool> PrepareAsync( ReviewProject project, long version, bool forceValidation = false, CancellationToken ct = default )

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Resource wey we no know
 ReviewText.ComparisonCurrentHelp	Di comparison dey show di source dem wey don apply now.
 ReviewText.ComparisonDraftsPendingHelp	Di comparison dey show source dem wey don apply; Revision draft dem dey wait and we neva compare dem.
 ReviewText.ComparisonDraftsPendingSuffix	 · don apply / draft dem dey wait
+ReviewText.ComparisonIncludesDraftsHelp	Di comparison get di Revision draft dem wey we neva apply.
 ReviewText.ComparisonStaleHelp	Di source wey don apply don change. Di comparison go update wen you refresh am.
 ReviewText.ComparisonStaleSuffix	 · don old
 ReviewText.InlineView	Inside di text
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Di PDF check wey dem do bifor don old for 
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Comparison wey don apply · we no locate Revision draft dem
 ReviewText.CommittedChangeHeader	Change {0} · {1} · Don apply
+ReviewText.DraftedChangeHeader	Change {0} · {1} · Draft
 ReviewText.AcceptKeepsTheRevision	E dey keep di Revision text and mark di change say e don get review; e no dey copy anything go any side.
 ReviewText.ApplyNext	Apply am, go next
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	E dey write di correct text enter di Revision and select di next change (correction → Revision); di Original no dey ever change.

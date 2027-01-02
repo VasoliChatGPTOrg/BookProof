@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	未知资源
 ReviewText.ComparisonCurrentHelp	比较反映当前已提交的源代码。
 ReviewText.ComparisonDraftsPendingHelp	比较反映已提交的源代码；修订版草稿待处理，尚未参与比较。
 ReviewText.ComparisonDraftsPendingSuffix	 · 已提交 / 有待处理的草稿
+ReviewText.ComparisonIncludesDraftsHelp	比较包括修订版中尚未提交的草稿。
 ReviewText.ComparisonStaleHelp	已提交的源代码已更改。刷新时将更新比较。
 ReviewText.ComparisonStaleSuffix	 · 已过期
 ReviewText.InlineView	行内
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	对于此更改/上下文，先前的 PDF 
 ReviewText.ChangeSourceAnchor	{0}：{1}
 ReviewText.CommittedChangeDraftsExcluded	已提交的比较 · 未定位修订版草稿
 ReviewText.CommittedChangeHeader	更改 {0} · {1} · 已提交
+ReviewText.DraftedChangeHeader	更改 {0} · {1} · 草稿
 ReviewText.AcceptKeepsTheRevision	保留修订版文本并将更改标为已审阅；不向任何一方复制内容。
 ReviewText.ApplyNext	应用并转到下一处
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	将更正后的文本写入修订版并选择下一处更改（更正 → 修订版）；原版始终不变。

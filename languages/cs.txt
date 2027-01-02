@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Neznámý prostředek
 ReviewText.ComparisonCurrentHelp	Porovnání popisuje aktuální použité zdroje.
 ReviewText.ComparisonDraftsPendingHelp	Porovnání popisuje použité zdroje; revize má nepoužité koncepty, které se neporovnávaly.
 ReviewText.ComparisonDraftsPendingSuffix	 · použitý obsah / nepoužité koncepty
+ReviewText.ComparisonIncludesDraftsHelp	Porovnání zahrnuje koncepty revize, které ještě nebyly použity.
 ReviewText.ComparisonStaleHelp	Použitý zdroj se změnil. Porovnání se aktualizuje při novém načtení.
 ReviewText.ComparisonStaleSuffix	 · neaktuální
 ReviewText.InlineView	V textu
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Předchozí ověření podle PDF už pro t
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Porovnání použitého obsahu · koncepty revize se nehledaly
 ReviewText.CommittedChangeHeader	Změna {0} · {1} · Použito
+ReviewText.DraftedChangeHeader	Změna {0} · {1} · Koncept
 ReviewText.AcceptKeepsTheRevision	Ponechá text revize a označí změnu jako zkontrolovanou; nic se nikam nekopíruje.
 ReviewText.ApplyNext	Použít a další
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Zapíše opravený text do revize a vybere další změnu (oprava → revize); originál se nikdy nemění.

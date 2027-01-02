@@ -209,6 +209,9 @@ Revizija: {5}</value>
   <data name="ComparisonDraftsPendingSuffix" xml:space="preserve">
     <value> · potvrđeno / nacrti čekaju</value>
   </data>
+  <data name="ComparisonIncludesDraftsHelp" xml:space="preserve">
+    <value>Poređenje obuhvata i nacrte revizije koji još nisu primenjeni.</value>
+  </data>
   <data name="ComparisonStaleHelp" xml:space="preserve">
     <value>Potvrđeni izvor je izmenjen. Poređenje će se ažurirati pri osvežavanju.</value>
   </data>
@@ -502,6 +505,9 @@ Revizija: {5}</value>
   </data>
   <data name="CommittedChangeHeader" xml:space="preserve">
     <value>Izmena {0} · {1} · Potvrđeno</value>
+  </data>
+  <data name="DraftedChangeHeader" xml:space="preserve">
+    <value>Izmena {0} · {1} · Nacrt</value>
   </data>
   <data name="AcceptKeepsTheRevision" xml:space="preserve">
     <value>Zadržava tekst revizije i označava izmenu kao pregledanu; ništa se ne kopira ni u jednom smeru.</value>

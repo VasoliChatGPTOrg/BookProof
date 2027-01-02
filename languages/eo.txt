@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Nekonata rimedo
 ReviewText.ComparisonCurrentHelp	La komparo priskribas la aktualajn aplikitajn fontojn.
 ReviewText.ComparisonDraftsPendingHelp	La komparo priskribas aplikitajn fontojn; malnetoj de la revizio atendas kaj ne estas komparitaj.
 ReviewText.ComparisonDraftsPendingSuffix	 · aplikita / malnetoj atendas
+ReviewText.ComparisonIncludesDraftsHelp	La komparo inkluzivas la ankoraŭ ne aplikitajn malnetojn de la revizio.
 ReviewText.ComparisonStaleHelp	La aplikita fonto ŝanĝiĝis. La komparo ĝisdatiĝos ĉe refreŝigo.
 ReviewText.ComparisonStaleSuffix	 · malaktuala
 ReviewText.InlineView	Enlinie
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	La antaŭa PDF-kontrolo estas malaktuala p
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Aplikita komparo · malnetoj de la revizio ne lokalizitaj
 ReviewText.CommittedChangeHeader	Ŝanĝo {0} · {1} · Aplikita
+ReviewText.DraftedChangeHeader	Ŝanĝo {0} · {1} · Malneto
 ReviewText.AcceptKeepsTheRevision	Retenas la tekston de la revizio kaj markas la ŝanĝon kiel trarigarditan; nenio estas kopiata en iu ajn direkto.
 ReviewText.ApplyNext	Apliki kaj pluiri
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Skribas la korektitan tekston en la revizion kaj elektas la sekvan ŝanĝon (korekto → Revizio); la Originalo neniam ŝanĝiĝas.

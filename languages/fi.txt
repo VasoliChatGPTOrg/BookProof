@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Tuntematon resurssi
 ReviewText.ComparisonCurrentHelp	Vertailu kuvaa nykyisiä käyttöön otettuja lähdekoodeja.
 ReviewText.ComparisonDraftsPendingHelp	Vertailu kuvaa käyttöön otettuja lähdekoodeja. Revisiossa on odottavia luonnoksia, joita ei ole vertailtu.
 ReviewText.ComparisonDraftsPendingSuffix	 · käyttöön otettu / luonnoksia odottaa
+ReviewText.ComparisonIncludesDraftsHelp	Vertailu sisältää revision luonnokset, joita ei ole vielä otettu käyttöön.
 ReviewText.ComparisonStaleHelp	Käyttöön otettu lähdekoodi muuttui. Vertailu ajantasaistuu, kun se päivitetään.
 ReviewText.ComparisonStaleSuffix	 · vanhentunut
 ReviewText.InlineView	Tekstissä
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Aiempi PDF-varmennus on vanhentunut tämä
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Käyttöön otetun sisällön vertailu · revision luonnoksia ei paikannettu
 ReviewText.CommittedChangeHeader	Muutos {0} · {1} · Käyttöön otettu
+ReviewText.DraftedChangeHeader	Muutos {0} · {1} · Luonnos
 ReviewText.AcceptKeepsTheRevision	Säilyttää revision tekstin ja merkitsee muutoksen tarkastetuksi; mitään ei kopioida kumpaankaan suuntaan.
 ReviewText.ApplyNext	Käytä ja jatka
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Kirjoittaa korjatun tekstin revisioon ja valitsee seuraavan muutoksen (korjaus → revisio); alkuperäinen ei koskaan muutu.

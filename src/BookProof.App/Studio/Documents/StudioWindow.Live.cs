@@ -7,7 +7,8 @@ public sealed partial class StudioWindow
 {
     internal EditingSession Session;
 
-    private Comparison? LiveComparison => _analysis.Comparison;
+    /// <summary>The comparison that the workspace shows, with the drafts of the last typing pause when there are any (#739).</summary>
+    private Comparison? LiveComparison => DraftMonitor is { } monitor ? monitor.Comparison : _analysis.Comparison;
 
     private readonly SuppressionScope _rendering = new();
     internal readonly DocumentViews Views = new();
@@ -143,6 +144,8 @@ public sealed partial class StudioWindow
         PdfPages.UpdateLivePdfControls();
         UpdateFileCommands();
         Panes.AttachLiveBooks( before, after );
+        ChangeNavigation.MarkSelected();
+        DraftMonitor?.Renew();
     }
 
     private StackPanel EmptyWorkspace() => new()

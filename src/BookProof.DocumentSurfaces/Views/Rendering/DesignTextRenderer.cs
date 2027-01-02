@@ -21,16 +21,13 @@ public sealed class DesignTextRenderer( Control theme,
     /// <summary>How much larger than in the book's own size the reader sees the text at a zoom. The ink on the text follows it.</summary>
     public double TextScale( double zoom ) => uniform is null ? zoom * ( reading?.Scale ?? 1 ) : zoom;
 
-    private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
-    private ILookup<string, TextSegment>? _segmentsByPath;
-    private readonly ( int Start, int End )[] _changes = ( workspace?.ShowOcrDifferences == false ? null : comparison )?.Changes.Select( change => side == BookSide.Original
-        ? ( change.BeforeStart, change.BeforeStart + change.BeforeLength )
-        : ( change.AfterStart, change.AfterStart + change.AfterLength ) ).ToArray() ?? [];
+    /// <summary>What the comparison says about the text of this side.</summary>
+    public ComparedText Compared { get; private set; } = new( comparison, side, workspace?.ShowOcrDifferences != false );
+
+    /// <summary>Marks the paragraphs that are filled from now on by another comparison of the same books.</summary>
+    public void Compare( Comparison? comparison ) => Compared = new( comparison, side, workspace?.ShowOcrDifferences != false );
 
     public BookSide Side => side;
-
-    /// <summary>The places where the other text has more; none while the differences are hidden.</summary>
-    public ImmutableArray<ComparisonGap> Gaps { get; } = [ .. ( workspace?.ShowOcrDifferences == false ? null : comparison )?.Gaps( side ) ?? [] ];
 
     public IBrush Ink => PaperBrush( "Ink" );
 
@@ -122,38 +119,11 @@ public sealed class DesignTextRenderer( Control theme,
         block.TextAlignment = TextAlignment.Left;
     }
 
-    public IReadOnlyDictionary<IText, int>? MapPositions( SourceBuffer buffer, DesignDocument model )
-    {
-        if ( buffer.Modified || _projection is null || _changes.Length == 0 && !UsesUniformTypography )
-            return null;
-        var original = _projection.Book.FindDocument( buffer.Path )?.Dom.Body;
-        var copy = model.Blocks is [ var first, .. ] ? first.Owner?.Body : null;
-        if ( original is null || copy is null )
-            return null;
+    /// <summary>Where the texts of a document stand in the compared text, when something of it is shown.</summary>
+    public IReadOnlyDictionary<IText, TextSegment>? PlacesIn( RenderedDesignDocument document ) =>
+        Compared.HasDifferences || UsesUniformTypography ? Compared.PlacesIn( document.Buffer.Path, document.Model ) : null;
 
-        var byPath = _segmentsByPath ??= _projection.Segments.ToLookup( segment => segment.Document.Path, StringComparer.Ordinal );
-        var segments = byPath[ buffer.Path ].ToDictionary( segment => segment.Node, segment => segment.Start );
-        var positions = new Dictionary<IText, int>();
-        Map( original, copy );
-        return positions;
-
-        void Map( INode left, INode right )
-        {
-            if ( left is IText originalText && right is IText previewText && originalText.Data == previewText.Data && segments.TryGetValue( originalText, out var position ) )
-            {
-                positions.Add( previewText, position );
-            }
-
-            if ( left.ChildNodes.Length != right.ChildNodes.Length )
-                return;
-            for ( var index = 0; index < left.ChildNodes.Length; index ++ )
-            {
-                Map( left.ChildNodes[ index ], right.ChildNodes[ index ] );
-            }
-        }
-    }
-
-    public void Fill( SelectableTextBlock display, IElement element, IReadOnlyDictionary<IText, int>? positions )
+    public void Fill( SelectableTextBlock display, IElement element, IReadOnlyDictionary<IText, TextSegment>? places )
     {
         var target = display.Inlines!;
         target.Clear();
@@ -176,7 +146,7 @@ public sealed class DesignTextRenderer( Control theme,
                         text,
                         InlineTypography( text, element, UsesUniformTypography ),
                         fonts?.Of( text ) ?? default,
-                        positions,
+                        places,
                         direct ? StylePresentation.MergeDecorations( display.TextDecorations, DirectFormattingMark() ) : display.TextDecorations );
                     return;
                 case IElement el when SkipsInlineContent( el ):
@@ -190,6 +160,28 @@ public sealed class DesignTextRenderer( Control theme,
                 Append( child );
             }
         }
+    }
+
+    /// <summary>
+    /// Fills a display again when its paragraph has other words or other differences than it shows. A selection keeps its place. A paragraph that is
+    /// shown as it is now stays untouched, so another comparison costs no layout where it changes nothing (#739).
+    /// </summary>
+    public void Refresh( SelectableTextBlock display, IElement element, IReadOnlyDictionary<IText, TextSegment>? places )
+    {
+        var parts = element.Descendants<IText>()
+            .Where( text => !text.Ancestors<IElement>().TakeWhile( ancestor => ancestor != element ).Any( SkipsInlineContent ) )
+            .SelectMany( text => Compared.PartsOf( text, places ) );
+        if ( display.Inlines!.OfType<PartRun>().Select( run => ( run.Text!, run.Changed ) ).SequenceEqual( parts ) )
+            return;
+        var ( start, end ) = ( display.SelectionStart, display.SelectionEnd );
+        Fill( display, element, places );
+        ( display.SelectionStart, display.SelectionEnd ) = ( start, end );
+    }
+
+    /// <summary>A part of a text that differs from the other side, or one that does not.</summary>
+    private sealed class PartRun( string text, bool changed ) : Run( text )
+    {
+        public bool Changed => changed;
     }
 
     /// <summary>A dotted accent underline under text that carries direct formatting instead of only named styles.</summary>
@@ -306,45 +298,19 @@ public sealed class DesignTextRenderer( Control theme,
         IText node,
         ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations, BaselineAlignment Baseline ) typography,
         InlineFont font,
-        IReadOnlyDictionary<IText, int>? positions,
+        IReadOnlyDictionary<IText, TextSegment>? places,
         TextDecorationCollection? inheritedDecorations )
     {
-        var text = node.Data;
-        if ( text.Length == 0 )
-            return;
-
-        if ( positions?.TryGetValue( node, out var start ) != true )
+        foreach ( var ( text, changed ) in Compared.PartsOf( node, places ) )
         {
-            Add( text );
-            return;
-        }
-
-        var end = start + text.Length;
-        var changes = _changes.Where( change => change.End > start && change.Start < end ).ToArray();
-        if ( changes.Length == 0 )
-        {
-            Add( text );
-            return;
-        }
-
-        var cuts = new SortedSet<int> { start, end };
-        foreach ( var change in changes )
-        {
-            cuts.Add( Math.Max( change.Start, start ) );
-            cuts.Add( Math.Min( change.End, end ) );
-        }
-        var previous = start;
-        foreach ( var cut in cuts.Skip( 1 ) )
-        {
-            Add( text[ ( previous - start ) .. ( cut - start ) ], changes.Any( change => change.Start < cut && change.End > previous ) );
-            previous = cut;
+            Add( text, changed );
         }
 
         return;
 
-        void Add( string content, bool changed = false )
+        void Add( string content, bool changed )
         {
-            var run = new Run( content )
+            var run = new PartRun( content, changed )
             {
                 BaselineAlignment = typography.Baseline,
                 TextDecorations = StylePresentation.MergeDecorations( inheritedDecorations, typography.Decorations )

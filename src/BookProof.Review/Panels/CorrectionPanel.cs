@@ -9,6 +9,7 @@ public sealed class CorrectionPanel
 {
     private readonly TextBlock _caption;
     private readonly TextBox _before;
+    private TextChange? _change;
 
     public TextBlock ProofingStatus { get; }
     public TextBox After { get; }
@@ -98,12 +99,23 @@ public sealed class CorrectionPanel
         }
     }
 
-    /// <summary>Refreshes the correction and the accessible label on every copy of the review action.</summary>
-    public void ShowChange( TextChange? change, int count, ReviewProject project, IReadOnlyDictionary<string, List<Control>> commands, Action<string> announce )
+    /// <summary>Drops a correction that was begun, for a book that is no longer open.</summary>
+    public void Forget() => _change = null;
+
+    /// <summary>
+    /// Refreshes the correction and the accessible label on every copy of the review action. A correction that was begun stays while the same
+    /// difference is shown again (#739).
+    /// </summary>
+    public void ShowChange( TextChange? change, int count, ReviewProject project, IReadOnlyDictionary<string, List<Control>> commands, Action<string>? announce )
     {
         var reviewed = change is not null && project.Reviewed.Contains( change.Fingerprint );
+        var begun = change is not null && change.Fingerprint == _change?.Fingerprint && After.Text != _change.AfterText;
+        _change = change;
         _before.Text = change?.BeforeText ?? "";
-        After.Text = change?.AfterText ?? "";
+        if ( !begun )
+        {
+            After.Text = change?.AfterText ?? "";
+        }
         _caption.Text = change is null ? ReviewText.NoSelectedChange2 : ControlsText.Format( ReviewText.ChangeOf,
             change.Number,
             count,
@@ -112,7 +124,7 @@ public sealed class CorrectionPanel
             ChangeTypeText.Scope( project.Options.Scope ) );
         if ( change is not null )
         {
-            announce( _caption.Text );
+            announce?.Invoke( _caption.Text );
         }
         foreach ( var button in ( commands.GetValueOrDefault( ChangeQueueCommands.Reviewed ) ?? [] ).OfType<Button>() )
         {

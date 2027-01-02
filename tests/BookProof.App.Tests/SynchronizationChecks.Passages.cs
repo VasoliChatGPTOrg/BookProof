@@ -28,7 +28,8 @@ public sealed partial class SynchronizationChecks
     private static Control PassageBlock( StudioWindow studio, BookSide side, string start )
     {
         var book = side == BookSide.Original ? studio.Session.Project.Before! : studio.Session.Project.After!;
-        using var model = new DesignDocument( book.GetDocumentSource( "second.xhtml" ), book, "second.xhtml" );
+        var draft = studio.Session.Buffers.SingleOrDefault( buffer => buffer.Side == side && buffer.Path == "second.xhtml" )?.Draft;
+        using var model = new DesignDocument( draft ?? book.GetDocumentSource( "second.xhtml" ), book, "second.xhtml" );
         var index = model.Blocks.ToList().FindIndex( passage => passage.TextContent.StartsWith( start, StringComparison.Ordinal ) );
         Assert.True( studio.Views[ side ].TryGetLaidOutDesignBlock( ( "second.xhtml", index ), out var block ), $"{side} has no passage {start}" );
         return block;

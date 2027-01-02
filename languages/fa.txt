@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	منبع نامشخص
 ReviewText.ComparisonCurrentHelp	مقایسه وضعیت ثبت‌شدهٔ فعلی کدهای منبع را نشان می‌دهد.
 ReviewText.ComparisonDraftsPendingHelp	مقایسه کدهای منبع ثبت‌شده را نشان می‌دهد؛ پیش‌نویس‌های متن ویراسته در انتظارند و مقایسه نشده‌اند.
 ReviewText.ComparisonDraftsPendingSuffix	 · ثبت‌شده / پیش‌نویس‌های در انتظار
+ReviewText.ComparisonIncludesDraftsHelp	مقایسه پیش‌نویس‌های متن ویراسته را که هنوز ثبت نشده‌اند نیز در بر دارد.
 ReviewText.ComparisonStaleHelp	کد منبع ثبت‌شده تغییر کرده است. مقایسه هنگام تازه‌سازی به‌روز می‌شود.
 ReviewText.ComparisonStaleSuffix	 · قدیمی
 ReviewText.InlineView	درون‌خطی
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	بررسی قبلی با PDF برای ای
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	مقایسهٔ ثبت‌شده · محل پیش‌نویس‌های متن ویراسته مشخص نشده
 ReviewText.CommittedChangeHeader	تغییر ⁨{0}⁩ · ⁨{1}⁩ · ثبت‌شده
+ReviewText.DraftedChangeHeader	تغییر ⁨{0}⁩ · ⁨{1}⁩ · پیش‌نویس
 ReviewText.AcceptKeepsTheRevision	متن ویراسته را نگه می‌دارد و تغییر را بازبینی‌شده علامت می‌زند؛ در هیچ جهتی چیزی کپی نمی‌شود.
 ReviewText.ApplyNext	اعمال و بعدی
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	متن تصحیح‌شده را در متن ویراسته می‌نویسد و تغییر بعدی را انتخاب می‌کند (تصحیح ← متن ویراسته)؛ متن اصلی هرگز تغییر نمی‌کند.

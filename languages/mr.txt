@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	अज्ञात संसाधन
 ReviewText.ComparisonCurrentHelp	तुलना सध्याच्या लागू केलेल्या स्रोतांची आहे.
 ReviewText.ComparisonDraftsPendingHelp	तुलना लागू केलेल्या स्रोतांची आहे; सुधारित प्रतीचे मसुदे प्रलंबित आहेत आणि त्यांची तुलना झालेली नाही.
 ReviewText.ComparisonDraftsPendingSuffix	 · लागू केलेले / मसुदे प्रलंबित
+ReviewText.ComparisonIncludesDraftsHelp	तुलनेत सुधारित प्रतीचे अद्याप लागू न केलेले मसुदेही आहेत.
 ReviewText.ComparisonStaleHelp	लागू केलेला स्रोत बदलला आहे. रीफ्रेश केल्यावर तुलना अपडेट होईल.
 ReviewText.ComparisonStaleSuffix	 · कालबाह्य
 ReviewText.InlineView	एकत्रित
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	या बदलासाठी/संद�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	लागू केलेल्या मजकुराची तुलना · सुधारित प्रतीच्या मसुद्यांतील ठिकाणे शोधलेली नाहीत
 ReviewText.CommittedChangeHeader	बदल {0} · {1} · लागू केलेला
+ReviewText.DraftedChangeHeader	बदल {0} · {1} · मसुदा
 ReviewText.AcceptKeepsTheRevision	सुधारित प्रतीचा मजकूर कायम ठेवते आणि बदलाचे पुनरावलोकन झाल्याची खूण करते; कोणत्याही दिशेने काहीही कॉपी केले जात नाही.
 ReviewText.ApplyNext	लागू करा आणि पुढे जा
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	दुरुस्त केलेला मजकूर सुधारित प्रतीत लिहिते आणि पुढील बदल निवडते (दुरुस्ती → सुधारित प्रत); मूळ प्रत कधीही बदलत नाही.

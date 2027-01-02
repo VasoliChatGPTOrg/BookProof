@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	書件未詳
 ReviewText.ComparisonCurrentHelp	對校所述，乃今已定之底文。
 ReviewText.ComparisonDraftsPendingHelp	對校所述，乃已定之底文；校本草稿待施，未嘗對校。
 ReviewText.ComparisonDraftsPendingSuffix	 · 已定／有待施之草稿
+ReviewText.ComparisonIncludesDraftsHelp	對校所及，兼校本草稿之未定者。
 ReviewText.ComparisonStaleHelp	已定之底文已改。重讀則對校更新。
 ReviewText.ComparisonStaleSuffix	 · 已舊
 ReviewText.InlineView	行內
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	前之 PDF 驗，於此異文與其前後�
 ReviewText.ChangeSourceAnchor	{0}：{1}
 ReviewText.CommittedChangeDraftsExcluded	已定之對校 · 校本草稿未尋其處
 ReviewText.CommittedChangeHeader	異文{0} · {1} · 已定
+ReviewText.DraftedChangeHeader	異文{0} · {1} · 草稿
 ReviewText.AcceptKeepsTheRevision	存校本之文，而記異文為已審；兩本皆無所鈔。
 ReviewText.ApplyNext	施而之次
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	書訂正之文於校本，而選次異文（訂正 → 校本）；原本終不改。

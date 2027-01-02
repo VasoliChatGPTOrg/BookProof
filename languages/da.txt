@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Ukendt ressource
 ReviewText.ComparisonCurrentHelp	Sammenligningen beskriver de aktuelle anvendte kilder.
 ReviewText.ComparisonDraftsPendingHelp	Sammenligningen beskriver anvendte kilder; revisionens kladder afventer og er ikke sammenlignet.
 ReviewText.ComparisonDraftsPendingSuffix	 · anvendt / kladder afventer
+ReviewText.ComparisonIncludesDraftsHelp	Sammenligningen omfatter de kladder af revisionen, der endnu ikke er anvendt.
 ReviewText.ComparisonStaleHelp	Den anvendte kilde er ændret. Sammenligningen følger med ved næste opdatering.
 ReviewText.ComparisonStaleSuffix	 · forældet
 ReviewText.InlineView	Inline
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Den tidligere PDF-kontrol er forældet for
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Anvendt sammenligning · revisionens kladder er ikke lokaliseret
 ReviewText.CommittedChangeHeader	Ændring {0} · {1} · Anvendt
+ReviewText.DraftedChangeHeader	Ændring {0} · {1} · Kladde
 ReviewText.AcceptKeepsTheRevision	Bevarer revisionens tekst og markerer ændringen som gennemgået; intet kopieres i nogen retning.
 ReviewText.ApplyNext	Anvend og næste
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Skriver den rettede tekst ind i revisionen og vælger næste ændring (rettelse → revision); originalen ændres aldrig.

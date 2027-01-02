@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Bilinmeyen dosya
 ReviewText.ComparisonCurrentHelp	Karşılaştırma, uygulanmış mevcut kaynakları gösterir.
 ReviewText.ComparisonDraftsPendingHelp	Karşılaştırma uygulanmış kaynakları gösterir; revizyon taslakları bekliyor ve karşılaştırılmadı.
 ReviewText.ComparisonDraftsPendingSuffix	 · uygulanmış / taslaklar bekliyor
+ReviewText.ComparisonIncludesDraftsHelp	Karşılaştırma, henüz uygulanmamış revizyon taslaklarını da içerir.
 ReviewText.ComparisonStaleHelp	Uygulanmış kaynak değişti. Karşılaştırma yenilendiğinde güncellenecek.
 ReviewText.ComparisonStaleSuffix	 · güncel değil
 ReviewText.InlineView	Satır içi
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Önceki PDF doğrulaması bu değişiklik/
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Uygulanmış karşılaştırma · revizyon taslaklarının yeri bulunmadı
 ReviewText.CommittedChangeHeader	Değişiklik {0} · {1} · Uygulanmış
+ReviewText.DraftedChangeHeader	Değişiklik {0} · {1} · Taslak
 ReviewText.AcceptKeepsTheRevision	Revizyon metnini korur ve değişikliği incelendi olarak işaretler; hiçbir yönde kopyalama yapılmaz.
 ReviewText.ApplyNext	Uygula ve ilerle
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Düzeltilmiş metni revizyona yazar ve sonraki değişikliği seçer (düzeltme → revizyon); orijinal hiçbir zaman değişmez.

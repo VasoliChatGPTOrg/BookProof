@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	نامعلوم وسیلہ
 ReviewText.ComparisonCurrentHelp	موازنہ موجودہ لاگو شدہ سورس کو بیان کرتا ہے۔
 ReviewText.ComparisonDraftsPendingHelp	موازنہ لاگو شدہ سورس کو بیان کرتا ہے؛ نظرثانی شدہ متن کے مسودے زیرِ التوا ہیں اور ان کا موازنہ نہیں ہوا۔
 ReviewText.ComparisonDraftsPendingSuffix	 · لاگو شدہ / مسودے زیرِ التوا
+ReviewText.ComparisonIncludesDraftsHelp	موازنے میں نظرثانی شدہ متن کے وہ مسودے بھی شامل ہیں جو ابھی لاگو نہیں ہوئے۔
 ReviewText.ComparisonStaleHelp	لاگو شدہ سورس بدل گیا۔ ریفریش پر موازنہ اپ ڈیٹ ہوگا۔
 ReviewText.ComparisonStaleSuffix	 · پرانا
 ReviewText.InlineView	ان لائن
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	اس تبدیلی/سیاق کے لیے پ�
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	لاگو شدہ موازنہ · نظرثانی شدہ متن کے مسودوں کا مقام شامل نہیں
 ReviewText.CommittedChangeHeader	تبدیلی ⁨{0}⁩ · ⁨{1}⁩ · لاگو شدہ
+ReviewText.DraftedChangeHeader	تبدیلی ⁨{0}⁩ · ⁨{1}⁩ · مسودہ
 ReviewText.AcceptKeepsTheRevision	نظرثانی شدہ متن برقرار رکھتا ہے اور تبدیلی کو جائزہ شدہ نشان زد کرتا ہے؛ کسی طرف کچھ کاپی نہیں ہوتا۔
 ReviewText.ApplyNext	لاگو کریں اور اگلی
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	درست کیا گیا متن نظرثانی شدہ متن میں لکھتا ہے اور اگلی تبدیلی منتخب کرتا ہے (تصحیح ← نظرثانی شدہ)؛ اصل متن کبھی نہیں بدلتا۔

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Ressource incognite
 ReviewText.ComparisonCurrentHelp	Le comparation describe le actual fontes applicate.
 ReviewText.ComparisonDraftsPendingHelp	Le comparation describe fontes applicate; schizzos del Revision es pendente e non ha essite comparate.
 ReviewText.ComparisonDraftsPendingSuffix	 · applicate / schizzos pendente
+ReviewText.ComparisonIncludesDraftsHelp	Le comparation include le schizzos del Revision que non es ancora applicate.
 ReviewText.ComparisonStaleHelp	Le fonte applicate ha cambiate. Le comparation essera actualisate al refrescamento.
 ReviewText.ComparisonStaleSuffix	 · obsolete
 ReviewText.InlineView	In linea
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Le previe verification con le PDF es obsol
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Comparation applicate · schizzos del Revision non localisate
 ReviewText.CommittedChangeHeader	Cambiamento {0} · {1} · Applicate
+ReviewText.DraftedChangeHeader	Cambiamento {0} · {1} · Schizzo
 ReviewText.AcceptKeepsTheRevision	Conserva le texto del Revision e marca le cambiamento como examinate; nihil es copiate in alcun direction.
 ReviewText.ApplyNext	Applicar e sequente
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Scribe le texto corrigite in le Revision e selige le cambiamento sequente (correction → Revision); le Original nunquam cambia.

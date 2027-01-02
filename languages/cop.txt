@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	ϩⲩⲗⲏ ⲛⲁⲧⲥⲟⲩⲱⲛⲥ
 ReviewText.ComparisonCurrentHelp	ⲧϭⲓⲛⲧⲟⲛⲧⲛ ⲥϣⲁϫⲉ ⲉⲙⲡⲏⲅⲏ ⲉⲧⲧⲁϫⲣⲏⲩ ⲛⲧⲉⲛⲟⲩ.
 ReviewText.ComparisonDraftsPendingHelp	ⲧϭⲓⲛⲧⲟⲛⲧⲛ ⲥϣⲁϫⲉ ⲉⲙⲡⲏⲅⲏ ⲉⲧⲧⲁϫⲣⲏⲩ. ⲛⲉⲥⲭⲉⲇⲓⲟⲛ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ϭⲉⲉⲧ, ⲙⲡⲟⲩⲧⲟⲛⲧⲛⲟⲩ.
 ReviewText.ComparisonDraftsPendingSuffix	 · ⲥⲧⲁϫⲣⲏⲩ / ⲛⲉⲥⲭⲉⲇⲓⲟⲛ ϭⲉⲉⲧ
+ReviewText.ComparisonIncludesDraftsHelp	ⲧϭⲓⲛⲧⲟⲛⲧⲛ ⲥϣⲱⲡ ⲉⲣⲟⲥ ⲛⲛⲉⲥⲭⲉⲇⲓⲟⲛ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲉⲙⲡⲁⲧⲟⲩⲧⲁϫⲣⲟⲟⲩ.
 ReviewText.ComparisonStaleHelp	ⲁ ⲧⲡⲏⲅⲏ ⲉⲧⲧⲁϫⲣⲏⲩ ϣⲓⲃⲉ. ⲧϭⲓⲛⲧⲟⲛⲧⲛ ⲛⲁϣⲓⲃⲉ ϩⲙ ⲡⲣⲃⲣⲣⲉ.
 ReviewText.ComparisonStaleSuffix	 · ⲁⲥⲣⲁⲥ
 ReviewText.InlineView	ϩⲙ ⲡⲉⲥⲧⲓⲭⲟⲥ
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	ⲁ ⲡⲙⲟⲩϣⲧ ⲛϣⲟⲣⲡ ⲙ�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	ϭⲓⲛⲧⲟⲛⲧⲛ ⲉⲥⲧⲁϫⲣⲏⲩ · ⲛⲉⲥⲭⲉⲇⲓⲟⲛ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲛⲥⲉϣⲟⲟⲡ ⲁⲛ ⲛϩⲏⲧⲥ
 ReviewText.CommittedChangeHeader	ϣⲓⲃⲉ {0} · {1} · ϥⲧⲁϫⲣⲏⲩ
+ReviewText.DraftedChangeHeader	ϣⲓⲃⲉ {0} · {1} · ⲥⲭⲉⲇⲓⲟⲛ
 ReviewText.AcceptKeepsTheRevision	ϩⲁⲣⲉϩ ⲉⲡⲉⲥϩⲁⲓ ⲛⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲛⲅϯⲙⲁⲉⲓⲛ ⲉⲡϣⲓⲃⲉ ϫⲉ ⲁⲩⲙⲟϣⲧϥ. ⲙⲉⲩϫⲓⲉⲓⲛⲉ ⲛⲗⲁⲁⲩ ⲉⲡⲉⲓⲥⲁ ⲏ ⲉⲡⲁⲓ.
 ReviewText.ApplyNext	ⲧⲁϫⲣⲟ, ⲡⲉⲧⲛⲏⲩ
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	ⲥϩⲁⲓ ⲙⲡⲉⲥϩⲁⲓ ⲉⲧⲥⲟⲩⲧⲱⲛ ϩⲛ ⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ ⲛⲅⲥⲱⲧⲡ ⲙⲡϣⲓⲃⲉ ⲉⲧⲛⲏⲩ (ⲥⲟⲟⲩⲧⲛ → ⲇⲓⲟⲣⲑⲱⲥⲓⲥ). ⲙⲉⲩϣⲓⲃⲉ ⲙⲡⲉⲡⲣⲱⲧⲟⲧⲩⲡⲟⲛ ⲉⲛⲉϩ.

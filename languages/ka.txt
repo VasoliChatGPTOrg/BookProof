@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	უცნობი რესურსი
 ReviewText.ComparisonCurrentHelp	შედარება მიმდინარე დაფიქსირებულ ტექსტებს აღწერს.
 ReviewText.ComparisonDraftsPendingHelp	შედარება დაფიქსირებულ ტექსტებს აღწერს; რედაქციის მონახაზები ჯერ გამოუყენებელია და შედარებული არ არის.
 ReviewText.ComparisonDraftsPendingSuffix	 · დაფიქსირებული / მონახაზები მოლოდინში
+ReviewText.ComparisonIncludesDraftsHelp	შედარება მოიცავს რედაქციის ჯერ გამოუყენებელ მონახაზებს.
 ReviewText.ComparisonStaleHelp	დაფიქსირებული ტექსტი შეიცვალა. ახალი შედარება განახლების შემდეგ გამოჩნდება.
 ReviewText.ComparisonStaleSuffix	 · მოძველებული
 ReviewText.InlineView	ერთ ტექსტში
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	PDF-თან წინა შემოწ
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	დაფიქსირებული ტექსტების შედარება · რედაქციის მონახაზების გარეშე
 ReviewText.CommittedChangeHeader	ცვლილება {0} · {1} · დაფიქსირებული
+ReviewText.DraftedChangeHeader	ცვლილება {0} · {1} · მონახაზი
 ReviewText.AcceptKeepsTheRevision	ინარჩუნებს რედაქციის ტექსტს და ცვლილებას განხილულად ნიშნავს; არცერთი მიმართულებით არაფერი კოპირდება.
 ReviewText.ApplyNext	გამოყენება და შემდეგი
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	შესწორებულ ტექსტს რედაქციაში წერს და შემდეგ ცვლილებას ირჩევს (შესწორება → რედაქცია); ორიგინალი არასოდეს იცვლება.

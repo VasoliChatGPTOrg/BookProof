@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	અજ્ઞાત સંસાધન
 ReviewText.ComparisonCurrentHelp	સરખામણી વર્તમાન લાગુ કરેલ સ્રોતોની છે.
 ReviewText.ComparisonDraftsPendingHelp	સરખામણી લાગુ કરેલ સ્રોતોની છે; સંશોધિત પાઠના ડ્રાફ્ટ બાકી છે અને સરખાવ્યા નથી.
 ReviewText.ComparisonDraftsPendingSuffix	 · લાગુ કરેલ / ડ્રાફ્ટ બાકી
+ReviewText.ComparisonIncludesDraftsHelp	સરખામણીમાં સંશોધિત પાઠના હજી લાગુ ન કરેલા ડ્રાફ્ટ પણ છે.
 ReviewText.ComparisonStaleHelp	લાગુ કરેલ સ્રોત બદલાયો છે. રિફ્રેશ કરતાં સરખામણી અપડેટ થશે.
 ReviewText.ComparisonStaleSuffix	 · જૂની
 ReviewText.InlineView	ઇનલાઇન
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	આ ફેરફાર/સંદર્ભ 
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	લાગુ કરેલ પાઠની સરખામણી · સંશોધિત પાઠના ડ્રાફ્ટનાં સ્થાન શોધ્યાં નથી
 ReviewText.CommittedChangeHeader	ફેરફાર {0} · {1} · લાગુ કરેલ
+ReviewText.DraftedChangeHeader	ફેરફાર {0} · {1} · ડ્રાફ્ટ
 ReviewText.AcceptKeepsTheRevision	સંશોધિત પાઠની ટેક્સ્ટ રાખે છે અને ફેરફારને સમીક્ષા કરેલ ગણે છે; કોઈ પણ દિશામાં કંઈ કૉપિ થતું નથી.
 ReviewText.ApplyNext	લાગુ કરો અને આગળ
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	સુધારેલી ટેક્સ્ટ સંશોધિત પાઠમાં લખે છે અને આગલો ફેરફાર પસંદ કરે છે (સુધારો → સંશોધિત); મૂળ પાઠ ક્યારેય બદલાતો નથી.

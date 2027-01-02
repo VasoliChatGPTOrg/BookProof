@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	未知資源
 ReviewText.ComparisonCurrentHelp	比對反映目前已提交嘅原始碼。
 ReviewText.ComparisonDraftsPendingHelp	比對反映已提交嘅原始碼；修訂版有未處理嘅草稿，未比對過。
 ReviewText.ComparisonDraftsPendingSuffix	 · 已提交／有未處理草稿
+ReviewText.ComparisonIncludesDraftsHelp	比對包括修訂版未提交嘅草稿。
 ReviewText.ComparisonStaleHelp	已提交嘅原始碼改過。重新整理嗰陣會更新比對。
 ReviewText.ComparisonStaleSuffix	 · 過時
 ReviewText.InlineView	行內
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	對呢項改動／上下文嚟講，之前
 ReviewText.ChangeSourceAnchor	{0}：{1}
 ReviewText.CommittedChangeDraftsExcluded	已提交嘅比對 · 冇定位修訂版草稿
 ReviewText.CommittedChangeHeader	改動 {0} · {1} · 已提交
+ReviewText.DraftedChangeHeader	改動 {0} · {1} · 草稿
 ReviewText.AcceptKeepsTheRevision	保留修訂版文字，再將改動標為已審閱；兩邊都唔會複製任何嘢。
 ReviewText.ApplyNext	套用並去下一項
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	將更正後嘅文字寫入修訂版，再揀選下一項改動（更正 → 修訂版）；原版永遠唔會改。

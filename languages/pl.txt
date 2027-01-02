@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Nieznany zasób
 ReviewText.ComparisonCurrentHelp	Porównanie opisuje bieżące zatwierdzone źródła.
 ReviewText.ComparisonDraftsPendingHelp	Porównanie opisuje zatwierdzone źródła; szkice wersji poprawionej oczekują i nie zostały porównane.
 ReviewText.ComparisonDraftsPendingSuffix	 · zatwierdzone / szkice oczekują
+ReviewText.ComparisonIncludesDraftsHelp	Porównanie obejmuje szkice wersji poprawionej, których jeszcze nie zatwierdzono.
 ReviewText.ComparisonStaleHelp	Zatwierdzone źródło uległo zmianie. Porównanie zaktualizuje się po odświeżeniu.
 ReviewText.ComparisonStaleSuffix	 · nieaktualne
 ReviewText.InlineView	W tekście
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Poprzednia weryfikacja z plikiem PDF jest 
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Porównanie zatwierdzonej treści · bez lokalizowania szkiców wersji poprawionej
 ReviewText.CommittedChangeHeader	Zmiana {0} · {1} · Zatwierdzona
+ReviewText.DraftedChangeHeader	Zmiana {0} · {1} · Szkic
 ReviewText.AcceptKeepsTheRevision	Zachowuje tekst wersji poprawionej i oznacza zmianę jako przejrzaną; nic nie jest kopiowane w żadnym kierunku.
 ReviewText.ApplyNext	Zastosuj i dalej
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Zapisuje poprawiony tekst w wersji poprawionej i wybiera następną zmianę (poprawka → wersja poprawiona); oryginał nigdy się nie zmienia.

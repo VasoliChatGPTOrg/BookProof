@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	نامعلوم وسیلہ
 ReviewText.ComparisonCurrentHelp	مقابلہ موجودہ لاگو ہوئے سورساں دا اے۔
 ReviewText.ComparisonDraftsPendingHelp	مقابلہ لاگو ہوئے سورساں دا اے؛ سودھ دے کھرڑے باقی نیں تے اوہناں دا مقابلہ نہیں ہویا۔
 ReviewText.ComparisonDraftsPendingSuffix	 · لاگو ہویا / کھرڑے باقی
+ReviewText.ComparisonIncludesDraftsHelp	مقابلے وچ سودھ دے اوہ کھرڑے وی نیں جیہڑے حالے لاگو نہیں ہوئے۔
 ReviewText.ComparisonStaleHelp	لاگو ہویا سورس تبدیل ہو گیا۔ تازہ کرن نال مقابلہ اپ ڈیٹ ہووے گا۔
 ReviewText.ComparisonStaleSuffix	 · پرانا
 ReviewText.InlineView	سطر دے اندر
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	ایس تبدیلی/سیاق لئی PDF ن
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	لاگو ہوئے سورساں دا مقابلہ · سودھ دے کھرڑے نہیں لبھے گئے
 ReviewText.CommittedChangeHeader	تبدیلی ⁨{0}⁩ · ⁨{1}⁩ · لاگو ہوئی
+ReviewText.DraftedChangeHeader	تبدیلی ⁨{0}⁩ · ⁨{1}⁩ · کھرڑا
 ReviewText.AcceptKeepsTheRevision	سودھ دا متن رکھدا اے تے تبدیلی نوں پرکھیا ہویا نشان لاندا اے؛ کسے پاسے کجھ کاپی نہیں ہوندا۔
 ReviewText.ApplyNext	لاگو کرو تے اگلی
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	درست کیتا متن سودھ وچ لکھدا اے تے اگلی تبدیلی چُندا اے (درستی ← سودھ)؛ اصل کدے تبدیل نہیں ہوندا۔

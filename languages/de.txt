@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Unbekannte Ressource
 ReviewText.ComparisonCurrentHelp	Der Vergleich beschreibt die aktuellen übernommenen Quelltexte.
 ReviewText.ComparisonDraftsPendingHelp	Der Vergleich beschreibt übernommene Quelltexte; Entwürfe der Revision stehen aus und wurden nicht verglichen.
 ReviewText.ComparisonDraftsPendingSuffix	 · übernommen / Entwürfe ausstehend
+ReviewText.ComparisonIncludesDraftsHelp	Der Vergleich enthält die Entwürfe der Revision, die noch nicht übernommen wurden.
 ReviewText.ComparisonStaleHelp	Der übernommene Quelltext wurde geändert. Der Vergleich ändert sich beim Aktualisieren.
 ReviewText.ComparisonStaleSuffix	 · veraltet
 ReviewText.InlineView	Inline
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Der frühere PDF-Abgleich ist für diese �
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Vergleich der übernommenen Quelltexte · Entwürfe der Revision nicht zugeordnet
 ReviewText.CommittedChangeHeader	Änderung {0} · {1} · Übernommen
+ReviewText.DraftedChangeHeader	Änderung {0} · {1} · Entwurf
 ReviewText.AcceptKeepsTheRevision	Behält den Text der Revision und kennzeichnet die Änderung als geprüft; in keine Richtung wird etwas kopiert.
 ReviewText.ApplyNext	Anwenden und weiter
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Schreibt den korrigierten Text in die Revision und wählt die nächste Änderung aus (Korrektur → Revision); das Original ändert sich nie.

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	na'e se djuno datnyvei
 ReviewText.ComparisonCurrentHelp	lo nu karbi cu skicu lo cabna se pilno krasi
 ReviewText.ComparisonDraftsPendingHelp	lo nu karbi cu skicu lo se pilno krasi .i lo zaslerpoi pe lo gafcku cu denpa gi'e pu na se karbi
 ReviewText.ComparisonDraftsPendingSuffix	 · se pilno / denpa zaslerpoi
+ReviewText.ComparisonIncludesDraftsHelp	lo nu karbi cu se pagbu lo zaslerpoi pe lo gafcku be'o noi za'o na se pilno
 ReviewText.ComparisonStaleHelp	lo se pilno krasi pu cenba .i lo nu karbi ba se ningau ca lo nu ningau
 ReviewText.ComparisonStaleSuffix	 · to'e cabna
 ReviewText.InlineView	linji nenri
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	lo purci jetycipra pe la'o gy. PDF .gy. cu
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	se pilno karbi · lo stuzi be lo zaslerpoi pu na te facki
 ReviewText.CommittedChangeHeader	{0} moi nuncne · {1} · se pilno
+ReviewText.DraftedChangeHeader	{0} moi nuncne · {1} · zaslerpoi
 ReviewText.AcceptKeepsTheRevision	ralte lo gafcku lerpoi gi'e snigau lo nuncne lo ka se pajni .i no da se fukygau
 ReviewText.ApplyNext	pilno gi'e klama lo se lidne
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	ciska lo se cikre lerpoi lo gafcku gi'e cuxna lo se lidne nuncne .i lo kracku noroi cenba

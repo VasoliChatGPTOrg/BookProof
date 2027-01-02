@@ -21,7 +21,7 @@ public sealed partial class ReviewSuite
             .ToArray();
         ChangesPanel panel = new( new NameScope(), _ => new TextBlock() );
         panel.Refresh( new( projection, projection, hunks ), ImmutableHashSet<string>.Empty, ImmutableHashSet<string>.Empty, false, null, true );
-        panel.ShowCurrency( changes, false, false );
+        panel.ShowCurrency( changes, DraftCoverage.None, false );
         Window window = new()
         {
             Width = 400,

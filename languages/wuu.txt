@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	勿晓得个资源
 ReviewText.ComparisonCurrentHelp	对照讲个是当前提交好个源码。
 ReviewText.ComparisonDraftsPendingHelp	对照讲个是提交好个源码；修订本草稿等处理，还呒没对照。
 ReviewText.ComparisonDraftsPendingSuffix	 · 提交好个 / 草稿等处理
+ReviewText.ComparisonIncludesDraftsHelp	对照包括还呒没提交个修订本草稿。
 ReviewText.ComparisonStaleHelp	提交好个源码改动过了。刷新个辰光会更新对照。
 ReviewText.ComparisonStaleSuffix	 · 过期了
 ReviewText.InlineView	行内
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	搿处改动或者上下文个 PDF 核对�
 ReviewText.ChangeSourceAnchor	{0}：{1}
 ReviewText.CommittedChangeDraftsExcluded	提交好个对照 · 修订本草稿呒没定位
 ReviewText.CommittedChangeHeader	改动 {0} · {1} · 提交好个
+ReviewText.DraftedChangeHeader	改动 {0} · {1} · 草稿
 ReviewText.AcceptKeepsTheRevision	保留修订本个文本，拿改动标成审过了；两边侪勿复制物事。
 ReviewText.ApplyNext	应用，下一处
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	拿更正个文本写进修订本，再选中下一处改动（更正 → 修订本）；原本从来勿变。

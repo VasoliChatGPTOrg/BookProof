@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Okänd resurs
 ReviewText.ComparisonCurrentHelp	Jämförelsen beskriver de aktuella tillämpade källorna.
 ReviewText.ComparisonDraftsPendingHelp	Jämförelsen beskriver tillämpade källor. Det finns väntande revisionsutkast som inte har jämförts.
 ReviewText.ComparisonDraftsPendingSuffix	 · tillämpat / utkast väntar
+ReviewText.ComparisonIncludesDraftsHelp	Jämförelsen omfattar revisionens utkast som ännu inte har tillämpats.
 ReviewText.ComparisonStaleHelp	Den tillämpade källan har ändrats. Jämförelsen uppdateras vid nästa uppdatering.
 ReviewText.ComparisonStaleSuffix	 · inaktuell
 ReviewText.InlineView	I texten
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Den tidigare PDF-verifieringen är inaktue
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Tillämpad jämförelse · revisionsutkast visas inte
 ReviewText.CommittedChangeHeader	Ändring {0} · {1} · Tillämpad
+ReviewText.DraftedChangeHeader	Ändring {0} · {1} · Utkast
 ReviewText.AcceptKeepsTheRevision	Behåller revisionens text och markerar ändringen som granskad. Inget kopieras åt något håll.
 ReviewText.ApplyNext	Tillämpa och nästa
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Skriver den rättade texten i revisionen och går till nästa ändring (rättelse → revision). Originalet ändras aldrig.

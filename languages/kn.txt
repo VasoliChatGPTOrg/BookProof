@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	ಅಪರಿಚಿತ ಸಂಪನ್ಮೂಲ
 ReviewText.ComparisonCurrentHelp	ಹೋಲಿಕೆಯು ಪ್ರಸ್ತುತ ಅನ್ವಯಿಸಿದ ಸೋರ್ಸ್‌ಗಳನ್ನು ವಿವರಿಸುತ್ತದೆ.
 ReviewText.ComparisonDraftsPendingHelp	ಹೋಲಿಕೆಯು ಅನ್ವಯಿಸಿದ ಸೋರ್ಸ್‌ಗಳನ್ನು ವಿವರಿಸುತ್ತದೆ; ಪರಿಷ್ಕರಣೆಯ ಕರಡುಗಳು ಬಾಕಿ ಇವೆ, ಅವುಗಳನ್ನು ಹೋಲಿಸಿಲ್ಲ.
 ReviewText.ComparisonDraftsPendingSuffix	 · ಅನ್ವಯಿಸಲಾಗಿದೆ / ಕರಡುಗಳು ಬಾಕಿ ಇವೆ
+ReviewText.ComparisonIncludesDraftsHelp	ಹೋಲಿಕೆಯು ಇನ್ನೂ ಅನ್ವಯಿಸದ ಪರಿಷ್ಕರಣೆಯ ಕರಡುಗಳನ್ನೂ ಒಳಗೊಂಡಿದೆ.
 ReviewText.ComparisonStaleHelp	ಅನ್ವಯಿಸಿದ ಸೋರ್ಸ್ ಬದಲಾಗಿದೆ. ರಿಫ್ರೆಶ್ ಮಾಡಿದಾಗ ಹೋಲಿಕೆ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.
 ReviewText.ComparisonStaleSuffix	 · ಹಳೆಯದಾಗಿದೆ
 ReviewText.InlineView	ಇನ್‌ಲೈನ್
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	ಈ ಬದಲಾವಣೆ/ಸಂದರ್�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	ಅನ್ವಯಿಸಿದ ಹೋಲಿಕೆ · ಪರಿಷ್ಕರಣೆಯ ಕರಡುಗಳ ಸ್ಥಳ ಗುರುತಿಸಿಲ್ಲ
 ReviewText.CommittedChangeHeader	ಬದಲಾವಣೆ {0} · {1} · ಅನ್ವಯಿಸಲಾಗಿದೆ
+ReviewText.DraftedChangeHeader	ಬದಲಾವಣೆ {0} · {1} · ಕರಡು
 ReviewText.AcceptKeepsTheRevision	ಪರಿಷ್ಕರಣೆಯ ಪಠ್ಯವನ್ನು ಉಳಿಸಿಕೊಂಡು ಬದಲಾವಣೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸುತ್ತದೆ; ಯಾವ ದಿಕ್ಕಿನಲ್ಲೂ ಏನನ್ನೂ ನಕಲಿಸುವುದಿಲ್ಲ.
 ReviewText.ApplyNext	ಅನ್ವಯಿಸಿ, ಮುಂದಿನದು
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	ತಿದ್ದಿದ ಪಠ್ಯವನ್ನು ಪರಿಷ್ಕರಣೆಯಲ್ಲಿ ಬರೆದು ಮುಂದಿನ ಬದಲಾವಣೆಯನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತದೆ (ತಿದ್ದುಪಡಿ → ಪರಿಷ್ಕರಣೆ); ಮೂಲ ಎಂದಿಗೂ ಬದಲಾಗುವುದಿಲ್ಲ.

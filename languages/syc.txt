@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	ܦܘܪܣܐ ܠܐ ܝܕܝܥܐ
 ReviewText.ComparisonCurrentHelp	ܦܘܚܡܐ ܡܚܘܐ ܡܒܘ̈ܥܐ ܡܫܡ̈ܠܝܐ ܕܗܫܐ.
 ReviewText.ComparisonDraftsPendingHelp	ܦܘܚܡܐ ܡܚܘܐ ܡܒܘ̈ܥܐ ܡܫܡ̈ܠܝܐ؛ ܪ̈ܘܫܡܐ ܕܨܚܚܐ ܡܬܪܨܐ ܡܩܘܝܢ ܘܠܐ ܐܬܦܚܡܘ.
 ReviewText.ComparisonDraftsPendingSuffix	 · ܡܫܡܠܝ / ܪ̈ܘܫܡܐ ܡܩܘܝܢ
+ReviewText.ComparisonIncludesDraftsHelp	ܒܦܘܚܡܐ ܐܝܬ ܐܦ ܪ̈ܘܫܡܐ ܕܨܚܚܐ ܡܬܪܨܐ ܕܠܐ ܥܕܟܝܠ ܐܫܬܡܠܝܘ.
 ReviewText.ComparisonStaleHelp	ܡܒܘܥܐ ܡܫܡܠܝܐ ܐܫܬܚܠܦ. ܦܘܚܡܐ ܡܬܚܕܬ ܟܕ ܬܚܕܬ ܚܙܬܐ.
 ReviewText.ComparisonStaleSuffix	 · ܥܬܝܩ
 ReviewText.InlineView	ܒܣܪܛܐ
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	ܫܘܪܪܐ ܕܩܕܡ ܠܘܩܒܠ PDF ܥܬܩ 
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	ܦܘܚܡܐ ܡܫܡܠܝܐ · ܪ̈ܘܫܡܐ ܕܨܚܚܐ ܡܬܪܨܐ ܠܐ ܡܬܚܙܝܢ
 ReviewText.CommittedChangeHeader	ܫܘܚܠܦܐ ⁨{0}⁩ · ⁨{1}⁩ · ܡܫܡܠܝ
+ReviewText.DraftedChangeHeader	ܫܘܚܠܦܐ ⁨{0}⁩ · ⁨{1}⁩ · ܪܘܫܡܐ
 ReviewText.AcceptKeepsTheRevision	ܢܛܪ ܟܬܝܒܬܐ ܕܨܚܚܐ ܡܬܪܨܐ ܘܪܫܡ ܫܘܚܠܦܐ ܐܝܟ ܒܩܐ؛ ܠܐ ܡܬܥܬܩ ܡܕܡ ܠܐ ܠܗܪܟܐ ܘܠܐ ܠܗܠ.
 ReviewText.ApplyNext	ܫܡܠܐ ܘܙܠ ܠܕܒܬܪ
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	ܟܬܒ ܟܬܝܒܬܐ ܕܐܬܬܪܨܬ ܒܨܚܚܐ ܡܬܪܨܐ ܘܓܒܐ ܫܘܚܠܦܐ ܕܒܬܪ (ܬܘܪܨܐ ← ܨܚܚܐ ܡܬܪܨܐ)؛ ܨܚܚܐ ܩܕܡܝܐ ܠܥܠܡ ܠܐ ܡܫܬܚܠܦ.

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Ukjent ressurs
 ReviewText.ComparisonCurrentHelp	Sammenligningen gjelder kildene slik de er nå, uten utkast.
 ReviewText.ComparisonDraftsPendingHelp	Sammenligningen gjelder kildene uten utkast. Revisjonen har ventende utkast som ikke er sammenlignet.
 ReviewText.ComparisonDraftsPendingSuffix	 · uten utkast / utkast venter
+ReviewText.ComparisonIncludesDraftsHelp	Sammenligningen omfatter utkastene i revisjonen som ennå ikke er tatt i bruk.
 ReviewText.ComparisonStaleHelp	Kilden er endret. Sammenligningen blir ny når du oppdaterer.
 ReviewText.ComparisonStaleSuffix	 · utdatert
 ReviewText.InlineView	I teksten
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Den forrige PDF-kontrollen er utdatert for
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Sammenligning uten utkast · utkast i revisjonen er ikke lokalisert
 ReviewText.CommittedChangeHeader	Endring {0} · {1} · Tatt i bruk
+ReviewText.DraftedChangeHeader	Endring {0} · {1} · Utkast
 ReviewText.AcceptKeepsTheRevision	Beholder teksten i revisjonen og merker endringen som gjennomgått. Ingenting kopieres i noen retning.
 ReviewText.ApplyNext	Bruk og neste
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Skriver den rettede teksten i revisjonen og velger neste endring (rettelse → revisjon). Originalen endres aldri.

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Azaṇta gaēθa
 ReviewText.ComparisonCurrentHelp	Haṇdarəštiš nūrəm varəšta ciθra daēsaiieiti.
 ReviewText.ComparisonDraftsPendingHelp	Haṇdarəštiš varəšta ciθra daēsaiieiti; vīrāstahe upakaršta upamanəmna, nōiṱ haṇdarəšta.
 ReviewText.ComparisonDraftsPendingSuffix	 · varəštəm / upakaršta upamanəmna
+ReviewText.ComparisonIncludesDraftsHelp	Haṇdarəštiš vīrāstahe aniiā upakaršta aipi daēsaiieiti, yā nōiṱ varəšta.
 ReviewText.ComparisonStaleHelp	Varəštəm ciθrəm uruuaēštəm. Haṇdarəštiš nauua bauuaiti yaδa paitinauuaiiāhi.
 ReviewText.ComparisonStaleSuffix	 · hanəm
 ReviewText.InlineView	Aṇtarə.karšō
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Pauruua PDF haiθiiō.parštiš hana ahmā
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Varəšta haṇdarəštiš · vīrāstahe upakaršta nōiṱ vista
 ReviewText.CommittedChangeHeader	Uruuaēsō {0} · {1} · Varəštō
+ReviewText.DraftedChangeHeader	Uruuaēsō {0} · {1} · Upakarštəm
 ReviewText.AcceptKeepsTheRevision	Vīrāstahe mąθrəm dāraiieiti, uruuaēsəm aiβidarəštəm daxšaiieiti; naēciṱ haṇtašiieite.
 ReviewText.ApplyNext	Vərəziia, aparəm
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Ərəš.kərətəm mąθrəm auui vīrāstəm nipaēsaiti, aparəm uruuaēsəm gəuruuaiieiti (ərəš.kərətiš → Vīrāstō); Būnō nauuaciṱ uruuaēsiieite.

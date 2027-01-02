@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Невѣдомаꙗ вещь
 ReviewText.ComparisonCurrentHelp	Съравьненіѥ показаѥтъ нꙑнѣшьнѧѩ съврьшенꙑѩ источьникꙑ.
 ReviewText.ComparisonDraftsPendingHelp	Съравьненіѥ показаѥтъ съврьшенꙑѩ источьникꙑ; прѣдъписи исправленаѥго чаѭтъ и не сѫтъ съравьнени.
 ReviewText.ComparisonDraftsPendingSuffix	 · съврьшено / прѣдъписи чаѭтъ
+ReviewText.ComparisonIncludesDraftsHelp	Съравьненіѥ съдрьжитъ и прѣдъписи исправленаѥго, ѩже не сѫтъ ѥще съврьшенꙑ.
 ReviewText.ComparisonStaleHelp	Съврьшенꙑи источьникъ измѣни сѧ. Съравьненіѥ обновитъ сѧ съ обновленіѥмь.
 ReviewText.ComparisonStaleSuffix	 · ветъхо
 ReviewText.InlineView	Въ строцѣ
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Прѣждьнеѥ оутврьждені�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Съврьшеноѥ съравьненіѥ · прѣдъписи исправленаѥго не обрѣтаѭтъ сѧ
 ReviewText.CommittedChangeHeader	Измѣненіѥ {0} · {1} · Съврьшено
+ReviewText.DraftedChangeHeader	Измѣненіѥ {0} · {1} · Прѣдъписъ
 ReviewText.AcceptKeepsTheRevision	Оставлꙗѥтъ писаніѥ исправленаѥго и назнаменоуѥтъ измѣненіѥ ꙗко расмотрено; ничьтоже не прѣписаѥтъ сѧ ни на ѥдинѫ странѫ.
 ReviewText.ApplyNext	Съврьшити и дале
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Въписаѥтъ исправленіѥ въ исправленоѥ и избираѥтъ грѧдѫщеѥ измѣненіѥ (исправленіѥ → исправленоѥ); прьвообразъ николиже не измѣнꙗѥтъ сѧ.

@@ -18,6 +18,18 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
 
     public Dictionary<int, Control> Blocks { get; } = [];
 
+    /// <summary>What the document shows in the flow, in order.</summary>
+    public IReadOnlyList<Control> Items { get; set; } = [];
+
+    /// <summary>The number of flow items before those of the document.</summary>
+    public int FirstItem { get; set; }
+
+    /// <summary>Where the texts of the document stand in the compared text; null while no comparison is shown.</summary>
+    public IReadOnlyDictionary<IText, TextSegment>? Places { get; set; }
+
+    /// <summary>The places whose differences are marked. The last valid preview of an invalid draft shows none: no comparison can have that draft.</summary>
+    public IReadOnlyDictionary<IText, TextSegment>? MarkedPlaces => Buffer.Error is null ? Places : null;
+
     /// <summary>The pictures that stand between the blocks.</summary>
     public Dictionary<IElement, Control> Pictures { get; } = new( ReferenceEqualityComparer.Instance );
 

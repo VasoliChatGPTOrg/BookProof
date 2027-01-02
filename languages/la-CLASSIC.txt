@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Res ignota
 ReviewText.ComparisonCurrentHelp	Comparatio praesentes fontes receptos ostendit.
 ReviewText.ComparisonDraftsPendingHelp	Comparatio fontes receptos ostendit; adversaria recognitionis suspensa sunt neque comparata.
 ReviewText.ComparisonDraftsPendingSuffix	 · recepta / adversaria suspensa
+ReviewText.ComparisonIncludesDraftsHelp	Comparatio etiam adversaria recognitionis nondum recepta continet.
 ReviewText.ComparisonStaleHelp	Fons receptus mutatus est. Comparatio renovabitur, cum redintegraveris.
 ReviewText.ComparisonStaleSuffix	 · obsoleta
 ReviewText.InlineView	Intra versum
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Prior collatio cum PDF ad hanc mutationem 
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Comparatio recepta · adversaria recognitionis non reperta
 ReviewText.CommittedChangeHeader	Mutatio {0} · {1} · Recepta
+ReviewText.DraftedChangeHeader	Mutatio {0} · {1} · Adversaria
 ReviewText.AcceptKeepsTheRevision	Scriptum recognitionis servat et mutationem iudicatam notat; neutram in partem quicquam exscribitur.
 ReviewText.ApplyNext	Adhibe et perge
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Scriptum correctum in recognitionem scribit et proximam mutationem eligit (correctio → recognitio); exemplar numquam mutatur.

@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	משאב לא ידוע
 ReviewText.ComparisonCurrentHelp	ההשוואה מתארת את הקוד הנוכחי שהוחל.
 ReviewText.ComparisonDraftsPendingHelp	ההשוואה מתארת את הקוד שהוחל; טיוטות של הנוסח המתוקן ממתינות ולא הושוו.
 ReviewText.ComparisonDraftsPendingSuffix	 · הוחל / טיוטות ממתינות
+ReviewText.ComparisonIncludesDraftsHelp	ההשוואה כוללת את טיוטות הנוסח המתוקן שעדיין לא הוחלו.
 ReviewText.ComparisonStaleHelp	הקוד שהוחל השתנה. ההשוואה תתעדכן ברענון.
 ReviewText.ComparisonStaleSuffix	 · לא עדכני
 ReviewText.InlineView	בתוך הטקסט
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	האימות הקודם מול ה-PDF אי
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	השוואת הקוד שהוחל · טיוטות הנוסח המתוקן לא אותרו
 ReviewText.CommittedChangeHeader	שינוי ⁨{0}⁩ · ⁨{1}⁩ · הוחל
+ReviewText.DraftedChangeHeader	שינוי ⁨{0}⁩ · ⁨{1}⁩ · טיוטה
 ReviewText.AcceptKeepsTheRevision	משאיר את טקסט הנוסח המתוקן ומסמן את השינוי כנבדק; דבר אינו מועתק לאף כיוון.
 ReviewText.ApplyNext	החלה ומעבר לבא
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	כותב את הטקסט המתוקן בנוסח המתוקן ובוחר את השינוי הבא (תיקון ← נוסח מתוקן); הנוסח המקורי לעולם אינו משתנה.

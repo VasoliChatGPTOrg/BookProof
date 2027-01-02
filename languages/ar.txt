@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	مورد غير معروف
 ReviewText.ComparisonCurrentHelp	تصف المقارنة المصادر المطبَّقة الحالية.
 ReviewText.ComparisonDraftsPendingHelp	تصف المقارنة المصادر المطبَّقة؛ ومسودات النسخة المنقحة معلّقة ولم تُقارَن.
 ReviewText.ComparisonDraftsPendingSuffix	 · مطبَّق / مسودات معلّقة
+ReviewText.ComparisonIncludesDraftsHelp	تشمل المقارنة مسودات النسخة المنقحة التي لم تُطبَّق بعد.
 ReviewText.ComparisonStaleHelp	تغيّر المصدر المطبَّق. ستُحدَّث المقارنة عند التحديث.
 ReviewText.ComparisonStaleSuffix	 · قديم
 ReviewText.InlineView	ضمن السطر
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	التحقق السابق من PDF قدي�
 ReviewText.ChangeSourceAnchor	⁨{0}⁩: ⁨{1}⁩
 ReviewText.CommittedChangeDraftsExcluded	مقارنة مطبَّقة · لم تُحدَّد مواضع مسودات النسخة المنقحة
 ReviewText.CommittedChangeHeader	التغيير ⁨{0}⁩ · ⁨{1}⁩ · مطبَّق
+ReviewText.DraftedChangeHeader	التغيير ⁨{0}⁩ · ⁨{1}⁩ · مسودة
 ReviewText.AcceptKeepsTheRevision	يُبقي نص النسخة المنقحة ويعلّم التغيير بأنه تمت مراجعته؛ ولا يُنسخ شيء في أي اتجاه.
 ReviewText.ApplyNext	تطبيق والتالي
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	يكتب النص المصحَّح في النسخة المنقحة ويحدد التغيير التالي (التصحيح ← النسخة المنقحة)؛ ولا يتغير الأصل أبدًا.

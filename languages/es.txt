@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Recurso desconocido
 ReviewText.ComparisonCurrentHelp	La comparación describe el código fuente aplicado actual.
 ReviewText.ComparisonDraftsPendingHelp	La comparación describe el código fuente aplicado; hay borradores de la Revisión pendientes que no se han comparado.
 ReviewText.ComparisonDraftsPendingSuffix	 · aplicados / borradores pendientes
+ReviewText.ComparisonIncludesDraftsHelp	La comparación incluye los borradores de la Revisión que aún no se han aplicado.
 ReviewText.ComparisonStaleHelp	El código fuente aplicado cambió. La comparación se pondrá al día al actualizar.
 ReviewText.ComparisonStaleSuffix	 · desactualizados
 ReviewText.InlineView	En línea
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	La verificación anterior con el PDF está
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Comparación aplicada · borradores de la Revisión sin localizar
 ReviewText.CommittedChangeHeader	Cambio {0} · {1} · Aplicado
+ReviewText.DraftedChangeHeader	Cambio {0} · {1} · Borrador
 ReviewText.AcceptKeepsTheRevision	Conserva el texto de la Revisión y marca el cambio como revisado; no se copia nada en ningún sentido.
 ReviewText.ApplyNext	Aplicar y seguir
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Escribe el texto corregido en la Revisión y selecciona el cambio siguiente (corrección → Revisión); el Original nunca cambia.

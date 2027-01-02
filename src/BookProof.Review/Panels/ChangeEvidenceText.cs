@@ -1,14 +1,15 @@
 namespace Vipl.BookProof.Review;
 
-/// <summary>Describes the committed sources and the state of PDF verification for the selected change.</summary>
+/// <summary>Describes the compared sources and the state of PDF verification for the selected change.</summary>
 public static class ChangeEvidenceText
 {
-    public static string Describe( TextChange change, Comparison comparison, bool drafts, PdfVerification? verification, bool stale, string? navigation )
+    public static string Describe( TextChange change, Comparison comparison, DraftCoverage drafts, PdfVerification? verification, bool stale, string? navigation )
     {
-        var text = ControlsText.Format( ReviewText.CommittedChangeHeader, change.Number, ChangesPanel.KindLabel( change.Category ) )
+        var header = drafts == DraftCoverage.Compared ? ReviewText.DraftedChangeHeader : ReviewText.CommittedChangeHeader;
+        var text = ControlsText.Format( header, change.Number, ChangesPanel.KindLabel( change.Category ) )
                    + "\n" + Detail( comparison.Before, change.BeforeStart, ControlsText.Original )
                    + "\n" + Detail( comparison.After, change.AfterStart, ControlsText.Revision );
-        if ( drafts )
+        if ( drafts == DraftCoverage.Waiting )
         {
             text += "\n" + ReviewText.CommittedChangeDraftsExcluded;
         }

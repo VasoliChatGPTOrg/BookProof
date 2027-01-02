@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	অজানা রিসোর্স
 ReviewText.ComparisonCurrentHelp	তুলনাটি বর্তমান প্রয়োগকৃত উৎসের।
 ReviewText.ComparisonDraftsPendingHelp	তুলনাটি প্রয়োগকৃত উৎসের; সংশোধিত পাঠের খসড়া অপেক্ষমাণ এবং তুলনা করা হয়নি।
 ReviewText.ComparisonDraftsPendingSuffix	 · প্রয়োগকৃত / খসড়া অপেক্ষমাণ
+ReviewText.ComparisonIncludesDraftsHelp	তুলনায় সংশোধিত পাঠের সেই খসড়াগুলিও আছে যেগুলি এখনও প্রয়োগ করা হয়নি।
 ReviewText.ComparisonStaleHelp	প্রয়োগকৃত উৎস পরিবর্তিত হয়েছে। রিফ্রেশ করলে তুলনা আপডেট হবে।
 ReviewText.ComparisonStaleSuffix	 · পুরোনো
 ReviewText.InlineView	ইনলাইন
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	এই পরিবর্তন/প্র�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	প্রয়োগকৃত তুলনা · সংশোধিত পাঠের খসড়ার স্থান দেখানো হয় না
 ReviewText.CommittedChangeHeader	পরিবর্তন {0} · {1} · প্রয়োগকৃত
+ReviewText.DraftedChangeHeader	পরিবর্তন {0} · {1} · খসড়া
 ReviewText.AcceptKeepsTheRevision	সংশোধিত পাঠের টেক্সট রেখে পরিবর্তনটি পর্যালোচিত হিসেবে চিহ্নিত করে; কোনো দিকেই কিছু কপি করা হয় না।
 ReviewText.ApplyNext	প্রয়োগ ও পরবর্তী
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	সংশোধন করা টেক্সট সংশোধিত পাঠে লেখে এবং পরবর্তী পরিবর্তন নির্বাচন করে (সংশোধন → সংশোধিত পাঠ); মূল পাঠ কখনো বদলায় না।

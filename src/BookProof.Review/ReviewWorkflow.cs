@@ -9,6 +9,13 @@ public interface IReviewWorkspaceHost
     WorkspaceState State { get; }
     ReviewSession? Decisions { get; }
     ReviewAnalysis Analysis { get; }
+
+    /// <summary>The comparison that the workspace shows, with the drafts of the last typing pause when there are any (#739).</summary>
+    Comparison? Comparison { get; }
+
+    /// <summary>Whether that comparison has every draft in it.</summary>
+    bool ComparesDrafts { get; }
+
     ChangesPanel Changes { get; }
     bool Closed { get; }
     SuppressionScope Rendering { get; }
@@ -147,7 +154,7 @@ public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScop
 
     private Task ApplyAsync( ChangeReviewAction action ) => _reviewActions.RunAsync( async work =>
     {
-        if ( Comparison is not { } comparison || Selected is not { } change )
+        if ( _listed is not { } comparison || Selected is not { } change )
             return;
         var session = host.Session;
         var correction = Correction.After.Text ?? "";
@@ -212,7 +219,7 @@ public sealed partial class ReviewWorkflow( IReviewWorkspaceHost host, INameScop
     public ReviewQueue CurrentReviewQueue()
     {
         var changes = host.Changes;
-        return new( Comparison,
+        return new( _listed,
             Current,
             Selected,
             Correction.After.Text,

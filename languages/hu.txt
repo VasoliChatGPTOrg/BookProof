@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Ismeretlen erőforrás
 ReviewText.ComparisonCurrentHelp	Az összehasonlítás az aktuális véglegesített forrásokat írja le.
 ReviewText.ComparisonDraftsPendingHelp	Az összehasonlítás a véglegesített forrásokat írja le; a revízió piszkozatai függőben vannak, és nem szerepelnek benne.
 ReviewText.ComparisonDraftsPendingSuffix	 · véglegesített / függő piszkozatok
+ReviewText.ComparisonIncludesDraftsHelp	Az összehasonlítás tartalmazza a revízió még nem véglegesített piszkozatait is.
 ReviewText.ComparisonStaleHelp	A véglegesített forrás megváltozott. Az összehasonlítás frissítéskor újul meg.
 ReviewText.ComparisonStaleSuffix	 · elavult
 ReviewText.InlineView	Egyben
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	A korábbi PDF-ellenőrzés ennél a vált
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Véglegesített összehasonlítás · a revízió piszkozatai nélkül
 ReviewText.CommittedChangeHeader	{0}. változás · {1} · Véglegesített
+ReviewText.DraftedChangeHeader	{0}. változás · {1} · Piszkozat
 ReviewText.AcceptKeepsTheRevision	Megtartja a revízió szövegét, és átnézettként jelöli meg a változást; egyik irányban sem történik másolás.
 ReviewText.ApplyNext	Alkalmazás és tovább
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Beírja a javított szöveget a revízióba, és kijelöli a következő változást (javítás → Revízió); az Eredeti soha nem változik.

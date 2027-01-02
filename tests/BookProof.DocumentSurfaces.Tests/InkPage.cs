@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.TextComparison;
 using Vipl.BookProof.UI.Themes;
 using InkMode = Vipl.BookProof.DocumentSurfaces.DesignInkController.InkMode;
 
@@ -25,6 +26,8 @@ internal sealed class InkPage : IDisposable
 
     public DocumentFlowPanel Flow { get; }
 
+    public DocumentFlowRenderer Pages { get; }
+
     public ScrollViewer Scroll { get; }
 
     public DesignInkController Tools { get; }
@@ -33,7 +36,7 @@ internal sealed class InkPage : IDisposable
 
     public List<string> Reports { get; } = [];
 
-    public InkPage( string body, EditingSession? session = null, double width = 640, double zoom = 1 )
+    public InkPage( string body, EditingSession? session = null, double width = 640, double zoom = 1, Comparison? comparison = null )
     {
         Session = session ?? new();
         Window = new()
@@ -49,13 +52,13 @@ internal sealed class InkPage : IDisposable
         Document = new( Buffer, null );
         Tools = new( () => Session, () => Brushes, Settle, Reports.Add );
         DocumentPresentation presentation = new();
-        DesignTextRenderer renderer = new( Window, BookSide.Revision, false, null, presentation, Session.Workspace );
+        DesignTextRenderer renderer = new( Window, BookSide.Revision, false, comparison, presentation, Session.Workspace );
         Flow = DocumentFlowRenderer.CreatePanel( Session.Workspace, null, presentation, renderer );
-        DocumentFlowRenderer pages = new( Flow, renderer, new( exception => throw new InvalidOperationException( "The page failed.", exception ) ) );
+        Pages = new( Flow, renderer, new( exception => throw new InvalidOperationException( "The page failed.", exception ) ) );
         Tools.Attach( Flow.InkLayer );
         Tools.Show( Flow.InkLayer, Document, renderer.TextScale( zoom ) );
-        pages.Append( Document, zoom, false );
-        Window.Content = Scroll = pages.CreateScrollViewer();
+        Pages.Append( Document, zoom, false );
+        Window.Content = Scroll = Pages.CreateScrollViewer();
         Window.Show();
         Settle();
     }

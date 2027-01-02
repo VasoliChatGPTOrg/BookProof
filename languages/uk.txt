@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Невідомий ресурс
 ReviewText.ComparisonCurrentHelp	Порівняння описує поточний застосований вихідний код.
 ReviewText.ComparisonDraftsPendingHelp	Порівняння описує застосований вихідний код; чернетки редакції ще не застосовано й не порівняно.
 ReviewText.ComparisonDraftsPendingSuffix	 · застосовано / є чернетки
+ReviewText.ComparisonIncludesDraftsHelp	Порівняння охоплює чернетки редакції, які ще не застосовано.
 ReviewText.ComparisonStaleHelp	Застосований вихідний код змінився. Порівняння оновиться під час наступного оновлення.
 ReviewText.ComparisonStaleSuffix	 · застаріле
 ReviewText.InlineView	У тексті
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Попередня перевірка за
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Порівняння застосованого вмісту · чернетки редакції не враховано
 ReviewText.CommittedChangeHeader	Зміна {0} · {1} · Застосовано
+ReviewText.DraftedChangeHeader	Зміна {0} · {1} · Чернетка
 ReviewText.AcceptKeepsTheRevision	Залишає текст редакції та позначає зміну як розглянуту; нічого не копіюється в жодному напрямку.
 ReviewText.ApplyNext	Застосувати й далі
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Записує виправлений текст у редакцію та вибирає наступну зміну (виправлення → Редакція); Оригінал ніколи не змінюється.

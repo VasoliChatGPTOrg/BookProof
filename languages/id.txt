@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Sumber daya tidak diketahui
 ReviewText.ComparisonCurrentHelp	Perbandingan menggambarkan sumber yang diterapkan saat ini.
 ReviewText.ComparisonDraftsPendingHelp	Perbandingan menggambarkan sumber yang diterapkan; ada draf revisi tertunda yang belum dibandingkan.
 ReviewText.ComparisonDraftsPendingSuffix	 · diterapkan / draf tertunda
+ReviewText.ComparisonIncludesDraftsHelp	Perbandingan mencakup draf revisi yang belum diterapkan.
 ReviewText.ComparisonStaleHelp	Sumber yang diterapkan berubah. Perbandingan akan diperbarui saat disegarkan.
 ReviewText.ComparisonStaleSuffix	 · usang
 ReviewText.InlineView	Sebaris
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Verifikasi PDF sebelumnya usang untuk peru
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Perbandingan yang diterapkan · lokasi draf revisi tidak ditentukan
 ReviewText.CommittedChangeHeader	Perubahan {0} · {1} · Diterapkan
+ReviewText.DraftedChangeHeader	Perubahan {0} · {1} · Draf
 ReviewText.AcceptKeepsTheRevision	Mempertahankan teks revisi dan menandai perubahan sebagai ditinjau; tidak ada yang disalin ke arah mana pun.
 ReviewText.ApplyNext	Terapkan & lanjut
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Menulis teks koreksi ke dalam revisi dan memilih perubahan berikutnya (koreksi → Revisi); teks asli tidak pernah berubah.

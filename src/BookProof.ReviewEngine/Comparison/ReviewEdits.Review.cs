@@ -12,7 +12,7 @@ public sealed record ChangeReviewResult( bool ContentChanged, bool DecisionChang
 public static partial class ReviewEdits
 {
     /// <summary>
-    /// Accept records a decision and leaves drafts alone. Restore and Apply are Revision transactions under the draft policy:
+    /// Accept records a decision about the books with their valid drafts and leaves the drafts alone. Restore and Apply are Revision transactions under the draft policy:
     /// valid pending drafts commit with the correction in one step, and the hunk is found again after them, so a hunk the
     /// drafts changed is refused as stale with nothing committed.
     /// </summary>

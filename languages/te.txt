@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	తెలియని వనరు
 ReviewText.ComparisonCurrentHelp	పోలిక ప్రస్తుతం వర్తింపజేసిన మూలాలను వివరిస్తుంది.
 ReviewText.ComparisonDraftsPendingHelp	పోలిక వర్తింపజేసిన మూలాలను వివరిస్తుంది; సవరణ ప్రతి డ్రాఫ్ట్‌లు పెండింగ్‌లో ఉన్నాయి, వాటిని పోల్చలేదు.
 ReviewText.ComparisonDraftsPendingSuffix	 · వర్తింపజేసినవి / డ్రాఫ్ట్‌లు పెండింగ్
+ReviewText.ComparisonIncludesDraftsHelp	పోలికలో ఇంకా వర్తింపజేయని సవరణ ప్రతి డ్రాఫ్ట్‌లు కూడా ఉన్నాయి.
 ReviewText.ComparisonStaleHelp	వర్తింపజేసిన మూలం మారింది. రిఫ్రెష్ చేసినప్పుడు పోలిక అప్‌డేట్ అవుతుంది.
 ReviewText.ComparisonStaleSuffix	 · పాతబడింది
 ReviewText.InlineView	ఇన్‌లైన్
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	ఈ మార్పు/సందర్భ�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	వర్తింపజేసిన వాటి పోలిక · సవరణ ప్రతి డ్రాఫ్ట్‌ల స్థానం చూపలేదు
 ReviewText.CommittedChangeHeader	మార్పు {0} · {1} · వర్తింపజేసినది
+ReviewText.DraftedChangeHeader	మార్పు {0} · {1} · డ్రాఫ్ట్
 ReviewText.AcceptKeepsTheRevision	సవరణ ప్రతి టెక్స్ట్‌ను అలాగే ఉంచి, మార్పును సమీక్షించినట్లు గుర్తిస్తుంది; ఏ వైపుకూ ఏదీ కాపీ కాదు.
 ReviewText.ApplyNext	వర్తింపజేసి ముందుకు
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	దిద్దిన టెక్స్ట్‌ను సవరణ ప్రతిలో రాసి, తదుపరి మార్పును ఎంచుకుంటుంది (దిద్దుబాటు → సవరణ ప్రతి); అసలు ప్రతి ఎప్పుడూ మారదు.

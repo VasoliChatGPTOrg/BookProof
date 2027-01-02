@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Ἄγνωστον ἐφόδιον
 ReviewText.ComparisonCurrentHelp	Ἡ παραβολὴ δηλοῖ τὰς νῦν κεκυρωμένας πηγάς.
 ReviewText.ComparisonDraftsPendingHelp	Ἡ παραβολὴ δηλοῖ τὰς κεκυρωμένας πηγάς· σχεδιάσματα δὲ τῆς Διορθώσεως μέλλει καὶ οὔπω παραβέβληται.
 ReviewText.ComparisonDraftsPendingSuffix	 · κεκυρωμένα / μέλλοντα σχεδιάσματα
+ReviewText.ComparisonIncludesDraftsHelp	Ἡ παραβολὴ περιέχει καὶ τὰ τῆς Διορθώσεως σχεδιάσματα τὰ οὔπω κεκυρωμένα.
 ReviewText.ComparisonStaleHelp	Ἡ κεκυρωμένη πηγὴ μετεβλήθη. Ἡ παραβολὴ ἀνανεωθήσεται σὺν τῇ ἀνανεώσει.
 ReviewText.ComparisonStaleSuffix	 · ἕωλος
 ReviewText.InlineView	Ἐν τῷ κειμένῳ
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Ἡ προτέρα πρὸς τὸ PDF β�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Κεκυρωμένη παραβολή · τὰ σχεδιάσματα τῆς Διορθώσεως οὐ ζητεῖται
 ReviewText.CommittedChangeHeader	Μεταβολὴ {0} · {1} · Κεκυρωμένη
+ReviewText.DraftedChangeHeader	Μεταβολὴ {0} · {1} · Σχεδίασμα
 ReviewText.AcceptKeepsTheRevision	Φυλάττει τὸ κείμενον τῆς Διορθώσεως καὶ σημαίνει τὴν μεταβολὴν ὡς ἐξητασμένην· οὐδὲν οὐδετέρωσε ἀντιγράφεται.
 ReviewText.ApplyNext	Ἐφαρμόσαι καὶ ἑπομένη
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Γράφει τὸ ἐπανορθωθὲν κείμενον εἰς τὴν Διόρθωσιν καὶ ἐκλέγεται τὴν ἑπομένην μεταβολήν (ἐπανόρθωμα → Διόρθωσις)· τὸ Ἀρχέτυπον οὐδέποτε μεταβάλλεται.

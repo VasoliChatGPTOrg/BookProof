@@ -41,12 +41,33 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
     private DesignTextRenderer NewDesignRenderer( BookSide side, DocumentPresentation presentation, UniformComparison? uniform ) => new( host.Theme,
         side,
         State.DarkPaper,
-        State.Mode == WorkMode.Compare && ( State.ShowOcrDifferences || uniform is not null ) ? host.LiveComparison : null,
+        ShownComparison( uniform ),
         presentation,
         State,
         BookFontFaces.For( Session.BookFor( side ) ),
         host.Reading,
         uniform );
+
+    private Comparison? ShownComparison( UniformComparison? uniform ) =>
+        State.Mode == WorkMode.Compare && ( State.ShowOcrDifferences || uniform is not null ) ? host.LiveComparison : null;
+
+    /// <summary>
+    /// Shows the workspace's newest comparison in both texts while the reader works in them (#739): the marks, the gaps and the rows of uniform
+    /// typography follow, and the controls, the caret and the place of the text in the window stay.
+    /// </summary>
+    public void ShowComparison()
+    {
+        var uniform = host.ActiveUniformComparison;
+        var comparison = ShownComparison( uniform );
+        foreach ( var side in Enum.GetValues<BookSide>() )
+        {
+            host.Views[ side ].Compare( comparison );
+        }
+        if ( uniform is not null )
+        {
+            host.QueueUniformComparisonWidth();
+        }
+    }
 
     public Control Render( SourceBuffer[] buffers, bool split = false )
     {
@@ -59,6 +80,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( side ), presentation, renderer,
             uniform is null ? null : new( host.QueueUniformComparisonWidth ) );
         DocumentFlowRenderer pages = new( flow, renderer, host.Events );
+        pane.AddDesignPages( pages );
         host.InkInput.Attach( flow.InkLayer );
 
         var documents = buffers.Select( buffer => pane.OpenDesign( buffer, Session.BookFor( side ) ) ).ToArray();
@@ -167,14 +189,14 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
 
         IBrush AnnotationBrush( string color ) => DesignTextBlock.AnnotationBrush( host.Theme, color );
 
-        Control Decorate( int index, SelectableTextBlock display, IReadOnlyDictionary<IText, int>? positions )
+        Control Decorate( int index, SelectableTextBlock display )
         {
             if ( display is DesignTextBlock block )
             {
                 block.ShowAnnotations( index, document.AnnotationSpans( Session ), AnnotationBrush );
             }
             flow.InkLayer.InvalidateVisual();
-            var paragraph = BindDesignParagraph( document, index, document.Model.Blocks[ index ], display, renderer, positions );
+            var paragraph = BindDesignParagraph( document, index, document.Model.Blocks[ index ], display, renderer );
             RestoreDesignSelection( buffer, index, display );
             return paragraph;
         }
@@ -230,13 +252,13 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
     }
 
     private Control BindDesignParagraph( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,
-        DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions )
+        DesignTextRenderer renderer )
     {
         var buffer = document.Buffer;
         var refreshingDisplay = new StrongBox<bool>();
         BindDesignDisplay( document, blockIndex, element, display, refreshingDisplay );
         if ( !buffer.ReadOnly && buffer.Error is null && !DesignTextRenderer.HasUnrenderedText( element ) && document.Model.CanEditBlock( element ) )
-            return DesignParagraphEditor( document, blockIndex, element, display, renderer, positions, refreshingDisplay );
+            return DesignParagraphEditor( document, blockIndex, element, display, renderer, refreshingDisplay );
         var help = buffer switch
         {
             { ReadOnly: true } => ControlsText.Format( DocumentSurfacesText.ReadOnlyOriginalSelectTextToCopy, buffer.Path, host.CopyShortcut ),
@@ -339,7 +361,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
 
     /// <summary>An editable paragraph opens the native text editor on a click and refills the rendered display when it closes.</summary>
     private EditableDesignParagraph DesignParagraphEditor( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,
-        DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions, StrongBox<bool> refreshingDisplay )
+        DesignTextRenderer renderer, StrongBox<bool> refreshingDisplay )
     {
         var buffer = document.Buffer;
         var edit = new DesignParagraphTextBox( element, display, renderer.UsesUniformTypography );
@@ -380,7 +402,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             refreshingDisplay.Value = true;
             try
             {
-                renderer.Fill( display, element, buffer.Modified ? null : positions );
+                renderer.Fill( display, element, document.MarkedPlaces );
                 RestoreDesignSelection( buffer, blockIndex, display );
                 display.IsVisible = true;
                 edit.IsVisible = false;

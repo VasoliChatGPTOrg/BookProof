@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Hindi alam na resource
 ReviewText.ComparisonCurrentHelp	Inilalarawan ng paghahambing ang mga kasalukuyang na-commit na source.
 ReviewText.ComparisonDraftsPendingHelp	Inilalarawan ng paghahambing ang mga na-commit na source; may mga nakabinbing draft ng rebisyon na hindi pa naihahambing.
 ReviewText.ComparisonDraftsPendingSuffix	 · na-commit / may nakabinbing draft
+ReviewText.ComparisonIncludesDraftsHelp	Kasama sa paghahambing ang mga draft ng rebisyon na hindi pa naka-commit.
 ReviewText.ComparisonStaleHelp	Nagbago ang na-commit na source. Maa-update ang paghahambing kapag nag-refresh.
 ReviewText.ComparisonStaleSuffix	 · luma na
 ReviewText.InlineView	Inline
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Luma na ang nakaraang pag-verify sa PDF pa
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Na-commit na paghahambing · hindi hinanap ang mga draft ng rebisyon
 ReviewText.CommittedChangeHeader	Pagbabago {0} · {1} · Na-commit
+ReviewText.DraftedChangeHeader	Pagbabago {0} · {1} · Draft
 ReviewText.AcceptKeepsTheRevision	Pinapanatili ang teksto ng rebisyon at minamarkahang nasuri ang pagbabago; walang kinokopya sa alinmang direksyon.
 ReviewText.ApplyNext	Ilapat at susunod
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Isinusulat ang iwinastong teksto sa rebisyon at pinipili ang susunod na pagbabago (pagwawasto → Rebisyon); hindi kailanman nagbabago ang Orihinal.

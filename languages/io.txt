@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Nekonocata rezurso
 ReviewText.ComparisonCurrentHelp	La komparo deskriptas la nuna aplikita fonti.
 ReviewText.ComparisonDraftsPendingHelp	La komparo deskriptas aplikita fonti; kladi dil revizuro vartas e ne komparesis.
 ReviewText.ComparisonDraftsPendingSuffix	 · aplikita / kladi vartas
+ReviewText.ComparisonIncludesDraftsHelp	La komparo inkluzas la kladi dil revizuro qui ankore ne esas aplikita.
 ReviewText.ComparisonStaleHelp	La aplikita fonto chanjesis. La komparo aktualigesos ye la rifreshigo.
 ReviewText.ComparisonStaleSuffix	 · obsoleta
 ReviewText.InlineView	En lineo
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	La antea PDF-verifiko esas obsoleta por ca
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Aplikita komparo · kladi dil revizuro ne lokizita
 ReviewText.CommittedChangeHeader	Chanjo {0} · {1} · Aplikita
+ReviewText.DraftedChangeHeader	Chanjo {0} · {1} · Klado
 ReviewText.AcceptKeepsTheRevision	Retenas la texto dil revizuro e markizas la chanjo kom examenita; nulo kopiesas en irga direciono.
 ReviewText.ApplyNext	Aplikar e sequanta
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Skribas la korektigita texto aden la revizuro e selektas la sequanta chanjo (korektigo → revizuro); la originalo nulatempe chanjesas.

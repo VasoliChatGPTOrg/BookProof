@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	अज्ञातं ग्रन्थाङ�
 ReviewText.ComparisonCurrentHelp	तुलना वर्तमानान् स्थिरीकृतान् आकरान् वर्णयति।
 ReviewText.ComparisonDraftsPendingHelp	तुलना स्थिरीकृतान् आकरान् वर्णयति; शोधितपाठस्य पाण्डुलेखाः प्रतीक्षमाणाः, न च तुलिताः।
 ReviewText.ComparisonDraftsPendingSuffix	 · स्थिरीकृतम् / पाण्डुलेखाः प्रतीक्षमाणाः
+ReviewText.ComparisonIncludesDraftsHelp	तुलना शोधितपाठस्य अद्यापि अस्थिरीकृतान् पाण्डुलेखान् अपि समाविशति।
 ReviewText.ComparisonStaleHelp	स्थिरीकृतः आकरः परिवर्तितः। नवीकरणेन तुलना अद्यतनीभविष्यति।
 ReviewText.ComparisonStaleSuffix	 · कालातीतम्
 ReviewText.InlineView	पङ्क्त्यन्तर्गतम्
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	पूर्वं PDF-प्रमाण�
 ReviewText.ChangeSourceAnchor	{0} – {1}
 ReviewText.CommittedChangeDraftsExcluded	स्थिरीकृता तुलना · शोधितपाण्डुलेखानां स्थानं न निर्दिष्टम्
 ReviewText.CommittedChangeHeader	परिवर्तनम् {0} · {1} · स्थिरीकृतम्
+ReviewText.DraftedChangeHeader	परिवर्तनम् {0} · {1} · पाण्डुलेखः
 ReviewText.AcceptKeepsTheRevision	शोधितपाठः रक्ष्यते, परिवर्तनं च समीक्षितत्वेन अङ्क्यते; कस्यामपि दिशि किमपि न प्रतिलिख्यते।
 ReviewText.ApplyNext	प्रयुज्य अग्रिमम्
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	शोधनपाठः शोधितपाठे लिख्यते, अग्रिमं परिवर्तनं च चीयते (शोधनम् → शोधितम्); मूलपाठः कदापि न परिवर्तते।

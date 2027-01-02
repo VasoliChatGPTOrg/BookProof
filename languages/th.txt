@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	ทรัพยากรที่ไม่ร�
 ReviewText.ComparisonCurrentHelp	การเปรียบเทียบแสดงซอร์สปัจจุบันที่นำไปใช้แล้ว
 ReviewText.ComparisonDraftsPendingHelp	การเปรียบเทียบแสดงซอร์สที่นำไปใช้แล้ว ฉบับร่างของฉบับแก้ไขยังรอดำเนินการและไม่ได้นำมาเปรียบเทียบ
 ReviewText.ComparisonDraftsPendingSuffix	 · นำไปใช้แล้ว / ฉบับร่างรอดำเนินการ
+ReviewText.ComparisonIncludesDraftsHelp	การเปรียบเทียบรวมฉบับร่างของฉบับแก้ไขที่ยังไม่ได้นำไปใช้
 ReviewText.ComparisonStaleHelp	ซอร์สที่นำไปใช้แล้วเปลี่ยนไป การเปรียบเทียบจะอัปเดตเมื่อรีเฟรช
 ReviewText.ComparisonStaleSuffix	 · ล้าสมัย
 ReviewText.InlineView	อินไลน์
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	การตรวจยืนยันก
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	การเปรียบเทียบซอร์สที่นำไปใช้แล้ว · ไม่ได้ระบุตำแหน่งในฉบับร่างของฉบับแก้ไข
 ReviewText.CommittedChangeHeader	การเปลี่ยนแปลง {0} · {1} · นำไปใช้แล้ว
+ReviewText.DraftedChangeHeader	การเปลี่ยนแปลง {0} · {1} · ฉบับร่าง
 ReviewText.AcceptKeepsTheRevision	คงข้อความของฉบับแก้ไขไว้และทำเครื่องหมายว่าตรวจทานการเปลี่ยนแปลงแล้ว ไม่มีการคัดลอกไปทางใดทั้งสิ้น
 ReviewText.ApplyNext	นำไปใช้และไปต่อ
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	เขียนข้อความที่แก้แล้วลงในฉบับแก้ไขและเลือกการเปลี่ยนแปลงถัดไป (คำแก้ไข → ฉบับแก้ไข) ต้นฉบับจะไม่ถูกเปลี่ยนแปลง

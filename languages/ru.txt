@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Неизвестный ресурс
 ReviewText.ComparisonCurrentHelp	Сравнение описывает текущий зафиксированный исходный код.
 ReviewText.ComparisonDraftsPendingHelp	Сравнение описывает зафиксированный исходный код; ожидающие черновики редакции не сравнивались.
 ReviewText.ComparisonDraftsPendingSuffix	 · зафиксировано / есть черновики
+ReviewText.ComparisonIncludesDraftsHelp	Сравнение включает черновики редакции, которые ещё не зафиксированы.
 ReviewText.ComparisonStaleHelp	Зафиксированный исходный код изменился. Сравнение обновится при следующем обновлении.
 ReviewText.ComparisonStaleSuffix	 · устарело
 ReviewText.InlineView	В тексте
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Прежняя сверка с PDF уст�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Сравнение зафиксированного исходного кода · черновики редакции не учтены
 ReviewText.CommittedChangeHeader	Изменение {0} · {1} · Зафиксировано
+ReviewText.DraftedChangeHeader	Изменение {0} · {1} · Черновик
 ReviewText.AcceptKeepsTheRevision	Сохраняет текст редакции и отмечает изменение как рассмотренное; ничего не копируется ни в одну сторону.
 ReviewText.ApplyNext	Применить и далее
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Записывает исправленный текст в редакцию и выбирает следующее изменение (исправление → редакция); оригинал никогда не меняется.

@@ -628,6 +628,31 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         Assert.False( replaced.CanKeepSelectionFrom( problems ) );
     }
 
+    /// <summary>The workspace's monitor of a session's drafts, told of every change as the window tells it, with the number of results it published.</summary>
+    private sealed class MonitoredDrafts : IDisposable
+    {
+        private readonly SessionScope<EditingSession> _scope;
+        private readonly IDisposable _observation;
+
+        internal MonitoredDrafts( IServiceProvider workspace, EditingSession session )
+        {
+            _scope = new( workspace.GetRequiredService<IServiceScopeFactory>(), session );
+            Monitor = _scope.Find<DraftReviewMonitor>()!;
+            Monitor.Published += () => Updates ++;
+            _observation = session.ObserveChanges( deliver => deliver(), _ => _scope.OnChanged() );
+        }
+
+        internal DraftReviewMonitor Monitor { get; }
+
+        internal int Updates { get; private set; }
+
+        public void Dispose()
+        {
+            _observation.Dispose();
+            _scope.Dispose();
+        }
+    }
+
     // #648 and #634: only the latest valid draft can update the validation status, with no committed edit.
     [ Fact( DisplayName = "Draft review replaces delayed analysis and clears stale results on invalid input" ) ]
     public async Task DraftReviewChanges()
@@ -637,11 +662,8 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         var book = session.Project.After!;
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var committed = buffer.Draft;
-        using var scope = new SessionScope<EditingSession>( workspace.GetRequiredService<IServiceScopeFactory>(), session );
-        var monitor = scope.Find<DraftReviewMonitor>()!;
-        var updates = 0;
-        monitor.Published += () => updates ++;
-        using var observation = session.ObserveChanges( deliver => deliver(), _ => scope.OnChanged() );
+        using MonitoredDrafts drafts = new( workspace, session );
+        var monitor = drafts.Monitor;
         monitor.Delay = Timeout.InfiniteTimeSpan;
         session.UpdateDraft( buffer, committed.Replace( "universal", "first", StringComparison.Ordinal ) );
         var pending = monitor.Pending;
@@ -649,11 +671,75 @@ public sealed partial class FindingsSuite : BookFixtureSuite
         monitor.Delay = TimeSpan.Zero;
         session.UpdateDraft( buffer, committed.Replace( "universal", "second", StringComparison.Ordinal ) );
         await Task.WhenAll( pending, monitor.Pending ).WaitAsync( InspectionTimeout, TestContext.Current.CancellationToken );
-        Assert.True( updates == 1 && monitor.Current?.Version == session.ChangeVersion );
+        Assert.True( drafts.Updates == 1 && monitor.Current?.Version == session.ChangeVersion );
         Assert.True( monitor.Current?.Validation.Version == session.ChangeVersion );
         session.UpdateDraft( buffer, "<html" );
-        Assert.True( updates == 1 && monitor.Current is null && buffer.Error is not null );
+        Assert.True( drafts.Updates == 1 && monitor.Current is null && buffer.Error is not null );
         Assert.True( ReferenceEquals( book, session.Project.After ) && book.GetDocumentSource( buffer.Path ) == committed && !session.CanUndo );
+    }
+
+    // #739 ("Update matches, counts and linked positions after a typing pause without manual refresh"; "Discard stale results after further input or a
+    // book switch"; "Repeat after undo"). Between two pauses the comparison of the last one stays, so the marks do not go back while the reader types.
+    [ Fact( DisplayName = "The workspace compares the drafts after every pause, keeps that comparison while the reader types and returns to the books after undo" ) ]
+    public async Task ComparesDraftsAfterEveryPause()
+    {
+        await using var workspace = ModuleComposition.Build( new ServiceCollection(), [ new FindingsModule() ] );
+        var analysis = workspace.GetRequiredService<ReviewAnalysis>();
+        var session = await RegistrySession();
+        session.SetBook( BookSide.Original, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
+        using MonitoredDrafts drafts = new( workspace, session );
+        var monitor = drafts.Monitor;
+        await AnalyzeAsync();
+        var committed = analysis.Comparison!;
+        Assert.True( ReferenceEquals( committed, monitor.Comparison ) && committed.Changes.Count == 0 && !monitor.ComparesDrafts );
+
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var source = buffer.Draft;
+        await TypeAsync( "first" );
+        var first = monitor.Comparison!;
+        Assert.Equal( ( true, "first", 1 ), ( monitor.ComparesDrafts, Assert.Single( first.Changes ).AfterText, drafts.Updates ) );
+
+        // Further input makes the comparison old, but it stays until the next pause.
+        monitor.Delay = Timeout.InfiniteTimeSpan;
+        session.UpdateDraft( buffer, source.Replace( "universal", "second", StringComparison.Ordinal ) );
+        Assert.True( ReferenceEquals( first, monitor.Comparison ) && !monitor.ComparesDrafts && monitor.Current is null );
+        monitor.Delay = TimeSpan.Zero;
+        await TypeAsync( "third" );
+        Assert.Equal( ( true, "third", 2 ), ( monitor.ComparesDrafts, Assert.Single( monitor.Comparison!.Changes ).AfterText, drafts.Updates ) );
+
+        // Undo leaves no draft, so the comparison of the books applies again.
+        session.UpdateDraft( buffer, source );
+        await monitor.Pending.WaitAsync( InspectionTimeout, TestContext.Current.CancellationToken );
+        Assert.True( !session.HasDrafts && ReferenceEquals( committed, monitor.Comparison ) && !monitor.ComparesDrafts && drafts.Updates == 3 );
+
+        // Other comparison options compare the books anew, and the drafts that wait with them.
+        await TypeAsync( "fourth" );
+        session.ChangeComparisonOptions( session.Project.Options with
+        {
+            IgnoreSoftHyphens = !session.Project.Options.IgnoreSoftHyphens
+        } );
+        await monitor.Pending.WaitAsync( InspectionTimeout, TestContext.Current.CancellationToken );
+        await AnalyzeAsync();
+        Assert.True( ReferenceEquals( analysis.Comparison, monitor.Comparison ) && !ReferenceEquals( committed, monitor.Comparison ), "A comparison with other options stayed" );
+        monitor.Renew();
+        await monitor.Pending.WaitAsync( InspectionTimeout, TestContext.Current.CancellationToken );
+        Assert.Equal( ( true, "fourth", session.Project.Options ), ( monitor.ComparesDrafts, Assert.Single( monitor.Comparison!.Changes ).AfterText, monitor.Comparison.Options ) );
+
+        // Another book replaces the comparison of the drafts, which were discarded before.
+        session.UpdateDraft( buffer, source );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
+        await monitor.Pending.WaitAsync( InspectionTimeout, TestContext.Current.CancellationToken );
+        await AnalyzeAsync();
+        Assert.True( ReferenceEquals( analysis.Comparison, monitor.Comparison ) && monitor.Comparison!.Changes.Count == 0 && !monitor.ComparesDrafts );
+        return;
+
+        Task AnalyzeAsync() => analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: TestContext.Current.CancellationToken );
+
+        Task TypeAsync( string word )
+        {
+            session.UpdateDraft( buffer, source.Replace( "universal", word, StringComparison.Ordinal ) );
+            return monitor.Pending.WaitAsync( InspectionTimeout, TestContext.Current.CancellationToken );
+        }
     }
 
     // #648: the worker can finish after the document scope closes and a new view adopts the same session.

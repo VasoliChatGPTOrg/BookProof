@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Resursă necunoscută
 ReviewText.ComparisonCurrentHelp	Comparația descrie sursele curente aplicate.
 ReviewText.ComparisonDraftsPendingHelp	Comparația descrie sursele aplicate; există ciorne ale reviziei în așteptare, care nu au fost comparate.
 ReviewText.ComparisonDraftsPendingSuffix	 · aplicat / ciorne în așteptare
+ReviewText.ComparisonIncludesDraftsHelp	Comparația include ciornele reviziei care nu au fost încă aplicate.
 ReviewText.ComparisonStaleHelp	Sursa aplicată s-a modificat. Comparația se va actualiza la reîmprospătare.
 ReviewText.ComparisonStaleSuffix	 · învechit
 ReviewText.InlineView	În linie
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Verificarea PDF anterioară este învechit
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Comparația conținutului aplicat · ciornele reviziei nu sunt localizate
 ReviewText.CommittedChangeHeader	Modificarea {0} · {1} · Aplicată
+ReviewText.DraftedChangeHeader	Modificarea {0} · {1} · Ciornă
 ReviewText.AcceptKeepsTheRevision	Păstrează textul reviziei și marchează modificarea ca revizuită; nu se copiază nimic în nicio direcție.
 ReviewText.ApplyNext	Aplicare și următoarea
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Scrie textul corectat în revizie și selectează modificarea următoare (corecție → Revizie); Originalul nu se modifică niciodată.

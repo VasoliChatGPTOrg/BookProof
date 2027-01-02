@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	अण्णाअं साहणं
 ReviewText.ComparisonCurrentHelp	तुलणा संपइए पउत्ते उग्गमे दंसेइ.
 ReviewText.ComparisonDraftsPendingHelp	तुलणा पउत्ते उग्गमे दंसेइ; संसोहणस्स पंडुलेहा सेसा, ते ण तुलिआ.
 ReviewText.ComparisonDraftsPendingSuffix	 · पउत्तं / सेसा पंडुलेहा
+ReviewText.ComparisonIncludesDraftsHelp	तुलणा संसोहणस्स अपउत्ते पंडुलेहे वि गेण्हइ.
 ReviewText.ComparisonStaleHelp	पउत्तो उग्गमो परिवत्तिओ. पुणो दंसणे तुलणा णवीकरिज्जइ.
 ReviewText.ComparisonStaleSuffix	 · जुण्णं
 ReviewText.InlineView	पंतिगअं
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	इमस्स परिवत्तण�
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	पउत्ता तुलणा · संसोहणस्स पंडुलेहा ण णिरूविआ
 ReviewText.CommittedChangeHeader	परिवत्तणं {0} · {1} · पउत्तं
+ReviewText.DraftedChangeHeader	परिवत्तणं {0} · {1} · पंडुलेहो
 ReviewText.AcceptKeepsTheRevision	संसोहणस्स पाढं रक्खइ, परिवत्तणं च समिक्खिअं ति चिंधेइ; कम्मि वि पासे ण किं पि पडिलिहिज्जइ.
 ReviewText.ApplyNext	पउंजेह, अग्गओ
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	सुद्धं पाढं संसोहणे लिहइ, अणंतरं परिवत्तणं च चिणेइ (सुद्धी → संसोहणं); मूलं कआ वि ण परिवत्तइ.

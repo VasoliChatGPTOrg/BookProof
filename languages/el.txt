@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	Άγνωστος πόρος
 ReviewText.ComparisonCurrentHelp	Η σύγκριση περιγράφει τις τρέχουσες εφαρμοσμένες πηγές.
 ReviewText.ComparisonDraftsPendingHelp	Η σύγκριση περιγράφει τις εφαρμοσμένες πηγές· υπάρχουν προσχέδια της Αναθεώρησης σε εκκρεμότητα που δεν έχουν συγκριθεί.
 ReviewText.ComparisonDraftsPendingSuffix	 · εφαρμοσμένα / προσχέδια σε εκκρεμότητα
+ReviewText.ComparisonIncludesDraftsHelp	Η σύγκριση περιλαμβάνει τα προσχέδια της Αναθεώρησης που δεν έχουν εφαρμοστεί ακόμη.
 ReviewText.ComparisonStaleHelp	Η εφαρμοσμένη πηγή άλλαξε. Η σύγκριση θα ενημερωθεί με την ανανέωση.
 ReviewText.ComparisonStaleSuffix	 · παρωχημένη
 ReviewText.InlineView	Εντός κειμένου
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	Η προηγούμενη επαλήθευ
 ReviewText.ChangeSourceAnchor	{0}: {1}
 ReviewText.CommittedChangeDraftsExcluded	Εφαρμοσμένη σύγκριση · τα προσχέδια της Αναθεώρησης δεν εντοπίζονται
 ReviewText.CommittedChangeHeader	Αλλαγή {0} · {1} · Εφαρμοσμένη
+ReviewText.DraftedChangeHeader	Αλλαγή {0} · {1} · Προσχέδιο
 ReviewText.AcceptKeepsTheRevision	Διατηρεί το κείμενο της Αναθεώρησης και σημειώνει την αλλαγή ως εξετασμένη· δεν αντιγράφεται τίποτα προς καμία κατεύθυνση.
 ReviewText.ApplyNext	Εφαρμογή και επόμενη
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	Γράφει το διορθωμένο κείμενο στην Αναθεώρηση και επιλέγει την επόμενη αλλαγή (διόρθωση → Αναθεώρηση)· το Πρωτότυπο δεν αλλάζει ποτέ.

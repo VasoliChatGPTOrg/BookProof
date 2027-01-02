@@ -3815,6 +3815,7 @@ ReviewText.ChangeUnknownResource	不明なリソース
 ReviewText.ComparisonCurrentHelp	比較は、現在の確定済みソースに基づいています。
 ReviewText.ComparisonDraftsPendingHelp	比較は確定済みソースに基づいています。改訂版の下書きは保留中で、比較されていません。
 ReviewText.ComparisonDraftsPendingSuffix	 · 確定済み / 下書き保留中
+ReviewText.ComparisonIncludesDraftsHelp	比較には、まだ確定していない改訂版の下書きが含まれています。
 ReviewText.ComparisonStaleHelp	確定済みソースが変更されました。最新の情報に更新すると、比較も更新されます。
 ReviewText.ComparisonStaleSuffix	 · 古い
 ReviewText.InlineView	インライン
@@ -3913,6 +3914,7 @@ ReviewText.ChangePdfVerificationStale	この変更または前後の文脈に対
 ReviewText.ChangeSourceAnchor	{0}：{1}
 ReviewText.CommittedChangeDraftsExcluded	確定済みの比較 · 改訂版の下書きは位置を特定していません
 ReviewText.CommittedChangeHeader	変更{0} · {1} · 確定済み
+ReviewText.DraftedChangeHeader	変更{0} · {1} · 下書き
 ReviewText.AcceptKeepsTheRevision	改訂版のテキストを保持し、変更を確認済みにします。どちらの方向にもコピーしません。
 ReviewText.ApplyNext	適用して次へ
 ReviewText.ApplyWritesTheCorrectionIntoTheRevision	修正したテキストを改訂版に書き込み、次の変更を選択します（修正 → 改訂版）。原本は変更されません。

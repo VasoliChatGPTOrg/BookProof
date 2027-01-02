@@ -124,6 +124,7 @@ public sealed class BookPaneViews
     public Dictionary<string, TextEditor> Editors { get; } = [];
 
     private readonly Dictionary<string, RenderedDesignDocument> _currentDesign = [];
+    private readonly List<DocumentFlowRenderer> _designPages = [];
     private readonly HashSet<RenderedDesignDocument> _designDocuments = [];
 
     public IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => _currentDesign.Values.SelectMany( document => document.DesignBlocks );
@@ -183,6 +184,18 @@ public sealed class BookPaneViews
         _currentDesign[ buffer.Path ] = document;
         _designDocuments.Add( document );
         return document;
+    }
+
+    /// <summary>Adds the pages of a Design view, which then show every comparison that the pane gets.</summary>
+    internal void AddDesignPages( DocumentFlowRenderer pages ) => _designPages.Add( pages );
+
+    /// <summary>Shows another comparison in the Design pages without rebuilding them (#739).</summary>
+    public void Compare( Comparison? comparison )
+    {
+        foreach ( var pages in _designPages )
+        {
+            pages.Compare( comparison );
+        }
     }
 
     public bool HasDesign( string path ) => _currentDesign.ContainsKey( path );
@@ -283,6 +296,7 @@ public sealed class BookPaneViews
         }
         _designDocuments.Clear();
         _currentDesign.Clear();
+        _designPages.Clear();
         return host;
     }
 }

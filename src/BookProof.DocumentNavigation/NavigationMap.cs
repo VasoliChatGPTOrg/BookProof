@@ -310,8 +310,12 @@ public sealed partial class NavigationMap : IDisposable
         if ( Comparison is null )
             return null;
         var mapped = MapOffset( Comparison, location.Side, offset.Value );
-        return mapped is { } result ? LocationAt( target, result.Offset, result.Approximate ) : null;
+        return mapped is { } result ? LocationAt( target, result.Offset, result.Approximate, EndsText( For( location.Side )!.Projection, offset.Value ) ) : null;
     }
+
+    /// <summary>Whether a place is after the last character of a text. It belongs to that text, not to the passage that comes next (#739).</summary>
+    private static bool EndsText( TextProjection projection, int offset ) =>
+        projection.Segments.LastOrDefault( segment => segment.Start <= offset ) is { } text && text.Start + text.Length == offset;
 
     public PageMarker? PageFor( DocumentLocation location )
     {

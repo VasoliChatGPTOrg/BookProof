@@ -38,6 +38,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
     // Session: reset by Reset.
     private readonly LatestOperation _syncWork = new();
     private readonly Dictionary<BookSide, bool> _reading = [];
+    private Alignment? _aligned;
     private bool _syncWaiting;
 
     public IReadOnlyDictionary<BookSide, bool> Reading => _reading;
@@ -48,6 +49,7 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
     {
         Cancel();
         _reading.Clear();
+        _aligned = null;
     }
 
     public void BookMoved( BookSide side, bool reading, bool explicitReveal, bool revealing )
@@ -70,6 +72,22 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
         host.ActivatePdfSource();
         FollowIfLocked();
     }
+
+    /// <summary>
+    /// Aligns locked panes again after the text or its comparison changed without a move (#739). A file that the reader opened in the meantime
+    /// stays: only the next move in the active pane takes another pane to another file.
+    /// </summary>
+    public void Renew()
+    {
+        if ( _aligned is not null && _aligned == Shown() )
+        {
+            FollowIfLocked();
+        }
+    }
+
+    private Alignment Shown() => new( host.ActiveSyncPane, Resource( BookSide.Original ), Resource( BookSide.Revision ) );
+
+    private string? Resource( BookSide side ) => host.Session.BookFor( side ) is { } book ? host.Session.Workspace.PeekResourceFor( side, book ) : null;
 
     private void FollowIfLocked()
     {
@@ -102,6 +120,9 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
         Cancel();
         return Completion = SynchronizeAsync( manual, _syncWork.Begin() );
     }
+
+    /// <summary>The leading pane and the files of both books when the panes were aligned.</summary>
+    private sealed record Alignment( SyncPanes Leader, string? Original, string? Revision );
 
     private async Task SynchronizeAsync( bool manual, LatestOperation.Ticket operation )
     {
@@ -159,7 +180,10 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             var viewport = reading && path is not null ? state.ViewFor( side, path ).Reading : null;
             var plan = SyncPlanner.Plan( map, leader, group, location, viewport, session.Project.PdfPage, session.Project.PageMapping, host.PageCount, host.ShownPdfText );
             var outcome = await plan.ApplyAsync( host.Followers, viewport, ct );
-            if ( outcome is not null && operation.IsCurrent && ReferenceEquals( session, host.Session ) )
+            if ( !operation.IsCurrent || !ReferenceEquals( session, host.Session ) )
+                return;
+            _aligned = Shown();
+            if ( outcome is not null )
             {
                 host.Report( outcome, manual );
             }
