@@ -1,5 +1,6 @@
 using System.Text;
 using Vipl.BookProof.BookModel;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Projection;
 using Xunit;
 
@@ -80,7 +81,7 @@ public sealed class PassageTests
     [ Fact( DisplayName = "A section inserted under a repeated heading is its heading with its text" ) ]
     public async Task SectionUnderRepeatedHeading()
     {
-        string[] before = [ "<h2>Notes</h2>", $"<p>{Passage( 1 )}</p>", "<h2>Notes</h2>", $"<p>{Passage( 2 )}</p>" ];
+        string[] before = [ "<h2>Notes</h2>", .. Passages( 1 ), "<h2>Notes</h2>", .. Passages( 2 ) ];
         string[] after = [ .. before[ .. 2 ], "<h2>Notes</h2>", $"<p>{Inserted}</p>", .. before[ 2 .. ] ];
         var comparison = await Compare( before, after );
         Assert.Equal( "Notes\n" + Inserted, Assert.Single( comparison.Changes ).AfterText );
@@ -91,7 +92,7 @@ public sealed class PassageTests
     [ Fact( DisplayName = "A heading between two replaced passages keeps its counterpart" ) ]
     public async Task HeadingBetweenReplacedPassages()
     {
-        string[] before = [ $"<p>{Passage( 1 )}</p>", $"<p>{Passage( 2 )}</p>", "<h2>Notes</h2>", $"<p>{Passage( 3 )}</p>", $"<p>{Passage( 4 )}</p>" ];
+        string[] before = [ .. Passages( 1, 2 ), "<h2>Notes</h2>", .. Passages( 3, 4 ) ];
         string[] after = [ before[ 0 ], $"<p>{Inserted}</p>", before[ 2 ], $"<p>{Replacement}</p>", before[ 4 ] ];
         var comparison = await Compare( before, after );
         Assert.Equal( [ ( 0, 0 ), ( 2, 2 ), ( 4, 4 ) ], Pairs( comparison ) );
@@ -101,14 +102,14 @@ public sealed class PassageTests
     // #737 must not make corrections coarser: a passage that is the same passage after heavy correction still shows each corrected word, as
     // do a heading and a short line, which have too few words to tell. The rows are the corrected words of each text.
     [ Theory( DisplayName = "A corrected passage keeps its differences word by word" ) ]
-    [ InlineData( "<p>The old harbor was closed in winter, and every ship stayed there.</p>", "<p>The new harbor was opened in summer, and every boat stayed here.</p>", 5 ) ]
-    [ InlineData( "<h2>Chapter 1</h2>", "<h2>Chapter 2</h2>", 1 ) ]
-    [ InlineData( "<p>Yes, he said.</p>", "<p>No, he said.</p>", 1 ) ]
-    public async Task CorrectedPassage( string before, string after, int corrected )
+    [ InlineData( "<p>The old harbor was closed in winter, and every ship stayed there.</p>", "<p>The new harbor was opened in summer, and every boat stayed here.</p>",
+        "old", "closed", "winter", "ship", "there" ) ]
+    [ InlineData( "<h2>Chapter 1</h2>", "<h2>Chapter 2</h2>", "1" ) ]
+    [ InlineData( "<p>Yes, he said.</p>", "<p>No, he said.</p>", "Yes" ) ]
+    public async Task CorrectedPassage( string before, string after, params string[] corrected )
     {
         var comparison = await Compare( [ before ], [ after ] );
-        Assert.Equal( corrected, comparison.Changes.Count );
-        Assert.All( comparison.Changes, change => Assert.DoesNotContain( ' ', change.BeforeText ) );
+        Assert.Equal( corrected, comparison.Changes.Select( change => change.BeforeText ) );
     }
 
     // #737 with #739 ("Update matches, counts and linked positions"): an edit elsewhere in the book compares only its surroundings again, and
@@ -116,7 +117,7 @@ public sealed class PassageTests
     [ Fact( DisplayName = "A replaced passage is the same difference after an edit elsewhere" ) ]
     public async Task ReplacementAfterEdit()
     {
-        string[] before = [ .. Enumerable.Range( 0, 30 ).Select( index => $"<p>{Passage( index )}</p>" ) ];
+        string[] before = [ .. Passages( Enumerable.Range( 0, 30 ) ) ];
         string[] after = [ .. before ];
         after[ 8 ] = $"<p>{Replacement}</p>";
         var token = TestContext.Current.CancellationToken;
@@ -130,6 +131,44 @@ public sealed class PassageTests
         Assert.Equal( full.Changes, updated.Changes );
         Assert.Equal( [ Replacement, Inserted ], updated.Changes.Select( change => change.AfterText ) );
     }
+
+    // #737, "represent gaps". A view draws the gap beside the words that are there, so the comparison says between which of them it is:
+    // whole passages stand before the one that follows, missing words between their neighbours, and at the end nothing follows.
+    [ Theory( DisplayName = "The text without a passage or a word has a gap at its place" ) ]
+    [ InlineData( "<p>First one.</p><p>Second one.</p><p>Third one.</p>", "<p>First one.</p><p>Third one.</p>", "First one.\n", "Third one.", 1 ) ]
+    [ InlineData( "<p>First one.</p><p>Second one.</p><p>Fourth two.</p><p>Third one.</p>", "<p>First one.</p><p>Third one.</p>", "First one.\n", "Third one.", 2 ) ]
+    [ InlineData( "<p>First one.</p><p>Second two.</p>", "<p>First one.</p>", "First one.", "", 1 ) ]
+    [ InlineData( "<p>First one.</p><p>Second two.</p>", "<p>Second two.</p>", "", "Second two.", 1 ) ]
+    [ InlineData( "<p>The claim is not universal.</p>", "<p>The claim is universal.</p>", "The claim is", " universal.", 0 ) ]
+    [ InlineData( "<p>First one.</p><p>Here the claim is made.</p>", "<p>First one.</p><p>the claim is made.</p>", "First one.\n", "the claim is made.", 0 ) ]
+    [ InlineData( "<p>The claim is made here</p><p>Third one.</p>", "<p>The claim is made</p><p>Third one.</p>", "The claim is made", "\nThird one.", 0 ) ]
+    public async Task Gap( string longer, string shorter, string before, string after, int passages )
+    {
+        var removed = await Compare( [ longer ], [ shorter ] );
+        var added = await Compare( [ shorter ], [ longer ] );
+        Assert.Empty( removed.Gaps( BookSide.Original ) );
+        Assert.Empty( added.Gaps( BookSide.Revision ) );
+        Check( removed.After.Text, Assert.Single( removed.Gaps( BookSide.Revision ) ) );
+        Check( added.Before.Text, Assert.Single( added.Gaps( BookSide.Original ) ) );
+        return;
+
+        void Check( string text, ComparisonGap gap )
+        {
+            Assert.Equal( ( before, after.TrimEnd() ), ( text[ .. gap.Position ], text[ gap.Position .. ].TrimEnd() ) );
+            Assert.Equal( passages, gap.Passages );
+        }
+    }
+
+    // #737, "Highlight both ranges": where both texts have words, both have a range and neither has a gap.
+    [ Fact( DisplayName = "A replaced passage leaves no gap" ) ]
+    public async Task NoGapInReplacement()
+    {
+        var comparison = await Compare( [ $"<p>{Passage( 1 )}</p>", $"<p>{Passage( 2 )}</p>" ],
+            [ $"<p>{Passage( 1 )}</p>", $"<p>{Replacement}</p>" ] );
+        Assert.Null( comparison.GapOf( Assert.Single( comparison.Changes ) ) );
+    }
+
+    private static IEnumerable<string> Passages( params IEnumerable<int> indexes ) => indexes.Select( index => $"<p>{Passage( index )}</p>" );
 
     private static string Passage( int index ) => $"The {Subjects[ index % 11 ]} of the year {1800 + index} was the place where the people of the town kept the record of the " +
         $"{Subjects[ ( index * 7 + 3 ) % 11 ]}, and it was said that number {index} of the books was the best of them.";

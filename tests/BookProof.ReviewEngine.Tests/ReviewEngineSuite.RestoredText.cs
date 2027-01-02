@@ -127,8 +127,7 @@ public sealed partial class ReviewEngineSuite
     public async Task StableCut()
     {
         var ( before, after ) = await ChapterPair( "<p>Alpha beta.</p><p>Lost one here.</p><p>Gamma delta.</p><p>End.</p>", "<p>Alpho beta.</p><p>Gamma delta.</p><p>End.</p>" );
-        var session = ReviewSession( before, after, new() );
-        var comparison = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var ( session, comparison ) = ComparedSession( before, after );
         var lost = comparison.Changes.Single( change => change.AfterLength == 0 );
         Assert.Equal( "Lost one here.", lost.BeforeText );
 

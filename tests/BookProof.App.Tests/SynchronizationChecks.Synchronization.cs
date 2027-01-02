@@ -726,11 +726,13 @@ public sealed partial class SynchronizationChecks
     /// Selects the first change in the Changes list again, as a reader does, and waits for its navigation. Four selected
     /// change checks shared these steps once their waits became the idle wait (TD-87, #640).
     /// </summary>
-    private static void SelectFirstChange( StudioWindow studio )
+    private static void SelectFirstChange( StudioWindow studio ) => SelectChange( studio, 0 );
+
+    private static void SelectChange( StudioWindow studio, int index )
     {
         var list = Find<ListBox>( studio, "StudioChanges" );
         list.SelectedIndex = - 1;
-        list.SelectedIndex = 0;
+        list.SelectedIndex = index;
         Dispatcher.UIThread.RunJobs();
         Pump( studio.WhenIdleAsync() );
     }

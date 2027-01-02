@@ -26,6 +26,8 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
             Ink = renderer.Ink
         };
         flow.Bind( DocumentFlowPanel.ChangeAccentProperty, flow.GetResourceObservable( "Studio.Accent" ) );
+        // A gap has the color that its text has on the other side.
+        flow.Bind( DocumentFlowPanel.GapInkProperty, flow.GetResourceObservable( renderer.Side == BookSide.Original ? "Studio.Diff.InsertText" : "Studio.Diff.DeleteText" ) );
         return flow;
     }
 
@@ -109,7 +111,45 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
         flow.Children.AddRange( items );
         document.Opening ??= items.FirstOrDefault();
         AddPrintedPageMarks( flow, document, items );
+        if ( positions is not null )
+        {
+            AddComparisonGaps( document, positions );
+        }
+
         return true;
+    }
+
+    /// <summary>Places the gaps of the comparison that fall in this document at the blocks that show them.</summary>
+    private void AddComparisonGaps( RenderedDesignDocument document, IReadOnlyDictionary<IText, int> positions )
+    {
+        if ( renderer.Gaps.IsEmpty )
+            return;
+        // The comparison reads notes after the text, so its order is not always the order of the document.
+        SortedList<int, ( int Block, int TextOffset, int End )> texts = [];
+        foreach ( var index in document.Blocks.Keys )
+        {
+            var offset = 0;
+            foreach ( var node in DocumentBlocks.TextNodes( document.Model.Blocks[ index ] ) )
+            {
+                if ( node.Data.Length > 0 && positions.TryGetValue( node, out var start ) )
+                {
+                    texts[ start ] = ( index, offset, start + node.Data.Length );
+                }
+
+                offset += node.Data.Length;
+            }
+        }
+
+        int[] starts = [ .. texts.Keys ];
+        foreach ( var gap in renderer.Gaps )
+        {
+            var beside = gap.Follows ? gap.Position - 1 : gap.Position;
+            var found = Array.BinarySearch( starts, beside );
+            var index = found < 0 ? ~ found - 1 : found;
+            if ( index < 0 || texts.GetValueAtIndex( index ) is var place && place.End <= beside )
+                continue;
+            flow.ComparisonGaps.Add( new( document.Blocks[ place.Block ], place.TextOffset + gap.Position - starts[ index ], document.Model.Blocks[ place.Block ].TextContent.Length, gap ) );
+        }
     }
 
     private static void RegisterAlignmentAnchors( DesignAlignment alignment, int startIndex, RenderedDesignDocument document, IReadOnlyList<Control> items,

@@ -21,12 +21,6 @@ public sealed partial class DocumentFlowPanel : Panel
 
     public Control? SelectedChangeBlock { get; private set; }
 
-    public void SelectChangeBlock( Control? child )
-    {
-        SelectedChangeBlock = child;
-        _backdrop.InvalidateVisual();
-    }
-
     public Control? SelectedElementBlock { get; private set; }
 
     public void SelectElementBlock( Control? child )
@@ -261,7 +255,7 @@ public sealed partial class DocumentFlowPanel : Panel
     protected override void OnPropertyChanged( AvaloniaPropertyChangedEventArgs change )
     {
         base.OnPropertyChanged( change );
-        if ( change.Property == PaperProperty || change.Property == EdgeProperty || change.Property == InkProperty || change.Property == ChangeAccentProperty )
+        if ( change.Property == PaperProperty || change.Property == EdgeProperty || change.Property == InkProperty || change.Property == ChangeAccentProperty || change.Property == GapInkProperty )
         {
             _backdrop.InvalidateVisual();
         }
@@ -321,10 +315,8 @@ public sealed partial class DocumentFlowPanel : Panel
             Ink );
         DrawMarginNotes( context, _papers.Count > 0 ? _papers[ 0 ].Left : _columnLeft, _papers.Count > 0 ? _papers[ 0 ].Right : _columnRight );
         DrawSourceMarks( context );
-        if ( ChangeAccent is not null && BoundsInPaper( SelectedChangeBlock ) is { } bounds )
-        {
-            context.DrawRectangle( ChangeAccent, null, new Rect( bounds.X - 10, bounds.Y, 3, Math.Max( 12, bounds.Height ) ), 1, 1 );
-        }
+        DrawComparisonGaps( context );
+        DrawSelectedChange( context );
         if ( ChangeAccent is not null && BoundsInPaper( SelectedElementBlock ) is { } element )
         {
             context.DrawRectangle( null, new Pen( ChangeAccent ), element.Inflate( 4 ), 2, 2 );

@@ -101,7 +101,7 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
                 {
                     foreach ( var flow in host.Editor.GetVisualDescendants().OfType<DocumentFlowPanel>() )
                     {
-                        flow.SelectChangeBlock( null );
+                        flow.SelectChange( null, null, null );
                     }
 
                     foreach ( var side in Enum.GetValues<BookSide>().Where( side => targets.HasFlag( host.PaneFor( side ) ) ) )
@@ -112,6 +112,12 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
                         {
                             messages.Add( message );
                         }
+                    }
+
+                    // A pane that keeps its own position still shows which of its words the difference is about (#737).
+                    foreach ( var side in Enum.GetValues<BookSide>().Where( side => visible.HasFlag( host.PaneFor( side ) ) && !DraftsRetained( side ) ) )
+                    {
+                        MarkChange( comparison, change, map, side );
                     }
                     host.UpdateLayout();
                 }
@@ -147,17 +153,38 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
     /// </summary>
     private string? LocateChangeInBook( Comparison comparison, TextChange change, NavigationMap map, BookSide side, bool focusCode, bool focusDesign, CancellationToken glides )
     {
-        if ( side == BookSide.Revision && host.Session.Buffers.Any( b => b.Side == side && b.Modified ) )
+        if ( DraftsRetained( side ) )
             return DocumentSurfacesText.ChangeNavigationDraftsRetained;
-        var original = side == BookSide.Original;
-        var range = map.RangeAt( original ? comparison.Before : comparison.After, side, original ? change.BeforeStart : change.AfterStart, original ? change.BeforeLength : change.AfterLength );
-        if ( range is null )
+        if ( RangeOf( comparison, change, map, side ) is not { } range )
             return ControlsText.Format( DocumentSurfacesText.ChangeNavigationNoAnchor, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision );
         if ( host.Unavailable( range.Start ) is { } unavailable )
             return unavailable;
         host.Position( range.Start, glides );
         SelectChangeRange( range, focusCode, focusDesign );
         return range.Truncated ? ControlsText.Format( DocumentSurfacesText.ChangeNavigationTruncated, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision ) : null;
+    }
+
+    private bool DraftsRetained( BookSide side ) => side == BookSide.Revision && host.Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified );
+
+    private static NavigationRange? RangeOf( Comparison comparison, TextChange change, NavigationMap map, BookSide side ) => side == BookSide.Original
+        ? map.RangeAt( comparison.Before, side, change.BeforeStart, change.BeforeLength )
+        : map.RangeAt( comparison.After, side, change.AfterStart, change.AfterLength );
+
+    /// <summary>Marks every passage of the difference in a shown text, or the gap it leaves there. The pane does not move.</summary>
+    private void MarkChange( Comparison comparison, TextChange change, NavigationMap map, BookSide side )
+    {
+        if ( views[ side ].DesignFlow is not { } flow )
+            return;
+        if ( comparison.GapOf( change )?.Side == side )
+        {
+            flow.SelectChange( null, null, flow.ComparisonGaps.FirstOrDefault( gap => gap.Gap.Change.Fingerprint == change.Fingerprint ) );
+        }
+        else if ( RangeOf( comparison, change, map, side ) is { Start: { BlockIndex: { } first } start, End.BlockIndex: { } last } )
+        {
+            flow.SelectChange( BlockAt( first ), BlockAt( last ), null );
+
+            Control? BlockAt( int index ) => views[ side ].TryGetLaidOutDesignBlock( ( start.Path, index ), out var block ) ? block : null;
+        }
     }
 
     /// <summary>Shows the scan page mapped from the change's printed page; false when the page does not map into the scan.</summary>
@@ -199,7 +226,6 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
         {
             DesignTextSelection.Select( display, location.TextOffset, end );
         }
-        target.GetVisualAncestors().OfType<DocumentFlowPanel>().FirstOrDefault()?.SelectChangeBlock( target );
         if ( focusDesign && target is EditableDesignParagraph cell )
         {
             cell.OpenEditor( location.TextOffset, end );

@@ -18,8 +18,7 @@ public sealed partial class ReviewEngineSuite
     {
         string lost = First( LostPassages ), other = First( OtherPassages );
         var ( before, after ) = await ChapterPair( "<p>Before.</p>" + lost + "<p>After.</p>", "<p>Before.</p>" + other + "<p>After.</p>" );
-        var session = ReviewSession( before, after, new() );
-        var comparison = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var ( session, comparison ) = ComparedSession( before, after );
         var replaced = Assert.Single( comparison.Changes );
         await session.ReviewChangeAsync( comparison, replaced, ChangeReviewAction.RestoreOriginal, ct: TestContext.Current.CancellationToken );
         var restored = ComparisonEngine.Compare( before, session.Project.After!, new(), ct: TestContext.Current.CancellationToken );
@@ -37,8 +36,7 @@ public sealed partial class ReviewEngineSuite
     public async Task ReplacedPassageKeepsDecisions( int open, bool decided )
     {
         var ( before, after ) = await ChapterPair( LostPassages, OtherPassages );
-        var session = ReviewSession( before, after, new() );
-        var comparison = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
+        var ( session, comparison ) = ComparedSession( before, after );
         var replaced = Assert.Single( comparison.Changes );
         var parts = comparison.FormerParts[ replaced.Fingerprint ];
         Assert.True( parts.Count > 10, $"The earlier version showed {parts.Count} parts" );
@@ -46,4 +44,8 @@ public sealed partial class ReviewEngineSuite
         Assert.True( session.RetainReviewed( comparison, BookRevision.Capture( before ), BookRevision.Capture( after ) ) );
         Assert.Equal( decided ? [ replaced.Fingerprint ] : [], session.Project.Reviewed );
     }
+
+    /// <summary>A review of two books and their comparison with the default options.</summary>
+    private static ( EditingSession Session, Comparison Comparison ) ComparedSession( Book before, Book after ) =>
+        ( ReviewSession( before, after, new() ), ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken ) );
 }

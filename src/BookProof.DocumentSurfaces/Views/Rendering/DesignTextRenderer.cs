@@ -27,6 +27,11 @@ public sealed class DesignTextRenderer( Control theme,
         ? ( change.BeforeStart, change.BeforeStart + change.BeforeLength )
         : ( change.AfterStart, change.AfterStart + change.AfterLength ) ).ToArray() ?? [];
 
+    public BookSide Side => side;
+
+    /// <summary>The places where the other text has more; none while the differences are hidden.</summary>
+    public ImmutableArray<ComparisonGap> Gaps { get; } = [ .. ( workspace?.ShowOcrDifferences == false ? null : comparison )?.Gaps( side ) ?? [] ];
+
     public IBrush Ink => PaperBrush( "Ink" );
 
     public IBrush Edge => PaperBrush( "Edge" );

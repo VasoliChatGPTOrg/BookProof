@@ -187,9 +187,8 @@ public static partial class ComparisonEngine
                         FormerFingerprint = ChangeOf( former ).Fingerprint
                     }
                 ];
-            var ( ls, ll ) = Range( left, hunk.BeforeIndex, hunk.BeforeCount );
-            var ( rs, rl ) = Range( right, hunk.AfterIndex, hunk.AfterCount );
-            return Refine( left.Text, ls, ll, right.Text, rs, rl, options.Granularity, ct )
+            var whole = ChangeOf( hunk );
+            return Refine( left.Text, whole.BeforeStart, whole.BeforeLength, right.Text, whole.AfterStart, whole.AfterLength, options.Granularity, ct )
                 .Select( range => Change( left.Text, right.Text, 0, range.BeforeStart, range.BeforeLength, range.AfterStart, range.AfterLength, options ) );
         }
 
