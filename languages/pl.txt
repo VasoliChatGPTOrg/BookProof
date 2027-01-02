@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	pochyła
 DocumentSurfacesText.FontSlantUpright	prosta
 DocumentSurfacesText.ImagePixelSize	{0} × {1} px
 DocumentSurfacesText.InvalidDraftHelpPrefix	Nieprawidłowy niezastosowany szkic. 
+DocumentSurfacesText.MiniToolbar	Minipasek narzędzi
 DocumentSurfacesText.NoPreviewForThisResource	Brak podglądu dla tego rodzaju zasobu.
 DocumentSurfacesText.OpenElementInCode	Otwórz w widoku kodu
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Tekst można zaznaczać i kopiować. Tego źródła nie można zmieniać.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Usuń wiersz
 RibbonText.RibbonInsertColumn	Wstaw kolumnę
 RibbonText.RibbonDeleteColumn	Usuń kolumnę
 RibbonText.RibbonRowsColumns	Wiersze i kolumny
-RibbonText.RibbonCellProperties	Właściwości komórki
 RibbonText.RibbonCells	Komórki
 RibbonText.RibbonHeaderRow	Wiersz nagłówka
 RibbonText.RibbonTableProperties	Właściwości tabeli

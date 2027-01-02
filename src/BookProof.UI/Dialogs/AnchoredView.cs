@@ -16,6 +16,7 @@ public sealed class AnchoredView
     private readonly Popup _popup;
     private Func<bool>? _current;
     private InputElement? _focused;
+    private bool _above;
 
     /// <param name="owner">The window that shows the view and whose keys and scrolling close it.</param>
     /// <param name="failed">Where a failure of work the view started is reported.</param>
@@ -39,11 +40,14 @@ public sealed class AnchoredView
     /// <summary>The view shown now.</summary>
     public DialogView? View { get; private set; }
 
-    /// <summary>Shows a view beside an area of a control; it stays while <paramref name="current"/> says that the place means the same.</summary>
-    public void Show( DialogView view, Control target, Rect area, Func<bool> current )
+    /// <summary>
+    /// Shows a view beside an area of a control; it stays while <paramref name="current"/> says that the place means the same. A view
+    /// <paramref name="above"/> the area keeps the lines after it free, as a toolbar over selected text does.
+    /// </summary>
+    public void Show( DialogView view, Control target, Rect area, Func<bool> current, bool above = false )
     {
         Close();
-        ( View, _current, _focused ) = ( view, current, FocusedElement );
+        ( View, _current, _focused, _above ) = ( view, current, FocusedElement, above );
         view.FailureReport = _failed;
         view.CloseRequested += Close;
         KeyboardNavigation.SetTabNavigation( view, KeyboardNavigationMode.Cycle );
@@ -52,6 +56,8 @@ public sealed class AnchoredView
             Content = view,
             Classes = { StudioClasses.AnchoredView }
         };
+        // The frame carries the classes of its view, so the module of the view can give the frame its own padding.
+        presenter.Classes.AddRange( view.Classes );
         // The view scrolls its own parts, so its fields and actions stay in sight.
         ScrollViewer.SetHorizontalScrollBarVisibility( presenter, ScrollBarVisibility.Disabled );
         ScrollViewer.SetVerticalScrollBarVisibility( presenter, ScrollBarVisibility.Disabled );
@@ -106,7 +112,7 @@ public sealed class AnchoredView
             return;
         }
 
-        var under = free.Bottom >= Math.Min( free.Top, needed );
+        var under = _above ? free.Top < needed : free.Bottom >= Math.Min( free.Top, needed );
         // The gap stays at the edges of the window too; the layer itself moves a view only as far as the edge.
         var width = double.IsNaN( view.Width ) ? 0 : Math.Min( view.Width + frame.Left + frame.Right, room.Width );
         var left = Math.Max( room.Left, Math.Min( place.Left, room.Right - width ) );

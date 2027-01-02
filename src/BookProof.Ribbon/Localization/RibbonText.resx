@@ -207,9 +207,6 @@
   <data name="RibbonRowsColumns" xml:space="preserve">
     <value>Rows &amp; columns</value>
   </data>
-  <data name="RibbonCellProperties" xml:space="preserve">
-    <value>Cell properties</value>
-  </data>
   <data name="RibbonCells" xml:space="preserve">
     <value>Cells</value>
   </data>

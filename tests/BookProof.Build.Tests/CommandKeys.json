@@ -599,6 +599,7 @@
       ],
       "required": [
         "InsertOrEditFootnote",
+        "RibbonEditReference",
         "RibbonEndnote",
         "RibbonIndexEntry",
         "RibbonInsertIndex",
@@ -652,8 +653,12 @@
       "required": [
         "InsertOrEditImage",
         "InsertOrEditLink",
+        "RibbonAltText",
         "RibbonCrossReference",
-        "RibbonImageAlignment"
+        "RibbonEditLink",
+        "RibbonImageAlignment",
+        "RibbonReplaceImage",
+        "Size"
       ]
     },
     "StyleCommand": {
@@ -699,6 +704,7 @@
         "RibbonListOfFigures",
         "RibbonMergeCells",
         "RibbonSplitCell",
+        "RibbonTableProperties",
         "ToggleTableHeaderColumn",
         "ToggleTableHeaderRow"
       ]

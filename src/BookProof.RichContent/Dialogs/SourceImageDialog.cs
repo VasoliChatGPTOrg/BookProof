@@ -4,7 +4,7 @@ using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.RichContent;
 
-public sealed record ImageDialogRequest( SourceImageTarget Target, string? Path, ImmutableArray<BookResource> Resources, bool CanSet );
+public sealed record ImageDialogRequest( SourceImageTarget Target, string? Path, ImmutableArray<BookResource> Resources, bool CanSet, ImageField First = ImageField.File );
 
 public sealed record ImageDialogChoice( ImageEdit Image, ImageAsset? Asset = null );
 
@@ -62,7 +62,15 @@ public sealed class SourceImageDialog : OperationDialogView<LatestOperation>
         };
         Content = Layout( request.CanSet );
         RefreshActions();
+        Opened += ( _, _ ) => FieldOf( request.First ).Focus();
     }
+
+    private Control FieldOf( ImageField field ) => field switch
+    {
+        ImageField.AlternativeText => _alt,
+        ImageField.Size => _width,
+        _ => _resources
+    };
 
     private DockPanel Layout( bool canSet ) => Forms.ScrollingForm(
         [ DialogTitle( RichContentText.InsertOrEditImage ), WrappedText( canSet ? RichContentText.ImageEditingHelp : RichContentText.ProfileDisallowsImagesHelp ), WrappedText( RichContentText.ImageImportCheckpointHelp ) ],

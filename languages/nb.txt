@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	skrå
 DocumentSurfacesText.FontSlantUpright	rett
 DocumentSurfacesText.ImagePixelSize	{0} × {1} piksler
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ugyldig utkast som ikke er tatt i bruk. 
+DocumentSurfacesText.MiniToolbar	Miniverktøylinje
 DocumentSurfacesText.NoPreviewForThisResource	Ingen forhåndsvisning for denne typen ressurs.
 DocumentSurfacesText.OpenElementInCode	Åpne i Kode
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Merk og kopier tekst. Denne kilden kan ikke endres.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Slett rad
 RibbonText.RibbonInsertColumn	Sett inn kolonne
 RibbonText.RibbonDeleteColumn	Slett kolonne
 RibbonText.RibbonRowsColumns	Rader og kolonner
-RibbonText.RibbonCellProperties	Celleegenskaper
 RibbonText.RibbonCells	Celler
 RibbonText.RibbonHeaderRow	Overskriftsrad
 RibbonText.RibbonTableProperties	Tabellegenskaper

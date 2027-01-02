@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblique
 DocumentSurfacesText.FontSlantUpright	e stand straight
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Draft wey no correct and wey you neva apply. 
+DocumentSurfacesText.MiniToolbar	Small toolbar
 DocumentSurfacesText.NoPreviewForThisResource	Preview no dey for dis kind resource.
 DocumentSurfacesText.OpenElementInCode	Open for Code
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Select and copy text. You no fit change dis source.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Delete row
 RibbonText.RibbonInsertColumn	Put column
 RibbonText.RibbonDeleteColumn	Delete column
 RibbonText.RibbonRowsColumns	Row and column
-RibbonText.RibbonCellProperties	Cell property dem
 RibbonText.RibbonCells	Cell dem
 RibbonText.RibbonHeaderRow	Header row
 RibbonText.RibbonTableProperties	Table property dem

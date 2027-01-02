@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	obliquum
 DocumentSurfacesText.FontSlantUpright	rectum
 DocumentSurfacesText.ImagePixelSize	{0} × {1} puncta (px)
 DocumentSurfacesText.InvalidDraftHelpPrefix	Schema invalidum non applicatum. 
+DocumentSurfacesText.MiniToolbar	Mandata iuxta textum
 DocumentSurfacesText.NoPreviewForThisResource	Pro hoc genere subsidii prævisio non est.
 DocumentSurfacesText.OpenElementInCode	Aperi in Codice
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selige et exscribe textum. Hic fons mutari non potest.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Dele versum
 RibbonText.RibbonInsertColumn	Insere columnam
 RibbonText.RibbonDeleteColumn	Dele columnam
 RibbonText.RibbonRowsColumns	Versus et columnæ
-RibbonText.RibbonCellProperties	Proprietates cellæ
 RibbonText.RibbonCells	Cellæ
 RibbonText.RibbonHeaderRow	Versus titulorum
 RibbonText.RibbonTableProperties	Proprietates tabulæ

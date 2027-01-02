@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	obliqua
 DocumentSurfacesText.FontSlantUpright	rekta
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixeli
 DocumentSurfacesText.InvalidDraftHelpPrefix	Nevalida neaplikita klado. 
+DocumentSurfacesText.MiniToolbar	Mikra utensil-rango
 DocumentSurfacesText.NoPreviewForThisResource	Nula prevido por ca speco di rezurso.
 DocumentSurfacesText.OpenElementInCode	Apertar en Kodo
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selektez e kopiez texto. Ca fonto ne povas chanjesar.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Efacar rango
 RibbonText.RibbonInsertColumn	Insertar kolumno
 RibbonText.RibbonDeleteColumn	Efacar kolumno
 RibbonText.RibbonRowsColumns	Rangi e kolumni
-RibbonText.RibbonCellProperties	Celulo-propraji
 RibbonText.RibbonCells	Celuli
 RibbonText.RibbonHeaderRow	Kapo-rango
 RibbonText.RibbonTableProperties	Tabelo-propraji

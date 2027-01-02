@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	נטי
 DocumentSurfacesText.FontSlantUpright	קאם
 DocumentSurfacesText.ImagePixelSize	⁨{0}⁩ × ⁨{1}⁩ px
 DocumentSurfacesText.InvalidDraftHelpPrefix	גלמא לא כשיר ולא מהקם. 
+DocumentSurfacesText.MiniToolbar	טעמיא ליד כתבא
 DocumentSurfacesText.NoPreviewForThisResource	לא איתי חזוא קדמיא לזן נכסא דנה.
 DocumentSurfacesText.OpenElementInCode	פתח בעקרא
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	בחר ופרשגן כתבא. מבועא דנה לא יכל למשתניה.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	מחק נדבך
 RibbonText.RibbonInsertColumn	שים עמוד
 RibbonText.RibbonDeleteColumn	מחק עמוד
 RibbonText.RibbonRowsColumns	נדבכיא ועמודיא
-RibbonText.RibbonCellProperties	קניני תונא
 RibbonText.RibbonCells	תוניא
 RibbonText.RibbonHeaderRow	נדבך ראשא
 RibbonText.RibbonTableProperties	קניני לוחא

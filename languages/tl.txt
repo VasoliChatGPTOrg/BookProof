@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblique
 DocumentSurfacesText.FontSlantUpright	patayo
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Hindi valid na draft na hindi pa nailalapat. 
+DocumentSurfacesText.MiniToolbar	Maliit na toolbar
 DocumentSurfacesText.NoPreviewForThisResource	Walang preview para sa ganitong uri ng resource.
 DocumentSurfacesText.OpenElementInCode	Buksan sa Code
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Pumili at kumopya ng teksto. Hindi mababago ang source na ito.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	I-delete ang row
 RibbonText.RibbonInsertColumn	Ipasok ang column
 RibbonText.RibbonDeleteColumn	I-delete ang column
 RibbonText.RibbonRowsColumns	Mga row at column
-RibbonText.RibbonCellProperties	Mga property ng cell
 RibbonText.RibbonCells	Mga cell
 RibbonText.RibbonHeaderRow	Header row
 RibbonText.RibbonTableProperties	Mga property ng talahanayan

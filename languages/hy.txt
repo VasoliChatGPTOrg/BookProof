@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	թեքված
 DocumentSurfacesText.FontSlantUpright	ուղիղ
 DocumentSurfacesText.ImagePixelSize	{0} × {1} պիքսել
 DocumentSurfacesText.InvalidDraftHelpPrefix	Անվավեր չկիրառված սևագիր։ 
+DocumentSurfacesText.MiniToolbar	Գործիքների փոքր գոտի
 DocumentSurfacesText.NoPreviewForThisResource	Այս տեսակի ռեսուրսի համար նախադիտում չկա։
 DocumentSurfacesText.OpenElementInCode	Բացել «Կոդ» տեսքում
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Ընտրեք և պատճենեք տեքստը։ Այս աղբյուրը հնարավոր չէ փոխել։
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Ջնջել տողը
 RibbonText.RibbonInsertColumn	Զետեղել սյունակ
 RibbonText.RibbonDeleteColumn	Ջնջել սյունակը
 RibbonText.RibbonRowsColumns	Տողեր և սյունակներ
-RibbonText.RibbonCellProperties	Բջջի հատկություններ
 RibbonText.RibbonCells	Բջիջներ
 RibbonText.RibbonHeaderRow	Գլխագրի տող
 RibbonText.RibbonTableProperties	Աղյուսակի հատկություններ

@@ -39,6 +39,7 @@ public sealed partial class StudioWindow
         AttachPdfActions();
         AttachWorkspaceKeys( this, _navigation.Tree, InlineFormattingCommands.ToggleIds, () => Views[ State.ActiveSide ].HasKeyboard || ActiveCode is { IsKeyboardFocusWithin: true } );
         KeyboardEscape.AttachRegions( this, Ribbon, LeftHost, DocumentHost, InspectorHost, _status.Root );
+        SelectionToolbar.Attach( DocumentHost );
         AttachPasteShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();

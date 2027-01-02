@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ron
 DocumentSurfacesText.FontSlantUpright	chong
 DocumentSurfacesText.ImagePixelSize	{0} × {1} HaStay'
 DocumentSurfacesText.InvalidDraftHelpPrefix	ghItlhHom muj'e' wej lo'lu'bogh. 
+DocumentSurfacesText.MiniToolbar	mu'mey retlhDaq ra'meH mu'mey
 DocumentSurfacesText.NoPreviewForThisResource	jo Seghvam nungbogh jIH tu'be'lu'.
 DocumentSurfacesText.OpenElementInCode	ngoqDaq yIpoSmoH
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	mu'mey tIwIv, 'ej velqa' yItlhap. Halvam choHlaHbe' vay'.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	wev yIQaw'
 RibbonText.RibbonInsertColumn	war yIlan
 RibbonText.RibbonDeleteColumn	war yIQaw'
 RibbonText.RibbonRowsColumns	wevmey & warmey
-RibbonText.RibbonCellProperties	pa'Hom Dotlh
 RibbonText.RibbonCells	pa'Hommey
 RibbonText.RibbonHeaderRow	pong wev
 RibbonText.RibbonTableProperties	wa'chaw Dotlh

@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	λοξά
 DocumentSurfacesText.FontSlantUpright	ὀρθά
 DocumentSurfacesText.ImagePixelSize	Ψηφῖδες: {0} × {1}
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ἀδόκιμον σχεδίασμα οὐκ ἐφηρμοσμένον. 
+DocumentSurfacesText.MiniToolbar	Προστάγματα παρὰ τῷ κειμένῳ
 DocumentSurfacesText.NoPreviewForThisResource	Τούτου τοῦ εἴδους τῶν ἐφοδίων οὐκ ἔστι πρόοψις.
 DocumentSurfacesText.OpenElementInCode	Ἀνοῖξαι ἐν τῇ Σημάνσει
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Ἔκλεξαι καὶ ἀντίγραψον κείμενον. Αὕτη ἡ πηγὴ μεταβληθῆναι οὐ δύναται.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Διαγράψαι στοῖχον
 RibbonText.RibbonInsertColumn	Ἐνθεῖναι στήλην
 RibbonText.RibbonDeleteColumn	Διαγράψαι στήλην
 RibbonText.RibbonRowsColumns	Στοῖχοι καὶ στῆλαι
-RibbonText.RibbonCellProperties	Ἰδιότητες χώρας
 RibbonText.RibbonCells	Χῶραι
 RibbonText.RibbonHeaderRow	Στοῖχος κεφαλῆς
 RibbonText.RibbonTableProperties	Ἰδιότητες πίνακος

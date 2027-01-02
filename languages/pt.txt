@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblíquo
 DocumentSurfacesText.FontSlantUpright	normal
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixels
 DocumentSurfacesText.InvalidDraftHelpPrefix	Rascunho inválido não aplicado. 
+DocumentSurfacesText.MiniToolbar	Minibarra de ferramentas
 DocumentSurfacesText.NoPreviewForThisResource	Não há prévia para este tipo de recurso.
 DocumentSurfacesText.OpenElementInCode	Abrir no modo Código
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selecione e copie texto. Esta origem não pode ser alterada.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Excluir linha
 RibbonText.RibbonInsertColumn	Inserir coluna
 RibbonText.RibbonDeleteColumn	Excluir coluna
 RibbonText.RibbonRowsColumns	Linhas e colunas
-RibbonText.RibbonCellProperties	Propriedades da célula
 RibbonText.RibbonCells	Células
 RibbonText.RibbonHeaderRow	Linha de cabeçalho
 RibbonText.RibbonTableProperties	Propriedades da tabela

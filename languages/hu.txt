@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	döntött
 DocumentSurfacesText.FontSlantUpright	álló
 DocumentSurfacesText.ImagePixelSize	{0} × {1} képpont
 DocumentSurfacesText.InvalidDraftHelpPrefix	Érvénytelen, nem alkalmazott piszkozat. 
+DocumentSurfacesText.MiniToolbar	Mini eszköztár
 DocumentSurfacesText.NoPreviewForThisResource	Ehhez az erőforrástípushoz nincs előnézet.
 DocumentSurfacesText.OpenElementInCode	Megnyitás a Kód nézetben
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Kijelölheti és másolhatja a szöveget. Ez a forrás nem módosítható.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Sor törlése
 RibbonText.RibbonInsertColumn	Oszlop beszúrása
 RibbonText.RibbonDeleteColumn	Oszlop törlése
 RibbonText.RibbonRowsColumns	Sorok és oszlopok
-RibbonText.RibbonCellProperties	Cellatulajdonságok
 RibbonText.RibbonCells	Cellák
 RibbonText.RibbonHeaderRow	Fejlécsor
 RibbonText.RibbonTableProperties	Táblázat tulajdonságai

@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	lutande
 DocumentSurfacesText.FontSlantUpright	rak
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixlar
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ogiltigt utkast som inte tillämpats. 
+DocumentSurfacesText.MiniToolbar	Miniverktygsfält
 DocumentSurfacesText.NoPreviewForThisResource	Ingen förhandsgranskning för den här typen av resurs.
 DocumentSurfacesText.OpenElementInCode	Öppna i Kod
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Markera och kopiera text. Den här källan kan inte ändras.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Ta bort rad
 RibbonText.RibbonInsertColumn	Infoga kolumn
 RibbonText.RibbonDeleteColumn	Ta bort kolumn
 RibbonText.RibbonRowsColumns	Rader och kolumner
-RibbonText.RibbonCellProperties	Cellegenskaper
 RibbonText.RibbonCells	Celler
 RibbonText.RibbonHeaderRow	Rubrikrad
 RibbonText.RibbonTableProperties	Tabellegenskaper

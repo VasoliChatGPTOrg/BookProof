@@ -99,6 +99,11 @@ public sealed partial class StudioWindow
         DocumentFlowCommands flow = new( () => TabSession, () => PdfFocused, () => Views[ State.ActiveSide ].DesignFlow is not null, UiText.Lookup );
         flow.Register( _commandRouter, new( RefreshAfterStructureChangeAsync, SetBookScopeAsync, ApplyBoundaries, ApplyEditingGuides,
             message => GlobalStatus.Text = message ) );
+        SelectionToolbar.Register( _commandRouter, () =>
+        {
+            BesideText.Close();
+            UpdateEditorContext();
+        } );
         Linked.Register( _commandRouter );
         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ), ZoomCommand.Unavailable );
         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ), ZoomCommand.Unavailable );

@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	आनतम्
 DocumentSurfacesText.FontSlantUpright	ऋजु
 DocumentSurfacesText.ImagePixelSize	{0} × {1} चित्राणवः
 DocumentSurfacesText.InvalidDraftHelpPrefix	अमान्यः अप्रयुक्तः पाण्डुलेखः। 
+DocumentSurfacesText.MiniToolbar	पाठपार्श्वे आज्ञाः
 DocumentSurfacesText.NoPreviewForThisResource	एतादृशस्य ग्रन्थाङ्गस्य पूर्वदर्शनं नास्ति।
 DocumentSurfacesText.OpenElementInCode	सङ्केतदृश्ये उद्घाट्यताम्
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	पाठः चीयतां प्रतिलिख्यतां च। अयम् आकरः परिवर्तयितुं न शक्यते।
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	श्रेणिः लोप्यताम्
 RibbonText.RibbonInsertColumn	स्तम्भः निवेश्यताम्
 RibbonText.RibbonDeleteColumn	स्तम्भः लोप्यताम्
 RibbonText.RibbonRowsColumns	श्रेणयः स्तम्भाश्च
-RibbonText.RibbonCellProperties	कोष्ठगुणाः
 RibbonText.RibbonCells	कोष्ठाः
 RibbonText.RibbonHeaderRow	शीर्षकश्रेणिः
 RibbonText.RibbonTableProperties	सारणीगुणाः

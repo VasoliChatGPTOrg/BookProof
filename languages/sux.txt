@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	gam-gam
 DocumentSurfacesText.FontSlantUpright	gub-ba
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixel
 DocumentSurfacesText.InvalidDraftHelpPrefix	im-šu nu-zid nu-gen₆-na. 
+DocumentSurfacesText.MiniToolbar	a₂-aĝ₂-ĝa₂ da sar-ra-ka
 DocumentSurfacesText.NoPreviewForThisResource	numun niĝ₂-ĝal₂-la-bi-še₃ igi-bar-ra nu-ĝal₂.
 DocumentSurfacesText.OpenElementInCode	šag₄-dub-ba ĝal₂ taka₄-ab
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	sar-ra dab₅-ba-ab, gaba-ri ak-ab. ama-sar-bi nu-ub-da-kur₂-re.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	dal-sar šu ur₃-ra-ab
 RibbonText.RibbonInsertColumn	us₂-sar ĝar-ra-ab
 RibbonText.RibbonDeleteColumn	us₂-sar šu ur₃-ra-ab
 RibbonText.RibbonRowsColumns	dal-sar, us₂-sar
-RibbonText.RibbonCellProperties	me ki-us₂-dal
 RibbonText.RibbonCells	ki-us₂-dal
 RibbonText.RibbonHeaderRow	dal-sar saĝ-ĝa₂
 RibbonText.RibbonTableProperties	me us₂-dal

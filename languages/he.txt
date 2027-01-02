@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	מוטה
 DocumentSurfacesText.FontSlantUpright	זקוף
 DocumentSurfacesText.ImagePixelSize	⁨{0}⁩ × ⁨{1}⁩ פיקסלים
 DocumentSurfacesText.InvalidDraftHelpPrefix	טיוטה לא תקינה שלא הוחלה. 
+DocumentSurfacesText.MiniToolbar	סרגל כלים מוקטן
 DocumentSurfacesText.NoPreviewForThisResource	אין תצוגה מקדימה לסוג משאב זה.
 DocumentSurfacesText.OpenElementInCode	פתיחה בתצוגת הקוד
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	אפשר לבחור ולהעתיק טקסט. לא ניתן לשנות מקור זה.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	מחיקת שורה
 RibbonText.RibbonInsertColumn	הוספת עמודה
 RibbonText.RibbonDeleteColumn	מחיקת עמודה
 RibbonText.RibbonRowsColumns	שורות ועמודות
-RibbonText.RibbonCellProperties	מאפייני תא
 RibbonText.RibbonCells	תאים
 RibbonText.RibbonHeaderRow	שורת כותרת
 RibbonText.RibbonTableProperties	מאפייני טבלה

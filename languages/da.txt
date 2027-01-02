@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	skråtstillet
 DocumentSurfacesText.FontSlantUpright	opretstående
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ugyldig ikke-anvendt kladde. 
+DocumentSurfacesText.MiniToolbar	Miniværktøjslinje
 DocumentSurfacesText.NoPreviewForThisResource	Denne type ressource kan ikke forhåndsvises.
 DocumentSurfacesText.OpenElementInCode	Åbn i Kode
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Markér og kopier tekst. Denne kilde kan ikke ændres.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Slet række
 RibbonText.RibbonInsertColumn	Indsæt kolonne
 RibbonText.RibbonDeleteColumn	Slet kolonne
 RibbonText.RibbonRowsColumns	Rækker og kolonner
-RibbonText.RibbonCellProperties	Celleegenskaber
 RibbonText.RibbonCells	Celler
 RibbonText.RibbonHeaderRow	Overskriftsrække
 RibbonText.RibbonTableProperties	Tabelegenskaber

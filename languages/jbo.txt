@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	salpo sraji
 DocumentSurfacesText.FontSlantUpright	sraji
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixra mokca
 DocumentSurfacesText.InvalidDraftHelpPrefix	lo na'e drani zaslerpoi poi na'e se pilno 
+DocumentSurfacesText.MiniToolbar	te minde vi lo korbi be lo lerpoi
 DocumentSurfacesText.NoPreviewForThisResource	na ka'e purja'o lo vi klesi be lo cukta datnyvei
 DocumentSurfacesText.OpenElementInCode	kargau vi lo mifra
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	ko cuxna gi'e fukygau lo lerpoi .i lo vi krasi na ka'e se galfi
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	vimcu lo pinta linji
 RibbonText.RibbonInsertColumn	setca lo kamju
 RibbonText.RibbonDeleteColumn	vimcu lo kamju
 RibbonText.RibbonRowsColumns	lo pinta linji .e lo kamju
-RibbonText.RibbonCellProperties	selci selkai
 RibbonText.RibbonCells	selci
 RibbonText.RibbonHeaderRow	cmene pinta linji
 RibbonText.RibbonTableProperties	cartu selkai

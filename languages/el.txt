@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	κεκλιμένη
 DocumentSurfacesText.FontSlantUpright	όρθια
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Μη έγκυρο προσχέδιο που δεν έχει εφαρμοστεί. 
+DocumentSurfacesText.MiniToolbar	Μικρή γραμμή εργαλείων
 DocumentSurfacesText.NoPreviewForThisResource	Δεν υπάρχει προεπισκόπηση για αυτό το είδος πόρου.
 DocumentSurfacesText.OpenElementInCode	Άνοιγμα στον Κώδικα
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Επιλέξτε και αντιγράψτε κείμενο. Αυτή η πηγή δεν μπορεί να αλλάξει.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Διαγραφή γραμμής
 RibbonText.RibbonInsertColumn	Εισαγωγή στήλης
 RibbonText.RibbonDeleteColumn	Διαγραφή στήλης
 RibbonText.RibbonRowsColumns	Γραμμές και στήλες
-RibbonText.RibbonCellProperties	Ιδιότητες κελιού
 RibbonText.RibbonCells	Κελιά
 RibbonText.RibbonHeaderRow	Γραμμή κεφαλίδας
 RibbonText.RibbonTableProperties	Ιδιότητες πίνακα

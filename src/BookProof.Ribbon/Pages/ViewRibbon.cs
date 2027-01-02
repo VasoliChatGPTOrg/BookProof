@@ -66,6 +66,7 @@ public static class ViewRibbon
             new RibbonColumn( new RibbonCheckBox( "toggle-page-markers", text( "RibbonPageMarkers" ) ), new RibbonCheckBox( "show-blocks", text( "RibbonBlockBoundaries" ) ) ),
             new RibbonColumn( new RibbonCheckBox( "formatting-marks", text( "FormattingMarks" ) ), new RibbonCheckBox( "whitespace", text( "Whitespace" ) ) ),
             new RibbonColumn( new RibbonCheckBox( "show-formatting", text( "RibbonDirectFormatting" ) ), new RibbonCheckBox( "show-ocr-diffs", text( "RibbonOcrDifferences" ) ) ),
+            new RibbonColumn( new RibbonCheckBox( "mini-toolbar", text( "MiniToolbar" ) ) ),
             new RibbonColumn( new RibbonRow( tools.Icon( "source-page-previous", "PreviousSourcePage", "previous" ), tools.Icon( "source-page-next", "NextSourcePage", "next" ) ),
                 tools.Small( "source-page-go", "GoToSourcePage", "page-anchor" ) ) );
 

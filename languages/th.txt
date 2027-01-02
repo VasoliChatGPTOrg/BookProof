@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ตัวเอน
 DocumentSurfacesText.FontSlantUpright	ตัวตรง
 DocumentSurfacesText.ImagePixelSize	{0} × {1} พิกเซล
 DocumentSurfacesText.InvalidDraftHelpPrefix	ฉบับร่างที่ไม่ถูกต้องและยังไม่ได้นำไปใช้ 
+DocumentSurfacesText.MiniToolbar	แถบเครื่องมือขนาดเล็ก
 DocumentSurfacesText.NoPreviewForThisResource	ไม่มีตัวอย่างสำหรับทรัพยากรชนิดนี้
 DocumentSurfacesText.OpenElementInCode	เปิดในโค้ด
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	เลือกและคัดลอกข้อความได้ แต่เปลี่ยนแปลงแหล่งข้อมูลนี้ไม่ได้
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	ลบแถว
 RibbonText.RibbonInsertColumn	แทรกคอลัมน์
 RibbonText.RibbonDeleteColumn	ลบคอลัมน์
 RibbonText.RibbonRowsColumns	แถวและคอลัมน์
-RibbonText.RibbonCellProperties	คุณสมบัติเซลล์
 RibbonText.RibbonCells	เซลล์
 RibbonText.RibbonHeaderRow	แถวส่วนหัว
 RibbonText.RibbonTableProperties	คุณสมบัติตาราง

@@ -136,6 +136,8 @@ public sealed partial class CatalogTests
             "ShellCatalog" when args[ 0 ].Expression is MemberAccessExpressionSyntax => KeyAt( args, 1 ),
             "SourceTransform" or "ProofingScan" when args is [ { Expression: LiteralExpressionSyntax { Token.Value: string } }, _, _, { Expression: MemberAccessExpressionSyntax } ]
                 && IsTypedCommandRow( tuple ) => KeyAt( args, 1 ),
+            // #748. A command on a part of an image names the field of its dialog after its title and icon.
+            "ObjectCommand" when args is [ { Expression: IdentifierNameSyntax }, _, _, { Expression: MemberAccessExpressionSyntax } ] => KeyAt( args, 1 ),
             _ when args[ 0 ].Expression is IdentifierNameSyntax && args.Count is 2 or 3 => KeyAt( args, 1 ),
             _ => null
         };

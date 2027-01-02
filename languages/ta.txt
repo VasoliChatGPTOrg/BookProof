@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	சரிவு
 DocumentSurfacesText.FontSlantUpright	நேர்
 DocumentSurfacesText.ImagePixelSize	{0} × {1} பிக்சல்கள்
 DocumentSurfacesText.InvalidDraftHelpPrefix	செல்லாத, செயல்படுத்தாத வரைவு. 
+DocumentSurfacesText.MiniToolbar	சிறு கருவிப்பட்டை
 DocumentSurfacesText.NoPreviewForThisResource	இந்த வகை வளத்திற்கு முன்னோட்டம் இல்லை.
 DocumentSurfacesText.OpenElementInCode	குறியீட்டில் திற
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	உரையைத் தேர்ந்தெடுத்து நகலெடுக்கலாம். இந்த மூலத்தை மாற்ற முடியாது.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	வரிசையை நீக்கு
 RibbonText.RibbonInsertColumn	நெடுவரிசையைச் செருகு
 RibbonText.RibbonDeleteColumn	நெடுவரிசையை நீக்கு
 RibbonText.RibbonRowsColumns	வரிசைகள் & நெடுவரிசைகள்
-RibbonText.RibbonCellProperties	கலப் பண்புகள்
 RibbonText.RibbonCells	கலங்கள்
 RibbonText.RibbonHeaderRow	தலைப்பு வரிசை
 RibbonText.RibbonTableProperties	அட்டவணைப் பண்புகள்

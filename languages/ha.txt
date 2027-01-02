@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	kishingiɗe
 DocumentSurfacesText.FontSlantUpright	a tsaye
 DocumentSurfacesText.ImagePixelSize	Piksel {0} × {1}
 DocumentSurfacesText.InvalidDraftHelpPrefix	Daftari mara inganci da ba a aiwatar ba. 
+DocumentSurfacesText.MiniToolbar	Ƙaramin sandar kayan aiki
 DocumentSurfacesText.NoPreviewForThisResource	Babu samfoti don irin wannan fayil.
 DocumentSurfacesText.OpenElementInCode	Buɗe a Kod
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Zaɓi rubutu ku kwafa. Ba za a iya canza wannan tushe ba.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Goge jere
 RibbonText.RibbonInsertColumn	Saka ginshiƙi
 RibbonText.RibbonDeleteColumn	Goge ginshiƙi
 RibbonText.RibbonRowsColumns	Jeruka da ginshiƙai
-RibbonText.RibbonCellProperties	Halayen akwati
 RibbonText.RibbonCells	Akwatuna
 RibbonText.RibbonHeaderRow	Jeren kai
 RibbonText.RibbonTableProperties	Halayen tebur

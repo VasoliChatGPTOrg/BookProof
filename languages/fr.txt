@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblique
 DocumentSurfacesText.FontSlantUpright	droit
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixels
 DocumentSurfacesText.InvalidDraftHelpPrefix	Brouillon non valide, non appliqué. 
+DocumentSurfacesText.MiniToolbar	Mini-barre d’outils
 DocumentSurfacesText.NoPreviewForThisResource	Pas d’aperçu pour ce type de ressource.
 DocumentSurfacesText.OpenElementInCode	Ouvrir en vue Code
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Sélectionnez et copiez du texte. Cette source ne peut pas être modifiée.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Supprimer la ligne
 RibbonText.RibbonInsertColumn	Insérer une colonne
 RibbonText.RibbonDeleteColumn	Supprimer la colonne
 RibbonText.RibbonRowsColumns	Lignes et colonnes
-RibbonText.RibbonCellProperties	Propriétés de la cellule
 RibbonText.RibbonCells	Cellules
 RibbonText.RibbonHeaderRow	Ligne d’en-tête
 RibbonText.RibbonTableProperties	Propriétés du tableau

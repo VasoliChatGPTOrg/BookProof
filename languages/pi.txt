@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	tiriyaṃ
 DocumentSurfacesText.FontSlantUpright	uju
 DocumentSurfacesText.ImagePixelSize	{0} × {1} rūpakaṇā
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ayutto ayojito pubbalekho. 
+DocumentSurfacesText.MiniToolbar	Pāṭhassa passe āṇāyo
 DocumentSurfacesText.NoPreviewForThisResource	Īdisassa upakaraṇassa pubbadassanaṃ natthi.
 DocumentSurfacesText.OpenElementInCode	Saṅkete vivara
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Pāṭhaṃ uccinitvā paṭilikha. Imaṃ pabhavaṃ parivattetuṃ na sakkā.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Rājiṃ lopehi
 RibbonText.RibbonInsertColumn	Thambhaṃ pakkhipa
 RibbonText.RibbonDeleteColumn	Thambhaṃ lopehi
 RibbonText.RibbonRowsColumns	Rājiyo ca thambhā ca
-RibbonText.RibbonCellProperties	Koṭṭhakaguṇā
 RibbonText.RibbonCells	Koṭṭhakā
 RibbonText.RibbonHeaderRow	Sīsarāji
 RibbonText.RibbonTableProperties	Koṭṭhakāvaliguṇā

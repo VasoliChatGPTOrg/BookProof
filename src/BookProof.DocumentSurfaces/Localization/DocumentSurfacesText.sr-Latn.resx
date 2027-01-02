@@ -69,6 +69,9 @@
   <data name="InvalidDraftHelpPrefix" xml:space="preserve">
     <value>Neispravan neprimenjeni nacrt. </value>
   </data>
+  <data name="MiniToolbar" xml:space="preserve">
+    <value>Mala traka sa alatkama</value>
+  </data>
   <data name="NoPreviewForThisResource" xml:space="preserve">
     <value>Za ovu vrstu resursa nema pregleda.</value>
   </data>

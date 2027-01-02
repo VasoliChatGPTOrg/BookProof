@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	तिरछा
 DocumentSurfacesText.FontSlantUpright	सीधा
 DocumentSurfacesText.ImagePixelSize	{0} × {1} पिक्सेल
 DocumentSurfacesText.InvalidDraftHelpPrefix	लागू न किया गया अमान्य ड्राफ़्ट। 
+DocumentSurfacesText.MiniToolbar	मिनी टूलबार
 DocumentSurfacesText.NoPreviewForThisResource	इस प्रकार के संसाधन का पूर्वावलोकन नहीं है।
 DocumentSurfacesText.OpenElementInCode	कोड में खोलें
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	पाठ चुनें और कॉपी करें। यह स्रोत बदला नहीं जा सकता।
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	पंक्ति मिटाएँ
 RibbonText.RibbonInsertColumn	कॉलम डालें
 RibbonText.RibbonDeleteColumn	कॉलम मिटाएँ
 RibbonText.RibbonRowsColumns	पंक्तियाँ और कॉलम
-RibbonText.RibbonCellProperties	सेल के गुण
 RibbonText.RibbonCells	सेल
 RibbonText.RibbonHeaderRow	शीर्षलेख पंक्ति
 RibbonText.RibbonTableProperties	तालिका के गुण

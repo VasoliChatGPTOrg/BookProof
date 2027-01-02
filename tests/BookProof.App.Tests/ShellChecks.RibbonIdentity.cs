@@ -37,11 +37,7 @@ public sealed partial class ShellChecks
         }
         Assert.True( placements.Select( place => place.Command ).Distinct().Count() > 300, "The pages showed too few commands" );
 
-        // A panel button says whether it shows or hides its panel.
-        var named = placements.Where( place => !place.Command.StartsWith( "toggle-panel:", StringComparison.Ordinal ) ).ToArray();
-        faults.AddRange( Several( named, place => place.Command, place => place.Name, "names" ) );
-        faults.AddRange( Several( named, place => place.Name, place => place.Command, "commands" ) );
-        faults.AddRange( Several( placements.Where( place => place.Icon is not null ), place => place.Command, place => place.Icon!, "pictures" ) );
+        faults.AddRange( IdentityFaults( placements ) );
 
         // Undo and Redo belong to the ink as they do to the text, so the page of annotations has them beside its tools (#439).
         var home = placements.Where( place => place.Tab == StudioRibbonTab.Home ).Select( place => place.Command ).Except( [ "undo", "redo" ] ).ToHashSet();
@@ -52,12 +48,6 @@ public sealed partial class ShellChecks
         Assert.True( faults.Count == 0, string.Join( '\n', faults.Distinct().Order( StringComparer.Ordinal ) ) );
         studio.CloseTestSession();
         return;
-
-        static IEnumerable<string> Several<TKey, TValue>( IEnumerable<RibbonPlacement> places, Func<RibbonPlacement, TKey> by, Func<RibbonPlacement, TValue> value, string what ) =>
-            places
-                .GroupBy( by )
-                .Where( same => same.Select( value ).Distinct().Count() > 1 )
-                .Select( same => $"Several {what} for {same.Key}: " + string.Join( " · ", same.DistinctBy( value ) ) );
 
         // A menu says what its entry does in the words of its owner, such as "Choose file…" under the current EPUB. Only the action of a split
         // button, which the menu repeats, keeps the name of the button.
@@ -76,6 +66,48 @@ public sealed partial class ShellChecks
                 .Select( same => $"The menu of {place} starts {same.Key} twice" )
                 .Concat( items.Where( item => Equals( item.Tag, place.Command ) && !Equals( item.Header, place.Name ) ).Select( item => $"The menu of {place} calls its action \"{item.Header}\"" ) );
         }
+    }
+
+    // #748, "change contextual controls accordingly". The rule of #746 holds for these tabs too: what they call a command is
+    // what the pages of the Edit workspace call it, so "Replace image" cannot be another name of "Insert image".
+    [ AvaloniaFact( DisplayName = "The tabs of a selected table, image, note and link name their commands as every other page does" ) ]
+    public void ContextualTabsKeepCommandIdentity()
+    {
+        var studio = OpenContextRibbonBook();
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Plain paragraph", 1 );
+        List<RibbonPlacement> placements = [ .. ShowEachRibbonTab( studio, WideRibbon ).SelectMany( tab => PlacementsOnPage( studio, WorkspaceKind.Edit, tab ).ToArray() ) ];
+        foreach ( var ( marker, tab ) in new[]
+        {
+            ( "Cell", StudioRibbonTab.Table ), ( "Picture", StudioRibbonTab.Image ), ( "Note content", StudioRibbonTab.Footnote ), ( "Local link", StudioRibbonTab.Link )
+        } )
+        {
+            code.CaretOffset = code.Text.IndexOf( marker, StringComparison.Ordinal ) + 1;
+            Dispatcher.UIThread.RunJobs();
+            SelectRibbonPage( studio, tab );
+            Settle( studio );
+            RibbonPlacement[] shown = [ .. PlacementsOnPage( studio, WorkspaceKind.Edit, tab ) ];
+            Assert.NotEmpty( shown );
+            placements.AddRange( shown );
+        }
+        string[] faults = [ .. IdentityFaults( placements ) ];
+        Assert.True( faults.Length == 0, string.Join( '\n', faults ) );
+        studio.CloseTestSession();
+    }
+
+    /// <summary>The commands with two names or pictures, and the names of two commands.</summary>
+    private static IEnumerable<string> IdentityFaults( IReadOnlyCollection<RibbonPlacement> placements )
+    {
+        // A panel button says whether it shows or hides its panel.
+        var named = placements.Where( place => !place.Command.StartsWith( "toggle-panel:", StringComparison.Ordinal ) ).ToArray();
+        return Several( named, place => place.Command, place => place.Name, "names" )
+            .Concat( Several( named, place => place.Name, place => place.Command, "commands" ) )
+            .Concat( Several( placements.Where( place => place.Icon is not null ), place => place.Command, place => place.Icon!, "pictures" ) );
+
+        static IEnumerable<string> Several<TKey, TValue>( IEnumerable<RibbonPlacement> places, Func<RibbonPlacement, TKey> by, Func<RibbonPlacement, TValue> value, string what ) =>
+            places
+                .GroupBy( by )
+                .Where( same => same.Select( value ).Distinct().Count() > 1 )
+                .Select( same => $"Several {what} for {same.Key}: " + string.Join( " · ", same.DistinctBy( value ) ) );
     }
 
     private static IEnumerable<RibbonPlacement> PlacementsOnPage( StudioWindow studio, WorkspaceKind kind, StudioRibbonTab tab )

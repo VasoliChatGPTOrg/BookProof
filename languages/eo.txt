@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblikva
 DocumentSurfacesText.FontSlantUpright	rekta
 DocumentSurfacesText.ImagePixelSize	{0} × {1} rastrumeroj
 DocumentSurfacesText.InvalidDraftHelpPrefix	Nevalida neaplikita malneto. 
+DocumentSurfacesText.MiniToolbar	Eta ilobreto
 DocumentSurfacesText.NoPreviewForThisResource	Neniu antaŭrigardo por ĉi tiu speco de rimedo.
 DocumentSurfacesText.OpenElementInCode	Malfermi en Kodo
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Elektu kaj kopiu tekston. Ĉi tiu fonto ne povas esti ŝanĝita.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Forigi vicon
 RibbonText.RibbonInsertColumn	Enmeti kolumnon
 RibbonText.RibbonDeleteColumn	Forigi kolumnon
 RibbonText.RibbonRowsColumns	Vicoj kaj kolumnoj
-RibbonText.RibbonCellProperties	Ecoj de ĉelo
 RibbonText.RibbonCells	Ĉeloj
 RibbonText.RibbonHeaderRow	Kapa vico
 RibbonText.RibbonTableProperties	Ecoj de tabelo

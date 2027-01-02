@@ -69,6 +69,9 @@
   <data name="InvalidDraftHelpPrefix" xml:space="preserve">
     <value>Invalid unapplied draft. </value>
   </data>
+  <data name="MiniToolbar" xml:space="preserve">
+    <value>Mini toolbar</value>
+  </data>
   <data name="NoPreviewForThisResource" xml:space="preserve">
     <value>No preview for this kind of resource.</value>
   </data>

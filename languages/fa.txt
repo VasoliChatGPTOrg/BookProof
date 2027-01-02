@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	مایل
 DocumentSurfacesText.FontSlantUpright	ایستاده
 DocumentSurfacesText.ImagePixelSize	⁨{0}⁩ × ⁨{1}⁩ پیکسل
 DocumentSurfacesText.InvalidDraftHelpPrefix	پیش‌نویس اعمال‌نشدهٔ نامعتبر. 
+DocumentSurfacesText.MiniToolbar	نوار ابزار کوچک
 DocumentSurfacesText.NoPreviewForThisResource	برای این نوع منبع پیش‌نمایشی وجود ندارد.
 DocumentSurfacesText.OpenElementInCode	باز کردن در کد
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	متن را انتخاب و کپی کنید. این کد منبع قابل تغییر نیست.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	حذف ردیف
 RibbonText.RibbonInsertColumn	درج ستون
 RibbonText.RibbonDeleteColumn	حذف ستون
 RibbonText.RibbonRowsColumns	ردیف‌ها و ستون‌ها
-RibbonText.RibbonCellProperties	ویژگی‌های سلول
 RibbonText.RibbonCells	سلول‌ها
 RibbonText.RibbonHeaderRow	ردیف سرستون
 RibbonText.RibbonTableProperties	ویژگی‌های جدول

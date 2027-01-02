@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	šapsu
 DocumentSurfacesText.FontSlantUpright	zaqpu
 DocumentSurfacesText.ImagePixelSize	{0} × {1} tikpū
 DocumentSurfacesText.InvalidDraftHelpPrefix	Liginnu lā šaknu lā šalmu. 
+DocumentSurfacesText.MiniToolbar	Qibâtu ina idi šiṭri
 DocumentSurfacesText.NoPreviewForThisResource	Ana būši ša šikni annî amāru jānu.
 DocumentSurfacesText.OpenElementInCode	Petû ina Santakki
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Šiṭra ṣabat u muššil. Išdu annû ul uttakkar.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Pašāṭ sidri
 RibbonText.RibbonInsertColumn	Šūrub šiddi
 RibbonText.RibbonDeleteColumn	Pašāṭ šiddi
 RibbonText.RibbonRowsColumns	Sidrū u šiddū
-RibbonText.RibbonCellProperties	Šiknū bīti
 RibbonText.RibbonCells	Bītātu
 RibbonText.RibbonHeaderRow	Sidir rēši
 RibbonText.RibbonTableProperties	Šiknū arê

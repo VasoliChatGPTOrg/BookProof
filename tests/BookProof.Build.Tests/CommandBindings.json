@@ -20,6 +20,7 @@
     "CreateZoomCommand -> command.Register(PdfZoom.Capability)",
     "CreateZoomCommand -> command.Register(PreviewZoom)",
     "RegisterDocumentViewCommands -> Linked.Register(_commandRouter)",
+    "RegisterDocumentViewCommands -> SelectionToolbar.Register(_commandRouter)",
     "RegisterDocumentViewCommands -> _commandRouter.Register(\"zoom-active\")",
     "RegisterDocumentViewCommands -> _commandRouter.Register(\"zoom-reset\")",
     "RegisterDocumentViewCommands -> commands.Register(_commandRouter)",
@@ -303,6 +304,9 @@
     "Register -> router.Register(Marker)",
     "Register -> router.Register(Pen)",
     "Register -> router.Register(Pencil)"
+  ],
+  "src/BookProof.EditorSurfaces/Editing/SelectionToolbar.cs": [
+    "Register -> router.Register(Command)"
   ],
   "src/BookProof.EditorSurfaces/Views/Linking/LinkedEditors.cs": [
     "Register -> router.Register(ScrollLink)"
@@ -687,6 +691,7 @@
     "RegisterFilters -> router.Register([\"review-filter-all\", \"review-filter-pending\", \"review-filter-reviewed\", \"review-filter-skipped\", \"review-filter-restored\"])"
   ],
   "src/BookProof.RichContent/Workflow/RichContentCommands.cs": [
+    "Register -> RegisterEdit(ApparatusCommands.EditReference)",
     "Register -> RegisterEdit(ApparatusCommands.Endnote)",
     "Register -> RegisterEdit(ApparatusCommands.Footnote)",
     "Register -> RegisterEdit(ApparatusCommands.Index)",
@@ -695,6 +700,7 @@
     "Register -> RegisterEdit(ImageCommands.Edit)",
     "Register -> RegisterEdit(ImageCommands.Remove)",
     "Register -> RegisterEdit(LinkCommands.CrossReference)",
+    "Register -> RegisterEdit(LinkCommands.Edit)",
     "Register -> RegisterEdit(LinkCommands.Link)",
     "Register -> RegisterEdit(LinkCommands.Remove)",
     "Register -> RegisterEdit(ListCommands.Bulleted)",
@@ -708,7 +714,9 @@
     "Register -> RegisterEdit(TableCommands.Delete)",
     "Register -> RegisterEdit(TableCommands.FigureList)",
     "Register -> RegisterEdit(TableCommands.InsertCaption)",
+    "Register -> RegisterEdit(TableCommands.Properties)",
     "Register -> foreach action in TableCommands.Actions RegisterEdit(action.Id)",
+    "Register -> foreach part in ImageCommands.Selected RegisterEdit(part.Id)",
     "Register -> router.Register(ApparatusCommands.Remove)",
     "Register -> router.Register(ApparatusCommands.Renumber)",
     "Register -> router.Register(MarkerCommands.ScanPage)",

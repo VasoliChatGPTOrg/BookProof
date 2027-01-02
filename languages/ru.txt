@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	наклонный
 DocumentSurfacesText.FontSlantUpright	прямой
 DocumentSurfacesText.ImagePixelSize	{0} × {1} пикс.
 DocumentSurfacesText.InvalidDraftHelpPrefix	Недопустимый непримененный черновик. 
+DocumentSurfacesText.MiniToolbar	Мини-панель инструментов
 DocumentSurfacesText.NoPreviewForThisResource	Для ресурса этого вида нет предпросмотра.
 DocumentSurfacesText.OpenElementInCode	Открыть в виде «Код»
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Выделяйте и копируйте текст. Этот источник нельзя изменить.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Удалить строку
 RibbonText.RibbonInsertColumn	Вставить столбец
 RibbonText.RibbonDeleteColumn	Удалить столбец
 RibbonText.RibbonRowsColumns	Строки и столбцы
-RibbonText.RibbonCellProperties	Свойства ячейки
 RibbonText.RibbonCells	Ячейки
 RibbonText.RibbonHeaderRow	Строка заголовков
 RibbonText.RibbonTableProperties	Свойства таблицы

@@ -65,10 +65,10 @@ public sealed partial class NavigationChecks
         Assert.True( Entry( reference, "open-link-target" ).IsVisible );
         Assert.Equal( Title( "footnote-remove" ), Entry( note, "footnote-remove" ).Header as string );
 
-        // Inside a table cell the table actions appear and act on that table.
+        // Inside a table cell the table actions appear and act on that table. #748 adds Properties, which opens the dialog of the selected table, to the eleven.
         var cell = MenuAt( "cell" );
         var table = Group( cell, RibbonText.Table );
-        Assert.True( table.IsVisible && table.Items.OfType<MenuItem>().Count() == 11 && Entry( table, "table-row-below" ).IsEnabled && !Group( cell, RibbonText.Image ).IsVisible,
+        Assert.True( table.IsVisible && table.Items.OfType<MenuItem>().Count() == 12 && Entry( table, "table-row-below" ).IsEnabled && !Group( cell, RibbonText.Image ).IsVisible,
             "The table actions are missing inside a table cell" );
         Assert.True( Entry( table, "table-header-row" ).IsEnabled && Entry( table, "table-delete" ).IsEnabled );
         Entry( table, "table-row-below" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );

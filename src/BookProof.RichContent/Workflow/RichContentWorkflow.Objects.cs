@@ -3,7 +3,8 @@ namespace Vipl.BookProof.RichContent;
 // Images, tables and their captions.
 public sealed partial class RichContentWorkflow<TOwner>
 {
-    public async Task EditImageAsync()
+    /// <param name="first">The field where the dialog starts.</param>
+    public async Task EditImageAsync( ImageField first = ImageField.File )
     {
         var profile = edit.Profile;
         var resources = edit.Book.GetResourceCatalog().Where( resource => resource.Group == ResourceGroup.Images ).ToImmutableArray();
@@ -12,7 +13,7 @@ public sealed partial class RichContentWorkflow<TOwner>
             return;
         var path = CurrentImagePath( edit.Buffer.Path, target.Reference, resources );
         var canSet = profile.AllowedElements.Contains( HtmlTags.Image ) && new[] { MarkupAttributes.Src, MarkupAttributes.Alt }.All( profile.AllowedAttributes.Contains );
-        var choice = await host.Dialogs.ImageAsync( host.Owner, new( target, path, resources, canSet ) );
+        var choice = await host.Dialogs.ImageAsync( host.Owner, new( target, path, resources, canSet, first ) );
         if ( choice is null || !edit.CanApply( RichContentText.ImageEditContextChanged ) )
             return;
         if ( choice.Asset is not null || !BookImages.IsRegistered( edit.Book, choice.Image.Path ) )

@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ಓರೆ
 DocumentSurfacesText.FontSlantUpright	ನೇರ
 DocumentSurfacesText.ImagePixelSize	{0} × {1} ಪಿಕ್ಸೆಲ್‌ಗಳು
 DocumentSurfacesText.InvalidDraftHelpPrefix	ಅನ್ವಯಿಸದ ಅಮಾನ್ಯ ಕರಡು. 
+DocumentSurfacesText.MiniToolbar	ಕಿರು ಪರಿಕರಪಟ್ಟಿ
 DocumentSurfacesText.NoPreviewForThisResource	ಈ ಬಗೆಯ ಸಂಪನ್ಮೂಲಕ್ಕೆ ಪೂರ್ವವೀಕ್ಷಣೆ ಇಲ್ಲ.
 DocumentSurfacesText.OpenElementInCode	ಕೋಡ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	ಪಠ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ ನಕಲಿಸಿ. ಈ ಸೋರ್ಸ್ ಅನ್ನು ಬದಲಾಯಿಸಲಾಗದು.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	ಅಡ್ಡಸಾಲು ಅಳಿಸಿ
 RibbonText.RibbonInsertColumn	ಕಾಲಮ್ ಸೇರಿಸಿ
 RibbonText.RibbonDeleteColumn	ಕಾಲಮ್ ಅಳಿಸಿ
 RibbonText.RibbonRowsColumns	ಅಡ್ಡಸಾಲು, ಕಾಲಮ್‌ಗಳು
-RibbonText.RibbonCellProperties	ಸೆಲ್ ಗುಣಲಕ್ಷಣಗಳು
 RibbonText.RibbonCells	ಸೆಲ್‌ಗಳು
 RibbonText.RibbonHeaderRow	ಹೆಡರ್ ಅಡ್ಡಸಾಲು
 RibbonText.RibbonTableProperties	ಕೋಷ್ಟಕ ಗುಣಲಕ್ಷಣಗಳು

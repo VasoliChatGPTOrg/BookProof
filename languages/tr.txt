@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	eğik
 DocumentSurfacesText.FontSlantUpright	dik
 DocumentSurfacesText.ImagePixelSize	{0} × {1} piksel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Geçersiz, uygulanmamış taslak. 
+DocumentSurfacesText.MiniToolbar	Mini araç çubuğu
 DocumentSurfacesText.NoPreviewForThisResource	Bu tür dosya için önizleme yok.
 DocumentSurfacesText.OpenElementInCode	Kod’da aç
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Metni seçip kopyalayın. Bu kaynak değiştirilemez.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Satırı sil
 RibbonText.RibbonInsertColumn	Sütun ekle
 RibbonText.RibbonDeleteColumn	Sütunu sil
 RibbonText.RibbonRowsColumns	Satır ve sütunlar
-RibbonText.RibbonCellProperties	Hücre özellikleri
 RibbonText.RibbonCells	Hücreler
 RibbonText.RibbonHeaderRow	Başlık satırı
 RibbonText.RibbonTableProperties	Tablo özellikleri

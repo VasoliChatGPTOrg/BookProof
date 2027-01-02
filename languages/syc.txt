@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ܡܨܠܝܐ
 DocumentSurfacesText.FontSlantUpright	ܬܪܝܨܐ
 DocumentSurfacesText.ImagePixelSize	⁨{0}⁩ × ⁨{1}⁩ ܦܝܟܣ̈ܠܐ
 DocumentSurfacesText.InvalidDraftHelpPrefix	ܪܘܫܡܐ ܠܐ ܫܪܝܪܐ ܕܠܐ ܐܫܬܡܠܝ. 
+DocumentSurfacesText.MiniToolbar	ܦܘܩܕܢ̈ܐ ܥܠ ܓܒ ܟܬܝܒܬܐ
 DocumentSurfacesText.NoPreviewForThisResource	ܠܝܬ ܚܙܬܐ ܩܕܡܝܬܐ ܠܐܕܫܐ ܗܢܐ ܕܦܘܪܣܐ.
 DocumentSurfacesText.OpenElementInCode	ܦܬܚ ܒܩܘܕܐ
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	ܓܒܝ ܘܐܥܬܩ ܟܬܝܒܬܐ. ܡܒܘܥܐ ܗܢܐ ܠܐ ܡܨܝܐ ܕܢܫܬܚܠܦ.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	ܥܛܝ ܣܕܪܐ
 RibbonText.RibbonInsertColumn	ܣܝܡ ܥܡܘܕܐ
 RibbonText.RibbonDeleteColumn	ܥܛܝ ܥܡܘܕܐ
 RibbonText.RibbonRowsColumns	ܣܕܪ̈ܐ ܘܥܡܘܕ̈ܐ
-RibbonText.RibbonCellProperties	ܕܝܠܝ̈ܬܐ ܕܩܠܝܬܐ
 RibbonText.RibbonCells	ܩܠܝ̈ܬܐ
 RibbonText.RibbonHeaderRow	ܣܕܪܐ ܕܪ̈ܝܫܐ
 RibbonText.RibbonTableProperties	ܕܝܠܝ̈ܬܐ ܕܛܒܠܝܬܐ

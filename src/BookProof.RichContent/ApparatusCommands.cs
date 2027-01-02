@@ -6,6 +6,7 @@ namespace Vipl.BookProof.RichContent;
 public static class ApparatusCommands
 {
     public const string Footnote = "insert-footnote";
+    public const string EditReference = "footnote-edit";
     public const string Endnote = "insert-endnote";
     public const string Remove = "footnote-remove";
     public const string Renumber = "footnote-renumber";
@@ -18,6 +19,11 @@ public static class ApparatusCommands
 
     public static ImmutableArray<ApparatusEntry> Footnotes { get; } = [
         ( Footnote, "InsertOrEditFootnote", "footnote" )
+    ];
+
+    /// <summary>The edit of a note that the selection is at.</summary>
+    public static ImmutableArray<ApparatusEntry> Selected { get; } = [
+        ( EditReference, "RibbonEditReference", "edit" )
     ];
 
     public static ImmutableArray<ApparatusEntry> Removal { get; } = [

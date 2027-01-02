@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	inclinatu
 DocumentSurfacesText.FontSlantUpright	directu
 DocumentSurfacesText.ImagePixelSize	Puntos de tela: {0} × {1}
 DocumentSurfacesText.InvalidDraftHelpPrefix	Minuta non valida, non applicata. 
+DocumentSurfacesText.MiniToolbar	Commandos iusta illu testu
 DocumentSurfacesText.NoPreviewForThisResource	Non abet previsione pro istu genere de materia.
 DocumentSurfacesText.OpenElementInCode	Aperire in Codice
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selige et copia testu. Ista fonte non se potet mutare.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Cancellare fila
 RibbonText.RibbonInsertColumn	Insertare colomna
 RibbonText.RibbonDeleteColumn	Cancellare colomna
 RibbonText.RibbonRowsColumns	Filas et colomnas
-RibbonText.RibbonCellProperties	Proprietates de cella
 RibbonText.RibbonCells	Cellas
 RibbonText.RibbonHeaderRow	Fila de testa
 RibbonText.RibbonTableProperties	Proprietates de tabla

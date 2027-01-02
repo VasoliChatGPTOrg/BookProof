@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	kalteva
 DocumentSurfacesText.FontSlantUpright	pysty
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pikseliä
 DocumentSurfacesText.InvalidDraftHelpPrefix	Virheellinen käyttöön ottamaton luonnos. 
+DocumentSurfacesText.MiniToolbar	Pikatyökalurivi
 DocumentSurfacesText.NoPreviewForThisResource	Tämäntyyppistä resurssia ei voi esikatsella.
 DocumentSurfacesText.OpenElementInCode	Avaa Koodissa
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Valitse ja kopioi tekstiä. Tätä lähdettä ei voi muuttaa.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Poista rivi
 RibbonText.RibbonInsertColumn	Lisää sarake
 RibbonText.RibbonDeleteColumn	Poista sarake
 RibbonText.RibbonRowsColumns	Rivit ja sarakkeet
-RibbonText.RibbonCellProperties	Solun ominaisuudet
 RibbonText.RibbonCells	Solut
 RibbonText.RibbonHeaderRow	Otsikkorivi
 RibbonText.RibbonTableProperties	Taulukon ominaisuudet

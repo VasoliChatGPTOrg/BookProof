@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	倾斜
 DocumentSurfacesText.FontSlantUpright	正体
 DocumentSurfacesText.ImagePixelSize	{0} × {1} 像素
 DocumentSurfacesText.InvalidDraftHelpPrefix	还呒没应用个无效草稿。 
+DocumentSurfacesText.MiniToolbar	迷你工具栏
 DocumentSurfacesText.NoPreviewForThisResource	搿种资源呒没预览。
 DocumentSurfacesText.OpenElementInCode	辣代码里打开
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	可以选中文本来复制。搿个来源勿好改动。
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	删脱行
 RibbonText.RibbonInsertColumn	插入列
 RibbonText.RibbonDeleteColumn	删脱列
 RibbonText.RibbonRowsColumns	行搭列
-RibbonText.RibbonCellProperties	单元格属性
 RibbonText.RibbonCells	单元格
 RibbonText.RibbonHeaderRow	表头行
 RibbonText.RibbonTableProperties	表格属性

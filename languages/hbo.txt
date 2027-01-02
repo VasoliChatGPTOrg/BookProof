@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	נוטה
 DocumentSurfacesText.FontSlantUpright	עומד
 DocumentSurfacesText.ImagePixelSize	⁨{0}⁩ × ⁨{1}⁩ נקדות
 DocumentSurfacesText.InvalidDraftHelpPrefix	גלם מעות אשר לא הוקם. 
+DocumentSurfacesText.MiniToolbar	מצות אצל הדברים
 DocumentSurfacesText.NoPreviewForThisResource	אין מחזה למין האוצר הזה.
 DocumentSurfacesText.OpenElementInCode	פתח בשרש
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	בחר דברים והעתק אותם. המקור הזה לא יומר.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	מחה טור
 RibbonText.RibbonInsertColumn	שים עמוד
 RibbonText.RibbonDeleteColumn	מחה עמוד
 RibbonText.RibbonRowsColumns	טורים ועמודים
-RibbonText.RibbonCellProperties	מדות התא
 RibbonText.RibbonCells	תאים
 RibbonText.RibbonHeaderRow	טור הראש
 RibbonText.RibbonTableProperties	מדות הלוח

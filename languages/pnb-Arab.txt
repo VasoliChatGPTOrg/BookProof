@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ٹیڈھا
 DocumentSurfacesText.FontSlantUpright	سدھا
 DocumentSurfacesText.ImagePixelSize	⁨{0}⁩ × ⁨{1}⁩ پکسل
 DocumentSurfacesText.InvalidDraftHelpPrefix	لاگو نہ ہویا نادرست کھرڑا۔ 
+DocumentSurfacesText.MiniToolbar	نکی ٹول بار
 DocumentSurfacesText.NoPreviewForThisResource	ایس قسم دے وسیلے دی کوئی جھلک نہیں۔
 DocumentSurfacesText.OpenElementInCode	کوڈ وچ کھولو
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	متن چُنو تے کاپی کرو۔ ایہ سورس تبدیل نہیں ہو سکدا۔
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	قطار مٹاؤ
 RibbonText.RibbonInsertColumn	کالم پاؤ
 RibbonText.RibbonDeleteColumn	کالم مٹاؤ
 RibbonText.RibbonRowsColumns	قطاراں تے کالم
-RibbonText.RibbonCellProperties	سیل دیاں خاصیتاں
 RibbonText.RibbonCells	سیل
 RibbonText.RibbonHeaderRow	ہیڈر قطار
 RibbonText.RibbonTableProperties	ٹیبل دیاں خاصیتاں

@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	poka
 DocumentSurfacesText.FontSlantUpright	sewi
 DocumentSurfacesText.ImagePixelSize	{0} × {1} “px”
 DocumentSurfacesText.InvalidDraftHelpPrefix	toki pali pakala pi kepeken ala. 
+DocumentSurfacesText.MiniToolbar	pali lon poka toki
 DocumentSurfacesText.NoPreviewForThisResource	ijo lipu ni li ken ala jo e lukin lili.
 DocumentSurfacesText.OpenElementInCode	open lon “toki ilo”
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	o wile e toki, o jo sama e ona. toki ilo ni li ken ala ante.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	weka ale e linja
 RibbonText.RibbonInsertColumn	pana e palisa
 RibbonText.RibbonDeleteColumn	weka ale e palisa
 RibbonText.RibbonRowsColumns	linja en palisa
-RibbonText.RibbonCellProperties	sona pi leko lili
 RibbonText.RibbonCells	leko lili
 RibbonText.RibbonHeaderRow	linja nimi sewi
 RibbonText.RibbonTableProperties	sona pi sitelen leko

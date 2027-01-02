@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblic
 DocumentSurfacesText.FontSlantUpright	drept
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixeli
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ciornă neaplicată nevalidă. 
+DocumentSurfacesText.MiniToolbar	Mini-bară de instrumente
 DocumentSurfacesText.NoPreviewForThisResource	Nu există previzualizare pentru acest tip de resursă.
 DocumentSurfacesText.OpenElementInCode	Deschidere în Cod
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selectați și copiați text. Această sursă nu poate fi modificată.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Ștergere rând
 RibbonText.RibbonInsertColumn	Inserare coloană
 RibbonText.RibbonDeleteColumn	Ștergere coloană
 RibbonText.RibbonRowsColumns	Rânduri și coloane
-RibbonText.RibbonCellProperties	Proprietăți celulă
 RibbonText.RibbonCells	Celule
 RibbonText.RibbonHeaderRow	Rând antet
 RibbonText.RibbonTableProperties	Proprietăți tabel

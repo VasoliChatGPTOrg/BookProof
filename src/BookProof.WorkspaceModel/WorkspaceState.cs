@@ -195,6 +195,9 @@ public sealed partial class WorkspaceState
     /// <summary>True when source completion is offered only on request, never while typing.</summary>
     public bool ManualCompletionOnly { get; set; }
 
+    /// <summary>True when the commands over selected text are turned off (#748).</summary>
+    public bool HideSelectionToolbar { get; set; }
+
     public bool ShowRuler { get; set; }
     public bool ShowBlockBoundaries { get; set; }
 

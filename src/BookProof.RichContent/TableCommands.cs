@@ -18,11 +18,15 @@ public sealed record TableCommand( string Id, TableOperation Operation, string T
 /// <summary>The commands of the tables, captions and the list of figures in the content.</summary>
 public static class TableCommands
 {
+    public const string Properties = "table-properties";
     public const string Delete = "table-delete";
     public const string InsertCaption = "insert-caption";
     public const string FigureList = "list-of-figures";
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Captions { get; } = [ ( InsertCaption, "RibbonInsertCaption", "comment" ) ];
+
+    /// <summary>The dialog with every operation on the table that the selection is in.</summary>
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Selected { get; } = [ ( Properties, "RibbonTableProperties", "settings" ) ];
 
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Figures { get; } = [ ( FigureList, "RibbonListOfFigures", "list" ) ];
 
@@ -40,6 +44,9 @@ public static class TableCommands
         new( "table-merge-cells", TableOperation.MergeCells, nameof( RichContentText.RibbonMergeCells ) ),
         new( "table-split-cell", TableOperation.SplitCell, nameof( RichContentText.RibbonSplitCell ) )
     ];
+
+    /// <summary>The command that opens the table dialog: a new table, or the operations on the one at the selection.</summary>
+    public static TableCommand Dialog { get; } = Actions.Single( action => action.Operation == TableOperation.Insert );
 
     public static TableOperation InitialOperation( bool existing, TableOperation requested ) =>
         existing && requested == TableOperation.Insert ? TableOperation.RowBelow : requested;

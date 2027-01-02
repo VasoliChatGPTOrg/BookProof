@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	তির্যক
 DocumentSurfacesText.FontSlantUpright	খাড়া
 DocumentSurfacesText.ImagePixelSize	{0} × {1} পিক্সেল
 DocumentSurfacesText.InvalidDraftHelpPrefix	অবৈধ অপ্রয়োগকৃত খসড়া। 
+DocumentSurfacesText.MiniToolbar	মিনি টুলবার
 DocumentSurfacesText.NoPreviewForThisResource	এই ধরনের রিসোর্সের প্রিভিউ নেই।
 DocumentSurfacesText.OpenElementInCode	কোডে খুলুন
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	টেক্সট নির্বাচন ও কপি করুন। এই উৎস বদলানো যায় না।
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	সারি মুছুন
 RibbonText.RibbonInsertColumn	কলাম সন্নিবেশ করুন
 RibbonText.RibbonDeleteColumn	কলাম মুছুন
 RibbonText.RibbonRowsColumns	সারি ও কলাম
-RibbonText.RibbonCellProperties	সেলের বৈশিষ্ট্য
 RibbonText.RibbonCells	সেল
 RibbonText.RibbonHeaderRow	হেডার সারি
 RibbonText.RibbonTableProperties	সারণির বৈশিষ্ট্য

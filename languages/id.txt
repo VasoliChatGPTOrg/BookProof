@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblik
 DocumentSurfacesText.FontSlantUpright	tegak
 DocumentSurfacesText.ImagePixelSize	{0} × {1} piksel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Draf tidak valid dan belum diterapkan. 
+DocumentSurfacesText.MiniToolbar	Bilah alat mini
 DocumentSurfacesText.NoPreviewForThisResource	Tidak ada pratinjau untuk jenis sumber daya ini.
 DocumentSurfacesText.OpenElementInCode	Buka di Kode
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Pilih dan salin teks. Sumber ini tidak dapat diubah.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Hapus baris
 RibbonText.RibbonInsertColumn	Sisipkan kolom
 RibbonText.RibbonDeleteColumn	Hapus kolom
 RibbonText.RibbonRowsColumns	Baris & kolom
-RibbonText.RibbonCellProperties	Properti sel
 RibbonText.RibbonCells	Sel
 RibbonText.RibbonHeaderRow	Baris header
 RibbonText.RibbonTableProperties	Properti tabel

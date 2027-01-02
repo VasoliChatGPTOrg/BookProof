@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	xiên
 DocumentSurfacesText.FontSlantUpright	đứng
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Bản nháp chưa áp dụng không hợp lệ. 
+DocumentSurfacesText.MiniToolbar	Thanh công cụ mini
 DocumentSurfacesText.NoPreviewForThisResource	Không có bản xem trước cho loại tài nguyên này.
 DocumentSurfacesText.OpenElementInCode	Mở trong Mã
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Chọn và sao chép văn bản. Không thể thay đổi nguồn này.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Xóa hàng
 RibbonText.RibbonInsertColumn	Chèn cột
 RibbonText.RibbonDeleteColumn	Xóa cột
 RibbonText.RibbonRowsColumns	Hàng & cột
-RibbonText.RibbonCellProperties	Thuộc tính ô
 RibbonText.RibbonCells	Ô
 RibbonText.RibbonHeaderRow	Hàng tiêu đề
 RibbonText.RibbonTableProperties	Thuộc tính bảng

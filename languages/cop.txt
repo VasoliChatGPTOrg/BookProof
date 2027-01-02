@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ⲉϥϭⲟⲟⲙⲉ
 DocumentSurfacesText.FontSlantUpright	ⲉϥⲥⲟⲩⲧⲱⲛ
 DocumentSurfacesText.ImagePixelSize	ⲡⲓⲝⲉⲗ: {0} × {1}
 DocumentSurfacesText.InvalidDraftHelpPrefix	ⲥⲭⲉⲇⲓⲟⲛ ⲛⲁⲇⲟⲕⲓⲙⲟⲥ ⲉⲙⲡⲟⲩⲧⲁϫⲣⲟϥ. 
+DocumentSurfacesText.MiniToolbar	ⲟⲩⲉϩⲥⲁϩⲛⲉ ϩⲁⲧⲙ ⲡⲉⲥϩⲁⲓ
 DocumentSurfacesText.NoPreviewForThisResource	ⲙⲛ ϣⲣⲡⲛⲁⲩ ⲉⲧⲉⲓⲙⲓⲛⲉ ⲛϩⲩⲗⲏ.
 DocumentSurfacesText.OpenElementInCode	ⲟⲩⲱⲛ ϩⲙ ⲡⲕⲱⲇⲓⲝ
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	ⲥⲱⲧⲡ ⲙⲡⲉⲥϩⲁⲓ ⲛⲅϫⲓⲉⲓⲛⲉ ⲙⲙⲟϥ. ⲙⲛ ϣϭⲟⲙ ⲉϣⲓⲃⲉ ⲛⲧⲉⲓⲡⲏⲅⲏ.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	ϥⲱⲧⲉ ⲉⲃⲟⲗ ⲙⲡⲉⲥⲧⲓⲭⲟⲥ
 RibbonText.RibbonInsertColumn	ⲕⲱ ⲉϩⲟⲩⲛ ⲛⲟⲩⲥⲧⲩⲗⲗⲟⲥ
 RibbonText.RibbonDeleteColumn	ϥⲱⲧⲉ ⲉⲃⲟⲗ ⲙⲡⲉⲥⲧⲩⲗⲗⲟⲥ
 RibbonText.RibbonRowsColumns	ⲥⲧⲓⲭⲟⲥ ⲙⲛ ⲥⲧⲩⲗⲗⲟⲥ
-RibbonText.RibbonCellProperties	ⲓⲇⲓⲱⲙⲁ ⲛⲧⲣⲓ
 RibbonText.RibbonCells	ⲣⲓ
 RibbonText.RibbonHeaderRow	ⲥⲧⲓⲭⲟⲥ ⲛⲁⲡⲉ
 RibbonText.RibbonTableProperties	ⲓⲇⲓⲱⲙⲁ ⲙⲡⲡⲓⲛⲁⲝ

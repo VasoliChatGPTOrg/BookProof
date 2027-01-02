@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ირიბი
 DocumentSurfacesText.FontSlantUpright	სწორი
 DocumentSurfacesText.ImagePixelSize	{0} × {1} პიქსელი
 DocumentSurfacesText.InvalidDraftHelpPrefix	არამართებული გამოუყენებელი მონახაზი. 
+DocumentSurfacesText.MiniToolbar	ხელსაწყოთა მცირე ზოლი
 DocumentSurfacesText.NoPreviewForThisResource	ამ სახის რესურსისთვის გადახედვა არ არის.
 DocumentSurfacesText.OpenElementInCode	კოდში გახსნა
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	მონიშნეთ და დააკოპირეთ ტექსტი. ამ წყაროს შეცვლა შეუძლებელია.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	მწკრივის წაშლა
 RibbonText.RibbonInsertColumn	სვეტის ჩამატება
 RibbonText.RibbonDeleteColumn	სვეტის წაშლა
 RibbonText.RibbonRowsColumns	მწკრივები და სვეტები
-RibbonText.RibbonCellProperties	უჯრის თვისებები
 RibbonText.RibbonCells	უჯრები
 RibbonText.RibbonHeaderRow	სათაურის მწკრივი
 RibbonText.RibbonTableProperties	ცხრილის თვისებები

@@ -38,28 +38,28 @@ public static class ContextRibbons
 
         RibbonGroupContent Cells() => tools.Group( "RibbonCells", 1,
             tools.Large( "table-merge-cells", "RibbonMergeCells", "merge" ),
-            tools.Pair( ( "table-split-cell", "RibbonSplitCell", "table" ), ( "element-attributes", "RibbonCellProperties", "settings" ) ) );
+            tools.Pair( ( "table-split-cell", "RibbonSplitCell", "table" ), ( "element-attributes", "RibbonBlockProperties", "paragraph" ) ) );
 
         RibbonGroupContent Table() => tools.Group( "Table", 1,
-            tools.Pair( ( "table-header-row", "RibbonHeaderRow", "table" ), ( "insert-table", "RibbonTableProperties", "settings" ) ),
+            tools.Pair( ( "table-header-row", "RibbonHeaderRow", "table" ), ( "table-properties", "RibbonTableProperties", "settings" ) ),
             tools.Large( "table-delete", "RibbonDeleteTable", "trash" ) );
 
         RibbonGroupContent Image() => tools.Group( "Image", 1,
-            tools.Large( "insert-image", "RibbonReplaceImage", "image" ),
-            tools.Pair( ( "insert-image", "RibbonAltText", "edit" ), ( "insert-caption", "TableCaption", "comment" ) ) );
+            tools.Large( "image-replace", "RibbonReplaceImage", "image" ),
+            tools.Pair( ( "image-alt", "RibbonAltText", "edit" ), ( "insert-caption", "TableCaption", "comment" ) ) );
 
         RibbonGroupContent Layout() => tools.Group( "RibbonLayout", 1,
-            tools.Pair( ( "insert-image", "Size", "settings" ), ( "image-align", "Alignment", "align-center" ) ),
+            tools.Pair( ( "image-size", "Size", "settings" ), ( "image-align", "Alignment", "align-center" ) ),
             tools.Large( "image-remove", "RibbonRemoveImage", "trash" ) );
 
         RibbonGroupContent Footnote() => tools.Group( "Footnote",
             1,
             tools.Large( "footnote-go-reference", "RibbonGoToReference", "link" ),
-            tools.Pair( ( "footnote-renumber", "RibbonRenumber", "ordered-list" ), ( "insert-footnote", "RibbonEditReference", "edit" ) ),
+            tools.Pair( ( "footnote-renumber", "RibbonRenumber", "ordered-list" ), ( "footnote-edit", "RibbonEditReference", "edit" ) ),
             tools.Large( "footnote-remove", "RibbonRemoveFootnote", "trash" ) );
 
         RibbonGroupContent Hyperlink() => tools.Group( "RibbonHyperlink", 1,
-            tools.Large( "insert-link", "RibbonEditLink", "link" ),
+            tools.Large( "edit-link", "RibbonEditLink", "link" ),
             tools.Pair( ( "open-link-target", "RibbonOpenTarget", "export-epub" ), ( "remove-link", "RemoveLink", "trash" ) ) );
 
         RibbonGroupContent Editing() => tools.Group( "RibbonEditing", 1,

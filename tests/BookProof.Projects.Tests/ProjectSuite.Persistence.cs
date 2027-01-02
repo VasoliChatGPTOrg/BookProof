@@ -158,7 +158,7 @@ public sealed partial class ProjectSuite
     }
 
     // Issue #96 (MODE-10): modes and focus persist in a versioned project; its workspace axes and source state restore
-    // independently.
+    // independently. #748: the turned off toolbar over selected text is one of them.
     [ Fact( DisplayName = "Versioned projects restore independent workspace axes and source state" ) ]
     public async Task VersionedProject()
     {
@@ -182,6 +182,7 @@ public sealed partial class ProjectSuite
             FollowPdf = false,
             SyncScrolling = false,
             ShowRuler = true,
+            HideSelectionToolbar = true,
             ManualCompletionOnly = true,
             DarkPaper = true,
             RibbonCollapsed = true,
@@ -213,7 +214,7 @@ public sealed partial class ProjectSuite
             var restored = loaded.Workspace;
             Assert.True( restored is { Mode: WorkMode.Compare, Editor: EditorView.Code, Flow: DocumentFlow.Continuous, PageBreaks: PageBreakDisplay.Line, Scope: BookViewScope.EntireEpub } );
             Assert.True( restored is { ActiveSide: BookSide.Original, ActivePath: "original.html", ThreeWay: true, PdfFocused: true } );
-            Assert.True( restored is { FollowPdf: false, SyncScrolling: false, ShowRuler: true, ManualCompletionOnly: true, DarkPaper: true, RibbonCollapsed: true, RibbonTab: StudioRibbonTab.Epub, InspectorPinned: true, NavigatorPinned: true } );
+            Assert.True( restored is { FollowPdf: false, SyncScrolling: false, HideSelectionToolbar: true, ShowRuler: true, ManualCompletionOnly: true, DarkPaper: true, RibbonCollapsed: true, RibbonTab: StudioRibbonTab.Epub, InspectorPinned: true, NavigatorPinned: true } );
             var view = restored.ViewFor( BookSide.Original, "original.html" );
             Assert.True( view is { SelectionStart: 10, SelectionEnd: 15, SourceFontSize: 21, Zoom: 1.4, Position.SourceOffset: 12 } );
             Assert.True( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split

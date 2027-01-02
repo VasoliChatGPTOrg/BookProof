@@ -208,9 +208,6 @@
   <data name="RibbonRowsColumns" xml:space="preserve">
     <value>Редови и колоне</value>
   </data>
-  <data name="RibbonCellProperties" xml:space="preserve">
-    <value>Својства ћелије</value>
-  </data>
   <data name="RibbonCells" xml:space="preserve">
     <value>Ћелије</value>
   </data>

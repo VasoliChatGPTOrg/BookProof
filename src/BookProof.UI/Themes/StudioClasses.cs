@@ -315,6 +315,7 @@ public static class StudioClasses
     public const string RibbonStack = "studio-ribbon-stack";
     public const string Scan = "studio-scan";
     public const string Selected = "selected";
+    public const string SelectionToolbar = "studio-selection-toolbar";
     public const string SidePanel = "studio-side-panel";
     public const string Source = "studio-source";
     public const string SourceAdded = "studio-source-added";

@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	వాలు
 DocumentSurfacesText.FontSlantUpright	నిటారు
 DocumentSurfacesText.ImagePixelSize	{0} × {1} పిక్సెల్‌లు
 DocumentSurfacesText.InvalidDraftHelpPrefix	వర్తింపజేయని చెల్లని డ్రాఫ్ట్. 
+DocumentSurfacesText.MiniToolbar	చిన్న పనిముట్ల పట్టీ
 DocumentSurfacesText.NoPreviewForThisResource	ఈ రకమైన వనరుకు ప్రివ్యూ లేదు.
 DocumentSurfacesText.OpenElementInCode	కోడ్‌లో తెరువు
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	టెక్స్ట్‌ను ఎంచుకుని కాపీ చేయండి. ఈ మూలాన్ని మార్చడం కుదరదు.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	అడ్డు వరుస తొలగించు
 RibbonText.RibbonInsertColumn	నిలువు వరుస చొప్పించు
 RibbonText.RibbonDeleteColumn	నిలువు వరుస తొలగించు
 RibbonText.RibbonRowsColumns	అడ్డు, నిలువు వరుసలు
-RibbonText.RibbonCellProperties	సెల్ లక్షణాలు
 RibbonText.RibbonCells	సెల్‌లు
 RibbonText.RibbonHeaderRow	హెడర్ అడ్డు వరుస
 RibbonText.RibbonTableProperties	పట్టిక లక్షణాలు

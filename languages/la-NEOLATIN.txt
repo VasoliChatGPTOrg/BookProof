@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	obliqui
 DocumentSurfacesText.FontSlantUpright	recti
 DocumentSurfacesText.ImagePixelSize	{0} × {1} punctula
 DocumentSurfacesText.InvalidDraftHelpPrefix	Scheda invalida nondum applicata. 
+DocumentSurfacesText.MiniToolbar	Instrumenta iuxta textum
 DocumentSurfacesText.NoPreviewForThisResource	Hujus generis subsidii nullum specimen est.
 DocumentSurfacesText.OpenElementInCode	Aperi in Formulis
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selige et exscribe textum. Hic fons mutari non potest.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Dele seriem
 RibbonText.RibbonInsertColumn	Insere columnam
 RibbonText.RibbonDeleteColumn	Dele columnam
 RibbonText.RibbonRowsColumns	Series et columnae
-RibbonText.RibbonCellProperties	Proprietates cellulae
 RibbonText.RibbonCells	Cellulae
 RibbonText.RibbonHeaderRow	Series capitum
 RibbonText.RibbonTableProperties	Proprietates tabulae

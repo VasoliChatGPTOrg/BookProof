@@ -50,6 +50,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "show-ocr-diffs", State.ShowOcrDifferences, UiText.OcrDifferencesHelp );
         ShowCommandToggle( UniformTypographyCommand, ActiveUniformComparison is not null, DocumentSurfacesText.UniformTypographyHelp );
         AlignmentMenu.RefreshTypography();
+        ShowCommandToggle( SelectionToolbar.Command, !State.HideSelectionToolbar );
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );

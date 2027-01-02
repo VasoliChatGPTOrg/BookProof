@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	skloněné
 DocumentSurfacesText.FontSlantUpright	vzpřímené
 DocumentSurfacesText.ImagePixelSize	{0} × {1} px
 DocumentSurfacesText.InvalidDraftHelpPrefix	Neplatný nepoužitý koncept. 
+DocumentSurfacesText.MiniToolbar	Minipanel nástrojů
 DocumentSurfacesText.NoPreviewForThisResource	Pro tento druh prostředku není náhled k dispozici.
 DocumentSurfacesText.OpenElementInCode	Otevřít v zobrazení Kód
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Text můžete vybírat a kopírovat. Tento zdroj nelze změnit.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Odstranit řádek
 RibbonText.RibbonInsertColumn	Vložit sloupec
 RibbonText.RibbonDeleteColumn	Odstranit sloupec
 RibbonText.RibbonRowsColumns	Řádky a sloupce
-RibbonText.RibbonCellProperties	Vlastnosti buňky
 RibbonText.RibbonCells	Buňky
 RibbonText.RibbonHeaderRow	Řádek záhlaví
 RibbonText.RibbonTableProperties	Vlastnosti tabulky

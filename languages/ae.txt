@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	paiti.sritō
 DocumentSurfacesText.FontSlantUpright	ərəδβō
 DocumentSurfacesText.ImagePixelSize	{0} × {1} paēsō.baγā̊
 DocumentSurfacesText.InvalidDraftHelpPrefix	Araθβīm auuarəštəm upakarštəm. 
+DocumentSurfacesText.MiniToolbar	Sāsnā̊ upa mąθrəm
 DocumentSurfacesText.NoPreviewForThisResource	Ahmāi gaēθaiiā̊ sarəδāi naēciš parō.darəštiš asti.
 DocumentSurfacesText.OpenElementInCode	Aṇtarə Dātəm vīšāiia
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Mąθrəm gəuruuaiia uta haṇtaša. Imaṱ ciθrəm nōiṱ tauuaiti uruuaēštə̄e.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Rasmanəm vīnāsaiia
 RibbonText.RibbonInsertColumn	Stūnąm aṇtarə.bara
 RibbonText.RibbonDeleteColumn	Stūnąm vīnāsaiia
 RibbonText.RibbonRowsColumns	Rasmanō, stūnā̊
-RibbonText.RibbonCellProperties	Katahe xᵛaēpaiθiia
 RibbonText.RibbonCells	Kata
 RibbonText.RibbonHeaderRow	Sarō.rasma
 RibbonText.RibbonTableProperties	Katō.stānahe xᵛaēpaiθiia

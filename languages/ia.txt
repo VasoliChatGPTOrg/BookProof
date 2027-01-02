@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	oblique
 DocumentSurfacesText.FontSlantUpright	recte
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixels
 DocumentSurfacesText.InvalidDraftHelpPrefix	Schizzo invalide non applicate. 
+DocumentSurfacesText.MiniToolbar	Mini-barra de instrumentos
 DocumentSurfacesText.NoPreviewForThisResource	Nulle previsualisation pro iste genere de ressource.
 DocumentSurfacesText.OpenElementInCode	Aperir in Codice
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selige e copia texto. Iste fonte non pote esser cambiate.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Deler fila
 RibbonText.RibbonInsertColumn	Inserer columna
 RibbonText.RibbonDeleteColumn	Deler columna
 RibbonText.RibbonRowsColumns	Filas e columnas
-RibbonText.RibbonCellProperties	Proprietates del cellula
 RibbonText.RibbonCells	Cellulas
 RibbonText.RibbonHeaderRow	Fila de capite
 RibbonText.RibbonTableProperties	Proprietates del tabella

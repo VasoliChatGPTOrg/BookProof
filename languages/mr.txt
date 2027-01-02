@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	तिरके
 DocumentSurfacesText.FontSlantUpright	सरळ
 DocumentSurfacesText.ImagePixelSize	{0} × {1} पिक्सेल
 DocumentSurfacesText.InvalidDraftHelpPrefix	लागू न केलेला अवैध मसुदा. 
+DocumentSurfacesText.MiniToolbar	लघु साधनपट्टी
 DocumentSurfacesText.NoPreviewForThisResource	या प्रकारच्या संसाधनासाठी पूर्वावलोकन नाही.
 DocumentSurfacesText.OpenElementInCode	कोडमध्ये उघडा
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	मजकूर निवडा आणि कॉपी करा. हा स्रोत बदलता येत नाही.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	पंक्ती हटवा
 RibbonText.RibbonInsertColumn	स्तंभ समाविष्ट करा
 RibbonText.RibbonDeleteColumn	स्तंभ हटवा
 RibbonText.RibbonRowsColumns	पंक्ती आणि स्तंभ
-RibbonText.RibbonCellProperties	सेलचे गुणधर्म
 RibbonText.RibbonCells	सेल
 RibbonText.RibbonHeaderRow	शीर्षलेख पंक्ती
 RibbonText.RibbonTableProperties	तक्त्याचे गुणधर्म

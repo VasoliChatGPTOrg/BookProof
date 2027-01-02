@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	похилий
 DocumentSurfacesText.FontSlantUpright	прямий
 DocumentSurfacesText.ImagePixelSize	{0} × {1} пкс
 DocumentSurfacesText.InvalidDraftHelpPrefix	Некоректна незастосована чернетка. 
+DocumentSurfacesText.MiniToolbar	Міні-панель інструментів
 DocumentSurfacesText.NoPreviewForThisResource	Для цього типу ресурсу немає попереднього перегляду.
 DocumentSurfacesText.OpenElementInCode	Відкрити в коді
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Текст можна виділяти й копіювати. Змінити цей вихідний код неможливо.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Видалити рядок
 RibbonText.RibbonInsertColumn	Вставити стовпець
 RibbonText.RibbonDeleteColumn	Видалити стовпець
 RibbonText.RibbonRowsColumns	Рядки та стовпці
-RibbonText.RibbonCellProperties	Властивості клітинки
 RibbonText.RibbonCells	Клітинки
 RibbonText.RibbonHeaderRow	Рядок заголовків
 RibbonText.RibbonTableProperties	Властивості таблиці

@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	mshazari
 DocumentSurfacesText.FontSlantUpright	wima
 DocumentSurfacesText.ImagePixelSize	pikseli {0} × {1}
 DocumentSurfacesText.InvalidDraftHelpPrefix	Rasimu batili isiyotekelezwa. 
+DocumentSurfacesText.MiniToolbar	Upau mdogo wa zana
 DocumentSurfacesText.NoPreviewForThisResource	Hakuna hakikisho kwa aina hii ya rasilimali.
 DocumentSurfacesText.OpenElementInCode	Fungua katika Msimbo
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Chagua na unakili maandishi. Chanzo hiki hakiwezi kubadilishwa.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Futa safu mlalo
 RibbonText.RibbonInsertColumn	Ingiza safu wima
 RibbonText.RibbonDeleteColumn	Futa safu wima
 RibbonText.RibbonRowsColumns	Safu mlalo na wima
-RibbonText.RibbonCellProperties	Sifa za seli
 RibbonText.RibbonCells	Seli
 RibbonText.RibbonHeaderRow	Safu ya kichwa
 RibbonText.RibbonTableProperties	Sifa za jedwali

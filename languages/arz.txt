@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	مايل (oblique)
 DocumentSurfacesText.FontSlantUpright	معدول
 DocumentSurfacesText.ImagePixelSize	⁨{0}⁩ × ⁨{1}⁩ بكسل
 DocumentSurfacesText.InvalidDraftHelpPrefix	مسودة مش سليمة لسه ما اتطبقتش. 
+DocumentSurfacesText.MiniToolbar	شريط أدوات صغير
 DocumentSurfacesText.NoPreviewForThisResource	مفيش معاينة للنوع ده من الموارد.
 DocumentSurfacesText.OpenElementInCode	افتح في الكود
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	حدد النص وانسخه. المصدر ده ماينفعش يتغير.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	امسح الصف
 RibbonText.RibbonInsertColumn	حط عمود
 RibbonText.RibbonDeleteColumn	امسح العمود
 RibbonText.RibbonRowsColumns	الصفوف والأعمدة
-RibbonText.RibbonCellProperties	خصائص الخلية
 RibbonText.RibbonCells	الخلايا
 RibbonText.RibbonHeaderRow	صف العناوين
 RibbonText.RibbonTableProperties	خصائص الجدول

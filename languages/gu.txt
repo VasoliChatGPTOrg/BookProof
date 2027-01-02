@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ત્રાંસો
 DocumentSurfacesText.FontSlantUpright	સીધો
 DocumentSurfacesText.ImagePixelSize	{0} × {1} પિક્સેલ
 DocumentSurfacesText.InvalidDraftHelpPrefix	લાગુ ન કરેલ અમાન્ય ડ્રાફ્ટ. 
+DocumentSurfacesText.MiniToolbar	મિની ટૂલબાર
 DocumentSurfacesText.NoPreviewForThisResource	આ પ્રકારના સંસાધન માટે પૂર્વાવલોકન નથી.
 DocumentSurfacesText.OpenElementInCode	કોડમાં ખોલો
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	ટેક્સ્ટ પસંદ કરો અને કૉપિ કરો. આ સ્રોત બદલી શકાતો નથી.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	પંક્તિ કાઢી નાખો
 RibbonText.RibbonInsertColumn	કૉલમ દાખલ કરો
 RibbonText.RibbonDeleteColumn	કૉલમ કાઢી નાખો
 RibbonText.RibbonRowsColumns	પંક્તિ અને કૉલમ
-RibbonText.RibbonCellProperties	સેલના ગુણધર્મ
 RibbonText.RibbonCells	સેલ
 RibbonText.RibbonHeaderRow	હેડર પંક્તિ
 RibbonText.RibbonTableProperties	કોષ્ટકના ગુણધર્મ

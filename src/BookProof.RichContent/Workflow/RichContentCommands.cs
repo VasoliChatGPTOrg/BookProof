@@ -13,17 +13,23 @@ public sealed class RichContentCommands<TOwner>( IRichContentHost<TOwner> host )
     public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
     {
         RegisterEdit( LinkCommands.Link, edit => edit.EditLinkAsync() );
-        RegisterEdit( LinkCommands.Remove, edit => edit.RemoveLinkAsync(), CanRemoveLink );
+        RegisterEdit( LinkCommands.Edit, edit => edit.EditLinkAsync(), AtLink );
+        RegisterEdit( LinkCommands.Remove, edit => edit.RemoveLinkAsync(), AtLink );
         RegisterEdit( LinkCommands.CrossReference, edit => edit.InsertCrossReferenceAsync() );
 
         RegisterEdit( ImageCommands.Edit, edit => edit.EditImageAsync() );
+        foreach ( var part in ImageCommands.Selected )
+        {
+            RegisterEdit( part.Id, edit => edit.EditImageAsync( part.Field ), AtImage );
+        }
         RegisterEdit( ImageCommands.Align, edit => edit.AlignImageAsync(), () => Inside( HtmlTags.Image, HtmlTags.Figure ) );
-        RegisterEdit( ImageCommands.Remove, edit => edit.RemoveImageAsync(), () => Matching( host.SelectedElement?.LocalName == HtmlTags.Image ) );
+        RegisterEdit( ImageCommands.Remove, edit => edit.RemoveImageAsync(), AtImage );
 
         foreach ( var action in TableCommands.Actions )
         {
             RegisterEdit( action.Id, edit => edit.EditTableAsync( action ), () => action.Operation == TableOperation.Insert ? null : Inside( HtmlTags.Table ) );
         }
+        RegisterEdit( TableCommands.Properties, edit => edit.EditTableAsync( TableCommands.Dialog ), () => Inside( HtmlTags.Table ) );
         RegisterEdit( TableCommands.Delete, edit => edit.DeleteTableAsync(), () => Inside( HtmlTags.Table ) );
         RegisterEdit( TableCommands.InsertCaption, edit => edit.EditCaptionAsync(), () => Inside( HtmlTags.Table, HtmlTags.Figure ) );
         RegisterEdit( TableCommands.FigureList, edit => edit.GenerateFigureListAsync() );
@@ -34,13 +40,14 @@ public sealed class RichContentCommands<TOwner>( IRichContentHost<TOwner> host )
         RegisterEdit( ListCommands.Outdent, edit => edit.EditListAsync( ListEdit.Outdent ), NestingUnavailable );
 
         RegisterEdit( ApparatusCommands.Footnote, edit => edit.EditNoteAsync( false ) );
+        RegisterEdit( ApparatusCommands.EditReference, edit => edit.EditNoteAsync( false ), AtNote );
         RegisterEdit( ApparatusCommands.Endnote, edit => edit.EditNoteAsync( true ) );
         RegisterEdit( ApparatusCommands.IndexEntry, edit => edit.AddIndexEntryAsync() );
         RegisterEdit( ApparatusCommands.Index, edit => edit.RegenerateIndexAsync() );
         // The Footnote tab names the missing note even in a source that cannot be edited.
         router.Register( ApparatusCommands.Remove,
             () => RunAsync( ApparatusCommands.Remove, edit => edit.RemoveNoteAsync() ),
-            () => Matching( Enclosing().Any( IsNote ) ) ?? host.EditingUnavailable() );
+            () => AtNote() ?? host.EditingUnavailable() );
         router.Register( ApparatusCommands.Renumber, RenumberNotesAsync, () => host.Session.Project.After is null ? ControlsText.OpenARevisionEPUBFirst : null );
 
         RegisterEdit( MarkerCommands.Page, edit => edit.EditPageMarkerAsync() );
@@ -71,6 +78,10 @@ public sealed class RichContentCommands<TOwner>( IRichContentHost<TOwner> host )
 
     private static string? Matching( bool selected ) => selected ? null : ControlsText.SelectMatchingDocumentObject;
 
+    private string? AtImage() => Matching( host.SelectedElement?.LocalName == HtmlTags.Image );
+
+    private string? AtNote() => Matching( Enclosing().Any( IsNote ) );
+
     private string? Inside( params string[] tags ) => Matching( Enclosing().Any( element => tags.Contains( element.LocalName ) ) );
 
     /// <summary>The selected element and those around it, from the inside out.</summary>
@@ -83,7 +94,7 @@ public sealed class RichContentCommands<TOwner>( IRichContentHost<TOwner> host )
     }
 
     // Note references need their paired note operation. Named destinations without a URL have no link to remove.
-    private string? CanRemoveLink()
+    private string? AtLink()
     {
         var link = Enclosing().FirstOrDefault( element => element.LocalName == HtmlTags.Anchor );
         return Matching( link is not null && link.HasAttribute( MarkupAttributes.Href ) && !IsNote( link ) );

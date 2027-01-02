@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	наклонено
 DocumentSurfacesText.FontSlantUpright	право
 DocumentSurfacesText.ImagePixelSize	Точькꙑ: {0} × {1}
 DocumentSurfacesText.InvalidDraftHelpPrefix	Неправъ несъврьшенъ прѣдъписъ. 
+DocumentSurfacesText.MiniToolbar	Повелѣніꙗ при писаніи
 DocumentSurfacesText.NoPreviewForThisResource	Нѣстъ прѣдъзьрѣніꙗ семоу родоу вещіи.
 DocumentSurfacesText.OpenElementInCode	Отврѣсти въ Знаменіихъ
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Избери и прѣпиши писаніѥ. Сь источьникъ не можетъ бꙑти измѣненъ.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Изгладити рѧдъ
 RibbonText.RibbonInsertColumn	Въложити стлъпъ
 RibbonText.RibbonDeleteColumn	Изгладити стлъпъ
 RibbonText.RibbonRowsColumns	Рѧди и стлъпи
-RibbonText.RibbonCellProperties	Своистьва клѣтъкꙑ
 RibbonText.RibbonCells	Клѣтъкꙑ
 RibbonText.RibbonHeaderRow	Рѧдъ надъписаніи
 RibbonText.RibbonTableProperties	Своистьва скрижали

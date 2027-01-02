@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	तिरिच्छं
 DocumentSurfacesText.FontSlantUpright	उज्जुअं
 DocumentSurfacesText.ImagePixelSize	चित्तबिंदुणो: {0} × {1}
 DocumentSurfacesText.InvalidDraftHelpPrefix	अप्पमाणिओ अपउत्तो पंडुलेहो. 
+DocumentSurfacesText.MiniToolbar	पाढस्स पासे आणाओ
 DocumentSurfacesText.NoPreviewForThisResource	इमस्स साहणपआरस्स पुव्वदंसणं णत्थि.
 DocumentSurfacesText.OpenElementInCode	संकेए उग्घाडेह
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	पाढं चिणेह पडिलिहेह अ. इमो उग्गमो परिवत्तिउं ण तीरइ.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	ओलिं फुसेह
 RibbonText.RibbonInsertColumn	खंभं णिवेसेह
 RibbonText.RibbonDeleteColumn	खंभं फुसेह
 RibbonText.RibbonRowsColumns	ओलीओ खंभा अ
-RibbonText.RibbonCellProperties	कोट्ठअधम्मा
 RibbonText.RibbonCells	कोट्ठआ
 RibbonText.RibbonHeaderRow	सीसओली
 RibbonText.RibbonTableProperties	सारणिधम्मा

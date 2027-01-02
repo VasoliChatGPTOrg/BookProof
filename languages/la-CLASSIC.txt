@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	obliquum
 DocumentSurfacesText.FontSlantUpright	rectum
 DocumentSurfacesText.ImagePixelSize	{0} × {1} puncta
 DocumentSurfacesText.InvalidDraftHelpPrefix	Adversaria vitiosa nondum adhibita. 
+DocumentSurfacesText.MiniToolbar	Iussa iuxta scriptum
 DocumentSurfacesText.NoPreviewForThisResource	Huius generis rerum prospectus non est.
 DocumentSurfacesText.OpenElementInCode	Aperi in fonte
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Elige et exscribe scriptum. Hic fons mutari non potest.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Dele ordinem
 RibbonText.RibbonInsertColumn	Insere columnam
 RibbonText.RibbonDeleteColumn	Dele columnam
 RibbonText.RibbonRowsColumns	Ordines et columnae
-RibbonText.RibbonCellProperties	Proprietates cellae
 RibbonText.RibbonCells	Cellae
 RibbonText.RibbonHeaderRow	Ordo titulorum
 RibbonText.RibbonTableProperties	Proprietates tabulae

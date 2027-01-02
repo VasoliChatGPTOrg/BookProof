@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	schräg
 DocumentSurfacesText.FontSlantUpright	aufrecht
 DocumentSurfacesText.ImagePixelSize	{0} × {1} Pixel
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ungültiger, nicht angewendeter Entwurf. 
+DocumentSurfacesText.MiniToolbar	Minisymbolleiste
 DocumentSurfacesText.NoPreviewForThisResource	Keine Vorschau für diese Art von Ressource.
 DocumentSurfacesText.OpenElementInCode	In Code öffnen
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Sie können Text auswählen und kopieren. Diese Quelle kann nicht geändert werden.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Zeile löschen
 RibbonText.RibbonInsertColumn	Spalte einfügen
 RibbonText.RibbonDeleteColumn	Spalte löschen
 RibbonText.RibbonRowsColumns	Zeilen und Spalten
-RibbonText.RibbonCellProperties	Zelleneigenschaften
 RibbonText.RibbonCells	Zellen
 RibbonText.RibbonHeaderRow	Kopfzeile
 RibbonText.RibbonTableProperties	Tabelleneigenschaften

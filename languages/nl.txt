@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	schuin
 DocumentSurfacesText.FontSlantUpright	rechtop
 DocumentSurfacesText.ImagePixelSize	{0} × {1} pixels
 DocumentSurfacesText.InvalidDraftHelpPrefix	Ongeldig niet-toegepast concept. 
+DocumentSurfacesText.MiniToolbar	Miniwerkbalk
 DocumentSurfacesText.NoPreviewForThisResource	Geen voorbeeld voor dit soort boekbestand.
 DocumentSurfacesText.OpenElementInCode	Openen in Code
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	Selecteer en kopieer tekst. Deze bron kan niet worden gewijzigd.
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	Rij verwijderen
 RibbonText.RibbonInsertColumn	Kolom invoegen
 RibbonText.RibbonDeleteColumn	Kolom verwijderen
 RibbonText.RibbonRowsColumns	Rijen en kolommen
-RibbonText.RibbonCellProperties	Celeigenschappen
 RibbonText.RibbonCells	Cellen
 RibbonText.RibbonHeaderRow	Koprij
 RibbonText.RibbonTableProperties	Tabeleigenschappen

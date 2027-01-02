@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	オブリーク
 DocumentSurfacesText.FontSlantUpright	正体
 DocumentSurfacesText.ImagePixelSize	{0} × {1}ピクセル
 DocumentSurfacesText.InvalidDraftHelpPrefix	無効な未適用の下書きです。 
+DocumentSurfacesText.MiniToolbar	ミニ ツールバー
 DocumentSurfacesText.NoPreviewForThisResource	この種類のリソースはプレビューできません。
 DocumentSurfacesText.OpenElementInCode	コードで開く
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	テキストを選択してコピーできます。このソースは変更できません。
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	行を削除
 RibbonText.RibbonInsertColumn	列を挿入
 RibbonText.RibbonDeleteColumn	列を削除
 RibbonText.RibbonRowsColumns	行と列
-RibbonText.RibbonCellProperties	セルのプロパティ
 RibbonText.RibbonCells	セル
 RibbonText.RibbonHeaderRow	見出し行
 RibbonText.RibbonTableProperties	表のプロパティ

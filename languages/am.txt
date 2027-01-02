@@ -589,6 +589,7 @@ DocumentSurfacesText.FontSlantOblique	ያዘነበለ
 DocumentSurfacesText.FontSlantUpright	ቀጥ ያለ
 DocumentSurfacesText.ImagePixelSize	{0} × {1} ፒክሴሎች
 DocumentSurfacesText.InvalidDraftHelpPrefix	ልክ ያልሆነ ያልተተገበረ ረቂቅ። 
+DocumentSurfacesText.MiniToolbar	አነስተኛ የመሣሪያ አሞሌ
 DocumentSurfacesText.NoPreviewForThisResource	ለዚህ ዓይነት መርጃ ቅድመ እይታ የለም።
 DocumentSurfacesText.OpenElementInCode	በኮድ ውስጥ ክፈት
 DocumentSurfacesText.ReadOnlySourceHeaderHelp	ጽሑፍ ይምረጡና ይቅዱ። ይህ ምንጭ ሊለወጥ አይችልም።
@@ -4078,7 +4079,6 @@ RibbonText.RibbonDeleteRow	ረድፍ ሰርዝ
 RibbonText.RibbonInsertColumn	ዓምድ አስገባ
 RibbonText.RibbonDeleteColumn	ዓምድ ሰርዝ
 RibbonText.RibbonRowsColumns	ረድፎችና ዓምዶች
-RibbonText.RibbonCellProperties	የሕዋስ ንብረቶች
 RibbonText.RibbonCells	ሕዋሳት
 RibbonText.RibbonHeaderRow	የራስጌ ረድፍ
 RibbonText.RibbonTableProperties	የሰንጠረዥ ንብረቶች

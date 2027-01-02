@@ -65,6 +65,7 @@ public sealed partial class WorkspaceState
         SyncGroup = saved?.SyncGroup is SyncPanes.Books or ( SyncPanes.Pdf | SyncPanes.Original ) or ( SyncPanes.Pdf | SyncPanes.Revision ) or SyncPanes.All ? saved.SyncGroup : null,
         SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode : null,
         ManualCompletionOnly = saved?.ManualCompletionOnly ?? false,
+        HideSelectionToolbar = saved?.HideSelectionToolbar ?? false,
         ShowRuler = saved?.ShowRuler ?? false,
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
         ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,

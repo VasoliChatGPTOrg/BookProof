@@ -85,10 +85,11 @@ public sealed partial class StudioWindow
         if ( PdfFocused || SelectedContent() is not var ( model, range ) )
             return null;
         var position = range.Active;
-        var offset = position.SourceOffset ?? model.SourceOffsetAtLocation( position );
-        return offset is { } value ? model.ElementAtSourceOffset( value ) :
+        return SourceOffsetOf( model, position ) is { } value ? model.ElementAtSourceOffset( value ) :
             position.BlockIndex is { } index and >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
     }
+
+    private static int? SourceOffsetOf( DesignDocument model, DocumentLocation position ) => position.SourceOffset ?? model.SourceOffsetAtLocation( position );
 
     private void UpdateRibbonContext( IElement? selected )
     {
