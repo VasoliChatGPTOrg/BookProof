@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Ciorne
 PublishingText.PublicationCheckIdentifier	Identificator
 PublishingText.PublicationCheckRevision	Revizie
 PublishingText.PublicationCheckTitle	Titlu
+PublishingText.PublicationFindingBesideWarnings	{0}; avertismente: {1}
 PublishingText.PublicationFindingInvalidDrafts	ciorne nevalide: {0}; corectați-le sau renunțați la ele
 PublishingText.PublicationFindingListed	indicat în documentul de navigare
 PublishingText.PublicationFindingMissing	lipsește

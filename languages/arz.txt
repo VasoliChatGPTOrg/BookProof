@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	المسودات
 PublishingText.PublicationCheckIdentifier	المعرّف
 PublishingText.PublicationCheckRevision	النسخة المتعدلة
 PublishingText.PublicationCheckTitle	العنوان
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩؛ التحذيرات: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	المسودات المش سليمة: ⁨{0}⁩؛ صلّحها أو ارميها
 PublishingText.PublicationFindingListed	موجودة في مستند التنقل
 PublishingText.PublicationFindingMissing	ناقص

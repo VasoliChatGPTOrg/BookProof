@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	पाण्डुलेखाः
 PublishingText.PublicationCheckIdentifier	अभिज्ञापकम्
 PublishingText.PublicationCheckRevision	शोधितम्
 PublishingText.PublicationCheckTitle	शीर्षनाम
+PublishingText.PublicationFindingBesideWarnings	{0}; सावधानसूचनासङ्ख्या: {1}
 PublishingText.PublicationFindingInvalidDrafts	अमान्यपाण्डुलेखसङ्ख्या: {0}; ते शोध्यन्तां त्यज्यन्तां वा
 PublishingText.PublicationFindingListed	सञ्चारप्रलेखे निर्दिष्टा
 PublishingText.PublicationFindingMissing	अनुपस्थितम्

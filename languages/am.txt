@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ረቂቆች
 PublishingText.PublicationCheckIdentifier	መለያ
 PublishingText.PublicationCheckRevision	ክለሳ
 PublishingText.PublicationCheckTitle	ርዕስ
+PublishingText.PublicationFindingBesideWarnings	{0}፤ ማስጠንቀቂያዎች፦ {1}
 PublishingText.PublicationFindingInvalidDrafts	ልክ ያልሆኑ ረቂቆች፦ {0}፤ ያስተካክሏቸው ወይም ይጣሏቸው
 PublishingText.PublicationFindingListed	በአሰሳ ሰነዱ ውስጥ ተዘርዝሯል
 PublishingText.PublicationFindingMissing	ጎድሏል

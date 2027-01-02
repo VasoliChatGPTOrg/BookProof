@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Pubbalekhā
 PublishingText.PublicationCheckIdentifier	Lakkhaṇaṃ
 PublishingText.PublicationCheckRevision	Sodhitaṃ
 PublishingText.PublicationCheckTitle	Abhidhānaṃ
+PublishingText.PublicationFindingBesideWarnings	{0}; ovādā: {1}
 PublishingText.PublicationFindingInvalidDrafts	ayuttā pubbalekhā: {0}; te sodhehi vā chaḍḍehi vā
 PublishingText.PublicationFindingListed	maggadesakalekhe āgatā
 PublishingText.PublicationFindingMissing	avijjamānaṃ

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ಕರಡುಗಳು
 PublishingText.PublicationCheckIdentifier	ಐಡೆಂಟಿಫೈಯರ್
 PublishingText.PublicationCheckRevision	ಪರಿಷ್ಕರಣೆ
 PublishingText.PublicationCheckTitle	ಶೀರ್ಷಿಕೆ
+PublishingText.PublicationFindingBesideWarnings	{0}; ಎಚ್ಚರಿಕೆಗಳು: {1}
 PublishingText.PublicationFindingInvalidDrafts	ಅಮಾನ್ಯ ಕರಡುಗಳು: {0}; ಅವುಗಳನ್ನು ಸರಿಪಡಿಸಿ ಅಥವಾ ತ್ಯಜಿಸಿ
 PublishingText.PublicationFindingListed	ನ್ಯಾವಿಗೇಶನ್ ಡಾಕ್ಯುಮೆಂಟ್‌ನಲ್ಲಿ ಪಟ್ಟಿಯಾಗಿದೆ
 PublishingText.PublicationFindingMissing	ಕಾಣೆಯಾಗಿದೆ

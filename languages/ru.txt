@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Черновики
 PublishingText.PublicationCheckIdentifier	Идентификатор
 PublishingText.PublicationCheckRevision	Редакция
 PublishingText.PublicationCheckTitle	Название
+PublishingText.PublicationFindingBesideWarnings	{0}; предупреждений: {1}
 PublishingText.PublicationFindingInvalidDrafts	черновиков с ошибками: {0}; исправьте или отбросьте их
 PublishingText.PublicationFindingListed	указано в документе навигации
 PublishingText.PublicationFindingMissing	отсутствует

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Kladi
 PublishingText.PublicationCheckIdentifier	Identigilo
 PublishingText.PublicationCheckRevision	Revizuro
 PublishingText.PublicationCheckTitle	Titolo
+PublishingText.PublicationFindingBesideWarnings	{0}; averti: {1}
 PublishingText.PublicationFindingInvalidDrafts	nevalida kladi: {0}; korektigez od abandonez oli
 PublishingText.PublicationFindingListed	listigita en la navigo-dokumento
 PublishingText.PublicationFindingMissing	mankanta

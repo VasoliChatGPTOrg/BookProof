@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Piszkozatok
 PublishingText.PublicationCheckIdentifier	Azonosító
 PublishingText.PublicationCheckRevision	Revízió
 PublishingText.PublicationCheckTitle	Cím
+PublishingText.PublicationFindingBesideWarnings	{0}; figyelmeztetések: {1}
 PublishingText.PublicationFindingInvalidDrafts	érvénytelen piszkozatok: {0}; javítsa ki vagy vesse el őket
 PublishingText.PublicationFindingListed	szerepel a navigációs dokumentumban
 PublishingText.PublicationFindingMissing	hiányzik

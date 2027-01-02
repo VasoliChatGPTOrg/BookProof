@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Concepten
 PublishingText.PublicationCheckIdentifier	Identificatie
 PublishingText.PublicationCheckRevision	Revisie
 PublishingText.PublicationCheckTitle	Titel
+PublishingText.PublicationFindingBesideWarnings	{0}; waarschuwingen: {1}
 PublishingText.PublicationFindingInvalidDrafts	ongeldige concepten: {0}; herstel of verwerp ze
 PublishingText.PublicationFindingListed	vermeld in het navigatiedocument
 PublishingText.PublicationFindingMissing	ontbreekt

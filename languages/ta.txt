@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	வரைவுகள்
 PublishingText.PublicationCheckIdentifier	அடையாளங்காட்டி
 PublishingText.PublicationCheckRevision	திருத்திய பதிப்பு
 PublishingText.PublicationCheckTitle	தலைப்பு
+PublishingText.PublicationFindingBesideWarnings	{0}; எச்சரிக்கைகள்: {1}
 PublishingText.PublicationFindingInvalidDrafts	செல்லாத வரைவுகள்: {0}; அவற்றைச் சரிசெய்யவும் அல்லது கைவிடவும்
 PublishingText.PublicationFindingListed	வழிசெலுத்தல் ஆவணத்தில் பட்டியலிடப்பட்டுள்ளது
 PublishingText.PublicationFindingMissing	விடுபட்டது

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ड्राफ़्ट
 PublishingText.PublicationCheckIdentifier	पहचानकर्ता
 PublishingText.PublicationCheckRevision	संशोधित
 PublishingText.PublicationCheckTitle	शीर्षक
+PublishingText.PublicationFindingBesideWarnings	{0}; चेतावनियाँ: {1}
 PublishingText.PublicationFindingInvalidDrafts	अमान्य ड्राफ़्ट: {0}; उन्हें ठीक करें या त्यागें
 PublishingText.PublicationFindingListed	नेविगेशन दस्तावेज़ में दर्ज
 PublishingText.PublicationFindingMissing	अनुपस्थित

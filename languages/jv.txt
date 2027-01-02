@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Draf
 PublishingText.PublicationCheckIdentifier	Pengenal
 PublishingText.PublicationCheckRevision	Revisi
 PublishingText.PublicationCheckTitle	Judhul
+PublishingText.PublicationFindingBesideWarnings	{0}; pepeling: {1}
 PublishingText.PublicationFindingInvalidDrafts	draf ora valid: {0}; dandani utawa buwang
 PublishingText.PublicationFindingListed	didhaptar ing dokumen navigasi
 PublishingText.PublicationFindingMissing	ilang

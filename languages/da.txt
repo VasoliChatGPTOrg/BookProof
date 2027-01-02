@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Kladder
 PublishingText.PublicationCheckIdentifier	Identifikator
 PublishingText.PublicationCheckRevision	Revision
 PublishingText.PublicationCheckTitle	Titel
+PublishingText.PublicationFindingBesideWarnings	{0}; advarsler: {1}
 PublishingText.PublicationFindingInvalidDrafts	ugyldige kladder: {0}; ret eller kassér dem
 PublishingText.PublicationFindingListed	angivet i navigationsdokumentet
 PublishingText.PublicationFindingMissing	mangler

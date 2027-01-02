@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ડ્રાફ્ટ
 PublishingText.PublicationCheckIdentifier	ઓળખકર્તા
 PublishingText.PublicationCheckRevision	સંશોધિત
 PublishingText.PublicationCheckTitle	શીર્ષક
+PublishingText.PublicationFindingBesideWarnings	{0}; ચેતવણીઓ: {1}
 PublishingText.PublicationFindingInvalidDrafts	અમાન્ય ડ્રાફ્ટ: {0}; તેમને સુધારો અથવા છોડી દો
 PublishingText.PublicationFindingListed	નેવિગેશન દસ્તાવેજમાં સૂચિબદ્ધ
 PublishingText.PublicationFindingMissing	ખૂટે છે

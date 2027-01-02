@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Taslaklar
 PublishingText.PublicationCheckIdentifier	Tanımlayıcı
 PublishingText.PublicationCheckRevision	Revizyon
 PublishingText.PublicationCheckTitle	Başlık
+PublishingText.PublicationFindingBesideWarnings	{0}; uyarılar: {1}
 PublishingText.PublicationFindingInvalidDrafts	geçersiz taslaklar: {0}; düzeltin veya atın
 PublishingText.PublicationFindingListed	gezinti belgesinde listeleniyor
 PublishingText.PublicationFindingMissing	eksik

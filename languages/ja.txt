@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	下書き
 PublishingText.PublicationCheckIdentifier	識別子
 PublishingText.PublicationCheckRevision	改訂版
 PublishingText.PublicationCheckTitle	タイトル
+PublishingText.PublicationFindingBesideWarnings	{0}。警告：{1}
 PublishingText.PublicationFindingInvalidDrafts	無効な下書き：{0}。修正または破棄してください
 PublishingText.PublicationFindingListed	ナビゲーション文書に記載済み
 PublishingText.PublicationFindingMissing	見つかりません

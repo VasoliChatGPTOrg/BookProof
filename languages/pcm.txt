@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Draft dem
 PublishingText.PublicationCheckIdentifier	Identifier
 PublishingText.PublicationCheckRevision	Revision
 PublishingText.PublicationCheckTitle	Title
+PublishingText.PublicationFindingBesideWarnings	{0}; warning: {1}
 PublishingText.PublicationFindingInvalidDrafts	draft wey no correct: {0}; fix dem or throw dem away
 PublishingText.PublicationFindingListed	e dey list for di navigation document
 PublishingText.PublicationFindingMissing	e no dey

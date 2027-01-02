@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Rasimu
 PublishingText.PublicationCheckIdentifier	Kitambulisho
 PublishingText.PublicationCheckRevision	Marekebisho
 PublishingText.PublicationCheckTitle	Kichwa
+PublishingText.PublicationFindingBesideWarnings	{0}; maonyo: {1}
 PublishingText.PublicationFindingInvalidDrafts	rasimu batili: {0}; zirekebishe au zitupe
 PublishingText.PublicationFindingListed	yameorodheshwa katika hati ya urambazaji
 PublishingText.PublicationFindingMissing	haipo

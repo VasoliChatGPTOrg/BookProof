@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	גלמיא
 PublishingText.PublicationCheckIdentifier	שם יחיד
 PublishingText.PublicationCheckRevision	תקינא
 PublishingText.PublicationCheckTitle	שמא
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩; זהירון: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	גלמין לא כשירין: ⁨{0}⁩; תקן או רמי המו
 PublishingText.PublicationFindingListed	כתיב בנשתון ארחתא
 PublishingText.PublicationFindingMissing	חסיר

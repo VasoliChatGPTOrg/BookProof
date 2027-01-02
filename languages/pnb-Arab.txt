@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	کھرڑے
 PublishingText.PublicationCheckIdentifier	پچھان
 PublishingText.PublicationCheckRevision	سودھ
 PublishingText.PublicationCheckTitle	عنوان
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩؛ خبرداریاں: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	نادرست کھرڑے: ⁨{0}⁩؛ اوہناں نوں ٹھیک کرو یا سُٹ دیو
 PublishingText.PublicationFindingListed	نیویگیشن دستاویز وچ درج اے
 PublishingText.PublicationFindingMissing	غائب

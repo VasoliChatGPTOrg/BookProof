@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	پیش‌نویس‌ها
 PublishingText.PublicationCheckIdentifier	شناسه
 PublishingText.PublicationCheckRevision	متن ویراسته
 PublishingText.PublicationCheckTitle	عنوان
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩؛ هشدارها: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	پیش‌نویس‌های نامعتبر: ⁨{0}⁩؛ آن‌ها را اصلاح کنید یا دور بیندازید
 PublishingText.PublicationFindingListed	در سند ناوبری فهرست شده است
 PublishingText.PublicationFindingMissing	یافت نشد

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ܪ̈ܘܫܡܐ
 PublishingText.PublicationCheckIdentifier	ܡܫܘܕܥܢܐ
 PublishingText.PublicationCheckRevision	ܨܚܚܐ ܡܬܪܨܐ
 PublishingText.PublicationCheckTitle	ܟܘܢܝܐ
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩؛ ܙܘܗܪ̈ܐ: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	ܪ̈ܘܫܡܐ ܠܐ ܫܪܝܪ̈ܐ: ⁨{0}⁩؛ ܬܪܨ ܐܘ ܫܕܝ ܐܢܘܢ
 PublishingText.PublicationFindingListed	ܟܬܝܒ ܒܫܛܪܐ ܕܕܘܒܪܐ
 PublishingText.PublicationFindingMissing	ܚܣܝܪ

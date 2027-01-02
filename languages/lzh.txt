@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	草稿
 PublishingText.PublicationCheckIdentifier	識號
 PublishingText.PublicationCheckRevision	校本
 PublishingText.PublicationCheckTitle	題名
+PublishingText.PublicationFindingBesideWarnings	{0}；警：{1}
 PublishingText.PublicationFindingInvalidDrafts	違式之草稿：{0}；宜修之或捨之
 PublishingText.PublicationFindingListed	已列於導覽篇
 PublishingText.PublicationFindingMissing	闕

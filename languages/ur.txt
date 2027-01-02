@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	مسودے
 PublishingText.PublicationCheckIdentifier	شناخت کنندہ
 PublishingText.PublicationCheckRevision	نظرثانی شدہ
 PublishingText.PublicationCheckTitle	عنوان
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩؛ انتباہات: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	غلط مسودے: ⁨{0}⁩؛ انہیں درست یا ترک کریں
 PublishingText.PublicationFindingListed	نیویگیشن دستاویز میں درج ہے
 PublishingText.PublicationFindingMissing	غائب

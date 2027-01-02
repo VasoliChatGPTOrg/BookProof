@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Adversaria
 PublishingText.PublicationCheckIdentifier	Signum proprium
 PublishingText.PublicationCheckRevision	Recognitio
 PublishingText.PublicationCheckTitle	Titulus
+PublishingText.PublicationFindingBesideWarnings	{0}; monita: {1}
 PublishingText.PublicationFindingInvalidDrafts	adversaria vitiosa: {0}; corrige aut abice ea
 PublishingText.PublicationFindingListed	in documento viarum enumeratus
 PublishingText.PublicationFindingMissing	deest

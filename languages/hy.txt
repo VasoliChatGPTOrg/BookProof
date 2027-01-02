@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Սևագրեր
 PublishingText.PublicationCheckIdentifier	Նույնացուցիչ
 PublishingText.PublicationCheckRevision	Խմբագրություն
 PublishingText.PublicationCheckTitle	Վերնագիր
+PublishingText.PublicationFindingBesideWarnings	{0}, զգուշացումներ՝ {1}
 PublishingText.PublicationFindingInvalidDrafts	անվավեր սևագրեր՝ {0}, ուղղեք կամ դեն նետեք դրանք
 PublishingText.PublicationFindingListed	նշված է նավարկման փաստաթղթում
 PublishingText.PublicationFindingMissing	բացակայում է

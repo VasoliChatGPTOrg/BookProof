@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Brouillons
 PublishingText.PublicationCheckIdentifier	Identifiant
 PublishingText.PublicationCheckRevision	Révision
 PublishingText.PublicationCheckTitle	Titre
+PublishingText.PublicationFindingBesideWarnings	{0} ; avertissements : {1}
 PublishingText.PublicationFindingInvalidDrafts	brouillons non valides : {0} ; corrigez-les ou abandonnez-les
 PublishingText.PublicationFindingListed	présent dans le document de navigation
 PublishingText.PublicationFindingMissing	manquant

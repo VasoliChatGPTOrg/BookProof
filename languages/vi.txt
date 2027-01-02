@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Bản nháp
 PublishingText.PublicationCheckIdentifier	Mã định danh
 PublishingText.PublicationCheckRevision	Bản hiệu đính
 PublishingText.PublicationCheckTitle	Tiêu đề
+PublishingText.PublicationFindingBesideWarnings	{0}; cảnh báo: {1}
 PublishingText.PublicationFindingInvalidDrafts	bản nháp không hợp lệ: {0}; hãy sửa hoặc bỏ
 PublishingText.PublicationFindingListed	có trong tài liệu điều hướng
 PublishingText.PublicationFindingMissing	thiếu

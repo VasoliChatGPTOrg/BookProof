@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	טיוטות
 PublishingText.PublicationCheckIdentifier	מזהה
 PublishingText.PublicationCheckRevision	נוסח מתוקן
 PublishingText.PublicationCheckTitle	כותר
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩; אזהרות: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	טיוטות לא תקינות: ⁨{0}⁩; יש לתקן או למחוק אותן
 PublishingText.PublicationFindingListed	מופיע במסמך הניווט
 PublishingText.PublicationFindingMissing	חסר

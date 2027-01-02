@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Draf
 PublishingText.PublicationCheckIdentifier	Pengidentifikasi
 PublishingText.PublicationCheckRevision	Revisi
 PublishingText.PublicationCheckTitle	Judul
+PublishingText.PublicationFindingBesideWarnings	{0}; peringatan: {1}
 PublishingText.PublicationFindingInvalidDrafts	draf tidak valid: {0}; perbaiki atau buang
 PublishingText.PublicationFindingListed	tercantum dalam dokumen navigasi
 PublishingText.PublicationFindingMissing	hilang

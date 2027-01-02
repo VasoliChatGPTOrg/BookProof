@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	toki pali
 PublishingText.PublicationCheckIdentifier	nimi nanpa
 PublishingText.PublicationCheckRevision	lipu pona
 PublishingText.PublicationCheckTitle	nimi lipu
+PublishingText.PublicationFindingBesideWarnings	{0}; ken pakala: {1}
 PublishingText.PublicationFindingInvalidDrafts	toki pali pakala: {0}; o pona e ona anu o weka e ona
 PublishingText.PublicationFindingListed	lon linja pi lipu tawa
 PublishingText.PublicationFindingMissing	weka

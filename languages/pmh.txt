@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	पंडुलेहा
 PublishingText.PublicationCheckIdentifier	परिअअचिंधं
 PublishingText.PublicationCheckRevision	संसोहणं
 PublishingText.PublicationCheckTitle	णामहेअं
+PublishingText.PublicationFindingBesideWarnings	{0}; अवहाणाइं: {1}
 PublishingText.PublicationFindingInvalidDrafts	अप्पमाणिआ पंडुलेहा: {0}; ते सोहेह उज्झेह वा
 PublishingText.PublicationFindingListed	मग्गदंसणलेहे कहिअं
 PublishingText.PublicationFindingMissing	णट्ठं

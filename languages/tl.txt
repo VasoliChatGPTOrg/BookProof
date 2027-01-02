@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Mga draft
 PublishingText.PublicationCheckIdentifier	Identifier
 PublishingText.PublicationCheckRevision	Rebisyon
 PublishingText.PublicationCheckTitle	Pamagat
+PublishingText.PublicationFindingBesideWarnings	{0}; mga babala: {1}
 PublishingText.PublicationFindingInvalidDrafts	mga hindi valid na draft: {0}; ayusin o i-discard ang mga ito
 PublishingText.PublicationFindingListed	nakalista sa dokumento ng navigation
 PublishingText.PublicationFindingMissing	nawawala

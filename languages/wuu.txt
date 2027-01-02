@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	草稿
 PublishingText.PublicationCheckIdentifier	标识符
 PublishingText.PublicationCheckRevision	修订本
 PublishingText.PublicationCheckTitle	题名
+PublishingText.PublicationFindingBesideWarnings	{0}；警告：{1}
 PublishingText.PublicationFindingInvalidDrafts	无效草稿：{0}；修好或者掼脱伊拉
 PublishingText.PublicationFindingListed	辣导航文档里向列出来了
 PublishingText.PublicationFindingMissing	缺脱

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Koncepty
 PublishingText.PublicationCheckIdentifier	Identifikátor
 PublishingText.PublicationCheckRevision	Revize
 PublishingText.PublicationCheckTitle	Název
+PublishingText.PublicationFindingBesideWarnings	{0}; upozornění: {1}
 PublishingText.PublicationFindingInvalidDrafts	neplatné koncepty: {0}; opravte je nebo zahoďte
 PublishingText.PublicationFindingListed	uvedeno v navigačním dokumentu
 PublishingText.PublicationFindingMissing	chybí

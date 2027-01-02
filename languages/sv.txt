@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Utkast
 PublishingText.PublicationCheckIdentifier	Identifierare
 PublishingText.PublicationCheckRevision	Revision
 PublishingText.PublicationCheckTitle	Titel
+PublishingText.PublicationFindingBesideWarnings	{0}; varningar: {1}
 PublishingText.PublicationFindingInvalidDrafts	ogiltiga utkast: {0}; rätta eller förkasta dem
 PublishingText.PublicationFindingListed	finns i navigationsdokumentet
 PublishingText.PublicationFindingMissing	saknas

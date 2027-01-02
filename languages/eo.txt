@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Malnetoj
 PublishingText.PublicationCheckIdentifier	Identigilo
 PublishingText.PublicationCheckRevision	Revizio
 PublishingText.PublicationCheckTitle	Titolo
+PublishingText.PublicationFindingBesideWarnings	{0}; avertoj: {1}
 PublishingText.PublicationFindingInvalidDrafts	nevalidaj malnetoj: {0}; korektu aŭ forĵetu ilin
 PublishingText.PublicationFindingListed	listigita en la naviga dokumento
 PublishingText.PublicationFindingMissing	mankas

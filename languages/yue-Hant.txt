@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	草稿
 PublishingText.PublicationCheckIdentifier	識別碼
 PublishingText.PublicationCheckRevision	修訂版
 PublishingText.PublicationCheckTitle	標題
+PublishingText.PublicationFindingBesideWarnings	{0}；警告：{1}
 PublishingText.PublicationFindingInvalidDrafts	無效草稿：{0}；請執好或者捨棄佢哋
 PublishingText.PublicationFindingListed	喺導覽文件列出咗
 PublishingText.PublicationFindingMissing	缺少

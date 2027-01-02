@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	მონახაზები
 PublishingText.PublicationCheckIdentifier	იდენტიფიკატორი
 PublishingText.PublicationCheckRevision	რედაქცია
 PublishingText.PublicationCheckTitle	სათაური
+PublishingText.PublicationFindingBesideWarnings	{0}; გაფრთხილებები: {1}
 PublishingText.PublicationFindingInvalidDrafts	არამართებული მონახაზები: {0}; გაასწორეთ ან მოაცილეთ ისინი
 PublishingText.PublicationFindingListed	მითითებულია ნავიგაციის დოკუმენტში
 PublishingText.PublicationFindingMissing	აკლია

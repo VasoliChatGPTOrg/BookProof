@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Daftarori
 PublishingText.PublicationCheckIdentifier	Shaidar ganewa
 PublishingText.PublicationCheckRevision	Gyararre
 PublishingText.PublicationCheckTitle	Take
+PublishingText.PublicationFindingBesideWarnings	{0}; gargaɗi: {1}
 PublishingText.PublicationFindingInvalidDrafts	daftarori marasa inganci: {0}; gyara su ko yi watsi da su
 PublishingText.PublicationFindingListed	an jera shi a takardar kewayawa
 PublishingText.PublicationFindingMissing	ya ɓace

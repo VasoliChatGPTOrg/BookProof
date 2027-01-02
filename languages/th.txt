@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ฉบับร่าง
 PublishingText.PublicationCheckIdentifier	ตัวระบุ
 PublishingText.PublicationCheckRevision	ฉบับแก้ไข
 PublishingText.PublicationCheckTitle	ชื่อเรื่อง
+PublishingText.PublicationFindingBesideWarnings	{0} คำเตือน: {1}
 PublishingText.PublicationFindingInvalidDrafts	ฉบับร่างที่ไม่ถูกต้อง: {0} แก้หรือละทิ้งฉบับร่างเหล่านี้
 PublishingText.PublicationFindingListed	อยู่ในเอกสารนำทาง
 PublishingText.PublicationFindingMissing	ขาดหายไป

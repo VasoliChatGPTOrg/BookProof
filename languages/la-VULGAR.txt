@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Minutas
 PublishingText.PublicationCheckIdentifier	Identificatore
 PublishingText.PublicationCheckRevision	Revisione
 PublishingText.PublicationCheckTitle	Titlu
+PublishingText.PublicationFindingBesideWarnings	{0}; monitos: {1}
 PublishingText.PublicationFindingInvalidDrafts	minutas non validas: {0}; corrige aut iecta illas
 PublishingText.PublicationFindingListed	est in illu documentu de navigatione
 PublishingText.PublicationFindingMissing	mancante

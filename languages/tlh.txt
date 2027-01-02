@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ghItlhHommey
 PublishingText.PublicationCheckIdentifier	ngu'meH mu'
 PublishingText.PublicationCheckRevision	paq chu'
 PublishingText.PublicationCheckTitle	pong
+PublishingText.PublicationFindingBesideWarnings	{0}; ghuHmey: {1}
 PublishingText.PublicationFindingInvalidDrafts	ghItlhHommey muj: {0}; tIlughmoH pagh tIwoD
 PublishingText.PublicationFindingListed	chIjmeH ghItlhDaq tu'lu'
 PublishingText.PublicationFindingMissing	Dach

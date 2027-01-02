@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Luonnokset
 PublishingText.PublicationCheckIdentifier	Tunniste
 PublishingText.PublicationCheckRevision	Revisio
 PublishingText.PublicationCheckTitle	Nimi
+PublishingText.PublicationFindingBesideWarnings	{0}; varoituksia: {1}
 PublishingText.PublicationFindingInvalidDrafts	virheellisiä luonnoksia: {0}; korjaa tai hylkää ne
 PublishingText.PublicationFindingListed	lueteltu navigointiasiakirjassa
 PublishingText.PublicationFindingMissing	puuttuu

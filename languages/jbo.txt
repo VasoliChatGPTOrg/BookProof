@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	zaslerpoi
 PublishingText.PublicationCheckIdentifier	steci cmene
 PublishingText.PublicationCheckRevision	gafcku
 PublishingText.PublicationCheckTitle	cmene
+PublishingText.PublicationFindingBesideWarnings	{0} .i {1} kajde
 PublishingText.PublicationFindingInvalidDrafts	{0} zaslerpoi na drani .i ko cikre ja renro ri
 PublishingText.PublicationFindingListed	cmima lo pluta selci'a
 PublishingText.PublicationFindingMissing	se claxu

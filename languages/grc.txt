@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Σχεδιάσματα
 PublishingText.PublicationCheckIdentifier	Σύμβολον
 PublishingText.PublicationCheckRevision	Διόρθωσις
 PublishingText.PublicationCheckTitle	Ἐπιγραφή
+PublishingText.PublicationFindingBesideWarnings	{0}· προρρήσεις: {1}
 PublishingText.PublicationFindingInvalidDrafts	σχεδιάσματα ἀδόκιμα: {0}· ἐπανόρθωσον ἢ ἀπόβαλε αὐτά
 PublishingText.PublicationFindingListed	καταλέγεται ἐν τῷ συγγράμματι πλοηγήσεως
 PublishingText.PublicationFindingMissing	ἄπεστιν

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Borradores
 PublishingText.PublicationCheckIdentifier	Identificador
 PublishingText.PublicationCheckRevision	Revisión
 PublishingText.PublicationCheckTitle	Título
+PublishingText.PublicationFindingBesideWarnings	{0}; advertencias: {1}
 PublishingText.PublicationFindingInvalidDrafts	borradores no válidos: {0}; corríjalos o descártelos
 PublishingText.PublicationFindingListed	incluido en el documento de navegación
 PublishingText.PublicationFindingMissing	falta

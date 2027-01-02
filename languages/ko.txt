@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	초안
 PublishingText.PublicationCheckIdentifier	식별자
 PublishingText.PublicationCheckRevision	수정본
 PublishingText.PublicationCheckTitle	제목
+PublishingText.PublicationFindingBesideWarnings	{0}. 경고: {1}
 PublishingText.PublicationFindingInvalidDrafts	유효하지 않은 초안: {0}. 수정하거나 버리세요
 PublishingText.PublicationFindingListed	탐색 문서에 나열됨
 PublishingText.PublicationFindingMissing	누락됨

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Szkice
 PublishingText.PublicationCheckIdentifier	Identyfikator
 PublishingText.PublicationCheckRevision	Wersja poprawiona
 PublishingText.PublicationCheckTitle	Tytuł
+PublishingText.PublicationFindingBesideWarnings	{0}; ostrzeżenia: {1}
 PublishingText.PublicationFindingInvalidDrafts	nieprawidłowe szkice: {0}; popraw je lub porzuć
 PublishingText.PublicationFindingListed	wymieniony w dokumencie nawigacji
 PublishingText.PublicationFindingMissing	brak

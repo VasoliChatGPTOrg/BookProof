@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Schedae
 PublishingText.PublicationCheckIdentifier	Identificator
 PublishingText.PublicationCheckRevision	Recensio
 PublishingText.PublicationCheckTitle	Titulus
+PublishingText.PublicationFindingBesideWarnings	{0}; monita: {1}
 PublishingText.PublicationFindingInvalidDrafts	schedae invalidae: {0}; corrige vel abjice eas
 PublishingText.PublicationFindingListed	in documento navigationis enumeratum
 PublishingText.PublicationFindingMissing	desideratur

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Schizzos
 PublishingText.PublicationCheckIdentifier	Identificator
 PublishingText.PublicationCheckRevision	Revision
 PublishingText.PublicationCheckTitle	Titulo
+PublishingText.PublicationFindingBesideWarnings	{0}; advertimentos: {1}
 PublishingText.PublicationFindingInvalidDrafts	schizzos invalide: {0}; corrige o abandona los
 PublishingText.PublicationFindingListed	listate in le documento de navigation
 PublishingText.PublicationFindingMissing	mancante

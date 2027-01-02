@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Rascunhos
 PublishingText.PublicationCheckIdentifier	Identificador
 PublishingText.PublicationCheckRevision	Revisão
 PublishingText.PublicationCheckTitle	Título
+PublishingText.PublicationFindingBesideWarnings	{0}; avisos: {1}
 PublishingText.PublicationFindingInvalidDrafts	rascunhos inválidos: {0}; corrija-os ou descarte-os
 PublishingText.PublicationFindingListed	listado no documento de navegação
 PublishingText.PublicationFindingMissing	ausente

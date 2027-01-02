@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	ⲥⲭⲉⲇⲓⲟⲛ
 PublishingText.PublicationCheckIdentifier	ⲙⲁⲉⲓⲛ ⲛⲥⲟⲟⲩⲛ
 PublishingText.PublicationCheckRevision	ⲇⲓⲟⲣⲑⲱⲥⲓⲥ
 PublishingText.PublicationCheckTitle	ⲧⲓⲧⲗⲟⲥ
+PublishingText.PublicationFindingBesideWarnings	{0}. ⲛⲛⲟⲩⲑⲉⲥⲓⲁ: {1}
 PublishingText.PublicationFindingInvalidDrafts	ⲛⲉⲥⲭⲉⲇⲓⲟⲛ ⲛⲁⲇⲟⲕⲓⲙⲟⲥ: {0}. ⲥⲟⲟⲩⲧⲛ ⲙⲙⲟⲟⲩ ⲏ ⲛⲟϫⲟⲩ ⲉⲃⲟⲗ
 PublishingText.PublicationFindingListed	ϩⲙ ⲡⲕⲁⲧⲁⲗⲟⲅⲟⲥ ⲙⲡⲉⲅⲅⲣⲁⲫⲟⲛ ⲛϫⲓⲙⲟⲉⲓⲧ
 PublishingText.PublicationFindingMissing	ϥϣⲁⲁⲧ

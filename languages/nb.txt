@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Utkast
 PublishingText.PublicationCheckIdentifier	Identifikator
 PublishingText.PublicationCheckRevision	Revisjon
 PublishingText.PublicationCheckTitle	Tittel
+PublishingText.PublicationFindingBesideWarnings	{0}; advarsler: {1}
 PublishingText.PublicationFindingInvalidDrafts	ugyldige utkast: {0}; rett eller forkast dem
 PublishingText.PublicationFindingListed	ført opp i navigasjonsdokumentet
 PublishingText.PublicationFindingMissing	mangler

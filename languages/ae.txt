@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Upakaršta
 PublishingText.PublicationCheckIdentifier	Zaṇti.daxštəm
 PublishingText.PublicationCheckRevision	Vīrāstō
 PublishingText.PublicationCheckTitle	Nąma
+PublishingText.PublicationFindingBesideWarnings	{0}; zaēnā̊: {1}
 PublishingText.PublicationFindingInvalidDrafts	araθβiia upakaršta: {0}; dīš ərəšaiia hərəza vā
 PublishingText.PublicationFindingListed	vīcārahe nipixšte asti
 PublishingText.PublicationFindingMissing	naštəm

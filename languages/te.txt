@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	డ్రాఫ్ట్‌లు
 PublishingText.PublicationCheckIdentifier	ఐడెంటిఫైయర్
 PublishingText.PublicationCheckRevision	సవరణ ప్రతి
 PublishingText.PublicationCheckTitle	శీర్షిక
+PublishingText.PublicationFindingBesideWarnings	{0}; హెచ్చరికలు: {1}
 PublishingText.PublicationFindingInvalidDrafts	చెల్లని డ్రాఫ్ట్‌లు: {0}; వాటిని సరిచేయండి లేదా విస్మరించండి
 PublishingText.PublicationFindingListed	నావిగేషన్ పత్రంలో ఉంది
 PublishingText.PublicationFindingMissing	లేదు

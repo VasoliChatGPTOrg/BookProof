@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	খসড়া
 PublishingText.PublicationCheckIdentifier	শনাক্তকারী
 PublishingText.PublicationCheckRevision	সংশোধিত পাঠ
 PublishingText.PublicationCheckTitle	শিরোনাম
+PublishingText.PublicationFindingBesideWarnings	{0}; সতর্কতা: {1}
 PublishingText.PublicationFindingInvalidDrafts	অবৈধ খসড়া: {0}; ঠিক করুন বা বাতিল করে দিন
 PublishingText.PublicationFindingListed	নেভিগেশন ডকুমেন্টে তালিকাভুক্ত
 PublishingText.PublicationFindingMissing	অনুপস্থিত

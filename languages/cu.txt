@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Прѣдъписи
 PublishingText.PublicationCheckIdentifier	Познавьникъ
 PublishingText.PublicationCheckRevision	Исправленоѥ
 PublishingText.PublicationCheckTitle	Титьлъ
+PublishingText.PublicationFindingBesideWarnings	{0}; прѣдъвѣщаніꙗ: {1}
 PublishingText.PublicationFindingInvalidDrafts	неправии прѣдъписи: {0}; исправи ѩ или отъврьзи
 PublishingText.PublicationFindingListed	ѥстъ въ грамотѣ пѫтевожденіꙗ
 PublishingText.PublicationFindingMissing	нѣстъ

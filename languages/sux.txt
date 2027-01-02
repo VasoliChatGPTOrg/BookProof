@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	im-šu
 PublishingText.PublicationCheckIdentifier	mu-dili
 PublishingText.PublicationCheckRevision	igi-kar₂-ra
 PublishingText.PublicationCheckTitle	mu-dub-ba
+PublishingText.PublicationFindingBesideWarnings	{0}; en-nu-uĝ₃: {1}
 PublishingText.PublicationFindingInvalidDrafts	im-šu nu-zid: {0}; si sa₂-ab, šub-ba-ab ḫe₂-a
 PublishingText.PublicationFindingListed	dub ĝiri₃-ĝen-na-a ba-sar
 PublishingText.PublicationFindingMissing	la₂-i₃

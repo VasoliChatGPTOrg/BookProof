@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	मसुदे
 PublishingText.PublicationCheckIdentifier	आयडेंटिफायर
 PublishingText.PublicationCheckRevision	सुधारित प्रत
 PublishingText.PublicationCheckTitle	शीर्षक
+PublishingText.PublicationFindingBesideWarnings	{0}; इशारे: {1}
 PublishingText.PublicationFindingInvalidDrafts	अवैध मसुदे: {0}; ते दुरुस्त करा किंवा टाकून द्या
 PublishingText.PublicationFindingListed	नेव्हिगेशन दस्तऐवजात नोंदलेले
 PublishingText.PublicationFindingMissing	गहाळ

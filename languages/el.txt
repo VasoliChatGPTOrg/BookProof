@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Προσχέδια
 PublishingText.PublicationCheckIdentifier	Αναγνωριστικό
 PublishingText.PublicationCheckRevision	Αναθεώρηση
 PublishingText.PublicationCheckTitle	Τίτλος
+PublishingText.PublicationFindingBesideWarnings	{0}· προειδοποιήσεις: {1}
 PublishingText.PublicationFindingInvalidDrafts	μη έγκυρα προσχέδια: {0}· διορθώστε τα ή απορρίψτε τα
 PublishingText.PublicationFindingListed	υπάρχει στο έγγραφο πλοήγησης
 PublishingText.PublicationFindingMissing	λείπει

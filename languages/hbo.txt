@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	גלמים
 PublishingText.PublicationCheckIdentifier	שם מבדיל
 PublishingText.PublicationCheckRevision	המשנה
 PublishingText.PublicationCheckTitle	שם הספר
+PublishingText.PublicationFindingBesideWarnings	⁨{0}⁩; תוכחות: ⁨{1}⁩
 PublishingText.PublicationFindingInvalidDrafts	גלמים מעותים: ⁨{0}⁩; תקן או השלך אותם
 PublishingText.PublicationFindingListed	כתוב במגלת הנתיבות
 PublishingText.PublicationFindingMissing	חסר

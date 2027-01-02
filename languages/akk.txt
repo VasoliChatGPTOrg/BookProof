@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Liginnū
 PublishingText.PublicationCheckIdentifier	Muʾaddû
 PublishingText.PublicationCheckRevision	Gabarû
 PublishingText.PublicationCheckTitle	Nibītu
+PublishingText.PublicationFindingBesideWarnings	{0}; šūdâtu: {1}
 PublishingText.PublicationFindingInvalidDrafts	liginnū lā šalmūtu: {0}; tuqqinšunūti ū idīšunūti
 PublishingText.PublicationFindingListed	ina ṭuppi alakti mani
 PublishingText.PublicationFindingMissing	ḫaliq

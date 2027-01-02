@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Чернетки
 PublishingText.PublicationCheckIdentifier	Ідентифікатор
 PublishingText.PublicationCheckRevision	Редакція
 PublishingText.PublicationCheckTitle	Назва
+PublishingText.PublicationFindingBesideWarnings	{0}; попереджень: {1}
 PublishingText.PublicationFindingInvalidDrafts	некоректних чернеток: {0}; виправте або відкиньте їх
 PublishingText.PublicationFindingListed	указано в документі навігації
 PublishingText.PublicationFindingMissing	немає

@@ -3185,6 +3185,7 @@ PublishingText.PublicationCheckDrafts	Entwürfe
 PublishingText.PublicationCheckIdentifier	Kennung
 PublishingText.PublicationCheckRevision	Revision
 PublishingText.PublicationCheckTitle	Titel
+PublishingText.PublicationFindingBesideWarnings	{0}; Warnungen: {1}
 PublishingText.PublicationFindingInvalidDrafts	ungültige Entwürfe: {0}; korrigieren oder verwerfen Sie sie
 PublishingText.PublicationFindingListed	im Navigationsdokument aufgeführt
 PublishingText.PublicationFindingMissing	fehlt
