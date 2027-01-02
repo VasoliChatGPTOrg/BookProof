@@ -17,12 +17,19 @@ public sealed partial class StudioWindow
 #endif
     }
 
-    private Task RunAssistantAsync( string id )
+    private async Task RunAssistantAsync( string id )
     {
         if ( WorkspaceSession?.Assistant is not { Available: true } access )
-            return Task.CompletedTask;
+            return;
         if ( id != AssistantCommands.Connect )
-            return access.EditPrivacyAsync( () => DialogViewWindow.ShowAsync<AssistantPrivacySettings?>( this, new AssistantPrivacyDialog( access, id == AssistantCommands.Activity ) ) );
+        {
+            await access.EditPrivacyAsync( () => DialogViewWindow.ShowAsync<AssistantPrivacySettings?>( this, new AssistantPrivacyDialog( access, id == AssistantCommands.Activity ) ) );
+            if ( !_closed && WorkspaceSession?.Assistant == access )
+            {
+                UpdateCommandAvailability( [ AssistantCommands.Connect ], _ => access.Listening ? ShellText.AssistantDisconnect : ShellText.AssistantConnect );
+            }
+            return;
+        }
 #if !SINGLE_VIEW
         if ( access.Listening )
         {
@@ -33,10 +40,9 @@ public sealed partial class StudioWindow
             // A listener lasts until disconnect. It must not keep ordinary commands waiting for window idle.
             var decision = DialogViewWindow.ShowAsync<bool>( this, new AssistantConsentDialog() );
             AssistantEvents.Start( () => ListenForAssistantAsync( access, decision ) );
-            return decision;
+            await decision;
         }
 #endif
-        return Task.CompletedTask;
     }
 
 #if !SINGLE_VIEW

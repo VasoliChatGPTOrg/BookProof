@@ -46,8 +46,11 @@ public sealed partial class ShellChecks
         var empty = ControlsText.Format( ShellText.AssistantActivitySummary, 0, 0 );
         Assert.Contains( activity.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == empty );
         SaveCapture( activity, "win19-761-hidden-book-activity.png" );
-        activity.Close();
+        Find<CheckBox>( activity, "AssistantHideBook" ).IsChecked = false;
+        ClickNamed( activity, "AssistantPrivacyApply" );
         Pump( closing );
+        Assert.Null( studio.CommandUnavailable( AssistantCommands.Connect ) );
+        Assert.All( studio.Commands[ AssistantCommands.Connect ], control => Assert.True( control.IsEnabled ) );
         Assert.Equal( pending, studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft );
         Assert.True( Preserved( studio.Session.Project.Before!, original ) );
         Assert.True( Preserved( studio.Session.Project.After!, revision ) );
