@@ -377,7 +377,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
 
     private void CancelAutomationRun()
     {
-        if ( Automation is not { Running: true } automation )
+        if ( Automation is not { CanCancel: true } automation )
             return;
         automation.Cancel();
         ShowAutomationOutcome( AutomationText.AutomationDryRunCanceled );

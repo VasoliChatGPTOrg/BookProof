@@ -49,7 +49,7 @@ public sealed class AutomationStageCommands( Func<AutomationSession?> current, F
         if ( current() is not { } session )
             return text( "WorkspaceNotIncluded" );
         if ( id == Cancel )
-            return session.Running ? null : AutomationText.AutomationNotRunning;
+            return session.CanCancel ? null : AutomationText.AutomationNotRunning;
         if ( session.Running )
             return AutomationText.AutomationDryRunRunning;
 

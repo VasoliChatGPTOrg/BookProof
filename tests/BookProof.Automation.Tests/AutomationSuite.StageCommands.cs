@@ -138,6 +138,12 @@ public sealed partial class AutomationSuite
         {
         } );
         Assert.True( checkedRun );
+        // #760. A completed preview can still be dismissed, leaving the plan available for another run.
+        Assert.NotNull( active.Preview );
+        Assert.Null( router.Unavailable( AutomationStageCommands.Cancel ) );
+        active.Cancel();
+        Assert.Null( active.Preview );
+        Assert.Single( active.Plan.Stages );
         Assert.Equal( AutomationText.AutomationNotRunning, router.Unavailable( AutomationStageCommands.Cancel ) );
         return;
 

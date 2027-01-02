@@ -73,7 +73,16 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
 
     public Task ImportAsync( Func<LatestOperation.Ticket, Task> import ) => _import.RunAsync( import );
 
-    public void Cancel() => _run.Cancel();
+    // #760. Dismiss the reviewed result as well as an in-flight run. Never interrupt a commit.
+    internal bool CanCancel => !_apply.IsRunning && ( Running || Preview is not null );
+
+    public void Cancel()
+    {
+        if ( !CanCancel )
+            return;
+        _publication = null;
+        _run.Cancel();
+    }
 
     public async Task<AutomationPreview?> PreviewAsync( Action started, Action<AutomationProgress> report )
     {

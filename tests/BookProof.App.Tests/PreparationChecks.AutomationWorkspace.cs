@@ -475,6 +475,61 @@ public sealed partial class PreparationChecks
         Assert.True( studio.AutomationPlan.Stages.Single().Scope.IsEmpty && studio.ShownAutomationPreview is null, "Clearing the choice did not run the stage on every document again" );
     }
 
+    // #760. Scope and per-hit decisions must survive recomputation without changing a third chapter.
+    [ AvaloniaFact( DisplayName = "A two-chapter batch can be cancelled or applied selectively and undone in one step" ) ]
+    public void ScopedAutomationReview()
+    {
+        var book = NavigationBook();
+        string[] chapters = [ "north", "south", "outside" ];
+        foreach ( var chapter in chapters )
+        {
+            AddSpineDocument( book, chapter, chapter + ".xhtml",
+                $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>{chapter}</title></head><body>\n<p>Alpha one</p>\n<p>Alpha two</p>\n</body></html>" );
+        }
+        var studio = OpenRevision( book );
+        var original = Snapshot( book );
+        Execute( studio, "workspace-automation" );
+        Settle( studio );
+        AddAutomationTextStage( studio, "Alpha", "Gamma" );
+        var scope = Find<ListBox>( studio, "StudioAutomationScope" );
+        foreach ( var chapter in chapters.Take( 2 ) )
+        {
+            scope.SelectedItems!.Add( chapter + ".xhtml" );
+            Settle( studio );
+        }
+        var version = studio.Session.ChangeVersion;
+        Execute( studio, "automation-dry-run" );
+        Assert.Equal( 2, studio.ShownAutomationPreview!.Files.Length );
+        Execute( studio, "automation-cancel" );
+        Assert.Null( studio.ShownAutomationPreview );
+        Assert.Equal( version, studio.Session.ChangeVersion );
+        Assert.True( Preserved( book, original ) );
+        Execute( studio, "automation-dry-run" );
+        Settle( studio );
+        var changes = Find<ListBox>( studio, "StudioAutomationChanges" );
+        var south = changes.Items.OfType<ViewChoice<AutomationChange>>()
+            .Where( row => row.Value.Path == "south.xhtml" )
+            .OrderBy( row => row.Value.Occurrence )
+            .ToArray();
+        Assert.Equal( 2, south.Length );
+        changes.SelectedItems!.Remove( south[ 0 ] );
+        WaitForUi( () => studio.ShownAutomationPreview is { Rejected.Count: 1 } );
+        Settle( studio );
+        var files = Find<ListBox>( studio, "StudioAutomationFiles" );
+        files.SelectedItem = files.Items.OfType<ViewChoice<int>>().Single( row => row.Caption == "south.xhtml" );
+        var diff = Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ).Text;
+        Assert.Contains( "Gamma two", diff, StringComparison.Ordinal );
+        Assert.DoesNotContain( "Gamma one", diff, StringComparison.Ordinal );
+        Execute( studio, "automation-apply" );
+        Settle( studio );
+        var result = studio.Session.Project.After!;
+        Assert.Contains( "Gamma one", result.GetDocumentSource( "north.xhtml" ), StringComparison.Ordinal );
+        Assert.Contains( "Alpha one", result.GetDocumentSource( "south.xhtml" ), StringComparison.Ordinal );
+        Assert.Contains( "Gamma two", result.GetDocumentSource( "south.xhtml" ), StringComparison.Ordinal );
+        Assert.Equal( book.GetDocumentSource( "outside.xhtml" ), result.GetDocumentSource( "outside.xhtml" ) );
+        UndoRestoresBookAndCloses( studio, original, "Undo failed to restore the scoped automation changes" );
+    }
+
     // Issue #598 (large-book GUI coverage; progress, atomic apply/Undo, per-change staged selection), on the #469 large-book Core
     // check: a two-stage plan over a book of two hundred added chapters dry runs through the panel and reports every changed
     // chapter; unchecking the first stage's change of the last chapter also drops the second stage's change that read it; the rest
