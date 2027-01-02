@@ -165,6 +165,44 @@ public sealed partial class ReadingChecks
         CloseFollowingBook( studio );
     }
 
+    // #732. The same chapter path on the original must not hide an invalid revision or replace its last valid preview.
+    [ AvaloniaFact( DisplayName = "An unclosed paragraph survives a book change and Undo restores the last valid revision" ) ]
+    public void RecoverInvalidParagraphAfterSwitchingBooks()
+    {
+        var studio = OpenLongBooks();
+        const string path = "book.xhtml";
+        var original = studio.Session.Project.Before!;
+        var untouched = Snapshot( original );
+        Execute( studio, "workspace-compare", SyncCommands.Manual );
+        SelectBookTab( studio, BookSide.Revision );
+        Execute( studio, "view-split" );
+        var code = studio.Views[ BookSide.Revision ].Editors[ path ];
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        code.Document.Insert( code.Text.IndexOf( "Paragraph 30 ", StringComparison.Ordinal ), "Измена " );
+        Settle( studio );
+        var valid = buffer.Draft;
+        const string closingTag = "</p>";
+        var offset = valid.IndexOf( closingTag, valid.IndexOf( "Измена", StringComparison.Ordinal ), StringComparison.Ordinal );
+        code.Document.Remove( offset, closingTag.Length );
+        Settle( studio );
+        var broken = valid.Remove( offset, closingTag.Length );
+        Assert.Equal( broken, buffer.Draft );
+        Assert.Equal( valid, buffer.ValidPreview );
+        Assert.True( buffer.Diagnostic is { Line: > 1, Message.Length: > 0 } );
+        SelectBookTab( studio, BookSide.Original );
+        var refusal = studio.SearchCommandsFor( "export" ).Single( match => match.Id == "export" ).DisabledReason;
+        Assert.Contains( path, refusal, StringComparison.Ordinal );
+        SelectBookTab( studio, BookSide.Revision );
+        Assert.Equal( broken, studio.Views[ BookSide.Revision ].Editors[ path ].Text );
+        Assert.Equal( valid, buffer.ValidPreview );
+        Execute( studio, "undo" );
+        Settle( studio );
+        Assert.Equal( valid, buffer.Draft );
+        Assert.Null( buffer.Diagnostic );
+        Assert.Null( buffer.Error );
+        Assert.True( Preserved( original, untouched ) );
+    }
+
     private static void SelectBookTab( StudioWindow studio, BookSide side )
     {
         studio.BookTabs.SelectedItem = studio.BookTabs.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, side ) );

@@ -91,5 +91,9 @@ public sealed partial class StudioWindow
 
     private readonly SourceDiagnosticsPanel _sourceDiagnostics;
 
-    private void UpdateSourceDiagnostics() => _sourceDiagnostics.Refresh( Session.Buffers, CurrentFindings );
+    private void UpdateSourceDiagnostics()
+    {
+        _sourceDiagnostics.Refresh( Session.Buffers, CurrentFindings );
+        Explorer.RefreshDiagnostics( _navigation.Tree );
+    }
 }

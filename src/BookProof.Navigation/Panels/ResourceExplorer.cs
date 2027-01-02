@@ -42,16 +42,25 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         } );
     }
 
-    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth, string? path ) => new( ( value, _ ) =>
+    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth, string? path, string? error = null ) => new( ( value, _ ) =>
     {
-        Control label = path is null ? ChromeText( value ?? "" ) : new StackPanel
+        Control label = ChromeText( ( path is null ? value : value?.Split( '\n', 2 )[ 0 ] ) ?? "" );
+        if ( path is not null || error is not null )
         {
-            Children =
+            var lines = new StackPanel
             {
-                ChromeText( value?.Split( '\n', 2 )[ 0 ] ?? "" ),
-                WrappedText( path )
+                Children = { label }
+            };
+            if ( path is not null )
+            {
+                lines.Children.Add( WrappedText( path ) );
             }
-        };
+            if ( error is not null )
+            {
+                lines.Children.Add( WrappedText( error ) );
+            }
+            label = lines;
+        }
         label.Bind( Layoutable.MaxWidthProperty, tree.GetObservable( Visual.BoundsProperty, bounds => Math.Max( 24, bounds.Width - 32 - depth * 18 ) ) );
         return label;
     } );
@@ -60,7 +69,29 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
     private sealed record ShownFile( BookResource Resource, bool ReadOnly, string? Source, int Revision );
 
     private readonly Dictionary<string, TreeViewItem> _branches = new( StringComparer.Ordinal );
-    private readonly Dictionary<( BookSide Side, string Path ), ( ShownFile Shown, TreeViewItem Node )> _files = [];
+    private readonly Dictionary<( BookSide Side, string Path ), ( ShownFile Shown, TreeViewItem Node, string? SeparatePath )> _files = [];
+
+    /// <summary>Keep the last valid outline while the draft changes. Updating the diagnostic requires no XHTML parse.</summary>
+    public void RefreshDiagnostics( TreeView tree )
+    {
+        foreach ( var buffer in Session.Buffers )
+        {
+            if ( _files.TryGetValue( ( buffer.Side, buffer.Path ), out var file ) )
+            {
+                ShowDiagnostic( tree, file.Node, file.SeparatePath, buffer.Error );
+            }
+        }
+    }
+
+    private static void ShowDiagnostic( TreeView tree, TreeViewItem file, string? path, string? error )
+    {
+        if ( ( AutomationProperties.GetHelpText( file ) ?? "" ) == ( error ?? "" ) )
+            return;
+        file.HeaderTemplate = TreeChromeHeader( tree, 3, path, error );
+        AutomationProperties.SetHelpText( file, error ?? "" );
+        var name = AutomationProperties.GetName( file );
+        ToolTip.SetTip( file, error is null ? name : $"{name}\n{error}" );
+    }
 
     /// <summary>How many nodes were created since the start (#62: the tree of a large book is not built again when nothing in it changed).</summary>
     public int CreatedNodes { get; private set; }
@@ -195,12 +226,15 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
     private TreeViewItem FileNode( TreeView tree, BookSide side, Book book, BookResource resource )
     {
         // Outline headings come from the valid draft preview, or the committed source, and are bound to the draft revision they describe.
-        var buffer = resource.IsContent ? Session.FindBuffer( side, resource.Path ) : null;
+        var buffer = resource.IsText ? Session.FindBuffer( side, resource.Path ) : null;
         ShownFile shown = new( resource, !Session.CanEditSource( side, resource.Path ),
             resource.IsContent ? buffer?.ValidPreview ?? book.GetDocumentSource( resource.Path ) : null, buffer?.Revision ?? 0 );
         var known = _files.TryGetValue( ( side, resource.Path ), out var previous );
         if ( known && previous.Shown == shown )
+        {
+            ShowDiagnostic( tree, previous.Node, previous.SeparatePath, buffer?.Error );
             return previous.Node;
+        }
         var location = new DocumentLocation( side, resource.Path );
         var role = shown.ReadOnly ? ControlsText.ReadOnly : NavigationText.EditableRevision;
         string? heading = null;
@@ -208,14 +242,16 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         var separatePath = !string.IsNullOrWhiteSpace( heading ) && heading != resource.Path;
         var label = separatePath ? $"{heading}\n{resource.Path}" : resource.Path;
         var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? NavigationText.AuxiliaryPrefix : "" ) + label;
-        var file = Node( tree, title, resource.IsText ? location : new ExplorerResource( side, resource.Path ), 3, known && previous.Node.IsExpanded, separatePath ? resource.Path : null );
+        var path = separatePath ? resource.Path : null;
+        var file = Node( tree, title, resource.IsText ? location : new ExplorerResource( side, resource.Path ), 3, known && previous.Node.IsExpanded, path );
         Describe( file, ControlsText.Format( NavigationText.ExplorerResourceDescription, side, label, role, resource.MediaType, resource.ByteLength ) );
+        ShowDiagnostic( tree, file, path, buffer?.Error );
         if ( outline is not null )
         {
             AddHeadings( tree, file, location, outline, shown.Revision, role );
         }
 
-        _files[ ( side, resource.Path ) ] = ( shown, file );
+        _files[ ( side, resource.Path ) ] = ( shown, file, path );
         return file;
     }
 

@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
@@ -81,6 +82,26 @@ public sealed partial class NavigationSuite
         var caption = Assert.IsType<string>( FileNode( tree, Second ).Header );
         Assert.EndsWith( "Drugo poglavlje\n" + Second, caption, StringComparison.Ordinal );
         Assert.Same( first, FileNode( tree, Chapter ) );
+
+        // #732. Missing end tags must flag the exact file without replacing its valid title or outline.
+        var valid = buffer.Draft;
+        var file = FileNode( tree, Second );
+        buffer.Update( valid.Replace( "</h1>", "", StringComparison.Ordinal ) );
+        explorer.RefreshDiagnostics( tree );
+        var error = Assert.IsType<string>( buffer.Error );
+        Assert.Same( file, FileNode( tree, Second ) );
+        Assert.Equal( caption, file.Header );
+        Assert.Equal( error, AutomationProperties.GetHelpText( file ) );
+        Assert.Contains( error, Assert.IsType<string>( ToolTip.GetTip( file ) ), StringComparison.Ordinal );
+        var header = Assert.IsType<StackPanel>( file.HeaderTemplate!.Build( caption ) );
+        Assert.Equal( error, Assert.IsType<TextBlock>( header.Children.Last() ).Text );
+        Assert.True( string.IsNullOrEmpty( AutomationProperties.GetHelpText( first ) ) );
+        buffer.Update( valid );
+        explorer.RefreshDiagnostics( tree );
+        Assert.True( string.IsNullOrEmpty( AutomationProperties.GetHelpText( file ) ) );
+        Assert.DoesNotContain( error, Assert.IsType<string>( ToolTip.GetTip( file ) ), StringComparison.Ordinal );
+        var restored = Assert.IsType<StackPanel>( file.HeaderTemplate!.Build( caption ) );
+        Assert.Equal( Second, Assert.IsType<TextBlock>( restored.Children.Last() ).Text );
     }
 
     [ AvaloniaFact( DisplayName = "The resource tree follows another book, the original beside it and the folders that the reader closed" ) ]
