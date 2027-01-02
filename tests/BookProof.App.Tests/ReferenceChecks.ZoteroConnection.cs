@@ -1,7 +1,5 @@
 using Avalonia.Automation;
 
-
-
 namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ReferenceChecks

@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Xunit.Sdk;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -137,7 +138,7 @@ public sealed partial class ShellChecks
         DialogView Select( string from, string to )
         {
             DragText( from, to );
-            return MiniToolbar( studio ) ?? throw new Xunit.Sdk.XunitException( $"No toolbar for the text from \"{from}\" to \"{to}\"" );
+            return MiniToolbar( studio ) ?? throw new XunitException( $"No toolbar for the text from \"{from}\" to \"{to}\"" );
         }
 
         void Press( string command )

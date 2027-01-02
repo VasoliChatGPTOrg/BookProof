@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -23,7 +24,7 @@ internal static class GuiProbe
             WorkingDirectory = directory,
             UseShellExecute = false,
             RedirectStandardError = true,
-            StandardOutputEncoding = System.Text.Encoding.UTF8,
+            StandardOutputEncoding = Encoding.UTF8,
             RedirectStandardOutput = true
         };
         if ( crash && !OperatingSystem.IsWindows() )

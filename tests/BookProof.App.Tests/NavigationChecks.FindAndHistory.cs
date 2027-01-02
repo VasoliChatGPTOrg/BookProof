@@ -5,6 +5,7 @@ using Avalonia.Input.Platform;
 using Avalonia.Media;
 using AvaloniaEdit.CodeCompletion;
 using AvaloniaEdit.Document;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -595,7 +596,7 @@ public sealed partial class NavigationChecks
         studio.CloseTestSession();
         return;
 
-        AvaloniaEdit.TextEditor Code() => studio.Views[ BookSide.Revision ].Editors[ first.Path ];
+        TextEditor Code() => studio.Views[ BookSide.Revision ].Editors[ first.Path ];
 
         void ClickVisibleCommand( string id )
         {

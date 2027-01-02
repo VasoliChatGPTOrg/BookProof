@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using Vipl.BookProof.App.Tests;
 using Xunit.Runner.InProc.SystemConsole;
 
@@ -39,7 +40,7 @@ static async Task<int> ReadChaptersAsync( string path )
     var project = await ReviewProject.LoadAsync( path );
     if ( project.After is not { } book )
         return 1;
-    Console.OutputEncoding = System.Text.Encoding.UTF8;
+    Console.OutputEncoding = Encoding.UTF8;
     foreach ( var document in book.Documents )
     {
         Console.WriteLine( book.GetDocumentSource( document.Path ) );

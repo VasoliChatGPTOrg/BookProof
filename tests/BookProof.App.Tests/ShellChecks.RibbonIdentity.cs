@@ -1,6 +1,8 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Avalonia.Media;
 using Vipl.BookProof.Formatting.Localization;
+using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -10,7 +12,7 @@ public sealed partial class ShellChecks
     private const double CompactRibbon = 900;
 
     /// <summary>A command as one place of the ribbon presents it.</summary>
-    private sealed record RibbonPlacement( WorkspaceKind Workspace, StudioRibbonTab Tab, string Command, string Name, Avalonia.Media.Geometry? Icon, Control Control )
+    private sealed record RibbonPlacement( WorkspaceKind Workspace, StudioRibbonTab Tab, string Command, string Name, Geometry? Icon, Control Control )
     {
         public override string ToString() => $"{Workspace}/{Tab} {Command} \"{Name}\"";
     }
@@ -119,7 +121,7 @@ public sealed partial class ShellChecks
                 tab,
                 command.Key,
                 AutomationProperties.GetName( control ) ?? "",
-                control.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().FirstOrDefault()?.Data,
+                control.GetVisualDescendants().OfType<Path>().FirstOrDefault()?.Data,
                 control ) ) );
     }
 
