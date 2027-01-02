@@ -27,6 +27,9 @@
   <data name="PublicationCheckTitle" xml:space="preserve">
     <value>Title</value>
   </data>
+  <data name="PublicationFindingBesideWarnings" xml:space="preserve">
+    <value>{0}; warnings: {1}</value>
+  </data>
   <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
     <value>invalid drafts: {0}; fix or discard them</value>
   </data>

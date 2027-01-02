@@ -1,4 +1,6 @@
+using Vipl.BookProof.Publishing.Localization;
 using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.UI.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Publishing.Tests;
@@ -107,6 +109,25 @@ public sealed class PublishingSuite : BookFixtureSuite
         Assert.True( invalid is { CanExport: false, Blocking: 1 } && invalid[ PublicationCheckKind.Drafts ] is { Level: PublicationCheckLevel.Blocking, Finding: PublicationFinding.InvalidDrafts, Count: 1 }, "An invalid draft does not block the readiness" );
         return;
         PublicationReadiness Read( ValidationState state, ValidationProfile? used = null ) => PublicationReadiness.Read( book, state, used ?? profile );
+    }
+
+    // #759: "Show errors separately from warnings." A publisher sees both counts and starts with what blocks the export.
+    [ Theory( DisplayName = "Validation errors and warnings are counted apart and the blocking check comes first" ) ]
+    [ InlineData( true, PublicationCheckKind.Validation ) ]
+    [ InlineData( false, PublicationCheckKind.Creator ) ]
+    public async Task CountsErrorsAndWarningsApart( bool blocks, PublicationCheckKind first )
+    {
+        var book = await PublicationBook( "<dc:title>Proof</dc:title><dc:language>en</dc:language><dc:identifier id='id'>proof</dc:identifier>", cover: false, navigation: true );
+        ValidationCheck mixed = new( version: 1, findings: [ Finding( InspectionRow.ErrorSeverity ), Finding( InspectionRow.WarningSeverity ), Finding( InspectionRow.WarningSeverity ) ] );
+        var readiness = PublicationReadiness.Read( book, State( mixed ), new()
+        {
+            BlockExportOnErrors = blocks
+        } );
+        var check = readiness[ PublicationCheckKind.Validation ];
+        Assert.Equal( ( 1, 2 ), ( check.Count, check.Warnings ) );
+        Assert.EndsWith( ControlsText.Format( PublishingText.PublicationFindingBesideWarnings,
+            ControlsText.Format( blocks ? PublishingText.PublicationFindingValidationBlocks : PublishingText.PublicationFindingValidationErrors, 1 ), 2 ), PublicationReadinessText.Row( check ), StringComparison.Ordinal );
+        Assert.Equal( first, readiness.Checks[ readiness.FirstUnsettled ].Kind );
     }
 
     private static InspectionRow Finding( string severity ) => new( InspectionRow.IssueCategory, "rule", "value", "a.xhtml", severity );

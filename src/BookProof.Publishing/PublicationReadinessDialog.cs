@@ -5,7 +5,10 @@ namespace Vipl.BookProof.Publishing;
 /// <summary>The words of the publication dashboard (#465).</summary>
 public static class PublicationReadinessText
 {
-    public static string Row( PublicationCheck check ) => ControlsText.Format( PublishingText.PublicationReadinessRow, Level( check.Level ), Label( check.Kind ), Detail( check ) );
+    public static string Row( PublicationCheck check ) => ControlsText.Format( PublishingText.PublicationReadinessRow,
+        Level( check.Level ),
+        Label( check.Kind ),
+        check.Warnings == 0 ? Detail( check ) : ControlsText.Format( PublishingText.PublicationFindingBesideWarnings, Detail( check ), check.Warnings ) );
 
     public static string Summary( PublicationReadiness readiness ) => readiness switch
     {
@@ -81,7 +84,7 @@ public sealed class PublicationReadinessDialog : DialogView
         var export = Forms.ActionButton( "PublicationReadinessExport", ControlsText.ExportEPUB, () => Close( exportCommand ) );
         export.IsEnabled = readiness.CanExport && exportCommand is not null;
         checks.SelectionChanged += ( _, _ ) => settle.IsEnabled = Chosen() is not null;
-        checks.SelectedIndex = Math.Max( 0, readiness.Checks.ToList().FindIndex( check => check.Level != PublicationCheckLevel.Ready ) );
+        checks.SelectedIndex = Math.Max( 0, readiness.FirstUnsettled );
         settle.IsEnabled = Chosen() is not null;
         Content = ChoiceForm(
             [

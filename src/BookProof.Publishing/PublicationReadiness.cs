@@ -33,8 +33,11 @@ public enum PublicationFinding
     ValidationAwaitsDrafts
 }
 
-/// <summary>One check with the value it found, such as the title, or the count it is about, such as the drafts or errors.</summary>
-public sealed record PublicationCheck( PublicationCheckKind Kind, PublicationCheckLevel Level, PublicationFinding Finding, string? Value = null, int Count = 0 );
+/// <summary>
+/// One check with the value it found, such as the title, or the count it is about, such as the drafts or errors. Warnings
+/// that stand beside errors have a count of their own.
+/// </summary>
+public sealed record PublicationCheck( PublicationCheckKind Kind, PublicationCheckLevel Level, PublicationFinding Finding, string? Value = null, int Count = 0, int Warnings = 0 );
 
 /// <summary>
 /// The publication dashboard of a revision (#465): its required metadata, cover and contents, its drafts and the state
@@ -51,6 +54,15 @@ public sealed record PublicationReadiness( ImmutableArray<PublicationCheck> Chec
     public int Blocking => Checks.Count( check => check.Level == PublicationCheckLevel.Blocking );
 
     public int Attention => Checks.Count( check => check.Level == PublicationCheckLevel.Attention );
+
+    /// <summary>The check to settle first: one that blocks the export before one that only deserves a look. Minus one when all are ready.</summary>
+    public int FirstUnsettled => Checks
+        .Select( ( check, index ) => ( check.Level, Index: index ) )
+        .Where( check => check.Level != PublicationCheckLevel.Ready )
+        .OrderByDescending( check => check.Level )
+        .Select( check => check.Index )
+        .DefaultIfEmpty( - 1 )
+        .First();
 
     public PublicationCheck this[ PublicationCheckKind kind ] => Checks.Single( check => check.Kind == kind );
 
@@ -102,17 +114,18 @@ public sealed record PublicationReadiness( ImmutableArray<PublicationCheck> Chec
         if ( check.Failure is not null )
             return Result( PublicationCheckLevel.Blocking, PublicationFinding.ValidationFailed );
         if ( check.BlocksExport( profile ) )
-            return Result( PublicationCheckLevel.Blocking, PublicationFinding.ValidationBlocksExport, check.Counts.Errors );
+            return Result( PublicationCheckLevel.Blocking, PublicationFinding.ValidationBlocksExport, check.Counts.Errors, check.Counts.Warnings );
         if ( check.Version == ValidationCheck.UnvalidatedVersion )
             return Result( PublicationCheckLevel.Attention, PublicationFinding.ValidationNotRun );
         if ( validation.IsStale )
             return Result( PublicationCheckLevel.Attention, PublicationFinding.ValidationStale );
         if ( check.Counts.Errors > 0 )
-            return Result( PublicationCheckLevel.Attention, PublicationFinding.ValidationErrors, check.Counts.Errors );
+            return Result( PublicationCheckLevel.Attention, PublicationFinding.ValidationErrors, check.Counts.Errors, check.Counts.Warnings );
         return check.Counts.Warnings > 0
             ? Result( PublicationCheckLevel.Attention, PublicationFinding.ValidationWarnings, check.Counts.Warnings )
             : Result( PublicationCheckLevel.Ready, PublicationFinding.ValidationCurrent );
 
-        PublicationCheck Result( PublicationCheckLevel level, PublicationFinding finding, int count = 0 ) => new( PublicationCheckKind.Validation, level, finding, check.Failure, count );
+        PublicationCheck Result( PublicationCheckLevel level, PublicationFinding finding, int count = 0, int warnings = 0 ) =>
+            new( PublicationCheckKind.Validation, level, finding, check.Failure, count, warnings );
     }
 }

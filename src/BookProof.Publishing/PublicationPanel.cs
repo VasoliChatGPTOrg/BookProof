@@ -98,7 +98,7 @@ public sealed class PublicationPanel( INameScope names,
         _publicationChecks.ItemsSource = rows;
         _publicationChecks.SelectedIndex = selected is { } kind
             ? Array.FindIndex( rows, row => row.Value.Kind == kind )
-            : Array.FindIndex( rows, row => row.Value.Level != PublicationCheckLevel.Ready );
+            : readiness.FirstUnsettled;
         _publicationSettle!.IsEnabled = ChosenPublicationCommand() is not null;
         _publicationExport!.IsEnabled = readiness.CanExport && targets.Epub is { } export && canExecute( export );
     }

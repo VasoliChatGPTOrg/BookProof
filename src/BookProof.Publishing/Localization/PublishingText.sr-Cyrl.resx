@@ -28,6 +28,9 @@
   <data name="PublicationCheckTitle" xml:space="preserve">
     <value>Наслов</value>
   </data>
+  <data name="PublicationFindingBesideWarnings" xml:space="preserve">
+    <value>{0}; упозорења: {1}</value>
+  </data>
   <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
     <value>неисправни нацрти: {0}; исправите их или одбаците</value>
   </data>
