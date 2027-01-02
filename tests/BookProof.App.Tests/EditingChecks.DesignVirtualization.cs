@@ -1,9 +1,10 @@
-
+using Vipl.BookProof.EditorSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class EditingChecks
 {
+    // #12 ("lazy loading/virtualization for large books while retaining selections and accurate locations as visible blocks are recycled").
     [ AvaloniaFact( DisplayName = "Large Design books recycle paragraphs and retain selections in both flows and resource scopes" ) ]
     public void LargeDesignBooksRecycleParagraphs()
     {
@@ -58,9 +59,12 @@ public sealed partial class EditingChecks
                     var buffer = studio.Session.Open( BookSide.Revision, path );
                     var draft = buffer.Draft;
                     var selection = studio.State.ViewFor( BookSide.Revision, path ).Selection;
-                    studio.ZoomSlider.Focus();
-                    pane.DesignScroll!.Offset = new( 0, pane.DesignScroll.Extent.Height );
-                    WaitForUi( () => host.Child is null );
+                    LeaveParagraph( studio, pane, host );
+                    // The commands ask for the selection again after the typing pause. The question whether Copy can run made the controls of the
+                    // recycled paragraph again, and they stayed outside the viewport. On a busy machine that happened before this wait looked.
+                    Settle( studio );
+                    Assert.Equal( ( null, DocumentSurfacesText.OpenTheParagraphToCutText ), ( studio.CommandUnavailable( "copy" ), studio.CommandUnavailable( "cut" ) ) );
+                    Assert.True( host.Child is null, "A question about the commands made the controls of a recycled paragraph" );
                     paragraph.Editor.Text += " Retired control edit";
                     Assert.True( buffer.Draft == draft, "A retired paragraph changed the shared draft" );
 
@@ -74,5 +78,39 @@ public sealed partial class EditingChecks
             }
         }
         Assert.True( Preserved( book, baseline ), "Virtualization changed committed book resources" );
+    }
+
+    // #12 ("retaining selections … as visible blocks are recycled"). The proofing panel shows the selected text. It read the text from the controls of the
+    // paragraph, so a paragraph that left the viewport got its controls back for every refresh of the status.
+    [ AvaloniaFact( DisplayName = "The proofing panel keeps the selected text when its paragraph leaves the viewport" ) ]
+    public void RecycledParagraphKeepsItsSelectedText()
+    {
+        var paragraphs = string.Concat( Enumerable.Range( 0, 240 ).Select( index => $"<p id='virtual-{index}'>Virtual paragraph {index} of a long chapter.</p>" ) );
+        var studio = OpenRevisionSource( $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long</title></head><body>{paragraphs}</body></html>" );
+        Execute( studio, "panel-issues", "view-design" );
+        Settle( studio );
+        var pane = studio.Views[ BookSide.Revision ];
+        var paragraph = DesignParagraphWithId( studio, "virtual-0" );
+        var host = ( DeferredDesignParagraph ) paragraph.Parent!;
+        paragraph.OpenEditor( 8, 17 );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Assert.True( Shown(), "The panel does not show the selected text" );
+
+        LeaveParagraph( studio, pane, host );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Assert.True( Shown(), "The panel lost the selected text" );
+        Assert.Null( host.Child );
+        studio.CloseTestSession();
+        return;
+
+        bool Shown() => studio.GetVisualDescendants().OfType<TextBlock>().Any( text => text is { IsEffectivelyVisible: true, Text: "paragraph" } );
+    }
+
+    /// <summary>Moves the focus away and scrolls to the end, so that the viewport recycles the paragraph.</summary>
+    private static void LeaveParagraph( StudioWindow studio, BookPaneViews pane, DeferredDesignParagraph host )
+    {
+        studio.ZoomSlider.Focus();
+        pane.DesignScroll!.Offset = new( 0, pane.DesignScroll.Extent.Height );
+        WaitForUi( () => host.Child is null );
     }
 }
