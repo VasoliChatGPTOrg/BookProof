@@ -297,6 +297,22 @@ async function picture(name) {
   }
 }
 
+// #726 and #742. Capture the actual Windows package, including the flyout outside the main visual tree.
+// The GUI tests inspect the controls. Here Escape must leave the application in front without reactivating it.
+async function captureMenus(id) {
+  await ready();
+  for (const [shortcut, name] of [['%w', '1-workspaces'], ['%f', '1-book-menu']]) {
+    await system.key(shortcut);
+    try {
+      await picture(name);
+    } finally {
+      await system.key(system.escape);
+    }
+    const window = await settled(id, candidate => candidate.active);
+    check(window?.active, 'Escape leaves the main window in front after ' + name, window);
+  }
+}
+
 async function mainWindow() {
   const {id} = await until('main window', async () => (await windows()).find(window => window.title.includes('BookProof')), 90);
   known.add(id);
@@ -320,6 +336,7 @@ async function main() {
   await checkPlace(id, 'The main window stands whole on the screen');
   if (main.owned !== undefined) check(main.inTaskbar && !main.owned, 'The main window is a window of its own in the taskbar', main);
 
+  if (system === windowsDesktop) await captureMenus(id);
   await search('Float contents panel');
   const panel = await added('floating panel');
   await picture('2-panel');
