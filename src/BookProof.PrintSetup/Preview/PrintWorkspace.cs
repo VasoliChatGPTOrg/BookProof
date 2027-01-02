@@ -49,6 +49,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     private readonly LatestOperation _priority = new();
     private PrintPosition? _requested;
     private PrintPosition? _editorPosition;
+    private Book? _editorBook;
     private Func<Task>? _refreshRange;
     private ImmutableArray<string> _previewDocuments = [];
     // What a preview command reported while a print was still being laid out; the print it waits for replaces it.
@@ -114,7 +115,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             {
                 _priority.Cancel();
             }
-            else if ( changedChapter && _refreshRange is { } refresh )
+            else if ( changedChapter && panel.View.Surface == PrintPreviewSurface.Pages && _refreshRange is { } refresh )
             {
                 _ = refresh();
             }
@@ -151,8 +152,10 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
         var before = PrintPreview.View.Compare ? PrintBeforeAsked() : null;
         var editor = EditorPosition( session );
         var pendingChapter = _priority.IsRunning && _requested?.Path == editor?.Path;
-        var moved = editor != _editorPosition || source.Book != _printPreviewSource.Book;
+        // The place in the preview outlives a visit to another workspace (#757), unless the editor went elsewhere there.
+        var moved = editor != _editorPosition || source.Book != _editorBook;
         _editorPosition = editor;
+        _editorBook = source.Book;
         if ( moved )
         {
             _requested = editor;
@@ -242,7 +245,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             var ( compared, note ) = before is { } asked ? await PrintBeforeAsync( session, asked, artifacts, work.Token ) : ( null, compare ? PrintSetupText.PrintCompareNoBasis : null );
             if ( !work.IsCurrent || host.Closed || source != PrintSourceStamp() )
                 return;
-            PrintPreview.Show( artifacts, profile, compared, note, position: compare ? null : _requested );
+            PrintPreview.Show( artifacts, profile, compared, note, position: _requested );
             ReplaceAwaitedStatus( false );
         } );
     }

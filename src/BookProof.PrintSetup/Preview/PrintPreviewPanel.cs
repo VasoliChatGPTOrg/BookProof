@@ -234,7 +234,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         BeforeNote = before is null ? beforeNote : null;
         Stale = PartialPreview = partialPreview;
         Plan = PrintPreviewPlan.Create( artifacts.PageCount, artifacts.Sheets );
-        View = View.Surface == PrintPreviewSurface.Pages && artifacts.PageFor( position ) is { } page ? Plan.Go( View, page ) : Plan.Normalize( View );
+        View = artifacts.PageFor( position ) is { } page ? Plan.GoToPage( View, page ) : Plan.Normalize( View );
         ShowView( true );
     }
 
@@ -305,7 +305,7 @@ public sealed class PrintPreviewPanel : Border, IDisposable
         var moved = changed.Page != View.Page;
         var listed = changed.Changes != View.Changes;
         View = changed;
-        if ( moved && View.Surface == PrintPreviewSurface.Pages )
+        if ( moved )
         {
             PageRequested?.Invoke( Artifacts?.PositionAt( View.Page ) );
         }

@@ -22,7 +22,7 @@ using Xunit;
 
 namespace Vipl.BookProof.PrintSetup.Tests;
 
-public sealed class PrintSetupTests
+public sealed partial class PrintSetupTests
 {
     private readonly PrintSetupModule _module = new();
 
@@ -312,8 +312,7 @@ public sealed class PrintSetupTests
         await fullStarted.Task.WaitAsync( TimeSpan.FromSeconds( 10 ), TestContext.Current.CancellationToken );
         Assert.Same( old, workspace.PrintPreview.Artifacts );
 
-        host.Settings.Change( PrintProfiles.Edit( host.Settings.Profile, "gutter", PrintSettingValue.Of( 13m ) ), "Gutter" );
-        host.Session.Workspace.PrintProfile = PrintProfileFile.Serialize( host.Settings.Profile );
+        StateGutter( host, 13m );
         host.Session.Workspace.ActivePath = "b.xhtml";
         host.RenderAsyncOverride = ( snapshot, token ) =>
         {
@@ -424,14 +423,20 @@ public sealed class PrintSetupTests
         // Changes the profile, runs a preview command while the complete print of the new profile is awaited, and returns that print.
         async Task<TaskCompletionSource<PrintArtifacts>> ChangedAsync( decimal gutter )
         {
-            host.Settings.Change( PrintProfiles.Edit( host.Settings.Profile, "gutter", PrintSettingValue.Of( gutter ) ), "Gutter" );
-            host.Session.Workspace.PrintProfile = PrintProfileFile.Serialize( host.Settings.Profile );
+            StateGutter( host, gutter );
             workspace.QueuePrintPreview();
             ( await AskedAsync() ).SetException( new InvalidDataException() );
             var render = await AskedAsync();
             workspace.RunPrintPreviewCommand( PrintPreviewCommand.Guides );
             return render;
         }
+    }
+
+    /// <summary>Changes the profile of the project, which the next print is laid out with.</summary>
+    private static void StateGutter( PreviewHost host, decimal gutter )
+    {
+        host.Settings.Change( PrintProfiles.Edit( host.Settings.Profile, "gutter", PrintSettingValue.Of( gutter ) ), "Gutter" );
+        host.Session.Workspace.PrintProfile = PrintProfileFile.Serialize( host.Settings.Profile );
     }
 
     private async Task<PreviewHost> LongBookHostAsync()

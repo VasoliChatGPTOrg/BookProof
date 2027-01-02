@@ -20,6 +20,13 @@ public sealed partial class PrintChecks
         return superseded;
     }
 
+    /// <summary>Ends a session of the preview, which has left the book, its drafts and the history as they were.</summary>
+    private static void ClosePreviewed( StudioWindow studio, Dictionary<string, byte[]> revision )
+    {
+        Assert.True( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && !studio.Session.CanUndo, "The print preview changed the book, a draft or the history" );
+        studio.CloseTestSession();
+    }
+
     private static bool PrintCommandChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<ToggleButton>().All( toggle => toggle.IsChecked == true )
         && studio.Commands[ id ].OfType<ToggleButton>().Any();
 
@@ -210,8 +217,7 @@ public sealed partial class PrintChecks
         Execute( studio, "workspace-print" );
         Pump( studio.WhenIdleAsync() );
         Assert.True( TopLevel.GetTopLevel( preview ) == studio && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1, "Returning to Print did not show the print of the current profile" );
-        Assert.True( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && !studio.Session.CanUndo, "The print preview changed the book, a draft or the history" );
-        studio.CloseTestSession();
+        ClosePreviewed( studio, revision );
         return;
 
         // A fitted page lies whole inside the viewport, and its guides are separate boxes: bleed, text area and trim.

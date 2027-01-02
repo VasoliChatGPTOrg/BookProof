@@ -24,7 +24,7 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     /// <summary>Source blocks in reading order on each page, independent of page numbers and margins.</summary>
     public ImmutableArray<ImmutableArray<PrintPosition>> PageSources { get; init; } = [];
 
-    /// <summary>Keep the continuation when a paragraph spans several pages.</summary>
+    /// <summary>The block a page begins with, and which of the pages it stands on that page is.</summary>
     public PrintPosition? PositionAt( int page )
     {
         if ( page < 0 || page >= PageSources.Length || PageSources[ page ].FirstOrDefault() is not { } source )
@@ -34,19 +34,30 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
         {
             start --;
         }
+
+        var end = page;
+        while ( end + 1 < PageSources.Length && PageSources[ end + 1 ].Contains( source ) )
+        {
+            end ++;
+        }
+
         return source with
         {
-            Continuation = page - start
+            Continuation = page - start,
+            Span = end - start + 1
         };
     }
 
+    /// <summary>
+    /// The page a position stands on in this print. A block that takes more or fewer pages than where the position was taken is entered
+    /// as far into it as there, since its pages hold other parts of its text now (#757).
+    /// </summary>
     public int? PageFor( PrintPosition? position )
     {
         if ( position is null )
             return null;
         int? fallback = null;
-        int? matched = null;
-        var remaining = position.Continuation;
+        List<int> matched = [];
         for ( var page = 0; page < PageSources.Length; page ++ )
         {
             foreach ( var source in PageSources[ page ].Where( source => source.Path == position.Path ) )
@@ -60,14 +71,15 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
                 fallback ??= page;
                 if ( position.Fragment is not null && source.Fragment != position.Fragment )
                     continue;
-                matched = page;
-                if ( remaining -- == 0 )
-                    return page;
+                matched.Add( page );
                 break;
             }
         }
 
-        return matched ?? fallback;
+        if ( matched.Count == 0 )
+            return fallback;
+        var continuation = position.Span > 0 ? position.Continuation * matched.Count / position.Span : position.Continuation;
+        return matched[ Math.Min( continuation, matched.Count - 1 ) ];
     }
 
     public const double MicrometersPerPoint = 25_400.0 / 72;
@@ -133,7 +145,11 @@ public sealed record PrintComparisonPrint( PrintArtifacts Artifacts, PrintProfil
 /// <summary>A source document and optional element ID or structural path in that document.</summary>
 public sealed record PrintPosition( string Path, string? Fragment )
 {
+    /// <summary>Which of the pages the block stands on is meant, from 0.</summary>
     public int Continuation { get; init; }
+
+    /// <summary>The count of pages the block stood on where the position was taken; 0 where it was not taken from a print.</summary>
+    public int Span { get; init; }
 
     public bool LastPage { get; init; }
 }
