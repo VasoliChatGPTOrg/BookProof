@@ -551,6 +551,72 @@ public sealed partial class NavigationChecks
         Assert.True( Preserved( book, saved ) );
     }
 
+    // #735. A newer edit in another chapter must not take the next Undo or Redo away from the active file.
+    [ AvaloniaFact( DisplayName = "Keyboard Undo and toolbar Redo change only the active chapter in both halves of Split" ) ]
+    public void ActiveChapterHistoryAfterEditingAnotherFile()
+    {
+        const string phrase = "OCR error";
+        const string insertion = "Izmena ";
+        var ( studio, book ) = OpenEditedNavigationBooks();
+        var saved = Snapshot( book );
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "current-html", "view-split" );
+        SelectRibbonPage( studio, StudioRibbonTab.Format );
+        var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var baseline = first.Draft;
+        var start = baseline.IndexOf( phrase, StringComparison.Ordinal );
+        new SourceSelection( start, start + phrase.Length ).Restore( Code(), true );
+        ClickVisibleCommand( "bold" );
+        var formatted = first.Draft;
+        Assert.NotEqual( baseline, formatted );
+
+        var other = OpenInCode( studio, BookSide.Revision, "second.xhtml" );
+        var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+        var position = second.Draft.IndexOf( "Paragraph 0:", StringComparison.Ordinal );
+        var expected = second.Draft.Insert( position, insertion );
+        new SourceSelection( position, position ).Restore( other, true );
+        studio.KeyTextInput( insertion );
+        Settle( studio );
+        Assert.Equal( expected, second.Draft );
+
+        studio.ActivateBookSource( BookSide.Revision, first.Path );
+        Execute( studio, "view-split" );
+        CheckChapters( true );
+        Code().TextArea.Focus();
+        KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
+        PumpCommand( studio );
+        CheckChapters( false );
+        ClickVisibleCommand( "redo" );
+        CheckChapters( true );
+        Assert.True( Preserved( book, saved ) );
+        studio.CloseTestSession();
+        return;
+
+        AvaloniaEdit.TextEditor Code() => studio.Views[ BookSide.Revision ].Editors[ first.Path ];
+
+        void ClickVisibleCommand( string id )
+        {
+            var button = CommandControls<Button>( studio, id ).First( candidate => candidate.IsEffectivelyVisible && TopLevel.GetTopLevel( candidate ) == studio );
+            Assert.True( button.IsEffectivelyEnabled );
+            var center = new Point( button.Bounds.Width / 2, button.Bounds.Height / 2 );
+            ClickAt( studio, button.TranslatePoint( center, studio )!.Value );
+            PumpCommand( studio );
+        }
+
+        void CheckChapters( bool bold )
+        {
+            Assert.Equal( bold ? formatted : baseline, first.Draft );
+            Assert.Equal( first.Draft, Code().Text );
+            var run = DesignTextRuns( studio ).Single( item => item.Text?.Contains( phrase, StringComparison.Ordinal ) == true );
+            Assert.Equal( bold, run.FontWeight == FontWeight.Bold );
+            Assert.Equal( bold, first.Modified );
+            Assert.True( second.Modified );
+            Assert.Equal( expected, second.Draft );
+            var drafts = Find<Button>( studio, "StudioStatusDrafts" );
+            Assert.Equal( UiText.Format( ShellText.StatusDraftCount, bold ? 2 : 1 ), ( ( TextBlock ) drafts.Content! ).Text );
+        }
+    }
+
     [ AvaloniaFact( DisplayName = "Shared draft history spans Code Design Split view rebuilds keyboard Undo Redo and commit boundaries" ) ]
     public void DraftHistorySpansViewRebuilds()
     {
