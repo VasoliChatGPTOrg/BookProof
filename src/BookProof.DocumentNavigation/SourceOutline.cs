@@ -22,10 +22,10 @@ public static partial class SourceOutline
     private const int OutlineExcerptLength = 80;
 
     /// <summary>Parse source references rather than searching for heading text or duplicate identifiers.</summary>
-    public static IReadOnlyList<SourceLandmark> Read( string source ) => Read( source, out _ );
+    public static IReadOnlyList<SourceLandmark> Read( string source ) => ReadWithTitle( source ).Landmarks;
 
     /// <summary>The file label and its outline describe the same valid source, including uncommitted edits.</summary>
-    public static IReadOnlyList<SourceLandmark> Read( string source, out string? title )
+    public static ( IReadOnlyList<SourceLandmark> Landmarks, string? Title ) ReadWithTitle( string source )
     {
         using var dom = SourceDom.Parse( source );
         string? heading = null;
@@ -59,8 +59,8 @@ public static partial class SourceOutline
                 };
             } )
             .ToList();
-        title = heading ?? ( dom.QuerySelector( HtmlTags.Title ) is { } element
+        var title = heading ?? ( dom.QuerySelector( HtmlTags.Title ) is { } element
             ? LandmarkWhitespace().Replace( element.TextContent, " " ).Trim() : null );
-        return landmarks;
+        return ( landmarks, title );
     }
 }

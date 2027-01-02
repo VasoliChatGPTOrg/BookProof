@@ -31,4 +31,16 @@ public sealed partial class DocumentNavigationSuite
         Assert.True( pages[ 1 ].Label == "EPUB page 42 · #numbered" && source[ pages[ 0 ].Offset .. ].StartsWith( "<span role=", StringComparison.Ordinal ) );
         Assert.StartsWith( "h1", outline.Single( m => m.Kind == SourceLandmarkKind.Heading ).Label, StringComparison.Ordinal );
     }
+
+    // #728 and #675. Files derives its caption from the same draft as the navigation offsets.
+    [ Theory( DisplayName = "Files uses the first nonempty heading, then the document title, and otherwise leaves the path visible" ) ]
+    [ InlineData( "<title>Old</title><h1> </h1><h2>New <em>chapter</em></h2><h2>Later</h2>", "New chapter" ) ]
+    [ InlineData( "<title> A   title </title><p>Body</p>", "A title" ) ]
+    [ InlineData( "<p id='start'>Body</p>", null ) ]
+    public void FileTitleAndLandmarks( string source, string? expected )
+    {
+        var ( landmarks, title ) = SourceOutline.ReadWithTitle( source );
+        Assert.Equal( expected, title );
+        Assert.Equal( SourceOutline.Read( source ), landmarks );
+    }
 }

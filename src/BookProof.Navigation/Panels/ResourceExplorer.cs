@@ -237,8 +237,7 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
         }
         var location = new DocumentLocation( side, resource.Path );
         var role = shown.ReadOnly ? ControlsText.ReadOnly : NavigationText.EditableRevision;
-        string? heading = null;
-        var outline = shown.Source is { } source ? SourceOutline.Read( source, out heading ) : null;
+        var ( outline, heading ) = shown.Source is { } source ? SourceOutline.ReadWithTitle( source ) : default;
         var separatePath = !string.IsNullOrWhiteSpace( heading ) && heading != resource.Path;
         var label = separatePath ? $"{heading}\n{resource.Path}" : resource.Path;
         var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? NavigationText.AuxiliaryPrefix : "" ) + label;
