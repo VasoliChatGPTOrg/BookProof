@@ -299,6 +299,22 @@ public sealed partial class StudioWindow
 
     internal Task OpenPdfFromPathAsync( string path ) => OpenPathAsync( new( RecentFileKind.Pdf, path ), true );
 
+    // Samples have no writable source path and use the same replacement checks as a picked document.
+    private Task OpenSampleAsync( string name ) => ReplaceInputAsync( request =>
+    {
+        if ( name == "source.pdf" )
+        {
+            return ProjectReader.OpenPdfAsync( async token =>
+            {
+                await using var stream = new MemoryStream( BundledAssets.Sample( name ), writable: false );
+                return await _files.Scans.ReadAsync( stream, token );
+            }, name, null, request );
+        }
+
+        var side = name == "revision.epub" ? BookSide.Revision : BookSide.Original;
+        return ProjectReader.OpenBookAsync( side, token => Book.LoadBytesAsync( name, BundledAssets.Sample( name ), ct: token ), null, request );
+    } );
+
     private Task OpenRecentAsync( RecentWorkspaceFile entry ) => OpenPathAsync( entry, true, offerRelocation: true );
 
     private Task OpenPathAsync( RecentWorkspaceFile entry, bool confirmReplacement, bool offerRelocation = false ) => ReplaceInputAsync( async request =>

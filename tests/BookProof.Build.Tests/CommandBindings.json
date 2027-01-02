@@ -761,7 +761,8 @@
   ],
   "src/BookProof.Shell/Panels/QuickAccessMenu.cs": [
     "Register -> router.Register(Command)",
-    "Register -> router.RegisterPrefix(\"recent:\")"
+    "Register -> router.RegisterPrefix(\"recent:\")",
+    "Register -> router.RegisterPrefix(\"sample:\")"
   ],
   "src/BookProof.Shell/Projects/ProjectFileCommands.cs": [
     "Register -> router.Register(Export)",

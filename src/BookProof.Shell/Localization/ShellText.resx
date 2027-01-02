@@ -1098,4 +1098,10 @@
   <data name="LocateMissingFile" xml:space="preserve">
     <value>Locate missing file {0}</value>
   </data>
+  <data name="BookHelp" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="BookSamples" xml:space="preserve">
+    <value>Sample files</value>
+  </data>
 </root>

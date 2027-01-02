@@ -1099,4 +1099,10 @@
   <data name="LocateMissingFile" xml:space="preserve">
     <value>Пронађи фајл који недостаје {0}</value>
   </data>
+  <data name="BookHelp" xml:space="preserve">
+    <value>Помоћ</value>
+  </data>
+  <data name="BookSamples" xml:space="preserve">
+    <value>Примери фајлова</value>
+  </data>
 </root>

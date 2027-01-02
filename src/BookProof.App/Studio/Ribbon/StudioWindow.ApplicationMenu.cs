@@ -18,6 +18,10 @@ public sealed partial class StudioWindow
 
         public bool Enabled( string id ) => window.CommandUnavailable( id ) is null;
 
+        public IReadOnlyList<string> Samples { get; } = [ "revision.epub", "original.html", "source.pdf" ];
+
+        public Task OpenSampleAsync( string name ) => window.OpenSampleAsync( name );
+
         public void Start( string id ) => window.StartCommand( id );
     }
 

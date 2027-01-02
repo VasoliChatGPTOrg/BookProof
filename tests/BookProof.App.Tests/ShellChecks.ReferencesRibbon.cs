@@ -345,6 +345,20 @@ public sealed partial class ShellChecks
         void Click( Control action ) => action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
     }
 
+    // #742. The bundled EPUB must work from an empty session without adding a fictitious file to recent history.
+    [ AvaloniaFact( DisplayName = "Book menu samples open in memory and reject unknown resource names" ) ]
+    public void OpensBundledSampleFromEmptySession()
+    {
+        var studio = Track( new StudioWindow( ScriptedRuntime() ) );
+        studio.Show();
+        var history = studio.RecentFiles.Read();
+        Execute( studio, "sample:missing.epub" );
+        Assert.Null( studio.Session.Project.After );
+        Execute( studio, "sample:revision.epub" );
+        Assert.Equal( "revision.epub", studio.Session.Project.After?.Name );
+        Assert.Equal( history, studio.RecentFiles.Read() );
+    }
+
     [ AvaloniaFact( DisplayName = "The application menu groups its commands in captioned sections beside the recent projects and files" ) ]
     public void ApplicationMenuSections()
     {
@@ -354,10 +368,10 @@ public sealed partial class ShellChecks
         var save = studio.Commands[ "save" ].OfType<Button>().Single( button => button.Classes.Contains( "studio-application-command" ) );
         var commands = ( StackPanel ) save.Parent!;
         var captions = commands.Children.OfType<TextBlock>().Select( caption => caption.Text ).ToArray();
-        string[] sections = [ ShellText.Project, ShellText.MenuSaveAndExport, ShellText.MenuSources, ShellText.MenuApplication, ShellText.Workspace ];
+        string[] sections = [ ShellText.Project, ShellText.MenuSaveAndExport, ShellText.MenuSources, ShellText.MenuApplication, ShellText.Workspace, ShellText.BookHelp ];
         Assert.True( captions.SequenceEqual( sections.Select( section => section.ToUpper( CultureInfo.CurrentUICulture ) ) ), "Menu sections: " + string.Join( ", ", captions ) );
         var offered = commands.Children.OfType<Button>().Select( row => ( string ) row.Tag! ).ToArray();
-        string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare" ];
+        string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare", "command-search" ];
         Assert.True( expected.SequenceEqual( offered ), "Menu commands: " + string.Join( ", ", offered ) );
         Assert.True( commands.Children.OfType<Button>().All( row => row.GetVisualDescendants().OfType<TextBlock>().Any( label => !string.IsNullOrEmpty( label.Text ) ) ),
             "A menu row has no label" );
@@ -374,6 +388,8 @@ public sealed partial class ShellChecks
         var epub = Path.Combine( folder, "A revision file with an equally long and descriptive name for the same round.epub" );
         studio.RecentFiles.Remember( RecentFileKind.Project, project );
         studio.RecentFiles.Remember( RecentFileKind.Revision, epub );
+        var trigger = Find<Button>( studio, "StudioApplicationMenu" );
+        Assert.True( trigger.Focus() );
         Execute( studio, "application-menu" );
         Dispatcher.UIThread.RunJobs();
         studio.UpdateLayout();
@@ -392,6 +408,10 @@ public sealed partial class ShellChecks
         search.Text = "";
         Dispatcher.UIThread.RunJobs();
         Assert.Contains( recent.Children.OfType<Button>(), row => AutomationProperties.GetName( row ) == Path.GetFullPath( project ) );
+        Assert.True( search.Focus() );
+        KeyStroke( TopLevel.GetTopLevel( search )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+        Dispatcher.UIThread.RunJobs();
+        Assert.Same( trigger, studio.FocusManager.GetFocusedElement() );
     }
 
     [ AvaloniaFact( DisplayName = "View display options are check boxes that show and change the real document display state" ) ]

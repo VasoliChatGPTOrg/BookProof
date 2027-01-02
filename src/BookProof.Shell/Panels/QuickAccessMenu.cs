@@ -18,6 +18,10 @@ public interface IQuickAccessHost
 
     bool Enabled( string id );
 
+    IReadOnlyList<string> Samples { get; }
+
+    Task OpenSampleAsync( string name );
+
     void Start( string id );
 }
 
@@ -64,8 +68,15 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             Classes = { StudioClasses.ApplicationRecent }
         };
         var showRecent = PrepareRecentList( recent );
+        var help = host.Command( "command-search", ShellText.SearchCommands, "search", false );
+        help.Classes.Add( StudioClasses.ApplicationCommand );
+        help.Click += ( _, _ ) => _applicationMenu.Hide();
+        actions.Children.Add( PropertySection( ShellText.BookHelp ) );
+        actions.Children.Add( help );
+        IInputElement? previousFocus = null;
         _applicationMenu.Opening += ( _, _ ) =>
         {
+            previousFocus = TopLevel.GetTopLevel( trigger )?.FocusManager?.GetFocusedElement();
             foreach ( var action in actions.Children.OfType<Button>() )
             {
                 if ( action.Tag is string id )
@@ -89,6 +100,19 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
                 At( recent, 0, 2 )
             }
         };
+        columns.AddHandler( InputElement.KeyDownEvent, ( _, e ) =>
+        {
+            if ( e.Key != Key.Escape )
+                return;
+            e.Handled = true;
+            var target = previousFocus;
+            _applicationMenu.Hide();
+            if ( target?.Focus() != true )
+            {
+                trigger.Focus();
+            }
+        }, RoutingStrategies.Tunnel );
+        _applicationMenu.Closed += ( _, _ ) => previousFocus = null;
         _applicationMenu.Content = new ScrollViewer
         {
             Content = columns
@@ -122,9 +146,10 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             }
             var query = search.Text?.Trim() ?? "";
             var filtered = query.Length > 0;
-            var matches = entries.Where( item => !filtered || item.Path.Contains( query, StringComparison.OrdinalIgnoreCase ) );
+            var matches = entries.Where( item => item.Path.Contains( query, StringComparison.OrdinalIgnoreCase ) );
             AddRecentSection( recent, ShellText.RecentProjects, matches.Where( item => item.Kind == RecentFileKind.Project ), !filtered, Reload );
             AddRecentSection( recent, ShellText.RecentFiles, matches.Where( item => item.Kind != RecentFileKind.Project ), !filtered, Reload );
+            AddSamples( recent, query );
         }
 
         void Reload()
@@ -132,6 +157,31 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             entries = recentFiles.Read();
             Refresh();
         }
+    }
+
+    private void AddSamples( Panel recent, string query )
+    {
+        var samples = new StackPanel();
+        foreach ( var name in host.Samples.Where( name => name.Contains( query, StringComparison.OrdinalIgnoreCase ) ) )
+        {
+            var button = new Button
+            {
+                Content = Row( Glyph( "book" ), ChromeText( name, StudioClasses.Strong ) ),
+                Classes = { StudioClasses.Command, StudioClasses.ApplicationRecentItem }
+            };
+            Describe( button, name );
+            button.Click += ( _, _ ) =>
+            {
+                _applicationMenu.Hide();
+                host.Start( SampleCommand( name ) );
+            };
+            samples.Children.Add( button );
+        }
+
+        if ( samples.Children.Count == 0 )
+            return;
+        recent.Children.Add( Text( ShellText.BookSamples, StudioClasses.ApplicationRecentTitle ) );
+        recent.Children.Add( samples );
     }
 
     private void OnKeyDown( object? sender, KeyEventArgs e )
@@ -249,6 +299,9 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
     public void Register( CommandRouter router, Func<RecentWorkspaceFile, Task> open )
     {
         router.Register( Command, () => _applicationMenu.ShowAt( _trigger! ) );
+        router.RegisterPrefix( "sample:", id => host.Samples.FirstOrDefault( sample => SampleCommand( sample ) == id ) is { } name
+            ? host.OpenSampleAsync( name )
+            : Task.CompletedTask );
         router.RegisterPrefix( "recent:",
             async id =>
         {
@@ -258,6 +311,8 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
             await open( entry );
         } );
     }
+
+    private static string SampleCommand( string name ) => $"sample:{name}";
 
     private static string RecentCommand( RecentWorkspaceFile entry ) => $"recent:{entry.Kind}:{entry.Path}";
 }
