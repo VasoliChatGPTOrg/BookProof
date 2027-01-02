@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 bên
 CompareWorkspaceText.Sources	Nguồn
 CompareWorkspaceText.BatchReview	Duyệt hàng loạt
 CompareWorkspaceText.RibbonChooseFile	Chọn tệp…
-CompareWorkspaceText.RibbonSourceProperties	Thuộc tính nguồn
 CompareWorkspaceText.RibbonRemoveSource	Gỡ bỏ nguồn
 CompareWorkspaceText.RibbonOriginalOcr	OCR gốc
 CompareWorkspaceText.RibbonCurrentEpub	EPUB hiện tại
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Mốc trang
 EditWorkspaceText.RibbonFormat	Định dạng
 EditWorkspaceText.RibbonOutput	Đầu ra
 EditWorkspaceText.RibbonPasteAsPlainText	Dán văn bản thuần
-EditWorkspaceText.RibbonPasteSpecial	Dán đặc biệt…
 EditWorkspaceText.RibbonFormatPainter	Chổi định dạng
 EditWorkspaceText.RibbonDecreaseIndent	Giảm thụt lề
 EditWorkspaceText.RibbonIncreaseIndent	Tăng thụt lề
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Chèn bảng…
 EditWorkspaceText.RibbonFromClipboard	Từ bảng tạm
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Ký hiệu
-EditWorkspaceText.RibbonInsertMarker	Chèn dấu mốc
 EditWorkspaceText.RibbonAutoIncrement	Tự động tăng
 EditWorkspaceText.RibbonUsePdfPage	Dùng trang PDF…
 EditWorkspaceText.RibbonLinks	Liên kết
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Thay thế hình ảnh hoặc ph
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Mở một EPUB hiệu đính để chỉnh sửa siêu dữ liệu gói.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Áp dụng hoặc bỏ bản nháp của tài liệu gói trước khi chỉnh sửa siêu dữ liệu.
 EpubStructureText.EditBookMetadata	Chỉnh sửa siêu dữ liệu sách
+EpubStructureText.RibbonBookLanguage	Ngôn ngữ sách
+EpubStructureText.RibbonIdentifiers	Mã định danh
 EpubStructureText.AddADocumentAfterTheSelection	Thêm tài liệu sau tài liệu đã chọn
 EpubStructureText.RenameTheSelectedFile	Đổi tên tệp đã chọn
 EpubStructureText.RemoveTheSelectedFile	Gỡ bỏ tệp đã chọn
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Tùy chỉnh
 FormattingText.RibbonCustomizeBookColors	Tùy chỉnh màu sách
 FormattingText.RibbonExportBookDesign	Xuất thiết kế sách
 FormattingText.RibbonRenameBookDesign	Đổi tên thiết kế sách
+FormattingText.RibbonDuplicateStyle	Nhân đôi kiểu
+FormattingText.RibbonRenameStyle	Đổi tên kiểu
+FormattingText.RibbonDuplicateBookDesign	Nhân đôi thiết kế sách
 FormattingText.RibbonRestoreOriginalBookDesign	Khôi phục thiết kế sách ban đầu
 FormattingText.RibbonPageBreak	Ngắt trang
 MarkupErrors.UnsupportedListCounter	Bộ đếm của danh sách này vượt quá khoảng số nguyên được hỗ trợ. Hãy xem lại cách đánh số trong Mã.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Ấn phẩm
 PublishingText.RibbonPublishing	Xuất bản
 PublishingText.RibbonPreflight	Kiểm tra trước in
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	In / PDF
 PublishingText.RibbonExportGroup	Xuất
 ReadingText.AnnotationColor	Màu
 ReadingText.AnnotationColorBlue	Xanh dương
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Chương
 ReadingText.RibbonCleanScreen	Màn hình gọn
 ReadingText.RibbonDraw	Vẽ
 ReadingText.RibbonFlow	Dàn văn bản
-ReadingText.RibbonHighlightText	Tô sáng
+ReadingText.RibbonHighlightText	Thêm tô sáng
+ReadingText.JustifyReadingText	Căn đều văn bản đọc
 ReadingText.RibbonMargins	Lề
 ReadingText.RibbonNavigation	Điều hướng
 ReadingText.RibbonReading	Đọc
 ReadingText.RibbonReviewMarks	Dấu duyệt
 ReadingText.RibbonSourcePages	Trang nguồn
 ReadingText.RibbonTextMarks	Đánh dấu văn bản
-ReadingText.RibbonUnderlineText	Gạch chân
+ReadingText.RibbonUnderlineText	Thêm gạch chân
 ReadingText.AnnotationMarginNarrower	Thu hẹp lề ghi chú
 ReadingText.AnnotationMarginWider	Mở rộng lề ghi chú
 ReadingText.OpenATextResourceToAddABookmark	Mở một tài nguyên văn bản để thêm dấu trang.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Cỡ
 RibbonText.Structure	Cấu trúc
 RibbonText.Table	Bảng
 RibbonText.ValidationProfileCommand	Cấu hình
-RibbonText.RibbonTocEntry	Mục trong mục lục
 RibbonText.RibbonReferences	Tài liệu tham khảo
 RibbonText.RibbonHyperlink	Siêu liên kết
 RibbonText.RibbonEditCss	Sửa CSS
 RibbonText.RibbonWholeBook	Toàn bộ sách
 RibbonText.RibbonSourceScope	Phạm vi nguồn
 RibbonText.RibbonApplySelected	Áp dụng mục đã chọn
-RibbonText.RibbonApplyAll	Áp dụng tất cả
 RibbonText.RibbonEditToc	Sửa mục lục
 RibbonText.RibbonSpineOrder	Thứ tự đọc
-RibbonText.RibbonBookLanguage	Ngôn ngữ sách
-RibbonText.RibbonCover	Bìa
-RibbonText.RibbonIdentifiers	Mã định danh
 RibbonText.RibbonPackage	Gói
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Thêm từ
 RibbonText.RibbonIgnore	Bỏ qua
 RibbonText.RibbonReplacementLists	Danh sách thay thế…
 RibbonText.RibbonAutocorrect	Tự sửa
-RibbonText.RibbonFixOcrErrors	Sửa lỗi OCR
-RibbonText.RibbonNormalizeTypography	Chuẩn hóa trình bày chữ
 RibbonText.RibbonCleanup	Dọn dẹp
 RibbonText.RibbonOptions	Tùy chọn…
 RibbonText.RibbonTextCleanup	Dọn văn bản

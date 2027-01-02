@@ -12,7 +12,7 @@ public static class ViewRibbon
     {
         var tools = new RibbonTools( text );
         return Compose( text, tools,
-            () => tools.Group( "Document", 0, tools.Pair( ( "focus-find", "FindInEPUB", "search" ), ( "reading-fit-width", "FitWidth", "fit-width" ) ) ),
+            () => tools.Group( "Document", 0, new RibbonColumn( tools.Small( "reading-fit-width", "FitWidth", "fit-width" ) ) ),
             Display, Panels );
 
         RibbonGroupContent Display() => tools.Group( "RibbonDisplay", 2,
@@ -54,7 +54,7 @@ public static class ViewRibbon
         RibbonGroupContent Document() => tools.Group( "Document",
             0,
             // The second row shows the active pane's view and page presentation as icons; each pane header has its own modes.
-            new RibbonColumn( new RibbonRow( tools.Small( "focus-find", "FindInEPUB", "search" ), tools.Small( "mode-compare", "RibbonStartComparison", "compare" ) ),
+            new RibbonColumn( tools.Small( "mode-compare", "RibbonStartComparison", "compare" ),
                 new RibbonRow( tools.Icon( "view-design", "RibbonReading", "book" ),
                     tools.Icon( "view-split", "Split", "split" ),
                     tools.Icon( "view-code", "Html", "code" ),
@@ -89,7 +89,7 @@ public static class ViewRibbon
                     "panels",
                     [ .. panels.Select( panel => ( MenuLabel( panel ), panel.Id ) ),
                         ( text( "RibbonResources" ), "focus-book" ),
-                        ( text( "DockFloatPinOrHideWorkspaceTools" ), "tool-docking" ),
+                        ( text( "RibbonAllPanels" ), "tool-docking" ),
                         ( text( "AutomaticPanelLayout" ), "auto-panels" ),
                         ( text( "ResizeSourceColumns" ), "focus-source-divider" ),
                         ( text( "BalanceSourceColumns" ), "balance-source-columns" ) ] ),

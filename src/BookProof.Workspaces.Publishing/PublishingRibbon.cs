@@ -21,18 +21,18 @@ internal static class PublishingRibbon
         RibbonGroupContent Publication() => new( text( "RibbonPublication" ),
             0,
             Large( "metadata", text( "Metadata" ), "metadata" ),
-            Column( ( "book-cover", text( "RibbonBookCover" ), "image" ), ( "manage-languages", text( "RibbonManageLanguages" ), "languages" ) ),
+            Column( ( "book-cover", text( "RibbonBookCover" ), "image" ), ( "manage-languages", text( "RibbonManageLanguages" ), "settings" ) ),
             Column( ( "panel-publication", text( "PublicationPanel" ), "panels" ) ) );
 
         RibbonGroupContent Preflight() => new( text( "RibbonPreflight" ),
             1,
             Large( "validation-epubcheck", text( "EpubCheck" ), "reviewed" ),
-            Column( ( "optimize-styles", text( "OptimizeStyles" ), "stylesheet" ), ( "accessibility-audit", text( "RibbonAccessibilityAudit" ), "eye" ) ) );
+            Column( ( "optimize-styles", text( "OptimizeStyles" ), "sparkle" ), ( "accessibility-audit", text( "RibbonAccessibilityAudit" ), "eye" ) ) );
 
         RibbonGroupContent Export() => new( text( "RibbonExportGroup" ),
             0,
             Large( "export", text( "ExportEPUB" ), "export-epub", primary: true ),
-            Column( ( "workspace-print", text( "RibbonPrintAndPdf" ), "print" ), ( "publication-readiness", text( "PublicationReadinessCommandTitle" ), "validation" ) ) );
+            Column( ( "publication-readiness", text( "PublicationReadinessCommandTitle" ), "validation" ) ) );
     }
 
     private static RibbonButton Large( string id, string label, string icon, bool primary = false ) =>

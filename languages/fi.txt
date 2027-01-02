@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3-suuntainen
 CompareWorkspaceText.Sources	Lähteet
 CompareWorkspaceText.BatchReview	Joukkotarkastus
 CompareWorkspaceText.RibbonChooseFile	Valitse tiedosto…
-CompareWorkspaceText.RibbonSourceProperties	Lähteen ominaisuudet
 CompareWorkspaceText.RibbonRemoveSource	Poista lähde
 CompareWorkspaceText.RibbonOriginalOcr	Alkuperäinen OCR
 CompareWorkspaceText.RibbonCurrentEpub	Nykyinen EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Sivumerkki
 EditWorkspaceText.RibbonFormat	Muotoilu
 EditWorkspaceText.RibbonOutput	Tuloste
 EditWorkspaceText.RibbonPasteAsPlainText	Liitä pelkkänä tekstinä
-EditWorkspaceText.RibbonPasteSpecial	Liitä määräten…
 EditWorkspaceText.RibbonFormatPainter	Muotoilusivellin
 EditWorkspaceText.RibbonDecreaseIndent	Pienennä sisennystä
 EditWorkspaceText.RibbonIncreaseIndent	Suurenna sisennystä
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Lisää taulukko…
 EditWorkspaceText.RibbonFromClipboard	Leikepöydältä
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Symboli
-EditWorkspaceText.RibbonInsertMarker	Lisää sivumerkki
 EditWorkspaceText.RibbonAutoIncrement	Automaattinen numerointi
 EditWorkspaceText.RibbonUsePdfPage	Käytä PDF-sivua…
 EditWorkspaceText.RibbonLinks	Linkit
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Korvaa valittu kuva tai fontti
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Avaa EPUB-revisio, niin voit muokata sen paketin metatietoja.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Ota pakettiasiakirjan luonnos käyttöön tai hylkää se ennen metatietojen muokkaamista.
 EpubStructureText.EditBookMetadata	Muokkaa kirjan metatietoja
+EpubStructureText.RibbonBookLanguage	Kirjan kieli
+EpubStructureText.RibbonIdentifiers	Tunnisteet
 EpubStructureText.AddADocumentAfterTheSelection	Lisää asiakirja valitun jälkeen
 EpubStructureText.RenameTheSelectedFile	Nimeä valittu tiedosto uudelleen
 EpubStructureText.RemoveTheSelectedFile	Poista valittu tiedosto
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Mukautettu
 FormattingText.RibbonCustomizeBookColors	Mukauta kirjan värejä
 FormattingText.RibbonExportBookDesign	Vie kirjan ulkoasu
 FormattingText.RibbonRenameBookDesign	Nimeä kirjan ulkoasu uudelleen
+FormattingText.RibbonDuplicateStyle	Monista tyyli
+FormattingText.RibbonRenameStyle	Nimeä tyyli uudelleen
+FormattingText.RibbonDuplicateBookDesign	Monista kirjan ulkoasu
 FormattingText.RibbonRestoreOriginalBookDesign	Palauta kirjan alkuperäinen ulkoasu
 FormattingText.RibbonPageBreak	Sivunvaihto
 MarkupErrors.UnsupportedListCounter	Tämän luettelon laskuri ylittää tuetun kokonaislukualueen. Tarkasta sen numerointi Koodissa.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Julkaisu
 PublishingText.RibbonPublishing	Julkaiseminen
 PublishingText.RibbonPreflight	Esitarkistus
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Tulostus / PDF
 PublishingText.RibbonExportGroup	Vienti
 ReadingText.AnnotationColor	Väri
 ReadingText.AnnotationColorBlue	Sininen
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Luvut
 ReadingText.RibbonCleanScreen	Pelkistetty näyttö
 ReadingText.RibbonDraw	Piirrä
 ReadingText.RibbonFlow	Juoksutus
-ReadingText.RibbonHighlightText	Korostus
+ReadingText.RibbonHighlightText	Lisää korostus
+ReadingText.JustifyReadingText	Tasaa luettavan tekstin molemmat reunat
 ReadingText.RibbonMargins	Marginaalit
 ReadingText.RibbonNavigation	Navigointi
 ReadingText.RibbonReading	Lukeminen
 ReadingText.RibbonReviewMarks	Tarkastusmerkinnät
 ReadingText.RibbonSourcePages	Lähdesivut
 ReadingText.RibbonTextMarks	Tekstimerkinnät
-ReadingText.RibbonUnderlineText	Alleviivaus
+ReadingText.RibbonUnderlineText	Lisää alleviivaus
 ReadingText.AnnotationMarginNarrower	Kapeampi muistiinpanomarginaali
 ReadingText.AnnotationMarginWider	Leveämpi muistiinpanomarginaali
 ReadingText.OpenATextResourceToAddABookmark	Avaa tekstiresurssi, jotta voit lisätä kirjanmerkin.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Koko
 RibbonText.Structure	Rakenne
 RibbonText.Table	Taulukko
 RibbonText.ValidationProfileCommand	Profiili
-RibbonText.RibbonTocEntry	Sisällyksen kohta
 RibbonText.RibbonReferences	Lähdetiedot
 RibbonText.RibbonHyperlink	Hyperlinkki
 RibbonText.RibbonEditCss	Muokkaa CSS:ää
 RibbonText.RibbonWholeBook	Koko kirja
 RibbonText.RibbonSourceScope	Lähteen laajuus
 RibbonText.RibbonApplySelected	Käytä valittuja
-RibbonText.RibbonApplyAll	Käytä kaikkia
 RibbonText.RibbonEditToc	Muokkaa sisällystä
 RibbonText.RibbonSpineOrder	Lukemisjärjestys
-RibbonText.RibbonBookLanguage	Kirjan kieli
-RibbonText.RibbonCover	Kansi
-RibbonText.RibbonIdentifiers	Tunnisteet
 RibbonText.RibbonPackage	Paketti
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Lisää sana
 RibbonText.RibbonIgnore	Ohita
 RibbonText.RibbonReplacementLists	Korvausluettelot…
 RibbonText.RibbonAutocorrect	Automaattinen korjaus
-RibbonText.RibbonFixOcrErrors	Korjaa OCR-virheet
-RibbonText.RibbonNormalizeTypography	Normalisoi typografia
 RibbonText.RibbonCleanup	Siivous
 RibbonText.RibbonOptions	Valinnat…
 RibbonText.RibbonTextCleanup	Tekstin siivous

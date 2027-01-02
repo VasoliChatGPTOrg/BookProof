@@ -16,17 +16,16 @@ internal static class AutomationRibbon
 
         RibbonGroupContent Plan() => tools.Group( "RibbonAutomationPlan",
             0,
-            new RibbonSplitButton( "automation-add-text",
-                text( "AutomationNewStage" ),
+            tools.Split( "AutomationNewStage",
                 "plus",
-                ( text( "AutomationAddTextStage" ), "automation-add-text" ),
-                ( text( "AutomationAddCssStage" ), "automation-add-css" ),
-                ( text( "AutomationAddHtmlStage" ), "automation-add-html" ),
-                ( text( "AutomationAddMoveStage" ), "automation-add-move" ) ),
+                ( "AutomationAddTextStage", "automation-add-text" ),
+                ( "AutomationAddCssStage", "automation-add-css" ),
+                ( "AutomationAddHtmlStage", "automation-add-html" ),
+                ( "AutomationAddMoveStage", "automation-add-move" ) ),
             new RibbonColumn(
-                new RibbonRow( tools.Icon( "automation-edit", "AutomationEditStage", "edit" ),
-                    tools.Icon( "automation-move-up", "TransformRuleMoveUp", "chevron-up" ), tools.Icon( "automation-move-down", "TransformRuleMoveDown", "chevron-down" ) ),
-                new RibbonRow( tools.Icon( "automation-toggle", "AutomationToggleStage", "eye" ), tools.Icon( "automation-remove", "AutomationRemoveStage", "trash" ) ) ),
+                tools.Icons( ( "automation-edit", "AutomationEditStage", "edit" ),
+                    ( "automation-move-up", "TransformRuleMoveUp", "chevron-up" ), ( "automation-move-down", "TransformRuleMoveDown", "chevron-down" ) ),
+                tools.Icons( ( "automation-toggle", "AutomationToggleStage", "eye" ), ( "automation-remove", "AutomationRemoveStage", "trash" ) ) ),
             tools.Large( "panel-automation", "AutomationPanel", "panels" ),
             tools.Pair( ( "automation-import", "AutomationImport", "download" ), ( "automation-export", "AutomationExport", "upload" ) ) );
 

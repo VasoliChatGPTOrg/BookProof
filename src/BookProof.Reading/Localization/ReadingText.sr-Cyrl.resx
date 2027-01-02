@@ -317,7 +317,10 @@
     <value>Ток текста</value>
   </data>
   <data name="RibbonHighlightText" xml:space="preserve">
-    <value>Истакни</value>
+    <value>Додај истицање</value>
+  </data>
+  <data name="JustifyReadingText" xml:space="preserve">
+    <value>Поравнај текст за читање обострано</value>
   </data>
   <data name="RibbonMargins" xml:space="preserve">
     <value>Маргине</value>
@@ -338,7 +341,7 @@
     <value>Ознаке текста</value>
   </data>
   <data name="RibbonUnderlineText" xml:space="preserve">
-    <value>Подвуци</value>
+    <value>Додај подвлачење</value>
   </data>
   <data name="AnnotationMarginNarrower" xml:space="preserve">
     <value>Ужа маргина за белешке</value>

@@ -22,9 +22,6 @@
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Налепи као обичан текст</value>
   </data>
-  <data name="RibbonPasteSpecial" xml:space="preserve">
-    <value>Посебно лепљење…</value>
-  </data>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Пренос форматирања</value>
   </data>
@@ -105,9 +102,6 @@
   </data>
   <data name="RibbonSymbol" xml:space="preserve">
     <value>Симбол</value>
-  </data>
-  <data name="RibbonInsertMarker" xml:space="preserve">
-    <value>Уметни ознаку</value>
   </data>
   <data name="RibbonAutoIncrement" xml:space="preserve">
     <value>Аутоматско увећање</value>

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3-way
 CompareWorkspaceText.Sources	Mga source
 CompareWorkspaceText.BatchReview	Maramihang pagsusuri
 CompareWorkspaceText.RibbonChooseFile	Pumili ng file…
-CompareWorkspaceText.RibbonSourceProperties	Mga property ng source
 CompareWorkspaceText.RibbonRemoveSource	Alisin ang source
 CompareWorkspaceText.RibbonOriginalOcr	Orihinal na OCR
 CompareWorkspaceText.RibbonCurrentEpub	Kasalukuyang EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Marker ng pahina
 EditWorkspaceText.RibbonFormat	Pag-format
 EditWorkspaceText.RibbonOutput	Output
 EditWorkspaceText.RibbonPasteAsPlainText	I-paste bilang simpleng teksto
-EditWorkspaceText.RibbonPasteSpecial	Espesyal na pag-paste…
 EditWorkspaceText.RibbonFormatPainter	Format painter
 EditWorkspaceText.RibbonDecreaseIndent	Bawasan ang indent
 EditWorkspaceText.RibbonIncreaseIndent	Dagdagan ang indent
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Ipasok ang talahanayan…
 EditWorkspaceText.RibbonFromClipboard	Mula sa clipboard
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Simbolo
-EditWorkspaceText.RibbonInsertMarker	Ipasok ang marker
 EditWorkspaceText.RibbonAutoIncrement	Awtomatikong dagdag
 EditWorkspaceText.RibbonUsePdfPage	Gamitin ang pahina ng PDF…
 EditWorkspaceText.RibbonLinks	Mga link
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Palitan ang napiling larawan o f
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Magbukas ng rebisyong EPUB para i-edit ang metadata ng package nito.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Ilapat o i-discard ang draft ng package document bago i-edit ang metadata.
 EpubStructureText.EditBookMetadata	I-edit ang metadata ng aklat
+EpubStructureText.RibbonBookLanguage	Wika ng aklat
+EpubStructureText.RibbonIdentifiers	Mga identifier
 EpubStructureText.AddADocumentAfterTheSelection	Magdagdag ng dokumento pagkatapos ng napili
 EpubStructureText.RenameTheSelectedFile	Palitan ang pangalan ng napiling file
 EpubStructureText.RemoveTheSelectedFile	Alisin ang napiling file
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Custom
 FormattingText.RibbonCustomizeBookColors	I-customize ang mga kulay ng aklat
 FormattingText.RibbonExportBookDesign	I-export ang disenyo ng aklat
 FormattingText.RibbonRenameBookDesign	Palitan ang pangalan ng disenyo ng aklat
+FormattingText.RibbonDuplicateStyle	I-duplicate ang istilo
+FormattingText.RibbonRenameStyle	Palitan ang pangalan ng istilo
+FormattingText.RibbonDuplicateBookDesign	I-duplicate ang disenyo ng aklat
 FormattingText.RibbonRestoreOriginalBookDesign	I-restore ang orihinal na disenyo ng aklat
 FormattingText.RibbonPageBreak	Page break
 MarkupErrors.UnsupportedListCounter	Lampas sa sinusuportahang range ng integer ang counter ng listahang ito. Suriin ang pagnunumero nito sa Code.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publikasyon
 PublishingText.RibbonPublishing	Paglalathala
 PublishingText.RibbonPreflight	Preflight
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Print / PDF
 PublishingText.RibbonExportGroup	I-export
 ReadingText.AnnotationColor	Kulay
 ReadingText.AnnotationColorBlue	Asul
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Mga kabanata
 ReadingText.RibbonCleanScreen	Malinis na screen
 ReadingText.RibbonDraw	Gumuhit
 ReadingText.RibbonFlow	Daloy
-ReadingText.RibbonHighlightText	Highlight
+ReadingText.RibbonHighlightText	Magdagdag ng highlight
+ReadingText.JustifyReadingText	I-justify ang tekstong binabasa
 ReadingText.RibbonMargins	Mga margin
 ReadingText.RibbonNavigation	Navigation
 ReadingText.RibbonReading	Pagbasa
 ReadingText.RibbonReviewMarks	Marka ng pagsusuri
 ReadingText.RibbonSourcePages	Mga pahina ng source
 ReadingText.RibbonTextMarks	Marka sa teksto
-ReadingText.RibbonUnderlineText	Underline
+ReadingText.RibbonUnderlineText	Magdagdag ng underline
 ReadingText.AnnotationMarginNarrower	Mas makitid na margin ng tala
 ReadingText.AnnotationMarginWider	Mas malapad na margin ng tala
 ReadingText.OpenATextResourceToAddABookmark	Magbukas ng resource na teksto para magdagdag ng bookmark.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Laki
 RibbonText.Structure	Istruktura
 RibbonText.Table	Talahanayan
 RibbonText.ValidationProfileCommand	Profile
-RibbonText.RibbonTocEntry	Entry sa TOC
 RibbonText.RibbonReferences	Mga sanggunian
 RibbonText.RibbonHyperlink	Hyperlink
 RibbonText.RibbonEditCss	I-edit ang CSS
 RibbonText.RibbonWholeBook	Buong aklat
 RibbonText.RibbonSourceScope	Saklaw ng source
 RibbonText.RibbonApplySelected	Ilapat ang napili
-RibbonText.RibbonApplyAll	Ilapat lahat
 RibbonText.RibbonEditToc	I-edit ang TOC
 RibbonText.RibbonSpineOrder	Ayos ng spine
-RibbonText.RibbonBookLanguage	Wika ng aklat
-RibbonText.RibbonCover	Pabalat
-RibbonText.RibbonIdentifiers	Mga identifier
 RibbonText.RibbonPackage	Package
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Magdagdag ng salita
 RibbonText.RibbonIgnore	Huwag pansinin
 RibbonText.RibbonReplacementLists	Mga listahan ng kapalit…
 RibbonText.RibbonAutocorrect	AutoCorrect
-RibbonText.RibbonFixOcrErrors	Ayusin ang mga error ng OCR
-RibbonText.RibbonNormalizeTypography	I-normalize ang tipograpiya
 RibbonText.RibbonCleanup	Paglilinis
 RibbonText.RibbonOptions	Mga opsyon…
 RibbonText.RibbonTextCleanup	Paglilinis ng teksto

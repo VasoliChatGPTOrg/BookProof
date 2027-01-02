@@ -28,9 +28,6 @@
   <data name="RibbonChooseFile" xml:space="preserve">
     <value>Изабери датотеку…</value>
   </data>
-  <data name="RibbonSourceProperties" xml:space="preserve">
-    <value>Својства извора</value>
-  </data>
   <data name="RibbonRemoveSource" xml:space="preserve">
     <value>Уклони извор</value>
   </data>

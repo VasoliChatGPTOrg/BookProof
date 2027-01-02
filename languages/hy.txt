@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Եռակողմ
 CompareWorkspaceText.Sources	Աղբյուրներ
 CompareWorkspaceText.BatchReview	Փաթեթային վերանայում
 CompareWorkspaceText.RibbonChooseFile	Ընտրել ֆայլ…
-CompareWorkspaceText.RibbonSourceProperties	Աղբյուրի հատկություններ
 CompareWorkspaceText.RibbonRemoveSource	Հեռացնել աղբյուրը
 CompareWorkspaceText.RibbonOriginalOcr	Բնօրինակի OCR
 CompareWorkspaceText.RibbonCurrentEpub	Ընթացիկ EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Էջի նշիչ
 EditWorkspaceText.RibbonFormat	Ձևաչափում
 EditWorkspaceText.RibbonOutput	Արտածում
 EditWorkspaceText.RibbonPasteAsPlainText	Տեղադրել որպես պարզ տեքստ
-EditWorkspaceText.RibbonPasteSpecial	Հատուկ տեղադրում…
 EditWorkspaceText.RibbonFormatPainter	Ձևաչափի վրձին
 EditWorkspaceText.RibbonDecreaseIndent	Փոքրացնել նահանջը
 EditWorkspaceText.RibbonIncreaseIndent	Մեծացնել նահանջը
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Զետեղել աղյուսակ…
 EditWorkspaceText.RibbonFromClipboard	Սեղմատախտակից
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Նշան
-EditWorkspaceText.RibbonInsertMarker	Զետեղել նշիչ
 EditWorkspaceText.RibbonAutoIncrement	Ավտոմատ աճ
 EditWorkspaceText.RibbonUsePdfPage	Օգտագործել PDF-ի էջը…
 EditWorkspaceText.RibbonLinks	Հղումներ
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Փոխարինել ընտրվա�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Բացեք խմբագրության EPUB՝ դրա փաթեթի մետատվյալները խմբագրելու համար։
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Նախքան մետատվյալները խմբագրելը կիրառեք կամ դեն նետեք փաթեթի փաստաթղթի սևագիրը։
 EpubStructureText.EditBookMetadata	Խմբագրել գրքի մետատվյալները
+EpubStructureText.RibbonBookLanguage	Գրքի լեզու
+EpubStructureText.RibbonIdentifiers	Նույնացուցիչներ
 EpubStructureText.AddADocumentAfterTheSelection	Ավելացնել փաստաթուղթ ընտրվածից հետո
 EpubStructureText.RenameTheSelectedFile	Վերանվանել ընտրված ֆայլը
 EpubStructureText.RemoveTheSelectedFile	Հեռացնել ընտրված ֆայլը
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Հատուկ
 FormattingText.RibbonCustomizeBookColors	Հարմարեցնել գրքի գույները
 FormattingText.RibbonExportBookDesign	Արտահանել գրքի դիզայնը
 FormattingText.RibbonRenameBookDesign	Վերանվանել գրքի դիզայնը
+FormattingText.RibbonDuplicateStyle	Կրկնօրինակել ոճը
+FormattingText.RibbonRenameStyle	Վերանվանել ոճը
+FormattingText.RibbonDuplicateBookDesign	Կրկնօրինակել գրքի դիզայնը
 FormattingText.RibbonRestoreOriginalBookDesign	Վերականգնել գրքի սկզբնական դիզայնը
 FormattingText.RibbonPageBreak	Էջի ընդհատում
 MarkupErrors.UnsupportedListCounter	Այս ցուցակի հաշվիչը գերազանցում է ամբողջ թվերի աջակցվող տիրույթը։ Վերանայեք դրա համարակալումը «Կոդ» տեսքում։
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Հրապարակում
 PublishingText.RibbonPublishing	Հրապարակում
 PublishingText.RibbonPreflight	Նախատպական ստուգում
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Տպում / PDF
 PublishingText.RibbonExportGroup	Արտահանում
 ReadingText.AnnotationColor	Գույն
 ReadingText.AnnotationColorBlue	Կապույտ
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Գլուխներ
 ReadingText.RibbonCleanScreen	Մաքուր էկրան
 ReadingText.RibbonDraw	Նկարել
 ReadingText.RibbonFlow	Հոսք
-ReadingText.RibbonHighlightText	Գունանշում
+ReadingText.RibbonHighlightText	Ավելացնել գունանշում
+ReadingText.JustifyReadingText	Ընթերցվող տեքստը հավասարեցնել երկկողմ
 ReadingText.RibbonMargins	Լուսանցքներ
 ReadingText.RibbonNavigation	Նավարկում
 ReadingText.RibbonReading	Ընթերցում
 ReadingText.RibbonReviewMarks	Վերանայման նշագրում
 ReadingText.RibbonSourcePages	Աղբյուրի էջեր
 ReadingText.RibbonTextMarks	Տեքստի նշագրում
-ReadingText.RibbonUnderlineText	Ընդգծել
+ReadingText.RibbonUnderlineText	Ավելացնել ընդգծում
 ReadingText.AnnotationMarginNarrower	Նեղացնել նշումների լուսանցքը
 ReadingText.AnnotationMarginWider	Լայնացնել նշումների լուսանցքը
 ReadingText.OpenATextResourceToAddABookmark	Էջանիշ ավելացնելու համար բացեք տեքստային ռեսուրս։
@@ -4027,19 +4029,14 @@ RibbonText.Size	Չափ
 RibbonText.Structure	Կառուցվածք
 RibbonText.Table	Աղյուսակ
 RibbonText.ValidationProfileCommand	Պրոֆիլ
-RibbonText.RibbonTocEntry	Բովանդակության կետ
 RibbonText.RibbonReferences	Գրականություն
 RibbonText.RibbonHyperlink	Հիպերհղում
 RibbonText.RibbonEditCss	Խմբագրել CSS-ը
 RibbonText.RibbonWholeBook	Ամբողջ գիրքը
 RibbonText.RibbonSourceScope	Կոդի ընդգրկույթ
 RibbonText.RibbonApplySelected	Կիրառել ընտրվածը
-RibbonText.RibbonApplyAll	Կիրառել բոլորը
 RibbonText.RibbonEditToc	Խմբագրել բովանդակությունը
 RibbonText.RibbonSpineOrder	Ընթերցման կարգ
-RibbonText.RibbonBookLanguage	Գրքի լեզու
-RibbonText.RibbonCover	Շապիկ
-RibbonText.RibbonIdentifiers	Նույնացուցիչներ
 RibbonText.RibbonPackage	Փաթեթ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Ավելացնել բառ
 RibbonText.RibbonIgnore	Անտեսել
 RibbonText.RibbonReplacementLists	Փոխարինման ցուցակներ…
 RibbonText.RibbonAutocorrect	Ինքնաուղղում
-RibbonText.RibbonFixOcrErrors	Ուղղել OCR-ի սխալները
-RibbonText.RibbonNormalizeTypography	Նորմալացնել տիպագրությունը
 RibbonText.RibbonCleanup	Մաքրում
 RibbonText.RibbonOptions	Ընտրանքներ…
 RibbonText.RibbonTextCleanup	Տեքստի մաքրում

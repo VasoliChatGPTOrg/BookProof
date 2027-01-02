@@ -12,7 +12,6 @@ public static class ValidationRibbons
     public static WorkspaceRibbon Epub( Func<string, string> text )
     {
         const StudioRibbonTab tab = StudioRibbonTab.Epub;
-        const string metadata = "metadata";
         var tools = new RibbonTools( text );
         return new( new( tab, 60, () => text( "EPUB" ) ),
             new RibbonSection( tab, "package", 10, Package ),
@@ -32,7 +31,7 @@ public static class ValidationRibbons
 
         RibbonGroupContent Drafts() => tools.Group( "RibbonDrafts",
             0,
-            new RibbonSplitButton( "apply-drafts", text( "ApplyDrafts" ), "accept", ( text( "RibbonApplySelected" ), "apply-selected-drafts" ), ( text( "RibbonApplyAll" ), "apply-drafts" ) ),
+            new RibbonSplitButton( "apply-drafts", text( "ApplyDrafts" ), "accept", ( text( "RibbonApplySelected" ), "apply-selected-drafts" ), ( text( "ApplyDrafts" ), "apply-drafts" ) ),
             new RibbonColumn( tools.Icon( "drafts", "RibbonDrafts", "draft" ), tools.Icon( "discard-draft", "DiscardDraft", "undo" ) ) );
 
         RibbonGroupContent Structure() => tools.Group( "Structure",
@@ -48,19 +47,19 @@ public static class ValidationRibbons
                 {
                     ShowLabel = false
                 } ),
-                new RibbonRow( tools.Icon( "generate-toc", "RibbonGenerateToc", "refresh" ), tools.Icon( "page-list", "RibbonPageList", "bookmark" ) ) ) );
+                tools.Icons( ( "generate-toc", "RibbonGenerateToc", "refresh" ), ( "page-list", "RibbonPageList", "bookmark" ) ) ) );
 
         RibbonGroupContent Package() => tools.Group( "RibbonPackage",
             1,
-            new RibbonColumn( new RibbonRow( tools.Icon( metadata, "AllowedMetadata", "info" ), tools.Icon( "book-cover", "RibbonCover", "image" ), tools.Icon( "edit-manifest", "RibbonManifest", "list" ) ),
-                new RibbonRow( tools.Icon( metadata, "RibbonBookLanguage", "globe" ), tools.Icon( "focus-book", "RibbonResources", "folder" ), tools.Icon( metadata, "RibbonIdentifiers", "document" ) ) ) );
+            new RibbonColumn( tools.Icons( ( "metadata", "Metadata", "metadata" ), ( "book-cover", "RibbonBookCover", "image" ), ( "edit-manifest", "RibbonManifest", "list" ) ),
+                tools.Icons( ( "metadata-language", "RibbonBookLanguage", "globe" ), ( "focus-book", "RibbonResources", "folder" ), ( "metadata-identifier", "RibbonIdentifiers", "document" ) ) ) );
 
         RibbonGroupContent Validate() => tools.Group( "Validation",
             0,
             tools.Large( "validation", "ValidateCommittedRevision", "validation" ),
             Profiles( text ),
-            new RibbonColumn( new RibbonRow( tools.Icon( "accessibility-audit", "RibbonAccessibilityAudit", "eye" ), tools.Icon( "validation-cancel", "CancelRunningValidation", "close" ) ),
-                new RibbonRow( tools.Icon( "problem-previous", "RibbonPreviousProblem", "previous" ), tools.Icon( "problem-next", "RibbonNextProblem", "next" ) ) ) );
+            new RibbonColumn( tools.Icons( ( "accessibility-audit", "RibbonAccessibilityAudit", "eye" ), ( "validation-cancel", "CancelRunningValidation", "close" ) ),
+                tools.Icons( ( "problem-previous", "RibbonPreviousProblem", "previous" ), ( "problem-next", "RibbonNextProblem", "next" ) ) ) );
     }
 
     public static WorkspaceRibbon Validation( Func<string, string> text )
@@ -75,7 +74,10 @@ public static class ValidationRibbons
         RibbonGroupContent Checks() => tools.Group( "RibbonChecks",
             0,
             tools.Large( "validation", "ValidateCommittedRevision", "validation" ),
-            tools.Pair( ( "validation-cancel", "Cancel", "close" ), ( "validate-active-source", "RibbonValidateSource", "code" ) ),
+            new RibbonColumn( tools.Small( "validation-cancel", "Cancel", "close" ) with
+            {
+                Name = text( "CancelRunningValidation" )
+            }, tools.Small( "validate-active-source", "RibbonValidateSource", "code" ) ),
             tools.Pair( ( "accessibility-audit", "RibbonAccessibilityAudit", "eye" ), ( "validation-epubcheck", "RibbonEpubCheck", "reviewed" ) ),
             new RibbonColumn( tools.Small( "print-preflight", "PrintCommandPreflight", "print-preflight" ) ) );
 

@@ -28,9 +28,10 @@ public sealed class PublishingTests() : WorkspaceTests( new PublishingWorkspaceM
         Assert.Equal( [ ( "publication", 10 ), ( "preflight", 20 ), ( "export", 30 ) ], page.Sections.Select( section => ( section.Id, section.Order ) ) );
     }
 
-    // #600. The Studio test continues to drive the real handlers.
+    // #600. The Studio test continues to drive the real handlers. #746 keeps Home apart from the task pages: the way to the Print workspace
+    // is a command of Home, which every workspace shows, so this page no longer repeats it.
     [ Fact ]
-    public void TenStableCommandsUseCurrentLabelsAndPrimaryExport()
+    public void NineStableCommandsUseCurrentLabelsAndPrimaryExport()
     {
         using var provider = Compose();
         var prefix = "en-";
@@ -40,7 +41,7 @@ public sealed class PublishingTests() : WorkspaceTests( new PublishingWorkspaceM
         var groups = page.Sections.Select( section => section.Create() ).ToArray();
         var buttons = groups.SelectMany( group => group.Items ).SelectMany( Buttons ).ToArray();
         string[] commands = [ "metadata", "book-cover", "manage-languages", "panel-publication", "validation-epubcheck",
-            "optimize-styles", "accessibility-audit", "export", "workspace-print", "publication-readiness" ];
+            "optimize-styles", "accessibility-audit", "export", "publication-readiness" ];
         Assert.Equal( "sr-RibbonPublishing", page.Page.Title() );
         Assert.Equal( [ "sr-RibbonPublication", "sr-RibbonPreflight", "sr-RibbonExportGroup" ], groups.Select( group => group.Caption ) );
         Assert.Equal( [ 0, 1, 0 ], groups.Select( group => group.Priority ) );

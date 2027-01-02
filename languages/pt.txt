@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 vias
 CompareWorkspaceText.Sources	Origens
 CompareWorkspaceText.BatchReview	Conferência em lote
 CompareWorkspaceText.RibbonChooseFile	Escolher arquivo…
-CompareWorkspaceText.RibbonSourceProperties	Propriedades da origem
 CompareWorkspaceText.RibbonRemoveSource	Remover origem
 CompareWorkspaceText.RibbonOriginalOcr	OCR original
 CompareWorkspaceText.RibbonCurrentEpub	EPUB atual
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Marca de página
 EditWorkspaceText.RibbonFormat	Formatação
 EditWorkspaceText.RibbonOutput	Saída
 EditWorkspaceText.RibbonPasteAsPlainText	Colar como texto simples
-EditWorkspaceText.RibbonPasteSpecial	Colar especial…
 EditWorkspaceText.RibbonFormatPainter	Pincel de formatação
 EditWorkspaceText.RibbonDecreaseIndent	Diminuir recuo
 EditWorkspaceText.RibbonIncreaseIndent	Aumentar recuo
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Inserir tabela…
 EditWorkspaceText.RibbonFromClipboard	Da área de transferência
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Símbolo
-EditWorkspaceText.RibbonInsertMarker	Inserir marca
 EditWorkspaceText.RibbonAutoIncrement	Incremento automático
 EditWorkspaceText.RibbonUsePdfPage	Usar página do PDF…
 EditWorkspaceText.RibbonLinks	Links
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Substituir a imagem ou fonte sel
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Abra um EPUB da Revisão para editar os metadados do pacote.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Aplique ou descarte o rascunho do documento do pacote antes de editar os metadados.
 EpubStructureText.EditBookMetadata	Editar metadados do livro
+EpubStructureText.RibbonBookLanguage	Idioma do livro
+EpubStructureText.RibbonIdentifiers	Identificadores
 EpubStructureText.AddADocumentAfterTheSelection	Adicionar um documento depois do selecionado
 EpubStructureText.RenameTheSelectedFile	Renomear o arquivo selecionado
 EpubStructureText.RemoveTheSelectedFile	Remover o arquivo selecionado
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Personalizado
 FormattingText.RibbonCustomizeBookColors	Personalizar cores do livro
 FormattingText.RibbonExportBookDesign	Exportar design do livro
 FormattingText.RibbonRenameBookDesign	Renomear design do livro
+FormattingText.RibbonDuplicateStyle	Duplicar estilo
+FormattingText.RibbonRenameStyle	Renomear estilo
+FormattingText.RibbonDuplicateBookDesign	Duplicar design do livro
 FormattingText.RibbonRestoreOriginalBookDesign	Restaurar design original do livro
 FormattingText.RibbonPageBreak	Quebra de página
 MarkupErrors.UnsupportedListCounter	O contador desta lista excede o intervalo de inteiros compatível. Confira a numeração no modo Código.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publicação
 PublishingText.RibbonPublishing	Publicação
 PublishingText.RibbonPreflight	Comprovação
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Impressão / PDF
 PublishingText.RibbonExportGroup	Exportar
 ReadingText.AnnotationColor	Cor
 ReadingText.AnnotationColorBlue	Azul
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Capítulos
 ReadingText.RibbonCleanScreen	Tela limpa
 ReadingText.RibbonDraw	Desenhar
 ReadingText.RibbonFlow	Fluxo
-ReadingText.RibbonHighlightText	Realçar
+ReadingText.RibbonHighlightText	Adicionar realce
+ReadingText.JustifyReadingText	Justificar o texto de leitura
 ReadingText.RibbonMargins	Margens
 ReadingText.RibbonNavigation	Navegação
 ReadingText.RibbonReading	Leitura
 ReadingText.RibbonReviewMarks	Marcas de conferência
 ReadingText.RibbonSourcePages	Páginas da edição
 ReadingText.RibbonTextMarks	Marcas no texto
-ReadingText.RibbonUnderlineText	Sublinhar
+ReadingText.RibbonUnderlineText	Adicionar sublinhado
 ReadingText.AnnotationMarginNarrower	Estreitar margem de notas
 ReadingText.AnnotationMarginWider	Alargar margem de notas
 ReadingText.OpenATextResourceToAddABookmark	Abra um recurso de texto para adicionar um marcador.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Tamanho
 RibbonText.Structure	Estrutura
 RibbonText.Table	Tabela
 RibbonText.ValidationProfileCommand	Perfil
-RibbonText.RibbonTocEntry	Item do sumário
 RibbonText.RibbonReferences	Referências
 RibbonText.RibbonHyperlink	Hiperlink
 RibbonText.RibbonEditCss	Editar CSS
 RibbonText.RibbonWholeBook	Livro inteiro
 RibbonText.RibbonSourceScope	Escopo do código
 RibbonText.RibbonApplySelected	Aplicar seleção
-RibbonText.RibbonApplyAll	Aplicar tudo
 RibbonText.RibbonEditToc	Editar sumário
 RibbonText.RibbonSpineOrder	Ordem do spine
-RibbonText.RibbonBookLanguage	Idioma do livro
-RibbonText.RibbonCover	Capa
-RibbonText.RibbonIdentifiers	Identificadores
 RibbonText.RibbonPackage	Pacote
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Adicionar palavra
 RibbonText.RibbonIgnore	Ignorar
 RibbonText.RibbonReplacementLists	Listas de substituição…
 RibbonText.RibbonAutocorrect	Autocorreção
-RibbonText.RibbonFixOcrErrors	Corrigir erros de OCR
-RibbonText.RibbonNormalizeTypography	Normalizar tipografia
 RibbonText.RibbonCleanup	Limpeza
 RibbonText.RibbonOptions	Opções…
 RibbonText.RibbonTextCleanup	Limpeza de texto

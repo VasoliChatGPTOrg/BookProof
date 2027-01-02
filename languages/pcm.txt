@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3-way
 CompareWorkspaceText.Sources	Source dem
 CompareWorkspaceText.BatchReview	Review plenti together
 CompareWorkspaceText.RibbonChooseFile	Choose one file…
-CompareWorkspaceText.RibbonSourceProperties	Property of source
 CompareWorkspaceText.RibbonRemoveSource	Comot source
 CompareWorkspaceText.RibbonOriginalOcr	OCR of Original
 CompareWorkspaceText.RibbonCurrentEpub	EPUB wey dey now
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Page marker
 EditWorkspaceText.RibbonFormat	Formatting
 EditWorkspaceText.RibbonOutput	Output
 EditWorkspaceText.RibbonPasteAsPlainText	Paste only di text
-EditWorkspaceText.RibbonPasteSpecial	Special paste…
 EditWorkspaceText.RibbonFormatPainter	Copy formatting
 EditWorkspaceText.RibbonDecreaseIndent	Reduce indent
 EditWorkspaceText.RibbonIncreaseIndent	Add more indent
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Put table…
 EditWorkspaceText.RibbonFromClipboard	Take am from clipboard
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Symbol
-EditWorkspaceText.RibbonInsertMarker	Put marker
 EditWorkspaceText.RibbonAutoIncrement	Dey count imsef
 EditWorkspaceText.RibbonUsePdfPage	Use page of PDF…
 EditWorkspaceText.RibbonLinks	Link dem
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Replace di image or font wey you
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Open EPUB revision to edit im package metadata.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Apply di draft of di package document or throw am away bifor you edit metadata.
 EpubStructureText.EditBookMetadata	Edit metadata of book
+EpubStructureText.RibbonBookLanguage	Language of book
+EpubStructureText.RibbonIdentifiers	Identifier dem
 EpubStructureText.AddADocumentAfterTheSelection	Add document afta di one wey you select
 EpubStructureText.RenameTheSelectedFile	Change name of di file wey you select
 EpubStructureText.RemoveTheSelectedFile	Comot di file wey you select
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Your own
 FormattingText.RibbonCustomizeBookColors	Set your own book color
 FormattingText.RibbonExportBookDesign	Export di book design
 FormattingText.RibbonRenameBookDesign	Change name of book design
+FormattingText.RibbonDuplicateStyle	Make copy of style
+FormattingText.RibbonRenameStyle	Change name of style
+FormattingText.RibbonDuplicateBookDesign	Make copy of book design
 FormattingText.RibbonRestoreOriginalBookDesign	Bring original book design back
 FormattingText.RibbonPageBreak	Page break
 MarkupErrors.UnsupportedListCounter	Di counter of dis list big pass di number wey we support. Review im numbering for Code.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publication
 PublishingText.RibbonPublishing	Publish book
 PublishingText.RibbonPreflight	Check bifor print
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Print / PDF
 PublishingText.RibbonExportGroup	Export am
 ReadingText.AnnotationColor	Color
 ReadingText.AnnotationColorBlue	Blue
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Chapter dem
 ReadingText.RibbonCleanScreen	Clean screen
 ReadingText.RibbonDraw	Draw am
 ReadingText.RibbonFlow	How e flow
-ReadingText.RibbonHighlightText	Highlight
+ReadingText.RibbonHighlightText	Add highlight
+ReadingText.JustifyReadingText	Make reading text straight for two side
 ReadingText.RibbonMargins	Margin dem
 ReadingText.RibbonNavigation	Waka for book
 ReadingText.RibbonReading	Read book
 ReadingText.RibbonReviewMarks	Mark for review
 ReadingText.RibbonSourcePages	Source page dem
 ReadingText.RibbonTextMarks	Mark for text
-ReadingText.RibbonUnderlineText	Underline
+ReadingText.RibbonUnderlineText	Add underline
 ReadingText.AnnotationMarginNarrower	Make note margin small
 ReadingText.AnnotationMarginWider	Make note margin wide
 ReadingText.OpenATextResourceToAddABookmark	Open one text resource to add bookmark.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Size
 RibbonText.Structure	Structure
 RibbonText.Table	Table
 RibbonText.ValidationProfileCommand	Profile
-RibbonText.RibbonTocEntry	Entry for contents
 RibbonText.RibbonReferences	Reference dem
 RibbonText.RibbonHyperlink	Hyperlink
 RibbonText.RibbonEditCss	Edit CSS
 RibbonText.RibbonWholeBook	Whole book
 RibbonText.RibbonSourceScope	Source wey e cover
 RibbonText.RibbonApplySelected	Apply di one you select
-RibbonText.RibbonApplyAll	Apply all of dem
 RibbonText.RibbonEditToc	Edit contents list
 RibbonText.RibbonSpineOrder	Order of spine
-RibbonText.RibbonBookLanguage	Language of book
-RibbonText.RibbonCover	Cover
-RibbonText.RibbonIdentifiers	Identifier dem
 RibbonText.RibbonPackage	Package
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Add word
 RibbonText.RibbonIgnore	No mind am
 RibbonText.RibbonReplacementLists	Replacement list dem…
 RibbonText.RibbonAutocorrect	Correct by imsef
-RibbonText.RibbonFixOcrErrors	Fix OCR error dem
-RibbonText.RibbonNormalizeTypography	Make typography uniform
 RibbonText.RibbonCleanup	Clean am
 RibbonText.RibbonOptions	Option dem…
 RibbonText.RibbonTextCleanup	Clean text

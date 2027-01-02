@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 bronnen
 CompareWorkspaceText.Sources	Bronnen
 CompareWorkspaceText.BatchReview	Groepsbeoordeling
 CompareWorkspaceText.RibbonChooseFile	Bestand kiezen…
-CompareWorkspaceText.RibbonSourceProperties	Broneigenschappen
 CompareWorkspaceText.RibbonRemoveSource	Bron verwijderen
 CompareWorkspaceText.RibbonOriginalOcr	Originele OCR
 CompareWorkspaceText.RibbonCurrentEpub	Huidige EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Paginamarkering
 EditWorkspaceText.RibbonFormat	Opmaak
 EditWorkspaceText.RibbonOutput	Uitvoer
 EditWorkspaceText.RibbonPasteAsPlainText	Plakken zonder opmaak
-EditWorkspaceText.RibbonPasteSpecial	Plakken speciaal…
 EditWorkspaceText.RibbonFormatPainter	Opmaak kopiëren
 EditWorkspaceText.RibbonDecreaseIndent	Inspringing verkleinen
 EditWorkspaceText.RibbonIncreaseIndent	Inspringing vergroten
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Tabel invoegen…
 EditWorkspaceText.RibbonFromClipboard	Van klembord
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Symbool
-EditWorkspaceText.RibbonInsertMarker	Markeringsteken invoegen
 EditWorkspaceText.RibbonAutoIncrement	Automatisch ophogen
 EditWorkspaceText.RibbonUsePdfPage	PDF-pagina gebruiken…
 EditWorkspaceText.RibbonLinks	Koppelingen
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	De geselecteerde afbeelding of h
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Open een revisie-EPUB om de metadata van het pakket te bewerken.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Pas het concept van het pakketdocument toe of verwerp het voordat u metadata bewerkt.
 EpubStructureText.EditBookMetadata	Metadata van boek bewerken
+EpubStructureText.RibbonBookLanguage	Taal van boek
+EpubStructureText.RibbonIdentifiers	Identificaties
 EpubStructureText.AddADocumentAfterTheSelection	Een document na het geselecteerde document toevoegen
 EpubStructureText.RenameTheSelectedFile	De naam van het geselecteerde bestand wijzigen
 EpubStructureText.RemoveTheSelectedFile	Het geselecteerde bestand verwijderen
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Aangepast
 FormattingText.RibbonCustomizeBookColors	Boekkleuren aanpassen
 FormattingText.RibbonExportBookDesign	Boekontwerp exporteren
 FormattingText.RibbonRenameBookDesign	Naam van boekontwerp wijzigen
+FormattingText.RibbonDuplicateStyle	Stijl dupliceren
+FormattingText.RibbonRenameStyle	Naam van stijl wijzigen
+FormattingText.RibbonDuplicateBookDesign	Boekontwerp dupliceren
 FormattingText.RibbonRestoreOriginalBookDesign	Oorspronkelijk boekontwerp herstellen
 FormattingText.RibbonPageBreak	Pagina-einde
 MarkupErrors.UnsupportedListCounter	De teller van deze lijst overschrijdt het ondersteunde bereik van gehele getallen. Controleer de nummering in Code.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publicatie
 PublishingText.RibbonPublishing	Publiceren
 PublishingText.RibbonPreflight	Preflight
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Afdrukken / PDF
 PublishingText.RibbonExportGroup	Exporteren
 ReadingText.AnnotationColor	Kleur
 ReadingText.AnnotationColorBlue	Blauw
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Hoofdstukken
 ReadingText.RibbonCleanScreen	Rustig scherm
 ReadingText.RibbonDraw	Tekenen
 ReadingText.RibbonFlow	Tekstverloop
-ReadingText.RibbonHighlightText	Markering
+ReadingText.RibbonHighlightText	Markering toevoegen
+ReadingText.JustifyReadingText	Leestekst uitvullen
 ReadingText.RibbonMargins	Marges
 ReadingText.RibbonNavigation	Navigatie
 ReadingText.RibbonReading	Lezen
 ReadingText.RibbonReviewMarks	Beoordelingsmarkeringen
 ReadingText.RibbonSourcePages	Bronpagina’s
 ReadingText.RibbonTextMarks	Tekstmarkeringen
-ReadingText.RibbonUnderlineText	Onderstrepen
+ReadingText.RibbonUnderlineText	Onderstreping toevoegen
 ReadingText.AnnotationMarginNarrower	Smallere notitiemarge
 ReadingText.AnnotationMarginWider	Bredere notitiemarge
 ReadingText.OpenATextResourceToAddABookmark	Open een tekstbestand van het boek om een bladwijzer toe te voegen.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Grootte
 RibbonText.Structure	Structuur
 RibbonText.Table	Tabel
 RibbonText.ValidationProfileCommand	Profiel
-RibbonText.RibbonTocEntry	Inhoudsitem
 RibbonText.RibbonReferences	Referenties
 RibbonText.RibbonHyperlink	Hyperlink
 RibbonText.RibbonEditCss	CSS bewerken
 RibbonText.RibbonWholeBook	Hele boek
 RibbonText.RibbonSourceScope	Bronbereik
 RibbonText.RibbonApplySelected	Selectie toepassen
-RibbonText.RibbonApplyAll	Alles toepassen
 RibbonText.RibbonEditToc	Inhoud bewerken
 RibbonText.RibbonSpineOrder	Leesvolgorde
-RibbonText.RibbonBookLanguage	Taal van boek
-RibbonText.RibbonCover	Omslag
-RibbonText.RibbonIdentifiers	Identificaties
 RibbonText.RibbonPackage	Pakket
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Woord toevoegen
 RibbonText.RibbonIgnore	Negeren
 RibbonText.RibbonReplacementLists	Vervanglijsten…
 RibbonText.RibbonAutocorrect	AutoCorrectie
-RibbonText.RibbonFixOcrErrors	OCR-fouten herstellen
-RibbonText.RibbonNormalizeTypography	Typografie normaliseren
 RibbonText.RibbonCleanup	Opschonen
 RibbonText.RibbonOptions	Opties…
 RibbonText.RibbonTextCleanup	Tekst opschonen

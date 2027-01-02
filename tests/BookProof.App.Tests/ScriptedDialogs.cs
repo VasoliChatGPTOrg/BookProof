@@ -305,7 +305,8 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     internal Func<MetadataForm, Task<MetadataForm?>>? Metadata { get; set; }
 
-    public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current ) => Metadata?.Invoke( current ) ?? _native.MetadataAsync( owner, current );
+    public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current, MetadataValue first ) =>
+        Metadata?.Invoke( current ) ?? _native.MetadataAsync( owner, current, first );
 
     internal Func<TocDialogRequest, Task<TocForm?>>? Contents { get; set; }
 

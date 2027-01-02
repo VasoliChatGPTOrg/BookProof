@@ -112,6 +112,8 @@ public sealed partial class CatalogTests
             "_availability.Require" when group == "ReadingCommand" => KeyAt( args, args.Count - 1 ),
             "tools.Group" when group == "WorkspaceRibbon" => KeyAt( args, 0 ),
             "tools.Small" or "tools.Large" or "tools.Icon" when group == "WorkspaceRibbon" => KeyAt( args, 1 ),
+            // #746. A split button or a menu states its caption first; the choices follow as pairs of caption and command.
+            "tools.Split" or "tools.Menu" when group == "WorkspaceRibbon" => KeyAt( args, 0 ),
             "Section" when group == "WorkspaceRibbon" && args.FirstOrDefault()?.Expression is MemberAccessExpressionSyntax section
                 && section.Expression.ToString() == "PrintRibbonSection" => "PrintGroup" + section.Name.Identifier.ValueText,
             _ => null
@@ -124,7 +126,12 @@ public sealed partial class CatalogTests
         return group switch
         {
             "Severity" when args[ 0 ].Expression is LiteralExpressionSyntax => KeyAt( args, 2 ),
-            "WorkspaceRibbon" => tuple.Parent?.Parent?.Parent is InvocationExpressionSyntax call && call.Expression.ToString() == "tools.Pair" ? KeyAt( args, 1 ) : null,
+            "WorkspaceRibbon" => ( tuple.Parent?.Parent?.Parent as InvocationExpressionSyntax )?.Expression.ToString() switch
+            {
+                "tools.Pair" or "tools.Icons" => KeyAt( args, 1 ),
+                "tools.Split" or "tools.Menu" => KeyAt( args, 0 ),
+                _ => null
+            },
             // #646. The shell states the title of a single command beside its category, so the ID is a member of the class that owns the command.
             "ShellCatalog" when args[ 0 ].Expression is MemberAccessExpressionSyntax => KeyAt( args, 1 ),
             "SourceTransform" or "ProofingScan" when args is [ { Expression: LiteralExpressionSyntax { Token.Value: string } }, _, _, { Expression: MemberAccessExpressionSyntax } ]

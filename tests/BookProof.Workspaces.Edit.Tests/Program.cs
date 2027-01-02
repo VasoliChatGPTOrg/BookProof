@@ -80,14 +80,17 @@ public sealed class EditTests() : WorkspaceTests( new EditWorkspaceModule(),
     }
 
     // #471, #647 and #355 (941f04da). #709 keeps one menu entry per paste action and preserves the PDF page option.
+    // #746, "give each action one identity": the menu calls the action of its button what the button itself is called, so the separate words
+    // "Paste special" and "Insert marker" for the same commands are gone. The caption beside the icon stays the short one.
     [ Fact ]
     public void SplitButtonsKeepPrimaryActionsAndOrderedChoices()
     {
         var split = Items().OfType<RibbonSplitButton>().ToArray();
         Assert.Equal( [ "paste", "insert-table", "insert-page" ], split.Select( button => button.Id ) );
-        Assert.True( split[ 0 ] is { Label: "sr-Paste", Choices: [ ( "sr-RibbonPasteSpecial", "paste" ), ( "sr-RibbonPasteAsPlainText", "paste-plain" ) ] } );
+        Assert.All( split, button => Assert.Equal( button.Name ?? button.Label, button.Choices[ 0 ].Label ) );
+        Assert.True( split[ 0 ] is { Label: "sr-Paste", Choices: [ ( "sr-PasteWithOptions", "paste" ), ( "sr-RibbonPasteAsPlainText", "paste-plain" ) ] } );
         Assert.True( split[ 1 ].Choices is [ ( "sr-RibbonInsertTable", "insert-table" ), ( "sr-RibbonFromClipboard", "table-from-clipboard" ) ] );
-        Assert.True( split[ 2 ].Choices is [ ( "sr-RibbonInsertMarker", "insert-page" ), ( "sr-RibbonAutoIncrement", "page-auto-increment" ), ( "sr-RibbonUsePdfPage", "page-from-pdf" ) ] );
+        Assert.True( split[ 2 ].Choices is [ ( "sr-PageMarker", "insert-page" ), ( "sr-RibbonAutoIncrement", "page-auto-increment" ), ( "sr-RibbonUsePdfPage", "page-from-pdf" ) ] );
     }
 
     private WorkspaceRibbon[] Pages( Func<string, string> text )

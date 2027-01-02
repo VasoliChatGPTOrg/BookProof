@@ -215,7 +215,8 @@
         "RibbonUppercase",
         "SelectTextForInlineFormatting",
         "SoftHyphenInserted",
-        "TypographyCorrections"
+        "TypographyCorrections",
+        "UnicodeCodePoint"
       ]
     },
     "InlineFormatting": {
@@ -638,6 +639,8 @@
         "OpenAnEPUBRevisionToEditItsMetadata",
         "ReplaceTheSelectedImageOrFont",
         "RibbonBookCover",
+        "RibbonBookLanguage",
+        "RibbonIdentifiers",
         "RibbonManifest"
       ]
     },

@@ -1333,6 +1333,15 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="RibbonRenameBookDesign" xml:space="preserve">
     <value>Preimenuj dizajn knjige</value>
   </data>
+  <data name="RibbonDuplicateStyle" xml:space="preserve">
+    <value>Napravi kopiju stila</value>
+  </data>
+  <data name="RibbonRenameStyle" xml:space="preserve">
+    <value>Preimenuj stil</value>
+  </data>
+  <data name="RibbonDuplicateBookDesign" xml:space="preserve">
+    <value>Napravi kopiju dizajna knjige</value>
+  </data>
   <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
     <value>Vrati izvorni dizajn knjige</value>
   </data>

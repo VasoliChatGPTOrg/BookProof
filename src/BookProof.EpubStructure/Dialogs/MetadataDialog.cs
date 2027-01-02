@@ -9,7 +9,7 @@ public sealed class MetadataDialog : DialogView
     private readonly TextBox _title, _creator, _language, _identifier;
     private readonly ( MetadataEntry Entry, TextBox? Field )[] _others;
 
-    public MetadataDialog( MetadataForm current )
+    public MetadataDialog( MetadataForm current, MetadataValue first = MetadataValue.Title )
     {
         Classes.Add( StudioClasses.MetadataDialog );
         Title = EpubStructureText.BookMetadata;
@@ -36,7 +36,15 @@ public sealed class MetadataDialog : DialogView
             Text( EpubStructureText.OtherMetadata, StudioClasses.Muted ) ],
             Forms.PrimaryButton( EpubStructureText.ApplyMetadata, Candidate ),
             others );
+        Opened += ( _, _ ) => FieldOf( first ).Focus();
     }
+
+    private TextBox FieldOf( MetadataValue value ) => value switch
+    {
+        MetadataValue.Language => _language,
+        MetadataValue.Identifier => _identifier,
+        _ => _title
+    };
 
     /// <summary>
     /// The metadata the dialog describes; the Core edit validates it and writes only the changed values. Every member of the

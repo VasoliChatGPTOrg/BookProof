@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 paq
 CompareWorkspaceText.Sources	Halmey
 CompareWorkspaceText.BatchReview	nuDmeH ghom
 CompareWorkspaceText.RibbonChooseFile	ta yIwIv…
-CompareWorkspaceText.RibbonSourceProperties	Hal Dotlhmey
 CompareWorkspaceText.RibbonRemoveSource	Hal yIteq
 CompareWorkspaceText.RibbonOriginalOcr	mung OCR
 CompareWorkspaceText.RibbonCurrentEpub	EPUBvam
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	tenwal Degh
 EditWorkspaceText.RibbonFormat	ngutlh tIgh
 EditWorkspaceText.RibbonOutput	ghoch
 EditWorkspaceText.RibbonPasteAsPlainText	mu'mey nap yIlan
-EditWorkspaceText.RibbonPasteSpecial	tIgh yIwIv, yIlan…
 EditWorkspaceText.RibbonFormatPainter	ngutlh tIgh tlhapwI'
 EditWorkspaceText.RibbonDecreaseIndent	yI'elHa'moH
 EditWorkspaceText.RibbonIncreaseIndent	yI'elmoH
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	wa'chaw yIlan…
 EditWorkspaceText.RibbonFromClipboard	velqa' buqvo'
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Degh
-EditWorkspaceText.RibbonInsertMarker	Degh yIlan
 EditWorkspaceText.RibbonAutoIncrement	nIteb mI' ghur
 EditWorkspaceText.RibbonUsePdfPage	PDF tenwal yIlo'…
 EditWorkspaceText.RibbonLinks	rarwI'mey
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	mIllogh ngutlh tu'qom ghap wIvlu
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	EPUB ngaSwI' paq De' DachoHmeH, EPUB paq chu' yIpoSmoH.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	paq De' DachoHpa', EPUB ngaSwI' ghItlhHom yIlo' pagh yIwoD.
 EpubStructureText.EditBookMetadata	paq De' yIchoH
+EpubStructureText.RibbonBookLanguage	paq Hol
+EpubStructureText.RibbonIdentifiers	ngu'meH mu'mey
 EpubStructureText.AddADocumentAfterTheSelection	ghItlh wIvlu'pu'bogh 'emDaq ghItlh yIchel
 EpubStructureText.RenameTheSelectedFile	ta wIvlu'pu'bogh pong yIchoH
 EpubStructureText.RemoveTheSelectedFile	ta wIvlu'pu'bogh yIteq
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	le'
 FormattingText.RibbonCustomizeBookColors	paq rItlhmey tIchoH
 FormattingText.RibbonExportBookDesign	paq HaSta yIlab
 FormattingText.RibbonRenameBookDesign	paq HaSta pong yIchoH
+FormattingText.RibbonDuplicateStyle	tIgh velqa' yIchenmoH
+FormattingText.RibbonRenameStyle	tIgh pong yIchoH
+FormattingText.RibbonDuplicateBookDesign	paq HaSta velqa' yIchenmoH
 FormattingText.RibbonRestoreOriginalBookDesign	paq HaSta wa'DIch yIcheghmoH
 FormattingText.RibbonPageBreak	tenwal wavwI'
 MarkupErrors.UnsupportedListCounter	mI' 'aqroS juS tetlhvam mI'. ngoqDaq mI'meyDaj yInuD.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	paq maqlu'bogh
 PublishingText.RibbonPublishing	maqmeH Qu'
 PublishingText.RibbonPreflight	ghItlhpa' nuDmeH mIw
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	nav / PDF
 PublishingText.RibbonExportGroup	yIlab
 ReadingText.AnnotationColor	rItlh
 ReadingText.AnnotationColorBlue	SuD; chal rur
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	paq 'ay'mey
 ReadingText.RibbonCleanScreen	jIH Say'
 ReadingText.RibbonDraw	yIwev
 ReadingText.RibbonFlow	mu'mey nab
-ReadingText.RibbonHighlightText	yIwewmoH
+ReadingText.RibbonHighlightText	Degh wew yIchel
+ReadingText.JustifyReadingText	laDmeH HeHmey tIrapmoH
 ReadingText.RibbonMargins	HeHmey
 ReadingText.RibbonNavigation	chIjmeH mIw
 ReadingText.RibbonReading	laDmeH mIw
 ReadingText.RibbonReviewMarks	nuDmeH Deghmey
 ReadingText.RibbonSourcePages	Hal tenwalmey
 ReadingText.RibbonTextMarks	mu'mey Deghmey
-ReadingText.RibbonUnderlineText	bIng tlhegh
+ReadingText.RibbonUnderlineText	bIng tlhegh yIchel
 ReadingText.AnnotationMarginNarrower	QInHom HeH yImachmoH
 ReadingText.AnnotationMarginWider	QInHom HeH yItInmoH
 ReadingText.OpenATextResourceToAddABookmark	Daq Degh DachelmeH mu'mey jo yIpoSmoH.
@@ -4027,19 +4029,14 @@ RibbonText.Size	juvmeH mI'
 RibbonText.Structure	paq nab
 RibbonText.Table	wa'chaw
 RibbonText.ValidationProfileCommand	DuH ghom
-RibbonText.RibbonTocEntry	'ay' tetlh Doch
 RibbonText.RibbonReferences	Hal De'
 RibbonText.RibbonHyperlink	rarwI'
 RibbonText.RibbonEditCss	CSS yIchoH
 RibbonText.RibbonWholeBook	paq naQ
 RibbonText.RibbonSourceScope	Hal yoS
 RibbonText.RibbonApplySelected	wIvlu'pu'bogh yIlo'
-RibbonText.RibbonApplyAll	Hoch yIlo'
 RibbonText.RibbonEditToc	'ay' tetlh yIchoH
 RibbonText.RibbonSpineOrder	laDmeH mIr
-RibbonText.RibbonBookLanguage	paq Hol
-RibbonText.RibbonCover	paq tlhop
-RibbonText.RibbonIdentifiers	ngu'meH mu'mey
 RibbonText.RibbonPackage	EPUB ngaSwI'
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	mu' yIchel
 RibbonText.RibbonIgnore	yIbuSHa'
 RibbonText.RibbonReplacementLists	tammeH tetlhmey…
 RibbonText.RibbonAutocorrect	nIteb lughmoH
-RibbonText.RibbonFixOcrErrors	OCR Qaghmey tIlughmoH
-RibbonText.RibbonNormalizeTypography	ngutlh tIgh yImotlhmoH
 RibbonText.RibbonCleanup	Say'moHghach
 RibbonText.RibbonOptions	DuHmey…
 RibbonText.RibbonTextCleanup	mu'mey Say'moHghach

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	שלשה
 CompareWorkspaceText.Sources	מקורות
 CompareWorkspaceText.BatchReview	פקודת רבים
 CompareWorkspaceText.RibbonChooseFile	בחר כתב…
-CompareWorkspaceText.RibbonSourceProperties	מדות המקור
 CompareWorkspaceText.RibbonRemoveSource	הסר מקור
 CompareWorkspaceText.RibbonOriginalOcr	OCR הקדמוני
 CompareWorkspaceText.RibbonCurrentEpub	EPUB הזה
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	תו הדלת
 EditWorkspaceText.RibbonFormat	הדר
 EditWorkspaceText.RibbonOutput	מוצא
 EditWorkspaceText.RibbonPasteAsPlainText	הדבק דברים פשוטים
-EditWorkspaceText.RibbonPasteSpecial	הדבק בדרך אחרת…
 EditWorkspaceText.RibbonFormatPainter	מעתיק ההדר
 EditWorkspaceText.RibbonDecreaseIndent	הקטן המבוא
 EditWorkspaceText.RibbonIncreaseIndent	הגדל המבוא
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	שים לוח…
 EditWorkspaceText.RibbonFromClipboard	מן האמתחת
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	אות
-EditWorkspaceText.RibbonInsertMarker	שים תו
 EditWorkspaceText.RibbonAutoIncrement	הוסף אחד לא ביד
 EditWorkspaceText.RibbonUsePdfPage	קח דלת PDF…
 EditWorkspaceText.RibbonLinks	נתיבים
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	המר את הצלם או את �
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	פתח EPUB למשנה לתקן את תולדות הצרור.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	הקם או השלך את גלם מגלת הצרור בטרם תתקן את התולדות.
 EpubStructureText.EditBookMetadata	תקן את תולדות הספר
+EpubStructureText.RibbonBookLanguage	לשון הספר
+EpubStructureText.RibbonIdentifiers	שמות מבדילים
 EpubStructureText.AddADocumentAfterTheSelection	הוסף מגלה אחרי הנבחרת
 EpubStructureText.RenameTheSelectedFile	הסב את שם הכתב הנבחר
 EpubStructureText.RemoveTheSelectedFile	הסר את הכתב הנבחר
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	כרצונך
 FormattingText.RibbonCustomizeBookColors	צבעי הספר כרצונך
 FormattingText.RibbonExportBookDesign	הוצא מחשבת ספר
 FormattingText.RibbonRenameBookDesign	הסב שם מחשבת ספר
+FormattingText.RibbonDuplicateStyle	כפול תבנית
+FormattingText.RibbonRenameStyle	הסב שם תבנית
+FormattingText.RibbonDuplicateBookDesign	כפול מחשבת ספר
 FormattingText.RibbonRestoreOriginalBookDesign	השב מחשבת הספר הראשונה
 FormattingText.RibbonPageBreak	דלת חדשה
 MarkupErrors.UnsupportedListCounter	מספר המפקד הזה עלה על הגבול. פקוד את מספריו בשרש.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	השמעה
 PublishingText.RibbonPublishing	השמעה
 PublishingText.RibbonPreflight	בחן טרם החקיקה
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	חקיקה / PDF
 PublishingText.RibbonExportGroup	הוצא
 ReadingText.AnnotationColor	צבע
 ReadingText.AnnotationColorBlue	תכלת
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	פרשות
 ReadingText.RibbonCleanScreen	מסך נקי
 ReadingText.RibbonDraw	כתוב בדיו
 ReadingText.RibbonFlow	מהלך הדברים
-ReadingText.RibbonHighlightText	זהר
+ReadingText.RibbonHighlightText	הוסף זהר
+ReadingText.JustifyReadingText	ישר את המקרא לשני הצדים
 ReadingText.RibbonMargins	שולים
 ReadingText.RibbonNavigation	נתיבות
 ReadingText.RibbonReading	קריאה
 ReadingText.RibbonReviewMarks	תוי הפקודה
 ReadingText.RibbonSourcePages	דלתות המקור
 ReadingText.RibbonTextMarks	תוים בדברים
-ReadingText.RibbonUnderlineText	קו מתחת
+ReadingText.RibbonUnderlineText	הוסף קו מתחת
 ReadingText.AnnotationMarginNarrower	הצר שול הזכרנות
 ReadingText.AnnotationMarginWider	הרחב שול הזכרנות
 ReadingText.OpenATextResourceToAddABookmark	פתח אוצר דברים להוסיף ציון.
@@ -4027,19 +4029,14 @@ RibbonText.Size	גדל
 RibbonText.Structure	בנין
 RibbonText.Table	לוח
 RibbonText.ValidationProfileCommand	סדר
-RibbonText.RibbonTocEntry	פרט בראשי הפרשות
 RibbonText.RibbonReferences	עדים
 RibbonText.RibbonHyperlink	נתיב
 RibbonText.RibbonEditCss	תקן CSS
 RibbonText.RibbonWholeBook	כל הספר
 RibbonText.RibbonSourceScope	גבול המקור
 RibbonText.RibbonApplySelected	הקם את הנבחר
-RibbonText.RibbonApplyAll	הקם הכל
 RibbonText.RibbonEditToc	תקן ראשי הפרשות
 RibbonText.RibbonSpineOrder	סדר ה־spine
-RibbonText.RibbonBookLanguage	לשון הספר
-RibbonText.RibbonCover	מכסה
-RibbonText.RibbonIdentifiers	שמות מבדילים
 RibbonText.RibbonPackage	צרור
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	הוסף מלה
 RibbonText.RibbonIgnore	העלם עין
 RibbonText.RibbonReplacementLists	מפקדי התמורות…
 RibbonText.RibbonAutocorrect	תקון לא ביד
-RibbonText.RibbonFixOcrErrors	תקן שגיאות OCR
-RibbonText.RibbonNormalizeTypography	ישר את מעשה האותות
 RibbonText.RibbonCleanup	טהרה
 RibbonText.RibbonOptions	מבחר…
 RibbonText.RibbonTextCleanup	טהרת הדברים

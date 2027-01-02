@@ -36,14 +36,15 @@ public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceM
     }
 
     // #709. The approved V18 page starts Rules with a new rule and keeps editing, order and removal beside it. #598 keeps the
-    // panel and the plan files, which V18 shows as its rule library. Each kind of stage opens its own rule editor.
+    // panel and the plan files, which V18 shows as its rule library. Each kind of stage opens its own rule editor. #746 gives the button and
+    // the menu entry of one command one name.
     [ Fact ]
     public void PlanLeadsWithANewStageAndKeepsItsPanelAndFiles()
     {
         Assert.True( SectionItems( 0, "RibbonAutomationPlan" ) is [
                 RibbonSplitButton
         {
-            Id: "automation-add-text", Label: "AutomationNewStage", Choices: [
+            Id: "automation-add-text", Label: "AutomationNewStage", Name: "AutomationAddTextStage", Choices: [
                     ( "AutomationAddTextStage", "automation-add-text" ), ( "AutomationAddCssStage", "automation-add-css" ),
                     ( "AutomationAddHtmlStage", "automation-add-html" ), ( "AutomationAddMoveStage", "automation-add-move" ) ]
         },

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	तिविहा
 CompareWorkspaceText.Sources	उग्गमा
 CompareWorkspaceText.BatchReview	समूहसमिक्खा
 CompareWorkspaceText.RibbonChooseFile	संचिअं वरेह…
-CompareWorkspaceText.RibbonSourceProperties	उग्गमस्स धम्मा
 CompareWorkspaceText.RibbonRemoveSource	उग्गमं अवणेह
 CompareWorkspaceText.RibbonOriginalOcr	मूलं OCR
 CompareWorkspaceText.RibbonCurrentEpub	संपइअं EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	पिट्ठचिंधं
 EditWorkspaceText.RibbonFormat	रूअविहाणं
 EditWorkspaceText.RibbonOutput	णिग्गमो
 EditWorkspaceText.RibbonPasteAsPlainText	सरलं पाढं लाएह
-EditWorkspaceText.RibbonPasteSpecial	विसेसेण लाएह…
 EditWorkspaceText.RibbonFormatPainter	रूअलेवओ
 EditWorkspaceText.RibbonDecreaseIndent	पवेसं ऊणेह
 EditWorkspaceText.RibbonIncreaseIndent	पवेसं वड्ढेह
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	सारणिं णिवेसेह…
 EditWorkspaceText.RibbonFromClipboard	पडिलेहफलआओ
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	संकेअचिंधं
-EditWorkspaceText.RibbonInsertMarker	चिंधं णिवेसेह
 EditWorkspaceText.RibbonAutoIncrement	सअंचलं वड्ढणं
 EditWorkspaceText.RibbonUsePdfPage	PDF-पिट्ठं पउंजेह…
 EditWorkspaceText.RibbonLinks	संबंधा
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	चिणिअस्स चि�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	पोट्टलअस्स परिअअवत्थूइं संपाइउं EPUB-संसोहणं उग्घाडेह.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	परिअअवत्थूणं संपाअणाओ पुव्वं पोट्टलअस्स पंडुलेहं पउंजेह उज्झेह वा.
 EpubStructureText.EditBookMetadata	पोत्थअस्स परिअअवत्थूइं संपाएह
+EpubStructureText.RibbonBookLanguage	पोत्थअभासा
+EpubStructureText.RibbonIdentifiers	परिअअचिंधाइं
 EpubStructureText.AddADocumentAfterTheSelection	चिणिआओ लेहाओ पच्छा लेहं जोडेह
 EpubStructureText.RenameTheSelectedFile	चिणिआए संचिआए णामं परिवत्तेह
 EpubStructureText.RemoveTheSelectedFile	चिणिअं संचिअं अवणेह
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	सच्छंदं
 FormattingText.RibbonCustomizeBookColors	पोत्थअवण्णे सच्छंदं करेह
 FormattingText.RibbonExportBookDesign	पोत्थअविण्णासं णीणेह
 FormattingText.RibbonRenameBookDesign	पोत्थअविण्णासस्स णामं परिवत्तेह
+FormattingText.RibbonDuplicateStyle	रीइं दुउणेह
+FormattingText.RibbonRenameStyle	रीईए णामं परिवत्तेह
+FormattingText.RibbonDuplicateBookDesign	पोत्थअविण्णासं दुउणेह
 FormattingText.RibbonRestoreOriginalBookDesign	मूलपोत्थअविण्णासं पुणो आणेह
 FormattingText.RibbonPageBreak	पिट्ठच्छेओ
 MarkupErrors.UnsupportedListCounter	इमाए आवलीए गणणा अणुमअं पुण्णसंखापसरं अइक्कमइ. तीए संखाओ संकेए समिक्खेह.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	पआसणं
 PublishingText.RibbonPublishing	पआसणं
 PublishingText.RibbonPreflight	मुद्दणपुव्वपरिक्खा
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	मुद्दणं / PDF
 PublishingText.RibbonExportGroup	णीणेह
 ReadingText.AnnotationColor	वण्णो
 ReadingText.AnnotationColorBlue	णीलं
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	अज्झाआ
 ReadingText.RibbonCleanScreen	सुद्धपडो
 ReadingText.RibbonDraw	आलिहेह
 ReadingText.RibbonFlow	पवाहो
-ReadingText.RibbonHighlightText	उज्जोओ
+ReadingText.RibbonHighlightText	उज्जोअं जोडेह
+ReadingText.JustifyReadingText	पढणं उहओ समं करेह
 ReadingText.RibbonMargins	उवंता
 ReadingText.RibbonNavigation	मग्गदंसणं
 ReadingText.RibbonReading	पढणं
 ReadingText.RibbonReviewMarks	समिक्खाचिंधाइं
 ReadingText.RibbonSourcePages	उग्गमपिट्ठाइं
 ReadingText.RibbonTextMarks	पाढचिंधाइं
-ReadingText.RibbonUnderlineText	हेट्ठरेहा
+ReadingText.RibbonUnderlineText	हेट्ठरेहं जोडेह
 ReadingText.AnnotationMarginNarrower	टिप्पणोवंतं संकोएह
 ReadingText.AnnotationMarginWider	टिप्पणोवंतं वित्थारेह
 ReadingText.OpenATextResourceToAddABookmark	पोत्थअचिंधं जोडिउं पाढसाहणं उग्घाडेह.
@@ -4027,19 +4029,14 @@ RibbonText.Size	परिमाणं
 RibbonText.Structure	संठाणं
 RibbonText.Table	सारणी
 RibbonText.ValidationProfileCommand	रूअरेहा
-RibbonText.RibbonTocEntry	अणुक्कमपअत्थो
 RibbonText.RibbonReferences	संदब्भा
 RibbonText.RibbonHyperlink	संबंधो
 RibbonText.RibbonEditCss	CSS संपाएह
 RibbonText.RibbonWholeBook	सव्वं पोत्थअं
 RibbonText.RibbonSourceScope	उग्गमपसरो
 RibbonText.RibbonApplySelected	चिणिअं पउंजेह
-RibbonText.RibbonApplyAll	सव्वं पउंजेह
 RibbonText.RibbonEditToc	अणुक्कमं संपाएह
 RibbonText.RibbonSpineOrder	पढणक्कमो
-RibbonText.RibbonBookLanguage	पोत्थअभासा
-RibbonText.RibbonCover	आवरणं
-RibbonText.RibbonIdentifiers	परिअअचिंधाइं
 RibbonText.RibbonPackage	पोट्टलअं
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	सद्दं जोडेह
 RibbonText.RibbonIgnore	उवेक्खेह
 RibbonText.RibbonReplacementLists	आएसावलीओ…
 RibbonText.RibbonAutocorrect	सअंसुद्धी
-RibbonText.RibbonFixOcrErrors	OCR-खलिआइं सोहेह
-RibbonText.RibbonNormalizeTypography	अक्खरकलं समं करेह
 RibbonText.RibbonCleanup	पमज्जणं
 RibbonText.RibbonOptions	विअप्पा…
 RibbonText.RibbonTextCleanup	पाढपमज्जणं

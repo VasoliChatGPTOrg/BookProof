@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	ܬܠܬܐ ܓܒ̈ܐ
 CompareWorkspaceText.Sources	ܡܒܘ̈ܥܐ
 CompareWorkspaceText.BatchReview	ܒܘܩܝܐ ܕܟܢܫܐ
 CompareWorkspaceText.RibbonChooseFile	ܓܒܝ ܛܘܡܣܐ…
-CompareWorkspaceText.RibbonSourceProperties	ܕܝܠܝ̈ܬܐ ܕܡܒܘܥܐ
 CompareWorkspaceText.RibbonRemoveSource	ܐܪܝܡ ܡܒܘܥܐ
 CompareWorkspaceText.RibbonOriginalOcr	OCR ܩܕܡܝܐ
 CompareWorkspaceText.RibbonCurrentEpub	EPUB ܗܫܝܐ
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	ܢܝܫܐ ܕܕܦܐ
 EditWorkspaceText.RibbonFormat	ܨܘܒܬܐ
 EditWorkspaceText.RibbonOutput	ܡܦܩܐ
 EditWorkspaceText.RibbonPasteAsPlainText	ܐܕܒܩ ܟܬܝܒܬܐ ܦܫܝܛܬܐ
-EditWorkspaceText.RibbonPasteSpecial	ܐܕܒܩ ܕܝܠܢܐܝܬ…
 EditWorkspaceText.RibbonFormatPainter	ܡܥܬܩܢܐ ܕܨܘܒܬܐ
 EditWorkspaceText.RibbonDecreaseIndent	ܒܨܪ ܡܥܠܬܐ
 EditWorkspaceText.RibbonIncreaseIndent	ܐܘܣܦ ܡܥܠܬܐ
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	ܣܝܡ ܛܒܠܝܬܐ…
 EditWorkspaceText.RibbonFromClipboard	ܡܢ ܐܘܨܪܐ ܙܒܢܝܐ
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	ܢܝܫܐ ܕܝܠܢܝܐ
-EditWorkspaceText.RibbonInsertMarker	ܣܝܡ ܢܝܫܐ
 EditWorkspaceText.RibbonAutoIncrement	ܬܘܣܦܬܐ ܐܘܛܘܡܛܝܬܐ
 EditWorkspaceText.RibbonUsePdfPage	ܐܬܚܫܚ ܒܕܦܐ PDF…
 EditWorkspaceText.RibbonLinks	ܐܣܘܪ̈ܐ
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	ܚܠܦ ܨܘܪܬܐ ܐܘ ܟܪܩܛ�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	ܦܬܚ ܨܚܚܐ ܡܬܪܨܐ EPUB ܕܬܬܩܢ ܝܕܥܬܐ ܕܟܬܒܐ ܕܒܨܪܪܐ ܕܝܠܗ.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	ܫܡܠܐ ܐܘ ܫܕܝ ܪܘܫܡܐ ܕܫܛܪܐ ܕܨܪܪܐ ܩܕܡ ܕܬܬܩܢ ܝܕܥܬܐ ܕܟܬܒܐ.
 EpubStructureText.EditBookMetadata	ܬܩܢ ܝܕܥܬܐ ܕܟܬܒܐ
+EpubStructureText.RibbonBookLanguage	ܠܫܢܐ ܕܟܬܒܐ
+EpubStructureText.RibbonIdentifiers	ܡܫܘܕܥ̈ܢܐ
 EpubStructureText.AddADocumentAfterTheSelection	ܐܘܣܦ ܫܛܪܐ ܒܬܪ ܗܘ ܕܐܬܓܒܝ
 EpubStructureText.RenameTheSelectedFile	ܫܚܠܦ ܫܡܐ ܕܛܘܡܣܐ ܕܐܬܓܒܝ
 EpubStructureText.RemoveTheSelectedFile	ܐܪܝܡ ܛܘܡܣܐ ܕܐܬܓܒܝ
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	ܕܝܠܢܝܐ
 FormattingText.RibbonCustomizeBookColors	ܩܝܡ ܓܘܢ̈ܐ ܕܟܬܒܐ
 FormattingText.RibbonExportBookDesign	ܐܦܩ ܚܙܘܐ ܕܟܬܒܐ
 FormattingText.RibbonRenameBookDesign	ܫܚܠܦ ܫܡܐ ܕܚܙܘܐ ܕܟܬܒܐ
+FormattingText.RibbonDuplicateStyle	ܐܥܦ ܙܢܐ
+FormattingText.RibbonRenameStyle	ܫܚܠܦ ܫܡܐ ܕܙܢܐ
+FormattingText.RibbonDuplicateBookDesign	ܐܥܦ ܚܙܘܐ ܕܟܬܒܐ
 FormattingText.RibbonRestoreOriginalBookDesign	ܐܦܢܐ ܚܙܘܐ ܩܕܡܝܐ ܕܟܬܒܐ
 FormattingText.RibbonPageBreak	ܦܣܩܐ ܕܕܦܐ
 MarkupErrors.UnsupportedListCounter	ܡܢܝܢܐ ܕܩܛܠܘܓܐ ܗܢܐ ܥܒܪ ܥܠ ܬܚܘܡܐ ܕܡܢܝ̈ܢܐ ܕܡܬܩܒܠܝܢ. ܒܩܝ ܡܢܝ̈ܢܘܗܝ ܒ“ܩܘܕܐ”.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	ܡܟܪܙܢܘܬܐ
 PublishingText.RibbonPublishing	ܡܟܪܙܢܘܬܐ
 PublishingText.RibbonPreflight	ܒܘܚܢܐ ܕܩܕܡ ܛܒܥܐ
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	ܛܒܥܐ / PDF
 PublishingText.RibbonExportGroup	ܐܦܩܬܐ
 ReadingText.AnnotationColor	ܓܘܢܐ
 ReadingText.AnnotationColorBlue	ܬܟܠܬܢܝܐ
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	ܩܦ̈ܠܐܐ
 ReadingText.RibbonCleanScreen	ܡܚܙܝܬܐ ܕܟܝܬܐ
 ReadingText.RibbonDraw	ܨܘܪ
 ReadingText.RibbonFlow	ܪܕܝܐ
-ReadingText.RibbonHighlightText	ܨܒܘܥ
+ReadingText.RibbonHighlightText	ܐܘܣܦ ܨܘܒܥܐ
+ReadingText.JustifyReadingText	ܐܫܘܐ ܩܪܝܢܐ ܬܪܝܢ ܓܒ̈ܐ
 ReadingText.RibbonMargins	ܟܢܦ̈ܐ
 ReadingText.RibbonNavigation	ܕܘܒܪܐ
 ReadingText.RibbonReading	ܩܪܝܢܐ
 ReadingText.RibbonReviewMarks	ܢܝܫ̈ܐ ܕܒܘܩܝܐ
 ReadingText.RibbonSourcePages	ܕ̈ܦܐ ܕܡܒܘܥܐ
 ReadingText.RibbonTextMarks	ܢܝܫ̈ܐ ܕܟܬܝܒܬܐ
-ReadingText.RibbonUnderlineText	ܣܪܛܐ ܬܚܬܝܐ
+ReadingText.RibbonUnderlineText	ܐܘܣܦ ܣܪܛܐ ܬܚܬܝܐ
 ReadingText.AnnotationMarginNarrower	ܐܩܛܢ ܟܢܦܐ ܕܥܘܗܕܢ̈ܐ
 ReadingText.AnnotationMarginWider	ܐܦܬܐ ܟܢܦܐ ܕܥܘܗܕܢ̈ܐ
 ReadingText.OpenATextResourceToAddABookmark	ܦܬܚ ܦܘܪܣܐ ܕܟܬܝܒܬܐ ܕܬܘܣܦ ܢܝܫܐ ܕܟܬܒܐ.
@@ -4027,19 +4029,14 @@ RibbonText.Size	ܡܫܘܚܬܐ
 RibbonText.Structure	ܒܢܝܢܐ
 RibbonText.Table	ܛܒܠܝܬܐ
 RibbonText.ValidationProfileCommand	ܛܘܦܣܐ
-RibbonText.RibbonTocEntry	ܡܢܬܐ ܕܩܦ̈ܠܐܐ
 RibbonText.RibbonReferences	ܕܘܟܪ̈ܢܐ
 RibbonText.RibbonHyperlink	ܐܣܘܪܐ
 RibbonText.RibbonEditCss	ܬܩܢ CSS
 RibbonText.RibbonWholeBook	ܟܠܗ ܟܬܒܐ
 RibbonText.RibbonSourceScope	ܬܚܘܡܐ ܕܡܒܘܥܐ
 RibbonText.RibbonApplySelected	ܫܡܠܐ ܕܐܬܓܒܝܘ
-RibbonText.RibbonApplyAll	ܫܡܠܐ ܟܠ
 RibbonText.RibbonEditToc	ܬܩܢ ܩܛܠܘܓܐ ܕܩܦ̈ܠܐܐ
 RibbonText.RibbonSpineOrder	ܛܟܣܐ ܕܩܪܝܢܐ
-RibbonText.RibbonBookLanguage	ܠܫܢܐ ܕܟܬܒܐ
-RibbonText.RibbonCover	ܬܟܣܝܬܐ
-RibbonText.RibbonIdentifiers	ܡܫܘܕܥ̈ܢܐ
 RibbonText.RibbonPackage	ܨܪܪܐ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	ܐܘܣܦ ܡܠܬܐ
 RibbonText.RibbonIgnore	ܐܗܡܐ
 RibbonText.RibbonReplacementLists	ܩܛܠܘܓ̈ܐ ܕܚܘܠܦ̈ܐ…
 RibbonText.RibbonAutocorrect	ܬܘܪܨܐ ܐܘܛܘܡܛܝܐ
-RibbonText.RibbonFixOcrErrors	ܬܪܨ ܦܘ̈ܕܐ ܕ-OCR
-RibbonText.RibbonNormalizeTypography	ܫܘܐ ܛܘܦܘܓܪܦܝܐ
 RibbonText.RibbonCleanup	ܕܘܟܝܐ
 RibbonText.RibbonOptions	ܓܘܒ̈ܝܐ…
 RibbonText.RibbonTextCleanup	ܕܘܟܝܐ ܕܟܬܝܒܬܐ

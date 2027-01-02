@@ -21,9 +21,6 @@
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Paste as plain text</value>
   </data>
-  <data name="RibbonPasteSpecial" xml:space="preserve">
-    <value>Paste special…</value>
-  </data>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Format painter</value>
   </data>
@@ -104,9 +101,6 @@
   </data>
   <data name="RibbonSymbol" xml:space="preserve">
     <value>Symbol</value>
-  </data>
-  <data name="RibbonInsertMarker" xml:space="preserve">
-    <value>Insert marker</value>
   </data>
   <data name="RibbonAutoIncrement" xml:space="preserve">
     <value>Auto increment</value>

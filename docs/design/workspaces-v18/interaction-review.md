@@ -199,6 +199,20 @@ does not open overflow menus or trigger contextual pages that need an object sel
 | [Link](../../../tests/BookProof.App.Tests/EditingChecks.LinkEditing.cs) | Hyperlink | Preserve formatted text and named destinations on unlink. |
 | [Source](../../../tests/BookProof.App.Tests/EditingChecks.MixedSourceSyntax.cs) | Editing → Navigation | Check Code focus and retain local source navigation. |
 
+#### One identity for each command
+
+[Issue 746](https://github.com/VasoliChatGPTOrg/BookProof/issues/746) compared every command on the pages of all twelve workspaces. The
+[identity check](../../../tests/BookProof.App.Tests/ShellChecks.RibbonIdentity.cs) now holds these rules:
+
+- A command has one accessible name and one picture wherever it stands. A short caption may stand beside the picture, for example Paste or
+  Cancel; the tip and the screen reader give the whole name. The button of a panel says Show or Hide, because its action changes.
+- A name belongs to one command. Delete style and Delete saved theme replace the two buttons that were both called Delete.
+- A page shows a command once. Book language and Identifiers open the metadata form at their own field, and Unicode opens the character
+  dialog at the code point, instead of repeating the general command.
+- Home keeps the clipboard, the project, the ways to other tasks and the assistant. Task pages do not repeat its commands.
+- The menu of a split button names the action of the button as the button does and starts no action twice.
+- At 900 DIP each tab is in the header or under More tabs, once.
+
 #### Remaining evidence
 
 - [x] Compare all twelve workspace strips and 27 pages at the same revision.

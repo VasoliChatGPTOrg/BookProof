@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Formatting;
 
 public sealed class UnicodeInsertionDialog : DialogView
 {
-    public UnicodeInsertionDialog()
+    public UnicodeInsertionDialog( bool byCodePoint = false )
     {
         Title = FormattingText.RibbonSpecialCharacter;
         Classes.Add( StudioClasses.RibbonNotice );
@@ -49,6 +49,7 @@ public sealed class UnicodeInsertionDialog : DialogView
         search.TextChanged += ( _, _ ) => Filter();
         input.TextChanged += ( _, _ ) => Update();
         choices.SelectionChanged += ( _, _ ) => Update();
+        Opened += ( _, _ ) => ( byCodePoint ? input : search ).Focus();
         Filter();
         return;
 

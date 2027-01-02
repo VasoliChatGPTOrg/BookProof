@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3ウェイ
 CompareWorkspaceText.Sources	ソース
 CompareWorkspaceText.BatchReview	一括校閲
 CompareWorkspaceText.RibbonChooseFile	ファイルを選択…
-CompareWorkspaceText.RibbonSourceProperties	ソースのプロパティ
 CompareWorkspaceText.RibbonRemoveSource	ソースを削除
 CompareWorkspaceText.RibbonOriginalOcr	原本のOCR
 CompareWorkspaceText.RibbonCurrentEpub	現在のEPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	ページマーカー
 EditWorkspaceText.RibbonFormat	書式
 EditWorkspaceText.RibbonOutput	出力
 EditWorkspaceText.RibbonPasteAsPlainText	プレーンテキストとして貼り付け
-EditWorkspaceText.RibbonPasteSpecial	形式を選択して貼り付け…
 EditWorkspaceText.RibbonFormatPainter	書式のコピー／貼り付け
 EditWorkspaceText.RibbonDecreaseIndent	インデントを減らす
 EditWorkspaceText.RibbonIncreaseIndent	インデントを増やす
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	表を挿入…
 EditWorkspaceText.RibbonFromClipboard	クリップボードから
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	記号
-EditWorkspaceText.RibbonInsertMarker	マーカーを挿入
 EditWorkspaceText.RibbonAutoIncrement	自動連番
 EditWorkspaceText.RibbonUsePdfPage	PDFのページを使用…
 EditWorkspaceText.RibbonLinks	リンク
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	選択した画像またはフ�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	パッケージのメタデータを編集するには、EPUBの改訂版を開いてください。
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	メタデータを編集する前に、パッケージ文書の下書きを適用または破棄してください。
 EpubStructureText.EditBookMetadata	書籍のメタデータを編集
+EpubStructureText.RibbonBookLanguage	書籍の言語
+EpubStructureText.RibbonIdentifiers	識別子
 EpubStructureText.AddADocumentAfterTheSelection	選択した文書の後に文書を追加
 EpubStructureText.RenameTheSelectedFile	選択したファイルの名前を変更
 EpubStructureText.RemoveTheSelectedFile	選択したファイルを削除
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	ユーザー設定
 FormattingText.RibbonCustomizeBookColors	書籍の色のカスタマイズ
 FormattingText.RibbonExportBookDesign	書籍デザインをエクスポート
 FormattingText.RibbonRenameBookDesign	書籍デザイン名の変更
+FormattingText.RibbonDuplicateStyle	スタイルを複製
+FormattingText.RibbonRenameStyle	スタイル名の変更
+FormattingText.RibbonDuplicateBookDesign	書籍デザインを複製
 FormattingText.RibbonRestoreOriginalBookDesign	元の書籍デザインを復元
 FormattingText.RibbonPageBreak	改ページ
 MarkupErrors.UnsupportedListCounter	このリストのカウンターは、対応する整数の範囲を超えています。コードで番号付けを確認してください。
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	出版物
 PublishingText.RibbonPublishing	出版
 PublishingText.RibbonPreflight	プリフライト
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	印刷／PDF
 PublishingText.RibbonExportGroup	エクスポート
 ReadingText.AnnotationColor	色
 ReadingText.AnnotationColorBlue	青
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	章
 ReadingText.RibbonCleanScreen	全画面表示
 ReadingText.RibbonDraw	描画
 ReadingText.RibbonFlow	フロー
-ReadingText.RibbonHighlightText	ハイライト
+ReadingText.RibbonHighlightText	ハイライトを追加
+ReadingText.JustifyReadingText	閲覧時の本文を両端揃え
 ReadingText.RibbonMargins	余白
 ReadingText.RibbonNavigation	ナビゲーション
 ReadingText.RibbonReading	閲覧
 ReadingText.RibbonReviewMarks	校閲マーク
 ReadingText.RibbonSourcePages	原典ページ
 ReadingText.RibbonTextMarks	テキストのマーク
-ReadingText.RibbonUnderlineText	下線
+ReadingText.RibbonUnderlineText	下線を追加
 ReadingText.AnnotationMarginNarrower	注の余白を狭く
 ReadingText.AnnotationMarginWider	注の余白を広く
 ReadingText.OpenATextResourceToAddABookmark	ブックマークを追加するには、テキストのリソースを開いてください。
@@ -4027,19 +4029,14 @@ RibbonText.Size	サイズ
 RibbonText.Structure	構造
 RibbonText.Table	表
 RibbonText.ValidationProfileCommand	プロファイル
-RibbonText.RibbonTocEntry	目次項目
 RibbonText.RibbonReferences	文献
 RibbonText.RibbonHyperlink	ハイパーリンク
 RibbonText.RibbonEditCss	CSSを編集
 RibbonText.RibbonWholeBook	書籍全体
 RibbonText.RibbonSourceScope	ソースの範囲
 RibbonText.RibbonApplySelected	選択分を適用
-RibbonText.RibbonApplyAll	すべて適用
 RibbonText.RibbonEditToc	目次を編集
 RibbonText.RibbonSpineOrder	読み順（spine）
-RibbonText.RibbonBookLanguage	書籍の言語
-RibbonText.RibbonCover	表紙
-RibbonText.RibbonIdentifiers	識別子
 RibbonText.RibbonPackage	パッケージ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	単語を追加
 RibbonText.RibbonIgnore	無視
 RibbonText.RibbonReplacementLists	置換リスト…
 RibbonText.RibbonAutocorrect	オートコレクト
-RibbonText.RibbonFixOcrErrors	OCRエラーを修正
-RibbonText.RibbonNormalizeTypography	タイポグラフィを正規化
 RibbonText.RibbonCleanup	整理
 RibbonText.RibbonOptions	オプション…
 RibbonText.RibbonTextCleanup	テキストの整理

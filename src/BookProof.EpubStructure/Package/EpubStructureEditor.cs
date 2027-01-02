@@ -61,7 +61,7 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
     /// Edits the revision's package metadata. Only the values the user changed are written, as one undoable
     /// transaction; every other element, attribute and refinement stays in the package.
     /// </summary>
-    private async Task EditMetadataAsync()
+    private async Task EditMetadataAsync( MetadataValue first )
     {
         if ( !CanOpen( package.Unavailable() ) )
             return;
@@ -70,7 +70,7 @@ public sealed partial class EpubStructureEditor<TOwner>( IEpubStructureHost<TOwn
         if ( ReadForm( () => PackageMetadata.Read( session.Project.After! ), Report ) is not { } current )
             return;
 
-        var changed = await host.Dialogs.MetadataAsync( host.Owner, current );
+        var changed = await host.Dialogs.MetadataAsync( host.Owner, current, first );
         if ( changed is null || !ReferenceEquals( session, Session ) )
             return;
         if ( changed.SameValues( current ) )

@@ -48,8 +48,7 @@ public static class ProofingRibbon
 
         RibbonGroupContent Cleanup() => tools.Group( "RibbonTextCleanup",
             2,
-            new RibbonColumn( new RibbonRow( tools.Icon( "typography", "RibbonFixOcrErrors", "spelling" ),
-                tools.Icon( "typography", "RibbonNormalizeTypography", "quote" ),
+            new RibbonColumn( new RibbonRow( tools.Icon( "typography", "TypographyCorrections", "quote" ),
                 IconMenu( text( "RibbonTransliterate" ), "replace", ( text( "RibbonLatinCyrillic" ), "transliterate-to-cyrillic" ), ( text( "RibbonCyrillicLatin" ), "transliterate-to-latin" ), ( text( "RibbonOptions" ), "transliterate" ) ) ),
                 new RibbonRow( tools.Icon( "dehyphenate", "RibbonDehyphenate", "hyphen" ),
                     IconMenu( text( "RibbonCleanup" ),

@@ -124,9 +124,6 @@
   <data name="EpubCheck" xml:space="preserve">
     <value>EPUBCheck</value>
   </data>
-  <data name="RibbonPrintAndPdf" xml:space="preserve">
-    <value>Штампа / PDF</value>
-  </data>
   <data name="RibbonExportGroup" xml:space="preserve">
     <value>Извоз</value>
   </data>

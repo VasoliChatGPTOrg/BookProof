@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	ባለ3 ወገን
 CompareWorkspaceText.Sources	ምንጮች
 CompareWorkspaceText.BatchReview	የጅምላ ግምገማ
 CompareWorkspaceText.RibbonChooseFile	ፋይል ምረጥ…
-CompareWorkspaceText.RibbonSourceProperties	የምንጭ ንብረቶች
 CompareWorkspaceText.RibbonRemoveSource	ምንጭ አስወግድ
 CompareWorkspaceText.RibbonOriginalOcr	ኦሪጅናል OCR
 CompareWorkspaceText.RibbonCurrentEpub	የአሁኑ EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	የገጽ ምልክት
 EditWorkspaceText.RibbonFormat	ቅርጸት
 EditWorkspaceText.RibbonOutput	ውጤት
 EditWorkspaceText.RibbonPasteAsPlainText	እንደ ግልጽ ጽሑፍ ለጥፍ
-EditWorkspaceText.RibbonPasteSpecial	ልዩ ለጥፍ…
 EditWorkspaceText.RibbonFormatPainter	ቅርጸት ቀቢ
 EditWorkspaceText.RibbonDecreaseIndent	ገብ ቀንስ
 EditWorkspaceText.RibbonIncreaseIndent	ገብ ጨምር
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	ሰንጠረዥ አስገባ…
 EditWorkspaceText.RibbonFromClipboard	ከቅንጥብ ሰሌዳ
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	ምልክት
-EditWorkspaceText.RibbonInsertMarker	የገጽ ምልክት አስገባ
 EditWorkspaceText.RibbonAutoIncrement	በራስ-ሰር ጨምር
 EditWorkspaceText.RibbonUsePdfPage	የPDF ገጽ ተጠቀም…
 EditWorkspaceText.RibbonLinks	አገናኞች
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	የተመረጠውን ምስል 
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	የጥቅሉን ሜታዳታ ለማርትዕ የEPUB ክለሳ ይክፈቱ።
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	ሜታዳታን ከማርትዕዎ በፊት የጥቅል ሰነዱን ረቂቅ ይተግብሩ ወይም ይጣሉ።
 EpubStructureText.EditBookMetadata	የመጽሐፍ ሜታዳታ አርትዕ
+EpubStructureText.RibbonBookLanguage	የመጽሐፉ ቋንቋ
+EpubStructureText.RibbonIdentifiers	መለያዎች
 EpubStructureText.AddADocumentAfterTheSelection	ከተመረጠው ሰነድ በኋላ ሰነድ አክል
 EpubStructureText.RenameTheSelectedFile	የተመረጠውን ፋይል ዳግም ሰይም
 EpubStructureText.RemoveTheSelectedFile	የተመረጠውን ፋይል አስወግድ
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	ብጁ
 FormattingText.RibbonCustomizeBookColors	የመጽሐፍ ቀለሞችን አብጅ
 FormattingText.RibbonExportBookDesign	የመጽሐፍ ንድፍ ወደ ውጭ ላክ
 FormattingText.RibbonRenameBookDesign	የመጽሐፍ ንድፍ ዳግም ሰይም
+FormattingText.RibbonDuplicateStyle	ቅጥ አባዛ
+FormattingText.RibbonRenameStyle	ቅጥ ዳግም ሰይም
+FormattingText.RibbonDuplicateBookDesign	የመጽሐፍ ንድፍ አባዛ
 FormattingText.RibbonRestoreOriginalBookDesign	የመጀመሪያውን የመጽሐፍ ንድፍ መልስ
 FormattingText.RibbonPageBreak	የገጽ መግቻ
 MarkupErrors.UnsupportedListCounter	የዚህ ዝርዝር ቆጣሪ ከሚደገፈው የኢንቲጀር ክልል ይበልጣል። ቁጥር አሰጣጡን በ«ኮድ» ውስጥ ይገምግሙ።
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	የህትመት ሥራ
 PublishingText.RibbonPublishing	ማሳተም
 PublishingText.RibbonPreflight	ቅድመ ፍተሻ
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	ህትመት / PDF
 PublishingText.RibbonExportGroup	ወደ ውጭ ላክ
 ReadingText.AnnotationColor	ቀለም
 ReadingText.AnnotationColorBlue	ሰማያዊ
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	ምዕራፎች
 ReadingText.RibbonCleanScreen	ንጹሕ ማያ
 ReadingText.RibbonDraw	ሳል
 ReadingText.RibbonFlow	ፍሰት
-ReadingText.RibbonHighlightText	ማድመቂያ
+ReadingText.RibbonHighlightText	ማድመቂያ አክል
+ReadingText.JustifyReadingText	ሲነበብ በሁለቱም ጎን አሰልፍ
 ReadingText.RibbonMargins	ህዳጎች
 ReadingText.RibbonNavigation	አሰሳ
 ReadingText.RibbonReading	ንባብ
 ReadingText.RibbonReviewMarks	የግምገማ ምልክቶች
 ReadingText.RibbonSourcePages	የምንጭ ገጾች
 ReadingText.RibbonTextMarks	የጽሑፍ ምልክቶች
-ReadingText.RibbonUnderlineText	ከስር አስምር
+ReadingText.RibbonUnderlineText	ከስር መስመር አክል
 ReadingText.AnnotationMarginNarrower	የማስታወሻ ህዳግን አጥብብ
 ReadingText.AnnotationMarginWider	የማስታወሻ ህዳግን አስፋ
 ReadingText.OpenATextResourceToAddABookmark	ዕልባት ለማከል የጽሑፍ መርጃ ይክፈቱ።
@@ -4027,19 +4029,14 @@ RibbonText.Size	መጠን
 RibbonText.Structure	መዋቅር
 RibbonText.Table	ሰንጠረዥ
 RibbonText.ValidationProfileCommand	መገለጫ
-RibbonText.RibbonTocEntry	የማውጫ ግቤት
 RibbonText.RibbonReferences	ዋቢዎች
 RibbonText.RibbonHyperlink	አገናኝ
 RibbonText.RibbonEditCss	CSS አርትዕ
 RibbonText.RibbonWholeBook	መላው መጽሐፍ
 RibbonText.RibbonSourceScope	የምንጭ ወሰን
 RibbonText.RibbonApplySelected	የተመረጠውን ተግብር
-RibbonText.RibbonApplyAll	ሁሉንም ተግብር
 RibbonText.RibbonEditToc	ማውጫ አርትዕ
 RibbonText.RibbonSpineOrder	የንባብ ቅደም ተከተል
-RibbonText.RibbonBookLanguage	የመጽሐፉ ቋንቋ
-RibbonText.RibbonCover	ሽፋን
-RibbonText.RibbonIdentifiers	መለያዎች
 RibbonText.RibbonPackage	ጥቅል
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	ቃል አክል
 RibbonText.RibbonIgnore	ችላ በል
 RibbonText.RibbonReplacementLists	የምትክ ዝርዝሮች…
 RibbonText.RibbonAutocorrect	ራስ-ሰር እርማት
-RibbonText.RibbonFixOcrErrors	የOCR ስህተቶችን አርም
-RibbonText.RibbonNormalizeTypography	ታይፖግራፊን ወጥ አድርግ
 RibbonText.RibbonCleanup	ማጽዳት
 RibbonText.RibbonOptions	አማራጮች…
 RibbonText.RibbonTextCleanup	የጽሑፍ ማጽዳት

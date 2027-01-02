@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Treveis
 CompareWorkspaceText.Sources	Kilder
 CompareWorkspaceText.BatchReview	Samlet gjennomgang
 CompareWorkspaceText.RibbonChooseFile	Velg fil…
-CompareWorkspaceText.RibbonSourceProperties	Kildeegenskaper
 CompareWorkspaceText.RibbonRemoveSource	Fjern kilde
 CompareWorkspaceText.RibbonOriginalOcr	Original-OCR
 CompareWorkspaceText.RibbonCurrentEpub	Gjeldende EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Sidemarkør
 EditWorkspaceText.RibbonFormat	Formatering
 EditWorkspaceText.RibbonOutput	Utdata
 EditWorkspaceText.RibbonPasteAsPlainText	Lim inn som ren tekst
-EditWorkspaceText.RibbonPasteSpecial	Lim inn utvalg…
 EditWorkspaceText.RibbonFormatPainter	Kopier format
 EditWorkspaceText.RibbonDecreaseIndent	Reduser innrykk
 EditWorkspaceText.RibbonIncreaseIndent	Øk innrykk
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Sett inn tabell…
 EditWorkspaceText.RibbonFromClipboard	Fra utklippstavlen
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Symbol
-EditWorkspaceText.RibbonInsertMarker	Sett inn markør
 EditWorkspaceText.RibbonAutoIncrement	Øk automatisk
 EditWorkspaceText.RibbonUsePdfPage	Bruk PDF-side…
 EditWorkspaceText.RibbonLinks	Lenker
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Erstatt det valgte bildet eller 
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Åpne en EPUB-revisjon for å redigere pakkens metadata.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Ta i bruk eller forkast utkastet til pakkedokumentet før du redigerer metadata.
 EpubStructureText.EditBookMetadata	Rediger bokens metadata
+EpubStructureText.RibbonBookLanguage	Bokens språk
+EpubStructureText.RibbonIdentifiers	Identifikatorer
 EpubStructureText.AddADocumentAfterTheSelection	Legg til et dokument etter det valgte
 EpubStructureText.RenameTheSelectedFile	Gi den valgte filen nytt navn
 EpubStructureText.RemoveTheSelectedFile	Fjern den valgte filen
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Egendefinert
 FormattingText.RibbonCustomizeBookColors	Tilpass bokfarger
 FormattingText.RibbonExportBookDesign	Eksporter bokdesign
 FormattingText.RibbonRenameBookDesign	Gi bokdesign nytt navn
+FormattingText.RibbonDuplicateStyle	Dupliser stil
+FormattingText.RibbonRenameStyle	Gi stil nytt navn
+FormattingText.RibbonDuplicateBookDesign	Dupliser bokdesign
 FormattingText.RibbonRestoreOriginalBookDesign	Gjenopprett opprinnelig bokdesign
 FormattingText.RibbonPageBreak	Sideskift
 MarkupErrors.UnsupportedListCounter	Telleren i denne listen er utenfor det støttede heltallsområdet. Se over nummereringen i Kode.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publikasjon
 PublishingText.RibbonPublishing	Publisering
 PublishingText.RibbonPreflight	Forhåndskontroll
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Utskrift/PDF
 PublishingText.RibbonExportGroup	Eksporter
 ReadingText.AnnotationColor	Farge
 ReadingText.AnnotationColorBlue	Blå
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Kapitler
 ReadingText.RibbonCleanScreen	Ren skjerm
 ReadingText.RibbonDraw	Tegn
 ReadingText.RibbonFlow	Flyt
-ReadingText.RibbonHighlightText	Utheving
+ReadingText.RibbonHighlightText	Legg til utheving
+ReadingText.JustifyReadingText	Blokkjuster leseteksten
 ReadingText.RibbonMargins	Marger
 ReadingText.RibbonNavigation	Navigasjon
 ReadingText.RibbonReading	Lesing
 ReadingText.RibbonReviewMarks	Korrekturmerker
 ReadingText.RibbonSourcePages	Kildesider
 ReadingText.RibbonTextMarks	Tekstmarkeringer
-ReadingText.RibbonUnderlineText	Understreking
+ReadingText.RibbonUnderlineText	Legg til understreking
 ReadingText.AnnotationMarginNarrower	Smalere notatmarg
 ReadingText.AnnotationMarginWider	Bredere notatmarg
 ReadingText.OpenATextResourceToAddABookmark	Åpne en tekstressurs for å legge til et bokmerke.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Størrelse
 RibbonText.Structure	Struktur
 RibbonText.Table	Tabell
 RibbonText.ValidationProfileCommand	Profil
-RibbonText.RibbonTocEntry	Innholdsoppføring
 RibbonText.RibbonReferences	Referanser
 RibbonText.RibbonHyperlink	Hyperlenke
 RibbonText.RibbonEditCss	Rediger CSS
 RibbonText.RibbonWholeBook	Hele boken
 RibbonText.RibbonSourceScope	Kildeomfang
 RibbonText.RibbonApplySelected	Bruk valgte
-RibbonText.RibbonApplyAll	Bruk alle
 RibbonText.RibbonEditToc	Rediger innhold
 RibbonText.RibbonSpineOrder	Leserekkefølge
-RibbonText.RibbonBookLanguage	Bokens språk
-RibbonText.RibbonCover	Omslag
-RibbonText.RibbonIdentifiers	Identifikatorer
 RibbonText.RibbonPackage	Pakke
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Legg til ord
 RibbonText.RibbonIgnore	Ignorer
 RibbonText.RibbonReplacementLists	Erstatningslister…
 RibbonText.RibbonAutocorrect	Autokorrektur
-RibbonText.RibbonFixOcrErrors	Rett OCR-feil
-RibbonText.RibbonNormalizeTypography	Normaliser typografi
 RibbonText.RibbonCleanup	Opprydding
 RibbonText.RibbonOptions	Alternativer…
 RibbonText.RibbonTextCleanup	Tekstopprydding

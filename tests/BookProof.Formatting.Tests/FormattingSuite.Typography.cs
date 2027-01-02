@@ -15,7 +15,8 @@ public sealed partial class FormattingSuite
     private static readonly string[] CaseCommands = [ "change-case", "case-sentence", "case-lower", "case-upper" ];
 
     // #646, #471 and #632. The three case menu choices are exact handlers alongside the searchable commands. The module registers
-    // all of them itself (#581), so each one is checked by the dialog that it opens.
+    // all of them itself (#581), so each one is checked by the dialog that it opens. Entering a code point is a command of its own
+    // since #746, where one command has one name; it follows the same rules as the other characters.
     [ AvaloniaFact( DisplayName = "Typography keeps live selection rules and resolves each case choice in the current language" ) ]
     public async Task LiveTypography()
     {
@@ -23,7 +24,7 @@ public sealed partial class FormattingSuite
         var router = TypographyRouter( host );
         string[] ranges = [ .. CaseCommands, "expand-ligatures" ];
         string[] carets = [ "insert-nbsp", "insert-soft-hyphen" ];
-        string[] both = [ "insert-symbol", "insert-dash", "dash-variants", "quote-pairs", "typography", "dehyphenate", "transliterate",
+        string[] both = [ "insert-symbol", "insert-code-point", "insert-dash", "dash-variants", "quote-pairs", "typography", "dehyphenate", "transliterate",
             "transliterate-to-cyrillic", "transliterate-to-latin", "cleanup-confusables", "cleanup-whitespace", "cleanup-unicode" ];
         string[] ids = [ .. ranges, .. carets, .. both ];
         Assert.Equal( ids, router.ContentChangeCommands );

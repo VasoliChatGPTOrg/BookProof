@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 ทาง
 CompareWorkspaceText.Sources	แหล่งข้อมูล
 CompareWorkspaceText.BatchReview	ตรวจทานเป็นชุด
 CompareWorkspaceText.RibbonChooseFile	เลือกไฟล์…
-CompareWorkspaceText.RibbonSourceProperties	คุณสมบัติแหล่งข้อมูล
 CompareWorkspaceText.RibbonRemoveSource	เอาแหล่งข้อมูลออก
 CompareWorkspaceText.RibbonOriginalOcr	OCR ต้นฉบับ
 CompareWorkspaceText.RibbonCurrentEpub	EPUB ปัจจุบัน
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	เครื่องหมายหน้า
 EditWorkspaceText.RibbonFormat	การจัดรูปแบบ
 EditWorkspaceText.RibbonOutput	เอาต์พุต
 EditWorkspaceText.RibbonPasteAsPlainText	วางเป็นข้อความธรรมดา
-EditWorkspaceText.RibbonPasteSpecial	วางแบบพิเศษ…
 EditWorkspaceText.RibbonFormatPainter	ตัวคัดวางรูปแบบ
 EditWorkspaceText.RibbonDecreaseIndent	ลดการเยื้อง
 EditWorkspaceText.RibbonIncreaseIndent	เพิ่มการเยื้อง
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	แทรกตาราง…
 EditWorkspaceText.RibbonFromClipboard	จากคลิปบอร์ด
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	สัญลักษณ์
-EditWorkspaceText.RibbonInsertMarker	แทรกเครื่องหมาย
 EditWorkspaceText.RibbonAutoIncrement	เพิ่มเลขอัตโนมัติ
 EditWorkspaceText.RibbonUsePdfPage	ใช้หน้า PDF…
 EditWorkspaceText.RibbonLinks	ลิงก์
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	แทนที่รูปภ�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	เปิด EPUB ฉบับแก้ไขเพื่อแก้ไขข้อมูลเมตาของแพ็กเกจ
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	นำฉบับร่างของเอกสารแพ็กเกจไปใช้หรือละทิ้งก่อนแก้ไขข้อมูลเมตา
 EpubStructureText.EditBookMetadata	แก้ไขข้อมูลเมตาของหนังสือ
+EpubStructureText.RibbonBookLanguage	ภาษาของหนังสือ
+EpubStructureText.RibbonIdentifiers	ตัวระบุ
 EpubStructureText.AddADocumentAfterTheSelection	เพิ่มเอกสารต่อจากเอกสารที่เลือก
 EpubStructureText.RenameTheSelectedFile	เปลี่ยนชื่อไฟล์ที่เลือก
 EpubStructureText.RemoveTheSelectedFile	เอาไฟล์ที่เลือกออก
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	กำหนดเอง
 FormattingText.RibbonCustomizeBookColors	กำหนดสีหนังสือเอง
 FormattingText.RibbonExportBookDesign	ส่งออกดีไซน์หนังสือ
 FormattingText.RibbonRenameBookDesign	เปลี่ยนชื่อดีไซน์หนังสือ
+FormattingText.RibbonDuplicateStyle	ทำสำเนาสไตล์
+FormattingText.RibbonRenameStyle	เปลี่ยนชื่อสไตล์
+FormattingText.RibbonDuplicateBookDesign	ทำสำเนาดีไซน์หนังสือ
 FormattingText.RibbonRestoreOriginalBookDesign	คืนค่าดีไซน์หนังสือดั้งเดิม
 FormattingText.RibbonPageBreak	ตัวแบ่งหน้า
 MarkupErrors.UnsupportedListCounter	ตัวนับของรายการนี้เกินช่วงจำนวนเต็มที่รองรับ ตรวจทานการใส่หมายเลขในมุมมองโค้ด
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	สิ่งพิมพ์
 PublishingText.RibbonPublishing	การเผยแพร่
 PublishingText.RibbonPreflight	การตรวจก่อนพิมพ์
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	พิมพ์ / PDF
 PublishingText.RibbonExportGroup	ส่งออก
 ReadingText.AnnotationColor	สี
 ReadingText.AnnotationColorBlue	น้ำเงิน
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	บท
 ReadingText.RibbonCleanScreen	หน้าจอโล่ง
 ReadingText.RibbonDraw	วาด
 ReadingText.RibbonFlow	การเรียงข้อความ
-ReadingText.RibbonHighlightText	ไฮไลต์
+ReadingText.RibbonHighlightText	เพิ่มไฮไลต์
+ReadingText.JustifyReadingText	จัดข้อความที่อ่านเต็มแนว
 ReadingText.RibbonMargins	ระยะขอบ
 ReadingText.RibbonNavigation	การนำทาง
 ReadingText.RibbonReading	การอ่าน
 ReadingText.RibbonReviewMarks	เครื่องหมายตรวจทาน
 ReadingText.RibbonSourcePages	หน้าฉบับพิมพ์
 ReadingText.RibbonTextMarks	เครื่องหมายข้อความ
-ReadingText.RibbonUnderlineText	ขีดเส้นใต้
+ReadingText.RibbonUnderlineText	เพิ่มเส้นใต้
 ReadingText.AnnotationMarginNarrower	ลดความกว้างขอบบันทึกย่อ
 ReadingText.AnnotationMarginWider	เพิ่มความกว้างขอบบันทึกย่อ
 ReadingText.OpenATextResourceToAddABookmark	เปิดทรัพยากรข้อความเพื่อเพิ่มบุ๊กมาร์ก
@@ -4027,19 +4029,14 @@ RibbonText.Size	ขนาด
 RibbonText.Structure	โครงสร้าง
 RibbonText.Table	ตาราง
 RibbonText.ValidationProfileCommand	โปรไฟล์
-RibbonText.RibbonTocEntry	รายการสารบัญ
 RibbonText.RibbonReferences	รายการอ้างอิง
 RibbonText.RibbonHyperlink	ไฮเปอร์ลิงก์
 RibbonText.RibbonEditCss	แก้ไข CSS
 RibbonText.RibbonWholeBook	ทั้งเล่ม
 RibbonText.RibbonSourceScope	ขอบเขตซอร์ส
 RibbonText.RibbonApplySelected	นำที่เลือกไปใช้
-RibbonText.RibbonApplyAll	นำทั้งหมดไปใช้
 RibbonText.RibbonEditToc	แก้ไขสารบัญ
 RibbonText.RibbonSpineOrder	ลำดับการอ่าน
-RibbonText.RibbonBookLanguage	ภาษาของหนังสือ
-RibbonText.RibbonCover	ปก
-RibbonText.RibbonIdentifiers	ตัวระบุ
 RibbonText.RibbonPackage	แพ็กเกจ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	เพิ่มคำ
 RibbonText.RibbonIgnore	ละเว้น
 RibbonText.RibbonReplacementLists	รายการแทนที่…
 RibbonText.RibbonAutocorrect	แก้ไขอัตโนมัติ
-RibbonText.RibbonFixOcrErrors	แก้ข้อผิดพลาด OCR
-RibbonText.RibbonNormalizeTypography	ปรับการจัดตัวอักษรให้เป็นมาตรฐาน
 RibbonText.RibbonCleanup	การล้างส่วนเกิน
 RibbonText.RibbonOptions	ตัวเลือก…
 RibbonText.RibbonTextCleanup	การล้างส่วนเกินในข้อความ

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Pande 3
 CompareWorkspaceText.Sources	Vyanzo
 CompareWorkspaceText.BatchReview	Ukaguzi wa mkupuo
 CompareWorkspaceText.RibbonChooseFile	Chagua faili…
-CompareWorkspaceText.RibbonSourceProperties	Sifa za chanzo
 CompareWorkspaceText.RibbonRemoveSource	Ondoa chanzo
 CompareWorkspaceText.RibbonOriginalOcr	OCR ya Asilia
 CompareWorkspaceText.RibbonCurrentEpub	EPUB ya sasa
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Alama ya ukurasa
 EditWorkspaceText.RibbonFormat	Umbizo
 EditWorkspaceText.RibbonOutput	Matokeo
 EditWorkspaceText.RibbonPasteAsPlainText	Bandika kama maandishi matupu
-EditWorkspaceText.RibbonPasteSpecial	Bandika maalum…
 EditWorkspaceText.RibbonFormatPainter	Kinakili umbizo
 EditWorkspaceText.RibbonDecreaseIndent	Punguza ujongezaji
 EditWorkspaceText.RibbonIncreaseIndent	Ongeza ujongezaji
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Ingiza jedwali…
 EditWorkspaceText.RibbonFromClipboard	Kutoka ubao wa kunakili
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Alama
-EditWorkspaceText.RibbonInsertMarker	Ingiza alama
 EditWorkspaceText.RibbonAutoIncrement	Ongeza nambari otomatiki
 EditWorkspaceText.RibbonUsePdfPage	Tumia ukurasa wa PDF…
 EditWorkspaceText.RibbonLinks	Viungo
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Badilisha picha au fonti iliyoch
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Fungua Marekebisho ya EPUB ili uhariri metadata ya kifurushi chake.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Tekeleza au tupa rasimu ya hati ya kifurushi kabla ya kuhariri metadata.
 EpubStructureText.EditBookMetadata	Hariri metadata ya kitabu
+EpubStructureText.RibbonBookLanguage	Lugha ya kitabu
+EpubStructureText.RibbonIdentifiers	Vitambulisho
 EpubStructureText.AddADocumentAfterTheSelection	Ongeza hati baada ya iliyochaguliwa
 EpubStructureText.RenameTheSelectedFile	Badilisha jina la faili iliyochaguliwa
 EpubStructureText.RemoveTheSelectedFile	Ondoa faili iliyochaguliwa
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Maalum
 FormattingText.RibbonCustomizeBookColors	Geuza rangi za kitabu kukufaa
 FormattingText.RibbonExportBookDesign	Safirisha usanifu wa kitabu
 FormattingText.RibbonRenameBookDesign	Badilisha jina la usanifu wa kitabu
+FormattingText.RibbonDuplicateStyle	Rudufisha mtindo
+FormattingText.RibbonRenameStyle	Badilisha jina la mtindo
+FormattingText.RibbonDuplicateBookDesign	Rudufisha usanifu wa kitabu
 FormattingText.RibbonRestoreOriginalBookDesign	Rejesha usanifu wa awali wa kitabu
 FormattingText.RibbonPageBreak	Kigawa ukurasa
 MarkupErrors.UnsupportedListCounter	Kihesabu cha orodha hii kinazidi masafa ya nambari kamili yanayotumika. Kagua nambari zake katika Msimbo.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Chapisho
 PublishingText.RibbonPublishing	Uchapishaji
 PublishingText.RibbonPreflight	Ukaguzi kabla ya kuchapa
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Chapa / PDF
 PublishingText.RibbonExportGroup	Safirisha
 ReadingText.AnnotationColor	Rangi
 ReadingText.AnnotationColorBlue	Bluu
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Sura
 ReadingText.RibbonCleanScreen	Skrini safi
 ReadingText.RibbonDraw	Chora
 ReadingText.RibbonFlow	Mtiririko
-ReadingText.RibbonHighlightText	Angazia
+ReadingText.RibbonHighlightText	Ongeza mwangaza
+ReadingText.JustifyReadingText	Sawazisha maandishi ya kusoma pande zote
 ReadingText.RibbonMargins	Pambizo
 ReadingText.RibbonNavigation	Urambazaji
 ReadingText.RibbonReading	Usomaji
 ReadingText.RibbonReviewMarks	Alama za ukaguzi
 ReadingText.RibbonSourcePages	Kurasa za chanzo
 ReadingText.RibbonTextMarks	Alama za maandishi
-ReadingText.RibbonUnderlineText	Pigia mstari
+ReadingText.RibbonUnderlineText	Ongeza mstari wa chini
 ReadingText.AnnotationMarginNarrower	Punguza pambizo ya madokezo
 ReadingText.AnnotationMarginWider	Panua pambizo ya madokezo
 ReadingText.OpenATextResourceToAddABookmark	Fungua rasilimali ya maandishi ili kuongeza alamisho.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Ukubwa
 RibbonText.Structure	Muundo
 RibbonText.Table	Jedwali
 RibbonText.ValidationProfileCommand	Wasifu
-RibbonText.RibbonTocEntry	Kiingizo cha Yaliyomo
 RibbonText.RibbonReferences	Marejeleo
 RibbonText.RibbonHyperlink	Kiungo cha wavuti
 RibbonText.RibbonEditCss	Hariri CSS
 RibbonText.RibbonWholeBook	Kitabu kizima
 RibbonText.RibbonSourceScope	Mawanda ya chanzo
 RibbonText.RibbonApplySelected	Tekeleza teule
-RibbonText.RibbonApplyAll	Tekeleza zote
 RibbonText.RibbonEditToc	Hariri Yaliyomo
 RibbonText.RibbonSpineOrder	Mfuatano wa usomaji
-RibbonText.RibbonBookLanguage	Lugha ya kitabu
-RibbonText.RibbonCover	Jalada
-RibbonText.RibbonIdentifiers	Vitambulisho
 RibbonText.RibbonPackage	Kifurushi
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Ongeza neno
 RibbonText.RibbonIgnore	Puuza
 RibbonText.RibbonReplacementLists	Orodha za vibadala…
 RibbonText.RibbonAutocorrect	Sahihisha kiotomatiki
-RibbonText.RibbonFixOcrErrors	Sahihisha OCR
-RibbonText.RibbonNormalizeTypography	Sanifisha taipografia
 RibbonText.RibbonCleanup	Usafishaji
 RibbonText.RibbonOptions	Chaguo…
 RibbonText.RibbonTextCleanup	Usafishaji wa maandishi

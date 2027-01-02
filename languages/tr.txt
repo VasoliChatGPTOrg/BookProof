@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 yönlü
 CompareWorkspaceText.Sources	Kaynaklar
 CompareWorkspaceText.BatchReview	Toplu inceleme
 CompareWorkspaceText.RibbonChooseFile	Dosya seç…
-CompareWorkspaceText.RibbonSourceProperties	Kaynak özellikleri
 CompareWorkspaceText.RibbonRemoveSource	Kaynağı kaldır
 CompareWorkspaceText.RibbonOriginalOcr	Orijinal OCR
 CompareWorkspaceText.RibbonCurrentEpub	Mevcut EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Sayfa işareti
 EditWorkspaceText.RibbonFormat	Biçimlendirme
 EditWorkspaceText.RibbonOutput	Çıktı
 EditWorkspaceText.RibbonPasteAsPlainText	Düz metin yapıştır
-EditWorkspaceText.RibbonPasteSpecial	Özel yapıştır…
 EditWorkspaceText.RibbonFormatPainter	Biçim boyacısı
 EditWorkspaceText.RibbonDecreaseIndent	Girintiyi azalt
 EditWorkspaceText.RibbonIncreaseIndent	Girintiyi artır
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Tablo ekle…
 EditWorkspaceText.RibbonFromClipboard	Panodan
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Simge
-EditWorkspaceText.RibbonInsertMarker	İşaret ekle
 EditWorkspaceText.RibbonAutoIncrement	Otomatik artır
 EditWorkspaceText.RibbonUsePdfPage	PDF sayfasını kullan…
 EditWorkspaceText.RibbonLinks	Bağlantılar
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Seçili resmi veya yazı tipini 
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Paket meta verilerini düzenlemek için bir EPUB revizyonu açın.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Meta verileri düzenlemeden önce paket belgesinin taslağını uygulayın veya atın.
 EpubStructureText.EditBookMetadata	Kitabın meta verilerini düzenle
+EpubStructureText.RibbonBookLanguage	Kitap dili
+EpubStructureText.RibbonIdentifiers	Tanımlayıcılar
 EpubStructureText.AddADocumentAfterTheSelection	Seçili belgeden sonra belge ekle
 EpubStructureText.RenameTheSelectedFile	Seçili dosyayı yeniden adlandır
 EpubStructureText.RemoveTheSelectedFile	Seçili dosyayı kaldır
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Özel
 FormattingText.RibbonCustomizeBookColors	Kitap renklerini özelleştir
 FormattingText.RibbonExportBookDesign	Kitap tasarımını dışa aktar
 FormattingText.RibbonRenameBookDesign	Kitap tasarımını yeniden adlandır
+FormattingText.RibbonDuplicateStyle	Stili çoğalt
+FormattingText.RibbonRenameStyle	Stili yeniden adlandır
+FormattingText.RibbonDuplicateBookDesign	Kitap tasarımını çoğalt
 FormattingText.RibbonRestoreOriginalBookDesign	Kitabın özgün tasarımını geri yükle
 FormattingText.RibbonPageBreak	Sayfa sonu
 MarkupErrors.UnsupportedListCounter	Bu listenin sayacı desteklenen tam sayı aralığını aşıyor. Numaralandırmasını Kod görünümünde inceleyin.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Yayın
 PublishingText.RibbonPublishing	Yayımlama
 PublishingText.RibbonPreflight	Baskı ön denetimi
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Yazdır / PDF
 PublishingText.RibbonExportGroup	Dışa aktar
 ReadingText.AnnotationColor	Renk
 ReadingText.AnnotationColorBlue	Mavi
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Bölümler
 ReadingText.RibbonCleanScreen	Sade ekran
 ReadingText.RibbonDraw	Çiz
 ReadingText.RibbonFlow	Akış
-ReadingText.RibbonHighlightText	Vurgu
+ReadingText.RibbonHighlightText	Vurgu ekle
+ReadingText.JustifyReadingText	Okuma metnini iki yana yasla
 ReadingText.RibbonMargins	Kenar boşlukları
 ReadingText.RibbonNavigation	Gezinti
 ReadingText.RibbonReading	Okuma
 ReadingText.RibbonReviewMarks	İnceleme işaretleri
 ReadingText.RibbonSourcePages	Kaynak sayfalar
 ReadingText.RibbonTextMarks	Metin işaretleri
-ReadingText.RibbonUnderlineText	Altı çizili
+ReadingText.RibbonUnderlineText	Alt çizgi ekle
 ReadingText.AnnotationMarginNarrower	Not kenar boşluğunu daralt
 ReadingText.AnnotationMarginWider	Not kenar boşluğunu genişlet
 ReadingText.OpenATextResourceToAddABookmark	Yer işareti eklemek için bir metin dosyası açın.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Boyut
 RibbonText.Structure	Yapı
 RibbonText.Table	Tablo
 RibbonText.ValidationProfileCommand	Profil
-RibbonText.RibbonTocEntry	İçindekiler girdisi
 RibbonText.RibbonReferences	Başvurular
 RibbonText.RibbonHyperlink	Köprü
 RibbonText.RibbonEditCss	CSS’yi düzenle
 RibbonText.RibbonWholeBook	Tüm kitap
 RibbonText.RibbonSourceScope	Kaynak kapsamı
 RibbonText.RibbonApplySelected	Seçilenleri uygula
-RibbonText.RibbonApplyAll	Tümünü uygula
 RibbonText.RibbonEditToc	İçindekileri düzenle
 RibbonText.RibbonSpineOrder	Okuma sırası
-RibbonText.RibbonBookLanguage	Kitap dili
-RibbonText.RibbonCover	Kapak
-RibbonText.RibbonIdentifiers	Tanımlayıcılar
 RibbonText.RibbonPackage	Paket
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Sözcük ekle
 RibbonText.RibbonIgnore	Yoksay
 RibbonText.RibbonReplacementLists	Değiştirme listeleri…
 RibbonText.RibbonAutocorrect	Otomatik düzeltme
-RibbonText.RibbonFixOcrErrors	OCR hatalarını düzelt
-RibbonText.RibbonNormalizeTypography	Tipografiyi normalleştir
 RibbonText.RibbonCleanup	Temizleme
 RibbonText.RibbonOptions	Seçenekler…
 RibbonText.RibbonTextCleanup	Metin temizleme

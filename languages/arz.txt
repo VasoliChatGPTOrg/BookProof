@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	تلات أطراف
 CompareWorkspaceText.Sources	المصادر
 CompareWorkspaceText.BatchReview	مراجعة بالجملة
 CompareWorkspaceText.RibbonChooseFile	اختار ملف…
-CompareWorkspaceText.RibbonSourceProperties	خصائص المصدر
 CompareWorkspaceText.RibbonRemoveSource	شيل المصدر
 CompareWorkspaceText.RibbonOriginalOcr	OCR الأصلي
 CompareWorkspaceText.RibbonCurrentEpub	الـ EPUB الحالي
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	علامة صفحة
 EditWorkspaceText.RibbonFormat	التنسيق
 EditWorkspaceText.RibbonOutput	الناتج
 EditWorkspaceText.RibbonPasteAsPlainText	الزق كنص عادي
-EditWorkspaceText.RibbonPasteSpecial	الزق مخصوص…
 EditWorkspaceText.RibbonFormatPainter	ناسخ التنسيق
 EditWorkspaceText.RibbonDecreaseIndent	قلل الإزاحة
 EditWorkspaceText.RibbonIncreaseIndent	زوّد الإزاحة
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	حط جدول…
 EditWorkspaceText.RibbonFromClipboard	من الحافظة
 EditWorkspaceText.RibbonUnicode	يونيكود…
 EditWorkspaceText.RibbonSymbol	رمز
-EditWorkspaceText.RibbonInsertMarker	حط علامة
 EditWorkspaceText.RibbonAutoIncrement	ترقيم أوتوماتيك
 EditWorkspaceText.RibbonUsePdfPage	استخدم صفحة PDF…
 EditWorkspaceText.RibbonLinks	اللينكات
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	بدّل الصورة أو ال�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	افتح نسخة متعدلة EPUB علشان تعدّل البيانات الوصفية بتاعة الحزمة.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	طبّق مسودة مستند الحزمة أو ارميها قبل ما تعدّل البيانات الوصفية.
 EpubStructureText.EditBookMetadata	عدّل البيانات الوصفية للكتاب
+EpubStructureText.RibbonBookLanguage	لغة الكتاب
+EpubStructureText.RibbonIdentifiers	المعرّفات
 EpubStructureText.AddADocumentAfterTheSelection	ضيف مستند بعد المستند المحدد
 EpubStructureText.RenameTheSelectedFile	غيّر اسم الملف المحدد
 EpubStructureText.RemoveTheSelectedFile	شيل الملف المحدد
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	مخصص
 FormattingText.RibbonCustomizeBookColors	خصص ألوان الكتاب
 FormattingText.RibbonExportBookDesign	صدّر تصميم الكتاب
 FormattingText.RibbonRenameBookDesign	غيّر اسم تصميم الكتاب
+FormattingText.RibbonDuplicateStyle	كرر الستايل
+FormattingText.RibbonRenameStyle	غيّر اسم الستايل
+FormattingText.RibbonDuplicateBookDesign	كرر تصميم الكتاب
 FormattingText.RibbonRestoreOriginalBookDesign	رجّع التصميم الأصلي للكتاب
 FormattingText.RibbonPageBreak	فاصل صفحات
 MarkupErrors.UnsupportedListCounter	عدّاد القايمة دي أكبر من مدى الأعداد المدعوم. راجع الترقيم بتاعها في “الكود”.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	الإصدارة
 PublishingText.RibbonPublishing	النشر
 PublishingText.RibbonPreflight	فحص قبل الطباعة
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	طباعة / PDF
 PublishingText.RibbonExportGroup	صدّر
 ReadingText.AnnotationColor	اللون
 ReadingText.AnnotationColorBlue	أزرق
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	الفصول
 ReadingText.RibbonCleanScreen	شاشة صافية
 ReadingText.RibbonDraw	ارسم
 ReadingText.RibbonFlow	الانسياب
-ReadingText.RibbonHighlightText	ظلّل
+ReadingText.RibbonHighlightText	ضيف تظليل
+ReadingText.JustifyReadingText	ضبط نص القراية من الناحيتين
 ReadingText.RibbonMargins	الهوامش
 ReadingText.RibbonNavigation	التنقل
 ReadingText.RibbonReading	القراية
 ReadingText.RibbonReviewMarks	علامات المراجعة
 ReadingText.RibbonSourcePages	صفحات المصدر
 ReadingText.RibbonTextMarks	علامات النص
-ReadingText.RibbonUnderlineText	تحته خط
+ReadingText.RibbonUnderlineText	ضيف خط تحت النص
 ReadingText.AnnotationMarginNarrower	هامش ملاحظات أضيق
 ReadingText.AnnotationMarginWider	هامش ملاحظات أوسع
 ReadingText.OpenATextResourceToAddABookmark	افتح مورد نصي علشان تضيف علامة قراية.
@@ -4027,19 +4029,14 @@ RibbonText.Size	الحجم
 RibbonText.Structure	البنية
 RibbonText.Table	جدول
 RibbonText.ValidationProfileCommand	بروفايل
-RibbonText.RibbonTocEntry	بند محتويات
 RibbonText.RibbonReferences	المراجع
 RibbonText.RibbonHyperlink	لينك تشعبي
 RibbonText.RibbonEditCss	عدّل CSS
 RibbonText.RibbonWholeBook	الكتاب كله
 RibbonText.RibbonSourceScope	نطاق المصدر
 RibbonText.RibbonApplySelected	طبّق المحدد
-RibbonText.RibbonApplyAll	طبّق الكل
 RibbonText.RibbonEditToc	عدّل المحتويات
 RibbonText.RibbonSpineOrder	ترتيب القراية
-RibbonText.RibbonBookLanguage	لغة الكتاب
-RibbonText.RibbonCover	الغلاف
-RibbonText.RibbonIdentifiers	المعرّفات
 RibbonText.RibbonPackage	الحزمة
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	ضيف كلمة
 RibbonText.RibbonIgnore	اتجاهل
 RibbonText.RibbonReplacementLists	قوايم التبديل…
 RibbonText.RibbonAutocorrect	تصحيح أوتوماتيك
-RibbonText.RibbonFixOcrErrors	صلّح أخطاء OCR
-RibbonText.RibbonNormalizeTypography	وحّد التيبوغرافيا
 RibbonText.RibbonCleanup	التنضيف
 RibbonText.RibbonOptions	الاختيارات…
 RibbonText.RibbonTextCleanup	تنضيف النص

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	תלתה
 CompareWorkspaceText.Sources	מבועיא
 CompareWorkspaceText.BatchReview	עיון כחדה
 CompareWorkspaceText.RibbonChooseFile	בחר מגלה…
-CompareWorkspaceText.RibbonSourceProperties	קניני מבועא
 CompareWorkspaceText.RibbonRemoveSource	העדי מבועא
 CompareWorkspaceText.RibbonOriginalOcr	OCR עתיקא
 CompareWorkspaceText.RibbonCurrentEpub	EPUB די כען
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	רשם דפא
 EditWorkspaceText.RibbonFormat	צורת כתבא
 EditWorkspaceText.RibbonOutput	הנפקתא
 EditWorkspaceText.RibbonPasteAsPlainText	הדבק כתב פשיט
-EditWorkspaceText.RibbonPasteSpecial	הדבק כבחירתך…
 EditWorkspaceText.RibbonFormatPainter	היבל צורת כתבא
 EditWorkspaceText.RibbonDecreaseIndent	הזער הרחקתא
 EditWorkspaceText.RibbonIncreaseIndent	רבי הרחקתא
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	שים לוח…
 EditWorkspaceText.RibbonFromClipboard	מן כיסא
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	רשמא
-EditWorkspaceText.RibbonInsertMarker	שים רשם
 EditWorkspaceText.RibbonAutoIncrement	הוסף חד מן נפשה
 EditWorkspaceText.RibbonUsePdfPage	עבד בדף PDF…
 EditWorkspaceText.RibbonLinks	קטריא
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	החלף צלמא או זן את
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	פתח EPUB די תקינא להשניה מנדע תבתה.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	הקים או רמי גלם נשתון תבתא מן קדמת שנוי מנדע ספרא.
 EpubStructureText.EditBookMetadata	השני מנדע ספרא
+EpubStructureText.RibbonBookLanguage	לשן ספרא
+EpubStructureText.RibbonIdentifiers	שמהן יחידן
 EpubStructureText.AddADocumentAfterTheSelection	הוסף נשתון בתר בחירא
 EpubStructureText.RenameTheSelectedFile	השני שם מגלתא בחירתא
 EpubStructureText.RemoveTheSelectedFile	העדי מגלתא בחירתא
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	כרעותך
 FormattingText.RibbonCustomizeBookColors	גוני ספרא כרעותך
 FormattingText.RibbonExportBookDesign	הנפק בנין ספרא
 FormattingText.RibbonRenameBookDesign	השני שם בנין ספרא
+FormattingText.RibbonDuplicateStyle	כפל צורתא
+FormattingText.RibbonRenameStyle	השני שם צורתא
+FormattingText.RibbonDuplicateBookDesign	כפל בנין ספרא
 FormattingText.RibbonRestoreOriginalBookDesign	התב בנין ספרא עתיקא
 FormattingText.RibbonPageBreak	פסק דפא
 MarkupErrors.UnsupportedListCounter	מנין רשימתא דא רב מן תחום מנינין די BookProof ידע. עין מנינה בעקרא.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	הכרזתא
 PublishingText.RibbonPublishing	הכרזתא
 PublishingText.RibbonPreflight	בחינת חתמא
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	חתם / PDF
 PublishingText.RibbonExportGroup	הנפק
 ReadingText.AnnotationColor	גונא
 ReadingText.AnnotationColorBlue	תכלא
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	פרקיא
 ReadingText.RibbonCleanScreen	מסכא נקא
 ReadingText.RibbonDraw	רשם
 ReadingText.RibbonFlow	מהך כתבא
-ReadingText.RibbonHighlightText	צבע
+ReadingText.RibbonHighlightText	הוסף צבע
+ReadingText.JustifyReadingText	סדר מקרא לתרין סטרין
 ReadingText.RibbonMargins	שפתא
 ReadingText.RibbonNavigation	מהכא
 ReadingText.RibbonReading	מקרא
 ReadingText.RibbonReviewMarks	רשמי עיונא
 ReadingText.RibbonSourcePages	דפי מבועא
 ReadingText.RibbonTextMarks	רשמי כתבא
-ReadingText.RibbonUnderlineText	קו תחתי
+ReadingText.RibbonUnderlineText	הוסף קו תחתי
 ReadingText.AnnotationMarginNarrower	זער שפת פשריא
 ReadingText.AnnotationMarginWider	רבי שפת פשריא
 ReadingText.OpenATextResourceToAddABookmark	פתח מגלת כתב להוספת רשם דכרון.
@@ -4027,19 +4029,14 @@ RibbonText.Size	משחתא
 RibbonText.Structure	אשרנא
 RibbonText.Table	לוחא
 RibbonText.ValidationProfileCommand	צרורא
-RibbonText.RibbonTocEntry	ראש פרקא
 RibbonText.RibbonReferences	דכרוני ספריא
 RibbonText.RibbonHyperlink	קטרא
 RibbonText.RibbonEditCss	השני CSS
 RibbonText.RibbonWholeBook	כל ספרא
 RibbonText.RibbonSourceScope	תחום מבועא
 RibbonText.RibbonApplySelected	הקים בחירא
-RibbonText.RibbonApplyAll	הקים כלא
 RibbonText.RibbonEditToc	השני ראשי פרקיא
 RibbonText.RibbonSpineOrder	סדר מקרא
-RibbonText.RibbonBookLanguage	לשן ספרא
-RibbonText.RibbonCover	כסויא
-RibbonText.RibbonIdentifiers	שמהן יחידן
 RibbonText.RibbonPackage	תבתא
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	הוסף מלה
 RibbonText.RibbonIgnore	שבק
 RibbonText.RibbonReplacementLists	רשימת חלפיא…
 RibbonText.RibbonAutocorrect	תקון מן נפשה
-RibbonText.RibbonFixOcrErrors	תקן שלות OCR
-RibbonText.RibbonNormalizeTypography	סדר צורת אתיא
 RibbonText.RibbonCleanup	דכותא
 RibbonText.RibbonOptions	בחירתא…
 RibbonText.RibbonTextCleanup	דכות כתבא

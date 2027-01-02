@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Háromutas
 CompareWorkspaceText.Sources	Források
 CompareWorkspaceText.BatchReview	Kötegelt átnézés
 CompareWorkspaceText.RibbonChooseFile	Fájl választása…
-CompareWorkspaceText.RibbonSourceProperties	Forrás tulajdonságai
 CompareWorkspaceText.RibbonRemoveSource	Forrás eltávolítása
 CompareWorkspaceText.RibbonOriginalOcr	Eredeti OCR
 CompareWorkspaceText.RibbonCurrentEpub	Aktuális EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Oldaljelölő
 EditWorkspaceText.RibbonFormat	Formázás
 EditWorkspaceText.RibbonOutput	Kimenet
 EditWorkspaceText.RibbonPasteAsPlainText	Egyszerű szöveg beillesztése
-EditWorkspaceText.RibbonPasteSpecial	Irányított beillesztés…
 EditWorkspaceText.RibbonFormatPainter	Formátummásoló
 EditWorkspaceText.RibbonDecreaseIndent	Behúzás csökkentése
 EditWorkspaceText.RibbonIncreaseIndent	Behúzás növelése
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Táblázat beszúrása…
 EditWorkspaceText.RibbonFromClipboard	Vágólapról
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Szimbólum
-EditWorkspaceText.RibbonInsertMarker	Jelölő beszúrása
 EditWorkspaceText.RibbonAutoIncrement	Automatikus növelés
 EditWorkspaceText.RibbonUsePdfPage	PDF-oldal használata…
 EditWorkspaceText.RibbonLinks	Linkek
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	A kijelölt kép vagy betűtípu
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Nyisson meg egy EPUB-revíziót a csomag metaadatainak szerkesztéséhez.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	A metaadatok szerkesztése előtt alkalmazza vagy vesse el a csomagdokumentum piszkozatát.
 EpubStructureText.EditBookMetadata	Könyv metaadatainak szerkesztése
+EpubStructureText.RibbonBookLanguage	Könyv nyelve
+EpubStructureText.RibbonIdentifiers	Azonosítók
 EpubStructureText.AddADocumentAfterTheSelection	Dokumentum hozzáadása a kijelölt után
 EpubStructureText.RenameTheSelectedFile	A kijelölt fájl átnevezése
 EpubStructureText.RemoveTheSelectedFile	A kijelölt fájl eltávolítása
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Egyéni
 FormattingText.RibbonCustomizeBookColors	Könyvszínek testreszabása
 FormattingText.RibbonExportBookDesign	Könyvterv exportálása
 FormattingText.RibbonRenameBookDesign	Könyvterv átnevezése
+FormattingText.RibbonDuplicateStyle	Stílus duplikálása
+FormattingText.RibbonRenameStyle	Stílus átnevezése
+FormattingText.RibbonDuplicateBookDesign	Könyvterv duplikálása
 FormattingText.RibbonRestoreOriginalBookDesign	Eredeti könyvterv visszaállítása
 FormattingText.RibbonPageBreak	Oldaltörés
 MarkupErrors.UnsupportedListCounter	A lista számlálója meghaladja a támogatott egész számok tartományát. Nézze át a számozását a Kód nézetben.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Kiadvány
 PublishingText.RibbonPublishing	Közzététel
 PublishingText.RibbonPreflight	Előzetes ellenőrzés
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Nyomtatás / PDF
 PublishingText.RibbonExportGroup	Exportálás
 ReadingText.AnnotationColor	Szín
 ReadingText.AnnotationColorBlue	Kék
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Fejezetek
 ReadingText.RibbonCleanScreen	Tiszta képernyő
 ReadingText.RibbonDraw	Rajzolás
 ReadingText.RibbonFlow	Tördelés
-ReadingText.RibbonHighlightText	Kiemelés
+ReadingText.RibbonHighlightText	Kiemelés hozzáadása
+ReadingText.JustifyReadingText	Olvasott szöveg sorkizárása
 ReadingText.RibbonMargins	Margók
 ReadingText.RibbonNavigation	Navigáció
 ReadingText.RibbonReading	Olvasás
 ReadingText.RibbonReviewMarks	Korrektúrajelek
 ReadingText.RibbonSourcePages	Forrásoldalak
 ReadingText.RibbonTextMarks	Szövegjelölések
-ReadingText.RibbonUnderlineText	Aláhúzás
+ReadingText.RibbonUnderlineText	Aláhúzás hozzáadása
 ReadingText.AnnotationMarginNarrower	Keskenyebb jegyzetmargó
 ReadingText.AnnotationMarginWider	Szélesebb jegyzetmargó
 ReadingText.OpenATextResourceToAddABookmark	Könyvjelző hozzáadásához nyisson meg egy szöveges erőforrást.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Méret
 RibbonText.Structure	Szerkezet
 RibbonText.Table	Táblázat
 RibbonText.ValidationProfileCommand	Profil
-RibbonText.RibbonTocEntry	Tartalomtétel
 RibbonText.RibbonReferences	Forrástételek
 RibbonText.RibbonHyperlink	Hiperhivatkozás
 RibbonText.RibbonEditCss	CSS szerkesztése
 RibbonText.RibbonWholeBook	Teljes könyv
 RibbonText.RibbonSourceScope	Forrás hatóköre
 RibbonText.RibbonApplySelected	Kijelöltek alkalmazása
-RibbonText.RibbonApplyAll	Összes alkalmazása
 RibbonText.RibbonEditToc	Tartalom szerk.
 RibbonText.RibbonSpineOrder	Olvasási sorrend
-RibbonText.RibbonBookLanguage	Könyv nyelve
-RibbonText.RibbonCover	Borító
-RibbonText.RibbonIdentifiers	Azonosítók
 RibbonText.RibbonPackage	Csomag
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Szó hozzáadása
 RibbonText.RibbonIgnore	Mellőzés
 RibbonText.RibbonReplacementLists	Cserelisták…
 RibbonText.RibbonAutocorrect	Automatikus javítás
-RibbonText.RibbonFixOcrErrors	OCR-hibák javítása
-RibbonText.RibbonNormalizeTypography	Tipográfia egységesítése
 RibbonText.RibbonCleanup	Tisztítás
 RibbonText.RibbonOptions	Beállítások…
 RibbonText.RibbonTextCleanup	Szövegtisztítás

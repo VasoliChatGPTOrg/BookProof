@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 surse
 CompareWorkspaceText.Sources	Surse
 CompareWorkspaceText.BatchReview	Revizuire în lot
 CompareWorkspaceText.RibbonChooseFile	Alegere fișier…
-CompareWorkspaceText.RibbonSourceProperties	Proprietăți sursă
 CompareWorkspaceText.RibbonRemoveSource	Eliminare sursă
 CompareWorkspaceText.RibbonOriginalOcr	OCR original
 CompareWorkspaceText.RibbonCurrentEpub	EPUB curent
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Marcator de pagină
 EditWorkspaceText.RibbonFormat	Formatare
 EditWorkspaceText.RibbonOutput	Ieșire
 EditWorkspaceText.RibbonPasteAsPlainText	Lipire ca text simplu
-EditWorkspaceText.RibbonPasteSpecial	Lipire specială…
 EditWorkspaceText.RibbonFormatPainter	Descriptor de formate
 EditWorkspaceText.RibbonDecreaseIndent	Micșorare indent
 EditWorkspaceText.RibbonIncreaseIndent	Mărire indent
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Inserare tabel…
 EditWorkspaceText.RibbonFromClipboard	Din clipboard
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Simbol
-EditWorkspaceText.RibbonInsertMarker	Inserare marcator
 EditWorkspaceText.RibbonAutoIncrement	Incrementare automată
 EditWorkspaceText.RibbonUsePdfPage	Folosire pagină PDF…
 EditWorkspaceText.RibbonLinks	Linkuri
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Înlocuire imagine sau font sele
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Deschideți un fișier EPUB ca revizie pentru a-i edita metadatele pachetului.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Aplicați ciorna documentului de pachet sau renunțați la ea înainte de a edita metadatele.
 EpubStructureText.EditBookMetadata	Editare metadate carte
+EpubStructureText.RibbonBookLanguage	Limba cărții
+EpubStructureText.RibbonIdentifiers	Identificatori
 EpubStructureText.AddADocumentAfterTheSelection	Adăugare document după cel selectat
 EpubStructureText.RenameTheSelectedFile	Redenumire fișier selectat
 EpubStructureText.RemoveTheSelectedFile	Eliminare fișier selectat
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Particularizat
 FormattingText.RibbonCustomizeBookColors	Particularizare culori carte
 FormattingText.RibbonExportBookDesign	Export design de carte
 FormattingText.RibbonRenameBookDesign	Redenumire design de carte
+FormattingText.RibbonDuplicateStyle	Duplicare stil
+FormattingText.RibbonRenameStyle	Redenumire stil
+FormattingText.RibbonDuplicateBookDesign	Duplicare design de carte
 FormattingText.RibbonRestoreOriginalBookDesign	Restaurare design original al cărții
 FormattingText.RibbonPageBreak	Sfârșit de pagină
 MarkupErrors.UnsupportedListCounter	Contorul acestei liste depășește intervalul acceptat de numere întregi. Verificați-i numerotarea în „Cod”.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publicație
 PublishingText.RibbonPublishing	Publicare
 PublishingText.RibbonPreflight	Verificare prel.
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Imprimare / PDF
 PublishingText.RibbonExportGroup	Export
 ReadingText.AnnotationColor	Culoare
 ReadingText.AnnotationColorBlue	Albastru
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Capitole
 ReadingText.RibbonCleanScreen	Ecran liber
 ReadingText.RibbonDraw	Desenare
 ReadingText.RibbonFlow	Flux
-ReadingText.RibbonHighlightText	Evidențiere
+ReadingText.RibbonHighlightText	Adăugare evidențiere
+ReadingText.JustifyReadingText	Aliniere stânga-dreapta a textului citit
 ReadingText.RibbonMargins	Margini
 ReadingText.RibbonNavigation	Navigare
 ReadingText.RibbonReading	Citire
 ReadingText.RibbonReviewMarks	Marcaje de revizuire
 ReadingText.RibbonSourcePages	Pagini-sursă
 ReadingText.RibbonTextMarks	Marcaje în text
-ReadingText.RibbonUnderlineText	Subliniere
+ReadingText.RibbonUnderlineText	Adăugare subliniere
 ReadingText.AnnotationMarginNarrower	Margine pentru note mai îngustă
 ReadingText.AnnotationMarginWider	Margine pentru note mai lată
 ReadingText.OpenATextResourceToAddABookmark	Deschideți o resursă de text pentru a adăuga un semn de carte.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Dimensiune
 RibbonText.Structure	Structură
 RibbonText.Table	Tabel
 RibbonText.ValidationProfileCommand	Profil
-RibbonText.RibbonTocEntry	Intrare în cuprins
 RibbonText.RibbonReferences	Referințe
 RibbonText.RibbonHyperlink	Hyperlink
 RibbonText.RibbonEditCss	Editare CSS
 RibbonText.RibbonWholeBook	Toată cartea
 RibbonText.RibbonSourceScope	Domeniu sursă
 RibbonText.RibbonApplySelected	Aplicare selecție
-RibbonText.RibbonApplyAll	Aplicare totală
 RibbonText.RibbonEditToc	Editare cuprins
 RibbonText.RibbonSpineOrder	Ordine de citire
-RibbonText.RibbonBookLanguage	Limba cărții
-RibbonText.RibbonCover	Copertă
-RibbonText.RibbonIdentifiers	Identificatori
 RibbonText.RibbonPackage	Pachet
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Adăugare cuvânt
 RibbonText.RibbonIgnore	Ignorare
 RibbonText.RibbonReplacementLists	Liste de înlocuire…
 RibbonText.RibbonAutocorrect	AutoCorecție
-RibbonText.RibbonFixOcrErrors	Corectare erori OCR
-RibbonText.RibbonNormalizeTypography	Normalizare tipografie
 RibbonText.RibbonCleanup	Curățare
 RibbonText.RibbonOptions	Opțiuni…
 RibbonText.RibbonTextCleanup	Curățare text

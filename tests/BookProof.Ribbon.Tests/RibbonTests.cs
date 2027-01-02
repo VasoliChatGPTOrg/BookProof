@@ -253,8 +253,9 @@ public sealed class RibbonTests
         var checkingGroups = Groups( StudioRibbonTab.Validation, ( "checks", 0 ), ( "findings", 0 ), ( "profiles", 1 ) );
         Assert.True( sourceGroups[ "drafts" ].Items[ 0 ] is RibbonSplitButton { Id: "apply-drafts", Label: "sr/ApplyDrafts", Choices: [ ( _, "apply-selected-drafts" ), ( _, "apply-drafts" ) ] }, "Applying drafts keeps the primary action and both ordered scope choices" );
         Assert.True( sourceGroups[ "validation" ].Items[ 2 ] is RibbonColumn { Items: [ RibbonRow { Items: [ _, RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Icon, Label: "sr/CancelRunningValidation" } ] }, _ ] }
-            && checkingGroups[ "checks" ].Items[ 1 ] is RibbonColumn { Items: [ RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Small, Label: "sr/Cancel" }, _ ] },
-            "Both Cancel controls address one validation job with distinct accessible names" );
+            && checkingGroups[ "checks" ].Items[ 1 ] is RibbonColumn { Items: [ RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Small, Label: "sr/Cancel", Name: "sr/CancelRunningValidation" }, _ ] },
+            // #746, "give each action one identity": the short caption of the second control is not its name.
+            "Both Cancel controls address one validation job by one accessible name" );
         // #647 and #649: the shared check page describes preflight using the same portable button contract as other commands.
         Assert.True( checkingGroups[ "checks" ].Items.Last() is RibbonColumn { Items: [ RibbonButton { Id: "print-preflight", Label: "sr/PrintCommandPreflight", Icon: "print-preflight", Size: RibbonCommandSize.Small } ] }, "Validation presents print preflight as a localized small command" );
         var reviewTools = Groups( StudioRibbonTab.Proofing, ( "proofing", 0 ), ( "issues", 0 ), ( "language", 1 ), ( "dictionaries", 0 ), ( "checks", 1 ), ( "cleanup", 2 ) );

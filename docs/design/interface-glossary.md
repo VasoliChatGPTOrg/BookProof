@@ -32,7 +32,7 @@ Four words mean something else here than in everyday English:
 | Inspector | The panel with the properties of what is selected. | `UiText.Inspector` |
 | Recovery versions | Copies of unsaved work, kept in case the program ends unexpectedly. | `ShellText.RecoveryVersions` |
 | Annotations | A reader's own notes and highlights, which are not part of the book. | `ReadingText.RibbonAnnotations` |
-| Highlight | Colour laid over a passage by a reader. | `ReadingText.RibbonHighlightText` |
+| Highlight | Colour laid over a passage by a reader. | `DictionaryUiText.DictionaryPopupHighlight` |
 | Bookmarks | Places a reader marked in order to return to them. | `ReadingText.RibbonBookmarks` |
 | Ink | Handwriting and drawing over the page with a pen or a finger. | `ReadingText.RibbonInk` |
 

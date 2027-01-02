@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	lipu 3
 CompareWorkspaceText.Sources	lipu lukin
 CompareWorkspaceText.BatchReview	lukin pona pi ijo mute
 CompareWorkspaceText.RibbonChooseFile	wile e lipu ilo…
-CompareWorkspaceText.RibbonSourceProperties	sona ijo pi lipu lukin
 CompareWorkspaceText.RibbonRemoveSource	weka e lipu lukin
 CompareWorkspaceText.RibbonOriginalOcr	toki “OCR” mama
 CompareWorkspaceText.RibbonCurrentEpub	lipu “EPUB” ni
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	open pi lipu lili
 EditWorkspaceText.RibbonFormat	selo toki
 EditWorkspaceText.RibbonOutput	pana
 EditWorkspaceText.RibbonPasteAsPlainText	pana jo e toki taso
-EditWorkspaceText.RibbonPasteSpecial	pana jo pi nasin ante…
 EditWorkspaceText.RibbonFormatPainter	jo sama e selo
 EditWorkspaceText.RibbonDecreaseIndent	ma open lili
 EditWorkspaceText.RibbonIncreaseIndent	ma open suli
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	pana e sitelen leko…
 EditWorkspaceText.RibbonFromClipboard	tan poki jo
 EditWorkspaceText.RibbonUnicode	“Unicode”…
 EditWorkspaceText.RibbonSymbol	sitelen namako
-EditWorkspaceText.RibbonInsertMarker	pana e sitelen sona
 EditWorkspaceText.RibbonAutoIncrement	nanpa li suli tan ilo
 EditWorkspaceText.RibbonUsePdfPage	kepeken lipu lili “PDF”…
 EditWorkspaceText.RibbonLinks	linja tawa
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	esun e sitelen wile anu kulupu s
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	o open e lipu pona “EPUB”. ni la sina ken ante e sona lipu ona.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	o kepeken toki pali pi lipu lawa, anu o weka e ona. ni li pini la sina ken ante e sona lipu.
 EpubStructureText.EditBookMetadata	ante e sona lipu
+EpubStructureText.RibbonBookLanguage	nasin toki pi lipu suli
+EpubStructureText.RibbonIdentifiers	nimi nanpa
 EpubStructureText.AddADocumentAfterTheSelection	pana sin e lipu lon monsi pi lipu wile
 EpubStructureText.RenameTheSelectedFile	pana e nimi sin tawa lipu ilo wile
 EpubStructureText.RemoveTheSelectedFile	weka e lipu ilo wile
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	nasin sina
 FormattingText.RibbonCustomizeBookColors	ante e kule lipu
 FormattingText.RibbonExportBookDesign	pana weka e selo lipu
 FormattingText.RibbonRenameBookDesign	nimi sin tawa selo lipu
+FormattingText.RibbonDuplicateStyle	pali sama e nasin sitelen
+FormattingText.RibbonRenameStyle	pana e nimi sin tawa nasin sitelen
+FormattingText.RibbonDuplicateBookDesign	pali sama e selo lipu
 FormattingText.RibbonRestoreOriginalBookDesign	lon sin e selo lipu open
 FormattingText.RibbonPageBreak	lipu lili sin
 MarkupErrors.UnsupportedListCounter	nanpa pi linja ijo ni li suli ike. o lukin e nanpa ona lon “toki ilo”.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	pana lipu
 PublishingText.RibbonPublishing	pana tawa jan ale
 PublishingText.RibbonPreflight	alasa pakala pi lipu walo
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	lipu walo / PDF
 PublishingText.RibbonExportGroup	pana weka
 ReadingText.AnnotationColor	kule
 ReadingText.AnnotationColorBlue	laso
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	kipisi suli
 ReadingText.RibbonCleanScreen	supa pi ilo ala
 ReadingText.RibbonDraw	sitelen
 ReadingText.RibbonFlow	nasin tawa
-ReadingText.RibbonHighlightText	kule suno
+ReadingText.RibbonHighlightText	pana sin e kule suno
+ReadingText.JustifyReadingText	poka tu lon lukin sina
 ReadingText.RibbonMargins	ma selo
 ReadingText.RibbonNavigation	tawa
 ReadingText.RibbonReading	lukin sitelen
 ReadingText.RibbonReviewMarks	sitelen lukin
 ReadingText.RibbonSourcePages	lipu lili mama
 ReadingText.RibbonTextMarks	sitelen lon toki
-ReadingText.RibbonUnderlineText	linja anpa
+ReadingText.RibbonUnderlineText	pana sin e linja anpa
 ReadingText.AnnotationMarginNarrower	lili e ma selo pi toki lili
 ReadingText.AnnotationMarginWider	suli e ma selo pi toki lili
 ReadingText.OpenATextResourceToAddABookmark	o open e lipu toki tawa ma awen sin.
@@ -4027,19 +4029,14 @@ RibbonText.Size	suli
 RibbonText.Structure	nasin lipu
 RibbonText.Table	sitelen leko
 RibbonText.ValidationProfileCommand	poki nasin
-RibbonText.RibbonTocEntry	ijo pi linja kipisi
 RibbonText.RibbonReferences	lipu sona
 RibbonText.RibbonHyperlink	linja tawa
 RibbonText.RibbonEditCss	ante e toki “CSS”
 RibbonText.RibbonWholeBook	lipu suli ale
 RibbonText.RibbonSourceScope	ma pi toki ilo
 RibbonText.RibbonApplySelected	kepeken ijo wile
-RibbonText.RibbonApplyAll	kepeken ale
 RibbonText.RibbonEditToc	ante e linja kipisi
 RibbonText.RibbonSpineOrder	nasin lukin
-RibbonText.RibbonBookLanguage	nasin toki pi lipu suli
-RibbonText.RibbonCover	sinpin lipu
-RibbonText.RibbonIdentifiers	nimi nanpa
 RibbonText.RibbonPackage	lipu lawa
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	pana sin e nimi
 RibbonText.RibbonIgnore	lukin ala
 RibbonText.RibbonReplacementLists	linja esun…
 RibbonText.RibbonAutocorrect	pona tan ilo
-RibbonText.RibbonFixOcrErrors	pona e pakala “OCR”
-RibbonText.RibbonNormalizeTypography	pona e sitelen
 RibbonText.RibbonCleanup	pona ale
 RibbonText.RibbonOptions	ken…
 RibbonText.RibbonTextCleanup	pona e toki

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	משולשת
 CompareWorkspaceText.Sources	מקורות
 CompareWorkspaceText.BatchReview	בדיקת אצווה
 CompareWorkspaceText.RibbonChooseFile	בחירת קובץ…
-CompareWorkspaceText.RibbonSourceProperties	מאפייני המקור
 CompareWorkspaceText.RibbonRemoveSource	הסרת מקור
 CompareWorkspaceText.RibbonOriginalOcr	OCR מקורי
 CompareWorkspaceText.RibbonCurrentEpub	EPUB נוכחי
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	סמן עמוד
 EditWorkspaceText.RibbonFormat	עיצוב טקסט
 EditWorkspaceText.RibbonOutput	פלט
 EditWorkspaceText.RibbonPasteAsPlainText	הדבקה כטקסט רגיל
-EditWorkspaceText.RibbonPasteSpecial	הדבקה מיוחדת…
 EditWorkspaceText.RibbonFormatPainter	מברשת עיצוב
 EditWorkspaceText.RibbonDecreaseIndent	הקטנת כניסה
 EditWorkspaceText.RibbonIncreaseIndent	הגדלת כניסה
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	הוספת טבלה…
 EditWorkspaceText.RibbonFromClipboard	מהלוח
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	סמל
-EditWorkspaceText.RibbonInsertMarker	הוספת סמן
 EditWorkspaceText.RibbonAutoIncrement	הגדלה אוטומטית
 EditWorkspaceText.RibbonUsePdfPage	שימוש בעמוד PDF…
 EditWorkspaceText.RibbonLinks	קישורים
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	החלפת התמונה או ה�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	יש לפתוח EPUB מתוקן כדי לערוך את המטא-נתונים של החבילה שלו.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	יש להחיל או למחוק את טיוטת מסמך החבילה לפני עריכת המטא-נתונים.
 EpubStructureText.EditBookMetadata	עריכת המטא-נתונים של הספר
+EpubStructureText.RibbonBookLanguage	שפת הספר
+EpubStructureText.RibbonIdentifiers	מזהים
 EpubStructureText.AddADocumentAfterTheSelection	הוספת מסמך אחרי המסמך הנבחר
 EpubStructureText.RenameTheSelectedFile	שינוי שם הקובץ הנבחר
 EpubStructureText.RemoveTheSelectedFile	הסרת הקובץ הנבחר
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	מותאם אישית
 FormattingText.RibbonCustomizeBookColors	התאמת צבעי הספר
 FormattingText.RibbonExportBookDesign	ייצוא עיצוב הספר
 FormattingText.RibbonRenameBookDesign	שינוי שם עיצוב הספר
+FormattingText.RibbonDuplicateStyle	שכפול סגנון
+FormattingText.RibbonRenameStyle	שינוי שם הסגנון
+FormattingText.RibbonDuplicateBookDesign	שכפול עיצוב הספר
 FormattingText.RibbonRestoreOriginalBookDesign	שחזור העיצוב המקורי של הספר
 FormattingText.RibbonPageBreak	מעבר עמוד
 MarkupErrors.UnsupportedListCounter	המונה של רשימה זו חורג מטווח המספרים השלמים הנתמך. יש לבדוק את המספור שלה בתצוגת הקוד.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	פרסום
 PublishingText.RibbonPublishing	פרסום
 PublishingText.RibbonPreflight	בדיקת קדם-דפוס
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	הדפסה / PDF
 PublishingText.RibbonExportGroup	ייצוא
 ReadingText.AnnotationColor	צבע
 ReadingText.AnnotationColorBlue	כחול
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	פרקים
 ReadingText.RibbonCleanScreen	מסך נקי
 ReadingText.RibbonDraw	ציור
 ReadingText.RibbonFlow	זרימה
-ReadingText.RibbonHighlightText	הדגשה
+ReadingText.RibbonHighlightText	הוספת הדגשה
+ReadingText.JustifyReadingText	יישור טקסט הקריאה לשני הצדדים
 ReadingText.RibbonMargins	שוליים
 ReadingText.RibbonNavigation	ניווט
 ReadingText.RibbonReading	קריאה
 ReadingText.RibbonReviewMarks	סימוני סקירה
 ReadingText.RibbonSourcePages	עמודי המקור
 ReadingText.RibbonTextMarks	סימון טקסט
-ReadingText.RibbonUnderlineText	קו תחתון
+ReadingText.RibbonUnderlineText	הוספת קו תחתון
 ReadingText.AnnotationMarginNarrower	הצרת השוליים להערות
 ReadingText.AnnotationMarginWider	הרחבת השוליים להערות
 ReadingText.OpenATextResourceToAddABookmark	כדי להוסיף סימנייה יש לפתוח משאב טקסט.
@@ -4027,19 +4029,14 @@ RibbonText.Size	גודל
 RibbonText.Structure	מבנה
 RibbonText.Table	טבלה
 RibbonText.ValidationProfileCommand	פרופיל
-RibbonText.RibbonTocEntry	ערך בתוכן העניינים
 RibbonText.RibbonReferences	מקורות מצוטטים
 RibbonText.RibbonHyperlink	היפר-קישור
 RibbonText.RibbonEditCss	עריכת CSS
 RibbonText.RibbonWholeBook	הספר כולו
 RibbonText.RibbonSourceScope	תחום הקוד
 RibbonText.RibbonApplySelected	החלת הנבחרים
-RibbonText.RibbonApplyAll	החלת הכול
 RibbonText.RibbonEditToc	עריכת תוכן העניינים
 RibbonText.RibbonSpineOrder	סדר השדרה
-RibbonText.RibbonBookLanguage	שפת הספר
-RibbonText.RibbonCover	כריכה
-RibbonText.RibbonIdentifiers	מזהים
 RibbonText.RibbonPackage	חבילה
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	הוספת מילה
 RibbonText.RibbonIgnore	התעלמות
 RibbonText.RibbonReplacementLists	רשימות החלפה…
 RibbonText.RibbonAutocorrect	תיקון אוטומטי
-RibbonText.RibbonFixOcrErrors	תיקון שגיאות OCR
-RibbonText.RibbonNormalizeTypography	נרמול טיפוגרפיה
 RibbonText.RibbonCleanup	ניקוי
 RibbonText.RibbonOptions	אפשרויות…
 RibbonText.RibbonTextCleanup	ניקוי טקסט

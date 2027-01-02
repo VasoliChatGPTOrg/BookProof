@@ -60,9 +60,6 @@
   <data name="ValidationProfileCommand" xml:space="preserve">
     <value>Profile</value>
   </data>
-  <data name="RibbonTocEntry" xml:space="preserve">
-    <value>TOC entry</value>
-  </data>
   <data name="RibbonReferences" xml:space="preserve">
     <value>References</value>
   </data>
@@ -81,23 +78,11 @@
   <data name="RibbonApplySelected" xml:space="preserve">
     <value>Apply selected</value>
   </data>
-  <data name="RibbonApplyAll" xml:space="preserve">
-    <value>Apply all</value>
-  </data>
   <data name="RibbonEditToc" xml:space="preserve">
     <value>Edit TOC</value>
   </data>
   <data name="RibbonSpineOrder" xml:space="preserve">
     <value>Spine order</value>
-  </data>
-  <data name="RibbonBookLanguage" xml:space="preserve">
-    <value>Book language</value>
-  </data>
-  <data name="RibbonCover" xml:space="preserve">
-    <value>Cover</value>
-  </data>
-  <data name="RibbonIdentifiers" xml:space="preserve">
-    <value>Identifiers</value>
   </data>
   <data name="RibbonPackage" xml:space="preserve">
     <value>Package</value>
@@ -134,12 +119,6 @@
   </data>
   <data name="RibbonAutocorrect" xml:space="preserve">
     <value>AutoCorrect</value>
-  </data>
-  <data name="RibbonFixOcrErrors" xml:space="preserve">
-    <value>Fix OCR errors</value>
-  </data>
-  <data name="RibbonNormalizeTypography" xml:space="preserve">
-    <value>Normalize typography</value>
   </data>
   <data name="RibbonCleanup" xml:space="preserve">
     <value>Cleanup</value>

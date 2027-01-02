@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3-వైపుల
 CompareWorkspaceText.Sources	మూలాలు
 CompareWorkspaceText.BatchReview	బ్యాచ్ సమీక్ష
 CompareWorkspaceText.RibbonChooseFile	ఫైల్‌ను ఎంచుకో…
-CompareWorkspaceText.RibbonSourceProperties	మూలం లక్షణాలు
 CompareWorkspaceText.RibbonRemoveSource	మూలాన్ని తీసివేయి
 CompareWorkspaceText.RibbonOriginalOcr	అసలు OCR
 CompareWorkspaceText.RibbonCurrentEpub	ప్రస్తుత EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	పేజీ మార్కర్
 EditWorkspaceText.RibbonFormat	ఫార్మాటింగ్
 EditWorkspaceText.RibbonOutput	అవుట్‌పుట్
 EditWorkspaceText.RibbonPasteAsPlainText	సాదా టెక్స్ట్‌గా అతికించు
-EditWorkspaceText.RibbonPasteSpecial	ప్రత్యేకంగా అతికించు…
 EditWorkspaceText.RibbonFormatPainter	ఫార్మాట్ పెయింటర్
 EditWorkspaceText.RibbonDecreaseIndent	ఇండెంట్ తగ్గించు
 EditWorkspaceText.RibbonIncreaseIndent	ఇండెంట్ పెంచు
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	పట్టికను చొప్పి�
 EditWorkspaceText.RibbonFromClipboard	క్లిప్‌బోర్డ్ నుండి
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	చిహ్నం
-EditWorkspaceText.RibbonInsertMarker	మార్కర్‌ను చొప్పించు
 EditWorkspaceText.RibbonAutoIncrement	ఆటో ఇంక్రిమెంట్
 EditWorkspaceText.RibbonUsePdfPage	PDF పేజీని ఉపయోగించు…
 EditWorkspaceText.RibbonLinks	లింక్‌లు
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	ఎంచుకున్న చ�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	ప్యాకేజీ మెటాడేటాను సవరించడానికి EPUB సవరణ ప్రతిని తెరవండి.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	మెటాడేటాను సవరించే ముందు ప్యాకేజీ పత్రం డ్రాఫ్ట్‌ను వర్తింపజేయండి లేదా విస్మరించండి.
 EpubStructureText.EditBookMetadata	పుస్తక మెటాడేటాను సవరించు
+EpubStructureText.RibbonBookLanguage	పుస్తకం భాష
+EpubStructureText.RibbonIdentifiers	ఐడెంటిఫైయర్‌లు
 EpubStructureText.AddADocumentAfterTheSelection	ఎంచుకున్న పత్రం తర్వాత పత్రాన్ని జోడించు
 EpubStructureText.RenameTheSelectedFile	ఎంచుకున్న ఫైల్ పేరు మార్చు
 EpubStructureText.RemoveTheSelectedFile	ఎంచుకున్న ఫైల్‌ను తీసివేయి
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	అనుకూలం
 FormattingText.RibbonCustomizeBookColors	పుస్తక రంగులను అనుకూలీకరించు
 FormattingText.RibbonExportBookDesign	పుస్తక డిజైన్‌ను ఎగుమతి చేయి
 FormattingText.RibbonRenameBookDesign	పుస్తక డిజైన్ పేరు మార్చు
+FormattingText.RibbonDuplicateStyle	శైలిని నకలు చేయి
+FormattingText.RibbonRenameStyle	శైలి పేరు మార్చు
+FormattingText.RibbonDuplicateBookDesign	పుస్తక డిజైన్‌ను నకలు చేయి
 FormattingText.RibbonRestoreOriginalBookDesign	అసలు పుస్తక డిజైన్‌ను పునరుద్ధరించు
 FormattingText.RibbonPageBreak	పేజీ విరామం
 MarkupErrors.UnsupportedListCounter	ఈ జాబితా కౌంటర్ మద్దతు ఉన్న పూర్ణాంక పరిధిని మించింది. కోడ్‌లో దాని సంఖ్యలను సమీక్షించండి.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	ప్రచురణ
 PublishingText.RibbonPublishing	ప్రచురణ
 PublishingText.RibbonPreflight	ముందస్తు తనిఖీ
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	ప్రింట్ / PDF
 PublishingText.RibbonExportGroup	ఎగుమతి
 ReadingText.AnnotationColor	రంగు
 ReadingText.AnnotationColorBlue	నీలం
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	అధ్యాయాలు
 ReadingText.RibbonCleanScreen	క్లీన్ స్క్రీన్
 ReadingText.RibbonDraw	గీయి
 ReadingText.RibbonFlow	ప్రవాహం
-ReadingText.RibbonHighlightText	హైలైట్
+ReadingText.RibbonHighlightText	హైలైట్‌ను జోడించు
+ReadingText.JustifyReadingText	పఠన పాఠాన్ని ఇరువైపులా సమం చేయి
 ReadingText.RibbonMargins	మార్జిన్‌లు
 ReadingText.RibbonNavigation	నావిగేషన్
 ReadingText.RibbonReading	పఠనం
 ReadingText.RibbonReviewMarks	సమీక్ష గుర్తులు
 ReadingText.RibbonSourcePages	మూల పేజీలు
 ReadingText.RibbonTextMarks	టెక్స్ట్ గుర్తులు
-ReadingText.RibbonUnderlineText	అండర్‌లైన్
+ReadingText.RibbonUnderlineText	అండర్‌లైన్‌ను జోడించు
 ReadingText.AnnotationMarginNarrower	గమనికల మార్జిన్‌ను ఇరుకు చేయి
 ReadingText.AnnotationMarginWider	గమనికల మార్జిన్‌ను వెడల్పు చేయి
 ReadingText.OpenATextResourceToAddABookmark	బుక్‌మార్క్‌ను జోడించడానికి టెక్స్ట్ వనరును తెరవండి.
@@ -4027,19 +4029,14 @@ RibbonText.Size	పరిమాణం
 RibbonText.Structure	నిర్మాణం
 RibbonText.Table	పట్టిక
 RibbonText.ValidationProfileCommand	ప్రొఫైల్
-RibbonText.RibbonTocEntry	విషయసూచిక ఎంట్రీ
 RibbonText.RibbonReferences	రిఫరెన్స్‌లు
 RibbonText.RibbonHyperlink	హైపర్‌లింక్
 RibbonText.RibbonEditCss	CSS సవరించు
 RibbonText.RibbonWholeBook	మొత్తం పుస్తకం
 RibbonText.RibbonSourceScope	మూలం పరిధి
 RibbonText.RibbonApplySelected	ఎంచుకున్నవి వర్తింపజేయి
-RibbonText.RibbonApplyAll	అన్నీ వర్తింపజేయి
 RibbonText.RibbonEditToc	విషయసూచిక సవరించు
 RibbonText.RibbonSpineOrder	స్పైన్ క్రమం
-RibbonText.RibbonBookLanguage	పుస్తకం భాష
-RibbonText.RibbonCover	కవర్
-RibbonText.RibbonIdentifiers	ఐడెంటిఫైయర్‌లు
 RibbonText.RibbonPackage	ప్యాకేజీ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	పదం జోడించు
 RibbonText.RibbonIgnore	విస్మరించు
 RibbonText.RibbonReplacementLists	భర్తీ జాబితాలు…
 RibbonText.RibbonAutocorrect	ఆటోకరెక్ట్
-RibbonText.RibbonFixOcrErrors	OCR లోపాలను సరిచేయి
-RibbonText.RibbonNormalizeTypography	టైపోగ్రఫీ క్రమబద్ధం చేయి
 RibbonText.RibbonCleanup	శుభ్రపరచు
 RibbonText.RibbonOptions	ఐచ్ఛికాలు…
 RibbonText.RibbonTextCleanup	టెక్స్ట్ శుభ్రత

@@ -56,6 +56,6 @@ public sealed class DictionaryModule : IBookProofModule, IStudioCommandModule, I
         new RibbonColumn(
             new RibbonRow( new RibbonButton( DictionaryPopupCommand.CommandId, DictionaryUiText.DictionaryPopupLabel, "book", RibbonCommandSize.Small ),
                 new RibbonCheckBox( DictionaryClickChoice.CommandId, DictionaryUiText.DictionaryClickLabel ) ),
-            new RibbonRow( new RibbonButton( DictionaryLookupCommand.CommandId, DictionaryUiText.DictionaryPopupManage, "settings", RibbonCommandSize.Icon ),
+            new RibbonRow( new RibbonButton( DictionaryLookupCommand.CommandId, DictionaryUiText.DictionaryLookupCommandTitle, "dictionary", RibbonCommandSize.Icon ),
                 new RibbonValueList( DictionaryUiText.DictionaryLanguage, () => languages.Choices ) ) ) );
 }

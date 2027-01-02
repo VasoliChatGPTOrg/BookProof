@@ -19,7 +19,6 @@ internal static class ReadingRibbon
             0,
             new RibbonButton( "reading-clean", text( "RibbonCleanScreen" ), "fit-width", RibbonCommandSize.Large ),
             new RibbonColumn( new RibbonRow( Icon( "toggle-panel:book", text( "Contents" ), "tree" ),
-                Icon( "focus-find", text( "FindInEPUB" ), "search" ),
                 Icon( "read-first", text( "ReadFirst" ), "first" ),
                 Icon( "read-last", text( "ReadLast" ), "last" ) ),
                 new RibbonRow( Icon( "read-previous-screen", text( "ReadPreviousScreen" ), "chevron-up" ),
@@ -42,7 +41,7 @@ internal static class ReadingRibbon
             1,
             new RibbonColumn( new RibbonField( RibbonFieldKind.ReadingGallery ), new RibbonField( RibbonFieldKind.ReadingFont ) ),
             new RibbonColumn( new RibbonField( RibbonFieldKind.ReadingScale ), new RibbonField( RibbonFieldKind.ReadingLeading ) ),
-            new RibbonColumn( Toggle( "reading-justify", text( "Justify" ), "justify" ),
+            new RibbonColumn( Toggle( "reading-justify", text( "JustifyReadingText" ), "justify" ),
                 Icon( "reading-settings", text( "ReadingSettings" ), "settings" ) ) );
 
         RibbonGroupContent Flow() => new( text( "RibbonFlow" ),
@@ -117,6 +116,6 @@ internal static class ReadingRibbon
         new( id, label, icon, RibbonCommandSize.Icon, Checkable: true );
 
     private static RibbonRow Bookmarks( Func<string, string> text ) => new(
-        Icon( "bookmark-add", text( "RibbonAddBookmark" ), "bookmark" ),
-        Icon( "toggle-panel:bookmarks", text( "RibbonBookmarks" ), "list" ) );
+        Icon( "bookmark-add", text( "RibbonAddBookmark" ), "plus" ),
+        Icon( "toggle-panel:bookmarks", text( "RibbonBookmarks" ), "bookmark" ) );
 }

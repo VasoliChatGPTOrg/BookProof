@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Троѥ
 CompareWorkspaceText.Sources	Источьници
 CompareWorkspaceText.BatchReview	Съборьноѥ расмотреніѥ
 CompareWorkspaceText.RibbonChooseFile	Избьрати съвитъкъ…
-CompareWorkspaceText.RibbonSourceProperties	Своистьва источьника
 CompareWorkspaceText.RibbonRemoveSource	Отъѩти источьникъ
 CompareWorkspaceText.RibbonOriginalOcr	Прьвообразъ OCR
 CompareWorkspaceText.RibbonCurrentEpub	Нꙑнѣшьнии EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Знамѧ страницѧ
 EditWorkspaceText.RibbonFormat	Оукрашеніѥ
 EditWorkspaceText.RibbonOutput	Исходъ
 EditWorkspaceText.RibbonPasteAsPlainText	Просто писаніѥ
-EditWorkspaceText.RibbonPasteSpecial	Прилѣпити инако…
 EditWorkspaceText.RibbonFormatPainter	Прѣнести оукрашеніѥ
 EditWorkspaceText.RibbonDecreaseIndent	Оумалити отъстѫпъ
 EditWorkspaceText.RibbonIncreaseIndent	Оумъножити отъстѫпъ
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Въложити скрижаль…
 EditWorkspaceText.RibbonFromClipboard	Отъ мошьнꙑ
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Знамѧ
-EditWorkspaceText.RibbonInsertMarker	Въложити знамѧ
 EditWorkspaceText.RibbonAutoIncrement	Число о себѣ
 EditWorkspaceText.RibbonUsePdfPage	Страница по PDF…
 EditWorkspaceText.RibbonLinks	Съвѫзи
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Прѣмѣнити избьра�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Отврьзи исправленоѥ EPUB, да правиши съвѣдѣніꙗ снопа ѥго.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Съврьши или отъврьзи прѣдъписъ грамотꙑ снопа, прѣжде неже правиши съвѣдѣніꙗ.
 EpubStructureText.EditBookMetadata	Правити съвѣдѣніꙗ кънигъ
+EpubStructureText.RibbonBookLanguage	Ѩзꙑкъ кънигъ
+EpubStructureText.RibbonIdentifiers	Познавьници
 EpubStructureText.AddADocumentAfterTheSelection	Приложити грамотѫ по избьранѣи
 EpubStructureText.RenameTheSelectedFile	Прѣименовати избьранꙑи съвитъкъ
 EpubStructureText.RemoveTheSelectedFile	Отъѩти избьранꙑи съвитъкъ
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Своѥ
 FormattingText.RibbonCustomizeBookColors	Оустроити шарꙑ кънигъ
 FormattingText.RibbonExportBookDesign	Изнести обличіѥ кънигъ
 FormattingText.RibbonRenameBookDesign	Прѣименовати обличіѥ кънигъ
+FormattingText.RibbonDuplicateStyle	Оусоугоубити оутварь
+FormattingText.RibbonRenameStyle	Прѣименовати оутварь
+FormattingText.RibbonDuplicateBookDesign	Оусоугоубити обличіѥ кънигъ
 FormattingText.RibbonRestoreOriginalBookDesign	Въставити прьвоѥ обличіѥ кънигъ
 FormattingText.RibbonPageBreak	Прѣломъ страницѧ
 MarkupErrors.UnsupportedListCounter	Число сего съписа прѣходитъ прѣдѣлъ цѣлꙑихъ числъ. Расмотри чисменіѥ ѥго въ Знаменіихъ.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Изданіѥ
 PublishingText.RibbonPublishing	Издаваніѥ
 PublishingText.RibbonPreflight	Послѣдьнии испꙑтъ
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Печатьлѣніѥ / PDF
 PublishingText.RibbonExportGroup	Изнесеніѥ
 ReadingText.AnnotationColor	Шаръ
 ReadingText.AnnotationColorBlue	Синь
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Главꙑ
 ReadingText.RibbonCleanScreen	Чисто зрьцало
 ReadingText.RibbonDraw	Чрьтати
 ReadingText.RibbonFlow	Теченіѥ
-ReadingText.RibbonHighlightText	Освѣщеніѥ
+ReadingText.RibbonHighlightText	Приложити освѣщеніѥ
+ReadingText.JustifyReadingText	Чьтеніѥ на оба краꙗ
 ReadingText.RibbonMargins	Краи
 ReadingText.RibbonNavigation	Пѫтевожденіѥ
 ReadingText.RibbonReading	Чьтеніѥ
 ReadingText.RibbonReviewMarks	Знамена расмотреніꙗ
 ReadingText.RibbonSourcePages	Страницѧ источьника
 ReadingText.RibbonTextMarks	Знамена писаніꙗ
-ReadingText.RibbonUnderlineText	Подъчрьтати
+ReadingText.RibbonUnderlineText	Приложити чрьтѫ подъ словомь
 ReadingText.AnnotationMarginNarrower	Ѫжии край приписъ
 ReadingText.AnnotationMarginWider	Ширии край приписъ
 ReadingText.OpenATextResourceToAddABookmark	Отврьзи вещь съ писаніѥмь, да приложиши закладъкѫ.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Мѣра
 RibbonText.Structure	Строѥніѥ
 RibbonText.Table	Скрижаль
 RibbonText.ValidationProfileCommand	Оуставъ
-RibbonText.RibbonTocEntry	Запись оглавленіꙗ
 RibbonText.RibbonReferences	Записи источьникъ
 RibbonText.RibbonHyperlink	Съвѫзъ
 RibbonText.RibbonEditCss	Правити CSS
 RibbonText.RibbonWholeBook	Вьсѧ кънигꙑ
 RibbonText.RibbonSourceScope	Область источьника
 RibbonText.RibbonApplySelected	Съврьшити избьраноѥ
-RibbonText.RibbonApplyAll	Съврьшити вьсе
 RibbonText.RibbonEditToc	Правити оглавленіѥ
 RibbonText.RibbonSpineOrder	Чинъ чьтеніꙗ
-RibbonText.RibbonBookLanguage	Ѩзꙑкъ кънигъ
-RibbonText.RibbonCover	Покровъ
-RibbonText.RibbonIdentifiers	Познавьници
 RibbonText.RibbonPackage	Снопъ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Приложити слово
 RibbonText.RibbonIgnore	Прѣзьрѣти
 RibbonText.RibbonReplacementLists	Съписи прѣмѣнъ…
 RibbonText.RibbonAutocorrect	Исправленіѥ о себѣ
-RibbonText.RibbonFixOcrErrors	Исправити OCR
-RibbonText.RibbonNormalizeTypography	Съгласовати писменьство
 RibbonText.RibbonCleanup	Очищеніѥ
 RibbonText.RibbonOptions	Избори…
 RibbonText.RibbonTextCleanup	Очищеніѥ писаніꙗ

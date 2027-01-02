@@ -26,11 +26,10 @@ internal static class EditRibbon
 
         RibbonGroupContent Clipboard() => tools.Group( "Clipboard",
             2,
-            new RibbonSplitButton( "paste", text( "Paste" ), "paste",
-                ( text( "RibbonPasteSpecial" ), "paste" ), ( text( "RibbonPasteAsPlainText" ), "paste-plain" ) ),
-            new RibbonColumn( new RibbonRow( tools.Icon( "cut", "Cut", "cut" ), tools.Icon( "copy", "Copy", "copy" ) ),
-                Menu( text( "RibbonFormatPainter" ), "format-painter",
-                    ( text( "CopyInlineFormatting" ), "copy-formatting" ), ( text( "ApplyCopiedInlineFormatting" ), "apply-formatting" ) ) ) );
+            tools.Split( "Paste", "paste", ( "PasteWithOptions", "paste" ), ( "RibbonPasteAsPlainText", "paste-plain" ) ),
+            new RibbonColumn( tools.Icons( ( "cut", "Cut", "cut" ), ( "copy", "Copy", "copy" ) ),
+                tools.Menu( "RibbonFormatPainter", "format-painter",
+                    ( "CopyInlineFormatting", "copy-formatting" ), ( "ApplyCopiedInlineFormatting", "apply-formatting" ) ) ) );
 
         RibbonGroupContent BookTools() => tools.Group( "Book",
             0,
@@ -104,11 +103,11 @@ internal static class EditRibbon
 
         RibbonGroupContent Typography() => tools.Group( "TypographyGroup",
             4,
-            new RibbonColumn( new RibbonRow( Menu( text( "RibbonChangeCase" ), "change-case",
-                ( text( "RibbonSentenceCase" ), "case-sentence" ), ( text( "RibbonLowercase" ), "case-lower" ), ( text( "RibbonUppercase" ), "case-upper" ) ),
-                Menu( text( "RibbonQuotes" ), "quote", ( text( "TypographyCorrections" ), "typography" ), ( text( "RibbonQuotePairs" ), "quote-pairs" ) ),
-                Menu( text( "RibbonDash" ), "dash", ( text( "RibbonDash" ), "insert-dash" ), ( text( "RibbonDashVariants" ), "dash-variants" ) ) ),
-                new RibbonRow( tools.Icon( "insert-symbol", "RibbonSpecialCharacter", "symbol" ), tools.Icon( "expand-ligatures", "RibbonLigatures", "unicode" ) ) ) );
+            new RibbonColumn( new RibbonRow( tools.Menu( "RibbonChangeCase", "change-case",
+                ( "RibbonSentenceCase", "case-sentence" ), ( "RibbonLowercase", "case-lower" ), ( "RibbonUppercase", "case-upper" ) ),
+                tools.Menu( "RibbonQuotes", "quote", ( "TypographyCorrections", "typography" ), ( "RibbonQuotePairs", "quote-pairs" ) ),
+                tools.Menu( "RibbonDash", "dash", ( "RibbonDash", "insert-dash" ), ( "RibbonDashVariants", "dash-variants" ) ) ),
+                tools.Icons( ( "insert-symbol", "RibbonSpecialCharacter", "symbol" ), ( "expand-ligatures", "RibbonLigatures", "unicode" ) ) ) );
     }
 
     internal static WorkspaceRibbon Styles( Func<string, string> text )
@@ -124,13 +123,13 @@ internal static class EditRibbon
         RibbonGroupContent Definitions() => tools.Group( "RibbonDefinitions",
             1,
             new RibbonColumn( new RibbonRow( tools.Small( "new-style", "NewStyle", "plus" ),
-                tools.Icon( "duplicate-style", "DuplicateStyle", "copy" ), tools.Icon( "rename-style", "RibbonRename", "change-case" ) ),
+                tools.Icon( "duplicate-style", "RibbonDuplicateStyle", "copy" ), tools.Icon( "rename-style", "RibbonRenameStyle", "change-case" ) ),
                 new RibbonRow( tools.Small( "modify-style", "RibbonModify", "edit" ),
-                    tools.Icon( "find-style-instances", "RibbonFindInstances", "search" ), tools.Icon( "delete-style", "RibbonDelete", "trash" ) ) ),
-            Menu( text( "RibbonStyleActions" ), "stylesheet",
-                ( text( "RibbonUpdateFromSelection" ), "update-style-from-selection" ),
-                ( text( "CreateStyle" ), "style-from-selection" ),
-                ( text( "StyleInventoryCommandTitle" ), "style-inventory" ) ) );
+                    tools.Icon( "find-style-instances", "RibbonFindInstances", "search" ), tools.Icon( "delete-style", "DeleteStyle", "trash" ) ) ),
+            tools.Menu( "RibbonStyleActions", "stylesheet",
+                ( "RibbonUpdateFromSelection", "update-style-from-selection" ),
+                ( "CreateStyle", "style-from-selection" ),
+                ( "StyleInventoryCommandTitle", "style-inventory" ) ) );
 
         RibbonGroupContent Optimization() => tools.Group( "RibbonOptimization",
             0,
@@ -166,10 +165,10 @@ internal static class EditRibbon
         RibbonGroupContent Definitions() => tools.Group( "RibbonThemeDefinitions", 1, new RibbonColumn( ThemeActions(), ThemeProperties() ) );
 
         RibbonRow ThemeActions() => new( tools.Icon( "new-book-design", "RibbonNewTheme", "new-document" ),
-            tools.Icon( "duplicate-book-design", "DuplicateStyle", "copy" ), tools.Icon( "delete-book-design", "RibbonDelete", "trash" ) );
+            tools.Icon( "duplicate-book-design", "RibbonDuplicateBookDesign", "copy" ), tools.Icon( "delete-book-design", "DeleteBookTheme", "trash" ) );
 
         RibbonRow ThemeProperties() => new( tools.Icon( "edit-book-design", "RibbonEditTheme", "edit" ),
-            tools.Icon( "rename-book-design", "RibbonRename", "change-case" ), tools.Icon( "book-themes", "RibbonThemeProperties", "info" ) );
+            tools.Icon( "rename-book-design", "RibbonRenameBookDesign", "change-case" ), tools.Icon( "book-themes", "RibbonThemeProperties", "info" ) );
 
         RibbonGroupContent DesignLibrary() => Library( text( "RibbonLibrary" ), 3,
             ( "import-book-design", text( "RibbonImportTheme" ) ), ( "export-book-design", text( "RibbonExportTheme" ) ) );
@@ -187,15 +186,13 @@ internal static class EditRibbon
         RibbonGroupContent Content() => tools.Group( "Content",
             1,
             tools.Large( "insert-image", "Image", "image" ),
-            new RibbonSplitButton( "insert-table", text( "Table" ), "table",
-                ( text( "RibbonInsertTable" ), "insert-table" ), ( text( "RibbonFromClipboard" ), "table-from-clipboard" ) ),
-            new RibbonColumn( Menu( text( "RibbonSymbol" ), "symbol",
-                ( text( "RibbonSpecialCharacters" ), "insert-symbol" ), ( text( "RibbonUnicode" ), "insert-symbol" ) ) ) );
+            tools.Split( "Table", "table", ( "RibbonInsertTable", "insert-table" ), ( "RibbonFromClipboard", "table-from-clipboard" ) ),
+            new RibbonColumn( tools.Menu( "RibbonSymbol", "symbol",
+                ( "RibbonSpecialCharacter", "insert-symbol" ), ( "RibbonUnicode", "insert-code-point" ) ) ) );
 
         RibbonGroupContent Structure() => tools.Group( "Structure",
             1,
-            new RibbonSplitButton( "insert-page", text( "PageMarker" ), "bookmark",
-                ( text( "RibbonInsertMarker" ), "insert-page" ), ( text( "RibbonAutoIncrement" ), "page-auto-increment" ), ( text( "RibbonUsePdfPage" ), "page-from-pdf" ) ),
+            tools.Split( "PageMarker", "bookmark", ( "PageMarker", "insert-page" ), ( "RibbonAutoIncrement", "page-auto-increment" ), ( "RibbonUsePdfPage", "page-from-pdf" ) ),
             new RibbonColumn( new RibbonRow( tools.Small( "insert-section-break", "RibbonSectionBreak", "section-break" ),
                 tools.Small( "insert-page-break", "RibbonPageBreak", "page-break" ) ), tools.Small( "insert-thematic-break", "RibbonThematicBreak", "thematic-break" ) ) );
 
@@ -210,10 +207,4 @@ internal static class EditRibbon
                 new RibbonButton( export.Id, export.Label, "upload", RibbonCommandSize.Icon ) ) );
 
     private static RibbonControl<EditRibbonField> Field( EditRibbonField field ) => new( field );
-
-    private static RibbonChoiceMenu Menu( string label, string icon, params ImmutableArray<( string Label, string Id )> choices ) =>
-        new( label, icon, choices )
-        {
-            ShowLabel = false
-        };
 }

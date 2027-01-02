@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Τρεῖς πηγαί
 CompareWorkspaceText.Sources	Πηγαί
 CompareWorkspaceText.BatchReview	Ἀθρόα ἐξέτασις
 CompareWorkspaceText.RibbonChooseFile	Ἑλέσθαι δέλτον…
-CompareWorkspaceText.RibbonSourceProperties	Ἰδιότητες πηγῆς
 CompareWorkspaceText.RibbonRemoveSource	Ἀφελεῖν πηγήν
 CompareWorkspaceText.RibbonOriginalOcr	Ἀρχέτυπον OCR
 CompareWorkspaceText.RibbonCurrentEpub	Παρὸν EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Σημεῖον σελίδος
 EditWorkspaceText.RibbonFormat	Μόρφωσις
 EditWorkspaceText.RibbonOutput	Ἐξαγωγή
 EditWorkspaceText.RibbonPasteAsPlainText	Κολλῆσαι ὡς ψιλὸν κείμενον
-EditWorkspaceText.RibbonPasteSpecial	Κολλῆσαι ἰδίως…
 EditWorkspaceText.RibbonFormatPainter	Μετενεγκεῖν μόρφωσιν
 EditWorkspaceText.RibbonDecreaseIndent	Μειῶσαι εἰσοχήν
 EditWorkspaceText.RibbonIncreaseIndent	Αὐξῆσαι εἰσοχήν
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Ἐνθεῖναι πίνακα…
 EditWorkspaceText.RibbonFromClipboard	Ἐκ τῆς πινακίδος
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Σημεῖον
-EditWorkspaceText.RibbonInsertMarker	Ἐνθεῖναι σημεῖον
 EditWorkspaceText.RibbonAutoIncrement	Αὐτόματος αὔξησις
 EditWorkspaceText.RibbonUsePdfPage	Χρήσασθαι σελίδι τοῦ PDF…
 EditWorkspaceText.RibbonLinks	Σύνδεσμοι
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Ἀνταλλάξαι τὴν �
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Ἄνοιξον EPUB τῆς Διορθώσεως, ἵνα μεταγράψῃς τὰ περὶ βιβλίου ἐν τῇ συσκευασίᾳ αὐτοῦ.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Ἐφάρμοσον ἢ ἀπόβαλε τὸ σχεδίασμα τῆς συσκευασίας πρὶν τὰ περὶ βιβλίου μεταγράψαι.
 EpubStructureText.EditBookMetadata	Μεταγράψαι τὰ περὶ βιβλίου
+EpubStructureText.RibbonBookLanguage	Γλῶττα βιβλίου
+EpubStructureText.RibbonIdentifiers	Σύμβολα
 EpubStructureText.AddADocumentAfterTheSelection	Προσθεῖναι σύγγραμμα μετὰ τὸ ἐξειλεγμένον
 EpubStructureText.RenameTheSelectedFile	Μετονομάσαι τὴν ἐξειλεγμένην δέλτον
 EpubStructureText.RemoveTheSelectedFile	Ἀφελεῖν τὴν ἐξειλεγμένην δέλτον
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Ἴδιον
 FormattingText.RibbonCustomizeBookColors	Ἴδια ποιῆσαι χρώματα βιβλίου
 FormattingText.RibbonExportBookDesign	Ἐξαγαγεῖν διάκοσμον βιβλίου
 FormattingText.RibbonRenameBookDesign	Μετονομάσαι διάκοσμον βιβλίου
+FormattingText.RibbonDuplicateStyle	Διπλασιάσαι τρόπον
+FormattingText.RibbonRenameStyle	Μετονομάσαι τρόπον
+FormattingText.RibbonDuplicateBookDesign	Διπλασιάσαι διάκοσμον βιβλίου
 FormattingText.RibbonRestoreOriginalBookDesign	Ἀποκαταστῆσαι τὸν ἐξ ἀρχῆς διάκοσμον
 FormattingText.RibbonPageBreak	Τομὴ σελίδος
 MarkupErrors.UnsupportedListCounter	Ὁ ἀριθμὸς τούτου τοῦ καταλόγου τὸ δεκτὸν διάστημα τῶν ὅλων ἀριθμῶν ὑπερβαίνει. Ἐξέτασον τὴν ἀρίθμησιν αὐτοῦ ἐν τῇ Σημάνσει.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Ἔκδοσις
 PublishingText.RibbonPublishing	Τὰ περὶ ἐκδόσεως
 PublishingText.RibbonPreflight	Ἔλεγχος πρὸ τυπώσεως
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Τύπωσις / PDF
 PublishingText.RibbonExportGroup	Ἐξαγωγή
 ReadingText.AnnotationColor	Χρῶμα
 ReadingText.AnnotationColorBlue	Κυανοῦν
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Κεφάλαια
 ReadingText.RibbonCleanScreen	Καθαρὰ ὀθόνη
 ReadingText.RibbonDraw	Γράψαι
 ReadingText.RibbonFlow	Ῥοή
-ReadingText.RibbonHighlightText	Ἐπίχρωσις
+ReadingText.RibbonHighlightText	Προσθεῖναι ἐπίχρωσιν
+ReadingText.JustifyReadingText	Ἐξισῶσαι τὸ ἀναγιγνωσκόμενον
 ReadingText.RibbonMargins	Κράσπεδα
 ReadingText.RibbonNavigation	Πλοήγησις
 ReadingText.RibbonReading	Ἀνάγνωσις
 ReadingText.RibbonReviewMarks	Σημεῖα ἐξετάσεως
 ReadingText.RibbonSourcePages	Σελίδες πηγῆς
 ReadingText.RibbonTextMarks	Σημεῖα κειμένου
-ReadingText.RibbonUnderlineText	Γραμμὴ κάτωθεν
+ReadingText.RibbonUnderlineText	Προσθεῖναι γραμμὴν κάτωθεν
 ReadingText.AnnotationMarginNarrower	Στενότερον κράσπεδον σχολίων
 ReadingText.AnnotationMarginWider	Πλατύτερον κράσπεδον σχολίων
 ReadingText.OpenATextResourceToAddABookmark	Ἄνοιξον ἐφόδιον κειμένου, ἵνα μνημόσυνον προσθῇς.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Μέγεθος
 RibbonText.Structure	Κατασκευή
 RibbonText.Table	Πίναξ
 RibbonText.ValidationProfileCommand	Σύνταγμα
-RibbonText.RibbonTocEntry	Μέρος περιεχομένων
 RibbonText.RibbonReferences	Ἀναφοραί
 RibbonText.RibbonHyperlink	Σύνδεσμος
 RibbonText.RibbonEditCss	Μεταγράψαι CSS
 RibbonText.RibbonWholeBook	Ὅλον τὸ βιβλίον
 RibbonText.RibbonSourceScope	Ἔκτασις πηγῆς
 RibbonText.RibbonApplySelected	Ἐφαρμόσαι ἐξειλεγμένα
-RibbonText.RibbonApplyAll	Ἐφαρμόσαι πάντα
 RibbonText.RibbonEditToc	Μεταγράψαι περιεχόμενα
 RibbonText.RibbonSpineOrder	Τάξις ῥάχεως
-RibbonText.RibbonBookLanguage	Γλῶττα βιβλίου
-RibbonText.RibbonCover	Κάλυμμα
-RibbonText.RibbonIdentifiers	Σύμβολα
 RibbonText.RibbonPackage	Συσκευασία
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Προσθεῖναι λέξιν
 RibbonText.RibbonIgnore	Παριδεῖν
 RibbonText.RibbonReplacementLists	Κατάλογοι ἀνταλλαγμάτων…
 RibbonText.RibbonAutocorrect	Αὐτόματος ἐπανόρθωσις
-RibbonText.RibbonFixOcrErrors	Ἐπανορθῶσαι OCR
-RibbonText.RibbonNormalizeTypography	Κανονίσαι τυπογραφίαν
 RibbonText.RibbonCleanup	Κάθαρσις
 RibbonText.RibbonOptions	Αἱρέσεις…
 RibbonText.RibbonTextCleanup	Κάθαρσις κειμένου

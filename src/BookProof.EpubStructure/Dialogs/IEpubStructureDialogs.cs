@@ -25,8 +25,9 @@ public interface IEpubStructureDialogs<in TOwner> : IDialogPresenter<TOwner>
     Task<int?> TocLevelAsync( TOwner owner ) =>
         ShowAsync<int?>( owner, new TocLevelDialog() );
 
-    Task<MetadataForm?> MetadataAsync( TOwner owner, MetadataForm current ) =>
-        ShowAsync<MetadataForm?>( owner, new MetadataDialog( current ) );
+    /// <summary>The edited metadata, or null when cancelled; the keyboard starts at the value that the reader asked for.</summary>
+    Task<MetadataForm?> MetadataAsync( TOwner owner, MetadataForm current, MetadataValue first ) =>
+        ShowAsync<MetadataForm?>( owner, new MetadataDialog( current, first ) );
 
     Task<TocForm?> TableOfContentsAsync( TOwner owner, TocDialogRequest request ) =>
         ShowAsync<TocForm?>( owner, new TableOfContentsDialog( request ) );

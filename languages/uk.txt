@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Три сторони
 CompareWorkspaceText.Sources	Джерела
 CompareWorkspaceText.BatchReview	Пакетне рецензування
 CompareWorkspaceText.RibbonChooseFile	Вибрати файл…
-CompareWorkspaceText.RibbonSourceProperties	Властивості джерела
 CompareWorkspaceText.RibbonRemoveSource	Вилучити джерело
 CompareWorkspaceText.RibbonOriginalOcr	OCR оригіналу
 CompareWorkspaceText.RibbonCurrentEpub	Поточний EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Маркер сторінки
 EditWorkspaceText.RibbonFormat	Форматування
 EditWorkspaceText.RibbonOutput	Виведення
 EditWorkspaceText.RibbonPasteAsPlainText	Вставити як звичайний текст
-EditWorkspaceText.RibbonPasteSpecial	Спеціальне вставлення…
 EditWorkspaceText.RibbonFormatPainter	Формат за зразком
 EditWorkspaceText.RibbonDecreaseIndent	Зменшити відступ
 EditWorkspaceText.RibbonIncreaseIndent	Збільшити відступ
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Вставити таблицю…
 EditWorkspaceText.RibbonFromClipboard	З буфера обміну
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Символ
-EditWorkspaceText.RibbonInsertMarker	Вставити маркер
 EditWorkspaceText.RibbonAutoIncrement	Автонумерація
 EditWorkspaceText.RibbonUsePdfPage	Узяти сторінку PDF…
 EditWorkspaceText.RibbonLinks	Посилання
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Замінити вибране 
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Відкрийте редакцію у форматі EPUB, щоб редагувати метадані її пакета.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Застосуйте або відкиньте чернетку документа пакета, перш ніж редагувати метадані.
 EpubStructureText.EditBookMetadata	Редагувати метадані книги
+EpubStructureText.RibbonBookLanguage	Мова книги
+EpubStructureText.RibbonIdentifiers	Ідентифікатори
 EpubStructureText.AddADocumentAfterTheSelection	Додати документ після вибраного
 EpubStructureText.RenameTheSelectedFile	Перейменувати вибраний файл
 EpubStructureText.RemoveTheSelectedFile	Вилучити вибраний файл
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Власний
 FormattingText.RibbonCustomizeBookColors	Налаштувати кольори книги
 FormattingText.RibbonExportBookDesign	Експортувати дизайн книги
 FormattingText.RibbonRenameBookDesign	Перейменувати дизайн книги
+FormattingText.RibbonDuplicateStyle	Дублювати стиль
+FormattingText.RibbonRenameStyle	Перейменувати стиль
+FormattingText.RibbonDuplicateBookDesign	Дублювати дизайн книги
 FormattingText.RibbonRestoreOriginalBookDesign	Відновити початковий дизайн книги
 FormattingText.RibbonPageBreak	Розрив сторінки
 MarkupErrors.UnsupportedListCounter	Лічильник цього списку виходить за межі підтримуваного діапазону цілих чисел. Перевірте нумерацію в поданні «Код».
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Публікація
 PublishingText.RibbonPublishing	Публікація
 PublishingText.RibbonPreflight	Передрукова перевірка
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Друк / PDF
 PublishingText.RibbonExportGroup	Експорт
 ReadingText.AnnotationColor	Колір
 ReadingText.AnnotationColorBlue	Синій
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Розділи
 ReadingText.RibbonCleanScreen	Чистий екран
 ReadingText.RibbonDraw	Малювання
 ReadingText.RibbonFlow	Потік
-ReadingText.RibbonHighlightText	Підсвітити
+ReadingText.RibbonHighlightText	Додати підсвічування
+ReadingText.JustifyReadingText	Вирівняти текст для читання за шириною
 ReadingText.RibbonMargins	Поля
 ReadingText.RibbonNavigation	Навігація
 ReadingText.RibbonReading	Читання
 ReadingText.RibbonReviewMarks	Позначки рецензування
 ReadingText.RibbonSourcePages	Сторінки джерела
 ReadingText.RibbonTextMarks	Позначки в тексті
-ReadingText.RibbonUnderlineText	Підкреслити
+ReadingText.RibbonUnderlineText	Додати підкреслення
 ReadingText.AnnotationMarginNarrower	Вужче поле для приміток
 ReadingText.AnnotationMarginWider	Ширше поле для приміток
 ReadingText.OpenATextResourceToAddABookmark	Щоб додати закладку, відкрийте текстовий ресурс.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Розмір
 RibbonText.Structure	Структура
 RibbonText.Table	Таблиця
 RibbonText.ValidationProfileCommand	Профіль
-RibbonText.RibbonTocEntry	Пункт змісту
 RibbonText.RibbonReferences	Джерела
 RibbonText.RibbonHyperlink	Гіперпосилання
 RibbonText.RibbonEditCss	Редагувати CSS
 RibbonText.RibbonWholeBook	Уся книга
 RibbonText.RibbonSourceScope	Обсяг коду
 RibbonText.RibbonApplySelected	Застосувати вибране
-RibbonText.RibbonApplyAll	Застосувати все
 RibbonText.RibbonEditToc	Редагувати зміст
 RibbonText.RibbonSpineOrder	Порядок у spine
-RibbonText.RibbonBookLanguage	Мова книги
-RibbonText.RibbonCover	Обкладинка
-RibbonText.RibbonIdentifiers	Ідентифікатори
 RibbonText.RibbonPackage	Пакет
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Додати слово
 RibbonText.RibbonIgnore	Пропустити
 RibbonText.RibbonReplacementLists	Списки замін…
 RibbonText.RibbonAutocorrect	Автовиправлення
-RibbonText.RibbonFixOcrErrors	Виправити помилки OCR
-RibbonText.RibbonNormalizeTypography	Упорядкувати типографіку
 RibbonText.RibbonCleanup	Очищення
 RibbonText.RibbonOptions	Параметри…
 RibbonText.RibbonTextCleanup	Очищення тексту

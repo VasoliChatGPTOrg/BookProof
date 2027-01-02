@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	igi 3
 CompareWorkspaceText.Sources	ama-sar
 CompareWorkspaceText.BatchReview	en₃-tar teš₂-ba
 CompareWorkspaceText.RibbonChooseFile	im-sar suḫ₅-ḫa-ab…
-CompareWorkspaceText.RibbonSourceProperties	me ama-sar-ra
 CompareWorkspaceText.RibbonRemoveSource	ama-sar zi-ga-ab
 CompareWorkspaceText.RibbonOriginalOcr	OCR libir-ra
 CompareWorkspaceText.RibbonCurrentEpub	EPUB u₄-da
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	ĝiskim im-gid₂-da
 EditWorkspaceText.RibbonFormat	nam-ulutim₂
 EditWorkspaceText.RibbonOutput	niĝ₂-e₃-a
 EditWorkspaceText.RibbonPasteAsPlainText	sar-ra dili-bi se₃-ga-ab
-EditWorkspaceText.RibbonPasteSpecial	a-ra₂ kur₂ se₃-ga-ab…
 EditWorkspaceText.RibbonFormatPainter	nam-ulutim₂ bala-ab
 EditWorkspaceText.RibbonDecreaseIndent	zag-su₃ tur-ra-ab
 EditWorkspaceText.RibbonIncreaseIndent	zag-su₃ daḫ-ḫa-ab
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	us₂-dal ĝar-ra-ab…
 EditWorkspaceText.RibbonFromClipboard	dub-dal-ba-na-ta
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	ĝiskim-sar
-EditWorkspaceText.RibbonInsertMarker	ĝiskim ĝar-ra-ab
 EditWorkspaceText.RibbonAutoIncrement	ni₂-bi-a daḫ-ḫa
 EditWorkspaceText.RibbonUsePdfPage	im-gid₂-da PDF ĝar-ra-ab…
 EditWorkspaceText.RibbonLinks	dur
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	alan ḫe₂-a šu-gu₂-sum ḫ
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	niĝ₂-zu pisan-na šu tag-ge-de₃ igi-kar₂-ra EPUB ĝal₂ taka₄-ab.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	igi niĝ₂-zu šu tag-ge-še₃ im-šu dub pisan-na gen₆-na-ab, šub-ba-ab ḫe₂-a.
 EpubStructureText.EditBookMetadata	niĝ₂-zu eš₂-gar₃-ra šu tag-ga-ab
+EpubStructureText.RibbonBookLanguage	eme eš₂-gar₃
+EpubStructureText.RibbonIdentifiers	mu-dili
 EpubStructureText.AddADocumentAfterTheSelection	eĝer dub dab₅-ba-ka dub daḫ-ḫa-ab
 EpubStructureText.RenameTheSelectedFile	mu im-sar dab₅-ba kur₂-ra-ab
 EpubStructureText.RemoveTheSelectedFile	im-sar dab₅-ba zi-ga-ab
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	ni₂-zu-ĝar-ra
 FormattingText.RibbonCustomizeBookColors	gun₃ eš₂-gar₃-ra ni₂-zu-gin₇ ĝar-ra-ab
 FormattingText.RibbonExportBookDesign	dim₂-ma eš₂-gar₃-ra e₃-ab
 FormattingText.RibbonRenameBookDesign	mu dim₂-ma eš₂-gar₃-ra kur₂-ra-ab
+FormattingText.RibbonDuplicateStyle	ulutim₂ tab-ba-ab
+FormattingText.RibbonRenameStyle	mu ulutim₂ kur₂-ra-ab
+FormattingText.RibbonDuplicateBookDesign	dim₂-ma eš₂-gar₃-ra tab-ba-ab
 FormattingText.RibbonRestoreOriginalBookDesign	dim₂-ma libir-ra eš₂-gar₃-ra ki-bi-še₃ gi₄-ab
 FormattingText.RibbonPageBreak	kud im-gid₂-da
 MarkupErrors.UnsupportedListCounter	šid mu-šid-bi zag šid šu-ti-a-ta ib₂-diri. šid-bi šag₄-dub-ba en₃ tar-ra-ab.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	niĝ₂-pa-e₃
 PublishingText.RibbonPublishing	pa-e₃
 PublishingText.RibbonPreflight	kab₂-du₁₁-ga igi kišib₃-ra-še₃
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	kišib₃-ra / PDF
 PublishingText.RibbonExportGroup	e₃-ab
 ReadingText.AnnotationColor	gun₃
 ReadingText.AnnotationColorBlue	za-gin₃
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	ki-ru-gu₂
 ReadingText.RibbonCleanScreen	ab-gal sikil-la
 ReadingText.RibbonDraw	ḫur-ra-ab
 ReadingText.RibbonFlow	ĝen-na sar-ra
-ReadingText.RibbonHighlightText	dadag-ga
+ReadingText.RibbonHighlightText	dadag-ga daḫ-ḫa-ab
+ReadingText.JustifyReadingText	šid-da zag min₃-a sa₂-ab
 ReadingText.RibbonMargins	zag
 ReadingText.RibbonNavigation	ĝiri₃-ĝen-na
 ReadingText.RibbonReading	šid-da
 ReadingText.RibbonReviewMarks	ĝiskim en₃-tar
 ReadingText.RibbonSourcePages	im-gid₂-da ama-sar-ra
 ReadingText.RibbonTextMarks	ĝiskim sar-ra
-ReadingText.RibbonUnderlineText	ḫur ki-ta
+ReadingText.RibbonUnderlineText	ḫur ki-ta daḫ-ḫa-ab
 ReadingText.AnnotationMarginNarrower	zag inim-daḫ tur-ra-ab
 ReadingText.AnnotationMarginWider	zag inim-daḫ daĝal-la-ab
 ReadingText.OpenATextResourceToAddABookmark	ki-ĝiskim daḫ-ḫe-de₃ niĝ₂-ĝal₂-la sar-ra ĝal₂ taka₄-ab.
@@ -4027,19 +4029,14 @@ RibbonText.Size	gal-bi
 RibbonText.Structure	ĝeš-keše₂
 RibbonText.Table	us₂-dal
 RibbonText.ValidationProfileCommand	dub-ĝar-ra
-RibbonText.RibbonTocEntry	saĝ mu-šid-da
 RibbonText.RibbonReferences	dub-mu-pad₃-da
 RibbonText.RibbonHyperlink	dur
 RibbonText.RibbonEditCss	CSS šu tag-ga-ab
 RibbonText.RibbonWholeBook	eš₂-gar₃ til-la
 RibbonText.RibbonSourceScope	daĝal ama-sar
 RibbonText.RibbonApplySelected	dab₅-ba gen₆-na-ab
-RibbonText.RibbonApplyAll	du₃-a-bi gen₆-na-ab
 RibbonText.RibbonEditToc	mu-šid saĝ-ĝa₂ šu tag-ga-ab
 RibbonText.RibbonSpineOrder	us₂-šid-da
-RibbonText.RibbonBookLanguage	eme eš₂-gar₃
-RibbonText.RibbonCover	im-dul
-RibbonText.RibbonIdentifiers	mu-dili
 RibbonText.RibbonPackage	pisan
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	inim daḫ-ḫa-ab
 RibbonText.RibbonIgnore	gu₂ šub-ba-ab
 RibbonText.RibbonReplacementLists	mu-šid ki-bi-ĝar-ra…
 RibbonText.RibbonAutocorrect	si-sa₂ ni₂-bi-a
-RibbonText.RibbonFixOcrErrors	nam-tag OCR si sa₂-ab
-RibbonText.RibbonNormalizeTypography	nam-gu₂-sum dili-še₃ ĝar-ra-ab
 RibbonText.RibbonCleanup	nam-sikil
 RibbonText.RibbonOptions	niĝ₂-suḫ₅-ḫa…
 RibbonText.RibbonTextCleanup	nam-sikil sar-ra

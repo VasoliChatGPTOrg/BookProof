@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Hanya 3
 CompareWorkspaceText.Sources	Tushe
 CompareWorkspaceText.BatchReview	Bitar gama-gari
 CompareWorkspaceText.RibbonChooseFile	Zaɓi fayil…
-CompareWorkspaceText.RibbonSourceProperties	Halayen tushe
 CompareWorkspaceText.RibbonRemoveSource	Cire tushe
 CompareWorkspaceText.RibbonOriginalOcr	OCR na Asali
 CompareWorkspaceText.RibbonCurrentEpub	EPUB na yanzu
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Alamar shafi
 EditWorkspaceText.RibbonFormat	Tsara rubutu
 EditWorkspaceText.RibbonOutput	Fitarwa
 EditWorkspaceText.RibbonPasteAsPlainText	Manna rubutu kawai
-EditWorkspaceText.RibbonPasteSpecial	Manna na musamman…
 EditWorkspaceText.RibbonFormatPainter	Buroshin tsarawa
 EditWorkspaceText.RibbonDecreaseIndent	Rage shigar layi
 EditWorkspaceText.RibbonIncreaseIndent	Ƙara shigar layi
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Saka tebur…
 EditWorkspaceText.RibbonFromClipboard	Daga allon kwafi
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Alama
-EditWorkspaceText.RibbonInsertMarker	Saka alama
 EditWorkspaceText.RibbonAutoIncrement	Ƙari ta atomatik
 EditWorkspaceText.RibbonUsePdfPage	Yi amfani da shafin PDF…
 EditWorkspaceText.RibbonLinks	Mahaɗai
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Maye gurbin hoto ko font da aka 
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Buɗe EPUB na Gyararre don gyara bayanan meta na fakitinsa.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Aiwatar ko yi watsi da daftarin takardar fakiti kafin gyara bayanan meta.
 EpubStructureText.EditBookMetadata	Gyara bayanan meta na littafi
+EpubStructureText.RibbonBookLanguage	Harshen littafi
+EpubStructureText.RibbonIdentifiers	Shaidun ganewa
 EpubStructureText.AddADocumentAfterTheSelection	Ƙara takarda bayan wadda aka zaɓa
 EpubStructureText.RenameTheSelectedFile	Sake sunan fayil ɗin da aka zaɓa
 EpubStructureText.RemoveTheSelectedFile	Cire fayil ɗin da aka zaɓa
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Na musamman
 FormattingText.RibbonCustomizeBookColors	Keɓance launukan littafi
 FormattingText.RibbonExportBookDesign	Fitar da zanen littafi
 FormattingText.RibbonRenameBookDesign	Sake sunan zanen littafi
+FormattingText.RibbonDuplicateStyle	Yi kwafin salo
+FormattingText.RibbonRenameStyle	Sake sunan salo
+FormattingText.RibbonDuplicateBookDesign	Yi kwafin zanen littafi
 FormattingText.RibbonRestoreOriginalBookDesign	Maido da zanen littafi na asali
 FormattingText.RibbonPageBreak	Yankan shafi
 MarkupErrors.UnsupportedListCounter	Lambar wannan jeri ta wuce kewayon cikakkun lambobi da ake goyon baya. Ku duba lambobinsa a Kod.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Wallafa
 PublishingText.RibbonPublishing	Wallafawa
 PublishingText.RibbonPreflight	Duba kafin bugawa
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Buga / PDF
 PublishingText.RibbonExportGroup	Fitarwa
 ReadingText.AnnotationColor	Launi
 ReadingText.AnnotationColorBlue	Shuɗi
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Babuka
 ReadingText.RibbonCleanScreen	Tsabtataccen allo
 ReadingText.RibbonDraw	Zana
 ReadingText.RibbonFlow	Gudanar rubutu
-ReadingText.RibbonHighlightText	Haskakawa
+ReadingText.RibbonHighlightText	Ƙara haskakawa
+ReadingText.JustifyReadingText	Daidaita gefunan rubutun karatu
 ReadingText.RibbonMargins	Gefuna
 ReadingText.RibbonNavigation	Kewayawa
 ReadingText.RibbonReading	Karatu
 ReadingText.RibbonReviewMarks	Alamomin bita
 ReadingText.RibbonSourcePages	Shafukan tushe
 ReadingText.RibbonTextMarks	Alamomin rubutu
-ReadingText.RibbonUnderlineText	Jan layi
+ReadingText.RibbonUnderlineText	Ƙara layin ƙasa
 ReadingText.AnnotationMarginNarrower	Rage gefen bayanai
 ReadingText.AnnotationMarginWider	Faɗaɗa gefen bayanai
 ReadingText.OpenATextResourceToAddABookmark	Buɗe fayil ɗin rubutu don ƙara alamar karatu.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Girma
 RibbonText.Structure	Tsari
 RibbonText.Table	Tebur
 RibbonText.ValidationProfileCommand	Furofayil
-RibbonText.RibbonTocEntry	Shigarwar jadawali
 RibbonText.RibbonReferences	Madogarai
 RibbonText.RibbonHyperlink	Mahaɗi
 RibbonText.RibbonEditCss	Gyara CSS
 RibbonText.RibbonWholeBook	Dukan littafi
 RibbonText.RibbonSourceScope	Iyakar tushe
 RibbonText.RibbonApplySelected	Aiwatar da zaɓaɓɓu
-RibbonText.RibbonApplyAll	Aiwatar da duka
 RibbonText.RibbonEditToc	Gyara jadawali
 RibbonText.RibbonSpineOrder	Jerin karatu
-RibbonText.RibbonBookLanguage	Harshen littafi
-RibbonText.RibbonCover	Bango
-RibbonText.RibbonIdentifiers	Shaidun ganewa
 RibbonText.RibbonPackage	Fakiti
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Ƙara kalma
 RibbonText.RibbonIgnore	Yi watsi
 RibbonText.RibbonReplacementLists	Jerin madadi…
 RibbonText.RibbonAutocorrect	Gyaran kai
-RibbonText.RibbonFixOcrErrors	Gyara kurakuran OCR
-RibbonText.RibbonNormalizeTypography	Daidaita tsarin haruffa
 RibbonText.RibbonCleanup	Tsaftacewa
 RibbonText.RibbonOptions	Zaɓuɓɓuka…
 RibbonText.RibbonTextCleanup	Tsaftace rubutu

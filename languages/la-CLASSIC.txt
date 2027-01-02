@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Terna
 CompareWorkspaceText.Sources	Exempla
 CompareWorkspaceText.BatchReview	Iudicium universum
 CompareWorkspaceText.RibbonChooseFile	Delige fasciculum…
-CompareWorkspaceText.RibbonSourceProperties	Proprietates exempli
 CompareWorkspaceText.RibbonRemoveSource	Tolle exemplum
 CompareWorkspaceText.RibbonOriginalOcr	OCR exemplaris
 CompareWorkspaceText.RibbonCurrentEpub	EPUB praesens
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Signum paginae
 EditWorkspaceText.RibbonFormat	Conformatio
 EditWorkspaceText.RibbonOutput	Exitus
 EditWorkspaceText.RibbonPasteAsPlainText	Appone scriptum simplex
-EditWorkspaceText.RibbonPasteSpecial	Appone aliter…
 EditWorkspaceText.RibbonFormatPainter	Conformationis penicillus
 EditWorkspaceText.RibbonDecreaseIndent	Minue recessum
 EditWorkspaceText.RibbonIncreaseIndent	Auge recessum
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Insere tabulam…
 EditWorkspaceText.RibbonFromClipboard	E pugillaribus
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Signum
-EditWorkspaceText.RibbonInsertMarker	Insere signum
 EditWorkspaceText.RibbonAutoIncrement	Numera deinceps
 EditWorkspaceText.RibbonUsePdfPage	Utere pagina PDF…
 EditWorkspaceText.RibbonLinks	Vincula
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Substitue aliam imaginem aut for
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Aperi recognitionem EPUB, ut notitiam sarcinae mutes.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Adhibe aut abice adversaria documenti sarcinae, priusquam notitiam libri mutes.
 EpubStructureText.EditBookMetadata	Muta notitiam libri
+EpubStructureText.RibbonBookLanguage	Lingua libri
+EpubStructureText.RibbonIdentifiers	Signa propria
 EpubStructureText.AddADocumentAfterTheSelection	Adde documentum post electum
 EpubStructureText.RenameTheSelectedFile	Nomen fasciculi electi muta
 EpubStructureText.RemoveTheSelectedFile	Tolle fasciculum electum
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Proprium
 FormattingText.RibbonCustomizeBookColors	Muta colores libri
 FormattingText.RibbonExportBookDesign	Exporta ornatum libri
 FormattingText.RibbonRenameBookDesign	Nomen ornatus libri muta
+FormattingText.RibbonDuplicateStyle	Duplica figuram
+FormattingText.RibbonRenameStyle	Nomen figurae muta
+FormattingText.RibbonDuplicateBookDesign	Duplica ornatum libri
 FormattingText.RibbonRestoreOriginalBookDesign	Restitue pristinum ornatum libri
 FormattingText.RibbonPageBreak	Divisio paginae
 MarkupErrors.UnsupportedListCounter	Numerus huius enumerationis maior est quam ut computari possit. Inspice numeros eius in fonte.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Liber edendus
 PublishingText.RibbonPublishing	Editio libri
 PublishingText.RibbonPreflight	Exploratio
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Impressio / PDF
 PublishingText.RibbonExportGroup	Exporta
 ReadingText.AnnotationColor	Color
 ReadingText.AnnotationColorBlue	Caeruleus
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Capita
 ReadingText.RibbonCleanScreen	Conspectus purus
 ReadingText.RibbonDraw	Pinge
 ReadingText.RibbonFlow	Fluxus
-ReadingText.RibbonHighlightText	Cerula
+ReadingText.RibbonHighlightText	Adde cerulam
+ReadingText.JustifyReadingText	Exaequa versus legentibus
 ReadingText.RibbonMargins	Margines
 ReadingText.RibbonNavigation	Itinera
 ReadingText.RibbonReading	Lectio
 ReadingText.RibbonReviewMarks	Notae iudicii
 ReadingText.RibbonSourcePages	Paginae fontis
 ReadingText.RibbonTextMarks	Notae scripti
-ReadingText.RibbonUnderlineText	Linea subducta
+ReadingText.RibbonUnderlineText	Adde lineam subductam
 ReadingText.AnnotationMarginNarrower	Margo notarum angustior
 ReadingText.AnnotationMarginWider	Margo notarum latior
 ReadingText.OpenATextResourceToAddABookmark	Aperi rem scriptam, ut locum notes.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Magnitudo
 RibbonText.Structure	Structura
 RibbonText.Table	Tabula
 RibbonText.ValidationProfileCommand	Norma
-RibbonText.RibbonTocEntry	Res indicis
 RibbonText.RibbonReferences	Opera laudata
 RibbonText.RibbonHyperlink	Vinculum
 RibbonText.RibbonEditCss	Muta CSS
 RibbonText.RibbonWholeBook	Totus liber
 RibbonText.RibbonSourceScope	Fines fontis
 RibbonText.RibbonApplySelected	Adhibe electa
-RibbonText.RibbonApplyAll	Adhibe omnia
 RibbonText.RibbonEditToc	Muta indicem
 RibbonText.RibbonSpineOrder	Ordo legendi
-RibbonText.RibbonBookLanguage	Lingua libri
-RibbonText.RibbonCover	Involucrum
-RibbonText.RibbonIdentifiers	Signa propria
 RibbonText.RibbonPackage	Sarcina
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Adde verbum
 RibbonText.RibbonIgnore	Neglege
 RibbonText.RibbonReplacementLists	Verba substituenda…
 RibbonText.RibbonAutocorrect	Sponte corrige
-RibbonText.RibbonFixOcrErrors	Corrige menda OCR
-RibbonText.RibbonNormalizeTypography	Exaequa ordinationem litterarum
 RibbonText.RibbonCleanup	Purgatio
 RibbonText.RibbonOptions	Optiones…
 RibbonText.RibbonTextCleanup	Purgatio scripti

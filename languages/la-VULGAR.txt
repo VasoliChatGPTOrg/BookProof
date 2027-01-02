@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	De tres
 CompareWorkspaceText.Sources	Fontes
 CompareWorkspaceText.BatchReview	Revisione in cumulu
 CompareWorkspaceText.RibbonChooseFile	Eligere carta…
-CompareWorkspaceText.RibbonSourceProperties	Proprietates de fonte
 CompareWorkspaceText.RibbonRemoveSource	Tollere fonte
 CompareWorkspaceText.RibbonOriginalOcr	OCR originale
 CompareWorkspaceText.RibbonCurrentEpub	EPUB presente
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Segnu de pagina
 EditWorkspaceText.RibbonFormat	Formatura
 EditWorkspaceText.RibbonOutput	Exitu
 EditWorkspaceText.RibbonPasteAsPlainText	Incollare como testu simplice
-EditWorkspaceText.RibbonPasteSpecial	Incollare ispeciale…
 EditWorkspaceText.RibbonFormatPainter	Copiare formatura
 EditWorkspaceText.RibbonDecreaseIndent	Menus retractu
 EditWorkspaceText.RibbonIncreaseIndent	Plus retractu
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Insertare tabla…
 EditWorkspaceText.RibbonFromClipboard	De memoria de copias
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Simbolu
-EditWorkspaceText.RibbonInsertMarker	Insertare segnu
 EditWorkspaceText.RibbonAutoIncrement	Numeru automaticu
 EditWorkspaceText.RibbonUsePdfPage	Usare pagina PDF…
 EditWorkspaceText.RibbonLinks	Ligames
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Cambiare illa imagine aut illu t
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Aperi unu EPUB de revisione per emendare illas notitias de sua sarcina.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Applica aut iecta illa minuta de illu documentu de sarcina ante de emendare notitias.
 EpubStructureText.EditBookMetadata	Emendare notitias de libru
+EpubStructureText.RibbonBookLanguage	Lingua de libru
+EpubStructureText.RibbonIdentifiers	Identificatores
 EpubStructureText.AddADocumentAfterTheSelection	Adiungere unu documentu depost illu selectu
 EpubStructureText.RenameTheSelectedFile	Renominare illa carta selecta
 EpubStructureText.RemoveTheSelectedFile	Tollere illa carta selecta
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Propriu
 FormattingText.RibbonCustomizeBookColors	Adaptare colores de libru
 FormattingText.RibbonExportBookDesign	Esportare aspectu de libru
 FormattingText.RibbonRenameBookDesign	Renominare aspectu de libru
+FormattingText.RibbonDuplicateStyle	Duplicare istilu
+FormattingText.RibbonRenameStyle	Renominare istilu
+FormattingText.RibbonDuplicateBookDesign	Duplicare aspectu de libru
 FormattingText.RibbonRestoreOriginalBookDesign	Restaurare aspectu originale de libru
 FormattingText.RibbonPageBreak	Ruptura de pagina
 MarkupErrors.UnsupportedListCounter	Illu numeru de ista lista passat illu tractu sustentu de numeros integros. Revide sua numeratione in Codice.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publicatione
 PublishingText.RibbonPublishing	Publicatione
 PublishingText.RibbonPreflight	Proba ante impressione
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Impremere / PDF
 PublishingText.RibbonExportGroup	Esportare
 ReadingText.AnnotationColor	Colore
 ReadingText.AnnotationColorBlue	Venetu
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Capitlos
 ReadingText.RibbonCleanScreen	Tela munda
 ReadingText.RibbonDraw	Designare
 ReadingText.RibbonFlow	Cursu
-ReadingText.RibbonHighlightText	Lumine
+ReadingText.RibbonHighlightText	Adiungere lumine
+ReadingText.JustifyReadingText	Iustificare textu de lectura
 ReadingText.RibbonMargins	Margines
 ReadingText.RibbonNavigation	Navigatione
 ReadingText.RibbonReading	Lectura
 ReadingText.RibbonReviewMarks	Segnos de revisione
 ReadingText.RibbonSourcePages	Paginas de fonte
 ReadingText.RibbonTextMarks	Segnos in testu
-ReadingText.RibbonUnderlineText	Sublineare
+ReadingText.RibbonUnderlineText	Adiungere linea de suptu
 ReadingText.AnnotationMarginNarrower	Margine de notas plus istricta
 ReadingText.AnnotationMarginWider	Margine de notas plus larga
 ReadingText.OpenATextResourceToAddABookmark	Aperi una materia de testu per adiungere unu segnaclu.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Mesura
 RibbonText.Structure	Istructura
 RibbonText.Table	Tabla
 RibbonText.ValidationProfileCommand	Profilu
-RibbonText.RibbonTocEntry	Voce de contentu
 RibbonText.RibbonReferences	Referentias
 RibbonText.RibbonHyperlink	Ligame de rete
 RibbonText.RibbonEditCss	Emendare CSS
 RibbonText.RibbonWholeBook	Libru integru
 RibbonText.RibbonSourceScope	Ambitu de fonte
 RibbonText.RibbonApplySelected	Applicare selectas
-RibbonText.RibbonApplyAll	Applicare totas
 RibbonText.RibbonEditToc	Emendare contentu
 RibbonText.RibbonSpineOrder	Ordine de ispina
-RibbonText.RibbonBookLanguage	Lingua de libru
-RibbonText.RibbonCover	Coperta
-RibbonText.RibbonIdentifiers	Identificatores
 RibbonText.RibbonPackage	Sarcina
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Adiungere parabola
 RibbonText.RibbonIgnore	Ignorare
 RibbonText.RibbonReplacementLists	Listas de cambios…
 RibbonText.RibbonAutocorrect	Autocorrectione
-RibbonText.RibbonFixOcrErrors	Corrigere errores OCR
-RibbonText.RibbonNormalizeTypography	Normalizare tipografia
 RibbonText.RibbonCleanup	Mundatura
 RibbonText.RibbonOptions	Optiones…
 RibbonText.RibbonTextCleanup	Mundatura de testu

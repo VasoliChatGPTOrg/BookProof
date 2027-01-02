@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	மூவழி
 CompareWorkspaceText.Sources	மூலங்கள்
 CompareWorkspaceText.BatchReview	தொகுப்பு மதிப்பாய்வு
 CompareWorkspaceText.RibbonChooseFile	கோப்பைத் தேர்வுசெய்…
-CompareWorkspaceText.RibbonSourceProperties	மூலப் பண்புகள்
 CompareWorkspaceText.RibbonRemoveSource	மூலத்தை அகற்று
 CompareWorkspaceText.RibbonOriginalOcr	அசல் OCR
 CompareWorkspaceText.RibbonCurrentEpub	தற்போதைய EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	பக்கக் குறி
 EditWorkspaceText.RibbonFormat	வடிவூட்டல்
 EditWorkspaceText.RibbonOutput	வெளியீடு
 EditWorkspaceText.RibbonPasteAsPlainText	எளிய உரையாக ஒட்டு
-EditWorkspaceText.RibbonPasteSpecial	சிறப்பு ஒட்டு…
 EditWorkspaceText.RibbonFormatPainter	வடிவூட்டல் நகலி
 EditWorkspaceText.RibbonDecreaseIndent	உள்தள்ளலைக் குறை
 EditWorkspaceText.RibbonIncreaseIndent	உள்தள்ளலைக் கூட்டு
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	அட்டவணையைச் செர�
 EditWorkspaceText.RibbonFromClipboard	கிளிப்போர்டிலிருந்து
 EditWorkspaceText.RibbonUnicode	யூனிகோட்…
 EditWorkspaceText.RibbonSymbol	சின்னம்
-EditWorkspaceText.RibbonInsertMarker	குறியைச் செருகு
 EditWorkspaceText.RibbonAutoIncrement	தானாக எண் கூட்டு
 EditWorkspaceText.RibbonUsePdfPage	PDF பக்கத்தைப் பயன்படுத்து…
 EditWorkspaceText.RibbonLinks	இணைப்புகள்
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	தேர்ந்தெடு�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	பேக்கேஜ் மெட்டாதரவைத் திருத்தத் திருத்திய பதிப்பின் EPUB-ஐத் திறக்கவும்.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	மெட்டாதரவைத் திருத்தும் முன் பேக்கேஜ் ஆவணத்தின் வரைவைச் செயல்படுத்தவும் அல்லது கைவிடவும்.
 EpubStructureText.EditBookMetadata	நூலின் மெட்டாதரவைத் திருத்து
+EpubStructureText.RibbonBookLanguage	நூலின் மொழி
+EpubStructureText.RibbonIdentifiers	அடையாளங்காட்டிகள்
 EpubStructureText.AddADocumentAfterTheSelection	தேர்ந்தெடுத்த ஆவணத்துக்குப் பின் ஓர் ஆவணத்தைச் சேர்
 EpubStructureText.RenameTheSelectedFile	தேர்ந்தெடுத்த கோப்பை மறுபெயரிடு
 EpubStructureText.RemoveTheSelectedFile	தேர்ந்தெடுத்த கோப்பை அகற்று
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	தனிப்பயன்
 FormattingText.RibbonCustomizeBookColors	நூல் நிறங்களைத் தனிப்பயனாக்கு
 FormattingText.RibbonExportBookDesign	நூல் வடிவமைப்பை ஏற்றுமதி செய்
 FormattingText.RibbonRenameBookDesign	நூல் வடிவமைப்பை மறுபெயரிடு
+FormattingText.RibbonDuplicateStyle	பாணியைப் பிரதியெடு
+FormattingText.RibbonRenameStyle	பாணியை மறுபெயரிடு
+FormattingText.RibbonDuplicateBookDesign	நூல் வடிவமைப்பைப் பிரதியெடு
 FormattingText.RibbonRestoreOriginalBookDesign	நூலின் அசல் வடிவமைப்பை மீட்டெடு
 FormattingText.RibbonPageBreak	பக்க முறிவு
 MarkupErrors.UnsupportedListCounter	இந்தப் பட்டியலின் எண்ணி ஆதரிக்கப்படும் முழு எண் வரம்பை மீறுகிறது. அதன் எண்ணிடலைக் குறியீட்டுக் காட்சியில் பார்க்கவும்.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	வெளியீடு
 PublishingText.RibbonPublishing	வெளியீடு
 PublishingText.RibbonPreflight	அச்சு முன்சோதனை
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	அச்சு / PDF
 PublishingText.RibbonExportGroup	ஏற்றுமதி செய்
 ReadingText.AnnotationColor	நிறம்
 ReadingText.AnnotationColorBlue	நீலம்
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	அத்தியாயங்கள்
 ReadingText.RibbonCleanScreen	தெளிவான திரை
 ReadingText.RibbonDraw	வரை
 ReadingText.RibbonFlow	ஓட்டம்
-ReadingText.RibbonHighlightText	தனிப்படுத்து
+ReadingText.RibbonHighlightText	தனிப்படுத்தலைச் சேர்
+ReadingText.JustifyReadingText	வாசிப்பு உரையை இருபுறம் சீரமை
 ReadingText.RibbonMargins	ஓரங்கள்
 ReadingText.RibbonNavigation	வழிசெலுத்தல்
 ReadingText.RibbonReading	வாசிப்பு
 ReadingText.RibbonReviewMarks	மதிப்பாய்வுக் குறிகள்
 ReadingText.RibbonSourcePages	மூலப் பக்கங்கள்
 ReadingText.RibbonTextMarks	உரைக் குறிகள்
-ReadingText.RibbonUnderlineText	அடிக்கோடிடு
+ReadingText.RibbonUnderlineText	அடிக்கோட்டைச் சேர்
 ReadingText.AnnotationMarginNarrower	குறிப்பு ஓரத்தைக் குறுக்கு
 ReadingText.AnnotationMarginWider	குறிப்பு ஓரத்தை அகலமாக்கு
 ReadingText.OpenATextResourceToAddABookmark	புக்மார்க்கைச் சேர்க்க ஓர் உரை வளத்தைத் திறக்கவும்.
@@ -4027,19 +4029,14 @@ RibbonText.Size	அளவு
 RibbonText.Structure	கட்டமைப்பு
 RibbonText.Table	அட்டவணை
 RibbonText.ValidationProfileCommand	சுயவிவரம்
-RibbonText.RibbonTocEntry	பொருளடக்க உள்ளீடு
 RibbonText.RibbonReferences	உசாத்துணைகள்
 RibbonText.RibbonHyperlink	ஹைப்பர்லிங்க்
 RibbonText.RibbonEditCss	CSS-ஐத் திருத்து
 RibbonText.RibbonWholeBook	முழு நூல்
 RibbonText.RibbonSourceScope	மூல எல்லை
 RibbonText.RibbonApplySelected	தேர்ந்தெடுத்ததைச் செயல்படுத்து
-RibbonText.RibbonApplyAll	அனைத்தையும் செயல்படுத்து
 RibbonText.RibbonEditToc	பொருளடக்கத்தைத் திருத்து
 RibbonText.RibbonSpineOrder	ஸ்பைன் வரிசை
-RibbonText.RibbonBookLanguage	நூலின் மொழி
-RibbonText.RibbonCover	அட்டை
-RibbonText.RibbonIdentifiers	அடையாளங்காட்டிகள்
 RibbonText.RibbonPackage	பேக்கேஜ்
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	சொல்லைச் சேர்
 RibbonText.RibbonIgnore	புறக்கணி
 RibbonText.RibbonReplacementLists	பதிலீட்டுப் பட்டியல்கள்…
 RibbonText.RibbonAutocorrect	தானியங்குத் திருத்தம்
-RibbonText.RibbonFixOcrErrors	OCR பிழைகளைச் சரிசெய்
-RibbonText.RibbonNormalizeTypography	அச்சுக்கலையைச் சீராக்கு
 RibbonText.RibbonCleanup	தூய்மையாக்கம்
 RibbonText.RibbonOptions	விருப்பங்கள்…
 RibbonText.RibbonTextCleanup	உரைத் தூய்மையாக்கம்

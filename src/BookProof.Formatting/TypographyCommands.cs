@@ -13,6 +13,7 @@ public sealed class TypographyCommands( ITypographyHost host )
     public const string Review = "typography";
     private const string ChangeCase = "change-case";
     public const string Symbol = "insert-symbol";
+    private const string CodePoint = "insert-code-point";
     public const string Dash = "insert-dash";
     public const string Variants = "dash-variants";
     public const string Quotes = "quote-pairs";
@@ -34,6 +35,7 @@ public sealed class TypographyCommands( ITypographyHost host )
     public static ImmutableArray<TypographyEntry> Tools { get; } = [
         ( ChangeCase, nameof( FormattingText.RibbonChangeCase ), "change-case" ),
         ( Symbol, nameof( FormattingText.RibbonSpecialCharacter ), "symbol" ),
+        ( CodePoint, nameof( FormattingText.UnicodeCodePoint ), "unicode" ),
         ( Dash, nameof( FormattingText.RibbonDash ), "dash" ),
         ( Variants, nameof( FormattingText.RibbonDashVariants ), "dash" ),
         ( Quotes, nameof( FormattingText.RibbonQuotePairs ), "quote" )
@@ -54,7 +56,8 @@ public sealed class TypographyCommands( ITypographyHost host )
         router.Register( Ligatures, workflow.ExpandLigaturesAsync, RangeUnavailable );
         router.Register( Space, () => workflow.InsertAuthorCharacterAsync( Space, AuthorCharacter.NonbreakingSpace, FormattingText.NonbreakingSpaceInserted ), CaretUnavailable );
         router.Register( Hyphen, () => workflow.InsertAuthorCharacterAsync( Hyphen, AuthorCharacter.SoftHyphen, FormattingText.SoftHyphenInserted ), CaretUnavailable );
-        router.Register( Symbol, workflow.InsertSymbolAsync, host.EditingUnavailable );
+        router.Register( Symbol, () => workflow.InsertSymbolAsync( false ), host.EditingUnavailable );
+        router.Register( CodePoint, () => workflow.InsertSymbolAsync( true ), host.EditingUnavailable );
         router.Register( Dash, workflow.InsertDashAsync, host.EditingUnavailable );
         router.Register( Variants, workflow.InsertDashVariantAsync, host.EditingUnavailable );
         router.Register( Quotes, workflow.WrapInQuotationMarksAsync, host.EditingUnavailable );

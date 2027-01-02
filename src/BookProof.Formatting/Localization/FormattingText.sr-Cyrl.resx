@@ -1334,6 +1334,15 @@ ID: {1}
   <data name="RibbonRenameBookDesign" xml:space="preserve">
     <value>Преименуј дизајн књиге</value>
   </data>
+  <data name="RibbonDuplicateStyle" xml:space="preserve">
+    <value>Направи копију стила</value>
+  </data>
+  <data name="RibbonRenameStyle" xml:space="preserve">
+    <value>Преименуј стил</value>
+  </data>
+  <data name="RibbonDuplicateBookDesign" xml:space="preserve">
+    <value>Направи копију дизајна књиге</value>
+  </data>
   <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
     <value>Врати изворни дизајн књиге</value>
   </data>

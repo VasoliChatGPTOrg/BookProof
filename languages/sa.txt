@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	त्रिपक्षीया
 CompareWorkspaceText.Sources	आकराः
 CompareWorkspaceText.BatchReview	सामूहिकसमीक्षा
 CompareWorkspaceText.RibbonChooseFile	सञ्चिका चीयताम्…
-CompareWorkspaceText.RibbonSourceProperties	आकरगुणाः
 CompareWorkspaceText.RibbonRemoveSource	आकरः अपनीयताम्
 CompareWorkspaceText.RibbonOriginalOcr	मूल-OCR
 CompareWorkspaceText.RibbonCurrentEpub	वर्तमान-EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	पृष्ठचिह्नम्
 EditWorkspaceText.RibbonFormat	रूपणम्
 EditWorkspaceText.RibbonOutput	निर्गमः
 EditWorkspaceText.RibbonPasteAsPlainText	सरलपाठरूपेण श्लेष्यताम्
-EditWorkspaceText.RibbonPasteSpecial	विशेषश्लेषणम्…
 EditWorkspaceText.RibbonFormatPainter	रूपणतूलिका
 EditWorkspaceText.RibbonDecreaseIndent	अन्तःसरणं ह्रास्यताम्
 EditWorkspaceText.RibbonIncreaseIndent	अन्तःसरणं वर्ध्यताम्
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	सारणी निवेश्यता�
 EditWorkspaceText.RibbonFromClipboard	प्रतिलिपिफलकात्
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	प्रतीकम्
-EditWorkspaceText.RibbonInsertMarker	चिह्नं निवेश्यताम्
 EditWorkspaceText.RibbonAutoIncrement	स्वतः वर्धनम्
 EditWorkspaceText.RibbonUsePdfPage	PDF-पृष्ठम् उपयुज्यताम्…
 EditWorkspaceText.RibbonLinks	परिसन्धयः
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	चितं चित्रम�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	EPUB-पोटलिकायाः ग्रन्थविवरणस्य सम्पादनाय शोधित-EPUB उद्घाट्यताम्।
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	ग्रन्थविवरणस्य सम्पादनात् पूर्वं पोटलिकाप्रलेखस्य पाण्डुलेखः प्रयुज्यतां त्यज्यतां वा।
 EpubStructureText.EditBookMetadata	ग्रन्थविवरणं सम्पाद्यताम्
+EpubStructureText.RibbonBookLanguage	ग्रन्थभाषा
+EpubStructureText.RibbonIdentifiers	अभिज्ञापकानि
 EpubStructureText.AddADocumentAfterTheSelection	चितात् प्रलेखात् परं प्रलेखः योज्यताम्
 EpubStructureText.RenameTheSelectedFile	चितायाः सञ्चिकायाः नाम परिवर्त्यताम्
 EpubStructureText.RemoveTheSelectedFile	चिता सञ्चिका अपनीयताम्
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	स्वेष्टम्
 FormattingText.RibbonCustomizeBookColors	स्वेष्टाः ग्रन्थवर्णाः
 FormattingText.RibbonExportBookDesign	ग्रन्थविन्यासः बहिर्नीयताम्
 FormattingText.RibbonRenameBookDesign	ग्रन्थविन्यासनाम परिवर्त्यताम्
+FormattingText.RibbonDuplicateStyle	शैली द्विगुणीक्रियताम्
+FormattingText.RibbonRenameStyle	शैलीनाम परिवर्त्यताम्
+FormattingText.RibbonDuplicateBookDesign	ग्रन्थविन्यासो द्विगुणीक्रियताम्
 FormattingText.RibbonRestoreOriginalBookDesign	मूलग्रन्थविन्यासः पुनः स्थाप्यताम्
 FormattingText.RibbonPageBreak	पृष्ठभङ्गः
 MarkupErrors.UnsupportedListCounter	अस्याः सूच्याः गणकः समर्थितां पूर्णाङ्कव्याप्तिम् अतिक्रामति। अस्याः अङ्कनक्रमः सङ्केतदृश्ये समीक्ष्यताम्।
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	प्रकाशनम्
 PublishingText.RibbonPublishing	प्रकाशनकार्यम्
 PublishingText.RibbonPreflight	मुद्रणपूर्वपरीक्षा
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	मुद्रणम् / PDF
 PublishingText.RibbonExportGroup	बहिर्नयनम्
 ReadingText.AnnotationColor	वर्णः
 ReadingText.AnnotationColorBlue	नीलः
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	अध्यायाः
 ReadingText.RibbonCleanScreen	निर्बाधपटलम्
 ReadingText.RibbonDraw	रेखाङ्कनम्
 ReadingText.RibbonFlow	प्रवाहः
-ReadingText.RibbonHighlightText	वर्णाङ्कनम्
+ReadingText.RibbonHighlightText	वर्णाङ्कनं योज्यताम्
+ReadingText.JustifyReadingText	पठनपाठ उभयतः समीक्रियताम्
 ReadingText.RibbonMargins	उपान्ताः
 ReadingText.RibbonNavigation	सञ्चारः
 ReadingText.RibbonReading	पठनम्
 ReadingText.RibbonReviewMarks	समीक्षाचिह्नानि
 ReadingText.RibbonSourcePages	आकरपृष्ठानि
 ReadingText.RibbonTextMarks	पाठचिह्नानि
-ReadingText.RibbonUnderlineText	अधोरेखा
+ReadingText.RibbonUnderlineText	अधोरेखा योज्यताम्
 ReadingText.AnnotationMarginNarrower	सङ्कीर्णतरः टिप्पण्युपान्तः
 ReadingText.AnnotationMarginWider	विस्तृततरः टिप्पण्युपान्तः
 ReadingText.OpenATextResourceToAddABookmark	स्मृतिचिह्नं योजयितुं पाठ्यं ग्रन्थाङ्गम् उद्घाट्यताम्।
@@ -4027,19 +4029,14 @@ RibbonText.Size	परिमाणम्
 RibbonText.Structure	संरचना
 RibbonText.Table	सारणी
 RibbonText.ValidationProfileCommand	रूपरेखा
-RibbonText.RibbonTocEntry	विषयसूचीनिवेशः
 RibbonText.RibbonReferences	सन्दर्भाः
 RibbonText.RibbonHyperlink	परिसन्धिः
 RibbonText.RibbonEditCss	CSS सम्पाद्यताम्
 RibbonText.RibbonWholeBook	समग्रः ग्रन्थः
 RibbonText.RibbonSourceScope	आकरपरिधिः
 RibbonText.RibbonApplySelected	चितं प्रयुज्यताम्
-RibbonText.RibbonApplyAll	सर्वं प्रयुज्यताम्
 RibbonText.RibbonEditToc	विषयसूची सम्पाद्यताम्
 RibbonText.RibbonSpineOrder	पठनक्रमः
-RibbonText.RibbonBookLanguage	ग्रन्थभाषा
-RibbonText.RibbonCover	आवरणम्
-RibbonText.RibbonIdentifiers	अभिज्ञापकानि
 RibbonText.RibbonPackage	पोटलिका
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	शब्दः योज्यताम्
 RibbonText.RibbonIgnore	उपेक्ष्यताम्
 RibbonText.RibbonReplacementLists	प्रतिस्थापनसूच्यः…
 RibbonText.RibbonAutocorrect	स्वयंशोधनम्
-RibbonText.RibbonFixOcrErrors	OCR-दोषाः शोध्यन्ताम्
-RibbonText.RibbonNormalizeTypography	अक्षरकला समरूपीक्रियताम्
 RibbonText.RibbonCleanup	परिमार्जनम्
 RibbonText.RibbonOptions	विकल्पाः…
 RibbonText.RibbonTextCleanup	पाठपरिमार्जनम्

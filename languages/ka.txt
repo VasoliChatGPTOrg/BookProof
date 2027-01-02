@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3-მხრივი
 CompareWorkspaceText.Sources	წყაროები
 CompareWorkspaceText.BatchReview	ჯგუფური განხილვა
 CompareWorkspaceText.RibbonChooseFile	ფაილის არჩევა…
-CompareWorkspaceText.RibbonSourceProperties	წყაროს თვისებები
 CompareWorkspaceText.RibbonRemoveSource	წყაროს ამოღება
 CompareWorkspaceText.RibbonOriginalOcr	ორიგინალის OCR
 CompareWorkspaceText.RibbonCurrentEpub	მიმდინარე EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	გვერდის ნიშნული
 EditWorkspaceText.RibbonFormat	ფორმატირება
 EditWorkspaceText.RibbonOutput	გამოტანა
 EditWorkspaceText.RibbonPasteAsPlainText	უბრალო ტექსტად ჩასმა
-EditWorkspaceText.RibbonPasteSpecial	სპეციალური ჩასმა…
 EditWorkspaceText.RibbonFormatPainter	ფორმატის კოპირება
 EditWorkspaceText.RibbonDecreaseIndent	შეწევის შემცირება
 EditWorkspaceText.RibbonIncreaseIndent	შეწევის გაზრდა
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	ცხრილის ჩამატებ�
 EditWorkspaceText.RibbonFromClipboard	გაცვლის ბუფერიდან
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	სიმბოლო
-EditWorkspaceText.RibbonInsertMarker	ნიშნულის ჩამატება
 EditWorkspaceText.RibbonAutoIncrement	ავტომატური ზრდა
 EditWorkspaceText.RibbonUsePdfPage	PDF-ის გვერდის გამოყენება…
 EditWorkspaceText.RibbonLinks	ბმულები
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	მონიშნული ს�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	პაკეტის მეტამონაცემების რედაქტირებისთვის გახსენით EPUB-რედაქცია.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	მეტამონაცემების რედაქტირებამდე გამოიყენეთ ან მოაცილეთ პაკეტის დოკუმენტის მონახაზი.
 EpubStructureText.EditBookMetadata	წიგნის მეტამონაცემების რედაქტირება
+EpubStructureText.RibbonBookLanguage	წიგნის ენა
+EpubStructureText.RibbonIdentifiers	იდენტიფიკატორები
 EpubStructureText.AddADocumentAfterTheSelection	დოკუმენტის დამატება მონიშნულის შემდეგ
 EpubStructureText.RenameTheSelectedFile	მონიშნული ფაილის გადარქმევა
 EpubStructureText.RemoveTheSelectedFile	მონიშნული ფაილის ამოღება
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	მორგებული
 FormattingText.RibbonCustomizeBookColors	წიგნის ფერების მორგება
 FormattingText.RibbonExportBookDesign	წიგნის დიზაინის ექსპორტი
 FormattingText.RibbonRenameBookDesign	წიგნის დიზაინის გადარქმევა
+FormattingText.RibbonDuplicateStyle	სტილის დუბლირება
+FormattingText.RibbonRenameStyle	სტილის გადარქმევა
+FormattingText.RibbonDuplicateBookDesign	წიგნის დიზაინის დუბლირება
 FormattingText.RibbonRestoreOriginalBookDesign	წიგნის თავდაპირველი დიზაინის აღდგენა
 FormattingText.RibbonPageBreak	გვერდის წყვეტა
 MarkupErrors.UnsupportedListCounter	ამ სიის მთვლელი აღემატება მთელი რიცხვების მხარდაჭერილ დიაპაზონს. განიხილეთ მისი ნუმერაცია ხედში „კოდი“.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	გამოცემა
 PublishingText.RibbonPublishing	გამოქვეყნება
 PublishingText.RibbonPreflight	ბეჭდვისწინა შემოწმება
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	ბეჭდვა / PDF
 PublishingText.RibbonExportGroup	ექსპორტი
 ReadingText.AnnotationColor	ფერი
 ReadingText.AnnotationColorBlue	ლურჯი
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	თავები
 ReadingText.RibbonCleanScreen	სუფთა ეკრანი
 ReadingText.RibbonDraw	ხატვა
 ReadingText.RibbonFlow	ნაკადი
-ReadingText.RibbonHighlightText	გამოკვეთა
+ReadingText.RibbonHighlightText	გამოკვეთის დამატება
+ReadingText.JustifyReadingText	საკითხავი ტექსტის ორმხრივი სწორება
 ReadingText.RibbonMargins	არშიები
 ReadingText.RibbonNavigation	ნავიგაცია
 ReadingText.RibbonReading	კითხვა
 ReadingText.RibbonReviewMarks	განხილვის ნიშნები
 ReadingText.RibbonSourcePages	წყაროს გვერდები
 ReadingText.RibbonTextMarks	ტექსტის ნიშნები
-ReadingText.RibbonUnderlineText	ხაზგასმა
+ReadingText.RibbonUnderlineText	ხაზგასმის დამატება
 ReadingText.AnnotationMarginNarrower	შენიშვნების არშიის შევიწროება
 ReadingText.AnnotationMarginWider	შენიშვნების არშიის გაფართოება
 ReadingText.OpenATextResourceToAddABookmark	სანიშნის დასამატებლად გახსენით ტექსტური რესურსი.
@@ -4027,19 +4029,14 @@ RibbonText.Size	ზომა
 RibbonText.Structure	სტრუქტურა
 RibbonText.Table	ცხრილი
 RibbonText.ValidationProfileCommand	პროფილი
-RibbonText.RibbonTocEntry	სარჩევის ჩანაწერი
 RibbonText.RibbonReferences	ლიტერატურა
 RibbonText.RibbonHyperlink	ჰიპერბმული
 RibbonText.RibbonEditCss	CSS-ის რედაქტირება
 RibbonText.RibbonWholeBook	მთელი წიგნი
 RibbonText.RibbonSourceScope	კოდის არეალი
 RibbonText.RibbonApplySelected	არჩეულის გამოყენება
-RibbonText.RibbonApplyAll	ყველას გამოყენება
 RibbonText.RibbonEditToc	სარჩევის რედაქტირება
 RibbonText.RibbonSpineOrder	კითხვის თანმიმდევრობა
-RibbonText.RibbonBookLanguage	წიგნის ენა
-RibbonText.RibbonCover	ყდა
-RibbonText.RibbonIdentifiers	იდენტიფიკატორები
 RibbonText.RibbonPackage	პაკეტი
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	სიტყვის დამატება
 RibbonText.RibbonIgnore	უგულებელყოფა
 RibbonText.RibbonReplacementLists	ჩანაცვლების სიები…
 RibbonText.RibbonAutocorrect	ავტოშესწორება
-RibbonText.RibbonFixOcrErrors	OCR-ის შეცდომების გასწორება
-RibbonText.RibbonNormalizeTypography	ტიპოგრაფიკის ნორმალიზება
 RibbonText.RibbonCleanup	გასუფთავება
 RibbonText.RibbonOptions	პარამეტრები…
 RibbonText.RibbonTextCleanup	ტექსტის გასუფთავება

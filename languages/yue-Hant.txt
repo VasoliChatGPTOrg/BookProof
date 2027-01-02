@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	三向
 CompareWorkspaceText.Sources	來源
 CompareWorkspaceText.BatchReview	批次審閱
 CompareWorkspaceText.RibbonChooseFile	揀檔案…
-CompareWorkspaceText.RibbonSourceProperties	來源特性
 CompareWorkspaceText.RibbonRemoveSource	移除來源
 CompareWorkspaceText.RibbonOriginalOcr	原版 OCR
 CompareWorkspaceText.RibbonCurrentEpub	目前嘅 EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	頁碼標記
 EditWorkspaceText.RibbonFormat	格式
 EditWorkspaceText.RibbonOutput	輸出
 EditWorkspaceText.RibbonPasteAsPlainText	貼上純文字
-EditWorkspaceText.RibbonPasteSpecial	選擇性貼上…
 EditWorkspaceText.RibbonFormatPainter	複製格式
 EditWorkspaceText.RibbonDecreaseIndent	減少縮排
 EditWorkspaceText.RibbonIncreaseIndent	增加縮排
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	插入表格…
 EditWorkspaceText.RibbonFromClipboard	由剪貼簿
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	符號
-EditWorkspaceText.RibbonInsertMarker	插入標記
 EditWorkspaceText.RibbonAutoIncrement	自動遞增
 EditWorkspaceText.RibbonUsePdfPage	用 PDF 頁碼…
 EditWorkspaceText.RibbonLinks	連結
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	取代揀選咗嘅圖片或者�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	開啟一個 EPUB 修訂版，先可以編輯佢嘅套件中繼資料。
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	編輯中繼資料之前，要先套用或者捨棄套件文件嘅草稿。
 EpubStructureText.EditBookMetadata	編輯書本中繼資料
+EpubStructureText.RibbonBookLanguage	本書語言
+EpubStructureText.RibbonIdentifiers	識別碼
 EpubStructureText.AddADocumentAfterTheSelection	喺揀選咗嘅文件後面加入文件
 EpubStructureText.RenameTheSelectedFile	幫揀選咗嘅檔案改名
 EpubStructureText.RemoveTheSelectedFile	移除揀選咗嘅檔案
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	自訂
 FormattingText.RibbonCustomizeBookColors	自訂書本顏色
 FormattingText.RibbonExportBookDesign	匯出書本設計
 FormattingText.RibbonRenameBookDesign	幫書本設計改名
+FormattingText.RibbonDuplicateStyle	建立樣式複本
+FormattingText.RibbonRenameStyle	幫樣式改名
+FormattingText.RibbonDuplicateBookDesign	建立書本設計複本
 FormattingText.RibbonRestoreOriginalBookDesign	還原原本嘅書本設計
 FormattingText.RibbonPageBreak	換頁
 MarkupErrors.UnsupportedListCounter	呢個列表嘅計數器超出咗支援嘅整數範圍。請喺「程式碼」睇下佢嘅編號。
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	出版物
 PublishingText.RibbonPublishing	出版
 PublishingText.RibbonPreflight	印前檢查
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	列印／PDF
 PublishingText.RibbonExportGroup	匯出
 ReadingText.AnnotationColor	顏色
 ReadingText.AnnotationColorBlue	藍色
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	章
 ReadingText.RibbonCleanScreen	清爽畫面
 ReadingText.RibbonDraw	繪畫
 ReadingText.RibbonFlow	排列
-ReadingText.RibbonHighlightText	螢光標示
+ReadingText.RibbonHighlightText	加入螢光標示
+ReadingText.JustifyReadingText	閱讀嘅文字左右對齊
 ReadingText.RibbonMargins	邊界
 ReadingText.RibbonNavigation	導覽
 ReadingText.RibbonReading	閱讀
 ReadingText.RibbonReviewMarks	審閱標記
 ReadingText.RibbonSourcePages	來源頁
 ReadingText.RibbonTextMarks	文字標記
-ReadingText.RibbonUnderlineText	底線
+ReadingText.RibbonUnderlineText	加入底線
 ReadingText.AnnotationMarginNarrower	收窄筆記邊界
 ReadingText.AnnotationMarginWider	加闊筆記邊界
 ReadingText.OpenATextResourceToAddABookmark	開啟一個文字資源，先可以加入書籤。
@@ -4027,19 +4029,14 @@ RibbonText.Size	大小
 RibbonText.Structure	結構
 RibbonText.Table	表格
 RibbonText.ValidationProfileCommand	設定檔
-RibbonText.RibbonTocEntry	目錄項目
 RibbonText.RibbonReferences	參考文獻
 RibbonText.RibbonHyperlink	超連結
 RibbonText.RibbonEditCss	編輯 CSS
 RibbonText.RibbonWholeBook	全書
 RibbonText.RibbonSourceScope	原始碼範圍
 RibbonText.RibbonApplySelected	套用揀選咗嘅
-RibbonText.RibbonApplyAll	全部套用
 RibbonText.RibbonEditToc	編輯目錄
 RibbonText.RibbonSpineOrder	閱讀次序
-RibbonText.RibbonBookLanguage	本書語言
-RibbonText.RibbonCover	封面
-RibbonText.RibbonIdentifiers	識別碼
 RibbonText.RibbonPackage	套件
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	加入字詞
 RibbonText.RibbonIgnore	忽略
 RibbonText.RibbonReplacementLists	取代列表…
 RibbonText.RibbonAutocorrect	自動更正
-RibbonText.RibbonFixOcrErrors	修正 OCR 錯誤
-RibbonText.RibbonNormalizeTypography	統一字體排印
 RibbonText.RibbonCleanup	清理
 RibbonText.RibbonOptions	選項…
 RibbonText.RibbonTextCleanup	文字清理

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Triopa
 CompareWorkspaceText.Sources	Fontoj
 CompareWorkspaceText.BatchReview	Amasa trarigardo
 CompareWorkspaceText.RibbonChooseFile	Elekti dosieron…
-CompareWorkspaceText.RibbonSourceProperties	Ecoj de fonto
 CompareWorkspaceText.RibbonRemoveSource	Forigi fonton
 CompareWorkspaceText.RibbonOriginalOcr	Originala OCR
 CompareWorkspaceText.RibbonCurrentEpub	Aktuala EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Paĝomarkilo
 EditWorkspaceText.RibbonFormat	Formatigo
 EditWorkspaceText.RibbonOutput	Eligo
 EditWorkspaceText.RibbonPasteAsPlainText	Alglui kiel simplan tekston
-EditWorkspaceText.RibbonPasteSpecial	Alglui speciale…
 EditWorkspaceText.RibbonFormatPainter	Formatkopiilo
 EditWorkspaceText.RibbonDecreaseIndent	Malpliigi deŝovon
 EditWorkspaceText.RibbonIncreaseIndent	Pliigi deŝovon
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Enmeti tabelon…
 EditWorkspaceText.RibbonFromClipboard	El tondujo
 EditWorkspaceText.RibbonUnicode	Unikodo…
 EditWorkspaceText.RibbonSymbol	Simbolo
-EditWorkspaceText.RibbonInsertMarker	Enmeti markilon
 EditWorkspaceText.RibbonAutoIncrement	Aŭtomate pliigi
 EditWorkspaceText.RibbonUsePdfPage	Uzi PDF-paĝon…
 EditWorkspaceText.RibbonLinks	Ligiloj
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Anstataŭigi la elektitan bildon
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Malfermu reviziitan EPUB por redakti la metadatumojn de ĝia pakaĵo.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Apliku aŭ forĵetu la malneton de la pakaĵdokumento antaŭ ol redakti metadatumojn.
 EpubStructureText.EditBookMetadata	Redakti metadatumojn de libro
+EpubStructureText.RibbonBookLanguage	Lingvo de libro
+EpubStructureText.RibbonIdentifiers	Identigiloj
 EpubStructureText.AddADocumentAfterTheSelection	Aldoni dokumenton post la elektita
 EpubStructureText.RenameTheSelectedFile	Renomi la elektitan dosieron
 EpubStructureText.RemoveTheSelectedFile	Forigi la elektitan dosieron
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Propra
 FormattingText.RibbonCustomizeBookColors	Adapti librajn kolorojn
 FormattingText.RibbonExportBookDesign	Eksporti libran dezajnon
 FormattingText.RibbonRenameBookDesign	Renomi libran dezajnon
+FormattingText.RibbonDuplicateStyle	Duobligi stilon
+FormattingText.RibbonRenameStyle	Renomi stilon
+FormattingText.RibbonDuplicateBookDesign	Duobligi libran dezajnon
 FormattingText.RibbonRestoreOriginalBookDesign	Restaŭri originalan libran dezajnon
 FormattingText.RibbonPageBreak	Paĝosalto
 MarkupErrors.UnsupportedListCounter	La nombrilo de ĉi tiu listo superas la subtenatan intervalon de entjeroj. Trarigardu ĝian numeradon en Kodo.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publikaĵo
 PublishingText.RibbonPublishing	Publikigado
 PublishingText.RibbonPreflight	Antaŭpresa kontrolo
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Presi / PDF
 PublishingText.RibbonExportGroup	Eksporti
 ReadingText.AnnotationColor	Koloro
 ReadingText.AnnotationColorBlue	Blua
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Ĉapitroj
 ReadingText.RibbonCleanScreen	Pura ekrano
 ReadingText.RibbonDraw	Desegni
 ReadingText.RibbonFlow	Fluo
-ReadingText.RibbonHighlightText	Kolormarko
+ReadingText.RibbonHighlightText	Aldoni kolormarkon
+ReadingText.JustifyReadingText	Ĝisrandigi legatan tekston
 ReadingText.RibbonMargins	Marĝenoj
 ReadingText.RibbonNavigation	Navigado
 ReadingText.RibbonReading	Legado
 ReadingText.RibbonReviewMarks	Trarigardaj markoj
 ReadingText.RibbonSourcePages	Fontaj paĝoj
 ReadingText.RibbonTextMarks	Tekstomarkoj
-ReadingText.RibbonUnderlineText	Substrekita
+ReadingText.RibbonUnderlineText	Aldoni substrekon
 ReadingText.AnnotationMarginNarrower	Pli mallarĝa notmarĝeno
 ReadingText.AnnotationMarginWider	Pli larĝa notmarĝeno
 ReadingText.OpenATextResourceToAddABookmark	Malfermu tekstan rimedon por aldoni legosignon.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Grando
 RibbonText.Structure	Strukturo
 RibbonText.Table	Tabelo
 RibbonText.ValidationProfileCommand	Profilo
-RibbonText.RibbonTocEntry	Ero de enhavtabelo
 RibbonText.RibbonReferences	Referencoj
 RibbonText.RibbonHyperlink	Hiperligilo
 RibbonText.RibbonEditCss	Redakti CSS
 RibbonText.RibbonWholeBook	Tuta libro
 RibbonText.RibbonSourceScope	Fonta amplekso
 RibbonText.RibbonApplySelected	Apliki elektitajn
-RibbonText.RibbonApplyAll	Apliki ĉiujn
 RibbonText.RibbonEditToc	Redakti enhavtabelon
 RibbonText.RibbonSpineOrder	Legordo
-RibbonText.RibbonBookLanguage	Lingvo de libro
-RibbonText.RibbonCover	Kovrilo
-RibbonText.RibbonIdentifiers	Identigiloj
 RibbonText.RibbonPackage	Pakaĵo
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Aldoni vorton
 RibbonText.RibbonIgnore	Ignori
 RibbonText.RibbonReplacementLists	Anstataŭigaj listoj…
 RibbonText.RibbonAutocorrect	Aŭtokorekto
-RibbonText.RibbonFixOcrErrors	Korekti OCR-erarojn
-RibbonText.RibbonNormalizeTypography	Normaligi tipografion
 RibbonText.RibbonCleanup	Purigo
 RibbonText.RibbonOptions	Opcioj…
 RibbonText.RibbonTextCleanup	Tekstpurigo

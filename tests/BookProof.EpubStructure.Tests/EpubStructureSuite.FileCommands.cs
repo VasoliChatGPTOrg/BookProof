@@ -262,7 +262,7 @@ public sealed partial class EpubStructureSuite
         public Task<FileNameChoice?> FileNameAsync( object owner, FileNameRequest request ) =>
             Task.FromResult( Name( request ) is { } name ? new FileNameChoice( name, request.DocumentTitle ) : null );
 
-        public Task<MetadataForm?> MetadataAsync( object owner, MetadataForm current ) => Task.FromResult( Metadata( current ) );
+        public Task<MetadataForm?> MetadataAsync( object owner, MetadataForm current, MetadataValue first ) => Task.FromResult( Metadata( current ) );
 
         public Task RefreshAfterStructureChangeAsync()
         {

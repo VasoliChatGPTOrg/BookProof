@@ -455,6 +455,12 @@
   <data name="EditBookMetadata" xml:space="preserve">
     <value>Uredi metapodatke knjige</value>
   </data>
+  <data name="RibbonBookLanguage" xml:space="preserve">
+    <value>Jezik knjige</value>
+  </data>
+  <data name="RibbonIdentifiers" xml:space="preserve">
+    <value>Identifikatori</value>
+  </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Dodaj dokument posle izabranog</value>
   </data>

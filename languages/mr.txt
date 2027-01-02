@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	त्रिमार्गी
 CompareWorkspaceText.Sources	स्रोत
 CompareWorkspaceText.BatchReview	एकत्रित पुनरावलोकन
 CompareWorkspaceText.RibbonChooseFile	फाइल निवडा…
-CompareWorkspaceText.RibbonSourceProperties	स्रोत गुणधर्म
 CompareWorkspaceText.RibbonRemoveSource	स्रोत काढून टाका
 CompareWorkspaceText.RibbonOriginalOcr	मूळ OCR
 CompareWorkspaceText.RibbonCurrentEpub	सध्याचे EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	पृष्ठ चिन्हक
 EditWorkspaceText.RibbonFormat	फॉरमॅटिंग
 EditWorkspaceText.RibbonOutput	आउटपुट
 EditWorkspaceText.RibbonPasteAsPlainText	साधा मजकूर म्हणून पेस्ट करा
-EditWorkspaceText.RibbonPasteSpecial	विशेष पेस्ट…
 EditWorkspaceText.RibbonFormatPainter	फॉरमॅट पेंटर
 EditWorkspaceText.RibbonDecreaseIndent	इंडेंट कमी करा
 EditWorkspaceText.RibbonIncreaseIndent	इंडेंट वाढवा
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	तक्ता समाविष्ट क
 EditWorkspaceText.RibbonFromClipboard	क्लिपबोर्डवरून
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	चिन्ह
-EditWorkspaceText.RibbonInsertMarker	चिन्हक समाविष्ट करा
 EditWorkspaceText.RibbonAutoIncrement	स्वयं वाढ
 EditWorkspaceText.RibbonUsePdfPage	PDF पृष्ठ वापरा…
 EditWorkspaceText.RibbonLinks	लिंक
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	निवडलेली प्�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	पॅकेजचा मेटाडेटा संपादित करण्यासाठी EPUB सुधारित प्रत उघडा.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	मेटाडेटा संपादित करण्यापूर्वी पॅकेज दस्तऐवजाचा मसुदा लागू करा किंवा टाकून द्या.
 EpubStructureText.EditBookMetadata	पुस्तकाचा मेटाडेटा संपादित करा
+EpubStructureText.RibbonBookLanguage	पुस्तकाची भाषा
+EpubStructureText.RibbonIdentifiers	आयडेंटिफायर
 EpubStructureText.AddADocumentAfterTheSelection	निवडलेल्या दस्तऐवजानंतर दस्तऐवज जोडा
 EpubStructureText.RenameTheSelectedFile	निवडलेल्या फाइलचे नाव बदला
 EpubStructureText.RemoveTheSelectedFile	निवडलेली फाइल काढून टाका
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	सानुकूल
 FormattingText.RibbonCustomizeBookColors	पुस्तकाचे रंग सानुकूल करा
 FormattingText.RibbonExportBookDesign	पुस्तकाचे डिझाइन निर्यात करा
 FormattingText.RibbonRenameBookDesign	पुस्तकाच्या डिझाइनचे नाव बदला
+FormattingText.RibbonDuplicateStyle	शैली डुप्लिकेट करा
+FormattingText.RibbonRenameStyle	शैलीचे नाव बदला
+FormattingText.RibbonDuplicateBookDesign	पुस्तकाचे डिझाइन डुप्लिकेट करा
 FormattingText.RibbonRestoreOriginalBookDesign	पुस्तकाचे मूळ डिझाइन पुनर्संचयित करा
 FormattingText.RibbonPageBreak	पृष्ठ खंड
 MarkupErrors.UnsupportedListCounter	या यादीचा गणक पूर्णांकांच्या समर्थित श्रेणीपेक्षा मोठा आहे. तिचे क्रमांकन कोडमध्ये तपासा.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	प्रकाशन
 PublishingText.RibbonPublishing	प्रकाशन
 PublishingText.RibbonPreflight	मुद्रणपूर्व तपासणी
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	मुद्रण / PDF
 PublishingText.RibbonExportGroup	निर्यात
 ReadingText.AnnotationColor	रंग
 ReadingText.AnnotationColorBlue	निळा
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	प्रकरणे
 ReadingText.RibbonCleanScreen	स्वच्छ स्क्रीन
 ReadingText.RibbonDraw	रेखाटा
 ReadingText.RibbonFlow	प्रवाह
-ReadingText.RibbonHighlightText	हायलाइट
+ReadingText.RibbonHighlightText	हायलाइट जोडा
+ReadingText.JustifyReadingText	वाचन मजकूर दोन्ही बाजू जुळवा
 ReadingText.RibbonMargins	समास
 ReadingText.RibbonNavigation	नेव्हिगेशन
 ReadingText.RibbonReading	वाचन
 ReadingText.RibbonReviewMarks	पुनरावलोकन खुणा
 ReadingText.RibbonSourcePages	स्रोत पृष्ठे
 ReadingText.RibbonTextMarks	मजकूर खुणा
-ReadingText.RibbonUnderlineText	अधोरेखित
+ReadingText.RibbonUnderlineText	अधोरेखन जोडा
 ReadingText.AnnotationMarginNarrower	टिपांचा समास अरुंद करा
 ReadingText.AnnotationMarginWider	टिपांचा समास रुंद करा
 ReadingText.OpenATextResourceToAddABookmark	बुकमार्क जोडण्यासाठी मजकूर संसाधन उघडा.
@@ -4027,19 +4029,14 @@ RibbonText.Size	आकार
 RibbonText.Structure	रचना
 RibbonText.Table	तक्ता
 RibbonText.ValidationProfileCommand	प्रोफाइल
-RibbonText.RibbonTocEntry	अनुक्रमणिका नोंद
 RibbonText.RibbonReferences	संदर्भ
 RibbonText.RibbonHyperlink	हायपरलिंक
 RibbonText.RibbonEditCss	CSS संपादित करा
 RibbonText.RibbonWholeBook	संपूर्ण पुस्तक
 RibbonText.RibbonSourceScope	स्रोत व्याप्ती
 RibbonText.RibbonApplySelected	निवडलेले लागू करा
-RibbonText.RibbonApplyAll	सर्व लागू करा
 RibbonText.RibbonEditToc	अनुक्रमणिका संपादित करा
 RibbonText.RibbonSpineOrder	स्पाइन क्रम
-RibbonText.RibbonBookLanguage	पुस्तकाची भाषा
-RibbonText.RibbonCover	मुखपृष्ठ
-RibbonText.RibbonIdentifiers	आयडेंटिफायर
 RibbonText.RibbonPackage	पॅकेज
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	शब्द जोडा
 RibbonText.RibbonIgnore	दुर्लक्ष करा
 RibbonText.RibbonReplacementLists	बदली याद्या…
 RibbonText.RibbonAutocorrect	स्वयंदुरुस्ती
-RibbonText.RibbonFixOcrErrors	OCR त्रुटी दुरुस्त करा
-RibbonText.RibbonNormalizeTypography	टायपोग्राफी सामान्यीकृत करा
 RibbonText.RibbonCleanup	साफसफाई
 RibbonText.RibbonOptions	पर्याय…
 RibbonText.RibbonTextCleanup	मजकूर साफसफाई

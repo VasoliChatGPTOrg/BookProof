@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Tividhaṃ
 CompareWorkspaceText.Sources	Pabhavā
 CompareWorkspaceText.BatchReview	Samūhupaparikkhā
 CompareWorkspaceText.RibbonChooseFile	Paṇṇaṃ uccina…
-CompareWorkspaceText.RibbonSourceProperties	Pabhavaguṇā
 CompareWorkspaceText.RibbonRemoveSource	Pabhavaṃ apanehi
 CompareWorkspaceText.RibbonOriginalOcr	Mūla-OCR
 CompareWorkspaceText.RibbonCurrentEpub	Vattamāna-EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Piṭṭhasaññāṇaṃ
 EditWorkspaceText.RibbonFormat	Saṇṭhapanaṃ
 EditWorkspaceText.RibbonOutput	Nipphatti
 EditWorkspaceText.RibbonPasteAsPlainText	Suddhapāṭhaṃ allīyāpehi
-EditWorkspaceText.RibbonPasteSpecial	Visesena allīyāpehi…
 EditWorkspaceText.RibbonFormatPainter	Rītilepanī
 EditWorkspaceText.RibbonDecreaseIndent	Antopavesaṃ hāpehi
 EditWorkspaceText.RibbonIncreaseIndent	Antopavesaṃ vaḍḍhehi
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Koṭṭhakāvaliṃ pakkhipa…
 EditWorkspaceText.RibbonFromClipboard	Paṭilipiphalakato
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Lakkhaṇaṃ
-EditWorkspaceText.RibbonInsertMarker	Saññāṇaṃ pakkhipa
 EditWorkspaceText.RibbonAutoIncrement	Sayaṃvaḍḍhanaṃ
 EditWorkspaceText.RibbonUsePdfPage	PDF-piṭṭhaṃ yojehi…
 EditWorkspaceText.RibbonLinks	Sambandhā
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Uccinitassa rūpassa vā muddakk
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Bhaṇḍikāya nidānaṃ sampādetuṃ sodhita-EPUB-potthakaṃ vivara.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Nidānassa sampādanato pubbe bhaṇḍikālekhassa pubbalekhaṃ yojehi vā chaḍḍehi vā.
 EpubStructureText.EditBookMetadata	Potthakanidānaṃ sampādehi
+EpubStructureText.RibbonBookLanguage	Potthakabhāsā
+EpubStructureText.RibbonIdentifiers	Lakkhaṇāni
 EpubStructureText.AddADocumentAfterTheSelection	Uccinitassa pacchato lekhaṃ āropehi
 EpubStructureText.RenameTheSelectedFile	Uccinitassa paṇṇassa nāmaṃ parivattehi
 EpubStructureText.RemoveTheSelectedFile	Uccinitaṃ paṇṇaṃ apanehi
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Yathāruci
 FormattingText.RibbonCustomizeBookColors	Potthakavaṇṇe yathāruci karohi
 FormattingText.RibbonExportBookDesign	Potthakavesaṃ nīhara
 FormattingText.RibbonRenameBookDesign	Potthakavesassa nāmaṃ parivattehi
+FormattingText.RibbonDuplicateStyle	Rītiyā paṭirūpaṃ karohi
+FormattingText.RibbonRenameStyle	Rītiyā nāmaṃ parivattehi
+FormattingText.RibbonDuplicateBookDesign	Potthakavesassa paṭirūpaṃ karohi
 FormattingText.RibbonRestoreOriginalBookDesign	Mūlaṃ potthakavesaṃ puna ṭhapehi
 FormattingText.RibbonPageBreak	Piṭṭhacchedo
 MarkupErrors.UnsupportedListCounter	Imissā āvaliyā gaṇanā anuññātaṃ saṅkhyāpadesaṃ atikkamati. Tassā saṅkhyā saṅkete upaparikkha.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Pakāsanaṃ
 PublishingText.RibbonPublishing	Pakāsanakammaṃ
 PublishingText.RibbonPreflight	Pubbaparikkhā
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Muddanaṃ / PDF
 PublishingText.RibbonExportGroup	Nīhara
 ReadingText.AnnotationColor	Vaṇṇo
 ReadingText.AnnotationColorBlue	Nīlaṃ
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Paricchedā
 ReadingText.RibbonCleanScreen	Suddhadassanaṃ
 ReadingText.RibbonDraw	Rekhā likha
 ReadingText.RibbonFlow	Pavāho
-ReadingText.RibbonHighlightText	Vaṇṇalepo
+ReadingText.RibbonHighlightText	Vaṇṇalepaṃ āropehi
+ReadingText.JustifyReadingText	Paṭhanaṃ ubhato samīkarohi
 ReadingText.RibbonMargins	Pariyantā
 ReadingText.RibbonNavigation	Gamanaṃ
 ReadingText.RibbonReading	Paṭhanaṃ
 ReadingText.RibbonReviewMarks	Upaparikkhāsaññāṇāni
 ReadingText.RibbonSourcePages	Pabhavapiṭṭhāni
 ReadingText.RibbonTextMarks	Pāṭhasaññāṇāni
-ReadingText.RibbonUnderlineText	Heṭṭhārekhā
+ReadingText.RibbonUnderlineText	Heṭṭhārekhaṃ āropehi
 ReadingText.AnnotationMarginNarrower	Ṭippanīpariyantaṃ hāpehi
 ReadingText.AnnotationMarginWider	Ṭippanīpariyantaṃ vaḍḍhehi
 ReadingText.OpenATextResourceToAddABookmark	Paṇṇasaññaṃ āropetuṃ pāṭhapaṇṇaṃ vivara.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Parimāṇaṃ
 RibbonText.Structure	Saṇṭhānaṃ
 RibbonText.Table	Koṭṭhakāvali
 RibbonText.ValidationProfileCommand	Vidhānaṃ
-RibbonText.RibbonTocEntry	Mātikāpadaṃ
 RibbonText.RibbonReferences	Nissayā
 RibbonText.RibbonHyperlink	Sambandho
 RibbonText.RibbonEditCss	CSS sampādehi
 RibbonText.RibbonWholeBook	Sakalo potthako
 RibbonText.RibbonSourceScope	Pabhavavisayo
 RibbonText.RibbonApplySelected	Uccinitaṃ yojehi
-RibbonText.RibbonApplyAll	Sabbaṃ yojehi
 RibbonText.RibbonEditToc	Mātikaṃ sampādehi
 RibbonText.RibbonSpineOrder	Paṭhanakkamo
-RibbonText.RibbonBookLanguage	Potthakabhāsā
-RibbonText.RibbonCover	Chadanaṃ
-RibbonText.RibbonIdentifiers	Lakkhaṇāni
 RibbonText.RibbonPackage	Bhaṇḍikā
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Padaṃ āropehi
 RibbonText.RibbonIgnore	Mā gaṇehi
 RibbonText.RibbonReplacementLists	Ādesāvaliyo…
 RibbonText.RibbonAutocorrect	Sayaṃsodhanaṃ
-RibbonText.RibbonFixOcrErrors	OCR-dose sodhehi
-RibbonText.RibbonNormalizeTypography	Akkharasannivesaṃ samaṃ karohi
 RibbonText.RibbonCleanup	Visodhanaṃ
 RibbonText.RibbonOptions	Vikappā…
 RibbonText.RibbonTextCleanup	Pāṭhavisodhanaṃ

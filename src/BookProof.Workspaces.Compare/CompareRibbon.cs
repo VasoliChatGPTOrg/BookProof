@@ -21,16 +21,15 @@ internal static class CompareRibbon
             new RibbonColumn( Source( text( "RibbonOriginalOcr" ), "open-original", "remove-original-source" ),
                 Source( text( "RibbonCurrentEpub" ), "open-revision", "remove-revision-source" ) ),
             new RibbonColumn( Source( text( "RibbonScannedPdf" ), "open-pdf", "remove-pdf-source" ),
-                new RibbonRow( Icon( "project-properties", text( "RibbonSourceProperties" ), "info" ),
-                    new RibbonChoiceMenu( text( "VisibleReferenceSources" ), "layers",
-                        ( text( "RibbonOriginalOcr" ), ReferenceSourceCommands.Original ), ( text( "RibbonScannedPdf" ), ReferenceSourceCommands.Pdf ) )
-                    {
-                        ControlName = "StudioReferenceSources",
-                        ShowLabel = false
-                    } ) ) );
+                new RibbonChoiceMenu( text( "VisibleReferenceSources" ), "layers",
+                    ( text( "RibbonOriginalOcr" ), ReferenceSourceCommands.Original ), ( text( "RibbonScannedPdf" ), ReferenceSourceCommands.Pdf ) )
+                {
+                    ControlName = "StudioReferenceSources",
+                    ShowLabel = false
+                } ) );
 
         RibbonChoiceMenu Source( string title, string open, string remove ) => new( title, "chevron-down",
-            ( text( "RibbonChooseFile" ), open ), ( text( "RibbonSourceProperties" ), "project-properties" ), ( text( "RibbonRemoveSource" ), remove ) );
+            ( text( "RibbonChooseFile" ), open ), ( text( "RibbonRemoveSource" ), remove ) );
 
         RibbonGroupContent Comparison() => new( text( "Comparison" ),
             0,

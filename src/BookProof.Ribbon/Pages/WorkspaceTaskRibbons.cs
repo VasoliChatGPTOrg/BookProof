@@ -44,7 +44,7 @@ internal static class WorkspaceTaskRibbons
             new RibbonSection( tab, "library", 30, Library ) );
 
         RibbonGroupContent WorkspaceTools() => tools.Group( "Workspace", 0,
-            tools.Large( "workspace-customize", "CustomizeRibbonCommand", "panels" ),
+            tools.Large( "workspace-customize", "WorkspaceDesignerTitle", "panels" ),
             tools.Pair( ( "layout-save-as", "SaveCurrentLayoutCommand", "save" ), ( "layout-reset", "RibbonResetLayout", "reset-layout" ) ) );
 
         RibbonGroupContent Configuration() => tools.Group( "RibbonConfiguration", 1,

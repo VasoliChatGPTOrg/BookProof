@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	cibmei
 CompareWorkspaceText.Sources	krasi
 CompareWorkspaceText.BatchReview	girzu pajni
 CompareWorkspaceText.RibbonChooseFile	cuxna lo datnyvei…
-CompareWorkspaceText.RibbonSourceProperties	krasi selkai
 CompareWorkspaceText.RibbonRemoveSource	vimcu lo krasi
 CompareWorkspaceText.RibbonOriginalOcr	se pirtcidu kracku
 CompareWorkspaceText.RibbonCurrentEpub	cabna EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	papri sinxa
 EditWorkspaceText.RibbonFormat	se tamgau
 EditWorkspaceText.RibbonOutput	jalge
 EditWorkspaceText.RibbonPasteAsPlainText	fukse'a lo sampu lerpoi
-EditWorkspaceText.RibbonPasteSpecial	steci fukse'a…
 EditWorkspaceText.RibbonFormatPainter	fukygau lo tarmi
 EditWorkspaceText.RibbonDecreaseIndent	jdikygau lo cfacanlu
 EditWorkspaceText.RibbonIncreaseIndent	zengau lo cfacanlu
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	setca lo cartu…
 EditWorkspaceText.RibbonFromClipboard	fi lo fukpi vasru
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	sinxa
-EditWorkspaceText.RibbonInsertMarker	setca lo sinxa
 EditWorkspaceText.RibbonAutoIncrement	zmiku zenba
 EditWorkspaceText.RibbonUsePdfPage	pilno lo papri PDF…
 EditWorkspaceText.RibbonLinks	samjo'e
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	basygau fi lo se cuxna pixra ja 
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	ko kargau lo gafcku pe la'o gy. EPUB .gy. tezu'e lo nu gafygau lo bakfu datni be lo gafcku
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	ko pilno ja renro lo zaslerpoi be lo bakfu selci'a pu lo nu gafygau lo cukta datni
 EpubStructureText.EditBookMetadata	gafygau lo cukta datni
+EpubStructureText.RibbonBookLanguage	cukta bangu
+EpubStructureText.RibbonIdentifiers	steci cmene
 EpubStructureText.AddADocumentAfterTheSelection	jmina lo selci'a ba lo se cuxna
 EpubStructureText.RenameTheSelectedFile	cmegau fi lo se cuxna datnyvei
 EpubStructureText.RemoveTheSelectedFile	vimcu lo se cuxna datnyvei
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	steci
 FormattingText.RibbonCustomizeBookColors	stika lo cukta skari
 FormattingText.RibbonExportBookDesign	barbei lo cukta se platu
 FormattingText.RibbonRenameBookDesign	cmegau fi lo cukta se platu
+FormattingText.RibbonDuplicateStyle	fukygau lo tarmi
+FormattingText.RibbonRenameStyle	cmegau fi lo tarmi
+FormattingText.RibbonDuplicateBookDesign	fukygau lo cukta se platu
 FormattingText.RibbonRestoreOriginalBookDesign	xruti lo krasi cukta se platu
 FormattingText.RibbonPageBreak	papri sepli
 MarkupErrors.UnsupportedListCounter	lo kancu be lo vi liste cu zmadu lo se curmi mulno namcu kuspe .i ko pajni lo namcu be lo liste vi lo mifra
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	se gubgau
 PublishingText.RibbonPublishing	gubgau
 PublishingText.RibbonPreflight	prina cipra
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	prina / PDF
 PublishingText.RibbonExportGroup	barbei
 ReadingText.AnnotationColor	skari
 ReadingText.AnnotationColorBlue	blanu
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	ckupau
 ReadingText.RibbonCleanScreen	jinsa vidni
 ReadingText.RibbonDraw	pixra ciska
 ReadingText.RibbonFlow	flecu
-ReadingText.RibbonHighlightText	skari barna
+ReadingText.RibbonHighlightText	jmina lo skari barna
+ReadingText.JustifyReadingText	remei korbi sirgau lo se tcidu
 ReadingText.RibbonMargins	korcanlu
 ReadingText.RibbonNavigation	nu klama
 ReadingText.RibbonReading	nu tcidu
 ReadingText.RibbonReviewMarks	pajni barna
 ReadingText.RibbonSourcePages	krasi papri
 ReadingText.RibbonTextMarks	lerpoi barna
-ReadingText.RibbonUnderlineText	cnita linji
+ReadingText.RibbonUnderlineText	jmina lo cnita linji
 ReadingText.AnnotationMarginNarrower	jdikygau lo notci korcanlu
 ReadingText.AnnotationMarginWider	zengau lo notci korcanlu
 ReadingText.OpenATextResourceToAddABookmark	ko kargau lo lerpoi datnyvei tezu'e lo nu jmina lo stuzi sinxa
@@ -4027,19 +4029,14 @@ RibbonText.Size	nilbra
 RibbonText.Structure	stura
 RibbonText.Table	cartu
 RibbonText.ValidationProfileCommand	javni selcmi
-RibbonText.RibbonTocEntry	cmima be lo ckupau liste
 RibbonText.RibbonReferences	krasi vreji
 RibbonText.RibbonHyperlink	samjo'e
 RibbonText.RibbonEditCss	gafygau CSS
 RibbonText.RibbonWholeBook	mulno cukta
 RibbonText.RibbonSourceScope	krasi kuspe
 RibbonText.RibbonApplySelected	pilno lo se cuxna
-RibbonText.RibbonApplyAll	pilno ro da
 RibbonText.RibbonEditToc	gafygau lo ckupau liste
 RibbonText.RibbonSpineOrder	tcidu porsi
-RibbonText.RibbonBookLanguage	cukta bangu
-RibbonText.RibbonCover	gacri
-RibbonText.RibbonIdentifiers	steci cmene
 RibbonText.RibbonPackage	bakfu
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	jmina lo valsi
 RibbonText.RibbonIgnore	toljundi
 RibbonText.RibbonReplacementLists	basti liste…
 RibbonText.RibbonAutocorrect	zmiku cikre
-RibbonText.RibbonFixOcrErrors	cikre lo pirtcidu srera
-RibbonText.RibbonNormalizeTypography	fadgau lo lerfu tarmi
 RibbonText.RibbonCleanup	nu jisygau
 RibbonText.RibbonOptions	te cuxna…
 RibbonText.RibbonTextCleanup	jisygau lo lerpoi

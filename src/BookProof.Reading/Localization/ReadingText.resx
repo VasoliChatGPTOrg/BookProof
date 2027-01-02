@@ -316,7 +316,10 @@
     <value>Flow</value>
   </data>
   <data name="RibbonHighlightText" xml:space="preserve">
-    <value>Highlight</value>
+    <value>Add highlight</value>
+  </data>
+  <data name="JustifyReadingText" xml:space="preserve">
+    <value>Justify reading text</value>
   </data>
   <data name="RibbonMargins" xml:space="preserve">
     <value>Margins</value>
@@ -337,7 +340,7 @@
     <value>Text marks</value>
   </data>
   <data name="RibbonUnderlineText" xml:space="preserve">
-    <value>Underline</value>
+    <value>Add underline</value>
   </data>
   <data name="AnnotationMarginNarrower" xml:space="preserve">
     <value>Narrower note margin</value>

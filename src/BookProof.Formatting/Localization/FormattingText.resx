@@ -1333,6 +1333,15 @@ A named style keeps your book consistent.</value>
   <data name="RibbonRenameBookDesign" xml:space="preserve">
     <value>Rename book design</value>
   </data>
+  <data name="RibbonDuplicateStyle" xml:space="preserve">
+    <value>Duplicate style</value>
+  </data>
+  <data name="RibbonRenameStyle" xml:space="preserve">
+    <value>Rename style</value>
+  </data>
+  <data name="RibbonDuplicateBookDesign" xml:space="preserve">
+    <value>Duplicate book design</value>
+  </data>
   <data name="RibbonRestoreOriginalBookDesign" xml:space="preserve">
     <value>Restore original book design</value>
   </data>

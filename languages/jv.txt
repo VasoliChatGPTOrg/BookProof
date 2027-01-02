@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 arah
 CompareWorkspaceText.Sources	Sumber
 CompareWorkspaceText.BatchReview	Tinjauan massal
 CompareWorkspaceText.RibbonChooseFile	Pilih file…
-CompareWorkspaceText.RibbonSourceProperties	Properti sumber
 CompareWorkspaceText.RibbonRemoveSource	Copot sumber
 CompareWorkspaceText.RibbonOriginalOcr	OCR asli
 CompareWorkspaceText.RibbonCurrentEpub	EPUB saiki
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Tetenger kaca
 EditWorkspaceText.RibbonFormat	Format
 EditWorkspaceText.RibbonOutput	Output
 EditWorkspaceText.RibbonPasteAsPlainText	Tempel teks biasa
-EditWorkspaceText.RibbonPasteSpecial	Tempel mirunggan…
 EditWorkspaceText.RibbonFormatPainter	Kuas format
 EditWorkspaceText.RibbonDecreaseIndent	Kurangi inden
 EditWorkspaceText.RibbonIncreaseIndent	Tambah inden
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Sisipake tabel…
 EditWorkspaceText.RibbonFromClipboard	Saka papan klip
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Simbol
-EditWorkspaceText.RibbonInsertMarker	Sisipake tetenger
 EditWorkspaceText.RibbonAutoIncrement	Tambah otomatis
 EditWorkspaceText.RibbonUsePdfPage	Gunakake kaca PDF…
 EditWorkspaceText.RibbonLinks	Link
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Ganti gambar utawa font sing dip
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Bukak EPUB revisi kanggo ngedit metadata pakete.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Trapake utawa buwang draf dokumen paket sadurunge ngedit metadata.
 EpubStructureText.EditBookMetadata	Edit metadata buku
+EpubStructureText.RibbonBookLanguage	Basa buku
+EpubStructureText.RibbonIdentifiers	Pengenal
 EpubStructureText.AddADocumentAfterTheSelection	Tambah dokumen sawise sing dipilih
 EpubStructureText.RenameTheSelectedFile	Ganti jeneng file sing dipilih
 EpubStructureText.RemoveTheSelectedFile	Copot file sing dipilih
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Khusus
 FormattingText.RibbonCustomizeBookColors	Setel werna buku
 FormattingText.RibbonExportBookDesign	Ekspor desain buku
 FormattingText.RibbonRenameBookDesign	Ganti jeneng desain buku
+FormattingText.RibbonDuplicateStyle	Duplikat gaya
+FormattingText.RibbonRenameStyle	Ganti jeneng gaya
+FormattingText.RibbonDuplicateBookDesign	Duplikat desain buku
 FormattingText.RibbonRestoreOriginalBookDesign	Pulihake desain buku asli
 FormattingText.RibbonPageBreak	Pamedhot kaca
 MarkupErrors.UnsupportedListCounter	Pancacah dhaptar iki ngluwihi rentang wilangan wutuh sing didhukung. Tinjau panomerane ing Kode.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Terbitan
 PublishingText.RibbonPublishing	Panerbitan
 PublishingText.RibbonPreflight	Priksa pracetak
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Cetak / PDF
 PublishingText.RibbonExportGroup	Ekspor
 ReadingText.AnnotationColor	Werna
 ReadingText.AnnotationColorBlue	Biru
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Bab
 ReadingText.RibbonCleanScreen	Layar resik
 ReadingText.RibbonDraw	Gambar
 ReadingText.RibbonFlow	Aliran
-ReadingText.RibbonHighlightText	Sorotan
+ReadingText.RibbonHighlightText	Tambah sorotan
+ReadingText.JustifyReadingText	Rata kiwa-tengen teks wacan
 ReadingText.RibbonMargins	Margin
 ReadingText.RibbonNavigation	Navigasi
 ReadingText.RibbonReading	Maca
 ReadingText.RibbonReviewMarks	Tandha tinjauan
 ReadingText.RibbonSourcePages	Kaca sumber
 ReadingText.RibbonTextMarks	Tandha teks
-ReadingText.RibbonUnderlineText	Garis ngisor
+ReadingText.RibbonUnderlineText	Tambah garis ngisor
 ReadingText.AnnotationMarginNarrower	Ciyutake margin cathetan
 ReadingText.AnnotationMarginWider	Ambakake margin cathetan
 ReadingText.OpenATextResourceToAddABookmark	Bukak sumber daya teks kanggo nambah bookmark.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Ukuran
 RibbonText.Structure	Struktur
 RibbonText.Table	Tabel
 RibbonText.ValidationProfileCommand	Profil
-RibbonText.RibbonTocEntry	Entri dhaptar isi
 RibbonText.RibbonReferences	Referensi
 RibbonText.RibbonHyperlink	Hyperlink
 RibbonText.RibbonEditCss	Edit CSS
 RibbonText.RibbonWholeBook	Buku wutuh
 RibbonText.RibbonSourceScope	Cakupan sumber
 RibbonText.RibbonApplySelected	Trapake sing dipilih
-RibbonText.RibbonApplyAll	Trapake kabeh
 RibbonText.RibbonEditToc	Edit dhaptar isi
 RibbonText.RibbonSpineOrder	Urutan spine
-RibbonText.RibbonBookLanguage	Basa buku
-RibbonText.RibbonCover	Sampul
-RibbonText.RibbonIdentifiers	Pengenal
 RibbonText.RibbonPackage	Paket
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Tambah tembung
 RibbonText.RibbonIgnore	Lirwakake
 RibbonText.RibbonReplacementLists	Dhaptar pangganti…
 RibbonText.RibbonAutocorrect	Koreksi otomatis
-RibbonText.RibbonFixOcrErrors	Benerake kaluputan OCR
-RibbonText.RibbonNormalizeTypography	Normalake tipografi
 RibbonText.RibbonCleanup	Reresik
 RibbonText.RibbonOptions	Opsi…
 RibbonText.RibbonTextCleanup	Reresik teks

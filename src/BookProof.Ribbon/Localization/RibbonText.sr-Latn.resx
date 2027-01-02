@@ -60,9 +60,6 @@
   <data name="ValidationProfileCommand" xml:space="preserve">
     <value>Profil</value>
   </data>
-  <data name="RibbonTocEntry" xml:space="preserve">
-    <value>Stavka sadržaja</value>
-  </data>
   <data name="RibbonReferences" xml:space="preserve">
     <value>Reference</value>
   </data>
@@ -81,23 +78,11 @@
   <data name="RibbonApplySelected" xml:space="preserve">
     <value>Primeni izabrano</value>
   </data>
-  <data name="RibbonApplyAll" xml:space="preserve">
-    <value>Primeni sve</value>
-  </data>
   <data name="RibbonEditToc" xml:space="preserve">
     <value>Uredi sadržaj</value>
   </data>
   <data name="RibbonSpineOrder" xml:space="preserve">
     <value>Redosled dokumenata</value>
-  </data>
-  <data name="RibbonBookLanguage" xml:space="preserve">
-    <value>Jezik knjige</value>
-  </data>
-  <data name="RibbonCover" xml:space="preserve">
-    <value>Korice</value>
-  </data>
-  <data name="RibbonIdentifiers" xml:space="preserve">
-    <value>Identifikatori</value>
   </data>
   <data name="RibbonPackage" xml:space="preserve">
     <value>Paket</value>
@@ -134,12 +119,6 @@
   </data>
   <data name="RibbonAutocorrect" xml:space="preserve">
     <value>Automatsko ispravljanje</value>
-  </data>
-  <data name="RibbonFixOcrErrors" xml:space="preserve">
-    <value>Ispravi OCR greške</value>
-  </data>
-  <data name="RibbonNormalizeTypography" xml:space="preserve">
-    <value>Ujednači tipografiju</value>
   </data>
   <data name="RibbonCleanup" xml:space="preserve">
     <value>Čišćenje</value>

@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	三路
 CompareWorkspaceText.Sources	来源
 CompareWorkspaceText.BatchReview	批量审阅
 CompareWorkspaceText.RibbonChooseFile	拣文件…
-CompareWorkspaceText.RibbonSourceProperties	来源属性
 CompareWorkspaceText.RibbonRemoveSource	拿脱来源
 CompareWorkspaceText.RibbonOriginalOcr	原本 OCR
 CompareWorkspaceText.RibbonCurrentEpub	当前 EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	页码标记
 EditWorkspaceText.RibbonFormat	格式
 EditWorkspaceText.RibbonOutput	输出
 EditWorkspaceText.RibbonPasteAsPlainText	粘贴成纯文本
-EditWorkspaceText.RibbonPasteSpecial	选择性粘贴…
 EditWorkspaceText.RibbonFormatPainter	格式刷
 EditWorkspaceText.RibbonDecreaseIndent	减少缩进
 EditWorkspaceText.RibbonIncreaseIndent	增加缩进
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	插入表格…
 EditWorkspaceText.RibbonFromClipboard	从剪贴板
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	符号
-EditWorkspaceText.RibbonInsertMarker	插入标记
 EditWorkspaceText.RibbonAutoIncrement	自动递增
 EditWorkspaceText.RibbonUsePdfPage	用 PDF 页面…
 EditWorkspaceText.RibbonLinks	链接
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	替换选中个图片或者字�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	打开 EPUB 修订本，再编辑伊个包元数据。
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	先应用或者掼脱包文档个草稿，再编辑元数据。
 EpubStructureText.EditBookMetadata	编辑书个元数据
+EpubStructureText.RibbonBookLanguage	书个语言
+EpubStructureText.RibbonIdentifiers	标识符
 EpubStructureText.AddADocumentAfterTheSelection	辣选中个文档后头添加文档
 EpubStructureText.RenameTheSelectedFile	选中个文件改名
 EpubStructureText.RemoveTheSelectedFile	拿脱选中个文件
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	自定义
 FormattingText.RibbonCustomizeBookColors	自定义书籍颜色
 FormattingText.RibbonExportBookDesign	导出书籍设计
 FormattingText.RibbonRenameBookDesign	书籍设计改名
+FormattingText.RibbonDuplicateStyle	复制一份样式
+FormattingText.RibbonRenameStyle	样式改名
+FormattingText.RibbonDuplicateBookDesign	复制一份书籍设计
 FormattingText.RibbonRestoreOriginalBookDesign	恢复书籍原来个设计
 FormattingText.RibbonPageBreak	分页符
 MarkupErrors.UnsupportedListCounter	搿个列表个编号超过支持个整数范围。到代码里检查伊个编号。
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	出版物
 PublishingText.RibbonPublishing	发布
 PublishingText.RibbonPreflight	印前检查
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	打印/PDF
 PublishingText.RibbonExportGroup	导出
 ReadingText.AnnotationColor	颜色
 ReadingText.AnnotationColorBlue	蓝色
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	章
 ReadingText.RibbonCleanScreen	清爽屏幕
 ReadingText.RibbonDraw	画
 ReadingText.RibbonFlow	排布
-ReadingText.RibbonHighlightText	高亮
+ReadingText.RibbonHighlightText	添加高亮
+ReadingText.JustifyReadingText	阅读个文字两端对齐
 ReadingText.RibbonMargins	边距
 ReadingText.RibbonNavigation	导航
 ReadingText.RibbonReading	阅读
 ReadingText.RibbonReviewMarks	审阅标记
 ReadingText.RibbonSourcePages	来源页
 ReadingText.RibbonTextMarks	文本标记
-ReadingText.RibbonUnderlineText	下划线
+ReadingText.RibbonUnderlineText	添加下划线
 ReadingText.AnnotationMarginNarrower	收窄注释边距
 ReadingText.AnnotationMarginWider	放宽注释边距
 ReadingText.OpenATextResourceToAddABookmark	打开一个文本资源，再添加书签。
@@ -4027,19 +4029,14 @@ RibbonText.Size	大小
 RibbonText.Structure	结构
 RibbonText.Table	表格
 RibbonText.ValidationProfileCommand	配置
-RibbonText.RibbonTocEntry	目录条目
 RibbonText.RibbonReferences	参考文献
 RibbonText.RibbonHyperlink	超链接
 RibbonText.RibbonEditCss	编辑 CSS
 RibbonText.RibbonWholeBook	整本书
 RibbonText.RibbonSourceScope	源码范围
 RibbonText.RibbonApplySelected	应用选中个
-RibbonText.RibbonApplyAll	全部应用
 RibbonText.RibbonEditToc	编辑目录
 RibbonText.RibbonSpineOrder	阅读顺序
-RibbonText.RibbonBookLanguage	书个语言
-RibbonText.RibbonCover	封面
-RibbonText.RibbonIdentifiers	标识符
 RibbonText.RibbonPackage	包
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	添加词
 RibbonText.RibbonIgnore	忽略
 RibbonText.RibbonReplacementLists	替换列表…
 RibbonText.RibbonAutocorrect	自动更正
-RibbonText.RibbonFixOcrErrors	修正 OCR 错误
-RibbonText.RibbonNormalizeTypography	规范排印
 RibbonText.RibbonCleanup	清理
 RibbonText.RibbonOptions	选项…
 RibbonText.RibbonTextCleanup	文本清理

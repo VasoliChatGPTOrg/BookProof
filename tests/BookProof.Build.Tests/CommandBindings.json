@@ -339,6 +339,8 @@
   ],
   "src/BookProof.EpubStructure/PackageCommands.cs": [
     "Register -> router.Register(Cover)",
+    "Register -> router.Register(Identifier)",
+    "Register -> router.Register(Language)",
     "Register -> router.Register(Manifest)",
     "Register -> router.Register(Metadata)",
     "RegisterResource -> router.Register(Replace)"
@@ -448,6 +450,7 @@
     "Register -> RegisterCase(\"case-sentence\")",
     "Register -> RegisterCase(\"case-upper\")",
     "Register -> RegisterCase(ChangeCase)",
+    "Register -> router.Register(CodePoint)",
     "Register -> router.Register(Confusables)",
     "Register -> router.Register(Dash)",
     "Register -> router.Register(Dehyphenate)",

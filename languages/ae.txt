@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 paθąm
 CompareWorkspaceText.Sources	Ciθra
 CompareWorkspaceText.BatchReview	Vąθβaiiā̊ aiβidarəštiš
 CompareWorkspaceText.RibbonChooseFile	Darəzəm vīcina…
-CompareWorkspaceText.RibbonSourceProperties	Ciθrahe xᵛaēpaiθiia
 CompareWorkspaceText.RibbonRemoveSource	Ciθrəm apabara
 CompareWorkspaceText.RibbonOriginalOcr	Būnahe OCR
 CompareWorkspaceText.RibbonCurrentEpub	Nūrəm EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Varəkahe daxštəm
 EditWorkspaceText.RibbonFormat	Frapixštiš
 EditWorkspaceText.RibbonOutput	Uzbārō
 EditWorkspaceText.RibbonPasteAsPlainText	Huškəm mąθrəm nibara
-EditWorkspaceText.RibbonPasteSpecial	Vīcitəm nibara…
 EditWorkspaceText.RibbonFormatPainter	Frapixštīm haṇtaša
 EditWorkspaceText.RibbonDecreaseIndent	Aṇtarə.š́ūitīm kasuiiaiia
 EditWorkspaceText.RibbonIncreaseIndent	Aṇtarə.š́ūitīm vaxšaiia
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Katō.stānəm aṇtarə.bara…
 EditWorkspaceText.RibbonFromClipboard	Haca haṇtaštō.gātaoṱ
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Daxšta
-EditWorkspaceText.RibbonInsertMarker	Daxštəm aṇtarə.bara
 EditWorkspaceText.RibbonAutoIncrement	Xᵛatō vaxšaθəm
 EditWorkspaceText.RibbonUsePdfPage	PDF varəkəm yujiia…
 EditWorkspaceText.RibbonLinks	Baṇda
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Gərəptąm kəhrpəm θβaršt�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	EPUB Vīrāstəm vīšāiia, yaθa hē haṇbārahe aiβiuuaēδą vīrāδaiiāhi.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Haṇbārahe nipixštahe upakarštəm vərəziia hərəza vā, pascaēta aiβiuuaēδą vīrāδaiia.
 EpubStructureText.EditBookMetadata	Naskahe aiβiuuaēδą vīrāδaiia
+EpubStructureText.RibbonBookLanguage	Naskahe hizuua
+EpubStructureText.RibbonIdentifiers	Zaṇti.daxšta
 EpubStructureText.AddADocumentAfterTheSelection	Nipixštəm pasca gərəptəm upabara
 EpubStructureText.RenameTheSelectedFile	Gərəptahe darəzahe nąma uruuaēsaiia
 EpubStructureText.RemoveTheSelectedFile	Gərəptəm darəzəm apabara
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Xᵛaδātō
 FormattingText.RibbonCustomizeBookColors	Naskahe gaona xᵛaδāta kərənu
 FormattingText.RibbonExportBookDesign	Naskō.taštīm uzbara
 FormattingText.RibbonRenameBookDesign	Naskō.taštōiš nąma uruuaēsaiia
+FormattingText.RibbonDuplicateStyle	Paēsō bitaša
+FormattingText.RibbonRenameStyle	Paēsō nąma uruuaēsaiia
+FormattingText.RibbonDuplicateBookDesign	Naskō.taštōiš bitaša
 FormattingText.RibbonRestoreOriginalBookDesign	Būnąm naskō.taštīm paitibara
 FormattingText.RibbonPageBreak	Varəkō.skəṇdō
 MarkupErrors.UnsupportedListCounter	Ahe hąmārahe marō masiiā̊ asti upastātāṱ karanāṱ. Hē marą aṇtarə Dātəm aiβiuuaēna.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Frasrāuuanəm
 PublishingText.RibbonPublishing	Frasrāuuanəm
 PublishingText.RibbonPreflight	Parō.parštiš
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Frakarša / PDF
 PublishingText.RibbonExportGroup	Uzbara
 ReadingText.AnnotationColor	Gaonəm
 ReadingText.AnnotationColorBlue	Axšaēnəm
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Hāitaiiō
 ReadingText.RibbonCleanScreen	Yaoždātəm daēsanəm
 ReadingText.RibbonDraw	Karša
 ReadingText.RibbonFlow	Θraotō
-ReadingText.RibbonHighlightText	Aiβiraocō
+ReadingText.RibbonHighlightText	Aiβiraocō upabara
+ReadingText.JustifyReadingText	Framərətōiš bi.hąmrāštiš
 ReadingText.RibbonMargins	Karana
 ReadingText.RibbonNavigation	Vīcārō
 ReadingText.RibbonReading	Framərətiš
 ReadingText.RibbonReviewMarks	Aiβiuuaēnahe daxšta
 ReadingText.RibbonSourcePages	Ciθrahe varəka
 ReadingText.RibbonTextMarks	Mąθrahe daxšta
-ReadingText.RibbonUnderlineText	Aδarō.karšō
+ReadingText.RibbonUnderlineText	Aδarō.karšō upabara
 ReadingText.AnnotationMarginNarrower	Aiβiuuacaŋhąm karanəm kasaiia
 ReadingText.AnnotationMarginWider	Aiβiuuacaŋhąm karanəm vaxšaiia
 ReadingText.OpenATextResourceToAddABookmark	Mąθrahe gaēθąm vīšāiia yaθa naskō.daxštəm upabarāhi.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Masō
 RibbonText.Structure	Hąmstāitiš
 RibbonText.Table	Katō.stānəm
 RibbonText.ValidationProfileCommand	Nidāitiš
-RibbonText.RibbonTocEntry	Hāiti.baxəδrəm
 RibbonText.RibbonReferences	Paitidaēsa
 RibbonText.RibbonHyperlink	Baṇdō
 RibbonText.RibbonEditCss	CSS vīrāδaiia
 RibbonText.RibbonWholeBook	Hauruuō naskō
 RibbonText.RibbonSourceScope	Ciθrahe aṇtarə.gātuš
 RibbonText.RibbonApplySelected	Gərəptəm vərəziia
-RibbonText.RibbonApplyAll	Vīspe vərəziia
 RibbonText.RibbonEditToc	Hāitīš vīrāδaiia
 RibbonText.RibbonSpineOrder	Parštōiš rāštiš
-RibbonText.RibbonBookLanguage	Naskahe hizuua
-RibbonText.RibbonCover	Vastrəm
-RibbonText.RibbonIdentifiers	Zaṇti.daxšta
 RibbonText.RibbonPackage	Haṇbārō
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Vacō upabara
 RibbonText.RibbonIgnore	Tarō.maniia
 RibbonText.RibbonReplacementLists	Paitištāitinąm hąmāra…
 RibbonText.RibbonAutocorrect	Xᵛatō.rāštiš
-RibbonText.RibbonFixOcrErrors	OCR āstārą rāzaiia
-RibbonText.RibbonNormalizeTypography	Nipaēsō.taštīm hamaiia
 RibbonText.RibbonCleanup	Yaoždāitiš
 RibbonText.RibbonOptions	Varəna…
 RibbonText.RibbonTextCleanup	Mąθrō.yaoždāitiš

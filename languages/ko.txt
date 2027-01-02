@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3방향
 CompareWorkspaceText.Sources	소스
 CompareWorkspaceText.BatchReview	일괄 검토
 CompareWorkspaceText.RibbonChooseFile	파일 선택…
-CompareWorkspaceText.RibbonSourceProperties	소스 속성
 CompareWorkspaceText.RibbonRemoveSource	소스 제거
 CompareWorkspaceText.RibbonOriginalOcr	원본 OCR
 CompareWorkspaceText.RibbonCurrentEpub	현재 EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	페이지 표식
 EditWorkspaceText.RibbonFormat	서식
 EditWorkspaceText.RibbonOutput	출력
 EditWorkspaceText.RibbonPasteAsPlainText	일반 텍스트로 붙여넣기
-EditWorkspaceText.RibbonPasteSpecial	선택하여 붙여넣기…
 EditWorkspaceText.RibbonFormatPainter	서식 복사
 EditWorkspaceText.RibbonDecreaseIndent	내어쓰기
 EditWorkspaceText.RibbonIncreaseIndent	들여쓰기
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	표 삽입…
 EditWorkspaceText.RibbonFromClipboard	클립보드에서
 EditWorkspaceText.RibbonUnicode	유니코드…
 EditWorkspaceText.RibbonSymbol	기호
-EditWorkspaceText.RibbonInsertMarker	표식 삽입
 EditWorkspaceText.RibbonAutoIncrement	자동 증가
 EditWorkspaceText.RibbonUsePdfPage	PDF 페이지 사용…
 EditWorkspaceText.RibbonLinks	링크
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	선택한 이미지 또는 글�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	패키지 메타데이터를 편집하려면 EPUB 수정본을 여세요.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	메타데이터를 편집하기 전에 패키지 문서의 초안을 적용하거나 버리세요.
 EpubStructureText.EditBookMetadata	책 메타데이터 편집
+EpubStructureText.RibbonBookLanguage	책 언어
+EpubStructureText.RibbonIdentifiers	식별자
 EpubStructureText.AddADocumentAfterTheSelection	선택한 문서 뒤에 문서 추가
 EpubStructureText.RenameTheSelectedFile	선택한 파일 이름 바꾸기
 EpubStructureText.RemoveTheSelectedFile	선택한 파일 제거
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	사용자 지정
 FormattingText.RibbonCustomizeBookColors	책 색 사용자 지정
 FormattingText.RibbonExportBookDesign	책 디자인 내보내기
 FormattingText.RibbonRenameBookDesign	책 디자인 이름 바꾸기
+FormattingText.RibbonDuplicateStyle	스타일 복제
+FormattingText.RibbonRenameStyle	스타일 이름 바꾸기
+FormattingText.RibbonDuplicateBookDesign	책 디자인 복제
 FormattingText.RibbonRestoreOriginalBookDesign	원래 책 디자인 복원
 FormattingText.RibbonPageBreak	페이지 나누기
 MarkupErrors.UnsupportedListCounter	이 목록의 번호가 지원되는 정수 범위를 초과합니다. 코드에서 번호 매기기를 검토하세요.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	출판물
 PublishingText.RibbonPublishing	출판
 PublishingText.RibbonPreflight	프리플라이트
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	인쇄/PDF
 PublishingText.RibbonExportGroup	내보내기
 ReadingText.AnnotationColor	색
 ReadingText.AnnotationColorBlue	파란색
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	장
 ReadingText.RibbonCleanScreen	간결한 화면
 ReadingText.RibbonDraw	그리기
 ReadingText.RibbonFlow	흐름
-ReadingText.RibbonHighlightText	강조 표시
+ReadingText.RibbonHighlightText	강조 표시 추가
+ReadingText.JustifyReadingText	읽기 본문 양쪽 맞춤
 ReadingText.RibbonMargins	여백
 ReadingText.RibbonNavigation	탐색
 ReadingText.RibbonReading	읽기
 ReadingText.RibbonReviewMarks	검토 표시
 ReadingText.RibbonSourcePages	원전 페이지
 ReadingText.RibbonTextMarks	텍스트 표시
-ReadingText.RibbonUnderlineText	밑줄
+ReadingText.RibbonUnderlineText	밑줄 추가
 ReadingText.AnnotationMarginNarrower	메모 여백 좁게
 ReadingText.AnnotationMarginWider	메모 여백 넓게
 ReadingText.OpenATextResourceToAddABookmark	책갈피를 추가하려면 텍스트 리소스를 여세요.
@@ -4027,19 +4029,14 @@ RibbonText.Size	크기
 RibbonText.Structure	구조
 RibbonText.Table	표
 RibbonText.ValidationProfileCommand	프로필
-RibbonText.RibbonTocEntry	목차 항목
 RibbonText.RibbonReferences	참고 자료
 RibbonText.RibbonHyperlink	하이퍼링크
 RibbonText.RibbonEditCss	CSS 편집
 RibbonText.RibbonWholeBook	책 전체
 RibbonText.RibbonSourceScope	소스 범위
 RibbonText.RibbonApplySelected	선택 항목 적용
-RibbonText.RibbonApplyAll	모두 적용
 RibbonText.RibbonEditToc	목차 편집
 RibbonText.RibbonSpineOrder	읽기 순서
-RibbonText.RibbonBookLanguage	책 언어
-RibbonText.RibbonCover	표지
-RibbonText.RibbonIdentifiers	식별자
 RibbonText.RibbonPackage	패키지
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	단어 추가
 RibbonText.RibbonIgnore	무시
 RibbonText.RibbonReplacementLists	바꾸기 목록…
 RibbonText.RibbonAutocorrect	자동 고침
-RibbonText.RibbonFixOcrErrors	OCR 오류 수정
-RibbonText.RibbonNormalizeTypography	타이포그래피 정규화
 RibbonText.RibbonCleanup	정리
 RibbonText.RibbonOptions	옵션…
 RibbonText.RibbonTextCleanup	텍스트 정리

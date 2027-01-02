@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	གསུམ་བསྡུར
 CompareWorkspaceText.Sources	ཁུངས་དཔེ
 CompareWorkspaceText.BatchReview	ཕྱོགས་གཅིག་ཏུ་བརྟག
 CompareWorkspaceText.RibbonChooseFile	ཡིག་ཆ་གདམ…
-CompareWorkspaceText.RibbonSourceProperties	ཁུངས་དཔེའི་གཤིས
 CompareWorkspaceText.RibbonRemoveSource	ཁུངས་དཔེ་དབྱུང
 CompareWorkspaceText.RibbonOriginalOcr	མ་དཔེའི OCR
 CompareWorkspaceText.RibbonCurrentEpub	ད་ལྟའི EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	ཤོག་རྟགས
 EditWorkspaceText.RibbonFormat	ཡིག་བཀོད
 EditWorkspaceText.RibbonOutput	ཐོན་པ
 EditWorkspaceText.RibbonPasteAsPlainText	ཡི་གེ་རྐྱང་པར་སྦྱར
-EditWorkspaceText.RibbonPasteSpecial	དམིགས་བསལ་དུ་སྦྱར…
 EditWorkspaceText.RibbonFormatPainter	ཡིག་བཀོད་བཤུ་བའི་པིར
 EditWorkspaceText.RibbonDecreaseIndent	ནང་འཐེན་བསྐྱུང
 EditWorkspaceText.RibbonIncreaseIndent	ནང་འཐེན་བསྐྱེད
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	རེའུ་མིག་གཞུག…
 EditWorkspaceText.RibbonFromClipboard	སྐབས་སྣོད་ནས
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	མཚོན་རྟགས
-EditWorkspaceText.RibbonInsertMarker	རྟགས་གཞུག
 EditWorkspaceText.RibbonAutoIncrement	རང་འགྲུབ་ཀྱིས་གྲངས་བསྐྱེད
 EditWorkspaceText.RibbonUsePdfPage	PDF ཤོག་ངོས་སྤྱད…
 EditWorkspaceText.RibbonLinks	འབྲེལ་ཐག
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	བདམས་པའི་ར�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	ཐུམ་གྱི་དཔེ་བྱང་བཅོས་པའི་ཕྱིར EPUB ཞུས་དཔེ་ཞིག་ཕྱེས་ཤིག།
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	དཔེ་བྱང་བཅོས་པའི་སྔོན་དུ་ཐུམ་གྱི་ཡིག་ཚགས་ཀྱི་ཟིན་བྲིས་སྒྲུབས་ཤིག། ཡང་ན་དོར་ཞིག།
 EpubStructureText.EditBookMetadata	གླེགས་བམ་གྱི་དཔེ་བྱང་བཅོས
+EpubStructureText.RibbonBookLanguage	གླེགས་བམ་གྱི་སྐད
+EpubStructureText.RibbonIdentifiers	ངོས་འཛིན་རྟགས
 EpubStructureText.AddADocumentAfterTheSelection	བདམས་པའི་ཡིག་ཚགས་ཀྱི་རྗེས་སུ་གསར་པ་བསྣན
 EpubStructureText.RenameTheSelectedFile	བདམས་པའི་ཡིག་ཆའི་མིང་བརྗེ
 EpubStructureText.RemoveTheSelectedFile	བདམས་པའི་ཡིག་ཆ་དབྱུང
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	རང་མོས
 FormattingText.RibbonCustomizeBookColors	གླེགས་བམ་གྱི་ཁ་དོག་རང་མོས་བསྒྱུར
 FormattingText.RibbonExportBookDesign	བཟོ་ལྟ་ཕྱིར་བསྐྱལ
 FormattingText.RibbonRenameBookDesign	བཟོ་ལྟའི་མིང་བརྗེ
+FormattingText.RibbonDuplicateStyle	བྲིས་ལུགས་ཉིས་བཤུ
+FormattingText.RibbonRenameStyle	བྲིས་ལུགས་ཀྱི་མིང་བརྗེ
+FormattingText.RibbonDuplicateBookDesign	དཔེ་ཆའི་བཟོ་ལྟ་ཉིས་བཤུ
 FormattingText.RibbonRestoreOriginalBookDesign	ཐོག་མའི་བཟོ་ལྟ་སླར་གསོ
 FormattingText.RibbonPageBreak	ཤོག་མཚམས
 MarkupErrors.UnsupportedListCounter	ཐོ་འདིའི་གྲངས་རིམ་ནི་ངོ་ཤེས་པའི་གྲངས་ཀྱི་ཁྱོན་ལས་འདས་སོ། བརྡ་ཡིག་ན་དེའི་གྲངས་འགོད་རྟོགས་ཤིག།
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	དཔར་སྤེལ
 PublishingText.RibbonPublishing	སྤེལ་བ
 PublishingText.RibbonPreflight	དཔར་སྔོན་བརྟག་པ
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	དཔར / PDF
 PublishingText.RibbonExportGroup	ཕྱིར་བསྐྱལ
 ReadingText.AnnotationColor	ཁ་དོག
 ReadingText.AnnotationColorBlue	སྔོན་པོ
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	ལེའུ
 ReadingText.RibbonCleanScreen	སྣང་ངོས་གཙང་མ
 ReadingText.RibbonDraw	བྲི
 ReadingText.RibbonFlow	རྒྱུག་ལུགས
-ReadingText.RibbonHighlightText	ཚོན་རྟགས
+ReadingText.RibbonHighlightText	ཚོན་རྟགས་བསྣན
+ReadingText.JustifyReadingText	ཀློག་པའི་མཐའ་གཉིས་བསྒྲིག
 ReadingText.RibbonMargins	མཐའ་སྟོང
 ReadingText.RibbonNavigation	ལམ་སྟོན
 ReadingText.RibbonReading	ཀློག་པ
 ReadingText.RibbonReviewMarks	བརྟག་པའི་རྟགས
 ReadingText.RibbonSourcePages	ཁུངས་དཔེའི་ཤོག་ངོས
 ReadingText.RibbonTextMarks	ཡི་གེའི་རྟགས
-ReadingText.RibbonUnderlineText	འོག་ཐིག
+ReadingText.RibbonUnderlineText	འོག་ཐིག་བསྣན
 ReadingText.AnnotationMarginNarrower	མཆན་གྱི་མཐའ་སྟོང་དོག་ཏུ་གཏང
 ReadingText.AnnotationMarginWider	མཆན་གྱི་མཐའ་སྟོང་ཡངས་སུ་གཏང
 ReadingText.OpenATextResourceToAddABookmark	དྲན་རྟགས་བསྣན་པའི་ཕྱིར་ཡི་གེའི་རྒྱུ་ཆ་ཞིག་ཕྱེས་ཤིག།
@@ -4027,19 +4029,14 @@ RibbonText.Size	ཆེ་ཆུང
 RibbonText.Structure	གྲུབ་ཚུལ
 RibbonText.Table	རེའུ་མིག
 RibbonText.ValidationProfileCommand	སྒྲིག་གཞི
-RibbonText.RibbonTocEntry	དཀར་ཆག་གི་ཐོ་ཚན
 RibbonText.RibbonReferences	ཁུངས་ཐོ
 RibbonText.RibbonHyperlink	འབྲེལ་ཐག
 RibbonText.RibbonEditCss	CSS བཅོས
 RibbonText.RibbonWholeBook	གླེགས་བམ་ཧྲིལ་པོ
 RibbonText.RibbonSourceScope	གཞི་ཡིག་གི་ཁྱབ་ཁོངས
 RibbonText.RibbonApplySelected	བདམས་པ་བསྒྲུབ
-RibbonText.RibbonApplyAll	ཐམས་ཅད་བསྒྲུབ
 RibbonText.RibbonEditToc	དཀར་ཆག་བཅོས
 RibbonText.RibbonSpineOrder	ཀློག་རིམ
-RibbonText.RibbonBookLanguage	གླེགས་བམ་གྱི་སྐད
-RibbonText.RibbonCover	མདུན་ཤོག
-RibbonText.RibbonIdentifiers	ངོས་འཛིན་རྟགས
 RibbonText.RibbonPackage	ཐུམ
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	ཚིག་བསྣན
 RibbonText.RibbonIgnore	མི་རྩི
 RibbonText.RibbonReplacementLists	ཚབ་ཀྱི་ཐོ…
 RibbonText.RibbonAutocorrect	རང་འགྲུབ་དག་བཅོས
-RibbonText.RibbonFixOcrErrors	OCR ནོར་བ་བཅོས
-RibbonText.RibbonNormalizeTypography	ཡིག་བཟོ་གཅིག་ཏུ་བསྒྲིག
 RibbonText.RibbonCleanup	བྱི་དོར
 RibbonText.RibbonOptions	གདམ་ཁ…
 RibbonText.RibbonTextCleanup	ཡི་གེའི་བྱི་དོར

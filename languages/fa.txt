@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	سه‌سویه
 CompareWorkspaceText.Sources	متن‌های منبع
 CompareWorkspaceText.BatchReview	بازبینی گروهی
 CompareWorkspaceText.RibbonChooseFile	انتخاب فایل…
-CompareWorkspaceText.RibbonSourceProperties	ویژگی‌های متن منبع
 CompareWorkspaceText.RibbonRemoveSource	برداشتن متن منبع
 CompareWorkspaceText.RibbonOriginalOcr	OCR اصلی
 CompareWorkspaceText.RibbonCurrentEpub	EPUB فعلی
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	نشانگر صفحه
 EditWorkspaceText.RibbonFormat	قالب‌بندی
 EditWorkspaceText.RibbonOutput	خروجی
 EditWorkspaceText.RibbonPasteAsPlainText	چسباندن به صورت متن ساده
-EditWorkspaceText.RibbonPasteSpecial	چسباندن ویژه…
 EditWorkspaceText.RibbonFormatPainter	قلم‌موی قالب‌بندی
 EditWorkspaceText.RibbonDecreaseIndent	کاهش تورفتگی
 EditWorkspaceText.RibbonIncreaseIndent	افزایش تورفتگی
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	درج جدول…
 EditWorkspaceText.RibbonFromClipboard	از کلیپ‌بورد
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	نماد
-EditWorkspaceText.RibbonInsertMarker	درج نشانگر
 EditWorkspaceText.RibbonAutoIncrement	افزایش خودکار
 EditWorkspaceText.RibbonUsePdfPage	استفاده از صفحهٔ PDF…
 EditWorkspaceText.RibbonLinks	پیوندها
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	جایگزینی تصویر یا
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	برای ویرایش فرادادهٔ بسته، یک EPUB ویراسته باز کنید.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	پیش از ویرایش فراداده، پیش‌نویس سند بسته را اعمال کنید یا دور بیندازید.
 EpubStructureText.EditBookMetadata	ویرایش فرادادهٔ کتاب
+EpubStructureText.RibbonBookLanguage	زبان کتاب
+EpubStructureText.RibbonIdentifiers	شناسه‌ها
 EpubStructureText.AddADocumentAfterTheSelection	افزودن سندی پس از سند انتخاب‌شده
 EpubStructureText.RenameTheSelectedFile	تغییر نام فایل انتخاب‌شده
 EpubStructureText.RemoveTheSelectedFile	برداشتن فایل انتخاب‌شده
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	سفارشی
 FormattingText.RibbonCustomizeBookColors	سفارشی کردن رنگ‌های کتاب
 FormattingText.RibbonExportBookDesign	صادر کردن طرح کتاب
 FormattingText.RibbonRenameBookDesign	تغییر نام طرح کتاب
+FormattingText.RibbonDuplicateStyle	تکثیر سبک
+FormattingText.RibbonRenameStyle	تغییر نام سبک
+FormattingText.RibbonDuplicateBookDesign	تکثیر طرح کتاب
 FormattingText.RibbonRestoreOriginalBookDesign	بازیابی طرح اولیهٔ کتاب
 FormattingText.RibbonPageBreak	شکست صفحه
 MarkupErrors.UnsupportedListCounter	شمارندهٔ این فهرست از محدودهٔ پشتیبانی‌شدهٔ اعداد صحیح بیرون است. شماره‌گذاری آن را در «کد» بازبینی کنید.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	انتشار
 PublishingText.RibbonPublishing	انتشار
 PublishingText.RibbonPreflight	بررسی پیش از چاپ
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	چاپ / PDF
 PublishingText.RibbonExportGroup	صادر کردن
 ReadingText.AnnotationColor	رنگ
 ReadingText.AnnotationColorBlue	آبی
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	فصل‌ها
 ReadingText.RibbonCleanScreen	نمای خلوت
 ReadingText.RibbonDraw	کشیدن
 ReadingText.RibbonFlow	جریان متن
-ReadingText.RibbonHighlightText	برجسته‌سازی
+ReadingText.RibbonHighlightText	افزودن برجسته‌سازی
+ReadingText.JustifyReadingText	تراز دوطرفهٔ متن خواندنی
 ReadingText.RibbonMargins	حاشیه‌ها
 ReadingText.RibbonNavigation	پیمایش
 ReadingText.RibbonReading	خواندن
 ReadingText.RibbonReviewMarks	نشانه‌های بازبینی
 ReadingText.RibbonSourcePages	صفحه‌های مأخذ
 ReadingText.RibbonTextMarks	نشانه‌های متن
-ReadingText.RibbonUnderlineText	زیرخط
+ReadingText.RibbonUnderlineText	افزودن زیرخط
 ReadingText.AnnotationMarginNarrower	حاشیهٔ یادداشت باریک‌تر
 ReadingText.AnnotationMarginWider	حاشیهٔ یادداشت پهن‌تر
 ReadingText.OpenATextResourceToAddABookmark	برای افزودن نشانک، یک منبع متنی باز کنید.
@@ -4027,19 +4029,14 @@ RibbonText.Size	اندازه
 RibbonText.Structure	ساختار
 RibbonText.Table	جدول
 RibbonText.ValidationProfileCommand	پروفایل
-RibbonText.RibbonTocEntry	مدخل فهرست
 RibbonText.RibbonReferences	مراجع
 RibbonText.RibbonHyperlink	ابرپیوند
 RibbonText.RibbonEditCss	ویرایش CSS
 RibbonText.RibbonWholeBook	کل کتاب
 RibbonText.RibbonSourceScope	دامنهٔ کد منبع
 RibbonText.RibbonApplySelected	اعمال انتخابی‌ها
-RibbonText.RibbonApplyAll	اعمال همه
 RibbonText.RibbonEditToc	ویرایش فهرست مطالب
 RibbonText.RibbonSpineOrder	ترتیب خواندن
-RibbonText.RibbonBookLanguage	زبان کتاب
-RibbonText.RibbonCover	جلد
-RibbonText.RibbonIdentifiers	شناسه‌ها
 RibbonText.RibbonPackage	بسته
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	افزودن واژه
 RibbonText.RibbonIgnore	نادیده گرفتن
 RibbonText.RibbonReplacementLists	فهرست‌های جایگزینی…
 RibbonText.RibbonAutocorrect	تصحیح خودکار
-RibbonText.RibbonFixOcrErrors	رفع خطاهای OCR
-RibbonText.RibbonNormalizeTypography	نرمال‌سازی حروف‌نگاری
 RibbonText.RibbonCleanup	پاک‌سازی
 RibbonText.RibbonOptions	گزینه‌ها…
 RibbonText.RibbonTextCleanup	پاک‌سازی متن

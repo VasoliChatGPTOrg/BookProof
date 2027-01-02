@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 پاسی
 CompareWorkspaceText.Sources	سورس
 CompareWorkspaceText.BatchReview	اکٹھی پرکھ
 CompareWorkspaceText.RibbonChooseFile	فائل چُنو…
-CompareWorkspaceText.RibbonSourceProperties	سورس دیاں خاصیتاں
 CompareWorkspaceText.RibbonRemoveSource	سورس ہٹاؤ
 CompareWorkspaceText.RibbonOriginalOcr	اصل OCR
 CompareWorkspaceText.RibbonCurrentEpub	موجودہ EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	صفحے دا نشان
 EditWorkspaceText.RibbonFormat	فارمیٹنگ
 EditWorkspaceText.RibbonOutput	آؤٹ پُٹ
 EditWorkspaceText.RibbonPasteAsPlainText	سادہ متن پیسٹ کرو
-EditWorkspaceText.RibbonPasteSpecial	خاص پیسٹ…
 EditWorkspaceText.RibbonFormatPainter	فارمیٹ پینٹر
 EditWorkspaceText.RibbonDecreaseIndent	اندرلی وِتھ گھٹاؤ
 EditWorkspaceText.RibbonIncreaseIndent	اندرلی وِتھ ودھاؤ
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	ٹیبل پاؤ…
 EditWorkspaceText.RibbonFromClipboard	کلپ بورڈ توں
 EditWorkspaceText.RibbonUnicode	یونیکوڈ…
 EditWorkspaceText.RibbonSymbol	علامت
-EditWorkspaceText.RibbonInsertMarker	نشان پاؤ
 EditWorkspaceText.RibbonAutoIncrement	آپے ودھدا نمبر
 EditWorkspaceText.RibbonUsePdfPage	PDF صفحہ ورتو…
 EditWorkspaceText.RibbonLinks	لنک
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	چُنی تصویر یا فون�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	پیکج دا میٹا ڈیٹا سودھن لئی EPUB سودھ کھولو۔
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	میٹا ڈیٹا سودھن توں پہلاں پیکج دستاویز دا کھرڑا لاگو کرو یا سُٹ دیو۔
 EpubStructureText.EditBookMetadata	کتاب دا میٹا ڈیٹا سودھو
+EpubStructureText.RibbonBookLanguage	کتاب دی زبان
+EpubStructureText.RibbonIdentifiers	پچھاناں
 EpubStructureText.AddADocumentAfterTheSelection	چُنی دستاویز توں بعد دستاویز جوڑو
 EpubStructureText.RenameTheSelectedFile	چُنی فائل دا ناں بدلو
 EpubStructureText.RemoveTheSelectedFile	چُنی فائل ہٹاؤ
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	اپنی مرضی دا
 FormattingText.RibbonCustomizeBookColors	کتاب دے رنگ اپنی مرضی دے کرو
 FormattingText.RibbonExportBookDesign	کتاب دا ڈیزائن ایکسپورٹ کرو
 FormattingText.RibbonRenameBookDesign	کتاب دے ڈیزائن دا ناں بدلو
+FormattingText.RibbonDuplicateStyle	سٹائل دی نقل بناؤ
+FormattingText.RibbonRenameStyle	سٹائل دا ناں بدلو
+FormattingText.RibbonDuplicateBookDesign	کتاب دے ڈیزائن دی نقل بناؤ
 FormattingText.RibbonRestoreOriginalBookDesign	کتاب دا اصل ڈیزائن بحال کرو
 FormattingText.RibbonPageBreak	صفحہ بریک
 MarkupErrors.UnsupportedListCounter	ایس لسٹ دی گنتی سپورٹ والے نمبراں دی حد توں ودھ اے۔ ایہدے نمبر کوڈ وچ ویکھو۔
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	اشاعت
 PublishingText.RibbonPublishing	شائع کرنا
 PublishingText.RibbonPreflight	پہلاں پڑتال
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	چھپائی / PDF
 PublishingText.RibbonExportGroup	ایکسپورٹ کرو
 ReadingText.AnnotationColor	رنگ
 ReadingText.AnnotationColorBlue	نیلا
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	باب
 ReadingText.RibbonCleanScreen	صاف سکرین
 ReadingText.RibbonDraw	واہو
 ReadingText.RibbonFlow	وہاؤ
-ReadingText.RibbonHighlightText	ہائی لائٹ
+ReadingText.RibbonHighlightText	ہائی لائٹ جوڑو
+ReadingText.JustifyReadingText	پڑھن والی لکھت دوویں پاسے سیدھی کرو
 ReadingText.RibbonMargins	حاشیے
 ReadingText.RibbonNavigation	نیویگیشن
 ReadingText.RibbonReading	پڑھائی
 ReadingText.RibbonReviewMarks	پرکھ دے نشان
 ReadingText.RibbonSourcePages	سورس صفحے
 ReadingText.RibbonTextMarks	متن دے نشان
-ReadingText.RibbonUnderlineText	تھلے لیک
+ReadingText.RibbonUnderlineText	تھلے لیک جوڑو
 ReadingText.AnnotationMarginNarrower	نوٹاں دا حاشیہ تنگ کرو
 ReadingText.AnnotationMarginWider	نوٹاں دا حاشیہ چوڑا کرو
 ReadingText.OpenATextResourceToAddABookmark	بُک مارک جوڑن لئی متن والا وسیلہ کھولو۔
@@ -4027,19 +4029,14 @@ RibbonText.Size	سائز
 RibbonText.Structure	بنتر
 RibbonText.Table	ٹیبل
 RibbonText.ValidationProfileCommand	پروفائل
-RibbonText.RibbonTocEntry	فہرست دا اندراج
 RibbonText.RibbonReferences	ماخذ
 RibbonText.RibbonHyperlink	ہائپر لنک
 RibbonText.RibbonEditCss	CSS سودھو
 RibbonText.RibbonWholeBook	پوری کتاب
 RibbonText.RibbonSourceScope	سورس دا دائرہ
 RibbonText.RibbonApplySelected	چُنیا لاگو کرو
-RibbonText.RibbonApplyAll	سارے لاگو کرو
 RibbonText.RibbonEditToc	فہرست سودھو
 RibbonText.RibbonSpineOrder	سپائن دی ترتیب
-RibbonText.RibbonBookLanguage	کتاب دی زبان
-RibbonText.RibbonCover	سرورق
-RibbonText.RibbonIdentifiers	پچھاناں
 RibbonText.RibbonPackage	پیکج
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	لفظ جوڑو
 RibbonText.RibbonIgnore	چھڈو
 RibbonText.RibbonReplacementLists	بدل دیاں لسٹاں…
 RibbonText.RibbonAutocorrect	خودکار درستی
-RibbonText.RibbonFixOcrErrors	OCR غلطیاں ٹھیک کرو
-RibbonText.RibbonNormalizeTypography	ٹائپوگرافی اکسار کرو
 RibbonText.RibbonCleanup	صفائی
 RibbonText.RibbonOptions	آپشناں…
 RibbonText.RibbonTextCleanup	متن دی صفائی

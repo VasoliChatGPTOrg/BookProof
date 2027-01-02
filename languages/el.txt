@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Τριμερής
 CompareWorkspaceText.Sources	Πηγές
 CompareWorkspaceText.BatchReview	Μαζική εξέταση
 CompareWorkspaceText.RibbonChooseFile	Επιλογή αρχείου…
-CompareWorkspaceText.RibbonSourceProperties	Ιδιότητες πηγής
 CompareWorkspaceText.RibbonRemoveSource	Αφαίρεση πηγής
 CompareWorkspaceText.RibbonOriginalOcr	OCR Πρωτοτύπου
 CompareWorkspaceText.RibbonCurrentEpub	Τρέχον EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Σήμανση σελίδας
 EditWorkspaceText.RibbonFormat	Μορφοποίηση
 EditWorkspaceText.RibbonOutput	Έξοδος
 EditWorkspaceText.RibbonPasteAsPlainText	Επικόλληση ως απλό κείμενο
-EditWorkspaceText.RibbonPasteSpecial	Ειδική επικόλληση…
 EditWorkspaceText.RibbonFormatPainter	Πινέλο μορφοποίησης
 EditWorkspaceText.RibbonDecreaseIndent	Μείωση εσοχής
 EditWorkspaceText.RibbonIncreaseIndent	Αύξηση εσοχής
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Εισαγωγή πίνακα…
 EditWorkspaceText.RibbonFromClipboard	Από το πρόχειρο
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Σύμβολο
-EditWorkspaceText.RibbonInsertMarker	Εισαγωγή σήμανσης
 EditWorkspaceText.RibbonAutoIncrement	Αυτόματη αύξηση
 EditWorkspaceText.RibbonUsePdfPage	Χρήση σελίδας PDF…
 EditWorkspaceText.RibbonLinks	Σύνδεσμοι
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Αντικατάσταση τη�
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Ανοίξτε ένα EPUB ως Αναθεώρηση για να επεξεργαστείτε τα μεταδεδομένα του πακέτου του.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Εφαρμόστε ή απορρίψτε το προσχέδιο του εγγράφου πακέτου πριν επεξεργαστείτε τα μεταδεδομένα.
 EpubStructureText.EditBookMetadata	Επεξεργασία μεταδεδομένων βιβλίου
+EpubStructureText.RibbonBookLanguage	Γλώσσα βιβλίου
+EpubStructureText.RibbonIdentifiers	Αναγνωριστικά
 EpubStructureText.AddADocumentAfterTheSelection	Προσθήκη εγγράφου μετά το επιλεγμένο
 EpubStructureText.RenameTheSelectedFile	Μετονομασία του επιλεγμένου αρχείου
 EpubStructureText.RemoveTheSelectedFile	Αφαίρεση του επιλεγμένου αρχείου
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Προσαρμοσμένο
 FormattingText.RibbonCustomizeBookColors	Προσαρμογή χρωμάτων βιβλίου
 FormattingText.RibbonExportBookDesign	Εξαγωγή σχεδίου βιβλίου
 FormattingText.RibbonRenameBookDesign	Μετονομασία σχεδίου βιβλίου
+FormattingText.RibbonDuplicateStyle	Δημιουργία διπλότυπου στυλ
+FormattingText.RibbonRenameStyle	Μετονομασία στυλ
+FormattingText.RibbonDuplicateBookDesign	Δημιουργία διπλότυπου σχεδίου βιβλίου
 FormattingText.RibbonRestoreOriginalBookDesign	Επαναφορά αρχικού σχεδίου βιβλίου
 FormattingText.RibbonPageBreak	Αλλαγή σελίδας
 MarkupErrors.UnsupportedListCounter	Ο μετρητής αυτής της λίστας υπερβαίνει το υποστηριζόμενο εύρος ακεραίων. Εξετάστε την αρίθμησή της στον Κώδικα.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Δημοσίευση
 PublishingText.RibbonPublishing	Δημοσίευση
 PublishingText.RibbonPreflight	Προέλεγχος
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Εκτύπωση / PDF
 PublishingText.RibbonExportGroup	Εξαγωγή
 ReadingText.AnnotationColor	Χρώμα
 ReadingText.AnnotationColorBlue	Μπλε
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Κεφάλαια
 ReadingText.RibbonCleanScreen	Καθαρή οθόνη
 ReadingText.RibbonDraw	Σχέδιο
 ReadingText.RibbonFlow	Ροή
-ReadingText.RibbonHighlightText	Επισήμανση
+ReadingText.RibbonHighlightText	Προσθήκη επισήμανσης
+ReadingText.JustifyReadingText	Πλήρης στοίχιση κειμένου ανάγνωσης
 ReadingText.RibbonMargins	Περιθώρια
 ReadingText.RibbonNavigation	Πλοήγηση
 ReadingText.RibbonReading	Ανάγνωση
 ReadingText.RibbonReviewMarks	Σημάδια εξέτασης
 ReadingText.RibbonSourcePages	Σελίδες πηγής
 ReadingText.RibbonTextMarks	Σημάδια κειμένου
-ReadingText.RibbonUnderlineText	Υπογράμμιση
+ReadingText.RibbonUnderlineText	Προσθήκη υπογράμμισης
 ReadingText.AnnotationMarginNarrower	Στενότερο περιθώριο σημειώσεων
 ReadingText.AnnotationMarginWider	Φαρδύτερο περιθώριο σημειώσεων
 ReadingText.OpenATextResourceToAddABookmark	Ανοίξτε έναν πόρο κειμένου για να προσθέσετε σελιδοδείκτη.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Μέγεθος
 RibbonText.Structure	Δομή
 RibbonText.Table	Πίνακας
 RibbonText.ValidationProfileCommand	Προφίλ
-RibbonText.RibbonTocEntry	Εγγραφή περιεχομένων
 RibbonText.RibbonReferences	Αναφορές
 RibbonText.RibbonHyperlink	Υπερσύνδεσμος
 RibbonText.RibbonEditCss	Επεξεργασία CSS
 RibbonText.RibbonWholeBook	Όλο το βιβλίο
 RibbonText.RibbonSourceScope	Πεδίο πηγής
 RibbonText.RibbonApplySelected	Εφαρμογή επιλεγμένων
-RibbonText.RibbonApplyAll	Εφαρμογή όλων
 RibbonText.RibbonEditToc	Επεξεργ. περιεχομένων
 RibbonText.RibbonSpineOrder	Σειρά ανάγνωσης
-RibbonText.RibbonBookLanguage	Γλώσσα βιβλίου
-RibbonText.RibbonCover	Εξώφυλλο
-RibbonText.RibbonIdentifiers	Αναγνωριστικά
 RibbonText.RibbonPackage	Πακέτο
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Προσθήκη λέξης
 RibbonText.RibbonIgnore	Παράβλεψη
 RibbonText.RibbonReplacementLists	Λίστες αντικατάστασης…
 RibbonText.RibbonAutocorrect	Αυτόματη διόρθωση
-RibbonText.RibbonFixOcrErrors	Διόρθωση λαθών OCR
-RibbonText.RibbonNormalizeTypography	Ομαλοποίηση τυπογραφίας
 RibbonText.RibbonCleanup	Καθαρισμός
 RibbonText.RibbonOptions	Επιλογές…
 RibbonText.RibbonTextCleanup	Καθαρισμός κειμένου

@@ -76,7 +76,9 @@ internal sealed class TypographyWorkflows( ITypographyHost host )
         DashChoice( SourceDashes.Minus, FormattingText.DashMinus ),
         DashChoice( SourceDashes.SoftHyphen, FormattingText.DashSoftHyphen ) );
 
-    public Task InsertSymbolAsync() => InsertAsync( TypographyCommands.Symbol, () => host.ShowAsync<string?>( new UnicodeInsertionDialog() ) );
+    /// <summary>The author picks a listed character or, at once, types the code point of any other one.</summary>
+    public Task InsertSymbolAsync( bool byCodePoint ) =>
+        InsertAsync( TypographyCommands.Symbol, () => host.ShowAsync<string?>( new UnicodeInsertionDialog( byCodePoint ) ) );
 
     private static ViewChoice<string> DashChoice( string character, string name ) =>
         new( character, ControlsText.Format( FormattingText.CharacterChoice, character == SourceDashes.SoftHyphen ? FormattingText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );

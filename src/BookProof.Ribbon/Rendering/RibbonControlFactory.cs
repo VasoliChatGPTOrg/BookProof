@@ -23,6 +23,9 @@ public interface IRibbonControlHost
 
     string? Help( string id );
 
+    /// <summary>The name of a command with its shortcut.</summary>
+    string Tip( string id, string name );
+
     string? Unavailable( string id );
 
     ( bool Selected, bool Independent )? Choice( string id );
@@ -61,7 +64,7 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
         RibbonButton button => CreateRibbonButton( button ),
         RibbonChoiceMenu menu => CreateRibbonMenu( menu ),
         RibbonValueList list => CreateValueList( list ),
-        RibbonSplitButton split => RibbonSplit( split.Id, split.Label, split.Icon, [ .. split.Choices ] ),
+        RibbonSplitButton split => RibbonSplit( split ),
         RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
         _ => host.Field( item )
     };
@@ -90,6 +93,11 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
         if ( button.Primary )
         {
             control.Classes.Add( StudioClasses.Primary );
+        }
+        if ( button.Name is { } name )
+        {
+            Describe( control, name );
+            ToolTip.SetTip( control, host.Tip( button.Id, name ) );
         }
         return host.Decorate( button.Id, control );
     }
@@ -257,12 +265,14 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
         return button;
     }
 
-    private SplitButton RibbonSplit( string id, string label, string icon, params ( string Label, string Id )[] options )
+    private SplitButton RibbonSplit( RibbonSplitButton item )
     {
-        var split = SplitCommand( id, Column( Glyph( icon ), Text( label ) ), RibbonChoices( options ) );
-        Describe( split, label );
-        host.Track( id, split );
-        split.Click += ( _, _ ) => host.Start( id );
+        var name = item.Name ?? item.Label;
+        var split = SplitCommand( item.Id, Column( Glyph( item.Icon ), Text( item.Label ) ), RibbonChoices( [ .. item.Choices ] ) );
+        Describe( split, name );
+        ToolTip.SetTip( split, host.Tip( item.Id, name ) );
+        host.Track( item.Id, split );
+        split.Click += ( _, _ ) => host.Start( item.Id );
         return split;
     }
 }

@@ -54,8 +54,13 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
         var executed = 0;
         PackageCommands commands = new( () => session, key => "sr" + key );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-        string[] ids = [ "metadata", "book-cover", "edit-manifest" ];
-        commands.Register( router, new( Count, Count, Count ) );
+        string[] ids = [ "metadata", "metadata-language", "metadata-identifier", "book-cover", "edit-manifest" ];
+        List<MetadataValue> opened = [];
+        commands.Register( router, new( first =>
+        {
+            opened.Add( first );
+            return Count();
+        }, Count, Count ) );
         Assert.True( ids.All( id => router.Unavailable( id ) == "srOpenAnEPUBRevisionToEditItsMetadata" ) );
         var book = await TwoChapters();
         session.SetBook( BookSide.Revision, book );
@@ -65,6 +70,8 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
         }
 
         Assert.True( executed == ids.Length );
+        // #746, "give each action one identity": the three commands for the metadata of a book open its form at different values.
+        Assert.Equal( [ MetadataValue.Title, MetadataValue.Language, MetadataValue.Identifier ], opened );
         var package = session.Open( BookSide.Revision, book.PackagePath! );
         session.UpdateDraft( package, package.Draft + "\n" );
         Assert.True( ids.All( id => router.Unavailable( id ) == "srApplyOrDiscardThePackageDraftFirst" ) );

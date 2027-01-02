@@ -189,6 +189,8 @@ internal sealed class ComponentCatalog
 
         public string? Help( string id ) => null;
 
+        public string Tip( string id, string name ) => name;
+
         public string? Unavailable( string id ) => null;
 
         public ( bool Selected, bool Independent )? Choice( string id ) => ( id == "chosen", false );

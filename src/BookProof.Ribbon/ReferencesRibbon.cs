@@ -35,8 +35,8 @@ public static class ReferencesRibbon
                 new RibbonRow( tools.Small( "refresh-citations", "RibbonRefreshCitations", "refresh" ), tools.Icon( "bibliography-settings", "RibbonBibliographySettings", "settings" ) ) ) );
 
         RibbonGroupContent Navigation() => tools.Group( "RibbonNavigation", 1,
-            tools.Large( "generate-toc", "Contents", "outline" ),
-            tools.Pair( ( "toc", "RibbonTocEntry", "bookmark" ), ( "insert-cross-reference", "RibbonCrossReference", "link" ) ) );
+            tools.Large( "generate-toc", "RibbonGenerateToc", "refresh" ),
+            tools.Pair( ( "toc", "RibbonEditToc", "outline" ), ( "insert-cross-reference", "RibbonCrossReference", "link" ) ) );
 
         RibbonGroupContent CaptionsAndIndex() => tools.Group( "RibbonCaptionsAndIndex",
             3,

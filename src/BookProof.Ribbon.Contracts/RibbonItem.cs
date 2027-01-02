@@ -23,7 +23,11 @@ public abstract record RibbonItem
     }
 }
 
-public sealed record RibbonButton( string Id, string Label, string Icon, RibbonCommandSize Size, bool Checkable = false, bool Primary = false ) : RibbonItem;
+public sealed record RibbonButton( string Id, string Label, string Icon, RibbonCommandSize Size, bool Checkable = false, bool Primary = false ) : RibbonItem
+{
+    /// <summary>What the command is called wherever it stands, when the caption beside its icon is only the short form of that name.</summary>
+    public string? Name { get; init; }
+}
 
 public sealed record RibbonColumn( params ImmutableArray<RibbonItem> Items ) : RibbonItem;
 
@@ -46,7 +50,11 @@ public sealed record RibbonChoiceMenu( string Label, string Icon, params Immutab
 public sealed record RibbonValueList( string Label, Func<IEnumerable<( string Label, string Id )>> ReadValues ) : RibbonItem;
 
 /// <summary>The main action and the menu choices can route to different commands.</summary>
-public sealed record RibbonSplitButton( string Id, string Label, string Icon, params ImmutableArray<( string Label, string Id )> Choices ) : RibbonItem;
+public sealed record RibbonSplitButton( string Id, string Label, string Icon, params ImmutableArray<( string Label, string Id )> Choices ) : RibbonItem
+{
+    /// <summary>What the main action is called in its own menu and elsewhere, when the caption is only the short form of that name.</summary>
+    public string? Name { get; init; }
+}
 
 /// <summary>Retain a domain placement when the host binds live fields, command state and accessible descriptions.</summary>
 public sealed record RibbonControl<TPlacement>( TPlacement Placement ) : RibbonItem;

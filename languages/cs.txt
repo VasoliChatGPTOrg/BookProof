@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Třícestné
 CompareWorkspaceText.Sources	Zdroje
 CompareWorkspaceText.BatchReview	Hromadná kontrola
 CompareWorkspaceText.RibbonChooseFile	Zvolit soubor…
-CompareWorkspaceText.RibbonSourceProperties	Vlastnosti zdroje
 CompareWorkspaceText.RibbonRemoveSource	Odebrat zdroj
 CompareWorkspaceText.RibbonOriginalOcr	Původní OCR
 CompareWorkspaceText.RibbonCurrentEpub	Aktuální EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Značka stránky
 EditWorkspaceText.RibbonFormat	Formátování
 EditWorkspaceText.RibbonOutput	Výstup
 EditWorkspaceText.RibbonPasteAsPlainText	Vložit jako prostý text
-EditWorkspaceText.RibbonPasteSpecial	Vložit jinak…
 EditWorkspaceText.RibbonFormatPainter	Kopírovat formát
 EditWorkspaceText.RibbonDecreaseIndent	Zmenšit odsazení
 EditWorkspaceText.RibbonIncreaseIndent	Zvětšit odsazení
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Vložit tabulku…
 EditWorkspaceText.RibbonFromClipboard	Ze schránky
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Symbol
-EditWorkspaceText.RibbonInsertMarker	Vložit značku
 EditWorkspaceText.RibbonAutoIncrement	Číslovat dál
 EditWorkspaceText.RibbonUsePdfPage	Použít stránku PDF…
 EditWorkspaceText.RibbonLinks	Odkazy
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Nahradit vybraný obrázek nebo 
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Chcete-li upravit metadata balíčku, otevřete revizi EPUB.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Než začnete upravovat metadata, použijte nebo zahoďte koncept dokumentu balíčku.
 EpubStructureText.EditBookMetadata	Upravit metadata knihy
+EpubStructureText.RibbonBookLanguage	Jazyk knihy
+EpubStructureText.RibbonIdentifiers	Identifikátory
 EpubStructureText.AddADocumentAfterTheSelection	Přidat dokument za vybraný
 EpubStructureText.RenameTheSelectedFile	Přejmenovat vybraný soubor
 EpubStructureText.RemoveTheSelectedFile	Odebrat vybraný soubor
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Vlastní
 FormattingText.RibbonCustomizeBookColors	Upravit barvy knihy
 FormattingText.RibbonExportBookDesign	Exportovat vzhled knihy
 FormattingText.RibbonRenameBookDesign	Přejmenovat vzhled knihy
+FormattingText.RibbonDuplicateStyle	Duplikovat styl
+FormattingText.RibbonRenameStyle	Přejmenovat styl
+FormattingText.RibbonDuplicateBookDesign	Duplikovat vzhled knihy
 FormattingText.RibbonRestoreOriginalBookDesign	Obnovit původní vzhled knihy
 FormattingText.RibbonPageBreak	Konec stránky
 MarkupErrors.UnsupportedListCounter	Počítadlo tohoto seznamu překračuje podporovaný rozsah celých čísel. Zkontrolujte číslování v zobrazení Kód.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publikace
 PublishingText.RibbonPublishing	Publikování
 PublishingText.RibbonPreflight	Kontrola před tiskem
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Tisk / PDF
 PublishingText.RibbonExportGroup	Export
 ReadingText.AnnotationColor	Barva
 ReadingText.AnnotationColorBlue	Modrá
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Kapitoly
 ReadingText.RibbonCleanScreen	Čistá obrazovka
 ReadingText.RibbonDraw	Kreslit
 ReadingText.RibbonFlow	Tok
-ReadingText.RibbonHighlightText	Zvýraznění
+ReadingText.RibbonHighlightText	Přidat zvýraznění
+ReadingText.JustifyReadingText	Zarovnat čtený text do bloku
 ReadingText.RibbonMargins	Okraje
 ReadingText.RibbonNavigation	Navigace
 ReadingText.RibbonReading	Čtení
 ReadingText.RibbonReviewMarks	Korekturní značky
 ReadingText.RibbonSourcePages	Zdrojové stránky
 ReadingText.RibbonTextMarks	Značky v textu
-ReadingText.RibbonUnderlineText	Podtržení
+ReadingText.RibbonUnderlineText	Přidat podtržení
 ReadingText.AnnotationMarginNarrower	Užší okraj pro poznámky
 ReadingText.AnnotationMarginWider	Širší okraj pro poznámky
 ReadingText.OpenATextResourceToAddABookmark	Chcete-li přidat záložku, otevřete textový prostředek.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Velikost
 RibbonText.Structure	Struktura
 RibbonText.Table	Tabulka
 RibbonText.ValidationProfileCommand	Profil
-RibbonText.RibbonTocEntry	Položka obsahu
 RibbonText.RibbonReferences	Reference
 RibbonText.RibbonHyperlink	Hypertextový odkaz
 RibbonText.RibbonEditCss	Upravit CSS
 RibbonText.RibbonWholeBook	Celá kniha
 RibbonText.RibbonSourceScope	Rozsah zdroje
 RibbonText.RibbonApplySelected	Použít vybrané
-RibbonText.RibbonApplyAll	Použít vše
 RibbonText.RibbonEditToc	Upravit obsah
 RibbonText.RibbonSpineOrder	Pořadí čtení
-RibbonText.RibbonBookLanguage	Jazyk knihy
-RibbonText.RibbonCover	Obálka
-RibbonText.RibbonIdentifiers	Identifikátory
 RibbonText.RibbonPackage	Balíček
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Přidat slovo
 RibbonText.RibbonIgnore	Ignorovat
 RibbonText.RibbonReplacementLists	Seznamy náhrad…
 RibbonText.RibbonAutocorrect	Automatické opravy
-RibbonText.RibbonFixOcrErrors	Opravit chyby OCR
-RibbonText.RibbonNormalizeTypography	Sjednotit typografii
 RibbonText.RibbonCleanup	Čištění
 RibbonText.RibbonOptions	Možnosti…
 RibbonText.RibbonTextCleanup	Čištění textu

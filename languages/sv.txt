@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	Trevägs
 CompareWorkspaceText.Sources	Källor
 CompareWorkspaceText.BatchReview	Massgranskning
 CompareWorkspaceText.RibbonChooseFile	Välj fil…
-CompareWorkspaceText.RibbonSourceProperties	Källans egenskaper
 CompareWorkspaceText.RibbonRemoveSource	Ta bort källa
 CompareWorkspaceText.RibbonOriginalOcr	Original-OCR
 CompareWorkspaceText.RibbonCurrentEpub	Aktuell EPUB
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Sidmärke
 EditWorkspaceText.RibbonFormat	Formatering
 EditWorkspaceText.RibbonOutput	Utdata
 EditWorkspaceText.RibbonPasteAsPlainText	Klistra in som oformaterad text
-EditWorkspaceText.RibbonPasteSpecial	Klistra in special…
 EditWorkspaceText.RibbonFormatPainter	Hämta format
 EditWorkspaceText.RibbonDecreaseIndent	Minska indrag
 EditWorkspaceText.RibbonIncreaseIndent	Öka indrag
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Infoga tabell…
 EditWorkspaceText.RibbonFromClipboard	Från Urklipp
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Symbol
-EditWorkspaceText.RibbonInsertMarker	Infoga märke
 EditWorkspaceText.RibbonAutoIncrement	Automatisk ökning
 EditWorkspaceText.RibbonUsePdfPage	Använd PDF-sida…
 EditWorkspaceText.RibbonLinks	Länkar
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Ersätt den markerade bilden ell
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Öppna en revision i EPUB-format för att redigera dess paketmetadata.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Tillämpa eller förkasta paketdokumentets utkast innan du redigerar metadata.
 EpubStructureText.EditBookMetadata	Redigera bokens metadata
+EpubStructureText.RibbonBookLanguage	Bokens språk
+EpubStructureText.RibbonIdentifiers	Identifierare
 EpubStructureText.AddADocumentAfterTheSelection	Lägg till ett dokument efter det markerade
 EpubStructureText.RenameTheSelectedFile	Byt namn på den markerade filen
 EpubStructureText.RemoveTheSelectedFile	Ta bort den markerade filen
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Anpassat
 FormattingText.RibbonCustomizeBookColors	Anpassa bokfärger
 FormattingText.RibbonExportBookDesign	Exportera bokdesign
 FormattingText.RibbonRenameBookDesign	Byt namn på bokdesign
+FormattingText.RibbonDuplicateStyle	Duplicera stil
+FormattingText.RibbonRenameStyle	Byt namn på stil
+FormattingText.RibbonDuplicateBookDesign	Duplicera bokdesign
 FormattingText.RibbonRestoreOriginalBookDesign	Återställ ursprunglig bokdesign
 FormattingText.RibbonPageBreak	Sidbrytning
 MarkupErrors.UnsupportedListCounter	Listans räknare överskrider det heltalsområde som stöds. Granska dess numrering i Kod.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Publikation
 PublishingText.RibbonPublishing	Publicering
 PublishingText.RibbonPreflight	Förkontroll
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Utskrift/PDF
 PublishingText.RibbonExportGroup	Export
 ReadingText.AnnotationColor	Färg
 ReadingText.AnnotationColorBlue	Blå
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Kapitel
 ReadingText.RibbonCleanScreen	Ren skärm
 ReadingText.RibbonDraw	Rita
 ReadingText.RibbonFlow	Flöde
-ReadingText.RibbonHighlightText	Överstrykning
+ReadingText.RibbonHighlightText	Lägg till överstrykning
+ReadingText.JustifyReadingText	Marginaljustera lästexten
 ReadingText.RibbonMargins	Marginaler
 ReadingText.RibbonNavigation	Navigering
 ReadingText.RibbonReading	Läsning
 ReadingText.RibbonReviewMarks	Granskningsmarkeringar
 ReadingText.RibbonSourcePages	Källsidor
 ReadingText.RibbonTextMarks	Textmarkeringar
-ReadingText.RibbonUnderlineText	Understruken
+ReadingText.RibbonUnderlineText	Lägg till understrykning
 ReadingText.AnnotationMarginNarrower	Smalare anteckningsmarginal
 ReadingText.AnnotationMarginWider	Bredare anteckningsmarginal
 ReadingText.OpenATextResourceToAddABookmark	Öppna en textresurs för att lägga till ett bokmärke.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Storlek
 RibbonText.Structure	Struktur
 RibbonText.Table	Tabell
 RibbonText.ValidationProfileCommand	Profil
-RibbonText.RibbonTocEntry	Innehållspost
 RibbonText.RibbonReferences	Referenser
 RibbonText.RibbonHyperlink	Hyperlänk
 RibbonText.RibbonEditCss	Redigera CSS
 RibbonText.RibbonWholeBook	Hela boken
 RibbonText.RibbonSourceScope	Källomfattning
 RibbonText.RibbonApplySelected	Tillämpa valda
-RibbonText.RibbonApplyAll	Tillämpa alla
 RibbonText.RibbonEditToc	Redigera innehåll
 RibbonText.RibbonSpineOrder	Läsordning
-RibbonText.RibbonBookLanguage	Bokens språk
-RibbonText.RibbonCover	Omslag
-RibbonText.RibbonIdentifiers	Identifierare
 RibbonText.RibbonPackage	Paket
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Lägg till ord
 RibbonText.RibbonIgnore	Ignorera
 RibbonText.RibbonReplacementLists	Ersättningslistor…
 RibbonText.RibbonAutocorrect	Autokorrigering
-RibbonText.RibbonFixOcrErrors	Rätta OCR-fel
-RibbonText.RibbonNormalizeTypography	Normalisera typografi
 RibbonText.RibbonCleanup	Rensning
 RibbonText.RibbonOptions	Alternativ…
 RibbonText.RibbonTextCleanup	Textrensning

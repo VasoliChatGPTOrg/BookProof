@@ -390,7 +390,6 @@ CompareWorkspaceText.Label3Way	3 išdū
 CompareWorkspaceText.Sources	Išdū
 CompareWorkspaceText.BatchReview	Barê illati
 CompareWorkspaceText.RibbonChooseFile	Nasāq giṭṭi…
-CompareWorkspaceText.RibbonSourceProperties	Šiknū išdi
 CompareWorkspaceText.RibbonRemoveSource	Nasāḫ išdi
 CompareWorkspaceText.RibbonOriginalOcr	OCR labīru
 CompareWorkspaceText.RibbonCurrentEpub	EPUB ša inanna
@@ -833,7 +832,6 @@ EditWorkspaceText.PageMarker	Šimat pāni
 EditWorkspaceText.RibbonFormat	Bunnannû
 EditWorkspaceText.RibbonOutput	Tēlītu
 EditWorkspaceText.RibbonPasteAsPlainText	Ṭepû kīma šiṭri ēdi
-EditWorkspaceText.RibbonPasteSpecial	Ṭepû aḫû…
 EditWorkspaceText.RibbonFormatPainter	Leqê bunnannê
 EditWorkspaceText.RibbonDecreaseIndent	Ṣuḫḫur nērebi
 EditWorkspaceText.RibbonIncreaseIndent	Rubbê nērebi
@@ -862,7 +860,6 @@ EditWorkspaceText.RibbonInsertTable	Šūrub arê…
 EditWorkspaceText.RibbonFromClipboard	Ištu lēʾi
 EditWorkspaceText.RibbonUnicode	Unicode…
 EditWorkspaceText.RibbonSymbol	Ittu
-EditWorkspaceText.RibbonInsertMarker	Šūrub šimti
 EditWorkspaceText.RibbonAutoIncrement	Rubbû ina ramānišu
 EditWorkspaceText.RibbonUsePdfPage	Pān PDF epēšu…
 EditWorkspaceText.RibbonLinks	Riksū
@@ -1087,6 +1084,8 @@ EpubStructureText.ReplaceTheSelectedImageOrFont	Šupêl ṣalmi ū zīmi ṣabti
 EpubStructureText.OpenAnEPUBRevisionToEditItsMetadata	Gabarâ EPUB piti, ṭēm naruqqīšu tunakkar.
 EpubStructureText.ApplyOrDiscardThePackageDraftFirst	Liginna ša ṭuppi naruqqi šukun ū idi, arkānu ṭēm iškāri tunakkar.
 EpubStructureText.EditBookMetadata	Nukkur ṭēm iškāri
+EpubStructureText.RibbonBookLanguage	Lišān iškāri
+EpubStructureText.RibbonIdentifiers	Muʾaddû
 EpubStructureText.AddADocumentAfterTheSelection	Ruddê ṭuppi arki ṣabti
 EpubStructureText.RenameTheSelectedFile	Nukkur zikir giṭṭi ṣabti
 EpubStructureText.RemoveTheSelectedFile	Nasāḫ giṭṭi ṣabti
@@ -1669,6 +1668,9 @@ FormattingText.RibbonCustom	Ša ramāni
 FormattingText.RibbonCustomizeBookColors	Nukkur šinât iškāri
 FormattingText.RibbonExportBookDesign	Šūṣê lubušti iškāri
 FormattingText.RibbonRenameBookDesign	Nukkur zikir lubušti iškāri
+FormattingText.RibbonDuplicateStyle	Nabnīta eṣēpu
+FormattingText.RibbonRenameStyle	Nukkur zikir nabnīti
+FormattingText.RibbonDuplicateBookDesign	Lubušti iškāri eṣēpu
 FormattingText.RibbonRestoreOriginalBookDesign	Šullum lubušti iškāri labīrti
 FormattingText.RibbonPageBreak	Ḫīp pāni
 MarkupErrors.UnsupportedListCounter	Mīnu ša minûti annīti eli miṣir mīnī edî rabi. Mīnīša ina Santakki biri.
@@ -3220,7 +3222,6 @@ PublishingText.RibbonPublication	Šūpû
 PublishingText.RibbonPublishing	Šūpû
 PublishingText.RibbonPreflight	Tasniqti maḫri
 PublishingText.EpubCheck	EPUBCheck
-PublishingText.RibbonPrintAndPdf	Kanāku / PDF
 PublishingText.RibbonExportGroup	Šūṣû
 ReadingText.AnnotationColor	Šinītu
 ReadingText.AnnotationColorBlue	Uqnû
@@ -3325,14 +3326,15 @@ ReadingText.RibbonChapters	Pirsū
 ReadingText.RibbonCleanScreen	Mušālu ellu
 ReadingText.RibbonDraw	Eṣēru
 ReadingText.RibbonFlow	Alāk šiṭri
-ReadingText.RibbonHighlightText	Namirtu
+ReadingText.RibbonHighlightText	Ruddê namirti
+ReadingText.JustifyReadingText	Ana kilallān ina šasê
 ReadingText.RibbonMargins	Kibrū
 ReadingText.RibbonNavigation	Alāku
 ReadingText.RibbonReading	Šasû
 ReadingText.RibbonReviewMarks	Šimāt barê
 ReadingText.RibbonSourcePages	Pānū išdi
 ReadingText.RibbonTextMarks	Šimāt šiṭri
-ReadingText.RibbonUnderlineText	Pirku šaplû
+ReadingText.RibbonUnderlineText	Ruddê pirki šaplî
 ReadingText.AnnotationMarginNarrower	Kibir taḫsisāti qatnu
 ReadingText.AnnotationMarginWider	Kibir taḫsisāti rapšu
 ReadingText.OpenATextResourceToAddABookmark	Ana ruddê šimti būš šiṭri piti.
@@ -4027,19 +4029,14 @@ RibbonText.Size	Minītu
 RibbonText.Structure	Pitqu
 RibbonText.Table	Arû
 RibbonText.ValidationProfileCommand	Ṣimdatu
-RibbonText.RibbonTocEntry	Šum minût rēšī
 RibbonText.RibbonReferences	Ḫissātu
 RibbonText.RibbonHyperlink	Riksu
 RibbonText.RibbonEditCss	Nukkur CSS
 RibbonText.RibbonWholeBook	Iškāru kalûšu
 RibbonText.RibbonSourceScope	Miṣir išdi
 RibbonText.RibbonApplySelected	Šakān ṣabtūti
-RibbonText.RibbonApplyAll	Šakān kalāma
 RibbonText.RibbonEditToc	Nukkur minût rēšī
 RibbonText.RibbonSpineOrder	Sidir šasê
-RibbonText.RibbonBookLanguage	Lišān iškāri
-RibbonText.RibbonCover	Naktamu
-RibbonText.RibbonIdentifiers	Muʾaddû
 RibbonText.RibbonPackage	Naruqqu
 RibbonText.RibbonEpub3	EPUB 3
 RibbonText.RibbonEpub2	EPUB 2
@@ -4052,8 +4049,6 @@ RibbonText.RibbonAddWord	Ruddê amati
 RibbonText.RibbonIgnore	Muššuru
 RibbonText.RibbonReplacementLists	Minût pūḫī…
 RibbonText.RibbonAutocorrect	Tuqqun ramāni
-RibbonText.RibbonFixOcrErrors	Tuqqun ḫiṭât OCR
-RibbonText.RibbonNormalizeTypography	Šutēšur šikin šiṭri
 RibbonText.RibbonCleanup	Ullulu
 RibbonText.RibbonOptions	Nisqū…
 RibbonText.RibbonTextCleanup	Ullul šiṭri

@@ -25,6 +25,8 @@ public sealed partial class StudioWindow
 
         public string? Help( string id ) => id == "accept" ? ReviewText.AcceptKeepsTheRevision : null;
 
+        public string Tip( string id, string name ) => CommandTip( id, name );
+
         public string? Unavailable( string id ) => Window.CommandUnavailable( id );
 
         public ( bool Selected, bool Independent )? Choice( string id ) => Window.RibbonChoiceState( id ) is { } selected

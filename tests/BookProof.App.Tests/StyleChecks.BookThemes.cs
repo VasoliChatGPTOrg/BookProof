@@ -45,8 +45,10 @@ public sealed partial class StyleChecks
         Assert.True( homeControls.All( control => control.Name != "StudioStyleGallery"
             && !Equals( control.Tag, "find" ) && !Equals( control.Tag, "focus-find" ) ), "Clipboard retained the full gallery or duplicate document Find action" );
         var paste = homeControls.OfType<SplitButton>().Single( button => Equals( button.Tag, "paste" ) );
-        // The button pastes, and its menu keeps the two other choices. Until 9691c6ed7 (#709) it listed the paste of the button once more.
-        Assert.Equal( [ EditWorkspaceText.RibbonPasteSpecial, EditWorkspaceText.RibbonPasteAsPlainText ],
+        // The menu names the action of the button once, by the name of the button (#746), and the plain paste. Until 9691c6ed7 (#709) it
+        // listed the paste of the button twice.
+        Assert.Equal( ControlsText.PasteWithOptions, AutomationProperties.GetName( paste ) );
+        Assert.Equal( [ ControlsText.PasteWithOptions, EditWorkspaceText.RibbonPasteAsPlainText ],
             Assert.IsType<MenuFlyout>( paste.Flyout ).Items.OfType<MenuItem>().Select( item => item.Header ) );
         foreach ( var id in new[] { "cut", "copy" } )
         {
