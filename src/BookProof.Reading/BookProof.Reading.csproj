@@ -4,6 +4,7 @@
     <Description>Session-scoped bookmark actions and draft-aware reading progress for BookProof.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Svg.Skia" Version="6.0.0" />
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
