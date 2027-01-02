@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Vipl.BookProof.Core;
@@ -94,7 +95,7 @@ public sealed partial class ShellSuite
             {
                 Kind = RecentFileKind.Original
             };
-            var path = System.Text.Json.JsonEncodedText.Encode( first.Path );
+            var path = JsonEncodedText.Encode( first.Path );
             File.WriteAllText( settings, $$"""[{"Kind":{{( int ) first.Kind}},"Path":"{{path}}"}]""" );
             var history = new RecentWorkspaceFiles( settings );
             Assert.Equal( first, Assert.Single( history.Read() ) );
