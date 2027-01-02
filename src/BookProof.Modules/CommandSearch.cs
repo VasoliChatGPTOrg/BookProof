@@ -18,7 +18,7 @@ public sealed record CommandMatch( string Id, string Title, string Category, str
     public bool? Checked { get; init; }
 }
 
-/// <summary>Ranks title prefixes first, then orders by localized category and title, preserving ties in catalog order.</summary>
+/// <summary>Ranks commands by context and title prefix, then by localized category and title, preserving ties in catalog order.</summary>
 public static class CommandSearch
 {
     private const int MaximumResults = 60;
@@ -26,7 +26,11 @@ public static class CommandSearch
 
     private readonly record struct Term( string Text, string Compact );
 
-    public static IEnumerable<T> Find<T>( string query, IEnumerable<T> commands ) where T : ISearchableCommand
+    public static IEnumerable<T> Find<T>( string query, IEnumerable<T> commands ) where T : ISearchableCommand =>
+        Find( query, commands, null, null );
+
+    /// <summary>Searches localized aliases alongside the command fields. When a context is supplied, an exact ID still wins.</summary>
+    public static IEnumerable<T> Find<T>( string query, IEnumerable<T> commands, Func<T, bool>? preferred, Func<T, string?>? alias ) where T : ISearchableCommand
     {
         var words = query.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries );
         var prefix = string.Join( ' ', words );
@@ -34,16 +38,23 @@ public static class CommandSearch
             .Select( text => new Term( text, new( text.Where( char.IsLetterOrDigit ).ToArray() ) ) )
             .ToArray();
         var captions = InterfaceOrder.Captions;
-        return commands
-            .Where( command => Matches( command, terms ) )
-            .OrderByDescending( command => command.Title.StartsWith( prefix, StringComparison.OrdinalIgnoreCase ) )
+        var matches = commands.Where( command => Matches( command, terms, alias ) );
+        var ranked = preferred is null || terms.Length == 0
+            ? matches.OrderByDescending( StartsWithQuery )
+            : matches.OrderByDescending( command => command.Id.Equals( prefix, StringComparison.OrdinalIgnoreCase ) )
+                .ThenByDescending( preferred )
+                .ThenByDescending( StartsWithQuery );
+        return ranked
             .ThenBy( command => command.Category, captions )
             .ThenBy( command => command.Title, captions )
             .Take( MaximumResults );
+
+        bool StartsWithQuery( T command ) => command.Title.StartsWith( prefix, StringComparison.OrdinalIgnoreCase );
     }
 
-    private static bool Matches( ISearchableCommand command, ReadOnlySpan<Term> terms )
+    private static bool Matches<T>( T command, ReadOnlySpan<Term> terms, Func<T, string?>? alias ) where T : ISearchableCommand
     {
+        string? keywords = null;
         // A term contains no field separator. Only the compact fallback can cross from the title into the ID.
         foreach ( var term in terms )
         {
@@ -51,7 +62,10 @@ public static class CommandSearch
                  command.Category.Contains( term.Text, StringComparison.OrdinalIgnoreCase ) ||
                  command.Id.Contains( term.Text, StringComparison.OrdinalIgnoreCase ) )
                 continue;
-            if ( term.Compact.Length == 0 || !MatchesCompact( command, term.Compact ) )
+            if ( term.Compact.Length != 0 && MatchesCompact( command, term.Compact ) )
+                continue;
+            keywords ??= alias?.Invoke( command );
+            if ( keywords?.Contains( term.Text, StringComparison.OrdinalIgnoreCase ) != true )
                 return false;
         }
         return true;

@@ -21,6 +21,37 @@ public sealed partial class ModuleChecks
         Assert.Empty( CommandSearch.Find( "izmene read", catalog ) );
     }
 
+    // #747 ("a synonym for a command globally"). Localized words supplement the existing title, category and ID.
+    [ Fact( DisplayName = "Localized command aliases combine with other fields without adding duplicate results" ) ]
+    public void MatchesLocalizedAliases()
+    {
+        Listing find = new( "find", "Pronađi", "Uređivanje" );
+        Listing next = new( "find-next", "Pronađi sledeće", "Uređivanje" );
+        Listing[] commands = [ next, find ];
+        const string query = "pretraga UREĐIVANJE pronađi TRAŽI find";
+        Assert.Empty( CommandSearch.Find( query, commands ) );
+        Assert.Equal( find, Assert.Single( CommandSearch.Find( query, commands, null, Aliases ) ) );
+        Assert.Empty( CommandSearch.Find( "traži sledeće", commands, null, Aliases ) );
+
+        static string? Aliases( Listing item ) => item.Id == "find" ? "Traži Pretraga" : null;
+    }
+
+    // #747 ("Rank the active context first"). The active command would be outside the first page in caption order.
+    [ Fact( DisplayName = "Active commands rank before the result limit while exact IDs and empty catalog order remain reliable" ) ]
+    public void PrefersActiveCommandsBeforeLimit()
+    {
+        Listing active = new( "book-note", "Insert note", "Z" );
+        Listing exact = new( "note", "Annotate", "Z" );
+        var others = Enumerable.Range( 0, 60 ).Select( index => new Listing( $"item-{index}", $"Note {index}", "A" ) );
+        var commands = others.Append( active ).Append( exact ).ToArray();
+        Assert.DoesNotContain( active, CommandSearch.Find( "note", commands ) );
+        var results = CommandSearch.Find( "  NOTE  ", commands, item => item == active, null ).ToArray();
+        Assert.Equal( 60, results.Length );
+        Assert.Equal( exact, results[ 0 ] );
+        Assert.Equal( active, results[ 1 ] );
+        Assert.Equal( CommandSearch.Find( "", commands ), CommandSearch.Find( "  ", commands, item => item == active, null ) );
+    }
+
     // #646, #471: a symbol-only term has no compact spelling. Treating it as an empty substring
     // previously returned every command, even when combined with a second search term.
     [ Fact( DisplayName = "The palette matches symbols literally in any field without turning them into wildcards" ) ]

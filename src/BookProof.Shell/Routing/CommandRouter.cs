@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Input;
+using Avalonia.VisualTree;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Shell.Routing;
@@ -87,20 +88,30 @@ public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList
         CommandCatalog.VerifyDefinitions( definitions, definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() );
 
     public IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra ) =>
-        CommandSearch.Find( query, Definitions.Concat( extra ) )
+        Search( query, extra, null, null );
+
+    private IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra,
+        Func<CommandDefinition, bool>? preferred, Func<CommandDefinition, string?>? alias ) =>
+        CommandSearch.Find( query, Definitions.Concat( extra ), preferred, alias )
             .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category,
                 definition.Shortcut?.ToString(), Unavailable( definition.Id ), definition.Icon ) )
             .ToArray();
 
     /// <summary>Search every registered action once. A placed control supplies a title only for an undeclared handler.</summary>
     public IReadOnlyList<CommandMatch> SearchPlaced( string query, IReadOnlyList<CommandDefinition> extra,
-        IReadOnlyDictionary<string, List<Control>> controls, string category )
+        IReadOnlyDictionary<string, List<Control>> controls, string category, Func<string, string?> alias )
     {
         var known = Definitions.Concat( extra ).Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
         var additional = controls.Where( entry => !known.Contains( entry.Key ) && HasHandler( entry.Key ) )
             .Select( entry => PlacedTitle( entry.Value ) is { } title ? new CommandDefinition( entry.Key, title, category ) : null )
             .OfType<CommandDefinition>();
-        return Search( query, extra.Concat( additional ) );
+        return Search( query, extra.Concat( additional ), Active, Keywords );
+
+        bool Active( CommandDefinition command ) => controls.TryGetValue( command.Id, out var placed ) &&
+            placed.Any( control => control.IsEffectivelyEnabled && control.IsEffectivelyVisible && control.IsAttachedToVisualTree() );
+
+        string? Keywords( CommandDefinition command ) => alias( command.Id ) ??
+            ( controls.TryGetValue( command.Id, out var placed ) ? PlacedTitle( placed ) : null );
     }
 
     /// <summary>

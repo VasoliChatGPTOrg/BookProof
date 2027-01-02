@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Collections;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
@@ -24,6 +25,7 @@ public sealed class SearchPalette : DialogView
     /// <summary>The place search started by the latest query or category change.</summary>
     public Task SearchTask { get; private set; } = Task.CompletedTask;
 
+    private readonly AvaloniaList<object> _matches = [];
     private readonly TextBlock _hint;
     private readonly Func<string, IReadOnlyList<CommandMatch>> _commands;
     private readonly PlaceSearch? _places;
@@ -46,6 +48,7 @@ public sealed class SearchPalette : DialogView
         AutomationProperties.SetName( Query, Title );
         Results = Forms.Register( "CommandResults", new ListBox
         {
+            ItemsSource = _matches,
             ItemTemplate = new FuncDataTemplate<object>( BuildRow )
         } );
         AutomationProperties.SetName( Results, places is null ? NavigationText.MatchingCommands : NavigationText.SearchEverywhereResults );
@@ -71,6 +74,20 @@ public sealed class SearchPalette : DialogView
         Place( root, _hint, 3 );
         Content = root;
         Query.TextChanged += ( _, _ ) => Refresh();
+        // The list item takes keyboard focus, not its disabled visual. Replace both properties when a container is recycled.
+        Results.ContainerPrepared += ( _, prepared ) =>
+        {
+            switch ( _matches[ prepared.Index ] )
+            {
+                case CommandMatch command:
+                    Describe( prepared.Container, command.Title, command.DisabledReason ?? command.Category );
+                    break;
+                case PlaceMatch place:
+                    Describe( prepared.Container, place.Title, place.Detail );
+                    break;
+            }
+        };
+        Results.SelectionChanged += ( _, _ ) => ShowHint();
         Results.DoubleTapped += ( _, _ ) => Choose();
         WindowKeyDown += HandlePaletteKey;
         Opened += ( _, _ ) =>
@@ -140,8 +157,12 @@ public sealed class SearchPalette : DialogView
                 break;
             case { Key: Key.Down or Key.Up } when Query.IsKeyboardFocusWithin:
                 e.Handled = true;
-                Results.Focus();
-                Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
+                if ( Results.SelectedIndex is >= 0 and var selected )
+                {
+                    Results.ScrollIntoView( selected );
+                    Results.UpdateLayout();
+                    Results.ContainerFromIndex( selected )?.Focus( NavigationMethod.Directional );
+                }
                 break;
         }
     }
@@ -160,19 +181,23 @@ public sealed class SearchPalette : DialogView
             SearchCategory.All => [ .. _commands( query ).Take( SearchEverywhere.GroupPreviewLimit ) ],
             _ => []
         };
-        Show( commands, [] );
         _placeWork.Cancel();
+        _matches.Clear();
+        AppendMatches( commands );
         if ( _places is null || category == SearchCategory.Actions || string.IsNullOrWhiteSpace( query ) )
         {
             SearchTask = Task.CompletedTask;
             return;
         }
 
-        _hint.Text = NavigationText.SearchEverywhereSearching;
-        SearchTask = LoadPlacesAsync( commands, query, category, _placeWork.Begin() );
+        if ( _matches.Count == 0 )
+        {
+            _hint.Text = NavigationText.SearchEverywhereSearching;
+        }
+        SearchTask = LoadPlacesAsync( query, category, _placeWork.Begin() );
     }
 
-    private async Task LoadPlacesAsync( IReadOnlyList<CommandMatch> commands, string query, SearchCategory category, LatestOperation.Ticket operation )
+    private async Task LoadPlacesAsync( string query, SearchCategory category, LatestOperation.Ticket operation )
     {
         using var lifetime = operation;
         try
@@ -180,7 +205,7 @@ public sealed class SearchPalette : DialogView
             var places = await _places!( query, category, operation.Token );
             if ( operation.IsCurrent )
             {
-                Show( commands, places );
+                AppendMatches( places );
             }
         }
         catch ( OperationCanceledException )
@@ -188,12 +213,23 @@ public sealed class SearchPalette : DialogView
         }
     }
 
-    private void Show( IReadOnlyList<CommandMatch> commands, IReadOnlyList<PlaceMatch> places )
+    /// <summary>Late book matches must not replace the command the reader is about to run.</summary>
+    private void AppendMatches( IEnumerable<object> matches )
     {
-        object[] results = [ .. commands, .. places ];
-        Results.ItemsSource = results;
-        Results.SelectedIndex = Results.ItemCount > 0 ? 0 : - 1;
-        _hint.Text = ( Results.ItemCount, _places ) switch
+        _matches.AddRange( matches );
+        if ( Results.SelectedIndex < 0 && _matches.Count > 0 )
+        {
+            Results.SelectedIndex = 0;
+        }
+        ShowHint();
+    }
+
+    private void ShowHint()
+    {
+        var reason = ( Results.SelectedItem as CommandMatch )?.DisabledReason;
+        AutomationProperties.SetHelpText( Results, reason );
+        AutomationProperties.SetHelpText( Query, reason );
+        _hint.Text = reason ?? ( Results.ItemCount, _places ) switch
         {
             ( 0, null ) => NavigationText.NoMatchingCommands,
             ( 0, _ ) => NavigationText.SearchEverywhereNoResults,

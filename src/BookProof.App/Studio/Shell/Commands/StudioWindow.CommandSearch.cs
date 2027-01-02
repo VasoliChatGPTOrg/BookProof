@@ -21,10 +21,20 @@ public sealed partial class StudioWindow
             extra.AddRange( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );
         }
 
-        return [ .. _commandRouter.SearchPlaced( query, extra, Commands, UiText.Ribbon ).Select( match =>
+        return [ .. _commandRouter.SearchPlaced( query, extra, Commands, UiText.Ribbon, SearchAlias ).Select( match =>
             match.Id == UniformTypographyCommand ? match with
             {
                 Checked = ActiveUniformComparison is not null
             } : match ) ];
     }
+
+    private static string? SearchAlias( string id ) => id switch
+    {
+        "focus-find" => RibbonText.RibbonSearchPanel,
+        "source-find" => RibbonText.RibbonSearch,
+        "document-view-preferences" => ShellText.Settings,
+        "save-project-as" => UiText.SaveFileTitle,
+        "clear-formatting" => RibbonText.RibbonDirectFormatting,
+        _ => null
+    };
 }
