@@ -80,9 +80,15 @@ public static class DocumentViewport
             return false;
         view.Reading = reading;
         state.ReadingResources[ side ] = path;
-        return !sameResource || previous is null || previous.Location != reading.Location || Moved( previous.Fraction, reading.Fraction ) || Moved( previous.SpaceLeft, reading.SpaceLeft );
+        return !sameResource || previous is null || Moved( previous, reading );
+    }
 
-        static bool Moved( double from, double to ) => Math.Abs( from - to ) >= UnmovedFraction;
+    /// <summary>Whether a viewport that stood at one place stands at another one, apart from rounding.</summary>
+    public static bool Moved( ReadingPosition from, ReadingPosition to )
+    {
+        return from.Location != to.Location || Apart( from.Fraction, to.Fraction ) || Apart( from.SpaceLeft, to.SpaceLeft );
+
+        static bool Apart( double left, double right ) => Math.Abs( left - right ) >= UnmovedFraction;
     }
 
     /// <summary>Remember another chapter only in continuous reading, and only while that chapter still belongs to the book.</summary>

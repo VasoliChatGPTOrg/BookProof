@@ -202,6 +202,43 @@ public sealed partial class ReadingChecks
         }
     }
 
+    // #727, "Restore each position". Where Code and Design scroll apart, one of them alone opens where the reader was last, and leaving it wrote that place over its own one. It is the
+    // place of that view only after the reader has moved it.
+    [ AvaloniaFact( DisplayName = "Code and Design that scroll apart keep their own places over a visit to one of them alone" ) ]
+    public void IndependentViewsKeepTheirPlaces()
+    {
+        var studio = OpenLongBooks();
+        Execute( studio, "workspace-edit", "view-split", "split-scroll-link" );
+        ReadOn( studio, .4 );
+        var design = DesignPlace( studio, BookSide.Revision ).Block;
+        var code = CodeOffset();
+        foreach ( var view in new[] { "view-code", "view-design", "view-code" } )
+        {
+            Show( view );
+            Show( "view-split" );
+            Assert.Equal( design, DesignPlace( studio, BookSide.Revision ).Block );
+            Assert.InRange( Math.Abs( CodeOffset() - code ), 0, 2 );
+        }
+
+        Show( "view-code" );
+        ReadOn( studio, .1 );
+        var moved = CodeOffset();
+        Assert.True( Math.Abs( moved - code ) > 20 );
+        Show( "view-split" );
+        Assert.Equal( design, DesignPlace( studio, BookSide.Revision ).Block );
+        Assert.InRange( Math.Abs( CodeOffset() - moved ), 0, 2 );
+        CloseFollowingBook( studio );
+        return;
+
+        double CodeOffset() => studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].VerticalOffset;
+
+        void Show( string view )
+        {
+            Execute( studio, view );
+            Settle( studio );
+        }
+    }
+
     /// <summary>The first line that the page shows whole: the text of its paragraph and the offset in it.</summary>
     private static ( string Text, int Offset ) FirstLine( ReadingColumnsProbe probe )
     {

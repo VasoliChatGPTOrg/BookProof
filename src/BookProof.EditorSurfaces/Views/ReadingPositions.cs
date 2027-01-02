@@ -50,6 +50,9 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     }
 
     private readonly Dictionary<( BookSide Side, EditorView Renderer ), int> _pendingViewportReads = [];
+
+    /// <summary>Where a view stands that shows the place that was read last instead of its own, until the reader moves it (#727).</summary>
+    private readonly Dictionary<( BookSide Side, EditorView Renderer ), ReadingPosition?> _sharedPlaces = [];
     private readonly HashSet<BookSide> _bookRevealReads = [];
     private int _viewportReadSequence;
     private readonly HashSet<BookSide> _caretViewportReads = [];
@@ -236,6 +239,9 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     private void PublishReading( ReadingPosition reading, EditorView renderer )
     {
         var side = reading.Location.Side;
+        if ( _sharedPlaces.GetValueOrDefault( ( side, renderer ) ) is { } shared && !DocumentViewport.Moved( shared, reading ) )
+            return;
+        _sharedPlaces[ ( side, renderer ) ] = null;
         var active = Linked.ReadingInput( side ) == renderer;
         if ( !DocumentViewport.Store( State, reading, renderer, active ) )
             return;
@@ -473,6 +479,17 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         }
 
         Linked.RestoreDesignViewport( side, design );
+        RememberSharedPlaces( side, !independent && !State.IsSplitScrollLinked( side ) );
+    }
+
+    /// <summary>
+    /// Code or Design alone comes up where the reader was last, in either of them. Where the two scroll apart, that is no place of the view that shows it until the reader moves it, and the
+    /// split gets both places back (#727).
+    /// </summary>
+    private void RememberSharedPlaces( BookSide side, bool shared )
+    {
+        _sharedPlaces[ ( side, EditorView.Code ) ] = shared ? ReadCodeViewport( side ) : null;
+        _sharedPlaces[ ( side, EditorView.Design ) ] = shared ? ReadDesignViewport( side ) : null;
     }
 
     /// <param name="typing">Whether a paragraph that gets the focus back opens for typing.</param>
