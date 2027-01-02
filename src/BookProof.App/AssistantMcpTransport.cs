@@ -44,7 +44,12 @@ internal static class AssistantMcpTransport
         return NamedPipeServerStreamAcl.Create( name, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, options, 0, 0, security );
     }
 
-    public static Task<int> BridgeAsync() => BridgeAsync( Endpoint, Console.OpenStandardInput(), Console.OpenStandardOutput(), CancellationToken.None );
+    public static async Task<int> BridgeAsync()
+    {
+        await using var input = Console.OpenStandardInput();
+        await using var output = Console.OpenStandardOutput();
+        return await BridgeAsync( Endpoint, input, output, CancellationToken.None ).ConfigureAwait( false );
+    }
 
     internal static async Task<int> BridgeAsync( string name, Stream input, Stream output, CancellationToken cancellationToken )
     {
