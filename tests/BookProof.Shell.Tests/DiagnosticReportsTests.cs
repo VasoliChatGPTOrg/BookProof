@@ -45,8 +45,7 @@ public sealed class DiagnosticReportsTests
         {
             DiagnosticReports reports = new( () => "1", () => [ directory.FullName ] );
             var ( path, payload ) = RecordFirst( reports );
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
+            // #675. A short weak reference clears on collection, independently of unrelated finalizers.
             GC.Collect();
             Assert.False( payload.IsAlive );
             Assert.Equal( path, reports.Record( new InvalidOperationException( "repeat" ), "operation", false ) );

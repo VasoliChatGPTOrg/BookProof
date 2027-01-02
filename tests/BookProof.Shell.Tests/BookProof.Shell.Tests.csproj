@@ -4,6 +4,12 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <Import Project="../../build/test-host/Tests.props" />
+  <!-- #675. Report a stalled Shell test before the module job expires. Never retain a process dump. -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' And '$(BookProofModulePackageTest)' == 'true'">
+    <VSTestBlameHang>true</VSTestBlameHang>
+    <VSTestBlameHangTimeout>5m</VSTestBlameHangTimeout>
+    <VSTestBlameHangDumpType>none</VSTestBlameHangDumpType>
+  </PropertyGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="../../src/BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
