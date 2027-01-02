@@ -88,9 +88,10 @@ internal static class WorkIndicator
                 };
                 all.Click += ( _, _ ) =>
                 {
-                    foreach ( var activity in running )
+                    var stopped = running.Where( work.Cancel ).ToArray();
+                    if ( stopped.Length > 0 )
                     {
-                        Stop( activity );
+                        report( stopped.Select( activity => activity.CancellationMessage ).FirstOrDefault( message => message is not null ) ?? ShellText.RunningWorkCanceled );
                     }
                 };
                 menu.Items.Add( all );

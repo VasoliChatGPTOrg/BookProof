@@ -48,7 +48,6 @@ public sealed partial class StudioWindow
     {
         if ( !Work.Cancel( WorkKind.Validating ) )
             return;
-        UpdateValidationStatus();
         GlobalStatus.Text = UiText.ValidationCanceled;
     }
 

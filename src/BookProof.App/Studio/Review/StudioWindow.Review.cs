@@ -96,17 +96,23 @@ public sealed partial class StudioWindow
     {
         var side = State.ActiveSide;
         var path = State.ActivePath;
+        var focus = FocusManager.GetFocusedElement();
+        var pdf = PdfFocused;
         var owner = ControlsText.Format( ShellText.SettingsChoice, ControlsText.Revision, Session.Project.After?.Name );
         var label = ControlsText.Format( ControlsText.TwoPartDetail, owner, UiText.WorkValidating );
         var canceled = ControlsText.Format( ControlsText.TwoPartDetail, owner, UiText.ValidationCanceled );
         return ValidationChecks.ValidateAsync(
-            cancel => Work.Begin( WorkKind.Validating, label, cancel, canceled ),
+            cancel => Work.Begin( WorkKind.Validating, label, () =>
+            {
+                cancel();
+                UpdateValidationStatus();
+            }, canceled ),
             RenderValidationCommands,
             PresentAsync );
 
         Task PresentAsync()
         {
-            if ( State.ActiveSide == side && State.ActivePath == path )
+            if ( State.ActiveSide == side && State.ActivePath == path && PdfFocused == pdf && ReferenceEquals( focus, FocusManager.GetFocusedElement() ) )
                 return FocusToolAsync( WorkspaceDockingState.ValidationPane );
             // A check started elsewhere may report its result, but must not move the reader back.
             GlobalStatus.Text = ControlsText.Format( ControlsText.TwoPartDetail, owner,

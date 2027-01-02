@@ -16,6 +16,7 @@ public sealed partial class ShellChecks
         Select( BookSide.Original );
         Execute( studio, "view-code" );
         Select( BookSide.Revision );
+        Execute( studio, "validation" );
         gate.WhilePaused( gate.StartOutdatedValidation( studio ),
             () =>
         {
@@ -38,6 +39,9 @@ public sealed partial class ShellChecks
             Assert.False( studio.Work.IsRunning( WorkKind.Validating ) );
             Assert.True( studio.Work.IsRunning( WorkKind.Searching ) );
             Assert.False( otherCanceled );
+            var counter = Find<TextBlock>( studio, "StudioValidationCounter" );
+            Assert.Equal( FindingsText.ValidationStale, counter.Text );
+            Assert.Contains( "studio-validation-stale", counter.Classes );
             Assert.Contains( owner, studio.GlobalStatus.Text!, StringComparison.Ordinal );
             Assert.Contains( UiText.ValidationCanceled, studio.GlobalStatus.Text!, StringComparison.Ordinal );
         } );
