@@ -37,27 +37,33 @@ public sealed partial class ReviewWorkflow
     public ComparisonSelection CaptureSelection() => new( _listed, Selected, host.Analysis.ComparedOriginal );
 
     /// <summary>Selects the remembered change in the new comparison and returns whether it was lost.</summary>
-    public bool RestoreSelection( ComparisonSelection previous )
+    /// <param name="previous">The comparison and its selected change before the new one.</param>
+    /// <param name="selectFirst">Whether the first change is selected where none was.</param>
+    public bool RestoreSelection( ComparisonSelection previous, bool selectFirst = true )
     {
         _listed = host.Comparison;
         ( Selected, var lost ) = previous.Restore( host.Session.Project, _listed );
-        Refilter( !lost );
+        Refilter( selectFirst && !lost );
         return lost;
     }
 
     /// <summary>
     /// Lists the changes of a comparison that replaced the listed one while the reader works on, as it does at every typing pause (#739). The
-    /// selected change and a correction that was begun stay, and nothing is announced. Returns whether the selected change was lost.
+    /// selected change and a correction that was begun stay, and nothing is announced. The details say when the selected change is gone, because the
+    /// status line still holds the outcome of the last command.
     /// </summary>
-    public bool ShowComparison()
+    public void ShowComparison()
     {
         bool lost;
         using ( host.Rendering.Enter() )
         {
-            lost = RestoreSelection( CaptureSelection() );
+            lost = RestoreSelection( CaptureSelection(), false );
         }
         ShowSelection( false );
-        return lost;
+        if ( lost )
+        {
+            host.ShowDetails( ReviewText.TheSelectedChangeNoLongerHasAUniqueOriginal );
+        }
     }
 
     public void ForgetSelection()

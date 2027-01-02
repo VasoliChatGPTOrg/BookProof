@@ -34,10 +34,7 @@ public sealed partial class StudioWindow
             DesignView.ShowComparison();
         }
 
-        if ( ReviewActions.ShowComparison() )
-        {
-            GlobalStatus.Text = ComparisonSelection.Status( true, LiveComparison );
-        }
+        ReviewActions.ShowComparison();
         ChangeNavigation.MarkSelected();
         UpdateDocumentStatus();
         UpdateValidationStatus();

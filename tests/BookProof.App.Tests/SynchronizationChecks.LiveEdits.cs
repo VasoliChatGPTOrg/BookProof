@@ -107,11 +107,18 @@ public sealed partial class SynchronizationChecks
             Settle( studio );
             Assert.StartsWith( ControlsText.Format( ReviewText.VisibleChangeCount, changes, changes, "" ), ChangeCount( studio ), StringComparison.Ordinal );
         }
+        // The change that is selected disappears with the last undo. No other change takes its place, and the status line keeps the outcome of the command.
+        var changeList = Find<ListBox>( studio, "StudioChanges" );
+        changeList.SelectedItem = changeList.Items.OfType<TextChange>().Single( change => change.AfterText.Contains( "Scarcely", StringComparison.Ordinal ) );
+        Settle( studio );
         while ( buffer.Modified )
         {
             Execute( studio, "undo" );
         }
+        var outcome = studio.GlobalStatus.Text;
         Settle( studio );
+        Assert.Equal( outcome, studio.GlobalStatus.Text );
+        Assert.Null( changeList.SelectedItem );
         Assert.True( buffer.Draft == source && ReferenceEquals( committed, studio.Session.Project.After ) );
         Assert.StartsWith( ControlsText.Format( ReviewText.VisibleChangeCount, 1, 1, "" ), ChangeCount( studio ), StringComparison.Ordinal );
         Assert.Single( Flow( studio, BookSide.Original ).ComparisonGaps );

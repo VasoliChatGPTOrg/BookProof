@@ -83,7 +83,7 @@ public sealed partial class ReviewSuite
 
         var announced = window.Announced;
         window.Drafts = ( await window.Analysis.PreviewDraftsAsync( window.Session, TestContext.Current.CancellationToken ) )!.Comparison;
-        Assert.False( workflow.ShowComparison() );
+        workflow.ShowComparison();
         Assert.Equal( ( "revised", "begun", 2 ), ( workflow.Selected?.AfterText, workflow.Correction.After.Text, window.Changes.Results.ItemCount ) );
         Assert.DoesNotContain( ReviewText.ComparisonDraftsPendingSuffix, window.CountText, StringComparison.Ordinal );
         Assert.StartsWith( ControlsText.Format( ReviewText.DraftedChangeHeader, 1, ChangesPanel.KindLabel( workflow.Selected!.Category ) ), window.Details, StringComparison.Ordinal );
@@ -94,8 +94,12 @@ public sealed partial class ReviewSuite
         Assert.Equal( ( "drafted", "drafted" ), ( workflow.Selected?.AfterText, workflow.Correction.After.Text ) );
         window.Session.UpdateDraft( buffer, source );
         window.Drafts = null;
-        Assert.True( workflow.ShowComparison() );
+        workflow.ShowComparison();
         Assert.Equal( ( null, 1, "" ), ( workflow.Selected, window.Changes.Results.ItemCount, workflow.Correction.After.Text ) );
+        Assert.Equal( ReviewText.TheSelectedChangeNoLongerHasAUniqueOriginal, window.Details );
+        // The next pause does not choose a change in place of the reader.
+        workflow.ShowComparison();
+        Assert.Equal( ( null, null ), ( workflow.Selected, window.Details ) );
     }
 
     // #581. The review asks its host for the open book, the shared rendering state and the places outside its own views.
