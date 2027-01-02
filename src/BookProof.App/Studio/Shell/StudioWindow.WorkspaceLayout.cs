@@ -111,6 +111,10 @@ public sealed partial class StudioWindow
     /// </summary>
     private void OpenWorkspacePanes()
     {
+        if ( State.Mode == WorkMode.Edit )
+        {
+            State.EditingArrangement = ActiveWorkspace.Arrangement;
+        }
         foreach ( var pane in ToolsDocking.Offer( ActiveWorkspace.Panes ).Where( DockedBelowText ) )
         {
             ShowTools( DockRegion.Bottom );

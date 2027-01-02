@@ -22,18 +22,24 @@ public sealed class LayoutLibrary( NamedLayoutStore store, Func<EditingSession?>
     {
         if ( current() is not { } session )
             return null;
+        var target = Target( session.Workspace );
         var revision = store.Revision;
         var reserved = Reserved();
         var layouts = store.Read( reserved );
-        if ( await prompt( new( layouts, reserved ) ) is not { Length: > 0 } name || !ReferenceEquals( current(), session ) )
+        if ( await prompt( new( layouts, reserved ) ) is not { Length: > 0 } name ||
+            !ReferenceEquals( current(), session ) || Target( session.Workspace ) != target )
             return null;
         if ( store.Revision != revision )
             return ShellText.LayoutCouldNotBeStored;
         if ( NamedLayouts.Check( layouts, reserved, name ) is not ( LayoutNameProblem.None or LayoutNameProblem.Taken ) )
             return ShellText.LayoutNameReserved;
-        var saved = NamedLayouts.Save( layouts, name, WorkspaceLayouts.Current( session.Workspace ), capture() );
+        var saved = NamedLayouts.Save( layouts, name, target.Layout, capture() );
         return store.Write( saved ) ? ControlsText.Format( ShellText.LayoutSavedAs, name.Trim() ) : ShellText.LayoutCouldNotBeStored;
     }
+
+    // Several workspaces share the Edit layout while storing different panels and arrangements.
+    private static ( WorkspaceKind Workspace, WorkspaceLayoutKind Layout, EditingArrangement Arrangement ) Target( WorkspaceState state ) =>
+        ( state.ActiveWorkspace, WorkspaceLayouts.Current( state ), state.EditingArrangement );
 
     public async Task<string?> ManageAsync( Func<LayoutNameRequest, Task<ImmutableArray<NamedWorkspaceLayout>?>> edit )
     {

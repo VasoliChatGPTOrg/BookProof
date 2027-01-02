@@ -119,7 +119,7 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
             TwoWayWeights = [ .. State.SourcePaneWeights( 2 ) ],
             ThreeWayWeights = [ .. State.SourcePaneWeights( 3 ) ],
             PrintPreviewWeights = [ .. State.PrintPreviewWeights() ],
-            Tools = CaptureToolLayout()
+            Tools = _layoutBeforeMaximize ?? CaptureToolLayout()
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
@@ -186,6 +186,7 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
         var session = Session;
         using ( restoring.Enter() )
         {
+            _layoutBeforeMaximize = null;
             ApplyLayoutPanels( kind, preset );
             ApplyLayoutSources( preset );
             await host.RefreshLayoutAsync();

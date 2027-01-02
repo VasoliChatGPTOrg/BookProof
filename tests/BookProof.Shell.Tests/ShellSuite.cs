@@ -714,11 +714,8 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
     [ AvaloniaFact( DisplayName = "Only the initiating view can store its surface after choosing a comparison source" ) ]
     public async Task InitiatingSurface()
     {
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, await BookAsync() );
+        var session = await EditingWorkspaceAsync();
         var state = session.Workspace;
-        state.Mode = WorkMode.Edit;
-        state.Workspace = WorkspaceKind.Edit;
         WorkspaceSurfaceState comparison = new()
         {
             RibbonTab = StudioRibbonTab.Compare,

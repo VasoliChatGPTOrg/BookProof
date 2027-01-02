@@ -46,7 +46,7 @@ public sealed class LayoutController( Func<EditingSession?> current,
         if ( LayoutCommands.Refusal( session.Project, command, text ) is { } reason )
             return reason;
         var state = session.Workspace;
-        if ( command == WorkspaceLayoutChoice.Edit )
+        if ( named is null && command == WorkspaceLayoutChoice.Edit )
         {
             state.EditingArrangement = WorkspaceLayoutChoice.ArrangementFor( command );
         }
