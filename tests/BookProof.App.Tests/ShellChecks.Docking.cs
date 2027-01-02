@@ -6,6 +6,38 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
+    // #744. Each StudioWindow owns one project. A decision for one book must not touch drafts in another.
+    [ AvaloniaFact( DisplayName = "Closing two dirty projects saves one and leaves the other's valid and invalid drafts until discard" ) ]
+    public void CloseIndependentBooks()
+    {
+        var saving = OpenRevision( Sample( "revision.epub" ) );
+        var destination = Path.Combine( TempDirectory, "closing-first.bookproof" );
+        Pump( saving.SaveProjectToAsync( destination ) );
+        RewriteDraft( saving, "book.xhtml", "OCR error", "Saved on close" );
+        saving.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Save );
+
+        var keeping = OpenRevision( NavigationBook() );
+        var valid = RewriteDraft( keeping, "book.xhtml", "OCR error", "Keep this chapter" );
+        var invalid = WriteDraft( keeping, "second.xhtml", "<html" );
+        keeping.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
+        keeping.Close();
+        saving.Close();
+        WaitForUi( () => !saving.IsVisible );
+
+        var reading = ReviewProject.LoadAsync( destination );
+        Pump( reading );
+        var saved = reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" );
+        Assert.Contains( "Saved on close", saved, StringComparison.Ordinal );
+        Assert.True( keeping.IsVisible );
+        Assert.True( valid.Modified );
+        Assert.Contains( "Keep this chapter", valid.Draft, StringComparison.Ordinal );
+        Assert.Equal( "<html", invalid.Draft );
+        Assert.NotNull( invalid.Error );
+        keeping.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
+        keeping.Close();
+        WaitForUi( () => !keeping.IsVisible );
+    }
+
     /// <summary>The navigation book after one style edit gave it a stylesheet, with that stylesheet's path.</summary>
     private ( Book Book, string StylesheetPath ) NavigationBookWithStylesheet()
     {

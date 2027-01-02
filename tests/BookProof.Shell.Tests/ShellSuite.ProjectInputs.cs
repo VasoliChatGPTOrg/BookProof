@@ -10,6 +10,47 @@ namespace Vipl.BookProof.Shell.Tests;
 
 public sealed partial class ShellSuite
 {
+    // #744. Discard may authorize a native retry, but the platform can still veto that close.
+    [ AvaloniaFact( DisplayName = "Discard leaves drafts intact when a close is vetoed and cannot authorize newer edits" ) ]
+    public async Task DiscardForOneNativeClose()
+    {
+        var ( host, reader, draft, pending ) = await ReaderWithDraftAsync();
+        host.Answer.SetResult( ConfirmationChoice.Discard );
+        var canceled = 0;
+        await reader.RequestCloseAsync( Cancel, false );
+        Assert.True( Assert.Single( host.Closures )() );
+        await reader.RequestCloseAsync( Cancel, false );
+        Assert.Equal( 1, canceled );
+        Assert.Equal( pending, draft.Draft );
+        Assert.True( host.Session.Dirty );
+
+        await reader.RequestCloseAsync( Cancel, false );
+        Assert.Equal( 2, host.Prompts );
+        host.Session.UpdateDraft( draft, "<html" );
+        Assert.True( host.Closures[ 1 ]() );
+        await reader.RequestCloseAsync( Cancel, false );
+        Assert.Equal( 3, host.Prompts );
+        Assert.Equal( 3, canceled );
+        Assert.Equal( "<html", draft.Draft );
+        return;
+        void Cancel() => canceled ++;
+    }
+
+    // #744. An unsuccessful save must not post a fresh close against an unsaved session.
+    [ AvaloniaFact( DisplayName = "A failed write while closing retains the pending book and schedules no close" ) ]
+    public async Task SaveFailureDuringClose()
+    {
+        var ( host, reader, draft, pending ) = await ReaderWithDraftAsync();
+        host.Answer.SetResult( ConfirmationChoice.Save );
+        host.WriteFailure = new IOException( "No space left" );
+        var canceled = false;
+        await Assert.ThrowsAsync<IOException>( () => reader.RequestCloseAsync( () => canceled = true, false ) );
+        Assert.True( canceled );
+        Assert.Empty( host.Closures );
+        Assert.Equal( pending, draft.Draft );
+        Assert.True( host.Session.Dirty );
+    }
+
     // #648 and #651. The second native close is posted, so it can arrive after a new session is installed.
     [ AvaloniaFact( DisplayName = "Repeated close requests share a prompt and its answer cannot close the next project" ) ]
     public async Task ClosePrompt()
@@ -225,6 +266,7 @@ public sealed partial class ShellSuite
 
         internal List<Func<bool>> Closures { get; } = [];
         internal int Prompts { get; private set; }
+        internal IOException? WriteFailure { get; set; }
 
         public void ScheduleClose( Func<bool> stillCurrent ) => Closures.Add( stillCurrent );
 
@@ -238,6 +280,8 @@ public sealed partial class ShellSuite
 
         public Task SaveAsync()
         {
+            if ( WriteFailure is { } failure )
+                return Task.FromException( failure );
             _stored = Session.Project;
             Session.MarkSaved();
             return Task.CompletedTask;

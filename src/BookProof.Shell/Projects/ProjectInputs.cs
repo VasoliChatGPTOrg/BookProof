@@ -49,12 +49,15 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
     private EditingSession Session => host.Session;
 
     private EditingSession? _closeAfterWrite;
+    private ( EditingSession Session, long Version )? _discardOnClose;
     private readonly SuppressionScope _confirmingClose = new();
 
     /// <summary>Cancel the native close before waiting. A second request joins the same prompt or file write.</summary>
     public async Task RequestCloseAsync( Action cancel, bool alreadyApproved )
     {
         var session = Session;
+        var discard = _discardOnClose;
+        _discardOnClose = null;
         if ( writes.InProgress )
         {
             cancel();
@@ -62,15 +65,17 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
             host.Status( ShellText.FinishingTheFileWriteBeforeClosing );
             return;
         }
-        if ( alreadyApproved || session is { Dirty: false, HasDrafts: false } )
+        if ( alreadyApproved || session is { Dirty: false, HasDrafts: false } || discard == ( session, session.ChangeVersion ) )
             return;
         cancel();
         if ( _confirmingClose.Suppressed )
             return;
         using var confirmation = _confirmingClose.Enter();
-        if ( await ConfirmReplacementAsync() )
+        var version = session.ChangeVersion;
+        var choice = await ReplacementChoiceAsync( null, closing: true );
+        if ( choice != ConfirmationChoice.Cancel )
         {
-            ScheduleClose( session );
+            ScheduleClose( session, choice == ConfirmationChoice.Discard ? version : null );
         }
     }
 
@@ -85,12 +90,22 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         }
     }
 
-    private void ScheduleClose( EditingSession session )
+    private void ScheduleClose( EditingSession session, long? discardedVersion = null )
     {
         // The platform posts another normal close. New edits must be checked again when that event arrives.
         if ( Current() )
         {
-            host.ScheduleClose( Current );
+            host.ScheduleClose( () =>
+            {
+                if ( !Current() )
+                    return false;
+                // #744. A platform veto must leave every draft intact. Authorize just the next close, never erase a live session.
+                if ( discardedVersion is { } version )
+                {
+                    _discardOnClose = ( session, version );
+                }
+                return true;
+            } );
         }
         return;
 
@@ -109,7 +124,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
     public async Task<bool> ConfirmReplacementAsync( LatestOperation.Ticket? request = null ) =>
         await ReplacementChoiceAsync( request ) != ConfirmationChoice.Cancel;
 
-    private async Task<ConfirmationChoice> ReplacementChoiceAsync( LatestOperation.Ticket? request )
+    private async Task<ConfirmationChoice> ReplacementChoiceAsync( LatestOperation.Ticket? request, bool closing = false )
     {
         if ( host.Closed || writes.InProgress || request is { IsCurrent: false } )
             return ConfirmationChoice.Cancel;
@@ -134,6 +149,8 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         }
         if ( result != ConfirmationChoice.Discard )
             return ConfirmationChoice.Cancel;
+        if ( closing )
+            return ConfirmationChoice.Discard;
         foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
         {
             buffer.Discard();
