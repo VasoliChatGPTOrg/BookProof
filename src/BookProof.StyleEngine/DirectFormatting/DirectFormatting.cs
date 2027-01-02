@@ -95,6 +95,34 @@ public static class DirectFormatting
         IReadOnlyDictionary<string, string> properties, ValidationProfile profile, CancellationToken ct )
     {
         var ( existing, layer, style, legacy ) = Prepare( book, properties, profile, ct );
+        var classed = RewriteParagraphs( book, path, indices, classes => layer.RewriteClasses( classes, style, legacy ), ct );
+        var linked = SourceStylesheetLink.EnsureLast( path, new( classed, 0, 0 ), layer.Path, ct );
+        await book.ReplaceDocumentSourceAsync( path, linked.Text, ct ).ConfigureAwait( false );
+        layer.Save( book );
+        DirectFormattingCascade.Paragraphs( book, path, layer, style, indices, ct );
+        await StyleOptimizer.NormalizeLocalAsync( book, path, linked, layer, profile, ct, indices.ToImmutableHashSet() ).ConfigureAwait( false );
+        EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
+    }
+
+    internal static async Task ClearParagraphsAsync( Book book, string path, ImmutableArray<int> indices,
+        IReadOnlySet<string> properties, ValidationProfile profile, CancellationToken ct )
+    {
+        if ( DirectStylesheet.Existing( book, ct ) is not { } layer )
+            return;
+        var existing = EditConformance.Findings( book, profile, ct );
+        var cleared = RewriteParagraphs( book, path, indices,
+            classes => layer.PropertiesFor( classes ).Keys.Any( properties.Contains ) ? layer.WithoutProperties( classes, properties ) : classes, ct );
+        if ( cleared == book.GetDocumentSource( path ) )
+            return;
+        await book.ReplaceDocumentSourceAsync( path, cleared, ct ).ConfigureAwait( false );
+        layer.RemoveUnused( book, ct );
+        layer.Save( book );
+        EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
+    }
+
+    private static string RewriteParagraphs( Book book, string path, ImmutableArray<int> indices,
+        Func<IReadOnlyList<string>, IReadOnlyList<string>> rewrite, CancellationToken ct )
+    {
         var source = book.GetDocumentSource( path );
         using var model = new DesignDocument( source, book, path );
         var elements = SourceXml.Read( source, ct ).ToDictionary( element => element.Start );
@@ -107,19 +135,16 @@ public static class DirectFormatting
             {
                 throw new InvalidDataException( DocumentModelErrors.TheSelectedParagraphNoLongerExists );
             }
-            var classes = layer.RewriteClasses( block.ClassList.ToArray(), style, legacy );
+            var original = block.ClassList.ToArray();
+            var classes = rewrite( original );
+            if ( classes.SequenceEqual( original ) )
+                continue;
             if ( SourceClassEditing.Replace( source, written, classes, SourceModelErrors.InlineFormattingChange ) is { } change )
             {
                 changes.Add( change );
             }
         }
-        var classed = SourceCleanupPreview.Apply( source, changes, ct );
-        var linked = SourceStylesheetLink.EnsureLast( path, new( classed.After, 0, 0 ), layer.Path, ct );
-        await book.ReplaceDocumentSourceAsync( path, linked.Text, ct ).ConfigureAwait( false );
-        layer.Save( book );
-        DirectFormattingCascade.Paragraphs( book, path, layer, style, indices, ct );
-        await StyleOptimizer.NormalizeLocalAsync( book, path, linked, layer, profile, ct, indices.ToImmutableHashSet() ).ConfigureAwait( false );
-        EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
+        return SourceCleanupPreview.Apply( source, changes, ct ).After;
     }
 
     private static PreparedFormatting Prepare( Book book, IReadOnlyDictionary<string, string> properties, ValidationProfile profile, CancellationToken ct )

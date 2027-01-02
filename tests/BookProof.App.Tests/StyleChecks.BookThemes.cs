@@ -155,9 +155,14 @@ public sealed partial class StyleChecks
         Execute( studio, "book-themes" );
         Assert.True( saved is not null && BookThemes.Catalog( studio.Session.Project.After! ).Any( theme => theme.Id == saved.Id ),
             "Save current styles did not register a reusable theme" );
-        studio.DialogAnswers.BookThemes = request => Task.FromResult<BookThemeChange?>( new( BookThemeOperation.Apply,
-            request.Themes.Single( theme => theme.Id == "modern" ) ) );
-        Execute( studio, "book-themes" );
+        // #752. Use the actual theme picker twice. Only explicit approval may write the previewed CSS.
+        studio.DialogAnswers.BookThemes = null;
+        var before = Snapshot( studio.Session.Project.After! );
+        var version = studio.Session.ChangeVersion;
+        PreviewModern( ControlsText.Cancel );
+        Assert.Equal( version, studio.Session.ChangeVersion );
+        Assert.True( Preserved( studio.Session.Project.After!, before ) );
+        PreviewModern( FormattingText.ApplyBookTheme );
         Assert.True( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == BookStyles.BodyId ).Properties[ CssProperties.FontFamily ] == "Arial, sans-serif"
             && studio.GlobalStatus.Text == FormattingText.BookThemeApplied,
             "The approved book theme did not update the named CSS" );
@@ -171,6 +176,21 @@ public sealed partial class StyleChecks
         Execute( studio, "book-themes", "undo" );
         Assert.True( BookThemes.Catalog( studio.Session.Project.After! ).Any( theme => theme.Id == saved!.Id ),
             "Theme library deletion did not participate in Undo" );
+        return;
+
+        void PreviewModern( string action )
+        {
+            var ( dialog, operation ) = OpenViewDialog<BookThemesDialog>( studio, "book-themes" );
+            var choice = Find<ComboBox>( dialog, "BookThemeChoice" );
+            var preview = Find<TextBox>( dialog, "BookThemePreview" );
+            var initial = preview.Text;
+            choice.SelectedItem = choice.Items.OfType<BookTheme>().Single( theme => theme.Id == "modern" );
+            Assert.NotEqual( initial, preview.Text );
+            Assert.Contains( "Arial, sans-serif", preview.Text, StringComparison.Ordinal );
+            Assert.Equal( version, studio.Session.ChangeVersion );
+            Assert.True( Preserved( studio.Session.Project.After!, before ) );
+            InvokeTextDialogButton( dialog, action, operation );
+        }
     }
 
     // Issue #217 (df476783, dedicated book style and theme management): the theme dialog names its controls, takes

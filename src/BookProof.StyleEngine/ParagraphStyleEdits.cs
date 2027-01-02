@@ -34,6 +34,15 @@ public static class ParagraphStyleEdits
                 StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
         }
 
+        /// <summary>Removes only the selected BookProof overrides, leaving author and named style rules in place.</summary>
+        public Task ClearParagraphPropertiesAsync( ParagraphSelection selection, ImmutableArray<int> indices, ImmutableHashSet<string> properties, CancellationToken ct = default )
+        {
+            session.CheckParagraphSelection( selection );
+            var profile = session.Project.Profile;
+            return session.EditRevisionAsync( ( book, token ) => DirectFormatting.ClearParagraphsAsync( book, selection.Path, indices, properties, profile, token ),
+                StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+        }
+
         /// <summary>Gives the selected paragraphs another paragraph tag as one undoable transaction.</summary>
         public Task RetagParagraphsAsync( ParagraphSelection selection, ImmutableArray<int> indices, string tag, CancellationToken ct = default )
         {

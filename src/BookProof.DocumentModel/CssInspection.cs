@@ -24,9 +24,22 @@ public static class CssInspection
     /// <summary>A candidate declaration with the cascade keys that decide between candidates.</summary>
     private sealed record Candidate( CssDeclaration Declaration, bool Inline, Priority Specificity, int Order );
 
-    public static ImmutableArray<CssPropertyInspection> Inspect( DesignDocument model, IElement element, string documentPath )
+    public static ImmutableArray<CssPropertyInspection> Inspect( DesignDocument model, IElement element, string documentPath ) =>
+        Inspect( model, element, documentPath, Rules( model, documentPath ) );
+
+    /// <summary>Read the embedded and attached stylesheets once for a selection of paragraphs.</summary>
+    public static IEnumerable<ImmutableArray<CssPropertyInspection>> InspectSelection( DesignDocument model, IEnumerable<IElement> elements, string documentPath )
     {
         var rules = Rules( model, documentPath );
+        foreach ( var element in elements )
+        {
+            yield return Inspect( model, element, documentPath, rules );
+        }
+    }
+
+    private static ImmutableArray<CssPropertyInspection> Inspect( DesignDocument model, IElement element, string documentPath,
+        IReadOnlyList<( ICssStyleRule Rule, string Origin, int Offset, int Line )> rules )
+    {
         var own = Winners( Candidates( rules, element, documentPath, model ) );
         var computed = CssEnvironment.ComputedStyle( element );
         var properties = new SortedDictionary<string, CssPropertyInspection>( StringComparer.Ordinal );

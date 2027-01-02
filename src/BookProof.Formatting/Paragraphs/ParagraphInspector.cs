@@ -181,7 +181,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         foreach ( var value in host.Fields.Formatting.Values )
         {
             value.Text = NoValue;
-            ShowValueSource( value, null, false );
+            ShowValueSources( value, [], false );
         }
         host.Fields.Tag.Text = NoValue;
         host.ClearSelection();
@@ -265,47 +265,69 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
 
     private int UpdateParagraphFormatting( DesignDocument model, ParagraphSelection selection, IElement inspected )
     {
-        var formatting = ParagraphFormatting.Read( model, State.ViewInUse( selection.Side, selection.Path ).Selection, selection.Index );
-        // One paragraph has one cascade to explain; several only say where their values differ.
+        var indices = model.SelectedBlockIndices( State.ViewInUse( selection.Side, selection.Path ).Selection, selection.Index );
+        var formatting = ParagraphFormatting.ReadBlocks( model, indices );
         var cascade = formatting.Count == 1 ? CssInspection.Inspect( model, inspected, selection.Path ) : [];
         var characters = formatting.Count == 1 ? WithAuthoredFontSize( inspected, cascade ) : null;
         host.ShowCharacters( characters, Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );
+        var sources = host.Fields.Formatting.Keys.ToDictionary( property => property, _ => new HashSet<ValueSource>(), StringComparer.Ordinal );
+        if ( formatting.Count > 1 )
+        {
+            foreach ( var row in CssInspection.InspectSelection( model, indices.Select( index => model.Blocks[ index ] ), selection.Path ) )
+            {
+                Collect( row );
+            }
+        }
+        else if ( formatting.Count == 1 )
+        {
+            Collect( cascade );
+        }
         foreach ( var ( property, control ) in host.Fields.Formatting )
         {
-            if ( formatting.Count == 0 )
-            {
-                control.Text = NoValue;
-                ShowValueSource( control, null, false );
-                continue;
-            }
             var value = formatting.Values[ property ];
-            control.Text = value.Mixed ? FormattingText.MixedFormattingValues : value.Value ?? ControlsText.Inherited;
-            ShowValueSource( control, cascade.FirstOrDefault( entry => entry.Property == property ), value.Mixed );
+            control.Text = formatting.Count == 0 ? NoValue : value.Mixed ? FormattingText.MixedFormattingValues : value.Value ?? ControlsText.Inherited;
+            ShowValueSources( control, sources[ property ], value.Mixed );
         }
         return formatting.Count;
+
+        void Collect( ImmutableArray<CssPropertyInspection> row )
+        {
+            foreach ( var ( property, origins ) in sources )
+            {
+                origins.Add( SourceOf( row.FirstOrDefault( entry => entry.Property == property ) ) );
+            }
+        }
+
         string? Shown( string property ) => characters is not null ? characters.GetValueOrDefault( property ) : formatting.Count > 1 && formatting.Values[ property ] is { Mixed: false } value ? value.Value : null;
+    }
+
+    private readonly record struct ValueSource( bool Inherited, bool Local, string Help );
+
+    private ValueSource SourceOf( CssPropertyInspection? property )
+    {
+        var applied = property?.Declarations.FirstOrDefault( declaration => declaration.Applied );
+        var inherited = property?.InheritedFrom is not null;
+        var local = !inherited && applied?.Selector == MarkupAttributes.Style;
+        var help = property switch
+        {
+            { InheritedFrom: { } ancestor } => ControlsText.Format( FormattingText.PropertySourceInherited, ancestor, property.Specified ),
+            _ when local => ControlsText.Format( FormattingText.PropertySourceLocal, applied!.Value ),
+            _ when applied is not null => ControlsText.Format( FormattingText.PropertySourceRule, applied.Selector, applied.Origin, applied.Line, applied.Value ),
+            _ => host.FormattingHelp
+        };
+        return new( inherited, local, help );
     }
 
     /// <summary>
     /// Marks where a shown value comes from and says so in its tip: an ancestor it is inherited from, the rule that
     /// declares it, or the element's own style attribute, which is a local override of its styles.
     /// </summary>
-    private void ShowValueSource( TextBlock control, CssPropertyInspection? property, bool mixed )
+    private void ShowValueSources( TextBlock control, HashSet<ValueSource> sources, bool mixed )
     {
-        var applied = property?.Declarations.FirstOrDefault( declaration => declaration.Applied );
-        var inherited = property?.InheritedFrom is not null;
-        var local = !inherited && applied?.Selector == MarkupAttributes.Style;
-        control.Classes.Set( StudioClasses.PropertyInherited, inherited );
-        control.Classes.Set( StudioClasses.PropertyLocal, local );
-        control.Classes.Set( StudioClasses.PropertyMixed, mixed );
-        ToolTip.SetTip( control,
-            property switch
-            {
-                { InheritedFrom: { } ancestor } => ControlsText.Format( FormattingText.PropertySourceInherited, ancestor, property.Specified ),
-                _ when local => ControlsText.Format( FormattingText.PropertySourceLocal, applied!.Value ),
-                _ when applied is not null => ControlsText.Format( FormattingText.PropertySourceRule, applied.Selector, applied.Origin, applied.Line, applied.Value ),
-                _ => host.FormattingHelp
-            } );
+        control.Classes.Set( StudioClasses.PropertyInherited, sources.Count > 0 && sources.All( source => source.Inherited ) );
+        control.Classes.Set( StudioClasses.PropertyLocal, sources.Count > 0 && sources.All( source => source.Local ) );
+        control.Classes.Set( StudioClasses.PropertyMixed, mixed || sources.Count > 1 );
+        Explain( control, sources.Count == 0 ? host.FormattingHelp : string.Join( "\n", sources.Select( source => source.Help ) ) );
     }
 
     /// <summary>

@@ -12,9 +12,11 @@ public sealed record ParagraphFormatting( int Count, ImmutableDictionary<string,
         CssProperties.MarginTop, CssProperties.MarginBottom
     ];
 
-    public static ParagraphFormatting Read( DesignDocument model, DocumentSelection? selection, int fallback = - 1 )
+    public static ParagraphFormatting Read( DesignDocument model, DocumentSelection? selection, int fallback = - 1 ) =>
+        ReadBlocks( model, model.SelectedBlockIndices( selection, fallback ) );
+
+    internal static ParagraphFormatting ReadBlocks( DesignDocument model, ImmutableArray<int> indices )
     {
-        var indices = model.SelectedBlockIndices( selection, fallback );
         var formatting = indices.Select( index => DesignDocument.Formatting( model.Blocks[ index ] ) ).ToArray();
         var values = Properties.ToImmutableDictionary( property => property,
             property =>

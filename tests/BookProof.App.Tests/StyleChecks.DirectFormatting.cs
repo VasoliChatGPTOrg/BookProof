@@ -6,7 +6,9 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class StyleChecks
 {
-    private StudioWindow DirectWorkspace()
+    private StudioWindow DirectWorkspace() => OpenRevision( DirectStyleSession().Project.After! );
+
+    private static EditingSession DirectStyleSession()
     {
         var book = Sample( "revision.epub" );
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Direct formatting</title></head><body><p id='a' class='bp-body'>Alpha <strong id='importance'>word</strong> <em id='emphasis' lang='sr'>other</em> <a id='link' href='#a'>plain</a>.</p><p id='b' class='bp-body'>Other paragraph.</p></body></html>";
@@ -16,7 +18,54 @@ public sealed partial class StyleChecks
             After = book
         } );
         Pump( setup.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ) ) ) );
-        return OpenRevision( setup.Project.After! );
+        return setup;
+    }
+
+    // #752. Both paragraphs share a generated rule and a named style. Returning one field to the named style must isolate the change.
+    [ AvaloniaFact( DisplayName = "Inheriting alignment keeps local spacing, the other paragraph, the named style and the other book" ) ]
+    public void ClearSelectedParagraphOverride()
+    {
+        var setup = DirectStyleSession();
+        var before = setup.Project.After!;
+        var named = before.StylesheetPaths.Single();
+        var shared = before.Resources[ named ];
+        var chapter = setup.Open( BookSide.Revision, "book.xhtml" );
+        Pump( setup.ApplyParagraphPropertiesAsync( new( chapter.Side, chapter.Path, 0, chapter.Revision ),
+            [ 0, 1 ],
+            new Dictionary<string, string>
+            {
+                [ CssProperties.TextAlign ] = "right",
+                [ CssProperties.MarginTop ] = "12px"
+            } ) );
+        var source = setup.Project.After!.GetDocumentSource( chapter.Path );
+        var original = DirectStyleSession().Project.After!;
+        var preserved = Snapshot( original );
+        var studio = OpenBooks( original, setup.Project.After!, "edit" );
+        SelectBookParagraph( studio, 0 );
+        studio.DialogAnswers.ParagraphFormatting = request =>
+        {
+            Assert.Contains( request.Fields, field => field.Property == CssProperties.TextAlign && field.Local );
+            Assert.Contains( request.Fields, field => field.Property == CssProperties.MarginTop && field.Local );
+            return Task.FromResult<ImmutableDictionary<string, string>?>( ParagraphFormatRequest.InheritValues( [ CssProperties.TextAlign ] ) );
+        };
+        Execute( studio, "paragraph-properties" );
+
+        var revision = studio.Session.Project.After!;
+        var layer = DirectFormattingLayer.Read( revision, TestContext.Current.CancellationToken );
+        var xml = XDocument.Parse( revision.GetDocumentSource( chapter.Path ) );
+        var first = Classes( "a" );
+        Assert.Contains( "bp-body", first );
+        var local = layer.PropertiesFor( first );
+        Assert.False( local.ContainsKey( CssProperties.TextAlign ) );
+        Assert.Equal( "12px", local[ CssProperties.MarginTop ] );
+        Assert.Equal( "right", layer.PropertiesFor( Classes( "b" ) )[ CssProperties.TextAlign ] );
+        Assert.Equal( "justify", ParagraphValue( studio, "Alignment" ) );
+        Assert.True( shared.SequenceEqual( revision.Resources[ named ] ) );
+        Assert.True( Preserved( studio.Session.Project.Before!, preserved ) );
+        UndoSingleStyleChange( studio, chapter.Path, source );
+        studio.CloseTestSession();
+
+        string[] Classes( string id ) => GuiListElement( xml, id ).Attribute( MarkupAttributes.Class )!.Value.Split( ' ', StringSplitOptions.RemoveEmptyEntries );
     }
 
     [ AvaloniaFact( DisplayName = "Paragraph formatting changes only approved fields on the selected paragraph and keeps named CSS unchanged" ) ]

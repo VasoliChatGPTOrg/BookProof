@@ -137,15 +137,26 @@ public sealed class ParagraphPropertyWorkflows( IParagraphPropertyHost host, IPa
         if ( host.Refused( PropertiesCommand ) )
             return;
         var target = host.CaptureParagraphs();
-        var formatting = ParagraphFormatting.Read( target.Model, target.Range, target.Selection.Index );
+        var model = target.Model;
+        var indices = model.SelectedBlockIndices( target.Range, target.Selection.Index );
+        var formatting = ParagraphFormatting.ReadBlocks( model, indices );
+        var classes = indices.Select( index => model.Blocks[ index ].ClassList.ToArray() ).ToArray();
+        var layer = classes.Any( tokens => tokens.Any( DirectFormatting.OwnsClass ) )
+            ? DirectFormattingLayer.Read( host.Session.Project.After!, work.Token ) : null;
+        HashSet<string> local = layer is null ? [] : classes.SelectMany( tokens => layer.PropertiesFor( tokens ).Keys ).ToHashSet( StringComparer.Ordinal );
         var fields = host.ParagraphProperties
-            .Select( field => new ParagraphFormatField( field.Property, field.Label, formatting.Values[ field.Property ].Value, formatting.Values[ field.Property ].Mixed ) )
+            .Select( field => new ParagraphFormatField( field.Property, field.Label, formatting.Values[ field.Property ].Value,
+                formatting.Values[ field.Property ].Mixed, local.Contains( field.Property ) ) )
             .ToImmutableArray();
         var requested = await dialogs.PropertiesAsync( new( formatting.Count, fields ) );
         if ( requested is null || !work.IsCurrent || !StillAsked( target ) )
             return;
+        var inherit = requested.Count > 0 && requested.All( pair => pair.Value == string.Empty && local.Contains( pair.Key ) );
         await ChangeSelectedParagraphsAsync( PropertiesCommand,
-            ( selected, indices ) => host.Session.ApplyParagraphPropertiesAsync( selected, indices, requested, work.Token ), FormattingText.DirectParagraphFormattingApplied );
+            ( selected, blocks ) => inherit
+                ? host.Session.ClearParagraphPropertiesAsync( selected, blocks, requested.Keys.ToImmutableHashSet( StringComparer.Ordinal ), work.Token )
+                : host.Session.ApplyParagraphPropertiesAsync( selected, blocks, requested, work.Token ),
+            FormattingText.DirectParagraphFormattingApplied );
     } );
 
     public Task UpdateStyleAsync( string styleId ) => host.RunAsync( async work =>

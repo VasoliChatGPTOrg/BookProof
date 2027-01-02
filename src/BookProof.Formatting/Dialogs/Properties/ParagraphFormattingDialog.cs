@@ -2,9 +2,14 @@ using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.Formatting;
 
-public sealed record ParagraphFormatField( string Property, string Label, string? Value, bool Mixed );
+public sealed record ParagraphFormatField( string Property, string Label, string? Value, bool Mixed, bool Local = false );
 
-public sealed record ParagraphFormatRequest( int Paragraphs, ImmutableArray<ParagraphFormatField> Fields );
+public sealed record ParagraphFormatRequest( int Paragraphs, ImmutableArray<ParagraphFormatField> Fields )
+{
+    /// <summary>Only the explicit Inherited button returns empty values. The normal Apply button validates every value as CSS.</summary>
+    public static ImmutableDictionary<string, string> InheritValues( IEnumerable<string> properties ) =>
+        properties.ToImmutableDictionary( property => property, _ => string.Empty, StringComparer.Ordinal );
+}
 
 /// <summary>Only explicitly checked properties become local paragraph overrides.</summary>
 public class CssPropertyDialog : DialogView
@@ -12,6 +17,8 @@ public class CssPropertyDialog : DialogView
     private readonly Dictionary<string, ( CheckBox Enabled, TextBox Value )> _fields = [];
     private readonly TextBlock _error;
     private readonly Button _apply;
+    private readonly Button? _inherit;
+    private readonly ImmutableHashSet<string> _local;
 
     public ImmutableDictionary<string, string>? Candidate { get; private set; }
 
@@ -58,6 +65,13 @@ public class CssPropertyDialog : DialogView
             _fields.Add( field.Property, ( enabled, value ) );
         }
 
+        _local = requestedFields.Where( field => field.Local ).Select( field => field.Property ).ToImmutableHashSet( StringComparer.Ordinal );
+        if ( !_local.IsEmpty )
+        {
+            _inherit = Forms.ActionButton( "ParagraphFormattingInherit", ControlsText.Inherited,
+                () => Close( ParagraphFormatRequest.InheritValues( _local.Where( property => _fields[ property ].Enabled.IsChecked == true ) ) ) );
+            fields.Children.Add( _inherit );
+        }
         _error.Classes.Add( StudioClasses.FileError );
         fields.Children.Add( _error );
         _apply = Forms.Register( "ParagraphFormattingApply", Forms.PrimaryButton( applyLabel, Result ), applyLabel );
@@ -91,6 +105,10 @@ public class CssPropertyDialog : DialogView
         _error.Text = "";
         var selected = _fields.Where( pair => pair.Value.Enabled.IsChecked == true )
             .ToDictionary( pair => pair.Key, pair => pair.Value.Value.Text ?? "", StringComparer.Ordinal );
+        if ( _inherit is not null )
+        {
+            _inherit.IsEnabled = _local.Overlaps( selected.Keys );
+        }
         if ( selected.Count > 0 )
         {
             try

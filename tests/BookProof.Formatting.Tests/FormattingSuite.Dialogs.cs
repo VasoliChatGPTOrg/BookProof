@@ -145,6 +145,28 @@ public sealed partial class FormattingSuite
         Assert.True( new ParagraphFormattingDialog( new( 1, [ new( CssProperties.LineHeight, "Line spacing", "1.5", false ) ] ) ).Title == English( nameof( FormattingText.DirectParagraphFormatting ) ), "The dialog did not follow the interface language back to English" );
     }
 
+    // #752. A mixed selection has no single value to apply, but its checked local property can still be reset.
+    [ AvaloniaFact( DisplayName = "Inherit removes only checked local properties from a mixed selection" ) ]
+    public void InheritMixedParagraphProperty()
+    {
+        ParagraphFormattingDialog dialog = new( new( 2,
+            [
+                new( CssProperties.TextAlign, ControlsText.Alignment, null, true, Local: true ),
+                new( CssProperties.MarginTop, FormattingText.SpaceBefore, "12px", false, Local: true ),
+                new( CssProperties.LineHeight, ControlsText.LineSpacing, "1.5", false )
+        ] ) );
+        var results = Results( dialog );
+        var inherit = Named<Button>( dialog, "ParagraphFormattingInherit" );
+        Named<CheckBox>( dialog, "ParagraphUse_line_height" ).IsChecked = true;
+        Assert.False( inherit.IsEnabled );
+        Named<CheckBox>( dialog, "ParagraphUse_text_align" ).IsChecked = true;
+        Assert.True( inherit.IsEnabled );
+        Click( inherit );
+        var response = Assert.IsType<ImmutableDictionary<string, string>>( Assert.Single( results ) );
+        Assert.Equal( CssProperties.TextAlign, Assert.Single( response ).Key );
+        Assert.Empty( response[ CssProperties.TextAlign ] );
+    }
+
     [ AvaloniaFact( DisplayName = "A named style update starts with no property checked and its candidate is the checked delta" ) ]
     public async Task UpdateSelection()
     {

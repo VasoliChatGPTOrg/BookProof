@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Vipl.BookProof.Formatting.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -70,6 +71,42 @@ public sealed partial class EditingChecks
             editor.Text.IndexOf( "</body>", StringComparison.Ordinal ) ).Restore( editor, true );
         CheckParagraphValues( studio, FormattingText.MixedFormattingValues, FormattingText.MixedFormattingValues );
         Assert.True( Preserved( book, baseline ) && !studio.Session.HasDrafts );
+    }
+
+    // #752. Equal computed values can come from different places. A reverse selection describes the same sources.
+    [ AvaloniaTheory( DisplayName = "Paragraph Inspector distinguishes local overrides from inherited values across a selection" ) ]
+    [ InlineData( "center", true ), InlineData( "right", false ) ]
+    public void InspectMixedParagraphSources( string local, bool mixed )
+    {
+        var studio = OpenRevisionSource( $$"""
+            <html xmlns="http://www.w3.org/1999/xhtml"><head><title>Selection</title>
+            <style>body { text-align: right; font-family: serif; }</style></head>
+            <body><p>First</p><p style="text-align: {{local}}">Second</p></body></html>
+            """ );
+        var code = FocusRevisionCode( studio );
+        var start = code.Text.IndexOf( "First", StringComparison.Ordinal );
+        var end = code.Text.IndexOf( "Second", StringComparison.Ordinal ) + "Second".Length;
+        var alignment = Find<TextBlock>( studio, "StudioParagraphAlignment" );
+        var font = Find<TextBlock>( studio, "StudioParagraphFont" );
+        foreach ( var range in new[]
+        {
+            new SourceSelection( start, end ), new SourceSelection( end, start )
+        } )
+        {
+            range.Restore( code, true );
+            Assert.Equal( mixed ? FormattingText.MixedFormattingValues : "right", alignment.Text );
+            Assert.Contains( "studio-property-mixed", alignment.Classes );
+            Assert.DoesNotContain( "studio-property-local", alignment.Classes );
+            Assert.Contains( "studio-property-inherited", font.Classes );
+            var help = Assert.IsType<string>( ToolTip.GetTip( alignment ) );
+            Assert.Contains( UiText.Format( FormattingText.PropertySourceInherited, "body", "right" ), help, StringComparison.Ordinal );
+            Assert.Contains( UiText.Format( FormattingText.PropertySourceLocal, local ), help, StringComparison.Ordinal );
+            Assert.Equal( help, AutomationProperties.GetHelpText( alignment ) );
+        }
+        new SourceSelection( start, start + 2 ).Restore( code, true );
+        Assert.Contains( "studio-property-inherited", alignment.Classes );
+        Assert.DoesNotContain( "studio-property-mixed", alignment.Classes );
+        Assert.False( studio.Session.HasDrafts );
     }
 
     [ AvaloniaFact( DisplayName = "Paragraph Inspector reads Original formatting without enabling author edits or changing imported bytes" ) ]
