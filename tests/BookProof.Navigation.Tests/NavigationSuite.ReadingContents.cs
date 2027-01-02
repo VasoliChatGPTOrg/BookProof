@@ -147,7 +147,9 @@ public sealed partial class NavigationSuite
     {
         var session = await LeveledSession();
         using BookView view = new( session );
-        ReadingContents contents = new( view, new( view ) );
+        ReadingContents contents = new( view, new( view ), _ =>
+        {
+        } );
         view.ReadAt( "a.xhtml", "Second part" );
         contents.Refresh();
         Assert.True( contents is { HasLevels: true, FromHeadings: false, Side: Revision, Targets.Length: 5 } );
@@ -189,7 +191,9 @@ public sealed partial class NavigationSuite
         var session = await LeveledSession( "<li><a href='c.xhtml'>Part</a><ol><li><a href='c.xhtml'>Two</a></li></ol></li>" );
         using BookView view = new( session );
         ReadingHistory history = new( view );
-        ReadingContents contents = new( view, history );
+        ReadingContents contents = new( view, history, _ =>
+        {
+        } );
         view.ReadAt( "a.xhtml", "Start of" );
         contents.Refresh();
         contents.FoldAll( true );

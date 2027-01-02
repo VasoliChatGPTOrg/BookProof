@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 
     private ReadingHistory Places => field ??= new( NavigationHost );
 
-    private ReadingContents Contents => field ??= new( NavigationHost, Places );
+    private ReadingContents Contents => field ??= new( NavigationHost, Places, message => GlobalStatus.Text = message );
 
     private BookContentsPanel ContentsPanel => field ??= new( NavigationHost, Contents );
 

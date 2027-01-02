@@ -148,7 +148,9 @@ public sealed partial class NavigationSuite
         public ContentsProbe( EditingSession session, string text, Action? close = null )
         {
             View = new( session );
-            Contents = new( View, new( View ) );
+            Contents = new( View, new( View ), _ =>
+            {
+            } );
             List = new( View, Contents, close );
             Contents.Changed += List.Show;
             View.ReadAt( "a.xhtml", text );

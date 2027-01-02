@@ -19,6 +19,7 @@ public sealed class ContentsList
     private readonly SuppressionScope _filling = new();
     private ImmutableArray<ContentsRow> _rows = [];
     private object? _marked;
+    private ContentsTarget? _asked;
     private bool _byKey;
 
     /// <param name="host">The window that owns the list.</param>
@@ -201,13 +202,23 @@ public sealed class ContentsList
     private void Go( ContentsTarget target ) => _host.Events.Start( async () =>
     {
         var byKey = _byKey;
+        _asked = target;
         _close?.Invoke();
         await _contents.GoAsync( target );
         // Code takes the focus to its caret, and the next arrow key still belongs to the contents.
-        if ( byKey && _close is null && !_host.Closed )
+        if ( !byKey || _close is not null || _host.Closed )
+            return;
+        // An entry that leads nowhere gives the mark back. The keys stay on it, otherwise they would never come past it.
+        var row = _contents.Shown( Filter.Text ).IndexOf( target.Index );
+        if ( row >= 0 && ReferenceEquals( _asked, target ) )
         {
-            FocusEntry();
+            using ( _filling.Enter() )
+            {
+                List.SelectedIndex = row;
+            }
         }
+
+        FocusEntry();
     } );
 
     private void RevealCurrent()

@@ -22,6 +22,7 @@ public sealed class ReadingContents
 {
     private readonly IBookNavigationHost _host;
     private readonly ReadingHistory _history;
+    private readonly Action<string> _report;
 
     // An entry is known by what it says and where it leads, and entries that agree in that by their order.
     private readonly HashSet<( ContentsEntry Entry, int Occurrence )> _folded = [];
@@ -37,9 +38,12 @@ public sealed class ReadingContents
 
     private Beginnings? _beginnings;
 
-    public ReadingContents( IBookNavigationHost host, ReadingHistory history )
+    /// <param name="host">The window that shows the book.</param>
+    /// <param name="history">The places that the reader has been to.</param>
+    /// <param name="report">Tells the reader that an entry leads to a place the book does not have.</param>
+    public ReadingContents( IBookNavigationHost host, ReadingHistory history, Action<string> report )
     {
-        ( _host, _history ) = ( host, history );
+        ( _host, _history, _report ) = ( host, history, report );
         history.Arrived += () => Follow( true );
     }
 
@@ -88,7 +92,7 @@ public sealed class ReadingContents
         }
 
         ( _entries, _keys, _beginnings ) = ( entries, keys, null );
-        _missing = entries.IsEmpty ? [] : ContentsNavigation.MissingAnchors( entries, Source );
+        _missing = entries.IsEmpty ? [] : ContentsNavigation.MissingTargets( entries, path => HasDocument( path ) ? Source( path ) : null );
         HasLevels = Enumerable.Range( 0, entries.Length ).Any( index => ContentsNavigation.HasBranch( entries, index ) );
         Targets = [ .. entries.Select( ( entry, index ) => new ContentsTarget( Location( entry ), entry.Label, session.FindBuffer( Side, entry.Path )?.Revision ?? 0 )
         {
@@ -151,7 +155,10 @@ public sealed class ReadingContents
         }
     }
 
-    /// <summary>Goes to an entry, which the lists mark at once. When the jump is refused, the mark returns to where the reader still is.</summary>
+    /// <summary>
+    /// Goes to an entry, which the lists mark at once. When the jump is refused, the mark returns to where the reader still is. An entry whose document is missing leads nowhere, and
+    /// one whose element is missing leads to the beginning of its document; the reader is told of both.
+    /// </summary>
     public async Task GoAsync( ContentsTarget target )
     {
         ( _chosen, _going ) = ( target.Index, true );
@@ -162,8 +169,14 @@ public sealed class ReadingContents
         try
         {
             Follow( true );
+            var missing = _missing.Contains( target.Index );
             // A heading without an identifier is found by its position in the revision it was read from.
-            await _history.GoAsync( target.Location.SourceOffset is null ? target.Location : new ExplorerHeading( target.Location, target.Label, target.Revision ) );
+            var arrived = !HasDocument( target.Location.Path ) ||
+                await _history.GoAsync( target.Location.SourceOffset is null ? target.Location : new ExplorerHeading( target.Location, target.Label, target.Revision ) );
+            if ( missing && arrived && _chosen == target.Index )
+            {
+                _report( ControlsText.Format( ControlsText.TwoPartDetail, ControlsText.Format( NavigationText.ContentsMissingAnchor, target.Label ), Named( target.Location ) ) );
+            }
         }
         catch ( Exception failure )
         {
@@ -178,6 +191,10 @@ public sealed class ReadingContents
             }
         }
     }
+
+    private bool HasDocument( string path ) => _book?.FindDocument( path ) is not null;
+
+    private static string Named( DocumentLocation target ) => target.ElementId is null ? target.Path : target.Path + "#" + target.ElementId;
 
     private bool IsFolded( int index ) => _folded.Contains( _keys[ index ] );
 

@@ -5,11 +5,11 @@ namespace Vipl.BookProof.Navigation;
 
 /// <summary>
 /// Reading-contents rules that do not depend on a view: which entries a filter keeps, the path of ancestors to an
-/// entry, the entry a document stands under and the entries whose target element is missing.
+/// entry, the entry a document stands under and the entries whose target is missing.
 /// </summary>
 public static partial class ContentsNavigation
 {
-    [ GeneratedRegex( """\bid\s*=\s*(["'])(.*?)\1""", RegexOptions.Singleline ) ]
+    [ GeneratedRegex( """(?<![\w:.-])id\s*=\s*(["'])(.*?)\1""", RegexOptions.Singleline ) ]
     private static partial Regex IdAttribute();
 
     /// <summary>The entries above an entry, outermost first, ending with the entry itself.</summary>
@@ -124,20 +124,20 @@ public static partial class ContentsNavigation
         return - 1;
     }
 
-    /// <summary>The entries that name an element their document does not have; <paramref name="source"/> reads a document.</summary>
-    public static ImmutableHashSet<int> MissingAnchors( IReadOnlyList<ContentsEntry> entries, Func<string, string> source )
+    /// <summary>The entries that name a document the book does not have, or an element that their document does not have.</summary>
+    /// <param name="entries">The contents in their order.</param>
+    /// <param name="source">Reads a document, or gives null when the book does not have it.</param>
+    public static ImmutableHashSet<int> MissingTargets( IReadOnlyList<ContentsEntry> entries, Func<string, string?> source )
     {
-        var ids = new Dictionary<string, HashSet<string>>( StringComparer.Ordinal );
+        var ids = new Dictionary<string, HashSet<string>?>( StringComparer.Ordinal );
         var missing = ImmutableHashSet.CreateBuilder<int>();
         for ( var index = 0; index < entries.Count; index ++ )
         {
-            if ( entries[ index ].ElementId is not { } id )
-                continue;
             if ( !ids.TryGetValue( entries[ index ].Path, out var known ) )
             {
-                ids[ entries[ index ].Path ] = known = [ .. IdAttribute().Matches( source( entries[ index ].Path ) ).Select( match => match.Groups[ 2 ].Value ) ];
+                ids[ entries[ index ].Path ] = known = source( entries[ index ].Path ) is { } text ? [ .. IdAttribute().Matches( text ).Select( match => match.Groups[ 2 ].Value ) ] : null;
             }
-            if ( !known.Contains( id ) )
+            if ( known is null || entries[ index ].ElementId is { } id && !known.Contains( id ) )
             {
                 missing.Add( index );
             }

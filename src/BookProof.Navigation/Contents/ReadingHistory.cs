@@ -82,7 +82,8 @@ public sealed class ReadingHistory( IBookNavigationHost host )
     /// <param name="target">A document, a place in it or a heading.</param>
     /// <param name="mayRestore">Whether the request still holds when the document is open.</param>
     /// <param name="goes">Whether the place goes to the top of the view, or only as far as it must to be seen.</param>
-    public Task GoAsync( object target, Func<bool>? mayRestore = null, bool goes = true ) => RecordAsync( target, () => host.OpenAsync( target, mayRestore, goes ) );
+    /// <returns>Whether the view shows the place.</returns>
+    public Task<bool> GoAsync( object target, Func<bool>? mayRestore = null, bool goes = true ) => RecordAsync( target, () => host.OpenAsync( target, mayRestore, goes ) );
 
     /// <summary>Records a jump that its owner makes in its own way, such as the one to the text of a bookmark.</summary>
     public async Task<bool> RecordAsync( object target, Func<Task<bool>> jump )

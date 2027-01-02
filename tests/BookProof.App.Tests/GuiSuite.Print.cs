@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App.Tests;
 
 public abstract partial class GuiSuite
 {
-    private const string XhtmlOpen = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Generated</title></head><body>";
+    private protected const string XhtmlOpen = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Generated</title></head><body>";
 
     /// <summary>The navigation book with both of its chapters replaced by the given body markup.</summary>
     private protected Book TwoChapterBook( string firstBody, string secondBody )

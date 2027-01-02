@@ -37,14 +37,20 @@ public static partial class BookContents
         return listed.IsEmpty && EpubNavigationFiles.NcxPath( book ) is { } ncx ? Leading( book, ncx, NcxContents.ReadEntries( Book.Decode( book.Resources[ ncx ] ) ) ) : listed;
     }
 
-    /// <summary>The entries that lead to a document of the book.</summary>
-    private static ImmutableArray<ContentsEntry> Leading( Book book, string navigation, ImmutableArray<TocEntry> entries ) =>
-    [
-        .. entries
-            .Select( entry => ( Entry: entry, book.FindDocument( Book.FindPath( navigation, entry.Href ) )?.Path ) )
-            .Where( target => target.Path is not null )
-            .Select( target => new ContentsEntry( target.Entry.Label, target.Path!, Fragment( target.Entry.Href ), target.Entry.Depth ) )
-    ];
+    /// <summary>
+    /// The entries that lead to a document of the book, and with them those that name a file it does not have, so that a broken entry is seen in its place. Contents that lead to
+    /// no document at all are none.
+    /// </summary>
+    private static ImmutableArray<ContentsEntry> Leading( Book book, string navigation, ImmutableArray<TocEntry> entries )
+    {
+        ImmutableArray<ContentsEntry> leading = [
+            .. entries
+                .Select( entry => ( Entry: entry, Path: Book.FindPath( navigation, entry.Href ) ) )
+                .Where( target => target.Path is { } path && ( book.FindDocument( path ) is not null || !book.Resources.ContainsKey( path ) ) )
+                .Select( target => new ContentsEntry( target.Entry.Label, target.Path!, Fragment( target.Entry.Href ), target.Entry.Depth ) )
+        ];
+        return leading.Any( entry => book.FindDocument( entry.Path ) is not null ) ? leading : [];
+    }
 
     private static string? Fragment( string href )
     {

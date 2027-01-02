@@ -78,9 +78,9 @@ public sealed partial class NavigationSuite
         Assert.True( NavigationRules.Breadcrumb( entries, 1 ).SequenceEqual( [ 0, 1 ] ) && NavigationRules.Breadcrumb( entries, 2 ).SequenceEqual( [ 2 ] ) && NavigationRules.Breadcrumb( entries, - 1 ).IsEmpty && NavigationRules.Breadcrumb( entries, 3 ).IsEmpty,
             "The path to an entry is wrong" );
         Assert.True( NavigationRules.Find( entries, "a.xhtml", "detail", null ) == 1 && NavigationRules.Find( entries, "a.xhtml", "other", null ) == - 1, "An entry is not found by its exact place" );
-        Assert.True( NavigationRules.MissingAnchors( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
+        Assert.True( NavigationRules.MissingTargets( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
         var broken = await ContentsBook( ContentsNavigation.Replace( "a.xhtml#detail", "a.xhtml#gone", StringComparison.Ordinal ) );
-        Assert.True( NavigationRules.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
+        Assert.True( NavigationRules.MissingTargets( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
         // Without a table of contents the place inside a document selects the heading it stands under.
         const string landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
         var unlisted = await ContentsBook( landmarksOnly );
