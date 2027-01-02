@@ -31,10 +31,11 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     /// <summary>
     /// The style the flow gives the notes it places: the engine's footnotes without the engine's own numbers. The engine
     /// sets a note on the page of its call's box, so the call keeps a box of no size, which shows nothing (#594): an empty
-    /// call has no place, and the engine then sets every note on the first page.
+    /// call has no place, and the engine then sets every note on the first page. The page note area already supplies
+    /// vertical spacing. Source block margins can push a detached body below its reserved band (#765).
     /// </summary>
     internal const string Style = "[" + CallParagraph + "] { break-inside: auto !important; page-break-inside: auto !important } "
-        + "[" + FootnoteAttribute + "] { float: footnote !important } [" + FootnoteAttribute
+        + "[" + FootnoteAttribute + "] { float: footnote !important; margin-top: 0 !important; margin-bottom: 0 !important } [" + FootnoteAttribute
         + "]::footnote-call { content: counter(footnote) !important; font-size: 0 !important } [" + FootnoteAttribute + "]::footnote-marker { content: \"\" !important }";
 
     private const string CollectionClass = "bookproof-notes", ChapterClass = "bookproof-notes-chapter", BacklinkClass = "bookproof-note-backlink";
