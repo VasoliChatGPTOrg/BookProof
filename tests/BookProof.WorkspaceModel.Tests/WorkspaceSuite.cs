@@ -5,6 +5,17 @@ namespace Vipl.BookProof.WorkspaceModel.Tests;
 
 public sealed class WorkspaceSuite
 {
+    // #726 and #675. The picker, imported layout and applied layout must agree on which mode a preset requires.
+    [ Theory ]
+    [ InlineData( WorkspaceLayoutKind.Edit, WorkMode.Edit ) ]
+    [ InlineData( WorkspaceLayoutKind.Compare, WorkMode.Compare ) ]
+    [ InlineData( WorkspaceLayoutKind.PdfCompare, WorkMode.Compare ) ]
+    public void LayoutModeMatchesItsDefaultRibbon( WorkspaceLayoutKind layout, WorkMode expected )
+    {
+        Assert.Equal( expected, WorkspaceLayouts.Mode( layout ) );
+        Assert.Equal( WorkspaceTabs.DefaultRibbon( expected ), WorkspaceLayouts.Default( layout ).RibbonTab );
+    }
+
     // #709. Existing layouts persist numeric page identities independently of visible ribbon order.
     [ Fact ]
     public void TaskPagesFollowThePersistedAutomationTab()

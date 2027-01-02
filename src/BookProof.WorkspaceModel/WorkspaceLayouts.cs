@@ -78,7 +78,8 @@ public sealed class WorkspaceLayoutPreset
 
 public static class WorkspaceLayouts
 {
-    private static WorkMode Mode( WorkspaceLayoutKind kind ) => kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare;
+    /// <summary>The work mode required by a built-in or saved layout, independent of its panel settings.</summary>
+    public static WorkMode Mode( WorkspaceLayoutKind kind ) => kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare;
 
     public static WorkspaceLayoutKind Current( WorkspaceState state ) => state.Mode == WorkMode.Edit ? WorkspaceLayoutKind.Edit : state.ThreeWay ? WorkspaceLayoutKind.PdfCompare : WorkspaceLayoutKind.Compare;
 
