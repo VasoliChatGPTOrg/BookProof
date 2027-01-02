@@ -13,6 +13,22 @@ namespace Vipl.BookProof.Shell.Tests;
 
 public sealed partial class ShellSuite
 {
+    // #749. A popup may name a validation that finished while the reader was choosing an action.
+    [ Fact( DisplayName = "A stale status action cannot cancel a replacement with the same caption and callback" ) ]
+    public void CancelOnlyReportedRun()
+    {
+        WorkProgress progress = new();
+        var count = 0;
+        Action cancel = () => count ++;
+        using var previous = progress.Begin( WorkKind.Validating, "Check", cancel );
+        var stale = Assert.Single( progress.Running );
+        using var current = progress.Begin( WorkKind.Validating, "Check", cancel );
+        Assert.False( progress.Cancel( stale ) );
+        Assert.True( progress.IsRunning( WorkKind.Validating ) );
+        Assert.True( progress.Cancel( Assert.Single( progress.Running ) ) );
+        Assert.Equal( 1, count );
+    }
+
     public enum PendingWork
     {
         Command, Navigation, Event, Background, Operation

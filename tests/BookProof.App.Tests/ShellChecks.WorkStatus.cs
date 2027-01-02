@@ -4,6 +4,44 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class ShellChecks
 {
+    // #749. Hold a real check open, switch to the original and cancel only the validation from the status bar.
+    [ AvaloniaFact( DisplayName = "A revision check keeps its owner after switching books and can be stopped independently" ) ]
+    public void CancelRevisionFromOriginal()
+    {
+        using var gate = new ValidationGate();
+        var studio = OpenFindingsNavigationStudio( gate.Analysis, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Revision</title></head><body><p>Revision</p></body></html>" );
+        Execute( studio, "workspace-compare" );
+        Select( BookSide.Revision );
+        gate.WhilePaused( gate.StartOutdatedValidation( studio ),
+            () =>
+        {
+            Select( BookSide.Original );
+            var owner = studio.Session.Project.After!.Name;
+            Assert.Contains( owner, Find<TextBlock>( studio, "StudioWorkLabel" ).Text!, StringComparison.Ordinal );
+            var otherCanceled = false;
+            using var search = studio.Work.Begin( WorkKind.Searching, UiText.WorkSearching, () => otherCanceled = true );
+            var cancel = Find<Button>( studio, "StudioWorkCancel" );
+            cancel.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            var menu = cancel.ContextMenu!;
+            var validation = menu.Items.OfType<MenuItem>().Single( item => item.Header is string title && title.Contains( owner, StringComparison.Ordinal ) );
+            validation.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            menu.Close();
+            Assert.False( studio.Work.IsRunning( WorkKind.Validating ) );
+            Assert.True( studio.Work.IsRunning( WorkKind.Searching ) );
+            Assert.False( otherCanceled );
+            Assert.Contains( owner, studio.GlobalStatus.Text!, StringComparison.Ordinal );
+            Assert.Contains( UiText.ValidationCanceled, studio.GlobalStatus.Text!, StringComparison.Ordinal );
+        } );
+        Assert.Equal( BookSide.Original, studio.State.ActiveSide );
+
+        void Select( BookSide side )
+        {
+            studio.BookTabs.SelectedItem = studio.BookTabs.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, side ) );
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal( side, studio.State.ActiveSide );
+        }
+    }
+
     [ AvaloniaFact( DisplayName = "The status bar reports a running operation and its Cancel stops it without replacing the workspace, while a replaced run never clears the newer report" ) ]
     public void StatusBarCancelsRunningOperation()
     {

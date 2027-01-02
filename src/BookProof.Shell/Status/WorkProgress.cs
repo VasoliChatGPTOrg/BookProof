@@ -6,7 +6,7 @@ public enum WorkKind
 }
 
 /// <summary>A long operation the status bar reports, with what cancels it.</summary>
-public sealed record WorkActivity( string Label, Action Cancel );
+public sealed record WorkActivity( string Label, Action Cancel, string? CancellationMessage = null );
 
 /// <summary>
 /// The long operations the status bar reports and cancels. Each kind reports only its newest run: a run that a newer one
@@ -26,10 +26,10 @@ public sealed class WorkProgress
         .Select( entry => entry.Activity ) ];
 
     /// <summary>Reports a run of one kind, in place of any earlier run of that kind, until the returned scope ends.</summary>
-    public IDisposable Begin( WorkKind kind, string label, Action cancel )
+    public IDisposable Begin( WorkKind kind, string label, Action cancel, string? cancellationMessage = null )
     {
         var run = ++ _runs;
-        _running[ kind ] = ( run, new( label, cancel ) );
+        _running[ kind ] = ( run, new( label, cancel, cancellationMessage ) );
         Changed?.Invoke();
         return new Report( this, kind, run );
     }
@@ -52,6 +52,17 @@ public sealed class WorkProgress
         Changed?.Invoke();
         ReleaseIdleWaiters();
         return true;
+    }
+
+    /// <summary>A menu can outlive the run it names. Never redirect its click to the replacement.</summary>
+    public bool Cancel( WorkActivity activity )
+    {
+        foreach ( var ( kind, entry ) in _running )
+        {
+            if ( ReferenceEquals( entry.Activity, activity ) )
+                return Cancel( kind );
+        }
+        return false;
     }
 
     /// <summary>Cancels every reported run; their operations stop without applying results.</summary>

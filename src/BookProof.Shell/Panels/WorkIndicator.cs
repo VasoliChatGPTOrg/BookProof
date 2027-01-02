@@ -4,7 +4,7 @@ using Vipl.BookProof.Shell.Status;
 
 namespace Vipl.BookProof.Shell.Panels;
 
-/// <summary>The status bar's report of the running operation, with the button that cancels every running operation.</summary>
+/// <summary>The status bar's report of the running operation, with a choice of which operation to cancel.</summary>
 internal static class WorkIndicator
 {
     public static DockPanel Create( INameScope names, WorkProgress work, Action<string> report )
@@ -42,6 +42,7 @@ internal static class WorkIndicator
         {
             var running = work.Running;
             root.IsVisible = running.Count > 0;
+            ToolTip.SetTip( label, running.Count == 0 ? null : string.Join( Environment.NewLine, running.Select( item => item.Label ) ) );
             label.Text = running.Count switch
             {
                 0 => "",
@@ -50,11 +51,52 @@ internal static class WorkIndicator
             };
         }
 
-        // Each operation stops without applying its results, so the workspace keeps what it shows.
+        void Stop( WorkActivity activity )
+        {
+            if ( work.Cancel( activity ) )
+            {
+                report( activity.CancellationMessage ?? ShellText.RunningWorkCanceled );
+            }
+        }
+
+        // Keep the original one-click behavior for concurrent background refreshes.
         void Cancel()
         {
-            if ( work.Running.Count == 0 )
+            var running = work.Running;
+            if ( running.Count == 0 )
                 return;
+            if ( running.Count == 1 )
+            {
+                Stop( running[ 0 ] );
+                return;
+            }
+            if ( running.Any( item => item.CancellationMessage is not null ) )
+            {
+                var menu = new ContextMenu();
+                foreach ( var activity in running )
+                {
+                    var item = new MenuItem
+                    {
+                        Header = ControlsText.Format( ShellText.SettingsChoice, ControlsText.Cancel, activity.Label )
+                    };
+                    item.Click += ( _, _ ) => Stop( activity );
+                    menu.Items.Add( item );
+                }
+                var all = new MenuItem
+                {
+                    Header = ShellText.CancelRunningWork
+                };
+                all.Click += ( _, _ ) =>
+                {
+                    foreach ( var activity in running )
+                    {
+                        Stop( activity );
+                    }
+                };
+                menu.Items.Add( all );
+                OpenMenu( menu, cancel );
+                return;
+            }
             work.CancelAll();
             report( ShellText.RunningWorkCanceled );
         }

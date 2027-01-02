@@ -92,10 +92,28 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterContentGroup( RegisterProblemNavigation );
     }
 
-    private Task ValidateRevisionAsync() => ValidationChecks.ValidateAsync(
-        cancel => Work.Begin( WorkKind.Validating, UiText.WorkValidating, cancel ),
-        RenderValidationCommands,
-        () => FocusToolAsync( WorkspaceDockingState.ValidationPane ) );
+    private Task ValidateRevisionAsync()
+    {
+        var side = State.ActiveSide;
+        var path = State.ActivePath;
+        var owner = ControlsText.Format( ShellText.SettingsChoice, ControlsText.Revision, Session.Project.After?.Name );
+        var label = ControlsText.Format( ControlsText.TwoPartDetail, owner, UiText.WorkValidating );
+        var canceled = ControlsText.Format( ControlsText.TwoPartDetail, owner, UiText.ValidationCanceled );
+        return ValidationChecks.ValidateAsync(
+            cancel => Work.Begin( WorkKind.Validating, label, cancel, canceled ),
+            RenderValidationCommands,
+            PresentAsync );
+
+        Task PresentAsync()
+        {
+            if ( State.ActiveSide == side && State.ActivePath == path )
+                return FocusToolAsync( WorkspaceDockingState.ValidationPane );
+            // A check started elsewhere may report its result, but must not move the reader back.
+            GlobalStatus.Text = ControlsText.Format( ControlsText.TwoPartDetail, owner,
+                ControlsText.Format( ShellText.SettingsChoice, ShellText.ValidationPanel, _status.ValidationText.Text ) );
+            return Task.CompletedTask;
+        }
+    }
 
     private void RenderValidationCommands()
     {
