@@ -24,6 +24,7 @@ public sealed partial class ReviewEngineSuite
         var restored = ComparisonEngine.Compare( before, session.Project.After!, new(), ct: TestContext.Current.CancellationToken );
         Assert.Empty( restored.Changes );
         Assert.Equal( restored.Before.Blocks.Select( block => block.Length ), restored.After.Blocks.Select( block => block.Length ) );
+        return;
 
         string First( string text ) => passages == 1 ? text[ .. ( text.IndexOf( "</p>", StringComparison.Ordinal ) + "</p>".Length ) ] : text;
     }

@@ -1,5 +1,3 @@
-using Vipl.BookProof.TextComparison;
-
 namespace Vipl.BookProof.DocumentNavigation;
 
 /// <summary>A comparison as one of its two texts sees it. Words are named by their index in the tokens of a text.</summary>
@@ -17,17 +15,12 @@ internal readonly record struct ComparedSide( Comparison Comparison, BookSide Si
     {
         var runs = Comparison.Matches;
         var index = LastIndex( runs, FirstWord, word );
-        ( int Own, int Other )? before = null;
-        if ( index >= 0 )
-        {
-            var ( own, other ) = Beginning( runs[ index ] );
-            var passed = Math.Min( word - own, runs[ index ].Count - 1 );
-            before = ( own + passed, other + passed );
-            if ( passed + 1 < runs[ index ].Count )
-                return ( before, ( own + passed + 1, other + passed + 1 ) );
-        }
-
-        return ( before, index + 1 < runs.Count ? Beginning( runs[ index + 1 ] ) : null );
+        ( int Own, int Other )? next = index + 1 < runs.Count ? Beginning( runs[ index + 1 ] ) : null;
+        if ( index < 0 )
+            return ( null, next );
+        var ( own, other ) = Beginning( runs[ index ] );
+        var passed = Math.Min( word - own, runs[ index ].Count - 1 );
+        return ( ( own + passed, other + passed ), passed + 1 < runs[ index ].Count ? ( own + passed + 1, other + passed + 1 ) : next );
     }
 
     public int? CounterpartOf( int word ) => Around( word ).Before is { } matched && matched.Own == word ? matched.Other : null;

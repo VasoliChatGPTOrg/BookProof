@@ -180,6 +180,7 @@ public static partial class ComparisonEngine
         IEnumerable<TextChange> ChangesOf( TokenHunk hunk )
         {
             if ( formers.GetValueOrDefault( hunk ) is { } former )
+            {
                 return
                 [
                     ChangeOf( hunk ) with
@@ -187,6 +188,8 @@ public static partial class ComparisonEngine
                         FormerFingerprint = ChangeOf( former ).Fingerprint
                     }
                 ];
+            }
+
             var whole = ChangeOf( hunk );
             return Refine( left.Text, whole.BeforeStart, whole.BeforeLength, right.Text, whole.AfterStart, whole.AfterLength, options.Granularity, ct )
                 .Select( range => Change( left.Text, right.Text, 0, range.BeforeStart, range.BeforeLength, range.AfterStart, range.AfterLength, options ) );

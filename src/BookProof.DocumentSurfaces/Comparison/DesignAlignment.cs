@@ -12,10 +12,9 @@ public sealed class DesignAlignment( Action geometryChanged )
     private readonly List<int> _sheets = [];
     private Dictionary<int, double> _spaces = [];
     private int[] _paired = [];
-    private bool _enabled;
 
     /// <summary>Whether the pane has the same rows as its counterpart, with empty ones beside text that only one of them has.</summary>
-    public bool Level => _enabled;
+    public bool Level { get; private set; }
 
     private sealed record Anchor( int Index, SourceBuffer Buffer, int Revision );
 
@@ -95,25 +94,25 @@ public sealed class DesignAlignment( Action geometryChanged )
 
     private bool Update( DocumentFlowPanel flow, Dictionary<int, double> spaces, int[] paired, bool enabled )
     {
-        if ( _enabled == enabled && _paired.SequenceEqual( paired ) && _spaces.Count == spaces.Count &&
+        if ( Level == enabled && _paired.SequenceEqual( paired ) && _spaces.Count == spaces.Count &&
             spaces.All( pair => _spaces.TryGetValue( pair.Key, out var height ) && LayoutValue.Unchanged( height, pair.Value ) ) )
             return false;
         _spaces = spaces;
         _paired = paired;
-        _enabled = enabled;
+        Level = enabled;
         AutomationProperties.SetHelpText( flow, enabled ? DocumentSurfacesText.CompareAlignmentHelp : null );
         flow.InvalidateMeasure();
         return true;
     }
 
     /// <summary>The height of the empty rows before a flow item, which stand beside text that only the other pane has.</summary>
-    public double SpaceBefore( int index ) => _enabled ? _spaces.GetValueOrDefault( index ) : 0;
+    public double SpaceBefore( int index ) => Level ? _spaces.GetValueOrDefault( index ) : 0;
 
     public bool IsPaired( int index ) => Array.BinarySearch( _paired, index ) >= 0;
 
     public void Draw( DrawingContext context, IReadOnlyList<Rect> positions, IBrush? ink )
     {
-        if ( !_enabled || ink is null )
+        if ( !Level || ink is null )
             return;
         using var opacity = context.PushOpacity( .65 );
         var pen = new Pen( ink, 1, DashStyle.Dot );

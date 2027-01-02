@@ -19,7 +19,7 @@ public sealed partial class DocumentNavigationSuite
         var inserted = Enumerable.Range( 1, 8 ).Select( index => $"Nobody had written line{index} before the second edition came out in spring." );
         string[] replacement = [ "A storm closed every road between both villages for weeks.", "Meanwhile our travellers waited at home, playing cards." ];
         var split = NumberedPassage( 13 ).Split( ", " );
-        string[] original = NumberedPassages( 1, 15 );
+        var original = NumberedPassages( 1, 15 );
         string[] revision = [ .. NumberedPassages( 1, 6 ),
             .. inserted,
             .. NumberedPassages( 7, 3 ),
@@ -106,7 +106,7 @@ public sealed partial class DocumentNavigationSuite
         {
             SpaceLeft = .75
         }, BookSide.Original );
-        Assert.True( target is { } && target.Location.BlockIndex == expected && target.Share == expectedShare && target.SpaceLeft == ( expectedShare is null ? .75 : 0 ) );
+        Assert.True( target is not null && target.Location.BlockIndex == expected && target.Share == expectedShare && target.SpaceLeft == ( expectedShare is null ? .75 : 0 ) );
     }
 
     // #738: a viewport of Code names a place inside the passage. The share of its line says nothing about the

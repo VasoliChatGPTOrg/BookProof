@@ -29,9 +29,9 @@ public sealed partial class SynchronizationChecks
     {
         var book = side == BookSide.Original ? studio.Session.Project.Before! : studio.Session.Project.After!;
         using var model = new DesignDocument( book.GetDocumentSource( "second.xhtml" ), book, "second.xhtml" );
-        var index = model.Blocks.ToList().FindIndex( block => block.TextContent.StartsWith( start, StringComparison.Ordinal ) );
+        var index = model.Blocks.ToList().FindIndex( passage => passage.TextContent.StartsWith( start, StringComparison.Ordinal ) );
         Assert.True( studio.Views[ side ].TryGetLaidOutDesignBlock( ( "second.xhtml", index ), out var block ), $"{side} has no passage {start}" );
-        return block!;
+        return block;
     }
 
     // #737, "represent gaps": the pane that lacks passages has a line between the two that are there, and the one that lacks words a mark

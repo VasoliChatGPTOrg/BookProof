@@ -10,14 +10,16 @@ public sealed partial class NavigationMap
     public NavigationTarget? MapReading( ReadingPosition reading, BookSide target )
     {
         var location = reading.Location;
-        if ( location.Side == target || Comparison is not { Matches.Count: > 0 } comparison || ProjectionOffset( location ) is not { } offset || PassageOf( location ) is not { } passage )
+        if ( location.Side == target || Comparison is not { Matches.Count: > 0 } || ProjectionOffset( location ) is not { } offset || PassageOf( location ) is not { } passage )
             return Map( location, target );
-        ComparedSide side = new( comparison, location.Side );
+        ComparedSide side = new( Comparison, location.Side );
         if ( offset == passage.Start && Counterpart( side, passage, target ) is { } counterpart )
+        {
             return counterpart with
             {
                 SpaceLeft = reading.SpaceLeft
             };
+        }
 
         // Code names the place in the text itself, Design the passage and the share of it above the viewport.
         var place = side.Spread( offset > passage.Start ? offset : passage.Start + reading.Fraction * ( passage.End - passage.Start ) );

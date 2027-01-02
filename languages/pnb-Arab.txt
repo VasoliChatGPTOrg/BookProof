@@ -4122,7 +4122,7 @@ RibbonText.RibbonAllPanels	سارے پینل
 RibbonText.RibbonPanelLayouts	پینلاں دے لے آؤٹ
 RibbonText.RibbonConfiguration	سیٹنگاں
 RibbonText.RibbonSemanticStructure	معنوی بنتر
-RibbonText.PurposeEdit	لکھت تے کوڈ سوਧو
+RibbonText.PurposeEdit	لکھت تے کوڈ سودھو
 RibbonText.PurposeCompare	سورس نال نال رکھ کے موازنہ کرو
 RibbonText.PurposeReading	پڑھو تے نوٹ پاؤ
 RibbonText.PurposePrint	صفے دی ترتیب دی جھلک ویکھو

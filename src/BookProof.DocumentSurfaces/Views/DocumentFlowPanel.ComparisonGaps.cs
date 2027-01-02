@@ -1,5 +1,3 @@
-using Avalonia.VisualTree;
-
 namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>A gap of the comparison in the Design flow: the block at it, the offset in the block's text and that text's length.</summary>
@@ -75,10 +73,10 @@ public sealed partial class DocumentFlowPanel
         // Close to the passage it precedes, so a printed page break in the middle of the same space stays readable. Empty rows begin with it: beside a whole
         // inserted page they can fill the screen (#738).
         var rows = EmptyRowsBefore( gap );
-        PrintedBreakPosition position = gap.Gap switch
+        var position = gap.Gap switch
         {
             { Passages: 0 } => WordGap(),
-            { Follows: true } => new( origin.Y + gap.Block.Bounds.Height + _paragraphGap / 4, null, 0 ),
+            { Follows: true } => new PrintedBreakPosition( origin.Y + gap.Block.Bounds.Height + _paragraphGap / 4, null, 0 ),
             _ => new( origin.Y + Math.Min( - _paragraphGap / 4, _paragraphGap / 2 - rows ), null, 0 )
         };
         return FlowItemOf( gap.Block ) is { } item ? InColumn( item, position ) : position;
@@ -96,8 +94,12 @@ public sealed partial class DocumentFlowPanel
     }
 
     /// <summary>The height of the empty rows that uniform typography puts before the passage after a gap.</summary>
-    private double EmptyRowsBefore( FlowComparisonGap gap ) =>
-        gap.Gap is { Passages: > 0, Follows: false } && ComparisonAlignment is { } alignment && FlowItemOf( gap.Block ) is { } item ? alignment.SpaceBefore( Children.IndexOf( item ) - DecoratorCount ) : 0;
+    private double EmptyRowsBefore( FlowComparisonGap gap )
+    {
+        if ( gap.Gap is not { Passages: > 0, Follows: false } || FlowItemOf( gap.Block ) is not { } item )
+            return 0;
+        return ComparisonAlignment?.SpaceBefore( Children.IndexOf( item ) - DecoratorCount ) ?? 0;
+    }
 
     /// <summary>A wedge under the line that points between the two words, as a proofreader marks an omission.</summary>
     private void DrawWedge( DrawingContext context, Pen pen, PrintedBreakPosition position )

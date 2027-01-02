@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
     {
         var side = State.ActiveSide;
         var path = State.ActivePath;
-        var focus = TopLevel.GetTopLevel( this )?.FocusManager.GetFocusedElement();
+        var focus = FocusedIn( this );
         var pdf = PdfFocused;
         var owner = ControlsText.Format( ShellText.SettingsChoice, ControlsText.Revision, Session.Project.After?.Name );
         var label = ControlsText.Format( ControlsText.TwoPartDetail, owner, UiText.WorkValidating );
@@ -112,7 +112,7 @@ public sealed partial class StudioWindow
 
         Task PresentAsync()
         {
-            if ( State.ActiveSide == side && State.ActivePath == path && PdfFocused == pdf && ReferenceEquals( focus, TopLevel.GetTopLevel( this )?.FocusManager.GetFocusedElement() ) )
+            if ( State.ActiveSide == side && State.ActivePath == path && PdfFocused == pdf && ReferenceEquals( focus, FocusedIn( this ) ) )
                 return FocusToolAsync( WorkspaceDockingState.ValidationPane );
             // A check started elsewhere may report its result, but must not move the reader back.
             GlobalStatus.Text = ControlsText.Format( ControlsText.TwoPartDetail, owner,
