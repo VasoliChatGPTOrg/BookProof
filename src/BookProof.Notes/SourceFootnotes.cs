@@ -37,7 +37,13 @@ public static class SourceFootnotes
             return new SourceFootnoteTarget( false, path, path, ( sources.NoteCount + 1 ).ToString( CultureInfo.InvariantCulture ), "", NoteSemantics.BacklinkLabel, 0 );
         var ( reference, body, backlinks ) = Contents( sources, context );
         var text = BodyText( body, backlinks );
-        return new( true, context.Reference.Path, context.Body.Path, reference.Value, text, backlinks.FirstOrDefault()?.Value ?? NoteSemantics.BacklinkLabel, context.Incoming.Length );
+        return new( true,
+            context.Reference.Path,
+            context.Body.Path,
+            reference.Value,
+            text,
+            SelectedBacklinks( sources, context, backlinks ).FirstOrDefault()?.Value ?? NoteSemantics.BacklinkLabel,
+            context.Incoming.Length );
     },
             ct );
 
@@ -108,10 +114,16 @@ public static class SourceFootnotes
             return null;
         NoteLocation reference;
         NoteLocation body;
+        NoteLocation[]? incoming = null;
         if ( FootnoteSources.IsNote( location.Span ) )
         {
             body = location;
-            reference = sources.Incoming( body ).OrderBy( item => item.Path, StringComparer.Ordinal ).ThenBy( item => item.Span.Start ).FirstOrDefault()
+            incoming = sources.Incoming( body );
+            // A plain reciprocal link names one of the references, even without epub:type.
+            var link = SourceXml.At( sources.Within( body ).Where( element => element.Local == HtmlTags.Anchor ), anchor, active );
+            var href = link?.Attribute( MarkupAttributes.Href, "" );
+            reference = incoming.FirstOrDefault( item => ReturnsTo( sources, path, href, item ) )
+                ?? incoming.OrderBy( item => item.Path, StringComparer.Ordinal ).ThenBy( item => item.Span.Start ).FirstOrDefault()
                 ?? throw new InvalidDataException( NotesErrors.FootnoteReferenceRequired );
         }
         else
@@ -125,7 +137,7 @@ public static class SourceFootnotes
         {
             throw new InvalidDataException( NotesErrors.FootnoteTargetInvalid );
         }
-        return new( reference, body, sources.Incoming( body ) );
+        return new( reference, body, incoming ?? sources.Incoming( body ) );
     }
 
     /// <summary>
@@ -253,7 +265,7 @@ public static class SourceFootnotes
                 ct );
             sources.Mark( context.Body.Path, body );
         }
-        foreach ( var backlink in backlinks )
+        foreach ( var backlink in SelectedBacklinks( sources, context, backlinks ) )
         {
             if ( backlink.Value == edit.Backlink )
                 continue;
@@ -275,8 +287,14 @@ public static class SourceFootnotes
         .Where( node => !node.Ancestors().Any( backlinks.Contains ) ).Select( node => node.Value ) );
 
     private static IEnumerable<XElement> Backlinks( FootnoteSources sources, NoteContext context, XElement body ) => body.Descendants().Where( element =>
-        FootnoteSources.IsBacklink( element ) || element.Name.LocalName == HtmlTags.Anchor && context.Incoming.Any( reference => reference.Span.Id is { } id &&
-            sources.Matches( context.Body.Path, ( string? ) element.Attribute( MarkupAttributes.Href ), reference.Path, id ) ) );
+        FootnoteSources.IsBacklink( element ) || element.Name.LocalName == HtmlTags.Anchor && context.Incoming.Any( reference =>
+            ReturnsTo( sources, context.Body.Path, ( string? ) element.Attribute( MarkupAttributes.Href ), reference ) ) );
+
+    private static IEnumerable<XElement> SelectedBacklinks( FootnoteSources sources, NoteContext context, XElement[] backlinks ) =>
+        backlinks.Where( link => ReturnsTo( sources, context.Body.Path, ( string? ) link.Attribute( MarkupAttributes.Href ), context.Reference ) );
+
+    private static bool ReturnsTo( FootnoteSources sources, string path, string? href, NoteLocation reference ) =>
+        reference.Span.Id is { } id && sources.Matches( path, href, reference.Path, id );
 
     private static void RepairBacklinks( FootnoteSources sources, NoteContext context, XElement body, string label, ValidationProfile profile )
     {
