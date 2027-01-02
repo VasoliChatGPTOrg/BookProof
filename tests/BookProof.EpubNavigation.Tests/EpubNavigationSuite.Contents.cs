@@ -93,6 +93,7 @@ public sealed partial class EpubNavigationSuite
         Assert.Equal( Map( 4 ).Replace( "<!--boundary-->", inserted + "<!--boundary-->", StringComparison.Ordinal ), updated );
         await session.UndoAsync( ct: token );
         Assert.Equal( original, session.Project.After!.GetResourceSource( ncx ) );
+        return;
 
         string Order( int order ) => numbered ? FormattableString.Invariant( $" playOrder='{order}'" ) : "";
 
