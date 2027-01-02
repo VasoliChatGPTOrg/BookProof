@@ -66,6 +66,7 @@ public sealed partial class StyleChecks
         Assert.True( Preserved( studio.Session.Project.Before!, preserved ) );
         UndoSingleStyleChange( studio, chapter.Path, source );
         studio.CloseTestSession();
+        return;
 
         string[] Classes( string id ) => GuiListElement( xml, id ).Attribute( MarkupAttributes.Class )!.Value.Split( ' ', StringSplitOptions.RemoveEmptyEntries );
     }

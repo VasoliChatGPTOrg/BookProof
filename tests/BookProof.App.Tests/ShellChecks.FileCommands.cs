@@ -156,6 +156,7 @@ public sealed partial class ShellChecks
         Assert.Contains( "Second correction", ReadChapter( copy ? working : destination ), StringComparison.Ordinal );
         Assert.Equal( copy ? copied : previous, File.ReadAllBytes( copy ? destination : working ) );
         studio.CloseTestSession();
+        return;
 
         string ReadChapter( string path ) => Task.Run( () => ReviewProject.LoadAsync( path ) ).GetAwaiter().GetResult().After!.GetDocumentSource( buffer.Path );
     }

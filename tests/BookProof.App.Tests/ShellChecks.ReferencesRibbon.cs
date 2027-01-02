@@ -436,6 +436,7 @@ public sealed partial class ShellChecks
         Assert.All( restored.Children.OfType<Button>(),
             row => Assert.Contains( row.ContextMenu!.Items.OfType<MenuItem>(), item => Equals( item.Header, ShellText.Unpin ) ) );
         SaveCapture( reopened, "win19-742-restored-pins.png" );
+        return;
 
         StudioWindow Start()
         {

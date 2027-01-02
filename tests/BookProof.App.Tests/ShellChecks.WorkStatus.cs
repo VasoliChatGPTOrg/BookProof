@@ -55,6 +55,7 @@ public sealed partial class ShellChecks
             Assert.Contains( studio.Session.Project.After!.Name, studio.GlobalStatus.Text!, StringComparison.Ordinal );
             Assert.Contains( ShellText.ValidationPanel, studio.GlobalStatus.Text!, StringComparison.Ordinal );
         }
+        return;
 
         void Select( BookSide side )
         {

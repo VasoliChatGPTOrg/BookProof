@@ -32,6 +32,7 @@ public sealed partial class ModuleChecks
         Assert.Empty( CommandSearch.Find( query, commands ) );
         Assert.Equal( find, Assert.Single( CommandSearch.Find( query, commands, null, Aliases ) ) );
         Assert.Empty( CommandSearch.Find( "traži sledeće", commands, null, Aliases ) );
+        return;
 
         static string? Aliases( Listing item ) => item.Id == "find" ? "Traži Pretraga" : null;
     }

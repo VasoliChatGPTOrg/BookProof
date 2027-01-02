@@ -62,6 +62,7 @@ public sealed partial class ReviewChecks
         var single = OpenNavigationRevision();
         Assert.True( single.SearchCommandsFor( "review-report" ).Single( match => match.Id == "review-report" ).DisabledReason == ReviewText.CompareBothBooksBeforeExportingTheReviewReport,
             "The review report was offered without a comparison" );
+        return;
 
         void ContinueReport( bool visibleOnly = false )
         {
