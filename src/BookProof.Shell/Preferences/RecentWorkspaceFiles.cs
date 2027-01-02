@@ -80,7 +80,7 @@ public sealed class RecentWorkspaceFiles( string settingsPath )
         if ( index < 0 || target < 0 || Math.Abs( index - target ) != 1 )
             return null;
         if ( entries[ index ].Pinned != entry.Pinned || entries[ target ].Pinned != entry.Pinned
-            || ( neighbor.Kind == RecentFileKind.Project ) != ( entry.Kind == RecentFileKind.Project ) )
+            || neighbor.Kind == RecentFileKind.Project != ( entry.Kind == RecentFileKind.Project ) )
             return null;
         var reordered = entries.ToArray();
         ( reordered[ index ], reordered[ target ] ) = ( reordered[ target ], reordered[ index ] );
