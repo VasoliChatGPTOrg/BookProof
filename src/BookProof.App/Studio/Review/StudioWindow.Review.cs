@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
         Panes.UpdateEditorViewCommands( Commands );
     }
 
-    /// <summary>Pages and the ruler apply to Design and Split; in Code their tips say so.</summary>
+    /// <summary>Pages and the ruler apply to Design and Split, and the ruler to the pages of a print; in Code their tips say so.</summary>
     private void UpdateRenderedLayoutCommands()
     {
         var code = State.Editor == EditorView.Code;
@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = reason is null;
-                ToolTip.SetTip( control, code ? UiText.AvailableInDesignOrSplitViewSourceCodeIs : id == "pages" ? UiText.ShowDocumentPages : UiText.ShowTheOptionalRuler );
+                ToolTip.SetTip( control, code && reason is not null ? UiText.AvailableInDesignOrSplitViewSourceCodeIs : id == "pages" ? UiText.ShowDocumentPages : UiText.ShowTheOptionalRuler );
             }
         }
     }

@@ -331,6 +331,12 @@ public sealed partial class DocumentSurfacesSuite() : ModuleBookFixture<ServiceP
             }
 
             Assert.True( refreshes == 4 && !router.HasHandler( "page-breaks-other" ) );
+            // #757: the pages of a print stand in the place of the editors, so their ruler does not depend on the editor view.
+            CommandRegistry<ICommandDeclaration> printing = new( () => null, () => [] );
+            new DocumentFlowCommands( () => view, () => pdf, () => design, key => key, () => true ).Register( printing,
+                new( Refresh, SelectScope, () => repaints ++, () => repaints ++, messages.Add ) );
+            Assert.True( printing.Unavailable( "ruler" ) is null && printing.Unavailable( "pages" ) is not null );
+
             state.Editor = EditorView.Split;
             design = true;
             var ruler = state.ShowRuler;

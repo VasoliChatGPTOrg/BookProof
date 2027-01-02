@@ -147,7 +147,8 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             RowDefinitions = new( "*,Auto,Auto" )
         };
         Place( grid, _thumbnails, 0, 0 );
-        Place( grid, _viewport, 0, 1 );
+        Rulers = new( _viewport, () => _viewport.IsVisible ? ShownUnits.FirstOrDefault( shown => shown.Unit == View.Unit ) : null );
+        Place( grid, Rulers, 0, 1 );
         Place( grid, _message, 0, 1 );
         Place( grid, _changesSection, 1, 0 );
         Place( grid, footer, 2, 0 );
@@ -203,6 +204,9 @@ public sealed class PrintPreviewPanel : Border, IDisposable
 
     /// <summary>What preparing the shown print changed in the book, listed below its units while the view asks for it (#427).</summary>
     public PrintChangesTable Changes { get; } = new();
+
+    /// <summary>The rulers beside the shown units, which the reader turns on and off (#757).</summary>
+    public PrintPreviewRulers Rulers { get; }
 
     /// <summary>The pages the profile has the output write (#418).</summary>
     public PrintOutputRange Range { get; private set; } = PrintOutputRange.Everything;

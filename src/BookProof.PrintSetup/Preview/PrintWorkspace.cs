@@ -148,6 +148,7 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
 
         PrintPreview.ShowRange( PrintOutputRange.Read( PrintSettings.Profile ) );
         var session = Session;
+        PrintPreview.Rulers.Show( session.Workspace.ShowRuler ? PrintSettingsPanel.UnitOf( PrintSettings.Profile ) : null );
         var source = PrintSourceStamp();
         var before = PrintPreview.View.Compare ? PrintBeforeAsked() : null;
         var editor = EditorPosition( session );

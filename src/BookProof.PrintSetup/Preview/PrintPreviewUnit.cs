@@ -38,7 +38,6 @@ public sealed partial class PrintPreviewUnit : Panel
     };
 
     private readonly GuideOverlay _overlay;
-    private double _pixelsPerMicrometer;
 
     internal PrintPreviewUnit( int unit, ImmutableArray<PrintGuide> guides, bool guidesShown )
     {
@@ -65,6 +64,9 @@ public sealed partial class PrintPreviewUnit : Panel
     public ImmutableArray<PrintGuide> Guides { get; }
 
     public bool GuidesShown => _overlay.IsVisible;
+
+    /// <summary>The scale the unit is shown at.</summary>
+    internal double PixelsPerMicrometer { get; private set; }
 
     /// <summary>Whether the unit is marked as one that differs between two compared prints.</summary>
     public bool Differs { get; private set; }
@@ -116,16 +118,16 @@ public sealed partial class PrintPreviewUnit : Panel
     {
         Width = points.Width * pixelsPerPoint;
         Height = points.Height * pixelsPerPoint;
-        _pixelsPerMicrometer = pixelsPerPoint / PrintArtifacts.MicrometersPerPoint;
+        PixelsPerMicrometer = pixelsPerPoint / PrintArtifacts.MicrometersPerPoint;
         _overlay.InvalidateVisual();
     }
 
     /// <summary>Where a guide lies on screen, from the unit's top-left corner.</summary>
     public Rect GuideBounds( PrintGuide guide ) =>
-        new( guide.Box.Left * _pixelsPerMicrometer,
-            guide.Box.Top * _pixelsPerMicrometer,
-            Math.Max( guide.Box.Width, 0 ) * _pixelsPerMicrometer,
-            Math.Max( guide.Box.Height, 0 ) * _pixelsPerMicrometer );
+        new( guide.Box.Left * PixelsPerMicrometer,
+            guide.Box.Top * PixelsPerMicrometer,
+            Math.Max( guide.Box.Width, 0 ) * PixelsPerMicrometer,
+            Math.Max( guide.Box.Height, 0 ) * PixelsPerMicrometer );
 
     protected override void OnPropertyChanged( AvaloniaPropertyChangedEventArgs change )
     {

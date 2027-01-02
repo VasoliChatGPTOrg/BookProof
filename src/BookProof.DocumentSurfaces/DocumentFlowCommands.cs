@@ -6,7 +6,9 @@ public sealed record DocumentFlowActions( Func<Task> Refresh, Func<BookViewScope
 
 public readonly record struct PageBreakChoice( string Id, PageBreakDisplay Display );
 
-public sealed class DocumentFlowCommands( Func<DocumentSurfacesSession?> current, Func<bool> pdfFocused, Func<bool> designVisible, Func<string, string> text )
+/// <param name="printShown">Whether the pages of the print stand in the place of the editors, where the ruler measures them in every editor view (#757).</param>
+public sealed class DocumentFlowCommands( Func<DocumentSurfacesSession?> current, Func<bool> pdfFocused, Func<bool> designVisible, Func<string, string> text,
+    Func<bool>? printShown = null )
 {
     private const string Pages = "pages";
     private const string Continuous = "continuous";
@@ -51,7 +53,7 @@ public sealed class DocumentFlowCommands( Func<DocumentSurfacesSession?> current
         router.Register( Hidden, () => ShowBreaks( Hidden ), BookUnavailable );
         router.Register( Markers,
             () => Change( state => state.PageBreaks = state.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden ) );
-        router.Register( Ruler, () => Change( state => state.ShowRuler = !state.ShowRuler ), () => DesignUnavailable( true ) );
+        router.Register( Ruler, () => Change( state => state.ShowRuler = !state.ShowRuler ), () => printShown?.Invoke() == true ? null : DesignUnavailable( true ) );
         router.Register( Chapter, () => actions.SetScope( BookViewScope.CurrentHtml ), ChapterUnavailable );
         router.Register( Book, () => actions.SetScope( BookViewScope.EntireEpub ), ScopeUnavailable );
         router.Register( Marks, () => ToggleGuide( true, actions ), BookUnavailable );

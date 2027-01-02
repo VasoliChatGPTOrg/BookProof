@@ -96,7 +96,8 @@ public sealed partial class StudioWindow
                 message => GlobalStatus.Text = message,
                 ApplyWrap,
                 SetActiveEditorAsync ) );
-        DocumentFlowCommands flow = new( () => TabSession, () => PdfFocused, () => Views[ State.ActiveSide ].DesignFlow is not null, UiText.Lookup );
+        DocumentFlowCommands flow = new( () => TabSession, () => PdfFocused, () => Views[ State.ActiveSide ].DesignFlow is not null, UiText.Lookup,
+            () => PrintPreviewOffered );
         flow.Register( _commandRouter, new( RefreshAfterStructureChangeAsync, SetBookScopeAsync, ApplyBoundaries, ApplyEditingGuides,
             message => GlobalStatus.Text = message ) );
         SelectionToolbar.Register( _commandRouter, () =>
