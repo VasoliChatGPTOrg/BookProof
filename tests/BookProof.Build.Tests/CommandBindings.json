@@ -18,6 +18,7 @@
   "src/BookProof.App/Studio/Documents/StudioWindow.ViewPreferences.cs": [
     "CreateZoomCommand -> command.Register(BookZoom.Capability)",
     "CreateZoomCommand -> command.Register(PdfZoom.Capability)",
+    "CreateZoomCommand -> command.Register(PreviewZoom)",
     "RegisterDocumentViewCommands -> Linked.Register(_commandRouter)",
     "RegisterDocumentViewCommands -> _commandRouter.Register(\"zoom-active\")",
     "RegisterDocumentViewCommands -> _commandRouter.Register(\"zoom-reset\")",
