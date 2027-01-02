@@ -11,7 +11,7 @@ public sealed class ZoteroCommandState( ReferenceProviders providers, bool isBro
 {
     public const string Library = "citation-library";
     public const string UpdateRecords = "zotero-update-records";
-    private const string Desktop = "zotero-connect";
+    public const string Desktop = "zotero-connect";
     public const string ConnectWeb = "zotero-web-connect";
     private const string RefreshWeb = "zotero-web-refresh";
     private const string DisconnectWeb = "zotero-web-disconnect";
@@ -49,6 +49,22 @@ public sealed class ZoteroCommandState( ReferenceProviders providers, bool isBro
         if ( isBrowser )
             return ZoteroUiText.ZoteroWebDesktopOnly;
         return Web.HasKey ? null : ZoteroUiText.ZoteroWebConnectFirst;
+    }
+
+    /// <summary>Whether Zotero Desktop is connected and, when it did not let its library be read the last time, why and what to do.</summary>
+    public string DesktopDescription
+    {
+        get
+        {
+            if ( DesktopUnavailable() is { } reason )
+                return reason;
+            if ( !providers.Desktop.Connected )
+                return ZoteroUiText.ZoteroDisconnected;
+            if ( providers.Desktop.LastAnswer == ReferenceProviderStatus.Connected )
+                return ZoteroUiText.ZoteroConnected;
+            var ( status, instructions ) = ZoteroUiText.DescribeDesktopStatus( providers.Desktop.LastAnswer );
+            return ControlsText.Format( ControlsText.TwoPartDetail, status, instructions );
+        }
     }
 
     public string WebDescription => Web.Status is { } status ? ZoteroUiText.DescribeWebStatus( status, Web.AccountName )

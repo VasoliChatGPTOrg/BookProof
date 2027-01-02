@@ -13,6 +13,9 @@ public sealed class ZoteroConnection( Func<bool> isConnected, Action<bool> saveC
     /// <summary>Whether the reader connected Zotero and has not disconnected it since.</summary>
     public bool Connected => isConnected();
 
+    /// <summary>What Zotero last answered; reading it asks nothing.</summary>
+    public ReferenceProviderStatus LastAnswer => _provider?.LastAnswer ?? ReferenceProviderStatus.Connected;
+
     /// <summary>Reads the library and remembers what it read for when Zotero stops answering.</summary>
     public ReferenceLibraryReader Reader => field ??= new( Provider );
 

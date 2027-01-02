@@ -20,6 +20,7 @@ public sealed class ZoteroLibraryDialog : DialogView
     private readonly ListBox _records;
     private readonly TextBlock _status = WrappedText( "" );
     private readonly Button _more;
+    private readonly Button _again;
     private readonly Button _add;
     private readonly ZoteroLibraryResults _results = new();
     // Session: kept, the dialog is modal and cancels it when it closes.
@@ -55,8 +56,9 @@ public sealed class ZoteroLibraryDialog : DialogView
         }, ReferenceUiText.CitationLinkRecords );
         Forms.Register( "ZoteroLibraryStatus", _status );
         _more = Forms.ActionButton( "ZoteroLibraryMore", ZoteroUiText.ZoteroLoadMore, () => Load( false, true ) );
+        _again = Forms.ActionButton( "ZoteroLibraryCheck", ZoteroUiText.ZoteroCheckAgain, () => Loading = ReadAgainAsync() );
         _add = Forms.Register( "ZoteroLibraryAdd", Forms.PrimaryButton( ZoteroUiText.ZoteroAddToProject, () => _results.Chosen.ToArray() ) );
-        Content = Forms.PreviewForm( [ DialogTitle( Title ), Pair( ZoteroUiText.ZoteroLibraryScope, _library, ZoteroUiText.ZoteroLibraryCollection, _collection ), _search, _status ], _add, _records, _more );
+        Content = Forms.PreviewForm( [ DialogTitle( Title ), Pair( ZoteroUiText.ZoteroLibraryScope, _library, ZoteroUiText.ZoteroLibraryCollection, _collection ), _search, _status ], _add, _records, _again, _more );
 
         _library.SelectionChanged += ( _, _ ) => Loading = ChangeLibraryAsync();
         _collection.SelectionChanged += ( _, _ ) => Load( false, false );
@@ -88,26 +90,56 @@ public sealed class ZoteroLibraryDialog : DialogView
         if ( _disposed )
             return;
         var token = Replace();
-        var source = Source;
-        ImmutableArray<ReferenceCollection> collections = [];
-        try
-        {
-            collections = await Task.Run( () => source.Reader.Provider.CollectionsAsync( source.Library.Id, token ), token );
-        }
-        catch ( Exception error ) when ( error is ReferenceProviderException or OperationCanceledException )
-        {
-            if ( token.IsCancellationRequested )
-                return;
-        }
-
+        var collections = await CollectionsAsync( token );
         if ( token.IsCancellationRequested )
             return;
+        ShowCollections( collections ?? [], null );
+        await LoadAsync( false, 0, token );
+    }
+
+    /// <summary>Asks Zotero again for the page it did not give, and for the collections; the search, the collection and the chosen records stay.</summary>
+    private async Task ReadAgainAsync()
+    {
+        if ( _disposed || _results.RetryStart is not { } start )
+            return;
+        var token = Replace();
+        if ( await CollectionsAsync( token ) is { } collections && !token.IsCancellationRequested )
+        {
+            ShowCollections( collections, Collection );
+        }
+        if ( token.IsCancellationRequested )
+            return;
+        await LoadAsync( false, start, token );
+        if ( !token.IsCancellationRequested && _results.RetryStart is null )
+        {
+            // The button that was pressed is gone.
+            _search.Focus();
+        }
+    }
+
+    private string? Collection => ( _collection.SelectedItem as DialogOption<string?> )?.Value;
+
+    private void ShowCollections( ImmutableArray<ReferenceCollection> collections, string? chosen )
+    {
         _showing = true;
         DialogOption<string?>[] choices = [ new( null, ZoteroUiText.ZoteroAllItems ), .. collections.Select( collection => new DialogOption<string?>( collection.Key, collection.Name ) ) ];
         _collection.ItemsSource = choices;
-        _collection.SelectedIndex = 0;
+        _collection.SelectedIndex = Math.Max( 0, Array.FindIndex( choices, choice => choice.Value == chosen ) );
         _showing = false;
-        await LoadAsync( false, 0, token );
+    }
+
+    /// <summary>The collections of the chosen library, or null when it cannot be read or a newer request replaced this one.</summary>
+    private async Task<ImmutableArray<ReferenceCollection>?> CollectionsAsync( CancellationToken token )
+    {
+        var source = Source;
+        try
+        {
+            return await Task.Run( () => source.Reader.Provider.CollectionsAsync( source.Library.Id, token ), token );
+        }
+        catch ( Exception error ) when ( error is ReferenceProviderException or OperationCanceledException )
+        {
+            return null;
+        }
     }
 
     /// <summary>A text box also reports its first, unchanged text after it opens. That report must not replace the read in progress.</summary>
@@ -145,7 +177,7 @@ public sealed class ZoteroLibraryDialog : DialogView
             }
 
             var source = Source;
-            var query = new ReferenceQuery( source.Library.Id, ( _collection.SelectedItem as DialogOption<string?> )?.Value, _search.Text, start );
+            var query = new ReferenceQuery( source.Library.Id, Collection, _search.Text, start );
             var reading = await Task.Run( () => source.Reader.ReadAsync( query, token ), token );
             if ( token.IsCancellationRequested )
                 return;
@@ -194,5 +226,6 @@ public sealed class ZoteroLibraryDialog : DialogView
         _add.IsEnabled = _results.Chosen.Count > 0;
         _add.Content = _results.Chosen.Count > 0 ? ErrorText.Format( ZoteroUiText.ZoteroAddCountToProject, _results.Chosen.Count ) : ZoteroUiText.ZoteroAddToProject;
         _more.IsEnabled = !_pending && _results.NextStart is not null;
+        _again.IsVisible = _results.RetryStart is not null;
     }
 }

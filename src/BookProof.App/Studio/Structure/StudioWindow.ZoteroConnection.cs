@@ -21,21 +21,28 @@ public sealed partial class StudioWindow
     partial void RegisterZoteroCommands()
     {
         ZoteroWorkflow.Register( _commandRouter.Register, RevisionUnavailable, BrowseZoteroLibraryAsync, UpdateZoteroRecordsAsync );
-        ContentControlsChanged += ShowZoteroWebState;
+        ContentControlsChanged += ShowZoteroState;
     }
 
     /// <summary>
-    /// Shows the web API's true state on its ribbon command, as help text and in the tooltip, which also appears while
-    /// the command is unavailable because a key is connected.
+    /// Shows the true state of Zotero Desktop and of the web API on the ribbon command that connects each, as help text and in the
+    /// tooltip, which also appears while the command is unavailable because a key is connected.
     /// </summary>
-    private void ShowZoteroWebState()
+    private void ShowZoteroState()
     {
-        var state = ZoteroWorkflow.State.WebDescription;
-        foreach ( var control in Commands.GetValueOrDefault( ZoteroCommandState.ConnectWeb ) ?? [] )
+        var state = ZoteroWorkflow.State;
+        ShowOn( ZoteroCommandState.Desktop, UiText.ZoteroConnectionTitle, state.DesktopDescription );
+        ShowOn( ZoteroCommandState.ConnectWeb, UiText.ZoteroWebConnectionTitle, state.WebDescription );
+        return;
+
+        void ShowOn( string id, string title, string description )
         {
-            AutomationProperties.SetHelpText( control, state );
-            ToolTip.SetShowOnDisabled( control, true );
-            ToolTip.SetTip( control, UiText.Format( ControlsText.TwoPartDetail, CommandTip( ZoteroCommandState.ConnectWeb, UiText.ZoteroWebConnectionTitle ), state ) );
+            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            {
+                AutomationProperties.SetHelpText( control, description );
+                ToolTip.SetShowOnDisabled( control, true );
+                ToolTip.SetTip( control, UiText.Format( ControlsText.TwoPartDetail, CommandTip( id, title ), description ) );
+            }
         }
     }
 
@@ -57,7 +64,13 @@ public sealed partial class StudioWindow
         var result = updateMetadata
             ? new ZoteroMetadataRefreshWorkflow( providers, Current, refresh => _runtime.ZoteroDialogs.UpdateRecordsAsync( this, refresh ) ).RunAsync( work.Token )
             : new ZoteroLibraryWorkflow( providers, Current, ( libraries, project ) => _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) ).RunAsync( work.Token );
-        if ( await result is not { } message )
+        var message = await result;
+        if ( !_closed )
+        {
+            // The library answered or did not while it was read, also when nothing was chosen.
+            ShowZoteroState();
+        }
+        if ( message is null )
             return;
         UpdateContentCommands();
         GlobalStatus.Text = message;

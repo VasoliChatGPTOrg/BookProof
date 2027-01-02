@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+
 
 
 namespace Vipl.BookProof.App.Tests;
@@ -217,6 +219,83 @@ public sealed partial class ReferenceChecks
         Assert.True( ReferenceEquals( replacement, project.After ) && ReferenceEquals( library, project.Citations ) );
         Assert.True( session.ChangeVersion == version && session.HistoryCount == 0 );
     } );
+
+    // Issue #754: "Browse sources without modifying text. Insert a chosen citation at the saved caret. Show Zotero connection state and preserve
+    // local work during disconnect and retry." Without Check again a reader whose Zotero came back had to change the search to read it, and the
+    // ribbon said nothing of a connected Zotero that does not answer.
+    [ AvaloniaFact( DisplayName = "Browsing Zotero through a lost connection keeps the draft, the caret and the chosen records, and the citation goes to that caret" ) ]
+    [ Trait( "Category", "WindowsAcceptance" ) ]
+    public void ZoteroRetryKeepsLocalWork()
+    {
+        const string late = "Annual report 150", typed = "A draft. ";
+        ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
+        var ( studio, code, original ) = OpenCitationInsertion( withRecords: false );
+        try
+        {
+            string? Shown() => AutomationProperties.GetHelpText( studio.Commands[ "zotero-connect" ][ 0 ] );
+            Assert.Equal( ZoteroUiText.ZoteroDisconnected, Shown() );
+            SetZoteroConnected( studio, true );
+            Assert.Equal( ZoteroUiText.ZoteroConnected, Shown() );
+            code.Document.Insert( original.IndexOf( "As", StringComparison.Ordinal ), typed );
+            code.CaretOffset = code.Text.IndexOf( CitationInsertCaret, StringComparison.Ordinal );
+            Dispatcher.UIThread.RunJobs();
+            var ( draft, caret, citations ) = ( code.Text, code.CaretOffset, studio.Session.Project.Citations );
+
+            var ( command, dialog, records ) = OpenKantEditions( studio );
+            var again = Find<Button>( dialog, "ZoteroLibraryCheck" );
+            Find<ComboBox>( dialog, "ZoteroLibraryCollection" ).SelectedIndex = 1;
+            Read();
+            records.SelectedIndex = 0;
+            Assert.False( again.IsVisible );
+            ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
+            Read( () => Find<TextBox>( dialog, "ZoteroLibrarySearch" ).Text = late );
+            Assert.True( again.IsVisible && records.ItemCount == 0, "A lost connection does not offer another check" );
+            SaveCapture( dialog, "win19-754-library-offline.png" );
+            Read( () => ClickNamed( dialog, "ZoteroLibraryCheck" ) );
+            Assert.Equal( ( true, ZoteroUiText.ZoteroLibraryOfflineEmpty ), ( again.IsVisible, DialogText( dialog, "ZoteroLibraryStatus" ) ) );
+            ScriptedZotero.State = ReferenceProviderStatus.Connected;
+            Read( () => ClickNamed( dialog, "ZoteroLibraryCheck" ) );
+            Assert.Equal( ( false, ZoteroUiText.ZoteroLibraryEmpty ), ( again.IsVisible, DialogText( dialog, "ZoteroLibraryStatus" ) ) );
+            Assert.Equal( 1, Find<ComboBox>( dialog, "ZoteroLibraryCollection" ).SelectedIndex );
+            Read( () => Find<ComboBox>( dialog, "ZoteroLibraryCollection" ).SelectedIndex = 0 );
+            Assert.Equal( 1, records.ItemCount );
+            Assert.Equal( UiText.Format( ZoteroUiText.ZoteroAddCountToProject, 1 ), Find<Button>( dialog, "ZoteroLibraryAdd" ).Content );
+
+            // Zotero closes again while the reader leaves the library without a choice.
+            ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
+            Read( () => Find<TextBox>( dialog, "ZoteroLibrarySearch" ).Text = "авлија" );
+            dialog.Close();
+            Pump( command );
+            Assert.Equal( UiText.Format( ControlsText.TwoPartDetail, ZoteroUiText.ZoteroStatusNotRunning, ZoteroUiText.ZoteroStartInstructions ), Shown() );
+            Assert.Equal( ( draft, caret ), ( code.Text, code.CaretOffset ) );
+            Assert.Same( citations, studio.Session.Project.Citations );
+
+            ScriptedZotero.State = ReferenceProviderStatus.Connected;
+            ( command, dialog, records ) = OpenKantEditions( studio );
+            records.SelectedIndex = 1;
+            ClickNamed( dialog, "ZoteroLibraryAdd" );
+            Pump( command );
+            Assert.Equal( ZoteroUiText.ZoteroConnected, Shown() );
+            Assert.Equal( ( draft, caret ), ( code.Text, code.CaretOffset ) );
+            SetZoteroConnected( studio, false );
+            Assert.Equal( ZoteroUiText.ZoteroDisconnected, Shown() );
+
+            AnswerCitation( studio, CitationPlacement.AtCaret );
+            Execute( studio, "add-citation" );
+            Assert.Equal( draft.Insert( caret, "<span id=\"bookproof-citation-1\">(Kant, 1787)</span>" ), studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text );
+
+            void Read( Action? act = null )
+            {
+                act?.Invoke();
+                Dispatcher.UIThread.RunJobs();
+                WaitForUi( () => ViewOf<ZoteroLibraryDialog>( dialog ).Loading.IsCompleted );
+            }
+        }
+        finally
+        {
+            CloseZoteroLibraryWorkspace( studio );
+        }
+    }
 
     private static void CloseZoteroLibraryWorkspace( StudioWindow studio )
     {

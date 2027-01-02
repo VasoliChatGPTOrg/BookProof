@@ -23,6 +23,12 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
     private readonly HttpMessageInvoker _transport;
     private readonly Uri _endpoint;
 
+    // Requests run on other threads than the interface that reads the answer.
+    private volatile ReferenceProviderStatus _answer = ReferenceProviderStatus.Connected;
+
+    /// <summary>What Zotero last answered. Before the first request nothing speaks against the connection.</summary>
+    public ReferenceProviderStatus LastAnswer => _answer;
+
     /// <summary>
     /// A provider that sends through <paramref name="transport"/>. An <paramref name="endpoint"/> that is not a loopback
     /// HTTP address is refused, so the desktop library is never read from another machine.
@@ -41,6 +47,13 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
     }
 
     public async Task<ReferenceProviderState> CheckAsync( CancellationToken ct = default )
+    {
+        var state = await AskAsync( ct ).ConfigureAwait( false );
+        _answer = state.Status;
+        return state;
+    }
+
+    private async Task<ReferenceProviderState> AskAsync( CancellationToken ct )
     {
         try
         {
@@ -80,11 +93,24 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
     /// <summary>The body of a successful API response and the size of the whole result it is a page of.</summary>
     private async Task<( ReadOnlyMemory<byte> Json, int Total )> ReadAsync( string path, CancellationToken ct )
     {
-        using var response = await SendAsync( path, ct ).ConfigureAwait( false );
-        var status = StatusOf( response );
-        return status != ReferenceProviderStatus.Connected
-            ? throw new ReferenceProviderException( status, ZoteroErrors.ReferenceProviderInvalidResponse )
-            : ( await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ZoteroErrors.ReferenceProviderNotRunning, ct ).ConfigureAwait( false ), ZoteroHttp.Total( response ) );
+        try
+        {
+            using var response = await SendAsync( path, ct ).ConfigureAwait( false );
+            var status = StatusOf( response );
+            if ( status != ReferenceProviderStatus.Connected )
+            {
+                throw new ReferenceProviderException( status, ZoteroErrors.ReferenceProviderInvalidResponse );
+            }
+
+            var body = await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ZoteroErrors.ReferenceProviderNotRunning, ct ).ConfigureAwait( false );
+            _answer = status;
+            return ( body, ZoteroHttp.Total( response ) );
+        }
+        catch ( ReferenceProviderException error )
+        {
+            _answer = error.Status;
+            throw;
+        }
     }
 
     /// <summary>What an API response says about the provider: closed to other applications, another API version, or readable.</summary>
