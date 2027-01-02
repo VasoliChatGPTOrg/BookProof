@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
@@ -9,6 +10,51 @@ namespace Vipl.BookProof.App.Tests;
 
 public sealed partial class EditingChecks
 {
+    // #730. A real click, split and paste must share the same draft without moving the next page anchor.
+    [ AvaloniaFact( DisplayName = "Undo after a Design paste preserves Serbian typing, the split, inline markup and page identity" ) ]
+    public void PasteAfterSerbianSplit()
+    {
+        const string markup = """<p id="design-input"><em id="phrase">Prva reč</em><span role="doc-pagebreak" id="page-730" aria-label="730"></span> dalje.</p>""";
+        var ( studio, buffer, paragraph ) = OpenDesignInput( markup );
+        var neighbor = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+        var untouched = neighbor.Draft;
+        ClickDesignText( studio, paragraph.Display, "reč" );
+        studio.KeyTextInput( "српска " );
+        var typed = buffer.Draft;
+        Assert.Contains( "Prva српска reč", typed, StringComparison.Ordinal );
+        PressDesignEnter( studio, buffer, "српска </em></p><p" );
+        var split = buffer.Draft;
+        PasteWithKeyboard( studio, "друга " );
+        Assert.Contains( "друга ", buffer.Draft, StringComparison.Ordinal );
+        Execute( studio, "undo" );
+        Assert.Equal( split, buffer.Draft );
+        var elements = XDocument.Parse( split ).Descendants();
+        var marker = elements.Single( element => element.Attribute( "id" )?.Value == "page-730" );
+        Assert.Equal( "doc-pagebreak", marker.Attribute( "role" )?.Value );
+        Assert.Equal( "730", marker.Attribute( "aria-label" )?.Value );
+        Assert.Equal( "reč", marker.ElementsBeforeSelf().Single().Value );
+        Assert.Equal( "Prva српска ", elements.Single( element => element.Attribute( "id" )?.Value == "phrase" ).Value );
+        Execute( studio, "undo" );
+        Assert.Equal( typed, buffer.Draft );
+        Assert.Equal( untouched, neighbor.Draft );
+    }
+
+    // #730. A keyboard or pointer user inspecting the last valid paragraph needs the same reason.
+    [ AvaloniaFact( DisplayName = "Split explains read-only Design paragraphs after an invalid edit" ) ]
+    public void InvalidDesignParagraphHelp()
+    {
+        var ( studio, buffer, _ ) = OpenDesignInput();
+        Execute( studio, "view-code" );
+        studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text = "<html";
+        Execute( studio, "view-split" );
+        var preview = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
+            .Single( text => text.Inlines?.Text?.Contains( "ЉЊЋЏ", StringComparison.Ordinal ) == true );
+        var reason = UiText.Format( DocumentSurfacesText.LastValidDesignPreview, buffer.Path );
+        Assert.Equal( reason, AutomationProperties.GetHelpText( preview ) );
+        Assert.Equal( reason, ToolTip.GetTip( preview ) as string );
+        Assert.Equal( "<html", buffer.Draft );
+    }
+
     [ AvaloniaFact( DisplayName = "Design typing debounces draft analysis and retains the editor focus and unapplied source" ) ]
     public void DesignTypingDebouncesAnalysis()
     {
@@ -60,13 +106,8 @@ public sealed partial class EditingChecks
         Pump( cut );
         Assert.True( cut.GetAwaiter().GetResult()?.Replace( "\r\n", "\n", StringComparison.Ordinal ) == "ćžšđ\nЉЊЋ", "Cut lost part of the selected Unicode text" );
 
-        Pump( clipboard.SetTextAsync( "Đorđe и Његош" ) );
-        ( ( ScriptedClipboard ) studio.ClipboardService ).Read = () => new WorkspaceClipboard().ReadAsync( studio, CancellationToken.None );
-        studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
-        KeyStroke( studio, Key.V, TextBoxCommandKey, PhysicalKey.V, "v" );
-        PumpCommand( studio );
-        paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
-            .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );
+        PasteWithKeyboard( studio, "Đorđe и Његош" );
+        paragraph = DesignParagraphWithId( studio, "design-input" );
         editor = paragraph.Editor;
         Assert.True( editor is { IsKeyboardFocusWithin: true, Text: "Start čĐorđe и ЊегошЏ finish." }, "Paste did not resume typing at the edited paragraph" );
         var pastedStrong = XDocument.Parse( buffer.Draft ).Descendants( XName.Get( HtmlTags.Strong, XmlNamespaces.Xhtml ) ).Single();
@@ -336,17 +377,21 @@ public sealed partial class EditingChecks
             studio.EditorHost.GetVisualDescendants().OfType<DesignParagraphTextBox>().Any( editor => editor.IsKeyboardFocusWithin ) );
     }
 
-    private ( StudioWindow Studio, SourceBuffer Buffer, EditableDesignParagraph Paragraph ) OpenDesignInput()
+    private static void PasteWithKeyboard( StudioWindow studio, string text )
+    {
+        Pump( studio.Clipboard!.SetTextAsync( text ) );
+        ( ( ScriptedClipboard ) studio.ClipboardService ).Read = () => new WorkspaceClipboard().ReadAsync( studio, CancellationToken.None );
+        studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
+        KeyStroke( studio, Key.V, TextBoxCommandKey, PhysicalKey.V, "v" );
+        PumpCommand( studio );
+    }
+
+    private ( StudioWindow Studio, SourceBuffer Buffer, EditableDesignParagraph Paragraph ) OpenDesignInput(
+        string markup = """<p id="design-input">Start <strong>čćžšđ</strong><br/><em>ЉЊЋЏ</em> finish.</p>""" )
     {
         const string path = "book.xhtml";
-        const string markup = """<p id="design-input">Start <strong>čćžšđ</strong><br/><em>ЉЊЋЏ</em> finish.</p>""";
-        var revision = NavigationBook();
-        var source = revision.GetDocumentSource( path ).Replace( "</body>", markup + "</body>" );
-        Pump( revision.ReplaceDocumentSourceAsync( path, source ) );
-        var studio = OpenRevision( revision );
-        Execute( studio, "current-html", "view-design" );
-        var paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
-            .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );
+        var ( studio, _ ) = OpenDesignWithBody( path, markup );
+        var paragraph = DesignParagraphWithId( studio, "design-input" );
         return ( studio, studio.Session.Open( BookSide.Revision, path ), paragraph );
     }
 }

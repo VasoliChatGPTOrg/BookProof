@@ -235,19 +235,21 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var buffer = document.Buffer;
         var refreshingDisplay = new StrongBox<bool>();
         BindDesignDisplay( document, blockIndex, element, display, refreshingDisplay );
-        if ( buffer.ReadOnly || buffer.Error is not null )
-            return display;
-        if ( !DesignTextRenderer.HasUnrenderedText( element ) && document.Model.CanEditBlock( element ) )
+        if ( !buffer.ReadOnly && buffer.Error is null && !DesignTextRenderer.HasUnrenderedText( element ) && document.Model.CanEditBlock( element ) )
             return DesignParagraphEditor( document, blockIndex, element, display, renderer, positions, refreshingDisplay );
-        var help = DocumentModelErrors.DesignMarkupRequiresCodeEditing;
+        var help = buffer switch
+        {
+            { ReadOnly: true } => ControlsText.Format( DocumentSurfacesText.ReadOnlyOriginalSelectTextToCopy, buffer.Path, host.CopyShortcut ),
+            { Error: not null } => ControlsText.Format( DocumentSurfacesText.LastValidDesignPreview, buffer.Path ),
+            _ => DocumentModelErrors.DesignMarkupRequiresCodeEditing
+        };
         ToolTip.SetTip( display, help );
         AutomationProperties.SetHelpText( display, help );
         return display;
     }
 
-    private void AttachOriginalReading( SelectableTextBlock display, SourceBuffer buffer )
+    private static void AttachOriginalReading( SelectableTextBlock display )
     {
-        AutomationProperties.SetHelpText( display, ControlsText.Format( DocumentSurfacesText.ReadOnlyOriginalSelectTextToCopy, buffer.Path, host.CopyShortcut ) );
         var copy = new MenuItem
         {
             Header = DocumentSurfacesText.CopySelectedText
@@ -309,7 +311,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         host.AttachDraftHistory( display, buffer, EditorView.Design );
         if ( buffer.ReadOnly )
         {
-            AttachOriginalReading( display, buffer );
+            AttachOriginalReading( display );
         }
     }
 
