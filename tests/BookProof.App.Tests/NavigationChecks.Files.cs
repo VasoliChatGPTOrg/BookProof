@@ -12,6 +12,29 @@ public sealed partial class NavigationChecks
         return ( studio, Snapshot( studio.Session.Project.After! ), Find<TreeView>( studio, "StudioBookTree" ) );
     }
 
+    // #728. Selecting a Files node navigates by package path and leaves the book strip intact.
+    [ AvaloniaFact( DisplayName = "Files selects only the requested chapter and keeps its book tab" ) ]
+    public void SelectsFileInBook()
+    {
+        var ( studio, original, tree ) = OpenNavigationBookTree();
+        Execute( studio, "workspace-edit" );
+        studio.State.Scope = BookViewScope.CurrentHtml;
+        foreach ( var path in new[] { "second.xhtml", "book.xhtml" } )
+        {
+            SelectRevisionFile( tree, path );
+            Pump( studio.WhenIdleAsync() );
+            Assert.Equal( path, studio.State.ActivePath );
+            var row = Assert.IsType<TreeViewItem>( tree.SelectedItem );
+            var location = Assert.IsType<DocumentLocation>( row.Tag );
+            Assert.Equal( path, location.Path );
+            Assert.Equal( BookSide.Revision, location.Side );
+            Assert.Contains( path, Assert.IsType<string>( row.Header ), StringComparison.Ordinal );
+            Assert.True( studio.BookTabs.IsVisible );
+            Assert.Equal( BookSide.Revision, Assert.IsType<TabItem>( studio.BookTabs.SelectedItem ).Tag );
+        }
+        Assert.True( Preserved( studio.Session.Project.After!, original ) );
+    }
+
     // #39 (fe7d0cf7), #646 and #648. An old add or rename dialog cannot modify another book at the same chapter path.
     [ AvaloniaTheory( DisplayName = "A late file name leaves the replacement revision unchanged" ) ]
     [ InlineData( "file-add-document" ), InlineData( "file-rename" ) ]

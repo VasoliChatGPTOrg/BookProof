@@ -10,6 +10,36 @@ namespace Vipl.BookProof.Navigation.Tests;
 // (evidence on #63) attaching all their nodes again took seconds, so what did not change has to stay, and what did change has to be shown.
 public sealed partial class NavigationSuite
 {
+    // #728. A title is not an identifier. Keep the package paths and spine order even when the titles coincide.
+    [ AvaloniaFact( DisplayName = "Files distinguish identical chapter titles by path in spine order and keep the last valid title" ) ]
+    public async Task DuplicateFileTitles()
+    {
+        const string first = "z/one.xhtml";
+        const string next = "a/one.xhtml";
+        EditingSession session = new();
+        session.SetBook( Revision, await ChapterBook( ( first, "<p>One</p>" ), ( next, "<p>Two</p>" ) ) );
+        ResourceExplorer explorer = new( () => session );
+        TreeView tree = new();
+        foreach ( var path in new[] { first, next } )
+        {
+            var draft = session.Open( Revision, path );
+            draft.Update( draft.Draft.Replace( $"<title>{path}</title>", "<title>Shared</title>", StringComparison.Ordinal ) );
+        }
+        explorer.Refresh( tree, null );
+        Assert.Equal( [ first, next ], Paths( tree ) );
+        foreach ( var path in Paths( tree ) )
+        {
+            var caption = Assert.IsType<string>( FileNode( tree, path ).Header );
+            Assert.Contains( "Shared", caption, StringComparison.Ordinal );
+            Assert.Contains( path, caption, StringComparison.Ordinal );
+        }
+        var selected = FileNode( tree, next );
+        session.Open( Revision, first ).Update( "<html" );
+        explorer.Refresh( tree, null );
+        Assert.Contains( "Shared", Assert.IsType<string>( FileNode( tree, first ).Header ), StringComparison.Ordinal );
+        Assert.Same( selected, FileNode( tree, next ) );
+    }
+
     private const string Second = "second.xhtml";
 
     [ AvaloniaFact( DisplayName = "The resource tree keeps the nodes of files that did not change and shows the headings of a draft" ) ]

@@ -22,9 +22,13 @@ public static partial class SourceOutline
     private const int OutlineExcerptLength = 80;
 
     /// <summary>Parse source references rather than searching for heading text or duplicate identifiers.</summary>
-    public static IReadOnlyList<SourceLandmark> Read( string source )
+    public static IReadOnlyList<SourceLandmark> Read( string source ) => Read( source, out _ );
+
+    /// <summary>The file label and its outline describe the same valid source, including uncommitted edits.</summary>
+    public static IReadOnlyList<SourceLandmark> Read( string source, out string? title )
     {
         using var dom = SourceDom.Parse( source );
+        title = dom.QuerySelector( HtmlGrammar.TitleSelector )?.TextContent.Trim();
         return dom.All
             .Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
             .Select( e =>

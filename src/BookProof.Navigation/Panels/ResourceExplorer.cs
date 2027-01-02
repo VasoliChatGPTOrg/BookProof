@@ -196,21 +196,25 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
             return previous.Node;
         var location = new DocumentLocation( side, resource.Path );
         var role = shown.ReadOnly ? ControlsText.ReadOnly : NavigationText.EditableRevision;
-        var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? NavigationText.AuxiliaryPrefix : "" ) + resource.Path;
+        string? heading = null;
+        var outline = shown.Source is { } source ? SourceOutline.Read( source, out heading ) : null;
+        var label = string.IsNullOrWhiteSpace( heading ) || heading == resource.Path
+            ? resource.Path : ControlsText.Format( ControlsText.TwoPartDetail, heading, resource.Path );
+        var title = ( resource.SpineIndex is { } index ? $"{index:00} · " : resource.IsContent ? NavigationText.AuxiliaryPrefix : "" ) + label;
         var file = Node( tree, title, resource.IsText ? location : new ExplorerResource( side, resource.Path ), 3, known && previous.Node.IsExpanded );
-        Describe( file, ControlsText.Format( NavigationText.ExplorerResourceDescription, side, resource.Path, role, resource.MediaType, resource.ByteLength ) );
-        if ( shown.Source is { } source )
+        Describe( file, ControlsText.Format( NavigationText.ExplorerResourceDescription, side, label, role, resource.MediaType, resource.ByteLength ) );
+        if ( outline is not null )
         {
-            AddHeadings( tree, file, location, source, shown.Revision, role );
+            AddHeadings( tree, file, location, outline, shown.Revision, role );
         }
 
         _files[ ( side, resource.Path ) ] = ( shown, file );
         return file;
     }
 
-    private void AddHeadings( TreeView tree, TreeViewItem file, DocumentLocation location, string source, int revision, string role )
+    private void AddHeadings( TreeView tree, TreeViewItem file, DocumentLocation location, IReadOnlyList<SourceLandmark> outline, int revision, string role )
     {
-        foreach ( var mark in SourceOutline.Read( source ) )
+        foreach ( var mark in outline )
         {
             var heading = Node( tree, mark.Label, new ExplorerHeading( location with
             {
