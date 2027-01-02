@@ -35,21 +35,23 @@ public sealed partial class EpubStructureEditor<TOwner>
 
         async Task<EpubFileChange?> ChangeAsync()
         {
-            if ( action is EpubFileAction.MoveUp or EpubFileAction.MoveDown )
-            {
-                if ( file() is not { } pathToMove || files.Revision is not { } revision )
-                    return null;
-                var session = Session;
-                var version = session.ChangeVersion;
-                var snapshot = await session.ReadRevisionAsync();
-                var review = await Task.Run( () => SpineMoveReview.Read( snapshot, pathToMove, action == EpubFileAction.MoveUp ) );
-                if ( !Current() || !await host.Dialogs.ReviewSpineMoveAsync( host.Owner, review ) || !Current() )
-                    return null;
-
-                bool Current() => !host.Closed && ReferenceEquals( session, Session ) && ReferenceEquals( files, host.Files )
-                    && ReferenceEquals( revision, files.Revision ) && version == session.ChangeVersion && file() == pathToMove;
-            }
+            if ( action is EpubFileAction.MoveUp or EpubFileAction.MoveDown && !await ConfirmMoveAsync() )
+                return null;
             return await files.ChangeAsync( action, file, ChooseFileNameAsync );
+        }
+
+        async Task<bool> ConfirmMoveAsync()
+        {
+            if ( file() is not { } pathToMove || files.Revision is not { } revision )
+                return false;
+            var session = Session;
+            var version = session.ChangeVersion;
+            var snapshot = await session.ReadRevisionAsync();
+            var review = await Task.Run( () => SpineMoveReview.Read( snapshot, pathToMove, action == EpubFileAction.MoveUp ) );
+            return Current() && await host.Dialogs.ReviewSpineMoveAsync( host.Owner, review ) && Current();
+
+            bool Current() => !host.Closed && ReferenceEquals( session, Session ) && ReferenceEquals( files, host.Files )
+                && ReferenceEquals( revision, files.Revision ) && version == session.ChangeVersion && file() == pathToMove;
         }
     }
 

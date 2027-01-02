@@ -108,7 +108,7 @@ public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList
         return Search( query, extra.Concat( additional ), Active, Keywords );
 
         bool Active( CommandDefinition command ) => controls.TryGetValue( command.Id, out var placed ) &&
-            placed.Any( control => control.IsEffectivelyEnabled && control.IsEffectivelyVisible && control.IsAttachedToVisualTree() );
+            placed.Any( control => control is { IsEffectivelyEnabled: true, IsEffectivelyVisible: true } && control.IsAttachedToVisualTree() );
 
         string? Keywords( CommandDefinition command ) => alias( command.Id ) ??
             ( controls.TryGetValue( command.Id, out var placed ) ? PlacedTitle( placed ) : null );
