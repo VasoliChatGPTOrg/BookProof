@@ -19,7 +19,7 @@ public static class ResourceEdits
                     await TableOfContents.InsertDocumentAsync( book, navigation, path, title.Trim(), after, token ).ConfigureAwait( false );
                 }
                 return EpubNavigationFiles.NcxPath( book ) is { } ncx
-                    ? await NcxContents.AppendDocumentAsync( book, ncx, path, title.Trim(), token ).ConfigureAwait( false )
+                    ? await NcxContents.InsertDocumentAsync( book, ncx, path, title.Trim(), after, "bookproof-chapter", token ).ConfigureAwait( false )
                     : book;
             },
                 EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied,

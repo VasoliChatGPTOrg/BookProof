@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Text;
 using System.Xml.Linq;
 using Vipl.BookProof.BookModel.Localization;
 using Vipl.BookProof.Core.Localization;
@@ -66,6 +67,46 @@ public sealed partial class EpubNavigationSuite
                 Hierarchy( contents ) );
             Assert.All( TableOfContents.Rows( candidate, contents, contents.Entries ), row => Assert.Null( row.Problem ) );
         }
+    }
+
+    // #734. Readers using the legacy map must see the same sibling as EPUB 3 readers, including after export.
+    [ Theory( DisplayName = "A chapter follows the previous NCX subtree and keeps shared play order consistent with page targets" ) ]
+    [ InlineData( true ), InlineData( false ) ]
+    public async Task InsertChapterInLegacyContents( bool numbered )
+    {
+        const string ncx = "legacy/toc.ncx";
+        const string manifest = "<item id='ncx' href='legacy/toc.ncx' media-type='application/x-dtbncx+xml'/>";
+        var token = TestContext.Current.CancellationToken;
+        var book = await ContentsBook( ContentsNavigation );
+        var package = book.GetResourceSource( "package.opf" ).Replace( "</manifest>", manifest + "</manifest>", StringComparison.Ordinal );
+        var original = Map( 3 );
+        book.Resources[ "package.opf" ] = [ .. Encoding.UTF8.GetBytes( package ) ];
+        book.Resources[ ncx ] = [ .. Encoding.UTF8.GetBytes( original ) ];
+        var session = RevisionSession( book );
+        await session.AddDocumentAsync( "middle.xhtml", "A & B", "a.xhtml", ct: token );
+        var reopened = await ReloadExportAsync( "legacy.epub", session.Project.After!, token );
+        var updated = reopened.GetResourceSource( ncx );
+        var expected = Hierarchy( TableOfContents.Read( reopened ) ).Select( entry => ( entry.Label, "../" + entry.Href, entry.Depth ) );
+        Assert.Equal( expected, NcxContents.ReadEntries( updated ).Select( entry => ( entry.Label, entry.Href, entry.Depth ) ) );
+        var play = numbered ? " playOrder=\"3\"" : "";
+        var inserted = $"""<n:navPoint id="bookproof-chapter"{play}><n:navLabel><n:text>A &amp; B</n:text></n:navLabel><n:content src="../middle.xhtml"/></n:navPoint>""";
+        Assert.Equal( Map( 4 ).Replace( "<!--boundary-->", inserted + "<!--boundary-->", StringComparison.Ordinal ), updated );
+        await session.UndoAsync( ct: token );
+        Assert.Equal( original, session.Project.After!.GetResourceSource( ncx ) );
+
+        string Order( int order ) => numbered ? FormattableString.Invariant( $" playOrder='{order}'" ) : "";
+
+        string Map( int second ) => $"""
+            <n:ncx xmlns:n='http://www.daisy.org/z3986/2005/ncx/' version='2005-1'>
+              <n:navMap>
+                <n:navPoint id='a'{Order( 1 )}><n:navLabel><n:text>First chapter</n:text></n:navLabel><n:content src='../a.xhtml'/>
+                  <n:navPoint id='detail'{Order( 2 )}><n:navLabel><n:text>Detail</n:text></n:navLabel><n:content src='../a.xhtml#detail'/></n:navPoint>
+                </n:navPoint><!--boundary-->
+                <n:navPoint id='b'{Order( second )}><n:navLabel><n:text>Second chapter</n:text></n:navLabel><n:content src='../b.xhtml'/></n:navPoint>
+              </n:navMap>
+              <n:pageList><n:pageTarget id='page' type='normal'{Order( second )}><n:navLabel><n:text>2</n:text></n:navLabel><n:content src='../b.xhtml'/></n:pageTarget></n:pageList>
+            </n:ncx>
+            """;
     }
 
     // #755. Moving a chapter changes the spine, not the author's contents order, labels, nesting or fragment links.
