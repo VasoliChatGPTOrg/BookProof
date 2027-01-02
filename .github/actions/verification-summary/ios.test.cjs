@@ -103,8 +103,31 @@ function fixture(t, failure, demoAt = 0, probeTimeouts = 0, processStatus = () =
   return {output, calls, start: () => smoke({...target, processStatus}, 'iPhone', inventory, output, run, () => now, async ms => {
     now += ms;
     if (now === demoAt) writeFileSync(join(data, 'tmp/bookproof-smoke.log'), WORKFLOW);
-  }, () => ({code: failure === 'pickers' ? 1 : null, stop() {}}))};
+  }, () => {
+    calls.push(['prepare-pickers']);
+    if (failure === 'picker-build') throw new Error('XCTest build failed');
+    return () => {
+      calls.push(['answer-pickers']);
+      return {code: failure === 'pickers' ? 1 : null, stop() {}};
+    };
+  })};
 }
+
+// #675, iPad 2970. The Files process died waiting for the first tap while Xcode built the test.
+test('build the picker driver before opening Files and start it only once the app is ready', async t => {
+  const {start, calls} = fixture(t);
+  await start();
+  const actions = calls.filter(([command]) => command.endsWith('-pickers') || command === 'launch');
+  assert.deepEqual(actions.map(call => call.at(-1)), [
+    '--app-arg=--smoke', 'prepare-pickers', '--app-arg=--smoke-files', 'answer-pickers', '--app-arg=--smoke-restart'
+  ]);
+});
+
+test('a failed picker build never starts the Files process or retries the workflow', async t => {
+  const {start, calls} = fixture(t, 'picker-build');
+  await assert.rejects(start(), /XCTest build failed/);
+  assert.equal(calls.filter(([command]) => command === 'launch').length, 1);
+});
 
 // #691, iPad 2718. Only the failed read can repeat. The gap must not count towards ten live seconds.
 test('restart liveness observation on the original process after a stalled lookup', async t => {

@@ -47,7 +47,7 @@ function running(services, bundle, pid) {
 
 const WORKFLOW_MS = 240000;
 const REGISTRATION_MS = 15000;
-// Building and starting the test that taps comes before the first answer.
+// Includes the time to start XCTest and answer all three pickers.
 const FILES_MS = 480000;
 const PICKERS_END_MS = 60000;
 const STEPS = ['demo', 'edit', 'reason', 'export', 'reopen', 'scan'];
@@ -56,11 +56,22 @@ const RESTART_STEPS = ['preference', 'recovery', 'save', 'reopen'];
 const STEPS_OF = {workflow: STEPS, files: FILE_STEPS, restart: RESTART_STEPS};
 
 /** #575, acceptance 3. simctl has no taps, so a small test of Xcode answers the pickers of the system. */
-function answerPickers(identifier, output) {
+function preparePickers(identifier, output) {
+  const args = ['-project', 'tests/ios-pickers/Pickers.xcodeproj', '-scheme', 'Pickers',
+    '-destination', 'id=' + identifier, '-derivedDataPath', join(output, 'pickers-build')];
+  const log = openSync(join(output, 'pickers-build.log'), 'w');
+  try {
+    execFileSync('xcodebuild', ['build-for-testing', ...args], {stdio: ['ignore', log, log], timeout: FILES_MS, killSignal: 'SIGKILL'});
+  } finally {
+    closeSync(log);
+  }
+  return () => answerPickers(args, output);
+}
+
+function answerPickers(args, output) {
   // #675, 2733. DerivedData is discarded, so keep XCTest assertions and attachments outside it.
   const log = openSync(join(output, 'pickers.log'), 'w');
-  const child = spawn('xcodebuild', ['test', '-project', 'tests/ios-pickers/Pickers.xcodeproj', '-scheme', 'Pickers',
-    '-destination', 'id=' + identifier, '-derivedDataPath', join(output, 'pickers-build'),
+  const child = spawn('xcodebuild', ['test-without-building', ...args,
     '-resultBundlePath', join(output, 'pickers.xcresult')], {stdio: ['ignore', log, log]});
   closeSync(log);
   const state = {code: null, stop() { if (state.code === null) child.kill('SIGKILL'); }};
@@ -89,7 +100,7 @@ function hostStatus(pid) {
   }
 }
 
-async function attempt({app, bundle, executable, processStatus = hostStatus}, device, output, run, now, sleep, answer) {
+async function attempt({app, bundle, executable, processStatus = hostStatus}, device, output, run, now, sleep, prepare) {
   const {identifier, name, booted} = device;
   const screenshot = join(output, 'demo.png');
   const candidate = join(output, 'demo-partial.png');
@@ -210,9 +221,12 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
     if (readFileSync(workflow.book).subarray(0, 2).toString() !== 'PK') throw new Error('The exported EPUB is no archive on ' + name);
 
     // #575, acceptance 3. The first check leaves an edit without a save, and the next process has to offer it.
-    start('files', '--smoke-files');
-    const pickers = answer(identifier, output);
+    // #675, iPad 2970. Do not leave the save sheet waiting during a cold XCTest build.
+    let pickers;
     try {
+      const answer = prepare(identifier, output);
+      start('files', '--smoke-files');
+      pickers = answer();
       await finish(FILES_MS, () => pickers.code !== null);
       try {
         run('terminate', identifier, bundle);
@@ -233,7 +247,7 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
       }
       throw error;
     } finally {
-      pickers.stop();
+      pickers?.stop();
       rmSync(join(output, 'pickers-build'), {recursive: true, force: true});
     }
     const filesPid = pid;
@@ -273,14 +287,14 @@ async function attempt({app, bundle, executable, processStatus = hostStatus}, de
   }
 }
 
-async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, answer = answerPickers) {
+async function smoke(target, family, inventory, output, run = simctl, now = () => performance.now(), sleep = delay, prepare = preparePickers) {
   mkdirSync(output, {recursive: true});
   try {
     const candidates = devices(inventory, family);
     for (const [index, device] of candidates.entries()) {
       const directory = join(output, 'attempt-' + (index + 1));
       try {
-        const demoObservedMs = await attempt(target, device, directory, run, now, sleep, answer);
+        const demoObservedMs = await attempt(target, device, directory, run, now, sleep, prepare);
         return {...device, demoObservedMs};
       } catch (error) {
         const command = error.spawnargs?.[1];
