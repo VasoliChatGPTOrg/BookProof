@@ -79,30 +79,96 @@ public sealed partial class ReadingChecks
     {
         var studio = OpenLongBooks();
         Execute( studio, "workspace-compare", "view-design", SyncCommands.Manual );
-        ShowBook( BookSide.Original );
+        SelectBookTab( studio, BookSide.Original );
         ReadOn( studio, .7 );
         var original = DesignPlace( studio, BookSide.Original );
-        ShowBook( BookSide.Revision );
+        SelectBookTab( studio, BookSide.Revision );
         ReadOn( studio, .2 );
         var revision = DesignPlace( studio, BookSide.Revision );
         Assert.NotEqual( original, revision );
         for ( var visit = 0; visit < 2; visit ++ )
         {
-            ShowBook( BookSide.Original );
+            SelectBookTab( studio, BookSide.Original );
             Assert.Equal( original, DesignPlace( studio, BookSide.Original ) );
-            ShowBook( BookSide.Revision );
+            SelectBookTab( studio, BookSide.Revision );
             Assert.Equal( revision, DesignPlace( studio, BookSide.Revision ) );
         }
 
         CloseFollowingBook( studio );
-        return;
+    }
 
-        void ShowBook( BookSide side )
+    // #727. Identical chapter paths on the two sides must never share an editor, a draft or a split position.
+    [ AvaloniaFact( DisplayName = "Book tabs keep independent files, drafts and split views over two workspace round trips" ) ]
+    public void BookTabsKeepIndependentDrafts()
+    {
+        var studio = OpenLongBooks();
+        ResizeStudio( studio, 1440 );
+        const string first = "book.xhtml";
+        const string second = "second.xhtml";
+        const BookSide revision = BookSide.Revision;
+        const BookSide original = BookSide.Original;
+        Execute( studio, "workspace-compare", SyncCommands.Manual );
+        var state = studio.State;
+        var originalBook = studio.Session.Project.Before!;
+        var untouched = originalBook.GetDocumentSource( first );
+        state.ViewFor( original, first ).SplitRatio = .35;
+        state.ViewFor( revision, first ).SplitRatio = .65;
+        SelectBookTab( studio, original );
+        Execute( studio, "view-split" );
+        ReadOn( studio, .2 );
+        var originalPlace = DesignPlace( studio, original ).Block;
+
+        SelectBookTab( studio, revision );
+        ShowChapter( studio, second );
+        var other = studio.Session.Open( revision, second );
+        var otherText = other.Draft;
+        ShowChapter( studio, first );
+        Execute( studio, "view-split" );
+        var editor = studio.Views[ revision ].Editors[ first ];
+        editor.Document.Insert( editor.Text.IndexOf( "Paragraph 30 ", StringComparison.Ordinal ), "revision draft " );
+        SelectInCode( studio, "Paragraph 30 " );
+        Settle( studio );
+        ReadOn( studio, .4 );
+        var edited = studio.Session.Open( revision, first ).Draft;
+        var selection = state.ViewFor( revision, first ).Selection;
+        var revisionPlace = DesignPlace( studio, revision ).Block;
+        Assert.NotNull( selection );
+        Assert.Contains( "revision draft ", edited, StringComparison.Ordinal );
+        Assert.NotEqual( originalPlace, revisionPlace );
+
+        for ( var visit = 0; visit < 2; visit ++ )
         {
-            studio.BookTabs.SelectedItem = studio.BookTabs.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, side ) );
+            Execute( studio, "workspace-edit" );
             Settle( studio );
-            Assert.Equal( side, studio.State.ActiveSide );
+            Execute( studio, "workspace-compare" );
+            Settle( studio );
+            SelectBookTab( studio, original );
+            Assert.Equal( originalPlace, DesignPlace( studio, original ).Block );
+            Assert.Equal( .35, state.ViewFor( original, first ).SplitRatio, 2 );
+            Assert.Equal( untouched, originalBook.GetDocumentSource( first ) );
+            SelectBookTab( studio, revision );
+            Assert.Equal( first, state.ActivePath );
+            Assert.Equal( revisionPlace, DesignPlace( studio, revision ).Block );
+            Assert.Equal( .65, state.ViewFor( revision, first ).SplitRatio, 2 );
+            Assert.Equal( selection, state.ViewFor( revision, first ).Selection );
+            Assert.Equal( edited, studio.Views[ revision ].Editors[ first ].Text );
+            Assert.Same( other, studio.Session.Open( revision, second ) );
+            Assert.Equal( otherText, other.Draft );
+            ShowChapter( studio, second );
+            SelectBookTab( studio, original );
+            Assert.Equal( first, state.ActivePath );
+            SelectBookTab( studio, revision );
+            Assert.Equal( second, state.ActivePath );
+            ShowChapter( studio, first );
         }
+        CloseFollowingBook( studio );
+    }
+
+    private static void SelectBookTab( StudioWindow studio, BookSide side )
+    {
+        studio.BookTabs.SelectedItem = studio.BookTabs.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, side ) );
+        Settle( studio );
+        Assert.Equal( side, studio.State.ActiveSide );
     }
 
     // #709 acceptance, as above: the chapters of a book, each with its own view. The focus that returned to the click of a chapter took the page back there as well.
