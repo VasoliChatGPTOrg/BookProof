@@ -22,7 +22,8 @@ public sealed partial class ReadingChecks
         CheckPassage();
         Assert.Equal( 130m, Find<NumericUpDown>( studio, "ReadingScaleField" ).Value );
         probe.Choose( 2 );
-        Assert.Equal( 2, probe.Columns().Length );
+        // The note that ends the chapter is indented in its column, so the body paragraphs alone say where the columns begin.
+        Assert.Equal( 2, probe.Blocks().SkipLast( 1 ).Select( block => Math.Round( probe.Placed( block ).Left ) ).Distinct().Count() );
         CheckPassage();
         Execute( studio, "pages" );
         Assert.Equal( DocumentFlow.Pages, studio.State.Flow );
