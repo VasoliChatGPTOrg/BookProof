@@ -149,6 +149,7 @@ public sealed partial class FormattingSuite
     [ AvaloniaFact( DisplayName = "Inherit removes only checked local properties from a mixed selection" ) ]
     public void InheritMixedParagraphProperty()
     {
+        Application.Current!.Styles.Add( new FormattingModule().CreateStyles() );
         ParagraphFormattingDialog dialog = new( new( 2,
             [
                 new( CssProperties.TextAlign, ControlsText.Alignment, null, true, Local: true ),
