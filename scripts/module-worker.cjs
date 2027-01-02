@@ -1,8 +1,9 @@
 'use strict';
 
 // #666. Each Actions job owns exactly one package. Fail closed before submitting evidence to the cache.
+const {randomUUID} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
-const {appendFileSync, mkdirSync, rmSync, statSync, writeFileSync} = require('node:fs');
+const {appendFileSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {snapshot, digest} = require('./module-plan.cjs');
 const {stage, gate, analyze, inputs, config, pinnedImage} = require('./scoped-quality.cjs');
@@ -10,6 +11,24 @@ const {impact, prefix, writeDecision} = require('./semantic-impact.cjs');
 
 const repository = 'https://github.com/VasoliChatGPTOrg/BookProof';
 const tool = 'tools/BookProof.ModuleBuild/bin/Release/net11.0/BookProof.ModuleBuild.dll';
+
+// #675. Shell in 3047 spent 175 minutes opening a project. Killing the Docker
+// client alone leaves the container writing to the mounted results directory.
+function runScan(execute, args, options, report) {
+  const name = 'bookproof-' + randomUUID();
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return execute('docker', ['run', '--name', name, ...args.slice(1)],
+        {...options, timeout: 15 * 60_000, killSignal: 'SIGKILL'});
+    } catch (error) {
+      if (error.code !== 'ETIMEDOUT') throw error;
+      execute('docker', ['rm', '--force', name], {...options, timeout: 30_000, killSignal: 'SIGKILL'});
+      // Never replace a report, even a partial one, with a second scan.
+      if (attempt === 2 || existsSync(report)) throw error;
+      console.warn('Qodana timed out without a report. Retrying once in a fresh container.');
+    }
+  }
+}
 
 function worker(root, owner, plan, env, execute = execFileSync) {
   const entry = plan.modules.find(item => item.id === owner);
@@ -19,8 +38,12 @@ function worker(root, owner, plan, env, execute = execFileSync) {
     {cwd: root, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit']}).trim();
   const report = join(root, '.bookproof/module-reports', owner);
   const work = join(root, '.bookproof/modules');
-  const runWith = properties => (file, ...args) => execute(file, args,
-    {cwd: root, env: {...env, ...properties}, stdio: 'inherit'});
+  const runWith = (properties, part) => (file, ...args) => {
+    const options = {cwd: root, env: {...env, ...properties}, stdio: 'inherit'};
+    if (part && env.GITHUB_ACTIONS === 'true' && file === 'docker' && args[0] === 'run')
+      return runScan(execute, args, options, join(report, part, 'qodana.sarif.json'));
+    return execute(file, args, options);
+  };
   const run = runWith({});
   const time = (part, name, action) => stage({owner, part}, name, action, env);
   const jb = join(env.RUNNER_TEMP, 'resharper/jb');
@@ -32,7 +55,7 @@ function worker(root, owner, plan, env, execute = execFileSync) {
     const solution = '.bookproof/modules/Inspect.' + part + '.slnx';
     const properties = {BookProofBuildingModule: owner};
     if (part === 'tests') properties.BookProofModulePackageTest = 'true';
-    const scoped = runWith(properties);
+    const scoped = runWith(properties, part);
     const source = part === 'source' && analysis;
     const cleanup = source ? runWith({...properties, ...source.capture}) : scoped;
     const patch = join(report, part + '.patch');

@@ -21,7 +21,7 @@ test('post-build changes preserve module evidence', () => {
   assert.notEqual(version({}), version({'.github/workflows/module.yml': ['100644', 'policy']}));
 });
 
-function fixture(t, defect) {
+function fixture(t, defect, docker) {
   const root = mkdtempSync(join(tmpdir(), 'worker-'));
   t.after(() => rmSync(root, {recursive: true, force: true}));
   const owner = 'BookProof.Module.Core';
@@ -51,6 +51,7 @@ function fixture(t, defect) {
       writeFileSync(output, report(defect === 'hint' ? [{level: 'note'}] : []));
     }
     if (file === 'docker') {
+      if (docker && docker(args, options)) return '';
       const directory = args.find(arg => arg.endsWith(':/data/results')).split(':/data/results')[0];
       writeFileSync(join(directory, 'qodana.sarif.json'), report([]));
     }
@@ -162,3 +163,37 @@ test('semantic evidence applies only to scoped source InspectCode after mandator
     assert.equal(calls.at(-1)[2], 'promote');
   }
 });
+
+// #675, 3047. Bound a stalled container without masking findings or reusing incomplete results.
+for (const outcome of ['recover', 'stall', 'findings', 'partial']) {
+  test('Qodana container lifetime and package promotion on ' + outcome, t => {
+    const failure = Object.assign(new Error(outcome), outcome === 'findings' ? {status: 1} : {code: 'ETIMEDOUT'});
+    let first;
+    const {job, env, calls} = fixture(t, undefined, (args, options) => {
+      if (args[0] === 'rm') {
+        assert.deepEqual(args, ['rm', '--force', first[2]]);
+        return true;
+      }
+      assert.equal(options.timeout, 900000);
+      assert.equal(options.killSignal, 'SIGKILL');
+      assert.equal(args[1], '--name');
+      if (!first) first = args;
+      else if (outcome === 'recover') return false;
+      if (outcome === 'partial') {
+        const out = args.find(arg => arg.endsWith(':/data/results')).split(':/data/results')[0];
+        writeFileSync(join(out, 'qodana.sarif.json'), 'unfinished');
+      }
+      throw failure;
+    });
+    env.GITHUB_ACTIONS = 'true';
+    if (outcome === 'recover') job.build();
+    else assert.throws(() => job.build(), error => error === failure);
+    const containers = calls.filter(call => call[0] === 'docker');
+    assert.deepEqual(containers.map(call => call[1]), {
+      recover: ['run', 'rm', 'run', 'run'], stall: ['run', 'rm', 'run', 'rm'],
+      findings: ['run'], partial: ['run', 'rm']
+    }[outcome]);
+    if (containers.length > 2) assert.deepEqual(containers[0], containers[2]);
+    assert.equal(calls.some(call => call[2] === 'promote'), outcome === 'recover');
+  });
+}

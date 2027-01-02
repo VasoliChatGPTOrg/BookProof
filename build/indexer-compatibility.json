@@ -20,7 +20,7 @@
     "previous": "25fbfde49494965e62f57f85dcc14bc85b294ec3"
   },
   "scripts/module-worker.cjs": {
-    "blob": "e9635f63d5cf0fe49b632faef7ffa445df36af9d",
+    "blob": "ed8a1ad1bdae36a0cca2eb60d2ad46d7adf201fe",
     "previous": "e3c4cd3ccc22349d3b3c58575cb7677dae0f8abb"
   },
   "tools/BookProof.ModuleBuild/PackageStore.Worker.cs": {
