@@ -766,6 +766,7 @@
   ],
   "src/BookProof.Shell/Projects/ProjectFileCommands.cs": [
     "Register -> router.Register(Export)",
+    "Register -> router.Register(ExportXhtml)",
     "Register -> router.Register(OpenProject)",
     "Register -> router.Register(Original)",
     "Register -> router.Register(Pdf)",

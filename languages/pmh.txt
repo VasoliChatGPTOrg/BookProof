@@ -4677,6 +4677,11 @@ ShellText.BookSamples	णिदंसणसंचिआओ
 ShellText.SaveProjectCopy	पडिलेहं रक्खेह
 ShellText.ProjectCopySaved	पकप्पस्स पडिलेहो रक्खिओ। वट्टमाणं ठाणं ण पलिवट्टिअं।
 ShellText.ChooseAnotherDestination	अण्णं ठाणं चुणेह। एसो लेहो पकप्पे पुव्वं चेव पउत्तो।
+ShellText.ExportXhtml	वट्टमाणं XHTML णीणेह…
+ShellText.XhtmlExported	वट्टमाणं XHTML-लेहं णीणिअं।
+ShellText.SelectRevisionXhtml	संसोहणे XHTML-लेहं चुणेह।
+ShellText.XhtmlExtensionRequired	.xhtml इइ अंतणामेण लेहं चुणेह।
+ShellText.XhtmlExportFailed	XHTML णीणणं ण सिद्धं।
 SourceEditingErrors.BrokenLinkMessage	संबंधो “{0}” तं साहणं खंडं वा णिद्दिसइ जं पोत्थए णत्थि.
 SourceEditingErrors.BrokenLinkRule	भग्गो संबंधो
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	उग्गमे णिच्छिअं लंछणं लहिउं ण तीरइ; पमज्जणं णिवारिअं.

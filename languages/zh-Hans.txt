@@ -4677,6 +4677,11 @@ ShellText.BookSamples	示例文件
 ShellText.SaveProjectCopy	保存副本
 ShellText.ProjectCopySaved	已保存项目副本。当前保存位置未更改。
 ShellText.ChooseAnotherDestination	请选择其他位置。项目已在使用此文件。
+ShellText.ExportXhtml	导出当前 XHTML…
+ShellText.XhtmlExported	已导出当前 XHTML 文件。
+ShellText.SelectRevisionXhtml	请在修订版中选择一个 XHTML 文件。
+ShellText.XhtmlExtensionRequired	请选择扩展名为 .xhtml 的文件。
+ShellText.XhtmlExportFailed	导出 XHTML 失败。
 SourceEditingErrors.BrokenLinkMessage	链接“{0}”指向书籍中不存在的资源或片段。
 SourceEditingErrors.BrokenLinkRule	失效链接
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	无法定位确切的源代码标签；清理已取消。

@@ -1113,4 +1113,19 @@
   <data name="ChooseAnotherDestination" xml:space="preserve">
     <value>Izaberite drugo odredište. Projekat već koristi ovu datoteku.</value>
   </data>
+  <data name="ExportXhtml" xml:space="preserve">
+    <value>Izvezi trenutni XHTML…</value>
+  </data>
+  <data name="XhtmlExported" xml:space="preserve">
+    <value>Trenutna XHTML datoteka je izvezena.</value>
+  </data>
+  <data name="SelectRevisionXhtml" xml:space="preserve">
+    <value>Izaberite XHTML datoteku u reviziji.</value>
+  </data>
+  <data name="XhtmlExtensionRequired" xml:space="preserve">
+    <value>Izaberite datoteku sa nastavkom .xhtml.</value>
+  </data>
+  <data name="XhtmlExportFailed" xml:space="preserve">
+    <value>Izvoz XHTML datoteke nije uspeo.</value>
+  </data>
 </root>

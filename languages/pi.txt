@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Nidassanapaṇṇāni
 ShellText.SaveProjectCopy	Paṭilipiṃ rakkha
 ShellText.ProjectCopySaved	Kammantassa paṭilipi rakkhitā. Idāni ṭhānaṃ na parivattitaṃ.
 ShellText.ChooseAnotherDestination	Aññaṃ ṭhānaṃ suṇāhi. Kammanto imaṃ lekhaṃ paṭiggahetvā paribhuñjati.
+ShellText.ExportXhtml	Paccuppannaṃ XHTML nīhara…
+ShellText.XhtmlExported	Paccuppannaṃ XHTML-lekhaṃ nīhaṭaṃ.
+ShellText.SelectRevisionXhtml	Sodhite potthake XHTML-lekhaṃ uccina.
+ShellText.XhtmlExtensionRequired	.xhtml iti antena samannāgataṃ lekhaṃ uccina.
+ShellText.XhtmlExportFailed	XHTML nīharituṃ na sakkā.
 SourceEditingErrors.BrokenLinkMessage	Sambandho “{0}” potthake avijjamānaṃ upakaraṇaṃ vā khaṇḍaṃ vā niddisati.
 SourceEditingErrors.BrokenLinkRule	Bhinno sambandho
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Pabhave taṃ lañchanaṃ ekaṃsena na diṭṭhaṃ; visodhanaṃ nisedhitaṃ.

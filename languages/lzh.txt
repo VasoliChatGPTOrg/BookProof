@@ -4677,6 +4677,11 @@ ShellText.BookSamples	示例之檔
 ShellText.SaveProjectCopy	存副本
 ShellText.ProjectCopySaved	案之副本已存。所存之處未改。
 ShellText.ChooseAnotherDestination	請別擇其處。此卷已為本案所用。
+ShellText.ExportXhtml	匯出此 XHTML…
+ShellText.XhtmlExported	此 XHTML 卷已匯出。
+ShellText.SelectRevisionXhtml	請於校本中擇一 XHTML 卷。
+ShellText.XhtmlExtensionRequired	請擇以 .xhtml 結名之卷。
+ShellText.XhtmlExportFailed	XHTML 匯出未成。
 SourceEditingErrors.BrokenLinkMessage	鉤連「{0}」所指之書件或篇內之處，書中無之。
 SourceEditingErrors.BrokenLinkRule	斷連
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	底文標記之確處不可得；清理已罷。

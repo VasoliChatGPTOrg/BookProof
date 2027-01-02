@@ -4677,6 +4677,11 @@ ShellText.BookSamples	ಮಾದರಿ ಫೈಲ್‌ಗಳು
 ShellText.SaveProjectCopy	ಪ್ರತಿಯನ್ನು ಉಳಿಸಿ
 ShellText.ProjectCopySaved	ಯೋಜನೆಯ ಪ್ರತಿಯನ್ನು ಉಳಿಸಲಾಗಿದೆ. ಈಗಿನ ಗಮ್ಯಸ್ಥಾನ ಬದಲಾಗಿಲ್ಲ.
 ShellText.ChooseAnotherDestination	ಬೇರೆ ಗಮ್ಯಸ್ಥಾನ ಆಯ್ಕೆಮಾಡಿ. ಯೋಜನೆ ಈಗಾಗಲೇ ಈ ಕಡತವನ್ನು ಬಳಸುತ್ತಿದೆ.
+ShellText.ExportXhtml	ಪ್ರಸ್ತುತ XHTML ರಫ್ತು ಮಾಡಿ…
+ShellText.XhtmlExported	ಪ್ರಸ್ತುತ XHTML ಕಡತವನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ.
+ShellText.SelectRevisionXhtml	ಪರಿಷ್ಕರಣೆಯಲ್ಲಿ XHTML ಕಡತವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+ShellText.XhtmlExtensionRequired	.xhtml ವಿಸ್ತರಣೆಯ ಕಡತವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+ShellText.XhtmlExportFailed	XHTML ರಫ್ತು ವಿಫಲವಾಗಿದೆ.
 SourceEditingErrors.BrokenLinkMessage	“{0}” ಲಿಂಕ್ ಹೆಸರಿಸುವ ಸಂಪನ್ಮೂಲ ಅಥವಾ ಫ್ರಾಗ್ಮೆಂಟ್ ಪುಸ್ತಕದಲ್ಲಿ ಇಲ್ಲ.
 SourceEditingErrors.BrokenLinkRule	ಮುರಿದ ಲಿಂಕ್
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ಸೋರ್ಸ್‌ನಲ್ಲಿ ನಿಖರವಾದ ಟ್ಯಾಗ್ ಸಿಗಲಿಲ್ಲ; ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆಯನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ.

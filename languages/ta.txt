@@ -4677,6 +4677,11 @@ ShellText.BookSamples	மாதிரிக் கோப்புகள்
 ShellText.SaveProjectCopy	நகலைச் சேமி
 ShellText.ProjectCopySaved	திட்டத்தின் நகல் சேமிக்கப்பட்டது. தற்போதைய சேமிப்பிடம் மாறவில்லை.
 ShellText.ChooseAnotherDestination	வேறு இடத்தைத் தேர்ந்தெடுக்கவும். திட்டம் ஏற்கெனவே இந்தக் கோப்பைப் பயன்படுத்துகிறது.
+ShellText.ExportXhtml	தற்போதைய XHTML ஐ ஏற்றுமதி செய்…
+ShellText.XhtmlExported	தற்போதைய XHTML கோப்பு ஏற்றுமதி செய்யப்பட்டது.
+ShellText.SelectRevisionXhtml	திருத்திய பதிப்பில் ஒரு XHTML கோப்பைத் தேர்ந்தெடுக்கவும்.
+ShellText.XhtmlExtensionRequired	.xhtml நீட்டிப்பு கொண்ட கோப்பைத் தேர்ந்தெடுக்கவும்.
+ShellText.XhtmlExportFailed	XHTML ஏற்றுமதி தோல்வியடைந்தது.
 SourceEditingErrors.BrokenLinkMessage	“{0}” இணைப்பு, நூலில் இல்லாத வளத்தை அல்லது துண்டைக் குறிப்பிடுகிறது.
 SourceEditingErrors.BrokenLinkRule	உடைந்த இணைப்பு
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	மூலத்தில் சரியான குறிச்சொல்லைக் கண்டறிய முடியவில்லை; தூய்மையாக்கம் ரத்துசெய்யப்பட்டது.

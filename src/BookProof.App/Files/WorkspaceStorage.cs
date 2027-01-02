@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using Avalonia.Platform.Storage;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Files;
 
@@ -155,6 +156,9 @@ internal sealed class WorkspaceStorage( PickedDocuments? documents = null ) : IW
 
     public Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths ) =>
         _documents.WriteAsync( path, AutomationRunReports.WriteAsync( report, path, protectedPaths ) );
+
+    public Task WriteXhtmlAsync( string source, string path, IEnumerable<string?> protectedPaths ) =>
+        _documents.WriteAsync( path, XhtmlExport.WriteAsync( source, path, protectedPaths ) );
 
     public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) =>
         _documents.WriteAsync( path, TransformRuleFile.WriteAsync( serialized, path, protectedPaths ) );

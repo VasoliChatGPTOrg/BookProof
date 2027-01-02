@@ -1113,4 +1113,19 @@
   <data name="ChooseAnotherDestination" xml:space="preserve">
     <value>Choose a different destination. This file is already in use by the project.</value>
   </data>
+  <data name="ExportXhtml" xml:space="preserve">
+    <value>Export current XHTML…</value>
+  </data>
+  <data name="XhtmlExported" xml:space="preserve">
+    <value>Current XHTML file exported.</value>
+  </data>
+  <data name="SelectRevisionXhtml" xml:space="preserve">
+    <value>Select an XHTML file in the revision.</value>
+  </data>
+  <data name="XhtmlExtensionRequired" xml:space="preserve">
+    <value>Choose a file with the .xhtml extension.</value>
+  </data>
+  <data name="XhtmlExportFailed" xml:space="preserve">
+    <value>XHTML export failed.</value>
+  </data>
 </root>

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	نمونے دیاں فائلاں
 ShellText.SaveProjectCopy	اک نقل سانبھ لو
 ShellText.ProjectCopySaved	منصوبے دی نقل سانبھ لئی اے۔ موجودہ تھاں نہیں بدلی۔
 ShellText.ChooseAnotherDestination	ہور تھاں چنو۔ منصوبہ ایہ فائل پہلاں ای ورت ریا اے۔
+ShellText.ExportXhtml	موجودہ XHTML برآمد کرو…
+ShellText.XhtmlExported	موجودہ XHTML فائل برآمد ہو گئی اے۔
+ShellText.SelectRevisionXhtml	سودھ وچ اک XHTML فائل چنو۔
+ShellText.XhtmlExtensionRequired	.xhtml ایکسٹینشن والی فائل چنو۔
+ShellText.XhtmlExportFailed	XHTML دی برآمد ناکام ہو گئی۔
 SourceEditingErrors.BrokenLinkMessage	لنک “⁨{0}⁩” اجیہے وسیلے یا ٹوٹے دا ناں لیندا اے جیہڑا کتاب وچ نہیں۔
 SourceEditingErrors.BrokenLinkRule	ٹُٹیا لنک
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	سورس دا صحیح ٹیگ نہیں لبھیا؛ صفائی منسوخ ہوئی۔

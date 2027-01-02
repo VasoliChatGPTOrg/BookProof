@@ -412,11 +412,35 @@ public sealed partial class StudioWindow
                 : OpenBookFromPathAsync( side, path ) );
     }
 
+    // #733. A picker may outlive the selected file. Never switch its output to a different draft.
+    private async Task ExportXhtmlAsync()
+    {
+        var session = Session;
+        if ( session.ActiveBuffer is not { Side: BookSide.Revision, Error: null } buffer || session.Project.After?.FindDocument( buffer.Path ) is null )
+            return;
+        var version = buffer.Revision;
+        var name = Path.ChangeExtension( Path.GetFileName( buffer.Path ), EpubFormat.XhtmlExtension );
+        var destination = await SaveLivePathAsync( name, FilePatterns.Xhtml );
+        if ( destination is null || !ProjectReader.ReplacementSessionCurrent( session ) || !ReferenceEquals( session.ActiveBuffer, buffer ) || version != buffer.Revision )
+            return;
+        var source = buffer.Draft;
+        var inputs = ProtectedFileInputs();
+        await Writes.WriteFileAsync( FileWrite.Xhtml,
+            async () =>
+        {
+            await Storage.WriteXhtmlAsync( source, destination, inputs );
+            if ( !_closed && ReferenceEquals( Session, session ) )
+            {
+                GlobalStatus.Text = ShellText.XhtmlExported;
+            }
+        } );
+    }
+
     private void RegisterFileCommands()
     {
         ProjectFileCommands files = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules );
         files.Register( _commandRouter, new( ChooseBookSourceAsync, RemoveBookAsync, ChoosePdfAsync, ChooseProjectAsync,
-            SaveLiveAsync, ExportLiveAsync, AttachPublishing(), ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
+            SaveLiveAsync, ExportLiveAsync, ExportXhtmlAsync, AttachPublishing(), ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
         Reports.Register( _commandRouter, ReportOutput );
     }
 

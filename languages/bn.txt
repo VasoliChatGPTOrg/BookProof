@@ -4677,6 +4677,11 @@ ShellText.BookSamples	নমুনা ফাইল
 ShellText.SaveProjectCopy	একটি অনুলিপি সংরক্ষণ করুন
 ShellText.ProjectCopySaved	প্রকল্পের অনুলিপি সংরক্ষিত হয়েছে। বর্তমান গন্তব্য বদলায়নি।
 ShellText.ChooseAnotherDestination	অন্য গন্তব্য বেছে নিন। প্রকল্পটি ইতিমধ্যেই এই ফাইলটি ব্যবহার করছে।
+ShellText.ExportXhtml	বর্তমান XHTML রপ্তানি করুন…
+ShellText.XhtmlExported	বর্তমান XHTML ফাইল রপ্তানি করা হয়েছে।
+ShellText.SelectRevisionXhtml	সংশোধিত পাঠে একটি XHTML ফাইল বেছে নিন।
+ShellText.XhtmlExtensionRequired	.xhtml এক্সটেনশনযুক্ত ফাইল বেছে নিন।
+ShellText.XhtmlExportFailed	XHTML রপ্তানি ব্যর্থ হয়েছে।
 SourceEditingErrors.BrokenLinkMessage	“{0}” লিঙ্কটি এমন রিসোর্স বা ফ্র্যাগমেন্টের নাম দেয়, যা বইয়ে নেই।
 SourceEditingErrors.BrokenLinkRule	ভাঙা লিঙ্ক
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	উৎসের সঠিক ট্যাগটি খুঁজে পাওয়া যায়নি; পরিষ্কার করা বাতিল হয়েছে।

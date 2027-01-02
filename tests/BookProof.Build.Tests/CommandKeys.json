@@ -270,6 +270,7 @@
         "BeforeSavingFragment",
         "ExportEPUB",
         "ExportValidationJSONReport",
+        "ExportXhtml",
         "FixOrDiscardTheInvalidDraftInBefore",
         "GoToBlockingSaveOrExportError",
         "NoBlockingSourceOrValidationErrorIsAvailable",

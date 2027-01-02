@@ -49,6 +49,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
             ( "save", "save-project-as", 20 ),
             ( "save", "save-project-copy", 25 ),
             ( "save", "export", 30 ),
+            ( "save", "export-xhtml", 40 ),
             ( "sources", "open-original", 10 ),
             ( "sources", "open-pdf", 20 ),
             ( "application", "project-properties", 10 ),
@@ -64,6 +65,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
             ShellText.SaveProjectAs,
             ShellText.SaveProjectCopy,
             ControlsText.ExportEPUB,
+            ShellText.ExportXhtml,
             ShellText.OpenOriginalBook,
             ShellText.OpenOriginalPDF,
             ShellText.ProjectProperties,
@@ -1202,6 +1204,7 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
                 () => Track( "project" ),
                 () => Track( "save" ),
                 () => Track( "export" ),
+                () => Track( "export-xhtml" ),
                 () => Track( "ready" ),
                 Track,
                 calls.Add ) );

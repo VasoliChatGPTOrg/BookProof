@@ -4677,6 +4677,11 @@ ShellText.BookSamples	מגלן למשל
 ShellText.SaveProjectCopy	נטר פרשגן
 ShellText.ProjectCopySaved	פרשגן עבידתא נטיר. אתר נטירותא לא השתני.
 ShellText.ChooseAnotherDestination	בחר אתר אחרן. עבידתא משמשא כבר במגלה דנה.
+ShellText.ExportXhtml	הנפק XHTML די כען…
+ShellText.XhtmlExported	מגלת XHTML די כען הנפקת.
+ShellText.SelectRevisionXhtml	בחר מגלת XHTML בתקינא.
+ShellText.XhtmlExtensionRequired	בחר מגלה די סוף שמה .xhtml.
+ShellText.XhtmlExportFailed	הנפקת XHTML לא הצלחת.
 SourceEditingErrors.BrokenLinkMessage	קטרא ״⁨{0}⁩״ דכר נכס או סכה די לא איתי בספרא.
 SourceEditingErrors.BrokenLinkRule	קטר תביר
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	תו מבועא נפשה לא השתכח; דכותא התבטלת.

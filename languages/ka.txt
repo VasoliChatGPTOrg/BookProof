@@ -4677,6 +4677,11 @@ ShellText.BookSamples	ფაილების ნიმუშები
 ShellText.SaveProjectCopy	ასლის შენახვა
 ShellText.ProjectCopySaved	პროექტის ასლი შენახულია. შენახვის მიმდინარე ადგილი არ შეცვლილა.
 ShellText.ChooseAnotherDestination	აირჩიეთ სხვა ადგილი. პროექტი უკვე იყენებს ამ ფაილს.
+ShellText.ExportXhtml	მიმდინარე XHTML-ის ექსპორტი…
+ShellText.XhtmlExported	მიმდინარე XHTML ფაილი ექსპორტირებულია.
+ShellText.SelectRevisionXhtml	აირჩიეთ XHTML ფაილი რედაქციაში.
+ShellText.XhtmlExtensionRequired	აირჩიეთ ფაილი გაფართოებით .xhtml.
+ShellText.XhtmlExportFailed	XHTML-ის ექსპორტი ვერ მოხერხდა.
 SourceEditingErrors.BrokenLinkMessage	ბმული „{0}“ მიუთითებს რესურსზე ან ფრაგმენტზე, რომელიც წიგნში არ არის.
 SourceEditingErrors.BrokenLinkRule	გაწყვეტილი ბმული
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	საწყის კოდში ზუსტი ტეგი ვერ მოიძებნა; გასუფთავება გაუქმდა.

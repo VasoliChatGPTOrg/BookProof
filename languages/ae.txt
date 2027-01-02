@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Nimūnahe darəza
 ShellText.SaveProjectCopy	Haṇtaštīm nipāiia
 ShellText.ProjectCopySaved	Kairiiahe haṇtaštiš nipātā. Nūraiia aiβi.gātuš nōiṱ vīrāδita.
 ShellText.ChooseAnotherDestination	Aniiam aiβi.gātūm vīcina. Kairīm iməm darəzəm yūiδiieiti.
+ShellText.ExportXhtml	Nūraiia XHTML uzbara…
+ShellText.XhtmlExported	Nūraiia XHTML darəzəm uzbərətəm.
+ShellText.SelectRevisionXhtml	Vīrāste XHTML darəzəm vīcina.
+ShellText.XhtmlExtensionRequired	Darəzəm .xhtml ustəmō.nąma vīcina.
+ShellText.XhtmlExportFailed	XHTML uzbərətiš nōiṱ bauuaṱ.
 SourceEditingErrors.BrokenLinkMessage	Baṇdō “{0}” gaēθąm baγąm vā daēsaiieiti yā nōiṱ naske asti.
 SourceEditingErrors.BrokenLinkRule	Skastō baṇdō
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ərəš ciθrahe upadaxštəm nōiṱ tauuaiti vistə̄e; yaoždāitiš irixta.

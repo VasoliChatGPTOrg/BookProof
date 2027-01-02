@@ -61,51 +61,12 @@ internal static class CrashReportChecks
             File.WriteAllText( primary, "This file blocks the application directory." );
         }
 
-        var executable = Environment.ProcessPath ?? throw new InvalidOperationException( "Missing process executable." );
-        var arguments = new List<string>();
-        if ( Path.GetFileNameWithoutExtension( executable ).Equals( "dotnet", StringComparison.OrdinalIgnoreCase ) )
-        {
-            // TD-75 (#621): the entry assembly is found beside the host instead of through Assembly.Location, which a
-            // single-file host leaves empty.
-            arguments.Add( Path.Combine( AppContext.BaseDirectory, Assembly.GetExecutingAssembly().GetName().Name + ".dll" ) );
-        }
-
-        arguments.AddRange( [ "--crash-probe", scenario, primary, fallback ] );
-        var start = new ProcessStartInfo
-        {
-            FileName = executable,
-            WorkingDirectory = directory,
-            UseShellExecute = false,
-            RedirectStandardError = true,
-            RedirectStandardOutput = true
-        };
-        if ( !OperatingSystem.IsWindows() )
-        {
-            start.FileName = "/bin/sh";
-            start.ArgumentList.Add( "-c" );
-            start.ArgumentList.Add( "ulimit -c 0; exec \"$@\"" );
-            start.ArgumentList.Add( "BookProof crash test" );
-            start.ArgumentList.Add( executable );
-        }
-        foreach ( var argument in arguments )
-        {
-            start.ArgumentList.Add( argument );
-        }
-
-        start.Environment[ "DOTNET_DbgEnableMiniDump" ] = "0";
-        using var process = Process.Start( start ) ?? throw new CheckFailedException( "Could not start the crash probe." );
-        var error = process.StandardError.ReadToEndAsync();
-        var output = process.StandardOutput.ReadToEndAsync();
-        if ( !process.WaitForExit( 15000 ) )
-        {
-            process.Kill( true );
-            throw new TimeoutException( "Crash probe timed out: " + scenario );
-        }
+        var ( exitCode, _, error ) = GuiProbe.Run( directory, true, "--crash-probe", scenario, primary, fallback );
         // A faulted task the application survives is a recovered error, not a crash.
         var files = Directory.GetFiles( blockedPrimary ? fallback : primary, scenario == "task" ? "BookProof-error-*.txt" : "BookProof-crash-*.txt" );
         if ( files.Length != 1 )
         {
-            throw new CheckFailedException( $"Expected one crash report for {scenario}; got {files.Length}. {error.GetAwaiter().GetResult()}" );
+            throw new CheckFailedException( $"Expected one crash report for {scenario}; got {files.Length}. {error}" );
         }
 
         var report = File.ReadAllText( files[ 0 ] );
@@ -135,11 +96,9 @@ internal static class CrashReportChecks
                 throw new CheckFailedException( "Background thread hook did not record the failure." );
         }
 
-        if ( scenario == "task" ? process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) : process.ExitCode == 0 )
+        if ( scenario == "task" ? exitCode != 0 || !report.Contains( "Process terminating: False" ) : exitCode == 0 )
         {
-            throw new CheckFailedException( "Unexpected crash probe exit state: " + scenario + " " + process.ExitCode );
+            throw new CheckFailedException( "Unexpected crash probe exit state: " + scenario + " " + exitCode );
         }
-
-        output.GetAwaiter().GetResult();
     }
 }

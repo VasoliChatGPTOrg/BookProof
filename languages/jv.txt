@@ -4677,6 +4677,11 @@ ShellText.BookSamples	File tuladha
 ShellText.SaveProjectCopy	Simpen salinan
 ShellText.ProjectCopySaved	Salinan proyèk wis disimpen. Papan panyimpenan saiki ora owah.
 ShellText.ChooseAnotherDestination	Pilih papan liya. Berkas iki wis dienggo proyèk.
+ShellText.ExportXhtml	Ekspor XHTML saiki…
+ShellText.XhtmlExported	Berkas XHTML saiki wis diekspor.
+ShellText.SelectRevisionXhtml	Pilih berkas XHTML ing revisi.
+ShellText.XhtmlExtensionRequired	Pilih berkas kanthi ekstènsi .xhtml.
+ShellText.XhtmlExportFailed	Ekspor XHTML gagal.
 SourceEditingErrors.BrokenLinkMessage	Link “{0}” nyebut sumber daya utawa fragmen sing ora ana ing buku.
 SourceEditingErrors.BrokenLinkRule	Link pedhot
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tag sumber sing persis ora bisa ditemokake; reresik dibatalake.

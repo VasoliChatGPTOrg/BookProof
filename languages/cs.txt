@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Ukázkové soubory
 ShellText.SaveProjectCopy	Uložit kopii
 ShellText.ProjectCopySaved	Kopie projektu byla uložena. Aktuální umístění se nezměnilo.
 ShellText.ChooseAnotherDestination	Vyberte jiné umístění. Tento soubor už projekt používá.
+ShellText.ExportXhtml	Exportovat aktuální XHTML…
+ShellText.XhtmlExported	Aktuální soubor XHTML byl exportován.
+ShellText.SelectRevisionXhtml	Vyberte soubor XHTML v revizi.
+ShellText.XhtmlExtensionRequired	Vyberte soubor s příponou .xhtml.
+ShellText.XhtmlExportFailed	Export XHTML se nezdařil.
 SourceEditingErrors.BrokenLinkMessage	Odkaz „{0}“ uvádí prostředek nebo fragment, který v knize není.
 SourceEditingErrors.BrokenLinkRule	Nefunkční odkaz
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Přesný tag ve zdroji nelze najít; čištění bylo zrušeno.

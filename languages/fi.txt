@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Esimerkkitiedostot
 ShellText.SaveProjectCopy	Tallenna kopio
 ShellText.ProjectCopySaved	Projektin kopio tallennettiin. Nykyinen tallennuskohde ei muuttunut.
 ShellText.ChooseAnotherDestination	Valitse toinen kohde. Projekti käyttää jo tätä tiedostoa.
+ShellText.ExportXhtml	Vie nykyinen XHTML…
+ShellText.XhtmlExported	Nykyinen XHTML-tiedosto vietiin.
+ShellText.SelectRevisionXhtml	Valitse revisiosta XHTML-tiedosto.
+ShellText.XhtmlExtensionRequired	Valitse tiedosto, jonka pääte on .xhtml.
+ShellText.XhtmlExportFailed	XHTML-vienti epäonnistui.
 SourceEditingErrors.BrokenLinkMessage	Linkki ”{0}” viittaa resurssiin tai tunnusosaan, jota kirjassa ei ole.
 SourceEditingErrors.BrokenLinkRule	Rikkinäinen linkki
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tarkkaa lähdekoodin tagia ei löydy; siivous peruutettiin.

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	نمونہ فائلیں
 ShellText.SaveProjectCopy	ایک نقل محفوظ کریں
 ShellText.ProjectCopySaved	منصوبے کی نقل محفوظ ہو گئی۔ موجودہ منزل تبدیل نہیں ہوئی۔
 ShellText.ChooseAnotherDestination	دوسری منزل منتخب کریں۔ منصوبہ پہلے ہی یہ فائل استعمال کر رہا ہے۔
+ShellText.ExportXhtml	موجودہ XHTML برآمد کریں…
+ShellText.XhtmlExported	موجودہ XHTML فائل برآمد ہو گئی۔
+ShellText.SelectRevisionXhtml	نظرثانی شدہ نسخے میں ایک XHTML فائل منتخب کریں۔
+ShellText.XhtmlExtensionRequired	.xhtml توسیع والی فائل منتخب کریں۔
+ShellText.XhtmlExportFailed	XHTML کی برآمد ناکام ہو گئی۔
 SourceEditingErrors.BrokenLinkMessage	لنک “⁨{0}⁩” ایسے وسیلے یا فریگمنٹ کا نام لیتا ہے جو کتاب میں نہیں۔
 SourceEditingErrors.BrokenLinkRule	ٹوٹا ہوا لنک
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	سورس کا عین ٹیگ نہیں ملا؛ صفائی منسوخ کر دی گئی۔

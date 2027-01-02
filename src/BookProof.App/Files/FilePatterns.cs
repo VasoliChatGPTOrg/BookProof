@@ -13,6 +13,7 @@ internal static class FilePatterns
     private const string CompatibilitySuffix = "-compatibility-copy";
     private const string ReportName = "BookProof-validation";
 
+    internal static string Xhtml { get; } = Pattern( EpubFormat.XhtmlExtension );
     internal static string Epub { get; } = Pattern( EpubFormat.Extension );
 
     internal static string Pdf { get; } = Pattern( PrintOutputFiles.PdfExtension );

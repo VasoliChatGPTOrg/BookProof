@@ -4677,6 +4677,11 @@ ShellText.BookSamples	નમૂનાની ફાઇલો
 ShellText.SaveProjectCopy	નકલ સાચવો
 ShellText.ProjectCopySaved	પ્રોજેક્ટની નકલ સાચવી છે. હાલનું સ્થાન બદલાયું નથી.
 ShellText.ChooseAnotherDestination	બીજું સ્થાન પસંદ કરો. પ્રોજેક્ટ પહેલેથી જ આ ફાઇલ વાપરે છે.
+ShellText.ExportXhtml	વર્તમાન XHTML નિકાસ કરો…
+ShellText.XhtmlExported	વર્તમાન XHTML ફાઇલની નિકાસ થઈ.
+ShellText.SelectRevisionXhtml	સંશોધિત આવૃત્તિમાં XHTML ફાઇલ પસંદ કરો.
+ShellText.XhtmlExtensionRequired	.xhtml એક્સ્ટેન્શન ધરાવતી ફાઇલ પસંદ કરો.
+ShellText.XhtmlExportFailed	XHTML ની નિકાસ નિષ્ફળ ગઈ.
 SourceEditingErrors.BrokenLinkMessage	લિંક “{0}” એવા સંસાધન કે ફ્રૅગમેન્ટનું નામ આપે છે જે પુસ્તકમાં નથી.
 SourceEditingErrors.BrokenLinkRule	તૂટેલી લિંક
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ચોક્કસ સ્રોત ટૅગ મળતું નથી; સફાઈ રદ થઈ.

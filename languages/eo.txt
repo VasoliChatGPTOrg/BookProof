@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Ekzemplaj dosieroj
 ShellText.SaveProjectCopy	Konservi kopion
 ShellText.ProjectCopySaved	Kopio de la projekto estas konservita. La nuna celo ne ŝanĝiĝis.
 ShellText.ChooseAnotherDestination	Elektu alian celon. La projekto jam uzas ĉi tiun dosieron.
+ShellText.ExportXhtml	Eksporti la nunan XHTML…
+ShellText.XhtmlExported	La nuna XHTML-dosiero estas eksportita.
+ShellText.SelectRevisionXhtml	Elektu XHTML-dosieron en la revizio.
+ShellText.XhtmlExtensionRequired	Elektu dosieron kun la finaĵo .xhtml.
+ShellText.XhtmlExportFailed	Eksporto de XHTML malsukcesis.
 SourceEditingErrors.BrokenLinkMessage	La ligilo “{0}” nomas rimedon aŭ fragmenton, kiu ne estas en la libro.
 SourceEditingErrors.BrokenLinkRule	Rompita ligilo
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ne eblas trovi la precizan markon en la fonto; la purigo estis nuligita.

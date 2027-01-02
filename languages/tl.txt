@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Mga halimbawang file
 ShellText.SaveProjectCopy	Mag-save ng kopya
 ShellText.ProjectCopySaved	Nai-save ang kopya ng proyekto. Hindi nagbago ang kasalukuyang lokasyon ng pag-save.
 ShellText.ChooseAnotherDestination	Pumili ng ibang lokasyon. Ginagamit na ng proyekto ang file na ito.
+ShellText.ExportXhtml	I-export ang kasalukuyang XHTML…
+ShellText.XhtmlExported	Na-export na ang kasalukuyang XHTML file.
+ShellText.SelectRevisionXhtml	Pumili ng XHTML file sa rebisyon.
+ShellText.XhtmlExtensionRequired	Pumili ng file na may ekstensiyong .xhtml.
+ShellText.XhtmlExportFailed	Hindi na-export ang XHTML.
 SourceEditingErrors.BrokenLinkMessage	Tumutukoy ang link na “{0}” sa resource o fragment na wala sa aklat.
 SourceEditingErrors.BrokenLinkRule	Sirang link
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Hindi matukoy ang eksaktong tag sa source; kinansela ang paglilinis.

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Files de exemplo
 ShellText.SaveProjectCopy	Salveguardar un copia
 ShellText.ProjectCopySaved	Un copia del projecto ha essite salveguardate. Le destination actual non ha cambiate.
 ShellText.ChooseAnotherDestination	Selige un altere destination. Le projecto usa jam iste file.
+ShellText.ExportXhtml	Exportar le XHTML actual…
+ShellText.XhtmlExported	Le file XHTML actual ha essite exportate.
+ShellText.SelectRevisionXhtml	Selige un file XHTML in le revision.
+ShellText.XhtmlExtensionRequired	Selige un file con le extension .xhtml.
+ShellText.XhtmlExportFailed	Le exportation de XHTML ha fallite.
 SourceEditingErrors.BrokenLinkMessage	Le ligamine “{0}” nomina un ressource o fragmento que non es in le libro.
 SourceEditingErrors.BrokenLinkRule	Ligamine rupte
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Le tag exacte del fonte non pote esser localisate; le nettation ha essite cancellate.

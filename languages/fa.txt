@@ -4677,6 +4677,11 @@ ShellText.BookSamples	فایل‌های نمونه
 ShellText.SaveProjectCopy	ذخیرهٔ یک نسخه
 ShellText.ProjectCopySaved	یک نسخه از پروژه ذخیره شد. مقصد کنونی تغییر نکرد.
 ShellText.ChooseAnotherDestination	مقصد دیگری انتخاب کنید. پروژه از این پرونده استفاده می‌کند.
+ShellText.ExportXhtml	برون‌بری XHTML کنونی…
+ShellText.XhtmlExported	پروندهٔ XHTML کنونی برون‌بری شد.
+ShellText.SelectRevisionXhtml	یک پروندهٔ XHTML در متن ویراسته انتخاب کنید.
+ShellText.XhtmlExtensionRequired	پرونده‌ای با پسوند .xhtml انتخاب کنید.
+ShellText.XhtmlExportFailed	برون‌بری XHTML ناموفق بود.
 SourceEditingErrors.BrokenLinkMessage	پیوند «⁨{0}⁩» به منبع یا بخشی اشاره دارد که در کتاب نیست.
 SourceEditingErrors.BrokenLinkRule	پیوند شکسته
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	محل دقیق تگ در کد منبع پیدا نشد؛ پاک‌سازی لغو شد.

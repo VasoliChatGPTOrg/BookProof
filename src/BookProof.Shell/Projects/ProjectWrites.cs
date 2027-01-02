@@ -121,7 +121,7 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
                 throw new BookOperationRefusedException( ShellText.WaitForTheEPUBExportBeforeSavingAProject );
             case FileWrite.Report:
                 throw new BookOperationRefusedException( ShellText.WaitForTheReportExportBeforeSavingAProject );
-            case FileWrite.ProofingDictionary or FileWrite.StyleLibrary:
+            case FileWrite.ProofingDictionary or FileWrite.StyleLibrary or FileWrite.Xhtml:
                 throw new BookOperationRefusedException( rules.WriteInProgress( state.Active )! );
             default:
                 // Every file write kind is listed above.
@@ -183,11 +183,17 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
             {
                 FileWrite.Project => ShellText.ProjectSaveFailedMessage,
                 FileWrite.Revision => ShellText.EPUBExportFailedMessage,
+                FileWrite.Xhtml => ShellText.XhtmlExportFailed,
                 FileWrite.StyleLibrary => ShellText.StyleLibraryExportFailedMessage,
                 FileWrite.ProofingDictionary => ShellText.ProofingDictionaryExportFailed,
                 _ => ShellText.ReportExportFailedMessage
             };
-            host.ReportFailure( error, kind == FileWrite.Project ? ControlsText.Save : ControlsText.ExportEPUB, message );
+            host.ReportFailure( error, kind switch
+            {
+                FileWrite.Project => ControlsText.Save,
+                FileWrite.Xhtml => ShellText.ExportXhtml,
+                _ => ControlsText.ExportEPUB
+            }, message );
             throw;
         }
         finally

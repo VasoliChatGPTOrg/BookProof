@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Faili za mfano
 ShellText.SaveProjectCopy	Hifadhi nakala
 ShellText.ProjectCopySaved	Nakala ya mradi imehifadhiwa. Mahali pa sasa pa kuhifadhi hapajabadilika.
 ShellText.ChooseAnotherDestination	Chagua mahali pengine. Mradi tayari unatumia faili hii.
+ShellText.ExportXhtml	Hamisha XHTML ya sasa…
+ShellText.XhtmlExported	Faili ya sasa ya XHTML imehamishwa.
+ShellText.SelectRevisionXhtml	Chagua faili ya XHTML katika marekebisho.
+ShellText.XhtmlExtensionRequired	Chagua faili yenye kiendelezi cha .xhtml.
+ShellText.XhtmlExportFailed	Imeshindikana kuhamisha XHTML.
 SourceEditingErrors.BrokenLinkMessage	Kiungo “{0}” kinataja rasilimali au kijisehemu kisichomo katika kitabu.
 SourceEditingErrors.BrokenLinkRule	Kiungo kilichovunjika
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tagi halisi ya chanzo haikupatikana; usafishaji umeghairiwa.

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Fasciculi exemplares
 ShellText.SaveProjectCopy	Exemplar servare
 ShellText.ProjectCopySaved	Exemplar incepti servatum est. Locus destinatus non est mutatus.
 ShellText.ChooseAnotherDestination	Alium locum elige. Inceptum hoc fasciculo iam utitur.
+ShellText.ExportXhtml	Fasciculum XHTML praesentem exportare…
+ShellText.XhtmlExported	Fasciculus XHTML praesens exportatus est.
+ShellText.SelectRevisionXhtml	Fasciculum XHTML in recensione elige.
+ShellText.XhtmlExtensionRequired	Fasciculum cum extensione .xhtml elige.
+ShellText.XhtmlExportFailed	Exportatio XHTML defecit.
 SourceEditingErrors.BrokenLinkMessage	Nexus “{0}” subsidium vel partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Nexus ruptus
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tessera fontis ipsa inveniri non potest; purgatio cancellata est.

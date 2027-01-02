@@ -4677,6 +4677,11 @@ ShellText.BookSamples	lipu pi sona lukin
 ShellText.SaveProjectCopy	awen e sama
 ShellText.ProjectCopySaved	sama pi poki pali li awen. ma awen li ante ala.
 ShellText.ChooseAnotherDestination	o kepeken ma ante. poki pali li kepeken lipu ni.
+ShellText.ExportXhtml	o pana e XHTML ni…
+ShellText.XhtmlExported	lipu XHTML ni li weka tawa ilo ante.
+ShellText.SelectRevisionXhtml	o wile e lipu XHTML lon lipu pona.
+ShellText.XhtmlExtensionRequired	o wile e lipu pi nimi pini .xhtml.
+ShellText.XhtmlExportFailed	pana weka pi lipu XHTML li pakala.
 SourceEditingErrors.BrokenLinkMessage	linja tawa “{0}” li tawa ijo lipu anu kipisi. taso ona li lon ala lipu suli.
 SourceEditingErrors.BrokenLinkRule	linja tawa pakala
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ilo li ken ala alasa e nimi ilo ni. pali pona li pini.

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	קבצים לדוגמה
 ShellText.SaveProjectCopy	שמירת עותק
 ShellText.ProjectCopySaved	נשמר עותק של הפרויקט. היעד הנוכחי לא השתנה.
 ShellText.ChooseAnotherDestination	יש לבחור יעד אחר. הקובץ הזה כבר בשימוש בפרויקט.
+ShellText.ExportXhtml	ייצוא קובץ XHTML הנוכחי…
+ShellText.XhtmlExported	קובץ XHTML הנוכחי יוצא.
+ShellText.SelectRevisionXhtml	יש לבחור קובץ XHTML בנוסח המתוקן.
+ShellText.XhtmlExtensionRequired	יש לבחור קובץ עם הסיומת .xhtml.
+ShellText.XhtmlExportFailed	ייצוא XHTML נכשל.
 SourceEditingErrors.BrokenLinkMessage	הקישור "⁨{0}⁩" מפנה אל משאב או מקטע שאינו בספר.
 SourceEditingErrors.BrokenLinkRule	קישור שבור
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	לא ניתן לאתר את התגית המדויקת בקוד; הניקוי בוטל.

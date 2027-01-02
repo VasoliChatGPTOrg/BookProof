@@ -4677,6 +4677,11 @@ ShellText.BookSamples	དཔེ་མཚོན་ཡིག་ཆ
 ShellText.SaveProjectCopy	བུ་དཔེ་གཞག
 ShellText.ProjectCopySaved	ལས་གཞིའི་བུ་དཔེ་བཞག་ཟིན། ད་ལྟའི་འཇོག་གནས་མ་འགྱུར།
 ShellText.ChooseAnotherDestination	གནས་གཞན་ཞིག་འདེམས། ལས་གཞི་འདིས་ཡིག་ཆ་འདི་སྤྱོད་བཞིན་ཡོད།
+ShellText.ExportXhtml	ད་ལྟའི XHTML ཕྱིར་གཏོང་…
+ShellText.XhtmlExported	ད་ལྟའི XHTML ཡིག་ཆ་ཕྱིར་བསྐྱལ་ལོ།
+ShellText.SelectRevisionXhtml	ཞུས་དཔེ་ནས XHTML ཡིག་ཆ་ཞིག་འདེམས།
+ShellText.XhtmlExtensionRequired	.xhtml མཇུག་སྣེ་ཅན་གྱི་ཡིག་ཆ་ཞིག་འདེམས།
+ShellText.XhtmlExportFailed	XHTML ཕྱིར་བསྐྱལ་བ་མ་གྲུབ་བོ།
 SourceEditingErrors.BrokenLinkMessage	འབྲེལ་ཐག “{0}” ཞེས་པས་གླེགས་བམ་ན་མེད་པའི་རྒྱུ་ཆའམ་ཟུར་ཞིག་སྟོན་ནོ།
 SourceEditingErrors.BrokenLinkRule	ཆད་པའི་འབྲེལ་ཐག
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	གཞི་ཡིག་གི་བྱང་བུ་ངེས་པར་རྙེད་མ་ནུས་སོ། བྱི་དོར་བཤོལ་ལོ།

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Δείγματα αρχείων
 ShellText.SaveProjectCopy	Αποθήκευση αντιγράφου
 ShellText.ProjectCopySaved	Το αντίγραφο του έργου αποθηκεύτηκε. Ο ενεργός προορισμός δεν άλλαξε.
 ShellText.ChooseAnotherDestination	Επιλέξτε διαφορετικό προορισμό. Το έργο χρησιμοποιεί ήδη αυτό το αρχείο.
+ShellText.ExportXhtml	Εξαγωγή τρέχοντος XHTML…
+ShellText.XhtmlExported	Το τρέχον αρχείο XHTML εξήχθη.
+ShellText.SelectRevisionXhtml	Επιλέξτε ένα αρχείο XHTML στην αναθεώρηση.
+ShellText.XhtmlExtensionRequired	Επιλέξτε ένα αρχείο με επέκταση .xhtml.
+ShellText.XhtmlExportFailed	Η εξαγωγή XHTML απέτυχε.
 SourceEditingErrors.BrokenLinkMessage	Ο σύνδεσμος «{0}» δηλώνει πόρο ή τμήμα που δεν υπάρχει στο βιβλίο.
 SourceEditingErrors.BrokenLinkRule	Κατεστραμμένος σύνδεσμος
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Δεν είναι δυνατός ο ακριβής εντοπισμός της ετικέτας στην πηγή· ο καθαρισμός ακυρώθηκε.

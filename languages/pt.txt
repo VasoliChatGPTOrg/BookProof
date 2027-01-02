@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Arquivos de exemplo
 ShellText.SaveProjectCopy	Guardar uma cópia
 ShellText.ProjectCopySaved	Foi guardada uma cópia do projeto. O destino atual não mudou.
 ShellText.ChooseAnotherDestination	Escolha outro destino. O projeto já utiliza este ficheiro.
+ShellText.ExportXhtml	Exportar XHTML atual…
+ShellText.XhtmlExported	O ficheiro XHTML atual foi exportado.
+ShellText.SelectRevisionXhtml	Selecione um ficheiro XHTML na revisão.
+ShellText.XhtmlExtensionRequired	Escolha um ficheiro com a extensão .xhtml.
+ShellText.XhtmlExportFailed	Falha ao exportar XHTML.
 SourceEditingErrors.BrokenLinkMessage	O link “{0}” indica um recurso ou fragmento que não está no livro.
 SourceEditingErrors.BrokenLinkRule	Link quebrado
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Não é possível localizar a tag exata no código-fonte; a limpeza foi cancelada.

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Съвитъци въ образъ
 ShellText.SaveProjectCopy	Съхранити прѣписъ
 ShellText.ProjectCopySaved	Прѣписъ дѣла съхраненъ. Нꙑнѣшьнеѥ мѣсто не измѣни сѧ.
 ShellText.ChooseAnotherDestination	Избери ино мѣсто. Дѣло ѹже оупотрѣблѧѥтъ свитъкъ сь.
+ShellText.ExportXhtml	Изнести нꙑнѣшьнии XHTML…
+ShellText.XhtmlExported	Нꙑнѣшьнии свитъкъ XHTML изнесенъ.
+ShellText.SelectRevisionXhtml	Избери свитъкъ XHTML въ исправленѣмь.
+ShellText.XhtmlExtensionRequired	Избери свитъкъ съ коньцемь имене .xhtml.
+ShellText.XhtmlExportFailed	XHTML не бꙑстъ изнесенъ.
 SourceEditingErrors.BrokenLinkMessage	Съвѫзъ «{0}» именоуѥтъ вещь или оукроухъ, ихъже нѣстъ въ кънигахъ.
 SourceEditingErrors.BrokenLinkRule	Прѣтръженъ съвѫзъ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Не обрѣте сѧ истоѥ знаменіѥ въ источьницѣ; очищеніѥ оставлено.

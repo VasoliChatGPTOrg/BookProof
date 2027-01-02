@@ -4677,6 +4677,11 @@ ShellText.BookSamples	निदर्शनसञ्चिकाः
 ShellText.SaveProjectCopy	प्रतिलिपिं रक्षतु
 ShellText.ProjectCopySaved	प्रकल्पस्य प्रतिलिपिः रक्षिता। वर्तमानं स्थानं न परिवर्तितम्।
 ShellText.ChooseAnotherDestination	अन्यत् स्थानं चिनोतु। एतत् सञ्चिकापत्रं प्रकल्पे पूर्वमेव प्रयुज्यते।
+ShellText.ExportXhtml	वर्तमानं XHTML निर्यातयतु…
+ShellText.XhtmlExported	वर्तमाना XHTML सञ्चिका निर्यातिता।
+ShellText.SelectRevisionXhtml	शोधिते ग्रन्थे XHTML सञ्चिकां चिनोतु।
+ShellText.XhtmlExtensionRequired	.xhtml इति प्रत्यययुक्तां सञ्चिकां चिनोतु।
+ShellText.XhtmlExportFailed	XHTML निर्यातं विफलम्।
 SourceEditingErrors.BrokenLinkMessage	“{0}” इति परिसन्धिः यत् ग्रन्थाङ्गम् अंशं वा निर्दिशति तत् ग्रन्थे नास्ति।
 SourceEditingErrors.BrokenLinkRule	भग्नः परिसन्धिः
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	आकरे यथार्थं सूचकं न लभ्यते; परिमार्जनं निवर्तितम्।

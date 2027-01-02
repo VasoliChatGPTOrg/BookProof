@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Sample file dem
 ShellText.SaveProjectCopy	Save one copy
 ShellText.ProjectCopySaved	Project copy don save. Di place wey you dey save am no change.
 ShellText.ChooseAnotherDestination	Choose anoda place. Di project don dey use dis file.
+ShellText.ExportXhtml	Export di current XHTML…
+ShellText.XhtmlExported	Di current XHTML file don export.
+ShellText.SelectRevisionXhtml	Choose XHTML file for di revision.
+ShellText.XhtmlExtensionRequired	Choose file wey end with .xhtml.
+ShellText.XhtmlExportFailed	XHTML export no work.
 SourceEditingErrors.BrokenLinkMessage	Di link “{0}” dey call resource or fragment wey no dey inside di book.
 SourceEditingErrors.BrokenLinkRule	Link wey don break
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	We no fit find di exact source tag; we don cancel di cleaning.

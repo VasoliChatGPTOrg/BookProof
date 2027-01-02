@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using Avalonia.Automation;
 
 namespace Vipl.BookProof.App.Tests;
@@ -283,11 +284,14 @@ public sealed partial class ShellChecks
         return ( studio, [ original, revision, pdf, projectPath ] );
     }
 
-    // #744. A picker can return an existing input even if its extension differs from the requested format.
-    [ AvaloniaFact( DisplayName = "Save a Copy protects the current project, both book inputs and the source PDF" ) ]
-    public void ProjectCopyProtectsEveryLiveInput()
+    // #744 and #733. A picker can return an existing input even if its extension differs from the requested format.
+    [ AvaloniaTheory( DisplayName = "Project copies and XHTML exports protect the current project, both books and the source PDF" ) ]
+    [ InlineData( "save-project-copy" ) ]
+    [ InlineData( "export-xhtml" ) ]
+    public void SeparateFileWritesProtectEveryLiveInput( string command )
     {
         var ( studio, paths ) = OpenProtectedInputs( "current.bookproof" );
+        OpenInCode( studio, BookSide.Revision, "book.xhtml" );
         var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "Pending correction" );
         var draft = buffer.Draft;
         var recent = studio.RecentFiles.Read();
@@ -300,13 +304,104 @@ public sealed partial class ShellChecks
                 asked = true;
                 return Task.FromResult<string?>( path );
             };
-            Execute( studio, "save-project-copy" );
+            Execute( studio, command );
             Assert.True( asked );
             Assert.Equal( previous, File.ReadAllBytes( path ) );
             Assert.True( buffer.Modified && buffer.CanUndo );
             Assert.Equal( draft, buffer.Draft );
             Assert.Equal( recent, studio.RecentFiles.Read() );
         }
+        studio.CloseTestSession();
+    }
+
+    // #733. Export the second draft without consuming either edit, then save both together and open the file in a fresh window.
+    [ AvaloniaFact( DisplayName = "Standalone XHTML contains only the selected chapter while a keyboard save persists both chapters" ) ]
+    public void SaveBothChaptersAndExportOnlyTheSelectedOne()
+    {
+        var ( studio, revision ) = OpenEditedNavigationBooks();
+        var original = Snapshot( studio.Session.Project.Before! );
+        var committed = Snapshot( revision );
+        var first = RewriteDraft( studio, "book.xhtml", "OCR error", "First chapter correction" );
+        OpenInCode( studio, BookSide.Revision, "second.xhtml" );
+        var second = RewriteDraft( studio, "second.xhtml", "Paragraph 0:", "<em xml:lang='sr'>Izmena &amp; ispravka</em>" );
+        var exported = Path.Combine( TempDirectory, "selected.xhtml" );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( exported );
+        Execute( studio, "export-xhtml" );
+
+        XNamespace xhtml = XmlNamespaces.Xhtml;
+        var root = XDocument.Load( exported ).Root!;
+        Assert.Equal( xhtml + HtmlTags.Html, root.Name );
+        var emphasis = root.Descendants( xhtml + HtmlTags.Emphasis ).Single();
+        Assert.Equal( "sr", ( string? ) emphasis.Attribute( XNamespace.Xml + "lang" ) );
+        Assert.Equal( "Izmena & ispravka", emphasis.Value );
+        Assert.DoesNotContain( "First chapter correction", root.Value, StringComparison.Ordinal );
+        Assert.True( first.Modified && second.Modified && Preserved( revision, committed ) );
+
+        var project = Path.Combine( TempDirectory, "both.bookproof" );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( project );
+        KeyStroke( studio, Key.S, CommandKey, PhysicalKey.S, "s" );
+        PumpCommand( studio );
+        Assert.False( studio.Session.HasDrafts || studio.Session.Dirty );
+        Assert.True( Preserved( studio.Session.Project.Before!, original ) );
+        studio.CloseTestSession();
+
+        var ( exitCode, chapters, error ) = GuiProbe.Run( TempDirectory, false, "--project-chapters", project );
+        Assert.True( exitCode == 0, error );
+        Assert.Contains( "First chapter correction", chapters, StringComparison.Ordinal );
+        Assert.Contains( "Izmena &amp; ispravka", chapters, StringComparison.Ordinal );
+
+        var reopened = OpenStudio( "edit" );
+        Pump( reopened.LoadProjectLiveAsync( project ) );
+        var book = reopened.Session.Project.After!;
+        Assert.Contains( "First chapter correction", book.GetDocumentSource( first.Path ), StringComparison.Ordinal );
+        Assert.Equal( emphasis.Value, XDocument.Parse( book.GetDocumentSource( second.Path ) ).Descendants( xhtml + HtmlTags.Emphasis ).Single().Value );
+        Assert.True( Preserved( reopened.Session.Project.Before!, original ) );
+        reopened.CloseTestSession();
+    }
+
+    // #733. A late picker result belongs to the version of the document that requested it.
+    [ AvaloniaFact( DisplayName = "An XHTML picker cannot export a later draft under an earlier name" ) ]
+    public void StandaloneExportRejectsStaleChoice()
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        Execute( studio, "view-code" );
+        var destination = Path.Combine( TempDirectory, "stale.xhtml" );
+        studio.Files.SavePath = ( _, _ ) =>
+        {
+            RewriteDraft( studio, "book.xhtml", "OCR error", "Later edit" );
+            return Task.FromResult<string?>( destination );
+        };
+        Execute( studio, "export-xhtml" );
+        Assert.Contains( "Later edit", studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft, StringComparison.Ordinal );
+        Assert.False( File.Exists( destination ) );
+        studio.CloseTestSession();
+    }
+
+    // #733. A directory at the requested file path denies the write even when CI runs as a privileged user.
+    [ AvaloniaFact( DisplayName = "A cancelled or denied XHTML export keeps the selected draft available for retry" ) ]
+    public void StandaloneExportCanRetryWithoutLosingEdits()
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        Execute( studio, "view-code" );
+        var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "Retry export" );
+        var draft = buffer.Draft;
+        var destination = Path.Combine( TempDirectory, "retry.xhtml" );
+        var denied = Directory.CreateDirectory( Path.Combine( TempDirectory, "denied.xhtml" ) ).FullName;
+        var choices = new Queue<string?>( new string?[] { null, denied, destination } );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult( choices.Dequeue() );
+        Execute( studio, "export-xhtml" );
+        Assert.False( File.Exists( destination ) );
+        var before = studio.GlobalStatus.Text;
+        Execute( studio, "export-xhtml" );
+        Assert.NotEqual( before, studio.GlobalStatus.Text );
+        Assert.True( Directory.Exists( denied ) );
+        Assert.Empty( Directory.EnumerateFileSystemEntries( denied ) );
+        Assert.True( buffer.Modified && buffer.CanUndo );
+        Assert.Equal( draft, buffer.Draft );
+        Execute( studio, "export-xhtml" );
+        Assert.Empty( choices );
+        Assert.Contains( "Retry export", XDocument.Load( destination ).Root!.Value, StringComparison.Ordinal );
+        Assert.Equal( draft, buffer.Draft );
         studio.CloseTestSession();
     }
 

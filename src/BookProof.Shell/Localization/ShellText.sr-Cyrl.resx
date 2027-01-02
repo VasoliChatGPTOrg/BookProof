@@ -1114,4 +1114,19 @@
   <data name="ChooseAnotherDestination" xml:space="preserve">
     <value>Изаберите друго одредиште. Пројекат већ користи ову датотеку.</value>
   </data>
+  <data name="ExportXhtml" xml:space="preserve">
+    <value>Извези тренутни XHTML…</value>
+  </data>
+  <data name="XhtmlExported" xml:space="preserve">
+    <value>Тренутна XHTML датотека је извезена.</value>
+  </data>
+  <data name="SelectRevisionXhtml" xml:space="preserve">
+    <value>Изаберите XHTML датотеку у ревизији.</value>
+  </data>
+  <data name="XhtmlExtensionRequired" xml:space="preserve">
+    <value>Изаберите датотеку са наставком .xhtml.</value>
+  </data>
+  <data name="XhtmlExportFailed" xml:space="preserve">
+    <value>Извоз XHTML датотеке није успео.</value>
+  </data>
 </root>

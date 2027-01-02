@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Giṭṭū ša tamšīli
 ShellText.SaveProjectCopy	Naṣār tamšīli
 ShellText.ProjectCopySaved	Tamšīl šipri naṣir. Ašar naṣārim ša inanna lā išni.
 ShellText.ChooseAnotherDestination	Ašram šaniam nasāq. Šipru ṭuppam annâm iṣabbat.
+ShellText.ExportXhtml	Šūṣû XHTML ša inanna…
+ShellText.XhtmlExported	Ṭuppu XHTML ša inanna šūṣu.
+ShellText.SelectRevisionXhtml	Ina gabarîm ṭuppam XHTML nasāq.
+ShellText.XhtmlExtensionRequired	Ṭuppam ša zibbati .xhtml nasāq.
+ShellText.XhtmlExportFailed	XHTML ul uṣṣi.
 SourceEditingErrors.BrokenLinkMessage	Riksu “{0}” būša ū ašra ša ina iškāri lā ibaššû inambi.
 SourceEditingErrors.BrokenLinkRule	Riksu ḫepû
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kunuk išdi kīnu ul innammar; ullulu ezib.

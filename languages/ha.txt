@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Fayilolin misali
 ShellText.SaveProjectCopy	Ajiye kwafi
 ShellText.ProjectCopySaved	An ajiye kwafin aikin. Wurin ajiyar yanzu bai canza ba.
 ShellText.ChooseAnotherDestination	Zaɓi wani wurin ajiya. Aikin ya riga ya yi amfani da wannan fayil ɗin.
+ShellText.ExportXhtml	Fitar da XHTML na yanzu…
+ShellText.XhtmlExported	An fitar da fayil ɗin XHTML na yanzu.
+ShellText.SelectRevisionXhtml	Zaɓi fayil ɗin XHTML a cikin littafin da aka gyara.
+ShellText.XhtmlExtensionRequired	Zaɓi fayil mai ƙarewa da .xhtml.
+ShellText.XhtmlExportFailed	An kasa fitar da XHTML.
 SourceEditingErrors.BrokenLinkMessage	Mahaɗi “{0}” yana nufin fayil ko wuri da ba ya cikin littafin.
 SourceEditingErrors.BrokenLinkRule	Karyayyen mahaɗi
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ba a iya gano ainihin tambarin tushe ba; an soke tsaftacewa.

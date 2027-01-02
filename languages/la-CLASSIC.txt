@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Fasciculi exempli causa
 ShellText.SaveProjectCopy	Exemplum servare
 ShellText.ProjectCopySaved	Exemplum operis servatum est. Locus idem manet.
 ShellText.ChooseAnotherDestination	Alium locum elige. Opus his tabulis iam utitur.
+ShellText.ExportXhtml	Hoc XHTML exportare…
+ShellText.XhtmlExported	Hae tabulae XHTML exportatae sunt.
+ShellText.SelectRevisionXhtml	Tabulas XHTML in recognitione elige.
+ShellText.XhtmlExtensionRequired	Elige tabulas quarum nomen in .xhtml desinit.
+ShellText.XhtmlExportFailed	XHTML exportari non potuit.
 SourceEditingErrors.BrokenLinkMessage	Vinculum “{0}” rem aut partem nominat, quae in libro non est.
 SourceEditingErrors.BrokenLinkRule	Vinculum ruptum
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Ipsa tessera fontis reperiri non potest; purgatio omissa est.

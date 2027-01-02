@@ -94,6 +94,8 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
         AutomationPlanWritten?.Invoke();
     }
 
+    public Task WriteXhtmlAsync( string source, string path, IEnumerable<string?> protectedPaths ) => Native.WriteXhtmlAsync( source, path, protectedPaths );
+
     public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => Native.WriteTransformRulesAsync( serialized, path, protectedPaths );
 
     public Task WriteAutomationReportAsync( AutomationRunReport report, string path, IEnumerable<string?> protectedPaths ) => Native.WriteAutomationReportAsync( report, path, protectedPaths );

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	नमूना फ़ाइलें
 ShellText.SaveProjectCopy	एक प्रति सहेजें
 ShellText.ProjectCopySaved	परियोजना की प्रति सहेजी गई। मौजूदा गंतव्य नहीं बदला है।
 ShellText.ChooseAnotherDestination	दूसरा गंतव्य चुनें। परियोजना में इस फ़ाइल का पहले से उपयोग हो रहा है।
+ShellText.ExportXhtml	मौजूदा XHTML निर्यात करें…
+ShellText.XhtmlExported	मौजूदा XHTML फ़ाइल निर्यात की गई।
+ShellText.SelectRevisionXhtml	संशोधित संस्करण में एक XHTML फ़ाइल चुनें।
+ShellText.XhtmlExtensionRequired	.xhtml एक्सटेंशन वाली फ़ाइल चुनें।
+ShellText.XhtmlExportFailed	XHTML निर्यात विफल रहा।
 SourceEditingErrors.BrokenLinkMessage	लिंक “{0}” ऐसे संसाधन या फ़्रैगमेंट की ओर जाता है जो पुस्तक में नहीं है।
 SourceEditingErrors.BrokenLinkRule	टूटा हुआ लिंक
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	स्रोत में सटीक टैग नहीं मिला; सफ़ाई रद्द की गई।

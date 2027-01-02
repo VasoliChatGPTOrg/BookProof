@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Örnek dosyalar
 ShellText.SaveProjectCopy	Bir kopya kaydet
 ShellText.ProjectCopySaved	Projenin bir kopyası kaydedildi. Geçerli hedef değişmedi.
 ShellText.ChooseAnotherDestination	Başka bir hedef seçin. Proje bu dosyayı zaten kullanıyor.
+ShellText.ExportXhtml	Geçerli XHTML dosyasını dışa aktar…
+ShellText.XhtmlExported	Geçerli XHTML dosyası dışa aktarıldı.
+ShellText.SelectRevisionXhtml	Revizyonda bir XHTML dosyası seçin.
+ShellText.XhtmlExtensionRequired	.xhtml uzantılı bir dosya seçin.
+ShellText.XhtmlExportFailed	XHTML dışa aktarılamadı.
 SourceEditingErrors.BrokenLinkMessage	“{0}” bağlantısı, kitapta olmayan bir dosyayı veya parçayı gösteriyor.
 SourceEditingErrors.BrokenLinkRule	Kırık bağlantı
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kaynak etiketinin tam yeri bulunamıyor; temizleme iptal edildi.

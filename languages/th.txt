@@ -4677,6 +4677,11 @@ ShellText.BookSamples	ไฟล์ตัวอย่าง
 ShellText.SaveProjectCopy	บันทึกสำเนา
 ShellText.ProjectCopySaved	บันทึกสำเนาโครงการแล้ว ตำแหน่งบันทึกปัจจุบันไม่เปลี่ยนแปลง
 ShellText.ChooseAnotherDestination	เลือกตำแหน่งอื่น โครงการใช้ไฟล์นี้อยู่แล้ว
+ShellText.ExportXhtml	ส่งออก XHTML ปัจจุบัน…
+ShellText.XhtmlExported	ส่งออกไฟล์ XHTML ปัจจุบันแล้ว
+ShellText.SelectRevisionXhtml	เลือกไฟล์ XHTML ในฉบับแก้ไข
+ShellText.XhtmlExtensionRequired	เลือกไฟล์ที่มีนามสกุล .xhtml
+ShellText.XhtmlExportFailed	ส่งออก XHTML ไม่สำเร็จ
 SourceEditingErrors.BrokenLinkMessage	ลิงก์ “{0}” ระบุทรัพยากรหรือแฟรกเมนต์ที่ไม่มีในหนังสือ
 SourceEditingErrors.BrokenLinkRule	ลิงก์เสีย
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ไม่พบตำแหน่งที่แน่นอนของแท็กในซอร์ส ยกเลิกการล้างส่วนเกินแล้ว

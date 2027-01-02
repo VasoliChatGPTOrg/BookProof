@@ -209,7 +209,9 @@ public sealed partial class StudioWindow
 
     private async Task ExportLiveAsync()
     {
-        var book = Session.Project.After;
+        var session = Session;
+        var version = session.ChangeVersion;
+        var book = session.Project.After;
         if ( book is null )
             return;
         var name = FilePatterns.ExportBookFileName( book.Name, State.Mode );
@@ -219,7 +221,7 @@ public sealed partial class StudioWindow
             return;
         }
         var path = await SaveLivePathAsync( name, FilePatterns.Epub );
-        if ( path is null )
+        if ( path is null || !ProjectReader.ReplacementSessionCurrent( session ) || version != session.ChangeVersion )
             return;
         await ExportRevisionToAsync( path );
     }

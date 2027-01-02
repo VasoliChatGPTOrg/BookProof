@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Նմուշային ֆայլեր
 ShellText.SaveProjectCopy	Պահպանել պատճենը
 ShellText.ProjectCopySaved	Նախագծի պատճենը պահպանվել է։ Ընթացիկ պահպանման վայրը չի փոխվել։
 ShellText.ChooseAnotherDestination	Ընտրեք այլ վայր։ Նախագիծն արդեն օգտագործում է այս ֆայլը։
+ShellText.ExportXhtml	Արտահանել ընթացիկ XHTML-ը…
+ShellText.XhtmlExported	Ընթացիկ XHTML ֆայլն արտահանվել է։
+ShellText.SelectRevisionXhtml	Ընտրեք XHTML ֆայլ խմբագրության մեջ։
+ShellText.XhtmlExtensionRequired	Ընտրեք .xhtml ընդլայնմամբ ֆայլ։
+ShellText.XhtmlExportFailed	XHTML-ի արտահանումը ձախողվեց։
 SourceEditingErrors.BrokenLinkMessage	«{0}» հղումը մատնանշում է ռեսուրս կամ հատված, որը գրքում չկա։
 SourceEditingErrors.BrokenLinkRule	Խզված հղում
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Հնարավոր չէ գտնել ճշգրիտ թեգը սկզբնական կոդում։ Մաքրումը չեղարկվեց։

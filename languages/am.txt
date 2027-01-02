@@ -4677,6 +4677,11 @@ ShellText.BookSamples	የናሙና ፋይሎች
 ShellText.SaveProjectCopy	ቅጂ አስቀምጥ
 ShellText.ProjectCopySaved	የፕሮጀክቱ ቅጂ ተቀምጧል። የአሁኑ መድረሻ አልተለወጠም።
 ShellText.ChooseAnotherDestination	ሌላ መድረሻ ይምረጡ። ፕሮጀክቱ ይህን ፋይል አስቀድሞ እየተጠቀመ ነው።
+ShellText.ExportXhtml	የአሁኑን XHTML ላክ…
+ShellText.XhtmlExported	የአሁኑ XHTML ፋይል ተልኳል።
+ShellText.SelectRevisionXhtml	በክለሳው ውስጥ የXHTML ፋይል ይምረጡ።
+ShellText.XhtmlExtensionRequired	የፋይል ቅጥያው .xhtml የሆነ ፋይል ይምረጡ።
+ShellText.XhtmlExportFailed	XHTML መላክ አልተሳካም።
 SourceEditingErrors.BrokenLinkMessage	አገናኙ «{0}» በመጽሐፉ ውስጥ የሌለ መርጃ ወይም ቁራጭ ይጠቅሳል።
 SourceEditingErrors.BrokenLinkRule	የተሰበረ አገናኝ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ትክክለኛውን የምንጭ ታግ ማግኘት አልተቻለም፤ ማጽዳቱ ተሰርዟል።

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	ܛܘܡ̈ܣܐ ܕܛܘܦܣܐ
 ShellText.SaveProjectCopy	ܢܛܪ ܨܚܚܐ
 ShellText.ProjectCopySaved	ܨܚܚܐ ܕܦܘܠܚܢܐ ܐܬܢܛܪ܀ ܐܬܪܐ ܕܗܫܐ ܠܐ ܐܫܬܚܠܦ܀
 ShellText.ChooseAnotherDestination	ܓܒܝ ܐܬܪܐ ܐܚܪܢܐ܀ ܦܘܠܚܢܐ ܟܕܘ ܡܫܬܡܫ ܒܟܬܒܐ ܗܢܐ܀
+ShellText.ExportXhtml	ܐܦܩ XHTML ܕܗܫܐ…
+ShellText.XhtmlExported	ܟܬܒܐ XHTML ܕܗܫܐ ܐܬܦܩ܀
+ShellText.SelectRevisionXhtml	ܓܒܝ ܟܬܒܐ XHTML ܒܨܚܚܐ ܡܬܪܨܐ܀
+ShellText.XhtmlExtensionRequired	ܓܒܝ ܫܛܪܐ ܕܣܝܘܡܗ .xhtml.
+ShellText.XhtmlExportFailed	XHTML ܠܐ ܐܬܬܦܩ.
 SourceEditingErrors.BrokenLinkMessage	ܐܣܘܪܐ “⁨{0}⁩” ܡܫܡܗ ܦܘܪܣܐ ܐܘ ܩܨܝܐ ܕܠܝܬܘܗܝ ܒܟܬܒܐ.
 SourceEditingErrors.BrokenLinkRule	ܐܣܘܪܐ ܬܒܝܪܐ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ܠܐ ܡܨܝܐ ܕܢܫܬܟܚ ܬܓܐ ܕܡܒܘܥܐ ܒܚܬܝܬܘܬܐ؛ ܕܘܟܝܐ ܐܬܒܛܠ.

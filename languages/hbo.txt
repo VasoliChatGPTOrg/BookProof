@@ -4677,6 +4677,11 @@ ShellText.BookSamples	כתבים למשל
 ShellText.SaveProjectCopy	שמור העתק
 ShellText.ProjectCopySaved	העתק המלאכה נשמר. המקום לא השתנה.
 ShellText.ChooseAnotherDestination	בחר במקום אחר. הספר הזה כבר משמש למלאכה.
+ShellText.ExportXhtml	הוצא את XHTML הזה…
+ShellText.XhtmlExported	הוצא ספר XHTML הזה.
+ShellText.SelectRevisionXhtml	בחר ספר XHTML במשנה.
+ShellText.XhtmlExtensionRequired	בחר מגלה אשר סוף שמה .xhtml.
+ShellText.XhtmlExportFailed	לא יכל XHTML לצאת.
 SourceEditingErrors.BrokenLinkMessage	הנתיב "⁨{0}⁩" יקרא בשם אוצר או פלח אשר איננו בספר.
 SourceEditingErrors.BrokenLinkRule	נתיב שבור
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	לא יכל חותם המקור להמצא במקומו; הטהרה הופרה.

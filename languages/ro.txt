@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Fișiere de exemplu
 ShellText.SaveProjectCopy	Salvează o copie
 ShellText.ProjectCopySaved	Copia proiectului a fost salvată. Destinația curentă nu s-a schimbat.
 ShellText.ChooseAnotherDestination	Alegeți altă destinație. Proiectul folosește deja acest fișier.
+ShellText.ExportXhtml	Exportă fișierul XHTML curent…
+ShellText.XhtmlExported	Fișierul XHTML curent a fost exportat.
+ShellText.SelectRevisionXhtml	Selectați un fișier XHTML din revizie.
+ShellText.XhtmlExtensionRequired	Alegeți un fișier cu extensia .xhtml.
+ShellText.XhtmlExportFailed	Exportul XHTML a eșuat.
 SourceEditingErrors.BrokenLinkMessage	Linkul „{0}” indică o resursă sau un fragment care nu există în carte.
 SourceEditingErrors.BrokenLinkRule	Link întrerupt
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tagul exact din sursă nu poate fi localizat; curățarea a fost revocată.

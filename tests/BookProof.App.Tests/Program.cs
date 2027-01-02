@@ -19,6 +19,7 @@ if ( language != InterfaceLocales.English )
 
 return args switch
 {
+    [ "--project-chapters", var path ] => await ReadChaptersAsync( path ),
     [ "--crash-probe", _, _, _ ] => CrashReportChecks.Probe( args ),
     [ "--approve-gui", .. var names ] => GuiBaselineComparison.Approve( captures, baselines, names ),
     [ "--compare-gui" ] => GuiBaselineComparison.Run( captures, baselines, Path.Combine( root, "artifacts", "gui-differences" ) ),
@@ -31,6 +32,20 @@ return args switch
     [ "--capture-gui", var path, var only ] => Started( () => GuiCaptures.RenderAll( path, only ) ),
     _ => await ConsoleRunner.Run( args )
 };
+
+// #733. Inspect the archive in a separate process without access to the editor session.
+static async Task<int> ReadChaptersAsync( string path )
+{
+    var project = await ReviewProject.LoadAsync( path );
+    if ( project.After is not { } book )
+        return 1;
+    Console.OutputEncoding = System.Text.Encoding.UTF8;
+    foreach ( var document in book.Documents )
+    {
+        Console.WriteLine( book.GetDocumentSource( document.Path ) );
+    }
+    return 0;
+}
 
 int ExportCommandCatalog( string path )
 {

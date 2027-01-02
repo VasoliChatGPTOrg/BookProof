@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Cartas de exemplu
 ShellText.SaveProjectCopy	Salvare una copia
 ShellText.ProjectCopySaved	La copia de lo labore es salvata. Lo loco non es mutato.
 ShellText.ChooseAnotherDestination	Elige altro loco. Lo labore ia usa esto documento.
+ShellText.ExportXhtml	Exportare lo XHTML presente…
+ShellText.XhtmlExported	Lo documento XHTML presente es exportato.
+ShellText.SelectRevisionXhtml	Elige un documento XHTML in la revisione.
+ShellText.XhtmlExtensionRequired	Elige un documento con la fine .xhtml.
+ShellText.XhtmlExportFailed	Non se pote exportare XHTML.
 SourceEditingErrors.BrokenLinkMessage	Illu ligame «{0}» nominat una materia aut unu fragmentu qui non est in illu libru.
 SourceEditingErrors.BrokenLinkRule	Ligame ruptu
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Illa tessera exacta de illa fonte non se potet tropare; illa mundatura fuit annullata.

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	నమూనా ఫైల్‌లు
 ShellText.SaveProjectCopy	నకలును భద్రపరచండి
 ShellText.ProjectCopySaved	ప్రాజెక్టు నకలు భద్రపరచబడింది. ప్రస్తుత గమ్యం మారలేదు.
 ShellText.ChooseAnotherDestination	వేరే గమ్యాన్ని ఎంచుకోండి. ప్రాజెక్టు ఈ ఫైలును ఇప్పటికే ఉపయోగిస్తోంది.
+ShellText.ExportXhtml	ప్రస్తుత XHTMLను ఎగుమతి చేయండి…
+ShellText.XhtmlExported	ప్రస్తుత XHTML ఫైలు ఎగుమతైంది.
+ShellText.SelectRevisionXhtml	సవరణ ప్రతిలో XHTML ఫైలును ఎంచుకోండి.
+ShellText.XhtmlExtensionRequired	.xhtml పొడిగింపు ఉన్న ఫైలును ఎంచుకోండి.
+ShellText.XhtmlExportFailed	XHTML ఎగుమతి విఫలమైంది.
 SourceEditingErrors.BrokenLinkMessage	“{0}” లింక్ సూచించే వనరు లేదా ఫ్రాగ్మెంట్ పుస్తకంలో లేదు.
 SourceEditingErrors.BrokenLinkRule	విరిగిన లింక్
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ఖచ్చితమైన మూల ట్యాగ్ కనపడలేదు; శుభ్రపరచడం రద్దయింది.

@@ -11,6 +11,7 @@ public sealed record ProjectFileActions( Func<BookSide, Task> OpenBook,
     Func<Task> OpenProject,
     Func<Task> Save,
     Func<Task> Export,
+    Func<Task> ExportXhtml,
     Func<Task>? ShowReadiness,
     Func<string, Task> ShowBlock,
     Action<string> Notify );
@@ -20,6 +21,7 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
 {
     public const string Save = "save";
     public const string Export = "export";
+    internal const string ExportXhtml = "export-xhtml";
     public const string Readiness = "publication-readiness";
 
     internal const string OpenProject = "open-project";
@@ -50,6 +52,7 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
         ( OpenProject, "OpenProject", "folder" ),
         ( Save, "SaveProject", "save" ),
         ( Export, "ExportEPUB", "export-epub" ),
+        ( ExportXhtml, "ExportXhtml", "code" ),
         ( Readiness, "PublicationReadinessCommandTitle", "validation" )
     ];
 
@@ -75,11 +78,22 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
         router.Register( OpenProject, actions.OpenProject, Unavailable );
         router.Register( Save, actions.Save, () => WriteUnavailable( Save ) );
         router.Register( Export, actions.Export, () => WriteUnavailable( Export ) );
+        router.Register( ExportXhtml, actions.ExportXhtml, XhtmlUnavailable );
         if ( actions.ShowReadiness is not null )
         {
             router.Register( Readiness, actions.ShowReadiness, Unavailable );
         }
         router.Register( ShowBlock, () => RevealAsync( actions ), () => Unavailable() ?? ( BlockingIssue() is null ? rules.NoBlock : null ) );
+    }
+
+    private string? XhtmlUnavailable()
+    {
+        if ( current()?.Editing is not { } session )
+            return rules.Absent;
+        if ( rules.WriteInProgress( writes.Active ) is { } blocked )
+            return blocked;
+        return session.ActiveBuffer is { Side: BookSide.Revision } buffer && session.Project.After?.FindDocument( buffer.Path ) is not null
+            ? buffer.Error : ShellText.SelectRevisionXhtml;
     }
 
     private string? Unavailable() => current()?.Editing is null ? rules.Absent : null;

@@ -4677,6 +4677,11 @@ ShellText.BookSamples	ⲧⲟⲙⲟⲥ ⲛⲥⲙⲟⲧ
 ShellText.SaveProjectCopy	ϩⲁⲣⲉϩ ⲉⲩⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ
 ShellText.ProjectCopySaved	ⲁⲩϩⲁⲣⲉϩ ⲉⲡⲁⲛⲧⲓⲅⲣⲁⲫⲟⲛ ⲛⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ. ⲙⲡⲉⲡⲙⲁ ϣⲓⲃⲉ.
 ShellText.ChooseAnotherDestination	ⲥⲱⲧⲡ ⲛⲕⲉⲙⲁ. ⲧⲉⲡⲣⲟⲑⲉⲥⲓⲥ ⲣⲭⲣⲉⲓⲁ ⲏⲇⲏ ⲙⲡⲉⲓϫⲱⲱⲙⲉ.
+ShellText.ExportXhtml	ⲉⲓⲛⲉ ⲙⲡ XHTML ⲛⲧⲉⲛⲟⲩ ⲉⲃⲟⲗ…
+ShellText.XhtmlExported	ⲁⲩⲉⲓⲛⲉ ⲙⲡϫⲱⲱⲙⲉ XHTML ⲛⲧⲉⲛⲟⲩ ⲉⲃⲟⲗ.
+ShellText.SelectRevisionXhtml	ⲥⲱⲧⲡ ⲛⲟⲩϫⲱⲱⲙⲉ XHTML ϩⲛ ⲧⲇⲓⲟⲣⲑⲱⲥⲓⲥ.
+ShellText.XhtmlExtensionRequired	ⲥⲱⲧⲡ ⲛⲟⲩϫⲱⲱⲙⲉ ⲉⲣⲉ ⲡⲉϥⲣⲁⲛ ϫⲱⲕ ⲉⲃⲟⲗ ϩⲛ .xhtml.
+ShellText.XhtmlExportFailed	ⲙⲡⲟⲩϣⲉⲓⲛⲉ ⲉⲃⲟⲗ ⲙⲡ XHTML.
 SourceEditingErrors.BrokenLinkMessage	ⲧⲙⲣⲣⲉ “{0}” ⲧⲁⲩⲟ ⲛⲟⲩϩⲩⲗⲏ ⲏ ⲟⲩⲕⲗⲁⲥⲙⲁ ⲉⲛϥϩⲙ ⲡϫⲱⲱⲙⲉ ⲁⲛ.
 SourceEditingErrors.BrokenLinkRule	ⲙⲣⲣⲉ ⲉⲥϭⲟϫⲡ
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	ⲙⲡⲟⲩϣϭⲙϭⲟⲙ ⲉϭⲓⲛⲉ ⲛⲧⲉⲥⲫⲣⲁⲅⲓⲥ ⲉⲧⲟⲣϫ ϩⲛ ⲧⲡⲏⲅⲏ; ⲁⲩⲟⲩⲱⲥϥ ⲙⲡⲧⲃⲃⲟ.

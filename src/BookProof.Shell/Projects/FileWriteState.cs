@@ -2,7 +2,7 @@ namespace Vipl.BookProof.Shell;
 
 public enum FileWrite
 {
-    Project, Revision, Report, StyleLibrary, ProofingDictionary
+    Project, Revision, Report, StyleLibrary, ProofingDictionary, Xhtml
 }
 
 /// <summary>

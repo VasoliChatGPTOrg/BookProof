@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Voorbeeldbestanden
 ShellText.SaveProjectCopy	Een kopie opslaan
 ShellText.ProjectCopySaved	Projectkopie opgeslagen. De huidige bestemming is niet gewijzigd.
 ShellText.ChooseAnotherDestination	Kies een andere bestemming. Het project gebruikt dit bestand al.
+ShellText.ExportXhtml	Huidige XHTML exporteren…
+ShellText.XhtmlExported	Het huidige XHTML-bestand is geëxporteerd.
+ShellText.SelectRevisionXhtml	Selecteer een XHTML-bestand in de revisie.
+ShellText.XhtmlExtensionRequired	Kies een bestand met de extensie .xhtml.
+ShellText.XhtmlExportFailed	XHTML-export mislukt.
 SourceEditingErrors.BrokenLinkMessage	De koppeling “{0}” noemt een boekbestand of fragment dat niet in het boek voorkomt.
 SourceEditingErrors.BrokenLinkRule	Verbroken koppeling
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Kan de exacte brontag niet vinden; het opschonen is geannuleerd.

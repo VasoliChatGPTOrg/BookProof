@@ -4677,6 +4677,11 @@ ShellText.BookSamples	im-sar ĝeš-ḫur
 ShellText.SaveProjectCopy	gaba-ri uru₃-ab
 ShellText.ProjectCopySaved	kiĝ₂-ĝeš-ḫur-ra gaba-ri-bi ba-uru₃. ki-bi nu-kur₂.
 ShellText.ChooseAnotherDestination	ki kur₂ pad₃-da-ab. kiĝ₂-ĝeš-ḫur-e dub ne-e mu-un-dab₅.
+ShellText.ExportXhtml	XHTML ne-e e₃-ab…
+ShellText.XhtmlExported	dub XHTML ne-e ba-e₃.
+ShellText.SelectRevisionXhtml	igi-kar₂-ra dub XHTML pad₃-da-ab.
+ShellText.XhtmlExtensionRequired	dub mu-bi .xhtml pad₃-da-ab.
+ShellText.XhtmlExportFailed	XHTML e₃-de₃ si la-ba-sa₂.
 SourceEditingErrors.BrokenLinkMessage	dur “{0}”-e niĝ₂-ĝal₂-la ḫe₂-a ki-tur ḫe₂-a ib₂-pad₃-de₃, eš₂-gar₃-ra nu-ĝal₂.
 SourceEditingErrors.BrokenLinkRule	dur ku₅-da
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	zag-šu₄ ama-sar-ra zid nu-ub-da-pad₃-de₃; nam-sikil ba-taka₄.

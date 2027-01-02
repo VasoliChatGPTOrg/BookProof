@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Tệp mẫu
 ShellText.SaveProjectCopy	Lưu bản sao
 ShellText.ProjectCopySaved	Đã lưu bản sao dự án. Nơi lưu hiện tại không thay đổi.
 ShellText.ChooseAnotherDestination	Chọn nơi lưu khác. Dự án đang dùng tệp này.
+ShellText.ExportXhtml	Xuất XHTML hiện tại…
+ShellText.XhtmlExported	Đã xuất tệp XHTML hiện tại.
+ShellText.SelectRevisionXhtml	Chọn một tệp XHTML trong bản hiệu đính.
+ShellText.XhtmlExtensionRequired	Chọn tệp có phần mở rộng .xhtml.
+ShellText.XhtmlExportFailed	Không xuất được XHTML.
 SourceEditingErrors.BrokenLinkMessage	Liên kết “{0}” trỏ đến tài nguyên hoặc phân đoạn không có trong sách.
 SourceEditingErrors.BrokenLinkRule	Liên kết hỏng
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Không thể định vị chính xác thẻ nguồn; đã hủy việc dọn dẹp.

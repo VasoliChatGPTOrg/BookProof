@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Δέλτοι παραδείγματος χάριν
 ShellText.SaveProjectCopy	Σῶσαι ἀντίγραφον
 ShellText.ProjectCopySaved	Τὸ ἀντίγραφον τοῦ ἔργου ἐσώθη. Ὁ νῦν τόπος οὐ μετεβλήθη.
 ShellText.ChooseAnotherDestination	Ἄλλον τόπον ἑλοῦ. Τὸ ἔργον ἤδη χρῆται τῷδε τῷ γράμματι.
+ShellText.ExportXhtml	Ἐξαγαγεῖν τὸ νῦν XHTML…
+ShellText.XhtmlExported	Τὸ νῦν γράμμα XHTML ἐξήχθη.
+ShellText.SelectRevisionXhtml	Ἑλοῦ γράμμα XHTML ἐν τῇ διορθώσει.
+ShellText.XhtmlExtensionRequired	Ἑλοῦ γράμμα ἔχον τὴν κατάληξιν .xhtml.
+ShellText.XhtmlExportFailed	Τὸ XHTML οὐκ ἐξήχθη.
 SourceEditingErrors.BrokenLinkMessage	Ὁ σύνδεσμος «{0}» δηλοῖ ἐφόδιον ἢ τμῆμα ὃ οὐκ ἔστιν ἐν τῷ βιβλίῳ.
 SourceEditingErrors.BrokenLinkRule	Λελυμένος σύνδεσμος
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Τὸ ἀκριβὲς σήμαντρον τῆς πηγῆς οὐχ ηὑρέθη· ἡ κάθαρσις ἠκυρώθη.

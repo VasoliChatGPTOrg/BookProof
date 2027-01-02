@@ -4677,6 +4677,11 @@ ShellText.BookSamples	File contoh
 ShellText.SaveProjectCopy	Simpan salinan
 ShellText.ProjectCopySaved	Salinan proyek disimpan. Tujuan saat ini tidak berubah.
 ShellText.ChooseAnotherDestination	Pilih tujuan lain. Proyek sudah menggunakan berkas ini.
+ShellText.ExportXhtml	Ekspor XHTML saat ini…
+ShellText.XhtmlExported	Berkas XHTML saat ini telah diekspor.
+ShellText.SelectRevisionXhtml	Pilih berkas XHTML dalam revisi.
+ShellText.XhtmlExtensionRequired	Pilih berkas dengan ekstensi .xhtml.
+ShellText.XhtmlExportFailed	Ekspor XHTML gagal.
 SourceEditingErrors.BrokenLinkMessage	Tautan “{0}” menyebut sumber daya atau fragmen yang tidak ada dalam buku.
 SourceEditingErrors.BrokenLinkRule	Tautan rusak
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Tidak dapat menemukan tag sumber yang tepat; pembersihan dibatalkan.

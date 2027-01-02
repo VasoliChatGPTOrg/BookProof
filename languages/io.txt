@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Exempla arkivi
 ShellText.SaveProjectCopy	Konservar kopio
 ShellText.ProjectCopySaved	Kopio dil projeto konservesis. La nuna destino ne chanjesis.
 ShellText.ChooseAnotherDestination	Selektez altra destino. La projeto ja uzas ica arkivo.
+ShellText.ExportXhtml	Exportar la nuna XHTML…
+ShellText.XhtmlExported	La nuna arkivo XHTML exportesis.
+ShellText.SelectRevisionXhtml	Selektez arkivo XHTML en la revizuro.
+ShellText.XhtmlExtensionRequired	Selektez arkivo kun la fino .xhtml.
+ShellText.XhtmlExportFailed	La exporto di XHTML faliis.
 SourceEditingErrors.BrokenLinkMessage	La ligilo “{0}” indikas rezurso o fragmento qua ne esas en la libro.
 SourceEditingErrors.BrokenLinkRule	Ruptita ligilo
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	La exakta fonto-balizo ne povas trovesar; la netigo nuligesis.

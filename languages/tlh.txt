@@ -4677,6 +4677,11 @@ ShellText.BookSamples	chovnatlh tamey
 ShellText.SaveProjectCopy	velqa' yIchoq
 ShellText.ProjectCopySaved	jInmol velqa' choqlu'pu'. choHbe'pu' ghoch.
 ShellText.ChooseAnotherDestination	ghoch pIm yIwIv. teywI'vam lo'taH jInmol.
+ShellText.ExportXhtml	DaH XHTML yIngeH…
+ShellText.XhtmlExported	DaH XHTML teywI' ngeHlu'pu'.
+ShellText.SelectRevisionXhtml	paq chu'Daq XHTML teywI' yIwIv.
+ShellText.XhtmlExtensionRequired	pong bertlham .xhtml ghajbogh teywI' yIwIv.
+ShellText.XhtmlExportFailed	XHTML lablaHbe'pu' BookProof.
 SourceEditingErrors.BrokenLinkMessage	jo 'ay' ghap ngu' rarwI' “{0}”, 'ach paqDaq tu'lu'be'.
 SourceEditingErrors.BrokenLinkRule	rarwI' ghorlu'pu'bogh
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Hal Doch per SamlaHbe' BookProof; Say'moHghach qIllu'pu'.

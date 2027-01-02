@@ -4677,6 +4677,11 @@ ShellText.BookSamples	Exempelfiler
 ShellText.SaveProjectCopy	Spara en kopia
 ShellText.ProjectCopySaved	En kopia av projektet har sparats. Den aktuella målplatsen är oförändrad.
 ShellText.ChooseAnotherDestination	Välj en annan målplats. Projektet använder redan den här filen.
+ShellText.ExportXhtml	Exportera aktuell XHTML…
+ShellText.XhtmlExported	Den aktuella XHTML-filen har exporterats.
+ShellText.SelectRevisionXhtml	Välj en XHTML-fil i revisionen.
+ShellText.XhtmlExtensionRequired	Välj en fil med filändelsen .xhtml.
+ShellText.XhtmlExportFailed	Det gick inte att exportera XHTML.
 SourceEditingErrors.BrokenLinkMessage	Länken ”{0}” anger en resurs eller ett fragment som inte finns i boken.
 SourceEditingErrors.BrokenLinkRule	Bruten länk
 SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled	Den exakta källtaggen kan inte hittas. Rensningen avbröts.
